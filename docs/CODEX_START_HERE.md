@@ -18,7 +18,7 @@ git show origin/handoff/ai-resources:docs/PROJECT_STATUS.md
 | F01_QA / G01_NPR / TA_Reference / C01_Animation | handoff 根目录 WindStars_AI_Resources.zip | 已确认存在，1,941,306 bytes；使用前校验 ZIP 哈希、阅读内部 README_CODEX.md/MANIFEST.json；候选适配未验收 |
 | F02 | candidates/f02-exploration/ | 原始17文件哈希匹配；本轮独立37/37 PASS；主工程/真机 NOT RUN |
 | Nature | GitHub Release asset-quaternius-nature-gltf-e471872c817b | 43,347,603 bytes；CC0 候选，优先使用精简版 |
-| Village | 无有效 Release | 原包审核和176模型依赖检查完成；精简包约56 MB，自动发布失败，暂不可从仓库下载 |
+| Village | 无有效 Release | 原包审核和176模型依赖检查完成；精简包约56 MB；前两次自动发布失败；第三次尝试待核实，暂不可从仓库下载 |
 | F01 Gameplay / G02 / F03 | 未确认已入库 | 不擅自重造；核对已有交付及当前工作树 |
 ## 按需取文件
 ```sh

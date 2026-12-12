@@ -44,3 +44,8 @@
 
 ## Unified recovery entry · 2026-12-12
 Read docs/CODEX_START_HERE.md first and docs/PROJECT_STATUS.md for the current cross-AI task ledger. Historical entries above are evidence, not the latest task status. Update the ledger after each verified milestone or interruption.
+
+## A02 内容级校验改进（2026-12-12）
+- 从已审核精简包计算375个文件（176 glTF、176 BIN、22 PNG、原始许可）的规范路径及逐文件SHA256清单摘要：1b94af469ba567ad9f819c704aca44e5bc9560997ee7ee790ba9b2e4b896b429。不发布未验证的预览图或重复格式。
+- 本地测试：重新压缩及反转文件顺序 PASS；单个BIN字节变更被拒绝 PASS。原始ZIP SHA256仍保留，实际镜像ZIP SHA256写入PROVENANCE；仅完整375文件内容一致时可发布。云端实际匹配及发布待核实。
+- 新公开镜像 NextGenRunGames 标明原版免费Standard及CC0；先验证内容，再尝试OpenGameArt旧镜像。无需账号/密钥。若不匹配则停止。未修改核心工程。

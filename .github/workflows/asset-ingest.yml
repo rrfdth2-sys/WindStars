@@ -18,7 +18,21 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
+      - name: Determine intake mode
+        id: mode
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json,os
+          r=json.load(open('assets/intake.json'))
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:
+              f.write('canonical='+('true' if 'content_sha256' in r else 'false')+'\n')
+          PY
+      - name: Download and verify exact reviewed glTF content
+        if: steps.mode.outputs.canonical == 'true'
+        run: python3 tools/assets/intake_verified_gltf.py
       - name: Download and verify data only
+        if: steps.mode.outputs.canonical != 'true'
         shell: bash
         run: |
           python3 - <<'PY'
@@ -64,6 +78,7 @@ jobs:
           print('Verified',r['filename'],total,h.hexdigest())
           PY
       - name: Select glTF assets and preserve provenance
+        if: steps.mode.outputs.canonical != 'true'
         shell: bash
         run: |
           python3 - <<'PY'

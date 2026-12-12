@@ -1,6 +1,6 @@
 import hashlib, json, pathlib, posixpath, stat, sys, urllib.parse, zipfile
 
-def build(source, output, expected):
+def build(source, output, expected, include_preview=True):
     with open(source, 'rb') as f:
         assert hashlib.file_digest(f, 'sha256').hexdigest() == expected, 'Source hash mismatch'
     with zipfile.ZipFile(source) as z:
@@ -37,7 +37,7 @@ def build(source, output, expected):
             write(out,'License_Standard.txt',z.read(licenses[0]))
             for name in sorted(keep): write(out,'glTF/'+name[len(prefix):],z.read(name))
             preview = (root+'/' if root else '')+'Preview.jpg'
-            if preview in names: write(out,'Preview.jpg',z.read(preview))
+            if include_preview and preview in names: write(out,'Preview.jpg',z.read(preview))
             write(out,'ASSET_INDEX.json',json.dumps({'source_sha256':expected,'license':'CC0-1.0','model_count':len(index),'models':index},indent=2).encode())
     with zipfile.ZipFile(output) as z: assert z.testzip() is None
     with open(output,'rb') as f: digest=hashlib.file_digest(f,'sha256').hexdigest()

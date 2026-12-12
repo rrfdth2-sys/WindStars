@@ -34,8 +34,8 @@
 | D01 空间模块 | DeepSeek | 暂无经核实交付；不优先使用 | 旧并行任务书 | 先核对现有S1建筑，不重造 |
 | TA 参考 | 技术美术 | 已入库参考；未适配 | AI Resources ZIP/TA_Reference | 许可逐项确认，按WebGL移植 |
 | A01 Nature | 管理AI | glTF Release 已核实存在 | asset-quaternius-nature-gltf-e471872c817b；43,347,603 bytes；CC0 | 只选需要的模型，授权/运行时/手机复验NOT RUN |
-| A02 Village | 管理AI | 本地176 glTF +依赖审核完成，Release未上传 | 原包SHA256 e60dea67c10f30dccccfbff92a7933f5ea5cfe99be0e2a0fa5118cceabeec5c4；精简包约56MB | 403和镜像哈希不符阻塞；保留校验，不用假链接 |
-| PM 自动入库 | 管理AI | 工作流已部署，本地筛选PASS；云端村庄发布FAIL | 58bb017；runs/48989492888、48989563505 | 获得可校验来源或合法手动补传 |
+| A02 Village | 管理AI | 本地176 glTF +依赖审核完成；第三次自动发布待验证 | 原包SHA256 e60dea67c10f30dccccfbff92a7933f5ea5cfe99be0e2a0fa5118cceabeec5c4；精简包约56MB | 改用375个文件的精确内容摘要校验，允许ZIP重新压缩，不允许内容变更；云端待验证 |
+| PM 自动入库 | 管理AI | 工作流已部署；重压缩通过、单字节篡改拒绝；前两次发布FAIL | 58bb017；runs/48989492888、48989563505 | 新镜像与原镜像逐一复验；如仍失败则手动补传 |
 ## 当前执行顺序
 1. Codex暂停期：管理AI整理可用资源并解决A02；核查G02交付，Gemini继续不重叠场景任务；F03候选有交付后验收。避免启动复杂新功能。
 2. Codex额度恢复：读CODEX_START_HERE.md，核对实际分支；统一S1基线，复验F01，然后分批适配F02、C01、G01、环境资源。每一批保留可运行基线。
