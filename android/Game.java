@@ -4,6 +4,8 @@ import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
 import android.webkit.*;
+import android.util.Base64;
+import android.widget.Toast;
 import android.view.*;
 import java.io.*;
 import java.util.Collections;
@@ -11,8 +13,68 @@ import java.util.Collections;
 public final class Game extends Activity {
     private WebView game;
     private ValueCallback<Uri[]> selection;
+    private WebMessagePort output;
+    private byte[] pending;
+    private static final int EXPORT = 43;
+    // One way to request a user-chosen save file. No filesystem paths, reads,
+    // arbitrary intents, permissions, or general JavaScript bridge are exposed.
+    private void connectExport(WebView view) {
+        if (output != null) output.close();
+        WebMessagePort[] ports = view.createWebMessageChannel();
+        output = ports[0];
+        output.setWebMessageCallback(new WebMessagePort.WebMessageCallback(){
+            @Override public void onMessage(WebMessagePort port, WebMessage event){
+                String message = event.getData();
+                if (pending != null || message == null || message.length() > 16*1024*1024 ||
+                    !(ROOT+"index.html").equals(game.getUrl())) return;
+                boolean photo = message.startsWith("photo:");
+                if(!photo && !message.startsWith("save:")) return;
+                try{
+                    pending = Base64.decode(message.substring(photo?6:5),Base64.NO_WRAP);
+                    if(photo ? (pending.length<8 || pending[0]!=(byte)137 || pending[1]!=80 || pending[2]!=78 || pending[3]!=71)
+                             : (pending.length>1024*1024 || pending.length<2 || pending[0]!='{')){
+                        pending=null;
+                        return;
+                    }
+                    Intent intent = new Intent(Intent.ACTION_CREATE_DOCUMENT)
+                        .addCategory(Intent.CATEGORY_OPENABLE)
+                        .setType(photo?"image/png":"application/json")
+                        .putExtra(Intent.EXTRA_TITLE,photo?"WindStars-photo.png":"WindStars-save.json");
+                    startActivityForResult(intent,EXPORT);
+                }catch(RuntimeException error){
+                    pending=null;
+                    Toast.makeText(Game.this,"无法创建文件",Toast.LENGTH_SHORT).show();
+                }
+            }
+        });
+        view.postWebMessage(new WebMessage("windstars-export-v1",new WebMessagePort[]{ports[1]}),Uri.parse(ROOT));
+    }
+    private void status(final String label) {
+        runOnUiThread(new Runnable() {
+            @Override public void run() {
+                Toast.makeText(Game.this,label,Toast.LENGTH_SHORT).show();
+            }
+        });
+    }
     @Override protected void onActivityResult(int code,int result,Intent data) {
         super.onActivityResult(code,result,data);
+        if(code==EXPORT && pending!=null){
+            final byte[] buffer=pending;
+            pending=null;
+            final Uri uri=(result==RESULT_OK && data!=null)?data.getData():null;
+            if(uri==null || !"content".equals(uri.getScheme()))return;
+            new Thread(new Runnable(){ @Override public void run(){
+                try(OutputStream stream=getContentResolver().openOutputStream(uri,"wt")){
+                    if(stream==null)throw new IOException("Document unavailable");
+                    stream.write(buffer);
+                }catch(IOException|RuntimeException error){
+                    status("保存失败，请检查目标位置");
+                    return;
+                }
+                status("文件已保存");
+            }},"WindStars-Export").start();
+            return;
+        }
         if(code==42 && selection!=null){
             Uri uri=(result==RESULT_OK && data!=null)?data.getData():null;
             selection.onReceiveValue(uri!=null && "content".equals(uri.getScheme())?new Uri[]{uri}:null);
@@ -21,6 +83,7 @@ public final class Game extends Activity {
     }
     private static final String ROOT="https://appassets.androidplatform.net/";
     private static String type(String file) {
+        if(file.endsWith(".json"))return "application/json";
         if(file.endsWith(".js")) return "application/javascript";
         if(file.endsWith(".css")) return "text/css";
         if(file.endsWith(".html")) return "text/html";
@@ -52,8 +115,11 @@ public final class Game extends Activity {
             }
         });
         game.setWebViewClient(new WebViewClient(){
+            @Override public void onPageFinished(WebView view,String url){
+                if ((ROOT+"index.html").equals(url))connectExport(view);
+            }
             @Override public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest req){
-                return !req.getUrl().toString().startsWith(ROOT);
+                return !(ROOT+"index.html").equals(req.getUrl().toString());
             }
             @Override public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest req){
                 String path=req.getUrl().getPath();
@@ -70,9 +136,22 @@ public final class Game extends Activity {
     }
     @Override public void onWindowFocusChanged(boolean focus){
         super.onWindowFocusChanged(focus);
-        if(focus)getWindow().getDecorView().setSystemUiVisibility(5894);
+        if(!focus)return;
+        if(android.os.Build.VERSION.SDK_INT>=30){
+            WindowInsetsController c=getWindow().getInsetsController();
+            if(c!=null){
+                c.setSystemBarsBehavior(WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
+                c.hide(WindowInsets.Type.systemBars());
+            }
+        }else hideLegacy();
+    }
+    @SuppressWarnings("deprecation")
+    private void hideLegacy(){
+        getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
+            |View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION|View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
+            |View.SYSTEM_UI_FLAG_LAYOUT_STABLE|View.SYSTEM_UI_FLAG_FULLSCREEN|View.SYSTEM_UI_FLAG_HIDE_NAVIGATION);
     }
     @Override protected void onPause(){ game.onPause();game.pauseTimers();super.onPause(); }
     @Override protected void onResume(){super.onResume();game.resumeTimers();game.onResume();}
-    @Override protected void onDestroy(){((ViewGroup)game.getParent()).removeView(game);game.destroy();super.onDestroy();}
+    @Override protected void onDestroy(){if(output!=null)output.close();if(selection!=null)selection.onReceiveValue(null);((ViewGroup)game.getParent()).removeView(game);game.destroy();super.onDestroy();}
 }

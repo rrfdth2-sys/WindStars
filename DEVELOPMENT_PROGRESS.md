@@ -46,3 +46,9 @@
 - PR #2，上一检查点 f9b40d9。src/world/timber.ts 提供坡屋面、阳台、原木结构、双扇门、阅信桌和 18 级楼梯。地形和植被预留固定地块。
 - node tests/timber.mjs 在 Chromium + Rapier 运行。首测右转时台阶挡路，平台加宽 0.8 米后通过，见 checks/timber.txt。两层实走位置相差约 0.02 米，高差 3.60 米，楼面查询 8.90 米。
 - 下一步将此组件和世界存储接入游戏主场景，做正式协议端到端测试。
+
+## S1f · 正式加载器接入
+- PR #2，上一检查点 fa5b4cd。游戏使用 WorldCore、协议 1 和新存储，保留朝云、暮云两个星核的旧进度映射。交接前的单键开发包被正式 .wind.json 取代，原型仍可在导入 PR #1 查询。
+- npm run build、node tests/world.mjs、node tests/offline.mjs 通过。实走开门、上楼、取信、读档、备份、卸载回基座、重装均通过，checks/world.txt。首测发现出生点冲突和低台阶误触攀爬，已修复。checks/offline.txt 验证正式浏览器壳缓存完成后断网重载、安装、重启和卸载。分阶段测试的较早构建随后修复了停步和重载时的高度累加，发行前需最终回归。
+- Android WebView 通过受限消息端口导出存档或照片到用户选定的文档，未申请网络和存储权限。checks/android-s1.txt 核对签名和编译资产。该工作区 V0.2 与 S1 使用同一临时测试证书，版本码 2→3。未做真机验证，禁止提交密钥。
+- 下一步完成 npm run test:update 与 A01–A06 汇总。S2 规划村庄到矿洞和星落峰的可玩路径。

@@ -12,6 +12,7 @@ export const trail = (z: number) =>
 export function path(x: number, z: number) {
   return min(
     abs(dist(x, z) - 91),
+    z > 95 && z < 115 ? abs(x - 17 + max(0, z - 100) * 1.13) : 999,
     z > 59 && z < 110 ? abs(x + 1.15 * (z - 109)) : 999,
     z > 86 ? abs(x - trail(z)) : 999,
     x < -84 ? abs(z - 20 * sin(x * 0.06)) : 999,

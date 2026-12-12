@@ -103,6 +103,24 @@ export class Physics {
       }
     this.world.updateSceneQueries();
   }
+  canStand(p: T.Vector3) {
+    this.stream(p);
+    if (Math.abs(this.surface(p.x, p.y, p.z) - p.y) > 0.42) return false;
+    let free = true;
+    this.world.intersectionsWithShape(
+      new V(p.x, p.y + 0.92, p.z),
+      { x: 0, y: 0, z: 0, w: 1 },
+      new R.Capsule(0.545, 0.289),
+      () => {
+        free = false;
+        return false;
+      },
+      undefined,
+      undefined,
+      this.capsule,
+    );
+    return free;
+  }
   warp(p: T.Vector3) {
     this.stream(p);
     this.body.setTranslation(new V(p.x, p.y + 0.89, p.z), true);
@@ -175,7 +193,9 @@ export class Physics {
     this.wall = false;
     for (let i = 0; i < k.numComputedCollisions(); i++) {
       let hit = k.computedCollision(i);
-      if (hit && Math.abs(hit.normal1.y) < 0.56) this.wall = true;
+      // A low stair riser is a walking contact, not a climbable wall.
+      if (hit && Math.abs(hit.normal1.y) < 0.56 && hit.witness1.y > p.y + 0.32)
+        this.wall = true;
     }
     this.grounded = k.computedGrounded() && vel.y <= 0;
     this.body.setNextKinematicTranslation(

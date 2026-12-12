@@ -611,8 +611,93 @@ dialog {
     margin-bottom: 9px;
   }
 }
-#content{border:1px solid #f4d49466;border-radius:10px;padding:10px;margin:8px 0;color:#ffe5a6}
-#content summary{cursor:pointer}
-#content input{max-width:100%}
-#expansions button{margin:4px;padding:7px;border:1px solid #fff5;border-radius:6px}
-#content,#content *,dialog,dialog *{touch-action:pan-y}
+#content {
+  border: 1px solid #f4d49466;
+  border-radius: 10px;
+  padding: 10px;
+  margin: 8px 0;
+  color: #ffe5a6;
+}
+#content summary {
+  cursor: pointer;
+}
+#content input {
+  max-width: 100%;
+}
+#expansions button {
+  margin: 4px;
+  padding: 7px;
+  border: 1px solid #fff5;
+  border-radius: 6px;
+}
+#content,
+#content *,
+dialog,
+dialog * {
+  touch-action: pan-y;
+}
+#content .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+#content button {
+  font:
+    13px/1.5 system-ui,
+    sans-serif;
+  min-height: 34px;
+  padding: 5px 10px;
+  border-radius: 7px;
+}
+#content p {
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: 8px 0;
+}
+#content small,
+#quota {
+  font:
+    12px/1.5 system-ui,
+    sans-serif;
+  color: #c9dfed;
+}
+#content [hidden] {
+  display: none !important;
+}
+#content summary {
+  padding: 3px;
+}
+#content[open] summary {
+  padding-bottom: 12px;
+}
+#previewPack:not(:empty),
+#expansions article {
+  border-radius: 10px;
+  padding: 9px 12px;
+  background: #0a203793;
+  margin: 10px 0;
+}
+#content [data-action="confirm"],
+#content [data-action="travel"],
+#choosePack {
+  background: #f9dea2;
+  color: #243950;
+}
+#content [data-action="remove"] {
+  color: #ffb7ac;
+}
+#previewPack button {
+  margin: 6px 6px 0 0;
+}
+#content progress {
+  width: 100%;
+  accent-color: #9cead4;
+}
+#toast {
+  white-space: normal;
+  max-width: min(72vw, 620px);
+  text-align: center;
+  line-height: 1.6;
+  min-width: min(72vw, 340px);
+}

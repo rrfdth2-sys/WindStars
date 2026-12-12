@@ -1,5 +1,9 @@
 /// <reference types="vite/client" />
-import { mount } from "./expansion";
+import { UpdateManager } from "./core/library";
+import { WorldCore, type Point } from "./world/world";
+import { SaveBook, legacyView, record, SITE_IDS, STAR_IDS } from "./core/save";
+import { manage } from "./core/manage";
+import { android, output } from "./core/files";
 import { peaks } from "./peaks";
 import { undergrowth } from "./eco";
 import { batch } from "./batch";
@@ -30,7 +34,32 @@ import { atmosphere } from "./sky";
 import { monuments, mesh, group, V, glow, gold, blur } from "./art";
 import { el, radar, atlas } from "./map";
 import { start, sound, chime } from "./audio";
+const packs = new UpdateManager();
+let recovering = false;
+async function fail(err: unknown) {
+  if (recovering) return;
+  recovering = true;
+  console.error(err);
+  if (packs.head.trial && packs.writable) {
+    try {
+      await packs.revert("已恢复上个版本");
+      sessionStorage.setItem(
+        "windstars.rollback",
+        "新内容加载失败，已恢复之前的版本",
+      );
+      location.reload();
+      return;
+    } catch (e) {
+      console.error(e);
+    }
+  }
+  const msg = el("loading");
+  if (msg) msg.textContent = "加载失败 · " + String(err);
+}
 async function boot() {
+  const book = new SaveBook(localStorage),
+    prefs = book.data.prefs;
+  const loadingPacks = packs.start();
   const canvas = el<HTMLCanvasElement>("world"),
     renderer = new T.WebGLRenderer({
       canvas,
@@ -41,7 +70,8 @@ async function boot() {
     scene = new T.Scene();
   camera.layers.enable(1);
   const mobile = matchMedia("(pointer:coarse)").matches;
-  let quality = mobile ? 0 : 1,
+  let quality =
+      prefs.quality < 0 ? (mobile ? 0 : 1) : Math.min(3, prefs.quality),
     resolution = 1;
   renderer.shadowMap.type = T.PCFSoftShadowMap;
   function resize() {
@@ -64,6 +94,7 @@ async function boot() {
   resize();
   const manager = new Resources();
   const [assets] = await Promise.all([manager.load(renderer), initPhysics()]);
+  await loadingPacks;
   const phys = new Physics();
   const sky = atmosphere(scene);
   sky.quality(quality);
@@ -77,18 +108,14 @@ async function boot() {
   const grass = meadow(scene),
     landmarks = monuments(scene);
   const zone = valley(scene, phys, assets.house.scene, assets.far.scene);
-  const expansion = await mount(
+  const world = new WorldCore(
     scene,
     phys,
     assets.house.scene,
-    (a) => {
-      yaw = 0;
-      pitch = 0.14;
-      game.warp(a.x, a.y, a.z + 5, 0);
-      dialog.close();
-      toast("沿金环靠近星核");
-    },
+    packs.regions,
+    book.data,
     toast,
+    save,
   );
   batch(scene);
   paintWorld(scene, assets.paint);
@@ -107,7 +134,12 @@ async function boot() {
     }
   });
   const game = new Adventure(scene, phys, zone, toast);
-  el("loading").remove();
+  game.localUse = () => {
+    const use = world.interact(game.p);
+    if (!use) return false;
+    use.action();
+    return true;
+  };
   const hero = new Character(scene, assets.hero),
     p = game.p;
   const contact = mesh(
@@ -136,12 +168,30 @@ async function boot() {
     clouds.push(m);
     scene.add(m);
   }
-  const saveKey = "wind-stars-v1";
-  let { open, found }: { open: number[]; found: number[] } = JSON.parse(
-    localStorage.getItem(saveKey) || '{"open":[0],"found":[]}',
-  );
+  const { open, found } = legacyView(book.data);
+  let canWrite = false,
+    saveAge = 0;
   function save() {
-    localStorage.setItem(saveKey, JSON.stringify({ open, found }));
+    if (!canWrite || lens || !book.writable) return;
+    for (const i of open) record(book.data.unlocked, SITE_IDS[i]);
+    for (const i of found) record(book.data.stars, STAR_IDS[i]);
+    Object.assign(book.data.clock, {
+      hour,
+      flow: input("flow").checked,
+      mode: select("weather").selectedIndex,
+    });
+    Object.assign(prefs, {
+      quality,
+      adaptive: input("adaptive").checked,
+      volume: +input("volume").value,
+      shake: input("shake").checked,
+      blur: input("blur").checked,
+    });
+    if (!game.air && !game.swim && !game.fly && !game.climb)
+      book.data.position = world.locate(p, yaw);
+    book.data.enabled = packs.live;
+    if (!book.persist()) toast(book.notice);
+    saveAge = 0;
   }
   const points: (number[] | null)[] = Array.from({ length: 30 }, (_, i) => {
     let a = (i * PI) / 8;
@@ -254,7 +304,7 @@ async function boot() {
   const input = (id: string) => el<HTMLInputElement>(id),
     select = (id: string) => el<HTMLSelectElement>(id),
     dialog = document.querySelector("dialog")!;
-  let hour = 9.1,
+  let hour = book.data.clock.hour,
     yaw = 0,
     pitch = 0.115,
     distance = 6.25,
@@ -273,6 +323,54 @@ async function boot() {
     clearTimeout(timer);
     timer = window.setTimeout(() => (el("toast").style.opacity = "0"), 2900);
   }
+  let startNotice =
+    sessionStorage.getItem("windstars.rollback") || packs.note || book.notice;
+  sessionStorage.removeItem("windstars.rollback");
+  if (book.data.position) {
+    const pos = world.restore(book.data.position);
+    if (pos) {
+      yaw = book.data.position.yaw;
+      game.warp(pos.x, pos.y, pos.z, -yaw);
+    } else {
+      startNotice = "存档位置不可用，已返回风语草原 · 探索进度保留";
+      game.warp(0, ground(0, 115), 115, 0);
+    }
+  }
+  function travel(point: Point) {
+    if (lens) photo();
+    yaw = 0;
+    pitch = 0.115;
+    const { x, y, z } = point.at;
+    game.warp(x, y, z, 0);
+    dialog.close();
+    toast(
+      point.title +
+        " · " +
+        (point.region.body.kind === "timber-inn"
+          ? "走近木门交互"
+          : "沿金环靠近星核"),
+    );
+  }
+  manage(packs, book, world, save, travel);
+  input("flow").checked = book.data.clock.flow;
+  select("weather").selectedIndex = Math.min(
+    select("weather").options.length - 1,
+    book.data.clock.mode,
+  );
+  input("volume").value = String(prefs.volume);
+  for (const key of ["adaptive", "shake", "blur"] as const)
+    input(key).checked = prefs[key];
+  dialog.addEventListener("close", save);
+  addEventListener("pagehide", save);
+  addEventListener("ws-export", (e) => toast((e as CustomEvent).detail));
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) save();
+    keys.clear();
+    up = down = false;
+    stickX = stickY = 0;
+    acc = 0;
+    last = performance.now();
+  });
   function showMap() {
     game.hold = -1;
     keys.clear();
@@ -299,6 +397,12 @@ async function boot() {
       };
       el("journey").append(b);
     });
+    for (const point of world.points) {
+      const b = document.createElement("button");
+      b.textContent = "✦　" + point.title + "　" + point.layer;
+      b.onclick = () => travel(point);
+      el("journey").append(b);
+    }
     el("journey").insertAdjacentHTML(
       "beforeend",
       "<p>靠近蓝色晶石即可解锁。全图红点为当前位置，金点是星光。小地图边缘的白色菱形指向未解锁的地点。</p>",
@@ -348,10 +452,9 @@ async function boot() {
   }
   el("hide").onclick = el("clean").onclick = hide;
   el("capture").onclick = () => {
-    let a = document.createElement("a");
-    a.download = "风与群星.png";
-    a.href = canvas.toDataURL();
-    a.click();
+    canvas.toBlob((blob) => {
+      if (blob) output("风与群星.png", blob).catch((e) => toast(String(e)));
+    });
   };
   const commands: Record<string, string> = {
     KeyE: "E",
@@ -486,7 +589,8 @@ async function boot() {
       return;
     }
     game.tick(dir, run, up || !!key("Space"), yaw);
-    expansion(p);
+    world.tick(p);
+    if ((saveAge += dt) > 4) save();
     landmarks.markers.forEach((m, i) => {
       if (!open.includes(i) && p.distanceTo(m.position) < 5) {
         open.push(i);
@@ -521,7 +625,11 @@ async function boot() {
     const back = camera.getWorldDirection(new V()).negate();
     const range = Math.max(
       0.56,
-      phys.ray(target, back, distance + 0.22) - 0.22,
+      phys.ray(
+        target,
+        back,
+        (world.inside(p) ? Math.min(2.82, distance) : distance) + 0.22,
+      ) - 0.22,
     );
     camera.position.copy(target).addScaledVector(back, range);
     camera.position.y = Math.max(0.23, camera.position.y);
@@ -542,7 +650,28 @@ async function boot() {
     ms = 0;
   let last = performance.now(),
     frame = 0;
+  let starting = true;
+  async function finish() {
+    await packs.confirm();
+    canWrite = packs.writable;
+    save();
+    el("loading")?.remove();
+    document.body.dataset.ready = "1";
+    if (startNotice) toast(startNotice);
+    if (import.meta.env.PROD && !android && "serviceWorker" in navigator) {
+      navigator.serviceWorker
+        .register("./sw.js")
+        .catch((e) => console.warn("离线缓存注册失败", e));
+    }
+  }
   function animate(now: number) {
+    try {
+      render(now);
+    } catch (e) {
+      void fail(e);
+    }
+  }
+  function render(now: number) {
     if (resizing) {
       resize();
       resizing = false;
@@ -664,7 +793,7 @@ async function boot() {
     );
     frame++;
     {
-      el("name").textContent = sites[region][0];
+      el("name").textContent = world.label(p) || sites[region][0];
       el("en").textContent = [
         "WHISPERING MEADOW",
         "MIRROR MOON LAKE",
@@ -674,6 +803,9 @@ async function boot() {
         "LANTERN QUAY",
         "JADE PASS",
       ][region];
+      if (world.label(p))
+        el("en").textContent =
+          world.layer(p) + "  ·  " + Math.round(p.y) + " m";
       el("read").textContent = el("hour").textContent = [
         Math.floor(hour),
         Math.floor(hour * 60) % 60,
@@ -704,6 +836,7 @@ async function boot() {
           : phys.props.some((o) => p.distanceTo(o.mesh.position) < 3.5)
             ? "推动物件"
             : "";
+    near = world.interact(p)?.prompt || near;
     inter.textContent = near ? (mobile ? "点按 ◇  " : "F　") + near : "";
     inter.hidden = !near;
     el("perf").hidden = !input("meter").checked;
@@ -720,6 +853,10 @@ async function boot() {
         renderer,
         input("blur").checked && (game.fly || game.burst > 0) ? 0.021 : 0,
       );
+    if (starting) {
+      starting = false;
+      void finish().catch(fail);
+    }
     elapsed += ms;
     samples++;
     if (elapsed > 900 && samples >= 6) {
@@ -757,6 +894,12 @@ async function boot() {
     Object.assign(window, {
       debug: {
         simulate,
+        world,
+        book,
+        packs,
+        save,
+        scene,
+        travel,
         blockers,
         points,
         p,
@@ -783,8 +926,4 @@ async function boot() {
       },
     });
 }
-boot().catch((err) => {
-  console.error(err);
-  const msg = el("loading");
-  if (msg) msg.textContent = "加载失败 · " + err.message;
-});
+boot().catch(fail);

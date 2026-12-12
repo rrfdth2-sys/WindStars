@@ -73,7 +73,7 @@ export class Adventure {
     this.ice.receiveShadow = true;
     for (let [x, z, metal] of [
       [-10, 93, 0],
-      [20, 85, 0],
+      [5, 76, 0],
       [36, 76, 1],
       [-139, -30, 1],
       [113, 34, 1],
@@ -147,7 +147,9 @@ export class Adventure {
     if (this.queue.length < 5)
       this.queue.push({ code, until: this.time + 0.34 });
   }
+  localUse?: () => boolean;
   interact() {
+    if (this.localUse?.()) return;
     const p = this.p;
     if (p.distanceTo(this.valley.gate.position) < 8) {
       this.valley.unlock();

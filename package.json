@@ -18,7 +18,9 @@
     "postbuild": "node tools/offline.mjs",
     "serve:packs": "node tools/catalog-server.mjs",
     "test:storage": "node tests/journal.mjs && node tests/saves.mjs",
-    "test:remote": "node tests/remote.mjs"
+    "test:remote": "node tests/remote.mjs",
+    "test:world": "node tests/world.mjs",
+    "test:offline": "node tests/offline.mjs"
   },
   "keywords": [],
   "author": "",

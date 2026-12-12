@@ -129,10 +129,42 @@
       <button id="close">×</button>
       <h2 id="title"></h2>
       <section id="options">
-        <details id="content"><summary>世界扩展 · 离线更新</summary>
-          <p id="packStatus">选择可信的 JSON 包。安装或回滚会重载地图，保留星光与星核进度。</p>
-          <input type="file" id="packFile" accept=".json,application/json" />
+        <details id="content">
+          <summary>世界扩展与存档</summary>
+          <div class="actions">
+            <button id="choosePack" type="button">导入内容包</button>
+            <button id="checkNews" hidden>检查更新</button>
+            <button id="cleanPacks">清理缓存</button>
+          </div>
+          <input
+            hidden
+            type="file"
+            id="packFile"
+            accept=".json,application/json"
+          />
+          <p id="packStatus" role="status">
+            选择 .wind.json 文件。安装或回滚后会重启地图。
+          </p>
+          <div id="previewPack"></div>
+          <progress id="transfer" hidden></progress>
+          <button hidden id="stopDownload">暂停下载</button>
+          <div id="catalog"></div>
           <div id="expansions"></div>
+          <div class="actions">
+            <button id="exportSave">导出存档</button>
+            <button id="importSave">导入存档</button>
+            <button hidden id="exportPrevious">导出上次备份</button>
+          </div>
+          <input
+            type="file"
+            hidden
+            id="saveFile"
+            accept=".json,application/json"
+          />
+          <p id="quota"></p>
+          <small
+            >存档与扩展保存在此设备。清除应用数据前请导出存档并保留内容包。</small
+          >
         </details>
         <label
           >世界时间<input

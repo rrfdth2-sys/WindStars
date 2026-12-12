@@ -17,3 +17,17 @@ npm run dev -- --host 127.0.0.1 --port 3100
 - 开发分支以 develop 为基线。main 仅用于审核后的稳定版本。构建产物、密钥、设备存档和依赖目录不纳入版本控制。
 - 使用静态服务器加载 dist。Android 包装见 [交接入口](START_HERE.md)，构建默认使用临时签名。
 - 第三方组件见 [许可说明](public/licenses/NOTICE.txt)。checks 为本轮记录，verification 为 V0.2 原始记录。
+
+## 独立内容包
+
+参见 [安装、恢复存档与分发指南](docs/UPDATES.md)。下载 .wind.json 文件，在游戏齿轮中的「世界扩展与存档」主动导入。基座 dist 不包含示范包，在 updates 目录单独提供。云岭驿站和云渡星台可以同时启用。
+
+```sh
+npm run packs
+npm run test:protocol
+npm run test:storage
+npm run test:remote
+npm run test:world
+npm run test:update
+npm run test:offline
+```
