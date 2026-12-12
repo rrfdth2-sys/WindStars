@@ -56,3 +56,6 @@
 ## S1 完成 · A01–A06
 - feature/worldcore-content，PR #2，运行时提交 c660057。npm run test:update 在真实 Chromium 通过 0.3.1 → 0.3.2 → 回滚 → 卸载 → 重装，保留两星核记录。证据 checks/upgrade.txt。更早的各项测试及限制见 docs/ACCEPTANCE.md。
 - 下一步 S2 在独立分支从 develop 快进至本阶段，并把永久村屋、森林门后的矿洞、三维遗迹、可乘移动平台和山顶空路接入 WorldCore。先测通实际路径与层级恢复，再继续 S3。
+
+### 2026-12-12 · feature/exploration-route · C02 / F01
+从干净的 b3f920d 核对 8ab8ca3 单父提交后在其上开分支。handoff/ai-resources@12f8e3e 仅经资源索引、codex_resources.py 和包清单 SHA256 校验选取 F01_QA，不合并。原始断言保留。npm run build、esbuild 打包后 node /tmp/traversal-math.cjs (19)、npm run test:traversal (5)、node tests/timber.mjs、node tests/saves.mjs、node tests/f01-stairs.mjs PASS。node tests/f01-door-cycle.mjs 首测 TC09 第18帧 canStand 失败，修复移动门复查后含 TC09–11 全过。存档、更新协议无变更。test.mjs 改用共享 Vite/Playwright 启动和首帧就绪，保留 v1 断言并检查 v2。续跑 node tests/f01-loft-save.mjs、node tests/f01-pack-isolation.mjs、npm run test:world 与 npm test，再接 C01。安卓真机 NOT RUN。

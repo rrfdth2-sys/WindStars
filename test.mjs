@@ -1,33 +1,9 @@
-import { chromium } from "playwright";
 import assert from "node:assert/strict";
-const b = await chromium.launch({
-  executablePath: process.env.CHROMIUM || "/usr/bin/chromium",
-  args: [
-    "--no-sandbox",
-    "--use-angle=swiftshader",
-    "--enable-unsafe-swiftshader",
-  ],
-});
+import {withBrowser, manual, ready} from "./tests/browser.mjs";
 const mobile = !!process.env.MOBILE;
-let page = await b.newPage({
-  viewport: mobile ? { width: 844, height: 390 } : { width: 1160, height: 720 },
-  hasTouch: mobile,
-  isMobile: mobile,
-});
-let errors = [];
-page.on("pageerror", (e) => {
-  errors.push(e.message);
-  console.log(e);
-});
-page.on("console", (m) => {
-  if (m.type() === "error") errors.push(m.text());
-  console.log(m.text().slice(-1400));
-});
-await page.addInitScript(() => {
-  const raf = window.requestAnimationFrame;
-  window.requestAnimationFrame = (fn) =>
-    fn.name === "animate" ? (window.tick = fn) : raf(fn);
-});
+await withBrowser(async page=>{
+  await manual(page);
+  const errors = [];
 const step = (n) =>
   page.evaluate((n) => {
     for (let i = 0; i < n; i++) debug.simulate(1 / 60);
@@ -64,7 +40,7 @@ async function shot(name) {
     }),
   );
   await page.screenshot({
-    path: "v02-shots/" + name + ".png",
+    path: "v03-shots/" + name + ".png",
     timeout: 100000,
   });
 }
@@ -73,20 +49,8 @@ const warp = (x, z, y) =>
     ([x, z, y]) => debug.game.warp(x, y ?? debug.ground(x, z), z, 0),
     [x, z, y],
   );
-try {
-  await page.goto("http://127.0.0.1:3100/", { timeout: 100000 });
-  await page.waitForFunction(
-    () => window.tick || document.body.innerText.includes("加载失败"),
-    null,
-    { timeout: 60000 },
-  );
-  console.log(
-    await page.evaluate(() => [
-      !!window.tick,
-      document.querySelector("#loading")?.innerText,
-    ]),
-  );
-  if (!(await page.evaluate(() => !!window.tick))) throw Error("load failed");
+  await page.goto("/", {timeout:120000});
+  await ready(page);
   const check = (k, v) => {
     console.log(v ? "PASS" : "FAIL", k);
     if (!v) errors.push(k);
@@ -308,6 +272,7 @@ try {
       "stored",
       await read(
         () =>
+          JSON.parse(localStorage.getItem("windstars.save.2")).unlocked.length === 7 &&
           JSON.parse(localStorage.getItem("wind-stars-v1")).open.length === 7,
       ),
     );
@@ -338,6 +303,8 @@ try {
     await scene("peak");
   }
   assert.deepEqual(errors, []);
-} finally {
-  await b.close();
-}
+}, {
+  viewport: mobile ? { width: 844, height: 390 } : { width: 1160, height: 720 },
+  hasTouch: mobile,
+  isMobile: mobile,
+});

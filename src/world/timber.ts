@@ -380,13 +380,15 @@ export function timberHouse(
   let opened = false,
     progress = 0,
     lit = true;
-  function toggleDoor(p: T.Vector3) {
-    if (
-      opened &&
+  function doorwayOccupied(p: T.Vector3) {
+    return (
+      p.y > origin.y - 1.72 && p.y < origin.y + 2.6 &&
       Math.abs(p.z - origin.z - 5.42) < 0.69 &&
       Math.abs(p.x - origin.x) < 1.69
-    )
-      return false;
+    );
+  }
+  function toggleDoor(p: T.Vector3) {
+    if (opened && doorwayOccupied(p)) return false;
     opened = !opened;
     return true;
   }
@@ -404,6 +406,8 @@ export function timberHouse(
     );
   }
   function tick(p: T.Vector3, dt: number) {
+    // Recheck during closing. A player can enter after the initial toggle.
+    if (!opened && progress > 0 && doorwayOccupied(p)) opened = true;
     const next = T.MathUtils.clamp(progress + (opened ? dt : -dt) * 2.55, 0, 1);
     if (next !== progress) {
       progress = next;
