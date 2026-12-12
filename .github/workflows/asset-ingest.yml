@@ -62,7 +62,32 @@ jobs:
           pathlib.Path('asset-tag.txt').write_text('asset-'+r['id']+'-'+r['sha256'][:12])
           print('Verified',r['filename'],total,h.hexdigest())
           PY
+      - name: Preserve verified source as temporary GitHub artifact
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: verified-source
+          path: verified-assets/
+          compression-level: 0
+          retention-days: 30
+          if-no-files-found: error
+      - name: Rebuild original WindStars glTF subset
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ "$(cat asset-tag.txt)" = "asset-quaternius-nature-standard-298f6732b872" ]; then
+            python3 tools/assets/rebuild_nature.py verified-assets/Stylized-Nature-MegaKit-Standard.zip WindStars_Quaternius_Nature_CC0_glTF.zip
+          fi
+      - name: Preserve exact reconstructed glTF archive
+        if: hashFiles('WindStars_Quaternius_Nature_CC0_glTF.zip') != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: windstars-nature-gltf
+          path: WindStars_Quaternius_Nature_CC0_glTF.zip
+          compression-level: 0
+          retention-days: 30
+          if-no-files-found: error
       - name: Publish verified asset without overwriting releases
+        continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
@@ -75,14 +100,8 @@ jobs:
           fi
           gh release create "$tag" verified-assets/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --title "WindStars verified CC0 asset: $tag" --notes "Candidate asset only. See PROVENANCE.json. Not a game release; no runtime integration."
           gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json tagName,assets,url
-      - name: Rebuild original WindStars glTF subset
-        shell: bash
-        run: |
-          set -euo pipefail
-          if [ "$(cat asset-tag.txt)" = "asset-quaternius-nature-standard-298f6732b872" ]; then
-            python3 tools/assets/rebuild_nature.py verified-assets/Stylized-Nature-MegaKit-Standard.zip WindStars_Quaternius_Nature_CC0_glTF.zip
-          fi
       - name: Publish exact reconstructed subset
+        continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
