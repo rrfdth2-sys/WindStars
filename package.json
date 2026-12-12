@@ -1,0 +1,44 @@
+{
+  "name": "wind-and-stars",
+  "version": "0.3.0",
+  "description": "",
+  "scripts": {
+    "test": "node test.mjs",
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build --base=./",
+    "preview": "vite preview",
+    "smoke": "node smoke.mjs",
+    "assets": "node tools/assets.mjs",
+    "prebuild": "npm run assets",
+    "predev": "npm run assets",
+    "audit:models": "node tools/audit.mjs",
+    "test:update": "node update-test.mjs",
+    "packs": "node tools/release.mjs build updates content/cloudridge-inn/pack.json content/cloud-harbor/pack.json content/cloud-harbor/next.json",
+    "test:protocol": "node tests/protocol.mjs",
+    "postbuild": "node tools/offline.mjs",
+    "serve:packs": "node tools/catalog-server.mjs",
+    "test:storage": "node tests/journal.mjs && node tests/saves.mjs",
+    "test:remote": "node tests/remote.mjs",
+    "test:world": "node tests/world.mjs",
+    "test:offline": "node tests/offline.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "type": "module",
+  "dependencies": {
+    "@dimforge/rapier3d-compat": "^0.17.3",
+    "meshoptimizer": "^0.22.0",
+    "three": "^0.180.0"
+  },
+  "devDependencies": {
+    "@gltf-transform/core": "^4.5.1",
+    "@gltf-transform/extensions": "^4.5.1",
+    "@types/three": "^0.180.0",
+    "basisu": "^1.16.3",
+    "playwright": "^1.66.0",
+    "prettier": "^3.10.2",
+    "typescript": "^5.9.3",
+    "vite": "^6.4.6"
+  },
+  "private": true
+}

@@ -3,12 +3,56 @@
 ## 已完成
 - 私有 GitHub 仓库创建；本次建立协作规范、路线与进度记录，并创建 develop 与四个专项分支。
 - 已导入并读回验证 docs/V03_MASTER_TASK.md（完整交接文档）。
-## 待导入（此时尚未入库）
-- WindStars-0.2-Review.zip：基线工程，先核对源码与许可证、构建命令。
+## 尚未收到的候选材料
 - wind-stars-modules.zip：动作/物理/风场/更新候选模块；此前会话记录核心 15 项测试通过，仍需复验及引擎联调。
 - TA_WindAndStars_Module.zip：技术美术候选模块；HLSL 参考需移植。
 - 神里绫华 Blender 工程仅作为技术研究参考，不导入或重新分发授权未明确的角色资产。
 ## 下一步
-Codex 额度恢复后，从 develop 导入基线，记录原始版本与哈希；优先完成更新架构和 V0.3.1 示范包。逐项审查候选模块，避免覆盖现有工程；运行测试并记录实际结果。
+在导入分支完成验证后优先完成更新架构和 V0.3.1 示范包。逐项审查候选模块，避免覆盖现有工程；运行测试并记录实际结果。
 ## 交接规则
 每次独立提交记录 commit、已完成、测试证据、未完成、阻塞和恢复位置。
+
+## S0 · 12 月 12 日
+
+- 基于 develop@f5043d1 的 feature/import-v03-workspace。以 git log -1 和 GitHub PR 获取当前 SHA。见 docs/IMPORT.md 和 docs/LOCAL_CHECKPOINT.md。
+- 已导入至本地 667aac1 的游戏代码和测试。npm ci、npm run build、npm run smoke 通过。checks/s0.txt 为 12 帧 SwiftShader 低档测试，平均 538.74 ms，不能用于判断荣耀手机性能。
+- 原型 node update-test.mjs 完成两版浮岛的安装、碰撞、采集、损坏拒绝、重启与回滚，见 checks/prototype.txt。原型未满足正式内容协议和二层建筑验收。
+- 风险包括原型 localStorage 的容量、缺少正式迁移机制和真机验证。保留 wind-stars-v1 数据和旧 ID。安卓签名仅在本地使用。
+- 下一步从 src/content.ts、src/expansion.ts 开始实现正式 worldId=windstars 的存档、清单、原子切换与双层云岭驿站。恢复时先 git status --short && git log -5 --oneline，再读 docs/V03_MASTER_TASK.md，按最近阶段复测。
+- checks/import.txt 中，干净目录重建通过。GLB、Basis 两份转码器 SHA-256 一致，构建产物与工作区 667aac1 逐文件一致。
+
+## S1a · 内容契约和离线工具
+- 分支 feature/worldcore-content 从 develop 快进至导入 PR #1 的 a7f7919。原型保留至新加载器完成。协议 1、worldId windstars、核心 0.3.0。
+- src/core/protocol.ts 用纯 UTF-8 JSON 容器、逐文件校验和显式类型注册。tools/release.mjs 构建三份独立示例，updates 目录与基座分发目录隔离。没有发布在线服务。
+- npm run packs、npm run test:protocol 和两包联合 check 通过，检查记录在 checks/protocol.txt。覆盖哈希、越界路径、未知指令、依赖环、版本和地块冲突。
+- 下一步在 src/core 实现 IndexedDB 的版本槽、激活确认及恢复、旧存档稳定映射。前端尚未切换到正式协议。
+
+## S1b · 事务存储
+- feature/worldcore-content，PR #2，上一检查点 8f63569。src/core/library.ts 增加带版本指针、代际校验、首次启动试运行和回滚的 IndexedDB 存储。
+- tsc --noEmit、node tests/journal.mjs 通过，checks/journal.txt 有 12 条浏览器断言。测试在载入模块后禁用网络，模拟已登记的新版本启动中断、显式加载失败、磁盘数据截断和并发安装。此处尚未验证完整游戏离线启动。
+- 继续实现存档与在线目录，随后接入页面和正式扩展场景。保留旧存档键并先备份。
+
+## S1c · 存档架构
+- feature/worldcore-content，PR #2，上一检查点 f0c9824。src/core/save.ts 以 schema 2 存储稳定地点、星光、任务、局部位置、配置、时钟、扩展集合。旧数据先原文备份，v1 映射供兼容。
+- node tests/saves.mjs 在 Chromium 通过 9 项断言，见 checks/saves.txt。首测发现迁移与重读的序列化顺序不一致，现已在首次迁移前完成同一套规范化。验证重复启动、过期页面写入、导入前快照、损坏拒绝。
+- 下一步完成目录来源验证、Range 恢复、离线缓存、二层建筑并接入单一游戏循环。此提交为独立接口测试，不代表 Android 验收。
+
+## S1d · 内容分发
+- PR #2，上一检查点 0bf453f。引入 P-256 签名目录、受限同源相对文件、IndexedDB 分段暂存、ETag 与字节范围校验。新增 npm run serve:packs 与生产离线缓存生成脚本。
+- npm run test:remote 通过。见 checks/remote.txt。真实本机请求 bytes=113- 返回 206，过期 ETag 返回 200，内容哈希与目录签名篡改均拒绝。仅 localhost 验证，未发布或配置正式服务。
+- 下一步接入 UI、场景和 SW 注册，在正式入口做安装、走上二楼与重启回滚验证。
+
+## S1e · 建筑组件
+- PR #2，上一检查点 f9b40d9。src/world/timber.ts 提供坡屋面、阳台、原木结构、双扇门、阅信桌和 18 级楼梯。地形和植被预留固定地块。
+- node tests/timber.mjs 在 Chromium + Rapier 运行。首测右转时台阶挡路，平台加宽 0.8 米后通过，见 checks/timber.txt。两层实走位置相差约 0.02 米，高差 3.60 米，楼面查询 8.90 米。
+- 下一步将此组件和世界存储接入游戏主场景，做正式协议端到端测试。
+
+## S1f · 正式加载器接入
+- PR #2，上一检查点 fa5b4cd。游戏使用 WorldCore、协议 1 和新存储，保留朝云、暮云两个星核的旧进度映射。交接前的单键开发包被正式 .wind.json 取代，原型仍可在导入 PR #1 查询。
+- npm run build、node tests/world.mjs、node tests/offline.mjs 通过。实走开门、上楼、取信、读档、备份、卸载回基座、重装均通过，checks/world.txt。首测发现出生点冲突和低台阶误触攀爬，已修复。checks/offline.txt 验证正式浏览器壳缓存完成后断网重载、安装、重启和卸载。分阶段测试的较早构建随后修复了停步和重载时的高度累加，发行前需最终回归。
+- Android WebView 通过受限消息端口导出存档或照片到用户选定的文档，未申请网络和存储权限。checks/android-s1.txt 核对签名和编译资产。该工作区 V0.2 与 S1 使用同一临时测试证书，版本码 2→3。未做真机验证，禁止提交密钥。
+- 下一步完成 npm run test:update 与 A01–A06 汇总。S2 规划村庄到矿洞和星落峰的可玩路径。
+
+## S1 完成 · A01–A06
+- feature/worldcore-content，PR #2，运行时提交 c660057。npm run test:update 在真实 Chromium 通过 0.3.1 → 0.3.2 → 回滚 → 卸载 → 重装，保留两星核记录。证据 checks/upgrade.txt。更早的各项测试及限制见 docs/ACCEPTANCE.md。
+- 下一步 S2 在独立分支从 develop 快进至本阶段，并把永久村屋、森林门后的矿洞、三维遗迹、可乘移动平台和山顶空路接入 WorldCore。先测通实际路径与层级恢复，再继续 S3。

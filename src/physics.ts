@@ -1,0 +1,233 @@
+import R from "@dimforge/rapier3d-compat";
+import * as T from "three";
+import { height, islands, clamp, hypot, sin, cos } from "./land";
+import { blockers } from "./nature";
+export const step = 1 / 60;
+const V = T.Vector3,
+  C = R.ColliderDesc;
+export const initPhysics = () => R.init();
+export class Physics {
+  world = new R.World({ x: 0, y: -9.81, z: 0 });
+  body = this.world.createRigidBody(R.RigidBodyDesc.kinematicPositionBased());
+  capsule = this.world.createCollider(C.capsule(0.56, 0.3), this.body);
+  controller = this.world.createCharacterController(0.012);
+  chunks = new Map<string, R.Collider[]>();
+  props: {
+    body: R.RigidBody;
+    mesh: T.Object3D;
+    old: T.Vector3;
+    rot: T.Quaternion;
+  }[] = [];
+  sleeping = new Set<R.RigidBody>();
+  center = "";
+  grounded = true;
+  wall = false;
+  constructor() {
+    const k = this.controller;
+    this.world.timestep = step;
+    k.enableSnapToGround(0.31);
+    k.enableAutostep(0.32, 0.22, false);
+    k.setMaxSlopeClimbAngle(0.88);
+    k.setMinSlopeSlideAngle(0.92);
+    k.setCharacterMass(49);
+    k.setApplyImpulsesToDynamicBodies(true);
+    for (const [x, z, y, r] of islands)
+      this.world.createCollider(
+        C.cylinder(0.31, r).setTranslation(x, y - 0.31, z),
+      );
+    this.world.createCollider(
+      C.cylinder(0.1, 8).setTranslation(130, height(130, -142) - 0.05, -142),
+    );
+  }
+  disc(x: number, y: number, z: number, r: number, h: number) {
+    return this.world.createCollider(C.cylinder(h, r).setTranslation(x, y, z));
+  }
+  box(
+    x: number,
+    y: number,
+    z: number,
+    w: number,
+    h: number,
+    d: number,
+    yaw = 0,
+  ) {
+    return this.world.createCollider(
+      C.cuboid(w / 2, h / 2, d / 2)
+        .setTranslation(x, y, z)
+        .setRotation({ x: 0, y: sin(yaw / 2), z: 0, w: cos(yaw / 2) }),
+    );
+  }
+  stream(p: T.Vector3) {
+    const a = Math.floor(p.x / 32),
+      b = Math.floor(p.z / 32);
+    if (this.center === a + "," + b) return;
+    this.center = a + "," + b;
+    const keep = new Set<string>();
+    for (let i = a - 1; i <= a + 1; i++)
+      for (let j = b - 1; j <= b + 1; j++) {
+        const key = i + "," + j;
+        keep.add(key);
+        if (this.chunks.has(key)) continue;
+        const x = i * 32,
+          z = j * 32,
+          values = new Float32Array(33 * 33);
+        for (let u = 0; u <= 32; u++)
+          for (let v = 0; v <= 32; v++)
+            values[33 * u + v] = height(x + u, z + v);
+        const list = [
+          this.world.createCollider(
+            C.heightfield(32, 32, values, {
+              x: 32,
+              y: 1,
+              z: 32,
+            }).setTranslation(x + 16, 0, z + 16),
+          ),
+        ];
+        for (const [u, v, r, lo, hi] of blockers)
+          if (u >= x && u < x + 32 && v >= z && v < z + 32)
+            list.push(
+              this.world.createCollider(
+                C.cylinder((hi - lo) / 2, r).setTranslation(
+                  u,
+                  (hi + lo) / 2,
+                  v,
+                ),
+              ),
+            );
+        this.chunks.set(key, list);
+      }
+    for (const [key, list] of this.chunks)
+      if (!keep.has(key)) {
+        list.forEach((c) => this.world.removeCollider(c, false));
+        this.chunks.delete(key);
+      }
+    this.world.updateSceneQueries();
+  }
+  canStand(p: T.Vector3) {
+    this.stream(p);
+    if (Math.abs(this.surface(p.x, p.y, p.z) - p.y) > 0.42) return false;
+    let free = true;
+    this.world.intersectionsWithShape(
+      new V(p.x, p.y + 0.92, p.z),
+      { x: 0, y: 0, z: 0, w: 1 },
+      new R.Capsule(0.545, 0.289),
+      () => {
+        free = false;
+        return false;
+      },
+      undefined,
+      undefined,
+      this.capsule,
+    );
+    return free;
+  }
+  warp(p: T.Vector3) {
+    this.stream(p);
+    this.body.setTranslation(new V(p.x, p.y + 0.89, p.z), true);
+    this.world.step();
+  }
+  addProp(mesh: T.Object3D, kind: number) {
+    const b = this.world.createRigidBody(
+      R.RigidBodyDesc.dynamic()
+        .setTranslation(...mesh.position.toArray())
+        .setCcdEnabled(true)
+        .setLinearDamping(0.22),
+    );
+    this.world.createCollider(
+      (kind === 0
+        ? C.cuboid(0.46, 0.46, 0.46)
+        : kind === 1
+          ? C.cylinder(0.59, 0.41)
+          : C.ball(0.42)
+      )
+        .setMass([5, 8, 21][kind])
+        .setFriction([0.72, 0.53, 0.9][kind])
+        .setRestitution([0.12, 0.24, 0.38][kind]),
+      b,
+    );
+    this.props.push({
+      body: b,
+      mesh,
+      old: mesh.position.clone(),
+      rot: mesh.quaternion.clone(),
+    });
+  }
+  impulse(p: T.Vector3, r: number, power: number) {
+    for (const { body } of this.props) {
+      let v = new V().copy(body.translation()).sub(p),
+        f = 1 - v.length() / r;
+      if (f > 0) {
+        v.y = 0.9;
+        body.applyImpulse(v.normalize().multiplyScalar(power * f), true);
+        body.applyTorqueImpulse(
+          new V(0.08 * power * f, 0, 0.12 * power * f),
+          true,
+        );
+      }
+    }
+  }
+  move(p: T.Vector3, vel: T.Vector3, time: number) {
+    this.stream(p);
+    for (const { body, old, rot, mesh } of this.props) {
+      old.copy(body.translation());
+      rot.copy(body.rotation());
+      mesh.visible = old.distanceToSquared(p) < 72 ** 2;
+      if (old.distanceToSquared(p) > 27 ** 2) {
+        if (!body.isSleeping()) body.sleep();
+        this.sleeping.add(body);
+        continue;
+      }
+      if (this.sleeping.delete(body)) body.wakeUp();
+      if (body.isSleeping()) continue;
+      const wind = sin(time + old.x * 0.2);
+      body.applyImpulse(new V(wind * 0.012, 0, 0), true);
+      if (old.y < 0.46 && height(old.x, old.z) < 0) {
+        const drag = new V().copy(body.linvel()).multiplyScalar(-3);
+        drag.y += clamp(0.5 - old.y, 0, 1.6) * 20;
+        body.applyImpulse(drag.multiplyScalar(body.mass() * step), true);
+      }
+    }
+    const k = this.controller;
+    k.computeColliderMovement(this.capsule, vel.clone().multiplyScalar(step));
+    let d = k.computedMovement();
+    this.wall = false;
+    for (let i = 0; i < k.numComputedCollisions(); i++) {
+      let hit = k.computedCollision(i);
+      // A low stair riser is a walking contact, not a climbable wall.
+      if (hit && Math.abs(hit.normal1.y) < 0.56 && hit.witness1.y > p.y + 0.32)
+        this.wall = true;
+    }
+    this.grounded = k.computedGrounded() && vel.y <= 0;
+    this.body.setNextKinematicTranslation(
+      new V().copy(this.body.translation()).add(d),
+    );
+    this.world.step();
+    p.copy(this.body.translation());
+    p.y -= 0.86;
+    if (vel.y > 0 && d.y < vel.y * step * 0.25) vel.y = 0;
+    if (this.grounded) vel.y = 0;
+  }
+  draw(alpha: number) {
+    for (let { body, mesh, old, rot } of this.props) {
+      mesh.position.lerpVectors(old, body.translation(), alpha);
+      mesh.quaternion
+        .copy(rot)
+        .slerp(new T.Quaternion().copy(body.rotation()), alpha);
+    }
+  }
+  ray(p: T.Vector3, d: T.Vector3, length: number) {
+    return (
+      this.world.castRay(
+        new R.Ray(p, d),
+        length,
+        true,
+        undefined,
+        undefined,
+        this.capsule,
+      )?.timeOfImpact ?? length
+    );
+  }
+  surface(x: number, y: number, z: number) {
+    return y + 0.62 - this.ray(new V(x, y + 0.62, z), new V(0, -1, 0), 1.3);
+  }
+}

@@ -1,0 +1,58 @@
+
+added 39 packages in 2s
+
+> wind-and-stars@0.3.0 prebuild
+> npm run assets
+
+
+> wind-and-stars@0.3.0 assets
+> node tools/assets.mjs
+
+40520 26 28
+120612 22266
+
+> wind-and-stars@0.3.0 build
+> tsc --noEmit && vite build --base=./
+
+vite v6.4.6 building for production...
+transforming...
+✓ 33 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                          7.31 kB │ gzip:   2.79 kB
+dist/assets/index-DJ7QBole.css           7.59 kB │ gzip:   2.59 kB
+dist/assets/index-DRwNh5Ig.js           71.22 kB │ gzip:  31.61 kB
+dist/assets/three-hLagNeyT.js          698.20 kB │ gzip: 187.59 kB
+dist/assets/rapier-wasm-DtoftTa9.js  2,403.95 kB │ gzip: 890.08 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 2.25s
+public/liora.glb: OK
+public/pavilion-far.glb: OK
+public/pavilion.glb: OK
+public/basis/basis_transcoder.js: OK
+public/basis/basis_transcoder.wasm: OK
+
+> wind-and-stars@0.3.0 audit:models
+> node tools/audit.mjs
+
+liora 40520 vertices, 75876 triangles
+26 joints [
+  'idle',    'walk',   'run',
+  'sprint',  'start',  'brake',
+  'turn',    'jump',   'air',
+  'fall',    'land',   'hard',
+  'climb',   'swim',   'glide',
+  'flight',  'slash1', 'slash2',
+  'slash3',  'slash4', 'charge',
+  'heavy',   'plunge', 'wind',
+  'frost',   'hit',    'dodge',
+  'recover'
+]
+Blended vertices 7554 max weight error 2.9802322387695312e-8
+pavilion 30572 vertices, 40204 triangles
+pavilion-far 30572 vertices, 7422 triangles
+PASS dist identical to 667aac1
