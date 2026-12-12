@@ -2,7 +2,7 @@
 核对日期：2026-12-12（北京时间）。项目管理快照；不是所有 AI 本地工作树的实时视图。每个已完成状态均限定验收层级。
 ## 当前决策
 - 原创二次元日式幻想3D观景、自由探索优先：自然风景、建筑、植被、光影、天气、动作/飞行、摄影与轻量探索。暂不扩展复杂战斗、经济、背包、角色养成或强制主线。
-- 用户要求准备原 Codex 任务恢复，实际额度状态与其未提交工作未知。Claude 额度耗尽，由管理AI接手C02，已在隔离分支实现修订并接入；离线/性能延期至可玩切片完成。
+- Codex 已在独立分支 feature/exploration-route 继承 C02@8ab8ca3，未合并到 develop。其他本地工作树状态 UNKNOWN。
 - 不为候选数量而扩展范围。目标是精修出生点周边约200米并形成村庄、森林、山顶、天空岛的探索路线；V0.3.1 风景探索体验版仅为建议交付名，非正式发行。
 - 用户明确要求：符合游戏风格才使用，不符合则不用，不强行融合已购入/下载/入库素材。具体资产准入规则见 CODEX_START_HERE.md；候选库存不等于运行时选用清单。
 ## 基线和阶段
@@ -12,37 +12,37 @@
 | S0 导入 | 有既有验证记录，待合并 | PR #1；feature/import-v03-workspace@a7f7919c1f16086a45252aed6fc29b8885025317 | 审核与S1共同历史 |
 | S1 更新、存档、云岭驿站 | 既有A01–A06浏览器PASS，真机NOT RUN，待合并 | PR #2；feature/worldcore-content@b3f920dd5286b533e8164195d06459fb7ce1522a；该分支docs/ACCEPTANCE.md、checks/ | 优先作候选适配基线，复验后决定合并 |
 | 另一路WorldCore | 稳定区域/ID候选，有历史测试；与S1分叉 | feature/v03-world-core@672cc45eedeacd1368763af9e2dbbaad56614d40 | Codex比较重叠和有效差异；不双重实现 |
-| S2 立体空间 | 尚无确认的新集成提交 | 两个核心分支最新远端状态 | 基线统一后打通最小探索路线 |
-| S3 美术、动画 | 有候选资源，集成NOT RUN | G01、C01、Nature、G02状态如下 | 精修一处场景及角色动作 |
+| S2 立体空间 | 七站无传送及跨更新包存档 PASS | [PR #3](https://github.com/rrfdth2-sys/WindStars/pull/3) · feature/exploration-route@88113ee6dcf01e62fb6ae946e20bddb6e5924077，checks/s2.md | 后续再扩地下与可乘平台 |
+| S3 美术、动画 | C01、G01、茶棚与星庭接入，修正树冠层级和古镇遮挡 | tests/presentation.mjs、tests/scenery.mjs | 真机与实景美术复核 |
 | S4 天气、光照 | 候选阶段，游戏验收NOT RUN | G01 / 后续环境模块 | 单一时间天气状态与渲染循环 |
 | S5 高级渲染、性能 | 未确认完成 | 原总任务书 | 能力检测、降级、真机测量 |
-| S6 打包与发行 | 未完成 | A07–A17 尚未整体验收 | 全回归、安卓实测与存档升级 |
+| S6 打包与发行 | S2 测试 APK 版本码 4，v2/v3 验签通过，与 S1 同证书 | feature/exploration-route，checks/s2.md | 安卓真机覆盖安装 NOT RUN，未正式发行 |
 ## 并行任务与资源进度
 | ID | 负责人 | 当前状态 | 证据 / 位置 | 下一步 |
 |---|---|---|---|---|
-| F01 QA | 免费GPT | 已入库，静态初审；游戏回归NOT RUN | WindStars_AI_Resources.zip/F01_QA | 复验楼层、门、楼梯、存档和缺包 |
+| F01 QA | 免费GPT / Codex | 门、楼梯、阁楼重载及导入、云港与驿站双向隔离 PASS | tests/f01-*.mjs | 保留断言，真机待复查 |
 | F01 Gameplay | 免费GPT | 未确认独立交付入库 | F02原报告引用F01接口，不能替代实际文件 | 查找旧交付，避免重复对话实现 |
 | F02-01 NPC | 免费GPT | 独立7/7 PASS，待集成 | candidates/f02-exploration | 保留2名可选原创NPC，与F01择一复用 |
-| F02-02 发现/探索 | 免费GPT | 独立13/13 PASS，待集成 | 同上 | 真实区域、层级及可达性 |
-| F02-03 摄影 | 免费GPT | 独立9/9 PASS，待集成 | 同上 | 接现有镜头与UI，验证恢复 |
+| F02-02 发现/探索 | 免费GPT / Codex | 分段及无传送全程 PASS，月门和七站共用 SaveBook.visits | tests/route.mjs、tests/journey.mjs | 手机真机复验 |
+| F02-03 摄影 | 免费GPT / Codex | 选取 guideLines，手机构图线与隐藏 PASS | src/exploration/guides.ts | 沿用宿主相机 |
 | F02-04 提示/标记/收集 | 免费GPT | 独立8/8 PASS，待集成 | 同上 | 地图投影、遮挡与独立存档 |
 | F02-05 测试 | 免费GPT/管理AI | 本轮37/37 PASS | npm test；Node22.16.0、TS5.8.3；a5f6c244de4f6051e020e2f45b57a0c7c2113167 | 精确TS5.9.3及游戏端复测NOT RUN |
-| F03-01~05 音效 | 免费GPT/管理AI | 独立复验38/38 Node + 10/10 Chromium PASS；已入库，无正式音频 | candidates/f03-audio；npm test、npm run test:browser | 保留旧正常音效；审查合法风格匹配素材，Codex共享总线适配；真机NOT RUN |
-| G01 NPR | Gemini | 已入库候选，未集成 | AI Resources ZIP/G01_NPR | 验证Three.js版本与真实渲染，测试人物不作正式模型 |
+| F03-01~05 音效 | 免费GPT / Codex | 区域混音及距离脚步已接到唯一 AudioContext | src/sound、src/audio.ts、tests/presentation.mjs | 保留合成音乐，待授权素材试听 |
+| G01 NPR | Gemini / Codex | 软三阶、暖色明暗边界及轮廓光随宿主日照，Three 0.180 Chromium PASS | src/character.ts、src/sky.ts | 无分区材质，不套用脸部 SDF |
 | G02 环境 | Gemini | 历史有交付文件名，未确认当前仓库入库与测试 | 待核对WindStars_G02_Environment.zip | 先验收已有文件，不重造 |
 | G03 场景布局 | Gemini | 建议待执行，活动工作树未知 | 计划：村庄、森林、山地；优先复用自然/建筑资产 | 先确认G02范围；完成一个精细可用场景 |
-| C01 动作/IK | Claude | 已入库候选；历史15项单测PASS，宿主适配NOT RUN | AI Resources ZIP/C01_Animation | 额度恢复后择优复用；不新建循环 |
+| C01 动作/IK | Claude / Codex | WingRig 接入单根翼骨，C02 游泳相位与侧倾，保留原 IK 和 Mixer | src/animation/wings.ts、src/character.ts | 接地与翼膜仍需美术复审 |
 | D01 空间模块 | DeepSeek | 暂无经核实交付；不优先使用 | 旧并行任务书 | 先核对现有S1建筑，不重造 |
 | TA 参考 | 技术美术 | 已入库参考；未适配 | AI Resources ZIP/TA_Reference | 许可逐项确认，按WebGL移植 |
 | A01 Nature | 管理AI | glTF Release 已核实存在 | asset-quaternius-nature-gltf-e471872c817b；43,347,603 bytes；CC0 | 只选需要的模型，授权/运行时/手机复验NOT RUN |
 | A02 Village | 管理AI | Release已核实上传；原始ZIP及375文件内容校验PASS | asset-quaternius-medieval-village-gltf-e60dea67c10f；55,889,551 bytes；176模型 | 仅按需加载，渲染/碰撞/真机NOT RUN |
 | PM 自动入库 | 管理AI | 第三次云端发布PASS，已核实Release及附件 | 99d3304；runs/48992591129 | 后续使用原始ZIP哈希和已审核内容摘要；不重复下载 |
 | A03 音效素材 | 管理AI | 复跑成功；3/4候选下载（森林、草/石脚步、木脚步），雨声超600秒审查上限拒绝；全部待试听 | run 48994400160 / artifact 16624719296；docs/AUDIO_ASSET_REVIEW.md | 更换或审查长雨声来源；试听、解包/预算/授权验证后才正式发布 |
-| C02 运动物理 | 管理AI接手Claude | S1 独立分支已接入；构建、19项数学边界、5项真实宿主物理及驿站/存档回归PASS | feature/c02-traversal-integration@8ab8ca316793b5ed5009a5f542287f810e16c540；run 49000162429 | Codex核对工作树并择优接入；完整操控/Android NOT RUN，不重复开发 |
+| C02 运动物理 | 管理AI / Codex | 继承 8ab8ca3，俯冲惯性回归已修复，19数学、5真实物理、41桌面 PASS | src/game.ts、src/traversal/ | 安卓实机 NOT RUN |
 ## 当前执行顺序
-1. Codex恢复：优先读 docs/CODEX_RESUME.md，调用已入库资源；G02/F01 Gameplay未确认，BGM音频本体未发布；不重复开发。
-2. Codex额度恢复：读CODEX_START_HERE.md，核对实际分支；统一S1基线，优先核对C02集成提交与CI，复验F01，然后分批适配F02、C01、G01、F03、环境资源。每一批保留可运行基线。
-3. 先验收一条精细观景路线，再增加地图面积。构建/独立测试/集成/真机分别记录，禁止以软件渲染数据冒充手机性能。
+1. 2026-12-12 Codex 已核对 S1 和 C02，完成首条七站路线。PR #3 头提交已复验 FAST=1 npm test 41、MOBILE=1 FAST=1 npm test 7、node tests/journey.mjs 七站无传送 PASS。恢复先看 feature/exploration-route 的 DEVELOPMENT_PROGRESS.md 与 checks/s2.md，再按需读源码。
+2. 优先真机复验路线、触控及 S1 存档覆盖升级。继续石廊纵深和环境美术。G02、F01 Gameplay 仍未确认，保留合成音乐。
+3. 保留单一物理、动画、渲染与存档宿主。软件渲染不用于推断手机性能。
 ## 断点更新规则（每次任务完成或中断）
 每完成一轮规划、模块交付、阶段验收或任务中断时备份；更新对应任务行，不堆叠重复历史。必要的历史证据放所属分支进度文档或测试目录；本总账只保存简明状态与链接。记录日期、负责人、任务ID、实际工作分支和Commit SHA、完成项、变更文件、真实命令及PASS/FAIL/NOT RUN、阻塞、下一条可执行动作、资源路径/依赖。任何一方未提交的本地任务状态标UNKNOWN；不要推断其完成，也不要覆盖他人代码。写入前读取当前版本，写入后读回核验。若无写权限，输出精简交接记录供用户转交。
 ## 新窗口最短恢复指令

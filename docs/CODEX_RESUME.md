@@ -1,4 +1,8 @@
 # Codex final handoff / 按需恢复
+
+## 最新恢复点 · S2 已提交
+2026-12-12，Codex。游戏在 feature/exploration-route@88113ee6dcf01e62fb6ae946e20bddb6e5924077，[PR #3](https://github.com/rrfdth2-sys/WindStars/pull/3) 待审，包含 S1 和已修订 C02 的历史。先看游戏分支的 DEVELOPMENT_PROGRESS.md 和 checks/s2.md。S1、C02、F01 回归、C01 翼骨、F02 发现和构图线、F03 混音、G01 角色光照与七站路线已经接入，不要按下文旧顺序重做。APK 同证书版本码 4 已验签。待安卓真机覆盖升级、路线和音画体验验收。保留原工作树与存档，继续深入石廊及立体空间。下方为先前交接背景。
+
 本次授权：用户要求接管 Claude C02 修订并接入、集中整理资源、供原 Codex 任务恢复。不是自动合并批准。
 ## 最短路径（在原工作树）
 1. git status -sb；保留未提交成果；git log -5 --oneline。不要 reset/clean/switch 覆盖。
