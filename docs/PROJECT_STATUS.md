@@ -38,7 +38,7 @@
 | A02 Village | 管理AI | Release已核实上传；原始ZIP及375文件内容校验PASS | asset-quaternius-medieval-village-gltf-e60dea67c10f；55,889,551 bytes；176模型 | 仅按需加载，渲染/碰撞/真机NOT RUN |
 | PM 自动入库 | 管理AI | 第三次云端发布PASS，已核实Release及附件 | 99d3304；runs/48992591129 | 后续使用原始ZIP哈希和已审核内容摘要；不重复下载 |
 | A03 音效素材 | 管理AI | 复跑成功；3/4候选下载（森林、草/石脚步、木脚步），雨声超600秒审查上限拒绝；全部待试听 | run 48994400160 / artifact 16624719296；docs/AUDIO_ASSET_REVIEW.md | 更换或审查长雨声来源；试听、解包/预算/授权验证后才正式发布 |
-| C02 运动物理 | Claude | 用户调整方向，待转交；未开工、未验收 | docs/C02_TRAVERSAL_PHYSICS.md | 独立飞行/滑翔/水体运动、Rapier适配及测试；不改核心 |
+| C02 运动物理 | Claude/管理AI | 原始候选已归档；本地数学14/14 PASS，源码严格类型通过；2个复现缺陷，暂缓集成 | candidates/c02-traversal；INTAKE_REVIEW.md | 真实Rapier双版本云端复验待核实；补起飞、非有限输入、生命周期、宿主接口及碰撞测试 |
 ## 当前执行顺序
 1. Codex暂停期：A02已解决；管理AI核查G02交付，Gemini继续不重叠场景任务；F03已复验入库，按需补齐合法音频素材。避免启动复杂新功能。
 2. Codex额度恢复：读CODEX_START_HERE.md，核对实际分支；统一S1基线，复验F01，然后分批适配F02、C01、G01、F03、环境资源。每一批保留可运行基线。

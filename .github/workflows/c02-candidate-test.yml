@@ -1,0 +1,45 @@
+name: C02 traversal candidate verification
+on:
+  push:
+    branches: ['handoff/ai-resources']
+    paths: ['candidates/c02-traversal/**', '.github/workflows/c02-candidate-test.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - rapier: '0.14.0'
+            typescript: '5.7.2'
+          - rapier: '0.17.3'
+            typescript: '5.9.3'
+    defaults:
+      run:
+        working-directory: candidates/c02-traversal
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install exact test dependencies
+        id: deps
+        env:
+          RAPIER_VERSION: ${{ matrix.rapier }}
+          TS_VERSION: ${{ matrix.typescript }}
+        run: |
+          npm pkg set "devDependencies.@dimforge/rapier3d-compat=$RAPIER_VERSION" "devDependencies.typescript=$TS_VERSION"
+          npm install --ignore-scripts --package-lock=false --no-audit --no-fund
+          node --version
+          npm ls --depth=0
+      - name: Typecheck original candidate
+        if: steps.deps.outcome == 'success'
+        run: npm run typecheck
+      - name: Math tests
+        if: always() && steps.deps.outcome == 'success'
+        run: npm run test:math
+      - name: Real Rapier tests
+        if: always() && steps.deps.outcome == 'success'
+        run: npm run test:rapier

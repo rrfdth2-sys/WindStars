@@ -59,3 +59,6 @@ Read docs/CODEX_START_HERE.md first and docs/PROJECT_STATUS.md for the current c
 - 原包 WindStars_F03_Audio.zip SHA256 9c2b2e162efca9d198c519d31cd7df55cfad08c274f02fa8f18f603b73a31ab3，CRC PASS。候选目录 candidates/f03-audio/；12个原始源码/测试/配置/空清单文件Git blob哈希全匹配，新增简明交接与本轮验证说明。原ZIP、原详细文档及历史日志不另行存入仓库。
 - 本轮实际 npm test 38/38 PASS；npm run test:browser 10/10 PASS；Node22.16.0、TS5.8.3、真实headless Chromium。测试静音缓冲、关闭手势限制，不是正式音效/移动端验收。精确TS5.9.3、真实素材/听感、主工程及真机 NOT RUN。
 - 原项目已有环境/脚步音；共享AudioContext与单一循环，保留现有正常功能至替代验收，不重复播放。无正式音频资产；后续风格、授权、文件体积与解码内存限制需审核。未修改核心代码。
+
+## C02 原始候选（2026-12-13）
+16文件原始blob匹配，原ZIP SHA256 9dfc9683a399eb6f0d47e74e20cddc4ccf1ea2937dd9e7c04ebc23ef3c193683；本地严格源码类型检查及14项数学复跑PASS；真实Rapier本地因DNS缺依赖NOT RUN，双版本CI待核实。起飞及异常风速缺陷已复现；详见 candidates/c02-traversal/INTAKE_REVIEW.md。仅候选归档，不动核心。

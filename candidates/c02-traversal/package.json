@@ -1,0 +1,18 @@
+{
+  "name": "windstars-c02-traversal",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "tsx --test test/physics.test.ts test/rapier.test.ts",
+    "test:math": "tsx --test test/physics.test.ts",
+    "test:rapier": "tsx --test test/rapier.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@dimforge/rapier3d-compat": "0.14.0",
+    "@types/node": "22.10.0",
+    "tsx": "4.19.2",
+    "typescript": "5.7.2"
+  }
+}
