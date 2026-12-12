@@ -41,3 +41,8 @@
 - PR #2，上一检查点 0bf453f。引入 P-256 签名目录、受限同源相对文件、IndexedDB 分段暂存、ETag 与字节范围校验。新增 npm run serve:packs 与生产离线缓存生成脚本。
 - npm run test:remote 通过。见 checks/remote.txt。真实本机请求 bytes=113- 返回 206，过期 ETag 返回 200，内容哈希与目录签名篡改均拒绝。仅 localhost 验证，未发布或配置正式服务。
 - 下一步接入 UI、场景和 SW 注册，在正式入口做安装、走上二楼与重启回滚验证。
+
+## S1e · 建筑组件
+- PR #2，上一检查点 f9b40d9。src/world/timber.ts 提供坡屋面、阳台、原木结构、双扇门、阅信桌和 18 级楼梯。地形和植被预留固定地块。
+- node tests/timber.mjs 在 Chromium + Rapier 运行。首测右转时台阶挡路，平台加宽 0.8 米后通过，见 checks/timber.txt。两层实走位置相差约 0.02 米，高差 3.60 米，楼面查询 8.90 米。
+- 下一步将此组件和世界存储接入游戏主场景，做正式协议端到端测试。

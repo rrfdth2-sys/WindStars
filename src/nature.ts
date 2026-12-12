@@ -1,3 +1,4 @@
+import { reserved } from "./land";
 import * as T from "three";
 import { rand, height, path, cos, sin, PI, hypot, clamp } from "./land";
 import { time, day } from "./sky";
@@ -144,6 +145,7 @@ export function nature(scene: T.Scene) {
     if (
       y < 1 ||
       y > 58 ||
+      reserved(x, z, 3) ||
       hypot(x - 38, z - 76) < 18 ||
       hypot(x + 144, z + 25) < 9 ||
       hypot(x, z - 89) < 12 ||
@@ -319,6 +321,7 @@ varying vec3 v;uniform float day;void main(){gl_FragColor=vec4(v*mix(vec3(.21,.2
         y = height(x, z),
         p = path(x, z);
       if (
+        reserved(x, z) ||
         hypot(x - 38, z - 76) < 15 ||
         hypot(x - 130, z + 142) < 8 ||
         y < 0.58 ||

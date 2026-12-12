@@ -1,3 +1,4 @@
+import { plots } from "./core/protocol";
 import * as T from "three";
 export const { sin, cos, exp, hypot, abs, max, min, PI } = Math;
 let seed = 287;
@@ -48,6 +49,14 @@ function rawHeight(x: number, z: number) {
         max(0, d - 210) * 0.23)
   );
 }
+// Permanent surveyed plots. The same footprint remains when an inn is uninstalled.
+const lots = Array.from(plots.values());
+export function reserved(x: number, z: number, pad = 0) {
+  for (const lot of lots)
+    if (abs(x - lot.x) < 7.4 + pad && abs(z - lot.z - 0.8) < 7.1 + pad)
+      return true;
+  return false;
+}
 const peak = rawHeight(130, -142) + 2;
 export function height(x: number, z: number) {
   const d = hypot(x - 130, z + 142),
@@ -69,7 +78,16 @@ export function height(x: number, z: number) {
   if (bank < 26)
     h = h * cross + (1 - cross) * (-2.45 + 6.55 * clamp((bank - 5) / 11));
   const grotto = clamp((hypot(x + 144, z + 25) - 7) / 7);
-  return grotto * h + (1 - grotto) * 8.3;
+  h = grotto * h + (1 - grotto) * 8.3;
+  if (z > 76 && x > 3)
+    for (const lot of lots) {
+      const d = max(abs(x - lot.x) - 7, abs(z - lot.z - 1) - 7);
+      if (d < 5) {
+        const k = clamp(d / 5);
+        return lot.y - 0.14 + (h - lot.y + 0.14) * k * k * (3 - 2 * k);
+      }
+    }
+  return h;
 }
 export const sites = [
   ["风语草原", 0, 115],

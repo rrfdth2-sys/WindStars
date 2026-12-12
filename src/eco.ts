@@ -1,3 +1,4 @@
+import { reserved } from "./land";
 import * as T from "three";
 import { height, path, cos, sin, hypot, PI } from "./land";
 import { gust } from "./nature";
@@ -73,7 +74,12 @@ export function undergrowth(scene: T.Scene) {
         z = (j + pick()) * 16,
         y = height(x, z),
         d = path(x, z);
-      if (y < 0.05 || hypot(x - 38, z - 76) < 15 || hypot(x - 130, z + 142) < 8)
+      if (
+        y < 0.05 ||
+        reserved(x, z) ||
+        hypot(x - 38, z - 76) < 15 ||
+        hypot(x - 130, z + 142) < 8
+      )
         continue;
       let forest = x < -86 && z < 86;
       if (d < 1.85 || y > 41 || k % 4 === 0) {
