@@ -1,0 +1,26 @@
+name: Audio candidate review intake
+on:
+  push:
+    branches: ['handoff/ai-resources']
+    paths: ['assets/audio_candidates.json', 'tools/assets/audio_candidate_review.py', '.github/workflows/audio-candidate-review.yml']
+permissions:
+  contents: read
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Acquire exact reviewed attachments and probe audio
+        run: python3 tools/assets/audio_candidate_review.py
+      - name: Preserve quarantine candidate and provenance
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: windstars-a03-audio-review
+          path: audio-candidate-review/
+          compression-level: 0
+          retention-days: 30
+          if-no-files-found: error

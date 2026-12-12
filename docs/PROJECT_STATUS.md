@@ -37,6 +37,7 @@
 | A01 Nature | 管理AI | glTF Release 已核实存在 | asset-quaternius-nature-gltf-e471872c817b；43,347,603 bytes；CC0 | 只选需要的模型，授权/运行时/手机复验NOT RUN |
 | A02 Village | 管理AI | Release已核实上传；原始ZIP及375文件内容校验PASS | asset-quaternius-medieval-village-gltf-e60dea67c10f；55,889,551 bytes；176模型 | 仅按需加载，渲染/碰撞/真机NOT RUN |
 | PM 自动入库 | 管理AI | 第三次云端发布PASS，已核实Release及附件 | 99d3304；runs/48992591129 | 后续使用原始ZIP哈希和已审核内容摘要；不重复下载 |
+| A03 音效素材 | 管理AI | 4个CC0来源已初筛；下载审查流程待核实；无正式选用 | assets/audio_candidates.json；docs/AUDIO_ASSET_REVIEW.md | 下载后试听、核实授权、循环与移动预算；通过后才发布 |
 ## 当前执行顺序
 1. Codex暂停期：A02已解决；管理AI核查G02交付，Gemini继续不重叠场景任务；F03已复验入库，按需补齐合法音频素材。避免启动复杂新功能。
 2. Codex额度恢复：读CODEX_START_HERE.md，核对实际分支；统一S1基线，复验F01，然后分批适配F02、C01、G01、F03、环境资源。每一批保留可运行基线。

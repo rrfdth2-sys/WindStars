@@ -52,3 +52,6 @@ SHA-256: 1ba882b4db12cad92d6f56fa8e56378b89b02a3f69631ffefe5370b21dde1f60
 
 ## F03 音效接入
 读取 candidates/f03-audio/README.md。共享 AudioContext，避免与旧环境/脚步重复；保留原正常音效直至风格合适且授权明确的素材和适配均通过验收。仅取该目录，不加载整个候选包。
+
+## A03 候选音效资料
+见 docs/AUDIO_ASSET_REVIEW.md 与 assets/audio_candidates.json。未经试听批准不得作为正式素材；审查 artifact 不等于资源 Release。
