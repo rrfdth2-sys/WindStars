@@ -30,19 +30,20 @@ jobs:
           assert re.fullmatch(r'[0-9a-f]{64}',r['sha256'])
           def check(url):
               p=urllib.parse.urlsplit(url)
-              if p.scheme!='https' or p.hostname not in {'opengameart.org','kenney.nl','www.kenney.nl'} or p.username or p.password or p.port not in (None,443):
+              if p.scheme!='https' or p.hostname not in {'opengameart.org','kenney.nl','www.kenney.nl','store.godotengine.org','asset-store-prod.fra1.digitaloceanspaces.com'} or p.username or p.password or p.port not in (None,443):
                   raise ValueError('Unapproved source')
           check(r['url'])
           check(r['source'])
-          class NoRedirect(urllib.request.HTTPRedirectHandler):
-              def redirect_request(self,*args,**kwargs):
-                  raise ValueError('Redirect not permitted; review final URL')
+          class CheckedRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,req,fp,code,msg,headers,newurl):
+                  check(newurl)
+                  return super().redirect_request(req,fp,code,msg,headers,newurl)
           dest=pathlib.Path('verified-assets')
           dest.mkdir()
           path=dest/r['filename']
           h=hashlib.sha256()
           total=0
-          with urllib.request.build_opener(NoRedirect).open(r['url'], timeout=60) as response, path.open('wb') as f:
+          with urllib.request.build_opener(CheckedRedirect).open(r['url'], timeout=60) as response, path.open('wb') as f:
               while True:
                   b=response.read(1024*1024)
                   if not b: break
@@ -62,7 +63,27 @@ jobs:
           pathlib.Path('asset-tag.txt').write_text('asset-'+r['id']+'-'+r['sha256'][:12])
           print('Verified',r['filename'],total,h.hexdigest())
           PY
-      - name: Preserve verified source as temporary GitHub artifact
+      - name: Select glTF assets and preserve provenance
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, pathlib, re, subprocess, zipfile
+          r=json.loads(pathlib.Path('assets/intake.json').read_text())
+          if r.get('profile')!='gltf': raise SystemExit(0)
+          dest=pathlib.Path('verified-assets')
+          name=r['output']
+          assert re.fullmatch(r'[A-Za-z0-9_-]{1,100}\.zip',name) and name!=r['filename']
+          original=dest/r['filename']
+          output=dest/name
+          subprocess.run(['python3','tools/assets/gltf_subset.py',str(original),str(output),r['sha256']],check=True)
+          with output.open('rb') as f: digest=hashlib.file_digest(f,'sha256').hexdigest()
+          with zipfile.ZipFile(output) as z: index=json.loads(z.read('ASSET_INDEX.json'))
+          assert index['model_count']==r['expected_models']
+          provenance={**r,'source_bytes':original.stat().st_size,'output_bytes':output.stat().st_size,'output_sha256':digest,'model_count':index['model_count'],'runtime_tests':'NOT RUN'}
+          (dest/'PROVENANCE.json').write_text(json.dumps(provenance,indent=2)+'\n')
+          original.unlink()
+          PY
+      - name: Preserve verified assets as temporary GitHub artifact
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: verified-source
@@ -87,7 +108,6 @@ jobs:
           retention-days: 30
           if-no-files-found: error
       - name: Publish verified asset without overwriting releases
-        continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
@@ -101,7 +121,6 @@ jobs:
           gh release create "$tag" verified-assets/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --title "WindStars verified CC0 asset: $tag" --notes "Candidate asset only. See PROVENANCE.json. Not a game release; no runtime integration."
           gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json tagName,assets,url
       - name: Publish exact reconstructed subset
-        continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
