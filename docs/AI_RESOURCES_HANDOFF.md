@@ -1,6 +1,6 @@
 # AI 专项资源入库入口 / Codex handoff
 2026-12-12 · 候选交付，不是集成版本。
-**状态：等待上传 WindStars_AI_Resources.zip。** 本次 GitHub 连接器仅能提交文本，无法直接搬运容器中的 ZIP。项目所有者需将已整理的单一 ZIP 上传本分支根目录，确认文件存在后再让 Codex 使用。禁止假设文件已经入库。
+**状态：已确认 WindStars_AI_Resources.zip 入库，尚未复验内容。** 2026-12-12 接管核对 GitHub 目录：分支 handoff/ai-resources@f8731b11a2ae555cd48d04753365f9cf25c9675b 根目录存在该 ZIP，大小 1,941,306 bytes，与预期一致。尚未重新计算 SHA-256 或解包运行测试；使用前按下方预期摘要核验。
 
 预期 ZIP: WindStars_AI_Resources.zip，1,941,306 bytes，SHA-256 `af0f875356ebc1eacd8f0a37c9d17db9793e7e4880249b8ae5a257adeaacf0f8`。51 个源文件/证据文件，另含 README_CODEX.md 与 MANIFEST.json。解压后按清单校验，不执行未知脚本。候选目录：
 - F01_QA：免费 GPT 四个自动测试入口和公共辅助，基线 b3f920dd5286b533e8164195d06459fb7ce1522a，语法检查通过，真实运行 NOT RUN。优先复验，不重写。
@@ -15,3 +15,11 @@
 - wind-stars-modules.zip: cbf0cab3e119a3fd09eda92c198c010d5e5c2909107188f51a33fd7924a7f1f8
 
 接管：从当前 S1 工程工作树读取 AGENTS、验收报告、进度；先审查 PR #1/#2 与另一路世界核心重叠，按包内 README_CODEX.md 复验 F01，再逐项择优集成；不得一次覆盖 src，不修改 main/develop 或擅自合并。G02、F01 Gameplay 尚未收到，不能计为完成。公开仓库不收神里绫华 Blender、签名密钥或授权未明资产。基础文本敏感信息扫描未发现常见凭据，不代表完整审计。
+
+## 2026-12-12 接管核对（项目管理）
+- S1 候选基线：feature/worldcore-content@b3f920dd5286b533e8164195d06459fb7ce1522a，PR #2；依赖 S0 PR #1，两者均未合并。main/develop@f5043d1。
+- 另一核心分支 feature/v03-world-core@672cc45eedeacd1368763af9e2dbbaad56614d40 与 S1 分支分叉（相对于 S1：ahead 2 / behind 8，共同祖先 f5043d1）。由 Codex 比较稳定区域 ID 与存档映射后择优集成；不并行重写核心，不自动合并。
+- Releases 已确认存在 Quaternius 原始素材 Stylized-Nature-MegaKit-Standard.zip（104,088,529 bytes，含单独 PROVENANCE.json）：https://github.com/rrfdth2-sys/WindStars/releases/tag/asset-quaternius-nature-standard-298f6732b872
+- glTF 候选包 WindStars_Quaternius_Nature_CC0_glTF.zip（43,347,603 bytes）：https://github.com/rrfdth2-sys/WindStars/releases/tag/asset-quaternius-nature-gltf-e471872c817b 。优先审核此包；禁止两包重复导入。授权、几何/纹理预算、实际加载及哈希复验 NOT RUN。
+- F01 QA、G01 NPR、TA 与 C01 的既有候选资料按本页清单复验，不重造。F02/G02 的独立交付及活动工作树未由本轮 GitHub 证据确认，不标完成。
+- 本轮只更新本交接文档；未修改源码、其他分支、锁文件或 PR 状态。GitHub 元数据与文档只读核对完成；所有构建、浏览器、真机及候选测试 NOT RUN。下一项独立任务建议为自然素材目录、授权及移动端预算静态验收；不执行场景集成。
