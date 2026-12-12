@@ -417,7 +417,7 @@ async function boot() {
     const index = next ? route.sites.indexOf(next) : route.sites.length;
     const hint =
       index === 0
-        ? "沿山坡向东北，到流灯古镇东侧的青瓦茶棚。"
+        ? "向东北到青瓦茶棚西侧。按 R 或点龙翼起飞，按住跳跃上升，按住奔跑下降。"
         : route.sites[index - 1].hint;
     card.textContent =
       "✧ 循星之旅　" +
@@ -889,7 +889,7 @@ async function boot() {
       el("route").textContent = next
         ? "✧ " +
           next.name +
-          "　" +
+          (next.y - p.y > 5 ? " ↑ " : p.y - next.y > 5 ? " ↓ " : "　") +
           Math.round(Math.hypot(next.x - p.x, next.z - p.z, next.y - p.y)) +
           " m"
         : "✧ 循星之旅 · 已完成";

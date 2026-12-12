@@ -44,6 +44,7 @@ export function nature(scene: T.Scene) {
     string,
     { g: T.BufferGeometry; data: [T.Matrix4, T.Color][] }
   >();
+  let sample = rand;
   function add(
     g: T.BufferGeometry,
     x: number,
@@ -54,7 +55,7 @@ export function nature(scene: T.Scene) {
     d: number,
     c: number,
     tilt = 0,
-    rot = rand() * 6.28,
+    rot = sample() * 6.28,
   ) {
     let k = [g.id, Math.floor(x / 36), Math.floor(z / 36)].join(",");
     if (!groups.has(k)) groups.set(k, { g, data: [] });
@@ -66,12 +67,12 @@ export function nature(scene: T.Scene) {
           new T.Quaternion().setFromEuler(new T.Euler(0, rot, tilt, "YXZ")),
           new T.Vector3(w, h, d),
         ),
-        new T.Color(c).multiplyScalar(0.8 + rand() * 0.32),
+        new T.Color(c).multiplyScalar(0.8 + sample() * 0.32),
       ]);
   }
   function tree(x: number, y: number, z: number, s: number, pink = false) {
     blockers.push([x, z, 0.34 * s, y, y + 5 * s]);
-    let a = rand() * 6;
+    let a = sample() * 6;
     for (let k = 0; k < 5; k++) {
       const angle = a + k * 1.26;
       add(
@@ -128,9 +129,9 @@ export function nature(scene: T.Scene) {
         add(
           leaf,
           X + cos(u) * 1.76 * s,
-          b + (rand() * 1.8 - 0.32) * s,
+          b + (sample() * 1.8 - 0.32) * s,
           Z + sin(u) * 1.76 * s,
-          (0.75 + rand() * 0.7) * s,
+          (0.75 + sample() * 0.7) * s,
           0.84 * s,
           1.17 * s,
           colors[j < 2 ? 1 : 2],
@@ -223,6 +224,15 @@ export function nature(scene: T.Scene) {
   card.onBeforeCompile = wind.onBeforeCompile;
   const face = new T.PlaneGeometry(3.4, 3.2, 2, 2);
   face.rotateX(-0.48);
+  // Isolated sequence. Do not shift ground vegetation or later landmark seeds.
+  let crownSeed = 12027;
+  sample = () =>
+    (crownSeed = (Math.imul(crownSeed, 1664525) + 1013904223) >>> 0) /
+    4294967296;
+  tree(122.2, 100, -232, 0.94, true);
+  tree(138.6, 100, -235, 1.23, true);
+  tree(124.9, 100, -209, 0.73, true);
+  tree(135.3, 100, -210, 0.56, false);
   const lod: T.LOD[] = [];
   const rocks: T.InstancedMesh[] = [];
   const baseRock = new T.DodecahedronGeometry(1, 0);

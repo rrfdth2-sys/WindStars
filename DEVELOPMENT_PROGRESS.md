@@ -68,3 +68,6 @@ bc62f95 上复验。npm run test:world PASS。FAST=1 npm test 初测 40/41，上
 
 ### 2026-12-12 · feature/exploration-route · S2a 七站与星庭
 ced7888 后新增 src/world/starCourt.ts、src/exploration 和 HUD 接入。F02 源自 handoff@12f8e3e 的 candidates/f02-exploration，取 common、exploration、photo.guideLines，复用已有传送、存档与镜头。使用原 visits 保存稳定 ID，未变协议，天空岛避开扩展包合法空间。node tests/f01-pack-isolation.mjs 两向卸载及重装 PASS。npm run build、FAST=1 npm test 41、MOBILE=1 FAST=1 npm test 7、npm run test:traversal 5、node tests/route.mjs PASS。分段测试以 warp 设置起点，真实行走入门、从山巅飞抵渡口、对齐桥头后走过桥、存读档、传送、构图线。实拍 v03-shots/s2-bridge.png。下一步从出生点独立跑 tests/journey.mjs，不用 warp，安卓真机仍未测。
+
+### 2026-12-12 · feature/exploration-route · S2b 连续探索
+70b7d98 上新增 tests/journey.mjs。首测下降落在茶棚屋顶，目标改为西侧空地。校正导航的到达减速和刹车等待时间，保留检查各站站稳及发现数断言。npm run packs、npm run test:protocol、npm run build、node tests/route.mjs、node tests/journey.mjs PASS。最后一项在 Chromium 中从初始存档以键盘事件驱动固定物理步长，未调用 warp，七站依次站稳，终点高度 100.012。新增空岛树使用局部种子。安卓版本码 4，签名与 S1 匹配，真机 NOT RUN。下一步按低画质截图检查树冠的跨层 LOD。
