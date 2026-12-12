@@ -701,3 +701,15 @@ dialog * {
   line-height: 1.6;
   min-width: min(72vw, 340px);
 }
+#route {font-size:13px; color:#ffefbc; margin-top:6px; white-space:nowrap}
+#trailCard {grid-column:1/-1; padding:10px 14px; border-left:3px solid #be8354;background:#c49b6319;line-height:1.7;font-size:13px}
+#trailCard button {margin:6px 0}
+#guides {display:none;position:absolute;inset:0;width:100%;height:100%;stroke:#ffffffe0;pointer-events:none;filter:drop-shadow(0 1px 2px #0008)}
+.lens #guides.visible {display:block}
+#grid[aria-pressed=true] {border-color:#ffce75;color:#ffdf89}
+#skills button:has(strong:not(:empty)) svg {opacity:.14}
+@media (max-width:550px) {
+ #camera {width:98%;top:8px}
+ #camera button {font-size:12px;padding:5px;margin:1px}
+ #route {font-size:11px}
+}

@@ -1,3 +1,5 @@
+import type { Pilgrimage } from "./exploration/pilgrimage";
+import { courtIsles } from "./world/starCourt";
 import { height, path, sites, PI, islands } from "./land";
 export const el = <T extends HTMLElement = HTMLElement>(id: string) =>
   document.getElementById(id) as T;
@@ -29,7 +31,7 @@ for (let i = 0; i < 510; i++)
                     : "#add27b";
     g.fillRect(i, j, 1, 1);
   }
-for (const [x, z, , r] of islands) {
+for (const [x, z, , r] of [...islands, ...courtIsles]) {
   g.beginPath();
   g.arc(255 + x, 255 + z, r, 0, 2 * PI);
   g.fillStyle = "#91b471";
@@ -53,6 +55,7 @@ export function radar(
   yaw: number,
   stars: (number[] | null)[],
   open: number[],
+  route: Pilgrimage,
 ) {
   r.fillStyle = "#a7c9b9";
   r.fillRect(0, 0, 280, 280);
@@ -78,6 +81,8 @@ export function radar(
   sites.forEach(([, a, b], i) =>
     icon(i ? a + 3 : 6.3, b, open.includes(i) ? "#87ffff" : "white", 14),
   );
+  const target = route.next;
+  if (target) icon(target.x, target.z, "#ff9870", 19);
   r.rotate(yaw);
   r.fillStyle = "#244566";
   r.strokeStyle = "white";
@@ -97,6 +102,7 @@ export function atlas(
   z: number,
   stars: (number[] | null)[],
   open: number[],
+  route: Pilgrimage,
 ) {
   const canvas = document.createElement("canvas");
   canvas.width = canvas.height = 1020;
@@ -124,6 +130,14 @@ export function atlas(
     ctx.strokeStyle = "#203951";
     ctx.stroke();
   }
+  ctx.save();
+  ctx.setLineDash([5, 4]);
+  ctx.strokeStyle = "#713951c9";
+  ctx.lineWidth = 2.5;
+  ctx.beginPath();
+  for (const s of route.sites) ctx.lineTo(s.x, s.z);
+  ctx.stroke();
+  ctx.restore();
   stars.forEach((p) => p && dot(p[0], p[1], 3.5, "#ffe57c"));
   ctx.textAlign = "center";
   ctx.font = "bold 15px serif";
@@ -146,6 +160,19 @@ export function atlas(
     ctx.fillText(name, a + offs[0], b + offs[1]);
     ctx.lineWidth = 2;
   });
+  for (const s of route.sites)
+    dot(
+      s.x,
+      s.z,
+      s === route.next ? 7 : 4,
+      route.seen(s) ? "#74fff6" : "#ff9870",
+    );
+  ctx.strokeStyle = "#28404c";
+  ctx.lineWidth = 4;
+  ctx.fillStyle = "#fff";
+  ctx.strokeText("天弦星庭", 73, -228);
+  ctx.fillText("天弦星庭", 73, -228);
+  ctx.lineWidth = 1;
   dot(x, z, 6, "#fb684f");
   ctx.fillStyle = "white";
   ctx.strokeStyle = "#183447";
@@ -156,6 +183,10 @@ export function atlas(
     let b = canvas.getBoundingClientRect(),
       a = ((e.clientX - b.x) * 510) / b.width - 255,
       c = ((e.clientY - b.y) * 510) / b.height - 255;
+    if (Math.hypot(130 - a, -233 - c) < 18) {
+      document.getElementById("toCourt")?.click();
+      return;
+    }
     const i = sites.findIndex(([, u, v]) => Math.hypot(u - a, v - c) < 21);
     if (i >= 0) el("journey").querySelectorAll("button")[i].click();
   };

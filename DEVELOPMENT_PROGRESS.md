@@ -65,3 +65,6 @@ bc62f95 上复验。npm run test:world PASS。FAST=1 npm test 初测 40/41，上
 
 ### 2026-12-12 · feature/exploration-route · C01、G01、F03 实际宿主
 基于 b603b63，候选均来自 handoff/ai-resources@12f8e3e，取已验哈希的 C01_Animation/secondary/wings、G01_NPR/characterNpr 的色阶与边光、candidates/f03-audio 的 mix、types、footsteps。独立演示人物、物理、音频后端和未发布音乐未引入。npm run build、node tests/presentation.mjs（Chromium SwiftShader 实际渲染、左右翼镜像/侧倾、游泳相位、室内/昼夜/传送/距离脚步）PASS。node tests/f01-loft-save.mjs 五次重载与导入 PASS。截图 v03-shots/s2-flight.png。未做录音听感和安卓真机验收。下一步 F02，保留 SaveBook 的 visits 和单一宿主摄像机。
+
+### 2026-12-12 · feature/exploration-route · S2a 七站与星庭
+ced7888 后新增 src/world/starCourt.ts、src/exploration 和 HUD 接入。F02 源自 handoff@12f8e3e 的 candidates/f02-exploration，取 common、exploration、photo.guideLines，复用已有传送、存档与镜头。使用原 visits 保存稳定 ID，未变协议，天空岛避开扩展包合法空间。node tests/f01-pack-isolation.mjs 两向卸载及重装 PASS。npm run build、FAST=1 npm test 41、MOBILE=1 FAST=1 npm test 7、npm run test:traversal 5、node tests/route.mjs PASS。分段测试以 warp 设置起点，真实行走入门、从山巅飞抵渡口、对齐桥头后走过桥、存读档、传送、构图线。实拍 v03-shots/s2-bridge.png。下一步从出生点独立跑 tests/journey.mjs，不用 warp，安卓真机仍未测。

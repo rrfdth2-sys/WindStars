@@ -12,19 +12,19 @@
 | S0 导入 | 有既有验证记录，待合并 | PR #1；feature/import-v03-workspace@a7f7919c1f16086a45252aed6fc29b8885025317 | 审核与S1共同历史 |
 | S1 更新、存档、云岭驿站 | 既有A01–A06浏览器PASS，真机NOT RUN，待合并 | PR #2；feature/worldcore-content@b3f920dd5286b533e8164195d06459fb7ce1522a；该分支docs/ACCEPTANCE.md、checks/ | 优先作候选适配基线，复验后决定合并 |
 | 另一路WorldCore | 稳定区域/ID候选，有历史测试；与S1分叉 | feature/v03-world-core@672cc45eedeacd1368763af9e2dbbaad56614d40 | Codex比较重叠和有效差异；不双重实现 |
-| S2 立体空间 | 尚无确认的新集成提交 | 两个核心分支最新远端状态 | 基线统一后打通最小探索路线 |
-| S3 美术、动画 | 有候选资源，集成NOT RUN | G01、C01、Nature、G02状态如下 | 精修一处场景及角色动作 |
+| S2 立体空间 | 循星之旅已接入，穿月门、山巅起飞、悬桥和星庭存档 PASS | feature/exploration-route，src/world/starCourt.ts | 下一步不传送全程复验 |
+| S3 美术、动画 | 原角色 C01、G01、茶棚与星庭已接入 | tests/presentation.mjs、tests/route.mjs | 继续按实拍画面完善 |
 | S4 天气、光照 | 候选阶段，游戏验收NOT RUN | G01 / 后续环境模块 | 单一时间天气状态与渲染循环 |
 | S5 高级渲染、性能 | 未确认完成 | 原总任务书 | 能力检测、降级、真机测量 |
 | S6 打包与发行 | 未完成 | A07–A17 尚未整体验收 | 全回归、安卓实测与存档升级 |
 ## 并行任务与资源进度
 | ID | 负责人 | 当前状态 | 证据 / 位置 | 下一步 |
 |---|---|---|---|---|
-| F01 QA | 免费GPT / Codex | 门、楼梯、阁楼五次重载及导入 PASS，隔离复验中 | tests/f01-*.mjs | 复核双包隔离 |
+| F01 QA | 免费GPT / Codex | 门、楼梯、阁楼重载及导入、云港与驿站双向隔离 PASS | tests/f01-*.mjs | 保留断言，真机待复查 |
 | F01 Gameplay | 免费GPT | 未确认独立交付入库 | F02原报告引用F01接口，不能替代实际文件 | 查找旧交付，避免重复对话实现 |
 | F02-01 NPC | 免费GPT | 独立7/7 PASS，待集成 | candidates/f02-exploration | 保留2名可选原创NPC，与F01择一复用 |
-| F02-02 发现/探索 | 免费GPT | 独立13/13 PASS，待集成 | 同上 | 真实区域、层级及可达性 |
-| F02-03 摄影 | 免费GPT | 独立9/9 PASS，待集成 | 同上 | 接现有镜头与UI，验证恢复 |
+| F02-02 发现/探索 | 免费GPT / Codex | F02 校验区域、层和距离，七站共用 SaveBook.visits，分段 PASS | src/exploration、tests/route.mjs | 复验连续飞行 |
+| F02-03 摄影 | 免费GPT / Codex | 选取 guideLines，手机构图线与隐藏 PASS | src/exploration/guides.ts | 沿用宿主相机 |
 | F02-04 提示/标记/收集 | 免费GPT | 独立8/8 PASS，待集成 | 同上 | 地图投影、遮挡与独立存档 |
 | F02-05 测试 | 免费GPT/管理AI | 本轮37/37 PASS | npm test；Node22.16.0、TS5.8.3；a5f6c244de4f6051e020e2f45b57a0c7c2113167 | 精确TS5.9.3及游戏端复测NOT RUN |
 | F03-01~05 音效 | 免费GPT / Codex | 区域混音及距离脚步已接到唯一 AudioContext | src/sound、src/audio.ts、tests/presentation.mjs | 保留合成音乐，待授权素材试听 |

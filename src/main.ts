@@ -1,4 +1,7 @@
 /// <reference types="vite/client" />
+import { starCourt } from "./world/starCourt";
+import { pilgrimage } from "./exploration/pilgrimage";
+import { guideLines } from "./exploration/guides";
 import { UpdateManager } from "./core/library";
 import { WorldCore, type Point } from "./world/world";
 import { SaveBook, legacyView, record, SITE_IDS, STAR_IDS } from "./core/save";
@@ -118,6 +121,9 @@ async function boot() {
     toast,
     save,
   );
+  const court = starCourt(scene, phys);
+  const gateId = "windstars.base.moon.open";
+  if (book.data.visits.includes(gateId)) zone.unlock();
   batch(scene);
   paintWorld(scene, assets.paint);
   // Cull local lights and decorative effects independently of landmark silhouettes.
@@ -143,6 +149,7 @@ async function boot() {
   };
   const hero = new Character(scene, assets.hero, sky.sun),
     p = game.p;
+  const route = pilgrimage(world, book.data, p);
   const contact = mesh(
     scene,
     new T.PlaneGeometry(1.44, 0.96).rotateX(-PI / 2),
@@ -378,7 +385,7 @@ async function boot() {
     el("options").hidden = true;
     el("journey").hidden = false;
     el("title").textContent = "观景传送";
-    el("journey").replaceChildren(atlas(p.x, p.z, points, open));
+    el("journey").replaceChildren(atlas(p.x, p.z, points, open, route));
     sites.forEach(([name, x, z], i) => {
       let b = document.createElement("button");
       b.disabled = !open.includes(i);
@@ -404,6 +411,37 @@ async function boot() {
       b.onclick = () => travel(point);
       el("journey").append(b);
     }
+    const card = document.createElement("section");
+    card.id = "trailCard";
+    const next = route.next;
+    const index = next ? route.sites.indexOf(next) : route.sites.length;
+    const hint =
+      index === 0
+        ? "沿山坡向东北，到流灯古镇东侧的青瓦茶棚。"
+        : route.sites[index - 1].hint;
+    card.textContent =
+      "✧ 循星之旅　" +
+      route.count +
+      " / " +
+      route.sites.length +
+      "　" +
+      (next ? next.name + " · " : "") +
+      hint +
+      "　初次抵达各站可为龙翼充能。";
+    const arrival = route.sites.at(-1)!;
+    if (route.seen(arrival)) {
+      const b = document.createElement("button");
+      b.id = "toCourt";
+      b.textContent = "传送至天弦星庭　L+2";
+      b.onclick = () => {
+        yaw = 0;
+        pitch = 0.065;
+        game.warp(arrival.x, arrival.y, arrival.z + 3, 0);
+        dialog.close();
+      };
+      card.append(b);
+    }
+    el("journey").append(card);
     el("journey").insertAdjacentHTML(
       "beforeend",
       "<p>靠近蓝色晶石即可解锁。全图红点为当前位置，金点是星光。小地图边缘的白色菱形指向未解锁的地点。</p>",
@@ -445,6 +483,20 @@ async function boot() {
     el("jump").textContent = lens ? "升" : "跃";
     up = down = false;
   }
+  const guides = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  guides.id = "guides";
+  for (const line of guideLines("both")) {
+    const path = document.createElementNS(guides.namespaceURI, "line");
+    line.forEach((n, i) =>
+      path.setAttribute(["x1", "y1", "x2", "y2"][i], n * 100 + "%"),
+    );
+    guides.append(path);
+  }
+  canvas.after(guides);
+  el("grid").onclick = () => {
+    const active = guides.classList.toggle("visible");
+    el("grid").setAttribute("aria-pressed", String(active));
+  };
   el("photo").onclick = el("back").onclick = photo;
   function hide() {
     dialog.close();
@@ -591,6 +643,22 @@ async function boot() {
     }
     game.tick(dir, run, up || !!key("Space"), yaw);
     world.tick(p);
+    if (zone.opened && record(book.data.visits, gateId)) save();
+    const stop = route.visit(p);
+    if (stop) {
+      game.wing = 1;
+      save();
+      chime();
+      toast(
+        "✧ " +
+          stop.name +
+          " · " +
+          route.count +
+          " / " +
+          route.sites.length +
+          "　龙翼已充能",
+      );
+    }
     if ((saveAge += dt) > 4) save();
     landmarks.markers.forEach((m, i) => {
       if (!open.includes(i) && p.distanceTo(m.position) < 5) {
@@ -733,6 +801,7 @@ async function boot() {
     );
     game.fx.draw(dialog.open ? 0 : dt, p, game.anim === "frost");
     zone.tick(t, dt);
+    court(t);
     landmarks.animate(t, game.mill > 0 ? dt : 0);
     sky.update(camera, lens ? free : p, hour, weather, t);
     eco(camera.position.x, camera.position.z, quality);
@@ -813,7 +882,17 @@ async function boot() {
     );
     frame++;
     {
-      el("name").textContent = world.label(p) || sites[region][0];
+      const inCourt = p.y >= 96 && Math.abs(p.x - 130) < 13 && p.z < -200;
+      el("name").textContent =
+        world.label(p) || (inCourt ? "天弦星庭" : sites[region][0]);
+      const next = route.next;
+      el("route").textContent = next
+        ? "✧ " +
+          next.name +
+          "　" +
+          Math.round(Math.hypot(next.x - p.x, next.z - p.z, next.y - p.y)) +
+          " m"
+        : "✧ 循星之旅 · 已完成";
       el("en").textContent = [
         "WHISPERING MEADOW",
         "MIRROR MOON LAKE",
@@ -823,7 +902,7 @@ async function boot() {
         "LANTERN QUAY",
         "JADE PASS",
       ][region];
-      if (world.label(p))
+      if (world.label(p) || inCourt)
         el("en").textContent =
           world.layer(p) + "  ·  " + Math.round(p.y) + " m";
       el("read").textContent = el("hour").textContent = [
@@ -833,7 +912,7 @@ async function boot() {
         .map((n) => String(n).padStart(2, "0"))
         .join(":");
       el("count").textContent = String(found.length);
-      radar(p.x, p.z, yaw, points, open);
+      radar(p.x, p.z, yaw, points, open, route);
     }
     el("bar").style.width = game.energy * 100 + "%";
     el("hp").style.width = game.health + "%";
@@ -913,6 +992,7 @@ async function boot() {
   if (import.meta.env.DEV)
     Object.assign(window, {
       debug: {
+        route,
         simulate,
         world,
         book,
