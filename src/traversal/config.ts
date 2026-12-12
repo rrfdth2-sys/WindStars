@@ -21,6 +21,7 @@ export const defaultConfig = {
     speed: 11,
     boostSpeed: 20,
     verticalSpeed: 7,
+    diveSpeed: 7,
     accelTau: 0.35,
     brakeTau: 0.55,       // 松手后的滑行感
     maxAccel: 22,

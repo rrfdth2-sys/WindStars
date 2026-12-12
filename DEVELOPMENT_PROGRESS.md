@@ -59,3 +59,6 @@
 
 ### 2026-12-12 · feature/exploration-route · C02 / F01
 从干净的 b3f920d 核对 8ab8ca3 单父提交后在其上开分支。handoff/ai-resources@12f8e3e 仅经资源索引、codex_resources.py 和包清单 SHA256 校验选取 F01_QA，不合并。原始断言保留。npm run build、esbuild 打包后 node /tmp/traversal-math.cjs (19)、npm run test:traversal (5)、node tests/timber.mjs、node tests/saves.mjs、node tests/f01-stairs.mjs PASS。node tests/f01-door-cycle.mjs 首测 TC09 第18帧 canStand 失败，修复移动门复查后含 TC09–11 全过。存档、更新协议无变更。test.mjs 改用共享 Vite/Playwright 启动和首帧就绪，保留 v1 断言并检查 v2。续跑 node tests/f01-loft-save.mjs、node tests/f01-pack-isolation.mjs、npm run test:world 与 npm test，再接 C01。安卓真机 NOT RUN。
+
+### 2026-12-12 · feature/exploration-route · C02 俯冲修复
+bc62f95 上复验。npm run test:world PASS。FAST=1 npm test 初测 40/41，上升后平飞再俯冲的响应过慢。区分向下目标速度 17 m/s 与上升 11 m/s，缩短加速常数，保持连续加速度上限，原断言复测 41/41 PASS。数学复测 19/19。修复前 MOBILE=1 FAST=1 npm test 7/7 PASS，下一步复测动作、触控及实机。

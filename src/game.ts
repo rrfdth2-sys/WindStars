@@ -21,7 +21,7 @@ type Foe = {
 export class Adventure {
   p = new V();
   // Host owns abilities, energy, controls and the single Rapier world.
-  traversal = new Traversal({...defaultConfig,characterHeight:1.72,flight:{...defaultConfig.flight,speed:17,boostSpeed:17,verticalSpeed:11,maxAccel:32},swim:{...defaultConfig.swim,floatSubmersion:0.37,enterAt:0.23,exitAt:0.15,speed:3.54,boostSpeed:3.54}});
+  traversal = new Traversal({...defaultConfig,characterHeight:1.72,flight:{...defaultConfig.flight,speed:17,boostSpeed:17,verticalSpeed:11,diveSpeed:17,accelTau:0.24,maxAccel:46},swim:{...defaultConfig.swim,floatSubmersion:0.37,enterAt:0.23,exitAt:0.15,speed:3.54,boostSpeed:3.54}});
   traversalAnim?: AnimationParams;
   private liftGlide = false;
   prev = new V();

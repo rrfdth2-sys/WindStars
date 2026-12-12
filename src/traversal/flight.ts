@@ -10,7 +10,7 @@ export function stepFlight(v: Vec3, i: FlightInput, dt: number, cfg: TraversalCo
   const speed = i.boost ? c.boostSpeed : c.speed;
   const target = add(
     add(scale(forwardOf(i.yaw), (i.moveY / mag) * speed), scale(rightOf(i.yaw), (i.moveX / mag) * speed)),
-    vec(0, i.ascend * c.verticalSpeed, 0),
+    vec(0, i.ascend * (i.ascend < 0 ? c.diveSpeed : c.verticalSpeed), 0),
   );
   let dv = scale(sub(target, v), approach(dt, len(target) > 0.1 ? c.accelTau : c.brakeTau));
   const limit = c.maxAccel * dt, d = len(dv);
