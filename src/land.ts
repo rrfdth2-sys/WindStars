@@ -1,0 +1,207 @@
+import * as T from "three";
+export const { sin, cos, exp, hypot, abs, max, min, PI } = Math;
+let seed = 287;
+export const rand = () =>
+  (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296;
+export const clamp = (n: number, l = 0, h = 1) => min(h, max(l, n));
+export const dist = (x: number, z: number) =>
+  hypot(x, z * 1.06) + 4 * sin(x * 0.08) + 3 * cos(z * 0.12);
+export const trail = (z: number) =>
+  0.55 * (z - 115) + 3 * sin((z - 115) * 0.15);
+export function path(x: number, z: number) {
+  return min(
+    abs(dist(x, z) - 91),
+    z > 59 && z < 110 ? abs(x + 1.15 * (z - 109)) : 999,
+    z > 86 ? abs(x - trail(z)) : 999,
+    x < -84 ? abs(z - 20 * sin(x * 0.06)) : 999,
+    hypot(x - 130, z + 142) * 0.18,
+  );
+}
+export const river = (x: number) =>
+  8 + 12 * sin((x - 68) * 0.043) + 5 * sin(x * 0.094);
+export const streamDist = (x: number, z: number) =>
+  x < 42 ? 999 : abs(z - river(x));
+function rawHeight(x: number, z: number) {
+  const d = dist(x, z),
+    g = (a: number, b: number, s: number, t = s) =>
+      exp(-(((x - a) / s) ** 2 + ((z - b) / t) ** 2));
+  const hills =
+    6 +
+    3 * sin(x * 0.067 + z * 0.032) +
+    2.6 * cos(z * 0.094 - x * 0.013) +
+    1.1 * sin(x * 0.18) * cos(z * 0.107) +
+    0.4 * cos(z * 0.31 + x * 0.23);
+  const ridge =
+    72 * g(130, -142, 49, 57) +
+    45 * g(172, -93, 36) +
+    34 * g(62, -164, 30) +
+    25 * g(-84, -170, 60) +
+    22 * g(-194, 120, 46);
+  return (
+    max(-9, min(0, (d - 71) * 0.54)) +
+    clamp((d - 71) / 26) *
+      (hills +
+        2.65 * g(0, 112, 10, 7) +
+        13 * g(0, 121, 45, 25) +
+        10 * g(-37, 81, 18) +
+        ridge * (1 + 0.045 * sin(x * 0.29) * cos(z * 0.16)) +
+        max(0, d - 210) * 0.23)
+  );
+}
+const peak = rawHeight(130, -142) + 2;
+export function height(x: number, z: number) {
+  const d = hypot(x - 130, z + 142),
+    u = clamp((d - 8) / 7);
+  let h = rawHeight(x, z) * u + (peak - 0.025) * (1 - u);
+  let bank = streamDist(x, z);
+  if (x > 46) {
+    const crag = clamp((x - 125) / 60) * clamp((bank - 8) / 6);
+    h +=
+      crag *
+      (28 + 7 * sin(x * 0.28) + 5 * cos(z * 0.14)) *
+      clamp((70 - bank) / 25);
+    const mask = clamp((bank - 5) / 12);
+    h = Math.min(h, -2.45 + mask * (h + 2.45));
+  }
+  const plaza = clamp((hypot(x - 38, z - 76) - 15) / 9);
+  h = plaza * h + (1 - plaza) * 3.2;
+  const cross = clamp((abs(x - 107) - 5) / 9);
+  if (bank < 26)
+    h = h * cross + (1 - cross) * (-2.45 + 6.55 * clamp((bank - 5) / 11));
+  const grotto = clamp((hypot(x + 144, z + 25) - 7) / 7);
+  return grotto * h + (1 - grotto) * 8.3;
+}
+export const sites = [
+  ["风语草原", 0, 115],
+  ["镜月湖泊", -15, 72],
+  ["浮空遗迹", 34, -10],
+  ["星落山峰", 130, -142],
+  ["银月森林", -144, -12],
+  ["流灯古镇", 38, 86],
+  ["碧峡栈道", 107, river(107) + 18],
+] as const;
+export const islands = [
+  [34, -10, 36, 15],
+  [67, -34, 48, 8],
+  [12, 1, 28, 5],
+  [49, -5, 22, 3],
+  [-72, -86, 40, 9],
+  [-90, -70, 34, 3],
+];
+export const ground = (x: number, z: number) => max(height(x, z), -0.82);
+export function floor(x: number, z: number, y: number) {
+  let h = ground(x, z);
+  for (const [a, b, c, r] of islands)
+    if (y >= c - 0.35 && hypot(x - a, z - b) < r) h = max(h, c);
+  return h;
+}
+export function area(x: number, z: number, y: number) {
+  if (hypot(x - 38, z - 76) < 22) return 5;
+  if (x > 85 && streamDist(x, z) < 36) return 6;
+  return y > 20 && hypot(x - 34, z + 10) < 57
+    ? 2
+    : dist(x, z) < 82
+      ? 1
+      : x < -87 && z < 87
+        ? 4
+        : x > 44 && z < -68
+          ? 3
+          : 0;
+}
+export const color = (x: number, z: number, y: number) => {
+  let c = new T.Color(
+    y > 57 ? 0xa9bca9 : x < -87 && z < 87 ? 0x469686 : 0x83b654,
+  );
+  c.lerp(
+    new T.Color(0xc7dc77),
+    clamp(
+      0.27 + 0.24 * sin(z * 0.23 + x * 0.11) + 0.17 * cos(x * 0.38 - z * 0.19),
+    ),
+  );
+  return c
+    .lerp(
+      new T.Color(0xedd69c),
+      clamp(max(1.4 - y * 0.58, (1.95 - path(x, z)) * 0.87)),
+    )
+    .multiplyScalar(0.91 + rand() * 0.15);
+};
+export function terrain(scene: T.Scene) {
+  const tiles: T.LOD[] = [];
+  for (let i = -5; i < 5; i++)
+    for (let j = -5; j < 5; j++) {
+      const g = new T.PlaneGeometry(52, 52, 52, 52)
+          .rotateX(-PI / 2)
+          .translate(i * 52 + 26, 0, j * 52 + 26),
+        p = g.attributes.position,
+        cols = [];
+      for (let k = 0; k < p.count; k++) {
+        const x = p.getX(k),
+          z = p.getZ(k),
+          y = height(x, z);
+        p.setY(k, y);
+        let c = color(x, z, y);
+        if (abs(height(x + 1, z) - y) + abs(height(x, z + 1) - y) > 1.4)
+          c.lerp(new T.Color(0x767f89), 0.7);
+        // Heightfield cavity occlusion, baked once at build-up.
+        let cavity =
+          height(x + 2, z) +
+          height(x - 2, z) +
+          height(x, z + 2) +
+          height(x, z - 2) -
+          4 * y;
+        c.multiplyScalar(1 - clamp(cavity * 0.095, 0, 0.35));
+        cols.push(...c.toArray());
+      }
+      g.setAttribute("color", new T.Float32BufferAttribute(cols, 3));
+      g.computeVertexNormals();
+      let m = new T.Mesh(g, new T.MeshLambertMaterial({ vertexColors: true }));
+      m.receiveShadow = true;
+      // Keep each edge at full resolution. Fan the outer row into a coarser interior.
+      const indices: number[] = [];
+      for (let z = 0; z < 52; z += 4)
+        for (let x = 0; x < 52; x += 4) {
+          const corners = [
+            z * 53 + x,
+            z * 53 + x + 4,
+            (z + 4) * 53 + x + 4,
+            (z + 4) * 53 + x,
+          ];
+          const detail = [z === 0, x === 48, z === 48, x === 0];
+          if (!detail.includes(true)) {
+            indices.push(
+              corners[0],
+              corners[3],
+              corners[1],
+              corners[1],
+              corners[3],
+              corners[2],
+            );
+            continue;
+          }
+          const center = corners[0] + 108;
+          for (let edge = 0; edge < 4; edge++) {
+            let n = detail[edge] ? 4 : 1,
+              start = corners[edge],
+              step = (corners[(edge + 1) % 4] - start) / n;
+            for (let k = 0; k < n; k++)
+              indices.push(center, start + (k + 1) * step, start + k * step);
+          }
+        }
+      const far = new T.BufferGeometry();
+      for (let key of ["position", "normal", "color"])
+        far.setAttribute(key, g.getAttribute(key));
+      far.setIndex(indices);
+      const tile = new T.LOD();
+      tile.position.set(i * 52 + 26, 0, j * 52 + 26);
+      let simple = new T.Mesh(far, m.material);
+      simple.position.copy(tile.position).negate();
+      m.position.copy(simple.position);
+      tile.addLevel(m, 0);
+      tile.addLevel(simple, 107);
+      scene.add(tile);
+      tiles.push(tile);
+    }
+  return (quality: number) => {
+    for (const t of tiles) t.levels[1].distance = [60, 107, 142, 190][quality];
+  };
+}
