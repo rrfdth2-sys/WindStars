@@ -12,7 +12,9 @@
     "prebuild": "npm run assets",
     "predev": "npm run assets",
     "audit:models": "node tools/audit.mjs",
-    "test:update": "node update-test.mjs"
+    "test:update": "node update-test.mjs",
+    "packs": "node tools/release.mjs build updates content/cloudridge-inn/pack.json content/cloud-harbor/pack.json content/cloud-harbor/next.json",
+    "test:protocol": "node tests/protocol.mjs"
   },
   "keywords": [],
   "author": "",

@@ -20,3 +20,9 @@
 - 风险包括原型 localStorage 的容量、缺少正式迁移机制和真机验证。保留 wind-stars-v1 数据和旧 ID。安卓签名仅在本地使用。
 - 下一步从 src/content.ts、src/expansion.ts 开始实现正式 worldId=windstars 的存档、清单、原子切换与双层云岭驿站。恢复时先 git status --short && git log -5 --oneline，再读 docs/V03_MASTER_TASK.md，按最近阶段复测。
 - checks/import.txt 中，干净目录重建通过。GLB、Basis 两份转码器 SHA-256 一致，构建产物与工作区 667aac1 逐文件一致。
+
+## S1a · 内容契约和离线工具
+- 分支 feature/worldcore-content 从 develop 快进至导入 PR #1 的 a7f7919。原型保留至新加载器完成。协议 1、worldId windstars、核心 0.3.0。
+- src/core/protocol.ts 用纯 UTF-8 JSON 容器、逐文件校验和显式类型注册。tools/release.mjs 构建三份独立示例，updates 目录与基座分发目录隔离。没有发布在线服务。
+- npm run packs、npm run test:protocol 和两包联合 check 通过，检查记录在 checks/protocol.txt。覆盖哈希、越界路径、未知指令、依赖环、版本和地块冲突。
+- 下一步在 src/core 实现 IndexedDB 的版本槽、激活确认及恢复、旧存档稳定映射。前端尚未切换到正式协议。

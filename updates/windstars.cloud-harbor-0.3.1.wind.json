@@ -1,0 +1,39 @@
+{
+  "manifest.json": {
+    "worldId": "windstars",
+    "protocolVersion": 1,
+    "packId": "windstars.cloud-harbor",
+    "version": "0.3.1",
+    "name": "云渡星台",
+    "releaseNotes": "在镜月湖上空追寻晨曦星核。可与云岭驿站同时启用。",
+    "requiresCore": ">=0.3.0 <0.4.0",
+    "requires": [
+      {
+        "packId": "windstars.base",
+        "versionRange": "^0.3.0"
+      }
+    ],
+    "conflicts": [],
+    "overrides": [],
+    "saveMigration": {
+      "mode": "additive",
+      "id": "windstars.cloud-harbor.v1"
+    },
+    "regions": [
+      {
+        "id": "windstars.cloud-harbor.dawn",
+        "entryId": "windstars.cloud-harbor.dawn.entry",
+        "layer": "L+2",
+        "data": "regions/dawn.json"
+      }
+    ],
+    "files": [
+      {
+        "path": "regions/dawn.json",
+        "bytes": 171,
+        "sha256": "a720ca58934a7e35b9b6ae5376ca78536571e6cf3b817cf0936b87a21d6defa8"
+      }
+    ]
+  },
+  "regions/dawn.json": "{\"id\":\"windstars.cloud-harbor.dawn\",\"name\":\"朝云台\",\"questId\":\"windstars.cloud-harbor.dawn.beacon\",\"body\":{\"kind\":\"sky-terrace\",\"x\":8,\"y\":98,\"z\":78,\"r\":11,\"hall\":true}}"
+}
