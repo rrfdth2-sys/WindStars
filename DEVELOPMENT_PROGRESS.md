@@ -36,3 +36,8 @@
 - feature/worldcore-content，PR #2，上一检查点 f0c9824。src/core/save.ts 以 schema 2 存储稳定地点、星光、任务、局部位置、配置、时钟、扩展集合。旧数据先原文备份，v1 映射供兼容。
 - node tests/saves.mjs 在 Chromium 通过 9 项断言，见 checks/saves.txt。首测发现迁移与重读的序列化顺序不一致，现已在首次迁移前完成同一套规范化。验证重复启动、过期页面写入、导入前快照、损坏拒绝。
 - 下一步完成目录来源验证、Range 恢复、离线缓存、二层建筑并接入单一游戏循环。此提交为独立接口测试，不代表 Android 验收。
+
+## S1d · 内容分发
+- PR #2，上一检查点 0bf453f。引入 P-256 签名目录、受限同源相对文件、IndexedDB 分段暂存、ETag 与字节范围校验。新增 npm run serve:packs 与生产离线缓存生成脚本。
+- npm run test:remote 通过。见 checks/remote.txt。真实本机请求 bytes=113- 返回 206，过期 ETag 返回 200，内容哈希与目录签名篡改均拒绝。仅 localhost 验证，未发布或配置正式服务。
+- 下一步接入 UI、场景和 SW 注册，在正式入口做安装、走上二楼与重启回滚验证。

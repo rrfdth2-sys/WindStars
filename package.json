@@ -14,7 +14,11 @@
     "audit:models": "node tools/audit.mjs",
     "test:update": "node update-test.mjs",
     "packs": "node tools/release.mjs build updates content/cloudridge-inn/pack.json content/cloud-harbor/pack.json content/cloud-harbor/next.json",
-    "test:protocol": "node tests/protocol.mjs"
+    "test:protocol": "node tests/protocol.mjs",
+    "postbuild": "node tools/offline.mjs",
+    "serve:packs": "node tools/catalog-server.mjs",
+    "test:storage": "node tests/journal.mjs && node tests/saves.mjs",
+    "test:remote": "node tests/remote.mjs"
   },
   "keywords": [],
   "author": "",
