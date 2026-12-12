@@ -54,6 +54,7 @@ function rawHeight(x: number, z: number) {
 // Permanent surveyed plots. The same footprint remains when an inn is uninstalled.
 const lots = [...plots.values(),lodge];
 export function reserved(x: number, z: number, pad = 0, legacy = false) {
+  if(!legacy && abs(x+144)<3.5+pad && z< -21 && z> -57)return true;
   for (const lot of lots)
     if ((lot!==lodge || !legacy) && abs(x - lot.x) < 7.4 + pad && abs(z - lot.z - 0.8) < 7.1 + pad)
       return true;

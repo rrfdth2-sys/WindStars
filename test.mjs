@@ -292,7 +292,8 @@ const warp = (x, z, y) =>
     await step(15);
     await scene("grove");
     await page.keyboard.press("m");
-    await page.locator("#journey button").nth(3).click();
+    await page.locator('[data-layer="L+1"]').click();
+    await page.locator("#site-3").click();
     await page.click("#settings");
     await page.locator("#sun").evaluate((e) => {
       e.value = 17.55;

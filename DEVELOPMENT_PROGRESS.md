@@ -79,3 +79,8 @@ fd2c55d 上补充 src/main.ts 双肩位射线与近距离遮挡保护、src/natu
 - 从 88113ee 独立分支续建听风楼、银月门矿道、晶厅、深湖和水下密道。核心 0.3.1，原协议不变，月脉双庭独立包待宿主验收。
 - npm run packs、test:protocol、build 及 Chromium SwiftShader node tests/depths.mjs 通过。入口前定位一次，随后 W/S 往返，双侧表游被石墙阻挡，潜水通行。未测真机。
 - 恢复点为高空渡台、地图、连续路线与存读档。
+
+### 2026-12-12 · feature/s2-strata · S2e 五层星图与渡台
+- 在 5716a94 上复用七站和 WorldCore，增加分层雷达、自动定位/手动选层、地标传送、水下定位及安全停靠存档，山巅东栈道和天衡台接通。
+- STRATA=1 node tests/journey.mjs 全程键盘、月门往返与七站 PASS。云舟曾卡在等高圆形泊位，改为独立支撑位移与带升唇的泊位。node tests/ferry.mjs 触摸启航、两方向位移与上下船 PASS。npm run test:remote、tsc --noEmit PASS。
+- tests/strata.mjs 初测门廊传送偏低 0.14 m，修正后全落点及错层拒绝、听风楼阁楼重载、导入双庭已通过。下一步完成剩余跨层验证、视觉复核和发包。

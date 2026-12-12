@@ -36,7 +36,8 @@ import { valley } from "./valley";
 import { Grade, paintWorld } from "./render";
 import { atmosphere } from "./sky";
 import { monuments, mesh, group, V, glow, gold, blur } from "./art";
-import { el, radar, atlas } from "./map";
+import {LAYERS,type Layer} from "./core/protocol";
+import { el, radar, atlas, siteLayers,layerNames } from "./map";
 import { surface } from "./sound/valley";
 import { start, sound, chime } from "./audio";
 const packs = new UpdateManager();
@@ -196,7 +197,7 @@ async function boot() {
       shake: input("shake").checked,
       blur: input("blur").checked,
     });
-    if (!game.air && !game.swim && !game.fly && !game.climb)
+    if (!game.air && (!game.swim || pool(p)) && !game.fly && !game.climb)
       book.data.position = world.locate(p, yaw);
     book.data.enabled = packs.live;
     if (!book.persist()) toast(book.notice);
@@ -339,7 +340,7 @@ async function boot() {
     const pos = world.restore(book.data.position);
     if (pos) {
       yaw = book.data.position.yaw;
-      game.warp(pos.x, pos.y, pos.z, -yaw);
+      game.warp(pos.x, pos.y-(pool(pos) ? .058:0), pos.z, -yaw);
     } else {
       startNotice = "存档位置不可用，已返回风语草原 · 探索进度保留";
       game.warp(0, ground(0, 115), 115, 0);
@@ -385,10 +386,31 @@ async function boot() {
     keys.clear();
     el("options").hidden = true;
     el("journey").hidden = false;
-    el("title").textContent = "观景传送";
-    el("journey").replaceChildren(atlas(p.x, p.z, points, open, route));
+    const current=world.layer(p);
+    el("title").textContent = "星图 · "+current+" · "+Math.round(p.y)+" m";
+    const nav=el("layerNav");
+    nav.hidden=false;
+    function draw(layer:Layer){
+    nav.replaceChildren();
+    for(const id of LAYERS){
+      const tab=document.createElement("button");
+      tab.dataset.layer=id;
+      tab.textContent=id+" "+layerNames[id];
+      tab.setAttribute("aria-pressed",String(id===layer));
+      tab.onclick=()=>draw(id);
+      nav.append(tab);
+    }
+    const locate=document.createElement("button");
+    locate.id="locate";locate.textContent="◎ 当前";
+    locate.onclick=()=>draw(current);
+    nav.append(locate);
+    el("journey").replaceChildren(atlas(p.x, p.z, points, open, route,layer,world,current));
+    const list=document.createElement("div");list.id="destinations";
+    el("journey").append(list);
     sites.forEach(([name, x, z], i) => {
+      if(siteLayers[i]!==layer)return;
       let b = document.createElement("button");
+      b.id="site-"+i;
       b.disabled = !open.includes(i);
       b.innerHTML =
         "<span>✧　" +
@@ -404,13 +426,34 @@ async function boot() {
         dialog.close();
         toast(name);
       };
-      el("journey").append(b);
+      list.append(b);
     });
+    for(const marker of world.markers){
+       if(marker.layer!==layer)continue;
+       const b=document.createElement("button");
+       b.id=marker.id;
+       b.disabled=!book.data.visits.includes(marker.id);
+       const name=document.createElement("span"),status=document.createElement("span");
+       name.textContent="◇　"+marker.title;
+       status.textContent=(b.disabled?"未探索":"传送")+" · "+Math.round(marker.at.y)+" m";
+       b.append(name,status);
+       b.onclick=()=>{
+         const a=marker.at;
+         const dest=world.restore(world.locate(a,0));
+         if(!dest){toast("落点被阻挡，请稍后再试");return}
+         yaw=0;pitch=.12;
+         game.warp(dest.x,dest.y,dest.z,0);
+         dialog.close();toast(marker.title);
+       };
+       list.append(b);
+    }
     for (const point of world.points) {
+      if(point.layer!==layer)continue;
       const b = document.createElement("button");
+      b.id=point.id;
       b.textContent = "✦　" + point.title + "　" + point.layer;
       b.onclick = () => travel(point);
-      el("journey").append(b);
+      list.append(b);
     }
     const card = document.createElement("section");
     card.id = "trailCard";
@@ -430,7 +473,9 @@ async function boot() {
       hint +
       "　初次抵达各站可为龙翼充能。";
     const arrival = route.sites.at(-1)!;
-    if (route.seen(arrival)) {
+    const tip={"L0":"穿过银月门，沿幽蓝花径向北行至矿口。流灯古镇东南的听风楼可登楼。","L-1":"沿铜轨北行穿过晶厅和石柱遗迹，顺斜坡下到夜镜地湖。向南回地表。","L-2":"到石幕前按住潜水或 Shift，穿过石幕后松开上浮。向南原路返回。","L+1":"星落山巅向东可走听云栈道。向北升至 105 米可抵达云栈渡口。","L+2":"云栈渡口向北过悬桥，向东登舟。走上甲板点按交互或按 F 启航，空船可在岸边召回。"};
+    card.textContent=tip[layer]+(layer==="L0"?"　"+card.textContent:"");
+    if (layer==="L+2"&&route.seen(arrival)) {
       const b = document.createElement("button");
       b.id = "toCourt";
       b.textContent = "传送至天弦星庭　L+2";
@@ -440,13 +485,16 @@ async function boot() {
         game.warp(arrival.x, arrival.y, arrival.z + 3, 0);
         dialog.close();
       };
-      card.append(b);
+      list.append(b);
     }
     el("journey").append(card);
     el("journey").insertAdjacentHTML(
       "beforeend",
-      "<p>靠近蓝色晶石即可解锁。全图红点为当前位置，金点是星光。小地图边缘的白色菱形指向未解锁的地点。</p>",
+      "<p>红点为当前位置，金点为星光。靠近地点落地解锁，青色标记可以传送。</p>",
     );
+    dialog.scrollTop=0;
+    }
+    draw(current);
     dialog.showModal();
   }
   function settings() {
@@ -454,6 +502,7 @@ async function boot() {
     keys.clear();
     el("options").hidden = false;
     el("journey").hidden = true;
+    el("layerNav").hidden=true;
     el("title").textContent = "世界设置";
     input("sun").value = String(hour);
     dialog.showModal();
@@ -923,18 +972,7 @@ async function boot() {
           Math.round(Math.hypot(next.x - p.x, next.z - p.z, next.y - p.y)) +
           " m"
         : "✧ 循星之旅 · 已完成";
-      el("en").textContent = [
-        "WHISPERING MEADOW",
-        "MIRROR MOON LAKE",
-        "SKYBOUND RUINS",
-        "STARFALL PEAK",
-        "SILVERMOON WOODS",
-        "LANTERN QUAY",
-        "JADE PASS",
-      ][region];
-      if (world.label(p) || inCourt)
-        el("en").textContent =
-          world.layer(p) + "  ·  " + Math.round(p.y) + " m";
+      el("en").textContent = world.layer(p) + "  ·  " + Math.round(p.y) + " m";
       el("read").textContent = el("hour").textContent = [
         Math.floor(hour),
         Math.floor(hour * 60) % 60,
@@ -942,7 +980,7 @@ async function boot() {
         .map((n) => String(n).padStart(2, "0"))
         .join(":");
       el("count").textContent = String(found.length);
-      radar(p.x, p.z, yaw, points, open, route);
+      radar(p.x, p.z, yaw, points, open, route, world.layer(p), world);
     }
     el("bar").style.width = game.energy * 100 + "%";
     el("hp").style.width = game.health + "%";

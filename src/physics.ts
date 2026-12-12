@@ -8,6 +8,7 @@ const V = T.Vector3,
   C = R.ColliderDesc;
 export const initPhysics = () => R.init();
 export class Physics {
+  ferry?: ReturnType<typeof import("./world/ferry").skyPass>;
   world = new R.World({ x: 0, y: -9.81, z: 0 });
   body = this.world.createRigidBody(R.RigidBodyDesc.kinematicPositionBased());
   capsule = this.world.createCollider(C.capsule(0.56, 0.3), this.body);
@@ -111,9 +112,9 @@ export class Physics {
       }
     this.world.updateSceneQueries();
   }
-  canStand(p: T.Vector3) {
+  canStand(p: T.Vector3, swimming=false) {
     this.stream(p);
-    if (Math.abs(this.surface(p.x, p.y, p.z) - p.y) > 0.42) return false;
+    if (!swimming && Math.abs(this.surface(p.x, p.y, p.z) - p.y) > 0.42) return false;
     let free = true;
     this.world.intersectionsWithShape(
       new V(p.x, p.y + 0.92, p.z),
@@ -199,7 +200,10 @@ export class Physics {
     // In flight/glide/swim do not let stair stepping or snap pull the capsule down.
     if (traversalDelta) { k.disableSnapToGround(); k.disableAutostep(); }
     else { k.enableSnapToGround(0.31); k.enableAutostep(0.32, 0.22, false); }
-    k.computeColliderMovement(this.capsule, traversalDelta ?? vel.clone().multiplyScalar(step));
+    // Solve walking relative to the support once on board. Letting Rapier
+    // resolve the deck again also applies its last kinematic velocity.
+    const riding=!traversalDelta&&vel.y<=0&&this.ferry?.aboard(p)&&p.y>=this.ferry.floor()-.015;
+    k.computeColliderMovement(this.capsule, traversalDelta ?? vel.clone().multiplyScalar(step),undefined,undefined,riding?c=>c.handle!==this.ferry!.collider.handle:undefined);
     let d = k.computedMovement();
     this.wall = false;
     for (let i = 0; i < k.numComputedCollisions(); i++) {
@@ -209,6 +213,12 @@ export class Physics {
         this.wall = true;
     }
     this.grounded = k.computedGrounded() && vel.y <= 0;
+    if(riding){
+      d.y=Math.max(this.ferry!.floor()+.014-p.y,d.y);
+      this.grounded=true;
+    }
+    const carry=this.ferry?.advance(p,!!riding);
+    if(carry){d.x+=carry.x; d.y+=carry.y; d.z+=carry.z}
     this.body.setNextKinematicTranslation(
       new V().copy(this.body.translation()).add(d),
     );
@@ -220,6 +230,7 @@ export class Physics {
     return new V().copy(d);
   }
   draw(alpha: number) {
+    this.ferry?.draw(alpha);
     for (let { body, mesh, old, rot } of this.props) {
       mesh.position.lerpVectors(old, body.translation(), alpha);
       mesh.quaternion

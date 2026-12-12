@@ -1,3 +1,4 @@
+import {skyPass,ridgeY} from "./ferry";
 import { depthRegion, below, belowIds, lodge, homeId, pool } from "./strata";
 import { caverns } from "./caverns";
 import * as T from "three";
@@ -22,9 +23,21 @@ type Place = { point: Point; origin: T.Vector3; gem: T.Group; house?: House };
 export type Interaction = { prompt: string; action: () => void };
 const zero = new V();
 export class WorldCore {
+  readonly markers=[
+    ["hearth","听风楼","L0",61,6.5,114],
+    ["adit","月脉矿口","L0",-144,8.3,-37],
+    ["pine","银月林脊","L0",-144,ground(-144,-90),-90],
+    ["crystal","辉晶洞窟","L-1",-144,-9.7,-90],
+    ["shore","夜镜地湖","L-2",-144,-26,-145],
+    ["vault","星泉密殿","L-2",-144,-26,-198],
+    ["ridge","听云栈道","L+1",154,ridgeY,-140],
+    ["pier","云栈渡口","L+2",130,100,-208],
+    ["zenith","天衡台","L+2",167,112,-208],
+  ].map(([key,title,layer,x,y,z])=>({id:"windstars.base.strata."+key,title:String(title),layer:layer as Layer,at:new V(+x,+y,+z)}));
   // Public registries remain scoped to independently installed packages.
   places: Place[] = [];
   private structures:Place[]=[];
+  readonly ferry:ReturnType<typeof skyPass>;
   readonly cavern:ReturnType<typeof caverns>;
   origins = new Map<string, T.Vector3>();
   points: Point[] = [];
@@ -41,6 +54,7 @@ export class WorldCore {
       const [, x, z] = sites[i];
       this.origins.set(id, new V(x, i === 2 ? 36 : ground(x, z), z));
     });
+    this.ferry=skyPass(scene,phys,hall);
     this.cavern=caverns(scene,phys);
     this.origins.set(belowIds["L-1"],new V(-144,-9.7,-90));
     this.origins.set(belowIds["L-2"],new V(-144,-26,-145));
@@ -102,6 +116,9 @@ export class WorldCore {
   label(p: T.Vector3) {
     const place = this.local(p);
     if (!place) {
+     if(this.ferry.aboard(p))return "云舟";
+     if(Math.abs(p.y-112)<6&&Math.hypot(p.x-171,p.z+208)<9.3)return "天衡台";
+     if(Math.abs(p.y-ridgeY)<5&&p.x>137&&p.x<160&&Math.abs(p.z+140)<6)return "听云栈道";
      const stratum=depthRegion(p);
      if(stratum==="L-1")return p.z> -74?"月脉矿道":p.z> -95?"辉晶洞窟":"沉钟遗迹";
      if(stratum==="L-2")return p.z< -187?"星泉密殿":pool(p)?"潜星水道":"夜镜地湖";
@@ -136,6 +153,7 @@ export class WorldCore {
     return this.local(p)?.point.region.id ?? below(p) ?? SITE_IDS[area(p.x, p.z, p.y)];
   }
   locate(p: T.Vector3, yaw: number): Location {
+    if(this.ferry.aboard(p))p=this.ferry.berth();
     const region = this.identify(p),
       offset = this.origins.get(region) ?? zero;
     return {
@@ -157,7 +175,9 @@ export class WorldCore {
       this.identify(p) !== location.region
     )
       return null;
-    if (!this.phys.canStand(p)) return null;
+    const swimming=!!pool(p)&&!!below(p);
+    if (!this.phys.canStand(p,swimming)) return null;
+    if(swimming)return p;
     p.y = this.phys.surface(p.x, p.y, p.z);
     return p;
   }
@@ -171,6 +191,7 @@ export class WorldCore {
     this.announce(message);
   }
   interact(p: T.Vector3): Interaction | undefined {
+    const passage=this.ferry.interact(p); if(passage)return passage;
     const place = this.structures.find(
       (t) => t.house && p.distanceToSquared(t.origin) < 16 ** 2,
     );
@@ -202,6 +223,12 @@ export class WorldCore {
       };
   }
   tick(p: T.Vector3) {
+    if(this.phys.grounded)for(const marker of this.markers){
+      if(marker.at.distanceToSquared(p)<10 && this.layer(p)===marker.layer && record(this.save.visits,marker.id)){
+        this.persist();
+        this.announce("已点亮 · "+marker.title+"  "+marker.layer);
+      }
+    }
     for (const place of this.structures) {
       const { point, origin, gem, house } = place;
       house?.tick(p, step);
