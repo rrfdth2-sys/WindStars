@@ -1,0 +1,10 @@
+import test from 'node:test';import assert from 'node:assert/strict';import * as f from '../dist/index.js';
+const defs=f.scenicNpcs, start=()=>f.startTalk(defs,defs[0].id,'session.1').value;
+const choose=(s,choiceId,revision=s.revision,sessionId=s.sessionId)=>f.chooseTalk(defs,s,{sessionId,revision,choiceId});
+test('NPC catalog contains only two original, optional NPCs',()=>{f.validateNpcs(defs);assert.equal(defs.length,2);assert(defs.every(d=>d.nodes.every(n=>n.choices.every(c=>!c.conditions.length&&!('action' in c)))));});
+test('branch then end, original session unchanged',()=>{const s=start(),a=choose(s,'ask').value;assert.equal(a.nodeId,'tip');assert.equal(s.nodeId,'hello');assert.equal(choose(a,'bye').value.nodeId,null);});
+test('can exit immediately without task',()=>assert.equal(choose(start(),'bye').value.nodeId,null));
+test('stale revision and foreign session rejected',()=>{const s=choose(start(),'ask').value;assert.equal(choose(s,'bye',0).error,'STALE_CHOICE');assert.equal(choose(s,'bye',1,'session.2').error,'STALE_CHOICE');});
+test('unknown NPC/choice and ended conversation',()=>{assert.equal(f.startTalk(defs,'missing','s').error,'UNKNOWN_NPC');assert.equal(choose(start(),'missing').error,'UNKNOWN_CHOICE');assert.equal(choose(choose(start(),'bye').value,'bye').error,'ENDED');});
+test('conversation roundtrip and malformed node',()=>{const s=choose(start(),'ask').value;assert.deepEqual(f.decodeTalk(JSON.parse(JSON.stringify(s)),defs),s);assert.throws(()=>f.decodeTalk({...s,nodeId:'missing'},defs));});
+test('invalid graph rejected',()=>{const bad=structuredClone(defs);bad[0].nodes[0].choices[0].next='missing';assert.throws(()=>f.validateNpcs(bad));});
