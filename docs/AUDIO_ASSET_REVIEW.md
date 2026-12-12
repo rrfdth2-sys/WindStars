@@ -9,3 +9,6 @@
 
 ## 第一轮云端获取结果
 run 48993951659：工作流成功，但仅草地/石板脚步7z下载成功（待解包与试听）；forest、rain、steps-wood因ffprobe不存在而失败，不能据此判定素材有问题。artifact 16625311597 为临时待审资料。增加缺失工具的安装步骤后重试；仍须试听、来源与文件审查。
+
+## 第二轮云端获取结果
+run 48994400160 成功；ffprobe 8.0.1 已安装。日志确认 forest、steps-grass-stone、steps-wood 为 DOWNLOADED_PENDING_LISTENING；rain 为 FAILED（Duration exceeds source review limit，600秒），未保留该文件。临时 artifact 16624719296，1,810,197 bytes，30天保留；未经试听、脚步包解包及完整许可复验，不作正式素材。主工程未修改。

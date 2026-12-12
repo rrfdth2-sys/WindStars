@@ -37,7 +37,7 @@
 | A01 Nature | 管理AI | glTF Release 已核实存在 | asset-quaternius-nature-gltf-e471872c817b；43,347,603 bytes；CC0 | 只选需要的模型，授权/运行时/手机复验NOT RUN |
 | A02 Village | 管理AI | Release已核实上传；原始ZIP及375文件内容校验PASS | asset-quaternius-medieval-village-gltf-e60dea67c10f；55,889,551 bytes；176模型 | 仅按需加载，渲染/碰撞/真机NOT RUN |
 | PM 自动入库 | 管理AI | 第三次云端发布PASS，已核实Release及附件 | 99d3304；runs/48992591129 | 后续使用原始ZIP哈希和已审核内容摘要；不重复下载 |
-| A03 音效素材 | 管理AI | 首轮脚步包下载成功；3项因缺少ffprobe失败；修复后重试待核实 | run 48993951659 / artifact 16625311597；docs/AUDIO_ASSET_REVIEW.md | 完成下载、试听、授权与预算审查；不自动发布 |
+| A03 音效素材 | 管理AI | 复跑成功；3/4候选下载（森林、草/石脚步、木脚步），雨声超600秒审查上限拒绝；全部待试听 | run 48994400160 / artifact 16624719296；docs/AUDIO_ASSET_REVIEW.md | 更换或审查长雨声来源；试听、解包/预算/授权验证后才正式发布 |
 ## 当前执行顺序
 1. Codex暂停期：A02已解决；管理AI核查G02交付，Gemini继续不重叠场景任务；F03已复验入库，按需补齐合法音频素材。避免启动复杂新功能。
 2. Codex额度恢复：读CODEX_START_HERE.md，核对实际分支；统一S1基线，复验F01，然后分批适配F02、C01、G01、F03、环境资源。每一批保留可运行基线。
