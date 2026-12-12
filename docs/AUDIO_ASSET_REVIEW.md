@@ -12,3 +12,9 @@ run 48993951659：工作流成功，但仅草地/石板脚步7z下载成功（�
 
 ## 第二轮云端获取结果
 run 48994400160 成功；ffprobe 8.0.1 已安装。日志确认 forest、steps-grass-stone、steps-wood 为 DOWNLOADED_PENDING_LISTENING；rain 为 FAILED（Duration exceeds source review limit，600秒），未保留该文件。临时 artifact 16624719296，1,810,197 bytes，30天保留；未经试听、脚步包解包及完整许可复验，不作正式素材。主工程未修改。
+
+## BGM-01 / BGM-02 候选交付（用户上传）
+- BGM-01 Sunlit Rolling Hills.mp3，183.72s，4,365,497 bytes，原SHA256 31fa5748b1dbfdf9bd2a5858bb20c3bd6f16f1947f4b442592a0bf14a297162c；原响度-16.6 LUFS，true peak -4.8 dBFS。建议旷野日间。
+- BGM-02 Mountain Inn Welcome.mp3，182.832s，4,334,737 bytes，原SHA256 e1c6a3f9e15b39621e790b60821f8535f36ccd42d8b3ecd92e0310a4c4233af8；原响度-15.3 LUFS，true peak -3.3 dBFS。建议村庄/驿站。
+- 已本地制作32kHz立体声Ogg Vorbis候选，完整曲式，移除封面与元数据，响度复测均-20.0 LUFS，true peak均约-8.0 dBFS。BGM01 2,281,628 bytes SHA256 0a668ee0e5b7391fa83bc1758161f97c4475269519a7e347b1786e9a9debd6d9；BGM02 2,227,601 bytes SHA256 99738eb23c2bbd7b1bd4980f61f71e89635f15e637482cf64c07f48e8d06ebda。候选ZIP WindStars_BGM01_02_Candidates.zip 本地生成，CRC PASS，4,499,780 bytes。音频本身未上传GitHub，曲目授权及公开再分发范围待核实。游戏试听、无缝循环、移动端、实际宿主集成NOT RUN。保留既有音乐系统；可考虑完整播放+淡入淡出+安静间隔，不把三分钟BGM塞入F03环境循环。
+- BGM03 夜晚星空待交付。

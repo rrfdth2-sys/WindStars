@@ -57,3 +57,5 @@ SHA-256: 1ba882b4db12cad92d6f56fa8e56378b89b02a3f69631ffefe5370b21dde1f60
 见 docs/AUDIO_ASSET_REVIEW.md 与 assets/audio_candidates.json。未经试听批准不得作为正式素材；审查 artifact 不等于资源 Release。
 
 BGM 另由用户按需提供原创候选；先核实商用及再分发范围、试听，再决定入库；避免新增重复音乐引擎。
+
+BGM-01/02 已收到且本地轻量化；暂未发布音频，详细来源和哈希见 PROJECT_STATUS.md。勿猜测下载地址；待授权确认及游戏听感验收后再集成。
