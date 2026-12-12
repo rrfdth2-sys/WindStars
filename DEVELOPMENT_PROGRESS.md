@@ -71,3 +71,6 @@ ced7888 后新增 src/world/starCourt.ts、src/exploration 和 HUD 接入。F02 
 
 ### 2026-12-12 · feature/exploration-route · S2b 连续探索
 70b7d98 上新增 tests/journey.mjs。首测下降落在茶棚屋顶，目标改为西侧空地。校正导航的到达减速和刹车等待时间，保留检查各站站稳及发现数断言。npm run packs、npm run test:protocol、npm run build、node tests/route.mjs、node tests/journey.mjs PASS。最后一项在 Chromium 中从初始存档以键盘事件驱动固定物理步长，未调用 warp，七站依次站稳，终点高度 100.012。新增空岛树使用局部种子。安卓版本码 4，签名与 S1 匹配，真机 NOT RUN。下一步按低画质截图检查树冠的跨层 LOD。
+
+### 2026-12-12 · feature/exploration-route · S2c 镜头、跨版本验证与交付
+fd2c55d 上补充 src/main.ts 双肩位射线与近距离遮挡保护、src/nature.ts 按高度分层，古镇同机位复拍通过。node tests/scenery.mjs、npm run test:update、npm run test:protocol、npm run build PASS。保留 [分阶段验收](checks/s2.md) 与实际升级记录。安卓测试 APK 版本码 4 同证书，非真机验收。恢复时先 git status -sb 和 git log -5，再读 checks/s2.md。后续优先做安卓覆盖升级与输入验收、林间石廊深层空间，保留已验证路线，避免重建宿主。

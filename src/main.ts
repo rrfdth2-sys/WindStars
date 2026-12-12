@@ -683,23 +683,50 @@ async function boot() {
       }
     });
   }
-  function follow() {
+  let shoulder = 0;
+  function follow(dt: number) {
     camera.rotation.set(-pitch, -yaw, 0, "YXZ");
     if (lens) {
+      camera.layers.enable(1);
       camera.position.copy(free);
       return;
     }
     const target = hero.root.position.clone();
     target.y += 1.46;
     const back = camera.getWorldDirection(new V()).negate();
-    const range = Math.max(
-      0.56,
-      phys.ray(
-        target,
-        back,
-        (world.inside(p) ? Math.min(2.82, distance) : distance) + 0.22,
-      ) - 0.22,
-    );
+    const boom = (world.inside(p) ? Math.min(2.82, distance) : distance) + 0.22;
+    const probe = (origin: T.Vector3) =>
+      Math.max(0.09, phys.ray(origin, back, boom) - 0.22);
+    let range = probe(target);
+    const right = new V(cos(yaw), 0, sin(yaw));
+    const slide = (offset: number) => {
+      const side = right.clone().multiplyScalar(Math.sign(offset));
+      return (
+        Math.sign(offset) *
+        Math.max(0, phys.ray(target, side, Math.abs(offset) + 0.2) - 0.2)
+      );
+    };
+    // A narrow trunk directly behind the head need not force first person.
+    // Test both the shoulder path and the final boom, including during return.
+    if (range < 2.15) {
+      let best = range;
+      for (const side of [shoulder < 0 ? -1 : 1, shoulder < 0 ? 1 : -1]) {
+        const offset = slide(side * 0.92);
+        const candidate = probe(target.clone().addScaledVector(right, offset));
+        if (candidate > best + 0.35) {
+          best = candidate;
+          shoulder = offset;
+        }
+      }
+    } else shoulder = T.MathUtils.damp(shoulder, 0, 10, dt);
+    if (Math.abs(shoulder) > 0.01) {
+      shoulder = slide(shoulder);
+      target.addScaledVector(right, shoulder);
+      range = probe(target);
+    }
+    // In a tight corner keep walls solid and do not render inside the head.
+    if (range < 1.18) camera.layers.disable(1);
+    else camera.layers.enable(1);
     camera.position.copy(target).addScaledVector(back, range);
     camera.position.y = Math.max(0.23, camera.position.y);
     camera.lookAt(target);
@@ -765,7 +792,7 @@ async function boot() {
     hero.root.position.lerpVectors(game.prev, p, acc / step);
     hero.root.rotation.y = game.yaw;
     phys.draw(acc / step);
-    follow();
+    follow(dt);
     const y = phys.surface(p.x, p.y, p.z);
     contact.position.set(p.x, y + 0.049, p.z);
     contact.visible = !game.swim && Math.abs(y - p.y) < 0.32;

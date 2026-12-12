@@ -8,12 +8,23 @@ await withBrowser(async (page) => {
     await ready(page);
     return page.evaluate(() => ({
       quests: debug.book.data.quests,
+      visits: debug.book.data.visits,
       regions: debug.world.points.map((p) => p.id),
       active: debug.packs.live,
       found: debug.stats().found,
     }));
   };
   assert.equal((await status()).regions.length, 0);
+  // Acquire a real F02 discovery before any optional package is installed.
+  const trailId = await page.evaluate(() => {
+    const site = debug.route.sites[0];
+    debug.game.warp(site.x, site.y, site.z, 0);
+    return site.id;
+  });
+  await steps(page, 45);
+  assert(
+    await page.evaluate((id) => debug.book.data.visits.includes(id), trailId),
+  );
   const edit = async (version) => {
     await page.tap("#settings");
     if (!(await page.locator("#content").evaluate((d) => d.open)))
@@ -29,7 +40,10 @@ await withBrowser(async (page) => {
       page.waitForEvent("load", { timeout: 120000 }),
       page.tap("[data-action=confirm]"),
     ]);
-    return status();
+    const restored = await status();
+    assert.equal(restored.visits.filter((id) => id === trailId).length, 1);
+    console.log("PASS preserved trail after package change", version);
+    return restored;
   };
   const visit = async (index, y) => {
     await page.tap("#settings");

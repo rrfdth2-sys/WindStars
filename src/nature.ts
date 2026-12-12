@@ -57,7 +57,13 @@ export function nature(scene: T.Scene) {
     tilt = 0,
     rot = sample() * 6.28,
   ) {
-    let k = [g.id, Math.floor(x / 36), Math.floor(z / 36)].join(",");
+    // Keep high canopies separate from trees in the valley below.
+    let k = [
+      g.id,
+      Math.floor(x / 36),
+      Math.floor(z / 36),
+      Math.floor(y / 32),
+    ].join(",");
     if (!groups.has(k)) groups.set(k, { g, data: [] });
     groups
       .get(k)!
