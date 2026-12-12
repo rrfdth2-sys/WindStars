@@ -7,6 +7,8 @@ import { Effects } from "./effects";
 import { spell } from "./audio";
 import { valley } from "./valley";
 import { walker } from "./nature";
+import { Traversal, defaultConfig, type Mode, type AnimationParams } from "./traversal";
+import { traversalInput, legacyWater } from "./traversal/host";
 type Valley = ReturnType<typeof valley>;
 type Foe = {
   root: T.Group;
@@ -18,6 +20,10 @@ type Foe = {
 };
 export class Adventure {
   p = new V();
+  // Host owns abilities, energy, controls and the single Rapier world.
+  traversal = new Traversal({...defaultConfig,characterHeight:1.72,flight:{...defaultConfig.flight,speed:17,boostSpeed:17,verticalSpeed:11,maxAccel:32},swim:{...defaultConfig.swim,floatSubmersion:0.37,enterAt:0.23,exitAt:0.15,speed:3.54,boostSpeed:3.54}});
+  traversalAnim?: AnimationParams;
+  private liftGlide = false;
   prev = new V();
   v = new V();
   look = new V(0, 0, -1);
@@ -117,6 +123,7 @@ export class Adventure {
     this.prev.copy(this.p);
     this.yaw = yaw;
     this.phys.warp(this.p);
+    this.traversal.reset(); this.traversalAnim = undefined; this.liftGlide = false;
     this.v.setScalar(0);
     this.left = this.strike = this.burst = 0;
     this.hold = -1;
@@ -191,7 +198,7 @@ export class Adventure {
         this.swim = false;
         this.focus = 0;
         this.play("jump", 0.31);
-      } else this.glide = !this.glide && this.energy > 0.04;
+      } else { this.glide = !this.glide && this.energy > 0.04; this.liftGlide = false; }
       return true;
     }
     if (code === "R" && this.action === "wind") {
@@ -229,6 +236,8 @@ export class Adventure {
       else if (this.wing > 0.15) {
         this.fly = true;
         this.glide = false;
+        this.liftGlide = false;
+        this.traversal.reset();
         this.air = true;
         this.v.y = 8;
         this.fx.pulse(p, 4, 0xeed6ff);
@@ -269,6 +278,7 @@ export class Adventure {
     this.fly = false;
     this.cd.R = 4;
     this.glide = this.air;
+    this.liftGlide = false;
   }
   impact(r: number, damage: number, power: number, color: number, arc = false) {
     let hit = false;
@@ -399,8 +409,9 @@ export class Adventure {
     if (request && (request.until < this.time || this.handle(request.code)))
       this.queue.shift();
     if (this.strike > 0 && (this.strike -= h) <= 0) this.resolve();
-    let frost = this.left > 0 && this.action === "frost",
-      water = height(p.x, p.z) < -0.85 && p.y < -0.39;
+    let frost = this.left > 0 && this.action === "frost";
+    const waterRegion = legacyWater(p, height(p.x,p.z));
+    const water = !!waterRegion && p.y < (this.swim ? -0.28 : -0.39) && !(this.v.y > 4 && this.action === "jump");
     if (water && !this.swim && !this.fly) {
       this.fx.emit(new V(p.x, 0, p.z), 0x9decff, 41, 4);
       spell(5);
@@ -409,7 +420,7 @@ export class Adventure {
     this.climb =
       this.phys.wall &&
       dir.lengthSq() > 0.21 &&
-      !this.fly &&
+      !this.fly && !this.swim && !this.glide &&
       this.energy > 0.03 &&
       v.y < 2;
     const lift =
@@ -432,6 +443,28 @@ export class Adventure {
                   : 0.14),
     );
     if (this.energy <= 0) this.glide = false;
+    if (this.fly) {
+      this.wing = clamp(this.wing - h * 0.054);
+      if (this.wing === 0 || p.y > 145) this.endFlight();
+    }
+    if (lift && !this.fly) this.liftGlide = true;
+    if (!this.glide && !lift) this.liftGlide = false;
+    // Scripted lift route and ability impulses retain the established behavior.
+    const special = frost || this.burst > 0 || (this.left > 0 && /^(hit|plunge|jump)$/.test(this.action));
+    const mode: Mode = special ? "ground" : this.fly ? "fly" : water ? "swim" : lift || this.liftGlide || this.climb ? "ground" : this.glide && this.air ? "glide" : "ground";
+    let command: ReturnType<Traversal["step"]> | undefined;
+    if (mode !== "ground") {
+      if (this.traversal.mode === "ground") this.traversal.observe(v, this.phys.grounded);
+      const controls = traversalInput(dir, yaw, v, up, run, mode);
+      command = this.traversal.step(h, controls, {position:p, wind:{x:sin(this.time*0.7+p.z*0.07)*1.75,y:lift?13:0,z:0},water:waterRegion,groundDistance:Infinity}, mode);
+      v.copy(command.velocity);
+      this.glide = mode === "glide";
+      this.swim = mode === "swim";
+      this.climb = false;
+    } else {
+      if (this.traversal.mode !== "ground") this.traversal.reset();
+      this.traversalAnim = undefined;
+    }
     let stride = dir.length(),
       speed = this.fly
         ? 17
@@ -448,6 +481,7 @@ export class Adventure {
                   : 4.62;
     if (frost || this.hold > 0.42) speed *= 0.22;
     let old = Math.hypot(v.x, v.z);
+    if (!command) {
     if (this.burst <= 0) {
       let u =
         1 -
@@ -464,9 +498,7 @@ export class Adventure {
       v.y = this.left > 1.26 ? 3 : 0;
       this.fx.emit(p, 0x7dfcff, 2, 4);
     } else if (this.fly) {
-      this.wing = clamp(this.wing - h * 0.054);
       v.y += ((up ? 11 : run ? -17 : 0) - v.y) * h * 4;
-      if (this.wing === 0 || p.y > 145) this.endFlight();
     } else if (lift) {
       this.glide = true;
       v.y = 13;
@@ -475,18 +507,28 @@ export class Adventure {
       v.y += ((-p.y - 0.63) * 51 - v.y * 9) * h;
       this.glide = false;
     } else v.y = Math.max(this.glide ? -1.87 : -32, v.y - h * 9.81);
+    }
     if (!this.fly) this.wing = clamp(this.wing + h * 0.048);
     if (this.burst > 0) this.fx.emit(p, 0x97ffef, 3, 2.5);
     for (let axis of ["x", "z"] as const)
-      if (Math.abs(p[axis] + v[axis] * h) > 248)
+      if (Math.abs(p[axis] + (command ? command.displacement[axis] : v[axis] * h)) > 248) {
         v[axis] = -Math.sign(p[axis]) * 2;
+        if (command) command.displacement[axis] = v[axis] * h;
+      }
     let fall = v.y,
       was = this.air;
-    this.phys.move(p, v, this.time);
+    const moved = this.phys.move(p, v, this.time, command?.displacement);
+    if (command) {
+      this.traversalAnim = this.traversal.commit(moved, this.phys.grounded);
+      v.copy(this.traversal.getVelocity());
+      if (this.phys.grounded && v.y < 0) v.y = 0;
+      if (this.traversal.mode === "ground") this.glide = false;
+    } else this.traversal.observe(v, this.phys.grounded);
     this.air = !this.phys.grounded && !water;
     if (!this.air && !this.fly) {
       this.focus = 0.09;
       this.glide = false;
+      this.liftGlide = false;
       if (was && fall < -3 && !water) {
         if (this.action === "plunge" && this.left > 0)
           this.impact(5, 45, 48, 0xffeda6);

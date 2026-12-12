@@ -166,7 +166,7 @@ export class Physics {
       }
     }
   }
-  move(p: T.Vector3, vel: T.Vector3, time: number) {
+  move(p: T.Vector3, vel: T.Vector3, time: number, traversalDelta?: {x:number;y:number;z:number}) {
     this.stream(p);
     for (const { body, old, rot, mesh } of this.props) {
       old.copy(body.translation());
@@ -188,7 +188,10 @@ export class Physics {
       }
     }
     const k = this.controller;
-    k.computeColliderMovement(this.capsule, vel.clone().multiplyScalar(step));
+    // In flight/glide/swim do not let stair stepping or snap pull the capsule down.
+    if (traversalDelta) { k.disableSnapToGround(); k.disableAutostep(); }
+    else { k.enableSnapToGround(0.31); k.enableAutostep(0.32, 0.22, false); }
+    k.computeColliderMovement(this.capsule, traversalDelta ?? vel.clone().multiplyScalar(step));
     let d = k.computedMovement();
     this.wall = false;
     for (let i = 0; i < k.numComputedCollisions(); i++) {
@@ -206,6 +209,7 @@ export class Physics {
     p.y -= 0.86;
     if (vel.y > 0 && d.y < vel.y * step * 0.25) vel.y = 0;
     if (this.grounded) vel.y = 0;
+    return new V().copy(d);
   }
   draw(alpha: number) {
     for (let { body, mesh, old, rot } of this.props) {
