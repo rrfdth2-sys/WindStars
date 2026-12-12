@@ -26,3 +26,8 @@
 - src/core/protocol.ts 用纯 UTF-8 JSON 容器、逐文件校验和显式类型注册。tools/release.mjs 构建三份独立示例，updates 目录与基座分发目录隔离。没有发布在线服务。
 - npm run packs、npm run test:protocol 和两包联合 check 通过，检查记录在 checks/protocol.txt。覆盖哈希、越界路径、未知指令、依赖环、版本和地块冲突。
 - 下一步在 src/core 实现 IndexedDB 的版本槽、激活确认及恢复、旧存档稳定映射。前端尚未切换到正式协议。
+
+## S1b · 事务存储
+- feature/worldcore-content，PR #2，上一检查点 8f63569。src/core/library.ts 增加带版本指针、代际校验、首次启动试运行和回滚的 IndexedDB 存储。
+- tsc --noEmit、node tests/journal.mjs 通过，checks/journal.txt 有 12 条浏览器断言。测试在载入模块后禁用网络，模拟已登记的新版本启动中断、显式加载失败、磁盘数据截断和并发安装。此处尚未验证完整游戏离线启动。
+- 继续实现存档与在线目录，随后接入页面和正式扩展场景。保留旧存档键并先备份。
