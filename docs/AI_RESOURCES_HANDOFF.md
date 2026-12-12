@@ -49,3 +49,8 @@ Read docs/CODEX_START_HERE.md first and docs/PROJECT_STATUS.md for the current c
 - 从已审核精简包计算375个文件（176 glTF、176 BIN、22 PNG、原始许可）的规范路径及逐文件SHA256清单摘要：1b94af469ba567ad9f819c704aca44e5bc9560997ee7ee790ba9b2e4b896b429。不发布未验证的预览图或重复格式。
 - 本地测试：重新压缩及反转文件顺序 PASS；单个BIN字节变更被拒绝 PASS。原始ZIP SHA256仍保留，实际镜像ZIP SHA256写入PROVENANCE；仅完整375文件内容一致时可发布。云端实际匹配及发布待核实。
 - 新公开镜像 NextGenRunGames 标明原版免费Standard及CC0；先验证内容，再尝试OpenGameArt旧镜像。无需账号/密钥。若不匹配则停止。未修改核心工程。
+
+## A02 发布成功 · 2026-12-12
+- Actions run 48992591129 全部成功。日志确认来源ZIP与用户原始文件SHA-256完全一致（e60dea67c10f30dccccfbff92a7933f5ea5cfe99be0e2a0fa5118cceabeec5c4），161003471 bytes；375原始文件、176模型的规范内容摘要再次匹配。Release附件实际SHA-256 1ba882b4db12cad92d6f56fa8e56378b89b02a3f69631ffefe5370b21dde1f60，55,889,551 bytes，另有PROVENANCE.json。下载：https://github.com/rrfdth2-sys/WindStars/releases/download/asset-quaternius-medieval-village-gltf-e60dea67c10f/WindStars_Quaternius_Medieval_Village_CC0_glTF.zip
+- 仅保留已校验的glTF、BIN、PNG、许可与新生成索引；未保留预览及FBX/OBJ。先前失败记录为历史，不再使用旧下载方案。真实游戏集成/性能/跨包查重NOT RUN。
+- G02、F01 Gameplay、F03先前文件名检索未返回可访问的Library结果，不能确认不存在或重新开发。实际源码交付仍待获取。核心分支未动。

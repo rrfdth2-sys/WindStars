@@ -18,7 +18,7 @@ git show origin/handoff/ai-resources:docs/PROJECT_STATUS.md
 | F01_QA / G01_NPR / TA_Reference / C01_Animation | handoff 根目录 WindStars_AI_Resources.zip | 已确认存在，1,941,306 bytes；使用前校验 ZIP 哈希、阅读内部 README_CODEX.md/MANIFEST.json；候选适配未验收 |
 | F02 | candidates/f02-exploration/ | 原始17文件哈希匹配；本轮独立37/37 PASS；主工程/真机 NOT RUN |
 | Nature | GitHub Release asset-quaternius-nature-gltf-e471872c817b | 43,347,603 bytes；CC0 候选，优先使用精简版 |
-| Village | 无有效 Release | 原包审核和176模型依赖检查完成；精简包约56 MB；前两次自动发布失败；第三次尝试待核实，暂不可从仓库下载 |
+| Village | GitHub Release asset-quaternius-medieval-village-gltf-e60dea67c10f | 55,889,551 bytes；176模型、375个原始文件内容校验PASS；CC0候选 |
 | F01 Gameplay / G02 / F03 | 未确认已入库 | 不擅自重造；核对已有交付及当前工作树 |
 ## 按需取文件
 ```sh
@@ -33,6 +33,10 @@ git archive origin/handoff/ai-resources candidates/f02-exploration | tar -x -C "
 自然 glTF 直接下载（仅需要自然场景时）：
 https://github.com/rrfdth2-sys/WindStars/releases/download/asset-quaternius-nature-gltf-e471872c817b/WindStars_Quaternius_Nature_CC0_glTF.zip
 SHA-256: e471872c817bb65187d7a7e6e4e6bdd5eb14b0d964e5e2e8504de04ec00613ec
+村庄 glTF 直接下载（需要建筑时）：
+https://github.com/rrfdth2-sys/WindStars/releases/download/asset-quaternius-medieval-village-gltf-e60dea67c10f/WindStars_Quaternius_Medieval_Village_CC0_glTF.zip
+SHA-256: 1ba882b4db12cad92d6f56fa8e56378b89b02a3f69631ffefe5370b21dde1f60
+两个精简包合计99,237,154 bytes（约99.24 MB），不要重复下载原始包。
 不同时下载原始104MB包。下载后复验摘要与授权。上述命令示例面向 Linux/Codex，未在本轮运行，不声称集成成功。
 ## 资料分层
 - PROJECT_STATUS.md：当前唯一跨 AI 进度摘要、任务占用与恢复指针；各工作分支 DEVELOPMENT_PROGRESS.md、实际代码、PR 和测试日志是底层证据。
