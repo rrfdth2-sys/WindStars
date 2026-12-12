@@ -1,0 +1,77 @@
+name: Verified CC0 asset intake
+on:
+  push:
+    branches: ['handoff/ai-resources']
+    paths: ['assets/intake.json', '.github/workflows/asset-ingest.yml']
+permissions:
+  contents: read
+concurrency:
+  group: windstars-asset-intake
+  cancel-in-progress: false
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Download and verify data only
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, pathlib, re, stat, urllib.parse, urllib.request, zipfile
+          r=json.loads(pathlib.Path('assets/intake.json').read_text())
+          assert r['license']=='CC0-1.0'
+          assert re.fullmatch(r'[a-z0-9-]{1,60}',r['id'])
+          assert re.fullmatch(r'[A-Za-z0-9_-]{1,100}\.zip',r['filename'])
+          assert re.fullmatch(r'[0-9a-f]{64}',r['sha256'])
+          def check(url):
+              p=urllib.parse.urlsplit(url)
+              if p.scheme!='https' or p.hostname not in {'opengameart.org','kenney.nl','www.kenney.nl'} or p.username or p.password or p.port not in (None,443):
+                  raise ValueError('Unapproved source')
+          check(r['url'])
+          check(r['source'])
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,*args,**kwargs):
+                  raise ValueError('Redirect not permitted; review final URL')
+          dest=pathlib.Path('verified-assets')
+          dest.mkdir()
+          path=dest/r['filename']
+          h=hashlib.sha256()
+          total=0
+          with urllib.request.build_opener(NoRedirect).open(r['url'], timeout=60) as response, path.open('wb') as f:
+              while True:
+                  b=response.read(1024*1024)
+                  if not b: break
+                  total+=len(b)
+                  if total>500*1024*1024: raise ValueError('Asset exceeds 500 MiB')
+                  h.update(b); f.write(b)
+          if h.hexdigest()!=r['sha256']: raise ValueError('SHA-256 mismatch')
+          with zipfile.ZipFile(path) as z:
+              infos=z.infolist()
+              if len(infos)>20000 or sum(i.file_size for i in infos)>2*1024**3: raise ValueError('Archive exceeds limits')
+              for i in infos:
+                  p=pathlib.PurePosixPath(i.filename)
+                  if p.is_absolute() or '..' in p.parts or chr(92) in i.filename or ':' in i.filename or stat.S_ISLNK(i.external_attr>>16):
+                      raise ValueError('Unsafe archive entry')
+              if z.testzip() is not None: raise ValueError('Corrupt ZIP')
+          (dest/'PROVENANCE.json').write_text(json.dumps({**r,'bytes':total},indent=2)+'\n')
+          pathlib.Path('asset-tag.txt').write_text('asset-'+r['id']+'-'+r['sha256'][:12])
+          print('Verified',r['filename'],total,h.hexdigest())
+          PY
+      - name: Publish verified asset without overwriting releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          tag=$(cat asset-tag.txt)
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Release already exists; no overwrite. Inspect existing attachments."
+            exit 0
+          fi
+          gh release create "$tag" verified-assets/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --title "WindStars verified CC0 asset: $tag" --notes "Candidate asset only. See PROVENANCE.json. Not a game release; no runtime integration."
+          gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json tagName,assets,url
