@@ -52,3 +52,7 @@
 - npm run build、node tests/world.mjs、node tests/offline.mjs 通过。实走开门、上楼、取信、读档、备份、卸载回基座、重装均通过，checks/world.txt。首测发现出生点冲突和低台阶误触攀爬，已修复。checks/offline.txt 验证正式浏览器壳缓存完成后断网重载、安装、重启和卸载。分阶段测试的较早构建随后修复了停步和重载时的高度累加，发行前需最终回归。
 - Android WebView 通过受限消息端口导出存档或照片到用户选定的文档，未申请网络和存储权限。checks/android-s1.txt 核对签名和编译资产。该工作区 V0.2 与 S1 使用同一临时测试证书，版本码 2→3。未做真机验证，禁止提交密钥。
 - 下一步完成 npm run test:update 与 A01–A06 汇总。S2 规划村庄到矿洞和星落峰的可玩路径。
+
+## S1 完成 · A01–A06
+- feature/worldcore-content，PR #2，运行时提交 c660057。npm run test:update 在真实 Chromium 通过 0.3.1 → 0.3.2 → 回滚 → 卸载 → 重装，保留两星核记录。证据 checks/upgrade.txt。更早的各项测试及限制见 docs/ACCEPTANCE.md。
+- 下一步 S2 在独立分支从 develop 快进至本阶段，并把永久村屋、森林门后的矿洞、三维遗迹、可乘移动平台和山顶空路接入 WorldCore。先测通实际路径与层级恢复，再继续 S3。
