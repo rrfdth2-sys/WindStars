@@ -8,7 +8,7 @@
 5. git show origin/handoff/ai-resources:docs/CODEX_RESUME.md
 ## C02 直接可用的源码
 git fetch origin refs/heads/feature/c02-traversal-integration:refs/remotes/origin/feature/c02-traversal-integration
-集成提交 8ab8ca316793b5ed5009a5f542287f810e16c540 基于 S1 b3f920dd5286b533e8164195d06459fb7ce1522a。读 docs/C02_INTEGRATION.md；看 git show --stat 8ab8ca316793b5ed5009a5f542287f810e16c540 及 CI https://github.com/rrfdth2-sys/WindStars/actions/runs/49000162429。当前 build、数学/边界测试 PASS；真实浏览器碰撞及旧功能回归待核实。原版0.14.0测试通过；0.17.3数学/类型通过，原Node默认导入报错，本次走宿主Vite。
+集成提交 8ab8ca316793b5ed5009a5f542287f810e16c540 基于 S1 b3f920dd5286b533e8164195d06459fb7ce1522a。读 docs/C02_INTEGRATION.md；看 git show --stat 8ab8ca316793b5ed5009a5f542287f810e16c540 及 CI https://github.com/rrfdth2-sys/WindStars/actions/runs/49000162429。CI 49000162429 全部成功：19/19 数学/边界，完整构建，5项真实宿主物理检查，驿站门楼梯回归及内容包/存档流程通过。未执行完整 test.mjs 操控回归、Android真机及手感验收；C01动画映射、F02/F03、G01美术仍待选择性接入。旧脚本上升气流路线保留，水体仅适配现有地形，不是通用地下水域。原版0.14.0测试通过；0.17.3数学/类型通过，原Node默认导入报错，本次走宿主Vite。
 不要把候选原版 C02 再拷入游戏。先比较当前 Codex 分支与S1以及本集成提交；若基线相容且CI/自身复验通过，选择 cherry-pick 或最小等效适配；若冲突，逐处审阅，不盲目合并。不得覆盖未提交结果。保留当前游戏中有效的状态机、门楼梯、存档和技能。
 ## 一条命令按需取资源
 git show origin/handoff/ai-resources:tools/assets/codex_resources.py > /tmp/windstars_resources.py

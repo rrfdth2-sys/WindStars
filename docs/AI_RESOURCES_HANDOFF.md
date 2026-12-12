@@ -66,3 +66,6 @@ Read docs/CODEX_START_HERE.md first and docs/PROJECT_STATUS.md for the current c
 ## C02 R1 集成与统一调用（2026-12-13）
 - 用户要求管理AI接手Claude。修订已接入S1隔离分支 8ab8ca316793b5ed5009a5f542287f810e16c540；原版保留。GitHub CI 49000162429：依赖安装、数学/边界测试、完整构建通过，浏览器回归尚待核实。保留技能、能量、单Rapier循环、旧上升气流路径。无真机/完整听感或性能验收。
 - 新增 docs/CODEX_RESUME.md、assets/CODEX_RESOURCE_INDEX.json、tools/assets/codex_resources.py；资源按需取用，候选/阻塞状态分开。不自动合并，不改变原核心分支。脚本实际下载测试未运行。
+
+## 最终CI核验
+CI 49000162429 全部成功：19/19 数学/边界，完整构建，5项真实宿主物理检查，驿站门楼梯回归及内容包/存档流程通过。未执行完整 test.mjs 操控回归、Android真机及手感验收；C01动画映射、F02/F03、G01美术仍待选择性接入。旧脚本上升气流路线保留，水体仅适配现有地形，不是通用地下水域。 证据 https://github.com/rrfdth2-sys/WindStars/actions/runs/49000162429

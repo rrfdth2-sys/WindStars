@@ -38,7 +38,7 @@
 | A02 Village | 管理AI | Release已核实上传；原始ZIP及375文件内容校验PASS | asset-quaternius-medieval-village-gltf-e60dea67c10f；55,889,551 bytes；176模型 | 仅按需加载，渲染/碰撞/真机NOT RUN |
 | PM 自动入库 | 管理AI | 第三次云端发布PASS，已核实Release及附件 | 99d3304；runs/48992591129 | 后续使用原始ZIP哈希和已审核内容摘要；不重复下载 |
 | A03 音效素材 | 管理AI | 复跑成功；3/4候选下载（森林、草/石脚步、木脚步），雨声超600秒审查上限拒绝；全部待试听 | run 48994400160 / artifact 16624719296；docs/AUDIO_ASSET_REVIEW.md | 更换或审查长雨声来源；试听、解包/预算/授权验证后才正式发布 |
-| C02 运动物理 | 管理AI接手Claude | S1 独立分支已接入；build/数学边界PASS，真实浏览器回归待核实 | feature/c02-traversal-integration@8ab8ca316793b5ed5009a5f542287f810e16c540；run 49000162429 | Codex先读集成说明、核对CI/工作树并择优接入，不重复开发 |
+| C02 运动物理 | 管理AI接手Claude | S1 独立分支已接入；构建、19项数学边界、5项真实宿主物理及驿站/存档回归PASS | feature/c02-traversal-integration@8ab8ca316793b5ed5009a5f542287f810e16c540；run 49000162429 | Codex核对工作树并择优接入；完整操控/Android NOT RUN，不重复开发 |
 ## 当前执行顺序
 1. Codex恢复：优先读 docs/CODEX_RESUME.md，调用已入库资源；G02/F01 Gameplay未确认，BGM音频本体未发布；不重复开发。
 2. Codex额度恢复：读CODEX_START_HERE.md，核对实际分支；统一S1基线，优先核对C02集成提交与CI，复验F01，然后分批适配F02、C01、G01、F03、环境资源。每一批保留可运行基线。
