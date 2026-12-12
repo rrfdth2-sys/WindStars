@@ -1,3 +1,4 @@
+import { worldLimit } from "./world/base";
 import * as T from "three";
 import type R from "@dimforge/rapier3d-compat";
 import { step, Physics } from "./physics";
@@ -476,7 +477,7 @@ export class Adventure {
     if (!this.fly) this.wing = clamp(this.wing + h * 0.048);
     if (this.burst > 0) this.fx.emit(p, 0x97ffef, 3, 2.5);
     for (let axis of ["x", "z"] as const)
-      if (Math.abs(p[axis] + v[axis] * h) > 248)
+      if (Math.abs(p[axis] + v[axis] * h) > worldLimit)
         v[axis] = -Math.sign(p[axis]) * 2;
     let fall = v.y,
       was = this.air;

@@ -1,4 +1,6 @@
 /// <reference types="vite/client" />
+import { baseStars, worldLimit } from "./world/base";
+import { WorldCore } from "./world/core";
 import { peaks } from "./peaks";
 import { undergrowth } from "./eco";
 import { batch } from "./batch";
@@ -10,7 +12,6 @@ import {
   sites,
   area,
   height,
-  trail,
   clamp,
   hypot,
   PI,
@@ -63,6 +64,7 @@ async function boot() {
   resize();
   const manager = new Resources();
   const [assets] = await Promise.all([manager.load(renderer), initPhysics()]);
+  const world = new WorldCore();
   const phys = new Physics();
   const sky = atmosphere(scene);
   sky.quality(quality);
@@ -129,29 +131,9 @@ async function boot() {
   function save() {
     localStorage.setItem(saveKey, JSON.stringify({ open, found }));
   }
-  const points: (number[] | null)[] = Array.from({ length: 30 }, (_, i) => {
-    let a = (i * PI) / 8;
-    return i === 0
-      ? [trail(106), 106]
-      : i < 16
-        ? [89 * cos(a), 87 * sin(a)]
-        : [
-            [-27, 83],
-            [20, 108],
-            [72, 117],
-            [-124, -17],
-            [-153, 1],
-            [-182, 18],
-            [108, -109],
-            [128, -134],
-            [145, -155],
-            [28, -9, 36],
-            [39, -15, 36],
-            [67, -34, 48],
-            [12, 1, 28],
-            [-72, -86, 40],
-          ][i - 16];
-  });
+  const points: (number[] | null)[] = baseStars.map(({x,z,y}) =>
+    y === undefined ? [x,z] : [x,z,y],
+  );
   const stars = points.map((pt, i) => {
     let [x, z, y = ground(pt![0], pt![1])] = pt!,
       o = group(scene, x, y + 1.16, z);
@@ -466,8 +448,8 @@ async function boot() {
     if (lens) {
       free.addScaledVector(dir, dt * 16);
       free.y += dt * 10 * ((up ? 1 : key("Space")) - Number(run));
-      free.x = clamp(free.x, -248, 248);
-      free.z = clamp(free.z, -248, 248);
+      free.x = clamp(free.x, -worldLimit, worldLimit);
+      free.z = clamp(free.z, -worldLimit, worldLimit);
       free.y = clamp(free.y, ground(free.x, free.z) + 1, 165);
       return;
     }
@@ -491,7 +473,7 @@ async function boot() {
         found.push(i);
         save();
         chime();
-        toast(found.length === 30 ? "群星归位 · 已收集全部星光" : "星光  +1");
+        toast(found.length === baseStars.length ? "群星归位 · 已收集全部星光" : "星光  +1");
       }
     });
   }
@@ -742,6 +724,7 @@ async function boot() {
     Object.assign(window, {
       debug: {
         simulate,
+        world,
         blockers,
         points,
         p,

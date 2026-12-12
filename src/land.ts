@@ -1,4 +1,6 @@
 import * as T from "three";
+import { baseIslands, baseSites, river, trail } from "./world/base.ts";
+export { river, trail };
 export const { sin, cos, exp, hypot, abs, max, min, PI } = Math;
 let seed = 287;
 export const rand = () =>
@@ -6,8 +8,6 @@ export const rand = () =>
 export const clamp = (n: number, l = 0, h = 1) => min(h, max(l, n));
 export const dist = (x: number, z: number) =>
   hypot(x, z * 1.06) + 4 * sin(x * 0.08) + 3 * cos(z * 0.12);
-export const trail = (z: number) =>
-  0.55 * (z - 115) + 3 * sin((z - 115) * 0.15);
 export function path(x: number, z: number) {
   return min(
     abs(dist(x, z) - 91),
@@ -17,8 +17,6 @@ export function path(x: number, z: number) {
     hypot(x - 130, z + 142) * 0.18,
   );
 }
-export const river = (x: number) =>
-  8 + 12 * sin((x - 68) * 0.043) + 5 * sin(x * 0.094);
 export const streamDist = (x: number, z: number) =>
   x < 42 ? 999 : abs(z - river(x));
 function rawHeight(x: number, z: number) {
@@ -71,23 +69,9 @@ export function height(x: number, z: number) {
   const grotto = clamp((hypot(x + 144, z + 25) - 7) / 7);
   return grotto * h + (1 - grotto) * 8.3;
 }
-export const sites = [
-  ["风语草原", 0, 115],
-  ["镜月湖泊", -15, 72],
-  ["浮空遗迹", 34, -10],
-  ["星落山峰", 130, -142],
-  ["银月森林", -144, -12],
-  ["流灯古镇", 38, 86],
-  ["碧峡栈道", 107, river(107) + 18],
-] as const;
-export const islands = [
-  [34, -10, 36, 15],
-  [67, -34, 48, 8],
-  [12, 1, 28, 5],
-  [49, -5, 22, 3],
-  [-72, -86, 40, 9],
-  [-90, -70, 34, 3],
-];
+// Retain the tuple API used by the V0.2 map, monuments and physics.
+export const sites = baseSites.map(({name,x,z}) => [name,x,z] as const);
+export const islands = baseIslands.map(({x,z,y,r}) => [x,z,y,r]);
 export const ground = (x: number, z: number) => max(height(x, z), -0.82);
 export function floor(x: number, z: number, y: number) {
   let h = ground(x, z);

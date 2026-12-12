@@ -1,5 +1,13 @@
 # 开发进度
 
+## 2026-12-12 13:00 UTC · feat(world): anchor the original map to stable regions, layers and IDs
+
+基于 `4d4fefc`，分支 `feature/v03-world-core`。
+
+- S1.1 完成。基座、核心 0.3.0，协议 1。src/world/base.ts 固定 7 个地标、30 枚星光和 6 座浮岛，src/world/core.ts 负责空间定位及分块。保留原米制边界与 Rapier 单一循环，详见 docs/WORLD.md。
+- 基线 4d4fefc 全量桌面 41 项、触控模拟 7 项通过，记录在 verification/v03/baseline-results.txt。草原截图重现原件 SHA-256 c014c56beaaf639619084aed93b220aa4a5c9658b1645b4d5460ca7d578c09d2。
+- 本阶段 npm run test:unit 5 项、npm run build、FAST=1 npm test 和 FAST=1 MOBILE=1 npm test 41+7 项通过。真机未测，存档仍沿用 v1。下一步接入备份、迁移和安全落点，随后做内容包校验。
+
 ## 2026-12-12 UTC · S0 接管与 V0.2 基线
 
 - 从 `develop` 的 `f5043d1` 建立 `feature/v03-world-core`。接管时用 GitHub compare、`git ls-remote` 与 `git log --all --stat` 复核，`feature/import-v03-workspace`、`develop`、`main` 及四个专项分支同点。前八次提交仅含 7 份文档及配置，未发现可恢复的工程提交。保持其他分支不变，走 PR 集成。

@@ -1,3 +1,4 @@
+import { chunksAround, tileSize } from "./world/core";
 import R from "@dimforge/rapier3d-compat";
 import * as T from "three";
 import { height, islands, clamp, hypot, sin, cos } from "./land";
@@ -58,44 +59,35 @@ export class Physics {
     );
   }
   stream(p: T.Vector3) {
-    const a = Math.floor(p.x / 32),
-      b = Math.floor(p.z / 32);
+    const a = Math.floor(p.x / tileSize),
+      b = Math.floor(p.z / tileSize);
     if (this.center === a + "," + b) return;
     this.center = a + "," + b;
-    const keep = new Set<string>();
-    for (let i = a - 1; i <= a + 1; i++)
-      for (let j = b - 1; j <= b + 1; j++) {
-        const key = i + "," + j;
-        keep.add(key);
-        if (this.chunks.has(key)) continue;
-        const x = i * 32,
-          z = j * 32,
-          values = new Float32Array(33 * 33);
-        for (let u = 0; u <= 32; u++)
-          for (let v = 0; v <= 32; v++)
-            values[33 * u + v] = height(x + u, z + v);
-        const list = [
-          this.world.createCollider(
-            C.heightfield(32, 32, values, {
-              x: 32,
-              y: 1,
-              z: 32,
-            }).setTranslation(x + 16, 0, z + 16),
-          ),
-        ];
-        for (const [u, v, r, lo, hi] of blockers)
-          if (u >= x && u < x + 32 && v >= z && v < z + 32)
-            list.push(
-              this.world.createCollider(
-                C.cylinder((hi - lo) / 2, r).setTranslation(
-                  u,
-                  (hi + lo) / 2,
-                  v,
-                ),
-              ),
-            );
-        this.chunks.set(key, list);
-      }
+    const keep = chunksAround(p.x, p.z);
+    for (const [key, [x, z]] of keep) {
+      if (this.chunks.has(key)) continue;
+      const values = new Float32Array((tileSize + 1) ** 2);
+      for (let u = 0; u <= tileSize; u++)
+        for (let v = 0; v <= tileSize; v++)
+          values[(tileSize + 1) * u + v] = height(x + u, z + v);
+      const list = [
+        this.world.createCollider(
+          C.heightfield(tileSize, tileSize, values, {
+            x: tileSize,
+            y: 1,
+            z: tileSize,
+          }).setTranslation(x + tileSize / 2, 0, z + tileSize / 2),
+        ),
+      ];
+      for (const [u, v, r, lo, hi] of blockers)
+        if (u >= x && u < x + tileSize && v >= z && v < z + tileSize)
+          list.push(
+            this.world.createCollider(
+              C.cylinder((hi - lo) / 2, r).setTranslation(u, (hi + lo) / 2, v),
+            ),
+          );
+      this.chunks.set(key, list);
+    }
     for (const [key, list] of this.chunks)
       if (!keep.has(key)) {
         list.forEach((c) => this.world.removeCollider(c, false));

@@ -1,13 +1,14 @@
 {
   "name": "wind-and-stars",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "",
   "scripts": {
     "test": "node test.mjs",
     "dev": "vite",
     "build": "tsc --noEmit && vite build --base=./",
     "preview": "vite preview",
-    "smoke": "node smoke.mjs"
+    "smoke": "node smoke.mjs",
+    "test:unit": "node --experimental-strip-types --test --test-isolation=none tests/*.test.mjs tools/handoff/inspect.test.mjs"
   },
   "keywords": [],
   "author": "",
