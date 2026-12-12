@@ -54,3 +54,8 @@ Read docs/CODEX_START_HERE.md first and docs/PROJECT_STATUS.md for the current c
 - Actions run 48992591129 全部成功。日志确认来源ZIP与用户原始文件SHA-256完全一致（e60dea67c10f30dccccfbff92a7933f5ea5cfe99be0e2a0fa5118cceabeec5c4），161003471 bytes；375原始文件、176模型的规范内容摘要再次匹配。Release附件实际SHA-256 1ba882b4db12cad92d6f56fa8e56378b89b02a3f69631ffefe5370b21dde1f60，55,889,551 bytes，另有PROVENANCE.json。下载：https://github.com/rrfdth2-sys/WindStars/releases/download/asset-quaternius-medieval-village-gltf-e60dea67c10f/WindStars_Quaternius_Medieval_Village_CC0_glTF.zip
 - 仅保留已校验的glTF、BIN、PNG、许可与新生成索引；未保留预览及FBX/OBJ。先前失败记录为历史，不再使用旧下载方案。真实游戏集成/性能/跨包查重NOT RUN。
 - G02、F01 Gameplay、F03先前文件名检索未返回可访问的Library结果，不能确认不存在或重新开发。实际源码交付仍待获取。核心分支未动。
+
+## F03 音效候选入库 · 2026-12-12
+- 原包 WindStars_F03_Audio.zip SHA256 9c2b2e162efca9d198c519d31cd7df55cfad08c274f02fa8f18f603b73a31ab3，CRC PASS。候选目录 candidates/f03-audio/；12个原始源码/测试/配置/空清单文件Git blob哈希全匹配，新增简明交接与本轮验证说明。原ZIP、原详细文档及历史日志不另行存入仓库。
+- 本轮实际 npm test 38/38 PASS；npm run test:browser 10/10 PASS；Node22.16.0、TS5.8.3、真实headless Chromium。测试静音缓冲、关闭手势限制，不是正式音效/移动端验收。精确TS5.9.3、真实素材/听感、主工程及真机 NOT RUN。
+- 原项目已有环境/脚步音；共享AudioContext与单一循环，保留现有正常功能至替代验收，不重复播放。无正式音频资产；后续风格、授权、文件体积与解码内存限制需审核。未修改核心代码。

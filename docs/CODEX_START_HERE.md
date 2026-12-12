@@ -19,7 +19,8 @@ git show origin/handoff/ai-resources:docs/PROJECT_STATUS.md
 | F02 | candidates/f02-exploration/ | 原始17文件哈希匹配；本轮独立37/37 PASS；主工程/真机 NOT RUN |
 | Nature | GitHub Release asset-quaternius-nature-gltf-e471872c817b | 43,347,603 bytes；CC0 候选，优先使用精简版 |
 | Village | GitHub Release asset-quaternius-medieval-village-gltf-e60dea67c10f | 55,889,551 bytes；176模型、375个原始文件内容校验PASS；CC0候选 |
-| F01 Gameplay / G02 / F03 | 未确认已入库 | 不擅自重造；核对已有交付及当前工作树 |
+| F03 | candidates/f03-audio/ | 38/38 Node + 10/10 Chromium PASS；无正式音频资产；宿主集成NOT RUN |
+| F01 Gameplay / G02 | 未确认已入库 | 不擅自重造；核对已有交付及当前工作树 |
 ## 按需取文件
 ```sh
 stage=$(mktemp -d)
@@ -48,3 +49,6 @@ SHA-256: 1ba882b4db12cad92d6f56fa8e56378b89b02a3f69631ffefe5370b21dde1f60
 - 风格一致性优先于素材利用率。素材库是候选参考库，不是必须导入的清单。仅使用与 WindStars 原创日式二次元幻想观景风格一致的资源；不合适的保持未使用，不为消化素材强行修改场景、世界观或玩法。
 - 逐项筛选轮廓、比例、色彩、材质、细节密度、光照适配与移动端成本。原样合适则复用；仅在小幅材质/配色调整即可统一风格且成本合理时适配；否则弃用或仅作参考。特别注意低多边形中世纪建筑不必然符合日式幻想美术。
 - Gemini 提供实际选用清单、场景预览及未选原因；Codex 只集成审核通过的子集与必要依赖。无明确风格匹配证据不计为已选用。未采用素材可留在 Releases，不进入运行时资源或游戏包；不得因入库而批量加载。
+
+## F03 音效接入
+读取 candidates/f03-audio/README.md。共享 AudioContext，避免与旧环境/脚步重复；保留原正常音效直至风格合适且授权明确的素材和适配均通过验收。仅取该目录，不加载整个候选包。
