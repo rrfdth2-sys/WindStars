@@ -1,4 +1,5 @@
 /// <reference types="vite/client" />
+import {depthRegion,pool} from "./world/strata";
 import { starCourt } from "./world/starCourt";
 import { pilgrimage } from "./exploration/pilgrimage";
 import { guideLines } from "./exploration/guides";
@@ -479,7 +480,7 @@ async function boot() {
     lens = !lens;
     document.body.classList.toggle("lens", lens);
     free.copy(camera.position);
-    el("run").textContent = lens ? "下降" : "奔跑";
+    el("run").textContent = game.swim&&pool(p)?"潜水":lens ? "下降" : "奔跑";
     el("jump").textContent = lens ? "升" : "跃";
     up = down = false;
   }
@@ -638,7 +639,7 @@ async function boot() {
       free.y += dt * 10 * ((up ? 1 : key("Space")) - Number(run));
       free.x = clamp(free.x, -248, 248);
       free.z = clamp(free.z, -248, 248);
-      free.y = clamp(free.y, ground(free.x, free.z) + 1, 165);
+      free.y=clamp(free.y,depthRegion(p)? -32.7:ground(free.x, free.z)+1,165);
       return;
     }
     game.tick(dir, run, up || !!key("Space"), yaw);
@@ -728,7 +729,7 @@ async function boot() {
     if (range < 1.18) camera.layers.disable(1);
     else camera.layers.enable(1);
     camera.position.copy(target).addScaledVector(back, range);
-    camera.position.y = Math.max(0.23, camera.position.y);
+    if(!depthRegion(p))camera.position.y = Math.max(0.23, camera.position.y);
     camera.lookAt(target);
     if (input("shake").checked)
       camera.rotation.z += sin(t * 89) * game.shake * 0.057;
@@ -830,7 +831,9 @@ async function boot() {
     zone.tick(t, dt);
     court(t);
     landmarks.animate(t, game.mill > 0 ? dt : 0);
-    sky.update(camera, lens ? free : p, hour, weather, t);
+    const underground=!!depthRegion(p);
+    sky.update(camera, lens ? free : p, hour, underground?0:weather, t);
+    world.cavern(t,p,camera);
     eco(camera.position.x, camera.position.z, quality);
     grass(camera.position.x, camera.position.z, quality);
     stars.forEach((m, i) => {
@@ -853,8 +856,8 @@ async function boot() {
       );
     }
     part.needsUpdate = true;
-    streaks.visible = weather === 2;
-    particles.visible = !streaks.visible;
+    streaks.visible = weather === 2 && !underground;
+    particles.visible = !streaks.visible && !underground;
     if (streaks.visible) {
       const m = new T.Matrix4().makeRotationY(-yaw);
       for (let i = 0; i < part.count; i++) {
@@ -877,7 +880,7 @@ async function boot() {
       petal.updateMatrix();
       petals.setMatrixAt(i, petal.matrix);
     }
-    petals.visible = weather !== 2;
+    petals.visible = weather !== 2 && !underground;
     petals.instanceMatrix.needsUpdate = true;
     particles.material.color.set(
       weather === 2 ? 0xadeaff : region === 4 ? 0xcaff56 : 0xffdeb1,
@@ -901,7 +904,7 @@ async function boot() {
           dialog.open,
         surface: surface(region, indoor, p.y),
         weather: {
-          rain: weather === 2 ? 1 : 0,
+          rain: weather === 2 && !underground ? 1 : 0,
           wind: clamp(0.45 + p.y / 180 + (weather === 2 ? 0.3 : 0)),
         },
       },
@@ -913,7 +916,7 @@ async function boot() {
       el("name").textContent =
         world.label(p) || (inCourt ? "天弦星庭" : sites[region][0]);
       const next = route.next;
-      el("route").textContent = next
+      el("route").textContent = underground ? "✧ 向北深入 · 向南返回银月林" : next
         ? "✧ " +
           next.name +
           (next.y - p.y > 5 ? " ↑ " : p.y - next.y > 5 ? " ↓ " : "　") +
@@ -951,8 +954,8 @@ async function boot() {
       e.querySelector("strong")!.textContent =
         n > 0 ? n.toFixed(1) : k === "R" && game.fly ? "收翼" : "";
     }
-    el("run").textContent = lens ? "下降" : game.fly ? "俯冲" : "奔跑";
-    el("jump").textContent = lens || game.fly ? "升" : "跃";
+    el("run").textContent = game.swim&&pool(p)?"潜水":lens ? "下降" : game.fly ? "俯冲" : "奔跑";
+    el("jump").textContent = lens || game.fly || (game.swim&&!!pool(p)) ? "升" : "跃";
     const inter = el("context");
     let near =
       game.valley.gate.position.distanceTo(p) < 8 && !game.valley.opened
@@ -962,6 +965,7 @@ async function boot() {
           : phys.props.some((o) => p.distanceTo(o.mesh.position) < 3.5)
             ? "推动物件"
             : "";
+    if(underground&&p.z<-146&&p.z>-190)near=mobile?"按住潜水穿过石幕 · 松开上浮":"按住 Shift 潜过石幕 · 松开上浮";
     near = world.interact(p)?.prompt || near;
     inter.textContent = near ? (mobile ? "点按 ◇  " : "F　") + near : "";
     inter.hidden = !near;

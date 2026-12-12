@@ -1,3 +1,4 @@
+import {plotsClear} from "./world/strata";
 import { reserved } from "./land";
 import * as T from "three";
 import { rand, height, path, cos, sin, PI, hypot, clamp } from "./land";
@@ -57,6 +58,7 @@ export function nature(scene: T.Scene) {
     tilt = 0,
     rot = sample() * 6.28,
   ) {
+    if (y < 35 && plotsClear(x,z))return;
     // Keep high canopies separate from trees in the valley below.
     let k = [
       g.id,
@@ -77,7 +79,7 @@ export function nature(scene: T.Scene) {
       ]);
   }
   function tree(x: number, y: number, z: number, s: number, pink = false) {
-    blockers.push([x, z, 0.34 * s, y, y + 5 * s]);
+    if(!plotsClear(x,z))blockers.push([x, z, 0.34 * s, y, y + 5 * s]);
     let a = sample() * 6;
     for (let k = 0; k < 5; k++) {
       const angle = a + k * 1.26;
@@ -148,11 +150,11 @@ export function nature(scene: T.Scene) {
   for (let i = 0; i < 1580; i++) {
     let x = rand() * 500 - 250,
       z = rand() * 500 - 250,
-      y = height(x, z);
+      y = height(x, z, true);
     if (
       y < 1 ||
       y > 58 ||
-      reserved(x, z, 3) ||
+      reserved(x,z,3,true) ||
       hypot(x - 38, z - 76) < 18 ||
       hypot(x + 144, z + 25) < 9 ||
       hypot(x, z - 89) < 12 ||
@@ -171,7 +173,7 @@ export function nature(scene: T.Scene) {
     else {
       let s = rand() ** 3 * 4 + 0.4;
       add(rock, x, y, z, s, s * 0.83, s * 0.72, 0x808686, 0.4);
-      if (s > 0.9) blockers.push([x, z, s * 0.8, y - 1, y + s * 0.78]);
+      if (s > 0.9 && !plotsClear(x,z)) blockers.push([x, z, s * 0.8, y - 1, y + s * 0.78]);
     }
   }
   for (let [x, z, s] of [

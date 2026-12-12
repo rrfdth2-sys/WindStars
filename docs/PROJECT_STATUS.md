@@ -12,7 +12,7 @@
 | S0 导入 | 有既有验证记录，待合并 | PR #1；feature/import-v03-workspace@a7f7919c1f16086a45252aed6fc29b8885025317 | 审核与S1共同历史 |
 | S1 更新、存档、云岭驿站 | 既有A01–A06浏览器PASS，真机NOT RUN，待合并 | PR #2；feature/worldcore-content@b3f920dd5286b533e8164195d06459fb7ce1522a；该分支docs/ACCEPTANCE.md、checks/ | 优先作候选适配基线，复验后决定合并 |
 | 另一路WorldCore | 稳定区域/ID候选，有历史测试；与S1分叉 | feature/v03-world-core@672cc45eedeacd1368763af9e2dbbaad56614d40 | Codex比较重叠和有效差异；不双重实现 |
-| S2 立体空间 | 七站无传送及跨更新包存档 PASS | feature/exploration-route@fd2c55d，checks/s2.md | 后续再扩地下与可乘平台 |
+| S2 立体空间 | 七站基座 88113ee 已保留，矿洞与潜水双向通过 | feature/s2-strata，tests/depths.mjs | 继续渡台、分层地图和跨包回归 |
 | S3 美术、动画 | C01、G01、茶棚与星庭接入，修正树冠层级和古镇遮挡 | tests/presentation.mjs、tests/scenery.mjs | 真机与实景美术复核 |
 | S4 天气、光照 | 候选阶段，游戏验收NOT RUN | G01 / 后续环境模块 | 单一时间天气状态与渲染循环 |
 | S5 高级渲染、性能 | 未确认完成 | 原总任务书 | 能力检测、降级、真机测量 |

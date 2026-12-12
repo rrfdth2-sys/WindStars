@@ -4,7 +4,6 @@ import { createPrivateKey, createPublicKey, sign } from "node:crypto";
 import { join } from "node:path";
 import {
   WORLD,
-  CORE,
   API,
   BASE,
   inspect,
@@ -24,7 +23,7 @@ export async function build(config) {
     releaseNotes,
     requiresCore: config.requiresCore ?? ">=0.3.0 <0.4.0",
     requires: [
-      { packId: BASE, versionRange: "^" + CORE },
+      { packId: BASE, versionRange: "^" + (config.baseVersion ?? "0.3.0") },
       ...(config.requires ?? []),
     ],
     conflicts: config.conflicts ?? [],

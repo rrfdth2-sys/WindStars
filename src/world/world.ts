@@ -1,3 +1,5 @@
+import { depthRegion, below, belowIds, lodge, homeId, pool } from "./strata";
+import { caverns } from "./caverns";
 import * as T from "three";
 import { V, glow, mesh, group } from "../art";
 import { area, sites, ground } from "../land";
@@ -20,7 +22,10 @@ type Place = { point: Point; origin: T.Vector3; gem: T.Group; house?: House };
 export type Interaction = { prompt: string; action: () => void };
 const zero = new V();
 export class WorldCore {
+  // Public registries remain scoped to independently installed packages.
   places: Place[] = [];
+  private structures:Place[]=[];
+  readonly cavern:ReturnType<typeof caverns>;
   origins = new Map<string, T.Vector3>();
   points: Point[] = [];
   constructor(
@@ -36,14 +41,22 @@ export class WorldCore {
       const [, x, z] = sites[i];
       this.origins.set(id, new V(x, i === 2 ? 36 : ground(x, z), z));
     });
-    for (const region of regions) {
+    this.cavern=caverns(scene,phys);
+    this.origins.set(belowIds["L-1"],new V(-144,-9.7,-90));
+    this.origins.set(belowIds["L-2"],new V(-144,-26,-145));
+    const home:Region={
+     id:homeId,packId:"windstars.base",name:"听风楼",layer:"L0",entryId:homeId+".entry",
+     data:"",questId:homeId+".beacon",
+     body:{kind:"timber-inn",plot:homeId,palette:"indigo",letter:"穿过银月林的石门，沿铜轨而下。湖底石幕下有一条通往星泉的水道。"}
+    };
+    for (const region of [...regions,home]) {
       const body = region.body;
       let origin: T.Vector3, gem: T.Group, house: House | undefined;
       if (body.kind === "sky-terrace") {
         origin = new V(body.x, body.y, body.z);
         gem = terrace(scene, phys, hall, body, region.id);
       } else {
-        const plot = plots.get(body.plot)!;
+        const plot = region===home ? lodge : plots.get(body.plot)!;
         origin = new V(plot.x, plot.y, plot.z);
         house = timberHouse(scene, phys, origin, body.palette, region.name);
         house.root.name = region.id;
@@ -64,12 +77,15 @@ export class WorldCore {
         region,
       };
       this.origins.set(region.id, origin);
-      this.places.push({ point, origin, house, gem });
+      const place={point,origin,house,gem};
+      this.structures.push(place);
+      if(region===home)continue;
+      this.places.push(place);
       this.points.push(point);
     }
   }
   local(p: T.Vector3) {
-    return this.places.find(({ origin, house, point }) => {
+    return this.structures.find(({ origin, house, point }) => {
       const d = p.y - origin.y,
         body = point.region.body;
       return house
@@ -85,7 +101,12 @@ export class WorldCore {
   }
   label(p: T.Vector3) {
     const place = this.local(p);
-    if (!place) return "";
+    if (!place) {
+     const stratum=depthRegion(p);
+     if(stratum==="L-1")return p.z> -74?"月脉矿道":p.z> -95?"辉晶洞窟":"沉钟遗迹";
+     if(stratum==="L-2")return p.z< -187?"星泉密殿":pool(p)?"潜星水道":"夜镜地湖";
+     return "";
+    }
     const dy = p.y - place.origin.y;
     return (
       place.point.title +
@@ -99,11 +120,12 @@ export class WorldCore {
     );
   }
   inside(p: T.Vector3) {
-    return !!this.local(p)?.house?.inside(p);
+    return !!depthRegion(p)||!!this.local(p)?.house?.inside(p);
   }
   layer(p: T.Vector3): Layer {
     const local = this.local(p);
     if (local) return local.point.layer;
+    const cavern=depthRegion(p);if(cavern)return cavern;
     return p.y > 93 || area(p.x, p.z, p.y) === 2
       ? "L+2"
       : p.y > 30
@@ -111,7 +133,7 @@ export class WorldCore {
         : "L0";
   }
   identify(p: T.Vector3) {
-    return this.local(p)?.point.region.id ?? SITE_IDS[area(p.x, p.z, p.y)];
+    return this.local(p)?.point.region.id ?? below(p) ?? SITE_IDS[area(p.x, p.z, p.y)];
   }
   locate(p: T.Vector3, yaw: number): Location {
     const region = this.identify(p),
@@ -131,7 +153,7 @@ export class WorldCore {
       Math.abs(p.x) > 248 ||
       Math.abs(p.z) > 248 ||
       p.y > 151 ||
-      p.y < -10 ||
+      p.y < -34 || (p.y< -10 && !below(p)) || this.layer(p)!==location.layer ||
       this.identify(p) !== location.region
     )
       return null;
@@ -149,7 +171,7 @@ export class WorldCore {
     this.announce(message);
   }
   interact(p: T.Vector3): Interaction | undefined {
-    const place = this.places.find(
+    const place = this.structures.find(
       (t) => t.house && p.distanceToSquared(t.origin) < 16 ** 2,
     );
     if (!place?.house) return;
@@ -180,7 +202,7 @@ export class WorldCore {
       };
   }
   tick(p: T.Vector3) {
-    for (const place of this.places) {
+    for (const place of this.structures) {
       const { point, origin, gem, house } = place;
       house?.tick(p, step);
       if (gem.visible) {

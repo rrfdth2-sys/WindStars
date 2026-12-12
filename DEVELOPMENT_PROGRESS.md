@@ -74,3 +74,8 @@ ced7888 后新增 src/world/starCourt.ts、src/exploration 和 HUD 接入。F02 
 
 ### 2026-12-12 · feature/exploration-route · S2c 镜头、跨版本验证与交付
 fd2c55d 上补充 src/main.ts 双肩位射线与近距离遮挡保护、src/nature.ts 按高度分层，古镇同机位复拍通过。node tests/scenery.mjs、npm run test:update、npm run test:protocol、npm run build PASS。保留 [分阶段验收](checks/s2.md) 与实际升级记录。安卓测试 APK 版本码 4 同证书，非真机验收。恢复时先 git status -sb 和 git log -5，再读 checks/s2.md。后续优先做安卓覆盖升级与输入验收、林间石廊深层空间，保留已验证路线，避免重建宿主。
+
+### 2026-12-12 · feature/s2-strata · S2d 纵深切面
+- 从 88113ee 独立分支续建听风楼、银月门矿道、晶厅、深湖和水下密道。核心 0.3.1，原协议不变，月脉双庭独立包待宿主验收。
+- npm run packs、test:protocol、build 及 Chromium SwiftShader node tests/depths.mjs 通过。入口前定位一次，随后 W/S 往返，双侧表游被石墙阻挡，潜水通行。未测真机。
+- 恢复点为高空渡台、地图、连续路线与存读档。

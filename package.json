@@ -1,6 +1,6 @@
 {
   "name": "wind-and-stars",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "",
   "scripts": {
     "test": "node test.mjs",
@@ -13,7 +13,7 @@
     "predev": "npm run assets",
     "audit:models": "node tools/audit.mjs",
     "test:update": "node update-test.mjs",
-    "packs": "node tools/release.mjs build updates content/cloudridge-inn/pack.json content/cloud-harbor/pack.json content/cloud-harbor/next.json",
+    "packs": "node tools/release.mjs build updates content/cloudridge-inn/pack.json content/cloud-harbor/pack.json content/cloud-harbor/next.json content/moon-spire/pack.json",
     "test:protocol": "node tests/protocol.mjs",
     "postbuild": "node tools/offline.mjs",
     "serve:packs": "node tools/catalog-server.mjs",

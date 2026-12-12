@@ -46,7 +46,7 @@ try {
           messages.push("PASS " + name);
         }
         ok(
-          news.signed && news.items.length === 3,
+          news.signed && news.items.length === 4 && news.items.some(item => item.packId === "windstars.moon-spire"),
           "remote ECDSA P-256 verified",
         );
         const entry = news.items[0],

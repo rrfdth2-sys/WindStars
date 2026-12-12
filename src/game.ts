@@ -1,3 +1,4 @@
+import {depthRegion,pool} from "./world/strata";
 import * as T from "three";
 import type R from "@dimforge/rapier3d-compat";
 import { step, Physics } from "./physics";
@@ -21,7 +22,7 @@ type Foe = {
 export class Adventure {
   p = new V();
   // Host owns abilities, energy, controls and the single Rapier world.
-  traversal = new Traversal({...defaultConfig,characterHeight:1.72,flight:{...defaultConfig.flight,speed:17,boostSpeed:17,verticalSpeed:11,diveSpeed:17,accelTau:0.24,maxAccel:46},swim:{...defaultConfig.swim,floatSubmersion:0.37,enterAt:0.23,exitAt:0.15,speed:3.54,boostSpeed:3.54}});
+  traversal = new Traversal({...defaultConfig,characterHeight:1.72,flight:{...defaultConfig.flight,speed:17,boostSpeed:17,verticalSpeed:11,diveSpeed:17,accelTau:0.24,maxAccel:46},swim:{...defaultConfig.swim,diveAccel:24,floatSubmersion:0.37,enterAt:0.23,exitAt:0.15,speed:3.54,boostSpeed:3.54}});
   traversalAnim?: AnimationParams;
   private liftGlide = false;
   prev = new V();
@@ -191,7 +192,7 @@ export class Adventure {
     }
     if (code === "jump") {
       if (this.action === "frost" && this.left > 0) return false;
-      if (this.fly) return true;
+      if (this.fly || (this.swim && pool(p))) return true;
       if (this.swim || this.climb || !this.air || this.focus > 0) {
         this.v.y = 6.82;
         this.air = true;
@@ -232,6 +233,7 @@ export class Adventure {
       if (this.valley.gate.position.distanceTo(p) < 11) this.valley.unlock();
     }
     if (code === "R" && this.cd.R <= 0) {
+      if (pool(p))return true;
       if (this.fly) this.endFlight();
       else if (this.wing > 0.15) {
         this.fly = true;
@@ -410,10 +412,10 @@ export class Adventure {
       this.queue.shift();
     if (this.strike > 0 && (this.strike -= h) <= 0) this.resolve();
     let frost = this.left > 0 && this.action === "frost";
-    const waterRegion = legacyWater(p, height(p.x,p.z));
-    const water = !!waterRegion && p.y < (this.swim ? -0.28 : -0.39) && !(this.v.y > 4 && this.action === "jump");
+    const waterRegion = pool(p) ?? legacyWater(p, height(p.x,p.z));
+    const water = !!waterRegion && p.y < waterRegion.surfaceY+(this.swim ? -0.28 : -0.39) && !(this.v.y > 4 && this.action === "jump");
     if (water && !this.swim && !this.fly) {
-      this.fx.emit(new V(p.x, 0, p.z), 0x9decff, 41, 4);
+      this.fx.emit(new V(p.x, waterRegion!.surfaceY, p.z), 0x9decff, 41, 4);
       spell(5);
     }
     this.swim = water && !this.fly;
@@ -504,7 +506,7 @@ export class Adventure {
       v.y = 13;
     } else if (this.climb) v.y = 3.28;
     else if (water) {
-      v.y += ((-p.y - 0.63) * 51 - v.y * 9) * h;
+      v.y += ((waterRegion!.surfaceY-p.y - 0.63) * 51 - v.y * 9) * h;
       this.glide = false;
     } else v.y = Math.max(this.glide ? -1.87 : -32, v.y - h * 9.81);
     }
@@ -536,7 +538,7 @@ export class Adventure {
         if (fall < -10) this.shake = 0.14;
       }
     }
-    if (p.y < -13 || !Number.isFinite(p.y))
+    if ((p.y < -13 && !depthRegion(p)) || !Number.isFinite(p.y))
       this.warp(0, ground(0, 115), 115, 0);
     const sp = hypot(v.x, v.z);
     if (this.left <= 0 && !this.air && !this.swim) {

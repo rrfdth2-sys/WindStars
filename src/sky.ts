@@ -89,6 +89,7 @@ gl_FragColor=vec4(col,1.);
 varying vec3 w;uniform float time,day,enabled;uniform sampler2D reflection,shore,bottom; uniform float refractWater;uniform mat4 vp;uniform vec3 haze;
 ${noise}
 void main(){
+if(abs(w.x+144.)<4. && w.z< -37. && w.z> -75.)discard;
 vec3 eye=normalize(cameraPosition-w);
 vec2 p=w.xz*vec2(.65,2.);
 float f=fb(p+time*.6)+.47*n(p*3.-time);

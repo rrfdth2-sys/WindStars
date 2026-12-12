@@ -1,3 +1,4 @@
+import {lodge,mouth} from "./world/strata";
 import { plots } from "./core/protocol";
 import * as T from "three";
 export const { sin, cos, exp, hypot, abs, max, min, PI } = Math;
@@ -51,15 +52,15 @@ function rawHeight(x: number, z: number) {
   );
 }
 // Permanent surveyed plots. The same footprint remains when an inn is uninstalled.
-const lots = Array.from(plots.values());
-export function reserved(x: number, z: number, pad = 0) {
+const lots = [...plots.values(),lodge];
+export function reserved(x: number, z: number, pad = 0, legacy = false) {
   for (const lot of lots)
-    if (abs(x - lot.x) < 7.4 + pad && abs(z - lot.z - 0.8) < 7.1 + pad)
+    if ((lot!==lodge || !legacy) && abs(x - lot.x) < 7.4 + pad && abs(z - lot.z - 0.8) < 7.1 + pad)
       return true;
   return false;
 }
 const peak = rawHeight(130, -142) + 2;
-export function height(x: number, z: number) {
+export function height(x: number, z: number, legacy = false) {
   const d = hypot(x - 130, z + 142),
     u = clamp((d - 8) / 7);
   let h = rawHeight(x, z) * u + (peak - 0.025) * (1 - u);
@@ -80,8 +81,11 @@ export function height(x: number, z: number) {
     h = h * cross + (1 - cross) * (-2.45 + 6.55 * clamp((bank - 5) / 11));
   const grotto = clamp((hypot(x + 144, z + 25) - 7) / 7);
   h = grotto * h + (1 - grotto) * 8.3;
+  const rim=clamp((max(abs(x+144)-4,abs(z+47)-10))/3);
+  if(!legacy)h = rim*h+(1-rim)*8.3;
   if (z > 76 && x > 3)
     for (const lot of lots) {
+      if(legacy&&lot===lodge)continue;
       const d = max(abs(x - lot.x) - 7, abs(z - lot.z - 1) - 7);
       if (d < 5) {
         const k = clamp(d / 5);
@@ -172,6 +176,15 @@ export function terrain(scene: T.Scene) {
         cols.push(...c.toArray());
       }
       g.setAttribute("color", new T.Float32BufferAttribute(cols, 3));
+      const cut = i===-3 && (j===-1||j===-2);
+      if(cut){
+        const faces:number[]=[];
+        for(let k=0;k<g.index!.count;k+=6){
+          const a=g.index!.getX(k);
+          if(!mouth(p.getX(a)+.5,p.getZ(a)+.5))for(let n=0;n<6;n++)faces.push(g.index!.getX(k+n));
+        }
+        g.setIndex(faces);
+      }
       g.computeVertexNormals();
       let m = new T.Mesh(g, new T.MeshLambertMaterial({ vertexColors: true }));
       m.receiveShadow = true;
@@ -209,7 +222,7 @@ export function terrain(scene: T.Scene) {
       const far = new T.BufferGeometry();
       for (let key of ["position", "normal", "color"])
         far.setAttribute(key, g.getAttribute(key));
-      far.setIndex(indices);
+      far.setIndex(cut?g.index:indices);
       const tile = new T.LOD();
       tile.position.set(i * 52 + 26, 0, j * 52 + 26);
       let simple = new T.Mesh(far, m.material);

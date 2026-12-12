@@ -1,3 +1,4 @@
+import {mouth} from "./world/strata";
 import R from "@dimforge/rapier3d-compat";
 import * as T from "three";
 import { height, islands, clamp, hypot, sin, cos } from "./land";
@@ -39,6 +40,10 @@ export class Physics {
       C.cylinder(0.1, 8).setTranslation(130, height(130, -142) - 0.05, -142),
     );
   }
+  shell(vertices:number[],indices:number[],x:number){
+   const desc=C.trimesh(new Float32Array(vertices),new Uint32Array(indices),R.TriMeshFlags.FIX_INTERNAL_EDGES);
+   this.world.createCollider(desc.setTranslation(x,0,0));
+  }
   disc(x: number, y: number, z: number, r: number, h: number) {
     return this.world.createCollider(C.cylinder(h, r).setTranslation(x, y, z));
   }
@@ -74,15 +79,18 @@ export class Physics {
         for (let u = 0; u <= 32; u++)
           for (let v = 0; v <= 32; v++)
             values[33 * u + v] = height(x + u, z + v);
-        const list = [
-          this.world.createCollider(
-            C.heightfield(32, 32, values, {
-              x: 32,
-              y: 1,
-              z: 32,
-            }).setTranslation(x + 16, 0, z + 16),
-          ),
-        ];
+        let terrain:R.ColliderDesc;
+        if(x===-160&&z===-64){
+          // Only the entrance chunk needs a perforated surface.
+          const vertices:number[]=[],indices:number[]=[];
+          for(let u=0;u<=32;u++)for(let v=0;v<=32;v++){
+            const n=33*u+v;
+            vertices.push(x+u,values[n],z+v);
+            if(u<32&&v<32&&!mouth(x+u+.5,z+v+.5))indices.push(n,n+1,n+33,n+1,n+34,n+33);
+          }
+          terrain=C.trimesh(new Float32Array(vertices),new Uint32Array(indices));
+        }else terrain=C.heightfield(32,32,values,{x:32,y:1,z:32}).setTranslation(x+16,0,z+16);
+        const list=[this.world.createCollider(terrain)];
         for (const [u, v, r, lo, hi] of blockers)
           if (u >= x && u < x + 32 && v >= z && v < z + 32)
             list.push(
