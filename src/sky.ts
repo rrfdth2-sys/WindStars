@@ -128,6 +128,7 @@ gl_FragColor=vec4(col,mix(.53+.36*smoothstep(.0,3.,depth)+.09*edge,1.,refractWat
   scene.add(water);
   let fog = (scene.fog = new T.FogExp2(0xb6e9ff, 0.004));
   return {
+    sun,
     quality(q: number) {
       quality = q;
       let n = [512, 1024, 1536, 2048][q];

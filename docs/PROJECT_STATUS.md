@@ -20,18 +20,18 @@
 ## 并行任务与资源进度
 | ID | 负责人 | 当前状态 | 证据 / 位置 | 下一步 |
 |---|---|---|---|---|
-| F01 QA | 免费GPT / Codex | TC09 第18帧重叠已修正，门循环与三次楼梯往返 PASS，阁楼/隔离复验中 | tests/f01-*.mjs，src/world/timber.ts | 续跑 loft-save 与 pack-isolation |
+| F01 QA | 免费GPT / Codex | 门、楼梯、阁楼五次重载及导入 PASS，隔离复验中 | tests/f01-*.mjs | 复核双包隔离 |
 | F01 Gameplay | 免费GPT | 未确认独立交付入库 | F02原报告引用F01接口，不能替代实际文件 | 查找旧交付，避免重复对话实现 |
 | F02-01 NPC | 免费GPT | 独立7/7 PASS，待集成 | candidates/f02-exploration | 保留2名可选原创NPC，与F01择一复用 |
 | F02-02 发现/探索 | 免费GPT | 独立13/13 PASS，待集成 | 同上 | 真实区域、层级及可达性 |
 | F02-03 摄影 | 免费GPT | 独立9/9 PASS，待集成 | 同上 | 接现有镜头与UI，验证恢复 |
 | F02-04 提示/标记/收集 | 免费GPT | 独立8/8 PASS，待集成 | 同上 | 地图投影、遮挡与独立存档 |
 | F02-05 测试 | 免费GPT/管理AI | 本轮37/37 PASS | npm test；Node22.16.0、TS5.8.3；a5f6c244de4f6051e020e2f45b57a0c7c2113167 | 精确TS5.9.3及游戏端复测NOT RUN |
-| F03-01~05 音效 | 免费GPT/管理AI | 独立复验38/38 Node + 10/10 Chromium PASS；已入库，无正式音频 | candidates/f03-audio；npm test、npm run test:browser | 保留旧正常音效；审查合法风格匹配素材，Codex共享总线适配；真机NOT RUN |
-| G01 NPR | Gemini | 已入库候选，未集成 | AI Resources ZIP/G01_NPR | 验证Three.js版本与真实渲染，测试人物不作正式模型 |
+| F03-01~05 音效 | 免费GPT / Codex | 区域混音及距离脚步已接到唯一 AudioContext | src/sound、src/audio.ts、tests/presentation.mjs | 保留合成音乐，待授权素材试听 |
+| G01 NPR | Gemini / Codex | 软三阶、暖色明暗边界及轮廓光随宿主日照，Three 0.180 Chromium PASS | src/character.ts、src/sky.ts | 无分区材质，不套用脸部 SDF |
 | G02 环境 | Gemini | 历史有交付文件名，未确认当前仓库入库与测试 | 待核对WindStars_G02_Environment.zip | 先验收已有文件，不重造 |
 | G03 场景布局 | Gemini | 建议待执行，活动工作树未知 | 计划：村庄、森林、山地；优先复用自然/建筑资产 | 先确认G02范围；完成一个精细可用场景 |
-| C01 动作/IK | Claude | 已入库候选；历史15项单测PASS，宿主适配NOT RUN | AI Resources ZIP/C01_Animation | 额度恢复后择优复用；不新建循环 |
+| C01 动作/IK | Claude / Codex | WingRig 接入单根翼骨，C02 游泳相位与侧倾，保留原 IK 和 Mixer | src/animation/wings.ts、src/character.ts | 接地与翼膜仍需美术复审 |
 | D01 空间模块 | DeepSeek | 暂无经核实交付；不优先使用 | 旧并行任务书 | 先核对现有S1建筑，不重造 |
 | TA 参考 | 技术美术 | 已入库参考；未适配 | AI Resources ZIP/TA_Reference | 许可逐项确认，按WebGL移植 |
 | A01 Nature | 管理AI | glTF Release 已核实存在 | asset-quaternius-nature-gltf-e471872c817b；43,347,603 bytes；CC0 | 只选需要的模型，授权/运行时/手机复验NOT RUN |

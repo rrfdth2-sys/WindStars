@@ -62,3 +62,6 @@
 
 ### 2026-12-12 · feature/exploration-route · C02 俯冲修复
 bc62f95 上复验。npm run test:world PASS。FAST=1 npm test 初测 40/41，上升后平飞再俯冲的响应过慢。区分向下目标速度 17 m/s 与上升 11 m/s，缩短加速常数，保持连续加速度上限，原断言复测 41/41 PASS。数学复测 19/19。修复前 MOBILE=1 FAST=1 npm test 7/7 PASS，下一步复测动作、触控及实机。
+
+### 2026-12-12 · feature/exploration-route · C01、G01、F03 实际宿主
+基于 b603b63，候选均来自 handoff/ai-resources@12f8e3e，取已验哈希的 C01_Animation/secondary/wings、G01_NPR/characterNpr 的色阶与边光、candidates/f03-audio 的 mix、types、footsteps。独立演示人物、物理、音频后端和未发布音乐未引入。npm run build、node tests/presentation.mjs（Chromium SwiftShader 实际渲染、左右翼镜像/侧倾、游泳相位、室内/昼夜/传送/距离脚步）PASS。node tests/f01-loft-save.mjs 五次重载与导入 PASS。截图 v03-shots/s2-flight.png。未做录音听感和安卓真机验收。下一步 F02，保留 SaveBook 的 visits 和单一宿主摄像机。

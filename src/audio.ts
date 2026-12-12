@@ -1,11 +1,22 @@
-import { clamp, hypot, dist } from "./land";
+import type { AudioFrame, Surface } from "./sound/types";
+import { Footsteps } from "./sound/footsteps";
+import { valleyMix } from "./sound/valley";
+const cadence = new Footsteps();
+const steps: Record<Surface, [number, number, number]> = {
+  grass: [640, 0.36, 0.14],
+  wood: [345, 0.48, 0.17],
+  stone: [1150, 0.25, 0.105],
+  "shallow-water": [2100, 0.18, 0.23],
+};
+let footFilter: BiquadFilterNode;
+
 let ctx: AudioContext,
   out: GainNode,
   streams: GainNode[] = [],
   next = 0,
   index = 0,
   bird = 0,
-  step = 0;
+  bell = 0;
 export function start() {
   if (ctx) {
     if (ctx.state === "suspended") ctx.resume();
@@ -18,12 +29,14 @@ export function start() {
   let buf = ctx.createBuffer(1, ctx.sampleRate * 4, ctx.sampleRate),
     d = buf.getChannelData(0);
   for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
-  for (let f of [310, 930, 3200, 460]) {
+  for (let f of [310, 930, 3200, 460, 4950]) {
     let src = ctx.createBufferSource(),
       filter = ctx.createBiquadFilter(),
       g = ctx.createGain();
     g.gain.value = 0;
     filter.frequency.value = f;
+    if (f === 460) footFilter = filter;
+    if (f === 4950) filter.type = "bandpass";
     src.buffer = buf;
     src.loop = true;
     src.connect(filter).connect(g).connect(out);
@@ -50,34 +63,40 @@ export function chime() {
     note(1320, 1.6, 0.09, 1, 0.13);
   }
 }
-export function sound(
-  x: number,
-  z: number,
-  v: number,
-  volume: number,
-  rain: boolean,
-) {
+export function sound(frame: AudioFrame, volume: number) {
   if (!ctx) return;
-  let t = ctx.currentTime,
-    lake = clamp((89 - dist(x, z)) / 25),
-    falls = clamp(1 - hypot(x - 28, z - 4) / 42),
-    forest = clamp((-x - 75) / 34) * clamp((117 - z) / 38);
+  const t = ctx.currentTime;
+  const { wind, water, forest, rain, lake, village } = valleyMix(frame);
   out.gain.setTargetAtTime(volume, t, 0.1);
-  [
-    0.21 + 0.05 * Math.sin(t),
+  const targets = [
+    wind * (0.86 + 0.14 * Math.sin(t)),
     lake * (0.093 + 0.042 * Math.sin(t * 2)),
-    falls * 0.29 + (rain ? 0.09 : 0),
-  ].forEach((a, i) => streams[i].gain.setTargetAtTime(a, t, 0.31));
-  if (v > 1 && t > step) {
-    step = t + 0.72 / Math.sqrt(v);
-    streams[3].gain.cancelScheduledValues(t);
-    streams[3].gain.setValueAtTime(0.35, t);
-    streams[3].gain.exponentialRampToValueAtTime(0.0001, t + 0.16);
+    water * 0.54,
+    0,
+    rain * 0.22,
+  ];
+  targets.forEach((gain, i) => {
+    if (i !== 3) streams[i].gain.setTargetAtTime(gain, t, 0.31);
+  });
+  const step = cadence.update(frame);
+  if (step) {
+    const [frequency, gain, duration] = steps[step];
+    footFilter.frequency.setTargetAtTime(frequency, t, 0.008);
+    const envelope = streams[3].gain;
+    envelope.cancelScheduledValues(t);
+    envelope.setValueAtTime(0.0001, t);
+    envelope.exponentialRampToValueAtTime(gain, t + 0.009);
+    envelope.exponentialRampToValueAtTime(0.0001, t + duration);
+  }
+  if (t > bell && village > 0.02) {
+    bell = t + 6 + Math.random() * 4;
+    note(784, 1.6, 0.13 * village);
+    note(1176, 1.25, 0.11 * village, 1, 0.19);
   }
   if (t > bird && forest > 0) {
     bird = t + 2 + Math.random() * 5;
-    note(1560, 0.24, 0.052 * forest, 1.56);
-    note(2370, 0.19, 0.035 * forest, 0.72, 0.22);
+    note(1560, 0.24, 0.19 * forest, 1.56);
+    note(2370, 0.19, 0.13 * forest, 0.72, 0.22);
   }
   if (t > next) {
     next = t + 0.67;

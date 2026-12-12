@@ -33,6 +33,7 @@ import { Grade, paintWorld } from "./render";
 import { atmosphere } from "./sky";
 import { monuments, mesh, group, V, glow, gold, blur } from "./art";
 import { el, radar, atlas } from "./map";
+import { surface } from "./sound/valley";
 import { start, sound, chime } from "./audio";
 const packs = new UpdateManager();
 let recovering = false;
@@ -140,7 +141,7 @@ async function boot() {
     use.action();
     return true;
   };
-  const hero = new Character(scene, assets.hero),
+  const hero = new Character(scene, assets.hero, sky.sun),
     p = game.p;
   const contact = mesh(
     scene,
@@ -728,6 +729,7 @@ async function boot() {
       hypot(velocity.x, velocity.z),
       phys,
       !air,
+      game.traversalAnim,
     );
     game.fx.draw(dialog.open ? 0 : dt, p, game.anim === "frost");
     zone.tick(t, dt);
@@ -784,12 +786,30 @@ async function boot() {
     particles.material.color.set(
       weather === 2 ? 0xadeaff : region === 4 ? 0xcaff56 : 0xffdeb1,
     );
+    const indoor = world.inside(p);
     sound(
-      p.x,
-      p.z,
-      air || lens || dialog.open ? 0 : velocity.length(),
+      {
+        dt,
+        hour,
+        position: p,
+        indoor,
+        speed: hypot(velocity.x, velocity.z),
+        grounded: phys.grounded,
+        suppressSteps:
+          air ||
+          game.fly ||
+          game.glide ||
+          game.swim ||
+          game.climb ||
+          lens ||
+          dialog.open,
+        surface: surface(region, indoor, p.y),
+        weather: {
+          rain: weather === 2 ? 1 : 0,
+          wind: clamp(0.45 + p.y / 180 + (weather === 2 ? 0.3 : 0)),
+        },
+      },
       +input("volume").value,
-      weather === 2,
     );
     frame++;
     {

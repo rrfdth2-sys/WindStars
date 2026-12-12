@@ -1,5 +1,7 @@
 import * as T from "three";
 import type { GLTF } from "three/addons/loaders/GLTFLoader.js";
+import type { AnimationParams } from "./traversal";
+import { WingRig, type WingMode } from "./animation/wings";
 import { Physics } from "./physics";
 import { sin, cos, clamp } from "./land";
 
@@ -14,10 +16,12 @@ export class Character {
   last?: T.AnimationAction;
   pelvis = 0;
   spread = 0;
+  private wings = new WingRig(1); // Liora has one articulated root per wing.
+  wingMode: WingMode = "folded";
   inertia = 0;
   impulse = 0;
   locks = new Map<number, T.Vector3>();
-  constructor(scene: T.Scene, file: GLTF) {
+  constructor(scene: T.Scene, file: GLTF, sun: T.DirectionalLight) {
     this.actor = file.scene;
     this.root.add(this.actor);
     scene.add(this.root);
@@ -30,15 +34,40 @@ export class Character {
       vertexColors: true,
       side: T.DoubleSide,
     });
+    // G01 soft toon ramp and light-masked rim. Use Three's transformed
+    // skinned normal in view space and the host sun (also the night key).
+    const direction = { value: new T.Vector3() };
+    const strength = { value: 0 };
+    material.onBeforeRender = () => {
+      direction.value.subVectors(sun.position, sun.target.position).normalize();
+      strength.value = clamp(sun.intensity * 0.54);
+    };
+    material.customProgramCacheKey = () => "liora-g01-1";
     material.onBeforeCompile = (s) => {
-      s.fragmentShader = s.fragmentShader.replace(
-        "#include <opaque_fragment>",
-        `
- float lightBand=dot(normal,normalize(vec3(.55,.7,.36)));
- float edge=1.-abs(dot(normal,normalize(vViewPosition)));
- outgoingLight=mix(outgoingLight,diffuseColor.rgb*(.58+.21*smoothstep(-.21,-.04,lightBand)+.23*smoothstep(.4,.52,lightBand)),.34)+vec3(.22,.38,.53)*pow(edge,3.)*.56;
- #include <opaque_fragment>`,
-      );
+      Object.assign(s.uniforms, {
+        keyDirection: direction,
+        keyStrength: strength,
+      });
+      s.fragmentShader =
+        `uniform vec3 keyDirection;
+        uniform float keyStrength;
+        ` +
+        s.fragmentShader.replace(
+          "#include <opaque_fragment>",
+          `
+        float nl = dot(normal, normalize(mat3(viewMatrix) * keyDirection));
+        float lit = smoothstep(-.18, .02, nl);
+        float mid = smoothstep(.36, .52, nl);
+        vec3 base = diffuseColor.rgb;
+        vec3 cel = mix(base * vec3(.43,.48,.68), base, .62*lit+.38*mid);
+        cel += (.05 + base) * lit * (1.-mid) * vec3(.14,.051,.032);
+        cel *= mix(vec3(.37,.47,.81),vec3(1.),keyStrength);
+        outgoingLight = mix(outgoingLight, cel, .49);
+        float fresnel = pow(1. - saturate(abs(dot(normal,normalize(vViewPosition)))),3.);
+        float rim = .35 + .65 * smoothstep(-.2,.4,nl);
+        outgoingLight += vec3(.32,.76,1.) * fresnel * rim * (.18+.38*keyStrength);
+        #include <opaque_fragment>`,
+        );
     };
     m.material = material;
     const line = new T.MeshBasicMaterial({ color: 0x393151, side: T.BackSide });
@@ -68,6 +97,7 @@ export class Character {
     speed: number,
     phys: Physics,
     landed: boolean,
+    motion?: AnimationParams,
   ) {
     let a = this.clips.get(action)!;
     if (!a) throw Error(action);
@@ -107,6 +137,11 @@ export class Character {
       { walk: 2.1, run: 4.65, sprint: 8.7 } as Record<string, number>
     )[action];
     a.timeScale = pace ? clamp(speed / pace, 0.64, 1.39) : 1;
+    // C02 advances stroke phase on the fixed step. Sample the existing GLB clip.
+    if (action === "swim" && motion?.mode === "swim") {
+      a.timeScale = 0;
+      a.time = motion.strokePhase * a.getClip().duration;
+    }
     this.mix.update(dt);
     this.bone("eyes").scale.y =
       0.04 + 0.96 * clamp(Math.abs((t % 3.84) - 2.19) * 12);
@@ -115,6 +150,37 @@ export class Character {
     );
     const fly = ["glide", "flight", "frost"].includes(action);
     this.spread = damp(this.spread, fly ? 1 : 0.0001, 27, dt);
+    const travel =
+      fly && (motion?.mode === "fly" || motion?.mode === "glide")
+        ? motion
+        : undefined;
+    this.wingMode = !fly
+      ? "folded"
+      : action === "glide"
+        ? "glide"
+        : action === "frost" || speed < 2
+          ? "hover"
+          : travel && travel.effort < 0.15
+            ? "brake"
+            : "flap";
+    const [wing] = this.wings.update(
+      this.wingMode,
+      travel?.airspeed ?? speed,
+      dt,
+    );
+    // Tilt only the visual rig. Capsule, yaw and camera remain host-owned.
+    this.actor.rotation.z = damp(
+      this.actor.rotation.z,
+      -(travel?.bank ?? 0) * 0.76,
+      9,
+      dt,
+    );
+    this.actor.rotation.x = damp(
+      this.actor.rotation.x,
+      clamp(travel?.pitch ?? 0, -0.6, 0.6) * 0.52,
+      8,
+      dt,
+    );
     let target = speed * 0.048 + 0.054 * sin(t * 2.8);
     for (let i = 0; i < 4; i++) {
       this.impulse +=
@@ -139,7 +205,16 @@ export class Character {
       0.038 * cos(t * 4),
     );
     for (let s of [-1, 1]) {
-      this.bone("wing" + s).scale.setScalar(this.spread);
+      const root = this.bone("wing" + s);
+      root.scale.setScalar(this.spread);
+      // Replace the baked sinusoid rather than adding two flap cycles.
+      if (fly && action !== "frost")
+        root.rotation.set(
+          0,
+          s * (0.18 + wing.sweep + 0.22 * wing.fold),
+          s * (0.12 + wing.flap * 0.73 + (travel?.stall ?? 0) * 0.2),
+        );
+
       this.bone("ribbon" + s).rotation.set(
         -this.inertia * 1.45 + 0.14 * cos(t * 3 + s),
         0,
