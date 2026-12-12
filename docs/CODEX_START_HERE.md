@@ -1,0 +1,41 @@
+# WindStars · 单一恢复入口
+核对日期：2026-12-12（北京时间）。本分支是候选资源与项目管理交接，不是正式游戏基线。
+## 新窗口先做这三件事
+1. 读取本页及 docs/PROJECT_STATUS.md，确认任务归属、阻塞、下一步；然后核对当前 git status -sb、git log -5 --oneline、远端分支和 PR。当前工作树及真实测试证据优先于历史摘要。
+2. 只读取当前任务涉及的源码与资源，不把全部历史、压缩包、二进制或日志放进模型上下文。
+3. 完成最小独立任务后更新 PROJECT_STATUS.md 对应行，并在实际开发分支记录提交、测试命令、结果与恢复位置。不能运行则 NOT RUN，不猜测其他 AI 本地状态。
+## 一次获取
+在当前开发仓库执行以下命令，仅 fetch，不切换工作树，不合并：
+```sh
+git fetch origin refs/heads/handoff/ai-resources:refs/remotes/origin/handoff/ai-resources
+git show origin/handoff/ai-resources:docs/CODEX_START_HERE.md
+git show origin/handoff/ai-resources:docs/PROJECT_STATUS.md
+```
+如有本地未提交改动，保留；实际开发仍在自己的分支。不要把 handoff 的 src 当成最新运行时。
+## 可调用资源索引
+| ID | 位置 | 状态 |
+|---|---|---|
+| F01_QA / G01_NPR / TA_Reference / C01_Animation | handoff 根目录 WindStars_AI_Resources.zip | 已确认存在，1,941,306 bytes；使用前校验 ZIP 哈希、阅读内部 README_CODEX.md/MANIFEST.json；候选适配未验收 |
+| F02 | candidates/f02-exploration/ | 原始17文件哈希匹配；本轮独立37/37 PASS；主工程/真机 NOT RUN |
+| Nature | GitHub Release asset-quaternius-nature-gltf-e471872c817b | 43,347,603 bytes；CC0 候选，优先使用精简版 |
+| Village | 无有效 Release | 原包审核和176模型依赖检查完成；精简包约56 MB，自动发布失败，暂不可从仓库下载 |
+| F01 Gameplay / G02 / F03 | 未确认已入库 | 不擅自重造；核对已有交付及当前工作树 |
+## 按需取文件
+```sh
+stage=$(mktemp -d)
+git show origin/handoff/ai-resources:WindStars_AI_Resources.zip > "$stage/WindStars_AI_Resources.zip"
+printf '%s  %s\n' af0f875356ebc1eacd8f0a37c9d17db9793e7e4880249b8ae5a257adeaacf0f8 "$stage/WindStars_AI_Resources.zip" | sha256sum -c -
+# 先检查压缩包清单，再仅解压所需模块至临时目录
+unzip -l "$stage/WindStars_AI_Resources.zip"
+# F02：仅在需要时取候选目录
+git archive origin/handoff/ai-resources candidates/f02-exploration | tar -x -C "$stage"
+```
+自然 glTF 直接下载（仅需要自然场景时）：
+https://github.com/rrfdth2-sys/WindStars/releases/download/asset-quaternius-nature-gltf-e471872c817b/WindStars_Quaternius_Nature_CC0_glTF.zip
+SHA-256: e471872c817bb65187d7a7e6e4e6bdd5eb14b0d964e5e2e8504de04ec00613ec
+不同时下载原始104MB包。下载后复验摘要与授权。上述命令示例面向 Linux/Codex，未在本轮运行，不声称集成成功。
+## 资料分层
+- PROJECT_STATUS.md：当前唯一跨 AI 进度摘要、任务占用与恢复指针；各工作分支 DEVELOPMENT_PROGRESS.md、实际代码、PR 和测试日志是底层证据。
+- AI_RESOURCES_HANDOFF.md：历史来源、详细哈希、资源审核与入库记录。
+- AGENTS.md / docs/V03_MASTER_TASK.md / docs/ROADMAP.md / docs/ACCEPTANCE.md：技术约束与原阶段目标；若旧复杂 RPG 规划与用户最新定位冲突，以观景探索为核心的最新决策为准。
+- docs/PARALLEL_DEVELOPMENT.md：旧并行任务约束；任务状态以 PROJECT_STATUS.md 最新核实条目为准。

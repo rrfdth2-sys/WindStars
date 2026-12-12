@@ -41,3 +41,6 @@
 - User-supplied WindStars_F02_Exploration.zip SHA256 0c13524a3bff087b5d7e2a9420de1da18d2166094ce0ebe25f67a70e1458329c. Candidate source, test, config, baseline and original test report (17 files) staged under candidates/f02-exploration; Git blob hashes all matched original archive. Concise replacement README documents integration. Original archive, original detailed README and historical raw logs not in this commit.
 - Original ZIP CRC PASS; local rerun npm test Node 22.16.0 / TS 5.8.3: 37 PASS, 0 FAIL. Precise TS5.9.3, F01 re-run, host and mobile tests NOT RUN. F02 does not modify core or F01. Candidate only; Codex to review integration after baseline coordination.
 - Village CC0 asset automatic run 48989492888 failed HTTP 403; mirror run 48989563505 failed SHA-256 mismatch. Both stopped before publish, no village Release confirmed. Never bypass source hash check; retain original prepared archive for manual import or verified official download. Nature kit Releases unchanged.
+
+## Unified recovery entry · 2026-12-12
+Read docs/CODEX_START_HERE.md first and docs/PROJECT_STATUS.md for the current cross-AI task ledger. Historical entries above are evidence, not the latest task status. Update the ledger after each verified milestone or interruption.
