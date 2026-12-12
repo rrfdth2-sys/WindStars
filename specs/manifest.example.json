@@ -1,0 +1,15 @@
+{
+  "exampleOnly": true,
+  "protocolVersion": 1,
+  "worldId": "windstars",
+  "packId": "windstars.cloudridge-inn",
+  "version": "0.3.1",
+  "requiresCore": ">=0.3.0 <0.4.0",
+  "requires": [{"packId":"windstars.base","versionRange":"^0.3.0"}],
+  "conflicts": [],
+  "releaseNotes": "示例：新增云岭驿站与二层探索空间",
+  "regions": [{"id":"cloudridge.inn","layer":"L0","entryId":"cloudridge.inn.entry","data":"regions/inn.json"}],
+  "overrides": [],
+  "saveMigration": {"mode":"additive","id":"cloudridge.inn.v1"},
+  "files": [{"path":"regions/inn.json","bytes":0,"sha256":"REPLACE_WITH_REAL_SHA256_AT_BUILD_TIME"}]
+}

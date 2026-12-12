@@ -1,0 +1,754 @@
+* {
+  box-sizing: border-box;
+  touch-action: none;
+  user-select: none;
+}
+body {
+  margin: 0;
+  background: #96cbef;
+  color: white;
+  font:
+    15px Georgia,
+    "Noto Serif CJK SC",
+    serif;
+  overflow: hidden;
+}
+#world {
+  width: 100vw;
+  height: 100dvh;
+  display: block;
+}
+button,
+.pill {
+  color: #fff;
+  border: 1px solid #fff9;
+  border-radius: 50px;
+  background: #162d48a8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  font: inherit;
+  box-shadow:
+    0 2px 9px #14275335,
+    inset 0 0 0 2px #fff1;
+  cursor: pointer;
+  backdrop-filter: blur(9px);
+}
+button:hover {
+  background: #34547eeb;
+  border-color: #ffecae;
+}
+svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+}
+.right,
+.left {
+  position: absolute;
+  top: 26px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+.right {
+  right: 30px;
+}
+.left {
+  left: 28px;
+  gap: 19px;
+}
+.pill {
+  width: auto;
+  padding: 0 17px;
+  gap: 8px;
+  font-size: 18px;
+  height: 40px;
+  letter-spacing: 1px;
+}
+.pill svg {
+  color: #ffdf97;
+  width: 21px;
+}
+i {
+  font: 15px Georgia;
+  color: #fffc;
+}
+#map {
+  height: 133px;
+  width: 133px;
+  position: relative;
+  border: 3px solid ivory;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 2px #66543780,
+    0 3px 16px #14374780;
+}
+#radar {
+  width: 126px;
+  border-radius: 50%;
+}
+b {
+  position: absolute;
+  top: -12px;
+  background: #253e56;
+  color: #ffe49c;
+  border: 1px solid #ffeaac;
+  border-radius: 100%;
+  width: 23px;
+  height: 23px;
+  line-height: 21px;
+}
+.region,
+.guide,
+#camera {
+  text-shadow:
+    0 2px 4px #102a47,
+    0 1px 10px #1236;
+}
+strong {
+  font-size: 26px;
+  letter-spacing: 6px;
+  display: block;
+}
+small {
+  display: block;
+  font: 10px Georgia;
+  letter-spacing: 2.2px;
+  margin-top: 5px;
+  border-top: 1px solid #fff9;
+  padding-top: 6px;
+}
+.guide {
+  position: absolute;
+  bottom: 28px;
+  left: 32px;
+  font: 13px sans-serif;
+}
+.end {
+  left: auto;
+  right: 32px;
+}
+kbd {
+  font: 13px Georgia;
+  background: #1830487a;
+  border: 1px solid #fff9;
+  display: inline-block;
+  border-radius: 5px;
+  padding: 4px 7px;
+  margin-right: 4px;
+}
+#energy {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  position: absolute;
+  bottom: 42px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+#energy > div {
+  width: 208px;
+  height: 9px;
+  border-radius: 6px;
+  padding: 1px;
+  background: #204643ab;
+  border: 1px solid #fff9;
+}
+#bar {
+  background: #90ffcb;
+  height: 100%;
+  border-radius: 5px;
+}
+#energy span {
+  width: 8px;
+  height: 8px;
+  transform: rotate(45deg);
+  background: #fff7d0;
+  box-shadow: 0 0 5px #846341;
+}
+dialog {
+  background: #182e49ed;
+  border: 1px solid #f6dda5;
+  color: #fff9e8;
+  width: min(390px, 93vw);
+  border-radius: 19px;
+  padding: 24px 30px;
+  box-shadow: 0 10px 80px #1237;
+  touch-action: pan-y;
+}
+dialog::backdrop {
+  background: #182a454a;
+}
+h2 {
+  margin: 0 0 18px;
+  letter-spacing: 5px;
+  color: #ffe3a4;
+}
+label {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  align-items: center;
+}
+select,
+dialog button,
+#camera button {
+  font: inherit;
+  background: #fff1;
+  color: inherit;
+  border: 1px solid #fff8;
+  padding: 6px 14px;
+  border-radius: 20px;
+  width: auto;
+  height: auto;
+}
+option {
+  color: #172c46;
+}
+input {
+  accent-color: #ffdfa3;
+}
+p {
+  font: 14px/1.8 sans-serif;
+  color: #fffc;
+}
+#close {
+  position: absolute;
+  right: 16px;
+  top: 16px;
+}
+#journey button {
+  margin: 12px 0;
+  width: 100%;
+  justify-content: space-between;
+  padding: 12px 18px;
+}
+:disabled {
+  opacity: 0.62;
+}
+#toast,
+#camera {
+  position: absolute;
+  top: 19%;
+  left: 50%;
+  transform: translateX(-50%);
+  transition: opacity 0.5s;
+  white-space: nowrap;
+}
+#toast {
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #1c3658af 18% 82%,
+    transparent
+  );
+  padding: 10px 55px;
+  letter-spacing: 2px;
+}
+#camera {
+  top: 22px;
+  text-align: center;
+  display: none;
+}
+#camera button {
+  display: inline-block;
+  background: #182e49af;
+  margin: 3px;
+}
+#touch,
+.lens #hud,
+.hidden > *:not(#world) {
+  display: none !important;
+}
+.lens #camera {
+  display: block;
+}
+@media (pointer: coarse), (max-width: 940px) {
+  .guide,
+  #camera p {
+    display: none;
+  }
+  .left {
+    top: 14px;
+    left: 14px;
+    transform-origin: top left;
+    transform: scale(0.72);
+  }
+  .right {
+    top: 14px;
+    right: 14px;
+    gap: 7px;
+    transform-origin: top right;
+    transform: scale(0.78);
+  }
+  body:not(.hidden) #touch {
+    display: block !important;
+  }
+  #stick,
+  #touch button {
+    position: absolute;
+    bottom: 32px;
+    left: 32px;
+    width: 110px;
+    height: 110px;
+    background: #16293842;
+    border: 1px solid #fffc;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+  }
+  #stick div {
+    width: 44px;
+    height: 44px;
+    background: #fff9;
+    border-radius: 100%;
+  }
+  #touch button {
+    left: auto;
+    right: 26px;
+    width: 72px;
+    height: 72px;
+    font-size: 24px;
+  }
+  #touch #run {
+    right: 108px;
+    width: 56px;
+    height: 56px;
+    font-size: 15px;
+  }
+  #energy {
+    bottom: 18px;
+    scale: 0.7;
+    transform-origin: left;
+  }
+  dialog * {
+    touch-action: pan-y;
+  }
+}
+@media (max-width: 600px) {
+  .region {
+    position: absolute;
+    top: 137px;
+    left: 0;
+    white-space: nowrap;
+  }
+  small {
+    display: none;
+  }
+  .right {
+    transform: scale(0.67);
+  }
+  strong {
+    font-size: 21px;
+  }
+  #toast {
+    font-size: 12px;
+    top: 26%;
+  }
+}
+#loading {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  align-content: center;
+  text-align: center;
+  font-size: 30px;
+  letter-spacing: 9px;
+  background: radial-gradient(ellipse at 60% 65%, #426c87, #162739);
+  color: #fff2d6;
+}
+#loading span {
+  font-size: 64px;
+  animation: breathe 1s infinite alternate;
+}
+#loading small {
+  border: 0;
+  font-size: 13px;
+  margin-top: 20px;
+}
+@keyframes breathe {
+  to {
+    opacity: 0.26;
+    transform: translateY(-9px);
+  }
+}
+#skills {
+  position: absolute;
+  bottom: 78px;
+  right: 30px;
+  display: flex;
+  gap: 13px;
+  align-items: end;
+}
+#skills button {
+  position: relative;
+  width: 53px;
+  height: 53px;
+  color: #fff7d6;
+  box-shadow:
+    0 2px 8px #15283b66,
+    inset 0 0 0 3px #ffffff23;
+}
+#skills svg {
+  width: 29px;
+  height: 29px;
+}
+#skills kbd {
+  position: absolute;
+  font-size: 11px;
+  padding: 1px 5px;
+  right: -9px;
+  bottom: -5px;
+  background: #162937;
+}
+#skills kbd:empty {
+  display: none;
+}
+#skills #attack {
+  width: 67px;
+  height: 67px;
+  background: #34304aaa;
+}
+#skills #E {
+  color: #a0ffe4;
+}
+#skills #Q {
+  color: #afefff;
+}
+#skills #R {
+  color: #f3d5ff;
+}
+#skills strong {
+  position: absolute;
+  font: bold 14px sans-serif;
+  letter-spacing: 0;
+  color: white;
+  text-shadow: 0 0 3px #121528;
+}
+#skills .waiting svg {
+  opacity: 0.22;
+}
+#vitals {
+  position: absolute;
+  bottom: 57px;
+  width: 208px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+#vitals > div {
+  height: 5px;
+  margin-top: 4px;
+  background: #1834419c;
+  border-radius: 5px;
+  overflow: hidden;
+}
+#vitals > div div {
+  height: 100%;
+  background: #ffda9e;
+}
+#vitals > div #wings {
+  background: #b0dfff;
+}
+#perf {
+  position: absolute;
+  left: 20px;
+  top: 164px;
+  background: #0e2234b0;
+  padding: 12px;
+  border-radius: 10px;
+  pointer-events: none;
+  font: 12px/1.6 monospace;
+}
+dialog {
+  max-height: 88dvh;
+  overflow: auto;
+}
+@media (pointer: coarse), (max-width: 940px) {
+  #skills {
+    right: 22px;
+    bottom: 98px;
+    display: block;
+    width: 190px;
+    height: 125px;
+    pointer-events: none;
+  }
+  #skills button,
+  #skills #attack {
+    position: absolute;
+    width: 46px;
+    height: 46px;
+    pointer-events: auto;
+  }
+  #skills #attack {
+    width: 61px;
+    height: 61px;
+    right: 31px;
+    bottom: 6px;
+  }
+  #skills #E {
+    right: 2px;
+    bottom: 73px;
+  }
+  #skills #Q {
+    right: 56px;
+    bottom: 85px;
+  }
+  #skills #R {
+    right: 108px;
+    bottom: 61px;
+  }
+  #skills #F {
+    right: 168px;
+    bottom: -60px;
+  }
+  #skills #dodge {
+    right: 116px;
+    bottom: 5px;
+  }
+  #skills kbd {
+    display: none;
+  }
+  #vitals {
+    bottom: 30px;
+    width: 146px;
+  }
+  #perf {
+    top: 108px;
+    left: 12px;
+    font-size: 10px;
+  }
+}
+@media (max-width: 520px) {
+  #skills {
+    right: 9px;
+    bottom: 110px;
+  }
+  #skills #F {
+    right: 30px;
+    bottom: 134px;
+  }
+  #stick {
+    left: 14px;
+  }
+  #perf {
+    top: 172px;
+  }
+}
+#context {
+  position: absolute;
+  bottom: 108px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 7px 19px;
+  border-radius: 24px;
+  background: #14293bba;
+  border: 1px solid #fff6;
+  letter-spacing: 2px;
+}
+@media (pointer: coarse), (max-width: 940px) {
+  #context {
+    bottom: 61px;
+    font-size: 11px;
+    white-space: nowrap;
+  }
+}
+#atlas {
+  width: 100%;
+  aspect-ratio: 1;
+  display: block;
+  border-radius: 10px;
+  cursor: pointer;
+  border: 1px solid #f3e4bc;
+}
+@media (min-width: 730px) {
+  dialog:has(#journey:not([hidden])) {
+    width: min(93vw, 850px);
+  }
+  #journey:not([hidden]) {
+    display: grid;
+    align-items: center;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 7px 18px;
+  }
+  #atlas {
+    grid-row: 1/9;
+  }
+  #journey button {
+    margin: 0;
+    padding: 9px 16px;
+  }
+  #journey p {
+    margin: 0;
+  }
+}
+@media (max-height: 525px) {
+  dialog {
+    padding: 18px 24px;
+  }
+  #journey button {
+    font-size: 12px;
+    padding: 4px 10px;
+  }
+  #journey p {
+    font-size: 11px;
+    line-height: 1.5;
+  }
+  #atlas {
+    max-width: 63vh;
+    justify-self: center;
+  }
+  dialog h2 {
+    font-size: 18px;
+    margin-bottom: 9px;
+  }
+}
+#content {
+  border: 1px solid #f4d49466;
+  border-radius: 10px;
+  padding: 10px;
+  margin: 8px 0;
+  color: #ffe5a6;
+}
+#content summary {
+  cursor: pointer;
+}
+#content input {
+  max-width: 100%;
+}
+#expansions button {
+  margin: 4px;
+  padding: 7px;
+  border: 1px solid #fff5;
+  border-radius: 6px;
+}
+#content,
+#content *,
+dialog,
+dialog * {
+  touch-action: pan-y;
+}
+#content .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+#content button {
+  font:
+    13px/1.5 system-ui,
+    sans-serif;
+  min-height: 34px;
+  padding: 5px 10px;
+  border-radius: 7px;
+}
+#content p {
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: 8px 0;
+}
+#content small,
+#quota {
+  font:
+    12px/1.5 system-ui,
+    sans-serif;
+  color: #c9dfed;
+}
+#content [hidden] {
+  display: none !important;
+}
+#content summary {
+  padding: 3px;
+}
+#content[open] summary {
+  padding-bottom: 12px;
+}
+#previewPack:not(:empty),
+#expansions article {
+  border-radius: 10px;
+  padding: 9px 12px;
+  background: #0a203793;
+  margin: 10px 0;
+}
+#content [data-action="confirm"],
+#content [data-action="travel"],
+#choosePack {
+  background: #f9dea2;
+  color: #243950;
+}
+#content [data-action="remove"] {
+  color: #ffb7ac;
+}
+#previewPack button {
+  margin: 6px 6px 0 0;
+}
+#content progress {
+  width: 100%;
+  accent-color: #9cead4;
+}
+#toast {
+  white-space: normal;
+  max-width: min(72vw, 620px);
+  text-align: center;
+  line-height: 1.6;
+  min-width: min(72vw, 340px);
+}
+#route {
+  font-size: 13px;
+  color: #ffefbc;
+  margin-top: 6px;
+  white-space: nowrap;
+}
+#trailCard {
+  grid-column: 1/-1;
+  padding: 10px 14px;
+  border-left: 3px solid #be8354;
+  background: #c49b6319;
+  line-height: 1.7;
+  font-size: 13px;
+}
+#trailCard button {
+  margin: 6px 0;
+}
+#guides {
+  display: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  stroke: #ffffffe0;
+  pointer-events: none;
+  filter: drop-shadow(0 1px 2px #0008);
+}
+.lens #guides.visible {
+  display: block;
+}
+#grid[aria-pressed="true"] {
+  border-color: #ffce75;
+  color: #ffdf89;
+}
+#skills button:has(strong:not(:empty)) svg {
+  opacity: 0.14;
+}
+@media (max-width: 550px) {
+  #camera {
+    width: 98%;
+    top: 8px;
+  }
+  #camera button {
+    font-size: 12px;
+    padding: 5px;
+    margin: 1px;
+  }
+  #route {
+    font-size: 11px;
+  }
+}

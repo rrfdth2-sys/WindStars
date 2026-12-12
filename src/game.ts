@@ -1,0 +1,607 @@
+import * as T from "three";
+import type R from "@dimforge/rapier3d-compat";
+import { step, Physics } from "./physics";
+import { group, mesh, glow, V } from "./art";
+import { ground, height, PI, cos, sin, clamp, hypot } from "./land";
+import { Effects } from "./effects";
+import { spell } from "./audio";
+import { valley } from "./valley";
+import { walker } from "./nature";
+import { Traversal, defaultConfig, type Mode, type AnimationParams } from "./traversal";
+import { traversalInput, legacyWater } from "./traversal/host";
+type Valley = ReturnType<typeof valley>;
+type Foe = {
+  root: T.Group;
+  home: T.Vector3;
+  push: T.Vector3;
+  hp: number;
+  delay: number;
+  metal: boolean;
+};
+export class Adventure {
+  p = new V();
+  // Host owns abilities, energy, controls and the single Rapier world.
+  traversal = new Traversal({...defaultConfig,characterHeight:1.72,flight:{...defaultConfig.flight,speed:17,boostSpeed:17,verticalSpeed:11,diveSpeed:17,accelTau:0.24,maxAccel:46},swim:{...defaultConfig.swim,floatSubmersion:0.37,enterAt:0.23,exitAt:0.15,speed:3.54,boostSpeed:3.54}});
+  traversalAnim?: AnimationParams;
+  private liftGlide = false;
+  prev = new V();
+  v = new V();
+  look = new V(0, 0, -1);
+  yaw = 0;
+  time = 0;
+  health = 100;
+  energy = 1;
+  wing = 1;
+  air = false;
+  fly = false;
+  glide = false;
+  swim = false;
+  climb = false;
+  action = "idle";
+  left = 0;
+  anim = "idle";
+  queue: { code: string; until: number }[] = [];
+  strike = 0;
+  combo = 0;
+  chain = 0;
+  dmg = 0;
+  hold = -1;
+  shake = 0;
+  burst = 0;
+  mill = 0;
+  focus = 0;
+  lastSpeed = 0;
+  iceTime = 0;
+  inv = 0;
+  lift = false;
+  cd = { E: 0, Q: 0, R: 0 };
+  ice = new T.Mesh(
+    new T.CylinderGeometry(5.4, 5.4, 0.18, 48),
+    new T.MeshStandardMaterial({
+      color: 0x91eaff,
+      transparent: true,
+      opacity: 0.84,
+      roughness: 0.24,
+    }),
+  );
+  iceCollider?: R.Collider;
+  foes: Foe[] = [];
+  fx: Effects;
+  constructor(
+    public scene: T.Scene,
+    public phys: Physics,
+    public valley: Valley,
+    public toast: (s: string) => void,
+  ) {
+    this.fx = new Effects(scene);
+    scene.add(this.ice);
+    this.ice.visible = false;
+    this.ice.receiveShadow = true;
+    for (let [x, z, metal] of [
+      [-10, 93, 0],
+      [5, 76, 0],
+      [36, 76, 1],
+      [-139, -30, 1],
+      [113, 34, 1],
+      [9, 130, 0],
+    ]) {
+      let root = group(scene, x, ground(x, z) + 1, z),
+        c = metal ? 0xffb153 : 0x59fff1;
+      const gem = new T.MeshBasicMaterial({ color: c });
+      mesh(root, new T.OctahedronGeometry(0.48, 1), gem).scale.y = 1.28;
+      glow(root, 0, 0, 0, 2.42, c);
+      for (let j = 0; j < 6; j++) {
+        let a = (j * PI) / 3;
+        let hull = mesh(
+          root,
+          new T.DodecahedronGeometry(0.31, 0),
+          metal ? 0x6c584d : 0x26738a,
+          cos(a) * 0.52,
+          0,
+          sin(a) * 0.52,
+        );
+        hull.scale.set(0.61, 1.54, 0.76);
+        hull.rotation.y = -a;
+      }
+      if (metal)
+        for (let s of [-1, 1])
+          mesh(root, new T.TorusGeometry(0.78, 0.048, 7, 28), gem).rotation.x =
+            s * 0.77;
+      this.foes.push({
+        root,
+        home: root.position.clone(),
+        push: new V(),
+        hp: metal ? 95 : 55,
+        delay: 0,
+        metal: !!metal,
+      });
+    }
+    this.warp(0, ground(0, 115), 115, 0);
+  }
+  warp(x: number, y: number, z: number, yaw: number) {
+    this.p.set(x, y + 0.058, z);
+    this.prev.copy(this.p);
+    this.yaw = yaw;
+    this.phys.warp(this.p);
+    this.traversal.reset(); this.traversalAnim = undefined; this.liftGlide = false;
+    this.v.setScalar(0);
+    this.left = this.strike = this.burst = 0;
+    this.hold = -1;
+    this.focus = 0;
+    this.action = "idle";
+    this.queue = [];
+    this.air = this.glide = this.fly = this.climb = this.swim = false;
+    this.energy = 1;
+    this.wing = 1;
+  }
+  play(name: string, duration: number) {
+    this.action = name;
+    this.left = duration;
+  }
+  aim(yaw: number) {
+    this.look.set(sin(yaw), 0, -cos(yaw));
+  }
+  press(code: string) {
+    if (code === "down") {
+      this.hold = 0;
+      return;
+    }
+    if (code === "up") {
+      if (this.hold < 0) return;
+      code = this.hold > 0.42 ? "heavy" : "slash";
+      this.hold = -1;
+    }
+    if (this.queue.length < 5)
+      this.queue.push({ code, until: this.time + 0.34 });
+  }
+  localUse?: () => boolean;
+  interact() {
+    if (this.localUse?.()) return;
+    const p = this.p;
+    if (p.distanceTo(this.valley.gate.position) < 8) {
+      this.valley.unlock();
+      this.fx.pulse(p, 7, 0xffe4aa);
+      this.toast("星光共鸣 · 月门开启");
+      spell(7);
+      return;
+    }
+    if (hypot(p.x + 24, p.z - 85) < 11) {
+      this.windmill();
+      return;
+    }
+    for (let { body } of this.phys.props)
+      if (p.distanceTo(body.translation()) < 3.5) {
+        this.phys.impulse(p, 4, 41);
+        spell(4);
+        this.toast("推动物件");
+        return;
+      }
+    this.toast("靠近木箱、风车或银月森林的月门");
+  }
+  windmill() {
+    this.mill = 21;
+    this.toast("风车启动 · 风车东侧出现上升气流");
+    this.fx.pulse(new V(-18, height(-18, 85), 85), 6, 0x70fff0);
+  }
+  handle(code: string) {
+    const p = this.p;
+    if (code === "F") {
+      this.interact();
+      return true;
+    }
+    if (code === "jump") {
+      if (this.action === "frost" && this.left > 0) return false;
+      if (this.fly) return true;
+      if (this.swim || this.climb || !this.air || this.focus > 0) {
+        this.v.y = 6.82;
+        this.air = true;
+        this.swim = false;
+        this.focus = 0;
+        this.play("jump", 0.31);
+      } else { this.glide = !this.glide && this.energy > 0.04; this.liftGlide = false; }
+      return true;
+    }
+    if (code === "R" && this.action === "wind") {
+      this.left = 0;
+      this.burst = 0;
+    }
+    if (
+      this.left > 0.115 &&
+      /slash|frost|dodge|heavy|hit|wind/.test(this.action)
+    )
+      return false;
+    if (code === "E" && this.cd.E <= 0) {
+      this.cd.E = 5;
+      this.burst = 0.41;
+      this.v.copy(this.look).multiplyScalar(17.7);
+      this.v.y = 12.4;
+      this.air = true;
+      this.glide = false;
+      this.play("wind", 0.65);
+      this.impact(7, 32, 65, 0x7fffda);
+      if (hypot(p.x + 24, p.z - 85) < 12) this.windmill();
+      spell(5);
+    }
+    if (code === "Q" && this.cd.Q <= 0) {
+      this.cd.Q = 18;
+      this.play("frost", 1.62);
+      this.v.y = 3.2;
+      this.strike = 0.97;
+      this.inv = 1.75;
+      spell(6);
+      if (this.valley.gate.position.distanceTo(p) < 11) this.valley.unlock();
+    }
+    if (code === "R" && this.cd.R <= 0) {
+      if (this.fly) this.endFlight();
+      else if (this.wing > 0.15) {
+        this.fly = true;
+        this.glide = false;
+        this.liftGlide = false;
+        this.traversal.reset();
+        this.air = true;
+        this.v.y = 8;
+        this.fx.pulse(p, 4, 0xeed6ff);
+        spell(7);
+        this.toast("龙翼巡游 · 跳跃上升，冲刺俯冲");
+      }
+    }
+    if (code === "dodge" && this.energy > 0.16) {
+      this.v.copy(this.look).multiplyScalar(13);
+      this.burst = 0.31;
+      this.energy -= 0.16;
+      this.inv = 0.47;
+      this.play("dodge", 0.4);
+      spell(4);
+    }
+    if (code === "slash" || code === "heavy") {
+      if (this.air && !this.fly && !this.swim) {
+        this.play("plunge", 4);
+        this.glide = false;
+        this.v.y = -21;
+        this.strike = 0;
+        return true;
+      }
+      this.combo = this.chain > 0 ? (this.combo % 4) + 1 : 1;
+      this.chain = 0.96;
+      const heavy = code === "heavy";
+      this.play(
+        heavy ? "heavy" : "slash" + this.combo,
+        heavy ? 0.79 : [0.44, 0.48, 0.51, 0.68][this.combo - 1],
+      );
+      this.strike = heavy ? 0.39 : 0.132 + this.combo * 0.026;
+      this.yaw = Math.atan2(-this.look.x, -this.look.z);
+      spell(heavy ? 4 : this.combo - 1);
+    }
+    return true;
+  }
+  endFlight() {
+    this.fly = false;
+    this.cd.R = 4;
+    this.glide = this.air;
+    this.liftGlide = false;
+  }
+  impact(r: number, damage: number, power: number, color: number, arc = false) {
+    let hit = false;
+    for (let f of this.foes) {
+      let d = f.root.position.clone().sub(this.p);
+      d.y = 0;
+      if (
+        f.hp <= 0 ||
+        d.length() > r ||
+        (arc && d.normalize().dot(this.look) < -0.04)
+      )
+        continue;
+      f.hp -= damage;
+      hit = true;
+      f.push.copy(d.normalize().multiplyScalar(power * 0.184));
+      f.delay = 0.7;
+      this.fx.emit(f.root.position, 0xffd25a, 28, 5);
+      if (f.hp <= 0) {
+        f.root.visible = false;
+        f.delay = 26;
+        this.toast("灵体消散 · 体力恢复");
+        this.energy = 1;
+      }
+    }
+    this.phys.impulse(this.p, r, power);
+    if (!arc) this.fx.pulse(this.p, r, color);
+    if (hit || !arc) this.shake = 0.14;
+    if (hit) spell(8);
+  }
+  resolve() {
+    if (this.action === "frost") {
+      this.impact(11, 86, 114, 0x78ddff);
+      if (height(this.p.x, this.p.z) < 0.48 && this.p.y < 5) {
+        this.ice.position.set(this.p.x, 0.04, this.p.z);
+        this.ice.visible = true;
+        this.iceTime = 13;
+        if (this.iceCollider)
+          this.phys.world.removeCollider(this.iceCollider, false);
+        this.iceCollider = this.phys.disc(this.p.x, 0.04, this.p.z, 5.4, 0.09);
+        this.toast("霜桥凝结 · 13 秒");
+      }
+    } else if (this.action === "heavy") this.impact(5.1, 57, 62, 0xffe49a);
+    else if (this.action.startsWith("slash")) {
+      this.fx.cut(this.p, this.yaw, this.combo);
+      this.impact(
+        2.84 + this.combo * 0.19,
+        14 + this.combo * 5,
+        24 + this.combo * 4,
+        0xffec9f,
+        true,
+      );
+    }
+  }
+  enemies() {
+    for (let f of this.foes) {
+      f.delay -= step;
+      if (f.hp <= 0) {
+        if (f.delay <= 0) {
+          f.hp = f.metal ? 95 : 55;
+          f.root.visible = true;
+          f.root.position.copy(f.home);
+        }
+        continue;
+      }
+      let q = f.root.position,
+        d = this.p.clone().sub(q),
+        dist = d.length();
+      f.root.visible = dist < 55;
+      if (dist > 55) continue;
+      let chase = dist < 10 && q.distanceTo(f.home) < 16;
+      if (
+        chase &&
+        dist < 1.78 &&
+        f.delay < 0 &&
+        this.inv <= 0 &&
+        this.action !== "frost"
+      ) {
+        this.health -= f.metal ? 18 : 11;
+        this.inv = 1.21;
+        this.shake = 0.21;
+        f.delay = 2.1;
+        this.v.addScaledVector(d.normalize(), 5);
+        this.play("hit", 0.31);
+        this.strike = 0;
+        spell(8);
+        if (this.health <= 0) {
+          this.warp(0, ground(0, 115), 115, 0);
+          this.health = 100;
+          this.toast("星光庇护 · 返回风语草原");
+        }
+      }
+      if (!chase) d.copy(f.home).sub(q);
+      d.y = 0;
+      if (d.length() > (chase ? 1.24 : 0.2))
+        q.addScaledVector(d.normalize(), step * (f.metal ? 1.4 : 2.08));
+      q.addScaledVector(f.push, step);
+      f.push.multiplyScalar(0.93);
+      q.y = ground(q.x, q.z) + 1 + 0.21 * sin(this.time * 3 + f.home.z);
+      f.root.rotation.y += step * 1.13;
+    }
+  }
+  tick(dir: T.Vector3, run: boolean, up: boolean, yaw: number) {
+    let p = this.p,
+      v = this.v,
+      h = step;
+    this.prev.copy(p);
+    this.time += h;
+    this.enemies();
+    for (let k of ["E", "Q", "R"] as const)
+      this.cd[k] = Math.max(0, this.cd[k] - h);
+    this.inv -= h;
+    this.chain -= h;
+    this.mill -= h;
+    this.focus -= h;
+    this.left -= h;
+    this.burst -= h;
+    this.shake = Math.max(0, this.shake - h);
+    if (this.hold >= 0) this.hold += h;
+    if (this.iceTime > 0 && (this.iceTime -= h) <= 0 && this.iceCollider) {
+      this.phys.world.removeCollider(this.iceCollider, false);
+      this.iceCollider = undefined;
+      this.ice.visible = false;
+    }
+    if (this.left <= 0 && this.action === "hit") this.play("recover", 0.38);
+    if (dir.lengthSq() > 0.03) this.look.copy(dir).normalize();
+    else this.aim(yaw);
+    const request = this.queue[0];
+    if (request && (request.until < this.time || this.handle(request.code)))
+      this.queue.shift();
+    if (this.strike > 0 && (this.strike -= h) <= 0) this.resolve();
+    let frost = this.left > 0 && this.action === "frost";
+    const waterRegion = legacyWater(p, height(p.x,p.z));
+    const water = !!waterRegion && p.y < (this.swim ? -0.28 : -0.39) && !(this.v.y > 4 && this.action === "jump");
+    if (water && !this.swim && !this.fly) {
+      this.fx.emit(new V(p.x, 0, p.z), 0x9decff, 41, 4);
+      spell(5);
+    }
+    this.swim = water && !this.fly;
+    this.climb =
+      this.phys.wall &&
+      dir.lengthSq() > 0.21 &&
+      !this.fly && !this.swim && !this.glide &&
+      this.energy > 0.03 &&
+      v.y < 2;
+    const lift =
+      (hypot(p.x - 28, p.z - 6) < 5.9 && p.y < 63) ||
+      (this.mill > 0 && hypot(p.x + 18, p.z - 85) < 4.5 && p.y < 56);
+    if (lift && !this.lift) this.toast("上升气流 · 展翼滑翔");
+    this.lift = lift;
+    const sprint = run && this.energy > 0.02 && dir.lengthSq() > 0.03;
+    this.energy = clamp(
+      this.energy +
+        h *
+          (lift
+            ? 0.5
+            : this.climb
+              ? -0.098
+              : this.glide
+                ? -0.05
+                : sprint && !this.fly
+                  ? -0.073
+                  : 0.14),
+    );
+    if (this.energy <= 0) this.glide = false;
+    if (this.fly) {
+      this.wing = clamp(this.wing - h * 0.054);
+      if (this.wing === 0 || p.y > 145) this.endFlight();
+    }
+    if (lift && !this.fly) this.liftGlide = true;
+    if (!this.glide && !lift) this.liftGlide = false;
+    // Scripted lift route and ability impulses retain the established behavior.
+    const special = frost || this.burst > 0 || (this.left > 0 && /^(hit|plunge|jump)$/.test(this.action));
+    const mode: Mode = special ? "ground" : this.fly ? "fly" : water ? "swim" : lift || this.liftGlide || this.climb ? "ground" : this.glide && this.air ? "glide" : "ground";
+    let command: ReturnType<Traversal["step"]> | undefined;
+    if (mode !== "ground") {
+      if (this.traversal.mode === "ground") this.traversal.observe(v, this.phys.grounded);
+      const controls = traversalInput(dir, yaw, v, up, run, mode);
+      command = this.traversal.step(h, controls, {position:p, wind:{x:sin(this.time*0.7+p.z*0.07)*1.75,y:lift?13:0,z:0},water:waterRegion,groundDistance:Infinity}, mode);
+      v.copy(command.velocity);
+      this.glide = mode === "glide";
+      this.swim = mode === "swim";
+      this.climb = false;
+    } else {
+      if (this.traversal.mode !== "ground") this.traversal.reset();
+      this.traversalAnim = undefined;
+    }
+    let stride = dir.length(),
+      speed = this.fly
+        ? 17
+        : this.swim
+          ? 3.54
+          : this.glide
+            ? 9.7
+            : this.climb
+              ? 2
+              : sprint
+                ? 8.62
+                : stride < 0.62
+                  ? 2.8
+                  : 4.62;
+    if (frost || this.hold > 0.42) speed *= 0.22;
+    let old = Math.hypot(v.x, v.z);
+    if (!command) {
+    if (this.burst <= 0) {
+      let u =
+        1 -
+        Math.exp(
+          -h *
+            (this.fly ? 3 : this.glide ? 4.6 : this.air ? 6 : stride ? 11 : 14),
+        );
+      v.x += (dir.x * speed - v.x) * u;
+      v.z += (dir.z * speed - v.z) * u;
+    }
+    if (this.fly || this.glide)
+      v.x += sin(this.time * 0.7 + p.z * 0.07) * 1.75 * h;
+    if (frost) {
+      v.y = this.left > 1.26 ? 3 : 0;
+      this.fx.emit(p, 0x7dfcff, 2, 4);
+    } else if (this.fly) {
+      v.y += ((up ? 11 : run ? -17 : 0) - v.y) * h * 4;
+    } else if (lift) {
+      this.glide = true;
+      v.y = 13;
+    } else if (this.climb) v.y = 3.28;
+    else if (water) {
+      v.y += ((-p.y - 0.63) * 51 - v.y * 9) * h;
+      this.glide = false;
+    } else v.y = Math.max(this.glide ? -1.87 : -32, v.y - h * 9.81);
+    }
+    if (!this.fly) this.wing = clamp(this.wing + h * 0.048);
+    if (this.burst > 0) this.fx.emit(p, 0x97ffef, 3, 2.5);
+    for (let axis of ["x", "z"] as const)
+      if (Math.abs(p[axis] + (command ? command.displacement[axis] : v[axis] * h)) > 248) {
+        v[axis] = -Math.sign(p[axis]) * 2;
+        if (command) command.displacement[axis] = v[axis] * h;
+      }
+    let fall = v.y,
+      was = this.air;
+    const moved = this.phys.move(p, v, this.time, command?.displacement);
+    if (command) {
+      this.traversalAnim = this.traversal.commit(moved, this.phys.grounded);
+      v.copy(this.traversal.getVelocity());
+      if (this.phys.grounded && v.y < 0) v.y = 0;
+      if (this.traversal.mode === "ground") this.glide = false;
+    } else this.traversal.observe(v, this.phys.grounded);
+    this.air = !this.phys.grounded && !water;
+    if (!this.air && !this.fly) {
+      this.focus = 0.09;
+      this.glide = false;
+      this.liftGlide = false;
+      if (was && fall < -3 && !water) {
+        if (this.action === "plunge" && this.left > 0)
+          this.impact(5, 45, 48, 0xffeda6);
+        this.play(fall < -10 ? "hard" : "land", fall < -10 ? 0.54 : 0.34);
+        if (fall < -10) this.shake = 0.14;
+      }
+    }
+    if (p.y < -13 || !Number.isFinite(p.y))
+      this.warp(0, ground(0, 115), 115, 0);
+    const sp = hypot(v.x, v.z);
+    if (this.left <= 0 && !this.air && !this.swim) {
+      if (old < 0.13 && sp > 0.13) this.play("start", 0.19);
+      else if (old > 2 && stride === 0) this.play("brake", 0.32);
+      else if (dir.dot(v) < -1) this.play("turn", 0.27);
+    }
+    if (
+      sp > 0.15 &&
+      stride > 0.07 &&
+      (!this.action.startsWith("slash") || this.left <= 0)
+    ) {
+      let a = Math.atan2(-v.x, -v.z) - this.yaw;
+      this.yaw += Math.atan2(sin(a), cos(a)) * 0.21;
+    }
+    this.anim =
+      this.left > 0
+        ? this.action
+        : this.hold > 0.42
+          ? "charge"
+          : this.fly
+            ? "flight"
+            : this.climb
+              ? "climb"
+              : this.swim
+                ? "swim"
+                : this.glide
+                  ? "glide"
+                  : this.air
+                    ? v.y < -1.3
+                      ? "fall"
+                      : "air"
+                    : sp < 0.21
+                      ? "idle"
+                      : sp < 2.63
+                        ? "walk"
+                        : sp < 6
+                          ? "run"
+                          : "sprint";
+    if (
+      this.mill > 0 &&
+      this.p.distanceTo(new V(-18, ground(-18, 85), 85)) < 40
+    ) {
+      let phase = this.time * 3;
+      this.fx.emit(
+        new V(
+          -18 + cos(phase) * 2.6,
+          ground(-18, 85) + 1 + ((this.time * 6) % 8),
+          85 + sin(phase) * 2.6,
+        ),
+        0x8dffe4,
+        1,
+        4,
+      );
+    }
+    if (this.anim === "frost") {
+      let a = this.time * 7;
+      this.fx.emit(
+        new V(p.x + 3 * cos(a), p.y + 0.7, p.z + 3 * sin(a)),
+        0xffea99,
+        1,
+        1.3,
+      );
+    }
+    this.health = clamp(this.health + (this.inv < -5 ? h * 2 : 0), 0, 100);
+    walker.value.copy(p);
+  }
+}
