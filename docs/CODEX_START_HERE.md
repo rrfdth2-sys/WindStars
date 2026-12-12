@@ -21,6 +21,8 @@ git show origin/handoff/ai-resources:docs/PROJECT_STATUS.md
 | Village | GitHub Release asset-quaternius-medieval-village-gltf-e60dea67c10f | 55,889,551 bytes；176模型、375个原始文件内容校验PASS；CC0候选 |
 | F03 | candidates/f03-audio/ | 38/38 Node + 10/10 Chromium PASS；无正式音频资产；宿主集成NOT RUN |
 | F01 Gameplay / G02 | 未确认已入库 | 不擅自重造；核对已有交付及当前工作树 |
+## 统一恢复与资源调用
+**docs/CODEX_RESUME.md** 是本轮最终恢复指令；机器可读资源表 assets/CODEX_RESOURCE_INDEX.json；按需获取工具 tools/assets/codex_resources.py。只读调用，不自动合并或更改工作树。
 ## 按需取文件
 ```sh
 stage=$(mktemp -d)
@@ -60,7 +62,5 @@ BGM 另由用户按需提供原创候选；先核实商用及再分发范围、�
 
 BGM-01/02/03 已收到并本地轻量化；用户确认付费订阅生成并授权项目上传。三首合包 WindStars_BGM01_03_Candidates.zip，SHA256 9a5e49eb6ab1f59a990b391f08688a78d8cce5b2c4ed39053f379c541e0ab4e4，5785686 bytes。暂未发布音频本体；待人工一次上传或有合法二进制传输通道后复验Release。勿猜测下载地址，勿重复生成；游戏听感验收后才集成。
 
-## C02 专项计划
-用户决定先做游戏内容和物理。Claude 现行任务见 docs/C02_TRAVERSAL_PHYSICS.md（待转交，未执行）。原离线性能专项延期，保留文档仅作后续参考。
-
-C02 原始交付已入库 candidates/c02-traversal/；先读 INTAKE_REVIEW.md，14/14 数学测试通过，但起飞和非有限输入缺陷已复现，真实Rapier待复验，不得当作已可集成。
+## C02 已有集成版本
+用户要求接手 Claude；原始候选已保留，新修订已接入独立游戏分支 feature/c02-traversal-integration。先读 docs/CODEX_RESUME.md（集成提交、CI 与选择性调用命令）。不要重复开发或把原 C02 候选再导入。原离线性能任务延期。

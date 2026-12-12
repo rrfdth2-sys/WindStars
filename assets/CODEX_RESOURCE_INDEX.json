@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "repository": "rrfdth2-sys/WindStars",
+  "sourceRef": "refs/remotes/origin/handoff/ai-resources",
+  "assets": [
+    {
+      "id": "c02",
+      "kind": "commit",
+      "ref": "feature/c02-traversal-integration",
+      "sha": "8ab8ca316793b5ed5009a5f542287f810e16c540",
+      "base": "b3f920dd5286b533e8164195d06459fb7ce1522a",
+      "status": "BUILD_AND_MATH_PASS; BROWSER_PENDING",
+      "scope": "C02 integrated game and physics; do not import original C02 candidate again"
+    },
+    {
+      "id": "f02",
+      "kind": "directory",
+      "path": "candidates/f02-exploration",
+      "status": "37 independent tests PASS; integration pending"
+    },
+    {
+      "id": "f03",
+      "kind": "directory",
+      "path": "candidates/f03-audio",
+      "status": "38 unit +10 Chromium PASS; integration pending; no production audio"
+    },
+    {
+      "id": "bundle",
+      "kind": "git-file",
+      "path": "WindStars_AI_Resources.zip",
+      "size": 1941306,
+      "sha256": "af0f875356ebc1eacd8f0a37c9d17db9793e7e4880249b8ae5a257adeaacf0f8",
+      "status": "F01 QA, G01 NPR, C01 Animation, TA reference; selective extraction, host acceptance pending"
+    },
+    {
+      "id": "nature",
+      "kind": "release",
+      "filename": "WindStars_Quaternius_Nature_CC0_glTF.zip",
+      "url": "https://github.com/rrfdth2-sys/WindStars/releases/download/asset-quaternius-nature-gltf-e471872c817b/WindStars_Quaternius_Nature_CC0_glTF.zip",
+      "size": 43347603,
+      "sha256": "e471872c817bb65187d7a7e6e4e6bdd5eb14b0d964e5e2e8504de04ec00613ec",
+      "status": "CC0 candidate, select style-matching subset only"
+    },
+    {
+      "id": "village",
+      "kind": "release",
+      "filename": "WindStars_Quaternius_Medieval_Village_CC0_glTF.zip",
+      "url": "https://github.com/rrfdth2-sys/WindStars/releases/download/asset-quaternius-medieval-village-gltf-e60dea67c10f/WindStars_Quaternius_Medieval_Village_CC0_glTF.zip",
+      "size": 55889551,
+      "sha256": "1ba882b4db12cad92d6f56fa8e56378b89b02a3f69631ffefe5370b21dde1f60",
+      "status": "CC0 candidate, select style-matching subset only"
+    },
+    {
+      "id": "bgm",
+      "kind": "blocked",
+      "filename": "WindStars_BGM01_03_Candidates.zip",
+      "size": 5785686,
+      "sha256": "9a5e49eb6ab1f59a990b391f08688a78d8cce5b2c4ed39053f379c541e0ab4e4",
+      "status": "User-authorized Suno music; binary not in GitHub, retain existing music until available"
+    },
+    {
+      "id": "sfx",
+      "kind": "review",
+      "status": "3/4 candidates acquired; not approved for runtime",
+      "url": "https://github.com/rrfdth2-sys/WindStars/actions/runs/48994400160"
+    },
+    {
+      "id": "g02",
+      "kind": "blocked",
+      "status": "prior delivery filename known, accessible ZIP not confirmed"
+    },
+    {
+      "id": "f01-gameplay",
+      "kind": "blocked",
+      "status": "independent source delivery not confirmed; inspect existing S1 implementation first"
+    }
+  ]
+}

@@ -62,3 +62,7 @@ Read docs/CODEX_START_HERE.md first and docs/PROJECT_STATUS.md for the current c
 
 ## C02 原始候选（2026-12-13）
 16文件原始blob匹配，原ZIP SHA256 9dfc9683a399eb6f0d47e74e20cddc4ccf1ea2937dd9e7c04ebc23ef3c193683；本地严格源码类型检查及14项数学复跑PASS；真实Rapier本地因DNS缺依赖NOT RUN，双版本CI待核实。起飞及异常风速缺陷已复现；详见 candidates/c02-traversal/INTAKE_REVIEW.md。仅候选归档，不动核心。
+
+## C02 R1 集成与统一调用（2026-12-13）
+- 用户要求管理AI接手Claude。修订已接入S1隔离分支 8ab8ca316793b5ed5009a5f542287f810e16c540；原版保留。GitHub CI 49000162429：依赖安装、数学/边界测试、完整构建通过，浏览器回归尚待核实。保留技能、能量、单Rapier循环、旧上升气流路径。无真机/完整听感或性能验收。
+- 新增 docs/CODEX_RESUME.md、assets/CODEX_RESOURCE_INDEX.json、tools/assets/codex_resources.py；资源按需取用，候选/阻塞状态分开。不自动合并，不改变原核心分支。脚本实际下载测试未运行。
