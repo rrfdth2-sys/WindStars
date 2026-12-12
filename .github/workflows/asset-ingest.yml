@@ -75,3 +75,25 @@ jobs:
           fi
           gh release create "$tag" verified-assets/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --title "WindStars verified CC0 asset: $tag" --notes "Candidate asset only. See PROVENANCE.json. Not a game release; no runtime integration."
           gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json tagName,assets,url
+      - name: Rebuild original WindStars glTF subset
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ "$(cat asset-tag.txt)" = "asset-quaternius-nature-standard-298f6732b872" ]; then
+            python3 tools/assets/rebuild_nature.py verified-assets/Stylized-Nature-MegaKit-Standard.zip WindStars_Quaternius_Nature_CC0_glTF.zip
+          fi
+      - name: Publish exact reconstructed subset
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          file=WindStars_Quaternius_Nature_CC0_glTF.zip
+          test -f "$file" || exit 0
+          tag=asset-quaternius-nature-gltf-e471872c817b
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Release exists, not overwriting."
+            exit 0
+          fi
+          gh release create "$tag" "$file" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --title "WindStars glTF nature candidate assets" --notes "Exact locally reproduced archive; CC0; SHA256 e471872c817bb65187d7a7e6e4e6bdd5eb14b0d964e5e2e8504de04ec00613ec. Rendering and mobile testing NOT RUN."
+          gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json tagName,assets,url
