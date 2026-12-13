@@ -24,6 +24,7 @@
 JSON 工作流复现。需要 Node 24 与 Chromium（`CHROMIUM` 可以指定本机路径）。
 
 ```sh
+mkdir -p .studio-build
 node tools/forge.mjs cave studio/examples/jade-valley.json studio/examples/s6b-west-recipe.json .studio-build/west-project.json
 node tools/forge.mjs generate .studio-build/west-project.json .studio-build/west-review
 node tests/s6b-west-guard.mjs .studio-build/west-project.json
@@ -69,3 +70,19 @@ node tools/forge.mjs build .studio-build/west-project.json .studio-build/west-re
 基线浏览器墙时 12.350 s；候选三套独立浏览器正负靶点 QA 77.583 s（共享主机负载）；
 路线 CLI 36.392 s；工坊通过真界面编辑/撤销/重做/编译/试玩 40.044 s。不要将此
 短样板的 1796 面或桌面生成耗时外推为全域、Android 性能。
+
+## 独立交付说明
+
+同名三个文件分别是游戏、审图和源码，不是三个安装包。只要试玩，下 Web ZIP
+即可，整包解压，不直接打开 HTML。Windows 用 `Start-Windows.cmd`；
+macOS/Linux 用 `python3 Start.py`。由验证过的本地启动器打开地址
+`http://127.0.0.1:41664/#showcase=selenite-west-study`，关闭临时标签页不影响
+正式存档。无默认试样的入口仍是风语草原。审图 ZIP 内 `对照图.html`
+不需要连网，手机和桌面宽度均已实测，原 PNG 同包留存。
+
+源码包按阶段 05 的 Git 树（`0190a62f3e92804193e194098134fa7245bb3c84`）封存
+641 个文件，另包含 Web 同 SHA 的 6 个已准入构建依赖，排除 APK、签名密钥、
+`node_modules` 和所有玩家存档。解包重新计算运行摘要
+`eb6e36a998109977aefd05b435409a0226fd02d8363d3b426205f00b0b6bb8c0`，
+与 Web 完全吻合。对应游戏源码的开发验收提交仍是 `060190127835dc8aa18a32ec49898b57111ee711`。
+三包 SHA 在 `checks/s6b/SHA256SUMS.txt`；后续记录不会重写这些 ZIP。

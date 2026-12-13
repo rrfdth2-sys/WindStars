@@ -1,0 +1,149 @@
+{
+  "summary": [
+    {
+      "id": "jade-valley",
+      "title": "栖灯谷",
+      "editedMeters": 14183,
+      "ways": 5,
+      "structures": 4,
+      "features": 85,
+      "models": 77,
+      "distinct": 6,
+      "triangles": 257308
+    },
+    {
+      "id": "selenite-west-study",
+      "title": "西线干廊 · 辉晶洞窟与沉钟遗迹",
+      "study": [
+        "selenite-fan",
+        "selenite-throat"
+      ],
+      "editedMeters": 0,
+      "ways": 0,
+      "structures": 0,
+      "features": 0,
+      "models": 0,
+      "distinct": 0,
+      "triangles": 0
+    }
+  ],
+  "studies": [
+    {
+      "seed": 284375,
+      "beds": [],
+      "keep": [],
+      "preserveLegacy": true,
+      "west": [
+        {
+          "id": "selenite-fan",
+          "from": 74.65,
+          "to": 78.35,
+          "profile": "karst",
+          "relief": 0.92
+        },
+        {
+          "id": "selenite-throat",
+          "from": 103.65,
+          "to": 107.35,
+          "profile": "stope",
+          "relief": 0.86,
+          "frames": 1
+        }
+      ]
+    }
+  ],
+  "input": "41e454425f60c418d23cd0ce1b5d87c192de80aa9b349890ecc3625eb08596e4",
+  "output": "743997a1d0029d84ce6b57e620ddb954b2266bdc6da1a8f0142bd1a673d943dd"
+}
+
+{
+  "ok": true,
+  "base": "e25ce66b3a546532e54fad7392cbd8d88dba11a124fd8fa08de4a2306d11a463",
+  "project": "743997a1d0029d84ce6b57e620ddb954b2266bdc6da1a8f0142bd1a673d943dd",
+  "districts": "4733dae48ba5e6d8c95f595e7d91c0b3c2f610c528630f0d2a0e9af6d1dd111f",
+  "summary": [
+    {
+      "id": "jade-valley",
+      "title": "栖灯谷",
+      "editedMeters": 14183,
+      "ways": 5,
+      "structures": 4,
+      "features": 85,
+      "models": 77,
+      "distinct": 6,
+      "triangles": 257308
+    },
+    {
+      "id": "selenite-west-study",
+      "title": "西线干廊 · 辉晶洞窟与沉钟遗迹",
+      "study": [
+        "selenite-fan",
+        "selenite-throat"
+      ],
+      "editedMeters": 0,
+      "ways": 0,
+      "structures": 0,
+      "features": 0,
+      "models": 0,
+      "distinct": 0,
+      "triangles": 0
+    }
+  ],
+  "findings": [
+    {
+      "code": "RAPIER_REQUIRED",
+      "item": "jade-valley",
+      "msg": "地表按同一米格生成，仍须在游戏检查碰撞、交界与旧存档",
+      "at": [
+        110,
+        8.055,
+        196,
+        "L0"
+      ],
+      "level": "warning"
+    },
+    {
+      "code": "RIDE_REQUIRED",
+      "item": "jade-lift",
+      "msg": "未模拟动态载具包络，须试乘、召回及重载",
+      "at": [
+        198,
+        -6,
+        169,
+        "L-1"
+      ],
+      "level": "warning"
+    },
+    {
+      "code": "ART_REVIEW",
+      "item": "jade-valley",
+      "msg": "建筑外包围不能证明屋檐、楼梯和门扇全部安全，请实际试走",
+      "at": [
+        110,
+        8.055,
+        196,
+        "L0"
+      ],
+      "level": "warning"
+    },
+    {
+      "code": "STUDY_PLAY_REQUIRED",
+      "item": "selenite-west-study",
+      "msg": "不是地表区。须实测旧矿路线、洞顶净空、物件与存档；不得热装。",
+      "at": [
+        -144,
+        -9.7,
+        -76.5,
+        "L-1"
+      ],
+      "level": "warning"
+    }
+  ],
+  "kind": "core-review",
+  "playtest": "NOT RUN"
+}
+
+bd293bca1585a691d0f4e9ee40cbd1b9186d781226898d5b17ad43a5d5e4b717  .studio-build/west-compiled/districts.json
+Frozen west L-1 {"gates":{"byType":{"selenite-fan/interior-negative":{"pass":131,"fail":0},"selenite-fan/interior-legal":{"pass":1429,"fail":0},"selenite-fan/rim-negative":{"pass":384,"fail":0},"selenite-fan/rim-legal":{"pass":48,"fail":0},"selenite-throat/interior-negative":{"pass":66,"fail":0},"selenite-throat/interior-legal":{"pass":1494,"fail":0},"selenite-throat/rim-negative":{"pass":384,"fail":0},"selenite-throat/rim-legal":{"pass":48,"fail":0}},"legal":3019,"negative":965},"input":"6325e967cfc654ac65d12f6f074fbe018e93fa9f04ef73b291f16c0d2ff52829","protected":"755dcd9eb2cdc9031eb8b827504365af9d43353c4c86d3b28ace06ecfbd9011a","maxBaselineOldRayDiff":8.132915183274932e-8}
+PASS disabled unchanged complete old West vertex/index/color SHA-256 {"position":"2d6fbcc86bd41bdd40cf03fb1e10a6676dc04f72a48f214a6830228fcfe39763","index":"f463f572d6b4d5ce29772a60c528ea8e9377083e0b26b4245eb9262048f060b6","color":"fa54f93ba559a4f66696df4255ca3c5dbfc3ab9e509bdbe219c3e92c8b022927"}
+West candidate 4733dae48ba5e6d8c95f595e7d91c0b3c2f610c528630f0d2a0e9af6d1dd111f {"byType":{"selenite-fan/interior-negative":{"pass":131,"fail":0},"selenite-fan/interior-legal":{"pass":1429,"fail":0},"selenite-fan/rim-negative":{"pass":384,"fail":0},"selenite-fan/rim-legal":{"pass":48,"fail":0},"selenite-throat/interior-negative":{"pass":66,"fail":0},"selenite-throat/interior-legal":{"pass":1494,"fail":0},"selenite-throat/rim-negative":{"pass":384,"fail":0},"selenite-throat/rim-legal":{"pass":48,"fail":0}},"legal":3019,"negative":965} max original restore displacement (m) 8.132915183274932e-8 geometry {"three":1796,"rapier":1796,"mismatch":0,"rayMatches":3019,"draw":{"cells":0,"edges":4,"facets":1796,"stalactites":8,"geodes":0,"skerries":0,"tiebacks":0,"braces":1,"sidings":0,"lamps":1,"lowpoint":5.280459221411791,"minSpan":10.7,"maxSpan":10.7,"west":[{"id":"selenite-fan","profile":"karst","sides":400,"frames":0},{"id":"selenite-throat","profile":"stope","sides":400,"frames":1}],"drips":0}}

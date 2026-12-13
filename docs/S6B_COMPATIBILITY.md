@@ -12,6 +12,7 @@ S6-B 真机验收。本阶段只比较合成旧点；禁止修改正式存档、
 使用 Node 24 和现有 Playwright/Chromium。构造数据，不接触玩家记录。
 
 ```sh
+mkdir -p .studio-build
 node tools/forge.mjs cave studio/examples/jade-valley.json studio/examples/s6-echo-recipe.json .studio-build/frozen-original.json
 node tools/forge.mjs generate .studio-build/frozen-original.json .studio-build/frozen-compiled
 node tests/s6b-survey.mjs ../windstars-s6 .studio-build/frozen-compiled/districts.json --baseline .studio-build/blocked-strict.json
