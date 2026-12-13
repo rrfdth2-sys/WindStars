@@ -46,8 +46,20 @@ try {
           messages.push("PASS " + name);
         }
         ok(
-          news.signed && news.items.length === 4 && news.items.some(item => item.packId === "windstars.moon-spire"),
+          news.signed &&
+            news.items.length === 5 &&
+            news.items.some((item) => item.packId === "windstars.moon-spire"),
           "remote ECDSA P-256 verified",
+        );
+        const garden = news.items.find(
+          (item) => item.packId === "windstars.aurora-garden",
+        );
+        ok(
+          garden?.version === "0.3.4" &&
+            (await download(store, garden, news.base, () => {})).includes(
+              garden.packId,
+            ),
+          "west garden signed catalog, verified data and release version",
         );
         const entry = news.items[0],
           key = new URL(entry.url, url).href + "#" + entry.sha256;
