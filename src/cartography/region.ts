@@ -50,6 +50,7 @@ export type Atmosphere = {
   lights: Light[];
 };
 export type District = {
+  caveStudy?: import("./geology").Study;
   id: string;
   title: string;
   start: Point;

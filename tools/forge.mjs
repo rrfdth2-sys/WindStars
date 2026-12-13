@@ -11,7 +11,7 @@ export const digest = (x) =>
 const output = (file, data) => writeFileSync(file, fmt(data), { flag: "wx" });
 const help = `npm run forge -- <command>
   inspect                           current immutable base survey
-  water [water-plan.json|project.json]   S4 survey; editor preview only
+  cave                                     show reusable cave presets\n  cave base-project.json study.json output.json  append isolated cave overlay\n  water [water-plan.json|project.json]   S4 survey; editor preview only
   assets [query.json]               Chinese / structured asset filter
   select query.json                 deterministic approved selection
   new area.json output.json         create region from {id,title,bounds,start}
@@ -64,6 +64,18 @@ export async function run([command, ...args]) {
     return;
   }
   const forge = await loadForge();
+  if(command==="cave"){
+    const {strata}=await loadForge("/studio/forge/geology.ts");
+    if(!args.length){print(strata);return;}
+    if(args.length!==3)throw Error("需要工坊原工程、试样配方和新文件");
+    const input=forge.parseProject(read(args[0])),study=read(args[1]);
+    if(!study?.caveStudy)throw Error("只接收洞穴试样配方");
+    const work=forge.compiler()({...input,areas:[...input.areas,study]});
+    forge.assertReady(work);
+    output(args[2],work.project);
+    print({summary:work.summary,studies:work.districts.filter(d=>d.caveStudy).map(d=>d.caveStudy),input:digest(input),output:digest(work.project)});
+    return;
+  }
   if (command === "water") {
     const data=read(args[0]??"src/cartography/water/network.json");
     if(data?.schema===2) {

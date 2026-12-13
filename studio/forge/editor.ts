@@ -1,5 +1,8 @@
 import "./editor.css";
 import * as T from "three";
+import recipe from "../examples/s6-echo-recipe.json";
+import {strata} from "./geology";
+import type {Lithology} from "../../src/cartography/geology";
 import demo from "../examples/jade-valley.json";
 import { mountAssetPanel } from "../asset-panel";
 import { requireApproved } from "../../src/resources/registry";
@@ -186,7 +189,7 @@ export function mount(host: Host) {
     const first = result()
       .district.features.flatMap((f) => f.points)
       .find((p) => p[3] === layer);
-    alt = layer === "L0" ? 0 : (first?.[1] ?? elevation[layer]);
+    alt = layer === "L0" ? 0 : (current().caveStudy ? current().start[1] : first?.[1] ?? elevation[layer]);
     field("layer").value = layer;
     field("alt").value = String(alt);
     field("alt").disabled = layer === "L0";
@@ -296,7 +299,7 @@ export function mount(host: Host) {
     active = i;
     selected.clear();
     focusId = "";
-    level("L0");
+    level(current().caveStudy?"L-1":"L0");
     switchTab("design");
     zoom();
   }
@@ -377,6 +380,28 @@ export function mount(host: Host) {
   function projectOptions() {
     const a = current(),
       b = a.bounds;
+    if(!a.caveStudy){
+      button(panel,"打开矿脉试样",()=>{
+        let n=edits.value.areas.findIndex(o=>o.caveStudy);
+        if(n<0){
+          commit((_,p)=>p.areas.push(parseProject({world:"windstars",schema:2,areas:[structuredClone(recipe)],prefabs:[]}).areas[0]),"已添加隔离试样");
+          n=edits.value.areas.length-1;
+        }
+        activateArea(n);
+      },"wide","open-strata");
+    }else{
+      title(panel,"矿脉 · 单区试样");
+      note(panel,"只调整旧通道的岩层，不移动路网。选择预设后点击应用，再点「游戏试走」看真实洞壁。");
+      const opts=Object.fromEntries(Object.entries(strata).map(([k,v])=>[k,v.label]));
+      a.caveStudy.beds.forEach((b,i)=>input(panel,"bed-preset-"+i,b.target,b.preset,opts));
+      button(panel,"应用岩层预设",()=>commit(area=>{
+        area.caveStudy!.beds=area.caveStudy!.beds.map((b,i)=>{
+          const preset=field("bed-preset-"+i).value as Lithology;
+          return preset===b.preset?b:{target:b.target,preset};
+        });
+      },"已重新生成选中岩层"),"wide action","apply-strata");
+      note(panel,"轮廓为原通道占地。彩色区分岩相，金色圈为不可侵入的原有支撑净空。");
+    }
     title(panel, "区域边界 · 米");
     tag(
       panel,

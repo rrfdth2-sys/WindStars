@@ -1,3 +1,4 @@
+import {cells} from "../../src/cartography/cells";
 import * as T from "three";
 import type { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import type { Built } from "./compile";
@@ -251,6 +252,23 @@ export function viewport(h: Host) {
     );
     guide.renderOrder = 10;
     overlay.add(guide);
+    if(d.caveStudy&&layer==="L-1"){
+      const palette={mine:0x906a50,crystal:0x2f8294,abandoned:0x9d5840,ruins:0x4e7092};
+      for(const b of d.caveStudy.beds){
+        const points:number[]=[];
+        for(const c of cells.values())if(c.id===b.target){
+          const {x,z}=c;const m=c.floor(x,z)+.015;
+          points.push(x,m,z,x,m,z+1,x+1,m,z+1,x,m,z,x+1,m,z+1,x+1,m,z);
+        }
+        const geo=new T.BufferGeometry().setAttribute("position",new T.Float32BufferAttribute(points,3));
+        const base=new T.Mesh(geo,new T.MeshBasicMaterial({color:palette[b.preset],side:T.DoubleSide}));
+        base.name='studio/strata/'+b.target;overlay.add(base);
+      }
+      for(const [x,z,r] of d.caveStudy.keep){
+        const ring=new T.Mesh(new T.RingGeometry(Math.max(.01,r-.075),r,32),new T.MeshBasicMaterial({color:0xe9bd60,side:T.DoubleSide}));
+        ring.rotation.x=-Math.PI/2;ring.position.set(x,d.start[1]+.05,z);overlay.add(ring);
+      }
+    }
     // Orthographic survey lines, not a second water renderer.
     if (result.water) {
       const lines = (pts: T.Vector3[], color: number, name: string) => {

@@ -1,3 +1,4 @@
+import { geology } from "./geology";
 import { readWater } from "./water-api1";
 import { requireApproved } from "../../src/resources/registry";
 import { check, LAYERS, text } from "../../src/core/protocol";
@@ -105,7 +106,7 @@ export function parseProject(raw: unknown): Project {
     keys(
       a,
       "id title seed bounds start strokes templates ways features objects structures removed atmosphere",
-      "budget previewWater sourceByteBudget",
+      "budget previewWater sourceByteBudget caveStudy",
     );
     unique(a.id);
     text(a.title, 32);
@@ -144,6 +145,7 @@ export function parseProject(raw: unknown): Project {
       for (const group of [plan.bodies,plan.habitats,plan.relief,plan.vaults,plan.landmarks])
         for (const obj of group ?? []) unique(obj.id);
     }
+    geology(a);
     work += a.strokes.length * W * D;
     for (const s of a.strokes) {
       keys(s, "kind x z radius value", "end inner material angle stretch");

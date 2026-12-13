@@ -1,4 +1,5 @@
-import { districtAt, districts } from "./cartography/active";
+import { underground } from "./cartography/cells";
+import { districtAt, districts, studies } from "./cartography/active";
 import type { Layer } from "./core/protocol";
 import { flowMap } from "./water/optics";
 import { waters } from "./cartography/water/map";
@@ -275,7 +276,8 @@ gl_FragColor=vec4(col,mix(.53+.36*smoothstep(.0,3.,depth)+.09*edge,1.,refractWat
       } else if (pos.y > 58) {
         fog.density *= 1 - 0.39 * clamp((pos.y - 58) / 45);
       }
-      const d = districtAt(pos.x, pos.z),
+      const owner = studies.length && room==="mine" ? underground(pos)?.id : undefined;
+      const d = (owner && studies.find(s=>s.caveStudy!.beds.some(b=>b.target===owner))) || districtAt(pos.x, pos.z),
         env = d?.atmosphere.find((e) => e.layer === layer);
       let mix = 0;
       if (env && d) {

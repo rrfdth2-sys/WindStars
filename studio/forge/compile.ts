@@ -1,6 +1,7 @@
 import { validate, layout } from "../../src/cartography/layout";
 import { auditSelection } from "../../src/resources/registry";
 import type { District } from "../../src/cartography/region";
+import { geology } from "./geology";
 import { parseProject } from "./validate";
 import { waterReview } from "./water-review";
 import { sculpt } from "./terrain";
@@ -34,6 +35,7 @@ function buildArea(a: Area) {
     ways,
     structures,
     atmosphere: a.atmosphere,
+    ...(a.caveStudy?{caveStudy:geology(a)}:{}),
   };
   inspectArea(a, district, terrain, findings);
   const audit = auditSelection(
@@ -97,6 +99,7 @@ export function compiler() {
     const summary = results.map(({ district: d, audit }) => ({
       id: d.id,
       title: d.title,
+      ...(d.caveStudy?{study:d.caveStudy.beds.map(b=>b.target)}:{}),
       editedMeters: d.field.heights.filter((y) => y !== null).length,
       ways: d.ways.length,
       structures: d.structures.length,

@@ -21,7 +21,7 @@ const snapshot: Snapshot | undefined = fromEditor
   : undefined;
 if (fromEditor && (!snapshot || !Array.isArray(snapshot.districts)))
   throw Error("试走快照失效，请回到星图工坊重新试走");
-export const districts: District[] =
+const inputs: District[] =
   snapshot?.districts ?? (embedded as unknown as District[]);
 // An optional production showcase can only select a *compiled* district by
 // its known ID. A fragment is not a source for geometry, code or files.
@@ -30,6 +30,10 @@ const fragment =
   import.meta.env?.PROD && typeof location !== "undefined"
     ? new URLSearchParams(location.hash.slice(1)).get("showcase")
     : null;
+// A review is strictly opt-in. Even if compiled in the same Web bundle,
+// it cannot change a normal game or a different district's showcase.
+export const districts = inputs.filter(d=>!d.caveStudy || d.id === (snapshot?.id ?? fragment));
+export const studies = districts.filter(d=>d.caveStudy);
 const tour = fragment ? districts.find((d) => d.id === fragment) : undefined;
 export const trialSettings: Snapshot | undefined =
   snapshot ??
@@ -43,7 +47,7 @@ export const instanceFeatures = districts.flatMap((d) =>
 );
 export const instanced = new Set(instanceFeatures.map((f) => f.id));
 export const districtAt = (x: number, z: number) =>
-  districts.find((d) => within(d.field.bounds, x, z));
+  districts.find((d) => !d.caveStudy && within(d.field.bounds, x, z));
 export function raised(
   x: number,
   z: number,
@@ -66,6 +70,7 @@ function keepClear(x: number, z: number, r: number) {
       if (Math.hypot(a - x, b - z) < r) reserved.add(key(a, b));
 }
 for (const d of districts) {
+  if (d.caveStudy) continue;
   for (const o of d.structures)
     if (o.at[3] === "L0")
       keepClear(

@@ -4,6 +4,7 @@ import {
   type Point,
   type Feature,
 } from "../../src/cartography/layout";
+import { cellAt } from "../../src/cartography/cells";
 import { distance, isBridge, onSpan, track } from "../../src/cartography/paths";
 import { within, type District } from "../../src/cartography/region";
 import { sites, reserved } from "../../src/land";
@@ -123,6 +124,41 @@ export function inspectArea(
     const [x, y, z, l] = o.at;
     if (!within(bounds, x, z, o.r))
       issue("OUTSIDE", o.id, "碰撞范围超出区域", o.at);
+    if (d.caveStudy) {
+      const cell = cellAt(x, z);
+      if (
+        !cell ||
+        !d.caveStudy.beds.some((b) => b.target === cell.id) ||
+        l !== cell.layer ||
+        Math.abs(cell.floor(x, z) - y) > 0.14
+      )
+        issue("STUDY_BED", o.id, "模型不在被选中矿道的地面", o.at);
+      const m = features.find((f) => f.id === o.id);
+      if (
+        !m ||
+        m.kind !== "model" ||
+        !(
+          m.solid &&
+          ["岩石", "家具", "装饰"].includes(requireApproved(m.model!).category)
+        )
+      )
+        issue("STUDY_PROP", o.id, "仅准入具有物理体的 E09 矿区小件", o.at);
+      if (o.r > 1.5)
+        issue("STUDY_BUDGET", o.id, "物件尺寸超过试样净空预算", o.at);
+      for (const f of layout.features) {
+        if (
+          f.kind === "tunnel" &&
+          d.caveStudy.beds.some((b) => b.target === f.id)
+        ) {
+          for (let i = 1; i < f.points.length; i++)
+            if (onSpan(x, z, f.points[i - 1], f.points[i]).d < o.r + 0.95)
+              issue("STUDY_PATH", o.id, "侵入保留主路线 " + f.id, o.at);
+        } else if (
+          f.points.some((q) => q[3] === l && distance(q, o.at) < o.r + 1.9)
+        )
+          issue("STUDY_EXISTING", o.id, "与旧标记或换乘口过近 " + f.id, o.at);
+      }
+    }
     if (l === "L0" && Math.abs(t.y(x, z) - y) > 0.38)
       issue("FLOAT", o.id, "底部与地形不一致", o.at);
     if (
@@ -310,9 +346,21 @@ export function inspectArea(
       )
     )
       issue("POINT_HEIGHT", f.id, "标记或起点离地", p);
-    if (p[3].startsWith("L-") && !lines.some((f) => connects(p, f, 0)))
+    if (
+      !d.caveStudy &&
+      p[3].startsWith("L-") &&
+      !lines.some((f) => connects(p, f, 0))
+    )
       issue("NO_FLOOR", f.id, "未找到对应地下接入面", p);
   }
+  if (d.caveStudy)
+    issue(
+      "STUDY_PLAY_REQUIRED",
+      d.id,
+      "不是地表区。须实测旧矿路线、洞顶净空、物件与存档；不得热装。",
+      d.start,
+      "warning",
+    );
   const stations = new Set(
     [...layout.features, ...features]
       .filter((f) => ["lift", "cable", "boat"].includes(f.kind))

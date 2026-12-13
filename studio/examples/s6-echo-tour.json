@@ -1,0 +1,39 @@
+{
+  "area": "echo-strata",
+  "legacy": {
+    "id": "windstars.base.network.prism-atrium",
+    "layer": "L-1",
+    "at": [-113, -9.7, -91]
+  },
+  "steps": [
+    { "go": [-113, -91, "L-1"], "checkpoint": "hall", "shot": "s6-atrium" },
+    { "go": [-122, -91, "L-1"] },
+    {
+      "go": [-122, -113, "L-1"],
+      "checkpoint": "abandoned",
+      "shot": "s6-fault"
+    },
+    { "go": [-106, -113, "L-1"], "checkpoint": "fork" },
+    { "go": [-92, -113, "L-1"] },
+    { "go": [-92, -91, "L-1"] },
+    { "go": [-113, -91, "L-1"] },
+    { "go": [-113, -50, "L0"], "checkpoint": "forest-exit", "shot": "s6-exit" },
+    { "go": [-113, -91, "L-1"] },
+    { "go": [-144, -91, "L-1"], "checkpoint": "original-west" },
+    { "go": [-86, -91, "L-1"] },
+    { "go": [-86, -87.55, "L-1"] },
+    { "go": [-86, -84, "L-1"] },
+    { "ride": "ore-lift", "to": 1, "shot": "s6-lift" },
+    { "go": [-86, -87.55, "L0"], "checkpoint": "shaft" },
+    { "go": [-86, -91, "L0"] },
+    { "go": [-86, -84, "L0"] },
+    { "ride": "ore-lift", "to": 0 },
+    { "go": [-86, -91, "L-1"] },
+    { "go": [-92, -91, "L-1"] },
+    { "go": [-92, -113, "L-1"] },
+    { "go": [-106, -113, "L-1"] },
+    { "go": [-122, -113, "L-1"] },
+    { "go": [-122, -91, "L-1"] },
+    { "go": [-113, -91, "L-1"], "checkpoint": "return" }
+  ]
+}

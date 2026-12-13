@@ -1,3 +1,4 @@
+import {cells} from "../../src/cartography/cells";
 import type { Built } from "./compile";
 import { within, indexOf } from "../../src/cartography/region";
 import { isBridge } from "../../src/cartography/paths";
@@ -60,6 +61,14 @@ export function previewSvg(b: Built, n = 0) {
           '"/>',
       );
     }
+  if(d.caveStudy){
+    const palette={mine:"#906a50",crystal:"#2f8294",abandoned:"#9d5840",ruins:"#4e7092"};
+    for(const bed of d.caveStudy.beds){
+      const path=Array.from(cells.values()).filter(c=>c.id===bed.target).map(c=>"M"+c.x+" "+c.z+"h1v1h-1Z").join(" ");
+      out.push('<path fill="'+palette[bed.preset]+'" d="'+path+'"><title>'+esc(bed.target)+'</title></path>');
+    }
+    for(const [x,z,r] of d.caveStudy.keep)out.push('<circle fill="none" stroke="#fdd688" stroke-width=".1" cx="'+x+'" cy="'+z+'" r="'+r+'"/>');
+  }
   for (const f of [...d.ways, ...d.features]) {
     const pts = f.points.map(([x, , z]) => [x, z].join(",")).join(" ");
     if (f.points.length > 1)
@@ -119,7 +128,7 @@ export function previewSvg(b: Built, n = 0) {
       left +
       '" y="' +
       (bottom + 6) +
-      '" font-size="2.7">N ↑　1 m / unit　 ·　L0 地表　 ·　虚线 地下与交通　 ·　规划预览</text></g></svg>',
+      '" font-size="2.7">N ↑　1 m / unit　 ·　'+(d.caveStudy?"L-1 岩相 / 净空圈":"L0 地表　 ·　虚线 地下与交通")+'　 ·　规划预览</text></g></svg>',
   );
   return out.join("");
 }
