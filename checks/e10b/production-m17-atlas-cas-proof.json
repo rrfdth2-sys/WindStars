@@ -1,0 +1,113 @@
+{
+  "schema": "windstars.e10b.texture-cas-regression.1",
+  "note": "Licensed Village geometries from the cached ZIP; revised copy changes only ancillary PNG metadata, not pixels. No runtime payload or art approval.",
+  "villageCold": {
+    "adapted": 6,
+    "rebuilt": 6,
+    "reused": 0,
+    "atlasTransforms": 3,
+    "atlasCacheHits": 15,
+    "atlasReceiptsWritten": 3,
+    "elapsedSeconds": 2.698,
+    "stageSha256": "8f6b1195f44c94c3ee34652f37ff11f6b22df0bbfcd3217bacd9e104a568bbf0",
+    "quarantined": []
+  },
+  "unchanged": {
+    "adapted": 6,
+    "rebuilt": 0,
+    "reused": 6,
+    "atlasTransforms": 0,
+    "atlasCacheHits": 0,
+    "atlasReceiptsWritten": 0,
+    "elapsedSeconds": 0.038,
+    "stageSha256": "8f6b1195f44c94c3ee34652f37ff11f6b22df0bbfcd3217bacd9e104a568bbf0",
+    "quarantined": []
+  },
+  "placementOnly": {
+    "adapted": 6,
+    "rebuilt": 1,
+    "reused": 5,
+    "atlasTransforms": 0,
+    "atlasCacheHits": 3,
+    "atlasReceiptsWritten": 0,
+    "elapsedSeconds": 0.104,
+    "stageSha256": "d5edf827e7000073f89d9d41c048d72d8ecab6cca0099d21d71702dbcb483aa7",
+    "quarantined": []
+  },
+  "ownSourceCold": {
+    "adapted": 2,
+    "rebuilt": 2,
+    "reused": 0,
+    "atlasTransforms": 3,
+    "atlasCacheHits": 3,
+    "atlasReceiptsWritten": 3,
+    "elapsedSeconds": 2.546,
+    "stageSha256": "fb4da4023f975ef0cd5efc10b6dfdfc1771794f0591e2c3881264dc2814479c1",
+    "quarantined": []
+  },
+  "oneSharedSourceDependency": {
+    "adapted": 2,
+    "rebuilt": 2,
+    "reused": 0,
+    "atlasTransforms": 1,
+    "atlasCacheHits": 5,
+    "atlasReceiptsWritten": 1,
+    "elapsedSeconds": 0.713,
+    "stageSha256": "e19d0f574df5e97f2dc620dbcffe7c4384df2bd371f69f7ff0af5a4909e6db7a",
+    "quarantined": []
+  },
+  "dependencyCause": [
+    {
+      "artifactSha256": "8bd34d009aeee38b3bfc5f4d8309849cd9da47bcad0fd764232a06de8b8b83fc",
+      "cause": "acknowledged-source-change",
+      "fingerprint": "92540df75d29422496d14ef54d5972b17908badf63567304e2e49623c8670391",
+      "geometrySha256": "b838f55250dd26a6dd36b2c2ce86bc10047d7890a0a6a75f2ea2d855cd803c1b",
+      "id": "qtn:village:Prop_Brick1",
+      "kind": "revision",
+      "normalizedBytesChanged": true,
+      "previousFingerprint": "c4693f94db8872eafaff3fa25566f2b762bd59ea090f8a09a424225d51bb9136",
+      "sourceDependencyChanges": [
+        {
+          "after": "7ed8703f152f397eda013c232cf704e85e37cd068b0d75d2525547b3537cc2f8",
+          "before": "aa571cd612091a8f4c95393f8f938bd6e5d47a8cdfd9c896b60a4b37903e2c7c",
+          "uri": "T_RockTrim_BaseColor.png"
+        }
+      ]
+    },
+    {
+      "artifactSha256": "29175457e5cc167b11320d064f57c6b130083a4cd2772831d1830166fed49357",
+      "cause": "acknowledged-source-change",
+      "fingerprint": "eeac30e5adc7b5426f70d381e31c60ebe4106d655ac81b5506ff0626e1607668",
+      "geometrySha256": "f973268a3ac03aa1457172c70a9440878d4fa8708f177bc046c936b07cd40ade",
+      "id": "qtn:village:Prop_ExteriorBorder_Corner",
+      "kind": "revision",
+      "normalizedBytesChanged": true,
+      "previousFingerprint": "b6f6e90c35b979765ae01e7f8dcec06ab5d6057c3e181b3171e2071e5632f255",
+      "sourceDependencyChanges": [
+        {
+          "after": "7ed8703f152f397eda013c232cf704e85e37cd068b0d75d2525547b3537cc2f8",
+          "before": "aa571cd612091a8f4c95393f8f938bd6e5d47a8cdfd9c896b60a4b37903e2c7c",
+          "uri": "T_RockTrim_BaseColor.png"
+        }
+      ]
+    }
+  ],
+  "allPriorMediaBytesUnchanged": true,
+  "approvedCutoutPbrRegistryNotModified": true,
+  "badWholeAsset": {
+    "adapted": 0,
+    "rebuilt": 0,
+    "reused": 0,
+    "atlasTransforms": 0,
+    "atlasCacheHits": 0,
+    "atlasReceiptsWritten": 0,
+    "elapsedSeconds": 0.037,
+    "stageSha256": "4ab8d4a0fa29a2c5f9209bca4a4e04ce04d538af493b1eb5a4134df950199e2e",
+    "quarantined": [
+      {
+        "id": "qtn:village:Prop_Brick1",
+        "reason": "unknown pivot or nominal size"
+      }
+    ]
+  }
+}

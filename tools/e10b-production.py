@@ -63,6 +63,63 @@ def store_object(folder, data, ext):
         atomic(p, data)
     return obj
 
+class AtlasCache:
+    """Developer-side verified transform receipts, independent of model placement."""
+    def __init__(self, out):
+        self.objects=out/"objects"
+        self.records=out/"texture-records"
+        need(not self.records.is_symlink(),"unsafe texture receipt directory")
+        self.records.mkdir(exist_ok=True)
+        self.built=self.hits=self.committed=0
+        self.recipes={}
+    def get(self, raw, policy, args, build, claims):
+        tool={mask_tool.SCHEMA:"e10b-mask-coverage.py",pbr_tool.SCHEMA:"e10b-pbr-atlas.py"}.get(policy)
+        if policy not in self.recipes:
+            self.recipes[policy]=norm.intake.hashfile(HERE/tool) if tool else OPAQUE_REVIEW_SEMANTICS_SHA
+        recipe={"schema":"windstars.e10b.atlas-receipt.1","sourceSha256":sha(raw),"policy":policy,
+                "strategySha256":self.recipes[policy],"processor":PIL_VERSION,"arguments":args}
+        fingerprint=sha(code(recipe))
+        file=self.records/(fingerprint+".json")
+        if file.exists() or file.is_symlink():
+            need(not file.is_symlink() and file.is_file() and file.stat().st_size<=8192,
+                 "unsafe atlas receipt")
+            envelope=read(file.read_bytes());payload=envelope["record"]
+            need(payload["recipe"]==recipe and sha(code(payload))==envelope["sha256"],"tracked atlas receipt corrupted")
+            obj=payload["artifact"]
+            need(ADDRESS.fullmatch(obj["path"]) and obj["path"].endswith(".png"),"invalid cached atlas address")
+            data=verified(self.objects/obj["path"],obj["path"].split(".")[0])
+            need(len(data)==obj["bytes"],"cached atlas length mismatch")
+            self.hits+=1
+            return data,payload["textureEvidence"]
+        data,stats=build()
+        self.built+=1
+        claims.append((file,{"recipe":recipe,"artifact":row_object(data,"png"),"textureEvidence":stats}))
+        return data,stats
+    def publish(self, claims):
+        # The caller must have accepted the complete model and written its
+        # verified dependencies first. Quarantined models never add receipts.
+        for file, payload in claims:
+            obj=payload["artifact"];data=verified(self.objects/obj["path"],obj["path"].split(".")[0])
+            need(len(data)==obj["bytes"],"atlas receipt cannot bind missing bytes")
+            envelope={"sha256":sha(code(payload)),"record":payload}
+            if file.exists():
+                need(not file.is_symlink() and read(file.read_bytes())==read(code(envelope)),"atlas recipe conflict")
+            else:
+                atomic(file,code(envelope)+b"\n")
+                self.committed+=1
+
+def opaque_reduce(raw, limit):
+    with Image.open(io.BytesIO(raw)) as img:
+        need(img.mode in ("RGB","RGBA","P") and not img.info.get("icc_profile"),
+             "separate color-managed review required")
+        rgba=img.convert("RGBA")
+        need(rgba.getchannel("A").getextrema()==(255,255),"image has nonopaque pixels")
+        ratio=limit/max(img.size)
+        image=rgba.convert("RGB").resize(tuple(max(1,round(p*ratio)) for p in img.size), Image.Resampling.LANCZOS)
+        target=io.BytesIO()
+        image.save(target,format="PNG",compress_level=9,optimize=False)
+        return target.getvalue(),{}
+
 def get_object(folder, uri, known):
     need(isinstance(uri,str) and uri.startswith("../objects/"),"not a normalized source reference")
     key = uri.removeprefix("../objects/")
@@ -96,7 +153,7 @@ def official_provenance(stage, receipt):
     else:
         raise ValueError("unsupported origin evidence schema")
 
-def prepare_one(stage, row, decision, source):
+def prepare_one(stage, row, decision, source, atlas):
     need(source["license"] == row["license"] == "CC0-1.0"
          and source["sourceSetSha256"] == decision["sourceSetSha256"] == row["sourceSetSha256"]
          and source["sourceSha256"] == decision["sourceSha256"] == row["sourceSha256"],
@@ -112,6 +169,7 @@ def prepare_one(stage, row, decision, source):
     original=[]
     pending={}
     deps={}
+    atlas_claims=[]
     expected=set(row["artifactObjects"])
     for b in src["buffers"]:
         data, ext = get_object(stage,b["uri"],expected)
@@ -125,62 +183,7 @@ def prepare_one(stage, row, decision, source):
     need(row["geometrySha256"]==geometry[-1] and row["triangles"]==geometry[-3],
          "staged geometry does not match original receipt")
     need(geometry[-3]<=2500 and len(geometry[0])<=4,"production model exceeds mesh/draw budget")
-    textures=[]
-    texlimit=decision["textureLimit"] or 1024
-    need(type(texlimit)==int and 128<=texlimit<=1024,"texture budget outside reviewed envelope")
-    texture_policy=decision.get("texturePolicy","opaque-albedo-or-original")
-    need(texture_policy in ("opaque-albedo-or-original",mask_tool.SCHEMA,pbr_tool.SCHEMA),"unknown approved review strategy")
-    if texture_policy==mask_tool.SCHEMA:
-        need(row["materials"] and all(m["alpha"]=="MASK" for m in row["materials"]),
-             "mask policy is only for genuinely alpha-tested materials")
-    if texture_policy==pbr_tool.SCHEMA:
-        need(row["materials"] and all(m["alpha"]=="OPAQUE" for m in row["materials"]),
-             "opaque PBR review cannot reinterpret transparent material blends")
-        need(len(row["textures"])==3 and {tuple(t["roles"]) for t in row["textures"]}=={(r,) for r in pbr_tool.ROLES},
-             "requires explicitly distinct albedo, normal and packed roughness source maps")
-    for i,im in enumerate(src.get("images",[])):
-        raw, ext = get_object(stage,im["uri"],expected)
-        mask_metrics={}
-        data=raw
-        mime, dims=norm.dimensions(raw)
-        need(mime==ext,"texture format mismatch")
-        if max(dims)>texlimit and texture_policy==pbr_tool.SCHEMA:
-            stored=next((t for t in row["textures"] if t["sha256"]==sha(raw)),{})
-            need(ext=="png" and len(stored.get("roles",[]))==1,"PBR roles cannot be ambiguous")
-            data,mask_metrics=pbr_tool.pbr_reduce(raw,stored["roles"][0],texlimit)
-        elif max(dims)>texlimit and texture_policy==mask_tool.SCHEMA:
-            stored=next((t for t in row["textures"] if t["sha256"]==sha(raw)),{})
-            need(stored.get("roles")==["albedo-srgb"] and ext=="png","not an opt-in sRGB alpha-mask atlas")
-            data,mask_metrics=mask_tool.mask_reduce(raw,mask_tool.cutoff_for(src,i),texlimit)
-        elif max(dims)>texlimit:
-            # Opaque sRGB only. Never filter a mask implicitly, and never use
-            # this path to touch a normal map or packed shader channel.
-            stored=next((t for t in row["textures"] if t["sha256"]==sha(raw)),{})
-            need(stored.get("roles")==["albedo-srgb"] and
-                 all(m["alpha"]=="OPAQUE" for m in row["materials"]),"texture channels need opt-in review")
-            with Image.open(io.BytesIO(raw)) as img:
-                need(img.mode in ("RGB","RGBA","P") and not img.info.get("icc_profile"),
-                     "separate color-managed review required")
-                # Decode to RGB only if no used alpha is lost.
-                rgba=img.convert("RGBA")
-                need(rgba.getchannel("A").getextrema()==(255,255),"image has nonopaque pixels")
-                ratio=texlimit/max(img.size)
-                image=rgba.convert("RGB").resize(tuple(max(1,round(p*ratio)) for p in img.size), Image.Resampling.LANCZOS)
-                target=io.BytesIO()
-                image.save(target,format="PNG",compress_level=9,optimize=False)
-                data=target.getvalue()
-                ext="png"
-        mime, pixels=norm.dimensions(data)
-        need(mime==ext and max(pixels)<=texlimit,"texture does not fit review budget")
-        ref=row_object(data,ext)
-        im["uri"]=ref["path"]
-        pending[ref["path"]]=data
-        deps[ref["path"]]=ref
-        textures.append({"path":ref["path"],"sourceSha256":sha(raw),"sourceBytes":len(raw),
-                         "sourcePixels":dims,"pixels":pixels,**mask_metrics,
-                         "policy":"keep" if data==raw else
-                                  "reviewed role-preserving PBR" if mask_metrics.get("policyVersion")==pbr_tool.SCHEMA else
-                                  "reviewed mask coverage downsample" if mask_metrics else "reviewed albedo downsample"})
+    # Reject impossible placement/collision metadata before expensive atlas work.
     pivot=decision["anchor"]
     s=decision["scale"]
     need(pivot in ("ground","rear") and type(s) in (float,int) and .15<=s<=2,"unknown pivot or nominal size")
@@ -217,6 +220,57 @@ def prepare_one(stage, row, decision, source):
          and 6<=len(decision["reason"])<=100 and
          decision["role"] in ("solid-offpath","floor-decor","mount-decor") and
          (decision["role"]=="solid-offpath")==bool(cols),"incomplete art/physics rationale")
+    textures=[]
+    texlimit=decision["textureLimit"] or 1024
+    need(type(texlimit)==int and 128<=texlimit<=1024,"texture budget outside reviewed envelope")
+    texture_policy=decision.get("texturePolicy","opaque-albedo-or-original")
+    need(texture_policy in ("opaque-albedo-or-original",mask_tool.SCHEMA,pbr_tool.SCHEMA),"unknown approved review strategy")
+    if texture_policy==mask_tool.SCHEMA:
+        need(row["materials"] and all(m["alpha"]=="MASK" for m in row["materials"]),
+             "mask policy is only for genuinely alpha-tested materials")
+    if texture_policy==pbr_tool.SCHEMA:
+        need(row["materials"] and all(m["alpha"]=="OPAQUE" for m in row["materials"]),
+             "opaque PBR review cannot reinterpret transparent material blends")
+        need(len(row["textures"])==3 and {tuple(t["roles"]) for t in row["textures"]}=={(r,) for r in pbr_tool.ROLES},
+             "requires explicitly distinct albedo, normal and packed roughness source maps")
+    for i,im in enumerate(src.get("images",[])):
+        raw, ext = get_object(stage,im["uri"],expected)
+        mask_metrics={}
+        data=raw
+        mime, dims=norm.dimensions(raw)
+        need(mime==ext,"texture format mismatch")
+        if max(dims)>texlimit and texture_policy==pbr_tool.SCHEMA:
+            stored=next((t for t in row["textures"] if t["sha256"]==sha(raw)),{})
+            need(ext=="png" and len(stored.get("roles",[]))==1,"PBR roles cannot be ambiguous")
+            role=stored["roles"][0]
+            data,mask_metrics=atlas.get(raw,texture_policy,[role,texlimit],
+                lambda:pbr_tool.pbr_reduce(raw,role,texlimit),atlas_claims)
+        elif max(dims)>texlimit and texture_policy==mask_tool.SCHEMA:
+            stored=next((t for t in row["textures"] if t["sha256"]==sha(raw)),{})
+            need(stored.get("roles")==["albedo-srgb"] and ext=="png","not an opt-in sRGB alpha-mask atlas")
+            cutoff=mask_tool.cutoff_for(src,i)
+            data,mask_metrics=atlas.get(raw,texture_policy,[cutoff,texlimit],
+                lambda:mask_tool.mask_reduce(raw,cutoff,texlimit),atlas_claims)
+        elif max(dims)>texlimit:
+            # Opaque sRGB only. Never filter a mask implicitly, and never use
+            # this path to touch a normal map or packed shader channel.
+            stored=next((t for t in row["textures"] if t["sha256"]==sha(raw)),{})
+            need(stored.get("roles")==["albedo-srgb"] and
+                 all(m["alpha"]=="OPAQUE" for m in row["materials"]),"texture channels need opt-in review")
+            data,mask_metrics=atlas.get(raw,"opaque-albedo-or-original",[texlimit],
+                lambda:opaque_reduce(raw,texlimit),atlas_claims)
+            ext="png"
+        mime, pixels=norm.dimensions(data)
+        need(mime==ext and max(pixels)<=texlimit,"texture does not fit review budget")
+        ref=row_object(data,ext)
+        im["uri"]=ref["path"]
+        pending[ref["path"]]=data
+        deps[ref["path"]]=ref
+        textures.append({"path":ref["path"],"sourceSha256":sha(raw),"sourceBytes":len(raw),
+                         "sourcePixels":dims,"pixels":pixels,**mask_metrics,
+                         "policy":"keep" if data==raw else
+                                  "reviewed role-preserving PBR" if mask_metrics.get("policyVersion")==pbr_tool.SCHEMA else
+                                  "reviewed mask coverage downsample" if mask_metrics else "reviewed albedo downsample"})
     artifact=code(src)
     item=row_object(artifact,"gltf")
     pending[item["path"]]=artifact
@@ -235,7 +289,7 @@ def prepare_one(stage, row, decision, source):
             "gpuBaseTextureBytes":sum(t["pixels"][0]*t["pixels"][1]*4 for t in textures),
             "model":item,"dependencies":sorted(deps.values(),key=lambda d:d["path"]),
             "colliders":cols,"lod":lod,"reason":decision["reason"],
-            "geometrySha256":shape[-1]},pending
+            "geometrySha256":shape[-1]},pending,atlas_claims
 
 def stage_assets(normalized, evidence, review, out):
     started=time.monotonic()
@@ -247,7 +301,10 @@ def stage_assets(normalized, evidence, review, out):
     need(len(decisions)==len(notes["rows"]),"duplicate authored review decisions")
     source=dict(official_provenance(inputs,read(evidence.read_bytes())))
     out=norm.intake.prepare_cache(out)
-    (out/"objects").mkdir(exist_ok=True);(out/"records").mkdir(exist_ok=True)
+    for key in ("objects","records"):
+        need(not (out/key).is_symlink(),"unsafe staging directory")
+        (out/key).mkdir(exist_ok=True)
+    atlas=AtlasCache(out)
     rows,held,existing,rejected,pending=[],[],[],[],[]
     ids={r["id"] for r in inputs["rows"]}
     need(set(decisions)<=ids,"review references models absent from source evidence")
@@ -288,9 +345,10 @@ def stage_assets(normalized, evidence, review, out):
                     need(len(blob)==d["bytes"],"tampered dependency size")
                 reused+=1
             else:
-                record, data=prepare_one(normalized,row,decision,provenance)
+                record, data, images=prepare_one(normalized,row,decision,provenance,atlas)
                 record["fingerprint"]=fingerprint
                 for loc,b in data.items(): store_object(out/"objects",b,loc.split(".")[1])
+                atlas.publish(images)
                 atomic(cache,code({"sha256":sha(code(record)),"record":record})+b"\n")
                 built+=1
             rows.append(record)
@@ -306,6 +364,7 @@ def stage_assets(normalized, evidence, review, out):
         "adapted":len(rows),"rebuilt":built,"reused":reused,"held":len(held),"quarantined":rejected,
         "later":len(pending),"laterGroups":dict(Counter((r["sourcePack"]+":"+r["category"]) for r in pending)),
         "elapsedSeconds":round(time.monotonic()-started,3),
+        "atlasTransforms":atlas.built,"atlasCacheHits":atlas.hits,"atlasReceiptsWritten":atlas.committed,
         "outcome":"none-eligible" if rejected and not rows else "partial" if rejected else "prepared"},ensure_ascii=False,sort_keys=True))
     return result
 
