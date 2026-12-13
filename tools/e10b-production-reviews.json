@@ -1,0 +1,737 @@
+{
+  "schema": "windstars.e10b.production-review.1",
+  "batch": "underground-01",
+  "rows": [
+    {
+      "id": "qtn:nature:Rock_Medium_1",
+      "decision": "existing",
+      "reason": "现有 E09 正式资产，保持 ID/包字节/碰撞，不重复计入。"
+    },
+    {
+      "id": "qtn:nature:Rock_Medium_3",
+      "decision": "existing",
+      "reason": "现有 E09 正式资产，保持 ID/包字节/碰撞，不重复计入。"
+    },
+    {
+      "id": "qtn:nature:Fern_1",
+      "decision": "existing",
+      "reason": "现有 E09 正式资产，保持 ID/包字节/碰撞，不重复计入。"
+    },
+    {
+      "id": "qtn:village:Prop_Vine1",
+      "decision": "existing",
+      "reason": "现有 E09 正式资产，保持 ID/包字节/碰撞，不重复计入。"
+    },
+    {
+      "id": "qtn:nature:Pebble_Round_1",
+      "decision": "test",
+      "sourceSetSha256": "22c96b406181a6104688d9775a3a86796f1bef33b7fe654f607505a28822572c",
+      "sourceSha256": "9f6261c81134915e73cf35eb4e37076238fd1e79434515ac686d15cbd1f779ab",
+      "title": "洞底圆砾",
+      "style": "天然岩洞",
+      "category": "岩石",
+      "anchor": "ground",
+      "scale": 1,
+      "placementScale": [
+        0.35,
+        1.2
+      ],
+      "textureLimit": 512,
+      "colliders": [],
+      "lod": {
+        "near": 22,
+        "far": 41,
+        "mode": "cull"
+      },
+      "role": "floor-decor",
+      "reason": "1个灰绿手绘岩屑；只作地面细节，不占碰撞"
+    },
+    {
+      "id": "qtn:nature:Pebble_Square_2",
+      "decision": "test",
+      "sourceSetSha256": "9549934de5c31e14454fdae56bef688a71dc739a671944861dfb24015ebc722a",
+      "sourceSha256": "cf3d0970b924f59d56555a47407aa222afed7bf1f8957035d5b062866b7e251c",
+      "title": "洞底片砾",
+      "style": "天然岩洞",
+      "category": "岩石",
+      "anchor": "ground",
+      "scale": 1,
+      "placementScale": [
+        0.35,
+        1.2
+      ],
+      "textureLimit": 512,
+      "colliders": [],
+      "lod": {
+        "near": 22,
+        "far": 41,
+        "mode": "cull"
+      },
+      "role": "floor-decor",
+      "reason": "较高的锯面片砾；贴边点缀而非台阶"
+    },
+    {
+      "id": "qtn:village:Prop_Crate",
+      "decision": "existing",
+      "reason": "现有 E09 正式资产，保持 ID/包字节/碰撞，不重复计入。"
+    },
+    {
+      "id": "kaykit:dungeon:crates_stacked",
+      "decision": "hold",
+      "reason": "不同箱体的承托和堆叠空隙未实测，单整盒会留下明显无形墙"
+    },
+    {
+      "id": "kaykit:dungeon:barrel_large",
+      "decision": "test",
+      "sourceSetSha256": "cd7f1ba305d144a9905561ca3e7f5312ca6086aa9a9ef6a661de754972addd20",
+      "sourceSha256": "6a3b211d6ae6bfb028a0bbb836d5aec6d09c805c43dbd03c28543458243273cc",
+      "title": "矿道储料桶",
+      "style": "人工矿道",
+      "category": "家具",
+      "anchor": "ground",
+      "scale": 0.64,
+      "placementScale": [
+        0.35,
+        1.35
+      ],
+      "textureLimit": 0,
+      "colliders": [
+        {
+          "shape": "cylinder",
+          "center": [
+            0,
+            0.64,
+            0
+          ],
+          "size": [
+            1.02,
+            1.25,
+            1.02
+          ]
+        }
+      ],
+      "lod": {
+        "near": 38,
+        "far": 72,
+        "mode": "full-mesh"
+      },
+      "role": "solid-offpath",
+      "reason": "保留压暗木纹与铁箍；底座贴地，只用于无旧存档测试边龛"
+    },
+    {
+      "id": "kaykit:dungeon:barrier",
+      "decision": "hold",
+      "reason": "轻型栏杆会改变旧路通行，单代理腿间孔洞尚未和角色包络验证"
+    },
+    {
+      "id": "kaykit:dungeon:torch_mounted",
+      "decision": "test",
+      "sourceSetSha256": "b77ce29a67115b1def0c8ab1c27f48ce860d7ba33bb9629fe9e15f9660decd46",
+      "sourceSha256": "29f1cb66f59d63b8076ca412e83de474a01aa38f27ae974846ee993caf97e16d",
+      "title": "岩壁铁制灯托",
+      "style": "人工矿道",
+      "category": "地下设施",
+      "anchor": "rear",
+      "scale": 0.72,
+      "placementScale": [
+        0.35,
+        1.2
+      ],
+      "textureLimit": 0,
+      "colliders": [],
+      "lod": {
+        "near": 22,
+        "far": 41,
+        "mode": "cull"
+      },
+      "role": "mount-decor",
+      "reason": "本体是未点燃铁灯托；背面坐标贴墙，试验区灯光另设，不加碰撞"
+    },
+    {
+      "id": "kaykit:dungeon:wall_scaffold",
+      "decision": "test",
+      "sourceSetSha256": "6b84bc3d5f96cf63e7c55c378cf02112daa25708fe901a2d1f418693a1aad1af",
+      "sourceSha256": "43670e3bd908a75040620c9aaba8fcbeeda02a074bb366c763278275df64b1fc",
+      "title": "矿道木撑衬墙",
+      "style": "人工矿道",
+      "category": "地下设施",
+      "anchor": "ground",
+      "scale": 0.68,
+      "placementScale": [
+        0.35,
+        1.35
+      ],
+      "textureLimit": 0,
+      "colliders": [
+        {
+          "shape": "box",
+          "center": [
+            0,
+            1.35,
+            0
+          ],
+          "size": [
+            2.69,
+            2.69,
+            0.4
+          ]
+        }
+      ],
+      "lod": {
+        "near": 38,
+        "far": 72,
+        "mode": "full-mesh"
+      },
+      "role": "solid-offpath",
+      "reason": "用作已存在墙后实心背板，非洞口，不承诺承重或开关"
+    },
+    {
+      "id": "kaykit:resource-bits:Copper_Nugget_Large",
+      "decision": "test",
+      "sourceSetSha256": "54f0255a80ec11b61046c3b104d82246c2a429d92f3f47bc994640b7e4abcb53",
+      "sourceSha256": "ee4b741b900f0c82ac2ebb73f80de076900c15969318b6260b4b6eb760ab30e4",
+      "title": "散落铜矿样",
+      "style": "晶矿洞窟",
+      "category": "矿物",
+      "anchor": "ground",
+      "scale": 0.85,
+      "placementScale": [
+        0.35,
+        1.2
+      ],
+      "textureLimit": 0,
+      "colliders": [],
+      "lod": {
+        "near": 22,
+        "far": 41,
+        "mode": "cull"
+      },
+      "role": "floor-decor",
+      "reason": "画面可辨的铜色矿样；无晶体、发光或采集玩法含义"
+    },
+    {
+      "id": "kaykit:resource-bits:Gold_Nugget_Large",
+      "decision": "hold",
+      "reason": "与铜和铁矿样同拓扑，黄橙配色在首批内区分不足；等风格选型，不误称晶体"
+    },
+    {
+      "id": "kaykit:resource-bits:Iron_Nugget_Large",
+      "decision": "test",
+      "sourceSetSha256": "6d5a79a8596cec93df9128605f1941e968bed8bba67b1b101e38f53438e2904b",
+      "sourceSha256": "5481c5575450147ad3122e9c164a67d390228c1028ee7bac5b0496e884ac2324",
+      "title": "散落铁矿样",
+      "style": "晶矿洞窟",
+      "category": "矿物",
+      "anchor": "ground",
+      "scale": 0.85,
+      "placementScale": [
+        0.35,
+        1.2
+      ],
+      "textureLimit": 0,
+      "colliders": [],
+      "lod": {
+        "near": 22,
+        "far": 41,
+        "mode": "cull"
+      },
+      "role": "floor-decor",
+      "reason": "灰蓝矿样，独立颜色变体，不能当成透明晶簇"
+    },
+    {
+      "id": "kaykit:resource-bits:Silver_Nuggets",
+      "decision": "test",
+      "sourceSetSha256": "5d21b635f8ac552f92df8861ed73129d12e6ae03aab37b01f9036f419895c8bb",
+      "sourceSha256": "648ddfbcc716739148170d6f099ffb0937752930823ab5d01d2edae36106680e",
+      "title": "浅色矿样簇",
+      "style": "晶矿洞窟",
+      "category": "矿物",
+      "anchor": "ground",
+      "scale": 0.65,
+      "placementScale": [
+        0.35,
+        1.2
+      ],
+      "textureLimit": 0,
+      "colliders": [],
+      "lod": {
+        "near": 22,
+        "far": 41,
+        "mode": "cull"
+      },
+      "role": "floor-decor",
+      "reason": "仅作低矮矿样，不是晶簇或可采资源"
+    },
+    {
+      "id": "kaykit:resource-bits:Copper_Bar",
+      "decision": "hold",
+      "reason": "已加工铜锭，不是洞内矿物；待工业陈设批复核"
+    },
+    {
+      "id": "kaykit:resource-bits:Stone_Chunks_Small",
+      "decision": "test",
+      "sourceSetSha256": "b69906fbbc84c9b95ad42e1a019ac38fd9fc324df449c3707ff7cd3f6e3bc6b4",
+      "sourceSha256": "c92409d663f1af77164d74bf8b3522207249591f1f5d4e22b0f3fb5372781094",
+      "title": "矿床碎石团",
+      "style": "晶矿洞窟",
+      "category": "岩石",
+      "anchor": "ground",
+      "scale": 0.55,
+      "placementScale": [
+        0.35,
+        1.2
+      ],
+      "textureLimit": 0,
+      "colliders": [],
+      "lod": {
+        "near": 22,
+        "far": 41,
+        "mode": "cull"
+      },
+      "role": "floor-decor",
+      "reason": "碎石背景，指定摆在行带外，不阻挡脚位"
+    },
+    {
+      "id": "kaykit:dungeon:rubble_half",
+      "decision": "test",
+      "sourceSetSha256": "10976c7b2a5825299f0deb96adcbcecc16ae409a4907888f44a08cef10733d74",
+      "sourceSha256": "6afe02e2962410d95cd07dfdaea78c6dafd95eefeab3fdabe03d28b8f0200e68",
+      "title": "单侧坍塌碎石",
+      "style": "废弃矿区",
+      "category": "岩石",
+      "anchor": "ground",
+      "scale": 0.3,
+      "placementScale": [
+        0.35,
+        1.35
+      ],
+      "textureLimit": 0,
+      "colliders": [
+        {
+          "shape": "box",
+          "center": [
+            -0.12,
+            0.205,
+            0
+          ],
+          "size": [
+            0.79,
+            0.39,
+            0.57
+          ]
+        }
+      ],
+      "lod": {
+        "near": 38,
+        "far": 72,
+        "mode": "full-mesh"
+      },
+      "role": "solid-offpath",
+      "reason": "围墙边缘坍塌，贴边摆放；只用核心堆体的保守碰撞，不封洞口"
+    },
+    {
+      "id": "kaykit:dungeon:rubble_large",
+      "decision": "hold",
+      "reason": "源模型横向超过八米，当前不能保证通行和不跨旧安全地面；后续需分块及保留区审查"
+    },
+    {
+      "id": "kaykit:dungeon:wall_broken",
+      "decision": "hold",
+      "reason": "破洞的可通行拓扑与代理未通过，禁止填成整墙或标成入口"
+    },
+    {
+      "id": "kaykit:dungeon:barrel_large_decorated",
+      "decision": "test",
+      "sourceSetSha256": "fc30d6ab974bddedf50f3b10a9c16d6a927e6e05d24cddd123ab1a9dd6c2ec9f",
+      "sourceSha256": "068ec717867ec60dd60eb58c8251db8194093068791d9ff269fbdafa8fd89f2e",
+      "title": "废矿杂物桶",
+      "style": "废弃矿区",
+      "category": "家具",
+      "anchor": "ground",
+      "scale": 0.57,
+      "placementScale": [
+        0.35,
+        1.35
+      ],
+      "textureLimit": 0,
+      "colliders": [
+        {
+          "shape": "cylinder",
+          "center": [
+            -0.03,
+            0.55,
+            -0.02
+          ],
+          "size": [
+            0.96,
+            1.09,
+            0.96
+          ]
+        }
+      ],
+      "lod": {
+        "near": 38,
+        "far": 72,
+        "mode": "full-mesh"
+      },
+      "role": "solid-offpath",
+      "reason": "保留附着陈设，不作为道具容器或动态机关"
+    },
+    {
+      "id": "kaykit:resource-bits:Parts_Cog",
+      "decision": "test",
+      "sourceSetSha256": "c8755955a703d39853eb71af316a5d946d01b8885d4c20ed343f89d70725a1b2",
+      "sourceSha256": "85103a0fd958df1223dbb3f05dd821f0b7d2dc890da170fe127d9130ef77ac4c",
+      "title": "遗落小齿轮",
+      "style": "废弃矿区",
+      "category": "装饰",
+      "anchor": "ground",
+      "scale": 1,
+      "placementScale": [
+        0.35,
+        1.2
+      ],
+      "textureLimit": 0,
+      "colliders": [],
+      "lod": {
+        "near": 22,
+        "far": 41,
+        "mode": "cull"
+      },
+      "role": "floor-decor",
+      "reason": "惰性金属残件，非交通传动，不生成绊脚代理"
+    },
+    {
+      "id": "kaykit:dungeon:torch",
+      "decision": "test",
+      "sourceSetSha256": "e1b639dda1f95e626d3d58bce56da235ec60423a43151145498d813a85ecf024",
+      "sourceSha256": "2fddf824c0d75accd89ef8fc0c22a73a2bcd3b537e6bb7f22244f84f12322682",
+      "title": "遗落空灯盏",
+      "style": "废弃矿区",
+      "category": "地下设施",
+      "anchor": "ground",
+      "scale": 0.6,
+      "placementScale": [
+        0.35,
+        1.2
+      ],
+      "textureLimit": 0,
+      "colliders": [],
+      "lod": {
+        "near": 22,
+        "far": 41,
+        "mode": "cull"
+      },
+      "role": "floor-decor",
+      "reason": "留作盏架，不带自动光源及碰撞；不在狭窄通道摆放"
+    },
+    {
+      "id": "kaykit:dungeon:pillar",
+      "decision": "test",
+      "sourceSetSha256": "a08436fc8e824304520b155678eb280e0b34b463ef01d212d144c86b74572b7a",
+      "sourceSha256": "e82b97258de31743aa7874abebd27764e4a48b19d686f6e1493ce8209ac894b0",
+      "title": "遗迹浅槽石柱",
+      "style": "地下遗迹",
+      "category": "遗迹",
+      "anchor": "ground",
+      "scale": 0.68,
+      "placementScale": [
+        0.35,
+        1.35
+      ],
+      "textureLimit": 0,
+      "colliders": [
+        {
+          "shape": "cylinder",
+          "center": [
+            0,
+            1.35,
+            0
+          ],
+          "size": [
+            0.8,
+            2.68,
+            0.8
+          ]
+        },
+        {
+          "shape": "box",
+          "center": [
+            0,
+            0.14,
+            0
+          ],
+          "size": [
+            0.96,
+            0.27,
+            0.96
+          ]
+        }
+      ],
+      "lod": {
+        "near": 38,
+        "far": 72,
+        "mode": "full-mesh"
+      },
+      "role": "solid-offpath",
+      "reason": "石柱主体可触，底座配合第二个代理；不是上层承重或交通件"
+    },
+    {
+      "id": "kaykit:dungeon:pillar_decorated",
+      "decision": "test",
+      "sourceSetSha256": "f596e58c673708115f0c502055ebe38835ea89bf4f17120c81ddf778bec7a962",
+      "sourceSha256": "e37f204f4dc911c8b5a0f13121aa7857026cd2b6d5e9a665dc67bcc247680342",
+      "title": "遗迹花纹石柱",
+      "style": "地下遗迹",
+      "category": "遗迹",
+      "anchor": "ground",
+      "scale": 0.62,
+      "placementScale": [
+        0.35,
+        1.35
+      ],
+      "textureLimit": 0,
+      "colliders": [
+        {
+          "shape": "cylinder",
+          "center": [
+            0,
+            1.23,
+            -0.04
+          ],
+          "size": [
+            0.76,
+            2.44,
+            0.76
+          ]
+        },
+        {
+          "shape": "box",
+          "center": [
+            0,
+            0.14,
+            -0.05
+          ],
+          "size": [
+            0.89,
+            0.27,
+            0.82
+          ]
+        }
+      ],
+      "lod": {
+        "near": 38,
+        "far": 72,
+        "mode": "full-mesh"
+      },
+      "role": "solid-offpath",
+      "reason": "刻纹没有变造；柱体碰撞不把两侧饰件误当成连续墙"
+    },
+    {
+      "id": "kaykit:dungeon:wall_arched",
+      "decision": "hold",
+      "reason": "纹饰拱形并不意味着真实通道；不作为出入口，首批已有两款背墙"
+    },
+    {
+      "id": "kaykit:dungeon:wall_cracked",
+      "decision": "test",
+      "sourceSetSha256": "02d80da57efad14d733c875895240d05195c2a1713aaf6b1273c084bf60c809a",
+      "sourceSha256": "4eb34d05e4bc5f38d7e1ba1adb9ce8cb6e73ddcf15daaec433a838c2f0bec38b",
+      "title": "遗迹开裂衬墙",
+      "style": "地下遗迹",
+      "category": "建筑",
+      "anchor": "ground",
+      "scale": 0.68,
+      "placementScale": [
+        0.35,
+        1.35
+      ],
+      "textureLimit": 0,
+      "colliders": [
+        {
+          "shape": "box",
+          "center": [
+            0,
+            1.35,
+            0
+          ],
+          "size": [
+            2.67,
+            2.68,
+            0.56
+          ]
+        }
+      ],
+      "lod": {
+        "near": 38,
+        "far": 72,
+        "mode": "full-mesh"
+      },
+      "role": "solid-offpath",
+      "reason": "可辨开裂不是穿行缝；作为背墙用，不封既有入口"
+    },
+    {
+      "id": "kaykit:dungeon:wall_pillar",
+      "decision": "test",
+      "sourceSetSha256": "8f3618c45e23a08069b8983ab24ef8f751b0782cc9852c01b5e870aa4bba6d5e",
+      "sourceSha256": "b12c23273629b4a1fbe866a2daac1e1ebbb377b10927e1c4c10c3add1b724a5a",
+      "title": "遗迹嵌柱衬墙",
+      "style": "地下遗迹",
+      "category": "遗迹",
+      "anchor": "ground",
+      "scale": 0.68,
+      "placementScale": [
+        0.35,
+        1.35
+      ],
+      "textureLimit": 0,
+      "colliders": [
+        {
+          "shape": "box",
+          "center": [
+            0,
+            1.35,
+            0
+          ],
+          "size": [
+            2.68,
+            2.68,
+            0.57
+          ]
+        }
+      ],
+      "lod": {
+        "near": 38,
+        "far": 72,
+        "mode": "full-mesh"
+      },
+      "role": "solid-offpath",
+      "reason": "嵌柱面和基础后墙；不作为完整房间或开门组件"
+    },
+    {
+      "id": "qtn:village:Floor_Brick",
+      "decision": "hold",
+      "reason": "纹理依赖约 7.6 MB，路面代理和接缝需独立预算与测试"
+    },
+    {
+      "id": "qtn:nature:Rock_Medium_2",
+      "decision": "test",
+      "sourceSetSha256": "6bca8303ceb2550759f7b08e50bb7eeee76176c611266c16caf076da3eedcf00",
+      "sourceSha256": "fac2d05a05f2d0d2098de59c09b58f42cc875c9caca4fd4c4bd57f3d36e7b12e",
+      "title": "地下河岸低岩",
+      "style": "地下水域·干岸",
+      "category": "岩石",
+      "anchor": "ground",
+      "scale": 0.44,
+      "placementScale": [
+        0.35,
+        1.35
+      ],
+      "textureLimit": 1024,
+      "colliders": [
+        {
+          "shape": "cylinder",
+          "center": [
+            0,
+            0.29,
+            0
+          ],
+          "size": [
+            0.7,
+            0.57,
+            0.7
+          ]
+        }
+      ],
+      "lod": {
+        "near": 38,
+        "far": 72,
+        "mode": "full-mesh"
+      },
+      "role": "solid-offpath",
+      "reason": "只在干岸离开水陆边界的装饰物；不写入流场、生态或潜水地图"
+    },
+    {
+      "id": "qtn:nature:Pebble_Round_2",
+      "decision": "test",
+      "sourceSetSha256": "d891283fc6d23c31ed799e5f0ff217d6e417ff6433e86f6a5c20e11bcdfd18aa",
+      "sourceSha256": "d840c072326701dd5b6c884871948b67cb38e7d10d28773c89ee2ae89da810eb",
+      "title": "干岸卵砾",
+      "style": "地下水域·干岸",
+      "category": "岩石",
+      "anchor": "ground",
+      "scale": 1,
+      "placementScale": [
+        0.35,
+        1.2
+      ],
+      "textureLimit": 512,
+      "colliders": [],
+      "lod": {
+        "near": 22,
+        "far": 41,
+        "mode": "cull"
+      },
+      "role": "floor-decor",
+      "reason": "保留源纹理布局和低矮地面轮廓；禁止为水底资产打标签"
+    },
+    {
+      "id": "qtn:nature:Pebble_Round_3",
+      "decision": "test",
+      "sourceSetSha256": "2b98bd16196644f48b1ea6c8e7b2b303fb6d656267a29506231b40b29fb5a106",
+      "sourceSha256": "d50c99d98abd4db9bc37a454a764b8c19256c889dc90f902ac3d923ca07fe9a3",
+      "title": "干岸扁圆砾",
+      "style": "地下水域·干岸",
+      "category": "岩石",
+      "anchor": "ground",
+      "scale": 1,
+      "placementScale": [
+        0.35,
+        1.2
+      ],
+      "textureLimit": 512,
+      "colliders": [],
+      "lod": {
+        "near": 22,
+        "far": 41,
+        "mode": "cull"
+      },
+      "role": "floor-decor",
+      "reason": "可与卵砾交错，无碰撞、无水文含义"
+    },
+    {
+      "id": "qtn:nature:Pebble_Round_4",
+      "decision": "hold",
+      "reason": "已有两种圆砾角色；待实景脚感及美术重复度比较"
+    },
+    {
+      "id": "qtn:nature:Pebble_Square_1",
+      "decision": "test",
+      "sourceSetSha256": "d24544c8b2d0ec17f85780b322725de29b0b415c2d70366e8c435884f53dcd70",
+      "sourceSha256": "c8a4226bfc4f026a06774afbdefc860633eab2b3fe750f637cab89db9a6cfdef",
+      "title": "干岸棱角片砾",
+      "style": "地下水域·干岸",
+      "category": "岩石",
+      "anchor": "ground",
+      "scale": 1,
+      "placementScale": [
+        0.35,
+        1.2
+      ],
+      "textureLimit": 512,
+      "colliders": [],
+      "lod": {
+        "near": 22,
+        "far": 41,
+        "mode": "cull"
+      },
+      "role": "floor-decor",
+      "reason": "补足岸线的片状轮廓，仅用于干处"
+    },
+    {
+      "id": "qtn:nature:Pebble_Square_3",
+      "decision": "hold",
+      "reason": "已有两种方砾角色；待实景脚感及美术重复度比较"
+    }
+  ]
+}
