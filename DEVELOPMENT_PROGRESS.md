@@ -169,3 +169,8 @@ fd2c55d 上补充 src/main.ts 双肩位射线与近距离遮挡保护、src/natu
 - feature/c03-character-motion 从 S2-X e01f5f6 建立，清单 0.3.4 / 9 已含车门和净空回修。恢复文档 ed88766，未合并并行分支。原版五层闭环复跑 33,791 步见 checks/c03/baseline-tour.txt。
 - 保留原角色、28 动作与 C01 WingRig。新增碰撞后位移观测、同一 mixer 的多动作权重、躯干与双腿分层、支撑相足锁及坡度 IK、起跳/落地、攀爬与自动跨阶抬脚。载具只读取原有承载位移。资源和骨架说明见 docs/C03.md。
 - npm run audit:models、tsc --noEmit、node tests/c03.mjs 通过，见 checks/c03/{rig,ground}.txt。平面着地相单脚平均每步偏移 1.58 / 3.53 / 2.25 mm，不能外推至楼梯。原版对照采集中。下一步 src/animation、src/traversal/swim.ts 实现水中全身姿态，复测暗河及载具。未验收画质、真机。
+
+### 2026-12-13 · C03-03/04 水面和潜泳
+- 继 695f4b2。按物理子步驱动划水与推进、阻尼和短暂悬停，加入水面与潜泳分层、髋部支点、入水/尾流/音效和水下镜头。保留原 swim 主状态与碰撞控制。
+- 首测发现旧湖深水跳跃和上浮冲过水面，修改深水上升及最终上升速度后 node tests/c03.mjs 通过 17 项，见 checks/c03/water.txt。旧 C02 数学 19 项通过，新增 10/30/60/120 Hz 水中积分两项通过，见 substeps.txt。后续微调了漂浮舒展、离岸状态及按键文案，须在最终构建复跑。
+- 恢复 src/character.ts、src/animation/wings.ts。下一步飞行，五层全程与双向交通、画面对照和 Android 待验。

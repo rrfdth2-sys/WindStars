@@ -33,6 +33,7 @@ export function atmosphere(scene: T.Scene) {
     axis: { value: new T.Vector3() },
     haze: { value: new T.Color() },
     dusk: { value: 0 },
+    submerged: { value: 0 },
   };
   const sky = new T.Mesh(
     new T.SphereGeometry(740, 36, 24),
@@ -42,7 +43,7 @@ export function atmosphere(scene: T.Scene) {
       uniforms,
       vertexShader,
       fragmentShader: `
-varying vec3 w;uniform float time,day,rain,dusk;uniform vec3 axis,haze;
+varying vec3 w;uniform float time,day,rain,dusk,submerged;uniform vec3 axis,haze;
 ${noise}
 void main(){
 vec3 d=normalize(w-cameraPosition);
@@ -72,7 +73,7 @@ vec3 cloud=mix(vec3(.56,.71,.93),vec3(1.,.975,.91),smoothstep(.45,.68,lit)+.36*r
 cloud=mix(cloud,mix(vec3(.6,.39,.62),vec3(1.,.77,.51),smoothstep(.4,.64,lit)+.24*rim),dusk);
 col=mix(col,cloud*(.19+.81*day),alpha);
 col=mix(col,vec3(.49,.6,.7)*(.32+.68*day),rain*.62);
-gl_FragColor=vec4(col,1.);
+gl_FragColor=vec4(mix(col,vec3(.045,.34,.49)+h*.19,submerged),1.);
 }`,
     }),
   );
@@ -190,6 +191,7 @@ gl_FragColor=vec4(col,mix(.53+.36*smoothstep(.0,3.,depth)+.09*edge,1.,refractWat
       weather: number,
       t: number,
       room: "mine" | "inn" | "outside",
+      submerged=0,
     ) {
       time.value = t;
       rain.value = weather === 2 ? 1 : 0;
@@ -227,6 +229,13 @@ gl_FragColor=vec4(col,mix(.53+.36*smoothstep(.0,3.,depth)+.09*edge,1.,refractWat
         ambient.intensity += 0.35;
       } else if (pos.y > 58) {
         fog.density *= 1 - 0.39 * clamp((pos.y - 58) / 45);
+      }
+      uniforms.submerged.value=submerged;
+      if(submerged>0){
+        fog.color.lerp(new T.Color(0x126384),submerged);
+        fog.density+=.087*submerged;
+        sun.color.lerp(new T.Color(0x78eaff),.82*submerged);
+        ambient.groundColor.lerp(new T.Color(0x2e8faa),submerged);
       }
       sky.position.copy(cam.position);
     },

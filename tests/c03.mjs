@@ -120,6 +120,66 @@ await withBrowser(async (page) => {
       hero.state === "run" && Number.isFinite(hero.bone("foot1").rotation.x),
       "10 Hz pose sampling",
     );
+    g.warp(0, -0.69, 50, 0);
+    const tread = run(140);
+    check(
+      tread.includes("tread") && tread.includes("float"),
+      "tread to float",
+      tread,
+    );
+    const swim = run(130, 1);
+    const atSpeed = g.motion.speed;
+    check(
+      swim.includes("crawl") && hero.actor.rotation.x < -1.15 && atSpeed > 3,
+      "surface crawl",
+      {
+        atSpeed,
+        hip: hero.bone("pelvis").getWorldPosition(vec()).y,
+        head: hero.bone("eyes").getWorldPosition(vec()).y,
+      },
+    );
+    const coast = run(12);
+    check(
+      coast.includes("coast") && g.motion.speed > 0 && g.motion.speed < atSpeed,
+      "stroke coast",
+      g.motion.speed,
+    );
+    const dive = run(94, 1, true);
+    check(
+      dive.includes("dive-entry") && dive.includes("descend") && p.y < -3,
+      "pitch into dive",
+      dive,
+    );
+    const level = run(23, 1);
+    check(
+      level.includes("submerged") && hero.actor.rotation.x < -1.25,
+      "level underwater",
+      level,
+    );
+    const turn = run(20, 0, true, false, 1);
+    check(turn.includes("under-turn"), "turn in deep water", turn);
+    g.press("jump");
+    const up = run(150, 0, false, true);
+    check(
+      !up.includes("air") &&
+        !up.includes("jump") &&
+        up.includes("ascend") &&
+        up.includes("resurface") &&
+        Math.abs(p.y + 0.636) < 0.2,
+      "swim up and resurface",
+      up,
+    );
+    g.warp(0, -0.69, 50, 0);
+    run(90, 0, true);
+    const hover = run(22);
+    check(hover.includes("hover"), "neutral buoyancy", hover);
+    g.warp(0, -0.69, 60, Math.PI);
+    const shore = run(320, -1);
+    check(
+      !g.swim && phys.grounded && shore.includes("shore"),
+      "exit lake",
+      shore,
+    );
     return report;
   });
   console.log(report.join("\n"));

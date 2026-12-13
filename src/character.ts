@@ -1,3 +1,4 @@
+import { WaterPose } from "./animation/water";
 import { MotionSample } from "./animation/motion";
 import { Pose } from "./animation/pose";
 import { GroundPose } from "./animation/ground";
@@ -18,6 +19,7 @@ export class Character {
   state = "";
   last?: T.AnimationAction;
   private pose: Pose;
+  private water = new WaterPose();
   private ground = new GroundPose();
   private sample?: MotionSample;
   poseState = "idle";
@@ -111,6 +113,7 @@ export class Character {
     this.pose.restore();
     if (this.sample !== sample) {
       this.sample = sample;
+      this.water = new WaterPose();
       this.ground = new GroundPose();
       this.mix.stopAllAction();
       this.state = "";
@@ -122,11 +125,7 @@ export class Character {
     let a = this.clips.get(action)!;
     if (!a) throw Error(action);
     if (action !== this.state) {
-      const startWeight = this.last
-        ? a.isScheduled()
-          ? a.weight
-          : 0
-        : 1;
+      const startWeight = this.last ? (a.isScheduled() ? a.weight : 0) : 1;
       a.reset().setEffectiveWeight(startWeight).play();
       if (
         [
@@ -212,6 +211,24 @@ export class Character {
       8,
       dt,
     );
+    const water = this.water;
+    water.update(dt, sample, motion, action);
+    if (water.state && (action === "swim" || landed || water.state === "shore"))
+      this.poseState = water.state;
+    this.actor.rotation.x = T.MathUtils.lerp(
+      this.actor.rotation.x,
+      water.pitch,
+      water.weight,
+    );
+    this.actor.rotation.z = T.MathUtils.lerp(
+      this.actor.rotation.z,
+      water.roll,
+      water.weight,
+    );
+    const pivot = new V(0, 0.94, 0).applyQuaternion(this.actor.quaternion);
+    this.actor.position
+      .set(0, T.MathUtils.lerp(0.94, water.height, water.weight), 0)
+      .sub(pivot);
     let target = speed * 0.048 + 0.054 * sin(t * 2.8);
     for (let i = 0; i < 4; i++) {
       this.impulse +=
@@ -225,7 +242,7 @@ export class Character {
       0.081 * sin(t * 2 - 0.36),
     );
     this.bone("tail").rotation.set(
-      -this.inertia * 0.36,
+      -this.inertia * 0.36 + 0.56 * water.weight,
       0.42 * sin(t * 2.23),
       0.082 * cos(t * 2.1),
     );
@@ -262,5 +279,6 @@ export class Character {
       dt,
       alpha,
     );
+    water.apply(this.pose);
   }
 }
