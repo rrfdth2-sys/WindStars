@@ -164,3 +164,7 @@ fd2c55d 上补充 src/main.ts 双肩位射线与近距离遮挡保护、src/natu
 ### 2026-12-13 · S3-E / 02 · 样条放样与兼容旧矿网
 - 分支 feature/s3e-studio-v2，前一远端断点 913e6e98d3a53045295e4cf6e26efc208b0a382c。未合并。
 - 六种道路桥梁的中心线、横断面与坡度/折返检查；曲线隧道选择性接入旧米格，未改已有隧道数据。node tests/forge-roads.mjs、tsc --noEmit、FAST=1 node tests/veins.mjs PASS（旧矿往返 15,124 步）。见 checks/s3e/roads.txt。新桥、曲线洞的实际试走尚未验收；下一步导出结构化示范区、复用场景实例和 WorldCore。
+
+### 2026-12-13 · S3-E / 03 · 同源 AI 编译器、已审核资源筛选与栖灯谷设计稿
+- 分支 feature/s3e-studio-v2，前一远端断点 631ad9c6c6c29436994eaf082146865a698c47fb。未合并。
+- 复用 E09 只读索引，CLI 读取基线/按稳定 ID 增量改区/独立种子重新生成、锁定与删除、输出 SVG、碰撞和通路风险定位。npm run test:forge、npm run forge -- generate、tsc --noEmit PASS。新图由工程 JSON 产生，14,183 地形采样、5 路、2 栋可进入木屋设计和 77 个审核模型实例；两个独立生成结果散列一致。见 checks/s3e/compiler.txt 和静态报告。三条警告仍待游戏核验，尚未实走；下一步接入原高度、Rapier、WorldCore 与分离试走。
