@@ -1,4 +1,5 @@
-import {cells} from "../../src/cartography/cells";
+import {cells, cellAt, openJoin} from "../../src/cartography/cells";
+import { sculptExisting } from "../../src/cartography/regional-rock";
 import * as T from "three";
 import { buildWest } from "../../src/cartography/west-cuts";
 import type { OrbitControls } from "three/addons/controls/OrbitControls.js";
@@ -281,6 +282,30 @@ export function viewport(h: Host) {
         const ring=new T.Mesh(new T.RingGeometry(Math.max(.01,r-.075),r,32),new T.MeshBasicMaterial({color:0xe9bd60,side:T.DoubleSide}));
         ring.rotation.x=-Math.PI/2;ring.position.set(x,d.start[1]+.05,z);overlay.add(ring);
       }
+    }
+    if(d.caveStudy?.regional && (layer==="L-1" || layer==="L-2")) {
+      const sketch=sculptExisting(d.caveStudy.regional,d.caveStudy.seed);
+      const pos:number[]=[],col:number[]=[];
+      const put=(quad:number[][],tint:number)=>{
+        const material=new T.Color(tint).toArray();
+        for(const i of [0,1,2,0,2,3]){pos.push(...quad[i]);col.push(...material)}
+      };
+      for(const c of cells.values())if(c.layer===layer&&sketch.at(c)){
+        const {x,z}=c, q=[[x,z],[x,z+1],[x+1,z+1],[x+1,z]];
+        const crown=sketch.crown(c,q);
+        put(crown.positions,crown.finish[0][1]===1?0x9e7e68:0x688b95);
+        const dirs=[[-1,0],[0,1],[1,0],[0,-1]];
+        dirs.forEach(([dx,dz],i)=>{
+          if(cellAt(x+dx,z+dz)||openJoin(c,dx))return;
+          const [a,b]=q[i],[u,v]=q[(i+1)%4];
+          for(const f of sketch.wall(c,[a,c.floor(a,b),b],[u,c.floor(u,v),v]))
+            put(f.positions,f.finish[0][1]===1?0x725649:0x466972);
+        });
+      }
+      const wire=new T.BufferGeometry().setAttribute("position",new T.Float32BufferAttribute(pos,3))
+        .setAttribute("color",new T.Float32BufferAttribute(col,3));
+      const preview=new T.Mesh(wire,new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide}));
+      preview.name="studio/regional-shell";overlay.add(preview);
     }
     // Orthographic survey lines, not a second water renderer.
     if (result.water) {

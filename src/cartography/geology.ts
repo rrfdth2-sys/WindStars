@@ -1,3 +1,5 @@
+import type { RegionalPlan } from "./regional-rock";
+
 // Compact, declarative, build-time output. No URLs, callbacks or user
 // materials. Passage ownership remains with the original metre-cell union.
 export type Lithology = "mine" | "crystal" | "abandoned" | "ruins";
@@ -44,6 +46,7 @@ export type Study = {
   preserveLegacy?: true;
   west?: WestCut[];
   westRim?: "laminated-v1";
+  regional?: RegionalPlan;
   fittings?: Fitting[];
   // Surveyed clearance cylinders for old columns, lintels and hanging relics.
   keep: [number, number, number][];

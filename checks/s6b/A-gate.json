@@ -1,0 +1,80 @@
+{
+  "phase": "A",
+  "candidate": "d469095a7e824fe8625119445efdf0a904f57505077706d16cc1970537f8cbfa",
+  "fixture": "87ac22b7e40c20c917246d71d06fc4279d721cd80e1b59ebc59a43087e3cfe9c",
+  "tallies": {
+    "center:legal": 1110,
+    "edge:legal": 12908,
+    "corner:legal": 12404,
+    "edge:reject": 748,
+    "corner:reject": 1252,
+    "old-wall:reject": 2128,
+    "old-wall:legal": 2850,
+    "old-seam:legal": 954,
+    "adjacent-original:legal": 906,
+    "old-seam:reject": 70,
+    "adjacent-original:reject": 76,
+    "layer-boundary:legal": 64,
+    "layer-boundary:reject": 8,
+    "center:reject": 28,
+    "protected-route:legal": 10,
+    "wet-edge:legal": 3,
+    "protected-route:reject": 2
+  },
+  "maxDiff": 0,
+  "priorMax": 0.08200031042098921,
+  "faults": [],
+  "info": {
+    "cells": 824,
+    "byId": {
+      "dry-descent": 474,
+      "tide-hall": 248,
+      "vault-link": 102
+    },
+    "faces": 1980,
+    "minVault": 3.6261859784610238,
+    "maxRib": 0.6118994494078805,
+    "avoidedWet": {}
+  },
+  "borrowed": 0,
+  "cpuDisabledMs": 65,
+  "cpuScopedMs": 64,
+  "rayCmp": {
+    "count": 6660,
+    "floating": 356,
+    "upperChanges": 1,
+    "maxLowerDrift": 4.76837158203125e-7,
+    "largestUpper": 0.4011807441711426,
+    "protectedFailures": []
+  },
+  "old": {
+    "wet": 48,
+    "dry": 16842,
+    "water": "9ed41afa2006eaff3801427c4d74aee6361ca806b6d460baebcfc33a1942360c",
+    "side": "51ef7ae348fd917c7bf70b3c194274185df942064aaaf0c5867885750e1a5a84",
+    "sideCount": 6660,
+    "protect": "e50af30ead9fea23224cc57951b16720bad264152947121dd33b27b55cd0703a",
+    "areas": 1138
+  },
+  "new": {
+    "wet": 48,
+    "dry": 16842,
+    "water": "9ed41afa2006eaff3801427c4d74aee6361ca806b6d460baebcfc33a1942360c",
+    "side": "33cefe60adbb1499e74f262913a403ab7b43c4a0ad10813657793a747145af97",
+    "sideCount": 6660,
+    "protect": "e50af30ead9fea23224cc57951b16720bad264152947121dd33b27b55cd0703a",
+    "areas": 1138
+  },
+  "oldMesh": {
+    "positions": "65fbd1f918cc46c6538e42ed7da23c50ceecd0ed785a4472e5b769e7c0ec0dd8",
+    "indices": "b2dde3df91c9a320bed61fd74f1446c75512eabf7412e7260316232ea318a98f",
+    "colors": "ef16ce20f1291102b8d5d0173ce2704e86c228be4c4fe72cbb3a9a0498b59955",
+    "triangles": 17122
+  },
+  "activeMesh": {
+    "positions": "15694815e92fc4cdcefd5d5d72a12c6682c65346f0d477cb93cf0530572ccc44",
+    "indices": "91597a043bb9839029bc6e34694111e4afc24d9dbd907a50c90543aaf04d7b51",
+    "colors": "1d2b3058dc14bcef1a4ecfe7bda0519cabe7d108110f93fdc05f37507ed031a3",
+    "triangles": 18706
+  }
+}

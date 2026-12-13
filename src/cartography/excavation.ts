@@ -1,5 +1,6 @@
 import { studies } from "./active";
 import { shapeRock } from "./karst";
+import { sculptExisting } from "./regional-rock";
 import { mountRock } from "./rock-finish";
 import * as T from "three";
 import { mineStone } from "../world/caverns";
@@ -11,22 +12,27 @@ import type { Physics } from "../physics";
 export function excavation(scene: T.Scene, phys: Physics) {
   if (!cells.size) return;
   const plan = studies[0]?.caveStudy,
-    geology = plan?.beds.length ? shapeRock(plan, studies[0].features) : undefined;
+    geology = plan?.beds.length ? shapeRock(plan, studies[0].features) : undefined,
+    regional = plan?.regional ? sculptExisting(plan.regional,plan.seed) : undefined;
   const pos: number[] = [],
     idx: number[] = [],
-    colors: number[] = [];
+    colors: number[] = [],
+    marks:number[]=[];
   function face(
     a: number[],
     b: number[],
     c: number[],
     d: number[],
     tint: number,
+    survey?: number[][],
   ) {
     const i = pos.length / 3;
-    for (const v of [a, b, c, d]) {
+    const color=new T.Color(tint).toArray();
+    [a,b,c,d].forEach((v,i)=>{
       pos.push(...v);
-      colors.push(...new T.Color(tint).toArray());
-    }
+      colors.push(...color);
+      if(regional)marks.push(...(survey?.[i]??[0,0]));
+    });
     idx.push(i, i + 1, i + 2, i, i + 2, i + 3);
   }
   for (const cell of cells.values()) {
@@ -40,9 +46,10 @@ export function excavation(scene: T.Scene, phys: Physics) {
     const bottom = corners.map(([u, v]) => [u, floor(u, v), v]);
     const targeted = geology?.own(cell),
       tie = geology?.tieback(cell);
+    const crown=regional?.at(cell)? regional.crown(cell,corners):undefined;
     const top = targeted
       ? geology!.surface(cell, corners, bottom)
-      : bottom.map(([u, y, v]) => [
+      : crown?.positions ?? bottom.map(([u, y, v]) => [
           u,
           open ? Math.max(y, height(u, v)) : y + cell.height,
           v,
@@ -59,7 +66,7 @@ export function excavation(scene: T.Scene, phys: Physics) {
         cell.layer === "L-2" ? 0x427c8b : 0x697993,
       );
     if (!open && !targeted && !tie)
-      face(top[3], top[2], top[1], top[0], 0x30345a);
+      face(top[3], top[2], top[1], top[0], 0x30345a,crown?.finish.slice().reverse());
     const dirs = [
       [-1, 0],
       [0, 1],
@@ -81,7 +88,7 @@ export function excavation(scene: T.Scene, phys: Physics) {
               [a, floor, b],
               geology?.own(n)
                 ? geology.roof(n, a, b)
-                : [
+                : regional?.top(n,a,b) ?? [
                     a,
                     n.open ? Math.max(floor, height(a, b)) : floor + n.height,
                     b,
@@ -114,6 +121,9 @@ export function excavation(scene: T.Scene, phys: Physics) {
       }
       if (tie)
         geology!.patch([bottom[i], bottom[j], top[j], top[i]], tie, 1, 0.91);
+      else if(crown)
+        for(const {positions:[a,b,c,d],finish} of regional!.wall(cell,bottom[i] as [number,number,number],bottom[j] as [number,number,number]))
+          face(a,b,c,d,0x445570,finish);
       else
         face(bottom[i], bottom[j], top[j], top[i], shaft ? 0x533e48 : 0x445570);
       if (!open && (x + z) % 9 === 0) {
@@ -149,9 +159,11 @@ export function excavation(scene: T.Scene, phys: Physics) {
   const geo = new T.BufferGeometry();
   geo.setAttribute("position", new T.Float32BufferAttribute(pos, 3));
   geo.setAttribute("color", new T.Float32BufferAttribute(colors, 3));
+  if(regional)geo.setAttribute("survey",new T.Float32BufferAttribute(marks,2));
   geo.setIndex(idx);
   geo.computeVertexNormals();
-  const surface = mesh(scene, geo, mineStone(time));
+  const surface = mesh(scene, geo, mineStone(time,0,undefined,!!regional));
+  if(regional)surface.userData.regionalShell=regional.stats();
   surface.name = "network/rock";
   phys.shell(pos, idx, 0);
   if (geology && plan) return mountRock(scene, phys, geology.finish(), plan);

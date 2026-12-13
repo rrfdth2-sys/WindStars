@@ -1,0 +1,171 @@
+// Data-driven upper-shell survey clipped to immutable, already existing metre
+// cells. The result is passed to the SAME renderer/Physics.shell as before.
+// No terrain grid, navigation graph, occupancy, or save point gets rewritten.
+import { cellAt, cells } from "./cells";
+import { onSpan } from "./paths";
+import { waters } from "./water/map";
+import builtIn from "./world.json";
+import type { Feature } from "./layout";
+
+type Cell = NonNullable<ReturnType<typeof cellAt>>;
+type XYZ = [number,number,number];
+type Mark = [number,number];
+type Bound = [number,number,number,number]; // minX,maxX,minZ,maxZ
+export const profiles = { adit: 1, vault: 2 } as const;
+export type RockProfile = keyof typeof profiles;
+export type RegionalPlan = {
+  cuts: { target:string; box:Bound; profile:RockProfile; relief:number }[];
+  keep: [number,number,number][]; // protect measured joins, fixtures and openings
+};
+type Cut = RegionalPlan["cuts"][number];
+type Zone = { f:Feature; span:number; cut:Cut; alongX:boolean };
+const featureMap=new Map((builtIn.features as Feature[]).map(f=>[f.id,f]));
+const clamp=(x:number,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const blend=(a:number,b:number,t:number)=>a+(b-a)*t;
+const ease=(n:number)=>{const t=clamp(n);return t*t*(3-2*t)};
+const fract=(n:number)=>n-Math.floor(n);
+function hash(a:number,b:number,seed:number) {
+  let n=Math.imul(a,1597334677)^Math.imul(b,3812015801)^seed;
+  n=Math.imul(n^(n>>>16),2246822519);
+  return ((n^(n>>>13))>>>0)/4294967295;
+}
+function noise(x:number,z:number,seed:number) {
+  const a=Math.floor(x),b=Math.floor(z),u=ease(x-a),v=ease(z-b);
+  return blend(blend(hash(a,b,seed),hash(a+1,b,seed),u),
+    blend(hash(a,b+1,seed),hash(a+1,b+1,seed),u),v);
+}
+const margin=2.73; // normal capsule, old floor projection and side slope slack
+const tiers=[0,.20,.49,.67,.84,1] as const;
+const sides=[[-.5,-.5],[-.5,.5],[.5,-.5],[.5,.5]] as const;
+
+// A conservative dry mask must pass against the actual S4 field, not just
+// its labels. Water points and floors are never relaxed to fit a new style.
+function readyCells(plan:RegionalPlan) {
+  const field=waters, rows:Record<string,{cells:number;minHeight:number;excluded:number}>={};
+  const selected=new Map<Cell,Cut>(),water=new Map<Cell,string>();
+  for(const c of cells.values()){
+    const cut=plan.cuts.find(o=>{
+      const [a,b,u,v]=o.box;
+      return c.id===o.target && c.x>=a && c.x+1<=b && c.z>=u && c.z+1<=v;
+    });
+    if(!cut)continue;
+    if(c.open||c.shaft||c.exit||c.height<4.7)throw Error(c.id+" 覆盖开放口、竖井或低净空");
+    const row=rows[c.id]??(rows[c.id]={cells:0,minHeight:Infinity,excluded:0});
+    for(const [a,b] of [[.002,.002],[.002,.998],[.5,.5],[.998,.002],[.998,.998]]){
+      const x=c.x+a,z=c.z+b,y=c.floor(x,z);
+      for(const h of [-.33,0,.52,1.27,2.36,4.5,c.height]){
+        const wet=field.sample({x,y:y+h,z},0,.1);
+        if(wet)water.set(c,wet.body.id);
+      }
+    }
+    selected.set(c,cut);
+    row.minHeight=Math.min(row.minHeight,c.height);
+  }
+  // A surveyed dry passage can touch an existing waterfall across a corner.
+  // Keep that intersection and its entire one-cell rim as literal host
+  // geometry. Do not count those cells as generated or adjust the water.
+  const avoided:Record<string,number>={};
+  for(const [c,cut] of selected){
+    const wet=[[-1,-1],[-1,0],[-1,1],[0,-1],[0,0],[0,1],[1,-1],[1,0],[1,1]]
+      .map(([x,z])=>cellAt(c.x+x+.5,c.z+z+.5)).flatMap(c=>c&&water.has(c)?[water.get(c)!]:[])[0];
+    if(wet){
+      selected.delete(c);
+      rows[cut.target].excluded++;
+      avoided[wet]=(avoided[wet]??0)+1;
+    }else rows[cut.target].cells++;
+  }
+  const count=selected.size;
+  if(!count||count>2200||plan.cuts.some(c=>!rows[c.target]?.cells||rows[c.target].excluded>(rows[c.target].cells+rows[c.target].excluded)*.35))
+    throw Error("原岩面范围超预算、过湿或不存在: "+JSON.stringify({rows,count,avoided}));
+  return {selected,survey:{rows,count,avoided}};
+}
+export const inspectRegional=(plan:RegionalPlan)=>readyCells(plan).survey;
+
+export function sculptExisting(plan:RegionalPlan,seed:number) {
+  const zones=new Map<string,Zone>();
+  for(const cut of plan.cuts){
+    const f=featureMap.get(cut.target);
+    if(!f)throw Error("Unknown base passage "+cut.target);
+    const [a,b,u,v]=cut.box;
+    zones.set(cut.target,{f,span:(f.width??4)*.5,cut,alongX:b-a>v-u});
+  }
+  const windows=new Map<Cell,Zone>();
+  const counts:Record<string,number>={};
+  const {selected,survey}=readyCells(plan);
+  for(const [c] of selected){
+    windows.set(c,zones.get(c.id)!);
+    counts[c.id]=(counts[c.id]??0)+1;
+  }
+  type Corner={top:XYZ;bottom:XYZ;push:number;shade:number;kind:number;nx:number;nz:number;grain:number};
+  const seen=new Map<string,Corner>();
+  const witness={cells:windows.size,byId:counts,faces:0,minVault:Infinity,maxRib:0,avoidedWet:survey.avoided};
+  function joint(c:Cell,x:number,z:number) {
+    const key=c.id+":"+c.layer+":"+x+":"+z+":"+c.floor(x,z);
+    const s=windows.get(c)!;
+    const old=seen.get(key);
+    if(old)return old;
+    let tx=0,tz=0,wetGap=1;
+    for(const [dx,dz] of sides){
+      const neighbor=cellAt(x+dx,z+dz);
+      if(!neighbor){tx+=dx;tz+=dz}
+      else if(windows.get(neighbor)!==s||neighbor.layer!==c.layer)wetGap=0;
+    }
+    const len=Math.hypot(tx,tz)||1;
+    const [a,b,u,v]=s.cut.box;
+    const along=s.alongX?x:z,edge=s.alongX?Math.min(x-a,b-x):Math.min(z-u,v-z);
+    let fade=ease(edge/2.8)*wetGap;
+    for(const [kx,kz,r] of plan.keep)
+      fade=Math.min(fade,ease((Math.hypot(x-kx,z-kz)-r)/1.85));
+    let distance=Infinity;
+    for(let i=1;i<s.f.points.length;i++)
+      distance=Math.min(distance,onSpan(x,z,s.f.points[i-1],s.f.points[i]).d);
+    const across=clamp(distance/s.span),broad=noise(x*.193,z*.19,seed+24),
+      splinter=noise(x*.93,z*.92,seed+31);
+    const vault=s.cut.profile==="vault";
+    const masonry=1-ease(Math.abs(fract((along+240)/4.85)-.5)*4.7);
+    const strata=Math.pow(across,vault?2.35:2.70), strength=fade*s.cut.relief;
+    const drop=(vault
+      ? .12+broad*.19+strata*(.73+c.height*.122)+.42*masonry
+      : .13+.41*broad+.20*splinter+strata*.91+.19*Math.sin(along*.677)**2)*strength;
+    const floor=c.floor(x,z);
+    const y=floor+Math.max(margin+.75,c.height-drop);
+    const push=Math.min(.65,(vault?.34+.28*masonry:.31+.34*broad+.14*splinter)*strength);
+    const j:Corner={top:[x,y,z],bottom:[x,floor,z],push,shade:fade,kind:profiles[s.cut.profile],
+      nx:tx/len,nz:tz/len,grain:splinter};
+    seen.set(key,j);
+    if(fade>.05)witness.minVault=Math.min(witness.minVault,y-floor);
+    witness.maxRib=Math.max(witness.maxRib,push);
+    return j;
+  }
+  const mark=(j:Corner):Mark=>[j.shade,j.kind];
+  function crown(c:Cell,corners:number[][]) {
+    const zones=corners.map(([x,z])=>joint(c,x,z));
+    return {positions:zones.map(j=>j.top),finish:zones.map(mark)};
+  }
+  function wall(c:Cell,l:XYZ,r:XYZ) {
+    const A=joint(c,l[0],l[2]),B=joint(c,r[0],r[2]);
+    const step=(j:Corner,t:number):XYZ=>{
+      if(t===0)return j.bottom;
+      if(t===1)return j.top;
+      const [x,y,z]=j.bottom;
+      // Exact unchanged xz and original slope for the entire lower band.
+      if(t===tiers[1])return [x,y+margin,z];
+      const h=(t-tiers[1])/(1-tiers[1]);
+      const swell=j.push*Math.sin(Math.PI*h)*(.77+.35*j.grain);
+      return [x-j.nx*swell,blend(y+margin,j.top[1],h),z-j.nz*swell];
+    };
+    const panels:{positions:XYZ[];finish:Mark[]}[]=[];
+    for(let i=1;i<tiers.length;i++){
+      const a=tiers[i-1],b=tiers[i];
+      panels.push({positions:[step(A,a),step(B,a),step(B,b),step(A,b)],finish:[mark(A),mark(B),mark(B),mark(A)]});
+    }
+    witness.faces+=2*panels.length;
+    return panels;
+  }
+  const at=(c:Cell)=>windows.has(c);
+  return {
+    at,crown,wall,
+    top:(c:Cell,x:number,z:number)=>at(c)?joint(c,x,z).top:undefined,
+    stats:()=>({...witness,minVault:Number.isFinite(witness.minVault)?witness.minVault:null}),
+  };
+}

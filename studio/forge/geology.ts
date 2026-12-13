@@ -9,6 +9,7 @@ import { mineX } from "../../src/world/strata";
 import { buildWest, westProfile, westWidth } from "../../src/cartography/west-cuts";
 import { distance, onSpan } from "../../src/cartography/paths";
 import { check } from "../../src/core/protocol";
+import { inspectRegional,profiles } from "../../src/cartography/regional-rock";
 
 // Authoring only. Runtime receives one normalized record for each existing
 // passage, never a second map or editor generator.
@@ -52,6 +53,7 @@ export type StudyInput = {
   preserveLegacy?: true;
   west?: Study["west"];
   westRim?: Study["westRim"];
+  regional?: Study["regional"];
 };
 function shape(x: object, names: string) {
   check(
@@ -65,15 +67,15 @@ function shape(x: object, names: string) {
 export function geology(a: Area): Study | undefined {
   const g = a.caveStudy;
   if (g === undefined) return;
-  shape(g, "beds keep fittings preserveLegacy west westRim");
+  shape(g, "beds keep fittings preserveLegacy west westRim regional");
   check(g.westRim === undefined || (g.westRim === "laminated-v1" && !!g.west?.length), "连续岩面只能用于已审核西线壳");
   check(g.preserveLegacy === undefined || g.preserveLegacy === true, "原位净空保护值无效");
   check(
-    Array.isArray(g.beds) && g.beds.length <= 12 && (g.beds.length >= 1 || g.west?.length),
+    Array.isArray(g.beds) && g.beds.length <= 12 && (g.beds.length >= 1 || g.west?.length || g.regional),
     "需选择 1…12 条原始通道",
   );
   check(
-    a.start[3] === "L-1" &&
+    (a.start[3] === "L-1" || (g.regional && a.start[3]==="L-2")) &&
       a.strokes.length +
         a.ways.length +
         a.features.length +
@@ -82,6 +84,29 @@ export function geology(a: Area): Study | undefined {
       a.previewWater === undefined,
     "洞穴试样不得更改地形、拓扑、交通、水域或建筑",
   );
+  if (g.regional !== undefined) {
+    const scope=g.regional;
+    shape(scope,"cuts keep");
+    check(g.preserveLegacy && !g.beds.length && !g.west && !g.keep?.length && !g.fittings?.length &&
+      !a.objects.length && !a.templates.length && !a.atmosphere.length,
+      "区域岩层只用原岩体，不允许摆放对象、灯光、场景或改动路网");
+    check(Array.isArray(scope.cuts) && scope.cuts.length>=1 && scope.cuts.length<=9,"原通道数量超预算");
+    check(Array.isArray(scope.keep) && scope.keep.length<=40 && scope.keep.every(p=>Array.isArray(p)&&p.length===3&&
+      p.every(Number.isFinite)&&within(a.bounds,p[0],p[1])&&p[2]>=.8&&p[2]<=8), "区段净空保护点有误");
+    const ids=new Set<string>();
+    for(const c of scope.cuts){
+      shape(c,"target box profile relief");
+      check(typeof c.target==="string"&&!ids.has(c.target)&&layout.features.some(f=>f.id===c.target&&(f.kind==="tunnel"||f.kind==="portal")), "只能雕绘既有隧道或旧坡道");
+      ids.add(c.target);
+      check(Array.isArray(c.box)&&c.box.length===4&&c.box.every(Number.isInteger)&&
+        c.box[0]<c.box[1]&&c.box[2]<c.box[3]&&within(a.bounds,c.box[0],c.box[2])&&within(a.bounds,c.box[1],c.box[3]),"雕绘范围越界或不完整");
+      check(Object.hasOwn(profiles,c.profile)&&Number.isFinite(c.relief)&&c.relief>=.03&&c.relief<=1,"岩面轮廓或起伏值错误");
+    }
+    inspectRegional(scope);
+    const [x,y,z,l]=a.start,here=cellAt(x,z);
+    check(here&&!here.open&&!here.shaft&&ids.has(here.id)&&l===here.layer&&Math.abs(here.floor(x,z)-y)<.16,"试走应从原有合法干槽启动");
+    return {seed:a.seed,beds:[],keep:[],preserveLegacy:true,regional:structuredClone(scope)};
+  }
   if (g.west !== undefined) {
     check(g.preserveLegacy && Array.isArray(g.west) && g.west.length >= 1 && g.west.length <= 2 &&
       !g.beds.length && !g.keep?.length && !g.fittings?.length && !a.objects.length &&

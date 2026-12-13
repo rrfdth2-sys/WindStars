@@ -4,6 +4,7 @@ import recipe from "../examples/s6-echo-recipe.json";
 import compatRecipe from "../examples/s6b-echo-recipe.json";
 import westRecipe from "../examples/s6b-west-recipe.json";
 import rimRecipe from "../examples/s6b-west-rim-recipe.json";
+import dryRecipe from "../examples/s6b-A-recipe.json";
 import {strata} from "./geology";
 import type {Lithology} from "../../src/cartography/geology";
 import demo from "../examples/jade-valley.json";
@@ -192,7 +193,7 @@ export function mount(host: Host) {
     const first = result()
       .district.features.flatMap((f) => f.points)
       .find((p) => p[3] === layer);
-    alt = layer === "L0" ? 0 : (current().caveStudy ? current().start[1] : first?.[1] ?? elevation[layer]);
+    alt = layer === "L0" ? 0 : (current().caveStudy && current().start[3]===layer ? current().start[1] : first?.[1] ?? elevation[layer]);
     field("layer").value = layer;
     field("alt").value = String(alt);
     field("alt").disabled = layer === "L0";
@@ -302,7 +303,7 @@ export function mount(host: Host) {
     active = i;
     selected.clear();
     focusId = "";
-    level(current().caveStudy?"L-1":"L0");
+    level(current().caveStudy?current().start[3]:"L0");
     switchTab("design");
     zoom();
   }
@@ -394,10 +395,23 @@ export function mount(host: Host) {
         activateArea(n);
       };
       button(panel,"打开原位保护矿脉",()=>open(compatRecipe),"wide","open-compatible-strata");
+      button(panel,"打开东部干廊岩层",()=>open(dryRecipe),"wide","open-east-dry");
       button(panel,"打开西线连续岩面",()=>open(rimRecipe),"wide","open-west-rim");
       button(panel,"打开西线干廊初版",()=>open(westRecipe),"wide","open-west-dry");
       button(panel,"打开旧版矿脉审图",()=>open(recipe),"wide","open-strata");
       note(panel,"旧版原位门禁未通过。新试样和旧试样不会互相覆盖当前工程；正式地图不会自动加载。");
+    }else if(a.caveStudy.regional){
+      title(panel,"旧通道岩面 · 真实双层");
+      note(panel,"只重建测量范围内通道的上肩、壁面和穹顶。下部通行带、原坡地面、水域、位置 ID 不变。");
+      a.caveStudy.regional.cuts.forEach((cut,i)=>{
+        title(panel,kinds.tunnel+" · "+cut.target);
+        input(panel,"regional-profile-"+i,"岩面轮廓",cut.profile,{adit:"人工矿脉",vault:"块石拱券"});
+        input(panel,"regional-relief-"+i,"起伏（0.03–1）",cut.relief);
+      });
+      button(panel,"生成连续上部岩面",()=>commit(area=>{
+        area.caveStudy!.regional!.cuts=area.caveStudy!.regional!.cuts.map((cut,i)=>
+          ({...cut,profile:field("regional-profile-"+i).value as typeof cut.profile,relief:num("regional-relief-"+i)}));
+      },"已按原岩体再生成"),"wide action","apply-regional");
     }else if(a.caveStudy.west?.length){
       title(panel,"西线干廊 · 原位保护试样");
       button(panel,a.caveStudy.westRim ? "查看初版岩面" : "应用连续古矿岩面",()=>{
