@@ -3,9 +3,23 @@
 import { withBrowser } from "./browser.mjs";
 import { pilot } from "./network-controls.mjs";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { loadForge } from "../tools/forge-loader.mjs";
+const selected = process.env.WS_WET_STUDY;
+const marker = "original-water-save-must-be-untouched";
+const overlay = selected ? JSON.parse(readFileSync(selected)) : null;
+const { ground } = overlay ? await loadForge("/src/land.ts") : {};
 await withBrowser(
   async (page) => {
-    const { go, drive, use, state } = await pilot(page);
+    if (overlay) {
+      page.setDefaultTimeout(180000);
+      await page.addInitScript(({ id, districts, y, marker }) => {
+        sessionStorage.setItem("windstars.studio.trial.2",JSON.stringify({ districts, id, start:[0,y,115,"L0"],hour:10.5,weather:0 }));
+        localStorage.setItem("windstars.save.2", marker);
+      }, {id: overlay.find(d=>d.caveStudy).id, districts: overlay, y: ground(0,115), marker});
+    }
+    const { go, drive, use, state } = await pilot(page, overlay ? {url:"/?studio=2"} : {});
+    if (overlay) assert.equal(await page.evaluate(()=>!!debug.scene.getObjectByName("network/geology")),true);
     const locations = await page.evaluate(() => {
       const { p, world, game: g, phys, waters } = debug;
       window.swimTo = (x, y, z) => {
@@ -137,6 +151,10 @@ await withBrowser(
         "PASS continuous second circuit: surface > adit > flooded east bypass > echo garden > north exit > adit",
         JSON.stringify(await state()),
       );
+    }
+    if (overlay) {
+      assert.equal(await page.evaluate(()=>localStorage.getItem("windstars.save.2")),marker);
+      console.log("PASS selected cave overlay during both existing S4 water circuits; original save marker unchanged.");
     }
   },
   { viewport: { width: 850, height: 426 } },

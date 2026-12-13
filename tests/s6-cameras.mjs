@@ -23,7 +23,7 @@ const snapshot = {
 };
 const out = "v03-shots/s6/" + stage;
 mkdirSync(out, { recursive: true });
-const shots = JSON.parse(readFileSync("studio/examples/s6-cameras.json"));
+const shots = JSON.parse(readFileSync(process.env.WS_CAMERA_PLAN || "studio/examples/s6-cameras.json"));
 console.log(
   "Audit",
   stage,
