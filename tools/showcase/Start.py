@@ -38,7 +38,7 @@ parser = argparse.ArgumentParser()
 parser.add_argument("--check", action="store_true")
 parser.add_argument("--no-browser", action="store_true")
 parser.add_argument("--showcase", action="store_true", help="Open isolated Studio trial instead of the normal game")
-default_port = {"selenite-west-study":41664}.get(study["id"],41663) if study else 41319
+default_port = {"selenite-west-study":41664,"windstars-underground-review":41666}.get(study["id"],41663) if study else 41319
 parser.add_argument("--port", type=int, default=default_port)
 args = parser.parse_args()
 if args.check:

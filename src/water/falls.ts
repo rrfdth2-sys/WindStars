@@ -4,11 +4,15 @@ import { day, time } from "../sky";
 import { dropAt, windX } from "../cartography/water/field";
 import type { Body, XYZ } from "../cartography/water/schema";
 import { waters } from "../cartography/water/map";
+import { underground } from "../cartography/cells";
+import { gallerySeep,reviewGalleryFall } from "./gallery-review";
 import { stoneBatch, rockIds } from "./stone";
 const { sin, cos, PI, hypot, abs, max, min, sqrt } = Math;
 const TAU = 2 * PI;
 const V = T.Vector3;
 const mistCaps = [112, 256, 512, 768];
+const seepCaps=[0,12,24,36];
+type FallSpec=Pick<Body,"id"|"points"|"width"|"wall">;
 const noise = `
 float hash(vec2 p){vec3 a=fract(p.xyx*vec3(.1031,.11369,.13787));a+=dot(a,a.yzx+19.19);return fract((a.x+a.y)*a.z);}
 float n(vec2 p){vec2 i=floor(p),u=fract(p);u=u*u*(3.-2.*u);return mix(mix(hash(i),hash(i+vec2(1,0)),u.x),mix(hash(i+vec2(0,1)),hash(i+1.),u.x),u.y);}
@@ -25,7 +29,7 @@ function indexed(pos: number[], uv: number[], indices: number[]) {
   g.computeBoundingSphere();
   return g;
 }
-function basis(f: Body) {
+function basis(f: FallSpec) {
   const [[x, , z], [a, , c]] = f.points;
   const angle = Math.atan2(a - x, c - z);
   return {
@@ -38,14 +42,14 @@ function basis(f: Body) {
 }
 // Tube cross-sections flatten at the lip. Each ring is equally spaced in
 // *flight time*, not distance; highlights therefore accelerate with gravity.
-function sheets(f: Body, detail: boolean) {
+function sheets(f: FallSpec, detail: boolean, local=false) {
   const { rx, rz, dx, dz } = basis(f),
     v: number[] = [],
     uv: number[] = [],
     index: number[] = [];
-  const rings = detail ? 46 : 15,
-    sides = detail ? 9 : 5,
-    count = detail ? 9 : 4;
+  const rings = local?detail?16:7:detail?46:15,
+    sides = local?detail?5:4:detail?9:5,
+    count = local?detail?3:1:detail?9:4;
   const w = f.width,
     wall = f.wall,
     H = f.points[0][1] - f.points[1][1];
@@ -130,7 +134,8 @@ function sheets(f: Body, detail: boolean) {
         float rim=pow(1.-abs(dot(normalize(N),normalize(cameraPosition-P))),2.);
         vec3 col=mix(vec3(.088,.53,.69),vec3(.47,.86,.92),.27+.54*shade);
         col=mix(col,vec3(.96,1.,.985),clamp(frost+.22*rim+smoothstep(.84,1.,p)*.28,0.,1.));
-        gl_FragColor=vec4(col*(.39+.61*day),(.47+.37*frost+.1*rim)*(1.-.96*gaps));
+        float fogWeight=${local?"clamp(1.-exp(-.019*length(cameraPosition-P)),0.,.57)":"0."};
+        gl_FragColor=vec4(mix(col*(.39+.61*day),vec3(.18,.34,.44),fogWeight),(.47+.37*frost+.1*rim)*(1.-.96*gaps)*${local?".76":"1."});
       }`,
   });
   const mesh = new T.Mesh(g, mat);
@@ -140,10 +145,10 @@ function sheets(f: Body, detail: boolean) {
 }
 // One GPU batch: droplets, widening broken side jets, windborne mist and
 // ballistic splashes. Static seeds; drawRange implements the particle budget.
-function spray(f: Body) {
+function spray(f: FallSpec, local=false) {
   const g = new T.BufferGeometry(),
     seeds = [];
-  for (let i = 0; i < mistCaps[3]; i++)
+  for (let i = 0; i < (local?seepCaps[3]:mistCaps[3]); i++)
     seeds.push(i % 11, ((i * 239) % 997) / 997, ((i * 197) % 661) / 661);
   g.setAttribute("position", new T.Float32BufferAttribute(seeds, 3));
   const D = dropAt(f, 1).duration;
@@ -170,7 +175,7 @@ function spray(f: Body) {
         if(kind<3.){
           float s=fract(clock*(.31+.09*id)+seed);
           p.xz+=radial*width*(.28+s*.76);p.x+=wind*s*1.55;
-          p.y+=.4+3.9*s*seed;size=(1.4+3.8*s)*(.66+.65*seed);
+          p.y+=(.4+3.9*s*seed)*${local?".146":"1."};size=(1.4+3.8*s)*(.66+.65*seed)*${local?".188":"1."};
           alpha=.2*sin(3.14159*s);mist=1.;
         }else if(kind<7.){
           float t=fract(clock/duration+seed);
@@ -186,7 +191,7 @@ function spray(f: Body) {
           alpha=.9*sin(3.14159*t);size=.062+.185*seed;
         }
         vec4 pc=viewMatrix*vec4(p,1.);
-        gl_PointSize=clamp(540.*size/max(.5,-pc.z),1.,140.);
+        gl_PointSize=clamp(540.*size/max(.5,-pc.z),1.,${local?"26.":"140."});
         gl_Position=projectionMatrix*pc;
       }`,
     fragmentShader: `
@@ -202,9 +207,9 @@ function spray(f: Body) {
   ps.renderOrder = 2;
   return ps;
 }
-function foam(f: Body) {
+function foam(f: FallSpec, local=false) {
   const mesh = new T.Mesh(
-    new T.PlaneGeometry(f.width * 4.85, f.width * 4.85).rotateX(-PI / 2),
+    new T.PlaneGeometry(f.width * (local?.69:4.85), f.width * (local?.46:4.85)).rotateX(-PI / 2),
     new T.ShaderMaterial({
       transparent: true,
       depthWrite: false,
@@ -226,7 +231,7 @@ function foam(f: Body) {
     }),
   );
   mesh.position.set(...f.points[1]);
-  mesh.position.y += 0.038;
+  mesh.position.y += local? .025 : .038;
   mesh.renderOrder = -1;
   mesh.name = "s4/fall/wash";
   return mesh;
@@ -317,17 +322,24 @@ function supply(b: Body, stone: ReturnType<typeof stoneBatch>) {
   m.name = "s4/source/" + b.id;
   return m;
 }
+function createFallVisual(scene:T.Scene,f:FallSpec,profile:"sky"|"ledge"){
+  const local=profile==="ledge";
+  const root=new T.Group();
+  root.name=local?"s4/gallery-seep-review":"s4/"+f.id;
+  scene.add(root);
+  const O=new V(...f.points[0]),P=new V(...f.points[1]);
+  const halfway=P.clone().lerp(O,.5);
+  const near=sheets(f,true,local),far=sheets(f,false,local);
+  const ps=spray(f,local),impact=foam(f,local);
+  const soundPoint=P.clone();
+  soundPoint.y+=1.6;
+  if(local)root.add(near,far,ps,impact);
+  return {root,O,P,halfway,near,far,ps,impact,soundPoint};
+}
 export function falls(scene: T.Scene, phys: Physics, library: T.Object3D) {
   const flows = waters.falls.map((f) => {
-    const root = new T.Group();
-    scene.add(root);
-    root.name = "s4/" + f.id;
-    const O = new V(...f.points[0]),
-      P = new V(...f.points[1]);
-    const near = sheets(f, true),
-      far = sheets(f, false),
-      ps = spray(f),
-      impact = foam(f);
+    const fx=createFallVisual(scene,f,"sky");
+    const {root,O,P}=fx;
     const stones = stoneBatch(library, root, phys, rockIds[0]);
     const feed = waters.plan.bodies.find((b) => b.next === f.id);
     if (feed) {
@@ -354,11 +366,11 @@ export function falls(scene: T.Scene, phys: Physics, library: T.Object3D) {
       );
     }
     stones.finish();
-    root.add(near, far, ps, impact);
-    const soundPoint = P.clone();
-    soundPoint.y += 1.6;
-    return { root, O, P, near, far, ps, impact, soundPoint };
+    root.add(fx.near,fx.far,fx.ps,fx.impact);
+    return fx;
   });
+  const review=reviewGalleryFall()?createFallVisual(scene,gallerySeep,"ledge"):undefined;
+  const gallery={enabled:!!review,visible:false,triangles:0,particles:0,draws:0};
   let nextAudio = -1;
   const stats = {
     detail: false,
@@ -369,19 +381,38 @@ export function falls(scene: T.Scene, phys: Physics, library: T.Object3D) {
     gain: 1,
   };
   return {
-    stats,
+    stats,gallery,
     update(camera: T.Camera, p: T.Vector3, q: number, t: number) {
+      if(review){
+        const {root,near,far,ps,impact,halfway}=review;
+        const eye=camera.position,range=eye.distanceTo(halfway);
+        const here=underground(eye)?.id;
+        root.visible=range<36&&eye.y>-26.95&&eye.y<-17&&(here==="river-balcony"||here==="dry-descent"||p.distanceTo(halfway)<17);
+        near.visible=root.visible&&q>0&&range<[0,21,27,30][q];
+        far.visible=root.visible&&!near.visible;
+        ps.visible=root.visible&&q>0&&range<19;
+        impact.visible=root.visible&&q>0&&range<21;
+        const particles=ps.visible?seepCaps[q]:0;
+        ps.geometry.setDrawRange(0,particles);
+        const wind=windX(t,review.P.z)*.17;
+        ps.material.uniforms.wind.value=wind;
+        near.material.uniforms.wind.value=wind;
+        far.material.uniforms.wind.value=wind;
+        gallery.visible=root.visible; gallery.particles=particles;
+        gallery.triangles=root.visible?((near.visible?near:far).geometry.index!.count/3)+(impact.visible?2:0):0;
+        gallery.draws=root.visible?1+Number(ps.visible)+Number(impact.visible):0;
+      }
       stats.detail = false;
       stats.particles = 0;
       stats.visible = 0;
       let nearest = Infinity,
         listenerTarget: T.Vector3 | undefined;
-      for (const { root, O, P, near, far, ps, impact, soundPoint } of flows) {
+      for (const { root, O, P, halfway, near, far, ps, impact, soundPoint } of flows) {
         const eye = camera.position;
         const d = Math.min(
           eye.distanceTo(P),
           eye.distanceTo(O),
-          eye.distanceTo(P.clone().lerp(O, 0.5)),
+          eye.distanceTo(halfway),
         );
         root.visible = d < 210 && eye.y > -13;
         if (root.visible) {

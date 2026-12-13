@@ -14,7 +14,7 @@ const ease = (x: number) => {
 export const gravity = 9.81;
 export const windX = (time: number, z: number) =>
   sin(time * 0.7 + z * 0.07) * 1.75;
-export function dropAt(b: Body, fraction: number) {
+export function dropAt(b: Pick<Body,"points">, fraction: number) {
   const [[x, y, z], [X, Y, Z]] = b.points,
     t = sat(fraction),
     height = y - Y;

@@ -21,8 +21,14 @@ import type { Physics } from "../physics";
 export function caverns(scene: T.Scene, phys: Physics, collection: T.Group) {
   const root = group(scene, mineX, 0, 0);
   const approved = studies[0]?.caveStudy;
-  const west = approved?.west?.length ? buildWest(approved) : undefined;
-  const sweep=approved?.westBands?sculptWest(approved.westBands,approved.seed):undefined;
+  // West reuses the original standalone profile. The merged study's eastern
+  // bed/fitting namespace must not be baked into (or shade) its separate shell.
+  const westSeed=approved?.westSeed??approved?.seed;
+  const westPlan=approved?.west?.length
+    ? {...approved,seed:westSeed!,beds:[],keep:[],fittings:[],regional:undefined}
+    : undefined;
+  const west=westPlan?buildWest(westPlan):undefined;
+  const sweep=westPlan?.westBands?sculptWest(westPlan.westBands,westPlan.seed):undefined;
   const pos: number[] = [],
     idx: number[] = [],
     tones: number[] = [], marks:number[]=[];
@@ -130,10 +136,10 @@ export function caverns(scene: T.Scene, phys: Physics, collection: T.Group) {
   geometry.setIndex(idx);
   geometry.computeVertexNormals();
   const clock = { value: 0 };
-  const stone = mineStone(clock, mineX, approved?.westRim ? approved.seed : undefined,!!sweep);
+  const stone = mineStone(clock, mineX, approved?.westRim ? westSeed : undefined,!!sweep);
   const shell=mesh(root, geometry, stone);
   if(sweep)shell.userData.westSweep=sweep.stats();
-  if (west && approved) mountRock(scene,phys,west.packet,approved,"network/west-study");
+  if (west && westPlan) mountRock(scene,phys,west.packet,westPlan,"network/west-study");
   hillGate(root, phys);
   spring(root, phys);
   const block = (
@@ -255,7 +261,7 @@ export function caverns(scene: T.Scene, phys: Physics, collection: T.Group) {
   // vegetation, railings, the underwater scene or another art-only exit.
   const outcropMat = approved?.westRim ? stoneModel.material.clone() : stoneModel.material;
   if (approved?.westRim) {
-    applyWestRim(outcropMat,approved.seed,false);
+    applyWestRim(outcropMat,westSeed!,false);
     revealWestCeiling(scene);
     if(approved.westBands)clearWestApproachView(scene,approved.westBands);
   }

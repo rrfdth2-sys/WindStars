@@ -48,8 +48,10 @@ export type Study = {
   preserveLegacy?: true;
   west?: WestCut[];
   westRim?: "laminated-v1";
+  westSeed?: number;
   westBands?: WestBand[];
   westDress?: WestDress;
+  galleryFall?: "cliff-seep-v1";
   regional?: RegionalPlan;
   fittings?: Fitting[];
   // Surveyed clearance cylinders for old columns, lintels and hanging relics.

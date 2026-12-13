@@ -11,7 +11,7 @@ const folder = resolve(process.argv[2]);
 const report = JSON.parse(readFileSync(join(folder, "delivery.json")));
 const study = report.showcase.find((s) => s.study);
 assert(study);
-const labels={"echo-strata":/折光大矿厅/,"selenite-west-study":/辉晶洞窟/};
+const labels={"echo-strata":/折光大矿厅/,"selenite-west-study":/辉晶洞窟/,"windstars-underground-review":/月脉矿道/};
 const title=labels[study.id];
 assert(title,"add explicit expected entrance for new studies");
 console.log("PASS standalone assets", auditCore(join(folder, "web"),report.compiled.approvedDecor));

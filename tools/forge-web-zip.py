@@ -21,7 +21,7 @@ for filename,sha in data["compiled"]["tree"].items():
 blobs["delivery.json"]=(args.delivery/"delivery.json").read_bytes()
 for name in ["Start.py","README.txt","Start-Windows.cmd","Start-Mac.command"]:
     first=next((s.get("id") for s in data["showcase"] if s.get("study") is True),None)
-    guidance={"selenite-west-study":"West.txt"}
+    guidance={"selenite-west-study":"West.txt","windstars-underground-review":"FullMine.txt"}
     chosen=guidance.get(first,"Mine.txt") if name=="README.txt" and first else name
     raw=(Path(__file__).parent/"showcase"/chosen).read_bytes()
     blobs[name]=raw.replace(b"\r\n",b"\n").replace(b"\n",b"\r\n") if name.endswith(".cmd") else raw

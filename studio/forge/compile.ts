@@ -1,4 +1,6 @@
 import { validate, layout } from "../../src/cartography/layout";
+import { check } from "../../src/core/protocol";
+import { inspectRegional } from "../../src/cartography/regional-rock";
 import { auditSelection } from "../../src/resources/registry";
 import type { District } from "../../src/cartography/region";
 import { geology } from "./geology";
@@ -16,7 +18,46 @@ export {
   selectAssets,
   auditSelection,
 } from "../../src/resources/registry";
-function buildArea(a: Area) {
+function buildTogether(a:Area,parts:Area[]):ReturnType<typeof buildArea> {
+  const seen=new Set();
+  const from=parts.map(raw=>{
+    const [x]=parseProject({world:"windstars",schema:2,areas:[raw],prefabs:[]}).areas;
+    check(!seen.has(x.id)&&!x.caveStudy?.production&&x.caveStudy, "不能嵌套或重复子洞穴");
+    seen.add(x.id);
+    const b=buildArea(x);
+    check(b.district.caveStudy&&!b.district.structures.length&&!b.district.ways.length&&
+      b.district.features.every(f=>f.kind==="model"),"只允许受控洞穴试样及既有已批模型");
+    return b;
+  });
+  const studies=from.map(x=>x.district.caveStudy!);
+  const old=studies.filter(s=>s.beds.length), west=studies.filter(s=>s.westBands), regions=studies.filter(s=>s.regional);
+  check(old.length===1&&west.length===1&&regions.length===3&&west[0].westRim&&west[0].west&&
+    regions.filter(s=>s.galleryFall).length===1,"需要保留原位矿脉、同源三片岩壳、西侧和独立的视觉水线");
+  const targets=new Set(old[0].beds.map(b=>b.target));
+  const cuts=regions.flatMap(s=>s.regional!.cuts.map(c=>{
+    check(!targets.has(c.target), "合立范围重复覆盖原通道");
+    targets.add(c.target);
+    return {...c,seed:c.seed??s.seed,localKeep:s.regional!.keep};
+  }));
+  const region={cuts,keep:[]};
+  inspectRegional(region);
+  const originalWestInput=parts.find(p=>p.caveStudy?.westBands)!.caveStudy;
+  const result=buildArea({...a,caveStudy:originalWestInput});
+  result.district.caveStudy={
+    ...old[0],west:west[0].west,westRim:west[0].westRim,westSeed:west[0].seed,
+    westBands:west[0].westBands,westDress:west[0].westDress,regional:region,galleryFall:"cliff-seep-v1",
+  };
+  result.district.features=from.flatMap(p=>p.district.features);
+  result.district.atmosphere=old[0].beds.length?from.find(p=>p.district.caveStudy===old[0])!.district.atmosphere:[];
+  result.audit=auditSelection(result.district.features.filter(f=>f.kind==="model").map(f=>f.model!));
+  result.findings.push(...from.flatMap(p=>p.findings),{level:"warning",code:"LAYER_REVIEW",item:a.id,msg:"子工程已保持各自种子、保护圈与原通道 ID；需要组合后的真实跨层试玩",at:a.start});
+  return result;
+}
+function buildArea(a: Area):{
+  district:District;terrain:ReturnType<typeof sculpt>;selected:ReturnType<typeof distribute>["selected"];
+  findings:Finding[];audit:ReturnType<typeof auditSelection>;water?:ReturnType<typeof waterReview>
+} {
+  if(a.caveStudy?.production)return buildTogether(a,a.caveStudy.production);
   const findings: Finding[] = [],
     terrain = sculpt(a);
   const ways = a.ways.map((w) => survey(w, terrain, findings));

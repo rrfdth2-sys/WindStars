@@ -5,6 +5,7 @@ import compatRecipe from "../examples/s6b-echo-recipe.json";
 import westRecipe from "../examples/s6b-west-recipe.json";
 import rimRecipe from "../examples/s6b-west-rim-recipe.json";
 import westContinuation from "../examples/s6b-D-recipe.json";
+import undergroundReview from "../examples/s6b-underground-review-recipe.json";
 import dryRecipe from "../examples/s6b-A-recipe.json";
 import karstRecipe from "../examples/s6b-B-recipe.json";
 import erosionRecipe from "../examples/s6b-C-recipe.json";
@@ -401,11 +402,16 @@ export function mount(host: Host) {
       button(panel,"打开地下水蚀岩层",()=>open(erosionRecipe),"wide","open-water-erosion");
       button(panel,"打开悬瀑与蕨林天然岩层",()=>open(karstRecipe),"wide","open-natural-karst");
       button(panel,"打开东部干廊岩层",()=>open(dryRecipe),"wide","open-east-dry");
+      button(panel,"打开完整地下试走",()=>open(undergroundReview),"wide","open-complete-underground");
       button(panel,"打开原西廊续造",()=>open(westContinuation),"wide","open-west-continuation");
       button(panel,"打开西线连续岩面",()=>open(rimRecipe),"wide","open-west-rim");
       button(panel,"打开西线干廊初版",()=>open(westRecipe),"wide","open-west-dry");
       button(panel,"打开旧版矿脉审图",()=>open(recipe),"wide","open-strata");
       note(panel,"旧版原位门禁未通过。新试样和旧试样不会互相覆盖当前工程；正式地图不会自动加载。");
+    }else if(a.caveStudy.production){
+      title(panel,"合立地下世界 · 隔离试玩");
+      for(const part of a.caveStudy.production)note(panel,part.title);
+      note(panel,"五份隔离工程共用原世界。逐区修改后可重新编译合立试走，正式存档不读取这个样板。");
     }else if(a.caveStudy.regional){
       title(panel,"旧通道岩面 · 真实双层");
       note(panel,"只重建测量范围内通道的上肩、壁面和穹顶。下部通行带、原坡地面、水域、位置 ID 不变。");

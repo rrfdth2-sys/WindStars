@@ -27,6 +27,10 @@ export async function mountWestDetail(root:T.Group,phys:Physics,detail:WestDress
   g.position.set(detail.side*(length-.012),y,-detail.depth);
   g.rotation.y=-detail.side*Math.PI*.5;
   g.scale.setScalar(detail.scale);
+  // The ordinary color-only batch strips UVs and detaches its children.
+  // Use the host's existing dynamic-ancestor rule so this model retains the
+  // approved texture and the original authored camera-distance LOD.
+  g.userData.dynamic=true;
   g.userData.approved={asset:row.id,model:row.model.path,collision:false,
     wallRay:length,gap:.012,minLocalClearance:floorMargin,distance:row.lod.far};
   root.add(g);

@@ -17,18 +17,42 @@ await withBrowser(async page=>{
   await ready(page);
   await steps(page,60);
   const details=await page.evaluate((id)=>{
-    const {scene,phys,p,world}=debug;
+    const {scene,phys,p,world,camera}=debug;
     const e=scene.getObjectByName("west/approved/"+id);
     if(!e)throw Error("approved accessory did not mount");
     const parent=e.parent;
     const P=e.getWorldPosition(p.clone());
     const ray=phys.ray(p.clone().set(-144,P.y,P.z),p.clone().set(1,0,0),6.0);
     const r=world.restore(world.locate(p,.28));
-    return {part:e.userData.approved,world:P.toArray(),ray,visible:e.visible,prototype:e.children.length,
+    const leaves=[];
+    e.traverse(n=>{
+      if(n.isMesh)leaves.push(n);
+    });
+    const materials=leaves.map(n=>({indices:n.geometry.index?.count,verts:n.geometry.attributes.position.count,
+      uv:n.geometry.attributes.uv?.count,material:n.material.type,map:!!n.material.map?.isTexture,
+      image:[n.material.map?.image?.width,n.material.map?.image?.height]}));
+    const test=camera.clone(), actualVisible=e.visible;
+    const visibleAt=offset=>{
+      test.position.copy(P).add(p.clone().set(offset,0,0));
+      test.updateMatrixWorld(true);
+      world.cavern(10,p,test);
+      const seen=new Set();
+      scene.traverseVisible(n=>{if(leaves.includes(n))seen.add(n.uuid)});
+      return {anchor:e.visible,leaves:seen.size};
+    };
+    const threshold=e.userData.approved.distance;
+    const lod=[visibleAt(threshold-.01),visibleAt(threshold+.01),visibleAt(threshold-.01)];
+    world.cavern(10,p,camera);
+    return {part:e.userData.approved,world:P.toArray(),ray,visible:actualVisible,materials,lod,
       originalStillStandable:phys.canStand(p)&&!!r,exactLocalClosure:parent.position.x===-144};
   },part.asset);
   assert.deepEqual([...files].sort(),deps);
-  assert(details.visible&&details.prototype>0&&details.exactLocalClosure&&details.originalStillStandable);
+  assert(details.visible&&details.exactLocalClosure&&details.originalStillStandable);
+  assert.equal(details.materials.length,1,"actual approved Mesh must stay under the LOD parent after batch");
+  const [m]=details.materials;
+  assert.equal(m.indices,834);
+  assert(m.map&&m.uv===m.verts&&m.image.every(x=>x>0)&&m.material==="MeshStandardMaterial","approved material/UV/atlas intact");
+  assert.deepEqual(details.lod,[{anchor:true,leaves:1},{anchor:false,leaves:0},{anchor:true,leaves:1}]);
   assert.equal(details.part.collision,false);
   assert(details.part.minLocalClearance>=3.05);
   assert(Math.abs((-144+details.ray)-details.world[0]-.012)<.000025,"measured real wall mounting offset");

@@ -3,6 +3,7 @@ import { glow, group, mesh, cyl, line } from "../art";
 import type { Physics } from "../physics";
 import { flow } from "../world/spring";
 import { depthRegion, type Position } from "../world/strata";
+import { reviewGalleryFall } from "../water/gallery-review";
 import { bodyById } from "./water/catalog";
 import { cellAt, underground } from "./cells";
 import { layout } from "./layout";
@@ -135,18 +136,21 @@ export function galleries(scene: T.Scene, phys: Physics) {
     );
     sheet.rotation.x = -Math.PI / 2;
     sheet.castShadow = false;
-    const curtain = mesh(
-      scene,
-      new T.PlaneGeometry(3.8, 6),
-      flow(true),
-      -80.15,
-      -23.01,
-      -160,
-    );
-    curtain.rotation.y = -Math.PI / 2;
-    curtain.castShadow = false;
-    for (const z of [-159, -160, -161])
-      glow(scene, -80.49, -25.78, z, 2.4, 0x5bebff, 0.75);
+    if(!reviewGalleryFall()){
+      const curtain = mesh(
+        scene,
+        new T.PlaneGeometry(3.8, 6),
+        flow(true),
+        -80.15,
+        -23.01,
+        -160,
+      );
+      curtain.name="s4/gallery/legacy-plane";
+      curtain.rotation.y = -Math.PI / 2;
+      curtain.castShadow = false;
+      for (const z of [-159, -160, -161])
+        glow(scene, -80.49, -25.78, z, 2.4, 0x5bebff, 0.75);
+    }
     block(-84, -25.9, -178, 8, 6.4, 1.42, iron, true);
     for (const s of [-1, 1]) {
       block(-84, -29.04, -178 + s * 0.72, 8, 0.085, 0.065, gold);

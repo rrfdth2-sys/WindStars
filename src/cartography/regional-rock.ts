@@ -14,7 +14,7 @@ type Bound = [number,number,number,number]; // minX,maxX,minZ,maxZ
 export const profiles = { adit: 1, vault: 2, karst: 3, erosion: 4 } as const;
 export type RockProfile = keyof typeof profiles;
 export type RegionalPlan = {
-  cuts: { target:string; box:Bound; profile:RockProfile; relief:number; seed?:number }[];
+  cuts: { target:string; box:Bound; profile:RockProfile; relief:number; seed?:number; localKeep?:[number,number,number][] }[];
   keep: [number,number,number][]; // protect measured joins, fixtures and openings
 };
 type Cut = RegionalPlan["cuts"][number];
@@ -117,7 +117,7 @@ export function sculptExisting(plan:RegionalPlan,seed:number) {
     const [a,b,u,v]=s.cut.box;
     const along=s.alongX?x:z,edge=s.alongX?Math.min(x-a,b-x):Math.min(z-u,v-z);
     let fade=ease(edge/2.8)*wetGap;
-    for(const [kx,kz,r] of plan.keep)
+    for(const [kx,kz,r] of s.cut.localKeep??plan.keep)
       fade=Math.min(fade,ease((Math.hypot(x-kx,z-kz)-r)/1.85));
     let distance=Infinity;
     for(let i=1;i<s.f.points.length;i++)

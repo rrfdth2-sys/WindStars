@@ -50,6 +50,7 @@ export const strata: Record<
 };
 export type StudyInput = {
   beds: (Pick<Bed, "target" | "preset"> & Partial<Bed>)[];
+  production?: Area[];
   keep?: Study["keep"];
   fittings?: Study["fittings"];
   preserveLegacy?: true;
@@ -57,6 +58,7 @@ export type StudyInput = {
   westRim?: Study["westRim"];
   westBands?: Study["westBands"];
   westDress?: Study["westDress"];
+  galleryFall?: Study["galleryFall"];
   regional?: Study["regional"];
 };
 function shape(x: object, names: string) {
@@ -71,7 +73,17 @@ function shape(x: object, names: string) {
 export function geology(a: Area): Study | undefined {
   const g = a.caveStudy;
   if (g === undefined) return;
-  shape(g, "beds keep fittings preserveLegacy west westRim westBands westDress regional");
+  if(g.production!==undefined){
+    shape(g,"beds production");
+    check(Array.isArray(g.beds)&&!g.beds.length&&Array.isArray(g.production)&&g.production.length===5&&
+      g.production.every(p=>p?.caveStudy&&!p.caveStudy.production), "合立试样只接收五个独立已结构化洞穴工程");
+    check(!a.strokes.length&&!a.features.length&&!a.ways.length&&!a.objects.length&&!a.structures.length&&
+      !a.templates.length&&!a.removed.length&&!a.atmosphere.length&&a.previewWater===undefined,
+      "合立试样不能附加原图改动");
+    return;
+  }
+  shape(g, "beds keep fittings preserveLegacy west westRim westBands westDress regional galleryFall");
+  check(g.galleryFall===undefined||(g.galleryFall==="cliff-seep-v1"&&g.regional?.cuts.some(c=>c.target==="river-balcony"&&c.profile==="karst")),"瀑布只允许选中悬瀑望台天然试样的轻量画面");
   check(g.westDress===undefined||!!g.westBands?.length,"先有核准的原西廊再放置高位灯托");
   check(g.westBands===undefined||!!g.west?.length,"西侧续段必须与旧已核准矿廊一起验收");
   check(g.westRim === undefined || (g.westRim === "laminated-v1" && !!g.west?.length), "连续岩面只能用于已审核西线壳");
@@ -113,7 +125,7 @@ export function geology(a: Area): Study | undefined {
     inspectRegional(scope);
     const [x,y,z,l]=a.start,here=cellAt(x,z);
     check(here&&!here.open&&!here.shaft&&ids.has(here.id)&&l===here.layer&&Math.abs(here.floor(x,z)-y)<.16,"试走应从原有合法干槽启动");
-    return {seed:a.seed,beds:[],keep:[],preserveLegacy:true,regional:structuredClone(scope)};
+    return {seed:a.seed,beds:[],keep:[],preserveLegacy:true,regional:structuredClone(scope),...(g.galleryFall?{galleryFall:g.galleryFall}:{})};
   }
   if (g.west !== undefined) {
     check(g.preserveLegacy && Array.isArray(g.west) && g.west.length >= 1 && g.west.length <= 2 &&
