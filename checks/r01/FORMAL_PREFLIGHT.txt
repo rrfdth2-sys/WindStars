@@ -1,0 +1,19 @@
+✔ identity is off by default and file edit fails a pinned SHA (3.23653ms)
+✔ all ephemeral previews are rejected; historical ID cannot be rebound (1.398904ms)
+✔ signed next steps require exact previous release evidence and monotonic versions (0.876554ms)
+✔ new first install is planned explicitly and never presented as in-place upgrade (0.412624ms)
+✔ historical Build 6/7 have acceptable known identity, lower versions and signer (2.056437ms)
+✔ an old preview, a different certificate, or same/newer version is refused (1.276128ms)
+✔ the build target refuses changed package name/version/SDK or network capability (0.519925ms)
+✔ multiple signer records, missing v2/v3, and different unsigned bytes fail closed (0.68182ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 201.023073
+尚未提供经所有者核验的身份配置指纹。没有正式发布资格。
+PASS no authorized durable identity configured; actual command fails closed before any APK or key access.
+No new apk, app ID, keystore, signing or Android install.
