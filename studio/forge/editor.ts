@@ -425,6 +425,25 @@ export function mount(host: Host) {
     input(details, "new-z", "中心 Z", 143);
     input(details, "new-radius", "半宽", 23);
     button(details, "添加区域", addArea, "wide");
+    const waterPanel = tag(panel, "details");
+    tag(waterPanel,"summary","水域 · 流场和生态预览");
+    note(waterPanel,"共享 S4 水域 JSON。青色为岸线或中心线，金色为 2.5 秒流速示意。此草稿不进入正式地图或更新包。");
+    const raw=tag(waterPanel,"textarea");
+    raw.id="water-plan";
+    raw.setAttribute("aria-label","水域 API 1");
+    raw.rows=7; raw.style.width="100%";
+    raw.value=fmt(a.previewWater??{schema:1,world:"windstars",bounds:b,seed:a.seed,bodies:[]});
+    button(waterPanel,"校验并预览",()=>{
+      const plan=JSON.parse(raw.value);
+      commit(area=>{area.previewWater=plan},"已更新独立水域预览");
+    },"wide","water-apply");
+    const review=result().water;
+    if(review) {
+      waterPanel.open=true;
+      note(waterPanel,review.paths.length+" 处水体 · "+review.falls.length+" 条瀑布 · "+review.habitats.length+" 处生态 · "+review.warnings.length+" 条警告");
+      for(const f of review.falls) note(waterPanel,f.id+" · "+f.seconds.toFixed(2)+" 秒 → "+(f.actual??"无受水区"));
+      button(waterPanel,"导出勘测记录",()=>saveFile(a.id+"-water-review.json",fmt(review)),"wide","water-export");
+    }
     button(panel, "查看 / 编辑工程 JSON", openSource, "wide", "open-source");
     button(
       panel,

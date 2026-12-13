@@ -141,7 +141,8 @@ export function parseProject(raw: unknown): Project {
         plan.bounds.every((v, i) => v === b[i]),
         "预览水域须与区域同界",
       );
-      for (const body of plan.bodies) unique(body.id);
+      for (const group of [plan.bodies,plan.habitats,plan.relief,plan.vaults,plan.landmarks])
+        for (const obj of group ?? []) unique(obj.id);
     }
     work += a.strokes.length * W * D;
     for (const s of a.strokes) {

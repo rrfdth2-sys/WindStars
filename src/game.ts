@@ -1,5 +1,8 @@
 import { MotionSample } from "./animation/motion";
-import {depthRegion,pool} from "./world/strata";
+import {pool, waters} from "./cartography/water/map";
+import {windX} from "./cartography/water/field";
+import {ripples} from "./water/interaction";
+import {depthRegion} from "./world/strata";
 import * as T from "three";
 import type R from "@dimforge/rapier3d-compat";
 import { step, Physics } from "./physics";
@@ -10,7 +13,7 @@ import { splash, spell } from "./audio";
 import { valley } from "./valley";
 import { walker } from "./nature";
 import { Traversal, defaultConfig, type Mode, type AnimationParams } from "./traversal";
-import { traversalInput, legacyWater } from "./traversal/host";
+import { traversalInput } from "./traversal/host";
 type Valley = ReturnType<typeof valley>;
 type Foe = {
   root: T.Group;
@@ -22,7 +25,6 @@ type Foe = {
 };
 export class Adventure {
   motion = new MotionSample();
-  private wake=0;
   p = new V();
   // Host owns abilities, energy, controls and the single Rapier world.
   traversal = new Traversal({...defaultConfig,characterHeight:1.72,flight:{...defaultConfig.flight,speed:17,boostSpeed:17,verticalSpeed:11,diveSpeed:17,accelTau:0.24,maxAccel:46},swim:{...defaultConfig.swim,diveAccel:24,floatSubmersion:0.37,enterAt:0.23,exitAt:0.15,speed:3.54,boostSpeed:3.54}});
@@ -71,6 +73,7 @@ export class Adventure {
   iceCollider?: R.Collider;
   foes: Foe[] = [];
   fx: Effects;
+  wake: ReturnType<typeof ripples>;
   constructor(
     public scene: T.Scene,
     public phys: Physics,
@@ -78,6 +81,7 @@ export class Adventure {
     public toast: (s: string) => void,
   ) {
     this.fx = new Effects(scene);
+    this.wake = ripples(scene);
     scene.add(this.ice);
     this.ice.visible = false;
     this.ice.receiveShadow = true;
@@ -124,7 +128,7 @@ export class Adventure {
   }
   warp(x: number, y: number, z: number, yaw: number) {
     this.motion = new MotionSample(yaw);
-    this.wake=0;
+    this.wake.reset();
     this.p.set(x, y + 0.058, z);
     this.prev.copy(this.p);
     this.yaw = yaw;
@@ -189,6 +193,12 @@ export class Adventure {
     this.toast("风车启动 · 风车东侧出现上升气流");
     this.fx.pulse(new V(-18, height(-18, 85), 85), 6, 0x70fff0);
   }
+  // Open water retains a jump at the surface. In the galleries Space
+  // must always ascend, never fire the actor into a low stone ceiling.
+  get ascendInWater() {
+    const col = this.swim && pool(this.p, this.time);
+    return !!col && (!!depthRegion(this.p) || col.surfaceY - this.p.y > 1.02);
+  }
   handle(code: string) {
     const p = this.p;
     if (code === "F") {
@@ -197,7 +207,7 @@ export class Adventure {
     }
     if (code === "jump") {
       if (this.action === "frost" && this.left > 0) return false;
-      if (this.fly || (this.swim && (pool(p) || this.motion.depth > 1.02))) return true;
+      if (this.fly || this.ascendInWater) return true;
       if (this.swim || this.climb || !this.air || this.focus > 0) {
         this.v.y = 6.82;
         this.air = true;
@@ -238,7 +248,8 @@ export class Adventure {
       if (this.valley.gate.position.distanceTo(p) < 11) this.valley.unlock();
     }
     if (code === "R" && this.cd.R <= 0) {
-      if (pool(p))return true;
+      const col = pool(p, this.time);
+      if (col && (depthRegion(p) || col.surfaceY - p.y > 1.2)) return true;
       if (this.fly) this.endFlight();
       else if (this.wing > 0.15) {
         this.fly = true;
@@ -417,13 +428,12 @@ export class Adventure {
       this.queue.shift();
     if (this.strike > 0 && (this.strike -= h) <= 0) this.resolve();
     let frost = this.left > 0 && this.action === "frost";
-    const waterRegion = pool(p) ?? legacyWater(p, height(p.x,p.z));
+    const waterRegion = pool(p, this.time);
     const water = !!waterRegion && p.y < waterRegion.surfaceY+(this.swim ? -0.28 : -0.39) && !(this.v.y > 4 && this.action === "jump");
     if (water && !this.swim && !this.fly) {
       const at=new V(p.x,waterRegion!.surfaceY,p.z);
       const force=clamp(-v.y/10,.28,1);
       this.fx.emit(at,0x9decff,Math.round(32*force),2.4*force);
-      this.fx.ripple(at,.77+force);
       splash(force);
     }
     this.swim = water && !this.fly;
@@ -434,7 +444,7 @@ export class Adventure {
       this.energy > 0.03 &&
       v.y < 2;
     const lift =
-      (hypot(p.x - 28, p.z - 6) < 5.9 && p.y < 63) ||
+      (!water && p.y > .1 && hypot(p.x - 28, p.z - 6) < 5.9 && p.y < 63) ||
       (this.mill > 0 && hypot(p.x + 18, p.z - 85) < 4.5 && p.y < 56);
     if (lift && !this.lift) this.toast("上升气流 · 展翼滑翔");
     this.lift = lift;
@@ -461,12 +471,14 @@ export class Adventure {
     if (!this.glide && !lift) this.liftGlide = false;
     // Scripted lift route and ability impulses retain the established behavior.
     const special = frost || this.burst > 0 || (this.left > 0 && /^(hit|plunge|jump)$/.test(this.action));
-    const mode: Mode = special ? "ground" : this.fly ? "fly" : water ? "swim" : lift || this.liftGlide || this.climb ? "ground" : this.glide && this.air ? "glide" : "ground";
+    // A submerged actor takes exactly one Traversal swim step, even if an
+    // action is still animating. A deliberate surface jump is excluded above.
+    const mode: Mode = this.swim ? "swim" : special ? "ground" : this.fly ? "fly" : lift || this.liftGlide || this.climb ? "ground" : this.glide && this.air ? "glide" : "ground";
     let command: ReturnType<Traversal["step"]> | undefined;
     if (mode !== "ground") {
       if (this.traversal.mode === "ground") this.traversal.observe(v, this.phys.grounded);
       const controls = traversalInput(dir, yaw, v, up, run, mode);
-      command = this.traversal.step(h, controls, {position:p, wind:{x:sin(this.time*0.7+p.z*0.07)*1.75,y:lift?13:0,z:0},water:waterRegion,groundDistance:Infinity}, mode);
+      command = this.traversal.step(h, controls, {position:p, wind:{x:windX(this.time,p.z),y:lift?13:0,z:0},water:waterRegion,groundDistance:Infinity}, mode);
       v.copy(command.velocity);
       this.glide = mode === "glide";
       this.swim = mode === "swim";
@@ -503,7 +515,7 @@ export class Adventure {
       v.z += (dir.z * speed - v.z) * u;
     }
     if (this.fly || this.glide)
-      v.x += sin(this.time * 0.7 + p.z * 0.07) * 1.75 * h;
+      v.x += windX(this.time, p.z) * h;
     if (frost) {
       v.y = this.left > 1.26 ? 3 : 0;
       this.fx.emit(p, 0x7dfcff, 2, 4);
@@ -513,10 +525,7 @@ export class Adventure {
       this.glide = true;
       v.y = 13;
     } else if (this.climb) v.y = 3.28;
-    else if (water) {
-      v.y += ((waterRegion!.surfaceY-p.y - 0.63) * 51 - v.y * 9) * h;
-      this.glide = false;
-    } else v.y = Math.max(this.glide ? -1.87 : -32, v.y - h * 9.81);
+    else v.y = Math.max(this.glide ? -1.87 : -32, v.y - h * 9.81);
     }
     if (!this.fly) this.wing = clamp(this.wing + h * 0.048);
     if (this.burst > 0) this.fx.emit(p, 0x97ffef, 3, 2.5);
@@ -613,27 +622,22 @@ export class Adventure {
       );
     }
     this.health = clamp(this.health + (this.inv < -5 ? h * 2 : 0), 0, 100);
-    this.motion.depth = waterRegion ? Math.max(0, waterRegion.surfaceY-p.y)
-      : !depthRegion(p) && p.y<0 && p.y>-.9 ? -p.y : 0;
-    if(this.swim && waterRegion && this.traversalAnim && this.motion.depth<1.02){
-      const phase=this.traversalAnim.strokePhase;
-      const at=new V(p.x,waterRegion.surfaceY,p.z);
-      if(Math.floor(phase*2)!==Math.floor(previousStroke*2)){
-        const side=phase<.5?1:-1;
-        at.x+=side*.32*cos(this.yaw)-.78*sin(this.yaw);
-        at.z-=side*.32*sin(this.yaw)+.78*cos(this.yaw);
-        this.fx.ripple(at,.38);
-        if(sp>.78){
-          this.fx.emit(at,0xb5f5ff,5,1.15);
-          splash(.22);
-        }
-      }
-      this.wake+=this.phys.relative.length();
-      if(this.wake>.43 && sp>.58){
-        this.wake=0;
-        at.set(p.x+.48*sin(this.yaw),waterRegion.surfaceY,p.z+.48*cos(this.yaw));
-        this.fx.ripple(at,.66,this.yaw,1.62);
-      }
+    // Post-Rapier sample is shared by pose, splashes and the only wake mesh.
+    const wet = waters.sample(p, this.time, 0);
+    this.motion.depth = wet ? Math.max(0, wet.surfaceY - p.y) : 0;
+    const phase = this.traversalAnim?.strokePhase ?? 0;
+    const catchHand = this.swim && !!this.traversalAnim &&
+      Math.floor(phase * 2) !== Math.floor(previousStroke * 2);
+    this.wake.tick(p, v, this.time, this.swim, wet, catchHand);
+    if (wet && catchHand && this.motion.depth < 1.02 && sp > .78) {
+      const side = phase < .5 ? 1 : -1;
+      const at = new V(
+        p.x + side * .32 * cos(this.yaw) - .78 * sin(this.yaw),
+        wet.surfaceY,
+        p.z - side * .32 * sin(this.yaw) - .78 * cos(this.yaw),
+      );
+      this.fx.emit(at, 0xb5f5ff, 5, 1.15);
+      splash(.22);
     }
     this.motion.observe(h,this.phys.relative,this.yaw,this.anim,this.phys.grounded && !this.swim && !this.fly,v.y,fall);
     walker.value.copy(p);

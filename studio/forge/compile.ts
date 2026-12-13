@@ -2,6 +2,7 @@ import { validate, layout } from "../../src/cartography/layout";
 import { auditSelection } from "../../src/resources/registry";
 import type { District } from "../../src/cartography/region";
 import { parseProject } from "./validate";
+import { waterReview } from "./water-review";
 import { sculpt } from "./terrain";
 import { distribute } from "./scatter";
 import { inspectArea } from "./check";
@@ -57,7 +58,11 @@ function buildArea(a: Area) {
       msg: "去重源资源字节超过预算",
       at: a.start,
     });
-  return { district, terrain, selected, findings, audit };
+  // Editor evidence only. Never append water data to a published District.
+  const water = a.previewWater ? waterReview(a.previewWater, terrain.y) : undefined;
+  for (const msg of water?.warnings ?? [])
+    findings.push({ level: "warning", code: "DRAFT_WATER", item: a.id, msg });
+  return { district, terrain, selected, findings, audit, water };
 }
 export function compiler() {
   // One cache entry per stable region. Never re-run unaffected generators.

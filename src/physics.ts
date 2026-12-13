@@ -1,3 +1,4 @@
+import { propDelta } from "./water/interaction";
 import { perforated } from "./cartography/cells";
 import { mouth } from "./world/strata";
 import R from "@dimforge/rapier3d-compat";
@@ -20,6 +21,7 @@ export class Physics {
   controller = this.world.createCharacterController(0.012);
   chunks = new Map<string, R.Collider[]>();
   props: {
+    kind: number;
     body: R.RigidBody;
     mesh: T.Object3D;
     old: T.Vector3;
@@ -132,6 +134,13 @@ export class Physics {
       }
     this.world.updateSceneQueries();
   }
+  private shoalProbe = new R.Ball(0.19);
+  private fixedRotation = {x:0, y:0, z:0, w:1};
+  clearForFish(p: T.Vector3) {
+    return !this.world.intersectionWithShape(
+      p, this.fixedRotation, this.shoalProbe, undefined, undefined, this.capsule
+    );
+  }
   canStand(p: T.Vector3, swimming = false) {
     this.stream(p);
     if (!swimming && Math.abs(this.surface(p.x, p.y, p.z) - p.y) > 0.42)
@@ -176,6 +185,7 @@ export class Physics {
       b,
     );
     this.props.push({
+      kind,
       body: b,
       mesh,
       old: mesh.position.clone(),
@@ -203,7 +213,7 @@ export class Physics {
     traversalDelta?: { x: number; y: number; z: number },
   ) {
     this.stream(p);
-    for (const { body, old, rot, mesh } of this.props) {
+    for (const { body, old, rot, mesh, kind } of this.props) {
       old.copy(body.translation());
       rot.copy(body.rotation());
       mesh.visible = old.distanceToSquared(p) < 72 ** 2;
@@ -214,12 +224,12 @@ export class Physics {
       }
       if (this.sleeping.delete(body)) body.wakeUp();
       if (body.isSleeping()) continue;
-      const wind = sin(time + old.x * 0.2);
-      body.applyImpulse(new V(wind * 0.012, 0, 0), true);
-      if (old.y < 0.46 && height(old.x, old.z) < 0) {
-        const drag = new V().copy(body.linvel()).multiplyScalar(-3);
-        drag.y += clamp(0.5 - old.y, 0, 1.6) * 20;
-        body.applyImpulse(drag.multiplyScalar(body.mass() * step), true);
+      const delta=propDelta(old,body.linvel(),time,step,kind);
+      if (delta) {
+        body.applyImpulse(delta.multiplyScalar(body.mass()), true);
+      } else {
+        const wind = sin(time + old.x * 0.2);
+        body.applyImpulse(new V(wind * 0.012, 0, 0), true);
       }
     }
     const k = this.controller;

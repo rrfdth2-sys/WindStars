@@ -6,6 +6,7 @@ export type SoundId = Ambience | `step.${Surface}`;
 export type Position = Readonly<{x:number;y:number;z:number}>;
 export type Weather = Readonly<{rain:number;wind:number}>; // normalized, 0..1
 export interface AudioFrame {
+  waterfall?:{gain:number;cutoff:number};
   position: Position; hour:number; weather:Weather; indoor:boolean;
   /** Actual horizontal ground speed, not desired input speed. */
   stride?:number; relativeDistance?:number;

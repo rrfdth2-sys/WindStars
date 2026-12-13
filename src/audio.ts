@@ -8,7 +8,7 @@ const steps: Record<Surface, [number, number, number]> = {
   stone: [1150, 0.25, 0.105],
   "shallow-water": [2100, 0.18, 0.23],
 };
-let footFilter: BiquadFilterNode;
+let footFilter: BiquadFilterNode, sprayFilter: BiquadFilterNode;
 
 let ctx: AudioContext,
   out: GainNode,
@@ -35,6 +35,7 @@ export function start() {
       g = ctx.createGain();
     g.gain.value = 0;
     filter.frequency.value = f;
+    if (f === 3200) sprayFilter=filter;
     if (f === 460) footFilter = filter;
     if (f === 4950) filter.type = "bandpass";
     src.buffer = buf;
@@ -79,10 +80,11 @@ export function sound(frame: AudioFrame, volume: number) {
   const t = ctx.currentTime;
   const { wind, water, forest, rain, lake, village } = valleyMix(frame);
   out.gain.setTargetAtTime(volume, t, 0.1);
+  sprayFilter.frequency.setTargetAtTime(frame.waterfall?.cutoff??3200,t,.12);
   const targets = [
     wind * (0.86 + 0.14 * Math.sin(t)),
     lake * (0.093 + 0.042 * Math.sin(t * 2)),
-    water * 0.54,
+    water * 0.54 * (frame.waterfall?.gain??1),
     0,
     rain * 0.22,
   ];

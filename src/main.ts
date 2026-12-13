@@ -4,7 +4,8 @@ import { mineHint } from "./cartography/galleries";
 /// <reference types="vite/client" />
 import { preview } from "./cartography/layout";
 import { bloom } from "./world/bloom";
-import { depthRegion, pool } from "./world/strata";
+import { pool, waters } from "./cartography/water/map";
+import { depthRegion } from "./world/strata";
 import { scenery } from "./world/scenery";
 import { starCourt } from "./world/starCourt";
 import { pilgrimage } from "./exploration/pilgrimage";
@@ -41,7 +42,12 @@ import { Adventure } from "./game";
 import { initPhysics, Physics, step } from "./physics";
 import { valley } from "./valley";
 import { Grade, paintWorld } from "./render";
-import { atmosphere } from "./sky";
+import { expedition } from "./water/expedition";
+import { diveSites,siteAt,insideVault } from "./cartography/water/discovery";
+import { reef } from "./water/reef";
+import { diveOptics } from "./water/optics";
+import { falls } from "./water/falls";
+import { atmosphere, day } from "./sky";
 import { monuments, mesh, group, V, glow, gold, blur } from "./art";
 import { LAYERS, type Layer } from "./core/protocol";
 import { el, radar, atlas, siteLayers, layerNames } from "./map";
@@ -148,6 +154,10 @@ async function boot() {
   if (book.data.visits.includes(gateId)) zone.unlock();
   const lod = scenery(scene, phys, assets.scenery.scene);
   bloom(scene);
+  const cascades=falls(scene,phys,assets.scenery.scene);
+  const optics=diveOptics(scene,sky);
+  expedition(scene,phys,assets.scenery.scene);
+  const school=reef(scene,phys,assets.scenery.scene);
   batch(scene);
   paintWorld(scene, assets.paint);
   // Cull local lights and decorative effects independently of landmark silhouettes.
@@ -486,11 +496,10 @@ async function boot() {
           name.append(detail);
           b.classList.add("station");
         }
+        const site=diveSites.find(s=>s.key===marker.id);
         status.textContent =
           (b.disabled ? "未探索" : "传送") +
-          " · " +
-          Math.round(marker.at.y) +
-          " m";
+          " · " + (site?"水深 "+site.depth.toFixed(1):Math.round(marker.at.y)) + " m";
         b.append(name, status);
         b.onclick = () => {
           const a = marker.at;
@@ -767,13 +776,14 @@ async function boot() {
       free.z = clamp(free.z, -248, 248);
       free.y = clamp(
         free.y,
-        depthRegion(p) ? -32.7 : ground(free.x, free.z) + 1,
+        depthRegion(p) ? -32.7 : Math.max(-12, height(free.x, free.z)+.26),
         165,
       );
       return;
     }
     game.tick(dir, run, up || !!key("Space"), yaw);
     world.tick(p);
+    school.tick(dt,p,quality);
     if (zone.opened && record(book.data.visits, gateId)) save();
     const stop = route.visit(p);
     if (stop) {
@@ -978,9 +988,13 @@ async function boot() {
       t,
       underground ? "mine" : world.inside(p) ? "inn" : "outside",
       world.layer(p),
-      game.swim ? clamp((p.y+game.motion.depth-camera.position.y)*2) : 0,
     );
     world.cavern(t, p, camera);
+    cascades.update(camera,p,quality,t);
+    game.wake.draw(game.time);
+    optics.update(camera,quality,t,day.value);
+    sky.setImmersion(optics.stats.submerged);
+    school.draw(camera.position,quality);
     eco(camera.position.x, camera.position.z, quality);
     grass(camera.position.x, camera.position.z, quality);
     stars.forEach((m, i) => {
@@ -1003,8 +1017,9 @@ async function boot() {
       );
     }
     part.needsUpdate = true;
-    streaks.visible = weather === 2 && !underground;
-    particles.visible = !streaks.visible && !underground;
+    const aboveWater=optics.stats.submerged<.46;
+    streaks.visible = weather === 2 && !underground && aboveWater;
+    particles.visible = !streaks.visible && !underground && aboveWater;
     if (streaks.visible) {
       const m = new T.Matrix4().makeRotationY(-yaw);
       for (let i = 0; i < part.count; i++) {
@@ -1027,7 +1042,7 @@ async function boot() {
       petal.updateMatrix();
       petals.setMatrixAt(i, petal.matrix);
     }
-    petals.visible = weather !== 2 && !underground;
+    petals.visible = weather !== 2 && !underground && aboveWater;
     petals.instanceMatrix.needsUpdate = true;
     particles.material.color.set(
       weather === 2 ? 0xadeaff : region === 4 ? 0xcaff56 : 0xffdeb1,
@@ -1038,6 +1053,7 @@ async function boot() {
         dt,
         hour,
         position: p,
+        waterfall: cascades.stats,
         indoor,
         speed: game.motion.speed,
         stride: game.motion.span * .5,
@@ -1051,7 +1067,7 @@ async function boot() {
           game.climb ||
           lens ||
           dialog.open,
-        surface: surface(region, indoor, p.y),
+        surface: waters.sample(p,t,.025) ? "shallow-water" : surface(region, indoor, Math.max(0,p.y)),
         weather: {
           rain: weather === 2 && !underground ? 1 : 0,
           wind: clamp(0.45 + p.y / 180 + (weather === 2 ? 0.3 : 0)),
@@ -1074,7 +1090,13 @@ async function boot() {
             Math.round(Math.hypot(next.x - p.x, next.z - p.z, next.y - p.y)) +
             " m"
           : "✧ 循星之旅 · 已完成";
-      el("en").textContent = world.layer(p) + "  ·  " + Math.round(p.y) + " m";
+      const wet=game.swim?pool(p):null;
+      el("en").textContent = world.layer(p) + "  ·  " + (wet?"潜深 "+(wet.surfaceY-p.y).toFixed(1)+" / "+wet.depth.toFixed(1):Math.round(p.y)) + " m";
+      if(wet&&wet.body.layer==="L0"){
+        const nearby=siteAt(p);
+        el("route").textContent=insideVault(p)?"沿蓝灯穿洞 · 南北双出口":nearby?"◇ "+nearby.title+" · 松开潜水上浮":mobile?"按住潜水下潜 · 松开上浮":"按住 Shift 下潜 · 松开上浮";
+      }
+      if(wet&&wet.body.id.startsWith("echo-"))el("route").textContent="西返琉璃暗河 · 东行蓝萤庭";
       el("read").textContent = el("hour").textContent = [
         Math.floor(hour),
         Math.floor(hour * 60) % 60,
@@ -1103,7 +1125,7 @@ async function boot() {
             ? "俯冲"
             : "奔跑";
     el("jump").textContent =
-      lens || game.fly || (game.swim && (!!pool(p) || game.motion.depth > 1.02)) ? "升" : "跃";
+      lens || game.fly || game.ascendInWater ? "升" : "跃";
     const inter = el("context");
     let near =
       game.valley.gate.position.distanceTo(p) < 8 && !game.valley.opened
@@ -1178,6 +1200,10 @@ async function boot() {
   if (import.meta.env.DEV)
     Object.assign(window, {
       debug: {
+        cascades,
+        waters,
+        optics,
+        school,
         route,
         simulate,
         world,

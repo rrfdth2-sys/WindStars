@@ -1,4 +1,5 @@
 import { cleared, pigment, raised } from "./cartography/active";
+import { sculptBed } from "./cartography/water/bed";
 import { cablePlaza, earthwork, perforated, cellAt } from "./cartography/cells";
 import { lodge, mouth, lane } from "./world/strata";
 import { plots } from "./core/protocol";
@@ -110,7 +111,7 @@ function baseline(x: number, z: number, legacy = false) {
 export function height(x: number, z: number, legacy = false) {
   return legacy
     ? baseline(x, z, true)
-    : earthwork(x, z, raised(x, z, baseline));
+    : sculptBed(x, z, earthwork(x, z, raised(x, z, baseline)));
 }
 export const sites = [
   ["风语草原", 0, 115],

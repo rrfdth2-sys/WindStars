@@ -2,7 +2,6 @@ import * as T from "three";
 import { group, mesh, glow, V } from "./art";
 import { PI, cos, sin, clamp } from "./land";
 import { gust } from "./nature";
-const rippleGeometry = new T.RingGeometry(0.951, 1, 40);
 export class Effects {
   pool = new T.InstancedMesh(
     new T.OctahedronGeometry(1),
@@ -16,31 +15,6 @@ export class Effects {
     color: 0,
   }));
   cursor = 0;
-  // Independent rings share geometry; a stroke must not cancel a magic wave.
-  private ripples = Array.from({ length: 12 }, () => ({
-    ring: new T.Mesh(
-      rippleGeometry,
-      new T.MeshBasicMaterial({
-        transparent: true,
-        depthWrite: false,
-        color: 0xb8f6ff,
-        side: T.DoubleSide,
-      }),
-    ),
-    age: 2,
-    radius: 1,
-    stretch: 1,
-  }));
-  private waterCursor = 0;
-  ripple(p: T.Vector3, radius: number, angle = 0, stretch = 1) {
-    const r = this.ripples[this.waterCursor++ % this.ripples.length];
-    r.ring.position.copy(p);
-    r.ring.position.y += 0.039;
-    r.ring.rotation.set(-PI / 2, angle, 0, "YXZ");
-    r.stretch = stretch;
-    r.radius = radius;
-    r.age = 0;
-  }
   wave = new T.Mesh(
     new T.TorusGeometry(1, 0.012, 6, 80),
     new T.MeshBasicMaterial({ transparent: true }),
@@ -62,10 +36,6 @@ export class Effects {
   arc = 2;
   facing = 0;
   constructor(scene: T.Scene) {
-    for (const r of this.ripples) {
-      scene.add(r.ring);
-      r.ring.visible = false;
-    }
     this.pool.frustumCulled = false;
     scene.add(this.pool, this.wave, this.light, this.rune, this.swing);
     this.wave.rotation.x = -PI / 2;
@@ -132,14 +102,6 @@ export class Effects {
     this.swing.scale.setScalar(1 + index * 0.165);
   }
   draw(dt: number, p: T.Vector3, cast: boolean) {
-    for (const r of this.ripples) {
-      if (r.age >= 1) continue;
-      r.age += dt * 1.32;
-      const size = r.radius * (0.17 + 0.83 * r.age);
-      r.ring.visible = r.age < 1;
-      r.ring.material.opacity = 0.58 * (1 - clamp(r.age)) ** 2;
-      r.ring.scale.set(size, size * r.stretch, 1);
-    }
     this.arc += dt;
     this.age += dt;
     let u = this.age / 0.66;

@@ -1,0 +1,52 @@
+spawn L0 [0,18.338,115]  idle t 0
+destinations [{"id":"windstars.base.water.shallows","ok":true,"wrong":false},{"id":"windstars.base.water.observatory","ok":true,"wrong":false},{"id":"windstars.base.water.vault-gate","ok":true,"wrong":false},{"id":"windstars.base.water.archive","ok":true,"wrong":false},{"id":"windstars.base.water.sky-eye","ok":true,"wrong":false},{"id":"windstars.base.water.night-recess","ok":true,"wrong":false},{"id":"windstars.base.water.east-channel","ok":true,"wrong":false}]
+walk L0 [0.006,11.209,102.025]  idle t 197
+walk L0 [10.95,5.172,86.089]  idle t 490
+walk L0 [15.978,4.385,64.962]  idle t 981
+swim moon-lake 织藻浅滩 [ 15.914, -0.832, 53.191 ] frame 1155
+swim moon-lake  [ 18.014, -3.331, 47.255 ] frame 1278
+swim moon-lake 沉钟星仪 [ 20.069, -6.743, 42.201 ] frame 1395
+swim moon-lake 沉钟星仪 [ 20.032, -7.794, 38.265 ] frame 1476
+swim moon-lake 镜潮洞口 [ 20.523, -8.532, 32.275 ] frame 1596
+swim moon-lake 浮灯岩廊 [ 21.408, -8.739, 26.302 ] frame 1716
+arch contact [ 21.765, -6.443, 25.8 ]
+swim moon-lake 浮灯岩廊 [ 22.014, -8.549, 24.517 ] frame 1974
+swim moon-lake  [ 24.023, -8.17, 20.288 ] frame 2079
+swim moon-lake  [ 24.819, -7.749, 16.258 ] frame 2166
+swim moon-lake 仰星之隙 [ 24.937, -4.12, 12.294 ] frame 2259
+swim moon-lake  [ 26.743, -1.132, 9.01 ] frame 2382
+swim moon-lake  [ 30.085, -0.818, 20.764 ] frame 2757
+swim moon-lake  [ 30.937, -0.76, 32.803 ] frame 2994
+swim moon-lake  [ 22.905, -0.789, 47.803 ] frame 3330
+walk L0 [15.992,4.385,66.051]  idle t 3785
+walk L0 [11.063,5.172,86.028]  idle t 4108
+walk L0 [0.131,11.067,101.807]  idle t 4434
+walk L0 [-0.085,18.285,114.968]  idle t 4700
+PASS continuous shore > dive > sundial > flooded vault > roof rejection > waterfall > surface > spawn {"layer":"L0","name":"","xyz":[-0.085,18.285,114.968],"anim":"idle","aboard":-1,"swimming":false,"ground":true,"frames":4700,"swimFrames":2480,"minY":-8.77,"layers":["L0"]}
+walk L0 [-29.046,8.624,80.999]  idle t 5347
+walk L0 [-80.972,3.445,28.909]  idle t 6336
+walk L0 [-110.899,3.147,-0.862]  idle t 6917
+walk L0 [-143.956,8.312,-20.04]  idle t 7501
+walk L0 [-143.927,8.701,-35.877]  idle t 7857
+walk L-1 [-143.927,-9.688,-90.99] 辉晶洞窟 idle t 8600
+walk L-1 [-122.077,-9.688,-90.989] 折光大矿厅 idle t 8911
+walk L-1 [-122.076,-9.688,-113.055] 巡矿环线 idle t 9225
+walk L-1 [-105.996,-9.688,-113.056] 巡矿环线 idle t 9461
+walk L-2 [-105.995,-25.988,-159.858] 沉星阶道 idle t 10096
+walk L-2 [-83.977,-25.988,-160.022] 琉璃暗河 idle t 10410
+swim drowned-river 琉璃暗河 [ -83.976, -28.965, -174.615 ] frame 10632
+swim echo-run 回光密道 [ -77.323, -29.294, -175.08 ] frame 10764
+swim echo-run 回光密道 [ -68.272, -29.584, -175.082 ] frame 10926
+swim echo-pool 蓝萤庭 [ -64.308, -29.469, -177.902 ] frame 11022
+swim echo-run 回光密道 [ -67.859, -29.794, -182.745 ] frame 11145
+swim echo-run 回光密道 [ -75.729, -29.516, -183.022 ] frame 11292
+swim drowned-river 琉璃暗河 [ -83.698, -29.649, -183.086 ] frame 11436
+walk L-2 [-84.01,-25.988,-159.964] 悬瀑望台 idle t 11855
+walk L-2 [-105.865,-25.988,-159.963] 沉星阶道 idle t 12166
+walk L-1 [-106.028,-9.688,-112.999] 巡矿环线 idle t 12909
+walk L-1 [-121.876,-9.688,-112.997] 巡矿环线 idle t 13142
+walk L-1 [-122.04,-9.688,-90.979] 折光大矿厅 idle t 13456
+walk L-1 [-143.894,-9.688,-90.978] 辉晶洞窟 idle t 13767
+walk L0 [-144.022,8.985,-33.959]  idle t 14666
+discovered ["windstars.base.water.shallows","windstars.base.water.observatory","windstars.base.water.vault-gate","windstars.base.water.archive","windstars.base.water.sky-eye","windstars.base.water.east-channel","windstars.base.water.night-recess"]
+PASS continuous second circuit: surface > adit > flooded east bypass > echo garden > north exit > adit {"layer":"L0","name":"","xyz":[-144.022,8.985,-33.959],"anim":"idle","aboard":-1,"swimming":false,"ground":true,"frames":14666,"swimFrames":3688,"minY":-31.99,"layers":["L0","L-1","L-2","L-1","L0"]}

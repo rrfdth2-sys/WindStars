@@ -251,6 +251,32 @@ export function viewport(h: Host) {
     );
     guide.renderOrder = 10;
     overlay.add(guide);
+    // Orthographic survey lines, not a second water renderer.
+    if (result.water) {
+      const lines = (pts: T.Vector3[], color: number, name: string) => {
+        const line = new T.Line(
+          new T.BufferGeometry().setFromPoints(pts),
+          new T.LineBasicMaterial({color, transparent:true, depthTest:false, opacity:.95}),
+        );
+        line.name = "studio/survey/" + name;
+        line.renderOrder = 12;
+        overlay.add(line);
+      };
+      for(const path of result.water.paths) {
+        if (path.layer!==layer) continue;
+        lines(path.points.map(p=>new V(...p)),0x5bffff,path.id);
+        if(labels) label([...path.points[0],layer],path.title+" · 预览");
+        for (const probe of path.probes.slice(0,8)) {
+          const from=new V(...probe.at), flow=probe.current;
+          const to=from.clone().addScaledVector(new V(flow.x,flow.y,flow.z),2.5);
+          lines([from,to],0xffe588,path.id+"/flow");
+        }
+      }
+      for(const h of result.water.habitats) if(h.layer===layer) {
+        marker([...h.at,layer],0x86ffc9,.48);
+        if(labels) label([...h.at,layer],h.id+" · 鱼 "+h.fish+" 草 "+h.plants);
+      }
+    }
     for (const o of d.structures)
       if (o.at[3] === layer) {
         if (o.kind === "inn" || o.kind === "hall") {

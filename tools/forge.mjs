@@ -11,6 +11,7 @@ export const digest = (x) =>
 const output = (file, data) => writeFileSync(file, fmt(data), { flag: "wx" });
 const help = `npm run forge -- <command>
   inspect                           current immutable base survey
+  water [water-plan.json|project.json]   S4 survey; editor preview only
   assets [query.json]               Chinese / structured asset filter
   select query.json                 deterministic approved selection
   new area.json output.json         create region from {id,title,bounds,start}
@@ -34,7 +35,7 @@ export async function run([command, ...args]) {
     console.log(help);
     return;
   }
-  const argLimit = { generate: 2, trial: 3, build: 2, export: 3, pack: 2 };
+  const argLimit = { water: 1, generate: 2, trial: 3, build: 2, export: 3, pack: 2 };
   if (Object.hasOwn(argLimit, command) && args.length > argLimit[command])
     throw Error("参数过多，请检查帮助");
   if (["generate", "trial", "build", "export", "pack"].includes(command)) {
@@ -63,6 +64,17 @@ export async function run([command, ...args]) {
     return;
   }
   const forge = await loadForge();
+  if (command === "water") {
+    const data=read(args[0]??"src/cartography/water/network.json");
+    if(data?.schema===2) {
+      const {results}=forge.compile(data);
+      print(results.filter(r=>r.water).map(r=>({id:r.district.id,review:r.water})));
+    } else {
+      const {waterReview}=await loadForge("/studio/forge/water-review.ts");
+      print(waterReview(data));
+    }
+    return;
+  }
   if (command === "inspect") {
     print(forge.layout);
     return;

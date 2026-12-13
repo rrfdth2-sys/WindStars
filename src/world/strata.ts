@@ -1,10 +1,11 @@
 import { cleared } from "../cartography/active";
 import { cablePlaza, cellAt, underground } from "../cartography/cells";
+import {bodyById} from "../cartography/water/catalog";
 import type { Layer } from "../core/protocol";
 export type Position = { x: number; y: number; z: number };
 export const lodge = { x: 61, y: 6.5, z: 107 };
 export const mineX = -144;
-export const poolY = -27;
+export const poolY = bodyById("night-pool").points[0][1];
 export const mouth = (x: number, z: number) =>
   !!cellAt(x, z)?.open || (Math.abs(x - mineX) < 3 && z < -38 && z > -56);
 export const atMouth = (x: number, z: number) =>
@@ -60,24 +61,6 @@ export function depthRegion(p: Position): Layer | null {
     return d >= 126 ? "L-2" : "L-1";
   }
   return null;
-}
-export function pool(p: Position) {
-  // Authored river volume, not a global Y-plane: surface players directly overhead stay dry.
-  const c = cellAt(p.x, p.z);
-  if (
-    c?.id === "drowned-river" &&
-    c.floor(p.x, p.z) <= poolY &&
-    p.y >= c.floor(p.x, p.z) - 0.12 &&
-    p.y <= poolY + 0.1
-  )
-    return { surfaceY: poolY };
-  return p.y <= poolY + 0.1 &&
-    p.y >= -33.1 &&
-    p.z <= -149 &&
-    p.z >= -187 &&
-    Math.abs(p.x - mineX) <= 10
-    ? { surfaceY: poolY }
-    : null;
 }
 export const belowIds = {
   "L-1": "windstars.base.selenite",

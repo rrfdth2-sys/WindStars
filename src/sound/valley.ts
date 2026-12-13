@@ -1,16 +1,13 @@
+import { waters } from "../cartography/water/map";
 import { computeMix, validateZones, attenuation } from "./mix";
 import type { AudioFrame, Surface } from "./types";
 import { clamp, dist } from "../land";
 
 const zones = validateZones([
-  {
-    id: "cascade",
-    kind: "water",
-    center: { x: 28, y: 6, z: 4 },
-    inner: 6,
-    outer: 46,
-    gain: 0.55,
-  },
+  ...waters.falls.map(({id,points})=>{
+    const [x,y,z]=points[1];
+    return {id,kind:"water" as const,center:{x,y:y+1.6,z},inner:6,outer:46,gain:.55};
+  }),
   {
     id: "silver",
     kind: "forest",

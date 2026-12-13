@@ -263,3 +263,42 @@ fd2c55d 上补充 src/main.ts 双肩位射线与近距离遮挡保护、src/natu
 - 上一检查点 8f3d138e21a4c7419498c63749d30e3b4a9eef13。引入 c5ae8c4387846a25777d0b416d03359a37524a73 的角色、骨骼、泳姿、翼面、接触与测试，同时保留工坊工具和 Build 10 打包路径；未使用旧 C03 签名脚本。上文各专项记录为历史证据，不代表最终发布的复测。
 - 本次构建、C03 数学/台阶与攀爬/宿主运动、Traversal、声画、缆车净空和双向门锁通过；五层同局 33,914 步无飞行、瞬移和重载，游泳 1,118 步。原暗河往返、六个实际存档刷新落点（包括 Build 9 站台）、错误层拒绝、存储回滚和旧档迁移通过。原始日志见 checks/v040/G3-{motion,restore}.txt。
 - 下一步 G4：把角色运动的水位、流场、涟漪和镜头水下判定改用 S4 权威数据，重测两条水路和全程探索，再做版本兼容与交付。尚未做真机验收。
+### 2026-12-13 · S4-W / 01 · W01/W03 字段及重力基准（独立分支）
+- 基线：远端 feature/s2x-connected-network@68db6691db6324bb4cae04149b0cb4a4a49157a2 (Build 10)，树 6753fc3b2d2da0fbb36371ed99cfb9c653e48392。handoff/ai-resources@ed887664 的 CODEX_START_HERE / PROJECT_STATUS 仍记录 Build 8，未作为源码。独立 S3-E@1458b96d、E09@c77bd9bd 核对时未合并；未发现 C03 命名分支，不代写游泳、潜水或骨骼。原作衔接点是 traversal/swim.ts Water.current。
+- src/cartography/water/{network.json,schema,field,map}：八个水域，含同 XZ 多层隔离、实测地形/矿廊床面、流向、坡度、弯道、绕墩、风、入湖衰减及瀑布受水区。node tests/s4-field.mjs、tsc --noEmit 通过；原始结果 checks/s4/field.txt。当前仅数据和计算，尚非画面或交互验收。
+- CHROMIUM=/tmp/chromium OUT=../evidence/s4water/before node tests/s4-views.mjs：基线真实 WebGL 高画质固定机位六张，见 checks/s4/before.json 和 before.sha256。测试定位并非连续实走。其余 W02/W04–10 待测，Android NOT RUN。恢复从 src/art.ts 旧圆柱瀑布改造起，保持旧随机数序列及上升气流功能。不改发布渠道、内容协议或玩家数据。
+
+### 2026-12-13 · S4-W / 02 · 天空岛星雨悬瀑
+- 接 845d05fde214afb8f387fdf68151e83b820c88c4。移除原 36m 圆柱与螺旋线，保持随机序列、上升气流、角色控制、旧存档不动。浮泉→溪床→崖口→多股曲面与岩壁分束→雾滴和泡沫→下泄；重力飞行时间参数、简化岩体分流，不是全流体仿真。复用已审 qtn:nature:Rock_Medium_1、原场景、Rapier、风速和音频总线。
+- CHROMIUM=/tmp/chromium node tests/s4-falls.mjs 通过，checks/s4/falls.txt：射线击中岩体、四档预算 112/256/512/768、近/远 7452/600 三角形、遮挡低通 880 Hz、水下 490 Hz；仅滤波参数，未声学实录。四次真实 WebGL 高画质相机与 Build 10 同位，见 checks/s4/w02-cameras.json、w02.sha256。主机 tsc --noEmit PASS。
+- 恢复：在现有 60 Hz Adventure→Traversal Water.current→Rapier.move 接入 W04，后续水下光学、生态、洞穴、编辑器、回归与视频仍待做。Android NOT RUN。
+
+### 2026-12-13 · S4-W / 03 · W04 接入
+- 接 73ac8ae3f8d9e3e16bd4619892e0da12eb36f0f2。统一采样取代旧地表/地湖分支，原 Traversal.step→commit 与 Rapier 60 Hz 照常执行；未更换 C02 游泳算法/骨骼。相对水速推进、按密度物体浮力和阻力、冲击区限速与逃离、入水/出水/划水/潜泳水纹、潜水镜头和旧槽位水下定位。
+- tsc --noEmit；CHROMIUM=/tmp/chromium node tests/s4-motion.mjs 通过：定点场景顺逆流、自由漂移、冲击区离开、湖底接触、重新上浮、Rapier 木箱回浮和水下保存重载，见 checks/s4/motion.txt。第一次木箱仅观测 95 步，尚在上升；增加 265 步确认稳定，未改物理。独立 FAST=1 CHROMIUM=/tmp/chromium node tests/grand-tour.mjs 五层旧环线 33857 步、984 步游泳，期间未用定位、飞行、重载，见 checks/s4/grand.txt。
+- 下一步 W05 地表流场着色与水下光学、W06 生态、W07 洞穴、W08 制作工具、W09–10 回归及演示。C03 另分支与 Android 真机未验证。没有变更存档格式或覆盖玩家数据。
+
+### 2026-12-13 · S4-W / 04 · W05 水下光学
+- 接 4cc05349bbca0b41714cd01eb023ee0acf302e9a。既有水面材质复用原反射/折射缓冲；GPU 取 256² RGBA8 水流图做局部平流、扰动及浑浊度，沿岸色素湿润，水下深度吸收、焦散、上视折射窗、分级光束和悬浮物。复用原太阳、半球光、雾和相机，未增加渲染循环。夜镜地湖、琉璃暗河、辉晶浅溪床面与渲染改取同一数据，浅溪中心在米格间作线性插值。
+- CHROMIUM=/tmp/chromium node tests/s4-optics.mjs 通过（实际 WebGL 水下低档绘制、连续过水、四档预算及地湖分离）；node tests/s4-field.mjs、CHROMIUM=/tmp/chromium node tests/spring.mjs、tsc --noEmit 通过。初始高档着色器漏声明 rain，已修复并重抓高档画面，未采用错误画面。checks/s4/{optics,spring}.txt。完整多画质性能与正式截图稍后复测。
+- 下一步 W06 水下植被和鱼群，W07 洞穴/遗迹，W08–10 工具、性能、演示。Android 真机未测。
+
+### 2026-12-13 · S4-W / 05 · W06 水域生态与桥墩
+- 接 df2e839b2c03e9fa12e707111997758382f5bfff。11 处生态点按稳定 ID 和种子生产；原生银鳞鱼、灯翼鳐、藻丛、受局部流场与深度影响的水草。E09 没有通过审核的鱼/藻模型，石块复用已审 qtn:nature:Rock_Medium_3。旧桥墩按实物尺寸补 Rapier 实体，鱼群转向、邻域避让、沿床限界、距离分级和休眠。没有第二套游戏循环。
+- CHROMIUM=/tmp/chromium node tests/s4-ecology.mjs 通过，各区 11 秒，152 条鱼/鳐、663 个植被簇，桥墩实测迎面回避；原始 checks/s4/ecology.txt。高档 07-lake/08-surface/09-bed/06-river WebGL 绘制无控制台错误；tsc --noEmit 通过。测试定点定位不算路线通过。
+- 下一步 W07 浅滩至深槽、遗迹拱门和双口岩洞；之后重验生态防穿、W08 制作工具与 W09–10 演示。真机未测。
+
+### 2026-12-13 · S4-W / 06 · W07 连续双环
+- 接 67741f3603648d5126bd3334b323d6bf87c6b7e3。本来镜月湖与暗河不相通；本次分别在两处扩建，不冒充一个连通水槽。镜月湖旧水面之下：地形/碰撞共用下切峡谷、沉钟星仪、双侧贯通的三维浮灯岩廊与仰星出口。暗河以旧网格单元扩建回光密道、蓝萤庭及两个开口。复用现有五层/存档，附加 7 个稳定 ID、潜水提示及深度；鱼群额外检测 Rapier 障碍球。
+- tsc --noEmit、node tests/s4-field.mjs、CHROMIUM=/tmp/chromium node tests/s4-ecology.mjs（13 区、167 尾、746 株，逐步验证无越界）、node tests/s4-dive.mjs（新档从出生点无传送/飞行/重载完成湖泊及地下双环，14,666 步、3,688 游泳步、7/7 地标；上浮遇拱顶停在 Y=-6.443）、FAST=1 node tests/grand-tour.mjs（原五层及交通环线 33,854 步）通过。日志见 checks/s4/{field,ecology,dive,grand}.txt。
+- 继续 W08 结构化编辑与试走、W09 多档预算、W10 视频与旧包回归。W07 截图用 tests/s4-views.mjs 固定镜位，实走另证。未合并任何开发分支，未动 Android 包或玩家存档。
+
+### 2026-12-13 · S4-W / 07 · V0.4.0 集成前冻结
+- 运行时冻结于 aedd7b35e544c9b9290aff6f557e0743502d573f。此提交只含验收工具、证据和交接；未合并、未替代正式版本。详见 docs/S4_W_FREEZE.md。
+- PASS：npm run build、test:protocol、test:storage、S2X=1 test:offline；6 对同机位前后照片、14 张最终图、流场采样图、224 帧实录（其中 123 帧连续游过拱洞），实际 WebGL 三档各两机位短采样。对应 checks/s4/{release,film,bench}.txt。独立 Web 包 21 文件另解压并在本机逐项核验。桌面软件渲染不可作为手机性能。
+- NOT RUN：W08 工坊生产与导出、C03 合成、Android 真机/签名包、包含全部分支的 V0.4.0。按冻结要求未交付未验证的水域编辑草稿。下一步仅在明确允许的集成分支解决 C03 运动态/波纹与地形优先级，复测原交通、双环、存档和真机。
+
+### 2026-12-13 · V0.4.0 G4 / S4-W × C03 × 工坊
+- 从 2a34f2278e2e93a4b66cc4f70bb9becb1f8441dd 合入 ae093aba266da54d71cf564875d498aec1b9ca71；沿用 S4 的水柱、C03 的同一 Traversal 及原始角色运动。去除重复回弹、涟漪和角色侧二次水下雾；地图、谷地、地形和新旧水路均保留。工坊改用唯一 API 1 解析器和实际流场、瀑布、生态算法；保留预览与发布隔离。详见 docs/V040_WATER.md。
+- 必要回归已实跑：五层 33,935 步；水下双环累计 14,708 步，发现七个地标；缆车上下行及门锁、六点重载、人物动作、原暗河、瀑布碰撞、鱼群避障、四档光学通过。单控制器动态审查 338 步 / 309 次游泳 / 4 次划水事件 / 1 份水纹池。工坊 UI/CLI 勘测 SHA 相同，工程导出、撤销、重做及试走隔离通过。见 checks/v040/G4-*.txt。
+- 恢复从本检查点开始做 G5 的 0.4.0 外壳和明确的协议 1 兼容能力、旧内容及真实存档迁移、最终核心构建。尚未作 Android 真机验收；水域草稿仅限勘测预览，未经核心复验不得进入协议 1。

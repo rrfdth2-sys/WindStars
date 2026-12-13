@@ -2,7 +2,9 @@ import { cellAt } from "../cartography/cells";
 import { hillGate, streamBed, spring } from "./spring";
 import * as T from "three";
 import { V, group, mesh, glow, cyl } from "../art";
-import { mineX, poolY, sections, depthRegion, pool } from "./strata";
+import { bodyById } from "../cartography/water/catalog";
+import { pool } from "../cartography/water/map";
+import { mineX, poolY, sections, depthRegion } from "./strata";
 import type { Physics } from "../physics";
 
 // Longitudinal section extruded into one continuous, two-sided mine shell.
@@ -371,8 +373,16 @@ export function caverns(scene: T.Scene, phys: Physics, collection: T.Group) {
  float crest=smoothstep(1.55,2.,w);float rim=smoothstep(17.4,19.,abs(pt.y)+.12*w);
  gl_FragColor=vec4(mix(vec3(.04,.48,.62),vec3(.62,1.,1.),.5*crest+rim),.56+.2*crest+.2*rim);}`,
   });
-  mesh(root, new T.PlaneGeometry(20, 38), veil, 0, poolY, -168).rotation.x =
-    -Math.PI / 2;
+  const pond = bodyById("night-pool"),
+    [a, , b] = pond.points;
+  mesh(
+    root,
+    new T.PlaneGeometry(pond.width, Math.abs(a[2] - b[2])),
+    veil,
+    0,
+    poolY,
+    (a[2] + b[2]) / 2,
+  ).rotation.x = -Math.PI / 2;
   const bubbles = new Float32Array(180 * 3);
   const spray = new T.BufferGeometry();
   spray.setAttribute("position", new T.BufferAttribute(bubbles, 3));
@@ -397,8 +407,9 @@ export function caverns(scene: T.Scene, phys: Physics, collection: T.Group) {
     key.intensity = inside ? (submerged ? 21 : 10) : 0;
     key.position.copy(p).add(new V(0, 2.8, 0));
     if (inside) {
-      fog.color.set(submerged ? 0x086487 : 0x374372);
-      fog.density = submerged ? 0.103 : 0.037;
+      // diveOptics applies the continuous waterline transition afterwards.
+      fog.color.set(0x374372);
+      fog.density = 0.037;
     }
     for (let i = 0; i < 180; i++)
       spray.attributes.position.setXYZ(

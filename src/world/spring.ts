@@ -3,22 +3,28 @@ import { mesh, glow, group, cyl } from "../art";
 import { mineX } from "./strata";
 import { height, sin, cos } from "../land";
 import { time } from "../sky";
+import {
+  springCenter,
+  springDepth,
+  springBank,
+  crystal,
+} from "../cartography/water/catalog";
 import type { Physics } from "../physics";
 
 type Panel = (corners: number[][], color: number) => void;
-const bend = (d: number) => -5.4 + 1.32 * sin((d - 81) * 0.29);
-const level = -9.7;
+const bend = (d: number) => springCenter(d) - mineX;
+const level = springBank;
 export function streamBed(panel: Panel) {
   // Replace only the gallery's floor panel. Both visual shell and Rapier
   // consume the resulting cross sections. Legacy offsets move at most 32 cm.
   const row = (d: number) => {
     const x = bend(d),
-      t = Math.min(1, (d - 79) * 0.5, (103 - d) * 0.5);
+      t = springDepth(d);
     return [
       [-10, level, -d],
       [x - 1.65, level, -d],
-      [x - 1, level - 0.32 * t, -d],
-      [x + 1, level - 0.32 * t, -d],
+      [x - 1, level - t, -d],
+      [x + 1, level - t, -d],
       [x + 1.65, level, -d],
       [10, level, -d],
     ];
@@ -38,7 +44,7 @@ export function spring(root: T.Group, phys: Physics) {
   const p = ribbon.attributes.position;
   for (let i = 0; i < p.count; i++) {
     const d = 91 - 24 * p.getY(i);
-    p.setXYZ(i, bend(d) + p.getX(i) * 3.28, level - 0.029, -d);
+    p.setXYZ(i, bend(d) + p.getX(i) * crystal.width, crystal.points[0][1], -d);
   }
 
   const water = mesh(root, ribbon, flow(false));
