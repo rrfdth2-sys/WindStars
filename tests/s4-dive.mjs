@@ -26,8 +26,11 @@ await withBrowser(
       ...(media ? {prefix:media+"-"} : {}),
     });
     if (overlay) {
-      const name=cave.caveStudy.west?.length?"network/west-study":"network/geology";
-      assert.equal(await page.evaluate((name)=>!!debug.scene.getObjectByName(name),name),true);
+      const name=cave.caveStudy.regional?"network/rock":cave.caveStudy.west?.length?"network/west-study":"network/geology";
+      assert.equal(await page.evaluate(({name,regional})=>{
+        const mesh=debug.scene.getObjectByName(name);
+        return !!mesh && (!regional || !!mesh.userData.regionalShell?.cells);
+      },{name,regional:!!cave.caveStudy.regional}),true);
     }
     const locations = await page.evaluate(() => {
       const { p, world, game: g, phys, waters } = debug;

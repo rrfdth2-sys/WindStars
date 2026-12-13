@@ -11,7 +11,7 @@ type Cell = NonNullable<ReturnType<typeof cellAt>>;
 type XYZ = [number,number,number];
 type Mark = [number,number];
 type Bound = [number,number,number,number]; // minX,maxX,minZ,maxZ
-export const profiles = { adit: 1, vault: 2 } as const;
+export const profiles = { adit: 1, vault: 2, karst: 3 } as const;
 export type RockProfile = keyof typeof profiles;
 export type RegionalPlan = {
   cuts: { target:string; box:Bound; profile:RockProfile; relief:number }[];
@@ -98,7 +98,7 @@ export function sculptExisting(plan:RegionalPlan,seed:number) {
   }
   type Corner={top:XYZ;bottom:XYZ;push:number;shade:number;kind:number;nx:number;nz:number;grain:number};
   const seen=new Map<string,Corner>();
-  const witness={cells:windows.size,byId:counts,faces:0,minVault:Infinity,maxRib:0,avoidedWet:survey.avoided};
+  const witness={cells:windows.size,byId:counts,faces:0,minVault:Infinity,maxRib:0,roofPendants:0,pendantClearance:Infinity,avoidedWet:survey.avoided};
   function joint(c:Cell,x:number,z:number) {
     const key=c.id+":"+c.layer+":"+x+":"+z+":"+c.floor(x,z);
     const s=windows.get(c)!;
@@ -121,15 +121,16 @@ export function sculptExisting(plan:RegionalPlan,seed:number) {
       distance=Math.min(distance,onSpan(x,z,s.f.points[i-1],s.f.points[i]).d);
     const across=clamp(distance/s.span),broad=noise(x*.193,z*.19,seed+24),
       splinter=noise(x*.93,z*.92,seed+31);
-    const vault=s.cut.profile==="vault";
+    const vault=s.cut.profile==="vault", natural=s.cut.profile==="karst";
     const masonry=1-ease(Math.abs(fract((along+240)/4.85)-.5)*4.7);
-    const strata=Math.pow(across,vault?2.35:2.70), strength=fade*s.cut.relief;
+    const strata=Math.pow(across,vault?2.35:natural?2.05:2.70), strength=fade*s.cut.relief;
     const drop=(vault
       ? .12+broad*.19+strata*(.73+c.height*.122)+.42*masonry
-      : .13+.41*broad+.20*splinter+strata*.91+.19*Math.sin(along*.677)**2)*strength;
+      : natural ? .17+.55*broad+.30*splinter+strata*(.67+1.17*broad)+.21*Math.sin(along*.61)**2
+        : .13+.41*broad+.20*splinter+strata*.91+.19*Math.sin(along*.677)**2)*strength;
     const floor=c.floor(x,z);
     const y=floor+Math.max(margin+.75,c.height-drop);
-    const push=Math.min(.65,(vault?.34+.28*masonry:.31+.34*broad+.14*splinter)*strength);
+    const push=Math.min(.65,(vault?.34+.28*masonry:natural?.29+.53*broad+.19*splinter:.31+.34*broad+.14*splinter)*strength);
     const j:Corner={top:[x,y,z],bottom:[x,floor,z],push,shade:fade,kind:profiles[s.cut.profile],
       nx:tx/len,nz:tz/len,grain:splinter};
     seen.set(key,j);
@@ -162,10 +163,53 @@ export function sculptExisting(plan:RegionalPlan,seed:number) {
     witness.faces+=2*panels.length;
     return panels;
   }
+    // High, anchored flowstone. The ceiling phase and the same packed
+  // triangles feed the renderer and existing Rapier shell. Its tips can
+  // never enter the original floor or a standing/jumping seam capsule.
+  function pendants(c:Cell){
+    const zone=windows.get(c),panels:{positions:XYZ[];finish:Mark[]}[]=[];
+    if(zone?.cut.profile!=="karst")return panels;
+    const {x,z}=c,salt=hash(x,z,seed+74);
+    const open=noise(x*.49,z*.57,seed+42);
+    if(salt>.07+.35*open||witness.roofPendants>=126)return panels;
+    const j=[joint(c,x,z),joint(c,x,z+1),joint(c,x+1,z+1),joint(c,x+1,z)];
+    if(j.some(a=>a.shade<.74))return panels;
+    const root=(j[1].top[1]+j[3].top[1])*.5, f=c.floor(x+.5,z+.5);
+    const depth=Math.min(root-f-3.15,.71+.74*open+.46*hash(x,z,seed+45));
+    if(depth<.37)return panels;
+    const angle=hash(x,z,seed+8)*6.2831853;
+    const form=[[0,.88],[.22,1],[.50,.69],[.86,.30],[1,.04]];
+    const size=Math.min(.345,.16+.12*open+.037*salt), levels:XYZ[][]=[];
+    for(const [t,r] of form){
+      const ring:XYZ[]=[];
+      for(let i=0;i<6;i++){
+        const a=angle+i/6*6.2831853+.16*t;
+        const m=r*size*(.84+.28*hash(x+11*i,z+3*i,seed+12));
+        ring.push([x+.5+Math.cos(a)*m+.105*t*(open-.5),root+.075-t*(depth+.075),
+          z+.5+Math.sin(a)*m+.095*t*(salt-.5)]);
+      }
+      levels.push(ring);
+    }
+    const crop=3.04;
+    if(levels.some(r=>r.some(([a,y,b])=>y-c.floor(a,b)<crop)))return panels;
+    const mark:Mark=[Math.min(...j.map(a=>a.shade)),profiles.karst];
+    for(let k=1;k<levels.length;k++)for(let i=0;i<6;i++){
+      const n=(i+1)%6;
+      panels.push({positions:[levels[k-1][i],levels[k-1][n],levels[k][n],levels[k][i]],finish:[mark,mark,mark,mark]});
+    }
+    // Cap the tiny end with two consistently wound quads, no invalid index.
+    const tip=levels.at(-1)!;
+    for(const [a,b,d,e] of [[0,1,2,3],[0,3,4,5]])panels.push({positions:[tip[a],tip[b],tip[d],tip[e]],finish:[mark,mark,mark,mark]});
+    witness.roofPendants++;
+    witness.faces+=panels.length*2;
+    witness.pendantClearance=Math.min(witness.pendantClearance,...tip.map(([a,y,b])=>y-c.floor(a,b)));
+    return panels;
+  }
   const at=(c:Cell)=>windows.has(c);
   return {
-    at,crown,wall,
+    at,crown,wall,pendants,
     top:(c:Cell,x:number,z:number)=>at(c)?joint(c,x,z).top:undefined,
-    stats:()=>({...witness,minVault:Number.isFinite(witness.minVault)?witness.minVault:null}),
+    stats:()=>({...witness,minVault:Number.isFinite(witness.minVault)?witness.minVault:null,
+      pendantClearance:Number.isFinite(witness.pendantClearance)?witness.pendantClearance:null}),
   };
 }

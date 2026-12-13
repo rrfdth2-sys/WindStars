@@ -3,8 +3,7 @@ import {readFileSync} from "node:fs";
 import {withBrowser,manual,ready} from "./browser.mjs";
 const data=JSON.parse(readFileSync(process.argv[2])),phase=JSON.parse(readFileSync(process.argv[3]));
 const id=phase.area;
-const view=[-93.6,-26,-199.65];
-const start=[...view,"L-2"];
+const start=phase.stage==="A"?[-93.6,-26,-199.65,"L-2"]:phase.start;
 const out=[];
 for(const active of [false,true]){
   await withBrowser(async page=>{

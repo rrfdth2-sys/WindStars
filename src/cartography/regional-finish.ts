@@ -16,11 +16,12 @@ vec3 stoneSurvey(vec3 col,vec3 p,float amount,float kind){
  if(amount<.004)return col;
  vec3 px=dFdx(p),py=dFdy(p),n=normalize(cross(px,py));
  if(dot(n,cameraPosition-p)<0.)n=-n;
- float vault=step(1.5,kind);
+ float vault=1.-smoothstep(.4,.85,abs(kind-2.));
+ float karst=step(2.5,kind);
  float wide=rockNoise3(p*vec3(.54,.65,.50));
  float medium=rockNoise3(p*vec3(1.71,1.40,1.32)+wide*.7);
  float pebble=rockNoise3(p*vec3(5.05,5.17,5.71));
- float bedding=fract(p.y*.79+p.x*.13-p.z*.27+wide*.93+medium*.18);
+ float bedding=fract(p.y*.79+p.x*.13-p.z*.27+wide*(.93+.64*karst)+medium*.18);
  float seam=1.-smoothstep(.029,.155,abs(.54-bedding)+.042*(medium-.52));
  float laminate=smoothstep(.17,.76,bedding);
  // Different long/short masonry blocks wrap over vault and wall; explicit
@@ -36,9 +37,9 @@ vec3 stoneSurvey(vec3 col,vec3 p,float amount,float kind){
  vec3 a=cross(py,n),b=cross(n,px);
  float det=dot(a,px);
  vec3 normals=normalize(n-(a*dFdx(h)+b*dFdy(h))*sign(det)/max(.00002,abs(det))*.89);
- vec3 dark=mix(vec3(.057,.056,.076),vec3(.047,.099,.110),vault);
- vec3 stone=mix(vec3(.245,.234,.206),vec3(.238,.271,.245),vault);
- vec3 quartz=mix(vec3(.39,.26,.15),vec3(.22,.38,.36),vault);
+ vec3 dark=mix(mix(vec3(.057,.056,.076),vec3(.047,.099,.110),vault),vec3(.044,.091,.073),karst);
+ vec3 stone=mix(mix(vec3(.245,.234,.206),vec3(.238,.271,.245),vault),vec3(.216,.293,.230),karst);
+ vec3 quartz=mix(mix(vec3(.39,.26,.15),vec3(.22,.38,.36),vault),vec3(.48,.57,.37),karst);
  float mainLight=.78+.34*dot(normals,normalize(vec3(.46,-.72,.30)));
  float rim=.80+.25*dot(normals,normalize(vec3(-.66,-.35,-.77)));
  float mixed=vault*block*.24+wide*.39+medium*.26+pebble*.09;

@@ -19,7 +19,8 @@ await withBrowser(async(page,ctx)=>{
   await page.goto("/studio.html?v2=1");
   await page.waitForFunction(()=>document.body.dataset.ready==="1");
   const q=id=>page.locator("#"+id),click=id=>q(id).click();
-  await click("open-east-dry");
+  const id=project.areas.at(-1).id;
+  await click(id==="underground-karst-survey"?"open-natural-karst":"open-east-dry");
   const save=async()=>{
     await click("save");
     return page.evaluate(()=>JSON.parse(localStorage.getItem("windstars.studio.project.2")));
@@ -33,8 +34,9 @@ await withBrowser(async(page,ctx)=>{
   await click("redo");
   assert.equal((await save()).areas.at(-1).caveStudy.regional.cuts[0].relief,.54);
   await click("undo");
-  await q("layer").selectOption("L-2");
-  assert.equal(await q("layer").inputValue(),"L-2");
+  const alt=project.areas.at(-1).start[3]==="L-2"?"L-1":"L-2";
+  await q("layer").selectOption(alt);
+  assert.equal(await q("layer").inputValue(),alt);
   await q("layer").selectOption(project.areas.at(-1).start[3]);
   const opened=ctx.waitForEvent("page");
   await click("test");
@@ -46,8 +48,8 @@ await withBrowser(async(page,ctx)=>{
     region:debug.world.identify(debug.p),layer:debug.world.layer(debug.p),
   }));
   assert.equal(digest(actual.test.districts),digest(expected));
-  assert.equal(actual.region,"windstars.base.network.dry-descent");
-  assert.equal(actual.layer,"L-1");
+  assert.equal(actual.region,"windstars.base.network."+(id==="underground-karst-survey"?"river-balcony":"dry-descent"));
+  assert.equal(actual.layer,project.areas.at(-1).start[3]);
   assert(actual.mesh.cells>=100);
   console.log("PASS current Studio uses shared builder in L-1 and L-2; undo, redo, invalid payloads and actual Rapier trial",digest(expected),JSON.stringify(actual.mesh));
 },{viewport:{width:1440,height:880},deviceScaleFactor:1,isMobile:false,hasTouch:false});

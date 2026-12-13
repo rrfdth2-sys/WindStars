@@ -1,6 +1,7 @@
 import { studies } from "./active";
 import { shapeRock } from "./karst";
 import { sculptExisting } from "./regional-rock";
+import { clearDryPortalView } from "./regional-portal-view";
 import { mountRock } from "./rock-finish";
 import * as T from "three";
 import { mineStone } from "../world/caverns";
@@ -67,6 +68,7 @@ export function excavation(scene: T.Scene, phys: Physics) {
       );
     if (!open && !targeted && !tie)
       face(top[3], top[2], top[1], top[0], 0x30345a,crown?.finish.slice().reverse());
+    if(crown)for(const {positions:[a,b,c,d],finish} of regional!.pendants(cell))face(a,b,c,d,0x655a63,finish);
     const dirs = [
       [-1, 0],
       [0, 1],
@@ -163,7 +165,10 @@ export function excavation(scene: T.Scene, phys: Physics) {
   geo.setIndex(idx);
   geo.computeVertexNormals();
   const surface = mesh(scene, geo, mineStone(time,0,undefined,!!regional));
-  if(regional)surface.userData.regionalShell=regional.stats();
+  if(regional){
+    surface.userData.regionalShell=regional.stats();
+    clearDryPortalView(scene,plan!.regional!);
+  }
   surface.name = "network/rock";
   phys.shell(pos, idx, 0);
   if (geology && plan) return mountRock(scene, phys, geology.finish(), plan);

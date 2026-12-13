@@ -5,6 +5,7 @@ import compatRecipe from "../examples/s6b-echo-recipe.json";
 import westRecipe from "../examples/s6b-west-recipe.json";
 import rimRecipe from "../examples/s6b-west-rim-recipe.json";
 import dryRecipe from "../examples/s6b-A-recipe.json";
+import karstRecipe from "../examples/s6b-B-recipe.json";
 import {strata} from "./geology";
 import type {Lithology} from "../../src/cartography/geology";
 import demo from "../examples/jade-valley.json";
@@ -395,6 +396,7 @@ export function mount(host: Host) {
         activateArea(n);
       };
       button(panel,"打开原位保护矿脉",()=>open(compatRecipe),"wide","open-compatible-strata");
+      button(panel,"打开悬瀑与蕨林天然岩层",()=>open(karstRecipe),"wide","open-natural-karst");
       button(panel,"打开东部干廊岩层",()=>open(dryRecipe),"wide","open-east-dry");
       button(panel,"打开西线连续岩面",()=>open(rimRecipe),"wide","open-west-rim");
       button(panel,"打开西线干廊初版",()=>open(westRecipe),"wide","open-west-dry");
@@ -405,7 +407,7 @@ export function mount(host: Host) {
       note(panel,"只重建测量范围内通道的上肩、壁面和穹顶。下部通行带、原坡地面、水域、位置 ID 不变。");
       a.caveStudy.regional.cuts.forEach((cut,i)=>{
         title(panel,kinds.tunnel+" · "+cut.target);
-        input(panel,"regional-profile-"+i,"岩面轮廓",cut.profile,{adit:"人工矿脉",vault:"块石拱券"});
+        input(panel,"regional-profile-"+i,"岩面轮廓",cut.profile,{adit:"人工矿脉",vault:"块石拱券",karst:"天然溶蚀"});
         input(panel,"regional-relief-"+i,"起伏（0.03–1）",cut.relief);
       });
       button(panel,"生成连续上部岩面",()=>commit(area=>{
