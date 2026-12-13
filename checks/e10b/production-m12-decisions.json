@@ -1,0 +1,38 @@
+{
+  "schema": "windstars.e10b.manual-low-risk-decisions.1",
+  "reviewed": 6,
+  "technicalPass": 6,
+  "missingQuarantined": [
+    {
+      "id": "kaykit:dungeon:unregistered-fixture",
+      "phase": "source",
+      "reason": "not a declared CC0 low-risk ornament"
+    }
+  ],
+  "priorSampleSeconds": {
+    "compile": 0.401,
+    "studio": 11.516,
+    "runtime": 20.272,
+    "endToEnd": 32.924
+  },
+  "repeatedSampleSeconds": {
+    "compile": 0.553,
+    "studio": 14.334,
+    "runtime": 22.25,
+    "endToEnd": 37.957
+  },
+  "approved": {
+    "qtn:nature:Pebble_Square_2": "浅角棱片区别于已有圆砾，为洞脚提供低矮轮廓。",
+    "kaykit:resource-bits:Copper_Nugget_Large": "暖铜棕与冷岩底色分开，保留一款同形色变体。不是可采矿物、透明晶体或发光物。",
+    "kaykit:resource-bits:Parts_Cog": "离散的矿道小齿轮，是边龛遗存、非运转装置。不增加碰撞、机制或固定灯光。"
+  },
+  "continuedCandidate": {
+    "kaykit:resource-bits:Iron_Nugget_Large": "技术合格，但与铜矿样同拓扑，只取一款明显有区别的色相。",
+    "kaykit:resource-bits:Silver_Nuggets": "本次与已批碎石团的角色重叠，冷色组合先不加。",
+    "kaykit:dungeon:torch": "已批的壁灯托覆盖目前灯具视觉角色；不再为数量放行。"
+  },
+  "objectsNew": 6,
+  "newBytes": 26324,
+  "assetsInExistingGame": 0,
+  "limits": "new 3 are nominal scale 1, no collision, dry L-1 side ornaments"
+}
