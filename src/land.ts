@@ -203,6 +203,7 @@ export function terrain(scene: T.Scene) {
       }
       g.computeVertexNormals();
       let m = new T.Mesh(g, new T.MeshLambertMaterial({ vertexColors: true }));
+      m.material.name = "valley-floor";
       m.receiveShadow = true;
       // Keep each edge at full resolution. Fan the outer row into a coarser interior.
       const indices: number[] = [];

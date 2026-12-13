@@ -119,6 +119,8 @@ export function bloom(scene: T.Scene) {
       bend+=pulse.w*.6*normalize(e+.0001)*max(0.,1.-abs(length(e)-pulse.z)*.36);
       vec4 mvPosition=instanceMatrix*vec4(transformed,1.);
       mvPosition.xz+=bend*position.y*position.y*length(instanceMatrix[1].xyz);
+      float clearLens=smoothstep(.86,2.26,distance(cameraPosition,root));
+      mvPosition.xyz=mix(root-vec3(0.,.05,0.),mvPosition.xyz,clearLens);
       mvPosition=modelViewMatrix*mvPosition;
       gl_Position=projectionMatrix*mvPosition;
     `,

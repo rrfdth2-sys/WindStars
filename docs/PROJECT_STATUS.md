@@ -14,7 +14,7 @@
 | 另一路WorldCore | 稳定区域/ID候选，有历史测试；与S1分叉 | feature/v03-world-core@672cc45eedeacd1368763af9e2dbbaad56614d40 | Codex比较重叠和有效差异；不双重实现 |
 | S2 立体空间 | 五层连通与增量包阶段验收 PASS，未宣告 S2 完成 | feature/s2-strata@11d589c，checks/strata.md | 继续真机路线与内容扩展 |
 | S3 美术、动画 | 出生点风车、花坡、石道与岸线第一轮，保留 15 款 CC0 资产和现有动画 | src/world/bloom.ts、scenery.ts、tests/visuals.mjs | 按对照帧修剪遮挡，继续地下入口 |
-| S4 天气、光照 | 候选阶段，游戏验收NOT RUN | G01 / 后续环境模块 | 单一时间天气状态与渲染循环 |
+| S4 天气、光照 | 首轮日照、云层、水面、地表遮蔽和分区灯光 | src/render.ts、sky.ts；tests/visuals.mjs | 九组画布终检及安卓实机 |
 | S5 高级渲染、性能 | 未确认完成 | 原总任务书 | 能力检测、降级、真机测量 |
 | S6 打包与发行 | 0.3.1 测试 APK 版本码 5，v2/v3 同证书，Web 离线导入卸载 PASS | checks/strata/{signature,offline,assets-check}.txt | 等待安卓真机覆盖安装与性能测试 |
 ## 并行任务与资源进度

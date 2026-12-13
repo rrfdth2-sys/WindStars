@@ -47,18 +47,30 @@ ${noise}
 void main(){
 vec3 d=normalize(w-cameraPosition);
 float h=max(0.,d.y);
-vec3 col=mix(haze,mix(vec3(.026,.044,.18),vec3(.045,.37,.80),day),1.-exp(-3.5*h));
+// Optical air mass increases towards the horizon. Layer sunlit banks in
+// angular space so they keep their volume instead of stretching into stripes.
+float mu=dot(d,axis);
+float mass=exp(-4.6*pow(h,.81));
+vec3 upper=mix(vec3(.035,.048,.19),vec3(.087,.33,.71),day);
+upper=mix(upper,vec3(.21,.19,.49),dusk*.65);
+vec3 col=mix(upper,haze,mass);
+col+=vec3(.11,.19,.21)*day*(1.-dusk)*exp(-abs(h-.145)*7.);
 vec2 p=d.xz/(h+.04);
 float star=hash(floor(p*75.));
 col+=(1.-day)*smoothstep(.994,1.,star)*smoothstep(.03,.35,h)*(.75+.25*sin(time*2.+star*1500.));
-float s=max(0.,dot(d,axis));
-col+=vec3(1.,.79,.5)*(.4*pow(s,12.)+.6*pow(s,220.)+smoothstep(.9991,.99945,s));
-vec2 u=p*1.45+vec2(time*.027,0.);
-float f=fb(u)+.09*fb(u*5.);
-float c=smoothstep(.548,.626,f+.12*rain)*smoothstep(.012,.11,h);
-vec3 cloud=mix(vec3(.52,.71,.99),vec3(1.,1.,.99),smoothstep(.58,.74,f+.08*n(u+1.)));
-cloud=mix(cloud,vec3(1.,.71,.59),dusk*.65);
-col=mix(col,cloud*(.25+.75*day),c);
+float s=max(0.,mu);
+col+=vec3(1.,.77,.52)*(.35*pow(s,6.)+.8*pow(s,260.)+smoothstep(.9991,.99945,s));
+vec2 cirrus=p*vec2(.9,1.7)+vec2(time*.021,0.);
+col+=smoothstep(.53,.77,fb(cirrus))*.16*day*(1.-rain);
+vec2 u=vec2(d.x*(1.08+.24*d.z)+d.z*.39,h+d.z*.16+.16)*vec2(4.,6.4)+vec2(time*.023,0.);
+float density=fb(u+fb(u*2.5)*.31)+.06*fb(8.*u);
+float bank=density+.09*rain-.48*max(h-.32,0.);
+float alpha=smoothstep(.562,.584,bank)*smoothstep(.012,.13,h);
+float lit=fb(u+vec2(.08*axis.x,.21))+.14*h;
+float rim=1.-smoothstep(.56,.615,bank);
+vec3 cloud=mix(vec3(.56,.71,.93),vec3(1.,.975,.91),smoothstep(.45,.68,lit)+.36*rim);
+cloud=mix(cloud,mix(vec3(.6,.39,.62),vec3(1.,.77,.51),smoothstep(.4,.64,lit)+.24*rim),dusk);
+col=mix(col,cloud*(.19+.81*day),alpha);
 col=mix(col,vec3(.49,.6,.7)*(.32+.68*day),rain*.62);
 gl_FragColor=vec4(col,1.);
 }`,
@@ -86,28 +98,34 @@ gl_FragColor=vec4(col,1.);
       },
       vertexShader,
       fragmentShader: `
-varying vec3 w;uniform float time,day,enabled;uniform sampler2D reflection,shore,bottom; uniform float refractWater;uniform mat4 vp;uniform vec3 haze;
+varying vec3 w;uniform float time,day,enabled;uniform sampler2D reflection,shore,bottom; uniform float refractWater;uniform mat4 vp;uniform vec3 haze,axis;
 ${noise}
 void main(){
 if(abs(w.x+144.)<4. && w.z< -37. && w.z> -75.)discard;
 vec3 eye=normalize(cameraPosition-w);
-vec2 p=w.xz*vec2(.65,2.);
+vec2 p=w.xz*vec2(.51,1.73);
 float f=fb(p+time*.6)+.47*n(p*3.-time);
 vec4 q=vp*vec4(w,1.);
-vec2 uv=.5+.5*q.xy/q.w+vec2(.008,.043)*(f-.75);
-vec3 refl=mix(haze,pow(texture2D(reflection,uv).rgb,vec3(.7)),enabled);
+vec2 uv=.5+.5*q.xy/q.w+vec2(.014,.068)*(f-.75);
+vec3 reflected=texture2D(reflection,uv).rgb;
+vec3 refl=mix(haze,pow(reflected,vec3(.74)),enabled);
 float edge=1.-clamp(eye.y,0.,1.);
-vec3 col=mix(vec3(.14,.85,.77),vec3(.04,.48,.78),edge)*(.34+.66*day);
-col=mix(col,refl,.17+.5*pow(edge,4.));
-col+=smoothstep(1.09,1.18,f)*.72;
 float depth=5.-10.*texture2D(shore,(w.xz+256.5)/512.).r;
-float foam=(1.-smoothstep(.03,.54,depth+.11*sin(time*2.+f*4.)));
-col=mix(col,vec3(.43,.94,.82)*(.31+.69*day),.45*(1.-smoothstep(0.,2.,depth)));
-col+=foam*vec3(.48,.51,.45)*(.32+day*.68);
+float shallows=1.-smoothstep(.2,4.8,depth+.22*(f-.74));
+float ripples=n(p+time*.34)-n(p-vec2(time*.89,.0));
+vec3 col=mix(vec3(.018,.385,.63),vec3(.13,.82,.72),shallows)*(.29+.71*day);
+float fresnel=.06+.94*pow(edge,4.1);
+col=mix(col,refl,.24+.54*fresnel);
+float coast=depth+.15*sin(time*1.75+f*7.+depth*3.);
+float foam=1.-smoothstep(.09,.32,coast);
+foam+=.65*(1.-smoothstep(.025,.096,abs(coast-.49)))*smoothstep(.5,.88,f);
+float shine=pow(max(0.,dot(reflect(-eye,normalize(vec3(.14*ripples,1.,.29*(f-.72)))),axis)),180.);
+float glints=smoothstep(1.07,1.16,f+.07*ripples)*(.085+.48*day);
+col+=vec3(.42,.48,.4)*foam*(.18+day*.82)+glints+vec3(1.,.85,.58)*shine;
 if(refractWater>.5){
  vec2 sampleUV=gl_FragCoord.xy/vec2(textureSize(bottom,0))+.018*vec2(f-.75,n(p)-.5);
  vec3 floorColor=texture2D(bottom,sampleUV).rgb;
- col=mix(col,floorColor,.32*(1.-smoothstep(0.,3.4,depth)));
+ col=mix(col,floorColor,.39*(1.-smoothstep(0.,3.4,depth)));
 }
 gl_FragColor=vec4(col,mix(.53+.36*smoothstep(.0,3.,depth)+.09*edge,1.,refractWater));
 }`,
@@ -171,6 +189,7 @@ gl_FragColor=vec4(col,mix(.53+.36*smoothstep(.0,3.,depth)+.09*edge,1.,refractWat
       hour: number,
       weather: number,
       t: number,
+      room: "mine" | "inn" | "outside",
     ) {
       time.value = t;
       rain.value = weather === 2 ? 1 : 0;
@@ -183,19 +202,32 @@ gl_FragColor=vec4(col,mix(.53+.36*smoothstep(.0,3.,depth)+.09*edge,1.,refractWat
       sun.target.position.copy(pos);
       sun.position.copy(pos).addScaledVector(axis, 74);
       sun.position.y = pos.y + Math.max(18, axis.y * 74);
-      sun.intensity = (0.4 + 1.46 * light) * (1 - 0.7 * rain.value);
-      ambient.intensity = 0.52 + 1.23 * light;
-      ambient.color.set(0x7995fa).lerp(new T.Color(0xfffaff), light);
+      sun.intensity = (0.33 + 1.94 * light) * (1 - 0.7 * rain.value);
+      ambient.intensity = 0.46 + 1.05 * light;
+      ambient.color.set(0x7995fa).lerp(new T.Color(0xddecff), light);
       sun.color
         .set(0x96baff)
         .lerp(new T.Color(0xffefc9), light)
-        .lerp(new T.Color(0xff9955), dusk);
+        .lerp(new T.Color(0xff8d42), dusk);
       fog.color
         .set(0x283775)
-        .lerp(new T.Color(0xb5eaff), light)
-        .lerp(new T.Color(0xffb494), dusk * 0.82);
+        .lerp(new T.Color(0xa4daef), light)
+        .lerp(new T.Color(0xffaa88), dusk * 0.82);
       uniforms.haze.value.copy(fog.color).convertLinearToSRGB();
-      fog.density = weather === 1 ? 0.011 : weather === 2 ? 0.006 : 0.00345;
+      fog.density = weather === 1 ? 0.011 : weather === 2 ? 0.006 : 0.00276;
+      ambient.groundColor.set(0x8677b4).lerp(new T.Color(0xeacebb), light);
+      if (room === "mine") {
+        const shade = clamp((8.3 - pos.y) / 8);
+        sun.intensity *= 1 - 0.97 * shade;
+        ambient.color.lerp(new T.Color(0x86aaff), shade);
+        ambient.groundColor.lerp(new T.Color(0x9e83d6), shade);
+        ambient.intensity += (0.94 - ambient.intensity) * shade;
+      } else if (room === "inn") {
+        ambient.groundColor.set(0xffb675);
+        ambient.intensity += 0.35;
+      } else if (pos.y > 58) {
+        fog.density *= 1 - 0.39 * clamp((pos.y - 58) / 45);
+      }
       sky.position.copy(cam.position);
     },
   };

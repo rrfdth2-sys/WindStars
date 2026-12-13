@@ -16,6 +16,7 @@ p.xz+=sway*.29*r*max(0.,1.-length(r)*.65)*max(0.,1.-abs(p.y-walker.y)*.5);
 vec2 d=p.xz-gust.xy;
 p.xz+=sway*gust.w*.49*d/(length(d)+.01)*max(0.,1.-abs(length(d)-gust.z)*.36);
 float light=.5+.5*sin(p.x*.72+p.z*.38+time*.78+sin(p.z*1.6));
+float nearLens=smoothstep(.33,1.18,distance(cameraPosition,p));p.y-=sway*.58*(1.-nearLens);
 v=tint*(.81+.22*sway+.16*light)+vec3(.16,.084,.007)*sway*sway*light;
 gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);}`,
     fragmentShader: `

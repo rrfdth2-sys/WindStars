@@ -1,9 +1,64 @@
 import * as T from "three";
 import { time, day } from "./sky";
-import { walker } from "./nature";
+import { walker, blockers } from "./nature";
 import { height, clamp } from "./land";
+// Project occluders into a half-metre ambient visibility atlas. Sample on
+// the surface mesh only, never on a cave or island sharing the same XZ.
+function visibility(scene: T.Scene) {
+  const n = 1024,
+    data = new Uint8Array(n * n).fill(255);
+  const stamp = (x: number, z: number, r: number, strength: number) => {
+    const X = x * 2 + 511.5,
+      Z = z * 2 + 511.5,
+      R = 2 * r;
+    for (
+      let i = Math.max(0, Math.floor(Z - R));
+      i <= Math.min(n - 1, Z + R);
+      i++
+    )
+      for (
+        let j = Math.max(0, Math.floor(X - R));
+        j <= Math.min(n - 1, X + R);
+        j++
+      ) {
+        const t = clamp(1 - ((i - Z) ** 2 + (j - X) ** 2) / (R * R));
+        data[i * n + j] = Math.max(
+          65,
+          data[i * n + j] * (1 - strength * t * t),
+        );
+      }
+  };
+  for (const [x, z, r, y, top] of blockers)
+    if (y <= height(x, z) + 0.35 && top >= height(x, z) - 0.3)
+      stamp(x, z, r * 2.1 + 1.5, 0.63);
+  const m = new T.Matrix4(),
+    loc = new T.Vector3();
+  scene.traverse((o) => {
+    if (
+      !(o instanceof T.InstancedMesh) ||
+      !/^cc0\/(CommonTree_1|Pine_2|TwistedTree_1|Bush_Common_Flowers|Rock_Medium_[13])\//.test(
+        o.name,
+      )
+    )
+      return;
+    for (let i = 0; i < o.count; i++) {
+      o.getMatrixAt(i, m);
+      loc.setFromMatrixPosition(m);
+      if (Math.abs(loc.y - height(loc.x, loc.z)) > 1.8) continue;
+      const r = m.getMaxScaleOnAxis();
+      stamp(loc.x, loc.z, r * 2.15, 0.42);
+      if (/Tree|Pine/.test(o.name))
+        stamp(loc.x - 0.7 * r, loc.z + 0.42 * r, r * 4.5, 0.31);
+    }
+  });
+  const tex = new T.DataTexture(data, n, n, T.RedFormat);
+  tex.minFilter = tex.magFilter = T.LinearFilter;
+  tex.needsUpdate = true;
+  return tex;
+}
 // Pigment, three light bands, cloud occlusion, low lying mist.
 export function paintWorld(scene: T.Scene, brush: T.Texture) {
+  const atlas = visibility(scene);
   const seen = new Set<T.Material>();
   scene.traverse((o) => {
     if (!(o instanceof T.Mesh)) return;
@@ -19,13 +74,20 @@ export function paintWorld(scene: T.Scene, brush: T.Texture) {
     seen.add(m);
     const mineral = /^(PathRocks|Rocks)$/.test(m.name);
     const timber = /^(MI_WoodTrim|Bark_)/.test(m.name);
-    const finish = mineral ? "stone" : timber ? "cedar" : "";
+    const terrain = m.name === "valley-floor";
+    const finish = terrain
+      ? "ground"
+      : mineral
+        ? "stone"
+        : timber
+          ? "cedar"
+          : "";
     const hook = m.onBeforeCompile.bind(m);
     const key = m.customProgramCacheKey();
     m.customProgramCacheKey = () => key + "-pigment" + finish;
     m.onBeforeCompile = (s, r) => {
       hook(s, r);
-      if (finish) {
+      if (mineral || timber) {
         const tones = mineral
           ? "vec3(.065,.096,.17),vec3(.49,.55,.63)"
           : "vec3(.09,.032,.052),vec3(.68,.335,.145)";
@@ -42,6 +104,7 @@ export function paintWorld(scene: T.Scene, brush: T.Texture) {
       }
       Object.assign(s.uniforms, {
         brush: { value: brush },
+        visibilityAtlas: { value: atlas },
         uClock: time,
         uLight: day,
         uWalk: walker,
@@ -58,19 +121,37 @@ export function paintWorld(scene: T.Scene, brush: T.Texture) {
  vLand=(modelMatrix*landPoint).xyz;`,
         );
       s.fragmentShader =
-        "varying vec3 vLand; uniform sampler2D brush;uniform float uClock,uLight; uniform vec3 uWalk;\n" +
+        "varying vec3 vLand; uniform sampler2D brush,visibilityAtlas;uniform float uClock,uLight; uniform vec3 uWalk;\n" +
         s.fragmentShader.replace(
           "#include <opaque_fragment>",
           `
  vec2 uvLand=vLand.xz+vec2(.39,.77)*vLand.y;
  vec3 dab=texture2D(brush,uvLand*.085).rgb;
- float ray=dot(inverseTransformDirection(normal,viewMatrix),normalize(vec3(.48,.88,.29)));
+ vec3 N=inverseTransformDirection(normal,viewMatrix);
+ float ray=dot(N,normalize(vec3(.57,.88,-.29)));
+ float bounce=clamp(.67-N.y,.0,1.);
+ outgoingLight+=diffuseColor.rgb*vec3(.054,.085,.145)*bounce*(.37+.63*uLight);
+ ${
+   terrain
+     ? `
+ float occ=texture2D(visibilityAtlas,vLand.xz/512.+.5).r;
+ vec3 pigment=texture2D(brush,uvLand*.52).rgb;
+ float flakes=smoothstep(.41,.69,pigment.g*.65+dab.r*.35);
+ float ledge=1.-smoothstep(.59,.83,N.y+.085*(flakes-.5));
+ float stratum=smoothstep(.31,.49,fract(vLand.y*.49+.44*dab.r+.08*vLand.x+.13*pigment.r));
+ outgoingLight=mix(outgoingLight,outgoingLight*.41+vec3(.041,.072,.114)*(.78+.34*stratum)*uLight,ledge*.83);
+ outgoingLight*=mix(vec3(.44,.58,.75),vec3(1.),occ)*mix(vec3(.81,.91,.96),vec3(1.11,1.06,.93),flakes);
+ `
+     : ""
+ }
  float band=.83+.095*smoothstep(-.24,-.09,ray)+.14*smoothstep(.42,.52,ray);
- float cloud=.85+.15*smoothstep(-.86,.47,sin(vLand.x*.107+uClock*.12)+cos(vLand.z*.122+uClock*.19));
+ float cover=sin(vLand.x*.073+uClock*.12)+cos(vLand.z*.123+uClock*.19)+.37*sin((vLand.x+vLand.z)*.23);
+ float cloud=.71+.29*smoothstep(-1.21,.13,cover);
+ if(vLand.y<0.) cloud=1.;
  float occlude=1.-.43*exp(-3.2*dot(vLand-uWalk,vLand-uWalk));
  outgoingLight*=mix(vec3(.52),vec3(1.26),dab)*band*cloud*occlude;
  float haze=(1.-smoothstep(2.,64.,vLand.y))*smoothstep(55.,220.,length(cameraPosition-vLand));
- outgoingLight=mix(outgoingLight,vec3(.41,.66,.86)*(.16+.84*uLight),.32*haze);
+ outgoingLight=mix(outgoingLight,vec3(.23,.49,.74)*(.16+.84*uLight),.38*haze);
  #include <opaque_fragment>`,
         );
     };
@@ -120,9 +201,14 @@ export class Grade {
  }
  vec2 p=v-.5;
  c=mix(c,.5*(texture2D(image,v-p*blur).rgb+texture2D(image,v-p*blur*.5).rgb),min(blur*75.,.48));
- c+=bloom*.047;
+ c+=bloom*.029;
+ // Gentle S-curve, indigo toe and warm paper highlights.
+ float y=dot(c,vec3(.24,.67,.09));
+ c=mix(c,smoothstep(vec3(0.),vec3(1.),c),.19);
+ c+=vec3(.015,.038,.078)*pow(1.-clamp(y,0.,1.),2.);
+ c*=mix(vec3(.96,1.,1.04),vec3(1.035,1.,.958),smoothstep(.24,.88,y));
  c=mix(c,vec3(dot(c,vec3(.24,.67,.09))),.058);
- c*=vec3(1.025,1.01,.994)*(1.023-.224*dot(p,p));
+ c*=vec3(1.025,1.01,.994)*(1.016-.27*dot(p,p));
  gl_FragColor=vec4(c,1.);
  }`,
         }),
