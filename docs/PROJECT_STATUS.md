@@ -2,6 +2,10 @@
 
 ## 最新跨会话交接 · 2026-12-13（优先于下文历史）
 
+### G03-R1 修订包复验 · 2026-12-14（UTC+8）
+收到 WindStars-G03-R1.zip（40371 B，SHA256 `0b70508cb58603c08e02389cff26784321d6bc1622bc3a778dff9ede31e3b8c0`），14文件 CRC PASS；隔离 Node22.16.0 执行 node --test tests/g03/g03.test.mjs 6/6 PASS。保留字段分离、Map防原型继承、E10层/尺度/碰撞校验、确定性模板、增量和紧凑摘要。测试为合成fixture，非实际工坊。
+正式接入仍阻塞：在已核对的C04 B12真实源码取 e09-data.json（nature.models 68中11批准、village.models 176中4批准）复验，R1误按顶层models读取，实际e09Count=0，真实world.json中的Rock_Medium_3及Bush_Common_Flowers被拒。真实 E10-B HEAD `793c5107bd3a9915fd6b48bca4bb0e46c0811563` 的registry.ts由分包源数据推导productionCatalog，e10b-approved.json已有13行；不能用fixture代替。studio-bridge.mjs仍重写clearance/footprint（仅检查非通道对象首点，宿主检查全部点，且未复用track曲线），未实际调用现有scatter/check。独立负例：空layout/空plan、无QA数据默认strictNotRun=false，仍写出目标文件且compactReport.passed=true、status PARTIAL_NOT_RUN、9项未跑；一件有支撑数据另一件缺失，floating检查WARN且不列入notRun；缺邻域高度样本grade返回0；fs.writeFileSync非原子。修订应限于真实registry/布局与工坊接口薄适配、缺数据默认拒正式写入、部分未测逐项记录、只写独立候选且原子提交、真实接口负例测试；不再扩展模板或复制引擎。原包未入库、无G03分支、真实WebGL/Rapier/Android NOT RUN。本轮只登记审核，不派发新任务或改运行时代码。S6-B远端另见 `d81cee2b43c374ccdfc0bdc7b329256db05342fe`，未深入审核其增量，不在此声称新阶段通过；S8/DLC仍暂缓。
+ 
 ### C04 离线任务包已准备 · 2026-12-14
 用户确认 Claude 无需直接访问 GitHub，采用管理AI提供任务包→用户转交→Claude离线增量交付→用户转回→管理AI审核与候选入库的方式。已从用户文件库真实取得 G5 源码归档 WindStars-0.4.0-Source-Studio.zip（10111558dbf72da024021cc2b3ab96eaa049d788），CRC PASS；核对 B12 aaaa1feb06e1b23ca7933b0d38a1d8eb3b0d19c7，src/studio/tools/content/updates/specs 的Git tree一致，package及锁文件、入口一致；compare显示tests仅新增R01专项测试，原测试未改。已生成 WindStars-C04-Claude-Offline.zip，913350 B，SHA256 d967c2898ac0a520df867ef41b6b7f5091ac8515c6a47f69ea8d6ed8b0ded9e1；278个真实源码/测试/相关说明文件均与原归档SHA256清单一致，附任务、管理摘要及基线清单，最终ZIP CRC PASS。不是完整B12发布树，不含新增R01测试、二进制模型、依赖、密钥、真实存档。优先审查存档/异常恢复与资源生命周期，按需读其余源码，输出 WindStars_C04_QA.zip 最小增量；实际依赖测试不可运行则NOT RUN。当前包在对话附件中，未上传仓库、未送达Claude、未开始C04代码修改或测试；不改变S6-B/E10-B/S5/R01优先级，S8/DLC仍暂缓。
  
