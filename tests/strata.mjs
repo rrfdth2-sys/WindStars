@@ -54,6 +54,9 @@ await withBrowser(async page=>{
  }).filter(([,,p,wrong])=>!p||wrong));
  assert.deepEqual(bad,[]);
  console.log("PASS all landmark floors clear and all wrong-layer records rejected");
+ await warp(61,null,120);
+ await snap(page,"strata-lane");
+ await map("L0");await snap(page,"strata-surface-map");await page.tap("#close");
  await warp(61,6.36,116);
  await snap(page,"strata-house");
  await walk(page,"w","z",114);await page.tap("#F");await steps(page,43);
@@ -93,4 +96,10 @@ await withBrowser(async page=>{
  assert(!reverted.points.includes(sky)&&reverted.saved.visits.includes(sky));
  assert.equal(reverted.site,"星泉密殿");sameProgress(reverted.saved,mine.saved,"remove");
  console.log("PASS uninstall, hidden vault reload, preserved pack visits and permanent progress");
+ await warp(-144,-27.65,-161);
+ await steps(page,130);
+ const lake=await reload();
+ assert.equal(lake.site,"潜星水道");assert(await page.evaluate(()=>debug.game.swim));
+ console.log("PASS deep lake buoyancy after reloading underwater");
+
 });

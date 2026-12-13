@@ -1,5 +1,6 @@
 /// <reference types="vite/client" />
 import {depthRegion,pool} from "./world/strata";
+import {scenery} from "./world/scenery";
 import { starCourt } from "./world/starCourt";
 import { pilgrimage } from "./exploration/pilgrimage";
 import { guideLines } from "./exploration/guides";
@@ -126,6 +127,7 @@ async function boot() {
   const court = starCourt(scene, phys);
   const gateId = "windstars.base.moon.open";
   if (book.data.visits.includes(gateId)) zone.unlock();
+  scenery(scene,phys,assets.scenery.scene);
   batch(scene);
   paintWorld(scene, assets.paint);
   // Cull local lights and decorative effects independently of landmark silhouettes.
@@ -387,7 +389,7 @@ async function boot() {
     el("options").hidden = true;
     el("journey").hidden = false;
     const current=world.layer(p);
-    el("title").textContent = "星图 · "+current+" · "+Math.round(p.y)+" m";
+    el("title").textContent = "所在 · "+current+" · "+Math.round(p.y)+" m";
     const nav=el("layerNav");
     nav.hidden=false;
     function draw(layer:Layer){
@@ -865,7 +867,9 @@ async function boot() {
       node.visible =
         pos.distanceToSquared(camera.position) <
         (range * (quality === 0 ? 1 : 1.7)) ** 2;
-    range.forEach((m, i) => (m.visible = i === 0 || quality >= i));
+    const underground=!!depthRegion(p);
+    // The decorative far-mountain skirts extend down to -24 m at the NW vault.
+    range.forEach((m, i) => (m.visible = !underground && (i === 0 || quality >= i)));
     lod(camera, quality);
     hero.update(
       dialog.open ? 0 : dt,
@@ -880,7 +884,6 @@ async function boot() {
     zone.tick(t, dt);
     court(t);
     landmarks.animate(t, game.mill > 0 ? dt : 0);
-    const underground=!!depthRegion(p);
     sky.update(camera, lens ? free : p, hour, underground?0:weather, t);
     world.cavern(t,p,camera);
     eco(camera.position.x, camera.position.z, quality);
@@ -1003,10 +1006,11 @@ async function boot() {
           : phys.props.some((o) => p.distanceTo(o.mesh.position) < 3.5)
             ? "推动物件"
             : "";
-    if(underground&&p.z<-146&&p.z>-190)near=mobile?"按住潜水穿过石幕 · 松开上浮":"按住 Shift 潜过石幕 · 松开上浮";
+    const diveHint=underground&&p.z<-146&&p.z>-190;
     near = world.interact(p)?.prompt || near;
     inter.textContent = near ? (mobile ? "点按 ◇  " : "F　") + near : "";
-    inter.hidden = !near;
+    if(diveHint) inter.textContent=mobile?"按住潜水穿过石幕 · 松开上浮":"按住 Shift 潜过石幕 · 松开上浮";
+    inter.hidden = !near&&!diveHint;
     el("perf").hidden = !input("meter").checked;
     sky.reflect(
       renderer,

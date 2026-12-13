@@ -5,7 +5,7 @@ export const mineX=-144;
 export const poolY=-27;
 export const mouth=(x:number,z:number)=>Math.abs(x-mineX)<3 && z< -38 && z> -56;
 export const atMouth=(x:number,z:number)=>Math.abs(x-mineX)<5 && z< -36 && z> -58;
-export const plotsClear=(x:number,z:number)=>atMouth(x,z)||(Math.abs(x-lodge.x)<8.7 && Math.abs(z-lodge.z)<9.5);
+export const plotsClear=(x:number,z:number)=>lane(x,z)<2.4||atMouth(x,z)||(Math.abs(x-lodge.x)<8.7 && Math.abs(z-lodge.z)<9.5);
 // South to north cross-section, distance north of z=0, walking surface and half width.
 export const sections=[
  [38,8.3,3],[56,-.7,3],[74,-9.7,3],[79,-9.7,10],
@@ -34,4 +34,16 @@ export const homeId="windstars.base.hearth";
 export function below(p:Position){
  const layer=depthRegion(p);
  return layer==="L-1"||layer==="L-2"?belowIds[layer]:null;
+}
+// Set out the village lane independently of the original tree distribution.
+const waypoints=[[39,86],[47,96],[50,110],[53,116],[82,116]];
+export function lane(x:number,z:number){
+  if(x<35||x>86||z<82||z>120)return Infinity;
+  let best=Infinity;
+  for(let i=1;i<waypoints.length;i++){
+    const [a,b]=waypoints[i-1],u=waypoints[i][0]-a,v=waypoints[i][1]-b;
+    const t=Math.max(0,Math.min(1,((x-a)*u+(z-b)*v)/(u*u+v*v)));
+    best=Math.min(best,Math.hypot(x-a-u*t,z-b-v*t));
+  }
+  return best;
 }

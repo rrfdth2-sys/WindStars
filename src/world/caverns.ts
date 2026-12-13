@@ -127,6 +127,16 @@ export function caverns(scene:T.Scene, phys:Physics){
    }
  }
  garden(0,-26,204,2.4,8);
+ // A lunar astrolabe crowns the spring at the end of the flooded passage.
+ const moon=group(root,0,-20.25,-204.8);
+ for(const r of [2.32,2.55,2.99])mesh(moon,new T.TorusGeometry(r,.045,6,72),r===2.55?neon:gold);
+ for(let i=0;i<16;i++){
+   const a=Math.PI*i/8;
+   const tip=mesh(moon,gem,i%4?gold:neon,Math.sin(a)*2.74,Math.cos(a)*2.74,0);
+   tip.scale.set(.11,i%4?.21:.69,.16);tip.rotation.z=-a;
+ }
+ mesh(moon,new T.TorusGeometry(1.27,.105,8,64,Math.PI*1.58),neon).rotation.z=.66;
+ glow(moon,0,0,0,5.7,0x7edbff,.85);
  const veil=new T.ShaderMaterial({side:T.DoubleSide,transparent:true,depthWrite:false,uniforms:{clock},
  vertexShader:`varying vec3 pt;void main(){pt=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
  fragmentShader:`varying vec3 pt;uniform float clock;

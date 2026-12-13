@@ -25,6 +25,8 @@ await withBrowser(async page=>{
        const shot={"月脉矿道":"adit","辉晶洞窟":"crystal","沉钟遗迹":"ruins","夜镜地湖":"lake","潜星水道":"pool","星泉密殿":"vault"}[name];
        if(shot)await snap(page,"strata-"+shot);
      }
+     if(direction==="KeyW"&&!process.env.PROBE&&z< -194&&z>= -196.32)await snap(page,"strata-sanctum");
+     if(direction==="KeyW"&&!process.env.PROBE&&z< -47&&z>= -49.4)await snap(page,"strata-rails");
      flags.add(name);
      if(!diving&&anim==="swim"&&Math.abs(z+168)<2){
         const wall=await inspect(60,[direction]);console.log("blocked at surface",...wall);assert(direction==="KeyW"?wall[2]>-167:wall[2]<-169);

@@ -84,3 +84,8 @@ fd2c55d 上补充 src/main.ts 双肩位射线与近距离遮挡保护、src/natu
 - 在 5716a94 上复用七站和 WorldCore，增加分层雷达、自动定位/手动选层、地标传送、水下定位及安全停靠存档，山巅东栈道和天衡台接通。
 - STRATA=1 node tests/journey.mjs 全程键盘、月门往返与七站 PASS。云舟曾卡在等高圆形泊位，改为独立支撑位移与带升唇的泊位。node tests/ferry.mjs 触摸启航、两方向位移与上下船 PASS。npm run test:remote、tsc --noEmit PASS。
 - tests/strata.mjs 初测门廊传送偏低 0.14 m，修正后全落点及错层拒绝、听风楼阁楼重载、导入双庭已通过。下一步完成剩余跨层验证、视觉复核和发包。
+
+### 2026-12-13 · feature/s2-strata · S2f 使用已入库资源
+- 核对 handoff/ai-resources@17622de，codex_resources.py 核验两套 Release 的 SHA、CRC 和原许可证。Nature 与 Village 剪选模型经 Resources 接入村口、森林、天空与矿洞，保留许可证。原包不放入 Git。
+- tests/strata.mjs 同坐标三层传送、错层拒绝、阁楼、地湖、重载、导入和卸载通过。tests/collection.mjs 和 STRATA=1 node tests/journey.mjs 通过。实景发现密殿与边界远景石块相交，待下一阶段排除。
+- 恢复点按用户最新指示扩大到全地图，已完成路线、物理和存档不重做。

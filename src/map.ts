@@ -16,7 +16,7 @@ for (let i = 0; i < 510; i++)
         ? h < -5
           ? "#45a3c7"
           : "#81d6dd"
-        : path(x, z) < 1.9
+        : Math.min(lane(x,z),path(x, z)) < 1.9
           ? "#fff0b7"
           : h < 2
             ? "#ebdca5"
@@ -41,7 +41,7 @@ for (let [x, z] of [
 ])
   g.fillRect(x + 251, z + 251, 8, 8);
 import type {Layer} from "./core/protocol";
-import { sections, mineX } from "./world/strata";
+import { sections, mineX,lane } from "./world/strata";
 import type {WorldCore} from "./world/world";
 export const siteLayers:Layer[]=["L0","L0","L+2","L+1","L0","L0","L0"];
 export const layerNames={"L-2":"地湖","L-1":"矿脉",L0:"地表","L+1":"云巅","L+2":"星空"};
@@ -155,7 +155,7 @@ export function atlas(x:number,z:number,stars:(number[]|null)[],open:number[],ro
  }
  function label(name:string,u:number,v:number,dx=0,dy=-18){
    const a=(u-ox)*zoom+dx,b=(v-oz)*zoom+dy;
-   c.lineJoin="round";c.textAlign="center";c.font="bold 17px serif";c.strokeStyle="#203750";c.lineWidth=4;c.fillStyle="#fff4d9";
+   c.lineJoin="round";c.textAlign="center";c.font=deep?"bold 22px serif":"bold 18px serif";c.strokeStyle="#203750";c.lineWidth=4;c.fillStyle="#fff4d9";
    c.strokeText(name,a,b);c.fillText(name,a,b);
  }
  const here=route.sites.filter(s=>s.at.layer===layer);
@@ -171,15 +171,17 @@ export function atlas(x:number,z:number,stars:(number[]|null)[],open:number[],ro
  });
  for(const m of active(layer,world)){
    dot(m.at.x,m.at.z,7,lit(world,m)?"#56ffe6":"#dac6f4",m.id);
-   const right=m.at.x>140||deep||m.at.x===-144||m.at.x>65;
-   label(m.title,m.at.x,m.at.z,deep?108:right?52:-50,deep?6:m.at.z>95?21:6);
+   const right=m.at.x>140||deep||m.at.x===-144||(m.at.x>65&&m.at.x<120);
+   if(m.id.endsWith(".zenith"))label(m.title,m.at.x,m.at.z,38,26);
+   else if(m.id.endsWith(".pier"))label(m.title,m.at.x,m.at.z,-56,8);
+   else label(m.title,m.at.x,m.at.z,deep?112:right?53:-50,deep?6:m.at.z>95?24:6);
  }
- if(layer==="L+2"){label("天弦星庭",130,-233,-52,5);label("云舟",149,-208,0,28)}
+ if(layer==="L+2"){label("天弦星庭",130,-233,-52,5);label("云舟",149,-208,-12,42)}
  if(layer==="L+1")label("渡风台",-72,-86);
  if(layer==="L-1"){label("南 · 银月林",mineX,-40,-109,4);label("沉钟遗迹",mineX,-101,-111,5);label("北 · 夜镜地湖",mineX,-123,111,4)}
  if(layer==="L-2"){label("水下石幕",mineX,-168,-112,4);label("南 · 回矿道",mineX,-129,-103,5)}
  if(current===layer)dot(x,z,5,"#ff623f");
- label("N",ox,oz,224,-219);
+ label("N",ox,oz,-231,-218);
  canvas.onclick=(e)=>{
     const b=canvas.getBoundingClientRect(),a=(e.clientX-b.x)*510/b.width-255,v=(e.clientY-b.y)*510/b.height-255;
     const dist=(t:typeof hit[number])=>Math.hypot(t.a-a,t.b-v);

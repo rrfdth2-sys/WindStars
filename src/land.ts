@@ -1,4 +1,4 @@
-import {lodge,mouth} from "./world/strata";
+import {lodge,mouth,lane} from "./world/strata";
 import { plots } from "./core/protocol";
 import * as T from "three";
 export const { sin, cos, exp, hypot, abs, max, min, PI } = Math;
@@ -54,6 +54,7 @@ function rawHeight(x: number, z: number) {
 // Permanent surveyed plots. The same footprint remains when an inn is uninstalled.
 const lots = [...plots.values(),lodge];
 export function reserved(x: number, z: number, pad = 0, legacy = false) {
+  if(!legacy && lane(x,z)<1.52+pad)return true;
   if(!legacy && abs(x+144)<3.5+pad && z< -21 && z> -57)return true;
   for (const lot of lots)
     if ((lot!==lodge || !legacy) && abs(x - lot.x) < 7.4 + pad && abs(z - lot.z - 0.8) < 7.1 + pad)
@@ -145,7 +146,7 @@ export const color = (x: number, z: number, y: number) => {
   return c
     .lerp(
       new T.Color(0xedd69c),
-      clamp(max(1.4 - y * 0.58, (1.95 - path(x, z)) * 0.87)),
+      clamp(max(1.4 - y * 0.58, (1.95 - min(lane(x,z),path(x, z))) * 0.87)),
     )
     .multiplyScalar(0.91 + rand() * 0.15);
 };
