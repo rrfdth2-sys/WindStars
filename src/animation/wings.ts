@@ -33,8 +33,22 @@ export class WingRig {
     private readonly maxFold = 1.9,
   ) {}
 
-  update(mode: WingMode, airSpeed: number, dt: number): JointAngles[] {
-    const goal = POSES[mode];
+  update(
+    mode: WingMode,
+    airSpeed: number,
+    dt: number,
+    climb = 0,
+    acceleration = 0,
+  ): JointAngles[] {
+    const goal = { ...POSES[mode] };
+    const dive = Math.min(1, Math.max(0, -climb / 14));
+    if (mode === "flap" || mode === "hover") {
+      const load = Math.min(1, Math.max(0, climb / 12 + acceleration / 55));
+      goal.hz += 0.54 * load - 0.72 * dive;
+      goal.amp *= 1 + 0.18 * load - 0.75 * dive;
+      goal.sweep += 0.37 * dive;
+      goal.fold += 0.23 * dive;
+    }
     const t = damp(6, dt);
     this.cur = {
       fold: lerp(this.cur.fold, goal.fold, t),
@@ -45,10 +59,12 @@ export class WingRig {
     this.phase = (this.phase + this.cur.hz * dt) % 1;
     const flutter = Math.min(airSpeed / 30, 1) * 0.02;
     return Array.from({ length: this.joints }, (_, i) => {
-      const wave = Math.sin(Math.PI * 2 * (this.phase - i * 0.12));
+      const angle = Math.PI * 2 * (this.phase - i * 0.12);
+      // Quick downstroke followed by a longer unloaded return.
+      const wave = Math.sin(angle - 0.23 * Math.sin(angle));
       return {
         flap:
-          (this.cur.amp * wave + flutter * Math.sin(this.phase * 40 + i)) /
+          (this.cur.amp * wave + flutter * Math.sin(angle * 6 + i)) /
           (1 + i * 0.35),
         fold: this.cur.fold * this.maxFold * (i % 2 === 0 ? 1 : -1),
         sweep: this.cur.sweep / this.joints,

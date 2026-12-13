@@ -1,7 +1,7 @@
 import { manual, withBrowser } from "./browser.mjs";
 await withBrowser(async (page) => {
   await manual(page);
-  await page.goto("/");
+  await page.goto("/", { timeout: 180000 });
   await page.waitForFunction(() => window.debug && window.tick, null, {
     timeout: 120000,
   });
@@ -180,6 +180,64 @@ await withBrowser(async (page) => {
       "exit lake",
       shore,
     );
+    g.warp(0, 42, 160, 0);
+    g.press("R");
+    const takeoff = run(60, 1, false, true);
+    check(
+      takeoff.includes("takeoff") &&
+        g.fly &&
+        hero.wingMode === "flap" &&
+        hero.spread > 0.95,
+      "launch and powered climb",
+      takeoff,
+    );
+    run(45, 1, true);
+    check(
+      g.v.y < -11 && hero.actor.rotation.x < -1.1 && hero.poseState === "dive",
+      "C02 powered dive",
+      [g.v.y, hero.actor.rotation.x],
+    );
+    const pull = run(55, 1, false, true);
+    check(g.v.y > 6 && pull.includes("pull-up"), "pull up", pull);
+    run(24);
+    check(hero.wingMode === "brake", "air brake");
+    g.press("R");
+    run(24, 1);
+    check(g.glide && hero.wingMode === "glide", "glide");
+    g.press("jump");
+    const landing = run(240);
+    check(
+      phys.grounded && landing.includes("hard") && hero.spread < 0.01,
+      "fold and land",
+      landing,
+    );
+    for (const id of ["ore-lift", "ridge-cable", "constellation"]) {
+      const c = phys.carriers.find((c) => c.line?.id === id);
+      g.warp(...c.pos.toArray(), 0);
+      run(32);
+      g.press("F");
+      run(90);
+      const start = c.pos.clone(),
+        foot = () => hero.bone("foot1").getWorldPosition(vec()).sub(c.pos);
+      const pin = foot(),
+        phase = g.motion.phase;
+      let drift = 0;
+      for (let i = 0; i < 72; i++) {
+        run(1);
+        drift = Math.max(drift, foot().distanceTo(pin));
+      }
+      check(
+        c.moving &&
+          start.distanceTo(c.pos) > 0.2 &&
+          Math.abs(phase - g.motion.phase) < 0.01 &&
+          drift < 0.02,
+        "deck foot " + id,
+        { drift, distance: start.distanceTo(c.pos) },
+      );
+      g.press("jump");
+      run(100);
+      check(phys.grounded && c.aboard(p), "deck jump " + id);
+    }
     return report;
   });
   console.log(report.join("\n"));

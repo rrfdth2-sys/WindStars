@@ -1,6 +1,6 @@
 import { WaterPose } from "./animation/water";
 import { MotionSample } from "./animation/motion";
-import { Pose } from "./animation/pose";
+import { Pose, ease, sides } from "./animation/pose";
 import { GroundPose } from "./animation/ground";
 import * as T from "three";
 import type { GLTF } from "three/addons/loaders/GLTFLoader.js";
@@ -24,6 +24,9 @@ export class Character {
   private sample?: MotionSample;
   poseState = "idle";
   spread = 0;
+  private flare = 0;
+  private airPitch = 0;
+  private airBank = 0;
   private wings = new WingRig(1); // Liora has one articulated root per wing.
   wingMode: WingMode = "folded";
   inertia = 0;
@@ -113,6 +116,14 @@ export class Character {
     this.pose.restore();
     if (this.sample !== sample) {
       this.sample = sample;
+      this.wings = new WingRig(1);
+      this.flare =
+        this.spread =
+        this.airPitch =
+        this.airBank =
+        this.inertia =
+        this.impulse =
+          0;
       this.water = new WaterPose();
       this.ground = new GroundPose();
       this.mix.stopAllAction();
@@ -179,7 +190,7 @@ export class Character {
       /slash|charge|heavy|plunge/.test(action) ? 1 : 0.0001,
     );
     const fly = ["glide", "flight", "frost"].includes(action);
-    this.spread = damp(this.spread, fly ? 1 : 0.0001, 27, dt);
+    this.spread = damp(this.spread, fly ? 1 : 0.0001, fly ? 14 : 10, dt);
     const travel =
       fly && (motion?.mode === "fly" || motion?.mode === "glide")
         ? motion
@@ -193,24 +204,96 @@ export class Character {
           : travel && travel.effort < 0.15
             ? "brake"
             : "flap";
+    const vy = travel?.verticalSpeed ?? sample.vertical;
     const [wing] = this.wings.update(
       this.wingMode,
       travel?.airspeed ?? speed,
       dt,
+      vy,
+      sample.acceleration,
     );
-    // Tilt only the visual rig. Capsule, yaw and camera remain host-owned.
-    this.actor.rotation.z = damp(
-      this.actor.rotation.z,
-      -(travel?.bank ?? 0) * 0.76,
-      9,
+    const flying = fly && action !== "frost";
+    const forward = ease(speed / 13);
+    const launch = action === "flight" ? 1 - ease(sample.age / 0.32) : 0;
+    const braking = this.wingMode === "brake" ? 1 : 0;
+    const descending = flying && vy < -0.55;
+    const range = clamp(-vy * 0.27, 1.4, 4.8);
+    const clearance = descending
+      ? phys.ray(this.root.position, new V(0, -1, 0), range)
+      : range;
+    this.flare = damp(this.flare, 1 - ease(clearance / range), 14, dt);
+    const pitch = travel?.pitch ?? Math.atan2(vy, Math.max(speed, 1));
+    const bank = clamp(
+      -(travel?.bank ?? 0) * 0.76 + sample.turn * 0.087,
+      -0.71,
+      0.71,
+    );
+    this.airBank = damp(this.airBank, flying ? bank : 0, 9, dt);
+    const inclination = clamp(
+      -0.16 -
+        0.77 * forward +
+        pitch * 0.67 -
+        sample.acceleration * 0.006 +
+        0.24 * braking,
+      -1.64,
+      0.16,
+    );
+    this.airPitch = damp(
+      this.airPitch,
+      flying ? inclination * (1 - 0.88 * this.flare) : 0,
+      10,
       dt,
     );
-    this.actor.rotation.x = damp(
-      this.actor.rotation.x,
-      clamp(travel?.pitch ?? 0, -0.6, 0.6) * 0.52,
-      8,
-      dt,
-    );
+    this.actor.rotation.set(this.airPitch, 0, this.airBank, "ZXY");
+    if (flying) {
+      this.poseState =
+        this.flare > 0.22
+          ? "approach"
+          : launch > 0.05
+            ? "takeoff"
+            : vy < -5
+              ? "dive"
+              : vy > 3
+                ? "pull-up"
+                : braking
+                  ? "air-brake"
+                  : action;
+      const body = this.pose;
+      const tuck = 0.57 * launch + 0.48 * this.flare;
+      body.get("pelvis").position.y -= launch * 0.105;
+      body.rotate(
+        "chest",
+        1,
+        -0.14 - 0.16 * launch + 0.13 * this.flare,
+        0.08 * bank,
+      );
+      body.rotate(
+        "head",
+        1,
+        clamp(-this.airPitch * 0.56, 0.02, 0.72),
+        0.27 * bank,
+        -0.42 * bank,
+      );
+      for (const s of sides) {
+        body.rotate(
+          "arm" + s,
+          1,
+          -0.23 - 0.38 * forward + 0.21 * braking,
+          0,
+          s * (0.52 + 0.64 * Number(action === "glide") + 0.45 * this.flare),
+        );
+        body.rotate("fore" + s, 1, 0.31 + 0.36 * launch);
+        body.rotate(
+          "thigh" + s,
+          1,
+          tuck + 0.08 + s * (0.11 + 0.18 * launch),
+          0,
+          s * 0.09,
+        );
+        body.rotate("calf" + s, 1, -0.26 - tuck * 1.28 - 0.12 * s);
+        body.rotate("foot" + s, 1, -0.61 + 0.65 * this.flare);
+      }
+    }
     const water = this.water;
     water.update(dt, sample, motion, action);
     if (water.state && (action === "swim" || landed || water.state === "shore"))

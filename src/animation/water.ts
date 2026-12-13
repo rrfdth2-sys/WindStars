@@ -112,8 +112,13 @@ export class WaterPose {
                 ? "float"
                 : "tread";
     const glide = this.effort;
-    this.floating=MathUtils.damp(this.floating,+(this.state==="float"),3,dt);
-    const surface = -0.13 - 1.18 * glide + .31*this.floating;
+    this.floating = MathUtils.damp(
+      this.floating,
+      +(this.state === "float"),
+      3,
+      dt,
+    );
+    const surface = -0.13 - 1.18 * glide + 0.31 * this.floating;
     const direction = Math.atan2(vy, Math.max(0.75, speed));
     const dive = -1.48 + clamp(direction, -0.99, 1.01);
     const pitch =
@@ -135,7 +140,7 @@ export class WaterPose {
   apply(rig: Pose) {
     const w = this.weight;
     if (w < 0.001) return;
-    const relaxed=this.floating;
+    const relaxed = this.floating;
     const p = this.phase * 2 * PI,
       drive = this.effort;
     const breathe =
@@ -157,7 +162,13 @@ export class WaterPose {
       const idleArm = 0.83 + 0.31 * sin(scull) + this.deep * 0.84;
       // Blend in quaternion space: interpolating an unwrapped reach angle
       // directly would rewind the arm on every slow stroke.
-      rig.rotate("arm" + s, w, idleArm, 0, s * (0.73 + 0.26 * relaxed + 0.2 * cos(scull)));
+      rig.rotate(
+        "arm" + s,
+        w,
+        idleArm,
+        0,
+        s * (0.73 + 0.26 * relaxed + 0.2 * cos(scull)),
+      );
       rig.rotate(
         "arm" + s,
         w * drive,
@@ -182,7 +193,11 @@ export class WaterPose {
         0,
         s * mix(0.23, 0.053),
       );
-      rig.rotate("calf" + s, w, -mix(0.91 - .39*relaxed + s * 0.39 * sin(p - 0.7), knee));
+      rig.rotate(
+        "calf" + s,
+        w,
+        -mix(0.91 - 0.39 * relaxed + s * 0.39 * sin(p - 0.7), knee),
+      );
       rig.rotate("foot" + s, w, mix(0.12, -0.69 + 0.13 * sin(kick - 1.26)));
     }
   }
