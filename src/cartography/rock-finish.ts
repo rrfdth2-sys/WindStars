@@ -14,6 +14,7 @@ export function mountRock(
   phys: Physics,
   data: Packet,
   plan: Study,
+  name = "network/geology",
 ) {
   const { pos, indices, colors, traits, stats, droplets, gems } = data;
   const geo = new T.BufferGeometry();
@@ -156,7 +157,7 @@ export function mountRock(
         );
   };
   const surface = mesh(scene, geo, stone);
-  surface.name = "network/geology";
+  surface.name = name;
   surface.userData.survey = { ...stats, drips: droplets.length };
   // All facets, including crystal faces and the tip of every hanging rock,
   // use the same array triplets and indices. No invisible box approximation.
@@ -167,6 +168,7 @@ export function mountRock(
     .map((g) =>
       glow(scene, g.at[0], g.at[1], g.at[2], g.r * 0.81, g.color, 0.37),
     );
+  if (!droplets.length && !halo.length) return () => 0;
   const visible = new Set(plan.beds.map((b) => b.target));
   const n = droplets.length;
   const mist = new T.Points(

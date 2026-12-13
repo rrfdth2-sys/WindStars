@@ -42,6 +42,22 @@ async function survey(cwd, districts, pick, fixture) {
         const {studies}=await import("/src/cartography/active.ts");
         const oldShell=scene.getObjectByName("network/rock");
         const slice=scene.getObjectByName("network/west-study");
+        let priorWest=null;
+        scene.traverse(o=>{
+          if(o.isMesh && o.material?.uniforms?.originX?.value === -144 &&
+            o.geometry?.attributes?.color && o.geometry?.index)
+            priorWest=o.geometry;
+        });
+        if(!priorWest)throw Error("Original west shell unavailable");
+        async function arrayHash(bytes) {
+          return [...new Uint8Array(await crypto.subtle.digest("SHA-256",bytes))]
+            .map(x=>x.toString(16).padStart(2,"0")).join("");
+        }
+        const oldWestHash={
+          position:await arrayHash(priorWest.attributes.position.array),
+          index:await arrayHash(new Uint32Array(priorWest.index.array)),
+          color:await arrayHash(priorWest.attributes.color.array),
+        };
         if (!!slice!==mounted || studies.length!==Number(mounted)) throw Error("Wrong overlay selection");
         const make=(x,y,z)=>p.clone().set(x,y,z);
         const round=(v)=>Math.round(v*1e7)/1e7, rows=[], safe=[];
@@ -133,7 +149,7 @@ async function survey(cwd, districts, pick, fixture) {
             draw:slice.userData.survey
           };
         }
-        return {rows,safe,source,max,count,failures,mesh,guard:localStorage.getItem("windstars.save.2")};
+        return {rows,safe,source,max,count,failures,mesh,oldWestHash,guard:localStorage.getItem("windstars.save.2")};
       },{fences,mounted,fixture});
       assert.equal(done.guard,sceneGuard);
     });
@@ -160,6 +176,8 @@ if(!fresh) {
   const off=await survey(workdir,fresh,controls[0],old.rows);
   assert.equal(off.failures.length,0);
   assert.equal(hash(off.source),receipt.protected,"disabled old global data differs");
+  assert.deepEqual(off.oldWestHash,old.oldWestHash,"disabled overlay changed actual original west shell");
+  console.log("PASS disabled unchanged complete old West vertex/index/color SHA-256",JSON.stringify(off.oldWestHash));
   const after=await survey(workdir,fresh,d,old.rows);
   assert.equal(hash(after.source),receipt.protected,"live old global data differs");
   assert.equal(after.mesh.mismatch,0);

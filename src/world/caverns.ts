@@ -1,4 +1,8 @@
 import { cellAt } from "../cartography/cells";
+import { studies } from "../cartography/active";
+import { walkingBand } from "../cartography/geology";
+import { buildWest } from "../cartography/west-cuts";
+import { mountRock } from "../cartography/rock-finish";
 import { hillGate, streamBed, spring } from "./spring";
 import * as T from "three";
 import { V, group, mesh, glow, cyl } from "../art";
@@ -11,6 +15,8 @@ import type { Physics } from "../physics";
 // The opening begins *after* the S2 flower path. Units are metres.
 export function caverns(scene: T.Scene, phys: Physics, collection: T.Group) {
   const root = group(scene, mineX, 0, 0);
+  const approved = studies[0]?.caveStudy;
+  const west = approved?.west?.length ? buildWest(approved) : undefined;
   const pos: number[] = [],
     idx: number[] = [],
     tones: number[] = [];
@@ -61,6 +67,22 @@ export function caverns(scene: T.Scene, phys: Physics, collection: T.Group) {
             0x2d4063,
           );
         }
+      } else if (west?.trim.has(a)) {
+        const cuts = west.trim.get(a)!;
+        const edge = (d: number, y: number) => [
+          s * (w + (v - w) * ((d - a) / (b - a))), y, -d,
+        ];
+        const face = (pts: number[][]) => panel(s === 1 ? pts : pts.reverse(), 0x2d4063);
+        // This window is on a checked horizontal, closed and dry span.
+        // Keep the ENTIRE original lower panel and old floor in the old
+        // collider, including the parts nowhere near sampled feet.
+        face([edge(a,h),edge(b,k),edge(b,k+walkingBand),edge(a,h+walkingBand)]);
+        let from:number=a;
+        for (const to of [...cuts.flatMap((cut)=>[cut.from,cut.to]),b]) {
+          const hollow = cuts.some((cut)=>cut.from === from);
+          if (!hollow && to > from) face([edge(from,h+walkingBand),edge(to,k+walkingBand),edge(to,K),edge(from,H)]);
+          from=to;
+        }
       } else panel(s === 1 ? corners : corners.reverse(), 0x2d4063);
     }
     if (a >= 56)
@@ -101,6 +123,7 @@ export function caverns(scene: T.Scene, phys: Physics, collection: T.Group) {
   const clock = { value: 0 };
   const stone = mineStone(clock, mineX);
   mesh(root, geometry, stone);
+  if (west && approved) mountRock(scene,phys,west.packet,approved,"network/west-study");
   hillGate(root, phys);
   spring(root, phys);
   const block = (

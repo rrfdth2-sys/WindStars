@@ -1,6 +1,8 @@
 import "./editor.css";
 import * as T from "three";
 import recipe from "../examples/s6-echo-recipe.json";
+import compatRecipe from "../examples/s6b-echo-recipe.json";
+import westRecipe from "../examples/s6b-west-recipe.json";
 import {strata} from "./geology";
 import type {Lithology} from "../../src/cartography/geology";
 import demo from "../examples/jade-valley.json";
@@ -381,16 +383,38 @@ export function mount(host: Host) {
     const a = current(),
       b = a.bounds;
     if(!a.caveStudy){
-      button(panel,"打开矿脉试样",()=>{
-        let n=edits.value.areas.findIndex(o=>o.caveStudy);
+      const open=(source:unknown)=>{
+        const area=parseProject({world:"windstars",schema:2,areas:[structuredClone(source)],prefabs:[]}).areas[0];
+        let n=edits.value.areas.findIndex(o=>o.id===area.id);
         if(n<0){
-          commit((_,p)=>p.areas.push(parseProject({world:"windstars",schema:2,areas:[structuredClone(recipe)],prefabs:[]}).areas[0]),"已添加隔离试样");
+          commit((_,p)=>p.areas.push(area),"已添加隔离试样");
           n=edits.value.areas.length-1;
         }
         activateArea(n);
-      },"wide","open-strata");
+      };
+      button(panel,"打开原位保护矿脉",()=>open(compatRecipe),"wide","open-compatible-strata");
+      button(panel,"打开西线干廊试样",()=>open(westRecipe),"wide","open-west-dry");
+      button(panel,"打开旧版矿脉审图",()=>open(recipe),"wide","open-strata");
+      note(panel,"旧版原位门禁未通过。新试样和旧试样不会互相覆盖当前工程；正式地图不会自动加载。");
+    }else if(a.caveStudy.west?.length){
+      title(panel,"西线干廊 · 原位保护试样");
+      note(panel,"青色天然洞轮廓、棕色巷道支架来自同一几何编译器。保留原地面及步行净空，湿区不在本批。");
+      a.caveStudy.west.forEach((w,i)=>{
+        title(panel,w.id==="selenite-fan"?"辉晶洞窟 · 南肩":"沉钟遗迹 · 北喉");
+        input(panel,"west-profile-"+i,"雕刻轮廓",w.profile,{karst:"天然溶岩剖面",stope:"废弃凿井支护"});
+        input(panel,"west-relief-"+i,"岩墙变化（0.05–1）",w.relief);
+        input(panel,"west-frames-"+i,"高位支护（0–2，仅废弃矿道）",w.frames??0);
+      });
+      button(panel,"应用西线岩墙",()=>commit(area=>{
+        area.caveStudy!.west=area.caveStudy!.west!.map((w,i)=>{
+          const profile=field("west-profile-"+i).value as typeof w.profile;
+          const count=num("west-frames-"+i);
+          const {frames:_,...other}=w;
+          return {...other,profile,relief:num("west-relief-"+i),...(profile==="stope"&&count?{frames:count}:{})};
+        });
+      },"已重新构建西线岩墙"),"wide action","apply-west-dry");
     }else{
-      title(panel,"矿脉 · 单区试样");
+      title(panel,a.caveStudy.preserveLegacy?"矿脉 · 原位保护试样":"矿脉 · 旧审图样板");
       note(panel,"只调整旧通道的岩层，不移动路网。选择预设后点击应用，再点「游戏试走」看真实洞壁。");
       const opts=Object.fromEntries(Object.entries(strata).map(([k,v])=>[k,v.label]));
       a.caveStudy.beds.forEach((b,i)=>input(panel,"bed-preset-"+i,b.target,b.preset,opts));

@@ -30,10 +30,19 @@ export function footprintAt(r: Fitting) {
 // Player-certified vertical band. Geometry may not project into the old
 // tunnel footprint below this height; never encode saved player positions.
 export const walkingBand = 2.23;
+export type WestCut = {
+  id: "selenite-fan" | "selenite-throat";
+  from: number;
+  to: number;
+  profile: "karst" | "stope";
+  relief: number;
+  frames?: number;
+};
 export type Study = {
   seed: number;
   beds: Bed[];
   preserveLegacy?: true;
+  west?: WestCut[];
   fittings?: Fitting[];
   // Surveyed clearance cylinders for old columns, lintels and hanging relics.
   keep: [number, number, number][];

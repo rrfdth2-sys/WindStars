@@ -99,7 +99,7 @@ export function compiler() {
     const summary = results.map(({ district: d, audit }) => ({
       id: d.id,
       title: d.title,
-      ...(d.caveStudy?{study:d.caveStudy.beds.map(b=>b.target)}:{}),
+      ...(d.caveStudy?{study:[...d.caveStudy.beds.map(b=>b.target),...(d.caveStudy.west??[]).map(w=>w.id)]}:{}),
       editedMeters: d.field.heights.filter((y) => y !== null).length,
       ways: d.ways.length,
       structures: d.structures.length,

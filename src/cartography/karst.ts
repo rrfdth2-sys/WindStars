@@ -646,35 +646,38 @@ export function shapeRock(plan: Study, models: Feature[] = []) {
     for (const face of [[0,1,2,3],[4,7,6,5],[0,4,5,1],[1,5,6,2],[2,6,7,3],[3,7,4,0]])
       patch(face.map((i)=>bank[i]),bed,1,0.92);
   }
+  function measuredWall(span: number) {
+    stats.edges++;
+    stats.minSpan = min(stats.minSpan, span);
+    stats.maxSpan = max(stats.maxSpan, span);
+  }
+  const fixedPatches = {
+    face: (pts: V[], tag: number, tint: number, bed: Bed) => {
+      const start = pos.length / 3;
+      for (const p of pts) {
+        pos.push(...p.map(uv));
+        for (const k of [16, 8, 0]) colors.push(ref(tint, k));
+        traits.push(tag, bed.shade);
+      }
+      indices.push(start,start+1,start+2,start,start+2,start+3);
+    },
+    glaze: (at: V, color: number, r: number) => {
+      stats.lamps++;
+      gems.unshift({at,color,r});
+    },
+    ore: (at: V, d: V, r: number, i: number, bed: Bed) => {
+      spindle(at, d, r, bed, false, seed + i);
+    },
+  };
   function finish() {
     if (preserveLegacy) for (const f of models) shelf(f);
     for (const f of plan.fittings ?? []) {
       const c = cellAt(...f.at)!,
         bed = own(c)!;
       fitMine(f, c.floor(...f.at), bed, {
-        face: (pts, tag, tint) => {
-          const start = pos.length / 3;
-          for (const p of pts) {
-            pos.push(...p.map(uv));
-            for (const k of [16, 8, 0]) colors.push(ref(tint, k));
-            traits.push(tag, bed.shade);
-          }
-          indices.push(
-            start,
-            start + 1,
-            start + 2,
-            start,
-            start + 2,
-            start + 3,
-          );
-        },
-        glow: (at, color, r) => {
-          stats.lamps++;
-          gems.unshift({ at, color, r });
-        },
-        ore: (at, d, r, i) => {
-          spindle(at, d, r, bed, false, seed + i);
-        },
+        face: (pts, tag, tint) => fixedPatches.face(pts,tag,tint,bed),
+        glow: fixedPatches.glaze,
+        ore: (at, d, r, i) => fixedPatches.ore(at,d,r,i,bed),
       }, preserveLegacy);
       if (f.kind === "brace") stats.braces++;
       else stats.sidings++;
@@ -696,6 +699,15 @@ export function shapeRock(plan: Study, models: Feature[] = []) {
     wall,
     tieback,
     patch,
+    measuredWall,
+    fixedPatches,
+    rockTip(base: V, direction: V, radius: number, bed: Bed, salt: number, floor: number) {
+      stats.stalactites++;
+      const tip=spindle(base,direction,radius,bed,true,salt);
+      stats.lowpoint=min(stats.lowpoint,tip[1] - floor);
+      return tip;
+    },
+    addFrame() { stats.braces++; },
     finish,
     roof: (cell: Cell, x: number, z: number) => joint(cell, x, z).roof,
   };

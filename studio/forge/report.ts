@@ -1,4 +1,6 @@
 import {cells} from "../../src/cartography/cells";
+import {westProfile,westWidth} from "../../src/cartography/west-cuts";
+import {mineX} from "../../src/world/strata";
 import type { Built } from "./compile";
 import { within, indexOf } from "../../src/cartography/region";
 import { isBridge } from "../../src/cartography/paths";
@@ -66,6 +68,12 @@ export function previewSvg(b: Built, n = 0) {
     for(const bed of d.caveStudy.beds){
       const path=Array.from(cells.values()).filter(c=>c.id===bed.target).map(c=>"M"+c.x+" "+c.z+"h1v1h-1Z").join(" ");
       out.push('<path fill="'+palette[bed.preset]+'" d="'+path+'"><title>'+esc(bed.target)+'</title></path>');
+    }
+    for(const c of d.caveStudy.west??[]) {
+      const p=westProfile(c)!;
+      const a=westWidth(p,c.from), b=westWidth(p,c.to);
+      const polygon=[[mineX-a,-c.from],[mineX-b,-c.to],[mineX+b,-c.to],[mineX+a,-c.from]].map(p=>p.join(",")).join(" ");
+      out.push('<polygon fill="'+(c.profile==="karst"?"#3b8a96":"#98613f")+'" stroke="#dad2ac" stroke-width=".14" points="'+polygon+'"><title>'+esc(c.id+" · 原地面保护")+'</title></polygon>');
     }
     for(const [x,z,r] of d.caveStudy.keep)out.push('<circle fill="none" stroke="#fdd688" stroke-width=".1" cx="'+x+'" cy="'+z+'" r="'+r+'"/>');
   }

@@ -5,6 +5,8 @@ import { baseWater } from "../../src/cartography/water/catalog";
 import type { Bed, Lithology, Study } from "../../src/cartography/geology";
 import type { Area } from "./spec";
 import { footprintAt, offsetAt } from "../../src/cartography/geology";
+import { mineX } from "../../src/world/strata";
+import { buildWest, westProfile, westWidth } from "../../src/cartography/west-cuts";
 import { distance, onSpan } from "../../src/cartography/paths";
 import { check } from "../../src/core/protocol";
 
@@ -48,6 +50,7 @@ export type StudyInput = {
   keep?: Study["keep"];
   fittings?: Study["fittings"];
   preserveLegacy?: true;
+  west?: Study["west"];
 };
 function shape(x: object, names: string) {
   check(
@@ -61,10 +64,10 @@ function shape(x: object, names: string) {
 export function geology(a: Area): Study | undefined {
   const g = a.caveStudy;
   if (g === undefined) return;
-  shape(g, "beds keep fittings preserveLegacy");
+  shape(g, "beds keep fittings preserveLegacy west");
   check(g.preserveLegacy === undefined || g.preserveLegacy === true, "原位净空保护值无效");
   check(
-    Array.isArray(g.beds) && g.beds.length >= 1 && g.beds.length <= 12,
+    Array.isArray(g.beds) && g.beds.length <= 12 && (g.beds.length >= 1 || g.west?.length),
     "需选择 1…12 条原始通道",
   );
   check(
@@ -77,6 +80,31 @@ export function geology(a: Area): Study | undefined {
       a.previewWater === undefined,
     "洞穴试样不得更改地形、拓扑、交通、水域或建筑",
   );
+  if (g.west !== undefined) {
+    check(g.preserveLegacy && Array.isArray(g.west) && g.west.length >= 1 && g.west.length <= 2 &&
+      !g.beds.length && !g.keep?.length && !g.fittings?.length && !a.objects.length &&
+      !a.templates.length && !a.atmosphere.length,
+      "西线干廊是独立只读路网的岩墙工程，不可叠加地形、物件、灯源或其他区域");
+    const inventory = new Set<string>();
+    for (const cut of g.west) {
+      shape(cut,"id from to profile relief frames");
+      const state = westProfile(cut);
+      check(state && !inventory.has(cut.id),"未通过西线原有干区、保护边距或参数检查");
+      inventory.add(cut.id);
+      for (const d of [cut.from,cut.to]) {
+        const width = westWidth(state,d);
+        check(within(a.bounds,mineX-width,-d,0.5) && within(a.bounds,mineX+width,-d,0.5),
+          "西线岩壁超出试样边界");
+      }
+    }
+    const [x,y,z] = a.start;
+    check(Math.abs(y+9.7)<.015 && g.west.some(c=> z<=-c.from && z>=-c.to &&
+      Math.abs(x-mineX)<westWidth(westProfile(c)!,-z)-0.65),
+      "试走点必须在本区原水平干燥走道上");
+    const study:Study = {seed:a.seed,beds:[],keep:[],preserveLegacy:true,west:g.west};
+    buildWest(study); // same pure shell as actual runtime, before a trial is allowed
+    return study;
+  }
   const targets = new Set<string>();
   const beds = g.beds.map((input) => {
     shape(input, "target preset relief clusters drips shade");

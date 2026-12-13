@@ -1,5 +1,6 @@
 import {cells} from "../../src/cartography/cells";
 import * as T from "three";
+import { buildWest } from "../../src/cartography/west-cuts";
 import type { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import type { Built } from "./compile";
 import type { Point } from "../../src/cartography/layout";
@@ -263,6 +264,18 @@ export function viewport(h: Host) {
         const geo=new T.BufferGeometry().setAttribute("position",new T.Float32BufferAttribute(points,3));
         const base=new T.Mesh(geo,new T.MeshBasicMaterial({color:palette[b.preset],side:T.DoubleSide}));
         base.name='studio/strata/'+b.target;overlay.add(base);
+      }
+      if(d.caveStudy.west?.length) {
+        const {packet}=buildWest(d.caveStudy);
+        const wallGeo=new T.BufferGeometry()
+          .setAttribute("position",new T.Float32BufferAttribute(packet.pos,3))
+          .setAttribute("color",new T.Float32BufferAttribute(packet.colors,3));
+        wallGeo.setIndex(packet.indices);
+        const wall=new T.Mesh(wallGeo,new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide}));
+        wall.name="studio/west-dry";
+        overlay.add(wall);
+        if(labels)d.caveStudy.west.forEach(w=>label([-144,d.start[1]+2.2,-(w.from+w.to)/2,"L-1"],
+          w.id==="selenite-fan"?"辉晶 · 天然岩肩":"沉钟 · 废弃支护"));
       }
       for(const [x,z,r] of d.caveStudy.keep){
         const ring=new T.Mesh(new T.RingGeometry(Math.max(.01,r-.075),r,32),new T.MeshBasicMaterial({color:0xe9bd60,side:T.DoubleSide}));

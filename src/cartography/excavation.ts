@@ -11,7 +11,7 @@ import type { Physics } from "../physics";
 export function excavation(scene: T.Scene, phys: Physics) {
   if (!cells.size) return;
   const plan = studies[0]?.caveStudy,
-    geology = plan ? shapeRock(plan, studies[0].features) : undefined;
+    geology = plan?.beds.length ? shapeRock(plan, studies[0].features) : undefined;
   const pos: number[] = [],
     idx: number[] = [],
     colors: number[] = [];
