@@ -5,6 +5,9 @@ import { buildWest } from "../cartography/west-cuts";
 import { mountRock } from "../cartography/rock-finish";
 import { applyWestRim, revealWestCeiling, westFinish, westPhase } from "../cartography/west-rim";
 import { regionalFinish } from "../cartography/regional-finish";
+import { hostWestSegments,sculptWest,westCap as cap } from "../cartography/west-sweep";
+import { mountWestDetail } from "../cartography/west-detail";
+import { clearWestApproachView } from "../cartography/regional-portal-view";
 import { hillGate, streamBed, spring } from "./spring";
 import * as T from "three";
 import { V, group, mesh, glow, cyl } from "../art";
@@ -19,24 +22,23 @@ export function caverns(scene: T.Scene, phys: Physics, collection: T.Group) {
   const root = group(scene, mineX, 0, 0);
   const approved = studies[0]?.caveStudy;
   const west = approved?.west?.length ? buildWest(approved) : undefined;
+  const sweep=approved?.westBands?sculptWest(approved.westBands,approved.seed):undefined;
   const pos: number[] = [],
     idx: number[] = [],
-    tones: number[] = [];
-  const panel = (corners: number[][], color: number) => {
+    tones: number[] = [], marks:number[]=[];
+  const panel = (corners: number[][], color: number, finish?:number[][]) => {
     const i = pos.length / 3;
-    for (const point of corners) {
+    const tint=new T.Color(color).toArray();
+    corners.forEach((point,i)=>{
       pos.push(...point);
-      tones.push(...new T.Color(color).toArray());
-    }
+      tones.push(...tint);
+      if(sweep)marks.push(...(finish?.[i]??[0,0,0]));
+    });
     idx.push(i, i + 1, i + 2, i, i + 2, i + 3);
   };
-  const cap = (d: number) =>
-    d <= 56 ? 5.6 : d <= 108 ? 1 : d <= 142 ? -15 : -15;
-  for (let i = 1; i < sections.length; i++) {
-    const [a, h, w] = sections[i - 1],
-      [b, k, v] = sections[i];
-    const H = a < 56 ? 8.3 : cap(a),
-      K = a < 56 ? 8.3 : cap(b);
+  for(const span of hostWestSegments){
+    const {a,b,h,k,w,v,H,K}=span;
+    const coarse=sweep?.hits(a,b);
     if (a === 79) streamBed(panel);
     else
       panel(
@@ -69,6 +71,8 @@ export function caverns(scene: T.Scene, phys: Physics, collection: T.Group) {
             0x2d4063,
           );
         }
+      } else if(coarse) {
+        for(const {p,mark} of sweep!.side(span,s))panel(p,0x2d4063,mark);
       } else if (west?.trim.has(a)) {
         const cuts = west.trim.get(a)!;
         const edge = (d: number, y: number) => [
@@ -87,7 +91,9 @@ export function caverns(scene: T.Scene, phys: Physics, collection: T.Group) {
         }
       } else panel(s === 1 ? corners : corners.reverse(), 0x2d4063);
     }
-    if (a >= 56)
+    if (a >= 56&&coarse){
+      for(const {p,mark} of sweep!.highFloor(span))panel(p,0x25284b,mark);
+    } else if (a >= 56)
       panel(
         [
           [-w, H, -a],
@@ -120,11 +126,13 @@ export function caverns(scene: T.Scene, phys: Physics, collection: T.Group) {
   const geometry = new T.BufferGeometry();
   geometry.setAttribute("position", new T.Float32BufferAttribute(pos, 3));
   geometry.setAttribute("color", new T.Float32BufferAttribute(tones, 3));
+  if(sweep)geometry.setAttribute("survey",new T.Float32BufferAttribute(marks,3));
   geometry.setIndex(idx);
   geometry.computeVertexNormals();
   const clock = { value: 0 };
-  const stone = mineStone(clock, mineX, approved?.westRim ? approved.seed : undefined);
-  mesh(root, geometry, stone);
+  const stone = mineStone(clock, mineX, approved?.westRim ? approved.seed : undefined,!!sweep);
+  const shell=mesh(root, geometry, stone);
+  if(sweep)shell.userData.westSweep=sweep.stats();
   if (west && approved) mountRock(scene,phys,west.packet,approved,"network/west-study");
   hillGate(root, phys);
   spring(root, phys);
@@ -249,6 +257,7 @@ export function caverns(scene: T.Scene, phys: Physics, collection: T.Group) {
   if (approved?.westRim) {
     applyWestRim(outcropMat,approved.seed,false);
     revealWestCeiling(scene);
+    if(approved.westBands)clearWestApproachView(scene,approved.westBands);
   }
   const outcrop = new T.InstancedMesh(rock, outcropMat, 2 * 85 * 3);
   const chunk = new T.Object3D();
@@ -433,7 +442,10 @@ export function caverns(scene: T.Scene, phys: Physics, collection: T.Group) {
   root.add(motes);
   const key = new T.PointLight(0x91eaff, 0, 13, 1.6);
   scene.add(key);
-  return (t: number, p: T.Vector3, camera: T.Camera) => {
+  let detail:{update(camera:T.Camera):void}|undefined;
+  const artsReady=approved?.westDress?mountWestDetail(root,phys,approved.westDress).then(r=>{detail=r}):undefined;
+  const update=(t: number, p: T.Vector3, camera: T.Camera) => {
+    detail?.update(camera);
     clock.value = t;
     const submerged = !!pool(camera.position);
     const inside = !!depthRegion(p);
@@ -454,6 +466,7 @@ export function caverns(scene: T.Scene, phys: Physics, collection: T.Group) {
       );
     spray.attributes.position.needsUpdate = true;
   };
+  return Object.assign(update,{artsReady});
 }
 
 // Both old and newly cut galleries use the same vein, caustic and fog response.

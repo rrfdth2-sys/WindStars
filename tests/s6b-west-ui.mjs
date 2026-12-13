@@ -10,13 +10,23 @@ await withBrowser(async(page,ctx)=>{
   await page.waitForFunction(()=>document.body.dataset.ready==="1");
   const q=id=>page.locator("#"+id),click=id=>q(id).click();
   const rim=!!project.areas.at(-1).caveStudy.westRim;
-  await click(rim?"open-west-rim":"open-west-dry");
+  const long=!!project.areas.at(-1).caveStudy.westBands;
+  await click(long?"open-west-continuation":rim?"open-west-rim":"open-west-dry");
   const save=async()=>{
     await click("save");
     return page.evaluate(()=>JSON.parse(localStorage.getItem("windstars.studio.project.2")));
   };
   assert.deepEqual(await save(),project);
   assert.equal(await q("layer").inputValue(),"L-1");
+  if(long){
+    await q("west-long-relief-0").fill("0.65");
+    await click("apply-west-continuation");
+    assert.equal((await save()).areas.at(-1).caveStudy.westBands[0].relief,.65);
+    await click("undo");
+    assert.deepEqual(await save(),project);
+    await q("layer").selectOption("L-2");
+    await q("layer").selectOption("L-1");
+  }
   if(rim){
     await click("west-rim-style");
     assert.equal((await save()).areas.at(-1).caveStudy.westRim,undefined);
@@ -33,7 +43,7 @@ await withBrowser(async(page,ctx)=>{
   await click("undo");
   await click("plan");
   await q("apply-west-dry").scrollIntoViewIfNeeded();
-  await page.screenshot({path:rim?"v03-shots/s6/rim-review/studio.png":"v03-shots/s6/west-v1/studio.png"});
+  await page.screenshot({path:long?"v03-shots/s6/west-long-studio.png":rim?"v03-shots/s6/rim-review/studio.png":"v03-shots/s6/west-v1/studio.png"});
   const born=ctx.waitForEvent("page");
   await click("test");
   const popup=await born;
@@ -41,11 +51,13 @@ await withBrowser(async(page,ctx)=>{
   const live=await popup.evaluate(()=>({
     value:JSON.parse(sessionStorage.getItem("windstars.studio.trial.2")),
     mesh:!!debug.scene.getObjectByName("network/west-study"),
+    long:debug.scene.children.some(g=>g.children.some(m=>m.userData.westSweep?.ranges.length===4)),
     roofClip:!!debug.scene.getObjectByName("s4/lake-and-river").material.userData.westRoofClip,
     region:debug.world.identify(debug.p),
     layer:debug.world.layer(debug.p),
   }));
   assert(live.mesh);
+  assert.equal(live.long,long);
   assert.equal(live.roofClip,rim);
   assert.equal(live.region,"windstars.base.selenite");
   assert.equal(live.layer,"L-1");

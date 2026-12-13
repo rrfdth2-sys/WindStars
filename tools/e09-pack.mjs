@@ -479,7 +479,9 @@ export function restorePack(directory, destination, base) {
   return profile;
 }
 
-export function auditCore(dir) {
+export function auditCore(dir,certified={}) {
+  const approvedMap=new Map(JSON.parse(readFileSync("src/resources/e10b-approved.json","utf8")).rows.flatMap(r=>r.dependencies.map(d=>["e10b-assets/objects/"+d.path,d.path.split(".")[0]])));
+  for(const [key,sha] of Object.entries(certified))check(approvedMap.get(key)===sha,"Not an approved E10-B dependency: "+key);
   const included = [];
   // The current game keeps exactly these five original binary art assets.
   // Additional model, texture or audio payloads must be reviewed before the pinned inventory changes.
@@ -497,9 +499,7 @@ export function auditCore(dir) {
       const key = relative(dir, path).split(sep).join("/");
       check(
         !item.isSymbolicLink() &&
-          !/(^|\/)(studio([./-]|$)|e09-|asset-cache|candidates)|\.(zip|gltf)$/i.test(
-            key,
-          ),
+          (!/(^|\/)(studio([./-]|$)|e09-|asset-cache|candidates)|\.(zip|gltf)$/i.test(key) || Object.hasOwn(certified,key)),
         "发行包包含开发资源: " + key,
       );
       if (item.isDirectory()) {
@@ -512,12 +512,12 @@ export function auditCore(dir) {
           key,
         )
       ) {
-        check(art.has(key), "发行包含未登记二进制素材: " + key);
+        check(art.has(key)||Object.hasOwn(certified,key), "发行包含未登记二进制素材: " + key);
         check(
-          sha(readFileSync(path)) === art.get(key),
+          sha(readFileSync(path)) === (art.get(key)??certified[key]),
           "发行素材哈希不一致: " + key,
         );
-        verified.add(key);
+        if(art.has(key))verified.add(key);
       }
       if (/\.(m?js|html|json)$/.test(key)) {
         const text = readFileSync(path, "utf8");

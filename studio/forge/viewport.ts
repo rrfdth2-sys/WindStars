@@ -2,6 +2,8 @@ import {cells, cellAt, openJoin} from "../../src/cartography/cells";
 import { sculptExisting } from "../../src/cartography/regional-rock";
 import * as T from "three";
 import { buildWest } from "../../src/cartography/west-cuts";
+import { hostWestSegments,sculptWest,westSection } from "../../src/cartography/west-sweep";
+import { mineX } from "../../src/world/strata";
 import type { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import type { Built } from "./compile";
 import type { Point } from "../../src/cartography/layout";
@@ -282,6 +284,27 @@ export function viewport(h: Host) {
         const ring=new T.Mesh(new T.RingGeometry(Math.max(.01,r-.075),r,32),new T.MeshBasicMaterial({color:0xe9bd60,side:T.DoubleSide}));
         ring.rotation.x=-Math.PI/2;ring.position.set(x,d.start[1]+.05,z);overlay.add(ring);
       }
+    }
+    if(d.caveStudy?.westBands && (layer==="L-1"||layer==="L-2")){
+      const sweep=sculptWest(d.caveStudy.westBands,d.caveStudy.seed);
+      const pos:number[]=[],color:number[]=[];
+      for(const span of hostWestSegments){
+        if(!sweep.hits(span.a,span.b))continue;
+        const patches=[...sweep.highFloor(span),...sweep.side(span,-1),...(span.a===189?[]:sweep.side(span,1))];
+        for(const f of patches){
+          const d=-f.p.reduce((n,q)=>n+q[2],0)/4;
+          if(!f.mark||westSection(d)?.layer!==layer)continue;
+          const kind=f.mark[0][1];
+          const shade=new T.Color(kind===4?0x53869e:kind===2?0xa47862:0x678679).toArray();
+          for(const i of [0,1,2,0,2,3]){
+            const [x,y,z]=f.p[i];pos.push(x+mineX,y,z);color.push(...shade);
+          }
+        }
+      }
+      const geometry=new T.BufferGeometry().setAttribute("position",new T.Float32BufferAttribute(pos,3))
+        .setAttribute("color",new T.Float32BufferAttribute(color,3));
+      const mesh=new T.Mesh(geometry,new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide}));
+      mesh.name="studio/west-continuation";overlay.add(mesh);
     }
     if(d.caveStudy?.regional && (layer==="L-1" || layer==="L-2")) {
       const sketch=sculptExisting(d.caveStudy.regional,d.caveStudy.seed);

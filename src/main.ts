@@ -158,6 +158,7 @@ async function boot() {
   const optics=diveOptics(scene,sky);
   expedition(scene,phys,assets.scenery.scene);
   const school=reef(scene,phys,assets.scenery.scene);
+  if(world.cavern.artsReady)await world.cavern.artsReady;
   batch(scene);
   paintWorld(scene, assets.paint);
   // Cull local lights and decorative effects independently of landmark silhouettes.

@@ -1,5 +1,6 @@
 import {cells} from "../../src/cartography/cells";
 import { sculptExisting } from "../../src/cartography/regional-rock";
+import { westSection } from "../../src/cartography/west-sweep";
 import {westProfile,westWidth} from "../../src/cartography/west-cuts";
 import {mineX} from "../../src/world/strata";
 import type { Built } from "./compile";
@@ -76,6 +77,15 @@ export function previewSvg(b: Built, n = 0) {
       const polygon=[[mineX-a,-c.from],[mineX-b,-c.to],[mineX+b,-c.to],[mineX+a,-c.from]].map(p=>p.join(",")).join(" ");
       out.push('<polygon fill="'+(c.profile==="karst"?"#3b8a96":"#98613f")+'" stroke="#dad2ac" stroke-width=".14" points="'+polygon+'"><title>'+esc(c.id+" · 原地面保护")+'</title></polygon>');
     }
+    for(const c of d.caveStudy.westBands??[]){
+      const count=Math.ceil((c.to-c.from)/1.25),L:number[][]=[],R:number[][]=[];
+      for(let i=0;i<=count;i++){
+        const depth=c.from+(c.to-c.from)*(i/count),w=westSection(depth)!.width;
+        L.push([mineX-w,-depth]); R.push([mineX+w,-depth]);
+      }
+      const points=[...L,...R.reverse()].map(p=>p.join(",")).join(" ");
+      out.push('<polygon fill="'+(c.profile==="erosion"?"#4c8099":c.profile==="vault"?"#98613f":"#548475")+'" stroke="#bdceb3" stroke-width=".13" points="'+points+'"><title>'+esc(c.id)+'</title></polygon>');
+    }
     if(d.caveStudy.regional){
       const patch=sculptExisting(d.caveStudy.regional,d.caveStudy.seed);
       for(const c of d.caveStudy.regional.cuts){
@@ -145,7 +155,7 @@ export function previewSvg(b: Built, n = 0) {
       left +
       '" y="' +
       (bottom + 6) +
-      '" font-size="2.7">N ↑　1 m / unit　 ·　'+(d.caveStudy?.regional?"L-1/L-2 验证岩壳 / 保护圈":d.caveStudy?"L-1 岩相 / 净空圈":"L0 地表　 ·　虚线 地下与交通")+'　 ·　规划预览</text></g></svg>',
+      '" font-size="2.7">N ↑　1 m / unit　 ·　'+(d.caveStudy?.regional||d.caveStudy?.westBands?"L-1/L-2 验证岩壳 / 保护圈":d.caveStudy?"L-1 岩相 / 净空圈":"L0 地表　 ·　虚线 地下与交通")+'　 ·　规划预览</text></g></svg>',
   );
   return out.join("");
 }

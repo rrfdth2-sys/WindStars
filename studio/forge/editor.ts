@@ -4,6 +4,7 @@ import recipe from "../examples/s6-echo-recipe.json";
 import compatRecipe from "../examples/s6b-echo-recipe.json";
 import westRecipe from "../examples/s6b-west-recipe.json";
 import rimRecipe from "../examples/s6b-west-rim-recipe.json";
+import westContinuation from "../examples/s6b-D-recipe.json";
 import dryRecipe from "../examples/s6b-A-recipe.json";
 import karstRecipe from "../examples/s6b-B-recipe.json";
 import erosionRecipe from "../examples/s6b-C-recipe.json";
@@ -400,6 +401,7 @@ export function mount(host: Host) {
       button(panel,"打开地下水蚀岩层",()=>open(erosionRecipe),"wide","open-water-erosion");
       button(panel,"打开悬瀑与蕨林天然岩层",()=>open(karstRecipe),"wide","open-natural-karst");
       button(panel,"打开东部干廊岩层",()=>open(dryRecipe),"wide","open-east-dry");
+      button(panel,"打开原西廊续造",()=>open(westContinuation),"wide","open-west-continuation");
       button(panel,"打开西线连续岩面",()=>open(rimRecipe),"wide","open-west-rim");
       button(panel,"打开西线干廊初版",()=>open(westRecipe),"wide","open-west-dry");
       button(panel,"打开旧版矿脉审图",()=>open(recipe),"wide","open-strata");
@@ -424,7 +426,13 @@ export function mount(host: Host) {
           else area.caveStudy!.westRim="laminated-v1";
         },"已切换岩面，仅改变试样渲染");
       },"wide","west-rim-style");
-      if(a.caveStudy.westRim)note(panel,"顶面和左右岩壁共用同一层理，水面、原步行面和原碰撞不改变。");
+      if(a.caveStudy.westBands) {
+        note(panel,"保持已审核两段西线；续造仅改变旧洞上肩和顶部，旧坡与潜水剖面保留。");
+        a.caveStudy.westBands.forEach((b,i)=>input(panel,"west-long-relief-"+i,b.id+" 起伏（0.05–1）",b.relief));
+        button(panel,"重新生成西侧续段",()=>commit(area=>{
+          area.caveStudy!.westBands=area.caveStudy!.westBands!.map((b,i)=>({...b,relief:num("west-long-relief-"+i)}));
+        },"已重新生成原西廊上部"),"wide action","apply-west-continuation");
+      } else if(a.caveStudy.westRim)note(panel,"顶面和左右岩壁共用同一层理，水面、原步行面和原碰撞不改变。");
       note(panel,"青色天然洞轮廓、棕色巷道支架来自同一几何编译器。保留原地面及步行净空，湿区不在本批。");
       a.caveStudy.west.forEach((w,i)=>{
         title(panel,w.id==="selenite-fan"?"辉晶洞窟 · 南肩":"沉钟遗迹 · 北喉");

@@ -1,3 +1,4 @@
+import { approvedVite,fromStage,planApproved } from "./e10b-build.mjs";
 import { strict as assert } from "node:assert";
 import {
   readFileSync,
@@ -195,6 +196,10 @@ export async function promote(
     })),
   };
   if (web) {
+    const e10b=planApproved(districts.map(d=>{
+      const w=d.caveStudy?.westDress;
+      return w?{...d,features:[...d.features,{id:"west-high-torch",kind:"model",model:w.asset,solid:false,scale:w.scale,points:[[-144,0,-w.depth,"L-1"]]}]}:d;
+    }));
     const outDir = join(root, "web"),
       target = joinSlash(resolve("src/cartography/districts.json"));
     let loads = 0;
@@ -208,6 +213,7 @@ export async function promote(
         logLevel: "error",
         build: { outDir, emptyOutDir: false },
         plugins: [
+          approvedVite(e10b),
           {
             name: "windstars-reviewed-core-input",
             enforce: "pre",
@@ -234,10 +240,11 @@ export async function promote(
       else process.env.NODE_ENV = previous;
     }
     assert.equal(loads, 1, "未读入已验收区域");
+    const decor=fromStage(e10b,resolve("studio/approved-west"),outDir);
     execFileSync(process.execPath, ["tools/offline.mjs", outDir], {
       stdio: "inherit",
     });
-    const assets = auditCore(outDir);
+    const assets = auditCore(outDir,decor);
     const tree = {};
     for (const name of readdirSync(outDir, { recursive: true }).sort()) {
       const path = join(outDir, name);
@@ -258,7 +265,7 @@ export async function promote(
       Object.keys(tree).includes("sw.js") &&
         Object.keys(tree).includes("index.html"),
     );
-    receipt.compiled = { tree, assets };
+    receipt.compiled = { tree, assets, ...(Object.keys(decor).length?{approvedDecor:decor}:{} ) };
   }
   assert.equal(keys.engine, runtimeId(), "构建时引擎发生变化");
   put(join(root, "delivery.json"), receipt);

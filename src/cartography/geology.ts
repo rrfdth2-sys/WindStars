@@ -40,12 +40,16 @@ export type WestCut = {
   relief: number;
   frames?: number;
 };
+export type WestDress={asset:"kaykit:dungeon:torch_mounted";depth:number;height:number;side:1|-1;scale:number};
+export type WestBand={id:"low-adit"|"copper-slope"|"night-bank"|"abyss-north";from:number;to:number;profile:"adit"|"vault"|"erosion";relief:number};
 export type Study = {
   seed: number;
   beds: Bed[];
   preserveLegacy?: true;
   west?: WestCut[];
   westRim?: "laminated-v1";
+  westBands?: WestBand[];
+  westDress?: WestDress;
   regional?: RegionalPlan;
   fittings?: Fitting[];
   // Surveyed clearance cylinders for old columns, lintels and hanging relics.

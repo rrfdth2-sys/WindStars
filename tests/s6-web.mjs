@@ -14,7 +14,7 @@ assert(study);
 const labels={"echo-strata":/折光大矿厅/,"selenite-west-study":/辉晶洞窟/};
 const title=labels[study.id];
 assert(title,"add explicit expected entrance for new studies");
-console.log("PASS standalone assets", auditCore(join(folder, "web")));
+console.log("PASS standalone assets", auditCore(join(folder, "web"),report.compiled.approvedDecor));
 const proc = spawn("python3", ["Start.py", "--no-browser", "--port", "0"], {
   cwd: folder,
   stdio: ["ignore", "pipe", "inherit"],

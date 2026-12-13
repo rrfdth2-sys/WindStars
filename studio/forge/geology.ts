@@ -10,6 +10,8 @@ import { buildWest, westProfile, westWidth } from "../../src/cartography/west-cu
 import { distance, onSpan } from "../../src/cartography/paths";
 import { check } from "../../src/core/protocol";
 import { inspectRegional,profiles } from "../../src/cartography/regional-rock";
+import { assertWestBands, westSection } from "../../src/cartography/west-sweep";
+import { artByKey,e10Placement } from "../../src/resources/e10b-approval";
 
 // Authoring only. Runtime receives one normalized record for each existing
 // passage, never a second map or editor generator.
@@ -53,6 +55,8 @@ export type StudyInput = {
   preserveLegacy?: true;
   west?: Study["west"];
   westRim?: Study["westRim"];
+  westBands?: Study["westBands"];
+  westDress?: Study["westDress"];
   regional?: Study["regional"];
 };
 function shape(x: object, names: string) {
@@ -67,7 +71,9 @@ function shape(x: object, names: string) {
 export function geology(a: Area): Study | undefined {
   const g = a.caveStudy;
   if (g === undefined) return;
-  shape(g, "beds keep fittings preserveLegacy west westRim regional");
+  shape(g, "beds keep fittings preserveLegacy west westRim westBands westDress regional");
+  check(g.westDress===undefined||!!g.westBands?.length,"先有核准的原西廊再放置高位灯托");
+  check(g.westBands===undefined||!!g.west?.length,"西侧续段必须与旧已核准矿廊一起验收");
   check(g.westRim === undefined || (g.westRim === "laminated-v1" && !!g.west?.length), "连续岩面只能用于已审核西线壳");
   check(g.preserveLegacy === undefined || g.preserveLegacy === true, "原位净空保护值无效");
   check(
@@ -126,13 +132,36 @@ export function geology(a: Area): Study | undefined {
           "西线岩壁超出试样边界");
       }
     }
-    const [x,y,z] = a.start;
-    check(Math.abs(y+9.7)<.015 && g.west.some(c=> z<=-c.from && z>=-c.to &&
+    const [x,y,z,l] = a.start;
+    if(g.westBands){
+      assertWestBands(g.westBands);
+      for(const c of g.westBands){
+        shape(c,"id from to profile relief");
+        for(const d of [c.from,c.to]){
+          const q=westSection(d)!;
+          check(within(a.bounds,mineX-q.width,-d) && within(a.bounds,mineX+q.width,-d),"续段岩壁超出工作区边界");
+        }
+      }
+      const old=westSection(-z);
+      check(old&&old.layer===l&&Math.abs(y-old.floor)<.035&&Math.abs(x-mineX)<old.width-.72&&
+        g.westBands.some(c=>-z>=c.from&&-z<=c.to),"续段试走点必须在原走道");
+    }else check(Math.abs(y+9.7)<.015 && g.west.some(c=> z<=-c.from && z>=-c.to &&
       Math.abs(x-mineX)<westWidth(westProfile(c)!,-z)-0.65),
       "试走点必须在本区原水平干燥走道上");
+    const piece=g.westDress;
+    if(piece){
+      shape(piece,"asset depth height side scale");
+      const catalog=artByKey(piece.asset), at=westSection(piece.depth);
+      check(piece.asset==="kaykit:dungeon:torch_mounted"&&catalog?.anchor==="rear"&&!catalog.colliders.length&&
+        e10Placement(catalog,piece.scale,false,"L-1")&&at?.layer==="L-1"&&
+        Number.isFinite(piece.depth+piece.height)&&piece.depth>=113&&piece.depth<=123&&piece.height>=3.6&&piece.height<=4.1&&
+        (piece.side===1||piece.side===-1),"陈设只可用已批准的干燥L-1高位固定灯托");
+    }
     const study:Study = {
       seed:a.seed,beds:[],keep:[],preserveLegacy:true,west:g.west,
       ...(g.westRim ? {westRim:g.westRim} : {}),
+      ...(g.westBands ? {westBands:g.westBands} : {}),
+      ...(piece ? {westDress:piece} : {}),
     };
     buildWest(study); // same pure shell as actual runtime, before a trial is allowed
     return study;
