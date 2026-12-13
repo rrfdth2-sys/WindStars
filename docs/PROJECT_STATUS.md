@@ -1,5 +1,28 @@
 # WindStars · 项目进度总账
 
+## 最新跨会话交接 · 2026-12-13（优先于下文历史）
+
+用户决定保留旧对话并新开窗口。继续 WindStars 原创日式幻想观景与自由探索，不重策划、不重复开发。下一窗口优先核对 GitHub 实际 HEAD、Dot/各 AI 已有交付及本地未提交工作，按任务所属分支恢复。以下为本次远端核查快照，非实时 Agent 状态。
+
+| 任务 | 固定断点与恢复入口 | 状态 / 下一步 |
+|---|---|---|
+| S6-B 全域地下重构 | feature/s6b-underground-world@3ef2388668846111c0e00629db7652bfa9cb35ce；docs/S6B_COMPATIBILITY.md、docs/S6B_WEST_REFERENCE.md、docs/S6B_PRODUCTION_PLAN.md | 原233处冲突已修复，37,096严格探针通过；首批辉晶南肩/沉钟北喉仅各3.7m高位墙区，3019合法点、965负例、1397步试走通过。06源码重解压复验完成，未默认启用、未全域完成、无APK。继续干层A（dry-descent/tide-hall/vault-link）前核对实际工作；逐批验收再天然B、水蚀C、剩余西线D。 |
+| E10-B 全量素材生产 | feature/e10b-asset-production@46178db35b4f505d021cde3bd9904b468315a661；docs/E10B_ASSET_PRODUCTION.md、checks/e10b/bring-your-own-pack.txt | M1–M6：531/531完整、规范化、真实渲染，436几何签名，565共享依赖约109.86MB；50款LOD诊断，15款减面候选（35244→27784面），36款矿区送审。原生CC0 ZIP无自制清单也可在工坊/CLI一次导入（填写来源作者与URL等），Resource Bits 76写入、0隔离；重导0写入、76复用，两端一致。支持静态glTF/GLB、哈希与版本、错误隔离；尚不是全自动正式准入，当前仍15款原E09正式适配。下一步材质风格/尺度/真实碰撞/预算审核，按合格批次扩展现有注册表并实际工坊放置、生成与游戏复验；不将全库存塞APK。新包沿同一增量管线，非CC0须另行人工授权核查。 |
+| S5-A 动态世界架构 | feature/s5-dynamic-world-design@52dd350a06e0c8bbf38215474c9655033882e0f9；docs/S5_A_HANDOFF.md | 设计、V2合同、合成增量/断点续传/SQLite回滚验证已交付，非正式运行能力。下一阶段需授权：影子profile只读V2清单、闭包、真实IndexedDB多标签/损坏恢复，再独立区域真实挂载。保留V1、离线运行，主动联网，不执行内容脚本。 |
+| R01 正式安卓 | feature/r01-android-migration@aaaa1feb06e1b23ca7933b0d38a1d8eb3b0d19c7；docs/R01_OFFICIAL_CONTINUITY.md | B12已在用户Windows本机签发、独立验签，art.windstars.realm.official，code12/0.4.0，仍G6/B11内容，无S6。后续同包名、同证书、递增版本码（至少13）、所有者本机签名；真机安装迁档、重开及下次覆盖仍待确认。禁止上传密钥或真实存档，旧安装保留。 |
+| S8-A 六元素技术设计 | 用户已同意方向；Claude提示词已准备并修订为六元素，外部执行/交付未核实 | 仅架构与隔离设计，不修改正式源码；计划见下。 |
+| DLC-01-A 雪山设计 | 用户已同意雪山首个DLC方向；Gemini提示词已准备并修订，外部执行/交付未核实 | 暂名《永霜之巅》；先设计地图、美术、机制与工坊数据，待S5/S8基础成熟后由Codex实施。 |
+
+### 新阶段用户决策：六元素与首个雪山 DLC
+- 六元素固定为风、水、火、冰、草木、岩。涵盖环境状态、材料属性与真实物理交互，不是单纯伤害属性；底层支持全部15种两两组合、多元素连续反应、优先级、衰减、局部计算预算。并非要求首版实装全部；具体反应须有条件，非真实全域CFD/热力学。风水雾化、风火助燃/热气流、风冰扬雪、风草木播种、风岩扬尘；水火灭火/蒸汽、水冰冻结、水草木生长、水岩侵蚀；火冰融化、火草木燃烧、火岩热裂/特定材料熔融；冰草木霜冻休眠、冰岩冻融；草木岩根系攀附/风化。自然慢变化可简化或只在指定机关触发，避免无限反应、卡死及永久断路。
+- Claude（S8-A）负责状态场、反应/材料合同、现有WorldCore/Rapier/角色/水体/天气/生态/存档/工坊/S5分区接口、性能与安全门禁；交付 ELEMENT_ARCHITECTURE.md、ELEMENT_REACTIONS.json、ELEMENT_MATERIALS.json、ELEMENT_API.ts、ELEMENT_STUDIO_SCHEMA.json、ELEMENT_TEST_PLAN.md、ELEMENT_PERFORMANCE_BUDGET.md 与阶段计划。模块名仅建议；未核实接口注明假设。优先雪山风场、冰水相变、火/融雪、岩面结冰、草木生长；后续扩展岩/生态/多元素。
+- Gemini（DLC-01-A）负责雪山整体地形/海拔/路线、原创新美术与元素机关、工坊参数、素材清单及移动端预算。暂拟银霜山麓、凝镜冰湖、永冻冰窟、逆风峡谷、沉岩矿脉、长春秘谷、失落神殿、极光之巅；名称/区域可调整。交付 DLC01_WORLD_DESIGN.md、DLC01_ART_GUIDE.md、DLC01_REGION_PLAN.json、DLC01_ELEMENT_EXPLORATION.md、DLC01_TERRAIN_PARAMETERS.json、DLC01_ASSET_REQUIREMENTS.md、DLC01_PRODUCTION_PLAN.md，地图/区域/元素/机关概念图（明确非实机）。统一遵循Claude经审核合同，不另造冲突机制；不复制其他游戏地图或美术。
+- Codex/Dot 负责实际代码、工坊生产、集成及测试；管理AI负责核查、审核、任务交接。路线：V0.4.x完成现有基础设施→S8-A/S8-B六元素→S9雪山环境→DLC-01首个独立扩展（具体版号和排期暂定）。自由探索优先，NPC/复杂战斗/抽卡/装备数值/强制生存后置，不另建引擎。
+- 现有任务不因未来规划中断；Claude/Gemini设计可以并行，不擅自派发或声称已取得设计。S5-A后续实际集成需授权。禁止未经授权合并main/develop、覆盖其他分支/真实存档、清档、强推或公开私钥。每轮交付或中断记录分支、SHA、测试PASS/FAIL/NOT RUN、产物哈希、阻塞和恢复位置。效率统计生产与运行性能分开，不凭空计算加速倍数。
+
+### 最新交付补充
+S6-B 首批西线源包 WindStars-S6B-FirstDry-Source.zip，SHA256 6862a9a3a0f27a35067282385c9921b1cbd23c35db254244ee278edd187af9f2；Web与Review哈希仍如下文。当前管理AI只读取远端证据、更新交接，不独立重跑、未取得本轮新ZIP本体、未修改游戏或派发。未推送文件、其他AI本地状态不在此次备份范围。保留历史记录供追溯。
+
 ## 最新恢复点 · 2026-12-13 · S6-B 全域地下矿脉（优先于下方历史记录）
 
 2026-12-13 23:13（北京时间）恢复核对：S6-B 实际远端 feature/s6b-underground-world@0190a62f3e92804193e194098134fa7245bb3c84，相对 S6 d9bebc27aee5046c33a8afc9301e5e038add3c57 ahead 5 / behind 0；最新提交 S6-B: 05 · 西线首批离线复验、双包校验与恢复位置（15:11:37 UTC）。运行源码冻结 060190127835dc8aa18a32ec49898b57111ee711，05 仅交付工具/证据。Dot 最近可读取报告与 04 一致；其未提交工作及当前执行状态 UNKNOWN。恢复前须核对实际工作树，不抢占他人工作。
