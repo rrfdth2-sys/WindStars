@@ -124,3 +124,28 @@ glTF 清单还须列所有实际贴图；自包含 GLB 的 dependencies 可为�
 
     CHROMIUM=/path/chromium node tests/e10b-incremental.mjs /path/to/pinned/Nature.zip
 
+
+## M5 · 可选减面、真实取景及正式包隔离
+
+保留项目锁定版 Meshoptimizer。基于来源纹理和真实 UV/法线，有限误差减面并锁定原
+边界，原有透明片不处理。默认核对较昂贵的非建筑陈设、植被、岩石；不自动简化门窗、
+遗迹或结构模组。50 件进入诊断，15 件产生减面候选并通过两角度 WebGL 剪影与色差检查，
+35 件在误差限制内收益不足则保留原样。已产候选合计 35,244 → 27,784 面；这不是原
+地图或真机性能数据。贴图/材质仍复用确切原像素，颜色空间和透明仍需独立审核；
+不会自动压缩混合用途或薄边透明材质。原 E09 的可审 KTX2 路径仍可复用，不随素材导入
+改变世界或发布美术。碰撞包围建议和 LOD 视觉判断不同，候选一律不进入物理世界。
+
+    node tools/e10b-lod.mjs /path/e10b/staged /path/e10b/new-lod
+    CHROMIUM=/path/chromium node tests/e10b-lod.mjs /path/e10b/staged /path/e10b/new-lod
+    npm run build
+    node tests/e10b-runtime.mjs /path/e10b/staged /path/e10b/new-dev-subset
+
+最后一项使用真实 E09 运行注册表拒绝 516 个未获准入的 ID。现有 15 个原版
+适配模型仍被正常识别；栖灯谷用名字和稳定 ID 编译的区域完全一致。开发按需包为
+77 次摆放、6 个模型与两个远景替代，不能安装到游戏。正式 Web 仍为 21 项、五个
+原艺术 SHA 不变、原 scenery.glb 含十五个原模型，零新候选、零编辑器或接口进入游戏。
+Android 构建/设备试验未运行。没有测试或修改真实玩家记录，也不发 APK。
+
+恢复续做先核对本分支实际 HEAD、四个源归档、生成索引及检查日志；源实物仍在用户
+原有资料空间或已审核公开来源。不要复制库存到正式包，先人工复核风格、比例、交互
+碰撞和设备负担，再按对应地图开发授权决定是否准入。旧图和 S6-B 生产不在本阶段。

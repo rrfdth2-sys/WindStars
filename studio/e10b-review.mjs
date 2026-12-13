@@ -155,7 +155,7 @@ const e10b=Object.freeze({
     draw(a);
     const pictureResult=picture(160);
     const {data:p}=dc.getImageData(0,0,160,160);
-    samples.push({view:pictureResult.webp,pixels:pictureResult.pixels,rgba:btoa(String.fromCharCode(...p))});
+    samples.push({view:pictureResult.webp,pixels:pictureResult.pixels,rgba:btoa(Array.from({length:Math.ceil(p.length/4096)},(_,i)=>String.fromCharCode(...p.subarray(i*4096,(i+1)*4096))).join(""))});
    }
    views.push(samples);
    dispose();
