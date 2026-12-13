@@ -185,3 +185,6 @@
 
 ### B14 后潮汐接缝评审
 - 独立 `feature/s6b-tide-hall-rock-continuity`，核运行资源来自确切 B14；同机位低档原图和候选、既有原地恢复、双向步行和两条潜水回归已过。复用同一 Forge/Three/Rapier，零物理改变；仅私有候选，未合并、无 APK。恢复：`docs/S6B_TIDE_HALL_FINISH.md` 与 `checks/s6b/tide-continuity`。
+
+### 矿厅与巡矿环线小件陈设（B14 后隔离）
+- 两件既有 E10-B 审批资产选入独立补景候选，不批量释放物件。原安全位、旧支承与到访路线保留。游戏启动/双向旱线/旧档回读已通过，详细美术对拍见后续证据文件；发布、合并、签名均未执行。见 `S6B_TIDE_DRY_NOOKS.md`。

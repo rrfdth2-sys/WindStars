@@ -106,7 +106,7 @@ export function parseProject(raw: unknown): Project {
     keys(
       a,
       "id title seed bounds start strokes templates ways features objects structures removed atmosphere",
-      "budget previewWater sourceByteBudget caveStudy",
+      "budget previewWater sourceByteBudget caveStudy dryNooks",
     );
     unique(a.id);
     text(a.title, 32);
@@ -145,6 +145,7 @@ export function parseProject(raw: unknown): Project {
       for (const group of [plan.bodies,plan.habitats,plan.relief,plan.vaults,plan.landmarks])
         for (const obj of group ?? []) unique(obj.id);
     }
+    if(a.dryNooks!==undefined)check(!!a.caveStudy?.production,"已审干龛仅可增量用于独立合立试样");
     geology(a);
     work += a.strokes.length * W * D;
     for (const s of a.strokes) {

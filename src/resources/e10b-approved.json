@@ -109,6 +109,226 @@
       "layers": [
         "L-1"
       ]
+    },
+    {
+      "id": "kaykit:resource-bits:Parts_Cog",
+      "name": "Parts_Cog",
+      "title": "遗落小齿轮",
+      "category": "装饰",
+      "style": "废弃矿区",
+      "role": "floor-decor",
+      "anchor": "ground",
+      "placementScale": [
+        1,
+        1
+      ],
+      "source": {
+        "archiveSha256": "7056f1310896a4612a67703fd6d5af389fcccdeb46df0a89e2322aa8e3bcfcf7",
+        "author": "Kay Lousberg",
+        "license": "CC0-1.0",
+        "licenseSha256": "cfeda9f60f4c03bb8b342ab4448c944ea5dccc84cd697b4b8eaedcdaa46fcc34",
+        "publisher": "https://kaylousberg.itch.io/resource-bits",
+        "sourceFiles": [
+          {
+            "bytes": 8832,
+            "sha256": "fd2df471dfd61dadd626cbe97fd91046e1c0cdf84d302eb4f75633f5e26f2a2e",
+            "uri": "Parts_Cog.bin"
+          },
+          {
+            "bytes": 25730,
+            "sha256": "62a252aba7bc9382effe48d93b976605d8fa70a3a40af7fc52362f5ca89c135b",
+            "uri": "resource_bits_texture.png"
+          }
+        ],
+        "sourcePath": "KayKit_ResourceBits_1.0_FREE/Assets/gltf/Parts_Cog.gltf",
+        "sourceSetSha256": "c8755955a703d39853eb71af316a5d946d01b8885d4c20ed343f89d70725a1b2",
+        "sourceSha256": "85103a0fd958df1223dbb3f05dd821f0b7d2dc890da170fe127d9130ef77ac4c"
+      },
+      "dimensions": {
+        "max": [
+          0.186533,
+          0.4,
+          0.075
+        ],
+        "min": [
+          -0.186533,
+          0,
+          -0.075
+        ],
+        "size": [
+          0.373065,
+          0.4,
+          0.15
+        ]
+      },
+      "triangles": 192,
+      "primitiveDraws": 1,
+      "materials": [
+        "resource"
+      ],
+      "model": {
+        "bytes": 1538,
+        "path": "a9ed370c6e6b3e8cbc1801a2fc111d4af0130adac70869dfbdb06d93af407f31.gltf"
+      },
+      "dependencies": [
+        {
+          "bytes": 25730,
+          "path": "62a252aba7bc9382effe48d93b976605d8fa70a3a40af7fc52362f5ca89c135b.png"
+        },
+        {
+          "bytes": 1538,
+          "path": "a9ed370c6e6b3e8cbc1801a2fc111d4af0130adac70869dfbdb06d93af407f31.gltf"
+        },
+        {
+          "bytes": 8832,
+          "path": "fd2df471dfd61dadd626cbe97fd91046e1c0cdf84d302eb4f75633f5e26f2a2e.bin"
+        }
+      ],
+      "colliders": [],
+      "lod": {
+        "far": 41,
+        "mode": "cull",
+        "near": 22
+      },
+      "reason": "惰性金属残件，非交通传动，不生成绊脚代理",
+      "fingerprint": "ddc329a1a2a643ef28281987293f866f7efedbca413c491e0eb885f30d28a97e",
+      "textures": [
+        {
+          "path": "62a252aba7bc9382effe48d93b976605d8fa70a3a40af7fc52362f5ca89c135b.png",
+          "pixels": [
+            1024,
+            1024
+          ],
+          "policy": "keep",
+          "sourceBytes": 25730,
+          "sourcePixels": [
+            1024,
+            1024
+          ],
+          "sourceSha256": "62a252aba7bc9382effe48d93b976605d8fa70a3a40af7fc52362f5ca89c135b"
+        }
+      ],
+      "gpuBaseTextureBytes": 4194304,
+      "layers": [
+        "L-1"
+      ],
+      "approval": {
+        "scope": "dry L-1 nominal ornamental size; side dressing; no collision, active light, harvesting or traversal",
+        "desktopProofSha256": "570a325f6a086ed01befb4ba71b8681a1e8a93ea704688f76cd0e462438457ab",
+        "runtimeVersion": "e10b-approved.1",
+        "mapUse": "isolated fixture only",
+        "artDecision": "离散的矿道小齿轮，是边龛遗存、非运转装置。不增加碰撞、机制或固定灯光。"
+      }
+    },
+    {
+      "id": "kaykit:dungeon:bottle_B_brown",
+      "name": "bottle_B_brown",
+      "title": "棕陶旧瓶",
+      "category": "装饰",
+      "style": "干区陈设",
+      "role": "floor-decor",
+      "anchor": "ground",
+      "placementScale": [
+        1,
+        1
+      ],
+      "source": {
+        "archiveSha256": "6acb859d1aefae074f937d1e6f13656a7312b2bdb6d9f1232ebdade8d93d6a1c",
+        "author": "Kay Lousberg",
+        "license": "CC0-1.0",
+        "licenseSha256": "3ad9bfddc7e218841ee558f6c462369230021192183a29e5ed1793942c752290",
+        "publisher": "https://kaylousberg.itch.io/kaykit-dungeon-pack",
+        "sourceFiles": [
+          {
+            "bytes": 7744,
+            "sha256": "5cd64395bdd1140a15f21150135bc8efbcd07c7581cfecaf14bdd3759731524f",
+            "uri": "bottle_B_brown.bin"
+          },
+          {
+            "bytes": 17047,
+            "sha256": "ceb331d6ed53273da5e26808560bca8496f8f6ebc12d83b570c0e317560f1d03",
+            "uri": "dungeon_texture.png"
+          }
+        ],
+        "sourcePath": "KayKit_Dungeon_Pack_1.1_FREE/Assets/gltf/bottle_B_brown.gltf",
+        "sourceSetSha256": "00a06092303deecfd3caf3779de53f06d55f25a327dbf3c4eab14677c79396e7",
+        "sourceSha256": "ee00907854ffa4e4b45bcfa4ce9401053dc136e81f052dab028ef920afcfc403"
+      },
+      "dimensions": {
+        "max": [
+          0.118842,
+          0.380856,
+          0.118842
+        ],
+        "min": [
+          -0.118842,
+          0,
+          -0.118842
+        ],
+        "size": [
+          0.237685,
+          0.380857,
+          0.237685
+        ]
+      },
+      "triangles": 144,
+      "primitiveDraws": 1,
+      "materials": [
+        "texture"
+      ],
+      "model": {
+        "bytes": 1563,
+        "path": "ee60dcd69914cb94d86e6fc11e9829ed19e982b59f5e779eabf23e8713784267.gltf"
+      },
+      "dependencies": [
+        {
+          "bytes": 7744,
+          "path": "5cd64395bdd1140a15f21150135bc8efbcd07c7581cfecaf14bdd3759731524f.bin"
+        },
+        {
+          "bytes": 17047,
+          "path": "ceb331d6ed53273da5e26808560bca8496f8f6ebc12d83b570c0e317560f1d03.png"
+        },
+        {
+          "bytes": 1563,
+          "path": "ee60dcd69914cb94d86e6fc11e9829ed19e982b59f5e779eabf23e8713784267.gltf"
+        }
+      ],
+      "colliders": [],
+      "lod": {
+        "far": 41,
+        "mode": "cull",
+        "near": 22
+      },
+      "reason": "仅静置空陈设，适合桌边和干龛；不代表饮用、灯光或容器玩法。",
+      "fingerprint": "f41e77f74466ed35f9d63607ab3ccc8a2525ce1669246ef6054dcfb03f27693a",
+      "textures": [
+        {
+          "path": "ceb331d6ed53273da5e26808560bca8496f8f6ebc12d83b570c0e317560f1d03.png",
+          "pixels": [
+            1024,
+            1024
+          ],
+          "policy": "keep",
+          "sourceBytes": 17047,
+          "sourcePixels": [
+            1024,
+            1024
+          ],
+          "sourceSha256": "ceb331d6ed53273da5e26808560bca8496f8f6ebc12d83b570c0e317560f1d03"
+        }
+      ],
+      "gpuBaseTextureBytes": 4194304,
+      "layers": [
+        "L-1"
+      ],
+      "approval": {
+        "scope": "static noncolliding side decoration at exact nominal authoring scale, only independently tested dry floor layers",
+        "desktopProofSha256": "27ac1e65922822b9c52c2d4279b9523225642f87e52d829ff0a93771552670d5",
+        "runtimeVersion": "e10b-approved.1",
+        "mapUse": "isolated fixture only",
+        "artDecision": "哑光棕色陶瓶带来器物对比；仅干边龛陈列、空容器，无灯和交互。"
+      }
     }
   ]
 }

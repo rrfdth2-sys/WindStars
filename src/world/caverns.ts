@@ -7,6 +7,8 @@ import { applyWestRim, revealWestCeiling, westFinish, westPhase } from "../carto
 import { regionalFinish } from "../cartography/regional-finish";
 import { hostWestSegments,sculptWest,westCap as cap } from "../cartography/west-sweep";
 import { mountWestDetail } from "../cartography/west-detail";
+import { mountDryNook } from "../cartography/dry-nooks";
+import { ApprovedAssetPool } from "../resources/e10b-loader";
 import { clearWestApproachView } from "../cartography/regional-portal-view";
 import { hillGate, streamBed, spring } from "./spring";
 import * as T from "three";
@@ -448,10 +450,16 @@ export function caverns(scene: T.Scene, phys: Physics, collection: T.Group) {
   root.add(motes);
   const key = new T.PointLight(0x91eaff, 0, 13, 1.6);
   scene.add(key);
-  let detail:{update(camera:T.Camera):void}|undefined;
-  const artsReady=approved?.westDress?mountWestDetail(root,phys,approved.westDress).then(r=>{detail=r}):undefined;
+  const updates:((camera:T.Camera)=>void)[]=[];
+  const assetPool=approved?.westDress||approved?.dryNooks?.length? new ApprovedAssetPool():undefined;
+  const tasks:Promise<void>[]=[];
+  if(approved?.westDress)
+    tasks.push(mountWestDetail(root,phys,approved.westDress,assetPool).then(r=>{updates.push(r.update);}));
+  for(const nook of approved?.dryNooks??[])
+    tasks.push(mountDryNook(root,phys,assetPool!,nook).then(r=>{updates.push(r);}));
+  const artsReady=tasks.length?Promise.all(tasks):undefined;
   const update=(t: number, p: T.Vector3, camera: T.Camera) => {
-    detail?.update(camera);
+    for(const follow of updates)follow(camera);
     clock.value = t;
     const submerged = !!pool(camera.position);
     const inside = !!depthRegion(p);
