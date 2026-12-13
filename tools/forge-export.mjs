@@ -198,7 +198,9 @@ export async function promote(
   if (web) {
     const e10b=planApproved(districts.map(d=>{
       const w=d.caveStudy?.westDress;
-      return w?{...d,features:[...d.features,{id:"west-high-torch",kind:"model",model:w.asset,solid:false,scale:w.scale,points:[[-144,0,-w.depth,"L-1"]]}]}:d;
+      const decor=(d.caveStudy?.dryNooks??[]).map(n=>({id:n.id,kind:"model",model:n.asset,solid:false,scale:1,points:[n.at]}));
+      if(w)decor.push({id:"west-high-torch",kind:"model",model:w.asset,solid:false,scale:w.scale,points:[[-144,0,-w.depth,"L-1"]]});
+      return decor.length?{...d,features:[...d.features,...decor]}:d;
     }));
     const outDir = join(root, "web"),
       target = joinSlash(resolve("src/cartography/districts.json"));
