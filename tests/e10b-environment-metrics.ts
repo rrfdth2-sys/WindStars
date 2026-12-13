@@ -1,0 +1,67 @@
+// QA helper. Uses the game's mounted world, renderer, camera and materials.
+import * as T from "three";
+
+type Pose=[number,number,number];
+export function surfaceAppearance(scene:T.Scene,camera:T.PerspectiveCamera,renderer:T.WebGLRenderer,
+                                  root:T.Group,model:string,pose:Pose,reported:Pose) {
+ const meshes:T.InstancedMesh[]=[];
+ root.traverse(o=>{if(o instanceof T.InstancedMesh&&o.name.includes(model+"/"))meshes.push(o);});
+ if(!meshes.length)throw Error("Runtime did not place actual mesh: "+model);
+ root.updateMatrixWorld(true);
+ const dimensions=new T.Box3();
+ meshes.forEach(m=>dimensions.expandByObject(m,true));
+ const size=dimensions.getSize(new T.Vector3()),across=Math.max(...reported);
+ const center=new T.Vector3(...pose);
+ center.y+=reported[1]*.45;
+ const mats=[...new Set(meshes.flatMap(o=>Array.isArray(o.material)?o.material:[o.material]))];
+ const original=mats.map(m=>m.alphaTest), kind=original.some(x=>x>0)?"cutout":"opaque";
+ const gl=renderer.getContext();
+ const resolution=renderer.getDrawingBufferSize(new T.Vector2());
+ const crop=Math.min(168,Math.trunc(resolution.x/2),Math.trunc(resolution.y/2));
+ if(crop<60)throw Error("Insufficient actual render area");
+ const x0=Math.floor((resolution.x-crop)/2), y0=Math.floor((resolution.y-crop)/2);
+ function read() {
+   const b=new Uint8Array(crop*crop*4);
+   renderer.render(scene,camera);
+   gl.finish();
+   gl.readPixels(x0,y0,crop,crop,gl.RGBA,gl.UNSIGNED_BYTE,b);
+   return b;
+ }
+ function measure(b:Uint8Array,a:Uint8Array) {
+   let changed=0,left=crop,right=0,top=crop,bottom=0, sum=0;
+   for(let i=0;i<b.length;i+=4) {
+     const delta=Math.max(Math.abs(a[i]-b[i]),Math.abs(a[i+1]-b[i+1]),Math.abs(a[i+2]-b[i+2]));
+     if(delta<8) continue;
+     const x=(i/4)%crop,y=Math.floor(i/(4*crop));
+     changed++;sum+=delta;left=Math.min(left,x);right=Math.max(right,x);top=Math.min(top,y);bottom=Math.max(bottom,y);
+   }
+   return {changed,averageDelta:changed?Math.round(sum/changed):0,box:changed?[left,top,right,bottom]:[]};
+ }
+ const views=[];
+ try{
+  for(const orbit of [[-.43,.64,1.33],[.56,.92,-1.29]]){
+   const p=new T.Vector3(...orbit).multiplyScalar(Math.max(.82,across*1.58));
+   camera.position.copy(center).add(p);camera.lookAt(center);camera.updateMatrixWorld(true);
+   meshes.forEach(m=>m.visible=false);
+   const background=read();
+   meshes.forEach(m=>m.visible=true);
+   const live=measure(read(),background);
+   let disabledMask=null;
+   if(kind==="cutout"){
+    for(const m of mats){m.alphaTest=0;m.needsUpdate=true;}
+    disabledMask=measure(read(),background);
+    for(const [i,m] of mats.entries()){m.alphaTest=original[i];m.needsUpdate=true;}
+   }
+   views.push({live,disabledMask,graphicsOK:!gl.isContextLost()&&gl.getError()===gl.NO_ERROR});
+  }
+ }finally{
+  meshes.forEach(m=>m.visible=true);
+  for(const [i,m] of mats.entries()){
+   if(m.alphaTest!==original[i]){m.alphaTest=original[i];m.needsUpdate=true;}
+  }
+ }
+ const triangles=meshes.reduce((n,m)=>n+(m.geometry.index?.count??m.geometry.attributes.position.count)/3,0);
+ return {size:size.toArray(),bottom:dimensions.min.y,kind,alphaTest:original,pixels:views,draws:meshes.length,triangles,
+  simpleMaterial:mats.every(m=>m.opacity===1&&!m.transparent),
+  worldPigment:mats.every(m=>m.customProgramCacheKey().includes("pigment"))};
+}

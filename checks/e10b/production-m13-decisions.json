@@ -1,0 +1,50 @@
+{
+  "schema": "windstars.e10b.environment-cohort-decisions.1",
+  "reviewed": 8,
+  "technicalPass": 8,
+  "newApproved": 5,
+  "artChoices": {
+    "qtn:nature:Grass_Wispy_Short": "幸存的偏金细草与旧草地拉开色差；用于干燥地表边缘而非填整片地形。",
+    "qtn:nature:Mushroom_Common": "菌簇与已有叶簇形成轮廓区分，偏土色、静态无采集，只用于地表林缘。",
+    "qtn:nature:RockPath_Square_Small_2": "独立短方石组，适合庭院边缘；不承重、不替代通行地面，也不放原脚线上。",
+    "kaykit:resource-bits:Wood_Planks_Stack_Small": "低矮捆扎木料，来自共享图集，在干边龛提供材料余留感；不承重、无碰撞。",
+    "kaykit:dungeon:bottle_B_brown": "哑光棕色陶瓶带来器物对比；仅干边龛陈列、空容器，无灯和交互。"
+  },
+  "hold": {
+    "qtn:nature:Grass_Common_Short": "实景中与已有草型用途接近，低角度容易显成偏黑片；保留更有区别的细草。",
+    "qtn:nature:Petal_1": "不透明卡反例和真正遮罩均已测；单个13面小饰物却占444609字节图集且贴地观感待优化，保留候选。",
+    "kaykit:resource-bits:Silver_Nuggets": "先对首批余项按同条件重新实测；声音/光不生成，但色和形与已经批准的碎石团过于相似，未放行。"
+  },
+  "phaseTimings": {
+    "compile": 0.462,
+    "studio": 14.089,
+    "runtime": 57.106,
+    "total": 72.397
+  },
+  "objectsNew": 12,
+  "newBytes": 503008,
+  "allowedL0": [
+    "qtn:nature:Grass_Wispy_Short",
+    "qtn:nature:Mushroom_Common",
+    "qtn:nature:RockPath_Square_Small_2"
+  ],
+  "allowedDryL1": [
+    "kaykit:dungeon:bottle_B_brown",
+    "kaykit:resource-bits:Wood_Planks_Stack_Small"
+  ],
+  "changedTextureSamples": {
+    "Mushroom_Common": {
+      "intersectionOverUnion": 1.0,
+      "foregroundMeanAbsRGBChannelDelta": 2.44109,
+      "beforeSha256": "5b05049cb595ed90b4fef1555c529aacc2de08f11af62020dd80edffee1c6645",
+      "afterSha256": "5c3fdf66a4e658432b3c97e92a6e5a7304477e1ca0c4b5799364eb292c4801d6"
+    },
+    "RockPath_Square_Small_2": {
+      "intersectionOverUnion": 1.0,
+      "foregroundMeanAbsRGBChannelDelta": 2.18007,
+      "beforeSha256": "68ec837419c350a4941ba3d3d6daf12f4b2de530e7916e1d278cb642477616b5",
+      "afterSha256": "c14b0b9a315c3e05a30c36d072ede0e856f610dda8fffdfa319405eaaaa0357b"
+    }
+  },
+  "actualMapPlacement": false
+}

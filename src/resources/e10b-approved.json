@@ -916,6 +916,556 @@
         "mapUse": "isolated fixture only",
         "artDecision": "离散的矿道小齿轮，是边龛遗存、非运转装置。不增加碰撞、机制或固定灯光。"
       }
+    },
+    {
+      "id": "qtn:nature:Grass_Wispy_Short",
+      "name": "Grass_Wispy_Short",
+      "title": "草地细叶丛",
+      "category": "植被",
+      "style": "地表草甸",
+      "role": "floor-decor",
+      "anchor": "ground",
+      "placementScale": [
+        1,
+        1
+      ],
+      "source": {
+        "archiveSha256": "e471872c817bb65187d7a7e6e4e6bdd5eb14b0d964e5e2e8504de04ec00613ec",
+        "author": "Quaternius",
+        "license": "CC0-1.0",
+        "licenseSha256": "120710e542c3ebaf83856c4eb55b4a1e680593b39302eba7fdc5d942dfe78c58",
+        "publisher": "https://github.com/rrfdth2-sys/WindStars/releases/download/asset-quaternius-nature-gltf-e471872c817b/WindStars_Quaternius_Nature_CC0_glTF.zip",
+        "sourceFiles": [
+          {
+            "bytes": 33605,
+            "sha256": "5d69048193b246a73c996b892607fb36c75d0c60afcb2dab8aa12de3c0b2d9bd",
+            "uri": "Grass.png"
+          },
+          {
+            "bytes": 25324,
+            "sha256": "c38f46e5a66ed3917fd45104effb914228d43d3724f4659416e1533dcd71776d",
+            "uri": "Grass_Wispy_Short.bin"
+          }
+        ],
+        "sourcePath": "glTF/Grass_Wispy_Short.gltf",
+        "sourceSetSha256": "c3e96566875810419f9545e8b501c87dcb7010b6c82ac6f9f92efc545691075b",
+        "sourceSha256": "3c1d3bdd332420e070abde72d73611d1f13acfbe027e26b2fb943f9bcbd6b1c5"
+      },
+      "dimensions": {
+        "max": [
+          0.191717,
+          0.310836,
+          0.175413
+        ],
+        "min": [
+          -0.191717,
+          0.0,
+          -0.175413
+        ],
+        "size": [
+          0.383434,
+          0.310836,
+          0.350826
+        ]
+      },
+      "triangles": 494,
+      "primitiveDraws": 1,
+      "materials": [
+        "Grass"
+      ],
+      "model": {
+        "bytes": 1705,
+        "path": "b26ae1b693b56ec0c76383c38102396515df7ae52c85bf1cc6be682c04bffa42.gltf"
+      },
+      "dependencies": [
+        {
+          "bytes": 33605,
+          "path": "5d69048193b246a73c996b892607fb36c75d0c60afcb2dab8aa12de3c0b2d9bd.png"
+        },
+        {
+          "bytes": 1705,
+          "path": "b26ae1b693b56ec0c76383c38102396515df7ae52c85bf1cc6be682c04bffa42.gltf"
+        },
+        {
+          "bytes": 25324,
+          "path": "c38f46e5a66ed3917fd45104effb914228d43d3724f4659416e1533dcd71776d.bin"
+        }
+      ],
+      "colliders": [],
+      "lod": {
+        "far": 41,
+        "mode": "cull",
+        "near": 22
+      },
+      "reason": "同贴图和相似用途的细叶对照；只在实际轮廓互补时再选。",
+      "fingerprint": "c9b71be1665daf2acf23f37f01b4f8ccfa0fb285ff234fcd25cf54c323b38187",
+      "textures": [
+        {
+          "path": "5d69048193b246a73c996b892607fb36c75d0c60afcb2dab8aa12de3c0b2d9bd.png",
+          "pixels": [
+            512,
+            512
+          ],
+          "policy": "keep",
+          "sourceBytes": 33605,
+          "sourcePixels": [
+            512,
+            512
+          ],
+          "sourceSha256": "5d69048193b246a73c996b892607fb36c75d0c60afcb2dab8aa12de3c0b2d9bd"
+        }
+      ],
+      "gpuBaseTextureBytes": 1048576,
+      "layers": [
+        "L0"
+      ],
+      "approval": {
+        "scope": "static noncolliding side decoration at exact nominal authoring scale, only independently tested dry floor layers",
+        "desktopProofSha256": "27ac1e65922822b9c52c2d4279b9523225642f87e52d829ff0a93771552670d5",
+        "runtimeVersion": "e10b-approved.1",
+        "mapUse": "isolated fixture only",
+        "artDecision": "幸存的偏金细草与旧草地拉开色差；用于干燥地表边缘而非填整片地形。"
+      }
+    },
+    {
+      "id": "qtn:nature:Mushroom_Common",
+      "name": "Mushroom_Common",
+      "title": "林缘小菌簇",
+      "category": "植被",
+      "style": "地表林缘",
+      "role": "floor-decor",
+      "anchor": "ground",
+      "placementScale": [
+        1,
+        1
+      ],
+      "source": {
+        "archiveSha256": "e471872c817bb65187d7a7e6e4e6bdd5eb14b0d964e5e2e8504de04ec00613ec",
+        "author": "Quaternius",
+        "license": "CC0-1.0",
+        "licenseSha256": "120710e542c3ebaf83856c4eb55b4a1e680593b39302eba7fdc5d942dfe78c58",
+        "publisher": "https://github.com/rrfdth2-sys/WindStars/releases/download/asset-quaternius-nature-gltf-e471872c817b/WindStars_Quaternius_Nature_CC0_glTF.zip",
+        "sourceFiles": [
+          {
+            "bytes": 23040,
+            "sha256": "e4cee9f2570505a172990a2754d52ed5775a4d75857a832fffa1b573e38a4051",
+            "uri": "Mushroom_Common.bin"
+          },
+          {
+            "bytes": 1208660,
+            "sha256": "e29eed2db831e44a29634fe25c62e9e31edf201e978a52912b9e5221ffd4a1f3",
+            "uri": "Mushrooms.png"
+          }
+        ],
+        "sourcePath": "glTF/Mushroom_Common.gltf",
+        "sourceSetSha256": "985fbcf206bd1f1f80eaeb59a6529188e2d387da23285517dcc6f15d0ffeede9",
+        "sourceSha256": "2088b39d92f2f6331f45e59a048d02814dcd8b22767b024f4d220143bc8339f4"
+      },
+      "dimensions": {
+        "max": [
+          0.202932,
+          0.333706,
+          0.28048
+        ],
+        "min": [
+          -0.202933,
+          -0.0,
+          -0.280481
+        ],
+        "size": [
+          0.405865,
+          0.333706,
+          0.560961
+        ]
+      },
+      "triangles": 880,
+      "primitiveDraws": 1,
+      "materials": [
+        "Mushrooms"
+      ],
+      "model": {
+        "bytes": 1554,
+        "path": "f824f98e5572571d2e3011272f83d0eea55064eceda54d5d0bc1182d0886b4bd.gltf"
+      },
+      "dependencies": [
+        {
+          "bytes": 349291,
+          "path": "a841df448e23500acfa8ecc7ec19149eb657a310d5ae0081707521188dfec149.png"
+        },
+        {
+          "bytes": 23040,
+          "path": "e4cee9f2570505a172990a2754d52ed5775a4d75857a832fffa1b573e38a4051.bin"
+        },
+        {
+          "bytes": 1554,
+          "path": "f824f98e5572571d2e3011272f83d0eea55064eceda54d5d0bc1182d0886b4bd.gltf"
+        }
+      ],
+      "colliders": [],
+      "lod": {
+        "far": 41,
+        "mode": "cull",
+        "near": 22
+      },
+      "reason": "仅风格化菌簇，不宣称物种、可食性或采集行为；不生成洞穴生态。",
+      "fingerprint": "677dd674c2dce255f7d5843ae5af7e6e3397bd5dc9a50932449c642adb596368",
+      "textures": [
+        {
+          "path": "a841df448e23500acfa8ecc7ec19149eb657a310d5ae0081707521188dfec149.png",
+          "pixels": [
+            512,
+            512
+          ],
+          "policy": "reviewed albedo downsample",
+          "sourceBytes": 1208660,
+          "sourcePixels": [
+            1024,
+            1024
+          ],
+          "sourceSha256": "e29eed2db831e44a29634fe25c62e9e31edf201e978a52912b9e5221ffd4a1f3"
+        }
+      ],
+      "gpuBaseTextureBytes": 1048576,
+      "layers": [
+        "L0"
+      ],
+      "approval": {
+        "scope": "static noncolliding side decoration at exact nominal authoring scale, only independently tested dry floor layers",
+        "desktopProofSha256": "27ac1e65922822b9c52c2d4279b9523225642f87e52d829ff0a93771552670d5",
+        "runtimeVersion": "e10b-approved.1",
+        "mapUse": "isolated fixture only",
+        "artDecision": "菌簇与已有叶簇形成轮廓区分，偏土色、静态无采集，只用于地表林缘。"
+      }
+    },
+    {
+      "id": "qtn:nature:RockPath_Square_Small_2",
+      "name": "RockPath_Square_Small_2",
+      "title": "庭缘矮石饰面",
+      "category": "道路",
+      "style": "地表庭缘",
+      "role": "floor-decor",
+      "anchor": "ground",
+      "placementScale": [
+        1,
+        1
+      ],
+      "source": {
+        "archiveSha256": "e471872c817bb65187d7a7e6e4e6bdd5eb14b0d964e5e2e8504de04ec00613ec",
+        "author": "Quaternius",
+        "license": "CC0-1.0",
+        "licenseSha256": "120710e542c3ebaf83856c4eb55b4a1e680593b39302eba7fdc5d942dfe78c58",
+        "publisher": "https://github.com/rrfdth2-sys/WindStars/releases/download/asset-quaternius-nature-gltf-e471872c817b/WindStars_Quaternius_Nature_CC0_glTF.zip",
+        "sourceFiles": [
+          {
+            "bytes": 811732,
+            "sha256": "85a04abb2c136fee53b376daf3b7d7f96fdf3966de0258dff6fe2b24da792b23",
+            "uri": "PathRocks_Diffuse.png"
+          },
+          {
+            "bytes": 40636,
+            "sha256": "d73391a812afae83241489d690a74c1903785386f7e13d116a9b14772b5fe17b",
+            "uri": "RockPath_Square_Small_2.bin"
+          }
+        ],
+        "sourcePath": "glTF/RockPath_Square_Small_2.gltf",
+        "sourceSetSha256": "cd5a44d0da2c1995346f734f359b5a2e83741314898b09de9685042cb2321db1",
+        "sourceSha256": "a5b392f56c41e51b36c8ba9a01ec40f70b5093009733b97992c9efda480f0a83"
+      },
+      "dimensions": {
+        "max": [
+          0.416943,
+          0.125442,
+          0.405748
+        ],
+        "min": [
+          -0.416943,
+          0.0,
+          -0.405749
+        ],
+        "size": [
+          0.833886,
+          0.125442,
+          0.811497
+        ]
+      },
+      "triangles": 559,
+      "primitiveDraws": 1,
+      "materials": [
+        "PathRocks"
+      ],
+      "model": {
+        "bytes": 1588,
+        "path": "8023d28936f0d39fc2715fc6cf6dddb2ef766d0cea5b2dfdf5e35da1c5072f91.gltf"
+      },
+      "dependencies": [
+        {
+          "bytes": 1588,
+          "path": "8023d28936f0d39fc2715fc6cf6dddb2ef766d0cea5b2dfdf5e35da1c5072f91.gltf"
+        },
+        {
+          "bytes": 280039,
+          "path": "afd87e177f3a3e7c05f0d5067515b232362e31e9889a7421e316c9be8b2c2fdb.png"
+        },
+        {
+          "bytes": 40636,
+          "path": "d73391a812afae83241489d690a74c1903785386f7e13d116a9b14772b5fe17b.bin"
+        }
+      ],
+      "colliders": [],
+      "lod": {
+        "far": 41,
+        "mode": "cull",
+        "near": 22
+      },
+      "reason": "用于已存在地面旁的短石饰面；不生成支撑、道路碰撞或导航。",
+      "fingerprint": "7d8a37393d987027f07fc67df1f2772e6e7a6971cd2675fb5821c1e0a0e4b386",
+      "textures": [
+        {
+          "path": "afd87e177f3a3e7c05f0d5067515b232362e31e9889a7421e316c9be8b2c2fdb.png",
+          "pixels": [
+            512,
+            512
+          ],
+          "policy": "reviewed albedo downsample",
+          "sourceBytes": 811732,
+          "sourcePixels": [
+            1024,
+            1024
+          ],
+          "sourceSha256": "85a04abb2c136fee53b376daf3b7d7f96fdf3966de0258dff6fe2b24da792b23"
+        }
+      ],
+      "gpuBaseTextureBytes": 1048576,
+      "layers": [
+        "L0"
+      ],
+      "approval": {
+        "scope": "static noncolliding side decoration at exact nominal authoring scale, only independently tested dry floor layers",
+        "desktopProofSha256": "27ac1e65922822b9c52c2d4279b9523225642f87e52d829ff0a93771552670d5",
+        "runtimeVersion": "e10b-approved.1",
+        "mapUse": "isolated fixture only",
+        "artDecision": "独立短方石组，适合庭院边缘；不承重、不替代通行地面，也不放原脚线上。"
+      }
+    },
+    {
+      "id": "kaykit:resource-bits:Wood_Planks_Stack_Small",
+      "name": "Wood_Planks_Stack_Small",
+      "title": "矮叠木料",
+      "category": "装饰",
+      "style": "干区边龛",
+      "role": "floor-decor",
+      "anchor": "ground",
+      "placementScale": [
+        1,
+        1
+      ],
+      "source": {
+        "archiveSha256": "7056f1310896a4612a67703fd6d5af389fcccdeb46df0a89e2322aa8e3bcfcf7",
+        "author": "Kay Lousberg",
+        "license": "CC0-1.0",
+        "licenseSha256": "cfeda9f60f4c03bb8b342ab4448c944ea5dccc84cd697b4b8eaedcdaa46fcc34",
+        "publisher": "https://kaylousberg.itch.io/resource-bits",
+        "sourceFiles": [
+          {
+            "bytes": 15376,
+            "sha256": "e7718185294ffa144582e8df5e0c3cb0d9e23e7d175adb1c2d935e66428a728c",
+            "uri": "Wood_Planks_Stack_Small.bin"
+          },
+          {
+            "bytes": 25730,
+            "sha256": "62a252aba7bc9382effe48d93b976605d8fa70a3a40af7fc52362f5ca89c135b",
+            "uri": "resource_bits_texture.png"
+          }
+        ],
+        "sourcePath": "KayKit_ResourceBits_1.0_FREE/Assets/gltf/Wood_Planks_Stack_Small.gltf",
+        "sourceSetSha256": "359e8a782ac04307d62a2aeee1ee2bd68118c6009141fc8f50cfe9e4e2af7421",
+        "sourceSha256": "40919a583027b72239cb23b86d6560799d24ece07d988bd8c84490c3fc4be212"
+      },
+      "dimensions": {
+        "max": [
+          0.219994,
+          0.16806,
+          0.416
+        ],
+        "min": [
+          -0.219994,
+          0.0,
+          -0.416
+        ],
+        "size": [
+          0.439988,
+          0.16806,
+          0.832
+        ]
+      },
+      "triangles": 248,
+      "primitiveDraws": 1,
+      "materials": [
+        "resource"
+      ],
+      "model": {
+        "bytes": 1582,
+        "path": "5c1e04a870a86c88d6f11832d9b1bf4710aa1bcdcd89baccfc16484aca17fe3b.gltf"
+      },
+      "dependencies": [
+        {
+          "bytes": 1582,
+          "path": "5c1e04a870a86c88d6f11832d9b1bf4710aa1bcdcd89baccfc16484aca17fe3b.gltf"
+        },
+        {
+          "bytes": 25730,
+          "path": "62a252aba7bc9382effe48d93b976605d8fa70a3a40af7fc52362f5ca89c135b.png"
+        },
+        {
+          "bytes": 15376,
+          "path": "e7718185294ffa144582e8df5e0c3cb0d9e23e7d175adb1c2d935e66428a728c.bin"
+        }
+      ],
+      "colliders": [],
+      "lod": {
+        "far": 41,
+        "mode": "cull",
+        "near": 22
+      },
+      "reason": "村庄或干矿龛的惰性收纳木料；不是桥、承重构件或旧脚点上的障碍。",
+      "fingerprint": "6f4d60060644aea3f919455dfd09eb2a801f52955c5a48fd5bb0d177f6d216ad",
+      "textures": [
+        {
+          "path": "62a252aba7bc9382effe48d93b976605d8fa70a3a40af7fc52362f5ca89c135b.png",
+          "pixels": [
+            1024,
+            1024
+          ],
+          "policy": "keep",
+          "sourceBytes": 25730,
+          "sourcePixels": [
+            1024,
+            1024
+          ],
+          "sourceSha256": "62a252aba7bc9382effe48d93b976605d8fa70a3a40af7fc52362f5ca89c135b"
+        }
+      ],
+      "gpuBaseTextureBytes": 4194304,
+      "layers": [
+        "L-1"
+      ],
+      "approval": {
+        "scope": "static noncolliding side decoration at exact nominal authoring scale, only independently tested dry floor layers",
+        "desktopProofSha256": "27ac1e65922822b9c52c2d4279b9523225642f87e52d829ff0a93771552670d5",
+        "runtimeVersion": "e10b-approved.1",
+        "mapUse": "isolated fixture only",
+        "artDecision": "低矮捆扎木料，来自共享图集，在干边龛提供材料余留感；不承重、无碰撞。"
+      }
+    },
+    {
+      "id": "kaykit:dungeon:bottle_B_brown",
+      "name": "bottle_B_brown",
+      "title": "棕陶旧瓶",
+      "category": "装饰",
+      "style": "干区陈设",
+      "role": "floor-decor",
+      "anchor": "ground",
+      "placementScale": [
+        1,
+        1
+      ],
+      "source": {
+        "archiveSha256": "6acb859d1aefae074f937d1e6f13656a7312b2bdb6d9f1232ebdade8d93d6a1c",
+        "author": "Kay Lousberg",
+        "license": "CC0-1.0",
+        "licenseSha256": "3ad9bfddc7e218841ee558f6c462369230021192183a29e5ed1793942c752290",
+        "publisher": "https://kaylousberg.itch.io/kaykit-dungeon-pack",
+        "sourceFiles": [
+          {
+            "bytes": 7744,
+            "sha256": "5cd64395bdd1140a15f21150135bc8efbcd07c7581cfecaf14bdd3759731524f",
+            "uri": "bottle_B_brown.bin"
+          },
+          {
+            "bytes": 17047,
+            "sha256": "ceb331d6ed53273da5e26808560bca8496f8f6ebc12d83b570c0e317560f1d03",
+            "uri": "dungeon_texture.png"
+          }
+        ],
+        "sourcePath": "KayKit_Dungeon_Pack_1.1_FREE/Assets/gltf/bottle_B_brown.gltf",
+        "sourceSetSha256": "00a06092303deecfd3caf3779de53f06d55f25a327dbf3c4eab14677c79396e7",
+        "sourceSha256": "ee00907854ffa4e4b45bcfa4ce9401053dc136e81f052dab028ef920afcfc403"
+      },
+      "dimensions": {
+        "max": [
+          0.118842,
+          0.380856,
+          0.118842
+        ],
+        "min": [
+          -0.118842,
+          -0.0,
+          -0.118842
+        ],
+        "size": [
+          0.237685,
+          0.380857,
+          0.237685
+        ]
+      },
+      "triangles": 144,
+      "primitiveDraws": 1,
+      "materials": [
+        "texture"
+      ],
+      "model": {
+        "bytes": 1563,
+        "path": "ee60dcd69914cb94d86e6fc11e9829ed19e982b59f5e779eabf23e8713784267.gltf"
+      },
+      "dependencies": [
+        {
+          "bytes": 7744,
+          "path": "5cd64395bdd1140a15f21150135bc8efbcd07c7581cfecaf14bdd3759731524f.bin"
+        },
+        {
+          "bytes": 17047,
+          "path": "ceb331d6ed53273da5e26808560bca8496f8f6ebc12d83b570c0e317560f1d03.png"
+        },
+        {
+          "bytes": 1563,
+          "path": "ee60dcd69914cb94d86e6fc11e9829ed19e982b59f5e779eabf23e8713784267.gltf"
+        }
+      ],
+      "colliders": [],
+      "lod": {
+        "far": 41,
+        "mode": "cull",
+        "near": 22
+      },
+      "reason": "仅静置空陈设，适合桌边和干龛；不代表饮用、灯光或容器玩法。",
+      "fingerprint": "f41e77f74466ed35f9d63607ab3ccc8a2525ce1669246ef6054dcfb03f27693a",
+      "textures": [
+        {
+          "path": "ceb331d6ed53273da5e26808560bca8496f8f6ebc12d83b570c0e317560f1d03.png",
+          "pixels": [
+            1024,
+            1024
+          ],
+          "policy": "keep",
+          "sourceBytes": 17047,
+          "sourcePixels": [
+            1024,
+            1024
+          ],
+          "sourceSha256": "ceb331d6ed53273da5e26808560bca8496f8f6ebc12d83b570c0e317560f1d03"
+        }
+      ],
+      "gpuBaseTextureBytes": 4194304,
+      "layers": [
+        "L-1"
+      ],
+      "approval": {
+        "scope": "static noncolliding side decoration at exact nominal authoring scale, only independently tested dry floor layers",
+        "desktopProofSha256": "27ac1e65922822b9c52c2d4279b9523225642f87e52d829ff0a93771552670d5",
+        "runtimeVersion": "e10b-approved.1",
+        "mapUse": "isolated fixture only",
+        "artDecision": "哑光棕色陶瓶带来器物对比；仅干边龛陈列、空容器，无灯和交互。"
+      }
     }
   ]
 }

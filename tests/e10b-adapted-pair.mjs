@@ -32,7 +32,7 @@ try {
   assert.equal(results.before[i].tris,results.after[i].tris);
  }
  writeFileSync(join(dir,"paired-review.json"),JSON.stringify({
-  hardware:"actual Chromium WebGL2; same orbit/light for both images",changedOnly:3,...results
+  hardware:"actual Chromium WebGL2; same orbit/light for both images",changedOnly:results.before.length,...results
  },null,2)+"\n");
- console.log("PASS three changed texture models rendered using same camera fit, neutral exposure, retained triangles");
+ console.log("PASS selected changed textures rendered using same camera fit, neutral exposure, retained triangles");
 } finally {await browser.close();}

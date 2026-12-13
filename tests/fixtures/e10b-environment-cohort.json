@@ -1,0 +1,131 @@
+{
+  "schema": "windstars.e10b.fixture-ecology-art.1",
+  "rows": [
+    {
+      "id": "qtn:nature:Grass_Common_Short",
+      "title": "草地矮叶簇",
+      "style": "地表草甸",
+      "category": "植被",
+      "scale": 0.23,
+      "textureLimit": 0,
+      "layers": [
+        "L0"
+      ],
+      "reason": "低矮宽叶收边，与现有树冠与蕨叶不混用；不可当障碍物。",
+      "x": 42.7,
+      "z": 184.9,
+      "look": "meadow"
+    },
+    {
+      "id": "qtn:nature:Grass_Wispy_Short",
+      "title": "草地细叶丛",
+      "style": "地表草甸",
+      "category": "植被",
+      "scale": 0.29,
+      "textureLimit": 0,
+      "layers": [
+        "L0"
+      ],
+      "reason": "同贴图和相似用途的细叶对照；只在实际轮廓互补时再选。",
+      "x": 43.7,
+      "z": 184.9,
+      "look": "meadow"
+    },
+    {
+      "id": "qtn:nature:Petal_1",
+      "title": "散落花瓣片",
+      "style": "地表花圃",
+      "category": "植被",
+      "scale": 0.67,
+      "textureLimit": 0,
+      "layers": [
+        "L0"
+      ],
+      "reason": "只作花圃边缘静态节奏；保留遮罩纹理，不启用新粒子或碰撞。",
+      "x": 44.7,
+      "z": 184.9,
+      "look": "petal"
+    },
+    {
+      "id": "qtn:nature:Mushroom_Common",
+      "title": "林缘小菌簇",
+      "style": "地表林缘",
+      "category": "植被",
+      "scale": 0.72,
+      "textureLimit": 512,
+      "layers": [
+        "L0"
+      ],
+      "reason": "仅风格化菌簇，不宣称物种、可食性或采集行为；不生成洞穴生态。",
+      "x": 45.65,
+      "z": 184.9,
+      "look": "mushroom"
+    },
+    {
+      "id": "qtn:nature:RockPath_Square_Small_2",
+      "title": "庭缘矮石饰面",
+      "style": "地表庭缘",
+      "category": "道路",
+      "scale": 0.84,
+      "textureLimit": 512,
+      "layers": [
+        "L0"
+      ],
+      "reason": "用于已存在地面旁的短石饰面；不生成支撑、道路碰撞或导航。",
+      "x": 46.8,
+      "z": 184.9,
+      "look": "paving"
+    },
+    {
+      "id": "kaykit:resource-bits:Wood_Planks_Stack_Small",
+      "title": "矮叠木料",
+      "style": "干区边龛",
+      "category": "装饰",
+      "scale": 0.52,
+      "textureLimit": 0,
+      "layers": [
+        "L-1"
+      ],
+      "reason": "村庄或干矿龛的惰性收纳木料；不是桥、承重构件或旧脚点上的障碍。",
+      "x": 47.9,
+      "z": 184.9,
+      "lowX": 177.8,
+      "lowZ": 155.5,
+      "look": "timber"
+    },
+    {
+      "id": "kaykit:dungeon:bottle_B_brown",
+      "title": "棕陶旧瓶",
+      "style": "干区陈设",
+      "category": "装饰",
+      "scale": 0.43,
+      "textureLimit": 0,
+      "layers": [
+        "L-1"
+      ],
+      "reason": "仅静置空陈设，适合桌边和干龛；不代表饮用、灯光或容器玩法。",
+      "x": 49,
+      "z": 184.9,
+      "lowX": 178.9,
+      "lowZ": 155.5,
+      "look": "pottery"
+    },
+    {
+      "id": "kaykit:resource-bits:Silver_Nuggets",
+      "title": "浅色矿样簇",
+      "style": "干矿边龛",
+      "category": "矿物",
+      "scale": 0.65,
+      "textureLimit": 0,
+      "layers": [
+        "L-1"
+      ],
+      "reason": "首批余项的真实配色对照，外形与已批碎石团用途相近则不强行新增。",
+      "x": 50,
+      "z": 184.9,
+      "lowX": 180,
+      "lowZ": 155.5,
+      "look": "variant"
+    }
+  ]
+}

@@ -1,0 +1,198 @@
+{
+  "schema": "windstars.e10b.production-review.1",
+  "batch": "environment-01",
+  "rows": [
+    {
+      "id": "qtn:nature:Grass_Common_Short",
+      "title": "草地矮叶簇",
+      "style": "地表草甸",
+      "category": "植被",
+      "scale": 0.23,
+      "textureLimit": 0,
+      "reason": "低矮宽叶收边，与现有树冠与蕨叶不混用；不可当障碍物。",
+      "decision": "test",
+      "sourceSetSha256": "b0d4b241c04824b4b83cbd0d5ac3430e44edf1c1fde0aa1f1db9003eda391780",
+      "sourceSha256": "6957b50622c9e26e7296c1b47ea8653bc0d957e0a547de444e2ed96f0075a21a",
+      "anchor": "ground",
+      "placementScale": [
+        1,
+        1
+      ],
+      "colliders": [],
+      "lod": {
+        "near": 22,
+        "far": 41,
+        "mode": "cull"
+      },
+      "role": "floor-decor"
+    },
+    {
+      "id": "qtn:nature:Grass_Wispy_Short",
+      "title": "草地细叶丛",
+      "style": "地表草甸",
+      "category": "植被",
+      "scale": 0.29,
+      "textureLimit": 0,
+      "reason": "同贴图和相似用途的细叶对照；只在实际轮廓互补时再选。",
+      "decision": "test",
+      "sourceSetSha256": "c3e96566875810419f9545e8b501c87dcb7010b6c82ac6f9f92efc545691075b",
+      "sourceSha256": "3c1d3bdd332420e070abde72d73611d1f13acfbe027e26b2fb943f9bcbd6b1c5",
+      "anchor": "ground",
+      "placementScale": [
+        1,
+        1
+      ],
+      "colliders": [],
+      "lod": {
+        "near": 22,
+        "far": 41,
+        "mode": "cull"
+      },
+      "role": "floor-decor"
+    },
+    {
+      "id": "qtn:nature:Petal_1",
+      "title": "散落花瓣片",
+      "style": "地表花圃",
+      "category": "植被",
+      "scale": 0.67,
+      "textureLimit": 0,
+      "reason": "只作花圃边缘静态节奏；保留遮罩纹理，不启用新粒子或碰撞。",
+      "decision": "test",
+      "sourceSetSha256": "e413a45c78d83b3fc691bd62a6e04cb4d6a1d652033b42e2001288ecfed3f9ff",
+      "sourceSha256": "7ad38ef04b4f538a1b06f51edff848c1cebe21df23bfb642b172d98fec6ff7e5",
+      "anchor": "ground",
+      "placementScale": [
+        1,
+        1
+      ],
+      "colliders": [],
+      "lod": {
+        "near": 22,
+        "far": 41,
+        "mode": "cull"
+      },
+      "role": "floor-decor"
+    },
+    {
+      "id": "qtn:nature:Mushroom_Common",
+      "title": "林缘小菌簇",
+      "style": "地表林缘",
+      "category": "植被",
+      "scale": 0.72,
+      "textureLimit": 512,
+      "reason": "仅风格化菌簇，不宣称物种、可食性或采集行为；不生成洞穴生态。",
+      "decision": "test",
+      "sourceSetSha256": "985fbcf206bd1f1f80eaeb59a6529188e2d387da23285517dcc6f15d0ffeede9",
+      "sourceSha256": "2088b39d92f2f6331f45e59a048d02814dcd8b22767b024f4d220143bc8339f4",
+      "anchor": "ground",
+      "placementScale": [
+        1,
+        1
+      ],
+      "colliders": [],
+      "lod": {
+        "near": 22,
+        "far": 41,
+        "mode": "cull"
+      },
+      "role": "floor-decor"
+    },
+    {
+      "id": "qtn:nature:RockPath_Square_Small_2",
+      "title": "庭缘矮石饰面",
+      "style": "地表庭缘",
+      "category": "道路",
+      "scale": 0.84,
+      "textureLimit": 512,
+      "reason": "用于已存在地面旁的短石饰面；不生成支撑、道路碰撞或导航。",
+      "decision": "test",
+      "sourceSetSha256": "cd5a44d0da2c1995346f734f359b5a2e83741314898b09de9685042cb2321db1",
+      "sourceSha256": "a5b392f56c41e51b36c8ba9a01ec40f70b5093009733b97992c9efda480f0a83",
+      "anchor": "ground",
+      "placementScale": [
+        1,
+        1
+      ],
+      "colliders": [],
+      "lod": {
+        "near": 22,
+        "far": 41,
+        "mode": "cull"
+      },
+      "role": "floor-decor"
+    },
+    {
+      "id": "kaykit:resource-bits:Wood_Planks_Stack_Small",
+      "title": "矮叠木料",
+      "style": "干区边龛",
+      "category": "装饰",
+      "scale": 0.52,
+      "textureLimit": 0,
+      "reason": "村庄或干矿龛的惰性收纳木料；不是桥、承重构件或旧脚点上的障碍。",
+      "decision": "test",
+      "sourceSetSha256": "359e8a782ac04307d62a2aeee1ee2bd68118c6009141fc8f50cfe9e4e2af7421",
+      "sourceSha256": "40919a583027b72239cb23b86d6560799d24ece07d988bd8c84490c3fc4be212",
+      "anchor": "ground",
+      "placementScale": [
+        1,
+        1
+      ],
+      "colliders": [],
+      "lod": {
+        "near": 22,
+        "far": 41,
+        "mode": "cull"
+      },
+      "role": "floor-decor"
+    },
+    {
+      "id": "kaykit:dungeon:bottle_B_brown",
+      "title": "棕陶旧瓶",
+      "style": "干区陈设",
+      "category": "装饰",
+      "scale": 0.43,
+      "textureLimit": 0,
+      "reason": "仅静置空陈设，适合桌边和干龛；不代表饮用、灯光或容器玩法。",
+      "decision": "test",
+      "sourceSetSha256": "00a06092303deecfd3caf3779de53f06d55f25a327dbf3c4eab14677c79396e7",
+      "sourceSha256": "ee00907854ffa4e4b45bcfa4ce9401053dc136e81f052dab028ef920afcfc403",
+      "anchor": "ground",
+      "placementScale": [
+        1,
+        1
+      ],
+      "colliders": [],
+      "lod": {
+        "near": 22,
+        "far": 41,
+        "mode": "cull"
+      },
+      "role": "floor-decor"
+    },
+    {
+      "id": "kaykit:resource-bits:Silver_Nuggets",
+      "title": "浅色矿样簇",
+      "style": "干矿边龛",
+      "category": "矿物",
+      "scale": 0.65,
+      "textureLimit": 0,
+      "reason": "首批余项的真实配色对照，外形与已批碎石团用途相近则不强行新增。",
+      "decision": "test",
+      "sourceSetSha256": "5d21b635f8ac552f92df8861ed73129d12e6ae03aab37b01f9036f419895c8bb",
+      "sourceSha256": "648ddfbcc716739148170d6f099ffb0937752930823ab5d01d2edae36106680e",
+      "anchor": "ground",
+      "placementScale": [
+        1,
+        1
+      ],
+      "colliders": [],
+      "lod": {
+        "near": 22,
+        "far": 41,
+        "mode": "cull"
+      },
+      "role": "floor-decor"
+    }
+  ]
+}

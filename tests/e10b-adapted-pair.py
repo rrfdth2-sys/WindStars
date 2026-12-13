@@ -8,14 +8,14 @@ TARGETS = (
     "qtn:nature:Pebble_Square_2",
     "qtn:nature:Rock_Medium_2",
 )
-def create(normalized,adapted,out):
+def create(normalized,adapted,out,targets=TARGETS):
     stage={r["id"]:r for r in json.loads((normalized/"index.json").read_text())["rows"]}
     art={r["id"]:r for r in json.loads((adapted/"stage.json").read_text())["rows"]}
     for label in ("before","after"):
         d=out/label
         (d/"models").mkdir(parents=True); (d/"objects").mkdir()
         rows=[]
-        for ident in TARGETS:
+        for ident in targets:
             template=dict(stage[ident])
             adaptedRow=art[ident]
             assert any(a["sourcePixels"]!=a["pixels"] for a in adaptedRow["textures"])
@@ -45,5 +45,6 @@ def create(normalized,adapted,out):
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("normalized",type=Path);p.add_argument("adapted",type=Path);p.add_argument("output",type=Path)
+    p.add_argument("--id",action="append",dest="ids",help="test only selected, actually changed textures")
     q=p.parse_args()
-    create(q.normalized,q.adapted,q.output)
+    create(q.normalized,q.adapted,q.output,q.ids or TARGETS)

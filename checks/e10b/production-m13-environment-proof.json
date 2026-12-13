@@ -1,0 +1,891 @@
+{
+  "schema": "windstars.e10b.environment-fixture.1",
+  "reviewOnly": true,
+  "territory": "level dry example regions; no aquatic or official map",
+  "oneStudioBoot": 1,
+  "oneRuntimeBoot": 1,
+  "projectSha256": "25213f313e46793b3e777ae6365e2e7a7ea247faefd28016787efa21a9870e13",
+  "hold": [],
+  "seconds": {
+    "compile": 0.462,
+    "studio": 14.089,
+    "runtime": 57.106,
+    "total": 72.397
+  },
+  "memory": {
+    "e10b-dry-bank": {
+      "state": {
+        "id": "e10b-dry-bank",
+        "assets": 5,
+        "instances": 5,
+        "draws": 5,
+        "fixed": 0,
+        "status": "active"
+      },
+      "pool": {
+        "residentModelPrototypes": 5,
+        "residentObjectBytes": 1212249,
+        "gpuTextureObjects": 4
+      }
+    },
+    "e10b-twilight-hall": {
+      "state": {
+        "id": "e10b-twilight-hall",
+        "assets": 3,
+        "instances": 3,
+        "draws": 3,
+        "fixed": 0,
+        "status": "active"
+      },
+      "pool": {
+        "residentModelPrototypes": 3,
+        "residentObjectBytes": 96903,
+        "gpuTextureObjects": 2
+      }
+    }
+  },
+  "pack": {
+    "areas": [
+      {
+        "id": "e10b-twilight-hall",
+        "ids": [
+          "kaykit:dungeon:bottle_B_brown",
+          "kaykit:resource-bits:Silver_Nuggets",
+          "kaykit:resource-bits:Wood_Planks_Stack_Small"
+        ],
+        "instances": 3,
+        "triangles": 752,
+        "solidMeshTriangles": 0,
+        "upperDraws": 3,
+        "colliders": 0,
+        "bytes": 96903,
+        "gpuBaseTextureBytes": 8388608,
+        "objects": [
+          "5c1e04a870a86c88d6f11832d9b1bf4710aa1bcdcd89baccfc16484aca17fe3b.gltf",
+          "5cd64395bdd1140a15f21150135bc8efbcd07c7581cfecaf14bdd3759731524f.bin",
+          "62a252aba7bc9382effe48d93b976605d8fa70a3a40af7fc52362f5ca89c135b.png",
+          "8d1821248c43bae16c127b99e889f5c6f966c1737d8c90cfcbdbc2533ec23f10.gltf",
+          "a1f991c00082c2696d6d6dfb19b6a71f654963fe42868f56f09b5b1690e3edef.bin",
+          "ceb331d6ed53273da5e26808560bca8496f8f6ebc12d83b570c0e317560f1d03.png",
+          "e7718185294ffa144582e8df5e0c3cb0d9e23e7d175adb1c2d935e66428a728c.bin",
+          "ee60dcd69914cb94d86e6fc11e9829ed19e982b59f5e779eabf23e8713784267.gltf"
+        ]
+      },
+      {
+        "id": "e10b-dry-bank",
+        "ids": [
+          "qtn:nature:Grass_Common_Short",
+          "qtn:nature:Grass_Wispy_Short",
+          "qtn:nature:Mushroom_Common",
+          "qtn:nature:Petal_1",
+          "qtn:nature:RockPath_Square_Small_2"
+        ],
+        "instances": 5,
+        "triangles": 2101,
+        "solidMeshTriangles": 0,
+        "upperDraws": 5,
+        "colliders": 0,
+        "bytes": 1212249,
+        "gpuBaseTextureBytes": 7101120,
+        "objects": [
+          "4f7bc6298a1a7b45f0a511da41aa21e02038b50fe463d685c0a510c077d67b87.bin",
+          "5c531f2329c241c625aafd6cb769de29f33b480ef2a16491c2489f3c68e62a6a.png",
+          "5d69048193b246a73c996b892607fb36c75d0c60afcb2dab8aa12de3c0b2d9bd.png",
+          "7a0f0f7a9ac39cfa4b303bac03a6594f43e48d873b73553fa06a79e4df1271e9.bin",
+          "8023d28936f0d39fc2715fc6cf6dddb2ef766d0cea5b2dfdf5e35da1c5072f91.gltf",
+          "97cf797c3909d4716df59d676e7581cf90c5302d61d91b1428af39f4a925e8dd.gltf",
+          "a841df448e23500acfa8ecc7ec19149eb657a310d5ae0081707521188dfec149.png",
+          "afd87e177f3a3e7c05f0d5067515b232362e31e9889a7421e316c9be8b2c2fdb.png",
+          "b26ae1b693b56ec0c76383c38102396515df7ae52c85bf1cc6be682c04bffa42.gltf",
+          "c38f46e5a66ed3917fd45104effb914228d43d3724f4659416e1533dcd71776d.bin",
+          "d73391a812afae83241489d690a74c1903785386f7e13d116a9b14772b5fe17b.bin",
+          "e36a68cc5972cbe95eba366abc362a6897554b4995e8ee6daed5a389f099476d.gltf",
+          "e4cee9f2570505a172990a2754d52ed5775a4d75857a832fffa1b573e38a4051.bin",
+          "f824f98e5572571d2e3011272f83d0eea55064eceda54d5d0bc1182d0886b4bd.gltf"
+        ]
+      }
+    ],
+    "objects": 22,
+    "bytes": 1309152
+  },
+  "checks": [
+    {
+      "id": "qtn:nature:Grass_Common_Short",
+      "source": {
+        "archiveSha256": "e471872c817bb65187d7a7e6e4e6bdd5eb14b0d964e5e2e8504de04ec00613ec",
+        "author": "Quaternius",
+        "license": "CC0-1.0",
+        "licenseSha256": "120710e542c3ebaf83856c4eb55b4a1e680593b39302eba7fdc5d942dfe78c58",
+        "publisher": "https://github.com/rrfdth2-sys/WindStars/releases/download/asset-quaternius-nature-gltf-e471872c817b/WindStars_Quaternius_Nature_CC0_glTF.zip",
+        "sourceFiles": [
+          {
+            "bytes": 33605,
+            "sha256": "5d69048193b246a73c996b892607fb36c75d0c60afcb2dab8aa12de3c0b2d9bd",
+            "uri": "Grass.png"
+          },
+          {
+            "bytes": 7052,
+            "sha256": "7a0f0f7a9ac39cfa4b303bac03a6594f43e48d873b73553fa06a79e4df1271e9",
+            "uri": "Grass_Common_Short.bin"
+          }
+        ],
+        "sourcePath": "glTF/Grass_Common_Short.gltf",
+        "sourceSetSha256": "b0d4b241c04824b4b83cbd0d5ac3430e44edf1c1fde0aa1f1db9003eda391780",
+        "sourceSha256": "6957b50622c9e26e7296c1b47ea8653bc0d957e0a547de444e2ed96f0075a21a"
+      },
+      "artifact": "97cf797c3909d4716df59d676e7581cf90c5302d61d91b1428af39f4a925e8dd.gltf",
+      "triangles": 155,
+      "nominalSize": [
+        0.14694,
+        0.306844,
+        0.169571
+      ],
+      "placementLayers": [
+        "L0"
+      ],
+      "studio": {
+        "rendered": true,
+        "seconds": 3.348
+      },
+      "runtime": {
+        "L0": {
+          "size": [
+            0.14694021253114897,
+            0.30684379696546493,
+            0.16957106748870387
+          ],
+          "bottom": 8.000000288001926,
+          "kind": "opaque",
+          "alphaTest": [
+            0
+          ],
+          "pixels": [
+            {
+              "live": {
+                "changed": 4833,
+                "averageDelta": 93,
+                "box": [
+                  51,
+                  10,
+                  133,
+                  158
+                ]
+              },
+              "disabledMask": null,
+              "graphicsOK": true
+            },
+            {
+              "live": {
+                "changed": 3561,
+                "averageDelta": 102,
+                "box": [
+                  39,
+                  24,
+                  110,
+                  164
+                ]
+              },
+              "disabledMask": null,
+              "graphicsOK": true
+            }
+          ],
+          "draws": 1,
+          "triangles": 155,
+          "simpleMaterial": true,
+          "worldPigment": true,
+          "stand": true,
+          "surface": 8.000000114440917,
+          "layer": "L0",
+          "wet": false,
+          "farCulled": true,
+          "returns": true,
+          "seconds": 8.639
+        }
+      },
+      "technicalPass": true
+    },
+    {
+      "id": "qtn:nature:Grass_Wispy_Short",
+      "source": {
+        "archiveSha256": "e471872c817bb65187d7a7e6e4e6bdd5eb14b0d964e5e2e8504de04ec00613ec",
+        "author": "Quaternius",
+        "license": "CC0-1.0",
+        "licenseSha256": "120710e542c3ebaf83856c4eb55b4a1e680593b39302eba7fdc5d942dfe78c58",
+        "publisher": "https://github.com/rrfdth2-sys/WindStars/releases/download/asset-quaternius-nature-gltf-e471872c817b/WindStars_Quaternius_Nature_CC0_glTF.zip",
+        "sourceFiles": [
+          {
+            "bytes": 33605,
+            "sha256": "5d69048193b246a73c996b892607fb36c75d0c60afcb2dab8aa12de3c0b2d9bd",
+            "uri": "Grass.png"
+          },
+          {
+            "bytes": 25324,
+            "sha256": "c38f46e5a66ed3917fd45104effb914228d43d3724f4659416e1533dcd71776d",
+            "uri": "Grass_Wispy_Short.bin"
+          }
+        ],
+        "sourcePath": "glTF/Grass_Wispy_Short.gltf",
+        "sourceSetSha256": "c3e96566875810419f9545e8b501c87dcb7010b6c82ac6f9f92efc545691075b",
+        "sourceSha256": "3c1d3bdd332420e070abde72d73611d1f13acfbe027e26b2fb943f9bcbd6b1c5"
+      },
+      "artifact": "b26ae1b693b56ec0c76383c38102396515df7ae52c85bf1cc6be682c04bffa42.gltf",
+      "triangles": 494,
+      "nominalSize": [
+        0.383434,
+        0.310836,
+        0.350826
+      ],
+      "placementLayers": [
+        "L0"
+      ],
+      "studio": {
+        "rendered": true,
+        "seconds": 1.022
+      },
+      "runtime": {
+        "L0": {
+          "size": [
+            0.3834339269932485,
+            0.3108355884219076,
+            0.3508258468291672
+          ],
+          "bottom": 8.00000048664242,
+          "kind": "opaque",
+          "alphaTest": [
+            0
+          ],
+          "pixels": [
+            {
+              "live": {
+                "changed": 7236,
+                "averageDelta": 83,
+                "box": [
+                  0,
+                  21,
+                  148,
+                  167
+                ]
+              },
+              "disabledMask": null,
+              "graphicsOK": true
+            },
+            {
+              "live": {
+                "changed": 5956,
+                "averageDelta": 84,
+                "box": [
+                  20,
+                  19,
+                  167,
+                  159
+                ]
+              },
+              "disabledMask": null,
+              "graphicsOK": true
+            }
+          ],
+          "draws": 1,
+          "triangles": 494,
+          "simpleMaterial": true,
+          "worldPigment": true,
+          "stand": true,
+          "surface": 8.000000114440917,
+          "layer": "L0",
+          "wet": false,
+          "farCulled": true,
+          "returns": true,
+          "seconds": 6.192
+        }
+      },
+      "technicalPass": true
+    },
+    {
+      "id": "qtn:nature:Petal_1",
+      "source": {
+        "archiveSha256": "e471872c817bb65187d7a7e6e4e6bdd5eb14b0d964e5e2e8504de04ec00613ec",
+        "author": "Quaternius",
+        "license": "CC0-1.0",
+        "licenseSha256": "120710e542c3ebaf83856c4eb55b4a1e680593b39302eba7fdc5d942dfe78c58",
+        "publisher": "https://github.com/rrfdth2-sys/WindStars/releases/download/asset-quaternius-nature-gltf-e471872c817b/WindStars_Quaternius_Nature_CC0_glTF.zip",
+        "sourceFiles": [
+          {
+            "bytes": 444609,
+            "sha256": "5c531f2329c241c625aafd6cb769de29f33b480ef2a16491c2489f3c68e62a6a",
+            "uri": "Flowers.png"
+          },
+          {
+            "bytes": 528,
+            "sha256": "4f7bc6298a1a7b45f0a511da41aa21e02038b50fe463d685c0a510c077d67b87",
+            "uri": "Petal_1.bin"
+          }
+        ],
+        "sourcePath": "glTF/Petal_1.gltf",
+        "sourceSetSha256": "e413a45c78d83b3fc691bd62a6e04cb4d6a1d652033b42e2001288ecfed3f9ff",
+        "sourceSha256": "7ad38ef04b4f538a1b06f51edff848c1cebe21df23bfb642b172d98fec6ff7e5"
+      },
+      "artifact": "e36a68cc5972cbe95eba366abc362a6897554b4995e8ee6daed5a389f099476d.gltf",
+      "triangles": 13,
+      "nominalSize": [
+        0.30836,
+        0.163261,
+        0.304824
+      ],
+      "placementLayers": [
+        "L0"
+      ],
+      "studio": {
+        "rendered": true,
+        "seconds": 1.036
+      },
+      "runtime": {
+        "L0": {
+          "size": [
+            0.30836018302243673,
+            0.16326108642679316,
+            0.3048243181341377
+          ],
+          "bottom": 7.999999840220919,
+          "kind": "cutout",
+          "alphaTest": [
+            0.20000000298023224
+          ],
+          "pixels": [
+            {
+              "live": {
+                "changed": 6934,
+                "averageDelta": 86,
+                "box": [
+                  8,
+                  52,
+                  166,
+                  143
+                ]
+              },
+              "disabledMask": {
+                "changed": 8985,
+                "averageDelta": 88,
+                "box": [
+                  8,
+                  52,
+                  167,
+                  151
+                ]
+              },
+              "graphicsOK": true
+            },
+            {
+              "live": {
+                "changed": 7454,
+                "averageDelta": 83,
+                "box": [
+                  11,
+                  55,
+                  145,
+                  145
+                ]
+              },
+              "disabledMask": {
+                "changed": 7766,
+                "averageDelta": 84,
+                "box": [
+                  7,
+                  55,
+                  146,
+                  145
+                ]
+              },
+              "graphicsOK": true
+            }
+          ],
+          "draws": 1,
+          "triangles": 13,
+          "simpleMaterial": true,
+          "worldPigment": true,
+          "stand": true,
+          "surface": 8.000000114440917,
+          "layer": "L0",
+          "wet": false,
+          "farCulled": true,
+          "returns": true,
+          "seconds": 7.644
+        }
+      },
+      "technicalPass": true
+    },
+    {
+      "id": "qtn:nature:Mushroom_Common",
+      "source": {
+        "archiveSha256": "e471872c817bb65187d7a7e6e4e6bdd5eb14b0d964e5e2e8504de04ec00613ec",
+        "author": "Quaternius",
+        "license": "CC0-1.0",
+        "licenseSha256": "120710e542c3ebaf83856c4eb55b4a1e680593b39302eba7fdc5d942dfe78c58",
+        "publisher": "https://github.com/rrfdth2-sys/WindStars/releases/download/asset-quaternius-nature-gltf-e471872c817b/WindStars_Quaternius_Nature_CC0_glTF.zip",
+        "sourceFiles": [
+          {
+            "bytes": 23040,
+            "sha256": "e4cee9f2570505a172990a2754d52ed5775a4d75857a832fffa1b573e38a4051",
+            "uri": "Mushroom_Common.bin"
+          },
+          {
+            "bytes": 1208660,
+            "sha256": "e29eed2db831e44a29634fe25c62e9e31edf201e978a52912b9e5221ffd4a1f3",
+            "uri": "Mushrooms.png"
+          }
+        ],
+        "sourcePath": "glTF/Mushroom_Common.gltf",
+        "sourceSetSha256": "985fbcf206bd1f1f80eaeb59a6529188e2d387da23285517dcc6f15d0ffeede9",
+        "sourceSha256": "2088b39d92f2f6331f45e59a048d02814dcd8b22767b024f4d220143bc8339f4"
+      },
+      "artifact": "f824f98e5572571d2e3011272f83d0eea55064eceda54d5d0bc1182d0886b4bd.gltf",
+      "triangles": 880,
+      "nominalSize": [
+        0.405865,
+        0.333706,
+        0.560961
+      ],
+      "placementLayers": [
+        "L0"
+      ],
+      "studio": {
+        "rendered": true,
+        "seconds": 1.01
+      },
+      "runtime": {
+        "L0": {
+          "size": [
+            0.40586465302565244,
+            0.33370613455597997,
+            0.5609611638768968
+          ],
+          "bottom": 7.999999866134759,
+          "kind": "opaque",
+          "alphaTest": [
+            0
+          ],
+          "pixels": [
+            {
+              "live": {
+                "changed": 14419,
+                "averageDelta": 51,
+                "box": [
+                  0,
+                  0,
+                  167,
+                  163
+                ]
+              },
+              "disabledMask": null,
+              "graphicsOK": true
+            },
+            {
+              "live": {
+                "changed": 13330,
+                "averageDelta": 43,
+                "box": [
+                  3,
+                  11,
+                  167,
+                  160
+                ]
+              },
+              "disabledMask": null,
+              "graphicsOK": true
+            }
+          ],
+          "draws": 1,
+          "triangles": 880,
+          "simpleMaterial": true,
+          "worldPigment": true,
+          "stand": true,
+          "surface": 8.000000114440917,
+          "layer": "L0",
+          "wet": false,
+          "farCulled": true,
+          "returns": true,
+          "seconds": 6.597
+        }
+      },
+      "technicalPass": true
+    },
+    {
+      "id": "qtn:nature:RockPath_Square_Small_2",
+      "source": {
+        "archiveSha256": "e471872c817bb65187d7a7e6e4e6bdd5eb14b0d964e5e2e8504de04ec00613ec",
+        "author": "Quaternius",
+        "license": "CC0-1.0",
+        "licenseSha256": "120710e542c3ebaf83856c4eb55b4a1e680593b39302eba7fdc5d942dfe78c58",
+        "publisher": "https://github.com/rrfdth2-sys/WindStars/releases/download/asset-quaternius-nature-gltf-e471872c817b/WindStars_Quaternius_Nature_CC0_glTF.zip",
+        "sourceFiles": [
+          {
+            "bytes": 811732,
+            "sha256": "85a04abb2c136fee53b376daf3b7d7f96fdf3966de0258dff6fe2b24da792b23",
+            "uri": "PathRocks_Diffuse.png"
+          },
+          {
+            "bytes": 40636,
+            "sha256": "d73391a812afae83241489d690a74c1903785386f7e13d116a9b14772b5fe17b",
+            "uri": "RockPath_Square_Small_2.bin"
+          }
+        ],
+        "sourcePath": "glTF/RockPath_Square_Small_2.gltf",
+        "sourceSetSha256": "cd5a44d0da2c1995346f734f359b5a2e83741314898b09de9685042cb2321db1",
+        "sourceSha256": "a5b392f56c41e51b36c8ba9a01ec40f70b5093009733b97992c9efda480f0a83"
+      },
+      "artifact": "8023d28936f0d39fc2715fc6cf6dddb2ef766d0cea5b2dfdf5e35da1c5072f91.gltf",
+      "triangles": 559,
+      "nominalSize": [
+        0.833886,
+        0.125442,
+        0.811497
+      ],
+      "placementLayers": [
+        "L0"
+      ],
+      "studio": {
+        "rendered": true,
+        "seconds": 0.926
+      },
+      "runtime": {
+        "L0": {
+          "size": [
+            0.8338863327027752,
+            0.12544158517822623,
+            0.8114972695666722
+          ],
+          "bottom": 8.000000554930294,
+          "kind": "opaque",
+          "alphaTest": [
+            0
+          ],
+          "pixels": [
+            {
+              "live": {
+                "changed": 21277,
+                "averageDelta": 72,
+                "box": [
+                  0,
+                  0,
+                  167,
+                  145
+                ]
+              },
+              "disabledMask": null,
+              "graphicsOK": true
+            },
+            {
+              "live": {
+                "changed": 23488,
+                "averageDelta": 61,
+                "box": [
+                  0,
+                  0,
+                  167,
+                  158
+                ]
+              },
+              "disabledMask": null,
+              "graphicsOK": true
+            }
+          ],
+          "draws": 1,
+          "triangles": 559,
+          "simpleMaterial": true,
+          "worldPigment": true,
+          "stand": true,
+          "surface": 8.000000114440917,
+          "layer": "L0",
+          "wet": false,
+          "farCulled": true,
+          "returns": true,
+          "seconds": 6.016
+        }
+      },
+      "technicalPass": true
+    },
+    {
+      "id": "kaykit:resource-bits:Wood_Planks_Stack_Small",
+      "source": {
+        "archiveSha256": "7056f1310896a4612a67703fd6d5af389fcccdeb46df0a89e2322aa8e3bcfcf7",
+        "author": "Kay Lousberg",
+        "license": "CC0-1.0",
+        "licenseSha256": "cfeda9f60f4c03bb8b342ab4448c944ea5dccc84cd697b4b8eaedcdaa46fcc34",
+        "publisher": "https://kaylousberg.itch.io/resource-bits",
+        "sourceFiles": [
+          {
+            "bytes": 15376,
+            "sha256": "e7718185294ffa144582e8df5e0c3cb0d9e23e7d175adb1c2d935e66428a728c",
+            "uri": "Wood_Planks_Stack_Small.bin"
+          },
+          {
+            "bytes": 25730,
+            "sha256": "62a252aba7bc9382effe48d93b976605d8fa70a3a40af7fc52362f5ca89c135b",
+            "uri": "resource_bits_texture.png"
+          }
+        ],
+        "sourcePath": "KayKit_ResourceBits_1.0_FREE/Assets/gltf/Wood_Planks_Stack_Small.gltf",
+        "sourceSetSha256": "359e8a782ac04307d62a2aeee1ee2bd68118c6009141fc8f50cfe9e4e2af7421",
+        "sourceSha256": "40919a583027b72239cb23b86d6560799d24ece07d988bd8c84490c3fc4be212"
+      },
+      "artifact": "5c1e04a870a86c88d6f11832d9b1bf4710aa1bcdcd89baccfc16484aca17fe3b.gltf",
+      "triangles": 248,
+      "nominalSize": [
+        0.439988,
+        0.16806,
+        0.832
+      ],
+      "placementLayers": [
+        "L-1"
+      ],
+      "studio": {
+        "rendered": true,
+        "seconds": 1.045
+      },
+      "runtime": {
+        "L-1": {
+          "size": [
+            0.4399876218579948,
+            0.16805989602676163,
+            0.8319999818801875
+          ],
+          "bottom": -6.000000060670928,
+          "kind": "opaque",
+          "alphaTest": [
+            0
+          ],
+          "pixels": [
+            {
+              "live": {
+                "changed": 18486,
+                "averageDelta": 77,
+                "box": [
+                  1,
+                  1,
+                  167,
+                  148
+                ]
+              },
+              "disabledMask": null,
+              "graphicsOK": true
+            },
+            {
+              "live": {
+                "changed": 18804,
+                "averageDelta": 61,
+                "box": [
+                  0,
+                  0,
+                  167,
+                  155
+                ]
+              },
+              "disabledMask": null,
+              "graphicsOK": true
+            }
+          ],
+          "draws": 1,
+          "triangles": 248,
+          "simpleMaterial": true,
+          "worldPigment": true,
+          "stand": true,
+          "surface": -5.999999885559082,
+          "layer": "L-1",
+          "wet": false,
+          "farCulled": true,
+          "returns": true,
+          "seconds": 3.475
+        }
+      },
+      "technicalPass": true
+    },
+    {
+      "id": "kaykit:dungeon:bottle_B_brown",
+      "source": {
+        "archiveSha256": "6acb859d1aefae074f937d1e6f13656a7312b2bdb6d9f1232ebdade8d93d6a1c",
+        "author": "Kay Lousberg",
+        "license": "CC0-1.0",
+        "licenseSha256": "3ad9bfddc7e218841ee558f6c462369230021192183a29e5ed1793942c752290",
+        "publisher": "https://kaylousberg.itch.io/kaykit-dungeon-pack",
+        "sourceFiles": [
+          {
+            "bytes": 7744,
+            "sha256": "5cd64395bdd1140a15f21150135bc8efbcd07c7581cfecaf14bdd3759731524f",
+            "uri": "bottle_B_brown.bin"
+          },
+          {
+            "bytes": 17047,
+            "sha256": "ceb331d6ed53273da5e26808560bca8496f8f6ebc12d83b570c0e317560f1d03",
+            "uri": "dungeon_texture.png"
+          }
+        ],
+        "sourcePath": "KayKit_Dungeon_Pack_1.1_FREE/Assets/gltf/bottle_B_brown.gltf",
+        "sourceSetSha256": "00a06092303deecfd3caf3779de53f06d55f25a327dbf3c4eab14677c79396e7",
+        "sourceSha256": "ee00907854ffa4e4b45bcfa4ce9401053dc136e81f052dab028ef920afcfc403"
+      },
+      "artifact": "ee60dcd69914cb94d86e6fc11e9829ed19e982b59f5e779eabf23e8713784267.gltf",
+      "triangles": 144,
+      "nominalSize": [
+        0.237685,
+        0.380857,
+        0.237685
+      ],
+      "placementLayers": [
+        "L-1"
+      ],
+      "studio": {
+        "rendered": true,
+        "seconds": 0.992
+      },
+      "runtime": {
+        "L-1": {
+          "size": [
+            0.23768452503267667,
+            0.3808566939851996,
+            0.23768452503267667
+          ],
+          "bottom": -6.00000036738812,
+          "kind": "opaque",
+          "alphaTest": [
+            0
+          ],
+          "pixels": [
+            {
+              "live": {
+                "changed": 11950,
+                "averageDelta": 124,
+                "box": [
+                  34,
+                  0,
+                  136,
+                  167
+                ]
+              },
+              "disabledMask": null,
+              "graphicsOK": true
+            },
+            {
+              "live": {
+                "changed": 10258,
+                "averageDelta": 117,
+                "box": [
+                  37,
+                  5,
+                  133,
+                  167
+                ]
+              },
+              "disabledMask": null,
+              "graphicsOK": true
+            }
+          ],
+          "draws": 1,
+          "triangles": 144,
+          "simpleMaterial": true,
+          "worldPigment": true,
+          "stand": true,
+          "surface": -5.999999885559082,
+          "layer": "L-1",
+          "wet": false,
+          "farCulled": true,
+          "returns": true,
+          "seconds": 1.836
+        }
+      },
+      "technicalPass": true
+    },
+    {
+      "id": "kaykit:resource-bits:Silver_Nuggets",
+      "source": {
+        "archiveSha256": "7056f1310896a4612a67703fd6d5af389fcccdeb46df0a89e2322aa8e3bcfcf7",
+        "author": "Kay Lousberg",
+        "license": "CC0-1.0",
+        "licenseSha256": "cfeda9f60f4c03bb8b342ab4448c944ea5dccc84cd697b4b8eaedcdaa46fcc34",
+        "publisher": "https://kaylousberg.itch.io/resource-bits",
+        "sourceFiles": [
+          {
+            "bytes": 26288,
+            "sha256": "a1f991c00082c2696d6d6dfb19b6a71f654963fe42868f56f09b5b1690e3edef",
+            "uri": "Silver_Nuggets.bin"
+          },
+          {
+            "bytes": 25730,
+            "sha256": "62a252aba7bc9382effe48d93b976605d8fa70a3a40af7fc52362f5ca89c135b",
+            "uri": "resource_bits_texture.png"
+          }
+        ],
+        "sourcePath": "KayKit_ResourceBits_1.0_FREE/Assets/gltf/Silver_Nuggets.gltf",
+        "sourceSetSha256": "5d21b635f8ac552f92df8861ed73129d12e6ae03aab37b01f9036f419895c8bb",
+        "sourceSha256": "648ddfbcc716739148170d6f099ffb0937752930823ab5d01d2edae36106680e"
+      },
+      "artifact": "8d1821248c43bae16c127b99e889f5c6f966c1737d8c90cfcbdbc2533ec23f10.gltf",
+      "triangles": 360,
+      "nominalSize": [
+        0.603726,
+        0.308687,
+        0.552572
+      ],
+      "placementLayers": [
+        "L-1"
+      ],
+      "studio": {
+        "rendered": true,
+        "seconds": 1.023
+      },
+      "runtime": {
+        "L-1": {
+          "size": [
+            0.603726090698018,
+            0.30868717026195824,
+            0.5525719022724616
+          ],
+          "bottom": -6.000000171905654,
+          "kind": "opaque",
+          "alphaTest": [
+            0
+          ],
+          "pixels": [
+            {
+              "live": {
+                "changed": 19543,
+                "averageDelta": 43,
+                "box": [
+                  0,
+                  0,
+                  167,
+                  167
+                ]
+              },
+              "disabledMask": null,
+              "graphicsOK": true
+            },
+            {
+              "live": {
+                "changed": 16159,
+                "averageDelta": 42,
+                "box": [
+                  0,
+                  0,
+                  167,
+                  131
+                ]
+              },
+              "disabledMask": null,
+              "graphicsOK": true
+            }
+          ],
+          "draws": 1,
+          "triangles": 360,
+          "simpleMaterial": true,
+          "worldPigment": true,
+          "stand": true,
+          "surface": -5.999999885559082,
+          "layer": "L-1",
+          "wet": false,
+          "farCulled": true,
+          "returns": true,
+          "seconds": 1.786
+        }
+      },
+      "technicalPass": true
+    }
+  ]
+}
