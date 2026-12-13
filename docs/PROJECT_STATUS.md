@@ -2,6 +2,17 @@
 
 ## 最新跨会话交接 · 2026-12-13（优先于下文历史）
 
+### 新会话接管核查 · 2026-12-13 23:20 后（UTC+8）
+
+管理 AI 已读取 CODEX_START_HERE.md 与本总账，核对 GitHub 远端分支列表：原交接备份 `67b1499ec75c2609212d875c0f38515ced799598` 与当时 handoff HEAD 一致；S6-B `3ef2388668846111c0e00629db7652bfa9cb35ce`、E10-B `46178db35b4f505d021cde3bd9904b468315a661`、S5-A `52dd350a06e0c8bbf38215474c9655033882e0f9`、R01 `aaaa1feb06e1b23ca7933b0d38a1d8eb3b0d19c7` 均与下表一致。main/develop 同为 `f5043d1a79cc72edb401c28019b2d764f6d089e4`；不把它们误认为正式 B12。未发现 S8-A/DLC-01-A 独立远端分支，外部交付仍 UNKNOWN。
+
+- S6-B：读取 `checks/s6b/strict-pass.txt`、`west-pass.txt`、`SHA256SUMS.txt` 及 `docs/S6B_PRODUCTION_PLAN.md`，已有日志 PASS：37,096 探针、3019 合法点/965 负例、1796 面一致；三份 ZIP 哈希与下文记录一致。继续前确认 Dot/本地工作树，下一候选干层 A；全域、默认启用及 Android 尚未完成。
+- E10-B：读取 `docs/E10B_ASSET_PRODUCTION.md`、`checks/e10b/bring-your-own-pack.txt`；已有日志 PASS：531 原库存规范化和真实渲染（生产文档记载），原生 Resource Bits 76 写入、重导 76 复用、CLI/工坊产物一致及异常隔离；正式仍为 E09 原 15 适配件。下一步审核材质、尺度、LOD、碰撞、预算，再用已批准小批走通工坊→地图→游戏。
+- S5-A：读取 `docs/S5_A_HANDOFF.md`、`design/s5/checks.txt`；已有离线合成增量/续传、SQLite 提交前后退出及磁盘满回滚、冻结 V1 兼容 PASS。真实 IndexedDB、V2 签名/CDN、区域挂载及安卓 NOT RUN；影子 profile 阶段仍需用户授权。
+- R01：读取 `docs/R01_OFFICIAL_CONTINUITY.md` 与 `checks/r01/OFFICIAL_B12_SIGNED_RECEIPT.txt`；既有验签回执 PASS，B12 APK SHA-256 `faee1e6fa922f26024f7e824482d5845504f6eebec4854b3c8288c0d0e8808ae`，包名/证书保持，后续版本码至少 13。真机安装、迁档、重开、覆盖未确认。
+
+本次仅远端文件和证据核查，管理 AI 独立测试 NOT RUN，未取得二进制实物、其他 AI 当前会话状态或本地未推送改动；不重复派发、不修改游戏代码、不合并、不签发。恢复位置仍为下表各自分支；六元素及雪山 DLC 原分工保持。先确认已有工作占用再推进，S5 下一阶段单独授权。此次记录只更新 handoff 总账。
+
 用户决定保留旧对话并新开窗口。继续 WindStars 原创日式幻想观景与自由探索，不重策划、不重复开发。下一窗口优先核对 GitHub 实际 HEAD、Dot/各 AI 已有交付及本地未提交工作，按任务所属分支恢复。以下为本次远端核查快照，非实时 Agent 状态。
 
 | 任务 | 固定断点与恢复入口 | 状态 / 下一步 |
