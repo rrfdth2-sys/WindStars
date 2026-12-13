@@ -25,7 +25,7 @@ assert.equal(decision.batch,proof.label);
 assert(proof.reviewOnly&&proof.oneStudioBoot===1&&proof.oneRuntimeBoot===1);
 const digest=sha(readFileSync(proofFile));
 const raster=rasterEvidence?js(rasterEvidence):null;
-if(raster)assert.equal(raster.schema,"windstars.e10b.mask-visual-review.1");
+if(raster)assert(["windstars.e10b.mask-visual-review.1","windstars.e10b.pbr-visual-review.1"].includes(raster.schema));
 const rasterSHA=raster?sha(readFileSync(rasterEvidence)):null;
 const staged=js(join(stage,"stage.json"));
 assert.equal(staged.batch,decision.batch);
@@ -46,17 +46,20 @@ for(const item of decision.promote){
   assert(live.stand&&!live.wet&&live.farCulled&&live.returns&&live.worldPigment);
   assert(live.pixels.every(v=>v.graphicsOK&&v.live.changed>=8));
  }
- const masks=row.textures.filter(t=>t.policyVersion==="windstars.e10b.textures.mask-coverage.1");
- if(masks.length){
+ const adaptedMap=row.textures.filter(t=>t.policyVersion);
+ if(adaptedMap.length){
+  const pbr=adaptedMap.some(t=>t.policyVersion==="windstars.e10b.textures.opaque-pbr.1");
+  assert.equal(raster?.schema,pbr?"windstars.e10b.pbr-visual-review.1":"windstars.e10b.mask-visual-review.1");
+  if(pbr)assert(item.layers.every(l=>res.runtime[l].pbrMaps),"native rendered material did not keep all three source channels");
   const measured=raster?.records.find(q=>q.id===item.id);
   assert(measured?.passesRasterAppearanceGate&&measured.renderAlphaIou>=.98&&measured.foregroundMeanRgbDelta<=10,
-    "Mask filter needs its bounded visible same-camera result: "+item.id);
+    "Mapped texture filter needs its bounded visible same-camera result: "+item.id);
   assert.deepEqual(measured.textures,row.textures);
  }
  approved.add(item.id);
  const {geometrySha256,normalizedGeometrySha256,sourcePreviewSha256,...kept}=row;
  added.push({...kept,layers:item.layers,approval:{scope:item.placementRule,desktopProofSha256:digest,
-    runtimeVersion:"e10b-approved.1",mapUse:"isolated fixture only",artDecision:item.art,...(masks.length?{textureProofSha256:rasterSHA}:{})}});
+    runtimeVersion:"e10b-approved.1",mapUse:"isolated fixture only",artDecision:item.art,...(adaptedMap.length?{textureProofSha256:rasterSHA}:{})}});
 }
 assert(added.length>0);
 for(const row of proof.checks)assert(approved.has(row.id)!==Object.hasOwn(decision.hold,row.id),

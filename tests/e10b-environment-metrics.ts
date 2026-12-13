@@ -9,7 +9,17 @@ export function surfaceAppearance(scene:T.Scene,camera:T.PerspectiveCamera,rende
  if(!meshes.length)throw Error("Runtime did not place actual mesh: "+model);
  root.updateMatrixWorld(true);
  const dimensions=new T.Box3();
- meshes.forEach(m=>dimensions.expandByObject(m,true));
+ // The stock InstancedMesh AABB is conservative under rotated local meshes.
+ // For audit dimensions use world-transformed referenced vertices instead.
+ const instance=new T.Matrix4(),world=new T.Matrix4(),point=new T.Vector3();
+ for(const m of meshes){
+   const pos=m.geometry.attributes.position, index=m.geometry.index;
+   for(let i=0;i<m.count;i++){
+     m.getMatrixAt(i,instance);world.multiplyMatrices(m.matrixWorld,instance);
+     for(let j=0;j<(index?.count??pos.count);j++)
+       dimensions.expandByPoint(point.fromBufferAttribute(pos,index?index.getX(j):j).applyMatrix4(world));
+   }
+ }
  const size=dimensions.getSize(new T.Vector3()),across=Math.max(...reported);
  const center=new T.Vector3(...pose);
  center.y+=reported[1]*.45;
@@ -70,7 +80,9 @@ export function surfaceAppearance(scene:T.Scene,camera:T.PerspectiveCamera,rende
   }
  }
  const triangles=meshes.reduce((n,m)=>n+(m.geometry.index?.count??m.geometry.attributes.position.count)/3,0);
- return {size:size.toArray(),bottom:dimensions.min.y,kind,alphaTest:original,pixels:views,draws:meshes.length,triangles,
+ return {size:size.toArray(),bounds:{min:dimensions.min.toArray(),max:dimensions.max.toArray()},bottom:dimensions.min.y,kind,alphaTest:original,pixels:views,draws:meshes.length,triangles,
   simpleMaterial:mats.every(m=>m.opacity===1&&!m.transparent),
-  actualSample,worldPigment:mats.every(m=>m.customProgramCacheKey().includes("pigment"))};
+  actualSample,pbrMaps:mats.every(m=>m instanceof T.MeshStandardMaterial&&
+      !!m.map&&!!m.normalMap&&!!m.roughnessMap&&!!m.metalnessMap&&m.metalnessMap===m.roughnessMap),
+  worldPigment:mats.every(m=>m.customProgramCacheKey().includes("pigment"))};
 }

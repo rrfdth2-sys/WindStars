@@ -1,0 +1,67 @@
+{
+  "schema": "windstars.e10b.rolling-delivery.1",
+  "priorApproved": 22,
+  "approved": [
+    "qtn:village:Prop_Brick1",
+    "qtn:village:Prop_ExteriorBorder_Corner",
+    "qtn:village:Prop_ExteriorBorder_Straight1"
+  ],
+  "actuallyUsedByOfficialMap": 0,
+  "totalE10BApproved": 25,
+  "testedReady": 6,
+  "holds": {
+    "qtn:village:Prop_Brick2": "虽然运行和材质通过，但与已选散石轮廓同类，实际图中只用一个基准避免冗余。",
+    "qtn:village:Prop_Brick3": "虽材质和轮廓没问题，不加同色重复候选；桥、墙体等用途需要另外明确设计。",
+    "qtn:village:Prop_ExteriorBorder_Straight2": "实测侧光差量低且实体轮廓与一号相似，批准直、角各一件足够，其余先保留。"
+  },
+  "seconds": {
+    "compile": 0.66,
+    "studio": 12.223,
+    "runtime": 45.676,
+    "total": 59.392
+  },
+  "proofSha256": "0747cb248f0a220eb2e608ce400d4af629170248882b1c5a117ade748e78edf7",
+  "patch": {
+    "studioPreviewOnly": true,
+    "objects": 60,
+    "reused": 51,
+    "added": 9,
+    "addedBytes": 608719
+  },
+  "identicalRepeat": {
+    "studioPreviewOnly": true,
+    "objects": 60,
+    "reused": 60,
+    "added": 0,
+    "addedBytes": 0
+  },
+  "areas": [
+    {
+      "id": "approved-proof-L0",
+      "ids": [
+        "qtn:village:Prop_Brick1",
+        "qtn:village:Prop_ExteriorBorder_Corner",
+        "qtn:village:Prop_ExteriorBorder_Straight1"
+      ],
+      "instances": 3,
+      "triangles": 142,
+      "solidMeshTriangles": 0,
+      "upperDraws": 3,
+      "colliders": 0,
+      "bytes": 608719,
+      "gpuBaseTextureBytes": 3145728,
+      "objects": [
+        "177969b8b278fe10a565c1e60f3f55f73bdff018211c0e079e09ad83840a44b1.png",
+        "336d4110e55f663690cd5ef1c1ac2f109f7383ee36f86ca21d3067b0234453f8.bin",
+        "4ab322158fe5892bf1a5f2fe7f8ffaadf232588db173bfa6dd39a2f7f49783dd.bin",
+        "5108b7957be6100d7ba82cc396993c468e548f7ee2ff86b4344b20a0a0241d61.gltf",
+        "52ff3ed19c90618ccb5d3e413b25d315a6227a2402b108d1826714716ef5d55c.gltf",
+        "5543d3dd0ecdf809d5d510ff9c3c9aba5225596e7ec5160bec1f126b096982c4.png",
+        "ac181b7bf32bc225d07827e440cd8ea059695947a2d2e148f35862d7d58ab19a.gltf",
+        "d0a101b7ef778344f3d942c80c61b5bd4b2eb79d92c575842ed97b2b2d2109e1.bin",
+        "d4cd61f2eebf0c2dfed03ab4f2bdf23f2c7ff9ae3e7f52363a8ae8be19bdb584.png"
+      ]
+    }
+  ],
+  "evidence": "isolated Studio V2 + WebGL game only; no Android or official map changes"
+}

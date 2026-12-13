@@ -8,6 +8,7 @@ Run from the source checkout with a local CHROMIUM setting as needed.
 import argparse
 import hashlib
 import json
+import re
 from pathlib import Path
 import shutil
 import subprocess
@@ -19,8 +20,12 @@ def put(p,data):p.write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n",e
 def run(stage,recipe,out,revision):
     q=read(recipe)
     assert q["schema"]=="windstars.e10b.cohort-fixture.1"
-    stage_rows={p["id"]:p for p in read(stage/"stage.json")["rows"]}
+    raw_stage=read(stage/"stage.json")
+    stage_rows={p["id"]:p for p in raw_stage["rows"]}
+    assert revision=="HEAD" or re.fullmatch(r"[a-f0-9]{7,40}",revision),"expected an exact source revision"
     assert 2<len(q["rows"])<=12 and len(set(p["id"] for p in q["rows"]))==len(q["rows"])
+    if sum(p["id"] in stage_rows for p in q["rows"])<2:
+        raise ValueError("at least two eligible assets are required for a shared live fixture; inspect the staged quarantine rows")
     out.mkdir(parents=True,exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="proof-only-",dir=out) as name:
         path=Path(name)

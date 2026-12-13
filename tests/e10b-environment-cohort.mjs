@@ -8,7 +8,7 @@ import { loadForge } from "../tools/forge-loader.mjs";
 import { planApproved,fromStage } from "../tools/e10b-build.mjs";
 const [fixture,base,cache,out]=process.argv.slice(2);
 const started=performance.now();
-const {rows,label="environment",captureIdSamples=false,gameViewport=[1110,650]}=JSON.parse(readFileSync(fixture));
+const {rows,label="environment",captureIdSamples=false,gameViewport=[1110,650],joints=[]}=JSON.parse(readFileSync(fixture));
 assert(gameViewport.length===2&&gameViewport.every((v,i)=>Number.isSafeInteger(v)&&v>=(i?450:760)&&v<=1400));
 assert(rows.every(q=>typeof q.id==="string"&&q.layers.every(l=>["L0","L-1"].includes(l))));
 assert(rows.length>2&&rows.length<=12);
@@ -107,7 +107,9 @@ await withBrowser(async(page)=>{
     },{id,at,region:region.id,size:q.art.dimensions.size,near:q.art.lod.near,captureIdSamples});
     assert(res.layer===at[3]&&!res.wet&&res.stand&&Math.abs(res.surface-at[1])<.12,id);
     assert(res.draws===q.art.primitiveDraws&&res.triangles===q.art.triangles&&res.worldPigment&&res.simpleMaterial&&res.farCulled&&res.returns,id);
-    assert(res.size.every((u,i)=>Math.abs(u-q.art.dimensions.size[i])<.003));
+    assert(res.size.every((u,i)=>Math.abs(u-q.art.dimensions.size[i])<.003),
+      "true vertex bounds vs staged "+JSON.stringify([res.size,q.art.dimensions.size]));
+    if(q.spec.requirePbr)assert(res.pbrMaps,"the game did not retain decoded normal + packed metal/rough maps");
     assert(res.pixels.every(x=>x.graphicsOK&&x.live.changed>=8),"actual pixels not visible");
     if(res.kind==="cutout") {
       const varying=res.pixels.some(v=>v.disabledMask.changed>v.live.changed*1.03&&v.disabledMask.changed-v.live.changed>12);
@@ -140,11 +142,20 @@ await withBrowser(async(page)=>{
  assert(network.length===pack.objects.length,"duplicate source binaries requested on area transfer");
  runtimeMs=performance.now()-t;
 },{isMobile:false,hasTouch:false,viewport:{width:gameViewport[0],height:gameViewport[1]}});
+const jointsResult=joints.map(({layer,left,right})=>{
+ const a=runtime[left]?.[layer]?.bounds,b=runtime[right]?.[layer]?.bounds;
+ assert(a&&b,"the two actual game instances did not independently pass");
+ const gap=b.min[0]-a.max[0],spanY=Math.max(Math.abs(b.max[1]-a.max[1]),Math.abs(b.min[1]-a.min[1])),
+    spanZ=Math.max(Math.abs(b.max[2]-a.max[2]),Math.abs(b.min[2]-a.min[2]));
+ assert(Math.abs(gap)<.003&&spanY<.003&&spanZ<.003,
+        "decor trims are not physically aligned in the rendered world");
+ return {left,right,layer,gap,spanY,spanZ,collider:false,proves:"visual-only measured seam, never load-bearing or navigable"};
+});
 const report={schema:"windstars.e10b.environment-fixture.1",reviewOnly:true,label,territory:"level dry example regions; no aquatic or official map",
 oneStudioBoot:1,oneRuntimeBoot:1,projectSha256:sha(JSON.stringify(data)),hold,
 seconds:{compile:+(compileMs/1000).toFixed(3),studio:+(studioMs/1000).toFixed(3),runtime:+(runtimeMs/1000).toFixed(3),
   total:+((performance.now()-started)/1000).toFixed(3)},
-memory,pack:{areas:pack.areas,objects:pack.objects.length,bytes:pack.releaseBytes},
+memory,joints:jointsResult,pack:{areas:pack.areas,objects:pack.objects.length,bytes:pack.releaseBytes},
 checks:active.map(({spec:q,art:r})=>({id:q.id,source:r.source,artifact:r.model.path,triangles:r.triangles,nominalSize:r.dimensions.size,
  placementLayers:q.layers,studio:studio[q.id],runtime:runtime[q.id],technicalPass:!!studio[q.id]&&q.layers.every(l=>runtime[q.id]?.[l])}))};
 writeFileSync(join(out,"environment-fixture-proof.json"),JSON.stringify(report,null,2)+"\n");

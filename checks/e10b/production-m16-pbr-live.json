@@ -1,0 +1,802 @@
+{
+  "schema": "windstars.e10b.environment-fixture.1",
+  "reviewOnly": true,
+  "label": "village-pbr-trim-01",
+  "territory": "level dry example regions; no aquatic or official map",
+  "oneStudioBoot": 1,
+  "oneRuntimeBoot": 1,
+  "projectSha256": "4d81628dd8872885f5e3ef83c094c4be1ccd9cae874db69cafbf20be28ea1e05",
+  "hold": [],
+  "seconds": {
+    "compile": 0.66,
+    "studio": 12.223,
+    "runtime": 45.676,
+    "total": 59.392
+  },
+  "memory": {
+    "e10b-dry-bank": {
+      "state": {
+        "id": "e10b-dry-bank",
+        "assets": 6,
+        "instances": 6,
+        "draws": 6,
+        "fixed": 0,
+        "status": "active"
+      },
+      "pool": {
+        "residentModelPrototypes": 6,
+        "residentObjectBytes": 622362,
+        "gpuTextureObjects": 3
+      }
+    }
+  },
+  "joints": [
+    {
+      "left": "qtn:village:Prop_ExteriorBorder_Corner",
+      "right": "qtn:village:Prop_ExteriorBorder_Straight1",
+      "layer": "L0",
+      "gap": 0.000002534389494712741,
+      "spanY": 0,
+      "spanZ": 6.684558684355579e-9,
+      "collider": false,
+      "proves": "visual-only measured seam, never load-bearing or navigable"
+    }
+  ],
+  "pack": {
+    "areas": [
+      {
+        "id": "e10b-dry-bank",
+        "ids": [
+          "qtn:village:Prop_Brick1",
+          "qtn:village:Prop_Brick2",
+          "qtn:village:Prop_Brick3",
+          "qtn:village:Prop_ExteriorBorder_Corner",
+          "qtn:village:Prop_ExteriorBorder_Straight1",
+          "qtn:village:Prop_ExteriorBorder_Straight2"
+        ],
+        "instances": 6,
+        "triangles": 378,
+        "solidMeshTriangles": 0,
+        "upperDraws": 6,
+        "colliders": 0,
+        "bytes": 622362,
+        "gpuBaseTextureBytes": 3145728,
+        "objects": [
+          "177969b8b278fe10a565c1e60f3f55f73bdff018211c0e079e09ad83840a44b1.png",
+          "2a7f5b81e32b72a97ba78fa15422e0b37a7b6ab3d6504baf715d4e58a061fced.gltf",
+          "336d4110e55f663690cd5ef1c1ac2f109f7383ee36f86ca21d3067b0234453f8.bin",
+          "4ab322158fe5892bf1a5f2fe7f8ffaadf232588db173bfa6dd39a2f7f49783dd.bin",
+          "5108b7957be6100d7ba82cc396993c468e548f7ee2ff86b4344b20a0a0241d61.gltf",
+          "52ff3ed19c90618ccb5d3e413b25d315a6227a2402b108d1826714716ef5d55c.gltf",
+          "5543d3dd0ecdf809d5d510ff9c3c9aba5225596e7ec5160bec1f126b096982c4.png",
+          "86a0b05bc38513a1d381170ee541f2d9ea0bc726f42eb317820f3dbfc2ae1940.bin",
+          "abf2c9055884e708bcbb3a8663e32c851f804312be85ba4f53ba2b9137274dee.bin",
+          "ac181b7bf32bc225d07827e440cd8ea059695947a2d2e148f35862d7d58ab19a.gltf",
+          "cfac44667692361f46b9c73c7faeb421d0c77ba70f1275df88352850018cb8e8.bin",
+          "d0a101b7ef778344f3d942c80c61b5bd4b2eb79d92c575842ed97b2b2d2109e1.bin",
+          "d4cd61f2eebf0c2dfed03ab4f2bdf23f2c7ff9ae3e7f52363a8ae8be19bdb584.png",
+          "f66743a20de941cb2cb5a25a703e3bc5c3116150df9bd68dbbf905a9a2db446e.gltf",
+          "f67cdbae431fb2f9f004476f1e648a90a49ca59e75dda4a3696c44cd92ea27eb.gltf"
+        ]
+      }
+    ],
+    "objects": 15,
+    "bytes": 622362
+  },
+  "checks": [
+    {
+      "id": "qtn:village:Prop_Brick1",
+      "source": {
+        "archiveSha256": "1ba882b4db12cad92d6f56fa8e56378b89b02a3f69631ffefe5370b21dde1f60",
+        "author": "Quaternius",
+        "license": "CC0-1.0",
+        "licenseSha256": "ec6fd5004514cb0515a7dc1065f474644d31698861597b32e1745945ffec71de",
+        "publisher": "https://github.com/rrfdth2-sys/WindStars/releases/download/asset-quaternius-medieval-village-gltf-e60dea67c10f/WindStars_Quaternius_Medieval_Village_CC0_glTF.zip",
+        "sourceFiles": [
+          {
+            "bytes": 3272,
+            "sha256": "4ab322158fe5892bf1a5f2fe7f8ffaadf232588db173bfa6dd39a2f7f49783dd",
+            "uri": "Prop_Brick1.bin"
+          },
+          {
+            "bytes": 1908835,
+            "sha256": "aa571cd612091a8f4c95393f8f938bd6e5d47a8cdfd9c896b60a4b37903e2c7c",
+            "uri": "T_RockTrim_BaseColor.png"
+          },
+          {
+            "bytes": 3925938,
+            "sha256": "f93f82f7e69aa0bf1900f8ab3f252390f091b771f0b84a345c5fefb0f0155cd3",
+            "uri": "T_RockTrim_Normal.png"
+          },
+          {
+            "bytes": 1625807,
+            "sha256": "5287dd9a4e9fb7423af8d8440a8de8bdb8910f9f37ba148f619a6eddf58d5bc8",
+            "uri": "T_RockTrim_ORM.png"
+          }
+        ],
+        "sourcePath": "glTF/Prop_Brick1.gltf",
+        "sourceSetSha256": "3dbf7db3a001fc0e2067ae24e7f621a730de36a6613ed29dd0f8cbbd949e2ffb",
+        "sourceSha256": "7930b8037d1b50c3510eff18bf902417b799fde476f90d3babca9e03cdb83e0b"
+      },
+      "artifact": "5108b7957be6100d7ba82cc396993c468e548f7ee2ff86b4344b20a0a0241d61.gltf",
+      "triangles": 108,
+      "nominalSize": [
+        0.30416,
+        0.183065,
+        0.220146
+      ],
+      "placementLayers": [
+        "L0"
+      ],
+      "studio": {
+        "rendered": true,
+        "seconds": 3.07
+      },
+      "runtime": {
+        "L0": {
+          "size": [
+            0.30415979220563827,
+            0.18306493719564365,
+            0.22014603853145331
+          ],
+          "bounds": {
+            "min": [
+              42.09792108735039,
+              8.000000063111184,
+              183.88992918670382
+            ],
+            "max": [
+              42.40208087955603,
+              8.183065000306827,
+              184.11007522523528
+            ]
+          },
+          "bottom": 8.000000063111184,
+          "kind": "opaque",
+          "alphaTest": [
+            0
+          ],
+          "pixels": [
+            {
+              "live": {
+                "changed": 14090,
+                "averageDelta": 82,
+                "box": [
+                  11,
+                  26,
+                  158,
+                  138
+                ]
+              },
+              "disabledMask": null,
+              "graphicsOK": true
+            },
+            {
+              "live": {
+                "changed": 12012,
+                "averageDelta": 58,
+                "box": [
+                  17,
+                  25,
+                  156,
+                  140
+                ]
+              },
+              "disabledMask": null,
+              "graphicsOK": true
+            }
+          ],
+          "draws": 1,
+          "triangles": 108,
+          "simpleMaterial": true,
+          "pbrMaps": true,
+          "worldPigment": true,
+          "stand": true,
+          "surface": 8.000000114440917,
+          "layer": "L0",
+          "wet": false,
+          "farCulled": true,
+          "returns": true,
+          "actualSampleSha256": "7531f1c9ce4f0eb993ead9dbd3cb1fb866bb1082874a3868b9cdaf5c607d8e57",
+          "seconds": 7.57
+        }
+      },
+      "technicalPass": true
+    },
+    {
+      "id": "qtn:village:Prop_Brick2",
+      "source": {
+        "archiveSha256": "1ba882b4db12cad92d6f56fa8e56378b89b02a3f69631ffefe5370b21dde1f60",
+        "author": "Quaternius",
+        "license": "CC0-1.0",
+        "licenseSha256": "ec6fd5004514cb0515a7dc1065f474644d31698861597b32e1745945ffec71de",
+        "publisher": "https://github.com/rrfdth2-sys/WindStars/releases/download/asset-quaternius-medieval-village-gltf-e60dea67c10f/WindStars_Quaternius_Medieval_Village_CC0_glTF.zip",
+        "sourceFiles": [
+          {
+            "bytes": 3028,
+            "sha256": "cfac44667692361f46b9c73c7faeb421d0c77ba70f1275df88352850018cb8e8",
+            "uri": "Prop_Brick2.bin"
+          },
+          {
+            "bytes": 1908835,
+            "sha256": "aa571cd612091a8f4c95393f8f938bd6e5d47a8cdfd9c896b60a4b37903e2c7c",
+            "uri": "T_RockTrim_BaseColor.png"
+          },
+          {
+            "bytes": 3925938,
+            "sha256": "f93f82f7e69aa0bf1900f8ab3f252390f091b771f0b84a345c5fefb0f0155cd3",
+            "uri": "T_RockTrim_Normal.png"
+          },
+          {
+            "bytes": 1625807,
+            "sha256": "5287dd9a4e9fb7423af8d8440a8de8bdb8910f9f37ba148f619a6eddf58d5bc8",
+            "uri": "T_RockTrim_ORM.png"
+          }
+        ],
+        "sourcePath": "glTF/Prop_Brick2.gltf",
+        "sourceSetSha256": "41b5f27d99b936bbbec536db4b7ba605e5d0816e84efa42650a37814baafdade",
+        "sourceSha256": "8b3143dfe27d409f1abeac4e2cfc6d4b9bcb1ae6d8a298ef3623de0885a733a1"
+      },
+      "artifact": "f66743a20de941cb2cb5a25a703e3bc5c3116150df9bd68dbbf905a9a2db446e.gltf",
+      "triangles": 94,
+      "nominalSize": [
+        0.332144,
+        0.205707,
+        0.182186
+      ],
+      "placementLayers": [
+        "L0"
+      ],
+      "studio": {
+        "rendered": true,
+        "seconds": 1.143
+      },
+      "runtime": {
+        "L0": {
+          "size": [
+            0.33214420294878977,
+            0.20570687128596177,
+            0.18218591061648226
+          ],
+          "bounds": {
+            "min": [
+              43.88392960093938,
+              8.000000364142137,
+              183.90890186593998
+            ],
+            "max": [
+              44.21607380388817,
+              8.205707235428099,
+              184.09108777655646
+            ]
+          },
+          "bottom": 8.000000364142137,
+          "kind": "opaque",
+          "alphaTest": [
+            0
+          ],
+          "pixels": [
+            {
+              "live": {
+                "changed": 14834,
+                "averageDelta": 68,
+                "box": [
+                  8,
+                  24,
+                  162,
+                  141
+                ]
+              },
+              "disabledMask": null,
+              "graphicsOK": true
+            },
+            {
+              "live": {
+                "changed": 12804,
+                "averageDelta": 52,
+                "box": [
+                  13,
+                  25,
+                  156,
+                  145
+                ]
+              },
+              "disabledMask": null,
+              "graphicsOK": true
+            }
+          ],
+          "draws": 1,
+          "triangles": 94,
+          "simpleMaterial": true,
+          "pbrMaps": true,
+          "worldPigment": true,
+          "stand": true,
+          "surface": 8.000000114440917,
+          "layer": "L0",
+          "wet": false,
+          "farCulled": true,
+          "returns": true,
+          "actualSampleSha256": "3e07734809532a2bddb18401326632833c4a39794ef3a6b88b40abb6427c7d8e",
+          "seconds": 5.23
+        }
+      },
+      "technicalPass": true
+    },
+    {
+      "id": "qtn:village:Prop_Brick3",
+      "source": {
+        "archiveSha256": "1ba882b4db12cad92d6f56fa8e56378b89b02a3f69631ffefe5370b21dde1f60",
+        "author": "Quaternius",
+        "license": "CC0-1.0",
+        "licenseSha256": "ec6fd5004514cb0515a7dc1065f474644d31698861597b32e1745945ffec71de",
+        "publisher": "https://github.com/rrfdth2-sys/WindStars/releases/download/asset-quaternius-medieval-village-gltf-e60dea67c10f/WindStars_Quaternius_Medieval_Village_CC0_glTF.zip",
+        "sourceFiles": [
+          {
+            "bytes": 3892,
+            "sha256": "86a0b05bc38513a1d381170ee541f2d9ea0bc726f42eb317820f3dbfc2ae1940",
+            "uri": "Prop_Brick3.bin"
+          },
+          {
+            "bytes": 1908835,
+            "sha256": "aa571cd612091a8f4c95393f8f938bd6e5d47a8cdfd9c896b60a4b37903e2c7c",
+            "uri": "T_RockTrim_BaseColor.png"
+          },
+          {
+            "bytes": 3925938,
+            "sha256": "f93f82f7e69aa0bf1900f8ab3f252390f091b771f0b84a345c5fefb0f0155cd3",
+            "uri": "T_RockTrim_Normal.png"
+          },
+          {
+            "bytes": 1625807,
+            "sha256": "5287dd9a4e9fb7423af8d8440a8de8bdb8910f9f37ba148f619a6eddf58d5bc8",
+            "uri": "T_RockTrim_ORM.png"
+          }
+        ],
+        "sourcePath": "glTF/Prop_Brick3.gltf",
+        "sourceSetSha256": "c08dcf5a313ca9dd1f19d0a5fa1e0ffcfd42264072eb78327c2c8b081b0ede1c",
+        "sourceSha256": "b79e0717cd385d1ad10d27fffe15f9b96baa72442d5fb8f2c5d89940683d7125"
+      },
+      "artifact": "2a7f5b81e32b72a97ba78fa15422e0b37a7b6ab3d6504baf715d4e58a061fced.gltf",
+      "triangles": 126,
+      "nominalSize": [
+        0.324183,
+        0.21225,
+        0.183285
+      ],
+      "placementLayers": [
+        "L0"
+      ],
+      "studio": {
+        "rendered": true,
+        "seconds": 1.129
+      },
+      "runtime": {
+        "L0": {
+          "size": [
+            0.3241826029155561,
+            0.2122501693595904,
+            0.1832854944468636
+          ],
+          "bounds": {
+            "min": [
+              45.5879096441994,
+              7.999999702963409,
+              183.90836187900663
+            ],
+            "max": [
+              45.912092247114956,
+              8.212249872323,
+              184.0916473734535
+            ]
+          },
+          "bottom": 7.999999702963409,
+          "kind": "opaque",
+          "alphaTest": [
+            0
+          ],
+          "pixels": [
+            {
+              "live": {
+                "changed": 14674,
+                "averageDelta": 70,
+                "box": [
+                  9,
+                  25,
+                  161,
+                  138
+                ]
+              },
+              "disabledMask": null,
+              "graphicsOK": true
+            },
+            {
+              "live": {
+                "changed": 12306,
+                "averageDelta": 52,
+                "box": [
+                  13,
+                  30,
+                  155,
+                  141
+                ]
+              },
+              "disabledMask": null,
+              "graphicsOK": true
+            }
+          ],
+          "draws": 1,
+          "triangles": 126,
+          "simpleMaterial": true,
+          "pbrMaps": true,
+          "worldPigment": true,
+          "stand": true,
+          "surface": 8.000000114440917,
+          "layer": "L0",
+          "wet": false,
+          "farCulled": true,
+          "returns": true,
+          "actualSampleSha256": "b75c30a44ef11519b55c25f104d99ddb31d94bf0ab55990c54f4b400dea06743",
+          "seconds": 5.065
+        }
+      },
+      "technicalPass": true
+    },
+    {
+      "id": "qtn:village:Prop_ExteriorBorder_Corner",
+      "source": {
+        "archiveSha256": "1ba882b4db12cad92d6f56fa8e56378b89b02a3f69631ffefe5370b21dde1f60",
+        "author": "Quaternius",
+        "license": "CC0-1.0",
+        "licenseSha256": "ec6fd5004514cb0515a7dc1065f474644d31698861597b32e1745945ffec71de",
+        "publisher": "https://github.com/rrfdth2-sys/WindStars/releases/download/asset-quaternius-medieval-village-gltf-e60dea67c10f/WindStars_Quaternius_Medieval_Village_CC0_glTF.zip",
+        "sourceFiles": [
+          {
+            "bytes": 1196,
+            "sha256": "d0a101b7ef778344f3d942c80c61b5bd4b2eb79d92c575842ed97b2b2d2109e1",
+            "uri": "Prop_ExteriorBorder_Corner.bin"
+          },
+          {
+            "bytes": 1908835,
+            "sha256": "aa571cd612091a8f4c95393f8f938bd6e5d47a8cdfd9c896b60a4b37903e2c7c",
+            "uri": "T_RockTrim_BaseColor.png"
+          },
+          {
+            "bytes": 3925938,
+            "sha256": "f93f82f7e69aa0bf1900f8ab3f252390f091b771f0b84a345c5fefb0f0155cd3",
+            "uri": "T_RockTrim_Normal.png"
+          },
+          {
+            "bytes": 1625807,
+            "sha256": "5287dd9a4e9fb7423af8d8440a8de8bdb8910f9f37ba148f619a6eddf58d5bc8",
+            "uri": "T_RockTrim_ORM.png"
+          }
+        ],
+        "sourcePath": "glTF/Prop_ExteriorBorder_Corner.gltf",
+        "sourceSetSha256": "2f9c55dc9badce289fdf7fe18342bd078041592c3de50fa39f84091667775404",
+        "sourceSha256": "64e35a741c816d4762ef3313427b1427143e37f9e2b7d5d464344fdcef801d38"
+      },
+      "artifact": "52ff3ed19c90618ccb5d3e413b25d315a6227a2402b108d1826714716ef5d55c.gltf",
+      "triangles": 18,
+      "nominalSize": [
+        0.609,
+        0.116596,
+        0.609
+      ],
+      "placementLayers": [
+        "L0"
+      ],
+      "studio": {
+        "rendered": true,
+        "seconds": 1.003
+      },
+      "runtime": {
+        "L0": {
+          "size": [
+            0.6090000966787343,
+            0.1165956535277104,
+            0.6089999996512176
+          ],
+          "bounds": {
+            "min": [
+              47.09549829804897,
+              8.000000023503654,
+              183.6954955987842
+            ],
+            "max": [
+              47.70449839472771,
+              8.116595677031365,
+              184.3044955984354
+            ]
+          },
+          "bottom": 8.000000023503654,
+          "kind": "opaque",
+          "alphaTest": [
+            0
+          ],
+          "pixels": [
+            {
+              "live": {
+                "changed": 22795,
+                "averageDelta": 58,
+                "box": [
+                  0,
+                  0,
+                  167,
+                  148
+                ]
+              },
+              "disabledMask": null,
+              "graphicsOK": true
+            },
+            {
+              "live": {
+                "changed": 23091,
+                "averageDelta": 48,
+                "box": [
+                  0,
+                  0,
+                  167,
+                  157
+                ]
+              },
+              "disabledMask": null,
+              "graphicsOK": true
+            }
+          ],
+          "draws": 1,
+          "triangles": 18,
+          "simpleMaterial": true,
+          "pbrMaps": true,
+          "worldPigment": true,
+          "stand": true,
+          "surface": 8.000000114440917,
+          "layer": "L0",
+          "wet": false,
+          "farCulled": true,
+          "returns": true,
+          "actualSampleSha256": "25ecbeaba821da1967549779930d9030a52dd48ae69d0c5c64b22f01199a72b8",
+          "seconds": 5.002
+        }
+      },
+      "technicalPass": true
+    },
+    {
+      "id": "qtn:village:Prop_ExteriorBorder_Straight1",
+      "source": {
+        "archiveSha256": "1ba882b4db12cad92d6f56fa8e56378b89b02a3f69631ffefe5370b21dde1f60",
+        "author": "Quaternius",
+        "license": "CC0-1.0",
+        "licenseSha256": "ec6fd5004514cb0515a7dc1065f474644d31698861597b32e1745945ffec71de",
+        "publisher": "https://github.com/rrfdth2-sys/WindStars/releases/download/asset-quaternius-medieval-village-gltf-e60dea67c10f/WindStars_Quaternius_Medieval_Village_CC0_glTF.zip",
+        "sourceFiles": [
+          {
+            "bytes": 992,
+            "sha256": "336d4110e55f663690cd5ef1c1ac2f109f7383ee36f86ca21d3067b0234453f8",
+            "uri": "Prop_ExteriorBorder_Straight1.bin"
+          },
+          {
+            "bytes": 1908835,
+            "sha256": "aa571cd612091a8f4c95393f8f938bd6e5d47a8cdfd9c896b60a4b37903e2c7c",
+            "uri": "T_RockTrim_BaseColor.png"
+          },
+          {
+            "bytes": 3925938,
+            "sha256": "f93f82f7e69aa0bf1900f8ab3f252390f091b771f0b84a345c5fefb0f0155cd3",
+            "uri": "T_RockTrim_Normal.png"
+          },
+          {
+            "bytes": 1625807,
+            "sha256": "5287dd9a4e9fb7423af8d8440a8de8bdb8910f9f37ba148f619a6eddf58d5bc8",
+            "uri": "T_RockTrim_ORM.png"
+          }
+        ],
+        "sourcePath": "glTF/Prop_ExteriorBorder_Straight1.gltf",
+        "sourceSetSha256": "c186479e3cc9afd1f137a0003667422e07f9b82110eef9edf8664e6451a974c3",
+        "sourceSha256": "32d565f8338fc0b50a3493bad39e5fc4e2df536ff9e1506443708e92d969f5e4"
+      },
+      "artifact": "ac181b7bf32bc225d07827e440cd8ea059695947a2d2e148f35862d7d58ab19a.gltf",
+      "triangles": 16,
+      "nominalSize": [
+        1.74,
+        0.116596,
+        0.609
+      ],
+      "placementLayers": [
+        "L0"
+      ],
+      "studio": {
+        "rendered": true,
+        "seconds": 1.151
+      },
+      "runtime": {
+        "L0": {
+          "size": [
+            1.7400002169609081,
+            0.1165956535277104,
+            0.608999992966659
+          ],
+          "bounds": {
+            "min": [
+              47.7045009291172,
+              8.000000023503654,
+              183.69549560546875
+            ],
+            "max": [
+              49.44450114607811,
+              8.116595677031365,
+              184.3044955984354
+            ]
+          },
+          "bottom": 8.000000023503654,
+          "kind": "opaque",
+          "alphaTest": [
+            0
+          ],
+          "pixels": [
+            {
+              "live": {
+                "changed": 8094,
+                "averageDelta": 50,
+                "box": [
+                  0,
+                  47,
+                  167,
+                  116
+                ]
+              },
+              "disabledMask": null,
+              "graphicsOK": true
+            },
+            {
+              "live": {
+                "changed": 8882,
+                "averageDelta": 42,
+                "box": [
+                  0,
+                  35,
+                  167,
+                  124
+                ]
+              },
+              "disabledMask": null,
+              "graphicsOK": true
+            }
+          ],
+          "draws": 1,
+          "triangles": 16,
+          "simpleMaterial": true,
+          "pbrMaps": true,
+          "worldPigment": true,
+          "stand": true,
+          "surface": 8.000000114440917,
+          "layer": "L0",
+          "wet": false,
+          "farCulled": true,
+          "returns": true,
+          "actualSampleSha256": "7481adf83edcd335c14c0708956dea0fcd49fb44e6ba55dd8b163ec3fc753216",
+          "seconds": 5.567
+        }
+      },
+      "technicalPass": true
+    },
+    {
+      "id": "qtn:village:Prop_ExteriorBorder_Straight2",
+      "source": {
+        "archiveSha256": "1ba882b4db12cad92d6f56fa8e56378b89b02a3f69631ffefe5370b21dde1f60",
+        "author": "Quaternius",
+        "license": "CC0-1.0",
+        "licenseSha256": "ec6fd5004514cb0515a7dc1065f474644d31698861597b32e1745945ffec71de",
+        "publisher": "https://github.com/rrfdth2-sys/WindStars/releases/download/asset-quaternius-medieval-village-gltf-e60dea67c10f/WindStars_Quaternius_Medieval_Village_CC0_glTF.zip",
+        "sourceFiles": [
+          {
+            "bytes": 992,
+            "sha256": "abf2c9055884e708bcbb3a8663e32c851f804312be85ba4f53ba2b9137274dee",
+            "uri": "Prop_ExteriorBorder_Straight2.bin"
+          },
+          {
+            "bytes": 1908835,
+            "sha256": "aa571cd612091a8f4c95393f8f938bd6e5d47a8cdfd9c896b60a4b37903e2c7c",
+            "uri": "T_RockTrim_BaseColor.png"
+          },
+          {
+            "bytes": 3925938,
+            "sha256": "f93f82f7e69aa0bf1900f8ab3f252390f091b771f0b84a345c5fefb0f0155cd3",
+            "uri": "T_RockTrim_Normal.png"
+          },
+          {
+            "bytes": 1625807,
+            "sha256": "5287dd9a4e9fb7423af8d8440a8de8bdb8910f9f37ba148f619a6eddf58d5bc8",
+            "uri": "T_RockTrim_ORM.png"
+          }
+        ],
+        "sourcePath": "glTF/Prop_ExteriorBorder_Straight2.gltf",
+        "sourceSetSha256": "2a8a24daa06791586c3c45f386635f6c2a50803113275b2a0f5dd330f56031d7",
+        "sourceSha256": "2e7220f1567ed484f29a840c6120d61f1ab1d134a67b972871b22d82dff7d671"
+      },
+      "artifact": "f67cdbae431fb2f9f004476f1e648a90a49ca59e75dda4a3696c44cd92ea27eb.gltf",
+      "triangles": 16,
+      "nominalSize": [
+        1.74,
+        0.116596,
+        0.609
+      ],
+      "placementLayers": [
+        "L0"
+      ],
+      "studio": {
+        "rendered": true,
+        "seconds": 0.986
+      },
+      "runtime": {
+        "L0": {
+          "size": [
+            1.7400002169609081,
+            0.1165956535277104,
+            0.608999992966659
+          ],
+          "bounds": {
+            "min": [
+              50.859999433755874,
+              8.000000023503654,
+              183.69549560546875
+            ],
+            "max": [
+              52.59999965071678,
+              8.116595677031365,
+              184.3044955984354
+            ]
+          },
+          "bottom": 8.000000023503654,
+          "kind": "opaque",
+          "alphaTest": [
+            0
+          ],
+          "pixels": [
+            {
+              "live": {
+                "changed": 7467,
+                "averageDelta": 49,
+                "box": [
+                  0,
+                  49,
+                  167,
+                  114
+                ]
+              },
+              "disabledMask": null,
+              "graphicsOK": true
+            },
+            {
+              "live": {
+                "changed": 7931,
+                "averageDelta": 42,
+                "box": [
+                  0,
+                  37,
+                  167,
+                  121
+                ]
+              },
+              "disabledMask": null,
+              "graphicsOK": true
+            }
+          ],
+          "draws": 1,
+          "triangles": 16,
+          "simpleMaterial": true,
+          "pbrMaps": true,
+          "worldPigment": true,
+          "stand": true,
+          "surface": 8.000000114440917,
+          "layer": "L0",
+          "wet": false,
+          "farCulled": true,
+          "returns": true,
+          "actualSampleSha256": "32a7362a0c7bbd704a1da55fea475eded30a26e305ee59a234ab8e8da7f4b2fd",
+          "seconds": 4.98
+        }
+      },
+      "technicalPass": true
+    }
+  ]
+}

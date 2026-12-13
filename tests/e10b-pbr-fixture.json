@@ -1,0 +1,78 @@
+{
+  "schema": "windstars.e10b.cohort-fixture.1",
+  "label": "village-pbr-trim-01",
+  "rows": [
+    {
+      "id": "qtn:village:Prop_Brick1",
+      "title": "旧村散砌石一",
+      "layers": [
+        "L0"
+      ],
+      "x": 42.25,
+      "z": 184,
+      "requirePbr": true
+    },
+    {
+      "id": "qtn:village:Prop_Brick2",
+      "title": "旧村散砌石二",
+      "layers": [
+        "L0"
+      ],
+      "x": 44.05,
+      "z": 184,
+      "requirePbr": true
+    },
+    {
+      "id": "qtn:village:Prop_Brick3",
+      "title": "旧村散砌石三",
+      "layers": [
+        "L0"
+      ],
+      "x": 45.75,
+      "z": 184,
+      "requirePbr": true
+    },
+    {
+      "id": "qtn:village:Prop_ExteriorBorder_Corner",
+      "title": "庭墙矮饰转角",
+      "layers": [
+        "L0"
+      ],
+      "x": 47.4,
+      "z": 184,
+      "requirePbr": true
+    },
+    {
+      "id": "qtn:village:Prop_ExteriorBorder_Straight1",
+      "title": "庭墙矮饰直段一",
+      "layers": [
+        "L0"
+      ],
+      "x": 48.5745,
+      "z": 184,
+      "requirePbr": true
+    },
+    {
+      "id": "qtn:village:Prop_ExteriorBorder_Straight2",
+      "title": "庭墙矮饰直段二",
+      "layers": [
+        "L0"
+      ],
+      "x": 51.73,
+      "z": 184,
+      "requirePbr": true
+    }
+  ],
+  "captureIdSamples": true,
+  "gameViewport": [
+    900,
+    550
+  ],
+  "joints": [
+    {
+      "layer": "L0",
+      "left": "qtn:village:Prop_ExteriorBorder_Corner",
+      "right": "qtn:village:Prop_ExteriorBorder_Straight1"
+    }
+  ]
+}

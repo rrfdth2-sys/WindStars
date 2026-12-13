@@ -65,9 +65,15 @@ def project(source, approved, priority, adapted_dirs):
     archetype="kaykit:dungeon:wall_doorway_sides"
     bygeo=defaultdict(list)
     byfam=defaultdict(list)
+    byatlas=defaultdict(list)
+    full_roles={("albedo-srgb",),("normal-linear",),("metal-rough-linear",)}
     for r in rows:
         bygeo[r["geometrySha256"]].append(r["id"])
         byfam[family(r)].append(r)
+        maps=r["textures"]
+        if len(maps)==3 and {tuple(t["roles"]) for t in maps}==full_roles and all(m["alpha"]=="OPAQUE" for m in r["materials"]):
+            signature=tuple(sorted((tuple(t["roles"]),t["sha256"],t["bytes"],tuple(t["pixels"])) for t in maps))
+            byatlas[signature].append(r)
     groups=sorted((sig,sorted(ids)) for sig,ids in bygeo.items() if len(ids)>1)
     gp={k:i for i,(k,_) in enumerate(groups)}
     fms=sorted(byfam)
@@ -94,6 +100,20 @@ def project(source, approved, priority, adapted_dirs):
         if ready:
             chosen=min(ready,key=lambda r:(ids[r["id"]][1],r["artifactBytes"],r["triangles"],r["id"]))
             candidates.append(chosen["id"])
+    # Shared bytes are a batching aid, never authority to reuse geometry,
+    # collisions or an approval on a sibling with the same material.
+    atlas_cohorts=[]
+    for signature, siblings in sorted(byatlas.items(),key=lambda t:(-len(t[1]),t[0])):
+        if len(siblings)<2:continue
+        group=[r["id"] for r in siblings]
+        atlas_cohorts.append({
+            "models":len(group),"ids":group,"alreadyAdmitted":sorted(set(group)&proofed),
+            "technicallyAdapted":sorted(set(group)&work),
+            "lanes":dict(sorted(Counter(LANES[ids[i][1]] for i in group).items())),
+            "sourceCompressedBytes":sum(v[2] for v in signature),
+            "sourceUncompressedBaseRGBABytes":sum(v[3][0]*v[3][1]*4 for v in signature),
+            "textures":[{"role":v[0][0],"sha256":v[1],"bytes":v[2],"pixels":v[3]} for v in signature],
+        })
     result={
         "schema":"windstars.e10b.review-route.1","count":len(entries),
         "note":"Name families are provisional; same-geometry groups are measured normalized pose/tessellation only. This is a planning aid, NOT proof of visual approval, market fit or physics.",
@@ -102,6 +122,8 @@ def project(source, approved, priority, adapted_dirs):
         "rowColumns":["id","lane index","status index","name family index","measured same geometry group index or -1"],
         "rows":entries,"nameFamilies":fms,"sameGeometryGroups":groups,
         "suggestedNextRepresentatives":sorted(candidates),"statusCounts":dict(statuses),"laneCounts":dict(lanes),
+        "sharedPBRAtlasCohorts":atlas_cohorts,
+        "sharedPBRNote":"Identical source triplets allow one texture adaptation per cohort. Geometry, fit, artistic scope and packing approvals still remain per ID."
     }
     return result,round(perf_counter()-begin,3)
 if __name__=="__main__":

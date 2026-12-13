@@ -1,0 +1,80 @@
+{
+  "firstQuarantine": {
+    "stageSha256": "5adf6d746847e3a2c3178eebdf9ec3aa65c48293e904aa34bc37892c3864dfe3",
+    "reused": 0,
+    "rebuilt": 0,
+    "quarantined": [
+      {
+        "id": "qtn:village:Prop_Brick1",
+        "reason": "source normal vectors cancel at the requested texel size"
+      },
+      {
+        "id": "qtn:village:Prop_Brick2",
+        "reason": "source normal vectors cancel at the requested texel size"
+      },
+      {
+        "id": "qtn:village:Prop_Brick3",
+        "reason": "source normal vectors cancel at the requested texel size"
+      },
+      {
+        "id": "qtn:village:Prop_ExteriorBorder_Corner",
+        "reason": "source normal vectors cancel at the requested texel size"
+      },
+      {
+        "id": "qtn:village:Prop_ExteriorBorder_Straight1",
+        "reason": "source normal vectors cancel at the requested texel size"
+      },
+      {
+        "id": "qtn:village:Prop_ExteriorBorder_Straight2",
+        "reason": "source normal vectors cancel at the requested texel size"
+      }
+    ],
+    "adapted": 0,
+    "elapsedSeconds": 3.466
+  },
+  "adapted": {
+    "stageSha256": "b51eebea93462e50d9b804c23c958cf270065c52c008e47be02d4ce22365ecee",
+    "reused": 0,
+    "rebuilt": 6,
+    "quarantined": [],
+    "adapted": 6,
+    "elapsedSeconds": 2.829
+  },
+  "same": {
+    "stageSha256": "b51eebea93462e50d9b804c23c958cf270065c52c008e47be02d4ce22365ecee",
+    "reused": 6,
+    "rebuilt": 0,
+    "quarantined": [],
+    "adapted": 6,
+    "elapsedSeconds": 0.039
+  },
+  "changedOne": {
+    "stageSha256": "8f6b1195f44c94c3ee34652f37ff11f6b22df0bbfcd3217bacd9e104a568bbf0",
+    "reused": 5,
+    "rebuilt": 1,
+    "quarantined": [],
+    "adapted": 6,
+    "elapsedSeconds": 2.63
+  },
+  "repeatWithChangedOne": {
+    "stageSha256": "8f6b1195f44c94c3ee34652f37ff11f6b22df0bbfcd3217bacd9e104a568bbf0",
+    "reused": 6,
+    "rebuilt": 0,
+    "quarantined": [],
+    "adapted": 6,
+    "elapsedSeconds": 0.036
+  },
+  "noneEligible": {
+    "stageSha256": "84f8d57f03a1cf86ed14f79c91943b70779f2be1a57b47d28a5d1974d99e72ca",
+    "reused": 0,
+    "rebuilt": 0,
+    "quarantined": [
+      {
+        "id": "qtn:nature:Grass_Common_Short",
+        "reason": "mask policy is only for genuinely alpha-tested materials"
+      }
+    ],
+    "adapted": 0,
+    "elapsedSeconds": 0.036
+  }
+}

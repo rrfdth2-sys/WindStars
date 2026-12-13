@@ -24,6 +24,9 @@ need, code, sha, read = norm.need, norm.encode, norm.sha, norm.read_json
 mask_spec = importlib.util.spec_from_file_location("reviewed_mask", HERE/"e10b-mask-coverage.py")
 mask_tool = importlib.util.module_from_spec(mask_spec)
 mask_spec.loader.exec_module(mask_tool)
+pbr_spec = importlib.util.spec_from_file_location("reviewed_pbr", HERE/"e10b-pbr-atlas.py")
+pbr_tool = importlib.util.module_from_spec(pbr_spec)
+pbr_spec.loader.exec_module(pbr_tool)
 OPAQUE_REVIEW_SEMANTICS_SHA = "ad8171b2c6f618ceae28a7507b661dd735e53ce6619b7dd02f97fea32619d9cf"
 ADDRESS = re.compile(r"[a-f0-9]{64}\.(?:bin|png|jpg|gltf)")
 MODEL = re.compile(r"models/[a-f0-9]{24}\.gltf")
@@ -126,17 +129,26 @@ def prepare_one(stage, row, decision, source):
     texlimit=decision["textureLimit"] or 1024
     need(type(texlimit)==int and 128<=texlimit<=1024,"texture budget outside reviewed envelope")
     texture_policy=decision.get("texturePolicy","opaque-albedo-or-original")
-    need(texture_policy in ("opaque-albedo-or-original",mask_tool.SCHEMA),"unknown approved review strategy")
+    need(texture_policy in ("opaque-albedo-or-original",mask_tool.SCHEMA,pbr_tool.SCHEMA),"unknown approved review strategy")
     if texture_policy==mask_tool.SCHEMA:
         need(row["materials"] and all(m["alpha"]=="MASK" for m in row["materials"]),
              "mask policy is only for genuinely alpha-tested materials")
+    if texture_policy==pbr_tool.SCHEMA:
+        need(row["materials"] and all(m["alpha"]=="OPAQUE" for m in row["materials"]),
+             "opaque PBR review cannot reinterpret transparent material blends")
+        need(len(row["textures"])==3 and {tuple(t["roles"]) for t in row["textures"]}=={(r,) for r in pbr_tool.ROLES},
+             "requires explicitly distinct albedo, normal and packed roughness source maps")
     for i,im in enumerate(src.get("images",[])):
         raw, ext = get_object(stage,im["uri"],expected)
         mask_metrics={}
         data=raw
         mime, dims=norm.dimensions(raw)
         need(mime==ext,"texture format mismatch")
-        if max(dims)>texlimit and texture_policy==mask_tool.SCHEMA:
+        if max(dims)>texlimit and texture_policy==pbr_tool.SCHEMA:
+            stored=next((t for t in row["textures"] if t["sha256"]==sha(raw)),{})
+            need(ext=="png" and len(stored.get("roles",[]))==1,"PBR roles cannot be ambiguous")
+            data,mask_metrics=pbr_tool.pbr_reduce(raw,stored["roles"][0],texlimit)
+        elif max(dims)>texlimit and texture_policy==mask_tool.SCHEMA:
             stored=next((t for t in row["textures"] if t["sha256"]==sha(raw)),{})
             need(stored.get("roles")==["albedo-srgb"] and ext=="png","not an opt-in sRGB alpha-mask atlas")
             data,mask_metrics=mask_tool.mask_reduce(raw,mask_tool.cutoff_for(src,i),texlimit)
@@ -167,6 +179,7 @@ def prepare_one(stage, row, decision, source):
         textures.append({"path":ref["path"],"sourceSha256":sha(raw),"sourceBytes":len(raw),
                          "sourcePixels":dims,"pixels":pixels,**mask_metrics,
                          "policy":"keep" if data==raw else
+                                  "reviewed role-preserving PBR" if mask_metrics.get("policyVersion")==pbr_tool.SCHEMA else
                                   "reviewed mask coverage downsample" if mask_metrics else "reviewed albedo downsample"})
     pivot=decision["anchor"]
     s=decision["scale"]
@@ -258,8 +271,9 @@ def stage_assets(normalized, evidence, review, out):
                  "asset source revision must be reviewed again")
             # New model-art policies have a separate identity and never
             # invalidate unchanged candidates from the original opaque route.
-            route_hash=OPAQUE_REVIEW_SEMANTICS_SHA if not decision.get("texturePolicy") else sha(code(
-                [OPAQUE_REVIEW_SEMANTICS_SHA,norm.intake.hashfile(HERE/"e10b-mask-coverage.py"),mask_tool.SCHEMA]))
+            route=decision.get("texturePolicy")
+            route_tool={mask_tool.SCHEMA:"e10b-mask-coverage.py",pbr_tool.SCHEMA:"e10b-pbr-atlas.py"}.get(route)
+            route_hash=sha(code([OPAQUE_REVIEW_SEMANTICS_SHA,norm.intake.hashfile(HERE/route_tool),route])) if route_tool else OPAQUE_REVIEW_SEMANTICS_SHA
             fingerprint=sha(code([VERSION,route_hash,PIL_VERSION,provenance,row["preview"],decision]))
             cache=out/"records"/(fingerprint+".json")
             if cache.is_file():
@@ -291,7 +305,9 @@ def stage_assets(normalized, evidence, review, out):
     print(json.dumps({"stageSha256":sha(code(result)),"reviewed":len(decisions),"existing":len(existing),
         "adapted":len(rows),"rebuilt":built,"reused":reused,"held":len(held),"quarantined":rejected,
         "later":len(pending),"laterGroups":dict(Counter((r["sourcePack"]+":"+r["category"]) for r in pending)),
-        "elapsedSeconds":round(time.monotonic()-started,3)},ensure_ascii=False,sort_keys=True))
+        "elapsedSeconds":round(time.monotonic()-started,3),
+        "outcome":"none-eligible" if rejected and not rows else "partial" if rejected else "prepared"},ensure_ascii=False,sort_keys=True))
+    return result
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
@@ -299,7 +315,9 @@ def main():
     p.add_argument("intake_or_incremental_state",type=Path)
     p.add_argument("review",type=Path)
     p.add_argument("cache",type=Path)
+    p.add_argument("--require-eligible",action="store_true",help="fail before launch if no reviewed asset can be tried")
     a=p.parse_args()
-    stage_assets(a.normalized,a.intake_or_incremental_state,a.review,a.cache)
+    result=stage_assets(a.normalized,a.intake_or_incremental_state,a.review,a.cache)
+    return 3 if a.require_eligible and not result["rows"] else 0
 if __name__=="__main__":
-    main()
+    raise SystemExit(main())
