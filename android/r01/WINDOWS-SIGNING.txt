@@ -1,0 +1,51 @@
+WindStars 0.4.0 Build 12｜正式版首次安装 · Windows 本机签发
+================================================================
+本 ZIP 内的 APK 刻意未签名，不能直接安装。这不是 S6 新玩法版本。
+正式包名 art.windstars.realm.official（之后保持不变）；Android versionCode 12。
+现有旧版与 Build 11 体验版均不要卸载；本候选不携带任何玩家存档。
+================================================================
+
+准备：在华硕 Windows 上安装 Node.js 22+、JDK 17+、Android SDK Build Tools 35.0.0。
+用文件资源管理器解压整个 ZIP 到 NTFS 本地目录，再在该目录打开 Windows Terminal / PowerShell。
+环境目录按 SDK Manager 实际显示填写。若路径不存在，先装对应版本，不把 APK 上传到在线签包站。
+
+下列 PowerShell 变量只含本地路径，不含密码：
+  $env:BUILD_TOOLS_DIR = "$env:LOCALAPPDATA\Android\Sdk\build-tools\35.0.0"
+  $owner = Join-Path $env:USERPROFILE 'WindStars-Signing'
+  $out = Join-Path $env:USERPROFILE 'WindStars-APK-Output'
+  New-Item -ItemType Directory -Force $owner,$out | Out-Null
+  node .\owner-release.mjs check
+
+第一次且未有合适密钥时才运行以下命令（已有自己的长期签名库则跳过）：
+  node .\owner-release.mjs create-key "$owner"
+
+只在本机 JDK 隐藏输入提示内输入/确认密码，切勿把密码写入命令、环境变量或聊天。
+把加密签名库完整复制到自己控制的另一块加密设备，重新挂载核对可读；
+不要用相同盘符的另一个文件夹假装第二备份。不要把密钥、密码、私有备份放进 APK 交付目录。
+例如本机生成的文件叫 release-key.p12，别名 windstars；下例 E: 是你自己已安全挂载的加密设备，
+不是程序替你加密的目录。已有签名库改用实际路径、别名及它自己的加密副本。
+
+  $key = Join-Path $owner 'release-key.p12'
+  $copy = 'E:\WindStars-Encrypted-Backup\release-key.p12'
+  node .\owner-release.mjs enroll "$owner" "$key" windstars "$copy" --owner-confirms-encrypted-second-backup
+
+工具检查两份加密文件完全一致并用本地 JDK 验证备份私钥条目。没有加密第二备份，请先停下。
+在自己的独立发布记录保留输出的公开“正式应用证书”与“身份文件”SHA-256。下面设置的是身份文件指纹，
+不是密码、密钥或前一个证书指纹，须使用刚才已核实并单独记录的值：
+  $env:WS_FORMAL_IDENTITY_SHA256 = '<上一步身份文件的 SHA-256>'
+  node .\owner-release.mjs sign "$owner" "$key" windstars "$copy" --owner-confirms-encrypted-second-backup "$out"
+
+成功后只把 $out 中 WindStars-0.4.0-B12-Official.apk 发到手机；不要发本 ZIP 内未签名输入或任何密钥。
+  node .\owner-release.mjs verify "$owner" (Join-Path $out 'WindStars-0.4.0-B12-Official.apk')
+
+首次正式版会与两个旧安装并存一次，之后升级正式版使用同包名、同证书、递增 versionCode，不再新增一个应用。
+旧安装里分别导出当前存档及可用的上次备份，保留用了的原 .wind.json。新正式版先导入相应扩展，
+再导入你选定的主档；其他档案保留原文件，不会自动合成一个进度。不卸载或清空任何旧安装。
+实际安装后复核位置、设置和扩展，退出重开再检查。旧包找不到或游戏提示缺扩展就先暂停。
+
+本工具不会生成多份密钥或重复签发 Build 12，因磁盘等错误导致签发中断请不要删除守卫重试。
+正式证书与签后 APK 保留供下个版本比对。后续签包不再调用 create-key，使用既有签名和 formal-preflight.mjs。
+兼容地图包按原流程在游戏内导入，不换 APP。需要新核心才覆盖正式安装。
+
+源码、版本方案与测试边界见 FORMAL-FIRST-INSTALL.md，文件对照 SHA256SUMS.txt。
+云端仅构建和验证未签名包，未做 Windows 实际交互签发、Android 安装或真机试走。

@@ -23,3 +23,7 @@
 - `node android/r01/formal-preflight.mjs plan <identity.json> <previous-official.apk 或 ->`：只检查是否具备发布计划条件。首次正式安装必须使用实际的 `-`，不声称覆盖任何已装应用。
 - 有权人签出候选后，`node android/r01/formal-preflight.mjs verify <identity.json> <previous-official.apk 或 -> <signed-current.apk>`：要求实际 APK 通过 SDK 验签 v2/v3 对齐，旧包 SHA、包名及证书与已批准的持久身份严格相同，版本码严格增加。只会输出公开指纹与版本，不触碰任何 keystore。通过仍需真的 Android 验收后才能发布。
 - 测试 `node --test tests/r01-formal.test.mjs` 使用合成元数据验证误签、临时身份、复用或降低版本、配置未钉住与网络权限。无已配置正式身份；未签发、未安装新的 Android APK。
+
+## 后续确认：正式首装准备
+
+所有者选择华硕 Windows 本机保管，已固定 .official 正式包名和 Build 12 未签名输入，不再增加临时应用。执行、保管、测试和一次迁移步骤见 [正式首装 R01](R01_OFFICIAL_FIRST_INSTALL.md)。未签发，不可在手机安装；游戏内容仍是 G6，不是 S6。
