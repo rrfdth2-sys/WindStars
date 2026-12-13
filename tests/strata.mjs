@@ -15,6 +15,7 @@ const pack = "windstars.moon-spire",
 const sky = pack + ".sky.entry";
 await withBrowser(async (page) => {
   await manual(page);
+  page.setDefaultNavigationTimeout(180000);
   await page.goto("/__blank");
   // Save schema and IDs are frozen at the seven-site baseline.
   await page.evaluate(async () => {

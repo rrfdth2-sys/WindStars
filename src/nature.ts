@@ -15,7 +15,9 @@ void main(){vec3 p=position;p.x+=sway*(sin(p.x*1.3+p.z*.7+time*2.5)*.07+.12*sin(
 p.xz+=sway*.29*r*max(0.,1.-length(r)*.65)*max(0.,1.-abs(p.y-walker.y)*.5);
 vec2 d=p.xz-gust.xy;
 p.xz+=sway*gust.w*.49*d/(length(d)+.01)*max(0.,1.-abs(length(d)-gust.z)*.36);
-v=tint*(.92+.14*sway);
+float light=.5+.5*sin(p.x*.72+p.z*.38+time*.78+sin(p.z*1.6));
+float nearLens=smoothstep(.33,1.18,distance(cameraPosition,p));p.y-=sway*.58*(1.-nearLens);
+v=tint*(.81+.22*sway+.16*light)+vec3(.16,.084,.007)*sway*sway*light;
 gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);}`,
     fragmentShader: `
 varying vec3 v;uniform float day;void main(){gl_FragColor=vec4(v*mix(vec3(.21,.29,.55),vec3(1.),day),1.);}`,
@@ -40,7 +42,7 @@ varying vec3 v;uniform float day;void main(){gl_FragColor=vec4(v*mix(vec3(.21,.2
       cols.push(...c.map((n) => n * l));
       sway.push(f);
     }
-    for (let i = 0; i < 970; i++) {
+    for (let i = 0; i < 1560; i++) {
       let x = (a + rand()) * 10,
         z = (b + rand()) * 10,
         y = height(x, z),
@@ -50,17 +52,17 @@ varying vec3 v;uniform float day;void main(){gl_FragColor=vec4(v*mix(vec3(.21,.2
         hypot(x - 38, z - 76) < 15 ||
         hypot(x - 130, z + 142) < 8 ||
         y < 0.58 ||
-        p < 1.5 + rand() * 0.83
+        p < 1.12 + rand() * 0.49
       )
         continue;
-      let size = 0.116 + rand() * 0.223,
+      let size = 0.164 + rand() * 0.255,
         bright = rand() * 0.32;
       for (let j = 0; j < 4; j++) {
         let u = rand() * 6,
           X = x + cos(u) * 0.13,
           Z = z + sin(u) * 0.13,
           h = size * (rand() * 0.6 + 0.55),
-          c = [0.53 + bright, 0.77 + bright * 0.62, 0.17 + bright * 0.5];
+          c = [0.32 + bright, 0.64 + bright * 0.59, 0.26 + bright * 0.2];
         point(X - 0.022, y - 0.075, Z, c, 0, 0.57);
         point(X + 0.022, y - 0.075, Z + 0.037, c, 0, 0.68);
         point(

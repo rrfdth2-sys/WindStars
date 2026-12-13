@@ -121,43 +121,145 @@ export function monuments(scene: T.Scene) {
     o.scale.setScalar(s);
     o.rotation.y = 0.53;
     blockers.push([x, z, 3.2 * s, o.position.y - 3, o.position.y + 14 * s]);
-    cyl(o, 0xffedc7, 0, 6, 0, 2.05, 3.35, 13);
-    for (let h of [1, 2, 9, 11.9, 12.5])
-      cyl(o, 0x673f31, 0, h, 0, 3.55 - h * 0.1, 3.55 - h * 0.1, 0.28);
-    for (let i = 0; i < 10; i++) {
-      let side = group(o);
-      side.rotation.y = (i * PI) / 5;
+    const oak = 0x653539,
+      gold = 0xf3b861,
+      tile = 0xa83634;
+    // Tapering plaster drum, inset leaded lights and a suspended timber gallery.
+    cyl(o, 0xffe9bf, 0, 6, 0, 2.05, 3.35, 13, 40);
+    for (let h of [1, 2.46, 8.12, 9, 11.9, 12.45])
+      cyl(o, oak, 0, h, 0, 3.49 - h * 0.1, 3.53 - h * 0.1, 0.24);
+    for (let j = 0; j < 5; j++)
+      for (let i = 0; i < 15; i++) {
+        const a = ((i + j * 0.5) * 2 * PI) / 15,
+          r = 3.47 - j * 0.05;
+        mesh(
+          o,
+          new T.CylinderGeometry(r - 0.04, r, 0.46, 3, 1, true, a, 0.405),
+          [0xa38c81, 0xb29783, 0x887878, 0xc6ac97][(j * 7 + i) % 4],
+          0,
+          0.25 + j * 0.48,
+        );
+      }
+    cyl(o, oak, 0, 8.22, 0, 3.68, 3.48, 0.35, 16);
+    for (const h of [8.38, 9.27])
       mesh(
-        side,
-        new T.BoxGeometry(0.16, 4, 0.14),
-        0x774439,
+        o,
+        new T.CylinderGeometry(3.62, 3.62, 0.11, 16, 1, true),
+        gold,
         0,
-        10.2,
-        2.41,
-      ).rotation.x = -0.09;
-      mesh(side, new T.BoxGeometry(0.69, 1.38, 0.28), 0x3b4050, 0, 6, 2.78);
+        h,
+      );
+    for (let i = 0; i < 16; i++) {
+      const bay = group(o);
+      bay.rotation.y = (i * PI) / 8;
+      mesh(
+        bay,
+        new T.BoxGeometry(0.15, 4, 0.19),
+        oak,
+        0,
+        10.3,
+        2.39,
+      ).rotation.x = -0.1;
+      mesh(bay, new T.BoxGeometry(0.12, 1.05, 0.12), oak, 0, 8.86, 3.55);
+      mesh(
+        bay,
+        new T.BoxGeometry(0.15, 1.64, 0.16),
+        oak,
+        0,
+        7.47,
+        3.04,
+      ).rotation.x = 0.6;
+      if (i % 2) continue;
+      const light = group(bay, 0, 5.35, 2.8);
+      light.rotation.x = -0.1;
+      mesh(light, new T.BoxGeometry(0.98, 1.76, 0.21), oak);
+      mesh(light, new T.BoxGeometry(0.73, 1.49, 0.23), 0x2c5364);
+      for (const sign of [-1, 1]) {
+        mesh(
+          light,
+          new T.BoxGeometry(0.33, 1.65, 0.13),
+          0xb44c35,
+          sign * 0.66,
+          0,
+          0.12,
+        ).rotation.y = sign * 0.43;
+        mesh(
+          light,
+          new T.BoxGeometry(1.23, 0.13, 0.42),
+          0xb26b42,
+          0,
+          sign * 0.91,
+          0.11,
+        );
+      }
+      mesh(light, new T.BoxGeometry(0.064, 1.53, 0.11), gold, 0, 0, 0.13);
+      mesh(light, new T.BoxGeometry(0.78, 0.065, 0.11), gold, 0, 0.16, 0.13);
     }
-    cyl(o, 0xc44b36, 0, 14.1, 0, 0.12, 3.25, 3.6);
-    cyl(o, trim, 0, 16.46, 0, 0.06, 0.09, 1.56);
-    let rotor = group(o, 0, 10.4, 3.54);
+    for (let j = 0; j < 9; j++) {
+      const roof = (n: number) => 0.16 + 3.2 * Math.pow(1 - n / 9, 1.48);
+      cyl(
+        o,
+        j % 2 ? 0xbf4537 : tile,
+        0,
+        12.7 + 0.396 * j,
+        0,
+        roof(j + 1),
+        roof(j) + 0.16,
+        0.44,
+        32,
+      );
+    }
+    cyl(o, oak, 0, 12.48, 0, 3.37, 3.32, 0.19);
+    cyl(o, gold, 0, 12.59, 0, 3.51, 3.49, 0.09);
+    cyl(o, trim, 0, 16.75, 0, 0.03, 0.11, 2);
+    ball(o, gold, 0, 16.28, 0, 0.36, 0.41, 0.36);
+    // Bowed linen, taper-cut at the hub, with a double madder border.
+    const rotor = group(o, 0, 10.4, 4.06);
     rotor.userData.dynamic = true;
     rotors.push(rotor);
-    cyl(rotor, 0x573b32, 0, 0, 0, 0.58, 0.58, 1.85).rotation.x = PI / 2;
+    cyl(rotor, oak, 0, 0, -0.42, 0.61, 0.61, 2.38).rotation.x = PI / 2;
+    cyl(rotor, gold, 0, 0, 0.78, 0.46, 0.46, 0.14).rotation.x = PI / 2;
+    ball(rotor, 0x318e9d, 0, 0, 0.89, 0.27, 0.27, 0.16);
     for (let i = 0; i < 4; i++) {
       let arm = group(rotor);
       arm.rotation.z = (i * PI) / 2;
-      mesh(arm, new T.BoxGeometry(0.24, 8.9, 0.24), 0x60392e, 0, 4.5, 0);
-      mesh(arm, new T.BoxGeometry(1.64, 6.5, 0.08), 0xffeeca, 0.85, 5.55, 0);
-      for (let j = 0; j < 8; j++)
+      mesh(arm, new T.BoxGeometry(0.21, 9, 0.23), oak, 0, 4.5, 0);
+      const g = new T.PlaneGeometry(1, 1, 6, 32);
+      const p = g.attributes.position,
+        cols = [];
+      for (let j = 0; j < p.count; j++) {
+        const u = p.getX(j) + 0.5,
+          v = p.getY(j) + 0.5;
+        p.setXYZ(
+          j,
+          u * (0.85 + v * 1.04),
+          2.14 + v * 6.58,
+          0.28 * sin(u * PI) - u * 0.17 + 0.041 * sin(v * PI * 16),
+        );
+        cols.push(
+          ...new T.Color(
+            v > 0.92 || v === 0.875 || u === 1 ? tile : 0xfff4d2,
+          ).toArray(),
+        );
+      }
+      g.setAttribute("color", new T.Float32BufferAttribute(cols, 3));
+      g.computeVertexNormals();
+      mesh(
+        arm,
+        g,
+        new T.MeshLambertMaterial({ vertexColors: true, side: T.DoubleSide }),
+      );
+      for (let j = 0; j <= 8; j++) {
+        const w = 1.06 + j * 0.13;
         mesh(
           arm,
-          new T.BoxGeometry(1.86, 0.085, 0.14),
-          0xad6041,
-          0.81,
-          2.34 + j * 0.86,
-          0.045,
-        );
-      mesh(arm, new T.BoxGeometry(1.64, 0.67, 0.13), 0xc74226, 0.85, 7.69, 0);
+          new T.BoxGeometry(w, 0.065, 0.09),
+          0x915034,
+          w * 0.5 - 0.07,
+          2.14 + j * 0.823,
+          -0.13,
+        ).rotation.y = 0.094;
+      }
     }
   }
   function pillar(o: T.Object3D, x: number, z: number, h: number) {

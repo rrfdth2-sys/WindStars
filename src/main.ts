@@ -1,4 +1,5 @@
 /// <reference types="vite/client" />
+import { bloom } from "./world/bloom";
 import { depthRegion, pool } from "./world/strata";
 import { scenery } from "./world/scenery";
 import { starCourt } from "./world/starCourt";
@@ -136,6 +137,7 @@ async function boot() {
   const gateId = "windstars.base.moon.open";
   if (book.data.visits.includes(gateId)) zone.unlock();
   const lod = scenery(scene, phys, assets.scenery.scene);
+  bloom(scene);
   batch(scene);
   paintWorld(scene, assets.paint);
   // Cull local lights and decorative effects independently of landmark silhouettes.
@@ -177,7 +179,7 @@ async function boot() {
   const cloud = new T.SpriteMaterial({
     map: blur,
     transparent: true,
-    opacity: 0.53,
+    opacity: 0.32,
     depthWrite: false,
   });
   const clouds: T.Sprite[] = [];
@@ -922,7 +924,14 @@ async function boot() {
     zone.tick(t, dt);
     court(t);
     landmarks.animate(t, game.mill > 0 ? dt : 0);
-    sky.update(camera, lens ? free : p, hour, underground ? 0 : weather, t);
+    sky.update(
+      camera,
+      lens ? free : p,
+      hour,
+      underground ? 0 : weather,
+      t,
+      underground ? "mine" : world.inside(p) ? "inn" : "outside",
+    );
     world.cavern(t, p, camera);
     eco(camera.position.x, camera.position.z, quality);
     grass(camera.position.x, camera.position.z, quality);

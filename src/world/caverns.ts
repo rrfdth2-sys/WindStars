@@ -1,3 +1,4 @@
+import { hillGate, streamBed, spring } from "./spring";
 import * as T from "three";
 import { V, group, mesh, glow, cyl } from "../art";
 import { mineX, poolY, sections, depthRegion, pool } from "./strata";
@@ -25,15 +26,17 @@ export function caverns(scene: T.Scene, phys: Physics, collection: T.Group) {
       [b, k, v] = sections[i];
     const H = a < 56 ? 8.3 : cap(a),
       K = a < 56 ? 8.3 : cap(b);
-    panel(
-      [
-        [-w, h, -a],
-        [w, h, -a],
-        [v, k, -b],
-        [-v, k, -b],
-      ],
-      a >= 142 ? 0x37778a : 0x697593,
-    );
+    if (a === 79) streamBed(panel);
+    else
+      panel(
+        [
+          [-w, h, -a],
+          [w, h, -a],
+          [v, k, -b],
+          [-v, k, -b],
+        ],
+        a >= 142 ? 0x37778a : 0x697593,
+      );
     for (const s of [-1, 1]) {
       const corners = [
         [s * w, h, -a],
@@ -89,9 +92,13 @@ export function caverns(scene: T.Scene, phys: Physics, collection: T.Group) {
    void main(){
     vec3 n=normalize(cross(dFdx(at),dFdy(at)));
     float veins=sin(at.y*3.+sin(at.z*.7)+cos(at.x*.9)+.45*sin(at.z*2.5+at.x));
-    float glow=.5+.5*sin(.7*at.z+at.x*.7);
+    float glow=.5+.5*sin(.7*at.z+at.x*.7+sin(at.z*1.13-at.x*1.43));
     vec3 col=tint*(.46+.28*glow+.27*smoothstep(.28,.4,veins));
     col+=vec3(.025,.18,.22)*pow(glow,4.)*smoothstep(2.,7.,abs(at.x));
+    float channel=abs(at.x+5.4-1.32*sin((-at.z-81.)*.29));
+    float springGlow=exp(-channel*.44)*smoothstep(78.,82.,-at.z)*(1.-smoothstep(100.,104.,-at.z));
+    col+=vec3(.007,.23,.33)*springGlow*(.82+.18*sin(at.z*3.+at.x*2.+clock));
+    col*=.75+.25*smoothstep(.1,.6,abs(veins));
     float water=1.-smoothstep(-28.,-26.9,at.y);
     float caustic=abs(sin(at.x*3.+sin(at.z*2.+clock))+sin(at.z*3.7+cos(at.x+clock*.8)+at.y));
     col+=water*vec3(.04,.43,.53)*pow(1.-min(1.,caustic),7.);
@@ -101,6 +108,8 @@ export function caverns(scene: T.Scene, phys: Physics, collection: T.Group) {
    }`,
   });
   mesh(root, geometry, stone);
+  hillGate(root, phys);
+  spring(root, phys);
   const block = (
     x: number,
     y: number,
@@ -288,21 +297,49 @@ export function caverns(scene: T.Scene, phys: Physics, collection: T.Group) {
     [91, -9.7],
     [200, -26],
   ]) {
-    for (const r of [2.5, 2.8, 4.4])
+    for (const r of [2.5, 2.8, 4.4]) {
+      // End the outer inlay on the east bank. The complete ring would
+      // otherwise float across the new channel in front of the bridge.
+      const gap = d === 91 && r > 4 ? 1.03 : 0;
       mesh(
         root,
-        new T.TorusGeometry(r, 0.056, 6, 80),
+        new T.TorusGeometry(r, 0.056, 6, 80, 2 * (Math.PI - gap)).rotateZ(
+          gap - Math.PI,
+        ),
         gold,
         0,
         y + 0.06,
         -d,
       ).rotation.x = Math.PI / 2;
+    }
     for (let i = 0; i < 8; i++) {
       const x = Math.cos(i * 0.785 + 0.393) * 6,
         z = Math.sin(i * 0.785 + 0.393) * 6 - d,
         H = 3 + ((i * 13) % 5);
       cyl(root, slate, x, y + H / 2, z, 0.43, 0.62, H, 10);
       cyl(root, gold, x, y + H - 0.24, z, 0.49, 0.49, 0.14, 10);
+      if (d === 91) {
+        for (const [h, r] of [
+          [0.14, 0.68],
+          [0.33, 0.64],
+          [H - 0.53, 0.51],
+        ]) {
+          cyl(root, 0x465578, x, y + h, z, r, r + 0.028, 0.18, 10);
+          cyl(root, gold, x, y + h + 0.09, z, r + 0.014, r + 0.014, 0.036, 10);
+        }
+        for (let j = 0; j < 5; j++) {
+          const a = j * Math.PI * 0.4;
+          const crest = mesh(
+            root,
+            gem,
+            neon,
+            x + Math.sin(a) * 0.57,
+            y + 1.15,
+            z + Math.cos(a) * 0.57,
+          );
+          crest.scale.set(0.076, 0.28, 0.076);
+        }
+      }
       phys.disc(mineX + x, y + H / 2, z, 0.52, H / 2);
     }
   }
@@ -364,7 +401,7 @@ export function caverns(scene: T.Scene, phys: Physics, collection: T.Group) {
     const submerged = !!pool(camera.position);
     const inside = !!depthRegion(p);
     const fog = scene.fog as T.FogExp2;
-    key.intensity = inside ? (submerged ? 29 : 17) : 0;
+    key.intensity = inside ? (submerged ? 21 : 10) : 0;
     key.position.copy(p).add(new V(0, 2.8, 0));
     if (inside) {
       fog.color.set(submerged ? 0x086487 : 0x374372);

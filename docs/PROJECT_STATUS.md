@@ -2,7 +2,7 @@
 核对日期：2026-12-13（北京时间）。项目管理快照；不是所有 AI 本地工作树的实时视图。每个已完成状态均限定验收层级。
 ## 当前决策
 - 原创二次元日式幻想3D观景、自由探索优先：自然风景、建筑、植被、光影、天气、动作/飞行、摄影与轻量探索。暂不扩展复杂战斗、经济、背包、角色养成或强制主线。
-- Codex 在 feature/s2-strata 继承 88113ee 与 C02@8ab8ca3，未合并到 develop。其他本地工作树状态 UNKNOWN。
+- Codex 在 feature/layered-world-visuals 继承 feature/s2-strata@c56c25f、88113ee 与 C02@8ab8ca3，未合并到 develop。其他本地工作树状态 UNKNOWN。
 - 不为候选数量而扩展范围。目标是精修出生点周边约200米并形成村庄、森林、山顶、天空岛的探索路线；V0.3.1 风景探索体验版仅为建议交付名，非正式发行。
 - 用户明确要求：符合游戏风格才使用，不符合则不用，不强行融合已购入/下载/入库素材。具体资产准入规则见 CODEX_START_HERE.md；候选库存不等于运行时选用清单。
 ## 基线和阶段
@@ -12,11 +12,11 @@
 | S0 导入 | 有既有验证记录，待合并 | PR #1；feature/import-v03-workspace@a7f7919c1f16086a45252aed6fc29b8885025317 | 审核与S1共同历史 |
 | S1 更新、存档、云岭驿站 | 既有A01–A06浏览器PASS，真机NOT RUN，待合并 | PR #2；feature/worldcore-content@b3f920dd5286b533e8164195d06459fb7ce1522a；该分支docs/ACCEPTANCE.md、checks/ | 优先作候选适配基线，复验后决定合并 |
 | 另一路WorldCore | 稳定区域/ID候选，有历史测试；与S1分叉 | feature/v03-world-core@672cc45eedeacd1368763af9e2dbbaad56614d40 | Codex比较重叠和有效差异；不双重实现 |
-| S2 立体空间 | 五层连通与增量包阶段验收 PASS，未宣告 S2 完成 | feature/s2-strata@11d589c，checks/strata.md | 继续真机路线与内容扩展 |
-| S3 美术、动画 | 15 款 CC0 模型接入，树冠与法线改形、全图材质着色、C01 动作沿用 | tools/scenery.py、src/world/plots.json、tests/collection.mjs | 实机观察阴影、植被与切换距离 |
-| S4 天气、光照 | 候选阶段，游戏验收NOT RUN | G01 / 后续环境模块 | 单一时间天气状态与渲染循环 |
+| S2 立体空间 | 覆土矿口、浅河与步桥通过，北端接缝已补齐 | checks/visuals/spring.txt；tests/strata.mjs | 真机跨层回归 |
+| S3 美术、动画 | 风车花坡、岸线与门廊首轮完成。两个 CC0 包 15/244 款，未新增种类 | checks/visuals.md、checks/visuals/scenery.csv、docs/SCENERY.md | 优先替换单栋村舍的屋面、窗扇和木支撑，保留可走结构 |
+| S4 天气、光照 | 地表遮蔽、湖岸、天光、分区灯光；九组等机位画布核对通过 | checks/visuals/compare.txt、tests/visuals.mjs | 后续天气和真机分档验证 |
 | S5 高级渲染、性能 | 未确认完成 | 原总任务书 | 能力检测、降级、真机测量 |
-| S6 打包与发行 | 0.3.1 测试 APK 版本码 5，v2/v3 同证书，Web 离线导入卸载 PASS | checks/strata/{signature,offline,assets-check}.txt | 等待安卓真机覆盖安装与性能测试 |
+| S6 打包与发行 | 0.3.2 版本码 7 测试 APK，旧版同证书。版本码 6 对应 Web 构建通过断网安装及回滚 | checks/visuals.md，PR #6，游戏提交 bd4e509 | 安卓真机覆盖升级、离线冷启动和画质复测 |
 ## 并行任务与资源进度
 | ID | 负责人 | 当前状态 | 证据 / 位置 | 下一步 |
 |---|---|---|---|---|

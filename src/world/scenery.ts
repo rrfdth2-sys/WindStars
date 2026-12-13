@@ -1,5 +1,5 @@
 import * as T from "three";
-import { height, islands, path, reserved } from "../land";
+import { height, islands, path, reserved, trail } from "../land";
 import { blockers } from "../nature";
 import { plotsClear } from "./strata";
 import survey from "./plots.json";
@@ -125,6 +125,19 @@ export function scenery(scene: T.Scene, phys: Physics, collection: T.Object3D) {
   scene.add(skyline);
   // Orchard, gate sentinels, summit pines and the sacred tree on the high terrace.
   const trees: [string, number, number, number, number, number?][] = [
+    ["CommonTree_1", -11.7, 110.5, 1.55, 1.63],
+    ["CommonTree_1", 11.4, 111.5, 1.54, 2.6],
+    ["Pine_2", 16.1, 102, 1.39, 0.8],
+    ["CommonTree_1", -15, 92, 0.92, 1.42],
+    ["Pine_2", -31.4, 83, 1.94, 0.4],
+    ["CommonTree_1", -27.6, 78, 1.45, 0.3],
+    ["Pine_2", 12, 80, 1.1, 1.53],
+    ["CommonTree_1", 16, 78, 1.36, 0.3],
+    ["CommonTree_1", -14, 82, 1.36, 0.83],
+    ["Pine_2", -19, 80, 1.82, 2.58],
+    ["CommonTree_1", 29, -9, 0.9, 1.4, 36],
+    ["Pine_2", 40, -14, 1.26, 0.26, 36],
+    ["CommonTree_1", 69, -34, 1.04, 1.7, 48],
     ["CommonTree_1", 53, 112, 1.2, 1.9],
     ["CommonTree_1", 70, 111, 1.45, 0.63],
     ["Pine_2", 68, 103, 1.25, 0.3],
@@ -151,7 +164,11 @@ export function scenery(scene: T.Scene, phys: Physics, collection: T.Object3D) {
       a,
       y - 0.05,
       false,
-      id === "TwistedTree_1" || (y === 100 && x !== 135.3)
+      id === "TwistedTree_1" ||
+        x === 11.4 ||
+        x === 29 ||
+        x === -15 ||
+        (y === 100 && x !== 135.3)
         ? 0xff9dbe
         : x < 0
           ? 0x5bc9a5
@@ -164,6 +181,63 @@ export function scenery(scene: T.Scene, phys: Physics, collection: T.Object3D) {
       (id === "TwistedTree_1" ? 1.05 : 0.34) * s,
       2.15 * s,
     );
+  }
+  // Sweep around the fork. Leave an uninterrupted view of the falls.
+  for (let i = 0; i < 21; i++) {
+    const z = 120 - i * 1.34,
+      x = trail(z) + Math.sin(i * 2.3) * 0.18;
+    place(
+      "RockPath_Round_Wide",
+      x,
+      z,
+      0.52 + 0.17 * Math.sin(i * 0.63),
+      i * 0.71,
+      height(x, z) + 0.017,
+      true,
+    );
+  }
+  for (const [x, z, size] of [
+    [-3, 116, 0.9],
+    [4.8, 115, 0.9],
+    [-6, 111, 0.97],
+    [6, 107, 1.3],
+    [-13, 96, 1.3],
+    [9, 92, 1.4],
+    [-6.4, 87, 0.94],
+    [4.6, 88, 1.2],
+    [-20, 91, 1.45],
+    [39, 89, 1.3],
+  ]) {
+    for (let j = 0; j < 8; j++) {
+      const a = j * 2.4,
+        X = x + Math.cos(a) * 1.2,
+        Z = z + Math.sin(a) * 0.86;
+      if (path(X, Z) < 1.38 || reserved(X, Z)) continue;
+      place(
+        ["Bush_Common_Flowers", "Fern_1", "Flower_3_Group", "Fern_1"][j % 4],
+        X,
+        Z,
+        size * [0.55, 0.12, 0.38, 0.09][j % 4],
+        a,
+        height(X, Z) - 0.06,
+        true,
+      );
+    }
+  }
+  for (const [x, z, y, r] of islands) {
+    for (let j = 0; j < 20; j++) {
+      const angle = j * 1.7,
+        X = x + Math.sin(angle) * r,
+        Z = z + Math.cos(angle) * r;
+      place(
+        "Prop_Vine1",
+        X,
+        Z,
+        0.69 + r * 0.075 * Math.cos(j) ** 2,
+        angle,
+        y - 0.23,
+      );
+    }
   }
   for (const x of [56, 66, 75, 80]) {
     place(
