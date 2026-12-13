@@ -10,6 +10,7 @@ import { loadForge } from "./forge-loader.mjs";
 import { runtimeId } from "./forge-runtime.mjs";
 import { digest } from "./forge.mjs";
 import { auditCore } from "./e09-pack.mjs";
+import { approvedForDistricts } from "./e10b-build.mjs";
 import { requireApproved } from "../src/resources/registry.ts";
 import { rockIds } from "../src/water/stone.ts";
 
@@ -50,7 +51,13 @@ export async function verifyDelivery(folder) {
     !lstatSync(web).isSymbolicLink() && statSync(web).isDirectory(),
     "Untrusted game directory",
   );
-  assert.deepEqual(auditCore(web), r.compiled.assets);
+  // Derive the approved object closure from the signed-off, recompiled districts,
+  // not from a receipt's self-declared allowlist. auditCore verifies every byte.
+  const decor = Object.fromEntries(
+    approvedForDistricts(districts).objects.map(o => ["e10b-assets/objects/" + o.path, o.path.split(".")[0]]),
+  );
+  assert.deepEqual(r.compiled.approvedDecor ?? {}, decor, "Wrong approved map resource closure");
+  assert.deepEqual(auditCore(web, decor), r.compiled.assets);
   // Resolve S4 node keys on the build side; do not ship registry prefixes
   // or duplicate meshes simply to look them up inside the game.
   const glb = readFileSync(join(web, "scenery.glb"));

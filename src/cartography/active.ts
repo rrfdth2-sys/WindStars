@@ -23,16 +23,25 @@ if (fromEditor && (!snapshot || !Array.isArray(snapshot.districts)))
   throw Error("试走快照失效，请回到星图工坊重新试走");
 const inputs: District[] =
   snapshot?.districts ?? (embedded as unknown as District[]);
-// An optional production showcase can only select a *compiled* district by
-// its known ID. A fragment is not a source for geometry, code or files.
-// No selection in a regular build (embedded = []) means no behaviour change.
+// The unchanged Android WebView loads precisely this app-private URL. Enable
+// only the reviewed, compiled mine there. This is the official map, so never
+// set trialSettings or choose a different save store at this entry point.
+const androidEntry = !!(import.meta.env?.PROD &&
+  typeof location !== "undefined" &&
+  location.origin === "https://appassets.androidplatform.net" &&
+  location.pathname === "/index.html");
+const androidCave = androidEntry ? "windstars-underground-review" : undefined;
+if (androidCave && !inputs.some(d => d.id === androidCave && d.caveStudy))
+  throw Error("正式矿道数据缺失；停止加载，不改动存档");
+// In a regular Web session the compiled review is still opt-in and isolated.
+// Hash/search input cannot select geometry or a save store in the Android app.
 const fragment =
-  import.meta.env?.PROD && typeof location !== "undefined"
+  import.meta.env?.PROD && !androidEntry && typeof location !== "undefined"
     ? new URLSearchParams(location.hash.slice(1)).get("showcase")
     : null;
-// A review is strictly opt-in. Even if compiled in the same Web bundle,
-// it cannot change a normal game or a different district's showcase.
-export const districts = inputs.filter(d=>!d.caveStudy || d.id === (snapshot?.id ?? fragment));
+export const districts = inputs.filter(
+  d => !d.caveStudy || d.id === (androidCave ?? snapshot?.id ?? fragment),
+);
 export const studies = districts.filter(d=>d.caveStudy);
 const tour = fragment ? districts.find((d) => d.id === fragment) : undefined;
 export const trialSettings: Snapshot | undefined =

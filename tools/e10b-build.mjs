@@ -149,3 +149,12 @@ if(import.meta.url===pathToFileURL(process.argv[1]??"").href) {
     console.log(JSON.stringify({...p,rows:p.rows.map(r=>r.id)},null,2));
   } else throw Error("e10b-build.mjs studio <approved-cache> | report <compiled-districts.json>");
 }
+
+// Forge producer and Android packager must derive the same closure, including
+// the one reviewed embedded wall fixture, not accept an arbitrary allowlist.
+export function approvedForDistricts(districts) {
+  return planApproved(districts.map(d=>{
+      const w=d.caveStudy?.westDress;
+      return w?{...d,features:[...d.features,{id:"west-high-torch",kind:"model",model:w.asset,solid:false,scale:w.scale,points:[[-144,0,-w.depth,"L-1"]]}]}:d;
+    }));
+}

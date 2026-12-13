@@ -1,4 +1,4 @@
-import { approvedVite,fromStage,planApproved } from "./e10b-build.mjs";
+import { approvedVite,fromStage,approvedForDistricts } from "./e10b-build.mjs";
 import { strict as assert } from "node:assert";
 import {
   readFileSync,
@@ -196,10 +196,7 @@ export async function promote(
     })),
   };
   if (web) {
-    const e10b=planApproved(districts.map(d=>{
-      const w=d.caveStudy?.westDress;
-      return w?{...d,features:[...d.features,{id:"west-high-torch",kind:"model",model:w.asset,solid:false,scale:w.scale,points:[[-144,0,-w.depth,"L-1"]]}]}:d;
-    }));
+    const e10b=approvedForDistricts(districts);
     const outDir = join(root, "web"),
       target = joinSlash(resolve("src/cartography/districts.json"));
     let loads = 0;
