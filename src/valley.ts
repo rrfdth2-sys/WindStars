@@ -8,7 +8,7 @@ export function valley(
   physics: Physics,
   house: T.Group,
   far: T.Group,
-  collection:T.Group,
+  collection: T.Group,
 ) {
   const wood = 0x774f3f,
     stone = 0xc8bc9f;
@@ -129,6 +129,80 @@ export function valley(
   mesh(gate, new T.BoxGeometry(5, 7, 0.58), 0x375670, 0, 1.83, 0);
   for (let r of [1.36, 1.65])
     mesh(gate, new T.TorusGeometry(r, 0.036, 6, 48), blue, 0, 2.62, 0.33);
+  // A celestial dial travels with the existing sliding door, while the
+  // stationary frame stays outside the opening and the walking capsule.
+  const brass = 0xe4b961,
+    slate = 0x39405c;
+  const dial = group(gate, 0, 2.62, 0.39);
+  for (let j = 0; j < 12; j++) {
+    const a = (j * PI) / 6;
+    const tip = mesh(
+      dial,
+      new T.OctahedronGeometry(0.17),
+      j % 3 ? brass : blue,
+      1.52 * sin(a),
+      1.52 * cos(a),
+      0,
+    );
+    tip.scale.set(0.52, j % 3 ? 1.04 : 2.4, 0.59);
+    tip.rotation.z = -a;
+  }
+  mesh(dial, new T.TorusGeometry(0.84, 0.068, 8, 48, 4.89), brass).rotation.z =
+    0.54;
+  for (let side of [-1, 1]) {
+    const X = -144 + side * 3;
+    for (let h of [0.22, 0.57, 4.65, 5.02]) {
+      box(X, gy + h, -23.88, 1.51, 0.27, 1.75, slate);
+      box(X, gy + h + 0.13, -23.88, 1.55, 0.05, 1.78, brass);
+    }
+    for (let dx of [-0.39, 0.39])
+      box(X + dx, gy + 2.59, -23.28, 0.087, 4, 0.11, brass);
+    for (let i = 0; i < 4; i++) {
+      box(
+        -144 + side * (1.16 + i * 0.815),
+        gy + 6.16 + i * i * 0.039,
+        -24,
+        2.43,
+        0.32,
+        2.23,
+        0x216267,
+      ).rotation.z = side * 0.088 * i;
+    }
+    for (let i = -4; i <= 4; i += 2) {
+      const z = i - 30;
+      box(-144 + side * 2.44, gy + 2.43, z, 0.18, 4.86, 0.32, 0x31455d);
+      box(
+        -144 + side * 2.35,
+        gy + 3.97,
+        z,
+        0.13,
+        1.86,
+        0.25,
+        brass,
+      ).rotation.z = side * 0.69;
+      box(-144 + side * 2.37, gy + 0.43, z, 0.34, 0.92, 0.51, 0x607383);
+      box(-144 + side * 2.37, gy + 0.84, z, 0.36, 0.09, 0.54, brass);
+    }
+    for (let j = 0; j < 4; j++) {
+      const r = collection.getObjectByName("Prop_Vine1")!.clone();
+      r.position.set(-144 + side * (1.63 + j * 0.49), gy + 6.32, -22.87);
+      r.scale.setScalar(0.39 + 0.22 * j);
+      scene.add(r);
+    }
+  }
+  for (let z = -34; z <= -26; z += 2)
+    box(-144, gy + 4.66, z, 4.86, 0.24, 0.36, 0x3a4860);
+  box(-144, gy + 5.35, -22.96, 8.62, 0.096, 0.15, brass);
+  mesh(
+    scene,
+    new T.TorusGeometry(0.64, 0.075, 6, 48),
+    brass,
+    -144,
+    gy + 5.81,
+    -22.76,
+  );
+  mesh(scene, new T.OctahedronGeometry(0.35), blue, -144, gy + 5.81, -22.75);
+  glow(scene, -144, gy + 5.81, -22.64, 2, 0x78fafb);
   const door = physics.box(-144, gy + 1.83, -24, 5, 7, 0.58);
   const tunnel = group(scene, -144, gy, -30);
   for (let s of [-1, 1]) {
@@ -155,20 +229,20 @@ export function valley(
       let o = group(scene, x + k * 1.36, height(x + k * 1.36, z) + 0.93, z);
       o.userData.dynamic = true;
       if (k === 0) {
-        const crate=collection.getObjectByName("Prop_Crate")!.clone();
-        crate.position.y=-.46;
-        crate.scale.setScalar(.86);
-        crate.castShadow=crate.receiveShadow=true;
+        const crate = collection.getObjectByName("Prop_Crate")!.clone();
+        crate.position.y = -0.46;
+        crate.scale.setScalar(0.86);
+        crate.castShadow = crate.receiveShadow = true;
         o.add(crate);
       } else if (k === 1) {
         cyl(o, 0x91593c, 0, 0, 0, 0.42, 0.42, 1.17, 16);
         for (let y of [-0.46, 0, 0.46])
           cyl(o, 0x3c4851, 0, y, 0, 0.44, 0.44, 0.083, 16);
       } else {
-        const stone=collection.getObjectByName("Rock_Medium_1")!.clone();
-        stone.position.y=-.34;
-        stone.scale.set(.26,.38,.26);
-        stone.castShadow=stone.receiveShadow=true;
+        const stone = collection.getObjectByName("Rock_Medium_1")!.clone();
+        stone.position.y = -0.34;
+        stone.scale.set(0.26, 0.38, 0.26);
+        stone.castShadow = stone.receiveShadow = true;
         o.add(stone);
       }
       physics.addProp(o, k);
