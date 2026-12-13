@@ -85,4 +85,20 @@ macOS/Linux 用 `python3 Start.py`。由验证过的本地启动器打开地址
 `node_modules` 和所有玩家存档。解包重新计算运行摘要
 `eb6e36a998109977aefd05b435409a0226fd02d8363d3b426205f00b0b6bb8c0`，
 与 Web 完全吻合。对应游戏源码的开发验收提交仍是 `060190127835dc8aa18a32ec49898b57111ee711`。
-三包 SHA 在 `checks/s6b/SHA256SUMS.txt`；后续记录不会重写这些 ZIP。
+三包及独立视频 SHA 在 `checks/s6b/SHA256SUMS.txt`；后续记录不会重写这些 ZIP。
+
+### 真游戏连续录像（单独的 MP4）
+
+`WindStars-S6B-FirstDry-Walk.mp4` 是 10.65 s / 960×540 / 20 fps 的无声走廊实录。
+从辉晶洞窟走向沉钟遗迹，最后原地转镜看高位支护，213 个实际 WebGL 帧，无传送、
+飞行、游泳或机位剪切；游戏画面取自真实试玩而非概念图。完整解码并核对起、中、末
+三处画面。该录像是单向美术取景，独立 QA 往返仍见 1397 步记录。使用软件 WebGL
+高档绘制和逐帧读取，录制墙时 9m25s **不是运行中只有这么多帧率的测量**。需 Node、
+Chromium 与 FFmpeg 才能复现录像编码：
+```sh
+node tests/s6b-west-film.mjs .studio-build/west-review/districts.json s6b-west-walk.mp4
+```
+
+可复用核心改动净增减（不含自动生成物）共 +183 / -25 行；其中 West 共用轮廓
+适配模块 112 行。工坊/预览/校验 +81 / -8 行，两块区域的工程参数只用一份 47 行 JSON；
+实际验收的连续试走和镜头是独立数据，不是地图专用运行时。
