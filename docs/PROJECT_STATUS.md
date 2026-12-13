@@ -1,5 +1,14 @@
 # WindStars · 项目进度总账
 核对日期：2026-12-12（北京时间）。项目管理快照；不是所有 AI 本地工作树的实时视图。每个已完成状态均限定验收层级。
+## 2026-12-13 16:03 · S2-X / Build 8 接管核对（最新，覆盖下方历史恢复点）
+- 管理AI核实远端 feature/connected-world-studio@4c9f5af7b37cac5dd5107e25036ec44fc46eabe0，核心0.3.3 / Android versionCode 8；相对 feature/layered-world-visuals@f3532f0aecabf103fb30ab9c58f4f9591bde2717 ahead 2 / behind 0。PR #6 仍开放未合并；其他AI未提交工作 UNKNOWN。以实际最新工作树为准，不自动合并。
+- Build7补测：开发记录 npm run test:protocol、npm run test:storage、node tests/strata.mjs、STRATA=1 npm run test:offline PASS，核对 checks/connected/b7/strata.txt、offline.txt 原始日志；这些是基线证据，不自动继承为Build8全回归。
+- Build8编辑器MVP已实现：studio.html、studio/studio.ts、src/cartography/{layout,cells,excavation,props,traffic}.ts、world.json、tests/studio.mjs；五层预览、摆放、导入导出、校验、独立草稿试走。checks/connected/editor/roundtrip.txt：木箱碰撞高度1.07533m、定位恢复偏差0.01748m、正式存档隔离；protocol.txt 20条PASS、build.txt tsc/Vite PASS（大chunk警告）、signature.txt 同签名版本码8、assets.txt 21文件与dist一致且无编辑器入口。均为Codex原始记录，管理AI静态核对，未独立执行。
+- APK 日志 SHA256 adbde6c362b91251693d0a7f6d7e6bac1511702a22db27443ee082d605f4f93a；Web ZIP 847db2f5cf6b9f322dc2f78ca8aceb42c5eddff1c2024fd1e624cfc6597b5908。未取得实际二进制，独立验签、真机、Build8旧路线全回归及新线路验收 NOT RUN。
+- 实际 world.json 仅 meadow-way、meadow-stone、meadow-flower 三项；隧道/portal/lift/cable/boat 类和运行时模块已存在，但正式新增路线尚未落地。tests/studio.mjs 验证模型放置并用warp定位，不证明连续实走、召回或地下环路。traffic.ts 可跨站直接召回，需检验沿线净空、途中跳离与多站召回/安全泊位；不据此宣称缺陷已复现。
+- **恢复位置**：feature/connected-world-studio 最新工作树，先 git status -sb、git log -5 --oneline；读取 DEVELOPMENT_PROGRESS.md、docs/S2_X_CONNECTED_WORLD.md、src/cartography/world.json 与 tests/studio.mjs。沿用 npm run studio 及现有模块，先实装第二地表入口→地下支路/环路→回地表，再实装一条地表至山地可召回交通；从出生点真实按键验证，补旧七站、跨层、途中保存/重载、触控、内容包和断网回归。不要重做编辑器、NPC、物理或引擎；保留稳定ID与协议安全边界。下一阶段实装未开始于本管理AI会话。
+- 本轮阻塞：容器无本地工作树且 GitHub DNS 不通（git ls-remote 失败），仅通过GitHub连接器读取远端与测试证据。未改源码、未合并、未覆盖其他开发分支；本次仅更新交接总账。下一步由有可运行仓库的开发环境从上述恢复位置继续。
+
 ## 当前决策
 - 原创二次元日式幻想3D观景、自由探索优先：自然风景、建筑、植被、光影、天气、动作/飞行、摄影与轻量探索。暂不扩展复杂战斗、经济、背包、角色养成或强制主线。
 - 用户要求准备原 Codex 任务恢复，实际额度状态与其未提交工作未知。Claude 额度耗尽，由管理AI接手C02，已在隔离分支实现修订并接入；离线/性能延期至可玩切片完成。
@@ -17,11 +26,11 @@ NPC、对话、日程、任务等扩展内容后置；已有候选保留，不�
 | S0 导入 | 有既有验证记录，待合并 | PR #1；feature/import-v03-workspace@a7f7919c1f16086a45252aed6fc29b8885025317 | 审核与S1共同历史 |
 | S1 更新、存档、云岭驿站 | 既有A01–A06浏览器PASS，真机NOT RUN，待合并 | PR #2；feature/worldcore-content@b3f920dd5286b533e8164195d06459fb7ce1522a；该分支docs/ACCEPTANCE.md、checks/ | 优先作候选适配基线，复验后决定合并 |
 | 另一路WorldCore | 稳定区域/ID候选，有历史测试；与S1分叉 | feature/v03-world-core@672cc45eedeacd1368763af9e2dbbaad56614d40 | Codex比较重叠和有效差异；不双重实现 |
-| S2 立体空间 | 七站连续路线已通过；深层空间/永久住宅/移动平台待做 | feature/exploration-route@88113ee6dcf01e62fb6ae946e20bddb6e5924077；checks/s2.md | 地图精修、本地交付 |
+| S2 立体空间 | Build8 五层编辑器MVP及模型试走有PASS记录；正式新增洞道/交通待实装 | feature/connected-world-studio@4c9f5af7b37cac5dd5107e25036ec44fc46eabe0；checks/connected/editor | 按顶部恢复点实装地下环路与可召回交通 |
 | S3 美术、动画 | 有候选资源，集成NOT RUN | G01、C01、Nature、G02状态如下 | 精修一处场景及角色动作 |
 | S4 天气、光照 | 候选阶段，游戏验收NOT RUN | G01 / 后续环境模块 | 单一时间天气状态与渲染循环 |
 | S5 高级渲染、性能 | 未确认完成 | 原总任务书 | 能力检测、降级、真机测量 |
-| S6 打包与发行 | 未完成 | A07–A17 尚未整体验收 | 全回归、安卓实测与存档升级 |
+| S6 打包与发行 | Build8 有构建、签名及资源一致性记录；正式发行未完成 | checks/connected/editor；A07–A17 尚未整体验收 | Build8全回归、安卓实测、附件核验与存档升级 |
 ## 并行任务与资源进度
 | ID | 负责人 | 当前状态 | 证据 / 位置 | 下一步 |
 |---|---|---|---|---|
