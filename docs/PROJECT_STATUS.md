@@ -2,6 +2,10 @@
 
 ## 最新跨会话交接 · 2026-12-13（优先于下文历史）
 
+### S6-B 联合Web交付、E10-B M14 最新复核 · 2026-12-14（UTC+8）
+S6-B HEAD `a771040bf75b5b8b01310a460ef867c375897c38`，F阶段复用S4视觉附崖水帘（低中高56/482/482面、0/12/24雾点、洞外零绘制，不新增水动力或碰撞）；A–D/F合立覆盖17个已有分段。开发同树记录PASS：五层33914步连续交通与干湿路、原西5141步、天瀑4679与东潜14714步；独立重构旧932+8410点、28负例、235旧安全点及8拒绝保持；实际工坊按钮与CLI编译一致、局部复原/越权拒绝。可复用配方见 docs/S6B_FORGE_RECIPES.md，交付见 docs/S6B_WEB_DELIVERY.md。实际从用户文件库取得 WindStars-S6B-Underground-Web.zip，13446050 B，独立计算SHA256 `3e30257b17f3b68673df2bbf29db86e7b3ba657ac49b8afe962c9343d2540254` 与开发记录一致，CRC PASS，源树55f62f6040cbbf97b8e3d64756d13410f1da4db0；已核对包内启动器及web目录存在。管理AI未独立运行游戏；本地Web非公网链接、非APK，未合并或覆盖正式安装。新版仅引用一款E10灯托，不等待全库或C04/G03。用户实际打开/设备验收待确认。
+E10-B HEAD `a1a840bcaf4e373fcc3acc831ffeb5ab9c7fd6a1` M14：8加工/技术通过、6美术批准（4干L0、2干L-1），累计新19+旧15=34/531；469仅归一化、17改过候选、1结构原型、10首批暂缓。6新件增量12对象159472B、4贴图复用、重跑零新增；Studio/CLI共用可限定技术预算、稳定ID与变更回执，逐项人工准入保留，默认构建不含新19。开发日志PASS，不推断手机性能或Token实际节省。S5-A、R01、V040集成HEAD未变；未发现C04/G03/G04远端分支或新交付，G03-R2保留候选，G04仅建议/待确认，S8/DLC仍暂缓。后续优先可安装预览需求与正式兼容集成/真机测试，签名、迁档及S5独立授权不变。本轮仅核查证据及真实ZIP并更新总账，不派发、合并、发行或修改运行时。
+ 
 ### G03-R2 接收与复验 · 2026-12-14（UTC+8）
 WindStars-G03-R2.zip 42071 B，SHA256 `494e1ab9ba226273c9b072758fd688f5ee5e4a80ff72c52a4efc12a855d29931`，14文件CRC PASS。Node22.16.0原包6/6 PASS；换入C04已核对的B12真实e09-data.json、world.json（27 features）并保留R2自带E10 fixture再跑6/6 PASS，CLI真实基础world合同PASS，识别旧15/fixture新增13。R2自带E10 fixture blob `016672c0c43416bde7d7bfbbc03d3de9d2c1096c` 与E10-B M13真实表 blob `fe65b40555fdad231762193e9f4229d00069d287` 不同，不能声称完整实际注册表与宿主集成已通过。保留动态分包读取、未知坡度null、逐件未验证、默认strictNotRun、原子临时文件写入、宿主注入接口；仍存在生产阻塞：独立负例 candidateOutPath=outPath 覆盖正式sentinel（即使抛门禁错误）；strictNotRun=false仍写出正式文件（CLI暴露--allow-not-run），报告passed=true而acceptedForOfficialWrite=false；G03允许旧稳定ID qtn:nature:Rock_Medium_3，实际M13 layout仅允许旧模型名或正式扩展artByKey，故合同不等价。bridge仍有重复fallback、模板调用未传hostScatter，测试为mock注入而非真实宿主。建议冻结R2为候选工具，不再开启泛化重写；由Codex在现有工坊接口收口时最小补丁修复输出路径隔离/禁止未验收正式写入/统一状态/真实validate、registry、scatter、track及模板透传，使用真实注册表、真实工坊及WebGL/Rapier验收。待当前Web试玩优先交付后再整合，不阻塞S6-B；R2原包未入GitHub，未创建分支、派发或修改游戏，实际集成NOT RUN。
  
