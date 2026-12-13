@@ -1,3 +1,4 @@
+import { compiledFeature } from "./validate";
 import {
   type Feature,
   type Point,
@@ -52,6 +53,7 @@ function palette(t: Template, seed: number) {
   const assets = selectAssets({
     style: "风格化",
     area: roles[t.kind],
+    ...t.assetQuery,
     seed,
     limit: 24,
     maxTriangles: t.budget,
@@ -121,7 +123,7 @@ export function distribute(
   ways: Way[],
   findings: Finding[],
 ) {
-  const features = structuredClone(a.features),
+  const features = structuredClone(a.features.map(compiledFeature)),
     structures = structuredClone(a.structures);
   const selected: PlanItem[] = [],
     reserved = new Set([
@@ -141,7 +143,12 @@ export function distribute(
       r = footprint(asset, o.scale);
     occupied.push({ at: o.at, r, id: o.id, solid: o.solid });
     triangles += asset.triangles;
-    selected.push({ ...o, source, triangles: asset.triangles });
+    selected.push({
+      ...o,
+      model: asset.name,
+      source,
+      triangles: asset.triangles,
+    });
   }
   for (const o of a.objects) add(o);
   for (const gen of a.templates) {

@@ -86,6 +86,17 @@ export type Template = {
   altitude?: [number, number];
   materials?: Surface[];
   models?: string[];
+  assetQuery?: {
+    text?: string;
+    category?: string;
+    tags?: string[];
+    sourcePack?: "nature" | "village";
+    terrain?: string;
+    style?: string;
+    area?: string;
+    maxBytes?: number;
+    maxMaterials?: number;
+  };
   style?: "jade" | "indigo" | "amber";
   tint?: number;
   budget?: number;

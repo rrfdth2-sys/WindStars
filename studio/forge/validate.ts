@@ -1,15 +1,17 @@
 import { readWater } from "./water-api1";
+import { requireApproved } from "../../src/resources/registry";
 import { check, LAYERS, text } from "../../src/core/protocol";
 import {
   models,
   validate,
   layout,
   type Point,
+  type Feature,
 } from "../../src/cartography/layout";
 import { paints, within, type Bounds } from "../../src/cartography/region";
 import { brushes, types, routes, type Project, type Placement } from "./spec";
 function keys(v: object, required: string, optional = "") {
-  const need = required.split(" "),
+  const need = required ? required.split(" ") : [],
     allow = new Set([...need, ...optional.split(" ")]);
   check(
     v &&
@@ -60,6 +62,13 @@ function at(p: Point, b?: Bounds) {
 function color(v?: number) {
   opt(v, 0, 0xffffff, true);
 }
+// Stable E09 IDs are an authoring convenience. Resolve before the immutable
+// world validator; do not expose the registry or expand the runtime schema.
+export function compiledFeature(f: Feature): Feature {
+  return f.kind === "model"
+    ? { ...f, model: requireApproved(f.model!).name }
+    : f;
+}
 function placement(o: Placement, b?: Bounds) {
   keys(o, "id title model at scale yaw solid", "lock group tint");
   id(o.id);
@@ -69,7 +78,7 @@ function placement(o: Placement, b?: Bounds) {
   num(o.yaw, -360, 360);
   if (o.group !== undefined) id(o.group);
   check(
-    models.includes(o.model) &&
+    models.includes(requireApproved(o.model).name) &&
       typeof o.solid === "boolean" &&
       (o.lock === undefined || typeof o.lock === "boolean"),
     "预制模型、碰撞或锁定字段无效",
@@ -160,7 +169,7 @@ export function parseProject(raw: unknown): Project {
       keys(
         t,
         "id kind at radius count",
-        "seed density spacing scale yaw grade altitude materials models style tint budget anchors",
+        "seed density spacing scale yaw grade altitude materials models style tint budget anchors assetQuery",
       );
       unique(t.id);
       check(Object.hasOwn(types, t.kind), "未知模板");
@@ -180,9 +189,35 @@ export function parseProject(raw: unknown): Project {
           pair(v, min, max);
           check(v[1] >= v[0], "参数范围颠倒");
         }
+      if (t.assetQuery !== undefined) {
+        const q = t.assetQuery;
+        check(!["village", "town", "buildings", "lookout", "island", "chamber"].includes(t.kind),
+          "结构生成器不接收模型筛选器，请用实例模板布置周边物件");
+        check(!t.models, "models 和 assetQuery 选一项");
+        keys(
+          q,
+          "",
+          "text category tags sourcePack terrain style area maxBytes maxMaterials",
+        );
+        if (q.sourcePack !== undefined)
+          check(
+            q.sourcePack === "nature" || q.sourcePack === "village",
+            "未知资源包",
+          );
+        for (const v of [q.text, q.category, q.terrain, q.style, q.area])
+          if (v !== undefined) text(v);
+        if (q.tags !== undefined) {
+          list(q.tags, 16);
+          q.tags.forEach((v) => text(v, 24));
+        }
+        opt(q.maxBytes, 0, 100000000, true);
+        opt(q.maxMaterials, 0, 1024, true);
+      }
       if (t.models !== undefined) {
         list(t.models, 30, 1);
-        t.models.forEach((m) => check(models.includes(m), "未登记资源 " + m));
+        t.models.forEach((m) =>
+          check(models.includes(requireApproved(m).name), "未登记资源 " + m),
+        );
       }
       if (t.materials !== undefined) {
         list(t.materials, 4, 1);
@@ -289,7 +324,7 @@ export function parseProject(raw: unknown): Project {
   );
   validate({
     ...layout,
-    features: [...layout.features, ...p.areas.flatMap((a) => a.features)],
+    features: [...layout.features, ...p.areas.flatMap((a) => a.features.map(compiledFeature))],
   });
   const ids = new Set();
   for (const prefab of p.prefabs) {

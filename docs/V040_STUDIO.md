@@ -41,3 +41,15 @@ npm run forge -- pack
 浏览器里不带片段的根地址是正常游戏；审核过的示范核心才识别固定片段 `#showcase=jade-valley`。试走与普通存档隔离。不要双击 file:// 页面。测试的 64 个地面命中不能推出所有地面或全机型都正确；过桥/屋檐遮挡、未采样网格和真机画质需单独复核。
 
 门禁回归：`npm run test:forge`、`node tests/production.mjs`、`node tests/v040-forge.mjs`、`node tests/forge-editor.mjs`；generate 和 trial 后再运行 `node tests/forge-export.mjs`。不同项目不要共用同一输出目录。真实体验以正式 WebGL 和真机测试为准。
+
+## 4. E09 选材与稳定 ID
+
+编辑器与 AI 使用同一个资源表。用 `node tools/e09-assets.mjs query '{"text":"木箱","approvedOnly":true}'` 查已审核 ID。在工程的 `objects[].model`、模型要素及模板 `models` 中，可使用旧名或稳定 ID，如 `qtn:village:Prop_Crate`。生成时归一为已支持的核心名，工程原件不改。例：
+
+```json
+{"id":"grove","kind":"forest","at":[122,8,206,"L0"],"radius":17,"count":12,"assetQuery":{"text":"阔叶树","sourcePack":"nature","category":"植被","maxBytes":24000000}}
+```
+
+`assetQuery` 和 `models` 二选一。前者仅供散布类模板，不能改变白名单；可筛选 text/category/tags/sourcePack/terrain/style/area/maxBytes/maxMaterials。模板本身的 seed、budget 控制复现和三角面。无合规结果或预算为零时不要强制补满。结构模板用于生成既有驿站等构件，若要布置其周边实例，另添散布模板。
+
+`node tests/v040-assets.mjs` 对照浏览器与命令行的精确区域 SHA。亲自检查资源包：`node tests/e09-pack.mjs .studio-build/districts.json`，再运行 `node tests/e09-runtime.mjs .studio-build/districts.json` 核对材质、LOD、实际放置与物理。发行只用已适配的核心场景；不要把素材候选库、开发子集或 editor 复制到 public。
