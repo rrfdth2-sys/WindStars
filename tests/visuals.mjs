@@ -6,6 +6,7 @@ mkdirSync(out, { recursive: true });
 await withBrowser(
   async (page) => {
     await manual(page);
+    page.setDefaultNavigationTimeout(180000);
     await page.addInitScript(() => {
       let s = 31967;
       Math.random = () =>
@@ -52,9 +53,17 @@ await withBrowser(
           game.warp(x, y ?? ground(x, z), z, 0);
           settle(40);
           if (!show) return;
+          // The new river triangulation changes capsule settling by fractions
+          // of a millimetre. Use the in-game photo mode over the west bank.
+          if (name === "river") {
+            game.warp(-144, -9.746, -86, 0);
+            camera.position.set(-147.85, -7.56, -85.88);
+            el("photo").click();
+          }
           tick(1e7 + i * 100);
           renderer.getContext().finish();
           const canvas = renderer.domElement;
+          if (name === "river") el("back").click();
           return {
             url: canvas.toDataURL(),
             args: {

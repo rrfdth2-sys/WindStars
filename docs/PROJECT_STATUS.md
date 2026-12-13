@@ -13,10 +13,10 @@
 | S1 更新、存档、云岭驿站 | 既有A01–A06浏览器PASS，真机NOT RUN，待合并 | PR #2；feature/worldcore-content@b3f920dd5286b533e8164195d06459fb7ce1522a；该分支docs/ACCEPTANCE.md、checks/ | 优先作候选适配基线，复验后决定合并 |
 | 另一路WorldCore | 稳定区域/ID候选，有历史测试；与S1分叉 | feature/v03-world-core@672cc45eedeacd1368763af9e2dbbaad56614d40 | Codex比较重叠和有效差异；不双重实现 |
 | S2 立体空间 | 覆土矿口、浅河与步桥通过，北端接缝已补齐 | checks/visuals/spring.txt；tests/strata.mjs | 真机跨层回归 |
-| S3 美术、动画 | 出生点风车、花坡、石道与岸线第一轮，保留 15 款 CC0 资产和现有动画 | src/world/bloom.ts、scenery.ts、tests/visuals.mjs | 按对照帧修剪遮挡，继续地下入口 |
-| S4 天气、光照 | 首轮日照、云层、水面、地表遮蔽和分区灯光 | src/render.ts、sky.ts；tests/visuals.mjs | 九组画布终检及安卓实机 |
+| S3 美术、动画 | 风车花坡、岸线与门廊首轮完成。两个 CC0 包 15/244 款，未新增种类 | checks/visuals.md、checks/visuals/scenery.csv、docs/SCENERY.md | 优先替换单栋村舍的屋面、窗扇和木支撑，保留可走结构 |
+| S4 天气、光照 | 地表遮蔽、湖岸、天光、分区灯光；九组等机位画布核对通过 | checks/visuals/compare.txt、tests/visuals.mjs | 后续天气和真机分档验证 |
 | S5 高级渲染、性能 | 未确认完成 | 原总任务书 | 能力检测、降级、真机测量 |
-| S6 打包与发行 | 0.3.2 版本码 7 已打包，同签名，APK 和 Web ZIP 均与 dist 一致 | checks/visuals/{signature,android,assets-check}.txt | 真机覆盖升级与断网冷启动 |
+| S6 打包与发行 | 0.3.2 版本码 7 测试 APK，旧版同证书。版本码 6 对应 Web 构建通过断网安装及回滚 | checks/visuals.md，PR #6，游戏提交 bd4e509 | 安卓真机覆盖升级、离线冷启动和画质复测 |
 ## 并行任务与资源进度
 | ID | 负责人 | 当前状态 | 证据 / 位置 | 下一步 |
 |---|---|---|---|---|
