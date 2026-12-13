@@ -65,3 +65,7 @@
 ### 2026-12-13 · S3-E / 01 · 版本化区域与局部地形笔刷
 - 分支 feature/s3e-studio-v2，前一远端断点 4bae5c6b7f7526780e57d39c0339339836dcccfb。未合并。
 - 已核对 handoff/ai-resources 的 CODEX_START_HERE、PROJECT_STATUS、资源表和实际 Build 9：基线 4bae5c6、树 ecfe8c5。工程 v2 新增局部网格、高度和材质笔刷、撤销恢复、导入与严格边界；保留 world.json。node tests/forge-terrain.mjs、tsc --noEmit PASS，见 checks/s3e/terrain.txt。暂未接入游戏、碰撞、场景生成和编辑界面；下一步由同一份区域工程生成样条、场景和诊断。
+
+### 2026-12-13 · S3-E / 02 · 样条放样与兼容旧矿网
+- 分支 feature/s3e-studio-v2，前一远端断点 913e6e98d3a53045295e4cf6e26efc208b0a382c。未合并。
+- 六种道路桥梁的中心线、横断面与坡度/折返检查；曲线隧道选择性接入旧米格，未改已有隧道数据。node tests/forge-roads.mjs、tsc --noEmit、FAST=1 node tests/veins.mjs PASS（旧矿往返 15,124 步）。见 checks/s3e/roads.txt。新桥、曲线洞的实际试走尚未验收；下一步导出结构化示范区、复用场景实例和 WorldCore。

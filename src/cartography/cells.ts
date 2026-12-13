@@ -1,3 +1,4 @@
+import { onSpan, track } from "./paths";
 import { routes, tunnels, type Feature } from "./layout";
 import type { Layer } from "../core/protocol";
 
@@ -55,7 +56,54 @@ function add(f: Feature, i: number) {
       });
     }
 }
-for (const f of tunnels) for (let i = 1; i < f.points.length; i++) add(f, i);
+// The same metre-cell union as the surveyed grid. Select the closest
+// centerline segment before assigning a floor to avoid seams inside a bend.
+function curved(f: Feature) {
+  const line = track(f),
+    r = (f.width ?? 4) / 2;
+  const nearest = new Map<number, { distance: number; cell: Cell }>();
+  for (let n = 1; n < line.length; n++) {
+    const a = line[n - 1],
+      b = line[n];
+    for (
+      let x = Math.floor(Math.min(a[0], b[0]) - r);
+      x < Math.ceil(Math.max(a[0], b[0]) + r);
+      x++
+    ) {
+      for (
+        let z = Math.floor(Math.min(a[2], b[2]) - r);
+        z < Math.ceil(Math.max(a[2], b[2]) + r);
+        z++
+      ) {
+        const { d, t } = onSpan(x + 0.5, z + 0.5, a, b),
+          id = key(x, z);
+        if (
+          d > r ||
+          cells.has(id) ||
+          d >= (nearest.get(id)?.distance ?? Infinity)
+        )
+          continue;
+        nearest.set(id, {
+          distance: d,
+          cell: {
+            x,
+            z,
+            id: f.id,
+            layer: t < 0.5 ? a[3] : b[3],
+            open: false,
+            height: f.height ?? 4.8,
+            floor: (u, v) => onSpan(u, v, a, b).y,
+          },
+        });
+      }
+    }
+  }
+  for (const [i, s] of nearest) cells.set(i, s.cell);
+}
+for (const f of tunnels) {
+  if (f.curve !== undefined) curved(f);
+  else for (let i = 1; i < f.points.length; i++) add(f, i);
+}
 for (const f of routes)
   if (f.kind === "lift" && f.points[0][3].startsWith("L-")) {
     const [[x, y, z, l], [, top]] = f.points;

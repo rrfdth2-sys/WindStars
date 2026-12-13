@@ -26,6 +26,8 @@ export type Feature = {
   solid?: boolean;
   width?: number;
   height?: number;
+  curve?: number;
+  tint?: number;
 };
 export type Layout = { world: "windstars"; schema: 1; features: Feature[] };
 export const draftKey = "windstars.studio.1";
@@ -70,7 +72,7 @@ export function validate(raw: unknown): Layout {
     );
     test(
       Object.keys(f).every((k) =>
-        "id title kind points model scale yaw solid width height"
+        "id title kind points model scale yaw solid width height curve tint"
           .split(" ")
           .includes(k),
       ),
@@ -82,6 +84,22 @@ export function validate(raw: unknown): Layout {
           ? f.points.length >= 2 && f.points.length <= 40
           : f.points.length === 1),
       "节点数不符",
+    );
+    test(
+      f.curve === undefined ||
+        (f.kind === "tunnel" &&
+          Number.isFinite(f.curve) &&
+          f.curve >= 0 &&
+          f.curve <= 1),
+      "曲率参数只用于样条隧道",
+    );
+    test(
+      f.tint === undefined ||
+        (f.kind === "model" &&
+          Number.isInteger(f.tint) &&
+          f.tint >= 0 &&
+          f.tint <= 0xffffff),
+      "无效模型着色",
     );
     if (f.kind === "model")
       test(models.includes(f.model!), "仅允许预制库中的模型");
@@ -124,7 +142,9 @@ export function validate(raw: unknown): Layout {
       test(Math.hypot(d, y - Y) >= 2, "相邻节点过近");
       if (passage(f.kind)) {
         test(
-          (x === X || z === Z) && d >= 2 && Math.abs(y - Y) <= d * 0.58,
+          (x === X || z === Z || f.curve !== undefined) &&
+            d >= 2 &&
+            Math.abs(y - Y) <= d * 0.58,
           "通道需沿网格轴向，坡度不超过 58%",
         );
         budget += d * (f.width ?? 4);
