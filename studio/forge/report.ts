@@ -80,7 +80,7 @@ export function previewSvg(b: Built, n = 0) {
       const patch=sculptExisting(d.caveStudy.regional,d.caveStudy.seed);
       for(const c of d.caveStudy.regional.cuts){
         const path=Array.from(cells.values()).filter(s=>s.id===c.target&&patch.at(s)).map(s=>"M"+s.x+" "+s.z+"h1v1h-1Z").join(" ");
-        out.push('<path fill="'+(c.profile==="adit"?"#a07d68":c.profile==="vault"?"#598698":"#568269")+'" d="'+path+'"><title>'+esc(c.target)+'</title></path>');
+        out.push('<path fill="'+(c.profile==="adit"?"#a07d68":c.profile==="vault"?"#598698":c.profile==="karst"?"#568269":"#427d92")+'" d="'+path+'"><title>'+esc(c.target)+'</title></path>');
       }
       for(const [x,z,r] of d.caveStudy.regional.keep)out.push('<circle fill="none" stroke="#fdd688" stroke-width=".1" cx="'+x+'" cy="'+z+'" r="'+r+'"/>');
     }

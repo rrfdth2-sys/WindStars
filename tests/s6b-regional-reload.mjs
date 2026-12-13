@@ -10,11 +10,11 @@ const dir=resolve(archive),here=process.cwd(),districts=read(dataFile),points=re
 const {migrate,SLOT,STAR_IDS}=await loadForge("/src/core/save.ts");
 const host=districts.filter(d=>!d.caveStudy),active=districts.find(d=>d.id===phase.area);
 assert(active?.caveStudy);
-const r=phase.probes.filter((_,i)=>phase.stage==="A"?[0,1,2,3,4,5,6].includes(i):i<9);
+const r=phase.probes.filter((_,i)=>phase.stage==="A"?[0,1,2,3,4,5,6].includes(i):phase.stage==="C"?[0,2,5,6,9].includes(i):i<9);
 const lines=r.map(([x,y,z])=>{
   let best;
   for(const p of points) {
-    if(!p[5]||(!["center","protected-route","wet-edge","layer-boundary","old-seam"].includes(p[0])))continue;
+    if(!p[5]||(!["center","protected-route","wet-edge","water-column","layer-boundary","old-seam"].includes(p[0])))continue;
     const dist=Math.hypot(p[2][0]-x,p[2][1]-y,p[2][2]-z);
     if(!best||dist<best[0])best=[dist,p];
   }
@@ -60,6 +60,7 @@ async function run(where,enabled){
         assert.equal(boot.area,lines[i].progress.position.region);
         assert.equal(boot.layer,lines[i].progress.position.layer);
         result.push({boot,lived});
+        console.log(enabled?"candidate":"original",i,boot.area,boot.layer,boot.xyz);
         if(i+1<lines.length){
           await page.evaluate(i=>sessionStorage.setItem("regional-test-point",String(i)),i+1);
           await page.reload();

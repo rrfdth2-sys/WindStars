@@ -293,7 +293,7 @@ export function viewport(h: Host) {
       for(const c of cells.values())if(c.layer===layer&&sketch.at(c)){
         const {x,z}=c, q=[[x,z],[x,z+1],[x+1,z+1],[x+1,z]];
         const crown=sketch.crown(c,q);
-        put(crown.positions,crown.finish[0][1]===1?0x9e7e68:crown.finish[0][1]===2?0x688b95:0x70937f);
+        put(crown.positions,crown.finish[0][1]===1?0x9e7e68:crown.finish[0][1]===2?0x688b95:crown.finish[0][1]===3?0x70937f:0x518293);
         for(const p of sketch.pendants(c))put(p.positions,0x4c7d70);
         const dirs=[[-1,0],[0,1],[1,0],[0,-1]];
         dirs.forEach(([dx,dz],i)=>{

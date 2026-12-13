@@ -2,7 +2,7 @@
 // all other shafts, walls, floors, fixed woodwork, water and lamp shader paths
 // are the host material. Coordinates use the runtime's original metre scale.
 export const regionalFinish=/* glsl */`
-varying vec2 surveyMark;
+varying vec3 surveyMark;
 float rockHash3(vec3 p){
  p=fract(p*.12187);p+=dot(p,p.zxy+19.21);return fract((p.x+p.z)*p.y);
 }
@@ -12,12 +12,13 @@ float rockNoise3(vec3 p){
  vec2 b=vec2(mix(rockHash3(i+vec3(0,0,1)),rockHash3(i+vec3(1,0,1)),f.x),mix(rockHash3(i+vec3(0,1,1)),rockHash3(i+vec3(1,1,1)),f.x));
  return mix(mix(a.x,a.y,f.y),mix(b.x,b.y,f.y),f.z);
 }
-vec3 stoneSurvey(vec3 col,vec3 p,float amount,float kind){
+vec3 stoneSurvey(vec3 col,vec3 p,float amount,float kind,float waterline){
  if(amount<.004)return col;
  vec3 px=dFdx(p),py=dFdy(p),n=normalize(cross(px,py));
  if(dot(n,cameraPosition-p)<0.)n=-n;
  float vault=1.-smoothstep(.4,.85,abs(kind-2.));
- float karst=step(2.5,kind);
+ float karst=1.-smoothstep(.42,.86,abs(kind-3.));
+ float erosion=step(3.5,kind);
  float wide=rockNoise3(p*vec3(.54,.65,.50));
  float medium=rockNoise3(p*vec3(1.71,1.40,1.32)+wide*.7);
  float pebble=rockNoise3(p*vec3(5.05,5.17,5.71));
@@ -32,7 +33,10 @@ vec3 stoneSurvey(vec3 col,vec3 p,float amount,float kind){
  float v=fract(uv.y*1.36+medium*.16);
  float mortar=smoothstep(.013,.10,min(min(u,1.-u),min(v,1.-v)));
  float block=rockHash3(vec3(floor(uv.x*.82+mod(tier,2.)*.50),tier,5.9));
+ float watercut=1.-smoothstep(.096,.74,abs((p.y-waterline)-.20+.25*wide));
+ float sediment=fract(p.y*1.14+.05*p.z+wide*.38);
  float shade=mix(1.-.43*seam,.54+.46*mortar,vault);
+ shade*=mix(1.,.74+.24*smoothstep(.07,.83,sediment)+.31*watercut,erosion);
  float h=wide*.50+medium*.19+pebble*.06+mix(.21*laminate-.07*seam,.17*mortar+.12*block,vault);
  vec3 a=cross(py,n),b=cross(n,px);
  float det=dot(a,px);
@@ -43,8 +47,12 @@ vec3 stoneSurvey(vec3 col,vec3 p,float amount,float kind){
  float mainLight=.78+.34*dot(normals,normalize(vec3(.46,-.72,.30)));
  float rim=.80+.25*dot(normals,normalize(vec3(-.66,-.35,-.77)));
  float mixed=vault*block*.24+wide*.39+medium*.26+pebble*.09;
+ dark=mix(dark,vec3(.027,.075,.112),erosion);
+ stone=mix(stone,vec3(.175,.35,.397),erosion);
+ quartz=mix(quartz,vec3(.43,.48,.31),erosion);
  vec3 lit=mix(dark,stone,.16+.87*smoothstep(.13,.86,mixed))*shade*mainLight*rim;
  lit+=quartz*((1.-seam)*smoothstep(.63,.94,medium)*.09);
- return mix(col,lit,amount*.88);
+ lit+=erosion*watercut*vec3(.043,.045,.016);
+ return mix(col,lit,amount*mix(.88,.58+.16*smoothstep(-1.3,.9,p.y-waterline),erosion));
 }
 `;

@@ -3,22 +3,22 @@
 // No terrain grid, navigation graph, occupancy, or save point gets rewritten.
 import { cellAt, cells } from "./cells";
 import { onSpan } from "./paths";
-import { waters } from "./water/map";
+import { baseWater,waters } from "./water/map";
 import builtIn from "./world.json";
 import type { Feature } from "./layout";
 
 type Cell = NonNullable<ReturnType<typeof cellAt>>;
 type XYZ = [number,number,number];
-type Mark = [number,number];
+type Mark = [number,number,number];
 type Bound = [number,number,number,number]; // minX,maxX,minZ,maxZ
-export const profiles = { adit: 1, vault: 2, karst: 3 } as const;
+export const profiles = { adit: 1, vault: 2, karst: 3, erosion: 4 } as const;
 export type RockProfile = keyof typeof profiles;
 export type RegionalPlan = {
-  cuts: { target:string; box:Bound; profile:RockProfile; relief:number }[];
+  cuts: { target:string; box:Bound; profile:RockProfile; relief:number; seed?:number }[];
   keep: [number,number,number][]; // protect measured joins, fixtures and openings
 };
 type Cut = RegionalPlan["cuts"][number];
-type Zone = { f:Feature; span:number; cut:Cut; alongX:boolean };
+type Zone = { f:Feature; span:number; cut:Cut; alongX:boolean; waterline:number|null };
 const featureMap=new Map((builtIn.features as Feature[]).map(f=>[f.id,f]));
 const clamp=(x:number,a=0,b=1)=>Math.min(b,Math.max(a,x));
 const blend=(a:number,b:number,t:number)=>a+(b-a)*t;
@@ -68,7 +68,7 @@ function readyCells(plan:RegionalPlan) {
   for(const [c,cut] of selected){
     const wet=[[-1,-1],[-1,0],[-1,1],[0,-1],[0,0],[0,1],[1,-1],[1,0],[1,1]]
       .map(([x,z])=>cellAt(c.x+x+.5,c.z+z+.5)).flatMap(c=>c&&water.has(c)?[water.get(c)!]:[])[0];
-    if(wet){
+    if(wet && cut.profile!=="erosion"){
       selected.delete(c);
       rows[cut.target].excluded++;
       avoided[wet]=(avoided[wet]??0)+1;
@@ -87,7 +87,10 @@ export function sculptExisting(plan:RegionalPlan,seed:number) {
     const f=featureMap.get(cut.target);
     if(!f)throw Error("Unknown base passage "+cut.target);
     const [a,b,u,v]=cut.box;
-    zones.set(cut.target,{f,span:(f.width??4)*.5,cut,alongX:b-a>v-u});
+    const body=cut.profile==="erosion"?baseWater.bodies.find(w=>w.id===cut.target&&w.bed==="gallery"&&w.layer==="L-2"):undefined;
+    if(cut.profile==="erosion"&&!body)throw Error("Only surveyed natural wet passages can use water erosion");
+    const waterline=body?Math.max(...body.points.map(p=>p[1])):null;
+    zones.set(cut.target,{f,span:(f.width??4)*.5,cut,alongX:b-a>v-u,waterline});
   }
   const windows=new Map<Cell,Zone>();
   const counts:Record<string,number>={};
@@ -96,9 +99,9 @@ export function sculptExisting(plan:RegionalPlan,seed:number) {
     windows.set(c,zones.get(c.id)!);
     counts[c.id]=(counts[c.id]??0)+1;
   }
-  type Corner={top:XYZ;bottom:XYZ;push:number;shade:number;kind:number;nx:number;nz:number;grain:number};
+  type Corner={top:XYZ;bottom:XYZ;push:number;shade:number;kind:number;nx:number;nz:number;grain:number;band:number;waterline:number};
   const seen=new Map<string,Corner>();
-  const witness={cells:windows.size,byId:counts,faces:0,minVault:Infinity,maxRib:0,roofPendants:0,pendantClearance:Infinity,avoidedWet:survey.avoided};
+  const witness={cells:windows.size,byId:counts,faces:0,minVault:Infinity,maxRib:0,roofPendants:0,pendantClearance:Infinity,wetFreeboard:Infinity,erosionStandingFaces:0,avoidedWet:survey.avoided};
   function joint(c:Cell,x:number,z:number) {
     const key=c.id+":"+c.layer+":"+x+":"+z+":"+c.floor(x,z);
     const s=windows.get(c)!;
@@ -119,41 +122,54 @@ export function sculptExisting(plan:RegionalPlan,seed:number) {
     let distance=Infinity;
     for(let i=1;i<s.f.points.length;i++)
       distance=Math.min(distance,onSpan(x,z,s.f.points[i-1],s.f.points[i]).d);
-    const across=clamp(distance/s.span),broad=noise(x*.193,z*.19,seed+24),
-      splinter=noise(x*.93,z*.92,seed+31);
-    const vault=s.cut.profile==="vault", natural=s.cut.profile==="karst";
+    const local=s.cut.seed??seed;
+    const across=clamp(distance/s.span),broad=noise(x*.193,z*.19,local+24),
+      splinter=noise(x*.93,z*.92,local+31);
+    const vault=s.cut.profile==="vault", natural=s.cut.profile==="karst", water=s.waterline!==null;
     const masonry=1-ease(Math.abs(fract((along+240)/4.85)-.5)*4.7);
-    const strata=Math.pow(across,vault?2.35:natural?2.05:2.70), strength=fade*s.cut.relief;
+    // Keep the old full swim-body envelope above the actual surveyed waterline.
+    // When the original roof is already too low, do not move it at all.
+    const floor=c.floor(x,z), protectedRise=water?Math.max(margin,s.waterline!-floor+2.24):margin;
+    const open=water?ease((c.height-protectedRise-.36)/.72):1;
+    const strata=Math.pow(across,vault?2.35:natural?2.05:2.70), strength=fade*s.cut.relief*open;
     const drop=(vault
       ? .12+broad*.19+strata*(.73+c.height*.122)+.42*masonry
       : natural ? .17+.55*broad+.30*splinter+strata*(.67+1.17*broad)+.21*Math.sin(along*.61)**2
-        : .13+.41*broad+.20*splinter+strata*.91+.19*Math.sin(along*.677)**2)*strength;
-    const floor=c.floor(x,z);
-    const y=floor+Math.max(margin+.75,c.height-drop);
-    const push=Math.min(.65,(vault?.34+.28*masonry:natural?.29+.53*broad+.19*splinter:.31+.34*broad+.14*splinter)*strength);
+        : water ? .12+.22*broad+.25*splinter+strata*(.42+.81*broad)
+          : .13+.41*broad+.20*splinter+strata*.91+.19*Math.sin(along*.677)**2)*strength;
+    const guard=water?protectedRise+.36:margin+.75;
+    const y=floor+Math.min(c.height,Math.max(guard,c.height-drop));
+    const push=Math.min(.65,(vault?.34+.28*masonry:natural?.29+.53*broad+.19*splinter:water?.12+.49*broad:.31+.34*broad+.14*splinter)*strength);
     const j:Corner={top:[x,y,z],bottom:[x,floor,z],push,shade:fade,kind:profiles[s.cut.profile],
-      nx:tx/len,nz:tz/len,grain:splinter};
+      nx:tx/len,nz:tz/len,grain:splinter,band:Math.min(y-floor,protectedRise),waterline:s.waterline??0};
     seen.set(key,j);
     if(fade>.05)witness.minVault=Math.min(witness.minVault,y-floor);
     witness.maxRib=Math.max(witness.maxRib,push);
+    if(water&&fade>.05&&drop>1e-7)witness.wetFreeboard=Math.min(witness.wetFreeboard,y-s.waterline!);
     return j;
   }
-  const mark=(j:Corner):Mark=>[j.shade,j.kind];
+  const mark=(j:Corner):Mark=>[j.shade,j.kind,j.waterline];
   function crown(c:Cell,corners:number[][]) {
     const zones=corners.map(([x,z])=>joint(c,x,z));
     return {positions:zones.map(j=>j.top),finish:zones.map(mark)};
   }
   function wall(c:Cell,l:XYZ,r:XYZ) {
     const A=joint(c,l[0],l[2]),B=joint(c,r[0],r[2]);
+    if(A.kind===profiles.erosion && A.push<1e-7 && B.push<1e-7) {
+      witness.faces+=2;
+      witness.erosionStandingFaces+=2;
+      return [{positions:[A.bottom,B.bottom,B.top,A.top],finish:[mark(A),mark(B),mark(B),mark(A)]}];
+    }
     const step=(j:Corner,t:number):XYZ=>{
       if(t===0)return j.bottom;
       if(t===1)return j.top;
       const [x,y,z]=j.bottom;
       // Exact unchanged xz and original slope for the entire lower band.
-      if(t===tiers[1])return [x,y+margin,z];
+      const band=A.kind===profiles.erosion?Math.min(j.band,j.top[1]-y-.006):j.band;
+      if(t===tiers[1])return [x,y+band,z];
       const h=(t-tiers[1])/(1-tiers[1]);
       const swell=j.push*Math.sin(Math.PI*h)*(.77+.35*j.grain);
-      return [x-j.nx*swell,blend(y+margin,j.top[1],h),z-j.nz*swell];
+      return [x-j.nx*swell,blend(y+band,j.top[1],h),z-j.nz*swell];
     };
     const panels:{positions:XYZ[];finish:Mark[]}[]=[];
     for(let i=1;i<tiers.length;i++){
@@ -169,22 +185,22 @@ export function sculptExisting(plan:RegionalPlan,seed:number) {
   function pendants(c:Cell){
     const zone=windows.get(c),panels:{positions:XYZ[];finish:Mark[]}[]=[];
     if(zone?.cut.profile!=="karst")return panels;
-    const {x,z}=c,salt=hash(x,z,seed+74);
-    const open=noise(x*.49,z*.57,seed+42);
+    const {x,z}=c,local=zone.cut.seed??seed,salt=hash(x,z,local+74);
+    const open=noise(x*.49,z*.57,local+42);
     if(salt>.07+.35*open||witness.roofPendants>=126)return panels;
     const j=[joint(c,x,z),joint(c,x,z+1),joint(c,x+1,z+1),joint(c,x+1,z)];
     if(j.some(a=>a.shade<.74))return panels;
     const root=(j[1].top[1]+j[3].top[1])*.5, f=c.floor(x+.5,z+.5);
-    const depth=Math.min(root-f-3.15,.71+.74*open+.46*hash(x,z,seed+45));
+    const depth=Math.min(root-f-3.15,.71+.74*open+.46*hash(x,z,local+45));
     if(depth<.37)return panels;
-    const angle=hash(x,z,seed+8)*6.2831853;
+    const angle=hash(x,z,local+8)*6.2831853;
     const form=[[0,.88],[.22,1],[.50,.69],[.86,.30],[1,.04]];
     const size=Math.min(.345,.16+.12*open+.037*salt), levels:XYZ[][]=[];
     for(const [t,r] of form){
       const ring:XYZ[]=[];
       for(let i=0;i<6;i++){
         const a=angle+i/6*6.2831853+.16*t;
-        const m=r*size*(.84+.28*hash(x+11*i,z+3*i,seed+12));
+        const m=r*size*(.84+.28*hash(x+11*i,z+3*i,local+12));
         ring.push([x+.5+Math.cos(a)*m+.105*t*(open-.5),root+.075-t*(depth+.075),
           z+.5+Math.sin(a)*m+.095*t*(salt-.5)]);
       }
@@ -192,7 +208,7 @@ export function sculptExisting(plan:RegionalPlan,seed:number) {
     }
     const crop=3.04;
     if(levels.some(r=>r.some(([a,y,b])=>y-c.floor(a,b)<crop)))return panels;
-    const mark:Mark=[Math.min(...j.map(a=>a.shade)),profiles.karst];
+    const mark:Mark=[Math.min(...j.map(a=>a.shade)),profiles.karst,0];
     for(let k=1;k<levels.length;k++)for(let i=0;i<6;i++){
       const n=(i+1)%6;
       panels.push({positions:[levels[k-1][i],levels[k-1][n],levels[k][n],levels[k][i]],finish:[mark,mark,mark,mark]});
@@ -210,6 +226,7 @@ export function sculptExisting(plan:RegionalPlan,seed:number) {
     at,crown,wall,pendants,
     top:(c:Cell,x:number,z:number)=>at(c)?joint(c,x,z).top:undefined,
     stats:()=>({...witness,minVault:Number.isFinite(witness.minVault)?witness.minVault:null,
-      pendantClearance:Number.isFinite(witness.pendantClearance)?witness.pendantClearance:null}),
+      pendantClearance:Number.isFinite(witness.pendantClearance)?witness.pendantClearance:null,
+      wetFreeboard:Number.isFinite(witness.wetFreeboard)?witness.wetFreeboard:null}),
   };
 }

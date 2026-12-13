@@ -39,6 +39,7 @@ async function observe(dir, districts, id, rows=null) {
         const {cells,cellAt,openJoin}=await import("/src/cartography/cells.ts");
         const {layout}=await import("/src/cartography/layout.ts");
         const {baseWater}=await import("/src/cartography/water/catalog.ts");
+        const {pool}=await import("/src/cartography/water/map.ts");
         const {studies}=await import("/src/cartography/active.ts");
         const {phys,p,scene,world,waters,game}=debug, V=(...xyz)=>p.clone().set(...xyz);
         const epsilon=.000025;
@@ -60,6 +61,21 @@ async function observe(dir, districts, id, rows=null) {
             stand=phys.canStand(q);
           sampled.push([kind,c.id,xyz,loc,stand,back?.toArray()??null]);
         }
+        function addWetColumn(c,x,z) {
+          if(cellAt(x,z)!==c)return;
+          const bed=c.floor(x,z), w=waters.sample(V(x,bed+.25,z),2,.1)??waters.sample(V(x,bed+1.15,z),2,.1);
+          if(!w||w.depth<.6)return;
+          const heights=[bed+.13,bed+.34,bed+.68,bed+1.23,bed+2.13,w.surfaceY-.75,w.surfaceY-.234,w.surfaceY-.113,w.surfaceY+.06];
+          for(const y of heights){
+            if(y<bed||y>w.surfaceY+.1||y>=bed+c.height-.12)continue;
+            const key=x.toFixed(4)+","+y.toFixed(4)+","+z.toFixed(4);
+            if(unique.has(key))continue;
+            unique.add(key);
+            const q=V(x,y,z),loc=world.locate(q,0.714), wet=pool(q,2),swim=!!wet&&y<wet.surfaceY-.08;
+            const stand=phys.canStand(q,swim),back=world.restore(loc);
+            sampled.push(["water-column",c.id,q.toArray(),loc,stand,back?.toArray()??null]);
+          }
+        }
         const dirs=[[-1,0],[1,0],[0,-1],[0,1]];
         let touchedCells=0;
         for(const c of cells.values()){
@@ -68,6 +84,9 @@ async function observe(dir, districts, id, rows=null) {
           touchedCells++;
           if(!rows){
             add(c,x,z,"center");
+            if(phase.stage==="C")for(const dx of [-.468,-.241,0,.241,.468])for(const dz of [-.468,-.241,0,.241,.468]){
+              if(dx===0||dz===0||Math.abs(dx)===Math.abs(dz))addWetColumn(c,x+dx,z+dz);
+            }
             for(const u of [.13,.32,.475]) {
               for(const [dx,dz] of dirs)add(c,x+u*dx,z+u*dz,"edge");
               for(const dx of [-u,u])for(const dz of [-u,u])add(c,x+dx,z+dz,"corner");
@@ -93,7 +112,7 @@ async function observe(dir, districts, id, rows=null) {
         const faults=[];
         let maxDiff=0,priorMax=0;
         for(const [kind,zone,xyz,loc,stand,before] of rows??sampled) {
-          const q=V(...xyz), got=world.restore(loc), wet=kind==="wet-edge"?waters.sample(q,2,.1):null,
+          const q=V(...xyz), got=world.restore(loc), wet=kind==="water-column"?pool(q,2):kind==="wet-edge"?waters.sample(q,2,.1):null,
             now=phys.canStand(q,!!wet && q.y<wet.surfaceY-.08);
           const key=kind+":"+(before?"legal":"reject");
           tallies[key]=(tallies[key]??0)+1;

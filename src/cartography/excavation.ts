@@ -32,7 +32,7 @@ export function excavation(scene: T.Scene, phys: Physics) {
     [a,b,c,d].forEach((v,i)=>{
       pos.push(...v);
       colors.push(...color);
-      if(regional)marks.push(...(survey?.[i]??[0,0]));
+      if(regional)marks.push(...(survey?.[i]??[0,0,0]));
     });
     idx.push(i, i + 1, i + 2, i, i + 2, i + 3);
   }
@@ -161,7 +161,7 @@ export function excavation(scene: T.Scene, phys: Physics) {
   const geo = new T.BufferGeometry();
   geo.setAttribute("position", new T.Float32BufferAttribute(pos, 3));
   geo.setAttribute("color", new T.Float32BufferAttribute(colors, 3));
-  if(regional)geo.setAttribute("survey",new T.Float32BufferAttribute(marks,2));
+  if(regional)geo.setAttribute("survey",new T.Float32BufferAttribute(marks,3));
   geo.setIndex(idx);
   geo.computeVertexNormals();
   const surface = mesh(scene, geo, mineStone(time,0,undefined,!!regional));

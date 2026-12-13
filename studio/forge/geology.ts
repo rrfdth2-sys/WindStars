@@ -95,12 +95,14 @@ export function geology(a: Area): Study | undefined {
       p.every(Number.isFinite)&&within(a.bounds,p[0],p[1])&&p[2]>=.8&&p[2]<=8), "区段净空保护点有误");
     const ids=new Set<string>();
     for(const c of scope.cuts){
-      shape(c,"target box profile relief");
+      shape(c,"target box profile relief seed");
       check(typeof c.target==="string"&&!ids.has(c.target)&&layout.features.some(f=>f.id===c.target&&(f.kind==="tunnel"||f.kind==="portal")), "只能雕绘既有隧道或旧坡道");
       ids.add(c.target);
       check(Array.isArray(c.box)&&c.box.length===4&&c.box.every(Number.isInteger)&&
         c.box[0]<c.box[1]&&c.box[2]<c.box[3]&&within(a.bounds,c.box[0],c.box[2])&&within(a.bounds,c.box[1],c.box[3]),"雕绘范围越界或不完整");
-      check(Object.hasOwn(profiles,c.profile)&&Number.isFinite(c.relief)&&c.relief>=.03&&c.relief<=1,"岩面轮廓或起伏值错误");
+      check(Object.hasOwn(profiles,c.profile)&&Number.isFinite(c.relief)&&c.relief>=.03&&c.relief<=1&&
+        (c.seed===undefined||(Number.isSafeInteger(c.seed)&&c.seed>=0&&c.seed<=4294967295)),"岩面轮廓、起伏或种子错误");
+      if(c.profile==="erosion")check(baseWater.bodies.some(w=>w.id===c.target&&w.layer==="L-2"&&w.bed==="gallery"),"水蚀只作用于已登记深层旧水洞");
     }
     inspectRegional(scope);
     const [x,y,z,l]=a.start,here=cellAt(x,z);

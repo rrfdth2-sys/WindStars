@@ -469,7 +469,7 @@ export function mineStone(clock: { value: number }, originX = 0, rimSeed?: numbe
       ...(rim ? { westRimPhase: { value: westPhase(rimSeed!) } } : {}),
     },
     vertexShader: `varying vec3 at,tint;
-   ${survey?"attribute vec2 survey; varying vec2 surveyMark;":""}
+   ${survey?"attribute vec3 survey; varying vec3 surveyMark;":""}
    void main(){at=position;tint=color;${survey?"surveyMark=survey;":""}gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
     fragmentShader: `varying vec3 at,tint;uniform float clock,originX;
    ${rim ? westFinish : ""}
@@ -489,7 +489,7 @@ export function mineStone(clock: { value: number }, originX = 0, rimSeed?: numbe
 
     col+=water*vec3(.04,.43,.53)*pow(1.-min(1.,caustic),7.);
     ${rim ? "col=westRimFinish(col,at+vec3(originX,0.,0.),1.0);" : ""}
-    ${survey ? "col=stoneSurvey(col,at,surveyMark.x,surveyMark.y);" : ""}
+    ${survey ? "col=stoneSurvey(col,at,surveyMark.x,surveyMark.y,surveyMark.z);" : ""}
     float haze=1.-exp(-.019*length(cameraPosition-(at+vec3(originX,0.,0.))));
     gl_FragColor=vec4(mix(col,vec3(.035,.074,.16),haze),1.);
     #include <colorspace_fragment>

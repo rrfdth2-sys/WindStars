@@ -20,7 +20,7 @@ await withBrowser(async(page,ctx)=>{
   await page.waitForFunction(()=>document.body.dataset.ready==="1");
   const q=id=>page.locator("#"+id),click=id=>q(id).click();
   const id=project.areas.at(-1).id;
-  await click(id==="underground-karst-survey"?"open-natural-karst":"open-east-dry");
+  await click(id==="underground-erosion-survey"?"open-water-erosion":id==="underground-karst-survey"?"open-natural-karst":"open-east-dry");
   const save=async()=>{
     await click("save");
     return page.evaluate(()=>JSON.parse(localStorage.getItem("windstars.studio.project.2")));
@@ -48,7 +48,7 @@ await withBrowser(async(page,ctx)=>{
     region:debug.world.identify(debug.p),layer:debug.world.layer(debug.p),
   }));
   assert.equal(digest(actual.test.districts),digest(expected));
-  assert.equal(actual.region,"windstars.base.network."+(id==="underground-karst-survey"?"river-balcony":"dry-descent"));
+  assert.equal(actual.region,"windstars.base.network."+(id==="underground-erosion-survey"?"drowned-river":id==="underground-karst-survey"?"river-balcony":"dry-descent"));
   assert.equal(actual.layer,project.areas.at(-1).start[3]);
   assert(actual.mesh.cells>=100);
   console.log("PASS current Studio uses shared builder in L-1 and L-2; undo, redo, invalid payloads and actual Rapier trial",digest(expected),JSON.stringify(actual.mesh));
