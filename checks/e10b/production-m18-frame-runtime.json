@@ -1,0 +1,1090 @@
+{
+  "schema": "windstars.e10b.frame-runtime.1",
+  "label": "village-compound-frames-01",
+  "reviewOnly": true,
+  "oneStudioBoot": 1,
+  "oneRuntimeBoot": 1,
+  "modelOfPhysics": "real existing Rapier capsule and four manifest-specified static cuboids per frame, no test-only colliders",
+  "pack": {
+    "objects": [
+      {
+        "bytes": 98556,
+        "path": "177969b8b278fe10a565c1e60f3f55f73bdff018211c0e079e09ad83840a44b1.png"
+      },
+      {
+        "bytes": 3792,
+        "path": "1e59d95393867a3cfa0612bea2086018d5ddcb3252969525679391a52e16f94c.bin"
+      },
+      {
+        "bytes": 132935,
+        "path": "302b3c3e8cef812ac7aad35d13939119c94c819f8c20b826a2846e8034f84005.png"
+      },
+      {
+        "bytes": 210387,
+        "path": "5543d3dd0ecdf809d5d510ff9c3c9aba5225596e7ec5160bec1f126b096982c4.png"
+      },
+      {
+        "bytes": 228376,
+        "path": "5da72be26ffdfaabe94510da4fa4bfad469d480b167482b9c5497ea4874022f8.png"
+      },
+      {
+        "bytes": 58928,
+        "path": "83b377e0df1cfb8fd4cda0aec94e9b83ea250b89fa4265dc5ea9cb5301c84337.bin"
+      },
+      {
+        "bytes": 263688,
+        "path": "897d2c7b032c79f0fc46c488a937acaeb7e98b90fde48cffae1affa90ca6b4b6.png"
+      },
+      {
+        "bytes": 1938,
+        "path": "9aa0d6ebbd5412466d06d29400012875d87e9e474a976cdc2a54106480a1e7ce.gltf"
+      },
+      {
+        "bytes": 1937,
+        "path": "b85c3fe95c9a80d55eb67fe9092fd49ba90ca14ea6b3441a7d9ac38f0eff936f.gltf"
+      },
+      {
+        "bytes": 288598,
+        "path": "d4cd61f2eebf0c2dfed03ab4f2bdf23f2c7ff9ae3e7f52363a8ae8be19bdb584.png"
+      }
+    ],
+    "areas": [
+      {
+        "id": "e10b-dry-bank",
+        "ids": [
+          "qtn:village:DoorFrame_Flat_Brick",
+          "qtn:village:DoorFrame_Flat_WoodDark"
+        ],
+        "instances": 2,
+        "triangles": 1936,
+        "solidMeshTriangles": 1936,
+        "upperDraws": 2,
+        "colliders": 8,
+        "bytes": 1289135,
+        "gpuBaseTextureBytes": 6291456,
+        "objects": [
+          "177969b8b278fe10a565c1e60f3f55f73bdff018211c0e079e09ad83840a44b1.png",
+          "1e59d95393867a3cfa0612bea2086018d5ddcb3252969525679391a52e16f94c.bin",
+          "302b3c3e8cef812ac7aad35d13939119c94c819f8c20b826a2846e8034f84005.png",
+          "5543d3dd0ecdf809d5d510ff9c3c9aba5225596e7ec5160bec1f126b096982c4.png",
+          "5da72be26ffdfaabe94510da4fa4bfad469d480b167482b9c5497ea4874022f8.png",
+          "83b377e0df1cfb8fd4cda0aec94e9b83ea250b89fa4265dc5ea9cb5301c84337.bin",
+          "897d2c7b032c79f0fc46c488a937acaeb7e98b90fde48cffae1affa90ca6b4b6.png",
+          "9aa0d6ebbd5412466d06d29400012875d87e9e474a976cdc2a54106480a1e7ce.gltf",
+          "b85c3fe95c9a80d55eb67fe9092fd49ba90ca14ea6b3441a7d9ac38f0eff936f.gltf",
+          "d4cd61f2eebf0c2dfed03ab4f2bdf23f2c7ff9ae3e7f52363a8ae8be19bdb584.png"
+        ]
+      }
+    ],
+    "bytes": 1289135
+  },
+  "hold": [],
+  "seconds": {
+    "compile": 0.552,
+    "studio": 7.503,
+    "runtime": 52.154,
+    "total": 61.404
+  },
+  "checks": [
+    {
+      "id": "qtn:village:DoorFrame_Flat_WoodDark",
+      "fixtureId": "frame-9aa0d6ebbd54",
+      "source": {
+        "archiveSha256": "1ba882b4db12cad92d6f56fa8e56378b89b02a3f69631ffefe5370b21dde1f60",
+        "author": "Quaternius",
+        "license": "CC0-1.0",
+        "licenseSha256": "ec6fd5004514cb0515a7dc1065f474644d31698861597b32e1745945ffec71de",
+        "publisher": "https://github.com/rrfdth2-sys/WindStars/releases/download/asset-quaternius-medieval-village-gltf-e60dea67c10f/WindStars_Quaternius_Medieval_Village_CC0_glTF.zip",
+        "sourceFiles": [
+          {
+            "bytes": 3792,
+            "sha256": "1e59d95393867a3cfa0612bea2086018d5ddcb3252969525679391a52e16f94c",
+            "uri": "DoorFrame_Flat_WoodDark.bin"
+          },
+          {
+            "bytes": 2082310,
+            "sha256": "a59f410b07a9bc5f0664df3ba7a2c1e37acffc7979795911f3fc8730ab60e33e",
+            "uri": "T_WoodTrim_BaseColor.png"
+          },
+          {
+            "bytes": 3596501,
+            "sha256": "5847623e4ed6c206e59f32d1718ee75dcb2b49a1d55ede7ef70a254739caf4a8",
+            "uri": "T_WoodTrim_Normal.png"
+          },
+          {
+            "bytes": 1697111,
+            "sha256": "e888464fd4199d458d8cf39e00fa07d56f8a0bcb658aa03b4a7c95d466ceefa3",
+            "uri": "T_WoodTrim_Roughness.png"
+          }
+        ],
+        "sourcePath": "glTF/DoorFrame_Flat_WoodDark.gltf",
+        "sourceSetSha256": "1cdf1e1f4e18db273024155751a48ebe65cefe01be6cca094e4dcfe4a6c0be1d",
+        "sourceSha256": "e12b923833fe91ba7c26c3984b0d7860a498bc955f6092b2af9fc0f3012105c6"
+      },
+      "artifact": "9aa0d6ebbd5412466d06d29400012875d87e9e474a976cdc2a54106480a1e7ce.gltf",
+      "studio": {
+        "rendered": true
+      },
+      "physics": {
+        "opening": [
+          {
+            "visual": 3.7,
+            "physics": 3.7,
+            "error": 0,
+            "rayOrigin": [
+              43.8,
+              8.16,
+              186.15
+            ],
+            "meshes": 1
+          },
+          {
+            "visual": 3.7,
+            "physics": 3.7,
+            "error": 0,
+            "rayOrigin": [
+              43.8,
+              8.16,
+              189.85
+            ],
+            "meshes": 1
+          },
+          {
+            "visual": 3.7,
+            "physics": 3.7,
+            "error": 0,
+            "rayOrigin": [
+              43.8,
+              8.5,
+              186.15
+            ],
+            "meshes": 1
+          },
+          {
+            "visual": 3.7,
+            "physics": 3.7,
+            "error": 0,
+            "rayOrigin": [
+              43.8,
+              8.5,
+              189.85
+            ],
+            "meshes": 1
+          },
+          {
+            "visual": 3.7,
+            "physics": 3.7,
+            "error": 0,
+            "rayOrigin": [
+              43.8,
+              9,
+              186.15
+            ],
+            "meshes": 1
+          },
+          {
+            "visual": 3.7,
+            "physics": 3.7,
+            "error": 0,
+            "rayOrigin": [
+              43.8,
+              9,
+              189.85
+            ],
+            "meshes": 1
+          },
+          {
+            "visual": 3.7,
+            "physics": 3.7,
+            "error": 0,
+            "rayOrigin": [
+              43.8,
+              9.55,
+              186.15
+            ],
+            "meshes": 1
+          },
+          {
+            "visual": 3.7,
+            "physics": 3.7,
+            "error": 0,
+            "rayOrigin": [
+              43.8,
+              9.55,
+              189.85
+            ],
+            "meshes": 1
+          },
+          {
+            "visual": 3.7,
+            "physics": 3.7,
+            "error": 0,
+            "rayOrigin": [
+              43.8,
+              9.9,
+              186.15
+            ],
+            "meshes": 1
+          },
+          {
+            "visual": 3.7,
+            "physics": 3.7,
+            "error": 0,
+            "rayOrigin": [
+              43.8,
+              9.9,
+              189.85
+            ],
+            "meshes": 1
+          }
+        ],
+        "jamb": [
+          {
+            "visual": 1.6730654936872895,
+            "physics": 1.6739988327026367,
+            "error": 0.000933339015347201,
+            "rayOrigin": [
+              43.1614,
+              8.36,
+              186.15
+            ],
+            "meshes": 1
+          },
+          {
+            "visual": 1.6882931122115394,
+            "physics": 1.6890134811401367,
+            "error": 0.0007203689285972814,
+            "rayOrigin": [
+              43.1614,
+              8.36,
+              189.85
+            ],
+            "meshes": 1
+          },
+          {
+            "visual": 1.6730654936872895,
+            "physics": 1.6739988327026367,
+            "error": 0.000933339015347201,
+            "rayOrigin": [
+              44.438599999999994,
+              8.36,
+              186.15
+            ],
+            "meshes": 1
+          },
+          {
+            "visual": 1.688293112429733,
+            "physics": 1.6890134811401367,
+            "error": 0.0007203687104038181,
+            "rayOrigin": [
+              44.438599999999994,
+              8.36,
+              189.85
+            ],
+            "meshes": 1
+          },
+          {
+            "visual": 1.6730654433381744,
+            "physics": 1.6739988327026367,
+            "error": 0.0009333893644623004,
+            "rayOrigin": [
+              43.1614,
+              9.05,
+              186.15
+            ],
+            "meshes": 1
+          },
+          {
+            "visual": 1.6882931625607398,
+            "physics": 1.6890134811401367,
+            "error": 0.0007203185793969169,
+            "rayOrigin": [
+              43.1614,
+              9.05,
+              189.85
+            ],
+            "meshes": 1
+          },
+          {
+            "visual": 1.6730654433381744,
+            "physics": 1.6739988327026367,
+            "error": 0.0009333893644623004,
+            "rayOrigin": [
+              44.438599999999994,
+              9.05,
+              186.15
+            ],
+            "meshes": 1
+          },
+          {
+            "visual": 1.6882931627789048,
+            "physics": 1.6890134811401367,
+            "error": 0.0007203183612318753,
+            "rayOrigin": [
+              44.438599999999994,
+              9.05,
+              189.85
+            ],
+            "meshes": 1
+          },
+          {
+            "visual": 1.6730653980969237,
+            "physics": 1.6739988327026367,
+            "error": 0.000933434605713046,
+            "rayOrigin": [
+              43.1614,
+              9.67,
+              186.15
+            ],
+            "meshes": 1
+          },
+          {
+            "visual": 1.6882932188572681,
+            "physics": 1.6890134811401367,
+            "error": 0.000720262282868589,
+            "rayOrigin": [
+              43.1614,
+              9.67,
+              189.85
+            ],
+            "meshes": 1
+          },
+          {
+            "visual": 1.6730653980969237,
+            "physics": 1.6739988327026367,
+            "error": 0.000933434605713046,
+            "rayOrigin": [
+              44.438599999999994,
+              9.67,
+              186.15
+            ],
+            "meshes": 1
+          },
+          {
+            "visual": 1.6882932186390747,
+            "physics": 1.6890134811401367,
+            "error": 0.0007202625010620523,
+            "rayOrigin": [
+              44.438599999999994,
+              9.67,
+              189.85
+            ],
+            "meshes": 1
+          }
+        ],
+        "lintel": [
+          {
+            "visual": 1.6557674171777421,
+            "physics": 1.6580060720443726,
+            "error": 0.0022386548666304407,
+            "rayOrigin": [
+              43.8,
+              10.23,
+              186.15
+            ],
+            "meshes": 1
+          },
+          {
+            "visual": 1.6557808582032862,
+            "physics": 1.6580060720443726,
+            "error": 0.0022252138410863154,
+            "rayOrigin": [
+              43.8,
+              10.23,
+              189.85
+            ],
+            "meshes": 1
+          }
+        ],
+        "paths": [
+          {
+            "sign": -1,
+            "offset": 0,
+            "crossed": true,
+            "dry": true,
+            "climbed": false,
+            "maxSide": 0.00031585693359659217,
+            "maxUp": 0.06273902893066463,
+            "frames": 62
+          },
+          {
+            "sign": 1,
+            "offset": 0,
+            "crossed": true,
+            "dry": true,
+            "climbed": false,
+            "maxSide": 0.00039596557617471717,
+            "maxUp": 0.06403984069824276,
+            "frames": 51
+          },
+          {
+            "sign": -1,
+            "offset": -0.10499999999999687,
+            "crossed": true,
+            "dry": true,
+            "climbed": false,
+            "maxSide": 0.00006515502929715922,
+            "maxUp": 0.06352485656738338,
+            "frames": 62
+          },
+          {
+            "sign": 1,
+            "offset": -0.10499999999999687,
+            "crossed": true,
+            "dry": true,
+            "climbed": false,
+            "maxSide": 0.00009887695312471578,
+            "maxUp": 0.06363929748535213,
+            "frames": 51
+          },
+          {
+            "sign": -1,
+            "offset": 0.10499999999999687,
+            "crossed": true,
+            "dry": true,
+            "climbed": false,
+            "maxSide": 0.00005981445313096856,
+            "maxUp": 0.06302036285400447,
+            "frames": 62
+          },
+          {
+            "sign": 1,
+            "offset": 0.10499999999999687,
+            "crossed": true,
+            "dry": true,
+            "climbed": false,
+            "maxSide": 0.00004318237304090644,
+            "maxUp": 0.06376422882080135,
+            "frames": 51
+          }
+        ],
+        "collisions": [
+          {
+            "x": -0.6386,
+            "sign": -1,
+            "contact": {
+              "x": 43.161766052246094,
+              "z": 188.4730987548828,
+              "normal": {
+                "x": 0,
+                "y": 0,
+                "z": 1
+              }
+            },
+            "climbed": false,
+            "penetrated": false
+          },
+          {
+            "x": -0.6386,
+            "sign": 1,
+            "contact": {
+              "x": 43.161617279052734,
+              "z": 187.5118865966797,
+              "normal": {
+                "x": 0,
+                "y": 0,
+                "z": -1
+              }
+            },
+            "climbed": false,
+            "penetrated": false
+          },
+          {
+            "x": 0.6386,
+            "sign": -1,
+            "contact": {
+              "x": 44.43913650512695,
+              "z": 188.4730987548828,
+              "normal": {
+                "x": -0.00015176189481280744,
+                "y": 0.0034290063194930553,
+                "z": 0.999994158744812
+              }
+            },
+            "climbed": false,
+            "penetrated": false
+          },
+          {
+            "x": 0.6386,
+            "sign": 1,
+            "contact": {
+              "x": 44.439083099365234,
+              "z": 187.51190185546875,
+              "normal": {
+                "x": 0.00004043871376779862,
+                "y": -0.00041827515815384686,
+                "z": -0.9999999403953552
+              }
+            },
+            "climbed": false,
+            "penetrated": false
+          }
+        ],
+        "floor": 8.048000271320342,
+        "art": {
+          "size": [
+            1.5739920735359192,
+            2.312259342521429,
+            0.3884521573781967
+          ],
+          "bounds": {
+            "min": [
+              43.013003885746,
+              8.000000093132257,
+              187.80576719343662
+            ],
+            "max": [
+              44.58699595928192,
+              10.312259435653687,
+              188.19421935081482
+            ]
+          },
+          "bottom": 8.000000093132257,
+          "kind": "opaque",
+          "alphaTest": [
+            0
+          ],
+          "pixels": [
+            {
+              "live": {
+                "changed": 9029,
+                "averageDelta": 118,
+                "box": [
+                  13,
+                  0,
+                  149,
+                  167
+                ]
+              },
+              "disabledMask": null,
+              "graphicsOK": true
+            },
+            {
+              "live": {
+                "changed": 12024,
+                "averageDelta": 92,
+                "box": [
+                  13,
+                  1,
+                  162,
+                  167
+                ]
+              },
+              "disabledMask": null,
+              "graphicsOK": true
+            }
+          ],
+          "draws": 1,
+          "triangles": 56,
+          "simpleMaterial": true,
+          "pbrMaps": true,
+          "worldPigment": true,
+          "actualSampleSha256": "abbdf15db8e246348e3850b5563e9193c208d42bf963bbcb6e7509416dfce8ae"
+        },
+        "negativeRoadClearance": true,
+        "colliderCount": 4
+      },
+      "technicalPass": true
+    },
+    {
+      "id": "qtn:village:DoorFrame_Flat_Brick",
+      "fixtureId": "frame-b85c3fe95c9a",
+      "source": {
+        "archiveSha256": "1ba882b4db12cad92d6f56fa8e56378b89b02a3f69631ffefe5370b21dde1f60",
+        "author": "Quaternius",
+        "license": "CC0-1.0",
+        "licenseSha256": "ec6fd5004514cb0515a7dc1065f474644d31698861597b32e1745945ffec71de",
+        "publisher": "https://github.com/rrfdth2-sys/WindStars/releases/download/asset-quaternius-medieval-village-gltf-e60dea67c10f/WindStars_Quaternius_Medieval_Village_CC0_glTF.zip",
+        "sourceFiles": [
+          {
+            "bytes": 58928,
+            "sha256": "83b377e0df1cfb8fd4cda0aec94e9b83ea250b89fa4265dc5ea9cb5301c84337",
+            "uri": "DoorFrame_Flat_Brick.bin"
+          },
+          {
+            "bytes": 1908835,
+            "sha256": "aa571cd612091a8f4c95393f8f938bd6e5d47a8cdfd9c896b60a4b37903e2c7c",
+            "uri": "T_RockTrim_BaseColor.png"
+          },
+          {
+            "bytes": 3925938,
+            "sha256": "f93f82f7e69aa0bf1900f8ab3f252390f091b771f0b84a345c5fefb0f0155cd3",
+            "uri": "T_RockTrim_Normal.png"
+          },
+          {
+            "bytes": 1625807,
+            "sha256": "5287dd9a4e9fb7423af8d8440a8de8bdb8910f9f37ba148f619a6eddf58d5bc8",
+            "uri": "T_RockTrim_ORM.png"
+          }
+        ],
+        "sourcePath": "glTF/DoorFrame_Flat_Brick.gltf",
+        "sourceSetSha256": "9fc53c3467c5cef6196c7f2a7c6221bb3ce28fd55ae481c4ee5328a6721c02a0",
+        "sourceSha256": "494e41138191781ff96a4cc47687b3bb57ae81007d62a13a6303dd9e4cef9c75"
+      },
+      "artifact": "b85c3fe95c9a80d55eb67fe9092fd49ba90ca14ea6b3441a7d9ac38f0eff936f.gltf",
+      "studio": {
+        "rendered": true
+      },
+      "physics": {
+        "opening": [
+          {
+            "visual": 3.7,
+            "physics": 3.7,
+            "error": 0,
+            "rayOrigin": [
+              53.4,
+              8.16,
+              186.75
+            ],
+            "meshes": 1
+          },
+          {
+            "visual": 3.7,
+            "physics": 3.7,
+            "error": 0,
+            "rayOrigin": [
+              53.4,
+              8.16,
+              190.45
+            ],
+            "meshes": 1
+          },
+          {
+            "visual": 3.7,
+            "physics": 3.7,
+            "error": 0,
+            "rayOrigin": [
+              53.4,
+              8.5,
+              186.75
+            ],
+            "meshes": 1
+          },
+          {
+            "visual": 3.7,
+            "physics": 3.7,
+            "error": 0,
+            "rayOrigin": [
+              53.4,
+              8.5,
+              190.45
+            ],
+            "meshes": 1
+          },
+          {
+            "visual": 3.7,
+            "physics": 3.7,
+            "error": 0,
+            "rayOrigin": [
+              53.4,
+              9,
+              186.75
+            ],
+            "meshes": 1
+          },
+          {
+            "visual": 3.7,
+            "physics": 3.7,
+            "error": 0,
+            "rayOrigin": [
+              53.4,
+              9,
+              190.45
+            ],
+            "meshes": 1
+          },
+          {
+            "visual": 3.7,
+            "physics": 3.7,
+            "error": 0,
+            "rayOrigin": [
+              53.4,
+              9.55,
+              186.75
+            ],
+            "meshes": 1
+          },
+          {
+            "visual": 3.7,
+            "physics": 3.7,
+            "error": 0,
+            "rayOrigin": [
+              53.4,
+              9.55,
+              190.45
+            ],
+            "meshes": 1
+          },
+          {
+            "visual": 3.7,
+            "physics": 3.7,
+            "error": 0,
+            "rayOrigin": [
+              53.4,
+              9.9,
+              186.75
+            ],
+            "meshes": 1
+          },
+          {
+            "visual": 3.7,
+            "physics": 3.7,
+            "error": 0,
+            "rayOrigin": [
+              53.4,
+              9.9,
+              190.45
+            ],
+            "meshes": 1
+          }
+        ],
+        "jamb": [
+          {
+            "visual": 1.6225912402321399,
+            "physics": 1.6400067806243896,
+            "error": 0.017415540392249795,
+            "rayOrigin": [
+              52.75,
+              8.36,
+              186.75
+            ],
+            "meshes": 1
+          },
+          {
+            "visual": 1.6434989283515904,
+            "physics": 1.6699903011322021,
+            "error": 0.026491372780611755,
+            "rayOrigin": [
+              52.75,
+              8.36,
+              190.45
+            ],
+            "meshes": 1
+          },
+          {
+            "visual": 1.6527660286110972,
+            "physics": 1.6660012006759644,
+            "error": 0.013235172064867129,
+            "rayOrigin": [
+              54.051,
+              8.36,
+              186.75
+            ],
+            "meshes": 1
+          },
+          {
+            "visual": 1.685245632216379,
+            "physics": 1.6759957075119019,
+            "error": -0.009249924704477053,
+            "rayOrigin": [
+              54.051,
+              8.36,
+              190.45
+            ],
+            "meshes": 1
+          },
+          {
+            "visual": 1.6243291463547962,
+            "physics": 1.6400067806243896,
+            "error": 0.015677634269593455,
+            "rayOrigin": [
+              52.75,
+              9.05,
+              186.75
+            ],
+            "meshes": 1
+          },
+          {
+            "visual": 1.6908159202110937,
+            "physics": 1.6699903011322021,
+            "error": -0.020825619078891577,
+            "rayOrigin": [
+              52.75,
+              9.05,
+              190.45
+            ],
+            "meshes": 1
+          },
+          {
+            "visual": 1.6338093384122203,
+            "physics": 1.6660012006759644,
+            "error": 0.03219186226374404,
+            "rayOrigin": [
+              54.051,
+              9.05,
+              186.75
+            ],
+            "meshes": 1
+          },
+          {
+            "visual": 1.6654542909748784,
+            "physics": 1.6759957075119019,
+            "error": 0.010541416537023451,
+            "rayOrigin": [
+              54.051,
+              9.05,
+              190.45
+            ],
+            "meshes": 1
+          },
+          {
+            "visual": 1.650304411994938,
+            "physics": 1.6400067806243896,
+            "error": -0.010297631370548288,
+            "rayOrigin": [
+              52.75,
+              9.67,
+              186.75
+            ],
+            "meshes": 1
+          },
+          {
+            "visual": 1.6940904729228805,
+            "physics": 1.6699903011322021,
+            "error": -0.02410017179067836,
+            "rayOrigin": [
+              52.75,
+              9.67,
+              190.45
+            ],
+            "meshes": 1
+          },
+          {
+            "visual": 1.6612832478712107,
+            "physics": 1.6660012006759644,
+            "error": 0.004717952804753622,
+            "rayOrigin": [
+              54.051,
+              9.67,
+              186.75
+            ],
+            "meshes": 1
+          },
+          {
+            "visual": 1.684022167609669,
+            "physics": 1.6759957075119019,
+            "error": -0.008026460097767085,
+            "rayOrigin": [
+              54.051,
+              9.67,
+              190.45
+            ],
+            "meshes": 1
+          }
+        ],
+        "lintel": [
+          {
+            "visual": 1.6542983863999439,
+            "physics": 1.6540067195892334,
+            "error": -0.00029166681071046696,
+            "rayOrigin": [
+              53.4,
+              10.23,
+              186.75
+            ],
+            "meshes": 1
+          },
+          {
+            "visual": 1.675115853761298,
+            "physics": 1.683990240097046,
+            "error": 0.008874386335747886,
+            "rayOrigin": [
+              53.4,
+              10.23,
+              190.45
+            ],
+            "meshes": 1
+          }
+        ],
+        "paths": [
+          {
+            "sign": -1,
+            "offset": 0,
+            "crossed": true,
+            "dry": true,
+            "climbed": false,
+            "maxSide": 0.00006637573242329609,
+            "maxUp": 0.062410011291504475,
+            "frames": 62
+          },
+          {
+            "sign": 1,
+            "offset": 0,
+            "crossed": true,
+            "dry": true,
+            "climbed": false,
+            "maxSide": 0.000051116943360796085,
+            "maxUp": 0.06423152923584041,
+            "frames": 51
+          },
+          {
+            "sign": -1,
+            "offset": -0.10499999999999687,
+            "crossed": true,
+            "dry": true,
+            "climbed": false,
+            "maxSide": 0.0000820922851545447,
+            "maxUp": 0.06282962799072322,
+            "frames": 62
+          },
+          {
+            "sign": 1,
+            "offset": -0.10499999999999687,
+            "crossed": true,
+            "dry": true,
+            "climbed": false,
+            "maxSide": 0.0000592041015607947,
+            "maxUp": 0.06362308502197322,
+            "frames": 51
+          },
+          {
+            "sign": -1,
+            "offset": 0.10499999999999687,
+            "crossed": true,
+            "dry": true,
+            "climbed": false,
+            "maxSide": 0.00019561767578579747,
+            "maxUp": 0.06260456085205135,
+            "frames": 62
+          },
+          {
+            "sign": 1,
+            "offset": 0.10499999999999687,
+            "crossed": true,
+            "dry": true,
+            "climbed": false,
+            "maxSide": 0.0003024291992232975,
+            "maxUp": 0.06329216003418026,
+            "frames": 51
+          }
+        ],
+        "collisions": [
+          {
+            "x": -0.65,
+            "sign": -1,
+            "contact": {
+              "x": 52.7501220703125,
+              "z": 189.0920867919922,
+              "normal": {
+                "x": -0.00003882361852447502,
+                "y": 0,
+                "z": 1
+              }
+            },
+            "climbed": false,
+            "penetrated": false
+          },
+          {
+            "x": -0.65,
+            "sign": 1,
+            "contact": {
+              "x": 52.75018310546875,
+              "z": 188.07794189453125,
+              "normal": {
+                "x": -0.0001763906329870224,
+                "y": -0.0014111250638961792,
+                "z": -0.9999989867210388
+              }
+            },
+            "climbed": false,
+            "penetrated": false
+          },
+          {
+            "x": 0.651,
+            "sign": -1,
+            "contact": {
+              "x": 54.051456451416016,
+              "z": 189.08599853515625,
+              "normal": {
+                "x": -0.00018006545724347234,
+                "y": 0.004452527966350317,
+                "z": 0.9999901056289673
+              }
+            },
+            "climbed": false,
+            "penetrated": false
+          },
+          {
+            "x": 0.651,
+            "sign": 1,
+            "contact": {
+              "x": 54.051971435546875,
+              "z": 188.10389709472656,
+              "normal": {
+                "x": -0.000019600774976424873,
+                "y": 0,
+                "z": -1
+              }
+            },
+            "climbed": false,
+            "penetrated": false
+          }
+        ],
+        "floor": 8.048000271320342,
+        "art": {
+          "size": [
+            1.574607491493225,
+            2.3756587360985577,
+            0.4943271726369858
+          ],
+          "bounds": {
+            "min": [
+              52.612696290016174,
+              8.000000252854079,
+              188.3528307378292
+            ],
+            "max": [
+              54.1873037815094,
+              10.375658988952637,
+              188.8471579104662
+            ]
+          },
+          "bottom": 8.000000252854079,
+          "kind": "opaque",
+          "alphaTest": [
+            0
+          ],
+          "pixels": [
+            {
+              "live": {
+                "changed": 9524,
+                "averageDelta": 65,
+                "box": [
+                  9,
+                  0,
+                  147,
+                  167
+                ]
+              },
+              "disabledMask": null,
+              "graphicsOK": true
+            },
+            {
+              "live": {
+                "changed": 11129,
+                "averageDelta": 51,
+                "box": [
+                  23,
+                  6,
+                  152,
+                  167
+                ]
+              },
+              "disabledMask": null,
+              "graphicsOK": true
+            }
+          ],
+          "draws": 1,
+          "triangles": 1880,
+          "simpleMaterial": true,
+          "pbrMaps": true,
+          "worldPigment": true,
+          "actualSampleSha256": "1629df0e5da56533d8d9b0d5257a1f923403dd7784aae4ed914f5edee0f4da38"
+        },
+        "negativeRoadClearance": true,
+        "colliderCount": 4
+      },
+      "technicalPass": true
+    }
+  ]
+}

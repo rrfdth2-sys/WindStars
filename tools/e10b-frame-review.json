@@ -1,0 +1,162 @@
+{
+  "schema": "windstars.e10b.production-review.1",
+  "batch": "village-compound-frames-01",
+  "rows": [
+    {
+      "id": "qtn:village:DoorFrame_Flat_WoodDark",
+      "title": "村屋深木直门框",
+      "category": "建筑",
+      "style": "踏级木门框",
+      "scale": 1,
+      "textureLimit": 512,
+      "texturePolicy": "windstars.e10b.textures.opaque-pbr.1",
+      "reason": "角色可从真实木门框双向通过；四块代理必须分离，中间不能封成一块墙。",
+      "decision": "test",
+      "sourceSetSha256": "1cdf1e1f4e18db273024155751a48ebe65cefe01be6cca094e4dcfe4a6c0be1d",
+      "sourceSha256": "e12b923833fe91ba7c26c3984b0d7860a498bc955f6092b2af9fc0f3012105c6",
+      "anchor": "ground",
+      "placementScale": [
+        1,
+        1
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "center": [
+            -0.6386,
+            1.07625,
+            -0.0075
+          ],
+          "size": [
+            0.16,
+            2.1525,
+            0.337
+          ]
+        },
+        {
+          "shape": "box",
+          "center": [
+            0.6386,
+            1.07625,
+            -0.0075
+          ],
+          "size": [
+            0.16,
+            2.1525,
+            0.337
+          ]
+        },
+        {
+          "shape": "box",
+          "center": [
+            0,
+            2.232,
+            0
+          ],
+          "size": [
+            1.569,
+            0.157,
+            0.384
+          ]
+        },
+        {
+          "shape": "box",
+          "center": [
+            0,
+            0.024,
+            -0.02
+          ],
+          "size": [
+            1.114,
+            0.048,
+            0.313
+          ]
+        }
+      ],
+      "lod": {
+        "near": 24,
+        "far": 52,
+        "mode": "full-mesh"
+      },
+      "role": "solid-offpath"
+    },
+    {
+      "id": "qtn:village:DoorFrame_Flat_Brick",
+      "title": "村屋砌石直门框",
+      "category": "建筑",
+      "style": "踏级石门框",
+      "scale": 1,
+      "textureLimit": 512,
+      "texturePolicy": "windstars.e10b.textures.opaque-pbr.1",
+      "reason": "石门框只在干燥离原路的区域设置；保留门槛、横梁和两侧接触，不新增能开门的逻辑。",
+      "decision": "test",
+      "sourceSetSha256": "9fc53c3467c5cef6196c7f2a7c6221bb3ce28fd55ae481c4ee5328a6721c02a0",
+      "sourceSha256": "494e41138191781ff96a4cc47687b3bb57ae81007d62a13a6303dd9e4cef9c75",
+      "anchor": "ground",
+      "placementScale": [
+        1,
+        1
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "center": [
+            -0.65,
+            1.071,
+            -0.015
+          ],
+          "size": [
+            0.182,
+            2.142,
+            0.39
+          ]
+        },
+        {
+          "shape": "box",
+          "center": [
+            0.651,
+            1.071,
+            -0.005
+          ],
+          "size": [
+            0.181,
+            2.142,
+            0.358
+          ]
+        },
+        {
+          "shape": "box",
+          "center": [
+            0,
+            2.25,
+            -0.015
+          ],
+          "size": [
+            1.454,
+            0.186,
+            0.362
+          ]
+        },
+        {
+          "shape": "box",
+          "center": [
+            0,
+            0.024,
+            -0.01
+          ],
+          "size": [
+            1.11,
+            0.048,
+            0.303
+          ]
+        }
+      ],
+      "lod": {
+        "near": 24,
+        "far": 52,
+        "mode": "full-mesh"
+      },
+      "role": "solid-offpath"
+    }
+  ]
+}

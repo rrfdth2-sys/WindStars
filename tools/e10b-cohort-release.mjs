@@ -15,11 +15,12 @@ const checked=(base,d)=>{
  const info=lstatSync(p);assert(info.isFile()&&!info.isSymbolicLink()&&info.size===d.bytes);
  const b=readFileSync(p);assert.equal(sha(b),d.path.split(".")[0]);return b;
 };
-const [previousFile,stage,proofFile,decisionFile,previousCache,dest,rasterEvidence]=process.argv.slice(2);
+const [previousFile,stage,proofFile,decisionFile,previousCache,dest,rasterEvidence,geometryEvidence]=process.argv.slice(2);
 assert(dest,"node tools/e10b-cohort-release.mjs <previous-registry> <stage-cache> <live-proof> <art-decisions> <previous-cache> <new-output-dir>");
 const base=js(previousFile), proof=js(proofFile), decision=js(decisionFile);
 assert.equal(base.schema,"windstars.e10b.approved.1");
-assert.equal(proof.schema,"windstars.e10b.environment-fixture.1");
+const frameProof=proof.schema==="windstars.e10b.frame-runtime.1";
+assert(frameProof||proof.schema==="windstars.e10b.environment-fixture.1");
 assert.equal(decision.schema,"windstars.e10b.art-decisions.1");
 assert.equal(decision.batch,proof.label);
 assert(proof.reviewOnly&&proof.oneStudioBoot===1&&proof.oneRuntimeBoot===1);
@@ -27,6 +28,9 @@ const digest=sha(readFileSync(proofFile));
 const raster=rasterEvidence?js(rasterEvidence):null;
 if(raster)assert(["windstars.e10b.mask-visual-review.1","windstars.e10b.pbr-visual-review.1"].includes(raster.schema));
 const rasterSHA=raster?sha(readFileSync(rasterEvidence)):null;
+const geometry=geometryEvidence?js(geometryEvidence):null,geometrySHA=geometry?sha(readFileSync(geometryEvidence)):null;
+assert(frameProof===!!geometry,"compound frame approvals require distinct exact source geometry evidence");
+if(frameProof)assert.equal(proof.modelOfPhysics,"real existing Rapier capsule and four manifest-specified static cuboids per frame, no test-only colliders");
 const staged=js(join(stage,"stage.json"));
 assert.equal(staged.batch,decision.batch);
 const original=new Set(base.rows.map(q=>q.id)),approved=new Set();
@@ -39,18 +43,33 @@ for(const item of decision.promote){
  assert(row&&res?.technicalPass&&res.studio.rendered&&res.artifact===row.model.path);
  assert.deepEqual(row.source,res.source);
  assert([item.art,item.placementRule].every(t=>typeof t==="string"&&t.length>=8&&t.length<=160));
- assert(item.layers.length>0&&item.layers.every(l=>res.placementLayers.includes(l)&&res.runtime[l]));
- assert(!("proofOnly" in row)&&row.anchor==="ground"&&!row.colliders.length&&row.lod.mode==="cull");
- for(const l of item.layers){
-  const live=res.runtime[l];
-  assert(live.stand&&!live.wet&&live.farCulled&&live.returns&&live.worldPigment);
-  assert(live.pixels.every(v=>v.graphicsOK&&v.live.changed>=8));
+ assert(!("proofOnly" in row)&&row.anchor==="ground");
+ if(frameProof){
+  assert.deepEqual(item.layers,["L0"]);assert.deepEqual(row.placementScale,[1,1]);
+  assert(row.role==="solid-offpath"&&row.lod.mode==="full-mesh"&&row.colliders.length===4&&row.colliders.every(c=>c.shape==="box"));
+  const g=geometry.records.find(p=>p.id===item.id);
+  assert(g&&g.sourceSetSha256===row.source.sourceSetSha256&&g.triangles===row.triangles&&g.minClearWidthAt96HeightSlices>1.08
+   &&g.lastClosedAtLowThreshold>.03&&g.lastClosedAtLowThreshold<.078&&g.headWidth["2.24"]===0);
+  const live=res.physics;
+  assert(live.colliderCount===4&&live.negativeRoadClearance&&live.paths.length===6&&live.paths.every(p=>p.crossed&&p.dry&&!p.climbed&&p.maxSide<.17));
+  assert(live.collisions.length===4&&live.collisions.every(c=>c.contact&&!c.climbed&&!c.penetrated));
+  assert(live.opening.every(r=>r.visual>=3.69&&r.physics>=3.69)&&live.lintel.every(r=>r.visual<3.66&&r.physics<3.66));
+  assert(live.art.worldPigment&&live.art.pixels.every(v=>v.graphicsOK&&v.live.changed>=8));
+ }else{
+  assert(item.layers.length>0&&item.layers.every(l=>res.placementLayers.includes(l)&&res.runtime[l]));
+  assert(!row.colliders.length&&row.lod.mode==="cull");
+  for(const l of item.layers){
+   const live=res.runtime[l];
+   assert(live.stand&&!live.wet&&live.farCulled&&live.returns&&live.worldPigment);
+   assert(live.pixels.every(v=>v.graphicsOK&&v.live.changed>=8));
+  }
  }
  const adaptedMap=row.textures.filter(t=>t.policyVersion);
  if(adaptedMap.length){
   const pbr=adaptedMap.some(t=>t.policyVersion==="windstars.e10b.textures.opaque-pbr.1");
   assert.equal(raster?.schema,pbr?"windstars.e10b.pbr-visual-review.1":"windstars.e10b.mask-visual-review.1");
-  if(pbr)assert(item.layers.every(l=>res.runtime[l].pbrMaps),"native rendered material did not keep all three source channels");
+  if(pbr)assert(frameProof?res.physics.art.pbrMaps:item.layers.every(l=>res.runtime[l].pbrMaps),
+    "native rendered material did not keep all three source channels");
   const measured=raster?.records.find(q=>q.id===item.id);
   assert(measured?.passesRasterAppearanceGate&&measured.renderAlphaIou>=.98&&measured.foregroundMeanRgbDelta<=10,
     "Mapped texture filter needs its bounded visible same-camera result: "+item.id);
@@ -59,7 +78,7 @@ for(const item of decision.promote){
  approved.add(item.id);
  const {geometrySha256,normalizedGeometrySha256,sourcePreviewSha256,...kept}=row;
  added.push({...kept,layers:item.layers,approval:{scope:item.placementRule,desktopProofSha256:digest,
-    runtimeVersion:"e10b-approved.1",mapUse:"isolated fixture only",artDecision:item.art,...(adaptedMap.length?{textureProofSha256:rasterSHA}:{})}});
+    runtimeVersion:"e10b-approved.1",mapUse:"isolated fixture only",artDecision:item.art,...(adaptedMap.length?{textureProofSha256:rasterSHA}:{}),...(frameProof?{geometryProofSha256:geometrySHA}:{})}});
 }
 assert(added.length>0);
 for(const row of proof.checks)assert(approved.has(row.id)!==Object.hasOwn(decision.hold,row.id),
@@ -68,7 +87,7 @@ const all={schema:base.schema,rows:[...base.rows,...added]};
 const byLayer={};
 for(const row of added)for(const l of row.layers){
  (byLayer[l]??=[]).push({id:"proof-"+row.model.path.slice(0,12)+"-"+l,kind:"model",model:row.id,
-   points:[[0,l==="L0"?8:-6,0,l]],scale:1,solid:false});
+   points:[[0,l==="L0"?8:-6,0,l]],scale:1,solid:Boolean(row.colliders.length)});
 }
 const districts=Object.entries(byLayer).map(([layer,features])=>({id:"approved-proof-"+layer,features}));
 const fullPlan=planApproved(districts,all);

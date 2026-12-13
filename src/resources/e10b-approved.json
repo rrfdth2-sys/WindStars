@@ -3109,6 +3109,510 @@
         "artDecision": "灰色薄直饰缘色差克制；一号的轻微边线比二号易和实拍转角连用。",
         "textureProofSha256": "f91b4faabafc59a6e3865af94e113db8a00d90078a0b056271eba32a34a6f090"
       }
+    },
+    {
+      "anchor": "ground",
+      "category": "建筑",
+      "colliders": [
+        {
+          "center": [
+            -0.6386,
+            1.07625,
+            -0.0075
+          ],
+          "shape": "box",
+          "size": [
+            0.16,
+            2.1525,
+            0.337
+          ]
+        },
+        {
+          "center": [
+            0.6386,
+            1.07625,
+            -0.0075
+          ],
+          "shape": "box",
+          "size": [
+            0.16,
+            2.1525,
+            0.337
+          ]
+        },
+        {
+          "center": [
+            0,
+            2.232,
+            0
+          ],
+          "shape": "box",
+          "size": [
+            1.569,
+            0.157,
+            0.384
+          ]
+        },
+        {
+          "center": [
+            0,
+            0.024,
+            -0.02
+          ],
+          "shape": "box",
+          "size": [
+            1.114,
+            0.048,
+            0.313
+          ]
+        }
+      ],
+      "dependencies": [
+        {
+          "bytes": 3792,
+          "path": "1e59d95393867a3cfa0612bea2086018d5ddcb3252969525679391a52e16f94c.bin"
+        },
+        {
+          "bytes": 132935,
+          "path": "302b3c3e8cef812ac7aad35d13939119c94c819f8c20b826a2846e8034f84005.png"
+        },
+        {
+          "bytes": 228376,
+          "path": "5da72be26ffdfaabe94510da4fa4bfad469d480b167482b9c5497ea4874022f8.png"
+        },
+        {
+          "bytes": 263688,
+          "path": "897d2c7b032c79f0fc46c488a937acaeb7e98b90fde48cffae1affa90ca6b4b6.png"
+        },
+        {
+          "bytes": 1938,
+          "path": "9aa0d6ebbd5412466d06d29400012875d87e9e474a976cdc2a54106480a1e7ce.gltf"
+        }
+      ],
+      "dimensions": {
+        "max": [
+          0.786996,
+          2.31226,
+          0.194226
+        ],
+        "min": [
+          -0.786997,
+          0,
+          -0.194226
+        ],
+        "size": [
+          1.573992,
+          2.312259,
+          0.388452
+        ]
+      },
+      "fingerprint": "ef51d99cb5b8b0e6de1bce4c51d83c94dc04fc521fda5c8a572c3964d5e94300",
+      "gpuBaseTextureBytes": 3145728,
+      "id": "qtn:village:DoorFrame_Flat_WoodDark",
+      "lod": {
+        "far": 52,
+        "mode": "full-mesh",
+        "near": 24
+      },
+      "materials": [
+        "MI_WoodTrim"
+      ],
+      "model": {
+        "bytes": 1938,
+        "path": "9aa0d6ebbd5412466d06d29400012875d87e9e474a976cdc2a54106480a1e7ce.gltf"
+      },
+      "name": "DoorFrame_Flat_WoodDark",
+      "placementScale": [
+        1,
+        1
+      ],
+      "primitiveDraws": 1,
+      "reason": "角色可从真实木门框双向通过；四块代理必须分离，中间不能封成一块墙。",
+      "role": "solid-offpath",
+      "source": {
+        "archiveSha256": "1ba882b4db12cad92d6f56fa8e56378b89b02a3f69631ffefe5370b21dde1f60",
+        "author": "Quaternius",
+        "license": "CC0-1.0",
+        "licenseSha256": "ec6fd5004514cb0515a7dc1065f474644d31698861597b32e1745945ffec71de",
+        "publisher": "https://github.com/rrfdth2-sys/WindStars/releases/download/asset-quaternius-medieval-village-gltf-e60dea67c10f/WindStars_Quaternius_Medieval_Village_CC0_glTF.zip",
+        "sourceFiles": [
+          {
+            "bytes": 3792,
+            "sha256": "1e59d95393867a3cfa0612bea2086018d5ddcb3252969525679391a52e16f94c",
+            "uri": "DoorFrame_Flat_WoodDark.bin"
+          },
+          {
+            "bytes": 2082310,
+            "sha256": "a59f410b07a9bc5f0664df3ba7a2c1e37acffc7979795911f3fc8730ab60e33e",
+            "uri": "T_WoodTrim_BaseColor.png"
+          },
+          {
+            "bytes": 3596501,
+            "sha256": "5847623e4ed6c206e59f32d1718ee75dcb2b49a1d55ede7ef70a254739caf4a8",
+            "uri": "T_WoodTrim_Normal.png"
+          },
+          {
+            "bytes": 1697111,
+            "sha256": "e888464fd4199d458d8cf39e00fa07d56f8a0bcb658aa03b4a7c95d466ceefa3",
+            "uri": "T_WoodTrim_Roughness.png"
+          }
+        ],
+        "sourcePath": "glTF/DoorFrame_Flat_WoodDark.gltf",
+        "sourceSetSha256": "1cdf1e1f4e18db273024155751a48ebe65cefe01be6cca094e4dcfe4a6c0be1d",
+        "sourceSha256": "e12b923833fe91ba7c26c3984b0d7860a498bc955f6092b2af9fc0f3012105c6"
+      },
+      "style": "踏级木门框",
+      "textures": [
+        {
+          "path": "302b3c3e8cef812ac7aad35d13939119c94c819f8c20b826a2846e8034f84005.png",
+          "pixels": [
+            512,
+            512
+          ],
+          "policy": "reviewed role-preserving PBR",
+          "policyVersion": "windstars.e10b.textures.opaque-pbr.1",
+          "sourceBytes": 1697111,
+          "sourceChannelRanges": [
+            [
+              255,
+              255
+            ],
+            [
+              76,
+              255
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "sourceColorProfileSha256": null,
+          "sourcePixels": [
+            2048,
+            2048
+          ],
+          "sourceSha256": "e888464fd4199d458d8cf39e00fa07d56f8a0bcb658aa03b4a7c95d466ceefa3",
+          "targetChannelRanges": [
+            [
+              255,
+              255
+            ],
+            [
+              76,
+              255
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "textureRole": "metal-rough-linear"
+        },
+        {
+          "path": "5da72be26ffdfaabe94510da4fa4bfad469d480b167482b9c5497ea4874022f8.png",
+          "pixels": [
+            512,
+            512
+          ],
+          "policy": "reviewed role-preserving PBR",
+          "policyVersion": "windstars.e10b.textures.opaque-pbr.1",
+          "sourceBytes": 2082310,
+          "sourceColorProfileSha256": null,
+          "sourcePixels": [
+            2048,
+            2048
+          ],
+          "sourceSha256": "a59f410b07a9bc5f0664df3ba7a2c1e37acffc7979795911f3fc8730ab60e33e",
+          "textureRole": "albedo-srgb"
+        },
+        {
+          "normalMaxUnitError": 0.005907,
+          "normalMinBeforeRenormalization": 0.192557,
+          "path": "897d2c7b032c79f0fc46c488a937acaeb7e98b90fde48cffae1affa90ca6b4b6.png",
+          "pixels": [
+            512,
+            512
+          ],
+          "policy": "reviewed role-preserving PBR",
+          "policyVersion": "windstars.e10b.textures.opaque-pbr.1",
+          "sourceBytes": 3596501,
+          "sourceColorProfileSha256": null,
+          "sourceMedoidFallbackTexels": 0,
+          "sourcePixels": [
+            2048,
+            2048
+          ],
+          "sourceSha256": "5847623e4ed6c206e59f32d1718ee75dcb2b49a1d55ede7ef70a254739caf4a8",
+          "textureRole": "normal-linear",
+          "totalTexels": 262144
+        }
+      ],
+      "title": "村屋深木直门框",
+      "triangles": 56,
+      "layers": [
+        "L0"
+      ],
+      "approval": {
+        "scope": "仅干燥 L0 名义比例一的独立村屋直框，手工放在原路外；固定四体，不带门扇、机关、承重或传送。",
+        "desktopProofSha256": "a33910e0ba3cc1f7131bb9158e2440c368a44e669a922a1870b2bb81efaa48b4",
+        "runtimeVersion": "e10b-approved.1",
+        "mapUse": "isolated fixture only",
+        "artDecision": "深色木纹和整齐过梁适合村屋开口，真实穿框可看见门槛，上方留足角色净空。",
+        "textureProofSha256": "47c1ea5ebdd166e62a1244bd710abbff3f60318e3388a745d9f1ba64dc9b903a",
+        "geometryProofSha256": "421826c6285afa56e14feb3ae7e5acb46c190a1304bfcf45e067afe3a1644a70"
+      }
+    },
+    {
+      "anchor": "ground",
+      "category": "建筑",
+      "colliders": [
+        {
+          "center": [
+            -0.65,
+            1.071,
+            -0.015
+          ],
+          "shape": "box",
+          "size": [
+            0.182,
+            2.142,
+            0.39
+          ]
+        },
+        {
+          "center": [
+            0.651,
+            1.071,
+            -0.005
+          ],
+          "shape": "box",
+          "size": [
+            0.181,
+            2.142,
+            0.358
+          ]
+        },
+        {
+          "center": [
+            0,
+            2.25,
+            -0.015
+          ],
+          "shape": "box",
+          "size": [
+            1.454,
+            0.186,
+            0.362
+          ]
+        },
+        {
+          "center": [
+            0,
+            0.024,
+            -0.01
+          ],
+          "shape": "box",
+          "size": [
+            1.11,
+            0.048,
+            0.303
+          ]
+        }
+      ],
+      "dependencies": [
+        {
+          "bytes": 98556,
+          "path": "177969b8b278fe10a565c1e60f3f55f73bdff018211c0e079e09ad83840a44b1.png"
+        },
+        {
+          "bytes": 210387,
+          "path": "5543d3dd0ecdf809d5d510ff9c3c9aba5225596e7ec5160bec1f126b096982c4.png"
+        },
+        {
+          "bytes": 58928,
+          "path": "83b377e0df1cfb8fd4cda0aec94e9b83ea250b89fa4265dc5ea9cb5301c84337.bin"
+        },
+        {
+          "bytes": 1937,
+          "path": "b85c3fe95c9a80d55eb67fe9092fd49ba90ca14ea6b3441a7d9ac38f0eff936f.gltf"
+        },
+        {
+          "bytes": 288598,
+          "path": "d4cd61f2eebf0c2dfed03ab4f2bdf23f2c7ff9ae3e7f52363a8ae8be19bdb584.png"
+        }
+      ],
+      "dimensions": {
+        "max": [
+          0.787304,
+          2.375659,
+          0.247163
+        ],
+        "min": [
+          -0.787304,
+          0,
+          -0.247164
+        ],
+        "size": [
+          1.574607,
+          2.375659,
+          0.494327
+        ]
+      },
+      "fingerprint": "2e79e1eee344d6bb8ccab8d6001363ae797d81462de3452956fd37f694da13d0",
+      "gpuBaseTextureBytes": 3145728,
+      "id": "qtn:village:DoorFrame_Flat_Brick",
+      "lod": {
+        "far": 52,
+        "mode": "full-mesh",
+        "near": 24
+      },
+      "materials": [
+        "MI_RockTrim"
+      ],
+      "model": {
+        "bytes": 1937,
+        "path": "b85c3fe95c9a80d55eb67fe9092fd49ba90ca14ea6b3441a7d9ac38f0eff936f.gltf"
+      },
+      "name": "DoorFrame_Flat_Brick",
+      "placementScale": [
+        1,
+        1
+      ],
+      "primitiveDraws": 1,
+      "reason": "石门框只在干燥离原路的区域设置；保留门槛、横梁和两侧接触，不新增能开门的逻辑。",
+      "role": "solid-offpath",
+      "source": {
+        "archiveSha256": "1ba882b4db12cad92d6f56fa8e56378b89b02a3f69631ffefe5370b21dde1f60",
+        "author": "Quaternius",
+        "license": "CC0-1.0",
+        "licenseSha256": "ec6fd5004514cb0515a7dc1065f474644d31698861597b32e1745945ffec71de",
+        "publisher": "https://github.com/rrfdth2-sys/WindStars/releases/download/asset-quaternius-medieval-village-gltf-e60dea67c10f/WindStars_Quaternius_Medieval_Village_CC0_glTF.zip",
+        "sourceFiles": [
+          {
+            "bytes": 58928,
+            "sha256": "83b377e0df1cfb8fd4cda0aec94e9b83ea250b89fa4265dc5ea9cb5301c84337",
+            "uri": "DoorFrame_Flat_Brick.bin"
+          },
+          {
+            "bytes": 1908835,
+            "sha256": "aa571cd612091a8f4c95393f8f938bd6e5d47a8cdfd9c896b60a4b37903e2c7c",
+            "uri": "T_RockTrim_BaseColor.png"
+          },
+          {
+            "bytes": 3925938,
+            "sha256": "f93f82f7e69aa0bf1900f8ab3f252390f091b771f0b84a345c5fefb0f0155cd3",
+            "uri": "T_RockTrim_Normal.png"
+          },
+          {
+            "bytes": 1625807,
+            "sha256": "5287dd9a4e9fb7423af8d8440a8de8bdb8910f9f37ba148f619a6eddf58d5bc8",
+            "uri": "T_RockTrim_ORM.png"
+          }
+        ],
+        "sourcePath": "glTF/DoorFrame_Flat_Brick.gltf",
+        "sourceSetSha256": "9fc53c3467c5cef6196c7f2a7c6221bb3ce28fd55ae481c4ee5328a6721c02a0",
+        "sourceSha256": "494e41138191781ff96a4cc47687b3bb57ae81007d62a13a6303dd9e4cef9c75"
+      },
+      "style": "踏级石门框",
+      "textures": [
+        {
+          "path": "177969b8b278fe10a565c1e60f3f55f73bdff018211c0e079e09ad83840a44b1.png",
+          "pixels": [
+            512,
+            512
+          ],
+          "policy": "reviewed role-preserving PBR",
+          "policyVersion": "windstars.e10b.textures.opaque-pbr.1",
+          "sourceBytes": 1625807,
+          "sourceChannelRanges": [
+            [
+              0,
+              255
+            ],
+            [
+              238,
+              255
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "sourceColorProfileSha256": null,
+          "sourcePixels": [
+            2048,
+            2048
+          ],
+          "sourceSha256": "5287dd9a4e9fb7423af8d8440a8de8bdb8910f9f37ba148f619a6eddf58d5bc8",
+          "targetChannelRanges": [
+            [
+              3,
+              255
+            ],
+            [
+              238,
+              255
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "textureRole": "metal-rough-linear"
+        },
+        {
+          "path": "5543d3dd0ecdf809d5d510ff9c3c9aba5225596e7ec5160bec1f126b096982c4.png",
+          "pixels": [
+            512,
+            512
+          ],
+          "policy": "reviewed role-preserving PBR",
+          "policyVersion": "windstars.e10b.textures.opaque-pbr.1",
+          "sourceBytes": 1908835,
+          "sourceColorProfileSha256": null,
+          "sourcePixels": [
+            2048,
+            2048
+          ],
+          "sourceSha256": "aa571cd612091a8f4c95393f8f938bd6e5d47a8cdfd9c896b60a4b37903e2c7c",
+          "textureRole": "albedo-srgb"
+        },
+        {
+          "normalMaxUnitError": 0.005969,
+          "normalMinBeforeRenormalization": 0.020377,
+          "path": "d4cd61f2eebf0c2dfed03ab4f2bdf23f2c7ff9ae3e7f52363a8ae8be19bdb584.png",
+          "pixels": [
+            512,
+            512
+          ],
+          "policy": "reviewed role-preserving PBR",
+          "policyVersion": "windstars.e10b.textures.opaque-pbr.1",
+          "sourceBytes": 3925938,
+          "sourceColorProfileSha256": null,
+          "sourceMedoidFallbackTexels": 21,
+          "sourcePixels": [
+            2048,
+            2048
+          ],
+          "sourceSha256": "f93f82f7e69aa0bf1900f8ab3f252390f091b771f0b84a345c5fefb0f0155cd3",
+          "textureRole": "normal-linear",
+          "totalTexels": 262144
+        }
+      ],
+      "title": "村屋砌石直门框",
+      "triangles": 1880,
+      "layers": [
+        "L0"
+      ],
+      "approval": {
+        "scope": "仅干燥 L0 名义比例一的独立砌石门框，手工放在原路外；不视为承重、桥梁、拱或跨层入口。",
+        "desktopProofSha256": "a33910e0ba3cc1f7131bb9158e2440c368a44e669a922a1870b2bb81efaa48b4",
+        "runtimeVersion": "e10b-approved.1",
+        "mapUse": "isolated fixture only",
+        "artDecision": "粗面砌石和略磨损边缘呈现地表石质相邻建筑，有别于深木室内框；层次清楚且门槛不过高。",
+        "textureProofSha256": "47c1ea5ebdd166e62a1244bd710abbff3f60318e3388a745d9f1ba64dc9b903a",
+        "geometryProofSha256": "421826c6285afa56e14feb3ae7e5acb46c190a1304bfcf45e067afe3a1644a70"
+      }
     }
   ]
 }
