@@ -1,4 +1,5 @@
 {
+  "engine": "0f5eece8dd25a7d54ab66b204e4eff6c249d24a59d6f125f5bab5b3aeb2df7e0",
   "kind": "windstars.studio.trial.2",
   "area": "jade-valley",
   "base": "a2a74e23e66cf082f1c30a092f20f7af9fb1a44f29e65d2f4600e6fdd61fead6",
@@ -7,6 +8,36 @@
   "itinerary": "9e32be9607aa71a3bdd45c252676469949d92bc559a682b5d6eba5cc014f918d",
   "stats": {
     "walk": 34,
+    "lines": [
+      {
+        "id": "jade-lift",
+        "passenger": true,
+        "from": 0,
+        "to": 1,
+        "midSave": true
+      },
+      {
+        "id": "jade-lift",
+        "passenger": true,
+        "from": 1,
+        "to": 0,
+        "midSave": true
+      },
+      {
+        "id": "jade-lift",
+        "passenger": false,
+        "from": 0,
+        "to": 1,
+        "midSave": true
+      },
+      {
+        "id": "jade-lift",
+        "passenger": true,
+        "from": 1,
+        "to": 0,
+        "midSave": true
+      }
+    ],
     "ride": 3,
     "recall": 1,
     "saves": [
@@ -15,11 +46,11 @@
         "region": "windstars.base.network.jade-home-1",
         "layer": "L0",
         "position": [
-          112.984619140625,
-          8.152100219726563,
-          176.052734375
+          112.96249389648438,
+          8.152045860290528,
+          176.13186645507812
         ],
-        "distance": 0.012100224494934864,
+        "distance": 0.012045865058899707,
         "grounded": true,
         "flight": false,
         "collisionCount": 687
@@ -29,11 +60,11 @@
         "region": "windstars.base.network.jade-valley",
         "layer": "L0",
         "position": [
-          152.87657165527344,
-          8.351527824401856,
-          196.03280639648438
+          152.91537475585938,
+          8.351606979370118,
+          195.9760284423828
         ],
-        "distance": 0.012103800773621387,
+        "distance": 0.012001876831055469,
         "grounded": true,
         "flight": false,
         "collisionCount": 686
@@ -43,11 +74,11 @@
         "region": "windstars.base.network.jade-chamber",
         "layer": "L-1",
         "position": [
-          185.03616333007812,
-          -5.987896308898926,
-          156.93927001953125
+          185.03590393066406,
+          -5.98789535522461,
+          157.0631103515625
         ],
-        "distance": 0.01210391998291005,
+        "distance": 0.012104873657226456,
         "grounded": true,
         "flight": false,
         "collisionCount": 687
@@ -57,11 +88,11 @@
         "region": "windstars.base.network.jade-valley",
         "layer": "L0",
         "position": [
-          197.90013122558594,
-          8.214055671691895,
-          165.61305236816406
+          197.9439697265625,
+          8.214077606201172,
+          165.473876953125
         ],
-        "distance": 0.012055819034577198,
+        "distance": 0.012077753543854541,
         "grounded": true,
         "flight": false,
         "collisionCount": 687,
@@ -72,11 +103,11 @@
         "region": "windstars.base.network.jade-valley",
         "layer": "L0",
         "position": [
-          109.96810913085938,
-          8.06710018157959,
-          195.90122985839844
+          109.96558380126953,
+          8.067000045776368,
+          195.9025421142578
         ],
-        "distance": 0.012100105285645313,
+        "distance": 0.011999969482422657,
         "grounded": true,
         "flight": false,
         "collisionCount": 692
@@ -90,7 +121,14 @@
       "05-lift",
       "06-terrace"
     ],
-    "frames": 9147,
+    "frames": 9159,
+    "registry": {
+      "misses": [],
+      "marks": [],
+      "lines": [],
+      "zone": "windstars.base.network.jade-valley",
+      "lights": 6
+    },
     "terrain": {
       "samples": 64,
       "aligned": 64,
@@ -126,9 +164,10 @@
           196
         ]
       }
-    }
+    },
+    "reload": 0.00010013580322265625
   },
-  "ms": 50449,
-  "ranAt": "2026-12-13T12:13:39.852Z",
+  "ms": 82512,
+  "ranAt": "2026-12-13T12:27:39.721Z",
   "runtime": "Chromium / WebGL / Rapier"
 }

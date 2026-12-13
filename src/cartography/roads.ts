@@ -100,13 +100,16 @@ export function buildInfrastructure(
           stone ? 0x8b8388 : n % 2 ? 0xe1a462 : 0xc98655,
         );
         if (n % step !== 0 && n !== sides.length - 1) continue;
-        const mid = w.points[n],
-          h = mid[1] - height(mid[0], mid[2]) + 0.28;
-        if (h > 0.65 && w.kind !== "suspension" && mid[3] === "L0") {
+        const mid = w.points[n];
+        if (w.kind !== "suspension" && mid[3] === "L0") {
           const w0 = stone ? 0.72 : 0.34;
           for (const s of [-1, 1]) {
             const x = mid[0] + s * (a.x - b.x) * 0.3,
               z = mid[2] + s * (a.z - b.z) * 0.3;
+            // Sloping banks: each column meets its own bed, not a floating
+            // projection of the centreline onto the neighbouring slope.
+            const h = mid[1] - height(x, z) + 0.35;
+            if (h <= 0.52) continue;
             cyl(
               scene,
               stone ? 0x777487 : 0x75473d,

@@ -419,6 +419,9 @@ export function scenery(scene: T.Scene, phys: Physics, collection: T.Object3D) {
     }
   }
   // Studio instances join the same spatial batches, LOD and foliage shader.
+  // Rapier owns solid trunks. Give only the camera an extra clearance probe
+  // for the moving canopy, using actual approved leaf primitive extents.
+  const crowns: T.Box3[] = [];
   const extents = new Map<string, T.Box3>();
   for (const f of instanceFeatures) {
     const [x, y, z] = f.points[0],
@@ -426,6 +429,17 @@ export function scenery(scene: T.Scene, phys: Physics, collection: T.Object3D) {
       s = f.scale ?? 1,
       yaw = T.MathUtils.degToRad(f.yaw ?? 0);
     place(name, x, z, s, yaw, y, false, f.tint ?? 0xffffff);
+    if (/Tree|Pine/.test(name)) {
+      collection.getObjectByName(name)!.traverse((part) => {
+        if (!(part instanceof T.Mesh) || !/^Leaves_/.test(part.material.name))
+          return;
+        const g = part.geometry;
+        if (!g.boundingBox) g.computeBoundingBox();
+        crowns.push(
+          g.boundingBox.clone().applyMatrix4(item.matrix).expandByScalar(0.12),
+        );
+      });
+    }
     if (!f.solid) continue;
     if (!extents.has(name))
       extents.set(
@@ -527,12 +541,12 @@ export function scenery(scene: T.Scene, phys: Physics, collection: T.Object3D) {
           transforms.length,
         );
         cluster.name = "cc0/" + variant + "/" + key;
+        const tinted =
+          canopy ||
+          (!/Tree|Pine/.test(name) && tints.some((c) => c !== 0xffffff));
         transforms.forEach((matrix, i) => {
           cluster.setMatrixAt(i, matrix);
-          if (
-            canopy ||
-            (!/Tree|Pine/.test(name) && tints.some((c) => c !== 0xffffff))
-          )
+          if (tinted)
             cluster.setColorAt(
               i,
               new T.Color(
@@ -554,7 +568,18 @@ export function scenery(scene: T.Scene, phys: Physics, collection: T.Object3D) {
       });
     }
   }
-  return (camera: T.Camera, q: number, underground: boolean) => {
+  const ray = new T.Ray(),
+    hit = new T.Vector3();
+  const clearance = (origin: T.Vector3, back: T.Vector3, distance: number) => {
+    if (crowns.length === 0) return distance;
+    ray.set(origin, back);
+    for (const a of crowns) {
+      if (a.containsPoint(origin) || !ray.intersectBox(a, hit)) continue;
+      distance = Math.min(distance, hit.distanceTo(origin));
+    }
+    return distance;
+  };
+  const update = (camera: T.Camera, q: number, underground: boolean) => {
     skyline.visible = !underground;
     for (const { mesh, center, level, decor, radius } of cells) {
       const d = center.distanceTo(camera.position);
@@ -564,4 +589,5 @@ export function scenery(scene: T.Scene, phys: Physics, collection: T.Object3D) {
         (level === 0 || level === (close ? 1 : 2));
     }
   };
+  return Object.assign(update, { clearance });
 }

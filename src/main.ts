@@ -827,7 +827,10 @@ async function boot() {
     const back = camera.getWorldDirection(new V()).negate();
     const boom = (world.inside(p) ? Math.min(2.82, distance) : distance) + 0.22;
     const probe = (origin: T.Vector3) =>
-      Math.max(0.09, phys.ray(origin, back, boom) - 0.22);
+      Math.max(
+        0.09,
+        lod.clearance(origin, back, phys.ray(origin, back, boom)) - 0.22,
+      );
     let range = probe(target);
     const right = new V(cos(yaw), 0, sin(yaw));
     const slide = (offset: number) => {

@@ -1,6 +1,7 @@
 import { withBrowser, ready, snap } from "./browser.mjs";
 import { pilot } from "./network-controls.mjs";
 import { loadForge } from "../tools/forge-loader.mjs";
+import { runtimeId } from "../tools/forge-runtime.mjs";
 import { example, digest } from "../tools/forge.mjs";
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
@@ -36,13 +37,15 @@ export async function runTrial(
   };
   const stats = {
     walk: 0,
+    lines: [],
     ride: 0,
     recall: 0,
     saves: [],
     shots: [],
     frames: 0,
   };
-  const begin = Date.now();
+  const begin = Date.now(),
+    engine = runtimeId();
   await withBrowser(
     async (page) => {
       page.setDefaultTimeout(100000);
@@ -141,6 +144,13 @@ export async function runTrial(
             after.station === s.to && !after.moving && after.on === !!s.ride,
             JSON.stringify(after),
           );
+          stats.lines.push({
+            id: line,
+            passenger: !!s.ride,
+            from: before.station,
+            to: after.station,
+            midSave: mid.restorable,
+          });
           if (s.ride) stats.ride++;
           else stats.recall++;
           console.log(
@@ -210,6 +220,7 @@ export async function runTrial(
       assert.deepEqual(verification.misses, []);
       assert.deepEqual(verification.marks, []);
       assert.deepEqual(verification.lines, []);
+      stats.registry = verification;
       console.log(
         "PASS registered models, markers & carriers",
         JSON.stringify(verification),
@@ -321,6 +332,7 @@ export async function runTrial(
         for (let i = 0; i < 55; i++) debug.simulate(1 / 60);
         return Math.hypot(...debug.p.toArray().map((u, i) => u - v[i]));
       }, before[0]);
+      stats.reload = diff;
       assert(diff < 0.36, "session reload error " + diff);
       console.log(
         "PASS isolated tab reload",
@@ -336,7 +348,9 @@ export async function runTrial(
       hasTouch: false,
     },
   );
+  assert.equal(runtimeId(), engine, "Engine changed during playtest");
   const receipt = {
+    engine,
     kind: "windstars.studio.trial.2",
     area: id,
     base: digest(layout),
@@ -352,6 +366,10 @@ export async function runTrial(
   writeFileSync(
     join(out, "trial-" + id + ".json"),
     JSON.stringify(receipt, null, 2) + "\n",
+  );
+  writeFileSync(
+    join(out, "tour-" + id + ".json"),
+    JSON.stringify(tour, null, 2) + "\n",
   );
   console.log(
     "PASS",
