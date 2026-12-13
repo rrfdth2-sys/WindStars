@@ -59,6 +59,7 @@ export class Traversal {
   private grounded = true;
   private modeTime = 0;
   private stroke = 0;
+  private trim = 0;
   private dt = 0;
   private desired = vec();
   private last?: { input: TraversalInput; env: Environment };
@@ -86,7 +87,7 @@ export class Traversal {
   reset() {
     this.mode = 'ground'; this.velocity = vec(); this.air = vec();
     this.grounded = true; this.modeTime = 0;
-    this.wind = vec(); this.glide = glideFromVelocity(vec(), 0); this.stroke = 0; this.dt = 0; this.desired = vec(); this.last = undefined;
+    this.wind = vec(); this.glide = glideFromVelocity(vec(), 0); this.stroke = 0; this.trim = 0; this.dt = 0; this.desired = vec(); this.last = undefined;
   }
 
   step(dt: number, raw: TraversalInput, rawEnv: Environment, hostMode?: Mode): Command {
@@ -125,7 +126,14 @@ export class Traversal {
       } else {
         const y = env.position.y + moved.y;
         const s = submersion(y, env.water, cfg.characterHeight);
-        this.velocity = stepSwim(this.velocity, s, env.water?.current ?? vec(), input, h, cfg);
+        const effort = Math.min(1, Math.hypot(input.moveX,input.moveY,input.ascend));
+        const cycle = h * (.32 + .71 * effort);
+        // Brief level glide after releasing dive. Ascend overrides immediately,
+        // passive buoyancy then restores the original hands-off surface return.
+        this.trim = input.ascend < 0 ? .62 : input.ascend > 0 ? 0 : Math.max(0,this.trim-h);
+        const neutral = input.ascend === 0 && s > .92 ? Math.min(1,this.trim/.19) : 0;
+        this.velocity = stepSwim(this.velocity, s, env.water?.current ?? vec(), input, h, cfg, this.stroke + cycle/2, neutral);
+        this.stroke = (this.stroke + cycle) % 1;
       }
       moved = add(moved, scale(this.velocity, h));
     }
@@ -155,7 +163,7 @@ export class Traversal {
 
     const s = submersion(env.position.y + actual.y, env.water, this.config.characterHeight);
     const effort = Math.min(1, Math.hypot(input.moveX, input.moveY, input.ascend));
-    if (this.mode === 'swim') this.stroke = (this.stroke + this.dt * (0.35 + 0.9 * effort)) % 1;
+
 
     const v = this.velocity;
     const gliding = this.mode === 'glide';
@@ -201,6 +209,7 @@ export class Traversal {
   }
 
   private enter(next: Mode) {
+    this.trim = 0;
     this.mode = next;
     this.modeTime = 0;
     this.rebase(next);

@@ -1,3 +1,4 @@
+import { MotionSample } from "./animation/motion";
 import {depthRegion,pool} from "./world/strata";
 import * as T from "three";
 import type R from "@dimforge/rapier3d-compat";
@@ -5,7 +6,7 @@ import { step, Physics } from "./physics";
 import { group, mesh, glow, V } from "./art";
 import { ground, height, PI, cos, sin, clamp, hypot } from "./land";
 import { Effects } from "./effects";
-import { spell } from "./audio";
+import { splash, spell } from "./audio";
 import { valley } from "./valley";
 import { walker } from "./nature";
 import { Traversal, defaultConfig, type Mode, type AnimationParams } from "./traversal";
@@ -20,6 +21,8 @@ type Foe = {
   metal: boolean;
 };
 export class Adventure {
+  motion = new MotionSample();
+  private wake=0;
   p = new V();
   // Host owns abilities, energy, controls and the single Rapier world.
   traversal = new Traversal({...defaultConfig,characterHeight:1.72,flight:{...defaultConfig.flight,speed:17,boostSpeed:17,verticalSpeed:11,diveSpeed:17,accelTau:0.24,maxAccel:46},swim:{...defaultConfig.swim,diveAccel:24,floatSubmersion:0.37,enterAt:0.23,exitAt:0.15,speed:3.54,boostSpeed:3.54}});
@@ -120,6 +123,8 @@ export class Adventure {
     this.warp(0, ground(0, 115), 115, 0);
   }
   warp(x: number, y: number, z: number, yaw: number) {
+    this.motion = new MotionSample(yaw);
+    this.wake=0;
     this.p.set(x, y + 0.058, z);
     this.prev.copy(this.p);
     this.yaw = yaw;
@@ -192,7 +197,7 @@ export class Adventure {
     }
     if (code === "jump") {
       if (this.action === "frost" && this.left > 0) return false;
-      if (this.fly || (this.swim && pool(p))) return true;
+      if (this.fly || (this.swim && (pool(p) || this.motion.depth > 1.02))) return true;
       if (this.swim || this.climb || !this.air || this.focus > 0) {
         this.v.y = 6.82;
         this.air = true;
@@ -415,8 +420,11 @@ export class Adventure {
     const waterRegion = pool(p) ?? legacyWater(p, height(p.x,p.z));
     const water = !!waterRegion && p.y < waterRegion.surfaceY+(this.swim ? -0.28 : -0.39) && !(this.v.y > 4 && this.action === "jump");
     if (water && !this.swim && !this.fly) {
-      this.fx.emit(new V(p.x, waterRegion!.surfaceY, p.z), 0x9decff, 41, 4);
-      spell(5);
+      const at=new V(p.x,waterRegion!.surfaceY,p.z);
+      const force=clamp(-v.y/10,.28,1);
+      this.fx.emit(at,0x9decff,Math.round(32*force),2.4*force);
+      this.fx.ripple(at,.77+force);
+      splash(force);
     }
     this.swim = water && !this.fly;
     this.climb =
@@ -519,6 +527,7 @@ export class Adventure {
       }
     let fall = v.y,
       was = this.air;
+    const previousStroke=this.traversalAnim?.strokePhase??0;
     const moved = this.phys.move(p, v, this.time, command?.displacement);
     if (command) {
       this.traversalAnim = this.traversal.commit(moved, this.phys.grounded);
@@ -604,6 +613,29 @@ export class Adventure {
       );
     }
     this.health = clamp(this.health + (this.inv < -5 ? h * 2 : 0), 0, 100);
+    this.motion.depth = waterRegion ? Math.max(0, waterRegion.surfaceY-p.y)
+      : !depthRegion(p) && p.y<0 && p.y>-.9 ? -p.y : 0;
+    if(this.swim && waterRegion && this.traversalAnim && this.motion.depth<1.02){
+      const phase=this.traversalAnim.strokePhase;
+      const at=new V(p.x,waterRegion.surfaceY,p.z);
+      if(Math.floor(phase*2)!==Math.floor(previousStroke*2)){
+        const side=phase<.5?1:-1;
+        at.x+=side*.32*cos(this.yaw)-.78*sin(this.yaw);
+        at.z-=side*.32*sin(this.yaw)+.78*cos(this.yaw);
+        this.fx.ripple(at,.38);
+        if(sp>.78){
+          this.fx.emit(at,0xb5f5ff,5,1.15);
+          splash(.22);
+        }
+      }
+      this.wake+=this.phys.relative.length();
+      if(this.wake>.43 && sp>.58){
+        this.wake=0;
+        at.set(p.x+.48*sin(this.yaw),waterRegion.surfaceY,p.z+.48*cos(this.yaw));
+        this.fx.ripple(at,.66,this.yaw,1.62);
+      }
+    }
+    this.motion.observe(h,this.phys.relative,this.yaw,this.anim,this.phys.grounded && !this.swim && !this.fly,v.y,fall);
     walker.value.copy(p);
   }
 }

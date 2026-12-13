@@ -63,6 +63,17 @@ export function chime() {
     note(1320, 1.6, 0.09, 1, 0.13);
   }
 }
+// Reuse the filtered noise voice; no external samples or extra audio clock.
+export function splash(strength:number){
+  if(!ctx)return;
+  const t=ctx.currentTime;
+  const gain=streams[3].gain;
+  footFilter.frequency.setTargetAtTime(1050+strength*870,t,.012);
+  gain.cancelScheduledValues(t);
+  gain.setValueAtTime(.0001,t);
+  gain.exponentialRampToValueAtTime(.046+.16*strength,t+.034);
+  gain.exponentialRampToValueAtTime(.0001,t+.21+.22*strength);
+}
 export function sound(frame: AudioFrame, volume: number) {
   if (!ctx) return;
   const t = ctx.currentTime;

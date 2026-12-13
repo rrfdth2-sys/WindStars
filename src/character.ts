@@ -1,3 +1,7 @@
+import { WaterPose } from "./animation/water";
+import { MotionSample } from "./animation/motion";
+import { Pose, ease, sides } from "./animation/pose";
+import { GroundPose } from "./animation/ground";
 import * as T from "three";
 import type { GLTF } from "three/addons/loaders/GLTFLoader.js";
 import type { AnimationParams } from "./traversal";
@@ -14,15 +18,23 @@ export class Character {
   clips = new Map<string, T.AnimationAction>();
   state = "";
   last?: T.AnimationAction;
-  pelvis = 0;
+  private pose: Pose;
+  private water = new WaterPose();
+  private ground = new GroundPose();
+  private sample?: MotionSample;
+  poseState = "idle";
   spread = 0;
+  private flare = 0;
+  private airPitch = 0;
+  private airBank = 0;
   private wings = new WingRig(1); // Liora has one articulated root per wing.
   wingMode: WingMode = "folded";
   inertia = 0;
   impulse = 0;
-  locks = new Map<number, T.Vector3>();
+
   constructor(scene: T.Scene, file: GLTF, sun: T.DirectionalLight) {
     this.actor = file.scene;
+    this.pose = new Pose(this.actor);
     this.root.add(this.actor);
     scene.add(this.root);
     this.root.layers.set(1);
@@ -88,7 +100,7 @@ export class Character {
       this.clips.set(c.name, this.mix.clipAction(c));
   }
   bone(n: string) {
-    return this.actor.getObjectByName(n)!;
+    return this.pose.get(n);
   }
   update(
     dt: number,
@@ -97,12 +109,35 @@ export class Character {
     speed: number,
     phys: Physics,
     landed: boolean,
-    motion?: AnimationParams,
+    motion: AnimationParams | undefined,
+    sample: MotionSample,
+    alpha: number,
   ) {
+    this.pose.restore();
+    if (this.sample !== sample) {
+      this.sample = sample;
+      this.wings = new WingRig(1);
+      this.flare =
+        this.spread =
+        this.airPitch =
+        this.airBank =
+        this.inertia =
+        this.impulse =
+          0;
+      this.water = new WaterPose();
+      this.ground = new GroundPose();
+      this.mix.stopAllAction();
+      this.state = "";
+      this.last = undefined;
+      this.actor.rotation.set(0, 0, 0);
+      this.actor.position.setScalar(0);
+    }
+    this.poseState = action;
     let a = this.clips.get(action)!;
     if (!a) throw Error(action);
     if (action !== this.state) {
-      a.reset().play();
+      const startWeight = this.last ? (a.isScheduled() ? a.weight : 0) : 1;
+      a.reset().setEffectiveWeight(startWeight).play();
       if (
         [
           "jump",
@@ -123,33 +158,39 @@ export class Character {
         a.setLoop(T.LoopOnce, 1);
         a.clampWhenFinished = true;
       }
-      if (this.last)
-        this.last.crossFadeTo(
-          a,
-          action.startsWith("slash") ? 0.075 : 0.142,
-          false,
-        );
       this.last = a;
       this.state = action;
-      this.locks.clear();
     }
-    let pace = (
-      { walk: 2.1, run: 4.65, sprint: 8.7 } as Record<string, number>
-    )[action];
-    a.timeScale = pace ? clamp(speed / pace, 0.64, 1.39) : 1;
+    // Repeated transitions can interrupt one another. Keep a normalized
+    // blend across all active samples instead of restarting a pair of fades.
+    const k = 1 - Math.exp(-(action.startsWith("slash") ? 36 : 21) * dt);
+    for (const [name, clip] of this.clips) {
+      if (clip !== a && !clip.isScheduled()) continue;
+      const weight = T.MathUtils.lerp(clip.weight, Number(clip === a), k);
+      if (clip !== a && weight < 0.001) {
+        clip.stop();
+        continue;
+      }
+      clip.setEffectiveWeight(weight);
+      if (/^(walk|run|sprint)$/.test(name)) {
+        clip.timeScale = 0;
+        clip.time = sample.phase * clip.getClip().duration;
+      }
+    }
     // C02 advances stroke phase on the fixed step. Sample the existing GLB clip.
     if (action === "swim" && motion?.mode === "swim") {
       a.timeScale = 0;
       a.time = motion.strokePhase * a.getClip().duration;
     }
     this.mix.update(dt);
+    this.pose.sample();
     this.bone("eyes").scale.y =
       0.04 + 0.96 * clamp(Math.abs((t % 3.84) - 2.19) * 12);
     this.bone("blade").scale.setScalar(
       /slash|charge|heavy|plunge/.test(action) ? 1 : 0.0001,
     );
     const fly = ["glide", "flight", "frost"].includes(action);
-    this.spread = damp(this.spread, fly ? 1 : 0.0001, 27, dt);
+    this.spread = damp(this.spread, fly ? 1 : 0.0001, fly ? 14 : 10, dt);
     const travel =
       fly && (motion?.mode === "fly" || motion?.mode === "glide")
         ? motion
@@ -163,24 +204,114 @@ export class Character {
           : travel && travel.effort < 0.15
             ? "brake"
             : "flap";
+    const vy = travel?.verticalSpeed ?? sample.vertical;
     const [wing] = this.wings.update(
       this.wingMode,
       travel?.airspeed ?? speed,
       dt,
+      vy,
+      sample.acceleration,
     );
-    // Tilt only the visual rig. Capsule, yaw and camera remain host-owned.
-    this.actor.rotation.z = damp(
-      this.actor.rotation.z,
-      -(travel?.bank ?? 0) * 0.76,
-      9,
+    const flying = fly && action !== "frost";
+    const forward = ease(speed / 13);
+    const launch = action === "flight" ? 1 - ease(sample.age / 0.32) : 0;
+    const braking = this.wingMode === "brake" ? 1 : 0;
+    const descending = flying && vy < -0.55;
+    const range = clamp(-vy * 0.27, 1.4, 4.8);
+    const clearance = descending
+      ? phys.ray(this.root.position, new V(0, -1, 0), range)
+      : range;
+    this.flare = damp(this.flare, 1 - ease(clearance / range), 14, dt);
+    const pitch = travel?.pitch ?? Math.atan2(vy, Math.max(speed, 1));
+    const bank = clamp(
+      -(travel?.bank ?? 0) * 0.76 + sample.turn * 0.087,
+      -0.71,
+      0.71,
+    );
+    this.airBank = damp(this.airBank, flying ? bank : 0, 9, dt);
+    const inclination = clamp(
+      -0.16 -
+        0.77 * forward +
+        pitch * 0.67 -
+        sample.acceleration * 0.006 +
+        0.24 * braking,
+      -1.64,
+      0.16,
+    );
+    this.airPitch = damp(
+      this.airPitch,
+      flying ? inclination * (1 - 0.88 * this.flare) : 0,
+      10,
       dt,
     );
-    this.actor.rotation.x = damp(
+    this.actor.rotation.set(this.airPitch, 0, this.airBank, "ZXY");
+    if (flying) {
+      this.poseState =
+        this.flare > 0.22
+          ? "approach"
+          : launch > 0.05
+            ? "takeoff"
+            : vy < -5
+              ? "dive"
+              : vy > 3
+                ? "pull-up"
+                : braking
+                  ? "air-brake"
+                  : action;
+      const body = this.pose;
+      const tuck = 0.57 * launch + 0.48 * this.flare;
+      body.get("pelvis").position.y -= launch * 0.105;
+      body.rotate(
+        "chest",
+        1,
+        -0.14 - 0.16 * launch + 0.13 * this.flare,
+        0.08 * bank,
+      );
+      body.rotate(
+        "head",
+        1,
+        clamp(-this.airPitch * 0.56, 0.02, 0.72),
+        0.27 * bank,
+        -0.42 * bank,
+      );
+      for (const s of sides) {
+        body.rotate(
+          "arm" + s,
+          1,
+          -0.23 - 0.38 * forward + 0.21 * braking,
+          0,
+          s * (0.52 + 0.64 * Number(action === "glide") + 0.45 * this.flare),
+        );
+        body.rotate("fore" + s, 1, 0.31 + 0.36 * launch);
+        body.rotate(
+          "thigh" + s,
+          1,
+          tuck + 0.08 + s * (0.11 + 0.18 * launch),
+          0,
+          s * 0.09,
+        );
+        body.rotate("calf" + s, 1, -0.26 - tuck * 1.28 - 0.12 * s);
+        body.rotate("foot" + s, 1, -0.61 + 0.65 * this.flare);
+      }
+    }
+    const water = this.water;
+    water.update(dt, sample, motion, action);
+    if (water.state && (action === "swim" || landed || water.state === "shore"))
+      this.poseState = water.state;
+    this.actor.rotation.x = T.MathUtils.lerp(
       this.actor.rotation.x,
-      clamp(travel?.pitch ?? 0, -0.6, 0.6) * 0.52,
-      8,
-      dt,
+      water.pitch,
+      water.weight,
     );
+    this.actor.rotation.z = T.MathUtils.lerp(
+      this.actor.rotation.z,
+      water.roll,
+      water.weight,
+    );
+    const pivot = new V(0, 0.94, 0).applyQuaternion(this.actor.quaternion);
+    this.actor.position
+      .set(0, T.MathUtils.lerp(0.94, water.height, water.weight), 0)
+      .sub(pivot);
     let target = speed * 0.048 + 0.054 * sin(t * 2.8);
     for (let i = 0; i < 4; i++) {
       this.impulse +=
@@ -194,7 +325,7 @@ export class Character {
       0.081 * sin(t * 2 - 0.36),
     );
     this.bone("tail").rotation.set(
-      -this.inertia * 0.36,
+      -this.inertia * 0.36 + 0.56 * water.weight,
       0.42 * sin(t * 2.23),
       0.082 * cos(t * 2.1),
     );
@@ -221,59 +352,23 @@ export class Character {
         0.092 * sin(t * 3 + s),
       );
     }
-    const ground = landed && (!!pace || action === "idle");
-    let targets = [];
-    let lowest = 0;
-    for (const s of [-1, 1]) {
-      const foot = this.bone("foot" + s);
-      if (!ground) {
-        this.locks.delete(s);
-        continue;
-      }
-      const at = foot.getWorldPosition(new V()),
-        phase = a.time / a.getClip().duration;
-      const stance = !pace || s * cos(phase * Math.PI * 2) < -0.04;
-      if (!stance) {
-        this.locks.delete(s);
-        continue;
-      }
-      if (!this.locks.has(s) || this.locks.get(s)!.distanceTo(at) > 0.52)
-        this.locks.set(s, at.clone());
-      const point = this.locks.get(s)!.clone();
-      point.y = phys.surface(point.x, this.root.position.y, point.z) + 0.104;
-      lowest = Math.min(
-        lowest,
-        clamp(point.y - this.root.position.y - 0.106, -0.145, 0),
-      );
-      targets.push({ s, point, foot });
-    }
-    this.pelvis = damp(this.pelvis, lowest, 16, dt);
-    this.actor.position.y = this.pelvis;
-    for (const { s, point, foot } of targets) {
-      let thigh = this.bone("thigh" + s),
-        calf = this.bone("calf" + s);
-      const v = point
-        .clone()
-        .sub(thigh.getWorldPosition(new V()))
-        .applyAxisAngle(new V(0, 1, 0), -this.root.rotation.y);
-      let d = clamp(Math.hypot(v.y, v.z), 0.48, 0.837);
-      const knee = Math.acos(
-        clamp((d * d - 0.431 ** 2 - 0.405 ** 2) / (0.862 * 0.405), -1, 1),
-      );
-      const angle =
-        Math.atan2(-v.z, -v.y) + Math.asin((0.405 * Math.sin(knee)) / d);
-      const f = pace ? 0.76 : 0.96;
-      thigh.rotation.x += f * (angle - 0.074 - thigh.rotation.x);
-      calf.rotation.x += f * (-knee + 0.15 - calf.rotation.x);
-      const h = phys.surface(
-        point.x - 0.16 * sin(this.root.rotation.y),
-        point.y - 0.1,
-        point.z - 0.16 * cos(this.root.rotation.y),
-      );
-      foot.rotation.x =
-        clamp(Math.atan((h - point.y + 0.104) / 0.16), -0.59, 0.59) -
-        thigh.rotation.x -
-        calf.rotation.x;
-    }
+    this.ground.apply(
+      this.pose,
+      this.root,
+      phys,
+      sample,
+      action,
+      landed,
+      dt,
+      alpha,
+    );
+    if (sample.crest > 0.05) this.poseState = "mantle";
+    if (
+      sample.lift > 0.05 &&
+      landed &&
+      /^(start|run|walk|sprint)$/.test(action)
+    )
+      this.poseState = "step-over";
+    water.apply(this.pose);
   }
 }

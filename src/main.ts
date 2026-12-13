@@ -606,7 +606,7 @@ async function boot() {
     document.body.classList.toggle("lens", lens);
     free.copy(camera.position);
     el("run").textContent =
-      game.swim && pool(p) ? "潜水" : lens ? "下降" : "奔跑";
+      game.swim ? "潜水" : lens ? "下降" : "奔跑";
     el("jump").textContent = lens ? "升" : "跃";
     up = down = false;
   }
@@ -814,7 +814,7 @@ async function boot() {
       }
     });
   }
-  let shoulder = 0;
+  let shoulder = 0, swimDrop = 0;
   function follow(dt: number) {
     camera.rotation.set(-pitch, -yaw, 0, "YXZ");
     if (lens) {
@@ -823,7 +823,8 @@ async function boot() {
       return;
     }
     const target = hero.root.position.clone();
-    target.y += 1.46;
+    swimDrop = T.MathUtils.damp(swimDrop, game.swim ? 0.56 : 0, 9, dt);
+    target.y += 1.46-swimDrop;
     const back = camera.getWorldDirection(new V()).negate();
     const boom = (world.inside(p) ? Math.min(2.82, distance) : distance) + 0.22;
     const probe = (origin: T.Vector3) =>
@@ -862,7 +863,7 @@ async function boot() {
     if (range < 1.18) camera.layers.disable(1);
     else camera.layers.enable(1);
     camera.position.copy(target).addScaledVector(back, range);
-    if (!depthRegion(p)) camera.position.y = Math.max(0.23, camera.position.y);
+    if (!depthRegion(p) && !game.swim) camera.position.y = Math.max(0.23, camera.position.y);
     camera.lookAt(target);
     if (input("shake").checked)
       camera.rotation.z += sin(t * 89) * game.shake * 0.057;
@@ -963,6 +964,7 @@ async function boot() {
       phys,
       !air,
       game.traversalAnim,
+      game.motion, acc / step,
     );
     game.fx.draw(dialog.open ? 0 : dt, p, game.anim === "frost");
     zone.tick(t, dt);
@@ -976,6 +978,7 @@ async function boot() {
       t,
       underground ? "mine" : world.inside(p) ? "inn" : "outside",
       world.layer(p),
+      game.swim ? clamp((p.y+game.motion.depth-camera.position.y)*2) : 0,
     );
     world.cavern(t, p, camera);
     eco(camera.position.x, camera.position.z, quality);
@@ -1036,7 +1039,9 @@ async function boot() {
         hour,
         position: p,
         indoor,
-        speed: hypot(velocity.x, velocity.z),
+        speed: game.motion.speed,
+        stride: game.motion.span * .5,
+        relativeDistance: game.motion.speed * dt,
         grounded: phys.grounded,
         suppressSteps:
           air ||
@@ -1090,7 +1095,7 @@ async function boot() {
         n > 0 ? n.toFixed(1) : k === "R" && game.fly ? "收翼" : "";
     }
     el("run").textContent =
-      game.swim && pool(p)
+      game.swim
         ? "潜水"
         : lens
           ? "下降"
@@ -1098,7 +1103,7 @@ async function boot() {
             ? "俯冲"
             : "奔跑";
     el("jump").textContent =
-      lens || game.fly || (game.swim && !!pool(p)) ? "升" : "跃";
+      lens || game.fly || (game.swim && (!!pool(p) || game.motion.depth > 1.02)) ? "升" : "跃";
     const inter = el("context");
     let near =
       game.valley.gate.position.distanceTo(p) < 8 && !game.valley.opened

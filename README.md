@@ -7,6 +7,12 @@
 
 古镇索道新泊位避开原建筑，实体滑门随车站互锁，运行带加减速与牵引装置。体验 APK 与原版、0.3.4 Build 9 并装；试新版前先导出存档，不卸载旧版。
 
+## C03 · 角色运动独立测试分支
+
+[动作与物理参数、安装和复验](docs/C03.md) · [18 组游戏原帧对比](checks/c03/compare.md) · [动作测试记录](checks/c03/complete.txt)
+
+基线为下方 S2-X 0.3.4 Build 9 及其缆车修复。C03 体验版可并存，存档独立。请保留旧版。
+
 ## 0.3.4 · S2-X 五层连通与立体交通
 
 [安装、玩法、复验及限制](docs/S2X_RELEASE.md) · [连续五层实测](checks/s2x/grand-tour.txt) · [可选朝露西庭数据包](updates/windstars.aurora-garden-0.3.4.wind.json) · [交付文件校验](checks/s2x/SHA256SUMS.txt)

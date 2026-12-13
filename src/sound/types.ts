@@ -8,6 +8,7 @@ export type Weather = Readonly<{rain:number;wind:number}>; // normalized, 0..1
 export interface AudioFrame {
   position: Position; hour:number; weather:Weather; indoor:boolean;
   /** Actual horizontal ground speed, not desired input speed. */
+  stride?:number; relativeDistance?:number;
   speed:number; grounded:boolean; surface:Surface|null;
   /** True during menus, swimming, climbing, flight, or photo mode. */
   suppressSteps:boolean;
