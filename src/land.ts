@@ -143,18 +143,23 @@ export function area(x: number, z: number, y: number) {
 }
 export const color = (x: number, z: number, y: number) => {
   let c = new T.Color(
-    y > 57 ? 0xa9bca9 : x < -87 && z < 87 ? 0x469686 : 0x83b654,
+    y > 57 ? 0xa9bca9 : x < -87 && z < 87 ? 0x469686 : 0x589d67,
   );
   c.lerp(
-    new T.Color(0xc7dc77),
+    new T.Color(0xc5db69),
     clamp(
       0.27 + 0.24 * sin(z * 0.23 + x * 0.11) + 0.17 * cos(x * 0.38 - z * 0.19),
     ),
   );
   return c
     .lerp(
-      new T.Color(0xedd69c),
-      clamp(max(1.4 - y * 0.58, (1.95 - min(lane(x, z), path(x, z))) * 0.87)),
+      new T.Color(0xe4be87),
+      clamp(
+        max(
+          1.4 - y * 0.58,
+          (1.62 + 0.21 * sin(x * 3.7 + z) - min(lane(x, z), path(x, z))) * 1.05,
+        ),
+      ),
     )
     .multiplyScalar(0.91 + rand() * 0.15);
 };

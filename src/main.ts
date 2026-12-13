@@ -1,4 +1,5 @@
 /// <reference types="vite/client" />
+import { bloom } from "./world/bloom";
 import { depthRegion, pool } from "./world/strata";
 import { scenery } from "./world/scenery";
 import { starCourt } from "./world/starCourt";
@@ -136,6 +137,7 @@ async function boot() {
   const gateId = "windstars.base.moon.open";
   if (book.data.visits.includes(gateId)) zone.unlock();
   const lod = scenery(scene, phys, assets.scenery.scene);
+  bloom(scene);
   batch(scene);
   paintWorld(scene, assets.paint);
   // Cull local lights and decorative effects independently of landmark silhouettes.
