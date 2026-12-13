@@ -2,6 +2,9 @@
 
 ## 最新跨会话交接 · 2026-12-13（优先于下文历史）
 
+### C04 离线任务包已准备 · 2026-12-14
+用户确认 Claude 无需直接访问 GitHub，采用管理AI提供任务包→用户转交→Claude离线增量交付→用户转回→管理AI审核与候选入库的方式。已从用户文件库真实取得 G5 源码归档 WindStars-0.4.0-Source-Studio.zip（10111558dbf72da024021cc2b3ab96eaa049d788），CRC PASS；核对 B12 aaaa1feb06e1b23ca7933b0d38a1d8eb3b0d19c7，src/studio/tools/content/updates/specs 的Git tree一致，package及锁文件、入口一致；compare显示tests仅新增R01专项测试，原测试未改。已生成 WindStars-C04-Claude-Offline.zip，913350 B，SHA256 d967c2898ac0a520df867ef41b6b7f5091ac8515c6a47f69ea8d6ed8b0ded9e1；278个真实源码/测试/相关说明文件均与原归档SHA256清单一致，附任务、管理摘要及基线清单，最终ZIP CRC PASS。不是完整B12发布树，不含新增R01测试、二进制模型、依赖、密钥、真实存档。优先审查存档/异常恢复与资源生命周期，按需读其余源码，输出 WindStars_C04_QA.zip 最小增量；实际依赖测试不可运行则NOT RUN。当前包在对话附件中，未上传仓库、未送达Claude、未开始C04代码修改或测试；不改变S6-B/E10-B/S5/R01优先级，S8/DLC仍暂缓。
+ 
 ### G03 地图美术质检工具接收与审核 · 2026-12-13（UTC+8）
 用户上传 WindStars-G03-MapArtQA.zip，22917 B，SHA256 `14e4be243568ef830cdcf9701aa8f9de81b169ab9008a5890e5bef8874958127`，10文件 CRC PASS；Node22.16.0 执行 node --test tests/g03/g03.test.mjs 5/5 PASS。附带小型fixture（3项）批量生成25项，重跑新增0/跳过25；是隔离JSON测试，不证明真实工坊或游戏运行。保留四类确定性模板、规则扫描、CLI与结构化摘要思路。未执行真实Three/Rapier、WebGL、手机测试。
 正式接入暂缓：核对S6-B `dca6f54db4a0a4b8f9f82e5da0e0b63164b592c2` 的 src/cartography/layout.ts、studio/forge/check.ts、scatter.ts，宿主已具正式注册表、地形采样、净空、保护路网和布置功能。G03输出额外lighting/assetId/supportY/embedDepth等违反现有schema:1严格字段合同；现有示例输出不能直接导入。白名单是硬编码副本，非动态注册表。独立负例：非法ID+负scale+null坐标+model/assetId冲突组合被validateLayoutEnvelope接受；resolveApprovedAsset('constructor')返回原型继承项；空数据runVisualQA显示passed=true（仅缺光照警告）；QA失败仍实际写出目标文件。模板自己填supportY且固定间距，不是真实地形/碰撞证据；粗模和接缝依赖输入标记/AABB，不是实机画面判定。建议G03修订为现有工坊的薄适配/只读诊断，使用正式registry、实际地形/碰撞/场景导出，禁止伪造支撑高度，未知/无数据标NOT RUN，先完整门禁后原子写出独立候选，严格字段/ID/范围/资源与输入预算，真实工坊与负例复验；不直接改宿主check/scatter，不另造注册表或地图生产流程。原ZIP未入GitHub，未建G03分支，不宣称生产可调用；待修订再候选入库。无正式源码改动、无派发或合并。
