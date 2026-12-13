@@ -169,3 +169,8 @@ fd2c55d 上补充 src/main.ts 双肩位射线与近距离遮挡保护、src/natu
 - 机械回修 e01f5f6；0.3.5 并装版安卓识别名 art.windstars.realm.s2x.cablefix，签名、清单、资源逐字节与 Web 一致性见 checks/s2x/cable-build.txt。原包及 Build 9 互不覆盖，旧下载、内容包与存档保留。Build 9 临时签名未保留，不能在其上直接升级。用户可先导出、导入复核，保留备份后再自行移除旧体验版，或只试 Web，不主动卸载旧程序。
 - 交接文档 docs/S2X_CABLE_B10.md，复验命令 npm run test:cable；照片脚本 tests/cable-views.mjs。仅索道范围，无需重新打内容包。Android 真机及原签名升级 NOT RUN，没有合并任何分支。
 - Build 10 成品的断网重开、朝露西庭安装、重启保持及移除返回永久地图已通过。交付包括实测图九张与一段 8.83 秒游戏分段实录（两段之间剪接，段内原始 6fps 采样）；交付哈希见 checks/s2x/cable-build.txt。
+
+### 2026-12-13 · S4-W / 01 · W01/W03 字段及重力基准（独立分支）
+- 基线：远端 feature/s2x-connected-network@68db6691db6324bb4cae04149b0cb4a4a49157a2 (Build 10)，树 6753fc3b2d2da0fbb36371ed99cfb9c653e48392。handoff/ai-resources@ed887664 的 CODEX_START_HERE / PROJECT_STATUS 仍记录 Build 8，未作为源码。独立 S3-E@1458b96d、E09@c77bd9bd 核对时未合并；未发现 C03 命名分支，不代写游泳、潜水或骨骼。原作衔接点是 traversal/swim.ts Water.current。
+- src/cartography/water/{network.json,schema,field,map}：八个水域，含同 XZ 多层隔离、实测地形/矿廊床面、流向、坡度、弯道、绕墩、风、入湖衰减及瀑布受水区。node tests/s4-field.mjs、tsc --noEmit 通过；原始结果 checks/s4/field.txt。当前仅数据和计算，尚非画面或交互验收。
+- CHROMIUM=/tmp/chromium OUT=../evidence/s4water/before node tests/s4-views.mjs：基线真实 WebGL 高画质固定机位六张，见 checks/s4/before.json 和 before.sha256。测试定位并非连续实走。其余 W02/W04–10 待测，Android NOT RUN。恢复从 src/art.ts 旧圆柱瀑布改造起，保持旧随机数序列及上升气流功能。不改发布渠道、内容协议或玩家数据。
