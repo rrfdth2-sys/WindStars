@@ -1,3 +1,4 @@
+import { artByKey } from "../resources/e10b-approval";
 import { instanceFeatures } from "../cartography/active";
 import { terraces } from "../cartography/stations";
 import * as T from "three";
@@ -424,6 +425,7 @@ export function scenery(scene: T.Scene, phys: Physics, collection: T.Object3D) {
   const crowns: T.Box3[] = [];
   const extents = new Map<string, T.Box3>();
   for (const f of instanceFeatures) {
+    if (artByKey(f.model!)) continue; // versioned per-district resources
     const [x, y, z] = f.points[0],
       name = f.model!,
       s = f.scale ?? 1,

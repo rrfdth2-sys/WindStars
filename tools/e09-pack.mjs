@@ -479,7 +479,7 @@ export function restorePack(directory, destination, base) {
   return profile;
 }
 
-export function auditCore(dir) {
+export function auditCore(dir, approvedFiles = {}, approvedIds = []) {
   const included = [];
   // The current game keeps exactly these five original binary art assets.
   // Additional model, texture or audio payloads must be reviewed before the pinned inventory changes.
@@ -490,6 +490,12 @@ export function auditCore(dir) {
       )
       .map((row) => [row.title, row.sha256]),
   );
+
+  for(const [path,digest] of Object.entries(approvedFiles)) {
+    check(/^e10b-assets\/objects\/[a-f0-9]{64}\.(gltf|bin|jpg|png)$/.test(path)
+      && path.split("/").at(-1).split(".")[0]===digest, "无效的已批素材闭包");
+    art.set(path,digest);
+  }
   const verified = new Set();
   function inspect(base) {
     for (const item of readdirSync(base, { withFileTypes: true })) {
@@ -497,9 +503,7 @@ export function auditCore(dir) {
       const key = relative(dir, path).split(sep).join("/");
       check(
         !item.isSymbolicLink() &&
-          !/(^|\/)(studio([./-]|$)|e09-|asset-cache|candidates)|\.(zip|gltf)$/i.test(
-            key,
-          ),
+          (!/(^|\/)(studio([./-]|$)|e09-|asset-cache|candidates)|\.(zip|gltf)$/i.test(key) || Object.hasOwn(approvedFiles,key)),
         "发行包包含开发资源: " + key,
       );
       if (item.isDirectory()) {
@@ -520,7 +524,8 @@ export function auditCore(dir) {
         verified.add(key);
       }
       if (/\.(m?js|html|json)$/.test(key)) {
-        const text = readFileSync(path, "utf8");
+        let text = readFileSync(path, "utf8");
+        for (const id of approvedIds) text = text.replaceAll(id,"");
         check(
           ![
             "qtn:nature:",

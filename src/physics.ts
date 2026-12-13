@@ -31,6 +31,8 @@ export class Physics {
   center = "";
   grounded = true;
   wall = false;
+  // Audited static dressing uses the core capsule but cannot become an automatic ladder.
+  readonly noAutoClimb = new Set<number>();
   constructor() {
     const k = this.controller;
     this.world.timestep = step;
@@ -262,7 +264,7 @@ export class Physics {
     for (let i = 0; i < k.numComputedCollisions(); i++) {
       let hit = k.computedCollision(i);
       // A low stair riser is a walking contact, not a climbable wall.
-      if (hit && Math.abs(hit.normal1.y) < 0.56 && hit.witness1.y > p.y + 0.32)
+      if (hit && !this.noAutoClimb.has(hit.collider?.handle ?? -1) && Math.abs(hit.normal1.y) < 0.56 && hit.witness1.y > p.y + 0.32)
         this.wall = true;
     }
     this.grounded = k.computedGrounded() && vel.y <= 0;

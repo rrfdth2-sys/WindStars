@@ -59,8 +59,8 @@ function visibility(scene: T.Scene) {
 // Pigment, three light bands, cloud occlusion, low lying mist.
 export function paintWorld(scene: T.Scene, brush: T.Texture) {
   const atlas = visibility(scene);
-  const seen = new Set<T.Material>();
-  scene.traverse((o) => {
+  const seen = new WeakSet<T.Material>();
+  const apply = (root: T.Object3D) => root.traverse((o) => {
     if (!(o instanceof T.Mesh)) return;
     const m = o.material;
     if (
@@ -168,7 +168,10 @@ export function paintWorld(scene: T.Scene, brush: T.Texture) {
  #include <opaque_fragment>`,
         );
     };
+    m.needsUpdate = true;
   });
+  apply(scene);
+  return apply;
 }
 export function shoreMap() {
   const n = 512,

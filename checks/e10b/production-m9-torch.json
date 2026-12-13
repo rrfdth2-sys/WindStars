@@ -1,0 +1,62 @@
+{
+  "id": "kaykit:dungeon:torch_mounted",
+  "artSha256": "770ff8a1d9314410dc97ae9292f42b17fcbcc611896d2ad75a3ebb2a22b8a3b9",
+  "provenance": "b77ce29a67115b1def0c8ab1c27f48ce860d7ba33bb9629fe9e15f9660decd46",
+  "faces": 278,
+  "reviewScope": "fixed iron wall mount, nonblocking, no light or behaviour, dry L-1",
+  "gui": {
+    "id": "manual-jade-valley-1",
+    "at": [
+      150.5,
+      -6,
+      169,
+      "L-1"
+    ],
+    "title": "岩壁铁制灯托",
+    "model": "kaykit:dungeon:torch_mounted",
+    "yaw": 0,
+    "scale": 1,
+    "solid": false
+  },
+  "scene": {
+    "mountedMesh": true,
+    "triangles": 278,
+    "stand": true,
+    "backdropDistance": 2.712005853652954,
+    "roomGap": 0.000005853652953913269,
+    "under": [
+      {
+        "id": "e10b-twilight-hall",
+        "assets": 1,
+        "instances": 1,
+        "draws": 1,
+        "fixed": 0,
+        "status": "active"
+      }
+    ],
+    "memory": {
+      "residentModelPrototypes": 1,
+      "residentObjectBytes": 32791,
+      "gpuTextureObjects": 1
+    },
+    "context": true,
+    "pigment": true
+  },
+  "objects": [
+    {
+      "bytes": 1564,
+      "path": "770ff8a1d9314410dc97ae9292f42b17fcbcc611896d2ad75a3ebb2a22b8a3b9.gltf"
+    },
+    {
+      "bytes": 14180,
+      "path": "c627d80fa8b6256a887726d81880dbe88f0542eb740acada4cd6a9cbaa660ac8.bin"
+    },
+    {
+      "bytes": 17047,
+      "path": "ceb331d6ed53273da5e26808560bca8496f8f6ebc12d83b570c0e317560f1d03.png"
+    }
+  ],
+  "fitCentimetres": 1.2,
+  "movementProbe": "standing clearance with existing game capsule; no new Rapier collider",
+  "projectSha256": "7ad645ca1ae9f0c131a50865865ce2c9daebbb313b913a00d94356cf8f39343b"
+}

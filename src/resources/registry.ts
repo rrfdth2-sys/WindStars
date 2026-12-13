@@ -1,4 +1,6 @@
 // The Studio and CLI share this read-only registry. Never import the catalog from game code.
+import type { ApprovedArt } from "./e10b-approval";
+import approvedSource from "./e10b-approved.json" with { type: "json" };
 import sourceData from "./e09-data.json" with { type: "json" };
 import thumbnails from "./e09-thumbnails.json" with { type: "json" };
 
@@ -13,6 +15,8 @@ export const categories = [
   "家具",
   "装饰",
   "音效",
+  "遗迹",
+  "矿物",
 ] as const;
 type Pack = keyof typeof sourceData;
 type Size = [number, number, number];
@@ -29,7 +33,8 @@ export type Asset = {
   category: (typeof categories)[number];
   tags: string[];
   source: string;
-  sourcePack: Pack;
+  sourcePack: Pack | "e10b";
+  art?: ApprovedArt;
   license: string;
   archiveSha256: string;
   sha256: string;
@@ -52,7 +57,8 @@ export type Query = {
   category?: string;
   tags?: string[];
   approvedOnly?: boolean;
-  sourcePack?: Pack;
+  sourcePack?: Pack | "e10b";
+  coreOnly?: boolean;
   area?: string;
   terrain?: string;
   style?: string;
@@ -174,13 +180,25 @@ const derive = (pack: Pack): Asset[] => {
     };
   });
 };
-export const catalog: Asset[] = freeze([
-  ...derive("nature"),
-  ...derive("village"),
-]);
-const ids = new Map(catalog.map((a) => [a.id, a]));
+const extension = (approvedSource.rows as unknown as ApprovedArt[]).map((r): Asset => ({
+  id: r.id, name: r.id, title: r.title,
+  model: r.id, category: r.category as Asset["category"],
+  tags: [r.style, r.category, "已生产", "风格化", ...(r.style === "人工矿道" || r.style === "废弃矿区" ? ["矿区"] : [])],
+  source: r.source.publisher, sourcePack: "e10b", art: r,
+  license: r.source.license, archiveSha256: r.source.archiveSha256, sha256: r.model.path.split(".")[0],
+  approved: true, triangles: r.triangles, size: r.dimensions.size, origin: [0,0,0],
+  sourceSize: r.dimensions.size, materialCount: r.materials.length, materials: r.materials,
+  dependencies: r.dependencies.map(f=>({path:f.path,bytes:f.bytes,sha256:f.path.split(".")[0]})),
+  sourceBytes: r.dependencies.reduce((sum,f)=>sum+f.bytes,0),
+  collision: r.colliders.length ? "box" : "none",
+}));
+// Keep the E09 source catalog intact for existing archive/audit consumers.
+export const catalog: Asset[] = freeze([...derive("nature"),...derive("village")]);
+const crossed = new Set(extension.map(r=>r.id));
+export const productionCatalog: Asset[] = freeze([...catalog.filter(a=>!crossed.has(a.id)),...extension]);
+const ids = new Map(productionCatalog.map((a) => [a.id, a]));
 const names = new Map(
-  catalog.filter((a) => a.approved).map((a) => [a.name, a]),
+  productionCatalog.filter((a) => a.approved).map((a) => [a.name, a]),
 );
 export const assetById = (id: string) => ids.get(id);
 export const assetByModel = (name: string) => names.get(name);
@@ -192,17 +210,18 @@ export function queryAssets(q: Query = {}): Asset[] {
   const filters = [...(q.tags ?? []), q.terrain, q.style, q.area]
     .filter((v): v is string => !!v)
     .map(norm);
-  return catalog
+  return productionCatalog
     .filter((a) => {
       if (
         (q.approvedOnly && !a.approved) ||
+        (q.coreOnly && a.art !== undefined) ||
         (q.sourcePack && q.sourcePack !== a.sourcePack) ||
         (q.category && q.category !== a.category)
       )
         return false;
       const tags = a.tags.map(norm);
       const hay = norm(
-        [a.id, a.name, a.title, ...a.tags, ...a.materials, a.license].join(" "),
+        [a.id, a.name, a.title, a.art?.source.author, ...a.tags, ...a.materials, a.license].join(" "),
       );
       return (
         parts.every((p) => hay.includes(p)) &&

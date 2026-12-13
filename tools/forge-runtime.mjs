@@ -18,7 +18,7 @@ export function runtimeId() {
   for (const dir of ["src", "public"])
     for (const rel of readdirSync(dir, { recursive: true })) {
       const name = join(dir, rel).replaceAll("\\", "/");
-      if (name.startsWith("src/resources/")) continue;
+      if (name.startsWith("src/resources/") && !name.startsWith("src/resources/e10b-")) continue;
       const stat = lstatSync(name);
       if (stat.isSymbolicLink()) throw Error("Symlink in game source: " + name);
       if (stat.isFile()) files.push(name);

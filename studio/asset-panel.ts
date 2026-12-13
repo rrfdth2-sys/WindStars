@@ -1,4 +1,5 @@
 import type * as T from "three";
+import { ApprovedAssetPool } from "../src/resources/e10b-loader";
 import { categories, queryAssets, type Asset } from "../src/resources/registry";
 import { turntable, stagedPreview, disposeCandidate } from "./e09-preview";
 import "./e09-panel.css";
@@ -104,6 +105,8 @@ export function mountAssetPanel(
   const hash = make("code", details);
   const preview = turntable(renderer, canvas);
   const staged = stagedPreview();
+  const approvedPool = new ApprovedAssetPool();
+  let approvedLease: ReturnType<ApprovedAssetPool["lease"]> | undefined;
   const pageSize = 8;
   let offset = 0,
     activeTag = "",
@@ -115,6 +118,8 @@ export function mountAssetPanel(
     candidate: T.Object3D | undefined;
   function clear() {
     serial++;
+    approvedLease?.release();
+    approvedLease = undefined;
     if (candidate) disposeCandidate(candidate);
     displayed = candidate = undefined;
     canvas.hidden = true;
@@ -150,7 +155,7 @@ export function mountAssetPanel(
       .replace("/download/", "/tag/")
       .replace(/\/[^/]+\.zip$/, "");
     origin.textContent =
-      (a.sourcePack === "nature" ? "Nature" : "Medieval Village") +
+      (a.art?.source.author ?? (a.sourcePack === "nature" ? "Nature" : "Medieval Village")) +
       " · " +
       a.license;
     materials.textContent =
@@ -158,11 +163,20 @@ export function mountAssetPanel(
       " · " +
       a.dependencies.length +
       " 源文件 · 建议碰撞：" +
-      { none: "无", trunk: "树干圆柱", box: "盒体" }[a.collision];
+      (a.art
+        ? a.art.colliders.map(c => c.shape === "cylinder" ? "圆柱" : "盒体").join(" + ") || "无"
+        : { none: "无", trunk: "树干圆柱", box: "盒体" }[a.collision]);
     button3D.hidden = a.approved;
+    button3D.textContent = "查看候选三维";
     button3D.disabled = false;
     insert.hidden = !a.approved;
-    if (a.approved) {
+    if (a.art) {
+      tag.textContent = "已审核生产";
+      button3D.hidden = false;
+      button3D.textContent = "加载核准三维";
+      insert.disabled = true;
+      note.textContent = a.art.style + " " + a.art.layers.join("/") + " · " + a.art.reason;
+    } else if (a.approved) {
       displayed = scenery.getObjectByName(a.name);
       insert.disabled = !displayed;
       if (displayed) {
@@ -174,7 +188,30 @@ export function mountAssetPanel(
   async function loadCandidate() {
     const a = selected,
       key = serial;
-    if (!a || a.approved || candidate || button3D.disabled) return;
+    if (!a || displayed || approvedLease || button3D.disabled) return;
+    if (a.art) {
+      button3D.disabled = true;
+      const lease = approvedPool.lease(a.art);
+      approvedLease = lease;
+      try {
+        const mesh = await lease.mesh;
+        if (serial !== key) return;
+        displayed = mesh;
+        draw();
+        insert.disabled = false;
+        button3D.hidden = true;
+        note.textContent = a.art.reason + " · 拖动旋转";
+      } catch {
+        if (serial === key) {
+          lease.release();
+          approvedLease = undefined;
+          button3D.disabled = false;
+          note.textContent = "本地核准资源缺失或哈希不符，不能放置。请先准备 E10-B 开发缓存。";
+        }
+      }
+      return;
+    }
+    if (a.approved) return;
     button3D.disabled = true;
     note.textContent = "校验本地 glTF 与依赖…";
     try {

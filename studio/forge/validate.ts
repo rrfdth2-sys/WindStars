@@ -1,8 +1,8 @@
 import { readWater } from "./water-api1";
+import { e10Placement } from "../../src/resources/e10b-approval";
 import { requireApproved } from "../../src/resources/registry";
 import { check, LAYERS, text } from "../../src/core/protocol";
 import {
-  models,
   validate,
   layout,
   type Point,
@@ -77,8 +77,9 @@ function placement(o: Placement, b?: Bounds) {
   num(o.scale, 0.05, 5);
   num(o.yaw, -360, 360);
   if (o.group !== undefined) id(o.group);
+  const asset = requireApproved(o.model);
   check(
-    models.includes(requireApproved(o.model).name) &&
+    (!asset.art || e10Placement(asset.art, o.scale, o.solid, o.at[3])) &&
       typeof o.solid === "boolean" &&
       (o.lock === undefined || typeof o.lock === "boolean"),
     "预制模型、碰撞或锁定字段无效",
@@ -217,7 +218,7 @@ export function parseProject(raw: unknown): Project {
       if (t.models !== undefined) {
         list(t.models, 30, 1);
         t.models.forEach((m) =>
-          check(models.includes(requireApproved(m).name), "未登记资源 " + m),
+          check(requireApproved(m).approved, "未登记资源 " + m),
         );
       }
       if (t.materials !== undefined) {
@@ -326,7 +327,7 @@ export function parseProject(raw: unknown): Project {
   validate({
     ...layout,
     features: [...layout.features, ...p.areas.flatMap((a) => a.features.map(compiledFeature))],
-  });
+  }, true);
   const ids = new Set();
   for (const prefab of p.prefabs) {
     keys(prefab, "id title members");

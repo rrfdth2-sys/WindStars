@@ -97,6 +97,7 @@ export async function run([command, ...args]) {
           collision,
           license,
           sha256,
+          art,
         }) => ({
           id,
           name,
@@ -109,6 +110,9 @@ export async function run([command, ...args]) {
           collision,
           license,
           sha256,
+          ...(art ? { production: { role: art.role, anchor: art.anchor, dimensions: art.dimensions,
+            placementScale: art.placementScale, layers:art.layers, colliders: art.colliders, lod: art.lod,
+            source: art.source, fingerprint: art.fingerprint } } : {}),
         }),
       ),
     );

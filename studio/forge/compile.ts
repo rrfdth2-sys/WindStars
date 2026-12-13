@@ -87,7 +87,7 @@ export function compiler() {
     const districts = results.map((r) => r.district),
       findings = results.flatMap((r) => r.findings);
     const all = [...layout.features, ...districts.flatMap((d) => d.features)];
-    validate({ ...layout, features: all });
+    validate({ ...layout, features: all }, true);
     const ids = new Set(all.map((f) => f.id));
     for (const d of districts)
       for (const s of [d, ...d.structures]) {

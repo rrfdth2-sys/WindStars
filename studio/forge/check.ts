@@ -123,7 +123,9 @@ export function inspectArea(
     const [x, y, z, l] = o.at;
     if (!within(bounds, x, z, o.r))
       issue("OUTSIDE", o.id, "碰撞范围超出区域", o.at);
-    if (l === "L0" && Math.abs(t.y(x, z) - y) > 0.38)
+    const art = features.find(f => f.id === o.id && f.kind === "model");
+    const mounted = art && requireApproved(art.model!).art?.role === "mount-decor";
+    if (l === "L0" && !mounted && Math.abs(t.y(x, z) - y) > 0.38)
       issue("FLOAT", o.id, "底部与地形不一致", o.at);
     if (
       o.solid &&

@@ -1,4 +1,5 @@
-import { trialSettings, trialStart } from "./cartography/active";
+import { approvedAreas } from "./resources/e10b-areas";
+import { districts, trialSettings, trialStart } from "./cartography/active";
 import { stationById, stations } from "./cartography/stations";
 import { mineHint } from "./cartography/galleries";
 /// <reference types="vite/client" />
@@ -159,7 +160,8 @@ async function boot() {
   expedition(scene,phys,assets.scenery.scene);
   const school=reef(scene,phys,assets.scenery.scene);
   batch(scene);
-  paintWorld(scene, assets.paint);
+  const applyPigment = paintWorld(scene, assets.paint);
+  const e10b = approvedAreas(districts, scene, phys, applyPigment, toast);
   // Cull local lights and decorative effects independently of landmark silhouettes.
   const details: { node: T.Object3D; pos: T.Vector3; range: number }[] = [];
   scene.updateMatrixWorld(true);
@@ -374,7 +376,10 @@ async function boot() {
     sessionStorage.getItem("windstars.rollback") || packs.note || book.notice;
   sessionStorage.removeItem("windstars.rollback");
   if (book.data.position) {
-    const pos = world.restore(book.data.position);
+    const saved = book.data.position;
+    const origin = world.origins.get(saved.region);
+    if (origin) await e10b.warm(origin.clone().add(new V(...saved.xyz)));
+    const pos = world.restore(saved);
     if (pos) {
       yaw = book.data.position.yaw;
       game.warp(pos.x, pos.y - (pool(pos) ? 0.058 : 0), pos.z, -yaw);
@@ -386,6 +391,7 @@ async function boot() {
   if (trialStart && !book.data.position) {
     const [x, y, z, l] = trialStart,
       spawn = new V(x, y, z);
+    await e10b.warm(spawn);
     if (!phys.canStand(spawn) || world.layer(spawn) !== l)
       throw Error("选定的试走点不能安全落脚：" + trialStart.join(","));
     game.warp(x, phys.surface(x, y, z), z, 0);
@@ -938,6 +944,7 @@ async function boot() {
     hero.root.rotation.y = game.yaw;
     phys.draw(acc / step);
     follow(dt);
+    e10b.update(p,camera);
     const y = phys.surface(p.x, p.y, p.z);
     contact.position.set(p.x, y + 0.049, p.z);
     contact.visible = !game.swim && Math.abs(y - p.y) < 0.32;
@@ -1217,6 +1224,7 @@ async function boot() {
         p,
         camera,
         renderer,
+        e10b,
         ground,
         floor,
         sites,

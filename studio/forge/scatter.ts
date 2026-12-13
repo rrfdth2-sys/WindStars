@@ -51,6 +51,7 @@ function palette(t: Template, seed: number) {
     garden: "天空花园",
   };
   const assets = selectAssets({
+    coreOnly: !t.assetQuery,
     style: "风格化",
     area: roles[t.kind],
     ...t.assetQuery,
@@ -260,6 +261,7 @@ export function distribute(
           occupied.push({ at, r, id: uid, solid: true });
         } else {
           if (
+            (asset.art && (asset.art.role === "mount-decor" || !asset.art.layers.includes(layer) || scale < asset.art.placementScale[0] || scale > asset.art.placementScale[1])) ||
             cost + asset.triangles > (gen.budget ?? Infinity) ||
             triangles + asset.triangles > (a.budget ?? Infinity)
           )

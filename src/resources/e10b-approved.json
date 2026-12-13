@@ -1,0 +1,114 @@
+{
+  "schema": "windstars.e10b.approved.1",
+  "rows": [
+    {
+      "id": "kaykit:dungeon:torch_mounted",
+      "name": "torch_mounted",
+      "title": "岩壁铁制灯托",
+      "category": "地下设施",
+      "style": "人工矿道",
+      "role": "mount-decor",
+      "anchor": "rear",
+      "placementScale": [
+        0.35,
+        1.2
+      ],
+      "source": {
+        "archiveSha256": "6acb859d1aefae074f937d1e6f13656a7312b2bdb6d9f1232ebdade8d93d6a1c",
+        "author": "Kay Lousberg",
+        "license": "CC0-1.0",
+        "licenseSha256": "3ad9bfddc7e218841ee558f6c462369230021192183a29e5ed1793942c752290",
+        "publisher": "https://kaylousberg.itch.io/kaykit-dungeon-pack",
+        "sourceFiles": [
+          {
+            "bytes": 17047,
+            "sha256": "ceb331d6ed53273da5e26808560bca8496f8f6ebc12d83b570c0e317560f1d03",
+            "uri": "dungeon_texture.png"
+          },
+          {
+            "bytes": 14180,
+            "sha256": "c627d80fa8b6256a887726d81880dbe88f0542eb740acada4cd6a9cbaa660ac8",
+            "uri": "torch_mounted.bin"
+          }
+        ],
+        "sourcePath": "KayKit_Dungeon_Pack_1.1_FREE/Assets/gltf/torch_mounted.gltf",
+        "sourceSetSha256": "b77ce29a67115b1def0c8ab1c27f48ce860d7ba33bb9629fe9e15f9660decd46",
+        "sourceSha256": "29f1cb66f59d63b8076ca412e83de474a01aa38f27ae974846ee993caf97e16d"
+      },
+      "dimensions": {
+        "max": [
+          0.198102,
+          0.490795,
+          0.443405
+        ],
+        "min": [
+          -0.198102,
+          -0.274181,
+          -0.0
+        ],
+        "size": [
+          0.396204,
+          0.764976,
+          0.443405
+        ]
+      },
+      "triangles": 278,
+      "primitiveDraws": 1,
+      "materials": [
+        "texture"
+      ],
+      "model": {
+        "bytes": 1564,
+        "path": "770ff8a1d9314410dc97ae9292f42b17fcbcc611896d2ad75a3ebb2a22b8a3b9.gltf"
+      },
+      "dependencies": [
+        {
+          "bytes": 1564,
+          "path": "770ff8a1d9314410dc97ae9292f42b17fcbcc611896d2ad75a3ebb2a22b8a3b9.gltf"
+        },
+        {
+          "bytes": 14180,
+          "path": "c627d80fa8b6256a887726d81880dbe88f0542eb740acada4cd6a9cbaa660ac8.bin"
+        },
+        {
+          "bytes": 17047,
+          "path": "ceb331d6ed53273da5e26808560bca8496f8f6ebc12d83b570c0e317560f1d03.png"
+        }
+      ],
+      "colliders": [],
+      "lod": {
+        "far": 41,
+        "mode": "cull",
+        "near": 22
+      },
+      "reason": "本体是未点燃铁灯托；背面坐标贴墙，试验区灯光另设，不加碰撞",
+      "fingerprint": "163c963749d59178acc8978c116c5018db50f9d437cc1d5961746e09130c1d2c",
+      "textures": [
+        {
+          "path": "ceb331d6ed53273da5e26808560bca8496f8f6ebc12d83b570c0e317560f1d03.png",
+          "pixels": [
+            1024,
+            1024
+          ],
+          "policy": "keep",
+          "sourceBytes": 17047,
+          "sourcePixels": [
+            1024,
+            1024
+          ],
+          "sourceSha256": "ceb331d6ed53273da5e26808560bca8496f8f6ebc12d83b570c0e317560f1d03"
+        }
+      ],
+      "gpuBaseTextureBytes": 4194304,
+      "approval": {
+        "scope": "dry L-1 wall mount only; decorative, no active light/collision",
+        "desktopProofSha256": "f466d1dc9a2daad4c5a2bf44d8c13e53e93b9ef072823ce39526d928317b7747",
+        "runtimeVersion": "e10b-approved.1",
+        "mapUse": "isolated proof only"
+      },
+      "layers": [
+        "L-1"
+      ]
+    }
+  ]
+}

@@ -1,4 +1,6 @@
 import * as T from "three";
+import { artByKey } from "../../src/resources/e10b-approval";
+import { ApprovedAssetPool } from "../../src/resources/e10b-loader";
 import type { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import type { Built } from "./compile";
 import type { Point } from "../../src/cartography/layout";
@@ -46,6 +48,29 @@ export function viewport(h: Host) {
     ray = new T.Raycaster(),
     up = new V(0, 1, 0);
   let field: Field | undefined;
+  const approved = new ApprovedAssetPool();
+  const staged = new Map<string, {lease:ReturnType<ApprovedAssetPool["lease"]>; mesh?:T.Group; failed?:boolean;}>();
+  let latest: (() => void) | undefined;
+  function reconcile(ids: Set<string>) {
+    for (const [id, state] of staged) if (!ids.has(id)) {
+      staged.delete(id);
+      state.lease.release();
+    }
+    for (const id of ids) if (!staged.has(id)) {
+      const lease = approved.lease(artByKey(id)!);
+      const state: NonNullable<ReturnType<typeof staged.get>> = {lease};
+      staged.set(id,state);
+      void lease.mesh.then(mesh => {
+        if(staged.get(id)!==state) return;
+        state.mesh=mesh;
+        latest?.();
+      },() => {
+        if(staged.get(id)!==state) return;
+        state.failed=true;
+        latest?.();
+      });
+    }
+  }
   const label = (p: Point, title: string) =>
     h.tag(overlay, vec(p).add(new V(0, 2.6, -1)), title);
   const target = (p: Point, zoom = 4) => h.view(vec(p), zoom, true);
@@ -183,7 +208,11 @@ export function viewport(h: Host) {
     labels: boolean,
   ) {
     clear();
+    latest = () => render(result,layer,y,selected,draft,hour,weather,before,labels);
     const { district: d, terrain } = result;
+    reconcile(new Set(before ? [] : d.features
+      .filter(f => f.kind==="model" && f.points[0][3]===layer && artByKey(f.model!))
+      .map(f=>f.model!)));
     regrade(before ? undefined : result);
     terrainRoot.visible = layer === "L0";
     baseline.visible = false;
@@ -325,7 +354,14 @@ export function viewport(h: Host) {
       const p = f.points[0];
       if (!f.points.some((p) => p[3] === layer)) continue;
       if (f.kind === "model") {
-        const obj = h.library.getObjectByName(f.model!)!.clone();
+        const state=staged.get(f.model!);
+        const g = state ? state.mesh : h.library.getObjectByName(f.model!);
+        if(!g) {
+          marker(p,state?.failed?0xe75555:0xffcb7a,.28,f.id);
+          if(labels) label(p, state?.failed ? "核准模型缓存缺失" : "加载核准模型");
+          continue;
+        }
+        const obj = g.clone();
         obj.scale.setScalar(f.scale ?? 1);
         obj.rotation.y = T.MathUtils.degToRad(f.yaw ?? 0);
         obj.position.copy(vec(p));

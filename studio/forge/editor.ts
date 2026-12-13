@@ -3,6 +3,7 @@ import * as T from "three";
 import demo from "../examples/jade-valley.json";
 import { mountAssetPanel } from "../asset-panel";
 import { mountE10BImport } from "../e10b-import";
+import { activeArt } from "../../src/resources/e10b-approval";
 import { requireApproved } from "../../src/resources/registry";
 import { trialKey } from "../../src/cartography/active";
 import {
@@ -544,7 +545,7 @@ export function mount(host: Host) {
   function componentOptions() {
     const list = objects();
     title(panel, "摆放与多选");
-    input(panel, "choose-model", "模型", model, arr(models)).onchange = () => {
+    input(panel, "choose-model", "模型", model, arr([...models, ...activeArt.map(a => a.id)])).onchange = () => {
       model = field("choose-model").value;
     };
     const tools = row(panel);
@@ -1163,7 +1164,7 @@ export function mount(host: Host) {
         title: asset.title,
         model: asset.name,
         yaw: num("rot"),
-        scale: num("scale"),
+        scale: asset.art ? Math.min(asset.art.placementScale[1], Math.max(asset.art.placementScale[0],num("scale"))) : num("scale"),
         solid: asset.collision !== "none",
       };
       commit((a) => a.objects.push(item), "模型已放置", true);

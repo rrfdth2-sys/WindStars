@@ -1,5 +1,6 @@
 import { trial, districts } from "./active";
 import base from "./world.json";
+import { artByKey, e10Placement } from "../resources/e10b-approval";
 import { LAYERS, type Layer } from "../core/protocol";
 export const models =
   "CommonTree_1 CommonTree_5 Pine_2 Pine_5 TwistedTree_1 Bush_Common_Flowers Flower_3_Group Fern_1 RockPath_Round_Wide Rock_Medium_1 Rock_Medium_3 Prop_Wagon Prop_Crate Prop_Vine1 Prop_WoodenFence_Single".split(
@@ -39,7 +40,7 @@ export function line(kind: Feature["kind"]) {
 export function passage(kind: Feature["kind"]) {
   return kind === "tunnel" || kind === "portal";
 }
-export function validate(raw: unknown): Layout {
+export function validate(raw: unknown, approvedExtended = false): Layout {
   const doc = raw as Layout;
   if (
     doc?.world !== "windstars" ||
@@ -102,8 +103,10 @@ export function validate(raw: unknown): Layout {
           f.tint <= 0xffffff),
       "无效模型着色",
     );
-    if (f.kind === "model")
-      test(models.includes(f.model!), "仅允许预制库中的模型");
+    if (f.kind === "model") {
+      const art = approvedExtended ? artByKey(f.model!) : undefined;
+      test(models.includes(f.model!) || (art && e10Placement(art, f.scale, f.solid, f.points[0][3])), "仅允许已批准且比例、碰撞合规的模型");
+    }
     test(f.solid === undefined || typeof f.solid === "boolean", "碰撞开关无效");
     for (const [n, a, b] of [
       [f.scale, 0.05, 5],
@@ -174,6 +177,7 @@ export const layout = validate(
         ...base,
         features: [...base.features, ...districts.flatMap((d) => d.features)],
       },
+  !originalPreview,
 );
 export const tunnels = layout.features.filter((f) => passage(f.kind));
 export const routes = layout.features.filter((f) =>

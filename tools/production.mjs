@@ -13,6 +13,7 @@ import { gate, checkOutput } from "./forge-export.mjs";
 import { runtimeId } from "./forge-runtime.mjs";
 import { runTrial } from "../tests/forge-trial.mjs";
 import { buildPack } from "./e09-pack.mjs";
+import { planApproved, fromStage } from "./e10b-build.mjs";
 
 // Always run the game on the exact snapshot staged for export.
 export async function produce(doc, tour, destination) {
@@ -47,9 +48,12 @@ export async function produce(doc, tour, destination) {
       .filter((a) => a.previewWater)
       .map((a) => ({ id: a.id, previewWater: a.previewWater }));
     if (water.length) save("preview-only", water);
-    const assets = work.summary.some((s) => s.models)
-      ? buildPack(data, join(stage, "scenery"))
+    const extension = planApproved(data);
+    const legacy = data.map(d=>({...d, features:d.features.filter(f=>f.kind!=="model" || !f.model.includes(":"))}));
+    const assets = legacy.some(d=>d.features.some(f=>f.kind==="model"))
+      ? buildPack(legacy, join(stage, "scenery"))
       : null;
+    fromStage(extension, process.env.WINDSTARS_E10B_ART, stage);
     const receipt = await runTrial(project, itinerary, stage);
     if (
       !receipt.stats.walk ||
@@ -80,6 +84,7 @@ export async function produce(doc, tour, destination) {
       frames: receipt.stats.frames,
       models: assets?.models ?? [],
       bytes: assets?.deltaBytes ?? 0,
+      ...(extension.rows.length ? { approvedArt: extension.areas } : {}),
     };
     save("review", report);
     renameSync(stage, destination);

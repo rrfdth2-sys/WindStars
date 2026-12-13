@@ -17,6 +17,7 @@ import { runtimeId } from "./forge-runtime.mjs";
 import { loadForge } from "./forge-loader.mjs";
 import { example, digest } from "./forge.mjs";
 import { auditCore } from "./e09-pack.mjs";
+import { planApproved, approvedVite, fromStage } from "./e10b-build.mjs";
 import { build as pack } from "./release.mjs";
 import { inspect, registry, CORE, CONTENT_ABI } from "../src/core/protocol.ts";
 
@@ -194,6 +195,7 @@ export async function promote(
     })),
   };
   if (web) {
+    const art = planApproved(districts);
     const outDir = join(root, "web"),
       target = joinSlash(resolve("src/cartography/districts.json"));
     let loads = 0;
@@ -207,6 +209,7 @@ export async function promote(
         logLevel: "error",
         build: { outDir, emptyOutDir: false },
         plugins: [
+          approvedVite(art),
           {
             name: "windstars-reviewed-core-input",
             enforce: "pre",
@@ -233,10 +236,11 @@ export async function promote(
       else process.env.NODE_ENV = previous;
     }
     assert.equal(loads, 1, "未读入已验收区域");
+    const allowedArt = fromStage(art, process.env.WINDSTARS_E10B_ART, outDir);
     execFileSync(process.execPath, ["tools/offline.mjs", outDir], {
       stdio: "inherit",
     });
-    const assets = auditCore(outDir);
+    const assets = auditCore(outDir, allowedArt, art.rows.map(r=>r.id));
     const tree = {};
     for (const name of readdirSync(outDir, { recursive: true }).sort()) {
       const path = join(outDir, name);
@@ -257,7 +261,7 @@ export async function promote(
       Object.keys(tree).includes("sw.js") &&
         Object.keys(tree).includes("index.html"),
     );
-    receipt.compiled = { tree, assets };
+    receipt.compiled = { tree, assets, ...(art.rows.length ? {approvedArt:{areas:art.areas, bytes:art.releaseBytes, objects:art.objects.length, excluded:art.excludedApproved}} : {}) };
   }
   assert.equal(keys.engine, runtimeId(), "构建时引擎发生变化");
   put(join(root, "delivery.json"), receipt);
