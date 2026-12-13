@@ -1,4 +1,7 @@
-import {depthRegion,pool} from "./world/strata";
+import {pool} from "./cartography/water/map";
+import {windX} from "./cartography/water/field";
+import {ripples} from "./water/interaction";
+import {depthRegion} from "./world/strata";
 import * as T from "three";
 import type R from "@dimforge/rapier3d-compat";
 import { step, Physics } from "./physics";
@@ -9,7 +12,7 @@ import { spell } from "./audio";
 import { valley } from "./valley";
 import { walker } from "./nature";
 import { Traversal, defaultConfig, type Mode, type AnimationParams } from "./traversal";
-import { traversalInput, legacyWater } from "./traversal/host";
+import { traversalInput } from "./traversal/host";
 type Valley = ReturnType<typeof valley>;
 type Foe = {
   root: T.Group;
@@ -68,6 +71,7 @@ export class Adventure {
   iceCollider?: R.Collider;
   foes: Foe[] = [];
   fx: Effects;
+  wake: ReturnType<typeof ripples>;
   constructor(
     public scene: T.Scene,
     public phys: Physics,
@@ -75,6 +79,7 @@ export class Adventure {
     public toast: (s: string) => void,
   ) {
     this.fx = new Effects(scene);
+    this.wake = ripples(scene);
     scene.add(this.ice);
     this.ice.visible = false;
     this.ice.receiveShadow = true;
@@ -120,6 +125,7 @@ export class Adventure {
     this.warp(0, ground(0, 115), 115, 0);
   }
   warp(x: number, y: number, z: number, yaw: number) {
+    this.wake.reset();
     this.p.set(x, y + 0.058, z);
     this.prev.copy(this.p);
     this.yaw = yaw;
@@ -233,7 +239,7 @@ export class Adventure {
       if (this.valley.gate.position.distanceTo(p) < 11) this.valley.unlock();
     }
     if (code === "R" && this.cd.R <= 0) {
-      if (pool(p))return true;
+      if (pool(p) && (depthRegion(p) || p.y < -1.2))return true;
       if (this.fly) this.endFlight();
       else if (this.wing > 0.15) {
         this.fly = true;
@@ -412,7 +418,7 @@ export class Adventure {
       this.queue.shift();
     if (this.strike > 0 && (this.strike -= h) <= 0) this.resolve();
     let frost = this.left > 0 && this.action === "frost";
-    const waterRegion = pool(p) ?? legacyWater(p, height(p.x,p.z));
+    const waterRegion = pool(p, this.time);
     const water = !!waterRegion && p.y < waterRegion.surfaceY+(this.swim ? -0.28 : -0.39) && !(this.v.y > 4 && this.action === "jump");
     if (water && !this.swim && !this.fly) {
       this.fx.emit(new V(p.x, waterRegion!.surfaceY, p.z), 0x9decff, 41, 4);
@@ -426,7 +432,7 @@ export class Adventure {
       this.energy > 0.03 &&
       v.y < 2;
     const lift =
-      (hypot(p.x - 28, p.z - 6) < 5.9 && p.y < 63) ||
+      (!water && p.y > .1 && hypot(p.x - 28, p.z - 6) < 5.9 && p.y < 63) ||
       (this.mill > 0 && hypot(p.x + 18, p.z - 85) < 4.5 && p.y < 56);
     if (lift && !this.lift) this.toast("上升气流 · 展翼滑翔");
     this.lift = lift;
@@ -458,7 +464,7 @@ export class Adventure {
     if (mode !== "ground") {
       if (this.traversal.mode === "ground") this.traversal.observe(v, this.phys.grounded);
       const controls = traversalInput(dir, yaw, v, up, run, mode);
-      command = this.traversal.step(h, controls, {position:p, wind:{x:sin(this.time*0.7+p.z*0.07)*1.75,y:lift?13:0,z:0},water:waterRegion,groundDistance:Infinity}, mode);
+      command = this.traversal.step(h, controls, {position:p, wind:{x:windX(this.time,p.z),y:lift?13:0,z:0},water:waterRegion,groundDistance:Infinity}, mode);
       v.copy(command.velocity);
       this.glide = mode === "glide";
       this.swim = mode === "swim";
@@ -495,7 +501,7 @@ export class Adventure {
       v.z += (dir.z * speed - v.z) * u;
     }
     if (this.fly || this.glide)
-      v.x += sin(this.time * 0.7 + p.z * 0.07) * 1.75 * h;
+      v.x += windX(this.time, p.z) * h;
     if (frost) {
       v.y = this.left > 1.26 ? 3 : 0;
       this.fx.emit(p, 0x7dfcff, 2, 4);
@@ -527,6 +533,7 @@ export class Adventure {
       if (this.traversal.mode === "ground") this.glide = false;
     } else this.traversal.observe(v, this.phys.grounded);
     this.air = !this.phys.grounded && !water;
+    this.wake.tick(p,v,this.time,this.swim);
     if (!this.air && !this.fly) {
       this.focus = 0.09;
       this.glide = false;

@@ -3,7 +3,8 @@ import { mineHint } from "./cartography/galleries";
 /// <reference types="vite/client" />
 import { preview } from "./cartography/layout";
 import { bloom } from "./world/bloom";
-import { depthRegion, pool } from "./world/strata";
+import { pool, waters } from "./cartography/water/map";
+import { depthRegion } from "./world/strata";
 import { scenery } from "./world/scenery";
 import { starCourt } from "./world/starCourt";
 import { pilgrimage } from "./exploration/pilgrimage";
@@ -754,7 +755,7 @@ async function boot() {
       free.z = clamp(free.z, -248, 248);
       free.y = clamp(
         free.y,
-        depthRegion(p) ? -32.7 : ground(free.x, free.z) + 1,
+        depthRegion(p) ? -32.7 : Math.max(-9.75, height(free.x, free.z)+.26),
         165,
       );
       return;
@@ -846,7 +847,7 @@ async function boot() {
     if (range < 1.18) camera.layers.disable(1);
     else camera.layers.enable(1);
     camera.position.copy(target).addScaledVector(back, range);
-    if (!depthRegion(p)) camera.position.y = Math.max(0.23, camera.position.y);
+    if (!depthRegion(p) && !game.swim) camera.position.y = Math.max(0.23, camera.position.y);
     camera.lookAt(target);
     if (input("shake").checked)
       camera.rotation.z += sin(t * 89) * game.shake * 0.057;
@@ -962,6 +963,7 @@ async function boot() {
     );
     world.cavern(t, p, camera);
     cascades.update(camera,p,quality,t);
+    game.wake.draw(game.time);
     eco(camera.position.x, camera.position.z, quality);
     grass(camera.position.x, camera.position.z, quality);
     stars.forEach((m, i) => {
@@ -1031,7 +1033,7 @@ async function boot() {
           game.climb ||
           lens ||
           dialog.open,
-        surface: surface(region, indoor, p.y),
+        surface: waters.sample(p,t,.025) ? "shallow-water" : surface(region, indoor, Math.max(0,p.y)),
         weather: {
           rain: weather === 2 && !underground ? 1 : 0,
           wind: clamp(0.45 + p.y / 180 + (weather === 2 ? 0.3 : 0)),
@@ -1159,6 +1161,7 @@ async function boot() {
     Object.assign(window, {
       debug: {
         cascades,
+        waters,
         route,
         simulate,
         world,

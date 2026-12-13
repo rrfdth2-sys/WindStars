@@ -7,7 +7,8 @@ import { connections } from "../cartography/traffic";
 import { layout, networkId } from "../cartography/layout";
 import { populate } from "../cartography/props";
 import { skyPass, ridgeY } from "./ferry";
-import { depthRegion, below, belowIds, lodge, homeId, pool } from "./strata";
+import { pool } from "../cartography/water/map";
+import { depthRegion, below, belowIds, lodge, homeId } from "./strata";
 import { caverns } from "./caverns";
 import * as T from "three";
 import { V, glow, mesh, group } from "../art";
@@ -282,7 +283,8 @@ export class WorldCore {
       this.identify(p) !== location.region
     )
       return null;
-    const swimming = !!pool(p) && !!below(p);
+    const wet=pool(p);
+    const swimming=!!wet && p.y < wet.surfaceY-.08;
     if (!this.phys.canStand(p, swimming)) return null;
     if (swimming) return p;
     p.y = this.phys.surface(p.x, p.y, p.z);

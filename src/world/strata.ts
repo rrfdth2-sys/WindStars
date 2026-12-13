@@ -59,24 +59,6 @@ export function depthRegion(p: Position): Layer | null {
   }
   return null;
 }
-export function pool(p: Position) {
-  // Authored river volume, not a global Y-plane: surface players directly overhead stay dry.
-  const c = cellAt(p.x, p.z);
-  if (
-    c?.id === "drowned-river" &&
-    c.floor(p.x, p.z) <= poolY &&
-    p.y >= c.floor(p.x, p.z) - 0.12 &&
-    p.y <= poolY + 0.1
-  )
-    return { surfaceY: poolY };
-  return p.y <= poolY + 0.1 &&
-    p.y >= -33.1 &&
-    p.z <= -149 &&
-    p.z >= -187 &&
-    Math.abs(p.x - mineX) <= 10
-    ? { surfaceY: poolY }
-    : null;
-}
 export const belowIds = {
   "L-1": "windstars.base.selenite",
   "L-2": "windstars.base.abyss",

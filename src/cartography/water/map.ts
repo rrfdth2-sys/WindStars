@@ -28,3 +28,13 @@ export function surveyedBed(b: Body, x: number, z: number) {
   return undefined;
 }
 export const waters = createField(baseWater, surveyedBed);
+
+// The existing Traversal controller owns buoyancy/drag and animated strokes.
+// Shallow streams do not force a swimmer out of a walkable wading posture.
+export function pool(p: { x: number; y: number; z: number }, time = 0) {
+  const col = waters.sample(p, time);
+  return col &&
+    (col.depth >= 0.82 || (col.body.bed === "gallery" && col.depth > 0.31))
+    ? col
+    : null;
+}

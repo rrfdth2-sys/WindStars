@@ -2,7 +2,8 @@ import { cellAt } from "../cartography/cells";
 import { hillGate, streamBed, spring } from "./spring";
 import * as T from "three";
 import { V, group, mesh, glow, cyl } from "../art";
-import { mineX, poolY, sections, depthRegion, pool } from "./strata";
+import { pool } from "../cartography/water/map";
+import { mineX, poolY, sections, depthRegion } from "./strata";
 import type { Physics } from "../physics";
 
 // Longitudinal section extruded into one continuous, two-sided mine shell.

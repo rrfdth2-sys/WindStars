@@ -179,3 +179,8 @@ fd2c55d 上补充 src/main.ts 双肩位射线与近距离遮挡保护、src/natu
 - 接 845d05fde214afb8f387fdf68151e83b820c88c4。移除原 36m 圆柱与螺旋线，保持随机序列、上升气流、角色控制、旧存档不动。浮泉→溪床→崖口→多股曲面与岩壁分束→雾滴和泡沫→下泄；重力飞行时间参数、简化岩体分流，不是全流体仿真。复用已审 qtn:nature:Rock_Medium_1、原场景、Rapier、风速和音频总线。
 - CHROMIUM=/tmp/chromium node tests/s4-falls.mjs 通过，checks/s4/falls.txt：射线击中岩体、四档预算 112/256/512/768、近/远 7452/600 三角形、遮挡低通 880 Hz、水下 490 Hz；仅滤波参数，未声学实录。四次真实 WebGL 高画质相机与 Build 10 同位，见 checks/s4/w02-cameras.json、w02.sha256。主机 tsc --noEmit PASS。
 - 恢复：在现有 60 Hz Adventure→Traversal Water.current→Rapier.move 接入 W04，后续水下光学、生态、洞穴、编辑器、回归与视频仍待做。Android NOT RUN。
+
+### 2026-12-13 · S4-W / 03 · W04 接入
+- 接 73ac8ae3f8d9e3e16bd4619892e0da12eb36f0f2。统一采样取代旧地表/地湖分支，原 Traversal.step→commit 与 Rapier 60 Hz 照常执行；未更换 C02 游泳算法/骨骼。相对水速推进、按密度物体浮力和阻力、冲击区限速与逃离、入水/出水/划水/潜泳水纹、潜水镜头和旧槽位水下定位。
+- tsc --noEmit；CHROMIUM=/tmp/chromium node tests/s4-motion.mjs 通过：定点场景顺逆流、自由漂移、冲击区离开、湖底接触、重新上浮、Rapier 木箱回浮和水下保存重载，见 checks/s4/motion.txt。第一次木箱仅观测 95 步，尚在上升；增加 265 步确认稳定，未改物理。独立 FAST=1 CHROMIUM=/tmp/chromium node tests/grand-tour.mjs 五层旧环线 33857 步、984 步游泳，期间未用定位、飞行、重载，见 checks/s4/grand.txt。
+- 下一步 W05 地表流场着色与水下光学、W06 生态、W07 洞穴、W08 制作工具、W09–10 回归及演示。C03 另分支与 Android 真机未验证。没有变更存档格式或覆盖玩家数据。
