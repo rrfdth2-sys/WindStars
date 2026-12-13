@@ -1,0 +1,22 @@
+WindStars R01 Android · Build 12 signed continuity receipt
+Recorded: 2026-12-13
+Scope: cryptographic/package verification, not Android installation or migration.
+Source: G6 455192bedbf12c7f5f7f0ca92d4d1c0c4302fa1c (0.4.0 game content; not S6)
+Application ID: art.windstars.realm.official
+versionCode: 12
+versionName: 0.4.0
+Minimum / target Android API: 26 / 35
+Launcher: art.windstars.realm.Game
+Signed APK size: 13403919 bytes
+Signed APK SHA-256: faee1e6fa922f26024f7e824482d5845504f6eebec4854b3c8288c0d0e8808ae
+Signer certificate SHA-256: 8a1c21386d766f8699808ec115235313260c0dd455d4c462dd010de3f724d97a
+Signature: APK Scheme v2 and v3 verified; exactly one RSA-3072 signer
+Alignment: zipalign -c -P 16 4 passed
+Unsigned-input SHA-256: b4019f3b1a4296628953e17913e5328d3ccd7421fff66e37876014a0454a6338
+Payload: all 25 non-signature entries byte-identical to the pinned unsigned input, including AndroidManifest.xml, classes.dex, and all 21 Web game resources.
+Web payload tree SHA-256: fb429968a29322ba70d9c5e0fa1144c74a7b24c04382357e88cf90e01ca75dfc
+No player data or signing secrets were packaged.
+Owner used direct, owner-local Windows apksigner. No two-device helper enrollment or backup-verification attestation.
+A privately delivered signed APK was inspected. No APK, private file references, saves or signing secrets are included in this receipt or committed.
+Device installation/import/retention during an actual future in-place upgrade: not confirmed.
+Future official builds after 12 must keep the same application ID and signer certificate and strictly increase versionCode above the latest issued official build.
