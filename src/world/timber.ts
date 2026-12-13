@@ -7,7 +7,7 @@ export const STOREY = 3.6,
 // Each building uses the same local coordinate basis for its collision hull and its architecture.
 export function timberHouse(
   scene: T.Scene,
-  phys: Physics,
+  phys: Physics | null, // Studio borrows the same geometry without creating a second physics world.
   origin: T.Vector3,
   theme: InnData["palette"],
   name: string,
@@ -44,7 +44,7 @@ export function timberHouse(
     h: number,
     d: number,
   ) {
-    return phys.box(origin.x + x, origin.y + y, origin.z + z, w, h, d);
+    return phys?.box(origin.x + x, origin.y + y, origin.z + z, w, h, d);
   }
   function solid(
     x: number,
@@ -262,7 +262,7 @@ export function timberHouse(
   solid(0, 7.18, 0, 12.5, 0.22, 10.8, frame);
   for (const s of [-1, 1]) {
     const collider = hull(0, 7.59, s * 3.33, 14.4, 0.28, 6.94);
-    collider.setRotation(
+    collider?.setRotation(
       new T.Quaternion().setFromEuler(new T.Euler(s * 0.257, 0, 0)),
     );
   }
@@ -413,11 +413,11 @@ export function timberHouse(
       progress = next;
       for (const { s, leaf, collider } of leaves) {
         leaf.position.x = s * (0.71 + 1.46 * progress);
-        collider.setTranslation(
+        collider?.setTranslation(
           new V(origin.x + leaf.position.x, origin.y + 1.3, origin.z + 5.42),
         );
       }
-      phys.world.updateSceneQueries();
+      phys?.world.updateSceneQueries();
     }
     light.intensity = lit ? 9 : 0;
     light.position.y = p.y - origin.y >= 3.45 ? 6.18 : 2.5;

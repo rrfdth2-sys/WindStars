@@ -77,3 +77,7 @@
 ### 2026-12-13 · S3-E / 04 · 接入真实游戏、地形碰撞与隔离试走
 - 分支 feature/s3e-studio-v2，前一远端断点 1458b96dac8e1e6d85eab50ac02ac3dbeb04a1f0。未合并。
 - 区域只读快照接入原 height/米格、共享实例与风动、木屋门楼梯、连续桥面、分层地图和 carrier。npm run forge -- trial 在 Chromium WebGL（SwiftShader）加载栖灯谷，9,147 个 60Hz 模拟步经过木屋、桥、坡道、矿厅和曲廊，三次乘坐、一次空梯召回，回到起点；无起飞或中途传送。5 处位置恢复、旧站点存档重投、标签页重载通过。100 个候选高程采样中 36 个未覆盖；64 个地形碰撞一致，3 处全场景射线另有遮挡，未隐去。见 checks/s3e/trial.txt、trial.json。正式地图与协议 1 未替换。下一步工坊图形工作流、资产面板、验证后导出和完整回归；真机 NOT RUN。
+
+### 2026-12-13 · S3-E / 05 · 八项工坊工具、可复用预制与 E09 授权素材库
+- 分支 feature/s3e-studio-v2，前一远端断点 6b3a51c58d01a0daadbb63bd0dd64439b9bb7930。未合并。
+- 在原有 studio.html?v2=1 启用区域制作；MVP 入口保留。共用同一 Three.js 渲染器与编译器，图层、局部笔刷、模板、路线、实例多选/锁定/预制组合、灯光、检查导出接入。同步 E09 已审定 35 个文件（来源 5bd51a8f483767c9739b6cdb9c1f175e1813a9c1，逐个 blob 核对，不合并分支）。tsc、npm run test:forge、node tests/forge-editor.mjs、E09 目录/库存/浏览/打包及默认 dist 审计实测通过：244 缩略图、15 核心适配、示范 77 实例与 6+2 模型、重复增量 0 字节；贴图压缩仅候选。详见 checks/s3e/editor.txt、integration.txt。下一步复验树冠遮镜与两侧独立桥墩、落地核心导出门禁，不能按本断点直接发行。

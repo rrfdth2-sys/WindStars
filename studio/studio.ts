@@ -443,6 +443,7 @@ function refresh() {
         : "选择对象或放置工具",
   );
 }
+const forgeMode = new URLSearchParams(location.search).get("v2") === "1";
 let down = [0, 0];
 canvas.addEventListener("pointerdown", (e) => {
   down = [e.clientX, e.clientY];
@@ -461,6 +462,7 @@ function hit(e: PointerEvent) {
     : ray.ray.intersectPlane(new T.Plane(up, -altitude()), new V());
 }
 canvas.addEventListener("pointermove", (e) => {
+  if (forgeMode) return;
   const p = hit(e);
   if (p)
     el("pos").textContent =
@@ -472,6 +474,7 @@ canvas.addEventListener("pointermove", (e) => {
         .join("　");
 });
 canvas.addEventListener("pointerup", (e) => {
+  if (forgeMode) return;
   if (e.button || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 5)
     return;
   const v = hit(e);
@@ -602,7 +605,30 @@ el("angle").onclick = () => view(ctrl.target.clone(), camera.zoom, true);
 el("fit").onclick = reset;
 el("focus").onclick = focus;
 async function start() {
-  library = (await new Resources().load(r)).scenery.scene;
+  const assets = await new Resources().load(r);
+  library = assets.scenery.scene;
+  if (forgeMode) {
+    const { mount } = await import("./forge/editor");
+    mount({
+      scene,
+      camera,
+      ctrl,
+      canvas,
+      r,
+      library,
+      hall: assets.house.scene,
+      terrainRoot,
+      overlay,
+      baseline,
+      grid,
+      light,
+      draw,
+      view,
+      tag,
+    });
+    document.body.dataset.ready = "1";
+    return;
+  }
   run(() => {
     const saved = localStorage.getItem(draftKey);
     if (saved) doc = validate(JSON.parse(saved));
