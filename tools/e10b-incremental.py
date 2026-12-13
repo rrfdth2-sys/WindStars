@@ -43,6 +43,13 @@ def audited_json(path):
     need(path.is_file() and not path.is_symlink(),"missing/replaced local state or index")
     return read_json(path.read_bytes())
 
+def canonical_entry(n):
+    need(isinstance(n,str) and 0<len(n)<=550 and not any(c in n for c in ("\\",":","%","\x00"))
+         and not any(ord(c)<32 for c in n) and
+         all(k not in ("",".","..") for k in n.split("/")),
+         "unsafe archive member path")
+    return n
+
 def safe_archive(path):
     need(path.is_file() and not path.is_symlink() and path.stat().st_size<=ARCHIVE_MAX,
          "ZIP does not exist or exceeds 128 MiB")
@@ -53,7 +60,7 @@ def safe_archive(path):
         need(len(info)<=9000 and sum(q.file_size for q in info)<=MAX_INFLATED,"archive expanded budget exceeded")
         for q in info:
             n=q.filename.rstrip("/")
-            need(n and str(intake.relative_uri(n))==n and
+            need(canonical_entry(n)==n and
                  not stat.S_ISLNK(q.external_attr>>16) and not q.flag_bits&1 and
                  n not in seen and q.file_size<=MAX_ENTRY
                  and q.file_size<=max(256_000,q.compress_size*250),
@@ -65,7 +72,7 @@ def safe_archive(path):
         raise
 
 def read(z,key):
-    need(str(intake.relative_uri(key))==key,"manifest path not a canonical local archive name")
+    canonical_entry(key)
     q=z.getinfo(key)
     need(not q.is_dir(),"dependency is not a file")
     return z.read(q)
@@ -214,9 +221,59 @@ def projection(state,folder):
             "geometrySignatures":len(groups),"matchingGeometryGroups":[v for v in groups.values() if len(v)>1]}
     return encode(output)+b"\n"
 
-def apply(z,path,workspace,profile):
+def describe_raw(z, details):
+    need(isinstance(details,dict) and {"namespace","pack","author","url"}<=set(details)
+         and set(details)<={"namespace","pack","author","url","licensePath"},
+         "raw pack needs author, namespace, pack and its publisher URL")
+    license_file=details.get("licensePath")
+    if not license_file:
+        options=[n for n in z.namelist() if not n.endswith("/") and
+            PurePosixPath(n).name.lower() in {"license","license.txt","license.md","license_standard.txt","licence.txt"}]
+        need(len(options)==1,"raw pack: choose an explicit CC0 license path from the archive")
+        license_file=options[0]
+    license_bytes=read(z,license_file)
+    source={**details,"licensePath":license_file,"licenseSha256":sha(license_bytes),"license":"CC0-1.0"}
+    # Preflight the whole publisher/license before consuming any model bytes.
+    get_origin(source,z)
+    paths=sorted(q for q in z.namelist() if q.lower().endswith((".gltf",".glb")))
+    need(0<len(paths)<=MAX_ROWS,"no supported raw models or too many")
+    keys={}
+    for model in paths:
+        stem=PurePosixPath(model).stem
+        key=re.sub(r"[^A-Za-z0-9_.-]+","_",stem).strip("._")[:78]
+        keys[model]=key or "model_"+sha(model.encode())[:14]
+    counts=defaultdict(int)
+    for key in keys.values():counts[key]+=1
+    assets=[];errors={}
+    for i,path in enumerate(paths):
+        key=keys[path]+("_"+sha(path.encode())[:10] if counts[keys[path]]>1 else "")
+        try:
+            raw=read(z,path)
+            deps={}
+            if path.lower().endswith(".gltf"):
+                parsed=read_json(raw)
+                need(isinstance(parsed,dict) and isinstance(parsed.get("buffers"),list),"missing glTF buffers")
+                for q in parsed["buffers"]+parsed.get("images",[]):
+                    uri=q["uri"]
+                    member=str(PurePosixPath(path).parent/intake.relative_uri(uri))
+                    data=read(z,member)
+                    deps[uri]={"uri":uri,"sha256":sha(data),"bytes":len(data)}
+            assets.append({"key":key,"path":path,"sha256":sha(raw),
+                           "dependencies":sorted(deps.values(),key=lambda x:x["uri"])})
+        except (ValueError,KeyError,TypeError,IndexError,BadZipFile) as e:
+            assets.append({"key":key})
+            errors[i]=str(e)[:650]
+    return {"schema":"windstars.e10b.pack.1","source":source,"assets":assets},errors
+
+def apply(z,path,workspace,profile,source_info=None):
     cfg=PROFILES[profile];version=stage_profile()
-    mani=read_json(read(z,"e10b.manifest.json"))
+    parse_errors={}
+    if "e10b.manifest.json" in z.namelist():
+        need(source_info is None,"do not override an existing ZIP provenance manifest")
+        mani=read_json(read(z,"e10b.manifest.json"))
+    else:
+        need(source_info is not None,"ZIP without manifest: supply author/source/CC0 identification")
+        mani,parse_errors=describe_raw(z,source_info)
     need(set(mani)=={"schema","source","assets"} and mani["schema"]=="windstars.e10b.pack.1",
          "requires local e10b.manifest.json schema windstars.e10b.pack.1")
     specs=mani["assets"]
@@ -227,7 +284,7 @@ def apply(z,path,workspace,profile):
     state=audited_json(at_state) if at_state.exists() else {"schema":STATE_SCHEMA,"assets":{}}
     need(state["schema"]==STATE_SCHEMA,"wrong workspace state")
     assets=state["assets"]
-    good, quarantine, unchanged, duplicate_ids=[],[],[],set()
+    good, quarantine, unchanged, checked_objects=[],[],[],set()
     source_count=defaultdict(int)
     for r in specs:
         if isinstance(r,dict) and isinstance(r.get("key"),str):source_count[r["key"]]+=1
@@ -236,6 +293,7 @@ def apply(z,path,workspace,profile):
         display=str(one.get("key",""))[:110] if isinstance(one,dict) else ""
         t=time.perf_counter()
         try:
+            if ordinal in parse_errors: raise ValueError(parse_errors[ordinal])
             need(source_count[display]==1,"duplicate or invalid key inside pack")
             record,canon,dependencies,raw_hash=read_candidate(z,one,origin)
             id=record["id"]
@@ -250,12 +308,22 @@ def apply(z,path,workspace,profile):
                 need(old["provenance"]["source"]==origin,
                      "source/stable ID conflict; separate audited namespace required")
                 if old["fingerprint"]==row_fingerprint:
-                    need((workspace/prev["stage"]["preview"]["path"]).is_file(),"known artifact missing; restore its cache")
+                    asset_file=workspace/prev["stage"]["preview"]["path"]
+                    need(asset_file.is_file() and not asset_file.is_symlink() and
+                         intake.hashfile(asset_file)==prev["stage"]["preview"]["sha256"],
+                         "known artifact missing/changed; restore its cache")
+                    for obj in prev["stage"]["artifactObjects"]:
+                        if obj not in checked_objects:
+                            location=workspace/"objects"/obj
+                            need(location.is_file() and not location.is_symlink() and
+                                 intake.hashfile(location)==obj.split(".")[0],"known dependency missing/changed; restore its cache")
+                            checked_objects.add(obj)
                     unchanged.append({"id":id,"fingerprint":row_fingerprint,"observedArchiveSha256":archive_sha,
                                       "sha256":prev["stage"]["preview"]["sha256"]})
                     continue
-                need(one.get("revisionOf")==old["fingerprint"],
-                     "same ID source changed; set revisionOf to exact prior fingerprint after review")
+                if old["provenance"]["canonicalSource"]!=record["sourceSetSha256"]:
+                    need(one.get("revisionOf")==old["fingerprint"],
+                         "same ID source changed; set revisionOf to exact prior fingerprint after review")
             elif "revisionOf" in one:
                 raise ValueError("revisionOf references a nonexistent active model")
             with tempfile.TemporaryDirectory(prefix=".candidate-",dir=workspace) as temp:
@@ -315,7 +383,7 @@ def apply(z,path,workspace,profile):
            "stateSha256":intake.hashfile(at_state) if at_state.exists() else None,
            "perAssetWorkMs":round(work_ms,3)}
 
-def merge(path,state,cfg):
+def merge(path,state,cfg,source_info=None):
     start=time.perf_counter()
     # Archive-level constraints are checked before reserve. A bad row thereafter
     # cannot corrupt its peers. Root/staging location is caller-owned.
@@ -327,7 +395,7 @@ def merge(path,state,cfg):
             p.mkdir(exist_ok=True)
         lock=home/".import.lock"
         with lock.open("x") as f: f.write("E10-B import in progress; do not remove during an import.\n")
-        try: outcome=apply(z,path,home,cfg)
+        try: outcome=apply(z,path,home,cfg,source_info)
         finally: lock.unlink()
     outcome["wallMs"]=round((time.perf_counter()-start)*1000,3)
     return outcome
@@ -339,13 +407,14 @@ def main():
     cmd.add_argument("zip",type=Path)
     cmd.add_argument("workspace",type=Path)
     cmd.add_argument("--profile",choices=PROFILES,default="review")
+    cmd.add_argument("--source-json",help="explicit author/origin for raw CC0 ZIP; JSON object not a path")
     cmd=aps.add_parser("provenance")
     cmd.add_argument("workspace",type=Path)
     cmd.add_argument("id",nargs="?")
     args=ap.parse_args()
     try:
         if args.command=="import":
-            result=merge(args.zip,args.workspace,args.profile)
+            result=merge(args.zip,args.workspace,args.profile,read_json(args.source_json) if args.source_json else None)
             print(encode(result).decode())
             return 2 if result["quarantined"] else 0
         state=audited_json(args.workspace/"state.json")

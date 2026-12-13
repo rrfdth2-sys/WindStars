@@ -9,20 +9,21 @@ import { chromium } from "playwright";
 import { createServer as vite } from "vite";
 import { startBridge } from "../tools/e10b-bridge.mjs";
 
-const [, , oldNature,dest]=process.argv;
+const [, , oldNature,dest,rawResourceBits]=process.argv;
 assert(oldNature,"give the locally owned pinned Nature archive");
 assert(existsSync("public/basis/basis_transcoder.js")&&existsSync("public/basis/basis_transcoder.wasm"),
   "run npm run assets before testing the actual Studio V2 UI");
 const folder=mkdtempSync(join(dest?resolve(dest):tmpdir(),"e10b-fixtures-"));
 const a=join(folder,"cli"),b=join(folder,"studio");
-const fixture=(which)=>join(folder,which+".zip");
+const provenance={namespace:"kaykit",pack:"resource-bits",author:"Kay Lousberg",url:"https://kaylousberg.itch.io/resource-bits"};
+const fixture=(which)=>which==="raw"?resolve(rawResourceBits):join(folder,which+".zip");
 const python=process.env.PYTHON??"python3";
 const hash=b=>createHash("sha256").update(b).digest("hex");
 const fixtureBuild=(which,prev)=>execFileSync(python,["-B","tests/e10b-fixtures.py",
   resolve(oldNature),fixture(which),which,...(prev?[prev]:[])]);
 function cli(which,expectedExit=0){
  let value,exit=0;
- try{value=execFileSync(python,["-B","tools/e10b-incremental.py","import",fixture(which),a],
+ try{value=execFileSync(python,["-B","tools/e10b-incremental.py","import",fixture(which),a,...(which==="raw"?["--source-json",JSON.stringify(provenance)]:[])],
                         {encoding:"utf8",maxBuffer:1500000});}
  catch(e){value=e.stdout;exit=e.status;}
  assert.equal(exit,expectedExit, value);
@@ -67,6 +68,16 @@ assert.equal(noRevision.healthyCommitted,0);
 assert.equal(noRevision.quarantined,4);
 assert.equal(noRevision.stateSha256,a3.stateSha256);
 console.log("PASS CLI rejects unacknowledged stable-ID conflict without overwriting prior revision");
+const raw1=rawResourceBits?cli("raw"):null;
+const raw2=rawResourceBits?cli("raw"):null;
+if(raw1){
+ assert.deepEqual(fields(raw1),[76,0,0,81,0]);
+ assert.deepEqual(fields(raw2),[0,76,0,81,0]);
+ assert.equal(raw1.stateSha256,raw2.stateSha256);
+ status("raw original Resource Bits CLI",raw1);
+ status("raw original Resource Bits unchanged CLI",raw2);
+}
+
 
 const studio=await vite({logLevel:"error",server:{host:"127.0.0.1",port:0,hmr:false,watch:null}});
 await studio.listen();
@@ -109,10 +120,20 @@ try{
  }
  await actual("first",a1);
  await actual("second",a2);
+ await page.screenshot({path:join(folder,"studio-second-pack.png"),fullPage:true});
  await actual("second",repeat);
  await actual("changed",a3);
  await actual("changed",finalRepeat);
  await page.screenshot({path:join(folder,"studio-incremental.png"),fullPage:true});
+ if(raw1){
+   await page.getByText("原始 CC0 ZIP 无清单？填写来源",{exact:true}).click();
+   for(const [label,val] of [["来源前缀",provenance.namespace],["系列代号",provenance.pack],
+      ["作者",provenance.author],["发布者 HTTPS 链接",provenance.url]])
+     await page.getByRole("textbox",{name:label,exact:true}).fill(val);
+   await actual("raw",raw1);
+   await actual("raw",raw2);
+   await page.screenshot({path:join(folder,"studio-vendor-pack.png"),fullPage:true});
+ }
  assert.deepEqual(errors,[]);
  for(const file of ["state.json","index.json"])
   assert.deepEqual(readFileSync(join(a,file)),readFileSync(join(b,file)));

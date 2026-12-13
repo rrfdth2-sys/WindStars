@@ -149,3 +149,26 @@ Android 构建/设备试验未运行。没有测试或修改真实玩家记录�
 恢复续做先核对本分支实际 HEAD、四个源归档、生成索引及检查日志；源实物仍在用户
 原有资料空间或已审核公开来源。不要复制库存到正式包，先人工复核风格、比例、交互
 碰撞和设备负担，再按对应地图开发授权决定是否准入。旧图和 S6-B 生产不在本阶段。
+
+## M6 · 原生 CC0 ZIP 同样一次导入
+
+不需要事先手写每款清单。对于没有 E10-B manifest 的原始供应商 ZIP，在同一
+工坊导入面板展开「原始 CC0 ZIP 无清单？填写来源」，填前缀、系列、实际作者
+和发布地址，再选文件、点击导入。ZIP 中只有一份有效许可证可自动识别；多份则
+填清楚实际许可路径。自动从模型读取并验证依赖，其他非模型格式不执行也不计数。
+正式版权来源仍须人工核实；这里只核实本地对应的 CC0 许可证文本，不联网沿路径
+下载新文件。若原包已有 E10-B 清单，请留空来源栏以保留它的确切版本。
+
+    python3 tools/e10b-incremental.py import KayKit_ResourceBits_1.0_FREE.zip workbench-e10b --source-json '{"namespace":"kaykit","pack":"resource-bits","author":"Kay Lousberg","url":"https://kaylousberg.itch.io/resource-bits"}'
+
+在同一端到端测试的 Nature 增量后，原生 Resource Bits（76 款且无特制清单）
+独立经真实工坊与 CLI 导入：76 写入、0 隔离；重导 0 写入、76 复用，两端
+活动状态/产物与来源回执逐字节一致。只改配置/工具版本而未改来源内容时允许重新
+技术适配；来源内容修改仍需 revisionOf。已有模型与共享依赖在复用前都验 SHA。
+另测一份真实授权 GLB（顶点签名同旧 glTF）、同批超预算/畸形隔离及错误许可证、
+不安全 ZIP 结构不改已提交状态。完整可复核记录在 checks/e10b/bring-your-own-pack.txt。
+
+    CHROMIUM=/path/chromium node tests/e10b-incremental.mjs /path/Nature.zip /path/qa /path/ResourceBits.zip
+    python3 -B tests/e10b-import-guards.py /path/Nature.zip /path/e10b/staged
+
+隔离 ZERO 正式准入，资源库及工具不上游戏包；这里没有生成地图、替换发行或制作 APK。

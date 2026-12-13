@@ -31,6 +31,17 @@ export function mountE10BImport(parent: HTMLElement) {
   const profile=document.createElement("select");profile.setAttribute("aria-label","素材技术预算");
   profile.add(new Option("标准送审","review"));
   profile.add(new Option("低负担送审","low"));
+  const source=document.createElement("details");
+  const sourceTitle=document.createElement("summary");sourceTitle.textContent="原始 CC0 ZIP 无清单？填写来源";
+  const inputFields:Record<string,HTMLInputElement>={};
+  source.append(sourceTitle);
+  for(const [id,prompt] of Object.entries({
+    namespace:"来源前缀",pack:"系列代号",author:"作者",url:"发布者 HTTPS 链接",
+    licensePath:"ZIP 内许可路径（可选）"
+  })){
+    const f=document.createElement("input");f.type="text";f.maxLength=250;f.placeholder=prompt;
+    f.setAttribute("aria-label",prompt);inputFields[id]=f;source.append(f);
+  }
   let current:Receipt|undefined;
   function label(s:string){const q=document.createElement("li");q.textContent=s;results.append(q);}
   function url(){
@@ -50,6 +61,12 @@ export function mountE10BImport(parent: HTMLElement) {
     const selected=input.files?.[0];
     if(!selected)return;
     const technicalProfile=profile.value;
+    const localSource=Object.fromEntries(Object.entries(inputFields).map(([k,v])=>[k,v.value.trim()]).filter(([,v])=>v));
+    let sourceHeader:Record<string,string>={};
+    if(Object.keys(localSource).length){
+      const base=Array.from(new TextEncoder().encode(JSON.stringify(localSource)),b=>String.fromCharCode(b)).join("");
+      sourceHeader={"X-WindStars-Source":btoa(base).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")};
+    }
     current=undefined;save.hidden=true;
     button.disabled=true; input.disabled=true; results.replaceChildren();
     node.dataset.e10bState="working";
@@ -62,7 +79,7 @@ export function mountE10BImport(parent: HTMLElement) {
       if(caps.schema!=="windstars.e10b.bridge.1"||typeof caps.token!=="string")throw Error("不是 E10-B 本机桥");
       if(selected.size>caps.maxBytes)throw Error("ZIP 超过本机 128 MiB 上限");
       const response=await fetch(host+"/import",{method:"POST",mode:"cors",cache:"no-store",
-        headers:{"Content-Type":"application/zip","X-WindStars-Token":caps.token,"X-WindStars-Profile":technicalProfile},
+        headers:{"Content-Type":"application/zip","X-WindStars-Token":caps.token,"X-WindStars-Profile":technicalProfile,...sourceHeader},
         body:selected,signal:AbortSignal.timeout(160000)});
       const result=await response.json() as Receipt;
       if(!response.ok||result.error)throw Error(result.error??"导入未完成");
@@ -83,6 +100,6 @@ export function mountE10BImport(parent: HTMLElement) {
     }
   };
   node.className="e10b-import";
-  node.append(title,description,input,profile,button,status,results,save);
+  node.append(title,description,input,profile,source,button,status,results,save);
   parent.append(node);
 }

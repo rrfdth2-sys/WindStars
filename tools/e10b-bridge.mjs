@@ -40,7 +40,7 @@ export async function startBridge(destination, option={}){
   res.setHeader("Vary","Origin");
   if(req.method==="OPTIONS"){
    res.setHeader("Access-Control-Allow-Methods","GET, POST, OPTIONS");
-   res.setHeader("Access-Control-Allow-Headers","Content-Type, X-WindStars-Token, X-WindStars-Profile");
+   res.setHeader("Access-Control-Allow-Headers","Content-Type, X-WindStars-Token, X-WindStars-Profile, X-WindStars-Source");
    res.writeHead(204);res.end();return;
   }
   if(req.url==="/status"&&req.method==="GET")
@@ -51,6 +51,14 @@ export async function startBridge(destination, option={}){
   const profile=req.headers["x-windstars-profile"]??"review";
   if(!["review","low"].includes(profile)||req.headers["content-type"]!=="application/zip")
    return reply(415,{error:"only ZIP application/zip with a known technical profile"});
+  const source=req.headers["x-windstars-source"];
+  let provenance;
+  if(source!==undefined){
+   if(typeof source!=="string"||source.length>2200||!/^[-_A-Za-z0-9]+$/.test(source))
+    return reply(422,{error:"invalid source descriptor"});
+   try{provenance=Buffer.from(source,"base64url").toString("utf8");JSON.parse(provenance);}
+   catch{return reply(422,{error:"invalid source descriptor"});}
+  }
   const contentLength=Number(req.headers["content-length"]??0);
   if(!Number.isSafeInteger(contentLength)||contentLength<0||contentLength>MAX)
    return reply(413,{error:"ZIP size exceeds 128 MiB"});
@@ -71,7 +79,7 @@ export async function startBridge(destination, option={}){
    let text, status=0;
    try{
     ({stdout:text}=await execFile(process.env.PYTHON??"python3",[
-     "-B",join(root,"tools/e10b-incremental.py"),"import",local,workspace,"--profile",profile,
+     "-B",join(root,"tools/e10b-incremental.py"),"import",local,workspace,"--profile",profile,...(provenance===undefined?[]:["--source-json",provenance]),
     ],{maxBuffer:4*1024*1024,timeout:150000}));
    }catch(e){text=e.stdout;status=e.code; if(![2,3].includes(status))throw Error("local import execution failed");}
    const report=JSON.parse(text);
