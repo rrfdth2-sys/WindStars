@@ -1,10 +1,11 @@
 {
   "name": "wind-and-stars",
-  "version": "0.3.2",
+  "version": "0.3.3",
   "description": "",
   "scripts": {
     "test": "node test.mjs",
     "dev": "vite",
+    "studio":"vite --host 127.0.0.1",
     "build": "tsc --noEmit && vite build --base=./",
     "preview": "vite preview",
     "smoke": "node smoke.mjs",

@@ -1,3 +1,4 @@
+import { perforated } from "./cartography/cells";
 import { mouth } from "./world/strata";
 import R from "@dimforge/rapier3d-compat";
 import * as T from "three";
@@ -8,7 +9,7 @@ const V = T.Vector3,
   C = R.ColliderDesc;
 export const initPhysics = () => R.init();
 export class Physics {
-  ferry?: ReturnType<typeof import("./world/ferry").skyPass>;
+  carriers: import("./cartography/traffic").Carrier[] = [];
   world = new R.World({ x: 0, y: -9.81, z: 0 });
   body = this.world.createRigidBody(R.RigidBodyDesc.kinematicPositionBased());
   capsule = this.world.createCollider(C.capsule(0.56, 0.3), this.body);
@@ -85,7 +86,7 @@ export class Physics {
           for (let v = 0; v <= 32; v++)
             values[33 * u + v] = height(x + u, z + v);
         let terrain: R.ColliderDesc;
-        if (x === -160 && z === -64) {
+        if (perforated(x, z, 32)) {
           // Only the entrance chunk needs a perforated surface.
           const vertices: number[] = [],
             indices: number[] = [];
@@ -228,17 +229,15 @@ export class Physics {
     }
     // Solve walking relative to the support once on board. Letting Rapier
     // resolve the deck again also applies its last kinematic velocity.
+    const ferry = this.carriers.find((c) => c.aboard(p));
     const riding =
-      !traversalDelta &&
-      vel.y <= 0 &&
-      this.ferry?.aboard(p) &&
-      p.y >= this.ferry.floor() - 0.015;
+      !traversalDelta && vel.y <= 0 && ferry && p.y >= ferry.floor() - 0.015;
     k.computeColliderMovement(
       this.capsule,
       traversalDelta ?? vel.clone().multiplyScalar(step),
       undefined,
       undefined,
-      riding ? (c) => c.handle !== this.ferry!.collider.handle : undefined,
+      riding ? (c) => c.handle !== ferry!.collider.handle : undefined,
     );
     let d = k.computedMovement();
     this.wall = false;
@@ -250,14 +249,16 @@ export class Physics {
     }
     this.grounded = k.computedGrounded() && vel.y <= 0;
     if (riding) {
-      d.y = Math.max(this.ferry!.floor() + 0.014 - p.y, d.y);
+      d.y = Math.max(ferry!.floor() + 0.014 - p.y, d.y);
       this.grounded = true;
     }
-    const carry = this.ferry?.advance(p, !!riding);
-    if (carry) {
-      d.x += carry.x;
-      d.y += carry.y;
-      d.z += carry.z;
+    for (const c of this.carriers) {
+      const carry = c.advance(p, !!riding && c === ferry);
+      if (carry) {
+        d.x += carry.x;
+        d.y += carry.y;
+        d.z += carry.z;
+      }
     }
     this.body.setNextKinematicTranslation(
       new V().copy(this.body.translation()).add(d),
@@ -270,7 +271,7 @@ export class Physics {
     return new V().copy(d);
   }
   draw(alpha: number) {
-    this.ferry?.draw(alpha);
+    for (const c of this.carriers) c.draw(alpha);
     for (let { body, mesh, old, rot } of this.props) {
       mesh.position.lerpVectors(old, body.translation(), alpha);
       mesh.quaternion

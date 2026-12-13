@@ -1,4 +1,5 @@
 /// <reference types="vite/client" />
+import { preview } from "./cartography/layout";
 import { bloom } from "./world/bloom";
 import { depthRegion, pool } from "./world/strata";
 import { scenery } from "./world/scenery";
@@ -66,7 +67,7 @@ async function fail(err: unknown) {
   if (msg) msg.textContent = "加载失败 · " + String(err);
 }
 async function boot() {
-  const book = new SaveBook(localStorage),
+  const book = new SaveBook(preview ? sessionStorage : localStorage),
     prefs = book.data.prefs;
   const loadingPacks = packs.start();
   const canvas = el<HTMLCanvasElement>("world"),

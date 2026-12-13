@@ -1,3 +1,8 @@
+import { excavation } from "../cartography/excavation";
+import { underground } from "../cartography/cells";
+import { connections } from "../cartography/traffic";
+import { layout, networkId } from "../cartography/layout";
+import { populate } from "../cartography/props";
 import { skyPass, ridgeY } from "./ferry";
 import { depthRegion, below, belowIds, lodge, homeId, pool } from "./strata";
 import { caverns } from "./caverns";
@@ -60,7 +65,20 @@ export class WorldCore {
       const [, x, z] = sites[i];
       this.origins.set(id, new V(x, i === 2 ? 36 : ground(x, z), z));
     });
+    populate(scene, phys, hall, collection);
+    for (const f of layout.features)
+      if (f.kind === "mark") {
+        const [x, y, z, layer] = f.points[0];
+        this.markers.push({
+          id: networkId(f.id),
+          title: f.title,
+          layer,
+          at: new V(x, y, z),
+        });
+      }
     this.ferry = skyPass(scene, phys, hall);
+    connections(scene, phys);
+    excavation(scene, phys);
     this.cavern = caverns(scene, phys, collection);
     this.origins.set(belowIds["L-1"], new V(-144, -9.7, -90));
     this.origins.set(belowIds["L-2"], new V(-144, -26, -145));
@@ -133,7 +151,7 @@ export class WorldCore {
   label(p: T.Vector3) {
     const place = this.local(p);
     if (!place) {
-      if (this.ferry.aboard(p)) return "云舟";
+      for (const c of this.phys.carriers) if (c.aboard(p)) return c.label;
       if (Math.abs(p.y - 112) < 6 && Math.hypot(p.x - 171, p.z + 208) < 9.3)
         return "天衡台";
       if (
@@ -143,6 +161,11 @@ export class WorldCore {
         Math.abs(p.z + 140) < 6
       )
         return "听云栈道";
+      const link = underground(p);
+      if (link)
+        return (
+          layout.features.find((f) => f.id === link.id)?.title || "地下廊道"
+        );
       const stratum = depthRegion(p);
       if (stratum === "L-1")
         return p.z > -74 ? "月脉矿道" : p.z > -95 ? "辉晶洞窟" : "沉钟遗迹";
@@ -184,7 +207,11 @@ export class WorldCore {
     );
   }
   locate(p: T.Vector3, yaw: number): Location {
-    if (this.ferry.aboard(p)) p = this.ferry.berth();
+    for (const c of this.phys.carriers)
+      if (c.aboard(p)) {
+        p = c.berth();
+        break;
+      }
     const region = this.identify(p),
       offset = this.origins.get(region) ?? zero;
     return {
@@ -224,8 +251,10 @@ export class WorldCore {
     this.announce(message);
   }
   interact(p: T.Vector3): Interaction | undefined {
-    const passage = this.ferry.interact(p);
-    if (passage) return passage;
+    for (const c of this.phys.carriers) {
+      const ride = c.interact(p);
+      if (ride) return ride;
+    }
     const place = this.structures.find(
       (t) => t.house && p.distanceToSquared(t.origin) < 16 ** 2,
     );

@@ -1,3 +1,4 @@
+import { earthwork, perforated, cellAt } from "./cartography/cells";
 import { lodge, mouth, lane } from "./world/strata";
 import { plots } from "./core/protocol";
 import * as T from "three";
@@ -58,6 +59,7 @@ function rawHeight(x: number, z: number) {
 // Permanent surveyed plots. The same footprint remains when an inn is uninstalled.
 const lots = [...plots.values(), lodge];
 export function reserved(x: number, z: number, pad = 0, legacy = false) {
+  if (!legacy && cellAt(x, z)?.open) return true;
   if (!legacy && lane(x, z) < 1.52 + pad) return true;
   if (!legacy && abs(x + 144) < 3.5 + pad && z < -21 && z > -57) return true;
   for (const lot of lots)
@@ -102,7 +104,7 @@ export function height(x: number, z: number, legacy = false) {
         return lot.y - 0.14 + (h - lot.y + 0.14) * k * k * (3 - 2 * k);
       }
     }
-  return h;
+  return legacy ? h : earthwork(x, z, h);
 }
 export const sites = [
   ["风语草原", 0, 115],
@@ -191,7 +193,7 @@ export function terrain(scene: T.Scene) {
         cols.push(...c.toArray());
       }
       g.setAttribute("color", new T.Float32BufferAttribute(cols, 3));
-      const cut = i === -3 && (j === -1 || j === -2);
+      const cut = perforated(i * 52, j * 52, 52);
       if (cut) {
         const faces: number[] = [];
         for (let k = 0; k < g.index!.count; k += 6) {

@@ -1,13 +1,15 @@
+import { cellAt, underground } from "../cartography/cells";
 import type { Layer } from "../core/protocol";
 export type Position = { x: number; y: number; z: number };
 export const lodge = { x: 61, y: 6.5, z: 107 };
 export const mineX = -144;
 export const poolY = -27;
 export const mouth = (x: number, z: number) =>
-  Math.abs(x - mineX) < 3 && z < -38 && z > -56;
+  !!cellAt(x, z)?.open || (Math.abs(x - mineX) < 3 && z < -38 && z > -56);
 export const atMouth = (x: number, z: number) =>
   Math.abs(x - mineX) < 5 && z < -36 && z > -58;
 export const plotsClear = (x: number, z: number) =>
+  !!cellAt(x, z)?.open ||
   lane(x, z) < 2.4 ||
   atMouth(x, z) ||
   (Math.abs(x - lodge.x) < 8.7 && Math.abs(z - lodge.z) < 9.5);
@@ -27,6 +29,8 @@ export const sections = [
   [206, -26, 10],
 ] as const;
 export function depthRegion(p: Position): Layer | null {
+  const link = underground(p);
+  if (link) return link.layer;
   const d = -p.z;
   if (d < 38 || d > 206.2 || Math.abs(p.x - mineX) > 10.2) return null;
   for (let i = 1; i < sections.length; i++) {

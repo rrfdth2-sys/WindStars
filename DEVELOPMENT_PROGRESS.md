@@ -124,3 +124,7 @@ fd2c55d 上补充 src/main.ts 双肩位射线与近距离遮挡保护、src/natu
 
 ### 2026-12-13 · feature/connected-world-studio · 锁定 Build 7
 - 已核对 handoff/ai-resources@87aaa52 及 docs/S2_X_CONNECTED_WORLD.md。f3532f0 与原 APK、dist 字节核对通过。npm run test:protocol、npm run test:storage、node tests/strata.mjs 和 STRATA=1 npm run test:offline 均通过；证据 checks/connected/b7。新开发分支不合并主线。
+
+### 2026-12-13 · feature/connected-world-studio · 阶段 1 · 0.3.3 Build 8
+- 基线回归见 bac0068。npm run studio 在 /studio.html 开启五层开发工具，草稿在本机，试走使用独立会话存档。校验导出的 JSON 放入 src/cartography/world.json 即随核心构建。沿用 WorldCore、现有 GLB、Rapier 和原云舟支撑解算。
+- node tests/studio.mjs 通过，木箱高度 1.075 m，定位恢复偏差 0.0175 m。协议、构建、同签名及资源一致性通过，原图与日志见 checks/connected/editor。Android 未上机。下一步实装并验收多站交通与新洞道。

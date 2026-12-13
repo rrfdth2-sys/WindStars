@@ -1,3 +1,4 @@
+import { cellAt } from "../cartography/cells";
 import { hillGate, streamBed, spring } from "./spring";
 import * as T from "three";
 import { V, group, mesh, glow, cyl } from "../art";
@@ -44,7 +45,21 @@ export function caverns(scene: T.Scene, phys: Physics, collection: T.Group) {
         [s * v, K, -b],
         [s * w, H, -a],
       ];
-      panel(s === 1 ? corners : corners.reverse(), 0x2d4063);
+      if (s === 1 && w === 10 && v === 10 && (a === 79 || a === 189)) {
+        for (let d = a; d < b; d++) {
+          const cell = cellAt(mineX + w, -d - 0.5);
+          const sill = cell ? h + cell.height : h;
+          panel(
+            [
+              [w, sill, -d],
+              [w, sill, -d - 1],
+              [w, K, -d - 1],
+              [w, H, -d],
+            ],
+            0x2d4063,
+          );
+        }
+      } else panel(s === 1 ? corners : corners.reverse(), 0x2d4063);
     }
     if (a >= 56)
       panel(
@@ -271,6 +286,7 @@ export function caverns(scene: T.Scene, phys: Physics, collection: T.Group) {
         u = (d - a) / (b - a);
       const x = s * (w + (v - w) * u),
         y = h + (k - h) * u;
+      if (s === 1 && [d - 2, d, d + 2].some((t) => cellAt(-134, -t))) continue;
       for (let n = 0; n < 3; n++) {
         const h2 = d < 55 ? 8.3 : cap(b);
         const m = chunk;
@@ -293,6 +309,7 @@ export function caverns(scene: T.Scene, phys: Physics, collection: T.Group) {
           i + Number(s > 0),
         );
     }
+  outcrop.count = index;
   for (const [d, y] of [
     [91, -9.7],
     [200, -26],

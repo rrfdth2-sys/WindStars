@@ -1,4 +1,4 @@
-import R from "@dimforge/rapier3d-compat";
+import { carrier } from "../cartography/traffic";
 import * as T from "three";
 import type { Physics } from "../physics";
 import { group, mesh, V, cyl, glow } from "../art";
@@ -132,72 +132,8 @@ export function skyPass(scene: T.Scene, phys: Physics, hall: T.Group) {
       0.04,
       0,
     ).rotation.x = Math.PI / 2;
-  const body = phys.world.createRigidBody(
-    R.RigidBodyDesc.kinematicPositionBased().setTranslation(
-      lower.x,
-      lower.y,
-      lower.z,
-    ),
-  );
-  const collider = phys.world.createCollider(
-    R.ColliderDesc.cuboid(2.5, 0.21, 2).setTranslation(0, -0.21, 0),
-    body,
-  );
-  const old = lower.clone(),
-    pos = lower.clone(),
-    delta = new V();
-  let frame = 0,
-    goal = 0;
-  const duration = 360;
-  function aboard(p: T.Vector3) {
-    return (
-      Math.abs(p.x - pos.x) < 2.5 &&
-      Math.abs(p.z - pos.z) < 2 &&
-      Math.abs(p.y - pos.y) < 0.075
-    );
-  }
-  const ferry = {
-    aboard,
-    collider,
-    floor: () => pos.y,
-    advance(p: T.Vector3, canRide: boolean) {
-      const carry = canRide && aboard(p);
-      old.copy(pos);
-      frame += Math.sign(goal - frame);
-      const u = frame / duration;
-      pos.lerpVectors(lower, upper, u * u * (3 - 2 * u));
-      body.setNextKinematicTranslation(pos);
-      return carry ? delta.subVectors(pos, old) : null;
-    },
-    draw(alpha: number) {
-      ship.position.lerpVectors(old, pos, alpha);
-    },
-    // The moving deck isn't a persistent spawn surface. Save the nearer safe berth.
-    berth() {
-      return frame < duration / 2
-        ? new V(130, 100, -208)
-        : new V(167, 112, -208);
-    },
-    interact(p: T.Vector3) {
-      if (goal !== frame) return;
-      const on = aboard(p) && Math.abs(p.x - pos.x) < 2.05;
-      const call =
-        goal === 0
-          ? p.distanceTo(new V(163, 112, -208)) < 3
-          : p.distanceTo(new V(136, 100, -208)) < 3;
-      if (on || call)
-        return {
-          prompt: call
-            ? "召回云舟"
-            : goal === 0
-              ? "乘云舟去天衡台"
-              : "乘云舟回云栈",
-          action: () => {
-            goal = duration - goal;
-          },
-        };
-    },
-  };
-  phys.ferry = ferry;
-  return ferry;
+  return carrier(phys, ship, [
+    { deck: lower, call: new V(136, 100, -208), safe: new V(130, 100, -208) },
+    { deck: upper, call: new V(163, 112, -208), safe: new V(167, 112, -208) },
+  ]);
 }
