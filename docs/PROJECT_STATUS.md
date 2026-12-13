@@ -66,3 +66,6 @@ NPC、对话、日程、任务等扩展内容后置；已有候选保留，不�
 - 三首候选合包 WindStars_BGM01_03_Candidates.zip，5785686 bytes，SHA256 9a5e49eb6ab1f59a990b391f08688a78d8cce5b2c4ed39053f379c541e0ab4e4，CRC PASS；原两首Ogg字节保持不变，第三首按相同44.1kHz立体声、96kbps目标和-21 LUFS处理；完整曲目、无强制循环。附MANIFEST.json及说明。
 - **音频本体尚未上传GitHub**：当前连接器无本地二进制Release上传接口，容器无法解析GitHub；不使用绕过Suno下载限制的方式。用户可用已认证GitHub网页或本地gh完成一次上传。拟用tag asset-windstars-bgm-9a5e49eb6ab1（尚未创建），只发布此合包，不重复发布两首旧包；附件SHA匹配后更新总账为已入库。
 - 游戏试听、完整风格验收、Android及宿主集成NOT RUN。勿重复生成音乐。
+
+## S2-X 最新用户反馈（2026-12-13）
+用户报告新增地图初步实玩验证通过，但跨层往返不便，要求拓展地下/地表联通、复杂隧道及天地交通。拟执行 docs/S2_X_CONNECTED_WORLD.md；地图扩建计划尚未实施。光影分支 feature/layered-world-visuals@0c01d184788b4fcc7351dd3d1b26809ea8bf98e9 已继承五层地图 feature/s2-strata@c56c25f589320479e1532999328923f066e4edf0，共享 land/main/caverns 正在改动，优先完成光影后从实际最新提交续建，不开重复世界或覆盖工作。NPC后置。
