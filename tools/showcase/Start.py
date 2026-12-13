@@ -36,6 +36,7 @@ print("PASS:", len(cache), "shipped files", delivery["districts"], flush=True)
 parser = argparse.ArgumentParser()
 parser.add_argument("--check", action="store_true")
 parser.add_argument("--no-browser", action="store_true")
+parser.add_argument("--showcase", action="store_true", help="Open isolated Studio trial instead of the normal game")
 parser.add_argument("--port", type=int, default=41319)
 args = parser.parse_args()
 if args.check:
@@ -68,7 +69,7 @@ class Game(BaseHTTPRequestHandler):
 
 with ThreadingHTTPServer(("127.0.0.1", args.port), Game) as server:
     addr = "127.0.0.1:" + str(server.server_port)
-    url = "http://" + addr + "/" + fragment
+    url = "http://" + addr + "/" + (fragment if args.showcase else "")
     print("WindStars  |  " + url + "  |  Ctrl+C to stop", flush=True)
     if not args.no_browser:
         webbrowser.open(url)

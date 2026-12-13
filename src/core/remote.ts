@@ -1,7 +1,7 @@
 import {
   API,
   WORLD,
-  CORE,
+  acceptsBase,
   MAX_BYTES,
   satisfies,
   check,
@@ -155,7 +155,7 @@ export async function catalog(
         r.url === r.packId + "-" + r.version + ".wind.json",
       "目录地址异常",
     );
-    if (satisfies(CORE, r.requiresCore)) list.push(r);
+    if (acceptsBase(r)) list.push(r);
   }
   return { items: list, signed: !!publicKey, base: u };
 }

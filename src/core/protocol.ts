@@ -4,7 +4,10 @@
  * The same parser runs in the CLI, the browser and the Android WebView.
  */
 export const WORLD = "windstars";
-export const CORE = "0.3.5";
+export const CORE = "0.4.0";
+// Protocol 1 still describes the exact Build 10 base and has no new
+// capabilities. This is ONE ABI, not (old range OR current app release).
+export const CONTENT_ABI = "0.3.5";
 export const API = 1;
 export const BASE = WORLD + ".base";
 export const MAX_BYTES = 8 * 1024 * 1024;
@@ -136,9 +139,14 @@ export function checkRequirements(requires: Requirement[], self: string) {
     identifier(dep.packId);
     check(dep.packId !== self && !deps.has(dep.packId), "依赖重复或自引用");
     deps.add(dep.packId);
-    satisfies(CORE, dep.versionRange);
+    satisfies(CONTENT_ABI, dep.versionRange); // syntax only; resolve add-ons in registry
   }
   check(deps.has(BASE), "未声明基座依赖");
+}
+/** Call only after checkRequirements has validated and de-duplicated the list. */
+export function acceptsBase(m: Pick<Manifest, "requiresCore" | "requires">) {
+  return satisfies(CONTENT_ABI, m.requiresCore) &&
+    m.requires.some(d=>d.packId === BASE && satisfies(CONTENT_ABI, d.versionRange));
 }
 function verifyHeader(m: Manifest) {
   fields(
@@ -154,8 +162,8 @@ function verifyHeader(m: Manifest) {
   version(m.version);
   text(m.name, 40);
   text(m.releaseNotes, 420);
-  check(satisfies(CORE, m.requiresCore), "核心版本不兼容");
   checkRequirements(m.requires, m.packId);
+  check(acceptsBase(m), "核心版本不兼容");
   check(
     Array.isArray(m.conflicts) && m.conflicts.length <= MAX_PACKS,
     "冲突列表无效",
@@ -291,7 +299,7 @@ export function registry(all: Checked[]) {
     visiting.add(m.packId);
     for (const d of m.requires) {
       const other = packs.get(d.packId);
-      const v = d.packId === BASE ? CORE : other?.manifest.version;
+      const v = d.packId === BASE ? CONTENT_ABI : other?.manifest.version;
       check(
         v && satisfies(v, d.versionRange),
         "依赖不满足 · " + d.packId + " " + d.versionRange,

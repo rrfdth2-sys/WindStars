@@ -1,11 +1,12 @@
 import * as T from "three";
 import type { Physics } from "../physics";
 import type { XYZ } from "../cartography/water/schema";
-// Existing E09-approved GLB primitives only. A stable ID never aliases an
+// Compiled scenery.glb node keys only, checked against E09 by verify-delivery.
+// The development catalog and its stable IDs never enter the runtime. No
 // arbitrary URL, and a missing resource is an explicit error, not a new mesh.
 export const rockIds = [
-  "qtn:nature:Rock_Medium_1",
-  "qtn:nature:Rock_Medium_3",
+  "Rock_Medium_1",
+  "Rock_Medium_3",
 ] as const;
 export function stoneBatch(
   collection: T.Object3D,
@@ -13,7 +14,7 @@ export function stoneBatch(
   phys: Physics,
   id: (typeof rockIds)[number],
 ) {
-  const model = collection.getObjectByName(id.split(":")[2]);
+  const model = collection.getObjectByName(id);
   if (!model) throw Error("缺少水域石材 " + id);
   model.updateWorldMatrix(true, true);
   const transform = new T.Matrix4().copy(model.matrixWorld).invert();
@@ -52,7 +53,7 @@ export function stoneBatch(
           part.material,
           pack.length,
         );
-        inst.name = "s4/" + id;
+        inst.name = "s4/stone/" + id;
         inst.castShadow = true;
         inst.receiveShadow = true;
         pack.forEach(({ m, tint }, i) => {

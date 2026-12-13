@@ -18,7 +18,7 @@ import { loadForge } from "./forge-loader.mjs";
 import { example, digest } from "./forge.mjs";
 import { auditCore } from "./e09-pack.mjs";
 import { build as pack } from "./release.mjs";
-import { inspect, registry, CORE } from "../src/core/protocol.ts";
+import { inspect, registry, CORE, CONTENT_ABI } from "../src/core/protocol.ts";
 
 const json = (p) => JSON.parse(readFileSync(p, "utf8"));
 const put = (p, o) =>
@@ -181,6 +181,7 @@ export async function promote(
   const receipt = {
     kind: web ? "standalone-core-web" : "verified-core-input",
     core: CORE,
+    contentABI: CONTENT_ABI,
     ...keys,
     summary: work.summary,
     warnings: work.findings,

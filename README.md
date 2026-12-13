@@ -1,6 +1,12 @@
 # WindStars
 风与群星之境·开放世界
 
+## 0.4.0 Build 11 · 整合测试版
+
+[安装和存档保护、重建与发行门禁](docs/V040_RELEASE.md) · [工坊 V2 / E09 与 AI 使用](docs/V040_STUDIO.md) · [水体、人物与勘测接口](docs/V040_WATER.md) · [实测记录](checks/v040)
+
+本分支是等待确认的独立候选，不是正式主分支。Android 是独立测试包，不卸载旧应用。以下旧版说明仅作历史参考。
+
 ## 0.3.5 · 听云缆车修正
 
 [安装、实测与操作](docs/S2X_CABLE_B10.md) · [建筑净空复现](checks/s2x/cable-clearance.txt) · [车门和牵引回归](checks/s2x/cable-interlock.txt)
