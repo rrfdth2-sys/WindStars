@@ -1,9 +1,10 @@
 import { cablePlaza, cellAt, underground } from "../cartography/cells";
+import {bodyById} from "../cartography/water/catalog";
 import type { Layer } from "../core/protocol";
 export type Position = { x: number; y: number; z: number };
 export const lodge = { x: 61, y: 6.5, z: 107 };
 export const mineX = -144;
-export const poolY = -27;
+export const poolY = bodyById("night-pool").points[0][1];
 export const mouth = (x: number, z: number) =>
   !!cellAt(x, z)?.open || (Math.abs(x - mineX) < 3 && z < -38 && z > -56);
 export const atMouth = (x: number, z: number) =>

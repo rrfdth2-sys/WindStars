@@ -1,14 +1,27 @@
-import data from "./network.json";
-import { readWater, type Body } from "./schema";
+import {
+  baseWater,
+  crystal,
+  springCenter,
+  springDepth,
+  springBank,
+} from "./catalog";
+import { type Body } from "./schema";
 import { createField } from "./field";
 import { cellAt } from "../cells";
 import { height } from "../../land";
 import { mouth, sections } from "../../world/strata";
-export const baseWater = readWater(data);
+export { baseWater };
 // Only this adapter knows the host terrain. The tool can inject its own
 // surveyed metre grid; every consumer otherwise calls the same sampler.
 export function surveyedBed(b: Body, x: number, z: number) {
   if (b.bed === "terrain") return mouth(x, z) ? Infinity : height(x, z);
+  if (b.id === crystal.id) {
+    const lateral = Math.abs(x - springCenter(-z));
+    return (
+      springBank -
+      springDepth(-z) * Math.min(1, Math.max(0, (1.65 - lateral) / 0.65))
+    );
+  }
   if (b.bed === "gallery") {
     if (b.id === "drowned-river") {
       const c = cellAt(x, z);

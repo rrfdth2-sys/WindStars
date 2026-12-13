@@ -134,6 +134,19 @@ export function paintWorld(scene: T.Scene, brush: T.Texture) {
  ${
    terrain
      ? `
+ // Moist pigment above the receding shoreline; refracted caustic veins
+ // below it, attenuated exponentially with depth (terrain only).
+ float wet=1.-smoothstep(.06,.72,vLand.y+.08*sin(uClock*1.7+vLand.x*.41));
+ outgoingLight*=mix(vec3(1.),vec3(.69,.85,.86),wet);
+ if(vLand.y<0.){
+   float d=-vLand.y;
+   vec2 uv=vLand.xz*1.31;
+   float a=sin(uv.x+sin(uv.y*.73+uClock*.62)+uClock*.51);
+   float b=sin(uv.y+cos(uv.x*.93-uClock*.44)-uClock*.57);
+   float lace=pow(1.-min(1.,abs(a+b)*.56),9.);
+   outgoingLight*=exp(-vec3(.29,.074,.047)*d);
+   outgoingLight+=vec3(.19,.63,.62)*lace*exp(-.13*d)*uLight;
+ }
  float occ=texture2D(visibilityAtlas,vLand.xz/512.+.5).r;
  vec3 pigment=texture2D(brush,uvLand*.52).rgb;
  float flakes=smoothstep(.41,.69,pigment.g*.65+dab.r*.35);

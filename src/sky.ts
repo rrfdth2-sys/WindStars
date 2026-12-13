@@ -1,3 +1,5 @@
+import { flowMap } from "./water/optics";
+import { waters } from "./cartography/water/map";
 import { shoreMap } from "./render";
 import * as T from "three";
 import { sin, cos, clamp, PI } from "./land";
@@ -83,12 +85,19 @@ gl_FragColor=vec4(col,1.);
     matrix = new T.Matrix4();
   let capture = new T.FramebufferTexture(1, 1),
     quality = 1;
+  const lake = waters.plan.bodies.find((b) => b.id === "moon-lake")!;
   const water = new T.Mesh(
     new T.PlaneGeometry(520, 520).rotateX(-PI / 2),
     new T.ShaderMaterial({
       transparent: true,
+      side: T.DoubleSide,
+      forceSinglePass: true,
       uniforms: {
         ...uniforms,
+        flowField: { value: flowMap() },
+        waves: { value: lake.wave },
+        submergedTint: { value: new T.Color() },
+        density: { value: 0 },
         reflection: { value: target.texture },
         shore: { value: shoreMap() },
         bottom: { value: capture },
@@ -98,13 +107,29 @@ gl_FragColor=vec4(col,1.);
       },
       vertexShader,
       fragmentShader: `
-varying vec3 w;uniform float time,day,enabled;uniform sampler2D reflection,shore,bottom; uniform float refractWater;uniform mat4 vp;uniform vec3 haze,axis;
+varying vec3 w;uniform float time,day,enabled,rain;uniform sampler2D reflection,shore,bottom,flowField; uniform float refractWater,waves,density;uniform vec3 submergedTint;uniform mat4 vp;uniform vec3 haze,axis;
 ${noise}
 void main(){
 if(abs(w.x+144.)<4. && w.z< -37. && w.z> -75.)discard;
 vec3 eye=normalize(cameraPosition-w);
-vec2 p=w.xz*vec2(.51,1.73);
-float f=fb(p+time*.6)+.47*n(p*3.-time);
+vec4 hydrology=texture2D(flowField,(w.xz+256.)/512.);
+vec2 flow=(hydrology.rg*255.-127.5)/58.;
+float speed=length(flow),wakes=hydrology.b,mud=hydrology.a;
+// Two staggered, periodically re-seeded advections prevent surface detail
+// stretching indefinitely where adjacent currents diverge.
+float t0=fract(time*.21),t1=fract(time*.21+.5);
+vec2 k=vec2(.51,1.73),q0=(w.xz-flow*t0*4.7619)*k,q1=(w.xz-flow*t1*4.7619)*k;
+vec2 p=q0;
+vec2 wind=vec2(-.52,-.24)*time*(.45+waves+.37*rain);
+float f=mix(fb(q0+wind),fb(q1+wind),abs(2.*t0-1.))+.47*n(w.xz*3.-time*.7+flow);
+if(eye.y<0.){
+  float windowLight=smoothstep(.36,.86,-eye.y+(f-.71)*.07);
+  vec3 underside=mix(vec3(.028,.28,.42),vec3(.62,.92,.94),windowLight);
+  float d=length(w-cameraPosition)*density;
+  float scatter=1.-exp(-d*d);
+  vec3 through=underside*(.22+.78*day)*(.86+.17*f);
+  gl_FragColor=vec4(mix(through,submergedTint,scatter),1.-.095*windowLight*(1.-scatter));return;
+}
 vec4 q=vp*vec4(w,1.);
 vec2 uv=.5+.5*q.xy/q.w+vec2(.014,.068)*(f-.75);
 vec3 reflected=texture2D(reflection,uv).rgb;
@@ -114,26 +139,32 @@ float depth=5.-10.*texture2D(shore,(w.xz+256.5)/512.).r;
 float shallows=1.-smoothstep(.2,4.8,depth+.22*(f-.74));
 float ripples=n(p+time*.34)-n(p-vec2(time*.89,.0));
 vec3 col=mix(vec3(.018,.385,.63),vec3(.13,.82,.72),shallows)*(.29+.71*day);
-float fresnel=.06+.94*pow(edge,4.1);
+col=mix(col,vec3(.092,.37,.30)*(.31+.69*day),mud*.41);
+float fresnel=.0204+.9796*pow(edge,5.);
 col=mix(col,refl,.24+.54*fresnel);
 float coast=depth+.15*sin(time*1.75+f*7.+depth*3.);
 float foam=1.-smoothstep(.09,.32,coast);
 foam+=.65*(1.-smoothstep(.025,.096,abs(coast-.49)))*smoothstep(.5,.88,f);
+foam+=wakes*smoothstep(.86,1.13,f)*.85+smoothstep(.8,1.5,speed)*smoothstep(1.12,1.26,f)*.34;
 float shine=pow(max(0.,dot(reflect(-eye,normalize(vec3(.14*ripples,1.,.29*(f-.72)))),axis)),180.);
 float glints=smoothstep(1.07,1.16,f+.07*ripples)*(.085+.48*day);
 col+=vec3(.42,.48,.4)*foam*(.18+day*.82)+glints+vec3(1.,.85,.58)*shine;
 if(refractWater>.5){
  vec2 sampleUV=gl_FragCoord.xy/vec2(textureSize(bottom,0))+.018*vec2(f-.75,n(p)-.5);
  vec3 floorColor=texture2D(bottom,sampleUV).rgb;
- col=mix(col,floorColor,.39*(1.-smoothstep(0.,3.4,depth)));
+ col=mix(col,floorColor,(.55-.26*mud)*(1.-smoothstep(0.,4.7,depth))*(1.-fresnel*.58));
 }
 gl_FragColor=vec4(col,mix(.53+.36*smoothstep(.0,3.,depth)+.09*edge,1.,refractWater));
 }`,
     }),
   );
+  water.position.y = lake.points[0][1];
+  water.name = "s4/lake-and-river";
   water.renderOrder = -3;
   water.onBeforeRender = (r) => {
     const u = water.material.uniforms;
+    u.submergedTint.value.copy(fog.color).convertLinearToSRGB();
+    u.density.value = fog.density;
     u.refractWater.value = quality >= 2 ? 1 : 0;
     if (quality < 2) return;
     let { width, height } = r.domElement;
@@ -148,6 +179,7 @@ gl_FragColor=vec4(col,mix(.53+.36*smoothstep(.0,3.,depth)+.09*edge,1.,refractWat
   let fog = (scene.fog = new T.FogExp2(0xb6e9ff, 0.004));
   return {
     sun,
+    ambient,
     quality(q: number) {
       quality = q;
       let n = [512, 1024, 1536, 2048][q];

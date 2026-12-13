@@ -2,7 +2,8 @@ import * as T from "three";
 import { glow, group, mesh, cyl, line } from "../art";
 import type { Physics } from "../physics";
 import { flow } from "../world/spring";
-import { poolY, depthRegion, type Position } from "../world/strata";
+import { depthRegion, type Position } from "../world/strata";
+import { bodyById } from "./water/catalog";
 import { cellAt, underground } from "./cells";
 import { layout } from "./layout";
 
@@ -122,13 +123,15 @@ export function galleries(scene: T.Scene, phys: Physics) {
   if (has("drowned-river", -84, -178)) {
     // Two sloping banks down to a 5 m deep bed. The actual water lookup
     // uses these same cells; the curtain blocks the surface, not the bed.
+    const river = bodyById("drowned-river");
+    const [[x, level, a], [, , b]] = river.points;
     const sheet = mesh(
       scene,
-      new T.PlaneGeometry(8, 24),
+      new T.PlaneGeometry(river.width, Math.abs(a - b)),
       flow(false),
-      -84,
-      poolY,
-      -178,
+      x,
+      level,
+      (a + b) / 2,
     );
     sheet.rotation.x = -Math.PI / 2;
     sheet.castShadow = false;

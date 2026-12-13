@@ -184,3 +184,8 @@ fd2c55d 上补充 src/main.ts 双肩位射线与近距离遮挡保护、src/natu
 - 接 73ac8ae3f8d9e3e16bd4619892e0da12eb36f0f2。统一采样取代旧地表/地湖分支，原 Traversal.step→commit 与 Rapier 60 Hz 照常执行；未更换 C02 游泳算法/骨骼。相对水速推进、按密度物体浮力和阻力、冲击区限速与逃离、入水/出水/划水/潜泳水纹、潜水镜头和旧槽位水下定位。
 - tsc --noEmit；CHROMIUM=/tmp/chromium node tests/s4-motion.mjs 通过：定点场景顺逆流、自由漂移、冲击区离开、湖底接触、重新上浮、Rapier 木箱回浮和水下保存重载，见 checks/s4/motion.txt。第一次木箱仅观测 95 步，尚在上升；增加 265 步确认稳定，未改物理。独立 FAST=1 CHROMIUM=/tmp/chromium node tests/grand-tour.mjs 五层旧环线 33857 步、984 步游泳，期间未用定位、飞行、重载，见 checks/s4/grand.txt。
 - 下一步 W05 地表流场着色与水下光学、W06 生态、W07 洞穴、W08 制作工具、W09–10 回归及演示。C03 另分支与 Android 真机未验证。没有变更存档格式或覆盖玩家数据。
+
+### 2026-12-13 · S4-W / 04 · W05 水下光学
+- 接 4cc05349bbca0b41714cd01eb023ee0acf302e9a。既有水面材质复用原反射/折射缓冲；GPU 取 256² RGBA8 水流图做局部平流、扰动及浑浊度，沿岸色素湿润，水下深度吸收、焦散、上视折射窗、分级光束和悬浮物。复用原太阳、半球光、雾和相机，未增加渲染循环。夜镜地湖、琉璃暗河、辉晶浅溪床面与渲染改取同一数据，浅溪中心在米格间作线性插值。
+- CHROMIUM=/tmp/chromium node tests/s4-optics.mjs 通过（实际 WebGL 水下低档绘制、连续过水、四档预算及地湖分离）；node tests/s4-field.mjs、CHROMIUM=/tmp/chromium node tests/spring.mjs、tsc --noEmit 通过。初始高档着色器漏声明 rain，已修复并重抓高档画面，未采用错误画面。checks/s4/{optics,spring}.txt。完整多画质性能与正式截图稍后复测。
+- 下一步 W06 水下植被和鱼群，W07 洞穴/遗迹，W08–10 工具、性能、演示。Android 真机未测。

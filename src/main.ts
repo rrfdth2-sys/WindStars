@@ -41,8 +41,9 @@ import { Adventure } from "./game";
 import { initPhysics, Physics, step } from "./physics";
 import { valley } from "./valley";
 import { Grade, paintWorld } from "./render";
+import { diveOptics } from "./water/optics";
 import { falls } from "./water/falls";
-import { atmosphere } from "./sky";
+import { atmosphere, day } from "./sky";
 import { monuments, mesh, group, V, glow, gold, blur } from "./art";
 import { LAYERS, type Layer } from "./core/protocol";
 import { el, radar, atlas, siteLayers, layerNames } from "./map";
@@ -144,6 +145,7 @@ async function boot() {
   const lod = scenery(scene, phys, assets.scenery.scene);
   bloom(scene);
   const cascades=falls(scene,phys,assets.scenery.scene);
+  const optics=diveOptics(scene,sky);
   batch(scene);
   paintWorld(scene, assets.paint);
   // Cull local lights and decorative effects independently of landmark silhouettes.
@@ -964,6 +966,7 @@ async function boot() {
     world.cavern(t, p, camera);
     cascades.update(camera,p,quality,t);
     game.wake.draw(game.time);
+    optics.update(camera,quality,t,day.value);
     eco(camera.position.x, camera.position.z, quality);
     grass(camera.position.x, camera.position.z, quality);
     stars.forEach((m, i) => {
@@ -986,8 +989,9 @@ async function boot() {
       );
     }
     part.needsUpdate = true;
-    streaks.visible = weather === 2 && !underground;
-    particles.visible = !streaks.visible && !underground;
+    const aboveWater=optics.stats.submerged<.46;
+    streaks.visible = weather === 2 && !underground && aboveWater;
+    particles.visible = !streaks.visible && !underground && aboveWater;
     if (streaks.visible) {
       const m = new T.Matrix4().makeRotationY(-yaw);
       for (let i = 0; i < part.count; i++) {
@@ -1010,7 +1014,7 @@ async function boot() {
       petal.updateMatrix();
       petals.setMatrixAt(i, petal.matrix);
     }
-    petals.visible = weather !== 2 && !underground;
+    petals.visible = weather !== 2 && !underground && aboveWater;
     petals.instanceMatrix.needsUpdate = true;
     particles.material.color.set(
       weather === 2 ? 0xadeaff : region === 4 ? 0xcaff56 : 0xffdeb1,
@@ -1162,6 +1166,7 @@ async function boot() {
       debug: {
         cascades,
         waters,
+        optics,
         route,
         simulate,
         world,
