@@ -196,7 +196,7 @@ const warp = (x, z, y) =>
     check("peak", (await step(15)).open.includes(3));
     await warp(38, 86);
     check("town", (await step(20)).open.includes(5));
-    await warp(107, 30);
+    await warp(107, 30, 5.5);
     await step(40);
     console.log("bridge", await step(1));
     await warp(38, 86);
@@ -262,7 +262,9 @@ const warp = (x, z, y) =>
     await step(30);
     check("bridge region", (await step(0)).open.includes(6));
     await page.keyboard.down("w");
-    let crossed = await step(430);
+    await step(180);
+    if(process.env.STRATA)await shot("strata-river");
+    let crossed = await step(250);
     await page.keyboard.up("w");
     console.log("crossed", crossed);
     check("walk bridge", crossed.z < 5 && crossed.y > 3);

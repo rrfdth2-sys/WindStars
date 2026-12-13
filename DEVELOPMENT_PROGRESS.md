@@ -89,3 +89,8 @@ fd2c55d 上补充 src/main.ts 双肩位射线与近距离遮挡保护、src/natu
 - 核对 handoff/ai-resources@17622de，codex_resources.py 核验两套 Release 的 SHA、CRC 和原许可证。Nature 与 Village 剪选模型经 Resources 接入村口、森林、天空与矿洞，保留许可证。原包不放入 Git。
 - tests/strata.mjs 同坐标三层传送、错层拒绝、阁楼、地湖、重载、导入和卸载通过。tests/collection.mjs 和 STRATA=1 node tests/journey.mjs 通过。实景发现密殿与边界远景石块相交，待下一阶段排除。
 - 恢复点按用户最新指示扩大到全地图，已完成路线、物理和存档不重做。
+
+### 2026-12-13 · feature/s2-strata · S2g 全图资产与定制风格
+- 接续 9b205dc。永久坐标固化到 src/world/plots.json，627 处树位、754 处岩位。移除旧版程序化拼树、木箱壳和洞壁石块生成。近远树冠、法线及风动材质定制。AGENTS.md 已写入先查资源、优先复用约定。
+- node tests/scenery-data.mjs、node tests/collection.mjs、STRATA=1 node tests/journey.mjs、node tests/ferry.mjs PASS。修复远景山石贯穿密殿。观察图有一次把桥上测试点错误放到了桥下，调整测点并用步行过桥截图复核。
+- 恢复时先查检查目录和 docs/SCENERY.md。APK、Web、完整源码交付及跨断网安装验收记录在下一提交。

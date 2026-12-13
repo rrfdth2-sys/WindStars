@@ -60,21 +60,27 @@ await withBrowser(
           drive(110);
           target(x, y, z, false);
           drive(60);
-          if(deep){
-            const trail=[];
-            for(const dir of ["KeyW","KeyS"]){
-              const north=dir==="KeyW";
-              for(let j=0;j<1250&&(north?p.z> -198:p.z< -33);j++){
-                const dive=p.z< -158&&p.z> -178;
-                drive(4,dive?[dir,"ShiftLeft"]:[dir]);
-                const layer=debug.world.layer(p);
-                if(trail.at(-1)!==layer)trail.push(layer);
+          if (deep) {
+            const trail = [];
+            for (const dir of ["KeyW", "KeyS"]) {
+              const north = dir === "KeyW";
+              for (
+                let j = 0;
+                j < 1250 && (north ? p.z > -198 : p.z < -33);
+                j++
+              ) {
+                const dive = p.z < -158 && p.z > -178;
+                drive(4, dive ? [dir, "ShiftLeft"] : [dir]);
+                const layer = debug.world.layer(p);
+                if (trail.at(-1) !== layer) trail.push(layer);
               }
               drive(55);
-              if(north?debug.world.label(p)!=="星泉密殿":p.z< -34)throw Error("depths "+p.toArray());
+              if (north ? debug.world.label(p) !== "星泉密殿" : p.z < -34)
+                throw Error("depths " + p.toArray());
             }
-            if(trail.join("/")!=="L0/L-1/L-2/L-1/L0")throw Error("levels "+trail);
-            window.depthTrail=trail;
+            if (trail.join("/") !== "L0/L-1/L-2/L-1/L0")
+              throw Error("levels " + trail);
+            window.depthTrail = trail;
           }
         } else if (i === 6) {
           target(x, y, z, false);
@@ -96,10 +102,11 @@ await withBrowser(
         }
         return [name, ...p.toArray(), g.anim, g.wing, route.count];
       };
-    },!!process.env.STRATA);
+    }, !!process.env.STRATA);
     for (let i = 0; i < 7; i++) {
       const result = await page.evaluate((i) => window.navigate(i), i);
-      if(i===2&&process.env.STRATA)console.log("round trip",await page.evaluate(()=>window.depthTrail));
+      if (i === 2 && process.env.STRATA)
+        console.log("round trip", await page.evaluate(() => window.depthTrail));
       console.log(...result);
       assert.equal(result.at(-1), i + 1);
       assert.equal(result[4], "idle");

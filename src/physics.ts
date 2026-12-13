@@ -1,4 +1,4 @@
-import {mouth} from "./world/strata";
+import { mouth } from "./world/strata";
 import R from "@dimforge/rapier3d-compat";
 import * as T from "three";
 import { height, islands, clamp, hypot, sin, cos } from "./land";
@@ -41,9 +41,13 @@ export class Physics {
       C.cylinder(0.1, 8).setTranslation(130, height(130, -142) - 0.05, -142),
     );
   }
-  shell(vertices:number[],indices:number[],x:number){
-   const desc=C.trimesh(new Float32Array(vertices),new Uint32Array(indices),R.TriMeshFlags.FIX_INTERNAL_EDGES);
-   this.world.createCollider(desc.setTranslation(x,0,0));
+  shell(vertices: number[], indices: number[], x: number) {
+    const desc = C.trimesh(
+      new Float32Array(vertices),
+      new Uint32Array(indices),
+      R.TriMeshFlags.FIX_INTERNAL_EDGES,
+    );
+    this.world.createCollider(desc.setTranslation(x, 0, 0));
   }
   disc(x: number, y: number, z: number, r: number, h: number) {
     return this.world.createCollider(C.cylinder(h, r).setTranslation(x, y, z));
@@ -80,18 +84,29 @@ export class Physics {
         for (let u = 0; u <= 32; u++)
           for (let v = 0; v <= 32; v++)
             values[33 * u + v] = height(x + u, z + v);
-        let terrain:R.ColliderDesc;
-        if(x===-160&&z===-64){
+        let terrain: R.ColliderDesc;
+        if (x === -160 && z === -64) {
           // Only the entrance chunk needs a perforated surface.
-          const vertices:number[]=[],indices:number[]=[];
-          for(let u=0;u<=32;u++)for(let v=0;v<=32;v++){
-            const n=33*u+v;
-            vertices.push(x+u,values[n],z+v);
-            if(u<32&&v<32&&!mouth(x+u+.5,z+v+.5))indices.push(n,n+1,n+33,n+1,n+34,n+33);
-          }
-          terrain=C.trimesh(new Float32Array(vertices),new Uint32Array(indices));
-        }else terrain=C.heightfield(32,32,values,{x:32,y:1,z:32}).setTranslation(x+16,0,z+16);
-        const list=[this.world.createCollider(terrain)];
+          const vertices: number[] = [],
+            indices: number[] = [];
+          for (let u = 0; u <= 32; u++)
+            for (let v = 0; v <= 32; v++) {
+              const n = 33 * u + v;
+              vertices.push(x + u, values[n], z + v);
+              if (u < 32 && v < 32 && !mouth(x + u + 0.5, z + v + 0.5))
+                indices.push(n, n + 1, n + 33, n + 1, n + 34, n + 33);
+            }
+          terrain = C.trimesh(
+            new Float32Array(vertices),
+            new Uint32Array(indices),
+          );
+        } else
+          terrain = C.heightfield(32, 32, values, {
+            x: 32,
+            y: 1,
+            z: 32,
+          }).setTranslation(x + 16, 0, z + 16);
+        const list = [this.world.createCollider(terrain)];
         for (const [u, v, r, lo, hi] of blockers)
           if (u >= x && u < x + 32 && v >= z && v < z + 32)
             list.push(
@@ -112,9 +127,10 @@ export class Physics {
       }
     this.world.updateSceneQueries();
   }
-  canStand(p: T.Vector3, swimming=false) {
+  canStand(p: T.Vector3, swimming = false) {
     this.stream(p);
-    if (!swimming && Math.abs(this.surface(p.x, p.y, p.z) - p.y) > 0.42) return false;
+    if (!swimming && Math.abs(this.surface(p.x, p.y, p.z) - p.y) > 0.42)
+      return false;
     let free = true;
     this.world.intersectionsWithShape(
       new V(p.x, p.y + 0.92, p.z),
@@ -175,7 +191,12 @@ export class Physics {
       }
     }
   }
-  move(p: T.Vector3, vel: T.Vector3, time: number, traversalDelta?: {x:number;y:number;z:number}) {
+  move(
+    p: T.Vector3,
+    vel: T.Vector3,
+    time: number,
+    traversalDelta?: { x: number; y: number; z: number },
+  ) {
     this.stream(p);
     for (const { body, old, rot, mesh } of this.props) {
       old.copy(body.translation());
@@ -198,12 +219,27 @@ export class Physics {
     }
     const k = this.controller;
     // In flight/glide/swim do not let stair stepping or snap pull the capsule down.
-    if (traversalDelta) { k.disableSnapToGround(); k.disableAutostep(); }
-    else { k.enableSnapToGround(0.31); k.enableAutostep(0.32, 0.22, false); }
+    if (traversalDelta) {
+      k.disableSnapToGround();
+      k.disableAutostep();
+    } else {
+      k.enableSnapToGround(0.31);
+      k.enableAutostep(0.32, 0.22, false);
+    }
     // Solve walking relative to the support once on board. Letting Rapier
     // resolve the deck again also applies its last kinematic velocity.
-    const riding=!traversalDelta&&vel.y<=0&&this.ferry?.aboard(p)&&p.y>=this.ferry.floor()-.015;
-    k.computeColliderMovement(this.capsule, traversalDelta ?? vel.clone().multiplyScalar(step),undefined,undefined,riding?c=>c.handle!==this.ferry!.collider.handle:undefined);
+    const riding =
+      !traversalDelta &&
+      vel.y <= 0 &&
+      this.ferry?.aboard(p) &&
+      p.y >= this.ferry.floor() - 0.015;
+    k.computeColliderMovement(
+      this.capsule,
+      traversalDelta ?? vel.clone().multiplyScalar(step),
+      undefined,
+      undefined,
+      riding ? (c) => c.handle !== this.ferry!.collider.handle : undefined,
+    );
     let d = k.computedMovement();
     this.wall = false;
     for (let i = 0; i < k.numComputedCollisions(); i++) {
@@ -213,12 +249,16 @@ export class Physics {
         this.wall = true;
     }
     this.grounded = k.computedGrounded() && vel.y <= 0;
-    if(riding){
-      d.y=Math.max(this.ferry!.floor()+.014-p.y,d.y);
-      this.grounded=true;
+    if (riding) {
+      d.y = Math.max(this.ferry!.floor() + 0.014 - p.y, d.y);
+      this.grounded = true;
     }
-    const carry=this.ferry?.advance(p,!!riding);
-    if(carry){d.x+=carry.x; d.y+=carry.y; d.z+=carry.z}
+    const carry = this.ferry?.advance(p, !!riding);
+    if (carry) {
+      d.x += carry.x;
+      d.y += carry.y;
+      d.z += carry.z;
+    }
     this.body.setNextKinematicTranslation(
       new V().copy(this.body.translation()).add(d),
     );

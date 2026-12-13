@@ -16,7 +16,7 @@ for (let i = 0; i < 510; i++)
         ? h < -5
           ? "#45a3c7"
           : "#81d6dd"
-        : Math.min(lane(x,z),path(x, z)) < 1.9
+        : Math.min(lane(x, z), path(x, z)) < 1.9
           ? "#fff0b7"
           : h < 2
             ? "#ebdca5"
@@ -40,48 +40,93 @@ for (let [x, z] of [
   [29, 84],
 ])
   g.fillRect(x + 251, z + 251, 8, 8);
-import type {Layer} from "./core/protocol";
-import { sections, mineX,lane } from "./world/strata";
-import type {WorldCore} from "./world/world";
-export const siteLayers:Layer[]=["L0","L0","L+2","L+1","L0","L0","L0"];
-export const layerNames={"L-2":"地湖","L-1":"矿脉",L0:"地表","L+1":"云巅","L+2":"星空"};
-const starLayer=([x,z,y]:number[])=>y&&x>0?"L+2":(y??height(x,z))>30?"L+1":"L0";
-const active=(layer:Layer,w:WorldCore)=>[...w.markers,...w.points].filter(m=>m.layer===layer);
-const lit=(w:WorldCore,m:{id:string})=>"region" in m||w.save.visits.includes(m.id);
-function backdrop(c:CanvasRenderingContext2D,l:Layer,w:WorldCore){
- c.save();
- if(l==="L0")c.drawImage(map,-255,-255);
- else{
-   const deep=l.startsWith("L-");
-   c.fillStyle=deep?"#15263e":l==="L+1"?"#437593":"#25395d";
-   c.fillRect(-600,-600,1200,1200);
-   c.fillStyle="#d7ffff47";
-   for(let j=0;j<380;j++)c.fillRect(260*Math.sin(j*7),260*Math.cos(j*.422),1.6,1.6);
-   if(deep){
-     c.beginPath();
-     for(const [d,,b] of sections)c.lineTo(mineX-b,-d);
-     for(const [d,,b] of [...sections].reverse())c.lineTo(mineX+b,-d);
-     c.closePath();
-     c.fillStyle="#53658c";c.fill();
-     c.lineWidth=.5;c.strokeStyle="#99cbd7";c.stroke();
-     c.fillStyle="#1993b1";c.fillRect(-154,-187,20,38);
-     c.fillStyle="#1f426c";c.fillRect(-154,-169.25,20,2.5);
-     c.setLineDash([1.1,1.1]);c.strokeStyle="#ffe6ad";c.beginPath();c.moveTo(mineX,-38);c.lineTo(mineX,-198);c.stroke();
-     c.fillStyle="#132038be";c.fillRect(-156,l==="L-1"?-209:-126,24,l==="L-1"?83:91);
-   }else{
-     const lower=l==="L+1";
-     if(lower){c.globalAlpha=.28;c.drawImage(map,-255,-255);c.globalAlpha=1}
-     c.fillStyle="#ffe5ae";
-     if(lower)c.fillRect(130,-142,24,4);
-     else{c.fillRect(128,-233,4,25);for(let x=137;x<163;x+=5)c.fillRect(x,-209,3,2)}
-     const perLayer=lower?[[130,-142,78,8],[154,-140,78,5.5]]:[...courtIsles,[171,-208,112,9]];
-     for(const {region:{body}} of w.points)if(!lower&&body.kind==="sky-terrace")perLayer.push([body.x,body.z,body.y,body.r]);
-     for(const [x,z,,r] of [...islands.filter(([x])=>lower===(x<0)),...perLayer]){
-       c.beginPath();c.arc(x,z,r,0,2*PI);c.fillStyle="#85ae82";c.fill();c.strokeStyle="#fae6ac";c.stroke();
-     }
-   }
- }
- c.restore();
+import type { Layer } from "./core/protocol";
+import { sections, mineX, lane } from "./world/strata";
+import type { WorldCore } from "./world/world";
+export const siteLayers: Layer[] = ["L0", "L0", "L+2", "L+1", "L0", "L0", "L0"];
+export const layerNames = {
+  "L-2": "地湖",
+  "L-1": "矿脉",
+  L0: "地表",
+  "L+1": "云巅",
+  "L+2": "星空",
+};
+const starLayer = ([x, z, y]: number[]) =>
+  y && x > 0 ? "L+2" : (y ?? height(x, z)) > 30 ? "L+1" : "L0";
+const active = (layer: Layer, w: WorldCore) =>
+  [...w.markers, ...w.points].filter((m) => m.layer === layer);
+const lit = (w: WorldCore, m: { id: string }) =>
+  "region" in m || w.save.visits.includes(m.id);
+function backdrop(c: CanvasRenderingContext2D, l: Layer, w: WorldCore) {
+  c.save();
+  if (l === "L0") c.drawImage(map, -255, -255);
+  else {
+    const deep = l.startsWith("L-");
+    c.fillStyle = deep ? "#15263e" : l === "L+1" ? "#437593" : "#25395d";
+    c.fillRect(-600, -600, 1200, 1200);
+    c.fillStyle = "#d7ffff47";
+    for (let j = 0; j < 380; j++)
+      c.fillRect(260 * Math.sin(j * 7), 260 * Math.cos(j * 0.422), 1.6, 1.6);
+    if (deep) {
+      c.beginPath();
+      for (const [d, , b] of sections) c.lineTo(mineX - b, -d);
+      for (const [d, , b] of [...sections].reverse()) c.lineTo(mineX + b, -d);
+      c.closePath();
+      c.fillStyle = "#53658c";
+      c.fill();
+      c.lineWidth = 0.5;
+      c.strokeStyle = "#99cbd7";
+      c.stroke();
+      c.fillStyle = "#1993b1";
+      c.fillRect(-154, -187, 20, 38);
+      c.fillStyle = "#1f426c";
+      c.fillRect(-154, -169.25, 20, 2.5);
+      c.setLineDash([1.1, 1.1]);
+      c.strokeStyle = "#ffe6ad";
+      c.beginPath();
+      c.moveTo(mineX, -38);
+      c.lineTo(mineX, -198);
+      c.stroke();
+      c.fillStyle = "#132038be";
+      c.fillRect(-156, l === "L-1" ? -209 : -126, 24, l === "L-1" ? 83 : 91);
+    } else {
+      const lower = l === "L+1";
+      if (lower) {
+        c.globalAlpha = 0.28;
+        c.drawImage(map, -255, -255);
+        c.globalAlpha = 1;
+      }
+      c.fillStyle = "#ffe5ae";
+      if (lower) c.fillRect(130, -142, 24, 4);
+      else {
+        c.fillRect(128, -233, 4, 25);
+        for (let x = 137; x < 163; x += 5) c.fillRect(x, -209, 3, 2);
+      }
+      const perLayer = lower
+        ? [
+            [130, -142, 78, 8],
+            [154, -140, 78, 5.5],
+          ]
+        : [...courtIsles, [171, -208, 112, 9]];
+      for (const {
+        region: { body },
+      } of w.points)
+        if (!lower && body.kind === "sky-terrace")
+          perLayer.push([body.x, body.z, body.y, body.r]);
+      for (const [x, z, , r] of [
+        ...islands.filter(([x]) => lower === x < 0),
+        ...perLayer,
+      ]) {
+        c.beginPath();
+        c.arc(x, z, r, 0, 2 * PI);
+        c.fillStyle = "#85ae82";
+        c.fill();
+        c.strokeStyle = "#fae6ac";
+        c.stroke();
+      }
+    }
+  }
+  c.restore();
 }
 const r = el<HTMLCanvasElement>("radar").getContext("2d")!;
 export function radar(
@@ -90,12 +135,19 @@ export function radar(
   yaw: number,
   stars: (number[] | null)[],
   open: number[],
-  route: Pilgrimage, layer:Layer,world:WorldCore,
+  route: Pilgrimage,
+  layer: Layer,
+  world: WorldCore,
 ) {
   r.fillStyle = "#a7c9b9";
   r.fillRect(0, 0, 280, 280);
-  const zoom=layer.startsWith("L-")?4:1.75;
-  r.save();r.translate(140,140);r.scale(zoom,zoom);r.translate(-x,-z);backdrop(r,layer,world);r.restore();
+  const zoom = layer.startsWith("L-") ? 4 : 1.75;
+  r.save();
+  r.translate(140, 140);
+  r.scale(zoom, zoom);
+  r.translate(-x, -z);
+  backdrop(r, layer, world);
+  r.restore();
   r.save();
   r.translate(140, 140);
   function icon(a: number, b: number, c: string, s: number) {
@@ -113,13 +165,18 @@ export function radar(
     r.strokeRect(-s / 2, -s / 2, s, s);
     r.restore();
   }
-  for(const m of active(layer,world))icon(m.at.x,m.at.z,lit(world,m)?"#71ffdc":"#e4d9fe",11);
-  stars.forEach((p) => p && starLayer(p)===layer && icon(p[0], p[1], "#ffe380", 7));
-  sites.forEach(([, a, b], i) =>
-    siteLayers[i]===layer && icon(i ? a + 3 : 6.3, b, open.includes(i) ? "#87ffff" : "white", 14),
+  for (const m of active(layer, world))
+    icon(m.at.x, m.at.z, lit(world, m) ? "#71ffdc" : "#e4d9fe", 11);
+  stars.forEach(
+    (p) => p && starLayer(p) === layer && icon(p[0], p[1], "#ffe380", 7),
+  );
+  sites.forEach(
+    ([, a, b], i) =>
+      siteLayers[i] === layer &&
+      icon(i ? a + 3 : 6.3, b, open.includes(i) ? "#87ffff" : "white", 14),
   );
   const target = route.next;
-  if (target?.at.layer===layer) icon(target.x, target.z, "#ff9870", 19);
+  if (target?.at.layer === layer) icon(target.x, target.z, "#ff9870", 19);
   r.rotate(yaw);
   r.fillStyle = "#244566";
   r.strokeStyle = "white";
@@ -134,59 +191,142 @@ export function radar(
   r.stroke();
   r.restore();
 }
-export function atlas(x:number,z:number,stars:(number[]|null)[],open:number[],route:Pilgrimage,layer:Layer,world:WorldCore,current:Layer){
- const canvas=document.createElement("canvas");
- canvas.width=canvas.height=1020;canvas.id="atlas";
- canvas.setAttribute("aria-label",layerNames[layer]+"地图，点击已解锁标记传送");
- const c=canvas.getContext("2d")!;
- const deep=layer.startsWith("L-");
- const zoom=deep?5:1,ox=deep?mineX:0,oz=layer==="L-1"?-82:layer==="L-2"?-166:0;
- c.scale(2,2);c.translate(255,255);
- c.save();c.scale(zoom,zoom);c.translate(-ox,-oz);backdrop(c,layer,world);c.restore();
- c.strokeStyle="#ffffff23";
- for(let i=-200;i<=200;i+=50){
-    c.beginPath();c.moveTo(-255,i);c.lineTo(255,i);c.moveTo(i,-255);c.lineTo(i,255);c.stroke();
- }
- const hit:{a:number;b:number;id:string}[]=[];
- function dot(u:number,v:number,r:number,color:string,id?:string){
-   const a=(u-ox)*zoom,b=(v-oz)*zoom;
-   c.beginPath();c.arc(a,b,r,0,PI*2);c.fillStyle=color;c.fill();c.strokeStyle="#253850";c.lineWidth=1.5;c.stroke();
-   if(id)hit.push({a,b,id});
- }
- function label(name:string,u:number,v:number,dx=0,dy=-18){
-   const a=(u-ox)*zoom+dx,b=(v-oz)*zoom+dy;
-   c.lineJoin="round";c.textAlign="center";c.font=deep?"bold 22px serif":"bold 18px serif";c.strokeStyle="#203750";c.lineWidth=4;c.fillStyle="#fff4d9";
-   c.strokeText(name,a,b);c.fillText(name,a,b);
- }
- const here=route.sites.filter(s=>s.at.layer===layer);
- c.save();c.setLineDash([5,4]);c.lineWidth=2.5;c.strokeStyle=layer==="L0"?"#764144b0":"#ffda8e";c.beginPath();
- for(const s of here)c.lineTo(s.x,s.z);c.stroke();c.restore();
- stars.forEach(p=>p&&starLayer(p)===layer&&dot(p[0],p[1],3.5,"#ffe57c"));
- for(const s of here)dot(s.x,s.z,s===route.next?7:4,route.seen(s)?"#74ffec":"#ff9976",s===route.sites.at(-1)?"toCourt":undefined);
- sites.forEach(([name,a,b],i)=>{
-   if(siteLayers[i]!==layer)return;
-   dot(a,b,8,open.includes(i)?"#79f6fc":"white","site-"+i);
-   const [dx,dy]=[[-51,17],[-47,-10],[0,-18],[-51,-12],[0,24],[33,-16],[37,26]][i];
-   label(name,a,b,dx,dy);
- });
- for(const m of active(layer,world)){
-   dot(m.at.x,m.at.z,7,lit(world,m)?"#56ffe6":"#dac6f4",m.id);
-   const right=m.at.x>140||deep||m.at.x===-144||(m.at.x>65&&m.at.x<120);
-   if(m.id.endsWith(".zenith"))label(m.title,m.at.x,m.at.z,38,26);
-   else if(m.id.endsWith(".pier"))label(m.title,m.at.x,m.at.z,-56,8);
-   else label(m.title,m.at.x,m.at.z,deep?112:right?53:-50,deep?6:m.at.z>95?24:6);
- }
- if(layer==="L+2"){label("天弦星庭",130,-233,-52,5);label("云舟",149,-208,-12,42)}
- if(layer==="L+1")label("渡风台",-72,-86);
- if(layer==="L-1"){label("南 · 银月林",mineX,-40,-109,4);label("沉钟遗迹",mineX,-101,-111,5);label("北 · 夜镜地湖",mineX,-123,111,4)}
- if(layer==="L-2"){label("水下石幕",mineX,-168,-112,4);label("南 · 回矿道",mineX,-129,-103,5)}
- if(current===layer)dot(x,z,5,"#ff623f");
- label("N",ox,oz,-231,-218);
- canvas.onclick=(e)=>{
-    const b=canvas.getBoundingClientRect(),a=(e.clientX-b.x)*510/b.width-255,v=(e.clientY-b.y)*510/b.height-255;
-    const dist=(t:typeof hit[number])=>Math.hypot(t.a-a,t.b-v);
-    const nearest=hit.sort((q,t)=>dist(q)-dist(t))[0];
-    if(nearest&&dist(nearest)<21)document.getElementById(nearest.id)?.click();
- };
- return canvas;
+export function atlas(
+  x: number,
+  z: number,
+  stars: (number[] | null)[],
+  open: number[],
+  route: Pilgrimage,
+  layer: Layer,
+  world: WorldCore,
+  current: Layer,
+) {
+  const canvas = document.createElement("canvas");
+  canvas.width = canvas.height = 1020;
+  canvas.id = "atlas";
+  canvas.setAttribute(
+    "aria-label",
+    layerNames[layer] + "地图，点击已解锁标记传送",
+  );
+  const c = canvas.getContext("2d")!;
+  const deep = layer.startsWith("L-");
+  const zoom = deep ? 5 : 1,
+    ox = deep ? mineX : 0,
+    oz = layer === "L-1" ? -82 : layer === "L-2" ? -166 : 0;
+  c.scale(2, 2);
+  c.translate(255, 255);
+  c.save();
+  c.scale(zoom, zoom);
+  c.translate(-ox, -oz);
+  backdrop(c, layer, world);
+  c.restore();
+  c.strokeStyle = "#ffffff23";
+  for (let i = -200; i <= 200; i += 50) {
+    c.beginPath();
+    c.moveTo(-255, i);
+    c.lineTo(255, i);
+    c.moveTo(i, -255);
+    c.lineTo(i, 255);
+    c.stroke();
+  }
+  const hit: { a: number; b: number; id: string }[] = [];
+  function dot(u: number, v: number, r: number, color: string, id?: string) {
+    const a = (u - ox) * zoom,
+      b = (v - oz) * zoom;
+    c.beginPath();
+    c.arc(a, b, r, 0, PI * 2);
+    c.fillStyle = color;
+    c.fill();
+    c.strokeStyle = "#253850";
+    c.lineWidth = 1.5;
+    c.stroke();
+    if (id) hit.push({ a, b, id });
+  }
+  function label(name: string, u: number, v: number, dx = 0, dy = -18) {
+    const a = (u - ox) * zoom + dx,
+      b = (v - oz) * zoom + dy;
+    c.lineJoin = "round";
+    c.textAlign = "center";
+    c.font = deep ? "bold 22px serif" : "bold 18px serif";
+    c.strokeStyle = "#203750";
+    c.lineWidth = 4;
+    c.fillStyle = "#fff4d9";
+    c.strokeText(name, a, b);
+    c.fillText(name, a, b);
+  }
+  const here = route.sites.filter((s) => s.at.layer === layer);
+  c.save();
+  c.setLineDash([5, 4]);
+  c.lineWidth = 2.5;
+  c.strokeStyle = layer === "L0" ? "#764144b0" : "#ffda8e";
+  c.beginPath();
+  for (const s of here) c.lineTo(s.x, s.z);
+  c.stroke();
+  c.restore();
+  stars.forEach(
+    (p) => p && starLayer(p) === layer && dot(p[0], p[1], 3.5, "#ffe57c"),
+  );
+  for (const s of here)
+    dot(
+      s.x,
+      s.z,
+      s === route.next ? 7 : 4,
+      route.seen(s) ? "#74ffec" : "#ff9976",
+      s === route.sites.at(-1) ? "toCourt" : undefined,
+    );
+  sites.forEach(([name, a, b], i) => {
+    if (siteLayers[i] !== layer) return;
+    dot(a, b, 8, open.includes(i) ? "#79f6fc" : "white", "site-" + i);
+    const [dx, dy] = [
+      [-51, 17],
+      [-47, -10],
+      [0, -18],
+      [-51, -12],
+      [0, 24],
+      [33, -16],
+      [37, 26],
+    ][i];
+    label(name, a, b, dx, dy);
+  });
+  for (const m of active(layer, world)) {
+    dot(m.at.x, m.at.z, 7, lit(world, m) ? "#56ffe6" : "#dac6f4", m.id);
+    const right =
+      m.at.x > 140 || deep || m.at.x === -144 || (m.at.x > 65 && m.at.x < 120);
+    if (m.id.endsWith(".zenith")) label(m.title, m.at.x, m.at.z, 38, 26);
+    else if (m.id.endsWith(".pier")) label(m.title, m.at.x, m.at.z, -56, 8);
+    else
+      label(
+        m.title,
+        m.at.x,
+        m.at.z,
+        deep ? 112 : right ? 53 : -50,
+        deep ? 6 : m.at.z > 95 ? 24 : 6,
+      );
+  }
+  if (layer === "L+2") {
+    label("天弦星庭", 130, -233, -52, 5);
+    label("云舟", 149, -208, -12, 42);
+  }
+  if (layer === "L+1") label("渡风台", -72, -86);
+  if (layer === "L-1") {
+    label("南 · 银月林", mineX, -40, -109, 4);
+    label("沉钟遗迹", mineX, -101, -111, 5);
+    label("北 · 夜镜地湖", mineX, -123, 111, 4);
+  }
+  if (layer === "L-2") {
+    label("水下石幕", mineX, -168, -112, 4);
+    label("南 · 回矿道", mineX, -129, -103, 5);
+  }
+  if (current === layer) dot(x, z, 5, "#ff623f");
+  label("N", ox, oz, -231, -218);
+  canvas.onclick = (e) => {
+    const b = canvas.getBoundingClientRect(),
+      a = ((e.clientX - b.x) * 510) / b.width - 255,
+      v = ((e.clientY - b.y) * 510) / b.height - 255;
+    const dist = (t: (typeof hit)[number]) => Math.hypot(t.a - a, t.b - v);
+    const nearest = hit.sort((q, t) => dist(q) - dist(t))[0];
+    if (nearest && dist(nearest) < 21)
+      document.getElementById(nearest.id)?.click();
+  };
+  return canvas;
 }

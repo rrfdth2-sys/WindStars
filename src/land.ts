@@ -1,8 +1,12 @@
-import {lodge,mouth,lane} from "./world/strata";
+import { lodge, mouth, lane } from "./world/strata";
 import { plots } from "./core/protocol";
 import * as T from "three";
 export const { sin, cos, exp, hypot, abs, max, min, PI } = Math;
 let seed = 287;
+// Downstream landmarks retain the stream position after the original S2 canopy pass.
+export function beginLandmarks() {
+  seed = 644850898;
+}
 export const rand = () =>
   (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296;
 export const clamp = (n: number, l = 0, h = 1) => min(h, max(l, n));
@@ -52,12 +56,16 @@ function rawHeight(x: number, z: number) {
   );
 }
 // Permanent surveyed plots. The same footprint remains when an inn is uninstalled.
-const lots = [...plots.values(),lodge];
+const lots = [...plots.values(), lodge];
 export function reserved(x: number, z: number, pad = 0, legacy = false) {
-  if(!legacy && lane(x,z)<1.52+pad)return true;
-  if(!legacy && abs(x+144)<3.5+pad && z< -21 && z> -57)return true;
+  if (!legacy && lane(x, z) < 1.52 + pad) return true;
+  if (!legacy && abs(x + 144) < 3.5 + pad && z < -21 && z > -57) return true;
   for (const lot of lots)
-    if ((lot!==lodge || !legacy) && abs(x - lot.x) < 7.4 + pad && abs(z - lot.z - 0.8) < 7.1 + pad)
+    if (
+      (lot !== lodge || !legacy) &&
+      abs(x - lot.x) < 7.4 + pad &&
+      abs(z - lot.z - 0.8) < 7.1 + pad
+    )
       return true;
   return false;
 }
@@ -83,11 +91,11 @@ export function height(x: number, z: number, legacy = false) {
     h = h * cross + (1 - cross) * (-2.45 + 6.55 * clamp((bank - 5) / 11));
   const grotto = clamp((hypot(x + 144, z + 25) - 7) / 7);
   h = grotto * h + (1 - grotto) * 8.3;
-  const rim=clamp((max(abs(x+144)-4,abs(z+47)-10))/3);
-  if(!legacy)h = rim*h+(1-rim)*8.3;
+  const rim = clamp(max(abs(x + 144) - 4, abs(z + 47) - 10) / 3);
+  if (!legacy) h = rim * h + (1 - rim) * 8.3;
   if (z > 76 && x > 3)
     for (const lot of lots) {
-      if(legacy&&lot===lodge)continue;
+      if (legacy && lot === lodge) continue;
       const d = max(abs(x - lot.x) - 7, abs(z - lot.z - 1) - 7);
       if (d < 5) {
         const k = clamp(d / 5);
@@ -146,7 +154,7 @@ export const color = (x: number, z: number, y: number) => {
   return c
     .lerp(
       new T.Color(0xedd69c),
-      clamp(max(1.4 - y * 0.58, (1.95 - min(lane(x,z),path(x, z))) * 0.87)),
+      clamp(max(1.4 - y * 0.58, (1.95 - min(lane(x, z), path(x, z))) * 0.87)),
     )
     .multiplyScalar(0.91 + rand() * 0.15);
 };
@@ -178,12 +186,13 @@ export function terrain(scene: T.Scene) {
         cols.push(...c.toArray());
       }
       g.setAttribute("color", new T.Float32BufferAttribute(cols, 3));
-      const cut = i===-3 && (j===-1||j===-2);
-      if(cut){
-        const faces:number[]=[];
-        for(let k=0;k<g.index!.count;k+=6){
-          const a=g.index!.getX(k);
-          if(!mouth(p.getX(a)+.5,p.getZ(a)+.5))for(let n=0;n<6;n++)faces.push(g.index!.getX(k+n));
+      const cut = i === -3 && (j === -1 || j === -2);
+      if (cut) {
+        const faces: number[] = [];
+        for (let k = 0; k < g.index!.count; k += 6) {
+          const a = g.index!.getX(k);
+          if (!mouth(p.getX(a) + 0.5, p.getZ(a) + 0.5))
+            for (let n = 0; n < 6; n++) faces.push(g.index!.getX(k + n));
         }
         g.setIndex(faces);
       }
@@ -224,7 +233,7 @@ export function terrain(scene: T.Scene) {
       const far = new T.BufferGeometry();
       for (let key of ["position", "normal", "color"])
         far.setAttribute(key, g.getAttribute(key));
-      far.setIndex(cut?g.index:indices);
+      far.setIndex(cut ? g.index : indices);
       const tile = new T.LOD();
       tile.position.set(i * 52 + 26, 0, j * 52 + 26);
       let simple = new T.Mesh(far, m.material);

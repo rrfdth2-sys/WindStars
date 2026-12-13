@@ -1,8 +1,8 @@
 # WindStars · 项目进度总账
-核对日期：2026-12-12（北京时间）。项目管理快照；不是所有 AI 本地工作树的实时视图。每个已完成状态均限定验收层级。
+核对日期：2026-12-13（北京时间）。项目管理快照；不是所有 AI 本地工作树的实时视图。每个已完成状态均限定验收层级。
 ## 当前决策
 - 原创二次元日式幻想3D观景、自由探索优先：自然风景、建筑、植被、光影、天气、动作/飞行、摄影与轻量探索。暂不扩展复杂战斗、经济、背包、角色养成或强制主线。
-- Codex 已在独立分支 feature/exploration-route 继承 C02@8ab8ca3，未合并到 develop。其他本地工作树状态 UNKNOWN。
+- Codex 在 feature/s2-strata 继承 88113ee 与 C02@8ab8ca3，未合并到 develop。其他本地工作树状态 UNKNOWN。
 - 不为候选数量而扩展范围。目标是精修出生点周边约200米并形成村庄、森林、山顶、天空岛的探索路线；V0.3.1 风景探索体验版仅为建议交付名，非正式发行。
 - 用户明确要求：符合游戏风格才使用，不符合则不用，不强行融合已购入/下载/入库素材。具体资产准入规则见 CODEX_START_HERE.md；候选库存不等于运行时选用清单。
 ## 基线和阶段
@@ -12,11 +12,11 @@
 | S0 导入 | 有既有验证记录，待合并 | PR #1；feature/import-v03-workspace@a7f7919c1f16086a45252aed6fc29b8885025317 | 审核与S1共同历史 |
 | S1 更新、存档、云岭驿站 | 既有A01–A06浏览器PASS，真机NOT RUN，待合并 | PR #2；feature/worldcore-content@b3f920dd5286b533e8164195d06459fb7ce1522a；该分支docs/ACCEPTANCE.md、checks/ | 优先作候选适配基线，复验后决定合并 |
 | 另一路WorldCore | 稳定区域/ID候选，有历史测试；与S1分叉 | feature/v03-world-core@672cc45eedeacd1368763af9e2dbbaad56614d40 | Codex比较重叠和有效差异；不双重实现 |
-| S2 立体空间 | 听风楼、月脉、地湖、云舟与五层地图已实测 | feature/s2-strata@e2b2e02，tests/strata.mjs | 补远景遮挡和全图素材回归 |
-| S3 美术、动画 | 已接入 Nature 与 Village 共 13 款 CC0 模型 | tools/scenery.py、tests/collection.mjs | 继续全图替换与风格核验 |
+| S2 立体空间 | 阶段可玩，五层连通、地图、地湖、云舟与跨包存档通过 | feature/s2-strata，checks/strata/ | 保留七站基座 88113ee，待真机验收 |
+| S3 美术、动画 | 15 款 CC0 模型接入，树冠与法线改形、全图材质着色、C01 动作沿用 | tools/scenery.py、src/world/plots.json、tests/collection.mjs | 实机观察阴影、植被与切换距离 |
 | S4 天气、光照 | 候选阶段，游戏验收NOT RUN | G01 / 后续环境模块 | 单一时间天气状态与渲染循环 |
 | S5 高级渲染、性能 | 未确认完成 | 原总任务书 | 能力检测、降级、真机测量 |
-| S6 打包与发行 | S2 测试 APK 版本码 4，v2/v3 验签通过，与 S1 同证书 | feature/exploration-route，checks/s2.md | 安卓真机覆盖安装 NOT RUN，未正式发行 |
+| S6 打包与发行 | 0.3.1 测试 APK 版本码 5，v2/v3 同证书通过 | android/AndroidManifest.xml，checks/strata/ | 未实机覆盖安装，未正式发行 |
 ## 并行任务与资源进度
 | ID | 负责人 | 当前状态 | 证据 / 位置 | 下一步 |
 |---|---|---|---|---|
@@ -34,15 +34,15 @@
 | C01 动作/IK | Claude / Codex | WingRig 接入单根翼骨，C02 游泳相位与侧倾，保留原 IK 和 Mixer | src/animation/wings.ts、src/character.ts | 接地与翼膜仍需美术复审 |
 | D01 空间模块 | DeepSeek | 暂无经核实交付；不优先使用 | 旧并行任务书 | 先核对现有S1建筑，不重造 |
 | TA 参考 | 技术美术 | 已入库参考；未适配 | AI Resources ZIP/TA_Reference | 许可逐项确认，按WebGL移植 |
-| A01 Nature | 管理AI | glTF Release 已核实存在 | asset-quaternius-nature-gltf-e471872c817b；43,347,603 bytes；CC0 | 只选需要的模型，授权/运行时/手机复验NOT RUN |
-| A02 Village | 管理AI | Release已核实上传；原始ZIP及375文件内容校验PASS | asset-quaternius-medieval-village-gltf-e60dea67c10f；55,889,551 bytes；176模型 | 仅按需加载，渲染/碰撞/真机NOT RUN |
+| A01 Nature | 管理AI / Codex | Nature 原包 SHA、CRC、CC0 核验，11 款网格接入 | docs/SCENERY.md，checks/strata/geometry.txt | 后续优先复用既有资产 |
+| A02 Village | 管理AI / Codex | Village 原包 SHA、CRC、CC0 核验，4 款场景物件接入 | docs/SCENERY.md，checks/strata/styles.txt | 保留原门、楼梯和永久建筑 |
 | PM 自动入库 | 管理AI | 第三次云端发布PASS，已核实Release及附件 | 99d3304；runs/48992591129 | 后续使用原始ZIP哈希和已审核内容摘要；不重复下载 |
 | A03 音效素材 | 管理AI | 复跑成功；3/4候选下载（森林、草/石脚步、木脚步），雨声超600秒审查上限拒绝；全部待试听 | run 48994400160 / artifact 16624719296；docs/AUDIO_ASSET_REVIEW.md | 更换或审查长雨声来源；试听、解包/预算/授权验证后才正式发布 |
 | C02 运动物理 | 管理AI / Codex | 继承 8ab8ca3，俯冲惯性回归已修复，19数学、5真实物理、41桌面 PASS | src/game.ts、src/traversal/ | 安卓实机 NOT RUN |
 ## 当前执行顺序
-1. Codex 已核对 S1 和 C02，完成首条七站路线。恢复先看 feature/exploration-route 的 DEVELOPMENT_PROGRESS.md 与 checks/s2.md，再按需读源码。
-2. 优先真机复验路线、触控及 S1 存档覆盖升级。继续石廊纵深和环境美术。G02、F01 Gameplay 仍未确认，保留合成音乐。
-3. 保留单一物理、动画、渲染与存档宿主。软件渲染不用于推断手机性能。
+1. 保留七站可玩基座。恢复先看 feature/s2-strata 的 DEVELOPMENT_PROGRESS.md、checks/strata.md、docs/SCENERY.md。
+2. 核对同证书安卓安装、备份与导入、触控深潜和登船、镜头和低档树冠。仅按需调用已核验资源，缺少匹配资源再补做。
+3. 保留单一 WorldCore、Rapier、动画、渲染和存档宿主。持续更新地图。NPC、剧情和全面性能优化后置。
 ## 断点更新规则（每次任务完成或中断）
 每完成一轮规划、模块交付、阶段验收或任务中断时备份；更新对应任务行，不堆叠重复历史。必要的历史证据放所属分支进度文档或测试目录；本总账只保存简明状态与链接。记录日期、负责人、任务ID、实际工作分支和Commit SHA、完成项、变更文件、真实命令及PASS/FAIL/NOT RUN、阻塞、下一条可执行动作、资源路径/依赖。任何一方未提交的本地任务状态标UNKNOWN；不要推断其完成，也不要覆盖他人代码。写入前读取当前版本，写入后读回核验。若无写权限，输出精简交接记录供用户转交。
 ## 新窗口最短恢复指令

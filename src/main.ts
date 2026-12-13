@@ -1,6 +1,6 @@
 /// <reference types="vite/client" />
-import {depthRegion,pool} from "./world/strata";
-import {scenery} from "./world/scenery";
+import { depthRegion, pool } from "./world/strata";
+import { scenery } from "./world/scenery";
 import { starCourt } from "./world/starCourt";
 import { pilgrimage } from "./exploration/pilgrimage";
 import { guideLines } from "./exploration/guides";
@@ -14,6 +14,7 @@ import { undergrowth } from "./eco";
 import { batch } from "./batch";
 import * as T from "three";
 import {
+  beginLandmarks,
   terrain,
   ground,
   floor,
@@ -28,7 +29,7 @@ import {
   sin,
   rand,
 } from "./land";
-import { nature, meadow, blockers } from "./nature";
+import { meadow, blockers } from "./nature";
 import { Character } from "./character";
 import { Resources } from "./assets";
 import { Adventure } from "./game";
@@ -37,8 +38,8 @@ import { valley } from "./valley";
 import { Grade, paintWorld } from "./render";
 import { atmosphere } from "./sky";
 import { monuments, mesh, group, V, glow, gold, blur } from "./art";
-import {LAYERS,type Layer} from "./core/protocol";
-import { el, radar, atlas, siteLayers,layerNames } from "./map";
+import { LAYERS, type Layer } from "./core/protocol";
+import { el, radar, atlas, siteLayers, layerNames } from "./map";
 import { surface } from "./sound/valley";
 import { start, sound, chime } from "./audio";
 const packs = new UpdateManager();
@@ -109,16 +110,23 @@ async function boot() {
   renderer.info.autoReset = false;
   const terrainQuality = terrain(scene);
   terrainQuality(quality);
-  const lod = nature(scene);
+  beginLandmarks();
   const range = peaks(scene);
   const eco = undergrowth(scene);
   const grass = meadow(scene),
     landmarks = monuments(scene);
-  const zone = valley(scene, phys, assets.house.scene, assets.far.scene);
+  const zone = valley(
+    scene,
+    phys,
+    assets.house.scene,
+    assets.far.scene,
+    assets.scenery.scene,
+  );
   const world = new WorldCore(
     scene,
     phys,
     assets.house.scene,
+    assets.scenery.scene,
     packs.regions,
     book.data,
     toast,
@@ -127,7 +135,7 @@ async function boot() {
   const court = starCourt(scene, phys);
   const gateId = "windstars.base.moon.open";
   if (book.data.visits.includes(gateId)) zone.unlock();
-  scenery(scene,phys,assets.scenery.scene);
+  const lod = scenery(scene, phys, assets.scenery.scene);
   batch(scene);
   paintWorld(scene, assets.paint);
   // Cull local lights and decorative effects independently of landmark silhouettes.
@@ -342,7 +350,7 @@ async function boot() {
     const pos = world.restore(book.data.position);
     if (pos) {
       yaw = book.data.position.yaw;
-      game.warp(pos.x, pos.y-(pool(pos) ? .058:0), pos.z, -yaw);
+      game.warp(pos.x, pos.y - (pool(pos) ? 0.058 : 0), pos.z, -yaw);
     } else {
       startNotice = "存档位置不可用，已返回风语草原 · 探索进度保留";
       game.warp(0, ground(0, 115), 115, 0);
@@ -388,113 +396,136 @@ async function boot() {
     keys.clear();
     el("options").hidden = true;
     el("journey").hidden = false;
-    const current=world.layer(p);
-    el("title").textContent = "所在 · "+current+" · "+Math.round(p.y)+" m";
-    const nav=el("layerNav");
-    nav.hidden=false;
-    function draw(layer:Layer){
-    nav.replaceChildren();
-    for(const id of LAYERS){
-      const tab=document.createElement("button");
-      tab.dataset.layer=id;
-      tab.textContent=id+" "+layerNames[id];
-      tab.setAttribute("aria-pressed",String(id===layer));
-      tab.onclick=()=>draw(id);
-      nav.append(tab);
-    }
-    const locate=document.createElement("button");
-    locate.id="locate";locate.textContent="◎ 当前";
-    locate.onclick=()=>draw(current);
-    nav.append(locate);
-    el("journey").replaceChildren(atlas(p.x, p.z, points, open, route,layer,world,current));
-    const list=document.createElement("div");list.id="destinations";
-    el("journey").append(list);
-    sites.forEach(([name, x, z], i) => {
-      if(siteLayers[i]!==layer)return;
-      let b = document.createElement("button");
-      b.id="site-"+i;
-      b.disabled = !open.includes(i);
-      b.innerHTML =
-        "<span>✧　" +
-        name +
-        "</span><span>" +
-        (b.disabled ? "未解锁 · " : "传送 · ") +
-        Math.round(hypot(p.x - x, p.z - z)) +
-        " m</span>";
-      b.onclick = () => {
-        yaw = i === 2 || i === 5 ? 0 : i ? Math.atan2(-x, z) : 0;
-        pitch = i === 3 ? 0.43 : i === 2 ? -0.08 : i ? 0.26 : 0.115;
-        game.warp(x, i === 2 ? 36 : ground(x, z), z, -yaw);
-        dialog.close();
-        toast(name);
+    const current = world.layer(p);
+    el("title").textContent =
+      "所在 · " + current + " · " + Math.round(p.y) + " m";
+    const nav = el("layerNav");
+    nav.hidden = false;
+    function draw(layer: Layer) {
+      nav.replaceChildren();
+      for (const id of LAYERS) {
+        const tab = document.createElement("button");
+        tab.dataset.layer = id;
+        tab.textContent = id + " " + layerNames[id];
+        tab.setAttribute("aria-pressed", String(id === layer));
+        tab.onclick = () => draw(id);
+        nav.append(tab);
+      }
+      const locate = document.createElement("button");
+      locate.id = "locate";
+      locate.textContent = "◎ 当前";
+      locate.onclick = () => draw(current);
+      nav.append(locate);
+      el("journey").replaceChildren(
+        atlas(p.x, p.z, points, open, route, layer, world, current),
+      );
+      const list = document.createElement("div");
+      list.id = "destinations";
+      el("journey").append(list);
+      sites.forEach(([name, x, z], i) => {
+        if (siteLayers[i] !== layer) return;
+        let b = document.createElement("button");
+        b.id = "site-" + i;
+        b.disabled = !open.includes(i);
+        b.innerHTML =
+          "<span>✧　" +
+          name +
+          "</span><span>" +
+          (b.disabled ? "未解锁 · " : "传送 · ") +
+          Math.round(hypot(p.x - x, p.z - z)) +
+          " m</span>";
+        b.onclick = () => {
+          yaw = i === 2 || i === 5 ? 0 : i ? Math.atan2(-x, z) : 0;
+          pitch = i === 3 ? 0.43 : i === 2 ? -0.08 : i ? 0.26 : 0.115;
+          game.warp(x, i === 2 ? 36 : ground(x, z), z, -yaw);
+          dialog.close();
+          toast(name);
+        };
+        list.append(b);
+      });
+      for (const marker of world.markers) {
+        if (marker.layer !== layer) continue;
+        const b = document.createElement("button");
+        b.id = marker.id;
+        b.disabled = !book.data.visits.includes(marker.id);
+        const name = document.createElement("span"),
+          status = document.createElement("span");
+        name.textContent = "◇　" + marker.title;
+        status.textContent =
+          (b.disabled ? "未探索" : "传送") +
+          " · " +
+          Math.round(marker.at.y) +
+          " m";
+        b.append(name, status);
+        b.onclick = () => {
+          const a = marker.at;
+          const dest = world.restore(world.locate(a, 0));
+          if (!dest) {
+            toast("落点被阻挡，请稍后再试");
+            return;
+          }
+          yaw = 0;
+          pitch = 0.12;
+          game.warp(dest.x, dest.y, dest.z, 0);
+          dialog.close();
+          toast(marker.title);
+        };
+        list.append(b);
+      }
+      for (const point of world.points) {
+        if (point.layer !== layer) continue;
+        const b = document.createElement("button");
+        b.id = point.id;
+        b.textContent = "✦　" + point.title + "　" + point.layer;
+        b.onclick = () => travel(point);
+        list.append(b);
+      }
+      const card = document.createElement("section");
+      card.id = "trailCard";
+      const next = route.next;
+      const index = next ? route.sites.indexOf(next) : route.sites.length;
+      const hint =
+        index === 0
+          ? "向东北到青瓦茶棚西侧。按 R 或点龙翼起飞，按住跳跃上升，按住奔跑下降。"
+          : route.sites[index - 1].hint;
+      card.textContent =
+        "✧ 循星之旅　" +
+        route.count +
+        " / " +
+        route.sites.length +
+        "　" +
+        (next ? next.name + " · " : "") +
+        hint +
+        "　初次抵达各站可为龙翼充能。";
+      const arrival = route.sites.at(-1)!;
+      const tip = {
+        L0: "穿过银月门，沿幽蓝花径向北行至矿口。流灯古镇东南的听风楼可登楼。",
+        "L-1": "沿铜轨北行穿过晶厅和石柱遗迹，顺斜坡下到夜镜地湖。向南回地表。",
+        "L-2": "到石幕前按住潜水或 Shift，穿过石幕后松开上浮。向南原路返回。",
+        "L+1": "星落山巅向东可走听云栈道。向北升至 105 米可抵达云栈渡口。",
+        "L+2":
+          "云栈渡口向北过悬桥，向东登舟。走上甲板点按交互或按 F 启航，空船可在岸边召回。",
       };
-      list.append(b);
-    });
-    for(const marker of world.markers){
-       if(marker.layer!==layer)continue;
-       const b=document.createElement("button");
-       b.id=marker.id;
-       b.disabled=!book.data.visits.includes(marker.id);
-       const name=document.createElement("span"),status=document.createElement("span");
-       name.textContent="◇　"+marker.title;
-       status.textContent=(b.disabled?"未探索":"传送")+" · "+Math.round(marker.at.y)+" m";
-       b.append(name,status);
-       b.onclick=()=>{
-         const a=marker.at;
-         const dest=world.restore(world.locate(a,0));
-         if(!dest){toast("落点被阻挡，请稍后再试");return}
-         yaw=0;pitch=.12;
-         game.warp(dest.x,dest.y,dest.z,0);
-         dialog.close();toast(marker.title);
-       };
-       list.append(b);
-    }
-    for (const point of world.points) {
-      if(point.layer!==layer)continue;
-      const b = document.createElement("button");
-      b.id=point.id;
-      b.textContent = "✦　" + point.title + "　" + point.layer;
-      b.onclick = () => travel(point);
-      list.append(b);
-    }
-    const card = document.createElement("section");
-    card.id = "trailCard";
-    const next = route.next;
-    const index = next ? route.sites.indexOf(next) : route.sites.length;
-    const hint =
-      index === 0
-        ? "向东北到青瓦茶棚西侧。按 R 或点龙翼起飞，按住跳跃上升，按住奔跑下降。"
-        : route.sites[index - 1].hint;
-    card.textContent =
-      "✧ 循星之旅　" +
-      route.count +
-      " / " +
-      route.sites.length +
-      "　" +
-      (next ? next.name + " · " : "") +
-      hint +
-      "　初次抵达各站可为龙翼充能。";
-    const arrival = route.sites.at(-1)!;
-    const tip={"L0":"穿过银月门，沿幽蓝花径向北行至矿口。流灯古镇东南的听风楼可登楼。","L-1":"沿铜轨北行穿过晶厅和石柱遗迹，顺斜坡下到夜镜地湖。向南回地表。","L-2":"到石幕前按住潜水或 Shift，穿过石幕后松开上浮。向南原路返回。","L+1":"星落山巅向东可走听云栈道。向北升至 105 米可抵达云栈渡口。","L+2":"云栈渡口向北过悬桥，向东登舟。走上甲板点按交互或按 F 启航，空船可在岸边召回。"};
-    card.textContent=tip[layer]+(layer==="L0"?"　"+card.textContent:"");
-    if (layer==="L+2"&&route.seen(arrival)) {
-      const b = document.createElement("button");
-      b.id = "toCourt";
-      b.textContent = "传送至天弦星庭　L+2";
-      b.onclick = () => {
-        yaw = 0;
-        pitch = 0.065;
-        game.warp(arrival.x, arrival.y, arrival.z + 3, 0);
-        dialog.close();
-      };
-      list.append(b);
-    }
-    el("journey").append(card);
-    el("journey").insertAdjacentHTML(
-      "beforeend",
-      "<p>红点为当前位置，金点为星光。靠近地点落地解锁，青色标记可以传送。</p>",
-    );
-    dialog.scrollTop=0;
+      card.textContent =
+        tip[layer] + (layer === "L0" ? "　" + card.textContent : "");
+      if (layer === "L+2" && route.seen(arrival)) {
+        const b = document.createElement("button");
+        b.id = "toCourt";
+        b.textContent = "传送至天弦星庭　L+2";
+        b.onclick = () => {
+          yaw = 0;
+          pitch = 0.065;
+          game.warp(arrival.x, arrival.y, arrival.z + 3, 0);
+          dialog.close();
+        };
+        list.append(b);
+      }
+      el("journey").append(card);
+      el("journey").insertAdjacentHTML(
+        "beforeend",
+        "<p>红点为当前位置，金点为星光。靠近地点落地解锁，青色标记可以传送。</p>",
+      );
+      dialog.scrollTop = 0;
     }
     draw(current);
     dialog.showModal();
@@ -504,7 +535,7 @@ async function boot() {
     keys.clear();
     el("options").hidden = false;
     el("journey").hidden = true;
-    el("layerNav").hidden=true;
+    el("layerNav").hidden = true;
     el("title").textContent = "世界设置";
     input("sun").value = String(hour);
     dialog.showModal();
@@ -531,7 +562,8 @@ async function boot() {
     lens = !lens;
     document.body.classList.toggle("lens", lens);
     free.copy(camera.position);
-    el("run").textContent = game.swim&&pool(p)?"潜水":lens ? "下降" : "奔跑";
+    el("run").textContent =
+      game.swim && pool(p) ? "潜水" : lens ? "下降" : "奔跑";
     el("jump").textContent = lens ? "升" : "跃";
     up = down = false;
   }
@@ -690,7 +722,11 @@ async function boot() {
       free.y += dt * 10 * ((up ? 1 : key("Space")) - Number(run));
       free.x = clamp(free.x, -248, 248);
       free.z = clamp(free.z, -248, 248);
-      free.y=clamp(free.y,depthRegion(p)? -32.7:ground(free.x, free.z)+1,165);
+      free.y = clamp(
+        free.y,
+        depthRegion(p) ? -32.7 : ground(free.x, free.z) + 1,
+        165,
+      );
       return;
     }
     game.tick(dir, run, up || !!key("Space"), yaw);
@@ -780,7 +816,7 @@ async function boot() {
     if (range < 1.18) camera.layers.disable(1);
     else camera.layers.enable(1);
     camera.position.copy(target).addScaledVector(back, range);
-    if(!depthRegion(p))camera.position.y = Math.max(0.23, camera.position.y);
+    if (!depthRegion(p)) camera.position.y = Math.max(0.23, camera.position.y);
     camera.lookAt(target);
     if (input("shake").checked)
       camera.rotation.z += sin(t * 89) * game.shake * 0.057;
@@ -867,10 +903,12 @@ async function boot() {
       node.visible =
         pos.distanceToSquared(camera.position) <
         (range * (quality === 0 ? 1 : 1.7)) ** 2;
-    const underground=!!depthRegion(p);
+    const underground = !!depthRegion(p);
     // The decorative far-mountain skirts extend down to -24 m at the NW vault.
-    range.forEach((m, i) => (m.visible = !underground && (i === 0 || quality >= i)));
-    lod(camera, quality);
+    range.forEach(
+      (m, i) => (m.visible = !underground && (i === 0 || quality >= i)),
+    );
+    lod(camera, quality, underground);
     hero.update(
       dialog.open ? 0 : dt,
       t,
@@ -884,8 +922,8 @@ async function boot() {
     zone.tick(t, dt);
     court(t);
     landmarks.animate(t, game.mill > 0 ? dt : 0);
-    sky.update(camera, lens ? free : p, hour, underground?0:weather, t);
-    world.cavern(t,p,camera);
+    sky.update(camera, lens ? free : p, hour, underground ? 0 : weather, t);
+    world.cavern(t, p, camera);
     eco(camera.position.x, camera.position.z, quality);
     grass(camera.position.x, camera.position.z, quality);
     stars.forEach((m, i) => {
@@ -968,13 +1006,15 @@ async function boot() {
       el("name").textContent =
         world.label(p) || (inCourt ? "天弦星庭" : sites[region][0]);
       const next = route.next;
-      el("route").textContent = underground ? "✧ 向北深入 · 向南返回银月林" : next
-        ? "✧ " +
-          next.name +
-          (next.y - p.y > 5 ? " ↑ " : p.y - next.y > 5 ? " ↓ " : "　") +
-          Math.round(Math.hypot(next.x - p.x, next.z - p.z, next.y - p.y)) +
-          " m"
-        : "✧ 循星之旅 · 已完成";
+      el("route").textContent = underground
+        ? "✧ 向北深入 · 向南返回银月林"
+        : next
+          ? "✧ " +
+            next.name +
+            (next.y - p.y > 5 ? " ↑ " : p.y - next.y > 5 ? " ↓ " : "　") +
+            Math.round(Math.hypot(next.x - p.x, next.z - p.z, next.y - p.y)) +
+            " m"
+          : "✧ 循星之旅 · 已完成";
       el("en").textContent = world.layer(p) + "  ·  " + Math.round(p.y) + " m";
       el("read").textContent = el("hour").textContent = [
         Math.floor(hour),
@@ -995,8 +1035,16 @@ async function boot() {
       e.querySelector("strong")!.textContent =
         n > 0 ? n.toFixed(1) : k === "R" && game.fly ? "收翼" : "";
     }
-    el("run").textContent = game.swim&&pool(p)?"潜水":lens ? "下降" : game.fly ? "俯冲" : "奔跑";
-    el("jump").textContent = lens || game.fly || (game.swim&&!!pool(p)) ? "升" : "跃";
+    el("run").textContent =
+      game.swim && pool(p)
+        ? "潜水"
+        : lens
+          ? "下降"
+          : game.fly
+            ? "俯冲"
+            : "奔跑";
+    el("jump").textContent =
+      lens || game.fly || (game.swim && !!pool(p)) ? "升" : "跃";
     const inter = el("context");
     let near =
       game.valley.gate.position.distanceTo(p) < 8 && !game.valley.opened
@@ -1006,11 +1054,14 @@ async function boot() {
           : phys.props.some((o) => p.distanceTo(o.mesh.position) < 3.5)
             ? "推动物件"
             : "";
-    const diveHint=underground&&p.z<-146&&p.z>-190;
+    const diveHint = underground && p.z < -146 && p.z > -190;
     near = world.interact(p)?.prompt || near;
     inter.textContent = near ? (mobile ? "点按 ◇  " : "F　") + near : "";
-    if(diveHint) inter.textContent=mobile?"按住潜水穿过石幕 · 松开上浮":"按住 Shift 潜过石幕 · 松开上浮";
-    inter.hidden = !near&&!diveHint;
+    if (diveHint)
+      inter.textContent = mobile
+        ? "按住潜水穿过石幕 · 松开上浮"
+        : "按住 Shift 潜过石幕 · 松开上浮";
+    inter.hidden = !near && !diveHint;
     el("perf").hidden = !input("meter").checked;
     sky.reflect(
       renderer,

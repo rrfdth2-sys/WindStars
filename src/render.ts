@@ -17,11 +17,29 @@ export function paintWorld(scene: T.Scene, brush: T.Texture) {
     )
       return;
     seen.add(m);
+    const mineral = /^(PathRocks|Rocks)$/.test(m.name);
+    const timber = /^(MI_WoodTrim|Bark_)/.test(m.name);
+    const finish = mineral ? "stone" : timber ? "cedar" : "";
     const hook = m.onBeforeCompile.bind(m);
     const key = m.customProgramCacheKey();
-    m.customProgramCacheKey = () => key + "-pigment";
+    m.customProgramCacheKey = () => key + "-pigment" + finish;
     m.onBeforeCompile = (s, r) => {
       hook(s, r);
+      if (finish) {
+        const tones = mineral
+          ? "vec3(.065,.096,.17),vec3(.49,.55,.63)"
+          : "vec3(.09,.032,.052),vec3(.68,.335,.145)";
+        s.fragmentShader = s.fragmentShader.replace(
+          "#include <map_fragment>",
+          `
+           #include <map_fragment>
+           float grain=dot(diffuseColor.rgb,vec3(.28,.61,.11));
+           float wash=.5*smoothstep(.025,.21,grain)+.24*smoothstep(.1,.32,grain)+.26*smoothstep(.3,.62,grain);
+           vec3 stain=mix(${tones},wash);
+           diffuseColor.rgb=mix(diffuseColor.rgb,stain,.61);
+        `,
+        );
+      }
       Object.assign(s.uniforms, {
         brush: { value: brush },
         uClock: time,

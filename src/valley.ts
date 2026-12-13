@@ -8,6 +8,7 @@ export function valley(
   physics: Physics,
   house: T.Group,
   far: T.Group,
+  collection:T.Group,
 ) {
   const wood = 0x774f3f,
     stone = 0xc8bc9f;
@@ -154,31 +155,22 @@ export function valley(
       let o = group(scene, x + k * 1.36, height(x + k * 1.36, z) + 0.93, z);
       o.userData.dynamic = true;
       if (k === 0) {
-        mesh(o, new T.BoxGeometry(0.92, 0.92, 0.92), 0xaf7043);
-        for (let a of [-1, 1])
-          for (let b of [-1, 1]) {
-            mesh(
-              o,
-              new T.BoxGeometry(0.1, 0.95, 0.11),
-              wood,
-              0.413 * a,
-              0,
-              0.414 * b,
-            );
-            mesh(
-              o,
-              new T.BoxGeometry(0.95, 0.1, 0.11),
-              wood,
-              0,
-              0.412 * a,
-              0.416 * b,
-            );
-          }
+        const crate=collection.getObjectByName("Prop_Crate")!.clone();
+        crate.position.y=-.46;
+        crate.scale.setScalar(.86);
+        crate.castShadow=crate.receiveShadow=true;
+        o.add(crate);
       } else if (k === 1) {
         cyl(o, 0x91593c, 0, 0, 0, 0.42, 0.42, 1.17, 16);
         for (let y of [-0.46, 0, 0.46])
           cyl(o, 0x3c4851, 0, y, 0, 0.44, 0.44, 0.083, 16);
-      } else mesh(o, new T.DodecahedronGeometry(0.46, 1), 0x797f80);
+      } else {
+        const stone=collection.getObjectByName("Rock_Medium_1")!.clone();
+        stone.position.y=-.34;
+        stone.scale.set(.26,.38,.26);
+        stone.castShadow=stone.receiveShadow=true;
+        o.add(stone);
+      }
       physics.addProp(o, k);
     }
   }

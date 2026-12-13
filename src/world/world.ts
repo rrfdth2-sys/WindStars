@@ -1,4 +1,4 @@
-import {skyPass,ridgeY} from "./ferry";
+import { skyPass, ridgeY } from "./ferry";
 import { depthRegion, below, belowIds, lodge, homeId, pool } from "./strata";
 import { caverns } from "./caverns";
 import * as T from "three";
@@ -23,28 +23,34 @@ type Place = { point: Point; origin: T.Vector3; gem: T.Group; house?: House };
 export type Interaction = { prompt: string; action: () => void };
 const zero = new V();
 export class WorldCore {
-  readonly markers=[
-    ["hearth","听风楼","L0",61,6.5,114],
-    ["adit","月脉矿口","L0",-144,8.3,-37],
-    ["pine","银月林脊","L0",-144,ground(-144,-90),-90],
-    ["crystal","辉晶洞窟","L-1",-144,-9.7,-90],
-    ["shore","夜镜地湖","L-2",-144,-26,-145],
-    ["vault","星泉密殿","L-2",-144,-26,-198],
-    ["ridge","听云栈道","L+1",154,ridgeY,-140],
-    ["pier","云栈渡口","L+2",130,100,-208],
-    ["zenith","天衡台","L+2",167,112,-208],
-  ].map(([key,title,layer,x,y,z])=>({id:"windstars.base.strata."+key,title:String(title),layer:layer as Layer,at:new V(+x,+y,+z)}));
+  readonly markers = [
+    ["hearth", "听风楼", "L0", 61, 6.5, 114],
+    ["adit", "月脉矿口", "L0", -144, 8.3, -37],
+    ["pine", "银月林脊", "L0", -144, ground(-144, -90), -90],
+    ["crystal", "辉晶洞窟", "L-1", -144, -9.7, -90],
+    ["shore", "夜镜地湖", "L-2", -144, -26, -145],
+    ["vault", "星泉密殿", "L-2", -144, -26, -198],
+    ["ridge", "听云栈道", "L+1", 154, ridgeY, -140],
+    ["pier", "云栈渡口", "L+2", 130, 100, -208],
+    ["zenith", "天衡台", "L+2", 167, 112, -208],
+  ].map(([key, title, layer, x, y, z]) => ({
+    id: "windstars.base.strata." + key,
+    title: String(title),
+    layer: layer as Layer,
+    at: new V(+x, +y, +z),
+  }));
   // Public registries remain scoped to independently installed packages.
   places: Place[] = [];
-  private structures:Place[]=[];
-  readonly ferry:ReturnType<typeof skyPass>;
-  readonly cavern:ReturnType<typeof caverns>;
+  private structures: Place[] = [];
+  readonly ferry: ReturnType<typeof skyPass>;
+  readonly cavern: ReturnType<typeof caverns>;
   origins = new Map<string, T.Vector3>();
   points: Point[] = [];
   constructor(
     scene: T.Scene,
     private phys: Physics,
     hall: T.Group,
+    collection: T.Group,
     regions: Region[],
     readonly save: Save,
     private announce: (s: string) => void,
@@ -54,23 +60,34 @@ export class WorldCore {
       const [, x, z] = sites[i];
       this.origins.set(id, new V(x, i === 2 ? 36 : ground(x, z), z));
     });
-    this.ferry=skyPass(scene,phys,hall);
-    this.cavern=caverns(scene,phys);
-    this.origins.set(belowIds["L-1"],new V(-144,-9.7,-90));
-    this.origins.set(belowIds["L-2"],new V(-144,-26,-145));
-    const home:Region={
-     id:homeId,packId:"windstars.base",name:"听风楼",layer:"L0",entryId:homeId+".entry",
-     data:"",questId:homeId+".beacon",
-     body:{kind:"timber-inn",plot:homeId,palette:"indigo",letter:"穿过银月林的石门，沿铜轨而下。湖底石幕下有一条通往星泉的水道。"}
+    this.ferry = skyPass(scene, phys, hall);
+    this.cavern = caverns(scene, phys, collection);
+    this.origins.set(belowIds["L-1"], new V(-144, -9.7, -90));
+    this.origins.set(belowIds["L-2"], new V(-144, -26, -145));
+    const home: Region = {
+      id: homeId,
+      packId: "windstars.base",
+      name: "听风楼",
+      layer: "L0",
+      entryId: homeId + ".entry",
+      data: "",
+      questId: homeId + ".beacon",
+      body: {
+        kind: "timber-inn",
+        plot: homeId,
+        palette: "indigo",
+        letter:
+          "穿过银月林的石门，沿铜轨而下。湖底石幕下有一条通往星泉的水道。",
+      },
     };
-    for (const region of [...regions,home]) {
+    for (const region of [...regions, home]) {
       const body = region.body;
       let origin: T.Vector3, gem: T.Group, house: House | undefined;
       if (body.kind === "sky-terrace") {
         origin = new V(body.x, body.y, body.z);
         gem = terrace(scene, phys, hall, body, region.id);
       } else {
-        const plot = region===home ? lodge : plots.get(body.plot)!;
+        const plot = region === home ? lodge : plots.get(body.plot)!;
         origin = new V(plot.x, plot.y, plot.z);
         house = timberHouse(scene, phys, origin, body.palette, region.name);
         house.root.name = region.id;
@@ -91,9 +108,9 @@ export class WorldCore {
         region,
       };
       this.origins.set(region.id, origin);
-      const place={point,origin,house,gem};
+      const place = { point, origin, house, gem };
       this.structures.push(place);
-      if(region===home)continue;
+      if (region === home) continue;
       this.places.push(place);
       this.points.push(point);
     }
@@ -116,13 +133,22 @@ export class WorldCore {
   label(p: T.Vector3) {
     const place = this.local(p);
     if (!place) {
-     if(this.ferry.aboard(p))return "云舟";
-     if(Math.abs(p.y-112)<6&&Math.hypot(p.x-171,p.z+208)<9.3)return "天衡台";
-     if(Math.abs(p.y-ridgeY)<5&&p.x>137&&p.x<160&&Math.abs(p.z+140)<6)return "听云栈道";
-     const stratum=depthRegion(p);
-     if(stratum==="L-1")return p.z> -74?"月脉矿道":p.z> -95?"辉晶洞窟":"沉钟遗迹";
-     if(stratum==="L-2")return p.z< -187?"星泉密殿":pool(p)?"潜星水道":"夜镜地湖";
-     return "";
+      if (this.ferry.aboard(p)) return "云舟";
+      if (Math.abs(p.y - 112) < 6 && Math.hypot(p.x - 171, p.z + 208) < 9.3)
+        return "天衡台";
+      if (
+        Math.abs(p.y - ridgeY) < 5 &&
+        p.x > 137 &&
+        p.x < 160 &&
+        Math.abs(p.z + 140) < 6
+      )
+        return "听云栈道";
+      const stratum = depthRegion(p);
+      if (stratum === "L-1")
+        return p.z > -74 ? "月脉矿道" : p.z > -95 ? "辉晶洞窟" : "沉钟遗迹";
+      if (stratum === "L-2")
+        return p.z < -187 ? "星泉密殿" : pool(p) ? "潜星水道" : "夜镜地湖";
+      return "";
     }
     const dy = p.y - place.origin.y;
     return (
@@ -137,12 +163,13 @@ export class WorldCore {
     );
   }
   inside(p: T.Vector3) {
-    return !!depthRegion(p)||!!this.local(p)?.house?.inside(p);
+    return !!depthRegion(p) || !!this.local(p)?.house?.inside(p);
   }
   layer(p: T.Vector3): Layer {
     const local = this.local(p);
     if (local) return local.point.layer;
-    const cavern=depthRegion(p);if(cavern)return cavern;
+    const cavern = depthRegion(p);
+    if (cavern) return cavern;
     return p.y > 93 || area(p.x, p.z, p.y) === 2
       ? "L+2"
       : p.y > 30
@@ -150,10 +177,14 @@ export class WorldCore {
         : "L0";
   }
   identify(p: T.Vector3) {
-    return this.local(p)?.point.region.id ?? below(p) ?? SITE_IDS[area(p.x, p.z, p.y)];
+    return (
+      this.local(p)?.point.region.id ??
+      below(p) ??
+      SITE_IDS[area(p.x, p.z, p.y)]
+    );
   }
   locate(p: T.Vector3, yaw: number): Location {
-    if(this.ferry.aboard(p))p=this.ferry.berth();
+    if (this.ferry.aboard(p)) p = this.ferry.berth();
     const region = this.identify(p),
       offset = this.origins.get(region) ?? zero;
     return {
@@ -171,13 +202,15 @@ export class WorldCore {
       Math.abs(p.x) > 248 ||
       Math.abs(p.z) > 248 ||
       p.y > 151 ||
-      p.y < -34 || (p.y< -10 && !below(p)) || this.layer(p)!==location.layer ||
+      p.y < -34 ||
+      (p.y < -10 && !below(p)) ||
+      this.layer(p) !== location.layer ||
       this.identify(p) !== location.region
     )
       return null;
-    const swimming=!!pool(p)&&!!below(p);
-    if (!this.phys.canStand(p,swimming)) return null;
-    if(swimming)return p;
+    const swimming = !!pool(p) && !!below(p);
+    if (!this.phys.canStand(p, swimming)) return null;
+    if (swimming) return p;
     p.y = this.phys.surface(p.x, p.y, p.z);
     return p;
   }
@@ -191,7 +224,8 @@ export class WorldCore {
     this.announce(message);
   }
   interact(p: T.Vector3): Interaction | undefined {
-    const passage=this.ferry.interact(p); if(passage)return passage;
+    const passage = this.ferry.interact(p);
+    if (passage) return passage;
     const place = this.structures.find(
       (t) => t.house && p.distanceToSquared(t.origin) < 16 ** 2,
     );
@@ -223,12 +257,17 @@ export class WorldCore {
       };
   }
   tick(p: T.Vector3) {
-    if(this.phys.grounded)for(const marker of this.markers){
-      if(marker.at.distanceToSquared(p)<10 && this.layer(p)===marker.layer && record(this.save.visits,marker.id)){
-        this.persist();
-        this.announce("已点亮 · "+marker.title+"  "+marker.layer);
+    if (this.phys.grounded)
+      for (const marker of this.markers) {
+        if (
+          marker.at.distanceToSquared(p) < 10 &&
+          this.layer(p) === marker.layer &&
+          record(this.save.visits, marker.id)
+        ) {
+          this.persist();
+          this.announce("已点亮 · " + marker.title + "  " + marker.layer);
+        }
       }
-    }
     for (const place of this.structures) {
       const { point, origin, gem, house } = place;
       house?.tick(p, step);

@@ -1,8 +1,8 @@
 import { preview } from "vite";
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
-const moon=!!process.env.STRATA;
-const pkg=moon?"windstars.moon-spire":"windstars.cloudridge-inn";
+const moon = !!process.env.STRATA;
+const pkg = moon ? "windstars.moon-spire" : "windstars.cloudridge-inn";
 const server = await preview({
   preview: { port: 4187, strictPort: true, host: "127.0.0.1" },
 });
@@ -62,21 +62,18 @@ try {
   await ready();
   console.log("PASS release shell offline reload");
   await open();
-  await page.setInputFiles(
-    "#packFile",
-    `updates/${pkg}-0.3.1.wind.json`,
-  );
+  await page.setInputFiles("#packFile", `updates/${pkg}-0.3.1.wind.json`);
   await commit();
   await open();
-  assert.equal(await page.locator("[data-action=travel]").count(), moon?2:1);
-  console.log("PASS install and restart offline",pkg);
+  assert.equal(
+    await page.locator("[data-action=travel]").count(),
+    moon ? 2 : 1,
+  );
+  console.log("PASS install and restart offline", pkg);
   await page.reload();
   await ready();
   await open();
-  assert.equal(
-    await page.locator(`[data-pack="${pkg}"]`).count(),
-    1,
-  );
+  assert.equal(await page.locator(`[data-pack="${pkg}"]`).count(), 1);
   console.log("PASS installed namespace offline persistence");
   await page.tap("[data-action=remove]");
   await commit();

@@ -133,26 +133,41 @@ function flowers(
 export function starCourt(scene: T.Scene, phys: Physics) {
   teaHouse(scene, phys);
   // Lantern trail leads out of the tea square and splits at the two yards.
-  const lamps=[[40,90],[46,92],[46,101],[51,105],[48.6,112],[54,117.8],[58,114.4],[64,114.4],[72,117.7],[79,114.5],[85,114.5]];
-  for(const [x,z] of lamps){
-    const y=height(x,z);
-    const post=group(scene,x,y,z);
-    cyl(post,stone,0,.07,0,.23,.32,.54,8);
-    cyl(post,cedar,0,1.29,0,.076,.11,2.12,8);
-    for(const h of [.34,2.06,2.24])cyl(post,gold,0,h,0,.126,.13,.07,8);
-    mesh(post,box,cedar,0,2.32,0).scale.set(1.25,.1,.12);
-    cyl(post,jade,0,2.54,0,.04,.25,.39,6);
-    lantern(post,.45,1.59,0);
-    phys.disc(x,y+1.1,z,.12,1.15);
+  const lamps = [
+    [40, 90],
+    [46, 92],
+    [46, 101],
+    [51, 105],
+    [48.6, 112],
+    [54, 117.8],
+    [58, 114.4],
+    [64, 114.4],
+    [72, 117.7],
+    [79, 114.5],
+    [85, 114.5],
+  ];
+  for (const [x, z] of lamps) {
+    const y = height(x, z);
+    const post = group(scene, x, y, z);
+    cyl(post, stone, 0, 0.07, 0, 0.23, 0.32, 0.54, 8);
+    cyl(post, cedar, 0, 1.29, 0, 0.076, 0.11, 2.12, 8);
+    for (const h of [0.34, 2.06, 2.24])
+      cyl(post, gold, 0, h, 0, 0.126, 0.13, 0.07, 8);
+    mesh(post, box, cedar, 0, 2.32, 0).scale.set(1.25, 0.1, 0.12);
+    cyl(post, jade, 0, 2.54, 0, 0.04, 0.25, 0.39, 6);
+    lantern(post, 0.45, 1.59, 0);
+    phys.disc(x, y + 1.1, z, 0.12, 1.15);
   }
-  const pine=group(scene,-144,height(-144,-90),-90);
-  for(const side of [-1,1]){
-    const x=side*2.15,y=height(-144+x,-90)-pine.position.y;
-    cyl(pine,stone,x,y+.8,0,.29,.42,1.92,8);
-    cyl(pine,gold,x,y+1.72,0,.38,.34,.12);
-    mesh(pine,new T.OctahedronGeometry(.32),jade,x,y+2.34,0).scale.y=1.54;
-    glow(pine,x,y+2.34,0,2.5,0x84ffed);
-    phys.disc(-144+x,pine.position.y+y+.92,-90,.34,1);
+  const pine = group(scene, -144, height(-144, -90), -90);
+  for (const side of [-1, 1]) {
+    const x = side * 2.15,
+      y = height(-144 + x, -90) - pine.position.y;
+    cyl(pine, stone, x, y + 0.8, 0, 0.29, 0.42, 1.92, 8);
+    cyl(pine, gold, x, y + 1.72, 0, 0.38, 0.34, 0.12);
+    mesh(pine, new T.OctahedronGeometry(0.32), jade, x, y + 2.34, 0).scale.y =
+      1.54;
+    glow(pine, x, y + 2.34, 0, 2.5, 0x84ffed);
+    phys.disc(-144 + x, pine.position.y + y + 0.92, -90, 0.34, 1);
   }
   flowers(scene, -144, 0, -32, 4, true);
   for (const [x, z, y, r] of courtIsles) {
