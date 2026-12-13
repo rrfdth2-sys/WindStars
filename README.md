@@ -1,6 +1,12 @@
 # WindStars
 风与群星之境·开放世界
 
+## 0.3.5 · 听云缆车修正
+
+[安装、实测与操作](docs/S2X_CABLE_B10.md) · [建筑净空复现](checks/s2x/cable-clearance.txt) · [车门和牵引回归](checks/s2x/cable-interlock.txt)
+
+古镇索道新泊位避开原建筑，实体滑门随车站互锁，运行带加减速与牵引装置。体验 APK 与原版、0.3.4 Build 9 并装；试新版前先导出存档，不卸载旧版。
+
 ## 0.3.4 · S2-X 五层连通与立体交通
 
 [安装、玩法、复验及限制](docs/S2X_RELEASE.md) · [连续五层实测](checks/s2x/grand-tour.txt) · [可选朝露西庭数据包](updates/windstars.aurora-garden-0.3.4.wind.json) · [交付文件校验](checks/s2x/SHA256SUMS.txt)

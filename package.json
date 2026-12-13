@@ -1,6 +1,6 @@
 {
   "name": "wind-and-stars",
-  "version": "0.3.4",
+  "version": "0.3.5",
   "description": "",
   "scripts": {
     "test": "node test.mjs",
@@ -22,6 +22,7 @@
     "test:remote": "node tests/remote.mjs",
     "test:world": "node tests/world.mjs",
     "test:offline": "node tests/offline.mjs",
+    "test:cable": "node tests/cable-clearance.mjs && node tests/cable-interlock.mjs",
     "test:s2x": "node tests/veins.mjs && MINE=1 node tests/sky-network.mjs && node tests/sky-network.mjs && node tests/transit-cases.mjs && node tests/aurora.mjs",
     "test:traversal": "node tests/traversal.mjs"
   },
