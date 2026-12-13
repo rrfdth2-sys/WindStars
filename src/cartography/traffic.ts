@@ -124,7 +124,19 @@ export function carrier(
           pos.y +=
             Math.sin(s * Math.PI) *
             Math.min(54, stops[from].deck.distanceTo(stops[to].deck) * 0.26);
-        if (line?.kind === "boat") pos.y += Math.sin(s * Math.PI) * 9;
+        if (line?.kind === "boat") {
+          // Leave and approach along the seaward normal. A straight diagonal
+          // chord to the middle island used to brush the waiting passenger.
+          const a = stops[from],
+            b = stops[to];
+          const out = (p: Stop) => Math.sign(p.deck.z - p.safe.z);
+          const ease = s * s * (3 - 2 * s);
+          pos.x = T.MathUtils.lerp(a.deck.x, b.deck.x, ease);
+          pos.z =
+            T.MathUtils.lerp(a.deck.z, b.deck.z, ease) +
+            36 * s * (1 - s) * ((1 - s) * out(a) + s * out(b));
+          pos.y += Math.sin(s * Math.PI) * 9;
+        }
         if (frame >= duration) {
           from = to;
           frame = 0;
