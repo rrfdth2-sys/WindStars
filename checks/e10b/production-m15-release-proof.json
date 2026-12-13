@@ -1,0 +1,68 @@
+{
+  "schema": "windstars.e10b.rolling-delivery.1",
+  "priorApproved": 19,
+  "approved": [
+    "qtn:nature:Clover_1",
+    "qtn:nature:Flower_4_Single",
+    "qtn:nature:Plant_1"
+  ],
+  "actuallyUsedByOfficialMap": 0,
+  "totalE10BApproved": 22,
+  "testedReady": 7,
+  "holds": {
+    "qtn:nature:Plant_7": "轮廓保留，但相同机位颜色差 12.53/255，高于 10；暂不准入。",
+    "qtn:nature:Plant_7_Big": "轮廓保留，但相同机位颜色差 16.05/255，且与同组平展紫叶作用重叠，保留候选。",
+    "qtn:nature:Plant_1_Big": "实际运行的外包尺寸未达到非常严格的 3 mm 对照；保持未批，不推断是模型还是 AABB 测量方式，需独立复测。",
+    "qtn:nature:Petal_1": "技术与小图通过，但原 13 面的实际花瓣像举起的硬折面，贴地故事不足；不只因降了体积就放行。",
+    "qtn:nature:Flower_3_Single": "技术和同镜头对照合格，但组内花色和原已批准三号花群用途重叠；优先形状不同的暖黄四号花。"
+  },
+  "seconds": {
+    "compile": 0.596,
+    "studio": 14.169,
+    "runtime": 110.353,
+    "total": 126.033
+  },
+  "proofSha256": "74bd2dacb4fccc33d9a03c0dbe5a49504fa3484dae05910af69c2d15d6d82adc",
+  "patch": {
+    "studioPreviewOnly": true,
+    "objects": 51,
+    "reused": 43,
+    "added": 8,
+    "addedBytes": 452856
+  },
+  "identicalRepeat": {
+    "studioPreviewOnly": true,
+    "objects": 51,
+    "reused": 51,
+    "added": 0,
+    "addedBytes": 0
+  },
+  "areas": [
+    {
+      "id": "approved-proof-L0",
+      "ids": [
+        "qtn:nature:Clover_1",
+        "qtn:nature:Flower_4_Single",
+        "qtn:nature:Plant_1"
+      ],
+      "instances": 3,
+      "triangles": 1141,
+      "solidMeshTriangles": 0,
+      "upperDraws": 4,
+      "colliders": 0,
+      "bytes": 452856,
+      "gpuBaseTextureBytes": 2068480,
+      "objects": [
+        "42c4636f81f7ab6329b85eb3e0ebb8dfb680afd25991a1306bb6af7d375d4b32.png",
+        "535be04236b97d50c0184d2d5ad728f50b629701666ecb6654e05d40cb487bfc.gltf",
+        "61d738cfa926b69abb18ff039fa53fcd475c803390495d04f3e05963be60ebf7.gltf",
+        "63a59b781d17b17a0f1d3ee653fbfca3ab92fc7c3573119083e3c2bc962f2d1e.png",
+        "788fabaffc3f8f2825ad88399bd4725d8bc397225d93d00926c3223fdee9516b.bin",
+        "cc36c3e6e3473e13ce93ddb7f5efbfa57db43106f1036a8b8ea00edeedfde322.bin",
+        "d23048fb7cd3b9554036e7bb5e33f29212db70d5de34f87bc4551dec9495ba27.bin",
+        "ff792699bf6f67d0e99779e2ff1250ae6662a3b3b162f605f3d17be69221050f.gltf"
+      ]
+    }
+  ],
+  "evidence": "isolated Studio V2 + WebGL game only; no Android or official map changes"
+}

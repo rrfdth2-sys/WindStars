@@ -21,6 +21,10 @@ spec = importlib.util.spec_from_file_location("normalize", HERE/"e10b-normalize.
 norm = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(norm)
 need, code, sha, read = norm.need, norm.encode, norm.sha, norm.read_json
+mask_spec = importlib.util.spec_from_file_location("reviewed_mask", HERE/"e10b-mask-coverage.py")
+mask_tool = importlib.util.module_from_spec(mask_spec)
+mask_spec.loader.exec_module(mask_tool)
+OPAQUE_REVIEW_SEMANTICS_SHA = "ad8171b2c6f618ceae28a7507b661dd735e53ce6619b7dd02f97fea32619d9cf"
 ADDRESS = re.compile(r"[a-f0-9]{64}\.(?:bin|png|jpg|gltf)")
 MODEL = re.compile(r"models/[a-f0-9]{24}\.gltf")
 STOCK = read((ROOT/"src/resources/e09-data.json").read_bytes())
@@ -121,14 +125,24 @@ def prepare_one(stage, row, decision, source):
     textures=[]
     texlimit=decision["textureLimit"] or 1024
     need(type(texlimit)==int and 128<=texlimit<=1024,"texture budget outside reviewed envelope")
-    for im in src.get("images",[]):
+    texture_policy=decision.get("texturePolicy","opaque-albedo-or-original")
+    need(texture_policy in ("opaque-albedo-or-original",mask_tool.SCHEMA),"unknown approved review strategy")
+    if texture_policy==mask_tool.SCHEMA:
+        need(row["materials"] and all(m["alpha"]=="MASK" for m in row["materials"]),
+             "mask policy is only for genuinely alpha-tested materials")
+    for i,im in enumerate(src.get("images",[])):
         raw, ext = get_object(stage,im["uri"],expected)
+        mask_metrics={}
         data=raw
         mime, dims=norm.dimensions(raw)
         need(mime==ext,"texture format mismatch")
-        if max(dims)>texlimit:
-            # This preset is only for reviewed sRGB albedo. Never filter a mask,
-            # normal map or packed channel with an implicit color transform.
+        if max(dims)>texlimit and texture_policy==mask_tool.SCHEMA:
+            stored=next((t for t in row["textures"] if t["sha256"]==sha(raw)),{})
+            need(stored.get("roles")==["albedo-srgb"] and ext=="png","not an opt-in sRGB alpha-mask atlas")
+            data,mask_metrics=mask_tool.mask_reduce(raw,mask_tool.cutoff_for(src,i),texlimit)
+        elif max(dims)>texlimit:
+            # Opaque sRGB only. Never filter a mask implicitly, and never use
+            # this path to touch a normal map or packed shader channel.
             stored=next((t for t in row["textures"] if t["sha256"]==sha(raw)),{})
             need(stored.get("roles")==["albedo-srgb"] and
                  all(m["alpha"]=="OPAQUE" for m in row["materials"]),"texture channels need opt-in review")
@@ -151,7 +165,9 @@ def prepare_one(stage, row, decision, source):
         pending[ref["path"]]=data
         deps[ref["path"]]=ref
         textures.append({"path":ref["path"],"sourceSha256":sha(raw),"sourceBytes":len(raw),
-                         "sourcePixels":dims,"pixels":pixels,"policy":"keep" if data==raw else "reviewed albedo downsample"})
+                         "sourcePixels":dims,"pixels":pixels,**mask_metrics,
+                         "policy":"keep" if data==raw else
+                                  "reviewed mask coverage downsample" if mask_metrics else "reviewed albedo downsample"})
     pivot=decision["anchor"]
     s=decision["scale"]
     need(pivot in ("ground","rear") and type(s) in (float,int) and .15<=s<=2,"unknown pivot or nominal size")
@@ -240,7 +256,11 @@ def stage_assets(normalized, evidence, review, out):
             provenance=source[ident]
             need(provenance["sourceSetSha256"]==decision["sourceSetSha256"]==row["sourceSetSha256"],
                  "asset source revision must be reviewed again")
-            fingerprint=sha(code([VERSION,norm.intake.hashfile(Path(__file__)),PIL_VERSION,provenance,row["preview"],decision]))
+            # New model-art policies have a separate identity and never
+            # invalidate unchanged candidates from the original opaque route.
+            route_hash=OPAQUE_REVIEW_SEMANTICS_SHA if not decision.get("texturePolicy") else sha(code(
+                [OPAQUE_REVIEW_SEMANTICS_SHA,norm.intake.hashfile(HERE/"e10b-mask-coverage.py"),mask_tool.SCHEMA]))
+            fingerprint=sha(code([VERSION,route_hash,PIL_VERSION,provenance,row["preview"],decision]))
             cache=out/"records"/(fingerprint+".json")
             if cache.is_file():
                 need(not cache.is_symlink(),"record cannot be a symlink")

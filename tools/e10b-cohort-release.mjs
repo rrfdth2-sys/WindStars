@@ -15,7 +15,7 @@ const checked=(base,d)=>{
  const info=lstatSync(p);assert(info.isFile()&&!info.isSymbolicLink()&&info.size===d.bytes);
  const b=readFileSync(p);assert.equal(sha(b),d.path.split(".")[0]);return b;
 };
-const [previousFile,stage,proofFile,decisionFile,previousCache,dest]=process.argv.slice(2);
+const [previousFile,stage,proofFile,decisionFile,previousCache,dest,rasterEvidence]=process.argv.slice(2);
 assert(dest,"node tools/e10b-cohort-release.mjs <previous-registry> <stage-cache> <live-proof> <art-decisions> <previous-cache> <new-output-dir>");
 const base=js(previousFile), proof=js(proofFile), decision=js(decisionFile);
 assert.equal(base.schema,"windstars.e10b.approved.1");
@@ -24,6 +24,9 @@ assert.equal(decision.schema,"windstars.e10b.art-decisions.1");
 assert.equal(decision.batch,proof.label);
 assert(proof.reviewOnly&&proof.oneStudioBoot===1&&proof.oneRuntimeBoot===1);
 const digest=sha(readFileSync(proofFile));
+const raster=rasterEvidence?js(rasterEvidence):null;
+if(raster)assert.equal(raster.schema,"windstars.e10b.mask-visual-review.1");
+const rasterSHA=raster?sha(readFileSync(rasterEvidence)):null;
 const staged=js(join(stage,"stage.json"));
 assert.equal(staged.batch,decision.batch);
 const original=new Set(base.rows.map(q=>q.id)),approved=new Set();
@@ -43,10 +46,17 @@ for(const item of decision.promote){
   assert(live.stand&&!live.wet&&live.farCulled&&live.returns&&live.worldPigment);
   assert(live.pixels.every(v=>v.graphicsOK&&v.live.changed>=8));
  }
+ const masks=row.textures.filter(t=>t.policyVersion==="windstars.e10b.textures.mask-coverage.1");
+ if(masks.length){
+  const measured=raster?.records.find(q=>q.id===item.id);
+  assert(measured?.passesRasterAppearanceGate&&measured.renderAlphaIou>=.98&&measured.foregroundMeanRgbDelta<=10,
+    "Mask filter needs its bounded visible same-camera result: "+item.id);
+  assert.deepEqual(measured.textures,row.textures);
+ }
  approved.add(item.id);
  const {geometrySha256,normalizedGeometrySha256,sourcePreviewSha256,...kept}=row;
  added.push({...kept,layers:item.layers,approval:{scope:item.placementRule,desktopProofSha256:digest,
-    runtimeVersion:"e10b-approved.1",mapUse:"isolated fixture only",artDecision:item.art}});
+    runtimeVersion:"e10b-approved.1",mapUse:"isolated fixture only",artDecision:item.art,...(masks.length?{textureProofSha256:rasterSHA}:{})}});
 }
 assert(added.length>0);
 for(const row of proof.checks)assert(approved.has(row.id)!==Object.hasOwn(decision.hold,row.id),

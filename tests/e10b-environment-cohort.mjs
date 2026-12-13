@@ -8,7 +8,8 @@ import { loadForge } from "../tools/forge-loader.mjs";
 import { planApproved,fromStage } from "../tools/e10b-build.mjs";
 const [fixture,base,cache,out]=process.argv.slice(2);
 const started=performance.now();
-const {rows,label="environment",captureIdSamples=false}=JSON.parse(readFileSync(fixture));
+const {rows,label="environment",captureIdSamples=false,gameViewport=[1110,650]}=JSON.parse(readFileSync(fixture));
+assert(gameViewport.length===2&&gameViewport.every((v,i)=>Number.isSafeInteger(v)&&v>=(i?450:760)&&v<=1400));
 assert(rows.every(q=>typeof q.id==="string"&&q.layers.every(l=>["L0","L-1"].includes(l))));
 assert(rows.length>2&&rows.length<=12);
 const project=JSON.parse(readFileSync(base));
@@ -19,7 +20,7 @@ for(const q of rows){
  try {
   const item=api.queryAssets({text:q.id,approvedOnly:true}).find(r=>r.id===q.id)?.art;
   assert(item&&item.model.path.endsWith(".gltf")&&item.colliders.length===0&&item.source.license==="CC0-1.0"
-    &&item.lod.mode==="cull"&&item.triangles<=1200&&item.primitiveDraws===1
+    &&item.lod.mode==="cull"&&item.triangles<=1200&&item.primitiveDraws<=2
     &&item.layers.every(l=>q.layers.includes(l))&&q.layers.every(l=>item.layers.includes(l)));
   for(const d of item.dependencies){
    assert(/^[a-f0-9]{64}\.(png|jpg|bin|gltf)$/.test(d.path));
@@ -46,6 +47,8 @@ for(const [i,{spec:q,art}] of options.entries()){
 }
 const data=api.assertReady(api.compile(project)),[dry,upper]=data,pack=planApproved(data);
 assert(active.length>=2&&pack.rows.length===active.length);
+const groups=[upper,dry].filter(d=>d.features.some(f=>f.kind==="model"));
+assert(groups.length&&groups[0]);
 mkdirSync(out,{recursive:true});
 fromStage(pack,cache,join(out,"subset"));
 const compileMs=performance.now()-started;
@@ -74,10 +77,10 @@ await withBrowser(async(page)=>{
  await manual(page);
  page.on("request",r=>{const p=new URL(r.url()).pathname;if(p.startsWith("/e10b-assets/objects/"))network.push(p.split("/").at(-1));});
  await page.addInitScript(data=>sessionStorage.setItem("windstars.studio.trial.2",JSON.stringify(data)),{
-  id:upper.id,districts:data,start:upper.start,hour:10.3,weather:0});
+  id:groups[0].id,districts:data,start:groups[0].start,hour:10.3,weather:0});
  await page.goto("/?studio=2"); await ready(page);
- for(const region of [upper,dry]){
-  if(region===dry){
+ for(const region of groups){
+  if(region!==groups[0]){
    await page.evaluate(p0=>{
     const {game}=debug;game.warp(...p0.slice(0,3),0);tick(performance.now()+100);
    },dry.start);
@@ -103,7 +106,7 @@ await withBrowser(async(page)=>{
      return {...actual,stand,surface,layer:debug.world.layer(p),wet:game.swim,farCulled:cull,returns:visible.visible};
     },{id,at,region:region.id,size:q.art.dimensions.size,near:q.art.lod.near,captureIdSamples});
     assert(res.layer===at[3]&&!res.wet&&res.stand&&Math.abs(res.surface-at[1])<.12,id);
-    assert(res.draws===1&&res.triangles===q.art.triangles&&res.worldPigment&&res.simpleMaterial&&res.farCulled&&res.returns,id);
+    assert(res.draws===q.art.primitiveDraws&&res.triangles===q.art.triangles&&res.worldPigment&&res.simpleMaterial&&res.farCulled&&res.returns,id);
     assert(res.size.every((u,i)=>Math.abs(u-q.art.dimensions.size[i])<.003));
     assert(res.pixels.every(x=>x.graphicsOK&&x.live.changed>=8),"actual pixels not visible");
     if(res.kind==="cutout") {
@@ -136,7 +139,7 @@ await withBrowser(async(page)=>{
  assert.deepEqual([...new Set(network)].sort(),planApproved(data).objects.map(r=>r.path).sort());
  assert(network.length===pack.objects.length,"duplicate source binaries requested on area transfer");
  runtimeMs=performance.now()-t;
-},{isMobile:false,hasTouch:false,viewport:{width:1110,height:650}});
+},{isMobile:false,hasTouch:false,viewport:{width:gameViewport[0],height:gameViewport[1]}});
 const report={schema:"windstars.e10b.environment-fixture.1",reviewOnly:true,label,territory:"level dry example regions; no aquatic or official map",
 oneStudioBoot:1,oneRuntimeBoot:1,projectSha256:sha(JSON.stringify(data)),hold,
 seconds:{compile:+(compileMs/1000).toFixed(3),studio:+(studioMs/1000).toFixed(3),runtime:+(runtimeMs/1000).toFixed(3),
