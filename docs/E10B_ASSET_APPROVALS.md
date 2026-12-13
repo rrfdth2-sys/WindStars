@@ -41,3 +41,16 @@ python3 -B tools/e10b-production.py ../normalized-neutral ../e10b-intake.json \
 两项分别在真实工坊选中、在实际游戏用原光影加载测落地与净空。两种新资产组成独立按需试验包，6 个校验对象、351,265 字节；已经批准但没被试验图引用的灯托未进入该包。新增批准累计 **3**；优先 36 项＝5 旧有不变＋3 新批＋18 已适配待审核＋10 留候选。另有 485 不在首批。真正地图引用仍为 0，Android 未构建或审核。
 
 另行隔离抽样的两区评审可载入 21 种候选（26 实例）；实际胶囊对 16 项有/无固体判定正确、桶/岸石有实际接触记录、移区释放洞厅代理，并按需请求 37+9 个对象而非首次全取。17 个洞厅模型复用 3 个 GPU 贴图对象。范围只到该场景和 WebGL，不包含对其余型号的审美/准用承诺或手机性能验证。未扩大正式批准集之外的权限。可重演的正式两石用例为 tests/fixtures/e10b-rolling-rocks.project.json 和 tests/e10b-roll-qa.mjs；较大场景是独立临时候选试验，不能作为正式生产输入。
+
+## M11a · 真实门洞原型；未开放生产
+
+**不是名字叫 arch 就会通。** 读取实际三角形、确认不透明材质，检查沿模型全厚度投影的通道。
+KayKit 的 wall_arched、wall_doorway、wall_doorway_scaffold 在各个测试高度中心皆为实面；破墙和开窗款有高孔但不从地面接通，不做可通过门洞。
+KayKit wall_doorway_sides（稳定源 ID kaykit:dungeon:wall_doorway_sides）从约 0.03 到 2.18m 的采样断面连续两米宽，2.30m 处约 1.917m，再向拱顶收窄。
+Tsplit 有近似门洞但更宽外壳，不重复做同类首件；村庄包平面拱皮较薄，要求独立承托设计，未放行。
+
+隔离游戏把 wall_doorway_sides 转为原 Rapier 的静三角网格：实测 1,160 面，闭包 3 个文件共 97,027 字节。输入从地面通过，正反双向真实胶囊移动，两侧探针击中与看见相同的立柱，撞侧柱不自动爬；对照用整个包围盒会完全堵住门洞。模型照常用现有 Three 和着色管线。证据见 checks/e10b/production-m11-aperture-source.json 与 checks/e10b/production-m11-aperture-lab.json。
+
+该物仍然**不是正式可用模型**，未进入已批准 ID 表，也未给核心或内容包增加动态网格碰撞权限。实验用 labs 布局只有独立游戏快照；正式地图的旧路、岔口、存档、水域与 Android 不变。未来要实际装在地图中，应另做版本审批、近区性能及旁路/放置/逐场区的旧存档复查。
+
+重演：先运行 tests/e10b-aperture-source.py <已归一化目录>；用 tools/e10b-aperture-review.json 作为 tools/e10b-production.py 的测试决议输入生成独立缓存。新建可销毁的 Git 副本，复制现有原版 Web 美术依赖以及人工适配环境。只在该副本临时置入原型记录（单行、layers=[L-1]，proofOnly=true），然后在其中运行 tools/e10b-build.mjs studio <原型缓存> 与 tests/e10b-aperture-lab.mjs <隔离试验工程> <新输出目录>。禁止把该副本的临时注册表提交或用于生产构建。

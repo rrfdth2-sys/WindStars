@@ -1,0 +1,30 @@
+{
+  "schema": "windstars.e10b.production-review.1",
+  "batch": "m11-aperture-design-only",
+  "rows": [
+    {
+      "id": "kaykit:dungeon:wall_doorway_sides",
+      "decision": "test",
+      "sourceSetSha256": "a1ac463b84d54617f87e35e221f0f7104f94b288b6c111f289087ea43330e948",
+      "sourceSha256": "544fd9eec4925a3b7aace70d0efa35d010f1bc946a649e4dc44a742df914a619",
+      "title": "石拱门洞设计试件",
+      "style": "地下遗迹 · 原型",
+      "category": "遗迹",
+      "anchor": "ground",
+      "scale": 1,
+      "placementScale": [
+        1,
+        1
+      ],
+      "textureLimit": 0,
+      "colliders": [],
+      "lod": {
+        "near": 40,
+        "far": 72,
+        "mode": "cull"
+      },
+      "role": "floor-decor",
+      "reason": "仅供隔离渲染；测试脚本单独加同一 Rapier 的实网格，禁止作为正式地图输入"
+    }
+  ]
+}
