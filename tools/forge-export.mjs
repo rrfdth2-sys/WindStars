@@ -191,6 +191,7 @@ export async function promote(
       id: d.id,
       title: d.title,
       hash: "#showcase=" + d.id,
+      ...(d.caveStudy ? {study: true}:{}),
     })),
   };
   if (web) {

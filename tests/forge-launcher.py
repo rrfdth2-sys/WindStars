@@ -14,7 +14,9 @@ with tempfile.TemporaryDirectory() as directory, ZipFile(sys.argv[1]) as z:
     try:
         assert server.stdout.readline().startswith("PASS")
         target=server.stdout.readline().split("|")[1].strip()
-        assert "#" not in target, "regular startup must not isolate player storage"
+        study=next((s for s in delivery["showcase"] if s.get("study") is True),None)
+        if study: assert target.endswith("/"+study["hash"]), "study must default to isolated boot"
+        else: assert "#" not in target, "regular startup must not isolate player storage"
         host=target.split("#")[0]
         assert host.startswith("http://127.0.0.1:")
         get=build_opener(ProxyHandler({})).open
@@ -34,8 +36,8 @@ with tempfile.TemporaryDirectory() as directory, ZipFile(sys.argv[1]) as z:
     showcase=subprocess.Popen([sys.executable,"Start.py","--no-browser","--showcase","--port","0"],cwd=directory,stdout=subprocess.PIPE,text=True)
     try:
         assert showcase.stdout.readline().startswith("PASS")
-        assert showcase.stdout.readline().split("|")[1].strip().endswith("/#showcase=jade-valley")
-        print("PASS default normal boot URL, explicit isolated #showcase URL")
+        assert showcase.stdout.readline().split("|")[1].strip().endswith("/"+(study or delivery["showcase"][0])["hash"])
+        print("PASS isolated study boot and explicit #showcase URL" if study else "PASS default normal boot URL, explicit isolated #showcase URL")
     finally:
         showcase.terminate()
         showcase.wait(timeout=5)

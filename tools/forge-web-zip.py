@@ -20,7 +20,8 @@ for filename,sha in data["compiled"]["tree"].items():
     blobs["web/"+filename]=b
 blobs["delivery.json"]=(args.delivery/"delivery.json").read_bytes()
 for name in ["Start.py","README.txt","Start-Windows.cmd","Start-Mac.command"]:
-    raw=(Path(__file__).parent/"showcase"/name).read_bytes()
+    chosen="Mine.txt" if name=="README.txt" and any(s.get("study") for s in data["showcase"]) else name
+    raw=(Path(__file__).parent/"showcase"/chosen).read_bytes()
     blobs[name]=raw.replace(b"\r\n",b"\n").replace(b"\n",b"\r\n") if name.endswith(".cmd") else raw
 args.destination.parent.mkdir(parents=True,exist_ok=True)
 with ZipFile(args.destination,"x",compression=ZIP_DEFLATED) as z:

@@ -1,0 +1,216 @@
+{
+  "kind": "standalone-core-web",
+  "core": "0.4.0",
+  "contentABI": "0.3.5",
+  "base": "e25ce66b3a546532e54fad7392cbd8d88dba11a124fd8fa08de4a2306d11a463",
+  "project": "bc06559994f485d7082884c2297e7c2571b51b5a3ade4bfde6c04ed09f303de9",
+  "districts": "288aa1d14e9daebdbfb7436762a07f1a0268695db5aee3118092dc318914e04a",
+  "engine": "054380270b119fbbee13a217a79ab593da1f016b07dee52005f8e786863e7d37",
+  "summary": [
+    {
+      "id": "jade-valley",
+      "title": "栖灯谷",
+      "editedMeters": 14183,
+      "ways": 5,
+      "structures": 4,
+      "features": 85,
+      "models": 77,
+      "distinct": 6,
+      "triangles": 257308
+    },
+    {
+      "id": "echo-strata",
+      "title": "折光矿脉 · 岩相试样",
+      "study": [
+        "prism-atrium",
+        "ore-line",
+        "miners-loop"
+      ],
+      "editedMeters": 0,
+      "ways": 0,
+      "structures": 0,
+      "features": 25,
+      "models": 25,
+      "distinct": 4,
+      "triangles": 8888
+    }
+  ],
+  "warnings": [
+    {
+      "code": "RAPIER_REQUIRED",
+      "item": "jade-valley",
+      "msg": "地表按同一米格生成，仍须在游戏检查碰撞、交界与旧存档",
+      "at": [
+        110,
+        8.055,
+        196,
+        "L0"
+      ],
+      "level": "warning"
+    },
+    {
+      "code": "RIDE_REQUIRED",
+      "item": "jade-lift",
+      "msg": "未模拟动态载具包络，须试乘、召回及重载",
+      "at": [
+        198,
+        -6,
+        169,
+        "L-1"
+      ],
+      "level": "warning"
+    },
+    {
+      "code": "ART_REVIEW",
+      "item": "jade-valley",
+      "msg": "建筑外包围不能证明屋檐、楼梯和门扇全部安全，请实际试走",
+      "at": [
+        110,
+        8.055,
+        196,
+        "L0"
+      ],
+      "level": "warning"
+    },
+    {
+      "code": "STUDY_PLAY_REQUIRED",
+      "item": "echo-strata",
+      "msg": "不是地表区。须实测旧矿路线、洞顶净空、物件与存档；不得热装。",
+      "at": [
+        -113,
+        -9.7,
+        -85.5,
+        "L-1"
+      ],
+      "level": "warning"
+    }
+  ],
+  "tests": [
+    {
+      "id": "jade-valley",
+      "route": "9e32be9607aa71a3bdd45c252676469949d92bc559a682b5d6eba5cc014f918d",
+      "walk": 34,
+      "frames": 9165,
+      "rides": 3,
+      "recalls": 1,
+      "saves": 5,
+      "terrain": {
+        "samples": 64,
+        "aligned": 64,
+        "obstructed": [
+          {
+            "x": 122,
+            "z": 200,
+            "target": 8,
+            "hit": 8.62
+          },
+          {
+            "x": 150,
+            "z": 200,
+            "target": -2.892,
+            "hit": -2.2947750204503534
+          },
+          {
+            "x": 164,
+            "z": 214,
+            "target": 8,
+            "hit": 8.62
+          }
+        ],
+        "mismatched": [],
+        "untested": 36,
+        "maxError": 9.536743181826068e-7,
+        "legacy": {
+          "old": "windstars.base.site.meadow",
+          "next": "windstars.base.network.jade-valley",
+          "at": [
+            110,
+            8.055000419616698,
+            196
+          ]
+        }
+      },
+      "reload": 0.00006103515625,
+      "ranAt": "2026-12-13T14:10:39.150Z"
+    },
+    {
+      "id": "echo-strata",
+      "route": "711ab35d5e464756f451c2131bd52854dbd81e177cb67cee46a8dc1841bc4390",
+      "walk": 23,
+      "frames": 6463,
+      "rides": 2,
+      "recalls": 0,
+      "saves": 7,
+      "terrain": {
+        "samples": 0,
+        "aligned": 0,
+        "obstructed": [],
+        "mismatched": [],
+        "untested": 70,
+        "maxError": 0,
+        "legacy": {
+          "old": "windstars.base.network.prism-atrium",
+          "next": "windstars.base.network.prism-atrium",
+          "at": [
+            -113,
+            -9.699999885559082,
+            -91
+          ]
+        }
+      },
+      "reload": 0.00001049041748046875,
+      "ranAt": "2026-12-13T14:10:58.203Z"
+    }
+  ],
+  "note": "局部抽样和实际路线，不代表所有碰撞均已检查。不能安装为内容包。",
+  "showcase": [
+    {
+      "id": "jade-valley",
+      "title": "栖灯谷",
+      "hash": "#showcase=jade-valley"
+    },
+    {
+      "id": "echo-strata",
+      "title": "折光矿脉 · 岩相试样",
+      "hash": "#showcase=echo-strata",
+      "study": true
+    }
+  ],
+  "compiled": {
+    "tree": {
+      "THREE-LICENSE.txt": "bfe119ea4fd413f5f7ca3fcd63adb0c4a073ed39daa2fe7d3e6b769e21272601",
+      "assets/index-BBOZYam9.css": "2fe4333053a1b92d9c42a4558f441804baf16df3bc5a350bea7f09bb1283dc78",
+      "assets/index-BqqFL5JO.js": "97c262227525f1cb00af8dad038bdcc4ff4e54828f4490ee482e2fc81f65bc24",
+      "assets/rapier-wasm-DtoftTa9.js": "39ad97eeb000b7faed71a38e1f9e9f793a2c112277493626d251349c126cd9e5",
+      "assets/three-DZVkPoIP.js": "1ee60c5e0c67ddd429c0f4ffca68e51e81d580cb603fd3a9f0c69f4c9d201afe",
+      "basis/README.md": "930b11bbbb742b2525491b0964f0462d63d8b21383c0623ec4c98c43d53723c6",
+      "basis/basis_transcoder.js": "8478b5b6d6b74e7d3082b89f6417321d8d1dc0307f2b30d4484bb11b441696a1",
+      "basis/basis_transcoder.wasm": "6cf17dc889352c42e9acf8897107978d127005fe3386c36a0e3845e27967630a",
+      "index.html": "9209e05edee13694819690ede8196550a2b41f722cc736c11df5ef7538353b23",
+      "licenses/Apache-2.0.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "licenses/NOTICE.txt": "01f2a4dbf18953c49c1c05db3b766fe3c4b5b2f4fe1adaf476ccab6c2eff4460",
+      "licenses/Quaternius-Medieval_Village.txt": "27e495b22510f862cbcd1f8b954ffe53cb5278ca2f6e3b8f0a658dc45bff8c39",
+      "licenses/Quaternius-Nature.txt": "b7a9351ca5f22ca91178b292748892e521515a6e98189dbfcd32a9cefeabe5ef",
+      "licenses/gltf-transform.md": "2c4f111d00dbf22b10d31a14813c5f5de6a828640f7311f26b9dda89b3fce165",
+      "licenses/meshopt-MIT.md": "d1bc307ff896c7fc65e3ff4823cc478194f7a5bc6436f99534ebede4d9e2017a",
+      "liora.glb": "1fe99a8d6badd1eeaeeadf9f8bfe9e60318dccf594b793dfaaf34397f5ef7e9e",
+      "pavilion-far.glb": "8c96697b11121e0f7316ceb34cb9e5d54644a890ec645f1fb9fda80253f58e1a",
+      "pavilion.glb": "e0b00a21b62f9e806d8bcc8e1f578975e45d451cbbfc3a37c27c86122a28c15c",
+      "scenery.glb": "1ae7b576bf0bad72e76cbbf9d21495ce4d9c44ecb9ace35147c08908e61c63ed",
+      "strokes.ktx2": "bcc6fce825a5b4b7814cb22116f44521a05b8550e4bff4d68eb7f79126e30f25",
+      "sw.js": "76ee5c346b911b93a60b8c7aa6e0af9a50201f410c0d910d1c04f923d6cd9e40"
+    },
+    "assets": {
+      "verifiedBaselineSha256": "1ae7b576bf0bad72e76cbbf9d21495ce4d9c44ecb9ace35147c08908e61c63ed",
+      "verifiedArt": [
+        "liora.glb",
+        "pavilion-far.glb",
+        "pavilion.glb",
+        "scenery.glb",
+        "strokes.ktx2"
+      ],
+      "fileCount": 21,
+      "sceneryBytes": 12466784
+    }
+  }
+}

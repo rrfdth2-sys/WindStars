@@ -61,8 +61,8 @@ export async function explore({ state, go, use, drive, shot }) {
   );
 }
 
-export async function transport(page, mode) {
-  const { state, go, use, drive, shot } = await pilot(page);
+export async function transport(page, mode, options = {}) {
+  const { state, go, use, drive, shot } = await pilot(page, options);
   async function ride(line, next, shotName, jump = false) {
     const get = () =>
       page.evaluate((id) => {

@@ -29,7 +29,8 @@ for path, expected in manifest.items():
     if hashlib.sha256(content).hexdigest() != expected:
         raise RuntimeError("SHA-256 mismatch: " + path)
     cache["/" + path] = content
-fragment = delivery["showcase"][0]["hash"]
+study = next((d for d in delivery["showcase"] if d.get("study") is True), None)
+fragment = (study or delivery["showcase"][0])["hash"]
 if not re.fullmatch(r"#showcase=[a-z][a-z0-9-]{0,38}", fragment):
     raise RuntimeError("Bad display target")
 print("PASS:", len(cache), "shipped files", delivery["districts"], flush=True)
@@ -37,7 +38,7 @@ parser = argparse.ArgumentParser()
 parser.add_argument("--check", action="store_true")
 parser.add_argument("--no-browser", action="store_true")
 parser.add_argument("--showcase", action="store_true", help="Open isolated Studio trial instead of the normal game")
-parser.add_argument("--port", type=int, default=41319)
+parser.add_argument("--port", type=int, default=41663 if study else 41319)
 args = parser.parse_args()
 if args.check:
     sys.exit(0)
@@ -69,7 +70,7 @@ class Game(BaseHTTPRequestHandler):
 
 with ThreadingHTTPServer(("127.0.0.1", args.port), Game) as server:
     addr = "127.0.0.1:" + str(server.server_port)
-    url = "http://" + addr + "/" + (fragment if args.showcase else "")
+    url = "http://" + addr + "/" + (fragment if study or args.showcase else "")
     print("WindStars  |  " + url + "  |  Ctrl+C to stop", flush=True)
     if not args.no_browser:
         webbrowser.open(url)
