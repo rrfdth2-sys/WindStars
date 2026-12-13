@@ -6,7 +6,9 @@ import { performance } from "node:perf_hooks";
 import assert from "node:assert/strict";
 import { openReview } from "./e10b-review.mjs";
 
-const [, , stage, out, previous]=process.argv;
+const [, , stage, out, option]=process.argv;
+const priorityOnly=option==="--s6-only";
+const previous=priorityOnly?undefined:option;
 if(!stage||!out||existsSync(out))throw Error("node tools/e10b-render.mjs <staging folder> <NEW WebGL evidence folder>");
 const target=resolve(out);
 if(["public","dist","src","android","studio",".git"].some(x=>target===resolve(x)||target.startsWith(resolve(x)+"/")))throw Error("not a development-only output");
@@ -19,6 +21,7 @@ const hash=b=>createHash("sha256").update(b).digest("hex");
 if(previous){
  const old=JSON.parse(readFileSync(join(previous,"visual.json"),"utf8"));
  assert.equal(old.catalogSha256,hash(readFileSync(join(stage,"index.json"))),"different stage cannot reuse evidence");
+ assert.equal(old.reviewProfile,"neutral tone mapping v2; original material/texture bytes preserved","old photographic profile differs");
  for(const v of old.verified){
   assert(/^[0-9a-f]{24}\.webp$/.test(v.path));
   const b=readFileSync(join(previous,"thumbs",v.path));
@@ -28,7 +31,10 @@ if(previous){
  }
 }
 const priorIds=new Set(verified.map(a=>a.id));
-const todo=app.entries.filter(a=>!priorIds.has(a.id));
+const selection=JSON.parse(readFileSync(new URL("./e10b-s6-review.json",import.meta.url),"utf8"));
+const preferred=new Set(selection.flatMap(s=>s.models));
+const requested=app.entries.filter(a=>!priorityOnly||preferred.has(a.id));
+const todo=requested.filter(a=>!priorIds.has(a.id));
 let browser;
 try{
  const start=performance.now();
@@ -55,37 +61,21 @@ try{
    writeFileSync(join(thumbs,row.path),b,{flag:"wx"});
    verified.push({...record,sha256:hash(b),bytes:b.length});
   }
-  if(i%48===0||i+8>=todo.length)console.log("render",verified.length,"/",app.entries.length,"rejects",rejects.length);
+  if(i%48===0||i+8>=todo.length)console.log("render",verified.length,"/",requested.length,"rejects",rejects.length);
  }
  const stageMs=performance.now()-renderStart;
  const catalog=new Map(app.entries.map(a=>[a.id,a]));
  const passed=new Set(verified.map(r=>r.id));
- const priorities=[
-  ["天然岩洞",r=>r.category==="岩石"||r.category==="植被",["Rock_Medium_1","Rock_Medium_3","Fern_1","Vine"]],
-  ["人工矿道",r=>r.category==="地下设施"||r.category==="家具",["barrier","cage","Prop_Crate","crate","barrel"]],
-  ["晶矿洞窟",r=>r.category==="矿物",["Crystal","Quartz","Gold","Copper","Ore"]],
-  ["废弃矿区",r=>r.category==="岩石"||r.category==="家具"||r.category==="地下设施",["rubble","barrel","Fuel","crate","torch"]],
-  ["地下遗迹",r=>r.category==="遗迹"||r.category==="建筑",["statue","pillar","Column","Arch","Floor_Brick"]],
-  ["地下水域参考（干岸用）",r=>r.category==="岩石"||r.category==="植被",["Rock_Medium","Pebble","Fern","Clover"]],
- ];
- const proposed=[];const included=new Set();
- for(const [style,rule,prefer] of priorities){
-  const items=app.entries.filter(x=>rule(x)&&passed.has(x.id)&&!included.has(x.id));
-  const chosen=[];
-  for(const hint of prefer){
-   const item=items.find(x=>x.name.toLowerCase().includes(hint.toLowerCase())&&!chosen.some(y=>y.id===x.id));
-   if(item)chosen.push(item);
-  }
-  for(const item of items)if(chosen.length<6&&!chosen.includes(item))chosen.push(item);
-  for(const item of chosen.slice(0,6)){included.add(item.id);proposed.push({style,id:item.id,purpose:"art-review reference only"});}
- }
- const note="S6-B 选型参照 · 未批准候选不得进入正式地图；水域不新增生态、固体或游泳碰撞";
- await page.evaluate(({ids,note})=>window.e10b.sheet(ids,"地下六种风格 · 先挑素材",note,"00"),{ids:proposed.map(q=>q.id),note});
+ const s6=selection;
+ const proposed=s6.flatMap(group=>group.models.map(id=>({style:group.label,id,purpose:group.note}))).filter(x=>passed.has(x.id));
+ const note="有色源材质 · 未批准候选不得进入正式地图；水域仅干岸参照，不涉生态/流场/游泳碰撞";
+ await page.evaluate(({items,note})=>window.e10b.sheet(items.map(q=>q.id),"地下六种风格 · 源模型送审",note,"00",
+    Object.fromEntries(items.map(q=>[q.id,q.style]))),{items:proposed,note});
  await page.locator("#sheet").screenshot({path:join(target,"sheets","00-s6b-priority.png")});
  const ranked=[...verified].sort((a,b)=>catalog.get(a.id).category.localeCompare(catalog.get(b.id).category,"zh")
   || (a.id<b.id?-1:1));
  let sheets=0;
- for(let i=0;i<ranked.length;i+=48){
+ for(let i=0;!priorityOnly&&i<ranked.length;i+=48){
   const rows=ranked.slice(i,i+48);
   const ord=String(++sheets).padStart(2,"0");
   await page.evaluate(({ids,ord,total,from})=>window.e10b.sheet(ids,"源模型真实缩略图",
@@ -109,10 +99,11 @@ try{
  writeFileSync(join(target,"visual.json"),JSON.stringify({
   schema:"windstars.e10b.visual.1",hardware:"Chromium WebGL2 / SwiftShader; not fps",
   catalogSha256:hash(readFileSync(join(stage,"index.json"))),
-  inventory:app.entries.length,verified:verified.map(({ms,...keep})=>keep),rejects,proposed,
+  reviewProfile:"neutral tone mapping v2; original material/texture bytes preserved",
+  inventory:app.entries.length,priorityOnly,verified:verified.map(({ms,...keep})=>keep),rejects,proposed,
   sheetFiles,totalWallMs:Math.round(performance.now()-start),stageMs:Math.round(stageMs),
  },null,2)+"\n",{flag:"wx"});
- console.log("PASS visual",verified.length,"/",app.entries.length,"sheets",sheets+1,
+ console.log("PASS visual",verified.length,"/",requested.length,"sheets",sheets+1,
   "UI 中文/ID 切换、真 3D、受保护路径拒绝、候选无准入");
  if(rejects.length)process.exitCode=1;
 }finally{

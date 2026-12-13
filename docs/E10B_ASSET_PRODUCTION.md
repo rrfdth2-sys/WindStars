@@ -172,3 +172,21 @@ Android 构建/设备试验未运行。没有测试或修改真实玩家记录�
     python3 -B tests/e10b-import-guards.py /path/Nature.zip /path/e10b/staged
 
 隔离 ZERO 正式准入，资源库及工具不上游戏包；这里没有生成地图、替换发行或制作 APK。
+
+## M7 · 送审色彩和可查证据
+
+更换审阅灯光曝光以避免原模型色被漂白；没有改原材质或贴图。逐个核对 531 份
+模型文件、位置/顶点指纹和共享对象地址，复拍前后全部一致。六类 36 个手选样本
+仅用于 S6-B 选材：移除错误归类的装饰武器和不适合水下的树，矿样不是晶簇，
+暗河一行仅作干岸石材。是否贴合游戏、是否可以碰撞及是否进入正式区仍待分别验收。
+全库 531 件在新中性灯光下重新生成带尺寸/实际三角面验证的 WebGL 取景，13 张
+联系图，零退出失败，不是实机游玩截图。单独送审图与全库联系图分别实拍、候选
+相同，不把截图字节当模型哈希。最终工具下再次核对 Studio/CLI 原包与修订流程、
+4 源 GLB、现有 Web 和候选拒绝；记录见 checks/e10b/refinement.json。
+
+    node tools/e10b-query.mjs /path/e10b/staged '{"text":"矿物 Copper","maxTriangles":800}'
+    CHROMIUM=/path/chromium node tools/e10b-render.mjs /path/e10b/staged /path/e10b/priority --s6-only
+    python3 tools/e10b-evidence.py /path/e10b/staged /path/e10b/full-review /path/portable-evidence
+
+证据 ZIP 仅含索引、日志和图片，不重复打包整个授权源库存、不发布到正式游戏。
+先从主说明复现，核对 Git 源与证据清单，再选个别样本做人工光照、碰撞与设备审核。

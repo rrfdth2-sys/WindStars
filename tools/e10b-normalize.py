@@ -30,14 +30,14 @@ QUANTIZE = 100000
 COMPONENT = {5120:"b", 5121:"B", 5122:"h", 5123:"H", 5125:"I", 5126:"f"}
 NCOMP = {"SCALAR":1, "VEC2":2, "VEC3":3, "VEC4":4}
 CATEGORIES = [
-    (r"ore|copper|iron|gold|tin|silver|coal|crystal|gem|ingot|nugget|pearl|quartz|diamond|ruby|sapphire|emerald", "矿物", "矿料与晶体", ["矿洞","矿脉","晶洞","矿样"]),
+    (r"^(?:ore|copper|iron|gold|tin|silver|coal|crystal|gem|ingot|nugget|pearl|quartz|diamond|ruby|sapphire|emerald)(?:_|$)", "矿物", "矿料与晶体", ["矿洞","矿脉","晶洞","矿样"]),
     (r"rock|pebble|stone_chunk|rubble", "岩石", "块石", ["天然岩洞","山地","矿洞"]),
     (r"ruin|altar|statue|tomb|gravestone|coffin|sarcophagus|column|pillar|plinth", "遗迹", "遗迹构件", ["地下遗迹","石刻"]),
     (r"mine|rail|wagon|cart|cage|trap|grate|gate|torch|candle|chandelier|dungeon|barrier", "地下设施", "地下设施", ["矿道","洞室"]),
     (r"fern|vine|flower|mushroom|clover|bush|grass|tree|pine|plant|leaf|leaves|hedge|petal", "植被", "植被", ["天然岩洞","地表"]),
     (r"fence|roof|chimney|floor|stair|wall|door|window|balcony|support|corner|arch|beam|pillar|tile|frame|overhang|holecover|brick|border", "建筑", "建筑构件", ["村落","建筑轮廓"]),
     (r"chest|barrel|crate|chair|table|cabinet|shelf|shelv|bench|bed|container|jug|basket|rack|keg|bag|bookcase|pot|box|stool|trunk", "家具", "陈设与储物", ["村落","矿道","房间"]),
-    (r"banner|flag|carpet|rug|bottle|cup|skull|bone|book|scroll|chain|weapon|sword|shield|coin|food|bread|apple|plank|key|plate", "装饰", "装饰与杂物", ["布景"]),
+    (r"banner|flag|carpet|rug|bottle|cup|skull|bone|book|scroll|chain|weapon|sword|shield|coin|food|bread|apple|plank|key|plate|textile|fabric|cloth", "装饰", "装饰与杂物", ["布景"]),
 ]
 
 def category(id, name):

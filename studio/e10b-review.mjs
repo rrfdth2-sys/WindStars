@@ -5,14 +5,14 @@ const by=id=>document.getElementById(id);
 const canvas=new T.WebGLRenderer({alpha:true,antialias:true,preserveDrawingBuffer:true});
 canvas.setSize(320,320,false);
 canvas.outputColorSpace=T.SRGBColorSpace;
-canvas.toneMapping=T.NoToneMapping;
+canvas.toneMapping=T.NeutralToneMapping;
 canvas.setClearColor(0,0);
 by("preview").replaceChildren(canvas.domElement);
 const scene=new T.Scene();
-scene.add(new T.HemisphereLight(0xe9f0ff,0xa88b73, 2.0));
-const key=new T.DirectionalLight(0xfff1de,2.2);
+scene.add(new T.HemisphereLight(0xf2f6ff,0xa39381, 1.10));
+const key=new T.DirectionalLight(0xfff3e4,1.45);
 key.position.set(4,5,3);scene.add(key);
-const fill=new T.DirectionalLight(0xd5edff,.8);
+const fill=new T.DirectionalLight(0xd9edff,.44);
 fill.position.set(-4,3,-5);scene.add(fill);
 const camera=new T.OrthographicCamera(-1,1,1,-1,.01,30);
 const loader=new GLTFLoader();
@@ -177,7 +177,7 @@ const e10b=Object.freeze({
   });
  },
  status:()=>({ready:db.length,selected:active,live:!!shown}),
- async sheet(ids,title,note,page){
+ async sheet(ids,title,note,page,styleMap={}){
   document.body.classList.add("sheet-mode");
   const sheet=by("sheet"),banner=text(document.createElement("div"),"WINDSTARS　/　星图工坊　/　E10-B "+page);
   banner.className="sheet-kicker";
@@ -190,6 +190,7 @@ const e10b=Object.freeze({
    const img=document.createElement("img");img.alt=a.name;img.src=thumbPath(a);
    card.append(img,text(document.createElement("strong"),a.name),
     text(document.createElement("small"),a.category+" · "+a.triangles+" 面 · "+(a.pack.startsWith("qtn:")?"QTN":"KayKit")));
+   if(styleMap[id])card.append(text(document.createElement("small"),styleMap[id]));
    card.title=a.id;grid.append(card);pictures.push(img.decode());
   }
   sheet.replaceChildren(banner,text(document.createElement("h1"),title),rule,
