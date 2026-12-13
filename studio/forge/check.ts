@@ -5,6 +5,7 @@ import {
   type Feature,
 } from "../../src/cartography/layout";
 import { cellAt } from "../../src/cartography/cells";
+import { footprintAt } from "../../src/cartography/geology";
 import { distance, isBridge, onSpan, track } from "../../src/cartography/paths";
 import { within, type District } from "../../src/cartography/region";
 import { sites, reserved } from "../../src/land";
@@ -138,11 +139,24 @@ export function inspectArea(
         !m ||
         m.kind !== "model" ||
         !(
-          m.solid &&
-          ["岩石", "家具", "装饰"].includes(requireApproved(m.model!).category)
+          (m.solid &&
+            ["岩石", "家具", "装饰"].includes(
+              requireApproved(m.model!).category,
+            )) ||
+          (!m.solid &&
+            m.model === "Fern_1" &&
+            (m.scale ?? 1) <= 0.65 &&
+            requireApproved(m.model).collision === "none")
         )
       )
-        issue("STUDY_PROP", o.id, "仅准入具有物理体的 E09 矿区小件", o.at);
+        issue("STUDY_PROP", o.id, "仅准入已审核物理小件和低矮无碰撞矿蕨", o.at);
+      for (const f of d.caveStudy.fittings ?? [])
+        for (const [u, v] of footprintAt(f))
+          if (
+            Math.hypot(x - u, z - v) <
+            o.r + (f.kind === "brace" ? 0.34 : 0.81)
+          )
+            issue("STUDY_FITTING", o.id, "装置与物件相交：" + f.id, o.at);
       if (o.r > 1.5)
         issue("STUDY_BUDGET", o.id, "物件尺寸超过试样净空预算", o.at);
       for (const f of layout.features) {

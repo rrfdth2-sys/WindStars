@@ -99,10 +99,13 @@ export function mountRock(
      float fractures=1.-smoothstep(.006,.026,abs(bedding(p0.xz*1.34+grit*.17)-.5));
      diffuseColor.rgb*=mix(vec3(.53,.59,.71),vec3(1.34,1.15,.96),pool)*(.55+grit*.83)-.21*fractures;
      diffuseColor.rgb+=vec3(.04,.028,.019)*step(.79,grit);
+   }else if(rockClass.x>4.5 && rockClass.x<5.5){
+     float grain=bedding(vec2(dot(p0.xz,vec2(22.,12.)),2.*p0.y+drift*1.5));
+     diffuseColor.rgb*=.56+.91*grain;
    }else if(rockClass.x<3.5){
      vec3 vein=vec3(.88,.90,1.1)+vec3(.42,.19,.09)*garnet;
      diffuseColor.rgb*=vein*sediment*(.60+.67*grit+.18*stripe-.38*seam);
-     diffuseColor.rgb+=vec3(.13,.092,.058)*silver*smoothstep(.42,.62,grit);
+     diffuseColor.rgb+=vec3(.18,.15,.085)*silver*smoothstep(.42,.62,grit);
    }
    `,
         )
@@ -113,11 +116,13 @@ export function mountRock(
    vec3 outNormal=inverseTransformDirection(normal,viewMatrix);
    float lamp=dot(outNormal,normalize(vec3(-.45,.74,-.48)))*.5+.5;
    float flecks=smoothstep(.79,.90,bedding(strataUV*21.+.45*drift));
-   if(rockClass.x>3.5){
-      float edge=pow(1.-abs(dot(normal,normalize(vViewPosition))),2.5);
-      totalEmissiveRadiance+=diffuseColor.rgb*(.63+.65*rockClass.y+.22*lamp+.067*sin(.95*seepClock+unitAt.x))+.12*edge;
+   if(rockClass.x>6.5)totalEmissiveRadiance+=vec3(2.8,1.42,.42);
+   else if(rockClass.x>4.5)totalEmissiveRadiance+=diffuseColor.rgb*(.29+.19*lamp)+geodeLight*.5;
+   else if(rockClass.x>3.5){
+      float edge=pow(max(0.,1.-abs(dot(normal,normalize(vViewPosition)))),2.5);
+      totalEmissiveRadiance+=diffuseColor.rgb*(.43+.69*rockClass.y+.43*lamp+.067*sin(.95*seepClock+unitAt.x))+.16*edge;
    }else{
-      totalEmissiveRadiance+=diffuseColor.rgb*(.18+.23*lamp)*rockClass.y+geodeLight*(.83+.14*lamp);
+      totalEmissiveRadiance+=diffuseColor.rgb*(.10+.36*lamp)*rockClass.y+geodeLight*(.83+.14*lamp);
       totalEmissiveRadiance+=vec3(.023,.028,.032)*flecks*grit;
    }
    `,

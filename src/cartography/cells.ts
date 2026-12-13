@@ -18,6 +18,15 @@ type Cell = {
 export const cells = new Map<number, Cell>();
 const key = (x: number, z: number) => Math.floor(x) * 1024 + Math.floor(z);
 export const cellAt = (x: number, z: number) => cells.get(key(x, z));
+// Geometric seam with the original, hand-surveyed western gallery.
+export function openJoin({ x, z, exit }: Cell, dx: number) {
+  return (
+    !!exit ||
+    (x === -134 &&
+      dx === -1 &&
+      ((z >= -103 && z < -79) || (z >= -206 && z < -189)))
+  );
+}
 const groundCable = routes.find(
   (f) =>
     f.id === "ridge-cable" && f.kind === "cable" && f.points[0][3] === "L0",

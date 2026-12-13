@@ -2,7 +2,10 @@
 // Same shell triangles go to the renderer and Rapier. Authoring can use this
 // module headlessly; no Three.js, DOM, collision world or timers here.
 import { cellAt } from "./cells";
+import { fitMine } from "./mine-kit";
+import { footprintAt } from "./geology";
 import type { Bed, Study } from "./geology";
+import type { Feature } from "./layout";
 export type Cell = NonNullable<ReturnType<typeof cellAt>>;
 type V = number[];
 const { sin, cos, min, max, abs, hypot, floor } = Math;
@@ -59,7 +62,7 @@ export type Seep = {
   phase: number;
 };
 export type Gem = { at: V; color: number; r: number };
-export function shapeRock(plan: Study) {
+export function shapeRock(plan: Study, models: Feature[] = []) {
   const { seed, keep } = plan;
   const beds = new Map(plan.beds.map((b) => [b.target, b]));
   const own = (cell: Cell) => beds.get(cell.id);
@@ -77,6 +80,11 @@ export function shapeRock(plan: Study) {
     facets: 0,
     stalactites: 0,
     geodes: 0,
+    skerries: 0,
+    tiebacks: 0,
+    braces: 0,
+    sidings: 0,
+    lamps: 0,
     lowpoint: Infinity,
     minSpan: Infinity,
     maxSpan: 0,
@@ -84,10 +92,14 @@ export function shapeRock(plan: Study) {
   const droplets: Seep[] = [],
     gems: Gem[] = [];
   const joints = new Map<string, Ridge>();
+  // Reserve columns and cart sidings before the geological scatter.
+  const fittings = (plan.fittings ?? []).flatMap((f) => footprintAt(f));
   const mask = (x: number, z: number) => {
     let distance = 4;
     for (const [a, b, r] of keep)
       distance = min(distance, hypot(x - a, z - b) - r);
+    for (const [a, b] of fittings)
+      distance = min(distance, hypot(x - a, z - b) - 0.26);
     return ease((distance - 0.16) / 1.15);
   };
   function joint(c: Cell, x: number, z: number) {
@@ -107,16 +119,30 @@ export function shapeRock(plan: Study) {
       for (const dz of [-0.5, 0.5]) {
         const other = cellAt(x + dx, z + dz);
         if (!other) continue;
-        if (!own(other)) stop = true;
-        else incident.push(other);
+        if (!own(other)) {
+          stop = true;
+          // End the vault on the lower of the surveyed lintels, rather
+          // than exposing the rectangular step between them. Leave the
+          // host's open shafts, floor and ramp profile entirely alone.
+          if (!other.open && !other.shaft)
+            height = min(
+              height,
+              max(3.1, other.height + other.floor(x, z) - c.floor(x, z)),
+            );
+        }
+        incident.push(other);
         u += dx;
         v += dz;
         count++;
       }
-    if (!stop && incident.length) {
+    if (incident.length) {
       const edge = incident.reduce((a, b) => (b.height < a.height ? b : a));
-      height = edge.height;
-      bed = own(edge)!;
+      if (!stop) {
+        height = edge.height;
+        bed = own(edge)!;
+      } else
+        for (const side of incident)
+          if (own(side)) height = min(height, side.height);
     }
     const m = hypot(u, v) || 1;
     u /= m;
@@ -141,7 +167,7 @@ export function shapeRock(plan: Study) {
       (0.235 * (1 - room) + 0.155 * fault + 0.097 * loose + 0.095 * mantle);
     const span = height - min(height - 3.04, cut) * bed.relief * open;
     const side = (0.13 + 0.21 * fault) * bed.relief * open;
-    const j = count === 4 ? 0.185 * open : 0;
+    const j = count === 4 ? 0.293 * open : 0;
     const roof = [
       x + side * u + j * (hash(x, z, seed + 12) - 0.5),
       c.floor(x, z) + span,
@@ -151,7 +177,7 @@ export function shapeRock(plan: Study) {
     joints.set(key, point);
     return point;
   }
-  // The first 1.9 metres keep the walking tube. Above the shoulders, deep
+  // Keep knee-level talus in a narrow margin. Above the shoulders, deep
   // receding and overhanging laminae form a real concave section.
   const rows = [
     0, 0.061, 0.154, 0.28, 0.417, 0.57, 0.632, 0.715, 0.824, 0.861, 0.956, 1,
@@ -172,15 +198,28 @@ export function shapeRock(plan: Study) {
     const swell = sin((r - 0.35) * Math.PI * 1.62);
     const undercut =
       (i === 6 || i === 9 ? -0.21 : 0.08) + (m - 0.5) * 0.71 + (d - 0.5) * 0.41;
+    // Break the ruler-straight foot seam with a weathered toe. The wider
+    // shoulder and crest remain above a standing capsule. Offset is inward
+    // only; a recess outside the survey would permit losing the region.
+    const k = noise(x * 0.31 + 26, z * 0.33 - 4, seed + 131);
+    const toe =
+      (i === 1 ? 0.66 : i === 2 ? 0.51 : 0.29) * (0.28 + k * 0.57 + m * 0.46) +
+      (m - 0.46) * 0.26;
     const thickness = min(
       0.91,
-      max(-0.13, mix(-0.15 * m, 0.34 * swell + undercut + 0.11, reach)),
+      max(0.018, mix(toe, 0.48 * swell + undercut + 0.15, reach)),
     );
-    const drift = weight * (hash(x + 17 * i, z, seed + 312) - 0.5) * 0.28;
+    const drift =
+      weight *
+      (hash(x + 17 * i, z, seed + 312) - 0.5) *
+      (u * v === 0 ? 0.26 : 0.024);
+    // The inward limit prevents neighboring corners of a metre-square
+    // from folding over one another at a dead end.
+    const w = u * v === 0 ? thickness : min(0.49, thickness);
     return [
-      x + weight * u * thickness - v * drift,
+      x + weight * u * w - v * drift,
       y + t * h,
-      z + weight * v * thickness + u * drift,
+      z + weight * v * w + u * drift,
     ];
   }
   // Reuse a native color buffer + a pair of interpolated style values.
@@ -218,7 +257,7 @@ export function shapeRock(plan: Study) {
   }
   // Wedges grow from the measured shell normal. Facets are shared by the
   // collision mesh; emissive surfaces and low rim lighting are shader-only.
-  const sourceLimits = { tapers: 195, clusters: 70, drips: 18 };
+  const sourceLimits = { tapers: 195, clusters: 64, drips: 18, skerries: 236 };
   function spindle(
     base: V,
     direction: V,
@@ -362,6 +401,73 @@ export function shapeRock(plan: Study) {
     }
     return top;
   }
+  // Weathered breccia grows from the rock face. Embed the root, step up
+  // two broken fracture shelves, and close the crown. This shares the
+  // same block, lighting and collision budget as the parent wall.
+  function skerry(
+    x: number,
+    y: number,
+    z: number,
+    dx: number,
+    dz: number,
+    len: number,
+    depth: number,
+    h: number,
+    bed: Bed,
+    salt: number,
+  ) {
+    if (stats.skerries >= sourceLimits.skerries) return;
+    const sides = 6,
+      start = pos.length / 3;
+    const k = hash(salt, 2, seed + 1);
+    const rings = [
+      [-0.06, 0.84, 0],
+      [0.24, 1, 0.11],
+      [0.74, 0.72, -0.17],
+      [1, 0.28, -0.29],
+    ];
+    for (let j = 0; j < rings.length; j++) {
+      const [level, r, inset] = rings[j];
+      for (let i = 0; i < sides; i++) {
+        const a = (i * Math.PI) / 3 + k + 0.089 * j;
+        const along =
+          len *
+          (r * cos(a) * (0.76 + hash(salt, i, seed) * 0.31) +
+            0.37 * level * (k - 0.43));
+        const into =
+          depth *
+          (r * sin(a) * (0.67 + hash(salt, i, seed + 23) * 0.44) + inset);
+        const e = vertex(
+          [
+            x - dx * into + dz * along,
+            y +
+              h *
+                (level +
+                  (0.03 + 0.17 * level) *
+                    (hash(salt + i, j, seed + 171) - 0.5)),
+            z - dz * into - dx * along,
+          ],
+          bed,
+          1,
+          0.57 + 0.5 * level,
+        );
+        if (j > 0) {
+          const next = e + (i === sides - 1 ? 1 - sides : 1);
+          indices.push(e - sides, next - sides, next, e - sides, next, e);
+        }
+      }
+    }
+    const end = start + (rings.length - 1) * sides;
+    for (let j = 1; j < sides - 1; j++)
+      indices.push(start, start + j + 1, start + j, end, end + j, end + j + 1);
+    stats.skerries++;
+  }
+  const protectedProp = (x: number, z: number, r: number) =>
+    models.some(
+      (f) =>
+        f.kind === "model" &&
+        Math.hypot(x - f.points[0][0], z - f.points[0][2]) < r,
+    );
   function wall(c: Cell, a: V, b: V, dx: number, dz: number) {
     const bed = own(c)!;
     const p = joint(c, a[0], a[2]),
@@ -392,26 +498,65 @@ export function shapeRock(plan: Study) {
       );
     }
     if (
-      stats.geodes >= sourceLimits.clusters ||
       mask(x, z) < 0.86 ||
-      hash(u, v, seed + 80) > 0.29 * bed.clusters
+      protectedProp(x, z, 1.45) ||
+      Math.min(p.open, q.open) < 0.44
+    )
+      return;
+    const pile = noise(x * 0.39 - 2.9, z * 0.33 + 8.9, seed + 201);
+    const salt = (u * 1024 + v) * 17;
+    if (hash(u, v, seed + 191) < bed.relief * (0.16 + pile * 0.51)) {
+      const k = hash(u, v, seed + 192);
+      skerry(
+        x - dx * 0.33,
+        y,
+        z - dz * 0.33,
+        dx,
+        dz,
+        0.45 + k * 0.57,
+        0.31 + pile * 0.39,
+        0.36 + 1.08 * k * (0.46 + pile),
+        bed,
+        salt,
+      );
+      if (k > 0.31) {
+        const side = (pile > 0.46 ? 1 : -1) * (0.31 + k * 0.23);
+        skerry(
+          x - dx * 0.67 + dz * side,
+          y,
+          z - dz * 0.67 - dx * side,
+          dx,
+          dz,
+          0.25 + k * 0.22,
+          0.23 + pile * 0.23,
+          0.13 + 0.29 * pile,
+          bed,
+          salt + 1,
+        );
+      }
+    }
+    if (
+      stats.geodes >= sourceLimits.clusters ||
+      hash(u, v, seed + 80) > (0.19 + 0.14 * pile) * bed.clusters
     )
       return;
     const n = hash(u, v, seed + 9),
       tall = (bed.preset === "crystal" ? 1.9 : 1.07) * (0.6 + n * 0.56);
-    const salt = (u * 1024 + v) * 17;
-    // Start inside the edge of the wall. The tallest point is offset toward
-    // the corridor, away from the old posts. Hard cap: 0.94m of lateral reach.
-    const py = y + 0.19 + hash(u, v, seed + 29) * 1.41;
-    const k = 2 + floor(3 * hash(u, v, seed + 39));
+    const elevated = hash(u, v, seed + 79) > 0.63;
+    const py = y + (elevated ? 1.16 : 0.24) + hash(u, v, seed + 29) * 0.84;
+    const k = 2 + floor(4 * hash(u, v, seed + 39));
     for (let i = 0; i < k; i++) {
       const s = i === 0 ? 1 : 0.39 + 0.37 * hash(u, v, seed + 56 + i),
-        t = (i / k - 0.5) * 0.89;
-      const reach = min(0.78, 0.37 + tall * 0.23) * s;
+        t = i === 0 ? 0 : (i / (k - 1) - 0.58) * 1.24;
+      const flare = i === 0 ? (hash(u, v, seed + 179) - 0.5) * 0.76 : t * 0.66;
+      const reach =
+        min(0.87, 0.53 + tall * 0.14 + 0.18 * hash(u, v, seed + 102 + i)) *
+        (0.78 + 0.31 * s);
+      const lift = Math.min(0.92, hash(u, v, seed + 152 + i) * 0.43 + 0.52) * s;
       spindle(
-        [x + dx * 0.135 + t * dz, py - 0.28 * s, z + dz * 0.135 - t * dx],
-        [-dx * reach + dz * t * 0.35, tall * s, -dz * reach - dx * t * 0.35],
-        (0.11 + 0.16 * n) * s,
+        [x - dx * 0.066 + t * dz, py - 0.29 * s, z - dz * 0.066 - t * dx],
+        [-dx * reach + dz * flare, tall * lift, -dz * reach - dx * flare],
+        (0.13 + 0.17 * n) * (0.5 + 0.56 * s),
         bed,
         false,
         salt + i,
@@ -424,7 +569,61 @@ export function shapeRock(plan: Study) {
       r: 1.1 + tall,
     });
   }
+  // A dye-only tieback for the first four metres of an unchanged,
+  // adjoining, closed drift. Only substitute the host's original quads;
+  // the contour, physical coordinates and aperture are left unchanged.
+  function tieback(c: Cell) {
+    if (c.shaft || c.open || c.exit || c.layer !== "L-1" || own(c)) return;
+    for (let i = 1; i <= 4; i++)
+      for (const [dx, dz] of [
+        [1, 0],
+        [-1, 0],
+        [0, 1],
+        [0, -1],
+      ]) {
+        const next = cellAt(c.x + dx * i, c.z + dz * i);
+        if (!next || !own(next)) continue;
+        let valid = true;
+        for (let k = 1; k < i; k++)
+          if (cellAt(c.x + dx * k, c.z + dz * k)?.id !== c.id) valid = false;
+        if (valid) {
+          stats.tiebacks++;
+          return own(next);
+        }
+      }
+  }
   function finish() {
+    for (const f of plan.fittings ?? []) {
+      const c = cellAt(...f.at)!,
+        bed = own(c)!;
+      fitMine(f, c.floor(...f.at), bed, {
+        face: (pts, tag, tint) => {
+          const start = pos.length / 3;
+          for (const p of pts) {
+            pos.push(...p.map(uv));
+            for (const k of [16, 8, 0]) colors.push(ref(tint, k));
+            traits.push(tag, bed.shade);
+          }
+          indices.push(
+            start,
+            start + 1,
+            start + 2,
+            start,
+            start + 2,
+            start + 3,
+          );
+        },
+        glow: (at, color, r) => {
+          stats.lamps++;
+          gems.unshift({ at, color, r });
+        },
+        ore: (at, d, r, i) => {
+          spindle(at, d, r, bed, false, seed + i);
+        },
+      });
+      if (f.kind === "brace") stats.braces++;
+      else stats.sidings++;
+    }
     if (stats.lowpoint === Infinity) stats.lowpoint = stats.minSpan;
     stats.facets = indices.length / 3;
     if (
@@ -440,6 +639,8 @@ export function shapeRock(plan: Study) {
     own,
     surface,
     wall,
+    tieback,
+    patch,
     finish,
     roof: (cell: Cell, x: number, z: number) => joint(cell, x, z).roof,
   };

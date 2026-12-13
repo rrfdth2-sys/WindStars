@@ -9,9 +9,28 @@ export type Bed = {
   drips: number;
   shade: number;
 };
+// Bounded authoring primitives in the same units and coordinate space.
+// All framing, fallen rock and rails use the runtime's existing mesh shell.
+export type Fitting = {
+  id: string;
+  kind: "brace" | "siding";
+  at: [number, number]; // floor x,z
+  along: "x" | "z";
+  span: number; // post spacing, or length of the static loading siding
+};
+export const offsetAt = (r: Fitting, s: number, a: number): [number, number] =>
+  r.along === "x" ? [r.at[0] + s, r.at[1] + a] : [r.at[0] - a, r.at[1] + s];
+export function footprintAt(r: Fitting) {
+  if (r.kind === "brace")
+    return [-1, 1].map((sign) => offsetAt(r, 0, sign * r.span * 0.5));
+  return Array.from({ length: Math.ceil(r.span * 2) + 1 }, (_, i) =>
+    offsetAt(r, r.span * (i / Math.ceil(r.span * 2) - 0.5), 0),
+  );
+}
 export type Study = {
   seed: number;
   beds: Bed[];
+  fittings?: Fitting[];
   // Surveyed clearance cylinders for old columns, lintels and hanging relics.
   keep: [number, number, number][];
 };

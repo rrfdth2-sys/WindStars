@@ -4,14 +4,14 @@ import { mountRock } from "./rock-finish";
 import * as T from "three";
 import { mineStone } from "../world/caverns";
 import { time } from "../sky";
-import { cells, cellAt } from "./cells";
+import { cells, cellAt, openJoin } from "./cells";
 import { height } from "../land";
 import { cyl, glow, mesh, group } from "../art";
 import type { Physics } from "../physics";
 export function excavation(scene: T.Scene, phys: Physics) {
   if (!cells.size) return;
   const plan = studies[0]?.caveStudy,
-    geology = plan ? shapeRock(plan) : undefined;
+    geology = plan ? shapeRock(plan, studies[0].features) : undefined;
   const pos: number[] = [],
     idx: number[] = [],
     colors: number[] = [];
@@ -30,7 +30,7 @@ export function excavation(scene: T.Scene, phys: Physics) {
     idx.push(i, i + 1, i + 2, i, i + 2, i + 3);
   }
   for (const cell of cells.values()) {
-    const { x, z, floor, open, exit, shaft } = cell;
+    const { x, z, floor, open, shaft } = cell;
     const corners = [
       [x, z],
       [x, z + 1],
@@ -38,7 +38,8 @@ export function excavation(scene: T.Scene, phys: Physics) {
       [x + 1, z],
     ];
     const bottom = corners.map(([u, v]) => [u, floor(u, v), v]);
-    const targeted = geology?.own(cell);
+    const targeted = geology?.own(cell),
+      tie = geology?.tieback(cell);
     const top = targeted
       ? geology!.surface(cell, corners, bottom)
       : bottom.map(([u, y, v]) => [
@@ -46,7 +47,10 @@ export function excavation(scene: T.Scene, phys: Physics) {
           open ? Math.max(y, height(u, v)) : y + cell.height,
           v,
         ]);
-    if (!targeted)
+    if (tie) {
+      geology!.patch(bottom, tie, 0, 1.07);
+      geology!.patch([top[3], top[2], top[1], top[0]], tie, 2, 0.9);
+    } else if (!targeted)
       face(
         bottom[0],
         bottom[1],
@@ -54,7 +58,8 @@ export function excavation(scene: T.Scene, phys: Physics) {
         bottom[3],
         cell.layer === "L-2" ? 0x427c8b : 0x697993,
       );
-    if (!open && !targeted) face(top[3], top[2], top[1], top[0], 0x30345a);
+    if (!open && !targeted && !tie)
+      face(top[3], top[2], top[1], top[0], 0x30345a);
     const dirs = [
       [-1, 0],
       [0, 1],
@@ -102,18 +107,15 @@ export function excavation(scene: T.Scene, phys: Physics) {
         }
         return;
       }
-      if (
-        exit ||
-        (x === -134 &&
-          dx === -1 &&
-          ((z >= -103 && z < -79) || (z >= -206 && z < -189)))
-      )
-        return;
+      if (openJoin(cell, dx)) return;
       if (targeted) {
         geology!.wall(cell, bottom[i], bottom[j], dx, dz);
         return;
       }
-      face(bottom[i], bottom[j], top[j], top[i], shaft ? 0x533e48 : 0x445570);
+      if (tie)
+        geology!.patch([bottom[i], bottom[j], top[j], top[i]], tie, 1, 0.91);
+      else
+        face(bottom[i], bottom[j], top[j], top[i], shaft ? 0x533e48 : 0x445570);
       if (!open && (x + z) % 9 === 0) {
         const [a, y, b] = bottom[i],
           u = a + (bottom[j][0] - a) * 0.5 - dx * 0.12,

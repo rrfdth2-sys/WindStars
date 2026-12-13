@@ -24,17 +24,19 @@ assert.equal(digest(districts), digest(f.compiler()(project).districts));
 assert(!d.field.heights.some((h) => h !== null));
 assert.equal(Object.keys(d.field.tints).length, 0);
 assert(
-  d.features.length === 10 &&
-    d.features.every((x) => x.kind === "model" && x.solid),
+  d.features.length === 25 &&
+    d.features.every(
+      (x) => x.kind === "model" && (x.model === "Fern_1" ? !x.solid : x.solid),
+    ),
 );
 assert.deepEqual(
   new Set(d.features.map((x) => x.model)),
-  new Set(["Rock_Medium_1", "Rock_Medium_3", "Prop_Crate"]),
+  new Set(["Rock_Medium_1", "Rock_Medium_3", "Prop_Crate", "Fern_1"]),
 );
 assert(!JSON.stringify(districts).includes("qtn:"));
 assert(!work.findings.some((x) => x.code === "DENSITY"));
 console.log(
-  "PASS immutable legacy survey; unchanged Build 11 Jade SHA; zero surface edits; 10 audited instances; CLI",
+  "PASS immutable legacy survey; unchanged Build 11 Jade SHA; zero surface edits; 25 audited instances; CLI",
   digest(districts),
 );
 let n = 0;
@@ -44,6 +46,14 @@ const deny = (fn) => {
   assert.throws(() => f.assertReady(f.compiler()(copy)));
   n++;
 };
+deny((a) => (a.caveStudy.fittings[0].at = [-90, -84]));
+deny((a) => (a.caveStudy.fittings[0].span = 18));
+deny((a) => (a.caveStudy.fittings[0].at = [-113, -91]));
+deny((a) => (a.caveStudy.fittings[1].along = "y"));
+deny((a) => a.caveStudy.fittings.push(a.caveStudy.fittings[0]));
+deny((a) => (a.caveStudy.fittings.at(-1).at = [-113, -91]));
+deny((a) => (a.templates.at(-1).scale = [1, 1.1]));
+deny((a) => (a.caveStudy.fittings[0].uri = "unknown"));
 deny((a) => (a.caveStudy.beds[0].target = "ore-lift"));
 deny((a) => (a.caveStudy.beds[0].target = "fern-descent"));
 deny((a) => (a.caveStudy.beds[0].target = "drowned-river"));

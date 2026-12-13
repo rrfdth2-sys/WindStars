@@ -4,6 +4,8 @@ import { within } from "../../src/cartography/region";
 import { baseWater } from "../../src/cartography/water/catalog";
 import type { Bed, Lithology, Study } from "../../src/cartography/geology";
 import type { Area } from "./spec";
+import { footprintAt, offsetAt } from "../../src/cartography/geology";
+import { distance, onSpan } from "../../src/cartography/paths";
 import { check } from "../../src/core/protocol";
 
 // Authoring only. Runtime receives one normalized record for each existing
@@ -44,6 +46,7 @@ export const strata: Record<
 export type StudyInput = {
   beds: (Pick<Bed, "target" | "preset"> & Partial<Bed>)[];
   keep?: Study["keep"];
+  fittings?: Study["fittings"];
 };
 function shape(x: object, names: string) {
   check(
@@ -57,7 +60,7 @@ function shape(x: object, names: string) {
 export function geology(a: Area): Study | undefined {
   const g = a.caveStudy;
   if (g === undefined) return;
-  shape(g, "beds keep");
+  shape(g, "beds keep fittings");
   check(
     Array.isArray(g.beds) && g.beds.length >= 1 && g.beds.length <= 12,
     "需选择 1…12 条原始通道",
@@ -143,5 +146,87 @@ export function geology(a: Area): Study | undefined {
       a.atmosphere.every((e) => e.layer === "L-1" && e.lights.length <= 4),
     "洞穴试样仅支持地下矿区物件及四盏以内的同层光源",
   );
-  return { seed: a.seed, beds, keep };
+  const fittings = g.fittings ?? [];
+  check(Array.isArray(fittings) && fittings.length <= 12, "最多 12 处地下装置");
+  const posts: [number, number, number, string][] = [];
+  for (const f of fittings) {
+    shape(f, "id kind at along span");
+    check(
+      typeof f.id === "string" &&
+        /^[a-z][a-z0-9-]{0,31}$/.test(f.id) &&
+        fittings.filter((i) => i?.id === f.id).length === 1,
+      "重复或非法装置 ID",
+    );
+    check(
+      ["brace", "siding"].includes(f.kind) &&
+        ["x", "z"].includes(f.along) &&
+        Array.isArray(f.at) &&
+        f.at.length === 2 &&
+        f.at.every(Number.isFinite) &&
+        Number.isFinite(f.span),
+      "装置类型或坐标错误",
+    );
+    check(
+      f.span >= 3.7 && f.span <= (f.kind === "brace" ? 6 : 9),
+      "装置跨度超限",
+    );
+    const [x, z] = f.at,
+      c = cellAt(x, z);
+    check(c && targets.has(c.id), "装置落点不在目标矿道内");
+    const r = f.kind === "brace" ? 0.42 : 0.8;
+    const footprint = footprintAt(f);
+    // Sample across every jamb lintel and both edges of the loading track.
+    for (let i = 0; i <= 20; i++) {
+      for (const d of [-1, 1]) {
+        const s = (i / 20 - 0.5) * f.span;
+        const [u, v] =
+          f.kind === "brace"
+            ? offsetAt(f, d * 0.19, s)
+            : offsetAt(f, s, d * 0.83);
+        const side = cellAt(u, v);
+        check(
+          side &&
+            targets.has(side.id) &&
+            Math.abs(side.floor(u, v) - c.floor(x, z)) < 0.01,
+          "装置边缘未落在同一水平地板",
+        );
+      }
+    }
+    for (const [u, v] of footprint) {
+      check(
+        keep.every(([a, b, d]) => Math.hypot(u - a, v - b) > r + d - 0.05),
+        "装置触及原结构净空：" + f.id,
+      );
+      check(
+        posts.every(
+          ([a, b, d, id]) =>
+            id === f.id || Math.hypot(u - a, v - b) > d + r + 0.12,
+        ),
+        "地下装置相互重叠",
+      );
+      check(
+        Math.hypot(u - a.start[0], v - a.start[2]) > r + 0.65,
+        "装置触及起点",
+      );
+      const at: [number, number, number, "L-1"] = [u, c.floor(x, z), v, "L-1"];
+      for (const line of layout.features) {
+        if (targets.has(line.id)) {
+          for (let j = 1; j < line.points.length; j++)
+            check(
+              onSpan(u, v, line.points[j - 1], line.points[j]).d > r + 0.92,
+              "装置阻塞原通道：" + f.id,
+            );
+        } else if (["mark", "lift", "portal"].includes(line.kind)) {
+          check(
+            line.points.every(
+              (q) => q[3] !== at[3] || distance(q, at) > r + 1.25,
+            ),
+            "装置接近标志或站点：" + f.id,
+          );
+        }
+      }
+      posts.push([u, v, r, f.id]);
+    }
+  }
+  return { seed: a.seed, beds, keep, ...(fittings.length ? { fittings } : {}) };
 }

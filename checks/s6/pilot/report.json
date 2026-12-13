@@ -1,0 +1,87 @@
+{
+  "ok": true,
+  "base": "e25ce66b3a546532e54fad7392cbd8d88dba11a124fd8fa08de4a2306d11a463",
+  "project": "bc06559994f485d7082884c2297e7c2571b51b5a3ade4bfde6c04ed09f303de9",
+  "districts": "288aa1d14e9daebdbfb7436762a07f1a0268695db5aee3118092dc318914e04a",
+  "summary": [
+    {
+      "id": "jade-valley",
+      "title": "栖灯谷",
+      "editedMeters": 14183,
+      "ways": 5,
+      "structures": 4,
+      "features": 85,
+      "models": 77,
+      "distinct": 6,
+      "triangles": 257308
+    },
+    {
+      "id": "echo-strata",
+      "title": "折光矿脉 · 岩相试样",
+      "study": [
+        "prism-atrium",
+        "ore-line",
+        "miners-loop"
+      ],
+      "editedMeters": 0,
+      "ways": 0,
+      "structures": 0,
+      "features": 25,
+      "models": 25,
+      "distinct": 4,
+      "triangles": 8888
+    }
+  ],
+  "findings": [
+    {
+      "code": "RAPIER_REQUIRED",
+      "item": "jade-valley",
+      "msg": "地表按同一米格生成，仍须在游戏检查碰撞、交界与旧存档",
+      "at": [
+        110,
+        8.055,
+        196,
+        "L0"
+      ],
+      "level": "warning"
+    },
+    {
+      "code": "RIDE_REQUIRED",
+      "item": "jade-lift",
+      "msg": "未模拟动态载具包络，须试乘、召回及重载",
+      "at": [
+        198,
+        -6,
+        169,
+        "L-1"
+      ],
+      "level": "warning"
+    },
+    {
+      "code": "ART_REVIEW",
+      "item": "jade-valley",
+      "msg": "建筑外包围不能证明屋檐、楼梯和门扇全部安全，请实际试走",
+      "at": [
+        110,
+        8.055,
+        196,
+        "L0"
+      ],
+      "level": "warning"
+    },
+    {
+      "code": "STUDY_PLAY_REQUIRED",
+      "item": "echo-strata",
+      "msg": "不是地表区。须实测旧矿路线、洞顶净空、物件与存档；不得热装。",
+      "at": [
+        -113,
+        -9.7,
+        -85.5,
+        "L-1"
+      ],
+      "level": "warning"
+    }
+  ],
+  "kind": "core-review",
+  "playtest": "NOT RUN"
+}

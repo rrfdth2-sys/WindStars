@@ -1054,7 +1054,7 @@ async function boot() {
         hour,
         position: p,
         waterfall: cascades.stats,
-        drip:world.drip?.(t,p),
+        drip: world.drip?.(t, p),
         indoor,
         speed: game.motion.speed,
         stride: game.motion.span * .5,

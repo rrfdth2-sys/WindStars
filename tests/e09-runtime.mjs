@@ -34,7 +34,13 @@ const expected = districts.flatMap((d) =>
     }),
 );
 assert.ok(expected.length > 0);
-const [{ id, start }] = districts;
+const { id, start } = process.argv[3]
+  ? districts.find((d) => d.id === process.argv[3])
+  : districts[0];
+assert(
+  districts.every((d) => !d.caveStudy || d.id === id),
+  "请选中试样，否则隔离门禁将隐藏其物件",
+);
 await withBrowser(
   async (page) => {
     await manual(page);
