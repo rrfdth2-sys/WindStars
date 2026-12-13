@@ -1,0 +1,8 @@
+Actual exit: 0; no Android/emulator, production key or real save involved.
+Old source f3532f0aecabf103fb30ab9c58f4f9591bde2717 rebuilt; 39 applicable locked packages match. New frozen G6 actual Web.
+Manual case = a new Chromium BrowserContext (isolated store), same localhost URL. Original console wording separate-origin refers to storage isolation only; no logic was changed.
+PASS pinned reconstructed B7 and exact B11 tree with two SHA-pinned historical extensions
+PASS B7 real UI: imported synthetic legacy progress, installed both exact extensions, visited a terrace, verified old export with non-default settings
+PASS same-origin release-like upgrade: cold offline B11 retains object SHA, history, exploration, settings, and pack position
+PASS separate-origin manual transfer in fresh profile: extensions first, save/position/exploration/settings restored offline, recipient backup downloadable
+PASS tampered export rejected without save/packs changes; cold reload still intact
