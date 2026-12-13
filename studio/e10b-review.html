@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WindStars · E10-B 素材工坊</title>
+<script type="importmap">{"imports":{"three":"/three/three.module.js"}}</script>
+<style>
+:root{color-scheme:dark;--ink:#e8edf5;--dim:#aac2d6;--line:#476479;--bg:#111e2a;--panel:#1b2e3e;--gold:#f1cb81}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 system-ui,"Noto Sans CJK SC",sans-serif}header{padding:1.6rem 4vw 1.15rem;border-bottom:1px solid var(--line);background:#172733}
+.kicker{color:var(--gold);letter-spacing:.18em;font-weight:800}h1{font-size:2rem;margin:.18rem 0}p{margin:.35em 0;color:var(--dim)}.badge{border:1px solid #967942;color:var(--gold);padding:.16rem .44rem;border-radius:3px}
+main{display:grid;grid-template-columns:minmax(330px,1fr) minmax(300px,410px);gap:1rem;padding:1.1rem 4vw}.panel{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:.8rem}.toolbar{display:flex;gap:.5rem;align-items:center}input,select,button{font:inherit;background:#10212f;color:var(--ink);border:1px solid #546c80;border-radius:5px;padding:.45em .6em}input{flex:1;min-width:60px}button{cursor:pointer}button[aria-current=true]{border-color:var(--gold);background:#324151}
+#results{display:grid;grid-template-columns:repeat(auto-fill,minmax(136px,1fr));gap:.45rem;max-height:620px;overflow:auto;padding:.6rem 0}
+.item{text-align:left;overflow:hidden}.item img{display:block;width:100%;height:82px;object-fit:contain;background:#162636}.item span,.item strong{display:block;font-size:.84rem;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}.item span{color:var(--dim)}#preview{background:#142737;min-height:280px;display:flex;align-items:center;justify-content:center;border-radius:8px;overflow:hidden}
+canvas{width:min(100%,340px);height:auto;touch-action:none;cursor:grab}#details{margin:0;padding-top:.5rem;overflow-wrap:anywhere;min-height:9rem;white-space:pre-wrap;font:12px/1.7 ui-monospace,monospace;color:#e1eff9}.bars{display:flex;gap:.45rem;margin:.55rem 0}
+#sheet{display:none;width:1280px;padding:36px 42px;background:#0f2030;min-height:710px}.sheet-mode #sheet{display:block}.sheet-mode>header,.sheet-mode>main{display:none}
+#sheet h1{font-size:42px}.sheet-kicker{letter-spacing:.2em;color:#f1cb81;font-weight:800}.sheet-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:20px}.sample{min-width:0;background:#243747;border:1px solid #466075;border-radius:5px;padding:6px 10px;}
+.sample img{width:100%;height:104px;object-fit:contain;background:radial-gradient(#4b6273,#2b3d50 75%);display:block}.sample strong,.sample small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sample strong{font-size:12px;padding-top:3px}.sample small{font-size:11px;color:var(--dim)}.rule{height:2px;background:#c19d62;width:80px;margin:.8rem 0}
+@media(max-width:800px){main{grid-template-columns:1fr}#results{max-height:340px}}
+</style>
+<header><div class="kicker">WINDSTARS　/　星图工坊</div><h1>E10-B · 素材审阅</h1><p><span class="badge">开发端候选</span>　三维预览是源模型实拍，不代表已获美术或运行准入。不会改地图、存档或游戏安装包。</p></header>
+<main><section class="panel"><div class="toolbar"><input id="q" aria-label="中文或素材 ID 检索" placeholder="搜 岩石、矿物、晶洞、Crate…"><select id="group" aria-label="分类"></select></div><p id="count">读取已核验模型…</p><div id="results"></div></section>
+<section class="panel"><h2 id="title">选一件素材</h2><div id="preview"></div><div class="bars"><button id="turn">旋转视角</button><button id="again">归位</button></div><p>拖动模型也能旋转。显示原枢轴、边界和性能数据，不自动摆进游戏。</p><pre id="details"></pre></section></main>
+<section id="sheet"></section><script type="module" src="/review.mjs"></script>
+</html>
