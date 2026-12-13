@@ -1,0 +1,47 @@
+S5-A prototype, frozen source G6 455192bedbf12c7f5f7f0ca92d4d1c0c4302fa1c
+Python 3.12.16
+v24.24.0
+
+$ python3 -B design/s5/check.py
+PASS bounded metadata, strict fields and numbers, fixed dependency closure, duplicate/ABI rejection
+PASS strong ETag interrupted after 4096 B, reopened DB, resumed 9118 B and rechecked full SHA
+PASS 200/416, wrong 206 range, changed/weak/missing ETag, origin/encoding changes safely restart just that block
+PASS bad-hash, overlong and truncated data never become verified objects
+PASS delta 22092 B transferred of 38687 B closure, reused 16595 B; original unchanged
+PASS quota refusal, anchor mismatch, false closure, stale generation, GC pins and mount rejection protected previous bytes
+PASS actual abrupt subprocess exit after head SQL update but before COMMIT; reopening uses unchanged active revision
+PASS actual abrupt exit after COMMIT preserves complete new view; previous closure and original bookmark bytes remain, explicit rollback passes
+PASS actual SQLite disk-full write abort (page cap); previous head and bytes unchanged
+COMPLETE offline synthetic spike; no runtime mount, signature, WebView/phone or real HTTP claims
+
+$ node design/s5/legacy.mjs
+PASS frozen parser: five exact V1 pack SHA/size pairs, both sets of historical package versions, strict sole ABI 0.3.5
+PASS V1 refuses V2 and unknown capabilities; no runtime loading or Android v2 install performed
+
+$ npm run test:protocol
+
+> wind-and-stars@0.4.0 test:protocol
+> node tests/protocol.mjs
+
+PASS two independent namespaces and semantic version ranges
+PASS reject incorrect SHA
+PASS reject wrong size
+PASS reject traversal
+PASS reject absolute path
+PASS reject unknown executable
+PASS reject undeclared file
+PASS reject foreign world
+PASS reject protocol
+PASS reject core range
+PASS reject bad region
+PASS reject override
+PASS reject unsafe migration
+PASS reject inline extension
+PASS reject duplicate region
+PASS reject symlink
+PASS reject unknown body
+PASS reject URL
+PASS dependency ordering and missing dependency
+PASS cycle, conflict, duplicate plot, wrong dependency and file cap
+
+NOT RUN: actual CDN, V2 signatures and client/region mounting, Android, real save migration and capabilities rollout.
