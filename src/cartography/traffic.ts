@@ -1,3 +1,4 @@
+import { height } from "../land";
 import { stopsOf } from "./stations";
 import * as T from "three";
 import R from "@dimforge/rapier3d-compat";
@@ -238,12 +239,72 @@ export function connections(scene: T.Scene, phys: Physics) {
         glow(ship, x, 2.38, z, 1.65, 0xffde86, 0.72);
       }
     }
+    // Side handrails leave both Z ends open for level boarding.
+    for (const s of [-1, 1]) {
+      for (const y of [0.36, 0.93])
+        block(ship, s * 2.28, y, 0, 0.068, 0.072, 3.6, gold);
+      block(ship, s * 2.31, 0.61, 0, 0.07, 0.54, 2.88, teal);
+      for (const z of [-1.74, 1.74]) {
+        cyl(ship, gold, s * 2.21, 3.08, z, 0.04, 0.19, 0.32, 8);
+        cyl(ship, 0xffbd65, s * 2.21, 2.36, z, 0.185, 0.15, 0.38, 8);
+      }
+    }
+    if (cable) {
+      // The two overhead running lines clear the entire pitched roof
+      // even on the steepest section. A hanger joins the trolley.
+      cyl(ship, teal, 0, 4.93, 0, 0.094, 0.12, 2.74, 9);
+      block(ship, 0, 6.33, 0, 1.13, 0.15, 0.39, gold);
+      for (const x of [-0.41, 0.41])
+        mesh(
+          ship,
+          new T.TorusGeometry(0.15, 0.057, 6, 16),
+          teal,
+          x,
+          6.4,
+          0,
+        ).rotation.y = Math.PI / 2;
+    }
     if (cable || lift) {
       for (const s of [-1, 1])
         block(ship, s * 1.29, 3.2, 0, 2.74, 0.13, 4.43, teal).rotation.z =
           -s * 0.24;
       block(ship, 0, 3.6, 0, 0.16, 0.22, 4.6, gold);
     } else {
+      // Twin lacquered runners and golden fins distinguish the star boat
+      // from the box-section lifts. Under-deck ornaments never obstruct exits.
+      const hull = mesh(
+        ship,
+        new T.CylinderGeometry(1, 0.48, 0.81, 12),
+        teal,
+        0,
+        -0.65,
+        0,
+      );
+      hull.scale.set(2.7, 1, 2.43);
+      for (const s of [-1, 1]) {
+        const fin = mesh(
+          ship,
+          new T.OctahedronGeometry(1),
+          0xf9d985,
+          s * 2.75,
+          -0.37,
+          0,
+        );
+        fin.scale.set(0.84, 0.13, 1.92);
+        fin.rotation.z = 0.36 * s;
+        for (const z of [-1.68, 1.68]) {
+          const stone = mesh(
+            ship,
+            new T.OctahedronGeometry(0.21),
+            0x82f1ee,
+            s * 1.67,
+            -0.76,
+            z,
+          );
+          stone.scale.y = 2.51;
+          glow(ship, s * 1.67, -0.95, z, 2.26, 0x84ffff, 0.75);
+        }
+      }
       for (const r of [1.3, 1.46])
         mesh(
           ship,
@@ -299,6 +360,37 @@ export function connections(scene: T.Scene, phys: Physics) {
       for (let i = 1; i < stops.length; i++) {
         const a = stops[i - 1].deck,
           b = stops[i].deck;
+        if (cable)
+          for (const t of [0, 0.24, 0.52, 0.8, 1]) {
+            const at = a.clone().lerp(b, t);
+            const y =
+              at.y +
+              6.38 +
+              Math.sin(t * Math.PI) * Math.min(54, a.distanceTo(b) * 0.26);
+            const x = at.x + 5.8,
+              lo = height(x, at.z) - 0.25,
+              H = y - lo;
+            const mast = group(scene, x, lo, at.z);
+            cyl(mast, teal, 0, H / 2, 0, 0.29, 0.56, H, 10);
+            phys.disc(x, lo + H / 2, at.z, 0.44, H / 2);
+            for (const h of [1.2, H * 0.52, H - 0.7, H + 0.1])
+              cyl(mast, gold, 0, h, 0, 0.52, 0.54, 0.2, 10);
+            block(mast, -2.87, H + 0.39, 0, 7.51, 0.31, 0.46, teal);
+            block(mast, -2.87, H + 0.62, 0, 7.64, 0.085, 0.48, gold);
+            for (const side of [-1, 1])
+              cyl(
+                mast,
+                gold,
+                -5.8 + side * 0.41,
+                H + 0.21,
+                0,
+                0.078,
+                0.078,
+                0.39,
+                8,
+              );
+            glow(mast, 0, H + 0.95, 0, 3.25, 0xffc582, 0.73);
+          }
         for (const s of [-1, 1]) {
           const points = Array.from({ length: 61 }, (_, k) => {
             const t = k / 60,
@@ -306,7 +398,7 @@ export function connections(scene: T.Scene, phys: Physics) {
             p.x += s * (lift ? 2.64 : 0.41);
             p.y += lift
               ? 3.9
-              : 4.28 +
+              : 6.38 +
                 Math.sin(t * Math.PI) * Math.min(54, a.distanceTo(b) * 0.26);
             return p;
           });

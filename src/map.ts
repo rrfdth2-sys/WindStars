@@ -265,9 +265,34 @@ export function atlas(
   );
   const c = canvas.getContext("2d")!;
   const deep = layer.startsWith("L-");
-  const zoom = deep ? 3.65 : 1,
-    ox = deep ? -118 : 0,
-    oz = layer === "L-1" ? -96 : layer === "L-2" ? -170 : 0;
+  const high = layer === "L+2",
+    summit = layer === "L+1";
+  const xs = world.points.filter((m) => m.layer === layer).map((m) => m.at.x);
+  const zs = world.points.filter((m) => m.layer === layer).map((m) => m.at.z);
+  // Frame the actual sky network and installed add-ons. Leave room for
+  // labels at the chart edge instead of clipping the westernmost terrace.
+  const xmin = Math.min(-18, ...xs.map((x) => x - 72)),
+    xmax = 275;
+  const zmin = -263,
+    zmax = Math.max(35, ...zs.map((z) => z + 50));
+  const zoom = deep
+      ? 3.65
+      : high
+        ? 498 / Math.max(xmax - xmin, zmax - zmin)
+        : summit
+          ? 1.38
+          : 1,
+    ox = deep ? -118 : high ? (xmax + xmin) / 2 : summit ? 58 : 0,
+    oz =
+      layer === "L-1"
+        ? -96
+        : layer === "L-2"
+          ? -170
+          : high
+            ? (zmin + zmax) / 2
+            : summit
+              ? -93
+              : 0;
   c.scale(2, 2);
   c.translate(255, 255);
   c.save();
@@ -333,12 +358,12 @@ export function atlas(
     if (siteLayers[i] !== layer) return;
     dot(a, b, 8, open.includes(i) ? "#79f6fc" : "white", "site-" + i);
     const [dx, dy] = [
-      [-51, 17],
-      [-47, -10],
+      [-56, 42],
+      [-53, -26],
       [0, -18],
       [-51, -12],
       [0, 24],
-      [33, -16],
+      [67, 10],
       [37, 26],
     ][i];
     label(name, a, b, dx, dy);
@@ -349,13 +374,13 @@ export function atlas(
       // Close transfer stops require independent, fingertip-sized hit targets.
       const offsets: Record<number, number[]> = {
         1: [36, 30],
-        2: [37, -8],
-        3: [37, -27],
+        2: [38, -19],
+        3: [-13, -43],
         4: [19, 41],
         5: [18, -37],
         6: [-30, 25],
         7: [25, 19],
-        8: [24, -9],
+        8: [36, -5],
         9: [32, -24],
       };
       const [dx, dy] = offsets[stop.number] ?? [16, 16];
@@ -387,7 +412,14 @@ export function atlas(
     dot(m.at.x, m.at.z, 7, lit(world, m) ? "#56ffe6" : "#dac6f4", m.id);
     const right =
       m.at.x > 140 || deep || m.at.x === -144 || (m.at.x > 65 && m.at.x < 120);
-    if (m.id.endsWith(".fern-mouth")) label(m.title, m.at.x, m.at.z, 49, 5);
+    if (m.id.endsWith(".fern-mouth")) label(m.title, m.at.x, m.at.z, 54, 4);
+    else if (m.id.endsWith(".pine") || m.id.endsWith(".adit"))
+      label(m.title, m.at.x, m.at.z, -57, 6);
+    else if (m.id.endsWith(".hearth")) label(m.title, m.at.x, m.at.z, 47, 25);
+    else if (m.id.endsWith(".meadow-way"))
+      label(m.title, m.at.x, m.at.z, -67, 6);
+    else if (m.id.endsWith(".dew.entry"))
+      label(m.title, m.at.x, m.at.z, -45, 24);
     else if (deep && m.id.includes(".network."))
       label(m.title, m.at.x, m.at.z, 55, m.id.endsWith(".fork") ? 22 : -13);
     else if (m.id.endsWith(".zenith")) label(m.title, m.at.x, m.at.z, 38, 26);
@@ -405,16 +437,18 @@ export function atlas(
     label("天弦星庭", 130, -233, -52, 5);
     label("云舟", 149, -208, -44, 37);
     label("流芳花园", 145, -132, -57, 45);
-    label("观澜", 196, -132, 2, 54);
+    label("观澜天台", 196, -132, 2, 54);
   }
   if (layer === "L+1") label("渡风台", -72, -86);
   if (layer === "L-1") {
     label("南 · 银月林", mineX, -40, -80, 4);
+    if (cells.size) label("蕨林东口", -113, -50, 64, 3);
     label("沉钟遗迹", mineX, -101, -78, 5);
     label("北 · 夜镜地湖", mineX, -123, -76, 4);
   }
   if (layer === "L-2") {
     label("水下石幕", mineX, -168, -80, 4);
+    if (cells.size) label("暗河石门", -84, -178, 57, 4);
     label("南 · 回矿道", mineX, -129, -77, 5);
   }
   if (current === layer) dot(x, z, 5, "#ff623f");

@@ -27,7 +27,11 @@ export function skyways(scene: T.Scene, phys: Physics, regions: Region[]) {
   const bridge = (start: number, end: number, y: number, z: number) => {
     const n = Math.ceil((end - start) / 0.54),
       dx = (end - start) / n;
-    const floor = (t: number) => y + 0.048 - 1.16 * Math.sin(t * Math.PI) ** 2;
+    // A flush, 1 m tangent landing avoids a false one-frame jump at the ramp toe.
+    const floor = (t: number) =>
+      y -
+      1.12 *
+        Math.sin(T.MathUtils.clamp((t - 0.04) / 0.92, 0, 1) * Math.PI) ** 2;
     const pos: number[] = [],
       idx: number[] = [];
     for (let i = 0; i <= n; i++) {
@@ -43,7 +47,7 @@ export function skyways(scene: T.Scene, phys: Physics, regions: Region[]) {
         beam,
         i % 3 === 0 ? wood : 0xbc8154,
         x + dx / 2,
-        (h + b) / 2 - 0.1,
+        (h + b) / 2 - 0.096,
         z,
       );
       board.scale.set(Math.hypot(dx, b - h) - 0.012, 0.2, 3.76);

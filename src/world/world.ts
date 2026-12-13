@@ -1,4 +1,4 @@
-import { skyways } from "../cartography/skyways";
+import { skyways, westSpur } from "../cartography/skyways";
 import { stations, terraceAt } from "../cartography/stations";
 import { galleries } from "../cartography/galleries";
 import { excavation } from "../cartography/excavation";
@@ -225,6 +225,14 @@ export class WorldCore {
         : "L0";
   }
   identify(p: T.Vector3) {
+    if (
+      this.origins.has(westSpur) &&
+      p.x >= 105.4 &&
+      p.x <= 134 &&
+      Math.abs(p.z + 132) < 1.9 &&
+      Math.abs(p.y - 112) < 2
+    )
+      return westSpur;
     const link = underground(p) ?? terraceAt(p);
     if (link) return networkId(link.id);
     return (
@@ -250,7 +258,19 @@ export class WorldCore {
   }
   restore(location: Location) {
     const origin = this.origins.get(location.region);
-    if (!origin) return null;
+    if (!origin) {
+      // The optional west bridge is removed atomically with its island.
+      // A save on either side returns to the permanent east landing.
+      if (
+        location.region === westSpur &&
+        location.layer === "L+2" &&
+        this.origins.has(networkId("iris"))
+      ) {
+        const safe = new V(137, 112, -132);
+        return this.phys.canStand(safe) ? safe : null;
+      }
+      return null;
+    }
     const p = origin.clone().add(new V(...location.xyz));
     if (
       Math.abs(p.x) > 248 ||

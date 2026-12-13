@@ -2,7 +2,12 @@ import { preview } from "vite";
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
 const moon = !!process.env.STRATA;
-const pkg = moon ? "windstars.moon-spire" : "windstars.cloudridge-inn";
+const extra = !!process.env.S2X;
+const pkg = extra
+  ? "windstars.aurora-garden"
+  : moon
+    ? "windstars.moon-spire"
+    : "windstars.cloudridge-inn";
 const server = await preview({
   preview: { port: 4187, strictPort: true, host: "127.0.0.1" },
 });
@@ -62,12 +67,15 @@ try {
   await ready();
   console.log("PASS release shell offline reload");
   await open();
-  await page.setInputFiles("#packFile", `updates/${pkg}-0.3.1.wind.json`);
+  await page.setInputFiles(
+    "#packFile",
+    `updates/${pkg}-${extra ? "0.3.4" : "0.3.1"}.wind.json`,
+  );
   await commit();
   await open();
   assert.equal(
     await page.locator("[data-action=travel]").count(),
-    moon ? 2 : 1,
+    !extra && moon ? 2 : 1,
   );
   console.log("PASS install and restart offline", pkg);
   await page.reload();

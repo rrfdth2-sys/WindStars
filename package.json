@@ -1,6 +1,6 @@
 {
   "name": "wind-and-stars",
-  "version": "0.3.3",
+  "version": "0.3.4",
   "description": "",
   "scripts": {
     "test": "node test.mjs",
@@ -14,7 +14,7 @@
     "predev": "npm run assets",
     "audit:models": "node tools/audit.mjs",
     "test:update": "node update-test.mjs",
-    "packs": "node tools/release.mjs build updates content/cloudridge-inn/pack.json content/cloud-harbor/pack.json content/cloud-harbor/next.json content/moon-spire/pack.json",
+    "packs": "node tools/release.mjs build updates content/cloudridge-inn/pack.json content/cloud-harbor/pack.json content/cloud-harbor/next.json content/moon-spire/pack.json content/aurora-garden/pack.json",
     "test:protocol": "node tests/protocol.mjs",
     "postbuild": "node tools/offline.mjs",
     "serve:packs": "node tools/catalog-server.mjs",
@@ -22,6 +22,7 @@
     "test:remote": "node tests/remote.mjs",
     "test:world": "node tests/world.mjs",
     "test:offline": "node tests/offline.mjs",
+    "test:s2x": "node tests/veins.mjs && MINE=1 node tests/sky-network.mjs && node tests/sky-network.mjs && node tests/transit-cases.mjs && node tests/aurora.mjs",
     "test:traversal": "node tests/traversal.mjs"
   },
   "keywords": [],

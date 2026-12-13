@@ -4,7 +4,7 @@
  * The same parser runs in the CLI, the browser and the Android WebView.
  */
 export const WORLD = "windstars";
-export const CORE = "0.3.3";
+export const CORE = "0.3.4";
 export const API = 1;
 export const BASE = WORLD + ".base";
 export const MAX_BYTES = 8 * 1024 * 1024;
