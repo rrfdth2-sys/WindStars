@@ -1,4 +1,4 @@
-import { cellAt, underground } from "../cartography/cells";
+import { cablePlaza, cellAt, underground } from "../cartography/cells";
 import type { Layer } from "../core/protocol";
 export type Position = { x: number; y: number; z: number };
 export const lodge = { x: 61, y: 6.5, z: 107 };
@@ -9,6 +9,7 @@ export const mouth = (x: number, z: number) =>
 export const atMouth = (x: number, z: number) =>
   Math.abs(x - mineX) < 5 && z < -36 && z > -58;
 export const plotsClear = (x: number, z: number) =>
+  cablePlaza(x, z) ||
   !!cellAt(x, z)?.open ||
   lane(x, z) < 2.4 ||
   atMouth(x, z) ||

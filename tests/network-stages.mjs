@@ -160,10 +160,11 @@ export async function transport(page, mode) {
     await go(0, 115);
   }
   await go(31, 95);
-  await go(49, 91);
-  await go(51, 85.55, "L0");
+  await go(48, 92);
+  await go(58, 92);
+  await go(59, 83.55, "L0");
   await shot("quay");
-  await go(51, 82);
+  await go(59, 80);
   await ride("ridge-cable", 1, "cable", true);
   await go(145, -137.55, "L+1");
   await go(145, -140);
@@ -202,8 +203,9 @@ export async function transport(page, mode) {
   await go(145, -140);
   await go(145, -134);
   await ride("ridge-cable", 0);
-  await go(51, 85.55, "L0");
-  await go(49, 91);
+  await go(59, 83.55, "L0");
+  await go(58, 92);
+  await go(48, 92);
   assert((await state()).ground);
   console.log(
     "PASS complete two-way trip, no flight / warp",

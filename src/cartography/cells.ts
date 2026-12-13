@@ -17,6 +17,18 @@ type Cell = {
 export const cells = new Map<number, Cell>();
 const key = (x: number, z: number) => Math.floor(x) * 1024 + Math.floor(z);
 export const cellAt = (x: number, z: number) => cells.get(key(x, z));
+const groundCable = routes.find(
+  (f) =>
+    f.id === "ridge-cable" && f.kind === "cable" && f.points[0][3] === "L0",
+)?.points[0];
+export function cablePlaza(x: number, z: number, pad = 0) {
+  return (
+    !!groundCable &&
+    Math.abs(x - groundCable[0]) < 5.6 + pad &&
+    z > groundCable[2] - 9.4 - pad &&
+    z < groundCable[2] + 8.3 + pad
+  );
+}
 const cuts: { x: number; z: number; size: number; y: number }[] = [];
 function add(f: Feature, i: number) {
   const [a, h, b, L] = f.points[i - 1],
@@ -78,6 +90,9 @@ for (const f of routes)
   if (f.kind === "cable" && f.points[0][3] === "L0") {
     const [x, y, z] = f.points[0];
     cuts.push({ x, y: y - 0.19, z: z + 1.8, size: 4.2 });
+    // Keep Build 9's waiting area walkable for existing ground saves.
+    if (f.id === "ridge-cable")
+      cuts.push({ x: 51, y: 3.23, z: 83.8, size: 4.2 });
   }
 export function underground(p: { x: number; y: number; z: number }) {
   const c = cellAt(p.x, p.z);

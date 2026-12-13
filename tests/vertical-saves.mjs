@@ -9,6 +9,7 @@ await withBrowser(async (page) => {
   await page.goto("/");
   await ready(page);
   const placements = [
+    [51, 3.51394, 85.55, "L0"], // Build 9 cable berth: old save remains on the plaza.
     [-86, -9.618, -87.55, "L-1"],
     [-86, 9.282, -87.55, "L0"],
     [145, 78.382, -142.45, "L+1"],
@@ -16,6 +17,23 @@ await withBrowser(async (page) => {
     [-84, -31.65, -176, "L-2"],
   ];
   for (const [x, y, z, layer] of placements.reverse()) {
+    if (x === 51) {
+      const legacy = await page.evaluate(() => {
+        const { world, p } = debug;
+        const old = p.clone().set(51, 3.51394, 85.55);
+        return world.restore(world.locate(old, 0))?.toArray();
+      });
+      assert(
+        legacy &&
+          Math.abs(legacy[0] - 51) < 0.02 &&
+          Math.abs(legacy[2] - 85.55) < 0.02,
+        "Build 9 old ground berth still safe",
+      );
+      console.log(
+        "PASS original Build 9 station save -> retained plaza grade",
+        legacy,
+      );
+    }
     await page.evaluate(([x, y, z]) => debug.game.warp(x, y, z, 0), [x, y, z]);
     await steps(page, layer === "L-2" ? 4 : 30);
     if (layer === "L-2") {

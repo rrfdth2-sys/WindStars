@@ -130,7 +130,7 @@ await withBrowser(
     await page.tap('[id="windstars.base.network.ridge-cable-0"]');
     await steps(page, 34);
     const back = await road("ridge-cable");
-    assert(near(back.position, [51, 3.502, 85.55]));
+    assert(near(back.position, [59, 7.782, 83.55]));
     console.log(
       "PASS layer tabs, station destinations, altitude, discovered-station travel",
       back.position,

@@ -1,4 +1,5 @@
 import { height } from "../land";
+import { CableGuide } from "./cable-guide";
 import { stopsOf } from "./stations";
 import * as T from "three";
 import R from "@dimforge/rapier3d-compat";
@@ -52,6 +53,9 @@ export function carrier(
     R.ColliderDesc.cuboid(2.5, 0.21, 2).setTranslation(0, -0.21, 0),
     body,
   );
+  const guide = (a: number, b: number) =>
+    new CableGuide(stops[a].deck, stops[b].deck);
+  let cableGuide: CableGuide | undefined;
   let from = 0,
     to = 0,
     frame = 0,
@@ -86,11 +90,17 @@ export function carrier(
     // cut straight across the intermediate island or teleport a vessel.
     to = from + direction;
     gates();
+    cableGuide =
+      line?.kind === "cable"
+        ? guide(Math.min(from, to), Math.max(from, to))
+        : undefined;
     duration = line
       ? Math.max(
           245,
           Math.ceil(
-            (stops[from].deck.distanceTo(stops[to].deck) * 60) /
+            ((cableGuide?.getLength() ??
+              stops[from].deck.distanceTo(stops[to].deck)) *
+              60) /
               (line.kind === "lift" ? 4 : 14),
           ),
         )
@@ -121,10 +131,7 @@ export function carrier(
         const t = ++frame / duration,
           s = t * t * (3 - 2 * t);
         pos.lerpVectors(stops[from].deck, stops[to].deck, s);
-        if (line?.kind === "cable")
-          pos.y +=
-            Math.sin(s * Math.PI) *
-            Math.min(54, stops[from].deck.distanceTo(stops[to].deck) * 0.26);
+        if (cableGuide) cableGuide.getPointAt(direction > 0 ? s : 1 - s, pos);
         if (line?.kind === "boat") {
           // Leave and approach along the seaward normal. A straight diagonal
           // chord to the middle island used to brush the waiting passenger.
@@ -359,14 +366,12 @@ export function connections(scene: T.Scene, phys: Physics) {
     if (cable || lift)
       for (let i = 1; i < stops.length; i++) {
         const a = stops[i - 1].deck,
-          b = stops[i].deck;
-        if (cable)
+          b = stops[i].deck,
+          guide = cable ? new CableGuide(a, b) : undefined;
+        if (guide)
           for (const t of [0, 0.24, 0.52, 0.8, 1]) {
-            const at = a.clone().lerp(b, t);
-            const y =
-              at.y +
-              6.38 +
-              Math.sin(t * Math.PI) * Math.min(54, a.distanceTo(b) * 0.26);
+            const at = guide.getPoint(t);
+            const y = at.y + 6.38;
             const x = at.x + 5.8,
               lo = height(x, at.z) - 0.25,
               H = y - lo;
@@ -394,12 +399,9 @@ export function connections(scene: T.Scene, phys: Physics) {
         for (const s of [-1, 1]) {
           const points = Array.from({ length: 61 }, (_, k) => {
             const t = k / 60,
-              p = a.clone().lerp(b, t);
+              p = guide ? guide.getPoint(t) : a.clone().lerp(b, t);
             p.x += s * (lift ? 2.64 : 0.41);
-            p.y += lift
-              ? 3.9
-              : 6.38 +
-                Math.sin(t * Math.PI) * Math.min(54, a.distanceTo(b) * 0.26);
+            p.y += lift ? 3.9 : 6.38;
             return p;
           });
           mesh(
