@@ -1,5 +1,11 @@
 import { height } from "../land";
-import { CableGuide } from "./cable-guide";
+import { CableGuide, motorPosition } from "./cable-guide";
+import {
+  cableCabin,
+  cableTerminal,
+  ROPE_HALF,
+  ROPE_HEIGHT,
+} from "./cable-cabin";
 import { stopsOf } from "./stations";
 import * as T from "three";
 import R from "@dimforge/rapier3d-compat";
@@ -12,7 +18,10 @@ type Stop = {
   safe: T.Vector3;
   gate?: (closed: boolean) => void;
   name?: string;
+  end?: number;
+  terminal?: ReturnType<typeof cableTerminal>;
 };
+type DoorPhase = "open" | "closing" | "locked" | "opening" | "reopening";
 export interface Carrier {
   label: string;
   line?: Feature;
@@ -26,7 +35,15 @@ export interface Carrier {
   station: number;
   aboard(p: T.Vector3): boolean;
   floor(): number;
-  advance(p: T.Vector3, ride: boolean): T.Vector3 | null;
+  advance(p: T.Vector3, ride: boolean, next?: T.Vector3): T.Vector3 | null;
+  cableStatus?: {
+    doors: DoorPhase;
+    opening: number;
+    distance: number;
+    velocity: number;
+    motor: "idle" | "accelerating" | "cruise" | "braking";
+    side: number;
+  };
   draw(a: number): void;
   berth(): T.Vector3;
   interact(p: T.Vector3): { prompt: string; action: () => void } | undefined;
@@ -55,7 +72,20 @@ export function carrier(
   );
   const guide = (a: number, b: number) =>
     new CableGuide(stops[a].deck, stops[b].deck);
-  let cableGuide: CableGuide | undefined;
+  const cabin =
+    line?.kind === "cable" ? cableCabin(ship, phys, body) : undefined;
+  let cableGuide: CableGuide | undefined,
+    fraction = 0;
+  let mode: DoorPhase = "open",
+    open = 1,
+    lastOpen = 1;
+  let distance = 0,
+    lastDistance = 0;
+  let motor: NonNullable<Carrier["cableStatus"]>["motor"] = "idle";
+  const rampTicks = 105,
+    closeTicks = 45,
+    openTicks = 38;
+
   let from = 0,
     to = 0,
     frame = 0,
@@ -71,18 +101,26 @@ export function carrier(
   const supported = (p: T.Vector3) =>
     passenger &&
     from !== to &&
+    (!cabin || mode === "locked") &&
     Math.abs(p.x - pos.x) < 2.6 &&
     Math.abs(p.z - pos.z) < 2.1 &&
     p.y >= pos.y - 0.1 &&
     p.y < pos.y + 2.65;
   const closest = () => (frame < duration / 2 ? from : to);
+  const boardingSide = () => stops[from].end ?? 1;
   function gates() {
-    stops.forEach((stop, i) => stop.gate?.(from !== to || i !== from));
+    const access = cabin
+      ? mode !== "locked" && mode !== "opening"
+      : from === to;
+    stops.forEach((stop, i) => stop.gate?.(!access || i !== from));
   }
+  cabin?.place(boardingSide(), open, true);
   gates();
   function depart(index: number, rider = false) {
-    if (from !== to || index === from) return;
+    if (from !== to || index === from || (cabin && mode !== "open")) return;
     frame = 0;
+    fraction = 0;
+    if (cabin) mode = "closing";
     requested = index;
     passenger = rider;
     direction = Math.sign(index - from);
@@ -101,12 +139,12 @@ export function carrier(
             ((cableGuide?.getLength() ??
               stops[from].deck.distanceTo(stops[to].deck)) *
               60) /
-              (line.kind === "lift" ? 4 : 14),
-          ),
+              (line.kind === "lift" ? 4 : cabin ? 13.2 : 14),
+          ) + (cabin ? rampTicks : 0),
         )
       : 360;
   }
-  const service = {
+  const service: Carrier = {
     label,
     line,
     supported,
@@ -122,16 +160,61 @@ export function carrier(
       return from;
     },
     get moving() {
-      return from !== to;
+      return from !== to || (!!cabin && mode !== "open");
+    },
+    get cableStatus() {
+      return cabin
+        ? {
+            doors: mode,
+            opening: open,
+            distance,
+            velocity: (distance - lastDistance) * 60,
+            motor,
+            side: boardingSide(),
+          }
+        : undefined;
     },
     floor: () => pos.y,
-    advance(p: T.Vector3, ride: boolean) {
+    advance(p: T.Vector3, ride: boolean, next?: T.Vector3) {
       old.copy(pos);
-      if (from !== to) {
+      lastOpen = open;
+      lastDistance = distance;
+      if (cabin && mode === "closing") {
+        const side = boardingSide();
+        if (
+          cabin.occupied(p, pos, side) ||
+          (next && cabin.occupied(next, pos, side))
+        ) {
+          to = requested = from;
+          passenger = false;
+          mode = "reopening";
+          gates();
+        } else {
+          open = Math.max(0, open - 1 / closeTicks);
+          if (open === 0 && (!passenger || aboard(p))) {
+            mode = "locked";
+            gates();
+          }
+        }
+      } else if (cabin && (mode === "opening" || mode === "reopening")) {
+        open = Math.min(1, open + 1 / openTicks);
+        if (open === 1) {
+          mode = "open";
+          gates();
+        }
+      } else if (from !== to) {
         const t = ++frame / duration,
           s = t * t * (3 - 2 * t);
         pos.lerpVectors(stops[from].deck, stops[to].deck, s);
-        if (cableGuide) cableGuide.getPointAt(direction > 0 ? s : 1 - s, pos);
+        if (cableGuide) {
+          const r = Math.min(0.24, rampTicks / duration);
+          const position = motorPosition(t, r);
+          cableGuide.getPointAt(direction > 0 ? position : 1 - position, pos);
+          distance +=
+            direction * (position - fraction) * cableGuide.getLength();
+          fraction = position;
+          motor = t < r ? "accelerating" : t > 1 - r ? "braking" : "cruise";
+        }
         if (line?.kind === "boat") {
           // Leave and approach along the seaward normal. A straight diagonal
           // chord to the middle island used to brush the waiting passenger.
@@ -149,15 +232,48 @@ export function carrier(
           from = to;
           frame = 0;
           passenger = false;
-          if (from !== requested) depart(requested);
-          else gates();
+          if (cabin) {
+            mode = "opening";
+            motor = "idle";
+            if (from !== requested) {
+              // Multi-stop studio drafts share the same dispatch rule:
+              // an empty recall passes intermediate stops still locked.
+              mode = "open";
+              depart(requested);
+              mode = "locked";
+            }
+          } else if (from !== requested) depart(requested);
+          gates();
         }
       }
+      cabin?.place(boardingSide(), open, true);
       body.setNextKinematicTranslation(pos);
       return ride ? delta.subVectors(pos, old) : null;
     },
     draw(alpha: number) {
       ship.position.lerpVectors(old, pos, alpha);
+      if (cabin) {
+        const displacement = T.MathUtils.lerp(lastDistance, distance, alpha);
+        cabin.draw(
+          boardingSide(),
+          T.MathUtils.lerp(lastOpen, open, alpha),
+          displacement,
+        );
+        stops.forEach((stop, i) =>
+          stop.terminal?.draw(
+            displacement,
+            i === from
+              ? mode === "open"
+                ? "board"
+                : mode === "locked"
+                  ? "wait"
+                  : "busy"
+              : i === to && mode === "locked"
+                ? "busy"
+                : "wait",
+          ),
+        );
+      }
     },
     berth() {
       return stops[closest()].safe.clone();
@@ -168,6 +284,28 @@ export function carrier(
         aboard(p) &&
         Math.abs(p.x - pos.x) < 2.05 &&
         Math.abs(p.z - pos.z) < 1.56;
+      if (cabin && mode !== "open") {
+        if (nearby >= 0 || aboard(p) || supported(p)) {
+          const hint = (
+            {
+              closing: "正在关门 · 请远离门槛",
+              locked:
+                motor === "accelerating"
+                  ? "牵引启动"
+                  : motor === "braking"
+                    ? "制动进站"
+                    : "运行中",
+              opening: "已停稳 · 正在开门",
+              reopening: "门口有阻挡 · 重新开门",
+            } as const
+          )[mode];
+          return {
+            prompt: mode === "locked" ? hint + " → " + stops[to].name : hint,
+            action() {},
+          };
+        }
+        return;
+      }
       if (from !== to) {
         if (line && supported(p))
           return { prompt: "行驶中 → " + stops[to].name, action() {} };
@@ -176,6 +314,11 @@ export function carrier(
         return;
       }
       if (on) {
+        if (
+          cabin &&
+          (Math.abs(p.x - pos.x) > 1.48 || Math.abs(p.z - pos.z) > 0.96)
+        )
+          return { prompt: "请走进车厢中央再发车", action() {} };
         const next =
           from === 0
             ? 1
@@ -188,7 +331,7 @@ export function carrier(
         const twoWays = from > 0 && from < stops.length - 1;
         return {
           prompt: line
-            ? line.title +
+            ? (cabin ? "关门发车" : line.title) +
               " → " +
               stops[next].name +
               (twoWays ? " · 左右换向" : "")
@@ -199,7 +342,12 @@ export function carrier(
         };
       }
       if (line && nearby === from)
-        return { prompt: label + "已靠站 · 走到甲板中间", action() {} };
+        return {
+          prompt:
+            label +
+            (cabin ? "已开门 · 上车后交互发车" : "已靠站 · 走到甲板中间"),
+          action() {},
+        };
       if (nearby >= 0 && from !== nearby)
         return { prompt: "召回" + label, action: () => depart(nearby) };
     },
@@ -255,21 +403,6 @@ export function connections(scene: T.Scene, phys: Physics) {
         cyl(ship, gold, s * 2.21, 3.08, z, 0.04, 0.19, 0.32, 8);
         cyl(ship, 0xffbd65, s * 2.21, 2.36, z, 0.185, 0.15, 0.38, 8);
       }
-    }
-    if (cable) {
-      // The two overhead running lines clear the entire pitched roof
-      // even on the steepest section. A hanger joins the trolley.
-      cyl(ship, teal, 0, 4.93, 0, 0.094, 0.12, 2.74, 9);
-      block(ship, 0, 6.33, 0, 1.13, 0.15, 0.39, gold);
-      for (const x of [-0.41, 0.41])
-        mesh(
-          ship,
-          new T.TorusGeometry(0.15, 0.057, 6, 16),
-          teal,
-          x,
-          6.4,
-          0,
-        ).rotation.y = Math.PI / 2;
     }
     if (cable || lift) {
       for (const s of [-1, 1])
@@ -361,7 +494,10 @@ export function connections(scene: T.Scene, phys: Physics) {
         block(pier, 0, 0.59, -dz * 5.66, 6.34, 1.18, 0.16, teal);
         phys.box(x, y + 0.59, z - dz * 2.11, 6.34, 1.18, 0.16);
       }
-      return { deck, safe, call: safe, name, gate };
+      const terminal = cable
+        ? cableTerminal(scene, phys, deck, dz, name)
+        : undefined;
+      return { deck, safe, call: safe, name, gate, end: dz, terminal };
     });
     if (cable || lift)
       for (let i = 1; i < stops.length; i++) {
@@ -369,9 +505,9 @@ export function connections(scene: T.Scene, phys: Physics) {
           b = stops[i].deck,
           guide = cable ? new CableGuide(a, b) : undefined;
         if (guide)
-          for (const t of [0, 0.24, 0.52, 0.8, 1]) {
+          for (const t of [0.24, 0.52, 0.8]) {
             const at = guide.getPoint(t);
-            const y = at.y + 6.38;
+            const y = at.y + ROPE_HEIGHT;
             const x = at.x + 5.8,
               lo = height(x, at.z) - 0.25,
               H = y - lo;
@@ -386,7 +522,7 @@ export function connections(scene: T.Scene, phys: Physics) {
               cyl(
                 mast,
                 gold,
-                -5.8 + side * 0.41,
+                -5.8 + side * ROPE_HALF,
                 H + 0.21,
                 0,
                 0.078,
@@ -400,8 +536,8 @@ export function connections(scene: T.Scene, phys: Physics) {
           const points = Array.from({ length: 61 }, (_, k) => {
             const t = k / 60,
               p = guide ? guide.getPoint(t) : a.clone().lerp(b, t);
-            p.x += s * (lift ? 2.64 : 0.41);
-            p.y += lift ? 3.9 : 6.38;
+            p.x += s * (lift ? 2.64 : ROPE_HALF);
+            p.y += lift ? 3.9 : ROPE_HEIGHT;
             return p;
           });
           mesh(

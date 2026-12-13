@@ -275,7 +275,9 @@ export class Physics {
         vel.y = 0;
     }
     for (const c of this.carriers) {
-      const carry = c.advance(p, (!!riding || held) && c === ferry);
+      const next =
+        c.cableStatus?.doors === "closing" ? p.clone().add(d) : undefined;
+      const carry = c.advance(p, (!!riding || held) && c === ferry, next);
       if (carry) {
         d.x += carry.x;
         d.y += carry.y;

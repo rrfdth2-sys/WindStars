@@ -86,6 +86,17 @@ export async function transport(page, mode) {
     const active = await get();
     assert(active.moving && active.to === next, JSON.stringify(active));
     if (jump) {
+      // Only jump once the cabin has closed its doors and begun actual travel.
+      if (line === "ridge-cable") {
+        await page.evaluate(() => {
+          const c = debug.phys.carriers.find(
+            (c) => c.line?.id === "ridge-cable",
+          );
+          for (let n = 0; c.cableStatus.doors !== "locked" && n < 80; n++)
+            pilot.drive(1);
+          if (c.cableStatus.doors !== "locked") throw Error("did not lock");
+        });
+      }
       await drive(18, "Space", "KeyD");
       await drive(6);
       const mid = await get();

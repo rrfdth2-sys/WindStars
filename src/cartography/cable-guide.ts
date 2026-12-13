@@ -29,3 +29,13 @@ export class CableGuide extends T.Curve<T.Vector3> {
     );
   }
 }
+
+// Integral of a half-cosine speed ramp with a constant-speed section.
+// r is the fraction of travel time reserved for each end's ramp.
+export function motorPosition(t: number, r: number): number {
+  const integral = (u: number) =>
+    u * 0.5 - (r / (2 * Math.PI)) * Math.sin((Math.PI * u) / r);
+  if (t <= r) return integral(t) / (1 - r);
+  if (t >= 1 - r) return 1 - integral(1 - t) / (1 - r);
+  return (t - r / 2) / (1 - r);
+}
