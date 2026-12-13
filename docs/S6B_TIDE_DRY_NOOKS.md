@@ -43,3 +43,16 @@ node tests/s6b-tide-camera.mjs /local/exact-b14-web .studio-build/dry-nooks-revi
 位置检查、双向实走、各资产实际面数、真实纹理和裁距证据见
 `checks/s6b/tide-dry-nooks/`。所有状态只限浏览器/Rapier 与隔离 Web
 候选，不代表 Android 真机验收或已经更新用户 B14。
+
+## 封存验收
+
+运行实现：`457d74b39e5dbf90c3a87e7f7491006f515bf17c`。规定的两张
+B14 同机位低画质对拍与候选真游戏输出均实看。棕瓶在废木箱左侧，备用齿轮
+在横梁上沿。实际浏览器网格 144/192 面，原 UV/纹理和 40.8/41.2m 的
+真显隐均通过。旧环/导向保持；两场景 98 站点中 93 个旧合法位、5 个旧负例
+和另外 18 个原高处负例均保持，实测每处新灯光、碰撞增加为零。1,017
+物理步经同一条旱路往返，真实页面重载稳定后 X/Z 相同、最大三维差
+0.103 mm，原槽无写入。由于两次重启采样相位不同，宿主原本的落地初帧
+离地量不作为改动；完整状态和 SHA 在
+[`verified-render.json`](../checks/s6b/tide-dry-nooks/verified-render.json)。
+本项没有 Android 真机或正式发布。
