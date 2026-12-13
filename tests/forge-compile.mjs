@@ -106,3 +106,52 @@ console.log(
   digest(out.districts),
   "· delta compile · pin/delete · selection · 12 negative cases · real playtest pending",
 );
+const water = {
+  world: "windstars",
+  schema: 1,
+  bounds: area.bounds,
+  seed: 123,
+  bodies: [
+    {
+      id: "preview-stream",
+      title: "测试河",
+      kind: "river",
+      layer: "L0",
+      points: [
+        [153, 6, 166],
+        [153, 5, 205],
+      ],
+      width: 5,
+      depth: 2,
+      bed: "terrain",
+      speed: 1,
+      direction: [0, 1],
+      clarity: 0.5,
+      turbidity: 0.2,
+      wave: 0.1,
+      ecology: "shoal",
+    },
+  ],
+};
+const wet = f.patch(doc, area.id, { previewWater: water });
+assert.equal(digest(f.compile(wet).districts), digest(out.districts));
+for (const bad of [
+  { bounds: [0, 0, 1, 1] },
+  { bodies: [{ ...water.bodies[0], next: "absent" }] },
+  {
+    bodies: [
+      { ...water.bodies[0], points: water.bodies[0].points.toReversed() },
+    ],
+  },
+])
+  assert.throws(() =>
+    f.compile(f.patch(doc, area.id, { previewWater: { ...water, ...bad } })),
+  );
+assert(
+  f
+    .compile(f.patch(doc, area.id, { sourceByteBudget: 1 }))
+    .findings.some((x) => x.code === "SOURCE_BYTES"),
+);
+console.log(
+  "PASS water API 1 preview isolation, bounds, links, slope and source budget",
+);

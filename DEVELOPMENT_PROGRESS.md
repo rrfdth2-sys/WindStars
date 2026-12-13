@@ -184,3 +184,6 @@ fd2c55d 上补充 src/main.ts 双肩位射线与近距离遮挡保护、src/natu
 ### 2026-12-13 · S3-E / 07 · 审计核心美术及真实实例与碰撞体姿态
 - 分支 feature/s3e-studio-v2，前一远端断点 228d0477789e7f2828bd55bcb1bf29f723cc1340。未合并。
 - 同步经核实 E09 M6 六个文件（63cf17e03bc7e593bbd5b61fd004cf57e3f2f80c，按 Git blob 单独验证，不合并分支）。本目录独立重跑 tests/e09-runtime.mjs、tests/e09-pack.mjs 及核心五项美术审计通过；77 实例、51 个远景 LOD、250 个材质段、51 树干碰撞及 6 盒体均按真实 Three.js 与 Rapier 数据核对。详见 checks/s3e/asset-runtime.txt。首份集成构建发现 Vite 开发环境沿用，尚未交付，下一步修正并验证隔离启动与离线包。
+
+### S3-E 工坊扩展 A · 依赖核对与数据边界
+从工坊 6b3a51c 继续。handoff ed88766；核对 network 68db669、C03 096ffd7，仅参考。E09 5bd51a8 只取面板、预览、目录附表、索引及打包工具，registry 与数据主表同源；S4-W 73ac8ae 只取 schema.ts 到 studio/forge/water-api1.ts。previewWater 与区域同界且不进 District。检查 checks/s3e/production 下 catalog、forge；tsc 通过。下一步接入双入口及实走。

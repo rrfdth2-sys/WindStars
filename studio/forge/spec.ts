@@ -105,6 +105,8 @@ export type Placement = {
 };
 export type Prefab = { id: string; title: string; members: Placement[] };
 export type Area = {
+  previewWater?: import("./water-api1").WaterPlan;
+  sourceByteBudget?: number;
   id: string;
   title: string;
   seed: number;
@@ -198,7 +200,10 @@ export function patch(
   if (!area || Object.hasOwn(changes, "id"))
     throw Error("找不到区域或不允许改动区域 ID");
   for (const [key, value] of Object.entries(changes)) {
-    if (!Object.hasOwn(area, key) && key !== "budget")
+    if (
+      !Object.hasOwn(area, key) &&
+      !["budget", "previewWater", "sourceByteBudget"].includes(key)
+    )
       throw Error("未知区域字段 " + key);
     Object.assign(area, { [key]: structuredClone(value) });
   }

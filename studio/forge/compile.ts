@@ -46,6 +46,17 @@ function buildArea(a: Area) {
       msg: "模型三角面数超过预算",
       at: a.start,
     });
+  if (
+    a.sourceByteBudget !== undefined &&
+    audit.sourceBytes > a.sourceByteBudget
+  )
+    findings.push({
+      level: "error",
+      code: "SOURCE_BYTES",
+      item: a.id,
+      msg: "去重源资源字节超过预算",
+      at: a.start,
+    });
   return { district, terrain, selected, findings, audit };
 }
 export function compiler() {

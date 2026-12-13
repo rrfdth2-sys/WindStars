@@ -1,3 +1,4 @@
+import { readWater } from "./water-api1";
 import { check, LAYERS, text } from "../../src/core/protocol";
 import {
   models,
@@ -95,7 +96,7 @@ export function parseProject(raw: unknown): Project {
     keys(
       a,
       "id title seed bounds start strokes templates ways features objects structures removed atmosphere",
-      "budget",
+      "budget previewWater sourceByteBudget",
     );
     unique(a.id);
     text(a.title, 32);
@@ -124,6 +125,15 @@ export function parseProject(raw: unknown): Project {
     list(a.removed, 500);
     list(a.atmosphere, 5);
     opt(a.budget, 100, 3000000, true);
+    opt(a.sourceByteBudget, 1, 1e10, true);
+    if (a.previewWater !== undefined) {
+      const plan = readWater(a.previewWater);
+      check(
+        plan.bounds.every((v, i) => v === b[i]),
+        "预览水域须与区域同界",
+      );
+      for (const body of plan.bodies) unique(body.id);
+    }
     work += a.strokes.length * W * D;
     for (const s of a.strokes) {
       keys(s, "kind x z radius value", "end inner material angle stretch");
