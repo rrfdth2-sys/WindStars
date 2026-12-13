@@ -112,16 +112,38 @@ export function fromStage(plan,stage,outRoot) {
   return fileMap;
 }
 export function prepareStudio(stage, cache, doc=read(manifest)) {
-  const src=index(doc);
-  const deps=unique([...src.values()].flatMap(a=>a.dependencies),"path");
-  const plan={rows:[...src.values()],objects:deps};
-  return fromStage(plan,stage,cache);
+  const src=index(doc), refs=new Map();
+  for(const r of src.values()) for(const d of r.dependencies) setFile(refs,d);
+  const dir=join(cache,productionDir,"objects");
+  const newVerified=[], kept=[];
+  const readChecked=(path, d)=>{
+    const info=lstatSync(path);
+    need(info.isFile()&&!info.isSymbolicLink()&&info.size===d.bytes,
+        "Missing or wrong length Studio art "+d.path);
+    const b=readFileSync(path);
+    need(hash(b)===d.path.split(".")[0],"Altered Studio art "+d.path);
+    return b;
+  };
+  // Rolling chunks can omit already-installed objects. Verify the complete
+  // current allowlist before adding a new one, never overwrite an earlier hash.
+  for(const d of refs.values()) {
+    const here=join(dir,d.path);
+    if(existsSync(here)) {readChecked(here,d);kept.push(d.path);}
+    else newVerified.push([d.path,readChecked(join(stage,"objects",d.path),d)]);
+  }
+  mkdirSync(dir,{recursive:true});
+  for(const [file,bytes] of newVerified) {
+    const dest=join(dir,file);
+    writeFileSync(dest,bytes,{flag:"wx"});
+  }
+  return {studioPreviewOnly:true,objects:refs.size,reused:kept.length,added:newVerified.length,
+    addedBytes:newVerified.reduce((s,[_,b])=>s+b.length,0)};
 }
 if(import.meta.url===pathToFileURL(process.argv[1]??"").href) {
   const [action,file,stage,dest]=process.argv.slice(2);
   if(action==="studio"&&file&& !stage) {
     const result=prepareStudio(resolve(file),resolve(".studio-build"));
-    console.log(JSON.stringify({studioPreviewOnly:true,objects:Object.keys(result).length},null,2));
+    console.log(JSON.stringify(result,null,2));
   } else if(action==="report"&&file) {
     const p=planApproved(read(file));
     console.log(JSON.stringify({...p,rows:p.rows.map(r=>r.id)},null,2));

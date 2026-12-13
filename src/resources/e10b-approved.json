@@ -109,6 +109,224 @@
       "layers": [
         "L-1"
       ]
+    },
+    {
+      "id": "qtn:nature:Pebble_Round_1",
+      "name": "Pebble_Round_1",
+      "title": "洞底圆砾",
+      "category": "岩石",
+      "style": "天然岩洞",
+      "role": "floor-decor",
+      "anchor": "ground",
+      "placementScale": [
+        0.35,
+        1.2
+      ],
+      "source": {
+        "archiveSha256": "e471872c817bb65187d7a7e6e4e6bdd5eb14b0d964e5e2e8504de04ec00613ec",
+        "author": "Quaternius",
+        "license": "CC0-1.0",
+        "licenseSha256": "120710e542c3ebaf83856c4eb55b4a1e680593b39302eba7fdc5d942dfe78c58",
+        "publisher": "https://github.com/rrfdth2-sys/WindStars/releases/download/asset-quaternius-nature-gltf-e471872c817b/WindStars_Quaternius_Nature_CC0_glTF.zip",
+        "sourceFiles": [
+          {
+            "bytes": 811732,
+            "sha256": "85a04abb2c136fee53b376daf3b7d7f96fdf3966de0258dff6fe2b24da792b23",
+            "uri": "PathRocks_Diffuse.png"
+          },
+          {
+            "bytes": 10160,
+            "sha256": "f3dacef3243ccaaad7df2beb5c72574a38fb3eae45357e1b5e2b40200d51c375",
+            "uri": "Pebble_Round_1.bin"
+          }
+        ],
+        "sourcePath": "glTF/Pebble_Round_1.gltf",
+        "sourceSetSha256": "22c96b406181a6104688d9775a3a86796f1bef33b7fe654f607505a28822572c",
+        "sourceSha256": "9f6261c81134915e73cf35eb4e37076238fd1e79434515ac686d15cbd1f779ab"
+      },
+      "dimensions": {
+        "max": [
+          0.25002,
+          0.095477,
+          0.183511
+        ],
+        "min": [
+          -0.250019,
+          0.0,
+          -0.183512
+        ],
+        "size": [
+          0.500039,
+          0.095477,
+          0.367023
+        ]
+      },
+      "triangles": 136,
+      "primitiveDraws": 1,
+      "materials": [
+        "PathRocks"
+      ],
+      "model": {
+        "bytes": 1567,
+        "path": "0177c54fad2710f94dd411d828b038107388bb1014c5183a98449020977106cd.gltf"
+      },
+      "dependencies": [
+        {
+          "bytes": 1567,
+          "path": "0177c54fad2710f94dd411d828b038107388bb1014c5183a98449020977106cd.gltf"
+        },
+        {
+          "bytes": 280039,
+          "path": "afd87e177f3a3e7c05f0d5067515b232362e31e9889a7421e316c9be8b2c2fdb.png"
+        },
+        {
+          "bytes": 10160,
+          "path": "f3dacef3243ccaaad7df2beb5c72574a38fb3eae45357e1b5e2b40200d51c375.bin"
+        }
+      ],
+      "colliders": [],
+      "lod": {
+        "far": 41,
+        "mode": "cull",
+        "near": 22
+      },
+      "reason": "1个灰绿手绘岩屑；只作地面细节，不占碰撞",
+      "fingerprint": "888496178d031088c3f9509dc68758dbee3c35d9331b50610e77717ee78b3ac3",
+      "textures": [
+        {
+          "path": "afd87e177f3a3e7c05f0d5067515b232362e31e9889a7421e316c9be8b2c2fdb.png",
+          "pixels": [
+            512,
+            512
+          ],
+          "policy": "reviewed albedo downsample",
+          "sourceBytes": 811732,
+          "sourcePixels": [
+            1024,
+            1024
+          ],
+          "sourceSha256": "85a04abb2c136fee53b376daf3b7d7f96fdf3966de0258dff6fe2b24da792b23"
+        }
+      ],
+      "gpuBaseTextureBytes": 1048576,
+      "layers": [
+        "L-1"
+      ],
+      "approval": {
+        "scope": "dry L-1 side ornament only; decorative, no harvesting/physics",
+        "desktopProofSha256": "7842fbfb2ca5aa13c5f3c880c365f5e77d3883c1cdeec51b3be352507980b6c4",
+        "runtimeVersion": "e10b-approved.1",
+        "mapUse": "isolated proof only"
+      }
+    },
+    {
+      "id": "kaykit:resource-bits:Stone_Chunks_Small",
+      "name": "Stone_Chunks_Small",
+      "title": "矿床碎石团",
+      "category": "岩石",
+      "style": "晶矿洞窟",
+      "role": "floor-decor",
+      "anchor": "ground",
+      "placementScale": [
+        0.35,
+        1.2
+      ],
+      "source": {
+        "archiveSha256": "7056f1310896a4612a67703fd6d5af389fcccdeb46df0a89e2322aa8e3bcfcf7",
+        "author": "Kay Lousberg",
+        "license": "CC0-1.0",
+        "licenseSha256": "cfeda9f60f4c03bb8b342ab4448c944ea5dccc84cd697b4b8eaedcdaa46fcc34",
+        "publisher": "https://kaylousberg.itch.io/resource-bits",
+        "sourceFiles": [
+          {
+            "bytes": 32188,
+            "sha256": "58c68f4e870cac393ce76448d597707708c836f52461feccc04182ac6dcc9ef1",
+            "uri": "Stone_Chunks_Small.bin"
+          },
+          {
+            "bytes": 25730,
+            "sha256": "62a252aba7bc9382effe48d93b976605d8fa70a3a40af7fc52362f5ca89c135b",
+            "uri": "resource_bits_texture.png"
+          }
+        ],
+        "sourcePath": "KayKit_ResourceBits_1.0_FREE/Assets/gltf/Stone_Chunks_Small.gltf",
+        "sourceSetSha256": "b69906fbbc84c9b95ad42e1a019ac38fd9fc324df449c3707ff7cd3f6e3bc6b4",
+        "sourceSha256": "c92409d663f1af77164d74bf8b3522207249591f1f5d4e22b0f3fb5372781094"
+      },
+      "dimensions": {
+        "max": [
+          0.308495,
+          0.318557,
+          0.216188
+        ],
+        "min": [
+          -0.308496,
+          0.0,
+          -0.216189
+        ],
+        "size": [
+          0.616991,
+          0.318556,
+          0.432377
+        ]
+      },
+      "triangles": 554,
+      "primitiveDraws": 1,
+      "materials": [
+        "resource"
+      ],
+      "model": {
+        "bytes": 1581,
+        "path": "23c93073b7038f1c7a103fd38cb77ee98e9aa02d3234b639e3799ac64c0e17b1.gltf"
+      },
+      "dependencies": [
+        {
+          "bytes": 1581,
+          "path": "23c93073b7038f1c7a103fd38cb77ee98e9aa02d3234b639e3799ac64c0e17b1.gltf"
+        },
+        {
+          "bytes": 32188,
+          "path": "58c68f4e870cac393ce76448d597707708c836f52461feccc04182ac6dcc9ef1.bin"
+        },
+        {
+          "bytes": 25730,
+          "path": "62a252aba7bc9382effe48d93b976605d8fa70a3a40af7fc52362f5ca89c135b.png"
+        }
+      ],
+      "colliders": [],
+      "lod": {
+        "far": 41,
+        "mode": "cull",
+        "near": 22
+      },
+      "reason": "碎石背景，指定摆在行带外，不阻挡脚位",
+      "fingerprint": "291f058025458401a7f00900e5ec6ce97f5a0ff26ee74e7ffaf67dece7c83db3",
+      "textures": [
+        {
+          "path": "62a252aba7bc9382effe48d93b976605d8fa70a3a40af7fc52362f5ca89c135b.png",
+          "pixels": [
+            1024,
+            1024
+          ],
+          "policy": "keep",
+          "sourceBytes": 25730,
+          "sourcePixels": [
+            1024,
+            1024
+          ],
+          "sourceSha256": "62a252aba7bc9382effe48d93b976605d8fa70a3a40af7fc52362f5ca89c135b"
+        }
+      ],
+      "gpuBaseTextureBytes": 4194304,
+      "layers": [
+        "L-1"
+      ],
+      "approval": {
+        "scope": "dry L-1 side ornament only; decorative, no harvesting/physics",
+        "desktopProofSha256": "7842fbfb2ca5aa13c5f3c880c365f5e77d3883c1cdeec51b3be352507980b6c4",
+        "runtimeVersion": "e10b-approved.1",
+        "mapUse": "isolated proof only"
+      }
     }
   ]
 }
