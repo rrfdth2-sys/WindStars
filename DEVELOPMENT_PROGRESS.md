@@ -199,3 +199,8 @@ fd2c55d 上补充 src/main.ts 双肩位射线与近距离遮挡保护、src/natu
 - 接 67741f3603648d5126bd3334b323d6bf87c6b7e3。本来镜月湖与暗河不相通；本次分别在两处扩建，不冒充一个连通水槽。镜月湖旧水面之下：地形/碰撞共用下切峡谷、沉钟星仪、双侧贯通的三维浮灯岩廊与仰星出口。暗河以旧网格单元扩建回光密道、蓝萤庭及两个开口。复用现有五层/存档，附加 7 个稳定 ID、潜水提示及深度；鱼群额外检测 Rapier 障碍球。
 - tsc --noEmit、node tests/s4-field.mjs、CHROMIUM=/tmp/chromium node tests/s4-ecology.mjs（13 区、167 尾、746 株，逐步验证无越界）、node tests/s4-dive.mjs（新档从出生点无传送/飞行/重载完成湖泊及地下双环，14,666 步、3,688 游泳步、7/7 地标；上浮遇拱顶停在 Y=-6.443）、FAST=1 node tests/grand-tour.mjs（原五层及交通环线 33,854 步）通过。日志见 checks/s4/{field,ecology,dive,grand}.txt。
 - 继续 W08 结构化编辑与试走、W09 多档预算、W10 视频与旧包回归。W07 截图用 tests/s4-views.mjs 固定镜位，实走另证。未合并任何开发分支，未动 Android 包或玩家存档。
+
+### 2026-12-13 · S4-W / 07 · V0.4.0 集成前冻结
+- 运行时冻结于 aedd7b35e544c9b9290aff6f557e0743502d573f。此提交只含验收工具、证据和交接；未合并、未替代正式版本。详见 docs/S4_W_FREEZE.md。
+- PASS：npm run build、test:protocol、test:storage、S2X=1 test:offline；6 对同机位前后照片、14 张最终图、流场采样图、224 帧实录（其中 123 帧连续游过拱洞），实际 WebGL 三档各两机位短采样。对应 checks/s4/{release,film,bench}.txt。独立 Web 包 21 文件另解压并在本机逐项核验。桌面软件渲染不可作为手机性能。
+- NOT RUN：W08 工坊生产与导出、C03 合成、Android 真机/签名包、包含全部分支的 V0.4.0。按冻结要求未交付未验证的水域编辑草稿。下一步仅在明确允许的集成分支解决 C03 运动态/波纹与地形优先级，复测原交通、双环、存档和真机。
