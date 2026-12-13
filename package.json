@@ -23,7 +23,7 @@
     "test:world": "node tests/world.mjs",
     "test:offline": "node tests/offline.mjs",
     "test:s2x": "node tests/veins.mjs && MINE=1 node tests/sky-network.mjs && node tests/sky-network.mjs && node tests/transit-cases.mjs && node tests/aurora.mjs",
-    "test:c03": "node tests/c03-math.mjs && node tests/c03.mjs",
+    "test:c03": "node tests/c03-math.mjs && node tests/c03-obstacles.mjs && node tests/c03.mjs",
     "test:traversal": "node tests/traversal.mjs"
   },
   "keywords": [],

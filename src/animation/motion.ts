@@ -14,6 +14,9 @@ export class MotionSample {
   impact = 0;
   lift = 0;
   climbPhase = 0;
+  crest = 0;
+  private stepTime = 0;
+  private climbRelease = 0;
   depth = 0;
   age = 0;
   private lastAction = "";
@@ -55,14 +58,23 @@ export class MotionSample {
     const grade =
       grounded && distance > 0.005 ? clamp(delta.y / distance, -0.72, 0.72) : 0;
     this.slope = MathUtils.damp(this.slope, grade, 9, dt);
-    this.lift = MathUtils.damp(
-      this.lift,
-      grounded ? clamp((delta.y - 0.07) * 5) : 0,
-      14,
-      dt,
-    );
-    if (action === "climb")
+    // An autostep lasts one solver tick. Carry that event through the
+    // following swing, even if the next render is six ticks later.
+    const riser =
+      grounded &&
+      distance > 0.001 &&
+      delta.y > Math.max(0.085, distance * 0.85);
+    this.stepTime = riser ? 0.29 : Math.max(0, this.stepTime - dt);
+    this.lift = Math.sin((Math.PI * this.stepTime) / 0.29);
+    if (action === "climb") {
       this.climbPhase = (this.climbPhase + Math.abs(delta.y) / 1.55) % 1;
+      this.climbRelease = 0.34;
+    } else this.climbRelease = Math.max(0, this.climbRelease - dt);
+    // Only roll over a lip after collision resolution permits forward travel.
+    this.crest =
+      !grounded && (action === "air" || action === "fall") && this.speed > 0.5
+        ? Math.sin((Math.PI * this.climbRelease) / 0.34)
+        : 0;
     if (!grounded) return;
     // Limit the distance a planted leg must reach. Fast gaits have an
     // unsupported flight interval instead of stretching the planted leg.

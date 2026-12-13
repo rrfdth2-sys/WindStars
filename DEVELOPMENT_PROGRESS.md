@@ -179,3 +179,7 @@ fd2c55d 上补充 src/main.ts 双肩位射线与近距离遮挡保护、src/natu
 - 继 096ffd7。未修改 C02 动力飞行或滑翔方程。根据空速、升降速度、加速度和近地距离控制翼骨、髋部、头和四肢。测试场加入原矿梯、缆车和云舟甲板的足锁与跳跃。复核远端 68db669 已发布 0.3.5 Build 10，较 e01f5f6 的 src 仅变更 core/protocol.ts 的 CORE 版本，C03 保持独立原基线。
 - 构建通过。node tests/c03-math.mjs 23 项、node tests/c03.mjs 29 项通过，含翼频、俯冲 −14.76 m/s、回升、滑翔、收翼落地与甲板相对锁足。首次并行 Chromium 导航超时，放宽 C03 导航时间后实跑通过。新水阻五层闭环 33,935 步，未飞行传送重载；原协议 20、存储 21、Rapier 5 项通过。见 checks/c03。
 - 继续验证原 test:s2x、对比实拍画面和独立 Android 交付。恢复位置 tests/c03-capture.mjs、android/build.sh。设备端尚未验收。
+
+### 2026-12-13 · C03-02 补验跨阶与攀顶
+- 继 e627d98。真实 Rapier 27 cm 台阶的上抬事件很短，初测抬脚权重峰值仅 0.050。现在保留 0.29 s 跨阶曲线，屈膝配合压髋和平衡手臂；攀爬释放后需实际向前移动才触发 0.34 s 侧身收膝翻上动作。未改变原可通过高度或墙体碰撞。
+- node tests/c03-obstacles.mjs 通过，27 cm 峰值 0.999，79 cm 墙体触发 climb → mantle，均移动到另一侧。node tests/f01-stairs.mjs 原驿站三次上下楼通过。见 checks/c03/{obstacles,stairs}.txt。下一步重新打包、复核原交通和画布对比，真机未测。

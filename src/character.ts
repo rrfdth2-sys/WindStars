@@ -362,6 +362,13 @@ export class Character {
       dt,
       alpha,
     );
+    if (sample.crest > 0.05) this.poseState = "mantle";
+    if (
+      sample.lift > 0.05 &&
+      landed &&
+      /^(start|run|walk|sprint)$/.test(action)
+    )
+      this.poseState = "step-over";
     water.apply(this.pose);
   }
 }
