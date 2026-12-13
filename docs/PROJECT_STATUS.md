@@ -5,20 +5,20 @@
 2026-12-13 23:13（北京时间）恢复核对：S6-B 实际远端 feature/s6b-underground-world@0190a62f3e92804193e194098134fa7245bb3c84，相对 S6 d9bebc27aee5046c33a8afc9301e5e038add3c57 ahead 5 / behind 0；最新提交 S6-B: 05 · 西线首批离线复验、双包校验与恢复位置（15:11:37 UTC）。运行源码冻结 060190127835dc8aa18a32ec49898b57111ee711，05 仅交付工具/证据。Dot 最近可读取报告与 04 一致；其未提交工作及当前执行状态 UNKNOWN。恢复前须核对实际工作树，不抢占他人工作。
 
 - **折光矿脉原位门禁已通过（隔离候选、开发日志）**：原 233 冲突已修复；932/932 格心，严格 37,096 条探针（含重复样本）零失败，最大相对旧恢复误差 0.3104 μm；12 次真实浏览器重载，32,046 Three/Rapier 三角面一致。修复低壁/实体净空，不改玩家存档。五层 33,914 步、双水环 14,714 步、折光 6,469 步有测试记录；非真实玩家存档或 Android 验收。见开发分支 docs/S6B_COMPATIBILITY.md、checks/s6b/strict-pass.txt、f96bc6a-*.txt。
-- **首批西线已完成（隔离候选）**：辉晶南肩、沉钟北喉各 3.7 m 高位墙区；3019/3019 旧合法点、965/965 原负例、3019 地板射线、1796/1796 Three/Rapier 面一致，1397 步双向实走、4 处恢复、栖灯谷 9162 步回归。旧水域、交通、地表、L-2 与矿梯未改。工坊与 CLI 共用 west-cuts 适配，四组同机位元数据一致；独立 Web 21 文件离线重载、正常入口、正式槽哨兵保护通过。源：docs/S6B_WEST_REFERENCE.md、checks/s6b/west-pass.txt、west-web.txt、west-forge-tests.txt。美术照片与实际二进制尚未由本管理会话独立审查。
+- **首批西线已完成（隔离候选）**：辉晶南肩、沉钟北喉各 3.7 m 高位墙区；3019/3019 旧合法点、965/965 原负例、3019 地板射线、1796/1796 Three/Rapier 面一致，1397 步双向实走、4 处恢复、栖灯谷 9162 步回归。旧水域、交通、地表、L-2 与矿梯未改。工坊与 CLI 共用 west-cuts 适配，四组同机位元数据一致；独立 Web 21 文件离线重载、正常入口、正式槽哨兵保护通过。源：docs/S6B_WEST_REFERENCE.md、checks/s6b/west-pass.txt、west-web.txt、west-forge-tests.txt。Dot 后续已复核同机位元数据与 Web ZIP 哈希，并交付两组真游戏对照和独立 Web。未做 Android 包、未改正式地图。
 - **生产效率**：Linux x64 Node24.24.0，21 次中位；折光编译 3.959 ms，岩壳 77.215 ms，CLI 0.723 s；西线两段编译 1.379 / 1.715 ms，共用壳 0.541 / 1.019 ms，CLI 生成 0.841 s（含原栖灯谷）。西线范围设计与共享适配等约 5m20s 区间，非独占人工工时。无同质量手工对照、热缓存/增量端到端完整对照或手机性能，禁止声称加速倍数。见 checks/s6b/timing.txt、west-timing.txt。
-- **封存交付摘要**（未独立取得 ZIP）：WindStars-S6B-FirstDry-Web.zip SHA256 dceb0ca3537809339456891733c09c9b63197d8504f03530f13eaf2f37c4f85e；WindStars-S6B-FirstDry-Review.zip SHA256 28210bd6e2bae115b06887541571a1ec812f036ad826996eab47cc651e20dffd。见 checks/s6b/SHA256SUMS.txt。
+- **封存交付摘要**（Web ZIP 已独立回读，审核 ZIP SHA 来自开发记录）：WindStars-S6B-FirstDry-Web.zip SHA256 dceb0ca3537809339456891733c09c9b63197d8504f03530f13eaf2f37c4f85e；WindStars-S6B-FirstDry-Review.zip SHA256 28210bd6e2bae115b06887541571a1ec812f036ad826996eab47cc651e20dffd。见 checks/s6b/SHA256SUMS.txt。
 - **下一恢复动作**：从 feature/s6b-underground-world 最新干净工作树继续，先 git status -sb、git log -5 --oneline、核对 Dot 是否已接手。按既有 docs/S6B_PRODUCTION_PLAN.md，建议下一小批干层 A（dry-descent / tide-hall / vault-link），先冻结旧三维位姿/负例、坡面 Float32 顶点、接缝与地标，再复用 preserveLegacy、同源壳和工坊编译；小批验收后推进天然 B、水蚀 C、剩余西线 D。保持原水体、交通、角色、唯一运行时、稳定 ID、协议和真实存档；不擅自迁移坐标，不发正式 APK，不合并。每批记录冷/热/局部重生成、人工干预、QA/返工、三角面、包大小及失败率；质量门禁不可降级。全域仍未完成，候选未默认启用。
 - 本轮管理会话仅复核远端源码差异与已提交测试证据并更新 handoff；容器无项目工作树，git ls-remote DNS 失败，未独立运行 npm/浏览器、未改游戏代码、未派发 Dot、未合并；NOT RUN。正式 Android、真实存档导入及移动端性能仍待验收。
 
-### 其他冻结点（未在本轮复验）
+### 其他恢复点（北京时间 2026-12-13 23:15，核对固定远端提交）
 | 工作 | 已记录远端断点 | 状态 |
 |---|---|---|
 | Build 11 | feature/v040-integration@d721508b7445482660471d3380a4bbb3d9577c6f | 用户 8/8 真机功能反馈，非 S6-B 验收。 |
 | S6 原始样板 | feature/s6-cave-generation@d9bebc27aee5046c33a8afc9301e5e038add3c57 | 历史原样板 233 冲突仍保留为负对照，修复在 S6-B。 |
-| R01 | feature/r01-android-migration@180e71e8c2c28679c46145b31040d8cee28ff94c | Build12 未签名候选，待持久签名及主档迁移，保留旧应用。 |
-| E10 / E10-B | 历史 E10@27247fb56216b49358f090b9db5b95bf6c6503e8 | 并行独立；Dot 报告 531 款已渲染、正式准入 15 款，本轮未核验其最新远端，不引入未经准入模型。 |
-| S5-A | 并行架构设计 | 不在本轮实现或合并。 |
+| R01 · 正式 Build 12 | [feature/r01-android-migration@aaaa1fe](https://github.com/rrfdth2-sys/WindStars/blob/aaaa1feb06e1b23ca7933b0d38a1d8eb3b0d19c7/docs/R01_OFFICIAL_CONTINUITY.md) | 用户在 Windows 本机签发、Dot 独立验签并已交付手机。唯一正式包名 `art.windstars.realm.official`，版本码 12，后续同证书、同包名、递增版本。真机安装、迁档及下一版覆盖尚未确认；不上传 APK、签名密钥或玩家档。 |
+| E10-B · 通用素材入库 | [feature/e10b-asset-production@7c1a979](https://github.com/rrfdth2-sys/WindStars/commit/7c1a979076c8c4985ee5a207f23eedee40fb4bf8) | 531 源条目、436 种几何、531 真实渲染；[通用增量 M4](https://github.com/rrfdth2-sys/WindStars/commit/b257689a6587c7f914c51c1f85af4eb08a20aeb6) 两入口实测第二批、重复零写入、缺件隔离、按依赖重建；50 款低模试件仅 15 款达技术门槛。正式游戏仍只含原 15 款准入，下一步面向矿区提交少量视觉/碰撞/预算送审批次。不要将候选库存写进正式发行。 |
+| S5-A · 分区和增量协议设计 | [feature/s5-dynamic-world-design@52dd350](https://github.com/rrfdth2-sys/WindStars/blob/52dd350a06e0c8bbf38215474c9655033882e0f9/docs/S5_A_HANDOFF.md) | 已交付设计/数据合同；合成离线续传、闭包和回滚通过，原解析器验证五个真实 V1 包。协议 2 未接入正式游戏，真 CDN/Android/IndexedDB 待验证，下一阶段须另行授权。 |
 
 ### 上一恢复点（历史证据，不再作为任务状态）
 
