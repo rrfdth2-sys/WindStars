@@ -8,10 +8,13 @@ import {
   auditSelection,
 } from "../src/resources/registry.ts";
 
+import { queryInventory } from "../src/resources/inventory.ts";
 function command(op, input) {
   const read = () =>
     JSON.parse(input === "-" ? readFileSync(0, "utf8") : input);
   switch (op) {
+    case "inventory":
+      return queryInventory(input ? read() : {});
     case "query":
       return queryAssets(input ? read() : {});
     case "select":
@@ -32,7 +35,7 @@ function command(op, input) {
     }
     default:
       throw Error(
-        "node tools/e09-assets.mjs query|select|audit '<JSON>' 或 get|preview <ID>；使用 - 从 stdin 读取 JSON",
+        "node tools/e09-assets.mjs query|select|audit|inventory '<JSON>' 或 get|preview <ID>；使用 - 从 stdin 读取 JSON",
       );
   }
 }

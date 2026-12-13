@@ -101,6 +101,12 @@ await inStudio(async (page) => {
   assert.deepEqual(status, [true, 0.45, 0x352020, 15]);
   if (process.env.E09_SHOT)
     await page.screenshot({ path: process.env.E09_SHOT });
+  await props.getByLabel("素材分类").selectOption("音效");
+  assert.equal(await props.locator(".e09-media-list details").count(), 7);
+  await props.getByLabel("附属资源类型").selectOption("animation");
+  await props.getByLabel("附属资源搜索").fill("swim");
+  assert.equal(await props.locator(".e09-media-list details").count(), 1);
+  console.log("PASS read-only audio and embedded clip filtering");
   await candidate.getByLabel("素材搜索").fill("不存在的材料");
   assert.equal(await candidate.locator(".e09-card").isVisible(), false);
   await page.route("**/studio/asset-cache/**", (route) =>

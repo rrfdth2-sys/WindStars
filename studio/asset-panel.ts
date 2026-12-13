@@ -2,6 +2,11 @@ import type * as T from "three";
 import { categories, queryAssets, type Asset } from "../src/resources/registry";
 import { turntable, stagedPreview, disposeCandidate } from "./e09-preview";
 import "./e09-panel.css";
+import {
+  queryInventory,
+  mediaKinds,
+  mediaStatus,
+} from "../src/resources/inventory";
 
 const mounts = new WeakMap<HTMLElement, () => void>();
 export function mountAssetPanel(
@@ -262,7 +267,62 @@ export function mountAssetPanel(
     });
     chip.setAttribute("aria-pressed", "false");
   }
-  query.oninput = category.onchange = state.onchange = () => refresh();
+  const extra = make("details", host, "e09-other");
+  make("summary", extra, "", "纹理、材质、动画与音效");
+  const type = make("select", extra);
+  type.setAttribute("aria-label", "附属资源类型");
+  for (const [k, name] of Object.entries(mediaKinds))
+    if (k !== "archive") type.add(new Option(name, k));
+  const search = make("input", extra);
+  search.type = "search";
+  search.placeholder = "名称、ID 或父模型";
+  search.setAttribute("aria-label", "附属资源搜索");
+  const count = make("div", extra);
+  const rows = make("div", extra, "e09-media-list");
+  function showMedia() {
+    rows.replaceChildren();
+    const data = queryInventory({
+      kind: type.value as keyof typeof mediaKinds,
+      text: search.value,
+    });
+    count.textContent = data.length + " 条只读记录，不能直接放置";
+    for (const item of data) {
+      const detail = make("details", rows);
+      make(
+        "summary",
+        detail,
+        "",
+        item.title + " · " + mediaStatus[item.status],
+      );
+      make("code", detail, "", item.id);
+      make(
+        "div",
+        detail,
+        "",
+        item.license +
+          " · " +
+          (item.bytes ? item.bytes.toLocaleString() + " B" : "内嵌或不可用"),
+      );
+      if (item.pixels) make("div", detail, "", item.pixels.join(" × ") + " px");
+      if (item.parentIds) make("div", detail, "", item.parentIds.join("、"));
+      if (item.sha256) make("code", detail, "", item.sha256);
+    }
+  }
+  extra.ontoggle = () => {
+    if (extra.open) showMedia();
+  };
+  type.onchange = search.oninput = showMedia;
+  query.oninput = state.onchange = () => refresh();
+  category.onchange = () => {
+    refresh();
+    if (category.value === "音效") {
+      summary.textContent = "音效尚未批准，请查看下方只读清单。";
+      extra.open = true;
+      type.value = "audio";
+      search.value = "";
+      showMedia();
+    }
+  };
   mounts.set(host, () => {
     clear();
     staged.clear();

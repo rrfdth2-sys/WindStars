@@ -36,3 +36,25 @@ node tools/e09-assets.mjs preview qtn:village:Prop_Wagon
 接入点：只在工坊模块中导入 studio/asset-panel.ts；传入 mountAssetPanel(host, pick, scenery, renderer)。pick 只返回已批准、现有核心可找到的模型名。复用工坊的 WebGLRenderer 与已加载模型，每次选择或拖动时渲染离屏目标，不启动第二帧循环。选「候选」并单击「查看候选三维」会校验本地 glTF、BIN 和 PNG 的长度与 SHA-256；解析器仅接受这些依赖，不接收外部路径。仅在 localhost 或具有 Web Crypto 的安全上下文使用候选预览。
 
 [三面板组件实测截图](../checks/e09/preview.png) · [测试记录](../checks/e09/preview.txt)。用独立浏览器夹具复核候选不可放置、损坏资源拒绝、旋转画面确实改变、核心模型选择与渲染器恢复。M2 未改动主工坊入口，交由工坊分支接入。下一步核对发行库、候选目录及本地缓存，补充多类型只读索引和按需打包。
+
+## M3 · 发行库、候选和附属资源实查
+
+M2 提交 c77bd9b。2026-12-13 通过 GitHub API 核对 3 个发行标签、5 个发行文件和交接树 ed88766。两个 glTF 子包的 URL、文件名、字节数和 SHA-256 均与交接索引一致。Village 标签末尾 e60dea67c10f 对应原始包，不是 glTF 子包哈希；实用子包为 55,889,551 字节、1ba882…，未把另一份同名 56,138,386 字节的上传记录当作同一文件。Nature 直接复用已上传的 43,347,603 字节副本。没有另取重复的 Standard 全量原包。
+
+- [扫描快照](../src/resources/e09-inspection.json)：handoff 候选目录 C02、F02、F03 合计 49 个文件，无可直接使用的模型或音频实体。已核对资源汇总包 53 项的 SHA-256 与 CRC，多为源码、配置、截图和说明；没有执行归档中的代码。已有 F01、G02 的文件记录不等于美术素材已获准入库。
+- 本次找到交接记录中此前缺失的三首 BGM 候选包。包与每首 Ogg 的 SHA-256、字节数、文件头及 ZIP CRC 复核通过。曲长来自清单而非重新解码测量。保留项目候选身份；未发布音频、未替换配乐。四条音效来源记录在所查缓存中均未找到单独的可验文件；不据过往获取记录推定实物在手。
+- 5 个当前运行时文件有哈希记录。附属索引按原包和父文件保留 38 条纹理、38 种材质引用、28 条动作轨道、7 条音频记录、4 个核心 GLB。材质名仅表示父文件内的槽位，不能当成外部通用 shader。基础纹理缩放、树冠适配、两级近远树及既有 KTX2 笔触沿用原流程。
+- 工坊资源面板下方的「纹理、材质、动画与音效」只读可搜，也可以通过 CLI 调用相同数据。候选音效与素材不可放入地图。对外只交付本项目元数据，不提交私有音频、临时缓存、安装密钥或额外归档。
+
+```sh
+# 联网仅取项目 Release、树与两份索引的元数据，不自动下载包。
+python3 tools/e09-scan.py --online --cache /path/to/zips --out scan.json
+# 限定到手动指定的文件夹，输出只供本地审核；不要把本机私人文件名提交到仓库。
+python3 tools/e09-scan.py --candidate /path/to/art --out private-audit.json
+node tools/e09-assets.mjs inventory '{"kind":"texture","text":"CommonTree_1"}'
+node tools/e09-assets.mjs inventory '{"kind":"animation","text":"swim"}'
+node tools/e09-assets.mjs inventory '{"kind":"audio","status":"missing"}'
+node tests/e09-inventory.mjs
+```
+
+本机候选以内容哈希、文件类型、GLB/glTF 依赖和动画/材质名为主；不假定未经审核的文件都是安全有效素材。外部 URI、路径穿越、软链接依赖和畸形 GLB 拒绝。缺失依赖单列。默认不遍历完整主目录。离线 --snapshot 可提供 releases.json、handoff-tree.json、CODEX_RESOURCE_INDEX.json 和 audio_candidates.json 重演审查。本次离线快照与在线重查输出一致。[测试](../checks/e09/inventory.txt)。下一步：从编译后的示范区域按需导出已批准子集、核对依赖与增量。
