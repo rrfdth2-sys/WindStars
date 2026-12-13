@@ -49,6 +49,7 @@ export function survey(
       report("DECK_BURIED", "桥面被地形穿过", p);
   }
   const way: Way = {
+    drape: route.drape ?? !bridge,
     id,
     title,
     kind,

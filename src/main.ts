@@ -1,3 +1,4 @@
+import { trialSettings, trialStart } from "./cartography/active";
 import { stationById, stations } from "./cartography/stations";
 import { mineHint } from "./cartography/galleries";
 /// <reference types="vite/client" />
@@ -71,7 +72,13 @@ async function fail(err: unknown) {
 async function boot() {
   const book = new SaveBook(preview ? sessionStorage : localStorage),
     prefs = book.data.prefs;
-  const loadingPacks = packs.start();
+  const loadingPacks = packs.start(preview);
+  if (trialSettings && !book.data.position) {
+    if (trialSettings.hour !== undefined)
+      book.data.clock.hour = trialSettings.hour;
+    if (trialSettings.weather !== undefined)
+      book.data.clock.mode = trialSettings.weather;
+  }
   const canvas = el<HTMLCanvasElement>("world"),
     renderer = new T.WebGLRenderer({
       canvas,
@@ -365,6 +372,14 @@ async function boot() {
       startNotice = "存档位置不可用，已返回风语草原 · 探索进度保留";
       game.warp(0, ground(0, 115), 115, 0);
     }
+  }
+  if (trialStart && !book.data.position) {
+    const [x, y, z, l] = trialStart,
+      spawn = new V(x, y, z);
+    if (!phys.canStand(spawn) || world.layer(spawn) !== l)
+      throw Error("选定的试走点不能安全落脚：" + trialStart.join(","));
+    game.warp(x, phys.surface(x, y, z), z, 0);
+    startNotice = "星图工坊 · 隔离试走 · " + trialSettings?.id;
   }
   function travel(point: Point) {
     if (lens) photo();
@@ -957,6 +972,7 @@ async function boot() {
       underground ? 0 : weather,
       t,
       underground ? "mine" : world.inside(p) ? "inn" : "outside",
+      world.layer(p),
     );
     world.cavern(t, p, camera);
     eco(camera.position.x, camera.position.z, quality);

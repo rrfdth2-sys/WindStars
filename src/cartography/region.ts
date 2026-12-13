@@ -17,6 +17,7 @@ export type Field = {
   tints: Record<number, number>;
 };
 export type Way = {
+  drape?: boolean;
   id: string;
   title: string;
   kind: "mountain" | "paving" | "path" | "timber" | "stone" | "suspension";

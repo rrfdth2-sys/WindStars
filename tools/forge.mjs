@@ -17,10 +17,21 @@ const help = `npm run forge -- <command>
   patch project.json id delta.json output.json
   validate [project.json]           static review, nonzero on error
   generate [project.json] [dir]     preview & isolated core data (NOT a pack)
+  trial [project.json] [tour.json] [dir]  isolated Chromium + real physics
   diff before.json after.json       stable-ID and lattice change report`;
 export async function run([command, ...args]) {
-  if (!command || command === "help" || command === "--help") {
+  if (
+    !command ||
+    command === "help" ||
+    command === "--help" ||
+    args.includes("--help")
+  ) {
     console.log(help);
+    return;
+  }
+  if (command === "trial") {
+    const { runTrial } = await import("../tests/forge-trial.mjs");
+    await runTrial(...args);
     return;
   }
   const forge = await loadForge();

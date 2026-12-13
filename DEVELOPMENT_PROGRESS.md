@@ -168,3 +168,7 @@ fd2c55d 上补充 src/main.ts 双肩位射线与近距离遮挡保护、src/natu
 ### 2026-12-13 · S3-E / 03 · 同源 AI 编译器、已审核资源筛选与栖灯谷设计稿
 - 分支 feature/s3e-studio-v2，前一远端断点 631ad9c6c6c29436994eaf082146865a698c47fb。未合并。
 - 复用 E09 只读索引，CLI 读取基线/按稳定 ID 增量改区/独立种子重新生成、锁定与删除、输出 SVG、碰撞和通路风险定位。npm run test:forge、npm run forge -- generate、tsc --noEmit PASS。新图由工程 JSON 产生，14,183 地形采样、5 路、2 栋可进入木屋设计和 77 个审核模型实例；两个独立生成结果散列一致。见 checks/s3e/compiler.txt 和静态报告。三条警告仍待游戏核验，尚未实走；下一步接入原高度、Rapier、WorldCore 与分离试走。
+
+### 2026-12-13 · S3-E / 04 · 接入真实游戏、地形碰撞与隔离试走
+- 分支 feature/s3e-studio-v2，前一远端断点 1458b96dac8e1e6d85eab50ac02ac3dbeb04a1f0。未合并。
+- 区域只读快照接入原 height/米格、共享实例与风动、木屋门楼梯、连续桥面、分层地图和 carrier。npm run forge -- trial 在 Chromium WebGL（SwiftShader）加载栖灯谷，9,147 个 60Hz 模拟步经过木屋、桥、坡道、矿厅和曲廊，三次乘坐、一次空梯召回，回到起点；无起飞或中途传送。5 处位置恢复、旧站点存档重投、标签页重载通过。100 个候选高程采样中 36 个未覆盖；64 个地形碰撞一致，3 处全场景射线另有遮挡，未隐去。见 checks/s3e/trial.txt、trial.json。正式地图与协议 1 未替换。下一步工坊图形工作流、资产面板、验证后导出和完整回归；真机 NOT RUN。

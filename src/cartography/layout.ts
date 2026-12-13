@@ -1,3 +1,4 @@
+import { trial, districts } from "./active";
 import base from "./world.json";
 import { LAYERS, type Layer } from "../core/protocol";
 export const models =
@@ -161,12 +162,18 @@ export function validate(raw: unknown): Layout {
   if (budget > 20000) throw Error("通道面积过大");
   return doc;
 }
-export const preview =
+const originalPreview =
   import.meta.env?.DEV &&
   typeof location !== "undefined" &&
   new URLSearchParams(location.search).get("studio") === "1";
+export const preview = originalPreview || trial;
 export const layout = validate(
-  preview ? JSON.parse(localStorage.getItem(draftKey) || "null") : base,
+  originalPreview
+    ? JSON.parse(localStorage.getItem(draftKey) || "null")
+    : {
+        ...base,
+        features: [...base.features, ...districts.flatMap((d) => d.features)],
+      },
 );
 export const tunnels = layout.features.filter((f) => passage(f.kind));
 export const routes = layout.features.filter((f) =>

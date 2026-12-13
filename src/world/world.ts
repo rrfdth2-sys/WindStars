@@ -1,3 +1,5 @@
+import { districts, districtAt } from "../cartography/active";
+import { buildInfrastructure } from "../cartography/roads";
 import { skyways, westSpur } from "../cartography/skyways";
 import { stations, terraceAt } from "../cartography/stations";
 import { galleries } from "../cartography/galleries";
@@ -69,6 +71,42 @@ export class WorldCore {
       this.origins.set(id, new V(x, i === 2 ? 36 : ground(x, z), z));
     });
     populate(scene, phys, hall, collection);
+    buildInfrastructure(scene, phys, hall);
+    for (const d of districts) {
+      // An edit to the trial start point must never move a save. Surface
+      // offsets use the stable world origin; houses keep local offsets.
+      this.origins.set(networkId(d.id), new V());
+      for (const s of d.structures) {
+        if (s.kind !== "inn") continue;
+        const id = networkId(s.id),
+          [x, y, z, layer] = s.at,
+          origin = new V(x, y, z);
+        const palette = s.color === 0x45476f ? "indigo" : "jade";
+        const house = timberHouse(scene, phys, origin, palette, s.title);
+        house.root.name = id;
+        const region: Region = {
+          id,
+          packId: "windstars.base",
+          entryId: id + ".entry",
+          name: s.title,
+          layer,
+          data: "",
+          questId: id + ".beacon",
+          body: { kind: "timber-inn", plot: id, palette, letter: "" },
+        };
+        const point = {
+          id: region.entryId,
+          title: s.title,
+          at: origin.clone().add(new V(0, 0, 9)),
+          region,
+          layer,
+        };
+        const gem = new T.Group();
+        gem.visible = false; // no quest or reward in editor houses
+        this.structures.push({ point, origin, house, gem });
+        this.origins.set(id, origin);
+      }
+    }
     for (const f of layout.features)
       if (f.kind === "mark") {
         const [x, y, z, layer] = f.points[0];
@@ -190,7 +228,7 @@ export class WorldCore {
         return p.z > -74 ? "月脉矿道" : p.z > -95 ? "辉晶洞窟" : "沉钟遗迹";
       if (stratum === "L-2")
         return p.z < -187 ? "星泉密殿" : pool(p) ? "潜星水道" : "夜镜地湖";
-      return "";
+      return districtAt(p.x, p.z)?.title ?? "";
     }
     const dy = p.y - place.origin.y;
     return (
@@ -218,6 +256,8 @@ export class WorldCore {
     if (sky) return sky.points[0][3];
     const cavern = depthRegion(p);
     if (cavern) return cavern;
+    if (districtAt(p.x, p.z) && Math.abs(p.y - ground(p.x, p.z)) < 2.25)
+      return "L0";
     return p.y > 93 || area(p.x, p.z, p.y) === 2
       ? "L+2"
       : p.y > 30
@@ -235,6 +275,9 @@ export class WorldCore {
       return westSpur;
     const link = underground(p) ?? terraceAt(p);
     if (link) return networkId(link.id);
+    const d = districtAt(p.x, p.z);
+    if (d && !this.local(p) && !below(p) && this.layer(p) === "L0")
+      return networkId(d.id);
     return (
       this.local(p)?.point.region.id ??
       below(p) ??
@@ -272,6 +315,13 @@ export class WorldCore {
       return null;
     }
     const p = origin.clone().add(new V(...location.xyz));
+    // An old surface save still addresses the pre-expansion site. Reproject
+    // only within a new survey and only if the original site ID matches.
+    const legacy =
+      location.layer === "L0" &&
+      SITE_IDS[area(p.x, p.z, p.y)] === location.region &&
+      !!districtAt(p.x, p.z);
+    if (legacy) p.y = ground(p.x, p.z);
     if (
       Math.abs(p.x) > 248 ||
       Math.abs(p.z) > 248 ||
@@ -279,7 +329,7 @@ export class WorldCore {
       p.y < -34 ||
       (p.y < -10 && !below(p)) ||
       this.layer(p) !== location.layer ||
-      this.identify(p) !== location.region
+      (!legacy && this.identify(p) !== location.region)
     )
       return null;
     const swimming = !!pool(p) && !!below(p);
@@ -320,7 +370,11 @@ export class WorldCore {
       };
     const data = point.region.body;
     if (data.kind !== "timber-inn") return;
-    if (Math.abs(y - STOREY) < 1.2 && Math.hypot(x + 2.4, z + 2.96) < 2.35)
+    if (
+      data.letter &&
+      Math.abs(y - STOREY) < 1.2 &&
+      Math.hypot(x + 2.4, z + 2.96) < 2.35
+    )
       return {
         prompt: place.gem.visible ? "收取旅人的信" : "重读旅人的信",
         action: () => this.collect(place, data.letter),
