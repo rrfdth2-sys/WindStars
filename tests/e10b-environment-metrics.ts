@@ -3,7 +3,7 @@ import * as T from "three";
 
 type Pose=[number,number,number];
 export function surfaceAppearance(scene:T.Scene,camera:T.PerspectiveCamera,renderer:T.WebGLRenderer,
-                                  root:T.Group,model:string,pose:Pose,reported:Pose) {
+                                  root:T.Group,model:string,pose:Pose,reported:Pose,capture=false) {
  const meshes:T.InstancedMesh[]=[];
  root.traverse(o=>{if(o instanceof T.InstancedMesh&&o.name.includes(model+"/"))meshes.push(o);});
  if(!meshes.length)throw Error("Runtime did not place actual mesh: "+model);
@@ -38,6 +38,14 @@ export function surfaceAppearance(scene:T.Scene,camera:T.PerspectiveCamera,rende
    return {changed,averageDelta:changed?Math.round(sum/changed):0,box:changed?[left,top,right,bottom]:[]};
  }
  const views=[];
+ let actualSample:string|undefined;
+ function captureSample(raw:Uint8Array) {
+   const sample=document.createElement("canvas");sample.width=crop;sample.height=crop;
+   const ctx=sample.getContext("2d");if(!ctx)return;
+   const bits=ctx.createImageData(crop,crop);
+   for(let y=0;y<crop;y++) bits.data.set(raw.subarray(y*crop*4,(y+1)*crop*4),(crop-1-y)*crop*4);
+   ctx.putImageData(bits,0,0);actualSample=sample.toDataURL("image/png");
+ }
  try{
   for(const orbit of [[-.43,.64,1.33],[.56,.92,-1.29]]){
    const p=new T.Vector3(...orbit).multiplyScalar(Math.max(.82,across*1.58));
@@ -45,7 +53,8 @@ export function surfaceAppearance(scene:T.Scene,camera:T.PerspectiveCamera,rende
    meshes.forEach(m=>m.visible=false);
    const background=read();
    meshes.forEach(m=>m.visible=true);
-   const live=measure(read(),background);
+   const foreground=read(),live=measure(foreground,background);
+   if(capture&&!actualSample)captureSample(foreground);
    let disabledMask=null;
    if(kind==="cutout"){
     for(const m of mats){m.alphaTest=0;m.needsUpdate=true;}
@@ -63,5 +72,5 @@ export function surfaceAppearance(scene:T.Scene,camera:T.PerspectiveCamera,rende
  const triangles=meshes.reduce((n,m)=>n+(m.geometry.index?.count??m.geometry.attributes.position.count)/3,0);
  return {size:size.toArray(),bottom:dimensions.min.y,kind,alphaTest:original,pixels:views,draws:meshes.length,triangles,
   simpleMaterial:mats.every(m=>m.opacity===1&&!m.transparent),
-  worldPigment:mats.every(m=>m.customProgramCacheKey().includes("pigment"))};
+  actualSample,worldPigment:mats.every(m=>m.customProgramCacheKey().includes("pigment"))};
 }

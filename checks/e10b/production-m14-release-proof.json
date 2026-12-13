@@ -1,0 +1,94 @@
+{
+  "schema": "windstars.e10b.rolling-delivery.1",
+  "priorApproved": 13,
+  "approved": [
+    "qtn:nature:Grass_Common_Tall",
+    "kaykit:resource-bits:Textiles_A",
+    "kaykit:resource-bits:Wood_Log_B",
+    "qtn:nature:RockPath_Round_Small_3",
+    "kaykit:resource-bits:Pallet_Wood",
+    "kaykit:dungeon:plate_small"
+  ],
+  "actuallyUsedByOfficialMap": 0,
+  "totalE10BApproved": 19,
+  "testedReady": 8,
+  "holds": {
+    "qtn:nature:Bush_Common": "透明裁切 2 个角度通过；实际截图呈大块饱和红色，与示范干岸及当前植被体系冲突，留到单独秋色方案。",
+    "kaykit:dungeon:trunk_small_A": "几何与性能通过，但居中的蓝灰金属箍使轮廓非常像游戏奖励箱。现在不赋互动，不进入正式素材清单。"
+  },
+  "seconds": {
+    "compile": 1.09,
+    "studio": 61.725,
+    "runtime": 182.081,
+    "total": 248.051
+  },
+  "proofSha256": "99bdefbd0f95ec7688b342509d1f3d4a698045db28a6e3906c6fc6bba7af0f04",
+  "patch": {
+    "studioPreviewOnly": true,
+    "objects": 43,
+    "reused": 31,
+    "added": 12,
+    "addedBytes": 159472
+  },
+  "identicalRepeat": {
+    "studioPreviewOnly": true,
+    "objects": 43,
+    "reused": 43,
+    "added": 0,
+    "addedBytes": 0
+  },
+  "areas": [
+    {
+      "id": "approved-proof-L0",
+      "ids": [
+        "kaykit:resource-bits:Textiles_A",
+        "kaykit:resource-bits:Wood_Log_B",
+        "qtn:nature:Grass_Common_Tall",
+        "qtn:nature:RockPath_Round_Small_3"
+      ],
+      "instances": 4,
+      "triangles": 2332,
+      "solidMeshTriangles": 0,
+      "upperDraws": 4,
+      "colliders": 0,
+      "bytes": 477179,
+      "gpuBaseTextureBytes": 6291456,
+      "objects": [
+        "2845a0bef3d27e66e18f4a5109ec217ed5038c2bf2104481a74b713276c12c57.gltf",
+        "3d703703271f46f20aae70c5441d2022bd6de3d9bf30b9a93f69c26044b6c64e.gltf",
+        "5d69048193b246a73c996b892607fb36c75d0c60afcb2dab8aa12de3c0b2d9bd.png",
+        "62a252aba7bc9382effe48d93b976605d8fa70a3a40af7fc52362f5ca89c135b.png",
+        "7b10454217f5e7596cd00c8ac2596ef646879a7b5bba94762b4c383d8cd40419.gltf",
+        "92385dd3b3f06ef96c018b130f32b9bff7c94929ef5648e3b1b18b903d297cc7.bin",
+        "a752bc9e3f5f14603f8fbb37c3f88c559fd7be61228bb434ccfca4cee6c29996.bin",
+        "afd87e177f3a3e7c05f0d5067515b232362e31e9889a7421e316c9be8b2c2fdb.png",
+        "cbe5e2a54440b090edf7c14d1829de5fc0debaab716a7ced54d489b2e53aa18f.gltf",
+        "d7422b9360dd644f4095ac77a00dfa5d1f1078af71ebf18865a28ef031651379.bin",
+        "e0e160f2a47d575e2ac4c255061b424a414387eb69a29c7c192825770d6b2185.bin"
+      ]
+    },
+    {
+      "id": "approved-proof-L-1",
+      "ids": [
+        "kaykit:dungeon:plate_small",
+        "kaykit:resource-bits:Pallet_Wood"
+      ],
+      "instances": 2,
+      "triangles": 312,
+      "solidMeshTriangles": 0,
+      "upperDraws": 2,
+      "colliders": 0,
+      "bytes": 64444,
+      "gpuBaseTextureBytes": 8388608,
+      "objects": [
+        "2106fe4a971e1daf950e1e0f9317e2379509d4b7afc98f06b3c15569dcbde0fe.gltf",
+        "5d32fe1d8eb0a162d78e9526ec5341fa6c517b4d871e0339a7fdd06ec8cfc27c.bin",
+        "62a252aba7bc9382effe48d93b976605d8fa70a3a40af7fc52362f5ca89c135b.png",
+        "bdd8842cb81dd462e7ce92f62a197aa4c9cc50b188276f41642f65bd16e60b01.bin",
+        "ceb331d6ed53273da5e26808560bca8496f8f6ebc12d83b570c0e317560f1d03.png",
+        "d9d19f0c6dd77dc2beb5bf888b165d47630179c10f8954eeff2409dfa970fd61.gltf"
+      ]
+    }
+  ],
+  "evidence": "isolated Studio V2 + WebGL game only; no Android or official map changes"
+}

@@ -31,6 +31,11 @@ HEX=re.compile(r"[a-f0-9]{64}")
 STEM=re.compile(r"[a-zA-Z0-9_.-]{1,100}")
 NAME=re.compile(r"[a-z][a-z0-9-]{0,39}")
 STATE_SCHEMA="windstars.e10b.incremental-state.1"
+# Preserve unaffected cache identity when only UI or receipts change. Bump the
+# semantic digest with archive-to-normalized input semantics; intake and
+# normalizer modules themselves already have content-addressed versioning.
+IMPORT_SEMANTICS_SHA="00150489a2df7fb758a1448c6535fd87c4e9e427b2c76a35b53cb2028683eb09"
+POLICY_SCHEMA="windstars.e10b.ingest-policy.1"
 PROFILES={
   "review":{"maxTriangles":150000,"maxTextureEdge":4096,"maxModelBytes":24000000},
   "low":{"maxTriangles":12000,"maxTextureEdge":2048,"maxModelBytes":6000000},
@@ -209,8 +214,26 @@ def budget(meta, config):
          all(max(z["pixels"])<=config["maxTextureEdge"] for z in meta["textures"]),"model exceeds chosen triangle/byte/texture budget")
 
 def stage_profile():
-    return {p.name:intake.hashfile(p) for p in
-      [HERE/"e10b-intake.py",HERE/"e10b-normalize.py",Path(__file__)]}
+    return {**{p.name:intake.hashfile(p) for p in [HERE/"e10b-intake.py",HERE/"e10b-normalize.py"]},
+            "e10b-incremental.py":IMPORT_SEMANTICS_SHA}
+
+def policy_for(profile,custom=None):
+    if profile in PROFILES:
+        need(custom is None,"custom policy fields require the custom mode")
+        return dict(PROFILES[profile])
+    need(profile=="custom" and isinstance(custom,dict) and set(custom)=={"schema",*PROFILES["review"]} and
+         custom["schema"]==POLICY_SCHEMA,"custom policy needs an exact windstars.e10b.ingest-policy.1 object")
+    limits={"maxTriangles":12,"maxTextureEdge":64,"maxModelBytes":2048}
+    cfg={k:custom[k] for k in limits}
+    for k,n in limits.items():
+        need(type(cfg[k])==int and n<=cfg[k]<=PROFILES["review"][k],"invalid bounded policy field: "+k)
+    return cfg
+
+def source_change(previous,next_one):
+    old={v["uri"]:v["sha256"] for v in previous["sourceDependencies"]}
+    new={v["uri"]:v["sha256"] for v in next_one["sourceDependencies"]}
+    return [{"uri":q,"before":old.get(q),"after":new.get(q)}
+            for q in sorted(old.keys()|new.keys()) if old.get(q)!=new.get(q)]
 
 def projection(state,folder):
     items=state["assets"]; rows=[items[id]["stage"] for id in sorted(items)]
@@ -265,8 +288,8 @@ def describe_raw(z, details):
             errors[i]=str(e)[:650]
     return {"schema":"windstars.e10b.pack.1","source":source,"assets":assets},errors
 
-def apply(z,path,workspace,profile,source_info=None):
-    cfg=PROFILES[profile];version=stage_profile()
+def apply(z,path,workspace,profile,source_info=None,custom_policy=None):
+    cfg=policy_for(profile,custom_policy);version=stage_profile()
     parse_errors={}
     if "e10b.manifest.json" in z.namelist():
         need(source_info is None,"do not override an existing ZIP provenance manifest")
@@ -303,6 +326,8 @@ def apply(z,path,workspace,profile,source_info=None):
             provenance={"fileSha256":raw_hash,"archiveSha256":archive_sha,"archiveModel":one["path"],
                         "source":origin,"canonicalSource":record["sourceSetSha256"],
                         "sourceDependencies":record["dependencies"],"profile":profile,"tools":version}
+            dependency_changes=[]
+            change_cause="new-source"
             if prev:
                 old=prev["current"]
                 need(old["provenance"]["source"]==origin,
@@ -319,11 +344,15 @@ def apply(z,path,workspace,profile,source_info=None):
                                  intake.hashfile(location)==obj.split(".")[0],"known dependency missing/changed; restore its cache")
                             checked_objects.add(obj)
                     unchanged.append({"id":id,"fingerprint":row_fingerprint,"observedArchiveSha256":archive_sha,
-                                      "sha256":prev["stage"]["preview"]["sha256"]})
+                                      "sha256":prev["stage"]["preview"]["sha256"],"cause":"identical-source-and-policy"})
                     continue
                 if old["provenance"]["canonicalSource"]!=record["sourceSetSha256"]:
                     need(one.get("revisionOf")==old["fingerprint"],
                          "same ID source changed; set revisionOf to exact prior fingerprint after review")
+                    dependency_changes=source_change(old["provenance"],provenance)
+                    change_cause="acknowledged-source-change"
+                else:
+                    change_cause="processing-policy-change"
             elif "revisionOf" in one:
                 raise ValueError("revisionOf references a nonexistent active model")
             with tempfile.TemporaryDirectory(prefix=".candidate-",dir=workspace) as temp:
@@ -356,7 +385,9 @@ def apply(z,path,workspace,profile,source_info=None):
                 normalized+=1
                 good.append({"id":id,"kind":"revision" if prev else "new","fingerprint":row_fingerprint,
                              "previousFingerprint":prev["current"]["fingerprint"] if prev else None,
-                             "artifactSha256":address,"geometrySha256":meta["geometrySha256"]})
+                             "artifactSha256":address,"geometrySha256":meta["geometrySha256"],"cause":change_cause,
+                             "sourceDependencyChanges":dependency_changes,
+                             "normalizedBytesChanged":not prev or address!=prev["current"]["normalizedSha256"]})
         except (ValueError,KeyError,TypeError,IndexError,OverflowError,struct.error,BadZipFile) as e:
             quarantine.append({"row":ordinal,"key":display,"reason":str(e)[:650],"stage":"isolated; original active revision unchanged"})
         finally: work_ms+=(time.perf_counter()-t)*1000
@@ -380,10 +411,15 @@ def apply(z,path,workspace,profile,source_info=None):
            "commits":good,"reused":unchanged,"quarantine":quarantine,
            "exactAliases":[v for v in exact.values() if len(v)>1],
            "geometryVariantGroups":[v for v in geometry.values() if len(v)>1],
+           "policy":{"schema":POLICY_SCHEMA,"profile":profile,**cfg,"configSha256":sha(encode(cfg)),
+                     "normalizer":version,"normalizerFingerprint":sha(encode(version))},
+           "technicalOnly":True,"stateWasUpdated":bool(normalized),
+           "verifiedUnchangedObjects":len(checked_objects),
            "stateSha256":intake.hashfile(at_state) if at_state.exists() else None,
            "perAssetWorkMs":round(work_ms,3)}
 
-def merge(path,state,cfg,source_info=None):
+def merge(path,state,cfg,source_info=None,custom_policy=None):
+    policy_for(cfg,custom_policy)
     start=time.perf_counter()
     # Archive-level constraints are checked before reserve. A bad row thereafter
     # cannot corrupt its peers. Root/staging location is caller-owned.
@@ -395,7 +431,7 @@ def merge(path,state,cfg,source_info=None):
             p.mkdir(exist_ok=True)
         lock=home/".import.lock"
         with lock.open("x") as f: f.write("E10-B import in progress; do not remove during an import.\n")
-        try: outcome=apply(z,path,home,cfg,source_info)
+        try: outcome=apply(z,path,home,cfg,source_info,custom_policy)
         finally: lock.unlink()
     outcome["wallMs"]=round((time.perf_counter()-start)*1000,3)
     return outcome
@@ -406,7 +442,8 @@ def main():
     cmd=aps.add_parser("import")
     cmd.add_argument("zip",type=Path)
     cmd.add_argument("workspace",type=Path)
-    cmd.add_argument("--profile",choices=PROFILES,default="review")
+    cmd.add_argument("--profile",choices=(*PROFILES,"custom"),default="review")
+    cmd.add_argument("--policy-json",help="bounded structured policy object (only with --profile custom)")
     cmd.add_argument("--source-json",help="explicit author/origin for raw CC0 ZIP; JSON object not a path")
     cmd=aps.add_parser("provenance")
     cmd.add_argument("workspace",type=Path)
@@ -414,7 +451,8 @@ def main():
     args=ap.parse_args()
     try:
         if args.command=="import":
-            result=merge(args.zip,args.workspace,args.profile,read_json(args.source_json) if args.source_json else None)
+            result=merge(args.zip,args.workspace,args.profile,read_json(args.source_json) if args.source_json else None,
+                         read_json(args.policy_json) if args.policy_json else None)
             print(encode(result).decode())
             return 2 if result["quarantined"] else 0
         state=audited_json(args.workspace/"state.json")

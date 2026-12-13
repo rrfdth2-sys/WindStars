@@ -1,0 +1,441 @@
+{
+  "schema": "windstars.e10b.policy-regression.1",
+  "verified": "Real Studio V2 loopback and same CLI before/after. ZIPs already in development cache; no second download.",
+  "receipts": [
+    {
+      "archive": "f5f30af563c25266de006f5a6d4532a67a97f2071ea791802f4888aa5e74ea72",
+      "result": [
+        2,
+        0,
+        0,
+        2,
+        0
+      ],
+      "state": "157e38662d705caafa313bd301a245c633474d11f18c491019fcb3f019aae63b",
+      "ms": 117.652,
+      "changes": [
+        "qtn:nature:Rock_Medium_1",
+        "qtn:nature:Fern_1"
+      ],
+      "policy": "0471fa208bc6b4bafa45464abdb745918b83037996b1c859524812be95a38532",
+      "checkedUnchangedObjects": 0,
+      "causes": [
+        "new-source",
+        "new-source"
+      ],
+      "newDeps": 4,
+      "quarantine": [],
+      "entry": "first CLI"
+    },
+    {
+      "archive": "349fc8ad653617b38d22a42ddee070573ad62cd21ef921079ed860629213cfe2",
+      "result": [
+        3,
+        1,
+        1,
+        5,
+        0
+      ],
+      "state": "54ce37fd6f914b33b29347950289f76aa3b8ae15b9af360cb70fe60c1e39ec93",
+      "ms": 238.213,
+      "changes": [
+        "qtn:nature:Rock_Medium_3",
+        "qtn:nature:Rock_reference_alias",
+        "qtn:nature:Flower_3_Group"
+      ],
+      "policy": "0471fa208bc6b4bafa45464abdb745918b83037996b1c859524812be95a38532",
+      "checkedUnchangedObjects": 2,
+      "causes": [
+        "new-source",
+        "new-source",
+        "new-source"
+      ],
+      "newDeps": 3,
+      "quarantine": [
+        "missing_buffer_fixture"
+      ],
+      "entry": "second CLI"
+    },
+    {
+      "archive": "349fc8ad653617b38d22a42ddee070573ad62cd21ef921079ed860629213cfe2",
+      "result": [
+        0,
+        4,
+        1,
+        5,
+        0
+      ],
+      "state": "54ce37fd6f914b33b29347950289f76aa3b8ae15b9af360cb70fe60c1e39ec93",
+      "ms": 174.827,
+      "changes": [],
+      "policy": "0471fa208bc6b4bafa45464abdb745918b83037996b1c859524812be95a38532",
+      "checkedUnchangedObjects": 6,
+      "causes": [],
+      "newDeps": 0,
+      "quarantine": [
+        "missing_buffer_fixture"
+      ],
+      "entry": "repeat CLI"
+    },
+    {
+      "archive": "ee449292d2b1e952763dda0bb377f228ec939a011d466078a1a903d924b723d0",
+      "result": [
+        3,
+        1,
+        0,
+        5,
+        0
+      ],
+      "state": "b7114a6198d7911f5d4778d768558435cab1d52cd30945c270ca604020ade4a8",
+      "ms": 133.83,
+      "changes": [
+        "qtn:nature:Rock_Medium_1",
+        "qtn:nature:Rock_Medium_3",
+        "qtn:nature:Rock_reference_alias"
+      ],
+      "policy": "0471fa208bc6b4bafa45464abdb745918b83037996b1c859524812be95a38532",
+      "checkedUnchangedObjects": 3,
+      "causes": [
+        "acknowledged-source-change",
+        "acknowledged-source-change",
+        "acknowledged-source-change"
+      ],
+      "newDeps": 1,
+      "quarantine": [],
+      "entry": "one valid shared dependency revision CLI"
+    },
+    {
+      "archive": "7056f1310896a4612a67703fd6d5af389fcccdeb46df0a89e2322aa8e3bcfcf7",
+      "result": [
+        76,
+        0,
+        0,
+        81,
+        0
+      ],
+      "state": "2195f0fb960a5b7b4eff7441ed38d668fd105d2c2e0d3ad3bed84054a893039a",
+      "ms": 1734.959,
+      "changes": [
+        "76 licensed KayKit source IDs; full receipts reproduced by tests/e10b-incremental.mjs"
+      ],
+      "policy": "0471fa208bc6b4bafa45464abdb745918b83037996b1c859524812be95a38532",
+      "checkedUnchangedObjects": 0,
+      "causes": [
+        "new-source"
+      ],
+      "newDeps": 77,
+      "quarantine": [],
+      "entry": "raw original Resource Bits CLI"
+    },
+    {
+      "archive": "7056f1310896a4612a67703fd6d5af389fcccdeb46df0a89e2322aa8e3bcfcf7",
+      "result": [
+        0,
+        76,
+        0,
+        81,
+        0
+      ],
+      "state": "2195f0fb960a5b7b4eff7441ed38d668fd105d2c2e0d3ad3bed84054a893039a",
+      "ms": 191.704,
+      "changes": [],
+      "policy": "0471fa208bc6b4bafa45464abdb745918b83037996b1c859524812be95a38532",
+      "checkedUnchangedObjects": 77,
+      "causes": [],
+      "newDeps": 0,
+      "quarantine": [],
+      "entry": "raw original Resource Bits unchanged CLI"
+    },
+    {
+      "archive": "ee449292d2b1e952763dda0bb377f228ec939a011d466078a1a903d924b723d0",
+      "result": [
+        2,
+        0,
+        2,
+        81,
+        0
+      ],
+      "state": "3b40e8ac72aeccccb63ab7341bec1cecc55ac676a5ede708f4cc5c40c4f6d550",
+      "ms": 149.376,
+      "changes": [
+        "qtn:nature:Rock_Medium_1",
+        "qtn:nature:Rock_reference_alias"
+      ],
+      "policy": "2b3a4e355b970cb1d9b0c88d1ffa125fa5f49f635953e98319e1300080e14c43",
+      "checkedUnchangedObjects": 0,
+      "causes": [
+        "processing-policy-change",
+        "processing-policy-change"
+      ],
+      "newDeps": 0,
+      "quarantine": [
+        "Rock_Medium_3",
+        "Flower_3_Group"
+      ],
+      "entry": "bounded custom policy CLI, two assets rejected without replacing them"
+    },
+    {
+      "archive": "ee449292d2b1e952763dda0bb377f228ec939a011d466078a1a903d924b723d0",
+      "result": [
+        0,
+        2,
+        2,
+        81,
+        0
+      ],
+      "state": "3b40e8ac72aeccccb63ab7341bec1cecc55ac676a5ede708f4cc5c40c4f6d550",
+      "ms": 165.842,
+      "changes": [],
+      "policy": "2b3a4e355b970cb1d9b0c88d1ffa125fa5f49f635953e98319e1300080e14c43",
+      "checkedUnchangedObjects": 2,
+      "causes": [],
+      "newDeps": 0,
+      "quarantine": [
+        "Rock_Medium_3",
+        "Flower_3_Group"
+      ],
+      "entry": "bounded custom policy unchanged CLI"
+    },
+    {
+      "archive": "f5f30af563c25266de006f5a6d4532a67a97f2071ea791802f4888aa5e74ea72",
+      "result": [
+        2,
+        0,
+        0,
+        2,
+        0
+      ],
+      "state": "157e38662d705caafa313bd301a245c633474d11f18c491019fcb3f019aae63b",
+      "ms": 137.302,
+      "changes": [
+        "qtn:nature:Rock_Medium_1",
+        "qtn:nature:Fern_1"
+      ],
+      "policy": "0471fa208bc6b4bafa45464abdb745918b83037996b1c859524812be95a38532",
+      "checkedUnchangedObjects": 0,
+      "causes": [
+        "new-source",
+        "new-source"
+      ],
+      "newDeps": 4,
+      "quarantine": [],
+      "entry": "first Studio"
+    },
+    {
+      "archive": "349fc8ad653617b38d22a42ddee070573ad62cd21ef921079ed860629213cfe2",
+      "result": [
+        3,
+        1,
+        1,
+        5,
+        0
+      ],
+      "state": "54ce37fd6f914b33b29347950289f76aa3b8ae15b9af360cb70fe60c1e39ec93",
+      "ms": 254.386,
+      "changes": [
+        "qtn:nature:Rock_Medium_3",
+        "qtn:nature:Rock_reference_alias",
+        "qtn:nature:Flower_3_Group"
+      ],
+      "policy": "0471fa208bc6b4bafa45464abdb745918b83037996b1c859524812be95a38532",
+      "checkedUnchangedObjects": 2,
+      "causes": [
+        "new-source",
+        "new-source",
+        "new-source"
+      ],
+      "newDeps": 3,
+      "quarantine": [
+        "missing_buffer_fixture"
+      ],
+      "entry": "second Studio"
+    },
+    {
+      "archive": "349fc8ad653617b38d22a42ddee070573ad62cd21ef921079ed860629213cfe2",
+      "result": [
+        0,
+        4,
+        1,
+        5,
+        0
+      ],
+      "state": "54ce37fd6f914b33b29347950289f76aa3b8ae15b9af360cb70fe60c1e39ec93",
+      "ms": 63.585,
+      "changes": [],
+      "policy": "0471fa208bc6b4bafa45464abdb745918b83037996b1c859524812be95a38532",
+      "checkedUnchangedObjects": 6,
+      "causes": [],
+      "newDeps": 0,
+      "quarantine": [
+        "missing_buffer_fixture"
+      ],
+      "entry": "second Studio"
+    },
+    {
+      "archive": "ee449292d2b1e952763dda0bb377f228ec939a011d466078a1a903d924b723d0",
+      "result": [
+        3,
+        1,
+        0,
+        5,
+        0
+      ],
+      "state": "b7114a6198d7911f5d4778d768558435cab1d52cd30945c270ca604020ade4a8",
+      "ms": 174.694,
+      "changes": [
+        "qtn:nature:Rock_Medium_1",
+        "qtn:nature:Rock_Medium_3",
+        "qtn:nature:Rock_reference_alias"
+      ],
+      "policy": "0471fa208bc6b4bafa45464abdb745918b83037996b1c859524812be95a38532",
+      "checkedUnchangedObjects": 3,
+      "causes": [
+        "acknowledged-source-change",
+        "acknowledged-source-change",
+        "acknowledged-source-change"
+      ],
+      "newDeps": 1,
+      "quarantine": [],
+      "entry": "changed Studio"
+    },
+    {
+      "archive": "ee449292d2b1e952763dda0bb377f228ec939a011d466078a1a903d924b723d0",
+      "result": [
+        0,
+        4,
+        0,
+        5,
+        0
+      ],
+      "state": "b7114a6198d7911f5d4778d768558435cab1d52cd30945c270ca604020ade4a8",
+      "ms": 58.723,
+      "changes": [],
+      "policy": "0471fa208bc6b4bafa45464abdb745918b83037996b1c859524812be95a38532",
+      "checkedUnchangedObjects": 6,
+      "causes": [],
+      "newDeps": 0,
+      "quarantine": [],
+      "entry": "changed Studio"
+    },
+    {
+      "archive": "7056f1310896a4612a67703fd6d5af389fcccdeb46df0a89e2322aa8e3bcfcf7",
+      "result": [
+        76,
+        0,
+        0,
+        81,
+        0
+      ],
+      "state": "2195f0fb960a5b7b4eff7441ed38d668fd105d2c2e0d3ad3bed84054a893039a",
+      "ms": 1539.999,
+      "changes": [
+        "76 licensed KayKit source IDs; full receipts reproduced by tests/e10b-incremental.mjs"
+      ],
+      "policy": "0471fa208bc6b4bafa45464abdb745918b83037996b1c859524812be95a38532",
+      "checkedUnchangedObjects": 0,
+      "causes": [
+        "new-source"
+      ],
+      "newDeps": 77,
+      "quarantine": [],
+      "entry": "raw Studio"
+    },
+    {
+      "archive": "7056f1310896a4612a67703fd6d5af389fcccdeb46df0a89e2322aa8e3bcfcf7",
+      "result": [
+        0,
+        76,
+        0,
+        81,
+        0
+      ],
+      "state": "2195f0fb960a5b7b4eff7441ed38d668fd105d2c2e0d3ad3bed84054a893039a",
+      "ms": 309.749,
+      "changes": [],
+      "policy": "0471fa208bc6b4bafa45464abdb745918b83037996b1c859524812be95a38532",
+      "checkedUnchangedObjects": 77,
+      "causes": [],
+      "newDeps": 0,
+      "quarantine": [],
+      "entry": "raw Studio"
+    },
+    {
+      "archive": "ee449292d2b1e952763dda0bb377f228ec939a011d466078a1a903d924b723d0",
+      "result": [
+        2,
+        0,
+        2,
+        81,
+        0
+      ],
+      "state": "3b40e8ac72aeccccb63ab7341bec1cecc55ac676a5ede708f4cc5c40c4f6d550",
+      "ms": 1005.506,
+      "changes": [
+        "qtn:nature:Rock_Medium_1",
+        "qtn:nature:Rock_reference_alias"
+      ],
+      "policy": "2b3a4e355b970cb1d9b0c88d1ffa125fa5f49f635953e98319e1300080e14c43",
+      "checkedUnchangedObjects": 0,
+      "causes": [
+        "processing-policy-change",
+        "processing-policy-change"
+      ],
+      "newDeps": 0,
+      "quarantine": [
+        "Rock_Medium_3",
+        "Flower_3_Group"
+      ],
+      "entry": "changed Studio"
+    },
+    {
+      "archive": "ee449292d2b1e952763dda0bb377f228ec939a011d466078a1a903d924b723d0",
+      "result": [
+        0,
+        2,
+        2,
+        81,
+        0
+      ],
+      "state": "3b40e8ac72aeccccb63ab7341bec1cecc55ac676a5ede708f4cc5c40c4f6d550",
+      "ms": 106.105,
+      "changes": [],
+      "policy": "2b3a4e355b970cb1d9b0c88d1ffa125fa5f49f635953e98319e1300080e14c43",
+      "checkedUnchangedObjects": 2,
+      "causes": [],
+      "newDeps": 0,
+      "quarantine": [
+        "Rock_Medium_3",
+        "Flower_3_Group"
+      ],
+      "entry": "changed Studio"
+    }
+  ],
+  "legacyUnchanged": {
+    "healthyCommitted": 0,
+    "unchangedReused": 76,
+    "quarantined": 0,
+    "newDependencyObjects": 0,
+    "stateSha256": "2195f0fb960a5b7b4eff7441ed38d668fd105d2c2e0d3ad3bed84054a893039a",
+    "policy": {
+      "configSha256": "0471fa208bc6b4bafa45464abdb745918b83037996b1c859524812be95a38532",
+      "maxModelBytes": 24000000,
+      "maxTextureEdge": 4096,
+      "maxTriangles": 150000,
+      "normalizer": {
+        "e10b-incremental.py": "00150489a2df7fb758a1448c6535fd87c4e9e427b2c76a35b53cb2028683eb09",
+        "e10b-intake.py": "cc99355f6a984c0b2ddd8987b544b3c5afa6acdd8cf93c766c721bb54fafde68",
+        "e10b-normalize.py": "25f741478368f8e518b9f83d376a232f758dd25b51d1b5b53533568b24c796dd"
+      },
+      "normalizerFingerprint": "1992e440aca80601f4b7580a4360dd3380b748c6fbc69b2e1e954fdd8b7af5b4",
+      "profile": "review",
+      "schema": "windstars.e10b.ingest-policy.1"
+    },
+    "wallMs": 135.821
+  },
+  "assertions": [
+    "GUI and CLI state/index and artifact bytes identical",
+    "one valid PNG source dependency invalidates exactly three dependent IDs; independent flower unchanged",
+    "custom cap rechecks only two acceptable records without changing their model bytes; two other active records preserved",
+    "identical raw pack skips all 76 compilations"
+  ]
+}

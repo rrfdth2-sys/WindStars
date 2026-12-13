@@ -21,9 +21,11 @@ const python=process.env.PYTHON??"python3";
 const hash=b=>createHash("sha256").update(b).digest("hex");
 const fixtureBuild=(which,prev)=>execFileSync(python,["-B","tests/e10b-fixtures.py",
   resolve(oldNature),fixture(which),which,...(prev?[prev]:[])]);
-function cli(which,expectedExit=0){
+const customPolicy={schema:"windstars.e10b.ingest-policy.1",maxTriangles:500,maxTextureEdge:2048,maxModelBytes:6000000};
+function cli(which,expectedExit=0,policy){
  let value,exit=0;
- try{value=execFileSync(python,["-B","tools/e10b-incremental.py","import",fixture(which),a,...(which==="raw"?["--source-json",JSON.stringify(provenance)]:[])],
+ try{value=execFileSync(python,["-B","tools/e10b-incremental.py","import",fixture(which),a,...(which==="raw"?["--source-json",JSON.stringify(provenance)]:[]),
+    ...(policy?["--profile","custom","--policy-json",JSON.stringify(policy)]:[])],
                         {encoding:"utf8",maxBuffer:1500000});}
  catch(e){value=e.stdout;exit=e.status;}
  assert.equal(exit,expectedExit, value);
@@ -31,7 +33,8 @@ function cli(which,expectedExit=0){
 }
 const fields=r=>[r.healthyCommitted,r.unchangedReused,r.quarantined,r.active,r.runtimeNewApproved];
 const status=(name,r)=>console.log(name,JSON.stringify({archive:r.archiveSha256,result:fields(r),state:r.stateSha256,ms:r.wallMs,
- changes:r.commits.map(x=>x.id),newDeps:r.newDependencyObjects,quarantine:r.quarantine.map(x=>x.key)}));
+ changes:r.commits.map(x=>x.id),policy:r.policy.configSha256,checkedUnchangedObjects:r.verifiedUnchangedObjects,
+ causes:r.commits.map(x=>x.cause),newDeps:r.newDependencyObjects,quarantine:r.quarantine.map(x=>x.key)}));
 fixtureBuild("first");fixtureBuild("second");
 const a1=cli("first");
 assert.deepEqual(fields(a1),[2,0,0,2,0]);status("first CLI",a1);
@@ -49,6 +52,9 @@ const a3=cli("changed");
 const expected=["qtn:nature:Rock_Medium_1","qtn:nature:Rock_Medium_3","qtn:nature:Rock_reference_alias"];
 assert.deepEqual(fields(a3),[3,1,0,5,0]);assert.equal(a3.newDependencyObjects,1);
 assert.deepEqual(a3.commits.map(x=>x.id).sort(),expected);
+assert(a3.commits.every(r=>r.sourceDependencyChanges.length===1&&r.sourceDependencyChanges[0].uri==="Rocks_Diffuse.png"&&
+  r.cause==="acknowledged-source-change"&&r.normalizedBytesChanged&&
+  r.sourceDependencyChanges[0].before!==r.sourceDependencyChanges[0].after));
 status("one valid shared dependency revision CLI",a3);
 const stateAfter=JSON.parse(readFileSync(join(a,"state.json")));
 for(const [id,current] of Object.entries(stateAfter.assets)){
@@ -79,6 +85,21 @@ if(raw1){
 }
 
 
+const c1=cli("changed",2,customPolicy);
+assert.deepEqual(fields(c1),[2,0,2,raw1?81:5,0]);
+assert.equal(c1.newDependencyObjects,0);
+assert(c1.commits.every(x=>x.cause==="processing-policy-change"&&!x.normalizedBytesChanged&&x.sourceDependencyChanges.length===0));
+assert.deepEqual(c1.quarantine.map(x=>x.key).sort(),["Flower_3_Group","Rock_Medium_3"]);
+assert.equal(c1.policy.profile,"custom");
+const c2=cli("changed",2,customPolicy);
+assert.deepEqual(fields(c2),[0,2,2,raw1?81:5,0]);
+assert.equal(c2.stateSha256,c1.stateSha256);assert(!c2.stateWasUpdated);
+status("bounded custom policy CLI, two assets rejected without replacing them",c1);
+status("bounded custom policy unchanged CLI",c2);
+const cliFinalState=JSON.parse(readFileSync(join(a,"state.json")));
+for(const key of ["qtn:nature:Flower_3_Group","qtn:nature:Rock_Medium_3"]){
+ assert.deepEqual(cliFinalState.assets[key],stateAfter.assets[key]);
+}
 const studio=await vite({logLevel:"error",server:{host:"127.0.0.1",port:0,hmr:false,watch:null}});
 await studio.listen();
 const origin="http://127.0.0.1:"+studio.httpServer.address().port;
@@ -116,6 +137,9 @@ try{
   assert.deepEqual(result.reused,expected.reused);
   assert.deepEqual(result.quarantine,expected.quarantine);
   assert.equal(result.archiveSha256,expected.archiveSha256);
+  assert.deepEqual(result.policy,expected.policy);
+  assert.equal(result.stateWasUpdated,expected.stateWasUpdated);
+  assert.equal(result.verifiedUnchangedObjects,expected.verifiedUnchangedObjects);
   status(which+" Studio",result);
  }
  await actual("first",a1);
@@ -134,6 +158,14 @@ try{
    await actual("raw",raw2);
    await page.screenshot({path:join(folder,"studio-vendor-pack.png"),fullPage:true});
  }
+ if(raw1)await page.getByText("原始 CC0 ZIP 无清单？填写来源",{exact:true}).evaluate(s=>{
+  for(const p of s.parentElement.querySelectorAll("input"))p.value="";
+ });
+ await page.getByLabel("素材技术预算").selectOption("custom");
+ for(const [label,val] of [["单款三角面上限",customPolicy.maxTriangles],["单张贴图最大边长",customPolicy.maxTextureEdge],
+    ["单款含依赖最大字节",customPolicy.maxModelBytes]])await page.getByLabel(label).fill(String(val));
+ await actual("changed",c1); await actual("changed",c2);
+ await page.screenshot({path:join(folder,"studio-custom-policy.png"),fullPage:true});
  assert.deepEqual(errors,[]);
  for(const file of ["state.json","index.json"])
   assert.deepEqual(readFileSync(join(a,file)),readFileSync(join(b,file)));
@@ -143,7 +175,7 @@ try{
   for(const f of listing)assert.equal(hash(readFileSync(join(a,part,f))),hash(readFileSync(join(b,part,f))));
  }
  const raw=execFileSync(python,["-B","tools/e10b-incremental.py","provenance",b,"qtn:nature:Rock_Medium_1"],{encoding:"utf8"});
- assert.deepEqual(JSON.parse(raw),stateAfter.assets["qtn:nature:Rock_Medium_1"]);
+ assert.deepEqual(JSON.parse(raw),cliFinalState.assets["qtn:nature:Rock_Medium_1"]);
  console.log("PASS Studio and CLI same complete state and all artifact bytes, independent healthy commits, safely isolated missing input, zero rebuild on repeat, only impacted profiles changed, verified provenance export");
  console.log("EVIDENCE",folder);
 }finally{

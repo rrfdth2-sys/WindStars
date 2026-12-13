@@ -40,7 +40,7 @@ export async function startBridge(destination, option={}){
   res.setHeader("Vary","Origin");
   if(req.method==="OPTIONS"){
    res.setHeader("Access-Control-Allow-Methods","GET, POST, OPTIONS");
-   res.setHeader("Access-Control-Allow-Headers","Content-Type, X-WindStars-Token, X-WindStars-Profile, X-WindStars-Source");
+   res.setHeader("Access-Control-Allow-Headers","Content-Type, X-WindStars-Token, X-WindStars-Profile, X-WindStars-Source, X-WindStars-Policy");
    res.writeHead(204);res.end();return;
   }
   if(req.url==="/status"&&req.method==="GET")
@@ -49,8 +49,16 @@ export async function startBridge(destination, option={}){
   const has=Buffer.from(String(req.headers["x-windstars-token"]??""));
   if(has.length!==expected.length||!timingSafeEqual(has,expected))return reply(403,{error:"invalid local session"});
   const profile=req.headers["x-windstars-profile"]??"review";
-  if(!["review","low"].includes(profile)||req.headers["content-type"]!=="application/zip")
+  if(!["review","low","custom"].includes(profile)||req.headers["content-type"]!=="application/zip")
    return reply(415,{error:"only ZIP application/zip with a known technical profile"});
+  const policy=req.headers["x-windstars-policy"];
+  let policyJSON;
+  if(profile==="custom"){
+   if(typeof policy!=="string"||policy.length>640||!/^[-_A-Za-z0-9]+$/.test(policy))
+    return reply(422,{error:"structured technical budget is required"});
+   try{policyJSON=Buffer.from(policy,"base64url").toString("utf8");JSON.parse(policyJSON);}
+   catch{return reply(422,{error:"invalid structured technical budget"});}
+  } else if(policy!==undefined)return reply(422,{error:"policy fields require custom mode"});
   const source=req.headers["x-windstars-source"];
   let provenance;
   if(source!==undefined){
@@ -80,6 +88,7 @@ export async function startBridge(destination, option={}){
    try{
     ({stdout:text}=await execFile(process.env.PYTHON??"python3",[
      "-B",join(root,"tools/e10b-incremental.py"),"import",local,workspace,"--profile",profile,...(provenance===undefined?[]:["--source-json",provenance]),
+     ...(policyJSON===undefined?[]:["--policy-json",policyJSON]),
     ],{maxBuffer:4*1024*1024,timeout:150000}));
    }catch(e){text=e.stdout;status=e.code; if(![2,3].includes(status))throw Error("local import execution failed");}
    const report=JSON.parse(text);

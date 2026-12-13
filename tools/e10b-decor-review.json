@@ -1,0 +1,198 @@
+{
+  "schema": "windstars.e10b.production-review.1",
+  "batch": "village-and-niche-01",
+  "rows": [
+    {
+      "id": "qtn:nature:Bush_Common",
+      "title": "庭巷矮灌丛",
+      "category": "植被",
+      "style": "村边带叶灌层",
+      "scale": 0.3,
+      "textureLimit": 0,
+      "reason": "验证带遮罩的制式叶片；湿区、旧窄路和做碰撞墙均不使用。",
+      "decision": "test",
+      "sourceSetSha256": "6f2fd3d63cf6fffced41974e925ade5c0d27ce59a17743475aa3c3be952a269c",
+      "sourceSha256": "77811fca92610cb254713d3d49d5029ab6cf13050c3afb61aa942786a7b2ca90",
+      "anchor": "ground",
+      "placementScale": [
+        1,
+        1
+      ],
+      "colliders": [],
+      "lod": {
+        "near": 22,
+        "far": 41,
+        "mode": "cull"
+      },
+      "role": "floor-decor"
+    },
+    {
+      "id": "qtn:nature:Grass_Common_Tall",
+      "title": "巷坡直叶簇",
+      "category": "植被",
+      "style": "干地直叶层",
+      "scale": 0.28,
+      "textureLimit": 0,
+      "reason": "草簇用在村边疏层，与已批偏金细叶对照，不作跨高差挡墙。",
+      "decision": "test",
+      "sourceSetSha256": "7b88e6028501f7b25e6b67d11ea426db49f91e091d4b284d5f52ad79cd0d5637",
+      "sourceSha256": "783466c838163bf7da44e10675ace3851b8c9fb83322387125df7a080b05cd70",
+      "anchor": "ground",
+      "placementScale": [
+        1,
+        1
+      ],
+      "colliders": [],
+      "lod": {
+        "near": 22,
+        "far": 41,
+        "mode": "cull"
+      },
+      "role": "floor-decor"
+    },
+    {
+      "id": "kaykit:resource-bits:Textiles_A",
+      "title": "叠放布匹",
+      "category": "装饰",
+      "style": "干市集织物",
+      "scale": 0.69,
+      "textureLimit": 0,
+      "reason": "固定干摊位陈列，无衣物交互，不用作垫脚台或移动软体。",
+      "decision": "test",
+      "sourceSetSha256": "d2f0b8aee654b4b16f8e936abbd09e1bc486a254aa37ff5ee77c92986318728d",
+      "sourceSha256": "7107e69418771e5541880a911aafab5404e9019c5da7d8b5c82bbb734df040e8",
+      "anchor": "ground",
+      "placementScale": [
+        1,
+        1
+      ],
+      "colliders": [],
+      "lod": {
+        "near": 22,
+        "far": 41,
+        "mode": "cull"
+      },
+      "role": "floor-decor"
+    },
+    {
+      "id": "kaykit:resource-bits:Wood_Log_B",
+      "title": "带皮短原木",
+      "category": "装饰",
+      "style": "林缘加工迹",
+      "scale": 0.49,
+      "textureLimit": 0,
+      "reason": "低矮静置截木，不能坐、滚动或阻挡玩家，不放到原有行走线上。",
+      "decision": "test",
+      "sourceSetSha256": "ec275a2cb4c26772db06778471c2e1b32297c6ef841938691d4c5ec9081d7d9b",
+      "sourceSha256": "b40070e38b66887dfb658e825d7a7bf7b1f2daf6938759d4708834773c4c6f40",
+      "anchor": "ground",
+      "placementScale": [
+        1,
+        1
+      ],
+      "colliders": [],
+      "lod": {
+        "near": 22,
+        "far": 41,
+        "mode": "cull"
+      },
+      "role": "floor-decor"
+    },
+    {
+      "id": "qtn:nature:RockPath_Round_Small_3",
+      "title": "庭缘小圆石拼片",
+      "category": "道路",
+      "style": "庭缘装饰拼石",
+      "scale": 0.63,
+      "textureLimit": 512,
+      "reason": "仅作庭院薄边的石面陈设，实际通行碰撞仍由既有地形提供。",
+      "decision": "test",
+      "sourceSetSha256": "29708b01c60ab555a9e7c3ed2dff9b8729ea0f3ccae847ff51db0d4ab2dfd54f",
+      "sourceSha256": "d1715df53df496fd4dc26ba5ddeeaab796f7d9847571970a446e0aef319eae69",
+      "anchor": "ground",
+      "placementScale": [
+        1,
+        1
+      ],
+      "colliders": [],
+      "lod": {
+        "near": 22,
+        "far": 41,
+        "mode": "cull"
+      },
+      "role": "floor-decor"
+    },
+    {
+      "id": "kaykit:resource-bits:Pallet_Wood",
+      "title": "干龛木格垫板",
+      "category": "装饰",
+      "style": "静置矿龛码放",
+      "scale": 0.62,
+      "textureLimit": 0,
+      "reason": "小型原木色格栅，限定干龛非路径，不能乘坐、攀爬或作为桥。",
+      "decision": "test",
+      "sourceSetSha256": "df6daaffa9476669c7be041461f1bbdd277445a20a95ed24322624ff3f0cab72",
+      "sourceSha256": "a5e59a95461a598aa93adb77cc28b55954c283bea43985a9d57a59ea38f6be0c",
+      "anchor": "ground",
+      "placementScale": [
+        1,
+        1
+      ],
+      "colliders": [],
+      "lod": {
+        "near": 22,
+        "far": 41,
+        "mode": "cull"
+      },
+      "role": "floor-decor"
+    },
+    {
+      "id": "kaykit:dungeon:plate_small",
+      "title": "浅口陶碟",
+      "category": "装饰",
+      "style": "干区陶作",
+      "scale": 0.66,
+      "textureLimit": 0,
+      "reason": "只作干龛静态陈列，无拿取和食物逻辑，不占旧导航路线。",
+      "decision": "test",
+      "sourceSetSha256": "0feb29cf422f7e94af0ad7e2deab1b08f5f05ae8ba3cfb5a18fb76dadb5eb704",
+      "sourceSha256": "81a62b09a2836698dd2ed35ce6f62ff0d61a85ac939f26217c5dfab70ac2e38e",
+      "anchor": "ground",
+      "placementScale": [
+        1,
+        1
+      ],
+      "colliders": [],
+      "lod": {
+        "near": 22,
+        "far": 41,
+        "mode": "cull"
+      },
+      "role": "floor-decor"
+    },
+    {
+      "id": "kaykit:dungeon:trunk_small_A",
+      "title": "低矮束边匣",
+      "category": "装饰",
+      "style": "干矿静态货物",
+      "scale": 0.53,
+      "textureLimit": 0,
+      "reason": "只做低矮闭合陈设；若外观误导成可拾宝箱则不准入。",
+      "decision": "test",
+      "sourceSetSha256": "8529cd380d79a44e1f1b7c31285a04c930bcab2c3e094ca814c46ea041e71498",
+      "sourceSha256": "0283006972ce7c0aabec4557a863573ad40f2333eb5fedd5d72f297b3424c768",
+      "anchor": "ground",
+      "placementScale": [
+        1,
+        1
+      ],
+      "colliders": [],
+      "lod": {
+        "near": 22,
+        "far": 41,
+        "mode": "cull"
+      },
+      "role": "floor-decor"
+    }
+  ]
+}

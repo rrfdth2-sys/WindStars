@@ -1,0 +1,97 @@
+#!/usr/bin/env node
+/** Prepare the additive rolling delta. Human art choices are required and
+ * checked against the exact shared Studio + WebGL proof. Never auto-publish. */
+import assert from "node:assert/strict";
+import {createHash} from "node:crypto";
+import {readFileSync,writeFileSync,mkdirSync,lstatSync,cpSync,readdirSync} from "node:fs";
+import {join} from "node:path";
+import {planApproved,prepareStudio,fromStage} from "./e10b-build.mjs";
+
+const js=(p)=>JSON.parse(readFileSync(p,"utf8"));
+const sha=(b)=>createHash("sha256").update(b).digest("hex");
+const write=(p,obj)=>writeFileSync(p,JSON.stringify(obj,null,2)+"\n",{flag:"wx"});
+const checked=(base,d)=>{
+ const p=join(base,"objects",d.path);assert(/^[a-f0-9]{64}\.(gltf|bin|png|jpg)$/.test(d.path));
+ const info=lstatSync(p);assert(info.isFile()&&!info.isSymbolicLink()&&info.size===d.bytes);
+ const b=readFileSync(p);assert.equal(sha(b),d.path.split(".")[0]);return b;
+};
+const [previousFile,stage,proofFile,decisionFile,previousCache,dest]=process.argv.slice(2);
+assert(dest,"node tools/e10b-cohort-release.mjs <previous-registry> <stage-cache> <live-proof> <art-decisions> <previous-cache> <new-output-dir>");
+const base=js(previousFile), proof=js(proofFile), decision=js(decisionFile);
+assert.equal(base.schema,"windstars.e10b.approved.1");
+assert.equal(proof.schema,"windstars.e10b.environment-fixture.1");
+assert.equal(decision.schema,"windstars.e10b.art-decisions.1");
+assert.equal(decision.batch,proof.label);
+assert(proof.reviewOnly&&proof.oneStudioBoot===1&&proof.oneRuntimeBoot===1);
+const digest=sha(readFileSync(proofFile));
+const staged=js(join(stage,"stage.json"));
+assert.equal(staged.batch,decision.batch);
+const original=new Set(base.rows.map(q=>q.id)),approved=new Set();
+const artifacts=Object.fromEntries(staged.rows.map(r=>[r.id,r]));
+const results=Object.fromEntries(proof.checks.map(r=>[r.id,r]));
+const added=[];
+for(const item of decision.promote){
+ assert(!original.has(item.id)&&!approved.has(item.id),"existing ID cannot be republished");
+ const row=artifacts[item.id],res=results[item.id];
+ assert(row&&res?.technicalPass&&res.studio.rendered&&res.artifact===row.model.path);
+ assert.deepEqual(row.source,res.source);
+ assert([item.art,item.placementRule].every(t=>typeof t==="string"&&t.length>=8&&t.length<=160));
+ assert(item.layers.length>0&&item.layers.every(l=>res.placementLayers.includes(l)&&res.runtime[l]));
+ assert(!("proofOnly" in row)&&row.anchor==="ground"&&!row.colliders.length&&row.lod.mode==="cull");
+ for(const l of item.layers){
+  const live=res.runtime[l];
+  assert(live.stand&&!live.wet&&live.farCulled&&live.returns&&live.worldPigment);
+  assert(live.pixels.every(v=>v.graphicsOK&&v.live.changed>=8));
+ }
+ approved.add(item.id);
+ const {geometrySha256,normalizedGeometrySha256,sourcePreviewSha256,...kept}=row;
+ added.push({...kept,layers:item.layers,approval:{scope:item.placementRule,desktopProofSha256:digest,
+    runtimeVersion:"e10b-approved.1",mapUse:"isolated fixture only",artDecision:item.art}});
+}
+assert(added.length>0);
+for(const row of proof.checks)assert(approved.has(row.id)!==Object.hasOwn(decision.hold,row.id),
+ "every tested material needs either independent art authorization or reason for hold");
+const all={schema:base.schema,rows:[...base.rows,...added]};
+const byLayer={};
+for(const row of added)for(const l of row.layers){
+ (byLayer[l]??=[]).push({id:"proof-"+row.model.path.slice(0,12)+"-"+l,kind:"model",model:row.id,
+   points:[[0,l==="L0"?8:-6,0,l]],scale:1,solid:false});
+}
+const districts=Object.entries(byLayer).map(([layer,features])=>({id:"approved-proof-"+layer,features}));
+const fullPlan=planApproved(districts,all);
+assert.equal(fullPlan.rows.length,added.length);
+assert.throws(()=>planApproved([{id:"unreviewed-wet",features:[{...districts[0].features[0],points:[[0,-14,0,"L-2"]]}]}],all),
+ "wet-layer use was not demonstrated in this cohort");
+for(const [key] of Object.entries(decision.hold))assert.throws(()=>planApproved([{id:"held",features:[
+ {...districts[0].features[0],model:key}]}],all));
+const prior=Object.fromEntries(base.rows.flatMap(r=>r.dependencies.map(d=>[d.path,d])));
+assert(fullPlan.objects.every(d=>!prior[d.path]||prior[d.path].bytes===d.bytes));
+mkdirSync(dest);const release=join(dest,"delta"),patch=join(release,"objects");
+mkdirSync(patch,{recursive:true});
+let newBytes=0;
+for(const d of fullPlan.objects){
+ const bytes=checked(stage,d);
+ if(prior[d.path]){assert.deepEqual(bytes,checked(previousCache,d));continue;}
+ newBytes+=d.bytes;writeFileSync(join(patch,d.path),bytes,{flag:"wx"});
+}
+const restore=join(dest,"developer-restore");
+mkdirSync(join(restore,"e10b-assets"),{recursive:true});
+cpSync(join(previousCache,"objects"),join(restore,"e10b-assets","objects"),{recursive:true,errorOnExist:true});
+const first=prepareStudio(release,restore,all);
+const again=prepareStudio(release,restore,all);
+assert.equal(first.reused,Object.keys(prior).length);assert.equal(first.addedBytes,newBytes);
+assert.equal(again.added,0);assert.equal(again.addedBytes,0);
+const exported=fromStage(fullPlan,join(restore,"e10b-assets"),join(dest,"reference-only"));
+assert.equal(Object.keys(exported).length,fullPlan.objects.length);
+assert.equal(readdirSync(patch).length,first.added);
+write(join(dest,"e10b-approved.json"),all);
+write(join(release,"approved-new.json"),{schema:base.schema,rows:added});
+write(join(release,"reference-closure.json"),{schema:fullPlan.schema,areas:fullPlan.areas,objects:fullPlan.objects,
+ fixtureOnly:true,breakdown:{new:fullPlan.objects.filter(d=>!prior[d.path]),borrowed:fullPlan.objects.filter(d=>prior[d.path])}});
+const result={schema:"windstars.e10b.rolling-delivery.1",priorApproved:base.rows.length,
+ approved:added.map(r=>r.id),actuallyUsedByOfficialMap:0,totalE10BApproved:all.rows.length,
+ testedReady:proof.checks.filter(x=>x.technicalPass).length,holds:decision.hold,
+ seconds:proof.seconds,proofSha256:digest,patch:first,identicalRepeat:again,
+ areas:fullPlan.areas,evidence:"isolated Studio V2 + WebGL game only; no Android or official map changes"};
+write(join(release,"rolling-proof.json"),result);
+console.log(JSON.stringify(result,null,2));

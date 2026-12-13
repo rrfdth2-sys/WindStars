@@ -9,7 +9,9 @@ interface Receipt {
   stateSha256: string | null;
   wallMs: number;
   archiveSha256: string;
-  commits: {id:string; kind:string}[];
+  commits: {id:string; kind:string; cause?:string; sourceDependencyChanges?:unknown[]; normalizedBytesChanged?:boolean}[];
+  policy?:{profile:string; configSha256:string};
+  verifiedUnchangedObjects?:number;
   quarantine: {key:string;reason:string}[];
   error?: string;
 }
@@ -31,6 +33,21 @@ export function mountE10BImport(parent: HTMLElement) {
   const profile=document.createElement("select");profile.setAttribute("aria-label","素材技术预算");
   profile.add(new Option("标准送审","review"));
   profile.add(new Option("低负担送审","low"));
+  profile.add(new Option("自定技术预算","custom"));
+  const budget=document.createElement("fieldset");budget.hidden=true;
+  const budgetTitle=document.createElement("legend");budgetTitle.textContent="筛查上限；它不等于美术或地图准入";budget.append(budgetTitle);
+  const fields:Record<string,HTMLInputElement>={};
+  for(const [key,prompt,min,max,value] of [
+     ["maxTriangles","单款三角面上限",12,150000,12000],
+     ["maxTextureEdge","单张贴图最大边长",64,4096,2048],
+     ["maxModelBytes","单款含依赖最大字节",2048,24000000,6000000]
+  ] as const){
+   const label=document.createElement("label");label.textContent=prompt+" ";
+   const field=document.createElement("input");field.type="number";field.required=true;field.step="1";
+   field.min=String(min);field.max=String(max);field.value=String(value);field.setAttribute("aria-label",prompt);
+   fields[key]=field;label.append(field);budget.append(label);
+  }
+  profile.onchange=()=>{budget.hidden=profile.value!=="custom";};
   const source=document.createElement("details");
   const sourceTitle=document.createElement("summary");sourceTitle.textContent="原始 CC0 ZIP 无清单？填写来源";
   const inputFields:Record<string,HTMLInputElement>={};
@@ -57,15 +74,24 @@ export function mountE10BImport(parent: HTMLElement) {
     const a=document.createElement("a");a.href=u;a.download="e10b-import-receipt.json";a.click();
     setTimeout(()=>URL.revokeObjectURL(u),9000);
   };
+  function encodedHeader(value:unknown){
+    const base=Array.from(new TextEncoder().encode(JSON.stringify(value)),b=>String.fromCharCode(b)).join("");
+    return btoa(base).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+  }
   button.onclick=async()=>{
     const selected=input.files?.[0];
     if(!selected)return;
     const technicalProfile=profile.value;
     const localSource=Object.fromEntries(Object.entries(inputFields).map(([k,v])=>[k,v.value.trim()]).filter(([,v])=>v));
-    let sourceHeader:Record<string,string>={};
-    if(Object.keys(localSource).length){
-      const base=Array.from(new TextEncoder().encode(JSON.stringify(localSource)),b=>String.fromCharCode(b)).join("");
-      sourceHeader={"X-WindStars-Source":btoa(base).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")};
+    const sourceHeader:Record<string,string>={};
+    if(Object.keys(localSource).length)sourceHeader["X-WindStars-Source"]=encodedHeader(localSource);
+    if(technicalProfile==="custom"){
+      if(!Object.values(fields).every(f=>f.checkValidity())){
+        const bad=Object.values(fields).find(f=>!f.checkValidity());
+        bad?.reportValidity();return;
+      }
+      sourceHeader["X-WindStars-Policy"]=encodedHeader({schema:"windstars.e10b.ingest-policy.1",
+        ...Object.fromEntries(Object.entries(fields).map(([k,v])=>[k,v.valueAsNumber]))});
     }
     current=undefined;save.hidden=true;
     button.disabled=true; input.disabled=true; results.replaceChildren();
@@ -88,7 +114,14 @@ export function mountE10BImport(parent: HTMLElement) {
       node.dataset.e10bSha=result.stateSha256??"";
       status.textContent="通过并写入 "+result.healthyCommitted+" · 已有复用 "+result.unchangedReused+
         " · 隔离 "+result.quarantined+" · 新增正式准入 0";
-      for(const item of result.commits.slice(0,12))label("候选："+item.id+(item.kind==="revision"?"（新修订）":""));
+      if(result.policy)label("策略指纹："+result.policy.configSha256.slice(0,12)+
+        "；已核对既有依赖 "+(result.verifiedUnchangedObjects??0)+" 个");
+      for(const item of result.commits.slice(0,12)){
+        const detail=item.cause==="processing-policy-change"
+          ? "（策略复核"+(item.normalizedBytesChanged?"，新产物":"，产物字节不变")+"）"
+          : item.kind==="revision"?"（源修订，受影响依赖 "+(item.sourceDependencyChanges?.length??0)+"）":"";
+        label("候选："+item.id+detail);
+      }
       for(const refused of result.quarantine.slice(0,12))label("隔离："+refused.key+"，"+refused.reason);
     }catch(e){
       node.dataset.e10bState="error";
@@ -100,6 +133,6 @@ export function mountE10BImport(parent: HTMLElement) {
     }
   };
   node.className="e10b-import";
-  node.append(title,description,input,profile,source,button,status,results,save);
+  node.append(title,description,input,profile,budget,source,button,status,results,save);
   parent.append(node);
 }
