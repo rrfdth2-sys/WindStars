@@ -96,12 +96,15 @@ export function spring(root: T.Group, phys: Physics) {
     );
   }
   phys.box(mineX + x, level + 0.035, -91, 5.07, 0.16, 1.86);
+  const amber = new T.MeshBasicMaterial({ color: 0xffdc96 });
   for (let side of [-1, 1])
     for (let end of [-1, 1]) {
       const X = x + end * 2.14,
         Z = -91 + side * 0.84;
       cyl(root, 0x53354a, X, level + 0.32, Z, 0.095, 0.146, 0.84, 8);
       cyl(root, 0xf3bf65, X, level + 0.65, Z, 0.126, 0.126, 0.08, 8);
+      cyl(root, amber, X, level + 0.823, Z, 0.073, 0.093, 0.163, 8);
+      cyl(root, 0x553459, X, level + 0.955, Z, 0.034, 0.157, 0.119, 8);
       glow(root, X, level + 0.81, Z, 0.88, 0xffce76);
     }
 }
@@ -117,10 +120,11 @@ export function hillGate(root: T.Group, phys: Physics) {
       vertices.push(...v);
       colors.push(...new T.Color(c).toArray());
     }
-    indices.push(i, i + 1, i + 2, i, i + 2, i + 3);
+    indices.push(i, i + 1, i + 2);
+    if (quad.length === 4) indices.push(i, i + 2, i + 3);
   }
   function section(d: number) {
-    const k = (55 - d) / 16;
+    const k = Math.max(0, (55 - d) / 16);
     const crown = 8.3 + 5.47 * k;
     const base = 8.3 - (d - 38) * 0.5 + 4.68;
     return [
@@ -141,18 +145,20 @@ export function hillGate(root: T.Group, phys: Physics) {
     0x4e4662, 0x454266, 0x4f4966, 0x4f5367, 0x647565, 0x669454, 0x71af5f,
     0x638a55, 0x59754a, 0x657864, 0x4f5367,
   ];
-  for (let d = 39; d < 55; d++) {
+  for (let d = 39; d < 56; d++) {
     const a = section(d),
       b = section(d + 1);
     for (let j = 0; j < a.length; j++) {
       const u = (j + 1) % a.length;
       face([a[j], b[j], b[u], a[u]], colorsByFace[j]);
     }
-    if (d === 39 || d === 54) {
+    if (d === 39 || d === 55) {
       const f = d === 39 ? a : b;
       face([f[1], f[2], f[5], f[9]], 0x51506b);
-      face([f[9], f[5], f[6], f[8]], 0x6b756c);
-      face([f[8], f[6], f[7], f[7]], 0x6b756c);
+      if (d === 39) {
+        face([f[9], f[5], f[6], f[8]], 0x6b756c);
+        face([f[8], f[6], f[7]], 0x6b756c);
+      }
       for (const [i, j, k, l] of [
         [0, 1, 9, 10],
         [3, 4, 5, 2],

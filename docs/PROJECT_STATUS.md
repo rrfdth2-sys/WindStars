@@ -12,11 +12,11 @@
 | S0 导入 | 有既有验证记录，待合并 | PR #1；feature/import-v03-workspace@a7f7919c1f16086a45252aed6fc29b8885025317 | 审核与S1共同历史 |
 | S1 更新、存档、云岭驿站 | 既有A01–A06浏览器PASS，真机NOT RUN，待合并 | PR #2；feature/worldcore-content@b3f920dd5286b533e8164195d06459fb7ce1522a；该分支docs/ACCEPTANCE.md、checks/ | 优先作候选适配基线，复验后决定合并 |
 | 另一路WorldCore | 稳定区域/ID候选，有历史测试；与S1分叉 | feature/v03-world-core@672cc45eedeacd1368763af9e2dbbaad56614d40 | Codex比较重叠和有效差异；不双重实现 |
-| S2 立体空间 | 保留五层和九标记，覆土矿口、浅河与步桥实测通过 | checks/visuals/{journey,spring}.txt，继承 checks/strata.md | 安卓真机确认地表下行与水下路线 |
+| S2 立体空间 | 覆土矿口、浅河与步桥通过，北端接缝已补齐 | checks/visuals/spring.txt；tests/strata.mjs | 真机跨层回归 |
 | S3 美术、动画 | 出生点风车、花坡、石道与岸线第一轮，保留 15 款 CC0 资产和现有动画 | src/world/bloom.ts、scenery.ts、tests/visuals.mjs | 按对照帧修剪遮挡，继续地下入口 |
 | S4 天气、光照 | 首轮日照、云层、水面、地表遮蔽和分区灯光 | src/render.ts、sky.ts；tests/visuals.mjs | 九组画布终检及安卓实机 |
 | S5 高级渲染、性能 | 未确认完成 | 原总任务书 | 能力检测、降级、真机测量 |
-| S6 打包与发行 | 0.3.2 测试 APK 版本码 6、v2/v3 与 0.3.1 同签名 | checks/visuals/{signature,android,protocol}.txt | 安卓离线覆盖升级与实机验收 |
+| S6 打包与发行 | 0.3.2 版本码 7 已打包，同签名，APK 和 Web ZIP 均与 dist 一致 | checks/visuals/{signature,android,assets-check}.txt | 真机覆盖升级与断网冷启动 |
 ## 并行任务与资源进度
 | ID | 负责人 | 当前状态 | 证据 / 位置 | 下一步 |
 |---|---|---|---|---|

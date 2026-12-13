@@ -297,21 +297,49 @@ export function caverns(scene: T.Scene, phys: Physics, collection: T.Group) {
     [91, -9.7],
     [200, -26],
   ]) {
-    for (const r of [2.5, 2.8, 4.4])
+    for (const r of [2.5, 2.8, 4.4]) {
+      // End the outer inlay on the east bank. The complete ring would
+      // otherwise float across the new channel in front of the bridge.
+      const gap = d === 91 && r > 4 ? 1.03 : 0;
       mesh(
         root,
-        new T.TorusGeometry(r, 0.056, 6, 80),
+        new T.TorusGeometry(r, 0.056, 6, 80, 2 * (Math.PI - gap)).rotateZ(
+          gap - Math.PI,
+        ),
         gold,
         0,
         y + 0.06,
         -d,
       ).rotation.x = Math.PI / 2;
+    }
     for (let i = 0; i < 8; i++) {
       const x = Math.cos(i * 0.785 + 0.393) * 6,
         z = Math.sin(i * 0.785 + 0.393) * 6 - d,
         H = 3 + ((i * 13) % 5);
       cyl(root, slate, x, y + H / 2, z, 0.43, 0.62, H, 10);
       cyl(root, gold, x, y + H - 0.24, z, 0.49, 0.49, 0.14, 10);
+      if (d === 91) {
+        for (const [h, r] of [
+          [0.14, 0.68],
+          [0.33, 0.64],
+          [H - 0.53, 0.51],
+        ]) {
+          cyl(root, 0x465578, x, y + h, z, r, r + 0.028, 0.18, 10);
+          cyl(root, gold, x, y + h + 0.09, z, r + 0.014, r + 0.014, 0.036, 10);
+        }
+        for (let j = 0; j < 5; j++) {
+          const a = j * Math.PI * 0.4;
+          const crest = mesh(
+            root,
+            gem,
+            neon,
+            x + Math.sin(a) * 0.57,
+            y + 1.15,
+            z + Math.cos(a) * 0.57,
+          );
+          crest.scale.set(0.076, 0.28, 0.076);
+        }
+      }
       phys.disc(mineX + x, y + H / 2, z, 0.52, H / 2);
     }
   }
