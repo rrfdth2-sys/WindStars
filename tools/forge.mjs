@@ -24,6 +24,8 @@ const help = `npm run forge -- <command>
   export [project.json] [dir]      verified core input only, NOT a pack
   build [project.json] [dir]       web game + reviewed data; base untouched
   pack [config.json] [dir]         separate protocol-1 inn / terrace only
+  scene-list                             eight native G04 scene templates
+  scene-plan project.json|- recipes.json review-id [previous-recipes.json]
   scene-review project.json review-id   isolated G03 static candidate only
   diff before.json after.json       stable-ID and lattice change report`;
 export async function run([command, ...args]) {
@@ -57,6 +59,19 @@ export async function run([command, ...args]) {
     const { promote, compatible } = await import("./forge-export.mjs");
     if (command === "pack") await compatible(...args);
     else await promote(args[0], args[1], command === "build");
+    return;
+  }
+  if(command==="scene-list"){
+    if(args.length)throw Error("scene-list takes no arguments");
+    const {sceneKinds}=await loadForge("/studio/forge/scenes.ts");
+    print(sceneKinds);return;
+  }
+  if(command==="scene-plan"){
+    if(args.length!==3&&args.length!==4)throw Error("scene-plan needs base, recipes, a review id, and optionally previous recipes");
+    const {scenePlan}=await import("./studio-review.mjs");
+    const result=await scenePlan(...args);
+    print(result);
+    if(result.report.state==="REJECTED")process.exitCode=2;
     return;
   }
   if(command==="scene-review"){

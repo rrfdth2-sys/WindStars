@@ -9,6 +9,8 @@ import undergroundReview from "../examples/s6b-underground-review-recipe.json";
 import dryRecipe from "../examples/s6b-A-recipe.json";
 import karstRecipe from "../examples/s6b-B-recipe.json";
 import erosionRecipe from "../examples/s6b-C-recipe.json";
+import sceneExamples from "../examples/g04-host-recipes.json";
+import {applySceneBatch,sceneKinds} from "./scenes";
 import {strata} from "./geology";
 import type {Lithology} from "../../src/cartography/geology";
 import demo from "../examples/jade-valley.json";
@@ -307,7 +309,7 @@ export function mount(host: Host) {
     active = i;
     selected.clear();
     focusId = "";
-    level(current().caveStudy?current().start[3]:"L0");
+    level(current().start[3]);
     switchTab("design");
     zoom();
   }
@@ -573,7 +575,28 @@ export function mount(host: Host) {
     );
     hint("仅地表 · 单击应用，Ctrl Z 撤销");
   }
+  let sceneOwnership:Record<string,string>={};
   function scatterOptions() {
+    title(panel, "原件适配 · 八类场景");
+    const choices=Object.fromEntries(sceneExamples.map((c,i)=>[String(i),sceneKinds[c.template as keyof typeof sceneKinds][0]]));
+    input(panel,"compose-choice","已勘配方","0",choices);
+    const recipes=document.createElement("textarea");
+    recipes.id="compose-recipe";recipes.rows=8;recipes.style.width="100%";panel.appendChild(recipes);
+    button(panel,"载入参数样例",()=>{
+      recipes.value=JSON.stringify(sceneExamples[Number(field("compose-choice").value)],null,2);
+    },"wide","compose-load");
+    button(panel,"生成独立样板",()=>{
+      if(!recipes.value.trim())throw Error("先载入或粘贴场景 JSON");
+      const run=applySceneBatch(edits.value,JSON.parse(recipes.value),sceneOwnership);
+      assertReady(compile(run.project));
+      sceneOwnership=run.ownership;
+      if(run.affected.length)commit((_,p)=>{p.areas=run.project.areas;},
+         "生成 "+run.affected.length+" 区，暂缓资源 "+run.held.length);
+      const id=run.affected.at(-1)??run.unchanged.at(-1);
+      if(id)activateArea(run.project.areas.findIndex(a=>a.id===id));
+      if(!run.affected.length)say("输入完全相同，没有重写工程");
+    },"wide action","compose-preview");
+    note(panel,"严格使用主地图的真实层级和素材。按原地形／站台接入，独立试走前不属于正式地图。");
     title(panel, "区域生成");
     input(panel, "template", "模板", "forest", types);
     input(panel, "area-size", "半径 m", 12);

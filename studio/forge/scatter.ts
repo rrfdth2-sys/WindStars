@@ -3,6 +3,7 @@ import {
   type Feature,
   type Point,
   passage,
+  layout,
 } from "../../src/cartography/layout";
 import { distance, onSpan, track } from "../../src/cartography/paths";
 import type { Structure, Way } from "../../src/cartography/region";
@@ -20,6 +21,7 @@ import {
   type Finding,
 } from "./spec";
 import { type Terrain, mm } from "./terrain";
+import { waters } from "../../src/cartography/water/map";
 
 function rng(seed: number, key: string) {
   let x = seed;
@@ -176,10 +178,18 @@ export function distribute(
       const random = rng(seed, uid),
         between = ([lo, hi]: [number, number]) => mm(lo + random() * (hi - lo));
       for (let k = 0; k < (gen.anchors ? 1 : 80); k++) {
-        const angle = random() * Math.PI * 2,
-          rad = Math.sqrt(random()) * spread;
+        let angle = random() * Math.PI * 2, rad = Math.sqrt(random()) * spread;
+        let squeeze=1;
+        if(gen.pattern==="rings")rad=spread*(.22+.78*rad/spread);
+        if(gen.pattern==="ring")rad=spread*(.72+.22*rad/spread);
+        if(gen.pattern==="ridge"){squeeze=.7;angle+=i*.8;}
+        if(gen.pattern==="corners"){angle=Math.PI*(i%4+.5)/2+(angle-Math.PI)*.17;rad=spread*(.56+.41*rad/spread);}
+        if(gen.pattern==="deck"||gen.pattern==="deck-loose"){
+          angle=Math.PI*.18+angle*.63;
+          rad=gen.pattern==="deck"?spread*(.71+.22*rad/spread):spread*(.48+.4*rad/spread);
+        }
         const [x, z] = gen.anchors?.[i] ?? [
-          mm(cx + Math.sin(angle) * rad),
+          mm(cx + Math.sin(angle) * rad*squeeze),
           mm(cz + Math.cos(angle) * rad),
         ];
         if (gen.anchors && !gen.anchors[i]) continue;
@@ -208,7 +218,9 @@ export function distribute(
             : footprint(asset, scale);
         if (
           !t.inside(x, z, r + 0.25) ||
-          clearance(at, r, features, ways) ||
+          clearance(at, r+(gen.margin??0), features, ways) ||
+          ((gen.pattern||gen.margin!==undefined) && (clearance(at,r,layout.features,[]) ||
+            layer==="L0" && !!waters.sample({x,y,z},0,.02))) ||
           distance(at, a.start) < 1 + r ||
           occupied.some(
             (o) =>

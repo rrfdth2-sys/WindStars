@@ -53,13 +53,13 @@ export function candidate(name,records,cwd=process.cwd()){
     return {out,state:"WRITTEN"};
   } finally {if(tmp)rmSync(tmp,{recursive:true});closeSync(fd);unlinkSync(lock);}
 }
-export async function sceneReview(path,name) {
-  assert(typeof path==="string"&&name,"scene-review requires project.json and a new review-id");
+const blankProject=()=>({schema:2,world:"windstars",prefabs:[],areas:[]});
+async function reviewState(project,name,extra={}) {
   const { compiler,layout }=await loadForge(),
     { reviewPlan }=await loadForge("/studio/forge/qa.ts"),
-    job=compiler()(read(path));
+    job=compiler()(project);
   const qa=reviewPlan(job);
-  const report={...qa,base:digest(layout),project:digest(job.project),districts:digest(job.districts),
+  const report={...qa,...extra,base:digest(layout),project:digest(job.project),districts:digest(job.districts),
     title:"隔离候选：不能作正式输入、热装，或替代真实试走回执"};
   const files={"review.json":fmt(report)};
   if(!qa.errors){
@@ -67,4 +67,15 @@ export async function sceneReview(path,name) {
     files["districts.candidate.json"]=fmt(job.districts);
   }
   return {...candidate(name,files),report};
+}
+export function sceneReview(path,name){
+  assert(typeof path==="string"&&name,"scene-review requires project.json and a new review-id");
+  return reviewState(read(path),name);
+}
+export async function scenePlan(base,plan,reviewName,oldPlan){
+  const {applySceneBatch}=await loadForge("/studio/forge/scenes.ts");
+  const input=base==="-"?blankProject():read(base);
+  const old=oldPlan?applySceneBatch(blankProject(),read(oldPlan)).ownership:{};
+  const run=applySceneBatch(input,read(plan),old);
+  return reviewState(run.project,reviewName,{held:run.held,areasRequested:[...run.affected,...run.unchanged]});
 }
