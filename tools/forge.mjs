@@ -24,6 +24,7 @@ const help = `npm run forge -- <command>
   export [project.json] [dir]      verified core input only, NOT a pack
   build [project.json] [dir]       web game + reviewed data; base untouched
   pack [config.json] [dir]         separate protocol-1 inn / terrace only
+  scene-review project.json review-id   isolated G03 static candidate only
   diff before.json after.json       stable-ID and lattice change report`;
 export async function run([command, ...args]) {
   if (
@@ -56,6 +57,12 @@ export async function run([command, ...args]) {
     const { promote, compatible } = await import("./forge-export.mjs");
     if (command === "pack") await compatible(...args);
     else await promote(args[0], args[1], command === "build");
+    return;
+  }
+  if(command==="scene-review"){
+    if(args.length!==2)throw Error("scene-review only accepts project.json and a review id");
+    const {sceneReview}=await import("./studio-review.mjs");
+    print(await sceneReview(args[0],args[1]));
     return;
   }
   if (command === "trial") {
