@@ -1,0 +1,142 @@
+{
+  "owner": "independent dry L-1 asset fixture; no real-world map mutation",
+  "projectSha256": "f264aef1475d6309325ff4e7dabd33fc4b635b1da432491c41044a34f82707b8",
+  "checked": [
+    {
+      "id": "kaykit:dungeon:wall_scaffold",
+      "title": "矿道木撑衬墙",
+      "modelSha256": "7c0b31626dbca9c141171a0b976e8cbd88655a15b176e23801e7aaa7097cb04a",
+      "sourceSetSha256": "6b84bc3d5f96cf63e7c55c378cf02112daa25708fe901a2d1f418693a1aad1af",
+      "dimensions": [
+        2.72,
+        2.72,
+        0.68
+      ],
+      "triangles": 584,
+      "decision": "solid static trim outside existing travel, not a passage",
+      "generatedId": "e10b-7c0b31626dbc",
+      "result": {
+        "front": {
+          "visual": 1.679999998211855,
+          "physics": 1.6500060558319092,
+          "error": -0.029993942379945793,
+          "rayOrigin": [
+            170,
+            -5.1,
+            155.85
+          ],
+          "meshes": 1
+        },
+        "back": {
+          "visual": 1.679999998211855,
+          "physics": 1.6500060558319092,
+          "error": -0.029993942379945793,
+          "rayOrigin": [
+            170,
+            -5.1,
+            152.15
+          ],
+          "meshes": 1
+        },
+        "blocked": true,
+        "clear": true,
+        "context": true,
+        "shader": true,
+        "loaded": {
+          "id": "e10b-twilight-hall",
+          "assets": 2,
+          "instances": 2,
+          "draws": 2,
+          "fixed": 3,
+          "status": "active"
+        },
+        "memory": {
+          "residentModelPrototypes": 2,
+          "residentObjectBytes": 69835,
+          "gpuTextureObjects": 1
+        }
+      }
+    },
+    {
+      "id": "kaykit:dungeon:pillar",
+      "title": "遗迹浅槽石柱",
+      "modelSha256": "2a7d1aa8d619bdb22fb4f617375782b49bb1f34a1d00217c4c4d9a31af2e10a3",
+      "sourceSetSha256": "a08436fc8e824304520b155678eb280e0b34b463ef01d212d144c86b74572b7a",
+      "dimensions": [
+        1.02,
+        2.72,
+        1.02
+      ],
+      "triangles": 136,
+      "decision": "solid static trim outside existing travel, not a passage",
+      "generatedId": "e10b-2a7d1aa8d619",
+      "result": {
+        "front": {
+          "visual": 1.4742104967644138,
+          "physics": 1.450006127357483,
+          "error": -0.024204369406930937,
+          "rayOrigin": [
+            201,
+            -4.85,
+            157.35
+          ],
+          "meshes": 1
+        },
+        "back": {
+          "visual": 1.4742105372955905,
+          "physics": 1.450006127357483,
+          "error": -0.024204409938107574,
+          "rayOrigin": [
+            201,
+            -4.85,
+            153.65
+          ],
+          "meshes": 1
+        },
+        "blocked": true,
+        "clear": true,
+        "context": true,
+        "shader": true,
+        "loaded": {
+          "id": "e10b-twilight-hall",
+          "assets": 2,
+          "instances": 2,
+          "draws": 2,
+          "fixed": 3,
+          "status": "active"
+        },
+        "memory": {
+          "residentModelPrototypes": 2,
+          "residentObjectBytes": 69835,
+          "gpuTextureObjects": 1
+        }
+      }
+    }
+  ],
+  "closure": {
+    "bytes": 69835,
+    "paths": [
+      {
+        "bytes": 41264,
+        "path": "102ac1f4801d1a5798ec6ead73556fb2e1e4402330c2fc9497a715558b2f1ff2.bin"
+      },
+      {
+        "bytes": 1496,
+        "path": "2a7d1aa8d619bdb22fb4f617375782b49bb1f34a1d00217c4c4d9a31af2e10a3.gltf"
+      },
+      {
+        "bytes": 8528,
+        "path": "6fc17e077a7f071f44aa24ee6dce92a719d910363cabfc17ea0cf849983d048f.bin"
+      },
+      {
+        "bytes": 1500,
+        "path": "7c0b31626dbca9c141171a0b976e8cbd88655a15b176e23801e7aaa7097cb04a.gltf"
+      },
+      {
+        "bytes": 17047,
+        "path": "ceb331d6ed53273da5e26808560bca8496f8f6ebc12d83b570c0e317560f1d03.png"
+      }
+    ]
+  },
+  "negativeTransportClearance": 2
+}

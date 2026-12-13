@@ -1,0 +1,101 @@
+{
+  "schema": "windstars.e10b.architecture-review-status.1",
+  "bound": "18 remaining from M10; no implied map use",
+  "rows": [
+    {
+      "id": "kaykit:dungeon:barrel_large",
+      "status": "candidate-hold",
+      "reason": "窄巷不宜增加新地面体积；仅在以后新储料龛需要而且旧脚点不受影响时重审"
+    },
+    {
+      "id": "kaykit:dungeon:barrel_large_decorated",
+      "status": "candidate-hold",
+      "reason": "与储料桶同功能，杂物剪影在下一风格批次按需评审，不成对强加"
+    },
+    {
+      "id": "kaykit:dungeon:pillar",
+      "status": "approved-dry-l1-offpath-static",
+      "stagedSha256": "2a7d1aa8d619bdb22fb4f617375782b49bb1f34a1d00217c4c4d9a31af2e10a3",
+      "reason": "真工坊、同点前后可见面、Rapier、中央路线净空及按需闭包通过"
+    },
+    {
+      "id": "kaykit:dungeon:pillar_decorated",
+      "status": "candidate-hold",
+      "reason": "真机位画面出现交叉剑和盾，虽在技术测试通过但当前克制遗迹主题不使用"
+    },
+    {
+      "id": "kaykit:dungeon:rubble_half",
+      "status": "candidate-hold",
+      "reason": "非普通矿石装饰，需靠边并验证碎石坡及脚点；保留候选"
+    },
+    {
+      "id": "kaykit:dungeon:torch",
+      "status": "candidate-hold",
+      "reason": "与已批壁灯托标识接近，作为散落空灯候选，不再增加功能或光源"
+    },
+    {
+      "id": "kaykit:dungeon:wall_cracked",
+      "status": "candidate-hold",
+      "reason": "与新衬墙用途相近，等明确裂纹风格需求；裂纹不是洞口"
+    },
+    {
+      "id": "kaykit:dungeon:wall_pillar",
+      "status": "candidate-hold",
+      "reason": "衬墙与素柱组合已覆盖当前层级；先不引入更宽墙"
+    },
+    {
+      "id": "kaykit:dungeon:wall_scaffold",
+      "status": "approved-dry-l1-offpath-static",
+      "stagedSha256": "7c0b31626dbca9c141171a0b976e8cbd88655a15b176e23801e7aaa7097cb04a",
+      "reason": "真工坊、同点前后可见面、Rapier、中央路线净空及按需闭包通过"
+    },
+    {
+      "id": "kaykit:resource-bits:Copper_Nugget_Large",
+      "status": "candidate-hold",
+      "reason": "用于静态有色矿样的候选，不是晶体、采集或资源节点"
+    },
+    {
+      "id": "kaykit:resource-bits:Iron_Nugget_Large",
+      "status": "candidate-hold",
+      "reason": "与铜系同形色变体，已有其他碎石小景，不因重复质感自动批准"
+    },
+    {
+      "id": "kaykit:resource-bits:Parts_Cog",
+      "status": "candidate-hold",
+      "reason": "惰性零件候选，不添加转动、交互或机械作用"
+    },
+    {
+      "id": "kaykit:resource-bits:Silver_Nuggets",
+      "status": "candidate-hold",
+      "reason": "静态矿样候选，无发光/采集需求；待真实区域配色再选"
+    },
+    {
+      "id": "qtn:nature:Pebble_Round_2",
+      "status": "candidate-hold",
+      "reason": "干岸额外变体，非湿区、潜水或水文素材；本轮不放入 S6"
+    },
+    {
+      "id": "qtn:nature:Pebble_Round_3",
+      "status": "candidate-hold",
+      "reason": "近似干岸变体，已有圆砾，不为素材数量强加"
+    },
+    {
+      "id": "qtn:nature:Pebble_Square_1",
+      "status": "candidate-hold",
+      "reason": "干岸片砾尚未单件准入，不能放入湿 C"
+    },
+    {
+      "id": "qtn:nature:Pebble_Square_2",
+      "status": "candidate-hold",
+      "reason": "洞底圆砾已入，方砾保留以供明确的材质/重复度需求"
+    },
+    {
+      "id": "qtn:nature:Rock_Medium_2",
+      "status": "candidate-hold",
+      "reason": "干岸实体，隔离地表试件通过而非地下近水；不自动添加"
+    }
+  ],
+  "newApprovals": 2,
+  "candidateHold": 16,
+  "excludedPrototype": "kaykit:dungeon:wall_doorway_sides"
+}

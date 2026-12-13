@@ -327,6 +327,265 @@
         "runtimeVersion": "e10b-approved.1",
         "mapUse": "isolated proof only"
       }
+    },
+    {
+      "id": "kaykit:dungeon:wall_scaffold",
+      "name": "wall_scaffold",
+      "title": "矿道木撑衬墙",
+      "category": "地下设施",
+      "style": "人工矿道",
+      "role": "solid-offpath",
+      "anchor": "ground",
+      "placementScale": [
+        1,
+        1
+      ],
+      "source": {
+        "archiveSha256": "6acb859d1aefae074f937d1e6f13656a7312b2bdb6d9f1232ebdade8d93d6a1c",
+        "author": "Kay Lousberg",
+        "license": "CC0-1.0",
+        "licenseSha256": "3ad9bfddc7e218841ee558f6c462369230021192183a29e5ed1793942c752290",
+        "publisher": "https://kaylousberg.itch.io/kaykit-dungeon-pack",
+        "sourceFiles": [
+          {
+            "bytes": 17047,
+            "sha256": "ceb331d6ed53273da5e26808560bca8496f8f6ebc12d83b570c0e317560f1d03",
+            "uri": "dungeon_texture.png"
+          },
+          {
+            "bytes": 41264,
+            "sha256": "102ac1f4801d1a5798ec6ead73556fb2e1e4402330c2fc9497a715558b2f1ff2",
+            "uri": "wall_scaffold.bin"
+          }
+        ],
+        "sourcePath": "KayKit_Dungeon_Pack_1.1_FREE/Assets/gltf/wall_scaffold.gltf",
+        "sourceSetSha256": "6b84bc3d5f96cf63e7c55c378cf02112daa25708fe901a2d1f418693a1aad1af",
+        "sourceSha256": "43670e3bd908a75040620c9aaba8fcbeeda02a074bb366c763278275df64b1fc"
+      },
+      "dimensions": {
+        "max": [
+          1.36,
+          2.72,
+          0.34
+        ],
+        "min": [
+          -1.36,
+          0.0,
+          -0.34
+        ],
+        "size": [
+          2.72,
+          2.72,
+          0.68
+        ]
+      },
+      "triangles": 584,
+      "primitiveDraws": 1,
+      "materials": [
+        "texture"
+      ],
+      "model": {
+        "bytes": 1500,
+        "path": "7c0b31626dbca9c141171a0b976e8cbd88655a15b176e23801e7aaa7097cb04a.gltf"
+      },
+      "dependencies": [
+        {
+          "bytes": 41264,
+          "path": "102ac1f4801d1a5798ec6ead73556fb2e1e4402330c2fc9497a715558b2f1ff2.bin"
+        },
+        {
+          "bytes": 1500,
+          "path": "7c0b31626dbca9c141171a0b976e8cbd88655a15b176e23801e7aaa7097cb04a.gltf"
+        },
+        {
+          "bytes": 17047,
+          "path": "ceb331d6ed53273da5e26808560bca8496f8f6ebc12d83b570c0e317560f1d03.png"
+        }
+      ],
+      "colliders": [
+        {
+          "center": [
+            0,
+            1.35,
+            0
+          ],
+          "shape": "box",
+          "size": [
+            2.69,
+            2.69,
+            0.4
+          ]
+        }
+      ],
+      "lod": {
+        "far": 72,
+        "mode": "full-mesh",
+        "near": 38
+      },
+      "reason": "用作已存在墙后实心背板，非洞口，不承诺承重或开关",
+      "fingerprint": "a4c004f2718a16c0874bb4f04577d48bad9f7dd3e562c064c97f6f88d7580cc4",
+      "textures": [
+        {
+          "path": "ceb331d6ed53273da5e26808560bca8496f8f6ebc12d83b570c0e317560f1d03.png",
+          "pixels": [
+            1024,
+            1024
+          ],
+          "policy": "keep",
+          "sourceBytes": 17047,
+          "sourcePixels": [
+            1024,
+            1024
+          ],
+          "sourceSha256": "ceb331d6ed53273da5e26808560bca8496f8f6ebc12d83b570c0e317560f1d03"
+        }
+      ],
+      "gpuBaseTextureBytes": 4194304,
+      "layers": [
+        "L-1"
+      ],
+      "approval": {
+        "scope": "dry L-1 static solid at nominal placement scale; scenery outside established traffic. Not entrance, load-bearing mechanic, vehicle or lighting.",
+        "desktopProofSha256": "e7e2621767823f9e4a36f39189ba88442b9fb819e819c22681701f31c4719b0d",
+        "runtimeVersion": "e10b-approved.1",
+        "mapUse": "isolated proof only"
+      }
+    },
+    {
+      "id": "kaykit:dungeon:pillar",
+      "name": "pillar",
+      "title": "遗迹浅槽石柱",
+      "category": "遗迹",
+      "style": "地下遗迹",
+      "role": "solid-offpath",
+      "anchor": "ground",
+      "placementScale": [
+        1,
+        1
+      ],
+      "source": {
+        "archiveSha256": "6acb859d1aefae074f937d1e6f13656a7312b2bdb6d9f1232ebdade8d93d6a1c",
+        "author": "Kay Lousberg",
+        "license": "CC0-1.0",
+        "licenseSha256": "3ad9bfddc7e218841ee558f6c462369230021192183a29e5ed1793942c752290",
+        "publisher": "https://kaylousberg.itch.io/kaykit-dungeon-pack",
+        "sourceFiles": [
+          {
+            "bytes": 17047,
+            "sha256": "ceb331d6ed53273da5e26808560bca8496f8f6ebc12d83b570c0e317560f1d03",
+            "uri": "dungeon_texture.png"
+          },
+          {
+            "bytes": 8528,
+            "sha256": "6fc17e077a7f071f44aa24ee6dce92a719d910363cabfc17ea0cf849983d048f",
+            "uri": "pillar.bin"
+          }
+        ],
+        "sourcePath": "KayKit_Dungeon_Pack_1.1_FREE/Assets/gltf/pillar.gltf",
+        "sourceSetSha256": "a08436fc8e824304520b155678eb280e0b34b463ef01d212d144c86b74572b7a",
+        "sourceSha256": "e82b97258de31743aa7874abebd27764e4a48b19d686f6e1493ce8209ac894b0"
+      },
+      "dimensions": {
+        "max": [
+          0.51,
+          2.72,
+          0.51
+        ],
+        "min": [
+          -0.51,
+          0.0,
+          -0.51
+        ],
+        "size": [
+          1.02,
+          2.72,
+          1.02
+        ]
+      },
+      "triangles": 136,
+      "primitiveDraws": 1,
+      "materials": [
+        "texture"
+      ],
+      "model": {
+        "bytes": 1496,
+        "path": "2a7d1aa8d619bdb22fb4f617375782b49bb1f34a1d00217c4c4d9a31af2e10a3.gltf"
+      },
+      "dependencies": [
+        {
+          "bytes": 1496,
+          "path": "2a7d1aa8d619bdb22fb4f617375782b49bb1f34a1d00217c4c4d9a31af2e10a3.gltf"
+        },
+        {
+          "bytes": 8528,
+          "path": "6fc17e077a7f071f44aa24ee6dce92a719d910363cabfc17ea0cf849983d048f.bin"
+        },
+        {
+          "bytes": 17047,
+          "path": "ceb331d6ed53273da5e26808560bca8496f8f6ebc12d83b570c0e317560f1d03.png"
+        }
+      ],
+      "colliders": [
+        {
+          "center": [
+            0,
+            1.35,
+            0
+          ],
+          "shape": "cylinder",
+          "size": [
+            0.8,
+            2.68,
+            0.8
+          ]
+        },
+        {
+          "center": [
+            0,
+            0.14,
+            0
+          ],
+          "shape": "box",
+          "size": [
+            0.96,
+            0.27,
+            0.96
+          ]
+        }
+      ],
+      "lod": {
+        "far": 72,
+        "mode": "full-mesh",
+        "near": 38
+      },
+      "reason": "石柱主体可触，底座配合第二个代理；不是上层承重或交通件",
+      "fingerprint": "909b5d0127b70115f249378ad05d6878ee108964ec116be6f2a1680d56a8f124",
+      "textures": [
+        {
+          "path": "ceb331d6ed53273da5e26808560bca8496f8f6ebc12d83b570c0e317560f1d03.png",
+          "pixels": [
+            1024,
+            1024
+          ],
+          "policy": "keep",
+          "sourceBytes": 17047,
+          "sourcePixels": [
+            1024,
+            1024
+          ],
+          "sourceSha256": "ceb331d6ed53273da5e26808560bca8496f8f6ebc12d83b570c0e317560f1d03"
+        }
+      ],
+      "gpuBaseTextureBytes": 4194304,
+      "layers": [
+        "L-1"
+      ],
+      "approval": {
+        "scope": "dry L-1 static solid at nominal placement scale; scenery outside established traffic. Not entrance, load-bearing mechanic, vehicle or lighting.",
+        "desktopProofSha256": "e7e2621767823f9e4a36f39189ba88442b9fb819e819c22681701f31c4719b0d",
+        "runtimeVersion": "e10b-approved.1",
+        "mapUse": "isolated proof only"
+      }
     }
   ]
 }

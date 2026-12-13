@@ -1,0 +1,192 @@
+{
+  "schema": 2,
+  "world": "windstars",
+  "prefabs": [],
+  "areas": [
+    {
+      "id": "e10b-twilight-hall",
+      "title": "暮色矿厅 · 素材评审",
+      "seed": 2831,
+      "bounds": [
+        135,
+        126,
+        232,
+        219
+      ],
+      "start": [
+        153,
+        -5.98,
+        160,
+        "L-1"
+      ],
+      "strokes": [
+        {
+          "kind": "level",
+          "x": 151,
+          "z": 160,
+          "end": [
+            217,
+            160
+          ],
+          "radius": 18,
+          "inner": 0.9,
+          "value": 9
+        },
+        {
+          "kind": "level",
+          "x": 153,
+          "z": 199,
+          "radius": 12,
+          "inner": 0.66,
+          "value": 8
+        }
+      ],
+      "templates": [],
+      "ways": [],
+      "features": [
+        {
+          "id": "e10b-proof-passage",
+          "title": "独立评审廊道",
+          "kind": "tunnel",
+          "points": [
+            [
+              152,
+              -6,
+              160,
+              "L-1"
+            ],
+            [
+              214,
+              -6,
+              160,
+              "L-1"
+            ]
+          ],
+          "width": 18,
+          "height": 7
+        },
+        {
+          "id": "e10b-proof-ramp",
+          "title": "评审场出口",
+          "kind": "portal",
+          "points": [
+            [
+              153,
+              -6,
+              160,
+              "L-1"
+            ],
+            [
+              153,
+              8,
+              199,
+              "L0"
+            ]
+          ],
+          "width": 6,
+          "height": 5
+        }
+      ],
+      "structures": [],
+      "atmosphere": [
+        {
+          "layer": "L-1",
+          "fogColor": 5451295,
+          "fog": 0.011,
+          "ambient": 10601952,
+          "strength": 0.76,
+          "lights": [
+            {
+              "at": [
+                160,
+                -2.8,
+                157,
+                "L-1"
+              ],
+              "color": 13096191,
+              "range": 12,
+              "intensity": 26
+            },
+            {
+              "at": [
+                170,
+                -2.8,
+                155,
+                "L-1"
+              ],
+              "color": 16762243,
+              "range": 12,
+              "intensity": 26
+            },
+            {
+              "at": [
+                183,
+                -2.8,
+                155,
+                "L-1"
+              ],
+              "color": 11067391,
+              "range": 12,
+              "intensity": 26
+            },
+            {
+              "at": [
+                193,
+                -2.8,
+                164,
+                "L-1"
+              ],
+              "color": 16764035,
+              "range": 12,
+              "intensity": 26
+            },
+            {
+              "at": [
+                207,
+                -2.8,
+                157,
+                "L-1"
+              ],
+              "color": 12897023,
+              "range": 12,
+              "intensity": 26
+            }
+          ]
+        }
+      ],
+      "objects": [
+        {
+          "id": "e10b-2a7d1aa8d619",
+          "title": "遗迹浅槽石柱",
+          "at": [
+            201,
+            -6,
+            155.5,
+            "L-1"
+          ],
+          "scale": 1,
+          "yaw": 0,
+          "model": "kaykit:dungeon:pillar",
+          "solid": true
+        },
+        {
+          "id": "e10b-7c0b31626dbc",
+          "title": "矿道木撑衬墙",
+          "at": [
+            170,
+            -6,
+            154,
+            "L-1"
+          ],
+          "scale": 1,
+          "yaw": 0,
+          "model": "kaykit:dungeon:wall_scaffold",
+          "solid": true
+        }
+      ],
+      "removed": [],
+      "budget": 46000,
+      "sourceByteBudget": 1500000
+    }
+  ]
+}
