@@ -58,3 +58,43 @@ node tests/e09-inventory.mjs
 ```
 
 本机候选以内容哈希、文件类型、GLB/glTF 依赖和动画/材质名为主；不假定未经审核的文件都是安全有效素材。外部 URI、路径穿越、软链接依赖和畸形 GLB 拒绝。缺失依赖单列。默认不遍历完整主目录。离线 --snapshot 可提供 releases.json、handoff-tree.json、CODEX_RESOURCE_INDEX.json 和 audio_candidates.json 重演审查。本次离线快照与在线重查输出一致。[测试](../checks/e09/inventory.txt)。下一步：从编译后的示范区域按需导出已批准子集、核对依赖与增量。
+
+## M4 · 按需构建、资源变化与栖灯谷实测
+
+M3 提交 f03f539。这里的增量是**开发端二进制资源缓存**，不是能直接导入游戏的数据包。兼容内容更新只能按既有协议 1 使用已登记的内容类型；新区域实时地形、外部模型或运行时代码必须走独立核心升级。任何情况下都不能用单区子集覆盖永久地图的 scenery.glb。
+
+```sh
+# 提供 Studio 编译好的 District[]，亦可用 src/cartography/world.json 做独立小样。
+node tools/e09-pack.mjs build .studio-build/districts.json /tmp/area-full
+node tools/e09-pack.mjs restore /tmp/area-full /tmp/area.glb
+# 修改地图后，引用第一个完整包。增量仅补齐缺失的 SHA-256 资源块。
+node tools/e09-pack.mjs build .studio-build/districts.json /tmp/area-patch /tmp/area-full
+node tools/e09-pack.mjs restore /tmp/area-patch /tmp/area-next.glb /tmp/area-full
+node tools/e09-pack.mjs adapt Prop_Crate '{"up":"Z","metersPerUnit":0.01,"scale":2,"at":[4,5,6],"tint":65280}'
+node tests/e09-pack.mjs .studio-build/districts.json
+npm run build
+node tools/e09-pack.mjs audit-core dist
+```
+
+- 所有输出使用新路径，不向 public、dist、Android 或源码目录写入。依赖包含核心已审核的近景网格、实际远景替代、法线、粗糙度、颜色纹理、索引、顶点、材质和 CC0 许可。相同材质参数与相同二进制内容按语义/哈希复用。清单仅有允许的模型名和资源块摘要，不包含运行时代码。还原时从本地已审核核心独立重算规则、哈希和字节数。不是独立的第三方资源加载器。
+- 位置 at 是目标世界米制 XYZ；up 与 metersPerUnit 只校正源模型局部坐标，yaw 为目标世界绕 Y 的角度，tint 按 sRGB 输入转换为线性颜色。adapt 返回变换矩阵、材质槽、近远景关系及树干圆柱/定向盒/无碰撞描述；实际游戏由原 WorldCore、Rapier 和实例系统创建实体，不另起物理世界。
+- 不附加资源包也能使用当前正式地图的全部存量对象。若已经内置于核心，本次示范区**不需要再向玩家下发任何模型**。新生成的文件仅用于离线审查与独立场景构建。重复构建即使资源块为零，仍会写小型清单、报告、许可和选择记录。
+
+### 栖灯谷 · 已编译区域 SHA-256 f66bbf1c…03173
+
+[按名称分组和未引用清单](../checks/e09/jade-report.json) · [77 个实例坐标与变换](../checks/e09/jade-placements.json) · [资源块清单](../checks/e09/jade-manifest.json) · [验证记录](../checks/e09/pack.txt)
+
+| 选用项 | 个数 | 近景单个三角面 | 用途 |
+| --- | ---: | ---: | --- |
+| CommonTree_1 | 16 | 6,265 | 阔叶林，远景 CommonTree_5 |
+| Pine_2 | 35 | 3,648 | 山地针叶林，远景 Pine_5 |
+| Bush_Common_Flowers | 14 | 1,368 | 低矮灌丛 |
+| Flower_3_Group | 6 | 755 | 花丛 |
+| Prop_Crate | 3 | 230 | 村落与矿区木箱 |
+| Prop_Wagon | 3 | 1,672 | 村落与矿区车具 |
+
+近景合计 257,308 面；按两种树全部切远景估算 137,910 面。按现有 48 米空间批次规则，模型与空间格组合 15 组、近景材质段估计 27 组。树干碰撞 51、盒体 6、无碰撞装饰 20。以上是 77 件模型的静态预算，不含地形、程序建筑、交通与阴影，不是 GPU 帧率或 Rapier 穿模实测。
+
+开发子集 8 款（含 2 款 LOD）、9 张共用贴图、7 个材质；6,864,656 字节，相对整个永久模型库 12,466,784 字节少 5,602,128 字节。独立解码逐个比对原始顶点、法线、索引、UV、颜色、材质标志、纹理字节一致。相同区块再次导出新增资源字节为 0。另用小样添加 Flower_3_Group，新增 1,157,348 字节而非重传 6,176,012 字节。未审核候选、损坏二进制、虚假路径、附带脚本、缺少基包都被拒绝。
+
+S2-X 独立分支发行构建通过、无工坊或素材库特征，保留原 15 模型哈希。整合分支的最终存档、游戏试走、碰撞和截图由 Studio 验收记录给出。本地工具回归不代替实机检查。下一步等待整合构建并复核产物，不自动合并。
