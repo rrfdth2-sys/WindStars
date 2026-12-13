@@ -44,7 +44,11 @@ await withBrowser(
       snapshot,
     );
     await page.goto("/?studio=2");
-    await ready(page);
+    if(process.env.WS_CAPTURE_FIXED_T==="1"){
+      await page.waitForFunction(()=>window.debug&&window.tick,null,{timeout:120000});
+      await page.evaluate(()=>tick(0));
+      await page.waitForFunction(()=>document.body.dataset.ready==="1");
+    }else await ready(page);
     await page.evaluate(() => {
       const el = (id) => document.getElementById(id);
       el("adaptive").checked = false;
@@ -54,10 +58,10 @@ await withBrowser(
       for (const id of ["adaptive", "quality"])
         el(id).dispatchEvent(new Event("change"));
     });
-    await page.evaluate(() => {
+    await page.evaluate((fixedTime) => {
       for (let i = 0; i < 50; i++) debug.simulate(1 / 60);
-      tick(performance.now() + 1000);
-    });
+      tick(fixedTime ? 50 : performance.now() + 1000);
+    }, process.env.WS_CAPTURE_FIXED_T==="1");
     const start = await page.evaluate(() => [
       debug.p.toArray(),
       debug.camera.position.toArray(),
@@ -121,7 +125,7 @@ await withBrowser(
       }
       lastYaw = view.yaw;
       lastPitch = view.pitch;
-      const snap = await page.evaluate((i) => {
+      const snap = await page.evaluate(({i,guardWater}) => {
         const { renderer, camera, p, world } = debug;
         tick(1e7 + i * 100);
         tick(1e7 + i * 100 + 16.67);
@@ -138,9 +142,14 @@ await withBrowser(
           quality: document.getElementById("quality").value,
           fov: camera.fov,
         };
+        if(guardWater){
+          const sample=debug.waters.sample(camera.position);
+          args.cameraWater=sample?.body.id??null;
+          args.playerSwimming=debug.game.swim;
+        }
         document.getElementById("back").click();
         return { url, args };
-      }, all.length);
+      }, {i: all.length,guardWater: process.env.WS_CAPTURE_WATER==="1"});
       const bytes = Buffer.from(snap.url.split(",")[1], "base64");
       if (bytes.length < 18000) throw Error("blank capture");
       writeFileSync(out + "/" + name + ".png", bytes);

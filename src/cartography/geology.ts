@@ -43,6 +43,7 @@ export type Study = {
   beds: Bed[];
   preserveLegacy?: true;
   west?: WestCut[];
+  westRim?: "laminated-v1";
   fittings?: Fitting[];
   // Surveyed clearance cylinders for old columns, lintels and hanging relics.
   keep: [number, number, number][];

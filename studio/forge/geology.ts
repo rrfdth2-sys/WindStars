@@ -51,6 +51,7 @@ export type StudyInput = {
   fittings?: Study["fittings"];
   preserveLegacy?: true;
   west?: Study["west"];
+  westRim?: Study["westRim"];
 };
 function shape(x: object, names: string) {
   check(
@@ -64,7 +65,8 @@ function shape(x: object, names: string) {
 export function geology(a: Area): Study | undefined {
   const g = a.caveStudy;
   if (g === undefined) return;
-  shape(g, "beds keep fittings preserveLegacy west");
+  shape(g, "beds keep fittings preserveLegacy west westRim");
+  check(g.westRim === undefined || (g.westRim === "laminated-v1" && !!g.west?.length), "连续岩面只能用于已审核西线壳");
   check(g.preserveLegacy === undefined || g.preserveLegacy === true, "原位净空保护值无效");
   check(
     Array.isArray(g.beds) && g.beds.length <= 12 && (g.beds.length >= 1 || g.west?.length),
@@ -101,7 +103,10 @@ export function geology(a: Area): Study | undefined {
     check(Math.abs(y+9.7)<.015 && g.west.some(c=> z<=-c.from && z>=-c.to &&
       Math.abs(x-mineX)<westWidth(westProfile(c)!,-z)-0.65),
       "试走点必须在本区原水平干燥走道上");
-    const study:Study = {seed:a.seed,beds:[],keep:[],preserveLegacy:true,west:g.west};
+    const study:Study = {
+      seed:a.seed,beds:[],keep:[],preserveLegacy:true,west:g.west,
+      ...(g.westRim ? {westRim:g.westRim} : {}),
+    };
     buildWest(study); // same pure shell as actual runtime, before a trial is allowed
     return study;
   }

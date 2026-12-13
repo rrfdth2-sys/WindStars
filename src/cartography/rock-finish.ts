@@ -5,6 +5,7 @@ import type { shapeRock } from "./karst";
 import type { Physics } from "../physics";
 import { underground } from "./cells";
 import type { Study } from "./geology";
+import { applyWestRim } from "./west-rim";
 
 type Packet = ReturnType<ReturnType<typeof shapeRock>["finish"]>;
 // Local finish hooks into paintWorld and the host's humidity, point-light
@@ -156,6 +157,8 @@ export function mountRock(
    `,
         );
   };
+  if (name === "network/west-study" && plan.westRim)
+    applyWestRim(stone,plan.seed,true);
   const surface = mesh(scene, geo, stone);
   surface.name = name;
   surface.userData.survey = { ...stats, drips: droplets.length };

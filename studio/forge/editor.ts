@@ -3,6 +3,7 @@ import * as T from "three";
 import recipe from "../examples/s6-echo-recipe.json";
 import compatRecipe from "../examples/s6b-echo-recipe.json";
 import westRecipe from "../examples/s6b-west-recipe.json";
+import rimRecipe from "../examples/s6b-west-rim-recipe.json";
 import {strata} from "./geology";
 import type {Lithology} from "../../src/cartography/geology";
 import demo from "../examples/jade-valley.json";
@@ -393,11 +394,19 @@ export function mount(host: Host) {
         activateArea(n);
       };
       button(panel,"打开原位保护矿脉",()=>open(compatRecipe),"wide","open-compatible-strata");
-      button(panel,"打开西线干廊试样",()=>open(westRecipe),"wide","open-west-dry");
+      button(panel,"打开西线连续岩面",()=>open(rimRecipe),"wide","open-west-rim");
+      button(panel,"打开西线干廊初版",()=>open(westRecipe),"wide","open-west-dry");
       button(panel,"打开旧版矿脉审图",()=>open(recipe),"wide","open-strata");
       note(panel,"旧版原位门禁未通过。新试样和旧试样不会互相覆盖当前工程；正式地图不会自动加载。");
     }else if(a.caveStudy.west?.length){
       title(panel,"西线干廊 · 原位保护试样");
+      button(panel,a.caveStudy.westRim ? "查看初版岩面" : "应用连续古矿岩面",()=>{
+        commit(area=>{
+          if(area.caveStudy!.westRim)delete area.caveStudy!.westRim;
+          else area.caveStudy!.westRim="laminated-v1";
+        },"已切换岩面，仅改变试样渲染");
+      },"wide","west-rim-style");
+      if(a.caveStudy.westRim)note(panel,"顶面和左右岩壁共用同一层理，水面、原步行面和原碰撞不改变。");
       note(panel,"青色天然洞轮廓、棕色巷道支架来自同一几何编译器。保留原地面及步行净空，湿区不在本批。");
       a.caveStudy.west.forEach((w,i)=>{
         title(panel,w.id==="selenite-fan"?"辉晶洞窟 · 南肩":"沉钟遗迹 · 北喉");

@@ -9,6 +9,7 @@ const selected = process.env.WS_WET_STUDY;
 const marker = "original-water-save-must-be-untouched";
 const overlay = selected ? JSON.parse(readFileSync(selected)) : null;
 const { ground } = overlay ? await loadForge("/src/land.ts") : {};
+const cave=overlay?.find(d=>d.caveStudy);
 await withBrowser(
   async (page) => {
     if (overlay) {
@@ -16,10 +17,18 @@ await withBrowser(
       await page.addInitScript(({ id, districts, y, marker }) => {
         sessionStorage.setItem("windstars.studio.trial.2",JSON.stringify({ districts, id, start:[0,y,115,"L0"],hour:10.5,weather:0 }));
         localStorage.setItem("windstars.save.2", marker);
-      }, {id: overlay.find(d=>d.caveStudy).id, districts: overlay, y: ground(0,115), marker});
+      }, {id: cave.id, districts: overlay, y: ground(0,115), marker});
     }
-    const { go, drive, use, state } = await pilot(page, overlay ? {url:"/?studio=2"} : {});
-    if (overlay) assert.equal(await page.evaluate(()=>!!debug.scene.getObjectByName("network/geology")),true);
+    const media = process.env.WS_WET_SHOTS;
+    if(media)assert(/^[a-z0-9-]{1,40}$/.test(media));
+    const { go, drive, use, state, shot } = await pilot(page, {
+      ...(overlay ? {url:"/?studio=2"} : {}),
+      ...(media ? {prefix:media+"-"} : {}),
+    });
+    if (overlay) {
+      const name=cave.caveStudy.west?.length?"network/west-study":"network/geology";
+      assert.equal(await page.evaluate((name)=>!!debug.scene.getObjectByName(name),name),true);
+    }
     const locations = await page.evaluate(() => {
       const { p, world, game: g, phys, waters } = debug;
       window.swimTo = (x, y, z) => {
@@ -83,11 +92,13 @@ await withBrowser(
     await go(0, 102, "L0");
     await go(11, 86, "L0");
     await go(16, 65, "L0");
+    if(media)await shot("surface");
     await swim(16, -0.79, 53);
     await swim(18, -3.4, 47);
     await swim(20, -7, 42);
     await swim(20, -7.84, 38);
     await swim(20.5, -8.6, 32);
+    if(media)await shot("lake-dive");
     // Test the roof, not just the waypoints. Unpowered release should stop at
     // the arch instead of teleporting through it to the waterline.
     await swim(21.4, -8.8, 26);
@@ -126,9 +137,11 @@ await withBrowser(
       await go(-106, -113);
       await go(-106, -160, "L-2");
       await go(-84, -160, "L-2");
+      if(media)await shot("dry-lookout");
       await swim(-84, -29, -174.9);
       await swim(-77, -29.35, -175);
       await swim(-68, -29.67, -175);
+      if(media)await shot("east-wet");
       await swim(-64, -29.55, -178);
       await swim(-68, -29.85, -183);
       await swim(-76, -29.6, -183);

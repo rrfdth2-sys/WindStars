@@ -3,6 +3,7 @@ import { studies } from "../cartography/active";
 import { walkingBand } from "../cartography/geology";
 import { buildWest } from "../cartography/west-cuts";
 import { mountRock } from "../cartography/rock-finish";
+import { applyWestRim, revealWestCeiling, westFinish, westPhase } from "../cartography/west-rim";
 import { hillGate, streamBed, spring } from "./spring";
 import * as T from "three";
 import { V, group, mesh, glow, cyl } from "../art";
@@ -121,7 +122,7 @@ export function caverns(scene: T.Scene, phys: Physics, collection: T.Group) {
   geometry.setIndex(idx);
   geometry.computeVertexNormals();
   const clock = { value: 0 };
-  const stone = mineStone(clock, mineX);
+  const stone = mineStone(clock, mineX, approved?.westRim ? approved.seed : undefined);
   mesh(root, geometry, stone);
   if (west && approved) mountRock(scene,phys,west.packet,approved,"network/west-study");
   hillGate(root, phys);
@@ -239,7 +240,16 @@ export function caverns(scene: T.Scene, phys: Physics, collection: T.Group) {
   >;
   const rock = stoneModel.geometry.clone().center();
   rock.scale(0.61, 0.87, 0.65);
-  const outcrop = new T.InstancedMesh(rock, stoneModel.material, 2 * 85 * 3);
+
+  // The host boulders remain the same instanced approved model with the
+  // same matrices and no new collider. A cloned material cannot repaint
+  // vegetation, railings, the underwater scene or another art-only exit.
+  const outcropMat = approved?.westRim ? stoneModel.material.clone() : stoneModel.material;
+  if (approved?.westRim) {
+    applyWestRim(outcropMat,approved.seed,false);
+    revealWestCeiling(scene);
+  }
+  const outcrop = new T.InstancedMesh(rock, outcropMat, 2 * 85 * 3);
   const chunk = new T.Object3D();
   let index = 0;
   root.add(outcrop);
@@ -446,14 +456,21 @@ export function caverns(scene: T.Scene, phys: Physics, collection: T.Group) {
 }
 
 // Both old and newly cut galleries use the same vein, caustic and fog response.
-export function mineStone(clock: { value: number }, originX = 0) {
-  return new T.ShaderMaterial({
+
+export function mineStone(clock: { value: number }, originX = 0, rimSeed?: number) {
+  const rim = rimSeed !== undefined;
+  const material = new T.ShaderMaterial({
     side: T.DoubleSide,
     vertexColors: true,
-    uniforms: { clock, originX: { value: originX } },
+
+    uniforms: {
+      clock, originX: { value: originX },
+      ...(rim ? { westRimPhase: { value: westPhase(rimSeed!) } } : {}),
+    },
     vertexShader: `varying vec3 at,tint;
    void main(){at=position;tint=color;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
     fragmentShader: `varying vec3 at,tint;uniform float clock,originX;
+   ${rim ? westFinish : ""}
    void main(){
     vec3 n=normalize(cross(dFdx(at),dFdy(at)));
     float veins=sin(at.y*3.+sin(at.z*.7)+cos(at.x*.9)+.45*sin(at.z*2.5+at.x));
@@ -466,10 +483,14 @@ export function mineStone(clock: { value: number }, originX = 0) {
     col*=.75+.25*smoothstep(.1,.6,abs(veins));
     float water=1.-smoothstep(-28.,-26.9,at.y);
     float caustic=abs(sin(at.x*3.+sin(at.z*2.+clock))+sin(at.z*3.7+cos(at.x+clock*.8)+at.y));
+
     col+=water*vec3(.04,.43,.53)*pow(1.-min(1.,caustic),7.);
+    ${rim ? "col=westRimFinish(col,at+vec3(originX,0.,0.),1.0);" : ""}
     float haze=1.-exp(-.019*length(cameraPosition-(at+vec3(originX,0.,0.))));
     gl_FragColor=vec4(mix(col,vec3(.035,.074,.16),haze),1.);
     #include <colorspace_fragment>
    }`,
   });
+  if(rim) material.userData.westRim = true;
+  return material;
 }
