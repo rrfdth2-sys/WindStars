@@ -4,7 +4,7 @@ import type { Bounds } from "../../src/cartography/region";
 import { check } from "../../src/core/protocol";
 import { height,reserved } from "../../src/land";
 import { baseWater,waters } from "../../src/cartography/water/map";
-import { assetById,assetByModel } from "../../src/resources/registry";
+import { assetById,assetByModel,selectAssets } from "../../src/resources/registry";
 import { artByKey } from "../../src/resources/e10b-approval";
 import reviewedE10 from "./g04-reviewed-e10.json";
 import { blank,type Area,type Project,type Template,type Route } from "./spec";
@@ -85,6 +85,11 @@ const pal = {
  stones:["Rock_Medium_1","RockPath_Round_Wide"], props:["Prop_Wagon","Prop_Crate","Prop_WoodenFence_Single"],
  greenery:["Flower_3_Group","Prop_Vine1"], flora:["Fern_1","Flower_3_Group"],
 } as const;
+const tags:Record<keyof typeof pal,string[]>={
+ canopy:["树木"], shrub:["蕨类","灌木"],ground:["野花"],boulders:["岩石"],pines:["松树"],pillars:["石块"],
+ overgrowth:["古树","蕨类"],trees:["树木"],riparian:["蕨类","灌木"],stones:["石块","石板路"],
+ props:["木车","木箱","木栅栏"],greenery:["野花","藤蔓"],flora:["野花","蕨类"],
+};
 const skyKeep=.83;
 function floor(x:number,z:number) {return mm(height(x,z));}
 export function sceneArea(src:SceneArgs) {
@@ -100,7 +105,10 @@ export function sceneArea(src:SceneArgs) {
   shoreline_belt:"ridge", courtyard_zoned:"corners", radial_deck:"deck",
  };
  function choose(role:keyof typeof pal|"rocks"|"accents"|"structures"){
-  const names=src.assetMix[role]??(role in pal?[...pal[role as keyof typeof pal]]:[]);
+  const categoryRole=role as keyof typeof pal;
+  const automatic=src.assetMix[role]===undefined&&Object.hasOwn(tags,role)?[...new Set(tags[categoryRole].flatMap(tag=>
+    selectAssets({tags:[tag],seed:src.seed,limit:4,maxTriangles:31000,maxBytes:8000000}).map(a=>a.id)))]:[];
+  const names=src.assetMix[role]??(automatic.length?automatic:role in pal?[...pal[categoryRole]]:[]);
   const chosen:string[]=[];
   for(const key of names){
     const e09=assetById(key)??assetByModel(key);

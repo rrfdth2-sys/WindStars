@@ -21,6 +21,13 @@ const manual=structuredClone(batch.project);manual.areas[1].title="人工微调"
 assert.throws(()=>scenes.applySceneBatch(manual,changed,batch.ownership),/保留人工设计/);
 const unsafe={...forest,assetMix:{canopy:["invalid_model_123"]}};
 assert.throws(()=>scenes.applySceneBatch(demo,unsafe),/未登记模型/);
+const auto=structuredClone(forest);
+delete auto.assetMix;
+const autoBuilt=api.assertReady(make(scenes.applySceneBatch(demo,auto).project)).at(-1);
+assert(autoBuilt.features.length>=10,"native registry auto-selection produced no content");
+const natural=scenes.applySceneBatch(demo,all.find(x=>x.template==="natural_cave"));
+assert(natural.held.some(x=>x.asset==="qtn:nature:Mushroom_Common"&&x.reason.includes("批准层不符")));
+assert(natural.held.some(x=>x.asset==="qtn:nature:Pebble_Round_1"&&x.reason.includes("挂点")));
 const legacy=scenes.applySceneBatch(demo,read("studio/examples/g03-original-batch.json"));
 const legacyDoc=make(legacy.project);
 assert(legacyDoc.ok && legacyDoc.districts[1].features.length>=15);

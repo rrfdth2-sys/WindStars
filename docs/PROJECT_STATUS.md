@@ -193,3 +193,5 @@
 
 ### 2026-12-13 · 星图工坊 G03/G04 独立样板
 - 按原件与宿主复用：真实 G04 八类、G03 成组布置和编辑器入口。GIS/判定仅样板可见，不自动合入或更新安装。见 docs/G03_G04_UNIFIED.md 和 checks/studio-unified，当前精确代码恢复使用 feature/studio-unified-g03-g04。
+
+- G03/G04 终验：G03 真重开；G04 八类与工坊真按钮回执已齐。checks/studio-unified 与 docs/G03_G04_UNIFIED.md 继续作为独立恢复点；未更新 R01、未启用生产区。
