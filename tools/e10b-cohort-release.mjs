@@ -20,7 +20,8 @@ assert(dest,"node tools/e10b-cohort-release.mjs <previous-registry> <stage-cache
 const base=js(previousFile), proof=js(proofFile), decision=js(decisionFile);
 assert.equal(base.schema,"windstars.e10b.approved.1");
 const frameProof=proof.schema==="windstars.e10b.frame-runtime.1";
-assert(frameProof||proof.schema==="windstars.e10b.environment-fixture.1");
+const railProof=proof.schema==="windstars.e10b.rail-runtime.1",solidProof=frameProof||railProof;
+assert(solidProof||proof.schema==="windstars.e10b.environment-fixture.1");
 assert.equal(decision.schema,"windstars.e10b.art-decisions.1");
 assert.equal(decision.batch,proof.label);
 assert(proof.reviewOnly&&proof.oneStudioBoot===1&&proof.oneRuntimeBoot===1);
@@ -29,8 +30,12 @@ const raster=rasterEvidence?js(rasterEvidence):null;
 if(raster)assert(["windstars.e10b.mask-visual-review.1","windstars.e10b.pbr-visual-review.1"].includes(raster.schema));
 const rasterSHA=raster?sha(readFileSync(rasterEvidence)):null;
 const geometry=geometryEvidence?js(geometryEvidence):null,geometrySHA=geometry?sha(readFileSync(geometryEvidence)):null;
-assert(frameProof===!!geometry,"compound frame approvals require distinct exact source geometry evidence");
+assert(solidProof===!!geometry,"compound approvals require distinct exact source geometry evidence");
 if(frameProof)assert.equal(proof.modelOfPhysics,"real existing Rapier capsule and four manifest-specified static cuboids per frame, no test-only colliders");
+if(railProof){
+ assert.equal(geometry.schema,"windstars.e10b.rail-source.1");
+ assert.equal(proof.modelOfPhysics,"real existing Rapier capsule and manifest-specified fixed beams only; no test-only colliders or bridge payload");
+}
 const staged=js(join(stage,"stage.json"));
 assert.equal(staged.batch,decision.batch);
 const original=new Set(base.rows.map(q=>q.id)),approved=new Set();
@@ -55,6 +60,18 @@ for(const item of decision.promote){
   assert(live.collisions.length===4&&live.collisions.every(c=>c.contact&&!c.climbed&&!c.penetrated));
   assert(live.opening.every(r=>r.visual>=3.69&&r.physics>=3.69)&&live.lintel.every(r=>r.visual<3.66&&r.physics<3.66));
   assert(live.art.worldPigment&&live.art.pixels.every(v=>v.graphicsOK&&v.live.changed>=8));
+ }else if(railProof){
+  assert.deepEqual(item.layers,["L0"]);assert.deepEqual(row.placementScale,[1,1]);
+  assert(row.role==="solid-offpath"&&row.lod.mode==="full-mesh"&&[2,4].includes(row.colliders.length)&&row.colliders.every(c=>c.shape==="box"));
+  const g=geometry.records.find(p=>p.id===item.id);
+  assert(g&&g.sourceSetSha256===row.source.sourceSetSha256&&g.triangleCount===row.triangles&&g.axisEvidence.length*2===row.colliders.length
+    &&g.axisEvidence.every(a=>a.rigidBeams.length===12));
+  const live=res.physics;
+  assert(live.colliderCount===row.colliders.length&&live.negativeRoadClearance&&live.blocks.length===2*row.colliders.length);
+  assert(live.blocks.every(b=>b.contact&&!b.crossed&&!b.climbed));
+  assert(live.openPaths.length>=2&&live.openPaths.every(p=>p.dry&&p.ok&&p.layer==="L0"));
+  assert(live.faces.length===24*g.axisEvidence.length&&live.faces.every(v=>v.visual<3.69&&v.physics<3.69&&Math.abs(v.error)<.022));
+  assert(live.preservedCutouts.every(v=>v.physics>=3.69)&&live.art.worldPigment&&live.art.pixels.every(v=>v.graphicsOK&&v.live.changed>=8));
  }else{
   assert(item.layers.length>0&&item.layers.every(l=>res.placementLayers.includes(l)&&res.runtime[l]));
   assert(!row.colliders.length&&row.lod.mode==="cull");
@@ -68,7 +85,7 @@ for(const item of decision.promote){
  if(adaptedMap.length){
   const pbr=adaptedMap.some(t=>t.policyVersion==="windstars.e10b.textures.opaque-pbr.1");
   assert.equal(raster?.schema,pbr?"windstars.e10b.pbr-visual-review.1":"windstars.e10b.mask-visual-review.1");
-  if(pbr)assert(frameProof?res.physics.art.pbrMaps:item.layers.every(l=>res.runtime[l].pbrMaps),
+  if(pbr)assert(solidProof?res.physics.art.pbrMaps:item.layers.every(l=>res.runtime[l].pbrMaps),
     "native rendered material did not keep all three source channels");
   const measured=raster?.records.find(q=>q.id===item.id);
   assert(measured?.passesRasterAppearanceGate&&measured.renderAlphaIou>=.98&&measured.foregroundMeanRgbDelta<=10,
@@ -78,7 +95,7 @@ for(const item of decision.promote){
  approved.add(item.id);
  const {geometrySha256,normalizedGeometrySha256,sourcePreviewSha256,...kept}=row;
  added.push({...kept,layers:item.layers,approval:{scope:item.placementRule,desktopProofSha256:digest,
-    runtimeVersion:"e10b-approved.1",mapUse:"isolated fixture only",artDecision:item.art,...(adaptedMap.length?{textureProofSha256:rasterSHA}:{}),...(frameProof?{geometryProofSha256:geometrySHA}:{})}});
+    runtimeVersion:"e10b-approved.1",mapUse:"isolated fixture only",artDecision:item.art,...(adaptedMap.length?{textureProofSha256:rasterSHA}:{}),...(solidProof?{geometryProofSha256:geometrySHA}:{})}});
 }
 assert(added.length>0);
 for(const row of proof.checks)assert(approved.has(row.id)!==Object.hasOwn(decision.hold,row.id),

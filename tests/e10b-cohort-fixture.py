@@ -20,9 +20,10 @@ def put(p,data):p.write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n",e
 def run(stage,recipe,out,revision):
     q=read(recipe)
     choices={"windstars.e10b.cohort-fixture.1":"tests/e10b-environment-cohort.mjs",
-             "windstars.e10b.frame-fixture.1":"tests/e10b-frame-qa.mjs"}
+             "windstars.e10b.frame-fixture.1":"tests/e10b-frame-qa.mjs",
+             "windstars.e10b.rail-fixture.1":"tests/e10b-rail-qa.mjs"}
     main=choices[q["schema"]]
-    minimal=1 if q["schema"]=="windstars.e10b.frame-fixture.1" else 2
+    minimal=2 if q["schema"]=="windstars.e10b.cohort-fixture.1" else 1
     raw_stage=read(stage/"stage.json")
     stage_rows={p["id"]:p for p in raw_stage["rows"]}
     assert revision=="HEAD" or re.fullmatch(r"[a-f0-9]{7,40}",revision),"expected an exact source revision"

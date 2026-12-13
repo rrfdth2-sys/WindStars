@@ -1,0 +1,136 @@
+{
+  "schema": "windstars.e10b.production-review.1",
+  "batch": "village-separate-static-rails-01",
+  "rows": [
+    {
+      "id": "qtn:village:Balcony_Cross_Straight",
+      "title": "村院交叉纹直栏",
+      "category": "建筑",
+      "style": "村院静态围栏",
+      "scale": 1,
+      "textureLimit": 512,
+      "texturePolicy": "windstars.e10b.textures.opaque-pbr.1",
+      "reason": "干地独立横栏，只用实际连续的底座和上扶手两方体，不把看得见的中孔填成方块。",
+      "decision": "test",
+      "sourceSetSha256": "73f1cd93b8ec0d7073a5e98d1ddd3ea4faf4227ffe3a4dc3c7db71a46beed059",
+      "sourceSha256": "4a7f10317c672de0309fea51d1911e5df6d61b6c5ab08093389b8588cf8826c9",
+      "anchor": "ground",
+      "placementScale": [
+        1,
+        1
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "center": [
+            0,
+            0.105,
+            0
+          ],
+          "size": [
+            1.998,
+            0.21,
+            0.202
+          ]
+        },
+        {
+          "shape": "box",
+          "center": [
+            0,
+            1.2045,
+            0.0285
+          ],
+          "size": [
+            1.998,
+            0.036,
+            0.147
+          ]
+        }
+      ],
+      "lod": {
+        "near": 24,
+        "far": 52,
+        "mode": "full-mesh"
+      },
+      "role": "solid-offpath"
+    },
+    {
+      "id": "qtn:village:Balcony_Cross_Corner",
+      "title": "村院交叉纹折栏",
+      "category": "建筑",
+      "style": "村院静态围栏",
+      "scale": 1,
+      "textureLimit": 512,
+      "texturePolicy": "windstars.e10b.textures.opaque-pbr.1",
+      "reason": "两方向只用实物底座与上扶手，不填掉右角内腔；须在角内正常步行并留出开边。",
+      "decision": "test",
+      "sourceSetSha256": "a02a2350afd2fe11a7c7e7cfa0382bc582f301a31a0855dd44dc90c9c72c3980",
+      "sourceSha256": "7029b4722a0565f1583c6018c1f0402f485ed56ae21a0a95e2107bb61609719d",
+      "anchor": "ground",
+      "placementScale": [
+        1,
+        1
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "center": [
+            0,
+            0.105,
+            -0.948
+          ],
+          "size": [
+            2.1,
+            0.21,
+            0.202
+          ]
+        },
+        {
+          "shape": "box",
+          "center": [
+            0,
+            1.2045,
+            -0.97775
+          ],
+          "size": [
+            2.1,
+            0.036,
+            0.147
+          ]
+        },
+        {
+          "shape": "box",
+          "center": [
+            0.948,
+            0.105,
+            0
+          ],
+          "size": [
+            0.202,
+            0.21,
+            2.1
+          ]
+        },
+        {
+          "shape": "box",
+          "center": [
+            0.97775,
+            1.2045,
+            0
+          ],
+          "size": [
+            0.147,
+            0.036,
+            2.1
+          ]
+        }
+      ],
+      "lod": {
+        "near": 24,
+        "far": 52,
+        "mode": "full-mesh"
+      },
+      "role": "solid-offpath"
+    }
+  ]
+}

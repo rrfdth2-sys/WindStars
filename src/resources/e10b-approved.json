@@ -3613,6 +3613,484 @@
         "textureProofSha256": "47c1ea5ebdd166e62a1244bd710abbff3f60318e3388a745d9f1ba64dc9b903a",
         "geometryProofSha256": "421826c6285afa56e14feb3ae7e5acb46c190a1304bfcf45e067afe3a1644a70"
       }
+    },
+    {
+      "anchor": "ground",
+      "category": "建筑",
+      "colliders": [
+        {
+          "center": [
+            0,
+            0.105,
+            0
+          ],
+          "shape": "box",
+          "size": [
+            1.998,
+            0.21,
+            0.202
+          ]
+        },
+        {
+          "center": [
+            0,
+            1.2045,
+            0.0285
+          ],
+          "shape": "box",
+          "size": [
+            1.998,
+            0.036,
+            0.147
+          ]
+        }
+      ],
+      "dependencies": [
+        {
+          "bytes": 132935,
+          "path": "302b3c3e8cef812ac7aad35d13939119c94c819f8c20b826a2846e8034f84005.png"
+        },
+        {
+          "bytes": 1930,
+          "path": "49a5f7566b93c77ad5f7fdd91d43b3a98d7c2ad63e84289a9eb06c22e1d926cb.gltf"
+        },
+        {
+          "bytes": 228376,
+          "path": "5da72be26ffdfaabe94510da4fa4bfad469d480b167482b9c5497ea4874022f8.png"
+        },
+        {
+          "bytes": 8856,
+          "path": "82388737bc03af86030ec4e569df62b14ace74c1767c2ee006dc7a1130abf2a3.bin"
+        },
+        {
+          "bytes": 263688,
+          "path": "897d2c7b032c79f0fc46c488a937acaeb7e98b90fde48cffae1affa90ca6b4b6.png"
+        }
+      ],
+      "dimensions": {
+        "max": [
+          1,
+          1.229886,
+          0.103141
+        ],
+        "min": [
+          -1,
+          0,
+          -0.103142
+        ],
+        "size": [
+          2.000001,
+          1.229887,
+          0.206283
+        ]
+      },
+      "fingerprint": "35418b3e75fa8b50cbb9d55ed01a7ce3f2844155d29fabc57248dd848c34e682",
+      "gpuBaseTextureBytes": 3145728,
+      "id": "qtn:village:Balcony_Cross_Straight",
+      "lod": {
+        "far": 52,
+        "mode": "full-mesh",
+        "near": 24
+      },
+      "materials": [
+        "MI_WoodTrim"
+      ],
+      "model": {
+        "bytes": 1930,
+        "path": "49a5f7566b93c77ad5f7fdd91d43b3a98d7c2ad63e84289a9eb06c22e1d926cb.gltf"
+      },
+      "name": "Balcony_Cross_Straight",
+      "placementScale": [
+        1,
+        1
+      ],
+      "primitiveDraws": 1,
+      "reason": "干地独立横栏，只用实际连续的底座和上扶手两方体，不把看得见的中孔填成方块。",
+      "role": "solid-offpath",
+      "source": {
+        "archiveSha256": "1ba882b4db12cad92d6f56fa8e56378b89b02a3f69631ffefe5370b21dde1f60",
+        "author": "Quaternius",
+        "license": "CC0-1.0",
+        "licenseSha256": "ec6fd5004514cb0515a7dc1065f474644d31698861597b32e1745945ffec71de",
+        "publisher": "https://github.com/rrfdth2-sys/WindStars/releases/download/asset-quaternius-medieval-village-gltf-e60dea67c10f/WindStars_Quaternius_Medieval_Village_CC0_glTF.zip",
+        "sourceFiles": [
+          {
+            "bytes": 8856,
+            "sha256": "82388737bc03af86030ec4e569df62b14ace74c1767c2ee006dc7a1130abf2a3",
+            "uri": "Balcony_Cross_Straight.bin"
+          },
+          {
+            "bytes": 2082310,
+            "sha256": "a59f410b07a9bc5f0664df3ba7a2c1e37acffc7979795911f3fc8730ab60e33e",
+            "uri": "T_WoodTrim_BaseColor.png"
+          },
+          {
+            "bytes": 3596501,
+            "sha256": "5847623e4ed6c206e59f32d1718ee75dcb2b49a1d55ede7ef70a254739caf4a8",
+            "uri": "T_WoodTrim_Normal.png"
+          },
+          {
+            "bytes": 1697111,
+            "sha256": "e888464fd4199d458d8cf39e00fa07d56f8a0bcb658aa03b4a7c95d466ceefa3",
+            "uri": "T_WoodTrim_Roughness.png"
+          }
+        ],
+        "sourcePath": "glTF/Balcony_Cross_Straight.gltf",
+        "sourceSetSha256": "73f1cd93b8ec0d7073a5e98d1ddd3ea4faf4227ffe3a4dc3c7db71a46beed059",
+        "sourceSha256": "4a7f10317c672de0309fea51d1911e5df6d61b6c5ab08093389b8588cf8826c9"
+      },
+      "style": "村院静态围栏",
+      "textures": [
+        {
+          "path": "302b3c3e8cef812ac7aad35d13939119c94c819f8c20b826a2846e8034f84005.png",
+          "pixels": [
+            512,
+            512
+          ],
+          "policy": "reviewed role-preserving PBR",
+          "policyVersion": "windstars.e10b.textures.opaque-pbr.1",
+          "sourceBytes": 1697111,
+          "sourceChannelRanges": [
+            [
+              255,
+              255
+            ],
+            [
+              76,
+              255
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "sourceColorProfileSha256": null,
+          "sourcePixels": [
+            2048,
+            2048
+          ],
+          "sourceSha256": "e888464fd4199d458d8cf39e00fa07d56f8a0bcb658aa03b4a7c95d466ceefa3",
+          "targetChannelRanges": [
+            [
+              255,
+              255
+            ],
+            [
+              76,
+              255
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "textureRole": "metal-rough-linear"
+        },
+        {
+          "path": "5da72be26ffdfaabe94510da4fa4bfad469d480b167482b9c5497ea4874022f8.png",
+          "pixels": [
+            512,
+            512
+          ],
+          "policy": "reviewed role-preserving PBR",
+          "policyVersion": "windstars.e10b.textures.opaque-pbr.1",
+          "sourceBytes": 2082310,
+          "sourceColorProfileSha256": null,
+          "sourcePixels": [
+            2048,
+            2048
+          ],
+          "sourceSha256": "a59f410b07a9bc5f0664df3ba7a2c1e37acffc7979795911f3fc8730ab60e33e",
+          "textureRole": "albedo-srgb"
+        },
+        {
+          "normalMaxUnitError": 0.005907,
+          "normalMinBeforeRenormalization": 0.192557,
+          "path": "897d2c7b032c79f0fc46c488a937acaeb7e98b90fde48cffae1affa90ca6b4b6.png",
+          "pixels": [
+            512,
+            512
+          ],
+          "policy": "reviewed role-preserving PBR",
+          "policyVersion": "windstars.e10b.textures.opaque-pbr.1",
+          "sourceBytes": 3596501,
+          "sourceColorProfileSha256": null,
+          "sourceMedoidFallbackTexels": 0,
+          "sourcePixels": [
+            2048,
+            2048
+          ],
+          "sourceSha256": "5847623e4ed6c206e59f32d1718ee75dcb2b49a1d55ede7ef70a254739caf4a8",
+          "textureRole": "normal-linear",
+          "totalTexels": 262144
+        }
+      ],
+      "title": "村院交叉纹直栏",
+      "triangles": 132,
+      "layers": [
+        "L0"
+      ],
+      "approval": {
+        "scope": "只用在干燥 L0 新庭院地面的独立栏材，比例一；不覆盖旧路，不作桥、悬空防坠或承重零件。",
+        "desktopProofSha256": "e22769b17deefc334056f20d6940f415f8e35c9cde2ddea3784a2eaaa7cad55f",
+        "runtimeVersion": "e10b-approved.1",
+        "mapUse": "isolated fixture only",
+        "artDecision": "斜交木纹、底座与扶手在现有光影下清晰，可作低面数的村院独立分界。",
+        "textureProofSha256": "9716bc0e2dd2053077ba970e5c150c4f012562f48c4ebbd6c4cc51a9ff92a3ff",
+        "geometryProofSha256": "e9be12ea7f6ec0bced3c5dd2876c7811b09c95d9ed1f793acc4a24c5c95e2bdf"
+      }
+    },
+    {
+      "anchor": "ground",
+      "category": "建筑",
+      "colliders": [
+        {
+          "center": [
+            0,
+            0.105,
+            -0.948
+          ],
+          "shape": "box",
+          "size": [
+            2.1,
+            0.21,
+            0.202
+          ]
+        },
+        {
+          "center": [
+            0,
+            1.2045,
+            -0.97775
+          ],
+          "shape": "box",
+          "size": [
+            2.1,
+            0.036,
+            0.147
+          ]
+        },
+        {
+          "center": [
+            0.948,
+            0.105,
+            0
+          ],
+          "shape": "box",
+          "size": [
+            0.202,
+            0.21,
+            2.1
+          ]
+        },
+        {
+          "center": [
+            0.97775,
+            1.2045,
+            0
+          ],
+          "shape": "box",
+          "size": [
+            0.147,
+            0.036,
+            2.1
+          ]
+        }
+      ],
+      "dependencies": [
+        {
+          "bytes": 1937,
+          "path": "22f287c626c755c283b4a4a79c55a671d1d5d1ba91c3c3fc7e9ce20bcfec1506.gltf"
+        },
+        {
+          "bytes": 132935,
+          "path": "302b3c3e8cef812ac7aad35d13939119c94c819f8c20b826a2846e8034f84005.png"
+        },
+        {
+          "bytes": 228376,
+          "path": "5da72be26ffdfaabe94510da4fa4bfad469d480b167482b9c5497ea4874022f8.png"
+        },
+        {
+          "bytes": 263688,
+          "path": "897d2c7b032c79f0fc46c488a937acaeb7e98b90fde48cffae1affa90ca6b4b6.png"
+        },
+        {
+          "bytes": 17712,
+          "path": "e6cb9a01979aed4e7a688845e5f0b79cf9ce1d7520eec893a0a708583388ee90.bin"
+        }
+      ],
+      "dimensions": {
+        "max": [
+          1.052127,
+          1.229886,
+          1.052127
+        ],
+        "min": [
+          -1.052127,
+          0,
+          -1.052127
+        ],
+        "size": [
+          2.104254,
+          1.229887,
+          2.104254
+        ]
+      },
+      "fingerprint": "1dc5a290096bcc26e4d5a2be34fa335dfbc0d3552890015b8222a5e9adc72eba",
+      "gpuBaseTextureBytes": 3145728,
+      "id": "qtn:village:Balcony_Cross_Corner",
+      "lod": {
+        "far": 52,
+        "mode": "full-mesh",
+        "near": 24
+      },
+      "materials": [
+        "MI_WoodTrim"
+      ],
+      "model": {
+        "bytes": 1937,
+        "path": "22f287c626c755c283b4a4a79c55a671d1d5d1ba91c3c3fc7e9ce20bcfec1506.gltf"
+      },
+      "name": "Balcony_Cross_Corner",
+      "placementScale": [
+        1,
+        1
+      ],
+      "primitiveDraws": 1,
+      "reason": "两方向只用实物底座与上扶手，不填掉右角内腔；须在角内正常步行并留出开边。",
+      "role": "solid-offpath",
+      "source": {
+        "archiveSha256": "1ba882b4db12cad92d6f56fa8e56378b89b02a3f69631ffefe5370b21dde1f60",
+        "author": "Quaternius",
+        "license": "CC0-1.0",
+        "licenseSha256": "ec6fd5004514cb0515a7dc1065f474644d31698861597b32e1745945ffec71de",
+        "publisher": "https://github.com/rrfdth2-sys/WindStars/releases/download/asset-quaternius-medieval-village-gltf-e60dea67c10f/WindStars_Quaternius_Medieval_Village_CC0_glTF.zip",
+        "sourceFiles": [
+          {
+            "bytes": 17712,
+            "sha256": "e6cb9a01979aed4e7a688845e5f0b79cf9ce1d7520eec893a0a708583388ee90",
+            "uri": "Balcony_Cross_Corner.bin"
+          },
+          {
+            "bytes": 2082310,
+            "sha256": "a59f410b07a9bc5f0664df3ba7a2c1e37acffc7979795911f3fc8730ab60e33e",
+            "uri": "T_WoodTrim_BaseColor.png"
+          },
+          {
+            "bytes": 3596501,
+            "sha256": "5847623e4ed6c206e59f32d1718ee75dcb2b49a1d55ede7ef70a254739caf4a8",
+            "uri": "T_WoodTrim_Normal.png"
+          },
+          {
+            "bytes": 1697111,
+            "sha256": "e888464fd4199d458d8cf39e00fa07d56f8a0bcb658aa03b4a7c95d466ceefa3",
+            "uri": "T_WoodTrim_Roughness.png"
+          }
+        ],
+        "sourcePath": "glTF/Balcony_Cross_Corner.gltf",
+        "sourceSetSha256": "a02a2350afd2fe11a7c7e7cfa0382bc582f301a31a0855dd44dc90c9c72c3980",
+        "sourceSha256": "7029b4722a0565f1583c6018c1f0402f485ed56ae21a0a95e2107bb61609719d"
+      },
+      "style": "村院静态围栏",
+      "textures": [
+        {
+          "path": "302b3c3e8cef812ac7aad35d13939119c94c819f8c20b826a2846e8034f84005.png",
+          "pixels": [
+            512,
+            512
+          ],
+          "policy": "reviewed role-preserving PBR",
+          "policyVersion": "windstars.e10b.textures.opaque-pbr.1",
+          "sourceBytes": 1697111,
+          "sourceChannelRanges": [
+            [
+              255,
+              255
+            ],
+            [
+              76,
+              255
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "sourceColorProfileSha256": null,
+          "sourcePixels": [
+            2048,
+            2048
+          ],
+          "sourceSha256": "e888464fd4199d458d8cf39e00fa07d56f8a0bcb658aa03b4a7c95d466ceefa3",
+          "targetChannelRanges": [
+            [
+              255,
+              255
+            ],
+            [
+              76,
+              255
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "textureRole": "metal-rough-linear"
+        },
+        {
+          "path": "5da72be26ffdfaabe94510da4fa4bfad469d480b167482b9c5497ea4874022f8.png",
+          "pixels": [
+            512,
+            512
+          ],
+          "policy": "reviewed role-preserving PBR",
+          "policyVersion": "windstars.e10b.textures.opaque-pbr.1",
+          "sourceBytes": 2082310,
+          "sourceColorProfileSha256": null,
+          "sourcePixels": [
+            2048,
+            2048
+          ],
+          "sourceSha256": "a59f410b07a9bc5f0664df3ba7a2c1e37acffc7979795911f3fc8730ab60e33e",
+          "textureRole": "albedo-srgb"
+        },
+        {
+          "normalMaxUnitError": 0.005907,
+          "normalMinBeforeRenormalization": 0.192557,
+          "path": "897d2c7b032c79f0fc46c488a937acaeb7e98b90fde48cffae1affa90ca6b4b6.png",
+          "pixels": [
+            512,
+            512
+          ],
+          "policy": "reviewed role-preserving PBR",
+          "policyVersion": "windstars.e10b.textures.opaque-pbr.1",
+          "sourceBytes": 3596501,
+          "sourceColorProfileSha256": null,
+          "sourceMedoidFallbackTexels": 0,
+          "sourcePixels": [
+            2048,
+            2048
+          ],
+          "sourceSha256": "5847623e4ed6c206e59f32d1718ee75dcb2b49a1d55ede7ef70a254739caf4a8",
+          "textureRole": "normal-linear",
+          "totalTexels": 262144
+        }
+      ],
+      "title": "村院交叉纹折栏",
+      "triangles": 264,
+      "layers": [
+        "L0"
+      ],
+      "approval": {
+        "scope": "只用在干燥 L0 独立庭院角落，比例一，保留开边并离开原路；不作通用路缘/桥梁能力。",
+        "desktopProofSha256": "e22769b17deefc334056f20d6940f415f8e35c9cde2ddea3784a2eaaa7cad55f",
+        "runtimeVersion": "e10b-approved.1",
+        "mapUse": "isolated fixture only",
+        "artDecision": "转角与直栏的交叉纹一致，但实景保留内腔与两条开边；角色能在角内转身走出。",
+        "textureProofSha256": "9716bc0e2dd2053077ba970e5c150c4f012562f48c4ebbd6c4cc51a9ff92a3ff",
+        "geometryProofSha256": "e9be12ea7f6ec0bced3c5dd2876c7811b09c95d9ed1f793acc4a24c5c95e2bdf"
+      }
     }
   ]
 }
