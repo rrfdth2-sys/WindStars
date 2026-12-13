@@ -11,6 +11,9 @@ const folder = resolve(process.argv[2]);
 const report = JSON.parse(readFileSync(join(folder, "delivery.json")));
 const study = report.showcase.find((s) => s.study);
 assert(study);
+const labels={"echo-strata":/折光大矿厅/,"selenite-west-study":/辉晶洞窟/};
+const title=labels[study.id];
+assert(title,"add explicit expected entrance for new studies");
 console.log("PASS standalone assets", auditCore(join(folder, "web")));
 const proc = spawn("python3", ["Start.py", "--no-browser", "--port", "0"], {
   cwd: folder,
@@ -87,12 +90,12 @@ try {
     console.log("WebGL2", info);
     assert(info.noDebug && info.alive && info.session);
     assert.equal(info.guard, "untouched-player-marker");
-    assert.match(info.name, /折光大矿厅/);
+    assert.match(info.name, title);
   };
   await page.goto(url.href);
   await start();
   mkdirSync("v03-shots/s6", { recursive: true });
-  await page.screenshot({ path: "v03-shots/s6/web-entry.png" });
+  await page.screenshot({ path: study.id==="echo-strata" ? "v03-shots/s6/web-entry.png" : "v03-shots/s6/"+study.id+"-web-entry.png" });
   console.log(
     "PASS exact launcher / selected study; no debug; original save guard",
   );
