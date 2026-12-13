@@ -174,3 +174,8 @@ fd2c55d 上补充 src/main.ts 双肩位射线与近距离遮挡保护、src/natu
 - 基线：远端 feature/s2x-connected-network@68db6691db6324bb4cae04149b0cb4a4a49157a2 (Build 10)，树 6753fc3b2d2da0fbb36371ed99cfb9c653e48392。handoff/ai-resources@ed887664 的 CODEX_START_HERE / PROJECT_STATUS 仍记录 Build 8，未作为源码。独立 S3-E@1458b96d、E09@c77bd9bd 核对时未合并；未发现 C03 命名分支，不代写游泳、潜水或骨骼。原作衔接点是 traversal/swim.ts Water.current。
 - src/cartography/water/{network.json,schema,field,map}：八个水域，含同 XZ 多层隔离、实测地形/矿廊床面、流向、坡度、弯道、绕墩、风、入湖衰减及瀑布受水区。node tests/s4-field.mjs、tsc --noEmit 通过；原始结果 checks/s4/field.txt。当前仅数据和计算，尚非画面或交互验收。
 - CHROMIUM=/tmp/chromium OUT=../evidence/s4water/before node tests/s4-views.mjs：基线真实 WebGL 高画质固定机位六张，见 checks/s4/before.json 和 before.sha256。测试定位并非连续实走。其余 W02/W04–10 待测，Android NOT RUN。恢复从 src/art.ts 旧圆柱瀑布改造起，保持旧随机数序列及上升气流功能。不改发布渠道、内容协议或玩家数据。
+
+### 2026-12-13 · S4-W / 02 · 天空岛星雨悬瀑
+- 接 845d05fde214afb8f387fdf68151e83b820c88c4。移除原 36m 圆柱与螺旋线，保持随机序列、上升气流、角色控制、旧存档不动。浮泉→溪床→崖口→多股曲面与岩壁分束→雾滴和泡沫→下泄；重力飞行时间参数、简化岩体分流，不是全流体仿真。复用已审 qtn:nature:Rock_Medium_1、原场景、Rapier、风速和音频总线。
+- CHROMIUM=/tmp/chromium node tests/s4-falls.mjs 通过，checks/s4/falls.txt：射线击中岩体、四档预算 112/256/512/768、近/远 7452/600 三角形、遮挡低通 880 Hz、水下 490 Hz；仅滤波参数，未声学实录。四次真实 WebGL 高画质相机与 Build 10 同位，见 checks/s4/w02-cameras.json、w02.sha256。主机 tsc --noEmit PASS。
+- 恢复：在现有 60 Hz Adventure→Traversal Water.current→Rapier.move 接入 W04，后续水下光学、生态、洞穴、编辑器、回归与视频仍待做。Android NOT RUN。

@@ -40,6 +40,7 @@ import { Adventure } from "./game";
 import { initPhysics, Physics, step } from "./physics";
 import { valley } from "./valley";
 import { Grade, paintWorld } from "./render";
+import { falls } from "./water/falls";
 import { atmosphere } from "./sky";
 import { monuments, mesh, group, V, glow, gold, blur } from "./art";
 import { LAYERS, type Layer } from "./core/protocol";
@@ -141,6 +142,7 @@ async function boot() {
   if (book.data.visits.includes(gateId)) zone.unlock();
   const lod = scenery(scene, phys, assets.scenery.scene);
   bloom(scene);
+  const cascades=falls(scene,phys,assets.scenery.scene);
   batch(scene);
   paintWorld(scene, assets.paint);
   // Cull local lights and decorative effects independently of landmark silhouettes.
@@ -959,6 +961,7 @@ async function boot() {
       underground ? "mine" : world.inside(p) ? "inn" : "outside",
     );
     world.cavern(t, p, camera);
+    cascades.update(camera,p,quality,t);
     eco(camera.position.x, camera.position.z, quality);
     grass(camera.position.x, camera.position.z, quality);
     stars.forEach((m, i) => {
@@ -1016,6 +1019,7 @@ async function boot() {
         dt,
         hour,
         position: p,
+        waterfall: cascades.stats,
         indoor,
         speed: hypot(velocity.x, velocity.z),
         grounded: phys.grounded,
@@ -1154,6 +1158,7 @@ async function boot() {
   if (import.meta.env.DEV)
     Object.assign(window, {
       debug: {
+        cascades,
         route,
         simulate,
         world,

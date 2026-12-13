@@ -1,7 +1,6 @@
 import * as T from "three";
 import { PI, sin, cos, rand, height, islands, sites, ground } from "./land";
 import { blockers } from "./nature";
-import { time } from "./sky";
 export const V = T.Vector3;
 export function group(parent: T.Object3D, x = 0, y = 0, z = 0) {
   let o = new T.Group();
@@ -379,43 +378,9 @@ export function monuments(scene: T.Scene) {
   }
   for (let i = 0; i < 6; i++)
     pillar(summit, cos((i * PI) / 3) * 6, sin((i * PI) / 3) * 6, 5);
-  const fallMat = new T.ShaderMaterial({
-    transparent: true,
-    side: T.DoubleSide,
-    uniforms: { time },
-    vertexShader: `varying vec2 v;void main(){v=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
-    fragmentShader: `uniform float time;varying vec2 v;void main(){float a=sin(v.x*150.+sin(v.y*25.+time*4.))+sin(v.y*34.+time*5.+v.x*76.);gl_FragColor=vec4(.51+.19*a,.89+.09*a,1.,.68+.12*a);}`,
-  });
-  cyl(scene, fallMat, 28, 18, 3.8, 1.95, 2.68, 36, 36);
-  for (let i = 0; i < 24; i++)
-    glow(
-      scene,
-      28 + rand() * 7 - 3.5,
-      rand() * 2,
-      2 + rand() * 4,
-      5,
-      0xcbffff,
-      0.37,
-    );
-  const stream = group(scene, 28, 0, 6);
-  for (let j = 0; j < 12; j++) {
-    let a = (j * PI) / 6;
-    let p = Array.from({ length: 10 }, (_, i) => [
-      cos(a + i * 0.124) * 4,
-      i * 0.59,
-      sin(a + i * 0.124) * 4,
-    ]);
-    line(
-      stream,
-      new T.MeshBasicMaterial({
-        color: 0xabffff,
-        transparent: true,
-        opacity: 0.54,
-      }),
-      p,
-      0.045,
-    ).position.y = j * 3.5;
-  }
+  // The old cylinder and 24 random glows consumed three draws each.
+  // Keep every unrelated world decoration at its original seeded position.
+  for (let i = 0; i < 72; i++) rand();
   const markers = sites.map(([, x, z], i) => {
     let o = group(
       scene,
@@ -447,8 +412,6 @@ export function monuments(scene: T.Scene) {
     markers,
     animate(t: number, windDt = 0) {
       windTurn += windDt * 2.4;
-      stream.rotation.y = t;
-      stream.position.y = (t * 3) % 6;
       rotors.forEach((o) => (o.rotation.z = t * 0.38 + 0.64 + windTurn));
       gems.forEach((m) => {
         m.rotation.y = t;
