@@ -2,6 +2,9 @@
 
 ## 最新跨会话交接 · 2026-12-13（优先于下文历史）
 
+### 用户确认：G03/G04 冻结功能并统一接入星图工坊 · 2026-12-14（UTC+8）
+用户同意上一轮建议：保留 G03-R2 的辅助布置/质检与 G04 的八类场景配方，不再让 Gemini 反复增加功能或重写独立生成器；后续由 Codex 在真实星图工坊接口上统一收口。优先使用现有 Forge Project/Recipe、registry、validate/compile/scatter、实际地形/岩壳/水域及碰撞接口；先修复候选/正式路径隔离、未完成门禁拒绝、数据合同、真实支撑、幂等及局部生成，再逐类通过真实宿主验证。保留原交付包及现有有效成果，不把候选测试等同正式准入。该集成不阻塞当前安卓试玩与 E10-B 持续生产，不启动六元素或雪山 DLC。原包尚在会话附件、未入仓库；集成前需要将两个实际 ZIP 转给 Codex 或在候选位置入库并复验，禁止凭摘要重造。此次仅记录用户批准的方向，未派发任务、未修改运行时代码、未合并。
+ 
 ### G04 通用场景模板库接收与复验 · 2026-12-14（UTC+8）
 WindStars-G04-SceneTemplates.zip 22574 B，SHA256 `55d8e4b451de6c8b26dab483a579cc8badb6e8c8255e602cf28903f0846d3c93`，13文件CRC PASS。G04依赖未入库G03-R2；原两个ZIP直接合解后 node --test tests/g04/g04.test.mjs 0/5（测试fixture路径不匹配）。管理AI仅在隔离副本按测试要求重排原fixture到src/resources及src/cartography后5/5 PASS；再换入C04包内真实B12 E09数据和world.json，保留R2 E10合成样本（非最新真实M14表），5/5 PASS，CLI 8/8示例合同通过，146模型+浮岛/观景标记2=148新features，分别30/23/17/14/14/23/17/10；Node22.16.0，宿主渲染NOT RUN。保留八种场景配方、种子、密度、尺度、分层布置及参数化输入。
 正式接入阻塞：CLI与自带测试用正弦合成地形/地下高度，不能证明实际支撑、岩壳、水域、净空；真实S6-B studio/forge/spec.ts（blob 56a4d720842f5f2b5e930dbbd99d0573185aba52）Brush要求kind/x/z/radius/value，Route要求title/kind/nodes等，G04却输出id/at/delta及id/points/width，模板kind cliff/cave/shore/sky并非现有合法种类，atmosphere也非已证合同，不能直接导入。额外负例：distribution传非法字符串仍生成完全相同delta，部分groundSampler返回null（111次坐标未验证）仍passed=true且产25件；重复同配置+既有输出作base时0新增被判失败。CLI可在liveHostRender NOT RUN时按passed写文件。G04继承G03未集成风险，且新布置与Studio现有scatter有重叠。建议保留配方和意图，改为真实Forge Project/Recipe参数或薄编译适配，复用已有S6B_FORGE_RECIPES、registry、validate/compile/scatter与真实地形、保护水域及通路；合成输出标候选、严格缺数据门禁、参数有效性/幂等与局部重生成，实际宿主验收后才开放。无需再大规模重造工具。原G04/G03 ZIP保留对话附件，尚未入库、未建分支或派发、未修改游戏；不阻塞Android预览及既有S6-B/E10-B，S8/DLC仍暂缓。
