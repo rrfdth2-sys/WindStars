@@ -1,4 +1,7 @@
 # 风与群星之境 · V0.3 开发交接包
+
+> **V0.4.0 Build 11**：[集成验收、测试边界与恢复位置](docs/V040_FINAL_HANDOFF.md)。本文中的历史版本说明不作为本版发布步骤。
+
 日期：2026-12-12｜面向云端 Codex｜执行总入口
 
 请先阅读 `V03_MASTER_TASK.md`，再阅读 `specs/UPDATE_PROTOCOL.md`、`specs/manifest.example.json` 和 `specs/ACCEPTANCE.md`，按照优先级实际修改、构建和测试工程，而不是仅回复设计文档。
