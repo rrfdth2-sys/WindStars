@@ -1,3 +1,4 @@
+import { MotionSample } from "./animation/motion";
 import {depthRegion,pool} from "./world/strata";
 import * as T from "three";
 import type R from "@dimforge/rapier3d-compat";
@@ -20,6 +21,7 @@ type Foe = {
   metal: boolean;
 };
 export class Adventure {
+  motion = new MotionSample();
   p = new V();
   // Host owns abilities, energy, controls and the single Rapier world.
   traversal = new Traversal({...defaultConfig,characterHeight:1.72,flight:{...defaultConfig.flight,speed:17,boostSpeed:17,verticalSpeed:11,diveSpeed:17,accelTau:0.24,maxAccel:46},swim:{...defaultConfig.swim,diveAccel:24,floatSubmersion:0.37,enterAt:0.23,exitAt:0.15,speed:3.54,boostSpeed:3.54}});
@@ -120,6 +122,7 @@ export class Adventure {
     this.warp(0, ground(0, 115), 115, 0);
   }
   warp(x: number, y: number, z: number, yaw: number) {
+    this.motion = new MotionSample(yaw);
     this.p.set(x, y + 0.058, z);
     this.prev.copy(this.p);
     this.yaw = yaw;
@@ -604,6 +607,8 @@ export class Adventure {
       );
     }
     this.health = clamp(this.health + (this.inv < -5 ? h * 2 : 0), 0, 100);
+    this.motion.depth = waterRegion ? Math.max(0, waterRegion.surfaceY-p.y) : 0;
+    this.motion.observe(h,this.phys.relative,this.yaw,this.anim,this.phys.grounded && !this.swim && !this.fly,v.y,fall);
     walker.value.copy(p);
   }
 }

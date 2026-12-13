@@ -1,3 +1,6 @@
+import { MotionSample } from "./animation/motion";
+import { Pose } from "./animation/pose";
+import { GroundPose } from "./animation/ground";
 import * as T from "three";
 import type { GLTF } from "three/addons/loaders/GLTFLoader.js";
 import type { AnimationParams } from "./traversal";
@@ -14,15 +17,19 @@ export class Character {
   clips = new Map<string, T.AnimationAction>();
   state = "";
   last?: T.AnimationAction;
-  pelvis = 0;
+  private pose: Pose;
+  private ground = new GroundPose();
+  private sample?: MotionSample;
+  poseState = "idle";
   spread = 0;
   private wings = new WingRig(1); // Liora has one articulated root per wing.
   wingMode: WingMode = "folded";
   inertia = 0;
   impulse = 0;
-  locks = new Map<number, T.Vector3>();
+
   constructor(scene: T.Scene, file: GLTF, sun: T.DirectionalLight) {
     this.actor = file.scene;
+    this.pose = new Pose(this.actor);
     this.root.add(this.actor);
     scene.add(this.root);
     this.root.layers.set(1);
@@ -88,7 +95,7 @@ export class Character {
       this.clips.set(c.name, this.mix.clipAction(c));
   }
   bone(n: string) {
-    return this.actor.getObjectByName(n)!;
+    return this.pose.get(n);
   }
   update(
     dt: number,
@@ -97,12 +104,30 @@ export class Character {
     speed: number,
     phys: Physics,
     landed: boolean,
-    motion?: AnimationParams,
+    motion: AnimationParams | undefined,
+    sample: MotionSample,
+    alpha: number,
   ) {
+    this.pose.restore();
+    if (this.sample !== sample) {
+      this.sample = sample;
+      this.ground = new GroundPose();
+      this.mix.stopAllAction();
+      this.state = "";
+      this.last = undefined;
+      this.actor.rotation.set(0, 0, 0);
+      this.actor.position.setScalar(0);
+    }
+    this.poseState = action;
     let a = this.clips.get(action)!;
     if (!a) throw Error(action);
     if (action !== this.state) {
-      a.reset().play();
+      const startWeight = this.last
+        ? a.isScheduled()
+          ? a.weight
+          : 0
+        : 1;
+      a.reset().setEffectiveWeight(startWeight).play();
       if (
         [
           "jump",
@@ -123,26 +148,32 @@ export class Character {
         a.setLoop(T.LoopOnce, 1);
         a.clampWhenFinished = true;
       }
-      if (this.last)
-        this.last.crossFadeTo(
-          a,
-          action.startsWith("slash") ? 0.075 : 0.142,
-          false,
-        );
       this.last = a;
       this.state = action;
-      this.locks.clear();
     }
-    let pace = (
-      { walk: 2.1, run: 4.65, sprint: 8.7 } as Record<string, number>
-    )[action];
-    a.timeScale = pace ? clamp(speed / pace, 0.64, 1.39) : 1;
+    // Repeated transitions can interrupt one another. Keep a normalized
+    // blend across all active samples instead of restarting a pair of fades.
+    const k = 1 - Math.exp(-(action.startsWith("slash") ? 36 : 21) * dt);
+    for (const [name, clip] of this.clips) {
+      if (clip !== a && !clip.isScheduled()) continue;
+      const weight = T.MathUtils.lerp(clip.weight, Number(clip === a), k);
+      if (clip !== a && weight < 0.001) {
+        clip.stop();
+        continue;
+      }
+      clip.setEffectiveWeight(weight);
+      if (/^(walk|run|sprint)$/.test(name)) {
+        clip.timeScale = 0;
+        clip.time = sample.phase * clip.getClip().duration;
+      }
+    }
     // C02 advances stroke phase on the fixed step. Sample the existing GLB clip.
     if (action === "swim" && motion?.mode === "swim") {
       a.timeScale = 0;
       a.time = motion.strokePhase * a.getClip().duration;
     }
     this.mix.update(dt);
+    this.pose.sample();
     this.bone("eyes").scale.y =
       0.04 + 0.96 * clamp(Math.abs((t % 3.84) - 2.19) * 12);
     this.bone("blade").scale.setScalar(
@@ -221,59 +252,15 @@ export class Character {
         0.092 * sin(t * 3 + s),
       );
     }
-    const ground = landed && (!!pace || action === "idle");
-    let targets = [];
-    let lowest = 0;
-    for (const s of [-1, 1]) {
-      const foot = this.bone("foot" + s);
-      if (!ground) {
-        this.locks.delete(s);
-        continue;
-      }
-      const at = foot.getWorldPosition(new V()),
-        phase = a.time / a.getClip().duration;
-      const stance = !pace || s * cos(phase * Math.PI * 2) < -0.04;
-      if (!stance) {
-        this.locks.delete(s);
-        continue;
-      }
-      if (!this.locks.has(s) || this.locks.get(s)!.distanceTo(at) > 0.52)
-        this.locks.set(s, at.clone());
-      const point = this.locks.get(s)!.clone();
-      point.y = phys.surface(point.x, this.root.position.y, point.z) + 0.104;
-      lowest = Math.min(
-        lowest,
-        clamp(point.y - this.root.position.y - 0.106, -0.145, 0),
-      );
-      targets.push({ s, point, foot });
-    }
-    this.pelvis = damp(this.pelvis, lowest, 16, dt);
-    this.actor.position.y = this.pelvis;
-    for (const { s, point, foot } of targets) {
-      let thigh = this.bone("thigh" + s),
-        calf = this.bone("calf" + s);
-      const v = point
-        .clone()
-        .sub(thigh.getWorldPosition(new V()))
-        .applyAxisAngle(new V(0, 1, 0), -this.root.rotation.y);
-      let d = clamp(Math.hypot(v.y, v.z), 0.48, 0.837);
-      const knee = Math.acos(
-        clamp((d * d - 0.431 ** 2 - 0.405 ** 2) / (0.862 * 0.405), -1, 1),
-      );
-      const angle =
-        Math.atan2(-v.z, -v.y) + Math.asin((0.405 * Math.sin(knee)) / d);
-      const f = pace ? 0.76 : 0.96;
-      thigh.rotation.x += f * (angle - 0.074 - thigh.rotation.x);
-      calf.rotation.x += f * (-knee + 0.15 - calf.rotation.x);
-      const h = phys.surface(
-        point.x - 0.16 * sin(this.root.rotation.y),
-        point.y - 0.1,
-        point.z - 0.16 * cos(this.root.rotation.y),
-      );
-      foot.rotation.x =
-        clamp(Math.atan((h - point.y + 0.104) / 0.16), -0.59, 0.59) -
-        thigh.rotation.x -
-        calf.rotation.x;
-    }
+    this.ground.apply(
+      this.pose,
+      this.root,
+      phys,
+      sample,
+      action,
+      landed,
+      dt,
+      alpha,
+    );
   }
 }

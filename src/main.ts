@@ -945,6 +945,7 @@ async function boot() {
       phys,
       !air,
       game.traversalAnim,
+      game.motion, acc / step,
     );
     game.fx.draw(dialog.open ? 0 : dt, p, game.anim === "frost");
     zone.tick(t, dt);
@@ -1017,7 +1018,9 @@ async function boot() {
         hour,
         position: p,
         indoor,
-        speed: hypot(velocity.x, velocity.z),
+        speed: game.motion.speed,
+        stride: game.motion.span * .5,
+        relativeDistance: game.motion.speed * dt,
         grounded: phys.grounded,
         suppressSteps:
           air ||

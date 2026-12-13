@@ -9,6 +9,10 @@ const V = T.Vector3,
   C = R.ColliderDesc;
 export const initPhysics = () => R.init();
 export class Physics {
+  // Displacement in the support frame, before carrier transport is added.
+  relative = new V();
+  support?: import("./cartography/traffic").Carrier;
+  supportDelta = new V();
   carriers: import("./cartography/traffic").Carrier[] = [];
   world = new R.World({ x: 0, y: -9.81, z: 0 });
   body = this.world.createRigidBody(R.RigidBodyDesc.kinematicPositionBased());
@@ -274,11 +278,15 @@ export class Physics {
       if (vel.y > 0 && y >= 1.06 && ferry.line && ferry.line.kind !== "boat")
         vel.y = 0;
     }
+    this.relative.copy(d);
+    this.support = riding || held ? ferry : undefined;
+    this.supportDelta.setScalar(0);
     for (const c of this.carriers) {
       const next =
         c.cableStatus?.doors === "closing" ? p.clone().add(d) : undefined;
       const carry = c.advance(p, (!!riding || held) && c === ferry, next);
       if (carry) {
+        this.supportDelta.copy(carry);
         d.x += carry.x;
         d.y += carry.y;
         d.z += carry.z;

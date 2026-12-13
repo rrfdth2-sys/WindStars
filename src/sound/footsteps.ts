@@ -14,8 +14,8 @@ export class Footsteps {
     const moved=Math.hypot(f.position.x-prior.x,f.position.z-prior.z);
     // Reject teleport and large discontinuities; speed is a consistency bound.
     if(moved>Math.max(0.5,speed*dt*1.8+0.15)){this.distance=0;return null;}
-    this.distance+=moved;
-    const stride=Math.min(1.35,0.68+speed*0.075);
+    this.distance+=f.relativeDistance??moved;
+    const stride=f.stride??Math.min(1.35,0.68+speed*0.075);
     if(this.distance<stride)return null;
     this.distance%=stride;
     return f.surface;
