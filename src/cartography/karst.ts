@@ -3,7 +3,8 @@
 // module headlessly; no Three.js, DOM, collision world or timers here.
 import { cellAt } from "./cells";
 import { fitMine } from "./mine-kit";
-import { footprintAt } from "./geology";
+import { footprintAt, walkingBand } from "./geology";
+import { wallMount } from "./wall-mount";
 import type { Bed, Study } from "./geology";
 import type { Feature } from "./layout";
 export type Cell = NonNullable<ReturnType<typeof cellAt>>;
@@ -63,7 +64,7 @@ export type Seep = {
 };
 export type Gem = { at: V; color: number; r: number };
 export function shapeRock(plan: Study, models: Feature[] = []) {
-  const { seed, keep } = plan;
+  const { seed, keep, preserveLegacy } = plan;
   const beds = new Map(plan.beds.map((b) => [b.target, b]));
   const own = (cell: Cell) => beds.get(cell.id);
   const current = (x: number, z: number) => {
@@ -216,6 +217,24 @@ export function shapeRock(plan: Study, models: Feature[] = []) {
     // The inward limit prevents neighboring corners of a metre-square
     // from folding over one another at a dead end.
     const w = u * v === 0 ? thickness : min(0.49, thickness);
+    if (preserveLegacy) {
+      // Preserve the entire old capsule-swept envelope, not just the tested
+      // points. All lower strata recede outwards; use an explicit junction
+      // at walkingBand so interpolation cannot tilt into the safety band.
+      // At corner joins the incident-cell normal points out of the grid.
+      const seam = 5;
+      const bridge = rows[seam];
+      if (i <= seam) {
+        const rise = i === seam ? walkingBand : walkingBand * t / bridge;
+        const relief = i === seam ? 0 : weight * (0.024 + 0.085 * k) * sin(Math.PI * r / bridge);
+        return [x - u * relief, y + rise, z - v * relief];
+      }
+      return [
+        x + weight * u * w - v * drift,
+        y + walkingBand + (h - walkingBand) * (t - bridge) / (1 - bridge),
+        z + weight * v * w + u * drift,
+      ];
+    }
     return [
       x + weight * u * w - v * drift,
       y + t * h,
@@ -504,18 +523,22 @@ export function shapeRock(plan: Study, models: Feature[] = []) {
     )
       return;
     const pile = noise(x * 0.39 - 2.9, z * 0.33 + 8.9, seed + 201);
+    const wallHeight = min(p.roof[1], q.roof[1]) - y;
+    const shaftBand = preserveLegacy ? walkingBand + 0.15 : 0;
+    const safeHeight = (h: number) => preserveLegacy
+      ? min(h, max(0.1, wallHeight - shaftBand - 0.05)) : h;
     const salt = (u * 1024 + v) * 17;
     if (hash(u, v, seed + 191) < bed.relief * (0.16 + pile * 0.51)) {
       const k = hash(u, v, seed + 192);
       skerry(
         x - dx * 0.33,
-        y,
+        y + shaftBand,
         z - dz * 0.33,
         dx,
         dz,
         0.45 + k * 0.57,
         0.31 + pile * 0.39,
-        0.36 + 1.08 * k * (0.46 + pile),
+        safeHeight(0.36 + 1.08 * k * (0.46 + pile)),
         bed,
         salt,
       );
@@ -523,13 +546,13 @@ export function shapeRock(plan: Study, models: Feature[] = []) {
         const side = (pile > 0.46 ? 1 : -1) * (0.31 + k * 0.23);
         skerry(
           x - dx * 0.67 + dz * side,
-          y,
+          y + shaftBand,
           z - dz * 0.67 - dx * side,
           dx,
           dz,
           0.25 + k * 0.22,
           0.23 + pile * 0.23,
-          0.13 + 0.29 * pile,
+          safeHeight(0.13 + 0.29 * pile),
           bed,
           salt + 1,
         );
@@ -540,10 +563,13 @@ export function shapeRock(plan: Study, models: Feature[] = []) {
       hash(u, v, seed + 80) > (0.19 + 0.14 * pile) * bed.clusters
     )
       return;
-    const n = hash(u, v, seed + 9),
-      tall = (bed.preset === "crystal" ? 1.9 : 1.07) * (0.6 + n * 0.56);
+    const n = hash(u, v, seed + 9);
+    let tall = (bed.preset === "crystal" ? 1.9 : 1.07) * (0.6 + n * 0.56);
     const elevated = hash(u, v, seed + 79) > 0.63;
-    const py = y + (elevated ? 1.16 : 0.24) + hash(u, v, seed + 29) * 0.84;
+    const py = preserveLegacy
+      ? y + walkingBand + 0.40 + hash(u, v, seed + 29) * min(0.65, max(0, wallHeight - 3.1))
+      : y + (elevated ? 1.16 : 0.24) + hash(u, v, seed + 29) * 0.84;
+    if (preserveLegacy) tall = min(tall, max(0.30, wallHeight - (py-y) + 0.15));
     const k = 2 + floor(4 * hash(u, v, seed + 39));
     for (let i = 0; i < k; i++) {
       const s = i === 0 ? 1 : 0.39 + 0.37 * hash(u, v, seed + 56 + i),
@@ -592,7 +618,36 @@ export function shapeRock(plan: Study, models: Feature[] = []) {
         }
       }
   }
+  // Existing collection props keep their proper box colliders. When lifted,
+  // the approved rocks and crates sit on surveyed stone brackets; no foyer
+  // model is made transparently non-solid to pass the compatibility check.
+  function shelf(f: Feature) {
+    if (f.kind !== "model" || !f.solid) return;
+    const [x, y, z] = f.points[0];
+    const c = cellAt(x, z);
+    if (!c || !own(c)) return;
+    const anchor = wallMount(x,z, (cell) => !!own(cell));
+    if (!anchor || y - c.floor(x,z) < walkingBand + 0.19) return;
+    const { dx, dz, distance } = anchor;
+    const bed = own(c)!;
+    const width = Math.min(0.81, Math.max(0.38, (f.scale ?? 1) * 1.5));
+    const rock = (u: number, v: number, h: number) => [x + u*dx + v*dz, y+h, z + u*dz - v*dx];
+    const front = -width, back = distance + 0.30;
+    const bank = [
+      rock(front, -width * .72, -.025),
+      rock(front * .94, width, -.013),
+      rock(back, width * .65, .021),
+      rock(back, -width, .012),
+      rock(front * .29, -width * .48, -.16),
+      rock(front * .15, width * .59, -.21),
+      rock(back, width * .52, -.20),
+      rock(back, -width * .74, -.23),
+    ];
+    for (const face of [[0,1,2,3],[4,7,6,5],[0,4,5,1],[1,5,6,2],[2,6,7,3],[3,7,4,0]])
+      patch(face.map((i)=>bank[i]),bed,1,0.92);
+  }
   function finish() {
+    if (preserveLegacy) for (const f of models) shelf(f);
     for (const f of plan.fittings ?? []) {
       const c = cellAt(...f.at)!,
         bed = own(c)!;
@@ -620,7 +675,7 @@ export function shapeRock(plan: Study, models: Feature[] = []) {
         ore: (at, d, r, i) => {
           spindle(at, d, r, bed, false, seed + i);
         },
-      });
+      }, preserveLegacy);
       if (f.kind === "brace") stats.braces++;
       else stats.sidings++;
     }

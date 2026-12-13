@@ -34,3 +34,40 @@ node tests/s6b-survey.mjs ../windstars-s6 .studio-build/frozen-compiled/district
   含 932 格心与 8410 个非格心点。它不是运行时输入。
 - 冻结基线 `checks/s6b/baseline.json`；本次冻结的实录 `checks/s6b/blocked-strict.txt`，
   原有 233 点表仍在 `checks/s6/pilot/blocked.json`。
+
+## 原位保护候选 · 折光矿脉单区
+
+`studio/examples/s6b-echo-recipe.json` 在旧 S6 同一范围、同一试走入口、同一编号上选择
+`preserveLegacy: true`。不改任何地图拓扑或存档读取。较低岩层向外削，不入侵整个旧
+行走截面；2.23 m 处加入衔接层，较高岩壁、岩层和钟乳石保留立体变化。突出石脚和矿晶
+抬到该截面上方。原来 9 块有物理岩石、1 个有物理木箱仍可碰撞，以护壁岩台支撑，
+矿蕨仍是原来已审核的无碰撞植栽；矿轨嵌入原有齐平地板的材质层，保留真实照明下的
+双轨与枕木。另有真实三维高位承梁、矿灯和装载车（不是新交通线路，也不在低位隐形
+碰撞）。原研究样板不变，候选亦不默认启用。无 E10 未准入资源。
+
+```sh
+node tools/forge.mjs cave studio/examples/jade-valley.json studio/examples/s6b-echo-recipe.json .studio-build/compat-work.json
+node tools/forge.mjs generate .studio-build/compat-work.json .studio-build/compat-dist
+WS_INDEPENDENT_FIXTURE=/path/to/independent.json node tests/s6b-survey.mjs ../windstars-s6 .studio-build/frozen-compiled/districts.json .studio-build/compat-dist/districts.json .studio-build/compat-report.json
+node tests/s6-contact.mjs .studio-build/compat-dist/districts.json
+node tests/s6b-timing.mjs .studio-build/compat-work.json
+```
+
+首个候选 districts 紧凑 SHA256 `628bfb133ba767af555b78b587c1c5da5d04a66e0b33bc35f165c76ed779067d`。
+独立复核真实游戏中 932 格心和 8,410 条独立偏移夹具均通过 1 mm 的门禁，坐标、区域、
+层级及二次恢复均不变。实体与矿壳使用同一生成器；实际 GPU / WASM 共 32,046 三角面
+逐面吻合，960 块地面各两面，中心线及两侧 ±68 cm 实测。详见本仓 `checks/s6b`。
+这一批不扩区、不变更内容更新权限、不交付 Android。其他加严验证、全路线回归和原位
+门禁阶段的最终复核随后独立记录。
+
+### 计量
+
+在共享 Linux x64 主机 Node 24.24.0，就绪依赖后，同进程预热一次、每次重新建编译器，
+21 次中位：折光试样工作台区编译 wall 3.959 ms / CPU 5.948 ms；从同一数据生成完整
+矿岩碰撞/渲染壳 wall 77.215 ms / CPU 52.962 ms。独立 CLI 启动+生成+写结果实耗
+0.723 s（user 0.865 s / sys 0.155 s，含栖灯谷）。机器多任务共用，核时可能高于墙时，
+不是手机帧率。旧冻结基线浏览器 QA 45.126 s（user 8.408 s / sys 1.847 s），不混入
+编译速度。人工式工程数据调整只有两个既有模板高度（均抬 2.62 m），10 个模型随模板
+准确重定位，零玩家坐标补丁、零专用地图运行时。2026-12-13 14:48–14:52 UTC 首次约
+4–5 分钟用于断点准备、冷测夹具设计及候选代码/两处工位调整；同时有后台 QA，非
+独占人工工时。启动资源修复和纯浏览器回归不计作工位制作。

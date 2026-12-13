@@ -5,7 +5,8 @@ import {
   type Feature,
 } from "../../src/cartography/layout";
 import { cellAt } from "../../src/cartography/cells";
-import { footprintAt } from "../../src/cartography/geology";
+import { footprintAt, walkingBand } from "../../src/cartography/geology";
+import { wallMount } from "../../src/cartography/wall-mount";
 import { distance, isBridge, onSpan, track } from "../../src/cartography/paths";
 import { within, type District } from "../../src/cartography/region";
 import { sites, reserved } from "../../src/land";
@@ -127,14 +128,23 @@ export function inspectArea(
       issue("OUTSIDE", o.id, "碰撞范围超出区域", o.at);
     if (d.caveStudy) {
       const cell = cellAt(x, z);
+      const m = features.find((f) => f.id === o.id);
+      const mount = d.caveStudy.preserveLegacy && m?.solid;
+      const asset = m?.model ? requireApproved(m.model) : undefined;
+      const s = m?.scale ?? 1;
       if (
         !cell ||
         !d.caveStudy.beds.some((b) => b.target === cell.id) ||
         l !== cell.layer ||
-        Math.abs(cell.floor(x, z) - y) > 0.14
+        (mount
+          ? !asset ||
+            y < cell.floor(x,z) + walkingBand + 0.24 ||
+            y + asset.origin[1] * s < cell.floor(x, z) + walkingBand + 0.06 ||
+            !wallMount(x,z, (side) => d.caveStudy!.beds.some((b)=>b.target === side.id)) ||
+            y + (asset.origin[1] + asset.size[1]) * s > cell.floor(x, z) + cell.height - 0.04
+          : Math.abs(cell.floor(x, z) - y) > 0.14)
       )
-        issue("STUDY_BED", o.id, "模型不在被选中矿道的地面", o.at);
-      const m = features.find((f) => f.id === o.id);
+        issue("STUDY_BED", o.id, mount ? "原位保护模式的实体模型必须挂在净空带上方" : "模型不在被选中矿道的地面", o.at);
       if (
         !m ||
         m.kind !== "model" ||

@@ -47,6 +47,7 @@ export type StudyInput = {
   beds: (Pick<Bed, "target" | "preset"> & Partial<Bed>)[];
   keep?: Study["keep"];
   fittings?: Study["fittings"];
+  preserveLegacy?: true;
 };
 function shape(x: object, names: string) {
   check(
@@ -60,7 +61,8 @@ function shape(x: object, names: string) {
 export function geology(a: Area): Study | undefined {
   const g = a.caveStudy;
   if (g === undefined) return;
-  shape(g, "beds keep fittings");
+  shape(g, "beds keep fittings preserveLegacy");
+  check(g.preserveLegacy === undefined || g.preserveLegacy === true, "原位净空保护值无效");
   check(
     Array.isArray(g.beds) && g.beds.length >= 1 && g.beds.length <= 12,
     "需选择 1…12 条原始通道",
@@ -228,5 +230,9 @@ export function geology(a: Area): Study | undefined {
       posts.push([u, v, r, f.id]);
     }
   }
-  return { seed: a.seed, beds, keep, ...(fittings.length ? { fittings } : {}) };
+  return {
+    seed: a.seed, beds, keep,
+    ...(fittings.length ? { fittings } : {}),
+    ...(g.preserveLegacy ? { preserveLegacy: true as const } : {}),
+  };
 }

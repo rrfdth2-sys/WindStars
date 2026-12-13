@@ -27,9 +27,13 @@ export function footprintAt(r: Fitting) {
     offsetAt(r, r.span * (i / Math.ceil(r.span * 2) - 0.5), 0),
   );
 }
+// Player-certified vertical band. Geometry may not project into the old
+// tunnel footprint below this height; never encode saved player positions.
+export const walkingBand = 2.23;
 export type Study = {
   seed: number;
   beds: Bed[];
+  preserveLegacy?: true;
   fittings?: Fitting[];
   // Surveyed clearance cylinders for old columns, lintels and hanging relics.
   keep: [number, number, number][];

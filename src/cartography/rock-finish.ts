@@ -50,9 +50,18 @@ export function mountRock(
     flatShading: true,
   });
   stone.name = "calcite-schist";
-  stone.customProgramCacheKey = () => "host-karst-a";
+  // Steel guides are cast into the floor, not raised over the surveyed
+  // feet. This is surface finish only; the existing floor still supplies
+  // its exact 3D ray and collision surface. The raised side shuttle is
+  // separate, actual 3D geometry in the same survey shell.
+  const guides = plan.preserveLegacy
+    ? (plan.fittings ?? []).filter((f) => f.kind === "siding")
+      .map((f) => new T.Vector4(f.at[0], f.at[1], f.span, f.along === "z" ? 1 : 0))
+    : [];
+  stone.customProgramCacheKey = () => "host-karst-a" + (guides.length ? "-guide-" + guides.length : "");
   stone.onBeforeCompile = (s) => {
     s.uniforms.seepClock = time;
+    if (guides.length) s.uniforms.mineGuides = { value: guides };
     const vary = "varying vec3 unitAt, geodeLight; varying vec2 rockClass;\n";
     s.vertexShader =
       vary +
@@ -63,6 +72,7 @@ export function mountRock(
       );
     s.fragmentShader =
       vary +
+      (guides.length ? `uniform vec4 mineGuides[${guides.length}];` : "") +
       `
    uniform float seepClock;
    float veinHash(vec2 p){
@@ -99,6 +109,23 @@ export function mountRock(
      float fractures=1.-smoothstep(.006,.026,abs(bedding(p0.xz*1.34+grit*.17)-.5));
      diffuseColor.rgb*=mix(vec3(.53,.59,.71),vec3(1.34,1.15,.96),pool)*(.55+grit*.83)-.21*fractures;
      diffuseColor.rgb+=vec3(.04,.028,.019)*step(.79,grit);
+     ${guides.length ? `
+     for(int j=0;j<${guides.length};j++){
+       vec4 course=mineGuides[j];
+       vec2 av=p0.xz-course.xy;
+       vec2 st=course.w<.5?av:vec2(av.y,-av.x);
+       float aa=clamp(.008+max(fwidth(st.x),fwidth(st.y)),.01,.075);
+       float span=1.-smoothstep(course.z*.5-aa,course.z*.5+aa,abs(st.x));
+       float ties=(1.-smoothstep(.072-aa,.072+aa,abs(fract(st.x/.68+.5)-.5)*.68))
+            *(1.-smoothstep(.68-aa,.68+aa,abs(st.y)));
+       float groove=abs(abs(st.y)-.425);
+       float bevel=1.-smoothstep(.05-aa,.05+aa,groove);
+       float tread=1.-smoothstep(.018-aa,.018+aa,groove);
+       diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.119,.066,.048)*(.7+grit*.65),span*ties*.9);
+       diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.047,.046,.055),span*bevel*.90);
+       diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.39,.24,.125)*(.72+grit*.46),span*tread*.94);
+     }` : ""}
+
    }else if(rockClass.x>4.5 && rockClass.x<5.5){
      float grain=bedding(vec2(dot(p0.xz,vec2(22.,12.)),2.*p0.y+drift*1.5));
      diffuseColor.rgb*=.56+.91*grain;

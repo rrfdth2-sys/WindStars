@@ -1,17 +1,24 @@
 // Parametric, static mine fittings. Coordinates come from the authoring
 // record. No scene, physics object or asset loader lives in this generator.
-import { offsetAt, type Fitting, type Bed } from "./geology";
+import { offsetAt, walkingBand, type Fitting, type Bed } from "./geology";
 type P = number[];
 type Writer = {
   face: (p: P[], tag: number, tint: number) => void;
   glow: (at: P, color: number, r: number) => void;
   ore: (at: P, d: P, r: number, index: number) => void;
 };
-export function fitMine(f: Fitting, base: number, bed: Bed, out: Writer) {
+export function fitMine(
+  f: Fitting, base: number, bed: Bed, out: Writer, preserveLegacy = false,
+) {
   const { span } = f;
   function point(u: number, v: number, h: number) {
     const [x, z] = offsetAt(f, u, v);
-    return [x, base + h, z];
+    const y = !preserveLegacy
+      ? h
+      : f.kind === "brace"
+        ? walkingBand + 0.19 + h * 0.31
+        : walkingBand + 0.31 + h * 0.68;
+    return [x, base + y, z];
   }
   // local longitudinal s, right a, vertical h. A raised or pitched course
   // is a single closed prism; emit vertex pairs, never an invisible box.
@@ -122,6 +129,17 @@ export function fitMine(f: Fitting, base: number, bed: Bed, out: Writer) {
     course(0, v, 0.112, span, 0.097, 0.027, brass);
     for (const side of [-1, 1])
       course(side * (span * 0.5 - 0.13), v, 0.2, 0.21, 0.23, 0.36, heart);
+  }
+  if (preserveLegacy) {
+    // At floor level the original flat rock carries embedded guide rails
+    // (material only). The real parked hopper is on a separate loading
+    // gallery. Beam cheeks rise to the vault, leaving an open walk below.
+    course(0, 0, -0.117, span + 0.15, 1.55, 0.20, timber);
+    for (const side of [-1, 1]) {
+      course(0, side * 0.76, -0.17, span + 0.27, 0.15, 0.23, edge);
+      for (const s of [-span * 0.42, span * 0.42])
+        course(s, side * 0.70, 0.98, 0.16, 0.17, 2.34, iron);
+    }
   }
   const ties = Math.max(6, Math.round(span / 0.68));
   for (let i = 0; i < ties; i++)
