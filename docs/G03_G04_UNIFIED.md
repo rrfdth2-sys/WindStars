@@ -74,13 +74,13 @@ node tests/studio-scenes-game.mjs .studio-build/g04
 
 | 样板 | 连续物理步 | 真地形足迹 | 隔离重开差 | 静态整组 / 实玩重开墙时 |
 | --- | ---: | ---: | ---: | ---: |
-| g04-forest | 404 | 29 | 1.335 mm | undefined ms / 60.1 s |
-| g04-canyon | 407 | 16 | 1.253 mm | undefined ms / 65.2 s |
-| g04-cave | 187 | 0 | 0.084 mm | undefined ms / 38.5 s |
-| g04-mine | 187 | 0 | 0.000 mm | undefined ms / 32.2 s |
-| g04-ruins | 383 | 17 | 0.222 mm | undefined ms / 64.2 s |
-| g04-river | 362 | 16 | 0.835 mm | undefined ms / 56.1 s |
-| g04-village | 431 | 13 | 1.713 mm | undefined ms / 65.6 s |
-| g04-sky | 181 | 0 | 0.511 mm | undefined ms / 73.9 s |
+| g04-forest | 404 | 29 | 1.335 mm | 48 ms / 60.1 s |
+| g04-canyon | 407 | 16 | 1.253 mm | 31 ms / 65.2 s |
+| g04-cave | 187 | 0 | 0.084 mm | 66 ms / 38.5 s |
+| g04-mine | 187 | 0 | 0.000 mm | 24 ms / 32.2 s |
+| g04-ruins | 383 | 17 | 0.222 mm | 21 ms / 64.2 s |
+| g04-river | 362 | 16 | 0.835 mm | 13 ms / 56.1 s |
+| g04-village | 431 | 13 | 1.713 mm | 33 ms / 65.6 s |
+| g04-sky | 181 | 0 | 0.511 mm | 9 ms / 73.9 s |
 
 G03 原件样例：26 个模型的地表探针全部已校验、98 步本样板移动，标签页重开 1.811 mm，旧槽未改。
