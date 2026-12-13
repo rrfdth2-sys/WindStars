@@ -10,6 +10,7 @@ const steps: Record<Surface, [number, number, number]> = {
 };
 let footFilter: BiquadFilterNode, sprayFilter: BiquadFilterNode;
 
+let lastDrip = -1;
 let ctx: AudioContext,
   out: GainNode,
   streams: GainNode[] = [],
@@ -91,6 +92,14 @@ export function sound(frame: AudioFrame, volume: number) {
   targets.forEach((gain, i) => {
     if (i !== 3) streams[i].gain.setTargetAtTime(gain, t, 0.31);
   });
+  // Two short filtered-sounding pitches from the existing audio graph.
+  // Impact is host-driven; the cooldown prevents coincident drips stacking.
+  if (volume>0 && frame.drip && frame.drip>.04 && t-lastDrip>.46){
+    lastDrip=t;
+    const k=Math.min(1,frame.drip);
+    note(690+80*k,.105,.041*k,1.56);
+    note(1140,.24,.016*k,.89,.079);
+  }
   const step = cadence.update(frame);
   if (step) {
     const [frequency, gain, duration] = steps[step];

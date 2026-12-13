@@ -55,6 +55,7 @@ export class WorldCore {
   places: Place[] = [];
   private structures: Place[] = [];
   readonly ferry: ReturnType<typeof skyPass>;
+  readonly drip: ReturnType<typeof excavation>;
   readonly cavern: ReturnType<typeof caverns>;
   origins = new Map<string, T.Vector3>();
   points: Point[] = [];
@@ -132,7 +133,7 @@ export class WorldCore {
       }
     this.ferry = skyPass(scene, phys, hall);
     connections(scene, phys);
-    excavation(scene, phys);
+    this.drip = excavation(scene, phys);
     galleries(scene, phys);
     skyways(scene, phys, regions);
     this.cavern = caverns(scene, phys, collection);
