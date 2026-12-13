@@ -1,0 +1,201 @@
+{
+  "kind": "windstars.world-v2.region",
+  "identity": {
+    "zoneId": "windstars.fiction-reed-gate",
+    "layer": "L0",
+    "ix": 1,
+    "iz": 2,
+    "band": 0,
+    "boundsMm": [
+      [
+        64000,
+        -8000,
+        128000
+      ],
+      [
+        128000,
+        52000,
+        192000
+      ]
+    ],
+    "originMm": [
+      64000,
+      0,
+      128000
+    ]
+  },
+  "title": "芦岸试验门（合成示例）",
+  "anchors": [
+    {
+      "id": "windstars.fiction-reed-gate.entry.north-mouth",
+      "layer": "L0",
+      "localMm": [
+        14000,
+        3000,
+        15000
+      ]
+    },
+    {
+      "id": "windstars.fiction-reed-gate.entry.dock",
+      "layer": "L0",
+      "localMm": [
+        48000,
+        7000,
+        59000
+      ]
+    }
+  ],
+  "returnAnchor": "windstars.fiction-reed-gate.entry.north-mouth",
+  "seams": [
+    {
+      "id": "windstars.fiction-reed-gate.seam.east",
+      "neighbor": {
+        "zoneId": "windstars.fiction-reed-east",
+        "layer": "L0",
+        "ix": 2,
+        "iz": 2,
+        "band": 0
+      },
+      "counterpart": "windstars.fiction-reed-east.seam.west",
+      "kind": "terrain",
+      "proof": {
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "bytes": 456
+      },
+      "exit": "windstars.fiction-reed-gate.entry.dock"
+    }
+  ],
+  "components": [
+    {
+      "kind": "terrain",
+      "id": "windstars.fiction-reed-gate.surface",
+      "heights": {
+        "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "bytes": 8450
+      },
+      "tints": {
+        "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "bytes": 1409
+      },
+      "cutMask": {
+        "sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "bytes": 512
+      },
+      "samples": [
+        65,
+        65
+      ],
+      "stepMm": 1000,
+      "edgeKeys": [
+        "windstars.fiction-reed-gate.seam.east"
+      ]
+    },
+    {
+      "kind": "cavern",
+      "id": "windstars.fiction-reed-gate.arch",
+      "solid": {
+        "sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "bytes": 26343
+      },
+      "collision": {
+        "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "bytes": 18874
+      },
+      "exits": [
+        "windstars.fiction-reed-gate.entry.north-mouth"
+      ],
+      "geometryRev": "2222222222222222222222222222222222222222222222222222222222222222"
+    },
+    {
+      "kind": "building",
+      "id": "windstars.fiction-reed-gate.arch-roof",
+      "placement": {
+        "id": "windstars.fiction-reed-gate.prop.lamp",
+        "assetId": "qtn:nature:Rock_Medium_3",
+        "profileSha": "3333333333333333333333333333333333333333333333333333333333333333",
+        "localMm": [
+          15000,
+          3215,
+          16000
+        ],
+        "yawMilliRadians": 451,
+        "scalePermille": 850,
+        "style": "stock",
+        "collider": "approved-box"
+      },
+      "doors": [],
+      "navigation": "none"
+    },
+    {
+      "kind": "transport",
+      "id": "windstars.fiction-reed-gate.line.lift",
+      "style": "lift",
+      "lineMm": [
+        [
+          48000,
+          7000,
+          59000
+        ],
+        [
+          48000,
+          -6100,
+          59000
+        ]
+      ],
+      "stops": [
+        "windstars.fiction-reed-gate.entry.dock",
+        "windstars.fiction-reed-depth.entry.dock"
+      ],
+      "requiredResident": [
+        {
+          "zoneId": "windstars.fiction-reed-gate",
+          "layer": "L0",
+          "ix": 1,
+          "iz": 2,
+          "band": 0
+        },
+        {
+          "zoneId": "windstars.fiction-reed-depth",
+          "layer": "L-1",
+          "ix": 1,
+          "iz": 2,
+          "band": 0
+        }
+      ],
+      "safeStops": [
+        "windstars.fiction-reed-gate.entry.dock",
+        "windstars.fiction-reed-depth.entry.dock"
+      ]
+    },
+    {
+      "kind": "water",
+      "id": "windstars.fiction-reed-gate.creek",
+      "data": {
+        "sha256": "4444444444444444444444444444444444444444444444444444444444444444",
+        "bytes": 1700
+      },
+      "bedOwner": "windstars.fiction-reed-gate.surface",
+      "geometryRev": "2222222222222222222222222222222222222222222222222222222222222222",
+      "exitIds": [
+        "windstars.fiction-reed-gate.entry.north-mouth"
+      ]
+    },
+    {
+      "kind": "ecology",
+      "id": "windstars.fiction-reed-gate.habitat",
+      "seed": 457620,
+      "ownerWater": "windstars.fiction-reed-gate.creek",
+      "stock": {
+        "sha256": "5555555555555555555555555555555555555555555555555555555555555555",
+        "bytes": 3212
+      },
+      "densityPermille": 800
+    }
+  ],
+  "budget": {
+    "nearTriangles": 11000,
+    "colliders": 21,
+    "gpuBytes": 16777216,
+    "decodedBytes": 8388608
+  }
+}
