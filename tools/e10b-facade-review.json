@@ -1,0 +1,106 @@
+{
+  "schema": "windstars.e10b.production-review.1",
+  "batch": "village-fixed-facade-trim-01",
+  "rows": [
+    {
+      "id": "qtn:village:Wall_BottomCover",
+      "title": "村屋矮木墙裙",
+      "category": "建筑",
+      "style": "墙根收边",
+      "scale": 0.75,
+      "textureLimit": 512,
+      "texturePolicy": "windstars.e10b.textures.opaque-pbr.1",
+      "reason": "沿已落地的实体墙根外侧紧贴，非踏板、平台或支撑；只用原路以外的墙角。",
+      "decision": "test",
+      "sourceSetSha256": "c12352540cd64f3f58af845214d246dcda61c994748e9490bd5e527605b02d7d",
+      "sourceSha256": "193d9d1e6d1f150aba4194a4485d106e78519da269b5022cb55a6bf6b7389c04",
+      "anchor": "rear",
+      "placementScale": [
+        1,
+        1
+      ],
+      "colliders": [],
+      "lod": {
+        "near": 24,
+        "far": 44,
+        "mode": "cull"
+      },
+      "role": "mount-decor"
+    },
+    {
+      "id": "qtn:village:WindowShutters_Thin_Flat_Closed",
+      "title": "窄幅固定木百叶",
+      "category": "建筑",
+      "style": "窗边静态立片",
+      "scale": 1,
+      "textureLimit": 512,
+      "texturePolicy": "windstars.e10b.textures.opaque-pbr.1",
+      "reason": "只在尺寸合适并有木框衬靠的外窗使用，固定状态不遮擋原门和互动位置。",
+      "decision": "test",
+      "sourceSetSha256": "16beb3ebc90968461837895705ff95e25f04efb22774d5b93374ff4b18c3c4cc",
+      "sourceSha256": "7e2b10bc0de0e92543f9ee6962651b0714d53c463e250c9bf1e9126dd64b86a0",
+      "anchor": "rear",
+      "placementScale": [
+        1,
+        1
+      ],
+      "colliders": [],
+      "lod": {
+        "near": 24,
+        "far": 44,
+        "mode": "cull"
+      },
+      "role": "mount-decor"
+    },
+    {
+      "id": "qtn:village:WindowShutters_Wide_Flat_Closed",
+      "title": "宽幅固定木百叶",
+      "category": "建筑",
+      "style": "对照窗边饰面",
+      "scale": 0.952,
+      "textureLimit": 512,
+      "texturePolicy": "windstars.e10b.textures.opaque-pbr.1",
+      "reason": "对照窄幅叶片看实际窗棂和色调；若仅宽度不同且无必要则不重复准入。",
+      "decision": "test",
+      "sourceSetSha256": "c15010fae2423abee7f45d8b3bb9118992ba0068379dff74e6701cf28eaae223",
+      "sourceSha256": "5b9b105aad29aa567d40788a09f2f824856ba4c4eaf07f28d66bacab56d804a1",
+      "anchor": "rear",
+      "placementScale": [
+        1,
+        1
+      ],
+      "colliders": [],
+      "lod": {
+        "near": 24,
+        "far": 44,
+        "mode": "cull"
+      },
+      "role": "mount-decor"
+    },
+    {
+      "id": "qtn:village:Roof_Support2",
+      "title": "檐下弧撑饰件",
+      "category": "建筑",
+      "style": "木柱高位静态装饰",
+      "scale": 1,
+      "textureLimit": 512,
+      "texturePolicy": "windstars.e10b.textures.opaque-pbr.1",
+      "reason": "只在真实干燥木柱高位饰面下使用；不承担屋顶、动力、攀爬或平台。",
+      "decision": "test",
+      "sourceSetSha256": "5382a01eb78c88635be6fbd96e4ae7f697cc920e671505f3c701ef6dc0f4398b",
+      "sourceSha256": "819006c2dd411105ef3d4a8514cab26303844a4ddaa04e58310ccb58167bc2ed",
+      "anchor": "rear",
+      "placementScale": [
+        1,
+        1
+      ],
+      "colliders": [],
+      "lod": {
+        "near": 24,
+        "far": 44,
+        "mode": "cull"
+      },
+      "role": "mount-decor"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schema": "windstars.e10b.art-decisions.1",
+  "batch": "village-fixed-facade-trim-01",
+  "promote": [
+    {
+      "id": "qtn:village:Wall_BottomCover",
+      "layers": [
+        "L0"
+      ],
+      "art": "实景旧木墙裙在浅灰墙根上给出明确横向收边，纹理与现有木构呼应且不替代原地形。",
+      "placementRule": "干燥 L0，名义比例一；只手工贴已有实体墙根，远离原路与入口，不当板凳、踏板或支撑；静态无碰撞。"
+    },
+    {
+      "id": "qtn:village:WindowShutters_Wide_Flat_Closed",
+      "layers": [
+        "L0"
+      ],
+      "art": "真实木窗横档前短距背贴，竖纹固定窗板局部压在窗框外缘，不把现有玻璃窗替换成全套门窗。",
+      "placementRule": "干燥 L0，名义比例一；只装在有真实固定木档的窗棂处，固定不转动，不作玻璃/防护或可开窗逻辑。"
+    }
+  ],
+  "hold": {
+    "qtn:village:WindowShutters_Thin_Flat_Closed": "四款同光照/材质对照完成，初次实际外窗试验未通过组合的干地、可站、零新增碰撞条件，且宽窄两款视觉用途重复，保持候选。",
+    "qtn:village:Roof_Support2": "复测换用真正的檐撑脚背贴点，未能通过组合的干地、可站、零新增碰撞门禁；不宣称为有效承重或已准入的檐件。"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "schema": "windstars.e10b.rolling-delivery.1",
+  "priorApproved": 29,
+  "approved": [
+    "qtn:village:Wall_BottomCover",
+    "qtn:village:WindowShutters_Wide_Flat_Closed"
+  ],
+  "actuallyUsedByOfficialMap": 0,
+  "totalE10BApproved": 31,
+  "testedReady": 2,
+  "holds": {
+    "qtn:village:WindowShutters_Thin_Flat_Closed": "四款同光照/材质对照完成，初次实际外窗试验未通过组合的干地、可站、零新增碰撞条件，且宽窄两款视觉用途重复，保持候选。",
+    "qtn:village:Roof_Support2": "复测换用真正的檐撑脚背贴点，未能通过组合的干地、可站、零新增碰撞门禁；不宣称为有效承重或已准入的檐件。"
+  },
+  "seconds": {
+    "compile": 0.663,
+    "studio": 8.902,
+    "runtime": 41.623,
+    "total": 56.175
+  },
+  "proofSha256": "cfea43c29b94f419974ca3d734fe293000471fe3605241613e783545d286997e",
+  "patch": {
+    "studioPreviewOnly": true,
+    "objects": 75,
+    "reused": 71,
+    "added": 4,
+    "addedBytes": 16069
+  },
+  "identicalRepeat": {
+    "studioPreviewOnly": true,
+    "objects": 75,
+    "reused": 75,
+    "added": 0,
+    "addedBytes": 0
+  },
+  "areas": [
+    {
+      "id": "approved-proof-L0",
+      "ids": [
+        "qtn:village:Wall_BottomCover",
+        "qtn:village:WindowShutters_Wide_Flat_Closed"
+      ],
+      "instances": 2,
+      "triangles": 156,
+      "solidMeshTriangles": 0,
+      "upperDraws": 2,
+      "colliders": 0,
+      "bytes": 641068,
+      "gpuBaseTextureBytes": 3145728,
+      "objects": [
+        "302b3c3e8cef812ac7aad35d13939119c94c819f8c20b826a2846e8034f84005.png",
+        "41d79aabbf6c00efdd79444c4d1cd4fe684b7775a0e71756d43da0ce72e60254.bin",
+        "588ce72b007785fd56f3e365186c75d9e4da2d20f92d1e75b20bd500f729b5fd.gltf",
+        "5da72be26ffdfaabe94510da4fa4bfad469d480b167482b9c5497ea4874022f8.png",
+        "786c20e11e2943163ab0609ce507828dc84da63062f5475b92d7e010bfdaf979.gltf",
+        "897d2c7b032c79f0fc46c488a937acaeb7e98b90fde48cffae1affa90ca6b4b6.png",
+        "e215753b0a052a9e168b2ff5274739ab3589ab83e20de302f1ff9deec9270f1c.bin"
+      ]
+    }
+  ],
+  "evidence": "isolated Studio V2 + WebGL game only; no Android or official map changes"
+}

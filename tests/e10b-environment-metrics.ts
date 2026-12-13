@@ -3,7 +3,7 @@ import * as T from "three";
 
 type Pose=[number,number,number];
 export function surfaceAppearance(scene:T.Scene,camera:T.PerspectiveCamera,renderer:T.WebGLRenderer,
-                                  root:T.Group,model:string,pose:Pose,reported:Pose,capture=false) {
+                                  root:T.Group,model:string,pose:Pose,reported:Pose,capture=false,exteriorX=0) {
  const meshes:T.InstancedMesh[]=[];
  root.traverse(o=>{if(o instanceof T.InstancedMesh&&o.name.includes(model+"/"))meshes.push(o);});
  if(!meshes.length)throw Error("Runtime did not place actual mesh: "+model);
@@ -57,7 +57,8 @@ export function surfaceAppearance(scene:T.Scene,camera:T.PerspectiveCamera,rende
    ctx.putImageData(bits,0,0);actualSample=sample.toDataURL("image/png");
  }
  try{
-  for(const orbit of [[-.43,.64,1.33],[.56,.92,-1.29]]){
+  const viewsToTest=exteriorX ? [[1.44*exteriorX,.59,.68],[1.4*exteriorX,.80,-.72]] : [[-.43,.64,1.33],[.56,.92,-1.29]];
+  for(const orbit of viewsToTest){
    const p=new T.Vector3(...orbit).multiplyScalar(Math.max(.82,across*1.58));
    camera.position.copy(center).add(p);camera.lookAt(center);camera.updateMatrixWorld(true);
    meshes.forEach(m=>m.visible=false);

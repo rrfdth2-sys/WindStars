@@ -21,7 +21,8 @@ const base=js(previousFile), proof=js(proofFile), decision=js(decisionFile);
 assert.equal(base.schema,"windstars.e10b.approved.1");
 const frameProof=proof.schema==="windstars.e10b.frame-runtime.1";
 const railProof=proof.schema==="windstars.e10b.rail-runtime.1",solidProof=frameProof||railProof;
-assert(solidProof||proof.schema==="windstars.e10b.environment-fixture.1");
+const facadeProof=proof.schema==="windstars.e10b.facade-runtime.1";
+assert(solidProof||facadeProof||proof.schema==="windstars.e10b.environment-fixture.1");
 assert.equal(decision.schema,"windstars.e10b.art-decisions.1");
 assert.equal(decision.batch,proof.label);
 assert(proof.reviewOnly&&proof.oneStudioBoot===1&&proof.oneRuntimeBoot===1);
@@ -31,6 +32,7 @@ if(raster)assert(["windstars.e10b.mask-visual-review.1","windstars.e10b.pbr-visu
 const rasterSHA=raster?sha(readFileSync(rasterEvidence)):null;
 const geometry=geometryEvidence?js(geometryEvidence):null,geometrySHA=geometry?sha(readFileSync(geometryEvidence)):null;
 assert(solidProof===!!geometry,"compound approvals require distinct exact source geometry evidence");
+if(facadeProof)assert.equal(proof.support,"opaque outside of existing timber inn geometry; separate pass does not modify the surface or collider");
 if(frameProof)assert.equal(proof.modelOfPhysics,"real existing Rapier capsule and four manifest-specified static cuboids per frame, no test-only colliders");
 if(railProof){
  assert.equal(geometry.schema,"windstars.e10b.rail-source.1");
@@ -48,7 +50,7 @@ for(const item of decision.promote){
  assert(row&&res?.technicalPass&&res.studio.rendered&&res.artifact===row.model.path);
  assert.deepEqual(row.source,res.source);
  assert([item.art,item.placementRule].every(t=>typeof t==="string"&&t.length>=8&&t.length<=160));
- assert(!("proofOnly" in row)&&row.anchor==="ground");
+ assert(!("proofOnly" in row)&&row.anchor===(facadeProof?"rear":"ground"));
  if(frameProof){
   assert.deepEqual(item.layers,["L0"]);assert.deepEqual(row.placementScale,[1,1]);
   assert(row.role==="solid-offpath"&&row.lod.mode==="full-mesh"&&row.colliders.length===4&&row.colliders.every(c=>c.shape==="box"));
@@ -72,6 +74,14 @@ for(const item of decision.promote){
   assert(live.openPaths.length>=2&&live.openPaths.every(p=>p.dry&&p.ok&&p.layer==="L0"));
   assert(live.faces.length===24*g.axisEvidence.length&&live.faces.every(v=>v.visual<3.69&&v.physics<3.69&&Math.abs(v.error)<.022));
   assert(live.preservedCutouts.every(v=>v.physics>=3.69)&&live.art.worldPigment&&live.art.pixels.every(v=>v.graphicsOK&&v.live.changed>=8));
+ }else if(facadeProof){
+  assert.deepEqual(item.layers,["L0"]);assert.deepEqual(row.placementScale,[1,1]);
+  assert(row.role==="mount-decor"&&row.lod.mode==="cull"&&!row.colliders.length);
+  const a=res.attachment;
+  assert(a.layer==="L0"&&a.dry&&a.ground&&a.fixed===0&&a.far&&a.back&&a.standOffNegative&&a.solidNegative);
+  assert(a.valid.length>=1&&a.valid.every(t=>t.opaqueSupport&&t.anchorGap>=-.004&&t.anchorGap<=.038&&
+     t.rearGap>=-.018&&t.rearGap<=.035));
+  assert(a.photos.worldPigment&&a.photos.pixels.every(v=>v.graphicsOK&&v.live.changed>=8));
  }else{
   assert(item.layers.length>0&&item.layers.every(l=>res.placementLayers.includes(l)&&res.runtime[l]));
   assert(!row.colliders.length&&row.lod.mode==="cull");
@@ -85,7 +95,7 @@ for(const item of decision.promote){
  if(adaptedMap.length){
   const pbr=adaptedMap.some(t=>t.policyVersion==="windstars.e10b.textures.opaque-pbr.1");
   assert.equal(raster?.schema,pbr?"windstars.e10b.pbr-visual-review.1":"windstars.e10b.mask-visual-review.1");
-  if(pbr)assert(solidProof?res.physics.art.pbrMaps:item.layers.every(l=>res.runtime[l].pbrMaps),
+  if(pbr)assert(solidProof?res.physics.art.pbrMaps:facadeProof?res.attachment.photos.pbrMaps:item.layers.every(l=>res.runtime[l].pbrMaps),
     "native rendered material did not keep all three source channels");
   const measured=raster?.records.find(q=>q.id===item.id);
   assert(measured?.passesRasterAppearanceGate&&measured.renderAlphaIou>=.98&&measured.foregroundMeanRgbDelta<=10,

@@ -1,0 +1,698 @@
+{
+  "schema": "windstars.e10b.facade-runtime.1",
+  "label": "village-fixed-facade-trim-01",
+  "reviewOnly": true,
+  "oneStudioBoot": 1,
+  "oneRuntimeBoot": 1,
+  "support": "opaque outside of existing timber inn geometry; separate pass does not modify the surface or collider",
+  "seconds": {
+    "compile": 0.681,
+    "studio": 10.53,
+    "runtime": 64.846,
+    "total": 78.988
+  },
+  "pack": {
+    "objects": [
+      {
+        "bytes": 2081,
+        "path": "12adcc4e47c7f0752d88d568b025e445526bd663b22274dd7ff0c2ad78e38dc2.gltf"
+      },
+      {
+        "bytes": 132935,
+        "path": "302b3c3e8cef812ac7aad35d13939119c94c819f8c20b826a2846e8034f84005.png"
+      },
+      {
+        "bytes": 1752,
+        "path": "41d79aabbf6c00efdd79444c4d1cd4fe684b7775a0e71756d43da0ce72e60254.bin"
+      },
+      {
+        "bytes": 2091,
+        "path": "588ce72b007785fd56f3e365186c75d9e4da2d20f92d1e75b20bd500f729b5fd.gltf"
+      },
+      {
+        "bytes": 228376,
+        "path": "5da72be26ffdfaabe94510da4fa4bfad469d480b167482b9c5497ea4874022f8.png"
+      },
+      {
+        "bytes": 8256,
+        "path": "5e4abb4cff41e1106eaec7302429e43aaa7d5b1f67a8991618344abf6c372943.bin"
+      },
+      {
+        "bytes": 1906,
+        "path": "786c20e11e2943163ab0609ce507828dc84da63062f5475b92d7e010bfdaf979.gltf"
+      },
+      {
+        "bytes": 4472,
+        "path": "7b32d83006209fb62d8bc7868a767ff8eabb5369bb77ccde7b303a313b6262be.bin"
+      },
+      {
+        "bytes": 263688,
+        "path": "897d2c7b032c79f0fc46c488a937acaeb7e98b90fde48cffae1affa90ca6b4b6.png"
+      },
+      {
+        "bytes": 1912,
+        "path": "c8c216d91584d91ebb7e63c18f204415011c3e23a3a20f5b7f8f7579522a27a5.gltf"
+      },
+      {
+        "bytes": 10320,
+        "path": "e215753b0a052a9e168b2ff5274739ab3589ab83e20de302f1ff9deec9270f1c.bin"
+      }
+    ],
+    "areas": [
+      {
+        "id": "e10b-dry-bank",
+        "ids": [
+          "qtn:village:Roof_Support2",
+          "qtn:village:Wall_BottomCover",
+          "qtn:village:WindowShutters_Thin_Flat_Closed",
+          "qtn:village:WindowShutters_Wide_Flat_Closed"
+        ],
+        "instances": 4,
+        "triangles": 336,
+        "solidMeshTriangles": 0,
+        "upperDraws": 4,
+        "colliders": 0,
+        "bytes": 657789,
+        "gpuBaseTextureBytes": 3145728,
+        "objects": [
+          "12adcc4e47c7f0752d88d568b025e445526bd663b22274dd7ff0c2ad78e38dc2.gltf",
+          "302b3c3e8cef812ac7aad35d13939119c94c819f8c20b826a2846e8034f84005.png",
+          "41d79aabbf6c00efdd79444c4d1cd4fe684b7775a0e71756d43da0ce72e60254.bin",
+          "588ce72b007785fd56f3e365186c75d9e4da2d20f92d1e75b20bd500f729b5fd.gltf",
+          "5da72be26ffdfaabe94510da4fa4bfad469d480b167482b9c5497ea4874022f8.png",
+          "5e4abb4cff41e1106eaec7302429e43aaa7d5b1f67a8991618344abf6c372943.bin",
+          "786c20e11e2943163ab0609ce507828dc84da63062f5475b92d7e010bfdaf979.gltf",
+          "7b32d83006209fb62d8bc7868a767ff8eabb5369bb77ccde7b303a313b6262be.bin",
+          "897d2c7b032c79f0fc46c488a937acaeb7e98b90fde48cffae1affa90ca6b4b6.png",
+          "c8c216d91584d91ebb7e63c18f204415011c3e23a3a20f5b7f8f7579522a27a5.gltf",
+          "e215753b0a052a9e168b2ff5274739ab3589ab83e20de302f1ff9deec9270f1c.bin"
+        ]
+      }
+    ],
+    "bytes": 657789
+  },
+  "hold": [
+    {
+      "id": "qtn:village:WindowShutters_Thin_Flat_Closed",
+      "phase": "runtime",
+      "reason": "The expression evaluated to a falsy value:\n\n  assert(result.layer===\"L0\"&&result.dry&&result.ground&&result.fixed===0)\n"
+    },
+    {
+      "id": "qtn:village:Roof_Support2",
+      "phase": "runtime",
+      "reason": "not flush to opaque timber at its anchor: [{\"opaqueSupport\":true,\"artistMesh\":1,\"rear\":56.705842211604065,\"support\":56.19499969482422,\"anchorGap\":0.005000305175784092,\"rearGap\":0.5108425167798458,\"wallSamples\":5,\"backingGeometry\":\"rendered opaque timber-house batch, house palette and local facade strip\",\"y\":14.28,\"z\":188},{\"opaqueSupport\":true,\"artistMesh\":1,\"rear\":56.705842211604065,\"support\":56.19499969482422,\"anchorGap\":0.005000305175784092,\"rearGap\":0.5108425167798458,\"wallSamples\":3,\"backingGeometry\":\"rendered opaque timber-house batch, house palette and local facade strip\",\"y\":14.28,\"z\":187.988},{\"opaqueSupport\":true,\"artistMesh\":1,\"rear\":56.705842211604065,\"support\":56.19499969482422,\"anchorGap\":0.005000305175784092,\"rearGap\":0.5108425167798458,\"wallSamples\":3,\"backingGeometry\":\"rendered opaque timber-house batch, house palette and local facade strip\",\"y\":14.28,\"z\":188.012},{\"opaqueSupport\":true,\"artistMesh\":1,\"rear\":null,\"support\":56.19499969482422,\"anchorGap\":0.005000305175784092,\"rearGap\":null,\"wallSamples\":3,\"backingGeometry\":\"rendered opaque timber-house batch, house palette and local facade strip\",\"y\":14.28,\"z\":187.94},{\"opaqueSupport\":true,\"artistMesh\":1,\"rear\":null,\"support\":56.19499969482422,\"anchorGap\":0.005000305175784092,\"rearGap\":null,\"wallSamples\":3,\"backingGeometry\":\"rendered opaque timber-house batch, house palette and local facade strip\",\"y\":14.28,\"z\":188.06},{\"opaqueSupport\":true,\"artistMesh\":1,\"rear\":null,\"support\":56.19499969482422,\"anchorGap\":0.005000305175784092,\"rearGap\":null,\"wallSamples\":3,\"backingGeometry\":\"rendered opaque timber-house batch, house palette and local facade strip\",\"y\":14.28,\"z\":187.88},{\"opaqueSupport\":true,\"artistMesh\":1,\"rear\":null,\"support\":56.19499969482422,\"anchorGap\":0.005000305175784092,\"rearGap\":null,\"wallSamples\""
+    }
+  ],
+  "checks": [
+    {
+      "id": "qtn:village:Wall_BottomCover",
+      "fixtureId": "facade-786c20e11e29",
+      "source": {
+        "archiveSha256": "1ba882b4db12cad92d6f56fa8e56378b89b02a3f69631ffefe5370b21dde1f60",
+        "author": "Quaternius",
+        "license": "CC0-1.0",
+        "licenseSha256": "ec6fd5004514cb0515a7dc1065f474644d31698861597b32e1745945ffec71de",
+        "publisher": "https://github.com/rrfdth2-sys/WindStars/releases/download/asset-quaternius-medieval-village-gltf-e60dea67c10f/WindStars_Quaternius_Medieval_Village_CC0_glTF.zip",
+        "sourceFiles": [
+          {
+            "bytes": 2082310,
+            "sha256": "a59f410b07a9bc5f0664df3ba7a2c1e37acffc7979795911f3fc8730ab60e33e",
+            "uri": "T_WoodTrim_BaseColor.png"
+          },
+          {
+            "bytes": 3596501,
+            "sha256": "5847623e4ed6c206e59f32d1718ee75dcb2b49a1d55ede7ef70a254739caf4a8",
+            "uri": "T_WoodTrim_Normal.png"
+          },
+          {
+            "bytes": 1697111,
+            "sha256": "e888464fd4199d458d8cf39e00fa07d56f8a0bcb658aa03b4a7c95d466ceefa3",
+            "uri": "T_WoodTrim_Roughness.png"
+          },
+          {
+            "bytes": 1752,
+            "sha256": "41d79aabbf6c00efdd79444c4d1cd4fe684b7775a0e71756d43da0ce72e60254",
+            "uri": "Wall_BottomCover.bin"
+          }
+        ],
+        "sourcePath": "glTF/Wall_BottomCover.gltf",
+        "sourceSetSha256": "c12352540cd64f3f58af845214d246dcda61c994748e9490bd5e527605b02d7d",
+        "sourceSha256": "193d9d1e6d1f150aba4194a4485d106e78519da269b5022cb55a6bf6b7389c04"
+      },
+      "artifact": "786c20e11e2943163ab0609ce507828dc84da63062f5475b92d7e010bfdaf979.gltf",
+      "studio": {
+        "rendered": true
+      },
+      "attachment": {
+        "support": [
+          {
+            "opaqueSupport": true,
+            "artistMesh": 1,
+            "rear": 43.7739972630401,
+            "support": 43.775001525878906,
+            "anchorGap": 0.0010015258789053405,
+            "rearGap": 0.001004262838804948,
+            "wallSamples": 3,
+            "backingGeometry": "rendered opaque timber-house batch, house palette and local facade strip",
+            "y": 8.15,
+            "z": 187.1
+          },
+          {
+            "opaqueSupport": true,
+            "artistMesh": 1,
+            "rear": 43.77399725600054,
+            "support": 43.775001525878906,
+            "anchorGap": 0.0010015258789053405,
+            "rearGap": 0.001004269878364994,
+            "wallSamples": 3,
+            "backingGeometry": "rendered opaque timber-house batch, house palette and local facade strip",
+            "y": 8.15,
+            "z": 187.088
+          },
+          {
+            "opaqueSupport": true,
+            "artistMesh": 1,
+            "rear": 43.773997270079654,
+            "support": 43.775001525878906,
+            "anchorGap": 0.0010015258789053405,
+            "rearGap": 0.0010042557992520074,
+            "wallSamples": 3,
+            "backingGeometry": "rendered opaque timber-house batch, house palette and local facade strip",
+            "y": 8.15,
+            "z": 187.112
+          },
+          {
+            "opaqueSupport": true,
+            "artistMesh": 1,
+            "rear": 43.773997227842315,
+            "support": 43.775001525878906,
+            "anchorGap": 0.0010015258789053405,
+            "rearGap": 0.001004298036590967,
+            "wallSamples": 3,
+            "backingGeometry": "rendered opaque timber-house batch, house palette and local facade strip",
+            "y": 8.15,
+            "z": 187.04
+          },
+          {
+            "opaqueSupport": true,
+            "artistMesh": 1,
+            "rear": 43.77399729823788,
+            "support": 43.775001525878906,
+            "anchorGap": 0.0010015258789053405,
+            "rearGap": 0.0010042276410260342,
+            "wallSamples": 3,
+            "backingGeometry": "rendered opaque timber-house batch, house palette and local facade strip",
+            "y": 8.15,
+            "z": 187.16
+          },
+          {
+            "opaqueSupport": true,
+            "artistMesh": 1,
+            "rear": 43.77399719264453,
+            "support": 43.775001525878906,
+            "anchorGap": 0.0010015258789053405,
+            "rearGap": 0.0010043332343769862,
+            "wallSamples": 3,
+            "backingGeometry": "rendered opaque timber-house batch, house palette and local facade strip",
+            "y": 8.15,
+            "z": 186.98
+          },
+          {
+            "opaqueSupport": true,
+            "artistMesh": 1,
+            "rear": 43.773997333435666,
+            "support": 43.775001525878906,
+            "anchorGap": 0.0010015258789053405,
+            "rearGap": 0.0010041924432400151,
+            "wallSamples": 3,
+            "backingGeometry": "rendered opaque timber-house batch, house palette and local facade strip",
+            "y": 8.15,
+            "z": 187.22
+          }
+        ],
+        "photos": {
+          "size": [
+            0.32370406575500965,
+            0.1781437899917364,
+            1.5000000894069672
+          ],
+          "bounds": {
+            "min": [
+              43.450293673202395,
+              8.000426888465881,
+              186.35000601410866
+            ],
+            "max": [
+              43.773997738957405,
+              8.178570678457618,
+              187.85000610351562
+            ]
+          },
+          "bottom": 8.000426888465881,
+          "kind": "opaque",
+          "alphaTest": [
+            0
+          ],
+          "pixels": [
+            {
+              "live": {
+                "changed": 5919,
+                "averageDelta": 43,
+                "box": [
+                  0,
+                  39,
+                  167,
+                  108
+                ]
+              },
+              "disabledMask": null,
+              "graphicsOK": true
+            },
+            {
+              "live": {
+                "changed": 6368,
+                "averageDelta": 46,
+                "box": [
+                  0,
+                  32,
+                  167,
+                  112
+                ]
+              },
+              "disabledMask": null,
+              "graphicsOK": true
+            }
+          ],
+          "draws": 1,
+          "triangles": 36,
+          "simpleMaterial": true,
+          "pbrMaps": true,
+          "worldPigment": true,
+          "actualSampleSha256": "296cbff1ca2aba25d280a92a93e29fda3beff24db6c8cce204872f6e87eb8585"
+        },
+        "far": true,
+        "back": true,
+        "layer": "L0",
+        "dry": true,
+        "ground": true,
+        "fixed": 0,
+        "valid": [
+          {
+            "opaqueSupport": true,
+            "artistMesh": 1,
+            "rear": 43.7739972630401,
+            "support": 43.775001525878906,
+            "anchorGap": 0.0010015258789053405,
+            "rearGap": 0.001004262838804948,
+            "wallSamples": 3,
+            "backingGeometry": "rendered opaque timber-house batch, house palette and local facade strip",
+            "y": 8.15,
+            "z": 187.1
+          },
+          {
+            "opaqueSupport": true,
+            "artistMesh": 1,
+            "rear": 43.77399725600054,
+            "support": 43.775001525878906,
+            "anchorGap": 0.0010015258789053405,
+            "rearGap": 0.001004269878364994,
+            "wallSamples": 3,
+            "backingGeometry": "rendered opaque timber-house batch, house palette and local facade strip",
+            "y": 8.15,
+            "z": 187.088
+          },
+          {
+            "opaqueSupport": true,
+            "artistMesh": 1,
+            "rear": 43.773997270079654,
+            "support": 43.775001525878906,
+            "anchorGap": 0.0010015258789053405,
+            "rearGap": 0.0010042557992520074,
+            "wallSamples": 3,
+            "backingGeometry": "rendered opaque timber-house batch, house palette and local facade strip",
+            "y": 8.15,
+            "z": 187.112
+          },
+          {
+            "opaqueSupport": true,
+            "artistMesh": 1,
+            "rear": 43.773997227842315,
+            "support": 43.775001525878906,
+            "anchorGap": 0.0010015258789053405,
+            "rearGap": 0.001004298036590967,
+            "wallSamples": 3,
+            "backingGeometry": "rendered opaque timber-house batch, house palette and local facade strip",
+            "y": 8.15,
+            "z": 187.04
+          },
+          {
+            "opaqueSupport": true,
+            "artistMesh": 1,
+            "rear": 43.77399729823788,
+            "support": 43.775001525878906,
+            "anchorGap": 0.0010015258789053405,
+            "rearGap": 0.0010042276410260342,
+            "wallSamples": 3,
+            "backingGeometry": "rendered opaque timber-house batch, house palette and local facade strip",
+            "y": 8.15,
+            "z": 187.16
+          },
+          {
+            "opaqueSupport": true,
+            "artistMesh": 1,
+            "rear": 43.77399719264453,
+            "support": 43.775001525878906,
+            "anchorGap": 0.0010015258789053405,
+            "rearGap": 0.0010043332343769862,
+            "wallSamples": 3,
+            "backingGeometry": "rendered opaque timber-house batch, house palette and local facade strip",
+            "y": 8.15,
+            "z": 186.98
+          },
+          {
+            "opaqueSupport": true,
+            "artistMesh": 1,
+            "rear": 43.773997333435666,
+            "support": 43.775001525878906,
+            "anchorGap": 0.0010015258789053405,
+            "rearGap": 0.0010041924432400151,
+            "wallSamples": 3,
+            "backingGeometry": "rendered opaque timber-house batch, house palette and local facade strip",
+            "y": 8.15,
+            "z": 187.22
+          }
+        ],
+        "standOffNegative": true,
+        "solidNegative": true,
+        "scope": "hand-placed outside the existing dry exterior at confirmed backing"
+      },
+      "technicalPass": true
+    },
+    {
+      "id": "qtn:village:WindowShutters_Thin_Flat_Closed",
+      "fixtureId": "facade-12adcc4e47c7",
+      "source": {
+        "archiveSha256": "1ba882b4db12cad92d6f56fa8e56378b89b02a3f69631ffefe5370b21dde1f60",
+        "author": "Quaternius",
+        "license": "CC0-1.0",
+        "licenseSha256": "ec6fd5004514cb0515a7dc1065f474644d31698861597b32e1745945ffec71de",
+        "publisher": "https://github.com/rrfdth2-sys/WindStars/releases/download/asset-quaternius-medieval-village-gltf-e60dea67c10f/WindStars_Quaternius_Medieval_Village_CC0_glTF.zip",
+        "sourceFiles": [
+          {
+            "bytes": 2082310,
+            "sha256": "a59f410b07a9bc5f0664df3ba7a2c1e37acffc7979795911f3fc8730ab60e33e",
+            "uri": "T_WoodTrim_BaseColor.png"
+          },
+          {
+            "bytes": 3596501,
+            "sha256": "5847623e4ed6c206e59f32d1718ee75dcb2b49a1d55ede7ef70a254739caf4a8",
+            "uri": "T_WoodTrim_Normal.png"
+          },
+          {
+            "bytes": 1697111,
+            "sha256": "e888464fd4199d458d8cf39e00fa07d56f8a0bcb658aa03b4a7c95d466ceefa3",
+            "uri": "T_WoodTrim_Roughness.png"
+          },
+          {
+            "bytes": 8256,
+            "sha256": "5e4abb4cff41e1106eaec7302429e43aaa7d5b1f67a8991618344abf6c372943",
+            "uri": "WindowShutters_Thin_Flat_Closed.bin"
+          }
+        ],
+        "sourcePath": "glTF/WindowShutters_Thin_Flat_Closed.gltf",
+        "sourceSetSha256": "16beb3ebc90968461837895705ff95e25f04efb22774d5b93374ff4b18c3c4cc",
+        "sourceSha256": "7e2b10bc0de0e92543f9ee6962651b0714d53c463e250c9bf1e9126dd64b86a0"
+      },
+      "artifact": "12adcc4e47c7f0752d88d568b025e445526bd663b22274dd7ff0c2ad78e38dc2.gltf",
+      "studio": {
+        "rendered": true
+      },
+      "technicalPass": false
+    },
+    {
+      "id": "qtn:village:WindowShutters_Wide_Flat_Closed",
+      "fixtureId": "facade-588ce72b0077",
+      "source": {
+        "archiveSha256": "1ba882b4db12cad92d6f56fa8e56378b89b02a3f69631ffefe5370b21dde1f60",
+        "author": "Quaternius",
+        "license": "CC0-1.0",
+        "licenseSha256": "ec6fd5004514cb0515a7dc1065f474644d31698861597b32e1745945ffec71de",
+        "publisher": "https://github.com/rrfdth2-sys/WindStars/releases/download/asset-quaternius-medieval-village-gltf-e60dea67c10f/WindStars_Quaternius_Medieval_Village_CC0_glTF.zip",
+        "sourceFiles": [
+          {
+            "bytes": 2082310,
+            "sha256": "a59f410b07a9bc5f0664df3ba7a2c1e37acffc7979795911f3fc8730ab60e33e",
+            "uri": "T_WoodTrim_BaseColor.png"
+          },
+          {
+            "bytes": 3596501,
+            "sha256": "5847623e4ed6c206e59f32d1718ee75dcb2b49a1d55ede7ef70a254739caf4a8",
+            "uri": "T_WoodTrim_Normal.png"
+          },
+          {
+            "bytes": 1697111,
+            "sha256": "e888464fd4199d458d8cf39e00fa07d56f8a0bcb658aa03b4a7c95d466ceefa3",
+            "uri": "T_WoodTrim_Roughness.png"
+          },
+          {
+            "bytes": 10320,
+            "sha256": "e215753b0a052a9e168b2ff5274739ab3589ab83e20de302f1ff9deec9270f1c",
+            "uri": "WindowShutters_Wide_Flat_Closed.bin"
+          }
+        ],
+        "sourcePath": "glTF/WindowShutters_Wide_Flat_Closed.gltf",
+        "sourceSetSha256": "c15010fae2423abee7f45d8b3bb9118992ba0068379dff74e6701cf28eaae223",
+        "sourceSha256": "5b9b105aad29aa567d40788a09f2f824856ba4c4eaf07f28d66bacab56d804a1"
+      },
+      "artifact": "588ce72b007785fd56f3e365186c75d9e4da2d20f92d1e75b20bd500f729b5fd.gltf",
+      "studio": {
+        "rendered": true
+      },
+      "attachment": {
+        "support": [
+          {
+            "opaqueSupport": true,
+            "artistMesh": 1,
+            "rear": 56.14609397124704,
+            "support": 56.09000015258789,
+            "anchorGap": 0.003999847412110569,
+            "rearGap": 0.056093818659149974,
+            "wallSamples": 2,
+            "backingGeometry": "rendered opaque timber-house batch, house palette and local facade strip",
+            "y": 9.69,
+            "z": 190.62
+          },
+          {
+            "opaqueSupport": true,
+            "artistMesh": 1,
+            "rear": null,
+            "support": 56.09000015258789,
+            "anchorGap": 0.003999847412110569,
+            "rearGap": null,
+            "wallSamples": 2,
+            "backingGeometry": "rendered opaque timber-house batch, house palette and local facade strip",
+            "y": 9.69,
+            "z": 190.608
+          },
+          {
+            "opaqueSupport": true,
+            "artistMesh": 1,
+            "rear": 56.14601478530225,
+            "support": 56.09000015258789,
+            "anchorGap": 0.003999847412110569,
+            "rearGap": 0.05601463271435847,
+            "wallSamples": 2,
+            "backingGeometry": "rendered opaque timber-house batch, house palette and local facade strip",
+            "y": 9.69,
+            "z": 190.632
+          },
+          {
+            "opaqueSupport": false,
+            "artistMesh": 1,
+            "rear": 56.145941045299466,
+            "support": null,
+            "anchorGap": null,
+            "rearGap": null,
+            "wallSamples": 0,
+            "backingGeometry": "rendered opaque timber-house batch, house palette and local facade strip",
+            "y": 9.69,
+            "z": 190.56
+          },
+          {
+            "opaqueSupport": false,
+            "artistMesh": 1,
+            "rear": 56.145698041523076,
+            "support": null,
+            "anchorGap": null,
+            "rearGap": null,
+            "wallSamples": 0,
+            "backingGeometry": "rendered opaque timber-house batch, house palette and local facade strip",
+            "y": 9.69,
+            "z": 190.68
+          },
+          {
+            "opaqueSupport": false,
+            "artistMesh": 1,
+            "rear": 56.14555117592911,
+            "support": null,
+            "anchorGap": null,
+            "rearGap": null,
+            "wallSamples": 0,
+            "backingGeometry": "rendered opaque timber-house batch, house palette and local facade strip",
+            "y": 9.69,
+            "z": 190.5
+          },
+          {
+            "opaqueSupport": false,
+            "artistMesh": 1,
+            "rear": 56.145302111699074,
+            "support": null,
+            "anchorGap": null,
+            "rearGap": null,
+            "wallSamples": 0,
+            "backingGeometry": "rendered opaque timber-house batch, house palette and local facade strip",
+            "y": 9.69,
+            "z": 190.74
+          }
+        ],
+        "photos": {
+          "size": [
+            0.1292526391722717,
+            1.355678015473103,
+            1.282282465438385
+          ],
+          "bounds": {
+            "min": [
+              56.09399923730535,
+              9.11176848329984,
+              189.97885396958375
+            ],
+            "max": [
+              56.22325187647762,
+              10.467446498772944,
+              191.26113643502214
+            ]
+          },
+          "bottom": 9.11176848329984,
+          "kind": "opaque",
+          "alphaTest": [
+            0
+          ],
+          "pixels": [
+            {
+              "live": {
+                "changed": 27709,
+                "averageDelta": 47,
+                "box": [
+                  0,
+                  0,
+                  167,
+                  167
+                ]
+              },
+              "disabledMask": null,
+              "graphicsOK": true
+            },
+            {
+              "live": {
+                "changed": 26663,
+                "averageDelta": 50,
+                "box": [
+                  0,
+                  0,
+                  167,
+                  167
+                ]
+              },
+              "disabledMask": null,
+              "graphicsOK": true
+            }
+          ],
+          "draws": 1,
+          "triangles": 120,
+          "simpleMaterial": true,
+          "pbrMaps": true,
+          "worldPigment": true,
+          "actualSampleSha256": "90aef76e19e3d8ee52396df4a206d90131239895a3e7b7aa710161e79319e280"
+        },
+        "far": true,
+        "back": true,
+        "layer": "L0",
+        "dry": true,
+        "ground": true,
+        "fixed": 0,
+        "valid": [
+          {
+            "opaqueSupport": true,
+            "artistMesh": 1,
+            "rear": 56.14609397124704,
+            "support": 56.09000015258789,
+            "anchorGap": 0.003999847412110569,
+            "rearGap": 0.056093818659149974,
+            "wallSamples": 2,
+            "backingGeometry": "rendered opaque timber-house batch, house palette and local facade strip",
+            "y": 9.69,
+            "z": 190.62
+          },
+          {
+            "opaqueSupport": true,
+            "artistMesh": 1,
+            "rear": 56.14601478530225,
+            "support": 56.09000015258789,
+            "anchorGap": 0.003999847412110569,
+            "rearGap": 0.05601463271435847,
+            "wallSamples": 2,
+            "backingGeometry": "rendered opaque timber-house batch, house palette and local facade strip",
+            "y": 9.69,
+            "z": 190.632
+          }
+        ],
+        "standOffNegative": true,
+        "solidNegative": true,
+        "scope": "hand-placed outside the existing dry exterior at confirmed backing"
+      },
+      "technicalPass": true
+    },
+    {
+      "id": "qtn:village:Roof_Support2",
+      "fixtureId": "facade-c8c216d91584",
+      "source": {
+        "archiveSha256": "1ba882b4db12cad92d6f56fa8e56378b89b02a3f69631ffefe5370b21dde1f60",
+        "author": "Quaternius",
+        "license": "CC0-1.0",
+        "licenseSha256": "ec6fd5004514cb0515a7dc1065f474644d31698861597b32e1745945ffec71de",
+        "publisher": "https://github.com/rrfdth2-sys/WindStars/releases/download/asset-quaternius-medieval-village-gltf-e60dea67c10f/WindStars_Quaternius_Medieval_Village_CC0_glTF.zip",
+        "sourceFiles": [
+          {
+            "bytes": 4472,
+            "sha256": "7b32d83006209fb62d8bc7868a767ff8eabb5369bb77ccde7b303a313b6262be",
+            "uri": "Roof_Support2.bin"
+          },
+          {
+            "bytes": 2082310,
+            "sha256": "a59f410b07a9bc5f0664df3ba7a2c1e37acffc7979795911f3fc8730ab60e33e",
+            "uri": "T_WoodTrim_BaseColor.png"
+          },
+          {
+            "bytes": 3596501,
+            "sha256": "5847623e4ed6c206e59f32d1718ee75dcb2b49a1d55ede7ef70a254739caf4a8",
+            "uri": "T_WoodTrim_Normal.png"
+          },
+          {
+            "bytes": 1697111,
+            "sha256": "e888464fd4199d458d8cf39e00fa07d56f8a0bcb658aa03b4a7c95d466ceefa3",
+            "uri": "T_WoodTrim_Roughness.png"
+          }
+        ],
+        "sourcePath": "glTF/Roof_Support2.gltf",
+        "sourceSetSha256": "5382a01eb78c88635be6fbd96e4ae7f697cc920e671505f3c701ef6dc0f4398b",
+        "sourceSha256": "819006c2dd411105ef3d4a8514cab26303844a4ddaa04e58310ccb58167bc2ed"
+      },
+      "artifact": "c8c216d91584d91ebb7e63c18f204415011c3e23a3a20f5b7f8f7579522a27a5.gltf",
+      "studio": {
+        "rendered": true
+      },
+      "technicalPass": false
+    }
+  ]
+}

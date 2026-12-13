@@ -21,7 +21,8 @@ def run(stage,recipe,out,revision):
     q=read(recipe)
     choices={"windstars.e10b.cohort-fixture.1":"tests/e10b-environment-cohort.mjs",
              "windstars.e10b.frame-fixture.1":"tests/e10b-frame-qa.mjs",
-             "windstars.e10b.rail-fixture.1":"tests/e10b-rail-qa.mjs"}
+             "windstars.e10b.rail-fixture.1":"tests/e10b-rail-qa.mjs",
+             "windstars.e10b.facade-fixture.1":"tests/e10b-facade-qa.mjs"}
     main=choices[q["schema"]]
     minimal=2 if q["schema"]=="windstars.e10b.cohort-fixture.1" else 1
     raw_stage=read(stage/"stage.json")
@@ -37,7 +38,8 @@ def run(stage,recipe,out,revision):
         with git.stdout as tar:
             subprocess.run(["tar","-xf","-","-C",str(path)],stdin=tar,check=True)
         if git.wait()!=0:raise RuntimeError("git archive failed")
-        for f in (main,"tests/e10b-environment-metrics.ts"):
+        for f in (main,"tests/e10b-environment-metrics.ts",*(
+            ("tests/e10b-facade-metrics.ts",) if q["schema"]=="windstars.e10b.facade-fixture.1" else ())):
             shutil.copyfile(ROOT/f,path/f)
         (path/"node_modules").symlink_to(ROOT/"node_modules",target_is_directory=True)
         # Reuse the locally built baseline binaries; never reacquire source ZIPs.
