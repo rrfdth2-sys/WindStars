@@ -1,0 +1,288 @@
+import { skyPass, ridgeY } from "./ferry";
+import { depthRegion, below, belowIds, lodge, homeId, pool } from "./strata";
+import { caverns } from "./caverns";
+import * as T from "three";
+import { V, glow, mesh, group } from "../art";
+import { area, sites, ground } from "../land";
+import { plots, type Layer, type Region } from "../core/protocol";
+import { record, SITE_IDS, type Save, type Location } from "../core/save";
+import { timberHouse, STOREY } from "./timber";
+import { terrace } from "./terrace";
+import type { Physics } from "../physics";
+import { chime } from "../audio";
+import { step } from "../physics";
+type House = ReturnType<typeof timberHouse>;
+export type Point = {
+  id: string;
+  title: string;
+  at: T.Vector3;
+  layer: Layer;
+  region: Region;
+};
+type Place = { point: Point; origin: T.Vector3; gem: T.Group; house?: House };
+export type Interaction = { prompt: string; action: () => void };
+const zero = new V();
+export class WorldCore {
+  readonly markers = [
+    ["hearth", "听风楼", "L0", 61, 6.5, 114],
+    ["adit", "月脉矿口", "L0", -144, 8.3, -37],
+    ["pine", "银月林脊", "L0", -144, ground(-144, -90), -90],
+    ["crystal", "辉晶洞窟", "L-1", -144, -9.7, -90],
+    ["shore", "夜镜地湖", "L-2", -144, -26, -145],
+    ["vault", "星泉密殿", "L-2", -144, -26, -198],
+    ["ridge", "听云栈道", "L+1", 154, ridgeY, -140],
+    ["pier", "云栈渡口", "L+2", 130, 100, -208],
+    ["zenith", "天衡台", "L+2", 167, 112, -208],
+  ].map(([key, title, layer, x, y, z]) => ({
+    id: "windstars.base.strata." + key,
+    title: String(title),
+    layer: layer as Layer,
+    at: new V(+x, +y, +z),
+  }));
+  // Public registries remain scoped to independently installed packages.
+  places: Place[] = [];
+  private structures: Place[] = [];
+  readonly ferry: ReturnType<typeof skyPass>;
+  readonly cavern: ReturnType<typeof caverns>;
+  origins = new Map<string, T.Vector3>();
+  points: Point[] = [];
+  constructor(
+    scene: T.Scene,
+    private phys: Physics,
+    hall: T.Group,
+    collection: T.Group,
+    regions: Region[],
+    readonly save: Save,
+    private announce: (s: string) => void,
+    private persist: () => void,
+  ) {
+    SITE_IDS.forEach((id, i) => {
+      const [, x, z] = sites[i];
+      this.origins.set(id, new V(x, i === 2 ? 36 : ground(x, z), z));
+    });
+    this.ferry = skyPass(scene, phys, hall);
+    this.cavern = caverns(scene, phys, collection);
+    this.origins.set(belowIds["L-1"], new V(-144, -9.7, -90));
+    this.origins.set(belowIds["L-2"], new V(-144, -26, -145));
+    const home: Region = {
+      id: homeId,
+      packId: "windstars.base",
+      name: "听风楼",
+      layer: "L0",
+      entryId: homeId + ".entry",
+      data: "",
+      questId: homeId + ".beacon",
+      body: {
+        kind: "timber-inn",
+        plot: homeId,
+        palette: "indigo",
+        letter:
+          "穿过银月林的石门，沿铜轨而下。湖底石幕下有一条通往星泉的水道。",
+      },
+    };
+    for (const region of [...regions, home]) {
+      const body = region.body;
+      let origin: T.Vector3, gem: T.Group, house: House | undefined;
+      if (body.kind === "sky-terrace") {
+        origin = new V(body.x, body.y, body.z);
+        gem = terrace(scene, phys, hall, body, region.id);
+      } else {
+        const plot = region === home ? lodge : plots.get(body.plot)!;
+        origin = new V(plot.x, plot.y, plot.z);
+        house = timberHouse(scene, phys, origin, body.palette, region.name);
+        house.root.name = region.id;
+        gem = group(scene, origin.x - 2.4, origin.y + 4.91, origin.z - 2.96);
+        mesh(
+          gem,
+          new T.OctahedronGeometry(0.18),
+          new T.MeshBasicMaterial({ color: 0xffe8a5 }),
+        ).scale.y = 1.55;
+        glow(gem, 0, 0, 0, 1.24, 0xffdb78);
+      }
+      gem.visible = !save.quests.includes(region.questId);
+      const point: Point = {
+        id: region.entryId,
+        title: region.name,
+        layer: region.layer,
+        at: origin.clone().add(new V(0, 0.1, house ? 9 : 5)),
+        region,
+      };
+      this.origins.set(region.id, origin);
+      const place = { point, origin, house, gem };
+      this.structures.push(place);
+      if (region === home) continue;
+      this.places.push(place);
+      this.points.push(point);
+    }
+  }
+  local(p: T.Vector3) {
+    return this.structures.find(({ origin, house, point }) => {
+      const d = p.y - origin.y,
+        body = point.region.body;
+      return house
+        ? Math.abs(p.x - origin.x) < 7.4 &&
+            Math.abs(p.z - origin.z - 0.9) < 7.32 &&
+            d > -0.5 &&
+            d < 10
+        : body.kind === "sky-terrace" &&
+            d > -0.5 &&
+            d < 12 &&
+            Math.hypot(p.x - origin.x, p.z - origin.z) < body.r + 0.12;
+    });
+  }
+  label(p: T.Vector3) {
+    const place = this.local(p);
+    if (!place) {
+      if (this.ferry.aboard(p)) return "云舟";
+      if (Math.abs(p.y - 112) < 6 && Math.hypot(p.x - 171, p.z + 208) < 9.3)
+        return "天衡台";
+      if (
+        Math.abs(p.y - ridgeY) < 5 &&
+        p.x > 137 &&
+        p.x < 160 &&
+        Math.abs(p.z + 140) < 6
+      )
+        return "听云栈道";
+      const stratum = depthRegion(p);
+      if (stratum === "L-1")
+        return p.z > -74 ? "月脉矿道" : p.z > -95 ? "辉晶洞窟" : "沉钟遗迹";
+      if (stratum === "L-2")
+        return p.z < -187 ? "星泉密殿" : pool(p) ? "潜星水道" : "夜镜地湖";
+      return "";
+    }
+    const dy = p.y - place.origin.y;
+    return (
+      place.point.title +
+      (place.house
+        ? dy >= 6.8
+          ? " · 屋顶"
+          : dy > 3.38
+            ? " · 二层"
+            : " · 一层"
+        : "")
+    );
+  }
+  inside(p: T.Vector3) {
+    return !!depthRegion(p) || !!this.local(p)?.house?.inside(p);
+  }
+  layer(p: T.Vector3): Layer {
+    const local = this.local(p);
+    if (local) return local.point.layer;
+    const cavern = depthRegion(p);
+    if (cavern) return cavern;
+    return p.y > 93 || area(p.x, p.z, p.y) === 2
+      ? "L+2"
+      : p.y > 30
+        ? "L+1"
+        : "L0";
+  }
+  identify(p: T.Vector3) {
+    return (
+      this.local(p)?.point.region.id ??
+      below(p) ??
+      SITE_IDS[area(p.x, p.z, p.y)]
+    );
+  }
+  locate(p: T.Vector3, yaw: number): Location {
+    if (this.ferry.aboard(p)) p = this.ferry.berth();
+    const region = this.identify(p),
+      offset = this.origins.get(region) ?? zero;
+    return {
+      region,
+      layer: this.layer(p),
+      xyz: [p.x - offset.x, p.y - offset.y, p.z - offset.z],
+      yaw,
+    };
+  }
+  restore(location: Location) {
+    const origin = this.origins.get(location.region);
+    if (!origin) return null;
+    const p = origin.clone().add(new V(...location.xyz));
+    if (
+      Math.abs(p.x) > 248 ||
+      Math.abs(p.z) > 248 ||
+      p.y > 151 ||
+      p.y < -34 ||
+      (p.y < -10 && !below(p)) ||
+      this.layer(p) !== location.layer ||
+      this.identify(p) !== location.region
+    )
+      return null;
+    const swimming = !!pool(p) && !!below(p);
+    if (!this.phys.canStand(p, swimming)) return null;
+    if (swimming) return p;
+    p.y = this.phys.surface(p.x, p.y, p.z);
+    return p;
+  }
+  private collect(place: Place, message: string) {
+    if (record(this.save.quests, place.point.region.questId)) {
+      record(this.save.items, place.point.region.questId + ".reward");
+      place.gem.visible = false;
+      this.persist();
+      chime();
+    }
+    this.announce(message);
+  }
+  interact(p: T.Vector3): Interaction | undefined {
+    const passage = this.ferry.interact(p);
+    if (passage) return passage;
+    const place = this.structures.find(
+      (t) => t.house && p.distanceToSquared(t.origin) < 16 ** 2,
+    );
+    if (!place?.house) return;
+    const { origin, house, point } = place;
+    const x = p.x - origin.x,
+      y = p.y - origin.y,
+      z = p.z - origin.z;
+    if (Math.abs(y) < 1.35 && Math.hypot(x, z - 5.42) < 2.6)
+      return {
+        prompt: house.opened ? "合上木门" : "推开木门",
+        action: () => {
+          if (!house.toggleDoor(p)) this.announce("先离开门槛");
+          else this.announce(house.opened ? "右侧木梯通往阁楼" : "木门已合上");
+        },
+      };
+    const data = point.region.body;
+    if (data.kind !== "timber-inn") return;
+    if (Math.abs(y - STOREY) < 1.2 && Math.hypot(x + 2.4, z + 2.96) < 2.35)
+      return {
+        prompt: place.gem.visible ? "收取旅人的信" : "重读旅人的信",
+        action: () => this.collect(place, data.letter),
+      };
+    if (Math.abs(y) < 1.2 && Math.hypot(x + 3.32, z + 0.94) < 2.18)
+      return {
+        prompt: house.lit ? "熄灯" : "点灯",
+        action: () =>
+          this.announce(house.toggleLamp() ? "灯火初明" : "灯火已熄"),
+      };
+  }
+  tick(p: T.Vector3) {
+    if (this.phys.grounded)
+      for (const marker of this.markers) {
+        if (
+          marker.at.distanceToSquared(p) < 10 &&
+          this.layer(p) === marker.layer &&
+          record(this.save.visits, marker.id)
+        ) {
+          this.persist();
+          this.announce("已点亮 · " + marker.title + "  " + marker.layer);
+        }
+      }
+    for (const place of this.structures) {
+      const { point, origin, gem, house } = place;
+      house?.tick(p, step);
+      if (gem.visible) {
+        gem.rotation.y += 0.022;
+        if (!house && p.distanceToSquared(origin) < 3.24)
+          this.collect(place, point.title + " · 星核已点亮");
+      }
+    }
+    const place = this.local(p);
+    if (place) {
+      const id = place.point.region.id;
+      const floor =
+        place.house && p.y - place.origin.y >= 3.4 ? ".loft" : ".entry";
+      if (record(this.save.visits, id + floor)) this.persist();
+    }
+  }
+}

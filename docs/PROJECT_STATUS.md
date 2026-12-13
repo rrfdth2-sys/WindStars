@@ -1,0 +1,63 @@
+# WindStars · 项目进度总账
+核对日期：2026-12-13（北京时间）。项目管理快照；不是所有 AI 本地工作树的实时视图。每个已完成状态均限定验收层级。
+## 当前决策
+- 原创二次元日式幻想3D观景、自由探索优先：自然风景、建筑、植被、光影、天气、动作/飞行、摄影与轻量探索。暂不扩展复杂战斗、经济、背包、角色养成或强制主线。
+- Codex 在 feature/s2-strata 继承 88113ee 与 C02@8ab8ca3，未合并到 develop。其他本地工作树状态 UNKNOWN。
+- 不为候选数量而扩展范围。目标是精修出生点周边约200米并形成村庄、森林、山顶、天空岛的探索路线；V0.3.1 风景探索体验版仅为建议交付名，非正式发行。
+- 用户明确要求：符合游戏风格才使用，不符合则不用，不强行融合已购入/下载/入库素材。具体资产准入规则见 CODEX_START_HERE.md；候选库存不等于运行时选用清单。
+## 基线和阶段
+| 项 | 状态 | 证据 / 恢复入口 | 下一步 |
+|---|---|---|---|
+| main / develop | 未集成源码 | f5043d1a79cc72edb401c28019b2d764f6d089e4 | 不直接覆盖 |
+| S0 导入 | 有既有验证记录，待合并 | PR #1；feature/import-v03-workspace@a7f7919c1f16086a45252aed6fc29b8885025317 | 审核与S1共同历史 |
+| S1 更新、存档、云岭驿站 | 既有A01–A06浏览器PASS，真机NOT RUN，待合并 | PR #2；feature/worldcore-content@b3f920dd5286b533e8164195d06459fb7ce1522a；该分支docs/ACCEPTANCE.md、checks/ | 优先作候选适配基线，复验后决定合并 |
+| 另一路WorldCore | 稳定区域/ID候选，有历史测试；与S1分叉 | feature/v03-world-core@672cc45eedeacd1368763af9e2dbbaad56614d40 | Codex比较重叠和有效差异；不双重实现 |
+| S2 立体空间 | 五层连通与增量包阶段验收 PASS，未宣告 S2 完成 | feature/s2-strata@11d589c，checks/strata.md | 继续真机路线与内容扩展 |
+| S3 美术、动画 | 15 款 CC0 模型接入，树冠与法线改形、全图材质着色、C01 动作沿用 | tools/scenery.py、src/world/plots.json、tests/collection.mjs | 实机观察阴影、植被与切换距离 |
+| S4 天气、光照 | 候选阶段，游戏验收NOT RUN | G01 / 后续环境模块 | 单一时间天气状态与渲染循环 |
+| S5 高级渲染、性能 | 未确认完成 | 原总任务书 | 能力检测、降级、真机测量 |
+| S6 打包与发行 | 0.3.1 测试 APK 版本码 5，v2/v3 同证书，Web 离线导入卸载 PASS | checks/strata/{signature,offline,assets-check}.txt | 等待安卓真机覆盖安装与性能测试 |
+## 并行任务与资源进度
+| ID | 负责人 | 当前状态 | 证据 / 位置 | 下一步 |
+|---|---|---|---|---|
+| F01 QA | 免费GPT / Codex | 门、楼梯、阁楼重载及导入、云港与驿站双向隔离 PASS | tests/f01-*.mjs | 保留断言，真机待复查 |
+| F01 Gameplay | 免费GPT | 未确认独立交付入库 | F02原报告引用F01接口，不能替代实际文件 | 查找旧交付，避免重复对话实现 |
+| F02-01 NPC | 免费GPT | 独立7/7 PASS，待集成 | candidates/f02-exploration | 保留2名可选原创NPC，与F01择一复用 |
+| F02-02 发现/探索 | 免费GPT / Codex | 分段及无传送全程 PASS，月门和七站共用 SaveBook.visits | tests/route.mjs、tests/journey.mjs | 手机真机复验 |
+| F02-03 摄影 | 免费GPT / Codex | 选取 guideLines，手机构图线与隐藏 PASS | src/exploration/guides.ts | 沿用宿主相机 |
+| F02-04 提示/标记/收集 | 免费GPT | 独立8/8 PASS，待集成 | 同上 | 地图投影、遮挡与独立存档 |
+| F02-05 测试 | 免费GPT/管理AI | 本轮37/37 PASS | npm test；Node22.16.0、TS5.8.3；a5f6c244de4f6051e020e2f45b57a0c7c2113167 | 精确TS5.9.3及游戏端复测NOT RUN |
+| F03-01~05 音效 | 免费GPT / Codex | 区域混音及距离脚步已接到唯一 AudioContext | src/sound、src/audio.ts、tests/presentation.mjs | 保留合成音乐，待授权素材试听 |
+| G01 NPR | Gemini / Codex | 软三阶、暖色明暗边界及轮廓光随宿主日照，Three 0.180 Chromium PASS | src/character.ts、src/sky.ts | 无分区材质，不套用脸部 SDF |
+| G02 环境 | Gemini | 历史有交付文件名，未确认当前仓库入库与测试 | 待核对WindStars_G02_Environment.zip | 先验收已有文件，不重造 |
+| G03 场景布局 | Gemini | 建议待执行，活动工作树未知 | 计划：村庄、森林、山地；优先复用自然/建筑资产 | 先确认G02范围；完成一个精细可用场景 |
+| C01 动作/IK | Claude / Codex | WingRig 接入单根翼骨，C02 游泳相位与侧倾，保留原 IK 和 Mixer | src/animation/wings.ts、src/character.ts | 接地与翼膜仍需美术复审 |
+| D01 空间模块 | DeepSeek | 暂无经核实交付；不优先使用 | 旧并行任务书 | 先核对现有S1建筑，不重造 |
+| TA 参考 | 技术美术 | 已入库参考；未适配 | AI Resources ZIP/TA_Reference | 许可逐项确认，按WebGL移植 |
+| A01 Nature | 管理AI / Codex | Nature 原包 SHA、CRC、CC0 核验，11 款网格接入 | docs/SCENERY.md，checks/strata/geometry.txt | 后续优先复用既有资产 |
+| A02 Village | 管理AI / Codex | Village 原包 SHA、CRC、CC0 核验，4 款场景物件接入 | docs/SCENERY.md，checks/strata/styles.txt | 保留原门、楼梯和永久建筑 |
+| PM 自动入库 | 管理AI | 第三次云端发布PASS，已核实Release及附件 | 99d3304；runs/48992591129 | 后续使用原始ZIP哈希和已审核内容摘要；不重复下载 |
+| A03 音效素材 | 管理AI | 复跑成功；3/4候选下载（森林、草/石脚步、木脚步），雨声超600秒审查上限拒绝；全部待试听 | run 48994400160 / artifact 16624719296；docs/AUDIO_ASSET_REVIEW.md | 更换或审查长雨声来源；试听、解包/预算/授权验证后才正式发布 |
+| C02 运动物理 | 管理AI / Codex | 继承 8ab8ca3，俯冲惯性回归已修复，19数学、5真实物理、41桌面 PASS | src/game.ts、src/traversal/ | 安卓实机 NOT RUN |
+## 当前执行顺序
+1. 保留七站可玩基座。恢复先看 feature/s2-strata 的 DEVELOPMENT_PROGRESS.md、checks/strata.md、docs/SCENERY.md。
+2. 核对同证书安卓安装、备份与导入、触控深潜和登船、镜头和低档树冠。仅按需调用已核验资源，缺少匹配资源再补做。
+3. 保留单一 WorldCore、Rapier、动画、渲染和存档宿主。持续更新地图。NPC、剧情和全面性能优化后置。
+## 断点更新规则（每次任务完成或中断）
+每完成一轮规划、模块交付、阶段验收或任务中断时备份；更新对应任务行，不堆叠重复历史。必要的历史证据放所属分支进度文档或测试目录；本总账只保存简明状态与链接。记录日期、负责人、任务ID、实际工作分支和Commit SHA、完成项、变更文件、真实命令及PASS/FAIL/NOT RUN、阻塞、下一条可执行动作、资源路径/依赖。任何一方未提交的本地任务状态标UNKNOWN；不要推断其完成，也不要覆盖他人代码。写入前读取当前版本，写入后读回核验。若无写权限，输出精简交接记录供用户转交。
+## 新窗口最短恢复指令
+“继续 WindStars 项目。先读取 handoff/ai-resources 分支的 docs/CODEX_START_HERE.md 和 docs/PROJECT_STATUS.md，核对实际远端与当前工作树。按现有任务继续，不重新策划、不重复开发、不自动合并；完成后更新对应进度和证据。”
+
+## BGM 候选计划（2026-12-12）
+三首均已收到；轻量化及响度复验完成，用户已确认付费生成并授权项目上传，音频本体尚未发布。生成与下载时确认商用授权，保留来源记录；不直接仿制既有游戏音乐。不将未经选定的曲目上传公开仓库。后续按听感和实际游戏表现筛选，沿用宿主音乐系统。
+
+## BGM-01 / BGM-02 候选交付（用户上传）
+- BGM-01 Sunlit Rolling Hills.mp3，183.72s，4,365,497 bytes，原SHA256 31fa5748b1dbfdf9bd2a5858bb20c3bd6f16f1947f4b442592a0bf14a297162c；原响度-16.6 LUFS，true peak -4.8 dBFS。建议旷野日间。
+- BGM-02 Mountain Inn Welcome.mp3，182.832s，4,334,737 bytes，原SHA256 e1c6a3f9e15b39621e790b60821f8535f36ccd42d8b3ecd92e0310a4c4233af8；原响度-15.3 LUFS，true peak -3.3 dBFS。建议村庄/驿站。
+- 当前推荐候选ZIP WindStars_BGM01_BGM02_Candidate.zip（本地/聊天交付，非GitHub Release），3,909,137 bytes，SHA256 7c9ff5a400fcd0825f5e986a21928bb2f502b3ba89f4430945cc6cfec5c682b3；CRC PASS。44.1kHz立体声Ogg Vorbis，标称96kbps，保持完整曲式，恒定增益，移除封面与元数据。BGM01 183.68s、1,956,106 bytes、-21.05 LUFS、-8.69 dBTP、SHA256 92332c5f1ed9a7bfcbf86a917c94b6de9c9eb8f301ad5bf307d9e00f3afdd816；BGM02 182.8s、1,964,211 bytes、-21.02 LUFS、-8.96 dBTP、SHA256 07250dd74b81f497479bccb6cc611316f60587a4d6a3d636bb3cc639821dc56d。替代前次32kHz候选，不重复入库。原曲结尾明显衰减，建议完整播放、2–4秒淡入淡出及可选静默间隔，不强行无缝循环，不塞入F03环境循环。音频本身未上传公开仓库，生成时商用授权和公开再分发范围待核实；完整试听、游戏端、移动端和循环效果NOT RUN。
+## BGM 01–03 最新交付与授权确认
+用户确认曲目在 Suno 付费订阅有效期生成并授权上传项目。官方付费下载商用许可参考 https://help.suno.com/en/articles/9601665-what-rights-do-i-have-with-a-paid-subscription 。不得标记 CC0，不将源码许可自动扩展至音乐，不保证版权保护。保留原音频来源与哈希。
+- BGM03 Floating Islands.mp3 原时长187.584s、4292477 bytes，SHA256 710ef2f1df5693b2180ffa813efc5ce87b1a4c5dcfcbacc14a64763557d6a07c。与前两首同次交付；候选Ogg 187.56s、1887136 bytes、-21.05 LUFS、-9.33 dBTP、SHA256 095ec7f5265886d2878dd7bdd2d69c70ab56ce7242d611d4c59792f34fb7ec63。
+- 三首候选合包 WindStars_BGM01_03_Candidates.zip，5785686 bytes，SHA256 9a5e49eb6ab1f59a990b391f08688a78d8cce5b2c4ed39053f379c541e0ab4e4，CRC PASS；原两首Ogg字节保持不变，第三首按相同44.1kHz立体声、96kbps目标和-21 LUFS处理；完整曲目、无强制循环。附MANIFEST.json及说明。
+- **音频本体尚未上传GitHub**：当前连接器无本地二进制Release上传接口，容器无法解析GitHub；不使用绕过Suno下载限制的方式。用户可用已认证GitHub网页或本地gh完成一次上传。拟用tag asset-windstars-bgm-9a5e49eb6ab1（尚未创建），只发布此合包，不重复发布两首旧包；附件SHA匹配后更新总账为已入库。
+- 游戏试听、完整风格验收、Android及宿主集成NOT RUN。勿重复生成音乐。

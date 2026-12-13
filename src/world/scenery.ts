@@ -1,0 +1,390 @@
+import * as T from "three";
+import { height, islands, path, reserved } from "../land";
+import { blockers } from "../nature";
+import { plotsClear } from "./strata";
+import survey from "./plots.json";
+import { time } from "../sky";
+import type { Physics } from "../physics";
+import { ridgeY } from "./ferry";
+
+// Display-only prefab registry. Coordinates and navigation remain owned by WorldCore.
+export function scenery(scene: T.Scene, phys: Physics, collection: T.Object3D) {
+  const batches = new Map<
+    string,
+    { name: string; transforms: T.Matrix4[]; tints: number[] }
+  >();
+  const item = new T.Object3D();
+  const place = (
+    name: string,
+    x: number,
+    z: number,
+    scale: number,
+    angle = 0,
+    y = height(x, z),
+    slope = false,
+    tint = 0xffffff,
+  ) => {
+    const key = [
+      name,
+      Math.floor(x / 48),
+      Math.floor(z / 48),
+      Math.floor(y / 48),
+    ].join("/");
+    if (!batches.has(key))
+      batches.set(key, { name, transforms: [], tints: [] });
+    item.position.set(x, y, z);
+    item.scale.setScalar(scale);
+    item.rotation.set(0, angle, 0);
+    if (slope) {
+      const up = new T.Vector3(
+        height(x - 0.5, z) - height(x + 0.5, z),
+        1,
+        height(x, z - 0.5) - height(x, z + 0.5),
+      ).normalize();
+      item.quaternion.premultiply(
+        new T.Quaternion().setFromUnitVectors(new T.Vector3(0, 1, 0), up),
+      );
+    }
+    batches.get(key)!.tints.push(tint);
+    item.updateMatrix();
+    batches.get(key)!.transforms.push(item.matrix.clone());
+  };
+  // The original seeded layout is frozen in plots.json. It is independent
+  // of the number of mesh primitives used for each tree or stone.
+  for (const [x, z, s, angle, pink] of survey.plants) {
+    if (plotsClear(x, z)) continue;
+    const y = x === 41 && z === -14 ? 36 : height(x, z);
+    const high = y > 23 && !pink;
+    const name = high ? "Pine_2" : "CommonTree_1";
+    const tint = pink
+      ? 0xff98bf
+      : x < -87 && z < 87
+        ? 0x50c5a9
+        : high
+          ? 0x5eac84
+          : 0xa8d763;
+    place(name, x, z, 1.24 * s, angle, y - 0.1, false, tint);
+    blockers.push([x, z, 0.34 * s, y, y + 5 * s]);
+    if (s > 1.1 && y < 36 && !reserved(x + 1.2, z) && path(x + 1.2, z) > 2.1) {
+      place(
+        x < -86 ? "Fern_1" : "Bush_Common_Flowers",
+        x + 1.2,
+        z,
+        x < -86 ? 0.19 : 0.59,
+        angle,
+      );
+    }
+  }
+  for (const [x, z, s, angle] of survey.stones) {
+    if (plotsClear(x, z)) continue;
+    const y = height(x, z);
+    place(
+      angle > 3 ? "Rock_Medium_3" : "Rock_Medium_1",
+      x,
+      z,
+      0.57 * s,
+      angle,
+      y - 0.3 * s,
+    );
+    if (s > 0.9) blockers.push([x, z, s * 0.8, y - 1, y + s * 0.78]);
+    if (s > 1.7 && y < 37 && path(x, z) > 4)
+      place("Flower_3_Group", x, z + s * 0.85, 0.36, angle);
+  }
+  for (const [x, z, y, r] of islands)
+    for (let i = 0; i < 10; i++) {
+      const a = i * 2.4,
+        px = x + Math.cos(a) * r * 0.78,
+        pz = z + Math.sin(a) * r * 0.78;
+      place(
+        i % 2 ? "Flower_3_Group" : "Bush_Common_Flowers",
+        px,
+        pz,
+        i % 2 ? 0.41 : 0.65,
+        a,
+        y,
+      );
+    }
+  // Large, distant silhouettes stand outside the playable bounds. They must
+  // never intrude into caves, and do not participate in physics.
+  const skyline = new T.InstancedMesh(
+    new T.DodecahedronGeometry(1, 1),
+    new T.MeshLambertMaterial({ color: 0x55779a }),
+    survey.skyline.length,
+  );
+  survey.skyline.forEach(([x, z, w, h, rot], i) => {
+    const distance = Math.max(
+      1,
+      (260 + Math.max(54, w)) / Math.max(Math.abs(x), Math.abs(z)),
+    );
+    item.position.set(x * distance, -20, z * distance);
+    item.scale.set(w, h, 54);
+    item.rotation.set(0, rot, 0.13, "YXZ");
+    item.updateMatrix();
+    skyline.setMatrixAt(i, item.matrix);
+  });
+  scene.add(skyline);
+  // Orchard, gate sentinels, summit pines and the sacred tree on the high terrace.
+  const trees: [string, number, number, number, number, number?][] = [
+    ["CommonTree_1", 53, 112, 1.2, 1.9],
+    ["CommonTree_1", 70, 111, 1.45, 0.63],
+    ["Pine_2", 68, 103, 1.25, 0.3],
+    ["Pine_2", 52, 101, 1.47, 0.85],
+    ["TwistedTree_1", -150, -19, 0.78, -0.3],
+    ["CommonTree_1", -139, -21, 1.47, 0.1],
+    ["Pine_2", -137, -43, 1.63, 0.8],
+    ["Pine_2", -150, -48, 1.3, 2.4],
+    ["TwistedTree_1", -149, -91, 0.8, 0],
+    ["Pine_2", -139, -88, 1.59, 1.23],
+    ["Pine_2", 153, -137, 0.92, 1.3, ridgeY],
+    ["TwistedTree_1", 175, -205, 0.65, 2.54, 112],
+    ["CommonTree_1", 122.2, -232, 1.15, 2.3, 100],
+    ["CommonTree_1", 138.6, -235, 1.45, 1.4, 100],
+    ["CommonTree_1", 124.9, -209, 0.92, 1.65, 100],
+    ["CommonTree_1", 135.3, -210, 0.71, 0.8, 100],
+  ];
+  for (const [id, x, z, s, a, y = height(x, z)] of trees) {
+    place(
+      id,
+      x,
+      z,
+      s,
+      a,
+      y - 0.05,
+      false,
+      id === "TwistedTree_1" || (y === 100 && x !== 135.3)
+        ? 0xff9dbe
+        : x < 0
+          ? 0x5bc9a5
+          : 0x96ca57,
+    );
+    phys.disc(
+      x,
+      y + 2 * s,
+      z,
+      (id === "TwistedTree_1" ? 1.05 : 0.34) * s,
+      2.15 * s,
+    );
+  }
+  for (const x of [56, 66, 75, 80]) {
+    place(
+      "Prop_WoodenFence_Single",
+      x,
+      117.75,
+      1,
+      0,
+      height(x, 117.75) - 0.07,
+      true,
+    );
+    phys.box(x, height(x, 117.75) + 0.31, 117.75, 2, 0.71, 0.12);
+  }
+  place("Prop_Wagon", 66.2, 113.45, 0.85, Math.PI / 2);
+  phys.box(65.37, 6.94, 113.45, 3.15, 1.15, 1.46);
+  for (const [x, y, z, s] of [
+    [62.98, 6.5, 113.45, 0.79],
+    [57.5, 6.5, 113.45, 0.92],
+    [-145.86, -9.7, -77, 0.74],
+    [-141.2, -9.7, -80, 0.84],
+  ]) {
+    place("Prop_Crate", x, z, s, 0.16, y);
+    phys.box(x, y + s * 0.53, z, s, s * 1.06, s, 0.16);
+  }
+  for (const [x, y, z] of [
+    [56.1, 12.8, 112.6],
+    [65, 13.3, 112.56],
+    [-147, 13.5, -23.1],
+    [-141.4, 13.5, -23.1],
+    [-141.5, 11.8, -38.5],
+    [-146.5, 11.8, -38.5],
+  ]) {
+    place("Prop_Vine1", x, z, 1.2, 0, y);
+  }
+  for (let i = 0; i < 14; i++) {
+    const x = 53.5 + i * 2.14,
+      z = 116 + 0.09 * Math.sin(i);
+    place(
+      "RockPath_Round_Wide",
+      x,
+      z,
+      1.04,
+      Math.PI * (i % 2),
+      height(x, z) + 0.016,
+      true,
+    );
+  }
+  for (let i = 0; i < 8; i++)
+    place(
+      "RockPath_Round_Wide",
+      -144,
+      -21.8 - i * 2.11,
+      1.06,
+      (i % 2) * Math.PI,
+      height(-144, -21.8 - i * 2.11) + 0.03,
+      true,
+    );
+  for (const s of [-1, 1]) {
+    for (let i = 0; i < 8; i++) {
+      const x = -144 + s * (3.6 + 0.68 * Math.sin(i * 2.4)),
+        z = -40 - i * 2.21;
+      const size = 0.59 + 0.34 * Math.cos(i) ** 2;
+      place(
+        i % 2 ? "Rock_Medium_1" : "Rock_Medium_3",
+        x,
+        z,
+        size,
+        i * 0.7,
+        8.02,
+      );
+      phys.disc(x, 8.6, z, size, 0.68);
+      place("Fern_1", x, z, 0.23, i * 0.8, 8.57);
+    }
+    for (let j = 0; j < 6; j++) {
+      const x = -144 + s * (3.9 + j * 0.76),
+        z = -22 + j * 0.8;
+      place(
+        j % 2 ? "Bush_Common_Flowers" : "Fern_1",
+        x,
+        z,
+        j % 2 ? 0.8 : 0.24,
+        j * 1.7,
+      );
+    }
+    for (const x of [61, 82]) {
+      for (let j = 0; j < 5; j++)
+        place(
+          j % 2 ? "Flower_3_Group" : "Bush_Common_Flowers",
+          x + s * (2.85 + j * 0.67),
+          114.46 + 0.21 * Math.sin(j * 2),
+          j % 2 ? 0.39 : 0.54,
+          j * 2,
+        );
+    }
+    for (let i = 0; i < 9; i++) {
+      const a = s * (0.5 + i * 0.28);
+      place(
+        i % 2 ? "Flower_3_Group" : "Bush_Common_Flowers",
+        171 + 6.6 * Math.cos(a),
+        -208 + 6.6 * Math.sin(a),
+        i % 2 ? 0.48 : 0.76,
+        i * 2,
+        112,
+      );
+      if (i > 2)
+        place(
+          "Fern_1",
+          130 + Math.sin(a) * 8,
+          -233 + Math.cos(a) * 8,
+          0.39,
+          i,
+          100,
+        );
+    }
+  }
+  const swaying = new Set<T.Material>();
+  const cells: {
+    mesh: T.InstancedMesh;
+    center: T.Vector3;
+    level: number;
+    decor: boolean;
+    radius: number;
+  }[] = [];
+  for (const [key, { name, transforms, tints }] of batches) {
+    const far =
+      name === "CommonTree_1"
+        ? "CommonTree_5"
+        : name === "Pine_2"
+          ? "Pine_5"
+          : "";
+    const center = new T.Vector3().setFromMatrixPosition(transforms[0]);
+    const decor = /Flower|Fern|Bush|Vine|Fence|Path|Crate/.test(name);
+    for (const variant of far ? [name, far] : [name]) {
+      const model = collection.getObjectByName(variant);
+      if (!model) throw Error("Missing asset " + variant);
+      model.traverse((part) => {
+        if (!(part instanceof T.Mesh)) return;
+        const mat = part.material as T.MeshStandardMaterial;
+        const canopy = /^Leaves_(NormalTree|TwistedTree|Pine)$/.test(mat.name);
+        if (!swaying.has(mat)) {
+          mat.metalness = 0;
+          mat.roughness = 0.91;
+          mat.normalScale.setScalar(0.4);
+        }
+        if (/Leaves|Flowers|Vine/.test(mat.name) && !swaying.has(mat)) {
+          swaying.add(mat);
+          mat.customProgramCacheKey = () =>
+            canopy ? "windstars-canopy" : "windstars-foliage";
+          mat.onBeforeCompile = (shader) => {
+            shader.uniforms.windTick = time;
+            shader.vertexShader =
+              "uniform float windTick;\n" +
+              shader.vertexShader.replace(
+                "#include <begin_vertex>",
+                `
+           #include <begin_vertex>
+           float sway=.018*max(position.y,0.)*sin(windTick*1.57+instanceMatrix[3].x*.66+position.z*.53);
+           transformed.x+=sway;
+           transformed.z+=sway*.31;
+         `,
+              );
+            if (canopy) {
+              shader.vertexShader =
+                "varying vec3 leafTint; varying float leafHeight;\n" +
+                shader.vertexShader.replace(
+                  "#include <color_vertex>",
+                  "#include <color_vertex>\nleafTint=instanceColor;leafHeight=position.y;",
+                );
+              shader.fragmentShader =
+                "varying vec3 leafTint; varying float leafHeight;\n" +
+                shader.fragmentShader.replace(
+                  "#include <color_fragment>",
+                  `
+             float luma=dot(diffuseColor.rgb,vec3(.26,.65,.09));
+             float t=clamp(leafHeight*.126+luma*.95+.085*sin(vLand.x*2.1+vLand.z)-.15,.0,1.);
+             float bands=.41+.34*smoothstep(.35,.46,t)+.45*smoothstep(.64,.79,t);
+             vec3 pigment=leafTint*bands+vec3(.012,.03,.052)*(1.-t);
+             vec3 sunlight=vec3(.12,.09,.02)*smoothstep(.83,1.,t);
+             diffuseColor.rgb=(pigment+sunlight)*(.57+min(.7,1.4*luma));
+
+           `,
+                );
+            }
+          };
+        }
+        const cluster = new T.InstancedMesh(
+          part.geometry,
+          mat,
+          transforms.length,
+        );
+        cluster.name = "cc0/" + variant + "/" + key;
+        transforms.forEach((matrix, i) => {
+          cluster.setMatrixAt(i, matrix);
+          if (canopy)
+            cluster.setColorAt(
+              i,
+              new T.Color(tints[i] === 0xffffff ? 0x85bc62 : tints[i]),
+            );
+        });
+        cluster.castShadow = variant === name;
+        cluster.receiveShadow = true;
+        cluster.computeBoundingSphere();
+        scene.add(cluster);
+        cells.push({
+          mesh: cluster,
+          center,
+          level: far ? (variant === name ? 1 : 2) : 0,
+          decor,
+          radius: cluster.boundingSphere!.radius,
+        });
+      });
+    }
+  }
+  return (camera: T.Camera, q: number, underground: boolean) => {
+    skyline.visible = !underground;
+    for (const { mesh, center, level, decor, radius } of cells) {
+      const d = center.distanceTo(camera.position);
+      const close = d < [54, 78, 106, 135][q];
+      mesh.visible =
+        d < radius + (decor ? [52, 75, 100, 148] : [158, 214, 292, 395])[q] &&
+        (level === 0 || level === (close ? 1 : 2));
+    }
+  };
+}

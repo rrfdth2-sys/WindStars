@@ -1,0 +1,36 @@
+{
+  "worldId": "windstars",
+  "protocolVersion": 1,
+  "packId": "windstars.cloudridge-inn",
+  "version": "0.3.1",
+  "name": "云岭驿站",
+  "releaseNotes": "流灯古镇西侧增设两层驿站。进门右转登上木梯，在阁楼收取远行人的信。",
+  "requiresCore": ">=0.3.0 <0.4.0",
+  "requires": [
+    {
+      "packId": "windstars.base",
+      "versionRange": "^0.3.0"
+    }
+  ],
+  "conflicts": [],
+  "overrides": [],
+  "saveMigration": {
+    "mode": "additive",
+    "id": "windstars.cloudridge-inn.v1"
+  },
+  "regions": [
+    {
+      "id": "windstars.cloudridge-inn.west",
+      "entryId": "windstars.cloudridge-inn.west.entry",
+      "layer": "L0",
+      "data": "regions/west.json"
+    }
+  ],
+  "files": [
+    {
+      "path": "regions/west.json",
+      "bytes": 327,
+      "sha256": "75284745862eaea33219ccd978880882d568b8d02a9f83f982acbe2914cb5888"
+    }
+  ]
+}

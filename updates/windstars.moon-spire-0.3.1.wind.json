@@ -1,0 +1,51 @@
+{
+  "manifest.json": {
+    "worldId": "windstars",
+    "protocolVersion": 1,
+    "packId": "windstars.moon-spire",
+    "version": "0.3.1",
+    "name": "月脉双庭",
+    "releaseNotes": "在听风楼东侧开放两层归帆馆，在辉晶洞窟正上方增设银霄台。切换到天空层可单独传送。",
+    "requiresCore": ">=0.3.1 <0.4.0",
+    "requires": [
+      {
+        "packId": "windstars.base",
+        "versionRange": "^0.3.1"
+      }
+    ],
+    "conflicts": [],
+    "overrides": [],
+    "saveMigration": {
+      "mode": "additive",
+      "id": "windstars.moon-spire.v1"
+    },
+    "regions": [
+      {
+        "id": "windstars.moon-spire.east",
+        "entryId": "windstars.moon-spire.east.entry",
+        "layer": "L0",
+        "data": "regions/east.json"
+      },
+      {
+        "id": "windstars.moon-spire.sky",
+        "entryId": "windstars.moon-spire.sky.entry",
+        "layer": "L+2",
+        "data": "regions/sky.json"
+      }
+    ],
+    "files": [
+      {
+        "path": "regions/east.json",
+        "bytes": 269,
+        "sha256": "203c54cec3229df3ba19ff00365f5b2008252bfbdd0a0874fc894f759c1be6be"
+      },
+      {
+        "path": "regions/sky.json",
+        "bytes": 170,
+        "sha256": "3fd6439015c28d2d491103c7c80a15c969fef4d4a8b193b3aa913582aca260ea"
+      }
+    ]
+  },
+  "regions/east.json": "{\"id\":\"windstars.moon-spire.east\",\"name\":\"归帆馆\",\"questId\":\"windstars.moon-spire.east.beacon\",\"body\":{\"kind\":\"timber-inn\",\"plot\":\"windstars.base.ridge.east\",\"palette\":\"jade\",\"letter\":\"银霄台下是月脉矿道。水下石幕的另一边，星泉昼夜长明。\"}}",
+  "regions/sky.json": "{\"id\":\"windstars.moon-spire.sky\",\"name\":\"银霄台\",\"questId\":\"windstars.moon-spire.sky.beacon\",\"body\":{\"kind\":\"sky-terrace\",\"x\":-144,\"y\":109,\"z\":-95,\"r\":12,\"hall\":true}}"
+}
