@@ -58,13 +58,16 @@ let browser;
 try {
  const baseURL="http://127.0.0.1:"+host.httpServer.address().port;
  browser=await chromium.launch({executablePath:process.env.CHROMIUM??"/usr/bin/chromium",args:["--no-sandbox","--use-angle=swiftshader","--enable-unsafe-swiftshader"]});
- const page=await browser.newPage({baseURL,viewport:{width:880,height:470},isMobile:true,hasTouch:true});
+ const context=await browser.newContext({baseURL,viewport:{width:880,height:470},isMobile:true,hasTouch:true});
+ let page=await context.newPage();
  const errors=[], requests=[];
  console.log("Testing exact local production proof at",baseURL);
+ const track=()=>{
  page.on("console",m=>{if(m.type()==="error"||m.type()==="warning")console.log("browser:",m.text());});
  page.on("requestfailed",r=>console.log("request failed",new URL(r.url()).pathname,r.failure()?.errorText));
  page.on("pageerror",e=>errors.push(e.message));
  page.on("request",r=>{const u=new URL(r.url());if(u.pathname.startsWith("/e10b-assets/objects/"))requests.push(u.pathname.split("/").at(-1))});
+ };track();
  const active=async()=>{
   console.log("Waiting for boot",page.url());
   await page.waitForFunction(()=>document.body.dataset.ready==="1"||document.querySelector("#loading")?.textContent.includes("失败"),null,{timeout:120000});
@@ -76,7 +79,10 @@ try {
  assert.match(await page.locator("#name").textContent(),/风语草原/);
  console.log("Base service worker active, request objects",requests.length);
  assert.deepEqual(requests,[],"shell must not preload approved art for a remotely located area");
- await page.goto("/index.html#showcase="+districts[0].id,{waitUntil:"commit",timeout:120000});await active();
+ await page.close();
+ page=await context.newPage();
+ track();
+ await page.goto("/#showcase="+districts[0].id,{waitUntil:"commit",timeout:120000});await active();
  assert.deepEqual(requests.sort(),plan.objects.map(r=>r.path).sort());
  await page.waitForFunction(async names=>{
     const cache=await caches.open((await caches.keys()).find(k=>k.startsWith("windstars:")));
