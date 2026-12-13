@@ -1,7 +1,15 @@
 # WindStars
 风与群星之境·开放世界
 
-## 0.3.2 · 风车花坡与月脉浅河
+## 0.3.4 · S2-X 五层连通与立体交通
+
+[安装、玩法、复验及限制](docs/S2X_RELEASE.md) · [连续五层实测](checks/s2x/grand-tour.txt) · [可选朝露西庭数据包](updates/windstars.aurora-garden-0.3.4.wind.json) · [交付文件校验](checks/s2x/SHA256SUMS.txt)
+
+从银月门走进辉晶洞，向东可进矿道环线、蕨林斜井和青铜矿梯。沉星阶道有不下水的密殿干路，悬瀑下另有可潜泳的琉璃暗河。古镇索道、凌霄升降台和三站云舟打通山地与天空；不需要飞行。新增四线九站均可往返与召回。
+
+**原应用请保留，先导出存档。** 本次签名体验包使用独立包名，可与原版并存，不继承原应用数据。原包名套件尚未签名，不能直接安装。以下历史说明中“同签覆盖”不适用于该体验包。
+
+## 历史版本 0.3.2 · 风车花坡与月脉浅河
 
 承接七站基座 88113ee 和五层探索 c56c25f 的首轮画质与矿道升级。核心为 Android 版本码 7 或静态 Web 版，保留世界 ID、存档格式 2 和内容协议 1。安装前在旧版本设置导出存档，使用同签名 APK 覆盖安装。无需卸载或清空数据。Web 版沿用同源地址。浏览器和 APK 不共享本地存储，跨设备用手动导出和导入。
 
@@ -27,7 +35,7 @@ npm run dev -- --host 127.0.0.1 --port 3100
 
 - [开发进度](DEVELOPMENT_PROGRESS.md) 记录当前分支、已测内容和继续开发的位置。
 - [协作约定](AGENTS.md)、[完整任务](docs/V03_MASTER_TASK.md) 与 [路线](docs/ROADMAP.md) 是当前规范。旧任务中的技术与操作说明见 [V0.2 指南](docs/V02_GUIDE.md)。
-- 本轮开发分支沿用 feature/exploration-route 的后继 feature/s2-strata，PR #6 叠在 #5 上。main 仅用于审核后的稳定版本。构建产物、密钥、设备存档和依赖目录不纳入版本控制。
+- 本轮开发分支为 feature/s2x-connected-network，基于 Build 8 独立接续。main 仅用于审核后的稳定版本。构建产物、密钥、设备存档和依赖目录不纳入版本控制。
 - 使用静态服务器加载 dist。Android 包装见 [交接入口](START_HERE.md)，构建默认使用临时签名。
 - 第三方组件见 [许可说明](public/licenses/NOTICE.txt)。checks 为本轮记录，verification 为 V0.2 原始记录。
 
