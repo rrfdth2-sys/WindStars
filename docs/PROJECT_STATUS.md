@@ -2,6 +2,11 @@
 
 ## 最新跨会话交接 · 2026-12-13（优先于下文历史）
 
+### S6-B A–D 与 E10-B M13 生产复核 · 2026-12-14（UTC+8）
+远端 S6-B HEAD `d81cee2b43c374ccdfc0bdc7b329256db05342fe`。A已完成824格；B悬瀑望台/蕨林斜井222格、37处净空以上石垂，7999合法/1227负例，4959干路步与14711原湿路步，补齐9个旧格式开页重载（最大差3.823µm）及10878干底遮挡采样；C琉璃暗河/回光密道/蓝萤庭408格，72966原判定无漂移、14705双水路步、5旧档重载0m；D西廊四段97.6m、3110新增三角面、9570合法/4773负例、4520接触、3955水场探针，5036贯通步含1759游泳。D实际候选地图引用M9铁灯托一件（32791 B、12mm壁缝、3.278m净空、无碰撞或发光行为），两生产线已实现首件真实候选应用。下一步悬瀑望台复用S4轻量瀑布视觉、保留原水动力，随后A–D联合回归及交付；各阶段PASS为开发提交证据，不等于正式世界默认启用、合并或安卓发行。见 DEVELOPMENT_PROGRESS.md、docs/S6B_B_KARST.md、S6B_C_EROSION.md、S6B_D_WEST.md 与 checks/s6b/D-approved-one.txt。
+E10-B HEAD `793c5107bd3a9915fd6b48bca4bb0e46c0811563` M13：旧15+增量13=28款已批准（开发注册表，非发行包）。M13审8技术通过8、审美批准5（地表细叶丛/小菌簇/矮方石饰面，干燥L-1捆扎木料/棕陶瓶），增量12对象503008B，重复零写入。全库531：只归一化477、旧15、增量13、改过仍候选15、独立设计原型1、首批暂缓10；503未准入。M12一套实景6件技术门禁32.924秒，M13双区8件72.397秒，仅工具/测试用时，不代表总工时、token或手机性能；全库分类不等于批准。M11a真门洞原型尚未正式开放，禁止生产使用。依现有原则逐批批准、按引用加载、地图作者单独验收，不为消化库存强行布置。见 docs/E10B_ASSET_APPROVALS.md、checks/e10b/production-m13-inventory-summary.txt、production-m13-regression.txt。
+S5-A、R01无新远端提交；C04未收到离线交付，G03-R2未收到，S8/DLC继续暂缓。管理AI本轮核查HEAD、提交及开发日志，未独立复跑、未取得新图片/成品包、未确认其他AI未提交状态。仅更新总账，不修改代码、不派发、不合并。
+ 
 ### G03-R1 修订包复验 · 2026-12-14（UTC+8）
 收到 WindStars-G03-R1.zip（40371 B，SHA256 `0b70508cb58603c08e02389cff26784321d6bc1622bc3a778dff9ede31e3b8c0`），14文件 CRC PASS；隔离 Node22.16.0 执行 node --test tests/g03/g03.test.mjs 6/6 PASS。保留字段分离、Map防原型继承、E10层/尺度/碰撞校验、确定性模板、增量和紧凑摘要。测试为合成fixture，非实际工坊。
 正式接入仍阻塞：在已核对的C04 B12真实源码取 e09-data.json（nature.models 68中11批准、village.models 176中4批准）复验，R1误按顶层models读取，实际e09Count=0，真实world.json中的Rock_Medium_3及Bush_Common_Flowers被拒。真实 E10-B HEAD `793c5107bd3a9915fd6b48bca4bb0e46c0811563` 的registry.ts由分包源数据推导productionCatalog，e10b-approved.json已有13行；不能用fixture代替。studio-bridge.mjs仍重写clearance/footprint（仅检查非通道对象首点，宿主检查全部点，且未复用track曲线），未实际调用现有scatter/check。独立负例：空layout/空plan、无QA数据默认strictNotRun=false，仍写出目标文件且compactReport.passed=true、status PARTIAL_NOT_RUN、9项未跑；一件有支撑数据另一件缺失，floating检查WARN且不列入notRun；缺邻域高度样本grade返回0；fs.writeFileSync非原子。修订应限于真实registry/布局与工坊接口薄适配、缺数据默认拒正式写入、部分未测逐项记录、只写独立候选且原子提交、真实接口负例测试；不再扩展模板或复制引擎。原包未入库、无G03分支、真实WebGL/Rapier/Android NOT RUN。本轮只登记审核，不派发新任务或改运行时代码。S6-B远端另见 `d81cee2b43c374ccdfc0bdc7b329256db05342fe`，未深入审核其增量，不在此声称新阶段通过；S8/DLC仍暂缓。
