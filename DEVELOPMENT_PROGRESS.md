@@ -169,3 +169,8 @@ fd2c55d 上补充 src/main.ts 双肩位射线与近距离遮挡保护、src/natu
 - 机械回修 e01f5f6；0.3.5 并装版安卓识别名 art.windstars.realm.s2x.cablefix，签名、清单、资源逐字节与 Web 一致性见 checks/s2x/cable-build.txt。原包及 Build 9 互不覆盖，旧下载、内容包与存档保留。Build 9 临时签名未保留，不能在其上直接升级。用户可先导出、导入复核，保留备份后再自行移除旧体验版，或只试 Web，不主动卸载旧程序。
 - 交接文档 docs/S2X_CABLE_B10.md，复验命令 npm run test:cable；照片脚本 tests/cable-views.mjs。仅索道范围，无需重新打内容包。Android 真机及原签名升级 NOT RUN，没有合并任何分支。
 - Build 10 成品的断网重开、朝露西庭安装、重启保持及移除返回永久地图已通过。交付包括实测图九张与一段 8.83 秒游戏分段实录（两段之间剪接，段内原始 6fps 采样）；交付哈希见 checks/s2x/cable-build.txt。
+
+### 2026-12-13 · V0.4.0 G0 / 独立集成起点
+- 分支 feature/v040-integration；直接基于 S2-X Build 10 远端 68db6691db6324bb4cae04149b0cb4a4a49157a2，树 6753fc3b2d2da0fbb36371ed99cfb9c653e48392。预审、分叉及 WIP 冻结清单见 docs/V040_PREINTEGRATION.md。此阶段只增加记录，不改变核心。
+- 隔离基线重建：Node 24.24.0 / Chromium 软件 WebGL；构建、存档和协议、五层连续 33,827 步无飞行传送重载、缆车门与净空双向 1,423 步、交通召回和中途恢复、月脉双庭与朝露西庭共存、西桥实走、浏览器文件导入导出、卸包回永久庭园均通过。命令与原始结果见 checks/v040/G0-build10.txt。桌面浏览器不代表 Android 真机。
+- 下一步：G1 合流 47fb6c2 / 30f23cc 的工坊，保留 Build 10 机械与旧地形。内容 ABI 继续严格按 0.3.5；发布版号稍后单列升级。未改 main / develop，尚非交付版。
