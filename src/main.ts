@@ -1,3 +1,4 @@
+import { mineHint } from "./cartography/galleries";
 /// <reference types="vite/client" />
 import { preview } from "./cartography/layout";
 import { bloom } from "./world/bloom";
@@ -1017,7 +1018,7 @@ async function boot() {
         world.label(p) || (inCourt ? "天弦星庭" : sites[region][0]);
       const next = route.next;
       el("route").textContent = underground
-        ? "✧ 向北深入 · 向南返回银月林"
+        ? "✧ " + mineHint(p)
         : next
           ? "✧ " +
             next.name +
@@ -1064,7 +1065,10 @@ async function boot() {
           : phys.props.some((o) => p.distanceTo(o.mesh.position) < 3.5)
             ? "推动物件"
             : "";
-    const diveHint = underground && p.z < -146 && p.z > -190;
+    const diveHint =
+      underground &&
+      ((Math.abs(p.x + 144) < 10.1 && p.z < -146 && p.z > -190) ||
+        (Math.abs(p.x + 84) < 4.1 && p.z < -164 && p.z > -192));
     near = world.interact(p)?.prompt || near;
     inter.textContent = near ? (mobile ? "点按 ◇  " : "F　") + near : "";
     if (diveHint)

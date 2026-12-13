@@ -57,7 +57,7 @@ function add(f: Feature, i: number) {
 }
 for (const f of tunnels) for (let i = 1; i < f.points.length; i++) add(f, i);
 for (const f of routes)
-  if (f.kind === "lift") {
+  if (f.kind === "lift" && f.points[0][3].startsWith("L-")) {
     const [[x, y, z, l], [, top]] = f.points;
     cuts.push({ x, z, size: 5, y: top - 0.12 });
     for (let i = x - 3; i < x + 3; i++)
@@ -78,7 +78,11 @@ export function underground(p: { x: number; y: number; z: number }) {
   const c = cellAt(p.x, p.z);
   if (!c || c.exit) return null;
   const dy = p.y - c.floor(p.x, p.z);
-  if (dy < -0.5 || dy >= (c.shaft ? c.height - 0.46 : c.open ? 2.4 : c.height))
+  if (
+    dy < -0.5 ||
+    dy >=
+      (c.shaft ? c.height - 0.46 : c.open ? Math.min(2.8, c.height) : c.height)
+  )
     return null;
   return c;
 }

@@ -1,8 +1,31 @@
+import { cells } from "./cartography/cells";
 import type { Pilgrimage } from "./exploration/pilgrimage";
 import { courtIsles } from "./world/starCourt";
 import { height, path, sites, PI, islands } from "./land";
 export const el = <T extends HTMLElement = HTMLElement>(id: string) =>
   document.getElementById(id) as T;
+// Cache excavation geometry once. The atlas and small radar consume the same
+// layer masks that drive collision and save lookup, including ramp splits.
+const survey = new Map<string, HTMLCanvasElement>();
+for (const layer of ["L-1", "L-2"]) {
+  const tile = document.createElement("canvas");
+  tile.width = tile.height = 510;
+  const pen = tile.getContext("2d")!;
+  for (const c of cells.values())
+    if (c.layer === layer) {
+      pen.fillStyle = c.shaft
+        ? "#fec878"
+        : c.exit
+          ? "#7df6ab"
+          : c.id === "drowned-river"
+            ? "#39cce3"
+            : c.open
+              ? "#c9a776"
+              : "#7587ac";
+      pen.fillRect(255 + c.x, 255 + c.z, 1, 1);
+    }
+  survey.set(layer, tile);
+}
 const map = document.createElement("canvas");
 map.width = map.height = 510;
 const g = map.getContext("2d")!;
@@ -89,6 +112,7 @@ function backdrop(c: CanvasRenderingContext2D, l: Layer, w: WorldCore) {
       c.stroke();
       c.fillStyle = "#132038be";
       c.fillRect(-156, l === "L-1" ? -209 : -126, 24, l === "L-1" ? 83 : 91);
+      c.drawImage(survey.get(l)!, -255, -255);
     } else {
       const lower = l === "L+1";
       if (lower) {
@@ -210,9 +234,9 @@ export function atlas(
   );
   const c = canvas.getContext("2d")!;
   const deep = layer.startsWith("L-");
-  const zoom = deep ? 5 : 1,
-    ox = deep ? mineX : 0,
-    oz = layer === "L-1" ? -82 : layer === "L-2" ? -166 : 0;
+  const zoom = deep ? 3.65 : 1,
+    ox = deep ? -118 : 0,
+    oz = layer === "L-1" ? -96 : layer === "L-2" ? -170 : 0;
   c.scale(2, 2);
   c.translate(255, 255);
   c.save();
@@ -292,14 +316,16 @@ export function atlas(
     dot(m.at.x, m.at.z, 7, lit(world, m) ? "#56ffe6" : "#dac6f4", m.id);
     const right =
       m.at.x > 140 || deep || m.at.x === -144 || (m.at.x > 65 && m.at.x < 120);
-    if (m.id.endsWith(".zenith")) label(m.title, m.at.x, m.at.z, 38, 26);
+    if (deep && m.id.includes(".network."))
+      label(m.title, m.at.x, m.at.z, 55, m.id.endsWith(".fork") ? 22 : -13);
+    else if (m.id.endsWith(".zenith")) label(m.title, m.at.x, m.at.z, 38, 26);
     else if (m.id.endsWith(".pier")) label(m.title, m.at.x, m.at.z, -56, 8);
     else
       label(
         m.title,
         m.at.x,
         m.at.z,
-        deep ? 112 : right ? 53 : -50,
+        deep ? -65 : right ? 53 : -50,
         deep ? 6 : m.at.z > 95 ? 24 : 6,
       );
   }
@@ -309,13 +335,13 @@ export function atlas(
   }
   if (layer === "L+1") label("渡风台", -72, -86);
   if (layer === "L-1") {
-    label("南 · 银月林", mineX, -40, -109, 4);
-    label("沉钟遗迹", mineX, -101, -111, 5);
-    label("北 · 夜镜地湖", mineX, -123, 111, 4);
+    label("南 · 银月林", mineX, -40, -80, 4);
+    label("沉钟遗迹", mineX, -101, -78, 5);
+    label("北 · 夜镜地湖", mineX, -123, -76, 4);
   }
   if (layer === "L-2") {
-    label("水下石幕", mineX, -168, -112, 4);
-    label("南 · 回矿道", mineX, -129, -103, 5);
+    label("水下石幕", mineX, -168, -80, 4);
+    label("南 · 回矿道", mineX, -129, -77, 5);
   }
   if (current === layer) dot(x, z, 5, "#ff623f");
   label("N", ox, oz, -231, -218);

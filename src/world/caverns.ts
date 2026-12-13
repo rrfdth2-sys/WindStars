@@ -97,31 +97,7 @@ export function caverns(scene: T.Scene, phys: Physics, collection: T.Group) {
   geometry.setIndex(idx);
   geometry.computeVertexNormals();
   const clock = { value: 0 };
-  const stone = new T.ShaderMaterial({
-    side: T.DoubleSide,
-    vertexColors: true,
-    uniforms: { clock },
-    vertexShader: `varying vec3 at,tint;
-   void main(){at=position;tint=color;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
-    fragmentShader: `varying vec3 at,tint;uniform float clock;
-   void main(){
-    vec3 n=normalize(cross(dFdx(at),dFdy(at)));
-    float veins=sin(at.y*3.+sin(at.z*.7)+cos(at.x*.9)+.45*sin(at.z*2.5+at.x));
-    float glow=.5+.5*sin(.7*at.z+at.x*.7+sin(at.z*1.13-at.x*1.43));
-    vec3 col=tint*(.46+.28*glow+.27*smoothstep(.28,.4,veins));
-    col+=vec3(.025,.18,.22)*pow(glow,4.)*smoothstep(2.,7.,abs(at.x));
-    float channel=abs(at.x+5.4-1.32*sin((-at.z-81.)*.29));
-    float springGlow=exp(-channel*.44)*smoothstep(78.,82.,-at.z)*(1.-smoothstep(100.,104.,-at.z));
-    col+=vec3(.007,.23,.33)*springGlow*(.82+.18*sin(at.z*3.+at.x*2.+clock));
-    col*=.75+.25*smoothstep(.1,.6,abs(veins));
-    float water=1.-smoothstep(-28.,-26.9,at.y);
-    float caustic=abs(sin(at.x*3.+sin(at.z*2.+clock))+sin(at.z*3.7+cos(at.x+clock*.8)+at.y));
-    col+=water*vec3(.04,.43,.53)*pow(1.-min(1.,caustic),7.);
-    float haze=1.-exp(-.019*length(cameraPosition-(at+vec3(-144.,0.,0.))));
-    gl_FragColor=vec4(mix(col,vec3(.035,.074,.16),haze),1.);
-    #include <colorspace_fragment>
-   }`,
-  });
+  const stone = mineStone(clock, mineX);
   mesh(root, geometry, stone);
   hillGate(root, phys);
   spring(root, phys);
@@ -433,4 +409,33 @@ export function caverns(scene: T.Scene, phys: Physics, collection: T.Group) {
       );
     spray.attributes.position.needsUpdate = true;
   };
+}
+
+// Both old and newly cut galleries use the same vein, caustic and fog response.
+export function mineStone(clock: { value: number }, originX = 0) {
+  return new T.ShaderMaterial({
+    side: T.DoubleSide,
+    vertexColors: true,
+    uniforms: { clock, originX: { value: originX } },
+    vertexShader: `varying vec3 at,tint;
+   void main(){at=position;tint=color;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+    fragmentShader: `varying vec3 at,tint;uniform float clock,originX;
+   void main(){
+    vec3 n=normalize(cross(dFdx(at),dFdy(at)));
+    float veins=sin(at.y*3.+sin(at.z*.7)+cos(at.x*.9)+.45*sin(at.z*2.5+at.x));
+    float glow=.5+.5*sin(.7*at.z+at.x*.7+sin(at.z*1.13-at.x*1.43));
+    vec3 col=tint*(.46+.28*glow+.27*smoothstep(.28,.4,veins));
+    col+=vec3(.025,.18,.22)*pow(glow,4.)*smoothstep(2.,7.,abs(at.x));
+    float channel=abs(at.x+5.4-1.32*sin((-at.z-81.)*.29));
+    float springGlow=exp(-channel*.44)*smoothstep(78.,82.,-at.z)*(1.-smoothstep(100.,104.,-at.z));
+    col+=vec3(.007,.23,.33)*springGlow*(.82+.18*sin(at.z*3.+at.x*2.+clock));
+    col*=.75+.25*smoothstep(.1,.6,abs(veins));
+    float water=1.-smoothstep(-28.,-26.9,at.y);
+    float caustic=abs(sin(at.x*3.+sin(at.z*2.+clock))+sin(at.z*3.7+cos(at.x+clock*.8)+at.y));
+    col+=water*vec3(.04,.43,.53)*pow(1.-min(1.,caustic),7.);
+    float haze=1.-exp(-.019*length(cameraPosition-(at+vec3(originX,0.,0.))));
+    gl_FragColor=vec4(mix(col,vec3(.035,.074,.16),haze),1.);
+    #include <colorspace_fragment>
+   }`,
+  });
 }

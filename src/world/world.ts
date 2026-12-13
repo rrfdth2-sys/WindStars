@@ -1,3 +1,4 @@
+import { galleries } from "../cartography/galleries";
 import { excavation } from "../cartography/excavation";
 import { underground } from "../cartography/cells";
 import { connections } from "../cartography/traffic";
@@ -79,6 +80,7 @@ export class WorldCore {
     this.ferry = skyPass(scene, phys, hall);
     connections(scene, phys);
     excavation(scene, phys);
+    galleries(scene, phys);
     this.cavern = caverns(scene, phys, collection);
     this.origins.set(belowIds["L-1"], new V(-144, -9.7, -90));
     this.origins.set(belowIds["L-2"], new V(-144, -26, -145));

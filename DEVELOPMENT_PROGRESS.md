@@ -128,3 +128,8 @@ fd2c55d 上补充 src/main.ts 双肩位射线与近距离遮挡保护、src/natu
 ### 2026-12-13 · feature/connected-world-studio · 阶段 1 · 0.3.3 Build 8
 - 基线回归见 bac0068。npm run studio 在 /studio.html 开启五层开发工具，草稿在本机，试走使用独立会话存档。校验导出的 JSON 放入 src/cartography/world.json 即随核心构建。沿用 WorldCore、现有 GLB、Rapier 和原云舟支撑解算。
 - node tests/studio.mjs 通过，木箱高度 1.075 m，定位恢复偏差 0.0175 m。协议、构建、同签名及资源一致性通过，原图与日志见 checks/connected/editor。Android 未上机。下一步实装并验收多站交通与新洞道。
+
+### 2026-12-13 · feature/s2x-connected-network · S2-X 1 / 东矿网
+- 从 Build 8 4c9f5af 独立接续；已读 handoff/ai-resources 的 S2_X_CONNECTED_WORLD、资源索引及本分支 SCENERY。两套 CC0 缓存经构建工具核验，沿用现有 15 款和材质。未引入另一套运行时。
+- 原辉晶厅东墙接折光矿厅，矿轨南侧经蕨林斜井通往第二地表出口，北环接沉星阶道。深层干路直通星泉密殿，另一向走悬瀑、潜入琉璃暗河后到达潮汐祭场；水陆分支都可返回。使用同一组三维格网生成坡道、顶壁、落地与区域；沿用原矿洞岩纹、浅河水帘、分层地图及存档。
+- tsc --noEmit、FAST=1 node tests/veins.mjs（15,121 帧、不启飞、无传送）、STRATA=1 node tests/journey.mjs（旧七站及旧地湖往返）PASS，见 checks/s2x/mine.txt。实际设备、全量保存、交通与签名尚未验收。下一断点：复用现有 carrier 接入矿梯、缆车、空港升降台及多站云舟；不改已有分支。

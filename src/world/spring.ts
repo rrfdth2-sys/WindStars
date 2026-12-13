@@ -40,27 +40,7 @@ export function spring(root: T.Group, phys: Physics) {
     const d = 91 - 24 * p.getY(i);
     p.setXYZ(i, bend(d) + p.getX(i) * 3.28, level - 0.029, -d);
   }
-  function flow(fall: boolean) {
-    return new T.ShaderMaterial({
-      side: T.DoubleSide,
-      transparent: true,
-      depthWrite: false,
-      uniforms: { clock: time, fall: { value: +fall } },
-      vertexShader: `varying vec2 flowUV;void main(){flowUV=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
-      fragmentShader: `varying vec2 flowUV;uniform float clock,fall;
-    void main(){
-      float x=flowUV.x,y=flowUV.y;
-      float v=y*mix(89.,14.,fall)+clock*mix(3.2,9.,fall);
-      float f=sin(23.*x+sin(v*.37))+cos(v+4.*sin(6.*x+v*.17));
-      float edge=smoothstep(.4,.5,abs(x-.5)+f*.027);
-      float lace=smoothstep(1.15,1.84,f);
-      float strands=sin(x*79.+.63*sin(v*.58))*.5+.5;
-      vec3 col=mix(vec3(.01,.33,.51),vec3(.11,.83,.86),.5+.2*f);
-      col+=vec3(.42,.49,.48)*(edge+.51*lace+fall*(.11+.6*strands));
-      gl_FragColor=vec4(col,mix(.6+.3*lace,.31+.39*strands,fall));
-    }`,
-    });
-  }
+
   const water = mesh(root, ribbon, flow(false));
   water.castShadow = false;
   const fall = mesh(
@@ -210,4 +190,26 @@ export function hillGate(root: T.Group, phys: Physics) {
         0,
       );
   }
+}
+
+export function flow(fall: boolean) {
+  return new T.ShaderMaterial({
+    side: T.DoubleSide,
+    transparent: true,
+    depthWrite: false,
+    uniforms: { clock: time, fall: { value: +fall } },
+    vertexShader: `varying vec2 flowUV;void main(){flowUV=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+    fragmentShader: `varying vec2 flowUV;uniform float clock,fall;
+    void main(){
+      float x=flowUV.x,y=flowUV.y;
+      float v=y*mix(89.,14.,fall)+clock*mix(3.2,9.,fall);
+      float f=sin(23.*x+sin(v*.37))+cos(v+4.*sin(6.*x+v*.17));
+      float edge=smoothstep(.4,.5,abs(x-.5)+f*.027);
+      float lace=smoothstep(1.15,1.84,f);
+      float strands=sin(x*79.+.63*sin(v*.58))*.5+.5;
+      vec3 col=mix(vec3(.01,.33,.51),vec3(.11,.83,.86),.5+.2*f);
+      col+=vec3(.42,.49,.48)*(edge+.51*lace+fall*(.11+.6*strands));
+      gl_FragColor=vec4(col,mix(.6+.3*lace,.31+.39*strands,fall));
+    }`,
+  });
 }
