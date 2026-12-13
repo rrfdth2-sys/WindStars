@@ -1,0 +1,152 @@
+
+> wind-and-stars@0.3.4 test:c03
+> node tests/c03-math.mjs && node tests/c03-obstacles.mjs && node tests/c03.mjs
+
+✔ 滑翔稳态：空速和滑翔比接近配置 (90.586535ms)
+✔ 俯冲加速，拉起不会凭空增加能量 (8.741127ms)
+✔ 持续抬头会失速下沉，且数值稳定 (21.60445ms)
+✔ 右转向 +X，坡度受限 (5.510013ms)
+✔ 上升气流使滑翔爬升 (7.955063ms)
+✔ 飞行：达到巡航速度，松手后平滑减速 (41.417149ms)
+✔ 帧率无关：30Hz 与 120Hz 结果接近 (11.208546ms)
+✔ 浮力：高处入水后稳定漂浮在设定浸没深度 (24.246634ms)
+✔ 游泳：稳态速度、下潜、上浮不飞出水面 (18.305629ms)
+✔ 水流带动角色 (46.782621ms)
+✔ 碰撞反馈清除撞墙速度；触地退出滑翔 (3.530422ms)
+✔ 离地过近或在地面时不接管 (0.307069ms)
+✔ 异常输入不产生 NaN (1.161022ms)
+✔ 风场：区域外无影响，边缘平滑 (0.388932ms)
+✔ ground cannot fly without an explicit launch (0.511243ms)
+✔ nonfinite wind/current and invalid config (0.607787ms)
+✔ reset clears motion and animation; no commit crash (13.667046ms)
+✔ invalid water current stays finite (4.87956ms)
+✔ host explicit mode does not replace energy and ability authority (0.255331ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 320.627125
+{
+  hz: 10,
+  p: { x: 0, y: -0.6367055564751203, z: -15.936931491321232 },
+  minY: -3.3644309141526296,
+  maxY: -0.5974681982432182
+}
+{
+  hz: 30,
+  p: { x: 0, y: -0.6367055564751206, z: -15.936931491321237 },
+  minY: -3.3652975787775326,
+  maxY: -0.5974421167904628
+}
+{
+  hz: 60,
+  p: { x: 0, y: -0.6367055564751203, z: -15.936931491321237 },
+  minY: -3.3653702652960757,
+  maxY: -0.59737183063501
+}
+{
+  hz: 120,
+  p: { x: 0, y: -0.6367055564751203, z: -15.93693149132123 },
+  minY: -3.3653940164284055,
+  maxY: -0.59737183063501
+}
+✔ two thrust maxima per stroke, drag on release (3.642492ms)
+✔ dive, trim, ascent and coast at 10, 30, 60 and 120 Hz (81.498284ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 99.377348
+{
+  climb: {
+    crossings: 10,
+    max: 0.7476853512611857,
+    fold: 1.7779483640796007e-13
+  },
+  cruise: {
+    crossings: 7,
+    max: 0.6403321352685098,
+    fold: 1.7779483640796007e-13
+  },
+  dive: { crossings: 5, max: 0.15941177684979332, fold: 0.4370000000001369 }
+}
+✔ upper mask maps rotations without changing the source or importing displacement (7.64139ms)
+✔ wing loading increases climb frequency and folds for dive (53.962588ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 79.632431
+[
+  {
+    "h": 0.27,
+    "maxY": 0.28369201660154886,
+    "rise": 0.118194580078125,
+    "peak": 0.9985334138511239,
+    "wall": false,
+    "z": -2.768051862716675,
+    "states": [
+      "air",
+      "idle",
+      "start",
+      "run",
+      "step-over"
+    ]
+  },
+  {
+    "h": 0.79,
+    "maxY": 1.1263739013671739,
+    "rise": 0.1776275634765625,
+    "peak": 0,
+    "wall": true,
+    "z": -1.9001572132110596,
+    "states": [
+      "air",
+      "idle",
+      "start",
+      "run",
+      "climb",
+      "mantle",
+      "fall"
+    ]
+  }
+]
+PASS autostep and climb crest through Rapier
+PASS foot stance walk {"speed":1.5680000558495522,"cycles":2,"samples":52,"meanSlipPerTick":0.0015792518551486653}
+PASS foot stance run {"speed":4.6199865639411914,"cycles":4,"samples":36,"meanSlipPerTick":0.0035310760742482596}
+PASS foot stance sprint {"speed":8.620528583818519,"cycles":4,"samples":16,"meanSlipPerTick":0.0022468662440291985}
+PASS stop ["brake","idle"]
+PASS bank in turn -4.110711249324405
+PASS jump ["jump","air","fall","land","idle"]
+PASS hard landing 13.243500000000028
+PASS 10 Hz pose sampling ""
+PASS tread to float ["tread","float"]
+PASS surface crawl {"atSpeed":3.466261848807335,"hip":-0.15774180571129062,"head":0.08258344411662207}
+PASS stroke coast 2.7615121006965637
+PASS pitch into dive ["crawl","dive-entry","descend"]
+PASS level underwater ["descend","submerged"]
+PASS turn in deep water ["submerged","descend","under-turn"]
+PASS swim up and resurface ["under-turn","submerged","ascend","resurface","tread"]
+PASS neutral buoyancy ["descend","hover"]
+PASS exit lake ["tread","crawl","shore","wade","run"]
+PASS launch and powered climb ["takeoff","pull-up"]
+PASS C02 powered dive [-14.756358536535693,-1.3743553222119385]
+PASS pull up ["dive","flight","pull-up"]
+PASS air brake ""
+PASS glide ""
+PASS fold and land ["air","fall","hard","idle"]
+PASS deck foot ore-lift {"drift":2.8986385571483835e-10,"distance":6.942090910868904}
+PASS deck jump ore-lift ""
+PASS deck foot ridge-cable {"drift":2.1707563437421947e-8,"distance":12.613853018965864}
+PASS deck jump ridge-cable ""
+PASS deck foot constellation {"drift":2.917766224407924e-7,"distance":9.4876846695841}
+PASS deck jump constellation ""

@@ -183,3 +183,8 @@ fd2c55d 上补充 src/main.ts 双肩位射线与近距离遮挡保护、src/natu
 ### 2026-12-13 · C03-02 补验跨阶与攀顶
 - 继 e627d98。真实 Rapier 27 cm 台阶的上抬事件很短，初测抬脚权重峰值仅 0.050。现在保留 0.29 s 跨阶曲线，屈膝配合压髋和平衡手臂；攀爬释放后需实际向前移动才触发 0.34 s 侧身收膝翻上动作。未改变原可通过高度或墙体碰撞。
 - node tests/c03-obstacles.mjs 通过，27 cm 峰值 0.999，79 cm 墙体触发 climb → mantle，均移动到另一侧。node tests/f01-stairs.mjs 原驿站三次上下楼通过。见 checks/c03/{obstacles,stairs}.txt。下一步重新打包、复核原交通和画布对比，真机未测。
+
+### 2026-12-13 · C03-08 独立测试版与最终构建
+- 运行时代码 2088448。npm run build 通过，离线壳 a9e1f4882a13450a。npm run test:c03 通过原 C02 数学 19、新数学 4、台阶与矮墙场地和 29 个宿主断言。见 checks/c03/complete.txt。浏览器测试可选 WS_NAV_TIMEOUT 指定导航等待上限，不修改原断言。
+- Android SDK 35.0.0、Platform 35、ECJ 3.39.0。WS_PREVIEW=c03 以独立 art.windstars.realm.c03 签名，v2/v3 与 zipalign 通过。未使用原签名，原 art.windstars.realm 包单独对齐未签名。两份 APK 和 Web ZIP 的 21 个核心文件与 dist 逐字节一致，见 checks/c03/android.txt、SHA256SUMS.txt。Android 真机未测，不能覆盖升级旧应用。
+- 继续 tests/c03-capture.mjs 的 e01f5f6 / e627d98 画面对照及原 S2-X 回归收尾。软件渲染并发时部分导航超过默认 60 秒，单独加长加载等待复跑。

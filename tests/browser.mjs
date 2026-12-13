@@ -60,6 +60,9 @@ export async function withBrowser(run, options = {}) {
       }
     });
     page.setDefaultTimeout(60000);
+    // Software WebGL shader compilation can outlast initial navigation.
+    if (process.env.WS_NAV_TIMEOUT)
+      page.setDefaultNavigationTimeout(Number(process.env.WS_NAV_TIMEOUT));
     mkdirSync("v03-shots", { recursive: true });
     await run(page, context, baseURL, browser);
     assert.deepEqual(errors, []);
