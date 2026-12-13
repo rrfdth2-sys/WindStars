@@ -1,3 +1,4 @@
+import { wayEdges, wayMarks, wayNodes, waySlice, type WayGoal, type WayPlan } from "./cartography/wayfinding";
 import { districts } from "./cartography/active";
 import { isBridge } from "./cartography/paths";
 import {diveSites,sitePrefix} from "./cartography/water/discovery";
@@ -201,6 +202,14 @@ function backdrop(c: CanvasRenderingContext2D, l: Layer, w: WorldCore) {
     }
   c.restore();
 }
+function guideStroke(c:CanvasRenderingContext2D, line:{x:number;z:number}[], width:number, color:string){
+  if(line.length<2) return;
+  c.save(); c.lineCap=c.lineJoin="round";
+  c.beginPath();
+  for(const p of line) c.lineTo(p.x,p.z);
+  c.lineWidth=width+1.4;c.strokeStyle="#132333";c.stroke();
+  c.lineWidth=width;c.strokeStyle=color;c.stroke();c.restore();
+}
 const r = el<HTMLCanvasElement>("radar").getContext("2d")!;
 export function radar(
   x: number,
@@ -211,6 +220,7 @@ export function radar(
   route: Pilgrimage,
   layer: Layer,
   world: WorldCore,
+  guidance?:WayPlan,
 ) {
   r.fillStyle = "#a7c9b9";
   r.fillRect(0, 0, 280, 280);
@@ -220,6 +230,7 @@ export function radar(
   r.scale(zoom, zoom);
   r.translate(-x, -z);
   backdrop(r, layer, world);
+  if(guidance?.line.length) guideStroke(r,waySlice(guidance.line,layer),1.04,"#ffd89a");
   r.restore();
   r.save();
   r.translate(140, 140);
@@ -249,7 +260,9 @@ export function radar(
       icon(i ? a + 3 : 6.3, b, open.includes(i) ? "#87ffff" : "white", 14),
   );
   const target = route.next;
-  if (target?.at.layer === layer) icon(target.x, target.z, "#ff9870", 19);
+  if (target?.at.layer === layer && !guidance) icon(target.x, target.z, "#ff9870", 19);
+  const next=guidance?.next;
+  if(next&&guidance?.state!=="arrived") icon(next.x,next.z,"#ffcc79",18);
   r.rotate(yaw);
   r.fillStyle = "#244566";
   r.strokeStyle = "white";
@@ -264,6 +277,13 @@ export function radar(
   r.stroke();
   r.restore();
 }
+export type GuideAtlas = {
+  goals: WayGoal[];
+  plan?: WayPlan;
+  selected?: string;
+  choose: (id: string) => void;
+  ambiguous: (ids:string[]) => void;
+};
 export function atlas(
   x: number,
   z: number,
@@ -273,13 +293,14 @@ export function atlas(
   layer: Layer,
   world: WorldCore,
   current: Layer,
+  guide?: GuideAtlas,
 ) {
   const canvas = document.createElement("canvas");
   canvas.width = canvas.height = 1020;
   canvas.id = "atlas";
   canvas.setAttribute(
     "aria-label",
-    layerNames[layer] + "地图，点击已解锁标记传送",
+    layerNames[layer] + (guide ? "地图，点标记设置步行导航" : "地图，点标记可查看传送项目"),
   );
   const c = canvas.getContext("2d")!;
   const deep = layer.startsWith("L-");
@@ -317,6 +338,18 @@ export function atlas(
   c.scale(zoom, zoom);
   c.translate(-ox, -oz);
   backdrop(c, layer, world);
+  if(guide){
+    for(const edge of wayEdges){
+      const a=wayNodes[edge.a],b=wayNodes[edge.b], mark=wayMarks[edge.kind];
+      if(edge.kind==="lift")continue;
+      if(a.layer!==layer||b.layer!==layer)continue;
+      c.save();c.globalAlpha=edge.kind==="main"?.9:.58;
+      if(edge.kind!=="main") c.setLineDash([1.3,1.0]);
+      guideStroke(c,[a,b],edge.kind==="main"?1.35:.88,mark.color);
+      c.restore();
+    }
+    if(guide.plan) guideStroke(c,waySlice(guide.plan.line,layer),2,"#ffdc9c");
+  }
   c.restore();
   c.strokeStyle = "#ffffff23";
   for (let i = -200; i <= 200; i += 50) {
@@ -351,6 +384,39 @@ export function atlas(
     c.fillStyle = "#fff4d9";
     c.strokeText(name, a, b);
     c.fillText(name, a, b);
+  }
+  if(guide){
+    canvas.dataset.navigation="true";
+    const mapped=guide.goals.filter(a=>wayNodes[a.node].layer===layer);
+    const spread:Record<string, [number,number]> = {"1":[-8,18],"2":[-5,-19],"3":[48,11],
+      "4":[8,-28],"5":[23,-10],"6":[21,16],"7":[-11,14],"A":[16,-10],"B":[-16,7],
+      "C":[-12,-14],"D":[23,10],"E":[20,-7]};
+    for(const goal of mapped){
+      const a=wayNodes[goal.node], mark=wayMarks[goal.kind], [u,v]=spread[goal.code]??[0,0];
+      const tx=a.x+u/zoom,tz=a.z+v/zoom;
+      const dx=(tx-ox)*zoom,dy=(tz-oz)*zoom;
+      c.strokeStyle=mark.color;c.lineWidth=1.25;
+      c.beginPath();c.moveTo((a.x-ox)*zoom,(a.z-oz)*zoom);c.lineTo(dx,dy);c.stroke();
+      dot(tx,tz,guide.selected===goal.id?24:19,mark.color,goal.id);
+      c.textAlign="center";c.textBaseline="middle";c.font="700 24px sans-serif";c.fillStyle="#1a2e42";
+      c.fillText(goal.code,dx,dy+.4);
+    }
+    if(layer==="L-2") label("↑",wayNodes["ramp-lo"].x,wayNodes["ramp-lo"].z,-12,2);
+    if(layer==="L-1") label("↓",wayNodes["ramp-hi"].x,wayNodes["ramp-hi"].z,-12,2);
+    if(current===layer) dot(x,z,7,"#ff826e");
+    label("N",ox,oz,-231,-218);
+    canvas.onclick=(e)=>{
+      const rect=canvas.getBoundingClientRect();
+      const dist=(p:(typeof hit)[number])=>Math.hypot(
+        (p.a+255)*rect.width/510-(e.clientX-rect.left),
+        (p.b+255)*rect.height/510-(e.clientY-rect.top));
+      const near=hit.filter(p=>dist(p)<=23).sort((a,b)=>dist(a)-dist(b));
+      if(!near.length)return;
+      if(near.length>1&&dist(near[0])>9&&dist(near[1])-dist(near[0])<7)
+        guide.ambiguous(near.filter(q=>dist(q)-dist(near[0])<7).map(q=>q.id));
+      else guide.choose(near[0].id);
+    };
+    return canvas;
   }
   const here = route.sites.filter((s) => s.at.layer === layer);
   c.save();
@@ -489,8 +555,11 @@ export function atlas(
       v = ((e.clientY - b.y) * 510) / b.height - 255;
     const dist = (t: (typeof hit)[number]) => Math.hypot(t.a - a, t.b - v);
     const nearest = hit.sort((q, t) => dist(q) - dist(t))[0];
-    if (nearest && dist(nearest) < 21)
-      document.getElementById(nearest.id)?.click();
+    if (nearest && dist(nearest) < 21) {
+      const e=document.getElementById(nearest.id);
+      e?.scrollIntoView({block:"nearest"});
+      if(e instanceof HTMLButtonElement&&!e.disabled) e.focus({preventScroll:true});
+    }
   };
   return canvas;
 }

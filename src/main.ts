@@ -8,6 +8,9 @@ import { pool, waters } from "./cartography/water/map";
 import { depthRegion } from "./world/strata";
 import { scenery } from "./world/scenery";
 import { starCourt } from "./world/starCourt";
+import { CaveGuide } from "./exploration/wayfinding";
+import { showWayLayer } from "./exploration/wayfinding-menu";
+import { wayGoal, wayNodes } from "./cartography/wayfinding";
 import { pilgrimage } from "./exploration/pilgrimage";
 import { guideLines } from "./exploration/guides";
 import { UpdateManager } from "./core/library";
@@ -149,6 +152,7 @@ async function boot() {
     toast,
     save,
   );
+  const wayfinding = new CaveGuide(scene, world, phys);
   const court = starCourt(scene, phys);
   const gateId = "windstars.base.moon.open";
   if (book.data.visits.includes(gateId)) zone.unlock();
@@ -427,20 +431,41 @@ async function boot() {
     acc = 0;
     last = performance.now();
   });
-  function showMap() {
+  function showMap(mode:"navigate"|"travel" = "navigate", initial?:Layer) {
     game.hold = -1;
     keys.clear();
+    stickX=stickY=0;
+    up=down=false;
     el("options").hidden = true;
     el("journey").hidden = false;
     const current = world.layer(p);
-    el("title").textContent =
-      "所在 · " + current + " · " + Math.round(p.y) + " m";
-    const nav = el("layerNav");
-    nav.hidden = false;
+    el("title").textContent = (mode==="navigate"?"星图导航":"观景传送")+
+      " · " + current + " · " + Math.round(p.y) + " m";
+    const nav = el("layerNav"), controls=el("wayControls");
+    nav.hidden = controls.hidden = false;
+    dialog.classList.toggle("way-dialog",mode==="navigate");
     function draw(layer: Layer) {
-      nav.replaceChildren();
+      nav.replaceChildren();controls.replaceChildren();
+      function control(id:string,text:string,action:()=>void,pressed?:boolean){
+        const b=document.createElement("button");b.type="button";
+        b.id=id;b.textContent=text;b.onclick=action;
+        if(pressed!==undefined)b.setAttribute("aria-pressed",String(pressed));
+        controls.append(b);return b;
+      }
+      control("wayNavigate","步行导航",()=>showMap("navigate",layer),mode==="navigate");
+      control("wayFast","观景传送",()=>showMap("travel",layer),mode==="travel");
+      if(mode==="navigate"){
+        control("waySigns",wayfinding.signs?"路牌：开":"路牌：关",()=>{
+          wayfinding.setSigns(!wayfinding.signs);draw(layer);
+        },wayfinding.signs).disabled=!wayfinding.available;
+        control("wayClear","清除导航",()=>{
+          wayfinding.select();
+          draw(layer);
+        }).disabled=!wayfinding.target;
+      }
       for (const id of LAYERS) {
         const tab = document.createElement("button");
+        tab.type="button";
         tab.dataset.layer = id;
         tab.textContent = id + " " + layerNames[id];
         tab.setAttribute("aria-pressed", String(id === layer));
@@ -448,10 +473,23 @@ async function boot() {
         nav.append(tab);
       }
       const locate = document.createElement("button");
+      locate.type="button";
       locate.id = "locate";
       locate.textContent = "◎ 当前";
       locate.onclick = () => draw(current);
       nav.append(locate);
+      if(mode==="navigate"){
+        showWayLayer(layer,current,p.x,p.z,points,open,route,world,wayfinding,id=>{
+          const goal=wayGoal(id);
+          if(!goal)return;
+          wayfinding.select(goal);
+          dialog.close();
+          toast("已设置导航 · "+wayNodes[goal.node].title);
+        });
+        dialog.scrollTop=0;
+        return;
+      }
+      delete el("journey").dataset.navigation;
       el("journey").replaceChildren(
         atlas(p.x, p.z, points, open, route, layer, world, current),
       );
@@ -580,20 +618,21 @@ async function boot() {
       );
       dialog.scrollTop = 0;
     }
-    draw(current);
-    dialog.showModal();
+    draw(initial ?? current);
+    if(!dialog.open) dialog.showModal();
   }
   function settings() {
     game.hold = -1;
     keys.clear();
     el("options").hidden = false;
     el("journey").hidden = true;
-    el("layerNav").hidden = true;
+    el("layerNav").hidden = el("wayControls").hidden = true;
+    dialog.classList.remove("way-dialog");
     el("title").textContent = "世界设置";
     input("sun").value = String(hour);
     dialog.showModal();
   }
-  el("map").onclick = showMap;
+  el("map").onclick = () => showMap();
   el("clock").onclick = el("settings").onclick = settings;
   el("close").onclick = () => dialog.close();
   select("quality").selectedIndex = quality;
@@ -1082,9 +1121,11 @@ async function boot() {
       const inCourt = p.y >= 96 && Math.abs(p.x - 130) < 13 && p.z < -200;
       el("name").textContent =
         world.label(p) || (inCourt ? "天弦星庭" : sites[region][0]);
-      const next = route.next;
+      const next = route.next, layer=world.layer(p);
+      const signed=underground?wayfinding.signHint(p,layer):undefined;
+      el("route").classList.toggle("way-signed",!!signed);
       el("route").textContent = underground
-        ? "✧ " + mineHint(p)
+        ? signed ?? "✧ " + mineHint(p)
         : next
           ? "✧ " +
             next.name +
@@ -1106,7 +1147,8 @@ async function boot() {
         .map((n) => String(n).padStart(2, "0"))
         .join(":");
       el("count").textContent = String(found.length);
-      radar(p.x, p.z, yaw, points, open, route, world.layer(p), world);
+      wayfinding.update(p,layer,game.swim,camera,lens);
+      radar(p.x, p.z, yaw, points, open, route, layer, world,wayfinding.plan);
     }
     el("bar").style.width = game.energy * 100 + "%";
     el("hp").style.width = game.health + "%";
@@ -1203,6 +1245,7 @@ async function boot() {
     Object.assign(window, {
       debug: {
         cascades,
+        wayfinding,
         waters,
         optics,
         school,

@@ -58,6 +58,7 @@ await withBrowser(async (page) => {
   const tapLayer = async (l) => page.tap('[data-layer="' + l + '"]');
   const map = async (layer) => {
     await page.tap("#map");
+    await page.tap("#wayFast");
     assert.equal(
       await page
         .locator('#layerNav [aria-pressed="true"]')

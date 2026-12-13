@@ -117,6 +117,7 @@ await withBrowser(
       again.position,
     );
     await page.tap("#map");
+    await page.tap("#wayFast");
     for (const layer of ["L-2", "L-1", "L0", "L+1", "L+2"]) {
       await page.tap('[data-layer="' + layer + '"]');
       const buttons = await page.locator("#destinations .station").count();

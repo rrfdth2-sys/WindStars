@@ -79,6 +79,7 @@ await withBrowser(async (page) => {
     await page.evaluate(() => debug.p.y > 99.9 && debug.game.valley.opened),
   );
   await page.tap("#map");
+  await page.tap("#wayFast");
   await page.tap("#toCourt");
   await steps(page, 24);
   assert(
