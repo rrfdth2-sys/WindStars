@@ -94,3 +94,8 @@ fd2c55d 上补充 src/main.ts 双肩位射线与近距离遮挡保护、src/natu
 - 接续 9b205dc。永久坐标固化到 src/world/plots.json，627 处树位、754 处岩位。移除旧版程序化拼树、木箱壳和洞壁石块生成。近远树冠、法线及风动材质定制。AGENTS.md 已写入先查资源、优先复用约定。
 - node tests/scenery-data.mjs、node tests/collection.mjs、STRATA=1 node tests/journey.mjs、node tests/ferry.mjs PASS。修复远景山石贯穿密殿。观察图有一次把桥上测试点错误放到了桥下，调整测点并用步行过桥截图复核。
 - 恢复时先查检查目录和 docs/SCENERY.md。APK、Web、完整源码交付及跨断网安装验收记录在下一提交。
+
+### 2026-12-13 · feature/s2-strata · S2h 五层可玩交付
+- 代码 11d589c，基座 88113ee。最终实景检查、七站无传送与地下往返、双向云舟、桌面 41、触屏模拟 7、20 项协议、Web 断网导入/重载/卸载通过。对应证据、各次运行范围与限制见 checks/strata.md。
+- APK 与前版同证书、版本码 5，已验签和核对 Web 资源。0.3.1 核心与 windstars.moon-spire-0.3.1.wind.json 独立发包。正式发行、GPU 帧率及安卓真机 NOT RUN。
+- 恢复先核对本分支和工作树，沿用 docs/SCENERY.md。下一步在安卓旧版导出备份、覆盖安装、运行银月门与云舟路线、安装并卸载月脉双庭，再核对移动端画面、材质内存与触摸行为。保留旧七站 ID 和层级坐标。

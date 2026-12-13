@@ -12,11 +12,11 @@
 | S0 导入 | 有既有验证记录，待合并 | PR #1；feature/import-v03-workspace@a7f7919c1f16086a45252aed6fc29b8885025317 | 审核与S1共同历史 |
 | S1 更新、存档、云岭驿站 | 既有A01–A06浏览器PASS，真机NOT RUN，待合并 | PR #2；feature/worldcore-content@b3f920dd5286b533e8164195d06459fb7ce1522a；该分支docs/ACCEPTANCE.md、checks/ | 优先作候选适配基线，复验后决定合并 |
 | 另一路WorldCore | 稳定区域/ID候选，有历史测试；与S1分叉 | feature/v03-world-core@672cc45eedeacd1368763af9e2dbbaad56614d40 | Codex比较重叠和有效差异；不双重实现 |
-| S2 立体空间 | 阶段可玩，五层连通、地图、地湖、云舟与跨包存档通过 | feature/s2-strata，checks/strata/ | 保留七站基座 88113ee，待真机验收 |
+| S2 立体空间 | 五层连通与增量包阶段验收 PASS，未宣告 S2 完成 | feature/s2-strata@11d589c，checks/strata.md | 继续真机路线与内容扩展 |
 | S3 美术、动画 | 15 款 CC0 模型接入，树冠与法线改形、全图材质着色、C01 动作沿用 | tools/scenery.py、src/world/plots.json、tests/collection.mjs | 实机观察阴影、植被与切换距离 |
 | S4 天气、光照 | 候选阶段，游戏验收NOT RUN | G01 / 后续环境模块 | 单一时间天气状态与渲染循环 |
 | S5 高级渲染、性能 | 未确认完成 | 原总任务书 | 能力检测、降级、真机测量 |
-| S6 打包与发行 | 0.3.1 测试 APK 版本码 5，v2/v3 同证书通过 | android/AndroidManifest.xml，checks/strata/ | 未实机覆盖安装，未正式发行 |
+| S6 打包与发行 | 0.3.1 测试 APK 版本码 5，v2/v3 同证书，Web 离线导入卸载 PASS | checks/strata/{signature,offline,assets-check}.txt | 等待安卓真机覆盖安装与性能测试 |
 ## 并行任务与资源进度
 | ID | 负责人 | 当前状态 | 证据 / 位置 | 下一步 |
 |---|---|---|---|---|
