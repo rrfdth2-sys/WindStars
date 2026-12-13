@@ -1,3 +1,4 @@
+import { instanced } from "./active";
 import * as T from "three";
 import { layout, type Feature } from "./layout";
 import type { Physics } from "../physics";
@@ -41,6 +42,7 @@ export function populate(
         f.id,
       );
     } else if (f.kind === "model") {
+      if (instanced.has(f.id)) continue;
       const model = prefab(collection, f);
       model.position.set(x, y, z);
       scene.add(model);

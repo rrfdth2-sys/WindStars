@@ -1,3 +1,4 @@
+import { instanceFeatures } from "../cartography/active";
 import { terraces } from "../cartography/stations";
 import * as T from "three";
 import { height, islands, path, reserved, trail } from "../land";
@@ -417,6 +418,53 @@ export function scenery(scene: T.Scene, phys: Physics, collection: T.Object3D) {
       );
     }
   }
+  // Studio instances join the same spatial batches, LOD and foliage shader.
+  // Rapier owns solid trunks. Give only the camera an extra clearance probe
+  // for the moving canopy, using actual approved leaf primitive extents.
+  const crowns: T.Box3[] = [];
+  const extents = new Map<string, T.Box3>();
+  for (const f of instanceFeatures) {
+    const [x, y, z] = f.points[0],
+      name = f.model!,
+      s = f.scale ?? 1,
+      yaw = T.MathUtils.degToRad(f.yaw ?? 0);
+    place(name, x, z, s, yaw, y, false, f.tint ?? 0xffffff);
+    if (/Tree|Pine/.test(name)) {
+      collection.getObjectByName(name)!.traverse((part) => {
+        if (!(part instanceof T.Mesh) || !/^Leaves_/.test(part.material.name))
+          return;
+        const g = part.geometry;
+        if (!g.boundingBox) g.computeBoundingBox();
+        crowns.push(
+          g.boundingBox.clone().applyMatrix4(item.matrix).expandByScalar(0.12),
+        );
+      });
+    }
+    if (!f.solid) continue;
+    if (!extents.has(name))
+      extents.set(
+        name,
+        new T.Box3().setFromObject(collection.getObjectByName(name)!),
+      );
+    const b = extents.get(name)!,
+      size = b.getSize(new T.Vector3()).multiplyScalar(s);
+    const center = b
+      .getCenter(new T.Vector3())
+      .multiplyScalar(s)
+      .applyAxisAngle(new T.Vector3(0, 1, 0), yaw);
+    if (/Tree|Pine/.test(name))
+      phys.disc(x, y + size.y * 0.35, z, 0.35 * s, size.y * 0.35);
+    else
+      phys.box(
+        x + center.x,
+        y + center.y,
+        z + center.z,
+        size.x,
+        size.y,
+        size.z,
+        yaw,
+      );
+  }
   const swaying = new Set<T.Material>();
   const cells: {
     mesh: T.InstancedMesh;
@@ -493,12 +541,17 @@ export function scenery(scene: T.Scene, phys: Physics, collection: T.Object3D) {
           transforms.length,
         );
         cluster.name = "cc0/" + variant + "/" + key;
+        const tinted =
+          canopy ||
+          (!/Tree|Pine/.test(name) && tints.some((c) => c !== 0xffffff));
         transforms.forEach((matrix, i) => {
           cluster.setMatrixAt(i, matrix);
-          if (canopy)
+          if (tinted)
             cluster.setColorAt(
               i,
-              new T.Color(tints[i] === 0xffffff ? 0x85bc62 : tints[i]),
+              new T.Color(
+                canopy && tints[i] === 0xffffff ? 0x85bc62 : tints[i],
+              ),
             );
         });
         cluster.castShadow = variant === name;
@@ -515,7 +568,18 @@ export function scenery(scene: T.Scene, phys: Physics, collection: T.Object3D) {
       });
     }
   }
-  return (camera: T.Camera, q: number, underground: boolean) => {
+  const ray = new T.Ray(),
+    hit = new T.Vector3();
+  const clearance = (origin: T.Vector3, back: T.Vector3, distance: number) => {
+    if (crowns.length === 0) return distance;
+    ray.set(origin, back);
+    for (const a of crowns) {
+      if (a.containsPoint(origin) || !ray.intersectBox(a, hit)) continue;
+      distance = Math.min(distance, hit.distanceTo(origin));
+    }
+    return distance;
+  };
+  const update = (camera: T.Camera, q: number, underground: boolean) => {
     skyline.visible = !underground;
     for (const { mesh, center, level, decor, radius } of cells) {
       const d = center.distanceTo(camera.position);
@@ -525,4 +589,5 @@ export function scenery(scene: T.Scene, phys: Physics, collection: T.Object3D) {
         (level === 0 || level === (close ? 1 : 2));
     }
   };
+  return Object.assign(update, { clearance });
 }

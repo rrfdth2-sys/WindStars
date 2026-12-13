@@ -1,3 +1,5 @@
+import { districtAt, districts } from "./cartography/active";
+import type { Layer } from "./core/protocol";
 import { shoreMap } from "./render";
 import * as T from "three";
 import { sin, cos, clamp, PI } from "./land";
@@ -26,6 +28,17 @@ export function atmosphere(scene: T.Scene) {
   sun.shadow.normalBias = 0.035;
   sun.shadow.bias = -0.00022;
   scene.add(sun, ambient, sun.target);
+  // The normal daylight/weather loop owns all regional lighting too.
+  // Keep a small light pool instead of allocating one lamp per map object.
+  const maxLights = Math.max(
+    0,
+    ...districts.flatMap((d) => d.atmosphere.map((e) => e.lights.length)),
+  );
+  const pool = Array.from({ length: maxLights }, () => {
+    const light = new T.PointLight(0xffffff, 0, 1);
+    scene.add(light);
+    return light;
+  });
   const uniforms = {
     time,
     day,
@@ -190,6 +203,7 @@ gl_FragColor=vec4(col,mix(.53+.36*smoothstep(.0,3.,depth)+.09*edge,1.,refractWat
       weather: number,
       t: number,
       room: "mine" | "inn" | "outside",
+      layer: Layer = "L0",
     ) {
       time.value = t;
       rain.value = weather === 2 ? 1 : 0;
@@ -228,6 +242,27 @@ gl_FragColor=vec4(col,mix(.53+.36*smoothstep(.0,3.,depth)+.09*edge,1.,refractWat
       } else if (pos.y > 58) {
         fog.density *= 1 - 0.39 * clamp((pos.y - 58) / 45);
       }
+      const d = districtAt(pos.x, pos.z),
+        env = d?.atmosphere.find((e) => e.layer === layer);
+      let mix = 0;
+      if (env && d) {
+        const [x, z, u, v] = d.field.bounds;
+        mix = clamp(Math.min(pos.x - x, u - pos.x, pos.z - z, v - pos.z) / 5);
+        const a = env.strength * mix;
+        ambient.color.lerp(new T.Color(env.ambient), a);
+        fog.color.lerp(new T.Color(env.fogColor), a);
+        fog.density += (env.fog - fog.density) * a;
+        uniforms.haze.value.copy(fog.color).convertLinearToSRGB();
+      }
+      pool.forEach((light, i) => {
+        const o = env?.lights[i];
+        light.intensity = (o?.intensity ?? 0) * mix;
+        if (o) {
+          light.position.set(o.at[0], o.at[1], o.at[2]);
+          light.color.set(o.color);
+          light.distance = o.range;
+        }
+      });
       sky.position.copy(cam.position);
     },
   };

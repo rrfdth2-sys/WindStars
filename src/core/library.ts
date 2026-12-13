@@ -53,9 +53,9 @@ export class AssetStore {
     this.db = db;
     db.onversionchange = () => db.close();
   }
-  static async open() {
+  static async open(namespace = folder) {
     check(globalThis.indexedDB, "此浏览器未提供 IndexedDB");
-    const r = indexedDB.open(folder, 1);
+    const r = indexedDB.open(namespace, 1);
     r.onupgradeneeded = () => {
       for (const s of ["meta", "objects", "staging", "photos"])
         r.result.createObjectStore(s);
@@ -164,9 +164,11 @@ export class UpdateManager {
   get live() {
     return this.slots.map((s) => s.packId + "@" + s.version);
   }
-  async start() {
+  async start(isolated = false) {
     try {
-      const store = (this.store = await AssetStore.open());
+      const store = (this.store = await AssetStore.open(
+        isolated ? folder + ".studio" : folder,
+      ));
       this.head = await store.head();
       if (this.head.trial?.phase === "mounting")
         await this.revert("上次加载中断，已恢复原内容");

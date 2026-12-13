@@ -1,3 +1,5 @@
+import { districts } from "./cartography/active";
+import { isBridge } from "./cartography/paths";
 import { stations, terraces, stationById } from "./cartography/stations";
 import { routes } from "./cartography/layout";
 import { hasWestSpur } from "./cartography/skyways";
@@ -161,6 +163,21 @@ function backdrop(c: CanvasRenderingContext2D, l: Layer, w: WorldCore) {
         c.stroke();
       }
     }
+  }
+  for (const area of districts) {
+    for (const w of area.ways)
+      if (w.points.some((p) => p[3] === l)) {
+        c.strokeStyle = isBridge(w) ? "#bb6637" : "#f8e1ad";
+        c.lineWidth = w.width;
+        c.beginPath();
+        for (const [x, , z] of w.points) c.lineTo(x, z);
+        c.stroke();
+      }
+    for (const o of area.structures)
+      if (o.at[3] === l && o.kind === "inn") {
+        c.fillStyle = "#b86951";
+        c.fillRect(o.at[0] - 6.2, o.at[2] - 5.4, 12.4, 10.8);
+      }
   }
   // Always show the complete alignment of a route touching this layer.
   // Reached stops have separate hit targets; a route is never a warp.

@@ -61,3 +61,40 @@
 - 三首候选合包 WindStars_BGM01_03_Candidates.zip，5785686 bytes，SHA256 9a5e49eb6ab1f59a990b391f08688a78d8cce5b2c4ed39053f379c541e0ab4e4，CRC PASS；原两首Ogg字节保持不变，第三首按相同44.1kHz立体声、96kbps目标和-21 LUFS处理；完整曲目、无强制循环。附MANIFEST.json及说明。
 - **音频本体尚未上传GitHub**：当前连接器无本地二进制Release上传接口，容器无法解析GitHub；不使用绕过Suno下载限制的方式。用户可用已认证GitHub网页或本地gh完成一次上传。拟用tag asset-windstars-bgm-9a5e49eb6ab1（尚未创建），只发布此合包，不重复发布两首旧包；附件SHA匹配后更新总账为已入库。
 - 游戏试听、完整风格验收、Android及宿主集成NOT RUN。勿重复生成音乐。
+
+### 2026-12-13 · S3-E / 01 · 版本化区域与局部地形笔刷
+- 分支 feature/s3e-studio-v2，前一远端断点 4bae5c6b7f7526780e57d39c0339339836dcccfb。未合并。
+- 已核对 handoff/ai-resources 的 CODEX_START_HERE、PROJECT_STATUS、资源表和实际 Build 9：基线 4bae5c6、树 ecfe8c5。工程 v2 新增局部网格、高度和材质笔刷、撤销恢复、导入与严格边界；保留 world.json。node tests/forge-terrain.mjs、tsc --noEmit PASS，见 checks/s3e/terrain.txt。暂未接入游戏、碰撞、场景生成和编辑界面；下一步由同一份区域工程生成样条、场景和诊断。
+
+### 2026-12-13 · S3-E / 02 · 样条放样与兼容旧矿网
+- 分支 feature/s3e-studio-v2，前一远端断点 913e6e98d3a53045295e4cf6e26efc208b0a382c。未合并。
+- 六种道路桥梁的中心线、横断面与坡度/折返检查；曲线隧道选择性接入旧米格，未改已有隧道数据。node tests/forge-roads.mjs、tsc --noEmit、FAST=1 node tests/veins.mjs PASS（旧矿往返 15,124 步）。见 checks/s3e/roads.txt。新桥、曲线洞的实际试走尚未验收；下一步导出结构化示范区、复用场景实例和 WorldCore。
+
+### 2026-12-13 · S3-E / 03 · 同源 AI 编译器、已审核资源筛选与栖灯谷设计稿
+- 分支 feature/s3e-studio-v2，前一远端断点 631ad9c6c6c29436994eaf082146865a698c47fb。未合并。
+- 复用 E09 只读索引，CLI 读取基线/按稳定 ID 增量改区/独立种子重新生成、锁定与删除、输出 SVG、碰撞和通路风险定位。npm run test:forge、npm run forge -- generate、tsc --noEmit PASS。新图由工程 JSON 产生，14,183 地形采样、5 路、2 栋可进入木屋设计和 77 个审核模型实例；两个独立生成结果散列一致。见 checks/s3e/compiler.txt 和静态报告。三条警告仍待游戏核验，尚未实走；下一步接入原高度、Rapier、WorldCore 与分离试走。
+
+### 2026-12-13 · S3-E / 04 · 接入真实游戏、地形碰撞与隔离试走
+- 分支 feature/s3e-studio-v2，前一远端断点 1458b96dac8e1e6d85eab50ac02ac3dbeb04a1f0。未合并。
+- 区域只读快照接入原 height/米格、共享实例与风动、木屋门楼梯、连续桥面、分层地图和 carrier。npm run forge -- trial 在 Chromium WebGL（SwiftShader）加载栖灯谷，9,147 个 60Hz 模拟步经过木屋、桥、坡道、矿厅和曲廊，三次乘坐、一次空梯召回，回到起点；无起飞或中途传送。5 处位置恢复、旧站点存档重投、标签页重载通过。100 个候选高程采样中 36 个未覆盖；64 个地形碰撞一致，3 处全场景射线另有遮挡，未隐去。见 checks/s3e/trial.txt、trial.json。正式地图与协议 1 未替换。下一步工坊图形工作流、资产面板、验证后导出和完整回归；真机 NOT RUN。
+
+### 2026-12-13 · S3-E / 05 · 八项工坊工具、可复用预制与 E09 授权素材库
+- 分支 feature/s3e-studio-v2，前一远端断点 6b3a51c58d01a0daadbb63bd0dd64439b9bb7930。未合并。
+- 在原有 studio.html?v2=1 启用区域制作；MVP 入口保留。共用同一 Three.js 渲染器与编译器，图层、局部笔刷、模板、路线、实例多选/锁定/预制组合、灯光、检查导出接入。同步 E09 已审定 35 个文件（来源 5bd51a8f483767c9739b6cdb9c1f175e1813a9c1，逐个 blob 核对，不合并分支）。tsc、npm run test:forge、node tests/forge-editor.mjs、E09 目录/库存/浏览/打包及默认 dist 审计实测通过：244 缩略图、15 核心适配、示范 77 实例与 6+2 模型、重复增量 0 字节；贴图压缩仅候选。详见 checks/s3e/editor.txt、integration.txt。下一步复验树冠遮镜与两侧独立桥墩、落地核心导出门禁，不能按本断点直接发行。
+
+### 2026-12-13 · S3-E / 06 · 树冠避镜、逐墩落地及可复验游戏记录
+- 分支 feature/s3e-studio-v2，前一远端断点 6138822765513d5db5fc85873570bbbd6934b438。未合并。
+- 以渲染器现有叶片包围盒给镜头补充避让，不给角色添加额外阻挡；两侧桥墩按实际脚下地形落柱。增加取景模式与试走证据分离，记录引擎、资源和物理测试工具摘要、载具方向、重载误差。原生 WebGL 试走 9159 步、34 段步行、乘梯 3 次、空梯召回 1 次、5 存档点及原档隔离、64/64 地形成交；3 个场景遮挡和 36 个剔除采样保留，非全图碰撞证明。地图 SHA-256 f66bbf1ceefa49b7f9b2aaac699fcee6c9c8ec2bd388cd4a7c9377cbe1603173 不变。下一步构建票据校验、署名分开的原协议包与内嵌地图 Web 核心。
+
+### 2026-12-13 · S3-E / 07 · 审计核心美术及真实实例与碰撞体姿态
+- 分支 feature/s3e-studio-v2，前一远端断点 228d0477789e7f2828bd55bcb1bf29f723cc1340。未合并。
+- 同步经核实 E09 M6 六个文件（63cf17e03bc7e593bbd5b61fd004cf57e3f2f80c，按 Git blob 单独验证，不合并分支）。本目录独立重跑 tests/e09-runtime.mjs、tests/e09-pack.mjs 及核心五项美术审计通过；77 实例、51 个远景 LOD、250 个材质段、51 树干碰撞及 6 盒体均按真实 Three.js 与 Rapier 数据核对。详见 checks/s3e/asset-runtime.txt。首份集成构建发现 Vite 开发环境沿用，尚未交付，下一步修正并验证隔离启动与离线包。
+
+### 2026-12-13 · S3-E / 08 · 游戏验收门禁、独立离线核心与协议 1 分流
+- 分支 feature/s3e-studio-v2-verified，前一远端断点 82b0d54f3215b4a93ae8c9c230a835901894abda。未合并。
+- 新增 forge export / build / pack。重新生成并校验引擎、地图、试玩脚本和各区存读/碰撞/载具证据；14 票据反例、改动生成数据、未登记包字段等均拦截。修正开发环境泄漏与片段入口断网刷新。生产 WebGL 黑盒实际验证原开局、展示开局、忽略伪草稿、断网重载、望灯台协议包离线安装/传送/持久化/卸载、主存档隔离及零控制台错误。S3-E 仅独立 Web 核心和隔离演示，不覆盖 B10；2026-12-13T12:29:02Z 试走 9147 步，34 段步行，3 次乘梯、1 次召回，5 存档点，64/64 地形碰撞样本一致。3 个场景首碰和 36 个未采样点是保留的限制。见 checks/s3e/production.txt、delivery.json、trial.json。下一步做增量操作与模板覆盖复查、文档和离线源码包。
+- 并行保护：原 feature/s3e-studio-v2 在发布前已有另外两条提交（30f23cc）。此验收线从双方共同断点 82b0d54 独立延续，未替换对方文件，未合并。
+
+### 2026-12-13 · S3-E / 09 · 隔离 Web 试玩发布器与逐文件自检
+- 分支 feature/s3e-studio-v2-verified，前一远端断点 1a04d31db919548808f38fe6a3fcd1c720547d17。未合并。
+- 同源复验既有 21 项发布物、拒绝哈希不符、目录及未列出文件，测试记录 checks/s3e/launcher.txt。正式 ZIP SHA256 e4d73b6097a8efe143a7d868f96e18af4e220f342269746b6af861379933ca83；可选望灯台内容 SHA256 29bb27aa5a5fa8c2f7921b8bf0211755549de8d3e2dd494da127d8321d4f879b，不含地形和交通，不是 APK。下一步验收增量编辑及教程。

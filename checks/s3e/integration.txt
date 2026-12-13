@@ -1,0 +1,29 @@
+
+> wind-and-stars@0.3.4 test:forge
+> node tests/forge-terrain.mjs && node tests/forge-roads.mjs && node tests/forge-compile.mjs && node tests/forge-objects.mjs
+
+PASS 14 brushes · 1m lattice · unaffected border · reproducibility · undo/redo · schema roundtrip · 7 invalid/unsafe cases
+PASS 6 path profiles · 3m continuous gauge · exact controls · steep span rejected · curved tunnel opt-in · legacy grid guard
+首次生成: 113.161ms
+静态结果 [{"id":"jade-valley","title":"栖灯谷","editedMeters":14183,"ways":5,"structures":4,"features":85,"models":77,"distinct":6,"triangles":257308}] warnings [ 'RAPIER_REQUIRED', 'RIDE_REQUIRED', 'ART_REVIEW' ]
+独立复现: 35.705ms
+PASS repeat f66bbf1ceefa49b7f9b2aaac699fcee6c9c8ec2bd388cd4a7c9377cbe1603173 · delta compile · pin/delete · selection · 12 negative cases · real playtest pending
+PASS multiselection · local overrides · lock guard · replace · align · snap · grouped prefab · transform · restore · delete
+PASS source pins/catalog: 244 names with AABB, triangles, materials, SHA-256 and dependency lists; 15 core models
+PASS Chinese search + multi-tags; approved-only deterministic forest Bush_Common_Flowers, CommonTree_5, Prop_Vine1
+PASS CLI/Studio parity, unsafe candidate rejection, deduplication, zero-byte repeated selection
+PASS release/candidate/core/library source inventories; non-spawnable records: texture=38, material=38, animation=28, audio=7, model=4, archive=0
+PASS local candidate indexing only; rejected network, traversal, encoded traversal, symlink, malformed GLB; missing dependency flagged
+PASS Z-up centimetres to Y-up metres, tint, bounds, collision recommendations, unapproved model gating
+PASS decode/compare every primitive, index, attribute, PBR texture and material flag; source f66bbf1ceefa49b7f9b2aaac699fcee6c9c8ec2bd388cd4a7c9377cbe1603173
+PASS 77 placements, 6 models, 2 LOD, 9 images, 6864656 bytes; 2c32b0bc88dbdf0e43f5c4d4a319f14b373597d1d06c2b5298aac6ab105328e3
+PASS unchanged delta 0 resource bytes; adding Flower_3_Group: 1157348 new bytes of 6176012
+PASS reject changed bytes, missing base, extra script, unsafe hash/path, duplicate IDs, leaked editor data and core overwrite
+{
+  verifiedBaselineSha256: '1ae7b576bf0bad72e76cbbf9d21495ce4d9c44ecb9ace35147c08908e61c63ed',
+  fileCount: 21,
+  sceneryBytes: 12466784
+}
+PASS SHA-verified local candidate 3D + no insertion
+PASS read-only audio and embedded clip filtering
+PASS 244 thumbnails + Chinese search / candidate gating / drag rotation / real picks / renderer restoration / reject damaged files

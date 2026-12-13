@@ -3,9 +3,12 @@ import { manual, ready, snap } from "./browser.mjs";
 
 // Actual keyboard event handlers and the host's own 60 Hz tick. These tests
 // never move the capsule directly, set flight energy, or skip vehicle frames.
-export async function pilot(page) {
+export async function pilot(
+  page,
+  { url = "/", start: spawn = [0, 115], prefix = "s2x-" } = {},
+) {
   await manual(page);
-  await page.goto("/");
+  await page.goto(url);
   await ready(page);
   await page.evaluate(() => {
     const { game: g, p, world, phys, simulate } = debug,
@@ -111,10 +114,10 @@ export async function pilot(page) {
     return drive(n);
   };
   const shot = async (name) => {
-    if (!process.env.FAST) await snap(page, "s2x-" + name);
+    if (!process.env.FAST) await snap(page, prefix + name);
   };
   const start = await state();
   print("spawn", start);
-  assert(Math.hypot(start.xyz[0], start.xyz[2] - 115) < 0.2);
+  assert(Math.hypot(start.xyz[0] - spawn[0], start.xyz[2] - spawn[1]) < 0.2);
   return { state, go, drive, use, shot };
 }

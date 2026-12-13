@@ -1,3 +1,4 @@
+import { cleared, pigment, raised } from "./cartography/active";
 import { cablePlaza, earthwork, perforated, cellAt } from "./cartography/cells";
 import { lodge, mouth, lane } from "./world/strata";
 import { plots } from "./core/protocol";
@@ -59,7 +60,7 @@ function rawHeight(x: number, z: number) {
 // Permanent surveyed plots. The same footprint remains when an inn is uninstalled.
 const lots = [...plots.values(), lodge];
 export function reserved(x: number, z: number, pad = 0, legacy = false) {
-  if (!legacy && (cablePlaza(x, z, pad) || cellAt(x, z)?.open)) return true;
+  if (!legacy && (cablePlaza(x, z, pad) || cellAt(x, z)?.open || cleared(x, z))) return true;
   if (!legacy && lane(x, z) < 1.52 + pad) return true;
   if (!legacy && abs(x + 144) < 3.5 + pad && z < -21 && z > -57) return true;
   for (const lot of lots)
@@ -72,7 +73,7 @@ export function reserved(x: number, z: number, pad = 0, legacy = false) {
   return false;
 }
 const peak = rawHeight(130, -142) + 2;
-export function height(x: number, z: number, legacy = false) {
+function baseline(x: number, z: number, legacy = false) {
   const d = hypot(x - 130, z + 142),
     u = clamp((d - 8) / 7);
   let h = rawHeight(x, z) * u + (peak - 0.025) * (1 - u);
@@ -104,7 +105,12 @@ export function height(x: number, z: number, legacy = false) {
         return lot.y - 0.14 + (h - lot.y + 0.14) * k * k * (3 - 2 * k);
       }
     }
-  return legacy ? h : earthwork(x, z, h);
+  return h;
+}
+export function height(x: number, z: number, legacy = false) {
+  return legacy
+    ? baseline(x, z, true)
+    : earthwork(x, z, raised(x, z, baseline));
 }
 export const sites = [
   ["风语草原", 0, 115],
@@ -180,6 +186,8 @@ export function terrain(scene: T.Scene) {
           y = height(x, z);
         p.setY(k, y);
         let c = color(x, z, y);
+        const tint = pigment(x, z);
+        if (tint !== undefined) c.lerp(new T.Color(tint), 0.86);
         if (abs(height(x + 1, z) - y) + abs(height(x, z + 1) - y) > 1.4)
           c.lerp(new T.Color(0x767f89), 0.7);
         // Heightfield cavity occlusion, baked once at build-up.

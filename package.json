@@ -4,6 +4,8 @@
   "description": "",
   "scripts": {
     "test": "node test.mjs",
+    "forge": "node tools/forge.mjs",
+    "test:forge": "node tests/forge-terrain.mjs && node tests/forge-roads.mjs && node tests/forge-compile.mjs && node tests/forge-objects.mjs",
     "dev": "vite",
     "studio":"vite --host 127.0.0.1",
     "build": "tsc --noEmit && vite build --base=./",
