@@ -23,7 +23,7 @@ export function surveyedBed(b: Body, x: number, z: number) {
     );
   }
   if (b.bed === "gallery") {
-    if (b.id === "drowned-river") {
+    if (b.id !== "night-pool") {
       const c = cellAt(x, z);
       return c?.id === b.id ? c.floor(x, z) : Infinity;
     }

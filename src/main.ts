@@ -41,6 +41,8 @@ import { Adventure } from "./game";
 import { initPhysics, Physics, step } from "./physics";
 import { valley } from "./valley";
 import { Grade, paintWorld } from "./render";
+import { expedition } from "./water/expedition";
+import { diveSites,siteAt,insideVault } from "./cartography/water/discovery";
 import { reef } from "./water/reef";
 import { diveOptics } from "./water/optics";
 import { falls } from "./water/falls";
@@ -147,6 +149,7 @@ async function boot() {
   bloom(scene);
   const cascades=falls(scene,phys,assets.scenery.scene);
   const optics=diveOptics(scene,sky);
+  expedition(scene,phys,assets.scenery.scene);
   const school=reef(scene,phys,assets.scenery.scene);
   batch(scene);
   paintWorld(scene, assets.paint);
@@ -478,11 +481,10 @@ async function boot() {
           name.append(detail);
           b.classList.add("station");
         }
+        const site=diveSites.find(s=>s.key===marker.id);
         status.textContent =
           (b.disabled ? "未探索" : "传送") +
-          " · " +
-          Math.round(marker.at.y) +
-          " m";
+          " · " + (site?"水深 "+site.depth.toFixed(1):Math.round(marker.at.y)) + " m";
         b.append(name, status);
         b.onclick = () => {
           const a = marker.at;
@@ -759,7 +761,7 @@ async function boot() {
       free.z = clamp(free.z, -248, 248);
       free.y = clamp(
         free.y,
-        depthRegion(p) ? -32.7 : Math.max(-9.75, height(free.x, free.z)+.26),
+        depthRegion(p) ? -32.7 : Math.max(-12, height(free.x, free.z)+.26),
         165,
       );
       return;
@@ -1064,7 +1066,13 @@ async function boot() {
             Math.round(Math.hypot(next.x - p.x, next.z - p.z, next.y - p.y)) +
             " m"
           : "✧ 循星之旅 · 已完成";
-      el("en").textContent = world.layer(p) + "  ·  " + Math.round(p.y) + " m";
+      const wet=game.swim?pool(p):null;
+      el("en").textContent = world.layer(p) + "  ·  " + (wet?"潜深 "+(wet.surfaceY-p.y).toFixed(1)+" / "+wet.depth.toFixed(1):Math.round(p.y)) + " m";
+      if(wet&&wet.body.layer==="L0"){
+        const nearby=siteAt(p);
+        el("route").textContent=insideVault(p)?"沿蓝灯穿洞 · 南北双出口":nearby?"◇ "+nearby.title+" · 松开潜水上浮":mobile?"按住潜水下潜 · 松开上浮":"按住 Shift 下潜 · 松开上浮";
+      }
+      if(wet&&wet.body.id.startsWith("echo-"))el("route").textContent="西返琉璃暗河 · 东行蓝萤庭";
       el("read").textContent = el("hour").textContent = [
         Math.floor(hour),
         Math.floor(hour * 60) % 60,

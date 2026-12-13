@@ -246,7 +246,7 @@
         [-260, 0, 260]
       ],
       "width": 145,
-      "depth": 10,
+      "depth": 12,
       "bed": "terrain",
       "speed": 0.025,
       "direction": [-0.8, 0.6],
@@ -258,6 +258,48 @@
         [18, 21, 1.23],
         [31.2, 19.2, 1.46]
       ]
+    },
+    {
+      "id": "echo-run",
+      "title": "回光密道",
+      "kind": "underground",
+      "layer": "L-2",
+      "points": [
+        [-80, -27, -175],
+        [-68, -27, -175],
+        [-68, -27, -183],
+        [-80, -27, -183]
+      ],
+      "width": 4,
+      "depth": 4.65,
+      "bed": "gallery",
+      "speed": 0.16,
+      "direction": [0, -1],
+      "clarity": 0.68,
+      "turbidity": 0.23,
+      "wave": 0.025,
+      "ecology": "glow"
+    },
+    {
+      "id": "echo-pool",
+      "title": "蓝萤庭",
+      "kind": "pond",
+      "layer": "L-2",
+      "points": [
+        [-75, -27, -174],
+        [-60, -27, -174],
+        [-60, -27, -184],
+        [-75, -27, -184]
+      ],
+      "width": 10,
+      "depth": 4.65,
+      "bed": "gallery",
+      "speed": 0.055,
+      "direction": [0, -1],
+      "clarity": 0.68,
+      "turbidity": 0.23,
+      "wave": 0.025,
+      "ecology": "glow"
     }
   ],
   "habitats": [
@@ -353,6 +395,113 @@
       "fish": 10,
       "plants": 60,
       "glow": true
+    },
+    {
+      "id": "blue-cradle",
+      "body": "echo-pool",
+      "at": [-64, -29, -178.4],
+      "radius": 3.15,
+      "fish": 14,
+      "plants": 65,
+      "glow": true
+    },
+    {
+      "id": "east-colony",
+      "body": "echo-run",
+      "at": [-76, -29, -175],
+      "radius": 1.44,
+      "fish": 5,
+      "plants": 18,
+      "glow": true
+    }
+  ],
+  "relief": [
+    {
+      "id": "sunken-sluice",
+      "body": "moon-lake",
+      "width": 14,
+      "shoulder": 2.35,
+      "points": [
+        [18, -6.95, 48],
+        [20, -10.3, 42],
+        [20.7, -11.4, 35],
+        [20.4, -11.55, 30],
+        [21.4, -11.73, 26],
+        [23.8, -11.64, 21],
+        [24.8, -11.49, 16],
+        [25, -9.95, 12]
+      ]
+    }
+  ],
+  "vaults": [
+    {
+      "id": "star-vault",
+      "body": "moon-lake",
+      "width": 7.6,
+      "rise": 7.6,
+      "stone": 1.42,
+      "points": [
+        [20.5, -12.27, 32],
+        [20.4, -12.27, 30],
+        [20.72, -12.27, 28],
+        [21.4, -12.27, 26],
+        [22.32, -12.27, 24],
+        [23.41, -12.27, 22],
+        [24.1, -12.27, 20],
+        [24.6, -12.27, 18],
+        [24.8, -12.27, 16]
+      ]
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "shallows",
+      "body": "moon-lake",
+      "title": "织藻浅滩",
+      "kind": "entry",
+      "at": [16, -0.75, 53]
+    },
+    {
+      "id": "observatory",
+      "body": "moon-lake",
+      "title": "沉钟星仪",
+      "kind": "ruin",
+      "at": [20, -6.9, 38]
+    },
+    {
+      "id": "vault-gate",
+      "body": "moon-lake",
+      "title": "镜潮洞口",
+      "kind": "entry",
+      "at": [20.5, -8.6, 32]
+    },
+    {
+      "id": "archive",
+      "body": "moon-lake",
+      "title": "浮灯岩廊",
+      "kind": "grotto",
+      "at": [22, -8.8, 24.5]
+    },
+    {
+      "id": "sky-eye",
+      "body": "moon-lake",
+      "title": "仰星之隙",
+      "kind": "lookout",
+      "at": [25, -4.2, 12]
+    },
+    {
+      "id": "night-recess",
+      "body": "echo-pool",
+      "title": "蓝萤庭",
+      "kind": "grotto",
+      "at": [-64, -29.55, -178]
+    },
+    {
+      "id": "east-channel",
+      "body": "echo-run",
+      "title": "回光密道",
+      "kind": "entry",
+      "at": [-77, -29.35, -175]
     }
   ]
 }

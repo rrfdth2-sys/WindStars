@@ -130,6 +130,13 @@ export class Physics {
       }
     this.world.updateSceneQueries();
   }
+  private shoalProbe = new R.Ball(0.19);
+  private fixedRotation = {x:0, y:0, z:0, w:1};
+  clearForFish(p: T.Vector3) {
+    return !this.world.intersectionWithShape(
+      p, this.fixedRotation, this.shoalProbe, undefined, undefined, this.capsule
+    );
+  }
   canStand(p: T.Vector3, swimming = false) {
     this.stream(p);
     if (!swimming && Math.abs(this.surface(p.x, p.y, p.z) - p.y) > 0.42)

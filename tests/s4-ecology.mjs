@@ -36,6 +36,7 @@ await withBrowser(async (page) => {
           const v = waters.sample(f.p, i * 0.05);
           if (
             !v ||
+            !phys.clearForFish(f.p) ||
             v.body.id !== site.b.id ||
             f.p.y < v.bedY + 0.18 ||
             f.p.y > v.surfaceY - 0.18 ||

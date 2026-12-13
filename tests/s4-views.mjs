@@ -5,6 +5,16 @@ import { mkdirSync, writeFileSync } from "node:fs";
 const out = process.env.OUT || "v03-shots/s4";
 mkdirSync(out, { recursive: true });
 const shots = [
+  ["10-sundial", [20, -8.2, 40], [18.85, -6.47, 45.95], [20.24, -6.94, 36]],
+  ["11-mouth", [20.4, -8, 33], [20.48, -7.32, 36.75], [21.44, -7.06, 26]],
+  ["12-lanterns", [22, -8.8, 25], [20.55, -7.41, 28.91], [23.4, -7.38, 20]],
+  [
+    "13-echo",
+    [-64, -29.55, -178],
+    [-70, -28.96, -177.5],
+    [-62.2, -29.33, -179.6],
+  ],
+  ["14-shoal", [16, -2, 51], [16.8, -1.08, 53.25], [20.5, -3.1, 46.2]],
   ["07-lake", [17, -6, 25], [12, -4.1, 29], [19, -6, 17]],
   ["08-surface", [27, -6, 12], [27, -5.2, 9.8], [27, -3, 4]],
   ["09-bed", [107, -1.9, 16], [100, -1.27, 18.2], [108, -1.21, 16]],
@@ -37,7 +47,9 @@ await withBrowser(
     let lastYaw = 0,
       lastPitch = 0.115;
     const all = [];
-    for (const [name, actor, cam, target, frame] of shots) {
+    for (const [name, actor, cam, target, frame] of shots.sort((a, b) =>
+      a[0].localeCompare(b[0]),
+    )) {
       if (process.env.ONLY && !process.env.ONLY.split(",").includes(name))
         continue;
       const view = await page.evaluate(
@@ -55,7 +67,7 @@ await withBrowser(
               : undefined;
           const pos = c ? c.pos.toArray() : actor;
           game.warp(...pos, 0);
-          settle(name === "06-river" ? 3 : 36);
+          settle(Number(name.slice(0, 2)) >= 6 ? 3 : 36);
           if (c) {
             game.press("F");
             settle(frame);

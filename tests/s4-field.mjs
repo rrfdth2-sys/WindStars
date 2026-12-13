@@ -27,6 +27,8 @@ try {
   assert.equal(wet(-149.4, -9.8, -81).body.kind, "creek");
   assert.equal(wet(38, 0, 76), null);
   assert.equal(wet(NaN, -0.4, 1), null);
+  assert.equal(wet(-76, -29, -175).body.id, "echo-run");
+  assert.equal(wet(-63, -29, -179).body.id, "echo-pool");
   const f = waters.falls[0],
     a = dropAt(f, 0.25),
     b = dropAt(f, 0.5),
@@ -87,7 +89,7 @@ try {
     }
   assert(n > 2000);
   console.log(
-    "PASS 8 volumes / XZ layer isolation / strict rejection / grading / bend & pier / downstream transition",
+    "PASS 10 volumes / XZ layer isolation / strict rejection / grading / bend & pier / downstream transition",
   );
   console.log(
     JSON.stringify(

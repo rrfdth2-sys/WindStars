@@ -194,3 +194,8 @@ fd2c55d 上补充 src/main.ts 双肩位射线与近距离遮挡保护、src/natu
 - 接 df2e839b2c03e9fa12e707111997758382f5bfff。11 处生态点按稳定 ID 和种子生产；原生银鳞鱼、灯翼鳐、藻丛、受局部流场与深度影响的水草。E09 没有通过审核的鱼/藻模型，石块复用已审 qtn:nature:Rock_Medium_3。旧桥墩按实物尺寸补 Rapier 实体，鱼群转向、邻域避让、沿床限界、距离分级和休眠。没有第二套游戏循环。
 - CHROMIUM=/tmp/chromium node tests/s4-ecology.mjs 通过，各区 11 秒，152 条鱼/鳐、663 个植被簇，桥墩实测迎面回避；原始 checks/s4/ecology.txt。高档 07-lake/08-surface/09-bed/06-river WebGL 绘制无控制台错误；tsc --noEmit 通过。测试定点定位不算路线通过。
 - 下一步 W07 浅滩至深槽、遗迹拱门和双口岩洞；之后重验生态防穿、W08 制作工具与 W09–10 演示。真机未测。
+
+### 2026-12-13 · S4-W / 06 · W07 连续双环
+- 接 67741f3603648d5126bd3334b323d6bf87c6b7e3。本来镜月湖与暗河不相通；本次分别在两处扩建，不冒充一个连通水槽。镜月湖旧水面之下：地形/碰撞共用下切峡谷、沉钟星仪、双侧贯通的三维浮灯岩廊与仰星出口。暗河以旧网格单元扩建回光密道、蓝萤庭及两个开口。复用现有五层/存档，附加 7 个稳定 ID、潜水提示及深度；鱼群额外检测 Rapier 障碍球。
+- tsc --noEmit、node tests/s4-field.mjs、CHROMIUM=/tmp/chromium node tests/s4-ecology.mjs（13 区、167 尾、746 株，逐步验证无越界）、node tests/s4-dive.mjs（新档从出生点无传送/飞行/重载完成湖泊及地下双环，14,666 步、3,688 游泳步、7/7 地标；上浮遇拱顶停在 Y=-6.443）、FAST=1 node tests/grand-tour.mjs（原五层及交通环线 33,854 步）通过。日志见 checks/s4/{field,ecology,dive,grand}.txt。
+- 继续 W08 结构化编辑与试走、W09 多档预算、W10 视频与旧包回归。W07 截图用 tests/s4-views.mjs 固定镜位，实走另证。未合并任何开发分支，未动 Android 包或玩家存档。

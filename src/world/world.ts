@@ -1,3 +1,4 @@
+import {diveSites,siteAt,sitePrefix} from "../cartography/water/discovery";
 import { skyways, westSpur } from "../cartography/skyways";
 import { stations, terraceAt } from "../cartography/stations";
 import { galleries } from "../cartography/galleries";
@@ -80,6 +81,10 @@ export class WorldCore {
           at: new V(x, y, z),
         });
       }
+    for(const s of diveSites){
+      const at=new V(...s.at);
+      if(pool(at))this.markers.push({id:s.key,title:s.title,at,layer:s.layer});
+    }
     for (const { id, title, x, y, z, layer } of stations)
       this.markers.push({ id, title, at: new V(x, y, z), layer });
     for (const f of layout.features)
@@ -181,6 +186,8 @@ export class WorldCore {
         Math.abs(p.z + 140) < 6
       )
         return "听云栈道";
+      const dive=siteAt(p);
+      if(dive&&pool(p))return dive.title;
       const link = underground(p);
       if (link)
         return (
@@ -278,7 +285,7 @@ export class WorldCore {
       Math.abs(p.z) > 248 ||
       p.y > 151 ||
       p.y < -34 ||
-      (p.y < -10 && !below(p)) ||
+      (p.y < -10 && !below(p) && !pool(p)) ||
       this.layer(p) !== location.layer ||
       this.identify(p) !== location.region
     )
@@ -335,8 +342,10 @@ export class WorldCore {
       };
   }
   tick(p: T.Vector3) {
-    if (this.phys.grounded)
+    const swimming=!!pool(p);
+    if (this.phys.grounded || swimming)
       for (const marker of this.markers) {
+        if(marker.id.startsWith(sitePrefix)?!swimming:!this.phys.grounded)continue;
         if (
           marker.at.distanceToSquared(p) < 10 &&
           this.layer(p) === marker.layer &&

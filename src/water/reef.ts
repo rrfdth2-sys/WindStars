@@ -206,6 +206,7 @@ export function reef(scene: T.Scene, phys: Physics, library: T.Object3D) {
     );
   }
   stones.finish();
+  phys.world.updateSceneQueries();
   const fronds = kelp(),
     sward = material("frond"),
     glow = material("frond", true);

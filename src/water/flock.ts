@@ -6,12 +6,14 @@ const V = T.Vector3;
 type Stock = ReturnType<typeof stock>;
 export function school(s: Stock, physics: Physics) {
   const center = new V(...s.h.at);
-  const fish = s.fish.map((f) => ({
-    ...f,
-    p: new V(...f.at),
-    v: new V(Math.cos(f.angle), 0, Math.sin(f.angle)),
-    turns: 0,
-  }));
+  const fish = s.fish
+    .map((f) => ({
+      ...f,
+      p: new V(...f.at),
+      v: new V(Math.cos(f.angle), 0, Math.sin(f.angle)),
+      turns: 0,
+    }))
+    .filter((f) => physics.clearForFish(f.p));
   const seek = new V(),
     avoid = new V(),
     other = new V(),
@@ -109,6 +111,7 @@ export function school(s: Stock, physics: Physics) {
         valid.body.obstacles?.some(
           ([x, z, r]) => Math.hypot(x - target.x, z - target.z) < r + 0.22,
         ) ||
+        !physics.clearForFish(target) ||
         (len > 0.0001 &&
           physics.ray(p, probe.normalize(), len + 0.28) < len + 0.274);
       if (blocked) {

@@ -1,3 +1,4 @@
+import { sculptBed } from "./cartography/water/bed";
 import { cablePlaza, earthwork, perforated, cellAt } from "./cartography/cells";
 import { lodge, mouth, lane } from "./world/strata";
 import { plots } from "./core/protocol";
@@ -104,7 +105,7 @@ export function height(x: number, z: number, legacy = false) {
         return lot.y - 0.14 + (h - lot.y + 0.14) * k * k * (3 - 2 * k);
       }
     }
-  return legacy ? h : earthwork(x, z, h);
+  return legacy ? h : sculptBed(x,z,earthwork(x, z, h));
 }
 export const sites = [
   ["风语草原", 0, 115],

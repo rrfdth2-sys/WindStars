@@ -1,3 +1,4 @@
+import { insideVault } from "../cartography/water/discovery";
 import * as T from "three";
 import { waters } from "../cartography/water/map";
 // One 256² RGBA8 texture (~256 KiB): signed XZ current, foam/wake and
@@ -150,7 +151,7 @@ export function diveOptics(
     stats.particles = [52, 100, 175, 256][quality];
     g.setDrawRange(0, stats.particles);
     dust.visible = true;
-    if (quality > 0 && !mine) {
+    if (quality > 0 && !mine && !insideVault(p)) {
       const n = [0, 4, 8, 12][quality];
       let count = 0;
       for (let i = 0; i < n; i++) {

@@ -1,3 +1,4 @@
+import {diveSites,sitePrefix} from "./cartography/water/discovery";
 import { stations, terraces, stationById } from "./cartography/stations";
 import { routes } from "./cartography/layout";
 import { hasWestSpur } from "./cartography/skyways";
@@ -368,7 +369,19 @@ export function atlas(
     ][i];
     label(name, a, b, dx, dy);
   });
+  const dive=diveSites.filter(a=>a.layer===layer);
+  if(dive.length){
+    c.save();c.strokeStyle="#a3fbf4";c.lineWidth=2.2;c.setLineDash([3,2]);c.beginPath();
+    for(const s of dive)c.lineTo((s.at[0]-ox)*zoom,(s.at[2]-oz)*zoom);
+    c.stroke();c.restore();
+    if(layer==="L0")label("潜水 · 镜潮岩廊",20,32,84,-4);
+    if(layer==="L-2")label("蓝萤庭", -64,-178,-12,-22);
+  }
   for (const m of active(layer, world)) {
+    if(m.id.startsWith(sitePrefix)){
+      dot(m.at.x,m.at.z,4.6,lit(world,m)?"#8affee":"#94cbfb",m.id);
+      continue;
+    }
     const stop = stationById(m.id);
     if (stop) {
       // Close transfer stops require independent, fingertip-sized hit targets.

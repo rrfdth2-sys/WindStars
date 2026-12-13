@@ -42,6 +42,28 @@ export type Habitat = {
   plants: number;
   glow?: boolean;
 };
+export type Relief = {
+  id: string;
+  body: string;
+  width: number;
+  shoulder: number;
+  points: XYZ[];
+};
+export type Vault = {
+  id: string;
+  body: string;
+  width: number;
+  rise: number;
+  stone: number;
+  points: XYZ[];
+};
+export type Landmark = {
+  id: string;
+  body: string;
+  title: string;
+  kind: "entry" | "ruin" | "grotto" | "lookout";
+  at: XYZ;
+};
 export type WaterPlan = {
   schema: 1;
   world: "windstars";
@@ -49,6 +71,9 @@ export type WaterPlan = {
   seed: number;
   bodies: Body[];
   habitats?: Habitat[];
+  relief?: Relief[];
+  vaults?: Vault[];
+  landmarks?: Landmark[];
 };
 export const basin = (b: Body) => b.kind === "lake" || b.kind === "pond";
 const keys = (v: unknown, names: string) =>
@@ -65,7 +90,10 @@ const idOK = (s: unknown) =>
 export function readWater(value: unknown): WaterPlan {
   const d = value as WaterPlan;
   if (
-    !keys(d, "world schema bounds seed bodies habitats") ||
+    !keys(
+      d,
+      "world schema bounds seed bodies habitats relief vaults landmarks",
+    ) ||
     d.world !== "windstars" ||
     d.schema !== 1 ||
     !tuple(d.bounds, 4) ||
@@ -182,6 +210,60 @@ export function readWater(value: unknown): WaterPlan {
         throw Error("生态对象、坐标或预算错误");
       seen.add(h.id);
     }
+  }
+  const siteIds = new Set<string>();
+  const unique = (s: { id: string; body: string }) => {
+    if (!idOK(s.id) || siteIds.has(s.id) || !ids.has(s.body))
+      throw Error("水下地点 ID 错误");
+    siteIds.add(s.id);
+  };
+  for (const collection of [d.relief, d.vaults, d.landmarks])
+    if (
+      collection !== undefined &&
+      (!Array.isArray(collection) || collection.length > 32)
+    )
+      throw Error("水下地点预算错误");
+  const bounded = (v: XYZ) =>
+    tuple(v, 3) && within(v[0], v[2]) && num(v[1], -34, 151);
+  for (const f of [...(d.relief ?? []), ...(d.vaults ?? [])]) {
+    if (
+      !keys(f, "id body width points shoulder rise stone") ||
+      !num(f.width, 3, 42) ||
+      !Array.isArray(f.points) ||
+      f.points.length < 2 ||
+      f.points.length > 80 ||
+      f.points.some(
+        (v, i) =>
+          !bounded(v) ||
+          (i &&
+            Math.hypot(v[0] - f.points[i - 1][0], v[2] - f.points[i - 1][2]) <
+              0.1),
+      )
+    )
+      throw Error("水下路径错误");
+    unique(f);
+  }
+  for (const f of d.relief ?? [])
+    if (!num(f.shoulder, 0, 5) || !keys(f, "id body width points shoulder"))
+      throw Error("峡谷边坡错误");
+  for (const f of d.vaults ?? [])
+    if (
+      !num(f.rise, 2.5, 20) ||
+      !num(f.stone, 0.3, 6) ||
+      !keys(f, "id body width rise stone points")
+    )
+      throw Error("洞室尺度错误");
+  for (const f of d.landmarks ?? []) {
+    if (
+      !keys(f, "id body title kind at") ||
+      !bounded(f.at) ||
+      typeof f.title !== "string" ||
+      f.title.length < 1 ||
+      f.title.length > 28 ||
+      !["entry", "ruin", "grotto", "lookout"].includes(f.kind)
+    )
+      throw Error("水下地标错误");
+    unique(f);
   }
   return d;
 }
