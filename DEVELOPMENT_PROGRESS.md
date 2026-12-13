@@ -188,3 +188,8 @@ fd2c55d 上补充 src/main.ts 双肩位射线与近距离遮挡保护、src/natu
 - 运行时代码 2088448。npm run build 通过，离线壳 a9e1f4882a13450a。npm run test:c03 通过原 C02 数学 19、新数学 4、台阶与矮墙场地和 29 个宿主断言。见 checks/c03/complete.txt。浏览器测试可选 WS_NAV_TIMEOUT 指定导航等待上限，不修改原断言。
 - Android SDK 35.0.0、Platform 35、ECJ 3.39.0。WS_PREVIEW=c03 以独立 art.windstars.realm.c03 签名，v2/v3 与 zipalign 通过。未使用原签名，原 art.windstars.realm 包单独对齐未签名。两份 APK 和 Web ZIP 的 21 个核心文件与 dist 逐字节一致，见 checks/c03/android.txt、SHA256SUMS.txt。Android 真机未测，不能覆盖升级旧应用。
 - 继续 tests/c03-capture.mjs 的 e01f5f6 / e627d98 画面对照及原 S2-X 回归收尾。软件渲染并发时部分导航超过默认 60 秒，单独加长加载等待复跑。
+
+### 2026-12-13 · C03-08 画面对照和回归收尾
+- 继 e1b1bec。原版 e01f5f6 和 C03 e627d98 的实际游戏画布各采样 166 帧，12 Hz 无声对照视频 13.83 秒，解码通过。18 组原帧见 checks/c03/compare.md，逐帧状态和观察见 docs/C03.md。2088448 的跨阶和攀顶已独立测过，未录入这段视频。
+- S2-X 矿道、双向暗河、天空交通、缆车中断恢复和地图通过。首次 60 秒导航超时的 aurora、cable-interlock 以 WS_NAV_TIMEOUT=180000 单独复跑成功，含存档导入导出、两代包共存、卸载回退和双向车门联锁。原 presentation 通过。见 checks/c03/{s2x,cable,presentation}.txt。
+- 恢复到 feature/c03-character-motion 分支头，先 git status -sb 和 git log -5 --oneline，按 docs/C03.md 复验。未合并其他分支。下一步安卓真机检查水线、长发与翼面遮挡、楼梯脚底和触控帧率。原签名缺失，保留原应用及其存档。美术质量待实机评审。
