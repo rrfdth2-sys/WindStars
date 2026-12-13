@@ -30,6 +30,48 @@ export function inspectArea(
       findings.push({ code, item, msg, at, level });
   };
   const bounds = field.bounds;
+  // Check the authored road network separately from walkable open ground.
+  // Spatial buckets compare nearby samples only, never link across floors.
+  const linked = new Map(ways.map((w) => [w.id, new Set<string>()]));
+  const cells = new Map<string, { p: Point; id: string; r: number }[]>();
+  const reached = new Set<string>();
+  for (const w of ways) {
+    const r = w.width / 2;
+    for (const p of w.points) {
+      if (
+        p[3] === area.start[3] &&
+        distance(p, area.start) < r + 1 &&
+        Math.abs(p[1] - area.start[1]) < 0.48
+      )
+        reached.add(w.id);
+      const x = Math.floor(p[0] / 14),
+        z = Math.floor(p[2] / 14);
+      for (let i = x - 1; i <= x + 1; i++)
+        for (let j = z - 1; j <= z + 1; j++) {
+          for (const q of cells.get([i, j, p[3]].join()) ?? []) {
+            if (q.id === w.id || linked.get(w.id)!.has(q.id)) continue;
+            if (Math.abs(p[1] - q.p[1]) < 0.32 && distance(p, q.p) < r + q.r) {
+              linked.get(w.id)!.add(q.id);
+              linked.get(q.id)!.add(w.id);
+            }
+          }
+        }
+      const key = [x, z, p[3]].join();
+      if (!cells.has(key)) cells.set(key, []);
+      cells.get(key)!.push({ id: w.id, p, r });
+    }
+  }
+  for (const id of reached)
+    for (const neighbor of linked.get(id)!) reached.add(neighbor);
+  for (const w of ways)
+    if (!reached.has(w.id))
+      issue(
+        "ROAD_GAP",
+        w.id,
+        "未接入起点路网，请检查步行接驳",
+        w.points[0],
+        "warning",
+      );
   for (const [name, x, z] of sites)
     if (within(bounds, x, z))
       issue(

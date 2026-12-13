@@ -14,6 +14,8 @@ const help = `npm run forge -- <command>
   assets [query.json]               Chinese / structured asset filter
   select query.json                 deterministic approved selection
   new area.json output.json         create region from {id,title,bounds,start}
+  edit project.json actions.json output.json
+  export project.json tour.json new-directory   fresh in-game trial + E09 subset
   patch project.json id delta.json output.json
   validate [project.json]           static review, nonzero on error
   generate [project.json] [dir]     preview & isolated core data (NOT a pack)
@@ -88,6 +90,17 @@ export async function run([command, ...args]) {
     return;
   }
   const doc = forge.parseProject(read(args[0] ?? example));
+  if (command === "edit") {
+    const { area, actions } = read(args[1]);
+    const { edit } = await loadForge("/studio/forge/edit.ts");
+    output(args[2], edit(doc, area, actions));
+    return;
+  }
+  if (command === "export") {
+    const { produce } = await import("./production.mjs");
+    print(await produce(doc, read(args[1]), args[2]));
+    return;
+  }
   if (command === "patch") {
     output(
       args[3],

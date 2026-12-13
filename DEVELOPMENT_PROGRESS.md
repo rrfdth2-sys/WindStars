@@ -187,3 +187,6 @@ fd2c55d 上补充 src/main.ts 双肩位射线与近距离遮挡保护、src/natu
 
 ### S3-E 工坊扩展 A · 依赖核对与数据边界
 从工坊 6b3a51c 继续。handoff ed88766；核对 network 68db669、C03 096ffd7，仅参考。E09 5bd51a8 只取面板、预览、目录附表、索引及打包工具，registry 与数据主表同源；S4-W 73ac8ae 只取 schema.ts 到 studio/forge/water-api1.ts。previewWater 与区域同界且不进 District。检查 checks/s3e/production 下 catalog、forge；tsc 通过。下一步接入双入口及实走。
+
+### S3-E 06 · 共享编辑动作与试走导出
+628fdcb 后增加 forge edit / export、道路接驳提示、批量模型锁定及局部换种子。AI 使用 jade-edit.json 在东侧抬高地形、生成五组花、放置木箱；栖灯谷 9,150 步、三乘一次召回、五处恢复与重载通过。64/64 地形吻合，36 未测、3 处上方遮挡。详见 checks/s3e/production/ai.txt 和 edit.txt。开发导出需本次真实试走，E09 仅打包引用和 LOD，不替换游戏核心。下一步接入本机界面并独立对照。
