@@ -1,3 +1,6 @@
+import { stations, terraces, stationById } from "./cartography/stations";
+import { routes } from "./cartography/layout";
+import { hasWestSpur } from "./cartography/skyways";
 import { cells } from "./cartography/cells";
 import type { Pilgrimage } from "./exploration/pilgrimage";
 import { courtIsles } from "./world/starCourt";
@@ -132,6 +135,15 @@ function backdrop(c: CanvasRenderingContext2D, l: Layer, w: WorldCore) {
             [154, -140, 78, 5.5],
           ]
         : [...courtIsles, [171, -208, 112, 9]];
+      if (!lower) {
+        for (const f of terraces) {
+          const [x, y, z, L] = f.points[0];
+          if (L === l) perLayer.push([x, z, y, f.width ?? 9]);
+        }
+        c.fillRect(155, -134, 30, 4);
+        if (hasWestSpur(w.points.map((a) => a.region)))
+          c.fillRect(105, -134, 30, 4);
+      }
       for (const {
         region: { body },
       } of w.points)
@@ -150,6 +162,25 @@ function backdrop(c: CanvasRenderingContext2D, l: Layer, w: WorldCore) {
       }
     }
   }
+  // Always show the complete alignment of a route touching this layer.
+  // Reached stops have separate hit targets; a route is never a warp.
+  for (const route of routes) {
+    if (!route.points.some((p) => p[3] === l)) continue;
+    const line = route.points;
+    c.save();
+    c.setLineDash(route.kind === "boat" ? [3, 2] : [5, 3]);
+    c.lineWidth = 2.4;
+    c.strokeStyle = route.kind === "boat" ? "#8eeaff" : "#8b3b3b";
+    c.beginPath();
+    for (const [x, , z] of line) c.lineTo(x, z);
+    c.stroke();
+    c.restore();
+  }
+  for (const stop of stations)
+    if (stop.layer === l) {
+      c.fillStyle = "#ffe4ab";
+      c.fillRect(stop.x - 2.9, stop.z - 1.4, 5.8, 2.8);
+    }
   c.restore();
 }
 const r = el<HTMLCanvasElement>("radar").getContext("2d")!;
@@ -313,10 +344,51 @@ export function atlas(
     label(name, a, b, dx, dy);
   });
   for (const m of active(layer, world)) {
+    const stop = stationById(m.id);
+    if (stop) {
+      // Close transfer stops require independent, fingertip-sized hit targets.
+      const offsets: Record<number, number[]> = {
+        1: [36, 30],
+        2: [37, -8],
+        3: [37, -27],
+        4: [19, 41],
+        5: [18, -37],
+        6: [-30, 25],
+        7: [25, 19],
+        8: [24, -9],
+        9: [32, -24],
+      };
+      const [dx, dy] = offsets[stop.number] ?? [16, 16];
+      const a = (stop.x - ox) * zoom,
+        b = (stop.z - oz) * zoom;
+      c.save();
+      c.strokeStyle = "#ffebae";
+      c.lineWidth = 2;
+      c.beginPath();
+      c.moveTo(a, b);
+      c.lineTo(a + dx, b + dy);
+      c.stroke();
+      dot(stop.x, stop.z, 3, "#ffcd6d");
+      dot(
+        stop.x + dx / zoom,
+        stop.z + dy / zoom,
+        12,
+        lit(world, m) ? "#7cffde" : "#ffcf88",
+        m.id,
+      );
+      c.textAlign = "center";
+      c.textBaseline = "middle";
+      c.font = "bold 16px sans-serif";
+      c.fillStyle = "#183855";
+      c.fillText(String(stop.number), a + dx, b + dy + 0.8);
+      c.restore();
+      continue;
+    }
     dot(m.at.x, m.at.z, 7, lit(world, m) ? "#56ffe6" : "#dac6f4", m.id);
     const right =
       m.at.x > 140 || deep || m.at.x === -144 || (m.at.x > 65 && m.at.x < 120);
-    if (deep && m.id.includes(".network."))
+    if (m.id.endsWith(".fern-mouth")) label(m.title, m.at.x, m.at.z, 49, 5);
+    else if (deep && m.id.includes(".network."))
       label(m.title, m.at.x, m.at.z, 55, m.id.endsWith(".fork") ? 22 : -13);
     else if (m.id.endsWith(".zenith")) label(m.title, m.at.x, m.at.z, 38, 26);
     else if (m.id.endsWith(".pier")) label(m.title, m.at.x, m.at.z, -56, 8);
@@ -331,7 +403,9 @@ export function atlas(
   }
   if (layer === "L+2") {
     label("天弦星庭", 130, -233, -52, 5);
-    label("云舟", 149, -208, -12, 42);
+    label("云舟", 149, -208, -44, 37);
+    label("流芳花园", 145, -132, -57, 45);
+    label("观澜", 196, -132, 2, 54);
   }
   if (layer === "L+1") label("渡风台", -72, -86);
   if (layer === "L-1") {

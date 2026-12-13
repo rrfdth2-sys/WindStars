@@ -229,15 +229,19 @@ export class Physics {
     }
     // Solve walking relative to the support once on board. Letting Rapier
     // resolve the deck again also applies its last kinematic velocity.
-    const ferry = this.carriers.find((c) => c.aboard(p));
+    const ferry = this.carriers.find((c) => c.aboard(p) || c.supported(p));
+    const held = !traversalDelta && !!ferry?.supported(p);
     const riding =
-      !traversalDelta && vel.y <= 0 && ferry && p.y >= ferry.floor() - 0.015;
+      !traversalDelta &&
+      vel.y <= 0 &&
+      ferry?.aboard(p) &&
+      p.y >= ferry.floor() - 0.015;
     k.computeColliderMovement(
       this.capsule,
       traversalDelta ?? vel.clone().multiplyScalar(step),
       undefined,
       undefined,
-      riding ? (c) => c.handle !== ferry!.collider.handle : undefined,
+      riding || held ? (c) => c.handle !== ferry!.collider.handle : undefined,
     );
     let d = k.computedMovement();
     this.wall = false;
@@ -252,8 +256,26 @@ export class Physics {
       d.y = Math.max(ferry!.floor() + 0.014 - p.y, d.y);
       this.grounded = true;
     }
+    if (held && ferry) {
+      // Walk and jump in deck space until arrival. A regular jump should not
+      // leave the player behind at 20 m/s; deliberate flight remains free.
+      d.x = clamp(p.x + d.x - ferry.pos.x, -2.02, 2.02) + ferry.pos.x - p.x;
+      d.z = clamp(p.z + d.z - ferry.pos.z, -1.48, 1.48) + ferry.pos.z - p.z;
+      const y = p.y + d.y - ferry.pos.y;
+      d.y =
+        clamp(
+          y,
+          0.014,
+          ferry.line?.kind === "boat" || !ferry.line ? 2.5 : 1.06,
+        ) +
+        ferry.pos.y -
+        p.y;
+      if (y <= 0.014 && vel.y <= 0) this.grounded = true;
+      if (vel.y > 0 && y >= 1.06 && ferry.line && ferry.line.kind !== "boat")
+        vel.y = 0;
+    }
     for (const c of this.carriers) {
-      const carry = c.advance(p, !!riding && c === ferry);
+      const carry = c.advance(p, (!!riding || held) && c === ferry);
       if (carry) {
         d.x += carry.x;
         d.y += carry.y;

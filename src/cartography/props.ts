@@ -30,7 +30,14 @@ export function populate(
         scene,
         phys,
         hall,
-        { kind: "sky-terrace", x, y, z, r: f.width ?? 9, hall: true },
+        {
+          kind: "sky-terrace",
+          x,
+          y,
+          z,
+          r: f.width ?? 9,
+          hall: !["iris", "lookout"].includes(f.id),
+        },
         f.id,
       );
     } else if (f.kind === "model") {

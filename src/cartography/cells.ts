@@ -74,6 +74,11 @@ for (const f of routes)
         });
       }
   }
+for (const f of routes)
+  if (f.kind === "cable" && f.points[0][3] === "L0") {
+    const [x, y, z] = f.points[0];
+    cuts.push({ x, y: y - 0.19, z: z + 1.8, size: 4.2 });
+  }
 export function underground(p: { x: number; y: number; z: number }) {
   const c = cellAt(p.x, p.z);
   if (!c || c.exit) return null;

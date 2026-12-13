@@ -1,3 +1,4 @@
+import { terraces } from "../cartography/stations";
 import * as T from "three";
 import { height, islands, path, reserved, trail } from "../land";
 import { blockers } from "../nature";
@@ -351,6 +352,69 @@ export function scenery(scene: T.Scene, phys: Physics, collection: T.Object3D) {
           i,
           100,
         );
+    }
+  }
+  // High gardens use the same registered instances, wind shader, tints and
+  // distance buckets as the meadow; the cardinal paths stay completely clear.
+  for (const f of terraces) {
+    if (!["iris", "lookout", "spire"].includes(f.id)) continue;
+    const [x, y, z] = f.points[0],
+      r = f.width ?? 9;
+    for (let i = 0; i < 108; i++) {
+      const a = i * 2.39996,
+        radius = r * (0.53 + 0.424 * (0.5 + 0.5 * Math.cos(i * 0.431)));
+      const dx = Math.cos(a) * radius,
+        dz = Math.sin(a) * radius;
+      if (
+        Math.abs(dx) < 2.22 ||
+        Math.abs(dz) < 2.08 ||
+        (f.id === "lookout" && dx > 1 && dz > -2) ||
+        (f.id === "spire" && dz < -2.3 && Math.abs(dx) < 3.5)
+      )
+        continue;
+      place(
+        i % 6 === 0
+          ? "Bush_Common_Flowers"
+          : i % 4 === 0
+            ? "Fern_1"
+            : "Flower_3_Group",
+        x + dx,
+        z + dz,
+        i % 6 === 0 ? 0.63 : i % 4 === 0 ? 0.14 : 0.46,
+        i * 0.7,
+        y - 0.015,
+      );
+    }
+    for (const a of f.id === "iris"
+      ? [0.74, 2.43, 3.82, 5.47]
+      : f.id === "lookout"
+        ? [2.37, 3.9]
+        : [0.72, 2.43]) {
+      const X = x + 0.68 * r * Math.cos(a),
+        Z = z + 0.68 * r * Math.sin(a);
+      const pink = a < 3;
+      place(
+        pink ? "CommonTree_1" : "Pine_2",
+        X,
+        Z,
+        pink ? 1.06 : 1.28,
+        a,
+        y - 0.035,
+        false,
+        pink ? 0xff9dc4 : 0x83c377,
+      );
+      phys.disc(X, y + 2, Z, 0.4, 2.1);
+    }
+    for (let i = 0; i < 15; i++) {
+      const a = i * 2.4;
+      place(
+        "Prop_Vine1",
+        x + r * Math.cos(a),
+        z + r * Math.sin(a),
+        0.85 + 0.21 * Math.sin(a),
+        a,
+        y - 0.41,
+      );
     }
   }
   const swaying = new Set<T.Material>();

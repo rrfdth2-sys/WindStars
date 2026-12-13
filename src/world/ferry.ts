@@ -1,3 +1,4 @@
+import { routes } from "../cartography/layout";
 import { carrier } from "../cartography/traffic";
 import * as T from "three";
 import type { Physics } from "../physics";
@@ -28,12 +29,23 @@ export function skyPass(scene: T.Scene, phys: Physics, hall: T.Group) {
     ).scale.set(0.58, 0.24, 3.6);
   }
   for (const s of [-1, 1]) {
-    phys.box(143, ridgeY + 0.45, -140 + s * 1.7, 14, 0.9, 0.14);
+    // Keep the original summit guardrails, opening only the two transfer bays.
+    const transfer = routes.some(
+      (f) => f.id === (s === 1 ? "ridge-cable" : "azure-lift"),
+    );
+    if (transfer) {
+      for (const [a, b] of [
+        [136, 142.8],
+        [147.2, 150],
+      ])
+        phys.box((a + b) / 2, ridgeY + 0.45, -140 + s * 1.7, b - a, 0.9, 0.14);
+    } else phys.box(143, ridgeY + 0.45, -140 + s * 1.7, 14, 0.9, 0.14);
     for (let j = 0; j < 7; j++) {
       const x = 136 + 2.3 * j;
+      if (transfer && j === 4) continue;
       cyl(deck, jade, x, 0.51, s * 1.7, 0.09, 0.14, 1.02);
       cyl(deck, gold, x, 1.09, s * 1.7, 0.01, 0.16, 0.22);
-      if (j < 6)
+      if (j < 6 && !(transfer && j === 3))
         for (const h of [0.48, 0.92]) {
           const curve = new T.CatmullRomCurve3([
             new V(x, h, s * 1.7),

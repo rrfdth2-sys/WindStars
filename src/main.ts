@@ -1,3 +1,4 @@
+import { stationById, stations } from "./cartography/stations";
 import { mineHint } from "./cartography/galleries";
 /// <reference types="vite/client" />
 import { preview } from "./cartography/layout";
@@ -211,7 +212,12 @@ async function boot() {
       shake: input("shake").checked,
       blur: input("blur").checked,
     });
-    if (!game.air && (!game.swim || pool(p)) && !game.fly && !game.climb)
+    if (
+      (!game.air || phys.carriers.some((c) => c.supported(p))) &&
+      (!game.swim || pool(p)) &&
+      !game.fly &&
+      !game.climb
+    )
       book.data.position = world.locate(p, yaw);
     book.data.enabled = packs.live;
     if (!book.persist()) toast(book.notice);
@@ -447,14 +453,24 @@ async function boot() {
         };
         list.append(b);
       });
-      for (const marker of world.markers) {
+      const ranked = (id: string) => stationById(id)?.number ?? 100;
+      for (const marker of [...world.markers].sort(
+        (a, b) => ranked(a.id) - ranked(b.id),
+      )) {
         if (marker.layer !== layer) continue;
         const b = document.createElement("button");
         b.id = marker.id;
         b.disabled = !book.data.visits.includes(marker.id);
         const name = document.createElement("span"),
           status = document.createElement("span");
-        name.textContent = "◇　" + marker.title;
+        const stop = stationById(marker.id);
+        name.textContent = (stop ? stop.number + "　" : "◇　") + marker.title;
+        if (stop) {
+          const detail = document.createElement("small");
+          detail.textContent = stop.dest;
+          name.append(detail);
+          b.classList.add("station");
+        }
         status.textContent =
           (b.disabled ? "未探索" : "传送") +
           " · " +
@@ -474,7 +490,15 @@ async function boot() {
           dialog.close();
           toast(marker.title);
         };
-        list.append(b);
+        if (stop)
+          list.insertBefore(b, list.querySelector("button:not(.station)"));
+        else list.append(b);
+      }
+      if (stations.some((s) => s.layer === layer)) {
+        const heading = document.createElement("div");
+        heading.className = "interchange";
+        heading.textContent = "交通站点　·　靠站后走上甲板";
+        list.prepend(heading);
       }
       for (const point of world.points) {
         if (point.layer !== layer) continue;
@@ -527,7 +551,7 @@ async function boot() {
       el("journey").append(card);
       el("journey").insertAdjacentHTML(
         "beforeend",
-        "<p>红点为当前位置，金点为星光。靠近地点落地解锁，青色标记可以传送。</p>",
+        "<p>红点为当前位置，编号为车站。到站后可传送；空站按交互召回，三站云舟在中站可左右换向。</p>",
       );
       dialog.scrollTop = 0;
     }

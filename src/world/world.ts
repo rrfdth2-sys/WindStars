@@ -1,3 +1,5 @@
+import { skyways } from "../cartography/skyways";
+import { stations, terraceAt } from "../cartography/stations";
 import { galleries } from "../cartography/galleries";
 import { excavation } from "../cartography/excavation";
 import { underground } from "../cartography/cells";
@@ -77,10 +79,18 @@ export class WorldCore {
           at: new V(x, y, z),
         });
       }
+    for (const { id, title, x, y, z, layer } of stations)
+      this.markers.push({ id, title, at: new V(x, y, z), layer });
+    for (const f of layout.features)
+      if (["tunnel", "portal", "island", "lift"].includes(f.kind)) {
+        const [x, y, z] = f.points[0];
+        this.origins.set(networkId(f.id), new V(x, y, z));
+      }
     this.ferry = skyPass(scene, phys, hall);
     connections(scene, phys);
     excavation(scene, phys);
     galleries(scene, phys);
+    skyways(scene, phys, regions);
     this.cavern = caverns(scene, phys, collection);
     this.origins.set(belowIds["L-1"], new V(-144, -9.7, -90));
     this.origins.set(belowIds["L-2"], new V(-144, -26, -145));
@@ -153,7 +163,14 @@ export class WorldCore {
   label(p: T.Vector3) {
     const place = this.local(p);
     if (!place) {
-      for (const c of this.phys.carriers) if (c.aboard(p)) return c.label;
+      for (const c of this.phys.carriers)
+        if (c.aboard(p) || c.supported(p)) return c.label;
+      const sky = terraceAt(p);
+      if (sky) return sky.title;
+      const station = stations.find(
+        (s) => Math.hypot(p.x - s.x, p.y - s.y, p.z - s.z) < 3,
+      );
+      if (station) return station.title;
       if (Math.abs(p.y - 112) < 6 && Math.hypot(p.x - 171, p.z + 208) < 9.3)
         return "天衡台";
       if (
@@ -193,6 +210,12 @@ export class WorldCore {
   layer(p: T.Vector3): Layer {
     const local = this.local(p);
     if (local) return local.point.layer;
+    const ride = this.phys.carriers.find(
+      (c) => (c.aboard(p) || c.supported(p)) && c.line,
+    );
+    if (ride?.line) return ride.line.points[ride.closest()][3];
+    const sky = terraceAt(p);
+    if (sky) return sky.points[0][3];
     const cavern = depthRegion(p);
     if (cavern) return cavern;
     return p.y > 93 || area(p.x, p.z, p.y) === 2
@@ -202,6 +225,8 @@ export class WorldCore {
         : "L0";
   }
   identify(p: T.Vector3) {
+    const link = underground(p) ?? terraceAt(p);
+    if (link) return networkId(link.id);
     return (
       this.local(p)?.point.region.id ??
       below(p) ??
@@ -210,7 +235,7 @@ export class WorldCore {
   }
   locate(p: T.Vector3, yaw: number): Location {
     for (const c of this.phys.carriers)
-      if (c.aboard(p)) {
+      if (c.aboard(p) || c.supported(p)) {
         p = c.berth();
         break;
       }
