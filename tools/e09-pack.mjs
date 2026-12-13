@@ -481,6 +481,16 @@ export function restorePack(directory, destination, base) {
 
 export function auditCore(dir) {
   const included = [];
+  // The current game keeps exactly these five original binary art assets.
+  // Additional model, texture or audio payloads must be reviewed before the pinned inventory changes.
+  const art = new Map(
+    snapshot.items
+      .filter(
+        (item) => item.status === "reference" && item.id.startsWith("core:"),
+      )
+      .map((row) => [row.title, row.sha256]),
+  );
+  const verified = new Set();
   function inspect(base) {
     for (const item of readdirSync(base, { withFileTypes: true })) {
       const path = join(base, item.name);
@@ -497,6 +507,18 @@ export function auditCore(dir) {
         continue;
       }
       included.push(key);
+      if (
+        /\.(glb|gltf|fbx|obj|bin|ktx2|basis|webp|png|jpeg|jpg|ogg|wav|mp3|m4a|flac|aac|7z|zip|mtl|anim)$/i.test(
+          key,
+        )
+      ) {
+        check(art.has(key), "发行包含未登记二进制素材: " + key);
+        check(
+          sha(readFileSync(path)) === art.get(key),
+          "发行素材哈希不一致: " + key,
+        );
+        verified.add(key);
+      }
       if (/\.(m?js|html|json)$/.test(key)) {
         const text = readFileSync(path, "utf8");
         check(
@@ -513,11 +535,12 @@ export function auditCore(dir) {
   }
   inspect(dir);
   check(
-    sha(readFileSync(join(dir, "scenery.glb"))) === pinned,
-    "永久地图模型库变化",
+    verified.size === art.size && art.has("scenery.glb"),
+    "核心美术清单不完整",
   );
   return {
     verifiedBaselineSha256: pinned,
+    verifiedArt: [...verified].sort(),
     fileCount: included.length,
     sceneryBytes: statSync(join(dir, "scenery.glb")).size,
   };

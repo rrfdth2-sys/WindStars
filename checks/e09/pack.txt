@@ -2,11 +2,50 @@ PASS Z-up centimetres to Y-up metres, tint, bounds, collision recommendations, u
 PASS decode/compare every primitive, index, attribute, PBR texture and material flag; source f66bbf1ceefa49b7f9b2aaac699fcee6c9c8ec2bd388cd4a7c9377cbe1603173
 PASS 77 placements, 6 models, 2 LOD, 9 images, 6864656 bytes; 2c32b0bc88dbdf0e43f5c4d4a319f14b373597d1d06c2b5298aac6ab105328e3
 PASS unchanged delta 0 resource bytes; adding Flower_3_Group: 1157348 new bytes of 6176012
+PASS all five core art digests; blocked absent, modified and additional media payloads
 PASS reject changed bytes, missing base, extra script, unsafe hash/path, duplicate IDs, leaked editor data and core overwrite
-PASS isolated E09 branch npm run build (0.3.4); Vite reported the existing >500 kB bundle warning.
-PASS node tools/e09-pack.mjs audit-core dist
+PASS npm run build on isolated feature/s3e-e09-assets, Vite warning on existing Three/Rapier output sizes
 {
   verifiedBaselineSha256: '1ae7b576bf0bad72e76cbbf9d21495ce4d9c44ecb9ace35147c08908e61c63ed',
+  verifiedArt: [
+    'liora.glb',
+    'pavilion-far.glb',
+    'pavilion.glb',
+    'scenery.glb',
+    'strokes.ktx2'
+  ],
   fileCount: 21,
   sceneryBytes: 12466784
 }
+PASS independent Studio V2 default (not demo) build audit; JS index SHA-256 692b5c0cf045ad1adaeab16404d676f7f19251e9a1c89dff490d373e8e14db3b
+{
+  verifiedBaselineSha256: '1ae7b576bf0bad72e76cbbf9d21495ce4d9c44ecb9ace35147c08908e61c63ed',
+  verifiedArt: [
+    'liora.glb',
+    'pavilion-far.glb',
+    'pavilion.glb',
+    'scenery.glb',
+    'strokes.ktx2'
+  ],
+  fileCount: 21,
+  sceneryBytes: 12466784
+}
+PASS isolated Studio V2 staging copy with compiled district f66bbf1c; tsc --noEmit; vite build --base=./; offline shell; candidate editor excluded
+{
+  verifiedBaselineSha256: '1ae7b576bf0bad72e76cbbf9d21495ce4d9c44ecb9ace35147c08908e61c63ed',
+  verifiedArt: [
+    'liora.glb',
+    'pavilion-far.glb',
+    'pavilion.glb',
+    'scenery.glb',
+    'strokes.ktx2'
+  ],
+  fileCount: 21,
+  sceneryBytes: 12466784
+}
+cab677af66ae63cddb72a3973339ed5d62e65830aa1ce05026d983429d978037  src/world/scenery.ts
+042e9d47e5ba8732c4b9ba69fa2df81b1ddf42e42647c0cadeb252c9729df889  src/main.ts
+3bc6f4ef5763a6cb1db90be29b26a859c941dc8923763da80dab58464915ee35  src/cartography/roads.ts
+0948e79edb88931bc80d93495bd61bf755f54cafdda884fab053d7d4e780b9f2  src/cartography/districts.json
+71ce8edfa004c46ebc2e4dd2b752dad6a6ccb7cbdd7d4cb4a6fa4f4f6564d379  dist/assets/index-3wziq4C9.js
+The full file hash includes its line ending, while the trial digest hashes compact JSON.stringify(districts).
