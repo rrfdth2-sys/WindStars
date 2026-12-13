@@ -168,3 +168,4 @@ fd2c55d 上补充 src/main.ts 双肩位射线与近距离遮挡保护、src/natu
 ### 2026-12-13 · S2-X 缆车回修 3 / Build 10
 - 机械回修 e01f5f6；0.3.5 并装版安卓识别名 art.windstars.realm.s2x.cablefix，签名、清单、资源逐字节与 Web 一致性见 checks/s2x/cable-build.txt。原包及 Build 9 互不覆盖，旧下载、内容包与存档保留。Build 9 临时签名未保留，不能在其上直接升级。用户可先导出、导入复核，保留备份后再自行移除旧体验版，或只试 Web，不主动卸载旧程序。
 - 交接文档 docs/S2X_CABLE_B10.md，复验命令 npm run test:cable；照片脚本 tests/cable-views.mjs。仅索道范围，无需重新打内容包。Android 真机及原签名升级 NOT RUN，没有合并任何分支。
+- Build 10 成品的断网重开、朝露西庭安装、重启保持及移除返回永久地图已通过。交付包括实测图九张与一段 8.83 秒游戏分段实录（两段之间剪接，段内原始 6fps 采样）；交付哈希见 checks/s2x/cable-build.txt。
