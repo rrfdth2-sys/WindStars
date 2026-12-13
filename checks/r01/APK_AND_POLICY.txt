@@ -1,0 +1,25 @@
+✔ historical Build 6/7 have acceptable known identity, lower versions and signer (1.385624ms)
+✔ an old preview, a different certificate, or same/newer version is refused (0.686477ms)
+✔ the build target refuses changed package name/version/SDK or network capability (0.302668ms)
+✔ multiple signer records, missing v2/v3, and different unsigned bytes fail closed (0.625705ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 140.491584
+PASS original app ID, newer versionCode 11, min API26, target API35, no added permissions.
+PASS zipalign and original APK deliberately unsigned, not installable.
+PASS all 21 Web bytes and native DEX exact against G6; unchanged appassets DOM/transfer bridge.
+DEX SHA-256 8d031599c222a33a95b7ae52cd56b69810e16cffbd31aa6d5615fbcdea483265
+UNSIGNED SHA-256 22d387866666f1c057064beb9881c5b86ce0c848dec59cfad87b12ffd00ec61d
+NOTE: no key accessed, no Android install or device run.
+  "package": "art.windstars.realm.s2x.cablefix",
+  "versionCode": 10,
+  "certificateSha256": "49f17ee6442eae5e8d1ea2264333858e2f47a5a8f9732f1dd7d0867a0816d86e",
+候选包的身份、版本、SDK 或离线权限不符合交付记录。
+旧 APK 不是原应用包名，不能原位升级。
+Android/JDK 校验未通过。未输出任何升级 APK。
+PASS actual signed previews rejected as originals, unsigned cannot be inspected as signed, no key accessed or output.

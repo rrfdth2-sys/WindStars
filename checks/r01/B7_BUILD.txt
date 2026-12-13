@@ -1,0 +1,42 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> wind-and-stars@0.3.2 prebuild
+> npm run assets
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> wind-and-stars@0.3.2 assets
+> node tools/assets.mjs
+
+40520 26 28
+120612 22266
+
+> wind-and-stars@0.3.2 build
+> tsc --noEmit && vite build --base=./
+
+vite v6.4.6 building for production...
+transforming...
+✓ 67 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                          8.53 kB │ gzip:   3.15 kB
+dist/assets/index-_4yECm4H.css           9.85 kB │ gzip:   3.23 kB
+dist/assets/index-DiuoecQy.js          227.32 kB │ gzip: 103.12 kB
+dist/assets/three-Bfx75Wju.js          697.77 kB │ gzip: 187.48 kB
+dist/assets/rapier-wasm-DtoftTa9.js  2,403.95 kB │ gzip: 890.08 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 2.50s
+
+> wind-and-stars@0.3.2 postbuild
+> node tools/offline.mjs
+
+Offline shell adef9786e08c7b7f 20 files
+npm notice
+npm notice New major version of npm available! 11.21.3 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
