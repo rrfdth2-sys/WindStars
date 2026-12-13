@@ -477,7 +477,7 @@ export function caverns(scene: T.Scene, phys: Physics, collection: T.Group) {
 
 // Both old and newly cut galleries use the same vein, caustic and fog response.
 
-export function mineStone(clock: { value: number }, originX = 0, rimSeed?: number, survey=false) {
+export function mineStone(clock: { value: number }, originX = 0, rimSeed?: number, survey=false, tide=false) {
   const rim = rimSeed !== undefined;
   const material = new T.ShaderMaterial({
     side: T.DoubleSide,
@@ -489,10 +489,12 @@ export function mineStone(clock: { value: number }, originX = 0, rimSeed?: numbe
     },
     vertexShader: `varying vec3 at,tint;
    ${survey?"attribute vec3 survey; varying vec3 surveyMark;":""}
-   void main(){at=position;tint=color;${survey?"surveyMark=survey;":""}gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+   ${tide?"attribute float tidePatina; varying float tidalMark;":""}
+   void main(){at=position;tint=color;${tide?"tidalMark=tidePatina;":""}${survey?"surveyMark=survey;":""}gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
     fragmentShader: `varying vec3 at,tint;uniform float clock,originX;
    ${rim ? westFinish : ""}
    ${survey ? regionalFinish : ""}
+   ${tide?"varying float tidalMark;":""}
    void main(){
     vec3 n=normalize(cross(dFdx(at),dFdy(at)));
     float veins=sin(at.y*3.+sin(at.z*.7)+cos(at.x*.9)+.45*sin(at.z*2.5+at.x));
@@ -508,7 +510,7 @@ export function mineStone(clock: { value: number }, originX = 0, rimSeed?: numbe
 
     col+=water*vec3(.04,.43,.53)*pow(1.-min(1.,caustic),7.);
     ${rim ? "col=westRimFinish(col,at+vec3(originX,0.,0.),1.0);" : ""}
-    ${survey ? "col=stoneSurvey(col,at,surveyMark.x,surveyMark.y,surveyMark.z);" : ""}
+    ${survey ? `col=stoneSurvey(col,at,surveyMark.x,surveyMark.y,surveyMark.z,${tide?"tidalMark":"0."});` : ""}
     float haze=1.-exp(-.019*length(cameraPosition-(at+vec3(originX,0.,0.))));
     gl_FragColor=vec4(mix(col,vec3(.035,.074,.16),haze),1.);
     #include <colorspace_fragment>

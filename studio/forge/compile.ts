@@ -46,6 +46,7 @@ function buildTogether(a:Area,parts:Area[]):ReturnType<typeof buildArea> {
   result.district.caveStudy={
     ...old[0],west:west[0].west,westRim:west[0].westRim,westSeed:west[0].seed,
     westBands:west[0].westBands,westDress:west[0].westDress,regional:region,galleryFall:"cliff-seep-v1",
+    ...(a.caveStudy?.tidalFinish?{tidalFinish:a.caveStudy.tidalFinish}:{}),
   };
   result.district.features=from.flatMap(p=>p.district.features);
   result.district.atmosphere=old[0].beds.length?from.find(p=>p.district.caveStudy===old[0])!.district.atmosphere:[];

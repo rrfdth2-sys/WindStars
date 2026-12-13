@@ -52,6 +52,7 @@ export type Study = {
   westBands?: WestBand[];
   westDress?: WestDress;
   galleryFall?: "cliff-seep-v1";
+  tidalFinish?: import("./tidal-finish").TidalFinish;
   regional?: RegionalPlan;
   fittings?: Fitting[];
   // Surveyed clearance cylinders for old columns, lintels and hanging relics.
