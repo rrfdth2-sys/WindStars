@@ -95,7 +95,7 @@ export type AssetPlacement = {
   collider: "none" | "trunk" | "approved-box" | "approved-open-shell";
 };
 export type Geometry =
-  | { kind: "terrain"; id: StableId; heights: Ref; tints: Ref; cutMask: Ref; samples: [65, 65]; stepMm: 1000; edgeKeys: StableId[] }
+  | { kind: "terrain"; id: StableId; heightDatumMm: number; heights: Ref; inheritMask: Ref; tints: Ref; cutMask: Ref; samples: [65, 65]; stepMm: 1000; edgeKeys: StableId[] }
   | { kind: "cavern"; id: StableId; solid: Ref; collision: Ref; exits: StableId[]; geometryRev: Sha256 }
   | { kind: "building"; id: StableId; placement: AssetPlacement; doors: StableId[]; navigation: "none" | "existing-hinged-door" }
   | { kind: "transport"; id: StableId; style: "lift" | "cable" | "boat"; lineMm: VecMM[]; stops: StableId[]; requiredResident: Locator[]; safeStops: StableId[] }

@@ -14,7 +14,7 @@
 ### 边界与组件的国际单位
 
 - 世界坐标 y 向上，北 −z，线协议的 `ijk/mm` 均固定有限范围，半开 aabb 区划，不自动变化基座层。每个区域有 `zoneId` + 语义 `layer` + `band`，`originMm` 建立世界原点。允许项目内局部坐标量化成整数 mm；输出用储存时的原点，不能因更粗 render LOD 或编辑器起点变更存档位置。
-- 地形高度格每边有 65 点/64 格，`idx=(z-minZ)*nX+x-minX`；沿边依赖独立记录高度、口洞与碰撞采样指纹，含当前生成器版本和统一的 1 m seam；null 表示未改基座，首版本不接受覆盖已存在的永久区域。洞/水的接缝共用同层 portalRef 确认双向连通。洞场与地表同 XZ 可存在两个 different band，但真实高度容差与支承体不能互相冲突。
+- 地形高度格每边有 65 点/64 格，`idx=(z-minZ)*nX+x-minX`；每块附带 `heightDatumMm`，原始 signed-int16 存储相对 datum 的高程，超 ±32.767 m 则按授权拆块/拒绝，不能截断或溢出。地形继承掩码单独记录，避免把无值视为 0 m。沿边依赖独立记录高度、口洞与碰撞采样指纹，包含生成器版本、统一取样与边的世界方向；null 表示未改基座，首版本不接受覆盖已存在的永久区域。洞/水的接缝共用同层 portalRef 确认双向连通。洞场与地表同 XZ 可存在两个 different band，但真实高度容差与支承体不能互相冲突。
 - 高程器按 `base→allowed field→earthwork→wet bed` 的实际顺序提供最终数据；新增只进批准的空白占用，否则拒绝整个候选。通行物件需足趾、视线、移动廊道、上下站与安全出口的人工+自动检测。每类 shape 只有核准模板或编译产生的严格可证网格，不能把 collider type/内存布局交给不可信资源。
 - transport route 属于一个稳定 id，所需的足迹区域 refs 是证明可达的闭包子集，列 safepoints fallback；模型 placement 写 `assetId` + `profileSha`，配色与触发限制；water 复用既有 schema 的语义并经适配到相同 `waters.sample`，载荷明确 `geometryRev`、floor/collider、表面与生态种子绑定。跨界角点归属唯一 owner、对称 seam proofs 与实际同块的 Z/Y 验证，不允许两个包声称交叠半径或把相离虚部拼合。
 - 示例 [jade-gate.proposal.json](../design/s5/jade-gate.proposal.json) 演示一个完整区域条目的相邻、站点、洞穴与水关联；其中哈希/ID 仅演示位置 **不对应正式世界/真实模型包或试走结果**。代码验证用另一个隔离小样，不读取正式游戏字节以外的世界资源。
