@@ -7,6 +7,8 @@ import { applyWestRim, revealWestCeiling, westFinish, westPhase } from "../carto
 import { regionalFinish } from "../cartography/regional-finish";
 import { hostWestSegments,sculptWest,westCap as cap } from "../cartography/west-sweep";
 import { mountWestDetail } from "../cartography/west-detail";
+import { mountDryNook } from "../cartography/dry-nooks";
+import { ApprovedAssetPool } from "../resources/e10b-loader";
 import { clearWestApproachView } from "../cartography/regional-portal-view";
 import { hillGate, streamBed, spring } from "./spring";
 import * as T from "three";
@@ -448,10 +450,16 @@ export function caverns(scene: T.Scene, phys: Physics, collection: T.Group) {
   root.add(motes);
   const key = new T.PointLight(0x91eaff, 0, 13, 1.6);
   scene.add(key);
-  let detail:{update(camera:T.Camera):void}|undefined;
-  const artsReady=approved?.westDress?mountWestDetail(root,phys,approved.westDress).then(r=>{detail=r}):undefined;
+  const updates:((camera:T.Camera)=>void)[]=[];
+  const assetPool=approved?.westDress||approved?.dryNooks?.length? new ApprovedAssetPool():undefined;
+  const tasks:Promise<void>[]=[];
+  if(approved?.westDress)
+    tasks.push(mountWestDetail(root,phys,approved.westDress,assetPool).then(r=>{updates.push(r.update);}));
+  for(const nook of approved?.dryNooks??[])
+    tasks.push(mountDryNook(root,phys,assetPool!,nook).then(r=>{updates.push(r);}));
+  const artsReady=tasks.length?Promise.all(tasks):undefined;
   const update=(t: number, p: T.Vector3, camera: T.Camera) => {
-    detail?.update(camera);
+    for(const follow of updates)follow(camera);
     clock.value = t;
     const submerged = !!pool(camera.position);
     const inside = !!depthRegion(p);
@@ -477,7 +485,7 @@ export function caverns(scene: T.Scene, phys: Physics, collection: T.Group) {
 
 // Both old and newly cut galleries use the same vein, caustic and fog response.
 
-export function mineStone(clock: { value: number }, originX = 0, rimSeed?: number, survey=false) {
+export function mineStone(clock: { value: number }, originX = 0, rimSeed?: number, survey=false, tide=false) {
   const rim = rimSeed !== undefined;
   const material = new T.ShaderMaterial({
     side: T.DoubleSide,
@@ -489,10 +497,12 @@ export function mineStone(clock: { value: number }, originX = 0, rimSeed?: numbe
     },
     vertexShader: `varying vec3 at,tint;
    ${survey?"attribute vec3 survey; varying vec3 surveyMark;":""}
-   void main(){at=position;tint=color;${survey?"surveyMark=survey;":""}gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+   ${tide?"attribute float tidePatina; varying float tidalMark;":""}
+   void main(){at=position;tint=color;${tide?"tidalMark=tidePatina;":""}${survey?"surveyMark=survey;":""}gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
     fragmentShader: `varying vec3 at,tint;uniform float clock,originX;
    ${rim ? westFinish : ""}
    ${survey ? regionalFinish : ""}
+   ${tide?"varying float tidalMark;":""}
    void main(){
     vec3 n=normalize(cross(dFdx(at),dFdy(at)));
     float veins=sin(at.y*3.+sin(at.z*.7)+cos(at.x*.9)+.45*sin(at.z*2.5+at.x));
@@ -508,7 +518,7 @@ export function mineStone(clock: { value: number }, originX = 0, rimSeed?: numbe
 
     col+=water*vec3(.04,.43,.53)*pow(1.-min(1.,caustic),7.);
     ${rim ? "col=westRimFinish(col,at+vec3(originX,0.,0.),1.0);" : ""}
-    ${survey ? "col=stoneSurvey(col,at,surveyMark.x,surveyMark.y,surveyMark.z);" : ""}
+    ${survey ? `col=stoneSurvey(col,at,surveyMark.x,surveyMark.y,surveyMark.z,${tide?"tidalMark":"0."});` : ""}
     float haze=1.-exp(-.019*length(cameraPosition-(at+vec3(originX,0.,0.))));
     gl_FragColor=vec4(mix(col,vec3(.035,.074,.16),haze),1.);
     #include <colorspace_fragment>

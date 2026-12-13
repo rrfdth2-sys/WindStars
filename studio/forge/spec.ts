@@ -117,6 +117,7 @@ export type Placement = {
 export type Prefab = { id: string; title: string; members: Placement[] };
 export type Area = {
   caveStudy?: import("./geology").StudyInput;
+  dryNooks?: import("../../src/cartography/geology").DryNook[];
   previewWater?: import("./water-api1").WaterPlan;
   sourceByteBudget?: number;
   id: string;
@@ -214,7 +215,7 @@ export function patch(
   for (const [key, value] of Object.entries(changes)) {
     if (
       !Object.hasOwn(area, key) &&
-      !["budget", "previewWater", "sourceByteBudget","caveStudy"].includes(key)
+      !["budget", "previewWater", "sourceByteBudget","caveStudy","dryNooks"].includes(key)
     )
       throw Error("未知区域字段 " + key);
     Object.assign(area, { [key]: structuredClone(value) });

@@ -9,6 +9,7 @@ import { mineX } from "../../src/world/strata";
 import { buildWest, westProfile, westWidth } from "../../src/cartography/west-cuts";
 import { distance, onSpan } from "../../src/cartography/paths";
 import { check } from "../../src/core/protocol";
+import { checkTidalFinish } from "../../src/cartography/tidal-finish";
 import { inspectRegional,profiles } from "../../src/cartography/regional-rock";
 import { assertWestBands, westSection } from "../../src/cartography/west-sweep";
 import { artByKey,e10Placement } from "../../src/resources/e10b-approval";
@@ -51,6 +52,7 @@ export const strata: Record<
 export type StudyInput = {
   beds: (Pick<Bed, "target" | "preset"> & Partial<Bed>)[];
   production?: Area[];
+  tidalFinish?: Study["tidalFinish"];
   keep?: Study["keep"];
   fittings?: Study["fittings"];
   preserveLegacy?: true;
@@ -74,7 +76,8 @@ export function geology(a: Area): Study | undefined {
   const g = a.caveStudy;
   if (g === undefined) return;
   if(g.production!==undefined){
-    shape(g,"beds production");
+    shape(g,"beds production tidalFinish");
+    if(g.tidalFinish!==undefined)checkTidalFinish(g.tidalFinish);
     check(Array.isArray(g.beds)&&!g.beds.length&&Array.isArray(g.production)&&g.production.length===5&&
       g.production.every(p=>p?.caveStudy&&!p.caveStudy.production), "合立试样只接收五个独立已结构化洞穴工程");
     check(!a.strokes.length&&!a.features.length&&!a.ways.length&&!a.objects.length&&!a.structures.length&&

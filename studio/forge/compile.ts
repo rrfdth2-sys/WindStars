@@ -1,5 +1,6 @@
 import { validate, layout } from "../../src/cartography/layout";
 import { check } from "../../src/core/protocol";
+import { nookAsset } from "../../src/cartography/dry-nooks";
 import { inspectRegional } from "../../src/cartography/regional-rock";
 import { auditSelection } from "../../src/resources/registry";
 import type { District } from "../../src/cartography/region";
@@ -34,6 +35,15 @@ function buildTogether(a:Area,parts:Area[]):ReturnType<typeof buildArea> {
   check(old.length===1&&west.length===1&&regions.length===3&&west[0].westRim&&west[0].west&&
     regions.filter(s=>s.galleryFall).length===1,"需要保留原位矿脉、同源三片岩壳、西侧和独立的视觉水线");
   const targets=new Set(old[0].beds.map(b=>b.target));
+  if(a.dryNooks!==undefined){
+    check(Array.isArray(a.dryNooks)&&a.dryNooks.length>=1&&a.dryNooks.length<=2,"边龛增量只允许 1–2 件");
+    const ids=new Set();
+    for(const n of a.dryNooks){
+      nookAsset(n,targets,a.bounds);
+      check(!ids.has(n.id),"重复边龛标识");
+      ids.add(n.id);
+    }
+  }
   const cuts=regions.flatMap(s=>s.regional!.cuts.map(c=>{
     check(!targets.has(c.target), "合立范围重复覆盖原通道");
     targets.add(c.target);
@@ -46,6 +56,8 @@ function buildTogether(a:Area,parts:Area[]):ReturnType<typeof buildArea> {
   result.district.caveStudy={
     ...old[0],west:west[0].west,westRim:west[0].westRim,westSeed:west[0].seed,
     westBands:west[0].westBands,westDress:west[0].westDress,regional:region,galleryFall:"cliff-seep-v1",
+    ...(a.caveStudy?.tidalFinish?{tidalFinish:a.caveStudy.tidalFinish}:{}),
+    ...(a.dryNooks?{dryNooks:a.dryNooks}:{}),
   };
   result.district.features=from.flatMap(p=>p.district.features);
   result.district.atmosphere=old[0].beds.length?from.find(p=>p.district.caveStudy===old[0])!.district.atmosphere:[];

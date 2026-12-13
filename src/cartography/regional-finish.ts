@@ -12,17 +12,23 @@ float rockNoise3(vec3 p){
  vec2 b=vec2(mix(rockHash3(i+vec3(0,0,1)),rockHash3(i+vec3(1,0,1)),f.x),mix(rockHash3(i+vec3(0,1,1)),rockHash3(i+vec3(1,1,1)),f.x));
  return mix(mix(a.x,a.y,f.y),mix(b.x,b.y,f.y),f.z);
 }
-vec3 stoneSurvey(vec3 col,vec3 p,float amount,float kind,float waterline){
+vec3 stoneSurvey(vec3 col,vec3 p,float amount,float kind,float waterline,float tidal){
+ float tid=smoothstep(.025,.90,tidal);
+ tid*=1.-smoothstep(.25,.81,amount);
+ amount=max(amount,tidal*.99);
  if(amount<.004)return col;
  vec3 px=dFdx(p),py=dFdy(p),n=normalize(cross(px,py));
  if(dot(n,cameraPosition-p)<0.)n=-n;
  float vault=1.-smoothstep(.4,.85,abs(kind-2.));
  float karst=1.-smoothstep(.42,.86,abs(kind-3.));
- float erosion=step(3.5,kind);
+ vault*=1.-tid*.91;
+ karst=max(karst,tid*.58);
+ float erosion=step(3.5,kind)*(1.-tid);
  float wide=rockNoise3(p*vec3(.54,.65,.50));
  float medium=rockNoise3(p*vec3(1.71,1.40,1.32)+wide*.7);
  float pebble=rockNoise3(p*vec3(5.05,5.17,5.71));
  float bedding=fract(p.y*.79+p.x*.13-p.z*.27+wide*(.93+.64*karst)+medium*.18);
+ if(tid>.001)bedding=mix(bedding,fract(p.y*1.15+.12*p.x-.19*p.z+.60*wide+.17*medium),tid);
  float seam=1.-smoothstep(.029,.155,abs(.54-bedding)+.042*(medium-.52));
  float laminate=smoothstep(.17,.76,bedding);
  // Different long/short masonry blocks wrap over vault and wall; explicit
@@ -50,9 +56,18 @@ vec3 stoneSurvey(vec3 col,vec3 p,float amount,float kind,float waterline){
  dark=mix(dark,vec3(.027,.075,.112),erosion);
  stone=mix(stone,vec3(.175,.35,.397),erosion);
  quartz=mix(quartz,vec3(.43,.48,.31),erosion);
+ // Chalk and silt wrap the original old wall without extending the
+ // adjacent masonry grid. Local amber/teal illumination is unchanged.
+ dark=mix(dark,vec3(.042,.063,.080),tid);
+ stone=mix(stone,vec3(.211,.264,.288),tid);
+ quartz=mix(quartz,vec3(.349,.397,.369),tid);
+ if(tid>.001){
+   float joints=1.-smoothstep(.011,.048,abs(.43-fract(p.z*.33+p.x*.48+.54*wide+.17*p.y)));
+   shade*=1.-tid*joints*.19;
+ }
  vec3 lit=mix(dark,stone,.16+.87*smoothstep(.13,.86,mixed))*shade*mainLight*rim;
  lit+=quartz*((1.-seam)*smoothstep(.63,.94,medium)*.09);
  lit+=erosion*watercut*vec3(.043,.045,.016);
- return mix(col,lit,amount*mix(.88,.58+.16*smoothstep(-1.3,.9,p.y-waterline),erosion));
+ return mix(col,lit,amount*mix(mix(.88,.96,tid),.58+.16*smoothstep(-1.3,.9,p.y-waterline),erosion));
 }
 `;

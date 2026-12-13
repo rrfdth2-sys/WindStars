@@ -145,16 +145,18 @@ if(import.meta.url===pathToFileURL(process.argv[1]??"").href) {
     const result=prepareStudio(resolve(file),resolve(".studio-build"));
     console.log(JSON.stringify(result,null,2));
   } else if(action==="report"&&file) {
-    const p=planApproved(read(file));
+    const p=approvedForDistricts(read(file));
     console.log(JSON.stringify({...p,rows:p.rows.map(r=>r.id)},null,2));
   } else throw Error("e10b-build.mjs studio <approved-cache> | report <compiled-districts.json>");
 }
 
 // Forge producer and Android packager must derive the same closure, including
-// the one reviewed embedded wall fixture, not accept an arbitrary allowlist.
+// verified embedded wall or dry-niche fixtures, not an arbitrary allowlist.
 export function approvedForDistricts(districts) {
   return planApproved(districts.map(d=>{
-      const w=d.caveStudy?.westDress;
-      return w?{...d,features:[...d.features,{id:"west-high-torch",kind:"model",model:w.asset,solid:false,scale:w.scale,points:[[-144,0,-w.depth,"L-1"]]}]}:d;
-    }));
+    const w=d.caveStudy?.westDress;
+    const decor=(d.caveStudy?.dryNooks??[]).map(n=>({id:n.id,kind:"model",model:n.asset,solid:false,scale:1,points:[n.at]}));
+    if(w)decor.push({id:"west-high-torch",kind:"model",model:w.asset,solid:false,scale:w.scale,points:[[-144,0,-w.depth,"L-1"]]});
+    return decor.length?{...d,features:[...d.features,...decor]}:d;
+  }));
 }
