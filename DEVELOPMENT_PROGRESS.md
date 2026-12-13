@@ -156,3 +156,7 @@ fd2c55d 上补充 src/main.ts 双肩位射线与近距离遮挡保护、src/natu
 ### 2026-12-13 · S2-X 6 / 交接
 - 代码核心 060de45，闭环验收 737eda4。五层存取额外覆盖矿梯与地空升降四个叠层泊点、琉璃暗河实游穿幕重载、非法层号及与顶壁相交的虚假坐标拒绝。旧存档迁移、包间隔离、编辑器、原云舟、旧湖及两种离线装卸回归通过。详见 docs/S2X_RELEASE.md 及 checks/s2x。
 - 已生成并校验 Web、独立包名 Android 体验版、原包名未签名套件、朝露西庭与实测证据包。未签发原版同签名包，未运行 Android 真机，不将浏览器结果视为手机性能。恢复点：先核对本分支 HEAD 与 checks/s2x/SHA256SUMS.txt；原签持有人在本地核验后再做覆盖、导入导出与整段实走。未合并其他分支。
+
+### 2026-12-13 · S3-E / 01 · 版本化区域与局部地形笔刷
+- 分支 feature/s3e-studio-v2，前一远端断点 4bae5c6b7f7526780e57d39c0339339836dcccfb。未合并。
+- 已核对 handoff/ai-resources 的 CODEX_START_HERE、PROJECT_STATUS、资源表和实际 Build 9：基线 4bae5c6、树 ecfe8c5。工程 v2 新增局部网格、高度和材质笔刷、撤销恢复、导入与严格边界；保留 world.json。node tests/forge-terrain.mjs、tsc --noEmit PASS，见 checks/s3e/terrain.txt。暂未接入游戏、碰撞、场景生成和编辑界面；下一步由同一份区域工程生成样条、场景和诊断。

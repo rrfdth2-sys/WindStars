@@ -61,3 +61,7 @@
 - 三首候选合包 WindStars_BGM01_03_Candidates.zip，5785686 bytes，SHA256 9a5e49eb6ab1f59a990b391f08688a78d8cce5b2c4ed39053f379c541e0ab4e4，CRC PASS；原两首Ogg字节保持不变，第三首按相同44.1kHz立体声、96kbps目标和-21 LUFS处理；完整曲目、无强制循环。附MANIFEST.json及说明。
 - **音频本体尚未上传GitHub**：当前连接器无本地二进制Release上传接口，容器无法解析GitHub；不使用绕过Suno下载限制的方式。用户可用已认证GitHub网页或本地gh完成一次上传。拟用tag asset-windstars-bgm-9a5e49eb6ab1（尚未创建），只发布此合包，不重复发布两首旧包；附件SHA匹配后更新总账为已入库。
 - 游戏试听、完整风格验收、Android及宿主集成NOT RUN。勿重复生成音乐。
+
+### 2026-12-13 · S3-E / 01 · 版本化区域与局部地形笔刷
+- 分支 feature/s3e-studio-v2，前一远端断点 4bae5c6b7f7526780e57d39c0339339836dcccfb。未合并。
+- 已核对 handoff/ai-resources 的 CODEX_START_HERE、PROJECT_STATUS、资源表和实际 Build 9：基线 4bae5c6、树 ecfe8c5。工程 v2 新增局部网格、高度和材质笔刷、撤销恢复、导入与严格边界；保留 world.json。node tests/forge-terrain.mjs、tsc --noEmit PASS，见 checks/s3e/terrain.txt。暂未接入游戏、碰撞、场景生成和编辑界面；下一步由同一份区域工程生成样条、场景和诊断。
