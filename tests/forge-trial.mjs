@@ -63,6 +63,16 @@ export async function runTrial(
         prefix: "studio-",
       });
       await drive(50);
+      // Preserve the exact starting sightline; use the renderer and real
+      // model matrices rather than a blank screenshot-size heuristic.
+      stats.startCamera = await page.evaluate(() => {
+        const { camera, p } = debug;
+        return {
+          xyz: camera.position.toArray(),
+          actor: p.toArray(),
+          range: camera.position.distanceTo(p),
+        };
+      });
       const check = async () =>
         page.evaluate(() => {
           const { world, p, phys, game, scene } = debug;

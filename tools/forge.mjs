@@ -18,6 +18,9 @@ const help = `npm run forge -- <command>
   validate [project.json]           static review, nonzero on error
   generate [project.json] [dir]     preview & isolated core data (NOT a pack)
   trial [project.json] [tour.json] [dir]  isolated Chromium + real physics
+  export [project.json] [dir]      verified core input only, NOT a pack
+  build [project.json] [dir]       web game + reviewed data; base untouched
+  pack [config.json] [dir]         separate protocol-1 inn / terrace only
   diff before.json after.json       stable-ID and lattice change report`;
 export async function run([command, ...args]) {
   if (
@@ -27,6 +30,12 @@ export async function run([command, ...args]) {
     args.includes("--help")
   ) {
     console.log(help);
+    return;
+  }
+  if (["export", "build", "pack"].includes(command)) {
+    const { promote, compatible } = await import("./forge-export.mjs");
+    if (command === "pack") await compatible(...args);
+    else await promote(args[0], args[1], command === "build");
     return;
   }
   if (command === "trial") {

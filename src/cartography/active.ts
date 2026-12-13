@@ -4,7 +4,7 @@ import type { Point } from "./layout";
 // Development only: opening a trial receives a tab-local snapshot. Production
 // data is a static import selected at build time, never a package field/URL.
 export const trialKey = "windstars.studio.trial.2";
-export const trial = !!(
+const fromEditor = !!(
   import.meta.env?.DEV &&
   typeof location !== "undefined" &&
   new URLSearchParams(location.search).get("studio") === "2"
@@ -16,15 +16,28 @@ type Snapshot = {
   hour?: number;
   weather?: number;
 };
-const snapshot: Snapshot | undefined = trial
+const snapshot: Snapshot | undefined = fromEditor
   ? JSON.parse(sessionStorage.getItem(trialKey) ?? "null")
   : undefined;
-if (trial && (!snapshot || !Array.isArray(snapshot.districts)))
+if (fromEditor && (!snapshot || !Array.isArray(snapshot.districts)))
   throw Error("试走快照失效，请回到星图工坊重新试走");
 export const districts: District[] =
   snapshot?.districts ?? (embedded as unknown as District[]);
-export const trialStart = snapshot?.start;
-export const trialSettings = snapshot;
+// An optional production showcase can only select a *compiled* district by
+// its known ID. A fragment is not a source for geometry, code or files.
+// No selection in a regular build (embedded = []) means no behaviour change.
+const fragment =
+  import.meta.env?.PROD && typeof location !== "undefined"
+    ? new URLSearchParams(location.hash.slice(1)).get("showcase")
+    : null;
+const tour = fragment ? districts.find((d) => d.id === fragment) : undefined;
+export const trialSettings: Snapshot | undefined =
+  snapshot ??
+  (tour
+    ? { id: tour.id, start: tour.start, districts, hour: 10.5, weather: 0 }
+    : undefined);
+export const trial = !!trialSettings;
+export const trialStart = trialSettings?.start;
 export const instanceFeatures = districts.flatMap((d) =>
   d.features.filter((f) => f.kind === "model"),
 );
