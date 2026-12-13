@@ -121,3 +121,6 @@ fd2c55d 上补充 src/main.ts 双肩位射线与近距离遮挡保护、src/natu
 - c56c25f → 16786bc（风车花坡）→ 2e3f881（光照水面）→ 0c01d18（入口和浅河）→ bd4e509（北沿接缝及桥灯）。开发分支 feature/layered-world-visuals，PR #6 指向 feature/s2-strata。未合并。
 - 版本码 7 重跑无传送七站、上下层与步桥落点、八处存档恢复。九组比较用同一游戏画布尺寸、机位、天气、时刻和档位，浅河复拍用摄影模式。版本码 6 的 Playwright 触控星图、同 XZ 传送和 Web 离线安装与回滚均通过。详见 checks/visuals.md。真机待测。
 - 核对交接索引 17622de、原包 SHA256、CRC 及最终 APK 节点。自然包 11/68，村镇包 4/176，和 0.3.1 同一批模型。清单在 checks/visuals/scenery.csv。后续先试装库存瓦顶、窗扇、廊架及林下植物，再考虑补制。无须重建引擎、重做七站或重下两个已缓存包。
+
+### 2026-12-13 · feature/connected-world-studio · 锁定 Build 7
+- 已核对 handoff/ai-resources@87aaa52 及 docs/S2_X_CONNECTED_WORLD.md。f3532f0 与原 APK、dist 字节核对通过。npm run test:protocol、npm run test:storage、node tests/strata.mjs 和 STRATA=1 npm run test:offline 均通过；证据 checks/connected/b7。新开发分支不合并主线。
