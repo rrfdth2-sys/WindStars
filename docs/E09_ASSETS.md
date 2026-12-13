@@ -2,6 +2,10 @@
 
 开发分支 `feature/s3e-e09-assets`，S2-X `4bae5c6b7f7526780e57d39c0339339836dcccfb` 为唯一基线。独立新增文件，不改五层地图、存档、协议或 APK。远端交接索引 `handoff/ai-resources` 对应 blob `32f9066447ef1608e83455ca649304881f9e4ed3`。
 
+**入口**：在已接入本模块的星图工坊 V2 中打开 `studio.html?v2=1` → **06 资源库**。试搜「木车」，拖动预览，按「在工坊中使用」切到组件摆放，然后单击地图。候选只能预览；附属资源在面板下方展开。独立 E09 分支只增加库、工具、测试和文档，不接管旧编辑器入口。CLI 可直接在独立分支运行。
+
+**验收关键点**：[栖灯谷资源预算](#m4--按需构建资源变化与栖灯谷实测) · [压缩前后画面](../checks/e09/texture-comparison.png) · [真实 Three 场景与 Rapier 核对](../checks/e09/runtime.txt)。首次安装先按下方 M1 准备核心资源；日常不需下载完整库。
+
 ## M1 · 可复核目录与统一检索
 
 已从两个已有 CC0 发行包核对 SHA-256、CRC、原作者许可、内附 ASSET_INDEX、所有依赖以及逐顶点边界、索引和材质。68 份 Nature 加 176 份 Medieval Village；15 款已适配模型按实际 scenery.glb 而非改造前树形记录尺寸。其余 229 款仅供检索，不因 CC0 就允许进入正式世界。模型 ID 为 qtn:包名:模型名；sha256 为源 glTF，dependencies 包含该文件、二进制、纹理各自的哈希与字节。坐标按 glTF 米制 Y 向上，origin 是局部包围盒下限。collision 是建议，不是碰撞测试结果。零命中的桥梁、专用地下与天空设施、音效不能当成已有可用资产。
@@ -19,7 +23,7 @@ node tests/e09-catalog.mjs
 
 CLI 与 Studio 共享 [registry.ts](../src/resources/registry.ts)，queryAssets 可查候选；selectAssets 默认且始终只用已审核项。text 为多词 AND 搜索，category 为主分类，tags / terrain / area / style 为精确标签交集，预算针对不重复模型的源文件哈希并集、近景三角面数及材质数。auditSelection 按实际放置次数计面数、按源文件哈希去重计字节；不是实际核心包体积。首次需要新增资源时先查现有库，不足再走人工风格、性能、授权、碰撞及核心适配审核。
 
-**恢复点**：M1 测试见 [日志](../checks/e09/catalog.txt)。M2 待交付可旋转预览、图集与资源扫描报告；M3 待交付按需打包和示范地图核验。缩略图表目前预留，测试未覆盖 Android 真机。
+M1 测试见 [日志](../checks/e09/catalog.txt)。真机 Android 验收不在此日志内。
 
 ## M2 · WebGL 真模型缩略图与旋转预览
 
@@ -35,7 +39,7 @@ node tools/e09-assets.mjs preview qtn:village:Prop_Wagon
 
 接入点：只在工坊模块中导入 studio/asset-panel.ts；传入 mountAssetPanel(host, pick, scenery, renderer)。pick 只返回已批准、现有核心可找到的模型名。复用工坊的 WebGLRenderer 与已加载模型，每次选择或拖动时渲染离屏目标，不启动第二帧循环。选「候选」并单击「查看候选三维」会校验本地 glTF、BIN 和 PNG 的长度与 SHA-256；解析器仅接受这些依赖，不接收外部路径。仅在 localhost 或具有 Web Crypto 的安全上下文使用候选预览。
 
-[三面板组件实测截图](../checks/e09/preview.png) · [测试记录](../checks/e09/preview.txt)。用独立浏览器夹具复核候选不可放置、损坏资源拒绝、旋转画面确实改变、核心模型选择与渲染器恢复。M2 未改动主工坊入口，交由工坊分支接入。下一步核对发行库、候选目录及本地缓存，补充多类型只读索引和按需打包。
+[三面板组件实测截图](../checks/e09/preview.png) · [测试记录](../checks/e09/preview.txt)。用独立浏览器夹具复核候选不可放置、损坏资源拒绝、旋转画面确实改变、核心模型选择与渲染器恢复。M2 未改动主工坊入口，交由工坊分支接入。多类型索引与按需构建见下文。
 
 ## M3 · 发行库、候选和附属资源实查
 
@@ -57,7 +61,7 @@ node tools/e09-assets.mjs inventory '{"kind":"audio","status":"missing"}'
 node tests/e09-inventory.mjs
 ```
 
-本机候选以内容哈希、文件类型、GLB/glTF 依赖和动画/材质名为主；不假定未经审核的文件都是安全有效素材。外部 URI、路径穿越、软链接依赖和畸形 GLB 拒绝。缺失依赖单列。默认不遍历完整主目录。离线 --snapshot 可提供 releases.json、handoff-tree.json、CODEX_RESOURCE_INDEX.json 和 audio_candidates.json 重演审查。本次离线快照与在线重查输出一致。[测试](../checks/e09/inventory.txt)。下一步：从编译后的示范区域按需导出已批准子集、核对依赖与增量。
+本机候选以内容哈希、文件类型、GLB/glTF 依赖和动画/材质名为主；不假定未经审核的文件都是安全有效素材。外部 URI、路径穿越、软链接依赖和畸形 GLB 拒绝。缺失依赖单列。默认不遍历完整主目录。离线 --snapshot 可提供 releases.json、handoff-tree.json、CODEX_RESOURCE_INDEX.json 和 audio_candidates.json 重演审查。本次离线快照与在线重查输出一致。[测试](../checks/e09/inventory.txt)。
 
 ## M4 · 按需构建、资源变化与栖灯谷实测
 
@@ -97,7 +101,7 @@ node tools/e09-pack.mjs audit-core dist
 
 开发子集 8 款（含 2 款 LOD）、9 张共用贴图、7 个材质；6,864,656 字节，相对整个永久模型库 12,466,784 字节少 5,602,128 字节。独立解码逐个比对原始顶点、法线、索引、UV、颜色、材质标志、纹理字节一致。相同区块再次导出新增资源字节为 0。另用小样添加 Flower_3_Group，新增 1,157,348 字节而非重传 6,176,012 字节。未审核候选、损坏二进制、虚假路径、附带脚本、缺少基包都被拒绝。
 
-S2-X 独立分支发行构建通过、无工坊或素材库特征，保留原 15 模型哈希。整合分支的最终存档、游戏试走、碰撞和截图由 Studio 验收记录给出。本地工具回归不代替实机检查。下一步等待整合构建并复核产物，不自动合并。
+S2-X 独立分支发行构建通过、无工坊或素材库特征，保留原 15 模型哈希。整合分支的最终存档、游戏试走、碰撞和截图由 Studio 验收记录给出。本地工具回归不代替实机检查。
 
 ## M5 · 纹理压缩审核候选，不替换正式包
 
@@ -111,3 +115,17 @@ CHROMIUM=/path/to/chromium E09_SHOT=ktx-review.png node tests/e09-textures.mjs /
 本次 9 张图中只采用树皮法线和木材底色两张压缩候选。离线审核用 GLB 从 6,864,656 降到 6,191,024 字节（少 673,632 字节，9.81%）。用项目的 KTX2Loader 接到独立测试夹具，逐个模型以相同相机和两种角度实拍比较：8 个模型有效像素上的 RGB 平均绝对误差范围为 0–2.831 / 255，透明度变化像素均为 0。不能据此推断所有光照、设备、远景与运动中视觉均无差异。
 
 [双列同机位对照](../checks/e09/texture-comparison.png) · [逐纹理取舍](../checks/e09/texture-review.json) · [浏览器日志](../checks/e09/texture-review.txt)。这是压缩审查候选，不是替换正式纹理的授权。正式 APK 继续使用原模型与光影；未新增游戏渲染器，未改变内容协议。若未来审核通过，核心加载链需要显式为 glTF 配置 KTX2Loader 后才能采用该审核包。
+
+## M6 · 实例、实体和生产构建复核
+
+上一提交 5bd51a8。对接使用相同的 35 文件版本，另补此处的核验测试。独立 Studio V2 试走副本以相同 ID、种子和编译结果打开栖灯谷，并通过真实游戏调试读口核对，不在测试中补实体。复验须在已接入 Studio V2 的工程根目录、使用干净浏览器上下文执行：
+
+```sh
+CHROMIUM=/path/to/chromium node tests/e09-runtime.mjs .studio-build/districts.json
+node tools/e09-pack.mjs audit-core dist
+```
+
+- [运行记录](../checks/e09/runtime.txt)：77 个近景实例、51 个远景替代的变换矩阵和材质名逐个匹配。共 250 个材质实例段，按名字和格子计近远景合计 24 组。这里的 24 含 LOD；M4 的 15 为近景模型与空间格组合；都不是每帧绘制次数。
+- 按适配后的实际尺寸，逐个在 Rapier 碰撞世界检查 51 个树干圆柱的位置、半径、半高与 6 个盒体的位置、尺寸和朝向，全部匹配。20 个草花装饰在工程中明确不要求实体，不能从这里推断所有通道绝无穿模。玩家已落地，区域为 windstars.base.network.jade-valley。连续行走、升降梯往返和存档兼容仍以主工坊分支完整试走日志为准。
+- [产物审查](../checks/e09/pack.txt)：独立 E09 构建、无示范的工坊默认构建及将相同区域编译数据写入隔离副本后构建的成品均为 21 项；4 个 GLB 和 1 个 KTX2 均与核心基准哈希一致。发行审查会拒绝未登记素材、缺少核心美术文件、内容变更及工坊目录/索引标志。Vite 对原 Three/Rapier 大块的体积提示仍在，未作全面引擎优化。
+- 交付边界：没有自动合并，没有覆盖正式地图或玩家存档，没有提交候选音乐和完整原包。授权或源文件缺口、未批准建筑构件、Android 真机表现、KTX2 视觉采纳仍待人工复核。下一次恢复请先核对本分支 HEAD、交接资源索引和 M4/M6 的输入哈希；若 Studio 修改工程，重新生成区域、运行试走与资源包核对，不沿用旧结果。

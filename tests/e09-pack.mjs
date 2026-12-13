@@ -215,7 +215,25 @@ try {
   mkdirSync(at("core"));
   copyFileSync("public/scenery.glb", at("core/scenery.glb"));
   writeFileSync(at("core/index.html"), "e09-library");
-  assert.throws(() => auditCore(at("core")));
+  assert.throws(() => auditCore(at("core")), /嵌入开发库/);
+  writeFileSync(at("core/index.html"), "");
+  assert.throws(() => auditCore(at("core")), /不完整/);
+  for (const file of [
+    "liora.glb",
+    "pavilion.glb",
+    "pavilion-far.glb",
+    "strokes.ktx2",
+  ])
+    copyFileSync("public/" + file, at("core/" + file));
+  assert.equal(auditCore(at("core")).verifiedArt.length, 5);
+  writeFileSync(at("core/not-in-catalog.ogg"), "candidate");
+  assert.throws(() => auditCore(at("core")), /未登记/);
+  rmSync(at("core/not-in-catalog.ogg"));
+  writeFileSync(at("core/liora.glb"), "changed");
+  assert.throws(() => auditCore(at("core")), /哈希不一致/);
+  console.log(
+    "PASS all five core art digests; blocked absent, modified and additional media payloads",
+  );
   console.log(
     "PASS reject changed bytes, missing base, extra script, unsafe hash/path, duplicate IDs, leaked editor data and core overwrite",
   );
