@@ -1,0 +1,132 @@
+import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
+import { execFileSync } from "node:child_process";
+import { readFileSync, readdirSync, existsSync } from "node:fs";
+import { mkdtempSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { resolve, join } from "node:path";
+import { chromium } from "playwright";
+import { createServer as vite } from "vite";
+import { startBridge } from "../tools/e10b-bridge.mjs";
+
+const [, , oldNature,dest]=process.argv;
+assert(oldNature,"give the locally owned pinned Nature archive");
+assert(existsSync("public/basis/basis_transcoder.js")&&existsSync("public/basis/basis_transcoder.wasm"),
+  "run npm run assets before testing the actual Studio V2 UI");
+const folder=mkdtempSync(join(dest?resolve(dest):tmpdir(),"e10b-fixtures-"));
+const a=join(folder,"cli"),b=join(folder,"studio");
+const fixture=(which)=>join(folder,which+".zip");
+const python=process.env.PYTHON??"python3";
+const hash=b=>createHash("sha256").update(b).digest("hex");
+const fixtureBuild=(which,prev)=>execFileSync(python,["-B","tests/e10b-fixtures.py",
+  resolve(oldNature),fixture(which),which,...(prev?[prev]:[])]);
+function cli(which,expectedExit=0){
+ let value,exit=0;
+ try{value=execFileSync(python,["-B","tools/e10b-incremental.py","import",fixture(which),a],
+                        {encoding:"utf8",maxBuffer:1500000});}
+ catch(e){value=e.stdout;exit=e.status;}
+ assert.equal(exit,expectedExit, value);
+ return JSON.parse(value);
+}
+const fields=r=>[r.healthyCommitted,r.unchangedReused,r.quarantined,r.active,r.runtimeNewApproved];
+const status=(name,r)=>console.log(name,JSON.stringify({archive:r.archiveSha256,result:fields(r),state:r.stateSha256,ms:r.wallMs,
+ changes:r.commits.map(x=>x.id),newDeps:r.newDependencyObjects,quarantine:r.quarantine.map(x=>x.key)}));
+fixtureBuild("first");fixtureBuild("second");
+const a1=cli("first");
+assert.deepEqual(fields(a1),[2,0,0,2,0]);status("first CLI",a1);
+const a2=cli("second",2);
+assert.deepEqual(fields(a2),[3,1,1,5,0]);status("second CLI",a2);
+assert.equal(a2.quarantine[0].key,"missing_buffer_fixture");
+assert(a2.exactAliases.some(g=>g.includes("qtn:nature:Rock_reference_alias")&&g.includes("qtn:nature:Rock_Medium_1")));
+assert(a2.geometryVariantGroups.some(g=>g.includes("qtn:nature:Rock_reference_alias")&&g.includes("qtn:nature:Rock_Medium_1")));
+const repeat=cli("second",2);
+assert.deepEqual(fields(repeat),[0,4,1,5,0]);assert.equal(repeat.stateSha256,a2.stateSha256);
+assert.equal(repeat.newDependencyObjects,0);status("repeat CLI",repeat);
+const stateBefore=JSON.parse(readFileSync(join(a,"state.json")));
+fixtureBuild("changed",a);
+const a3=cli("changed");
+const expected=["qtn:nature:Rock_Medium_1","qtn:nature:Rock_Medium_3","qtn:nature:Rock_reference_alias"];
+assert.deepEqual(fields(a3),[3,1,0,5,0]);assert.equal(a3.newDependencyObjects,1);
+assert.deepEqual(a3.commits.map(x=>x.id).sort(),expected);
+status("one valid shared dependency revision CLI",a3);
+const stateAfter=JSON.parse(readFileSync(join(a,"state.json")));
+for(const [id,current] of Object.entries(stateAfter.assets)){
+ const old=stateBefore.assets[id];
+ if(expected.includes(id)){
+  assert.equal(current.current.geometrySha256,old.current.geometrySha256);
+  assert.notEqual(current.current.normalizedSha256,old.current.normalizedSha256);
+  assert.equal(current.history.length,1);
+  assert.equal(current.history[0].normalizedSha256,old.current.normalizedSha256);
+  assert(existsSync(join(a,old.current.normalizedPath)));
+ }else assert.deepEqual(current,old);
+}
+const finalRepeat=cli("changed");
+assert.deepEqual(fields(finalRepeat),[0,4,0,5,0]);assert.equal(finalRepeat.stateSha256,a3.stateSha256);
+const noRevision=cli("second",2);
+assert.equal(noRevision.healthyCommitted,0);
+assert.equal(noRevision.quarantined,4);
+assert.equal(noRevision.stateSha256,a3.stateSha256);
+console.log("PASS CLI rejects unacknowledged stable-ID conflict without overwriting prior revision");
+
+const studio=await vite({logLevel:"error",server:{host:"127.0.0.1",port:0,hmr:false,watch:null}});
+await studio.listen();
+const origin="http://127.0.0.1:"+studio.httpServer.address().port;
+const bridge=await startBridge(b,{origin,port:0});
+let browser;
+try{
+ assert.equal((await fetch(bridge.host+"/status",{headers:{Origin:"http://127.0.0.1:8080"}})).status,403);
+ assert.equal((await fetch(bridge.host+"/import",{method:"POST",headers:{
+   Origin:origin,"Content-Type":"application/zip","X-WindStars-Token":"wrong",
+ },body:Buffer.of(0)})).status,403);
+ assert.equal((await fetch(bridge.host+"/state.json",{headers:{Origin:origin}})).status,404);
+ browser=await chromium.launch({executablePath:process.env.CHROMIUM??"/usr/bin/chromium",
+  args:["--no-sandbox","--use-angle=swiftshader","--enable-unsafe-swiftshader"]});
+ const page=await browser.newPage({viewport:{width:1310,height:880},acceptDownloads:true});
+ page.setDefaultTimeout(120000);
+ const errors=[];
+ page.on("pageerror",e=>errors.push(e.message));
+ await page.goto(origin+"/studio.html?v2=1&e10bPort="+bridge.port);
+ await page.waitForFunction(()=>document.body.dataset.ready==="1"||document.querySelector("#status.err"));
+ assert.equal(await page.evaluate(()=>document.body.dataset.ready),"1",await page.locator("#status").textContent());
+ console.log("PASS actual Studio V2 assets initialized");
+ await page.locator("#mode-assets").click();
+ await page.getByText("导入候选素材包 · E10-B",{exact:true}).click();
+ async function actual(which,expected){
+  const selected=page.getByLabel("选择 E10-B 素材 ZIP");
+  await selected.setInputFiles(fixture(which));
+  const control=page.getByRole("button",{name:"校验并导入",exact:true});
+  await control.click();
+  await page.locator(".e10b-import[data-e10b-state=done]").waitFor();
+  assert.equal(await page.locator(".e10b-import").getAttribute("data-e10b-sha"),expected.stateSha256);
+  const [download]=await Promise.all([page.waitForEvent("download"),page.getByText("保存导入回执 JSON").click()]);
+  const result=JSON.parse(readFileSync(await download.path(),"utf8"));
+  assert.deepEqual(fields(result),fields(expected));
+  assert.deepEqual(result.commits,expected.commits);
+  assert.deepEqual(result.reused,expected.reused);
+  assert.deepEqual(result.quarantine,expected.quarantine);
+  assert.equal(result.archiveSha256,expected.archiveSha256);
+  status(which+" Studio",result);
+ }
+ await actual("first",a1);
+ await actual("second",a2);
+ await actual("second",repeat);
+ await actual("changed",a3);
+ await actual("changed",finalRepeat);
+ await page.screenshot({path:join(folder,"studio-incremental.png"),fullPage:true});
+ assert.deepEqual(errors,[]);
+ for(const file of ["state.json","index.json"])
+  assert.deepEqual(readFileSync(join(a,file)),readFileSync(join(b,file)));
+ for(const part of ["objects","models","licenses"]){
+  const listing=readdirSync(join(a,part)).sort();
+  assert.deepEqual(listing,readdirSync(join(b,part)).sort());
+  for(const f of listing)assert.equal(hash(readFileSync(join(a,part,f))),hash(readFileSync(join(b,part,f))));
+ }
+ const raw=execFileSync(python,["-B","tools/e10b-incremental.py","provenance",b,"qtn:nature:Rock_Medium_1"],{encoding:"utf8"});
+ assert.deepEqual(JSON.parse(raw),stateAfter.assets["qtn:nature:Rock_Medium_1"]);
+ console.log("PASS Studio and CLI same complete state and all artifact bytes, independent healthy commits, safely isolated missing input, zero rebuild on repeat, only impacted profiles changed, verified provenance export");
+ console.log("EVIDENCE",folder);
+}finally{
+ await browser?.close();
+ await bridge.close();
+ await studio.close();
+}

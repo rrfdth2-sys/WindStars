@@ -2,6 +2,7 @@ import "./editor.css";
 import * as T from "three";
 import demo from "../examples/jade-valley.json";
 import { mountAssetPanel } from "../asset-panel";
+import { mountE10BImport } from "../e10b-import";
 import { requireApproved } from "../../src/resources/registry";
 import { trialKey } from "../../src/cartography/active";
 import {
@@ -848,6 +849,7 @@ export function mount(host: Host) {
           host.library,
           host.r,
         );
+        mountE10BImport(assetHost);
         liveLibrary = true;
       }
       hint("可选模型可放置 · 候选仅供预览");

@@ -73,3 +73,54 @@ glTF，只有确有需要才单件导出 GLB。这个数字不是游戏包大小
 另有全库分页图。第一次误把 7 件双面透明材质的额外绘制当几何不符，
 留存原失败原因，区分网格三角面与实际渲染遍数后仅重拍这 7 件并验证前 524 件
 哈希，没改玻璃透明或原包。图和完整清单在开发证据包，不进入 Git 或游戏包。
+
+## M4 · 未来素材包的增量入口
+
+命令行与工坊共用 e10b-incremental.py。导入后保留活动清单、对象哈希、
+来源、规范化版本和配置、同 ID 历史修订以及每次回执。重复提交不用重新转换
+旧模型；未在本次清单的条目仍引用旧哈希，不假设外部文件会静默修改。真实共享
+依赖变更要为受影响的已入库条目一起给出当前 revisionOf 指纹，冲突条目不会
+覆盖既有版本。不同 ID 的完全同源用别名簇，几何签名相同则仅作变体簇。
+
+    python3 tools/e10b-incremental.py import /path/new.zip /path/developer-assets
+    python3 tools/e10b-incremental.py provenance /path/developer-assets qtn:nature:Rock_Medium_1
+    npm run assets
+    npm run studio -- --port 5173
+    # 另开一个终端，只启动本机桥；不要公开绑定地址。
+    node tools/e10b-bridge.mjs /path/developer-assets http://127.0.0.1:5173
+
+打开 http://127.0.0.1:5173/studio.html?v2=1 → 资源库 → 导入候选素材包。
+选 ZIP，点击「校验并导入」；逐项结果可保存为 JSON。Bridge 仅监听回环，
+限定用户选择的 Studio origin、会话 token、128 MiB 请求上限及固定本地数据目录。
+支持自包含 GLB 和静态 glTF 2.0；首版只处理可核验 CC0 文本，其它授权安排须走独立
+人工核实。不联网跟随来源 URL，不执行素材里的任何内容。CLI 部分成功返回 2，
+回执分别列健康写入、已复用、隔离；整个包不安全、许可无效或开不了返回 3。
+暂无新正式准入。要看新增模型的开发目录，可单独运行审阅器，传入这个数据目录。
+
+ZIP 根目录放 e10b.manifest.json，结构如下；SHA256 为文件实际 SHA，不是范例字面值：
+
+    {
+      "schema":"windstars.e10b.pack.1",
+      "source":{"namespace":"qtn","pack":"nature","author":"Quaternius",
+        "url":"https://quaternius.com/","license":"CC0-1.0",
+        "licensePath":"License_Standard.txt","licenseSha256":"<SHA256>"},
+      "assets":[{"key":"Rock_Medium_1","path":"glTF/Rock_Medium_1.gltf",
+        "sha256":"<SHA256>","dependencies":[{"uri":"Rock_Medium_1.bin",
+          "sha256":"<SHA256>","bytes":1234}]}]
+    }
+
+glTF 清单还须列所有实际贴图；自包含 GLB 的 dependencies 可为空。源 URI 不允许
+远程、绝对路径或目录穿越。用户换图或更新二进制，增加相应条目的 revisionOf
+（从 provenance 命令取 current.fingerprint），仍需重新送审。
+
+实测不是复制同一 ZIP 演示：先用 Nature 原库的两款；第二份增量引入另两款真模型、
+另一个同源别名、一条已入库 ID、还有一条故意不含缓冲的测试记录。CLI 和真实工坊
+独立从空缓存运行，相同产物、回执字段、来源和 state/index 文件。第二包写入 3、
+复用 1、隔离 1；再次运行写入 0、复用 4、隔离 1。之后只改变测试副本的一张共享
+纹理的无视觉元数据，得到 3 个受影响 ID 和 1 个新增依赖对象；无关模型字节未变，
+旧修订仍保留，再次运行 0 写入。未声明的同 ID 修订拒绝。用错 origin/token 和
+请求未列路径均阻断。原始步骤与时间见 checks/e10b/incremental.txt，不等于联网
+发布、正式准入、小游戏地图验收或安卓测试。
+
+    CHROMIUM=/path/chromium node tests/e10b-incremental.mjs /path/to/pinned/Nature.zip
+
