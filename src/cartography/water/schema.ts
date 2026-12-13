@@ -33,12 +33,22 @@ export type Body = {
   wall?: { drop: number; radius: number; offset: number }; // fall deflector
   density?: number;
 };
+export type Habitat = {
+  id: string;
+  body: string;
+  at: XYZ;
+  radius: number;
+  fish: number;
+  plants: number;
+  glow?: boolean;
+};
 export type WaterPlan = {
   schema: 1;
   world: "windstars";
   bounds: Bounds;
   seed: number;
   bodies: Body[];
+  habitats?: Habitat[];
 };
 export const basin = (b: Body) => b.kind === "lake" || b.kind === "pond";
 const keys = (v: unknown, names: string) =>
@@ -55,7 +65,7 @@ const idOK = (s: unknown) =>
 export function readWater(value: unknown): WaterPlan {
   const d = value as WaterPlan;
   if (
-    !keys(d, "world schema bounds seed bodies") ||
+    !keys(d, "world schema bounds seed bodies habitats") ||
     d.world !== "windstars" ||
     d.schema !== 1 ||
     !tuple(d.bounds, 4) ||
@@ -145,5 +155,33 @@ export function readWater(value: unknown): WaterPlan {
   for (const b of d.bodies)
     if (b.next && (!ids.has(b.next) || b.next === b.id))
       throw Error(b.id + " 受水区不存在");
+  if (d.habitats !== undefined) {
+    if (!Array.isArray(d.habitats) || d.habitats.length > 64)
+      throw Error("生态区域预算无效");
+    const seen = new Set<string>();
+    let fish = 0,
+      plants = 0;
+    for (const h of d.habitats) {
+      if (
+        !keys(h, "id body at radius fish plants glow") ||
+        !idOK(h.id) ||
+        seen.has(h.id) ||
+        !ids.has(h.body) ||
+        !tuple(h.at, 3) ||
+        !within(h.at[0], h.at[2]) ||
+        !num(h.at[1], -34, 151) ||
+        !num(h.radius, 0.6, 32) ||
+        !Number.isInteger(h.fish) ||
+        !num(h.fish, 0, 32) ||
+        !Number.isInteger(h.plants) ||
+        !num(h.plants, 0, 196) ||
+        (h.glow !== undefined && typeof h.glow !== "boolean") ||
+        (fish += h.fish) > 420 ||
+        (plants += h.plants) > 2100
+      )
+        throw Error("生态对象、坐标或预算错误");
+      seen.add(h.id);
+    }
+  }
   return d;
 }

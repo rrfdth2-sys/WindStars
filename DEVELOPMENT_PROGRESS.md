@@ -189,3 +189,8 @@ fd2c55d 上补充 src/main.ts 双肩位射线与近距离遮挡保护、src/natu
 - 接 4cc05349bbca0b41714cd01eb023ee0acf302e9a。既有水面材质复用原反射/折射缓冲；GPU 取 256² RGBA8 水流图做局部平流、扰动及浑浊度，沿岸色素湿润，水下深度吸收、焦散、上视折射窗、分级光束和悬浮物。复用原太阳、半球光、雾和相机，未增加渲染循环。夜镜地湖、琉璃暗河、辉晶浅溪床面与渲染改取同一数据，浅溪中心在米格间作线性插值。
 - CHROMIUM=/tmp/chromium node tests/s4-optics.mjs 通过（实际 WebGL 水下低档绘制、连续过水、四档预算及地湖分离）；node tests/s4-field.mjs、CHROMIUM=/tmp/chromium node tests/spring.mjs、tsc --noEmit 通过。初始高档着色器漏声明 rain，已修复并重抓高档画面，未采用错误画面。checks/s4/{optics,spring}.txt。完整多画质性能与正式截图稍后复测。
 - 下一步 W06 水下植被和鱼群，W07 洞穴/遗迹，W08–10 工具、性能、演示。Android 真机未测。
+
+### 2026-12-13 · S4-W / 05 · W06 水域生态与桥墩
+- 接 df2e839b2c03e9fa12e707111997758382f5bfff。11 处生态点按稳定 ID 和种子生产；原生银鳞鱼、灯翼鳐、藻丛、受局部流场与深度影响的水草。E09 没有通过审核的鱼/藻模型，石块复用已审 qtn:nature:Rock_Medium_3。旧桥墩按实物尺寸补 Rapier 实体，鱼群转向、邻域避让、沿床限界、距离分级和休眠。没有第二套游戏循环。
+- CHROMIUM=/tmp/chromium node tests/s4-ecology.mjs 通过，各区 11 秒，152 条鱼/鳐、663 个植被簇，桥墩实测迎面回避；原始 checks/s4/ecology.txt。高档 07-lake/08-surface/09-bed/06-river WebGL 绘制无控制台错误；tsc --noEmit 通过。测试定点定位不算路线通过。
+- 下一步 W07 浅滩至深槽、遗迹拱门和双口岩洞；之后重验生态防穿、W08 制作工具与 W09–10 演示。真机未测。

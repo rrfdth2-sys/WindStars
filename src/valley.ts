@@ -96,7 +96,10 @@ export function valley(
       let x = 107 + s * 2.26;
       if (j % 2 === 0) box(x, y + 0.45, z, 0.32, 1.1, 0.32, stone);
       box(x, y + 0.86, z, 0.19, 0.21, 1.11, wood);
-      if (j % 9 === 0) box(x - s * 0.52, y - 4.4, z, 1.02, 8, 0.87, stone);
+      if (j % 9 === 0) {
+        box(x - s * 0.52, y - 4.4, z, 1.02, 8, 0.87, stone);
+        physics.box(x - s * 0.52, y - 4.4, z, 1.02, 8, 0.87);
+      }
     }
   }
   for (let j = 0; j < 58; j++) {

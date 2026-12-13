@@ -41,6 +41,7 @@ import { Adventure } from "./game";
 import { initPhysics, Physics, step } from "./physics";
 import { valley } from "./valley";
 import { Grade, paintWorld } from "./render";
+import { reef } from "./water/reef";
 import { diveOptics } from "./water/optics";
 import { falls } from "./water/falls";
 import { atmosphere, day } from "./sky";
@@ -146,6 +147,7 @@ async function boot() {
   bloom(scene);
   const cascades=falls(scene,phys,assets.scenery.scene);
   const optics=diveOptics(scene,sky);
+  const school=reef(scene,phys,assets.scenery.scene);
   batch(scene);
   paintWorld(scene, assets.paint);
   // Cull local lights and decorative effects independently of landmark silhouettes.
@@ -764,6 +766,7 @@ async function boot() {
     }
     game.tick(dir, run, up || !!key("Space"), yaw);
     world.tick(p);
+    school.tick(dt,p,quality);
     if (zone.opened && record(book.data.visits, gateId)) save();
     const stop = route.visit(p);
     if (stop) {
@@ -967,6 +970,7 @@ async function boot() {
     cascades.update(camera,p,quality,t);
     game.wake.draw(game.time);
     optics.update(camera,quality,t,day.value);
+    school.draw(camera.position,quality);
     eco(camera.position.x, camera.position.z, quality);
     grass(camera.position.x, camera.position.z, quality);
     stars.forEach((m, i) => {
@@ -1167,6 +1171,7 @@ async function boot() {
         cascades,
         waters,
         optics,
+        school,
         route,
         simulate,
         world,
