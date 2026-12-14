@@ -33,7 +33,7 @@ function readCorners(raw:string|null):Candidate{
  * trial columns; no production query, restore, water or entrance integration.
  * Inputs are globally shared corner elevations, not independently warped cells. */
 export async function compileContinuousTrialColumns(columnRaw:string|null,cornerRaw:string|null){
- const {contract,regions}=await approveVolumeWorldTrial(columnRaw);
+ const {contract,regions,stamp:flatStamp}=await approveVolumeWorldTrial(columnRaw);
  const byId=new Map(regions.map(r=>[r.id,r.layer as Layer]));
  const vertices=new Map<string,Corner>();
  for(const source of readCorners(cornerRaw).corners){
@@ -103,5 +103,5 @@ export async function compileContinuousTrialColumns(columnRaw:string|null,corner
    }
    return null;
  }
- return {positions,indices,lookup,seamPairs:seams/2,cornerCount:used.size,columnCount:cells.size};
+ return {positions,indices,lookup,regions,flatStamp,seamPairs:seams/2,cornerCount:used.size,columnCount:cells.size};
 }
