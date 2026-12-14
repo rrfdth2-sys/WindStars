@@ -44,3 +44,45 @@ left,right=turnout('left'),turnout('right')
 assert left['falseCentralSupport']==right['falseCentralSupport']
 assert left['nonemptyInnerFlangeLane']==right['nonemptyInnerFlangeLane']
 print(json.dumps({'A2':'NOT_FROZEN','turnouts':[left,right],'scope':'section sampling only; no motion or game placement'},sort_keys=True))
+
+# The authored left diverging outer running rail cuts across the fixed main
+# left rail near its exit. Measure the exact candidate corridor at the
+# original R8 centerline, without inventing a movable frog/locking system.
+left_name='rail_switch_left_r8'
+raw=(args.original/f'assets/glb/track/{left_name}.glb').read_bytes()
+plain=[t for rr in tris(raw).values() for t in rr]
+r=8.0
+end=math.radians(30)
+outer=.53
+# Centerline crossing of left main running rail X=-.53 and left branch's
+# right-most running rail X=-8+(8+.53)*cos(theta).
+cross=math.acos((r-outer)/(r+outer))
+def cross_offset(theta,u):
+    return -r+(r+u)*math.cos(theta), 1+(r+u)*math.sin(theta)
+assert abs(cross_offset(cross,outer)[0]+outer)<1e-10
+# Exact loaded candidate dimensions from the staged B2 4m audit; no inference
+# that the renderer has a guard rail or that the current frog is passable.
+wheelbase=.90
+fragility=[]
+for d in [-.10,-.05,0,.05,.10]:
+    t=cross+d/r
+    x,z=cross_offset(t,.49) # nominal inside-flange center: center minus .04
+    y=cast(plain,x,z)
+    fragility.append({'arcFromFrog_m':d,'x':x,'z':z,'renderTop':y,'flangeObstructedAtRailhead':y is not None and y>=.179})
+assert any(q['flangeObstructedAtRailhead'] for q in fragility)
+# x below is the other rail's band clearance, not train clearance.
+# An "off" blade at the toe alone cannot address an intersection in the
+# physically separate frog zone. This is not a proof of impossibility after
+# redesign: require a measured common support route and active frog switch.
+remaining=r*(end-cross)
+assert remaining<.18 and remaining<wheelbase/2
+print(json.dumps({'leftTurnoutDesignHold':{
+ 'frogAngleDeg':math.degrees(cross),'frogZ':cross_offset(cross,outer)[1],
+ 'remainingArcFromCenterCrossingToEnd_m':remaining,'halfWheelbase_m':wheelbase/2,
+ 'outerRailAtFrog':cross_offset(cross,outer),'sourceVisualSha':sha(raw),
+ 'leftDivergeFoundationPort':cross_offset(end,0),
+ 'leftDivergeRailheadDirection':[-math.sin(end),0,math.cos(end)],
+ 'nearFrogFlangeSections':fragility,
+ 'blocker':'toe-only separation cannot clear the far fixed stock crossing; no independent wing/frog/guard components, continuity/clearance after flange gap unproven',
+ 'next':'derive explicit wing and keyed frog/guard mesh with adjoining port extension or hold; no arbitrary bridge/plate',
+ 'runtime':'NOT RUN', 'A2':'NOT_FROZEN', 'production':'HOLD'}},sort_keys=True))
