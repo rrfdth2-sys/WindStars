@@ -1,0 +1,144 @@
+{
+  "evidence": {
+    "source": "0b38a2ebca284ef1c49f319d4df01d39c5e8540c",
+    "sourceTest": "tests/m01p-dynamic-straight.mjs",
+    "sourceReceipt": "checks/m01p/dynamic-straight.json",
+    "state": "controlled-approach-not-run",
+    "arcLengthM": 28,
+    "foundationY": 142,
+    "railheadY": 142.18,
+    "chassisRestReferenceY": 142.7989044189453,
+    "observedCenterWindowM": [
+      2.55,
+      9.602331161499023
+    ],
+    "startM": 2.55,
+    "candidateStopM": 7.5,
+    "candidateWay": "forward-only",
+    "geometryAliases": [],
+    "fixedStepSeconds": 0.016666666666666666,
+    "stationSafety": {
+      "windowM": 0.05,
+      "maxAbsAxialMps": 0.001,
+      "maxHorizontalMps": 0.001,
+      "requiredConsecutiveTicks": 12,
+      "nearlyStoppedDisplayMps": 0.04
+    },
+    "calibration": {
+      "candidateMaxMps": 2.5,
+      "candidateAccelMps2": 1.5,
+      "candidateServiceMps2": 2.6,
+      "candidateEmergencyMps2": 3.2,
+      "notAnAcceptedActuatorTuning": true
+    }
+  },
+  "a": {
+    "schemaVersion": 1,
+    "network": {
+      "networkId": "m01p-flat-proxy-lab",
+      "revision": 1,
+      "nodes": [
+        {
+          "id": "test-shoe-head",
+          "kind": "end",
+          "pos": {
+            "x": -32,
+            "y": 142.18,
+            "z": 31
+          }
+        },
+        {
+          "id": "test-shoe-tail",
+          "kind": "end",
+          "pos": {
+            "x": -4,
+            "y": 142.18,
+            "z": 31
+          }
+        }
+      ],
+      "edges": [
+        {
+          "id": "m01p-flat-proxy",
+          "from": "test-shoe-head",
+          "to": "test-shoe-tail",
+          "points": [
+            {
+              "x": -32,
+              "y": 142.18,
+              "z": 31
+            },
+            {
+              "x": -4,
+              "y": 142.18,
+              "z": 31
+            }
+          ],
+          "traffic": "forward",
+          "speedLimit": 2.5
+        }
+      ],
+      "switches": [],
+      "stations": [
+        {
+          "id": "p-dispatch-marker",
+          "name": "Isolated dispatch",
+          "edgeId": "m01p-flat-proxy",
+          "s": 2.55,
+          "canReverse": false,
+          "exitPoints": []
+        },
+        {
+          "id": "p-approach-marker",
+          "name": "Candidate isolated stop",
+          "edgeId": "m01p-flat-proxy",
+          "s": 7.5,
+          "canReverse": false,
+          "exitPoints": []
+        }
+      ],
+      "lifts": [],
+      "safeAnchors": [
+        {
+          "id": "p-home",
+          "edgeId": "m01p-flat-proxy",
+          "s": 2.55,
+          "facing": 1
+        }
+      ]
+    },
+    "carts": [
+      {
+        "id": "p-proxy-cart",
+        "length": 2.4,
+        "maxSpeed": 2.5,
+        "maxReverseSpeed": 0,
+        "accel": 1.5,
+        "serviceBrake": 2.6,
+        "emergencyBrake": 3.2,
+        "doubleEnded": false,
+        "homeAnchor": "p-home",
+        "seats": []
+      }
+    ],
+    "programs": [
+      {
+        "id": "p-isolated-approach",
+        "name": "Single isolation commissioning leg",
+        "cartId": "p-proxy-cart",
+        "startStation": "p-dispatch-marker",
+        "repeat": "once",
+        "legs": [
+          {
+            "id": "p-first-approach",
+            "to": "p-approach-marker",
+            "dwellSec": 1,
+            "depart": "player"
+          }
+        ],
+        "blockedTimeoutSec": 2,
+        "onBlocked": "suspend"
+      }
+    ]
+  }
+}
