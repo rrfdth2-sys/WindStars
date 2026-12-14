@@ -1,0 +1,93 @@
+import assert from "node:assert/strict";
+import {readFileSync,writeFileSync,mkdirSync} from "node:fs";
+import {createHash} from "node:crypto";
+import {withBrowser,manual,ready} from "./browser.mjs";
+const [base,next,out]=process.argv.slice(2);
+assert(base&&next&&out);
+mkdirSync(out,{recursive:true});
+const run=async(label,file)=>withBrowser(async page=>{
+ const data=JSON.parse(readFileSync(file,"utf8"));
+ await manual(page);
+ await page.addInitScript(d=>{
+   sessionStorage.setItem("windstars.studio.trial.2",JSON.stringify({districts:d,id:"windstars-underground-review",
+    start:[-116.9,-9.7,-90.75,"L-1"],hour:21.4667,weather:0}));
+   localStorage.setItem("windstars.save.2","original-prism-slot-untouched");
+ },data);
+ await page.goto("/?studio=2");await ready(page);
+ const scene=await page.evaluate(async()=>{
+   const {phys,world,p,renderer,camera,scene,waters}=debug,V=p.constructor;
+   const {cellAt}=await import("/src/cartography/cells.ts");
+   const sample=(q,wet=false)=>{
+      phys.stream(q);const old=world.locate(q,.39),rest=world.restore(old);
+      return [phys.canStand(q,wet),old,rest?.toArray()];
+   };
+   const floor=[];
+   for(let x=-121.6;x<=-104;x+=.60)for(let z=-98.5;z<=-83.2;z+=.61){
+     const c=cellAt(x,z);if(c?.id!=="prism-atrium"||c.layer!=="L-1")continue;
+     floor.push(sample(new V(x,c.floor(x,z),z)));
+   }
+   const high=[];
+   for(const [a,b,c] of [[-116.65,-5.70,-96.14],[-111.16,-5.698,-96.14],[-108.123,-7.0955,-84.13],[-115.75,-6.275,-85.57],
+      [-110.25,-6.275,-85.57],[-114.1,-7.119,-96.89],[-120.51,-6.255,-104.76]]){
+     for(const x of [-.22,0,.22])for(const z of [-.22,0,.22])high.push(sample(new V(a+x,b,c+z)));
+   }
+   const wet=[[-84,-26,-163],[-84,-27,-168],[-84,-30,-178],[-75,-30,-175],[-142,-30,-172]].map(v=>{
+     const q=new V(...v);return [waters.sample(q,1),sample(q,true)];
+   });
+   phys.stream(p);
+   for(let i=0;i<12;i++)tick(performance.now()+i*17);
+   const rocks=scene.getObjectByName("network/geology");
+   const supports=scene.getObjectByName("network/prism-anchored-fittings");
+   const terrain=scene.getObjectByName("network/rock");
+   const hash=async a=>[... new Uint8Array(await crypto.subtle.digest("SHA-256",a.buffer.slice(a.byteOffset,a.byteOffset+a.byteLength)))].map(x=>x.toString(16).padStart(2,"0")).join("");
+   const meshes=await Promise.all([rocks,terrain].map(o=>Promise.all([o.geometry.attributes.position.array,o.geometry.index.array].map(hash))));
+   const colliders=phys.world.colliders.len();
+   const snap=(pos,look)=>{
+     camera.position.set(...pos);camera.lookAt(...look);camera.updateMatrixWorld();
+     renderer.info.reset();
+     renderer.render(scene,camera);
+     return {draws:renderer.info.render.calls,triangles:renderer.info.render.triangles,camera:camera.position.toArray(),pos:p.toArray()};
+   };
+   window.prismCamera=snap;
+   const render=snap([-124,-7.7,-91],[-111,-7.1,-91]);
+   let isolatedRenderDelta={draws:0,triangles:0};
+   if(supports){
+     supports.visible=false;
+     const without=snap([-124,-7.7,-91],[-111,-7.1,-91]);
+     supports.visible=true;
+     snap([-124,-7.7,-91],[-111,-7.1,-91]);
+     isolatedRenderDelta={draws:render.draws-without.draws,triangles:render.triangles-without.triangles};
+   }
+   return {floor,high,wet,meshes,colliders,render,isolatedRenderDelta,lights:scene.children.filter(o=>o.isPointLight).length,
+     placements:supports?.userData.survey??[], faces:supports?.geometry.index.count/3||0,
+     marks:world.markers.map(m=>[m.id,m.layer,m.at.toArray()]),
+     fixedNav:scene.getObjectByName("wayfinding/boards")?.children.map(o=>[o.name,o.rotation.y,o.position.toArray()]),
+     tracks:phys.carriers.filter(c=>c.line).map(c=>[c.line.id,c.line.points]),
+     old:localStorage.getItem("windstars.save.2")};
+ });
+ const hash=(f)=>createHash("sha256").update(readFileSync(f)).digest("hex");
+ const shots=[];
+ for(const [tag,pos,look] of [
+   ["atrium",[-124,-7.7,-91],[-111,-7.1,-91]],
+   ["near-bay",[-118.5,-6.6,-91.4],[-114.75,-5.8,-97.4]],
+   ["near-frame",[-119,-7.15,-91],[-112.8,-6.98,-84.6]]
+ ]){
+   await page.evaluate(({pos,look})=>prismCamera(pos,look),{pos,look});
+   const f=out+"/"+label+"-"+tag+".png";
+   await page.screenshot({path:f,timeout:90000});
+   shots.push({tag,sha:hash(f)});
+ }
+ return {...scene,shots};
+},{viewport:{width:1240,height:560},deviceScaleFactor:1});
+const [prior,after]=await Promise.all([run("B19",base),run("prism",next)]);
+assert(!prior.placements.length&&after.placements.length===4);
+assert(after.placements.every(p=>p.rayDelta<.014&&p.clearance>=2.25&&p.samples===7));
+assert(after.isolatedRenderDelta.draws>=1 && after.isolatedRenderDelta.draws<=2 && after.isolatedRenderDelta.triangles<=190, JSON.stringify(after.isolatedRenderDelta));
+for(const field of ["floor","high","wet","meshes","colliders","lights","marks","fixedNav","tracks","old"])
+ assert.deepEqual(prior[field],after[field],field);
+assert.equal(prior.old,"original-prism-slot-untouched");
+const result={floor:prior.floor.length,legalFloor:prior.floor.filter(x=>x[0]&&x[2]).length,
+ high:prior.high.length,legalHigh:prior.high.filter(x=>x[0]&&x[2]).length,wet:prior.wet.length,
+ virtualContacts:after.placements,colliders:after.colliders,lights:after.lights,markers:after.marks.length,savedSlotUntouched:true,
+ tracks:after.tracks.length,geometry:after.meshes,faces:after.faces,render:{base:prior.render,candidate:after.render,isolatedDelta:after.isolatedRenderDelta},shots:{base:prior.shots,candidate:after.shots}};
+writeFileSync(out+"/receipt.json",JSON.stringify(result,null,2)+"\n");console.log(JSON.stringify(result));

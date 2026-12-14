@@ -275,7 +275,7 @@ export function geology(a: Area): Study | undefined {
   check(Array.isArray(fittings) && fittings.length <= 12, "最多 12 处地下装置");
   const posts: [number, number, number, string][] = [];
   for (const f of fittings) {
-    shape(f, "id kind at along span");
+    shape(f, "id kind at along span support");
     check(
       typeof f.id === "string" &&
         /^[a-z][a-z0-9-]{0,31}$/.test(f.id) &&
@@ -298,6 +298,13 @@ export function geology(a: Area): Study | undefined {
     const [x, z] = f.at,
       c = cellAt(x, z);
     check(c && targets.has(c.id), "装置落点不在目标矿道内");
+    if(f.support!==undefined){
+      const original=f.id==="loading-bay"?["siding","x",-113.9,-96.84,6.48]:
+        f.id==="entry-collar"?["brace","z",-113,-85.57,5.5]:null;
+      check(f.support==="prism-anchors-v1"&&g.preserveLegacy&&c.id==="prism-atrium"&&original&&
+        [f.kind,f.along,x,z,f.span].every((k,i)=>k===original[i]),
+        "岩壁锚件只可接原折光矿厅已测位置，不支持移动装置后复用");
+    }
     const r = f.kind === "brace" ? 0.42 : 0.8;
     const footprint = footprintAt(f);
     // Sample across every jamb lintel and both edges of the loading track.

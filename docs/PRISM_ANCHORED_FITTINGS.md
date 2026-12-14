@@ -1,0 +1,18 @@
+# 折光大矿厅 · 原装卸栈与木架锚固
+Branch: `feature/p1-prism-structure-support` (B19 source `e5cead861578319b20fa98b5e6c0c572146c9b8f`). No APK, key, merge or content update. The project fixture is the exact published B19 map input; the separate authoring recipe opts in only two old fittings. Removing their flags produces the exact original cooked data.
+
+- `loading-bay`: short timber connection from existing deck to north rock, and fixed iron hanger from far existing upright to actual roof. No column in the old track path.
+- `entry-collar`: two diagonals take load from the feet of the existing elevated wood collar into actual sidewall. Keep old shelf geometry; the additional nearby crate brace is not installed because it occupied a legacy upper foothold.
+- One 144-triangle trim mesh, using original geology shader, no new texture, lights or physical body. A bounded Three.js shell ray and matching Rapier geometry contact measure the connection, holding an extra 0.16 m penetration behind the contact. Intermediate spans must be out of old high stand points and higher than the 2.25 m protected band above legacy floor. If the geometry changes outside the surveyed ranges, re-survey before using this recipe.
+- A continuous real Chromium/Rapier dry traversal reached 星泉密殿 in 3,723 simulation frames from 折光大矿厅 via the original corridor; six old anchors and isolated tab reload (0.9 mm) passed. The normal Playwright verification does not exercise a real Android handset or alter real player saves.
+- Same-position capture near the portal: 21:28, fixed viewing position `[-124,-7.7,-91]` facing `[-111,-7.1,-91]`. The two tighter frames use the same pose in before and after tests, unlike the original player's hand-held view.
+
+Run from the repo root with the standard runtime asset closure and Playwright/Chromium:
+```sh
+mkdir -p .studio-build/prism
+# use a fresh selected.json output path
+node tests/prism-support-candidate.mjs studio/examples/prism-b19-base-project.json .studio-build/prism/selected.json
+node tools/forge.mjs trial .studio-build/prism/selected.json studio/examples/s6b-continuous-tour.json .studio-build/prism/production
+node tests/prism-support-live.mjs /path/to/exact/b19/districts.json .studio-build/prism/production/districts.json .studio-build/prism/comparison
+```
+Orig cooked map SHA `ad7bb3427d72304143adcfbce78909a860276620c29c92d761e58e528d0363b9`; revised cooked map SHA `2b336efc2ff67077f9af5365503913d7af53ff78b31cee733ba5f45e1e788811`. No C06 change.

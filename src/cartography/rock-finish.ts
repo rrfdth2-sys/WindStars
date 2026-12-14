@@ -6,6 +6,7 @@ import type { Physics } from "../physics";
 import { underground } from "./cells";
 import type { Study } from "./geology";
 import { applyWestRim } from "./west-rim";
+import { mountPrismSupports } from "./prism-support";
 
 type Packet = ReturnType<ReturnType<typeof shapeRock>["finish"]>;
 // Local finish hooks into paintWorld and the host's humidity, point-light
@@ -165,6 +166,7 @@ export function mountRock(
   // All facets, including crystal faces and the tip of every hanging rock,
   // use the same array triplets and indices. No invisible box approximation.
   phys.shell(pos, indices, 0);
+  if(name==="network/geology")mountPrismSupports(scene,surface,phys,plan,stone);
   const halo = gems
     .filter((g) => g.r >= 2.16)
     .slice(0, 14)
