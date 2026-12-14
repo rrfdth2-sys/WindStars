@@ -171,3 +171,60 @@ shot is the approaching front axle, not a claim that it crossed.
   the crossing in this revision. Reverse **NOT RUN**. Keep rolling-01's
   crossing-window result distinct; it cannot be combined with this linkage.
   Full route, Forge, mobile performance and Android remain unapproved.
+
+## Wheel carriers, proof of both exits, independent recount (rolling-03)
+
+Run with the **same private GLB** as rolling-02. With Chromium, the repo's
+locked dependencies and host assets available, from this exact commit:
+
+    CHROMIUM=YOUR_CHROMIUM WS_NAV_TIMEOUT=180000 node tests/m2-b3-host.mjs PRIVATE_OUTPUT/left-col.glb PRIVATE_RUN
+    node tests/m2-b3-recount.mjs PRIVATE_RUN/m2-b3-rolling.json PRIVATE_RUN/m2-b3-private-traces-v5.json
+
+The recorded report is `checks/m2/b3-rolling-03.json`. The second CLI independently
+checks the source and trace digests, contact counts and actuator conditions.
+Its public arithmetic summary is `checks/m2/b3-rolling-03-recount.json`, not
+a second host run. Earlier reports must be reproduced at their own commits.
+
+* Same six permanent joints, wheel/rail envelope, 28 m bench and 280 kg
+  total. The standing and slow-roll fault witness uses the rigid test car.
+  The new drawbar candidate moves four 12 kg carriers out of the 220 kg
+  chassis; 172 + 60 + 48 = 280 kg. Each runs on a ±38 mm guide. ForceBased
+  spring preload = sprung quarter-weight, k=24 kN/m, c=720 N·s/m. Damping
+  applies to independently measured slip at the loaded axles, ≤25 N each.
+  Reset forces **and torques** each tick. An early suspension trial incorrectly
+  omitted the initial 2.55 m station offset; another accumulated torques
+  between steps. Both were rejected; never use those trial measurements.
+* Two prismatic multibody guides keep the rod and lock shaft on their axes.
+  Three additional bearing catches are **ideal Rapier fixed-joint constraints**
+  armed against the measured relative pose, after independent bolt and seat
+  confirmation in an empty turnout. This is not a structural load rating,
+  a real pawl asset or a static rail replacement. All original moving bodies,
+  permanent joints and solid colliders remain. Missing catch is separately
+  tested; no automatic re-arm. 100 N guide deflection now 0.164 mm vs
+  1.888 mm withdrawn, versus 1.130 / 2.067 mm previously. Six normal strokes,
+  14 emergency refusals. Slow-roll removed nose and pin still brake.
+* Actual browser game host and renderer: **four independent worlds**, each
+  carrying one car and one physical mechanism on a complete outbound and
+  return trip. No reset within a round trip. No lost seat or switch under
+  occupancy in 3,798 host ticks total. Eight station stops within 11.45 mm;
+  both wheel pairs made contact throughout the narrow ±120 mm crossing window
+  in all eight legs. The crossing wheel received actual insert reaction in
+  every window tick. No off-rail wheel impulse detected. No official movement
+  grants, player riding, route alternation under repeated loading or live game
+  installation proved here. The pictured elevated fixture is an instrumented
+  cutaway; it lacks a foundation, final materials and approved surroundings.
+* **HOLD**. Stock profile straight out/return: zero missing-contact substeps
+  and zero wholly unloaded wheel ticks. Stock branch: 131 / 93 missing
+  wheel-substeps and 11 / 9 wholly unloaded wheel ticks. The optional 6 mm
+  profile branch had zero wholly unloaded wheel ticks; two missing-contact
+  substeps remain on the negative-Z rear wheel at return ticks 227 and 228,
+  car X=9.08225 and 9.05996 m. This is outside the narrow crossing window
+  for that axle. Check the closure/wing and opposing guide, not just the nose.
+  A manifold without positive impulse is counted separately, including all
+  such substeps in the straight trials. Keep the original profile as control.
+* Solver candidates, not production configuration: 6 substeps per 60 Hz tick,
+  8 extra / 1 internal PGS iteration on main and 12 / 4 on branch. Chromium
+  host diagnostic p95 ranges 16.4–25.4 ms including probes but excluding
+  rendering. No mobile performance claim. Android **NOT RUN**, A2 and Forge
+  **HOLD**. Re-test both routes in one uninterrupted physical world before
+  considering the experiment complete.

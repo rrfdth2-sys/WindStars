@@ -23,7 +23,7 @@ function nominal(host,models,scene,route,setup={}){
   }
   const state=tr.sensors();
   assert(!tr.state().trip&&state.locked===route&&tr.sameSet(),"UNSAFE_LAUNCH");
-  assert(a.body.mass()===280&&Math.abs(a.sample().s-2.55)<.001,"DRIFT");
+  assert(a.combinedMass()===280&&Math.abs(a.sample().s-2.55)<.001,"DRIFT");
   return a;
 }
 
@@ -111,11 +111,12 @@ function flange(a,i,probe){
 }
 
 function roll(host,models,scene,route,setup,render){
-  const a=nominal(host,models,scene,route,{contactDamping:true,...setup}),tr=a.assembly;
+  const a=nominal(host,models,scene,route,{contactDamping:true,sprung:true,...setup}),tr=a.assembly;
   const landing=route==="main"?13.60:14.25;
   try{
     const rows=[],legs=[],startY=a.sample().y;
     let lost=null,seenRender=false,denials=0;
+    const hostMs=[];
     const forwardLimit=route==="main"?fixtureB2.maxSpeed:1.5;
     for(const dir of [1,-1]){
       if(lost)break;
@@ -127,6 +128,7 @@ function roll(host,models,scene,route,setup,render){
       let badTick=0,t=0,unseatedSubsteps=0;
       const frames=[];
       for(;t<=860;t++){
+        const time=performance.now();
         const b=a.sample(),readback=tr.sensors();
         const loc=reference(b.s,b.z,route);
         if(readback.occupancy.busy){
@@ -154,12 +156,13 @@ function roll(host,models,scene,route,setup,render){
                  lock:sample.lock,missing:sample.missing,p:sample.p,speed:sample.speed,flags:sample.flags.map(Number).join("")};
               // Immediately remove test thrust. The full emergency brake
               // starts on the next 60 Hz control tick. Never auto-rearm.
-              a.body.resetForces(true);
+              a.body.resetForces(true);a.body.resetTorques(true);
             }
           }
           for(const [key,ns] of Object.entries(a.criticalContacts()))impulses[key]=(impulses[key]??0)+ns;
           for(let i=0;i<4;i++)flange(a,i,wheels[i].gap);
         }});
+        hostMs.push(performance.now()-time);
         const p=a.sample(),path=reference(p.s,p.z,route),wheelData=[];
         peak=Math.max(peak,p.speed);maxLift=Math.max(maxLift,p.y-startY);minLift=Math.min(minLift,p.y-startY);
         lat=Math.max(lat,Math.abs(path.lateral));
@@ -177,7 +180,7 @@ function roll(host,models,scene,route,setup,render){
             wheelData.push([w.blank.length,w.loaded,round(w.upNs),round(w.roles["frog_point_movable:0"]??0),
                 round(w.offSteelNs),round(off)]);
           }
-          if(render&&i===1&&x>=5.13&&!seenRender){render(a);seenRender=true;}
+          if(render&&i===0&&middle&&!seenRender){render(a);seenRender=true;}
         }
         frames.push([t,round(p.s),round(p.z),round(p.y),round(p.vx),round(p.vz),round(path.station),
           round(path.lateral),readback.locked,readback.occupancy.busy,round(contact.motor-contact.drag),round(contact.guide),...wheelData]);
@@ -204,7 +207,11 @@ function roll(host,models,scene,route,setup,render){
       rows.push({dir,frames});
       if(!finished)break;
     }
-    return {route,filletM:setup.fillet??options.fillet,substeps:a.substeps,
+    hostMs.sort((a,b)=>a-b);
+    const ms=q=>hostMs[Math.min(hostMs.length-1,Math.floor(q*hostMs.length))];
+    return {route,benchTickMs:{p50:ms(.5),p95:ms(.95),max:ms(1)},
+       chassisKg:a.body.mass(),carrierKg:a.bogies.map(b=>b.mass()),assemblyKg:a.combinedMass(),
+       solverExtra:setup.deepSolve?12:8,internalPgs:a.w.numInternalPgsIterations,filletM:setup.fillet??options.fillet,substeps:a.substeps,
        reverse:legs.length>1?"ATTEMPTED":"NOT RUN",oneSet:tr.sameSet(),state:tr.state(),deniedWhileOccupied:denials,legs,lost,rows};
   }finally{a.free()}
 }
@@ -214,9 +221,13 @@ export function runBench(host,models,scene,render){
   const failures=["nose","lock"].map(id=>failureStop(host,models,scene,id));
   const trials=[roll(host,models,scene,"main",{fillet:0,show:!!render},render),
        roll(host,models,scene,"main",{}),
-       roll(host,models,scene,"branch",{fillet:0}),roll(host,models,scene,"branch",{})];
-  return {schema:"m2.b3.rolling.v2",testSeconds:(performance.now()-start)/1000,
+       roll(host,models,scene,"branch",{fillet:0,deepSolve:true}),roll(host,models,scene,"branch",{deepSolve:true})];
+  return {schema:"m2.b3.rolling.v3",testSeconds:(performance.now()-start)/1000,
      hostStep:host.step,fixtureKg:280,failures,trials,
+     suspension:{stiffnessNm:24000,dampingNsm:720,travelEachWayM:.038,loadKg:60,axleSlipForcePerAxleN:25},
+     timing:"60 Hz test input, six explicit substeps; includes probes/diagnostics, excludes scene render",
+     emergencyFixture:"rigid 220+60 kg, 6 mm fillet: not the sprung drive variant",
+     catches:"three ideal pin-gated bearing constraints; no claim of structural strength",
      force:"Isolated external drawbar force along measured vehicle heading only. No A movement authority.",
      positionFrame:"X forward, Y up, +Z to diverging side; 0,0,0 is the 28m bench origin",
      traceColumns:["tick","x","z","y","vx","vz","station","lateral","lockRoute","occupied","netN","sideDampingN",...sideNames],

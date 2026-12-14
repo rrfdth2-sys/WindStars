@@ -44,7 +44,7 @@ function colliders(R,T,g){
  return out;
 }
 
-export function oneAssembly({R,T,w,group,models,origin,show}){
+export function oneAssembly({R,T,w,group,models,origin,show,options}){
  const {X,Y,Z}=origin;
  const V=(...v)=>new T.Vector3(...v),Q=()=>new T.Quaternion();
  const base=Q().setFromAxisAngle(V(0,1,0),Math.PI/2), shift=V(X+4,Y,Z);
@@ -56,6 +56,7 @@ export function oneAssembly({R,T,w,group,models,origin,show}){
  // The slot has 80 µm clearance on either side; the solver's factory
  // contact tolerance (1 mm) would swallow it. Candidate local world only.
  w.integrationParameters.normalizedAllowedLinearError=.00005;
+ if(options.deepSolve)w.numInternalPgsIterations=4;
  const anchor=w.createRigidBody(R.RigidBodyDesc.fixed().setTranslation(...shift.toArray()).setRotation(base));
  const parts=new Map(),steel=new Map(),extras=new Map(),owned=new Set();
  const grade=(name)=>parts.get(name);
@@ -77,6 +78,7 @@ export function oneAssembly({R,T,w,group,models,origin,show}){
    const d=motion?R.RigidBodyDesc.dynamic().setCanSleep(false).setGravityScale(0):
      R.RigidBodyDesc.fixed();
    node.body=w.createRigidBody(d.setTranslation(...game.toArray()).setRotation(q));
+   if(motion)node.body.setAdditionalSolverIterations(options.deepSolve?12:8);
    for(const [i,desc] of descs.entries()){
      const name=(i>=node.top?"link_":"")+m.name+":"+i;
      // Candidate steel density (kg/m³), not supplied or calibrated A2 mass.
@@ -99,10 +101,18 @@ export function oneAssembly({R,T,w,group,models,origin,show}){
        // multibodies gave an unreachable trap on Rapier 0.17.3.
        const bearing=w.createRigidBody(R.RigidBodyDesc.fixed().setTranslation(...game.toArray()).setRotation(q));
        node.joint=w.createMultibodyJoint(journal,bearing,node.body,true);
-       node.guided=true;
+       node.guided=true;node.bearing=bearing;
        const moment=node.body.principalInertia(),u=V(0,1,0).applyQuaternion(Q().copy(node.body.principalInertiaLocalFrame()).invert());
        const offset=node.body.localCom();
        node.inertia=moment.x*u.x**2+moment.y*u.y**2+moment.z*u.z**2+node.body.mass()*(offset.x**2+offset.z**2);
+       continue;
+     }
+     if(motion==="slide_x"||motion==="slide_y"){
+       const support=R.JointData.prismatic(zero,zero,a);
+       support.limitsEnabled=true;support.limits=[Math.min(...limits)-limits[0],Math.max(...limits)-limits[0]];
+       const shield=w.createRigidBody(R.RigidBodyDesc.fixed().setTranslation(...game.toArray()).setRotation(q));
+       node.joint=w.createMultibodyJoint(support,shield,node.body,true);
+       node.slide=true;
        continue;
      }
      const joint=w.createImpulseJoint(data,anchor,node.body,true);
@@ -158,6 +168,12 @@ export function oneAssembly({R,T,w,group,models,origin,show}){
       const v=n.body.angvel().y;
       n.body.resetTorques(true);
       n.body.addTorque(V(0,-n.inertia*3*v,0),true);return;
+   }
+   if(n.slide){
+     const velocity=n.body.linvel().y;
+     n.body.resetForces(true);
+     const f=Math.max(-80,Math.min(80,n.body.mass()*(3600*(a+clamp(x)*(b-a)-val(n))-120*velocity)));
+     n.body.addForce(V(0,f,0),true);return;
    }
    n.joint.configureMotorPosition(a+clamp(x)*(b-a),3600,120);
  };
@@ -215,8 +231,13 @@ export function oneAssembly({R,T,w,group,models,origin,show}){
     const blade=end(b0,b1,["main","branch","rod","lever"]),nose=end(n0,n1,["nose"]);
     const lock=end(l0,l1,["rod"])&&speed.lock<.004?(l1?"branch":"main"):null;
     const seated=blade&&blade===nose?blade:null;
-    const locked=!trip&&seated&&lock===seated?lock:null;
-    return {p,speed,flags:[b0,b1,n0,n1,l0,l1],occupancy,missing,blade,nose,lock,seated,locked};
+    const bolt=!trip&&seated&&lock===seated?lock:null;
+    const pawls=["main","branch","nose"].map(id=>{
+      const n=one(id),j=dogs.get(id);
+      return !!j&&j.isValid()&&j.body1().handle===n.bearing.handle&&j.body2().handle===n.body.handle;
+    });
+    const locked=pawls.every(Boolean)?bolt:null;
+    return {p,speed,bolt,pawls,flags:[b0,b1,n0,n1,l0,l1],occupancy,missing,blade,nose,lock,seated,locked};
  };
  function m2Input(tick,t,sample,grant=null){
    const {p,blade,nose,lock,locked,occupancy}=t;
@@ -227,7 +248,7 @@ export function oneAssembly({R,T,w,group,models,origin,show}){
      grant,m2:{
        blade:{...tag("blade",blade),position:clamp(p.main),seated:!!blade,travelling:t.speed.main>.012||t.speed.branch>.012},
        frog:{...tag("frog",nose),position:clamp(p.nose),seated:!!nose,travelling:t.speed.nose>.012},
-       lock:{...tag("lock",lock),locked:!trip&&!!lock},
+       lock:{...tag("lock",lock),locked:!trip&&!!t.locked},
        occupancy:{...tag("occupancy",locked??t.seated??"main"),clear:!occupancy.busy}
      }};
  }
@@ -237,6 +258,24 @@ export function oneAssembly({R,T,w,group,models,origin,show}){
    const t=sensors();
    if(!Object.hasOwn(ids,route)||trip||phase!=="locked"||!t.locked||t.occupancy.busy||route===t.locked)return false;
    phase="release";goal=route;elapsed=0;return true;
+ }
+ // Ideal pin-operated spindle catches, expressed as supplementary solver
+ // constraints at existing bearings. A catch locks the ACTUAL measured
+ // relative frames without changing either solid or overwriting its pose.
+ // Finite backlash and the separate jaw solids remain active. The catches
+ // are not proof of a detailed pawl geometry or structural load rating.
+ const dogs=new Map();
+ function lockJaw(id,arm){
+   const n=one(id);
+   if(!arm&&dogs.has(id)){
+     w.removeImpulseJoint(dogs.get(id),true);
+     dogs.delete(id);
+   }else if(arm&&!dogs.has(id)){
+     const b=n.bearing;
+     const angle=Q().copy(b.rotation()).invert().multiply(Q().copy(n.body.rotation()));
+     const lock=R.JointData.fixed(zero,angle,zero,Q());
+     dogs.set(id,w.createImpulseJoint(lock,b,n.body,true));
+   }
  }
  function drive(sub=0){
    const t=sensors();
@@ -248,6 +287,12 @@ export function oneAssembly({R,T,w,group,models,origin,show}){
       if(Math.abs(t.p.rod-t.p.lever)>.15||Math.abs(handle-t.p.lever)>.15)trip="ROD_STALL";
       if(["main","branch","nose"].some(k=>Math.abs(t.p.rod-t.p[k])>.12))trip="FOLLOWER_DISAGREEMENT";
    }
+   // Missing hardware must never self-heal, even for a single substep.
+   if(dogs.size&&!t.pawls.every(Boolean))trip="MISSING_CATCH";
+   if(!trip&&phase==="locked"&&!dogs.size&&t.bolt&&!t.occupancy.busy)
+     for(const id of ["main","branch","nose"])lockJaw(id,true);
+   if((!trip&&phase==="release"&&!t.occupancy.busy)||t.missing.includes(label.lock))
+     for(const id of ["main","branch","nose"])lockJaw(id,false);
    if(trip){
       for(const k of ["lever","lock"]){
         if(!Number.isFinite(t.p[k]))continue;
@@ -262,13 +307,17 @@ export function oneAssembly({R,T,w,group,models,origin,show}){
      handle=clamp(handle+(goal==="main"?-1:1)/60);
      if(t.seated===goal)phase="engage";
    }
-   if(phase==="engage"&&t.locked===goal)phase="locked";
+   if(phase==="engage"&&t.bolt===goal)phase="locked";
    // Only the handle and the locking pin are actuated. The rod receives
    // no commands; all three hinge joints have passive bearing drag only.
    // Their positions are consequences of load transfer at the solid jaws.
    command("lock",phase==="release"||phase==="travel"?1:0);
    command("lever",handle);
    for(const k of ["main","branch","nose"])command(k);
+ }
+ function removeCatch(id){
+    const j=dogs.get(id);check(j?.isValid(),"NO_CATCH");
+    w.removeImpulseJoint(j,true);
  }
  function withdraw(id,index=0){
     const n=one(id);check(intact(n),"BAD_WITHDRAWAL");
@@ -286,6 +335,6 @@ export function oneAssembly({R,T,w,group,models,origin,show}){
  }
  const sameSet=()=>movers.every((n,i)=>intact(n)&&n.body.handle===ref[i][1]&&n.joint.handle===ref[i][3]&&
     n.cols.every((c,j)=>c.handle===ref[i][2][j]));
- return {steel,extras,info,parts,sync,sensors,drive,m2Input,request,withdraw,blocker,sameSet,
+ return {steel,extras,info,parts,sync,sensors,drive,m2Input,request,withdraw,removeCatch,blocker,sameSet,
   state:()=>({phase,goal,elapsed,trip}),ids};
 }

@@ -4,7 +4,7 @@ import { makeRig } from "./m2-native-rig.mjs";
 import { gates, oneAssembly } from "./m2-b3-assembly.mjs";
 
 function check(v,msg){if(!v)throw Error("M2/negative: "+msg)}
-const snapshot=t=>({flags:t.flags.map(Number).join(""),locked:t.locked,
+const snapshot=t=>({catches:t.pawls,flags:t.flags.map(Number).join(""),locked:t.locked,
   missing:t.missing,occupied:t.occupancy,stroke:Object.fromEntries(Object.entries(t.p)
     .map(([k,x])=>[k,Number.isFinite(x)?+x.toFixed(6):null]))});
 const actual=(a,observeSub)=>a.advance(0,{free:true,observeSub,tickBefore(i){a.assembly.drive(i)}});
@@ -62,7 +62,7 @@ function prime(a,g){
  }
 }
 
-const mutations=["missing_nose","missing_dog","pin_removed","unlocked","jam","frog_jam","not_seated",
+const mutations=["missing_nose","missing_dog","pin_removed","missing_catch","unlocked","jam","frog_jam","not_seated",
      "occupied_entry","occupied_main","occupied_diverging","occupied_middle",
      "occupied_during_throw","wrong_route"];
 function negative(host,models,scene,kind){
@@ -80,7 +80,10 @@ function negative(host,models,scene,kind){
        });
      }
    };
-   if(kind==="missing_nose"||kind==="pin_removed"||kind==="missing_dog"){
+   if(kind==="missing_catch"){
+     tr.removeCatch("nose");wind(2);
+     check(tr.state().trip==="MISSING_CATCH"&&!tr.sensors().locked,"missing latch rearmed");
+   }else if(kind==="missing_nose"||kind==="pin_removed"||kind==="missing_dog"){
      tr.withdraw(kind==="pin_removed"?"lock":"nose",kind==="missing_dog"?-1:0);wind(2);
      check(!tr.sameSet(),"loss not detected");
    }else if(kind==="frog_jam"||kind==="jam"||kind==="not_seated"||kind==="unlocked"||kind==="occupied_during_throw"){
@@ -113,7 +116,7 @@ function negative(host,models,scene,kind){
    const sensor=tr.sensors(),next=grant(tr,14,kind==="wrong_route"?"branch":"main");
    const o=g.step(tr.m2Input(14,sensor,a.sample(),next));
    check(!o.permit&&o.motorDirection===0&&o.handshake===null&&o.brake!=="none","unsafe grant "+kind);
-   if(["missing_nose","missing_dog","pin_removed","jam","frog_jam","wrong_route"].includes(kind)||kind.startsWith("occupied_"))
+   if(["missing_nose","missing_dog","pin_removed","missing_catch","jam","frog_jam","wrong_route"].includes(kind)||kind.startsWith("occupied_"))
      check(o.brake==="emergency","expected emergency: "+kind);
    check(Math.abs(a.sample().s-at)<.001,"negative moved the stationary cart");
    return {kind,permit:o.permit,handshake:o.handshake,brake:o.brake,reason:o.m2Reason,
@@ -158,7 +161,7 @@ function fullStroke(host,models,scene,render){
        prematureLockTicks:early,mid,final:snapshot(final)});
      if(lap===0)render?.(a);
    }
-   return {initial:start,samePhysicalBodies:tr.sameSet(),jointCount:6,
+   return {initial:start,samePhysicalBodies:tr.sameSet(),permanentJointCount:6,additionalCatches:3,
       strokeTicks:cycles.length*130,cycles,controlWitness:"hypothetical matching grant recognised at rest; not sent to traction"};
  }finally{a.free()}
 }
@@ -169,7 +172,7 @@ export function preflight(host,models,scene,render){
  const pin=[false,true].map(remove=>proofLoad(host,models,scene,remove));
  check(pin[0].lockContactNs>0&&pin[1].lockContactNs===0&&pin[0].maxTravelM<pin[1].maxTravelM,"pin did not hold");
  const stroke=fullStroke(host,models,scene,render);
- return {schema:"m2.b3.host.rejections.v2",step:host.step,ms:performance.now()-t,
+ return {schema:"m2.b3.host.rejections.v3",step:host.step,ms:performance.now()-t,
     negatives,pin,stroke,gate:"ISOLATED_STATIONARY_ONLY",authority:"HOLD",throughDrive:"NOT RUN",
     leverLink:"physical crank to carriage, both blade pins and insert crank; insert and blades are passive, no follower drives",
     android:"NOT RUN"};

@@ -49,14 +49,20 @@ export function makeRig(host,models,scene,options={}){
     .setCanSleep(false).setCcdEnabled(true);
  if(pitch||steer||roll)bodyDesc.enabledRotations(roll,steer,pitch);else bodyDesc.lockRotations();
  const body=w.createRigidBody(bodyDesc);
+ if(options.sprung)body.setAdditionalSolverIterations(options.deepSolve?12:8);
  function cartBox(x,y,z,sx,sy,sz,color,mass){
    if(show)mesh(cart,new T.BoxGeometry(sx,sy,sz),color,x,y,z);
    return w.createCollider(fixed(C.cuboid(sx/2,sy/2,sz/2),x,y,z).setMass(mass),body);
  }
- const hull=cartBox(0,-.16,0,f.carLength,.68,1.24,0x835444,220);
+ // Experimental suspension only, not a change to the rigid B2 comparator.
+ // Move 4 × 12 kg out of the chassis into wheel carriers. Nothing is added to
+ // the original 280 kg. Guide dynamics and sprung mass belong to this rig
+ // only; this test does not install any parallel A2 runtime.
+ const sprung=!!options.sprung,wm=sprung?12:0;
+ const hull=cartBox(0,-.16,0,f.carLength,.68,1.24,0x835444,220-4*wm);
  const load=cartBox(0,.413,0,2.04,.50,1.03,0xd69556,60);
- const pivots=[];
- function cylinder(x,z,r,half,color){
+ const pivots=[],displayWheels=[],wheelDistance=[0,0,0,0];
+ function cylinder(x,z,r,half,color,axle){
    const edge=options.fillet??0;
    if(![0,.006].includes(edge))throw Error("unreviewed wheel profile");
    if(show){
@@ -68,28 +74,55 @@ export function makeRig(host,models,scene,options={}){
        section.push(new T.Vector2(r-edge+edge*Math.cos(theta),side*(half-edge)+edge*Math.sin(theta)));
     }
     if(edge){section.unshift(new T.Vector2(0,-half));section.push(new T.Vector2(0,half))}
-    mesh(cart,edge?new T.LatheGeometry(section,40):new T.CylinderGeometry(r,r,half*2,24),color,x,-.46,z,q);
+    const parent=sprung?displayWheels.at(-1):cart;
+    const wx=sprung?0:x, wy=sprung?0:-.46, wz=sprung&&r===.16?0:z;
+    mesh(parent,edge?new T.LatheGeometry(section,40):new T.CylinderGeometry(r,r,half*2,24),color,wx,wy,wz,q);
     if(r===.16){
-     const pivot=new T.Group();pivot.position.set(x,-.46,z+Math.sign(z)*(half+.005));
-     cart.add(pivot);pivots.push(pivot);
+     const pivot=new T.Group();pivot.position.set(wx,wy,wz+Math.sign(z)*(half+.005));
+     parent.add(pivot);pivots.push(pivot);
      mesh(pivot,new T.BoxGeometry(.024,.205,.01),0xaf8150,0,0,0);
     }
    }
-   return w.createCollider(fixed(edge?C.roundCylinder(half-edge,r-edge,edge):C.cylinder(half,r),x,-.46,z).setRotation(q).setMass(0),body);
+   return w.createCollider(fixed(edge?C.roundCylinder(half-edge,r-edge,edge):C.cylinder(half,r),sprung?0:x,sprung?0:-.46,sprung?(r===.16?0:z):z).setRotation(q).setMass(r===.16?wm:0),axle);
  }
- const treads=[],flanges=[];
+ const treads=[],flanges=[],bogies=[];
  for(const x of [-f.wheelbase/2,f.wheelbase/2])for(const side of [-1,1]){
-   treads.push(cylinder(x,side*f.halfGauge,.16,.06,0x344458));
-   flanges.push(cylinder(x,side*.454,.212,.022,0xadb9c2));
+   const axle=sprung?w.createRigidBody(R.RigidBodyDesc.dynamic().setTranslation(X+2.55+x,Y+.345,Z+side*f.halfGauge)
+     .setCanSleep(false).setCcdEnabled(true)):body;
+   if(sprung){
+      bogies.push(axle);
+      if(show){
+        const assembly=new T.Group();group.add(assembly);displayWheels.push(assembly);
+        mesh(assembly,new T.BoxGeometry(.062,.23,.045),0xe9aa63,0,.14,.01*side);
+        mesh(cart,new T.BoxGeometry(.105,.15,.084),0x684d30,x,-.236,side*f.halfGauge);
+      }
+      const jd=R.JointData.prismatic(V(x,-.46,side*f.halfGauge),V(0,0,0),V(0,1,0));
+      const j=w.createImpulseJoint(jd,body,axle,true);j.setContactsEnabled(false);
+      // 38 mm each way. Rest offset is the quarter-car static sag at
+      // 24 kN/m. Passive ForceBased spring and damper (720 N·s/m);
+      // no commanded height, no rail samples and no artificial downforce.
+      j.setLimits(-.038,.038);
+      j.configureMotorModel(R.MotorModel.ForceBased);
+      j.configureMotorPosition(-(f.mass-4*wm)*9.81/4/24000,24000,720);
+   }
+   treads.push(cylinder(x,side*f.halfGauge,.16,.06,0x344458,axle));
+   flanges.push(cylinder(x,sprung?side*(.454-f.halfGauge):side*.454,.212,.022,0xadb9c2,axle));
  }
- if(body.mass()!==f.mass)throw Error("M2_BENCH_MASS_DRIFT");
+ const combinedMass=()=>body.mass()+bogies.reduce((sum,b)=>sum+b.mass(),0);
+ if(combinedMass()!==f.mass)throw Error("M2_BENCH_MASS_DRIFT");
  const startX=body.translation().x;
  let rollDistance=0;
  const direction=()=>V(1,0,0).applyQuaternion(new T.Quaternion().copy(body.rotation())).setY(0).normalize();
  function sync(){
   if(!show)return;
   cart.position.copy(body.translation());cart.quaternion.copy(body.rotation());
-  for(const pivot of pivots)pivot.rotation.z=-(options.axialDrive?rollDistance:body.translation().x-startX)/.16;
+  for(const [i,pivot] of pivots.entries()){
+    if(sprung){
+      displayWheels[i].position.copy(bogies[i].translation());
+      displayWheels[i].quaternion.copy(bogies[i].rotation());
+    }
+    pivot.rotation.z=-(sprung?wheelDistance[i]:options.axialDrive?rollDistance:body.translation().x-startX)/.16;
+  }
   assembly.sync?.();
  }
  const norm=v=>Math.hypot(v.x,v.y,v.z);
@@ -132,7 +165,7 @@ export function makeRig(host,models,scene,options={}){
  let last=record(),supported=0;
  function advance(command=0,{details=false,tickBefore,observeSub,free=false}={}){
   const load=record();
-  const v=body.linvel(),m=body.mass();
+  const v=body.linvel(),m=combinedMass();
   const axis=options.axialDrive?direction():V(1,0,0),lon=axis.dot(v),sign=Math.sign(lon);
   // This is the previous one-sided flat A/P test law, not a new controller.
   // A negative motor limit is a braking limit; no signed A grants are issued.
@@ -146,15 +179,31 @@ export function makeRig(host,models,scene,options={}){
   // projected on the *actual car's* transverse axis, never a route tangent.
   // Only dissipate kinetic energy with load on two or more physical treads.
   let guide=0;
-  if(options.contactDamping&&last.filter(t=>t.upNs>0).length>=2){
+  if(!sprung&&options.contactDamping&&last.filter(t=>t.upNs>0).length>=2){
     const slip=v.z*axis.x-v.x*axis.z;
     const gain=Math.abs(lon)<.05?1/step:5;
     guide=Math.max(-50,Math.min(50,-gain*m*slip));
   }
-  body.resetForces(true);
+  body.resetForces(true);if(sprung)body.resetTorques(true);
   body.addForce(V(axis.x*(motor-drag)-guide*axis.z,0,axis.z*(motor-drag)+side+guide*axis.x),true);
+  if(sprung&&options.contactDamping&&last.filter(t=>t.upNs>0).length>=2){
+    for(let i=0;i<4;i+=2){
+      if(!last[i].upNs&&!last[i+1].upNs)continue;
+      const c=V().copy(treads[i].translation()).lerp(treads[i+1].translation(),.5);
+      const vel=body.velocityAtPoint(c);
+      const slip=vel.z*axis.x-vel.x*axis.z;
+      // Oppose lateral slip at each loaded axle; the 50 N total stays
+      // unchanged. Reset both accumulated forces and moments every tick.
+      const load=Math.min(25,Math.max(-25,-m*40*.5*slip));
+      guide+=load;
+      body.addForceAtPoint(V(-load*axis.z,0,load*axis.x),c,true);
+    }
+  }
   for(let i=0;i<substeps;i++){
-    tickBefore?.(i);w.step();if(options.axialDrive)rollDistance+=direction().dot(body.linvel())*w.timestep;collect(load,i,details);observeSub?.(load,i);
+    tickBefore?.(i);w.step();
+    if(options.axialDrive)rollDistance+=direction().dot(body.linvel())*w.timestep;
+    if(show&&sprung)for(const [i,b] of bogies.entries())wheelDistance[i]+=direction().dot(b.linvel())*w.timestep;
+    collect(load,i,details);observeSub?.(load,i);
   }
   last=load;supported=load.filter(o=>!o.blank.length).length;
   sync();return {wheels:load,supported,motor,drag,side,guide};
@@ -175,6 +224,6 @@ export function makeRig(host,models,scene,options={}){
    return result;
  };
  const free=()=>{if(show)scene.remove(group);w.free()};
- return {w,origin,group,body,hull,load,treads,flanges,assembly,sample,sync,advance,direction,steelNames,other,
+ return {w,origin,group,combinedMass,bogies,body,hull,load,treads,flanges,assembly,sample,sync,advance,direction,steelNames,other,
    last:()=>last,criticalContacts,substeps,free};
 }
