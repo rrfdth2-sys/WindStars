@@ -11,7 +11,7 @@ export const design = Object.freeze({
   seatId: "p-proxy-cart/seat-rim-front",
   seatX: 0.89,
   seatTop: 0.663,
-  hipRise: 0.15,
+  hipRise: 0.1292,
   platformId: "p-service-walkway",
   walkZ: -1.24,
   walkHalfWidth: 0.59,
@@ -227,7 +227,21 @@ export function startRider(rig, cfg) {
       )
     );
   }
-  let sensorError = 0;
+  let sensorError = 0,
+    inertiaM = 0,
+    lastV = 0;
+  function treadImpulses() {
+    return a.treads.map((t) => {
+      let n = 0;
+      for (const rail of a.rails) {
+        w.contactPair(t, rail, (m) => {
+          for (let i = 0; i < m.numContacts(); i++)
+            n += Math.max(0, m.contactImpulse(i));
+        });
+      }
+      return n;
+    });
+  }
   function mount() {
     // The existing KCC relinquishes contact ownership. A massless query shape on
     // the live chassis occupies the rider's volume (no extra impulse or mass).
@@ -370,6 +384,17 @@ export function startRider(rig, cfg) {
       emergency,
     });
     now = observe();
+    // A bounded inertial camera response derived from measured chassis acceleration only.
+    const v = chassis.linvel().x;
+    inertiaM = T.MathUtils.damp(
+      inertiaM,
+      occupant
+        ? T.MathUtils.clamp(((lastV - v) * 0.005) / dt, -0.016, 0.016)
+        : 0,
+      11,
+      dt,
+    );
+    lastV = v;
     const shafts = readShafts();
     brakeTicks =
       shafts.power.seat[0] &&
@@ -416,6 +441,7 @@ export function startRider(rig, cfg) {
       q,
       cart,
       point,
+      inertiaM,
       yaw: role === "walk" ? walkingYaw : -Math.PI / 2,
       action,
       role,
@@ -434,6 +460,7 @@ export function startRider(rig, cfg) {
       emergency,
       rest,
       brakeTicks,
+      inertiaM,
       parked: parked(now),
       near:
         now.walk
@@ -451,6 +478,7 @@ export function startRider(rig, cfg) {
       totalMass: chassis.mass(),
       kcc: p.body.isEnabled() && p.capsule.isEnabled(),
       sensor: !!occupant?.isSensor(),
+      impulses: treadImpulses(),
       sensorError,
       ground: p.grounded,
       detents: Object.fromEntries(

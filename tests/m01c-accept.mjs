@@ -60,6 +60,50 @@ try {
       const v = hero.root.position.clone();
       const hip = hero.bone("pelvis").getWorldPosition(v.clone());
       const l = lab.cart.worldToLocal(hip);
+      const skin = hero.actor.getObjectByName("Liora");
+      const bones = {},
+        pt = v.clone(),
+        matrix = lab.cart.matrixWorld
+          .clone()
+          .invert()
+          .multiply(skin.matrixWorld);
+      let depth = 0,
+        hits = 0,
+        loadGap = Infinity;
+      for (let i = 0; i < skin.geometry.attributes.position.count; i++) {
+        skin.getVertexPosition(i, pt).applyMatrix4(matrix);
+        const d = Math.max(
+          Math.min(
+            1.02 - Math.abs(pt.x),
+            0.25 - Math.abs(pt.y - 0.413),
+            0.515 - Math.abs(pt.z),
+          ),
+          Math.min(
+            1.2 - Math.abs(pt.x),
+            0.34 - Math.abs(pt.y + 0.16),
+            0.62 - Math.abs(pt.z),
+          ),
+        );
+        if (Math.abs(pt.x) < 1.02 && Math.abs(pt.z) < 0.515)
+          loadGap = Math.min(loadGap, pt.y - 0.663);
+        if (d > 0.002) {
+          const j = skin.geometry.attributes.skinWeight.getX(i) > 0.5 ? 0 : 1;
+          const name =
+            skin.skeleton.bones[
+              skin.geometry.attributes.skinIndex.getComponent(i, j)
+            ]?.name;
+          bones[name] = (bones[name] ?? 0) + 1;
+          hits++;
+          depth = Math.max(depth, d);
+        }
+      }
+      const clipping = {
+        vertices: skin.geometry.attributes.position.count,
+        hits,
+        depth,
+        bones,
+        loadGap,
+      };
       renderer.getContext().finish();
       return {
         tick: s.row.tick,
@@ -68,17 +112,21 @@ try {
         position: s.s,
         speed: s.speed,
         localHip: l.toArray(),
+        clipping,
         ...s.frame,
       };
     });
     const png = join(path, name + ".png");
     await page.screenshot({ path: png });
     if (frame.role !== "walk") {
+      console.log("sample", name, JSON.stringify(frame.clipping));
+      assert.equal(frame.clipping.hits, 0);
+      assert(Math.abs(frame.clipping.loadGap) < 0.001);
       assert(frame.seatError < 0.0001);
       assert(
         Math.hypot(
           frame.localHip[0] - 0.89,
-          frame.localHip[1] - 0.813,
+          frame.localHip[1] - 0.7922,
           frame.localHip[2],
         ) < 0.0001,
       );
@@ -88,6 +136,7 @@ try {
   async function boot() {
     await page.goto(entry);
     await ready(page);
+    assert(!(await page.locator("#touch").isVisible()));
     await page.evaluate(() => {
       const { riderLab: lab, p, phys } = debug;
       window.initial = JSON.stringify([
@@ -96,41 +145,49 @@ try {
         phys.body.translation(),
       ]);
       const rows = (window.rideRows = []);
+      const original = lab.step;
+      lab.step = () => {
+        original();
+        const s = lab.inspect(),
+          r = s.row;
+        rows.push({
+          tick: r.tick,
+          role: s.role,
+          s: s.s,
+          v: s.speed,
+          phase: r.phase,
+          mode: r.mode,
+          permitted: r.grant?.direction,
+          gear: s.detents.gear,
+          brake: s.detents.brake,
+          target: r.grant?.targetSpeedMps,
+          delta: r.delta,
+          grant: r.grant?.moveGrantM,
+          stop: r.grant?.stopReason,
+          acceptedPower: r.acceptedPower,
+          fault: r.gFault,
+          emergency: r.emergency,
+          support: s.support,
+          cameraResponseM: s.inertiaM,
+          impulses: s.impulses,
+          error: r.unintended,
+          seatError: s.sensorError,
+          ground: s.ground,
+          emergencyBrake: r.mode === "bypass-emergency",
+          net: r.net,
+          movingPower: r.mode === "signed-measured-power",
+          reason: s.reason,
+          contact: s.kcc,
+          occupant: s.sensor,
+          mass: s.totalMass,
+          stepMs: s.stepMs,
+        });
+      };
       window.rideRun = (n, stop) => {
         while (n-- > 0) {
           debug.simulate(1 / 60);
           const s = lab.inspect(),
             r = s.row;
-          rows.push({
-            tick: r.tick,
-            role: s.role,
-            s: s.s,
-            v: s.speed,
-            phase: r.phase,
-            mode: r.mode,
-            permitted: r.grant?.direction,
-            gear: s.detents.gear,
-            brake: s.detents.brake,
-            target: r.grant?.targetSpeedMps,
-            delta: r.delta,
-            grant: r.grant?.moveGrantM,
-            stop: r.grant?.stopReason,
-            acceptedPower: r.acceptedPower,
-            fault: r.gFault,
-            emergency: r.emergency,
-            support: s.support,
-            error: r.unintended,
-            seatError: s.sensorError,
-            ground: s.ground,
-            emergencyBrake: r.mode === "bypass-emergency",
-            net: r.net,
-            movingPower: r.mode === "signed-measured-power",
-            reason: s.reason,
-            contact: s.kcc,
-            occupant: s.sensor,
-            mass: s.totalMass,
-            stepMs: s.stepMs,
-          });
           if (
             (stop === "fast" && s.speed >= 1.35) ||
             (stop === "far" && s.parked && s.station === "p-approach-marker") ||
@@ -218,6 +275,16 @@ try {
     writeFileSync(raw, JSON.stringify(rows) + "\n");
     assert(ok);
     assert.equal(errors.length, 0);
+    assert(rows.every((r, i) => r.tick === rows[0].tick + i));
+    assert(
+      rows.every(
+        (r) =>
+          r.impulses.length === 4 &&
+          r.impulses.every((f) => f > 0) &&
+          Math.abs(r.cameraResponseM) <= 0.016,
+      ),
+    );
+    assert(rows.some((r) => Math.abs(r.cameraResponseM) > 0.005));
     assert(
       rows.every(
         (r) =>
@@ -276,6 +343,12 @@ try {
       rawSHA: sha(raw),
       allSampledFourTreads: true,
       nominalMassKg: 280,
+      maxCameraResponseM: Math.max(
+        ...rows.map((r) => Math.abs(r.cameraResponseM)),
+      ),
+      perTreadMinImpulseNs: rows[0].impulses.map((_, i) =>
+        Math.min(...rows.map((r) => r.impulses[i])),
+      ),
       VmaxMps: Math.max(...rows.map((r) => r.v)),
       maxSensorErrorM: Math.max(...rows.map((r) => r.seatError)),
       switchTick: transitions[0]?.tick ?? null,
@@ -323,6 +396,106 @@ try {
     rejectedExitMps: unsafe.speed,
     walkAwayM: foot.walk[0] - away.walk[0],
   });
+  await boot();
+  const approachDriver = await approach();
+  const driver = await tap("drive");
+  assert.equal(driver.role, "driving");
+  assert.equal((await tap("reverse")).reason, "UNSAFE_REVERSE");
+  await tap("power");
+  const before = await run(225, "fast");
+  assert(before.speed >= 1.35);
+  const reverseRefusal = await tap("reverse");
+  assert.equal(reverseRefusal.reason, "UNSAFE_REVERSE");
+  const free = await tap("neutral");
+  assert.equal(free.row.mode, "unpowered-coast");
+  assert(free.speed < reverseRefusal.speed + 0.2);
+  const start = await tap("service");
+  assert(!start.power);
+  const middle = await run(40, "progressive");
+  assert(middle.row.engagement > 0 && middle.row.engagement < 1);
+  await frame("service");
+  const braked = await run(146);
+  assert(
+    !braked.station &&
+      braked.rest === 12 &&
+      braked.brakeTicks === 3 &&
+      braked.speed <= 0.001,
+  );
+  const denied = await tap("exit");
+  assert.equal(denied.reason, "UNSAFE_EXIT");
+  await tap("power");
+  const far = await run(565, "far");
+  assert(far.parked && far.station === "p-approach-marker");
+  const requested = await tap("reverse");
+  assert(requested.reverse && !requested.reason);
+  assert.equal((await key("KeyW")).reason, "WAIT_REVERSE");
+  const reverse = await run(240, "reverse");
+  assert.equal(reverse.row.phase, "returning");
+  assert(reverse.detents.gear[1]);
+  const startReturn = await tap("power");
+  assert(!startReturn.service && startReturn.power);
+  const home2 = await run(635, "home");
+  assert(home2.parked && home2.row.phase === "returned");
+  const barrier = async (active) =>
+    page.evaluate((active) => {
+      const { physics, inspect } = debug.riderLab;
+      if (active) {
+        const [x, y, z] = inspect().stand;
+        window.testObstruction = physics.box(x, y, z, 0.56, 1.5, 0.55);
+      } else physics.world.removeCollider(testObstruction, false);
+      physics.world.updateSceneQueries();
+    }, active);
+  await barrier(true);
+  const blocked = await tap("exit");
+  assert.equal(blocked.reason, "BLOCKED_EXIT");
+  assert(!blocked.kcc && blocked.sensor);
+  await barrier(false);
+  const off2 = await tap("exit");
+  assert.equal(off2.role, "walk");
+  await run(5);
+  const manualDrive = await finish("manual-drive", {
+    approach: approachDriver,
+    deniedDirection: reverseRefusal.reason,
+    coast: free.row.mode,
+    serviceSpeed: start.speed,
+    travelFraction: middle.row.engagement,
+    serviceStopM: braked.s,
+    offStationExit: denied.reason,
+    obstructedExit: blocked.reason,
+    farM: far.s,
+  });
+  await boot();
+  const approachStop = await approach();
+  await tap("drive");
+  await tap("power");
+  await run(210, "fast");
+  const warn = await tap("emergency");
+  assert(warn.emergency && warn.row.mode === "bypass-emergency");
+  const premature = await tap("exit");
+  assert.equal(premature.reason, "UNSAFE_EXIT");
+  assert(premature.sensor);
+  const restart = await key("KeyW");
+  assert.equal(restart.reason, "STOP_LATCHED");
+  assert.equal(restart.row.mode, "bypass-emergency");
+  const stopped = await run(320, "emergency");
+  assert(stopped.rest === 12 && !stopped.station && stopped.speed <= 0.001);
+  await frame("emergency-stopped");
+  const walking = await tap("exit");
+  assert(walking.kcc && !walking.sensor && walking.emergency);
+  const reentry = await key("KeyF");
+  assert.equal(reentry.reason, "NOT_PARKED");
+  const emergency = await finish("emergency", {
+    approach: approachStop,
+    emergencyAt: warn.row.s,
+    emergencySpeed: warn.row.speed,
+    locked: restart.reason,
+    exitInMotion: premature.reason,
+    emergencyStopM: stopped.s,
+    brakingDistanceM: stopped.s - warn.row.s,
+    toRestTicks: stopped.row.tick - warn.row.tick,
+    confirmedRestSamples: stopped.rest,
+    attemptToReboard: reentry.reason,
+  });
   const result = {
     scope:
       "WindStars DEV URL / isolated game, fixed tick replay / actual Rapier, Three, Liora, HTML touch & keyboard",
@@ -341,6 +514,8 @@ try {
       ].map((p) => [p, sha(p)]),
     ),
     automatic,
+    manualDrive,
+    emergency,
     frames: hist,
     errors,
   };

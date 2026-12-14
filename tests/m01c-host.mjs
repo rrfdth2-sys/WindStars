@@ -2,7 +2,7 @@
 // requestAnimationFrame, fixed-step cadence, actor, renderer and camera.
 import { R, T, Physics, step } from "./m01p-host-deps.ts";
 import { makeStraightBench } from "./m01m-three-shaft-fixture.mjs";
-import { startRider, design } from "./m01c-rider.mjs";
+import { startRider } from "./m01c-rider.mjs";
 
 const cache = new Map();
 export const scratch = {
@@ -23,7 +23,7 @@ function controls(rider) {
   ui.id = "ride-panel";
   ui.innerHTML = `
  <style>
- body #hud,body #touch,body #camera,body #toast{display:none!important}
+ body #hud,html body:not(.hidden) #touch,body #touch,body #camera,body #toast{display:none!important}
  #world{pointer-events:none}
  #ride-panel{position:fixed;inset:0;color:#fff7db;pointer-events:none;font:600 clamp(12px,1.9vw,16px)/1.4 system-ui;display:grid;align-content:space-between;padding:12px max(12px,env(safe-area-inset-left));user-select:none}
  #ride-panel>header,#ride-panel>footer{display:flex;gap:7px;justify-content:space-between;align-items:flex-start}
@@ -212,23 +212,31 @@ function poseOverlay(hero) {
   const edits = [];
   function turn(name, x, y = 0, z = 0) {
     const b = hero.bone(name);
-    edits.push([b, b.quaternion.clone()]);
+    edits.push([b, b.quaternion.clone(), b.scale.clone()]);
     b.rotation.set(x, y, z);
   }
   return {
     restore() {
-      for (const [b, q] of edits) b.quaternion.copy(q);
+      for (const [b, q, scale] of edits) {
+        b.quaternion.copy(q);
+        b.scale.copy(scale);
+      }
       edits.length = 0;
     },
     sit(driving) {
       turn("pelvis", 0);
       turn("chest", driving ? -0.16 : -0.06);
       turn("tail", -1.02, -0.21);
-      turn("hem", 0.27);
+      turn("tips", -0.65, 0.08);
+      // Liora has one skirt joint. Redistribute its trailing edge onto the lap
+      // only while seated; never scale the pelvis/body or modify the asset.
+      turn("hem", 0.055);
+      hero.bone("hem").scale.y = 0.34;
       for (const side of [-1, 1]) {
         turn("thigh" + side, 1.52, 0, side * 0.055);
         turn("calf" + side, -1.43);
         turn("foot" + side, -0.09);
+        turn("ribbon" + side, -1.03, 0, side * 0.06);
         turn("arm" + side, driving ? 0.63 : 0.4, 0, side * 0.13);
         turn("fore" + side, driving ? 0.83 : 0.91);
       }
@@ -309,7 +317,7 @@ export async function prepare({ hero, renderer, scene, camera }) {
       const factor =
         Math.max(1, 1.36 / camera.aspect) * (sitting ? 1.12 : 1.24);
       camera.position.set(
-        focus.x + 2.3 * factor,
+        focus.x + 2.3 * factor + view.inertiaM,
         focus.y + 1.7 * factor,
         focus.z + 5.35 * factor,
       );
@@ -319,6 +327,7 @@ export async function prepare({ hero, renderer, scene, camera }) {
       renderer.render(scene, camera);
       frame = {
         alpha,
+        cameraResponseM: view.inertiaM,
         cart: cart.toArray(),
         anchor: point.toArray(),
         seatError: sitting
