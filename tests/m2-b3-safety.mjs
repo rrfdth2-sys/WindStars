@@ -136,6 +136,29 @@ function negative(host,models,scene,kind,deepSolve=false){
  }finally{a.free()}
 }
 
+// Examine real contact pairs when an actuator refuses a stroke. Report
+// instantaneous readings, including end-gap and impulse; no physics writes.
+function failurePairs(a){
+ const entries=[],map=new Map(),pairs=[];
+ for(const n of a.assembly.parts.values())for(const [j,c] of n.cols.entries()){
+   if(!c.isValid())continue;
+   const part={c,index:entries.length,name:n.id+":"+j,moving:!!n.motion};
+   entries.push(part);map.set(c.handle,part);
+ }
+ for(const x of entries)a.w.contactPairsWith(x.c,b=>{
+    const y=map.get(b.handle);if(!y||x.index>=y.index||(!x.moving&&!y.moving))return;
+    a.w.contactPair(x.c,b,(m,rev)=>{
+      for(let i=0;i<m.numContacts();i++){
+        const force=m.contactImpulse(i);if(force<=0)continue;
+        const p=m.normal();
+        pairs.push({a:x.name,b:y.name,impulseNs:force,gapM:m.contactDist(i),
+          normal:[p.x,p.y,p.z].map(v=>rev?-v:v)});
+      }
+    });
+ });
+ return pairs.sort((a,b)=>b.impulseNs-a.impulseNs).slice(0,10);
+}
+
 function fullStroke(host,models,scene,render,deepSolve=false){
  const a=makeRig(host,models,scene,{layout:oneAssembly,localFrame:true,substeps:6,deepSolve, show:!!render}),tr=a.assembly;
  try{
@@ -150,10 +173,11 @@ function fullStroke(host,models,scene,render,deepSolve=false){
      const tchain=chain(a);
      const target=lap%2?"main":"branch";
      check(tr.request(target),"throw refused "+lap);
-     let mid,unlocked=0,arrived=0,maxError=0,early=0;
+     let failure=null,mid,unlocked=0,arrived=0,maxError=0,early=0;
      const prior=tr.sensors(),minima={...prior.p},maxima={...prior.p};
      for(let k=1;k<=130;k++){
        actual(a,tchain.observe);const t=tr.sensors();
+       if(!failure&&tr.state().trip)failure={k,position:t.p,pairs:failurePairs(a)};
        check(tr.sameSet(),"replaced member");
        for(const key of Object.keys(t.p)){
          minima[key]=Math.min(minima[key],t.p[key]);maxima[key]=Math.max(maxima[key],t.p[key]);
@@ -166,7 +190,9 @@ function fullStroke(host,models,scene,render,deepSolve=false){
        if(t.locked===target&&!arrived)arrived=k;
      }
      const final=tr.sensors();
-     check(mid&&arrived&&final.locked===target&&unlocked>0&&!early&&!tr.state().trip,"throw failed "+lap);
+     check(mid&&arrived&&final.locked===target&&unlocked>0&&!early&&!tr.state().trip,
+       "throw failed: "+JSON.stringify({failure,lap,target,unlocked,arrived,mid,early,maxError,
+         bounds:{minima,maxima},final:snapshot(final),speed:final.speed,state:tr.state()}));
      for(const key of Object.keys(minima))check(minima[key]<.005&&maxima[key]>.995,"incomplete "+key);
      for(const [name,ns] of Object.entries(tchain.ns))if(name!=="locking_pin")check(ns>0,"unloaded chain "+name);
      cycles.push({target,rodContactNs:tchain.ns,firstLockedTick:arrived,pinWithdrawnTicks:unlocked,maxFollowerDelta:maxError,

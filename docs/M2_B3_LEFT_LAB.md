@@ -327,3 +327,16 @@ stationary throw suite but failed at **zero-based lap 3** before a rolling
 run. The standalone non-rendered stroke diagnostic did not reproduce it.
 Do not use that diagnostic as a pass, change the tolerances or replace
 one physical gate with another. See `checks/m2/b3-guard-preflight-07.json`.
+
+### Fourth-stroke contact witness
+
+Repeat the identical Chromium stationary suite with the paired manifold
+collector enabled. In two new runs the fourth movement was refused at
+tick 60 (rod travel ≈35%). The largest nonzero opposing impulse was
+2.85793 N·s between diverging blade span 10 and tie 04, almost horizontal
+(normal −1, 0, 0.00057), with only 0.057 mm reported penetration. The
+opposing linkage contacts measured approximately 0.203 N·s each. See
+`checks/m2/b3-guard-stall-09.json`. No turnout drive legs followed that
+failure, and a stalled rod is not an authorization. Next: check the swept
+blade joint against the top corner of the loaded seat, not just its two
+end poses. Keep the solid ties and the same mechanical fault thresholds.
