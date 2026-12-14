@@ -79,6 +79,21 @@ await withBrowser(async(page,context)=>{
      positions.push({y,...publicResult,cold:reloaded});
    }finally{await cold.close();}
  }
+ const depthBeforeSafety=await page.evaluate(()=>{
+   const {world,game,p,simulate,camera}=debug;
+   tick(performance.now()+150);
+   const lower={xyz:p.toArray(),cameraY:camera.position.y,allowed:world.isDryVolumeWorldLab(p)};
+   const escaped=[];
+   for(const [x,y,z] of [[111.5,-17,154.5],[115.5,-19,154.5]]){
+     game.warp(x,y,z,0);
+     const wasAllowed=world.isDryVolumeWorldLab(p);
+     simulate(1/60);
+     escaped.push({wasAllowed,xyz:p.toArray(),layer:world.layer(p)});
+   }
+   return {lower,escaped};
+ });
+ assert(depthBeforeSafety.lower.allowed&&depthBeforeSafety.lower.xyz[1]<-16.95&&depthBeforeSafety.lower.cameraY<0, JSON.stringify(depthBeforeSafety));
+ assert(depthBeforeSafety.escaped.every(s=>!s.wasAllowed&&s.layer==="L0"&&Math.abs(s.xyz[0])<.02&&Math.abs(s.xyz[2]-115)<.02),JSON.stringify(depthBeforeSafety));
  const ordinary=await context.newPage();
  let off;
  try{
@@ -95,7 +110,7 @@ await withBrowser(async(page,context)=>{
    assert.equal(off.layer,"L0");assert(!off.region.includes("p3-generated")&&!off.shell&&!off.hasDedicatedSlot);
    assert.deepEqual(off.restoreLab,[true,true]);assert(Array.isArray(off.legacyRestored));
  }finally{await ordinary.close();}
- const evidence={scope:"dev-only default-off native WorldCore and existing SaveBook; exact generated closed dry shells; separate namespaced trial storage; no network intercept",positions,off};
+ const evidence={scope:"dev-only default-off native WorldCore and existing SaveBook; exact generated closed dry shells; separate namespaced trial storage; no network intercept",positions,depthBeforeSafety,off};
  console.log(JSON.stringify(evidence,null,2));
  if(process.argv[2])writeFileSync(process.argv[2],JSON.stringify(evidence,null,2)+"\n");
 },{viewport:{width:760,height:420},isMobile:false,hasTouch:false});
