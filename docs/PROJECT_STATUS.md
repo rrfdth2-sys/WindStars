@@ -2,6 +2,10 @@
 
 ## 最新跨会话交接 · 2026-12-13（优先于下文历史）
 
+### 01:41 巡检：B25 按 F05 继续，M01 保持隔离 · 2026-12-15 UTC+8
+[B25 逐文件与设备门禁](https://github.com/rrfdth2-sys/WindStars/commit/9b527091cad9c3e754a31c839ff50e0ec7e6e7be) 38 件来源已核对、测试白名单不等于发行准入；无 adb/模拟器/KVM/Android 设备，覆盖安装 NOT RUN。F07 [3fb4e2d](https://github.com/rrfdth2-sys/WindStars/commit/3fb4e2d886461f02ca77559f4eba2f298baa86ec) 近区收益不提前推广，完整触屏未过停点；保留 F05。[外踏步隔离对照](https://github.com/rrfdth2-sys/WindStars/commit/ef65e7a0124b9aa4d20ae90ed0833ee5688ac7a4) 修正原始定位误差，不放宽 50 mm 冷启动首帧门禁；接续真实生产与未改 B24 对照。水磨隔离去撞后仍无整机、水流及真机，柜组合掉层保留不带，不签发。
+[M01 A2 P0](https://github.com/rrfdth2-sys/WindStars/commit/90aa2f330ef318243b4044feb9f4846686b3c5ab) 仅脚本文本私有，修改后源和历史输出 UNKNOWN，编译/运行 NOT RUN，反溜位移、防溜施力和实体平台握手未闭合，不合并。[左岔入口](https://github.com/rrfdth2-sys/WindStars/commit/6808af393774d62ba462ff208e11868c549c60a6) 新构型只是把真实失撑推迟 95.7 mm，HOLD。[双头弹性止挡](https://github.com/rrfdth2-sys/WindStars/commit/c1aae89ffec1bd41b1908b314d38d9d6a0b12ebb) 偏载减小，横移/回弹仍超限。原直轨保留，不重复调参，不阻塞溪风村。
+
 ### 00:40 生产候选恢复点 · 2026-12-15 UTC+8
 F05 [4190857](https://github.com/rrfdth2-sys/WindStars/commit/4190857bbff8c97d56f05f3bc74bb2abba9ef8df) 固定原运行源 `49de70a`，真实生产触控、地图无扰动快速复测、田桥与双屋冷启；[B25 独立 852a534](https://github.com/rrfdth2-sys/WindStars/commit/852a534c85eeaccf4b0b498735b5eea0bec652d2) 已验 v2 合成档 B24→候选→B24、实际设置构建号及 13 个拒绝门禁。签名未授权，无村庄 APK，无 Android 设备/覆盖安装实测。F05 仍原区加载 38 件村庄资源，准入也仅私有白名单。独立近区加载 [F06c 54ab64c](https://github.com/rrfdth2-sys/WindStars/commit/54ab64cf6381081157f432ff4714d8941df0900b) 旧区资源 38→0、碰撞 932→814，但软件帧时更长，分段证据不当作完整联合，不替换 F05。待整线、状态连续、性能边界与可发行资源处置。柜掉层首轮 HOLD；[磨坊](https://github.com/rrfdth2-sys/WindStars/commit/bf879fd37d9d1af71020440ad66f8aacc13d280c) 隔离扫掠不再挡轮，真实地基、齿轮、水和真机未验，B25 不带；G14 干槽及清单有效。
 M01 [严格停车 143146a](https://github.com/rrfdth2-sys/WindStars/commit/143146ae95de2bfda3ec2fb6074c9ceaa4a47e6c) 35/35 实体或联锁拒绝，首失撑制停实测，正常过岔 HOLD 新 Claude A2 未核实。独立止挡 D 从 `372ea516` 单批对照，不变动 F、A 或 C。00:06 审计未覆盖改动；云盘只清历史确证重复缓存，保留原源码、原测试、签名和存档。
