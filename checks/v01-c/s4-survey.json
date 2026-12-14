@@ -1,0 +1,155 @@
+{
+  "test": "tests/v01-c-s4-survey.mjs",
+  "game": "B24 9f32f9c7f71ad661cac8a64403fdf3426cf46636",
+  "networkSha256": "dca81a69fa45d53a88fb84bbce6f513057aa1eafb0f8aecf7403854f577c8811",
+  "mode": "Chromium /, real S4 parameterized field sampled at t=0s; no W11",
+  "result": "PASS",
+  "bounds": [
+    -260,
+    -260,
+    260,
+    260
+  ],
+  "ids": [
+    {
+      "id": "ravine",
+      "layer": "L0",
+      "kind": "river",
+      "next": "moon-lake"
+    },
+    {
+      "id": "moon-lake",
+      "layer": "L0",
+      "kind": "lake",
+      "next": null
+    }
+  ],
+  "east": [
+    {
+      "x": 248,
+      "z": 15.078,
+      "inS4Bounds": true,
+      "id": "ravine",
+      "surface_m": 0,
+      "bed_m": -2.45,
+      "depth_m": 2.45,
+      "vx_ms": -1.154719,
+      "vz_ms": 0.110564
+    },
+    {
+      "x": 252,
+      "z": 15.019,
+      "inS4Bounds": true,
+      "id": "ravine",
+      "surface_m": 0,
+      "bed_m": -2.45,
+      "depth_m": 2.45,
+      "vx_ms": -1.157128,
+      "vz_ms": -0.081578
+    },
+    {
+      "x": 256,
+      "z": 15.301,
+      "inS4Bounds": true,
+      "id": "ravine",
+      "surface_m": 0,
+      "bed_m": -2.45,
+      "depth_m": 2.45,
+      "vx_ms": -1.157128,
+      "vz_ms": -0.081578
+    },
+    {
+      "x": 260,
+      "z": 15.301,
+      "inS4Bounds": true,
+      "id": "ravine",
+      "surface_m": 0,
+      "bed_m": -2.45,
+      "depth_m": 2.45,
+      "vx_ms": -1.157629,
+      "vz_ms": -0.081613
+    },
+    {
+      "x": 266,
+      "z": 15.301,
+      "inS4Bounds": false,
+      "id": "ravine",
+      "surface_m": 0,
+      "bed_m": -2.45,
+      "depth_m": 2.45,
+      "vx_ms": -1.156728,
+      "vz_ms": -0.081549
+    },
+    {
+      "x": 267,
+      "z": 15.301,
+      "inS4Bounds": false,
+      "id": null,
+      "surface_m": null,
+      "bed_m": null,
+      "depth_m": null,
+      "vx_ms": null,
+      "vz_ms": null
+    }
+  ],
+  "mouth": [
+    {
+      "x": 53,
+      "z": -4.034,
+      "inS4Bounds": true,
+      "id": "ravine",
+      "surface_m": 0,
+      "bed_m": -9,
+      "depth_m": 9,
+      "vx_ms": -0.12288,
+      "vz_ms": -0.106181
+    },
+    {
+      "x": 51,
+      "z": -5,
+      "inS4Bounds": true,
+      "id": "ravine",
+      "surface_m": 0,
+      "bed_m": -9,
+      "depth_m": 9,
+      "vx_ms": -0.122684,
+      "vz_ms": -0.106012
+    },
+    {
+      "x": 33,
+      "z": -8,
+      "inS4Bounds": true,
+      "id": "moon-lake",
+      "surface_m": 0,
+      "bed_m": -9,
+      "depth_m": 9,
+      "vx_ms": -0.069453,
+      "vz_ms": -0.017367
+    },
+    {
+      "x": 0,
+      "z": 0,
+      "inS4Bounds": true,
+      "id": "moon-lake",
+      "surface_m": 0,
+      "bed_m": -9,
+      "depth_m": 9,
+      "vx_ms": -0.02,
+      "vz_ms": 0.0514
+    }
+  ],
+  "centerline": {
+    "stations": 48,
+    "inRiver": 48,
+    "westward": 48,
+    "surfaces_m": [
+      0
+    ],
+    "bedSegments": {
+      "flat": 46,
+      "down": 1,
+      "up": 0
+    }
+  },
+  "claimLimits": "Bounds do not imply ground coverage. Edge-cap probes are not surveyed terrain. No seam, new hydrology or player traversal asserted."
+}
