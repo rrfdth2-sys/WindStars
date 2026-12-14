@@ -7,6 +7,7 @@ import type { District } from "../../src/cartography/region";
 import { geology } from "./geology";
 import { parseProject } from "./validate";
 import { waterReview } from "./water-review";
+import { compileTributary } from "./tributary";
 import { sculpt } from "./terrain";
 import { distribute } from "./scatter";
 import { inspectArea } from "./check";
@@ -89,7 +90,10 @@ function buildArea(a: Area):{
     title: a.title,
     start: a.start,
     field: terrain.field,
-    ...(a.exterior ? { exterior: { version: a.exterior.version, ring: a.exterior.ring, seam: a.exterior.seam } } : {}),
+    ...(a.exterior ? { exterior: {
+      version: a.exterior.version, ring: a.exterior.ring, seam: a.exterior.seam,
+      ...(a.exterior.s4 ? { tributary: compileTributary(a.exterior, terrain.field) } : {}),
+    } } : {}),
     features,
     ways,
     structures,

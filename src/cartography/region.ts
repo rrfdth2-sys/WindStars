@@ -50,7 +50,10 @@ export type Atmosphere = {
   lights: Light[];
 };
 export type District = {
-  exterior?: import("./exterior").Exterior;
+  exterior?: import("./exterior").Exterior & {
+    /** Trial-only terrain survey, NOT API-1 content-pack water. */
+    tributary?: import("./water/tributary").Tributary;
+  };
   caveStudy?: import("./geology").Study;
   id: string;
   title: string;

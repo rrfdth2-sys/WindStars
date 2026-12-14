@@ -34,6 +34,7 @@ export type ExteriorDesign = Exterior & {
   };
   /** Optional excavation controls only. S4 owns all runtime water. */
   channel?: Channel;
+  s4?: import("../../src/cartography/water/tributary").TributarySettings;
 };
 
 function fields(obj: object, required: string, optional = "") {
@@ -65,7 +66,13 @@ function intersects(a: XZ, b: XZ, c: XZ, d: XZ) {
   );
 }
 export function validateExterior(e: ExteriorDesign, b: Bounds) {
-  fields(e, "version ring seam relief", "channel");
+  fields(e, "version ring seam relief", "channel s4");
+  if (e.s4 !== undefined) {
+    fields(e.s4, "version source title");
+    check(!!e.channel && e.s4.version === 1 && e.s4.source === "spring" &&
+      typeof e.s4.title === "string" && e.s4.title.trim().length > 0 &&
+      e.s4.title.length <= 40, "缺少试走水道、泉源或有效名称");
+  }
   const { ring: r, seam: s, relief: q } = e;
   const valid = (p: XZ) =>
     Array.isArray(p) && p.length === 2 && p.every(Number.isInteger);
