@@ -1,6 +1,6 @@
 import * as T from "three";
 import type {Physics} from "../physics";
-import {offsetAt,walkingBand,type Fitting,type Study} from "./geology";
+import {offsetAt,walkingBand,isWestRaisedHeaderRecord,type Fitting,type Study} from "./geology";
 import {cellAt} from "./cells";
 
 type XYZ=[number,number,number];
@@ -27,7 +27,7 @@ export function mountMinersLoopShoring(scene:T.Scene,shell:T.Mesh,phys:Physics,p
  const stock=[ground,shell];stock.forEach(m=>m.updateWorldMatrix(true,false));
  phys.world.updateSceneQueries();
  const pos:number[]=[],indices:number[]=[],colors:number[]=[],traits:number[]=[],bleed:number[]=[];
- const bearing:{id:string;sides:{side:number;foot:XYZ;footDelta:number;wall:XYZ[];roof:XYZ[];roofDelta:number}[]}[]=[];
+ const bearing:{id:string;sides:{side:number;foot:XYZ;footDelta:number;wall:XYZ[];roof:XYZ[];roofDelta:number}[];profile?:{span:number;stations:number;maxFitM:number;minHeadroomM:number;depthM:[number,number]}}[]=[];
  const held:{id:string;reason:string}[]=[];
  const wheelup=new T.Vector3(0,1,0);
  const need=(b:boolean,c:string)=>{if(!b)throw Error(c);};
@@ -104,6 +104,7 @@ export function mountMinersLoopShoring(scene:T.Scene,shell:T.Mesh,phys:Physics,p
     need(Math.min(...low.map(p=>p[1]))>=base+walkingBand+.035,"corbel-height");
     add([...low,...upper],0x9a6446,5.2);
 
+    if(!isWestRaisedHeaderRecord(f)){
     // The replacement does not shift the old crosshead: a separate
     // fitted packer stands on that actual timber and meets the native roof
     // at all four corners, over the inward end (not outside at a void).
@@ -114,8 +115,84 @@ export function mountMinersLoopShoring(scene:T.Scene,shell:T.Mesh,phys:Physics,p
     const top=roofs.map(({at:[x,y,z]})=>[x,y+.032,z] as XYZ);
     add([...bottom,...top],0x9c6546,5.25);
     sides.push({side,foot:foot.at,footDelta:foot.delta,wall,roof:roofs.map(q=>q.at),roofDelta:Math.max(...roofs.map(q=>q.delta))});
+    }else sides.push({side,foot:foot.at,footDelta:foot.delta,wall,roof:[] as XYZ[],roofDelta:0});
    }
-   bearing.push({id:f.id,sides});
+   if(!isWestRaisedHeaderRecord(f)){bearing.push({id:f.id,sides});continue;}
+   // Fit the actual header near the roof rather than span a deep void with infill.
+   const az=lip+.20, width=.218, crown=3.294, inset=.010, timberDepth=.356;
+   const count=Math.ceil(2*az/.075), rows:XYZ[][]=[];
+   let maxDelta=0,minDepth=Infinity,maxDepth=0,maxFit=0;
+   const measure=(a:number,u:number)=>{
+    const q=hit(point(u,a,3.54),wheelup,2.9,n=>n.y<-.25,"collar-roof");
+    const d=q.at[1]-base-crown;
+    need(d>.32&&d<2.65,"collar-envelope");
+    maxDelta=Math.max(maxDelta,q.delta);minDepth=Math.min(minDepth,d);maxDepth=Math.max(maxDepth,d);
+    return q.at;
+   };
+   for(let i=0;i<=count;i++){
+    const a=-az+2*az*i/count;
+    rows.push([-width,0,width].map(u=>measure(a,u)));
+   }
+   for(let i=0;i<count;i++)for(let j=0;j<2;j++){
+    const a=-az+2*az*(i+.5)/count,u=(j-.5)*width;
+    // Sample both triangle centroids, not just vertices that generated the mesh.
+    for (const [dx,dz,verts] of [
+     [-1/6,1/6,[rows[i][j],rows[i][j+1],rows[i+1][j+1]]],
+     [1/6,-1/6,[rows[i][j],rows[i+1][j+1],rows[i+1][j]]],
+    ] as const) {
+     const q=measure(a+dx*2*az/count,u+dz*width);
+     const err=Math.abs(q[1]-(verts[0][1]+verts[1][1]+verts[2][1])/3-inset);
+     maxFit=Math.max(maxFit,err);
+    }
+   }
+   need(maxFit<=.09,"collar-roof-fit");
+   function patch(poly:XYZ[],tint:number,reverse:boolean){
+    const start=pos.length/3, rgb=new T.Color(tint).toArray();
+    for(const pt of poly){pos.push(...pt);colors.push(...rgb);traits.push(5.15,.83);bleed.push(0,0,0);}
+    if(reverse)indices.push(start,start+2,start+1,start,start+3,start+2);
+    else indices.push(start,start+1,start+2,start,start+2,start+3);
+   }
+   const xy=(q:XYZ,h:number)=>[q[0],h,q[2]] as XYZ;
+   const roof=(q:XYZ)=>xy(q,q[1]+inset), soffit=(q:XYZ)=>xy(q,q[1]+inset-timberDepth);
+   const board=[0xa3724f,0xa97551,0xb5835a];
+   for(let i=0;i<count;i++){
+    const p=rows[i], q=rows[i+1];
+    for(let j=0;j<2;j++){
+     const quad=[p[j],p[j+1],q[j+1],q[j]];
+     patch(quad.map(roof),board[2],true);
+     patch(quad.map(soffit),board[0],false);
+    }
+    for(const j of [0,2])for(let z=0;z<board.length;z++){
+     const Y=(k:XYZ,l:number)=>xy(k,k[1]+inset-timberDepth+timberDepth*l/board.length);
+     patch([Y(p[j],z),Y(q[j],z),Y(q[j],z+1),Y(p[j],z+1)],board[z],j===2);
+    }
+   }
+   for(const i of [0,count])for(const j of [0,1]){
+    const a=rows[i][j],b=rows[i][j+1];
+    patch([soffit(a),soffit(b),roof(b),roof(a)],board[0],i===0);
+   }
+   // Seated end jambs transfer the load to the previously certified
+   // corbels and wall-backed foundations. The cheek goes under the heel
+   // and stops before the central walking envelope.
+   for(const side of [-1,1]){
+    const seat=side*(lip-.13), jambWidth=.207;
+    const corners=[[-.196,-jambWidth],[.196,-jambWidth],[.196,jambWidth],[-.196,jambWidth]];
+    const lower=corners.map(([u,a])=>point(u,seat+a,2.495));
+    const upper=corners.map(([u,a])=>{const q=measure(seat+a,u);return xy(q,q[1]+inset-timberDepth+.041);});
+    add([...lower,...upper],0x956140,5.15);
+    // Short upper knee, with both ends penetrating the other timber.
+    const kneeHalf=.122, end=[seat-side*.02,seat-side*.68], y=[3.11,measure(end[1],0)[1]-base-timberDepth+.025];
+    const lowerKnee=[[-kneeHalf,0],[kneeHalf,0],[kneeHalf,1],[-kneeHalf,1]].map(([u,i])=>point(u,end[i],y[i]-.10));
+    const upperKnee=[[-kneeHalf,0],[kneeHalf,0],[kneeHalf,1],[-kneeHalf,1]].map(([u,i])=>point(u,end[i],y[i]+.10));
+    add([...lowerKnee,...upperKnee],0xa5704b,5.15);
+   }
+
+   for(const [i,side] of sides.entries()){
+    const idx=i===0?[0,1]:[count-1,count];
+    side.roof=idx.flatMap(k=>[rows[k][0],rows[k][2]]);
+    side.roofDelta=maxDelta;
+   }
+   bearing.push({id:f.id,sides,profile?:{span:2*az,stations:count+1,maxFitM:maxFit,minHeadroomM:crown+minDepth+inset-timberDepth,depthM:[timberDepth,timberDepth]}});
   }catch(e){
    pos.length=sizes[0];indices.length=sizes[1];colors.length=sizes[2];traits.length=sizes[3];bleed.length=sizes[4];
    held.push({id:f.id,reason:e instanceof Error?e.message:"unknown-scope"});

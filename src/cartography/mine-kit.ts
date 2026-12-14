@@ -8,7 +8,7 @@ type Writer = {
   ore: (at: P, d: P, r: number, index: number) => void;
 };
 export function fitMine(
-  f: Fitting, base: number, bed: Bed, out: Writer, preserveLegacy = false,
+  f: Fitting, base: number, bed: Bed, out: Writer, preserveLegacy = false, raisedReplacement = false,
 ) {
   const { span } = f;
   function point(u: number, v: number, h: number) {
@@ -84,6 +84,7 @@ export function fitMine(
     const lip = span * 0.5,
       h = 3.04;
     const ruin = bed.preset === "ruins";
+    if (!raisedReplacement) {
     for (const side of [-1, 1]) {
       const a = side * lip;
       course(0, a, h * 0.5, 0.35, 0.31, h, ruin ? iron : timber);
@@ -115,6 +116,7 @@ export function fitMine(
     if (ruin)
       for (const k of [-1, 1])
         course(k * 0.257, 0, h + 0.06, 0.064, 0.62, 0.21, brass);
+    }
     const lit = bed.preset === "abandoned" ? 1 : -1;
     lamp(0, lit * (lip - 0.36), 1.61, lit);
     return;

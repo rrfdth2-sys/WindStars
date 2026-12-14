@@ -1,10 +1,22 @@
 import assert from "node:assert/strict";
 import {readFileSync,writeFileSync} from "node:fs";
-const [stock,next,out]=process.argv.slice(2);
+const [stock,next,out,mode]=process.argv.slice(2);
 assert(stock&&next&&out);
 const a=JSON.parse(readFileSync(stock)),b=JSON.parse(readFileSync(next));
 assert.equal(a.mode,"stock");assert.equal(b.mode,"candidate");assert.equal(a.sha,b.sha);
-assert.deepEqual(a.meshes,b.meshes);assert.deepEqual(a.marks,b.marks);assert.deepEqual(a.lines,b.lines);
+if(mode==="west-raised"){
+ const immutable=Object.keys(a.meshes).filter(k=>k!=="network/geology");
+ assert(immutable.includes("network/rock"));
+ immutable.forEach(k=>assert.deepEqual(a.meshes[k],b.meshes[k]));
+ assert.notDeepEqual(a.meshes["network/geology"],b.meshes["network/geology"]);
+ const refit=b.bearing?.filter(x=>x.profile)??[];
+ assert.equal(refit.length,1);
+ const [{id,profile}]=refit;
+ assert.equal(id,"west-brace");
+ assert(profile.span>=4.8&&profile.stations>=60&&profile.maxFitM<.055);
+ assert(profile.minHeadroomM>=3.30&&profile.depthM.every(d=>d>=.30&&d<=.4));
+}else assert.deepEqual(a.meshes,b.meshes);
+assert.deepEqual(a.marks,b.marks);assert.deepEqual(a.lines,b.lines);
 assert.equal(a.old,"original-miners-loop-slot-untouched");assert.equal(a.old,b.old);
 assert.equal(a.poses.length,b.poses.length);assert.equal(a.pathSamples.length,b.pathSamples.length);
 assert.equal(b.bearing.length,4,JSON.stringify(b.bearing));
@@ -37,7 +49,7 @@ for(let i=0;i<a.pathSamples.length;i++){
 }
 const images=a.images.map((x,i)=>({id:x.id,stock:x.sha,candidate:b.images[i].sha,
  changed:x.sha!==b.images[i].sha}));
-const report={oldFeet,auditedPoseCount:a.poses.length,routePasses:a.pathSamples.length,
+const report={mode:mode??"stock",westRefit:b.bearing.find(x=>x.id==="west-brace")?.profile??null,oldFeet,auditedPoseCount:a.poses.length,routePasses:a.pathSamples.length,
  measuredBearings:b.bearing.map(r=>({id:r.id,feet:r.sides.map(s=>s.foot),roofRays:r.sides.reduce((s,x)=>s+x.roof.length,0),
  maxPhysicalDelta:Math.max(...r.sides.flatMap(s=>[s.footDelta,s.roofDelta]))})),
  collisionTriangles:b.exactColliderInstances[0].faces,lost,altered,pathChanged,images,

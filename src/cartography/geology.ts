@@ -62,3 +62,7 @@ export type Study = {
   // Surveyed clearance cylinders for old columns, lintels and hanging relics.
   keep: [number, number, number][];
 };
+
+export function isWestRaisedHeaderRecord(f:Fitting) {
+ return f.id==="west-brace"&&f.kind==="brace"&&f.along==="z"&&f.span===4.59&&f.at[0]===-122&&f.at[1]===-104.7&&!f.support;
+}

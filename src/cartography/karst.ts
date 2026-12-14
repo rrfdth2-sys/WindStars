@@ -3,7 +3,7 @@
 // module headlessly; no Three.js, DOM, collision world or timers here.
 import { cellAt } from "./cells";
 import { fitMine } from "./mine-kit";
-import { footprintAt, walkingBand } from "./geology";
+import { footprintAt, walkingBand, isWestRaisedHeaderRecord } from "./geology";
 import { wallMount } from "./wall-mount";
 import type { Bed, Study } from "./geology";
 import type { Feature } from "./layout";
@@ -678,7 +678,7 @@ export function shapeRock(plan: Study, models: Feature[] = []) {
         face: (pts, tag, tint) => fixedPatches.face(pts,tag,tint,bed),
         glow: fixedPatches.glaze,
         ore: (at, d, r, i) => fixedPatches.ore(at,d,r,i,bed),
-      }, preserveLegacy);
+      }, preserveLegacy, preserveLegacy && isWestRaisedHeaderRecord(f));
       if (f.kind === "brace") stats.braces++;
       else stats.sidings++;
     }
