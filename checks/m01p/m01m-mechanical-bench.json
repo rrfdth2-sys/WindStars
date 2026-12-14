@@ -1,0 +1,27 @@
+{
+  "mode": "pure command/interlock + modeled actuator; no Rapier, native UI, or actual detent hardware",
+  "manual": {
+    "reversePermitAfterTicks": 42,
+    "gearTravelTicks": 40,
+    "turnoutTravelTicks": 25,
+    "obstructionLatched": true
+  },
+  "auto": {
+    "reversePermitAfterTicks": 42,
+    "gearTravelTicks": 40,
+    "turnoutTravelTicks": 25,
+    "obstructionLatched": true
+  },
+  "refused": [
+    "no grant",
+    "wrong gear grant",
+    "wrong turnout grant",
+    "grant lost while moving",
+    "stale tick",
+    "stuck actuator",
+    "invalid request",
+    "detent lost",
+    "nonfinite measurement"
+  ],
+  "emergencyWithoutGrant": true
+}
