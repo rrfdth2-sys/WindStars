@@ -2,6 +2,11 @@
 
 ## 最新跨会话交接 · 2026-12-13（优先于下文历史）
 
+### B2 原件已锁定；保留旧 A/P 单程实证，等 A2 才统一接口 · 2026-12-14（UTC+8）
+- 用户提供 `WindStars_M01_Transit_B2_PhysicalAssets.zip`（277032 字节，SHA-256 `ee47db4fcd10a55e05c9008e9bc144f98ec4d086c3591fa14c0c8b2465114ee1`），原版本及交付报告保留在用户私有文件中。独立 CRC 与全 [42 个 GLB 哈希/实测索引面数](https://github.com/rrfdth2-sys/WindStars/blob/4407a0ab458e3d20682072ce083e1505af606ca0/checks/m01-rail/transit-b2-original-intake.json) 都与清单一致（21 双，视觉 5272、碰撞 840 三角）。管理侧 42 文件可重复生成的实测独立留存，不把 B2 原始验证器的自报预算/硬编码高差算物理结果。待先修 4m 直轨整板碰撞、两根真实钢轨及实际承托，保持 P 其余 24m 和 280kg 车不变作对照。B2 原车 1.80m / 原台 3m 不能替代合同 2.40m / 4m；道岔尖轨/弧长/碰撞扫掠、LOD 和新长车/平台须继续验证。不计正式准入。
+- 旧 A/P [v1 真实负对照，366d1dd](https://github.com/rrfdth2-sys/WindStars/blob/366d1ddb9d8516cd13589169ed678cad4b1bb956/checks/m01p/coupled-a-v1-flat.json) 留存：宣告到站却仍有 0.508m/s，实际下一步多动约 7.915mm，判 HOLD。[A v2 Node 独立 37/37](https://github.com/rrfdth2-sys/WindStars/blob/97a8313bebf8d8a043be10a355d63b919b3dc17b/checks/m01-rail/transit-a-braking-envelope-independent-37.json)；[v2 实体 P 单程真实场景 b6d26bc](https://github.com/rrfdth2-sys/WindStars/blob/b6d26bcd9348688f80d1038dce87e61bba8f920a/checks/m01p/coupled-a-v2-flat.json) 在目标 7.50m / 硬边界 7.55m 前进停在 7.46845m，12 步速度 ≤.001m/s、授权越界 0，错误 ID 零位移，障碍急停余行 .22261m、锁停。仍仅平轨单程；返程、轨岔、坡道、乘坐/升降/旧档和 Android 未通过。
+- 用户最新边界：等 Claude A2 才做统一动力学与资产接口。旧 A/P v2 只封存为可靠对照，返程联合接口先暂停；B2 静态修正、同宿主的单构件独立换装可继续，不改正式矿区、山体、存档或 APK，不阻塞 P1–P4。
+
 ### M01-P 平轨载重/制动力/固定步帧率，A/P 真正联试前置 · 2026-12-14（UTC+8）
 - [a43f0af 实际动载回执](https://github.com/rrfdth2-sys/WindStars/blob/a43f0af970e06f3c64ae11eca23b994ca91ffe0d/checks/m01p/dynamic-straight-controls.json)：约 2.76–2.77m/s 起刹，同 900N 时 220/280/340kg 实测停距约 .775/.997/1.201m。280kg 同速 480N/900N 为 1.646/.997m。实际离屏渲染 30/120Hz、相同 240 固定物理步时，采样位置速度差为 0；只说明该试样步进一致，不说明 Android 帧率。轮辐相位按真实行距按半径转换，仅显示层，不等于轮轴扭矩/悬挂。真实坡轨、联运、载人和设备 NOT RUN。
 - A [19898c5](https://github.com/rrfdth2-sys/WindStars/blob/19898c50660cb7448f2e2821a2222dc520eaa2ab/checks/m01-rail/transit-a-physical-seam-independent-33.json) 在私有原包上应用精确补丁独立复跑 33/33。[74d49a2 显式隔离站点](https://github.com/rrfdth2-sys/WindStars/commit/74d49a25ba766f5bd7707c07633c5c4f0fa271ee) 用新的 m01p-flat-proxy 与真实 28m 轨对齐，不借用旧存档 ID，也不借名 B 40m。当前调速目标与每步允许运动不能简单用目标速度×步长等同；高速接近站台时惯性仍在。A/P 正分开方向许可、剩余走廊、速度目标及实测制停包络；正常停稳采用实速 ≤.001m/s 连续 12 步并距实验标记 ±.05m，不把 <.04m/s 显示阈值当停靠。联合调度实际未通过。
