@@ -1,0 +1,108 @@
+{
+  "schema": "windstars.b25.f-readiness/1",
+  "upstream": "49de70ae96217fb7c356bb05e28964af78568383",
+  "closure": {
+    "web": {
+      "files": 71,
+      "bytes": 19784056,
+      "sha256": "1c01fa25581b085ee9084a058897e833a0dff2983677912c9c7759b506e044df"
+    },
+    "metadata": false,
+    "fromSignedB24": 29,
+    "staticFiles": 28,
+    "reviewedLocalFiles": 38,
+    "localAssetBytes": 767702,
+    "sourceManifest": "75ba009a823151f282af85f02a1ebdf29d5337dc874b6bdc53904e3e1164abc6",
+    "originalNoticesVerified": true
+  },
+  "isolated": {
+    "scope": "controlled host, not production contacts",
+    "sourceSupportSha": "44f6780a6ffbca1a887fd3a821c0656008d00bc1ef5807d3dab9a27c8ecd8f10",
+    "trials": [
+      {
+        "steps": 15072,
+        "observations": 955,
+        "maxFloorMm": 13.089584350586158
+      },
+      {
+        "steps": 14964,
+        "observations": 817,
+        "maxFloorMm": 14.229888916015177
+      }
+    ],
+    "field": {
+      "mountSha": "060f480cd9ec1cdc7bca35b445c155ca226f249404fc8d8665f47473413f06e0",
+      "method": "PASS DEV assembly, duplicate/ground rejection and teardown only",
+      "supports": 12,
+      "samples": 320,
+      "minEmbedM": 0.02635641573791503,
+      "maxEmbedM": 0.14364527247428072
+    }
+  },
+  "runtime": {
+    "edge": {
+      "source": "d3f3b1b1e1c83451df68c439e0028be835847cb0575e60113c76aa3bbcfce67f",
+      "fixture": "Isolated synthetic save v2, never session storage; no gameplay hooks",
+      "entry": "https://appassets.androidplatform.net/index.html",
+      "scenarios": [
+        "seam"
+      ]
+    },
+    "rooms": {
+      "source": "263f55fc5f3be31c1715b5d90de0b7a0a5dcae0d4a9fb0db991e9a47fcd0e9fa",
+      "fixture": "Isolated synthetic save v2, never session storage; no gameplay hooks",
+      "entry": "https://appassets.androidplatform.net/index.html",
+      "scenarios": [
+        "cw-home",
+        "cw-loft"
+      ]
+    },
+    "missing": {
+      "source": "3ed1b43dab7fef2f7336b09bc3234438547dddab3686e7c10602422a525e38eb",
+      "rejected": [
+        "absent-b",
+        "absent-g"
+      ]
+    },
+    "map": {
+      "source": "86aa9832cef8eb42559f852af6796ef74649b766f0a87c9f4df635716e1770cd",
+      "matchedRadarAndAtlas": true,
+      "repeatPanZoom": false,
+      "afterClose": "NOT RUN",
+      "status": "HOLD",
+      "zoomPixels": "2d5e626ff5df9c940b3cd5012ce6f67d506df3dac869e5533ffb492177c3acd2",
+      "directPixels": "c670bba8f083f2793e6508f0df368f67042bace11c9e005a4b84bc745f109edf"
+    }
+  },
+  "rejected": [
+    "dev",
+    "trial query",
+    "missing source notice",
+    "inventory without a GLB",
+    "legacy displacement",
+    "extra script",
+    "zero support",
+    "empty garden",
+    "lost field foot",
+    "camera lurch",
+    "stale replay",
+    "studio override",
+    "no return",
+    "wrong house restore",
+    "silent missing GLB",
+    "map marked PASS despite different zoom"
+  ],
+  "blockers": [
+    "B/G local-only contract and admission",
+    "streamed field and support evidence covers only the controlled host",
+    "atlas pan/zoom replay",
+    "installed version reader absent in this F stage",
+    "B24 upgrade calibration does not contain this stage",
+    "F comprehensive acceptance pending"
+  ],
+  "proof": "F Web stage only; no signed update, no physical device and no new save contract",
+  "rail": "EXCLUDED",
+  "android": "NOT RUN",
+  "signing": "NOT RUN",
+  "readiness": "HOLD"
+}

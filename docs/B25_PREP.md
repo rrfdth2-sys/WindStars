@@ -35,3 +35,25 @@ node tests/b25-package-probe.mjs
 ## External private set
 
 [Source audit](../checks/b25/sources.json) independently hashed both original ZIPs/notice entries and revalidated the 38 selected local files (767,702 bytes) through F's pinned private-set contract. An upstream CC0 declaration and a byte match do not override **HOLD** on gameplay or authorize raw uploads. In a separate F checkout with the private manifest restored according to its own procedure, set `WS_V01_F` to that checkout, `WS_B_ARCHIVE` and `WS_G_ARCHIVE` to the two original local ZIPs, `WS_B_PROOF` and `WS_G_PROOF` to the checks/v01b/provenance.json and checks/v01g/private-budget.json receipts. Run `node tests/b25-origin-audit.mjs`. Mismatches invalidate the source review. Do not put these files in public/.
+
+## F05a incoming gate | historical HOLD
+
+[First F05a screen](../checks/b25/f05a-scope.json), exact [donor](https://github.com/rrfdth2-sys/WindStars/commit/49de70ae96217fb7c356bb05e28964af78568383). This receipt evaluates F's *own* Web output, not the version-integrated control. It checks the immutable production inventory, pinned archive and declaration bytes, B24 base districts, absence of DEV entry points, support records, raw browser runs, and screenshot hashes. The in-memory negative cases mutate copies of those records. All sixteen were rejected. Missing or malformed inputs fail closed.
+
+- 71 local files, 19,784,056 B. Of these, 29 are identical to the signed B24 payload (28 invariant assets plus its CSS); 38 B/G objects match the local-use contract. Both homes and the grassland/creek crossing ran at the real WebView URL in Chromium with synthetic **test** v2 slots. Missing B or G GLBs produced explicit loading failures, not silent fallback.
+- Two separately controlled host passes have 955/817 floor observations, with maximum floor error 13.09/14.23 mm. The DEV-only ground survey has 320 samples under twelve supports. Neither is counted as full production physics proof.
+- The first map replay matched all sampled minimap and atlas anchors, but a repeated pan with immediate zoom produced unequal pixels. Close/restore was **NOT RUN** on that attempt. Keep the original failure; require a distinct, measured corrective receipt. F's standalone output lacks the installed-build reader. Do not use the separate identity control as a substitute or extend these proofs to unreleased items.
+
+Reproduce from the private F run directory with the variables above. F's own `tests/v01-f-production.mjs` writes unique run directories below its `.studio-build/f/production/<id>/`. The four lane arguments correspond to edge, rooms, missing-asset and map receipts. This historical snapshot uses `f03 edge-r1 rooms-r1 broken-r1 map-r1`. It needs the original private screenshots to verify the image evidence. No screenshots, ZIPs or mesh blobs are copied into this branch. Expected initial result: exit 2 with HOLD; exit 1 means the evidence itself is invalid or missing.
+
+```sh
+node tests/b25-f-scope.mjs f03 edge-r1 rooms-r1 broken-r1 map-r1
+```
+
+### Isolated version overlay
+
+`node tests/b25-f-stage.mjs <new-run-id>` uses the *immutable* Git objects for B24 `9f32f9c`, the F05a donor `49de70a` and the wrapper control [68d391d](https://github.com/rrfdth2-sys/WindStars/commit/68d391d4a4cf95286cb4b298fdbf66c57d35bd23). A shallow checkout must fetch those exact full commit IDs first. Supply the same private variables, B24 districts generated above and F05a source-side local sets, `.studio-build/f/roads/project.json` and `.studio-build/f/production/f03/` produced by the F procedure. The stage lives under ignored `.studio-build/b25-review/<new-run-id>/` with unique names. Nothing in the tracked world, registry or platform save protocol is rewritten.
+
+The reviewed F delta is screened against 58 paths; a donor change requires a fresh review. The projected entry file must reproduce the donor byte-for-byte except the version reader import and hook. The Android host, metadata, identity, lock and save/library paths stay frozen. The 21 storage tests run before the Web build (the ephemeral test server skips its background dependency scan). No production runtime code is patched to enable DEV. The original APK contributes the reference Web root and the six generated public assets; it is never modified.
+
+[Actual initial overlay build](../checks/b25/f05a-build.json): TypeScript and 21 storage regressions passed. 71 Web files, 19,785,138 B, 67 exactly unchanged from F05a. Only entry HTML, entry JS, CSS, and precisely one content-hash import in the 50,395-byte scene module differ. The first comparison correctly refused that fourth change until a byte comparison isolated the one exact import. A subsequent staging retry failed before extraction when its parent folder was missing. Both issues are handled by the checked-in script. No `sw.js` was added to this Web comparison; Android's origin does not register it. No APK is produced.

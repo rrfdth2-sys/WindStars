@@ -101,7 +101,8 @@ async function measure(p) {
     colliders:+metrics[4],jsHeapBytes:val.jsHeapBytes,renderPixels:val.renderer};
 }
 
-export async function replay(oldDir, newDir, metadata) {
+export async function replay(oldDir, newDir, metadata, {variant="version-only", expectedLocal=[]}={}) {
+  assert(variant==="version-only" ? expectedLocal.length===0 : expectedLocal.length===38);
   const profile=mkdtempSync(".studio-build/.b25-browser-");
   let previous=null, initial=null;
   const receipt={schema:"windstars.b25.appassets-touch.v1",url:origin+"/index.html",
@@ -109,8 +110,8 @@ export async function replay(oldDir, newDir, metadata) {
     substituted:"appassets transport, metadata from aapt2 and message sink only; no Android runtime",
     viewportCSS:[844,390],runs:[],device:"NOT RUN",actualUserSave:"NOT RUN"};
   try {
-    for (const phase of ["B24","version-only","version-only-reopen"]) {
-      const old=phase==="B24", fresh=phase==="version-only";
+    for (const phase of ["B24",variant,variant+"-reopen"]) {
+      const old=phase==="B24", fresh=phase===variant;
       const dir=old?oldDir:newDir;
       const ctx=await chromium.launchPersistentContext(profile,{
         executablePath:process.env.CHROMIUM,viewport:{width:844,height:390},
@@ -191,6 +192,25 @@ export async function replay(oldDir, newDir, metadata) {
           if (fresh) {
             await p.tap("#map");
             assert(await p.locator("dialog").evaluate(d=>d.open));
+            if (expectedLocal.length) {
+              const chart=async()=>p.evaluate(async()=>{
+                const c=document.querySelector("#atlas"),ctx=c.getContext("2d");
+                const image=ctx.getImageData(0,0,c.width,c.height).data;
+                const bytes=new Uint8Array(await crypto.subtle.digest("SHA-256",image));
+                return Array.from(bytes,x=>x.toString(16).padStart(2,"0")).join("");
+              });
+              await p.locator("#chartBase").waitFor({state:"visible"});
+              assert.equal(await p.getAttribute("#chartBase","aria-pressed"),"true");
+              const base=await chart();
+              await p.tap("#chartAll");
+              await p.waitForFunction(()=>document.querySelector("#chartAll")?.getAttribute("aria-pressed")==="true");
+              const expanded=await chart();
+              assert.notEqual(base,expanded);
+              await p.tap("#chartBase");
+              await p.waitForFunction(()=>document.querySelector("#chartBase")?.getAttribute("aria-pressed")==="true");
+              assert.equal(await chart(),base);
+              row.atlas={base,expanded,baseRestored:true};
+            }
             await p.tap("#close");
             row.mapOpened=true;
           }
@@ -219,6 +239,9 @@ export async function replay(oldDir, newDir, metadata) {
         row.installMetadataGETs=reads;
         assert.equal(reads,old?0:1);
         assert(names.has("liora.glb") && names.has("scenery.glb") && names.has("index.html"));
+        const local=[...names].filter(x=>x.startsWith("v01f/")).sort();
+        assert.deepEqual(local,old?[]:expectedLocal);
+        if(expectedLocal.length)row.localResources=local.length;
         row.resources=names.size;
         row.assetFailures=faults.length;
         assert.deepEqual(faults,[]);
