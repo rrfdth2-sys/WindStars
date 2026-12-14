@@ -52,6 +52,7 @@ function strip(r:Strip){
 // wet optical film. Only the existing fall's contact effect emits foam.
 function wetFilm(base:T.ShaderMaterial){
   const material=base.clone();
+  material.uniforms.clock=base.uniforms.clock;
   material.fragmentShader=material.fragmentShader.replace(
     "gl_FragColor=vec4(col,mix(.6+.3*lace,.31+.39*strands,fall));",
     "float edgeWet=1.-smoothstep(.24,.50,abs(x-.5));"
