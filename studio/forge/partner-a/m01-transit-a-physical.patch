@@ -1,0 +1,126 @@
+--- a/prototype/sim.ts
++++ b/prototype/sim.ts
+@@ -7,7 +7,16 @@
+ const H = 1 / 60, MARGIN = 0.3, SNAP = 0.05, CREEP = 0.4;
+ const dist = (a: Vec3, b: Vec3) => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z);
+ 
+-export function createSim(cfg: TransportConfigFile) {
++type PhysicalFeedback = {
++  schema: 'windstars.m01.feedback.v1'; tick: number; edgeId: string; dir: Dir;
++  s: number; speed: number; stopped: boolean; fault: null | 'obstruction' | 'derail' | 'emergency';
++};
++type PhysicalCommand = {
++  schema: 'windstars.m01.command.v1'; ackTick: number | null; stopReason: string | null;
++  targetSpeedMps: number; brakeMps2: number; moveGrantM: number; turnoutLock: 'hold';
++};
++
++export function createSim(cfg: TransportConfigFile, opt?: { physicalEdgeId: string }) {
+   const net = cfg.network, spec = cfg.carts[0], prog = cfg.programs[0];
+   const edges = new Map(net.edges.map(e => [e.id, e]));
+   const len = (e: TrackEdge) => e.points.slice(1).reduce((t, p, i) => t + dist(e.points[i], p), 0);
+@@ -204,6 +213,67 @@
+     return { d, limits };
+   }
+ 
++  // Shared by the original toy tick and the opt-in post-step readback.
++  function targetSpeed(ma: ReturnType<typeof authority>, speed: number) {
++    let target = spec.maxSpeed;
++    for (const [at, v] of ma.limits) target = Math.min(target, Math.sqrt(v * v + 2 * spec.serviceBrake * at));
++    target = Math.min(target, Math.sqrt(2 * spec.serviceBrake * Math.max(0, ma.d - speed * H)));
++    if (ma.d > SNAP) target = Math.max(target, Math.min(CREEP, ma.d / H));
++    else target = 0;
++    return target;
++  }
++
++  let feedbackTick: number | null = null;
++  let physicalFault = false;
++  let previousPhysical: PhysicalFeedback | undefined;
++  function physicalFeedback(input: unknown): PhysicalCommand {
++    const brake = (value: number) => Number.isFinite(value) && value > 0 ? value : 0;
++    const stop = (stopReason: string): PhysicalCommand => ({
++      schema: 'windstars.m01.command.v1', ackTick: feedbackTick, stopReason,
++      targetSpeedMps: 0, brakeMps2: brake(spec.emergencyBrake), moveGrantM: 0, turnoutLock: 'hold',
++    });
++    if (!opt || opt.physicalEdgeId !== start.edgeId ||
++        ![spec.maxSpeed, spec.serviceBrake, spec.emergencyBrake].every(x => brake(x) > 0))
++      return stop('not-armed');
++    if (physicalFault) return stop('fault-latched');
++    if (!input || typeof input !== 'object' || Array.isArray(input) ||
++        Object.keys(input).sort().join(',') !== 'dir,edgeId,fault,s,schema,speed,stopped,tick')
++      return stop('invalid-feedback');
++    const f = input as PhysicalFeedback, edge = edges.get(opt.physicalEdgeId);
++    if (!edge || f.schema !== 'windstars.m01.feedback.v1' || f.edgeId !== edge.id ||
++        (f.dir !== 1 && f.dir !== -1) || (edge.traffic === 'forward' && f.dir < 0) ||
++        !Number.isSafeInteger(f.tick) || f.tick < 0 || !Number.isFinite(f.s) || f.s < 0 || f.s > L(edge.id) ||
++        !Number.isFinite(f.speed) || f.speed < 0 || f.speed > 4 * spec.maxSpeed ||
++        typeof f.stopped !== 'boolean' || f.stopped !== (f.speed <= .001) ||
++        ![null, 'obstruction', 'derail', 'emergency'].includes(f.fault)) return stop('invalid-feedback');
++    if (feedbackTick !== null && f.tick <= feedbackTick) return stop('stale-feedback');
++    if (feedbackTick !== null && f.tick !== feedbackTick + 1) {
++      physicalFault = true; return stop('missed-fixed-tick');
++    }
++    if (previousPhysical && (f.dir !== previousPhysical.dir ||
++        (f.s - previousPhysical.s) * f.dir < -.002 ||
++        Math.abs(f.s - previousPhysical.s) > Math.max(f.speed, previousPhysical.speed) * H + .015)) {
++      physicalFault = true; return stop('incoherent-motion');
++    }
++    feedbackTick = f.tick;
++    if (f.fault !== null) { physicalFault = true; return stop('physical-' + f.fault); }
++    const direct = plan(edge.id, f.dir, false, prog.legs[0], f.s);
++    if (!direct || direct.length !== 1 || liftOfDeck(edge.id)) return stop('unmapped-transport');
++    previousPhysical = { ...f };
++    // These fields come only from completed physical steps. Do not run toy integration.
++    Object.assign(cart, { edgeId: f.edgeId, s: f.s, facing: f.dir, v: f.speed });
++    route = direct; step = 0;
++    const ma = authority(), targetSpeedMps = targetSpeed(ma, f.speed);
++    if (!Number.isFinite(ma.d) || !Number.isFinite(targetSpeedMps) || ma.d < 0)
++      return stop('invalid-authority');
++    if (ma.d <= SNAP) return stop('at-station');
++    // A grant limits the next fixed step only; it is not a target transform.
++    return { schema: 'windstars.m01.command.v1', ackTick: feedbackTick, stopReason: null,
++      targetSpeedMps, brakeMps2: f.speed > targetSpeedMps ? spec.serviceBrake : 0,
++      moveGrantM: Math.min(ma.d, targetSpeedMps * H), turnoutLock: 'hold',
++    };
++  }
++
+   function tickCart() {
+     const leg = prog.legs[legIndex];
+     if (dwell > 0) { dwell -= H; return; }
+@@ -225,11 +295,7 @@
+     }
+     const ma = authority();
+     if (cart.locked) return;
+-    let target = spec.maxSpeed;
+-    for (const [at, v] of ma.limits) target = Math.min(target, Math.sqrt(v * v + 2 * spec.serviceBrake * at));
+-    target = Math.min(target, Math.sqrt(2 * spec.serviceBrake * Math.max(0, ma.d - cart.v * H)));
+-    if (ma.d > SNAP) target = Math.max(target, Math.min(CREEP, ma.d / H));
+-    else target = 0;
++    const target = targetSpeed(ma, cart.v);
+     const v = Math.max(cart.v - spec.emergencyBrake * H, Math.min(cart.v + spec.accel * H, target));
+     let move = v * H;
+     if (move > Math.max(0, ma.d) + 0.02 && v > 0.6) violations.push(`MA overrun ${move - ma.d} v=${v}`);
+@@ -266,19 +332,21 @@
+   }
+ 
+   return {
+-    plan, arrivals, violations, cart, pullLever,
++    plan, arrivals, violations, cart,
++    pullLever: opt ? () => false : pullLever, physicalFeedback,
+     /** 呼叫空平台：有事务占用时拒绝 */
+     liftCall(id: string, level: string) {
+       const def = net.lifts.find(l => l.id === id);
+-      if (!def || session?.liftId === id || cart.edgeId === def.deckEdge) return false;
++      if (opt || !def || session?.liftId === id || cart.edgeId === def.deckEdge) return false;
+       return driveLift(id, level);
+     },
+     liftStop(id: string, halted: boolean) {
+       const l = lifts.get(id);
+-      if (!l || typeof halted !== 'boolean') return false;
++      if (opt || !l || typeof halted !== 'boolean') return false;
+       l.halted = halted; l.vel = 0; return true;
+     },
+     update(frameDt: number) {
++      if (opt) return; // The host owns fixed physical steps; never integrate the toy cart in this mode.
+       acc = Math.min(acc + Math.max(0, frameDt), 8 * H);
+       while (acc >= H) { acc -= H; tickDevices(); tickHandshake(); tickCart(); checkInvariants(); }
+     },
