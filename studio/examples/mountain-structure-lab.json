@@ -1,0 +1,192 @@
+{
+  "schema": 2,
+  "world": "windstars",
+  "prefabs": [],
+  "areas": [
+    {
+      "id": "mountain-structure-lab",
+      "title": "独立山地结构试验",
+      "seed": 16017,
+      "bounds": [
+        98,
+        156,
+        185,
+        228
+      ],
+      "start": [
+        110,
+        8.055,
+        196,
+        "L0"
+      ],
+      "budget": 1400000,
+      "strokes": [
+        {
+          "kind": "level",
+          "x": 108,
+          "z": 194,
+          "end": [
+            176,
+            194
+          ],
+          "radius": 26,
+          "inner": 0.9,
+          "value": 8
+        },
+        {
+          "kind": "level",
+          "x": 112,
+          "z": 175,
+          "end": [
+            125,
+            175
+          ],
+          "radius": 14,
+          "inner": 0.87,
+          "value": 8
+        },
+        {
+          "kind": "gorge",
+          "x": 153,
+          "z": 171,
+          "end": [
+            153,
+            220
+          ],
+          "radius": 7.3,
+          "inner": 0.55,
+          "value": 4.5,
+          "material": "rock"
+        }
+      ],
+      "ways": [
+        {
+          "id": "lab-timber",
+          "kind": "timber",
+          "title": "木栈道结构试片",
+          "width": 3.8,
+          "support": 5,
+          "nodes": [
+            [
+              144,
+              8.08,
+              196,
+              "L0"
+            ],
+            [
+              153,
+              8.3,
+              196,
+              "L0"
+            ],
+            [
+              162,
+              8.08,
+              196,
+              "L0"
+            ]
+          ]
+        },
+        {
+          "id": "lab-stone",
+          "kind": "stone",
+          "title": "石桥结构试片",
+          "width": 3.8,
+          "support": 5,
+          "nodes": [
+            [
+              144,
+              8.08,
+              207,
+              "L0"
+            ],
+            [
+              153,
+              8.3,
+              207,
+              "L0"
+            ],
+            [
+              162,
+              8.08,
+              207,
+              "L0"
+            ]
+          ]
+        },
+        {
+          "id": "lab-east",
+          "kind": "mountain",
+          "title": "山道接驳",
+          "width": 3.8,
+          "nodes": [
+            [
+              162,
+              8.08,
+              196,
+              "L0"
+            ],
+            [
+              164,
+              8.08,
+              201.5,
+              "L0"
+            ],
+            [
+              162,
+              8.08,
+              207,
+              "L0"
+            ]
+          ]
+        },
+        {
+          "id": "lab-west",
+          "kind": "mountain",
+          "title": "山道接驳",
+          "width": 3.8,
+          "nodes": [
+            [
+              110,
+              8.055,
+              196,
+              "L0"
+            ],
+            [
+              144,
+              8.08,
+              196,
+              "L0"
+            ]
+          ]
+        }
+      ],
+      "features": [],
+      "templates": [
+        {
+          "id": "lab-home",
+          "kind": "village",
+          "at": [
+            113,
+            8,
+            175,
+            "L0"
+          ],
+          "radius": 8,
+          "count": 1,
+          "style": "jade",
+          "anchors": [
+            [
+              113,
+              175
+            ]
+          ]
+        }
+      ],
+      "structures": [],
+      "atmosphere": [],
+      "objects": [],
+      "removed": []
+    }
+  ]
+}
