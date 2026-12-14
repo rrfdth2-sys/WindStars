@@ -30,3 +30,17 @@ The dense under-platform guard checks both measured bounds and old physical posi
 - [Whole-camera receipt](../checks/prism-bay/whole-camera.json): both existing stone columns and their bases, both brackets, and the original minecart fit in one native live game frame. First iteration is not eligible: the new diagonal was raised after the dense gate failed on prior floor points. That retest passed after the reversible clearance correction. The earlier route receipt rejected its own run because source changed mid-run; the final independent receipt above supersedes it.
 
 NOT RUN: Android hardware, sustained device performance, actual player archive, a full major release or formal mountain construction.
+
+## Additional integrated browser gate (no release)
+[Production-origin smoke receipt](../checks/prism-bay/production-origin.json) was run on runtime `4101c4b`. The real production build substituted the verified Forge districts once, copied exactly the 12 approved art dependencies and disabled dev hooks. Chromium at the Android asset URL retained the synthetic L−1 Prism save in local storage, with 46 mm settling and unchanged 0.27 volume. The tab's deliberately invalid developer fixture and query did not select an alternate scene or session save. Plain Web without a fragment began in 风语草原. The normal scene and its mobile controls rendered without debug or console errors.
+
+A real touch at the loaded Prism position generated one Web bridge cue `haptic:slash` into a local MessagePort. The next touch with feedback switched off added no cue. Android/Game.java, the action UI and `src/core/files.ts` are byte-identical to B22; the browser probe does **not** measure native vibration, Android installation, OS upgrade, signing, or real saves.
+
+```bash
+# Run from a fresh workspace with matching dependencies and generated game assets.
+mkdir -p .studio-build/prism
+node tests/prism-support-candidate.mjs studio/examples/prism-b19-base-project.json .studio-build/prism/loading-bay.json loading
+node tools/forge.mjs generate .studio-build/prism/loading-bay.json .studio-build/production-probe
+NODE_ENV=production node tests/prism-bay-bundle.mjs
+CHROMIUM=/path/to/chromium node tests/prism-bay-production-origin.mjs
+```
