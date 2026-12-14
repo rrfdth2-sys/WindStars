@@ -2,6 +2,13 @@
 
 ## 最新跨会话交接 · 2026-12-13（优先于下文历史）
 
+### M01 A/B 原件接收、三项 A 修复及 B 静态闭合 · 2026-12-14（UTC+8）
+- 已从用户文件库核实两份原 ZIP（CRC 通过；原件保留原版本和私有权限）：A `974052ba49b9142f526e1989e7965c32ccba35971f21de227054eeb3e44511b6`、B `e25b95b753dad2596d0c4ec61735f46e9ffff469d596b251cb7a14061adedf02`。[共享隔离合同](https://github.com/rrfdth2-sys/WindStars/blob/2662316afaea9c9ff8a4b780a3dfa878c1a4c3cb/studio/forge/m01-lab/shared-contract-v1.json) 固定 2.40m 车长包络、4m 轨长平台、1.00m 轨头内距、1.06m 中心距、轨面相对基础 +0.18m、轨道三维弧长 s 和独立稳定 ID 映射，均非实体接通认定。
+- [A 独立复验](https://github.com/rrfdth2-sys/WindStars/blob/6570604ce9cac6b4dc7269a8378bce56d048b66f/checks/m01-rail/transit-a-independent-29.json)：原包 23/23；补丁修复非法变轨、未知设备/楼层、同轨相邻站绕行后，29/29（含 6 项新增）。Node 控制，不等于真实车体运行。
+- [B 独立复验](https://github.com/rrfdth2-sys/WindStars/blob/168ebca2943d1398b49ff4eff4cd6290b35a335e/checks/m01-rail/transit-b-independent-static.json)：直轨样段 40m（站台/制动区不重复计长），2×4m 缓和段坡度约束及 3.84/8m 高差在静态方案闭合，12 项错误反例拒绝；B 1.80m 车和 3.00m 台代理不足共同包络，不能放行。原件轨上平接 48 点正例、20mm 缝 9 点缺支撑，未实测承载。Kenney 作者镜像 CC0 v1.0 实物（3,301,033 字节，SHA 02e14a114bb2904a24a8f5cf0d5c89e21aebe2ba199181a509bc7ae0e10b4aa1）可作候选，内距 0.50/中心 0.60 源单位，不能同倍率转成 1.00/1.06；官站 1.1 未核验。无正式素材准入。
+- P4 [真实 B22 60 点回查](https://github.com/rrfdth2-sys/WindStars/blob/ed45670012b97cc3ed1d5efcd1a191e6d1828d11/checks/g07-west/bypass-probe-3be35a8.json)：西折回中线首点 z−77.5 有旧底（低 1.69725m），后四中心均无对应地面或顶；东离轨中线 z−90 可站、z−88 顶净距只约 2.23m 且无对应底；共同接回点也无可直接复用的连续包络。两绕行仍 HOLD。按用户新偏好优先[西南双线环](https://github.com/rrfdth2-sys/WindStars/blob/bfa6616870cbd0f266052525bd6a7fa241c8548b/docs/G07_M01_EXPLORATION_FIRST.md)概念，短路不是第一指标；矿车走顺弯主线、步行分高低环游，均不授权开挖。
+- M01-P 启动真正动态 Rapier 小样段：固定步长、质量/惯量、施力滑行与制动、轨道承托和缓冲实体。旧位置驱动样段 2f1a619 独立复跑曾因重复 Vite/WASM 模块失败，不能报 PASS，亦不能作为动力证据。下一批只在隔离宿主继续；正式地图、旧档、注册表、APK 均不改。
+
 ### M01 矿车和多层轨道交通前期验证启动 · 2026-12-14（UTC+8）
 用户要求在现有矿区与未来山体规划中加入矿车：主线与支线、直/弯/坡轨、站台/挡车/道岔、缓坡与升降机或斜井提升机。隔离样段分别验证自动站间运行、玩家手动变轨、升降停靠互锁、实体共用净空/转弯/坡度及安全读档；只预留未来触发接口，不开发元素系统。先核查已取得的 Train Kit 实物、来源/哈希/适配和准入状态，不假定有全套合格断面。步行路线 22% 上限不直接适用矿车；实际模型+角色+线路未联试的一律 NOT RUN。绕行比较并行但只读，不提前新建洞体；正式矿区、山体、存档、APK 均不改。
 
