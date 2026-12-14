@@ -10,6 +10,7 @@ import {
   crystal,
 } from "../cartography/water/catalog";
 import type { Physics } from "../physics";
+import { mountCrystalSeep } from "./crystal-seep";
 
 type Panel = (corners: number[][], color: number) => void;
 const bend = (d: number) => springCenter(d) - mineX;
@@ -49,8 +50,12 @@ export function spring(root: T.Group, phys: Physics) {
 
   const water = mesh(root, ribbon, flow(false));
   water.castShadow = false;
+  const stockFall=new T.Group();stockFall.name="s4/crystal-spring-stock";
+  root.add(stockFall);
+  const revised=mountCrystalSeep(root,phys,flow(true),flow(false));
+  stockFall.visible=!revised;
   const fall = mesh(
-    root,
+    stockFall,
     new T.PlaneGeometry(1.82, 10.62),
     flow(true),
     bend(81),
@@ -60,7 +65,7 @@ export function spring(root: T.Group, phys: Physics) {
   fall.castShadow = false;
   for (let i = 0; i < 6; i++)
     glow(
-      root,
+      stockFall,
       bend(81) + sin(i * 2.4) * 0.87,
       -9.65,
       -81.9 - i * 0.27,
