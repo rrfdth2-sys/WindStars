@@ -181,7 +181,7 @@ function roll(host,models,scene,route,setup,render,existing=null){
           Math.sqrt(Math.max(0,2*1.8*(left-.012))),Math.max(0,left*4));
         const cmd=lost?brake(a,fixtureB2.emergency):
             dir*Math.min(fixtureB2.accel,Math.max(-fixtureB2.service,(target-dir*u)/host.step));
-        const braking=!!(lost?.reason==="LOST_WHEEL_CONTACT");
+        const braking=lost?.reason==="LOST_WHEEL_CONTACT"||lost?.reason==="NO_TREAD_REACTION";
         const contact=a.advance(cmd,{details:true,tickBefore:k=>tr.drive(k),observeSub(at,k){
           const sample=tr.sensors();
           if(sample.locked!==route||tr.state().trip){
@@ -212,12 +212,16 @@ function roll(host,models,scene,route,setup,render,existing=null){
             flange(a,i,wheels[i].gap);
             const [,manifold,verticalImpulse]=at[i].samples[k];
             if(!verticalImpulse)wheels[i].zeroReactionChecks.push(freeWitness(a,i,t,k,at[i],host.R));
-            if(setup.watch&&!lost&&!manifold){
+            // A retained manifold is only a solver cache entry. For a
+            // strict run, the first substep without positive tread
+            // reaction cuts the bench drawbar even before the manifold
+            // disappears. This is a refusal, not a calibrated force gauge.
+            if(setup.watch&&!lost&&(!manifold||(setup.watch==="strict"&&!(verticalImpulse>0)))){
                // Never wait for the next sampled grant or an averaged tick.
                // This is only an emergency cut-out on the external drawbar:
                // no additional velocity, support or rigid pose is commanded.
                const q=a.sample(),z=reference(q.s,q.z,route);
-               lost={tick:t,substep:k,dir,wheel:i,reason:"LOST_WHEEL_CONTACT",
+               lost={tick:t,substep:k,dir,wheel:i,reason:manifold?"NO_TREAD_REACTION":"LOST_WHEEL_CONTACT",
                  s:round(q.s),projected:round(z.station),speed:round(q.speed),vx:round(q.vx),
                  lock:sample.lock,occupied:sample.occupancy.busy,shaftNs:round(verticalImpulse)};
                a.body.resetForces(true);a.body.resetTorques(true);
@@ -276,6 +280,7 @@ function roll(host,models,scene,route,setup,render,existing=null){
         residualNs:round(treadY+flangeY-needY),fraction:round((treadY+flangeY-needY)/needY)};
       let tripStop=null;
       if(faultRows.length){
+        if(setup.watch==="strict"&&render)render(a);
         const dt=(frames.length-lost.tick-(lost.substep+1)/a.substeps)*host.step;
         const restStart=faultRows.findIndex((q,i)=>q[4]<.001&&faultRows.slice(i).every(x=>x[4]<.001));
         const denied=tr.request(route==="branch"?"main":"branch")===false;
@@ -369,7 +374,8 @@ export function runAlternating(host,models,scene,render,shunt=false,critical=fal
    }
    return {schema:"m2.b3.rolling.single-rig.v1",testSeconds:(performance.now()-start)/1000,
      hostStep:host.step,fixtureKg:a.combinedMass(),failures,trials,changes,hold,sameHardware:same(),shunt,critical,apronIncluded:true,
-     watch:watch?"first missing upward tread manifold cuts thrust; brake at next control tick; latched":"off: metrology only",
+     watch:watch==="strict"?"first missing manifold or nonpositive wheel reaction cuts thrust; brake at next control tick; latched":
+       watch?"first missing upward tread manifold cuts thrust; brake at next control tick; latched":"off: metrology only",
      peakPolicy:"max raw Rapier collision per component/wheel >=0.5 Ns; top eight; not calibrated load cells",
      suspension:{...a.rates,travelEachWayM:.038,loadKg:60,axleSlipLimitN:25},
      wheel:"6 mm rim comparison, not baseline straight-wheel authorization",

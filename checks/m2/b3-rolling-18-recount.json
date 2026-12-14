@@ -1,0 +1,77 @@
+{
+  "paired": {
+    "previousSha256": "17945839490c938a122efafab7b40ec7d9323486ca53a4b3c88b021309db3a20",
+    "identicalTicksBeforeLoss": 119,
+    "trigger": 0,
+    "leg": 0,
+    "firstLoss": {
+      "tick": 119,
+      "sub": 0,
+      "manifold": true,
+      "centerM": [
+        5.55964947,
+        -0.5267005
+      ],
+      "treadY": 0.3404482,
+      "vyMps": 0.04764501,
+      "bearing": {
+        "role": "switch_blade_str_side:2",
+        "distanceM": 0.00049114,
+        "normalY": 0.99999893,
+        "topY": 0.1799998
+      },
+      "flange": {
+        "role": "switch_blade_str_side:4",
+        "distanceM": -0.00028769,
+        "normalY": 0.10679299
+      },
+      "shape": {
+        "axisAbsY": 0.00153086,
+        "highestSteelY": 0.18000001,
+        "lowestRimY": 0.18036572,
+        "minSeparationM": 0.00036571
+      }
+    },
+    "brakeLatencySec": 0.013888888888888888,
+    "firstStillAfterSec": 0.663888888888889,
+    "releaseAuthority": "HOLD"
+  },
+  "schema": "m2.private.trace-audit.v1",
+  "scope": "arithmetic only, not a new host run",
+  "list": [
+    {
+      "trial": 0,
+      "residualFraction": 0.01408408,
+      "targetMps": 1.5,
+      "peakMps": 1.50010474,
+      "route": "branch",
+      "filletM": 0.006,
+      "dir": 1,
+      "ticks": 170,
+      "finished": false,
+      "missingSubsteps": 0,
+      "unloadedSubsteps": 2,
+      "tickLoadGaps": 0,
+      "offSteelWheelTicks": 0,
+      "verticalIsolation": {
+        "unknown": 0,
+        "inconclusive": 0,
+        "positive": 2,
+        "worstM": 0.00036571,
+        "missingOnGap": 0
+      },
+      "strictEveryWheelSubstep": false,
+      "emergencyAfterLoss": {
+        "trigger": 119,
+        "substep": 0,
+        "wheel": 2,
+        "firstBrakeTick": 120,
+        "firstStillTick": 158,
+        "settled": 12,
+        "travelM": 0.36372603,
+        "occupied": true,
+        "switchDenied": true
+      }
+    }
+  ]
+}

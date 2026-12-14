@@ -633,3 +633,50 @@ The original six-case probe still runs without the flag. See
   `372018b70346d68a079758e11ca328715bdbfa3dc985d78ebe06e2adf165665d`.
   Neither cut is installed. Do not infer one local scarf resolves the
   broad interaction of flange, wheel and rail. Through motion stays **HOLD**.
+
+### Refuse a cached manifold without a loaded tread (rolling-18)
+
+Use `node tests/m2-b3-host.mjs PRIVATE_COL.glb OUT steel-strict`
+(the same v6 COL digest and same browser setup as rolling-17). Then
+`node tests/m2-b3-recount.mjs OUT/m2-b3-rolling.json OUT/m2-b3-private-traces-v18.json PRIVATE_ROLLING_12.json`.
+The legacy `steel-watch` mode remains a metrology comparator, not a
+dispatch option. The new **strict** mode cuts the experimental drawbar on
+the first absent upward tread manifold **or** the first wheel substep
+without a positive upward reaction. No impulse normalization, new rail,
+speed reduction, artificial steering, pose injection or gap correction.
+This is conservative shutdown of the test machine, not physical acceptance.
+The aggregate `fullContactAndLoad` is an old tick-coverage statistic only;
+`everyWheelSubstepLoaded` and each zero-reaction witness must be examined.
+
+* Chromium, real host Physics / Rapier: **35/35** physical and interlock
+  refusals, six alternating full strokes. Same immutable v6 steel, same
+  sprung 280 kg fixture. First 119 complete ticks and the first incident
+  match the unarmed rolling-14 run. At 119/0, forward branch approach,
+  front −Z wheel, car x=4.77901 m: the manifold still existed but measured
+  tread reaction was **zero**. The entire rim was at least 0.36571 mm
+  above all steel; closest measured head pair +0.49114 mm. The preceding
+  flange contact at switch_blade_str_side:4 had a 10.027 N·s raw indication
+  and wheel-centre vertical speed +0.260 m/s. This is NOT a calibrated load
+  or proof that the insert itself was faulty. The first refusal is upstream
+  of the frog. Retain the independent reverse heel and frog cases.
+* Removed test thrust in the detecting substep. Emergency braking at 120
+  (13.89 ms simulated latency), from 1.487 m/s to <0.001 m/s at tick 158
+  (0.664 s), signed travel 0.36373 m. Held 12 ticks with the protected zone
+  occupied, rejected all 135 occupied throw attempts during motion and
+  refused another throw after stop. 170 observed ticks, two unloaded
+  wheel-substeps, zero missing manifolds. No resumption, no complete
+  traversal. Remaining seven legs **NOT RUN** in this strict mode. P95
+  45.8 ms diagnostic tick on shared host, Android **NOT RUN**.
+* Run `node tests/m2-b3-stop-audit.test.mjs` with the same three
+  arguments as the recount. The original was accepted for arithmetic
+  audit and **16/16** modified reports rejected by assertion, including a
+  false release mark, premature stop and missing zero-reaction witness.
+  This only challenges the checker; it is not a second physical run.
+* The screenshot is a diagnostic elevated render group, not an installed
+  railway. No apron collision spans the turnout [4.0,10.9] m; all approach
+  and runout supports are excluded from wheel-bearing steel.
+  Private raw trace SHA-256
+  `4d4c0923a3154c6c9f2a63f8f9515c110e3a55bdb2a47fab76ff7d9639d43a73`.
+  Physical passage, players, live authority, Forge and release remain **HOLD**.
+  Next experimental target is wheel/guide contact transfer at the actual
+  blade entry, with A2 ownership reconciled before changing force law.

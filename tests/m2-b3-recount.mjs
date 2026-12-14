@@ -7,10 +7,19 @@ const hash=b=>createHash("sha256").update(b).digest("hex");
 const [report,traces]=process.argv.slice(2);
 const r=JSON.parse(fs.readFileSync(report)),raw=fs.readFileSync(traces),rows=JSON.parse(raw);
 assert.equal(hash(raw),r.rolling.privateTraceSha256);
+// Do not let an incomplete manifest select its own coverage, or choose
+// arbitrary reader paths. Use the replay's dependency set at this source.
+const required=["m2-b3-safety.mjs","m2-b3-roll.mjs","m2-b3-assembly.mjs","m2-b3-host.mjs",
+     "m2-b3-reaction.mjs","m2-b3-shape-bound.mjs","m2-b3-stock.mjs","m2-native-rig.mjs","m2-steel-head.mjs","m01m2-seat-interlock.mjs","m01m-lever-gate.mjs"];
+assert.deepEqual(Object.keys(r.sourceSha256).sort(),required.sort());
 for(const [fn,expected] of Object.entries(r.sourceSha256))assert.equal(hash(fs.readFileSync("tests/"+fn)),expected,fn);
 assert(r.hostUnchanged&&r.rolling.authority==="HOLD"&&r.rolling.physicsGate==="HOLD");
 assert.equal(r.rolling.trials.length,rows.length);
 assert(r.negatives.length>=14&&r.negatives.every(v=>!v.permit&&!v.handshake&&v.brake==="emergency"));
+const strict=r.scenario==="steel-strict";
+const protectedRun=strict||r.scenario==="steel-watch";
+if(r.rolling.trials.some(t=>t.legs.some(l=>l.tripStop)))assert(protectedRun);
+if(protectedRun)assert(r.rolling.critical&&!r.rolling.shunt);
 const steel=r.scenario?.startsWith("steel-");
 const slide=steel||r.scenario?.startsWith("slide-");
 for(const [name,part] of Object.entries({guide_mask:"guard_branch",lock_mask:"locking_pin",blade_mask:"switch_blade_str_side",sensor_nose:"frog_point_movable",open_seat:"tie_04"})){
@@ -19,7 +28,9 @@ for(const [name,part] of Object.entries({guide_mask:"guard_branch",lock_mask:"lo
 }
 assert.equal(new Set(r.negatives.map(n=>n.kind)).size,r.negatives.length);
 
-if(r.scenario==="steel-watch"){
+if(protectedRun){
+  assert(r.gate==="ISOLATED_STATIONARY_ONLY"&&r.authority==="HOLD"&&r.throughDrive==="HOLD");
+  assert(r.android==="NOT RUN"&&r.rolling.android==="NOT RUN"&&r.rolling.fixtureKg===280);
   // A previous test had blind spots at approach/apron, branching sleepers
   // and translated fixed rail heads, despite preserving collider handles.
   assert(r.negatives.length>=35);
@@ -170,13 +181,23 @@ for(const [i,t] of r.rolling.trials.entries()){
       total.verticalIsolation=spans;
       total.strictEveryWheelSubstep=l.everyWheelSubstepLoaded;
     }
-    if(r.scenario==="steel-watch"){
-      if(!l.tripStop)assert(!total.missingSubsteps);
+    if(protectedRun){
+      if(!l.tripStop)assert(!total.missingSubsteps&&(!strict||!total.unloadedSubsteps));
       else{
         const p=t.lost,s=l.tripStop,q=l.wheels[p.wheel].zeroReactionChecks.find(x=>x.tick===p.tick&&x.sub===p.substep);
-        assert(!l.finished&&!l.observedLossTicks&&p.reason==="LOST_WHEEL_CONTACT"&&p.occupied&&p.lock===t.route);
+        assert(!l.finished&&!l.observedLossTicks&&p.reason===(strict?"NO_TREAD_REACTION":"LOST_WHEEL_CONTACT")&&p.occupied&&p.lock===t.route);
         assert.equal(r.rolling.hold.reason,p.reason);
-        assert(q&&!q.manifold&&!p.shaftNs);
+        assert(q&&q.manifold===strict&&p.shaftNs===0);
+        if(strict){
+          // This specific failure remained in the solver cache even though
+          // the entire wheel had already lifted above every registered head.
+          assert(q.shape?.minSeparationM>1e-6);
+          assert(q.bearing?.distanceM>=q.shape.minSeparationM-1e-6);
+          const empty=l.wheels.flatMap((w,i)=>w.zeroReactionChecks.map(z=>[z.tick,z.sub,i]));
+          empty.sort((a,b)=>a[0]-b[0]||a[1]-b[1]||a[2]-b[2]);
+          assert.deepEqual(empty[0],[p.tick,p.substep,p.wheel]);
+          assert(l.everyWheelSubstepLoaded===false&&t.reverse==="NOT RUN"&&s.trigger===p.reason);
+        }
         assert.equal(s.firstBrakeTick,p.tick+1);
         assert(Number.isFinite(s.signedTravelM)&&s.signedTravelM>0&&Math.abs(s.signedTravelM-p.dir*(frames.at(-1)[6]-p.projected))<1e-6);
         assert(s.protected&&s.refusedThrow&&s.held&&s.settledTicks>=12);
@@ -222,14 +243,14 @@ for(const [i,t] of r.rolling.trials.entries()){
 // route, or rollout before the incident. Supply the exact private command
 // trace from rolling-12 or rolling-14 (identical), not a new reconstruction.
 let paired;
-if(r.scenario==="steel-watch"){
+if(protectedRun){
   assert(process.argv[4],"reference trace required");
   const ref=JSON.parse(fs.readFileSync("checks/m2/b3-rolling-14.json"));
   assert.equal(r.privateCollisionSha256,ref.privateCollisionSha256);
   const unarmed=fs.readFileSync(process.argv[4]);
   assert.equal(hash(unarmed),ref.rolling.privateTraceSha256);
   const base=JSON.parse(unarmed);
-  const idx=r.rolling.trials.findIndex(t=>t.lost?.reason==="LOST_WHEEL_CONTACT");
+  const idx=r.rolling.trials.findIndex(t=>t.lost?.reason===(strict?"NO_TREAD_REACTION":"LOST_WHEEL_CONTACT"));
   assert(idx>=0&&idx===r.rolling.trials.length-1);
   let matched=0;
   for(let i=0;i<idx;i++){
@@ -246,7 +267,7 @@ if(r.scenario==="steel-watch"){
   const proof=trial=>trial.legs[last].wheels[p.wheel].zeroReactionChecks.find(v=>v.tick===p.tick&&v.sub===p.substep);
   const first=proof(t);
   assert.deepEqual(first,proof(ref.rolling.trials[idx]));
-  assert(first.shape.minSeparationM>1e-6&&!first.manifold);
+  assert(first.shape.minSeparationM>1e-6&&first.manifold===strict);
   const action=t.legs[last].tripStop;
   assert(action&&action.protected&&action.refusedThrow&&action.held&&action.firstBrakeTick===p.tick+1);
   assert(Math.abs(base[idx].data[last].frames[action.firstStillTick][6]-rows[idx].data[last].frames[action.firstStillTick][6])>.05);
