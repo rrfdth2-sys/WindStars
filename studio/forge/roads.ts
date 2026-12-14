@@ -1,6 +1,14 @@
 import type { Way } from "../../src/cartography/region";
 import type { Point } from "../../src/cartography/layout";
-import { isBridge, trace, distance, edges } from "../../src/cartography/paths";
+import {
+  isBridge,
+  trace,
+  distance,
+  edges,
+  onSpan,
+} from "../../src/cartography/paths";
+import { indexOf, paints } from "../../src/cartography/region";
+import { LEGACY_EDGE } from "../../src/cartography/exterior";
 import type { Route, Finding } from "./spec";
 import { mm, type Terrain } from "./terrain";
 const colors = {
@@ -33,7 +41,7 @@ export function survey(
     if (!terrain.inside(x, z, width / 2))
       report("WAY_OUTSIDE", "道路边缘超出区域", p);
     if ((route.drape ?? !bridge) && l === "L0")
-      p[1] = mm(terrain.y(x, z) + 0.055);
+      p[1] = mm(terrain.y(x, z) + (route.surface === "earth-v1" ? 0 : 0.055));
     const t = i / (points.length - 1);
     p[1] = mm(
       p[1] -
@@ -56,7 +64,11 @@ export function survey(
     width,
     points,
     support: route.support ?? 5,
-    color: route.color ?? colors[kind],
+    ...(route.surface ? { surface: route.surface } : {}),
+    color:
+      route.surface === "earth-v1"
+        ? paints.earth
+        : (route.color ?? colors[kind]),
   };
   const sides = edges(way);
   for (let i = 1; i < sides.length; i++) {
@@ -76,4 +88,58 @@ export function survey(
     }
   }
   return way;
+}
+
+/** Surveyed centreline and nominal width in metres. Paint only the exact
+ * footprint; 1 m vertices and triangle interpolation provide edge feathering.
+ * Do not touch heights, old shading samples, reserved surfaces or the apron. */
+export function earthTrail(way: Way, terrain: Terrain, findings: Finding[]) {
+  if (way.surface !== "earth-v1" || way.kind !== "path") return;
+  const { field } = terrain,
+    r = way.width / 2;
+  const stamps = new Set<number>();
+  for (let i = 1; i < way.points.length; i++) {
+    const a = way.points[i - 1],
+      b = way.points[i];
+    const xmax = Math.max(a[0], b[0]) + r,
+      zmax = Math.max(a[2], b[2]) + r;
+    for (let x = Math.ceil(Math.min(a[0], b[0]) - r); x <= xmax; x++)
+      for (let z = Math.ceil(Math.min(a[2], b[2]) - r); z <= zmax; z++) {
+        if (onSpan(x, z, a, b).d > r) continue;
+        if (Math.max(Math.abs(x), Math.abs(z)) <= LEGACY_EDGE + 2) continue;
+        const j = indexOf(field.bounds, x, z),
+          tint = field.tints[j];
+        if (
+          !terrain.inside(x, z) ||
+          field.heights[j] == null ||
+          (tint !== undefined && tint !== paints.earth && tint !== paints.grass)
+        ) {
+          findings.push({
+            level: "error",
+            item: way.id,
+            code: "TRAIL_CONFLICT",
+            msg: "土路穿过保留地表或缺少实体地形",
+            at: [x, terrain.y(x, z), z, "L0"],
+          });
+          return;
+        }
+        stamps.add(j);
+      }
+  }
+  // Do not allow the seam protection above to leave the main trace unpainted.
+  const gap = way.points.find(
+    ([x, , z]) =>
+      !stamps.has(indexOf(field.bounds, Math.round(x), Math.round(z))),
+  );
+  if (gap) {
+    findings.push({
+      level: "error",
+      item: way.id,
+      code: "TRAIL_GAP",
+      msg: "土路中心线进入旧区保护带或缺少地表颜色",
+      at: gap,
+    });
+    return;
+  }
+  for (const j of stamps) field.tints[j] = paints.earth;
 }

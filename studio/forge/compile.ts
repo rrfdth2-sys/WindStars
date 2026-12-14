@@ -11,7 +11,7 @@ import { compileTributary } from "./tributary";
 import { sculpt } from "./terrain";
 import { distribute } from "./scatter";
 import { inspectArea } from "./check";
-import { survey } from "./roads";
+import { survey, earthTrail } from "./roads";
 import type { Area, Finding, Project } from "./spec";
 export * from "./spec";
 export { parseProject, sculpt, layout };
@@ -79,6 +79,7 @@ function buildArea(a: Area):{
   const findings: Finding[] = [],
     terrain = sculpt(a);
   const ways = a.ways.map((w) => survey(w, terrain, findings));
+  for (const way of ways) earthTrail(way, terrain, findings);
   const { features, structures, selected } = distribute(
     a,
     terrain,

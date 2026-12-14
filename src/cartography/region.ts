@@ -17,6 +17,8 @@ export type Field = {
   tints: Record<number, number>;
 };
 export type Way = {
+  /** An opt-in footpath baked into the existing metre field, not a deck. */
+  surface?: "earth-v1";
   drape?: boolean;
   id: string;
   title: string;

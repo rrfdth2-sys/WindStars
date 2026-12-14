@@ -9,7 +9,23 @@ export async function wetAtlas(page, survey, capture) {
   await atlas.evaluate((c) => {
     const ctx = c.getContext("2d"),
       original = ctx.drawImage;
-    window.v01Chart = { draws: [] };
+    window.v01Chart = { draws: [], touch: [] };
+    const log = (event) => {
+      window.v01Chart.touch.push([
+        Math.round(event.timeStamp),
+        event.type,
+        event.target.id,
+        event.pointerId ?? null,
+      ]);
+    };
+    const events = [
+      "pointerdown",
+      "pointerup",
+      "pointercancel",
+      "lostpointercapture",
+      "click",
+    ];
+    events.forEach((t) => document.addEventListener(t, log, true));
     ctx.drawImage = function (image, ...args) {
       if (image.width === 510 && image.height === 510) {
         const { a, b, c, d, e, f } = this.getTransform();
@@ -19,6 +35,7 @@ export async function wetAtlas(page, survey, capture) {
     };
     window.v01Chart.release = () => {
       ctx.drawImage = original;
+      events.forEach((t) => document.removeEventListener(t, log, true));
     };
   });
   const read = () =>
@@ -141,7 +158,32 @@ export async function wetAtlas(page, survey, capture) {
       }
       return report;
     }, survey);
-  await page.tap("#chartAll");
+  // A touchscreen tap is not an acknowledgement of the resulting click.
+  // Check the real UI and the new projected render, not a timed delay.
+  const tapDraw = async (selector, expectAll) => {
+    const previous = await page.evaluate(() => window.v01Chart.draws.length);
+    await page.tap(selector);
+    try {
+      await page.waitForFunction(
+        ([n, expected]) =>
+          window.v01Chart.draws.length > n &&
+          document.querySelector("#chartAll")?.getAttribute("aria-pressed") ===
+            String(expected),
+        [previous, expectAll],
+        { polling: 50, timeout: 5000 },
+      );
+    } catch (e) {
+      const log = await page.evaluate(() => window.v01Chart.touch);
+      throw Error(
+        selector +
+          ": expected draw " +
+          expectAll +
+          " after touch: " +
+          JSON.stringify(log),
+      );
+    }
+  };
+  await tapDraw("#chartAll", true);
   const full = await read(),
     k = (2 * 466) / 628;
   assert(
@@ -149,7 +191,7 @@ export async function wetAtlas(page, survey, capture) {
       (q, i) => Math.abs(q - [k, 0, 0, k, 510 - k * 66, 510][i]) < 0.001,
     ),
   );
-  await page.tap("#chartIn");
+  await tapDraw("#chartIn", false);
   const r = await atlas.boundingBox();
   const cdp = await page.context().newCDPSession(page);
   for (const [type, u, v] of [
@@ -165,7 +207,16 @@ export async function wetAtlas(page, survey, capture) {
         : [],
     });
   }
-  await cdp.detach();
+  // Wait for the real swipe to leave pointer capture. Keep the same
+  // session until the final tap has actually reset the atlas.
+  await page.waitForFunction(
+    () =>
+      window.v01Chart.touch.some(
+        (e) => e[1] === "lostpointercapture" && e[2] === "atlas",
+      ),
+    null,
+    { polling: 20, timeout: 4500 },
+  );
   const panned = await read();
   assert(
     Math.abs(panned.matrix[0] - k * 1.5) < 0.001 &&
@@ -181,13 +232,17 @@ export async function wetAtlas(page, survey, capture) {
       "base64",
     ),
   );
-  await page.tap("#chartAll");
+  await tapDraw("#chartAll", true);
   const reset = await read();
   assert.deepEqual(
     reset,
     full,
     "the same field and pixels must survive a zoom reset",
   );
-  await page.evaluate(() => window.v01Chart.release());
-  return { full, panned, resetMatch: true };
+  const touch = await page.evaluate(() => {
+    window.v01Chart.release();
+    return window.v01Chart.touch;
+  });
+  await cdp.detach();
+  return { full, panned, resetMatch: true, touch };
 }

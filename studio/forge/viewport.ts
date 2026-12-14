@@ -464,7 +464,7 @@ export function viewport(h: Host) {
       }
     }
     for (const w of d.ways)
-      if (w.points.some((p) => p[3] === layer)) {
+      if (w.surface !== "earth-v1" && w.points.some((p) => p[3] === layer)) {
         const road = new T.Mesh(
           ribbon(w, terrain.y).geometry,
           new T.MeshLambertMaterial({ color: w.color, side: T.DoubleSide }),

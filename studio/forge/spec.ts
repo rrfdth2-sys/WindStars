@@ -69,6 +69,7 @@ export type Route = {
   color?: number;
   maxGrade?: number;
   drape?: boolean;
+  surface?: Way["surface"];
   sag?: number;
 };
 export type Template = {

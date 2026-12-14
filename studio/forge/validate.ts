@@ -256,7 +256,7 @@ export function parseProject(raw: unknown): Project {
       keys(
         w,
         "id title kind width nodes",
-        "tension support color maxGrade drape sag",
+        "tension support color maxGrade drape sag surface",
       );
       unique(w.id);
       text(w.title, 32);
@@ -268,6 +268,13 @@ export function parseProject(raw: unknown): Project {
       opt(w.sag, 0, 8);
       if (w.drape !== undefined)
         check(typeof w.drape === "boolean", "贴地开关无效");
+      if (w.surface !== undefined)
+        check(
+          w.surface === "earth-v1" && !!a.exterior && w.kind === "path" &&
+          w.drape !== false && w.width >= Math.SQRT2 && w.sag === undefined &&
+          w.support === undefined && w.color === undefined,
+          "贴地土路仅适用于外扩区地表步道，宽度不得小于 1m 格网对角线，不能带桥面参数",
+        );
       color(w.color);
       list(w.nodes, 40, 2);
       let length = 0;

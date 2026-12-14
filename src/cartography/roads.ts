@@ -38,6 +38,9 @@ export function buildInfrastructure(
     jade = 0x326375;
   for (const d of districts) {
     for (const w of d.ways) {
+      // A ground trail is the painted valley itself. A second Rapier mesh here
+      // would reintroduce the 55 mm lip at forks and steep crossfalls.
+      if (d.exterior && w.kind === "path" && w.surface === "earth-v1") continue;
       const { positions, indices, geometry, sides } = ribbon(w);
       const road = mesh(scene, geometry, w.color);
       road.name = "network/way/" + w.id;

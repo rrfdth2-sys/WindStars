@@ -1,0 +1,238 @@
+{
+  "source": "B24 via V01-A 04bf5f0 + b74e0f4 active.ts, studio=2 / real pilot keyboard + Adventure 60Hz simulation and Rapier; not display FPS",
+  "status": "PASS",
+  "b24": "928ce5750be753d9886bc13ffe125608511c950004550ea55b5514970ea1b080",
+  "district": "2ef6898aa8b03c6259b0ee4a069b1fe9f5a9df4e039394588ba539a11d37f135",
+  "start": [
+    240,
+    21.502866119241368,
+    132,
+    "L0"
+  ],
+  "android": "NOT RUN",
+  "dynamicWater": "NOT RUN",
+  "bridge": "NOT RUN",
+  "buildings": "NOT RUN",
+  "coldReload": "NOT RUN",
+  "legs": [
+    {
+      "tag": "B24",
+      "region": "windstars.base.site.meadow",
+      "xyz": [
+        239.9995,
+        21.5229,
+        131.9995
+      ],
+      "errorMm": 20.187,
+      "ready": true,
+      "steps": 0
+    },
+    {
+      "tag": "new bank",
+      "region": "windstars.base.network.creekwind",
+      "xyz": [
+        250.9825,
+        23.8252,
+        131.9747
+      ],
+      "errorMm": 18.646,
+      "ready": true,
+      "steps": 205
+    },
+    {
+      "tag": "main fork",
+      "region": "windstars.base.network.creekwind",
+      "xyz": [
+        295.8972,
+        20.6552,
+        113.0476
+      ],
+      "errorMm": 16.499,
+      "ready": true,
+      "steps": 929
+    },
+    {
+      "tag": "west lookout",
+      "region": "windstars.base.network.creekwind",
+      "xyz": [
+        301.0398,
+        19.3547,
+        71.0965
+      ],
+      "errorMm": 12.505,
+      "ready": true,
+      "steps": 1551
+    },
+    {
+      "tag": "back to fork",
+      "region": "windstars.base.network.creekwind",
+      "xyz": [
+        296.0522,
+        20.6312,
+        113.0177
+      ],
+      "errorMm": 15.794,
+      "ready": true,
+      "steps": 2180
+    },
+    {
+      "tag": "village entrance",
+      "region": "windstars.base.network.creekwind",
+      "xyz": [
+        314.9531,
+        19.103,
+        93.9553
+      ],
+      "errorMm": 13.273,
+      "ready": true,
+      "steps": 2569
+    },
+    {
+      "tag": "ring fork",
+      "region": "windstars.base.network.creekwind",
+      "xyz": [
+        331.9403,
+        19.396,
+        85.9068
+      ],
+      "errorMm": 13.797,
+      "ready": true,
+      "steps": 2873
+    },
+    {
+      "tag": "dry bank only",
+      "region": "windstars.base.network.creekwind",
+      "xyz": [
+        344.0348,
+        18.4431,
+        85.0361
+      ],
+      "errorMm": 13.272,
+      "ready": true,
+      "steps": 3075
+    },
+    {
+      "tag": "rejoin ring",
+      "region": "windstars.base.network.creekwind",
+      "xyz": [
+        332.0236,
+        19.3838,
+        86.0176
+      ],
+      "errorMm": 13.886,
+      "ready": true,
+      "steps": 3284
+    },
+    {
+      "tag": "loop closed",
+      "region": "windstars.base.network.creekwind",
+      "xyz": [
+        315.0892,
+        19.093,
+        94.115
+      ],
+      "errorMm": 13.205,
+      "ready": true,
+      "steps": 4324
+    },
+    {
+      "tag": "return via main",
+      "region": "windstars.base.network.creekwind",
+      "xyz": [
+        250.9404,
+        23.8166,
+        132.0049
+      ],
+      "errorMm": 18.944,
+      "ready": true,
+      "steps": 5417
+    },
+    {
+      "tag": "B24 returned",
+      "region": "windstars.base.site.meadow",
+      "xyz": [
+        240.0342,
+        21.5299,
+        131.9987
+      ],
+      "errorMm": 19.984,
+      "ready": true,
+      "steps": 5613
+    }
+  ],
+  "scene": {
+    "districts": [
+      "jade-valley",
+      "windstars-underground-review",
+      "creekwind"
+    ],
+    "ways": [
+      {
+        "id": "cw-main",
+        "stations": 124,
+        "render": "terrain",
+        "duplicateRapier": false
+      },
+      {
+        "id": "cw-ring",
+        "stations": 147,
+        "render": "terrain",
+        "duplicateRapier": false
+      },
+      {
+        "id": "cw-west",
+        "stations": 70,
+        "render": "terrain",
+        "duplicateRapier": false
+      },
+      {
+        "id": "cw-east",
+        "stations": 22,
+        "render": "terrain",
+        "duplicateRapier": false
+      }
+    ],
+    "stamps": 413,
+    "paintCount": 413,
+    "stationGap": 0.0004995117187505116,
+    "features": 28,
+    "colliders": 793
+  },
+  "trace": {
+    "steps": 5613,
+    "crossings": 2,
+    "forbidden": 0,
+    "flight": 0,
+    "climb": 0,
+    "air": 0,
+    "swim": 0,
+    "warp": 0,
+    "maxStep": 0.07880856989428982,
+    "maxSurfaceError": 0.021182363033293683,
+    "maxChunks": 9,
+    "firstProblem": null,
+    "maxRenderRapier": 2.942490375801299e-7,
+    "readbacks": 5194,
+    "lateral": 0.14770240325795678
+  },
+  "end": {
+    "layer": "L0",
+    "name": "",
+    "xyz": [
+      240.034,
+      21.53,
+      131.999
+    ],
+    "anim": "idle",
+    "aboard": -1,
+    "swimming": false,
+    "ground": true,
+    "frames": 5630,
+    "swimFrames": 0,
+    "minY": 17.12,
+    "layers": [
+      "L0"
+    ]
+  },
+  "guard": true
+}
