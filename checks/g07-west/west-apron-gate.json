@@ -1,0 +1,150 @@
+{
+  "mode": "exact measured near-mouth P4 gate; zero excavation",
+  "sourceSha256": "63a0c3c5b44245fe4d3d2464344c92eff75f0661064f954c315152b90c9fed62",
+  "first": [
+    {
+      "offset": -3,
+      "standAtFloor": false,
+      "floor": null,
+      "headroom": null,
+      "legacy": null,
+      "restoreErrorM": null
+    },
+    {
+      "offset": -2.7,
+      "standAtFloor": false,
+      "floor": null,
+      "headroom": null,
+      "legacy": null,
+      "restoreErrorM": null
+    },
+    {
+      "offset": 0,
+      "standAtFloor": true,
+      "floor": -9.7,
+      "headroom": 10.6971,
+      "legacy": "windstars.base.selenite",
+      "restoreErrorM": 0
+    },
+    {
+      "offset": 2.7,
+      "standAtFloor": true,
+      "floor": -9.7,
+      "headroom": 10.6971,
+      "legacy": "windstars.base.selenite",
+      "restoreErrorM": 0
+    },
+    {
+      "offset": 3,
+      "standAtFloor": true,
+      "floor": -9.7,
+      "headroom": 10.6971,
+      "legacy": "windstars.base.selenite",
+      "restoreErrorM": 0
+    }
+  ],
+  "measuredStockWall": [
+    {
+      "heightAboveDesign": 0.35,
+      "stockDistance": 2.08423,
+      "colliderShape": 6,
+      "wallXZ": [
+        -138.307207,
+        -75.92343
+      ],
+      "inwardNormal": [
+        -0.58124,
+        0,
+        -0.81373
+      ]
+    },
+    {
+      "heightAboveDesign": 1,
+      "stockDistance": 2.08423,
+      "colliderShape": 6,
+      "wallXZ": [
+        -138.307207,
+        -75.92343
+      ],
+      "inwardNormal": [
+        -0.58124,
+        0,
+        -0.81373
+      ]
+    },
+    {
+      "heightAboveDesign": 1.7,
+      "stockDistance": 2.08423,
+      "colliderShape": 6,
+      "wallXZ": [
+        -138.307207,
+        -75.92343
+      ],
+      "inwardNormal": [
+        -0.58124,
+        0,
+        -0.81373
+      ]
+    },
+    {
+      "heightAboveDesign": 2.6,
+      "stockDistance": 1.69036,
+      "colliderShape": 6,
+      "wallXZ": [
+        -138.203573,
+        -76.303422
+      ],
+      "inwardNormal": [
+        -0.54916,
+        0.00712,
+        -0.83569
+      ]
+    }
+  ],
+  "observedSameAxisDriftM": 0.39387,
+  "identicalFullWidthWeldStation": "NOT PROVEN",
+  "geometry": "HOLD_PATCH_NOT_APPLICABLE_AT_B_ORIGINAL_STATION",
+  "reason": "Only 3/5 samples recover legacy landing; no certified 6m by 3m common seam. The ray travel difference is not a future seam error but excludes assuming a vertical stock wall from one height.",
+  "proposal": {
+    "shape": "single stock wall normal, no cut/mesh",
+    "outerWallXZ": [
+      -138.307207,
+      -75.92343
+    ],
+    "floorDatumM": -9.7,
+    "fromProbeXZ": [
+      -137.75881,
+      -77.93422
+    ],
+    "inward": [
+      -0.581241,
+      -0.813731
+    ],
+    "tangent": [
+      0.813731,
+      -0.581241
+    ],
+    "apronRowsInwardM": [
+      0.1,
+      0.75,
+      1.5,
+      2.25,
+      3
+    ],
+    "crossOffsetsM": [
+      -3,
+      -2.7,
+      -2,
+      -1,
+      0,
+      1,
+      2,
+      2.7,
+      3
+    ],
+    "noTargetRemeshWithoutSafePlane": true
+  },
+  "separation6p5": "UNKNOWN; no neighboring opposing void paired at this reservation",
+  "authoritativeMapChanged": false,
+  "localGeometryAndTwoWayMovement": "NOT RUN"
+}
