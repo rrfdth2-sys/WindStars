@@ -301,7 +301,7 @@ export function geology(a: Area): Study | undefined {
     if(f.support!==undefined){
       const original=f.id==="loading-bay"?["siding","x",-113.9,-96.84,6.48]:
         f.id==="entry-collar"?["brace","z",-113,-85.57,5.5]:null;
-      check(f.support==="prism-anchors-v1"&&g.preserveLegacy&&c.id==="prism-atrium"&&original&&
+      check((f.support==="prism-anchors-v1"||(f.id==="entry-collar"&&f.support==="prism-grounded-v2"))&&g.preserveLegacy&&c.id==="prism-atrium"&&original&&
         [f.kind,f.along,x,z,f.span].every((k,i)=>k===original[i]),
         "岩壁锚件只可接原折光矿厅已测位置，不支持移动装置后复用");
     }

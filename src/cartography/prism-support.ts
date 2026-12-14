@@ -15,7 +15,8 @@ const points:{
 // colliders and historic walkable envelopes stay exactly where they were.
 export function mountPrismSupports(scene:T.Scene,shell:T.Mesh,phys:Physics,plan:Study,material:T.Material) {
   const active=new Set((plan.fittings??[]).filter(f=>f.support==="prism-anchors-v1").map(f=>f.id));
-  if(!active.size)return;
+  const grounded=plan.fittings?.some(f=>f.id==="entry-collar"&&f.support==="prism-grounded-v2");
+  if(!active.size&&!grounded)return;
   shell.updateWorldMatrix(true,false);
   phys.world.updateSceneQueries();
   const pos:number[]=[], col:number[]=[], idx:number[]=[], tag:number[]=[], bleed:number[]=[];
@@ -60,6 +61,40 @@ export function mountPrismSupports(scene:T.Scene,shell:T.Mesh,phys:Physics,plan:
     box(stop.clone().addScaledVector(dir,-.185),wall,link.size+.058,link.size*.75+.055,0x534254,6);
     report.push({id:link.id,source:link.source,start:start.toArray(),joint:from.toArray(),rock:stop.toArray(),length:hit.distance,rayDelta,clearance,samples});
   }
+  const foundations:{base:number[];limb:number[];join:number[];jambContact:number[];rayDelta:number;minClearance:number}[]=[];
+  if(grounded) {
+    const floor=scene.getObjectByName("network/rock");
+    if(!floor)throw Error("折光门架原有地面缺失");
+    floor.updateWorldMatrix(true,false);
+    for(const [x0, joint] of [[-119,-115.75],[-107,-110.25]]){
+      const z=-85, oldRadius=.62, timberHalf=.395, plinthHalf=.431;
+      if(Math.SQRT2*plinthHalf>=oldRadius||timberHalf>plinthHalf)throw Error("木柱超出既有基座碰撞");
+      const at=new T.Vector3(x0,-8.55,z), down=new T.Vector3(0,-1,0);
+      const hit=new T.Raycaster(at,down,.8,1.4).intersectObjects([floor,shell],false)[0];
+      if(!hit?.face||hit.face.normal.y<.92)throw Error("折光门架柱脚未命中原地坪");
+      const floorY=hit.point.y, rayDelta=Math.abs(phys.ray(at,down,1.4)-hit.distance);
+      if(rayDelta>.014||Math.abs(floorY+9.7)>.04)throw Error("折光门架原地坪发生变化");
+      const base=new T.Vector3(x0,floorY,z), throat=new T.Vector3(x0,-7.315,z),
+        landing=new T.Vector3(joint,-7.315,-85.56), signed=Math.sign(joint-x0);
+      // Both footings visibly reach the old floor. Those stone/timber
+      // replacements occupy the existing full-height cylindrical colliders.
+      box(base.clone().add(new T.Vector3(0,-.025,0)),base.clone().add(new T.Vector3(0,.32,0)),plinthHalf,plinthHalf,0x645d67,1);
+      box(base.clone().add(new T.Vector3(0,.28,0)), throat.clone().add(new T.Vector3(0,.16,0)),timberHalf,timberHalf,0x815137,5);
+      box(throat.clone().add(new T.Vector3(0,-.145,0)),throat.clone().add(new T.Vector3(0,.065,0)),.428,.428,0x775750,5);
+      // Short deep mortise caps join each standing jamb to its own pier,
+      // rather than occupying the floor or spanning the center opening.
+      const a=throat.clone().add(new T.Vector3(-signed*.28,0,0)), b=landing.clone().add(new T.Vector3(signed*.18,0,0));
+      box(a,b,.36,.116,0x905839,5);
+      box(landing.clone().add(new T.Vector3(0,-.112,0)),landing.clone().add(new T.Vector3(0,.135,0)),.245,.348,0x735451,5);
+      const jambRay=new T.Raycaster(new T.Vector3(joint,-7.61,-85.57),new T.Vector3(0,1,0),.17,.5);
+      const jambContact=jambRay.intersectObject(shell,false)[0];
+      if(!jambContact?.face||jambContact.face.normal.y>-.95||jambContact.point.y>landing.y+.12)
+        throw Error("折光门架承梁无法承托原木架脚");
+      const minClearance=throat.y-.116-floorY;
+      if(minClearance<2.25)throw Error("新承梁低于旧通行保护带");
+      foundations.push({base:base.toArray(),limb:throat.toArray(),join:landing.toArray(),jambContact:jambContact.point.toArray(),rayDelta,minClearance});
+    }
+  }
   const g=new T.BufferGeometry();
   g.setAttribute("position",new T.Float32BufferAttribute(pos,3));
   g.setAttribute("color",new T.Float32BufferAttribute(col,3));
@@ -70,5 +105,6 @@ export function mountPrismSupports(scene:T.Scene,shell:T.Mesh,phys:Physics,plan:
   supports.name="network/prism-anchored-fittings";
   supports.userData.dynamic=true;
   supports.userData.survey=report;
+  supports.userData.foundations=foundations;
   scene.add(supports);
 }

@@ -7,6 +7,7 @@ import { reviewGalleryFall } from "../water/gallery-review";
 import { bodyById } from "./water/catalog";
 import { cellAt, underground } from "./cells";
 import { layout } from "./layout";
+import { studies } from "./active";
 
 // Only dress the surveyed rooms. A clean Studio draft does not inherit props
 // or colliders from a room it does not contain.
@@ -38,10 +39,14 @@ export function galleries(scene: T.Scene, phys: Physics) {
     h: number,
     r: number,
     c: T.Material,
+    withTimberFoot = false,
   ) {
-    cyl(scene, iron, x, y + h * 0.5, z, r * 0.76, r, h, 8);
+    // The existing full-height column's collider never changes. Only the
+    // lower visual barrel is replaced by the surveyed stone/timber footing.
+    const cut=withTimberFoot?2.39:0;
+    cyl(scene, iron, x, y + (h + cut) * .5, z, r * .76, r + (r * .76-r) * cut/h, h-cut, 8);
     phys.disc(x, y + h * 0.5, z, r, h * 0.5);
-    for (const a of [0.18, 0.51, h - 0.53, h - 0.19]) {
+    for (const a of (withTimberFoot?[h - 0.53, h - 0.19]:[0.18, 0.51, h - 0.53, h - 0.19])) {
       cyl(
         scene,
         a === 0.18 ? jade : gold,
@@ -70,8 +75,9 @@ export function galleries(scene: T.Scene, phys: Physics) {
   const has = (id: string, x: number, z: number) => cellAt(x, z)?.id === id;
   if (has("prism-atrium", -113, -91)) {
     const y = -9.7;
+    const grounded=studies[0]?.caveStudy?.fittings?.some(f=>f.id==="entry-collar"&&f.support==="prism-grounded-v2");
     for (const x of [-119, -107])
-      for (const z of [-97, -85]) pier(x, y, z, 9.5, 0.62, aqua);
+      for (const z of [-97, -85]) pier(x, y, z, 9.5, 0.62, aqua, !!grounded&&z===-85);
     const crown = group(scene, -113, y + 5.6, -91);
     for (let j = 0; j < 3; j++) {
       const halo = mesh(

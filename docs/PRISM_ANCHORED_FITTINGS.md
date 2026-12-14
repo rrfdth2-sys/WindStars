@@ -16,3 +16,8 @@ node tools/forge.mjs trial .studio-build/prism/selected.json studio/examples/s6b
 node tests/prism-support-live.mjs /path/to/exact/b19/districts.json .studio-build/prism/production/districts.json .studio-build/prism/comparison
 ```
 Orig cooked map SHA `ad7bb3427d72304143adcfbce78909a860276620c29c92d761e58e528d0363b9`; revised cooked map SHA `2b336efc2ff67077f9af5365503913d7af53ff78b31cee733ba5f45e1e788811`. No C06 change.
+
+## Grounded revision (right-side only)
+The parked loading bay remains exactly as before. At the right entry, 416 original floor/drill candidates around the two wood feet were screened and free-standing posts in these prospective areas would consume old footholds. The revised visual uses two existing colliding piers at (-119, -85) and (-107, -85). Their lower barrels become stone plinths and thick timber legs, with load-bearing caps joining each old elevated jamb. The old cylindrical collider and path remain unchanged: 0.62 m radius and 9.5 m height; footing corners remain under 0.61 m from center. The floor and old jamb underside are ray-tested against real meshes, and the ground is also checked against Rapier.
+
+Pass `grounded` as final argument to the candidate test to generate the revised project, and to the live test using the previous four-anchor candidate as baseline. Revised cooked SHA `eee6802f888cfe09ccff37a0ed794d289a8b3697bad703a64cc532e0b87c9691`. This independent checkpoint is pending paired visual and old-space regression after environment recovery.

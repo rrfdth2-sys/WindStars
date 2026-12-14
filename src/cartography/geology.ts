@@ -19,7 +19,7 @@ export type Fitting = {
   at: [number, number]; // floor x,z
   along: "x" | "z";
   span: number; // post spacing, or length of the static loading siding
-  support?: "prism-anchors-v1";
+  support?: "prism-anchors-v1" | "prism-grounded-v2";
 };
 export const offsetAt = (r: Fitting, s: number, a: number): [number, number] =>
   r.along === "x" ? [r.at[0] + s, r.at[1] + a] : [r.at[0] - a, r.at[1] + s];
