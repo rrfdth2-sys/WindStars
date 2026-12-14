@@ -1,9 +1,11 @@
 import assert from "node:assert/strict";
 import {execFileSync} from "node:child_process";
-import {writeFileSync} from "node:fs";
+import {readFileSync,writeFileSync} from "node:fs";
 import {loadForge} from "../tools/forge-loader.mjs";
 import {withBrowser} from "./browser.mjs";
 
+const hostIdentity=process.argv.includes("--identity");
+const identityRaw=hostIdentity?readFileSync("tests/fixtures/g07-m01-source-identity.json","utf8"):undefined;
 const PROFILE="77674263775af8a8e32e6a8af8f0a9d783aa8754";
 const P3="af09f21390ad863c17a0de6d7d4c5118898ae80d";
 const old=JSON.parse(execFileSync("git",["show",PROFILE+":checks/g07-v23/m01-smooth.json"]));
@@ -99,15 +101,31 @@ await withBrowser(async(page,_ctx,url)=>{
   const replay=await page.evaluate(async args=>{
     const {replay}=await import("/tests/g07-m01-p3-shell.fixture.ts");
     return replay(...args);
-  },toJson(p));
+  },[...toJson(p),identityRaw]);
   assert.equal(replay.shellColliderCount,1);
   assert(replay.rayGaps.every(a=>[a.upper,a.lower].every(h=>h.mesh!==null&&h.physics!==null&&Math.abs(h.mesh-h.physics)<.0001)));
   const minRayGap=Math.min(...replay.rayGaps.map(a=>a.upper.physics-a.lower.physics));
   assert(minRayGap>=6.5);
   assert(replay.walks.every(a=>a.ticks<180&&a.ground&&a.escaped===0),JSON.stringify(replay.walks));
-  const {rayGaps,...r}=replay;
+  const {rayGaps,identity,...r}=replay;
+  if(hostIdentity){
+    assert.equal(identity.ids.length,98);
+    assert.equal(identity.ids.filter(x=>x.slot==="upper").length,49);
+    assert.equal(identity.ids.filter(x=>x.slot==="lower").length,49);
+    assert.deepEqual([...new Set(identity.ids.map(x=>x.sourceLayer))],["L-1"]);
+    assert.equal(new Set(identity.ids.map(x=>x.sourceId)).size,2);
+    assert.equal(new Set(identity.ids.map(x=>x.scratchKey)).size,2);
+    assert.equal(new Set(identity.ids.map(x=>x.fixtureId)).size,2);
+    assert.deepEqual(identity.browserRefusals,["G07_TEST_SOURCE_NOT_PINNED","G07_TEST_SOURCE_NOT_PINNED",
+       "G07_TEST_SOURCE_NOT_PINNED","G07_TEST_FIXTURE_NOT_PINNED"]);
+    result.semanticIdentityHost=identity;
+  }
+
   result.surrogatePhysical={...r,sampledRayCount:rayGaps.length,minRayGapM:minRayGap,
     evidence:rayGaps.map(a=>[a.x,a.z,a.upper.physics,a.lower.physics,a.upper.mesh,a.lower.mesh])};
 },{viewport:{width:760,height:420},isMobile:false,hasTouch:false});
-if(process.argv[2])writeFileSync(process.argv[2],JSON.stringify(result,null,2)+"\n");
-console.log(JSON.stringify({...result,surrogatePhysical:{...result.surrogatePhysical,evidence:undefined}}));
+const outfile=process.argv.slice(2).find(a=>a!=="--identity");
+if(outfile)writeFileSync(outfile,JSON.stringify(result,null,hostIdentity?0:2)+"\n");
+console.log(JSON.stringify({...result,semanticIdentityHost:result.semanticIdentityHost&&{
+  samples:result.semanticIdentityHost.ids.length,browserRefusals:result.semanticIdentityHost.browserRefusals},
+surrogatePhysical:{...result.surrogatePhysical,evidence:undefined}}));
