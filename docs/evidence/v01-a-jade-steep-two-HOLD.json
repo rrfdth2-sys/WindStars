@@ -1,0 +1,110 @@
+{
+  "stage": "V01-A dry access only",
+  "b24": "928ce5750be753d9886bc13ffe125608511c950004550ea55b5514970ea1b080",
+  "exterior": "c747aec5fa5d5047bc411b9e68bf86057fa88ca18647a5afe61301dd869cefa8",
+  "source": "B24 browser entry /?studio=2, test-only sessionStorage, pilot keyboard + 60 Hz Adventure.tick + Rapier, no transports or warp after spawn",
+  "start": [
+    203.723,
+    8.055,
+    166.411,
+    "L0"
+  ],
+  "android": "NOT RUN",
+  "bridge": "NOT RUN",
+  "dynamicWater": "NOT RUN",
+  "clock": "simulated 60Hz, not display FPS",
+  "route": [
+    {
+      "kind": "old",
+      "id": "windstars.base.network.jade-valley",
+      "xyz": [
+        203.72300720214844,
+        8.06710018157959,
+        166.41099548339844
+      ],
+      "error": 0.012100105285645313,
+      "ready": true,
+      "colliders": 799,
+      "chunkCount": 9
+    },
+    {
+      "kind": "outbound",
+      "id": "windstars.base.network.jade-valley",
+      "xyz": [
+        188.96487426757812,
+        8.01209987640381,
+        166.38641357421875
+      ],
+      "error": 0.012100105285645313,
+      "ready": true,
+      "colliders": 799,
+      "chunkCount": 9
+    },
+    {
+      "kind": "outbound",
+      "id": "windstars.base.network.jade-valley",
+      "xyz": [
+        189.04345703125,
+        14.604834213256837,
+        132.12982177734375
+      ],
+      "error": 0.03270239114761431,
+      "ready": true,
+      "colliders": 799,
+      "chunkCount": 9
+    },
+    {
+      "kind": "outbound",
+      "id": "windstars.base.network.jade-valley",
+      "xyz": [
+        197.01670837402344,
+        8.219864501953126,
+        123.9594497680664
+      ],
+      "error": 0.05889910936355669,
+      "ready": true,
+      "colliders": 794,
+      "chunkCount": 9
+    }
+  ],
+  "status": "HOLD",
+  "startState": {
+    "layer": "L0",
+    "name": "栖灯谷",
+    "xyz": [
+      203.723,
+      8.067,
+      166.411
+    ],
+    "anim": "idle",
+    "aboard": -1,
+    "swimming": false,
+    "ground": true,
+    "frames": 45,
+    "swimFrames": 0,
+    "minY": 8.07,
+    "layers": [
+      "L0"
+    ]
+  },
+  "scene": {
+    "districts": [
+      "jade-valley",
+      "windstars-underground-review",
+      "creekwind"
+    ],
+    "chunks": 23,
+    "triangles": 33006,
+    "horizon": {
+      "bands": 3,
+      "vertices": 24999,
+      "overlaps": 0
+    },
+    "render": {
+      "frame": 1,
+      "calls": 826,
+      "triangles": 1258344
+    }
+  },
+  "failure": "{\"id\":\"windstars.base.network.jade-valley\",\"xyz\":[197.01670837402344,8.219864501953126,123.9594497680664],\"error\":0.05889910936355669,\"ready\":true,\"colliders\":794,\"chunkCount\":9}"
+}
