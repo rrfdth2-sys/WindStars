@@ -40,9 +40,19 @@ await withBrowser(async page=>{
     const views={
       eye:[[-151.4,-7.66,-89.8],[-149.16,-4.42,-82.0]],
       source:[[-151.8,-5.65,-86.4],worldSource],
-      landing:[[-146.2,-7.77,-85.2],worldImpact],
+      landing:[[-151.45,-7.73,-88.0],worldImpact],
     };
-    const [a,b]=views[key];camera.position.set(...a);camera.lookAt(...b);camera.updateMatrixWorld(true);
+    let [a,b]=views[key];
+    if(key==="landing"){
+      const options=[a,[-150.9,-7.8,-87.7],[-152.3,-7.85,-87.1],[-151.4,-7.66,-89.8],[-149.74,-7.75,-87.6]];
+      const visible=options.find(eye=>{
+        const from=V(...eye),dst=V(...b).add(V(0,.16,0)),distance=from.distanceTo(dst);
+        return phys.ray(from,dst.sub(from).normalize(),distance+.8)>=distance-.08;
+      });
+      if(!visible)throw Error("No unobstructed real landing camera from surveyed candidates");
+      a=visible;b=[b[0],b[1]+.16,b[2]];
+    }
+    camera.position.set(...a);camera.lookAt(...b);camera.updateMatrixWorld(true);
     candidate.visible=revised;stock.visible=!revised;
     renderer.render(scene,camera);renderer.getContext().finish();
     const direction=V(...b).sub(camera.position).normalize();
@@ -55,10 +65,11 @@ await withBrowser(async page=>{
  assert.equal(data.after.standing,true);
  assert(data.roof.every((h,i)=>Math.abs(h-data.after.roofs[i])<.006));
  assert(data.after.water.slice(0,2).every(w=>w?.body==="crystal-creek"));
- assert.deepEqual(data.triangles,[52,10,8]);
+ assert.deepEqual(data.triangles,[156,10,8]);
  const cameras=[];
  for(const key of ["eye","source","landing"])for(const revised of [false,true]){
    const a=await page.evaluate(([k,r])=>window.crystalCamera(k,r),[key,revised]);
+   if(key==="landing")assert(a.occlusionRay>=a.distance-.08,"landing camera physically occluded");
    await page.screenshot({path:join(out,(revised?"after-":"before-")+key+".png")});
    cameras.push({key,revised,...a});
  }
