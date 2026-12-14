@@ -1,0 +1,84 @@
+{
+  "schema": "windstars.v01-f.private-blackbox.1",
+  "lane": "delayedFailure",
+  "browser": "158.0.8127.0",
+  "status": "PASS scoped WebGL only",
+  "platform": "Chromium / SwiftShader mobile touch emulation, native RAF, not Android",
+  "viewport": {
+    "width": 844,
+    "height": 390
+  },
+  "entry": "https://appassets.androidplatform.net/index.html",
+  "payload": {
+    "files": 71,
+    "bytes": 19786921,
+    "sha256": "35526e15b6988bc9909eecd9dd70000a8b772c10759f853ce8dcef86de6f3ee8"
+  },
+  "fixture": "Isolated synthetic save v2, never session storage; no gameplay hooks",
+  "admission": "HOLD",
+  "signing": "NOT RUN",
+  "android": "NOT RUN",
+  "runs": [
+    {
+      "key": "missing-on-open",
+      "position": {
+        "region": "windstars.base.site.meadow",
+        "layer": "L0",
+        "xyz": [
+          0,
+          0,
+          0
+        ],
+        "yaw": 0
+      },
+      "files": 61,
+      "privateFiles": 36,
+      "privateReads": 36,
+      "bytes": 19539681,
+      "errors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Error: private V01-B candidate missing\n    at sl (https://appassets.androidplatform.net/assets/index-BX3YrLTS.js:2:44828"
+      ],
+      "images": {},
+      "samples": [
+        {
+          "label": "ready",
+          "place": "风语草原",
+          "layer": "L0  ·  18 m",
+          "context": "",
+          "perf": "0.3 FPS  3735.3 ms\n1285 次绘制  1822229 三角面\n25 刚体  814 碰撞体\n100% 分辨率  136.3 MB JS",
+          "canvas": [
+            725,
+            335
+          ],
+          "memory": 146086467,
+          "t": 49010
+        }
+      ],
+      "boot": {
+        "ready": true,
+        "time": 48558,
+        "active": "https://appassets.androidplatform.net/index.html",
+        "noDebug": true,
+        "trialFree": true,
+        "webgl": true
+      },
+      "cold": {
+        "files": 24,
+        "bytes": 18949436
+      },
+      "notice": "加载失败 · 区域资源未就绪，进度已保留",
+      "refused": true,
+      "final": {
+        "region": "windstars.base.site.meadow",
+        "layer": "L0",
+        "xyz": [
+          0,
+          0.05799916076660239,
+          0
+        ],
+        "yaw": 0
+      }
+    }
+  ]
+}

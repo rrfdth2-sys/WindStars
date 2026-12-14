@@ -236,6 +236,58 @@ try {
   } finally {
     p.world.free();
   }
+
+  {
+    // Recreate the local pre-existing scenery recipe in the host collider
+    // stream. This is an isolated causal control, not a production launch.
+    const { blockers } = await server.ssrLoadModule("/src/nature.ts");
+    const { plotsClear } = await server.ssrLoadModule("/src/world/strata.ts");
+    const plots = JSON.parse(fs.readFileSync("src/world/plots.json"));
+    const affected = plots.stones.filter(
+      ([x, z, s]) =>
+        s > 0.9 &&
+        !plotsClear(x, z) &&
+        Math.hypot(x - 82, z - 68) < 0.8 * s + 0.289,
+    );
+    assert.equal(affected.length, 1);
+    const [x, z, s] = affected[0],
+      y = height(x, z);
+    const blocked = new Vector3(82, height(82, 68), 68),
+      clear = new Vector3(82, height(82, 72), 72);
+    const before = blockers.length,
+      blocker = [x, z, s * 0.8, y - 1, y + s * 0.78];
+    const probe = (include) => {
+      if (include) blockers.push(blocker);
+      const q = new Physics();
+      try {
+        return { test: q.canStand(blocked), control: q.canStand(clear) };
+      } finally {
+        q.world.free();
+        blockers.length = before;
+      }
+    };
+    const bare = probe(false),
+      obstructed = probe(true);
+    assert.deepEqual(bare, { test: true, control: true });
+    assert.deepEqual(obstructed, { test: false, control: true });
+    report.stone = {
+      source:
+        "src/world/plots.json via src/world/scenery.ts: local blocker only",
+      sha: createHash("sha256")
+        .update(fs.readFileSync("src/world/plots.json"))
+        .digest("hex"),
+      point: blocked.toArray(),
+      control: clear.toArray(),
+      blocker,
+      distance: Math.hypot(x - 82, z - 68),
+      combined: 0.8 * s + 0.289,
+      bare,
+      obstructed,
+    };
+    ok(
+      "pre-existing scenery stone alone blocks F06a synthetic point; alternate point remains standable",
+    );
+  }
   report.status = "PASS scoped";
   console.log(JSON.stringify(report, null, 2));
 } finally {

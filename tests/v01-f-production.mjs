@@ -21,6 +21,7 @@ assert(
       "broken",
       "distance",
       "enter",
+      "stone",
       "cycling",
       "delayedFailure",
     ].includes(lane) &&
@@ -91,11 +92,12 @@ function verifiedB24() {
   };
 }
 const control =
-  lane === "paired"
+  lane === "paired" || lane === "stone"
     ? verifiedB24()
     : lane === "distance"
       ? previousPayload()
       : undefined;
+const previous = lane === "stone" ? previousPayload() : undefined;
 const proof = path.join(root, lane + "-" + run);
 fs.mkdirSync(proof, { mode: 0o700 });
 const slot = "windstars.save.2",
@@ -228,11 +230,18 @@ const frames = (p, n = 6) =>
   );
 async function runAt(key, position, fn, opts = {}) {
   const source = { ...unchanged, position };
-  const files = opts.b24 || opts.eager ? control.files : contents;
+  const files =
+    opts.eager && previous
+      ? previous.files
+      : opts.b24 || opts.eager
+        ? control.files
+        : contents;
   if (opts.sleeping) assert.equal(summary.residency, "near-1");
   if (opts.b24)
     assert(
-      lane === "paired" && key === "b24-control" && position.region === legacy,
+      (lane === "paired" || lane === "stone") &&
+        key === "b24-control" &&
+        position.region === legacy,
     );
   const ctx = await browser.newContext({
     serviceWorkers: "block",
@@ -946,6 +955,7 @@ try {
     paired,
     distance,
     enter,
+    stone,
     cycling,
     delayedFailure,
   }[lane]();
@@ -1044,12 +1054,14 @@ function count(q) {
   assert(match, q.perf);
   return match.slice(1).map(Number);
 }
-function farStart() { return {
-  region: legacy,
-  layer: "L0",
-  xyz: [0, 0, 0],
-  yaw: 0,
-}; }
+function farStart() {
+  return {
+    region: legacy,
+    layer: "L0",
+    xyz: [0, 0, 0],
+    yaw: 0,
+  };
+}
 function startStable(a, b, mm = 50) {
   assert.equal(a.region, b.region);
   assert.equal(a.layer, b.layer);
@@ -1099,12 +1111,12 @@ async function distance() {
 }
 async function enter() {
   assert.equal(summary.residency, "near-1");
-  // Native x82 z68 sampled in the unmodified meadow, six metres from the
+  // Native x82 z72 sampled in the unmodified meadow, six metres from the
   // prefetch boundary; the player is never placed inside the streamed set.
   const seed = {
     region: legacy,
     layer: "L0",
-    xyz: [82, -7.588188702220926, -47],
+    xyz: [82, -7.344865007201038, -43],
     yaw: 0,
   };
   await runAt(
@@ -1135,7 +1147,7 @@ async function enter() {
       assert(
         log.after.xyz[0] > 88 &&
           log.after.xyz[0] < 105 &&
-          Math.abs(log.after.xyz[2] + 47) < 1,
+          Math.abs(log.after.xyz[2] + 43) < 1,
       );
       assert.equal(log.beforeHUD[2], log.afterHUD[2]);
       assert(log.afterHUD[3] - log.beforeHUD[3] >= 76);
@@ -1283,4 +1295,32 @@ async function delayedFailure() {
     },
     { sleeping: true, late: gap },
   );
+}
+
+// F06a's unsuitable synthetic start must remain rejected. Do not remove
+// a legacy rock in order to pass the streaming test or turn off respawn.
+async function stone() {
+  assert.equal(summary.residency, "near-1");
+  const blocked = read("checks/v01-f/proximity/enter-r1.json").runs[0];
+  assert.equal(blocked.position.region, legacy);
+  assert.deepEqual(blocked.position.xyz, [82, -7.588188702220926, -47]);
+  report.previous = previous.summary;
+  for (const [key, opts] of [
+    ["b24-control", { b24: true }],
+    ["f05-blocked", { eager: true }],
+    ["f06-blocked", { sleeping: true }],
+  ]) {
+    await runAt(
+      key,
+      blocked.position,
+      async ({ persist, log }) => {
+        log.recovered = await persist();
+        startStable(log.recovered, farStart());
+        startStable(log.recovered, blocked.before);
+        assert(d(log.recovered.xyz, blocked.position.xyz) > 90);
+        assert.equal(log.privateFiles, opts.eager ? 38 : 0);
+      },
+      opts,
+    );
+  }
 }
