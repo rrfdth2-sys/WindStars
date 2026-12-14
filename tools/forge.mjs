@@ -1,5 +1,5 @@
 import { loadForge } from "./forge-loader.mjs";
-import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { createHash } from "node:crypto";
 export const example = "studio/examples/jade-valley.json";
@@ -10,6 +10,7 @@ export const digest = (x) =>
   createHash("sha256").update(JSON.stringify(x)).digest("hex");
 const output = (file, data) => writeFileSync(file, fmt(data), { flag: "wx" });
 const help = `npm run forge -- <command>
+  quality-review receipt.json profile.json  V1.0 evidence contract (does not approve release)
   inspect                           current immutable base survey
   cave                                     show reusable cave presets\n  cave base-project.json study.json output.json  append isolated cave overlay\n  water [water-plan.json|project.json]   S4 survey; editor preview only
   assets [query.json]               Chinese / structured asset filter
@@ -37,6 +38,18 @@ export async function run([command, ...args]) {
     args.includes("--help")
   ) {
     console.log(help);
+    return;
+  }
+  if (command === "quality-review") {
+    if (args.length !== 2) throw Error("quality-review 需要测试回执与预审核档位 JSON");
+    for (const path of args) {
+      const file = statSync(path);
+      if (!file.isFile() || file.size > 262144) throw Error("证据 JSON 必须为不大于 256 KiB 的普通文件");
+    }
+    const { checkQuality } = await import("./forge-quality.mjs");
+    const result = checkQuality(read(args[0]), readFileSync(args[1], "utf8"));
+    print(result);
+    if (result.status !== "reviewable") process.exitCode = 1;
     return;
   }
   const argLimit = { water: 1, generate: 2, trial: 3, build: 2, export: 3, pack: 2 };
