@@ -1,0 +1,17 @@
+{
+  "test": "node --test prototype/run.test.ts prototype/m01-transit-a-hardening.test.ts",
+  "node": "v24.24.0",
+  "patch": "31f1cc81b8374fe8bd0afd27efdc300ce0434376",
+  "original": "974052ba49b9142f526e1989e7965c32ccba35971f21de227054eeb3e44511b6",
+  "modifiedSimSha256": "f8d9eb2bd9fce6bc88b63adb82d7d1db49a3ebda346cb0ccd41cb71d266e7bc5",
+  "status": "PASS_NODE_ONLY",
+  "testCount": 29,
+  "passed": 29,
+  "failed": 0,
+  "tapSha256": "fb93faece47d422c6784fc86bcbcec7b7811a7458ea23c8a408ce4d525ffd0a0",
+  "tap": "✔ invalid branch, inherited property and unknown lever cannot poison valid route (48.944419ms)\n✔ unknown lift/level/stop and busy lift reject without poisoning valid request (34.79711ms)\n✔ same edge: ahead (2.196366ms)\n✔ same edge: behind with reversal (0.660607ms)\n✔ same edge: already at marker (0.372032ms)\n✔ one-way and no-reversal cannot seed illegal same-edge reverse; unknown goal/edge have no plan (0.592625ms)\n✔ 示例配置引用完整、端点重合 (6.407003ms)\n✔ 自动程序循环两圈，到站顺序正确且无违规 (110.957752ms)\n✔ 平台停在别层时，矿车等待其到位再驶入 (33.833776ms)\n✔ 模糊测试 seed=1：乱扳道岔、乱呼空平台、升降机急停、帧时间抖动 (93.890105ms)\n✔ 模糊测试 seed=2：乱扳道岔、乱呼空平台、升降机急停、帧时间抖动 (57.917838ms)\n✔ 模糊测试 seed=3：乱扳道岔、乱呼空平台、升降机急停、帧时间抖动 (40.912111ms)\n✔ 模糊测试 seed=4：乱扳道岔、乱呼空平台、升降机急停、帧时间抖动 (40.921352ms)\n✔ 模糊测试 seed=5：乱扳道岔、乱呼空平台、升降机急停、帧时间抖动 (42.045348ms)\n✔ 模糊测试 seed=6：乱扳道岔、乱呼空平台、升降机急停、帧时间抖动 (36.479485ms)\n✔ 模糊测试 seed=7：乱扳道岔、乱呼空平台、升降机急停、帧时间抖动 (39.576701ms)\n✔ 模糊测试 seed=8：乱扳道岔、乱呼空平台、升降机急停、帧时间抖动 (47.395185ms)\n✔ 模糊测试 seed=9：乱扳道岔、乱呼空平台、升降机急停、帧时间抖动 (42.013009ms)\n✔ 模糊测试 seed=10：乱扳道岔、乱呼空平台、升降机急停、帧时间抖动 (42.774219ms)\n✔ 模糊测试 seed=11：乱扳道岔、乱呼空平台、升降机急停、帧时间抖动 (36.02514ms)\n✔ 模糊测试 seed=12：乱扳道岔、乱呼空平台、升降机急停、帧时间抖动 (40.130798ms)\n✔ 模糊测试 seed=13：乱扳道岔、乱呼空平台、升降机急停、帧时间抖动 (42.850554ms)\n✔ 模糊测试 seed=14：乱扳道岔、乱呼空平台、升降机急停、帧时间抖动 (36.320695ms)\n✔ 模糊测试 seed=15：乱扳道岔、乱呼空平台、升降机急停、帧时间抖动 (38.76766ms)\n✔ 模糊测试 seed=16：乱扳道岔、乱呼空平台、升降机急停、帧时间抖动 (36.997427ms)\n✔ 模糊测试 seed=17：乱扳道岔、乱呼空平台、升降机急停、帧时间抖动 (37.898387ms)\n✔ 模糊测试 seed=18：乱扳道岔、乱呼空平台、升降机急停、帧时间抖动 (36.125721ms)\n✔ 模糊测试 seed=19：乱扳道岔、乱呼空平台、升降机急停、帧时间抖动 (35.418213ms)\n✔ 模糊测试 seed=20：乱扳道岔、乱呼空平台、升降机急停、帧时间抖动 (39.501222ms)\nℹ tests 29\nℹ suites 0\nℹ pass 29\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 1337.464286\n",
+  "notRun": [
+    "A/B physical coupling",
+    "save and Android"
+  ]
+}
