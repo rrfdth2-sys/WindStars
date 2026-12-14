@@ -34,7 +34,16 @@ export function mountMinersLoopShoring(scene:T.Scene,shell:T.Mesh,phys:Physics,p
  function add(points:XYZ[],color:number,kind:number){
   const start=pos.length/3,tint=new T.Color(color).toArray();
   points.forEach(p=>{pos.push(...p);colors.push(...tint);traits.push(kind,.83);bleed.push(0,0,0);});
-  for(const [a,b,c,d] of atlas)indices.push(start+a,start+b,start+c,start+a,start+c,start+d);
+  // The two opposed wall strips enumerate front/back in mirror order.
+  // Normalize the XZ winding before emitting either renderer or collider.
+  const signedArea=points.slice(0,4).reduce((sum,p,i)=>{
+   const q=points[(i+1)%4];return sum+p[0]*q[2]-q[0]*p[2];
+  },0);
+  need(Math.abs(signedArea)>.001,"degenerate-bearing-footprint");
+  for(const [a,b,c,d] of atlas){
+   if(signedArea>0)indices.push(start+a,start+b,start+c,start+a,start+c,start+d);
+   else indices.push(start+a,start+c,start+b,start+a,start+d,start+c);
+  }
  }
  for(const f of records as Fitting[]){
   const sizes=[pos.length,indices.length,colors.length,traits.length,bleed.length];
