@@ -38,20 +38,20 @@ const dist=(p,a,b)=>{
 const cross=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);
 const overlap=(a,b,c,d)=>cross(a,b,c)*cross(a,b,d)<=0&&cross(c,d,a)*cross(c,d,b)<=0 &&
  [0,1].every(i=>Math.max(Math.min(a[i],b[i]),Math.min(c[i],d[i]))<=Math.min(Math.max(a[i],b[i]),Math.max(c[i],d[i])));
-const inside=p=>{const c=poly.map((q,i)=>cross(q,poly[(i+1)%poly.length],p));return c.every(n=>n>=0)||c.every(n=>n<=0);};
-const segmentToPoly=(c,d)=>{
- if(inside(c)||inside(d))return 0;
+const inside=(p,polygon)=>{const c=polygon.map((q,i)=>cross(q,polygon[(i+1)%polygon.length],p));return c.every(n=>n>=0)||c.every(n=>n<=0);};
+const segmentToPoly=(c,d,polygon)=>{
+ if(inside(c,polygon)||inside(d,polygon))return 0;
  let best=Infinity;
- for(let i=0;i<poly.length;i++){
-  const a=poly[i],b=poly[(i+1)%poly.length];
+ for(let i=0;i<polygon.length;i++){
+  const a=polygon[i],b=polygon[(i+1)%polygon.length];
   if(overlap(a,b,c,d))return 0;
   best=Math.min(best,dist(a,c,d),dist(b,c,d),dist(c,a,b),dist(d,a,b));
  }
  return best;
 };
-const pathDistance=p=>{
- const pts=p.map(xyz);if(pts.length===1)return segmentToPoly(pts[0],pts[0]);
- return Math.min(...pts.slice(1).map((x,i)=>segmentToPoly(pts[i],x)));
+const pathDistance=(p,polygon=poly)=>{
+ const pts=p.map(xyz);if(pts.length===1)return segmentToPoly(pts[0],pts[0],polygon);
+ return Math.min(...pts.slice(1).map((x,i)=>segmentToPoly(pts[i],x,polygon)));
 };
 const declared=stock.features.filter(f=>["tunnel","portal"].includes(f.kind)).map(f=>{
   const plan=pathDistance(f.points), serviceMargin=(f.width??4)/2;
@@ -61,12 +61,22 @@ const creek=water.bodies.find(x=>x.id==="crystal-creek");
 assert(creek);
 const creekDist=pathDistance(creek.points), protectedCreek={centerlineLowerBoundM:r(creekDist),
  conservativeRadialPadM:creek.width,planEdgeLowerBoundM:r(Math.max(0,creekDist-creek.width))};
+const shiftDistance=(shift,outerOnly)=>{const offset=(d,t)=>xy(d,t+(!outerOnly||d>0?shift:0));
+ const moved=[offset(-.8,-3.05),offset(2.05,-3.05),offset(2.05,3.05),offset(-.8,3.05)];
+ return r(pathDistance(creek.points,moved)-creek.width);
+};
+const tangentialScreen={wholeMouth:[
+ ...[-.25,.25,.5].map(shift=>({shift,creekPlanGapM:shiftDistance(shift,false),
+    supportedOldApronAcrossFullMovedWidth:"UNMEASURED"}))],
+ holdOldApronAndShiftOuterOnly:[.25,.5].map(shift=>({shift,creekPlanGapM:shiftDistance(shift,true)}))};
+assert(tangentialScreen.wholeMouth[1].creekPlanGapM>protectedCreek.planEdgeLowerBoundM);
+assert(tangentialScreen.holdOldApronAndShiftOuterOnly.every(p=>p.creekPlanGapM===protectedCreek.planEdgeLowerBoundM));
 const m02Plan=pathDistance(route.m02);
 const anchors=Object.entries(route.anchors).map(([id,p])=>({id,point:p,planDistanceM:r(pathDistance([p]))}));
 console.log(JSON.stringify({mode:"bounded exact-source reservation screen; no paired rock measurement or physical changes",
  apronRawSHA:proof.rawSHA256,shape:[-.8,2.05,-3.05,3.05],candidateXZ:poly.map(p=>p.map(r)),aabb:aabb(poly).map(r),
  intendedAirY:[datum.floorDatumM,datum.floorDatumM+3], knownNearestDry:declared.slice(0,5),protectedCreek,
- futureM02CenterlineLowerBoundM:r(m02Plan),futureM02PhysicalSection:"UNKNOWN",
+ futureM02CenterlineLowerBoundM:r(m02Plan),tangentialScreen,futureM02PhysicalSection:"UNKNOWN",
  anchors,legacyOldApron:{stockVerifiedInwardM:.75,standable:"9/9",minimumHeadroomM:proof.headroomMinAt075M,wallFacingAtPointOneM:"0/9"},
  expectedOutsideOwnership:"UNKNOWN. Known-route buffers exclude neither unseen overlapping B22 topology nor solid outer rock continuity",
  separator6p5:"HOLD_UNPAIRED",
