@@ -1,0 +1,601 @@
+{
+  "schema": "windstars.v01d.replay/1",
+  "revisions": {
+    "production": "9f32f9c7f71ad661cac8a64403fdf3426cf46636",
+    "terrain": "04e0c010525059dd7f979c103493b5107c247152",
+    "chart": "a4162f6dd276b7100a961f01d80927b76c7421aa"
+  },
+  "sha256": {
+    "src/cartography/active.ts": "6849cc78d425b73a009d76c37f6651acfeeb1ab27a3e62a75ee2e359aded3ba4",
+    "src/cartography/exterior.ts": "c54f17f3c75911229c6ed86e471ad87d5fd674b0455ad8277a24a6f95fe3d2e2",
+    "src/cartography/layout.ts": "c99a81982742ba8cb4f641e8da9bce865b75d0619feba15b75424de2110daa6c",
+    "src/cartography/region.ts": "165a4f12d0a12e97d4d0e8f7e7b7f4cbd016c2cb9ac244a1bd3a7b8bd21faa0f",
+    "src/cartography/surface-chart.ts": "0e2a46f01112f7a0ed42969daf0e6b2edfa0bed2aafc88a2141227f105fcdac7",
+    "src/cartography/surface-view.ts": "4e13ab6dec735ccd6545b81c151885186d373e3dfc583630863610c78ac05f96",
+    "src/game.ts": "644a5034be9807a8a53a401d16c50042ced94bf7be5d186af9f1a003066fdb9c",
+    "src/land.ts": "809196246330f62041319f35d1ab0ee12139352b1988c974421b110df8d4dea4",
+    "src/main.ts": "804b28fdc9edb6799df33d8564f2f6d5cb84037ea00a9f5b1be907571eaa6675",
+    "src/map.ts": "b173a1a28a0d0d52a325b3bcecc6c3ea2ea47250ab8d332f897bf21279beef3e",
+    "src/peaks.ts": "94e08819827c350216d2e7a8c19c5c3cbfbfa97e623614c4d98a43ce4d297808",
+    "src/physics.ts": "2a62868e29a56c1c602ff332ab69adeb027674100221661d65d582d9192b164d",
+    "src/world/world.ts": "533d4d037e433df60f79851170f74cc85c80a70bd485817035dd2a00c372a4d5",
+    "src/world/scenery.ts": "cab677af66ae63cddb72a3973339ed5d62e65830aa1ce05026d983429d978037",
+    "tests/v01-d-crossing.mjs": "1107427233ea7d74ddf9065ef6f91c7c377a4f22cb25d3cc8740ae059b85c961",
+    "tests/network-controls.mjs": "137c5981be433c454a8486282484093b5848504a6700574c16722d165d9b91d2",
+    "tests/browser.mjs": "3deac0cc7c0357fbfc886ead538a969b0dfef10a8c0c8b77e20594d5fb5471c3"
+  },
+  "test": {
+    "status": "PASS: A+D dry crossing + map only",
+    "kind": "V01-A + D /?studio=2, local Chromium software WebGL. Keyboard Adventure tick + Rapier, pointer map controls.",
+    "base": "928ce5750be753d9886bc13ffe125608511c950004550ea55b5514970ea1b080",
+    "districts": "c747aec5fa5d5047bc411b9e68bf86057fa88ca18647a5afe61301dd869cefa8",
+    "start": [
+      240,
+      21.502866119241368,
+      132,
+      "L0"
+    ],
+    "stops": [
+      {
+        "name": "风语草原",
+        "xyz": [
+          239.99929809570312,
+          21.522816314697266,
+          131.99929809570312
+        ],
+        "id": "windstars.base.site.meadow",
+        "layer": "L0",
+        "delta": 0.020140354633330304,
+        "ground": true,
+        "calls": 629,
+        "triangles": 888468
+      },
+      {
+        "name": "风语草原",
+        "xyz": [
+          245.84182739257812,
+          22.7176424407959,
+          131.96810913085938
+        ],
+        "id": "windstars.base.site.meadow",
+        "layer": "L0",
+        "delta": 0.018949990272520978,
+        "ground": true,
+        "calls": 620,
+        "triangles": 885254
+      },
+      {
+        "name": "风语草原",
+        "xyz": [
+          247.49575805664062,
+          23.074064865112305,
+          131.96978759765625
+        ],
+        "id": "windstars.base.site.meadow",
+        "layer": "L0",
+        "delta": 0.01933545351028343,
+        "ground": true,
+        "calls": 610,
+        "triangles": 882350
+      },
+      {
+        "name": "溪风村",
+        "xyz": [
+          248.4957275390625,
+          23.292427673339844,
+          131.97105407714844
+        ],
+        "id": "windstars.base.network.creekwind",
+        "layer": "L0",
+        "delta": 0.01953769207000633,
+        "ground": true,
+        "calls": 606,
+        "triangles": 879900
+      },
+      {
+        "name": "溪风村",
+        "xyz": [
+          249.9306182861328,
+          23.60345901489258,
+          131.9730682373047
+        ],
+        "id": "windstars.base.network.creekwind",
+        "layer": "L0",
+        "delta": 0.01931024074554344,
+        "ground": true,
+        "calls": 603,
+        "triangles": 873985
+      },
+      {
+        "name": "溪风村",
+        "xyz": [
+          260.0017395019531,
+          24.688316955566407,
+          132.02810668945312
+        ],
+        "id": "windstars.base.network.creekwind",
+        "layer": "L0",
+        "delta": 0.014781837463377911,
+        "ground": true,
+        "calls": 583,
+        "triangles": 859279
+      },
+      {
+        "name": "溪风村",
+        "xyz": [
+          265.0010681152344,
+          24.24843849182129,
+          132.0384063720703
+        ],
+        "id": "windstars.base.network.creekwind",
+        "layer": "L0",
+        "delta": 0.01754808902740379,
+        "ground": true,
+        "calls": 569,
+        "triangles": 862885
+      },
+      {
+        "name": "溪风村",
+        "xyz": [
+          282.0633544921875,
+          22.803833618164063,
+          126.0350112915039
+        ],
+        "id": "windstars.base.network.creekwind",
+        "layer": "L0",
+        "delta": 0.015129928588866193,
+        "ground": true,
+        "calls": 480,
+        "triangles": 606713
+      },
+      {
+        "name": "溪风村",
+        "xyz": [
+          295.9774475097656,
+          20.644913330078126,
+          112.9762954711914
+        ],
+        "id": "windstars.base.network.creekwind",
+        "layer": "L0",
+        "delta": 0.01640731573104759,
+        "ground": true,
+        "calls": 447,
+        "triangles": 588676
+      },
+      {
+        "name": "溪风村",
+        "xyz": [
+          314.8577880859375,
+          19.087843551635743,
+          94.11888885498047
+        ],
+        "id": "windstars.base.network.creekwind",
+        "layer": "L0",
+        "delta": 0.013054673671721417,
+        "ground": true,
+        "calls": 384,
+        "triangles": 550087
+      },
+      {
+        "name": "溪风村",
+        "xyz": [
+          296.035400390625,
+          20.63507713317871,
+          112.98795318603516
+        ],
+        "id": "windstars.base.network.creekwind",
+        "layer": "L0",
+        "delta": 0.01612037897109886,
+        "ground": true,
+        "calls": 447,
+        "triangles": 588676
+      },
+      {
+        "name": "溪风村",
+        "xyz": [
+          282.0863952636719,
+          22.80043472290039,
+          125.90279388427734
+        ],
+        "id": "windstars.base.network.creekwind",
+        "layer": "L0",
+        "delta": 0.015275244712828595,
+        "ground": true,
+        "calls": 478,
+        "triangles": 606733
+      },
+      {
+        "name": "溪风村",
+        "xyz": [
+          264.9562683105469,
+          24.250359191894532,
+          132.0566864013672
+        ],
+        "id": "windstars.base.network.creekwind",
+        "layer": "L0",
+        "delta": 0.017436151504515607,
+        "ground": true,
+        "calls": 557,
+        "triangles": 698339
+      },
+      {
+        "name": "溪风村",
+        "xyz": [
+          260.0911560058594,
+          24.687378540039063,
+          131.9888458251953
+        ],
+        "id": "windstars.base.network.creekwind",
+        "layer": "L0",
+        "delta": 0.015274231433867413,
+        "ground": true,
+        "calls": 569,
+        "triangles": 856393
+      },
+      {
+        "name": "溪风村",
+        "xyz": [
+          250.0122528076172,
+          23.62097038269043,
+          132.00405883789062
+        ],
+        "id": "windstars.base.network.creekwind",
+        "layer": "L0",
+        "delta": 0.019201700687407453,
+        "ground": true,
+        "calls": 594,
+        "triangles": 869460
+      },
+      {
+        "name": "溪风村",
+        "xyz": [
+          248.70106506347656,
+          23.337649002075196,
+          132.00099182128906
+        ],
+        "id": "windstars.base.network.creekwind",
+        "layer": "L0",
+        "delta": 0.01993364572524925,
+        "ground": true,
+        "calls": 599,
+        "triangles": 876141
+      },
+      {
+        "name": "风语草原",
+        "xyz": [
+          247.61842346191406,
+          23.101151123046876,
+          131.99769592285156
+        ],
+        "id": "windstars.base.site.meadow",
+        "layer": "L0",
+        "delta": 0.019810860157011945,
+        "ground": true,
+        "calls": 603,
+        "triangles": 879872
+      },
+      {
+        "name": "风语草原",
+        "xyz": [
+          246.07911682128906,
+          22.76833595275879,
+          131.99465942382812
+        ],
+        "id": "windstars.base.site.meadow",
+        "layer": "L0",
+        "delta": 0.019406979084013898,
+        "ground": true,
+        "calls": 603,
+        "triangles": 879430
+      },
+      {
+        "name": "风语草原",
+        "xyz": [
+          239.94078063964844,
+          21.50971092224121,
+          131.98983764648438
+        ],
+        "id": "windstars.base.site.meadow",
+        "layer": "L0",
+        "delta": 0.020127122402190167,
+        "ground": true,
+        "calls": 611,
+        "triangles": 883206
+      }
+    ],
+    "files": {
+      "approach": "2e8fce98443569ad6777061dfac4383d6b5dcef1b914a038c1fa1a1e78a7d4c0",
+      "east-248.6": "ea991e1b541a3a1d90769e3465061f1c833778f39a3694e1afa0a6305e9f3218",
+      "east-315": "398d040e15efc14955b31c65728b920f663df708a1bbc69e7da36f2f81448fa4",
+      "menu": "744538e943b54cbcb19511ba4bb7c34c212b50d40452f83f446695fdb26f1157",
+      "atlas": "e03388d7ecb0bddab8f09f5c58e79eb1b6fe728e906245e86b631947cb7118db",
+      "radar": "9be4e7945071c3468f21417e65ca822a7518673caf573e6c41379c74d1ed159c",
+      "travel": "d8f88a9dbe0b807b430e77f816ff2f9fb0f2bd33ed7c6b4c188bbfd8b529a49a",
+      "overhead": "891f0e2d9f93644cf801e94d334fce6b3c2908cedeb2d8cf451e78bc48690915",
+      "west-240": "fd1b282aec81d52ada42c0edca92b16a31d38e78e114755e69ae9c450bf82b5c"
+    },
+    "android": "NOT RUN",
+    "finalVillage": "NOT RUN",
+    "newRiver": "NOT RUN",
+    "coldStart": "NOT RUN",
+    "displayFPS": "NOT MEASURED",
+    "pin": {
+      "expected": [
+        879.3239784969646,
+        649.679624861213
+      ],
+      "actual": [
+        879.264192139738,
+        649.7729257641921
+      ],
+      "pixels": 458,
+      "errorPx": 0.11081275651808654
+    },
+    "top": {
+      "probes": [
+        {
+          "xz": [
+            294,
+            91
+          ],
+          "pixel": [
+            353.92857142857144,
+            193.2857142857143
+          ],
+          "topErrorM": 1.4210854715202004e-14,
+          "visualErrorM": 3.9672851670502496e-7,
+          "physicsErrorM": 8.392333974427402e-7,
+          "radarPx": [
+            103.49887084960938,
+            134.54194450378418
+          ],
+          "atlasPx": [
+            848.3694267515923,
+            645.0509554140127
+          ]
+        },
+        {
+          "xz": [
+            301,
+            110
+          ],
+          "pixel": [
+            364.92857142857144,
+            223.1428571428572
+          ],
+          "topErrorM": 2.842170943040401e-14,
+          "visualErrorM": 7.629394360719743e-8,
+          "physicsErrorM": 8.392333974427402e-7,
+          "radarPx": [
+            115.74887084960938,
+            167.79194450378418
+          ],
+          "atlasPx": [
+            858.7579617834394,
+            673.248407643312
+          ]
+        },
+        {
+          "xz": [
+            315,
+            94
+          ],
+          "pixel": [
+            386.92857142857144,
+            198.00000000000006
+          ],
+          "topErrorM": 2.842170943040401e-14,
+          "visualErrorM": 1.0681152318170462e-7,
+          "physicsErrorM": 8.392333974427402e-7,
+          "radarPx": [
+            140.24887084960938,
+            139.79194450378418
+          ],
+          "atlasPx": [
+            879.5350318471337,
+            649.5031847133757
+          ]
+        },
+        {
+          "xz": [
+            327,
+            99
+          ],
+          "pixel": [
+            405.7857142857143,
+            205.8571428571429
+          ],
+          "topErrorM": 2.842170943040401e-14,
+          "visualErrorM": 4.5776367230132564e-7,
+          "physicsErrorM": 0.0000010681152353697598,
+          "radarPx": [
+            161.24887084960938,
+            148.54194450378418
+          ],
+          "atlasPx": [
+            897.343949044586,
+            656.9235668789809
+          ]
+        },
+        {
+          "xz": [
+            334,
+            108
+          ],
+          "pixel": [
+            416.7857142857143,
+            220.00000000000003
+          ],
+          "topErrorM": 2.842170943040401e-14,
+          "visualErrorM": 4.5776367230132564e-7,
+          "physicsErrorM": 8.392333974427402e-7,
+          "radarPx": [
+            173.49887084960938,
+            164.29194450378418
+          ],
+          "atlasPx": [
+            907.7324840764331,
+            670.28025477707
+          ]
+        }
+      ],
+      "ortho": {
+        "centerXZ": [
+          281,
+          66
+        ],
+        "w": 424.45454545454544,
+        "h": 196,
+        "pixels": [
+          667,
+          308
+        ]
+      },
+      "meshes": 23
+    },
+    "trace": {
+      "steps": 2976,
+      "air": 0,
+      "warps": 0,
+      "crossings": [
+        {
+          "x": 248.0463104248047,
+          "z": 131.9703369140625,
+          "step": 187,
+          "id": "windstars.base.network.creekwind"
+        },
+        {
+          "x": 247.97610473632812,
+          "z": 132.00099182128906,
+          "step": 2782,
+          "id": "windstars.base.site.meadow"
+        }
+      ],
+      "bad": 0,
+      "maxStep": 0.08647614026939196,
+      "radar": [
+        {
+          "x": 239.99929809570312,
+          "z": 131.99929809570312,
+          "scale": 1.75,
+          "err": 0
+        },
+        {
+          "x": 245.84182739257812,
+          "z": 131.96810913085938,
+          "scale": 1.75,
+          "err": 0
+        },
+        {
+          "x": 247.49575805664062,
+          "z": 131.96978759765625,
+          "scale": 1.75,
+          "err": 0
+        },
+        {
+          "x": 248.4957275390625,
+          "z": 131.97105407714844,
+          "scale": 1.75,
+          "err": 0
+        },
+        {
+          "x": 249.9306182861328,
+          "z": 131.9730682373047,
+          "scale": 1.75,
+          "err": 0
+        },
+        {
+          "x": 260.0017395019531,
+          "z": 132.02810668945312,
+          "scale": 1.75,
+          "err": 0
+        },
+        {
+          "x": 265.0010681152344,
+          "z": 132.0384063720703,
+          "scale": 1.75,
+          "err": 0
+        },
+        {
+          "x": 282.0633544921875,
+          "z": 126.0350112915039,
+          "scale": 1.75,
+          "err": 0
+        },
+        {
+          "x": 295.9774475097656,
+          "z": 112.9762954711914,
+          "scale": 1.75,
+          "err": 0
+        },
+        {
+          "x": 314.8577880859375,
+          "z": 94.11888885498047,
+          "scale": 1.75,
+          "err": 0
+        },
+        {
+          "x": 296.035400390625,
+          "z": 112.98795318603516,
+          "scale": 1.75,
+          "err": 0
+        },
+        {
+          "x": 282.0863952636719,
+          "z": 125.90279388427734,
+          "scale": 1.75,
+          "err": 0
+        },
+        {
+          "x": 264.9562683105469,
+          "z": 132.0566864013672,
+          "scale": 1.75,
+          "err": 0
+        },
+        {
+          "x": 260.0911560058594,
+          "z": 131.9888458251953,
+          "scale": 1.75,
+          "err": 0
+        },
+        {
+          "x": 250.0122528076172,
+          "z": 132.00405883789062,
+          "scale": 1.75,
+          "err": 0
+        },
+        {
+          "x": 248.70106506347656,
+          "z": 132.00099182128906,
+          "scale": 1.75,
+          "err": 0
+        },
+        {
+          "x": 247.61842346191406,
+          "z": 131.99769592285156,
+          "scale": 1.75,
+          "err": 0
+        },
+        {
+          "x": 246.07911682128906,
+          "z": 131.99465942382812,
+          "scale": 1.75,
+          "err": 0
+        },
+        {
+          "x": 239.94078063964844,
+          "z": 131.98983764648438,
+          "scale": 1.75,
+          "err": 0
+        }
+      ]
+    },
+    "slotIntact": true
+  },
+  "status": {
+    "dryGate": "PASS",
+    "backgroundArt": "HOLD: old scenery mountain geometry occludes parts of the new field from above and at X=315. This receipt predates A's exclusion patch; recheck in follow-up.",
+    "hydrology": "NOT RUN: old S4 visible segment ends at the visual apron, no C water registration.",
+    "village": "NOT RUN: no new roads/buildings/mill in this run."
+  }
+}
