@@ -1,0 +1,250 @@
+{
+  "source": "WindStars existing Physics host, actual motorized Rapier hinge, sensor + measured quaternion/omega detent; rendered angle comes from exactly the same body",
+  "dt": 0.016666666666666666,
+  "angleLimitRad": 0.48,
+  "noA2": true,
+  "noAuthority": true,
+  "noNewPoseWrites": true,
+  "notRun": [
+    "power or brake lever linkage",
+    "actual turnout",
+    "minecart motion or signed controller roundtrip",
+    "gameplay/Android"
+  ],
+  "hostUnchanged": true,
+  "g07SHA": "87dad05d321714b589b4991aa7180ed49261fbff47acc143efa0a0f7ce7e2d09",
+  "imageSHA": "dd015b9e48954f42f4f5f1eabd4e6859ace28adc7f3c7e165ec53129ccd5e9aa",
+  "rawSha256": "bcf6ade5d00c86cd63c421b6ccdb6de46d096e961296c1996c76895acb65dd02",
+  "nominal": {
+    "firstHandshake": {
+      "tick": 112,
+      "s": 2.549999237060547,
+      "velocityMps": 0.00025297357964439203,
+      "actual": {
+        "theta": -0.47999987732777744,
+        "omega": -0.000002291466898896033,
+        "detected": [
+          false,
+          true
+        ],
+        "position": [
+          -29.5,
+          142.63999938964844,
+          32.380001068115234
+        ],
+        "gearPosition": -0.9999997444328697,
+        "gearDetent": true,
+        "turnoutPosition": 0,
+        "turnoutDetent": true
+      },
+      "target": {
+        "gearPosition": -1,
+        "turnoutPosition": 0
+      },
+      "handshake": {
+        "observedTick": 112,
+        "direction": -1,
+        "turnout": "main",
+        "s": 2.549999237060547,
+        "velocityMps": 0.00025142522675943713,
+        "settledTicks": 113,
+        "detentTicks": 3,
+        "actual": {
+          "theta": -0.47999987732777744,
+          "omega": -0.000002291466898896033,
+          "detected": [
+            false,
+            true
+          ],
+          "position": [
+            -29.5,
+            142.63999938964844,
+            32.380001068115234
+          ],
+          "gearPosition": -0.9999997444328697,
+          "gearDetent": true,
+          "turnoutPosition": 0,
+          "turnoutDetent": true
+        }
+      },
+      "settledTicks": 113,
+      "permit": false,
+      "brake": "service",
+      "fault": null,
+      "motorEnabled": true,
+      "blockImpulseContacts": 0
+    },
+    "firstFault": null,
+    "firstBlockContact": null,
+    "maxCartSpeed": 0.0003411931687246601,
+    "deltaCartS": 0,
+    "minRad": -0.4806646704641488,
+    "maxRad": 0.47999999373206303,
+    "maxOmega": 0.6085276007652283,
+    "final": {
+      "tick": 169,
+      "s": 2.549999237060547,
+      "velocityMps": 0.0003411931687246601,
+      "actual": {
+        "theta": -0.47999987732777744,
+        "omega": -0.0000044015705498168245,
+        "detected": [
+          false,
+          true
+        ],
+        "position": [
+          -29.5,
+          142.63999938964844,
+          32.380001068115234
+        ],
+        "gearPosition": -0.9999997444328697,
+        "gearDetent": true,
+        "turnoutPosition": 0,
+        "turnoutDetent": true
+      },
+      "target": {
+        "gearPosition": -1,
+        "turnoutPosition": 0
+      },
+      "handshake": {
+        "observedTick": 169,
+        "direction": -1,
+        "turnout": "main",
+        "s": 2.549999237060547,
+        "velocityMps": 0.00033964013012338217,
+        "settledTicks": 170,
+        "detentTicks": 3,
+        "actual": {
+          "theta": -0.47999987732777744,
+          "omega": -0.0000044015705498168245,
+          "detected": [
+            false,
+            true
+          ],
+          "position": [
+            -29.5,
+            142.63999938964844,
+            32.380001068115234
+          ],
+          "gearPosition": -0.9999997444328697,
+          "gearDetent": true,
+          "turnoutPosition": 0,
+          "turnoutDetent": true
+        }
+      },
+      "settledTicks": 170,
+      "permit": false,
+      "brake": "service",
+      "fault": null,
+      "motorEnabled": true,
+      "blockImpulseContacts": 0
+    }
+  },
+  "blocked": {
+    "firstHandshake": null,
+    "firstFault": {
+      "tick": 130,
+      "s": 2.549999237060547,
+      "velocityMps": 0.00028138828959870123,
+      "actual": {
+        "theta": 0.1846077025373307,
+        "omega": 0.0011667872313410044,
+        "detected": [
+          false,
+          false
+        ],
+        "position": [
+          -29.500009536743164,
+          142.63999938964844,
+          32.3800048828125
+        ],
+        "gearPosition": 0.38459938028610563,
+        "gearDetent": false,
+        "turnoutPosition": 0,
+        "turnoutDetent": true
+      },
+      "target": {
+        "gearPosition": -1,
+        "turnoutPosition": 0
+      },
+      "handshake": null,
+      "settledTicks": 131,
+      "permit": false,
+      "brake": "emergency",
+      "fault": "ACTUATOR_TIMEOUT",
+      "motorEnabled": false,
+      "blockImpulseContacts": 1
+    },
+    "firstBlockContact": {
+      "tick": 43,
+      "s": 2.549999237060547,
+      "velocityMps": 0.00014955758566635445,
+      "actual": {
+        "theta": 0.18665372832006227,
+        "omega": -0.608372151851654,
+        "detected": [
+          false,
+          false
+        ],
+        "position": [
+          -29.5,
+          142.63999938964844,
+          32.380001068115234
+        ],
+        "gearPosition": 0.38886193400012975,
+        "gearDetent": false,
+        "turnoutPosition": 0,
+        "turnoutDetent": true
+      },
+      "target": {
+        "gearPosition": -1,
+        "turnoutPosition": 0
+      },
+      "handshake": null,
+      "settledTicks": 44,
+      "permit": false,
+      "brake": "service",
+      "fault": null,
+      "motorEnabled": true,
+      "blockImpulseContacts": 1
+    },
+    "maxCartSpeed": 0.0003411931687246601,
+    "deltaCartS": 0,
+    "minRad": 0.18460135640140385,
+    "maxRad": 0.47999999373206303,
+    "maxOmega": 0.608372151851654,
+    "final": {
+      "tick": 169,
+      "s": 2.549999237060547,
+      "velocityMps": 0.0003411931687246601,
+      "actual": {
+        "theta": 0.18492062232097486,
+        "omega": -0.0000021074852156743873,
+        "detected": [
+          false,
+          false
+        ],
+        "position": [
+          -29.5,
+          142.63999938964844,
+          32.380001068115234
+        ],
+        "gearPosition": 0.385251296502031,
+        "gearDetent": false,
+        "turnoutPosition": 0,
+        "turnoutDetent": true
+      },
+      "target": {
+        "gearPosition": -1,
+        "turnoutPosition": 0
+      },
+      "handshake": null,
+      "settledTicks": 131,
+      "permit": false,
+      "brake": "emergency",
+      "fault": "ACTUATOR_TIMEOUT",
+      "motorEnabled": false,
+      "blockImpulseContacts": 1
+    }
+  }
+}
