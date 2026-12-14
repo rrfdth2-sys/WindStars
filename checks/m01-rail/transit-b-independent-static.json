@@ -1,0 +1,689 @@
+{
+  "source": "406a2eb5440858c2ccae0b406e13193933b5d51a",
+  "B": "e25b95b753dad2596d0c4ec61735f46e9ffff469d596b251cb7a14061adedf02",
+  "originalGeometry": {
+    "checks": {
+      "B": {
+        "hold": "no explicit station overlap or grade closure",
+        "riseLinearGradeHypothesis": 3.12,
+        "standaloneStationAdditiveRun": 69.99114857512855,
+        "trackRunWithoutStation": 53.99114857512855
+      },
+      "E": {
+        "hold": "datum ambiguous",
+        "riseIfHorizontalRun": 9.799999999999999,
+        "riseIfSlopedLength": 9.249811892386969
+      },
+      "F": {
+        "hold": "8m lift return not closed",
+        "slopeRiseWithoutUndeclaredEasements": 3.84
+      },
+      "physical": "NOT RUN",
+      "production": "NOT APPROVED"
+    },
+    "meshes": {
+      "proxy_buffer_stop": {
+        "bounds": [
+          [
+            -0.75,
+            0.75
+          ],
+          [
+            0,
+            0.99
+          ],
+          [
+            0,
+            1.6
+          ]
+        ],
+        "tris": 48
+      },
+      "proxy_lift_platform": {
+        "bounds": [
+          [
+            -1.12,
+            1.12
+          ],
+          [
+            -0.2,
+            2.8
+          ],
+          [
+            0,
+            3
+          ]
+        ],
+        "tris": 84
+      },
+      "proxy_minecart_std": {
+        "bounds": [
+          [
+            -0.62,
+            0.62
+          ],
+          [
+            0,
+            1.33
+          ],
+          [
+            -0.9,
+            0.9
+          ]
+        ],
+        "tris": 72
+      },
+      "proxy_rail_straight_4m": {
+        "bounds": [
+          [
+            -0.73,
+            0.73
+          ],
+          [
+            0,
+            0.18
+          ],
+          [
+            0,
+            4
+          ]
+        ],
+        "tris": 132
+      }
+    },
+    "rail": {
+      "centerSpacing": 1.06,
+      "innerGap": 1,
+      "topEdges": [
+        -0.56,
+        -0.5,
+        0.5,
+        0.56
+      ],
+      "topY": 0.18
+    },
+    "scenes": {
+      "LAB_A": {
+        "bom": {
+          "cart_mine_standard": 1,
+          "rail_brake_zone_4m": 2,
+          "rail_buffer_stop": 2,
+          "rail_straight_8m": 3,
+          "station_platform_8m": 2
+        },
+        "declaredLength": 40,
+        "declaredRise": 0,
+        "sumNominalLod0": 9100
+      },
+      "LAB_B": {
+        "bom": {
+          "cart_mine_standard": 1,
+          "rail_brake_zone_4m": 1,
+          "rail_curve_r6_45": 2,
+          "rail_curve_r8_45": 2,
+          "rail_slope_12pct_4m": 6,
+          "rail_slope_trans_2m": 2,
+          "station_platform_8m": 2
+        },
+        "declaredLength": 56,
+        "declaredRise": 3.84,
+        "sumNominalLod0": 10320
+      },
+      "LAB_C": {
+        "bom": {
+          "cart_mine_standard": 2,
+          "ctrl_signal_lamp": 3,
+          "ctrl_switch_lever": 2,
+          "loading_bay_6m": 1,
+          "rail_buffer_stop": 3,
+          "rail_switch_left_r8": 1,
+          "rail_switch_right_r8": 1,
+          "station_platform_8m": 1
+        },
+        "declaredLength": 62,
+        "declaredRise": 0,
+        "sumNominalLod0": 12130
+      },
+      "LAB_D": {
+        "bom": {
+          "cart_mine_standard": 1,
+          "ctrl_transit_console": 2,
+          "rail_buffer_stop": 2,
+          "station_platform_8m": 2,
+          "vertical_rail_lift": 1
+        },
+        "declaredLength": 32,
+        "declaredRise": 12,
+        "sumNominalLod0": 9660
+      },
+      "LAB_E": {
+        "bom": {
+          "cart_mine_standard": 2,
+          "ctrl_transit_console": 2,
+          "inclined_shaft_hoist": 1,
+          "rail_buffer_stop": 2,
+          "station_platform_8m": 2
+        },
+        "declaredLength": 44,
+        "declaredRise": 9.8,
+        "sumNominalLod0": 11460
+      },
+      "LAB_F": {
+        "bom": {
+          "cart_mine_standard": 3,
+          "ctrl_signal_lamp": 6,
+          "loading_bay_6m": 2,
+          "rail_curve_r8_45": 8,
+          "rail_slope_12pct_4m": 8,
+          "rail_switch_left_r8": 1,
+          "rail_switch_right_r8": 1,
+          "station_platform_8m": 2,
+          "support_trestle_pillar": 10,
+          "vertical_rail_lift": 1
+        },
+        "declaredLength": 128,
+        "declaredRise": 8,
+        "sumNominalLod0": 29380
+      }
+    },
+    "scope": "original B only, static mesh/geometry, game NOT RUN",
+    "seams": {
+      "0.00": {
+        "rows": [
+          [
+            -0.53,
+            3.975,
+            0.18
+          ],
+          [
+            -0.53,
+            3.98,
+            0.18
+          ],
+          [
+            -0.53,
+            3.985,
+            0.18
+          ],
+          [
+            -0.53,
+            3.99,
+            0.18
+          ],
+          [
+            -0.53,
+            3.995,
+            0.18
+          ],
+          [
+            -0.53,
+            4,
+            0.18
+          ],
+          [
+            -0.53,
+            4.005,
+            0.18
+          ],
+          [
+            -0.53,
+            4.01,
+            0.18
+          ],
+          [
+            -0.53,
+            4.015,
+            0.18
+          ],
+          [
+            -0.53,
+            4.02,
+            0.18
+          ],
+          [
+            -0.53,
+            4.025,
+            0.18
+          ],
+          [
+            -0.53,
+            4.03,
+            0.18
+          ],
+          [
+            -0.53,
+            4.035,
+            0.18
+          ],
+          [
+            -0.53,
+            4.04,
+            0.18
+          ],
+          [
+            -0.53,
+            4.045,
+            0.18
+          ],
+          [
+            -0.53,
+            4.05,
+            0.18
+          ],
+          [
+            0,
+            3.975,
+            0.06
+          ],
+          [
+            0,
+            3.98,
+            0.06
+          ],
+          [
+            0,
+            3.985,
+            0.06
+          ],
+          [
+            0,
+            3.99,
+            0.06
+          ],
+          [
+            0,
+            3.995,
+            0.06
+          ],
+          [
+            0,
+            4,
+            0.06
+          ],
+          [
+            0,
+            4.005,
+            0.06
+          ],
+          [
+            0,
+            4.01,
+            0.06
+          ],
+          [
+            0,
+            4.015,
+            0.06
+          ],
+          [
+            0,
+            4.02,
+            0.06
+          ],
+          [
+            0,
+            4.025,
+            0.06
+          ],
+          [
+            0,
+            4.03,
+            0.06
+          ],
+          [
+            0,
+            4.035,
+            0.06
+          ],
+          [
+            0,
+            4.04,
+            0.06
+          ],
+          [
+            0,
+            4.045,
+            0.06
+          ],
+          [
+            0,
+            4.05,
+            0.06
+          ],
+          [
+            0.53,
+            3.975,
+            0.18
+          ],
+          [
+            0.53,
+            3.98,
+            0.18
+          ],
+          [
+            0.53,
+            3.985,
+            0.18
+          ],
+          [
+            0.53,
+            3.99,
+            0.18
+          ],
+          [
+            0.53,
+            3.995,
+            0.18
+          ],
+          [
+            0.53,
+            4,
+            0.18
+          ],
+          [
+            0.53,
+            4.005,
+            0.18
+          ],
+          [
+            0.53,
+            4.01,
+            0.18
+          ],
+          [
+            0.53,
+            4.015,
+            0.18
+          ],
+          [
+            0.53,
+            4.02,
+            0.18
+          ],
+          [
+            0.53,
+            4.025,
+            0.18
+          ],
+          [
+            0.53,
+            4.03,
+            0.18
+          ],
+          [
+            0.53,
+            4.035,
+            0.18
+          ],
+          [
+            0.53,
+            4.04,
+            0.18
+          ],
+          [
+            0.53,
+            4.045,
+            0.18
+          ],
+          [
+            0.53,
+            4.05,
+            0.18
+          ]
+        ],
+        "unsupported": 0
+      },
+      "0.02": {
+        "rows": [
+          [
+            -0.53,
+            3.975,
+            0.18
+          ],
+          [
+            -0.53,
+            3.98,
+            0.18
+          ],
+          [
+            -0.53,
+            3.985,
+            0.18
+          ],
+          [
+            -0.53,
+            3.99,
+            0.18
+          ],
+          [
+            -0.53,
+            3.995,
+            0.18
+          ],
+          [
+            -0.53,
+            4,
+            0.18
+          ],
+          [
+            -0.53,
+            4.005,
+            null
+          ],
+          [
+            -0.53,
+            4.01,
+            null
+          ],
+          [
+            -0.53,
+            4.015,
+            null
+          ],
+          [
+            -0.53,
+            4.02,
+            0.18
+          ],
+          [
+            -0.53,
+            4.025,
+            0.18
+          ],
+          [
+            -0.53,
+            4.03,
+            0.18
+          ],
+          [
+            -0.53,
+            4.035,
+            0.18
+          ],
+          [
+            -0.53,
+            4.04,
+            0.18
+          ],
+          [
+            -0.53,
+            4.045,
+            0.18
+          ],
+          [
+            -0.53,
+            4.05,
+            0.18
+          ],
+          [
+            0,
+            3.975,
+            0.06
+          ],
+          [
+            0,
+            3.98,
+            0.06
+          ],
+          [
+            0,
+            3.985,
+            0.06
+          ],
+          [
+            0,
+            3.99,
+            0.06
+          ],
+          [
+            0,
+            3.995,
+            0.06
+          ],
+          [
+            0,
+            4,
+            0.06
+          ],
+          [
+            0,
+            4.005,
+            null
+          ],
+          [
+            0,
+            4.01,
+            null
+          ],
+          [
+            0,
+            4.015,
+            null
+          ],
+          [
+            0,
+            4.02,
+            0.06
+          ],
+          [
+            0,
+            4.025,
+            0.06
+          ],
+          [
+            0,
+            4.03,
+            0.06
+          ],
+          [
+            0,
+            4.035,
+            0.06
+          ],
+          [
+            0,
+            4.04,
+            0.06
+          ],
+          [
+            0,
+            4.045,
+            0.06
+          ],
+          [
+            0,
+            4.05,
+            0.06
+          ],
+          [
+            0.53,
+            3.975,
+            0.18
+          ],
+          [
+            0.53,
+            3.98,
+            0.18
+          ],
+          [
+            0.53,
+            3.985,
+            0.18
+          ],
+          [
+            0.53,
+            3.99,
+            0.18
+          ],
+          [
+            0.53,
+            3.995,
+            0.18
+          ],
+          [
+            0.53,
+            4,
+            0.18
+          ],
+          [
+            0.53,
+            4.005,
+            null
+          ],
+          [
+            0.53,
+            4.01,
+            null
+          ],
+          [
+            0.53,
+            4.015,
+            null
+          ],
+          [
+            0.53,
+            4.02,
+            0.18
+          ],
+          [
+            0.53,
+            4.025,
+            0.18
+          ],
+          [
+            0.53,
+            4.03,
+            0.18
+          ],
+          [
+            0.53,
+            4.035,
+            0.18
+          ],
+          [
+            0.53,
+            4.04,
+            0.18
+          ],
+          [
+            0.53,
+            4.045,
+            0.18
+          ],
+          [
+            0.53,
+            4.05,
+            0.18
+          ]
+        ],
+        "unsupported": 9
+      }
+    }
+  },
+  "overlay": {
+    "staticOverlay": "PASS",
+    "negativeMutations": 12,
+    "physics": "NOT RUN",
+    "production": "HOLD"
+  }
+}
