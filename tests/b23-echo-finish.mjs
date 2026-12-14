@@ -15,11 +15,11 @@ const account=(x)=>createHash("sha256").update(x).digest("hex");
 assert.equal(account(JSON.stringify(districts)),"928ce5750be753d9886bc13ffe125608511c950004550ea55b5514970ea1b080");
 await withBrowser(async page=>{
  await manual(page);
- await page.addInitScript(({districts,id,marker})=>{
+ await page.addInitScript(({districts,id,start,marker})=>{
    sessionStorage.setItem("windstars.studio.trial.2",JSON.stringify({
-    districts,id,start:[-77.8,-27.59,-175,"L-2"],hour:10.5,weather:0}));
+    districts,id,start,hour:10.5,weather:0}));
    localStorage.setItem("windstars.save.2",marker);
- },{districts,id:cave.id,marker});
+ },{districts,id:cave.id,start:cave.start,marker});
  await page.goto("/?studio=2");await ready(page);
  const report=await page.evaluate(async marker=>{
    const {p,scene,phys,waters,world,game}=debug,V=p.constructor;
