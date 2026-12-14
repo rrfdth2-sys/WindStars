@@ -15,6 +15,7 @@ type Snapshot = {
   id: string;
   hour?: number;
   weather?: number;
+  volumeWorldLab?: "closed-column-world-v1";
 };
 const snapshot: Snapshot | undefined = fromEditor
   ? JSON.parse(sessionStorage.getItem(trialKey) ?? "null")
@@ -49,6 +50,10 @@ export const trialSettings: Snapshot | undefined =
   (tour
     ? { id: tour.id, start: tour.start, districts, hour: 10.5, weather: 0 }
     : undefined);
+export const volumeWorldLab = !!(
+  import.meta.env.DEV && fromEditor && snapshot?.id === "mountain-volume-lab" &&
+  snapshot.volumeWorldLab === "closed-column-world-v1"
+);
 export const trial = !!trialSettings;
 export const trialStart = trialSettings?.start;
 export const instanceFeatures = districts.flatMap((d) =>
