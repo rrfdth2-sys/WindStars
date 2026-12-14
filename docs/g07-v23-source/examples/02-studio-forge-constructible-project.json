@@ -1,0 +1,1629 @@
+{
+  "schema": "windstars.studio.project.compat.2.3",
+  "projectId": "g07-constructible-volumetric-mountain-v23",
+  "version": "2.3.0",
+  "componentSummary": {
+    "internalConnections": 19,
+    "exteriorAndPortalConnections": 11,
+    "mineInterconnectConnections": 4,
+    "walkableTrafficPassages": 21,
+    "walkableExteriorWays": 13
+  },
+  "studioAreaPatch": {
+    "ways": [
+      {
+        "id": "c07-ext-boardwalk",
+        "kind": "way",
+        "width": 4,
+        "supportCondition": "rock_wall_cantilever_brackets",
+        "points": [
+          [
+            -136,
+            26,
+            -16,
+            "L0"
+          ],
+          [
+            -204,
+            40,
+            -16,
+            "L0"
+          ],
+          [
+            -204,
+            54,
+            76,
+            "L+1"
+          ]
+        ]
+      },
+      {
+        "id": "c15-upper-bridge-w",
+        "kind": "way",
+        "width": 4,
+        "supportCondition": "cliff_anchor_piers",
+        "points": [
+          [
+            -136,
+            54,
+            76,
+            "L-1"
+          ],
+          [
+            -204,
+            54,
+            76,
+            "L+1"
+          ]
+        ]
+      },
+      {
+        "id": "c17-cliff-stairs",
+        "kind": "way",
+        "width": 4,
+        "supportCondition": "bedrock_terrace_pad",
+        "points": [
+          [
+            -204,
+            54,
+            76,
+            "L+1"
+          ],
+          [
+            -204,
+            66,
+            132,
+            "L0"
+          ],
+          [
+            -136,
+            78,
+            132,
+            "L0"
+          ]
+        ]
+      },
+      {
+        "id": "e01-se-switchback",
+        "kind": "way",
+        "width": 6,
+        "supportCondition": "solid_ground_terrace",
+        "points": [
+          [
+            -100,
+            17.5,
+            44,
+            "L0"
+          ],
+          [
+            -72,
+            26,
+            96,
+            "L0"
+          ],
+          [
+            -64,
+            34,
+            148,
+            "L0"
+          ]
+        ]
+      },
+      {
+        "id": "e02-south-connect",
+        "kind": "way",
+        "width": 4,
+        "supportCondition": "solid_ground_terrace",
+        "points": [
+          [
+            -136,
+            16,
+            208,
+            "L0"
+          ],
+          [
+            -64,
+            34,
+            148,
+            "L0"
+          ]
+        ]
+      },
+      {
+        "id": "e03-ruins-switchback",
+        "kind": "way",
+        "width": 4,
+        "supportCondition": "slope_terrace",
+        "points": [
+          [
+            -64,
+            34,
+            148,
+            "L0"
+          ],
+          [
+            -32,
+            43,
+            118,
+            "L0"
+          ],
+          [
+            -48,
+            52,
+            88,
+            "L0"
+          ]
+        ]
+      },
+      {
+        "id": "e04-east-summit-road",
+        "kind": "way",
+        "width": 4,
+        "supportCondition": "bedrock_terrace_pad",
+        "points": [
+          [
+            -48,
+            52,
+            88,
+            "L0"
+          ],
+          [
+            -92,
+            65,
+            110,
+            "L0"
+          ],
+          [
+            -136,
+            78,
+            132,
+            "L0"
+          ]
+        ]
+      },
+      {
+        "id": "e05-nw-stairs",
+        "kind": "way",
+        "width": 4,
+        "supportCondition": "bedrock_terrace_pad",
+        "points": [
+          [
+            -212,
+            16,
+            -56,
+            "L0"
+          ],
+          [
+            -174,
+            21,
+            -36,
+            "L0"
+          ],
+          [
+            -136,
+            26,
+            -16,
+            "L0"
+          ]
+        ]
+      },
+      {
+        "id": "e06-north-boardwalk",
+        "kind": "way",
+        "width": 4,
+        "supportCondition": "rock_wall_cantilever_brackets",
+        "points": [
+          [
+            -136,
+            26,
+            -16,
+            "L0"
+          ],
+          [
+            -176,
+            34,
+            0,
+            "L0"
+          ],
+          [
+            -216,
+            42,
+            16,
+            "L+1"
+          ]
+        ]
+      },
+      {
+        "id": "e07-cliff-bridge",
+        "kind": "way",
+        "width": 4,
+        "supportCondition": "cliff_anchor_piers",
+        "points": [
+          [
+            -216,
+            42,
+            16,
+            "L+1"
+          ],
+          [
+            -210,
+            48,
+            46,
+            "L+1"
+          ],
+          [
+            -204,
+            54,
+            76,
+            "L+1"
+          ]
+        ]
+      },
+      {
+        "id": "e08-north-lookout-spur",
+        "kind": "way",
+        "width": 4,
+        "supportCondition": "rock_ledge_terrace",
+        "points": [
+          [
+            -136,
+            26,
+            -16,
+            "L0"
+          ],
+          [
+            -172,
+            34,
+            -44,
+            "L0"
+          ]
+        ]
+      },
+      {
+        "id": "e09-contour-south",
+        "kind": "way",
+        "width": 4,
+        "supportCondition": "slope_terrace",
+        "points": [
+          [
+            -136,
+            16,
+            208,
+            "L0"
+          ],
+          [
+            -158,
+            26,
+            186,
+            "L0"
+          ],
+          [
+            -180,
+            36,
+            164,
+            "L0"
+          ]
+        ]
+      },
+      {
+        "id": "e10-contour-west",
+        "kind": "way",
+        "width": 4,
+        "supportCondition": "rock_ledge_terrace",
+        "points": [
+          [
+            -180,
+            36,
+            164,
+            "L0"
+          ],
+          [
+            -192,
+            45,
+            120,
+            "L0"
+          ],
+          [
+            -204,
+            54,
+            76,
+            "L+1"
+          ]
+        ]
+      }
+    ],
+    "passages": [
+      {
+        "id": "c01-e-portal",
+        "title": "T1:东侧主洞口导入",
+        "kind": "portal",
+        "points": [
+          [
+            -180,
+            2,
+            44,
+            "L-1"
+          ],
+          [
+            -100,
+            17.5,
+            44,
+            "L0"
+          ]
+        ],
+        "width": 6,
+        "height": 5
+      },
+      {
+        "id": "c02-ring-n",
+        "title": "T1:中腹主环北段",
+        "kind": "tunnel",
+        "points": [
+          [
+            -180,
+            2,
+            44,
+            "L-1"
+          ],
+          [
+            -136,
+            10,
+            44,
+            "L-1"
+          ]
+        ],
+        "width": 6,
+        "height": 5
+      },
+      {
+        "id": "c03-fork-village",
+        "title": "T2:通往山中聚落",
+        "kind": "tunnel",
+        "points": [
+          [
+            -180,
+            2,
+            44,
+            "L-1"
+          ],
+          [
+            -180,
+            6,
+            76,
+            "L-1"
+          ]
+        ],
+        "width": 4,
+        "height": 5
+      },
+      {
+        "id": "c04-ring-s",
+        "title": "T2:中腹主环南段",
+        "kind": "tunnel",
+        "points": [
+          [
+            -180,
+            6,
+            76,
+            "L-1"
+          ],
+          [
+            -136,
+            8,
+            76,
+            "L-1"
+          ]
+        ],
+        "width": 4,
+        "height": 5
+      },
+      {
+        "id": "c05-ring-close",
+        "title": "T2:闭合中腹环形回路",
+        "kind": "tunnel",
+        "points": [
+          [
+            -136,
+            8,
+            76,
+            "L-1"
+          ],
+          [
+            -136,
+            10,
+            44,
+            "L-1"
+          ]
+        ],
+        "width": 4,
+        "height": 5
+      },
+      {
+        "id": "c06-north-portal",
+        "title": "T2:山腰北侧外穿洞口",
+        "kind": "portal",
+        "points": [
+          [
+            -136,
+            10,
+            44,
+            "L-1"
+          ],
+          [
+            -136,
+            26,
+            -16,
+            "L0"
+          ]
+        ],
+        "width": 4,
+        "height": 5
+      },
+      {
+        "id": "c08-spiral-deep",
+        "title": "T5:下潜螺旋阶梯",
+        "kind": "tunnel",
+        "points": [
+          [
+            -180,
+            2,
+            44,
+            "L-1"
+          ],
+          [
+            -180,
+            -5,
+            128,
+            "L-1"
+          ],
+          [
+            -136,
+            -12,
+            128,
+            "L-1"
+          ]
+        ],
+        "width": 4,
+        "height": 5
+      },
+      {
+        "id": "c09-deep-branch",
+        "title": "T3:基底第二到达路径",
+        "kind": "tunnel",
+        "points": [
+          [
+            -136,
+            8,
+            76,
+            "L-1"
+          ],
+          [
+            -136,
+            -12,
+            128,
+            "L-1"
+          ]
+        ],
+        "width": 4,
+        "height": 5
+      },
+      {
+        "id": "c10-south-canal",
+        "title": "T2:南侧暗河水门出口",
+        "kind": "portal",
+        "points": [
+          [
+            -136,
+            -12,
+            128,
+            "L-1"
+          ],
+          [
+            -136,
+            16,
+            208,
+            "L0"
+          ]
+        ],
+        "width": 4,
+        "height": 5
+      },
+      {
+        "id": "c11-hidden-fissure",
+        "title": "T4:暗河隐藏裂缝密道",
+        "kind": "tunnel",
+        "points": [
+          [
+            -136,
+            -12,
+            128,
+            "L-1"
+          ],
+          [
+            -92,
+            -8,
+            128,
+            "L-1"
+          ]
+        ],
+        "width": 4,
+        "height": 5
+      },
+      {
+        "id": "c12-hidden-shaft",
+        "title": "T4:岩柱后隐藏下潜捷径",
+        "kind": "tunnel",
+        "points": [
+          [
+            -136,
+            10,
+            44,
+            "L-1"
+          ],
+          [
+            -92,
+            1,
+            44,
+            "L-1"
+          ],
+          [
+            -92,
+            -8,
+            128,
+            "L-1"
+          ]
+        ],
+        "width": 4,
+        "height": 5
+      },
+      {
+        "id": "c13-pillar-lift",
+        "title": "T5:岩柱大厅垂直升降梯",
+        "kind": "lift",
+        "points": [
+          [
+            -136,
+            10,
+            44,
+            "L-1"
+          ],
+          [
+            -136,
+            54,
+            44,
+            "L-1"
+          ]
+        ],
+        "width": 4,
+        "height": 5
+      },
+      {
+        "id": "c14-bypass-pillar",
+        "title": "T5:绕过岩柱大厅的高低层独立连接",
+        "kind": "tunnel",
+        "points": [
+          [
+            -180,
+            6,
+            76,
+            "L-1"
+          ],
+          [
+            -180,
+            22,
+            112,
+            "L-1"
+          ],
+          [
+            -136,
+            38,
+            112,
+            "L-1"
+          ],
+          [
+            -136,
+            54,
+            76,
+            "L-1"
+          ]
+        ],
+        "width": 4,
+        "height": 5
+      },
+      {
+        "id": "c16-summit-shaft",
+        "title": "T5:采光竖井螺旋登顶",
+        "kind": "portal",
+        "points": [
+          [
+            -136,
+            54,
+            76,
+            "L-1"
+          ],
+          [
+            -136,
+            78,
+            132,
+            "L0"
+          ]
+        ],
+        "width": 4,
+        "height": 5
+      },
+      {
+        "id": "c18-safety-return",
+        "title": "T5:深部安全返程捷径",
+        "kind": "portal",
+        "points": [
+          [
+            -100,
+            -12,
+            128,
+            "L-1"
+          ],
+          [
+            -100,
+            17.5,
+            44,
+            "L0"
+          ]
+        ],
+        "width": 4,
+        "height": 5
+      },
+      {
+        "id": "c19-secret-exit",
+        "title": "T5:密室安全出山捷径",
+        "kind": "portal",
+        "points": [
+          [
+            -92,
+            -8,
+            128,
+            "L-1"
+          ],
+          [
+            -92,
+            16,
+            208,
+            "L0"
+          ]
+        ],
+        "width": 4,
+        "height": 5
+      },
+      {
+        "id": "e11-sw-portal-link",
+        "title": "T3:西南山腰内外连接洞口（自由进出山体）",
+        "kind": "portal",
+        "points": [
+          [
+            -180,
+            6,
+            76,
+            "L-1"
+          ],
+          [
+            -180,
+            36,
+            164,
+            "L0"
+          ]
+        ],
+        "width": 4,
+        "height": 5
+      },
+      {
+        "id": "m01-main-seam",
+        "title": "T1:新旧矿区大型贯通主矿道（避让蕨林斜井 21m）",
+        "kind": "tunnel",
+        "points": [
+          [
+            -134,
+            -9.7,
+            -91,
+            "L-1"
+          ],
+          [
+            -134,
+            10,
+            44,
+            "L-1"
+          ],
+          [
+            -136,
+            10,
+            44,
+            "L-1"
+          ]
+        ],
+        "width": 6,
+        "height": 5
+      },
+      {
+        "id": "m02-abandoned-branch",
+        "title": "T3:旧巡矿环线至中腹洞厅废弃支线（形成跨矿区环路）",
+        "kind": "tunnel",
+        "points": [
+          [
+            -122,
+            -9.7,
+            -91,
+            "L-1"
+          ],
+          [
+            -122,
+            -9.7,
+            -16,
+            "L-1"
+          ],
+          [
+            -180,
+            2,
+            -16,
+            "L-1"
+          ],
+          [
+            -180,
+            2,
+            44,
+            "L-1"
+          ]
+        ],
+        "width": 4,
+        "height": 5
+      },
+      {
+        "id": "m03-canal-link",
+        "title": "T3:L-2 琉璃暗河/密殿至新山体基底暗河可选水路连接",
+        "kind": "tunnel",
+        "points": [
+          [
+            -134,
+            -26,
+            -200,
+            "L-2"
+          ],
+          [
+            -152,
+            -26,
+            -200,
+            "L-2"
+          ],
+          [
+            -152,
+            -19,
+            128,
+            "L-2"
+          ],
+          [
+            -136,
+            -12,
+            128,
+            "L-1"
+          ]
+        ],
+        "width": 6,
+        "height": 5
+      },
+      {
+        "id": "m04-east-return",
+        "title": "T5:青铜矿梯侧至 C18 安全返程井底联通路",
+        "kind": "tunnel",
+        "points": [
+          [
+            -86,
+            -9.7,
+            -91,
+            "L-1"
+          ],
+          [
+            -86,
+            -9.7,
+            128,
+            "L-1"
+          ],
+          [
+            -100,
+            -12,
+            128,
+            "L-1"
+          ]
+        ],
+        "width": 4,
+        "height": 5
+      }
+    ]
+  },
+  "trafficAlignmentAudit": [
+    {
+      "connectionId": "C01-E-PORTAL",
+      "domain": "internal",
+      "from": "N-FOOT-E",
+      "to": "N-CAV-MID",
+      "tier": "T1",
+      "layoutKind": "portal",
+      "widthM": 6,
+      "supportCondition": "bedrock_tunnel",
+      "totalHorizontalM": 80,
+      "actualMaxSlope": 0.194,
+      "allowedMaxSlope": 0.22,
+      "withinContract": true
+    },
+    {
+      "connectionId": "C02-RING-N",
+      "domain": "internal",
+      "from": "N-CAV-MID",
+      "to": "N-HALL-PILLAR",
+      "tier": "T1",
+      "layoutKind": "tunnel",
+      "widthM": 6,
+      "supportCondition": "bedrock_tunnel",
+      "totalHorizontalM": 44,
+      "actualMaxSlope": 0.182,
+      "allowedMaxSlope": 0.22,
+      "withinContract": true
+    },
+    {
+      "connectionId": "C03-FORK-VILLAGE",
+      "domain": "internal",
+      "from": "N-CAV-MID",
+      "to": "N-VILLAGE-IN",
+      "tier": "T2",
+      "layoutKind": "tunnel",
+      "widthM": 4,
+      "supportCondition": "bedrock_tunnel",
+      "totalHorizontalM": 32,
+      "actualMaxSlope": 0.125,
+      "allowedMaxSlope": 0.22,
+      "withinContract": true
+    },
+    {
+      "connectionId": "C04-RING-S",
+      "domain": "internal",
+      "from": "N-VILLAGE-IN",
+      "to": "N-OVERPASS-CROSS",
+      "tier": "T2",
+      "layoutKind": "tunnel",
+      "widthM": 4,
+      "supportCondition": "bedrock_tunnel",
+      "totalHorizontalM": 44,
+      "actualMaxSlope": 0.045,
+      "allowedMaxSlope": 0.22,
+      "withinContract": true
+    },
+    {
+      "connectionId": "C05-RING-CLOSE",
+      "domain": "internal",
+      "from": "N-OVERPASS-CROSS",
+      "to": "N-HALL-PILLAR",
+      "tier": "T2",
+      "layoutKind": "tunnel",
+      "widthM": 4,
+      "supportCondition": "bedrock_tunnel",
+      "totalHorizontalM": 32,
+      "actualMaxSlope": 0.063,
+      "allowedMaxSlope": 0.22,
+      "withinContract": true
+    },
+    {
+      "connectionId": "C06-NORTH-PORTAL",
+      "domain": "internal",
+      "from": "N-HALL-PILLAR",
+      "to": "N-MID-N",
+      "tier": "T2",
+      "layoutKind": "portal",
+      "widthM": 4,
+      "supportCondition": "bedrock_tunnel",
+      "totalHorizontalM": 60,
+      "actualMaxSlope": 0.267,
+      "allowedMaxSlope": 0.35,
+      "withinContract": true
+    },
+    {
+      "connectionId": "C07-EXT-BOARDWALK",
+      "domain": "internal",
+      "from": "N-MID-N",
+      "to": "N-CLIFF-W",
+      "tier": "T2",
+      "layoutKind": "way",
+      "widthM": 4,
+      "supportCondition": "rock_wall_cantilever_brackets",
+      "totalHorizontalM": 160,
+      "actualMaxSlope": 0.206,
+      "allowedMaxSlope": 0.32,
+      "withinContract": true
+    },
+    {
+      "connectionId": "C08-SPIRAL-DEEP",
+      "domain": "internal",
+      "from": "N-CAV-MID",
+      "to": "N-DEEP-BASE",
+      "tier": "T5",
+      "layoutKind": "tunnel",
+      "widthM": 4,
+      "supportCondition": "bedrock_tunnel",
+      "totalHorizontalM": 128,
+      "actualMaxSlope": 0.159,
+      "allowedMaxSlope": 0.45,
+      "withinContract": true
+    },
+    {
+      "connectionId": "C09-DEEP-BRANCH",
+      "domain": "internal",
+      "from": "N-OVERPASS-CROSS",
+      "to": "N-DEEP-BASE",
+      "tier": "T3",
+      "layoutKind": "tunnel",
+      "widthM": 4,
+      "supportCondition": "bedrock_tunnel",
+      "totalHorizontalM": 52,
+      "actualMaxSlope": 0.385,
+      "allowedMaxSlope": 0.42,
+      "withinContract": true
+    },
+    {
+      "connectionId": "C10-SOUTH-CANAL",
+      "domain": "internal",
+      "from": "N-DEEP-BASE",
+      "to": "N-FOOT-S",
+      "tier": "T2",
+      "layoutKind": "portal",
+      "widthM": 4,
+      "supportCondition": "bedrock_tunnel",
+      "totalHorizontalM": 80,
+      "actualMaxSlope": 0.35,
+      "allowedMaxSlope": 0.35,
+      "withinContract": true
+    },
+    {
+      "connectionId": "C11-HIDDEN-FISSURE",
+      "domain": "internal",
+      "from": "N-DEEP-BASE",
+      "to": "N-SECRET-CAVERN",
+      "tier": "T4",
+      "layoutKind": "tunnel",
+      "widthM": 4,
+      "supportCondition": "bedrock_tunnel",
+      "totalHorizontalM": 44,
+      "actualMaxSlope": 0.091,
+      "allowedMaxSlope": 0.25,
+      "withinContract": true
+    },
+    {
+      "connectionId": "C12-HIDDEN-SHAFT",
+      "domain": "internal",
+      "from": "N-HALL-PILLAR",
+      "to": "N-SECRET-CAVERN",
+      "tier": "T4",
+      "layoutKind": "tunnel",
+      "widthM": 4,
+      "supportCondition": "bedrock_tunnel",
+      "totalHorizontalM": 128,
+      "actualMaxSlope": 0.205,
+      "allowedMaxSlope": 0.46,
+      "withinContract": true
+    },
+    {
+      "connectionId": "C13-PILLAR-LIFT",
+      "domain": "internal",
+      "from": "N-HALL-PILLAR",
+      "to": "N-UPPER-BRIDGE",
+      "tier": "T5",
+      "layoutKind": "lift",
+      "widthM": 4,
+      "supportCondition": "shaft_bedrock_collar",
+      "totalHorizontalM": 0,
+      "actualMaxSlope": 0,
+      "allowedMaxSlope": 0,
+      "withinContract": true
+    },
+    {
+      "connectionId": "C14-BYPASS-PILLAR",
+      "domain": "internal",
+      "from": "N-VILLAGE-IN",
+      "to": "N-UPPER-BRIDGE",
+      "tier": "T5",
+      "layoutKind": "tunnel",
+      "widthM": 4,
+      "supportCondition": "bedrock_tunnel",
+      "totalHorizontalM": 116,
+      "actualMaxSlope": 0.444,
+      "allowedMaxSlope": 0.48,
+      "withinContract": true
+    },
+    {
+      "connectionId": "C15-UPPER-BRIDGE-W",
+      "domain": "internal",
+      "from": "N-UPPER-BRIDGE",
+      "to": "N-CLIFF-W",
+      "tier": "T1",
+      "layoutKind": "way",
+      "widthM": 4,
+      "supportCondition": "cliff_anchor_piers",
+      "totalHorizontalM": 68,
+      "actualMaxSlope": 0,
+      "allowedMaxSlope": 0.12,
+      "withinContract": true
+    },
+    {
+      "connectionId": "C16-SUMMIT-SHAFT",
+      "domain": "internal",
+      "from": "N-UPPER-BRIDGE",
+      "to": "N-SUMMIT",
+      "tier": "T5",
+      "layoutKind": "portal",
+      "widthM": 4,
+      "supportCondition": "bedrock_tunnel",
+      "totalHorizontalM": 56,
+      "actualMaxSlope": 0.429,
+      "allowedMaxSlope": 0.45,
+      "withinContract": true
+    },
+    {
+      "connectionId": "C17-CLIFF-STAIRS",
+      "domain": "internal",
+      "from": "N-CLIFF-W",
+      "to": "N-SUMMIT",
+      "tier": "T3",
+      "layoutKind": "way",
+      "widthM": 4,
+      "supportCondition": "bedrock_terrace_pad",
+      "totalHorizontalM": 124,
+      "actualMaxSlope": 0.214,
+      "allowedMaxSlope": 0.46,
+      "withinContract": true
+    },
+    {
+      "connectionId": "C18-SAFETY-RETURN",
+      "domain": "internal",
+      "from": "N-DEEP-BASE",
+      "to": "N-FOOT-E",
+      "tier": "T5",
+      "layoutKind": "portal",
+      "widthM": 4,
+      "supportCondition": "bedrock_tunnel",
+      "totalHorizontalM": 84,
+      "actualMaxSlope": 0.351,
+      "allowedMaxSlope": 0.42,
+      "withinContract": true
+    },
+    {
+      "connectionId": "C19-SECRET-EXIT",
+      "domain": "internal",
+      "from": "N-SECRET-CAVERN",
+      "to": "N-FOOT-S",
+      "tier": "T5",
+      "layoutKind": "portal",
+      "widthM": 4,
+      "supportCondition": "bedrock_tunnel",
+      "totalHorizontalM": 80,
+      "actualMaxSlope": 0.3,
+      "allowedMaxSlope": 0.36,
+      "withinContract": true
+    },
+    {
+      "connectionId": "E01-SE-SWITCHBACK",
+      "domain": "exterior",
+      "from": "N-FOOT-E",
+      "to": "N-EXT-MID-S",
+      "tier": "T1",
+      "layoutKind": "way",
+      "widthM": 6,
+      "supportCondition": "solid_ground_terrace",
+      "totalHorizontalM": 111.67,
+      "actualMaxSlope": 0.152,
+      "allowedMaxSlope": 0.22,
+      "withinContract": true
+    },
+    {
+      "connectionId": "E02-SOUTH-CONNECT",
+      "domain": "exterior",
+      "from": "N-FOOT-S",
+      "to": "N-EXT-MID-S",
+      "tier": "T2",
+      "layoutKind": "way",
+      "widthM": 4,
+      "supportCondition": "solid_ground_terrace",
+      "totalHorizontalM": 93.72,
+      "actualMaxSlope": 0.192,
+      "allowedMaxSlope": 0.25,
+      "withinContract": true
+    },
+    {
+      "connectionId": "E03-RUINS-SWITCHBACK",
+      "domain": "exterior",
+      "from": "N-EXT-MID-S",
+      "to": "N-EXT-RUINS-E",
+      "tier": "T2",
+      "layoutKind": "way",
+      "widthM": 4,
+      "supportCondition": "slope_terrace",
+      "totalHorizontalM": 77.86,
+      "actualMaxSlope": 0.265,
+      "allowedMaxSlope": 0.3,
+      "withinContract": true
+    },
+    {
+      "connectionId": "E04-EAST-SUMMIT-ROAD",
+      "domain": "exterior",
+      "from": "N-EXT-RUINS-E",
+      "to": "N-SUMMIT",
+      "tier": "T1",
+      "layoutKind": "way",
+      "widthM": 4,
+      "supportCondition": "bedrock_terrace_pad",
+      "totalHorizontalM": 98.39,
+      "actualMaxSlope": 0.264,
+      "allowedMaxSlope": 0.3,
+      "withinContract": true
+    },
+    {
+      "connectionId": "E05-NW-STAIRS",
+      "domain": "exterior",
+      "from": "N-EXT-NW-BASE",
+      "to": "N-MID-N",
+      "tier": "T2",
+      "layoutKind": "way",
+      "widthM": 4,
+      "supportCondition": "bedrock_terrace_pad",
+      "totalHorizontalM": 85.88,
+      "actualMaxSlope": 0.116,
+      "allowedMaxSlope": 0.25,
+      "withinContract": true
+    },
+    {
+      "connectionId": "E06-NORTH-BOARDWALK",
+      "domain": "exterior",
+      "from": "N-MID-N",
+      "to": "N-EXT-BRIDGE-W",
+      "tier": "T2",
+      "layoutKind": "way",
+      "widthM": 4,
+      "supportCondition": "rock_wall_cantilever_brackets",
+      "totalHorizontalM": 86.16,
+      "actualMaxSlope": 0.186,
+      "allowedMaxSlope": 0.25,
+      "withinContract": true
+    },
+    {
+      "connectionId": "E07-CLIFF-BRIDGE",
+      "domain": "exterior",
+      "from": "N-EXT-BRIDGE-W",
+      "to": "N-CLIFF-W",
+      "tier": "T2",
+      "layoutKind": "way",
+      "widthM": 4,
+      "supportCondition": "cliff_anchor_piers",
+      "totalHorizontalM": 61.19,
+      "actualMaxSlope": 0.196,
+      "allowedMaxSlope": 0.25,
+      "withinContract": true
+    },
+    {
+      "connectionId": "E08-NORTH-LOOKOUT-SPUR",
+      "domain": "exterior",
+      "from": "N-MID-N",
+      "to": "N-EXT-LOOKOUT-N",
+      "tier": "T3",
+      "layoutKind": "way",
+      "widthM": 4,
+      "supportCondition": "rock_ledge_terrace",
+      "totalHorizontalM": 45.61,
+      "actualMaxSlope": 0.175,
+      "allowedMaxSlope": 0.22,
+      "withinContract": true
+    },
+    {
+      "connectionId": "E09-CONTOUR-SOUTH",
+      "domain": "exterior",
+      "from": "N-FOOT-S",
+      "to": "N-EXT-CONTOUR-SW",
+      "tier": "T2",
+      "layoutKind": "way",
+      "widthM": 4,
+      "supportCondition": "slope_terrace",
+      "totalHorizontalM": 62.23,
+      "actualMaxSlope": 0.321,
+      "allowedMaxSlope": 0.35,
+      "withinContract": true
+    },
+    {
+      "connectionId": "E10-CONTOUR-WEST",
+      "domain": "exterior",
+      "from": "N-EXT-CONTOUR-SW",
+      "to": "N-CLIFF-W",
+      "tier": "T3",
+      "layoutKind": "way",
+      "widthM": 4,
+      "supportCondition": "rock_ledge_terrace",
+      "totalHorizontalM": 91.21,
+      "actualMaxSlope": 0.197,
+      "allowedMaxSlope": 0.25,
+      "withinContract": true
+    },
+    {
+      "connectionId": "E11-SW-PORTAL-LINK",
+      "domain": "portal",
+      "from": "N-VILLAGE-IN",
+      "to": "N-EXT-CONTOUR-SW",
+      "tier": "T3",
+      "layoutKind": "portal",
+      "widthM": 4,
+      "supportCondition": "bedrock_tunnel",
+      "totalHorizontalM": 88,
+      "actualMaxSlope": 0.341,
+      "allowedMaxSlope": 0.38,
+      "withinContract": true
+    },
+    {
+      "connectionId": "M01-MAIN-SEAM",
+      "domain": "mine_interconnect",
+      "from": "M-ORE-WEST",
+      "to": "N-HALL-PILLAR",
+      "tier": "T1",
+      "layoutKind": "tunnel",
+      "widthM": 6,
+      "supportCondition": "bedrock_tunnel_timber_rib",
+      "totalHorizontalM": 137,
+      "actualMaxSlope": 0.146,
+      "allowedMaxSlope": 0.22,
+      "withinContract": true
+    },
+    {
+      "connectionId": "M02-ABANDONED-BRANCH",
+      "domain": "mine_interconnect",
+      "from": "M-LOOP-SW",
+      "to": "N-CAV-MID",
+      "tier": "T3",
+      "layoutKind": "tunnel",
+      "widthM": 4,
+      "supportCondition": "bedrock_tunnel_partial_collapse",
+      "totalHorizontalM": 193,
+      "actualMaxSlope": 0.202,
+      "allowedMaxSlope": 0.25,
+      "withinContract": true
+    },
+    {
+      "connectionId": "M03-CANAL-LINK",
+      "domain": "mine_interconnect",
+      "from": "M-VAULT-L2",
+      "to": "N-DEEP-BASE",
+      "tier": "T3",
+      "layoutKind": "tunnel",
+      "widthM": 6,
+      "supportCondition": "subterranean_shoreline_vault",
+      "totalHorizontalM": 362,
+      "actualMaxSlope": 0.438,
+      "allowedMaxSlope": 0.45,
+      "withinContract": true
+    },
+    {
+      "connectionId": "M04-EAST-RETURN",
+      "domain": "mine_interconnect",
+      "from": "M-ORE-EAST",
+      "to": "N-DEEP-BASE",
+      "tier": "T5",
+      "layoutKind": "tunnel",
+      "widthM": 4,
+      "supportCondition": "bedrock_tunnel",
+      "totalHorizontalM": 233,
+      "actualMaxSlope": 0.164,
+      "allowedMaxSlope": 0.35,
+      "withinContract": true
+    }
+  ],
+  "nodeAnchors": [
+    {
+      "id": "N-FOOT-E",
+      "title": "山脚东侧主洞口",
+      "domain": "portal",
+      "layer": "L0<->L-1",
+      "coords": [
+        -100,
+        17.5,
+        44,
+        "L0"
+      ],
+      "kind": "portal_entry"
+    },
+    {
+      "id": "N-FOOT-S",
+      "title": "山脚南侧暗河水门",
+      "domain": "portal",
+      "layer": "L0<->L-1",
+      "coords": [
+        -136,
+        16,
+        208,
+        "L0"
+      ],
+      "kind": "portal_entry"
+    },
+    {
+      "id": "N-MID-N",
+      "title": "山腰北侧崖壁栈道口",
+      "domain": "portal",
+      "layer": "L0<->L-1",
+      "coords": [
+        -136,
+        26,
+        -16,
+        "L0"
+      ],
+      "kind": "portal_entry"
+    },
+    {
+      "id": "N-CAV-MID",
+      "title": "中腹洞厅十字枢纽",
+      "domain": "interior",
+      "layer": "L-1",
+      "coords": [
+        -180,
+        2,
+        44,
+        "L-1"
+      ],
+      "kind": "four_way_junction"
+    },
+    {
+      "id": "N-VILLAGE-IN",
+      "title": "山中聚落与岩壁住宅区",
+      "domain": "interior",
+      "layer": "L-1",
+      "coords": [
+        -180,
+        6,
+        76,
+        "L-1"
+      ],
+      "kind": "settlement"
+    },
+    {
+      "id": "N-HALL-PILLAR",
+      "title": "岩柱大厅多层交汇点",
+      "domain": "interior",
+      "layer": "L-1",
+      "coords": [
+        -136,
+        10,
+        44,
+        "L-1"
+      ],
+      "kind": "multi_level_hub"
+    },
+    {
+      "id": "N-OVERPASS-CROSS",
+      "title": "立体交叉跨越节点（下层）",
+      "domain": "interior",
+      "layer": "L-1",
+      "coords": [
+        -136,
+        8,
+        76,
+        "L-1"
+      ],
+      "kind": "underpass"
+    },
+    {
+      "id": "N-DEEP-BASE",
+      "title": "基底暗河与工坊区",
+      "domain": "interior",
+      "layer": "L-1",
+      "coords": [
+        -136,
+        -12,
+        128,
+        "L-1"
+      ],
+      "kind": "settlement"
+    },
+    {
+      "id": "N-SECRET-CAVERN",
+      "title": "隐藏古代神殿与密室",
+      "domain": "interior",
+      "layer": "L-1",
+      "coords": [
+        -92,
+        -8,
+        128,
+        "L-1"
+      ],
+      "kind": "secret_exploration"
+    },
+    {
+      "id": "N-UPPER-BRIDGE",
+      "title": "高处内部悬桥厅（上跨层）",
+      "domain": "interior",
+      "layer": "L-1",
+      "coords": [
+        -136,
+        54,
+        76,
+        "L-1"
+      ],
+      "kind": "overpass"
+    },
+    {
+      "id": "N-CLIFF-W",
+      "title": "西侧悬崖栈道洞口",
+      "domain": "portal",
+      "layer": "L+1<->L-1",
+      "coords": [
+        -204,
+        54,
+        76,
+        "L+1"
+      ],
+      "kind": "portal_entry"
+    },
+    {
+      "id": "N-SUMMIT",
+      "title": "山顶神殿与竖井口",
+      "domain": "portal",
+      "layer": "L0",
+      "coords": [
+        -136,
+        78,
+        132,
+        "L0"
+      ],
+      "kind": "portal_entry"
+    },
+    {
+      "id": "N-EXT-MID-S",
+      "title": "南坡山腰聚落与观景台",
+      "domain": "exterior",
+      "layer": "L0",
+      "coords": [
+        -64,
+        34,
+        148,
+        "L0"
+      ],
+      "kind": "exterior_settlement"
+    },
+    {
+      "id": "N-EXT-RUINS-E",
+      "title": "东坡山腰废弃神殿遗迹",
+      "domain": "exterior",
+      "layer": "L0",
+      "coords": [
+        -48,
+        52,
+        88,
+        "L0"
+      ],
+      "kind": "exterior_ruins"
+    },
+    {
+      "id": "N-EXT-NW-BASE",
+      "title": "西北山脚岩石阶梯起点",
+      "domain": "exterior",
+      "layer": "L0",
+      "coords": [
+        -212,
+        16,
+        -56,
+        "L0"
+      ],
+      "kind": "exterior_trailhead"
+    },
+    {
+      "id": "N-EXT-BRIDGE-W",
+      "title": "西侧裂谷悬崖桥梁与岩石平台",
+      "domain": "exterior",
+      "layer": "L+1",
+      "coords": [
+        -216,
+        42,
+        16,
+        "L+1"
+      ],
+      "kind": "exterior_cliff_bridge"
+    },
+    {
+      "id": "N-EXT-CONTOUR-SW",
+      "title": "西南环山小径废弃山居与洞口",
+      "domain": "portal",
+      "layer": "L0<->L-1",
+      "coords": [
+        -180,
+        36,
+        164,
+        "L0"
+      ],
+      "kind": "portal_entry"
+    },
+    {
+      "id": "N-EXT-LOOKOUT-N",
+      "title": "北坡悬崖废弃哨塔观景台",
+      "domain": "exterior",
+      "layer": "L0",
+      "coords": [
+        -172,
+        34,
+        -44,
+        "L0"
+      ],
+      "kind": "exterior_lookout"
+    },
+    {
+      "id": "M-ORE-WEST",
+      "title": "既有矿区·辉晶矿轨西端",
+      "domain": "existing_mine",
+      "layer": "L-1",
+      "coords": [
+        -134,
+        -9.7,
+        -91,
+        "L-1"
+      ],
+      "kind": "survey_anchor"
+    },
+    {
+      "id": "M-LOOP-SW",
+      "title": "既有矿区·巡矿环线西南角",
+      "domain": "existing_mine",
+      "layer": "L-1",
+      "coords": [
+        -122,
+        -9.7,
+        -91,
+        "L-1"
+      ],
+      "kind": "survey_anchor"
+    },
+    {
+      "id": "M-ORE-EAST",
+      "title": "既有矿区·矿梯候台衔接点",
+      "domain": "existing_mine",
+      "layer": "L-1",
+      "coords": [
+        -86,
+        -9.7,
+        -91,
+        "L-1"
+      ],
+      "kind": "survey_anchor"
+    },
+    {
+      "id": "M-VAULT-L2",
+      "title": "既有矿区·密殿东廊暗河端",
+      "domain": "existing_mine",
+      "layer": "L-2",
+      "coords": [
+        -134,
+        -26,
+        -200,
+        "L-2"
+      ],
+      "kind": "survey_anchor"
+    }
+  ],
+  "futureExpansionInterfaces": [
+    {
+      "id": "EXP-NE-RANGE",
+      "anchorCoords": [
+        -86,
+        -9.7,
+        -140,
+        "L-1"
+      ],
+      "direction": "东北山脉/深层矿脉预留接口（未施工）",
+      "widthM": 6
+    },
+    {
+      "id": "EXP-WEST-ABYSS",
+      "anchorCoords": [
+        -204,
+        2,
+        44,
+        "L-1"
+      ],
+      "direction": "西侧外围山系地下扩展预留接口（未施工）",
+      "widthM": 4
+    }
+  ]
+}

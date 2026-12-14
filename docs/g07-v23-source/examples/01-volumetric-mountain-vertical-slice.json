@@ -1,0 +1,54 @@
+{
+  "schema": "windstars.g07.volumetric_blueprint.2.2",
+  "projectId": "g07-ex-volumetric-vertical-slice-v22",
+  "title": "全山体内外一体化示例蓝图（对齐 v2.2 18节点30连接坐标）",
+  "passages": [
+    {
+      "id": "c01-e-portal",
+      "title": "T1:山脚东侧主洞口导入",
+      "kind": "portal",
+      "width": 6,
+      "points": [[-180, 2.0, 44, "L-1"], [-100, 17.5, 44, "L0"]]
+    },
+    {
+      "id": "c10-south-canal",
+      "title": "T2:南侧暗河水门出口",
+      "kind": "portal",
+      "width": 4,
+      "points": [[-136, -12.0, 128, "L-1"], [-136, 16.0, 208, "L0"]]
+    },
+    {
+      "id": "c13-pillar-lift",
+      "title": "T5:岩柱大厅垂直升降梯",
+      "kind": "lift",
+      "width": 4,
+      "points": [[-136, 10.0, 44, "L-1"], [-136, 54.0, 44, "L-1"]]
+    },
+    {
+      "id": "e11-sw-portal-link",
+      "title": "T3:西南山腰内外连接洞口",
+      "kind": "portal",
+      "width": 4,
+      "points": [[-180, 6.0, 76, "L-1"], [-180, 36.0, 164, "L0"]]
+    }
+  ],
+  "vignettePlacements": [
+    { "id": "v-foot-e", "vignetteId": "vm-foothill-east-portal", "at": [-100, 17.5, 44, "L0"], "yaw": 90 },
+    { "id": "v-foot-s", "vignetteId": "vm-topo-south-canal-portal", "at": [-136, 16.0, 208, "L0"], "yaw": 0 },
+    { "id": "v-ext-mid-s", "vignetteId": "vm-ext-switchback-bend", "at": [-64, 34.0, 148, "L0"], "yaw": 35 },
+    { "id": "v-ext-ruins-e", "vignetteId": "vm-summit-temple-forecourt", "at": [-48, 52.0, 88, "L0"], "yaw": 90 },
+    { "id": "v-ext-nw-base", "vignetteId": "vm-ext-stone-stair-ledge", "at": [-212, 16.0, -56, "L0"], "yaw": 25 },
+    { "id": "v-mid-n", "vignetteId": "vm-topo-north-cliff-alternate-portal", "at": [-136, 26.0, -16, "L0"], "yaw": 180 },
+    { "id": "v-ext-bridge-w", "vignetteId": "vm-ext-cliff-bridge-span", "at": [-216, 42.0, 16, "L+1"], "yaw": 90 },
+    { "id": "v-ext-sw", "vignetteId": "vm-ext-contour-portal-hub", "at": [-180, 36.0, 164, "L0"], "yaw": 45 },
+    { "id": "v-cav-mid", "vignetteId": "vm-topo-four-way-cross", "at": [-180, 2.0, 44, "L-1"], "yaw": 0 },
+    { "id": "v-village-in", "vignetteId": "vm-cliff-embedded-dwelling", "at": [-180, 6.0, 76, "L-1"], "yaw": 180 },
+    { "id": "v-pillar-hall", "vignetteId": "vm-rock-pillar-grand-hall", "at": [-136, 10.0, 44, "L-1"], "yaw": 45 },
+    { "id": "v-overpass-low", "vignetteId": "vm-topo-overpass-underpass", "at": [-136, 8.0, 76, "L-1"], "yaw": 90 },
+    { "id": "v-deep-base", "vignetteId": "vm-abandoned-deep-workshop", "at": [-136, -12.0, 128, "L-1"], "yaw": 90 },
+    { "id": "v-secret-cav", "vignetteId": "vm-underground-temple-sanctuary", "at": [-92, -8.0, 128, "L-1"], "yaw": 270 },
+    { "id": "v-upper-bridge", "vignetteId": "vm-interior-suspension-bridge-head", "at": [-136, 54.0, 76, "L-1"], "yaw": 90 },
+    { "id": "v-cliff-w", "vignetteId": "vm-cliff-portal-threshold", "at": [-204, 54.0, 76, "L+1"], "yaw": 110 },
+    { "id": "v-summit", "vignetteId": "vm-summit-temple-forecourt", "at": [-136, 78.0, 132, "L0"], "yaw": 0 }
+  ]
+}

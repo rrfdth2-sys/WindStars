@@ -1,0 +1,117 @@
+{
+  "status": "design-reviewed-not-runtime",
+  "archiveSha256": "edab554dbd34d974df1682969059f49c910f3465214be27101ae939e03172c43",
+  "version": "2.3.0",
+  "recipeCount": 36,
+  "nodeCount": 22,
+  "edgeCount": 34,
+  "connectedUndirected": true,
+  "cycleRank": 13,
+  "articulationNodes": [
+    "N-MID-N",
+    "N-CAV-MID",
+    "N-HALL-PILLAR",
+    "N-DEEP-BASE"
+  ],
+  "bridgeEdges": [
+    "E05-NW-STAIRS",
+    "E08-NORTH-LOOKOUT-SPUR",
+    "M01-MAIN-SEAM",
+    "M02-ABANDONED-BRANCH",
+    "M03-CANAL-LINK",
+    "M04-EAST-RETURN"
+  ],
+  "directionMatches": {
+    "declared": 29,
+    "reversePolyline": [
+      "C01-E-PORTAL"
+    ],
+    "mismatched": [
+      "C13-PILLAR-LIFT",
+      "C18-SAFETY-RETURN",
+      "C19-SECRET-EXIT",
+      "M04-EAST-RETURN"
+    ]
+  },
+  "gradeHolds": [
+    {
+      "edge": "E04-EAST-SUMMIT-ROAD",
+      "maxHorizontalGrade": 0.26426,
+      "declaredEdgeCap": 0.3,
+      "tierCap": 0.22
+    }
+  ],
+  "widthFlags": [
+    {
+      "edge": "C15-UPPER-BRIDGE-W",
+      "widthM": 4,
+      "tierWidthM": 6
+    },
+    {
+      "edge": "E04-EAST-SUMMIT-ROAD",
+      "widthM": 4,
+      "tierWidthM": 6
+    }
+  ],
+  "verticalLiftExcludedFromRoadGrade": [
+    "C13-PILLAR-LIFT"
+  ],
+  "referenceWays": 13,
+  "referencePassages": 21,
+  "layoutKinds": {
+    "portal": 7,
+    "tunnel": 13,
+    "way": 13,
+    "lift": 1
+  },
+  "currentMineAnchors": [
+    {
+      "id": "ore-line-west",
+      "featureId": "ore-line",
+      "coords": [
+        -134,
+        -9.7,
+        -91,
+        "L-1"
+      ],
+      "widthM": 6,
+      "note": "辉晶东西矿轨西端"
+    },
+    {
+      "id": "miners-loop-sw",
+      "featureId": "miners-loop",
+      "coords": [
+        -122,
+        -9.7,
+        -91,
+        "L-1"
+      ],
+      "widthM": 6,
+      "note": "巡矿环线西南角"
+    },
+    {
+      "id": "ore-line-east",
+      "featureId": "ore-line",
+      "coords": [
+        -86,
+        -9.7,
+        -91,
+        "L-1"
+      ],
+      "widthM": 6,
+      "note": "矿梯候台与青铜矿梯衔接点"
+    },
+    {
+      "id": "vault-link-west",
+      "featureId": "vault-link",
+      "coords": [
+        -134,
+        -26,
+        -200,
+        "L-2"
+      ],
+      "widthM": 6,
+      "note": "密殿东廊西端（连通潮汐祭场与琉璃暗河）"
+    }
+  ]
+}

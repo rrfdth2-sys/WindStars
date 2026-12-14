@@ -1,0 +1,3322 @@
+{
+  "schema": "windstars.g07.volumetric_vignettes.1",
+  "version": "1.0.0",
+  "registryRef": "e09+e10b-approved",
+  "vignettes": [
+    {
+      "id": "vm-spiral-stair-hub",
+      "title": "山体内部螺旋阶梯枢纽",
+      "unit": "unit-mid-belly",
+      "layer": "L-1",
+      "rockShellThicknessM": 8,
+      "clearanceM": [
+        4,
+        6,
+        4
+      ],
+      "maxSlope": 0.48,
+      "supportCondition": "solid_rock_core",
+      "connections": [
+        "N-CAV-MID",
+        "N-DEEP-BASE"
+      ],
+      "resourceBudget": {
+        "exactTriangles": 1550,
+        "maxTriangles": 1783,
+        "modelCount": 5,
+        "decorCount": 2,
+        "solidColliderCount": 3,
+        "walkableSupportCount": 0
+      },
+      "items": [
+        {
+          "role": "primary",
+          "model": "kaykit:dungeon:pillar",
+          "offset": [
+            0,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "scale": 1,
+          "solid": true,
+          "componentClass": "solid_structure"
+        },
+        {
+          "role": "primary",
+          "model": "kaykit:dungeon:wall_scaffold",
+          "offset": [
+            -2.2,
+            0,
+            0
+          ],
+          "yaw": 90,
+          "scale": 1,
+          "solid": true,
+          "componentClass": "solid_structure"
+        },
+        {
+          "role": "secondary",
+          "model": "kaykit:resource-bits:Wood_Planks_Stack_Small",
+          "offset": [
+            1.4,
+            0,
+            0.8
+          ],
+          "yaw": 35,
+          "scale": 1,
+          "solid": false,
+          "componentClass": "decor"
+        },
+        {
+          "role": "detail",
+          "model": "kaykit:dungeon:torch_mounted",
+          "offset": [
+            -0.35,
+            1.5,
+            0.35
+          ],
+          "yaw": 45,
+          "scale": 0.95,
+          "solid": false,
+          "componentClass": "decor"
+        },
+        {
+          "role": "detail",
+          "model": "qtn:nature:Rock_Medium_1",
+          "offset": [
+            1.9,
+            0,
+            -1.2
+          ],
+          "yaw": 120,
+          "scale": 0.9,
+          "solid": true,
+          "componentClass": "solid_structure"
+        }
+      ]
+    },
+    {
+      "id": "vm-lift-shaft-station",
+      "title": "垂直升降梯井台站",
+      "unit": "unit-mid-belly",
+      "layer": "L-1",
+      "rockShellThicknessM": 7.5,
+      "clearanceM": [
+        4,
+        12,
+        4
+      ],
+      "maxSlope": 0.12,
+      "supportCondition": "shaft_bedrock_collar",
+      "connections": [
+        "N-HALL-PILLAR",
+        "N-UPPER-BRIDGE"
+      ],
+      "resourceBudget": {
+        "exactTriangles": 1508,
+        "maxTriangles": 1735,
+        "modelCount": 5,
+        "decorCount": 2,
+        "solidColliderCount": 3,
+        "walkableSupportCount": 0
+      },
+      "items": [
+        {
+          "role": "primary",
+          "model": "kaykit:dungeon:wall_scaffold",
+          "offset": [
+            -1.9,
+            0,
+            0
+          ],
+          "yaw": 90,
+          "scale": 1,
+          "solid": true,
+          "componentClass": "solid_structure"
+        },
+        {
+          "role": "primary",
+          "model": "kaykit:dungeon:wall_scaffold",
+          "offset": [
+            1.9,
+            0,
+            0
+          ],
+          "yaw": 270,
+          "scale": 1,
+          "solid": true,
+          "componentClass": "solid_structure"
+        },
+        {
+          "role": "secondary",
+          "model": "qtn:village:Prop_Crate",
+          "offset": [
+            -1.2,
+            0,
+            1.4
+          ],
+          "yaw": 30,
+          "scale": 0.95,
+          "solid": true,
+          "componentClass": "solid_structure"
+        },
+        {
+          "role": "detail",
+          "model": "kaykit:resource-bits:Parts_Cog",
+          "offset": [
+            1.3,
+            0,
+            1.1
+          ],
+          "yaw": 80,
+          "scale": 1,
+          "solid": false,
+          "componentClass": "decor"
+        },
+        {
+          "role": "detail",
+          "model": "kaykit:dungeon:torch_mounted",
+          "offset": [
+            -1.6,
+            1.55,
+            0.2
+          ],
+          "yaw": 90,
+          "scale": 0.9,
+          "solid": false,
+          "componentClass": "decor"
+        }
+      ]
+    },
+    {
+      "id": "vm-horizontal-ring-junction",
+      "title": "多层环形通道三岔枢纽",
+      "unit": "unit-mid-belly",
+      "layer": "L-1",
+      "rockShellThicknessM": 8,
+      "clearanceM": [
+        6,
+        4.5,
+        6
+      ],
+      "maxSlope": 0.2,
+      "supportCondition": "solid_ground",
+      "connections": [
+        "N-CAV-MID",
+        "N-HALL-PILLAR"
+      ],
+      "resourceBudget": {
+        "exactTriangles": 1428,
+        "maxTriangles": 1643,
+        "modelCount": 5,
+        "decorCount": 3,
+        "solidColliderCount": 2,
+        "walkableSupportCount": 0
+      },
+      "items": [
+        {
+          "role": "primary",
+          "model": "kaykit:dungeon:pillar",
+          "offset": [
+            -2.2,
+            0,
+            -2
+          ],
+          "yaw": 45,
+          "scale": 1,
+          "solid": true,
+          "componentClass": "solid_structure"
+        },
+        {
+          "role": "primary",
+          "model": "kaykit:dungeon:pillar",
+          "offset": [
+            2.2,
+            0,
+            -2
+          ],
+          "yaw": 315,
+          "scale": 1,
+          "solid": true,
+          "componentClass": "solid_structure"
+        },
+        {
+          "role": "secondary",
+          "model": "kaykit:dungeon:torch_mounted",
+          "offset": [
+            -1.9,
+            1.5,
+            -1.7
+          ],
+          "yaw": 45,
+          "scale": 1,
+          "solid": false,
+          "componentClass": "decor"
+        },
+        {
+          "role": "detail",
+          "model": "kaykit:resource-bits:Stone_Chunks_Small",
+          "offset": [
+            1.8,
+            0,
+            1.4
+          ],
+          "yaw": 110,
+          "scale": 0.9,
+          "solid": false,
+          "componentClass": "decor"
+        },
+        {
+          "role": "detail",
+          "model": "kaykit:resource-bits:Copper_Nugget_Large",
+          "offset": [
+            -1.4,
+            0,
+            1.7
+          ],
+          "yaw": 210,
+          "scale": 1,
+          "solid": false,
+          "componentClass": "decor"
+        }
+      ]
+    },
+    {
+      "id": "vm-interior-suspension-bridge-head",
+      "title": "洞厅内部悬桥东侧桥头",
+      "unit": "unit-upper-cliff",
+      "layer": "L-1",
+      "rockShellThicknessM": 6.5,
+      "clearanceM": [
+        4,
+        5,
+        4
+      ],
+      "maxSlope": 0.15,
+      "supportCondition": "interior_chasm_abutment",
+      "connections": [
+        "N-UPPER-BRIDGE",
+        "N-CLIFF-W"
+      ],
+      "resourceBudget": {
+        "exactTriangles": 1268,
+        "maxTriangles": 1459,
+        "modelCount": 5,
+        "decorCount": 3,
+        "solidColliderCount": 2,
+        "walkableSupportCount": 0
+      },
+      "items": [
+        {
+          "role": "primary",
+          "model": "kaykit:dungeon:pillar",
+          "offset": [
+            -1.8,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "scale": 1,
+          "solid": true,
+          "componentClass": "solid_structure"
+        },
+        {
+          "role": "primary",
+          "model": "kaykit:dungeon:pillar",
+          "offset": [
+            1.8,
+            0,
+            0
+          ],
+          "yaw": 180,
+          "scale": 1,
+          "solid": true,
+          "componentClass": "solid_structure"
+        },
+        {
+          "role": "secondary",
+          "model": "kaykit:resource-bits:Wood_Planks_Stack_Small",
+          "offset": [
+            0,
+            0,
+            0.8
+          ],
+          "yaw": 90,
+          "scale": 1,
+          "solid": false,
+          "componentClass": "decor"
+        },
+        {
+          "role": "detail",
+          "model": "kaykit:dungeon:torch_mounted",
+          "offset": [
+            -1.5,
+            1.5,
+            0.25
+          ],
+          "yaw": 25,
+          "scale": 0.95,
+          "solid": false,
+          "componentClass": "decor"
+        },
+        {
+          "role": "detail",
+          "model": "qtn:nature:Pebble_Square_2",
+          "offset": [
+            1.1,
+            0,
+            1.2
+          ],
+          "yaw": 60,
+          "scale": 1,
+          "solid": false,
+          "componentClass": "decor"
+        }
+      ]
+    },
+    {
+      "id": "vm-rock-pillar-grand-hall",
+      "title": "天然与人工混合岩柱大厅",
+      "unit": "unit-mid-belly",
+      "layer": "L-1",
+      "rockShellThicknessM": 10,
+      "clearanceM": [
+        8,
+        7,
+        8
+      ],
+      "maxSlope": 0.22,
+      "supportCondition": "load_bearing_cavern_floor",
+      "connections": [
+        "N-CAV-MID",
+        "N-HALL-PILLAR"
+      ],
+      "resourceBudget": {
+        "exactTriangles": 1862,
+        "maxTriangles": 2142,
+        "modelCount": 5,
+        "decorCount": 1,
+        "solidColliderCount": 4,
+        "walkableSupportCount": 0
+      },
+      "items": [
+        {
+          "role": "primary",
+          "model": "kaykit:dungeon:pillar",
+          "offset": [
+            -2.6,
+            0,
+            -1.8
+          ],
+          "yaw": 0,
+          "scale": 1,
+          "solid": true,
+          "componentClass": "solid_structure"
+        },
+        {
+          "role": "primary",
+          "model": "kaykit:dungeon:pillar",
+          "offset": [
+            2.6,
+            0,
+            -1.8
+          ],
+          "yaw": 180,
+          "scale": 1,
+          "solid": true,
+          "componentClass": "solid_structure"
+        },
+        {
+          "role": "secondary",
+          "model": "qtn:nature:Rock_Medium_3",
+          "offset": [
+            -1.8,
+            0,
+            2
+          ],
+          "yaw": 40,
+          "scale": 1.15,
+          "solid": true,
+          "componentClass": "solid_structure"
+        },
+        {
+          "role": "secondary",
+          "model": "qtn:nature:Rock_Medium_1",
+          "offset": [
+            2,
+            0,
+            1.8
+          ],
+          "yaw": 150,
+          "scale": 1.05,
+          "solid": true,
+          "componentClass": "solid_structure"
+        },
+        {
+          "role": "detail",
+          "model": "kaykit:dungeon:torch_mounted",
+          "offset": [
+            -2.3,
+            1.6,
+            -1.5
+          ],
+          "yaw": 45,
+          "scale": 1,
+          "solid": false,
+          "componentClass": "decor"
+        }
+      ]
+    },
+    {
+      "id": "vm-cavern-plaza-fountain",
+      "title": "洞厅中心聚落石台广场",
+      "unit": "unit-mid-belly",
+      "layer": "L-1",
+      "rockShellThicknessM": 10,
+      "clearanceM": [
+        7,
+        6,
+        7
+      ],
+      "maxSlope": 0.15,
+      "supportCondition": "solid_ground",
+      "connections": [
+        "N-CAV-MID"
+      ],
+      "resourceBudget": {
+        "exactTriangles": 4570,
+        "maxTriangles": 5256,
+        "modelCount": 5,
+        "decorCount": 1,
+        "solidColliderCount": 3,
+        "walkableSupportCount": 1
+      },
+      "items": [
+        {
+          "role": "primary",
+          "model": "qtn:nature:RockPath_Round_Wide",
+          "offset": [
+            0,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "scale": 1.1,
+          "solid": false,
+          "componentClass": "walkable_traffic"
+        },
+        {
+          "role": "secondary",
+          "model": "qtn:village:Prop_Crate",
+          "offset": [
+            -2.4,
+            0,
+            -1.4
+          ],
+          "yaw": 42,
+          "scale": 0.95,
+          "solid": true,
+          "componentClass": "solid_structure"
+        },
+        {
+          "role": "secondary",
+          "model": "qtn:village:Prop_WoodenFence_Single",
+          "offset": [
+            2.4,
+            0,
+            -1.2
+          ],
+          "yaw": 125,
+          "scale": 1,
+          "solid": true,
+          "componentClass": "solid_structure"
+        },
+        {
+          "role": "detail",
+          "model": "kaykit:dungeon:torch_mounted",
+          "offset": [
+            2.2,
+            1.3,
+            -1
+          ],
+          "yaw": 210,
+          "scale": 0.95,
+          "solid": false,
+          "componentClass": "decor"
+        },
+        {
+          "role": "detail",
+          "model": "qtn:nature:Rock_Medium_3",
+          "offset": [
+            0,
+            0,
+            -2.5
+          ],
+          "yaw": 15,
+          "scale": 1,
+          "solid": true,
+          "componentClass": "solid_structure"
+        }
+      ]
+    },
+    {
+      "id": "vm-cliff-embedded-dwelling",
+      "title": "洞壁嵌入式多层岩壁住宅",
+      "unit": "unit-mid-belly",
+      "layer": "L-1",
+      "rockShellThicknessM": 7,
+      "clearanceM": [
+        4.5,
+        4.5,
+        4
+      ],
+      "maxSlope": 0.25,
+      "supportCondition": "rock_shelf_anchor",
+      "connections": [
+        "N-CAV-MID"
+      ],
+      "resourceBudget": {
+        "exactTriangles": 1332,
+        "maxTriangles": 1532,
+        "modelCount": 5,
+        "decorCount": 2,
+        "solidColliderCount": 3,
+        "walkableSupportCount": 0
+      },
+      "items": [
+        {
+          "role": "primary",
+          "model": "kaykit:dungeon:wall_scaffold",
+          "offset": [
+            -1.5,
+            0,
+            -1
+          ],
+          "yaw": 0,
+          "scale": 1,
+          "solid": true,
+          "componentClass": "solid_structure"
+        },
+        {
+          "role": "primary",
+          "model": "kaykit:dungeon:wall_scaffold",
+          "offset": [
+            1.5,
+            0,
+            -1
+          ],
+          "yaw": 0,
+          "scale": 1,
+          "solid": true,
+          "componentClass": "solid_structure"
+        },
+        {
+          "role": "secondary",
+          "model": "qtn:village:Prop_Crate",
+          "offset": [
+            -0.6,
+            0,
+            0.6
+          ],
+          "yaw": 30,
+          "scale": 0.9,
+          "solid": true,
+          "componentClass": "solid_structure"
+        },
+        {
+          "role": "detail",
+          "model": "kaykit:dungeon:bottle_B_brown",
+          "offset": [
+            0.7,
+            0,
+            0.8
+          ],
+          "yaw": 145,
+          "scale": 1,
+          "solid": false,
+          "componentClass": "decor"
+        },
+        {
+          "role": "detail",
+          "model": "kaykit:resource-bits:Wood_Planks_Stack_Small",
+          "offset": [
+            1.6,
+            0,
+            0.7
+          ],
+          "yaw": 95,
+          "scale": 1,
+          "solid": false,
+          "componentClass": "decor"
+        }
+      ]
+    },
+    {
+      "id": "vm-abandoned-deep-workshop",
+      "title": "深部废弃齿轮熔炼工坊",
+      "unit": "unit-deep-base",
+      "layer": "L-1",
+      "rockShellThicknessM": 10,
+      "clearanceM": [
+        5,
+        4.5,
+        5
+      ],
+      "maxSlope": 0.18,
+      "supportCondition": "solid_ground",
+      "connections": [
+        "N-DEEP-BASE"
+      ],
+      "resourceBudget": {
+        "exactTriangles": 1240,
+        "maxTriangles": 1426,
+        "modelCount": 5,
+        "decorCount": 3,
+        "solidColliderCount": 2,
+        "walkableSupportCount": 0
+      },
+      "items": [
+        {
+          "role": "primary",
+          "model": "kaykit:dungeon:wall_scaffold",
+          "offset": [
+            -1.4,
+            0,
+            -1.2
+          ],
+          "yaw": 20,
+          "scale": 1,
+          "solid": true,
+          "componentClass": "solid_structure"
+        },
+        {
+          "role": "secondary",
+          "model": "qtn:village:Prop_Crate",
+          "offset": [
+            1.2,
+            0,
+            -0.8
+          ],
+          "yaw": 65,
+          "scale": 1,
+          "solid": true,
+          "componentClass": "solid_structure"
+        },
+        {
+          "role": "secondary",
+          "model": "kaykit:resource-bits:Parts_Cog",
+          "offset": [
+            0.2,
+            0,
+            0.4
+          ],
+          "yaw": 120,
+          "scale": 1,
+          "solid": false,
+          "componentClass": "decor"
+        },
+        {
+          "role": "detail",
+          "model": "kaykit:resource-bits:Copper_Nugget_Large",
+          "offset": [
+            -0.9,
+            0,
+            0.9
+          ],
+          "yaw": 240,
+          "scale": 1,
+          "solid": false,
+          "componentClass": "decor"
+        },
+        {
+          "role": "detail",
+          "model": "kaykit:resource-bits:Stone_Chunks_Small",
+          "offset": [
+            1.4,
+            0,
+            0.9
+          ],
+          "yaw": 45,
+          "scale": 0.95,
+          "solid": false,
+          "componentClass": "decor"
+        }
+      ]
+    },
+    {
+      "id": "vm-underground-temple-sanctuary",
+      "title": "山体深处地下神殿主殿",
+      "unit": "unit-deep-base",
+      "layer": "L-1",
+      "rockShellThicknessM": 10,
+      "clearanceM": [
+        6.5,
+        6,
+        6.5
+      ],
+      "maxSlope": 0.15,
+      "supportCondition": "solid_ground",
+      "connections": [
+        "N-DEEP-BASE",
+        "N-HALL-PILLAR"
+      ],
+      "resourceBudget": {
+        "exactTriangles": 1656,
+        "maxTriangles": 1905,
+        "modelCount": 5,
+        "decorCount": 2,
+        "solidColliderCount": 3,
+        "walkableSupportCount": 0
+      },
+      "items": [
+        {
+          "role": "primary",
+          "model": "kaykit:dungeon:pillar",
+          "offset": [
+            -2,
+            0,
+            -1.2
+          ],
+          "yaw": 0,
+          "scale": 1,
+          "solid": true,
+          "componentClass": "solid_structure"
+        },
+        {
+          "role": "primary",
+          "model": "kaykit:dungeon:pillar",
+          "offset": [
+            2,
+            0,
+            -1.2
+          ],
+          "yaw": 180,
+          "scale": 1,
+          "solid": true,
+          "componentClass": "solid_structure"
+        },
+        {
+          "role": "secondary",
+          "model": "qtn:nature:Rock_Medium_3",
+          "offset": [
+            0,
+            0,
+            -1.8
+          ],
+          "yaw": 0,
+          "scale": 1.2,
+          "solid": true,
+          "componentClass": "solid_structure"
+        },
+        {
+          "role": "detail",
+          "model": "kaykit:dungeon:torch_mounted",
+          "offset": [
+            -1.7,
+            1.5,
+            -0.9
+          ],
+          "yaw": 45,
+          "scale": 1,
+          "solid": false,
+          "componentClass": "decor"
+        },
+        {
+          "role": "detail",
+          "model": "qtn:nature:Pebble_Round_1",
+          "offset": [
+            0.2,
+            0,
+            1.4
+          ],
+          "yaw": 90,
+          "scale": 1,
+          "solid": false,
+          "componentClass": "decor"
+        }
+      ]
+    },
+    {
+      "id": "vm-collapsed-tunnel-blockade",
+      "title": "古代坍塌通道封堵段",
+      "unit": "unit-deep-base",
+      "layer": "L-1",
+      "rockShellThicknessM": 9,
+      "clearanceM": [
+        4,
+        3.5,
+        4
+      ],
+      "maxSlope": 0.35,
+      "supportCondition": "rubble_fill",
+      "connections": [
+        "N-DEEP-BASE"
+      ],
+      "resourceBudget": {
+        "exactTriangles": 1614,
+        "maxTriangles": 1857,
+        "modelCount": 5,
+        "decorCount": 2,
+        "solidColliderCount": 3,
+        "walkableSupportCount": 0
+      },
+      "items": [
+        {
+          "role": "primary",
+          "model": "qtn:nature:Rock_Medium_3",
+          "offset": [
+            -0.8,
+            0,
+            -0.4
+          ],
+          "yaw": 25,
+          "scale": 1.3,
+          "solid": true,
+          "componentClass": "solid_structure"
+        },
+        {
+          "role": "primary",
+          "model": "qtn:nature:Rock_Medium_1",
+          "offset": [
+            1,
+            0,
+            0.2
+          ],
+          "yaw": 145,
+          "scale": 1.15,
+          "solid": true,
+          "componentClass": "solid_structure"
+        },
+        {
+          "role": "secondary",
+          "model": "kaykit:dungeon:pillar",
+          "offset": [
+            -1.5,
+            0,
+            0.9
+          ],
+          "yaw": 72,
+          "scale": 1,
+          "solid": true,
+          "componentClass": "solid_structure"
+        },
+        {
+          "role": "detail",
+          "model": "kaykit:resource-bits:Stone_Chunks_Small",
+          "offset": [
+            0.2,
+            0,
+            1.2
+          ],
+          "yaw": 210,
+          "scale": 1.1,
+          "solid": false,
+          "componentClass": "decor"
+        },
+        {
+          "role": "detail",
+          "model": "kaykit:resource-bits:Wood_Planks_Stack_Small",
+          "offset": [
+            1.4,
+            0,
+            -0.8
+          ],
+          "yaw": 35,
+          "scale": 1,
+          "solid": false,
+          "componentClass": "decor"
+        }
+      ]
+    },
+    {
+      "id": "vm-skylight-fissure-shaft",
+      "title": "天然裂缝与采光竖井光柱厅",
+      "unit": "unit-upper-cliff",
+      "layer": "L-1",
+      "rockShellThicknessM": 6.5,
+      "clearanceM": [
+        5,
+        14,
+        5
+      ],
+      "maxSlope": 0.22,
+      "supportCondition": "shaft_perimeter_ring",
+      "connections": [
+        "N-UPPER-BRIDGE",
+        "N-SUMMIT"
+      ],
+      "resourceBudget": {
+        "exactTriangles": 1216,
+        "maxTriangles": 1399,
+        "modelCount": 5,
+        "decorCount": 3,
+        "solidColliderCount": 2,
+        "walkableSupportCount": 0
+      },
+      "items": [
+        {
+          "role": "primary",
+          "model": "kaykit:dungeon:pillar",
+          "offset": [
+            -2.1,
+            0,
+            -1.2
+          ],
+          "yaw": 30,
+          "scale": 1,
+          "solid": true,
+          "componentClass": "solid_structure"
+        },
+        {
+          "role": "primary",
+          "model": "kaykit:dungeon:pillar",
+          "offset": [
+            2.1,
+            0,
+            1.2
+          ],
+          "yaw": 210,
+          "scale": 1,
+          "solid": true,
+          "componentClass": "solid_structure"
+        },
+        {
+          "role": "detail",
+          "model": "qtn:nature:Pebble_Round_1",
+          "offset": [
+            -0.8,
+            0,
+            1.4
+          ],
+          "yaw": 80,
+          "scale": 1.05,
+          "solid": false,
+          "componentClass": "decor"
+        },
+        {
+          "role": "detail",
+          "model": "qtn:nature:Pebble_Square_2",
+          "offset": [
+            1,
+            0,
+            -1.1
+          ],
+          "yaw": 140,
+          "scale": 1,
+          "solid": false,
+          "componentClass": "decor"
+        },
+        {
+          "role": "detail",
+          "model": "kaykit:resource-bits:Stone_Chunks_Small",
+          "offset": [
+            0.1,
+            0,
+            0.2
+          ],
+          "yaw": 265,
+          "scale": 0.85,
+          "solid": false,
+          "componentClass": "decor"
+        }
+      ]
+    },
+    {
+      "id": "vm-dual-era-layered-ruins",
+      "title": "先民石柱与近代木架叠压遗存",
+      "unit": "unit-mid-belly",
+      "layer": "L-1",
+      "rockShellThicknessM": 8,
+      "clearanceM": [
+        5,
+        4.5,
+        5
+      ],
+      "maxSlope": 0.25,
+      "supportCondition": "solid_ground",
+      "connections": [
+        "N-HALL-PILLAR"
+      ],
+      "resourceBudget": {
+        "exactTriangles": 1478,
+        "maxTriangles": 1700,
+        "modelCount": 5,
+        "decorCount": 2,
+        "solidColliderCount": 3,
+        "walkableSupportCount": 0
+      },
+      "items": [
+        {
+          "role": "primary",
+          "model": "kaykit:dungeon:pillar",
+          "offset": [
+            -1.5,
+            0,
+            -1
+          ],
+          "yaw": 0,
+          "scale": 1,
+          "solid": true,
+          "componentClass": "solid_structure"
+        },
+        {
+          "role": "primary",
+          "model": "kaykit:dungeon:wall_scaffold",
+          "offset": [
+            1.3,
+            0,
+            -0.8
+          ],
+          "yaw": 25,
+          "scale": 1,
+          "solid": true,
+          "componentClass": "solid_structure"
+        },
+        {
+          "role": "secondary",
+          "model": "qtn:village:Prop_Crate",
+          "offset": [
+            1.5,
+            0,
+            0.9
+          ],
+          "yaw": 110,
+          "scale": 0.9,
+          "solid": true,
+          "componentClass": "solid_structure"
+        },
+        {
+          "role": "detail",
+          "model": "kaykit:resource-bits:Copper_Nugget_Large",
+          "offset": [
+            -1.2,
+            0,
+            0.9
+          ],
+          "yaw": 45,
+          "scale": 1,
+          "solid": false,
+          "componentClass": "decor"
+        },
+        {
+          "role": "detail",
+          "model": "kaykit:dungeon:torch_mounted",
+          "offset": [
+            1,
+            1.45,
+            -0.5
+          ],
+          "yaw": 205,
+          "scale": 0.9,
+          "solid": false,
+          "componentClass": "decor"
+        }
+      ]
+    },
+    {
+      "id": "vm-cliff-portal-threshold",
+      "title": "西侧悬崖洞口内外衔接平台",
+      "unit": "unit-upper-cliff",
+      "layer": "L+1",
+      "rockShellThicknessM": 5.5,
+      "clearanceM": [
+        4.5,
+        4,
+        4.5
+      ],
+      "maxSlope": 0.35,
+      "supportCondition": "cliff_ledge",
+      "connections": [
+        "N-CLIFF-W",
+        "N-UPPER-BRIDGE"
+      ],
+      "resourceBudget": {
+        "exactTriangles": 3018,
+        "maxTriangles": 3471,
+        "modelCount": 5,
+        "decorCount": 1,
+        "solidColliderCount": 4,
+        "walkableSupportCount": 0
+      },
+      "items": [
+        {
+          "role": "primary",
+          "model": "qtn:nature:Rock_Medium_3",
+          "offset": [
+            -2.3,
+            0,
+            0
+          ],
+          "yaw": 15,
+          "scale": 1.35,
+          "solid": true,
+          "componentClass": "solid_structure"
+        },
+        {
+          "role": "primary",
+          "model": "qtn:nature:Rock_Medium_3",
+          "offset": [
+            2.3,
+            0,
+            0
+          ],
+          "yaw": 195,
+          "scale": 1.3,
+          "solid": true,
+          "componentClass": "solid_structure"
+        },
+        {
+          "role": "secondary",
+          "model": "qtn:nature:Pine_5",
+          "offset": [
+            -2.8,
+            0,
+            -1.6
+          ],
+          "yaw": 70,
+          "scale": 1,
+          "solid": true,
+          "componentClass": "solid_structure"
+        },
+        {
+          "role": "secondary",
+          "model": "qtn:village:Prop_WoodenFence_Single",
+          "offset": [
+            1.8,
+            0,
+            1.5
+          ],
+          "yaw": 10,
+          "scale": 1,
+          "solid": true,
+          "componentClass": "solid_structure"
+        },
+        {
+          "role": "detail",
+          "model": "qtn:nature:Fern_1",
+          "offset": [
+            -1.4,
+            0,
+            1.4
+          ],
+          "yaw": 135,
+          "scale": 0.9,
+          "solid": false,
+          "componentClass": "decor"
+        }
+      ]
+    },
+    {
+      "id": "vm-cliff-hanging-watchtower",
+      "title": "绝壁悬挑木石瞭望台",
+      "unit": "unit-upper-cliff",
+      "layer": "L+1",
+      "rockShellThicknessM": 5.5,
+      "clearanceM": [
+        4.5,
+        5,
+        4.5
+      ],
+      "maxSlope": 0.55,
+      "supportCondition": "cliff_ledge",
+      "connections": [
+        "N-CLIFF-W"
+      ],
+      "resourceBudget": {
+        "exactTriangles": 2520,
+        "maxTriangles": 2898,
+        "modelCount": 5,
+        "decorCount": 1,
+        "solidColliderCount": 4,
+        "walkableSupportCount": 0
+      },
+      "items": [
+        {
+          "role": "primary",
+          "model": "qtn:nature:Pine_5",
+          "offset": [
+            -1.8,
+            0,
+            -1.2
+          ],
+          "yaw": 40,
+          "scale": 1.05,
+          "solid": true,
+          "componentClass": "solid_structure"
+        },
+        {
+          "role": "secondary",
+          "model": "qtn:nature:Rock_Medium_3",
+          "offset": [
+            1.4,
+            0,
+            -0.6
+          ],
+          "yaw": 160,
+          "scale": 1.15,
+          "solid": true,
+          "componentClass": "solid_structure"
+        },
+        {
+          "role": "secondary",
+          "model": "qtn:village:Prop_WoodenFence_Single",
+          "offset": [
+            -0.2,
+            0,
+            1.5
+          ],
+          "yaw": 0,
+          "scale": 1,
+          "solid": true,
+          "componentClass": "solid_structure"
+        },
+        {
+          "role": "secondary",
+          "model": "qtn:village:Prop_Crate",
+          "offset": [
+            1.2,
+            0,
+            0.9
+          ],
+          "yaw": 55,
+          "scale": 0.9,
+          "solid": true,
+          "componentClass": "solid_structure"
+        },
+        {
+          "role": "detail",
+          "model": "qtn:village:Prop_Vine1",
+          "offset": [
+            -0.9,
+            0,
+            1.4
+          ],
+          "yaw": 180,
+          "scale": 1,
+          "solid": false,
+          "componentClass": "decor"
+        }
+      ]
+    },
+    {
+      "id": "vm-foothill-east-portal",
+      "title": "山脚东侧主洞口驿站广场",
+      "unit": "unit-mid-belly",
+      "layer": "L0",
+      "rockShellThicknessM": 7,
+      "clearanceM": [
+        6,
+        4.5,
+        6
+      ],
+      "maxSlope": 0.25,
+      "supportCondition": "portal_threshold",
+      "connections": [
+        "N-FOOT-E",
+        "N-CAV-MID"
+      ],
+      "resourceBudget": {
+        "exactTriangles": 1712,
+        "maxTriangles": 1969,
+        "modelCount": 5,
+        "decorCount": 1,
+        "solidColliderCount": 4,
+        "walkableSupportCount": 0
+      },
+      "items": [
+        {
+          "role": "primary",
+          "model": "qtn:nature:Rock_Medium_3",
+          "offset": [
+            -2.6,
+            0,
+            0
+          ],
+          "yaw": 10,
+          "scale": 1.4,
+          "solid": true,
+          "componentClass": "solid_structure"
+        },
+        {
+          "role": "primary",
+          "model": "qtn:nature:Rock_Medium_3",
+          "offset": [
+            2.6,
+            0,
+            0
+          ],
+          "yaw": 190,
+          "scale": 1.35,
+          "solid": true,
+          "componentClass": "solid_structure"
+        },
+        {
+          "role": "secondary",
+          "model": "qtn:village:Prop_Crate",
+          "offset": [
+            -2.1,
+            0,
+            1.8
+          ],
+          "yaw": 48,
+          "scale": 0.95,
+          "solid": true,
+          "componentClass": "solid_structure"
+        },
+        {
+          "role": "secondary",
+          "model": "qtn:nature:Rock_Medium_1",
+          "offset": [
+            2.1,
+            0,
+            1.6
+          ],
+          "yaw": 125,
+          "scale": 1,
+          "solid": true,
+          "componentClass": "solid_structure"
+        },
+        {
+          "role": "detail",
+          "model": "qtn:nature:Grass_Wispy_Short",
+          "offset": [
+            -1.2,
+            0,
+            2.1
+          ],
+          "yaw": 85,
+          "scale": 1,
+          "solid": false,
+          "componentClass": "decor"
+        }
+      ]
+    },
+    {
+      "id": "vm-safety-return-escape-hatch",
+      "title": "深部安全返程捷径出口",
+      "unit": "unit-deep-base",
+      "layer": "L-1",
+      "rockShellThicknessM": 8,
+      "clearanceM": [
+        4,
+        4,
+        4
+      ],
+      "maxSlope": 0.42,
+      "supportCondition": "solid_ground",
+      "connections": [
+        "N-DEEP-BASE",
+        "N-FOOT-E"
+      ],
+      "resourceBudget": {
+        "exactTriangles": 1254,
+        "maxTriangles": 1443,
+        "modelCount": 4,
+        "decorCount": 2,
+        "solidColliderCount": 2,
+        "walkableSupportCount": 0
+      },
+      "items": [
+        {
+          "role": "primary",
+          "model": "kaykit:dungeon:wall_scaffold",
+          "offset": [
+            -1.8,
+            0,
+            0
+          ],
+          "yaw": 90,
+          "scale": 1,
+          "solid": true,
+          "componentClass": "solid_structure"
+        },
+        {
+          "role": "primary",
+          "model": "kaykit:dungeon:wall_scaffold",
+          "offset": [
+            1.8,
+            0,
+            0
+          ],
+          "yaw": 270,
+          "scale": 1,
+          "solid": true,
+          "componentClass": "solid_structure"
+        },
+        {
+          "role": "detail",
+          "model": "kaykit:dungeon:torch_mounted",
+          "offset": [
+            -1.5,
+            1.5,
+            0.2
+          ],
+          "yaw": 90,
+          "scale": 0.95,
+          "solid": false,
+          "componentClass": "decor"
+        },
+        {
+          "role": "detail",
+          "model": "qtn:nature:Pebble_Round_1",
+          "offset": [
+            1.2,
+            0,
+            0.8
+          ],
+          "yaw": 35,
+          "scale": 0.95,
+          "solid": false,
+          "componentClass": "decor"
+        }
+      ]
+    },
+    {
+      "id": "vm-subterranean-canal-lock",
+      "title": "暗河地下石闸与渡口台",
+      "unit": "unit-deep-base",
+      "layer": "L-1",
+      "rockShellThicknessM": 10,
+      "clearanceM": [
+        5.5,
+        5,
+        5.5
+      ],
+      "maxSlope": 0.2,
+      "supportCondition": "shoreline_bank",
+      "connections": [
+        "N-DEEP-BASE"
+      ],
+      "resourceBudget": {
+        "exactTriangles": 4592,
+        "maxTriangles": 5281,
+        "modelCount": 5,
+        "decorCount": 2,
+        "solidColliderCount": 2,
+        "walkableSupportCount": 1
+      },
+      "items": [
+        {
+          "role": "primary",
+          "model": "kaykit:dungeon:pillar",
+          "offset": [
+            -2,
+            0,
+            -1
+          ],
+          "yaw": 0,
+          "scale": 1,
+          "solid": true,
+          "componentClass": "solid_structure"
+        },
+        {
+          "role": "secondary",
+          "model": "qtn:nature:RockPath_Round_Wide",
+          "offset": [
+            0.2,
+            0,
+            0.4
+          ],
+          "yaw": 15,
+          "scale": 1,
+          "solid": false,
+          "componentClass": "walkable_traffic"
+        },
+        {
+          "role": "secondary",
+          "model": "qtn:nature:Rock_Medium_1",
+          "offset": [
+            2,
+            0,
+            -0.8
+          ],
+          "yaw": 135,
+          "scale": 1.1,
+          "solid": true,
+          "componentClass": "solid_structure"
+        },
+        {
+          "role": "detail",
+          "model": "kaykit:resource-bits:Wood_Planks_Stack_Small",
+          "offset": [
+            -1.3,
+            0,
+            1.1
+          ],
+          "yaw": 85,
+          "scale": 1,
+          "solid": false,
+          "componentClass": "decor"
+        },
+        {
+          "role": "detail",
+          "model": "kaykit:resource-bits:Stone_Chunks_Small",
+          "offset": [
+            1.4,
+            0,
+            1
+          ],
+          "yaw": 210,
+          "scale": 0.9,
+          "solid": false,
+          "componentClass": "decor"
+        }
+      ]
+    },
+    {
+      "id": "vm-summit-shaft-exit-pavilion",
+      "title": "山顶竖井出口石亭",
+      "unit": "unit-summit-crown",
+      "layer": "L0",
+      "rockShellThicknessM": 6,
+      "clearanceM": [
+        5,
+        4.5,
+        5
+      ],
+      "maxSlope": 0.25,
+      "supportCondition": "summit_plateau",
+      "connections": [
+        "N-SUMMIT",
+        "N-UPPER-BRIDGE"
+      ],
+      "resourceBudget": {
+        "exactTriangles": 1746,
+        "maxTriangles": 2008,
+        "modelCount": 5,
+        "decorCount": 0,
+        "solidColliderCount": 3,
+        "walkableSupportCount": 2
+      },
+      "items": [
+        {
+          "role": "primary",
+          "model": "qtn:nature:Rock_Medium_3",
+          "offset": [
+            -2,
+            0,
+            -1.2
+          ],
+          "yaw": 20,
+          "scale": 1.25,
+          "solid": true,
+          "componentClass": "solid_structure"
+        },
+        {
+          "role": "primary",
+          "model": "qtn:nature:Rock_Medium_3",
+          "offset": [
+            2,
+            0,
+            -1.2
+          ],
+          "yaw": 200,
+          "scale": 1.2,
+          "solid": true,
+          "componentClass": "solid_structure"
+        },
+        {
+          "role": "secondary",
+          "model": "qtn:nature:Rock_Medium_1",
+          "offset": [
+            0,
+            0,
+            1.6
+          ],
+          "yaw": 90,
+          "scale": 1,
+          "solid": true,
+          "componentClass": "solid_structure"
+        },
+        {
+          "role": "detail",
+          "model": "qtn:nature:RockPath_Square_Small_2",
+          "offset": [
+            0,
+            0,
+            0.1
+          ],
+          "yaw": 0,
+          "scale": 1,
+          "solid": false,
+          "componentClass": "walkable_traffic"
+        },
+        {
+          "role": "detail",
+          "model": "qtn:nature:RockPath_Square_Small_2",
+          "offset": [
+            0,
+            0,
+            -1.4
+          ],
+          "yaw": 90,
+          "scale": 1,
+          "solid": false,
+          "componentClass": "walkable_traffic"
+        }
+      ]
+    },
+    {
+      "id": "vm-summit-temple-forecourt",
+      "title": "山顶废弃神殿前庭残柱阵",
+      "unit": "unit-summit-crown",
+      "layer": "L0",
+      "rockShellThicknessM": 6,
+      "clearanceM": [
+        7.5,
+        5.5,
+        7.5
+      ],
+      "maxSlope": 0.22,
+      "supportCondition": "summit_plateau",
+      "connections": [
+        "N-SUMMIT"
+      ],
+      "resourceBudget": {
+        "exactTriangles": 11705,
+        "maxTriangles": 13461,
+        "modelCount": 5,
+        "decorCount": 1,
+        "solidColliderCount": 4,
+        "walkableSupportCount": 0
+      },
+      "items": [
+        {
+          "role": "primary",
+          "model": "qtn:nature:TwistedTree_1",
+          "offset": [
+            0,
+            0,
+            -2.5
+          ],
+          "yaw": 35,
+          "scale": 1.15,
+          "solid": true,
+          "componentClass": "solid_structure"
+        },
+        {
+          "role": "primary",
+          "model": "qtn:nature:Rock_Medium_3",
+          "offset": [
+            -2.5,
+            0,
+            -0.5
+          ],
+          "yaw": 80,
+          "scale": 1.3,
+          "solid": true,
+          "componentClass": "solid_structure"
+        },
+        {
+          "role": "primary",
+          "model": "qtn:nature:Rock_Medium_3",
+          "offset": [
+            2.5,
+            0,
+            -0.5
+          ],
+          "yaw": 280,
+          "scale": 1.3,
+          "solid": true,
+          "componentClass": "solid_structure"
+        },
+        {
+          "role": "secondary",
+          "model": "qtn:nature:Rock_Medium_1",
+          "offset": [
+            0,
+            0,
+            1.2
+          ],
+          "yaw": 0,
+          "scale": 1.1,
+          "solid": true,
+          "componentClass": "solid_structure"
+        },
+        {
+          "role": "detail",
+          "model": "qtn:nature:Flower_3_Group",
+          "offset": [
+            -1.2,
+            0,
+            1.9
+          ],
+          "yaw": 145,
+          "scale": 0.95,
+          "solid": false,
+          "componentClass": "decor"
+        }
+      ]
+    },
+    {
+      "id": "vm-mid-village-step-terrace",
+      "title": "山腰聚落石阶错层院落",
+      "unit": "unit-mid-belly",
+      "layer": "L0",
+      "rockShellThicknessM": 7.5,
+      "clearanceM": [
+        5.5,
+        4.5,
+        5.5
+      ],
+      "maxSlope": 0.35,
+      "supportCondition": "slope_terrace",
+      "connections": [
+        "N-FOOT-E"
+      ],
+      "resourceBudget": {
+        "exactTriangles": 4082,
+        "maxTriangles": 4695,
+        "modelCount": 5,
+        "decorCount": 1,
+        "solidColliderCount": 4,
+        "walkableSupportCount": 0
+      },
+      "items": [
+        {
+          "role": "primary",
+          "model": "qtn:nature:CommonTree_5",
+          "offset": [
+            -2,
+            0,
+            -1.6
+          ],
+          "yaw": 45,
+          "scale": 1,
+          "solid": true,
+          "componentClass": "solid_structure"
+        },
+        {
+          "role": "secondary",
+          "model": "qtn:village:Prop_WoodenFence_Single",
+          "offset": [
+            1.4,
+            0,
+            -1.4
+          ],
+          "yaw": 15,
+          "scale": 1,
+          "solid": true,
+          "componentClass": "solid_structure"
+        },
+        {
+          "role": "secondary",
+          "model": "qtn:village:Prop_Crate",
+          "offset": [
+            1.1,
+            0,
+            0.7
+          ],
+          "yaw": 75,
+          "scale": 0.95,
+          "solid": true,
+          "componentClass": "solid_structure"
+        },
+        {
+          "role": "secondary",
+          "model": "qtn:nature:Rock_Medium_1",
+          "offset": [
+            -1.2,
+            0,
+            1.2
+          ],
+          "yaw": 190,
+          "scale": 1,
+          "solid": true,
+          "componentClass": "solid_structure"
+        },
+        {
+          "role": "detail",
+          "model": "qtn:nature:Fern_1",
+          "offset": [
+            -0.3,
+            0,
+            1.5
+          ],
+          "yaw": 270,
+          "scale": 0.9,
+          "solid": false,
+          "componentClass": "decor"
+        }
+      ]
+    },
+    {
+      "id": "vm-secret-alcove-cache",
+      "title": "岩壁裂隙隐秘藏宝龛",
+      "unit": "unit-upper-cliff",
+      "layer": "L-1",
+      "rockShellThicknessM": 6.5,
+      "clearanceM": [
+        3,
+        3,
+        3
+      ],
+      "maxSlope": 0.25,
+      "supportCondition": "rock_alcove",
+      "connections": [
+        "N-UPPER-BRIDGE"
+      ],
+      "resourceBudget": {
+        "exactTriangles": 892,
+        "maxTriangles": 1026,
+        "modelCount": 4,
+        "decorCount": 2,
+        "solidColliderCount": 2,
+        "walkableSupportCount": 0
+      },
+      "items": [
+        {
+          "role": "primary",
+          "model": "kaykit:dungeon:pillar",
+          "offset": [
+            -1.1,
+            0,
+            -0.5
+          ],
+          "yaw": 20,
+          "scale": 1,
+          "solid": true,
+          "componentClass": "solid_structure"
+        },
+        {
+          "role": "secondary",
+          "model": "qtn:village:Prop_Crate",
+          "offset": [
+            0.4,
+            0,
+            -0.2
+          ],
+          "yaw": 55,
+          "scale": 0.85,
+          "solid": true,
+          "componentClass": "solid_structure"
+        },
+        {
+          "role": "detail",
+          "model": "kaykit:resource-bits:Copper_Nugget_Large",
+          "offset": [
+            -0.3,
+            0,
+            0.7
+          ],
+          "yaw": 120,
+          "scale": 1,
+          "solid": false,
+          "componentClass": "decor"
+        },
+        {
+          "role": "detail",
+          "model": "kaykit:dungeon:bottle_B_brown",
+          "offset": [
+            0.8,
+            0,
+            0.5
+          ],
+          "yaw": 240,
+          "scale": 1,
+          "solid": false,
+          "componentClass": "decor"
+        }
+      ]
+    },
+    {
+      "id": "vm-upper-cliff-skyway-dock",
+      "title": "山顶高空云舟接驳栈台",
+      "unit": "unit-summit-crown",
+      "layer": "L+2",
+      "rockShellThicknessM": 6,
+      "clearanceM": [
+        5.5,
+        5,
+        5.5
+      ],
+      "maxSlope": 0.3,
+      "supportCondition": "summit_plateau",
+      "connections": [
+        "N-SUMMIT"
+      ],
+      "resourceBudget": {
+        "exactTriangles": 3284,
+        "maxTriangles": 3777,
+        "modelCount": 4,
+        "decorCount": 1,
+        "solidColliderCount": 3,
+        "walkableSupportCount": 0
+      },
+      "items": [
+        {
+          "role": "primary",
+          "model": "qtn:nature:Pine_5",
+          "offset": [
+            -1.8,
+            0,
+            -1.2
+          ],
+          "yaw": 95,
+          "scale": 1.05,
+          "solid": true,
+          "componentClass": "solid_structure"
+        },
+        {
+          "role": "secondary",
+          "model": "qtn:village:Prop_WoodenFence_Single",
+          "offset": [
+            1,
+            0,
+            1.2
+          ],
+          "yaw": 0,
+          "scale": 1,
+          "solid": true,
+          "componentClass": "solid_structure"
+        },
+        {
+          "role": "secondary",
+          "model": "qtn:village:Prop_Crate",
+          "offset": [
+            1.5,
+            0,
+            -0.4
+          ],
+          "yaw": 60,
+          "scale": 0.9,
+          "solid": true,
+          "componentClass": "solid_structure"
+        },
+        {
+          "role": "detail",
+          "model": "qtn:nature:Bush_Common_Flowers",
+          "offset": [
+            -0.4,
+            0,
+            1.3
+          ],
+          "yaw": 225,
+          "scale": 0.9,
+          "solid": false,
+          "componentClass": "decor"
+        }
+      ]
+    },
+    {
+      "id": "vm-topo-three-way-fork",
+      "title": "三岔分流路口拓扑节点（T1->T2+T3）",
+      "unit": "unit-mid-belly",
+      "layer": "L-1",
+      "rockShellThicknessM": 8,
+      "clearanceM": [
+        6,
+        5,
+        6
+      ],
+      "maxSlope": 0.22,
+      "supportCondition": "solid_ground",
+      "connections": [
+        "N-CAV-MID",
+        "N-VILLAGE-IN"
+      ],
+      "items": [
+        {
+          "role": "primary",
+          "model": "kaykit:dungeon:pillar",
+          "offset": [
+            -2.2,
+            0,
+            -1.6
+          ],
+          "yaw": 30,
+          "scale": 1,
+          "solid": true,
+          "componentClass": "solid_structure"
+        },
+        {
+          "role": "secondary",
+          "model": "kaykit:dungeon:wall_scaffold",
+          "offset": [
+            2.2,
+            0,
+            -1.4
+          ],
+          "yaw": 315,
+          "scale": 1,
+          "solid": true,
+          "componentClass": "solid_structure"
+        },
+        {
+          "role": "detail",
+          "model": "kaykit:dungeon:torch_mounted",
+          "offset": [
+            -1.9,
+            1.5,
+            -1.3
+          ],
+          "yaw": 30,
+          "scale": 1,
+          "solid": false,
+          "componentClass": "decor"
+        },
+        {
+          "role": "detail",
+          "model": "kaykit:resource-bits:Parts_Cog",
+          "offset": [
+            1.6,
+            0,
+            1.2
+          ],
+          "yaw": 90,
+          "scale": 1,
+          "solid": false,
+          "componentClass": "decor"
+        },
+        {
+          "role": "detail",
+          "model": "qtn:nature:Pebble_Square_2",
+          "offset": [
+            0,
+            0,
+            1.5
+          ],
+          "yaw": 0,
+          "scale": 1,
+          "solid": false,
+          "componentClass": "decor"
+        }
+      ],
+      "resourceBudget": {
+        "exactTriangles": 1338,
+        "maxTriangles": 1539,
+        "modelCount": 5,
+        "decorCount": 3,
+        "solidColliderCount": 2,
+        "walkableSupportCount": 0
+      }
+    },
+    {
+      "id": "vm-topo-four-way-cross",
+      "title": "十字立体汇流枢纽（T1+T2 四向交汇）",
+      "unit": "unit-mid-belly",
+      "layer": "L-1",
+      "rockShellThicknessM": 9,
+      "clearanceM": [
+        8,
+        6,
+        8
+      ],
+      "maxSlope": 0.18,
+      "supportCondition": "solid_ground",
+      "connections": [
+        "N-CAV-MID",
+        "N-HALL-PILLAR",
+        "N-DEEP-BASE"
+      ],
+      "items": [
+        {
+          "role": "primary",
+          "model": "kaykit:dungeon:pillar",
+          "offset": [
+            -2.8,
+            0,
+            -2.8
+          ],
+          "yaw": 45,
+          "scale": 1,
+          "solid": true,
+          "componentClass": "solid_structure"
+        },
+        {
+          "role": "primary",
+          "model": "kaykit:dungeon:pillar",
+          "offset": [
+            2.8,
+            0,
+            -2.8
+          ],
+          "yaw": 315,
+          "scale": 1,
+          "solid": true,
+          "componentClass": "solid_structure"
+        },
+        {
+          "role": "primary",
+          "model": "kaykit:dungeon:pillar",
+          "offset": [
+            -2.8,
+            0,
+            2.8
+          ],
+          "yaw": 135,
+          "scale": 1,
+          "solid": true,
+          "componentClass": "solid_structure"
+        },
+        {
+          "role": "primary",
+          "model": "kaykit:dungeon:pillar",
+          "offset": [
+            2.8,
+            0,
+            2.8
+          ],
+          "yaw": 225,
+          "scale": 1,
+          "solid": true,
+          "componentClass": "solid_structure"
+        },
+        {
+          "role": "detail",
+          "model": "kaykit:dungeon:torch_mounted",
+          "offset": [
+            -2.5,
+            1.6,
+            -2.5
+          ],
+          "yaw": 45,
+          "scale": 1,
+          "solid": false,
+          "componentClass": "decor"
+        },
+        {
+          "role": "detail",
+          "model": "kaykit:dungeon:torch_mounted",
+          "offset": [
+            2.5,
+            1.6,
+            2.5
+          ],
+          "yaw": 225,
+          "scale": 1,
+          "solid": false,
+          "componentClass": "decor"
+        }
+      ],
+      "resourceBudget": {
+        "exactTriangles": 1996,
+        "maxTriangles": 2296,
+        "modelCount": 6,
+        "decorCount": 2,
+        "solidColliderCount": 4,
+        "walkableSupportCount": 0
+      }
+    },
+    {
+      "id": "vm-topo-overpass-underpass",
+      "title": "上下层立体交错跨越下穿节点",
+      "unit": "unit-mid-belly",
+      "layer": "L-1",
+      "rockShellThicknessM": 6.5,
+      "clearanceM": [
+        6,
+        5.5,
+        6
+      ],
+      "maxSlope": 0.2,
+      "supportCondition": "load_bearing_overpass_arch",
+      "connections": [
+        "N-OVERPASS-CROSS",
+        "N-UPPER-BRIDGE"
+      ],
+      "items": [
+        {
+          "role": "primary",
+          "model": "kaykit:dungeon:wall_scaffold",
+          "offset": [
+            -2.2,
+            0,
+            -1.5
+          ],
+          "yaw": 90,
+          "scale": 1,
+          "solid": true,
+          "componentClass": "solid_structure"
+        },
+        {
+          "role": "primary",
+          "model": "kaykit:dungeon:wall_scaffold",
+          "offset": [
+            2.2,
+            0,
+            -1.5
+          ],
+          "yaw": 270,
+          "scale": 1,
+          "solid": true,
+          "componentClass": "solid_structure"
+        },
+        {
+          "role": "secondary",
+          "model": "kaykit:dungeon:pillar",
+          "offset": [
+            -2.2,
+            0,
+            1.8
+          ],
+          "yaw": 0,
+          "scale": 1,
+          "solid": true,
+          "componentClass": "solid_structure"
+        },
+        {
+          "role": "secondary",
+          "model": "kaykit:dungeon:pillar",
+          "offset": [
+            2.2,
+            0,
+            1.8
+          ],
+          "yaw": 180,
+          "scale": 1,
+          "solid": true,
+          "componentClass": "solid_structure"
+        },
+        {
+          "role": "detail",
+          "model": "kaykit:dungeon:torch_mounted",
+          "offset": [
+            -1.9,
+            1.5,
+            1.6
+          ],
+          "yaw": 45,
+          "scale": 0.95,
+          "solid": false,
+          "componentClass": "decor"
+        }
+      ],
+      "resourceBudget": {
+        "exactTriangles": 1838,
+        "maxTriangles": 2114,
+        "modelCount": 5,
+        "decorCount": 1,
+        "solidColliderCount": 4,
+        "walkableSupportCount": 0
+      }
+    },
+    {
+      "id": "vm-topo-north-cliff-alternate-portal",
+      "title": "山腰北侧山内外交替穿行洞口",
+      "unit": "unit-mid-belly",
+      "layer": "L0",
+      "rockShellThicknessM": 6.5,
+      "clearanceM": [
+        5,
+        4.5,
+        5
+      ],
+      "maxSlope": 0.28,
+      "supportCondition": "cliff_ledge",
+      "connections": [
+        "N-MID-N",
+        "N-HALL-PILLAR",
+        "N-CLIFF-W"
+      ],
+      "items": [
+        {
+          "role": "primary",
+          "model": "qtn:nature:Rock_Medium_3",
+          "offset": [
+            -2.3,
+            0,
+            0
+          ],
+          "yaw": 18,
+          "scale": 1.35,
+          "solid": true,
+          "componentClass": "solid_structure"
+        },
+        {
+          "role": "primary",
+          "model": "qtn:nature:Rock_Medium_3",
+          "offset": [
+            2.3,
+            0,
+            0
+          ],
+          "yaw": 198,
+          "scale": 1.3,
+          "solid": true,
+          "componentClass": "solid_structure"
+        },
+        {
+          "role": "secondary",
+          "model": "qtn:nature:Pine_2",
+          "offset": [
+            -2.8,
+            0,
+            -1.5
+          ],
+          "yaw": 75,
+          "scale": 0.95,
+          "solid": true,
+          "componentClass": "solid_structure"
+        },
+        {
+          "role": "secondary",
+          "model": "qtn:village:Prop_WoodenFence_Single",
+          "offset": [
+            1.8,
+            0,
+            1.4
+          ],
+          "yaw": 12,
+          "scale": 1,
+          "solid": true,
+          "componentClass": "solid_structure"
+        },
+        {
+          "role": "detail",
+          "model": "qtn:nature:Fern_1",
+          "offset": [
+            -1.2,
+            0,
+            1.5
+          ],
+          "yaw": 140,
+          "scale": 0.9,
+          "solid": false,
+          "componentClass": "decor"
+        }
+      ],
+      "resourceBudget": {
+        "exactTriangles": 5020,
+        "maxTriangles": 5773,
+        "modelCount": 5,
+        "decorCount": 1,
+        "solidColliderCount": 4,
+        "walkableSupportCount": 0
+      }
+    },
+    {
+      "id": "vm-topo-south-canal-portal",
+      "title": "山脚南侧暗河水门出入口",
+      "unit": "unit-deep-base",
+      "layer": "L0",
+      "rockShellThicknessM": 8,
+      "clearanceM": [
+        5.5,
+        4.5,
+        5.5
+      ],
+      "maxSlope": 0.22,
+      "supportCondition": "shoreline_bank",
+      "connections": [
+        "N-FOOT-S",
+        "N-DEEP-BASE",
+        "N-SECRET-CAVERN"
+      ],
+      "items": [
+        {
+          "role": "primary",
+          "model": "qtn:nature:Rock_Medium_3",
+          "offset": [
+            -2.4,
+            0,
+            -0.4
+          ],
+          "yaw": 35,
+          "scale": 1.3,
+          "solid": true,
+          "componentClass": "solid_structure"
+        },
+        {
+          "role": "primary",
+          "model": "qtn:nature:Rock_Medium_1",
+          "offset": [
+            2.2,
+            0,
+            -0.3
+          ],
+          "yaw": 145,
+          "scale": 1.15,
+          "solid": true,
+          "componentClass": "solid_structure"
+        },
+        {
+          "role": "secondary",
+          "model": "qtn:nature:RockPath_Round_Wide",
+          "offset": [
+            0,
+            0,
+            1.1
+          ],
+          "yaw": 10,
+          "scale": 1,
+          "solid": false,
+          "componentClass": "walkable_traffic"
+        },
+        {
+          "role": "detail",
+          "model": "qtn:nature:Fern_1",
+          "offset": [
+            -1.5,
+            0,
+            1.4
+          ],
+          "yaw": 220,
+          "scale": 0.95,
+          "solid": false,
+          "componentClass": "decor"
+        },
+        {
+          "role": "detail",
+          "model": "qtn:nature:Grass_Wispy_Short",
+          "offset": [
+            1.3,
+            0,
+            1.3
+          ],
+          "yaw": 75,
+          "scale": 1,
+          "solid": false,
+          "componentClass": "decor"
+        }
+      ],
+      "resourceBudget": {
+        "exactTriangles": 4748,
+        "maxTriangles": 5461,
+        "modelCount": 5,
+        "decorCount": 2,
+        "solidColliderCount": 2,
+        "walkableSupportCount": 1
+      }
+    },
+    {
+      "id": "vm-topo-hidden-fissure-entry",
+      "title": "四级隐藏通道岩壁裂缝入口",
+      "unit": "unit-deep-base",
+      "layer": "L-1",
+      "rockShellThicknessM": 8.5,
+      "clearanceM": [
+        4,
+        4,
+        4
+      ],
+      "maxSlope": 0.35,
+      "supportCondition": "solid_ground",
+      "connections": [
+        "N-DEEP-BASE",
+        "N-SECRET-CAVERN"
+      ],
+      "items": [
+        {
+          "role": "primary",
+          "model": "qtn:nature:Rock_Medium_3",
+          "offset": [
+            -1.6,
+            0,
+            -0.2
+          ],
+          "yaw": 28,
+          "scale": 1.25,
+          "solid": true,
+          "componentClass": "solid_structure"
+        },
+        {
+          "role": "primary",
+          "model": "qtn:nature:Rock_Medium_3",
+          "offset": [
+            1.6,
+            0,
+            0.2
+          ],
+          "yaw": 208,
+          "scale": 1.2,
+          "solid": true,
+          "componentClass": "solid_structure"
+        },
+        {
+          "role": "detail",
+          "model": "qtn:village:Prop_Vine1",
+          "offset": [
+            -0.8,
+            0,
+            0.6
+          ],
+          "yaw": 90,
+          "scale": 1,
+          "solid": false,
+          "componentClass": "decor"
+        },
+        {
+          "role": "detail",
+          "model": "kaykit:resource-bits:Copper_Nugget_Large",
+          "offset": [
+            0.5,
+            0,
+            0.9
+          ],
+          "yaw": 165,
+          "scale": 1,
+          "solid": false,
+          "componentClass": "decor"
+        },
+        {
+          "role": "detail",
+          "model": "kaykit:resource-bits:Stone_Chunks_Small",
+          "offset": [
+            -0.2,
+            0,
+            1.1
+          ],
+          "yaw": 45,
+          "scale": 0.9,
+          "solid": false,
+          "componentClass": "decor"
+        }
+      ],
+      "resourceBudget": {
+        "exactTriangles": 1556,
+        "maxTriangles": 1790,
+        "modelCount": 5,
+        "decorCount": 3,
+        "solidColliderCount": 2,
+        "walkableSupportCount": 0
+      }
+    },
+    {
+      "id": "vm-ext-switchback-bend",
+      "title": "东南盘山道路弯道与聚落驿台",
+      "unit": "unit-mid-belly",
+      "layer": "L0",
+      "rockShellThicknessM": 8,
+      "clearanceM": [
+        6,
+        4.5,
+        6
+      ],
+      "maxSlope": 0.25,
+      "supportCondition": "solid_ground_terrace",
+      "connections": [
+        "N-FOOT-E",
+        "N-EXT-MID-S"
+      ],
+      "items": [
+        {
+          "role": "primary",
+          "model": "qtn:nature:Rock_Medium_3",
+          "offset": [
+            -2.4,
+            0,
+            0.6
+          ],
+          "yaw": 35,
+          "scale": 1.3,
+          "solid": true,
+          "componentClass": "solid_structure"
+        },
+        {
+          "role": "secondary",
+          "model": "qtn:village:Prop_WoodenFence_Single",
+          "offset": [
+            0,
+            0,
+            1.4
+          ],
+          "yaw": 8,
+          "scale": 1,
+          "solid": true,
+          "componentClass": "solid_structure"
+        },
+        {
+          "role": "secondary",
+          "model": "qtn:village:Prop_Wagon",
+          "offset": [
+            1.8,
+            0,
+            -0.8
+          ],
+          "yaw": 115,
+          "scale": 0.95,
+          "solid": true,
+          "componentClass": "solid_structure"
+        },
+        {
+          "role": "detail",
+          "model": "qtn:nature:RockPath_Round_Wide",
+          "offset": [
+            0,
+            0,
+            0
+          ],
+          "yaw": 15,
+          "scale": 1,
+          "solid": false,
+          "componentClass": "walkable_traffic"
+        },
+        {
+          "role": "detail",
+          "model": "qtn:nature:Flower_3_Group",
+          "offset": [
+            -1.4,
+            0,
+            -1.2
+          ],
+          "yaw": 75,
+          "scale": 0.95,
+          "solid": false,
+          "componentClass": "decor"
+        }
+      ],
+      "resourceBudget": {
+        "exactTriangles": 6489,
+        "maxTriangles": 7463,
+        "modelCount": 5,
+        "decorCount": 1,
+        "solidColliderCount": 3,
+        "walkableSupportCount": 1
+      }
+    },
+    {
+      "id": "vm-ext-stone-stair-ledge",
+      "title": "西北山脚折返石阶与岩石平台",
+      "unit": "unit-mid-belly",
+      "layer": "L0",
+      "rockShellThicknessM": 7.5,
+      "clearanceM": [
+        4.5,
+        4,
+        4.5
+      ],
+      "maxSlope": 0.35,
+      "supportCondition": "bedrock_terrace_pad",
+      "connections": [
+        "N-EXT-NW-BASE",
+        "N-MID-N"
+      ],
+      "items": [
+        {
+          "role": "primary",
+          "model": "qtn:nature:Rock_Medium_3",
+          "offset": [
+            -1.8,
+            0,
+            -0.8
+          ],
+          "yaw": 20,
+          "scale": 1.25,
+          "solid": true,
+          "componentClass": "solid_structure"
+        },
+        {
+          "role": "primary",
+          "model": "qtn:nature:Pine_2",
+          "offset": [
+            2,
+            0,
+            -1.2
+          ],
+          "yaw": 65,
+          "scale": 1,
+          "solid": true,
+          "componentClass": "solid_structure"
+        },
+        {
+          "role": "secondary",
+          "model": "qtn:nature:RockPath_Square_Small_2",
+          "offset": [
+            0,
+            0,
+            -0.4
+          ],
+          "yaw": 0,
+          "scale": 1,
+          "solid": false,
+          "componentClass": "walkable_traffic"
+        },
+        {
+          "role": "secondary",
+          "model": "qtn:nature:RockPath_Square_Small_2",
+          "offset": [
+            0.2,
+            0,
+            1.1
+          ],
+          "yaw": 180,
+          "scale": 1,
+          "solid": false,
+          "componentClass": "walkable_traffic"
+        },
+        {
+          "role": "detail",
+          "model": "qtn:nature:Fern_1",
+          "offset": [
+            -1.2,
+            0,
+            1
+          ],
+          "yaw": 140,
+          "scale": 0.9,
+          "solid": false,
+          "componentClass": "decor"
+        }
+      ],
+      "resourceBudget": {
+        "exactTriangles": 4818,
+        "maxTriangles": 5541,
+        "modelCount": 5,
+        "decorCount": 1,
+        "solidColliderCount": 2,
+        "walkableSupportCount": 2
+      }
+    },
+    {
+      "id": "vm-ext-cliff-bridge-span",
+      "title": "西侧裂谷悬崖桥梁与双锚墩平台",
+      "unit": "unit-upper-cliff",
+      "layer": "L+1",
+      "rockShellThicknessM": 6,
+      "clearanceM": [
+        5,
+        5,
+        5
+      ],
+      "maxSlope": 0.25,
+      "supportCondition": "cliff_anchor_piers",
+      "connections": [
+        "N-EXT-BRIDGE-W",
+        "N-CLIFF-W"
+      ],
+      "items": [
+        {
+          "role": "primary",
+          "model": "qtn:nature:Rock_Medium_3",
+          "offset": [
+            -2,
+            0,
+            0
+          ],
+          "yaw": 12,
+          "scale": 1.35,
+          "solid": true,
+          "componentClass": "solid_structure"
+        },
+        {
+          "role": "primary",
+          "model": "qtn:nature:Rock_Medium_3",
+          "offset": [
+            2,
+            0,
+            0
+          ],
+          "yaw": 192,
+          "scale": 1.3,
+          "solid": true,
+          "componentClass": "solid_structure"
+        },
+        {
+          "role": "secondary",
+          "model": "qtn:village:Prop_WoodenFence_Single",
+          "offset": [
+            -1.2,
+            0,
+            1.3
+          ],
+          "yaw": 90,
+          "scale": 1,
+          "solid": true,
+          "componentClass": "solid_structure"
+        },
+        {
+          "role": "secondary",
+          "model": "qtn:village:Prop_WoodenFence_Single",
+          "offset": [
+            1.2,
+            0,
+            1.3
+          ],
+          "yaw": 90,
+          "scale": 1,
+          "solid": true,
+          "componentClass": "solid_structure"
+        },
+        {
+          "role": "detail",
+          "model": "qtn:nature:Pine_5",
+          "offset": [
+            -2.4,
+            0,
+            -1.6
+          ],
+          "yaw": 55,
+          "scale": 0.95,
+          "solid": true,
+          "componentClass": "solid_structure"
+        }
+      ],
+      "resourceBudget": {
+        "exactTriangles": 2770,
+        "maxTriangles": 3186,
+        "modelCount": 5,
+        "decorCount": 0,
+        "solidColliderCount": 5,
+        "walkableSupportCount": 0
+      }
+    },
+    {
+      "id": "vm-ext-contour-portal-hub",
+      "title": "西南环山小径内外贯通废弃山居",
+      "unit": "unit-mid-belly",
+      "layer": "L0",
+      "rockShellThicknessM": 7,
+      "clearanceM": [
+        5.5,
+        4.5,
+        5.5
+      ],
+      "maxSlope": 0.35,
+      "supportCondition": "slope_terrace",
+      "connections": [
+        "N-EXT-CONTOUR-SW",
+        "N-VILLAGE-IN",
+        "N-FOOT-S"
+      ],
+      "items": [
+        {
+          "role": "primary",
+          "model": "qtn:nature:Rock_Medium_3",
+          "offset": [
+            -2.2,
+            0,
+            -0.5
+          ],
+          "yaw": 25,
+          "scale": 1.3,
+          "solid": true,
+          "componentClass": "solid_structure"
+        },
+        {
+          "role": "secondary",
+          "model": "qtn:village:Prop_WoodenFence_Single",
+          "offset": [
+            1.4,
+            0,
+            -1
+          ],
+          "yaw": 15,
+          "scale": 1,
+          "solid": true,
+          "componentClass": "solid_structure"
+        },
+        {
+          "role": "secondary",
+          "model": "qtn:village:Prop_Crate",
+          "offset": [
+            1.2,
+            0,
+            0.8
+          ],
+          "yaw": 65,
+          "scale": 0.9,
+          "solid": true,
+          "componentClass": "solid_structure"
+        },
+        {
+          "role": "detail",
+          "model": "qtn:nature:RockPath_Square_Small_2",
+          "offset": [
+            0,
+            0,
+            1.2
+          ],
+          "yaw": 0,
+          "scale": 1,
+          "solid": false,
+          "componentClass": "walkable_traffic"
+        },
+        {
+          "role": "detail",
+          "model": "qtn:village:Prop_Vine1",
+          "offset": [
+            -1.5,
+            0,
+            0.9
+          ],
+          "yaw": 180,
+          "scale": 1,
+          "solid": false,
+          "componentClass": "decor"
+        }
+      ],
+      "resourceBudget": {
+        "exactTriangles": 1054,
+        "maxTriangles": 1213,
+        "modelCount": 5,
+        "decorCount": 1,
+        "solidColliderCount": 3,
+        "walkableSupportCount": 1
+      }
+    },
+    {
+      "id": "vm-mine-geology-seam",
+      "title": "跨矿区岩层过渡与铜矿脉接缝段",
+      "unit": "unit-mid-belly",
+      "layer": "L-1",
+      "rockShellThicknessM": 9,
+      "clearanceM": [
+        6,
+        5.5,
+        6
+      ],
+      "maxSlope": 0.22,
+      "supportCondition": "bedrock_tunnel_timber_rib",
+      "connections": [
+        "M-ORE-WEST",
+        "N-HALL-PILLAR"
+      ],
+      "items": [
+        {
+          "role": "primary",
+          "model": "kaykit:dungeon:wall_scaffold",
+          "offset": [
+            -2.4,
+            0,
+            0
+          ],
+          "yaw": 90,
+          "scale": 1,
+          "solid": true,
+          "componentClass": "solid_structure"
+        },
+        {
+          "role": "primary",
+          "model": "kaykit:dungeon:pillar",
+          "offset": [
+            2.4,
+            0,
+            0
+          ],
+          "yaw": 270,
+          "scale": 1,
+          "solid": true,
+          "componentClass": "solid_structure"
+        },
+        {
+          "role": "secondary",
+          "model": "qtn:nature:Rock_Medium_3",
+          "offset": [
+            -1.8,
+            0,
+            1.6
+          ],
+          "yaw": 40,
+          "scale": 1.1,
+          "solid": true,
+          "componentClass": "solid_structure"
+        },
+        {
+          "role": "detail",
+          "model": "kaykit:resource-bits:Copper_Nugget_Large",
+          "offset": [
+            1.5,
+            0,
+            1.2
+          ],
+          "yaw": 120,
+          "scale": 1,
+          "solid": false,
+          "componentClass": "decor"
+        },
+        {
+          "role": "detail",
+          "model": "kaykit:dungeon:torch_mounted",
+          "offset": [
+            -2.1,
+            1.5,
+            0.1
+          ],
+          "yaw": 90,
+          "scale": 0.95,
+          "solid": false,
+          "componentClass": "decor"
+        }
+      ],
+      "resourceBudget": {
+        "exactTriangles": 1770,
+        "maxTriangles": 2036,
+        "modelCount": 5,
+        "decorCount": 2,
+        "solidColliderCount": 3,
+        "walkableSupportCount": 0
+      }
+    },
+    {
+      "id": "vm-mine-abandoned-siding-hub",
+      "title": "废弃支线旧开采设施与矿车停靠区",
+      "unit": "unit-mid-belly",
+      "layer": "L-1",
+      "rockShellThicknessM": 8.5,
+      "clearanceM": [
+        4.5,
+        4.5,
+        4.5
+      ],
+      "maxSlope": 0.25,
+      "supportCondition": "bedrock_tunnel_partial_collapse",
+      "connections": [
+        "M-LOOP-SW",
+        "N-CAV-MID"
+      ],
+      "items": [
+        {
+          "role": "primary",
+          "model": "kaykit:dungeon:wall_scaffold",
+          "offset": [
+            -1.6,
+            0,
+            -1
+          ],
+          "yaw": 15,
+          "scale": 1,
+          "solid": true,
+          "componentClass": "solid_structure"
+        },
+        {
+          "role": "secondary",
+          "model": "qtn:village:Prop_Crate",
+          "offset": [
+            1.2,
+            0,
+            -0.6
+          ],
+          "yaw": 65,
+          "scale": 0.95,
+          "solid": true,
+          "componentClass": "solid_structure"
+        },
+        {
+          "role": "secondary",
+          "model": "kaykit:resource-bits:Wood_Planks_Stack_Small",
+          "offset": [
+            -0.4,
+            0,
+            0.8
+          ],
+          "yaw": 110,
+          "scale": 1,
+          "solid": false,
+          "componentClass": "decor"
+        },
+        {
+          "role": "detail",
+          "model": "kaykit:resource-bits:Parts_Cog",
+          "offset": [
+            0.9,
+            0,
+            0.9
+          ],
+          "yaw": 200,
+          "scale": 1,
+          "solid": false,
+          "componentClass": "decor"
+        },
+        {
+          "role": "detail",
+          "model": "kaykit:resource-bits:Stone_Chunks_Small",
+          "offset": [
+            1.6,
+            0,
+            -1.2
+          ],
+          "yaw": 45,
+          "scale": 0.9,
+          "solid": false,
+          "componentClass": "decor"
+        }
+      ],
+      "resourceBudget": {
+        "exactTriangles": 1200,
+        "maxTriangles": 1380,
+        "modelCount": 5,
+        "decorCount": 3,
+        "solidColliderCount": 2,
+        "walkableSupportCount": 0
+      }
+    },
+    {
+      "id": "vm-mine-miner-rest-junction",
+      "title": "贯通主道矿工休息区与安全路标",
+      "unit": "unit-mid-belly",
+      "layer": "L-1",
+      "rockShellThicknessM": 8,
+      "clearanceM": [
+        5,
+        4.5,
+        5
+      ],
+      "maxSlope": 0.2,
+      "supportCondition": "bedrock_tunnel",
+      "connections": [
+        "M-ORE-EAST",
+        "N-FOOT-E"
+      ],
+      "items": [
+        {
+          "role": "primary",
+          "model": "kaykit:dungeon:pillar",
+          "offset": [
+            -1.8,
+            0,
+            -1
+          ],
+          "yaw": 0,
+          "scale": 1,
+          "solid": true,
+          "componentClass": "solid_structure"
+        },
+        {
+          "role": "secondary",
+          "model": "qtn:village:Prop_Crate",
+          "offset": [
+            0.6,
+            0,
+            -0.4
+          ],
+          "yaw": 40,
+          "scale": 0.9,
+          "solid": true,
+          "componentClass": "solid_structure"
+        },
+        {
+          "role": "secondary",
+          "model": "kaykit:resource-bits:Wood_Planks_Stack_Small",
+          "offset": [
+            -0.6,
+            0,
+            0.7
+          ],
+          "yaw": 90,
+          "scale": 1,
+          "solid": false,
+          "componentClass": "decor"
+        },
+        {
+          "role": "detail",
+          "model": "kaykit:dungeon:bottle_B_brown",
+          "offset": [
+            0.9,
+            0,
+            0.4
+          ],
+          "yaw": 185,
+          "scale": 1,
+          "solid": false,
+          "componentClass": "decor"
+        },
+        {
+          "role": "detail",
+          "model": "kaykit:dungeon:torch_mounted",
+          "offset": [
+            -1.5,
+            1.5,
+            -0.7
+          ],
+          "yaw": 35,
+          "scale": 0.95,
+          "solid": false,
+          "componentClass": "decor"
+        }
+      ],
+      "resourceBudget": {
+        "exactTriangles": 1130,
+        "maxTriangles": 1300,
+        "modelCount": 5,
+        "decorCount": 3,
+        "solidColliderCount": 2,
+        "walkableSupportCount": 0
+      }
+    },
+    {
+      "id": "vm-mine-canal-sluice-seam",
+      "title": "L-2 暗河接缝水闸与岩壳过渡台",
+      "unit": "unit-deep-base",
+      "layer": "L-1",
+      "rockShellThicknessM": 10,
+      "clearanceM": [
+        6,
+        5.5,
+        6
+      ],
+      "maxSlope": 0.25,
+      "supportCondition": "subterranean_shoreline_vault",
+      "connections": [
+        "M-VAULT-L2",
+        "N-DEEP-BASE"
+      ],
+      "items": [
+        {
+          "role": "primary",
+          "model": "kaykit:dungeon:pillar",
+          "offset": [
+            -2.2,
+            0,
+            -0.8
+          ],
+          "yaw": 0,
+          "scale": 1,
+          "solid": true,
+          "componentClass": "solid_structure"
+        },
+        {
+          "role": "primary",
+          "model": "kaykit:dungeon:pillar",
+          "offset": [
+            2.2,
+            0,
+            -0.8
+          ],
+          "yaw": 180,
+          "scale": 1,
+          "solid": true,
+          "componentClass": "solid_structure"
+        },
+        {
+          "role": "secondary",
+          "model": "qtn:nature:RockPath_Round_Wide",
+          "offset": [
+            0,
+            0,
+            0.9
+          ],
+          "yaw": 15,
+          "scale": 1,
+          "solid": false,
+          "componentClass": "walkable_traffic"
+        },
+        {
+          "role": "detail",
+          "model": "qtn:nature:Pebble_Round_1",
+          "offset": [
+            -1.4,
+            0,
+            1.2
+          ],
+          "yaw": 80,
+          "scale": 1,
+          "solid": false,
+          "componentClass": "decor"
+        },
+        {
+          "role": "detail",
+          "model": "kaykit:resource-bits:Stone_Chunks_Small",
+          "offset": [
+            1.5,
+            0,
+            1.1
+          ],
+          "yaw": 240,
+          "scale": 0.9,
+          "solid": false,
+          "componentClass": "decor"
+        }
+      ],
+      "resourceBudget": {
+        "exactTriangles": 4596,
+        "maxTriangles": 5286,
+        "modelCount": 5,
+        "decorCount": 2,
+        "solidColliderCount": 2,
+        "walkableSupportCount": 1
+      }
+    }
+  ]
+}

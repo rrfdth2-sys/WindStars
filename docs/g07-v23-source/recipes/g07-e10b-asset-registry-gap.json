@@ -1,0 +1,101 @@
+{
+  "schema": "windstars.g07.e10b_asset_gap.1",
+  "version": "1.0.0",
+  "registryBaseline": {
+    "e09Approved": 15,
+    "e10bApproved": 13,
+    "totalApproved": 28
+  },
+  "immediatelyUsableAssets": {
+    "undergroundStructuralAndProps": [
+      "kaykit:dungeon:wall_scaffold",
+      "kaykit:dungeon:pillar",
+      "kaykit:dungeon:torch_mounted",
+      "kaykit:resource-bits:Wood_Planks_Stack_Small",
+      "kaykit:resource-bits:Parts_Cog",
+      "kaykit:resource-bits:Copper_Nugget_Large",
+      "kaykit:resource-bits:Stone_Chunks_Small",
+      "kaykit:dungeon:bottle_B_brown",
+      "qtn:nature:Pebble_Round_1",
+      "qtn:nature:Pebble_Square_2"
+    ],
+    "surfaceAndCliffAssets": [
+      "qtn:nature:Rock_Medium_1",
+      "qtn:nature:Rock_Medium_3",
+      "qtn:nature:RockPath_Round_Wide",
+      "qtn:nature:RockPath_Square_Small_2",
+      "qtn:nature:Pine_2",
+      "qtn:nature:Pine_5",
+      "qtn:nature:TwistedTree_1",
+      "qtn:nature:CommonTree_1",
+      "qtn:nature:CommonTree_5",
+      "qtn:nature:Fern_1",
+      "qtn:nature:Grass_Wispy_Short",
+      "qtn:nature:Mushroom_Common",
+      "qtn:nature:Bush_Common_Flowers",
+      "qtn:nature:Flower_3_Group",
+      "qtn:village:Prop_Crate",
+      "qtn:village:Prop_WoodenFence_Single",
+      "qtn:village:Prop_Vine1",
+      "qtn:village:Prop_Wagon"
+    ]
+  },
+  "pendingProductionAssets": [
+    {
+      "priority": "P0",
+      "id": "g07-need-spiral-stair",
+      "name": "山体内部螺旋石阶模块 (90度扇形段/中心立柱)",
+      "targetLayers": ["L-1", "L0"],
+      "triangleBudget": 1100,
+      "currentStandin": "分段石板平台与斜坡道模拟"
+    },
+    {
+      "priority": "P0",
+      "id": "g07-need-lift-shaft-cage",
+      "name": "竖井升降梯井架与木石吊笼",
+      "targetLayers": ["L-1", "L0", "L+1"],
+      "triangleBudget": 1600,
+      "currentStandin": "wall_scaffold 对称框 + 平台特征 (lift)"
+    },
+    {
+      "priority": "P0",
+      "id": "g07-need-interior-bridge",
+      "name": "洞厅内部悬桥与木石桥墩",
+      "targetLayers": ["L-1", "L+1"],
+      "triangleBudget": 1400,
+      "currentStandin": "pillar 桥墩 + Wood_Planks_Stack_Small 栈桥端点"
+    },
+    {
+      "priority": "P0",
+      "id": "g07-need-minecart-rail",
+      "name": "专用矿车与直/弯铁轨（替代 G06 马车借用）",
+      "targetLayers": ["L-1"],
+      "triangleBudget": 950,
+      "currentStandin": "G07 已移除 Prop_Wagon 错用，暂以木板货台 + 齿轮表现"
+    },
+    {
+      "priority": "P1",
+      "id": "g07-need-cliff-dwelling-facade",
+      "name": "嵌岩住宅立面与多层木石屋壳",
+      "targetLayers": ["L-1", "L0", "L+1"],
+      "triangleBudget": 2200,
+      "currentStandin": "wall_scaffold + Prop_WoodenFence_Single + Prop_Crate"
+    },
+    {
+      "priority": "P1",
+      "id": "g07-need-skylight-shaft-ring",
+      "name": "采光竖井井圈与岩壁裂缝透光框",
+      "targetLayers": ["L-1", "L0"],
+      "triangleBudget": 850,
+      "currentStandin": "pillar 环形框定 + torch_mounted 补光"
+    },
+    {
+      "priority": "P2",
+      "id": "g07-need-collapsed-rubble-wall",
+      "name": "坍塌通道封堵碎石堆与折断木梁",
+      "targetLayers": ["L-1"],
+      "triangleBudget": 750,
+      "currentStandin": "Rock_Medium_3 + Stone_Chunks_Small + Wood_Planks_Stack_Small"
+    }
+  ]
+}

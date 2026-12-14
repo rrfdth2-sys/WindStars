@@ -1,0 +1,1633 @@
+{
+  "schema": "windstars.g07.volumetric_mountain.2.3",
+  "version": "2.3.0",
+  "inherits": [
+    "G03-R2",
+    "G04",
+    "G05",
+    "G06",
+    "G07-v2.1"
+  ],
+  "corePrinciple": "保留 v2.1 全部 12 内部节点与 19 条内部连接，新增两条独立外部登顶路线（东南盘山线 + 西北悬崖线）、环山横切小径与多海拔内外洞口，形成内外统一、支撑明确、多向切换的三维立体交通网。",
+  "rockShellIntegrity": {
+    "maxHollowVolumeRatio": 0.32,
+    "minRoofThicknessM": {
+      "tunnel": 6,
+      "standardHall": 8,
+      "grandCavern": 10,
+      "overpassRockBridge": 6.5,
+      "cliffOverhang": 5.5
+    },
+    "minHorizontalPartitionM": 6,
+    "rule": "外部悬崖栈道、桥梁与建筑必须锚固于实岩台座或双侧岩柱桥墩，严禁无支撑悬空。"
+  },
+  "terrainAspectDifferentiation": {
+    "eastAndSouthSlopes": {
+      "slopeRange": [
+        0.15,
+        0.3
+      ],
+      "geomorphology": "冲积缓坡与阶地台坎，适合盘山道路、山腰聚落与开阔古代遗迹。",
+      "routeType": "路线 A（东南盘山道路线）"
+    },
+    "northAndWestCliffs": {
+      "slopeRange": [
+        0.18,
+        0.46
+      ],
+      "geomorphology": "断层陡崖与深切裂谷，适合贴壁木栈道、悬崖桥梁、折返石阶与天然岩石观景台。",
+      "routeType": "路线 B（西北悬崖攀登路线）"
+    }
+  },
+  "componentClassification": {
+    "decor": "普通装饰模型（solid=false，无物理碰撞体）",
+    "solid_structure": "实体碰撞结构（solid=true 或具树干/箱体碰撞，含桥墩、支撑柱、护栏、巨石）",
+    "walkable_traffic": "可承托角色的交通构件（portal/tunnel/lift/way/island 与 RockPath 地面铺装）"
+  },
+  "fiveTierTrafficSystem": [
+    {
+      "tier": "T1",
+      "id": "primary_arterial",
+      "title": "一级主干道",
+      "widthM": 6,
+      "maxSlope": 0.22
+    },
+    {
+      "tier": "T2",
+      "id": "secondary_branch",
+      "title": "二级次级道路",
+      "widthM": 4,
+      "maxSlope": 0.35
+    },
+    {
+      "tier": "T3",
+      "id": "exploration_spur",
+      "title": "三级探索支路",
+      "widthM": 4,
+      "maxSlope": 0.45
+    },
+    {
+      "tier": "T4",
+      "id": "hidden_passage",
+      "title": "四级隐藏通道",
+      "widthM": 4,
+      "maxSlope": 0.48
+    },
+    {
+      "tier": "T5",
+      "id": "cross_layer_shortcut",
+      "title": "五级跨层捷径",
+      "widthM": 4,
+      "maxSlope": 0.48
+    }
+  ],
+  "exteriorClimbingRoutes": [
+    {
+      "id": "route-A-southeast-switchback",
+      "title": "外部路线 A：东南缓坡盘山道路线",
+      "startNode": "N-FOOT-E",
+      "endNode": "N-SUMMIT",
+      "nodesSequence": [
+        "N-FOOT-E",
+        "N-EXT-MID-S",
+        "N-EXT-RUINS-E",
+        "N-SUMMIT"
+      ],
+      "connectionIds": [
+        "E01-SE-SWITCHBACK",
+        "E03-RUINS-SWITCHBACK",
+        "E04-EAST-SUMMIT-ROAD"
+      ]
+    },
+    {
+      "id": "route-B-northwest-cliff",
+      "title": "外部路线 B：西北绝壁悬崖攀登路线",
+      "startNode": "N-EXT-NW-BASE",
+      "endNode": "N-SUMMIT",
+      "nodesSequence": [
+        "N-EXT-NW-BASE",
+        "N-MID-N",
+        "N-EXT-BRIDGE-W",
+        "N-CLIFF-W",
+        "N-SUMMIT"
+      ],
+      "connectionIds": [
+        "E05-NW-STAIRS",
+        "E06-NORTH-BOARDWALK",
+        "E07-CLIFF-BRIDGE",
+        "C17-CLIFF-STAIRS"
+      ]
+    }
+  ],
+  "trafficNetwork3D": {
+    "nodes": [
+      {
+        "id": "N-FOOT-E",
+        "title": "山脚东侧主洞口",
+        "domain": "portal",
+        "layer": "L0<->L-1",
+        "coords": [
+          -100,
+          17.5,
+          44,
+          "L0"
+        ],
+        "kind": "portal_entry"
+      },
+      {
+        "id": "N-FOOT-S",
+        "title": "山脚南侧暗河水门",
+        "domain": "portal",
+        "layer": "L0<->L-1",
+        "coords": [
+          -136,
+          16,
+          208,
+          "L0"
+        ],
+        "kind": "portal_entry"
+      },
+      {
+        "id": "N-MID-N",
+        "title": "山腰北侧崖壁栈道口",
+        "domain": "portal",
+        "layer": "L0<->L-1",
+        "coords": [
+          -136,
+          26,
+          -16,
+          "L0"
+        ],
+        "kind": "portal_entry"
+      },
+      {
+        "id": "N-CAV-MID",
+        "title": "中腹洞厅十字枢纽",
+        "domain": "interior",
+        "layer": "L-1",
+        "coords": [
+          -180,
+          2,
+          44,
+          "L-1"
+        ],
+        "kind": "four_way_junction"
+      },
+      {
+        "id": "N-VILLAGE-IN",
+        "title": "山中聚落与岩壁住宅区",
+        "domain": "interior",
+        "layer": "L-1",
+        "coords": [
+          -180,
+          6,
+          76,
+          "L-1"
+        ],
+        "kind": "settlement"
+      },
+      {
+        "id": "N-HALL-PILLAR",
+        "title": "岩柱大厅多层交汇点",
+        "domain": "interior",
+        "layer": "L-1",
+        "coords": [
+          -136,
+          10,
+          44,
+          "L-1"
+        ],
+        "kind": "multi_level_hub"
+      },
+      {
+        "id": "N-OVERPASS-CROSS",
+        "title": "立体交叉跨越节点（下层）",
+        "domain": "interior",
+        "layer": "L-1",
+        "coords": [
+          -136,
+          8,
+          76,
+          "L-1"
+        ],
+        "kind": "underpass"
+      },
+      {
+        "id": "N-DEEP-BASE",
+        "title": "基底暗河与工坊区",
+        "domain": "interior",
+        "layer": "L-1",
+        "coords": [
+          -136,
+          -12,
+          128,
+          "L-1"
+        ],
+        "kind": "settlement"
+      },
+      {
+        "id": "N-SECRET-CAVERN",
+        "title": "隐藏古代神殿与密室",
+        "domain": "interior",
+        "layer": "L-1",
+        "coords": [
+          -92,
+          -8,
+          128,
+          "L-1"
+        ],
+        "kind": "secret_exploration"
+      },
+      {
+        "id": "N-UPPER-BRIDGE",
+        "title": "高处内部悬桥厅（上跨层）",
+        "domain": "interior",
+        "layer": "L-1",
+        "coords": [
+          -136,
+          54,
+          76,
+          "L-1"
+        ],
+        "kind": "overpass"
+      },
+      {
+        "id": "N-CLIFF-W",
+        "title": "西侧悬崖栈道洞口",
+        "domain": "portal",
+        "layer": "L+1<->L-1",
+        "coords": [
+          -204,
+          54,
+          76,
+          "L+1"
+        ],
+        "kind": "portal_entry"
+      },
+      {
+        "id": "N-SUMMIT",
+        "title": "山顶神殿与竖井口",
+        "domain": "portal",
+        "layer": "L0",
+        "coords": [
+          -136,
+          78,
+          132,
+          "L0"
+        ],
+        "kind": "portal_entry"
+      },
+      {
+        "id": "N-EXT-MID-S",
+        "title": "南坡山腰聚落与观景台",
+        "domain": "exterior",
+        "layer": "L0",
+        "coords": [
+          -64,
+          34,
+          148,
+          "L0"
+        ],
+        "kind": "exterior_settlement"
+      },
+      {
+        "id": "N-EXT-RUINS-E",
+        "title": "东坡山腰废弃神殿遗迹",
+        "domain": "exterior",
+        "layer": "L0",
+        "coords": [
+          -48,
+          52,
+          88,
+          "L0"
+        ],
+        "kind": "exterior_ruins"
+      },
+      {
+        "id": "N-EXT-NW-BASE",
+        "title": "西北山脚岩石阶梯起点",
+        "domain": "exterior",
+        "layer": "L0",
+        "coords": [
+          -212,
+          16,
+          -56,
+          "L0"
+        ],
+        "kind": "exterior_trailhead"
+      },
+      {
+        "id": "N-EXT-BRIDGE-W",
+        "title": "西侧裂谷悬崖桥梁与岩石平台",
+        "domain": "exterior",
+        "layer": "L+1",
+        "coords": [
+          -216,
+          42,
+          16,
+          "L+1"
+        ],
+        "kind": "exterior_cliff_bridge"
+      },
+      {
+        "id": "N-EXT-CONTOUR-SW",
+        "title": "西南环山小径废弃山居与洞口",
+        "domain": "portal",
+        "layer": "L0<->L-1",
+        "coords": [
+          -180,
+          36,
+          164,
+          "L0"
+        ],
+        "kind": "portal_entry"
+      },
+      {
+        "id": "N-EXT-LOOKOUT-N",
+        "title": "北坡悬崖废弃哨塔观景台",
+        "domain": "exterior",
+        "layer": "L0",
+        "coords": [
+          -172,
+          34,
+          -44,
+          "L0"
+        ],
+        "kind": "exterior_lookout"
+      },
+      {
+        "id": "M-ORE-WEST",
+        "title": "既有矿区·辉晶矿轨西端",
+        "domain": "existing_mine",
+        "layer": "L-1",
+        "coords": [
+          -134,
+          -9.7,
+          -91,
+          "L-1"
+        ],
+        "kind": "survey_anchor"
+      },
+      {
+        "id": "M-LOOP-SW",
+        "title": "既有矿区·巡矿环线西南角",
+        "domain": "existing_mine",
+        "layer": "L-1",
+        "coords": [
+          -122,
+          -9.7,
+          -91,
+          "L-1"
+        ],
+        "kind": "survey_anchor"
+      },
+      {
+        "id": "M-ORE-EAST",
+        "title": "既有矿区·矿梯候台衔接点",
+        "domain": "existing_mine",
+        "layer": "L-1",
+        "coords": [
+          -86,
+          -9.7,
+          -91,
+          "L-1"
+        ],
+        "kind": "survey_anchor"
+      },
+      {
+        "id": "M-VAULT-L2",
+        "title": "既有矿区·密殿东廊暗河端",
+        "domain": "existing_mine",
+        "layer": "L-2",
+        "coords": [
+          -134,
+          -26,
+          -200,
+          "L-2"
+        ],
+        "kind": "survey_anchor"
+      }
+    ],
+    "connections": [
+      {
+        "id": "C01-E-PORTAL",
+        "domain": "internal",
+        "from": "N-FOOT-E",
+        "to": "N-CAV-MID",
+        "tier": "T1",
+        "mode": "portal_tunnel",
+        "layoutKind": "portal",
+        "widthM": 6,
+        "maxSlope": 0.22,
+        "supportCondition": "bedrock_tunnel",
+        "waypoints": [
+          [
+            -180,
+            2,
+            44,
+            "L-1"
+          ],
+          [
+            -100,
+            17.5,
+            44,
+            "L0"
+          ]
+        ],
+        "role": "东侧主洞口导入"
+      },
+      {
+        "id": "C02-RING-N",
+        "domain": "internal",
+        "from": "N-CAV-MID",
+        "to": "N-HALL-PILLAR",
+        "tier": "T1",
+        "mode": "horizontal_ring",
+        "layoutKind": "tunnel",
+        "widthM": 6,
+        "maxSlope": 0.22,
+        "supportCondition": "bedrock_tunnel",
+        "waypoints": [
+          [
+            -180,
+            2,
+            44,
+            "L-1"
+          ],
+          [
+            -136,
+            10,
+            44,
+            "L-1"
+          ]
+        ],
+        "role": "中腹主环北段"
+      },
+      {
+        "id": "C03-FORK-VILLAGE",
+        "domain": "internal",
+        "from": "N-CAV-MID",
+        "to": "N-VILLAGE-IN",
+        "tier": "T2",
+        "mode": "three_way_fork",
+        "layoutKind": "tunnel",
+        "widthM": 4,
+        "maxSlope": 0.22,
+        "supportCondition": "bedrock_tunnel",
+        "waypoints": [
+          [
+            -180,
+            2,
+            44,
+            "L-1"
+          ],
+          [
+            -180,
+            6,
+            76,
+            "L-1"
+          ]
+        ],
+        "role": "通往山中聚落"
+      },
+      {
+        "id": "C04-RING-S",
+        "domain": "internal",
+        "from": "N-VILLAGE-IN",
+        "to": "N-OVERPASS-CROSS",
+        "tier": "T2",
+        "mode": "horizontal_ring",
+        "layoutKind": "tunnel",
+        "widthM": 4,
+        "maxSlope": 0.22,
+        "supportCondition": "bedrock_tunnel",
+        "waypoints": [
+          [
+            -180,
+            6,
+            76,
+            "L-1"
+          ],
+          [
+            -136,
+            8,
+            76,
+            "L-1"
+          ]
+        ],
+        "role": "中腹主环南段"
+      },
+      {
+        "id": "C05-RING-CLOSE",
+        "domain": "internal",
+        "from": "N-OVERPASS-CROSS",
+        "to": "N-HALL-PILLAR",
+        "tier": "T2",
+        "mode": "horizontal_ring",
+        "layoutKind": "tunnel",
+        "widthM": 4,
+        "maxSlope": 0.22,
+        "supportCondition": "bedrock_tunnel",
+        "waypoints": [
+          [
+            -136,
+            8,
+            76,
+            "L-1"
+          ],
+          [
+            -136,
+            10,
+            44,
+            "L-1"
+          ]
+        ],
+        "role": "闭合中腹环形回路"
+      },
+      {
+        "id": "C06-NORTH-PORTAL",
+        "domain": "internal",
+        "from": "N-HALL-PILLAR",
+        "to": "N-MID-N",
+        "tier": "T2",
+        "mode": "exterior_interior_alternate",
+        "layoutKind": "portal",
+        "widthM": 4,
+        "maxSlope": 0.35,
+        "supportCondition": "bedrock_tunnel",
+        "waypoints": [
+          [
+            -136,
+            10,
+            44,
+            "L-1"
+          ],
+          [
+            -136,
+            26,
+            -16,
+            "L0"
+          ]
+        ],
+        "role": "山腰北侧外穿洞口"
+      },
+      {
+        "id": "C07-EXT-BOARDWALK",
+        "domain": "internal",
+        "from": "N-MID-N",
+        "to": "N-CLIFF-W",
+        "tier": "T2",
+        "mode": "exterior_cliff_boardwalk",
+        "layoutKind": "way",
+        "widthM": 4,
+        "maxSlope": 0.32,
+        "supportCondition": "rock_wall_cantilever_brackets",
+        "waypoints": [
+          [
+            -136,
+            26,
+            -16,
+            "L0"
+          ],
+          [
+            -204,
+            40,
+            -16,
+            "L0"
+          ],
+          [
+            -204,
+            54,
+            76,
+            "L+1"
+          ]
+        ],
+        "role": "悬崖木栈道绕行至西口"
+      },
+      {
+        "id": "C08-SPIRAL-DEEP",
+        "domain": "internal",
+        "from": "N-CAV-MID",
+        "to": "N-DEEP-BASE",
+        "tier": "T5",
+        "mode": "spiral_stair_and_portal",
+        "layoutKind": "tunnel",
+        "widthM": 4,
+        "maxSlope": 0.45,
+        "supportCondition": "bedrock_tunnel",
+        "waypoints": [
+          [
+            -180,
+            2,
+            44,
+            "L-1"
+          ],
+          [
+            -180,
+            -5,
+            128,
+            "L-1"
+          ],
+          [
+            -136,
+            -12,
+            128,
+            "L-1"
+          ]
+        ],
+        "role": "下潜螺旋阶梯"
+      },
+      {
+        "id": "C09-DEEP-BRANCH",
+        "domain": "internal",
+        "from": "N-OVERPASS-CROSS",
+        "to": "N-DEEP-BASE",
+        "tier": "T3",
+        "mode": "branch_ramp",
+        "layoutKind": "tunnel",
+        "widthM": 4,
+        "maxSlope": 0.42,
+        "supportCondition": "bedrock_tunnel",
+        "waypoints": [
+          [
+            -136,
+            8,
+            76,
+            "L-1"
+          ],
+          [
+            -136,
+            -12,
+            128,
+            "L-1"
+          ]
+        ],
+        "role": "基底第二到达路径"
+      },
+      {
+        "id": "C10-SOUTH-CANAL",
+        "domain": "internal",
+        "from": "N-DEEP-BASE",
+        "to": "N-FOOT-S",
+        "tier": "T2",
+        "mode": "canal_portal",
+        "layoutKind": "portal",
+        "widthM": 4,
+        "maxSlope": 0.35,
+        "supportCondition": "bedrock_tunnel",
+        "waypoints": [
+          [
+            -136,
+            -12,
+            128,
+            "L-1"
+          ],
+          [
+            -136,
+            16,
+            208,
+            "L0"
+          ]
+        ],
+        "role": "南侧暗河水门出口"
+      },
+      {
+        "id": "C11-HIDDEN-FISSURE",
+        "domain": "internal",
+        "from": "N-DEEP-BASE",
+        "to": "N-SECRET-CAVERN",
+        "tier": "T4",
+        "mode": "hidden_fissure_passage",
+        "layoutKind": "tunnel",
+        "widthM": 4,
+        "maxSlope": 0.25,
+        "supportCondition": "bedrock_tunnel",
+        "waypoints": [
+          [
+            -136,
+            -12,
+            128,
+            "L-1"
+          ],
+          [
+            -92,
+            -8,
+            128,
+            "L-1"
+          ]
+        ],
+        "role": "暗河隐藏裂缝密道"
+      },
+      {
+        "id": "C12-HIDDEN-SHAFT",
+        "domain": "internal",
+        "from": "N-HALL-PILLAR",
+        "to": "N-SECRET-CAVERN",
+        "tier": "T4",
+        "mode": "hidden_shaft_drop",
+        "layoutKind": "tunnel",
+        "widthM": 4,
+        "maxSlope": 0.46,
+        "supportCondition": "bedrock_tunnel",
+        "waypoints": [
+          [
+            -136,
+            10,
+            44,
+            "L-1"
+          ],
+          [
+            -92,
+            1,
+            44,
+            "L-1"
+          ],
+          [
+            -92,
+            -8,
+            128,
+            "L-1"
+          ]
+        ],
+        "role": "岩柱后隐藏下潜捷径"
+      },
+      {
+        "id": "C13-PILLAR-LIFT",
+        "domain": "internal",
+        "from": "N-HALL-PILLAR",
+        "to": "N-UPPER-BRIDGE",
+        "tier": "T5",
+        "mode": "shaft_lift",
+        "layoutKind": "lift",
+        "widthM": 4,
+        "maxSlope": 0,
+        "supportCondition": "shaft_bedrock_collar",
+        "waypoints": [
+          [
+            -136,
+            10,
+            44,
+            "L-1"
+          ],
+          [
+            -136,
+            54,
+            44,
+            "L-1"
+          ]
+        ],
+        "role": "岩柱大厅垂直升降梯"
+      },
+      {
+        "id": "C14-BYPASS-PILLAR",
+        "domain": "internal",
+        "from": "N-VILLAGE-IN",
+        "to": "N-UPPER-BRIDGE",
+        "tier": "T5",
+        "mode": "bypass_spiral_ramp",
+        "layoutKind": "tunnel",
+        "widthM": 4,
+        "maxSlope": 0.48,
+        "supportCondition": "bedrock_tunnel",
+        "waypoints": [
+          [
+            -180,
+            6,
+            76,
+            "L-1"
+          ],
+          [
+            -180,
+            22,
+            112,
+            "L-1"
+          ],
+          [
+            -136,
+            38,
+            112,
+            "L-1"
+          ],
+          [
+            -136,
+            54,
+            76,
+            "L-1"
+          ]
+        ],
+        "role": "绕过岩柱大厅的高低层独立连接"
+      },
+      {
+        "id": "C15-UPPER-BRIDGE-W",
+        "domain": "internal",
+        "from": "N-UPPER-BRIDGE",
+        "to": "N-CLIFF-W",
+        "tier": "T1",
+        "mode": "cliff_portal_boardwalk",
+        "layoutKind": "way",
+        "widthM": 4,
+        "maxSlope": 0.12,
+        "supportCondition": "cliff_anchor_piers",
+        "waypoints": [
+          [
+            -136,
+            54,
+            76,
+            "L-1"
+          ],
+          [
+            -204,
+            54,
+            76,
+            "L+1"
+          ]
+        ],
+        "role": "高处悬桥接驳西侧悬崖"
+      },
+      {
+        "id": "C16-SUMMIT-SHAFT",
+        "domain": "internal",
+        "from": "N-UPPER-BRIDGE",
+        "to": "N-SUMMIT",
+        "tier": "T5",
+        "mode": "spiral_stair_shaft",
+        "layoutKind": "portal",
+        "widthM": 4,
+        "maxSlope": 0.45,
+        "supportCondition": "bedrock_tunnel",
+        "waypoints": [
+          [
+            -136,
+            54,
+            76,
+            "L-1"
+          ],
+          [
+            -136,
+            78,
+            132,
+            "L0"
+          ]
+        ],
+        "role": "采光竖井螺旋登顶"
+      },
+      {
+        "id": "C17-CLIFF-STAIRS",
+        "domain": "internal",
+        "from": "N-CLIFF-W",
+        "to": "N-SUMMIT",
+        "tier": "T3",
+        "mode": "exterior_stone_stairs",
+        "layoutKind": "way",
+        "widthM": 4,
+        "maxSlope": 0.46,
+        "supportCondition": "bedrock_terrace_pad",
+        "waypoints": [
+          [
+            -204,
+            54,
+            76,
+            "L+1"
+          ],
+          [
+            -204,
+            66,
+            132,
+            "L0"
+          ],
+          [
+            -136,
+            78,
+            132,
+            "L0"
+          ]
+        ],
+        "role": "外部悬崖石阶登顶路线"
+      },
+      {
+        "id": "C18-SAFETY-RETURN",
+        "domain": "internal",
+        "from": "N-DEEP-BASE",
+        "to": "N-FOOT-E",
+        "tier": "T5",
+        "mode": "safety_return_shortcut",
+        "layoutKind": "portal",
+        "widthM": 4,
+        "maxSlope": 0.42,
+        "supportCondition": "bedrock_tunnel",
+        "waypoints": [
+          [
+            -100,
+            -12,
+            128,
+            "L-1"
+          ],
+          [
+            -100,
+            17.5,
+            44,
+            "L0"
+          ]
+        ],
+        "role": "深部安全返程捷径"
+      },
+      {
+        "id": "C19-SECRET-EXIT",
+        "domain": "internal",
+        "from": "N-SECRET-CAVERN",
+        "to": "N-FOOT-S",
+        "tier": "T5",
+        "mode": "secret_exit_shortcut",
+        "layoutKind": "portal",
+        "widthM": 4,
+        "maxSlope": 0.36,
+        "supportCondition": "bedrock_tunnel",
+        "waypoints": [
+          [
+            -92,
+            -8,
+            128,
+            "L-1"
+          ],
+          [
+            -92,
+            16,
+            208,
+            "L0"
+          ]
+        ],
+        "role": "密室安全出山捷径"
+      },
+      {
+        "id": "E01-SE-SWITCHBACK",
+        "domain": "exterior",
+        "from": "N-FOOT-E",
+        "to": "N-EXT-MID-S",
+        "tier": "T1",
+        "mode": "switchback_road",
+        "layoutKind": "way",
+        "widthM": 6,
+        "maxSlope": 0.22,
+        "supportCondition": "solid_ground_terrace",
+        "waypoints": [
+          [
+            -100,
+            17.5,
+            44,
+            "L0"
+          ],
+          [
+            -72,
+            26,
+            96,
+            "L0"
+          ],
+          [
+            -64,
+            34,
+            148,
+            "L0"
+          ]
+        ],
+        "role": "路线A：东南盘山路主段"
+      },
+      {
+        "id": "E02-SOUTH-CONNECT",
+        "domain": "exterior",
+        "from": "N-FOOT-S",
+        "to": "N-EXT-MID-S",
+        "tier": "T2",
+        "mode": "switchback_road",
+        "layoutKind": "way",
+        "widthM": 4,
+        "maxSlope": 0.25,
+        "supportCondition": "solid_ground_terrace",
+        "waypoints": [
+          [
+            -136,
+            16,
+            208,
+            "L0"
+          ],
+          [
+            -64,
+            34,
+            148,
+            "L0"
+          ]
+        ],
+        "role": "南侧水门至山腰聚落道路"
+      },
+      {
+        "id": "E03-RUINS-SWITCHBACK",
+        "domain": "exterior",
+        "from": "N-EXT-MID-S",
+        "to": "N-EXT-RUINS-E",
+        "tier": "T2",
+        "mode": "switchback_ramp",
+        "layoutKind": "way",
+        "widthM": 4,
+        "maxSlope": 0.3,
+        "supportCondition": "slope_terrace",
+        "waypoints": [
+          [
+            -64,
+            34,
+            148,
+            "L0"
+          ],
+          [
+            -32,
+            43,
+            118,
+            "L0"
+          ],
+          [
+            -48,
+            52,
+            88,
+            "L0"
+          ]
+        ],
+        "role": "路线A：折返坡道上行至东坡遗迹"
+      },
+      {
+        "id": "E04-EAST-SUMMIT-ROAD",
+        "domain": "exterior",
+        "from": "N-EXT-RUINS-E",
+        "to": "N-SUMMIT",
+        "tier": "T1",
+        "mode": "stone_stairs_and_road",
+        "layoutKind": "way",
+        "widthM": 4,
+        "maxSlope": 0.3,
+        "supportCondition": "bedrock_terrace_pad",
+        "waypoints": [
+          [
+            -48,
+            52,
+            88,
+            "L0"
+          ],
+          [
+            -92,
+            65,
+            110,
+            "L0"
+          ],
+          [
+            -136,
+            78,
+            132,
+            "L0"
+          ]
+        ],
+        "role": "路线A：东坡遗迹登顶山顶神殿"
+      },
+      {
+        "id": "E05-NW-STAIRS",
+        "domain": "exterior",
+        "from": "N-EXT-NW-BASE",
+        "to": "N-MID-N",
+        "tier": "T2",
+        "mode": "stone_stairs",
+        "layoutKind": "way",
+        "widthM": 4,
+        "maxSlope": 0.25,
+        "supportCondition": "bedrock_terrace_pad",
+        "waypoints": [
+          [
+            -212,
+            16,
+            -56,
+            "L0"
+          ],
+          [
+            -174,
+            21,
+            -36,
+            "L0"
+          ],
+          [
+            -136,
+            26,
+            -16,
+            "L0"
+          ]
+        ],
+        "role": "路线B：西北山脚石质阶梯至北洞口"
+      },
+      {
+        "id": "E06-NORTH-BOARDWALK",
+        "domain": "exterior",
+        "from": "N-MID-N",
+        "to": "N-EXT-BRIDGE-W",
+        "tier": "T2",
+        "mode": "cliff_boardwalk",
+        "layoutKind": "way",
+        "widthM": 4,
+        "maxSlope": 0.25,
+        "supportCondition": "rock_wall_cantilever_brackets",
+        "waypoints": [
+          [
+            -136,
+            26,
+            -16,
+            "L0"
+          ],
+          [
+            -176,
+            34,
+            0,
+            "L0"
+          ],
+          [
+            -216,
+            42,
+            16,
+            "L+1"
+          ]
+        ],
+        "role": "路线B：北崖贴壁木栈道至裂谷桥头"
+      },
+      {
+        "id": "E07-CLIFF-BRIDGE",
+        "domain": "exterior",
+        "from": "N-EXT-BRIDGE-W",
+        "to": "N-CLIFF-W",
+        "tier": "T2",
+        "mode": "cliff_bridge",
+        "layoutKind": "way",
+        "widthM": 4,
+        "maxSlope": 0.25,
+        "supportCondition": "cliff_anchor_piers",
+        "waypoints": [
+          [
+            -216,
+            42,
+            16,
+            "L+1"
+          ],
+          [
+            -210,
+            48,
+            46,
+            "L+1"
+          ],
+          [
+            -204,
+            54,
+            76,
+            "L+1"
+          ]
+        ],
+        "role": "路线B：悬崖桥梁跨越裂谷至西洞口"
+      },
+      {
+        "id": "E08-NORTH-LOOKOUT-SPUR",
+        "domain": "exterior",
+        "from": "N-MID-N",
+        "to": "N-EXT-LOOKOUT-N",
+        "tier": "T3",
+        "mode": "exploration_spur",
+        "layoutKind": "way",
+        "widthM": 4,
+        "maxSlope": 0.22,
+        "supportCondition": "rock_ledge_terrace",
+        "waypoints": [
+          [
+            -136,
+            26,
+            -16,
+            "L0"
+          ],
+          [
+            -172,
+            34,
+            -44,
+            "L0"
+          ]
+        ],
+        "role": "北坡悬崖废弃哨塔观景支路"
+      },
+      {
+        "id": "E09-CONTOUR-SOUTH",
+        "domain": "exterior",
+        "from": "N-FOOT-S",
+        "to": "N-EXT-CONTOUR-SW",
+        "tier": "T2",
+        "mode": "contour_trail",
+        "layoutKind": "way",
+        "widthM": 4,
+        "maxSlope": 0.35,
+        "supportCondition": "slope_terrace",
+        "waypoints": [
+          [
+            -136,
+            16,
+            208,
+            "L0"
+          ],
+          [
+            -158,
+            26,
+            186,
+            "L0"
+          ],
+          [
+            -180,
+            36,
+            164,
+            "L0"
+          ]
+        ],
+        "role": "环山小径南段"
+      },
+      {
+        "id": "E10-CONTOUR-WEST",
+        "domain": "exterior",
+        "from": "N-EXT-CONTOUR-SW",
+        "to": "N-CLIFF-W",
+        "tier": "T3",
+        "mode": "contour_trail",
+        "layoutKind": "way",
+        "widthM": 4,
+        "maxSlope": 0.25,
+        "supportCondition": "rock_ledge_terrace",
+        "waypoints": [
+          [
+            -180,
+            36,
+            164,
+            "L0"
+          ],
+          [
+            -192,
+            45,
+            120,
+            "L0"
+          ],
+          [
+            -204,
+            54,
+            76,
+            "L+1"
+          ]
+        ],
+        "role": "环山小径西段（横向连通A/B线）"
+      },
+      {
+        "id": "E11-SW-PORTAL-LINK",
+        "domain": "portal",
+        "from": "N-VILLAGE-IN",
+        "to": "N-EXT-CONTOUR-SW",
+        "tier": "T3",
+        "mode": "interior_exterior_portal",
+        "layoutKind": "portal",
+        "widthM": 4,
+        "maxSlope": 0.38,
+        "supportCondition": "bedrock_tunnel",
+        "waypoints": [
+          [
+            -180,
+            6,
+            76,
+            "L-1"
+          ],
+          [
+            -180,
+            36,
+            164,
+            "L0"
+          ]
+        ],
+        "role": "西南山腰内外连接洞口（自由进出山体）"
+      },
+      {
+        "id": "M01-MAIN-SEAM",
+        "domain": "mine_interconnect",
+        "from": "M-ORE-WEST",
+        "to": "N-HALL-PILLAR",
+        "tier": "T1",
+        "mode": "main_mine_interconnect",
+        "layoutKind": "tunnel",
+        "widthM": 6,
+        "maxSlope": 0.22,
+        "supportCondition": "bedrock_tunnel_timber_rib",
+        "waypoints": [
+          [
+            -134,
+            -9.7,
+            -91,
+            "L-1"
+          ],
+          [
+            -134,
+            10,
+            44,
+            "L-1"
+          ],
+          [
+            -136,
+            10,
+            44,
+            "L-1"
+          ]
+        ],
+        "role": "新旧矿区大型贯通主矿道（避让蕨林斜井 21m）"
+      },
+      {
+        "id": "M02-ABANDONED-BRANCH",
+        "domain": "mine_interconnect",
+        "from": "M-LOOP-SW",
+        "to": "N-CAV-MID",
+        "tier": "T3",
+        "mode": "abandoned_mine_branch",
+        "layoutKind": "tunnel",
+        "widthM": 4,
+        "maxSlope": 0.25,
+        "supportCondition": "bedrock_tunnel_partial_collapse",
+        "waypoints": [
+          [
+            -122,
+            -9.7,
+            -91,
+            "L-1"
+          ],
+          [
+            -122,
+            -9.7,
+            -16,
+            "L-1"
+          ],
+          [
+            -180,
+            2,
+            -16,
+            "L-1"
+          ],
+          [
+            -180,
+            2,
+            44,
+            "L-1"
+          ]
+        ],
+        "role": "旧巡矿环线至中腹洞厅废弃支线（形成跨矿区环路）"
+      },
+      {
+        "id": "M03-CANAL-LINK",
+        "domain": "mine_interconnect",
+        "from": "M-VAULT-L2",
+        "to": "N-DEEP-BASE",
+        "tier": "T3",
+        "mode": "subterranean_canal_link",
+        "layoutKind": "tunnel",
+        "widthM": 6,
+        "maxSlope": 0.45,
+        "supportCondition": "subterranean_shoreline_vault",
+        "waypoints": [
+          [
+            -134,
+            -26,
+            -200,
+            "L-2"
+          ],
+          [
+            -152,
+            -26,
+            -200,
+            "L-2"
+          ],
+          [
+            -152,
+            -19,
+            128,
+            "L-2"
+          ],
+          [
+            -136,
+            -12,
+            128,
+            "L-1"
+          ]
+        ],
+        "role": "L-2 琉璃暗河/密殿至新山体基底暗河可选水路连接"
+      },
+      {
+        "id": "M04-EAST-RETURN",
+        "domain": "mine_interconnect",
+        "from": "M-ORE-EAST",
+        "to": "N-DEEP-BASE",
+        "tier": "T5",
+        "mode": "safety_return_link",
+        "layoutKind": "tunnel",
+        "widthM": 4,
+        "maxSlope": 0.35,
+        "supportCondition": "bedrock_tunnel",
+        "waypoints": [
+          [
+            -86,
+            -9.7,
+            -91,
+            "L-1"
+          ],
+          [
+            -86,
+            -9.7,
+            128,
+            "L-1"
+          ],
+          [
+            -100,
+            -12,
+            128,
+            "L-1"
+          ]
+        ],
+        "role": "青铜矿梯侧至 C18 安全返程井底联通路"
+      }
+    ]
+  },
+  "reusableTopologyTemplates": [
+    {
+      "id": "topo-three-way-fork",
+      "title": "三岔分流路口母版",
+      "minClearanceM": [
+        6,
+        5,
+        6
+      ],
+      "tierSupport": [
+        "T1->T2+T3"
+      ]
+    },
+    {
+      "id": "topo-four-way-cross",
+      "title": "十字立体汇流枢纽母版",
+      "minClearanceM": [
+        8,
+        6,
+        8
+      ],
+      "tierSupport": [
+        "T1+T2"
+      ]
+    },
+    {
+      "id": "topo-multi-level-overpass",
+      "title": "上下层立交跨越母版",
+      "minClearanceM": [
+        6,
+        12,
+        6
+      ],
+      "minRockShellM": 6.5,
+      "tierSupport": [
+        "T1/T2+T5"
+      ]
+    },
+    {
+      "id": "topo-dual-ring-loop",
+      "title": "双层环形探索回路母版",
+      "minClearanceM": [
+        6,
+        5,
+        6
+      ],
+      "tierSupport": [
+        "T1+T2"
+      ]
+    },
+    {
+      "id": "topo-cross-layer-shortcut",
+      "title": "跨层螺旋/升降捷径母版",
+      "minClearanceM": [
+        4,
+        10,
+        4
+      ],
+      "tierSupport": [
+        "T5"
+      ]
+    },
+    {
+      "id": "topo-multi-portal-alternate",
+      "title": "山内外反复交替穿行母版",
+      "minClearanceM": [
+        6,
+        5,
+        6
+      ],
+      "tierSupport": [
+        "T1/T2/T3"
+      ]
+    }
+  ],
+  "existingMineSurvey": {
+    "sourceFile": "src/cartography/world.json",
+    "preservedFeaturesCount": 27,
+    "anchors": [
+      {
+        "id": "ore-line-west",
+        "featureId": "ore-line",
+        "coords": [
+          -134,
+          -9.7,
+          -91,
+          "L-1"
+        ],
+        "widthM": 6,
+        "note": "辉晶东西矿轨西端"
+      },
+      {
+        "id": "miners-loop-sw",
+        "featureId": "miners-loop",
+        "coords": [
+          -122,
+          -9.7,
+          -91,
+          "L-1"
+        ],
+        "widthM": 6,
+        "note": "巡矿环线西南角"
+      },
+      {
+        "id": "ore-line-east",
+        "featureId": "ore-line",
+        "coords": [
+          -86,
+          -9.7,
+          -91,
+          "L-1"
+        ],
+        "widthM": 6,
+        "note": "矿梯候台与青铜矿梯衔接点"
+      },
+      {
+        "id": "vault-link-west",
+        "featureId": "vault-link",
+        "coords": [
+          -134,
+          -26,
+          -200,
+          "L-2"
+        ],
+        "widthM": 6,
+        "note": "密殿东廊西端（连通潮汐祭场与琉璃暗河）"
+      }
+    ],
+    "avoidanceZones": [
+      {
+        "featureId": "fern-descent",
+        "coords": [
+          -113,
+          -9.7,
+          -82,
+          "L-1"
+        ],
+        "endCoords": [
+          -113,
+          2.6,
+          -51,
+          "L0"
+        ],
+        "rule": "保持 >= 9m 水平/垂直隔离，不穿刺蕨林斜井"
+      },
+      {
+        "featureId": "echo-pool",
+        "coords": [
+          -70,
+          -31.65,
+          -179,
+          "L-2"
+        ],
+        "rule": "保留蓝萤庭与回光密道完整水体与探索动线"
+      }
+    ]
+  },
+  "futureExpansionInterfaces": [
+    {
+      "id": "EXP-NE-RANGE",
+      "anchorCoords": [
+        -86,
+        -9.7,
+        -140,
+        "L-1"
+      ],
+      "direction": "东北山脉/深层矿脉预留接口（未施工）",
+      "widthM": 6
+    },
+    {
+      "id": "EXP-WEST-ABYSS",
+      "anchorCoords": [
+        -204,
+        2,
+        44,
+        "L-1"
+      ],
+      "direction": "西侧外围山系地下扩展预留接口（未施工）",
+      "widthM": 4
+    }
+  ]
+}
