@@ -439,6 +439,116 @@
         "mapUse": "isolated fixture only",
         "artDecision": "单枚暖铜铸料在蓝灰洞底仍清楚，与天然粗矿样有截然不同的平整切面。"
       }
+    },
+    {
+      "id": "kaykit:resource-bits:Copper_Nugget_Large",
+      "name": "Copper_Nugget_Large",
+      "title": "散落铜矿样",
+      "category": "矿物",
+      "style": "晶矿洞窟",
+      "role": "floor-decor",
+      "anchor": "ground",
+      "placementScale": [
+        1,
+        1
+      ],
+      "source": {
+        "archiveSha256": "7056f1310896a4612a67703fd6d5af389fcccdeb46df0a89e2322aa8e3bcfcf7",
+        "author": "Kay Lousberg",
+        "license": "CC0-1.0",
+        "licenseSha256": "cfeda9f60f4c03bb8b342ab4448c944ea5dccc84cd697b4b8eaedcdaa46fcc34",
+        "publisher": "https://kaylousberg.itch.io/resource-bits",
+        "sourceFiles": [
+          {
+            "bytes": 7160,
+            "sha256": "82b46fd4600f60c57633ac74003340f0fb046fab0d52ba60f1b012c16c3dceae",
+            "uri": "Copper_Nugget_Large.bin"
+          },
+          {
+            "bytes": 25730,
+            "sha256": "62a252aba7bc9382effe48d93b976605d8fa70a3a40af7fc52362f5ca89c135b",
+            "uri": "resource_bits_texture.png"
+          }
+        ],
+        "sourcePath": "KayKit_ResourceBits_1.0_FREE/Assets/gltf/Copper_Nugget_Large.gltf",
+        "sourceSetSha256": "54f0255a80ec11b61046c3b104d82246c2a429d92f3f47bc994640b7e4abcb53",
+        "sourceSha256": "ee4b741b900f0c82ac2ebb73f80de076900c15969318b6260b4b6eb760ab30e4"
+      },
+      "dimensions": {
+        "max": [
+          0.181511,
+          0.395729,
+          0.167763
+        ],
+        "min": [
+          -0.181512,
+          0,
+          -0.167763
+        ],
+        "size": [
+          0.363023,
+          0.395729,
+          0.335526
+        ]
+      },
+      "triangles": 100,
+      "primitiveDraws": 1,
+      "materials": [
+        "resource"
+      ],
+      "model": {
+        "bytes": 1579,
+        "path": "ff56076c396f6d08b07936cc2bd1008d9acb22004f6b2701273ed28f0c77500b.gltf"
+      },
+      "dependencies": [
+        {
+          "bytes": 25730,
+          "path": "62a252aba7bc9382effe48d93b976605d8fa70a3a40af7fc52362f5ca89c135b.png"
+        },
+        {
+          "bytes": 7160,
+          "path": "82b46fd4600f60c57633ac74003340f0fb046fab0d52ba60f1b012c16c3dceae.bin"
+        },
+        {
+          "bytes": 1579,
+          "path": "ff56076c396f6d08b07936cc2bd1008d9acb22004f6b2701273ed28f0c77500b.gltf"
+        }
+      ],
+      "colliders": [],
+      "lod": {
+        "far": 41,
+        "mode": "cull",
+        "near": 22
+      },
+      "reason": "画面可辨的铜色矿样；无晶体、发光或采集玩法含义",
+      "fingerprint": "431f0e59008d62eaa7d6494ba70cb64ae85aea7471e793852679a2b44630375b",
+      "textures": [
+        {
+          "path": "62a252aba7bc9382effe48d93b976605d8fa70a3a40af7fc52362f5ca89c135b.png",
+          "pixels": [
+            1024,
+            1024
+          ],
+          "policy": "keep",
+          "sourceBytes": 25730,
+          "sourcePixels": [
+            1024,
+            1024
+          ],
+          "sourceSha256": "62a252aba7bc9382effe48d93b976605d8fa70a3a40af7fc52362f5ca89c135b"
+        }
+      ],
+      "gpuBaseTextureBytes": 4194304,
+      "layers": [
+        "L-1"
+      ],
+      "approval": {
+        "scope": "dry L-1 nominal ornamental size; side dressing; no collision, active light, harvesting or traversal",
+        "desktopProofSha256": "570a325f6a086ed01befb4ba71b8681a1e8a93ea704688f76cd0e462438457ab",
+        "runtimeVersion": "e10b-approved.1",
+        "mapUse": "isolated fixture only",
+        "artDecision": "暖铜棕与冷岩底色分开，保留一款同形色变体。不是可采矿物、透明晶体或发光物。"
+      }
     }
   ]
 }

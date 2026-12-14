@@ -37,11 +37,15 @@ function buildTogether(a:Area,parts:Area[]):ReturnType<typeof buildArea> {
   const targets=new Set(old[0].beds.map(b=>b.target));
   if(a.dryNooks!==undefined){
     check(Array.isArray(a.dryNooks)&&a.dryNooks.length>=1&&a.dryNooks.length<=4,"边龛增量只允许 1–4 件");
-    const ids=new Set();
+    const ids=new Set(), occupied:{x:number;z:number;radius:number}[]=[];
     for(const n of a.dryNooks){
-      nookAsset(n,targets,a.bounds);
+      const row=nookAsset(n,targets,a.bounds);
       check(!ids.has(n.id),"重复边龛标识");
       ids.add(n.id);
+      const [x,,z]=n.at,[w,,l]=row.dimensions.size;
+      const radius=Math.hypot(w,l)/2;
+      check(occupied.every(p=>Math.hypot(x-p.x,z-p.z)>=radius+p.radius+.020),"原边龛内陈设不能互相遮挡或穿模");
+      occupied.push({x,z,radius});
     }
   }
   const cuts=regions.flatMap(s=>s.regional!.cuts.map(c=>{
