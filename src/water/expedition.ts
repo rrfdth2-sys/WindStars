@@ -272,7 +272,8 @@ export function expedition(scene: T.Scene, phys: Physics, library: T.Object3D) {
     }
     for (const s of [-1, 1]) {
       for (const z of [-174.33, -183.61])
-        for (const x of [-78, -74, -70]) bloom(x, -30.72, z + s * 0.57, 0.72);
+        // Keep the courtyard approach markers, but stop flooding the narrow run with plants that glow.
+        bloom(-70, -30.72, z + s * 0.57, 0.72);
     }
   }
   stone.finish();
