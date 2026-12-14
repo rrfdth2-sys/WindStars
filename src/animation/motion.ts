@@ -19,6 +19,8 @@ export class MotionSample {
   private climbRelease = 0;
   depth = 0;
   age = 0;
+  draw = 0;
+  private readyTime = 0;
   private lastAction = "";
   private heading = 0;
   constructor(yaw = 0) {
@@ -55,6 +57,12 @@ export class MotionSample {
     if (!this.age && (action === "land" || action === "hard"))
       this.impact = Math.max(0, -fall);
     this.lastAction = action;
+    const wield = /^(slash[1-4]|heavy|charge|plunge(?:Prep|Land)?)$/.test(action);
+    const free = /^(idle|start|brake|land|hard|walk|run|sprint|turn)$/.test(
+      action,
+    );
+    this.readyTime = wield ? 0.46 : free ? Math.max(0, this.readyTime - dt) : 0;
+    this.draw = clamp(this.draw + (this.readyTime > 0 ? dt / 0.1 : -dt / 0.32));
     const grade =
       grounded && distance > 0.005 ? clamp(delta.y / distance, -0.72, 0.72) : 0;
     this.slope = MathUtils.damp(this.slope, grade, 9, dt);

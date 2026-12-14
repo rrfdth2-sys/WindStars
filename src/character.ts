@@ -1,3 +1,5 @@
+import {ActionPose} from "./animation/actions";
+import { SwordMount } from "./animation/sword";
 import { WaterPose } from "./animation/water";
 import { MotionSample } from "./animation/motion";
 import { Pose, ease, sides } from "./animation/pose";
@@ -19,6 +21,8 @@ export class Character {
   state = "";
   last?: T.AnimationAction;
   private pose: Pose;
+  private attacks=new ActionPose();
+  private mount=new SwordMount();
   private water = new WaterPose();
   private ground = new GroundPose();
   private sample?: MotionSample;
@@ -125,6 +129,7 @@ export class Character {
         this.impulse =
           0;
       this.water = new WaterPose();
+      this.attacks=new ActionPose();
       this.ground = new GroundPose();
       this.mix.stopAllAction();
       this.state = "";
@@ -133,7 +138,7 @@ export class Character {
       this.actor.position.setScalar(0);
     }
     this.poseState = action;
-    let a = this.clips.get(action)!;
+    let a = this.clips.get(action === "plungePrep" ? "air" : action === "plungeLand" ? "hard" : action)!;
     if (!a) throw Error(action);
     if (action !== this.state) {
       const startWeight = this.last ? (a.isScheduled() ? a.weight : 0) : 1;
@@ -150,6 +155,9 @@ export class Character {
           "start",
           "frost",
           "heavy",
+          "plunge",
+          "plungePrep",
+          "plungeLand",
           "dodge",
           "recover",
         ].includes(action) ||
@@ -186,9 +194,6 @@ export class Character {
     this.pose.sample();
     this.bone("eyes").scale.y =
       0.04 + 0.96 * clamp(Math.abs((t % 3.84) - 2.19) * 12);
-    this.bone("blade").scale.setScalar(
-      /slash|charge|heavy|plunge/.test(action) ? 1 : 0.0001,
-    );
     const fly = ["glide", "flight", "frost"].includes(action);
     this.spread = damp(this.spread, fly ? 1 : 0.0001, fly ? 14 : 10, dt);
     const travel =
@@ -352,6 +357,7 @@ export class Character {
         0.092 * sin(t * 3 + s),
       );
     }
+    this.attacks.update(sample,action,dt);
     this.ground.apply(
       this.pose,
       this.root,
@@ -361,6 +367,7 @@ export class Character {
       landed,
       dt,
       alpha,
+      this.attacks,
     );
     if (sample.crest > 0.05) this.poseState = "mantle";
     if (
@@ -369,6 +376,8 @@ export class Character {
       /^(start|run|walk|sprint)$/.test(action)
     )
       this.poseState = "step-over";
+    this.attacks.apply(this.pose);
     water.apply(this.pose);
+    this.mount.apply(this.pose,sample,phys);
   }
 }

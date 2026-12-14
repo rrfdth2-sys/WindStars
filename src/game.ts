@@ -14,6 +14,9 @@ import { valley } from "./valley";
 import { walker } from "./nature";
 import { Traversal, defaultConfig, type Mode, type AnimationParams } from "./traversal";
 import { traversalInput } from "./traversal/host";
+const chargeAt = 0.42;
+const swordAction = /^(?:slash[1-4]|heavy|plunge(?:Prep|Land)?)$/;
+const slashRequest = (code: string) => code === "slash" || code === "heavy";
 type Valley = ReturnType<typeof valley>;
 type Foe = {
   root: T.Group;
@@ -52,6 +55,8 @@ export class Adventure {
   chain = 0;
   dmg = 0;
   hold = -1;
+  private chargeGround = false;
+  get chargeProgress() { return this.chargeGround && this.hold >= 0 ? clamp(this.hold / chargeAt) : 0; }
   shake = 0;
   burst = 0;
   mill = 0;
@@ -136,7 +141,8 @@ export class Adventure {
     this.traversal.reset(); this.traversalAnim = undefined; this.liftGlide = false;
     this.v.setScalar(0);
     this.left = this.strike = this.burst = 0;
-    this.hold = -1;
+    this.cancelSwordInput();
+    this.chain=this.combo=0;
     this.focus = 0;
     this.action = "idle";
     this.queue = [];
@@ -151,15 +157,45 @@ export class Adventure {
   aim(yaw: number) {
     this.look.set(sin(yaw), 0, -cos(yaw));
   }
+  cancelSwordInput() {
+    this.hold = -1;
+    this.chargeGround = false;
+    this.queue = this.queue.filter(r => !slashRequest(r.code));
+  }
+  private swordBlocked() {
+    return this.fly || this.swim || this.climb || this.lift ||
+      this.phys.carriers.some(c => c.aboard(this.p) || c.supported(this.p));
+  }
+  private cancelSword() {
+    this.cancelSwordInput();
+    this.combo = this.chain = 0;
+    if (swordAction.test(this.action)) {
+      this.strike = 0;
+      this.play("idle", 0);
+    }
+  }
   press(code: string) {
+    if (code === "attackCancel") {
+      this.cancelSwordInput();
+      return;
+    }
     if (code === "down") {
-      this.hold = 0;
+      if (this.hold < 0 && !this.swordBlocked()) {
+        this.hold = 0;
+        this.chargeGround = !this.air && !this.glide;
+      }
       return;
     }
     if (code === "up") {
       if (this.hold < 0) return;
-      code = this.hold > 0.42 ? "heavy" : "slash";
+      code = this.chargeProgress >= 1 ? "heavy" : "slash";
       this.hold = -1;
+      this.chargeGround = false;
+    }
+    if (slashRequest(code)) {
+      if (this.swordBlocked() || this.queue.some(r => slashRequest(r.code))) return;
+      if (this.queue.length < 5) this.queue.push({code,until:this.time+.24});
+      return;
     }
     if (this.queue.length < 5)
       this.queue.push({ code, until: this.time + 0.34 });
@@ -206,8 +242,11 @@ export class Adventure {
       return true;
     }
     if (code === "jump") {
+      if(this.left > 0 && /^plunge/.test(this.action)) return true;
+      if(this.action==="slash4"&&this.left>.19)return false;
       if (this.action === "frost" && this.left > 0) return false;
       if (this.fly || this.ascendInWater) return true;
+      this.cancelSword();
       if (this.swim || this.climb || !this.air || this.focus > 0) {
         this.v.y = 6.82;
         this.air = true;
@@ -223,10 +262,11 @@ export class Adventure {
     }
     if (
       this.left > 0.115 &&
-      /slash|frost|dodge|heavy|hit|wind/.test(this.action)
+      /slash|frost|dodge|heavy|plunge|hit|wind/.test(this.action)
     )
       return false;
     if (code === "E" && this.cd.E <= 0) {
+      this.cancelSword();
       this.cd.E = 5;
       this.burst = 0.41;
       this.v.copy(this.look).multiplyScalar(17.7);
@@ -239,6 +279,7 @@ export class Adventure {
       spell(5);
     }
     if (code === "Q" && this.cd.Q <= 0) {
+      this.cancelSword();
       this.cd.Q = 18;
       this.play("frost", 1.62);
       this.v.y = 3.2;
@@ -250,6 +291,7 @@ export class Adventure {
     if (code === "R" && this.cd.R <= 0) {
       const col = pool(p, this.time);
       if (col && (depthRegion(p) || col.surfaceY - p.y > 1.2)) return true;
+      this.cancelSword();
       if (this.fly) this.endFlight();
       else if (this.wing > 0.15) {
         this.fly = true;
@@ -264,6 +306,7 @@ export class Adventure {
       }
     }
     if (code === "dodge" && this.energy > 0.16) {
+      this.cancelSword();
       this.v.copy(this.look).multiplyScalar(13);
       this.burst = 0.31;
       this.energy -= 0.16;
@@ -271,22 +314,27 @@ export class Adventure {
       this.play("dodge", 0.4);
       spell(4);
     }
-    if (code === "slash" || code === "heavy") {
-      if (this.air && !this.fly && !this.swim) {
-        this.play("plunge", 4);
-        this.glide = false;
-        this.v.y = -21;
-        this.strike = 0;
+    if (slashRequest(code)) {
+      if (this.swordBlocked()) return true;
+      if (this.air) {
+        // Only a tap in free descent initiates the action. Rising taps are not
+        // converted into a delayed dive. The ray is a minimum clearance check,
+        // not the landing signal; only the existing capsule solver can land.
+        if (code === "heavy" || this.v.y > -.75 || this.glide ||
+            this.phys.ray(new V(p.x,p.y+.25,p.z),new V(0,-1,0),.84) < .83) return true;
+        this.combo = this.chain = this.strike = 0;
+        this.yaw = Math.atan2(-this.look.x, -this.look.z);
+        this.play("plungePrep", .12);
         return true;
       }
-      this.combo = this.chain > 0 ? (this.combo % 4) + 1 : 1;
-      this.chain = 0.96;
-      const heavy = code === "heavy";
+      const heavy=code==="heavy";
+      this.combo = heavy ? 0 : this.chain > 0 ? (this.combo % 4) + 1 : 1;
+      this.chain = heavy ? 0 : 1.02;
       this.play(
         heavy ? "heavy" : "slash" + this.combo,
-        heavy ? 0.79 : [0.44, 0.48, 0.51, 0.68][this.combo - 1],
+        heavy ? 0.79 : [0.46, 0.5, 0.54, 0.71][this.combo - 1],
       );
-      this.strike = heavy ? 0.39 : 0.132 + this.combo * 0.026;
+      this.strike = heavy ? 0.39 : [.233,.233,.266,.433][this.combo-1];
       this.yaw = Math.atan2(-this.look.x, -this.look.z);
       spell(heavy ? 4 : this.combo - 1);
     }
@@ -298,7 +346,7 @@ export class Adventure {
     this.glide = this.air;
     this.liftGlide = false;
   }
-  impact(r: number, damage: number, power: number, color: number, arc = false) {
+  impact(r: number, damage: number, power: number, color: number, arc = false, sword = false) {
     let hit = false;
     for (let f of this.foes) {
       let d = f.root.position.clone().sub(this.p);
@@ -309,6 +357,13 @@ export class Adventure {
         (arc && d.normalize().dot(this.look) < -0.04)
       )
         continue;
+      if (sword) {
+        if (Math.abs(f.root.position.y - this.p.y) > 2.2) continue;
+        const origin = this.p.clone().add(new V(0, .85, 0));
+        const ray = f.root.position.clone().sub(origin);
+        const range = ray.length();
+        if (range > .16 && this.phys.ray(origin, ray.divideScalar(range), range) < range - .13) continue;
+      }
       f.hp -= damage;
       hit = true;
       f.push.copy(d.normalize().multiplyScalar(power * 0.184));
@@ -338,14 +393,14 @@ export class Adventure {
         this.iceCollider = this.phys.disc(this.p.x, 0.04, this.p.z, 5.4, 0.09);
         this.toast("霜桥凝结 · 13 秒");
       }
-    } else if (this.action === "heavy") this.impact(5.1, 57, 62, 0xffe49a);
+    } else if (this.action === "heavy") this.impact(5.1, 57, 62, 0xffe49a, true, true);
     else if (this.action.startsWith("slash")) {
-      this.fx.cut(this.p, this.yaw, this.combo);
       this.impact(
         2.84 + this.combo * 0.19,
         14 + this.combo * 5,
         24 + this.combo * 4,
         0xffec9f,
+        true,
         true,
       );
     }
@@ -379,6 +434,7 @@ export class Adventure {
         this.shake = 0.21;
         f.delay = 2.1;
         this.v.addScaledVector(d.normalize(), 5);
+        this.cancelSword();
         this.play("hit", 0.31);
         this.strike = 0;
         spell(8);
@@ -414,17 +470,31 @@ export class Adventure {
     this.left -= h;
     this.burst -= h;
     this.shake = Math.max(0, this.shake - h);
-    if (this.hold >= 0) this.hold += h;
+    if (this.hold >= 0) {
+      this.hold = Math.min(2, this.hold + h);
+      if (this.air && this.chargeGround) this.cancelSwordInput();
+    }
+    const contactWater = pool(p, this.time);
+    if ((this.hold >= 0 || swordAction.test(this.action) && this.left > 0) &&
+        (this.swordBlocked() || /^plunge/.test(this.action) && contactWater &&
+          p.y <= contactWater.surfaceY + .12)) this.cancelSword();
+    if (this.left <= 0 && this.action === "plungePrep") {
+      this.v.y = Math.min(this.v.y, -15.5);
+      this.play("plunge", 2.25);
+    } else if (this.left <= 0 && this.action === "plunge") this.play("idle", 0);
+
     if (this.iceTime > 0 && (this.iceTime -= h) <= 0 && this.iceCollider) {
       this.phys.world.removeCollider(this.iceCollider, false);
       this.iceCollider = undefined;
       this.ice.visible = false;
     }
     if (this.left <= 0 && this.action === "hit") this.play("recover", 0.38);
-    if (dir.lengthSq() > 0.03) this.look.copy(dir).normalize();
-    else this.aim(yaw);
+    if(this.left<=.115||!swordAction.test(this.action)){
+      if (dir.lengthSq() > 0.03) this.look.copy(dir).normalize();
+      else this.aim(yaw);
+    }
     const request = this.queue[0];
-    if (request && (request.until < this.time || this.handle(request.code)))
+    if (request && (request.until < this.time || this.handle(request.code)) && this.queue[0] === request)
       this.queue.shift();
     if (this.strike > 0 && (this.strike -= h) <= 0) this.resolve();
     let frost = this.left > 0 && this.action === "frost";
@@ -438,6 +508,7 @@ export class Adventure {
     }
     this.swim = water && !this.fly;
     this.climb =
+      !(this.left > 0 && /^plunge/.test(this.action)) &&
       this.phys.wall &&
       dir.lengthSq() > 0.21 &&
       !this.fly && !this.swim && !this.glide &&
@@ -470,7 +541,7 @@ export class Adventure {
     if (lift && !this.fly) this.liftGlide = true;
     if (!this.glide && !lift) this.liftGlide = false;
     // Scripted lift route and ability impulses retain the established behavior.
-    const special = frost || this.burst > 0 || (this.left > 0 && /^(hit|plunge|jump)$/.test(this.action));
+    const special = frost || this.burst > 0 || (this.left > 0 && /^(hit|plunge(?:Prep)?|jump)$/.test(this.action));
     // A submerged actor takes exactly one Traversal swim step, even if an
     // action is still animating. A deliberate surface jump is excluded above.
     const mode: Mode = this.swim ? "swim" : special ? "ground" : this.fly ? "fly" : lift || this.liftGlide || this.climb ? "ground" : this.glide && this.air ? "glide" : "ground";
@@ -501,7 +572,8 @@ export class Adventure {
                 : stride < 0.62
                   ? 2.8
                   : 4.62;
-    if (frost || this.hold > 0.42) speed *= 0.22;
+    if (frost || this.chargeProgress >= .28) speed *= 0.22;
+    if(this.left>0 && swordAction.test(this.action)) speed *= /^plunge/.test(this.action) ? .07 : .25;
     let old = Math.hypot(v.x, v.z);
     if (!command) {
     if (this.burst <= 0) {
@@ -549,9 +621,15 @@ export class Adventure {
       this.focus = 0.09;
       this.glide = false;
       this.liftGlide = false;
-      if (was && fall < -3 && !water) {
-        if (this.action === "plunge" && this.left > 0)
-          this.impact(5, 45, 48, 0xffeda6);
+      const landingWet = pool(p, this.time);
+      if (was && fall <= 0 && /^plunge(?:Prep)?$/.test(this.action) && this.left > 0) {
+        if (!water && (!landingWet || p.y >= landingWet.surfaceY + .12) &&
+            !this.swordBlocked() && this.action === "plunge" && fall < -3) {
+          this.play("plungeLand", .56);
+          this.impact(5, 45, 48, 0xffeda6, false, true);
+          spell(4);
+        } else this.cancelSword();
+      } else if (was && fall < -3 && !water) {
         this.play(fall < -10 ? "hard" : "land", fall < -10 ? 0.54 : 0.34);
         if (fall < -10) this.shake = 0.14;
       }
@@ -567,7 +645,7 @@ export class Adventure {
     if (
       sp > 0.15 &&
       stride > 0.07 &&
-      (!this.action.startsWith("slash") || this.left <= 0)
+      (!swordAction.test(this.action) || this.left <= 0)
     ) {
       let a = Math.atan2(-v.x, -v.z) - this.yaw;
       this.yaw += Math.atan2(sin(a), cos(a)) * 0.21;
@@ -575,7 +653,7 @@ export class Adventure {
     this.anim =
       this.left > 0
         ? this.action
-        : this.hold > 0.42
+        : this.chargeProgress >= .28
           ? "charge"
           : this.fly
             ? "flight"

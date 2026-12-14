@@ -466,18 +466,34 @@ for (let i = 0; i < 5; i++)
     0.44,
     true,
   );
-loft(
-  [
-    [0.635, 0.009, 0.014, gold, "blade", 0.315, -0.071],
-    [0.95, 0.012, 0.014, navy, "blade", 0.315, -0.071],
-    [0.983, 0.148, 0.029, gold, "blade", 0.315, -0.071],
-    [1.026, 0.057, 0.017, gold, "blade", 0.315, -0.071],
-    [1.692, 0.039, 0.011, ice, "blade", 0.315, -0.071],
-    [1.97, 0.001, 0.001, milk, "blade", 0.315, -0.071],
-  ],
-  undefined,
-  6,
-);
+// C06. The blade pivot is the centre of the palm. Keep the original
+// joint, material, outline and skin draw, including the open hip carrier.
+const silver = 0xc7fbff;
+function profile(rows, parent, transform) {
+  loft(rows.map(([y,w,d,c])=>[y,w,d,c,parent]),(v,a,t,c,b)=>{
+    const facet = c===silver ? (Math.abs(sin(a))>.96 ? 0x209bc4 : Math.abs(cos(a))>.95 ? milk : silver) : c;
+    return [transform(v),facet,b];
+  }, 10);
+}
+const grip = v=>v.add(origins.blade);
+profile([
+  [-.164,.002,.002,gold],[-.136,.038,.034,gold],[-.113,.031,.026,ice],
+  [-.095,.022,.022,navy],[.095,.021,.021,navy],[.109,.041,.036,gold],
+  [.125,.154,.034,gold],[.155,.108,.028,teal],[.192,.059,.024,gold],
+  [.227,.072,.025,silver],[.39,.054,.023,silver],[.93,.041,.019,silver],
+  [1.085,.001,.001,milk]
+], "blade", grip);
+for (const s of [-1,1]) {
+  stroke("blade",gold,[[.314,.964,-.052],[.314+s*.113,.97,-.052],
+    [.314+s*.17,1.024,-.052]],.018,1,true);
+  bead("blade",ice,.314,.968,-.052+s*.034,.028,.041,.014);
+}
+// A lateral opening lets the enchanted blade leave the clasp sideways.
+const sheath=v=>v.applyAxisAngle(new V(1,0,0),1.99).add(new V(.296,.938,-.135));
+profile([[.18,.076,.041,gold],[.21,.077,.044,gold],[.23,.075,.042,teal],
+ [.262,.074,.041,navy],[.87,.054,.031,navy],[.89,.053,.033,teal],
+ [.914,.053,.033,gold],[.94,.05,.03,navy],[1.049,.032,.024,gold],
+ [1.11,.002,.002,gold]],"pelvis",sheath);
 // Filigree, hair comb and long embroidered streamers.
 for (let s of [-1, 1]) {
   for (let j = 0; j < 3; j++) {
