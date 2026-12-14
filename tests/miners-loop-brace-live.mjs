@@ -8,7 +8,7 @@ mkdirSync(dir,{recursive:true});
 const districts=JSON.parse(readFileSync(file));
 const sha=createHash("sha256").update(JSON.stringify(districts)).digest("hex");
 assert.equal(sha,fixtureSha??"928ce5750be753d9886bc13ffe125608511c950004550ea55b5514970ea1b080");
-const density=districts.flatMap(a=>a.caveStudy?.fittings??[]).find(f=>f.id==="loop-straight-west-108")??null;
+const density=districts.flatMap(a=>a.caveStudy?.fittings??[]).find(f=>f.id==="loop-straight-east-102")??null;
 const exercised=structuredClone(districts);
 if(check==="density-base"){
  assert(density);
@@ -31,6 +31,7 @@ await withBrowser(async page=>{
   if(check==="bearings-only")return {bearing:frame?.userData.bearing??[],held:frame?.userData.held??[],
    colliderCount:phys.world.colliders.len(),savedSlot:localStorage.getItem("windstars.save.2")};
   const auth=studies[0].caveStudy,ids=["west-brace","east-brace","crosscut-west","crosscut-east"];
+  if(auth.fittings.some(f=>f.id==="loop-straight-west-108"))ids.push("loop-straight-west-108");
   if(density)ids.push(density.id);
   if(check==="density-survey"){
    const {tunnels}=await import("/src/cartography/layout.ts");

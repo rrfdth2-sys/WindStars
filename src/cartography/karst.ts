@@ -2,7 +2,7 @@
 // Same shell triangles go to the renderer and Rapier. Authoring can use this
 // module headlessly; no Three.js, DOM, collision world or timers here.
 import { cellAt } from "./cells";
-import { insideWestSeat,splitWestSeat,westStraightSeat,densityStraightSeat } from "./straight-roof-seat";
+import { insideWestSeat,splitWestSeat,westStraightSeat,densityStraightSeat,densitySeatAt } from "./straight-roof-seat";
 import { fitMine } from "./mine-kit";
 import { footprintAt, walkingBand, isWestRaisedHeaderRecord,isStraightDensityV1 } from "./geology";
 import { wallMount } from "./wall-mount";
@@ -354,7 +354,7 @@ export function shapeRock(plan: Study, models: Feature[] = []) {
     let seats=[] as (typeof densityStraightSeat)[];
     if(preserveLegacy&&c.id==="miners-loop"){
      if(plan.fittings?.some(isWestRaisedHeaderRecord))seats.push(westStraightSeat);
-     if(plan.fittings?.some(isStraightDensityV1))seats.push(densityStraightSeat);
+     for(const f of plan.fittings??[])if(isStraightDensityV1(f))seats.push(densitySeatAt(f.at));
     }
     const split=seats.map(s=>splitWestSeat(quad,s)).find(v=>v!==null);
     if(split)for(const tri of split){

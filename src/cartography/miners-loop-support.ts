@@ -1,7 +1,7 @@
 import * as T from "three";
 import type {Physics} from "../physics";
 import {offsetAt,walkingBand,isWestRaisedHeaderRecord,isStraightDensityV1,type Fitting,type Study} from "./geology";
-import {westStraightSeat,densityStraightSeat} from "./straight-roof-seat";
+import {westStraightSeat,densitySeatAt} from "./straight-roof-seat";
 import {cellAt} from "./cells";
 
 type XYZ=[number,number,number];
@@ -23,8 +23,7 @@ export function mountMinersLoopShoring(scene:T.Scene,shell:T.Mesh,phys:Physics,p
  const records=pins.map(p=>plan.fittings?.find(f=>f.id===p.id&&f.kind==="brace"&&f.along===p.along&&
    f.span===p.span&&f.at[0]===p.at[0]&&f.at[1]===p.at[1]&&!f.support));
  if(records.some(o=>!o))return;
- const extra=plan.fittings?.find(isStraightDensityV1);
- if(extra)records.push(extra);
+ records.push(...(plan.fittings??[]).filter(isStraightDensityV1));
  const ground=scene.getObjectByName("network/rock");
  if(!ground)return;
  const stock=[ground,shell];stock.forEach(m=>m.updateWorldMatrix(true,false));
@@ -49,7 +48,7 @@ export function mountMinersLoopShoring(scene:T.Scene,shell:T.Mesh,phys:Physics,p
   }
  }
  for(const f of records as Fitting[]){
-  const density=isStraightDensityV1(f),raised=density||isWestRaisedHeaderRecord(f),rockSeat=density?densityStraightSeat:westStraightSeat;
+  const density=isStraightDensityV1(f),raised=density||isWestRaisedHeaderRecord(f),rockSeat=density?densitySeatAt(f.at):westStraightSeat;
   const sizes=[pos.length,indices.length,colors.length,traits.length,bleed.length];
   try{
    const cell=cellAt(...f.at);

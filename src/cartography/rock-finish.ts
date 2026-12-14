@@ -62,16 +62,16 @@ export function mountRock(
     ? (plan.fittings ?? []).filter((f) => f.kind === "siding")
       .map((f) => new T.Vector4(f.at[0], f.at[1], f.span, f.along === "z" ? 1 : 0))
     : [];
-  const densityFoot=plan.preserveLegacy?plan.fittings?.find(isStraightDensityV1):undefined;
+  const densityFeet=plan.preserveLegacy?(plan.fittings??[]).filter(isStraightDensityV1):[];
   stone.customProgramCacheKey = () => "host-karst-a" + (guides.length ? "-guide-" + guides.length : "") +
-    (densityFoot?"-bearing-rock-socle-v1":"");
+    (densityFeet.length?"-bearing-rock-socle-v1-"+densityFeet.length:"");
   stone.onBeforeCompile = (s) => {
     s.uniforms.seepClock = time;
     if (guides.length) s.uniforms.mineGuides = { value: guides };
-    if(densityFoot){
-      s.uniforms.densityFootLocation={value:new T.Vector2(...densityFoot.at)};
+    if(densityFeet.length){
       const fitted=scene.getObjectByName("network/miners-loop-frames-shoring")?.userData.bearing;
-      s.uniforms.densityFootEnabled={value:fitted?.some((r:{id:string})=>r.id===densityFoot.id)?1:0};
+      s.uniforms.densitySockets={value:densityFeet.map(f=>new T.Vector3(...f.at,
+        fitted?.some((r:{id:string})=>r.id===f.id)?1:0))};
     }
     const vary = "varying vec3 unitAt, geodeLight; varying vec2 rockClass;\n";
     s.vertexShader =
@@ -83,7 +83,7 @@ export function mountRock(
       );
     s.fragmentShader =
       vary +
-      (densityFoot ? "uniform vec2 densityFootLocation; uniform float densityFootEnabled;" : "") +
+      (densityFeet.length ? `uniform vec3 densitySockets[${densityFeet.length}];` : "") +
       (guides.length ? `uniform vec4 mineGuides[${guides.length}];` : "") +
       `
    uniform float seepClock;
@@ -149,11 +149,13 @@ export function mountRock(
      vec3 vein=vec3(.88,.90,1.1)+vec3(.42,.19,.09)*garnet;
      diffuseColor.rgb*=vein*sediment*(.60+.67*grit+.18*stripe-.38*seam);
      diffuseColor.rgb+=vec3(.18,.15,.085)*silver*smoothstep(.42,.62,grit);
-     ${densityFoot?`
+     ${densityFeet.length?`
        // Dress the existing load-carrying rock below the embedded wood.
        // No extra mesh/collider; this is the visible masonry face of the
        // separately measured, physical native wall bearing.
-       vec2 q=p0.xz-densityFootLocation;
+       for(int si=0;si<${densityFeet.length};si++){
+       vec3 socket=densitySockets[si];
+       vec2 q=p0.xz-socket.xy;
        float h=p0.y+9.7, w=.252+.052*(1.-smoothstep(.20,.50,h));
        float cut=(1.-smoothstep(w-.012,w+.012,abs(q.y)))
                  *smoothstep(2.64,2.74,abs(q.x))
@@ -161,7 +163,8 @@ export function mountRock(
        float mortar=1.-smoothstep(.010,.024,abs(fract(h/.285)-.5)*.285);
        vec3 ashlar=mix(vec3(.124,.122,.153),vec3(.077,.082,.109),mortar)
                     *(.76+grit*.54);
-       diffuseColor.rgb=mix(diffuseColor.rgb,ashlar,cut*.96*densityFootEnabled);
+       diffuseColor.rgb=mix(diffuseColor.rgb,ashlar,cut*.96*socket.z);
+       }
      `:""}
    }
    `,

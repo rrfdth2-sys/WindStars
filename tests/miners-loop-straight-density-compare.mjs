@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import {readFileSync,writeFileSync} from "node:fs";
 const [before,after,out]=process.argv.slice(2);
 const [a,b]=[before,after].map(p=>JSON.parse(readFileSync(p)));
-const id="loop-straight-west-108";
+const id="loop-straight-east-102";
 for(const k of ["marks","lines","old"])assert.deepEqual(a[k],b[k]);
 assert.equal(a.old,"original-miners-loop-slot-untouched");
 for(const name of Object.keys(a.meshes))if(name!=="network/geology")assert.deepEqual(a.meshes[name],b.meshes[name]);
@@ -15,7 +15,7 @@ assert(frame?.profile);assert.equal(frame.sides.length,2);
 assert(frame.sides.every(o=>o.roof.length===4&&o.footDelta<.015&&o.roofDelta<.015&&Math.abs(o.foot[1]+9.7)<.015));
 assert(frame.profile.depthM.every(d=>d>=.32&&d<=.39));
 assert(frame.profile.minHeadroomM>=3.15&&frame.profile.maxFitM<=.055);
-assert.equal(a.poses.length,2200);assert.equal(a.poses.length,b.poses.length);
+assert.equal(a.poses.length,2640);assert.equal(a.poses.length,b.poses.length);
 const lost=[],modified=[],crossings=[];
 for(let i=0;i<a.poses.length;i++){
  const [k,v]=[a.poses[i],b.poses[i]];
@@ -23,7 +23,7 @@ for(let i=0;i<a.poses.length;i++){
  if(k[3]&&k[6]&&(!v[3]||!v[6]))lost.push(k.slice(0,3));
  if(k[6]&&v[6]&&Math.hypot(...k[6].map((n,i)=>n-v[6][i]))>.015)modified.push(k.slice(0,3));
 }
-assert.equal(a.pathSamples.length,30);assert.equal(a.pathSamples.length,b.pathSamples.length);
+assert.equal(a.pathSamples.length,36);assert.equal(a.pathSamples.length,b.pathSamples.length);
 for(let i=0;i<a.pathSamples.length;i++){
  const [k,v]=[a.pathSamples[i],b.pathSamples[i]];
  assert.deepEqual(k.slice(0,3),v.slice(0,3));assert.deepEqual(k.slice(4),v.slice(4));
