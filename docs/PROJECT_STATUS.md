@@ -2,6 +2,9 @@
 
 ## 最新跨会话交接 · 2026-12-13（优先于下文历史）
 
+### 19:21 恢复 B23 反馈与 Forge V1.0 · 2026-12-14 UTC+8
+云工作区恢复到早快照，优先按 Git 与真实回执恢复，原 B23 安装包、地图身份与旧档不动。已用一致 Git 树建立 [三项联合候选 d2b8dc3](https://github.com/rrfdth2-sys/WindStars/commit/d2b8dc3dac8706b1c50dc6edd90e18699eb644e9)，整合花瓣/光点、飞行下落斩和回光密道精修；TypeScript、粒子回归、真实 Chromium 触屏下落斩均实跑通过。未签发 APK/未合并主线。巡矿木架用原图重新验四组、两处水景按已归档候选重核；回光密道可恢复已归档 [140点/同机位证据](https://github.com/rrfdth2-sys/WindStars/commit/3f8013a9c0f613593d48fa38ab64547fcf9c6f3b)，补单水路连续验收。潜水先前只有会话结果、旧本地源码和回执缺失，独立恢复并重验，不直接并入。Forge 永久施工标准 V1 首批 [af803ca](https://github.com/rrfdth2-sys/WindStars/blob/af803caad82c4d18ecfcd71616d6f251c4ac3d42/docs/FORGE_CONSTRUCTION_QUALITY_V1.md) 扩展现有 CLI 的质量回执入口，1 合成正例及 17 负例通过；生成器接线与实际地图/Android证据未完成，不把合成验证冒充正式准入。五线已启动独立恢复，保持总规则和版本门禁。
+
 ### B23 用户回报后：飞行下落斩 · 2026-12-14
 独立 [C06 分支 b95bdfe](https://github.com/rrfdth2-sys/WindStars/blob/b95bdfeecf25a33f6e7f892c2fee703016973587/docs/C06_FLIGHT_PLUNGE.md)；实际 Chromium 触屏在动力飞行/滑翔中按下攻击即时收翼，实际剑尖朝下、Rapier 单次撞地并接原收招。96m+ 测试在 3.45s 落地；测试中原地面连斩蓄力、普通跳落、上升气流、极近地面拒绝和入水取消路径通过。Android 真机未测，未签发 APK。
 
