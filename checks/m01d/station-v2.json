@@ -1,0 +1,453 @@
+{
+  "mode": "isolated real Physics rig; no rail movement authority",
+  "archive": "a0aee5d675fba0cb5e4221d04c0265ba2a4dd01cdf8ee4a48e1952de94586bac",
+  "assets": {
+    "asDelivered_switch_control_lever": {
+      "id": "ws_m01b3_switch_control_lever_g750_s101_44f072c5",
+      "col": "60c2b600cae19e703dd0bf1ced2d2d8ed990f0a17f953ef87ee9e4b9f255224c"
+    },
+    "asDelivered_turnout_position_indicator": {
+      "id": "ws_m01b3_turnout_position_indicator_g750_s101_2bf2d7ef",
+      "col": "0e16a9bdd629309a1a7745d5598a7316866ec4288c85a0acf1cbdd92cee8b53d"
+    },
+    "semaphore_signal": {
+      "id": "m01d_station_v2_semaphore_signal_75fe9776735e0bfa",
+      "col": "cf4391af11e4ad53f09a400d792f2ca50f4538c60ff9e2da180f8c5b2c28612c",
+      "visual": "191063c0e8658969d3cecf48b57638ae422376338f429c12296dd292c7e25f86"
+    },
+    "switch_control_lever": {
+      "id": "m01d_station_v2_switch_control_lever_ee3045981521474f",
+      "col": "a3690e34cb5992d409823cd437e7c43803f277a59907fa9959ebc3462c3b920d",
+      "visual": "f8706cd2c2b68513049333753103c1510e149b26d0d6e882f2cc8edb0c3884ff"
+    },
+    "turnout_position_indicator": {
+      "id": "m01d_station_v2_turnout_position_indicator_ffd045b178d3de0f",
+      "col": "826f91681e4af9ec6405ae3f3719215b5ac4b8fb7df853b6048af20a5e52986a",
+      "visual": "6357f5ec8e7485b4b559774311b74a68784b3e1e914f4f27392acfc952a3153b"
+    },
+    "track_occupancy_indicator": {
+      "id": "m01d_station_v2_track_occupancy_indicator_286cb61a9280d1f2",
+      "col": "18efedda9cc8922cec909dfe2e1bc327b673174783fd026f2782a4059810aa57",
+      "visual": "77daeabaa95cea5faf92b5c8916424abfecb94d49dee93215a4d09a20726e5d4"
+    },
+    "buffer_stop": {
+      "id": "m01d_station_v2_buffer_stop_979d2d556968565b",
+      "col": "861e7a042f1bf1b26fad7911c232716aeb52bd3b1047bc416356a7fd0cde120e",
+      "visual": "27528535638f688ab84dad00e6436e2cf855dbd2865171867cc126588605756a"
+    }
+  },
+  "browser": "158.0.8127.0",
+  "frames": {
+    "end0": "21dad164df5651e98211946b2a7390d86231ffc204e03ce8d89dda5c8a5aac5f",
+    "end1": "b30b676cae869c810c7d868b501e6ef59d064bfaff25e95d0c9274a1e4d62b3b",
+    "m2Stop": "cec5d80fe1039e00a9a7bcb457c9ea23b8820223ee514b1cee0f80103e89fd9a"
+  },
+  "stepSeconds": 0.01666666753590107,
+  "rapier": "0.17.3",
+  "phases": [
+    {
+      "end": 0,
+      "observed": {
+        "signal": {
+          "end": 0,
+          "error": null,
+          "contacts": [
+            true,
+            false
+          ],
+          "rad": -0.0003,
+          "omega": 0.00805
+        },
+        "lever": {
+          "end": 0,
+          "error": null,
+          "contacts": [
+            true,
+            false
+          ],
+          "rad": -0.59342,
+          "omega": -0.00015
+        },
+        "position": {
+          "end": 0,
+          "error": null,
+          "contacts": [
+            true,
+            false
+          ],
+          "rad": 0,
+          "omega": 0
+        },
+        "flag": {
+          "end": 0,
+          "error": null,
+          "contacts": [
+            true,
+            false
+          ],
+          "rad": -0.00089,
+          "omega": 0.01526
+        }
+      },
+      "raw": {
+        "lever": {
+          "end": null,
+          "error": null,
+          "contacts": [
+            false,
+            false
+          ],
+          "rad": 0.1931,
+          "omega": 0.72093
+        },
+        "position": {
+          "end": null,
+          "error": "AMBIGUOUS_CONTACTS",
+          "contacts": [
+            true,
+            true
+          ],
+          "rad": 1.5708,
+          "omega": 0
+        }
+      },
+      "settledAt": {
+        "signal": 3,
+        "lever": 3,
+        "position": 3,
+        "flag": 3
+      }
+    },
+    {
+      "end": 1,
+      "observed": {
+        "signal": {
+          "end": 1,
+          "error": null,
+          "contacts": [
+            false,
+            true
+          ],
+          "rad": -0.7854,
+          "omega": 0
+        },
+        "lever": {
+          "end": 1,
+          "error": null,
+          "contacts": [
+            false,
+            true
+          ],
+          "rad": 0.59341,
+          "omega": 0
+        },
+        "position": {
+          "end": 1,
+          "error": null,
+          "contacts": [
+            false,
+            true
+          ],
+          "rad": 1.5708,
+          "omega": 0.00008
+        },
+        "flag": {
+          "end": 1,
+          "error": null,
+          "contacts": [
+            false,
+            true
+          ],
+          "rad": -1.309,
+          "omega": 0
+        }
+      },
+      "raw": {
+        "lever": {
+          "end": null,
+          "error": null,
+          "contacts": [
+            false,
+            false
+          ],
+          "rad": 0.2057,
+          "omega": 1.43611
+        },
+        "position": {
+          "end": null,
+          "error": "AMBIGUOUS_CONTACTS",
+          "contacts": [
+            true,
+            true
+          ],
+          "rad": 1.5708,
+          "omega": 0
+        }
+      },
+      "settledAt": {
+        "signal": 25,
+        "lever": 35,
+        "flag": 39,
+        "position": 48
+      }
+    },
+    {
+      "end": 0,
+      "observed": {
+        "signal": {
+          "end": 0,
+          "error": null,
+          "contacts": [
+            true,
+            false
+          ],
+          "rad": -0.0003,
+          "omega": 0.00801
+        },
+        "lever": {
+          "end": 0,
+          "error": null,
+          "contacts": [
+            true,
+            false
+          ],
+          "rad": -0.59341,
+          "omega": 0
+        },
+        "position": {
+          "end": 0,
+          "error": null,
+          "contacts": [
+            true,
+            false
+          ],
+          "rad": 0,
+          "omega": -0.00007
+        },
+        "flag": {
+          "end": 0,
+          "error": null,
+          "contacts": [
+            true,
+            false
+          ],
+          "rad": -0.00089,
+          "omega": 0.0152
+        }
+      },
+      "raw": {
+        "lever": {
+          "end": null,
+          "error": null,
+          "contacts": [
+            false,
+            false
+          ],
+          "rad": 0.20283,
+          "omega": -0.11007
+        },
+        "position": {
+          "end": null,
+          "error": "AMBIGUOUS_CONTACTS",
+          "contacts": [
+            true,
+            true
+          ],
+          "rad": 1.5708,
+          "omega": 0
+        }
+      },
+      "settledAt": {
+        "signal": 25,
+        "lever": 35,
+        "flag": 39,
+        "position": 48
+      }
+    },
+    {
+      "end": 1,
+      "observed": {
+        "signal": {
+          "end": 1,
+          "error": null,
+          "contacts": [
+            false,
+            true
+          ],
+          "rad": -0.7854,
+          "omega": 0
+        },
+        "lever": {
+          "end": 1,
+          "error": null,
+          "contacts": [
+            false,
+            true
+          ],
+          "rad": 0.59341,
+          "omega": 0
+        },
+        "position": {
+          "end": 1,
+          "error": null,
+          "contacts": [
+            false,
+            true
+          ],
+          "rad": 1.5708,
+          "omega": 0.00008
+        },
+        "flag": {
+          "end": 1,
+          "error": null,
+          "contacts": [
+            false,
+            true
+          ],
+          "rad": -1.309,
+          "omega": 0
+        }
+      },
+      "raw": {
+        "lever": {
+          "end": null,
+          "error": null,
+          "contacts": [
+            false,
+            false
+          ],
+          "rad": 0.22697,
+          "omega": 0.06983
+        },
+        "position": {
+          "end": null,
+          "error": "AMBIGUOUS_CONTACTS",
+          "contacts": [
+            true,
+            true
+          ],
+          "rad": 1.5708,
+          "omega": 0
+        }
+      },
+      "settledAt": {
+        "signal": 25,
+        "lever": 35,
+        "flag": 39,
+        "position": 48
+      }
+    }
+  ],
+  "terrainSamples": 42,
+  "terrainMaxGapM": 3.814697266402156e-8,
+  "jam": {
+    "end": null,
+    "error": null,
+    "contacts": [
+      false,
+      false
+    ],
+    "rad": -0.13458,
+    "omega": -0.00397,
+    "impulseNs": 521.32232
+  },
+  "interlock": {
+    "reasons": [
+      "M2_MISSING_STALE_OR_ALIASED_SENSOR"
+    ],
+    "firstStop": 23,
+    "firstFlag": 55,
+    "blocks": [
+      {
+        "tick": 0,
+        "clear": true
+      },
+      {
+        "tick": 18,
+        "clear": false
+      },
+      {
+        "tick": 115,
+        "clear": true
+      }
+    ],
+    "occupiedTicks": 97,
+    "final": {
+      "signal": {
+        "end": 0,
+        "error": null,
+        "contacts": [
+          true,
+          false
+        ],
+        "rad": -0.0003,
+        "omega": 0.00804
+      },
+      "lever": {
+        "end": 1,
+        "error": null,
+        "contacts": [
+          false,
+          true
+        ],
+        "rad": 0.59341,
+        "omega": 0
+      },
+      "position": {
+        "end": 1,
+        "error": null,
+        "contacts": [
+          false,
+          true
+        ],
+        "rad": 1.5708,
+        "omega": 0.00008
+      },
+      "flag": {
+        "end": 1,
+        "error": null,
+        "contacts": [
+          false,
+          true
+        ],
+        "rad": -1.309,
+        "omega": 0
+      }
+    },
+    "hitTicks": 1,
+    "first": {
+      "tick": 157,
+      "zM": 0.648482
+    },
+    "headImpulseNs": 1,
+    "mainBeamImpulseNs": 0,
+    "lastSpeedMps": 0
+  },
+  "foreignTarget": "INVALID_PROBE_OR_HINGE",
+  "duplicate": "INVALID_PROBE_OR_HINGE",
+  "removed": "INVALID_PROBE_OR_HINGE",
+  "unplugged": {
+    "block": {
+      "tick": 260,
+      "clear": false,
+      "error": "NO_BLOCK_PROBE"
+    },
+    "signal": 0,
+    "brake": "emergency",
+    "stop": {
+      "error": "MISSING_STOP_COLLIDER",
+      "impulseNs": null
+    }
+  },
+  "peakPivotDriftM": 0.00000722,
+  "benchTicks": 980,
+  "stepMs": {
+    "median": 0.20000000018626451,
+    "p95": 0.39999999944120646
+  },
+  "hostUnchanged": true,
+  "device": "NOT RUN",
+  "realVehicle": "NOT RUN",
+  "liveTurnout": "NOT RUN",
+  "admission": "HOLD"
+}

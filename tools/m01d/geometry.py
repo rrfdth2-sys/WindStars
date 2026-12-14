@@ -44,7 +44,7 @@ def decode(path, p):
     nodes = doc["nodes"]
     root = nodes[root_id]
     require(root["name"] == p.asset_id+"_col" and
-            sorted([root_id, *root["children"]]) == list(range(len(nodes))), "BAD_TREE")
+            sorted([root_id, *root.get("children", [])]) == list(range(len(nodes))), "BAD_TREE")
     by_name = {nd["name"]: nd for nd in nodes}
     require(len(by_name) == len(nodes), "DUPLICATE_ID")
     require(len(doc["buffers"]) == 1 and "uri" not in doc["buffers"][0], "EXTERNAL_BUFFER")

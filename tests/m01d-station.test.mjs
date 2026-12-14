@@ -1,0 +1,113 @@
+import { createHash } from "node:crypto";
+import { execFileSync } from "node:child_process";
+import { writeFileSync, mkdirSync } from "node:fs";
+import { join } from "node:path";
+import assert from "node:assert/strict";
+import { withBrowser, manual, ready } from "./browser.mjs";
+const [zip, out] = process.argv.slice(2);
+assert.ok(
+  zip && out,
+  "supply approved source ZIP and private output directory",
+);
+mkdirSync(out, { recursive: true });
+const { fixtures, media, archive } = JSON.parse(
+  execFileSync("python3", ["-B", "tools/m01d/station.py", zip], {
+    maxBuffer: 8 * 1024 * 1024,
+  }),
+);
+await withBrowser(async (page, context, baseURL, browser) => {
+  await page.route("**/__m01d/**", (route) => {
+    const path = new URL(route.request().url()).pathname.slice(
+      "/__m01d/".length,
+    );
+    if (!Object.hasOwn(media, path)) return route.abort();
+    return route.fulfill({
+      contentType: path.endsWith(".png") ? "image/png" : "model/gltf-binary",
+      body: Buffer.from(media[path], "base64"),
+    });
+  });
+  await manual(page);
+  await page.goto("/");
+  await ready(page);
+  const { result, frames } = await page.evaluate(async (f) => {
+    const { commissioning } = await import("/tests/m01d-station-rig.mjs");
+    return commissioning(f);
+  }, fixtures);
+  const hashes = {};
+  for (const [name, png] of frames) {
+    const bytes = Buffer.from(png.split(",")[1], "base64");
+    writeFileSync(join(out, name + ".png"), bytes);
+    hashes[name] = createHash("sha256").update(bytes).digest("hex");
+  }
+  const report = {
+    mode: "isolated real Physics rig; no rail movement authority",
+    archive,
+    assets: Object.fromEntries(
+      Object.entries(fixtures).map(([k, v]) => [
+        k,
+        { id: v.id, col: v.colSha256, visual: v.visualSha256 },
+      ]),
+    ),
+    browser: browser.version(),
+    frames: hashes,
+    ...result,
+    device: "NOT RUN",
+    realVehicle: "NOT RUN",
+    liveTurnout: "NOT RUN",
+    admission: "HOLD",
+  };
+  writeFileSync(
+    join(out, "station.json"),
+    JSON.stringify(report, null, 2) + "\n",
+  );
+  for (const phase of result.phases) {
+    const { end, raw, observed, settledAt } = phase;
+    assert.deepEqual(raw.lever.contacts, [false, false]);
+    assert.deepEqual(raw.position.contacts, [true, true]);
+    assert.equal(raw.position.error, "AMBIGUOUS_CONTACTS");
+    for (const [key, r] of Object.entries(observed)) {
+      assert.equal(r.end, end, key + ": " + JSON.stringify(r));
+      assert.ok(settledAt[key] && settledAt[key] <= 120, key + " motion dwell");
+      if (phase !== result.phases[0])
+        assert.ok(settledAt[key] > 3, key + " instantaneous motion");
+    }
+  }
+  assert.equal(
+    new Set(Object.values(hashes)).size,
+    3,
+    "missing or occluded motion in rendered frames",
+  );
+  assert.equal(result.hostUnchanged, true);
+  assert.equal(result.foreignTarget, "INVALID_PROBE_OR_HINGE");
+  assert.ok(result.peakPivotDriftM < 0.002);
+  assert.equal(result.jam.end, null);
+  assert.ok(result.jam.impulseNs > 0);
+  assert.equal(result.duplicate, "INVALID_PROBE_OR_HINGE");
+  assert.equal(result.removed, "INVALID_PROBE_OR_HINGE");
+  assert.equal(result.unplugged.signal, 0);
+  assert.equal(result.unplugged.stop.error, "MISSING_STOP_COLLIDER");
+  assert.equal(result.unplugged.block.clear, false);
+  assert.equal(result.unplugged.brake, "emergency");
+  const r = result.interlock;
+  assert.deepEqual(r.reasons, ["M2_MISSING_STALE_OR_ALIASED_SENSOR"]);
+  assert.deepEqual(
+    r.blocks.map((b) => b.clear),
+    [true, false, true],
+  );
+  assert.ok(r.firstFlag > r.blocks[1].tick && r.firstFlag < r.blocks[2].tick);
+  assert.ok(r.firstStop > 0 && r.firstStop < 120);
+  assert.equal(r.final.signal.end, 0);
+  assert.equal(r.final.flag.end, 1);
+  assert.ok(
+    r.headImpulseNs > 0.95 && r.mainBeamImpulseNs === 0 && r.first.zM < 0.7,
+  );
+  assert.ok(Math.abs(r.lastSpeedMps) < 0.01);
+  console.log(
+    JSON.stringify({
+      ticks: result.benchTicks,
+      phases: result.phases.map((p) => p.settledAt),
+      jam: result.jam,
+      interlock: r,
+    }),
+  );
+});
