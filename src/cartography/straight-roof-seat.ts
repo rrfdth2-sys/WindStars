@@ -5,7 +5,7 @@ type Point=number[];
 type Seat={x:number;z:number;y:number;a:number;h:number;rimX:number;rimZ:number};
 export const densityStraightSeat:Seat={...westStraightSeat,z:-108,y:-4.99};
 export function densitySeatAt(at:[number,number]):Seat {
- return {...densityStraightSeat,x:at[0],z:at[1]};
+ return {...densityStraightSeat,x:at[0],z:at[1],a:at[0]===-92?2.376:densityStraightSeat.a};
 }
 export function insideWestSeat(x:number,z:number,pad=0,s:Seat=westStraightSeat){
  return Math.abs(x-s.x)<=s.a+pad&&Math.abs(z-s.z)<=s.h+pad;
