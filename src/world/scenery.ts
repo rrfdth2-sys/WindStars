@@ -1,4 +1,5 @@
-import { instanceFeatures } from "../cartography/active";
+import { edgeDistance, insideRing, RENDER_EDGE, type Exterior } from "../cartography/exterior";
+import { instanceFeatures, exteriors } from "../cartography/active";
 import { terraces } from "../cartography/stations";
 import * as T from "three";
 import { height, islands, path, reserved, trail } from "../land";
@@ -8,6 +9,30 @@ import survey from "./plots.json";
 import { time } from "../sky";
 import type { Physics } from "../physics";
 import { ridgeY } from "./ferry";
+
+// This is the fixed backdrop survey, not the separate angular peak strips.
+// Keep every unaffected transform identical. A rotated instance of the unit
+// dodecahedron is contained by a sphere of radius max(scale); separating the
+// sphere from the expanded land also protects faces spanning across the rim.
+export function skylineScale(
+  x: number, z: number, w: number, h: number, regions: readonly Exterior[],
+) {
+  const original = Math.max(
+    1,
+    (RENDER_EDGE + Math.max(54, w)) / Math.max(Math.abs(x), Math.abs(z)),
+  );
+  if (!regions.length) return original;
+  const u = x * original, v = z * original, radius = Math.max(w, h, 54) + 8;
+  if (regions.every(({ ring }) =>
+    !insideRing(ring, u, v) && edgeDistance(ring, u, v) >= radius,
+  )) return original;
+  const length = Math.hypot(x,z);
+  let scale = original;
+  for (const { ring } of regions)
+    for (const [a,b] of ring)
+      scale = Math.max(scale, ((a*x + b*z)/length + radius)/length);
+  return scale;
+}
 
 // Display-only prefab registry. Coordinates and navigation remain owned by WorldCore.
 export function scenery(scene: T.Scene, phys: Physics, collection: T.Object3D) {
@@ -114,16 +139,14 @@ export function scenery(scene: T.Scene, phys: Physics, collection: T.Object3D) {
     survey.skyline.length,
   );
   survey.skyline.forEach(([x, z, w, h, rot], i) => {
-    const distance = Math.max(
-      1,
-      (260 + Math.max(54, w)) / Math.max(Math.abs(x), Math.abs(z)),
-    );
+    const distance = skylineScale(x, z, w, h, exteriors);
     item.position.set(x * distance, -20, z * distance);
     item.scale.set(w, h, 54);
     item.rotation.set(0, rot, 0.13, "YXZ");
     item.updateMatrix();
     skyline.setMatrixAt(i, item.matrix);
   });
+  if (exteriors.length) skyline.name = "forge-skyline";
   scene.add(skyline);
   // Orchard, gate sentinels, summit pines and the sacred tree on the high terrace.
   const trees: [string, number, number, number, number, number?][] = [
