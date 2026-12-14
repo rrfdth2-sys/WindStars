@@ -192,7 +192,7 @@ export function mountMinersLoopShoring(scene:T.Scene,shell:T.Mesh,phys:Physics,p
     side.roof=idx.flatMap(k=>[rows[k][0],rows[k][2]]);
     side.roofDelta=maxDelta;
    }
-   bearing.push({id:f.id,sides,profile?:{span:2*az,stations:count+1,maxFitM:maxFit,minHeadroomM:crown+minDepth+inset-timberDepth,depthM:[timberDepth,timberDepth]}});
+   bearing.push({id:f.id,sides,profile:{span:2*az,stations:count+1,maxFitM:maxFit,minHeadroomM:crown+minDepth+inset-timberDepth,depthM:[timberDepth,timberDepth]}});
   }catch(e){
    pos.length=sizes[0];indices.length=sizes[1];colors.length=sizes[2];traits.length=sizes[3];bleed.length=sizes[4];
    held.push({id:f.id,reason:e instanceof Error?e.message:"unknown-scope"});
