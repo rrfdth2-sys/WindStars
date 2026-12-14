@@ -4,6 +4,7 @@ import { mineHint } from "./cartography/galleries";
 /// <reference types="vite/client" />
 import { preview } from "./cartography/layout";
 import { bloom } from "./world/bloom";
+import { AmbientDrift } from "./world/ambient-drift";
 import { pool, waters } from "./cartography/water/map";
 import { depthRegion } from "./world/strata";
 import { scenery } from "./world/scenery";
@@ -287,22 +288,7 @@ async function boot() {
     }
     return o;
   });
-  let particleGeo = new T.BufferGeometry(),
-    part = new T.Float32BufferAttribute(new Float32Array(1200), 3);
-  particleGeo.setAttribute("position", part);
-  let particles = new T.Points(
-    particleGeo,
-    new T.PointsMaterial({
-      size: 0.156,
-      color: 0xffdfae,
-      map: blur,
-      transparent: true,
-      depthWrite: false,
-      blending: T.AdditiveBlending,
-    }),
-  );
-  particles.frustumCulled = false;
-  scene.add(particles);
+  const ambientDrift = new AmbientDrift(scene, blur);
   const flowers = new T.InstancedMesh(
     new T.OctahedronGeometry(0.21),
     new T.MeshBasicMaterial({ color: 0x96ffff }),
@@ -348,14 +334,6 @@ async function boot() {
   );
   streaks.frustumCulled = false;
   scene.add(streaks);
-  const petals = new T.InstancedMesh(
-    new T.SphereGeometry(1, 6, 4),
-    new T.MeshBasicMaterial({ color: 0xffb5cd }),
-    115,
-  );
-  petals.frustumCulled = false;
-  scene.add(petals);
-  let petal = new T.Object3D();
   const input = (id: string) => el<HTMLInputElement>(id),
     select = (id: string) => el<HTMLSelectElement>(id),
     dialog = document.querySelector("dialog")!;
@@ -1065,50 +1043,25 @@ async function boot() {
         camera.position.distanceToSquared(m.position) <
           (quality === 0 ? 97 : 225) ** 2;
     });
-    for (let i = 0; i < part.count; i++) {
-      let j = i * 7.231,
-        h = weather === 2 ? 16 : 2;
-      part.setXYZ(
-        i,
-        camera.position.x + sin(j) * 16 + sin(t + j),
-        camera.position.y +
-          ((((i * 7.79 + t * (weather === 2 ? -13 : 0.32)) % h) + h) % h) -
-          h * 0.51,
-        camera.position.z + cos(j * 4) * 16,
-      );
-    }
-    part.needsUpdate = true;
     const aboveWater=optics.stats.submerged<.46;
+    const indoor = world.inside(p);
     streaks.visible = weather === 2 && !underground && aboveWater;
-    particles.visible = !streaks.visible && !underground && aboveWater;
     if (streaks.visible) {
       const m = new T.Matrix4().makeRotationY(-yaw);
-      for (let i = 0; i < part.count; i++) {
-        m.setPosition(part.getX(i), part.getY(i), part.getZ(i));
+      for (let i = 0; i < streaks.count; i++) {
+        const j = i * 7.231;
+        m.setPosition(
+          camera.position.x + sin(j) * 16 + sin(t + j),
+          camera.position.y + (((i * 7.79 - t * 13) % 16 + 16) % 16) - 16 * .51,
+          camera.position.z + cos(j * 4) * 16,
+        );
         streaks.setMatrixAt(i, m);
       }
       streaks.instanceMatrix.needsUpdate = true;
     }
-    for (let i = 0; i < petals.count; i++) {
-      let a = i * 167.33;
-      petal.position.set(
-        camera.position.x + 12 * sin(a + t * 0.17),
-        camera.position.y +
-          ((((a - t * (weather === 2 ? 13 : 0.62)) % 11) + 11) % 11) -
-          4,
-        camera.position.z + 12 * cos(a * 3 + t * 0.07),
-      );
-      petal.rotation.set(a + t * 2, t + a, a + t);
-      petal.scale.set(0.042, 0.013, 0.077);
-      petal.updateMatrix();
-      petals.setMatrixAt(i, petal.matrix);
-    }
-    petals.visible = weather !== 2 && !underground && aboveWater;
-    petals.instanceMatrix.needsUpdate = true;
-    particles.material.color.set(
-      weather === 2 ? 0xadeaff : region === 4 ? 0xcaff56 : 0xffdeb1,
-    );
-    const indoor = world.inside(p);
+    ambientDrift.update(camera.position, t, quality, hour,
+      clamp(.45 + p.y / 180), weather !== 2 && !underground && aboveWater && !indoor,
+      region === 4 ? 0xcaff56 : 0xffdeb1, floor);
     sound(
       {
         dt,
