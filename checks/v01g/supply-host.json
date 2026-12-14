@@ -1,0 +1,406 @@
+{
+  "schema": "ws.v01g.supply.1",
+  "source": {
+    "src/cartography/water/field.ts": "44c0c7976d89ecf0280cdb97627d02be49ade826a25b3df7ed816f2d5cb1bdd1",
+    "src/cartography/water/tributary.ts": "b0859eb24ecc40df32059fbec0de3be4b48bf9e6ca8838a381b7488131b23631",
+    "studio/forge/settlement-trial.ts": "b613e3a5e93c112493295dd2a6cf08c1f06414faaecd21acce55223b89ee3aea",
+    "studio/forge/rural-section.ts": "7ff1b32bfaafedda8e659f02b6d8e25d2c584175a167bdb2f3202bea93bc9ba2",
+    "studio/forge/rural-supply.ts": "ebe39a8af056f20bd5657e16d43b3cb30df22733ce7e36c786a91d1d7015218f",
+    "tests/v01g-supply.mjs": "049a330d207ce0245e6b637df51dec8a999b65d467eff45e5f2cdb756e9ff98d",
+    "tests/v01-f-bridge.mjs": "7935315b0da7f7c561c2b90f23fcc6c818a9050a6d3a947f2eb886362aa33e33",
+    "src/main.ts": "e35668596ad93322af23122454a7c0781799194923142ab209f84a3c8c4346d9"
+  },
+  "host": "F04d 988a9197bea539612819978361481d5491110c4b",
+  "dry": "928ce5750be753d9886bc13ffe125608511c950004550ea55b5514970ea1b080",
+  "f02": "f236ca4a67662e64a5057cbcf65d262c5f536817cc6501b1ecb51dbb3f6b2cb0",
+  "paired": "47f1c86bd5605bd794e6134624a39ff098246f1a4c58fb667ef2e914a176e75b",
+  "unchangedTributary": "9c1a2a5958ae16d94edef1b4f7cbd4432a4f4441c9950f48fad4dc792d32781a",
+  "key": "05f3667fc89c521396fcf5c731682adc222ecb340199fa4df7a42a099123bf58",
+  "scope": "static S4 + actual mounted trough. No W11 step, no flow credit or terrain writes.",
+  "admission": "HOLD",
+  "android": "NOT RUN",
+  "w11Integration": "NOT RUN",
+  "chromium": "158.0.8127.0",
+  "real": {
+    "samples": [
+      {
+        "schema": "forge-rural-gravity/1",
+        "status": "HOLD",
+        "mode": "S4_PARAMETRIC_NO_TRANSFER",
+        "time_s": 0,
+        "source": "creekwind-brook",
+        "receiving": "ravine",
+        "channel": "creekwind/cw-crop-trough/reach",
+        "head_m": {
+          "highest": 16,
+          "lowest": 0,
+          "maxSampleLossless": 16.066586878229295,
+          "invert": 19.26486294882596,
+          "outletBed": 19.25666305132404
+        },
+        "deficits": {
+          "freeSurface_m": 3.264862948825961,
+          "idealSampleHead_m": 3.198276070596666
+        },
+        "nearestSampleXZ_m": 53.474242447186455,
+        "beds": [
+          {
+            "id": "creekwind/cw-crop-plot-north/hydrology_inlet",
+            "horizontalGap_m": 2.2494893866151813,
+            "sensorAboveOutletBed_m": 0.07859094867595928,
+            "waterId": null
+          },
+          {
+            "id": "creekwind/cw-crop-plot-south/hydrology_inlet",
+            "horizontalGap_m": 3.078170209223382,
+            "sensorAboveOutletBed_m": 0.06273294867596135,
+            "waterId": null
+          }
+        ],
+        "samples": 245,
+        "nodes": [
+          {
+            "id": "creekwind-brook",
+            "x": 358,
+            "z": 76,
+            "water_m": 16,
+            "bed_m": 14.6,
+            "speed_mps": 1.1429936792733213
+          },
+          {
+            "id": "creekwind-brook",
+            "x": 334,
+            "z": 64,
+            "water_m": 14.9,
+            "bed_m": 13.4,
+            "speed_mps": 1.2130576813629272
+          },
+          {
+            "id": "creekwind-brook",
+            "x": 312,
+            "z": 54,
+            "water_m": 13.8,
+            "bed_m": 12.15,
+            "speed_mps": 1.3279601512810921
+          },
+          {
+            "id": "creekwind-brook",
+            "x": 286,
+            "z": 33,
+            "water_m": 5.6,
+            "bed_m": 3.65,
+            "speed_mps": 1.9875567487889256
+          },
+          {
+            "id": "creekwind-brook",
+            "x": 273,
+            "z": 20,
+            "water_m": 2,
+            "bed_m": -0.15,
+            "speed_mps": 1.8416202513719404
+          },
+          {
+            "id": "creekwind-brook",
+            "x": 260,
+            "z": 15.85,
+            "water_m": 0.1,
+            "bed_m": -2.2748000000000004,
+            "speed_mps": 1.4557532470243686
+          },
+          {
+            "id": "ravine",
+            "x": 256,
+            "z": 15.301,
+            "water_m": 0,
+            "bed_m": -2.45,
+            "speed_mps": 1.16
+          }
+        ],
+        "minDepth_m": 1.4000000000000004,
+        "maxDatumError_m": 7.105427357601002e-15,
+        "inletColumn": null,
+        "outletColumn": null,
+        "reasons": [
+          "NO_FREE_SURFACE_HEAD",
+          "NO_SAMPLED_HEAD_EVEN_LOSSLESS",
+          "NO_DIRECT_INLET",
+          "DISTRIBUTOR_REQUIRED"
+        ]
+      },
+      {
+        "schema": "forge-rural-gravity/1",
+        "status": "HOLD",
+        "mode": "S4_PARAMETRIC_NO_TRANSFER",
+        "time_s": 5.25,
+        "source": "creekwind-brook",
+        "receiving": "ravine",
+        "channel": "creekwind/cw-crop-trough/reach",
+        "head_m": {
+          "highest": 16,
+          "lowest": 0,
+          "maxSampleLossless": 16.066586878229295,
+          "invert": 19.26486294882596,
+          "outletBed": 19.25666305132404
+        },
+        "deficits": {
+          "freeSurface_m": 3.264862948825961,
+          "idealSampleHead_m": 3.198276070596666
+        },
+        "nearestSampleXZ_m": 53.474242447186455,
+        "beds": [
+          {
+            "id": "creekwind/cw-crop-plot-north/hydrology_inlet",
+            "horizontalGap_m": 2.2494893866151813,
+            "sensorAboveOutletBed_m": 0.07859094867595928,
+            "waterId": null
+          },
+          {
+            "id": "creekwind/cw-crop-plot-south/hydrology_inlet",
+            "horizontalGap_m": 3.078170209223382,
+            "sensorAboveOutletBed_m": 0.06273294867596135,
+            "waterId": null
+          }
+        ],
+        "samples": 245,
+        "nodes": [
+          {
+            "id": "creekwind-brook",
+            "x": 358,
+            "z": 76,
+            "water_m": 16,
+            "bed_m": 14.6,
+            "speed_mps": 1.1429936792733213
+          },
+          {
+            "id": "creekwind-brook",
+            "x": 334,
+            "z": 64,
+            "water_m": 14.9,
+            "bed_m": 13.4,
+            "speed_mps": 1.2130576813629272
+          },
+          {
+            "id": "creekwind-brook",
+            "x": 312,
+            "z": 54,
+            "water_m": 13.8,
+            "bed_m": 12.15,
+            "speed_mps": 1.3279601512810921
+          },
+          {
+            "id": "creekwind-brook",
+            "x": 286,
+            "z": 33,
+            "water_m": 5.6,
+            "bed_m": 3.65,
+            "speed_mps": 1.9875567487889256
+          },
+          {
+            "id": "creekwind-brook",
+            "x": 273,
+            "z": 20,
+            "water_m": 2,
+            "bed_m": -0.15,
+            "speed_mps": 1.8416202513719404
+          },
+          {
+            "id": "creekwind-brook",
+            "x": 260,
+            "z": 15.85,
+            "water_m": 0.1,
+            "bed_m": -2.2748000000000004,
+            "speed_mps": 1.4557532470243686
+          },
+          {
+            "id": "ravine",
+            "x": 256,
+            "z": 15.301,
+            "water_m": 0,
+            "bed_m": -2.45,
+            "speed_mps": 1.16
+          }
+        ],
+        "minDepth_m": 1.4000000000000004,
+        "maxDatumError_m": 7.105427357601002e-15,
+        "inletColumn": null,
+        "outletColumn": null,
+        "reasons": [
+          "NO_FREE_SURFACE_HEAD",
+          "NO_SAMPLED_HEAD_EVEN_LOSSLESS",
+          "NO_DIRECT_INLET",
+          "DISTRIBUTOR_REQUIRED"
+        ]
+      },
+      {
+        "schema": "forge-rural-gravity/1",
+        "status": "HOLD",
+        "mode": "S4_PARAMETRIC_NO_TRANSFER",
+        "time_s": 37.125,
+        "source": "creekwind-brook",
+        "receiving": "ravine",
+        "channel": "creekwind/cw-crop-trough/reach",
+        "head_m": {
+          "highest": 16,
+          "lowest": 0,
+          "maxSampleLossless": 16.066586878229295,
+          "invert": 19.26486294882596,
+          "outletBed": 19.25666305132404
+        },
+        "deficits": {
+          "freeSurface_m": 3.264862948825961,
+          "idealSampleHead_m": 3.198276070596666
+        },
+        "nearestSampleXZ_m": 53.474242447186455,
+        "beds": [
+          {
+            "id": "creekwind/cw-crop-plot-north/hydrology_inlet",
+            "horizontalGap_m": 2.2494893866151813,
+            "sensorAboveOutletBed_m": 0.07859094867595928,
+            "waterId": null
+          },
+          {
+            "id": "creekwind/cw-crop-plot-south/hydrology_inlet",
+            "horizontalGap_m": 3.078170209223382,
+            "sensorAboveOutletBed_m": 0.06273294867596135,
+            "waterId": null
+          }
+        ],
+        "samples": 245,
+        "nodes": [
+          {
+            "id": "creekwind-brook",
+            "x": 358,
+            "z": 76,
+            "water_m": 16,
+            "bed_m": 14.6,
+            "speed_mps": 1.1429936792733213
+          },
+          {
+            "id": "creekwind-brook",
+            "x": 334,
+            "z": 64,
+            "water_m": 14.9,
+            "bed_m": 13.4,
+            "speed_mps": 1.2130576813629272
+          },
+          {
+            "id": "creekwind-brook",
+            "x": 312,
+            "z": 54,
+            "water_m": 13.8,
+            "bed_m": 12.15,
+            "speed_mps": 1.3279601512810921
+          },
+          {
+            "id": "creekwind-brook",
+            "x": 286,
+            "z": 33,
+            "water_m": 5.6,
+            "bed_m": 3.65,
+            "speed_mps": 1.9875567487889256
+          },
+          {
+            "id": "creekwind-brook",
+            "x": 273,
+            "z": 20,
+            "water_m": 2,
+            "bed_m": -0.15,
+            "speed_mps": 1.8416202513719404
+          },
+          {
+            "id": "creekwind-brook",
+            "x": 260,
+            "z": 15.85,
+            "water_m": 0.1,
+            "bed_m": -2.2748000000000004,
+            "speed_mps": 1.4557532470243686
+          },
+          {
+            "id": "ravine",
+            "x": 256,
+            "z": 15.301,
+            "water_m": 0,
+            "bed_m": -2.45,
+            "speed_mps": 1.16
+          }
+        ],
+        "minDepth_m": 1.4000000000000004,
+        "maxDatumError_m": 7.105427357601002e-15,
+        "inletColumn": null,
+        "outletColumn": null,
+        "reasons": [
+          "NO_FREE_SURFACE_HEAD",
+          "NO_SAMPLED_HEAD_EVEN_LOSSLESS",
+          "NO_DIRECT_INLET",
+          "DISTRIBUTOR_REQUIRED"
+        ]
+      }
+    ],
+    "section": {
+      "schema": "forge-rural-section/1",
+      "id": "creekwind/cw-crop-trough/reach",
+      "section": {
+        "bottomWidth_m": 0.33,
+        "sideSlope": 0,
+        "bankfullDepth_m": 0.16000199998750014
+      },
+      "inlet": {
+        "id": "creekwind/cw-crop-trough/hydrology_inlet",
+        "invert_m": [
+          311.0342459939285,
+          19.26486294882596,
+          112.30309692917695
+        ],
+        "sensor_m": [
+          311.0343,
+          19.324862,
+          112.303392
+        ]
+      },
+      "outlet": {
+        "id": "creekwind/cw-crop-trough/hydrology_outlet",
+        "invert_m": [
+          311.32761443229265,
+          19.25666305132404,
+          113.91662341518601
+        ],
+        "sensor_m": [
+          311.327668,
+          19.316662,
+          113.916919
+        ]
+      },
+      "length_m": 1.6399795003843745,
+      "drop_m": 0.008199897501921072,
+      "grade": 0.004999999999999512,
+      "status": "SHADOW_ONLY",
+      "supports": 4
+    },
+    "gravity": 9.81,
+    "same": true,
+    "home": "windstars.base.network.creekwind",
+    "bed": {
+      "dryPoints": 31,
+      "maxError_m": 0.0000016808509826771179
+    },
+    "guard": true
+  },
+  "synthetic": {
+    "negative": [
+      "uphill",
+      "corrupt grade",
+      "port swap",
+      "duplicate bed",
+      "world gravity",
+      "dry",
+      "other body",
+      "lower layer",
+      "level mismatch",
+      "NaN"
+    ],
+    "positive": "ROUTE_PROOF_REQUIRED",
+    "disconnected": [
+      "DISTRIBUTOR_REQUIRED"
+    ]
+  }
+}
