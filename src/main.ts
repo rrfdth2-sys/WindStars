@@ -19,6 +19,7 @@ import { WorldCore, type Point } from "./world/world";
 import { SaveBook, legacyView, record, SITE_IDS, STAR_IDS } from "./core/save";
 import { manage } from "./core/manage";
 import { actionHaptics, android, output } from "./core/files";
+import { showInstalledBuild } from "./core/installed-build";
 import { peaks } from "./peaks";
 import { undergrowth } from "./eco";
 import { batch } from "./batch";
@@ -610,6 +611,7 @@ async function boot() {
     el("layerNav").hidden = el("wayControls").hidden = true;
     dialog.classList.remove("way-dialog");
     el("title").textContent = "世界设置";
+    void showInstalledBuild(el("installed-build"));
     input("sun").value = String(hour);
     dialog.showModal();
   }
