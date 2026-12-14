@@ -12,6 +12,7 @@ const output = (file, data) => writeFileSync(file, fmt(data), { flag: "wx" });
 const help = `npm run forge -- <command>
   inspect                           current immutable base survey
   cave                                     show reusable cave presets\n  cave base-project.json study.json output.json  append isolated cave overlay\n  water [water-plan.json|project.json]   S4 survey; editor preview only
+  rural-stage source.zip placements.json review-id  V01-G offline candidates only (HOLD)
   assets [query.json]               Chinese / structured asset filter
   select query.json                 deterministic approved selection
   new area.json output.json         create region from {id,title,bounds,start}
@@ -37,6 +38,14 @@ export async function run([command, ...args]) {
     args.includes("--help")
   ) {
     console.log(help);
+    return;
+  }
+  if (command === "rural-stage") {
+    if (args.length !== 3) throw Error("rural-stage requires source ZIP, placements, review id");
+    const { execFileSync } = await import("node:child_process");
+    const { fileURLToPath } = await import("node:url");
+    const script = fileURLToPath(new URL("./forge-rural.py", import.meta.url));
+    execFileSync("python3", ["-I", "-B", script, ...args], { stdio: "inherit" });
     return;
   }
   const argLimit = { water: 1, generate: 2, trial: 3, build: 2, export: 3, pack: 2 };

@@ -1,0 +1,145 @@
+"""Exercise the real Forge entrypoint, including bad archive, input and cache cases."""
+import copy
+import hashlib
+from importlib.metadata import version
+import json
+from pathlib import Path
+import shutil
+import struct
+import subprocess
+import sys
+import tempfile
+
+ROOT = Path(__file__).resolve().parents[1]
+ZIP = Path(sys.argv[1]).resolve()
+FIX = json.loads((ROOT/"studio/examples/rural-pair.json").read_bytes())
+sha = lambda b: hashlib.sha256(b).hexdigest()
+
+
+def require(x, msg):
+    if not x:
+        raise AssertionError(msg)
+
+
+def tree(folder):
+    return {f.relative_to(folder): (sha(f.read_bytes()), f.stat().st_mtime_ns)
+            for f in folder.rglob("*") if f.is_file()}
+
+
+def suite(game):
+    # Use isolated fixtures for destructive negatives. Never touch an existing review.
+    (game / "tools").mkdir()
+    tracked = {}
+    for name in ("tools/forge.mjs", "tools/forge-loader.mjs", "tools/forge-rural.py", "package.json"):
+        shutil.copyfile(ROOT/name, game/name)
+        tracked[name] = sha((game/name).read_bytes())
+    cache = game / ".studio-build/v01g"
+    job = game / "in.json"
+    good, bad = [], []
+
+    def run(label, obj=FIX, expect="", review="pair", archive=ZIP):
+        job.write_text(obj if isinstance(obj, str) else json.dumps(obj))
+        before = tree(cache)
+        result = subprocess.run(["npm","run","--silent","forge","--","rural-stage",
+                                 str(archive), str(job), review],
+                                cwd=game, capture_output=True, text=True)
+        if expect:
+            require(result.returncode != 0 and expect in result.stderr, (label, result.stderr[:500]))
+            require(before == tree(cache), label + ": failed job changed the cache")
+            bad.append(label)
+            return
+        require(result.returncode == 0, result.stderr)
+        r = json.loads(result.stdout)
+        payload = (game / r["receipt"]).read_bytes()
+        require(sha(payload) == r["sha256"] and not r["admitted"], label)
+        good.append(label)
+        return r, json.loads(payload)
+
+    first, batch = run("cold-pair")
+    a, b = batch["instances"]
+    m, = batch["models"].values()
+    require(first["generated"] == 1 and a["modelId"] == b["modelId"] == m["id"], "model reuse")
+    require(m["upstreamId"] == "ws_v01g_farm_plot_w320x240x22_mat_s101_e27b6acc", "source ID")
+    require(batch["state"] == "HOLD" and not m["approved"], "no admissions")
+    require(not (a["anchors"].keys() & b["anchors"].keys()), "namespace clash")
+    require("hydrology_ref_pos" not in str(m) and "hydrology_pos" not in str(m), "nonlocal model")
+    def inlet(x):
+        return x["anchors"][x["instanceId"] + "/hydrology_inlet"]
+    require(inlet(a)["at"] == [9,2.132,1.6] and inlet(b)["at"] == [-10.6,5.132,0], "world pose")
+    require(inlet(a)["hydrologyRefWorld"] == [1,2,3] and inlet(b)["hydrologyRefWorld"] == [4,5,6],
+            "reference overwrite")
+    for info in m["lods"].values():
+        raw = (cache/"objects"/(info["sha256"]+".glb")).read_bytes()
+        n = struct.unpack_from("<I", raw, 12)[0]
+        doc = json.loads(raw[20:20+n])
+        require(sha(raw) == info["sha256"] and "extras" not in doc["scenes"][0]
+                and b"hydrology" not in raw and b"interaction_anchors" not in raw, "embedded state")
+        for image in doc.get("images", []):
+            file = (cache/"objects"/image["uri"]).resolve()
+            require(file.parent == cache/"textures" and sha(file.read_bytes()) == file.stem, "PNG closure")
+    before = tree(cache)
+    for label, data in (("warm-no-write", FIX), ("reverse-order", {**FIX,"placements": FIX["placements"][::-1]})):
+        r, other = run(label, data)
+        require(r["generated"] == 0 and r["reused"] == 1 and r["sha256"] == first["sha256"]
+                and other == batch and before == tree(cache), "non-idempotent warm run")
+    moved = copy.deepcopy(FIX)
+    row = moved["placements"][0]
+    row["position"][0] += 10
+    row["params"]["hydrology_pos"] = [0,0,0]
+    report, after = run("move-one-explicit-origin", moved)
+    east, west = after["instances"]
+    require(report["generated"] == 0 and after["models"] == batch["models"] and west == b and
+            east["instanceId"] == a["instanceId"] and inlet(east)["at"][0] == 19 and
+            inlet(east)["hydrologyRefWorld"] == [0,0,0], "sibling or stable id changed")
+    del row["params"]["hydrology_pos"]
+    _, unbound = run("absent-is-not-zero", {**moved, "placements":[row]})
+    require("hydrologyRefWorld" not in inlet(unbound["instances"][0]), "implicit zero binding")
+    _, removed = run("remove-one", {**FIX,"placements":[FIX["placements"][1]]})
+    require(removed["instances"] == [b] and first["sha256"] == sha((game/first["receipt"]).read_bytes()),
+            "stale ports or mutable snapshot")
+    row["params"]["slope_deg"] = 3
+    change, variant = run("changed-geometry", moved)
+    require(change["generated"] == change["reused"] == 1 and len(variant["models"]) == 2,
+            "variant not isolated")
+    _, clear = run("empty-snapshot", {**FIX,"placements":[]})
+    require(not clear["instances"] and not clear["models"], "stale binding")
+
+    def reject(label, text, **fields):
+        data = copy.deepcopy(FIX)
+        data["placements"][0].update(fields)
+        run(label, data, expect=text)
+    reject("duplicate-instance", "duplicate instanceId", instanceId=b["instanceId"])
+    for name, key in (("bare","plot"), ("empty",""), ("foreign","other/plot"),
+                      ("nested","creekwind/a/b"), ("traversal","creekwind/..")):
+        reject(name, "expected qualified", instanceId=key)
+    reject("nonfinite", "Out of range", position=[0,float("nan"),0])
+    reject("unknown-inlet", "no hydrology inlet", params={"asset_type":"fence_gate","hydrology_pos":[0,0,0]})
+    reject("bad-vector", "no hydrology inlet", params={"asset_type":"farm_plot","hydrology_pos":[0,0]})
+    reject("height-conflict", "conflicting world heights", params={"asset_type":"farm_plot","terrain_height":1})
+    reject("forged-model-id", "placement keys", modelId="bad")
+    reject("out-of-schema", "less than", params={"asset_type":"farm_plot","width":0})
+    run("duplicate-json", '{"district":"x","district":"y"}', expect="duplicate JSON key")
+    run("unsafe-review", review="../src", expect="invalid rural review")
+    altered = game / "altered.zip"
+    original = ZIP.read_bytes()
+    altered.write_bytes(original[:-1]+bytes([original[-1]^1]))
+    run("bad-source", archive=altered, expect="unreviewed ZIP")
+    tex = cache / "textures" / (m["lods"]["lod0"]["textures"][0] + ".png")
+    tex.write_bytes(b"damaged")
+    run("damaged-texture", expect="damaged texture")
+    glb = cache / "objects" / (m["lods"]["col"]["sha256"] + ".glb")
+    glb.write_bytes(b"damaged")
+    run("damaged-hull", expect="damaged GLB")
+    return {"suite":"forge rural-stage", "sources":tracked, "archive":sha(original),
+            "environment":{"python":sys.version.split()[0], "node":subprocess.check_output(
+                ["node","-v"], text=True).strip(), **{k:version(k) for k in ("Pillow","numpy","jsonschema")}},
+            "status":"PASS (offline only)", "positive":good,"negative":bad,
+            "pair": {"models":1, "instances":2, "snapshot":first["sha256"],
+                     "ports":[inlet(a),inlet(b)],"blobs":len({x["sha256"] for x in m["lods"].values()}),
+                     "triangles":{k:v["triangles"] for k,v in m["lods"].items()}},
+            "productionAdmissions":0,"host":"NOT RUN","android":"NOT RUN"}
+
+
+if __name__ == "__main__":
+    with tempfile.TemporaryDirectory(dir=ROOT, prefix=".rural-tests-") as tmp:
+        print(json.dumps(suite(Path(tmp)), ensure_ascii=False, indent=2))

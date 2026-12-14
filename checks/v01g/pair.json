@@ -1,0 +1,99 @@
+{
+  "suite": "forge rural-stage",
+  "sources": {
+    "tools/forge.mjs": "2cd910d3b53b0e59ccac876217118209da8208fa46290f621abdeaba4db05425",
+    "tools/forge-loader.mjs": "f417d6b5a413a858250a543d8dec2a4cb0b3e464573cc0fc040c0d480ccf2b79",
+    "tools/forge-rural.py": "840bce0b607e04458ae0ae10ddb1cf8fc119dd4c9a9b5298638fb6e248d1d69e",
+    "package.json": "6e445131e21f4ee77d5b7248895d00e940449416bea816b7f57504aad979c23d"
+  },
+  "archive": "620f135b59fa9f922b4c76920ef5b67434751158947838cda4a83866a3bc5f8e",
+  "environment": {
+    "python": "3.12.16",
+    "node": "v24.24.0",
+    "Pillow": "13.0.0",
+    "numpy": "2.3.5",
+    "jsonschema": "4.26.0"
+  },
+  "status": "PASS (offline only)",
+  "positive": [
+    "cold-pair",
+    "warm-no-write",
+    "reverse-order",
+    "move-one-explicit-origin",
+    "absent-is-not-zero",
+    "remove-one",
+    "changed-geometry",
+    "empty-snapshot"
+  ],
+  "negative": [
+    "duplicate-instance",
+    "bare",
+    "empty",
+    "foreign",
+    "nested",
+    "traversal",
+    "nonfinite",
+    "unknown-inlet",
+    "bad-vector",
+    "height-conflict",
+    "forged-model-id",
+    "out-of-schema",
+    "duplicate-json",
+    "unsafe-review",
+    "bad-source",
+    "damaged-texture",
+    "damaged-hull"
+  ],
+  "pair": {
+    "models": 1,
+    "instances": 2,
+    "snapshot": "dcf92248574b2d04604d04f291ef097010293c1158fc57025f49c2fcf38af156",
+    "ports": [
+      {
+        "at": [
+          9.0,
+          2.132,
+          1.6
+        ],
+        "axis": [
+          -0.0,
+          0.0,
+          1.0
+        ],
+        "hydrologyRefWorld": [
+          1,
+          2,
+          3
+        ],
+        "kind": "hydrology_inlet"
+      },
+      {
+        "at": [
+          -10.6,
+          5.132,
+          0.0
+        ],
+        "axis": [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        "hydrologyRefWorld": [
+          4,
+          5,
+          6
+        ],
+        "kind": "hydrology_inlet"
+      }
+    ],
+    "blobs": 2,
+    "triangles": {
+      "col": 12,
+      "lod0": 108,
+      "lod1": 108
+    }
+  },
+  "productionAdmissions": 0,
+  "host": "NOT RUN",
+  "android": "NOT RUN"
+}
