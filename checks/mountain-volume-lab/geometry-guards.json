@@ -1,0 +1,94 @@
+{
+  "scope": "isolated fixture static-only",
+  "grade": [
+    {
+      "id": "vol-west",
+      "maxGrade": 0
+    },
+    {
+      "id": "vol-wood",
+      "maxGrade": 0.03592100246830085
+    },
+    {
+      "id": "vol-switchback",
+      "maxGrade": 0.03501789324339412
+    }
+  ],
+  "compileFindings": [
+    {
+      "level": "warning",
+      "item": "vol-switchback",
+      "code": "CROSS_SLOPE",
+      "msg": "路侧高差较大，请复查横坡",
+      "at": [
+        159.92930911565793,
+        8.018,
+        183.69085047330407,
+        "L0"
+      ]
+    },
+    {
+      "code": "RAPIER_REQUIRED",
+      "item": "mountain-volume-lab",
+      "msg": "地表按同一米格生成，仍须在游戏检查碰撞、交界与旧存档",
+      "at": [
+        110,
+        8.055,
+        196,
+        "L0"
+      ],
+      "level": "warning"
+    }
+  ],
+  "hold": [
+    {
+      "patch": "portal-4.4",
+      "error": "Error: 听水坡口 · 通道宽度使用偶数米"
+    },
+    {
+      "patch": "ramp-steep",
+      "error": "Error: 两层廊道 · 通道需沿网格轴向，坡度不超过 58%"
+    },
+    {
+      "patch": "switchback-acute",
+      "findings": [
+        {
+          "level": "warning",
+          "item": "vol-switchback",
+          "code": "CROSS_SLOPE",
+          "msg": "路侧高差较大，请复查横坡",
+          "at": [
+            159.91060138963434,
+            8.015,
+            183.5323274670671,
+            "L0"
+          ]
+        },
+        {
+          "level": "error",
+          "item": "vol-switchback",
+          "code": "BEND",
+          "msg": "弯道内缘折返，减小宽度或曲率",
+          "at": [
+            162.065,
+            8.055,
+            180.071,
+            "L0"
+          ]
+        },
+        {
+          "code": "RAPIER_REQUIRED",
+          "item": "mountain-volume-lab",
+          "msg": "地表按同一米格生成，仍须在游戏检查碰撞、交界与旧存档",
+          "at": [
+            110,
+            8.055,
+            196,
+            "L0"
+          ],
+          "level": "warning"
+        }
+      ]
+    }
+  ]
+}
