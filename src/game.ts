@@ -147,12 +147,15 @@ export class Adventure {
     this.chain=this.combo=0;
     this.focus = 0;
     this.action = "idle";
+    this.wingPlunge = false;
     this.queue = [];
     this.air = this.glide = this.fly = this.climb = this.swim = false;
     this.energy = 1;
     this.wing = 1;
   }
+  private wingPlunge = false;
   play(name: string, duration: number) {
+    if (name !== "plunge" && name !== "plungeLand") this.wingPlunge = false;
     this.action = name;
     this.left = duration;
   }
@@ -164,9 +167,37 @@ export class Adventure {
     this.chargeGround = false;
     this.queue = this.queue.filter(r => !slashRequest(r.code));
   }
-  private swordBlocked() {
-    return this.fly || this.swim || this.climb || this.lift ||
+  private swordUnsafe(allowUpdraft = false) {
+    return this.swim || this.climb || this.lift && !allowUpdraft ||
       this.phys.carriers.some(c => c.aboard(this.p) || c.supported(this.p));
+  }
+  private swordBlocked() {
+    return this.fly || this.swordUnsafe(this.wingPlunge && this.left > 0);
+  }
+  private minimumPlungeClearance() {
+    const {x,y,z} = this.p;
+    return this.phys.ray(new V(x,y+.25,z),new V(0,-1,0),.84) >= .83;
+  }
+  private startWingPlunge() {
+    const water = pool(this.p, this.time);
+    if (this.swordUnsafe(true) || water && this.p.y <= water.surfaceY + .12 ||
+        this.left > .115 && /slash|frost|dodge|heavy|plunge|hit|wind/.test(this.action) ||
+        !this.minimumPlungeClearance()) return;
+    this.cancelSword();
+    if (this.fly) this.endFlight();
+    this.glide = this.liftGlide = false;
+    this.traversal.reset();
+    this.traversalAnim = undefined;
+    this.air = true;
+    this.burst = 0;
+    this.v.x *= .25;
+    this.v.z *= .25;
+    this.v.y = Math.min(this.v.y, -15.5);
+    this.yaw = Math.atan2(-this.look.x, -this.look.z);
+    // The ordinary jump plunge keeps its existing short wind-up and timer.
+    // Flight can start much higher; keep the pose until the real landing, with a bounded timeout.
+    this.wingPlunge = true;
+    this.play("plunge", 6.5);
   }
   private cancelSword() {
     this.cancelSwordInput();
@@ -179,6 +210,11 @@ export class Adventure {
   press(code: string) {
     if (code === "attackCancel") {
       this.cancelSwordInput();
+      return;
+    }
+    if ((code === "down" || code === "slash") && (this.fly || this.air && this.glide)) {
+      // Begin on the input edge; pointer-up cannot arm a second strike.
+      this.startWingPlunge();
       return;
     }
     if (code === "down") {
@@ -323,7 +359,7 @@ export class Adventure {
         // converted into a delayed dive. The ray is a minimum clearance check,
         // not the landing signal; only the existing capsule solver can land.
         if (code === "heavy" || this.v.y > -.75 || this.glide ||
-            this.phys.ray(new V(p.x,p.y+.25,p.z),new V(0,-1,0),.84) < .83) return true;
+            !this.minimumPlungeClearance()) return true;
         this.combo = this.chain = this.strike = 0;
         this.yaw = Math.atan2(-this.look.x, -this.look.z);
         this.play("plungePrep", .12);
@@ -527,6 +563,9 @@ export class Adventure {
       (this.mill > 0 && hypot(p.x + 18, p.z - 85) < 4.5 && p.y < 56);
     if (lift && !this.lift) this.toast("上升气流 · 展翼滑翔");
     this.lift = lift;
+    // Keep the environmental updraft cue, but never re-deploy wings or replace
+    // this intentional downward motion (and its landing recovery) with ascent.
+    const travelLift = lift && !(this.wingPlunge && this.left > 0);
     const sprint = run && this.energy > 0.02 && dir.lengthSq() > 0.03;
     this.energy = clamp(
       this.energy +
@@ -546,13 +585,13 @@ export class Adventure {
       this.wing = clamp(this.wing - h * 0.054);
       if (this.wing === 0 || p.y > 145) this.endFlight();
     }
-    if (lift && !this.fly) this.liftGlide = true;
-    if (!this.glide && !lift) this.liftGlide = false;
+    if (travelLift && !this.fly) this.liftGlide = true;
+    if (!this.glide && !travelLift) this.liftGlide = false;
     // Scripted lift route and ability impulses retain the established behavior.
     const special = frost || this.burst > 0 || (this.left > 0 && /^(hit|plunge(?:Prep)?|jump)$/.test(this.action));
     // A submerged actor takes exactly one Traversal swim step, even if an
     // action is still animating. A deliberate surface jump is excluded above.
-    const mode: Mode = this.swim ? "swim" : special ? "ground" : this.fly ? "fly" : lift || this.liftGlide || this.climb ? "ground" : this.glide && this.air ? "glide" : "ground";
+    const mode: Mode = this.swim ? "swim" : special ? "ground" : this.fly ? "fly" : travelLift || this.liftGlide || this.climb ? "ground" : this.glide && this.air ? "glide" : "ground";
     let command: ReturnType<Traversal["step"]> | undefined;
     if (mode !== "ground") {
       if (this.traversal.mode === "ground") this.traversal.observe(v, this.phys.grounded);
@@ -601,7 +640,7 @@ export class Adventure {
       this.fx.emit(p, 0x7dfcff, 2, 4);
     } else if (this.fly) {
       v.y += ((up ? 11 : run ? -17 : 0) - v.y) * h * 4;
-    } else if (lift) {
+    } else if (travelLift) {
       this.glide = true;
       v.y = 13;
     } else if (this.climb) v.y = 3.28;
