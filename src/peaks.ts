@@ -1,5 +1,34 @@
 import * as T from "three";
 import { height, sin, cos, PI, clamp } from "./land";
+import { exteriors } from "./cartography/active";
+import type { Exterior } from "./cartography/exterior";
+
+// Project only the participating angular sector. A radial lower bound is
+// enough to hold every band outside the playable silhouette (including
+// adjacent sample triangles); unrelated B24 sectors keep their exact radii.
+export function horizonOffset(a: number, areas: readonly Exterior[]) {
+  const sx = sin(a),
+    sz = cos(a);
+  let shift = 0;
+  for (const { ring } of areas) {
+    let reach = 0,
+      left = Infinity,
+      right = -Infinity;
+    for (const [x, z] of ring) {
+      const across = x * sz - z * sx;
+      left = Math.min(left, across);
+      right = Math.max(right, across);
+      reach = Math.max(reach, x * sx + z * sz);
+    }
+    const beyond = Math.max(0, left, -right);
+    // Full clearance at and slightly beyond the outline. Ease back into
+    // unchanged vistas over 60m of sideways travel. First-band minimum:
+    // r = 366 - 34 - 16 - 7 - 90 = 219m. Apply the same delta to all bands.
+    const f = clamp((beyond - 12) / 60);
+    shift = Math.max(shift, (reach + 12 - 219) * (1 - f * f * (3 - 2 * f)));
+  }
+  return shift;
+}
 // Silhouette ridges with independent erosion frequencies. Far terrain is not playable.
 export function peaks(scene: T.Scene) {
   const range = [];
@@ -10,7 +39,8 @@ export function peaks(scene: T.Scene) {
       n = 640;
     for (let i = 0; i <= n; i++) {
       let a = (i * 2 * PI) / n,
-        f = a + band * 1.121;
+        f = a + band * 1.121,
+        offset = exteriors.length ? horizonOffset(a, exteriors) : 0;
       let h =
         40 +
         band * 28 +
@@ -33,7 +63,7 @@ export function peaks(scene: T.Scene) {
           -24 +
           (top + 24) * t +
           sin(PI * t) * (6 * sin(27 * f + 4 * t) + 4 * cos(52 * f - 6 * t));
-        p.push(r * sin(a), y, r * cos(a));
+        p.push((r + offset) * sin(a), y, (r + offset) * cos(a));
         const tint = new T.Color(0x315581).lerp(
           new T.Color(0x83bdb1),
           0.19 + 0.17 * cos(11 * f) + 0.15 * cos(34 * f),
@@ -57,6 +87,7 @@ export function peaks(scene: T.Scene) {
       g,
       new T.MeshLambertMaterial({ side: T.DoubleSide, vertexColors: true }),
     );
+    if (exteriors.length) m.name = "forge-horizon:" + band;
     scene.add(m);
     range.push(m);
   }
