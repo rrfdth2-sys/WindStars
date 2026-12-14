@@ -1,0 +1,37 @@
+diff --git a/studio/forge/compile.ts b/studio/forge/compile.ts
+--- a/studio/forge/compile.ts
++++ b/studio/forge/compile.ts
+@@ -170,1 +170,33 @@
+ export const compile = compiler();
++
++/** Isolated authoring receipt only. No changes to District, protocol or placement. */
++export function compileRailAuthoringProbe(input: unknown, rail: unknown, enabled = false) {
++  if (enabled !== true) throw Error("RAIL_LAB_OPT_IN_REQUIRED");
++  const fail = () => { throw Error("RAIL_LAB_INVALID_CONTRACT"); };
++  const p = rail as {
++    scope: string; production: boolean; id: string;
++    pieces: { id: string; s0: number; s1: number; support: string }[];
++  };
++  const exactKeys = (o: object, keys: string[]) => Object.keys(o).sort().join() === keys.sort().join();
++  if (!p || typeof p !== "object" || !exactKeys(p, ["scope","production","id","pieces"]) ||
++      p.scope !== "lab-only" || p.production !== false || p.id !== "lab-a-transit-review" ||
++      !Array.isArray(p.pieces) || p.pieces.length !== 5) fail();
++  const base = compiler()(input);
++  const taken = new Set([
++    ...layout.features.map(f => f.id),
++    ...base.districts.flatMap(d => [d.id, ...d.features.map(f => f.id), ...d.structures.map(s => s.id), ...d.ways.map(w => w.id)]),
++  ]);
++  const port = (s: number, dir: -1 | 1) => ({
++    foundation: [0,0,s],
++    railhead: [0,.18,s],
++    outward: [0,0,dir],
++  });
++  const records = p.pieces.map((r, i) => {
++    if (!r || typeof r !== "object" || !exactKeys(r, ["id","s0","s1","support"]) ||
++        !/^lab-a-rail-r0[1-5]$/.test(r.id) || taken.has(r.id) ||
++        r.s0 !== i*8 || r.s1 !== (i+1)*8 || r.support !== "fixture-foundation-not-verified") fail();
++    taken.add(r.id);
++    return {id:r.id, enter:port(r.s0,-1), exit:port(r.s1,1), support:r.support};
++  });
++  return {base, review: {id:p.id, scope:p.scope, status:"HOLD_PHYSICAL", exportable:false, records}};
++}
