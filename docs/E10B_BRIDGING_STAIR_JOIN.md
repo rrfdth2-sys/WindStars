@@ -41,3 +41,7 @@ CHROMIUM=<chromium> node tests/e10b-bridging-stair-join.mjs <receipt-dir>
 - 抬高静态角色 JSON：`22a64fa1d42ace7c31fec9588b4265e3fe15039cdb2a3f7213cc18f2617ce711`
 
 下一断点：按既有 SHA 恢复一个 GLB，正常重跑 `... <receipt-dir> --guarded`、低位 `--guarded --floor-control`、负控 `--guarded-auto-climb --floor-control`（预期断言失败但产生记录）；每轮结束即单独保存数据。无护边基线和此前接缝回执已在本分支，不重导素材。尚未测试真实地形贴合、外侧横坡、桥或 Android，无批准/发布/正式地图操作。
+
+## 恢复可写工作区后的精确复跑
+
+清洁检出 `e992fac`，从已核验的原包重制相同 SHA 的单个木阶 GLB，不运行导入器，启动原 Chromium/Rapier 宿主。静态防误爬的可见护边复玩 **14/14**（10 直线、4 斜向，1,773 个 60 Hz 移动步），零离地、零攀爬、最大阶中横偏 0.5551 m，接缝 410/410 有承托，30 cm 缺口负例每线检出。[原始回执](../checks/e10b/bridging/actual-stair-join-guarded-replay-e992fac.json) 已归档于 `04dafcc`；原掉线前文件仍不可用，但这份独立等源回执是已持久化实测。样板在隔离试验台，不是山坡落位、雨天、临崖地基或正式准入；无正式地图、注册表、主线或 APK 改动。
