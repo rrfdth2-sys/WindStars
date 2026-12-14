@@ -119,11 +119,11 @@ export function mountMinersLoopShoring(scene:T.Scene,shell:T.Mesh,phys:Physics,p
    }
    if(!isWestRaisedHeaderRecord(f)){bearing.push({id:f.id,sides});continue;}
    // Fit the actual header near the roof rather than span a deep void with infill.
-   const az=lip+.20, width=.218, crown=3.294, inset=.010, timberDepth=.356;
-   const count=Math.ceil(2*az/.075), rows:XYZ[][]=[];
+   const az=lip+.20, width=.218, crown=3.294, inset=.010, timberDepth=.356, headerOffset=.79;
+   const count=Math.ceil(2*az/.075), columns=4, slice=2*width/columns, rows:XYZ[][]=[];
    let maxDelta=0,minDepth=Infinity,maxDepth=0,maxFit=0;
    const measure=(a:number,u:number)=>{
-    const q=hit(point(u,a,3.54),wheelup,2.9,n=>n.y<-.25,"collar-roof");
+    const q=hit(point(u+headerOffset,a,3.54),wheelup,2.9,n=>n.y<-.25,"collar-roof");
     const d=q.at[1]-base-crown;
     need(d>.32&&d<2.65,"collar-envelope");
     maxDelta=Math.max(maxDelta,q.delta);minDepth=Math.min(minDepth,d);maxDepth=Math.max(maxDepth,d);
@@ -131,16 +131,16 @@ export function mountMinersLoopShoring(scene:T.Scene,shell:T.Mesh,phys:Physics,p
    };
    for(let i=0;i<=count;i++){
     const a=-az+2*az*i/count;
-    rows.push([-width,0,width].map(u=>measure(a,u)));
+    rows.push(Array.from({length:columns+1},(_,j)=>measure(a,-width+j*slice)));
    }
-   for(let i=0;i<count;i++)for(let j=0;j<2;j++){
-    const a=-az+2*az*(i+.5)/count,u=(j-.5)*width;
+   for(let i=0;i<count;i++)for(let j=0;j<columns;j++){
+    const a=-az+2*az*(i+.5)/count,u=-width+(j+.5)*slice;
     // Sample both triangle centroids, not just vertices that generated the mesh.
     for (const [dx,dz,verts] of [
      [-1/6,1/6,[rows[i][j],rows[i][j+1],rows[i+1][j+1]]],
      [1/6,-1/6,[rows[i][j],rows[i+1][j+1],rows[i+1][j]]],
     ] as const) {
-     const q=measure(a+dx*2*az/count,u+dz*width);
+     const q=measure(a+dx*2*az/count,u+dz*slice);
      const err=Math.abs(q[1]-(verts[0][1]+verts[1][1]+verts[2][1])/3-inset);
      maxFit=Math.max(maxFit,err);
     }
@@ -157,14 +157,14 @@ export function mountMinersLoopShoring(scene:T.Scene,shell:T.Mesh,phys:Physics,p
    const board=[0xa3724f,0xa97551,0xb5835a];
    for(let i=0;i<count;i++){
     const p=rows[i], q=rows[i+1];
-    for(let j=0;j<2;j++){
+    for(let j=0;j<columns;j++){
      const quad=[p[j],p[j+1],q[j+1],q[j]];
      patch(quad.map(roof),board[2],true);
      patch(quad.map(soffit),board[0],false);
     }
-    for(const j of [0,2])for(let z=0;z<board.length;z++){
+    for(const j of [0,columns])for(let z=0;z<board.length;z++){
      const Y=(k:XYZ,l:number)=>xy(k,k[1]+inset-timberDepth+timberDepth*l/board.length);
-     patch([Y(p[j],z),Y(q[j],z),Y(q[j],z+1),Y(p[j],z+1)],board[z],j===2);
+     patch([Y(p[j],z),Y(q[j],z),Y(q[j],z+1),Y(p[j],z+1)],board[z],j===columns);
     }
    }
    for(const i of [0,count])for(const j of [0,1]){
@@ -175,21 +175,21 @@ export function mountMinersLoopShoring(scene:T.Scene,shell:T.Mesh,phys:Physics,p
    // corbels and wall-backed foundations. The cheek goes under the heel
    // and stops before the central walking envelope.
    for(const side of [-1,1]){
-    const seat=side*(lip-.13), jambWidth=.207;
+    const seat=side*(lip+.071), jambWidth=.123;
     const corners=[[-.196,-jambWidth],[.196,-jambWidth],[.196,jambWidth],[-.196,jambWidth]];
     const lower=corners.map(([u,a])=>point(u,seat+a,2.495));
     const upper=corners.map(([u,a])=>{const q=measure(seat+a,u);return xy(q,q[1]+inset-timberDepth+.041);});
     add([...lower,...upper],0x956140,5.15);
     // Short upper knee, with both ends penetrating the other timber.
-    const kneeHalf=.122, end=[seat-side*.02,seat-side*.68], y=[3.11,measure(end[1],0)[1]-base-timberDepth+.025];
-    const lowerKnee=[[-kneeHalf,0],[kneeHalf,0],[kneeHalf,1],[-kneeHalf,1]].map(([u,i])=>point(u,end[i],y[i]-.10));
-    const upperKnee=[[-kneeHalf,0],[kneeHalf,0],[kneeHalf,1],[-kneeHalf,1]].map(([u,i])=>point(u,end[i],y[i]+.10));
+    const kneeHalf=.122, end=[seat-side*.02,seat-side*.68], y=[measure(seat,0)[1]-base-timberDepth-.62,measure(end[1],0)[1]-base-timberDepth+.025];
+    const lowerKnee=[[-kneeHalf,0],[kneeHalf,0],[kneeHalf,1],[-kneeHalf,1]].map(([u,i])=>point(u+headerOffset*(.75+.25*i),end[i],y[i]-.10));
+    const upperKnee=[[-kneeHalf,0],[kneeHalf,0],[kneeHalf,1],[-kneeHalf,1]].map(([u,i])=>point(u+headerOffset*(.75+.25*i),end[i],y[i]+.10));
     add([...lowerKnee,...upperKnee],0xa5704b,5.15);
    }
 
    for(const [i,side] of sides.entries()){
     const idx=i===0?[0,1]:[count-1,count];
-    side.roof=idx.flatMap(k=>[rows[k][0],rows[k][2]]);
+    side.roof=idx.flatMap(k=>[rows[k][0],rows[k][columns]]);
     side.roofDelta=maxDelta;
    }
    bearing.push({id:f.id,sides,profile:{span:2*az,stations:count+1,maxFitM:maxFit,minHeadroomM:crown+minDepth+inset-timberDepth,depthM:[timberDepth,timberDepth]}});
