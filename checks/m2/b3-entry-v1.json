@@ -1,0 +1,370 @@
+{
+  "schema": "m2.b3.entry.compare.v1",
+  "scope": "single forward branch entry with unchanged external drawbar and strict brake",
+  "baseSha256": "f0fb2754e543c2854dd81df1b0aafee818433524a3863631627dba7dd13fcc0a",
+  "candidateSha256": "eb29ba0f7b916e3bff6cabe435e4b96bbb2cf0c333a0def35c3ec10fa09be34b",
+  "baselineArchivedRawSha256": "4d4c0923a3154c6c9f2a63f8f9515c110e3a55bdb2a47fab76ff7d9639d43a73",
+  "comparisonPrivateRawSha256": "999b173f7ed2aad8b712437d41476f2209e52ddf519399cd0a4a2f959a341b0c",
+  "imageSha256": "725c076271a08ce08ef4003217b10292b5bad9e4b3c254e739899b58f21d9c59",
+  "sourceSha256": {
+    "m2-b3-entry.mjs": "05f38e35f07222da31e1eed73af200d74b5de4d6b9fdfbca41f44d7a6b4c320a",
+    "m2_b3_leadin.py": "3786d6810db5416fc7f803b029b775f03be329c9688e656e0199c6530443f4ab",
+    "m2-b3-roll.mjs": "bebf3f187b118e7ce73499992342bc1128a582e918be3f823d2c32b1e406f8ff",
+    "m2-native-rig.mjs": "7a765adaba9b39ac1a79792df58b3a9f6ccf04032ccb310d183cae3942756a4a",
+    "m2-b3-assembly.mjs": "bf97c0bfe518a35101e574c4463dddc5fe31e279b689e0ed95dabefcb2384aa3",
+    "m2-b3-stock.mjs": "043ea3b601d82c3aad273c13a4668d3db5e32d797dc7b7e8fa50731fa6f4e45f",
+    "m2-b3-shape-bound.mjs": "8970ef6f06f87039e85b61caf6a84380d83150dfa0935eae4c013831e70cc9b7",
+    "m01m2-seat-interlock.mjs": "a6500bc51d88db0eaca94a90997e265c70dd66392399b044315f896015c16763"
+  },
+  "gameStorageAndPlayerUnchanged": true,
+  "chromium": "158.0.8127.0",
+  "rapier": "0.17.3",
+  "three": "180",
+  "archivedReference": {
+    "observedFrames": 170,
+    "identicalPrefix": 108,
+    "positionDifferenceAtFirstTriggerM": 0.0000014300000001910007,
+    "matchedTriggerIncident": true,
+    "matchedWheelLossCounts": true
+  },
+  "baseline": {
+    "lost": {
+      "tick": 119,
+      "substep": 0,
+      "dir": 1,
+      "wheel": 2,
+      "reason": "NO_TREAD_REACTION",
+      "s": 4.77900839,
+      "projected": 4.77900839,
+      "speed": 1.48713237,
+      "vx": 1.48610437,
+      "lock": "branch",
+      "occupied": true,
+      "shaftNs": 0
+    },
+    "observedTicks": 173,
+    "range": {
+      "armedUntilM": 5.28,
+      "maxWheelX": 5.93809843,
+      "heelM": 6.95
+    },
+    "numbers": {
+      "massKg": 280,
+      "substeps": 6,
+      "filletM": 0.006,
+      "solverExtra": 12,
+      "pgs": 4,
+      "commandSpeedMps": 1.5
+    },
+    "stop": {
+      "x": 5.1416955,
+      "y": 0.79962862,
+      "z": 0.02872678,
+      "speedMps": 0.0004451,
+      "errorM": -9.10780884
+    },
+    "sameHardware": true,
+    "tripStop": {
+      "trigger": "NO_TREAD_REACTION",
+      "firstBrakeTick": 120,
+      "firstStillTick": 161,
+      "settledTicks": 12,
+      "secondsUntilBenchPaused": 0.89722222,
+      "held": true,
+      "protected": true,
+      "refusedThrow": true,
+      "signedTravelM": 0.36318277,
+      "maxSpeedAfterMps": 1.43289365,
+      "columns": [
+        "tick",
+        "actualForwardMps",
+        "requestedBrakeMps2",
+        "netN",
+        "speedMps",
+        "stationM",
+        "occupied"
+      ]
+    },
+    "deniedWhileOccupied": 138,
+    "benchTickMs": {
+      "p50": 13.5,
+      "p95": 24.5,
+      "max": 176.30000000074506
+    },
+    "offRail": [],
+    "wheels": [
+      {
+        "id": "rear-negativeZ",
+        "missingManifoldSubsteps": 0,
+        "zeroSubsteps": 0,
+        "noManifoldWitnesses": 0,
+        "firstZero": null,
+        "minFlangeGapM": 0.02386554,
+        "peakFlangeBeforeCut": null
+      },
+      {
+        "id": "rear-positiveZ",
+        "missingManifoldSubsteps": 0,
+        "zeroSubsteps": 0,
+        "noManifoldWitnesses": 0,
+        "firstZero": null,
+        "minFlangeGapM": 0.01592578,
+        "peakFlangeBeforeCut": null
+      },
+      {
+        "id": "front-negativeZ",
+        "missingManifoldSubsteps": 0,
+        "zeroSubsteps": 2,
+        "noManifoldWitnesses": 0,
+        "firstZero": {
+          "tick": 119,
+          "sub": 0,
+          "manifold": true,
+          "centerM": [
+            5.55965614,
+            -0.52668154
+          ],
+          "treadY": 0.34043565,
+          "vyMps": 0.04456144,
+          "bearing": {
+            "role": "stock_main:0",
+            "distanceM": 0.00038348,
+            "normalY": 0.99999875,
+            "topY": 0.18000022
+          },
+          "flange": {
+            "role": "switch_blade_str_side:4",
+            "distanceM": -0.00027795,
+            "normalY": 0.10678548
+          },
+          "shape": {
+            "axisAbsY": 0.00154823,
+            "highestSteelY": 0.18000001,
+            "lowestRimY": 0.18035224,
+            "minSeparationM": 0.00035223
+          }
+        },
+        "minFlangeGapM": -0.00052514,
+        "peakFlangeBeforeCut": {
+          "tick": 118,
+          "substep": 5,
+          "cartX": 4.77488232,
+          "wheelX": 5.55542755,
+          "treadNs": 0.71868678,
+          "wyMps": 0.25607207,
+          "flange": [
+            "switch_blade_str_side:4",
+            9.88145828,
+            -0.08517247,
+            0.10265204,
+            0.99106401,
+            -0.00052011
+          ]
+        }
+      },
+      {
+        "id": "front-positiveZ",
+        "missingManifoldSubsteps": 0,
+        "zeroSubsteps": 0,
+        "noManifoldWitnesses": 0,
+        "firstZero": null,
+        "minFlangeGapM": 0.01509284,
+        "peakFlangeBeforeCut": null
+      }
+    ],
+    "atArchiveFirstImpact": {
+      "cartXM": 4.77488232,
+      "frontNegativeZ": [
+        5.55542755,
+        0.34004733,
+        -0.52715456,
+        0.25607207,
+        1,
+        0.71868678,
+        [
+          [
+            "switch_blade_str_side:4",
+            9.88145828,
+            -0.08517247,
+            0.10265204,
+            0.99106401,
+            -0.00052011
+          ],
+          [
+            "switch_blade_str_side:3",
+            0.006013,
+            -0.00085562,
+            0.00123892,
+            0.99999881,
+            -0.00004859
+          ]
+        ]
+      ]
+    }
+  },
+  "candidate": {
+    "lost": {
+      "tick": 122,
+      "substep": 5,
+      "dir": 1,
+      "wheel": 2,
+      "reason": "NO_TREAD_REACTION",
+      "s": 4.87471294,
+      "projected": 4.87471294,
+      "speed": 1.49131197,
+      "vx": 1.48830962,
+      "lock": "branch",
+      "occupied": true,
+      "shaftNs": 0
+    },
+    "observedTicks": 183,
+    "range": {
+      "armedUntilM": 5.28,
+      "maxWheelX": 6.02508831,
+      "heelM": 6.95
+    },
+    "numbers": {
+      "massKg": 280,
+      "substeps": 6,
+      "filletM": 0.006,
+      "solverExtra": 12,
+      "pgs": 4,
+      "commandSpeedMps": 1.5
+    },
+    "stop": {
+      "x": 5.21916914,
+      "y": 0.79961914,
+      "z": 0.04082806,
+      "speedMps": 0.00059824,
+      "errorM": -9.02976225
+    },
+    "sameHardware": true,
+    "tripStop": {
+      "trigger": "NO_TREAD_REACTION",
+      "firstBrakeTick": 123,
+      "firstStillTick": 171,
+      "settledTicks": 12,
+      "secondsUntilBenchPaused": 1,
+      "held": true,
+      "protected": true,
+      "refusedThrow": true,
+      "signedTravelM": 0.34552481,
+      "maxSpeedAfterMps": 1.43724718,
+      "columns": [
+        "tick",
+        "actualForwardMps",
+        "requestedBrakeMps2",
+        "netN",
+        "speedMps",
+        "stationM",
+        "occupied"
+      ]
+    },
+    "deniedWhileOccupied": 148,
+    "benchTickMs": {
+      "p50": 14.699999999254942,
+      "p95": 39.599999997764826,
+      "max": 708.3000000007451
+    },
+    "offRail": [],
+    "wheels": [
+      {
+        "id": "rear-negativeZ",
+        "missingManifoldSubsteps": 0,
+        "zeroSubsteps": 0,
+        "noManifoldWitnesses": 0,
+        "firstZero": null,
+        "minFlangeGapM": 0.01974366,
+        "peakFlangeBeforeCut": null
+      },
+      {
+        "id": "rear-positiveZ",
+        "missingManifoldSubsteps": 0,
+        "zeroSubsteps": 0,
+        "noManifoldWitnesses": 0,
+        "firstZero": null,
+        "minFlangeGapM": 0.01575949,
+        "peakFlangeBeforeCut": null
+      },
+      {
+        "id": "front-negativeZ",
+        "missingManifoldSubsteps": 0,
+        "zeroSubsteps": 1,
+        "noManifoldWitnesses": 0,
+        "firstZero": {
+          "tick": 122,
+          "sub": 5,
+          "manifold": true,
+          "centerM": [
+            5.65701485,
+            -0.52077281
+          ],
+          "treadY": 0.34014675,
+          "vyMps": -0.05440724,
+          "bearing": {
+            "role": "stock_main:0",
+            "distanceM": 0.00001125,
+            "normalY": 0.99998164,
+            "topY": 0.18000017
+          },
+          "flange": {
+            "role": "switch_blade_str_side:5",
+            "distanceM": -0.00032801,
+            "normalY": 0.13034898
+          },
+          "shape": {
+            "axisAbsY": 0.0034254,
+            "highestSteelY": 0.18000001,
+            "lowestRimY": 0.17996268,
+            "minSeparationM": -0.00003732
+          }
+        },
+        "minFlangeGapM": -0.0007891,
+        "peakFlangeBeforeCut": {
+          "tick": 122,
+          "substep": 4,
+          "cartX": 4.87057781,
+          "wheelX": 5.65268612,
+          "treadNs": 0.49750851,
+          "wyMps": 0.13554512,
+          "flange": [
+            "switch_blade_str_side:5",
+            9.15848732,
+            -0.11098546,
+            0.13296881,
+            0.98488671,
+            -0.00063468
+          ]
+        }
+      },
+      {
+        "id": "front-positiveZ",
+        "missingManifoldSubsteps": 0,
+        "zeroSubsteps": 0,
+        "noManifoldWitnesses": 0,
+        "firstZero": null,
+        "minFlangeGapM": -0.00044841,
+        "peakFlangeBeforeCut": null
+      }
+    ],
+    "atArchiveFirstImpact": {
+      "cartXM": 4.77491283,
+      "frontNegativeZ": [
+        5.5550375,
+        0.33989981,
+        -0.52872765,
+        -0.00002749,
+        1,
+        1.60992308,
+        []
+      ]
+    }
+  },
+  "entryObservation": "HOLD; FAILED OR NOT REACHED",
+  "note": "Raw Rapier normal impulses are comparative readouts, not calibrated force or load. Nonzero manifolds alone do not mean support.",
+  "furtherTravel": "NOT RUN",
+  "reverse": "NOT RUN",
+  "authority": "HOLD",
+  "gamePlay": "HOLD",
+  "android": "NOT RUN"
+}

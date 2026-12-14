@@ -143,6 +143,10 @@ function roll(host,models,scene,route,setup,render,existing=null){
   const landing=route==="main"?13.60:14.25;
   try{
     const rows=[],legs=[],startY=a.sample().y;
+    // Lead-in diagnostics run at most one forward branch entry. The proof
+    // window uses original rolling drive until either an existing safety
+    // trip or an explicit observation boundary; no route or gear changes.
+    const capture=setup.entryOnly?[]:null,entryStopM=5.28;
     let lost=null,seenRender=false,denials=0;
     const hostMs=[];
     // A low-speed shunt is an extra trial, not a replacement for either
@@ -181,7 +185,8 @@ function roll(host,models,scene,route,setup,render,existing=null){
           Math.sqrt(Math.max(0,2*1.8*(left-.012))),Math.max(0,left*4));
         const cmd=lost?brake(a,fixtureB2.emergency):
             dir*Math.min(fixtureB2.accel,Math.max(-fixtureB2.service,(target-dir*u)/host.step));
-        const braking=lost?.reason==="LOST_WHEEL_CONTACT"||lost?.reason==="NO_TREAD_REACTION";
+        const braking=lost?.reason==="LOST_WHEEL_CONTACT"||lost?.reason==="NO_TREAD_REACTION"||
+           (capture&&lost?.reason==="ENTRY_LIMIT");
         const contact=a.advance(cmd,{details:true,tickBefore:k=>tr.drive(k),observeSub(at,k){
           const sample=tr.sensors();
           if(sample.locked!==route||tr.state().trip){
@@ -194,7 +199,13 @@ function roll(host,models,scene,route,setup,render,existing=null){
               a.body.resetForces(true);a.body.resetTorques(true);
             }
           }
+          const mouth=capture&&t>=100?Array.from({length:4},()=>[]):null;
           const details=a.criticalContacts((kind,index,role,b,m,j,flip,impulse)=>{
+            if(mouth&&kind==="flange"){
+              const n=m.normal(),v=flip?1:-1;
+              mouth[index].push([role,round(impulse),round(n.x*v),round(n.y*v),round(n.z*v),
+                                  round(m.contactDist(j))]);
+            }
             if(kind==="flange")flangeY+=impulse*m.normal().y*(flip?1:-1);
             const key=kind+"."+index+"."+role;
             if(impulse<.5||impulse<=(events[key]?.impulseNs??0))return;
@@ -208,6 +219,13 @@ function roll(host,models,scene,route,setup,render,existing=null){
               centreY:round(source.translation().y),vyMps:round(source.parent().linvel().y)};
           });
           for(const [key,ns] of Object.entries(details))impulses[key]=(impulses[key]??0)+ns;
+          const moment=mouth?a.sample():null;
+          if(mouth)capture.push([t,k,round(moment.s),round(moment.z),round(moment.speed),
+            sample.locked,sample.occupancy.busy,at.map(({samples},i)=>{
+              const c=a.treads[i],p=c.translation(),v=c.parent().linvel();
+              const [x,contact,up]=samples[k];
+              return [round(x),round(p.y),round(p.z),round(v.y),contact,round(up),mouth[i]];
+            })]);
           for(let i=0;i<4;i++){
             flange(a,i,wheels[i].gap);
             const [,manifold,verticalImpulse]=at[i].samples[k];
@@ -226,6 +244,14 @@ function roll(host,models,scene,route,setup,render,existing=null){
                  lock:sample.lock,occupied:sample.occupancy.busy,shaftNs:round(verticalImpulse)};
                a.body.resetForces(true);a.body.resetTorques(true);
             }
+          }
+          if(capture&&!lost&&moment?.s>=entryStopM){
+            // Bound even a clean run in the entry: never cross the heel or
+            // frog. Uses the same latch, no teleport/position write.
+            lost={tick:t,substep:k,dir,reason:"ENTRY_LIMIT",s:round(moment.s),
+              projected:round(reference(moment.s,moment.z,route).station),speed:round(moment.speed),
+              vx:round(moment.vx),occupied:sample.occupancy.busy,lock:sample.locked};
+            a.body.resetForces(true);a.body.resetTorques(true);
           }
         }});
         hostMs.push(performance.now()-time);
@@ -304,7 +330,8 @@ function roll(host,models,scene,route,setup,render,existing=null){
     return {route,targetMps:forwardLimit,benchTickMs:{p50:ms(.5),p95:ms(.95),max:ms(1)},
        chassisKg:a.body.mass(),carrierKg:a.bogies.map(b=>b.mass()),assemblyKg:a.combinedMass(),
        solverExtra:setup.deepSolve?12:8,internalPgs:a.w.numInternalPgsIterations,filletM:setup.fillet??options.fillet,substeps:a.substeps,
-       reverse:legs.length>1?"ATTEMPTED":"NOT RUN",oneSet:tr.sameSet(),state:tr.state(),deniedWhileOccupied:denials,legs,lost,rows};
+       reverse:legs.length>1?"ATTEMPTED":"NOT RUN",oneSet:tr.sameSet(),state:tr.state(),deniedWhileOccupied:denials,legs,lost,rows,
+       ...(capture?{entryOnly:{entryStopM,boundM:6.95,trace:capture}}:{})};
   }finally{if(!existing)a.free()}
 }
 
@@ -385,5 +412,25 @@ export function runAlternating(host,models,scene,render,shunt=false,critical=fal
      traceColumns:["tick","x","z","y","vx","vz","station","lateral","lockRoute","occupied","netN","sideDampingN",...sideNames],
      wheelColumns:["missingSubsteps","positiveSubsteps","verticalNs","noseNs","offRailNs","axleOffsetM"],
      physicsGate:"HOLD",authority:"HOLD",android:"NOT RUN"};
+ }finally{a.free()}
+}
+
+
+/** Bounded entry comparison, using the unchanged strict single-rig setup. */
+export function runLeadIn(host,models,scene,render){
+ const setup={entryOnly:true,critical:true,watch:"strict",auditApron:true,
+   contactDamping:true,sprung:true,deepSolve:true,fillet:.006,show:!!render};
+ const a=nominal(host,models,scene,"branch",setup);
+ try{
+   const r=roll(host,models,scene,"branch",setup,render,a);
+   assert(r.assemblyKg===280&&r.legs.length===1&&r.oneSet&&r.lost,"UNBOUNDED_ENTRY");
+   const channels=r.entryOnly.trace;
+   assert(channels.length>0&&channels[0][0]===100,"NO_ENTRY_CAPTURE");
+   const maxWheelX=Math.max(...channels.flatMap(row=>row[7].map(w=>w[0])));
+   assert(maxWheelX+.212<r.entryOnly.boundM,"REACHED_BLADE_HEEL");
+   const stop=r.legs[0].tripStop;
+   assert(stop?.held&&stop.protected&&stop.refusedThrow,"UNSAFE_ENTRY_STOP");
+   assert(r.reverse==="NOT RUN"&&!r.legs[0].finished,"UNEXPECTED_RUN");
+   return {...r,maxWheelX,safety:"HOLD",authority:"HOLD",android:"NOT RUN"};
  }finally{a.free()}
 }

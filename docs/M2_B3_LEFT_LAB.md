@@ -680,3 +680,57 @@ The aggregate `fullContactAndLoad` is an old tick-coverage statistic only;
   Physical passage, players, live authority, Forge and release remain **HOLD**.
   Next experimental target is wheel/guide contact transfer at the actual
   blade entry, with A2 ownership reconciled before changing force law.
+
+
+### Local gauge-face lead-in comparison (rejected, entry only)
+
+The rolling-18 corner identified **front −Z**, upstream of the heel and
+crossing. A local profile experiment used the exact private v6 COL, not a
+second layout or an extra guide. It cuts the gauge face of
+`switch_blade_str_side` in plan only, easing toward its original curved
+gauge line. The far face, rail height, toe/heel, spindle, rod and pin are
+preserved. The wheel, sprung 280 kg jig, 1.5 m/s drawbar program, solver
+configuration, protection limits and A movement boundary are unchanged.
+The altered steel and its actual collision come from the same GLB, never
+from separate visual and hidden support geometry.
+
+    python3 -B tests/m2_b3_leadin.py PRIVATE_V6_COL PRIVATE_LEAD_COL
+    python3 -B tests/m2_b3_leadin_negative.py PRIVATE_V6_COL PRIVATE_LEAD_COL
+    CHROMIUM=YOUR_CHROMIUM WS_NAV_TIMEOUT=180000 node tests/m2-b3-entry.mjs PRIVATE_V6_COL PRIVATE_LEAD_COL PRIVATE_ROLLING_18_RAW PRIVATE_RESULT_DIR
+    node tests/m2-b3-entry-recount.mjs PRIVATE_RESULT_DIR/entry-report.json PRIVATE_RESULT_DIR/entry-traces.json
+
+* Static, after float32 GLB round-trip: 3.766 mm clearance relief at the
+  recorded contact, 5.155 mm maximum cut. Local width 26.768 → 23.002 mm;
+  all remaining sections ≥66.7% of their previous width. Every changed
+  cross-section remains inside its original solid in both switch states.
+  The exact asset digest is `eb29ba0f7b916e3bff6cabe435e4b96bbb2cf0c333a0def35c3ec10fa09be34b`.
+  Rebuilt byte-for-byte; five invalid geometry proofs rejected. Not a
+  structural load rating or measured working clearance under dynamic load.
+* Same Chromium session, actual game scene and isolated Rapier worlds:
+  unchanged fixture reproduced the old front-wheel 119/0 trigger within
+  **1.43 μm**, 108 identical initial ticks but not an exact full replay.
+  Under the candidate, no flange impulse and a positive tread reaction
+  were observed at 118/5, but the **same** front wheel triggered at
+  122/5, 95.7 mm later at the next blade span. Both runs had upward
+  manifolds throughout; zero-reaction counts [rear−, rear+, front−,
+  front+] were **[0,0,2,0] → [0,0,1,0]**. See the independent recount.
+* First-event steel comparison: old whole-rim separation at least
+  0.352 mm; candidate closest upward contact +0.011 mm but no positive
+  whole-rim lower bound, so global separation is **not** established
+  for that trigger. Raw pre-cut flange peak 9.881 → 9.158 N·s;
+  wheel-centre vertical speed at those peaks +0.256 → +0.136 m/s.
+  These are comparisons, not calibrated force or load. One trial per
+  geometry cannot establish robust improvement or provide dispatch authority.
+* Both started the same brake on the next control tick, stopped at
+  x=5.142/5.219 m and refused a throw while still in the protected zone.
+  Each occupied run blocked 138/148 in-motion throw requests. With
+  the cart and all rims still short of the heel, these trials ended
+  without reaching the bounded entry target (x=5.28 m). No limit was
+  relaxed to keep rolling; no A2 force, additional damping or cart pose write.
+  The retained report is checks/m2/b3-entry-v1.json, raw trace SHA-256
+  `999b173f7ed2aad8b712437d41476f2209e52ddf519399cd0a4a2f959a341b0c`,
+  image only of the same diagnostic, not formal art.
+  Other routes, repeat strokes under load, player riding, Forge, Android and
+  release **NOT RUN** for this hypothesis. Candidate **HOLD**, not installed.
+  A subsequent approach needs evidence for continuous load transfer across
+  adjacent blade spans, not another isolated relief chosen by parameter sweep.
