@@ -191,3 +191,19 @@ test("an L0 failure blocks downstream work but independent jobs keep running", (
 test("the production cache cannot accept mock execution", () => {
   assert.throws(() => schedule({ run: true, execute: () => ({ exit: 0 }) }), /fixtures/);
 });
+
+test("moving an entire failed attempt away cannot revive the earlier PASS", (t) => {
+  const { run, fail, root } = fixture(t);
+  run({ max: 0 });
+  fail.add("private-inputs");
+  assert.equal(run({ max: 0, fresh: true })["private-inputs"].status, "FAIL");
+  fail.clear();
+  fs.renameSync(path.join(root, "private-inputs", "000000002"), path.join(root, "displaced-attempt"));
+  const back = run({ max: 0 })["private-inputs"];
+  assert.equal(back.status, "PASS");
+  assert.equal(back.reason, "INTERRUPTED");
+  assert.equal(back.attempt, 3);
+  // If a cleanup loses the whole per-test directory, retain the high-water mark.
+  fs.renameSync(path.join(root, "private-inputs"), path.join(root, "displaced-history"));
+  assert.equal(run({ max: 0 })["private-inputs"].attempt, 4);
+});

@@ -348,9 +348,12 @@ function folder(dir, create = false) {
   return true;
 }
 function last(root, id) {
-  const dir = path.join(root, id);
-  if (!folder(root) || !folder(dir)) return { seq: 0, reason: "NO_EVIDENCE" };
-  const names = fs.readdirSync(dir);
+  const dir = path.join(root, id),
+    ledger = path.join(root, "attempts", id);
+  if (!folder(root)) return { seq: 0, reason: "NO_EVIDENCE" };
+  // The compact intent ledger survives losing a complete output directory.
+  // A high-water mark must never be inferred from only the surviving PASSes.
+  const names = [dir, ledger].flatMap((d) => (folder(d) ? fs.readdirSync(d) : []));
   assert(
     names.every((n) => /^\d{9}$/.test(n)),
     "Unexpected evidence files",
@@ -360,12 +363,17 @@ function last(root, id) {
     seq = Number(leaf),
     p = path.join(dir, leaf);
   try {
-    assert(folder(p));
-    if (!fs.existsSync(p + "/result.json")) return { seq, reason: "INTERRUPTED" };
+    const intent = path.join(ledger, leaf);
+    if (!folder(p) || !fs.existsSync(p + "/result.json") || !fs.existsSync(intent))
+      return { seq, reason: "INTERRUPTED" };
+    assert(regular(intent));
+    const claim = read(intent);
+    assert(claim.schema === schema && claim.id === id && claim.seq === seq);
     assert(regular(p + "/result.json"));
     const { receipt, hash } = read(p + "/result.json");
     assert(digest(receipt) === hash && receipt.schema === schema && receipt.seq === seq && receipt.id === id);
-    assert(fileHash(p + "/start.json") === receipt.start && fileHash(p + "/transcript") === receipt.log);
+    assert(fileHash(p + "/start.json") === receipt.start && receipt.start === claim.start);
+    assert(fileHash(p + "/transcript") === receipt.log);
     const input = read(p + "/start.json");
     assert(input.id === id && input.seq === seq && input.key === receipt.key && input.inputs);
     assert(typeof receipt.elapsedMs === "number" && receipt.elapsedMs >= 0);
@@ -403,10 +411,16 @@ function begin(root, id, seq, input) {
   folder(root, true);
   const parent = path.join(root, id);
   folder(parent, true);
-  const dir = path.join(parent, String(seq).padStart(9, "0"));
-  // An existing sequence cannot be overwritten by a racing process.
+  const ledger = path.join(root, "attempts", id),
+    leaf = String(seq).padStart(9, "0");
+  const dir = path.join(parent, leaf),
+    start = { id, seq, ...input };
+  folder(ledger, true);
+  // Reserve before executing. Neither a racing writer nor a lost result
+  // folder can overwrite a prior attempt or make an old receipt current.
+  write(path.join(ledger, leaf), { schema, id, seq, start: sha(JSON.stringify(start) + "\n") });
   fs.mkdirSync(dir, { mode: 0o700 });
-  write(dir + "/start.json", { id, seq, ...input });
+  write(dir + "/start.json", start);
   return dir;
 }
 
@@ -587,7 +601,13 @@ export function schedule({
     elapsedMs,
     runs: pending.length,
     hits: hits.length,
-    invalidations: selected.filter((t) => t.lastAttempt && !["HIT", "BLOCKED"].includes(t.status)).length,
+    invalidations: selected.filter(
+      (t) =>
+        t.lastAttempt &&
+        !["HIT", "BLOCKED"].includes(t.status) &&
+        !["FORCE_FRESH", "LIVE_GAME_ALWAYS_RUN"].includes(t.reason),
+    ).length,
+    forced: selected.filter((t) => t.reason === "FORCE_FRESH").length,
     estimatedAvoidedTestMs: ms(hits.reduce((sum, t) => sum + t.priorMs, 0)),
     levels: Object.fromEntries(
       levels.map((level) => [

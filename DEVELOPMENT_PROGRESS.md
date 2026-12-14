@@ -513,4 +513,5 @@ or an Android benchmark. Old-map B24 geometry and storage untouched.
 ### Forge V1.1 · 分级增量验收首批（回退 F05c 4190857，仅工具、夹具及证据）
 - 保留原命令、runtimeId 和 Forge 最终实跑门禁。Node 24 + 锁定依赖，按 docs/V01_F_PRIVATE.md 准备 CHROMIUM、声明与隔离私有输入；不带 `--village` 不验私有闭包。执行 `npm run -s forge -- evidence plan L3 --village` 只读影响计划，`npm run -s forge -- evidence run L1 --village [--fresh]` 执行。L2 总重跑实景；L3 只登记原生产及安卓人工门禁，不能借缓存放行。
 - 本地 .studio-build/forge11-evidence 独立工作树单写；完整子树保守覆盖传递依赖，未知文件扩大复测，缺依赖 HOLD。仅复用最近完整且同合同的 L0/L1 PASS。回执、输入索引和日志 SHA-256 防误用，不是签名；禁止跨机导入作为授权。仅覆盖已登记入口，不含其他分支 M01。
-- `node --test tests/forge-evidence.mjs` 10/10；旧驿站楼梯空页补 Vite 真实环境后 3 轮通过。13 项强制实跑与同输入复用、农田 PNG 单字节负例及回退后强制再验见 checks/forge-v11/evidence.json；不推断整项目或手机加速。此批 L2、L3、安卓 NOT RUN，素材及发行 HOLD。
+- `node --test tests/forge-evidence.mjs` 11/11；旧驿站楼梯空页补 Vite 真实环境后 3 轮通过。13 项强制实跑与同输入复用、农田 PNG 单字节负例及回退后强制再验见 checks/forge-v11/evidence.json；不推断整项目或手机加速。此批 L2、L3、安卓 NOT RUN，素材及发行 HOLD。
+- 负例追加：a563de9 最新整次失败目录被移走时会误命中旧 PASS。每次运行先单独登记序号和输入摘要，丢失整次输出或单项全部输出时强制重验。意图台账、原始回执与失败日志一起保留。强制测试不计入失效次数。

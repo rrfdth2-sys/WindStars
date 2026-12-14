@@ -3,9 +3,9 @@
   "baseline": "4190857bbff8c97d56f05f3bc74bb2abba9ef8df",
   "code": {
     "tools/forge.mjs": "6d3c270dac8e6d0041dccca4030118afd163a4933a6aeb7686030d2f1bc43900",
-    "tools/forge-evidence.mjs": "1037829374a7fbf7e684ac10e3337d9b166f0308673d3b864c5820d3a47a83cd",
+    "tools/forge-evidence.mjs": "28d97649d7db8484d00840cd35b0530ee2866acd7644b3e878b31d3e1046d4f4",
     "tests/f01-stairs.mjs": "e157ba92fd71427372f5cdc0818cacff960c3f929871b03400824f0d3785f5d5",
-    "tests/forge-evidence.mjs": "0d5b940306b854be270675fc1bc8480d44a8082e55ddb3da5b8d075295a3fb1d"
+    "tests/forge-evidence.mjs": "deb3e7b854bf565de4e8d0ecb6aaa31bdbe8776c297563229fcdec11e20c5ae3"
   },
   "scope": "Original F05c, private isolated worktree. Fixed 38 files include textures and one JSON, not 38 approved assets. Cloud CPU + Chromium SwiftShader. No L2/L3 acceptance here.",
   "environment": {
@@ -43,11 +43,15 @@
     "browser": "Chromium 158.0.8127.0"
   },
   "entry": "npm run -s forge -- evidence run L1 --village [--fresh]",
-  "index": "6f3d15444e81a8a18568a8be9bcd33f94438149d89c53b953a3a89ede80b7036",
+  "index": "877a6f0c05e67fb0046636277adf5e50575adbdd2a43ae7c34f9c5147f3d0f59",
   "fixtureFaultTests": {
     "command": "node --test tests/forge-evidence.mjs",
-    "passed": 10,
+    "passed": 11,
     "failed": 0
+  },
+  "ledgerRegression": {
+    "before": "a563de9: displaced latest FAIL directory -> stale HIT in fault injection; 1/11 failed after adding the negative case",
+    "after": "Separate durable intent before each command. Displacing the latest output or the entire task folder now forces a new command; no looking up the previous PASS."
   },
   "firstFailure": {
     "error": "ReferenceError: __WS_PRIVATE_CREEK__ is not defined (blank Vite test HTML)",
@@ -67,19 +71,20 @@
     "fresh": {
       "status": "PASS scoped only",
       "totals": {
-        "elapsedMs": 35309.443,
+        "elapsedMs": 31299.375,
         "runs": 13,
         "hits": 0,
-        "invalidations": 12,
+        "invalidations": 0,
+        "forced": 13,
         "estimatedAvoidedTestMs": 0,
         "levels": {
-          "L0": 10100.3,
-          "L1": 22041.365,
+          "L0": 10441.516,
+          "L1": 18072.906,
           "L2": 0,
           "L3": 0
         },
-        "coordinatorPeakRSSKiB": 112720,
-        "writtenBytes": 771466,
+        "coordinatorPeakRSSKiB": 112124,
+        "writtenBytes": 771467,
         "tokens": "UNKNOWN",
         "gpu": "UNKNOWN",
         "android": "NOT RUN"
@@ -88,18 +93,19 @@
     "same": {
       "status": "PASS scoped only",
       "totals": {
-        "elapsedMs": 2182.856,
+        "elapsedMs": 737.82,
         "runs": 0,
         "hits": 13,
         "invalidations": 0,
-        "estimatedAvoidedTestMs": 32141.665,
+        "forced": 0,
+        "estimatedAvoidedTestMs": 28514.422,
         "levels": {
           "L0": 0,
           "L1": 0,
           "L2": 0,
           "L3": 0
         },
-        "coordinatorPeakRSSKiB": 114536,
+        "coordinatorPeakRSSKiB": 107932,
         "writtenBytes": 0,
         "tokens": "UNKNOWN",
         "gpu": "UNKNOWN",
@@ -109,18 +115,19 @@
     "mutant": {
       "status": "HOLD",
       "totals": {
-        "elapsedMs": 2300.259,
+        "elapsedMs": 2448.446,
         "runs": 1,
         "hits": 12,
         "invalidations": 1,
-        "estimatedAvoidedTestMs": 32021.1,
+        "forced": 0,
+        "estimatedAvoidedTestMs": 28256.059,
         "levels": {
-          "L0": 80.186,
+          "L0": 79.144,
           "L1": 0,
           "L2": 0,
           "L3": 0
         },
-        "coordinatorPeakRSSKiB": 119528,
+        "coordinatorPeakRSSKiB": 133472,
         "writtenBytes": 2213,
         "tokens": "UNKNOWN",
         "gpu": "UNKNOWN",
@@ -130,35 +137,36 @@
     "restored": {
       "status": "PASS scoped only",
       "totals": {
-        "elapsedMs": 2861.296,
+        "elapsedMs": 2531.404,
         "runs": 1,
         "hits": 12,
         "invalidations": 1,
-        "estimatedAvoidedTestMs": 32021.1,
+        "forced": 0,
+        "estimatedAvoidedTestMs": 28256.059,
         "levels": {
-          "L0": 130.19,
+          "L0": 163.317,
           "L1": 0,
           "L2": 0,
           "L3": 0
         },
-        "coordinatorPeakRSSKiB": 124884,
-        "writtenBytes": 2504,
+        "coordinatorPeakRSSKiB": 118608,
+        "writtenBytes": 2505,
         "tokens": "UNKNOWN",
         "gpu": "UNKNOWN",
         "android": "NOT RUN"
       }
     }
   },
-  "counting": "Single comparison, in-scheduler wall ms includes input scanning, not npm startup; --fresh runs original commands, not a pre-1.1 benchmark. Avoided ms are summed prior child elapsed times. RSS is coordinator only; writtenBytes counts attempt directories, excluding the deduplicated input index. Not a project-wide or device speed claim.",
+  "counting": "Single comparison, in-scheduler wall ms includes input scanning, not npm startup; --fresh runs original commands, not a pre-1.1 benchmark. Avoided ms are summed prior child elapsed times. RSS is coordinator only; writtenBytes counts attempt directories, excluding the intent ledger and deduplicated input index. Not a project-wide or device speed claim.",
   "freshReceipts": [
     {
       "id": "syntax",
       "level": "L0",
       "status": "PASS",
       "why": "FORCE_FRESH",
-      "ms": 59.076,
-      "key": "36051049f889c8bdd0cec211b14ef27ccbc07ecc91ce617d4ac91a030c8268ba",
-      "receipt": "7da2e713f0189efee8fd3960be630874ee64ffc4b34155b7ef21315abd5b7701",
+      "ms": 81.378,
+      "key": "85304b2f6577a86729cef12223021dcf0fb3f089a0d70d7be4db05ca9ddd38e1",
+      "receipt": "ec2371ae42bbcc12727f7b07fbddd7dd92b3c0c91bb185254da31308d52f1f7b",
       "log": "d8760763be63067f00789fcf42648cb7e89259b37690e733415676ec0b8b6596"
     },
     {
@@ -166,9 +174,9 @@
       "level": "L0",
       "status": "PASS",
       "why": "FORCE_FRESH",
-      "ms": 9642.581,
-      "key": "3a2cdac4ef31d240d2478e7143128574cd7ecd3c4dbe2e05a7c130b6258c0ff1",
-      "receipt": "8f96556010d7b7a703e01dc704b7e200e93ef8337aafb8a9f32eab0d4dea5c3c",
+      "ms": 9735.695,
+      "key": "1a6079ee99270e0bb612663c9500a56a479ac4b363dc58ad124b11070103c824",
+      "receipt": "39d839c61acdb8e194cdd63c0422f50aeace6e364dac3c9e6b53fcddbcc82d7b",
       "log": "d8760763be63067f00789fcf42648cb7e89259b37690e733415676ec0b8b6596"
     },
     {
@@ -176,9 +184,9 @@
       "level": "L0",
       "status": "PASS",
       "why": "FORCE_FRESH",
-      "ms": 174.84,
-      "key": "b56c35a6a05409e650a35cb01ea066915a0bc4039b022803ec0ca72b7f71813c",
-      "receipt": "bfb8c5beeb8deaca5659613a44d38024d74adb0e9b4b3f21f561d9c9984359ee",
+      "ms": 214.217,
+      "key": "d7abca59d9e9bb7dd1629fe413734bf89815296c22104210818a45d6e56f02fa",
+      "receipt": "540eb443290eb0dbbdafb7f9e533a1947baba1c0b207120a10c93c6a47fc3e14",
       "log": "1194b1037c7bbcd48a08401c1368f1e24280d98de0da59d07567817f3ba4e4b9"
     },
     {
@@ -186,9 +194,9 @@
       "level": "L0",
       "status": "PASS",
       "why": "FORCE_FRESH",
-      "ms": 103.238,
-      "key": "b505a76490d9e5a3e83e518d21b7318e69d96b4ce6926a900cfe14205267b421",
-      "receipt": "5af57185594bb8adaae08a9cd6be3421a2814cd5b0c6818c7877cd54554f118d",
+      "ms": 151.863,
+      "key": "ec598be7491fc912dbb6de1d2511d18930b211d9672aad9bde7061f3cd855e38",
+      "receipt": "826abd4020ed5b21f230b19cc17500b066fdaf1983af1d52309224092f848fe4",
       "log": "2a361aeeba5de01bfd431a3740e996a64faba470999ba1e894414bdfa31f3e4a"
     },
     {
@@ -196,9 +204,9 @@
       "level": "L0",
       "status": "PASS",
       "why": "FORCE_FRESH",
-      "ms": 120.565,
-      "key": "9005776e5af693fa536d7f17f3ab82da5780ef9717d0d685ce5485fd17b8f7ec",
-      "receipt": "369ad67ed1e454389e62798f84f4f3af7b28a3728a48b0f035d73b066da103c0",
+      "ms": 258.363,
+      "key": "09c4c61f6878c49227c8df83ca7dfaa2e8b3c4b0360bbaae757cbdb3641bd521",
+      "receipt": "c6f270670421d81381fd0e41faae22b915842a9c7c2d804a4c6f13b55e9069d5",
       "log": "b9c2fa810d8022ec87d261504b42e067afa49abfdc89998a54885947ee5e1f3f"
     },
     {
@@ -206,9 +214,9 @@
       "level": "L1",
       "status": "PASS",
       "why": "FORCE_FRESH",
-      "ms": 2880.533,
-      "key": "f6449c13db5fe928de5f6e015a4796fed5d5a68e916d2c4943aaf0635b649361",
-      "receipt": "a15cf3ee82f463c3ece79d1c41ec58e7d2d4c1cfd0c84a1787a117fb04faffcc",
+      "ms": 1454.493,
+      "key": "4dd9881d36797287ebc270b0507788c65fd5172d64af25c8dd1b1fabe8be757d",
+      "receipt": "34acfc63dda4621158dd099eb46c3f99abde41383afc4e05edf44b1f2fc82da8",
       "log": "6a808e842437f04bf8083da64370d72f77479b7b788e27c40b5889e33eb0f9ae"
     },
     {
@@ -216,9 +224,9 @@
       "level": "L1",
       "status": "PASS",
       "why": "FORCE_FRESH",
-      "ms": 2492.249,
-      "key": "cfebe8a0da706f0953f7aeb5c26b246c1e4a41f29c99cb90bfa1834af13097d2",
-      "receipt": "1f9a4f098a7054a9b84d53c32ac49220cf8ad8cac9559ec88a2b6362ff1117a1",
+      "ms": 2141.854,
+      "key": "949d5c18802d1db00ac21ef197a0f9bbb15dd7f16a41663513a58cff2b34ac17",
+      "receipt": "d5f39a82fb91f930df20b38b2612aaecbc049ee47525e755cff96eb69b57201a",
       "log": "27be26fd454a22e928fb58fb9e791b610ea38fb6b66fc0d1379cfe762f62366a"
     },
     {
@@ -226,19 +234,19 @@
       "level": "L1",
       "status": "PASS",
       "why": "FORCE_FRESH",
-      "ms": 3865.815,
-      "key": "1048169203bc25711ec687e685fbf6901cc0db37b5685a3b811648ba7e51d347",
-      "receipt": "ea3e1c618088b8b5321b5cd9dd1cb563e2e7ac4b67b4dec38b5b305d9acdb0de",
-      "log": "5ade511f16509cee9af37d71190df5782e94b98e4790a23f1dc5fb7d2312f1b9"
+      "ms": 4477.358,
+      "key": "14657c9317df12f45e0925513bca6405820241b9c376373efd36f4891c413a04",
+      "receipt": "52dbe748a5a63559b856d859230fdd2bae71d4c99cda43e83cde7accfe7bdc53",
+      "log": "6ff6ab88bb51b34fa2e47b6d3b128d3f597e80ad98428266fff779b446f3691b"
     },
     {
       "id": "objects",
       "level": "L1",
       "status": "PASS",
       "why": "FORCE_FRESH",
-      "ms": 2969.613,
-      "key": "5a1e6ba3c740cf8915926cf498ca6f57c0aa2eb241cdd5944efe6f7b594bf214",
-      "receipt": "594ddebb5bac2e00890011b16500ea7395c5f96217fa379c42113b0855e562bb",
+      "ms": 2591.637,
+      "key": "c4253eb28313221588324790c0d660aaef6d7efb666b6e4ebfa68c859d2c53ab",
+      "receipt": "e874aea7189c384a5574bce4fee757d93f848a5a3d847e28273bb5502e95682f",
       "log": "b6885f3dc9f0139645dca0d64ec73991ac37d88e38b60b243514923807a90e21"
     },
     {
@@ -246,9 +254,9 @@
       "level": "L1",
       "status": "PASS",
       "why": "FORCE_FRESH",
-      "ms": 2269.205,
-      "key": "68cdec60fe9bbba6b82756751da3953bd5b05d30315cc88106135fa8fb81234c",
-      "receipt": "678e345676936a91b6e128052caf25d372a3d72428078de273078a61c07b97de",
+      "ms": 1832.831,
+      "key": "8e597a252bced29d61f3f76320d0881241a0713d63cfdd234083a96ae607200e",
+      "receipt": "a0564e44a96f3f2a8939114ed32de98c592caf514859098347fc89a53bd32a5e",
       "log": "e956a14249fc701fcf0296a97b7d80300f23355654832fd5ee0812f7e01e133f"
     },
     {
@@ -256,19 +264,19 @@
       "level": "L1",
       "status": "PASS",
       "why": "FORCE_FRESH",
-      "ms": 883.079,
-      "key": "d36510e6dacd5add8084d8fef075b7058c551fd95f389fb45406ae3878bb88a6",
-      "receipt": "e86265b164ff947e4c12319dbfd20e555af0786d91ba7d6db86f45fbd157a54d",
-      "log": "0eda0726ae4eb668398a5d148b98ea684eea96ad5bda802250898662f7aec2e7"
+      "ms": 894.497,
+      "key": "a74f5ec09cdb6246a101611a325ceda738f146fa37c478a93efafa3e6993a631",
+      "receipt": "ead58a0b5c61daeddf559e17b1e2ef8361ba73c8418263d6e1beff4559d8c75c",
+      "log": "06e0873684038d8921c04a6ee9835be9db4f676432c6cc63965414a05859236b"
     },
     {
       "id": "stairs",
       "level": "L1",
       "status": "PASS",
       "why": "FORCE_FRESH",
-      "ms": 4731.019,
-      "key": "53c0ad18c1532c19775565b24fbc4b68b7941b71483f61cbacabe557137c014a",
-      "receipt": "136a8c0c4bf73274f9eb752276477b55864f948816d14fbdd00a6f299683fda0",
+      "ms": 3564.194,
+      "key": "6ba7d34a61e9f2a99bcedf311df81d09665df4e8a3c8f1fbf82bbfc50d859d3e",
+      "receipt": "fa8b80614dc3b8f18e972b7b5f24ea0c2604507e31493085689e4b4d109c1ab0",
       "log": "448fdbaded41468419faed792a85e109855249e85337fc9b6e2f00a634fe9a2c"
     },
     {
@@ -276,16 +284,16 @@
       "level": "L1",
       "status": "PASS",
       "why": "FORCE_FRESH",
-      "ms": 1949.852,
-      "key": "c13a5d857d53ecd2d839847f58f5d82e03a544d7402b42276c474c1515dada90",
-      "receipt": "23220af90f87d27decc7a9270015099471b2d13eb34a7fda3b977be8193b1224",
+      "ms": 1116.042,
+      "key": "0ba435958f47f212b7470ced2ae97a2a69b1098322e1e7feae403b9da6e576d0",
+      "receipt": "f8b7e76c010e3a6521c9abc8965ddc3b526a649022537259e3b9259782216515",
       "log": "7e59869e50326b990ffa36a582602dc4a88f0c3bc8f82cab4c5707b5f423dac3"
     }
   ],
   "sameHitDigestsMatch": true,
   "oneByteMutant": {
     "input": "First byte XOR 1, private worktree copy of a single G9 PNG; original not edited. Restored by byte/hash compare.",
-    "mutantIndex": "480728869a9052b5983eb0d64df777efd84f8a1715752bfaf3d1b86689a4b92b",
+    "mutantIndex": "a35bc254e3931a6264539c2a2c887c7cfff3fda930111ab04459b336cdab14ec",
     "changed": [
       ".studio-build/f04-private/1f19c48b12e2187a48517891edacba0352def0343f55dbb95819383d0764b09a.png"
     ],
@@ -298,9 +306,9 @@
       "level": "L0",
       "status": "FAIL",
       "why": "INPUT_CHANGED",
-      "ms": 80.186,
-      "key": "48b9ee383ef587fa6ece1522c158f6f9d5afff87817d2919643d38c3609f1939",
-      "receipt": "c22224d77a97e1d07b07754c8a9b3e967c85a113e8b40dfb43598b70ddc9d534",
+      "ms": 79.144,
+      "key": "48f759bd2ce681d331db1a94b640895893531357de8a0e348fbc644dd7ce5344",
+      "receipt": "32336c634824d9219d06f51ca18b821beaed67b650044c31359b8b7ad5cdcc15",
       "log": "53d8860892e8217cf046bb9f60cdeaac3739029e9f2810ce6fd9cb2e8aee349d"
     },
     "afterRollback": {
@@ -308,9 +316,9 @@
       "level": "L0",
       "status": "PASS",
       "why": "LATEST_FAIL",
-      "ms": 130.19,
-      "key": "9005776e5af693fa536d7f17f3ab82da5780ef9717d0d685ce5485fd17b8f7ec",
-      "receipt": "e8549c19819269ade3ff8aef2a12c8b9c7ad1d2c2190b8098093e0d1e2ebe2ab",
+      "ms": 163.317,
+      "key": "09c4c61f6878c49227c8df83ca7dfaa2e8b3c4b0360bbaae757cbdb3641bd521",
+      "receipt": "f01ae27e2ee988207708b50dce554cceb8eec962b1618367555f2b321a4801a5",
       "log": "b9c2fa810d8022ec87d261504b42e067afa49abfdc89998a54885947ee5e1f3f"
     }
   },
