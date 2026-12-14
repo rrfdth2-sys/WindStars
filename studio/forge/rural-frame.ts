@@ -24,3 +24,27 @@ export function fieldFrame(instance:Instance,kind:string){
         instance.fallPct>0 && instance.fallPct<=2,"invalid placement pitch");
   return base.multiply(new T.Quaternion().setFromAxisAngle(new T.Vector3(1,0,0),Math.atan(instance.fallPct/100)));
 }
+
+// The same footprint sampler seats a candidate offline and checks it against
+// live geometry. Positive depth is soil covering the bottom, not hovering.
+export function groundContact(model:Model,instance:Instance,height:(x:number,z:number)=>number,fit=false){
+  const q=fieldFrame(instance,model.local.asset_type);
+  const origin=new T.Vector3(...instance.position);
+  let min=Infinity,max=-Infinity,n=0;
+  const supports=model.local.collision_boxes.filter(b=>model.local.asset_type==="farm_plot"?
+    b.tag==="farm_soil_base":b.min[1]===0);
+  check(supports.length>0,"no ground contact");
+  for(const b of supports) {
+    const nx=Math.ceil((b.max[0]-b.min[0])/.125),nz=Math.ceil((b.max[2]-b.min[2])/.125);
+    check(nx>0 && nz>0 && nx<=100 && nz<=100 && b.max[1]>b.min[1],"bad foundation extent");
+    for(let i=0;i<=nx;i++)for(let j=0;j<=nz;j++){
+      const p=new T.Vector3(T.MathUtils.lerp(b.min[0],b.max[0],i/nx),b.min[1],
+        T.MathUtils.lerp(b.min[2],b.max[2],j/nz)).applyQuaternion(q).add(origin);
+      const embed=height(p.x,p.z)-p.y;
+      check(Number.isFinite(embed) && (fit || (embed>=.020-1e-6 && embed<=.15 &&
+        embed<=b.max[1]-b.min[1]-.01)),"unsupported/buried");
+      n++;min=Math.min(min,embed);max=Math.max(max,embed);
+    }
+  }
+  return {supports:supports.length,n,min,max};
+}

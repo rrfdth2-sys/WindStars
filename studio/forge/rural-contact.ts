@@ -7,13 +7,15 @@ import { check, hash } from "../../src/core/protocol";
 import type { Physics } from "../../src/physics";
 import type { Interaction } from "../../src/world/world";
 
-import {fieldFrame,type Instance,type Model,type XYZ} from "./rural-frame";
+import {groundContact,fieldFrame,type Instance,type Model,type XYZ} from "./rural-frame";
 export type {Model,Instance} from "./rural-frame";
 type Body = {centre:T.Vector3; size:T.Vector3; rotation:T.Quaternion};
 const vec = (p:XYZ)=>new T.Vector3(...p);
 const up = new T.Vector3(0,1,0);
 const ZERO = new T.Quaternion();
 const rules:Record<string,[string,string,number,number]> = {
+  farm_plot:["seated-furrows.1","",-1,0],
+  wooden_fence:["open-rails.1","",4,0],
   stone_well:["windlass-tangent.1","",13,0],
   fence_gate:["gate-pivot.1","gate_leaf",2,6],
   cupboard:["front-clear.2","cupboard_door",1,2],
@@ -23,7 +25,7 @@ const rules:Record<string,[string,string,number,number]> = {
 
 // V01-B box topology: recover the orientation as well as the size of each
 // independent 12-triangle member, including the diagonal brace, never a slab.
-function boxes(node:T.Object3D) {
+export function boxes(node:T.Object3D) {
   const members:Body[]=[];
   node.traverse(o=>{
     if (!(o instanceof T.Mesh))return;
@@ -48,37 +50,19 @@ function boxes(node:T.Object3D) {
   return members;
 }
 
-export function contactFit(model:Model, instance:Instance, height:(x:number,z:number)=>number) {
-  const frame=fieldFrame(instance,model.local.asset_type), origin=vec(instance.position);
-  const map=(x:number,z:number)=>new T.Vector3(x,0,z).applyQuaternion(frame).add(origin);
-  let min=Infinity,max=-Infinity,n=0;
-  const supports=model.local.collision_boxes.filter(b=>b.min[1]===0);
-  check(supports.length>0,"no ground contact");
-  for(const b of supports) {
-    const nx=Math.ceil((b.max[0]-b.min[0])/.125),nz=Math.ceil((b.max[2]-b.min[2])/.125);
-    for(let i=0;i<=nx;i++)for(let j=0;j<=nz;j++){
-      const p=map(T.MathUtils.lerp(b.min[0],b.max[0],i/nx),T.MathUtils.lerp(b.min[2],b.max[2],j/nz));
-      const embed=height(p.x,p.z)-p.y;
-      check(Number.isFinite(embed)&&embed>=.020-1e-6&&embed<=.15&&embed<=b.max[1]-.01,"unsupported/buried");
-      n++;min=Math.min(min,embed);max=Math.max(max,embed);
-    }
-  }
-  return {supports:supports.length,n,min,max};
+export function contactFit(model:Model,instance:Instance,height:(x:number,z:number)=>number){
+  return groundContact(model,instance,height);
 }
 
-export async function readCandidate(scene:T.Scene, phys:Physics, model:Model, inst:Instance,
-    files:Record<string,Uint8Array>, height:(x:number,z:number)=>number) {
-  check(import.meta.env.DEV && !model.approved && model.id===inst.modelId,"isolated model only");
-  const kind=model.local.asset_type, rule=rules[kind];
-  check(rule && model.adaptation===rule[0],"unreviewed correction");
-  // Reuse the tested V01-B classification. No silent fallback to climbable closed doors.
-  const noClimb=(phys as Physics & {nonClimbableDoors?:WeakSet<R.Collider>}).nonClimbableDoors;
-  check(noClimb,"requires V01-B contact classification");
-  const fit=contactFit(model,inst,height);
-  const lod=model.lods.lod0, col=model.lods.col;
-  for(const key of [lod.sha256,col.sha256,...lod.textures]) {
+// Optional cache belongs to the mounted group. Independent clones share buffers.
+export type PacketCache=Map<string,T.Group>;
+export async function readLayer(lod:Model["lods"]["lod0"],files:Record<string,Uint8Array>,cache?:PacketCache){
+  check(import.meta.env.DEV,"candidate data only");
+  for(const key of [lod.sha256,...lod.textures]) {
     check(/^[a-f0-9]{64}$/.test(key) && files[key] && await hash(files[key])===key,"asset or texture hash");
   }
+  const cached=cache?.get(lod.sha256);
+  if(cached)return cached.clone();
   const resources=new Resources(), urls=new Map<string,string>();
   resources.manager.setURLModifier(uri=>{
     const parts=/^\.\.\/textures\/([0-9a-f]{64})\.png$/.exec(uri);
@@ -88,31 +72,48 @@ export async function readCandidate(scene:T.Scene, phys:Physics, model:Model, in
     return urls.get(key)!;
   });
   const parse=async(key:string)=>(await resources.gltf.parseAsync(new Uint8Array(files[key]).buffer,"")).scene;
-  const [visual,proxy]=await Promise.all([parse(lod.sha256),parse(col.sha256)])
+  const root=await parse(lod.sha256)
     .finally(()=>urls.forEach(url=>URL.revokeObjectURL(url)));
   check(urls.size===lod.textures.length,"texture closure");
+  cache?.set(lod.sha256,root);
+  return cache?root.clone():root;
+}
+
+export async function readCandidate(scene:T.Scene, phys:Physics, model:Model, inst:Instance,
+    files:Record<string,Uint8Array>, height:(x:number,z:number)=>number, cache?:PacketCache) {
+  check(import.meta.env.DEV && !model.approved && model.id===inst.modelId,"isolated model only");
+  const kind=model.local.asset_type, rule=rules[kind];
+  check(rule && model.adaptation===rule[0],"unreviewed correction");
+  // Reuse the tested V01-B classification. No silent fallback to climbable closed doors.
+  const noClimb=(phys as Physics & {nonClimbableDoors?:WeakSet<R.Collider>}).nonClimbableDoors;
+  check(noClimb,"requires V01-B contact classification");
+  const fit=contactFit(model,inst,height);
+  const visual=await readLayer(model.lods.lod0,files,cache);
+  const proxy=await readLayer(model.lods.col,files,cache);
   return {visual,proxy,noClimb,fit,kind,rule};
 }
 
 export async function mountContact(scene:T.Scene, phys:Physics, model:Model, inst:Instance,
-    files:Record<string,Uint8Array>, height:(x:number,z:number)=>number) {
+    files:Record<string,Uint8Array>, height:(x:number,z:number)=>number, cache?:PacketCache) {
   check(model.local.asset_type!=="stone_well","use windlass loader");
-  const {visual,proxy,noClimb,fit,kind,rule}=await readCandidate(scene,phys,model,inst,files,height);
+  const {visual,proxy,noClimb,fit,kind,rule}=await readCandidate(scene,phys,model,inst,files,height,cache);
   const lod=model.lods.lod0;
   const local=model.local, stat=boxes(proxy), leaf=rule[1]?visual.getObjectByName(rule[1]):undefined;
   const moving=leaf?boxes(leaf):[];
-  check(stat.length===rule[2] && moving.length===rule[3] && local.collision_boxes.length===stat.length,
+  const ridges=local.collision_boxes.filter(b=>b.tag.startsWith("ridge-")).length;
+  const count=kind==="farm_plot" && ridges>0 ? 5+ridges:rule[2];
+  check(stat.length===count && moving.length===rule[3] && local.collision_boxes.length===stat.length,
         "motion/static count");
   stat.forEach(({centre,size,rotation},i)=>{
     const b=local.collision_boxes[i],min=vec(b.min),max=vec(b.max);
     check(rotation.angleTo(ZERO)<1e-5&&centre.distanceTo(min.clone().lerp(max,.5))<1e-4&&
       size.distanceTo(max.sub(min))<1e-4,"COL extents mismatch");
   });
-  const channelBodies=kind==="irrigation_trough"?boxes(visual):[];
-  if(kind==="irrigation_trough"){
-    check(channelBodies.length===stat.length && channelBodies.every((b,i)=>
+  const staticVisual=leaf?[]:boxes(visual);
+  if(!leaf){
+    check(staticVisual.length===stat.length && staticVisual.every((b,i)=>
       b.centre.distanceTo(stat[i].centre)<1e-5 && b.size.distanceTo(stat[i].size)<1e-5 &&
-      b.rotation.angleTo(stat[i].rotation)<1e-5),"visible channel does not match colliders");
+      b.rotation.angleTo(stat[i].rotation)<1e-5),"visible members do not match colliders");
   }
   const start=leaf?.position.clone()??new T.Vector3(), meta=leaf?.userData??{};
   const throwM=meta.max_lift_m??0, swing=(meta.swing_angle_deg??0)*Math.PI/180;
@@ -199,7 +200,7 @@ export async function mountContact(scene:T.Scene, phys:Physics, model:Model, ins
   }
   function state(){
     let positionErrorM=0,angleErrorRad=0;
-    channelBodies.forEach((b,i)=>{
+    staticVisual.forEach((b,i)=>{
       const c=fixed[i];
       const centre=visual.localToWorld(b.centre.clone());
       const q=visual.getWorldQuaternion(new T.Quaternion()).multiply(b.rotation);
@@ -219,7 +220,7 @@ export async function mountContact(scene:T.Scene, phys:Physics, model:Model, ins
     scene.remove(visual);
     all.forEach(c=>{noClimb!.delete(c);phys.world.removeCollider(c,false);});
     phys.world.updateSceneQueries();
-    for(const o of [visual,proxy])o.traverse(m=>{
+    if(!cache)for(const o of [visual,proxy])o.traverse(m=>{
       if(m instanceof T.Mesh){
         m.geometry.dispose();
         for(const mat of [m.material].flat()){mat.map?.dispose();mat.dispose();}

@@ -123,3 +123,24 @@ patch.release(); // 幂等，只撤当前遮让
 
 保留原始掷骰次序，按完整簇删顶点、索引，并从原始绘制前缀扣减，而不是额外唤醒其他远处植物。不改地形、碰撞、旧世界永久占地、存档或资源注册。装卸只重建相交驻留块，不用作每帧接口。
 [隔离构建](../checks/v01g/garden-prod.json)：B05 `9f09af27d1541dacc1f8ee4cb83d5e58b036686a` 与其只叠加上述 3 个源码的副本，在相同 B24 公共模型、依赖下分别用 `vite build --base=./ --outDir .studio-build/g6-before` 和 `... g6-after`；再执行 `node "$G/tests/v01g-scatter-build.mjs" .studio-build/g6-before .studio-build/g6-after`。两个目录 16/16 文件逐一同哈希；非 APK 验收。真实宿主量测随下节单独记录。
+
+## G.6b · 真实 E 地表菜畦组合（DEV / HOLD）
+
+- [可重复布局](../checks/v01g/garden-layout.json)：使用 [参数模板](../studio/examples/rural-garden.json) 和既有 Forge `rural-stage` 原件锁定链，取 E 的 field 预留点，对四向真实高程估算下坡主轴（本例 10.304846°）；四边界、道路退距、地形、相交、苗槽所有权均检查。不是在运行时改地图。门两翼用分离立柱和横杆，土床修整原垄位，槽口按实例纵坡，苗槽跨阶段保持 ID。原 0.24 m 麦苗在首测有根点超出窄垄，保留失败门禁，改用 0.21 m 模型重测。
+- [Chromium 实验](../checks/v01g/garden-host.json)：E 原地形，12 个模型 / 14 个实例（2 畦、8 株、门、2 围栏、1 槽）。320 处地基采样、123 处苗根投射实际土垄，苗根偏差低于 1 mm；5 个实体作物、3 处无碰撞幼苗。单次布点至门外，此后键盘步行、触屏开关、闭门阻挡、穿过 1.2 m 田间路并返回，387 个宿主物理步，0 攀爬/飞行/游水/稳定后离地，门动件峰值偏差 0.016 mm 内；两个 `locate/restore` 同区回读误差均 <15 mm（非冷启动）。拆卸后场景子节点及碰撞体数量还原。冒充准入、重复槽、移动苗根、非法/抛错遮让均拦截。
+- 现场发现菜畦穿草：G.6a 只处理接触范围和过道，跨块读取时 3003 簇草花中让出 367、59 簇林下中让出 4；覆盖重叠、卸载重载、低档绘制前缀及回滚后原始顶点、颜色、风摆和索引逐值一致。与 F/B 共享同一层；未处理整图河道。
+- 33 个实际哈希文件共 244887 B；工作集 28 GLB，21 张解码后图对象按 5 个内容与采样器组合绑定（非解码前去重）。8 株实际近/远/近切换；按 Three.js `onAfterRender` 单独计数，地块 19 次提交，1132/808/1132 面，42 个新增碰撞不随 LOD 改动。桌面软件渲染一次挂载约 216 ms，首次提交 118 ms、再次近景约 10 ms，非 FPS 或 Android 结论；尚需冷加载优化。相机遮挡、苗株造型及少量裸露地面尚待美术复核。水槽仅实体干槽，W11 驱动、完整村庄、真机、正式准入均未通过，不纳入安装包。
+- [既有机械回归](../checks/v01g/garden-legacy.json)：共享装载器复跑栅门、柜、闸、旧槽 1931 步和井轮 1083 步；另有原离线 CLI 16 正/26 负、G.5 七株及本次布局九种拒绝均通过。
+- 三幅游戏画面（操作 UI、开启后俯视、畦侧近景）与 JSON 以私有包归档，SHA-256 `490764e6865d982867a8c45f23e4a9c685dff33300a05c010433200fd3b0944e`；回执各自保存 PNG 哈希。压缩包不载资产、密钥或存档。
+
+沿用 G.2 的 E 一次性副本及 G.4 的 `rural-section.ts`。布局回执与缓存必须放在同一 G 工作树。以下为 Bash：
+
+```sh
+cd "$G"
+node tests/v01g-garden.mjs "$V01G_ZIP" "$THROWAWAY_E_1eafae16/district.json" "$THROWAWAY_E_1eafae16/studio/examples/creekwind-layout.json" > checks/v01g/garden-layout.json
+cp src/{eco,nature,scatter-trial}.ts "$THROWAWAY_E_1eafae16/src/"
+cp studio/forge/rural-{contact,frame,section,cultivation}.ts "$THROWAWAY_E_1eafae16/studio/forge/"
+cp tests/v01g-{rural-host,garden-host}.mjs "$THROWAWAY_E_1eafae16/tests/"
+cd "$THROWAWAY_E_1eafae16"
+CHROMIUM=/path/to/chromium WS_NAV_TIMEOUT=180000 node tests/v01g-rural-host.mjs "$G/.studio-build/v01g" --garden
+```

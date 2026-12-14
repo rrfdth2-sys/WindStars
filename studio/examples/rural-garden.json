@@ -1,0 +1,25 @@
+{
+  "schema": "forge-rural-garden/1",
+  "reserve": "cw-crop",
+  "aisleWidth_m": 1.20,
+  "gateOffset_m": -2.05,
+  "berms": [
+    {"id": "north", "offset_m": [-0.12,-1.49], "slots": ["sprout","carrot","heading","ripe"]},
+    {"id": "south", "offset_m": [0.04,1.52], "slots": ["corn-young","corn","wheat","grain"]}
+  ],
+  "trough": {"offset_m":[1.5,-1.65],"fallPct":0.5},
+  "recipes": {
+    "gate": {"asset_type":"fence_gate"},
+    "rail": {"asset_type":"wooden_fence","width":1.60},
+    "bed": {"asset_type":"farm_plot","width":1.06,"length":1.56,"furrow_count":2},
+    "trough": {"asset_type":"irrigation_trough","length":1.64},
+    "sprout": {"asset_type":"crop_cabbage","growth_stage":"seedling"},
+    "carrot": {"asset_type":"crop_carrot","growth_stage":"seedling"},
+    "heading": {"asset_type":"crop_cabbage","growth_stage":"growing"},
+    "ripe": {"asset_type":"crop_cabbage","growth_stage":"mature"},
+    "corn-young": {"asset_type":"crop_corn","growth_stage":"seedling"},
+    "corn": {"asset_type":"crop_corn","growth_stage":"growing"},
+    "wheat": {"asset_type":"crop_wheat","growth_stage":"growing","width":0.21},
+    "grain": {"asset_type":"crop_wheat","growth_stage":"mature","width":0.21}
+  }
+}

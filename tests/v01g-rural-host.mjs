@@ -9,8 +9,9 @@ const sha=b=>createHash("sha256").update(b).digest("hex");
 const key=o=>sha(JSON.stringify(o));
 const cache=process.argv[2];
 const channelOnly=process.argv.includes("--channel");
-const digest=channelOnly?"a8f2c91cf841c609cb91155381b9e9b001c3afaf6073e6b1b4c8e1fd6b84de1c":"5039b37ef23de32e004dff745b95c94b02ef7c1e402bcfec520b20cc2cbd9f7e";
-const raw=readFileSync(join(cache,channelOnly?"batches/channel":"batches/mechanics",digest+".json"));
+const garden=process.argv.includes("--garden");
+const digest=garden?"05f3667fc89c521396fcf5c731682adc222ecb340199fa4df7a42a099123bf58":channelOnly?"a8f2c91cf841c609cb91155381b9e9b001c3afaf6073e6b1b4c8e1fd6b84de1c":"5039b37ef23de32e004dff745b95c94b02ef7c1e402bcfec520b20cc2cbd9f7e";
+const raw=readFileSync(join(cache,garden?"batches/garden":channelOnly?"batches/channel":"batches/mechanics",digest+".json"));
 assert.equal(sha(raw),digest);
 const batch=JSON.parse(raw), district=read("district.json"), base=read("b24.json"), recipe=read("studio/examples/creekwind-layout.json");
 assert.equal(key(district),"2ef6898aa8b03c6259b0ee4a069b1fe9f5a9df4e039394588ba539a11d37f135");
@@ -48,7 +49,7 @@ await withBrowser(async(page,context,url,browser)=>{
     const metrics=await page.evaluate(label=>{
       const start=performance.now();window.tick(performance.now());
       const submit=performance.now()-start;
-      if(label!=="cw-gate-control")window.fieldTest.details();
+      if(!label.endsWith("-control"))window.fieldTest.details();
       const {calls,triangles}=debug.renderer.info.render;
       return {calls,triangles,textures:debug.renderer.info.memory.textures,
           normalFrameSubmitMs:+submit.toFixed(2),camera:label.endsWith("control")?"player":"detail"};
@@ -56,6 +57,12 @@ await withBrowser(async(page,context,url,browser)=>{
     const shot=await page.screenshot({path:"v03-shots/"+label+".png",timeout:90000});
     return {sha256:sha(shot),...metrics};
   };
+  if(garden){
+    const {testGarden}=await import("./v01g-garden-host.mjs");
+    await testGarden({page,report,payload,cache,sha,step,draw,batch});
+    assert.equal(await page.evaluate(()=>localStorage.getItem("windstars.save.2")),"v01g-isolation-guard");
+    return;
+  }
   let orientation=0;
   for(const inst of batch.instances) {
     const model=batch.models[inst.modelId], {lod0,col}=model.lods;

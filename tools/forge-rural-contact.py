@@ -8,7 +8,8 @@ import numpy as np
 VARIANTS = {"fence_gate": "gate-pivot.1", "cupboard": "front-clear.2",
             "sluice_gate": "sluice-travel.1", "irrigation_trough": "open-section.1",
             "stone_well": "windlass-tangent.1",
-            "crop_cabbage": "trim-poles.1", "fruit_tree": "trim-poles.1"}
+            "crop_cabbage": "trim-poles.1", "fruit_tree": "trim-poles.1",
+            "farm_plot":"seated-furrows.1", "wooden_fence":"open-rails.1"}
 
 
 def require(ok, why):
@@ -140,6 +141,46 @@ class Contact:
                 add_box(mc, lo, hi, material)
             self._add_col(boxes, lo, hi, key)
 
+        if kind == "wooden_fence":
+            # Preserve the two posts and rail centres. Mate the outer faces to
+            # the real snap anchors. Replace the upstream full solid wall proxy.
+            timber=mc.buckets[self.wood_mat]
+            require(len(timber.positions)==4 and self.W>=.45 and h>=.6, "fence topology")
+            posts,rails=timber.positions[:2],timber.positions[2:]
+            boxes.clear()
+            for i,p in enumerate(posts):
+                sign=(i*2-1)
+                p[p[:,0]*sign>w-.01,0]=sign*w
+                solid(tuple(p.min(0)),tuple(p.max(0)),"fence-post-"+str(i))
+            timber.vert_count-=sum(len(p) for p in rails)
+            for attr in ("positions","normals","uvs","indices"):
+                del getattr(timber,attr)[2:]
+            for i,p in enumerate(rails):
+                y=float(p[:,1].mean())
+                solid((-w+.04,y-.04,-.0225),(w-.04,y+.04,.0225),"fence-rail-"+str(i),self.wood_mat)
+            return
+        if kind == "farm_plot":
+            # The provider places outer furrow *centres* at the timber margin,
+            # extending the raised soil through the frame. Bring the edges in;
+            # keep slot ids and y, z. Recover every timbers' and ridge's contact.
+            soil,frame=mc.buckets["soil_furrow"].positions,mc.buckets[self.wood_mat].positions
+            n=len(soil)-1
+            require(n==self.p.furrow_count and len(frame)==4 and d>=.60 and
+                    float(soil[0][:,1].min())<0 and w>=.14+n*.14,"infeasible furrow layout")
+            width=float(np.ptp(soil[1][:,0]))
+            limit=w-.09-.035-width/2
+            require(.12<=width and (n==1 or 2*limit/(n-1)>width+.01),"furrow clearance")
+            target={i:round(float(x),3) for i,x in enumerate(np.linspace(-limit,limit,n) if n>1 else [0.])}
+            for i,p in enumerate(soil[1:]):
+                p[:,0]+=target[i]-float(p[:,0].mean())
+            for a in self.anchors.mount_anchors:
+                require(a.id.startswith("crop_slot_"),"farm anchor type")
+                a.pos[0]=target[int(a.id.split("_")[2])]
+            boxes.clear()
+            labels=["farm_soil_base"]+["ridge-"+str(i) for i in range(n)]+["border-"+str(i) for i in range(4)]
+            for p,k in zip(soil+frame,labels):
+                solid(tuple(p.min(0)),tuple(p.max(0)),k)
+            return
         if kind in ("crop_cabbage", "fruit_tree"):
             require(not sub_nodes,"expected static vegetation")
             return trim_repeated_faces(mc)
