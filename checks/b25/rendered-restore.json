@@ -1,0 +1,937 @@
+{
+  "schema": "windstars.b25.rendered-restore.1",
+  "src": {
+    "b11": "127248549f710fa26256dda568e2b1487cee5792",
+    "source": "49de70ae96217fb7c356bb05e28964af78568383",
+    "f05c": "4190857bbff8c97d56f05f3bc74bb2abba9ef8df",
+    "trial": "ef65e7a0124b9aa4d20ae90ed0833ee5688ac7a4"
+  },
+  "payload": {
+    "files": 71,
+    "bytes": 19785138,
+    "sha256": "ad6dddd474e6c7fcc9b96c6bbfa19121eceb178d22dc265bb9a702d8ceab71e4"
+  },
+  "old": "7450f311861139f418a50fd06a62f0dab7ad19bb8cda4a19b3cb13f4c8e68658",
+  "entry": "https://appassets.androidplatform.net/index.html",
+  "composition": {
+    "b11BitmapLease": true,
+    "thresholdCandidateInBuild": false,
+    "admission": "HOLD"
+  },
+  "fixture": "three matched synthetic v2 files imported by UI; same bytes in both variants; witness XYZ rounded to 1 mm at loft; unmodified in-game saves",
+  "observation": "actual Three root transform on default-framebuffer submit; original timestamp, render, and physics continue. Inspect first submit, buffer exposed at loader removal, next uncovered submit, final 3-sample natural settle, then separately save UI position. Not compositor scanout or physics-ray sample.",
+  "gateMm": 50,
+  "cases": [
+    {
+      "id": "old-meadow",
+      "location": {
+        "region": "windstars.base.site.meadow",
+        "layer": "L0",
+        "xyz": [
+          239.9995,
+          3.2432174249378534,
+          16.999500000000012
+        ],
+        "yaw": 0
+      },
+      "worldXYZ": [
+        239.9995,
+        21.5229,
+        131.9995
+      ],
+      "witness": "F05 old survey; absolute Y recorded to 0.1 mm",
+      "payloadSHA256": "6c580458abd0daebb242c198b22a4ed1bb2da1f1ffe22aed3b6fb9ee9e8f2288"
+    },
+    {
+      "id": "loft-path-flat",
+      "location": {
+        "region": "windstars.base.network.creekwind",
+        "layer": "L0",
+        "xyz": [
+          322.328,
+          17.953,
+          106.422
+        ],
+        "yaw": 0
+      },
+      "worldXYZ": [
+        322.328,
+        17.953,
+        106.422
+      ],
+      "witness": "from path before edge",
+      "priorNativeRestoreMm": 13.137,
+      "payloadSHA256": "f3c54d09433ec7d60843a7573e98c6d402d7e7faffc45fd403b4def5990f4b7f"
+    },
+    {
+      "id": "loft-tread-edge",
+      "location": {
+        "region": "windstars.base.network.creekwind",
+        "layer": "L0",
+        "xyz": [
+          322.549,
+          17.987,
+          106.403
+        ],
+        "yaw": 0
+      },
+      "worldXYZ": [
+        322.549,
+        17.987,
+        106.403
+      ],
+      "witness": "nearest recorded HOLD",
+      "priorNativeRestoreMm": 54.243,
+      "payloadSHA256": "04f314d3ca7f1448a2c0b2ff805d7265d5570b38f79692ca88cea4d80abaea11"
+    }
+  ],
+  "runs": [
+    {
+      "variant": "B24",
+      "id": "old-meadow",
+      "inputSHA256": "6c580458abd0daebb242c198b22a4ed1bb2da1f1ffe22aed3b6fb9ee9e8f2288",
+      "incomplete": false,
+      "observerBeforeFirstDraw": true,
+      "readyIndex": 0,
+      "publicFrame": {
+        "worldXYZ": [
+          239.9995,
+          21.560729604625703,
+          131.9995
+        ],
+        "atMs": 20591.199999999255,
+        "covered": true,
+        "ready": false,
+        "draws": 615
+      },
+      "nextPublicRender": {
+        "worldXYZ": [
+          239.99949645996094,
+          21.522774353027344,
+          131.99949645996094
+        ],
+        "atMs": 20615.099999997765,
+        "covered": false,
+        "ready": true,
+        "draws": 613
+      },
+      "firstSceneSubmit": {
+        "worldXYZ": [
+          239.9995,
+          21.560729604625703,
+          131.9995
+        ],
+        "atMs": 20591.199999999255,
+        "covered": true,
+        "ready": false,
+        "draws": 615
+      },
+      "trace": [
+        [
+          0,
+          [
+            239.9995,
+            21.560729604625703,
+            131.9995
+          ],
+          true
+        ],
+        [
+          23.9,
+          [
+            239.99949645996094,
+            21.522774353027344,
+            131.99949645996094
+          ],
+          false
+        ],
+        [
+          37.5,
+          [
+            239.9994811706543,
+            21.522867809295654,
+            131.9994811706543
+          ],
+          false
+        ],
+        [
+          49.4,
+          [
+            239.9994659729004,
+            21.522865909576417,
+            131.9994659729004
+          ],
+          false
+        ],
+        [
+          154.5,
+          [
+            239.99937442016602,
+            21.522837299346925,
+            131.99937442016602
+          ],
+          false
+        ],
+        [
+          266.9,
+          [
+            239.99928286743165,
+            21.522709800720214,
+            131.99928286743165
+          ],
+          false
+        ],
+        [
+          289.8,
+          [
+            239.9992523803711,
+            21.522839057922365,
+            131.9992523803711
+          ],
+          false
+        ],
+        [
+          383,
+          [
+            239.99917602539062,
+            21.522684707641602,
+            131.99917602539062
+          ],
+          false
+        ]
+      ],
+      "tailRangeMm": 0.153,
+      "saved": {
+        "region": "windstars.base.site.meadow",
+        "layer": "L0",
+        "xyz": [
+          239.99891662597656,
+          3.242914394542346,
+          16.998916625976562
+        ],
+        "yaw": 0
+      },
+      "knownRegion": true,
+      "preImportBackupSame": true,
+      "preImportBackupSHA256": "08cf797ddd7fef1397b744a05ccf9be0d753444c391c468e35e7fe8a7919f5ea",
+      "emptySessionTrial": true,
+      "mode": "old baseline",
+      "gateValuesMm": {
+        "firstSceneSubmit": 37.82960462570273,
+        "firstExposedBuffer": 37.82960462570273,
+        "firstNewPublicRender": 0.1257466718876212,
+        "maxTail": 0.5062310684254492,
+        "afterExplicitSave": 0.8789072323471528
+      },
+      "publicSignedYmm": 37.83,
+      "witnessQuantumMm": 0.05,
+      "gateViolations": [],
+      "verdict": "PASS scoped"
+    },
+    {
+      "variant": "B24",
+      "id": "loft-path-flat",
+      "inputSHA256": "f3c54d09433ec7d60843a7573e98c6d402d7e7faffc45fd403b4def5990f4b7f",
+      "incomplete": false,
+      "observerBeforeFirstDraw": true,
+      "readyIndex": 0,
+      "publicFrame": {
+        "worldXYZ": [
+          0,
+          18.337682575062146,
+          115
+        ],
+        "atMs": 21940.699999999255,
+        "covered": true,
+        "ready": false,
+        "draws": 1313
+      },
+      "nextPublicRender": {
+        "worldXYZ": [
+          -5.50888599645889e-21,
+          18.298239364624024,
+          115
+        ],
+        "atMs": 21992.400000002235,
+        "covered": false,
+        "ready": true,
+        "draws": 1295
+      },
+      "firstSceneSubmit": {
+        "worldXYZ": [
+          0,
+          18.337682575062146,
+          115
+        ],
+        "atMs": 21940.699999999255,
+        "covered": true,
+        "ready": false,
+        "draws": 1313
+      },
+      "trace": [
+        [
+          0,
+          [
+            0,
+            18.337682575062146,
+            115
+          ],
+          true
+        ],
+        [
+          51.7,
+          [
+            -5.50888599645889e-21,
+            18.298239364624024,
+            115
+          ],
+          false
+        ],
+        [
+          78.7,
+          [
+            -0.00001323403012065683,
+            18.298323287963868,
+            114.99993133544922
+          ],
+          false
+        ],
+        [
+          118.5,
+          [
+            -0.000026465497285244062,
+            18.29831756591797,
+            114.99986267089844
+          ],
+          false
+        ],
+        [
+          137.3,
+          [
+            -0.00003088560582545975,
+            18.29832117843628,
+            114.99983973693848
+          ],
+          false
+        ],
+        [
+          167.8,
+          [
+            -0.00003967145907517931,
+            18.298294231414797,
+            114.99979414367675
+          ],
+          false
+        ],
+        [
+          192.6,
+          [
+            -0.000044117339639341626,
+            18.29833443450928,
+            114.9997710723877
+          ],
+          false
+        ],
+        [
+          236.1,
+          [
+            -0.000057352117873960344,
+            18.298273708343505,
+            114.99970240783692
+          ],
+          false
+        ],
+        [
+          251.2,
+          [
+            -0.00006174392867251281,
+            18.298279407501223,
+            114.99967961120605
+          ],
+          false
+        ]
+      ],
+      "tailRangeMm": 0.108,
+      "saved": {
+        "region": "windstars.base.site.meadow",
+        "layer": "L0",
+        "xyz": [
+          -0.0001279246644116938,
+          0.01851101319468995,
+          -0.00066375732421875
+        ],
+        "yaw": 0
+      },
+      "knownRegion": false,
+      "preImportBackupSame": true,
+      "preImportBackupSHA256": "5b209f8867349d4c6545656306c492433dd18f74e3293b45f168fbebf0983331",
+      "emptySessionTrial": true,
+      "mode": "old baseline",
+      "verdict": "Safe original-world fallback, positional comparison not applicable",
+      "fallbackNotice": true
+    },
+    {
+      "variant": "B24",
+      "id": "loft-tread-edge",
+      "inputSHA256": "04f314d3ca7f1448a2c0b2ff805d7265d5570b38f79692ca88cea4d80abaea11",
+      "incomplete": false,
+      "observerBeforeFirstDraw": true,
+      "readyIndex": 0,
+      "publicFrame": {
+        "worldXYZ": [
+          0,
+          18.337682575062146,
+          115
+        ],
+        "atMs": 32725.5,
+        "covered": true,
+        "ready": false,
+        "draws": 1313
+      },
+      "nextPublicRender": {
+        "worldXYZ": [
+          -5.50888599645889e-21,
+          18.298239364624024,
+          115
+        ],
+        "atMs": 32816.599999997765,
+        "covered": false,
+        "ready": true,
+        "draws": 1295
+      },
+      "firstSceneSubmit": {
+        "worldXYZ": [
+          0,
+          18.337682575062146,
+          115
+        ],
+        "atMs": 32725.5,
+        "covered": true,
+        "ready": false,
+        "draws": 1313
+      },
+      "trace": [
+        [
+          0,
+          [
+            0,
+            18.337682575062146,
+            115
+          ],
+          true
+        ],
+        [
+          91.1,
+          [
+            -5.50888599645889e-21,
+            18.298239364624024,
+            115
+          ],
+          false
+        ],
+        [
+          123.4,
+          [
+            -0.000022046042271541277,
+            18.29822819519043,
+            114.99988560485839
+          ],
+          false
+        ],
+        [
+          155.5,
+          [
+            -0.000035278438430396693,
+            18.298220493316652,
+            114.99981694030761
+          ],
+          false
+        ],
+        [
+          180.9,
+          [
+            -0.00003969792305724697,
+            18.298294677734376,
+            114.99979400634766
+          ],
+          false
+        ],
+        [
+          212.1,
+          [
+            -0.000048512520224904495,
+            18.29818625640869,
+            114.99974827575683
+          ],
+          false
+        ],
+        [
+          235.2,
+          [
+            -0.000057325653717270675,
+            18.29827370452881,
+            114.99970254516602
+          ],
+          false
+        ],
+        [
+          283.4,
+          [
+            -0.00006616600148845465,
+            18.29816116333008,
+            114.9996566772461
+          ],
+          false
+        ]
+      ],
+      "tailRangeMm": 0.099,
+      "saved": {
+        "region": "windstars.base.site.meadow",
+        "layer": "L0",
+        "xyz": [
+          -0.00016321949078701437,
+          0.0183813134876587,
+          -0.00084686279296875
+        ],
+        "yaw": 0
+      },
+      "knownRegion": false,
+      "preImportBackupSame": true,
+      "preImportBackupSHA256": "95bcac8c0227b714b8f31fa54a6b833f62d13fdf97476e1790f8ade783cc6119",
+      "emptySessionTrial": true,
+      "mode": "old baseline",
+      "verdict": "Safe original-world fallback, positional comparison not applicable",
+      "fallbackNotice": true
+    },
+    {
+      "variant": "B25-F05a-version",
+      "id": "old-meadow",
+      "inputSHA256": "6c580458abd0daebb242c198b22a4ed1bb2da1f1ffe22aed3b6fb9ee9e8f2288",
+      "incomplete": false,
+      "observerBeforeFirstDraw": true,
+      "readyIndex": 0,
+      "publicFrame": {
+        "worldXYZ": [
+          239.9995,
+          21.560729604625703,
+          131.9995
+        ],
+        "atMs": 23459.10000000149,
+        "covered": true,
+        "ready": false,
+        "draws": 635
+      },
+      "nextPublicRender": {
+        "worldXYZ": [
+          239.99949645996094,
+          21.522774353027344,
+          131.99949645996094
+        ],
+        "atMs": 23498.900000002235,
+        "covered": false,
+        "ready": true,
+        "draws": 633
+      },
+      "firstSceneSubmit": {
+        "worldXYZ": [
+          239.9995,
+          21.560729604625703,
+          131.9995
+        ],
+        "atMs": 23459.10000000149,
+        "covered": true,
+        "ready": false,
+        "draws": 635
+      },
+      "trace": [
+        [
+          0,
+          [
+            239.9995,
+            21.560729604625703,
+            131.9995
+          ],
+          true
+        ],
+        [
+          39.8,
+          [
+            239.99949645996094,
+            21.522774353027344,
+            131.99949645996094
+          ],
+          false
+        ],
+        [
+          91,
+          [
+            239.99943548583985,
+            21.522856399536135,
+            131.99943548583985
+          ],
+          false
+        ],
+        [
+          108.2,
+          [
+            239.99942010498046,
+            21.522876838684084,
+            131.99942010498046
+          ],
+          false
+        ],
+        [
+          302.6,
+          [
+            239.99932855224608,
+            21.522755523681642,
+            131.99932855224608
+          ],
+          false
+        ],
+        [
+          392.6,
+          [
+            239.99923709106446,
+            21.522705955505373,
+            131.99923709106446
+          ],
+          false
+        ],
+        [
+          487,
+          [
+            239.99914553833008,
+            21.52278576660156,
+            131.99914553833008
+          ],
+          false
+        ],
+        [
+          558.1,
+          [
+            239.99908447265625,
+            21.522781982421876,
+            131.99908447265625
+          ],
+          false
+        ]
+      ],
+      "tailRangeMm": 0.229,
+      "saved": {
+        "region": "windstars.base.site.meadow",
+        "layer": "L0",
+        "xyz": [
+          239.99880981445312,
+          3.2430116693226196,
+          16.998809814453125
+        ],
+        "yaw": 0
+      },
+      "knownRegion": true,
+      "preImportBackupSame": true,
+      "preImportBackupSHA256": "a685ddc1fa42e3d58f0079c8baa840ac37a3f1dad444003dbf6913cbcff3ddb4",
+      "emptySessionTrial": true,
+      "mode": "frozen combined production",
+      "gateValuesMm": {
+        "firstSceneSubmit": 37.82960462570273,
+        "firstExposedBuffer": 37.82960462570273,
+        "firstNewPublicRender": 0.1257466718876212,
+        "maxTail": 0.599378090668862,
+        "afterExplicitSave": 0.9975207022729587
+      },
+      "publicSignedYmm": 37.83,
+      "witnessQuantumMm": 0.05,
+      "gateViolations": [],
+      "verdict": "PASS scoped"
+    },
+    {
+      "variant": "B25-F05a-version",
+      "id": "loft-path-flat",
+      "inputSHA256": "f3c54d09433ec7d60843a7573e98c6d402d7e7faffc45fd403b4def5990f4b7f",
+      "incomplete": false,
+      "observerBeforeFirstDraw": true,
+      "readyIndex": 0,
+      "publicFrame": {
+        "worldXYZ": [
+          322.328,
+          17.99791862344742,
+          106.422
+        ],
+        "atMs": 20234.400000002235,
+        "covered": true,
+        "ready": false,
+        "draws": 442
+      },
+      "nextPublicRender": {
+        "worldXYZ": [
+          322.3280029296875,
+          17.952969207763672,
+          106.4219970703125
+        ],
+        "atMs": 20268.300000000745,
+        "covered": false,
+        "ready": true,
+        "draws": 438
+      },
+      "firstSceneSubmit": {
+        "worldXYZ": [
+          322.328,
+          17.99791862344742,
+          106.422
+        ],
+        "atMs": 20234.400000002235,
+        "covered": true,
+        "ready": false,
+        "draws": 442
+      },
+      "trace": [
+        [
+          0,
+          [
+            322.328,
+            17.99791862344742,
+            106.422
+          ],
+          true
+        ],
+        [
+          33.9,
+          [
+            322.3280029296875,
+            17.952969207763672,
+            106.4219970703125
+          ],
+          false
+        ],
+        [
+          48.7,
+          [
+            322.3280029296875,
+            17.95309120178223,
+            106.42201231384277
+          ],
+          false
+        ],
+        [
+          63.7,
+          [
+            322.3280029296875,
+            17.95312730026245,
+            106.42201991271973
+          ],
+          false
+        ],
+        [
+          72.8,
+          [
+            322.3280029296875,
+            17.95302493286133,
+            106.42202755737304
+          ],
+          false
+        ],
+        [
+          364.5,
+          [
+            322.3280029296875,
+            17.953053413391114,
+            106.42207333374023
+          ],
+          false
+        ],
+        [
+          383.8,
+          [
+            322.3280029296875,
+            17.953047420501708,
+            106.42208097839355
+          ],
+          false
+        ],
+        [
+          463.6,
+          [
+            322.3280029296875,
+            17.952966094970705,
+            106.42211911010742
+          ],
+          false
+        ]
+      ],
+      "tailRangeMm": 0.099,
+      "saved": {
+        "region": "windstars.base.network.creekwind",
+        "layer": "L0",
+        "xyz": [
+          322.3280029296875,
+          17.953034057617188,
+          106.4222640991211
+        ],
+        "yaw": 0
+      },
+      "knownRegion": true,
+      "preImportBackupSame": true,
+      "preImportBackupSHA256": "c2b2fe0c63126de34bb80be1ff03eb46f5bf0b47e8011dd8c09a885c24fe77cd",
+      "emptySessionTrial": true,
+      "mode": "frozen combined production",
+      "gateValuesMm": {
+        "firstSceneSubmit": 44.91862344741904,
+        "firstExposedBuffer": 44.91862344741904,
+        "firstNewPublicRender": 0.031069727321663836,
+        "maxTail": 0.1238763567837318,
+        "afterExplicitSave": 0.26630217821418406
+      },
+      "publicSignedYmm": 44.919,
+      "witnessQuantumMm": 0.8660254037844386,
+      "gateViolations": [],
+      "verdict": "PASS scoped"
+    },
+    {
+      "variant": "B25-F05a-version",
+      "id": "loft-tread-edge",
+      "inputSHA256": "04f314d3ca7f1448a2c0b2ff805d7265d5570b38f79692ca88cea4d80abaea11",
+      "incomplete": false,
+      "observerBeforeFirstDraw": true,
+      "readyIndex": 0,
+      "publicFrame": {
+        "worldXYZ": [
+          322.549,
+          17.99042687654495,
+          106.403
+        ],
+        "atMs": 19580.10000000149,
+        "covered": true,
+        "ready": false,
+        "draws": 445
+      },
+      "nextPublicRender": {
+        "worldXYZ": [
+          322.54876708984375,
+          17.986839904785157,
+          106.40303039550781
+        ],
+        "atMs": 19608.89999999851,
+        "covered": false,
+        "ready": true,
+        "draws": 441
+      },
+      "firstSceneSubmit": {
+        "worldXYZ": [
+          322.549,
+          17.99042687654495,
+          106.403
+        ],
+        "atMs": 19580.10000000149,
+        "covered": true,
+        "ready": false,
+        "draws": 445
+      },
+      "trace": [
+        [
+          0,
+          [
+            322.549,
+            17.99042687654495,
+            106.403
+          ],
+          true
+        ],
+        [
+          28.8,
+          [
+            322.54876708984375,
+            17.986839904785157,
+            106.40303039550781
+          ],
+          false
+        ],
+        [
+          44.2,
+          [
+            322.54870593261717,
+            17.986643566131594,
+            106.40303804016114
+          ],
+          false
+        ],
+        [
+          139.4,
+          [
+            322.5483400878906,
+            17.986390426635744,
+            106.40308377075195
+          ],
+          false
+        ],
+        [
+          272.1,
+          [
+            322.5479738769531,
+            17.986217033386232,
+            106.40312954711914
+          ],
+          false
+        ],
+        [
+          349.1,
+          [
+            322.5477299804688,
+            17.986009460449218,
+            106.40316003417969
+          ],
+          false
+        ],
+        [
+          486,
+          [
+            322.5473637695313,
+            17.98576333618164,
+            106.40320581054688
+          ],
+          false
+        ],
+        [
+          533.8,
+          [
+            322.5471806640625,
+            17.985744445800783,
+            106.40322869873047
+          ],
+          false
+        ]
+      ],
+      "tailRangeMm": 0.614,
+      "saved": {
+        "region": "windstars.base.network.creekwind",
+        "layer": "L0",
+        "xyz": [
+          322.54620361328125,
+          17.985102310180665,
+          106.40335083007812
+        ],
+        "yaw": 0
+      },
+      "knownRegion": true,
+      "preImportBackupSame": true,
+      "preImportBackupSHA256": "3e1748d10f7df8745ef970dffdec87bee58e3630ce9c9935f758d203969dbf18",
+      "emptySessionTrial": true,
+      "mode": "frozen combined production",
+      "gateValuesMm": {
+        "firstSceneSubmit": 3.426876544953217,
+        "firstExposedBuffer": 3.426876544953217,
+        "firstNewPublicRender": 0.2842560563720787,
+        "maxTail": 2.2223192186989755,
+        "afterExplicitSave": 3.3976590580567647
+      },
+      "publicSignedYmm": 3.427,
+      "witnessQuantumMm": 0.8660254037844386,
+      "gateViolations": [],
+      "verdict": "PASS scoped"
+    }
+  ],
+  "release": "HOLD",
+  "android": "NOT RUN",
+  "status": "PASS observed cases; release HOLD",
+  "breach": []
+}

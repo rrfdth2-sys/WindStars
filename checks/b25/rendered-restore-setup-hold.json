@@ -1,0 +1,100 @@
+{
+  "schema": "windstars.b25.rendered-restore.1",
+  "src": {
+    "b11": "127248549f710fa26256dda568e2b1487cee5792",
+    "source": "49de70ae96217fb7c356bb05e28964af78568383",
+    "f05c": "4190857bbff8c97d56f05f3bc74bb2abba9ef8df",
+    "trial": "ef65e7a0124b9aa4d20ae90ed0833ee5688ac7a4"
+  },
+  "payload": {
+    "files": 71,
+    "bytes": 19785138,
+    "sha256": "ad6dddd474e6c7fcc9b96c6bbfa19121eceb178d22dc265bb9a702d8ceab71e4"
+  },
+  "old": "7450f311861139f418a50fd06a62f0dab7ad19bb8cda4a19b3cb13f4c8e68658",
+  "entry": "https://appassets.androidplatform.net/index.html",
+  "composition": {
+    "b11BitmapLease": true,
+    "thresholdCandidateInBuild": false,
+    "admission": "HOLD"
+  },
+  "fixture": "three matched synthetic v2 files imported by UI; same bytes in both variants; witness XYZ rounded to 1 mm at loft; unmodified in-game saves",
+  "observation": "actual Three root transform on default-framebuffer submit; original timestamp, render, and physics continue. Inspect first submit, buffer exposed at loader removal, next uncovered submit, final 3-sample natural settle, then separately save UI position. Not compositor scanout or physics-ray sample.",
+  "gateMm": 50,
+  "cases": [
+    {
+      "id": "old-meadow",
+      "location": {
+        "region": "windstars.base.site.meadow",
+        "layer": "L0",
+        "xyz": [
+          239.9995,
+          3.2432174249378534,
+          16.999500000000012
+        ],
+        "yaw": 0
+      },
+      "worldXYZ": [
+        239.9995,
+        21.5229,
+        131.9995
+      ],
+      "witness": "F05 old survey; absolute Y recorded to 0.1 mm",
+      "payloadSHA256": "6c580458abd0daebb242c198b22a4ed1bb2da1f1ffe22aed3b6fb9ee9e8f2288"
+    },
+    {
+      "id": "loft-path-flat",
+      "location": {
+        "region": "windstars.base.network.creekwind",
+        "layer": "L0",
+        "xyz": [
+          322.328,
+          17.953,
+          106.422
+        ],
+        "yaw": 0
+      },
+      "worldXYZ": [
+        322.328,
+        17.953,
+        106.422
+      ],
+      "witness": "from path before edge",
+      "priorNativeRestoreMm": 13.137,
+      "payloadSHA256": "f3c54d09433ec7d60843a7573e98c6d402d7e7faffc45fd403b4def5990f4b7f"
+    },
+    {
+      "id": "loft-tread-edge",
+      "location": {
+        "region": "windstars.base.network.creekwind",
+        "layer": "L0",
+        "xyz": [
+          322.549,
+          17.987,
+          106.403
+        ],
+        "yaw": 0
+      },
+      "worldXYZ": [
+        322.549,
+        17.987,
+        106.403
+      ],
+      "witness": "nearest recorded HOLD",
+      "priorNativeRestoreMm": 54.243,
+      "payloadSHA256": "04f314d3ca7f1448a2c0b2ff805d7265d5570b38f79692ca88cea4d80abaea11"
+    }
+  ],
+  "runs": [
+    {
+      "variant": "B24",
+      "id": "old-meadow",
+      "inputSHA256": "6c580458abd0daebb242c198b22a4ed1bb2da1f1ffe22aed3b6fb9ee9e8f2288",
+      "incomplete": true
+    }
+  ],
+  "release": "HOLD",
+  "android": "NOT RUN",
+  "status": "HOLD",
+  "failure": "AssertionError [ERR_ASSERTION]: pre-import backup\n+ actual - expected\n... Skipped lines\n\n  {\n    clock: {\n      elapsed: 0,\n      flow: true,\n+     hour: 9.107223333333334,\n-     hour: 9.1,\n      mode: 0,\n      seed: 73491,\n      snow: 0,\n      wet: 0\n    },\n...\n      xyz: [\n+       -0.00009263333777198568,\n+       0.01849575440562745,\n+       -0.00048065185546875\n-       0,\n-       0.05799999999999983,\n-       0\n      ],\n      yaw: 0\n    },\n    prefs: {\n      adaptive: true,\n\n    at file://./tests/b25-rendered-restore.mjs:381:14"
+}

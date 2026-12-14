@@ -119,3 +119,26 @@ Recheck without a build. Fetch the exact Git refs in the matrix and retain the s
 ```sh
 node tests/b25-release-blockers.mjs candidate-control
 ```
+
+## Threshold restore: first exposed buffer and settled pose
+
+[Production-root receipt](../checks/b25/rendered-restore.json), not a build or a new release. The frozen F05a + version overlay has B11's bitmap and same-generation mount ownership. It **does not** have the test-only [bare-contact restoration](https://github.com/rrfdth2-sys/WindStars/commit/ef65e7a0124b9aa4d20ae90ed0833ee5688ac7a4), a changed Game.warp, or F06. F05c and the combined stage's existing 71-file manifest are unchanged.
+
+Three synthetic v2 payloads were imported by the shipped UI with matching SHA-256 on the original B24 assets and the exact B25 Web overlay. Those were the common meadow pose, the flat approach to the loft, and the nearest documented edge witness (about 9 mm from the historic failure point; not the identical save). The observer was armed before the first draw. It tracked the actual Liora scene-root pose at main WebGL submission, in the buffer exposed when the loading overlay went away, and on the next uncovered render. The late pose comes from three subsequent natural frames; the final saved position is measured separately. This is a browser rendering observation, not display scanout, an internal WorldCore.restore return value, or a clock/step override. Each file triggers a cold **document** reload in a disposable browse profile, not an Android restart.
+
+| Runtime / file | First exposed buffer (mm) | Next uncovered render (mm) | Last 3 max error (mm) | Position written by save (mm) |
+|---|---:|---:|---:|---:|
+| B24 / old meadow | 37.830 | 0.126 | 0.506 | 0.879 |
+| B25 / old meadow | 37.830 | 0.126 | 0.599 | 0.998 |
+| B25 / loft flat approach | 44.919 | 0.031 | 0.124 | 0.266 |
+| B25 / loft edge | 3.427 | 0.284 | 2.222 | 3.398 |
+
+B24 does not own Creekwind: both loft imports showed the original safe meadow fallback, not a position pass at the loft. All six imports backed up the exact value present at confirmation before replacing it, kept exploration data, and did not overwrite the backup during the subsequent save. The [initial setup failure](../checks/b25/rendered-restore-setup-hold.json) compared an earlier read while the import UI saves again on confirmation. The rerun observed the actual preimage and backup through the native write, with no storage injection.
+
+The 50 mm rendered-frame/save gate held for these observed poses without loosening it: the highest first exposed error was 44.919 mm, plus at most 0.866 mm for millimetre-rounded loft reference coordinates. The historical raw restore miss and the earlier variable DEV first-frame failure **remain distinct evidence**. This one run does not prove all loft poses or startup timings pass, fix the raw resolver, or justify promoting the contact patch. Preserve the release HOLD and independent asset admission, full route and Android gates. No APK, signing or Android install.
+
+Reproduce with the unchanged local stage, pinned Chromium, and the exact donor refs in the receipt. No new bundle or copy of private resources is needed. Use a fresh run ID. Exit 2 retains any observed gate failure; exit 1 indicates the test itself did not finish.
+
+```sh
+node tests/b25-rendered-restore.mjs candidate-control frame-r2
+```
