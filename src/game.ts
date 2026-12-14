@@ -502,7 +502,7 @@ export class Adventure {
       else this.aim(yaw);
     }
     const request = this.queue[0];
-    if (request && (request.until < this.time || this.handle(request.code)) && this.queue[0] === request)
+    if (request && (request.until < this.time || (this.swim && up && run && request.code === "jump") || this.handle(request.code)) && this.queue[0] === request)
       this.queue.shift();
     if (this.strike > 0 && (this.strike -= h) <= 0) this.resolve();
     let frost = this.left > 0 && this.action === "frost";

@@ -595,7 +595,7 @@ async function boot() {
       const tip = {
         L0: "穿过银月门，沿幽蓝花径向北行至矿口。流灯古镇东南的听风楼可登楼。",
         "L-1": "沿铜轨北行穿过晶厅和石柱遗迹，顺斜坡下到夜镜地湖。向南回地表。",
-        "L-2": "到石幕前按住潜水或 Shift，穿过石幕后松开上浮。向南原路返回。",
+        "L-2": "到石幕前按住潜水或 Shift，穿过石幕后按住上浮。向南原路返回。",
         "L+1": "星落山巅向东可走听云栈道。向北升至 105 米可抵达云栈渡口。",
         "L+2":
           "云栈渡口向北过悬桥，向东登舟。走上甲板点按交互或按 F 启航，空船可在岸边召回。",
@@ -1157,7 +1157,7 @@ async function boot() {
       el("en").textContent = world.layer(p) + "  ·  " + (wet?"潜深 "+(wet.surfaceY-p.y).toFixed(1)+" / "+wet.depth.toFixed(1):Math.round(p.y)) + " m";
       if(wet&&wet.body.layer==="L0"){
         const nearby=siteAt(p);
-        el("route").textContent=insideVault(p)?"沿蓝灯穿洞 · 南北双出口":nearby?"◇ "+nearby.title+" · 松开潜水上浮":mobile?"按住潜水下潜 · 松开上浮":"按住 Shift 下潜 · 松开上浮";
+        el("route").textContent=insideVault(p)?"沿蓝灯穿洞 · 南北双出口":nearby?"◇ "+nearby.title+" · 按住上浮 · 松开保持深度":mobile?"按住潜水下潜 · 按住「升」上浮":"按住 Shift 下潜 · 按住「升」上浮";
       }
       if(wet&&wet.body.id.startsWith("echo-"))el("route").textContent="西返琉璃暗河 · 东行蓝萤庭";
       el("read").textContent = el("hour").textContent = [
@@ -1207,8 +1207,8 @@ async function boot() {
     inter.textContent = near ? (mobile ? "点按 ◇  " : "F　") + near : "";
     if (diveHint)
       inter.textContent = mobile
-        ? "按住潜水穿过石幕 · 松开上浮"
-        : "按住 Shift 潜过石幕 · 松开上浮";
+        ? "按住潜水穿过石幕 · 按住「升」上浮"
+        : "按住 Shift 潜过石幕 · 按住「升」上浮";
     inter.hidden = !near && !diveHint;
     el("perf").hidden = !input("meter").checked;
     sky.reflect(
