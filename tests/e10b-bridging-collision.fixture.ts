@@ -4,12 +4,12 @@ export const fixtureThree = THREE;
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 type Result={name:string; worldOccluded:number; samples:number; meshHit:number; exceeded:number; maxError:number; center:number[]; dimensions:number[]; tris:number};
 const names=['bridge','ladder','pier','stairs','woodbridge'];
-export async function inspectCandidates(name:string, origin:{x:number;y:number;z:number},bearing=1){
- if(bearing!==1&&bearing!==-1)throw Error('unsupported fixture bearing');
+export async function inspectCandidates(name:string, origin:{x:number;y:number;z:number},yaw=0){
+ if(!Number.isFinite(yaw))throw Error('unsupported fixture orientation');
  if(!names.includes(name)) throw Error('candidate not allowed');
  const d=(window as any).debug, {scene,phys}=d, {x,y,z}=origin;
  const source=await new GLTFLoader().loadAsync('/__e10b_bridging/bridging-'+name+'.glb');
- source.scene.position.set(x,y,z); source.scene.rotation.y=bearing===1?0:Math.PI; scene.add(source.scene); source.scene.updateMatrixWorld(true);
+ source.scene.position.set(x,y,z); source.scene.rotation.y=yaw; scene.add(source.scene); source.scene.updateMatrixWorld(true);
  const mesh=source.scene.getObjectByProperty('isMesh',true) as THREE.Mesh;
  if(!mesh?.geometry) throw Error('missing rendered mesh');
  const a=mesh.geometry.attributes.position, v:number[]=[], faces:number[]=[];
