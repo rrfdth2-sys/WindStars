@@ -276,3 +276,34 @@ lower target alone to clear the HOLD. All 8 legs still reached their stop,
 5,081 driving ticks, 3,846 occupied denials, no off-steel wheel impulse and
 14 safety negatives. P95 16.8–24.7 ms before rendering. **HOLD** for actual
 traffic and physics, no Android run or Forge admission.
+
+## Same speed, changed passive damping only (rolling-06)
+
+Command mode `critical`, trace v8, original revision 4 COL. See
+`checks/m2/b3-rolling-06{,-recount}.json`. The earlier 720 N·s/m controls are
+not replaced. For this specific 12 kg hub and 58 kg sprung quarter the
+relative vertical oscillator has a reduced mass of 9.942857 kg. At the
+unchanged 24,000 N/m spring rate this gives a comparison damper
+2√(k μ) = 976.99247 N·s/m. Not a claim of critical damping for the whole
+chassis. `node tests/m2-b3-heave.test.mjs` checks four relative-mode inputs
+and nine invalid cases, not physical transit.
+
+* Tested at the previous 1.5 m/s branch and 2.5/2.0 m/s straight targets on
+  one assembly without changing the transition or accepting a wider gap.
+  **8/8** legs stopped; distance error <11.39 mm. **0** missing tread contact
+  manifolds in 91,032 wheel-substeps compared with 4 for rolling-04. No
+  whole tick without upward impulse on any wheel. No off-steel impulse on
+  measured turnout treads. All 2,663 occupied requests rejected; 14 stationary
+  refusals and both low-speed emergency stops re-tested.
+* **Not continuous measured load:** 158 of those wheel-substeps lacked
+  positive vertical impulse despite a manifold. Raw vertical solver sums
+  differ from the gravity + momentum balance by −5.68% to +0.87%;
+  do not calibrate load from this count. Minimum signed flange/guard probe
+  −0.696 mm. P95 28.0–57.9 ms on a busy cloud CPU before rendering. Do not
+  claim mobile performance or infer structural safety. The low-speed fault
+  at the blunt branch guide remains a separate, unwaived gate.
+* The older 20 mm edge-radius trial was rejected in headless diagnostics:
+  it did not eliminate blank substeps on repeated branch use. That profile
+  was **NOT RUN** in Chromium and was not adopted. No hidden steel, bearing
+  masks, route steering or teleportation. **HOLD** until guard transitions,
+  impulse diagnostics and the live movement interface are validated.

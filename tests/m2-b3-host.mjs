@@ -7,7 +7,7 @@ import {withBrowser,manual,ready} from "./browser.mjs";
 
 const hash=b=>createHash("sha256").update(b).digest("hex");
 const [file,out,mode='comparison']=process.argv.slice(2);
-assert(['comparison','sequence','shunt'].includes(mode));
+assert(['comparison','sequence','shunt','critical'].includes(mode));
 const col=readFileSync(file);
 const proof=JSON.parse(readFileSync("checks/m2/b3-private-geometry.json"));
 assert.equal(hash(col),proof.sha256,"unreviewed COL");
@@ -35,7 +35,7 @@ await withBrowser(async(page,context,url,browser)=>{
       camera.position.copy(s);camera.quaternion.copy(q);camera.updateMatrixWorld();
    };
    const r=preflight(deps,models,scene,render,sequence);
-   const rolling=(sequence?runAlternating:runBench)(deps,models,scene,render,mode==="shunt");
+   const rolling=(sequence?runAlternating:runBench)(deps,models,scene,render,mode==="shunt",mode==="critical");
    r.throughDrive="HOLD";r.rolling=rolling;
    return {hostUnchanged:initial===before(),three:T.REVISION,rapier:R.version(),...r};
  },mode);
@@ -44,10 +44,10 @@ await withBrowser(async(page,context,url,browser)=>{
  const rows=record.rolling.trials.map(t=>{const data=t.rows;delete t.rows;
       return {route:t.route,filletM:t.filletM,targetMps:t.targetMps,data};});
  const trace=JSON.stringify(rows)+"\n";
- writeFileSync(join(out,"m2-b3-private-traces-v7.json"),trace);
+ writeFileSync(join(out,"m2-b3-private-traces-v8.json"),trace);
  record.rolling.privateTraceSha256=hash(trace);
  record.privateCollisionSha256=hash(col);
- const img=join(out,"left-b3-rolling-v7.png");
+ const img=join(out,"left-b3-rolling-v8.png");
  await page.screenshot({path:img,timeout:90000});
  record.imageSha256=hash(readFileSync(img));
  record.sourceSha256=Object.fromEntries(["m2-b3-safety.mjs","m2-b3-roll.mjs","m2-b3-assembly.mjs","m2-b3-host.mjs",

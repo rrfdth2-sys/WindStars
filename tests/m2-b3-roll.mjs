@@ -127,6 +127,9 @@ function roll(host,models,scene,route,setup,render,existing=null){
       const wheels=sideNames.map(id=>({id,all:tally(),middle:tally(),insert:tally(),
         gap:{head:Infinity,guard:Infinity,tie:Infinity},maxAxleAbsLateralM:0}));
       const impulses={},events={};
+      const momentum=()=>[a.body,...a.bogies].reduce((sum,b)=>sum+b.mass()*b.linvel().y,0);
+      const initialPy=momentum();
+      let flangeY=0;
       let stopped=0,peak=0,maxLift=0,minLift=0,lat=0,occupied=0,bothRear=0,bothFront=0;
       let badTick=0,t=0,unseatedSubsteps=0;
       const frames=[];
@@ -163,6 +166,7 @@ function roll(host,models,scene,route,setup,render,existing=null){
             }
           }
           const details=a.criticalContacts((kind,index,role,b,m,j,flip,impulse)=>{
+            if(kind==="flange")flangeY+=impulse*m.normal().y*(flip?1:-1);
             const key=kind+"."+index+"."+role;
             if(impulse<.5||impulse<=(events[key]?.impulseNs??0))return;
             const contact=flip?m.localContactPoint1(j):m.localContactPoint2(j);
@@ -215,7 +219,14 @@ function roll(host,models,scene,route,setup,render,existing=null){
       const all=stats.every(m=>m.all.ticks===m.all.contacts&&m.all.ticks===m.all.positive&&m.all.offRailNs===0);
       const stop={x:round(p.s),y:round(p.y),z:round(p.z),speedMps:round(p.speed),errorM:round(endError)};
       const critical=Object.entries(impulses).sort((a,b)=>b[1]-a[1]);
-      legs.push({dir,ticks:frames.length,finished,stop,observedLossTicks:badTick,unseatedSubsteps,occupied,bothRear,bothFront,
+      // Solver manifold values are observations, not calibrated force cells.
+      // Publish the discrepancy instead of normalising it away. The fixture
+      // applies no vertical drive force; account for the actual host gravity.
+      const needY=momentum()-initialPy-a.w.gravity.y*a.combinedMass()*frames.length*host.step;
+      const treadY=stats.reduce((sum,w)=>sum+w.all.upNs,0);
+      const budget={expectedNs:round(needY),treadsNs:round(treadY),flangesNs:round(flangeY),
+        residualNs:round(treadY+flangeY-needY),fraction:round((treadY+flangeY-needY)/needY)};
+      legs.push({dir,ticks:frames.length,finished,stop,verticalImpulse:budget,observedLossTicks:badTick,unseatedSubsteps,occupied,bothRear,bothFront,
         peakSpeedMps:round(peak),maxBodyAbsLateralM:round(lat),maxLiftM:round(maxLift),minLiftM:round(minLift),
         wheels:stats,fullContactAndLoad:all,middleContactAndLoad:inspect,
         peakImpacts:Object.values(events).sort((a,b)=>b.impulseNs-a.impulseNs).slice(0,8),
@@ -254,9 +265,9 @@ export function runBench(host,models,scene,render){
 // Reuse a single occupied 28 m rig in the actual host world. A departure
 // only occurs after the cart has stopped, cleared the detector volume and
 // released the previous route. The dyno has no authority over M01-A.
-export function runAlternating(host,models,scene,render,shunt=false){
+export function runAlternating(host,models,scene,render,shunt=false,critical=false){
  const start=performance.now();
- const setup={shunt,contactDamping:true,sprung:true,deepSolve:true,fillet:.006};
+ const setup={shunt,critical,contactDamping:true,sprung:true,deepSolve:true,fillet:.006};
  const failures=["nose","lock"].map(id=>failureStop(host,models,scene,id,setup));
  const a=nominal(host,models,scene,"main",{...setup,show:!!render}),tr=a.assembly;
  const immutable=[a.body,...a.bogies].map(b=>b.handle);
@@ -297,9 +308,9 @@ export function runAlternating(host,models,scene,render,shunt=false){
      }
    }
    return {schema:"m2.b3.rolling.single-rig.v1",testSeconds:(performance.now()-start)/1000,
-     hostStep:host.step,fixtureKg:a.combinedMass(),failures,trials,changes,hold,sameHardware:same(),shunt,
+     hostStep:host.step,fixtureKg:a.combinedMass(),failures,trials,changes,hold,sameHardware:same(),shunt,critical,
      peakPolicy:"max raw Rapier collision per component/wheel >=0.5 Ns; top eight; not calibrated load cells",
-     suspension:{stiffnessNPerM:24000,dampingNsPerM:720,travelEachWayM:.038,loadKg:60,axleSlipLimitN:25},
+     suspension:{...a.rates,travelEachWayM:.038,loadKg:60,axleSlipLimitN:25},
      wheel:"6 mm rim comparison, not baseline straight-wheel authorization",
      emergencyFixture:"same sprung 280 kg configuration, low-speed injection on separate instance",
      force:"External lab drawbar only; no live traffic or riding",

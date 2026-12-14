@@ -2,6 +2,14 @@
 // 130c77b/6c0e09f fixture. A true rail can vanish; a position is never written
 // after spawn. A host tick owns all actuation; CCD is kept on at every substep.
 import {fixture as f,nativeMain} from "./m2-steel-head.mjs";
+// Reference damper for relative wheel/body heave only (not a guarantee
+// that pitch, roll and lateral modes are critically damped). Carrier plus
+// the equal sprung quarter form a reduced mass, k in N/m, c in N·s/m.
+export function heaveDamper(total,carrier,k){
+ if(![total,carrier,k].every(Number.isFinite)||carrier<=0||total<=4*carrier||k<=0)
+   throw Error("M2_INVALID_QUARTER_CAR");
+ return 2*Math.sqrt(k*carrier*(1-4*carrier/total));
+}
 export function makeRig(host,models,scene,options={}){
  const {R,T,Physics,step}=host;
  const {show=false,substeps=1,rectangular=true,missingNose=false,layout=nativeMain,
@@ -59,6 +67,7 @@ export function makeRig(host,models,scene,options={}){
  // the original 280 kg. Guide dynamics and sprung mass belong to this rig
  // only; this test does not install any parallel A2 runtime.
  const sprung=!!options.sprung,wm=sprung?12:0;
+ const rates=sprung?{stiffnessNPerM:24000,dampingNsPerM:options.critical?heaveDamper(f.mass,wm,24000):720}:null;
  const hull=cartBox(0,-.16,0,f.carLength,.68,1.24,0x835444,220-4*wm);
  const load=cartBox(0,.413,0,2.04,.50,1.03,0xd69556,60);
  const pivots=[],displayWheels=[],wheelDistance=[0,0,0,0];
@@ -99,11 +108,11 @@ export function makeRig(host,models,scene,options={}){
       const jd=R.JointData.prismatic(V(x,-.46,side*f.halfGauge),V(0,0,0),V(0,1,0));
       const j=w.createImpulseJoint(jd,body,axle,true);j.setContactsEnabled(false);
       // 38 mm each way. Rest offset is the quarter-car static sag at
-      // 24 kN/m. Passive ForceBased spring and damper (720 N·s/m);
+      // 24 kN/m. Passive ForceBased spring and damper (720 N·s/m control);
       // no commanded height, no rail samples and no artificial downforce.
       j.setLimits(-.038,.038);
       j.configureMotorModel(R.MotorModel.ForceBased);
-      j.configureMotorPosition(-(f.mass-4*wm)*9.81/4/24000,24000,720);
+      j.configureMotorPosition(-(f.mass-4*wm)*9.81/4/rates.stiffnessNPerM,rates.stiffnessNPerM,rates.dampingNsPerM);
    }
    treads.push(cylinder(x,side*f.halfGauge,.16,.06,0x344458,axle));
    flanges.push(cylinder(x,sprung?side*(.454-f.halfGauge):side*.454,.212,.022,0xadb9c2,axle));
@@ -225,6 +234,6 @@ export function makeRig(host,models,scene,options={}){
    return result;
  };
  const free=()=>{if(show)scene.remove(group);w.free()};
- return {w,origin,group,combinedMass,bogies,body,hull,load,treads,flanges,assembly,sample,sync,advance,direction,steelNames,other,
+ return {w,origin,group,rates,combinedMass,bogies,body,hull,load,treads,flanges,assembly,sample,sync,advance,direction,steelNames,other,
    last:()=>last,criticalContacts,substeps,free};
 }

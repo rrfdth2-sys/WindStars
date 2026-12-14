@@ -22,6 +22,12 @@ assert(r.pin[0].lockContactNs>0&&r.pin[1].lockContactNs===0&&r.pin[0].maxTravelM
 const sequence=r.rolling.schema==="m2.b3.rolling.single-rig.v1";
 if(sequence){
   assert(r.deepSolve&&r.rolling.sameHardware);
+  const {stiffnessNPerM:k,dampingNsPerM:c}=r.rolling.suspension;
+  assert.equal(k,24000);
+  const m=r.rolling.trials[0].carrierKg[0],sprung=(r.rolling.fixtureKg-4*m)/4;
+  const reference=2*Math.sqrt(k*(m*sprung)/(m+sprung));
+  assert(Math.abs(c-(r.rolling.critical?reference:720))<1e-8);
+  assert(!(r.rolling.shunt&&r.rolling.critical));
   assert(r.rolling.hold!==null||r.rolling.changes.length===4);
   for(const [i,t] of r.rolling.trials.entries()){
     const c=r.rolling.changes[i],prev=r.rolling.trials[i-1]?.legs.at(-1)?.stop;
@@ -78,11 +84,16 @@ for(const [i,t] of r.rolling.trials.entries()){
       assert(e.impulseNs>=.5&&Math.abs(Math.hypot(...e.normal)-1)<.0001);
       assert([...e.pointM,e.gapM,e.centreY,e.vyMps].every(Number.isFinite));
     }
+    const y=l.verticalImpulse;
+    const tread=frames.reduce((sum,f)=>sum+f.slice(12).reduce((s,w)=>s+w[2],0),0);
+    assert(Math.abs(tread-y.treadsNs)<1e-4);
+    assert(Math.abs(y.residualNs-(tread+y.flangesNs-y.expectedNs))<1e-4);
+    assert(Math.abs(y.expectedNs-9.81*280*l.ticks/60)<2.5);
     const peakXZ=Math.max(...frames.map(f=>Math.hypot(f[4],f[5])));
     assert(peakXZ<=l.peakSpeedMps+1e-6);
     // Contact describes a manifold even if its positive reaction momentarily
     // vanishes. Neither count is a waiver of the other.
-    list.push({trial:i,targetMps:t.targetMps,peakMps:l.peakSpeedMps,route:t.route,filletM:t.filletM,dir:l.dir,ticks:l.ticks,finished:l.finished,...total});
+    list.push({trial:i,residualFraction:y.fraction,targetMps:t.targetMps,peakMps:l.peakSpeedMps,route:t.route,filletM:t.filletM,dir:l.dir,ticks:l.ticks,finished:l.finished,...total});
   }
 }
 console.log(JSON.stringify({schema:"m2.private.trace-audit.v1",scope:"arithmetic only, not a new host run",list},null,2));
