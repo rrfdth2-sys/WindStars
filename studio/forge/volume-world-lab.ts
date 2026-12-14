@@ -33,7 +33,13 @@ export function installVolumeWorldLab(scene:T.Scene,phys:Physics,world:WorldCore
   const geometry=new T.BufferGeometry();
   geometry.setAttribute("position",new T.Float32BufferAttribute(vertices,3));
   geometry.setIndex(indices);geometry.computeVertexNormals();
-  const shell=mesh(scene,geometry,0x6f6865);
+  // The development trial needs a stable identifiable draw. Keep only this
+  // isolated subtree out of the static world batching pass.
+  const root=new T.Group();
+  root.name="trial/p3-closed-column-world";
+  root.userData.dynamic=true;
+  scene.add(root);
+  const shell=mesh(root,geometry,0x6f6865);
   shell.name="trial/p3-closed-column-shell";
   phys.shell(vertices,indices,0);
   phys.world.updateSceneQueries();
