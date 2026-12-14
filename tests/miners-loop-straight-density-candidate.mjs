@@ -9,7 +9,7 @@ const stock=run(data);
 assert.equal(digest(stock),"928ce5750be753d9886bc13ffe125608511c950004550ea55b5514970ea1b080");
 const child=data.areas.flatMap(a=>a.caveStudy?.production??[]).find(a=>a.caveStudy.fittings?.some(f=>f.id==="west-brace"));
 assert(child);
-const record={id:"loop-straight-west-101",kind:"brace",along:"z",at:[-122,-101],span:4.60,support:"loop-straight-seat-v1"};
+const record={id:"loop-straight-west-108",kind:"brace",along:"z",at:[-122,-108],span:4.60,support:"loop-straight-seat-v1"};
 child.caveStudy.fittings.push(record);
 const cooked=run(data), unmodified=structuredClone(cooked);
 for(const a of unmodified)if(a.caveStudy?.fittings)a.caveStudy.fittings=a.caveStudy.fittings.filter(f=>f.id!==record.id);
