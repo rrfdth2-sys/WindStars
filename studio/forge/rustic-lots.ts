@@ -177,7 +177,7 @@ export async function mountRusticLots(
   };
   live.set(world, mounted);
   const release = () => {
-    if (!live.has(world)) return;
+    if (live.get(world) !== mounted) return; // a retired slot cannot release its successor
     releaseArm?.();
     for (const { handle } of masks) handle.release();
     overlays.delete(world);
