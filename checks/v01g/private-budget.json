@@ -1,0 +1,529 @@
+{
+  "schema": "ws.v01g.private-inventory.1",
+  "status": "HOLD",
+  "releaseAllowed": false,
+  "scope": "Only F04d f04-private file payload. No compression, code, B models, GPU residency or APK overhead included.",
+  "testedAt": "G6b ae2c105c7baf1bedb73cef78131cbd370902e274 + G9 9e0ed04620af508d512d1d34a3e49ecba8ade348",
+  "source": {
+    "file": "WindStars_V01G_RuralLife.zip",
+    "licenseDeclaration": "CC0-1.0 (internal procedural; admission HOLD)",
+    "licenseSha256": "788c4e6e491b7198aa7cd67918d74d9de9ce3d5992bf106ba7cc5b5ddec07298",
+    "provider": "Gemini / WindStars",
+    "sha256": "620f135b59fa9f922b4c76920ef5b67434751158947838cda4a83866a3bc5f8e",
+    "version": "1.0.0"
+  },
+  "noticePath": "windstars_v01g/LICENSE_AND_PROVENANCE.md",
+  "glbCopyright": "WindStars Original Procedural Asset (CC0-1.0 / Internal)",
+  "snapshot": "05f3667fc89c521396fcf5c731682adc222ecb340199fa4df7a42a099123bf58",
+  "fileStemIsSHA256": true,
+  "totals": {
+    "glb": {
+      "count": 28,
+      "bytes": 148580
+    },
+    "png": {
+      "count": 5,
+      "bytes": 96307
+    },
+    "json": {
+      "count": 1,
+      "bytes": 29947
+    }
+  },
+  "rawBytes": 274834,
+  "filenamesSHA256": "04dae782d0388752ef695097d9c4301cd11d002aa81f9ee5473164ff6d858c8f",
+  "instances": 14,
+  "models": [
+    {
+      "modelId": "v01g:010fe16ce84d8522adc441e8f5110e574fa98b6b5867427470fae88add18c1fd",
+      "upstreamId": "ws_v01g_crop_cabbage_w48x48x36_see_s101_97067f8f",
+      "type": "crop_cabbage",
+      "adaptation": "trim-poles.1+seedling-none.1",
+      "instances": [
+        "creekwind/cw-crop-plant-north-0"
+      ],
+      "lod0": "3416ede5358abf12e21c6f07f67238f77d91f7c1171a87d4a205a3a87fd29517.glb",
+      "lod1": "a20abe82c4b7b67492b4761d638447547caed2f843ba7fd9224b1bf32d326c81.glb",
+      "col": null
+    },
+    {
+      "modelId": "v01g:1e3fa2fa233d94daa679df713c24d8e7b594c6e37d94b4ed96e805b9d8484099",
+      "upstreamId": "ws_v01g_crop_carrot_w45x45x34_see_s101_80005c0a",
+      "type": "crop_carrot",
+      "adaptation": "seedling-none.1",
+      "instances": [
+        "creekwind/cw-crop-plant-north-1"
+      ],
+      "lod0": "dae16d6c457d59c5ef50baa9243e4d530379b11107d7ed0edfda87f2571efdf1.glb",
+      "lod1": "dae16d6c457d59c5ef50baa9243e4d530379b11107d7ed0edfda87f2571efdf1.glb",
+      "col": null
+    },
+    {
+      "modelId": "v01g:55e19272985cb677c38823fc9d78d3d746641727e30ee747becd209be241c729",
+      "upstreamId": "ws_v01g_crop_cabbage_w48x48x36_gro_s101_2cf490c7",
+      "type": "crop_cabbage",
+      "adaptation": "trim-poles.1",
+      "instances": [
+        "creekwind/cw-crop-plant-north-2"
+      ],
+      "lod0": "17b6adddc818546d18376142c037f2b38ecfca0402638eefca9bee5523d9f39c.glb",
+      "lod1": "42c29f55c8de813e3ad843650dbef897d0c6fb4a912377980eb00b8568b8a4c1.glb",
+      "col": "4d46ad92b737caf0aa3ccdda122f0e1b8bc9f5e732bbf7dcbf129fa7cce6ccb9.glb"
+    },
+    {
+      "modelId": "v01g:5ee4c68d0c2f60672582d1e1f8bc7b25138f357f560b88df8c8040f41a40e2af",
+      "upstreamId": "ws_v01g_crop_cabbage_w48x48x36_mat_s101_da82ce3b",
+      "type": "crop_cabbage",
+      "adaptation": "trim-poles.1",
+      "instances": [
+        "creekwind/cw-crop-plant-north-3"
+      ],
+      "lod0": "697ca3d061455c0b08978644ff6e4d30f4070b322e865f80bf367d6e7ea8a6a7.glb",
+      "lod1": "e9c241509c04c599228e77a7805de23a2a3fb1dce3e33187b45ca9ed33c9172d.glb",
+      "col": "723c053c11049e87104d88047851836d58303556425f53b05f8b12d55529a442.glb"
+    },
+    {
+      "modelId": "v01g:6c9f6f973120c83f18a83be1a5e6e0d46b7eba1238cb0e53711a0b1486e67e67",
+      "upstreamId": "ws_v01g_irrigation_trough_w42x164x32_mat_s101_0fdb7bad",
+      "type": "irrigation_trough",
+      "adaptation": "open-section.1",
+      "instances": [
+        "creekwind/cw-crop-trough"
+      ],
+      "lod0": "b4ecbdb2a8b38a496716904144dd55f29ebdee84735c28102ae7310966b48b50.glb",
+      "lod1": "not requested: structure stays at lod0",
+      "col": "bc33583c69a814dd2215c7b185edd9ec0ebe649bb17d16185cc86ba0d1a00eae.glb"
+    },
+    {
+      "modelId": "v01g:7b35fd622a964c00a014c6730b7af8d8d3a468ae5f383e83cfbb4bcfa2d98e89",
+      "upstreamId": "ws_v01g_crop_corn_w60x60x165_gro_s101_0536b1ab",
+      "type": "crop_corn",
+      "adaptation": null,
+      "instances": [
+        "creekwind/cw-crop-plant-south-1"
+      ],
+      "lod0": "bf15c2db919ccdae30ffc53cf9c88c587261190f7814bdeeb4a3f5567f5531a0.glb",
+      "lod1": "fb90e9e4b366bd72d7c24e0f52b451d11c53759222fee5a7ecc57d52da61c359.glb",
+      "col": "03c52da166706e266e662bac42b3a2942aedaf1bd3f73f8623b8a6a97562369e.glb"
+    },
+    {
+      "modelId": "v01g:7b764ec2e5560456e88d390188454542fff8514e33ef991e1388d1f6b1a6efb6",
+      "upstreamId": "ws_v01g_crop_corn_w60x60x165_see_s101_011b29f8",
+      "type": "crop_corn",
+      "adaptation": "seedling-none.1",
+      "instances": [
+        "creekwind/cw-crop-plant-south-0"
+      ],
+      "lod0": "bb9f86207ebb609542feaf2ea5b9450a2cb1f7adf462197d4ee97c2f667c8719.glb",
+      "lod1": "dbd0b9763e20fe641f4aa49d0526a764334dbedeef995043717bebf0b416dcbd.glb",
+      "col": null
+    },
+    {
+      "modelId": "v01g:8325d30128265240dbbc97cafbb9fe5ab86b0e9ebe932703df6f18affb7b54d7",
+      "upstreamId": "ws_v01g_fence_gate_w135x18x108_mat_s101_9b830b9e",
+      "type": "fence_gate",
+      "adaptation": "gate-pivot.1",
+      "instances": [
+        "creekwind/cw-crop-gate"
+      ],
+      "lod0": "ebdaca45700692e338fb696a77877861e97d4a76db7a74851883fdf7fed93a7a.glb",
+      "lod1": "not requested: structure stays at lod0",
+      "col": "fc6e4e19637b027adcbc0222a62c7cf04ebf4d1cdc17397386a23b2d83686719.glb"
+    },
+    {
+      "modelId": "v01g:b443c6d26bdd72896653e5d559a5c6c1254e6de711f13b05cf97976d3ffe86c8",
+      "upstreamId": "ws_v01g_farm_plot_w106x156x22_mat_s101_bc57b0be",
+      "type": "farm_plot",
+      "adaptation": "seated-furrows.1",
+      "instances": [
+        "creekwind/cw-crop-plot-north",
+        "creekwind/cw-crop-plot-south"
+      ],
+      "lod0": "1d74b6e74ab4ba672953faa5d89a29568e7b17d0f148284073383c3abff04401.glb",
+      "lod1": "not requested: structure stays at lod0",
+      "col": "a21c0262089441bd88e0afdfd069d8bb5ed7b277df9be58a209bd4ca47be1ab0.glb"
+    },
+    {
+      "modelId": "v01g:c64aa1c9e7ca623527dae4fddb948f1f8f9a3c8884e0be5667e028428262ed5b",
+      "upstreamId": "ws_v01g_wooden_fence_w160x18x105_mat_s101_629d33c7",
+      "type": "wooden_fence",
+      "adaptation": "open-rails.1",
+      "instances": [
+        "creekwind/cw-crop-fence-l",
+        "creekwind/cw-crop-fence-r"
+      ],
+      "lod0": "df3fc313ce5bcee16b4b942dd8b1f0b886c4a481119ad0d88778c30144154565.glb",
+      "lod1": "not requested: structure stays at lod0",
+      "col": "587f91864318821b0d8a86cbefa552256a07318deed2e6894fdab96c1b938d5b.glb"
+    },
+    {
+      "modelId": "v01g:f24cbc9a95db1faa48e09dec34076392f14544940110e790a304f00fa0957888",
+      "upstreamId": "ws_v01g_crop_wheat_w21x55x95_mat_s101_2337d3cd",
+      "type": "crop_wheat",
+      "adaptation": null,
+      "instances": [
+        "creekwind/cw-crop-plant-south-3"
+      ],
+      "lod0": "7ba16c647d2d3528e965e2332f9f6f56ca68db388bedb47fb9a51ef0ebd74016.glb",
+      "lod1": "cd228600812227ed277a33be68a0c73e184e25e54b7a4f8b8ab4674d9208d2ab.glb",
+      "col": "5fe6928f700168b870152d76953ece70a575c9edd8012a4a2b7029e47c0090e2.glb"
+    },
+    {
+      "modelId": "v01g:f7753c60b67729632d3f24312464e13fff9181fbe63ce1f3db4054c9ee59b850",
+      "upstreamId": "ws_v01g_crop_wheat_w21x55x95_gro_s101_8c6c467c",
+      "type": "crop_wheat",
+      "adaptation": null,
+      "instances": [
+        "creekwind/cw-crop-plant-south-2"
+      ],
+      "lod0": "7ed0ad4913cae0e3705ef57d0a401b5695059083d7873eba9f671fdc24784dd7.glb",
+      "lod1": "807dd2b817feadd4c55e68b2e9650fad7bd30b194056be16460ada00bdb9a9de.glb",
+      "col": "547903b4b27263922e3606ba0ea6ed19331773e6fe9d9f6f2709e8eccffcee34.glb"
+    }
+  ],
+  "files": [
+    {
+      "file": "03c52da166706e266e662bac42b3a2942aedaf1bd3f73f8623b8a6a97562369e.glb",
+      "bytes": 2084,
+      "textures": [],
+      "indexTriangles": 12
+    },
+    {
+      "file": "05f3667fc89c521396fcf5c731682adc222ecb340199fa4df7a42a099123bf58.json",
+      "bytes": 29947
+    },
+    {
+      "file": "17b6adddc818546d18376142c037f2b38ecfca0402638eefca9bee5523d9f39c.glb",
+      "bytes": 6008,
+      "textures": [
+        "8eece329cb79bca9347d2f8554547c0d28f5efac74cdf224dce56c3996ca3d0d.png"
+      ],
+      "indexTriangles": 72
+    },
+    {
+      "file": "1d74b6e74ab4ba672953faa5d89a29568e7b17d0f148284073383c3abff04401.glb",
+      "bytes": 8532,
+      "textures": [
+        "ad7e023a28c4ef6745e3f6fe691746905e9e1e053ef220d12ae164048e489de4.png",
+        "1f19c48b12e2187a48517891edacba0352def0343f55dbb95819383d0764b09a.png"
+      ],
+      "indexTriangles": 84
+    },
+    {
+      "file": "1f19c48b12e2187a48517891edacba0352def0343f55dbb95819383d0764b09a.png",
+      "bytes": 22334,
+      "original": "windstars_v01g/dist/textures/wood_timber.png",
+      "pixels": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "2c117db1d5e9298a7c182f5774fa2cda379f17b8f17539958f28711351f13275.png",
+      "bytes": 12537,
+      "original": "windstars_v01g/dist/textures/dark_iron.png",
+      "pixels": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "3416ede5358abf12e21c6f07f67238f77d91f7c1171a87d4a205a3a87fd29517.glb",
+      "bytes": 6012,
+      "textures": [
+        "8eece329cb79bca9347d2f8554547c0d28f5efac74cdf224dce56c3996ca3d0d.png"
+      ],
+      "indexTriangles": 72
+    },
+    {
+      "file": "42c29f55c8de813e3ad843650dbef897d0c6fb4a912377980eb00b8568b8a4c1.glb",
+      "bytes": 2340,
+      "textures": [
+        "8eece329cb79bca9347d2f8554547c0d28f5efac74cdf224dce56c3996ca3d0d.png"
+      ],
+      "indexTriangles": 12
+    },
+    {
+      "file": "4d46ad92b737caf0aa3ccdda122f0e1b8bc9f5e732bbf7dcbf129fa7cce6ccb9.glb",
+      "bytes": 2088,
+      "textures": [],
+      "indexTriangles": 12
+    },
+    {
+      "file": "547903b4b27263922e3606ba0ea6ed19331773e6fe9d9f6f2709e8eccffcee34.glb",
+      "bytes": 2084,
+      "textures": [],
+      "indexTriangles": 12
+    },
+    {
+      "file": "587f91864318821b0d8a86cbefa552256a07318deed2e6894fdab96c1b938d5b.glb",
+      "bytes": 4616,
+      "textures": [],
+      "indexTriangles": 48
+    },
+    {
+      "file": "5fe6928f700168b870152d76953ece70a575c9edd8012a4a2b7029e47c0090e2.glb",
+      "bytes": 2084,
+      "textures": [],
+      "indexTriangles": 12
+    },
+    {
+      "file": "697ca3d061455c0b08978644ff6e4d30f4070b322e865f80bf367d6e7ea8a6a7.glb",
+      "bytes": 6008,
+      "textures": [
+        "8eece329cb79bca9347d2f8554547c0d28f5efac74cdf224dce56c3996ca3d0d.png"
+      ],
+      "indexTriangles": 72
+    },
+    {
+      "file": "723c053c11049e87104d88047851836d58303556425f53b05f8b12d55529a442.glb",
+      "bytes": 2088,
+      "textures": [],
+      "indexTriangles": 12
+    },
+    {
+      "file": "7ba16c647d2d3528e965e2332f9f6f56ca68db388bedb47fb9a51ef0ebd74016.glb",
+      "bytes": 10724,
+      "textures": [
+        "7dcf30a676b93ac92fc5b2ccf150ffcc2b02604d60af8fa94579efbe56017e64.png"
+      ],
+      "indexTriangles": 144
+    },
+    {
+      "file": "7dcf30a676b93ac92fc5b2ccf150ffcc2b02604d60af8fa94579efbe56017e64.png",
+      "bytes": 18169,
+      "original": "windstars_v01g/dist/textures/crop_wheat_gold.png",
+      "pixels": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "7ed0ad4913cae0e3705ef57d0a401b5695059083d7873eba9f671fdc24784dd7.glb",
+      "bytes": 6624,
+      "textures": [
+        "8eece329cb79bca9347d2f8554547c0d28f5efac74cdf224dce56c3996ca3d0d.png"
+      ],
+      "indexTriangles": 72
+    },
+    {
+      "file": "807dd2b817feadd4c55e68b2e9650fad7bd30b194056be16460ada00bdb9a9de.glb",
+      "bytes": 4940,
+      "textures": [
+        "8eece329cb79bca9347d2f8554547c0d28f5efac74cdf224dce56c3996ca3d0d.png"
+      ],
+      "indexTriangles": 48
+    },
+    {
+      "file": "8eece329cb79bca9347d2f8554547c0d28f5efac74cdf224dce56c3996ca3d0d.png",
+      "bytes": 15392,
+      "original": "windstars_v01g/dist/textures/crop_leaf.png",
+      "pixels": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "a20abe82c4b7b67492b4761d638447547caed2f843ba7fd9224b1bf32d326c81.glb",
+      "bytes": 2348,
+      "textures": [
+        "8eece329cb79bca9347d2f8554547c0d28f5efac74cdf224dce56c3996ca3d0d.png"
+      ],
+      "indexTriangles": 12
+    },
+    {
+      "file": "a21c0262089441bd88e0afdfd069d8bb5ed7b277df9be58a209bd4ca47be1ab0.glb",
+      "bytes": 7148,
+      "textures": [],
+      "indexTriangles": 84
+    },
+    {
+      "file": "ad7e023a28c4ef6745e3f6fe691746905e9e1e053ef220d12ae164048e489de4.png",
+      "bytes": 27875,
+      "original": "windstars_v01g/dist/textures/soil_furrow.png",
+      "pixels": [
+        128,
+        128
+      ]
+    },
+    {
+      "file": "b4ecbdb2a8b38a496716904144dd55f29ebdee84735c28102ae7310966b48b50.glb",
+      "bytes": 7464,
+      "textures": [
+        "1f19c48b12e2187a48517891edacba0352def0343f55dbb95819383d0764b09a.png"
+      ],
+      "indexTriangles": 84
+    },
+    {
+      "file": "bb9f86207ebb609542feaf2ea5b9450a2cb1f7adf462197d4ee97c2f667c8719.glb",
+      "bytes": 4620,
+      "textures": [
+        "8eece329cb79bca9347d2f8554547c0d28f5efac74cdf224dce56c3996ca3d0d.png"
+      ],
+      "indexTriangles": 48
+    },
+    {
+      "file": "bc33583c69a814dd2215c7b185edd9ec0ebe649bb17d16185cc86ba0d1a00eae.glb",
+      "bytes": 7152,
+      "textures": [],
+      "indexTriangles": 84
+    },
+    {
+      "file": "bf15c2db919ccdae30ffc53cf9c88c587261190f7814bdeeb4a3f5567f5531a0.glb",
+      "bytes": 7980,
+      "textures": [
+        "8eece329cb79bca9347d2f8554547c0d28f5efac74cdf224dce56c3996ca3d0d.png"
+      ],
+      "indexTriangles": 96
+    },
+    {
+      "file": "cd228600812227ed277a33be68a0c73e184e25e54b7a4f8b8ab4674d9208d2ab.glb",
+      "bytes": 4956,
+      "textures": [
+        "7dcf30a676b93ac92fc5b2ccf150ffcc2b02604d60af8fa94579efbe56017e64.png"
+      ],
+      "indexTriangles": 48
+    },
+    {
+      "file": "dae16d6c457d59c5ef50baa9243e4d530379b11107d7ed0edfda87f2571efdf1.glb",
+      "bytes": 3260,
+      "textures": [
+        "8eece329cb79bca9347d2f8554547c0d28f5efac74cdf224dce56c3996ca3d0d.png"
+      ],
+      "indexTriangles": 24
+    },
+    {
+      "file": "dbd0b9763e20fe641f4aa49d0526a764334dbedeef995043717bebf0b416dcbd.glb",
+      "bytes": 4620,
+      "textures": [
+        "8eece329cb79bca9347d2f8554547c0d28f5efac74cdf224dce56c3996ca3d0d.png"
+      ],
+      "indexTriangles": 48
+    },
+    {
+      "file": "df3fc313ce5bcee16b4b942dd8b1f0b886c4a481119ad0d88778c30144154565.glb",
+      "bytes": 4928,
+      "textures": [
+        "1f19c48b12e2187a48517891edacba0352def0343f55dbb95819383d0764b09a.png"
+      ],
+      "indexTriangles": 48
+    },
+    {
+      "file": "e9c241509c04c599228e77a7805de23a2a3fb1dce3e33187b45ca9ed33c9172d.glb",
+      "bytes": 2340,
+      "textures": [
+        "8eece329cb79bca9347d2f8554547c0d28f5efac74cdf224dce56c3996ca3d0d.png"
+      ],
+      "indexTriangles": 12
+    },
+    {
+      "file": "ebdaca45700692e338fb696a77877861e97d4a76db7a74851883fdf7fed93a7a.glb",
+      "bytes": 16300,
+      "textures": [
+        "2c117db1d5e9298a7c182f5774fa2cda379f17b8f17539958f28711351f13275.png",
+        "1f19c48b12e2187a48517891edacba0352def0343f55dbb95819383d0764b09a.png"
+      ],
+      "indexTriangles": 184
+    },
+    {
+      "file": "fb90e9e4b366bd72d7c24e0f52b451d11c53759222fee5a7ecc57d52da61c359.glb",
+      "bytes": 6304,
+      "textures": [
+        "8eece329cb79bca9347d2f8554547c0d28f5efac74cdf224dce56c3996ca3d0d.png"
+      ],
+      "indexTriangles": 72
+    },
+    {
+      "file": "fc6e4e19637b027adcbc0222a62c7cf04ebf4d1cdc17397386a23b2d83686719.glb",
+      "bytes": 2928,
+      "textures": [],
+      "indexTriangles": 24
+    }
+  ],
+  "negative": [
+    {
+      "fixture": "missing model",
+      "reason": "unknown or wrong GLB layer"
+    },
+    {
+      "fixture": "missing plant lod1",
+      "reason": "unknown or wrong GLB layer"
+    },
+    {
+      "fixture": "missing texture",
+      "reason": "texture escape"
+    },
+    {
+      "fixture": "mutated blob",
+      "reason": "bad content digest"
+    },
+    {
+      "fixture": "unexpected archive",
+      "reason": "extraneous inventory"
+    }
+  ],
+  "measurement": {
+    "evidence": "checks/v01g/atlas-host.json",
+    "sha256": "9404fe6f03932260d7473d6ca23941e98af56274b800771ad36ad6b6cf67017a",
+    "chromium": "158.0.8127.0",
+    "draws": [
+      19,
+      19,
+      19
+    ],
+    "triangles": [
+      1132,
+      808,
+      1132
+    ],
+    "incrementalColliders": 42,
+    "decode": {
+      "before": {
+        "refs": 27,
+        "observedPng": 21,
+        "rgbaBytes": 1376256,
+        "closure": "422a86609c9131df711f2f28de4f43d002878ef91902d6c90075c8bb95b35d13",
+        "atlas": {
+          "decoded": 21,
+          "bound": 5,
+          "wrappers": 21,
+          "shared": false,
+          "requests": 21
+        },
+        "mountMs": 134.7999999988824
+      },
+      "after": {
+        "refs": 27,
+        "observedPng": 5,
+        "rgbaBytes": 327680,
+        "closure": "422a86609c9131df711f2f28de4f43d002878ef91902d6c90075c8bb95b35d13",
+        "atlas": {
+          "decoded": 5,
+          "bound": 5,
+          "wrappers": 21,
+          "shared": true,
+          "requests": 21
+        },
+        "mountMs": 51.30000000074506
+      }
+    },
+    "trial": {
+      "steps": 387,
+      "motionSteps": 48,
+      "peakErrorM": 1.530534192083303e-05,
+      "peakAngleRad": 1.0745380149674385e-07,
+      "climb": 0,
+      "air": 0,
+      "fly": 0,
+      "swim": 0,
+      "peakLateralM": 0.00822962322494547,
+      "contactMs": 50.09999999962747,
+      "peakContactMs": 1.800000000745058
+    },
+    "postReleaseColliderDelta": 0,
+    "bitmapDisposals": 5,
+    "Android": "NOT RUN",
+    "APK": "NOT RUN",
+    "peakResidentBytes": "UNKNOWN"
+  }
+}
