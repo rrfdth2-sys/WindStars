@@ -13,7 +13,7 @@ const end=path.findLastIndex(([x,z])=>x===174&&z===196);
 const selected=path.slice(1,end+1);
 assert(selected.some(x=>x[2]==="L-2")&&selected[0][0]===149);
 const fps=10;
-const enc=spawn("ffmpeg",["-n","-hide_banner","-loglevel","warning","-threads","2","-f","image2pipe","-framerate",String(fps),"-c:v","mjpeg","-i","-","-c:v","libx264","-threads","2","-pix_fmt","yuv420p","-crf","22","-preset","fast","-movflags","+faststart",out],{stdio:["pipe","inherit","inherit"]});
+const enc=spawn("ffmpeg",["-n","-hide_banner","-loglevel","warning","-threads","2","-f","image2pipe","-framerate",String(fps),"-c:v","mjpeg","-i","-","-vf","scale=trunc(iw/2)*2:trunc(ih/2)*2","-c:v","libx264","-threads","2","-pix_fmt","yuv420p","-crf","22","-preset","fast","-movflags","+faststart",out],{stdio:["pipe","inherit","inherit"]});
 const done=once(enc,"exit");
 let latest;
 try{
