@@ -2,6 +2,9 @@
 
 ## 最新跨会话交接 · 2026-12-13（优先于下文历史）
 
+### 19:32 联合生产回执与巡矿加密复核 · 2026-12-14 UTC+8
+[精确联合生产回执](https://github.com/rrfdth2-sys/WindStars/blob/c7bb439cbc78a785831b2ebcea3c1c41e398ad40/checks/b23-feedback/joint-water-controls-production.json) 复核 `9f32f9c7f71ad661cac8a64403fdf3426cf46636`，实际浏览器生产入口、触屏潜水/稳深和飞行下落斩通过，未构建 APK。密度 [53 个原地图断面，6 个待试装](https://github.com/rrfdth2-sys/WindStars/blob/6bac142d9f35c07f7cc5ca72fa9a7143f32a162c/checks/miners-loop/density-screen.json)，排除转弯/岔口/已近邻等；无新增实际通行或存档测试。[整跨大垫木对照 HOLD](https://github.com/rrfdth2-sys/WindStars/blob/c027532ffaa5dc7d28e9763ac5ee2ccc18704353/checks/miners-loop/contour-wide-bearing-hold.json)：回归未退，但原横梁至岩顶最大约 2.10m，实景形体不合格。续做西支一榀随岩顶近恒厚的上移主梁与立柱/膝撑实接，过实景、净空、实体碰撞后才加密。保留两点承托的可逆对照，不合入任一旧造型。
+
 ### 19:31 B23 场景/操作联合候选；木架艺术要求继续 · 2026-12-14 UTC+8
 [联合候选 9f32f9c](https://github.com/rrfdth2-sys/WindStars/commit/9f32f9c7f71ad661cac8a64403fdf3426cf46636) 保留花瓣光点、飞行下落斩、回光密道局部岩纹/生态、两处水景的局部水路和松手稳深。精确树 `5ee357bccd622003a39402ecb7bd3ff69c4c71f7` TypeScript、C03 23检查、实际 Chromium 双触控操作（下落斩、潜水）通过；两处水景在前一联合祖先已验证旧溪流、旧木桥、原水判定/站立/合成存档不变化。回光密道 [14,714帧两条连贯路线](https://github.com/rrfdth2-sys/WindStars/commit/e81129cc83709ff8f920afb0c24be7492073ec15)。悬瀑望台只纳入可辨来水/汇水线路，不称全岩壁美术完成；正式山体、APK、主线不动。巡矿木架四点支撑原型 [实测](https://github.com/rrfdth2-sys/WindStars/blob/cd58add8e271e1c67bc8674ad5c8b686b3c4f7dc/checks/miners-loop/four-frame-native-bearing.json) 路线通过，但用户 19:27–19:28 要求整梁贴岩、窄/破碎带更多榀，旧独立短垫块不合入当前联合候选；以该原型作对照，实测跨梁接触和分段间距。标准 [补充梁跨和间距回执要求](https://github.com/rrfdth2-sys/WindStars/commit/c88ce33ca8697460c8b7758d60d4f5db0f6e5220)，真实浮空粒子回执适配有 7 项负例通过、仍是部分输入 HOLD。Android 真机均 NOT RUN。
 
