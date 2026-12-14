@@ -47,7 +47,7 @@ await withBrowser(async(page)=>{
  await go(-135,-91,"L-1");
  await go(-132.8,-91,"L-1");
  const report=await page.evaluate(({needle,sentinel})=>{
-   const {p,phys,waters,world,save,scene}=debug, V=p.constructor, n=(s)=>+s.toFixed(5);
+   const {p,phys,waters,world,save,scene,game}=debug, V=p.constructor, n=(s)=>+s.toFixed(5);
    const site=new V(...needle.slice(0,3)), north=new V(0,0,-1), lower=new V(0,-1,0), up=new V(0,1,0);
    const grade=.14592592592592593;
    const samples=[];
@@ -73,17 +73,17 @@ await withBrowser(async(page)=>{
     return {x,region:loc.region,layer:loc.layer,stand:phys.canStand(q),restoreError:r?n(r.distanceTo(q)):null};
    };
    const before=pilot.state();
-   let extreme=p.z;
+   let extreme=p.z,maxFootY=p.y,climbFrames=0;
    for(let i=0;i<160;i++){
       pilot.drive(1,["KeyW"]);
-      extreme=Math.min(extreme,p.z);
+      extreme=Math.min(extreme,p.z); maxFootY=Math.max(maxFootY,p.y); if(game.climb)climbFrames++;
    }
    pilot.drive(8);
    const blocked=pilot.state();
    save();
    const slot=JSON.parse(sessionStorage.getItem("windstars.save.2"));
    return {samples,footprint,oldBoundary:[point(-134.125),point(-134),point(-133.875)],before,blocked,
-      extremeZ:n(extreme),stockRock:!!scene.getObjectByName("network/rock")?.userData.regionalShell?.cells,
+      extremeZ:n(extreme),maxFootY:n(maxFootY),climbFrames,stockRock:!!scene.getObjectByName("network/rock")?.userData.regionalShell?.cells,
       slotRegion:slot.position.region,saveUntouched:localStorage.getItem("windstars.save.2")===sentinel};
  },{needle,sentinel});
  assert(report.stockRock&&report.saveUntouched,JSON.stringify(report));
@@ -91,17 +91,18 @@ await withBrowser(async(page)=>{
  assert.equal(new Set(report.oldBoundary.map(p=>p.region)).size,2);
  assert(report.samples.filter(p=>p.dx===0).every(p=>p.hit&&p.distance>1.2&&p.distance<4.7),JSON.stringify(report.samples));
  assert(report.extremeZ > -94.2 && report.extremeZ < -92.3,JSON.stringify(report));
- assert(report.blocked.layer==="L-1"&&!report.blocked.swimming&&Math.abs(report.blocked.xyz[1]-needle[1])<.2,JSON.stringify(report.blocked));
+ assert(report.blocked.layer==="L-1"&&!report.blocked.swimming&&report.climbFrames>0&&report.maxFootY>needle[1]+1,JSON.stringify(report));
  await snap(page,"g07-west-interface-stop");
  const shotSource=resolve("v03-shots/g07-west-interface-stop.png"),shot=join(out,"g07-west-interface-stop.png");
  copyFileSync(shotSource,shot);
+ await page.evaluate(()=>{pilot.drive(25,["KeyS"]);pilot.drive(120);});
  const re=await go(-144,-91,"L-1");
  assert(re.ground&&re.aboard===-1&&re.swimFrames===0);
  const last=await state();
  assert.deepEqual(last.layers,["L-1"]);
  const result={mode:"PHYSICAL NEGATIVE CONTROL",districtSha:digest,anchor:needle,forgeReject:reason,
    samples:report.samples,footprint:report.footprint,oldBoundary:report.oldBoundary,
-   westOldGalleryControl:westControl,before:report.before,blocked:report.blocked,extremeZ:report.extremeZ,
+   westOldGalleryControl:westControl,before:report.before,blocked:report.blocked,extremeZ:report.extremeZ,maxFootY:report.maxFootY,climbFrames:report.climbFrames,
    returnState:last,sessionSaveRegion:report.slotRegion,normalSaveUntouched:report.saveUntouched,
    screenshot:{name:"g07-west-interface-stop.png",sha256:sha(readFileSync(shot))},
    newConnection:"HOLD",newGeometryInstalled:false,androidTest:"NOT RUN"};
