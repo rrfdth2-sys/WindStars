@@ -2,6 +2,9 @@
 
 ## 最新跨会话交接 · 2026-12-13（优先于下文历史）
 
+### 19:31 B23 场景/操作联合候选；木架艺术要求继续 · 2026-12-14 UTC+8
+[联合候选 9f32f9c](https://github.com/rrfdth2-sys/WindStars/commit/9f32f9c7f71ad661cac8a64403fdf3426cf46636) 保留花瓣光点、飞行下落斩、回光密道局部岩纹/生态、两处水景的局部水路和松手稳深。精确树 `5ee357bccd622003a39402ecb7bd3ff69c4c71f7` TypeScript、C03 23检查、实际 Chromium 双触控操作（下落斩、潜水）通过；两处水景在前一联合祖先已验证旧溪流、旧木桥、原水判定/站立/合成存档不变化。回光密道 [14,714帧两条连贯路线](https://github.com/rrfdth2-sys/WindStars/commit/e81129cc83709ff8f920afb0c24be7492073ec15)。悬瀑望台只纳入可辨来水/汇水线路，不称全岩壁美术完成；正式山体、APK、主线不动。巡矿木架四点支撑原型 [实测](https://github.com/rrfdth2-sys/WindStars/blob/cd58add8e271e1c67bc8674ad5c8b686b3c4f7dc/checks/miners-loop/four-frame-native-bearing.json) 路线通过，但用户 19:27–19:28 要求整梁贴岩、窄/破碎带更多榀，旧独立短垫块不合入当前联合候选；以该原型作对照，实测跨梁接触和分段间距。标准 [补充梁跨和间距回执要求](https://github.com/rrfdth2-sys/WindStars/commit/c88ce33ca8697460c8b7758d60d4f5db0f6e5220)，真实浮空粒子回执适配有 7 项负例通过、仍是部分输入 HOLD。Android 真机均 NOT RUN。
+
 ### 19:21 恢复 B23 反馈与 Forge V1.0 · 2026-12-14 UTC+8
 云工作区恢复到早快照，优先按 Git 与真实回执恢复，原 B23 安装包、地图身份与旧档不动。已用一致 Git 树建立 [三项联合候选 d2b8dc3](https://github.com/rrfdth2-sys/WindStars/commit/d2b8dc3dac8706b1c50dc6edd90e18699eb644e9)，整合花瓣/光点、飞行下落斩和回光密道精修；TypeScript、粒子回归、真实 Chromium 触屏下落斩均实跑通过。未签发 APK/未合并主线。巡矿木架用原图重新验四组、两处水景按已归档候选重核；回光密道可恢复已归档 [140点/同机位证据](https://github.com/rrfdth2-sys/WindStars/commit/3f8013a9c0f613593d48fa38ab64547fcf9c6f3b)，补单水路连续验收。潜水先前只有会话结果、旧本地源码和回执缺失，独立恢复并重验，不直接并入。Forge 永久施工标准 V1 首批 [af803ca](https://github.com/rrfdth2-sys/WindStars/blob/af803caad82c4d18ecfcd71616d6f251c4ac3d42/docs/FORGE_CONSTRUCTION_QUALITY_V1.md) 扩展现有 CLI 的质量回执入口，1 合成正例及 17 负例通过；生成器接线与实际地图/Android证据未完成，不把合成验证冒充正式准入。五线已启动独立恢复，保持总规则和版本门禁。
 
