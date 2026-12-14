@@ -1,0 +1,5 @@
+# Forge rail-authoring probe (development only)
+
+The exact native compiler source was tested with the adjacent proposed patch injected in memory; the patch is not applied to any production or native Forge branch. It adds a separate, opt-in receipt entry at the existing compiler layer, calls the unchanged region compiler, and keeps rail records out of `District`, `Way`, Atlas/runtime, and all export paths. It is a validator and datum bridge for five LAB_A pieces, not a generator or general rail schema.
+
+Actual test against Forge `7af70d50a5335db3a90c691e0fb26a9b685c16b4`: five records, all four internal railhead joints coincide; rejected absent explicit opt-in, production flag, official scope, gapped port, forged support role, duplicate piece ID, and supplied alternate railhead datum. The returned unchanged Jade compiler result matched byte-for-byte (478,251 JSON bytes, SHA-256 `1c29535567b63bd58fa63aaed633be0bb6bf6e0778f75d3a385ee68eaf90639f`). Physical mount, wheel running and dynamic support NOT RUN. No assets or official map modifications. No support is inferred from matching ports.
