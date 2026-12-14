@@ -20,7 +20,7 @@ function inBounds(p,b){
   return Array.isArray(p)&&p.length===3&&p.every((n,i)=>Number.isSafeInteger(n)&&n>=b[i]&&n<=b[3+i]);
 }
 function pinned(raw){
-  if(typeof raw!=="string"||Buffer.byteLength(raw)>2048)throw Error("G07_TEST_CONTRACT_SIZE");
+  if(typeof raw!=="string"||new TextEncoder().encode(raw).byteLength>2048)throw Error("G07_TEST_CONTRACT_SIZE");
   let v;
   try{v=JSON.parse(raw);}catch{throw Error("G07_TEST_JSON");}
   if(!strict(v,["schema","purpose","translationMm","sourceBoundsMm","fixtureBands"])||
