@@ -1,0 +1,506 @@
+{
+  "schema": "windstars.v01-f.private-blackbox.1",
+  "lane": "pixelTrial",
+  "browser": "158.0.8127.0",
+  "status": "PASS scoped WebGL only",
+  "platform": "Chromium / SwiftShader mobile touch emulation, native RAF, not Android",
+  "viewport": {
+    "width": 844,
+    "height": 390
+  },
+  "entry": "https://appassets.androidplatform.net/index.html",
+  "payload": {
+    "files": 71,
+    "bytes": 19788199,
+    "sha256": "d46657c2c27b2fb2be70cc4b79c76b2496a7c77ee6f82432e613bef6e93b762a"
+  },
+  "fixture": "Isolated synthetic save v2, never session storage; no gameplay hooks",
+  "admission": "HOLD",
+  "signing": "NOT RUN",
+  "android": "NOT RUN",
+  "runs": [
+    {
+      "key": "atlas-residency",
+      "position": {
+        "region": "windstars.base.site.meadow",
+        "layer": "L0",
+        "xyz": [
+          0,
+          0,
+          0
+        ],
+        "yaw": 0
+      },
+      "files": 63,
+      "privateFiles": 38,
+      "privateReads": 76,
+      "bytes": 19769503,
+      "errors": [],
+      "images": {},
+      "samples": [
+        {
+          "label": "ready",
+          "place": "风语草原",
+          "layer": "L0  ·  18 m",
+          "context": "",
+          "perf": "0.2 FPS  4438.4 ms\n1285 次绘制  1822265 三角面\n25 刚体  814 碰撞体\n100% 分辨率  122.7 MB JS",
+          "canvas": [
+            725,
+            335
+          ],
+          "memory": 124976540,
+          "t": 57606
+        },
+        {
+          "label": "baseline",
+          "place": "风语草原",
+          "layer": "L0  ·  18 m",
+          "context": "",
+          "perf": "6.3 FPS  159.5 ms\n1264 次绘制  1816973 三角面\n25 刚体  814 碰撞体\n100% 分辨率  121.5 MB JS",
+          "canvas": [
+            725,
+            335
+          ],
+          "memory": 124734102,
+          "t": 65664
+        },
+        {
+          "label": "on-0",
+          "place": "风语草原",
+          "layer": "L0  ·  18 m",
+          "context": "",
+          "perf": "0.8 FPS  1177.7 ms\n1248 次绘制  1814473 三角面\n25 刚体  932 碰撞体\n100% 分辨率  119.1 MB JS",
+          "canvas": [
+            725,
+            335
+          ],
+          "memory": 124628591,
+          "t": 306893
+        },
+        {
+          "label": "off-0",
+          "place": "风语草原",
+          "layer": "L0  ·  18 m",
+          "context": "",
+          "perf": "0.5 FPS  2141.6 ms\n1246 次绘制  1814269 三角面\n25 刚体  814 碰撞体\n100% 分辨率  119.6 MB JS",
+          "canvas": [
+            725,
+            335
+          ],
+          "memory": 125423247,
+          "t": 365708
+        },
+        {
+          "label": "on-1",
+          "place": "风语草原",
+          "layer": "L0  ·  18 m",
+          "context": "",
+          "perf": "0.1 FPS  14280.0 ms\n1266 次绘制  1817653 三角面\n25 刚体  932 碰撞体\n100% 分辨率  121.3 MB JS",
+          "canvas": [
+            725,
+            335
+          ],
+          "memory": 128022538,
+          "t": 546659
+        },
+        {
+          "label": "off-1",
+          "place": "风语草原",
+          "layer": "L0  ·  18 m",
+          "context": "",
+          "perf": "0.3 FPS  2924.9 ms\n1253 次绘制  1815121 三角面\n25 刚体  814 碰撞体\n100% 分辨率  121.4 MB JS",
+          "canvas": [
+            725,
+            335
+          ],
+          "memory": 127381736,
+          "t": 605624
+        }
+      ],
+      "pixelAudit": {
+        "shared": true,
+        "scope": "Browser createImageBitmap + close observer on original promises; SHA-256 verified embedded PNG; RGBA8 equivalent is not measured RAM.",
+        "expected": [
+          {
+            "hash": "e4c95a6136140d976880671c8fb0bab971143565f9fae43e39f69d7ff33d98a6",
+            "bytes": 15148,
+            "width": 128,
+            "height": 128
+          },
+          {
+            "hash": "d71709e1ec8b49cf8af206f14c4dec8ce8d5c9ed288296b316b373fc723af778",
+            "bytes": 24799,
+            "width": 128,
+            "height": 128
+          },
+          {
+            "hash": "ba3b6cc48990125d78bbe4188959ef29938645c5fa1832d794f3dd3c25f4a4c5",
+            "bytes": 15238,
+            "width": 128,
+            "height": 128
+          },
+          {
+            "hash": "16d7d359c6f60fc58e8f4e6bb5c3dbe30d452c55a1bd782e3eaeff2afba2a91e",
+            "bytes": 15170,
+            "width": 128,
+            "height": 128
+          },
+          {
+            "hash": "cfb235a9a1980c7659c9244e79174bfc9e0d477f834dc4c9c77b6dd44e1c0782",
+            "bytes": 21159,
+            "width": 128,
+            "height": 128
+          },
+          {
+            "hash": "7e83c8d821229625d9fca82b3c7ee4ed0c712052a95c5bca1a20dc005e9f6906",
+            "bytes": 22310,
+            "width": 128,
+            "height": 128
+          },
+          {
+            "hash": "e4c95a6136140d976880671c8fb0bab971143565f9fae43e39f69d7ff33d98a6",
+            "bytes": 15148,
+            "width": 128,
+            "height": 128
+          },
+          {
+            "hash": "cfa1a7c47340640c8561df38ac00c6fbd34c8ed0624724d0af4618aed11e87e1",
+            "bytes": 22146,
+            "width": 128,
+            "height": 128
+          },
+          {
+            "hash": "16d7d359c6f60fc58e8f4e6bb5c3dbe30d452c55a1bd782e3eaeff2afba2a91e",
+            "bytes": 15170,
+            "width": 128,
+            "height": 128
+          },
+          {
+            "hash": "cfb235a9a1980c7659c9244e79174bfc9e0d477f834dc4c9c77b6dd44e1c0782",
+            "bytes": 21159,
+            "width": 128,
+            "height": 128
+          },
+          {
+            "hash": "7e83c8d821229625d9fca82b3c7ee4ed0c712052a95c5bca1a20dc005e9f6906",
+            "bytes": 22310,
+            "width": 128,
+            "height": 128
+          }
+        ],
+        "samples": [
+          {
+            "label": "cold",
+            "generation": 0,
+            "active": false,
+            "decoded": 0,
+            "closed": 0,
+            "live": 0,
+            "liveRGBA8EquivalentB": 0
+          },
+          {
+            "label": "active-0",
+            "generation": 1,
+            "active": true,
+            "decoded": 7,
+            "closed": 0,
+            "live": 7,
+            "liveRGBA8EquivalentB": 458752
+          },
+          {
+            "label": "warm-without-retire",
+            "generation": 1,
+            "active": true,
+            "decoded": 7,
+            "closed": 0,
+            "live": 7,
+            "liveRGBA8EquivalentB": 458752
+          },
+          {
+            "label": "retired-0",
+            "generation": 1,
+            "active": false,
+            "decoded": 7,
+            "closed": 7,
+            "live": 0,
+            "liveRGBA8EquivalentB": 0
+          },
+          {
+            "label": "active-1",
+            "generation": 2,
+            "active": true,
+            "decoded": 14,
+            "closed": 7,
+            "live": 7,
+            "liveRGBA8EquivalentB": 458752
+          },
+          {
+            "label": "retired-1",
+            "generation": 2,
+            "active": false,
+            "decoded": 14,
+            "closed": 14,
+            "live": 0,
+            "liveRGBA8EquivalentB": 0
+          }
+        ]
+      },
+      "privateReadBytes": 1535404,
+      "boot": {
+        "ready": true,
+        "time": 56648,
+        "active": "https://appassets.androidplatform.net/index.html",
+        "noDebug": true,
+        "trialFree": true,
+        "webgl": true
+      },
+      "cold": {
+        "files": 24,
+        "bytes": 18949436
+      },
+      "start": {
+        "region": "windstars.base.site.meadow",
+        "layer": "L0",
+        "xyz": [
+          -0.00035288240178488195,
+          0.01826687256968995,
+          -0.0018310546875
+        ],
+        "yaw": 0
+      },
+      "cycles": [
+        {
+          "actual": [
+            {
+              "id": "cw-home",
+              "expected": true,
+              "found": true,
+              "rgba": [
+                184,
+                105,
+                81,
+                255
+              ]
+            },
+            {
+              "id": "cw-loft",
+              "expected": true,
+              "found": true,
+              "rgba": [
+                184,
+                105,
+                81,
+                255
+              ]
+            },
+            {
+              "id": "cw-store",
+              "expected": false,
+              "found": false,
+              "rgba": [
+                133,
+                182,
+                101,
+                255
+              ]
+            },
+            {
+              "id": "cw-shop",
+              "expected": false,
+              "found": false,
+              "rgba": [
+                133,
+                182,
+                101,
+                255
+              ]
+            },
+            {
+              "id": "cw-inn",
+              "expected": false,
+              "found": false,
+              "rgba": [
+                133,
+                182,
+                101,
+                255
+              ]
+            }
+          ],
+          "loaded": [
+            1248,
+            1814473,
+            25,
+            932
+          ],
+          "cleared": [
+            1246,
+            1814269,
+            25,
+            814
+          ],
+          "pose": {
+            "region": "windstars.base.site.meadow",
+            "layer": "L0",
+            "xyz": [
+              -0.0013410267420113087,
+              0.017202572032580576,
+              -0.0069580078125
+            ],
+            "yaw": 0
+          },
+          "privateReads": 38
+        },
+        {
+          "actual": [
+            {
+              "id": "cw-home",
+              "expected": true,
+              "found": true,
+              "rgba": [
+                184,
+                105,
+                81,
+                255
+              ]
+            },
+            {
+              "id": "cw-loft",
+              "expected": true,
+              "found": true,
+              "rgba": [
+                184,
+                105,
+                81,
+                255
+              ]
+            },
+            {
+              "id": "cw-store",
+              "expected": false,
+              "found": false,
+              "rgba": [
+                133,
+                182,
+                101,
+                255
+              ]
+            },
+            {
+              "id": "cw-shop",
+              "expected": false,
+              "found": false,
+              "rgba": [
+                133,
+                182,
+                101,
+                255
+              ]
+            },
+            {
+              "id": "cw-inn",
+              "expected": false,
+              "found": false,
+              "rgba": [
+                133,
+                182,
+                101,
+                255
+              ]
+            }
+          ],
+          "loaded": [
+            1266,
+            1817653,
+            25,
+            932
+          ],
+          "cleared": [
+            1253,
+            1815121,
+            25,
+            814
+          ],
+          "pose": {
+            "region": "windstars.base.site.meadow",
+            "layer": "L0",
+            "xyz": [
+              -0.002302780980244279,
+              0.0160619775501587,
+              -0.01194000244140625
+            ],
+            "yaw": 0
+          },
+          "privateReads": 76
+        }
+      ],
+      "unloaded": [
+        {
+          "id": "cw-home",
+          "expected": true,
+          "found": false,
+          "rgba": [
+            133,
+            182,
+            101,
+            255
+          ]
+        },
+        {
+          "id": "cw-loft",
+          "expected": true,
+          "found": false,
+          "rgba": [
+            133,
+            182,
+            101,
+            255
+          ]
+        },
+        {
+          "id": "cw-store",
+          "expected": false,
+          "found": false,
+          "rgba": [
+            133,
+            182,
+            101,
+            255
+          ]
+        },
+        {
+          "id": "cw-shop",
+          "expected": false,
+          "found": false,
+          "rgba": [
+            133,
+            182,
+            101,
+            255
+          ]
+        },
+        {
+          "id": "cw-inn",
+          "expected": false,
+          "found": false,
+          "rgba": [
+            133,
+            182,
+            101,
+            255
+          ]
+        }
+      ],
+      "final": {
+        "region": "windstars.base.site.meadow",
+        "layer": "L0",
+        "xyz": [
+          -0.002355684991925955,
+          0.016004757091174326,
+          -0.01221466064453125
+        ],
+        "yaw": 0
+      }
+    }
+  ]
+}

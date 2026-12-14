@@ -527,3 +527,6 @@ or an Android benchmark. Old-map B24 geometry and storage untouched.
 
 ### V01-F08a：独立近区分支，民居内嵌图像共用
 - [源码与复验入口](docs/V01_F_PROXIMITY.md)：同场景同图复用，保留各自材质和卸载身份。独立双房 WebGL 实测纹理 11→7、四组逐像素读回哈希相同；F05a 清单不变。等待离线游戏根入口装卸与回程验收，F07 长路线及正式准入 HOLD。Android、签发 NOT RUN。
+
+### V01-F08b：生产入口两轮区域装卸
+- [Web 实测](docs/V01_F_PROXIMITY.md)：两户两轮原生解码及关闭 22/22→14/14，热重开无额外读取，关门卸载后均归零，碰撞体 814↔932。独立实验，不作 Android 或发行提升结论。

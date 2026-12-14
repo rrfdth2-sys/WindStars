@@ -122,3 +122,16 @@ node tools/creekwind-build.mjs --unsigned-private-near-test p08
 node tests/v01-f-residency.mjs p08
 node tests/v01-f-rustic-pixels.mjs
 ```
+
+### F08b · 离线生产入口，经两轮冷装卸和一次热重开
+
+[原 near 对照](../checks/v01-f/pixels/pixelControl-r1.json) / [F08](../checks/v01-f/pixels/pixelTrial-r1.json)，运行源码 `c023b4f`。普通 appassets 入口、合成 v2 旧草原进度及原生触屏；仅观察浏览器原始 createImageBitmap 的 Promise 和 close，逐个与 GLB 内 PNG 的 SHA-256 匹配，不改原时钟、物理或包内代码。远端冷启两者均不读村庄文件；点全域图才加载，盖住读取期间未提前画房屋，完成后两户存在、三处空位不出现。首轮立即关开没有重读或重解码，等回收到 814 个碰撞体后再开图恢复 932，再次关闭又回到 814；各阶段刚体数 25。两轮都回到旧草原，无永久图像缓存。
+
+|同一对房屋|F06|F08|
+|---|---:|---:|
+|单次激活存活图像数 / 热重开|11 / 11|7 / 7|
+|按所见像素折算 RGBA8|720,896 B|458,752 B|
+|两轮共解码 / 实际关闭 / 遗留|22 / 22 / 0|14 / 14 / 0|
+|两轮 B/G 实际总读数 / 字节|76 / 1,535,404|76 / 1,535,404|
+
+每次驻留少 4 份解码图像，**256 KiB 仅为 RGBA8 等效差值**，不算整机内存、压缩包、帧时或设备功耗改善。浏览器观察器不参与帧时配对。复测：在同一测试源码下分别指向原 F06 目录（下例 `base08`）与 F08 产物，运行 `node tests/v01-f-production.mjs base08 pixelControl r1` 和 `node tests/v01-f-production.mjs p08 pixelTrial r1`，每次使用未占用的 run ID。
