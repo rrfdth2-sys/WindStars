@@ -1,0 +1,4 @@
+# First density pilot – HOLD / superseded
+One independently surveyed Forge record loop-west-101 at (-122,-101), on the original L-1 west leg. Extracting the added record produces the exact original cooked fixture by structural comparison. Perturbing its station by 0.25 m is rejected at compile time. Candidate cooked hash e8d6c2731e1e7459621fb2ff9c4c8a1b422a4a793e6e6963143f6c9459d91b5f.
+Actual Chromium and Rapier host accepted the historical four frame assemblies and refused to mount the added one. 2,200 pose samples and 30 traversal samples were collected but are not acceptance of a frame that was not installed. Rejection traced to the native vertical roof ray at local u=+0.218 m, a=+0.560 m; no contact gate widened.
+The user replaced the curved header direction with straight timber and an integral level native rock seat on one existing frame first. This density pilot must not merge or ship. Android NOT RUN. No APK.
