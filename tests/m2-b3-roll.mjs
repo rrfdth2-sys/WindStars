@@ -1,3 +1,4 @@
+import {lowerBound} from "./m2-b3-shape-bound.mjs";
 // Linkage and pin regression + rolling dyno. No positive authority enters
 // the motor. Existing A's signed route still covers the earlier straight only.
 import { makeRig } from "./m2-native-rig.mjs";
@@ -114,7 +115,7 @@ function flange(a,i,probe){
 // separation. Independently measure the closest load-bearing head after
 // w.step() for that wheel and substep. This is a geometric witness only;
 // no result here feeds force, pose, steering, motor, speed, or release.
-function freeWitness(a,index,tick,sub,record){
+function freeWitness(a,index,tick,sub,record,R){
  const c=a.treads[index],center=c.translation(),vel=c.parent().linvel(),lip=a.flanges[index];
  let bearing=null,flange=null;
  a.w.collidersWithAabbIntersectingAabb(center,{x:.34,y:.32,z:.28},b=>{
@@ -134,7 +135,7 @@ function freeWitness(a,index,tick,sub,record){
    return true;
  });
  return {tick,sub,manifold:!!record.samples[sub][1],centerM:vec(center,a).map(round),
-    treadY:round(center.y-a.origin.Y),vyMps:round(vel.y),bearing,flange};
+    treadY:round(center.y-a.origin.Y),vyMps:round(vel.y),bearing,flange,shape:lowerBound(R,a,c)};
 }
 
 function roll(host,models,scene,route,setup,render,existing=null){
@@ -208,7 +209,7 @@ function roll(host,models,scene,route,setup,render,existing=null){
           for(const [key,ns] of Object.entries(details))impulses[key]=(impulses[key]??0)+ns;
           for(let i=0;i<4;i++){
             flange(a,i,wheels[i].gap);
-            if(!at[i].samples[k][2])wheels[i].zeroReactionChecks.push(freeWitness(a,i,t,k,at[i]));
+            if(!at[i].samples[k][2])wheels[i].zeroReactionChecks.push(freeWitness(a,i,t,k,at[i],host.R));
           }
         }});
         hostMs.push(performance.now()-time);
@@ -259,6 +260,7 @@ function roll(host,models,scene,route,setup,render,existing=null){
       legs.push({dir,ticks:frames.length,finished,stop,verticalImpulse:budget,observedLossTicks:badTick,unseatedSubsteps,occupied,bothRear,bothFront,
         peakSpeedMps:round(peak),maxBodyAbsLateralM:round(lat),maxLiftM:round(maxLift),minLiftM:round(minLift),
         wheels:stats,fullContactAndLoad:all,middleContactAndLoad:inspect,
+        everyWheelSubstepLoaded:finished&&all&&stats.every(m=>!m.zeroReactionChecks.length),
         peakImpacts:Object.values(events).sort((a,b)=>b.impulseNs-a.impulseNs).slice(0,8),
         strongestCollisionsNs:critical.slice(0,6),bodyOrNonrail:critical.filter(([k])=>/^body\.|tie_|sleeper|stand|lever|deck_/.test(k))});
       rows.push({dir,frames});

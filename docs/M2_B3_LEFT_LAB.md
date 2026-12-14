@@ -480,3 +480,50 @@ limits, moved endpoint/station, a bend, an added switch and a second edge.
 A green M2 lock can never be substituted for A's signed operating envelope.
 No re-use of the command output, controller changes, permission broadening,
 traffic, physical replay or release. See checks/m2/b3-signed-boundary.json.
+
+### Independent all-rail interval test and failed alternatives (rolling-14)
+
+New `node tests/m2-b3-shape-bound.test.mjs` includes 11 analytic, orientation,
+negative and unsupported-input cases. `steel-critical` reuses the rolling-12
+higher targets plus rolling-13 hardware scan. The private trace is **byte
+identical** to rolling-12 (17945839490c938a122efafab7b40ec7d9323486ca53a4b3c88b021309db3a20),
+so no second copy is required. Keep its original receipt separately.
+
+On each no-load observation, independently project the *actual* tread
+cylinder axis and its rounded surface onto world Y. Compare the exact
+lowest tread point to the highest point of **any** of the 78 steel
+colliders using box support functions or transformed vertices. This uses
+neither manifold normals, nearby-pair distances, route position, nor
+broadphase candidate selection. A positive lower bound proves separation;
+a non-positive bound is inconclusive, never support. The audit counts
+bounds above 1 µm to distinguish them from printed precision. It does
+not affect control or allow any unload.
+
+* Chromium host: same eight legs, all 23 fault rejections, no grant. Of
+  167 unloaded wheel-substeps, 145 definitely put the *entire tread*
+  above all steel, 22 inconclusive by this independent bound. Only 1/8
+  legs sustained every loaded wheel-substep. The three absent manifolds at
+  227/4, 227/5, 228/0 have lower bounds 2.234, 2.301, 1.899 mm. The
+  independent 3D closest-pair query of 2.418 mm is consistent with the
+  second lower bound. This is not just a contact-cache dropout. Per-trial
+  P95 37.3–42 ms including these sensors/probes, before rendering, on a
+  shared software host. No Android timing claim.
+* See `checks/m2/b3-rolling-14*.json`. The old field fullContactAndLoad
+  remains the legacy whole-tick summary. everyWheelSubstepLoaded and
+  the detailed recount are stricter. Never admit against the former.
+
+Separate Vite SSR screening (actual Physics and Rapier, **not game**).
+`checks/m2/b3-seam-hypotheses.json` names exact private script/log archive
+SHA-256s and counts. In a matching checkout supply the private V6 COL as
+described in the archive and run `node --input-type=module < NAME.mjs`.
+These are discarded hypotheses, not alternate actuators. An initial shaft
+mass split failed the exact floating-point 280 kg assertion and never ran.
+Changing prediction distance, flange fillet, unsprung mass,
+lateral compliance, or fixed branch hull topology did not clear all gaps.
+Doubling substeps retained 235 unloaded samples. A short-beam passive yaw
+experiment lost no manifold but still had 69 unloaded samples and −2.047 mm
+head penetration. Its wider, physically connected successor stopped on the
+fifth leg with moving nose feedback beyond the 0.012 limit. It did not pass.
+No steering, mass change or solver relaxation from these trials is installed.
+Next: latch the dyno brake when a tread actually loses its manifold, without
+altering the missing support or granting A movement. **HOLD**.

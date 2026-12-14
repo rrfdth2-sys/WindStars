@@ -75,6 +75,7 @@ if(sequence){
   }
 }
 const list=[];
+const shapeData=Object.hasOwn(r.sourceSha256,"m2-b3-shape-bound.mjs");
 for(const [i,t] of r.rolling.trials.entries()){
   const row=rows[i];
   assert.deepEqual([t.route,t.filletM,t.legs.length,t.targetMps],[row.route,row.filletM,row.data.length,row.targetMps]);
@@ -91,6 +92,7 @@ for(const [i,t] of r.rolling.trials.entries()){
     }
     assert.equal(frames.filter(v=>v[9]).length,l.occupied);
     const total={missingSubsteps:0,unloadedSubsteps:0,tickLoadGaps:0,offSteelWheelTicks:0};
+    const spans={unknown:0,inconclusive:0,positive:0,worstM:0,missingOnGap:0};
     for(const [k,w] of l.wheels.entries()){
       const blank=[],zero=[];let unloaded=0;
       for(const [n,f] of frames.entries()){
@@ -119,6 +121,20 @@ for(const [i,t] of r.rolling.trials.entries()){
           assert(Math.abs(b.topY-.18)<.002001);
           assert(!/guard|tie|deck|sleep/.test(b.role));
         }
+        if(shapeData){
+          assert(Object.hasOwn(p,"shape"));
+          if(p.shape===null)spans.unknown++;
+          else{
+            const {axisAbsY:y,highestSteelY:b,lowestRimY:a,minSeparationM:d}=p.shape;
+            assert([a,b,y,d].every(Number.isFinite)&&y>=0&&y<=1&&Math.abs(b-.18)<.002);
+            const e=t.filletM;
+            assert(Math.abs(a-(p.treadY-(.16-e)*Math.sqrt(1-y*y)-(.06-e)*y-e))<5e-8);
+            assert(Math.abs(a-b-d)<3e-8);
+            // 1 µm audit band > serialized roundoff, never a support threshold.
+            if(d>1e-6){spans.positive++;spans.worstM=Math.max(spans.worstM,d);if(!p.manifold)spans.missingOnGap++;}
+            else spans.inconclusive++;
+          }
+        }
         if(!p.manifold)samples[p.tick][0]++;
         samples[p.tick][1]++;
       }
@@ -132,6 +148,12 @@ for(const [i,t] of r.rolling.trials.entries()){
       assert.equal(w.all.positive,l.ticks-zero.length);
     }
     assert.equal(l.fullContactAndLoad,!total.missingSubsteps&&!total.tickLoadGaps&&l.wheels.every(w=>w.all.offRailNs===0));
+    if(shapeData){
+      assert.equal(l.everyWheelSubstepLoaded,l.finished&&l.fullContactAndLoad&&total.unloadedSubsteps===0);
+      assert.equal(spans.unknown+spans.positive+spans.inconclusive,total.unloadedSubsteps);
+      total.verticalIsolation=spans;
+      total.strictEveryWheelSubstep=l.everyWheelSubstepLoaded;
+    }
     if(l.finished)assert(Math.abs(l.stop.errorM)<.05&&l.stop.speedMps<.001&&!l.unseatedSubsteps);
     for(const e of l.peakImpacts){
       assert(Number.isSafeInteger(e.tick)&&Number.isSafeInteger(e.substep));

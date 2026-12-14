@@ -1,0 +1,164 @@
+{
+  "schema": "m2.b3.diagnostic.screen.v1",
+  "scope": "Candidate-only SSR Physics+Rapier, no renderer. Not game, signed-A, release or device evidence. Failed hypotheses included.",
+  "units": "gap,lat,head,guard metres; peaks raw N*s; n/a null; missing/unloaded wheel-substeps; gap maximum on unloaded checks only",
+  "target": "same higher limits as rolling-12; main 2.5/-2.0, diverging +/-1.5 m/s",
+  "archives": [
+    "5a4b69aa8d8dec9d3fda918d613fbdc2d833513832e77f2ea799b11c259626d3",
+    "63a0c2dfa7905394b4ebed65d641ffb15783ac1bccc1da4c516455353731f5a1"
+  ],
+  "rows": [
+    {
+      "case": "rP19",
+      "description": "0.5 mm prediction distance",
+      "exit": 0,
+      "legsFinished": 8,
+      "observed": {
+        "legs": 8,
+        "missing": 44,
+        "unloaded": 130,
+        "gap": 0.00198266,
+        "peaks": 28.06254387,
+        "lat": 0.025256531362346207,
+        "head": -0.00085972,
+        "guard": -0.00040253
+      }
+    },
+    {
+      "case": "rLip",
+      "description": "2 mm flange edge",
+      "exit": 0,
+      "legsFinished": 8,
+      "observed": {
+        "legs": 8,
+        "missing": 174,
+        "unloaded": 371,
+        "gap": 0.01032031,
+        "peaks": 43.08198547,
+        "lat": 0.02459497414726819,
+        "head": -0.00109076,
+        "guard": -0.00037123
+      }
+    },
+    {
+      "case": "rYaw",
+      "description": "4 kg crossmember, failed exact 280 kg assertion; no run",
+      "exit": 1,
+      "legsFinished": 0,
+      "observed": null
+    },
+    {
+      "case": "rYaw2",
+      "description": "10 kg carriers, 4 kg central beam, 0.15 rad passive yaw",
+      "exit": 0,
+      "legsFinished": 8,
+      "observed": {
+        "legs": 8,
+        "missing": 0,
+        "unloaded": 69,
+        "gap": 0.0018229,
+        "peaks": 16.250103,
+        "lat": 0.02747160860822491,
+        "head": -0.00204669,
+        "guard": -0.00032493
+      }
+    },
+    {
+      "case": "rLip18",
+      "description": "18 mm flange edge",
+      "exit": 0,
+      "legsFinished": 8,
+      "observed": {
+        "legs": 8,
+        "missing": 9,
+        "unloaded": 104,
+        "gap": 0.00622188,
+        "peaks": 13.22665787,
+        "lat": 0.026551192694819647,
+        "head": -0.00257384,
+        "guard": -0.00037384
+      }
+    },
+    {
+      "case": "rBox",
+      "description": "10 kg carriers, 4 kg central beam, 8 mm lateral spring",
+      "exit": 0,
+      "legsFinished": 8,
+      "observed": {
+        "legs": 8,
+        "missing": 18,
+        "unloaded": 93,
+        "gap": 0.01092438,
+        "peaks": 16.87888718,
+        "lat": 0.025849561603005,
+        "head": -0.00366614,
+        "guard": -0.00062164
+      }
+    },
+    {
+      "case": "rFine",
+      "description": "12 physical substeps per 60Hz tick",
+      "exit": 0,
+      "legsFinished": 8,
+      "observed": {
+        "legs": 8,
+        "missing": 0,
+        "unloaded": 235,
+        "gap": 0.00149891,
+        "peaks": 20.28827477,
+        "lat": 0.025882220665877753,
+        "head": -0.00065993,
+        "guard": -0.0001967
+      }
+    },
+    {
+      "case": "r24",
+      "description": "24 kg carrier, unchanged 280 kg aggregate",
+      "exit": 0,
+      "legsFinished": 8,
+      "observed": {
+        "legs": 8,
+        "missing": 28,
+        "unloaded": 596,
+        "gap": 0.00476231,
+        "peaks": 51.1026268,
+        "lat": 0.025115301090771425,
+        "head": -0.00061768,
+        "guard": -0.00024777
+      }
+    },
+    {
+      "case": "rSkin",
+      "description": "static branch role hull faces welded (trimesh)",
+      "exit": 0,
+      "legsFinished": 8,
+      "observed": {
+        "legs": 8,
+        "missing": 4,
+        "unloaded": 548,
+        "gap": 0.00329598,
+        "peaks": 27.20854568,
+        "lat": 0.02551893977693709,
+        "head": -0.00082039,
+        "guard": -0.0003661
+      }
+    },
+    {
+      "case": "rYaw3",
+      "description": "0.115 rad passive yaw / full-width crossmember",
+      "exit": 0,
+      "legsFinished": 4,
+      "observed": {
+        "legs": 5,
+        "missing": 44,
+        "unloaded": 94,
+        "gap": 0.01161864,
+        "peaks": 17.18386269,
+        "lat": 0.0271809927784845,
+        "head": -0.00501833,
+        "guard": -0.00036309
+      },
+      "hold": "fifth leg interrupted: independently observed nose speed 0.01629194 > 0.012, all six boolean flags alone insufficient"
+    }
+  ]
+}

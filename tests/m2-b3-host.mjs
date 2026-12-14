@@ -61,14 +61,14 @@ await withBrowser(async(page,context,url,browser)=>{
  const rows=record.rolling.trials.map(t=>{const data=t.rows;delete t.rows;
       return {route:t.route,filletM:t.filletM,targetMps:t.targetMps,data};});
  const trace=JSON.stringify(rows)+"\n";
- writeFileSync(join(out,"m2-b3-private-traces-v13.json"),trace);
+ writeFileSync(join(out,"m2-b3-private-traces-v14.json"),trace);
  record.rolling.privateTraceSha256=hash(trace);
  record.privateCollisionSha256=hash(col);
- const img=join(out,"left-b3-rolling-v13.png");
+ const img=join(out,"left-b3-rolling-v14.png");
  await page.screenshot({path:img,timeout:90000});
  record.imageSha256=hash(readFileSync(img));
  record.sourceSha256=Object.fromEntries(["m2-b3-safety.mjs","m2-b3-roll.mjs","m2-b3-assembly.mjs","m2-b3-host.mjs",
-     "m2-b3-reaction.mjs","m2-b3-stock.mjs","m2-native-rig.mjs","m2-steel-head.mjs","m01m2-seat-interlock.mjs","m01m-lever-gate.mjs"]
+     "m2-b3-reaction.mjs","m2-b3-shape-bound.mjs","m2-b3-stock.mjs","m2-native-rig.mjs","m2-steel-head.mjs","m01m2-seat-interlock.mjs","m01m-lever-gate.mjs"]
      .map(k=>[k,hash(readFileSync("tests/"+k))]));
  writeFileSync(join(out,"m2-b3-rolling.json"),JSON.stringify(record,null,2)+"\n");
  console.log(JSON.stringify({host:record.hostUnchanged,branch:record.stroke.cycles[0].final,negative:record.negatives.length,
