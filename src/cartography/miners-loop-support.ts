@@ -95,7 +95,7 @@ export function mountMinersLoopShoring(scene:T.Scene,shell:T.Mesh,phys:Physics,p
        wall.push(seat.at);
       }
       wall.push(q.at);
-      const reveal=density&&!ledge?(h<=0?.018:-.037):exposed;
+      const reveal=density&&!ledge?(h<=0?.018:h<=.34?(side===1?-.037:.018):0):exposed;
       const front=V(q.at).addScaledVector(wallDir,-reveal),back=V(q.at).addScaledVector(wallDir,embed);
       front.y=back.y=base+h;
       return (i===0?[front,back]:[back,front]).map(p=>p.toArray() as XYZ);
