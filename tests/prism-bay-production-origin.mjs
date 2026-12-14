@@ -3,7 +3,7 @@ import {readFileSync,existsSync,writeFileSync} from "node:fs";
 import {join,resolve} from "node:path";
 import {createHash} from "node:crypto";
 import {chromium} from "playwright";
-const root=resolve(".studio-build/production-probe"),web=join(root,"web"),slot="windstars.save.2",trial="windstars.studio.trial.2";
+const root=resolve(".studio-build/production-probe"),web=resolve(process.env.WS_APK_ASSETS??join(root,"web")),slot="windstars.save.2",trial="windstars.studio.trial.2";
 const native="https://appassets.androidplatform.net", regular="https://windstars-p1-verification.test";
 const suffix="/index.html?studio=2#showcase=jade-valley", url=native+suffix, names=new Set(), faults=[];
 const sha=b=>createHash("sha256").update(b).digest("hex");
@@ -68,6 +68,6 @@ try{
  await page.waitForFunction(()=>document.getElementById("name").textContent.length);
  assert(!(await page.locator("#name").textContent()).includes("折光大矿厅"));
  assert.deepEqual(faults,[]);
- const result={kind:"isolated production browser only",source:"4101c4bb8695b81c374c822f0dabd5f7ccf9c519",native:{url,formalRegion:logic.formal.position.region,formalLayer:logic.formal.position.layer,positionErrorM:error,volume:logic.formal.prefs.volume,devTabDataIgnored:logic.devState!==null,formalSessionSlotUnused:true,slash:enabled,toggledOffEmitsNothing:true,screenshotSha256:sha(img)},plainWeb:{name:await page.locator("#name").textContent(),didNotOpenPrism:true},files:[...names].sort(),device:"NOT RUN"};
+ const result={kind:"isolated production browser only",source:process.env.WS_SOURCE_COMMIT??null,native:{url,formalRegion:logic.formal.position.region,formalLayer:logic.formal.position.layer,positionErrorM:error,volume:logic.formal.prefs.volume,devTabDataIgnored:logic.devState!==null,formalSessionSlotUnused:true,slash:enabled,toggledOffEmitsNothing:true,screenshotSha256:sha(img)},plainWeb:{name:await page.locator("#name").textContent(),didNotOpenPrism:true},files:[...names].sort(),device:"NOT RUN"};
  writeFileSync(join(root,"receipt.json"),JSON.stringify(result,null,2)+"\n");console.log(JSON.stringify(result));
 }finally{await runner.close()}
