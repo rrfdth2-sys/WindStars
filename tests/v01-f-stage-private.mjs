@@ -83,3 +83,31 @@ for (const [name, bytes] of files) {
     fs.writeFileSync(name, bytes, { mode: 0o600, flag: "wx" });
 }
 console.log("Staged DEV-only private cache:", files.size, "verified files.");
+
+// This manifest also stays out of source control. The public digest below
+// verifies exactly the previously screened assets without republishing them.
+const manifest =
+  JSON.stringify(
+    [...files.keys()].sort().map((name) => {
+      const b = files.get(name);
+      return {
+        path: path.relative(".studio-build", name).split(path.sep).join("/"),
+        sha256: createHash("sha256").update(b).digest("hex"),
+        bytes: b.length,
+      };
+    }),
+    null,
+    2,
+  ) + "\n";
+const digest = createHash("sha256").update(manifest).digest("hex");
+assert.equal(
+  digest,
+  "75ba009a823151f282af85f02a1ebdf29d5337dc874b6bdc53904e3e1164abc6",
+);
+const ledger = ".studio-build/f04-inputs-" + digest + ".json";
+if (!fs.existsSync(ledger))
+  fs.writeFileSync(ledger, manifest, { flag: "wx", mode: 0o600 });
+assert(
+  fs.lstatSync(ledger).isFile() && fs.readFileSync(ledger, "utf8") === manifest,
+);
+console.log("Private receipt", digest);

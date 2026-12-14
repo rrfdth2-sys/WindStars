@@ -494,3 +494,6 @@ or an Android benchmark. Old-map B24 geometry and storage untouched.
 ### V01-F04f：联合场景的菜地纹理解码
 - G9 同画面每批农田解码 21→5，27 个材质采样槽和 12 帧固定视图一致；两户另计 11 张，卸载所有权仍复核。暖缓存坏图、错误集合及实损响应被拒。未测真机帧时或内存。
 - 15,072 tick + 两户冷启复测，保留 F04d 原始证据；新回执见 checks/v01-f/lots/{decode,replay}.json 及 docs/V01_F_SETTLEMENT.md。旧图 11 份画布像素、正式 20 个 Web 文件不变。G10 高差不足，继续留干槽。户门相机、正式准入 HOLD。回退 7da095b。
+
+### V01-F04g：本地独立试走复现
+- 只增开发验收入口（docs/V01_F_LOCAL.md），运行源码冻结 adf3c86。38 件私有输入校验，六类会话冲突均保留；真实触点摇杆过界折返 475 tick，终点约 0.060 m。保留等时往返误差 0.753 m 失败回执及 12 类篡改检查。正式准入 HOLD，Android NOT RUN。
