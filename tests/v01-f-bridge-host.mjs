@@ -35,7 +35,7 @@ const result = {
 const checkpoint = () => save("run", result);
 checkpoint();
 try {
-  await withBrowser(async (page, _, __, browser) => {
+  await withBrowser(async (page, context, __, browser) => {
     page.setDefaultTimeout(180000);
     result.browser = browser.version();
     await page.addInitScript((cfg) => {
@@ -280,9 +280,7 @@ try {
     }, way.id);
     console.log(result.scene);
     checkpoint();
-    await go(342, 85, "L0");
-    await go(344, 85, "L0");
-    await shot("landing");
+
     const here = await state();
     await page.tap("#map");
     await shot("atlas", true);
@@ -339,6 +337,9 @@ try {
     await page.tap("#close");
     assert.deepEqual(await state(), here);
     checkpoint();
+    await go(342, 85, "L0");
+    await go(344, 85, "L0");
+    await shot("landing");
     for (const [offset, press] of [
       [0, 0],
       [-0.4, 0],
@@ -426,6 +427,62 @@ try {
         if (!leg.complete) throw Error("bridge stopped early");
       }
     await go(344, 85, "L0");
+    // A second walk to a real deck stop. Save through the host and restore
+    // in a new tab. This save is synthetic and is never persisted to B24.
+    const center = await page.evaluate(() => fSpan.xy(13.53, 0));
+    await go(...center, "L0");
+    await shot("deck");
+    const raw = await page.evaluate(() => {
+      debug.save();
+      return sessionStorage.getItem("windstars.save.2");
+    });
+    const data = JSON.parse(raw);
+    assert.equal(data.position.region, "windstars.base.network.creekwind");
+    const [sX, sY, sZ] = data.position.xyz;
+    assert.ok(Math.hypot(sX - center[0], sZ - center[1]) < 0.56);
+    const cold = await context.newPage();
+    try {
+      await cold.addInitScript(
+        ({ cfg, raw }) => {
+          sessionStorage.setItem(
+            "windstars.studio.trial.2",
+            JSON.stringify(cfg),
+          );
+          sessionStorage.setItem("windstars.save.2", raw);
+        },
+        { cfg, raw },
+      );
+      const reload = await pilot(cold, { url: "/?studio=2", start: [sX, sZ] });
+      await reload.drive(30);
+      result.cold = await cold.evaluate((expected) => {
+        const { world, p, phys, waters, game, book } = debug,
+          actual = world.locate(p, 0);
+        return {
+          region: actual.region,
+          layer: actual.layer,
+          grounded: phys.grounded,
+          swim: game.swim,
+          overWater: waters.surface(p.x, p.z, 0)?.body.id,
+          distance: Math.hypot(
+            ...actual.xyz.map((n, i) => n - expected.position.xyz[i]),
+          ),
+          progressEqual: [
+            "unlocked",
+            "stars",
+            "quests",
+            "visits",
+            "items",
+          ].every(
+            (k) => JSON.stringify(expected[k]) === JSON.stringify(book.data[k]),
+          ),
+        };
+      }, data);
+      checkpoint();
+    } finally {
+      await cold.close();
+    }
+    await go(344, 85, "L0");
+
     await go(342, 85, "L0");
     await go(339, 84, "L0");
     result.land = await page.evaluate(() => fSpan.count);
@@ -446,7 +503,50 @@ try {
     result.waterStops = [];
     for (const u of [0, -5, 0, 5]) {
       const [x, z] = await page.evaluate((u) => fSpan.xy(13.53, u), u);
-      result.waterStops.push(await go(x, z, "L0"));
+      // Counter-steer against current with keyboard alone. Require 20 consecutive
+      // ticks inside the same 0.56 m target radius used for dry-land stops.
+      const stop = await page.evaluate(
+        ({ x, z }) => {
+          const { p, game } = debug;
+          let settled = 0,
+            best = Infinity,
+            worst = 0,
+            steps = 0;
+          while (steps++ < 600 && settled < 20) {
+            const dx = x - p.x - game.v.x * 0.045,
+              dz = z - p.z - game.v.z * 0.045;
+            const keys = [];
+            if (Math.abs(dx) > 0.02) keys.push(dx > 0 ? "KeyD" : "KeyA");
+            if (Math.abs(dz) > 0.02) keys.push(dz > 0 ? "KeyS" : "KeyW");
+            pilot.drive(1, keys);
+            const err = Math.hypot(x - p.x, z - p.z);
+            best = Math.min(best, err);
+            if (err < 0.56) {
+              settled++;
+              worst = Math.max(worst, err);
+            } else {
+              settled = 0;
+              worst = 0;
+            }
+          }
+          return {
+            settled,
+            best,
+            worst,
+            steps,
+            xyz: p.toArray(),
+            target: [x, z],
+            layer: debug.world.layer(p),
+          };
+        },
+        { x, z },
+      );
+      result.waterStops.push(stop);
+      result.water = await page.evaluate(() => fSpan.count);
+      checkpoint();
+      assert.ok(
+        stop.settled === 20 && stop.layer === "L0" && stop.worst < 0.56,
+      );
       if (u === -5) await shot("below");
     }
     result.water = await page.evaluate(() => fSpan.count);
@@ -506,6 +606,16 @@ try {
       !h.climb &&
       h.maxStep < 0.25 &&
       h.railFrames === 0,
+  );
+  const c = result.cold;
+  assert.ok(
+    c.grounded &&
+      !c.swim &&
+      c.distance < 0.05 &&
+      c.overWater === "creekwind-brook" &&
+      c.progressEqual &&
+      c.layer === "L0" &&
+      c.region === "windstars.base.network.creekwind",
   );
   assert(result.saveGuard);
   result.status = "PASS scoped DEV bridge";

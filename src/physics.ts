@@ -50,13 +50,17 @@ export class Physics {
       C.cylinder(0.1, 8).setTranslation(130, height(130, -142) - 0.05, -142),
     );
   }
-  shell(vertices: number[], indices: number[], x: number) {
+  // Visible guard meshes are solid obstructions, not cliffs. Tag only
+  // explicitly registered DEV railings; never filter out a Rapier collision.
+  private barriers?: WeakSet<R.Collider>;
+  shell(vertices: number[], indices: number[], x: number, guard = false) {
     const desc = C.trimesh(
       new Float32Array(vertices),
       new Uint32Array(indices),
       R.TriMeshFlags.FIX_INTERNAL_EDGES,
     );
-    this.world.createCollider(desc.setTranslation(x, 0, 0));
+    const body = this.world.createCollider(desc.setTranslation(x, 0, 0));
+    if (import.meta.env.DEV && guard) (this.barriers ??= new WeakSet()).add(body);
   }
   disc(x: number, y: number, z: number, r: number, h: number) {
     return this.world.createCollider(C.cylinder(h, r).setTranslation(x, y, z));
@@ -271,7 +275,8 @@ export class Physics {
     for (let i = 0; i < k.numComputedCollisions(); i++) {
       let hit = k.computedCollision(i);
       // A low stair riser is a walking contact, not a climbable wall.
-      if (hit && Math.abs(hit.normal1.y) < 0.56 && hit.witness1.y > p.y + 0.32)
+      if (hit && Math.abs(hit.normal1.y) < 0.56 && hit.witness1.y > p.y + 0.32 &&
+          !(import.meta.env.DEV && hit.collider && this.barriers?.has(hit.collider)))
         this.wall = true;
     }
     this.grounded = k.computedGrounded() && vel.y <= 0;

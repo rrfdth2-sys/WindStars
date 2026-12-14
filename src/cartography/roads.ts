@@ -42,10 +42,12 @@ export function buildInfrastructure(
       // A ground trail is the painted valley itself. A second Rapier mesh here
       // would reintroduce the 55 mm lip at forks and steep crossfalls.
       if (d.exterior && w.kind === "path" && w.surface === "earth-v1") continue;
-      if (import.meta.env.DEV && d.exterior?.tributary && w.span) {
+      if (w.span) {
+        if (!(import.meta.env.DEV && d.exterior?.tributary))
+          throw Error("Trial span requires an isolated S4 district");
         const wood = bankTimber(w, height);
         scene.add(bankMesh(w, wood));
-        phys.shell(wood.positions, wood.indices, 0);
+        phys.shell(wood.positions, wood.indices, 0, true);
         continue;
       }
       const { positions, indices, geometry, sides } = ribbon(w);

@@ -271,7 +271,9 @@ export function bankTimber(w: Way, ground: XZ) {
       const u = side * uRail;
       beam("stringer", a, b, u, 0.22, -board - chord, chord, 0x6b3c2c);
       beam("rail", a, b, u, 0.18, high, 0.14, 0x895337);
-      beam("toe", a, b, u, 0.16, 0.12, 0.11, 0x6b3c2c);
+      // Full length, visible kickboard taller than the 0.32 m auto-step.
+      // Its inner face leads the posts and webs, preventing a toe snag.
+      beam("toe", a, b, u, 0.194, 0, 0.48, 0x6b3c2c);
       if (i !== 1) beam("rail", a, b, u, 0.1, 0.61, 0.1, 0x986044);
       for (let j = 0; j <= n; j++) {
         const s = a + (bay * j) / n;
@@ -291,8 +293,8 @@ export function bankTimber(w: Way, ground: XZ) {
         }
         if (i === 1 && j < n) {
           const t = a + (bay * (j + 1)) / n;
-          const l = j % 2 ? high - 0.16 : 0.085,
-            r = j % 2 ? 0.085 : high - 0.16;
+          const l = j % 2 ? high - 0.16 : 0.455,
+            r = j % 2 ? 0.455 : high - 0.16;
           block(
             "web",
             s,

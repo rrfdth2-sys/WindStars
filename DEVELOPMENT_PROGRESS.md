@@ -445,3 +445,13 @@ DO NOT ADMIT. Four side-pressure traversals triggered 16 auto-climb ticks,
 345 air ticks. World map first probe occluded, swim stop missed in current.
 Keep the failures; next correct the physical guard, its contact classification,
 view test and steering; retest before any change of status. W11/Android NOT RUN.
+
+### V01-F03b · bridge recovery · isolated only
+
+Follow [V01_F_BRIDGE](docs/V01_F_BRIDGE.md) to reproduce the crossing and rejections.
+F03a real side-pressure failure preserved at 0cd6ac7. DEV visible guard changes:
+14 longitudinal and lateral traversals, 7,051 land / 638 independent swim ticks,
+cold restore 0.0382 mm; 5,881-tick B24 meadow → trail → far abutment →
+loop → meadow without warp. No change to B24, admissions or save contract.
+Separate plot screen only, no houses in this trial. Old Jade approach,
+spring/shoreline art and village release remain HOLD. Android/W11 NOT RUN.
