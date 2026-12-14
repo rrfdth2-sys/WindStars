@@ -363,6 +363,10 @@ async function boot() {
   let startNotice =
     sessionStorage.getItem("windstars.rollback") || packs.note || book.notice;
   sessionStorage.removeItem("windstars.rollback");
+  // V01-F private DEV trial: one scene and the native restore, never a production package.
+  if (import.meta.env.DEV && preview && trialSettings &&
+      new URLSearchParams(location.search).get("creekTrial") === "1")
+    await (await import("../studio/forge/settlement-trial")).mountSettlement(scene, phys, world);
   if (book.data.position) {
     const pos = world.restore(book.data.position);
     if (pos) {

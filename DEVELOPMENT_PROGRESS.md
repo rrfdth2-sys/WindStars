@@ -479,3 +479,7 @@ A second grid probe of static S4 inside the ring covers 5180 wet stations;
 no legacy cuts over 1169 controls, no extra field calls on the repeated grid.
 This is read-only vegetation exclusion, not shoreline art, hydraulic proof
 or an Android benchmark. Old-map B24 geometry and storage untouched.
+
+### V01-F04c：B06/G6b 原宿主联合装配
+- 仅限 DEV。F03 桥版同一地形，B06 两户、G6b 单块 14 件试验小田同场启动，真实旧区未载入地形导致的农田埋深误判已复现并修正。38 份私有输入不入库。
+- 重复装配、改地形拒绝，撤装回收 118 个碰撞体。详见 docs/V01_F_SETTLEMENT.md。下一项为旧图→两户→小田→桥→旧图整程、双地图像素和冷启验收；准入仍 HOLD，不发包。

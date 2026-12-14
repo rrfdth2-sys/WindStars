@@ -33,7 +33,10 @@ export class Physics {
   center = "";
   grounded = true;
   wall = false;
+  // The B door, G gate and F railing use the same DEV wall classification.
+  declare readonly nonClimbableDoors: WeakSet<R.Collider>;
   constructor() {
+    if (import.meta.env.DEV) this.nonClimbableDoors = (this.barriers ??= new WeakSet<R.Collider>());
     const k = this.controller;
     this.world.timestep = step;
     k.enableSnapToGround(0.31);
