@@ -40,7 +40,14 @@ export function surveyedBed(b: Body, x: number, z: number) {
   if (b.kind === "sky") return 36;
   return undefined;
 }
-export const waters = createField(baseWater, surveyedBed);
+import { exteriorDistricts, trial } from "../active";
+import { checkTributary } from "./tributary";
+const tributaries = trial
+  ? exteriorDistricts.flatMap(({ exterior: e, field }) =>
+      e?.tributary ? [checkTributary(e.tributary, e, field, baseWater)] : [],
+    )
+  : [];
+export const waters = createField(baseWater, surveyedBed, tributaries);
 
 // The existing Traversal controller owns buoyancy/drag and animated strokes.
 // Shallow streams do not force a swimmer out of a walkable wading posture.

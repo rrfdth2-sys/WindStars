@@ -1,0 +1,220 @@
+{
+  "stage": "Opt-in parameterized S4 field, unchanged B24 player and physics",
+  "b24": "928ce5750be753d9886bc13ffe125608511c950004550ea55b5514970ea1b080",
+  "district": "e06b181a69b66f13a65305806a042c6dacaa91eb7bf6805b3b0367fa1d4c41ff",
+  "result": "HOLD",
+  "description": "Extra handoffs while target is exactly x=256; keyboard pilot crosses the port plane for velocity braking. Keep this result; subsequent test drives directly between banks and asserts owner per actual x.",
+  "journey": {
+    "method": "Single diagnostic placement in creek then host keyboard, 60Hz Adventure.tick, no transfer",
+    "stops": [
+      {
+        "layer": "L0",
+        "name": "溪风村",
+        "xyz": [
+          259.978,
+          -0.561,
+          15.733
+        ],
+        "anim": "swim",
+        "aboard": -1,
+        "swimming": true,
+        "ground": false,
+        "frames": 197,
+        "swimFrames": 197,
+        "minY": -0.56,
+        "layers": [
+          "L0"
+        ]
+      },
+      {
+        "layer": "L0",
+        "name": "溪风村",
+        "xyz": [
+          256.018,
+          -0.636,
+          15.217
+        ],
+        "anim": "swim",
+        "aboard": -1,
+        "swimming": true,
+        "ground": false,
+        "frames": 382,
+        "swimFrames": 382,
+        "minY": -0.64,
+        "layers": [
+          "L0"
+        ]
+      },
+      {
+        "layer": "L0",
+        "name": "溪风村",
+        "xyz": [
+          251.998,
+          -0.636,
+          14.998
+        ],
+        "anim": "swim",
+        "aboard": -1,
+        "swimming": true,
+        "ground": false,
+        "frames": 573,
+        "swimFrames": 573,
+        "minY": -0.64,
+        "layers": [
+          "L0"
+        ]
+      },
+      {
+        "layer": "L0",
+        "name": "",
+        "xyz": [
+          246.969,
+          -0.636,
+          15.128
+        ],
+        "anim": "swim",
+        "aboard": -1,
+        "swimming": true,
+        "ground": false,
+        "frames": 776,
+        "swimFrames": 776,
+        "minY": -0.64,
+        "layers": [
+          "L0"
+        ]
+      },
+      {
+        "layer": "L0",
+        "name": "溪风村",
+        "xyz": [
+          252.166,
+          -0.636,
+          15.057
+        ],
+        "anim": "swim",
+        "aboard": -1,
+        "swimming": true,
+        "ground": false,
+        "frames": 946,
+        "swimFrames": 946,
+        "minY": -0.64,
+        "layers": [
+          "L0"
+        ]
+      },
+      {
+        "layer": "L0",
+        "name": "溪风村",
+        "xyz": [
+          256.19,
+          -0.636,
+          15.355
+        ],
+        "anim": "swim",
+        "aboard": -1,
+        "swimming": true,
+        "ground": false,
+        "frames": 1083,
+        "swimFrames": 1083,
+        "minY": -0.64,
+        "layers": [
+          "L0"
+        ]
+      },
+      {
+        "layer": "L0",
+        "name": "溪风村",
+        "xyz": [
+          260.083,
+          -0.636,
+          15.828
+        ],
+        "anim": "swim",
+        "aboard": -1,
+        "swimming": true,
+        "ground": false,
+        "frames": 1223,
+        "swimFrames": 1223,
+        "minY": -0.64,
+        "layers": [
+          "L0"
+        ]
+      },
+      {
+        "layer": "L0",
+        "name": "溪风村",
+        "xyz": [
+          263.79,
+          -0.636,
+          16.943
+        ],
+        "anim": "swim",
+        "aboard": -1,
+        "swimming": true,
+        "ground": false,
+        "frames": 1399,
+        "swimFrames": 1399,
+        "minY": -0.64,
+        "layers": [
+          "L0"
+        ]
+      }
+    ],
+    "trace": {
+      "steps": 1399,
+      "swim": 1399,
+      "moves": 1399,
+      "warps": 0,
+      "ids": [
+        {
+          "id": "creekwind-brook",
+          "position": [
+            263.99859619140625,
+            -0.3785767412185669,
+            17.098905563354492
+          ],
+          "step": 1
+        },
+        {
+          "id": "ravine",
+          "position": [
+            255.98513793945312,
+            -0.620933130979538,
+            15.225400924682617
+          ],
+          "step": 299
+        },
+        {
+          "id": "creekwind-brook",
+          "position": [
+            256.0092468261719,
+            -0.6363903886079788,
+            15.21743392944336
+          ],
+          "step": 381
+        },
+        {
+          "id": "ravine",
+          "position": [
+            255.99549865722656,
+            -0.6364011174440384,
+            15.14183521270752
+          ],
+          "step": 398
+        },
+        {
+          "id": "creekwind-brook",
+          "position": [
+            256.02008056640625,
+            -0.6363999551534653,
+            15.36298942565918
+          ],
+          "step": 1073
+        }
+      ],
+      "fail": [],
+      "jumpMax": 0.06990109430333245
+    }
+  },
+  "problem": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    'creekwind-brook',\n    'ravine',\n    'creekwind-brook',\n+   'ravine',\n+   'creekwind-brook'\n  ]\n"
+}
