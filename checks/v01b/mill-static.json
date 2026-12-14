@@ -1,0 +1,764 @@
+{
+  "schema": "windstars.forge.rustic-wheel-clearance/1",
+  "units": "m; local XYZ; +X shaft",
+  "sourceSha256": "63432d37b06271fdc75ab0b853c33f352e9b4617a61e0e901729f32f82161a4e",
+  "licenseDeclarationSha256": "c6580e4addb183271a80a5db91f5a1cb522ca38cb4ea6e44fbe9100ca72f4016",
+  "proposedMarginM": 0.08,
+  "variants": [
+    {
+      "asset": "ws_v01b_watermill_s101",
+      "anchorsSha256": "3346b70a209e419e5f1637a5b8c3f79e404057ccb036d35c21daae1ccbf8c5fd",
+      "partSha256": {
+        "waterwheel": "4d1bb0b55b8fdeed6114ab6e7cbe8a6d13965601189d3895289f577c1ade2565",
+        "main_shaft": "859bd0678699ebfad138abbf24ae7a72471e7a33da352a16a814fa37ac510372",
+        "bearing_blocks": "9f7cbe265c3210a595b96fa5c1baeaf32ae9e2a632819e38955d5ca869449d02",
+        "gears": "a19e6bd1a5bc369a9d663d7ebdfcd2594d75d2e03d2565dfa987c9f413ef5971",
+        "drive_shaft": "0e3120b8510093e3c70e2b1ede0ae4d1ddbc67f969365580d3943d73b8b73fd7",
+        "millstone": "f570ce2b276e1c1df227b61637a11af2bb46d46eee8de4aa9ea8c3bc4c26e210",
+        "mill_shell": "52bbbc4d24afd4f6196028054199b329db1bb6dfb00da851b1829e5bca2087f1"
+      },
+      "colSha256": "dc9068f27c6d416eaad182c971fb2408da86934cd41deac83371193a237b9b2f",
+      "originalColContainsPier": false,
+      "wheel": {
+        "center": [
+          -3.72,
+          1.23,
+          0.0
+        ],
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "uniqueVertices": 404,
+        "actualAxialMinMaxM": [
+          -0.4,
+          0.4
+        ],
+        "actualRadiusM": 1.761321,
+        "declaredRadiusM": 1.45,
+        "lowestPointLocalYM": -0.531321
+      },
+      "controls": {
+        "samples": 72,
+        "anglesWithInteriorVertices": {
+          "original": 72,
+          "candidate": 0,
+          "nominalRadiusLip": 60,
+          "remainingOriginalWoodpile": 28,
+          "relocatedWoodpile": 0
+        },
+        "originalMinInteriorVertices": 40,
+        "originalClampSweepLowerBoundM": 0.0,
+        "declaredBearingToStockMeshMismatchM": 0.62,
+        "stockShaftMissingCandidateBearingCenterM": 0.63
+      },
+      "lods": [
+        {
+          "lod": 0,
+          "originalSha256": "32ffe18316f6e6e51d796efce7e058d7d2a1bcaea4dd517e38a8b38fad442013",
+          "retainedTriangles": 928,
+          "replaceTriangles": {
+            "pier": 12,
+            "woodpile": 12
+          },
+          "pierOnlyLeavesOriginalShellClear": false,
+          "pierOnlyMinRadialGapM": -1.281321,
+          "shellTrianglesInPaddedAxialSlab": 70,
+          "retainedShellClear": true,
+          "minimumRadialGapInSlabM": 0.592613
+        },
+        {
+          "lod": 1,
+          "originalSha256": "a41a2d0cceafb44a19b4029cd55b69fe36a0170f290e4312cf6e463a7e6d342f",
+          "retainedTriangles": 612,
+          "replaceTriangles": {
+            "pier": 0,
+            "woodpile": 0
+          },
+          "pierOnlyLeavesOriginalShellClear": true,
+          "pierOnlyMinRadialGapM": 0.624884,
+          "shellTrianglesInPaddedAxialSlab": 10,
+          "retainedShellClear": true,
+          "minimumRadialGapInSlabM": 0.624884
+        },
+        {
+          "lod": 2,
+          "originalSha256": "d47b32eeb81cc352d168d2c8f827f0d93351cff29f252eb76909315a383c3e05",
+          "retainedTriangles": 90,
+          "replaceTriangles": {
+            "pier": 0,
+            "woodpile": 0
+          },
+          "pierOnlyLeavesOriginalShellClear": true,
+          "pierOnlyMinRadialGapM": 0.624884,
+          "shellTrianglesInPaddedAxialSlab": 10,
+          "retainedShellClear": true,
+          "minimumRadialGapInSlabM": 0.624884
+        }
+      ],
+      "candidate": {
+        "state": "HOLD until generated visuals + on-map seating + actual hydraulic/gear/Android gates",
+        "axialRoomM": 0.08,
+        "nearestFixture": "wheel_outer_pier",
+        "outsidePier": {
+          "tag": "wheel_outer_pier",
+          "min": [
+            -4.75,
+            -0.8016,
+            -0.45
+          ],
+          "max": [
+            -4.2,
+            1.07,
+            0.45
+          ]
+        },
+        "innerSeat": {
+          "tag": "inner_shaft_seat",
+          "min": [
+            -2.31,
+            0.65,
+            -0.24
+          ],
+          "max": [
+            -1.89,
+            1.07,
+            0.24
+          ]
+        },
+        "wallPortBoxes": [
+          {
+            "tag": "wall_left_port_sill",
+            "min": [
+              -3.1,
+              0.65,
+              -2.3
+            ],
+            "max": [
+              -2.8,
+              1.11,
+              2.3
+            ]
+          },
+          {
+            "tag": "wall_left_port_lintel",
+            "min": [
+              -3.1,
+              1.35,
+              -2.3
+            ],
+            "max": [
+              -2.8,
+              3.85,
+              2.3
+            ]
+          },
+          {
+            "tag": "wall_left_port_rear",
+            "min": [
+              -3.1,
+              1.11,
+              -2.3
+            ],
+            "max": [
+              -2.8,
+              1.35,
+              -0.12
+            ]
+          },
+          {
+            "tag": "wall_left_port_front",
+            "min": [
+              -3.1,
+              1.11,
+              0.12
+            ],
+            "max": [
+              -2.8,
+              1.35,
+              2.3
+            ]
+          }
+        ],
+        "relocateWoodpile": {
+          "tag": "west_wall_woodpile",
+          "min": [
+            -3.45,
+            0.3,
+            -2.85
+          ],
+          "max": [
+            -3.18,
+            0.75,
+            -1.85
+          ]
+        },
+        "minOutboardWheelShiftIfWoodpileKeptM": 0.21,
+        "boreClearRadiusM": 0.095,
+        "housingReservesNotColliders": [
+          {
+            "tag": "outer_bearing_reserve",
+            "min": [
+              -4.575,
+              1.07,
+              -0.16
+            ],
+            "max": [
+              -4.375,
+              1.39,
+              0.16
+            ]
+          },
+          {
+            "tag": "inner_bearing_reserve",
+            "min": [
+              -2.2,
+              1.07,
+              -0.16
+            ],
+            "max": [
+              -2.0,
+              1.39,
+              0.16
+            ]
+          }
+        ],
+        "bearingCenters": [
+          [
+            -4.475,
+            1.23,
+            0.0
+          ],
+          [
+            -2.1,
+            1.23,
+            0.0
+          ]
+        ],
+        "shaft": {
+          "start": [
+            -4.615,
+            1.23,
+            0.0
+          ],
+          "end": [
+            -1.625,
+            1.23,
+            0.0
+          ],
+          "radiusM": 0.09,
+          "lengthM": 2.99,
+          "extendOutboardM": 0.77,
+          "stockLengthM": 2.22
+        },
+        "realGroundSeatChecked": false
+      }
+    },
+    {
+      "asset": "ws_v01b_c101_watermill",
+      "anchorsSha256": "d88badebe907634234aaabed6643cf58329fa200462612fe1e598a178f372d87",
+      "partSha256": {
+        "waterwheel": "0dde1f719a34d10ee672592015adf87ac526f4cb3e73a28be1a6c30b1f71e96a",
+        "main_shaft": "07330e01e251fcb1d65ed99982f20e00f07d20d5b0e02c00e262ffbaab05c32c",
+        "bearing_blocks": "137489a58ca41b209e3d9524284a4459c3de35cc2c0627ee66fb0225e48b9c42",
+        "gears": "655e39509bc25c7a25f39ef9ec38e36c50ed0214bb98f7200fdb87cdc5c19207",
+        "drive_shaft": "b65cfa71a93205e2cceb4a0c99f32d6f4dab93436d828e9eefb2b94c331e41d0",
+        "millstone": "64f6754de7a0ef12512557817ee1c07a870728df9d759bac75217c26263287f2",
+        "mill_shell": "e8ef06d83054c174a3993bb6445c3ffb0e8cfc2b4c1ae554ddfa15906630f7d6"
+      },
+      "colSha256": "85d84a038bedaf00f379da954ce31b3d63734735f0454beee927785e7ce8820d",
+      "originalColContainsPier": false,
+      "wheel": {
+        "center": [
+          -3.62,
+          1.23,
+          0.0
+        ],
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "uniqueVertices": 404,
+        "actualAxialMinMaxM": [
+          -0.4,
+          0.4
+        ],
+        "actualRadiusM": 1.761321,
+        "declaredRadiusM": 1.45,
+        "lowestPointLocalYM": -0.531321
+      },
+      "controls": {
+        "samples": 72,
+        "anglesWithInteriorVertices": {
+          "original": 72,
+          "candidate": 0,
+          "nominalRadiusLip": 60,
+          "remainingOriginalWoodpile": 28,
+          "relocatedWoodpile": 0
+        },
+        "originalMinInteriorVertices": 40,
+        "originalClampSweepLowerBoundM": 0.0,
+        "declaredBearingToStockMeshMismatchM": 0.62,
+        "stockShaftMissingCandidateBearingCenterM": 0.63
+      },
+      "lods": [
+        {
+          "lod": 0,
+          "originalSha256": "a7da1df18c1c9c3a3a71a930f0d3545071fa21cc180578a9655717ed27ba01b2",
+          "retainedTriangles": 856,
+          "replaceTriangles": {
+            "pier": 12,
+            "woodpile": 12
+          },
+          "pierOnlyLeavesOriginalShellClear": false,
+          "pierOnlyMinRadialGapM": -1.281321,
+          "shellTrianglesInPaddedAxialSlab": 60,
+          "retainedShellClear": true,
+          "minimumRadialGapInSlabM": 0.534232
+        },
+        {
+          "lod": 1,
+          "originalSha256": "506d3e745a4be7f2b9726c013018daf35d13b818025960dc7ef8e23af50144b4",
+          "retainedTriangles": 564,
+          "replaceTriangles": {
+            "pier": 0,
+            "woodpile": 0
+          },
+          "pierOnlyLeavesOriginalShellClear": true,
+          "pierOnlyMinRadialGapM": 0.624884,
+          "shellTrianglesInPaddedAxialSlab": 10,
+          "retainedShellClear": true,
+          "minimumRadialGapInSlabM": 0.624884
+        },
+        {
+          "lod": 2,
+          "originalSha256": "6078ddb497c68bc103ef2c3b7f2ef439418bd5fe7971dd0609870b0889e7d744",
+          "retainedTriangles": 90,
+          "replaceTriangles": {
+            "pier": 0,
+            "woodpile": 0
+          },
+          "pierOnlyLeavesOriginalShellClear": true,
+          "pierOnlyMinRadialGapM": 0.624884,
+          "shellTrianglesInPaddedAxialSlab": 10,
+          "retainedShellClear": true,
+          "minimumRadialGapInSlabM": 0.624884
+        }
+      ],
+      "candidate": {
+        "state": "HOLD until generated visuals + on-map seating + actual hydraulic/gear/Android gates",
+        "axialRoomM": 0.08,
+        "nearestFixture": "wheel_outer_pier",
+        "outsidePier": {
+          "tag": "wheel_outer_pier",
+          "min": [
+            -4.65,
+            -0.7806,
+            -0.45
+          ],
+          "max": [
+            -4.1,
+            1.07,
+            0.45
+          ]
+        },
+        "innerSeat": {
+          "tag": "inner_shaft_seat",
+          "min": [
+            -2.21,
+            0.65,
+            -0.24
+          ],
+          "max": [
+            -1.79,
+            1.07,
+            0.24
+          ]
+        },
+        "wallPortBoxes": [
+          {
+            "tag": "wall_left_port_sill",
+            "min": [
+              -3.0,
+              0.65,
+              -2.2
+            ],
+            "max": [
+              -2.7,
+              1.11,
+              2.2
+            ]
+          },
+          {
+            "tag": "wall_left_port_lintel",
+            "min": [
+              -3.0,
+              1.35,
+              -2.2
+            ],
+            "max": [
+              -2.7,
+              3.85,
+              2.2
+            ]
+          },
+          {
+            "tag": "wall_left_port_rear",
+            "min": [
+              -3.0,
+              1.11,
+              -2.2
+            ],
+            "max": [
+              -2.7,
+              1.35,
+              -0.12
+            ]
+          },
+          {
+            "tag": "wall_left_port_front",
+            "min": [
+              -3.0,
+              1.11,
+              0.12
+            ],
+            "max": [
+              -2.7,
+              1.35,
+              2.2
+            ]
+          }
+        ],
+        "relocateWoodpile": {
+          "tag": "west_wall_woodpile",
+          "min": [
+            -3.35,
+            0.3,
+            -2.85
+          ],
+          "max": [
+            -3.08,
+            0.75,
+            -1.85
+          ]
+        },
+        "minOutboardWheelShiftIfWoodpileKeptM": 0.21,
+        "boreClearRadiusM": 0.095,
+        "housingReservesNotColliders": [
+          {
+            "tag": "outer_bearing_reserve",
+            "min": [
+              -4.475,
+              1.07,
+              -0.16
+            ],
+            "max": [
+              -4.275,
+              1.39,
+              0.16
+            ]
+          },
+          {
+            "tag": "inner_bearing_reserve",
+            "min": [
+              -2.1,
+              1.07,
+              -0.16
+            ],
+            "max": [
+              -1.9,
+              1.39,
+              0.16
+            ]
+          }
+        ],
+        "bearingCenters": [
+          [
+            -4.375,
+            1.23,
+            0.0
+          ],
+          [
+            -2.0,
+            1.23,
+            0.0
+          ]
+        ],
+        "shaft": {
+          "start": [
+            -4.515,
+            1.23,
+            0.0
+          ],
+          "end": [
+            -1.525,
+            1.23,
+            0.0
+          ],
+          "radiusM": 0.09,
+          "lengthM": 2.99,
+          "extendOutboardM": 0.77,
+          "stockLengthM": 2.22
+        },
+        "realGroundSeatChecked": false
+      }
+    },
+    {
+      "asset": "ws_v01b_c202_watermill",
+      "anchorsSha256": "cf9d7a56aa0ded4cf6299536d880176f1150da2a7ee105d47502b85042f81cb5",
+      "partSha256": {
+        "waterwheel": "214d903ee42c4a45ad00f98a99be4a5ed7789c8beac115bb1070faa7d3324a31",
+        "main_shaft": "1f9e520d64959a297507e5b0a12c19f77b6848310cfb68b88ce7c3e96e5a3818",
+        "bearing_blocks": "0cd43a77e0c1539e7afedbacf1aa67e9e3591b3de9497fd2a92456aef5e7060b",
+        "gears": "605f80bd2488f1f5764de822b4ac91624289a8b8b6ddcc43435cf928701fa303",
+        "drive_shaft": "3f3f4ec8b8918bf4db7254bbbca44f2518a1dd40b1ab88bdc2538de1f0d34591",
+        "millstone": "ad5646bd309ce62d0eedcf2d1ccdd31e5769110a4b4d0e7b6bda65fbbd0c4d64",
+        "mill_shell": "e76928047363f9945b60a41df2fb584944a2b708a2dec3fadf08b9070b966991"
+      },
+      "colSha256": "bb9e7a225c7db980f92e4eed2dea8396f0ed795bca0b4397960dce783478736d",
+      "originalColContainsPier": false,
+      "wheel": {
+        "center": [
+          -3.62,
+          1.23,
+          0.0
+        ],
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "uniqueVertices": 404,
+        "actualAxialMinMaxM": [
+          -0.4,
+          0.4
+        ],
+        "actualRadiusM": 1.761321,
+        "declaredRadiusM": 1.45,
+        "lowestPointLocalYM": -0.531321
+      },
+      "controls": {
+        "samples": 72,
+        "anglesWithInteriorVertices": {
+          "original": 72,
+          "candidate": 0,
+          "nominalRadiusLip": 60,
+          "remainingOriginalWoodpile": 28,
+          "relocatedWoodpile": 0
+        },
+        "originalMinInteriorVertices": 40,
+        "originalClampSweepLowerBoundM": 0.0,
+        "declaredBearingToStockMeshMismatchM": 0.62,
+        "stockShaftMissingCandidateBearingCenterM": 0.63
+      },
+      "lods": [
+        {
+          "lod": 0,
+          "originalSha256": "e910c55dd2265edfb1cc2606d116d728606137355b8b46a23bd15f02f7e095d8",
+          "retainedTriangles": 856,
+          "replaceTriangles": {
+            "pier": 12,
+            "woodpile": 12
+          },
+          "pierOnlyLeavesOriginalShellClear": false,
+          "pierOnlyMinRadialGapM": -1.281321,
+          "shellTrianglesInPaddedAxialSlab": 60,
+          "retainedShellClear": true,
+          "minimumRadialGapInSlabM": 0.534232
+        },
+        {
+          "lod": 1,
+          "originalSha256": "7c22536eba37ca0640b84114264c555e77b1c19b9c03a1ed1fd4bc2d5447b6cb",
+          "retainedTriangles": 564,
+          "replaceTriangles": {
+            "pier": 0,
+            "woodpile": 0
+          },
+          "pierOnlyLeavesOriginalShellClear": true,
+          "pierOnlyMinRadialGapM": 0.624884,
+          "shellTrianglesInPaddedAxialSlab": 10,
+          "retainedShellClear": true,
+          "minimumRadialGapInSlabM": 0.624884
+        },
+        {
+          "lod": 2,
+          "originalSha256": "c896b4d58fbb70f31eb2b5af1b110db5007b33a51ca364c23eb3cb1db6be75cc",
+          "retainedTriangles": 90,
+          "replaceTriangles": {
+            "pier": 0,
+            "woodpile": 0
+          },
+          "pierOnlyLeavesOriginalShellClear": true,
+          "pierOnlyMinRadialGapM": 0.624884,
+          "shellTrianglesInPaddedAxialSlab": 10,
+          "retainedShellClear": true,
+          "minimumRadialGapInSlabM": 0.624884
+        }
+      ],
+      "candidate": {
+        "state": "HOLD until generated visuals + on-map seating + actual hydraulic/gear/Android gates",
+        "axialRoomM": 0.08,
+        "nearestFixture": "wheel_outer_pier",
+        "outsidePier": {
+          "tag": "wheel_outer_pier",
+          "min": [
+            -4.65,
+            -0.7806,
+            -0.45
+          ],
+          "max": [
+            -4.1,
+            1.07,
+            0.45
+          ]
+        },
+        "innerSeat": {
+          "tag": "inner_shaft_seat",
+          "min": [
+            -2.21,
+            0.65,
+            -0.24
+          ],
+          "max": [
+            -1.79,
+            1.07,
+            0.24
+          ]
+        },
+        "wallPortBoxes": [
+          {
+            "tag": "wall_left_port_sill",
+            "min": [
+              -3.0,
+              0.65,
+              -2.2
+            ],
+            "max": [
+              -2.7,
+              1.11,
+              2.2
+            ]
+          },
+          {
+            "tag": "wall_left_port_lintel",
+            "min": [
+              -3.0,
+              1.35,
+              -2.2
+            ],
+            "max": [
+              -2.7,
+              3.85,
+              2.2
+            ]
+          },
+          {
+            "tag": "wall_left_port_rear",
+            "min": [
+              -3.0,
+              1.11,
+              -2.2
+            ],
+            "max": [
+              -2.7,
+              1.35,
+              -0.12
+            ]
+          },
+          {
+            "tag": "wall_left_port_front",
+            "min": [
+              -3.0,
+              1.11,
+              0.12
+            ],
+            "max": [
+              -2.7,
+              1.35,
+              2.2
+            ]
+          }
+        ],
+        "relocateWoodpile": {
+          "tag": "west_wall_woodpile",
+          "min": [
+            -3.35,
+            0.3,
+            -2.85
+          ],
+          "max": [
+            -3.08,
+            0.75,
+            -1.85
+          ]
+        },
+        "minOutboardWheelShiftIfWoodpileKeptM": 0.21,
+        "boreClearRadiusM": 0.095,
+        "housingReservesNotColliders": [
+          {
+            "tag": "outer_bearing_reserve",
+            "min": [
+              -4.475,
+              1.07,
+              -0.16
+            ],
+            "max": [
+              -4.275,
+              1.39,
+              0.16
+            ]
+          },
+          {
+            "tag": "inner_bearing_reserve",
+            "min": [
+              -2.1,
+              1.07,
+              -0.16
+            ],
+            "max": [
+              -1.9,
+              1.39,
+              0.16
+            ]
+          }
+        ],
+        "bearingCenters": [
+          [
+            -4.375,
+            1.23,
+            0.0
+          ],
+          [
+            -2.0,
+            1.23,
+            0.0
+          ]
+        ],
+        "shaft": {
+          "start": [
+            -4.515,
+            1.23,
+            0.0
+          ],
+          "end": [
+            -1.525,
+            1.23,
+            0.0
+          ],
+          "radiusM": 0.09,
+          "lengthM": 2.99,
+          "extendOutboardM": 0.77,
+          "stockLengthM": 2.22
+        },
+        "realGroundSeatChecked": false
+      }
+    }
+  ],
+  "status": "wheel clearance / port proposal only",
+  "admission": "HOLD",
+  "hydraulic": "NOT RUN",
+  "onMapSeatAndLOD": "NOT RUN",
+  "android": "NOT RUN"
+}
