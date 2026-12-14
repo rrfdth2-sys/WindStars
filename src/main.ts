@@ -1,4 +1,4 @@
-import { trialSettings, trialStart } from "./cartography/active";
+import { trialSettings, trialStart, volumeWorldLab } from "./cartography/active";
 import { stationById, stations } from "./cartography/stations";
 import { mineHint } from "./cartography/galleries";
 /// <reference types="vite/client" />
@@ -79,7 +79,10 @@ async function fail(err: unknown) {
   if (msg) msg.textContent = "加载失败 · " + String(err);
 }
 async function boot() {
-  const book = new SaveBook(preview ? sessionStorage : localStorage),
+  const volumeModule = import.meta.env.DEV && volumeWorldLab
+    ? await import("../studio/forge/volume-world-lab") : undefined;
+  const book = new SaveBook(volumeModule
+    ? volumeModule.volumeLabStorage(sessionStorage) : preview ? sessionStorage : localStorage),
     prefs = book.data.prefs;
   const loadingPacks = packs.start(preview);
   if (trialSettings && !book.data.position) {
@@ -152,6 +155,7 @@ async function boot() {
     toast,
     save,
   );
+  volumeModule?.installVolumeWorldLab(scene, phys, world);
   const wayfinding = new CaveGuide(scene, world, phys);
   const court = starCourt(scene, phys);
   const gateId = "windstars.base.moon.open";
