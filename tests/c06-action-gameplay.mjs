@@ -3,8 +3,13 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import assert from "node:assert/strict";
 const out=process.env.SHOTS || "v03-shots/c06-controls";
 mkdirSync(out,{recursive:true});
+const testHaptics=process.env.WS_HAPTIC_PROBE==="1";
 await withBrowser(async (page,ctx)=>{
   await manual(page);
+  if(testHaptics)await page.addInitScript(()=>{
+    window.c06Vibrations=[];
+    Object.defineProperty(navigator,"vibrate",{value:ms=>{window.c06Vibrations.push(ms);return true;}});
+  });
   await page.goto("/",{timeout:120000});
   await ready(page);
   const client=await ctx.newCDPSession(page);
@@ -48,11 +53,13 @@ await withBrowser(async (page,ctx)=>{
       game.warp(0,ground(0,115),115,0);
       for(let i=0;i<25;i++)debug.simulate(1/60);
       window.c06Impact.length=0;
+      if(window.c06Vibrations)window.c06Vibrations.length=0;
       window.c06Anchor=game.p.clone();
       return game.p.y;
     },view);
   };
   const frame=async(name,i,capture=true)=>{
+    capture=capture&&!testHaptics;
     const data=await page.evaluate(capture=>{
       tick(window.c06Clock+=1000/15);
       const {game,hero,renderer}=debug;
@@ -79,6 +86,7 @@ await withBrowser(async (page,ctx)=>{
   }
   const combo=results.filter(([n])=>n==="combo").flatMap(([, ,d])=>d.state.startsWith("slash")?[d.state]:[]);
   assert.deepEqual([...new Set(combo)],["slash1","slash2","slash3","slash4"]);
+  if(testHaptics)assert.deepEqual(await page.evaluate(()=>window.c06Vibrations),[14,14,14,14]);
   await base();
   for(let i=0;i<42;i++){
     if(i===3)await start();
@@ -87,6 +95,7 @@ await withBrowser(async (page,ctx)=>{
   }
   assert(results.some(([n,,d])=>n==="charge"&&d.chargeUI&&d.state==="charge"));
   assert.deepEqual(results.filter(([n])=>n==="charge").at(-1)[2].impact,["heavy"]);
+  if(testHaptics)assert.deepEqual(await page.evaluate(()=>window.c06Vibrations),[24,14]);
   await base("drop");
   for(let i=0;i<46;i++){
     if(i===3)await page.keyboard.press("Space");
@@ -99,12 +108,24 @@ await withBrowser(async (page,ctx)=>{
     ["plungePrep","plunge","plungeLand"]);
   assert.deepEqual(drop.at(-1).impact,["plungeLand"]);
   assert(drop.some(d=>d.state==="plunge"&&d.tip[1]<d.root[1]-.24));
+  if(testHaptics)assert.deepEqual(await page.evaluate(()=>window.c06Vibrations),[38]);
   await base();
   await start();
   for(let i=0;i<11;i++)await frame("cancel",i,false);
   await release("touchCancel");
   for(let i=11;i<22;i++)await frame("cancel",i,false);
   assert.deepEqual(results.at(-1)[2].impact,[]);
+  if(testHaptics){
+    assert.deepEqual(await page.evaluate(()=>window.c06Vibrations),[24],
+      "after a full charge, cancellation emits no later hit pulse");
+    await base();
+    await page.evaluate(()=>document.getElementById("touch-haptic").checked=false);
+    await press();
+    for(let i=0;i<12;i++)await frame("off",i,false);
+    assert.deepEqual(await page.evaluate(()=>window.c06Vibrations),[]);
+    assert.deepEqual(results.at(-1)[2].impact,["slash1"]);
+    console.log("PASS independent mobile haptic switch, normal hits unchanged; Web vibration calls audited, no physical Android motor assertion");
+  }
   writeFileSync(`${out}/observations.json`,JSON.stringify(results,null,2));
   console.log("PASS actual Web keyboard four combo; actual touch intentional charge, plunge, pointer cancel; captured normal game canvas");
 },{viewport:{width:760,height:420},isMobile:true,hasTouch:true});

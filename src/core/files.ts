@@ -11,6 +11,26 @@ if (android)
         );
     }
   });
+// Only named, bounded feedback reaches the native view; there is no
+// permission change, duration parameter, filesystem call, or persistence.
+export type HapticCue = "slash" | "ready" | "land";
+const pulseMs: Record<HapticCue, number> = { slash: 14, ready: 24, land: 38 };
+export function actionHaptics(enabled: () => boolean) {
+  let last = -Infinity;
+  return (cue: HapticCue) => {
+    if (!enabled() || document.hidden) return;
+    const now = performance.now();
+    if (now - last < 58) return;
+    last = now;
+    try {
+      if (android && exportChannel) exportChannel.postMessage("haptic:" + cue);
+      else if (!android) navigator.vibrate?.(pulseMs[cue]);
+    } catch {
+      // Devices without haptics, or a disconnected port during navigation,
+      // still keep normal visuals and gameplay.
+    }
+  };
+}
 export async function output(name: string, file: Blob) {
   if (android) {
     if (!exportChannel) throw Error("安卓导出尚未就绪");

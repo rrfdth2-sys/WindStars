@@ -16,7 +16,27 @@ public final class Game extends Activity {
     private WebMessagePort output;
     private byte[] pending;
     private static final int EXPORT = 43;
-    // One way to request a user-chosen save file. No filesystem paths, reads,
+    private long lastHaptic = -1000;
+    private void feedback(String message) {
+        if (!hasWindowFocus() || !game.isShown()) return;
+        final int effect;
+        switch (message) {
+            case "haptic:slash": effect = HapticFeedbackConstants.CLOCK_TICK; break;
+            case "haptic:ready": effect = HapticFeedbackConstants.CONTEXT_CLICK; break;
+            case "haptic:land":
+                effect = android.os.Build.VERSION.SDK_INT >= 30 ?
+                    HapticFeedbackConstants.CONFIRM : HapticFeedbackConstants.LONG_PRESS;
+                break;
+            default: return;
+        }
+        final long now = android.os.SystemClock.uptimeMillis();
+        if (now - lastHaptic < 58) return;
+        lastHaptic = now;
+        // Use the system's own haptic setting, never an override flag.
+        game.performHapticFeedback(effect);
+    }
+    // Private-origin channel for chosen-document export and named action haptics.
+    // No filesystem paths, reads,
     // arbitrary intents, permissions, or general JavaScript bridge are exposed.
     private void connectExport(WebView view) {
         if (output != null) output.close();
@@ -27,6 +47,7 @@ public final class Game extends Activity {
                 String message = event.getData();
                 if (pending != null || message == null || message.length() > 16*1024*1024 ||
                     !(ROOT+"index.html").equals(game.getUrl())) return;
+                if (message.startsWith("haptic:")) { feedback(message); return; }
                 boolean photo = message.startsWith("photo:");
                 if(!photo && !message.startsWith("save:")) return;
                 try{

@@ -17,7 +17,7 @@ import { UpdateManager } from "./core/library";
 import { WorldCore, type Point } from "./world/world";
 import { SaveBook, legacyView, record, SITE_IDS, STAR_IDS } from "./core/save";
 import { manage } from "./core/manage";
-import { android, output } from "./core/files";
+import { actionHaptics, android, output } from "./core/files";
 import { peaks } from "./peaks";
 import { undergrowth } from "./eco";
 import { batch } from "./batch";
@@ -179,7 +179,10 @@ async function boot() {
         });
     }
   });
-  const game = new Adventure(scene, phys, zone, toast);
+  const hapticsToggle = document.getElementById("touch-haptic") as HTMLInputElement;
+  hapticsToggle.disabled = !android && typeof navigator.vibrate !== "function";
+  const game = new Adventure(scene, phys, zone, toast,
+    actionHaptics(() => hapticsToggle.checked && !hapticsToggle.disabled));
   game.localUse = () => {
     const use = world.interact(game.p);
     if (!use) return false;

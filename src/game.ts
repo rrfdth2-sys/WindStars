@@ -12,6 +12,7 @@ import { Effects } from "./effects";
 import { splash, spell } from "./audio";
 import { valley } from "./valley";
 import { walker } from "./nature";
+import type { HapticCue } from "./core/files";
 import { Traversal, defaultConfig, type Mode, type AnimationParams } from "./traversal";
 import { traversalInput } from "./traversal/host";
 const chargeAt = 0.42;
@@ -84,6 +85,7 @@ export class Adventure {
     public phys: Physics,
     public valley: Valley,
     public toast: (s: string) => void,
+    private readonly haptic: (cue: HapticCue) => void = () => {},
   ) {
     this.fx = new Effects(scene);
     this.wake = ripples(scene);
@@ -393,8 +395,12 @@ export class Adventure {
         this.iceCollider = this.phys.disc(this.p.x, 0.04, this.p.z, 5.4, 0.09);
         this.toast("霜桥凝结 · 13 秒");
       }
-    } else if (this.action === "heavy") this.impact(5.1, 57, 62, 0xffe49a, true, true);
+    } else if (this.action === "heavy") {
+      this.haptic("slash");
+      this.impact(5.1, 57, 62, 0xffe49a, true, true);
+    }
     else if (this.action.startsWith("slash")) {
+      this.haptic("slash");
       this.impact(
         2.84 + this.combo * 0.19,
         14 + this.combo * 5,
@@ -470,6 +476,7 @@ export class Adventure {
     this.left -= h;
     this.burst -= h;
     this.shake = Math.max(0, this.shake - h);
+    const chargedBefore = this.chargeProgress >= 1;
     if (this.hold >= 0) {
       this.hold = Math.min(2, this.hold + h);
       if (this.air && this.chargeGround) this.cancelSwordInput();
@@ -478,6 +485,7 @@ export class Adventure {
     if ((this.hold >= 0 || swordAction.test(this.action) && this.left > 0) &&
         (this.swordBlocked() || /^plunge/.test(this.action) && contactWater &&
           p.y <= contactWater.surfaceY + .12)) this.cancelSword();
+    if (!chargedBefore && this.chargeProgress >= 1) this.haptic("ready");
     if (this.left <= 0 && this.action === "plungePrep") {
       this.v.y = Math.min(this.v.y, -15.5);
       this.play("plunge", 2.25);
@@ -626,6 +634,7 @@ export class Adventure {
         if (!water && (!landingWet || p.y >= landingWet.surfaceY + .12) &&
             !this.swordBlocked() && this.action === "plunge" && fall < -3) {
           this.play("plungeLand", .56);
+          this.haptic("land");
           this.impact(5, 45, 48, 0xffeda6, false, true);
           spell(4);
         } else this.cancelSword();
