@@ -4,7 +4,7 @@ import { time } from "../sky";
 import type { shapeRock } from "./karst";
 import type { Physics } from "../physics";
 import { underground } from "./cells";
-import type { Study } from "./geology";
+import { isStraightDensityV1, type Study } from "./geology";
 import { applyWestRim } from "./west-rim";
 import { mountPrismSupports } from "./prism-support";
 import { mountMinersLoopShoring } from "./miners-loop-support";
@@ -62,10 +62,17 @@ export function mountRock(
     ? (plan.fittings ?? []).filter((f) => f.kind === "siding")
       .map((f) => new T.Vector4(f.at[0], f.at[1], f.span, f.along === "z" ? 1 : 0))
     : [];
-  stone.customProgramCacheKey = () => "host-karst-a" + (guides.length ? "-guide-" + guides.length : "");
+  const densityFoot=plan.preserveLegacy?plan.fittings?.find(isStraightDensityV1):undefined;
+  stone.customProgramCacheKey = () => "host-karst-a" + (guides.length ? "-guide-" + guides.length : "") +
+    (densityFoot?"-bearing-rock-socle-v1":"");
   stone.onBeforeCompile = (s) => {
     s.uniforms.seepClock = time;
     if (guides.length) s.uniforms.mineGuides = { value: guides };
+    if(densityFoot){
+      s.uniforms.densityFootLocation={value:new T.Vector2(...densityFoot.at)};
+      const fitted=scene.getObjectByName("network/miners-loop-frames-shoring")?.userData.bearing;
+      s.uniforms.densityFootEnabled={value:fitted?.some((r:{id:string})=>r.id===densityFoot.id)?1:0};
+    }
     const vary = "varying vec3 unitAt, geodeLight; varying vec2 rockClass;\n";
     s.vertexShader =
       vary +
@@ -76,6 +83,7 @@ export function mountRock(
       );
     s.fragmentShader =
       vary +
+      (densityFoot ? "uniform vec2 densityFootLocation; uniform float densityFootEnabled;" : "") +
       (guides.length ? `uniform vec4 mineGuides[${guides.length}];` : "") +
       `
    uniform float seepClock;
@@ -141,6 +149,20 @@ export function mountRock(
      vec3 vein=vec3(.88,.90,1.1)+vec3(.42,.19,.09)*garnet;
      diffuseColor.rgb*=vein*sediment*(.60+.67*grit+.18*stripe-.38*seam);
      diffuseColor.rgb+=vec3(.18,.15,.085)*silver*smoothstep(.42,.62,grit);
+     ${densityFoot?`
+       // Dress the existing load-carrying rock below the embedded wood.
+       // No extra mesh/collider; this is the visible masonry face of the
+       // separately measured, physical native wall bearing.
+       vec2 q=p0.xz-densityFootLocation;
+       float h=p0.y+9.7, w=.252+.052*(1.-smoothstep(.20,.50,h));
+       float cut=(1.-smoothstep(w-.012,w+.012,abs(q.y)))
+                 *smoothstep(2.64,2.74,abs(q.x))
+                 *smoothstep(-.025,.01,h)*(1.-smoothstep(1.60,1.66,h));
+       float mortar=1.-smoothstep(.010,.024,abs(fract(h/.285)-.5)*.285);
+       vec3 ashlar=mix(vec3(.124,.122,.153),vec3(.077,.082,.109),mortar)
+                    *(.76+grit*.54);
+       diffuseColor.rgb=mix(diffuseColor.rgb,ashlar,cut*.96*densityFootEnabled);
+     `:""}
    }
    `,
         )
