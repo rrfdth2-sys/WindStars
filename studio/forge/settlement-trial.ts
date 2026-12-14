@@ -112,6 +112,7 @@ export async function mountSettlement(
   phys: Physics,
   world: WorldCore,
   shareGardenPixels = true,
+  arm?: Parameters<typeof mountRusticLots>[3],
 ) {
   check(
     import.meta.env.DEV &&
@@ -122,7 +123,7 @@ export async function mountSettlement(
     "unreviewed terrain or duplicate host",
   );
   const { batch, files, reserve } = await fieldInputs();
-  const undo = [await mountRusticLots(scene, phys, world)];
+  const undo = [await mountRusticLots(scene, phys, world, arm)];
   const release = () => {
     live.delete(world);
     while (undo.length) undo.pop()!();

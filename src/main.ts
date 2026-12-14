@@ -366,7 +366,7 @@ async function boot() {
   // V01-F private DEV trial: one scene and the native restore, never a production package.
   if (import.meta.env.DEV && preview && trialSettings &&
       new URLSearchParams(location.search).get("creekTrial") === "1")
-    await (await import("../studio/forge/settlement-trial")).mountSettlement(scene, phys, world);
+    await (await import("../studio/forge/settlement-trial")).mountSettlement(scene, phys, world, true, {lod,player:p});
   if (book.data.position) {
     const pos = world.restore(book.data.position);
     if (pos) {

@@ -497,3 +497,6 @@ or an Android benchmark. Old-map B24 geometry and storage untouched.
 
 ### V01-F04g：本地独立试走复现
 - 只增开发验收入口（docs/V01_F_LOCAL.md），运行源码冻结 adf3c86。38 件私有输入校验，六类会话冲突均保留；真实触点摇杆过界折返 475 tick，终点约 0.060 m。保留等时往返误差 0.753 m 失败回执及 12 类篡改检查。正式准入 HOLD，Android NOT RUN。
+
+### V01-F04h：B10 门槛与脚下实体接触复验（独立 DEV）
+- 同一湿地两户+G9 主路径仍 15,072 tick。另跑 14,952 tick，192 帧四次门内外切换位移 ≤0.1641 m，正向直走峰值 0.4945 m；四次冷启偏差均不超 0.298 mm。两批都无柜，带柜掉位仍 HOLD。正常编译输出 20/20 文件不变。私有输入 38 件及 14 类反例核验，不改资产准入。见 docs/V01_F_THRESHOLD.md；回退 92c1a83。

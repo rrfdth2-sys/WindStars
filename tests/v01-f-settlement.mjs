@@ -19,7 +19,28 @@ const index = read("studio/forge/rustic-probe.json");
 const seats = read("studio/forge/rustic-seats.json");
 const target = "windstars.base.network.creekwind";
 const { height } = await loadForge("/src/land.ts");
-const url = "/?studio=2&creekTrial=1";
+const pressure = process.env.V01_PORTAL === "1";
+const camera = pressure || process.env.V01_ARM === "1";
+const url = "/?studio=2&creekTrial=1" + (camera ? "&rusticView=1" : "");
+const telemetry = {
+  source: "0156d9a5cf2ff2ab874b84483c44b507fb80a78c",
+  pressure,
+  passages: [],
+  floors: {},
+  admission: "HOLD",
+  android: "NOT RUN",
+};
+const observe = async (page, k) => {
+  if (!camera) return;
+  const m = await page.evaluate(() => lots.floor);
+  telemetry.floors[k] = m;
+  writePressure();
+};
+const writePressure = () =>
+  fs.writeFileSync(
+    out + "/threshold.json",
+    JSON.stringify(telemetry, null, 2) + "\n",
+  );
 const cfg = { ...defaults, start: [240, height(240, 132), 132, "L0"] };
 const result = {
   schema: "windstars.settlement.walk/1",
@@ -324,6 +345,11 @@ async function boot(page, snapshot = null) {
       }),
     };
   });
+  if (camera)
+    await page.evaluate(async () => {
+      const { attachFloorEvidence } = await import("/tests/v01-f-foot.mjs");
+      lots.floor = attachFloorEvidence(debug, lots.homes);
+    });
   return { controls, setup };
 }
 const inspect = async (page, tag, id) => {
@@ -411,6 +437,7 @@ try {
     }
     const trace = async () => {
       result.trace = await page.evaluate(() => lots.trace);
+      await observe(page, "joint");
       publish();
     };
     const visit = async (tag, id) => {
@@ -533,6 +560,28 @@ try {
       await check("outside");
       await shot(id + "-facade");
       const stopM = await page.evaluate((id) => lots.select(id).stopM, id);
+      const pass = async (direction) => {
+        if (!pressure) return;
+        const run = await page.evaluate(
+          async ([id, direction]) =>
+            (await import("/tests/v01b-passage.mjs")).passage(id, direction),
+          [id, direction],
+        );
+        telemetry.passages.push(run);
+        writePressure();
+        console.log(
+          "passage",
+          id,
+          direction,
+          run.rows.length,
+          run.maxMoveM,
+          run.maxBoomChangeM,
+        );
+      };
+      if (pressure) {
+        await along(3.55);
+        await pass("approach");
+      }
       await along(stopM);
       const doorstep = await check("approach");
       assert.equal(doorstep.phase, 0);
@@ -545,6 +594,7 @@ try {
         assert.equal(r.phase, phase);
       };
       await touch(1);
+      await pass("in");
       await along(-2.12);
       const interior = await check("room");
       assert(interior.inside);
@@ -574,8 +624,10 @@ try {
       const clear = await check("clear of sweep");
       assert.equal(clear.prompt, "开门");
       await touch(1);
+      await pass("out");
       await along(stopM);
       await touch(0);
+      await pass("leave");
       await along(2.6);
       const left = await check("left");
       assert(!left.inside);
@@ -812,6 +864,7 @@ try {
             report.exit.rel[2] > 1.2,
         );
         report.trace = await cold.evaluate(() => lots.trace);
+        await observe(cold, id);
         assert.deepEqual(errs, []);
       } finally {
         await cold.close();
@@ -853,6 +906,22 @@ try {
     "Exploratory run, formal screenshots NOT RUN",
   );
   assert.equal(result.cold.length, 2);
+  if (camera) {
+    const q = telemetry.floors;
+    assert.deepEqual(Object.keys(q), ["joint", "cw-home", "cw-loft"]);
+    for (const [id, rows] of Object.entries(q)) {
+      assert.equal(rows.length, 2);
+      for (const row of rows) {
+        if (id === "joint" || id === row.id)
+          assert(row.points > 30 && row.contacts > 0, JSON.stringify(row));
+        assert.equal(row.incorrect, 0, JSON.stringify(row));
+      }
+    }
+    telemetry.walkSteps = result.trace.steps;
+    telemetry.coldSteps = result.cold.map((s) => s.trace.steps);
+    telemetry.touchAndSupport = "PASS scoped only";
+    writePressure();
+  }
   result.status = "PASS scoped only";
   publish();
   console.log(result.status, result.trace);
