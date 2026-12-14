@@ -1,6 +1,7 @@
 """Development-only V01-G bridge for the existing Forge CLI. No production writes."""
 import hashlib
 import io
+import runpy
 import json
 import math
 import os
@@ -92,7 +93,8 @@ def load_source(path, stage):
         declaration = z.read(prefix + "LICENSE_AND_PROVENANCE.md")
     sys.path.insert(0, str(stage))
     from windstars_rural import generate_asset, parse_asset_params, __version__
-    return generate_asset, parse_asset_params, {
+    variants = runpy.run_path(str(Path(__file__).with_name("forge-rural-contact.py")))["VARIANTS"]
+    return generate_asset, parse_asset_params, variants, {
         "file": "WindStars_V01G_RuralLife.zip", "sha256": SOURCE,
         "version": __version__, "provider": "Gemini / WindStars",
         "licenseDeclaration": "CC0-1.0 (internal procedural; admission HOLD)",
@@ -173,9 +175,10 @@ def neutral_glb(path, source_id, layer, anchors, cache, texdir):
             "primitives": len(prim), "textures": sorted(set(refs))}
 
 
-def resolve_model(normalized, stage, cache, generate):
+def resolve_model(normalized, stage, cache, generate, variants):
     sig = normalized.canonical_signature  # all normalized geometry settings, never the placement
-    mid = sha(encode([ADAPTER, SOURCE, sig]))
+    variant = variants.get(normalized.asset_type)
+    mid = sha(encode([ADAPTER, SOURCE, sig] + ([variant] if variant else [])))
     path = cache / "recipes" / (mid + ".json")
     if path.exists():
         saved = decode(plain(path))
@@ -209,6 +212,8 @@ def resolve_model(normalized, stage, cache, generate):
     check(b"hydrology_ref_pos" not in encode(local), "world metadata in anchors")
     model = {"id": "v01g:" + mid, "upstreamId": result["asset_id"], "params": sig,
              "lods": lods, "local": local, "approved": False}
+    if variant:
+        model["adaptation"] = variant
     publish(path, encode({"sha256": sha(encode(model)), "model": model}))
     return model, True
 
@@ -246,7 +251,7 @@ def main(archive, manifest, review):
     rows = validate(data)
     with tempfile.TemporaryDirectory() as tmp:
         stage = Path(tmp)
-        generate, parse, provider = load_source(archive, stage)
+        generate, parse, variants, provider = load_source(archive, stage)
         inputs = [(row, parse(row["params"])) for row in rows]  # preflight before publishing
         cache = folder(folder(Path(__file__).resolve().parents[1], ".studio-build"), "v01g")
         for sub in ("objects", "textures", "recipes", "batches"):
@@ -256,7 +261,7 @@ def main(archive, manifest, review):
         for row, p in inputs:
             key = encode(p.canonical_signature)
             if key not in models:
-                model, built = resolve_model(p, stage, cache, generate)
+                model, built = resolve_model(p, stage, cache, generate, variants)
                 models[key] = model
                 fresh += int(built)
             instances.append(bind(row, models[key]))

@@ -30,7 +30,7 @@ def suite(game):
     # Use isolated fixtures for destructive negatives. Never touch an existing review.
     (game / "tools").mkdir()
     tracked = {}
-    for name in ("tools/forge.mjs", "tools/forge-loader.mjs", "tools/forge-rural.py", "package.json"):
+    for name in ("tools/forge.mjs", "tools/forge-loader.mjs", "tools/forge-rural.py", "tools/forge-rural-contact.py", "package.json"):
         shutil.copyfile(ROOT/name, game/name)
         tracked[name] = sha((game/name).read_bytes())
     cache = game / ".studio-build/v01g"

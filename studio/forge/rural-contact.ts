@@ -1,0 +1,217 @@
+// DEV: no asset registration, production map, physics loop or save writes.
+// Only adapters for staged upstream meshes. Units: metres and radians internally.
+import * as T from "three";
+import R from "@dimforge/rapier3d-compat";
+import { Resources } from "../../src/assets";
+import { check, hash } from "../../src/core/protocol";
+import type { Physics } from "../../src/physics";
+import type { Interaction } from "../../src/world/world";
+
+type XYZ = [number, number, number];
+type Box = { min:XYZ; max:XYZ; tag:string };
+type Model = {
+  id:string; approved:boolean; adaptation:string;
+  local:{ asset_type:string; collision_boxes:Box[];
+    mechanical_pivots:{pos:XYZ;axis:XYZ;metadata:Record<string,number>}[];
+    interaction_anchors:{pos:XYZ;id:string;radius:number}[] };
+  lods:Record<"lod0"|"col",{sha256:string;textures:string[]}>;
+};
+type Instance = {instanceId:string; modelId:string; position:XYZ; yawDeg:number};
+type Body = {centre:T.Vector3; size:T.Vector3; rotation:T.Quaternion};
+const vec = (p:XYZ)=>new T.Vector3(...p);
+const up = new T.Vector3(0,1,0);
+const ZERO = new T.Quaternion();
+const rules:Record<string,[string,string,number,number]> = {
+  fence_gate:["gate-pivot.1","gate_leaf",2,6],
+  cupboard:["front-clear.2","cupboard_door",1,2],
+  sluice_gate:["sluice-travel.1","sluice_gate_leaf",7,2],
+  irrigation_trough:["open-section.1","",7,0],
+};
+
+// V01-B box topology: recover the orientation as well as the size of each
+// independent 12-triangle member, including the diagonal brace, never a slab.
+function boxes(node:T.Object3D) {
+  const members:Body[]=[];
+  node.traverse(o=>{
+    if (!(o instanceof T.Mesh))return;
+    const geom=o.geometry, pos=geom.getAttribute("position"), idx=geom.index;
+    check(idx && idx.count%36===0 && pos.count===idx.count*2/3,"box topology");
+    for(let i=0;i<idx.count;i+=36) {
+      const pt=(n:number)=>new T.Vector3().fromBufferAttribute(pos,idx.getX(i+n));
+      const p=pt(0),x=pt(1).sub(p),y=pt(5).sub(p),z=p.clone().sub(pt(7));
+      const size=new T.Vector3(x.length(),y.length(),z.length());
+      const centre=p.clone().addScaledVector(x,.5).addScaledVector(y,.5).addScaledVector(z,-.5);
+      x.normalize(); y.normalize(); z.normalize();
+      check(Math.min(...size.toArray())>0 && Math.abs(x.clone().cross(y).dot(z)-1)<1e-5,"box basis");
+      const rotation=new T.Quaternion().setFromRotationMatrix(new T.Matrix4().makeBasis(x,y,z)).normalize();
+      const inv=rotation.clone().invert();
+      for(let k=0;k<36;k++){
+        const v=pt(k).sub(centre).applyQuaternion(inv);
+        check(v.toArray().every((n,j)=>Math.abs(Math.abs(n)-size.getComponent(j)/2)<1e-5),"not a box");
+      }
+      members.push({centre,size,rotation});
+    }
+  });
+  return members;
+}
+
+export function contactFit(model:Model, instance:Instance, height:(x:number,z:number)=>number) {
+  const yaw=instance.yawDeg*Math.PI/180, origin=vec(instance.position);
+  const map=(x:number,z:number)=>new T.Vector3(x,0,z).applyAxisAngle(up,yaw).add(origin);
+  let min=Infinity,max=-Infinity,n=0;
+  const supports=model.local.collision_boxes.filter(b=>b.min[1]===0);
+  check(supports.length>0,"no ground contact");
+  for(const b of supports) {
+    const nx=Math.ceil((b.max[0]-b.min[0])/.125),nz=Math.ceil((b.max[2]-b.min[2])/.125);
+    for(let i=0;i<=nx;i++)for(let j=0;j<=nz;j++){
+      const p=map(T.MathUtils.lerp(b.min[0],b.max[0],i/nx),T.MathUtils.lerp(b.min[2],b.max[2],j/nz));
+      const embed=height(p.x,p.z)-p.y;
+      check(Number.isFinite(embed)&&embed>=.020-1e-6&&embed<=.15&&embed<=b.max[1]-.01,"unsupported/buried");
+      n++;min=Math.min(min,embed);max=Math.max(max,embed);
+    }
+  }
+  return {supports:supports.length,n,min,max};
+}
+
+export async function mountContact(scene:T.Scene, phys:Physics, model:Model, inst:Instance,
+    files:Record<string,Uint8Array>, height:(x:number,z:number)=>number) {
+  check(import.meta.env.DEV && !model.approved && model.id===inst.modelId,"isolated model only");
+  const kind=model.local.asset_type, rule=rules[kind];
+  check(rule && model.adaptation===rule[0],"unreviewed correction");
+  // Reuse the tested V01-B classification. No silent fallback to climbable closed doors.
+  const noClimb=(phys as Physics & {nonClimbableDoors?:WeakSet<R.Collider>}).nonClimbableDoors;
+  check(noClimb,"requires V01-B contact classification");
+  const fit=contactFit(model,inst,height);
+  const lod=model.lods.lod0, col=model.lods.col;
+  for(const key of [lod.sha256,col.sha256,...lod.textures]) {
+    check(/^[a-f0-9]{64}$/.test(key) && files[key] && await hash(files[key])===key,"asset or texture hash");
+  }
+  const resources=new Resources(), urls=new Map<string,string>();
+  resources.manager.setURLModifier(uri=>{
+    const parts=/^\.\.\/textures\/([0-9a-f]{64})\.png$/.exec(uri);
+    check(parts&&lod.textures.includes(parts[1]),"unlisted texture");
+    const key=parts[1];
+    if(!urls.has(key))urls.set(key,URL.createObjectURL(new Blob([new Uint8Array(files[key])],{type:"image/png"})));
+    return urls.get(key)!;
+  });
+  const parse=async(key:string)=>(await resources.gltf.parseAsync(new Uint8Array(files[key]).buffer,"")).scene;
+  const [visual,proxy]=await Promise.all([parse(lod.sha256),parse(col.sha256)])
+    .finally(()=>urls.forEach(url=>URL.revokeObjectURL(url)));
+  check(urls.size===lod.textures.length,"texture closure");
+  const local=model.local, stat=boxes(proxy), leaf=rule[1]?visual.getObjectByName(rule[1]):undefined;
+  const moving=leaf?boxes(leaf):[];
+  check(stat.length===rule[2] && moving.length===rule[3] && local.collision_boxes.length===stat.length,
+        "motion/static count");
+  stat.forEach(({centre,size,rotation},i)=>{
+    const b=local.collision_boxes[i],min=vec(b.min),max=vec(b.max);
+    check(rotation.angleTo(ZERO)<1e-5&&centre.distanceTo(min.clone().lerp(max,.5))<1e-4&&
+      size.distanceTo(max.sub(min))<1e-4,"COL extents mismatch");
+  });
+  const start=leaf?.position.clone()??new T.Vector3(), meta=leaf?.userData??{};
+  const throwM=meta.max_lift_m??0, swing=(meta.swing_angle_deg??0)*Math.PI/180;
+  const pivot=local.mechanical_pivots[0], control=local.interaction_anchors[0];
+  if(leaf){
+    check(local.mechanical_pivots.length===1 && control && vec(pivot.axis).equals(up)
+      && Math.hypot(start.x-pivot.pos[0],start.z-pivot.pos[2])<1e-4 && (
+        kind==="sluice_gate"?vec(meta.slide_axis).equals(up) && throwM>0 && throwM<=.45
+        && Math.abs(start.y-pivot.pos[1])<1e-5 && pivot.metadata.max_lift_m===throwM:
+        vec(meta.hinge_axis).equals(up)&& Math.abs(swing)===Math.PI/2 &&
+        meta.swing_angle_deg===pivot.metadata.swing_angle_deg),"invalid motion datum");
+  }
+  const yaw=inst.yawDeg*Math.PI/180, origin=vec(inst.position);
+  const q0=new T.Quaternion().setFromAxisAngle(up,yaw);
+  const world=(p:T.Vector3)=>p.clone().applyQuaternion(q0).add(origin);
+  const localOf=(p:T.Vector3)=>p.clone().sub(origin).applyAxisAngle(up,-yaw);
+  const pose=(b:Body,t:number,move:boolean)=>{
+    const q=new T.Quaternion().setFromAxisAngle(up,move?swing*t:0);
+    const c=b.centre.clone().applyQuaternion(q);
+    if(move)c.add(start).addScaledVector(up,throwM*t);
+    return {position:world(c),rotation:q0.clone().multiply(q).multiply(b.rotation)};
+  };
+  const create=(b:Body,move:boolean)=>{
+    const {position,rotation}=pose(b,0,move);
+    const c=phys.box(position.x,position.y,position.z,b.size.x,b.size.y,b.size.z);
+    c.setRotation(rotation);
+    noClimb.add(c);
+    return c;
+  };
+  const fixed=stat.map(b=>create(b,false)), active=moving.map(b=>create(b,true));
+  const all=[...fixed,...active], own=new Set(all);
+  visual.name=inst.instanceId; visual.position.copy(origin);visual.quaternion.copy(q0);
+  scene.add(visual);phys.world.updateSceneQueries();
+  let phase=0,target=0,refused=0,reopened=0,toggles=0;
+  const radius=Math.max(0,...moving.map(b=>b.centre.length()+b.size.length()/2));
+  // Extra braking margin only on closure; opening must still let the character withdraw.
+  const guard=new R.Capsule(.56,.33),closingGuard=new R.Capsule(.36,.53);
+  // Bound the tip motion to 12 mm per swept sample. Include solid props and
+  // live scenery (not just the player); no pushing the capsule out of the path.
+  function occupied(p:T.Vector3,from:number,to:number) {
+    const n=Math.max(1,Math.ceil(Math.abs(to-from)*(radius*Math.abs(swing)+throwM)/.012));
+    const body=p.clone().addScaledVector(up,.89);
+    for(let i=0;i<=n;i++)for(let j=0;j<moving.length;j++){
+      const poseAt=pose(moving[j],T.MathUtils.lerp(from,to,i/n),true), shape=active[j].shape;
+      const {position,rotation}=poseAt;
+      if(shape.intersectsShape(position,rotation,from>to&&kind==="fence_gate"?closingGuard:guard,body,ZERO))return true;
+      if(phys.world.intersectionWithShape(position,rotation,shape,undefined,undefined,phys.capsule,
+          undefined,c=>!own.has(c)&&!c.isSensor()))return true;
+    }
+    return false;
+  }
+  function interaction(p:T.Vector3):Interaction|undefined{
+    if(!leaf)return;
+    const q=localOf(p), handle=vec(control.pos);
+    if(Math.abs(q.y)>.65 || Math.hypot(q.x-handle.x,q.z-handle.z)>control.radius)return;
+    return {prompt:target?"关闭":"开启",action:()=>{
+      if(occupied(p,phase,target?0:1)){refused++;return;}
+      toggles++;target=1-target;
+    }};
+  }
+  const previous=new T.Vector3();let first=true;
+  function tick(p:T.Vector3,dt:number) {
+    if(!leaf)return;
+    // A player approaching from outside can enter the closed doorway before
+    // the leaf finishes moving. Reserve 0.155 s for reversal, never move the player.
+    const approach=!first&&phase>target&&kind==="fence_gate"?
+      p.clone().sub(previous).multiplyScalar(.155/dt).clampLength(0,.85).add(p):null;
+    previous.copy(p);first=false;
+    if(phase===target)return;
+    check(Number.isFinite(dt)&&dt>0&&dt<=1/30,"invalid host step");
+    const next=T.MathUtils.clamp(phase+(target?1:-1)*dt*2.55,0,1);
+    if(occupied(p,phase,next)||(approach&&occupied(approach,0,0))){
+      if(!target){reopened++;target=1;}
+      else refused++;
+      return;
+    }
+    phase=next;
+    leaf.position.copy(start).addScaledVector(up,throwM*phase);
+    leaf.rotation.y=swing*phase;
+    active.forEach((c,i)=>{
+      const {position,rotation}=pose(moving[i],phase,true);
+      c.setRotation(rotation);c.setTranslation(position);
+    });
+    phys.world.updateSceneQueries();
+  }
+  function state(){
+    let positionErrorM=0,angleErrorRad=0;
+    if(leaf)active.forEach((c,i)=>{
+      const b=moving[i], centre=leaf.localToWorld(b.centre.clone());
+      const q=leaf.getWorldQuaternion(new T.Quaternion()).multiply(b.rotation);
+      positionErrorM=Math.max(positionErrorM,centre.distanceTo(c.translation()));
+      angleErrorRad=Math.max(angleErrorRad,q.angleTo(new T.Quaternion().copy(c.rotation()).normalize()));
+    });
+    return {phase,target,refused,reopened,toggles,positionErrorM,angleErrorRad,
+      moving:active.length,stationary:fixed.length,loadedTextures:urls.size,throwM,swing};
+  }
+  function release(){
+    scene.remove(visual);
+    all.forEach(c=>{noClimb!.delete(c);phys.world.removeCollider(c,false);});
+    phys.world.updateSceneQueries();
+    for(const o of [visual,proxy])o.traverse(m=>{
+      if(m instanceof T.Mesh){
+        m.geometry.dispose();
+        for(const mat of [m.material].flat()){mat.map?.dispose();mat.dispose();}
+      }
+    });
+  }
+  return {interaction,tick,state,release,visual,active,fixed,fit,localOf,world};
+}

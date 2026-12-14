@@ -23,3 +23,38 @@ python3 -I -B tests/forge-rural.py "$V01G_ZIP"
 * 输出限于 `.studio-build/v01g/`：objects、textures、recipes、batches/审核名/摘要.json。仅最后一项是本批有效快照，按摘要恢复或切回旧快照；无全局 latest、无删除。端口或顺序变化不重复生产模型；缓存被修改即拒绝。本批有误则不提交新快照，其他审核快照保持原样。
 * [独立回执](../checks/v01g/pair.json)：8 正例、17 负例。两笔同规格农田仅生成一次，水文绑定各自保持 [1,2,3]、[4,5,6]；第二次、逆序均零生成且原文件 mtime 不变。移动、移除、解绑一个实例不改另一个；更改坡度只重建一个模型。重复、跨区、未限定 ID，非法输入，替换原件、损坏碰撞或贴图均被拒。
 * 案例 LOD0/1 同为 108 三角形且字节相同，故复用同一 GLB，不计作减面。原许可文件是内部 CC0 声明而非 E10-B 要求的完整来源证据，禁止自动准入。其余跨库形材去重、活动碰撞、地形与宿主、真机验证仍待后续。此示例坐标仅复现实例问题，不是村庄选址。
+
+## V01-G.2 · 活动构件和开槽实测（独立 DEV 夹具，不准入）
+
+回退点 G.1 `ec5905a3ba795e8b119a853a0dcd869b6da3b2b4`。插件只在原工坊私有候选路径调用。未改正式源码、地图、旧档、E 注册表或其他分支。原件和授权不变。对需要修正的模型只在规格摘要中添加对应适配版本。改柜门锚后实测仅重建 1、复用 3；[G.1 增量套件](../checks/v01g/pair.json) 重跑通过。
+
+* [源级比对](../checks/v01g/source-matches.json)：复用 E10-B 量化至 0.01 mm 的平移无关三角面签名，与 244 个 E09、287 个 E10 归一化记录、93 个 V01-B 原 GLB 对比，无跨库同文件、同刻面或同 PNG；**不是**外观/用途等价性判定，也不包括后续改型。G 内有 1 对同形农田；不抹掉两套语义。134 个纹理引用对应 12 个 PNG 共 199,511 字节。38 组中只有 18 组 LOD1 减面，17 组形状不变。4 个幼苗的 COL 空图元不计作实体；白菜和果树在 8 个 GLB 中共 204 面含重合顶点，禁止据原 8 项检查自动放行。
+* [真实宿主回执](../checks/v01g/rural-host.json)：现有 E 土方版 cw-crop 半径 3.6 m 内逐件挂接和撤销，绝非同时落位或正式选址。每件仅起点设置一次，后续走真实交互、人物、Rapier 和 WebGL；测试以 60 Hz 主循环手动步进，不是 60 FPS。地形与 Rapier 各 114 个根部承托样点，间距 ≤125 mm，入土约 20.62 至 123.43 mm（工装窗口 20–150 mm）。有意悬空 1 m、错误模型和破坏的 GLB 均拒绝。1,931 步，1,096 次构件位移更新，动件渲染与实体中心误差 ≤0.0154 mm。恢复到原区位的最大偏差 14.20 mm；未改真实存档。非冷启动验收。
+* 门扇的横木、竖木、斜撑及把手共六个独立活动盒，未用整面墙替代。首次关门冲入复现：反向触发但仅回开至 19.25%，加静态余量后仍只到 66%。加入 155 ms 预测、0.85 m 上限和分方向保护，再测达到 100%。闭门阻挡；触屏 F 开门、W/S 往返、人在门内拒关、20 次开合、关闭中闯入自动回开均通过。柜门独立向外开启后射线深度增加 40 mm。闸门将原横梁分开留轴孔，0.45 m 候选行程撞楣，实测模型改 0.342 m，余 10 mm，闸口闭挡开通。槽体移除装饰水片，按底、两壁、四脚共七个实件建碰撞；实测槽宽 0.33 m，槽内 2.8 m 射线通，底和两壁有实体。未接流量。
+* 私有证据 WindStars-V01G-cw-crop-contact-proof.zip，SHA-256 `6fff23201076c07c2381725f44ca01d9b360513f183314b1c5b5d92171e4ef0d`，两张游戏内细部相机图、真实触控视角和运行 JSON。SwiftShader 单帧绘制与门激活 17.4 ms 峰值**不能**当作移动端预算已通过。未测全部组合、角色反向高速冲入、W11 流量、完整室内、冷启动、Android 和性能准入。井体待修；注册和打包均 HOLD。
+
+复跑（真实工坊 CLI；私有输入不进源码仓库）：
+
+```sh
+# G 分支，$E10/tools 使用 27233de691835c4131bd32ef6d3c21218dd9d98c 的现有工具；已有 531 份归一化缓存，不重导。
+python3 -I -B tools/forge-rural-audit.py "$V01G_ZIP" "$V01B_ZIP" "$E10/tools" "$NORMALIZED/index.json"
+npm run --silent forge -- rural-stage "$V01G_ZIP" studio/examples/rural-mechanics.json mechanics
+node_modules/.bin/tsc --noEmit
+G="$PWD"
+# 在同一仓库的 E 版可丢弃检出中，备妥现有依赖、public 生成物、vite.config.ts 及 studio/approved-west，禁止在正式工作树执行。
+cd "$THROWAWAY_E_1eafae16"
+git show b74e0f4b1d5adee65c5fe48718587892db5e1fae:src/cartography/active.ts > src/cartography/active.ts
+git diff 9f32f9c7f71ad661cac8a64403fdf3426cf46636 9b7a8171553c1dbdde195f2923de2708137d516f -- src/physics.ts | git apply
+cp "$G/tests/v01g-rural-host.mjs" tests/
+cp "$G/studio/forge/rural-contact.ts" studio/forge/
+mkdir -p .studio-build/prism
+node tests/prism-support-candidate.mjs studio/examples/prism-b19-base-project.json .studio-build/prism/loading-bay.json loading
+node tools/forge.mjs generate .studio-build/prism/loading-bay.json .studio-build/production-probe
+cp .studio-build/production-probe/districts.json b24.json
+node tests/v01-e-layout.mjs
+node tools/forge.mjs generate .studio-build/v01-e/project.json .studio-build/v01-e/earth
+node -e "process.stdout.write(JSON.stringify(require('./.studio-build/v01-e/earth/districts.json')[0]))" > district.json
+CHROMIUM=/path/to/chromium WS_NAV_TIMEOUT=180000 node tests/v01g-rural-host.mjs "$G/.studio-build/v01g"
+```
+
+E 版土方 `1eafae16231001a67cdc2735e29d2851e3f040a1`，沿用 A 旧边缘保护 active.ts (sha256 `bb0b4ccd6daa744f56ba8733284535ff562c1f727d838e36239b0be405fa8162`)，叠加 B 门分类而不是覆盖 E 的物理文件。主测试在加载前拒绝关键地形/工程/分类指纹不匹配。版本、模型哈希、装载器入口、地形采样和渲染回执见上方 JSON。候选只在 DEV 通过测试挂接，不声称原应用已可体验。
