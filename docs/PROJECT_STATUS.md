@@ -2,6 +2,9 @@
 
 ## 最新跨会话交接 · 2026-12-13（优先于下文历史）
 
+### B23 用户回报后：浮空遗迹环境粒子 · 2026-12-14
+独立 `feature/sky-ambient-drift` [同机位 night-flight 回执](https://github.com/rrfdth2-sys/WindStars/blob/ea2df20f76b6f1ecb6d32645e90ad73a5dd5f06c/checks/ambient-sky/night-flight-ab.json)。B23 的花瓣同半径三角函数、光点随相机贴近同一窄高度带；候选按世界格分布，花瓣各自随风下落和翻滚，环境光点稀疏漂移与异步亮灭。浮空遗迹 23:25、低画质四帧，视锥内花瓣中心约 15–16→5–7、光点中心 117–124→11–13；绘制调用不增加。跨格、天气/地下隔离、TypeScript 与保留 B23 素材闭包的生产构建通过。未签发 APK，主线和存档协议不动。
+
 ### B23 签名候选已私发 · 2026-12-14 16:37（UTC+8）
 锁定 [发行回执](https://github.com/rrfdth2-sys/WindStars/blob/5f00404696817e57810fe9561fed9bc3515d80d0/docs/R01_ANDROID_B23_PRIVATE_CANDIDATE.md) 与运行时 `2142576754003ea47c76735ac68ed9f2026e1978`。仅将左侧装卸台两组实体斜撑接到原落地石柱，未纳入隔离轨道、桥、阶、山体和接驳。B23 `art.windstars.realm.release` vc23、同 B22 签名 SHA-256 证书 `1bf07bcb9a4d56968f89082c5dd29bb1390bad86a9e66c6fe10f38c3244c3393`，13,528,496 B，APK SHA-256 `3454e0340c36c6f9a023ffdde2b25625e3aaa44f756eb457d1354e04eeced19a`。确切签名包资源在同 Chromium 磁盘档案完成旧扩展、两次冷读和触屏移动 6.24m；Android 真实覆盖/原生性能 NOT RUN。不公开发行或合并主线；B22 保留为安全运行时，B20/B21 禁用，下一安装包至少 vc24。M01、P4 与后续人物动作未取消；M2 [联锁](https://github.com/rrfdth2-sys/WindStars/commit/8384d65dadc1013882284d495d7cbbd269fb87ed) 的七项拒绝仅合成读数通过，真实机构 HOLD。
 
