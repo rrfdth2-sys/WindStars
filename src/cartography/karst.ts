@@ -95,7 +95,7 @@ export function shapeRock(plan: Study, models: Feature[] = []) {
     gems: Gem[] = [];
   const joints = new Map<string, Ridge>();
   // Reserve columns and cart sidings before the geological scatter.
-  const fittings = (plan.fittings ?? []).flatMap((f) => footprintAt(f));
+  const fittings = (plan.fittings ?? []).filter(f=>!isStraightDensityV1(f)).flatMap((f) => footprintAt(f));
   const mask = (x: number, z: number) => {
     let distance = 4;
     for (const [a, b, r] of keep)
