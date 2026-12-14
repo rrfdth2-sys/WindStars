@@ -593,3 +593,43 @@ repeat the negative baseline. This is distinct from browser acceptance.
   collision pairing, 155 unloaded wheel-substeps, nearest steel gap up to
   1.949 mm on unloaded probes. Rejected, not installed; diagnostic archive
   SHA-256 `80857307cdd0585e694a39650d2b32a7170e2a56501b1af8755ca9522f57932a`.
+
+### Shape and local mounting: real readback (rolling-17)
+
+A second fault family kept handle, role, collision flags and shape type
+unchanged. An SSR probe at `5561a0b` observed **five** local M2 permits
+after damage that a fixed-transform check cannot detect. These were
+laboratory inputs and were never sent to a traction consumer. Reproduce
+with `node tests/m2-b3-solid-injection.mjs PRIVATE_COL.glb --mount`.
+The original six-case probe still runs without the flag. See
+`checks/m2/b3-mount-faults.json`.
+
+* Capture raw Rapier local hull vertices or box half-extents at verified
+  construction. Inspect fixed parts in world space; compare the moving
+  pieces in their actual parent-body frames (position tolerance 3 µm,
+  quaternion components ±1e-6 with sign equivalence). Compare immutable
+  convex vertex coordinates exactly. Only Cuboid and ConvexPolyhedron
+  are accepted in this fixture. No cross-tick cached sensor readings.
+* Mutations: lower the signed rail span heights to 60% of original for the
+  closure, wing and blade parts in three separate copies. On fresh copies,
+  displace one blade collider −16 mm locally and rotate another 0.24 rad
+  about local Y. Relative transforms are read on the next solver update.
+  The detector now identifies the affected role and refuses all five
+  after the same 14-tick handshake. It does not inhibit ordinary full-throw
+  rotations. Same-vertex alternate mesh topology was **not** tested.
+* Chromium real host: **35/35** rejections, six full strokes, same pin
+  proof and the 2,728-tick guarded raw trace is byte-identical to rolling-15
+  and rolling-16. The three missing manifolds and 103 unloaded wheel-substeps
+  are unchanged. P95 33.2–59.0 ms per diagnostic tick on shared software
+  rendering host; cost increased in this run, no attribution or mobile
+  budget clearance. The new raw readbacks are lab instrumentation only.
+* Two SSR-only scarf cuts on the fixed closure-to-wing joint were also
+  **rejected**. Moving the two common seam corners ±30 mm along their
+  respective side edges (cross-section path shift below 0.14 mm) left
+  two blank substeps on reverse passage by the blade heel, not the same
+  closure, in the first screen. The opposite cut lost mechanical readback
+  during leg 2 (carriage 0.01474 m/s versus 0.012 m/s limit); 3 missing
+  substeps to that stop. Evidence archive SHA-256
+  `372018b70346d68a079758e11ca328715bdbfa3dc985d78ebe06e2adf165665d`.
+  Neither cut is installed. Do not infer one local scarf resolves the
+  broad interaction of flange, wheel and rail. Through motion stays **HOLD**.

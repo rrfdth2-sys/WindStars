@@ -9,19 +9,44 @@ import { createM2SeatInterlock } from "./m01m2-seat-interlock.mjs";
 // Presence is not enough if a fixed part slides off its designed pose.
 // Never compare a hinge to its initial pose; moving feedback is sensed
 // separately by independent body, contact and position measurements.
-function stampCollider(R,c,stationary){
- const kind=c.shapeType();
- return {mask:c.collisionGroups(),solver:c.solverGroups(),active:c.activeCollisionTypes(),kind,
-   p:stationary?c.translation():null,q:stationary?c.rotation():null,
-   half:stationary&&kind===R.ShapeType.Cuboid?c.halfExtents():null};
+// Validate the actual Rapier shape, including each moving part's local
+// mounting transform. Do not use cached JS .shape, display mesh, command
+// feedback, or absolute poses for the moving mechanism.
+function relativeFrame(T,body){
+ return {p:new T.Vector3().copy(body.translation()),inv:new T.Quaternion().copy(body.rotation()).invert()};
 }
-const same3=(a,b)=>Math.abs(a.x-b.x)<=1e-6&&Math.abs(a.y-b.y)<=1e-6&&Math.abs(a.z-b.z)<=1e-6;
-function isPhysical(c,s){
+function pose(T,c,ref){
+ const p=c.translation(),q=c.rotation();
+ if(!ref)return {p,q};
+ return {p:new T.Vector3().copy(p).sub(ref.p).applyQuaternion(ref.inv),
+         q:ref.inv.clone().multiply(new T.Quaternion().copy(q))};
+}
+function stampCollider(R,T,c,ref){
+ const kind=c.shapeType(),box=kind===R.ShapeType.Cuboid;
+ check(box||kind===R.ShapeType.ConvexPolyhedron,"UNKNOWN_STEEL_SHAPE");
+ const h=box?c.halfExtents():null,points=box?null:c.vertices();
+ check(box?Math.min(h.x,h.y,h.z)>0:points?.length>=12&&points.every(Number.isFinite),"EMPTY_STEEL_SHAPE");
+ return {mask:c.collisionGroups(),solver:c.solverGroups(),active:c.activeCollisionTypes(),kind,
+         ...pose(T,c,ref),half:h,points};
+}
+const same3=(a,b,e=1e-6)=>Math.abs(a.x-b.x)<=e&&Math.abs(a.y-b.y)<=e&&Math.abs(a.z-b.z)<=e;
+const sameQ=(a,b)=>{ // q and −q are the same rotation.
+ const s=Math.sign(a.w*b.w+a.x*b.x+a.y*b.y+a.z*b.z);
+ return s!==0&&Math.abs(a.w-s*b.w)<=1e-6&&Math.abs(a.x-s*b.x)<=1e-6&&
+        Math.abs(a.y-s*b.y)<=1e-6&&Math.abs(a.z-s*b.z)<=1e-6;
+};
+function isPhysical(T,c,s,ref){
  if(!c.isValid()||!c.isEnabled()||c.isSensor()||c.collisionGroups()!==s.mask||
     c.solverGroups()!==s.solver||c.activeCollisionTypes()!==s.active||c.shapeType()!==s.kind)return false;
- if(!s.p)return true;
- const q=c.rotation();
- return same3(s.p,c.translation())&&same3(s.q,q)&&Math.abs(s.q.w-q.w)<=1e-6&&(!s.half||same3(s.half,c.halfExtents()));
+ const {p,q}=pose(T,c,ref);
+ if(!same3(s.p,p,ref?3e-6:1e-6)||!sameQ(s.q,q))return false;
+ if(s.half)return same3(s.half,c.halfExtents());
+ // Exact local vertices are immutable across a legitimate stroke; querying
+ // raw storage also catches shrinkage with an unchanged type and handle.
+ const pts=c.vertices();
+ if(!pts||pts.length!==s.points.length)return false;
+ for(let j=0;j<pts.length;j++)if(pts[j]!==s.points[j])return false;
+ return true;
 }
 const check=(v,msg)=>{if(!v)throw Error("B3_"+msg)};
 const clamp=x=>Math.max(0,Math.min(1,x));
@@ -171,18 +196,28 @@ export function oneAssembly({R,T,w,group,models,origin,show,options,proxy,apron}
  check(movers.length===6&&Object.values(label).every(k=>grade(k)?.joint),"NO_MECHANISM");
  const original=[...parts.values()];
  const ref=original.map(n=>[n.id,n.body.handle,n.cols.map(c=>c.handle),n.joint?.handle]);
- for(const n of original)n.stamps=n.cols.map(c=>stampCollider(R,c,!n.motion));
+ for(const n of original) {
+   const mount=n.motion?relativeFrame(T,n.body):null;
+   n.stamps=n.cols.map(c=>stampCollider(R,T,c,mount));
+ }
  // These handles are not children of the B3 COL node, but are essential
  // parts of the exact same protected segment. Capture after construction.
  const runout=[...steel,...extras].filter(([id])=>id.startsWith("branch_runout_")||id.startsWith("branch_tie_"));
  const external=[...proxy,...runout,...[...apron].map(([h,id])=>[id,w.getCollider(h)])].map(
-   ([id,c])=>({id,c,stamp:stampCollider(R,c,true)}));
+   ([id,c])=>({id,c,stamp:stampCollider(R,T,c,null)}));
  check(proxy.size===4&&runout.length===17&&apron.size>2&&
    new Set(external.map(e=>e.id)).size===external.length&&
    new Set(external.map(e=>e.c.handle)).size===external.length,"INCOMPLETE_APPROACH");
- const sound=e=>isPhysical(e.c,e.stamp);
- const intact=n=>!!n&&n.body.isValid()&&n.body.isEnabled()&&n.body.isDynamic()===!!n.motion&&
-   (!n.motion||n.joint.isValid())&&n.cols.length>0&&n.cols.length===n.stamps.length&&n.cols.every((c,i)=>isPhysical(c,n.stamps[i]));
+ const sound=e=>isPhysical(T,e.c,e.stamp,null);
+ const attached=n=>!!n&&n.body.isValid()&&n.body.isEnabled()&&n.body.isDynamic()===!!n.motion&&
+   (!n.motion||n.joint.isValid())&&n.cols.length>0&&n.cols.length===n.stamps.length&&n.cols.every(c=>c.isValid());
+ // One full geometry scan per synchronous readback, independent of lever,
+ // pin, and occupancy. Never memoize across a step or an M2 request.
+ const intact=n=>{
+   if(!attached(n))return false;
+   const mount=n.motion?relativeFrame(T,n.body):null;
+   return n.cols.every((c,i)=>isPhysical(T,c,n.stamps[i],mount));
+ };
  const sync=()=>{
     if(!show)return;
     for(const n of parts.values()){
@@ -191,7 +226,7 @@ export function oneAssembly({R,T,w,group,models,origin,show,options,proxy,apron}
     }
  };
  const val=n=>{
-   if(!intact(n))return NaN;
+   // Read only after verifying this part in the current acquisition.
    if(n.motion.startsWith("slide"))return local(n.body)[n.axis];
    const q=base.clone().invert().multiply(Q().copy(n.body.rotation()));
    const a=2*Math.atan2(q[n.axis],q.w);
@@ -216,14 +251,14 @@ export function oneAssembly({R,T,w,group,models,origin,show,options,proxy,apron}
    }
    n.joint.configureMotorPosition(a+clamp(x)*(b-a),3600,120);
  };
- const hit=(id,p,top)=>{
+ const hit=(state,id,p,top)=>{
     const n=one(id);
-    if(!intact(n)||!Number.isFinite(val(n)))return false;
+    if(!Number.isFinite(state[id]))return false;
     return n.cols.some(c=>c.containsPoint(toWorld([p[0],top-.020,p[2]])));
  };
  const anchors=info.sensors;
- const readPin=(name)=>{
-   if(!Number.isFinite(val(one("rod")))||!Number.isFinite(val(one("lock"))))return false;
+ const readPin=(state,name)=>{
+   if(!Number.isFinite(state.rod)||!Number.isFinite(state.lock))return false;
    // A pin has only vertical travel. Route identity comes from the *other*
    // solid: which physical hole of the carriage is under the seated pin.
    const rod=one("rod"),slot=V(...anchors[name]).sub(rod.pos)
@@ -253,18 +288,19 @@ export function oneAssembly({R,T,w,group,models,origin,show,options,proxy,apron}
    return {zones,block,busy:block>0||Object.values(zones).some(Boolean)};
  };
  const sensors=()=>{
-    const p=Object.fromEntries(Object.keys(label).map(k=>[k,u(one(k))]));
+    const ready=new Set(original.filter(intact));
+    const p=Object.fromEntries(Object.keys(label).map(k=>[k,ready.has(one(k))?u(one(k)):NaN]));
     const speed=Object.fromEntries(Object.keys(label).map(k=>{
-      const n=one(k);if(!intact(n))return [k,Infinity];
+      const n=one(k);if(!ready.has(n))return [k,Infinity];
       const v=n.motion.startsWith("slide")?n.body.linvel():n.body.angvel();
       return [k,Math.hypot(v.x,v.y,v.z)];
     }));
-    const b0=hit("main",anchors.blade_div_closed_sensor,.18);
-    const b1=hit("branch",anchors.blade_str_closed_sensor,.18);
-    const n0=hit("nose",anchors.frog_straight_seat_sensor,.18);
-    const n1=hit("nose",anchors.frog_diverging_seat_sensor,.18);
-    const l0=readPin("lock_pin_straight_sensor"), l1=readPin("lock_pin_diverging_sensor");
-    const occupancy=occupied(),missing=original.filter(n=>!intact(n)).map(n=>n.id);
+    const b0=hit(p,"main",anchors.blade_div_closed_sensor,.18);
+    const b1=hit(p,"branch",anchors.blade_str_closed_sensor,.18);
+    const n0=hit(p,"nose",anchors.frog_straight_seat_sensor,.18);
+    const n1=hit(p,"nose",anchors.frog_diverging_seat_sensor,.18);
+    const l0=readPin(p,"lock_pin_straight_sensor"), l1=readPin(p,"lock_pin_diverging_sensor");
+    const occupancy=occupied(),missing=original.filter(n=>!ready.has(n)).map(n=>n.id);
     for(const e of external)if(!sound(e))missing.push(e.id);
     const end=(a,b,list)=>!missing.length&&a!==b&&list.every(k=>Math.abs(p[k]-(b?1:0))<=.002&&speed[k]<.012)?
         (b?"branch":"main"):null;

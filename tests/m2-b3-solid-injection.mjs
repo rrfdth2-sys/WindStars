@@ -19,7 +19,19 @@ const scene=new T.Scene();
 const host={R,T,Physics,step};
 let faults=0;
 
-const cases=[
+const shrinkHull=c=>{
+ if(c.shapeType()!==R.ShapeType.ConvexPolyhedron)throw Error("not a hull: "+c.shapeType());
+ const v=c.vertices();for(let i=1;i<v.length;i+=3)v[i]*=.6;
+ c.setShape(new R.ConvexPolyhedron(v))
+};
+const relative=[
+ ["closure_branch:9",shrinkHull],
+ ["wing_branch_in:0",shrinkHull],
+ ["switch_blade_div_side:4",shrinkHull],
+ ["switch_blade_str_side:4",c=>c.setTranslationWrtParent({x:0,y:-.016,z:0})],
+ ["switch_blade_div_side:4",c=>c.setRotationWrtParent({x:0,y:Math.sin(.12),z:0,w:Math.cos(.12)})]
+];
+const fixed=[
  ["branch_runout_1", c=>c.setSensor(true)],
  ["runout_right", c=>c.setEnabled(false)],
  ["entry_left", c=>c.setSolverGroups(0)],
@@ -27,6 +39,8 @@ const cases=[
  ["closure_branch:9", c=>{const p=c.translation();c.setTranslation({x:p.x,y:p.y-.006,z:p.z});}],
  ["wing_branch_in:0", c=>{c.setRotation({x:0,y:0,z:0,w:1});}]
 ];
+// --mount probes five more defects, even with matching kinds and handles.
+const cases=process.argv[3]==="--mount"?relative:fixed;
 for(const [role,mutate] of cases){
  const a=makeRig(host,models,scene,{layout:oneAssembly,substeps:6,deepSolve:true,localFrame:true}),tr=a.assembly;
  try{

@@ -1,0 +1,127 @@
+{
+  "schema": "m2.b3.mount-witness.v1",
+  "kind": "Vite SSR; host Physics + Rapier; no live authority or cart motion",
+  "scope": "Same-kind shortened steel and moving blade pose relative to parent, independent from requested route",
+  "beforeSource": "5561a0b2ecf7addf44845985629216010e28af0d",
+  "afterSource": "this tree",
+  "probe": "node tests/m2-b3-solid-injection.mjs PRIVATE_COL.glb --mount",
+  "observedAtGateTick": 14,
+  "withheldFromTraction": true,
+  "results": [
+    {
+      "fault": "cut_closure",
+      "before": {
+        "role": "closure_branch:9",
+        "locked": "main",
+        "same": true,
+        "missing": [],
+        "trip": null,
+        "grant": true,
+        "brake": "none"
+      },
+      "after": {
+        "role": "closure_branch:9",
+        "locked": null,
+        "same": false,
+        "missing": [
+          "closure_branch"
+        ],
+        "trip": "MISSING_SOLID",
+        "grant": false,
+        "brake": "emergency"
+      }
+    },
+    {
+      "fault": "cut_wing",
+      "before": {
+        "role": "wing_branch_in:0",
+        "locked": "main",
+        "same": true,
+        "missing": [],
+        "trip": null,
+        "grant": true,
+        "brake": "none"
+      },
+      "after": {
+        "role": "wing_branch_in:0",
+        "locked": null,
+        "same": false,
+        "missing": [
+          "wing_branch_in"
+        ],
+        "trip": "MISSING_SOLID",
+        "grant": false,
+        "brake": "emergency"
+      }
+    },
+    {
+      "fault": "cut_blade",
+      "before": {
+        "role": "switch_blade_div_side:4",
+        "locked": "main",
+        "same": true,
+        "missing": [],
+        "trip": null,
+        "grant": true,
+        "brake": "none"
+      },
+      "after": {
+        "role": "switch_blade_div_side:4",
+        "locked": null,
+        "same": false,
+        "missing": [
+          "switch_blade_div_side"
+        ],
+        "trip": "MISSING_SOLID",
+        "grant": false,
+        "brake": "emergency"
+      }
+    },
+    {
+      "fault": "offset_blade",
+      "before": {
+        "role": "switch_blade_str_side:4",
+        "locked": "main",
+        "same": true,
+        "missing": [],
+        "trip": null,
+        "grant": true,
+        "brake": "none"
+      },
+      "after": {
+        "role": "switch_blade_str_side:4",
+        "locked": null,
+        "same": false,
+        "missing": [
+          "switch_blade_str_side"
+        ],
+        "trip": "MISSING_SOLID",
+        "grant": false,
+        "brake": "emergency"
+      }
+    },
+    {
+      "fault": "twisted_blade",
+      "before": {
+        "role": "switch_blade_div_side:4",
+        "locked": "main",
+        "same": true,
+        "missing": [],
+        "trip": null,
+        "grant": true,
+        "brake": "none"
+      },
+      "after": {
+        "role": "switch_blade_div_side:4",
+        "locked": null,
+        "same": false,
+        "missing": [
+          "switch_blade_div_side"
+        ],
+        "trip": "MISSING_SOLID",
+        "grant": false,
+        "brake": "emergency"
+      }
+    }
+  ]
+}
