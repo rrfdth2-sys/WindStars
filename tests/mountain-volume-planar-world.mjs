@@ -70,18 +70,23 @@ await withBrowser(async page=>{
      const record=world.locate(at,.21);
      book.data.position=record;
      const persisted=book.persist();
-     return {persisted,record,layer:world.layer(at),key:[...Object.keys(sessionStorage)].find(k=>k.startsWith(prefix+stamp+":"))??null};
+     const key=[...Object.keys(sessionStorage)].find(k=>k.startsWith(prefix+stamp+":"))??null;
+     return {persisted,record,layer:world.layer(at),key,liveRestore:world.restore(record)?.toArray()??null,stored:!!key&&sessionStorage.getItem(key)?.includes(record.region)};
    },{bottom,prefix,stamp:gates.stamp});
    assert.equal(write.persisted,true);assert.equal(write.layer,layer);assert(write.key);
    assert(JSON.stringify(write.record).includes(id));
    await page.reload();await ready(page);
-   const fresh=await page.evaluate(()=>{
-     const {p,world,book,scene,simulate}=debug;
+   const fresh=await page.evaluate(({record,key})=>{
+     const {p,world,book,scene,simulate,phys}=debug;
+     const at=p.clone().set(...record.xyz);
+     const before={p:p.toArray(),layer:world.layer(p),record:book.data.position,notice:book.notice,foundRecord:sessionStorage.getItem(key)?.includes(record.region),
+       candidate:{dry:world.isDryVolumeWorldLab(at),layer:world.layer(at),identity:world.locate(at,0).region,stand:phys.canStand(at),surface:phys.surface(at.x,at.y,at.z),restored:world.restore(record)?.toArray()??null}};
      for(let i=0;i<12;i++)simulate(1/60);
-     return {p:p.toArray(),layer:world.layer(p),record:book.data.position,
+     return {before,p:p.toArray(),layer:world.layer(p),record:book.data.position,
        located:world.locate(p,0),visible:!!scene.getObjectByName("trial/p3-closed-column-shell"),
        spacer:world.isDryVolumeWorldLab(p.clone().setY(-9))};
-   });
+   },{record:write.record,key:write.key});
+   if(fresh.layer!==layer)console.error(JSON.stringify({expected:layer,write,fresh}));
    assert.equal(fresh.layer,layer);assert(fresh.visible&&!fresh.spacer);
    assert(JSON.stringify(fresh.located).includes(id));assert.deepEqual(fresh.record,write.record);
    assert(Math.abs(fresh.p[0]-114.5)<.02&&Math.abs(fresh.p[1]-(bottom+.4))<.09&&Math.abs(fresh.p[2]-154.5)<.02);
