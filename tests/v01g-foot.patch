@@ -1,0 +1,15 @@
+--- a/tests/v01g-pantry-joint.mjs
++++ b/tests/v01g-foot-joint.mjs
+@@ -132,6 +132,7 @@
+       maxAngle: 0,
+       firstIssue: null,
+     };
++    (await import("/tests/v01g-foot.mjs")).attachFoottrace(debug,homes,trace);
+     const tick = game.tick.bind(game),
+       warp = game.warp.bind(game);
+     game.warp = (...args) => {
+@@ -740,3 +741,4 @@
+   publish();
+   throw err;
+ }
++

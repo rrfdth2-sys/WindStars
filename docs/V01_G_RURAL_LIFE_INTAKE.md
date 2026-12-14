@@ -189,3 +189,37 @@ CHROMIUM=/path/to/chromium WS_NAV_TIMEOUT=180000 V01G_CACHE="$G/.studio-build/v0
 - [Chromium 真实游戏回执](../checks/v01g/supply-host.json)：村内真实物理世界中，槽床 31 处射线均落在预期干槽，最大偏差 0.002 mm 以内。三时点各采 245 个 S4 支流站位；最高自由水面 16.000 m，入口槽底 19.265 m。即使计入采样流速的理想无损动能水头仍差 3.198 m；最近已采水面平距 53.47 m。两田口与槽末端还相距 2.25 / 3.08 m。故不能直接重力引水。上述距离是对采样点而非整条岸线的最短距离，不外推到所有时刻或其他水源。
 - 允许另寻高位水源、调整隔离田址或另审提水方案后复测；当前保留干槽。合成可行输入只进入路线复核，不能直接放行；10 项负例拦截。W11 联动、实际供水、Android 均 NOT RUN。场景和存档哨兵未变。
 - 复跑：按 F04d 私有预置步骤准备 B、G 缓存、基线及 F02 输入，将上面模块和 [tests/v01g-supply.mjs](../tests/v01g-supply.mjs) 放入该隔离副本，设 CHROMIUM 后 `node tests/v01g-supply.mjs`。两份工作副本 tsc --noEmit 通过。回滚移除这两个独立文件，生产无调用。
+
+## G.11｜门口视线配对复验（B09 × G8）
+
+- **不改房屋、角色、柜体或镜头运行时代码**。在 B09 `c704ba4e94519ef272ba1cf3425a099f60b300de`（tree `0012f225a7ea33dd3842324fd1896ab433b614bc`）隔离副本上复用 G.8 的 .3 两柜、B09 的 [真实相机探针](https://github.com/rrfdth2-sys/WindStars/blob/c704ba4e94519ef272ba1cf3425a099f60b300de/tests/v01b-camera.mjs)，在户门、柜门均已实际打开时分别检验。未签发安装包。
+- 测的是指定站位、每户 0–0.40 rad 的九个相对角度；41×23 条画面射线只检查距镜头 0.7 m 内户门实体及住宅模型，另核对柜门的实际碰撞和截图；不代表所有家具、所有视角或所有美术项目已验收。每 0.05 rad 位移沿用 B09 实测门禁 <0.25 m，不是逐帧抖动指标。
+
+- [实际回执摘要](../checks/v01g/view-summary.json)及[首轮失败现场](../checks/v01g/view-first-hold.json)。对照组未开启 rusticView，单层住宅 +0.20 rad 近侧户门在 943 条射线中同时命中几何和 Rapier 391 条，正中心射线反而未命中。走完 6,565 步和两次 132 步独立重载。开启 B09 后两屋在指定 18 站均无近侧门板遮挡。**组合仍 HOLD**：第一轮在 4,588 步阁楼关户门时查出脚高 18.0379 m（预期地板面 18.145 m）、grounded=true、inside=false，既有恢复门禁拒绝。首轮未留碰撞句柄，不能归罪于相机、门或柜体；不能拿后续通过抵消本次失败。
+- 加只读命中源追踪后复测，步骤 4,473–4,589 的实测行均显示向下射线与 KCC 命中同一块 cw-loft:foundation_plinth，脚高约地板面上 12 mm，门口异常未重现；6,565 步的非台阶最大脚差 21.183 mm 内，重载 132+132 步，误差 0.198 / 0.120 mm。对照角度的角色站位最大偏差 4.44 mm 内，护镜的相邻镜位变化最多 171 mm。柜体卸载时 18 个新增碰撞均归还。**B09+G8 不进入联合候选**，保留实际对照与失效轨迹；后续重点补门相序与连续脚点采样。
+- [默认生产打包对比](../checks/v01g/view-prod.json)及 tsc 过关，未改生产开关，20 个文件共 18,435,611 B 与 F02 原始包逐字节一致。真实 Android、正式准入 NOT RUN。私有实测存档 `WindStars-V01G-view-proof.zip` 1,982,648 B，SHA-256 `82533fc4d708b528133599acaecc6e33eab6b6a46ef021df1865b73ea5f57451`，含 control（原镜头）、room（首轮 HOLD）、foot（追踪复验）三份原始回执与六张游戏截图。
+
+- 回放：B 为 B09 一次性副本（按 B 说明预置私有输入）；G 为本分支根；B06 为 `b3a7c9adb187d4b1cd7f41d30805ea7a9176c2c5` 的只读测试脚本来源，保证两次路线一致。先按 G.8 准备缓存，导出 CHROMIUM。B09 内原有 B 试走脚本不覆盖。
+
+```sh
+cp "$G"/studio/forge/rural-{frame,room,contact,pantry}.ts "$B/studio/forge/"
+cp "$G/tests/v01g-room-host.mjs" "$B/tests/"
+cd "$B"
+src="$B06/tests/v01b-joint.mjs"
+test "$(sha256sum "$src" | cut -d' ' -f1)" = f77c4674be44b19d8fffecf5da1a46e745bf2cb709659a427d31a3a156263f46
+patch --batch -s -o tests/v01g-pantry-joint.mjs "$src" < "$G/tests/v01g-view.patch"
+node_modules/.bin/tsc --noEmit
+export WS_NAV_TIMEOUT=180000 V01G_SHELVES=1 V01G_CACHE="$G/.studio-build/v01g" V01G_COMPARE=.studio-build/g11-control
+V01G_CONTROL=1 V01_OUT=$V01G_COMPARE node tests/v01g-pantry-joint.mjs
+V01G_CONTROL=0 V01_OUT=.studio-build/g11-room node tests/v01g-pantry-joint.mjs
+```
+
+首轮非零退出请先保留原始输出。勿用下一次结果覆写。取 G 的 `tests/v01g-foot.mjs` 和 `tests/v01g-view-summary.mjs` 到 B 副本的 tests 目录，再执行：
+
+```sh
+patch --batch -s -o tests/v01g-foot-joint.mjs tests/v01g-pantry-joint.mjs < "$G/tests/v01g-foot.patch"
+V01G_CONTROL=0 V01_OUT=.studio-build/g11-foot node tests/v01g-foot-joint.mjs
+node tests/v01g-view-summary.mjs
+```
+
+原始各轮只读，可直接对私有证据中的三份原回执回放摘要检查（对应目录 g11-control / g11-room / g11-foot）。重跑时记录每次结果，不预设必须重现故障。移除试验脚本和一次性副本即可回滚。
