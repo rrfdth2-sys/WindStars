@@ -1,5 +1,6 @@
 import R from "@dimforge/rapier3d-compat";
 import * as THREE from 'three';
+export const fixtureThree = THREE;
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 type Result={name:string; worldOccluded:number; samples:number; meshHit:number; exceeded:number; maxError:number; center:number[]; dimensions:number[]; tris:number};
 const names=['bridge','ladder','pier','stairs','woodbridge'];
