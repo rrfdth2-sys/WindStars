@@ -13,7 +13,7 @@ const record={id:"loop-straight-west-108",kind:"brace",along:"z",at:[-122,-108],
 child.caveStudy.fittings.push(record);
 const westOnly=run(data);
 assert.equal(digest(westOnly),"2ecbe2b2bbd014944616d5330cc0df94db444a6e1cc9991a648b57dc483f89b8");
-const east={...record,id:"loop-straight-east-102",at:[-92,-102]};
+const east={...record,id:"loop-straight-east-102",span:4.34,at:[-92,-102]};
 child.caveStudy.fittings.push(east);
 const cooked=run(data), unmodified=structuredClone(cooked);
 for(const a of unmodified)if(a.caveStudy?.fittings)a.caveStudy.fittings=a.caveStudy.fittings.filter(f=>f.id!==east.id);
