@@ -2,6 +2,9 @@
 
 ## 最新跨会话交接 · 2026-12-13（优先于下文历史）
 
+### 重连后的 P2/P3 源码保全 · 2026-12-14（UTC+8）
+云执行端重连中断了两项隔离测试的原始回执入库；重连快照未找到最新工作目录，旧原始回执恢复 UNKNOWN。P2 [e992fac 护边源码](https://github.com/rrfdth2-sys/WindStars/blob/e992fac7a184f3bb2036044d9712c7dd789df8c/docs/E10B_BRIDGING_STAIR_JOIN.md)：断线前采用实际可见网格加已有静态结构角色，观察两组 14/14；默认攀爬护边的四条斜压路线失败；重连后源码语法过，真实回执需重新生成，正式准入仍 HOLD。P3 [779a76c 封闭干洞列源码](https://github.com/rrfdth2-sys/WindStars/blob/779a76c467e8a932a75527fbae2ec2e6e98a3118/docs/MOUNTAIN_P3_CLOSED_COLUMNS_LAB.md)：隔离原型不拦截浏览器响应；断线前观察生成 26 列/296 三角、两低振幅试片各走 97 步，原生楼层仍 L0，旧档复跑未保全 UNKNOWN。两线分别从 Git 恢复，不改正式地图、主线或 APK。
+
 ### P4 西矿轨平顺纵剖门禁 · 2026-12-14（UTC+8）
 [7767426 独立纵剖](https://github.com/rrfdth2-sys/WindStars/blob/77674263775af8a8e32e6a8af8f0a9d783aa8754/docs/G07_M01_SMOOTH_PROFILE.md)：平滑候选保留四锚、5m 平台及旧区域 ID；541 个点与解析复算最大坡 21.900%，整断面名义最薄隔岩 6.702m。给定非实测误差后仅 6.520m（高于 6.50m 约 2cm）、21.950%，扩大误差反例继续 HOLD；8 项静态测试通过。实际岩壳、自然地面、旧档和新通行 NOT RUN，西矿轨旧岩墙未动，不能作为开工凭据。
 
