@@ -1,0 +1,94 @@
+{
+  "schema": "windstars.region-window/1",
+  "scope": "control tests and real Rapier terrain lease, no gameplay or device claim",
+  "web": {
+    "files": 71,
+    "bytes": 19788199,
+    "sha256": "d46657c2c27b2fb2be70cc4b79c76b2496a7c77ee6f82432e613bef6e93b762a"
+  },
+  "results": [
+    "actual irregular perimeter / non-finite rejected",
+    "six invalid policies refused",
+    "dormant distant boot, camera threshold and map requests coalesced",
+    "hysteresis, modal and moving door retained, closed retirement and single re-entry",
+    "near and unknown-origin eager verification",
+    "delayed completion retired once after deadline fault; no retry or traversal",
+    "missing region during restore stops before save and stays failed",
+    "actual host Rapier: paired and overlapping neighbourhoods, duplicate/stale ownership, player chunk handoff, unchanged body",
+    "pre-existing scenery stone alone blocks F06a synthetic point; alternate point remains standable"
+  ],
+  "admission": "HOLD",
+  "android": "NOT RUN",
+  "terrain": {
+    "source": "unmodified host base surface, moving query window only",
+    "points": [
+      {
+        "center": "2,2",
+        "n": 9,
+        "colliders": 17,
+        "resident": 0,
+        "bodyStationary": true
+      },
+      {
+        "center": "2,2",
+        "n": 18,
+        "colliders": 26,
+        "resident": 9,
+        "bodyStationary": true
+      },
+      {
+        "center": "3,2",
+        "n": 18,
+        "colliders": 26,
+        "resident": 9,
+        "bodyStationary": true
+      },
+      {
+        "center": "3,2",
+        "n": 9,
+        "colliders": 17,
+        "resident": 0,
+        "bodyStationary": true
+      },
+      {
+        "center": "3,2",
+        "n": 9,
+        "colliders": 17,
+        "resident": 9,
+        "bodyStationary": true
+      }
+    ]
+  },
+  "stone": {
+    "source": "src/world/plots.json via src/world/scenery.ts: local blocker only",
+    "sha": "668bf91d20cbac07bb8be8f83ac0a1e66d007adf24ed2c02a142b152d8b793fe",
+    "point": [
+      82,
+      10.691493872841221,
+      68
+    ],
+    "control": [
+      82,
+      10.934817567861108,
+      72
+    ],
+    "blocker": [
+      81.59412,
+      68.71019,
+      0.7229040000000001,
+      9.764497713740175,
+      11.469329113740175
+    ],
+    "distance": 0.8179904709102624,
+    "combined": 1.0119040000000001,
+    "bare": {
+      "test": true,
+      "control": true
+    },
+    "obstructed": {
+      "test": false,
+      "control": true
+    }
+  },
+  "status": "PASS scoped"
+}

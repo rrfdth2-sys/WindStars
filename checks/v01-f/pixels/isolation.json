@@ -1,0 +1,47 @@
+{
+  "schema": "windstars.v01-f.isolation/1",
+  "scope": "Cold production Web inventories, no installation. All 71 files of each local render verified against their own manifest.",
+  "builds": [
+    {
+      "control": "private/unsigned-web.json",
+      "files": 71,
+      "bytes": 19784056,
+      "sha256": "1c01fa25581b085ee9084a058897e833a0dff2983677912c9c7759b506e044df"
+    },
+    {
+      "control": "proximity/web.json",
+      "files": 71,
+      "bytes": 19786921,
+      "sha256": "35526e15b6988bc9909eecd9dd70000a8b772c10759f853ce8dcef86de6f3ee8"
+    },
+    {
+      "control": "pixels/web.json",
+      "files": 71,
+      "bytes": 19788199,
+      "sha256": "d46657c2c27b2fb2be70cc4b79c76b2496a7c77ee6f82432e613bef6e93b762a"
+    }
+  ],
+  "admission": "HOLD",
+  "android": "NOT RUN",
+  "unchangedPrivate": {
+    "count": 38,
+    "bytes": 767702
+  },
+  "changedAgainstF06": [
+    {
+      "name": "assets/index-CSQX5gkr.js",
+      "bytes": 917759,
+      "sha256": "76553366c25b591a94c655acff3d6e5713f3593dafe8cd8bc821c11b3f878f4d"
+    },
+    {
+      "name": "assets/settlement-trial-CvFcL4ES.js",
+      "bytes": 52365,
+      "sha256": "a462119b97e2e7b8de71e6325236a9e2aeb59f1c87936bc8ea4db5371f1e6f25"
+    },
+    {
+      "name": "index.html",
+      "bytes": 8962,
+      "sha256": "476b52527e3eaf401b71ec6969f9699e7601a7deccf548042ff2227c265a30ac"
+    }
+  ]
+}

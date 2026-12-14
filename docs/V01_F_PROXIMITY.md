@@ -104,3 +104,21 @@ F06 38 项离线资源的读取应答在 167.5 ms 内返回；真实坐标 x88.2
 ```sh
 WS_F05_CONTROL="$F05_ROOT" WS_B24_ASSETS="$B24_ASSETS" node tests/v01-f-production.mjs n03 continuous r1
 ```
+
+## F08 · 两户共用图像，独立分支，不替换 F05
+
+仅 `feature/v01-f08-dwelling-pixels`，从 F07 `3fb4e2d` 分出。保持 B/G 文件、地形、碰撞、门和存档不动。先验两份 GLB 整体哈希；原 `Resources.gltf` 内按内嵌 PNG SHA-256、采样设置与图片语义在**同场景、仍挂接**的两户间复用 Three.Source。材质持有各自的 Texture；引用清零才关闭图像，拒绝全局 Three.Cache，缺少原生 ImageBitmap 时退回原加载器。仅在 near 实验开关内启用；回退到 F07 即取消此变化。
+
+- [逐文件校验](../checks/v01-f/pixels/isolation.json)：未开 near 的私有生产复建命中冻结 F05a 的 71 件指纹；原 near 对照命中 F06a。F08 仍 71 件，19,788,199 B，**多 1,278 B**，38 份 B/G 共 767,702 B 完全相同。资源正式准入 HOLD。
+- [独立加载器实测](../checks/v01-f/pixels/decoder.json)：两份原始民居 GLB 并行解码，11 个材质贴图引用不变。SwiftShader WebGL2 两个视角、先卸阁楼后剩余单层房两个视角，四组 RGBA 哈希逐组一致；渲染器登记纹理 11→7，单户仍 5，全部释放后 0。过期句柄、异场景隔离、原生解码中途撤销、单个解码失败、无 ImageBitmap 回退均验过。该夹具不是整局游戏或手机显存实测。
+- [原有窗口与 Rapier 借用测试](../checks/v01-f/pixels/lease.json)通过，未改物理或 F07 的松杆判据。F07 长路线仍 HOLD。Android、签发和覆盖升级 NOT RUN。
+
+复现用上文原有私有输入，各目次在独立输出目录运行。F06 对照使用其既有验收产物或 `3fb4e2d` 在独立工作树中相同命令的产物，清单必须等于 `35526e15…`。本次未将私有模型或构建缓存写进 Git。
+
+```sh
+node_modules/.bin/tsc --noEmit
+node tests/v01-f-private-closure.mjs
+node tools/creekwind-build.mjs --unsigned-private-near-test p08
+node tests/v01-f-residency.mjs p08
+node tests/v01-f-rustic-pixels.mjs
+```

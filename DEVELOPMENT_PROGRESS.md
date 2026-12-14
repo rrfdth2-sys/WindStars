@@ -524,3 +524,6 @@ or an Android benchmark. Old-map B24 geometry and storage untouched.
 
 ### V01-F07：一次自然触屏长路线验收
 - [原始及对照回执](docs/V01_F_PROXIMITY.md)：F06 实收 38 件，但精确松杆停点偏 0.838 m，长路线 HOLD；未走到接缝与村落，整档冷启 NOT RUN。相同旧草地条带软件帧时混合，不调升 F06，保留 F05 冻结分支；未签发。
+
+### V01-F08a：独立近区分支，民居内嵌图像共用
+- [源码与复验入口](docs/V01_F_PROXIMITY.md)：同场景同图复用，保留各自材质和卸载身份。独立双房 WebGL 实测纹理 11→7、四组逐像素读回哈希相同；F05a 清单不变。等待离线游戏根入口装卸与回程验收，F07 长路线及正式准入 HOLD。Android、签发 NOT RUN。

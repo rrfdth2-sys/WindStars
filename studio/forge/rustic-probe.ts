@@ -1,6 +1,7 @@
 // V01-B DEV only: an unregistered fixture, never exported in a content pack.
 import * as T from "three";
 import { Resources } from "../../src/assets";
+import { leaseRusticPixels } from "./rustic-pixels";
 import { check, hash } from "../../src/core/protocol";
 import type { Physics } from "../../src/physics";
 import type { Interaction } from "../../src/world/world";
@@ -73,6 +74,7 @@ export async function mountDwelling(
   check(row && !row.approved && await hash(lod)===row.lod0Sha && await hash(col)===row.colSha,
     "unreviewed V01-B asset");
   const resources=new Resources();
+  const pixels=__WS_NEAR_FIELD__ ? leaseRusticPixels(scene,resources.gltf) : undefined;
   // Private inline PNGs and fresh GLTF parses only (see provenance.json).
   // Capture only our own parts, not whatever a caller parents to the house later.
   const owned=new Set<T.BufferGeometry|T.Material|T.Texture>();
@@ -103,7 +105,8 @@ export async function mountDwelling(
     }
     if(colliders.length)phys.world.updateSceneQueries();
     for(const item of owned)item.dispose();
-    for(const image of images)image.close();
+    for(const image of images)if(!__WS_NEAR_FIELD__ || !pixels!.owns(image))image.close();
+    if(__WS_NEAR_FIELD__)pixels!.release();
     owned.clear();images.clear();
   }
   try {
