@@ -1,0 +1,78 @@
+{
+  "schema": "windstars.lab.forge-rail-adapter/1",
+  "status": "HOLD_NATIVE_FORGE",
+  "scope": "isolated-authoring-only",
+  "production": false,
+  "source": {
+    "ref": "406a2eb5440858c2ccae0b406e13193933b5d51a",
+    "id": "LAB_A",
+    "path": "checks/m01-transit-b/correction-overlay-v1.json"
+  },
+  "geometry": {
+    "foundationOrigin": [
+      0,
+      0,
+      0
+    ],
+    "forward": [
+      0,
+      0,
+      1
+    ],
+    "railheadOffset": [
+      0,
+      0.18,
+      0
+    ],
+    "laneCenters": [
+      -0.53,
+      0.53
+    ],
+    "railHalfWidth": 0.03
+  },
+  "naming": {
+    "pieceIds": [
+      "LAB_A_R01",
+      "LAB_A_R02",
+      "LAB_A_R03",
+      "LAB_A_R04",
+      "LAB_A_R05"
+    ],
+    "stationTags": [
+      "ST_LAB_A_WEST",
+      "ST_LAB_A_EAST"
+    ]
+  },
+  "bindings": {
+    "foundation": {
+      "forgeKind": null,
+      "labPrimitive": "Physics fixed cuboid; existing test deck"
+    },
+    "runningRail": {
+      "forgeKind": null,
+      "labPrimitive": "Physics fixed cuboid; existing test rails"
+    },
+    "sleepers": {
+      "forgeKind": null,
+      "labPrimitive": "Physics fixed cuboid; existing test sleepers"
+    },
+    "station": {
+      "forgeKind": null,
+      "labPrimitive": null
+    },
+    "braking": {
+      "forgeKind": null,
+      "labPrimitive": null
+    },
+    "buffer": {
+      "forgeKind": null,
+      "labPrimitive": "existing hazard bumper test only"
+    }
+  },
+  "verifiedHost": {
+    "ref": "2f1a61940c76976cadf43c87bdf6bb31b4f7b8d1",
+    "test": "tests/m01p-dynamic-straight.mjs",
+    "note": "Carries matching rail section dimensions. Separate 28m physical line, along +X; not a LAB_A mount or plan proof."
+  },
+  "exportable": false
+}
