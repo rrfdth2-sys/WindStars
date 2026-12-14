@@ -1,0 +1,607 @@
+{
+  "routes": {
+    "direct": [
+      [
+        -134,
+        -91
+      ],
+      [
+        -134,
+        -70
+      ]
+    ],
+    "west": [
+      [
+        -134,
+        -91
+      ],
+      [
+        -137,
+        -91
+      ],
+      [
+        -137,
+        -78
+      ],
+      [
+        -134,
+        -70
+      ]
+    ],
+    "east": [
+      [
+        -134,
+        -91
+      ],
+      [
+        -126,
+        -91
+      ],
+      [
+        -126,
+        -78
+      ],
+      [
+        -134,
+        -70
+      ]
+    ]
+  },
+  "totals": {
+    "direct": {
+      "localPlanM": 21,
+      "localSpatialM": 21.356888358025486,
+      "fullPlanM": 137,
+      "fullSpatialM": 138.81529747277537,
+      "localMaxGrade": 0.2190000000000496,
+      "profileHeightAtRejoin": -6.360250000000001,
+      "localPlanDeltaPct": 0,
+      "localSpatialDeltaPct": 0,
+      "fullPlanDeltaPct": 0,
+      "fullSpatialDeltaPct": 0
+    },
+    "west": {
+      "localPlanM": 24.544003745317532,
+      "localSpatialM": 24.889077014741225,
+      "fullPlanM": 140.54400374531753,
+      "fullSpatialM": 142.3474861294911,
+      "localMaxGrade": 0.21900000000009903,
+      "profileHeightAtRejoin": -6.360250000000001,
+      "localPlanDeltaPct": 16.876208311035867,
+      "localSpatialDeltaPct": 16.538873067566584,
+      "fullPlanDeltaPct": 2.586864047677029,
+      "fullSpatialDeltaPct": 2.544524069768661
+    },
+    "east": {
+      "localPlanM": 32.31370849898476,
+      "localSpatialM": 32.615852746818234,
+      "fullPlanM": 148.31370849898477,
+      "fullSpatialM": 150.07426186156812,
+      "localMaxGrade": 0.21900000000009903,
+      "profileHeightAtRejoin": -6.360250000000001,
+      "localPlanDeltaPct": 53.874802376117906,
+      "localSpatialDeltaPct": 52.71818721926247,
+      "fullPlanDeltaPct": 8.258181386120267,
+      "fullSpatialDeltaPct": 8.110751908305257
+    }
+  },
+  "sources": {
+    "profiles": "77674263775af8a8e32e6a8af8f0a9d783aa8754:checks/g07-v23/m01-smooth.json",
+    "b22Survey": "a214d1e9a85746a7a7d53c95d69a20241ae3db33:checks/g07-west/plus-z-wall-provenance.json",
+    "b22WestAndBaseGraph": "9e4ac28bb3abf0803aeecffa11f6caed86bb2380"
+  },
+  "anchors": {
+    "ore-line-west": [
+      -134,
+      -9.7,
+      -91,
+      "L-1"
+    ],
+    "miners-loop-sw": [
+      -122,
+      -9.7,
+      -91,
+      "L-1"
+    ],
+    "ore-line-east": [
+      -86,
+      -9.7,
+      -91,
+      "L-1"
+    ],
+    "vault-link-west": [
+      -134,
+      -26,
+      -200,
+      "L-2"
+    ]
+  },
+  "originalIDs": [
+    "windstars.base.network.ore-line",
+    "windstars.base.selenite"
+  ],
+  "m02": [
+    [
+      -122,
+      -9.7,
+      -91,
+      "L-1"
+    ],
+    [
+      -122,
+      -9.7,
+      -16,
+      "L-1"
+    ],
+    [
+      -180,
+      2,
+      -16,
+      "L-1"
+    ],
+    [
+      -180,
+      2,
+      44,
+      "L-1"
+    ]
+  ],
+  "originalGraph": [
+    {
+      "id": "prism-atrium",
+      "title": "折光大矿厅",
+      "kind": "tunnel",
+      "width": 18,
+      "height": 9.6,
+      "points": [
+        [
+          -116,
+          -9.7,
+          -91,
+          "L-1"
+        ],
+        [
+          -109,
+          -9.7,
+          -91,
+          "L-1"
+        ]
+      ]
+    },
+    {
+      "id": "ore-line",
+      "title": "辉晶东西矿轨",
+      "kind": "tunnel",
+      "width": 6,
+      "height": 5.8,
+      "points": [
+        [
+          -134,
+          -9.7,
+          -91,
+          "L-1"
+        ],
+        [
+          -86,
+          -9.7,
+          -91,
+          "L-1"
+        ]
+      ]
+    },
+    {
+      "id": "miners-loop",
+      "title": "巡矿环线",
+      "kind": "tunnel",
+      "width": 6,
+      "height": 5.4,
+      "points": [
+        [
+          -122,
+          -9.7,
+          -91,
+          "L-1"
+        ],
+        [
+          -122,
+          -9.7,
+          -113,
+          "L-1"
+        ],
+        [
+          -92,
+          -9.7,
+          -113,
+          "L-1"
+        ],
+        [
+          -92,
+          -9.7,
+          -91,
+          "L-1"
+        ]
+      ]
+    },
+    {
+      "id": "vault-link",
+      "title": "密殿东廊",
+      "kind": "tunnel",
+      "width": 6,
+      "height": 5.5,
+      "points": [
+        [
+          -134,
+          -26,
+          -200,
+          "L-2"
+        ],
+        [
+          -106,
+          -26,
+          -200,
+          "L-2"
+        ]
+      ]
+    }
+  ],
+  "final": [
+    [
+      -134,
+      10,
+      44,
+      "L-1"
+    ],
+    [
+      -136,
+      10,
+      44,
+      "L-1"
+    ]
+  ],
+  "phases": [
+    {
+      "z0": -91,
+      "z1": -86,
+      "floor0": -9.7,
+      "grade0": 0,
+      "grade1": 0
+    },
+    {
+      "z0": -86,
+      "z1": -84.5,
+      "floor0": -9.7,
+      "grade0": 0,
+      "grade1": 0.219
+    },
+    {
+      "z0": -84.5,
+      "z1": -17,
+      "floor0": -9.53575,
+      "grade0": 0.219,
+      "grade1": 0.219
+    },
+    {
+      "z0": -17,
+      "z1": -13,
+      "floor0": 5.2467500000000005,
+      "grade0": 0.219,
+      "grade1": 0.0747229437229437
+    },
+    {
+      "z0": -13,
+      "z1": 41.5,
+      "floor0": 5.834195887445888,
+      "grade0": 0.0747229437229437,
+      "grade1": 0.0747229437229437
+    },
+    {
+      "z0": 41.5,
+      "z1": 44,
+      "floor0": 9.90659632034632,
+      "grade0": 0.0747229437229437,
+      "grade1": 0
+    }
+  ],
+  "sectionEvidence": [
+    {
+      "x": -137,
+      "z": -88.5,
+      "floor": -9.7,
+      "roof": 10.7,
+      "stand": true,
+      "dry": true,
+      "region": "windstars.base.selenite"
+    },
+    {
+      "x": -137,
+      "z": -88,
+      "floor": -9.7,
+      "roof": 10.7,
+      "stand": true,
+      "dry": true,
+      "region": "windstars.base.selenite"
+    },
+    {
+      "x": -137,
+      "z": -87.5,
+      "floor": -9.7,
+      "roof": 10.7,
+      "stand": true,
+      "dry": true,
+      "region": "windstars.base.selenite"
+    },
+    {
+      "x": -137,
+      "z": -87,
+      "floor": -9.7,
+      "roof": 10.7,
+      "stand": true,
+      "dry": true,
+      "region": "windstars.base.selenite"
+    },
+    {
+      "x": -137,
+      "z": -86,
+      "floor": -9.7,
+      "roof": 10.7,
+      "stand": true,
+      "dry": true,
+      "region": "windstars.base.selenite"
+    },
+    {
+      "x": -137,
+      "z": -85,
+      "floor": -9.7,
+      "roof": 10.7,
+      "stand": true,
+      "dry": true,
+      "region": "windstars.base.selenite"
+    },
+    {
+      "x": -137,
+      "z": -82,
+      "floor": -9.7,
+      "roof": 10.7,
+      "stand": true,
+      "dry": true,
+      "region": "windstars.base.selenite"
+    },
+    {
+      "x": -137,
+      "z": -78,
+      "floor": -9.7,
+      "roof": 10.7,
+      "stand": true,
+      "dry": true,
+      "region": "windstars.base.selenite"
+    },
+    {
+      "x": -137,
+      "z": -74,
+      "floor": null,
+      "roof": null,
+      "stand": false,
+      "dry": true,
+      "region": "windstars.base.site.silver"
+    },
+    {
+      "x": -137,
+      "z": -70,
+      "floor": null,
+      "roof": null,
+      "stand": false,
+      "dry": true,
+      "region": "windstars.base.site.silver"
+    },
+    {
+      "x": -134,
+      "z": -88.5,
+      "floor": -9.7,
+      "roof": 5.8,
+      "stand": true,
+      "dry": true,
+      "region": "windstars.base.network.ore-line"
+    },
+    {
+      "x": -134,
+      "z": -88,
+      "floor": -9.7,
+      "roof": 5.8,
+      "stand": false,
+      "dry": true,
+      "region": "windstars.base.selenite"
+    },
+    {
+      "x": -134,
+      "z": -87.5,
+      "floor": -9.7,
+      "roof": 10.7,
+      "stand": false,
+      "dry": true,
+      "region": "windstars.base.selenite"
+    },
+    {
+      "x": -134,
+      "z": -87,
+      "floor": -9.7,
+      "roof": 10.7,
+      "stand": false,
+      "dry": true,
+      "region": "windstars.base.selenite"
+    },
+    {
+      "x": -134,
+      "z": -86,
+      "floor": -9.7,
+      "roof": 10.7,
+      "stand": false,
+      "dry": true,
+      "region": "windstars.base.selenite"
+    },
+    {
+      "x": -134,
+      "z": -85,
+      "floor": -9.7,
+      "roof": 10.7,
+      "stand": false,
+      "dry": true,
+      "region": "windstars.base.selenite"
+    },
+    {
+      "x": -134,
+      "z": -82,
+      "floor": -9.7,
+      "roof": 10.7,
+      "stand": false,
+      "dry": true,
+      "region": "windstars.base.selenite"
+    },
+    {
+      "x": -134,
+      "z": -78,
+      "floor": null,
+      "roof": null,
+      "stand": false,
+      "dry": true,
+      "region": "windstars.base.site.silver"
+    },
+    {
+      "x": -134,
+      "z": -74,
+      "floor": null,
+      "roof": null,
+      "stand": false,
+      "dry": true,
+      "region": "windstars.base.site.silver"
+    },
+    {
+      "x": -134,
+      "z": -70,
+      "floor": null,
+      "roof": null,
+      "stand": false,
+      "dry": true,
+      "region": "windstars.base.site.silver"
+    },
+    {
+      "x": -131,
+      "z": -88.5,
+      "floor": -9.08,
+      "roof": 0.085,
+      "stand": false,
+      "dry": true,
+      "region": "windstars.base.network.ore-line"
+    },
+    {
+      "x": -131,
+      "z": -88,
+      "floor": -9.4514,
+      "roof": 1.4052,
+      "stand": false,
+      "dry": true,
+      "region": "windstars.base.site.silver"
+    },
+    {
+      "x": -131,
+      "z": -87.5,
+      "floor": null,
+      "roof": null,
+      "stand": false,
+      "dry": true,
+      "region": "windstars.base.site.silver"
+    },
+    {
+      "x": -131,
+      "z": -87,
+      "floor": null,
+      "roof": null,
+      "stand": false,
+      "dry": true,
+      "region": "windstars.base.site.silver"
+    },
+    {
+      "x": -131,
+      "z": -86,
+      "floor": null,
+      "roof": null,
+      "stand": false,
+      "dry": true,
+      "region": "windstars.base.site.silver"
+    },
+    {
+      "x": -131,
+      "z": -85,
+      "floor": null,
+      "roof": null,
+      "stand": false,
+      "dry": true,
+      "region": "windstars.base.site.silver"
+    },
+    {
+      "x": -131,
+      "z": -82,
+      "floor": null,
+      "roof": null,
+      "stand": false,
+      "dry": true,
+      "region": "windstars.base.site.silver"
+    },
+    {
+      "x": -131,
+      "z": -78,
+      "floor": null,
+      "roof": null,
+      "stand": false,
+      "dry": true,
+      "region": "windstars.base.site.silver"
+    },
+    {
+      "x": -131,
+      "z": -74,
+      "floor": null,
+      "roof": null,
+      "stand": false,
+      "dry": true,
+      "region": "windstars.base.site.silver"
+    },
+    {
+      "x": -131,
+      "z": -70,
+      "floor": null,
+      "roof": null,
+      "stand": false,
+      "dry": true,
+      "region": "windstars.base.site.silver"
+    }
+  ],
+  "northExistingControl": {
+    "minZ": -101.4688720703125,
+    "finish": {
+      "layer": "L-1",
+      "name": "沉钟遗迹",
+      "xyz": [
+        -134.316,
+        -9.688,
+        -101.716
+      ],
+      "anim": "brake",
+      "aboard": -1,
+      "swimming": false,
+      "ground": true,
+      "frames": 326,
+      "swimFrames": 0,
+      "minY": -9.69,
+      "layers": [
+        "L-1"
+      ]
+    }
+  },
+  "status": {
+    "comparison": "concept + reused original evidence only",
+    "newBrowser": "NOT RUN",
+    "eastStubContact": "UNKNOWN",
+    "westDryExitAtSameEnd": "NOT PROVEN",
+    "physicalJoin": "HOLD",
+    "railFit": "NOT RUN"
+  }
+}
