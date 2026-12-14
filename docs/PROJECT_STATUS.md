@@ -2,6 +2,9 @@
 
 ## 最新跨会话交接 · 2026-12-13（优先于下文历史）
 
+### 西支首榀抬梁整跨贴岩原生实测通过 · 2026-12-14 UTC+8
+独立 [36dd82e 回执](https://github.com/rrfdth2-sys/WindStars/blob/36dd82efe5a3374119e8d5c950863e08bdb25bef/checks/miners-loop/west-raised-native-pass.json)，源码 `070daff84414500d643f378e2a8435bece7f499d`。原主梁设计与已准入铜条承托射线冲突（实际加载 FAIL）；改为保留原料架、新梁沿轴错开 0.79m、提高样点分辨率，不改陈设、不降旧校验。实际 Chromium/Rapier 贴岩跨 4.99m/68站，顶拟合最大误差29.7mm，最低净高3.767m，厚0.356m；1760样点、其中1589旧落脚、24路线、旧存档标记和宿主标识不变。仅西支一榀通过新样式，其余三榀还是对照支护、未把六点视作已施工。继续用已有 Forge 与矿道合同先从53断面筛出的六点中选一个验真实加密。联合候选仍 `9f32f9c`，未纳入该木架实验、未建APK、Android NOT RUN。
+
 ### 19:32 联合生产回执与巡矿加密复核 · 2026-12-14 UTC+8
 [精确联合生产回执](https://github.com/rrfdth2-sys/WindStars/blob/c7bb439cbc78a785831b2ebcea3c1c41e398ad40/checks/b23-feedback/joint-water-controls-production.json) 复核 `9f32f9c7f71ad661cac8a64403fdf3426cf46636`，实际浏览器生产入口、触屏潜水/稳深和飞行下落斩通过，未构建 APK。密度 [53 个原地图断面，6 个待试装](https://github.com/rrfdth2-sys/WindStars/blob/6bac142d9f35c07f7cc5ca72fa9a7143f32a162c/checks/miners-loop/density-screen.json)，排除转弯/岔口/已近邻等；无新增实际通行或存档测试。[整跨大垫木对照 HOLD](https://github.com/rrfdth2-sys/WindStars/blob/c027532ffaa5dc7d28e9763ac5ee2ccc18704353/checks/miners-loop/contour-wide-bearing-hold.json)：回归未退，但原横梁至岩顶最大约 2.10m，实景形体不合格。续做西支一榀随岩顶近恒厚的上移主梁与立柱/膝撑实接，过实景、净空、实体碰撞后才加密。保留两点承托的可逆对照，不合入任一旧造型。
 
