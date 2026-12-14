@@ -2,6 +2,11 @@
 
 ## 最新跨会话交接 · 2026-12-13（优先于下文历史）
 
+### M01-M 实体换向杆 + 有向返程授权，组合试车复原中 · 2026-12-14（UTC+8）
+- [5ea37dc 真实换向杆](https://github.com/rrfdth2-sys/WindStars/blob/5ea37dc1bfcd61cd4f24290493d142a367a7fae3/docs/M01M_PHYSICAL_GEAR_BENCH.md)：原 280kg P 测试轨用 Rapier 铰链和碰撞，到挡按实际姿态/端点读数而非动画；实证停稳满 12 步才发拨杆请求；实物卡阻有碰撞、到不了挡、超时锁停，无牵引授权。未验证动力/制动杆实体或往返。
+- [6be9eaa 独立 41/41](https://github.com/rrfdth2-sys/WindStars/blob/6be9eaaae470f94d447a6df3459db725b556294b/checks/m01-rail/m01m-a-signed-41-independent.json)：精确 A v3 补丁在原包上复跑，真挡位证明、前进授权原子撤销、反向有独立硬端、停稳连续 12 步，若步幅或停车余量不够必须锁停。纯 Node 不能替代往返。
+- 云执行一度离线且恢复到旧快照，候选分支及所有原件哈希可恢复；已从私有 Library 取回原 A 精确 ZIP，不重新设计。保持同一 280kg 已验轨和原停车公差，冷重拉 exact v3 与实体换向试验后继续联跑。启动尚未完成则往返 NOT RUN，不把环境故障记成物理失败。B2 保持 HOLD，A2 只读观测不参与力。正式地图/存档/APK 不变。
+
 ### M01-M 机械到位门禁、A2 力所有权、B2 接缝实测 · 2026-12-14（UTC+8）
 - [机械门禁 3659b13](https://github.com/rrfdth2-sys/WindStars/blob/3659b13b1fb8695ded171303f408b1710322a63a/docs/M01M_MECHANICAL_INTERLOCK.md)：模拟拨杆原型，手动/自动同请求入口；≤.001 m/s 且站位连续 ≥12 步，机械挡位连续另验 3 步，且当步必须有同方向同轨授权，不合条件不牵引。11 步不放行、障碍/卡住等负验收有记录。下一批在现有 Rapier 样段验证可见实际杆件和挡位指示，并等隔离反向签发实现，**未实际往返**。
 - [A2 三补丁联合 22/22](https://github.com/rrfdth2-sys/WindStars/blob/3e69e2925001a12b0254e66057d5b1856cf58248/checks/m01-rail/a2-config-track-ownership-combined.json)：真实 P 余速读数约1.266m/s可使旧 A2 挂平台状态错误报停；补丁将无有效物理、平台、脱轨和异常切面保持非停稳且不给授权。真实轮轨占主模式只读，不盖掉 P 的质量、力、力矩、碰撞、弹簧或挡块；虚拟约束保留为独占纯实验。仅核心 TypeScript PASS，缺 MotionModel 的全 A2 和真实力联试 NOT RUN。
