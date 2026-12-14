@@ -1,5 +1,6 @@
 // A real DEV trial: fixed-physics keyboard route, actual touch interactions, fresh game reads.
 // Never call warp, switch map, set position/velocity or move a collider from the driver.
+import { auditGrowth } from "./v01b-growth.mjs";
 import { withBrowser } from "./browser.mjs";
 import { pilot } from "./network-controls.mjs";
 import { loadForge } from "../tools/forge-loader.mjs";
@@ -230,6 +231,12 @@ async function boot(page, snapshot = null) {
       water: queryWater(),
       homes: homes.map(({ key, probe, plot }) => {
         const entry = probe.toWorld(probe.entry);
+        if (
+          !Object.isFrozen(probe.colliders) ||
+          probe.colliders.length !== 38 ||
+          probe.colliders.some((c) => phys.world.getCollider(c.handle) !== c)
+        )
+          throw Error("missing bound collider");
         if (scene.getObjectByName(probe.root.name) !== probe.root)
           throw Error("mesh missing");
         const toLine = (dist) =>
@@ -391,7 +398,17 @@ try {
         tris: debug.renderer.info.render.triangles,
         frame: debug.renderer.info.render.frame,
       }));
-      result.shots[label] = { sha256: sha(b), ...stats };
+      const vegetation = await page.evaluate(async (label) => {
+        const { inspectMeadow } = await import("/studio/forge/rustic-lots.ts");
+        return inspectMeadow(debug.world).find((r) =>
+          label.startsWith(r.id + "-"),
+        ).tiles;
+      }, label);
+      result.shots[label] = { sha256: sha(b), ...stats, vegetation };
+      assert(
+        vegetation.some((t) => t.removed > 0),
+        "home has no applied meadow mask",
+      );
     };
     const follow = async (points) => {
       await page.evaluate((points) => {
@@ -568,6 +585,8 @@ try {
     } finally {
       await trace();
     }
+    result.growth = await auditGrowth(page);
+    publish();
     for (const [id, snapshot] of allSaves) {
       const cold = await context.newPage();
       const errs = [];

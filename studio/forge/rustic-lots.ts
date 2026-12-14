@@ -8,6 +8,8 @@ import {
   exteriorDistricts,
   districtAt,
 } from "../../src/cartography/active";
+import { reserveMeadow } from "../../src/nature";
+import { porchMask } from "./rustic-clearance";
 import { height } from "../../src/land";
 import { mountDwelling, dwellings } from "./rustic-probe";
 import seats from "./rustic-seats.json";
@@ -17,6 +19,18 @@ type Probe = Awaited<ReturnType<typeof mountDwelling>>;
 type Unit = { plot: Plot; probe: Probe; key: string; stopM: number };
 const live = new WeakMap<WorldCore, readonly Unit[]>();
 export const homesOf = (world: WorldCore) => live.get(world);
+type Patch = ReturnType<typeof reserveMeadow>;
+const overlays = new WeakMap<
+  WorldCore,
+  {
+    inspect: () => { id: string; tiles: ReturnType<Patch["inspect"]> }[];
+    release: () => void;
+  }
+>();
+export const inspectMeadow = (world: WorldCore) =>
+  overlays.get(world)?.inspect();
+export const unmountRusticLots = (world: WorldCore) =>
+  overlays.get(world)?.release();
 const B24 = "928ce5750be753d9886bc13ffe125608511c950004550ea55b5514970ea1b080";
 
 export async function verifyGround(base: unknown[], extension: unknown[]) {
@@ -55,6 +69,7 @@ export async function mountRusticLots(
   const subset = trialSettings.districts.filter((d) => !d.exterior);
   await verifyGround(subset, exteriorDistricts);
   const mounted: Unit[] = [];
+  const masks: { id: string; handle: Patch }[] = [];
   const old = {
     tick: world.tick,
     inside: world.inside,
@@ -125,7 +140,14 @@ export async function mountRusticLots(
       );
       probe.root.name = "dev.lot." + plot.id;
     }
+    for (const unit of mounted) {
+      masks.push({
+        id: unit.plot.id,
+        handle: reserveMeadow(scene, porchMask(unit, phys.capsule.radius())),
+      });
+    }
   } catch (e) {
+    for (const { handle } of masks) handle.release();
     for (const { probe } of mounted) probe.release();
     throw e;
   }
@@ -147,9 +169,18 @@ export async function mountRusticLots(
     return undefined;
   };
   live.set(world, mounted);
-  return () => {
-    if (!live.delete(world)) return;
+  const release = () => {
+    if (!live.has(world)) return;
+    for (const { handle } of masks) handle.release();
+    overlays.delete(world);
+    live.delete(world);
     Object.assign(world, old);
     for (const { probe } of mounted) probe.release();
   };
+  overlays.set(world, {
+    release,
+    inspect: () =>
+      masks.map(({ id, handle }) => ({ id, tiles: handle.inspect() })),
+  });
+  return release;
 }

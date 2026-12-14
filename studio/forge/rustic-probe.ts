@@ -183,6 +183,7 @@ export async function mountDwelling(
     });
   }
   return {id,root,tick,interaction,inside,toLocal,toWorld,release,fit,anchors:a,
+    colliders:Object.freeze([...colliders]),
     entry:new T.Vector3((lo.x+hi.x)/2,a.floor_y,hinge.z),
     state:()=>({
       phase,goal,toggles,openingBlocked,closedGuard,colliders:colliders.length,
