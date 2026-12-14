@@ -1,3 +1,4 @@
+import { sameHead } from "./m01d-head-contact.mjs";
 // Stop-only, unpowered impact. No drive controller, brake, seat, joint,
 // pose correction or inferred route grant. Adapt existing M01-P dimensions
 // from longitudinal X to +Z. Reuse three visible rail/sleeper spans of the
@@ -127,9 +128,12 @@ function track(
   origin,
   defaultFriction,
   continuous,
+  solid,
+  swap,
 ) {
   const headsBySide = [[], []];
   const faultGate = [];
+  const proofs = [];
   const r = source.meta.rail_spec;
   const rails = [],
     sleepers = [],
@@ -199,12 +203,22 @@ function track(
         );
         sets[side < 0 ? 2 : side].push(...tri);
       }
-      sets.forEach((idx, i) => {
+      for (const i of swap ? [1, 0, 2] : [0, 1, 2]) {
+        const idx = sets[i];
         if (!idx.length) throw Error("missing independent iron component");
-        (i < 2 ? heads : fronts).push(
-          w.createCollider(C.trimesh(positions, new Uint32Array(idx)), base),
-        );
-      });
+        if (i < 2 && solid) {
+          const { desc, evidence } = sameHead(positions, idx);
+          proofs[i] = evidence;
+          heads[i] = w.createCollider(desc, base);
+        } else {
+          const col = w.createCollider(
+            C.trimesh(positions, new Uint32Array(idx)),
+            base,
+          );
+          if (i < 2) heads[i] = col;
+          else fronts.push(col);
+        }
+      }
     }
   }
   if (continuous) {
@@ -241,7 +255,7 @@ function track(
     captured.size !== 2
   )
     throw Error("incomplete fixed assembly");
-  return { rails, sleepers, beams, heads, fronts, faultGate };
+  return { rails, sleepers, beams, heads, fronts, faultGate, proofs };
 }
 
 function impulse(w, a, b) {
@@ -264,6 +278,9 @@ export function coastToStop({
   extra = 0,
   defaultFriction = false,
   continuous = false,
+  solid = false,
+  swap = false,
+  pgs = null,
 }) {
   const r = source.meta.rail_spec;
   const host = new Physics(),
@@ -273,9 +290,16 @@ export function coastToStop({
   group.add(view);
   scene.add(group);
   try {
+    // Isolated copy only. Compare contact convergence without moving the
+    // body, modifying its forces, changing dt or tuning the running game.
+    if (pgs != null) {
+      if (![2, 4, 8].includes(pgs)) throw Error("unexpected PGS probe");
+      w.numInternalPgsIterations = pgs;
+      if (w.numInternalPgsIterations !== pgs) throw Error("PGS unavailable");
+    }
     host.stream(origin);
     if (Math.abs(w.timestep - step) > 1e-6) throw Error("wrong dt");
-    const { rails, sleepers, beams, heads, fronts, faultGate } = track(
+    const { rails, sleepers, beams, heads, fronts, faultGate, proofs } = track(
       w,
       source,
       visual,
@@ -285,6 +309,8 @@ export function coastToStop({
       origin,
       defaultFriction,
       continuous,
+      solid,
+      swap,
     );
     const start = origin.clone().add(V(0, 0.805, -2));
     const { body, treads, flanges, hull, cargo } = witness(w, r, start, view);
@@ -428,9 +454,14 @@ export function coastToStop({
       kind: "unpowered free-axis bench, no driver or motor",
       massKg: round(body.mass()),
       extraSolverIterations: extra,
+      pgs: w.numInternalPgsIterations,
+      outer: w.numSolverIterations,
       muRail: rails[0].friction(),
       rails: rails.length,
       faultGate,
+      solid,
+      swap,
+      proofs,
       lossSamples,
       dt: step,
       settleSteps: 80,

@@ -208,7 +208,7 @@ const compact = (row) => ({
   omega: +row.omega.toFixed(5),
 });
 
-export async function commissioning(fixtures) {
+export async function commissioning(fixtures, contactMatrix = false) {
   const { scene, renderer, camera, p, phys } = debug;
   const before = JSON.stringify([
     localStorage,
@@ -486,6 +486,18 @@ export async function commissioning(fixtures) {
     {},
     { extra: 4 },
     { continuous: true, extra: 4 },
+    ...(contactMatrix
+      ? [
+          { continuous: true, swap: true },
+          { continuous: true, solid: true },
+          { continuous: true, solid: true, swap: true },
+          { continuous: true, solid: true, extra: 4 },
+          { continuous: true, solid: true, swap: true, extra: 4 },
+          ...[2, 4, 8].flatMap((pgs) =>
+            [false, true].map((swap) => ({ continuous: true, pgs, swap })),
+          ),
+        ]
+      : []),
   ].map((options) => coastToStop({ ...coastFixture, ...options }));
   result.coast = coastToStop({
     ...coastFixture,

@@ -5,6 +5,7 @@ import { join } from "node:path";
 import assert from "node:assert/strict";
 import { withBrowser, manual, ready } from "./browser.mjs";
 const [zip, out] = process.argv.slice(2);
+const contactMatrix = process.env.M01D_CONTACT_MATRIX === "1";
 assert.ok(
   zip && out,
   "supply approved source ZIP and private output directory",
@@ -29,10 +30,13 @@ await withBrowser(async (page, context, baseURL, browser) => {
   await manual(page);
   await page.goto("/");
   await ready(page);
-  const { result, frames } = await page.evaluate(async (f) => {
-    const { commissioning } = await import("/tests/m01d-station-rig.mjs");
-    return commissioning(f);
-  }, fixtures);
+  const { result, frames } = await page.evaluate(
+    async ({ f, contactMatrix }) => {
+      const { commissioning } = await import("/tests/m01d-station-rig.mjs");
+      return commissioning(f, contactMatrix);
+    },
+    { f: fixtures, contactMatrix },
+  );
   const hashes = {};
   for (const [name, png] of frames) {
     const bytes = Buffer.from(png.split(",")[1], "base64");
@@ -60,6 +64,50 @@ await withBrowser(async (page, context, baseURL, browser) => {
     join(out, "station.json"),
     JSON.stringify(report, null, 2) + "\n",
   );
+  if (contactMatrix) {
+    const probe = headOrder(report);
+    writeFileSync(
+      join(out, "head-order.json"),
+      JSON.stringify(probe, null, 2) + "\n",
+    );
+    assert.equal(probe.rows.length, 13);
+    assert.equal(probe.controlProof?.length, 2);
+    for (const row of result.controls.filter((c) => c.solid)) {
+      assert.equal(row.proofs.length, 2);
+      for (const x of row.proofs)
+        assert.deepEqual(x.negative, ["OPEN_HEAD", "NON_CONVEX_HEAD"]);
+    }
+    for (const shape of ["trimesh", "sameConvex"]) {
+      const pair = probe.rows.filter(
+        (row) => row.shape === shape && row.pgs === 1 && row.extra === 0,
+      );
+      assert.deepEqual(
+        pair.map((r) => r.firstSide),
+        ["-X", "+X"],
+      );
+      assert.ok(
+        pair.every(
+          (r) =>
+            r.loss === 0 &&
+            r.contact?.flangeBeforeNs === 0 &&
+            r.headNs.every((n) => n > 0),
+        ),
+      );
+      const [a, b] = pair.map((r) => r.headNs[0] - r.headNs[1]);
+      // This is a negative reproduction test, not an admission test.
+      assert.ok(
+        a * b < 0 && pair.every((r) => r.screen === "HOLD"),
+        "impact order sensitivity changed; re-audit both heads",
+      );
+    }
+    console.log(
+      JSON.stringify({
+        matrixRows: probe.rows.length,
+        held: probe.rows.filter((r) => r.screen === "HOLD").length,
+        admission: probe.admission,
+      }),
+    );
+  }
   for (const phase of result.phases) {
     const { end, raw, observed, settledAt } = phase;
     assert.deepEqual(raw.lever.contacts, [false, false]);
@@ -158,3 +206,67 @@ await withBrowser(async (page, context, baseURL, browser) => {
     }),
   );
 });
+
+function headOrder(report) {
+  const rows = [report.coast, ...report.controls.slice(3)].map((v) => {
+    const [x, y] = v.headNs,
+      total = x + y;
+    const balance = total > 0 ? +(Math.abs(x - y) / total).toFixed(6) : null;
+    const loss = v.lostBefore.concat(v.lostAfter).reduce((a, b) => a + b, 0);
+    const hit = v.contact;
+    const oldGate =
+      v.massKg === 280 &&
+      v.occupiedTicks === 480 &&
+      v.rails === 2 &&
+      v.sleeperNs + v.strutNs + v.beamNs + v.unknownContactNs === 0 &&
+      Math.abs(v.launchMps - 0.3) < 0.001 &&
+      loss === 0 &&
+      x > 0 &&
+      y > 0 &&
+      hit &&
+      Math.abs(hit.hullNoseM - 0.7) < 0.01 &&
+      Math.abs(hit.speedBeforeMps - 0.3) < 0.005 &&
+      Math.abs(hit.speedAfterMps) < 0.02 &&
+      Math.abs(v.finalVelMps[2]) < 0.02 &&
+      v.verticalRangeM < 0.002 &&
+      v.supportNs.every((n) => n > 0) &&
+      v.peakTreadOffsetMm.every((n) => n < 30);
+    return {
+      shape: v.solid ? "sameConvex" : "trimesh",
+      firstSide: v.swap ? "+X" : "-X",
+      outer: v.outer,
+      extra: v.extraSolverIterations,
+      pgs: v.pgs,
+      headNs: v.headNs,
+      balance,
+      loss,
+      runoutMm: +(v.runoutM * 1000).toFixed(3),
+      peakTreadMm: Math.max(...v.peakTreadOffsetMm),
+      flangeNs: v.railFlangeNs,
+      contact: hit,
+      worldStepMs: v.worldStepMs,
+      screen:
+        oldGate && balance <= 0.05 && v.runoutM <= 0.002 && v.railFlangeNs === 0
+          ? "PASS"
+          : "HOLD",
+    };
+  });
+  return {
+    scope:
+      "same 280kg fixture / two independent heads / isolated contact sensitivity only",
+    archive: report.archive,
+    fixture: report.assets.buffer_stop,
+    rapier: report.rapier,
+    browser: report.browser,
+    frameHash: report.frames.coastContact,
+    dt: report.coast.dt,
+    settleSteps: report.coast.settleSteps,
+    coastSteps: report.coast.coastSteps,
+    criteria:
+      "v3 impulse and support checks plus |L-R|/(L+R)<=5%, no flange impulse, peak body offset<=2mm; experimental, no release",
+    controlProof: report.controls.find((c) => c.solid)?.proofs,
+    rows,
+    admission: "HOLD",
+    device: "NOT RUN",
+  };
+}

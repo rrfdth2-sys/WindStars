@@ -1,0 +1,441 @@
+{
+  "scope": "same 280kg fixture / two independent heads / isolated contact sensitivity only",
+  "archive": "a0aee5d675fba0cb5e4221d04c0265ba2a4dd01cdf8ee4a48e1952de94586bac",
+  "fixture": {
+    "id": "m01d_station_v3_buffer_stop_979d2d556968565b",
+    "col": "38f416ad02e3182e01c35063ed3bc46edbb51857eaa2f6218a7ae97b59f5d1ec",
+    "visual": "0c1d614b9adc241088ce2440e2c37753ebc855944693be82368a67aa7d22d546"
+  },
+  "rapier": "0.17.3",
+  "browser": "158.0.8127.0",
+  "frameHash": "dd3d942a57bc5f1ef24aa8c8096bc1968e45f084efa5da4aaaa3d20c64ca00ce",
+  "dt": 0.016666666666666666,
+  "settleSteps": 80,
+  "coastSteps": 480,
+  "criteria": "v3 impulse and support checks plus |L-R|/(L+R)<=5%, no flange impulse, peak body offset<=2mm; experimental, no release",
+  "controlProof": [
+    {
+      "vertices": 26,
+      "triangles": 48,
+      "negative": [
+        "OPEN_HEAD",
+        "NON_CONVEX_HEAD"
+      ]
+    },
+    {
+      "vertices": 26,
+      "triangles": 48,
+      "negative": [
+        "OPEN_HEAD",
+        "NON_CONVEX_HEAD"
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "shape": "trimesh",
+      "firstSide": "-X",
+      "outer": 4,
+      "extra": 0,
+      "pgs": 1,
+      "headNs": [
+        59.825513,
+        25.654961
+      ],
+      "balance": 0.399747,
+      "loss": 0,
+      "runoutMm": 23.838,
+      "peakTreadMm": 24.035645,
+      "flangeNs": 5.919229,
+      "contact": {
+        "step": 301,
+        "hullNoseM": 0.701277,
+        "zTravelM": 1.501328,
+        "speedBeforeMps": 0.3,
+        "speedAfterMps": -0.005288,
+        "maxBeforeLateralMm": 0.003815,
+        "maxBeforeAngleRad": 0.000004,
+        "flangeBeforeNs": 0
+      },
+      "worldStepMs": {
+        "median": 0.1,
+        "p95": 0.2
+      },
+      "screen": "HOLD"
+    },
+    {
+      "shape": "trimesh",
+      "firstSide": "-X",
+      "outer": 4,
+      "extra": 4,
+      "pgs": 1,
+      "headNs": [
+        59.199279,
+        26.297612
+      ],
+      "balance": 0.384829,
+      "loss": 0,
+      "runoutMm": 24.117,
+      "peakTreadMm": 24.251709,
+      "flangeNs": 3.913086,
+      "contact": {
+        "step": 301,
+        "hullNoseM": 0.701329,
+        "zTravelM": 1.501373,
+        "speedBeforeMps": 0.300013,
+        "speedAfterMps": -0.005333,
+        "maxBeforeLateralMm": 0,
+        "maxBeforeAngleRad": 0.000007,
+        "flangeBeforeNs": 0
+      },
+      "worldStepMs": {
+        "median": 0.1,
+        "p95": 0.2
+      },
+      "screen": "HOLD"
+    },
+    {
+      "shape": "trimesh",
+      "firstSide": "+X",
+      "outer": 4,
+      "extra": 0,
+      "pgs": 1,
+      "headNs": [
+        31.561445,
+        54.755618
+      ],
+      "balance": 0.268709,
+      "loss": 0,
+      "runoutMm": 24.017,
+      "peakTreadMm": 24.030914,
+      "flangeNs": 5.132887,
+      "contact": {
+        "step": 301,
+        "hullNoseM": 0.70123,
+        "zTravelM": 1.501282,
+        "speedBeforeMps": 0.3,
+        "speedAfterMps": -0.008276,
+        "maxBeforeLateralMm": 0.003815,
+        "maxBeforeAngleRad": 0.000004,
+        "flangeBeforeNs": 0
+      },
+      "worldStepMs": {
+        "median": 0.1,
+        "p95": 0.2
+      },
+      "screen": "HOLD"
+    },
+    {
+      "shape": "sameConvex",
+      "firstSide": "-X",
+      "outer": 4,
+      "extra": 0,
+      "pgs": 1,
+      "headNs": [
+        52.637864,
+        33.73405
+      ],
+      "balance": 0.218865,
+      "loss": 0,
+      "runoutMm": 23.949,
+      "peakTreadMm": 24.003754,
+      "flangeNs": 7.762383,
+      "contact": {
+        "step": 301,
+        "hullNoseM": 0.701252,
+        "zTravelM": 1.501312,
+        "speedBeforeMps": 0.3,
+        "speedAfterMps": -0.007719,
+        "maxBeforeLateralMm": 0.003815,
+        "maxBeforeAngleRad": 0.000004,
+        "flangeBeforeNs": 0
+      },
+      "worldStepMs": {
+        "median": 0.1,
+        "p95": 0.2
+      },
+      "screen": "HOLD"
+    },
+    {
+      "shape": "sameConvex",
+      "firstSide": "+X",
+      "outer": 4,
+      "extra": 0,
+      "pgs": 1,
+      "headNs": [
+        24.317965,
+        60.909128
+      ],
+      "balance": 0.429337,
+      "loss": 0,
+      "runoutMm": 23.949,
+      "peakTreadMm": 24.011841,
+      "flangeNs": 6.659798,
+      "contact": {
+        "step": 301,
+        "hullNoseM": 0.701356,
+        "zTravelM": 1.501411,
+        "speedBeforeMps": 0.3,
+        "speedAfterMps": -0.003984,
+        "maxBeforeLateralMm": 0.003815,
+        "maxBeforeAngleRad": 0.000004,
+        "flangeBeforeNs": 0
+      },
+      "worldStepMs": {
+        "median": 0.1,
+        "p95": 0.2
+      },
+      "screen": "HOLD"
+    },
+    {
+      "shape": "sameConvex",
+      "firstSide": "-X",
+      "outer": 4,
+      "extra": 4,
+      "pgs": 1,
+      "headNs": [
+        52.216322,
+        33.798456
+      ],
+      "balance": 0.214124,
+      "loss": 0,
+      "runoutMm": 24.197,
+      "peakTreadMm": 24.394226,
+      "flangeNs": 14.394826,
+      "contact": {
+        "step": 301,
+        "hullNoseM": 0.701299,
+        "zTravelM": 1.50135,
+        "speedBeforeMps": 0.300013,
+        "speedAfterMps": -0.007113,
+        "maxBeforeLateralMm": 0,
+        "maxBeforeAngleRad": 0.000007,
+        "flangeBeforeNs": 0
+      },
+      "worldStepMs": {
+        "median": 0.1,
+        "p95": 0.3
+      },
+      "screen": "HOLD"
+    },
+    {
+      "shape": "sameConvex",
+      "firstSide": "+X",
+      "outer": 4,
+      "extra": 4,
+      "pgs": 1,
+      "headNs": [
+        25.43637,
+        59.689609
+      ],
+      "balance": 0.402383,
+      "loss": 0,
+      "runoutMm": 23.983,
+      "peakTreadMm": 24.08432,
+      "flangeNs": 4.766519,
+      "contact": {
+        "step": 301,
+        "hullNoseM": 0.70137,
+        "zTravelM": 1.501419,
+        "speedBeforeMps": 0.300013,
+        "speedAfterMps": -0.003982,
+        "maxBeforeLateralMm": 0,
+        "maxBeforeAngleRad": 0.000007,
+        "flangeBeforeNs": 0
+      },
+      "worldStepMs": {
+        "median": 0.1,
+        "p95": 0.2
+      },
+      "screen": "HOLD"
+    },
+    {
+      "shape": "trimesh",
+      "firstSide": "-X",
+      "outer": 4,
+      "extra": 0,
+      "pgs": 2,
+      "headNs": [
+        58.836037,
+        26.860224
+      ],
+      "balance": 0.37313,
+      "loss": 0,
+      "runoutMm": 24.113,
+      "peakTreadMm": 24.226379,
+      "flangeNs": 4.731263,
+      "contact": {
+        "step": 301,
+        "hullNoseM": 0.701334,
+        "zTravelM": 1.501335,
+        "speedBeforeMps": 0.3,
+        "speedAfterMps": -0.006059,
+        "maxBeforeLateralMm": 0,
+        "maxBeforeAngleRad": 0.000001,
+        "flangeBeforeNs": 0
+      },
+      "worldStepMs": {
+        "median": 0.1,
+        "p95": 0.2
+      },
+      "screen": "HOLD"
+    },
+    {
+      "shape": "trimesh",
+      "firstSide": "+X",
+      "outer": 4,
+      "extra": 0,
+      "pgs": 2,
+      "headNs": [
+        33.938948,
+        52.214581
+      ],
+      "balance": 0.212129,
+      "loss": 0,
+      "runoutMm": 24.006,
+      "peakTreadMm": 24.011841,
+      "flangeNs": 6.543384,
+      "contact": {
+        "step": 301,
+        "hullNoseM": 0.701282,
+        "zTravelM": 1.501289,
+        "speedBeforeMps": 0.3,
+        "speedAfterMps": -0.007692,
+        "maxBeforeLateralMm": 0,
+        "maxBeforeAngleRad": 0.000001,
+        "flangeBeforeNs": 0
+      },
+      "worldStepMs": {
+        "median": 0.1,
+        "p95": 0.2
+      },
+      "screen": "HOLD"
+    },
+    {
+      "shape": "trimesh",
+      "firstSide": "-X",
+      "outer": 4,
+      "extra": 0,
+      "pgs": 4,
+      "headNs": [
+        55.935054,
+        29.339999
+      ],
+      "balance": 0.311874,
+      "loss": 0,
+      "runoutMm": 23.926,
+      "peakTreadMm": 24.007568,
+      "flangeNs": 2.5116,
+      "contact": {
+        "step": 301,
+        "hullNoseM": 0.701332,
+        "zTravelM": 1.501358,
+        "speedBeforeMps": 0.3,
+        "speedAfterMps": -0.004423,
+        "maxBeforeLateralMm": 0,
+        "maxBeforeAngleRad": 0.000001,
+        "flangeBeforeNs": 0
+      },
+      "worldStepMs": {
+        "median": 0.1,
+        "p95": 0.3
+      },
+      "screen": "HOLD"
+    },
+    {
+      "shape": "trimesh",
+      "firstSide": "+X",
+      "outer": 4,
+      "extra": 0,
+      "pgs": 4,
+      "headNs": [
+        37.258807,
+        48.397264
+      ],
+      "balance": 0.130037,
+      "loss": 0,
+      "runoutMm": 24.158,
+      "peakTreadMm": 24.33609,
+      "flangeNs": 6.183634,
+      "contact": {
+        "step": 301,
+        "hullNoseM": 0.701301,
+        "zTravelM": 1.501328,
+        "speedBeforeMps": 0.3,
+        "speedAfterMps": -0.005863,
+        "maxBeforeLateralMm": 0,
+        "maxBeforeAngleRad": 0.000001,
+        "flangeBeforeNs": 0
+      },
+      "worldStepMs": {
+        "median": 0.1,
+        "p95": 0.3
+      },
+      "screen": "HOLD"
+    },
+    {
+      "shape": "trimesh",
+      "firstSide": "-X",
+      "outer": 4,
+      "extra": 0,
+      "pgs": 8,
+      "headNs": [
+        51.852507,
+        32.857346
+      ],
+      "balance": 0.224238,
+      "loss": 0,
+      "runoutMm": 20.084,
+      "peakTreadMm": 23.698578,
+      "flangeNs": 1.596345,
+      "contact": {
+        "step": 301,
+        "hullNoseM": 0.701362,
+        "zTravelM": 1.501389,
+        "speedBeforeMps": 0.3,
+        "speedAfterMps": -0.002159,
+        "maxBeforeLateralMm": 0,
+        "maxBeforeAngleRad": 0.000002,
+        "flangeBeforeNs": 0
+      },
+      "worldStepMs": {
+        "median": 0.1,
+        "p95": 0.4
+      },
+      "screen": "HOLD"
+    },
+    {
+      "shape": "trimesh",
+      "firstSide": "+X",
+      "outer": 4,
+      "extra": 0,
+      "pgs": 8,
+      "headNs": [
+        41.994204,
+        42.889007
+      ],
+      "balance": 0.010542,
+      "loss": 0,
+      "runoutMm": 21.198,
+      "peakTreadMm": 23.655701,
+      "flangeNs": 1.771949,
+      "contact": {
+        "step": 301,
+        "hullNoseM": 0.701354,
+        "zTravelM": 1.501381,
+        "speedBeforeMps": 0.3,
+        "speedAfterMps": -0.002943,
+        "maxBeforeLateralMm": 0,
+        "maxBeforeAngleRad": 0.000002,
+        "flangeBeforeNs": 0
+      },
+      "worldStepMs": {
+        "median": 0.1,
+        "p95": 0.3
+      },
+      "screen": "HOLD"
+    }
+  ],
+  "admission": "HOLD",
+  "device": "NOT RUN"
+}
