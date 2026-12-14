@@ -2,6 +2,9 @@
 
 ## 最新跨会话交接 · 2026-12-13（优先于下文历史）
 
+### 新一批：双层数据输入通过，坡面与承托继续迭代 · 2026-12-14（UTC+8）
+P3 [6038996 工坊数据合同与回执](https://github.com/rrfdth2-sys/WindStars/blob/6038996d1d6c2a40289f40215b707ceb2fa0d8a2/docs/MOUNTAIN_P3_AUTHORED_TRIAL.md)：精确 9fda187 TypeScript 与真实浏览器双样板成功（−5/−17m 和 −6/−18m 组分别识别，指纹分别隔离，缺数据／中途被改拒绝），原双层冷启动旧档保护继续通过，生产模式本地 Web 构建不含开发试走入口标记。已从已验收点接续下一批：独立连续高程接缝原型，不做正式坡面。P2 [c6d812b 木阶实坡回执](https://github.com/rrfdth2-sys/WindStars/blob/c6d812b62dbbea3eed225f6252c4795230c838d6/checks/e10b/bridging/grounded-fit-held-gap-c01f786.json)：（−8,120.25）实坡 14 条、2224 步均上/下自然地面，浸没/埋地约束和正例通过；移除低边接头后土坡可承托，旧检查无法识别结构断开，总体仍 HOLD。已从 eda1f54 启动分开检测结构、地表和整世界真实支撑，留存旧失败原始回执。P4 等候连续高程，P1 测完本独立生产入口。没有发版或施工正式山体。
+
 ### 持续接续：原生隔离楼层回读通过，另两线保持拒绝门禁 · 2026-12-14（UTC+8）
 P3 [82dd02a 精确宿主回执](https://github.com/rrfdth2-sys/WindStars/blob/82dd02ae12af646e3fb505fccc94eecdab6d7ffa/checks/mountain-volume-lab/native-world-cold-restore-a78776c.json)（运行源 a78776c、TypeScript 通过）：同 XZ 真正走原生 WorldCore 和既有 SaveBook，L−1/L−2 分别保存、解码、两次冷启动落回原层。错误层、隔岩和两处未登记深位拒绝/复位，旧地表档和普通试走档保护值未改。默认关闭的新能力仅限隔离测试；下一批已启动通用测试数据合同、第二套合法样板与失败负控。P2 [b2a45bb 两方向坡地实测](https://github.com/rrfdth2-sys/WindStars/blob/b2a45bb919a943e216c512d8f9e6b96c880411e7/checks/e10b/bridging/grounded-qa-two-bearing-no-fit-c1a4de5.json) 每方向扫描 2,760 个位置，均无合格预筛；8 个 Rapier 近似站点亦因坡度、填高或穿地等失败。无实体安装或普遍地形结论；下一批改按实测梯度定向和检验进近长度，不盲扩网格、不降低标准。P4 继续 HOLD 在 7a3a99b，待多洞区间与连续地板真实门禁后再试；P1 隔离生产入口完成，真机需另外验收。主线、正式山体与 B22 不动。
 
