@@ -2,6 +2,9 @@
 
 ## 最新跨会话交接 · 2026-12-13（优先于下文历史）
 
+### B23 用户回报后：飞行下落斩 · 2026-12-14
+独立 [C06 分支 b95bdfe](https://github.com/rrfdth2-sys/WindStars/blob/b95bdfeecf25a33f6e7f892c2fee703016973587/docs/C06_FLIGHT_PLUNGE.md)；实际 Chromium 触屏在动力飞行/滑翔中按下攻击即时收翼，实际剑尖朝下、Rapier 单次撞地并接原收招。96m+ 测试在 3.45s 落地；测试中原地面连斩蓄力、普通跳落、上升气流、极近地面拒绝和入水取消路径通过。Android 真机未测，未签发 APK。
+
 ### B23 用户回报后：浮空遗迹环境粒子 · 2026-12-14
 独立 `feature/sky-ambient-drift` [同机位 night-flight 回执](https://github.com/rrfdth2-sys/WindStars/blob/ea2df20f76b6f1ecb6d32645e90ad73a5dd5f06c/checks/ambient-sky/night-flight-ab.json)。B23 的花瓣同半径三角函数、光点随相机贴近同一窄高度带；候选按世界格分布，花瓣各自随风下落和翻滚，环境光点稀疏漂移与异步亮灭。浮空遗迹 23:25、低画质四帧，视锥内花瓣中心约 15–16→5–7、光点中心 117–124→11–13；绘制调用不增加。跨格、天气/地下隔离、TypeScript 与保留 B23 素材闭包的生产构建通过。未签发 APK，主线和存档协议不动。
 
