@@ -51,9 +51,8 @@ await withBrowser(async(page)=>{
   assert((await page.locator("#hint").textContent()).includes(q.id));studio.set(q.id,{rendered:true});
  }catch(e){hold.push({id:q.id,phase:"studio",reason:String(e.message).slice(0,210)});}
  studioMs=performance.now()-t;
-},{isMobile:false,hasTouch:false,viewport:{width:880,height:620}});
-await withBrowser(async(page)=>{
- const t=performance.now();
+ await page.setViewportSize({width:920,height:560});
+ const runtimeStart=performance.now();
  page.on("request",r=>{const x=new URL(r.url()).pathname;if(x.startsWith("/e10b-assets/objects/"))requests.push(x.split("/").at(-1));});
  await page.addInitScript(data=>sessionStorage.setItem("windstars.studio.trial.2",JSON.stringify(data)),{
    id:district.id,start:district.start,districts,hour:10.3,weather:0});
@@ -67,7 +66,9 @@ await withBrowser(async(page)=>{
    const root=scene.getObjectByName("approved-area/"+region),house=scene.getObjectByName("windstars.base.network."+houseId);
    if(!root||!house)throw Error("existing timber inn or art was not loaded");
    game.warp(q.x+q.cameraOffset*2.2,8,q.z,0);tick(performance.now()+120);
-   const support=[0,-.012,.012,-.06,.06,-.12,.12].map(offset=>facadeContact(scene,house,root,q.id,q.x,q.supportY,q.supportZ+offset,q.cameraOffset));
+   const rays=(origin,offsets)=>offsets.map(o=>facadeContact(scene,house,root,q.id,q.x,q.supportY,q.supportZ+origin+o,q.cameraOffset));
+   const support=rays(0,[0,-.012,.012,-.06,.06,-.12,.12]),
+     footprints=(q.mountSpans??[]).map(origin=>rays(origin,[0,-.012,.012]));
    const photos=surfaceAppearance(scene,camera,renderer,root,q.id,[q.x,q.y+a.min[1],q.z],[a.size[2],a.size[1],a.size[0]],true,q.cameraOffset);
    const mesh=root.children.find(o=>o.name.includes(q.id+"/"));
    const c=camera.position.clone();
@@ -80,28 +81,32 @@ await withBrowser(async(page)=>{
    game.warp(q.x+q.cameraOffset*5.6,8,q.z+3.4,0);tick(performance.now()+120);
    camera.position.set(q.x+q.cameraOffset*(q.kind==="brace"?2.9:2.7),centerY+.15,q.z+(q.kind==="base"?1.25:.85));
    camera.lookAt(q.x,centerY,q.z);renderer.render(scene,camera);renderer.getContext().finish();
-   return {support,photos,far,back,layer:place,dry,ground,fixed:debug.e10b.stats().find(e=>e.id===region).fixed};
+   return {support,footprints,photos,far,back,layer:place,dry,ground,fixed:debug.e10b.stats().find(e=>e.id===region).fixed};
   },{q,region:district.id,houseId,a:art.dimensions});
-  const valid=result.support.filter(s=>s.opaqueSupport&&s.artistMesh>0&&typeof s.anchorGap==="number"&&typeof s.rearGap==="number"
-   &&s.anchorGap>=q.gap[0]&&s.anchorGap<=q.gap[1]&&s.rearGap>=-.018&&s.rearGap<=.035);
+  const seated=s=>s.opaqueSupport&&s.artistMesh>0&&typeof s.anchorGap==="number"&&typeof s.rearGap==="number"
+   &&s.anchorGap>=q.gap[0]&&s.anchorGap<=q.gap[1]&&s.rearGap>=-.018&&s.rearGap<=.035;
+  const valid=result.support.filter(seated);
+  for(const foot of result.footprints)assert(foot.some(seated),"separated probe missed actual wood contact: "+JSON.stringify(foot));
   assert(valid.length,"not flush to opaque timber at its anchor: "+JSON.stringify(result.support));
   assert(valid.every(s=>s.anchorGap+.35>q.gap[1]),"stand-off beyond tolerance must be refused");
   const r=result.photos;
-  assert(r.pbrMaps&&r.worldPigment&&r.triangles===art.triangles );
+  const pbr=art.textures.some(t=>t.textureRole==="normal-linear");
+  assert((pbr?r.pbrMaps:!r.pbrMaps)&&r.worldPigment&&r.simpleMaterial&&r.triangles===art.triangles);
+  if(!pbr)assert(art.textures.length===1&&r.kind==="opaque","single-atlas wall dress must be opaque");
   assert(r.size.every((n,i)=>Math.abs(n-[art.dimensions.size[2],art.dimensions.size[1],art.dimensions.size[0]][i])<.003));
   assert(r.pixels.every(x=>x.graphicsOK&&x.live.changed>=8)&&result.far&&result.back,"real attached geometry and render culling required");
   assert(result.layer==="L0"&&result.dry&&result.ground&&result.fixed===0);
   const png=Buffer.from(r.actualSample.split(",").at(-1),"base64");delete r.actualSample;
   r.actualSampleSha256=createHash("sha256").update(png).digest("hex");
   writeFileSync(join(out,q.id.split(":").at(-1)+"-close.png"),png,{flag:"wx"});
-  await page.screenshot({path:join(out,q.id.split(":").at(-1)+"-game.png"),timeout:90000});
+  if(!recipe.compactEvidence)await page.screenshot({path:join(out,q.id.split(":").at(-1)+"-game.png"),timeout:90000});
   results.set(q.id,{...result,valid,standOffNegative:true,solidNegative:true,scope:"hand-placed outside the existing dry exterior at confirmed backing"});
   console.log("PASS",q.id,"back gaps",valid.map(s=>[s.anchorGap,s.rearGap]),"no new collider");
  }catch(e){console.log("Hold",q.id,e.message);hold.push({id:q.id,phase:"runtime",reason:String(e.message).slice(0,1800)});}
  assert.deepEqual(requests.sort(),pack.objects.map(o=>o.path).sort(),"only referenced exact media");
- runtimeMs=performance.now()-t;
-},{isMobile:false,hasTouch:false,viewport:{width:920,height:560}});
-const result={schema:"windstars.e10b.facade-runtime.1",label:recipe.label,reviewOnly:true,oneStudioBoot:1,oneRuntimeBoot:1,
+ runtimeMs=performance.now()-runtimeStart;
+},{isMobile:false,hasTouch:false,viewport:{width:880,height:620}});
+const result={schema:"windstars.e10b.facade-runtime.1",label:recipe.label,reviewOnly:true,oneStudioBoot:1,oneRuntimeBoot:1,oneBrowserBoot:1,
   support:"opaque outside of existing timber inn geometry; separate pass does not modify the surface or collider",
   seconds:{compile:+(compileMs/1000).toFixed(3),studio:+(studioMs/1000).toFixed(3),runtime:+(runtimeMs/1000).toFixed(3),total:+((performance.now()-begin)/1000).toFixed(3)},
   pack:{objects:pack.objects,areas:pack.areas,bytes:pack.releaseBytes},hold,
