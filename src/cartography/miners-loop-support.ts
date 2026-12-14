@@ -48,7 +48,7 @@ export function mountMinersLoopShoring(scene:T.Scene,shell:T.Mesh,phys:Physics,p
   }
  }
  for(const f of records as Fitting[]){
-  const density=isStraightDensityV1(f),raised=density||isWestRaisedHeaderRecord(f),rockSeat=density?densitySeatAt(f.at):westStraightSeat;
+  const density=isStraightDensityV1(f),raised=density||isWestRaisedHeaderRecord(f),rockSeat=density?densitySeatAt(f.at,f.along):westStraightSeat;
   const sizes=[pos.length,indices.length,colors.length,traits.length,bleed.length];
   try{
    const cell=cellAt(...f.at);

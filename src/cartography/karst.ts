@@ -354,7 +354,7 @@ export function shapeRock(plan: Study, models: Feature[] = []) {
     let seats=[] as (typeof densityStraightSeat)[];
     if(preserveLegacy&&c.id==="miners-loop"){
      if(plan.fittings?.some(isWestRaisedHeaderRecord))seats.push(westStraightSeat);
-     for(const f of plan.fittings??[])if(isStraightDensityV1(f))seats.push(densitySeatAt(f.at));
+     for(const f of plan.fittings??[])if(isStraightDensityV1(f))seats.push(densitySeatAt(f.at,f.along));
     }
     const split=seats.map(s=>splitWestSeat(quad,s)).find(v=>v!==null);
     if(split)for(const tri of split){

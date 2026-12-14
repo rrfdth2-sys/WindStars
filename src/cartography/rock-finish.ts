@@ -70,8 +70,8 @@ export function mountRock(
     if (guides.length) s.uniforms.mineGuides = { value: guides };
     if(densityFeet.length){
       const fitted=scene.getObjectByName("network/miners-loop-frames-shoring")?.userData.bearing;
-      s.uniforms.densitySockets={value:densityFeet.map(f=>new T.Vector3(...f.at,
-        fitted?.some((r:{id:string})=>r.id===f.id)?1:0))};
+      s.uniforms.densitySockets={value:densityFeet.map(f=>new T.Vector4(...f.at,
+        fitted?.some((r:{id:string})=>r.id===f.id)?1:0,f.along==="x"?1:0))};
     }
     const vary = "varying vec3 unitAt, geodeLight; varying vec2 rockClass;\n";
     s.vertexShader =
@@ -83,7 +83,7 @@ export function mountRock(
       );
     s.fragmentShader =
       vary +
-      (densityFeet.length ? `uniform vec3 densitySockets[${densityFeet.length}];` : "") +
+      (densityFeet.length ? `uniform vec4 densitySockets[${densityFeet.length}];` : "") +
       (guides.length ? `uniform vec4 mineGuides[${guides.length}];` : "") +
       `
    uniform float seepClock;
@@ -154,8 +154,9 @@ export function mountRock(
        // No extra mesh/collider; this is the visible masonry face of the
        // separately measured, physical native wall bearing.
        for(int si=0;si<${densityFeet.length};si++){
-       vec3 socket=densitySockets[si];
+       vec4 socket=densitySockets[si];
        vec2 q=p0.xz-socket.xy;
+       if(socket.w>0.5)q=q.yx;
        float h=p0.y+9.7, w=.252+.052*(1.-smoothstep(.20,.50,h));
        float cut=(1.-smoothstep(w-.012,w+.012,abs(q.y)))
                  *smoothstep(2.64,2.74,abs(q.x))
