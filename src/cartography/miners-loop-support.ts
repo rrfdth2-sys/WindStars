@@ -27,7 +27,7 @@ export function mountMinersLoopShoring(scene:T.Scene,shell:T.Mesh,phys:Physics,p
  const stock=[ground,shell];stock.forEach(m=>m.updateWorldMatrix(true,false));
  phys.world.updateSceneQueries();
  const pos:number[]=[],indices:number[]=[],colors:number[]=[],traits:number[]=[],bleed:number[]=[];
- const bearing:{id:string;sides:{side:number;foot:XYZ;footDelta:number;wall:XYZ[];roof:XYZ[];roofDelta:number}[]}[]=[];
+ const bearing:{id:string;sides:{side:number;foot:XYZ;footDelta:number;wall:XYZ[];roof:XYZ[];roofDelta:number}[];profile:{span:number;stations:number;maxFitM:number;minHeadroomM:number;depthM:[number,number]}}[]=[];
  const held:{id:string;reason:string}[]=[];
  const wheelup=new T.Vector3(0,1,0);
  const need=(b:boolean,c:string)=>{if(!b)throw Error(c);};
@@ -104,18 +104,69 @@ export function mountMinersLoopShoring(scene:T.Scene,shell:T.Mesh,phys:Physics,p
     need(Math.min(...low.map(p=>p[1]))>=base+walkingBand+.035,"corbel-height");
     add([...low,...upper],0x9a6446,5.2);
 
-    // The replacement does not shift the old crosshead: a separate
-    // fitted packer stands on that actual timber and meets the native roof
-    // at all four corners, over the inward end (not outside at a void).
-    const capA=side*(lip-.28);
-    const bottom=[[-.16,-.14],[.16,-.14],[.16,.14],[-.16,.14]].map(([s,a])=>point(s,capA+a,3.334));
-    const roofs=bottom.map(c=>hit([c[0],base+3.54,c[2]],wheelup,2.9,n=>n.y<-.31,"inward-roof"));
-    need(roofs.every(q=>q.distance>=.12&&q.distance<2.6),"roof-envelope");
-    const top=roofs.map(({at:[x,y,z]})=>[x,y+.032,z] as XYZ);
-    add([...bottom,...top],0x9c6546,5.25);
-    sides.push({side,foot:foot.at,footDelta:foot.delta,wall,roof:roofs.map(q=>q.at),roofDelta:Math.max(...roofs.map(q=>q.delta))});
+    // Keep the historic crosshead and the certified lower load path.
+    sides.push({side,foot:foot.at,footDelta:foot.delta,wall,roof:[] as XYZ[],roofDelta:0});
    }
-   bearing.push({id:f.id,sides});
+   // A continuous collar rises from the beam crown. Its underside never
+   // descends below the old timber; the upper edge follows native rock.
+   const az=lip+.20, width=.174, crown=3.294, inset=.010;
+   const count=Math.ceil(2*az/.075), rows:XYZ[][]=[];
+   let maxDelta=0,minDepth=Infinity,maxDepth=0,maxFit=0;
+   const measure=(a:number,u:number)=>{
+    const q=hit(point(u,a,3.54),wheelup,2.9,n=>n.y<-.25,"collar-roof");
+    const d=q.at[1]-base-crown;
+    need(d>.32&&d<2.65,"collar-envelope");
+    maxDelta=Math.max(maxDelta,q.delta);minDepth=Math.min(minDepth,d);maxDepth=Math.max(maxDepth,d);
+    return q.at;
+   };
+   for(let i=0;i<=count;i++){
+    const a=-az+2*az*i/count;
+    rows.push([-width,0,width].map(u=>measure(a,u)));
+   }
+   for(let i=0;i<count;i++)for(let j=0;j<2;j++){
+    const a=-az+2*az*(i+.5)/count,u=(j-.5)*width;
+    // Sample both triangle centroids, not just vertices that generated the mesh.
+    for (const [dx,dz,verts] of [
+     [-1/6,1/6,[rows[i][j],rows[i][j+1],rows[i+1][j+1]]],
+     [1/6,-1/6,[rows[i][j],rows[i+1][j+1],rows[i+1][j]]],
+    ] as const) {
+     const q=measure(a+dx*2*az/count,u+dz*width);
+     const err=Math.abs(q[1]-(verts[0][1]+verts[1][1]+verts[2][1])/3-inset);
+     maxFit=Math.max(maxFit,err);
+    }
+   }
+   need(maxFit<=.09,"collar-roof-fit");
+   function patch(poly:XYZ[],tint:number,reverse:boolean){
+    const start=pos.length/3, rgb=new T.Color(tint).toArray();
+    for(const pt of poly){pos.push(...pt);colors.push(...rgb);traits.push(5.15,.83);bleed.push(0,0,0);}
+    if(reverse)indices.push(start,start+2,start+1,start,start+3,start+2);
+    else indices.push(start,start+1,start+2,start,start+2,start+3);
+   }
+   const xy=(q:XYZ,h:number)=>[q[0],h,q[2]] as XYZ;
+   const floor=base+crown, roof=(q:XYZ)=>xy(q,q[1]+inset);
+   const board=[0x7e5239,0x8b5d42,0x805239,0x90634a,0x875c42];
+   for(let i=0;i<count;i++){
+    const p=rows[i], q=rows[i+1];
+    for(let j=0;j<2;j++){
+     const quad=[p[j],p[j+1],q[j+1],q[j]];
+     patch(quad.map(roof),board[4],true);
+     patch(quad.map(k=>xy(k,floor)),board[0],false);
+    }
+    for(const j of [0,2])for(let z=0;z<board.length;z++){
+     const Y=(k:XYZ,l:number)=>xy(k,floor+(k[1]+inset-floor)*l/board.length);
+     patch([Y(p[j],z),Y(q[j],z),Y(q[j],z+1),Y(p[j],z+1)],board[z],j===2);
+    }
+   }
+   for(const i of [0,count]){
+    const a=rows[i][0],b=rows[i][2];
+    patch([xy(a,floor),xy(b,floor),roof(b),roof(a)],board[0],i===0);
+   }
+   for(const [i,side] of sides.entries()){
+    const idx=i===0?[0,1]:[count-1,count];
+    side.roof=idx.flatMap(k=>[rows[k][0],rows[k][2]]);
+    side.roofDelta=maxDelta;
+   }
+   bearing.push({id:f.id,sides,profile:{span:2*az,stations:count+1,maxFitM:maxFit,minHeadroomM:crown,depthM:[minDepth,maxDepth]}});
   }catch(e){
    pos.length=sizes[0];indices.length=sizes[1];colors.length=sizes[2];traits.length=sizes[3];bleed.length=sizes[4];
    held.push({id:f.id,reason:e instanceof Error?e.message:"unknown-scope"});
