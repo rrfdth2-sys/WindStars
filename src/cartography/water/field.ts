@@ -1,3 +1,5 @@
+import { insideRing } from "../exterior";
+import type { TributaryPort } from "./tributary";
 import {
   basin,
   type Body,
@@ -14,7 +16,7 @@ const ease = (x: number) => {
 export const gravity = 9.81;
 export const windX = (time: number, z: number) =>
   sin(time * 0.7 + z * 0.07) * 1.75;
-export function dropAt(b: Pick<Body,"points">, fraction: number) {
+export function dropAt(b: Pick<Body, "points">, fraction: number) {
   const [[x, y, z], [X, Y, Z]] = b.points,
     t = sat(fraction),
     height = y - Y;
@@ -76,6 +78,24 @@ function sections(b: Body) {
   }
   return r;
 }
+// Common cross section at each elbow: nearest-segment interpolation by
+// itself can produce a discontinuity beside bends on a graded surface.
+// A plane faces downstream, ending exactly on the old receiving station.
+function cutsFor(arcs: Section[], port: TributaryPort) {
+  const cuts = arcs.map(({ dx, dz }, i) => {
+    const before = arcs[i - 1] ?? arcs[0];
+    return [dx + before.dx, dz + before.dz];
+  });
+  cuts.push(port.axis === 0 ? [-port.sign, 0] : [0, -port.sign]);
+  return arcs.map((a, i) => {
+    const project = ([x, z]: number[]) => {
+      const along = x * a.dx + z * a.dz;
+      if (along < 1e-6) throw Error("Degenerate tributary cross-section");
+      return [x / along, z / along];
+    };
+    return { start: project(cuts[i]), end: project(cuts[i + 1]) };
+  });
+}
 export type Column = {
   body: Body;
   surfaceY: number;
@@ -91,19 +111,40 @@ export type ResolveBed = (b: Body, x: number, z: number) => number | undefined;
 export function createField(
   plan: WaterPlan,
   resolve: ResolveBed = () => undefined,
+  ports: readonly TributaryPort[] = [],
 ) {
+  const claimed = new Set<string>();
+  const exterior = ports.map(({ body, target }) => {
+    if (claimed.has(body.id) || claimed.has(target.id))
+      throw Error("Duplicate tributary binding");
+    const [x, , z] = target.points[0],
+      h = resolve(target, x, z);
+    if (
+      h === undefined ||
+      !Number.isFinite(h) ||
+      h >= target.points[0][1] - 0.009
+    )
+      throw Error("Dry receiving bed");
+    claimed.add(body.id);
+    claimed.add(target.id);
+    return body;
+  });
   const falls = plan.bodies.filter((b) => b.kind === "waterfall");
-  const zones = plan.bodies
+  const zones = [...exterior, ...plan.bodies]
     .filter((b) => b.kind !== "waterfall")
     .map((body) => {
       const r = basin(body) ? 0 : body.width * 0.5;
       const xs = body.points.map((p) => p[0]),
         zs = body.points.map((p) => p[2]),
         ys = body.points.map((p) => p[1]);
+      const port = ports.find((p) => p.body === body),
+        arcs = r ? sections(body) : [];
       return {
         body,
+        port,
+        cuts: port ? cutsFor(arcs, port) : null,
         r,
-        arcs: r ? sections(body) : [],
+        arcs,
         x0: min(...xs) - r,
         x1: max(...xs) + r,
         z0: min(...zs) - r,
@@ -113,12 +154,56 @@ export function createField(
         hits: falls.filter((f) => f.next === body.id),
       };
     });
-  function sample(p: Position, time = 0, above = 0.1): Column | null {
-    const { x, y, z } = p;
-    if (!Number.isFinite(x + y + z + time + above)) return null;
-    for (const { body: b, r, arcs, x0, x1, z0, z1, y0, y1, hits } of zones) {
-      if (x < x0 || x > x1 || z < z0 || z > z1 || y < y0 || y > y1 + above)
+  function query(
+    p: Position,
+    time: number,
+    above: number,
+    atSurface: boolean,
+  ): Column | null {
+    const { x, z } = p;
+    if (!Number.isFinite(x + p.y + z + time + above)) return null;
+    for (const {
+      body: b,
+      port,
+      cuts,
+      r,
+      arcs,
+      x0,
+      x1,
+      z0,
+      z1,
+      y0,
+      y1,
+      hits,
+    } of zones) {
+      if (
+        x < x0 ||
+        x > x1 ||
+        z < z0 ||
+        z > z1 ||
+        (atSurface ? b.layer !== "L0" : p.y < y0 || p.y > y1 + above)
+      )
         continue;
+      if (port) {
+        if (
+          port.sign * (port.axis === 0 ? x : z) <= port.station ||
+          !insideRing(port.ring, x, z)
+        )
+          continue;
+      } else if (
+        ports.length &&
+        b.layer === "L0" &&
+        ports.some(
+          (u) =>
+            u.sign * (u.axis === 0 ? x : z) > u.station &&
+            Math.abs((u.axis === 0 ? z : x) - u.target.points[0][u.lateral]) <=
+              u.target.width / 2 + 1,
+        )
+      ) {
+        // Don't allow the former half-round river cap or a lake fallback
+        // to reappear below a sloping tributary on the same bank.
+        continue;
+      }
       let surfaceY = b.points[0][1],
         dx = b.direction[0],
         dz = b.direction[1],
@@ -134,11 +219,19 @@ export function createField(
           const ux = x - s.a[0],
             uz = z - s.a[2],
             len = sat((s.dx * ux + s.dz * uz) / s.l);
+          let station = len;
+          if (cuts) {
+            const { start, end } = cuts[arcs.indexOf(s)];
+            const before = ux * start[0] + uz * start[1],
+              after = (s.b[0] - x) * end[0] + (s.b[2] - z) * end[1];
+            if ((before < -1e-8 && s !== arcs[0]) || after < -1e-8) continue;
+            station = before <= 0 ? 0 : sat(before / (before + after));
+          }
           const d = (ux - len * s.l * s.dx) ** 2 + (uz - len * s.l * s.dz) ** 2;
           if (d < best) {
             arc = s;
             best = d;
-            t = len;
+            t = station;
           }
         }
         if (!arc || best > r * r) continue;
@@ -148,9 +241,21 @@ export function createField(
         bend = arc.turn * bank;
         dx = arc.dx;
         dz = arc.dz;
-        if (b.next && arc === arcs[arcs.length - 1])
+        if (port && arc === arcs.at(-1)) {
+          // Match the receiver's tangent and energy without faking a
+          // downstream drop. Lake slowdown still applies to the old river.
+          const [a, b] = port.target.points,
+            len = hypot(b[0] - a[0], b[2] - a[2]),
+            k = ease(t);
+          dx += ((b[0] - a[0]) / len - dx) * k;
+          dz += ((b[2] - a[2]) / len - dz) * k;
+          grade *= (1 - k) ** 2;
+          bend *= 1 - k;
+          bank *= 1 - k + (k * 2 * r) / port.target.width;
+        } else if (b.next && arc === arcs[arcs.length - 1])
           along = 0.14 + 0.86 * ease((1 - t) * 1.45);
       } else if (!inside(x, z, b.points)) continue;
+      const y = atSurface ? surfaceY : p.y;
       if (y > surfaceY + above) continue;
       const bedY =
         resolve(b, x, z) ??
@@ -223,5 +328,11 @@ export function createField(
     }
     return null;
   }
-  return { plan, sample, falls };
+  const sample = (p: Position, time = 0, above = 0.1) =>
+    query(p, time, above, false);
+  // Cartography and render lookups use exactly the same S4 column as the
+  // swimmer. Do not select basement or sky waters by matching a bare XZ.
+  const surface = (x: number, z: number, time = 0) =>
+    query({ x, y: 0, z }, time, 0, true);
+  return { plan, sample, falls, surface, exterior, ports };
 }

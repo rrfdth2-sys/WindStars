@@ -1,3 +1,4 @@
+import {surfaceGeometry} from "./water/tributary";
 import { underground } from "./cartography/cells";
 import { districtAt, districts, studies } from "./cartography/active";
 import type { Layer } from "./core/protocol";
@@ -101,8 +102,9 @@ gl_FragColor=vec4(mix(col,vec3(.045,.34,.49)+h*.19,submerged),1.);
   let capture = new T.FramebufferTexture(1, 1),
     quality = 1;
   const lake = waters.plan.bodies.find((b) => b.id === "moon-lake")!;
+  const isExtended=waters.ports.length>0;
   const water = new T.Mesh(
-    new T.PlaneGeometry(520, 520).rotateX(-PI / 2),
+    isExtended? surfaceGeometry(waters,lake.points[0][1]) : new T.PlaneGeometry(520, 520).rotateX(-PI / 2),
     new T.ShaderMaterial({
       transparent: true,
       side: T.DoubleSide,
@@ -120,8 +122,11 @@ gl_FragColor=vec4(mix(col,vec3(.045,.34,.49)+h*.19,submerged),1.);
         vp: { value: matrix },
         enabled: { value: 0 },
       },
-      vertexShader,
+      vertexShader:isExtended?
+        "attribute vec4 channel;attribute float sediment;varying vec4 reach;varying float silt;"+
+        vertexShader.replace("void main(){","void main(){reach=channel;silt=sediment;"):vertexShader,
       fragmentShader: `
+${isExtended?"varying vec4 reach;varying float silt;":""}
 varying vec3 w;uniform float time,day,enabled,rain;uniform sampler2D reflection,shore,bottom,flowField; uniform float refractWater,waves,density;uniform vec3 submergedTint;uniform mat4 vp;uniform vec3 haze,axis;
 ${noise}
 void main(){
@@ -129,6 +134,7 @@ if(abs(w.x+144.)<4. && w.z< -37. && w.z> -75.)discard;
 vec3 eye=normalize(cameraPosition-w);
 vec4 hydrology=texture2D(flowField,(w.xz+256.)/512.);
 vec2 flow=(hydrology.rg*255.-127.5)/58.;
+${isExtended?"if(reach.z>=0.){flow=reach.xy;hydrology.ba=vec2(reach.w,silt);}":""}
 float speed=length(flow),wakes=hydrology.b,mud=hydrology.a;
 // Two staggered, periodically re-seeded advections prevent surface detail
 // stretching indefinitely where adjacent currents diverge.
@@ -151,6 +157,7 @@ vec3 reflected=texture2D(reflection,uv).rgb;
 vec3 refl=mix(haze,pow(reflected,vec3(.74)),enabled);
 float edge=1.-clamp(eye.y,0.,1.);
 float depth=5.-10.*texture2D(shore,(w.xz+256.5)/512.).r;
+${isExtended?"if(reach.z>=0.)depth=reach.z;":""}
 float shallows=1.-smoothstep(.2,4.8,depth+.22*(f-.74));
 float ripples=n(p+time*.34)-n(p-vec2(time*.89,.0));
 vec3 col=mix(vec3(.018,.385,.63),vec3(.13,.82,.72),shallows)*(.29+.71*day);
