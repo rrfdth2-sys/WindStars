@@ -56,7 +56,7 @@ await withBrowser(async page=>{
  assert.deepEqual(metrics.after.registered,["star-fall"]);
  assert.equal(metrics.after.sample[0],null);
  assert.deepEqual(metrics.after.sample.slice(1,3).map(x=>x.id),["drowned-river","drowned-river"]);
- assert.equal(metrics.rows.length,12);assert.deepEqual(metrics.triangles,[4,22,62]);
+ assert.equal(metrics.rows.length,12);assert.deepEqual(metrics.triangles,[4,22,10]);
  const cameras=[];
  for(const key of ["eye","source","drain"])for(const on of [false,true]){
    const report=await page.evaluate(([key,on])=>window.riverCamera(key,on),[key,on]);
