@@ -1,0 +1,98 @@
+{
+  "schema": "windstars.e10b.p2-mountain-lod-followup.1",
+  "sourceCheckpoint": "cf078840165d062dfb6202b586c801a8a6f4e41e",
+  "nearTriangleLimitUnchanged": 1200,
+  "stockRegistryCount": 83,
+  "authorization": "read-only offline optimization probe; no approved source changes",
+  "stockClassification": {
+    "elapsedMs": 34,
+    "candidates": 0,
+    "maintainedSource": 5,
+    "rows": [
+      {
+        "id": "qtn:nature:RockPath_Square_Wide",
+        "sourceTriangles": 2256,
+        "sourceArtifact": "d553d0e9415c3237240bfeaf00d48b0f50dc442511161b3812d0d4e4b97b6112",
+        "classification": "engineering-optimization candidate only",
+        "runtimeApproved": false,
+        "keptSource": "retain exact modular silhouette, walkable/opening or architectural geometry"
+      },
+      {
+        "id": "qtn:nature:RockPath_Round_Thin",
+        "sourceTriangles": 2254,
+        "sourceArtifact": "88eee4b2f829f52dd28626ec143d11fc7c1c2db37731aec235c535a8d0e29757",
+        "classification": "engineering-optimization candidate only",
+        "runtimeApproved": false,
+        "keptSource": "retain exact modular silhouette, walkable/opening or architectural geometry"
+      },
+      {
+        "id": "qtn:nature:RockPath_Square_Thin",
+        "sourceTriangles": 1793,
+        "sourceArtifact": "60ddc32272bb69b8fad9a5e115aeb078b7706beaa25722611df091b816695ab0",
+        "classification": "engineering-optimization candidate only",
+        "runtimeApproved": false,
+        "keptSource": "retain exact modular silhouette, walkable/opening or architectural geometry"
+      },
+      {
+        "id": "kaykit:resource-bits:Stone_Chunks_Large",
+        "sourceTriangles": 1578,
+        "sourceArtifact": "5d062d2db527ea7cfcea4ba2ba7b3f504e198be37a466c4f62bb007f9494dd66",
+        "classification": "engineering-optimization candidate only",
+        "runtimeApproved": false,
+        "lodTriangles": 1578,
+        "keptAlphaPrimitives": 0,
+        "keptSource": "bounded reduction under 8%; retain source"
+      },
+      {
+        "id": "kaykit:resource-bits:Stone_Bricks_Stack_Large",
+        "sourceTriangles": 1444,
+        "sourceArtifact": "8c667a578ba45b3fffc5dad635fdb26808a881887f9b38c2b4a3e4e747d0bc31",
+        "classification": "engineering-optimization candidate only",
+        "runtimeApproved": false,
+        "keptSource": "retain exact modular silhouette, walkable/opening or architectural geometry"
+      }
+    ]
+  },
+  "scopedDecorativeProbe": {
+    "elapsedMs": 79,
+    "candidates": 0,
+    "maintainedSource": 3,
+    "rows": [
+      {
+        "id": "qtn:nature:RockPath_Square_Wide",
+        "sourceTriangles": 2256,
+        "sourceArtifact": "d553d0e9415c3237240bfeaf00d48b0f50dc442511161b3812d0d4e4b97b6112",
+        "classification": "engineering-optimization candidate only",
+        "runtimeApproved": false,
+        "lodTriangles": 2256,
+        "keptAlphaPrimitives": 0,
+        "keptSource": "bounded reduction under 8%; retain source"
+      },
+      {
+        "id": "qtn:nature:RockPath_Round_Thin",
+        "sourceTriangles": 2254,
+        "sourceArtifact": "88eee4b2f829f52dd28626ec143d11fc7c1c2db37731aec235c535a8d0e29757",
+        "classification": "engineering-optimization candidate only",
+        "runtimeApproved": false,
+        "lodTriangles": 2254,
+        "keptAlphaPrimitives": 0,
+        "keptSource": "bounded reduction under 8%; retain source"
+      },
+      {
+        "id": "qtn:nature:RockPath_Square_Thin",
+        "sourceTriangles": 1793,
+        "sourceArtifact": "60ddc32272bb69b8fad9a5e115aeb078b7706beaa25722611df091b816695ab0",
+        "classification": "engineering-optimization candidate only",
+        "runtimeApproved": false,
+        "lodTriangles": 1793,
+        "keptAlphaPrimitives": 0,
+        "keptSource": "bounded reduction under 8%; retain source"
+      }
+    ]
+  },
+  "scopeGuard": "Probe copies only three path IDs into an ephemeral metadata view as off-path decor. Canonical IDs, category, licensing, source bytes and textures unchanged. No admission use of this metadata view.",
+  "liveRerun": false,
+  "liveRerunReason": "No generated mesh reached the existing technical gate; there is no admissible model to test.",
+  "newAdmissions": 0,
+  "actualModelTokens": null
+}
