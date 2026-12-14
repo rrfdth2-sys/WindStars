@@ -7,14 +7,15 @@ import {withBrowser,manual,ready} from "./browser.mjs";
 const extended=process.env.M01P_EXTEND==="1";
 const out=process.argv[2] || ".studio-build/m01p";
 mkdirSync(out,{recursive:true});
+const aVersion=process.env.M01P_A_VERSION??"v1";
 const aInputs=process.env.M01P_A_ROOT || process.env.M01P_A_ZIP
- ? await (await import("./m01p-stage-a.mjs")).stagePartnerA(process.env.M01P_A_ROOT,process.env.M01P_A_ZIP)
+ ? await (await import("./m01p-stage-a.mjs")).stagePartnerA(process.env.M01P_A_ROOT,process.env.M01P_A_ZIP,aVersion)
  : null;
 await withBrowser(async page=>{
  if(aInputs)await page.route("**/__m01a_pinned__.mjs",route=>route.fulfill({contentType:"application/javascript",body:aInputs.module}));
  await manual(page);
  await page.goto("/");await ready(page);
- const result=await page.evaluate(async({extended,aConfig})=>{
+ const result=await page.evaluate(async({extended,aConfig,aVersion})=>{
   const {R,T,Physics,step}=await import("/tests/m01p-host-deps.ts");
   const {scene,camera,renderer,phys,p}=debug;
   const old=JSON.stringify([localStorage,sessionStorage,p.toArray(),phys.carriers.length]);
@@ -192,7 +193,8 @@ await withBrowser(async page=>{
     const {createSim,validateFlatProxy}=await import("/__m01a_pinned__.mjs");
     const {edgeId,targetS,holdTicks}=validateFlatProxy(aConfig);
     const spec=aConfig.a.carts[0], window=aConfig.evidence.stationSafety.windowM;
-    const create=()=>createSim(aConfig.a,{physicalEdgeId:edgeId});
+    const envelope=aVersion==="v2"?{hardEndS:7.55,maxPositiveAccel:2.5,minEmergencyDecel:2.8,minServiceDecel:2.3,stopReserveM:.025}:undefined;
+    const create=()=>createSim(aConfig.a,{physicalEdgeId:edgeId,...(envelope?{envelope}:{})});
     const feedback=(s,tick,patch={})=>({schema:"windstars.m01.feedback.v1",tick,edgeId,dir:1,
       s:s.x-X,speed:Math.abs(s.vx),stopped:Math.abs(s.vx)<=.001,fault:null,...patch});
     const actuator=(s,cmd)=>{
@@ -209,21 +211,32 @@ await withBrowser(async page=>{
     wrongRig.w.free();
     function trial(inject=false){
      const a=rig(), sim=create(), trace=[];
-     let status=null, firstOverrun=null, maxOverrun=0, maxS=0, dwell=0, fault=null, latched=null, emergencyWindow=null;
+     let status=null, firstOverrun=null, maxOverrun=0, maxS=0, dwell=0, fault=null, latched=null, emergencyWindow=null, firstGuardFault=null;
+     let maxPositiveAccel=0,minServiceDecel=Infinity,minEmergencyDecel=Infinity;
      for(let k=0;k<450;k++){
       const before=a.sample(), testFault=inject&&k===48?"obstruction":null;
       const cmd=sim.physicalFeedback(feedback(before,k,{fault:testFault}));
       if(testFault)fault={k,before,cmd};
+      const failSafe=cmd.stopReason&&!["early-braking","terminal-braking","at-station"].includes(cmd.stopReason);
+      if(!inject&&failSafe&&!firstGuardFault)firstGuardFault={k,before,cmd};
       if(fault&&k===fault.k+1)latched=cmd;
       // Local host cap and emergency policy are independent of controller status.
-      const authority=firstOverrun||emergencyWindow;
+      const authority=firstOverrun||emergencyWindow||firstGuardFault;
       const net=authority?Math.max(-spec.emergencyBrake,-Math.max(before.vx,0)/step):actuator(before,cmd);
       a.advance(net);
       const after=a.sample(), dx=after.x-before.x, s=after.x-X,
         delta=dx-cmd.moveGrantM, h=Math.hypot(after.vx,after.vz);
       maxS=Math.max(s,maxS);maxOverrun=Math.max(maxOverrun,delta);
-      if(k%4===0||testFault||cmd.stopReason)trace.push({k,s,speed:h,target:cmd.targetSpeedMps,grant:cmd.moveGrantM,dx,overrun:delta,reason:cmd.stopReason,net});
-      if(!inject&&!firstOverrun&&delta>.001){
+      const actualAccel=(after.vx-before.vx)/step;
+      maxPositiveAccel=Math.max(maxPositiveAccel,actualAccel);
+      // Exclude the final zero clamp: a low-speed full step can't realise the
+      // sustained commanded deceleration without going backwards.
+      if(before.vx>.08&&net<=-spec.serviceBrake+.0001&&net>-spec.emergencyBrake+.0001)
+        minServiceDecel=Math.min(minServiceDecel,-actualAccel);
+      if(before.vx>.08&&net<=-spec.emergencyBrake+.0001)
+        minEmergencyDecel=Math.min(minEmergencyDecel,-actualAccel);
+      if(k%4===0||testFault||cmd.stopReason)trace.push({k,s,speed:h,target:cmd.targetSpeedMps,grant:cmd.moveGrantM,authority:cmd.authorityRemainingM,ceiling:cmd.physicalStepCeilingM,reserve:cmd.emergencyStopReserveM,dx,overrun:delta,reason:cmd.stopReason,net,actualAccel});
+      if(!inject&&!firstOverrun&&delta>(envelope ? .000001 : .001)){
        firstOverrun={k,sBefore:before.x-X,sAfter:s,speedBefore:before.vx,target:cmd.targetSpeedMps,
         grant:cmd.moveGrantM,actual:dx,overrun:delta,reason:cmd.stopReason};
       }
@@ -234,14 +247,17 @@ await withBrowser(async page=>{
       dwell=(Math.abs(s-targetS)<=window && h<=.001)?dwell+1:0;
       if(dwell>=holdTicks){status=firstOverrun?"HOLD_GRANT_VIOLATION":"PASS_STATION";break;}
       if(firstOverrun&&h<=.001){status="HOLD_GRANT_VIOLATION";break;}
+      if(firstGuardFault&&h<=.001){status="HOLD_GUARD";break;}
      }
      const final=a.sample();
-     const out={status:status??"HOLD_NOT_SETTLED",maxOverrun,firstOverrun,maxS,dwell,
+     const out={status:status??"HOLD_NOT_SETTLED",maxOverrun,firstOverrun,firstGuardFault,maxS,dwell,
+      dynamics:{maxPositiveAccel,sustainedServiceDecel:Number.isFinite(minServiceDecel)?minServiceDecel:null,
+       sustainedEmergencyDecel:Number.isFinite(minEmergencyDecel)?minEmergencyDecel:null},
       finalS:final.x-X,finalSpeed:Math.hypot(final.vx,final.vz),targetS,centerError:Math.abs(final.x-X-targetS),
-      fault,latched,safeRetreatAfterFaultM:fault?final.x-fault.before.x:null,trace,...a.stats()};
+      fault,latched,forwardResidualAfterFaultM:fault?final.x-fault.before.x:null,trace,...a.stats()};
      a.w.free();return out;
     }
-    coupledA={edgeId,targetS,strokeSeconds:step,stationWindow:window,requiredDwell:holdTicks,wrongID,
+    coupledA={edgeId,targetS,version:aVersion,envelope:envelope??null,strokeSeconds:step,stationWindow:window,requiredDwell:holdTicks,wrongID,
       nominal:trial(false),emergency:trial(true)};
   }
   const brake=condition("brake",true);
@@ -253,7 +269,7 @@ await withBrowser(async page=>{
    hostUnchanged:JSON.stringify([localStorage,sessionStorage,p.toArray(),phys.carriers.length])===old,
    renderCalls:renderer.info.render.calls,
    notRun:["curves, grades and turnout", "riding and player occupancy integration", "suspension, wheel torque or variable loads", "lifts and save/load", "Android and production asset authorization"]};
- },{extended,aConfig:aInputs?.config??null});
+ },{extended,aConfig:aInputs?.config??null,aVersion});
  console.log(JSON.stringify(result));
  assert(result.hostUnchanged&&result.renderCalls>70);
  const {coast,brake,guided,obstacle}=result;
@@ -295,6 +311,14 @@ await withBrowser(async page=>{
   assert(c.emergency.fault.cmd.stopReason==="physical-obstruction"&&c.emergency.fault.cmd.moveGrantM===0);
   assert(c.emergency.latched?.stopReason==="fault-latched");
   assert(c.emergency.status==="EMERGENCY_STOP"&&c.emergency.finalSpeed<=.001&&c.emergency.maxS<7.5);
+  if(aVersion==="v2"){
+   const {nominal:n,emergency:e,envelope:v}=c;
+   const coefficientMatch=n.dynamics.maxPositiveAccel<=v.maxPositiveAccel+.002&&n.dynamics.sustainedServiceDecel>=v.minServiceDecel&&
+     e.dynamics.sustainedEmergencyDecel>=v.minEmergencyDecel;
+   c.nominalCoefficientCheck=coefficientMatch;
+   if(n.status==="PASS_STATION"&&(!coefficientMatch||n.maxS>v.hardEndS||n.firstGuardFault||n.firstOverrun||n.dwell<c.requiredDwell))
+     n.status="HOLD_UNCERTIFIED_ACTUATOR";
+  }
   result.coupledA.provenance=aInputs.provenance;
  }
  const img=join(out,"straight-dynamic-brake.png");await page.screenshot({path:img,timeout:90000});
