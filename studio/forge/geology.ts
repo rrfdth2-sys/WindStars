@@ -4,7 +4,7 @@ import { within } from "../../src/cartography/region";
 import { baseWater } from "../../src/cartography/water/catalog";
 import type { Bed, Lithology, Study } from "../../src/cartography/geology";
 import type { Area } from "./spec";
-import { footprintAt, offsetAt } from "../../src/cartography/geology";
+import { footprintAt, offsetAt, isStraightDensityV1 } from "../../src/cartography/geology";
 import { mineX } from "../../src/world/strata";
 import { buildWest, westProfile, westWidth } from "../../src/cartography/west-cuts";
 import { distance, onSpan } from "../../src/cartography/paths";
@@ -298,7 +298,9 @@ export function geology(a: Area): Study | undefined {
     const [x, z] = f.at,
       c = cellAt(x, z);
     check(c && targets.has(c.id), "装置落点不在目标矿道内");
-    if(f.support!==undefined){
+    if(f.support==="loop-straight-seat-v1"){
+      check(g.preserveLegacy&&c.id==="miners-loop"&&c.layer==="L-1"&&isStraightDensityV1(f), "矿道直梁须用已勘点");
+    }else if(f.support!==undefined){
       const original=f.id==="loading-bay"?["siding","x",-113.9,-96.84,6.48]:
         f.id==="entry-collar"?["brace","z",-113,-85.57,5.5]:null;
       check((f.support==="prism-anchors-v1"||(f.id==="loading-bay"&&f.support==="prism-bay-v4")||(f.id==="entry-collar"&&["prism-grounded-v2","prism-roof-v3"].includes(f.support)))&&g.preserveLegacy&&c.id==="prism-atrium"&&original&&
