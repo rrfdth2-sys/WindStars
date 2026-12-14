@@ -1,0 +1,94 @@
+{
+  "testedCommit": "72ef384e60f8aee27e9c3d35cd77caafeaa27b53",
+  "baselineRuntime": "9f32f9c7f71ad661cac8a64403fdf3426cf46636",
+  "typescript": "PASS",
+  "productionAssets": "PASS",
+  "java8D8Sdk35And16KiBAlignment": "PASS",
+  "fixtures": [
+    {
+      "versionName": "0.4.0",
+      "versionCode": 24,
+      "sha256": "fb3e738d25d978b8a652039d3e491f8952dd74734385bbec8e42cbdd56e3e332"
+    },
+    {
+      "versionName": "0.8.73",
+      "versionCode": 127,
+      "sha256": "ccd2e68457d355dcbe3122293d562e7de4ad268dace8aebe21b1728c3b15a946"
+    }
+  ],
+  "browser": {
+    "result": [
+      {
+        "kind": "valid",
+        "where": "https://appassets.androidplatform.net",
+        "expected": "版本 0.4.0 · B24",
+        "reads": 1,
+        "mockedNativeMetadataFromApk": true,
+        "open": true,
+        "fits": true,
+        "height": 16.21875,
+        "viewport": 320,
+        "optionsAvailable": true
+      },
+      {
+        "kind": "valid",
+        "where": "https://appassets.androidplatform.net",
+        "expected": "版本 0.8.73 · B127",
+        "reads": 1,
+        "mockedNativeMetadataFromApk": true,
+        "open": true,
+        "fits": true,
+        "height": 16.21875,
+        "viewport": 700,
+        "optionsAvailable": true
+      },
+      {
+        "kind": "missing",
+        "where": "https://appassets.androidplatform.net",
+        "expected": "安装版本不可用",
+        "reads": 1,
+        "mockedNativeMetadataFromApk": false,
+        "open": true,
+        "fits": true,
+        "height": 16.21875,
+        "viewport": 320,
+        "optionsAvailable": true
+      },
+      {
+        "kind": "invalid",
+        "where": "https://appassets.androidplatform.net",
+        "expected": "安装版本不可用",
+        "reads": 1,
+        "mockedNativeMetadataFromApk": false,
+        "open": true,
+        "fits": true,
+        "height": 16.21875,
+        "viewport": 320,
+        "optionsAvailable": true
+      },
+      {
+        "kind": "web",
+        "where": "https://windstars-version-test.example",
+        "expected": "网页版",
+        "reads": 0,
+        "mockedNativeMetadataFromApk": false,
+        "open": true,
+        "fits": true,
+        "height": 16.21875,
+        "viewport": 320,
+        "optionsAvailable": true
+      }
+    ],
+    "androidHandset": "NOT RUN",
+    "nativePackageManagerResponse": "simulated from exact compiled APK manifest"
+  },
+  "productionAppId": "art.windstars.realm.release",
+  "signing": "NOT RUN; isolated unsigned fixtures only",
+  "deployed": false,
+  "developmentBrowser": {
+    "result": "PASS",
+    "label": "开发预览",
+    "nativeRequestCount": 0,
+    "entry": "Vite dev entry, manual/ready project browser harness and real settings click"
+  }
+}

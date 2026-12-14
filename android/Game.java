@@ -1,6 +1,11 @@
 package art.windstars.realm;
 import android.app.Activity;
 import android.content.Intent;
+import android.content.pm.PackageInfo;
+import android.content.pm.PackageManager;
+import android.os.Build;
+import java.nio.charset.StandardCharsets;
+import org.json.JSONObject;
 import android.net.Uri;
 import android.os.Bundle;
 import android.webkit.*;
@@ -103,6 +108,19 @@ public final class Game extends Activity {
         }
     }
     private static final String ROOT="https://appassets.androidplatform.net/";
+    private static final String BUILD_METADATA=ROOT+"__windstars_installed_build.json";
+    @SuppressWarnings("deprecation")
+    private byte[] installedBuildMetadata() {
+        try {
+            PackageInfo pkg=getPackageManager().getPackageInfo(getPackageName(),0);
+            long code=Build.VERSION.SDK_INT>=28?pkg.getLongVersionCode():pkg.versionCode;
+            if(pkg.versionName==null||code<1)return null;
+            return ("{\"versionName\":"+JSONObject.quote(pkg.versionName)+",\"versionCode\":"+code+"}")
+                .getBytes(StandardCharsets.UTF_8);
+        } catch (PackageManager.NameNotFoundException unavailable) {
+            return null;
+        }
+    }
     private static String type(String file) {
         if(file.endsWith(".json"))return "application/json";
         if(file.endsWith(".js")) return "application/javascript";
@@ -135,6 +153,7 @@ public final class Game extends Activity {
                 return true;
             }
         });
+        final byte[] buildMetadata=installedBuildMetadata();
         game.setWebViewClient(new WebViewClient(){
             @Override public void onPageFinished(WebView view,String url){
                 if ((ROOT+"index.html").equals(url))connectExport(view);
@@ -143,6 +162,12 @@ public final class Game extends Activity {
                 return !(ROOT+"index.html").equals(req.getUrl().toString());
             }
             @Override public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest req){
+                if(BUILD_METADATA.equals(req.getUrl().toString())){
+                    if(!"GET".equals(req.getMethod())||buildMetadata==null)
+                        return new WebResourceResponse("text/plain","UTF-8",404,"Missing",null,new ByteArrayInputStream(new byte[0]));
+                    return new WebResourceResponse("application/json","UTF-8",200,"OK",
+                        Collections.singletonMap("Cache-Control","no-store"),new ByteArrayInputStream(buildMetadata));
+                }
                 String path=req.getUrl().getPath();
                 if(req.getUrl().toString().startsWith(ROOT) && path!=null && !path.contains("..") && path.length()>1){
                     try {
