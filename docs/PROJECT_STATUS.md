@@ -2,6 +2,11 @@
 
 ## 最新跨会话交接 · 2026-12-13（优先于下文历史）
 
+### M01-P 平轨载重/制动力/固定步帧率，A/P 真正联试前置 · 2026-12-14（UTC+8）
+- [a43f0af 实际动载回执](https://github.com/rrfdth2-sys/WindStars/blob/a43f0af970e06f3c64ae11eca23b994ca91ffe0d/checks/m01p/dynamic-straight-controls.json)：约 2.76–2.77m/s 起刹，同 900N 时 220/280/340kg 实测停距约 .775/.997/1.201m。280kg 同速 480N/900N 为 1.646/.997m。实际离屏渲染 30/120Hz、相同 240 固定物理步时，采样位置速度差为 0；只说明该试样步进一致，不说明 Android 帧率。轮辐相位按真实行距按半径转换，仅显示层，不等于轮轴扭矩/悬挂。真实坡轨、联运、载人和设备 NOT RUN。
+- A [19898c5](https://github.com/rrfdth2-sys/WindStars/blob/19898c50660cb7448f2e2821a2222dc520eaa2ab/checks/m01-rail/transit-a-physical-seam-independent-33.json) 在私有原包上应用精确补丁独立复跑 33/33。[74d49a2 显式隔离站点](https://github.com/rrfdth2-sys/WindStars/commit/74d49a25ba766f5bd7707c07633c5c4f0fa271ee) 用新的 m01p-flat-proxy 与真实 28m 轨对齐，不借用旧存档 ID，也不借名 B 40m。当前调速目标与每步允许运动不能简单用目标速度×步长等同；高速接近站台时惯性仍在。A/P 正分开方向许可、剩余走廊、速度目标及实测制停包络；正常停稳采用实速 ≤.001m/s 连续 12 步并距实验标记 ±.05m，不把 <.04m/s 显示阈值当停靠。联合调度实际未通过。
+- B [38dcbe2](https://github.com/rrfdth2-sys/WindStars/blob/38dcbe29166c66fa337c98eed33d50536baedd11/docs/M01_TRANSIT_B_FORGE_AUTHORING_PROBE.md)：用原 Forge 编译入口验证默认关闭的隔离审查切面，5 轨/4 接缝、7 反例；普通 Jade 输出逐字节不变。没有碰撞输出、地形修改、素材入库或发布，A/P 样段不必等待 B 导出。
+
 ### M01-P 控制反馈切面与工坊直轨数据边界 · 2026-12-14（UTC+8）
 - A [97f1b36](https://github.com/rrfdth2-sys/WindStars/blob/97f1b3670b6217c1b9092bc2caa3463da9119a61/docs/M01_TRANSIT_A_PHYSICAL_SEAM.md)：只允许隔离单轨、每实际 1/60s 步回传稳定边 ID、实测三维里程/速度/方向和故障；复用移动授权和目标速度，不输出位姿、不运行 toy 积分。原件加两份补丁候选 Node 33/33；实车联试暂未跑，不将 P 28m 样轨别名为旧 e_depot，也不以 P 显示阈值 <0.04m/s 冒充 A 停稳阈值 ≤0.001m/s。后续用独立新 ID 显式匹配量测。
 - B [64af751](https://github.com/rrfdth2-sys/WindStars/commit/64af751f83095f61bacbc2055518556d58a0b923)：40m 直轨五段、轨面高 +0.18m、端口零缝与相反切线已静态核对。真实原工坊当前拒绝路线 `rail`，必须 fail closed（不可导出），不可拿普通道路冒充真轨或另造一套引擎。P 独立 28m 场地不是 B 40m 实体。后续只在工坊既有层验证最小专用数据接口，不阻塞 P 实车。
