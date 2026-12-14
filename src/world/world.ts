@@ -61,6 +61,9 @@ export class WorldCore {
   origins = new Map<string, T.Vector3>();
   points: Point[] = [];
   private volumeAt?: (p:T.Vector3)=>VolumeLabRegion|null;
+  isDryVolumeWorldLab(p:T.Vector3){
+    return !!(import.meta.env.DEV && volumeWorldLab && this.volumeAt?.(p));
+  }
   registerVolumeWorldLab(regions:readonly VolumeLabRegion[], locate:(p:T.Vector3)=>VolumeLabRegion|null){
     if(!import.meta.env.DEV || !volumeWorldLab || this.volumeAt) throw Error("隔离叠洞启动条件不满足");
     if(regions.length!==2||new Set(regions.map(r=>r.id)).size!==regions.length||regions.some(r=>
