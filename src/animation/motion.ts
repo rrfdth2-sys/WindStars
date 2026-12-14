@@ -57,7 +57,7 @@ export class MotionSample {
     if (!this.age && (action === "land" || action === "hard"))
       this.impact = Math.max(0, -fall);
     this.lastAction = action;
-    const wield = /^(slash[1-4]|heavy|charge|plunge)$/.test(action);
+    const wield = /^(slash[1-4]|heavy|charge|plunge(?:Prep|Land)?)$/.test(action);
     const free = /^(idle|start|brake|land|hard|walk|run|sprint|turn)$/.test(
       action,
     );

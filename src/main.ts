@@ -432,7 +432,7 @@ async function boot() {
     last = performance.now();
   });
   function showMap(mode:"navigate"|"travel" = "navigate", initial?:Layer) {
-    game.hold = -1;
+    game.press("attackCancel");
     keys.clear();
     stickX=stickY=0;
     up=down=false;
@@ -622,7 +622,7 @@ async function boot() {
     if(!dialog.open) dialog.showModal();
   }
   function settings() {
-    game.hold = -1;
+    game.press("attackCancel");
     keys.clear();
     el("options").hidden = false;
     el("journey").hidden = true;
@@ -699,7 +699,14 @@ async function boot() {
       b.setPointerCapture(e.pointerId);
       game.press(code === "attack" ? "down" : code);
     };
-    if (code === "attack") b.onlostpointercapture = () => game.press("up");
+    if (code === "attack") {
+      b.title = "轻点挥剑 · 长按至充能后松开 · 下落时轻点";
+      b.onpointerup = () => game.press("up");
+      b.onpointercancel = () => game.press("attackCancel");
+      b.onlostpointercapture = () => {
+        if (game.hold >= 0) game.press("attackCancel");
+      };
+    }
   }
   onkeydown = (e) => {
     start();
@@ -716,13 +723,17 @@ async function boot() {
       e.preventDefault();
       settings();
     } else if (!lens && e.code === "KeyM") showMap();
+    else if (!lens && e.code === "KeyZ") game.press("down");
     else if (!lens && commands[e.code]) game.press(commands[e.code]);
     keys.add(e.code);
   };
-  onkeyup = (e) => keys.delete(e.code);
+  onkeyup = (e) => {
+    if (e.code === "KeyZ") game.press(!lens && !dialog.open ? "up" : "attackCancel");
+    keys.delete(e.code);
+  };
   onblur = () => {
     keys.clear();
-    game.hold = -1;
+    game.press("attackCancel");
     stickX = stickY = 0;
     up = down = false;
   };
@@ -745,6 +756,7 @@ async function boot() {
     let dx = e.clientX - a[0],
       dy = e.clientY - a[1];
     moved = true;
+    if (e.pointerType === "mouse" && game.hold >= 0) game.press("attackCancel");
     if (pointers.size > 1) {
       let b = [...pointers.values()].find((b) => b !== a)!;
       distance = clamp(
@@ -763,7 +775,8 @@ async function boot() {
     a[1] = e.clientY;
   };
   canvas.onpointerup = canvas.onpointercancel = (e) => {
-    if (!lens && e.pointerType === "mouse" && e.button === 0) game.press("up");
+    if (e.pointerType === "mouse" && (e.button === 0 || e.type === "pointercancel"))
+      game.press(!lens && !moved && e.type === "pointerup" ? "up" : "attackCancel");
     pointers.delete(e.pointerId);
     if (!moved && document.body.classList.contains("hidden")) hide();
   };
@@ -1016,6 +1029,10 @@ async function boot() {
       game.traversalAnim,
       game.motion, acc / step,
     );
+    const swordButton = el("attack");
+    const chargeReady = game.chargeProgress >= 1;
+    if (swordButton.classList.contains("sword-ready") !== chargeReady)
+      swordButton.classList.toggle("sword-ready", chargeReady);
     game.fx.traceBlade(hero.bone("blade"),game.anim,game.motion.age,dialog.open?0:dt);
     game.fx.draw(dialog.open ? 0 : dt, p, game.anim === "frost");
     zone.tick(t, dt);

@@ -138,7 +138,7 @@ export class Character {
       this.actor.position.setScalar(0);
     }
     this.poseState = action;
-    let a = this.clips.get(action)!;
+    let a = this.clips.get(action === "plungePrep" ? "air" : action === "plungeLand" ? "hard" : action)!;
     if (!a) throw Error(action);
     if (action !== this.state) {
       const startWeight = this.last ? (a.isScheduled() ? a.weight : 0) : 1;
@@ -155,6 +155,9 @@ export class Character {
           "start",
           "frost",
           "heavy",
+          "plunge",
+          "plungePrep",
+          "plungeLand",
           "dodge",
           "recover",
         ].includes(action) ||

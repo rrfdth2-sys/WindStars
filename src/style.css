@@ -778,3 +778,10 @@ dialog * {
 #destinations .station small {display:block;color:#cee7f3;font:normal 12px/1.4 sans-serif;letter-spacing:0;margin:2px 0 0}
 #destinations .station:disabled {opacity:.84}
 #destinations .station span:last-child {font-size:12px;white-space:nowrap}
+
+/* A fully charged sword input offers explicit release feedback on touch. */
+#skills #attack.sword-ready {
+  outline: 2px solid #ffd890;
+  outline-offset: 2px;
+  box-shadow: 0 0 14px #e9be6880;
+}

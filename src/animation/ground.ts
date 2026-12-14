@@ -29,7 +29,7 @@ export class GroundPose {
     const ordinary = /^(idle|walk|run|sprint|start|turn|brake|land|hard)$/.test(
       action,
     );
-    const active = (ordinary || /^(slash[1-4]|heavy|charge)$/.test(action)) && grounded;
+    const active = (ordinary || /^(slash[1-4]|heavy|charge|plungeLand)$/.test(action)) && grounded;
     const combat=pose.weight>0;
     if(combat)rig.rotate("pelvis",1,0,pose.spin+pose.hip);
     const base = root.position,

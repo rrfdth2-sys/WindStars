@@ -106,7 +106,8 @@ export class Effects {
     if(!dt)return;
     const skill=name==="heavy",drop=name==="plunge";
     const center=skill?.39:drop?.25:[0,.233,.233,.266,.433][Number(name.at(-1))];
-    const active=(skill||drop||name.startsWith("slash"))&&Math.abs(t-center)<(skill?.21:.158);
+    const active=(drop ? t > .035 && t < .52 :
+      (skill || name.startsWith("slash")) && Math.abs(t-center)<(skill?.21:.158));
     if(this.prior!==name||dt>.1)this.count=0;
     this.prior=name;
     for(let i=0;i<this.count;i++)this.fading[i]+=dt;
