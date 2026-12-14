@@ -1,0 +1,69 @@
+{
+  "schema": "windstars.e10b.rolling-delivery.1",
+  "priorApproved": 65,
+  "approved": [
+    "kaykit:dungeon:rubble_half",
+    "kaykit:dungeon:wall_broken",
+    "kaykit:dungeon:wall_half_endcap_sloped"
+  ],
+  "actuallyUsedByOfficialMap": 0,
+  "totalE10BApproved": 68,
+  "testedReady": 10,
+  "holds": {
+    "kaykit:dungeon:column": "实景截面较完整且直棱显眼；当前标识意图是风化断段，造型对不上。完整柱又容易误认为承重；保留。",
+    "kaykit:dungeon:floor_dirt_large_rocky": "实景原色能看出方形或三角板底和直边，单独放草坡像贴了一层粗模；禁止用于踏步/地面，后续做土石交界方案再复审。",
+    "kaykit:dungeon:floor_dirt_small_corner": "实景原色能看出方形或三角板底和直边，单独放草坡像贴了一层粗模；禁止用于踏步/地面，后续做土石交界方案再复审。",
+    "kaykit:dungeon:floor_dirt_small_weeds": "实景原色能看出方形或三角板底和直边，单独放草坡像贴了一层粗模；禁止用于踏步/地面，后续做土石交界方案再复审。",
+    "kaykit:dungeon:floor_tile_small_broken_A": "实景原色能看出方形或三角板底和直边，单独放草坡像贴了一层粗模；禁止用于踏步/地面，后续做土石交界方案再复审。",
+    "kaykit:dungeon:floor_tile_small_corner": "实景原色能看出方形或三角板底和直边，单独放草坡像贴了一层粗模；禁止用于踏步/地面，后续做土石交界方案再复审。",
+    "kaykit:dungeon:floor_tile_small_weeds_B": "实景原色能看出方形或三角板底和直边，单独放草坡像贴了一层粗模；禁止用于踏步/地面，后续做土石交界方案再复审。"
+  },
+  "seconds": {
+    "compile": 0.52,
+    "studio": 15.07,
+    "runtime": 64.154,
+    "total": 80.465
+  },
+  "proofSha256": "68c71f380f0dc64a50817ba79a420417463b20752d56111a0a095539d8f913a9",
+  "patch": {
+    "studioPreviewOnly": true,
+    "objects": 151,
+    "reused": 145,
+    "added": 6,
+    "addedBytes": 94579
+  },
+  "identicalRepeat": {
+    "studioPreviewOnly": true,
+    "objects": 151,
+    "reused": 151,
+    "added": 0,
+    "addedBytes": 0
+  },
+  "areas": [
+    {
+      "id": "approved-proof-L0",
+      "ids": [
+        "kaykit:dungeon:rubble_half",
+        "kaykit:dungeon:wall_broken",
+        "kaykit:dungeon:wall_half_endcap_sloped"
+      ],
+      "instances": 3,
+      "triangles": 1404,
+      "solidMeshTriangles": 0,
+      "upperDraws": 3,
+      "colliders": 0,
+      "bytes": 111626,
+      "gpuBaseTextureBytes": 4194304,
+      "objects": [
+        "3086ecd5ea2ac593469cb79f065015e2dba9d11fd4f0de878d41cfda346e6b90.gltf",
+        "4d4de7c96d4912a8b22d95000eb9eb32e56a729385cb23b0f5d44c278d537e22.bin",
+        "62f0c3611fdc8132f4b96eb9275ce9b12ee86b6564ab7688243461e62f818393.bin",
+        "7e24c4914571d5b7405568cf31688b995337528d49a76ae758c9dbc7c2e342e4.gltf",
+        "b7bd410520c16c0bf0407ae562be28d44e8de84146363e13d5c2bd99edf0f9d1.bin",
+        "ceb331d6ed53273da5e26808560bca8496f8f6ebc12d83b570c0e317560f1d03.png",
+        "e486921016682eb162b3c6ea9b64e089b1b6f337f33f777b6ac25215fdb3eab7.gltf"
+      ]
+    }
+  ],
+  "evidence": "isolated Studio V2 + WebGL game only; no Android or official map changes"
+}

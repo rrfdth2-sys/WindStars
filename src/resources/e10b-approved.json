@@ -8227,6 +8227,336 @@
         "mapUse": "isolated fixture only",
         "artDecision": "短幅旧木横板在暖木暗面上能读作浅饰边，背面确实贴住木衬，不像浮空的台阶。"
       }
+    },
+    {
+      "anchor": "ground",
+      "category": "岩石",
+      "colliders": [],
+      "dependencies": [
+        {
+          "bytes": 1558,
+          "path": "3086ecd5ea2ac593469cb79f065015e2dba9d11fd4f0de878d41cfda346e6b90.gltf"
+        },
+        {
+          "bytes": 21764,
+          "path": "b7bd410520c16c0bf0407ae562be28d44e8de84146363e13d5c2bd99edf0f9d1.bin"
+        },
+        {
+          "bytes": 17047,
+          "path": "ceb331d6ed53273da5e26808560bca8496f8f6ebc12d83b570c0e317560f1d03.png"
+        }
+      ],
+      "dimensions": {
+        "max": [
+          0.379967,
+          0.665,
+          0.285
+        ],
+        "min": [
+          -0.379967,
+          0,
+          -0.285
+        ],
+        "size": [
+          0.759934,
+          0.665,
+          0.57
+        ]
+      },
+      "fingerprint": "b5da36c36019409a13633c83dfa256ad16823053cc445e9bfd034f3da0aac884",
+      "gpuBaseTextureBytes": 4194304,
+      "id": "kaykit:dungeon:rubble_half",
+      "lod": {
+        "far": 41,
+        "mode": "cull",
+        "near": 22
+      },
+      "materials": [
+        "texture"
+      ],
+      "model": {
+        "bytes": 1558,
+        "path": "3086ecd5ea2ac593469cb79f065015e2dba9d11fd4f0de878d41cfda346e6b90.gltf"
+      },
+      "name": "rubble_half",
+      "placementScale": [
+        1,
+        1
+      ],
+      "primitiveDraws": 1,
+      "reason": "只放封闭不可到达、旧路径及存档复位点之外的干地残片；不当道路、可爬、障碍、地面、承重结构或步面。",
+      "role": "floor-decor",
+      "source": {
+        "archiveSha256": "6acb859d1aefae074f937d1e6f13656a7312b2bdb6d9f1232ebdade8d93d6a1c",
+        "author": "Kay Lousberg",
+        "license": "CC0-1.0",
+        "licenseSha256": "3ad9bfddc7e218841ee558f6c462369230021192183a29e5ed1793942c752290",
+        "publisher": "https://kaylousberg.itch.io/kaykit-dungeon-pack",
+        "sourceFiles": [
+          {
+            "bytes": 17047,
+            "sha256": "ceb331d6ed53273da5e26808560bca8496f8f6ebc12d83b570c0e317560f1d03",
+            "uri": "dungeon_texture.png"
+          },
+          {
+            "bytes": 21764,
+            "sha256": "b7bd410520c16c0bf0407ae562be28d44e8de84146363e13d5c2bd99edf0f9d1",
+            "uri": "rubble_half.bin"
+          }
+        ],
+        "sourcePath": "KayKit_Dungeon_Pack_1.1_FREE/Assets/gltf/rubble_half.gltf",
+        "sourceSetSha256": "10976c7b2a5825299f0deb96adcbcecc16ae409a4907888f44a08cef10733d74",
+        "sourceSha256": "6afe02e2962410d95cd07dfdaea78c6dafd95eefeab3fdabe03d28b8f0200e68"
+      },
+      "style": "干燥 L0 旧址近景残片，地面之外或不可达布景龛",
+      "textures": [
+        {
+          "path": "ceb331d6ed53273da5e26808560bca8496f8f6ebc12d83b570c0e317560f1d03.png",
+          "pixels": [
+            1024,
+            1024
+          ],
+          "policy": "keep",
+          "sourceBytes": 17047,
+          "sourcePixels": [
+            1024,
+            1024
+          ],
+          "sourceSha256": "ceb331d6ed53273da5e26808560bca8496f8f6ebc12d83b570c0e317560f1d03"
+        }
+      ],
+      "title": "低断墙崩碎块",
+      "triangles": 390,
+      "layers": [
+        "L0"
+      ],
+      "approval": {
+        "scope": "仅干燥 L0、名义比例 1；封闭不可达布景、必须避开旧通路和原存档脚点；无碰撞，严禁当作地面、踩踏、攀爬、护栏或承重。",
+        "desktopProofSha256": "68c71f380f0dc64a50817ba79a420417463b20752d56111a0a095539d8f913a9",
+        "runtimeVersion": "e10b-approved.1",
+        "mapUse": "isolated fixture only",
+        "artDecision": "斜落块从立面散开，形成崩角的方向性和较大的轮廓，不伪装成可攀岩。"
+      }
+    },
+    {
+      "anchor": "ground",
+      "category": "建筑",
+      "colliders": [],
+      "dependencies": [
+        {
+          "bytes": 52128,
+          "path": "62f0c3611fdc8132f4b96eb9275ce9b12ee86b6564ab7688243461e62f818393.bin"
+        },
+        {
+          "bytes": 1497,
+          "path": "7e24c4914571d5b7405568cf31688b995337528d49a76ae758c9dbc7c2e342e4.gltf"
+        },
+        {
+          "bytes": 17047,
+          "path": "ceb331d6ed53273da5e26808560bca8496f8f6ebc12d83b570c0e317560f1d03.png"
+        }
+      ],
+      "dimensions": {
+        "max": [
+          0.34,
+          0.68,
+          0.085
+        ],
+        "min": [
+          -0.34,
+          0,
+          -0.085
+        ],
+        "size": [
+          0.68,
+          0.68,
+          0.17
+        ]
+      },
+      "fingerprint": "03c3213941575fcf7a8981343ef61d43911d83074656d57cb55bc4058690dd02",
+      "gpuBaseTextureBytes": 4194304,
+      "id": "kaykit:dungeon:wall_broken",
+      "lod": {
+        "far": 41,
+        "mode": "cull",
+        "near": 22
+      },
+      "materials": [
+        "texture"
+      ],
+      "model": {
+        "bytes": 1497,
+        "path": "7e24c4914571d5b7405568cf31688b995337528d49a76ae758c9dbc7c2e342e4.gltf"
+      },
+      "name": "wall_broken",
+      "placementScale": [
+        1,
+        1
+      ],
+      "primitiveDraws": 1,
+      "reason": "只放封闭不可到达、旧路径及存档复位点之外的干地残片；不当道路、可爬、障碍、地面、承重结构或步面。",
+      "role": "floor-decor",
+      "source": {
+        "archiveSha256": "6acb859d1aefae074f937d1e6f13656a7312b2bdb6d9f1232ebdade8d93d6a1c",
+        "author": "Kay Lousberg",
+        "license": "CC0-1.0",
+        "licenseSha256": "3ad9bfddc7e218841ee558f6c462369230021192183a29e5ed1793942c752290",
+        "publisher": "https://kaylousberg.itch.io/kaykit-dungeon-pack",
+        "sourceFiles": [
+          {
+            "bytes": 17047,
+            "sha256": "ceb331d6ed53273da5e26808560bca8496f8f6ebc12d83b570c0e317560f1d03",
+            "uri": "dungeon_texture.png"
+          },
+          {
+            "bytes": 52128,
+            "sha256": "62f0c3611fdc8132f4b96eb9275ce9b12ee86b6564ab7688243461e62f818393",
+            "uri": "wall_broken.bin"
+          }
+        ],
+        "sourcePath": "KayKit_Dungeon_Pack_1.1_FREE/Assets/gltf/wall_broken.gltf",
+        "sourceSetSha256": "4629f4eda3763cd4d67867c1bb6b6557dc8636998c31cb23697df03c9fe84fa1",
+        "sourceSha256": "dbe92e94803622c436fb3aead68ede2c08056a96a04f70521f2de06d16e7f4e1"
+      },
+      "style": "干燥 L0 旧址近景残片，地面之外或不可达布景龛",
+      "textures": [
+        {
+          "path": "ceb331d6ed53273da5e26808560bca8496f8f6ebc12d83b570c0e317560f1d03.png",
+          "pixels": [
+            1024,
+            1024
+          ],
+          "policy": "keep",
+          "sourceBytes": 17047,
+          "sourcePixels": [
+            1024,
+            1024
+          ],
+          "sourceSha256": "ceb331d6ed53273da5e26808560bca8496f8f6ebc12d83b570c0e317560f1d03"
+        }
+      ],
+      "title": "断壁剪影小残片",
+      "triangles": 784,
+      "layers": [
+        "L0"
+      ],
+      "approval": {
+        "scope": "仅干燥 L0、名义比例 1；封闭不可达布景、必须避开旧通路和原存档脚点；无碰撞，严禁当作地面、踩踏、攀爬、护栏或承重。",
+        "desktopProofSha256": "68c71f380f0dc64a50817ba79a420417463b20752d56111a0a095539d8f913a9",
+        "runtimeVersion": "e10b-approved.1",
+        "mapUse": "isolated fixture only",
+        "artDecision": "中空破洞的断墙短片可点明旧址外轮廓，与整墙结构明确区分。"
+      }
+    },
+    {
+      "anchor": "ground",
+      "category": "建筑",
+      "colliders": [],
+      "dependencies": [
+        {
+          "bytes": 16100,
+          "path": "4d4de7c96d4912a8b22d95000eb9eb32e56a729385cb23b0f5d44c278d537e22.bin"
+        },
+        {
+          "bytes": 17047,
+          "path": "ceb331d6ed53273da5e26808560bca8496f8f6ebc12d83b570c0e317560f1d03.png"
+        },
+        {
+          "bytes": 1532,
+          "path": "e486921016682eb162b3c6ea9b64e089b1b6f337f33f777b6ac25215fdb3eab7.gltf"
+        }
+      ],
+      "dimensions": {
+        "max": [
+          0.17,
+          0.68,
+          0.085
+        ],
+        "min": [
+          -0.17,
+          0,
+          -0.085
+        ],
+        "size": [
+          0.34,
+          0.68,
+          0.17
+        ]
+      },
+      "fingerprint": "448e2297244bb13601a37fed440abd514a8f31fed8f3fb342f049246ede50b6d",
+      "gpuBaseTextureBytes": 4194304,
+      "id": "kaykit:dungeon:wall_half_endcap_sloped",
+      "lod": {
+        "far": 41,
+        "mode": "cull",
+        "near": 22
+      },
+      "materials": [
+        "texture"
+      ],
+      "model": {
+        "bytes": 1532,
+        "path": "e486921016682eb162b3c6ea9b64e089b1b6f337f33f777b6ac25215fdb3eab7.gltf"
+      },
+      "name": "wall_half_endcap_sloped",
+      "placementScale": [
+        1,
+        1
+      ],
+      "primitiveDraws": 1,
+      "reason": "只放封闭不可到达、旧路径及存档复位点之外的干地残片；不当道路、可爬、障碍、地面、承重结构或步面。",
+      "role": "floor-decor",
+      "source": {
+        "archiveSha256": "6acb859d1aefae074f937d1e6f13656a7312b2bdb6d9f1232ebdade8d93d6a1c",
+        "author": "Kay Lousberg",
+        "license": "CC0-1.0",
+        "licenseSha256": "3ad9bfddc7e218841ee558f6c462369230021192183a29e5ed1793942c752290",
+        "publisher": "https://kaylousberg.itch.io/kaykit-dungeon-pack",
+        "sourceFiles": [
+          {
+            "bytes": 17047,
+            "sha256": "ceb331d6ed53273da5e26808560bca8496f8f6ebc12d83b570c0e317560f1d03",
+            "uri": "dungeon_texture.png"
+          },
+          {
+            "bytes": 16100,
+            "sha256": "4d4de7c96d4912a8b22d95000eb9eb32e56a729385cb23b0f5d44c278d537e22",
+            "uri": "wall_half_endcap_sloped.bin"
+          }
+        ],
+        "sourcePath": "KayKit_Dungeon_Pack_1.1_FREE/Assets/gltf/wall_half_endcap_sloped.gltf",
+        "sourceSetSha256": "0cc4a50f3a15e9cc92e21966dd0f519da8bcbcc0ab4a4ddc73fcfdbc218a277f",
+        "sourceSha256": "21a54b96976d2d89b5ef9233ee03f2f627b888d12e8b86c15c379237bd4c299c"
+      },
+      "style": "干燥 L0 旧址近景残片，地面之外或不可达布景龛",
+      "textures": [
+        {
+          "path": "ceb331d6ed53273da5e26808560bca8496f8f6ebc12d83b570c0e317560f1d03.png",
+          "pixels": [
+            1024,
+            1024
+          ],
+          "policy": "keep",
+          "sourceBytes": 17047,
+          "sourcePixels": [
+            1024,
+            1024
+          ],
+          "sourceSha256": "ceb331d6ed53273da5e26808560bca8496f8f6ebc12d83b570c0e317560f1d03"
+        }
+      ],
+      "title": "斜断石端残段",
+      "triangles": 230,
+      "layers": [
+        "L0"
+      ],
+      "approval": {
+        "scope": "仅干燥 L0、名义比例 1；封闭不可达布景、必须避开旧通路和原存档脚点；无碰撞，严禁当作地面、踩踏、攀爬、护栏或承重。",
+        "desktopProofSha256": "68c71f380f0dc64a50817ba79a420417463b20752d56111a0a095539d8f913a9",
+        "runtimeVersion": "e10b-approved.1",
+        "mapUse": "isolated fixture only",
+        "artDecision": "窄端石节和上角断口可作为残墙的终止，留在旧路以外的不可达背景。"
+      }
     }
   ]
 }

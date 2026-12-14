@@ -1,0 +1,1178 @@
+{
+  "schema": "windstars.e10b.environment-fixture.1",
+  "reviewOnly": true,
+  "label": "dry-surface-ruin-fragments-m26",
+  "territory": "level dry example regions; no aquatic or official map",
+  "oneStudioBoot": 1,
+  "oneRuntimeBoot": 1,
+  "oneBrowserBoot": 1,
+  "projectSha256": "d9734eca9508e45a2c6f9e0863d8e8e9282465f5d1c6ed0ae3547bd9a72170dd",
+  "hold": [],
+  "seconds": {
+    "compile": 0.52,
+    "studio": 15.07,
+    "runtime": 64.154,
+    "total": 80.465
+  },
+  "memory": {
+    "e10b-dry-bank": {
+      "state": {
+        "id": "e10b-dry-bank",
+        "assets": 10,
+        "instances": 10,
+        "draws": 10,
+        "fixed": 0,
+        "status": "active"
+      },
+      "pool": {
+        "residentModelPrototypes": 10,
+        "residentObjectBytes": 188264,
+        "gpuTextureObjects": 1
+      }
+    }
+  },
+  "joints": [],
+  "pack": {
+    "areas": [
+      {
+        "id": "e10b-dry-bank",
+        "ids": [
+          "kaykit:dungeon:column",
+          "kaykit:dungeon:floor_dirt_large_rocky",
+          "kaykit:dungeon:floor_dirt_small_corner",
+          "kaykit:dungeon:floor_dirt_small_weeds",
+          "kaykit:dungeon:floor_tile_small_broken_A",
+          "kaykit:dungeon:floor_tile_small_corner",
+          "kaykit:dungeon:floor_tile_small_weeds_B",
+          "kaykit:dungeon:rubble_half",
+          "kaykit:dungeon:wall_broken",
+          "kaykit:dungeon:wall_half_endcap_sloped"
+        ],
+        "instances": 10,
+        "triangles": 2679,
+        "solidMeshTriangles": 0,
+        "upperDraws": 10,
+        "colliders": 0,
+        "bytes": 188264,
+        "gpuBaseTextureBytes": 4194304,
+        "objects": [
+          "1916cc9e1e2b274c7ef00acb814d7cb59cf4706456d5096f5b728ac118027bb8.gltf",
+          "1df02a9dafa81024d8cc4a465ffa2930ad1ef08b6a13c8a95d90b08062d48971.gltf",
+          "3086ecd5ea2ac593469cb79f065015e2dba9d11fd4f0de878d41cfda346e6b90.gltf",
+          "4d4de7c96d4912a8b22d95000eb9eb32e56a729385cb23b0f5d44c278d537e22.bin",
+          "59a1afc3f438d510a2abe6fa18c3ddc3251b297924b195f161ace59a1109a45c.gltf",
+          "5d424ac5f3a428f102887d405c02e8fbcab7c8819d3e579b6df4d02e0762c918.gltf",
+          "62f0c3611fdc8132f4b96eb9275ce9b12ee86b6564ab7688243461e62f818393.bin",
+          "64e6ac3e39f79f16e744f41abc111db1c8290d95b796c7b190ef75fcbde51132.bin",
+          "7e24c4914571d5b7405568cf31688b995337528d49a76ae758c9dbc7c2e342e4.gltf",
+          "8ac49a09508c07b402b28f8ff834acabd9f37fffce7e1f7695e4006934f8f4c8.bin",
+          "9eddd9296a2b87698685de8a1936942d92215db8f7d0b3de04a4a83bb2d038f3.gltf",
+          "a4153e4c005989f7e7544fdcb779404e5945d91dfb7c364372f6494ac3eb6148.bin",
+          "abef089ba33dc52cff0e1ff67663ac09e40abe0b71794eed7438f4572cc0ccb9.bin",
+          "b0bff6ce8f40200e0ee8379b6218aebe46b6526c051420072f9d39c056b188e3.bin",
+          "b7bd410520c16c0bf0407ae562be28d44e8de84146363e13d5c2bd99edf0f9d1.bin",
+          "bbdc1e2f56300c383ddfcccc8ff8489a175c297dd81eba375e07078f1f2c6aaf.gltf",
+          "c5ff5d08c209176af6b45fed7abe0642c2048f0b1e34bd9f2a15d0a438f94603.gltf",
+          "caddcd60376e219ad9e887c44ef80d49ac74603d5a1a395e2c997bd9d64afb30.bin",
+          "ceb331d6ed53273da5e26808560bca8496f8f6ebc12d83b570c0e317560f1d03.png",
+          "e486921016682eb162b3c6ea9b64e089b1b6f337f33f777b6ac25215fdb3eab7.gltf",
+          "e82740f9fda6b695caf0c956c7d74ae31db307eaa344cdd75fe548fd0482387e.bin"
+        ]
+      }
+    ],
+    "objects": 21,
+    "bytes": 188264
+  },
+  "checks": [
+    {
+      "id": "kaykit:dungeon:column",
+      "source": {
+        "archiveSha256": "6acb859d1aefae074f937d1e6f13656a7312b2bdb6d9f1232ebdade8d93d6a1c",
+        "author": "Kay Lousberg",
+        "license": "CC0-1.0",
+        "licenseSha256": "3ad9bfddc7e218841ee558f6c462369230021192183a29e5ed1793942c752290",
+        "publisher": "https://kaylousberg.itch.io/kaykit-dungeon-pack",
+        "sourceFiles": [
+          {
+            "bytes": 3208,
+            "sha256": "e82740f9fda6b695caf0c956c7d74ae31db307eaa344cdd75fe548fd0482387e",
+            "uri": "column.bin"
+          },
+          {
+            "bytes": 17047,
+            "sha256": "ceb331d6ed53273da5e26808560bca8496f8f6ebc12d83b570c0e317560f1d03",
+            "uri": "dungeon_texture.png"
+          }
+        ],
+        "sourcePath": "KayKit_Dungeon_Pack_1.1_FREE/Assets/gltf/column.gltf",
+        "sourceSetSha256": "05f3dc58aa3de657eb097bfbcd73841ede47318daded682ac3158ced5af4180b",
+        "sourceSha256": "2208960efa3f835a4dbd87e7ed942a81f57f7eb793388d5db65590c5936a8403"
+      },
+      "artifact": "1df02a9dafa81024d8cc4a465ffa2930ad1ef08b6a13c8a95d90b08062d48971.gltf",
+      "triangles": 44,
+      "nominalSize": [
+        0.336,
+        0.672,
+        0.336
+      ],
+      "placementLayers": [
+        "L0"
+      ],
+      "studio": {
+        "rendered": true,
+        "seconds": 3.061
+      },
+      "runtime": {
+        "L0": {
+          "size": [
+            0.33600001537800495,
+            0.6720000307559957,
+            0.3360000153779765
+          ],
+          "bounds": {
+            "min": [
+              42.03200075525045,
+              8,
+              182.0319969405532
+            ],
+            "max": [
+              42.368000770628456,
+              8.672000030755996,
+              182.36799695593118
+            ]
+          },
+          "bottom": 8,
+          "kind": "opaque",
+          "alphaTest": [
+            0
+          ],
+          "pixels": [
+            {
+              "live": {
+                "changed": 18255,
+                "averageDelta": 108,
+                "box": [
+                  24,
+                  0,
+                  152,
+                  167
+                ]
+              },
+              "disabledMask": null,
+              "graphicsOK": true
+            },
+            {
+              "live": {
+                "changed": 16779,
+                "averageDelta": 86,
+                "box": [
+                  24,
+                  0,
+                  148,
+                  167
+                ]
+              },
+              "disabledMask": null,
+              "graphicsOK": true
+            }
+          ],
+          "draws": 1,
+          "triangles": 44,
+          "simpleMaterial": true,
+          "pbrMaps": false,
+          "worldPigment": true,
+          "stand": true,
+          "surface": 8.000000114440917,
+          "layer": "L0",
+          "wet": false,
+          "farCulled": true,
+          "returns": true,
+          "actualSampleSha256": "fdae0cb7266585e2e38e97477a01096590220e1b90ccbe5fd69a3a038e90dd35",
+          "seconds": 7.848
+        }
+      },
+      "technicalPass": true
+    },
+    {
+      "id": "kaykit:dungeon:floor_dirt_large_rocky",
+      "source": {
+        "archiveSha256": "6acb859d1aefae074f937d1e6f13656a7312b2bdb6d9f1232ebdade8d93d6a1c",
+        "author": "Kay Lousberg",
+        "license": "CC0-1.0",
+        "licenseSha256": "3ad9bfddc7e218841ee558f6c462369230021192183a29e5ed1793942c752290",
+        "publisher": "https://kaylousberg.itch.io/kaykit-dungeon-pack",
+        "sourceFiles": [
+          {
+            "bytes": 17047,
+            "sha256": "ceb331d6ed53273da5e26808560bca8496f8f6ebc12d83b570c0e317560f1d03",
+            "uri": "dungeon_texture.png"
+          },
+          {
+            "bytes": 12004,
+            "sha256": "a4153e4c005989f7e7544fdcb779404e5945d91dfb7c364372f6494ac3eb6148",
+            "uri": "floor_dirt_large_rocky.bin"
+          }
+        ],
+        "sourcePath": "KayKit_Dungeon_Pack_1.1_FREE/Assets/gltf/floor_dirt_large_rocky.gltf",
+        "sourceSetSha256": "76fb54df8cd3061383f1ed3c2b1ee888efebd993612f1c7dfc3e5318bf67f43c",
+        "sourceSha256": "ae3b42f400f4a87d246138ac298aaeb3f531d233350f2c235c01898999bc3f24"
+      },
+      "artifact": "1916cc9e1e2b274c7ef00acb814d7cb59cf4706456d5096f5b728ac118027bb8.gltf",
+      "triangles": 187,
+      "nominalSize": [
+        0.96,
+        0.09427,
+        0.96
+      ],
+      "placementLayers": [
+        "L0"
+      ],
+      "studio": {
+        "rendered": true,
+        "seconds": 1.045
+      },
+      "runtime": {
+        "L0": {
+          "size": [
+            0.9599999785423279,
+            0.09427022484831049,
+            0.9600000071525585
+          ],
+          "bounds": {
+            "min": [
+              43.97000083088875,
+              8.000000169813633,
+              181.7199999058246
+            ],
+            "max": [
+              44.93000080943108,
+              8.094270394661944,
+              182.67999991297717
+            ]
+          },
+          "bottom": 8.000000169813633,
+          "kind": "opaque",
+          "alphaTest": [
+            0
+          ],
+          "pixels": [
+            {
+              "live": {
+                "changed": 15209,
+                "averageDelta": 53,
+                "box": [
+                  0,
+                  9,
+                  167,
+                  122
+                ]
+              },
+              "disabledMask": null,
+              "graphicsOK": true
+            },
+            {
+              "live": {
+                "changed": 16797,
+                "averageDelta": 54,
+                "box": [
+                  0,
+                  0,
+                  167,
+                  133
+                ]
+              },
+              "disabledMask": null,
+              "graphicsOK": true
+            }
+          ],
+          "draws": 1,
+          "triangles": 187,
+          "simpleMaterial": true,
+          "pbrMaps": false,
+          "worldPigment": true,
+          "stand": true,
+          "surface": 8.000000114440917,
+          "layer": "L0",
+          "wet": false,
+          "farCulled": true,
+          "returns": true,
+          "actualSampleSha256": "49245ec4b54de0c8cff305a2d2461866985aa5f2e8682c533a73c8e0cce0a7b1",
+          "seconds": 5.129
+        }
+      },
+      "technicalPass": true
+    },
+    {
+      "id": "kaykit:dungeon:floor_dirt_small_corner",
+      "source": {
+        "archiveSha256": "6acb859d1aefae074f937d1e6f13656a7312b2bdb6d9f1232ebdade8d93d6a1c",
+        "author": "Kay Lousberg",
+        "license": "CC0-1.0",
+        "licenseSha256": "3ad9bfddc7e218841ee558f6c462369230021192183a29e5ed1793942c752290",
+        "publisher": "https://kaylousberg.itch.io/kaykit-dungeon-pack",
+        "sourceFiles": [
+          {
+            "bytes": 17047,
+            "sha256": "ceb331d6ed53273da5e26808560bca8496f8f6ebc12d83b570c0e317560f1d03",
+            "uri": "dungeon_texture.png"
+          },
+          {
+            "bytes": 3632,
+            "sha256": "b0bff6ce8f40200e0ee8379b6218aebe46b6526c051420072f9d39c056b188e3",
+            "uri": "floor_dirt_small_corner.bin"
+          }
+        ],
+        "sourcePath": "KayKit_Dungeon_Pack_1.1_FREE/Assets/gltf/floor_dirt_small_corner.gltf",
+        "sourceSetSha256": "9c62b743cdfd4ce60986d9627cd2e1c15dbb975b4e335c095b96b9523c4c504d",
+        "sourceSha256": "39bc260b896ac50e07cbcd4839ab0276a67056d6fe5c0883509d3435ff95850f"
+      },
+      "artifact": "59a1afc3f438d510a2abe6fa18c3ddc3251b297924b195f161ace59a1109a45c.gltf",
+      "triangles": 56,
+      "nominalSize": [
+        0.860005,
+        0.06613,
+        0.86
+      ],
+      "placementLayers": [
+        "L0"
+      ],
+      "studio": {
+        "rendered": true,
+        "seconds": 0.984
+      },
+      "runtime": {
+        "L0": {
+          "size": [
+            0.8600053453446321,
+            0.06613015959143098,
+            0.8600001168251197
+          ],
+          "bounds": {
+            "min": [
+              46.269999239444644,
+              8.000000216692687,
+              181.76999683856963
+            ],
+            "max": [
+              47.130004584789276,
+              8.066130376284118,
+              182.62999695539474
+            ]
+          },
+          "bottom": 8.000000216692687,
+          "kind": "opaque",
+          "alphaTest": [
+            0
+          ],
+          "pixels": [
+            {
+              "live": {
+                "changed": 16413,
+                "averageDelta": 44,
+                "box": [
+                  0,
+                  11,
+                  167,
+                  130
+                ]
+              },
+              "disabledMask": null,
+              "graphicsOK": true
+            },
+            {
+              "live": {
+                "changed": 17631,
+                "averageDelta": 39,
+                "box": [
+                  0,
+                  0,
+                  167,
+                  139
+                ]
+              },
+              "disabledMask": null,
+              "graphicsOK": true
+            }
+          ],
+          "draws": 1,
+          "triangles": 56,
+          "simpleMaterial": true,
+          "pbrMaps": false,
+          "worldPigment": true,
+          "stand": true,
+          "surface": 8.000000114440917,
+          "layer": "L0",
+          "wet": false,
+          "farCulled": true,
+          "returns": true,
+          "actualSampleSha256": "9ce5951cdd5bdb145ea8adc883ae4cb47f25507bebd1232b978d0d25349ec24d",
+          "seconds": 4.82
+        }
+      },
+      "technicalPass": true
+    },
+    {
+      "id": "kaykit:dungeon:floor_dirt_small_weeds",
+      "source": {
+        "archiveSha256": "6acb859d1aefae074f937d1e6f13656a7312b2bdb6d9f1232ebdade8d93d6a1c",
+        "author": "Kay Lousberg",
+        "license": "CC0-1.0",
+        "licenseSha256": "3ad9bfddc7e218841ee558f6c462369230021192183a29e5ed1793942c752290",
+        "publisher": "https://kaylousberg.itch.io/kaykit-dungeon-pack",
+        "sourceFiles": [
+          {
+            "bytes": 17047,
+            "sha256": "ceb331d6ed53273da5e26808560bca8496f8f6ebc12d83b570c0e317560f1d03",
+            "uri": "dungeon_texture.png"
+          },
+          {
+            "bytes": 19584,
+            "sha256": "abef089ba33dc52cff0e1ff67663ac09e40abe0b71794eed7438f4572cc0ccb9",
+            "uri": "floor_dirt_small_weeds.bin"
+          }
+        ],
+        "sourcePath": "KayKit_Dungeon_Pack_1.1_FREE/Assets/gltf/floor_dirt_small_weeds.gltf",
+        "sourceSetSha256": "8aa71b9a72f28545fc45d33d3267ba8f299cc41c459b927aaed746fae235a1ed",
+        "sourceSha256": "d789db5576356be6d47de1372511bd0f730f7cb653a740b917855db4e52088a3"
+      },
+      "artifact": "9eddd9296a2b87698685de8a1936942d92215db8f7d0b3de04a4a83bb2d038f3.gltf",
+      "triangles": 416,
+      "nominalSize": [
+        0.86,
+        0.127055,
+        0.86
+      ],
+      "placementLayers": [
+        "L0"
+      ],
+      "studio": {
+        "rendered": true,
+        "seconds": 0.964
+      },
+      "runtime": {
+        "L0": {
+          "size": [
+            0.8600000143051147,
+            0.12705460074288233,
+            0.8600000143051147
+          ],
+          "bounds": {
+            "min": [
+              48.519999239444644,
+              8.000000223100185,
+              181.76999678730965
+            ],
+            "max": [
+              49.37999925374976,
+              8.127054823843068,
+              182.62999680161477
+            ]
+          },
+          "bottom": 8.000000223100185,
+          "kind": "opaque",
+          "alphaTest": [
+            0
+          ],
+          "pixels": [
+            {
+              "live": {
+                "changed": 16362,
+                "averageDelta": 42,
+                "box": [
+                  0,
+                  4,
+                  167,
+                  123
+                ]
+              },
+              "disabledMask": null,
+              "graphicsOK": true
+            },
+            {
+              "live": {
+                "changed": 17714,
+                "averageDelta": 35,
+                "box": [
+                  0,
+                  0,
+                  167,
+                  135
+                ]
+              },
+              "disabledMask": null,
+              "graphicsOK": true
+            }
+          ],
+          "draws": 1,
+          "triangles": 416,
+          "simpleMaterial": true,
+          "pbrMaps": false,
+          "worldPigment": true,
+          "stand": true,
+          "surface": 8.000000114440917,
+          "layer": "L0",
+          "wet": false,
+          "farCulled": true,
+          "returns": true,
+          "actualSampleSha256": "33d49f39f8b408561b8a6a5afcfd0754f3a4e5301ff6b51720cd22b36b31a6cb",
+          "seconds": 5.141
+        }
+      },
+      "technicalPass": true
+    },
+    {
+      "id": "kaykit:dungeon:floor_tile_small_broken_A",
+      "source": {
+        "archiveSha256": "6acb859d1aefae074f937d1e6f13656a7312b2bdb6d9f1232ebdade8d93d6a1c",
+        "author": "Kay Lousberg",
+        "license": "CC0-1.0",
+        "licenseSha256": "3ad9bfddc7e218841ee558f6c462369230021192183a29e5ed1793942c752290",
+        "publisher": "https://kaylousberg.itch.io/kaykit-dungeon-pack",
+        "sourceFiles": [
+          {
+            "bytes": 17047,
+            "sha256": "ceb331d6ed53273da5e26808560bca8496f8f6ebc12d83b570c0e317560f1d03",
+            "uri": "dungeon_texture.png"
+          },
+          {
+            "bytes": 5108,
+            "sha256": "64e6ac3e39f79f16e744f41abc111db1c8290d95b796c7b190ef75fcbde51132",
+            "uri": "floor_tile_small_broken_A.bin"
+          }
+        ],
+        "sourcePath": "KayKit_Dungeon_Pack_1.1_FREE/Assets/gltf/floor_tile_small_broken_A.gltf",
+        "sourceSetSha256": "dc95be55f9603029a8758ab07404b5d36d0cfb248204510add47daf99fd8e7fb",
+        "sourceSha256": "836c27b6b1599c8b535521161c3d7e905c3b64fceeab90c8d80a75b6214a5b8b"
+      },
+      "artifact": "c5ff5d08c209176af6b45fed7abe0642c2048f0b1e34bd9f2a15d0a438f94603.gltf",
+      "triangles": 94,
+      "nominalSize": [
+        0.82,
+        0.0615,
+        0.82
+      ],
+      "placementLayers": [
+        "L0"
+      ],
+      "studio": {
+        "rendered": true,
+        "seconds": 1.005
+      },
+      "runtime": {
+        "L0": {
+          "size": [
+            0.8199999928474426,
+            0.06150000496208641,
+            0.8199999928474426
+          ],
+          "bounds": {
+            "min": [
+              50.79000076651573,
+              8.00000036290288,
+              181.78999695181847
+            ],
+            "max": [
+              51.610000759363174,
+              8.061500367864966,
+              182.6099969446659
+            ]
+          },
+          "bottom": 8.00000036290288,
+          "kind": "opaque",
+          "alphaTest": [
+            0
+          ],
+          "pixels": [
+            {
+              "live": {
+                "changed": 16584,
+                "averageDelta": 51,
+                "box": [
+                  0,
+                  10,
+                  167,
+                  130
+                ]
+              },
+              "disabledMask": null,
+              "graphicsOK": true
+            },
+            {
+              "live": {
+                "changed": 18170,
+                "averageDelta": 41,
+                "box": [
+                  0,
+                  0,
+                  167,
+                  141
+                ]
+              },
+              "disabledMask": null,
+              "graphicsOK": true
+            }
+          ],
+          "draws": 1,
+          "triangles": 94,
+          "simpleMaterial": true,
+          "pbrMaps": false,
+          "worldPigment": true,
+          "stand": true,
+          "surface": 8.000000114440917,
+          "layer": "L0",
+          "wet": false,
+          "farCulled": true,
+          "returns": true,
+          "actualSampleSha256": "946e6f271fd05dd932ca04d8acec5f2cc823cc71273dcd725cec0bba5c566d9f",
+          "seconds": 5.59
+        }
+      },
+      "technicalPass": true
+    },
+    {
+      "id": "kaykit:dungeon:floor_tile_small_corner",
+      "source": {
+        "archiveSha256": "6acb859d1aefae074f937d1e6f13656a7312b2bdb6d9f1232ebdade8d93d6a1c",
+        "author": "Kay Lousberg",
+        "license": "CC0-1.0",
+        "licenseSha256": "3ad9bfddc7e218841ee558f6c462369230021192183a29e5ed1793942c752290",
+        "publisher": "https://kaylousberg.itch.io/kaykit-dungeon-pack",
+        "sourceFiles": [
+          {
+            "bytes": 17047,
+            "sha256": "ceb331d6ed53273da5e26808560bca8496f8f6ebc12d83b570c0e317560f1d03",
+            "uri": "dungeon_texture.png"
+          },
+          {
+            "bytes": 1852,
+            "sha256": "8ac49a09508c07b402b28f8ff834acabd9f37fffce7e1f7695e4006934f8f4c8",
+            "uri": "floor_tile_small_corner.bin"
+          }
+        ],
+        "sourcePath": "KayKit_Dungeon_Pack_1.1_FREE/Assets/gltf/floor_tile_small_corner.gltf",
+        "sourceSetSha256": "0f437c81dea20f49773530e6a3a2727b2114b57e6cfae3ecfeb345a5e985e1ff",
+        "sourceSha256": "0cd2a04738b068cc6e869d91880a4cf5cba46063558f70f6f80e3a5b88eb04cc"
+      },
+      "artifact": "bbdc1e2f56300c383ddfcccc8ff8489a175c297dd81eba375e07078f1f2c6aaf.gltf",
+      "triangles": 31,
+      "nominalSize": [
+        0.86,
+        0.0645,
+        0.86
+      ],
+      "placementLayers": [
+        "L0"
+      ],
+      "studio": {
+        "rendered": true,
+        "seconds": 0.933
+      },
+      "runtime": {
+        "L0": {
+          "size": [
+            0.8600000143051147,
+            0.06450000683963175,
+            0.8600000143051147
+          ],
+          "bounds": {
+            "min": [
+              41.770000755786896,
+              8.000000216692687,
+              184.17000609636307
+            ],
+            "max": [
+              42.63000077009201,
+              8.064500223532319,
+              185.03000611066818
+            ]
+          },
+          "bottom": 8.000000216692687,
+          "kind": "opaque",
+          "alphaTest": [
+            0
+          ],
+          "pixels": [
+            {
+              "live": {
+                "changed": 6821,
+                "averageDelta": 63,
+                "box": [
+                  0,
+                  60,
+                  167,
+                  127
+                ]
+              },
+              "disabledMask": null,
+              "graphicsOK": true
+            },
+            {
+              "live": {
+                "changed": 10607,
+                "averageDelta": 57,
+                "box": [
+                  0,
+                  5,
+                  167,
+                  107
+                ]
+              },
+              "disabledMask": null,
+              "graphicsOK": true
+            }
+          ],
+          "draws": 1,
+          "triangles": 31,
+          "simpleMaterial": true,
+          "pbrMaps": false,
+          "worldPigment": true,
+          "stand": true,
+          "surface": 8.000000114440917,
+          "layer": "L0",
+          "wet": false,
+          "farCulled": true,
+          "returns": true,
+          "actualSampleSha256": "33b471cc16978471b3ab67a6d07d1a2728c32caf8d1329ec96a68e18b955ec9e",
+          "seconds": 4.429
+        }
+      },
+      "technicalPass": true
+    },
+    {
+      "id": "kaykit:dungeon:floor_tile_small_weeds_B",
+      "source": {
+        "archiveSha256": "6acb859d1aefae074f937d1e6f13656a7312b2bdb6d9f1232ebdade8d93d6a1c",
+        "author": "Kay Lousberg",
+        "license": "CC0-1.0",
+        "licenseSha256": "3ad9bfddc7e218841ee558f6c462369230021192183a29e5ed1793942c752290",
+        "publisher": "https://kaylousberg.itch.io/kaykit-dungeon-pack",
+        "sourceFiles": [
+          {
+            "bytes": 17047,
+            "sha256": "ceb331d6ed53273da5e26808560bca8496f8f6ebc12d83b570c0e317560f1d03",
+            "uri": "dungeon_texture.png"
+          },
+          {
+            "bytes": 20476,
+            "sha256": "caddcd60376e219ad9e887c44ef80d49ac74603d5a1a395e2c997bd9d64afb30",
+            "uri": "floor_tile_small_weeds_B.bin"
+          }
+        ],
+        "sourcePath": "KayKit_Dungeon_Pack_1.1_FREE/Assets/gltf/floor_tile_small_weeds_B.gltf",
+        "sourceSetSha256": "1ab145bf61b7d6f372aff4c051c9704f70d04a0efe41b8697ffe15fbad4f4962",
+        "sourceSha256": "256c3932544987f9f53533439569644a80b37dff2052fdbfb268063635a73343"
+      },
+      "artifact": "5d424ac5f3a428f102887d405c02e8fbcab7c8819d3e579b6df4d02e0762c918.gltf",
+      "triangles": 447,
+      "nominalSize": [
+        0.86,
+        0.127055,
+        0.86
+      ],
+      "placementLayers": [
+        "L0"
+      ],
+      "studio": {
+        "rendered": true,
+        "seconds": 0.987
+      },
+      "runtime": {
+        "L0": {
+          "size": [
+            0.8600000143051147,
+            0.12705460074288055,
+            0.8600000143051147
+          ],
+          "bounds": {
+            "min": [
+              44.020000755786896,
+              8.000000216692687,
+              184.17000609636307
+            ],
+            "max": [
+              44.88000077009201,
+              8.127054817435567,
+              185.03000611066818
+            ]
+          },
+          "bottom": 8.000000216692687,
+          "kind": "opaque",
+          "alphaTest": [
+            0
+          ],
+          "pixels": [
+            {
+              "live": {
+                "changed": 15121,
+                "averageDelta": 51,
+                "box": [
+                  0,
+                  10,
+                  167,
+                  123
+                ]
+              },
+              "disabledMask": null,
+              "graphicsOK": true
+            },
+            {
+              "live": {
+                "changed": 16296,
+                "averageDelta": 50,
+                "box": [
+                  0,
+                  0,
+                  167,
+                  133
+                ]
+              },
+              "disabledMask": null,
+              "graphicsOK": true
+            }
+          ],
+          "draws": 1,
+          "triangles": 447,
+          "simpleMaterial": true,
+          "pbrMaps": false,
+          "worldPigment": true,
+          "stand": true,
+          "surface": 8.000000114440917,
+          "layer": "L0",
+          "wet": false,
+          "farCulled": true,
+          "returns": true,
+          "actualSampleSha256": "c78b62a23de61c7d7f8944f1086eeba209ab01addacf5654b83b5ba083157fbd",
+          "seconds": 4.568
+        }
+      },
+      "technicalPass": true
+    },
+    {
+      "id": "kaykit:dungeon:rubble_half",
+      "source": {
+        "archiveSha256": "6acb859d1aefae074f937d1e6f13656a7312b2bdb6d9f1232ebdade8d93d6a1c",
+        "author": "Kay Lousberg",
+        "license": "CC0-1.0",
+        "licenseSha256": "3ad9bfddc7e218841ee558f6c462369230021192183a29e5ed1793942c752290",
+        "publisher": "https://kaylousberg.itch.io/kaykit-dungeon-pack",
+        "sourceFiles": [
+          {
+            "bytes": 17047,
+            "sha256": "ceb331d6ed53273da5e26808560bca8496f8f6ebc12d83b570c0e317560f1d03",
+            "uri": "dungeon_texture.png"
+          },
+          {
+            "bytes": 21764,
+            "sha256": "b7bd410520c16c0bf0407ae562be28d44e8de84146363e13d5c2bd99edf0f9d1",
+            "uri": "rubble_half.bin"
+          }
+        ],
+        "sourcePath": "KayKit_Dungeon_Pack_1.1_FREE/Assets/gltf/rubble_half.gltf",
+        "sourceSetSha256": "10976c7b2a5825299f0deb96adcbcecc16ae409a4907888f44a08cef10733d74",
+        "sourceSha256": "6afe02e2962410d95cd07dfdaea78c6dafd95eefeab3fdabe03d28b8f0200e68"
+      },
+      "artifact": "3086ecd5ea2ac593469cb79f065015e2dba9d11fd4f0de878d41cfda346e6b90.gltf",
+      "triangles": 390,
+      "nominalSize": [
+        0.759934,
+        0.665,
+        0.57
+      ],
+      "placementLayers": [
+        "L0"
+      ],
+      "studio": {
+        "rendered": true,
+        "seconds": 0.94
+      },
+      "runtime": {
+        "L0": {
+          "size": [
+            0.7599341702471776,
+            0.6649999928060417,
+            0.5700000154972145
+          ],
+          "bounds": {
+            "min": [
+              46.32003402709938,
+              7.999999998849308,
+              184.31500594619823
+            ],
+            "max": [
+              47.07996819734656,
+              8.66499999165535,
+              184.88500596169544
+            ]
+          },
+          "bottom": 7.999999998849308,
+          "kind": "opaque",
+          "alphaTest": [
+            0
+          ],
+          "pixels": [
+            {
+              "live": {
+                "changed": 22173,
+                "averageDelta": 101,
+                "box": [
+                  0,
+                  0,
+                  149,
+                  167
+                ]
+              },
+              "disabledMask": null,
+              "graphicsOK": true
+            },
+            {
+              "live": {
+                "changed": 19753,
+                "averageDelta": 81,
+                "box": [
+                  17,
+                  0,
+                  167,
+                  167
+                ]
+              },
+              "disabledMask": null,
+              "graphicsOK": true
+            }
+          ],
+          "draws": 1,
+          "triangles": 390,
+          "simpleMaterial": true,
+          "pbrMaps": false,
+          "worldPigment": true,
+          "stand": true,
+          "surface": 8.000000114440917,
+          "layer": "L0",
+          "wet": false,
+          "farCulled": true,
+          "returns": true,
+          "actualSampleSha256": "f0d8ea1746f02472d6a6f695f3e5e7adcb5c78be397937b8676f733083b256c8",
+          "seconds": 4.563
+        }
+      },
+      "technicalPass": true
+    },
+    {
+      "id": "kaykit:dungeon:wall_broken",
+      "source": {
+        "archiveSha256": "6acb859d1aefae074f937d1e6f13656a7312b2bdb6d9f1232ebdade8d93d6a1c",
+        "author": "Kay Lousberg",
+        "license": "CC0-1.0",
+        "licenseSha256": "3ad9bfddc7e218841ee558f6c462369230021192183a29e5ed1793942c752290",
+        "publisher": "https://kaylousberg.itch.io/kaykit-dungeon-pack",
+        "sourceFiles": [
+          {
+            "bytes": 17047,
+            "sha256": "ceb331d6ed53273da5e26808560bca8496f8f6ebc12d83b570c0e317560f1d03",
+            "uri": "dungeon_texture.png"
+          },
+          {
+            "bytes": 52128,
+            "sha256": "62f0c3611fdc8132f4b96eb9275ce9b12ee86b6564ab7688243461e62f818393",
+            "uri": "wall_broken.bin"
+          }
+        ],
+        "sourcePath": "KayKit_Dungeon_Pack_1.1_FREE/Assets/gltf/wall_broken.gltf",
+        "sourceSetSha256": "4629f4eda3763cd4d67867c1bb6b6557dc8636998c31cb23697df03c9fe84fa1",
+        "sourceSha256": "dbe92e94803622c436fb3aead68ede2c08056a96a04f70521f2de06d16e7f4e1"
+      },
+      "artifact": "7e24c4914571d5b7405568cf31688b995337528d49a76ae758c9dbc7c2e342e4.gltf",
+      "triangles": 784,
+      "nominalSize": [
+        0.68,
+        0.68,
+        0.17
+      ],
+      "placementLayers": [
+        "L0"
+      ],
+      "studio": {
+        "rendered": true,
+        "seconds": 0.992
+      },
+      "runtime": {
+        "L0": {
+          "size": [
+            0.6800000071525574,
+            0.6800000071525574,
+            0.16999999165534518
+          ],
+          "bounds": {
+            "min": [
+              48.610000759363174,
+              8,
+              184.51500610768795
+            ],
+            "max": [
+              49.29000076651573,
+              8.680000007152557,
+              184.6850060993433
+            ]
+          },
+          "bottom": 8,
+          "kind": "opaque",
+          "alphaTest": [
+            0
+          ],
+          "pixels": [
+            {
+              "live": {
+                "changed": 25086,
+                "averageDelta": 74,
+                "box": [
+                  0,
+                  0,
+                  167,
+                  167
+                ]
+              },
+              "disabledMask": null,
+              "graphicsOK": true
+            },
+            {
+              "live": {
+                "changed": 22939,
+                "averageDelta": 56,
+                "box": [
+                  0,
+                  0,
+                  167,
+                  167
+                ]
+              },
+              "disabledMask": null,
+              "graphicsOK": true
+            }
+          ],
+          "draws": 1,
+          "triangles": 784,
+          "simpleMaterial": true,
+          "pbrMaps": false,
+          "worldPigment": true,
+          "stand": true,
+          "surface": 8.000000114440917,
+          "layer": "L0",
+          "wet": false,
+          "farCulled": true,
+          "returns": true,
+          "actualSampleSha256": "2760910ab3f443a6f82b48bc6990689e9d6aa772e52a33050ab95e57479c8618",
+          "seconds": 4.317
+        }
+      },
+      "technicalPass": true
+    },
+    {
+      "id": "kaykit:dungeon:wall_half_endcap_sloped",
+      "source": {
+        "archiveSha256": "6acb859d1aefae074f937d1e6f13656a7312b2bdb6d9f1232ebdade8d93d6a1c",
+        "author": "Kay Lousberg",
+        "license": "CC0-1.0",
+        "licenseSha256": "3ad9bfddc7e218841ee558f6c462369230021192183a29e5ed1793942c752290",
+        "publisher": "https://kaylousberg.itch.io/kaykit-dungeon-pack",
+        "sourceFiles": [
+          {
+            "bytes": 17047,
+            "sha256": "ceb331d6ed53273da5e26808560bca8496f8f6ebc12d83b570c0e317560f1d03",
+            "uri": "dungeon_texture.png"
+          },
+          {
+            "bytes": 16100,
+            "sha256": "4d4de7c96d4912a8b22d95000eb9eb32e56a729385cb23b0f5d44c278d537e22",
+            "uri": "wall_half_endcap_sloped.bin"
+          }
+        ],
+        "sourcePath": "KayKit_Dungeon_Pack_1.1_FREE/Assets/gltf/wall_half_endcap_sloped.gltf",
+        "sourceSetSha256": "0cc4a50f3a15e9cc92e21966dd0f519da8bcbcc0ab4a4ddc73fcfdbc218a277f",
+        "sourceSha256": "21a54b96976d2d89b5ef9233ee03f2f627b888d12e8b86c15c379237bd4c299c"
+      },
+      "artifact": "e486921016682eb162b3c6ea9b64e089b1b6f337f33f777b6ac25215fdb3eab7.gltf",
+      "triangles": 230,
+      "nominalSize": [
+        0.34,
+        0.68,
+        0.17
+      ],
+      "placementLayers": [
+        "L0"
+      ],
+      "studio": {
+        "rendered": true,
+        "seconds": 0.979
+      },
+      "runtime": {
+        "L0": {
+          "size": [
+            0.34000000484287796,
+            0.6800000071525574,
+            0.16999999165534518
+          ],
+          "bounds": {
+            "min": [
+              51.02999892830849,
+              8,
+              184.51500610768795
+            ],
+            "max": [
+              51.369998933151365,
+              8.680000007152557,
+              184.6850060993433
+            ]
+          },
+          "bottom": 8,
+          "kind": "opaque",
+          "alphaTest": [
+            0
+          ],
+          "pixels": [
+            {
+              "live": {
+                "changed": 10679,
+                "averageDelta": 76,
+                "box": [
+                  31,
+                  0,
+                  131,
+                  167
+                ]
+              },
+              "disabledMask": null,
+              "graphicsOK": true
+            },
+            {
+              "live": {
+                "changed": 9012,
+                "averageDelta": 59,
+                "box": [
+                  41,
+                  5,
+                  135,
+                  167
+                ]
+              },
+              "disabledMask": null,
+              "graphicsOK": true
+            }
+          ],
+          "draws": 1,
+          "triangles": 230,
+          "simpleMaterial": true,
+          "pbrMaps": false,
+          "worldPigment": true,
+          "stand": true,
+          "surface": 8.000000114440917,
+          "layer": "L0",
+          "wet": false,
+          "farCulled": true,
+          "returns": true,
+          "actualSampleSha256": "ab29e549c7f1d68e7dd7ccbaea5c727016a44a6f12e73f99df16c75930b68400",
+          "seconds": 4.538
+        }
+      },
+      "technicalPass": true
+    }
+  ]
+}
