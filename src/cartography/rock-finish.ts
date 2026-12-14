@@ -129,7 +129,7 @@ export function mountRock(
        diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.39,.24,.125)*(.72+grit*.46),span*tread*.94);
      }` : ""}
 
-   }else if(rockClass.x>7.5 && rockClass.x<8.5){
+   }else if(rockClass.x>5.15 && rockClass.x<5.35){
      // The atrium roof's timber grain follows the long header, not gravity.
      float grain=bedding(vec2((p0.y+.31*p0.z)*23.0,p0.x*1.58+drift*.9));
      diffuseColor.rgb*=.57+.90*grain;

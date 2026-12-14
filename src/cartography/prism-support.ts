@@ -118,7 +118,7 @@ export function mountPrismSupports(scene:T.Scene,shell:T.Mesh,phys:Physics,plan:
       if(roofAt(-119.22+i*12.44/50,zz).point.y<y+depth+.12)
         throw Error("承顶梁主体穿岩");
     }
-    box(new T.Vector3(-119.22,y,z),new T.Vector3(-106.78,y,z),.28,depth,0x965a40,8);
+    box(new T.Vector3(-119.22,y,z),new T.Vector3(-106.78,y,z),.28,depth,0x965a40,5.25);
     for(const [x,sign] of [[-119,1],[-107,-1]]){
       // A full-bearing head and stout knee close the force path past each
       // long timber column; knees stay above the old flange/play space.
@@ -130,7 +130,7 @@ export function mountPrismSupports(scene:T.Scene,shell:T.Mesh,phys:Physics,plan:
       const top=middle.clone().add(new T.Vector3(0,.25,0)), q:{at:number[];rayDelta:number}[]=[];
       // Twist each separate shim to all four surveyed roof corners; the
       // joined diagonal face is not a floating beam placed on an approximation.
-      box(middle,top,.174,.32,0x977154,8,v=>{
+      box(middle,top,.174,.32,0x977154,5.25,v=>{
         const h=roofAt(v.x,v.z);
         const proof=h.point.clone().addScaledVector(up,-.21);
         const diff=Math.abs(phys.ray(proof,up,.29)-.21);
