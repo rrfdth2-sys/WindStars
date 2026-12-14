@@ -4,7 +4,7 @@ import {dirname,resolve} from "node:path";
 import {loadForge} from "../tools/forge-loader.mjs";
 import {digest} from "../tools/forge.mjs";
 const [input,out,variant]=process.argv.slice(2);
-assert(variant===undefined||variant==='grounded');
+assert(variant===undefined||variant==='grounded'||variant==='roof');
 assert(input&&out&&realpathSync(dirname(out))===resolve(".studio-build/prism"),"output needs a fresh Prism workspace file");
 const read=p=>JSON.parse(readFileSync(p,"utf8")), base=read(input);
 const r=read("studio/examples/prism-b19-support.json"), artifact=structuredClone(base);
@@ -14,7 +14,7 @@ assert.equal(digest(original),"ad7bb3427d72304143adcfbce78909a860276620c29c92d76
 const group=artifact.areas.find(a=>a.id===r.area).caveStudy.production.find(a=>a.id===r.child);
 const fits=group.caveStudy.fittings.filter(f=>r.fittings.includes(f.id));
 assert.equal(fits.length,2);
-for(const f of fits){assert(!f.support);f.support=variant==='grounded'&&f.id==='entry-collar'?'prism-grounded-v2':r.support;}
+for(const f of fits){assert(!f.support);f.support=variant&&f.id==='entry-collar'?(variant==='roof'?'prism-roof-v3':'prism-grounded-v2'):r.support;}
 const cooked=run(artifact), stripped=structuredClone(cooked);
 for(const f of stripped.find(a=>a.id===r.area).caveStudy.fittings)delete f.support;
 assert.deepEqual(stripped,original,"repair cannot alter coordinates, host data or content closure");

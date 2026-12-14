@@ -3,7 +3,7 @@ import {readFileSync,writeFileSync,mkdirSync} from "node:fs";
 import {createHash} from "node:crypto";
 import {withBrowser,manual,ready} from "./browser.mjs";
 const [base,next,out,variant]=process.argv.slice(2);
-const grounded=variant==='grounded';
+const roof=variant==='roof', grounded=roof||variant==='grounded';
 assert(base&&next&&out);
 mkdirSync(out,{recursive:true});
 const run=async(label,file)=>withBrowser(async page=>{
@@ -73,7 +73,7 @@ const run=async(label,file)=>withBrowser(async page=>{
      isolatedRenderDelta={draws:render.draws-without.draws,triangles:render.triangles-without.triangles};
    }
    return {floor,high,piers,pierRays,wet,meshes,colliders,render,isolatedRenderDelta,lights:scene.children.filter(o=>o.isPointLight).length,
-     placements:supports?.userData.survey??[],foundations:supports?.userData.foundations??[], faces:supports?.geometry.index.count/3||0,
+     placements:supports?.userData.survey??[],foundations:supports?.userData.foundations??[],roofPads:supports?.userData.roofPads??[], faces:supports?.geometry.index.count/3||0,
      marks:world.markers.map(m=>[m.id,m.layer,m.at.toArray()]),
      fixedNav:scene.getObjectByName("wayfinding/boards")?.children.map(o=>[o.name,o.rotation.y,o.position.toArray()]),
      tracks:phys.carriers.filter(c=>c.line).map(c=>[c.line.id,c.line.points]),
@@ -86,31 +86,57 @@ const run=async(label,file)=>withBrowser(async page=>{
    ["near-bay",[-118.5,-6.6,-91.4],[-114.75,-5.8,-97.4]],
    ["near-frame",[-118,-7.1,-92.6],[-113,-8.1,-85.23]],
    ["grounded-side",[-118.5,-8.3,-90],[-115.9,-8.1,-84.96]],
-   ["grounded-far",[-112,-8.5,-91],[-107.5,-8.1,-85]]
+   ["grounded-far",[-112,-8.5,-91],[-107.5,-8.1,-85]],
+   ...(roof?[["roof-head",[-118.5,-8.4,-92.5],[-113,-5.15,-85]],["roof-pack",[-116.2,-5.3,-88.9],[-113,-4.95,-84.76]]]:[])
  ]){
    await page.evaluate(({pos,look})=>prismCamera(pos,look),{pos,look});
    const f=out+"/"+label+"-"+tag+".png";
    await page.screenshot({path:f,timeout:90000});
    shots.push({tag,sha:hash(f)});
  }
- return {...scene,shots};
+ const flight=roof?await page.evaluate(()=>{
+   const {phys,p}=debug,V=p.constructor;
+   const sim=(pt,delta,steps)=>{
+     const q=new V(...pt), vel=new V();
+     phys.warp(q);
+     for(let t=0;t<steps;t++) phys.move(q,vel,21.46,delta);
+     return q.toArray();
+   };
+   const direct=sim([-113,-9.59,-84.66],{x:0,y:.17,z:0},28);
+   const face=sim([-113,-6.75,-86.04],{x:0,y:0,z:.14},17);
+   const release=sim(face,{x:0,y:0,z:-.14},5);
+   const floor=sim([-113,-9.69,-87.7],{x:0,y:0,z:.13},32);
+   const underside=phys.ray(new V(-113,-7.62,-84.66),new V(0,1,0),3)-7.62;
+   const freeHeight=underside-(-9.7);
+   return {direct,face,release,floor,underside,freeHeight};
+ }) : null;
+ return {...scene,shots,flight};
 },{viewport:{width:1240,height:560},deviceScaleFactor:1});
-const [prior,after]=await Promise.all([run("B19",base),run("prism",next)]);
+const [prior,after]=await Promise.all([run(roof?"grounded-before-roof":"B19",base),run("prism",next)]);
 if(grounded){
- assert.equal(prior.placements.length,4);
+ assert.equal(prior.placements.length,roof?2:4);
  assert.deepEqual(prior.placements.slice(0,2),after.placements);
+ if(roof){assert.deepEqual(prior.foundations,after.foundations); assert.equal(after.roofPads.length,3); assert(after.roofPads.every(p=>p.rockSamples.length===4&&p.rockSamples.every(r=>r.rayDelta<.014)));}
  assert.equal(after.foundations.length,2);
  assert(after.foundations.every(f=>f.rayDelta<.014&&f.minClearance>=2.25));
  assert(after.pierRays.every(t=>Math.abs(t-(1.35-.62))<.012),"both existing tower collisions still fixed, exact, and solid");
 }else assert(!prior.placements.length&&after.placements.length===4);
 assert(after.placements.every(p=>p.rayDelta<.014&&p.clearance>=2.25&&p.samples===7));
-assert(after.isolatedRenderDelta.draws>=1 && after.isolatedRenderDelta.draws<=2 && after.isolatedRenderDelta.triangles<=(grounded?228:190), JSON.stringify(after.isolatedRenderDelta));
-for(const field of ["floor","high","piers","pierRays","wet","meshes","colliders","lights","marks","fixedNav","tracks","old"])
+assert(after.isolatedRenderDelta.draws>=1 && after.isolatedRenderDelta.draws<=2 && after.isolatedRenderDelta.triangles<=(roof?300:grounded?228:190), JSON.stringify(after.isolatedRenderDelta));
+for(const field of ["floor","high","piers","pierRays","wet","meshes","lights","marks","fixedNav","tracks","old"])
  assert.deepEqual(prior[field],after[field],field);
+assert.equal(after.colliders-prior.colliders,roof?1:0);
+if (roof) {
+ assert(after.flight.freeHeight>3.85&&after.flight.freeHeight<3.95,JSON.stringify(after.flight));
+ assert(after.flight.direct[1]+1.72<=after.flight.underside+.025,JSON.stringify(after.flight));
+ assert(prior.flight.direct[1]>after.flight.direct[1]+.65);
+ assert(after.flight.face[2]<-85.16&&after.flight.release[2]<after.flight.face[2]-.50,JSON.stringify(after.flight));
+ assert(after.flight.floor[2]>-84.4,JSON.stringify(after.flight));
+}
 assert.equal(prior.old,"original-prism-slot-untouched");
 const result={floor:prior.floor.length,legalFloor:prior.floor.filter(x=>x[0]&&x[2]).length,
  high:prior.high.length,legalHigh:prior.high.filter(x=>x[0]&&x[2]).length,wet:prior.wet.length,
  footingSamples:prior.piers.length,priorReachableFootingSamples:prior.piers.filter(x=>x[0]&&x[2]).length,
- pierRays:after.pierRays,foundations:after.foundations,virtualContacts:after.placements,colliders:after.colliders,lights:after.lights,markers:after.marks.length,savedSlotUntouched:true,
+ pierRays:after.pierRays,foundations:after.foundations,roofPads:after.roofPads,flight:{prior:prior.flight,after:after.flight},virtualContacts:after.placements,colliders:after.colliders,lights:after.lights,markers:after.marks.length,savedSlotUntouched:true,
  tracks:after.tracks.length,geometry:after.meshes,faces:after.faces,render:{base:prior.render,candidate:after.render,isolatedDelta:after.isolatedRenderDelta},shots:{base:prior.shots,candidate:after.shots}};
 writeFileSync(out+"/receipt.json",JSON.stringify(result,null,2)+"\n");console.log(JSON.stringify(result));

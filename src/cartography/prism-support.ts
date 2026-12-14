@@ -15,20 +15,23 @@ const points:{
 // colliders and historic walkable envelopes stay exactly where they were.
 export function mountPrismSupports(scene:T.Scene,shell:T.Mesh,phys:Physics,plan:Study,material:T.Material) {
   const active=new Set((plan.fittings??[]).filter(f=>f.support==="prism-anchors-v1").map(f=>f.id));
-  const grounded=plan.fittings?.some(f=>f.id==="entry-collar"&&f.support==="prism-grounded-v2");
+  const collar=plan.fittings?.find(f=>f.id==="entry-collar")?.support;
+  const roofBearing=collar==="prism-roof-v3", grounded=roofBearing||collar==="prism-grounded-v2";
   if(!active.size&&!grounded)return;
   shell.updateWorldMatrix(true,false);
   phys.world.updateSceneQueries();
   const pos:number[]=[], col:number[]=[], idx:number[]=[], tag:number[]=[], bleed:number[]=[];
   const report:{id:string;source:string;start:number[];joint:number[];rock:number[];length:number;rayDelta:number;clearance:number;samples:number}[]=[];
   const V=(v:XYZ)=>new T.Vector3(...v);
-  const box=(a:T.Vector3,b:T.Vector3,w:number,h:number,color:number,trait:number)=>{
+  const box=(a:T.Vector3,b:T.Vector3,w:number,h:number,color:number,trait:number,top?: (p:T.Vector3)=>number)=>{
     const n=b.clone().sub(a).normalize();
     const reference=Math.abs(n.y)>.9?new T.Vector3(1,0,0):new T.Vector3(0,1,0);
     const across=reference.cross(n).normalize().multiplyScalar(w), side=n.clone().cross(across).normalize().multiplyScalar(h);
     const start=pos.length/3;
     for(const which of [a,b])for(const [i,j] of [[-1,-1],[1,-1],[1,1],[-1,1]]){
-      pos.push(...which.clone().addScaledVector(across,i).addScaledVector(side,j).toArray());
+      const corner=which.clone().addScaledVector(across,i).addScaledVector(side,j);
+      if(top&&which===b)corner.y=top(corner);
+      pos.push(...corner.toArray());
       col.push(...new T.Color(color).toArray());
       tag.push(trait,.83);
       bleed.push(0,0,0);
@@ -79,7 +82,8 @@ export function mountPrismSupports(scene:T.Scene,shell:T.Mesh,phys:Physics,plan:
       // Both footings visibly reach the old floor. Those stone/timber
       // replacements occupy the existing full-height cylindrical colliders.
       box(base.clone().add(new T.Vector3(0,-.025,0)),base.clone().add(new T.Vector3(0,.32,0)),plinthHalf,plinthHalf,0x645d67,1);
-      box(base.clone().add(new T.Vector3(0,.28,0)), throat.clone().add(new T.Vector3(0,.16,0)),timberHalf,timberHalf,0x815137,5);
+      const woodTop=roofBearing?new T.Vector3(x0,-5.19,z):throat.clone().add(new T.Vector3(0,.16,0));
+      box(base.clone().add(new T.Vector3(0,.28,0)), woodTop,timberHalf,timberHalf,0x815137,5);
       box(throat.clone().add(new T.Vector3(0,-.145,0)),throat.clone().add(new T.Vector3(0,.065,0)),.428,.428,0x775750,5);
       // Short deep mortise caps join each standing jamb to its own pier,
       // rather than occupying the floor or spanning the center opening.
@@ -95,6 +99,53 @@ export function mountPrismSupports(scene:T.Scene,shell:T.Mesh,phys:Physics,plan:
       foundations.push({base:base.toArray(),limb:throat.toArray(),join:landing.toArray(),jambContact:jambContact.point.toArray(),rayDelta,minClearance});
     }
   }
+  const roofPads:{at:number[];rockSamples:{at:number[];rayDelta:number}[]}[]=[];
+  if(roofBearing){
+    const roofStart=pos.length/3, roofFirstFace=idx.length;
+    const ground=scene.getObjectByName("network/rock")!;
+    const up=new T.Vector3(0,1,0);
+    const y=-5.49, depth=.315, z=-84.62;
+    const roofAt=(x:number,z:number)=>{
+      const hit=new T.Raycaster(new T.Vector3(x,-5.94,z),up,.47,7).intersectObjects([shell,ground],false)[0];
+      if(!hit?.face||hit.face.normal.y>-.15)throw Error("承顶梁探不到原洞顶");
+      return hit;
+    };
+    // Outer collar top is historically accessible. A 0.45 m setback
+    // from its easternmost sampled foot center preserves its body clearance.
+    const clearanceFromUpperLedge=(z-.28)-(-85.35);
+    if(clearanceFromUpperLedge<.40)throw Error("承顶梁侵入旧高落脚点包络");
+    for(let i=0;i<=50;i++)for(const zz of [z-.28,z,z+.28]){
+      if(roofAt(-119.22+i*12.44/50,zz).point.y<y+depth+.12)
+        throw Error("承顶梁主体穿岩");
+    }
+    box(new T.Vector3(-119.22,y,z),new T.Vector3(-106.78,y,z),.28,depth,0x965a40,8);
+    for(const [x,sign] of [[-119,1],[-107,-1]]){
+      // A full-bearing head and stout knee close the force path past each
+      // long timber column; knees stay above the old flange/play space.
+      box(new T.Vector3(x,-5.67,-84.83),new T.Vector3(x,-5.28,-84.83),.424,.424,0x78514b,5);
+      box(new T.Vector3(x,-6.42,-84.83),new T.Vector3(x+sign*1.57,-5.63,z),.205,.224,0x81533e,5);
+    }
+    for(const x of [-114.25,-113,-111.75]){
+      const middle=new T.Vector3(x,y+depth-.035,-84.70);
+      const top=middle.clone().add(new T.Vector3(0,.25,0)), q:{at:number[];rayDelta:number}[]=[];
+      // Twist each separate shim to all four surveyed roof corners; the
+      // joined diagonal face is not a floating beam placed on an approximation.
+      box(middle,top,.174,.32,0x977154,8,v=>{
+        const h=roofAt(v.x,v.z);
+        const proof=h.point.clone().addScaledVector(up,-.21);
+        const diff=Math.abs(phys.ray(proof,up,.29)-.21);
+        if(diff>.014||h.face!.normal.y>-.60||h.point.y>y+depth+.77)
+          throw Error("撑顶垫木与原洞顶接触超出门限");
+        q.push({at:h.point.toArray(),rayDelta:diff});
+        return h.point.y+.055;
+      });
+      roofPads.push({at:middle.toArray(),rockSamples:q});
+    }
+    // The old grounded posts keep their original discs. Only new wood at
+    // flight/boost altitude needs matching collision; use the exact emitted
+    // surfaces, not a broad invisible box across the opening.
+    phys.shell(pos.slice(roofStart*3),idx.slice(roofFirstFace).map(n=>n-roofStart),0);
+  }
   const g=new T.BufferGeometry();
   g.setAttribute("position",new T.Float32BufferAttribute(pos,3));
   g.setAttribute("color",new T.Float32BufferAttribute(col,3));
@@ -106,5 +157,6 @@ export function mountPrismSupports(scene:T.Scene,shell:T.Mesh,phys:Physics,plan:
   supports.userData.dynamic=true;
   supports.userData.survey=report;
   supports.userData.foundations=foundations;
+  supports.userData.roofPads=roofPads;
   scene.add(supports);
 }
