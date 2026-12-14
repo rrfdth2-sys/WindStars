@@ -1,0 +1,96 @@
+--- a/prototype/sim.ts
++++ b/prototype/sim.ts
+@@ -16,7 +16,14 @@
+   targetSpeedMps: number; brakeMps2: number; moveGrantM: number; turnoutLock: 'hold';
+ };
+ 
+-export function createSim(cfg: TransportConfigFile, opt?: { physicalEdgeId: string }) {
++type CertifiedEnvelope = {
++  hardEndS: number; maxPositiveAccel: number; minEmergencyDecel: number; minServiceDecel: number; stopReserveM: number;
++};
++type EnclosedCommand = Omit<PhysicalCommand,'schema'> & {
++  schema: 'windstars.m01.command.v2'; authorityRemainingM: number;
++  physicalStepCeilingM: number; emergencyStopReserveM: number;
++};
++export function createSim(cfg: TransportConfigFile, opt?: { physicalEdgeId: string; envelope?: CertifiedEnvelope }) {
+   const net = cfg.network, spec = cfg.carts[0], prog = cfg.programs[0];
+   const edges = new Map(net.edges.map(e => [e.id, e]));
+   const len = (e: TrackEdge) => e.points.slice(1).reduce((t, p, i) => t + dist(e.points[i], p), 0);
+@@ -226,12 +233,16 @@
+   let feedbackTick: number | null = null;
+   let physicalFault = false;
+   let previousPhysical: PhysicalFeedback | undefined;
+-  function physicalFeedback(input: unknown): PhysicalCommand {
++  let priorGrant: number | undefined;
++  function physicalFeedback(input: unknown): PhysicalCommand | EnclosedCommand {
+     const brake = (value: number) => Number.isFinite(value) && value > 0 ? value : 0;
+-    const stop = (stopReason: string): PhysicalCommand => ({
+-      schema: 'windstars.m01.command.v1', ackTick: feedbackTick, stopReason,
+-      targetSpeedMps: 0, brakeMps2: brake(spec.emergencyBrake), moveGrantM: 0, turnoutLock: 'hold',
+-    });
++    const envelope = opt?.envelope;
++    const stop = (stopReason: string): PhysicalCommand | EnclosedCommand => {
++      const cmd = { ackTick: feedbackTick, stopReason, targetSpeedMps: 0,
++        brakeMps2: brake(spec.emergencyBrake), moveGrantM: 0, turnoutLock:'hold' as const };
++      return envelope ? { ...cmd, schema:'windstars.m01.command.v2', authorityRemainingM:0,
++        physicalStepCeilingM:0, emergencyStopReserveM:0 } : { ...cmd, schema:'windstars.m01.command.v1' };
++    };
+     if (!opt || opt.physicalEdgeId !== start.edgeId ||
+         ![spec.maxSpeed, spec.serviceBrake, spec.emergencyBrake].every(x => brake(x) > 0))
+       return stop('not-armed');
+@@ -255,8 +266,55 @@
+         Math.abs(f.s - previousPhysical.s) > Math.max(f.speed, previousPhysical.speed) * H + .015)) {
+       physicalFault = true; return stop('incoherent-motion');
+     }
++    if (envelope && previousPhysical && priorGrant !== undefined &&
++        (f.s-previousPhysical.s)*f.dir > priorGrant + 1e-6) {
++      physicalFault=true; return stop('physical-grant-overrun');
++    }
+     feedbackTick = f.tick;
+     if (f.fault !== null) { physicalFault = true; return stop('physical-' + f.fault); }
++    if (envelope) {
++      const goal = net.stations.find(s=>s.id===prog.legs[0]?.to);
++      if (edge.id!=='m01p-flat-proxy' || f.dir!==1 || net.edges.length!==1 ||
++          !goal || goal.edgeId!==edge.id || goal.s!==7.5 || liftOfDeck(edge.id) ||
++          edge.points.length!==2 ||
++          !edge.points.every((p,i)=>p.x===(i===0?-32:-4)&&p.y===142.18&&p.z===31) ||
++          Object.keys(envelope).sort().join(',')!=='hardEndS,maxPositiveAccel,minEmergencyDecel,minServiceDecel,stopReserveM' ||
++          !Object.values(envelope).every(x => typeof x==="number" && Number.isFinite(x) && x>0) ||
++          envelope.hardEndS!==7.55 || envelope.hardEndS>L(edge.id) ||
++          envelope.minServiceDecel>spec.serviceBrake || envelope.minEmergencyDecel>spec.emergencyBrake ||
++          envelope.minServiceDecel>envelope.minEmergencyDecel)
++        return stop('uncertified-envelope');
++      previousPhysical={...f};
++      Object.assign(cart,{edgeId:f.edgeId,s:f.s,facing:f.dir,v:f.speed});
++      const authorityRemainingM=envelope.hardEndS-f.s;
++      if (authorityRemainingM<0) { physicalFault=true;return stop('physical-hard-end-overrun'); }
++      // Semi-implicit conservative bound: a whole step at the largest possible
++      // forward end-speed. No promise that the chassis instantaneously meets its servo target.
++      const futureSpeed=f.speed+envelope.maxPositiveAccel*H;
++      const physicalStepCeilingM=futureSpeed*H;
++      // Allow one latency tick then a pessimistic constant net emergency decel.
++      const emergencyStopReserveM=physicalStepCeilingM+futureSpeed**2/(2*envelope.minEmergencyDecel)+envelope.stopReserveM;
++      const serviceReserveM=physicalStepCeilingM+futureSpeed**2/(2*envelope.minServiceDecel)+envelope.stopReserveM;
++      const remainingToMarker=Math.max(0,goal.s-f.s);
++      let stopReason:string|null=null, brakeMps2=0, targetSpeedMps=0;
++      if (physicalStepCeilingM>authorityRemainingM || (f.speed>.001 && emergencyStopReserveM>authorityRemainingM)) {
++        stopReason='insufficient-stopping-authority';brakeMps2=spec.emergencyBrake;physicalFault=true;
++      } else if (remainingToMarker<=SNAP || f.s>=goal.s) {
++        stopReason='terminal-braking';brakeMps2=spec.serviceBrake;
++      } else if (f.speed>.001 && serviceReserveM>=remainingToMarker) {
++        stopReason='early-braking';brakeMps2=spec.serviceBrake;
++      } else {
++        const direct=plan(edge.id,f.dir,false,prog.legs[0],f.s);
++        if(!direct||direct.length!==1)return stop('unmapped-transport');
++        route=direct;step=0;
++        targetSpeedMps=targetSpeed(authority(),f.speed);
++        if (f.speed>targetSpeedMps) brakeMps2=spec.serviceBrake;
++      }
++      const moveGrantM=Math.min(authorityRemainingM,physicalStepCeilingM);
++      priorGrant=moveGrantM;
++      return {schema:'windstars.m01.command.v2',ackTick:feedbackTick,stopReason,targetSpeedMps,brakeMps2,
++        moveGrantM,turnoutLock:'hold',authorityRemainingM,physicalStepCeilingM,emergencyStopReserveM};
++    }
+     const direct = plan(edge.id, f.dir, false, prog.legs[0], f.s);
+     if (!direct || direct.length !== 1 || liftOfDeck(edge.id)) return stop('unmapped-transport');
+     previousPhysical = { ...f };
