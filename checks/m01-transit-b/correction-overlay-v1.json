@@ -1,0 +1,151 @@
+{
+  "schema": "windstars.lab.transit-b-correction/1",
+  "scope": "isolated-static-only",
+  "production": false,
+  "autoplace": false,
+  "originalB": "e25b95b753dad2596d0c4ec61735f46e9ffff469d596b251cb7a14061adedf02",
+  "distance": {
+    "grade": "horizontal_metres",
+    "stationsAndStops": "3d_chainage_metres"
+  },
+  "labA": {
+    "status": "STATIC_CHAIN_CLOSED",
+    "chainLength": 40,
+    "nodes": [
+      [
+        "N_LAB_A_01",
+        0
+      ],
+      [
+        "N_LAB_A_02",
+        4
+      ],
+      [
+        "N_LAB_A_03",
+        36
+      ],
+      [
+        "N_LAB_A_04",
+        40
+      ]
+    ],
+    "baseRail": [
+      [
+        0,
+        8
+      ],
+      [
+        8,
+        16
+      ],
+      [
+        16,
+        24
+      ],
+      [
+        24,
+        32
+      ],
+      [
+        32,
+        40
+      ]
+    ],
+    "stationSideOverlays": [
+      [
+        "ST_LAB_A_WEST",
+        0,
+        8
+      ],
+      [
+        "ST_LAB_A_EAST",
+        32,
+        40
+      ]
+    ],
+    "brakeOverlays": [
+      [
+        4,
+        8
+      ],
+      [
+        32,
+        36
+      ]
+    ],
+    "stops": [
+      4,
+      36
+    ],
+    "buffers": [
+      0,
+      40
+    ]
+  },
+  "labB": {
+    "status": "HOLD_LAYOUT",
+    "targetRise": 3.84,
+    "plateauRun": 28,
+    "gradePct": 12,
+    "easements": [
+      4,
+      4
+    ],
+    "curveGroups": [
+      [
+        6,
+        45,
+        2
+      ],
+      [
+        8,
+        45,
+        2
+      ]
+    ],
+    "brakeRuns": [
+      4
+    ],
+    "stationSideOverlaysNotAdditive": true,
+    "arithmeticHorizontalRun": 61.99114857512855
+  },
+  "labF": {
+    "status": "HOLD_LAYOUT",
+    "targetRise": 8,
+    "liftStroke": 8,
+    "plateauRun": 62.666666666666664,
+    "gradePct": 12,
+    "easements": [
+      4,
+      4
+    ],
+    "arithmeticGradeZoneRun": 70.66666666666667
+  },
+  "hardware": {
+    "cart": {
+      "requiredLength": 2.4,
+      "measuredLength": 1.8,
+      "measuredWidth": 1.24,
+      "measuredLoadedHeight": 1.33,
+      "status": "HOLD_PROXY"
+    },
+    "lift": {
+      "requiredClearRailLength": 4,
+      "measuredRailLength": 3,
+      "status": "HOLD_PROXY"
+    },
+    "rail": {
+      "innerGauge": 1,
+      "centerSpacing": 1.06,
+      "railTopFromFoundation": 0.18,
+      "straightProxyTris": 132,
+      "seam": {
+        "kind": "original-triangle-projection",
+        "flushUnsupported": 0,
+        "gap20mmUnsupported": 9,
+        "raysPerCase": 48,
+        "physics": "NOT RUN"
+      }
+    }
+  }
+}
