@@ -79,6 +79,7 @@ export class Adventure {
     public phys: Physics,
     public valley: Valley,
     public toast: (s: string) => void,
+    private readonly trialDryDepth?: (p:T.Vector3)=>boolean,
   ) {
     this.fx = new Effects(scene);
     this.wake = ripples(scene);
@@ -556,7 +557,8 @@ export class Adventure {
         if (fall < -10) this.shake = 0.14;
       }
     }
-    if ((p.y < -13 && !depthRegion(p)) || !Number.isFinite(p.y))
+    if (!Number.isFinite(p.y) ||
+        (p.y < -13 && !depthRegion(p) && !(import.meta.env.DEV && this.trialDryDepth?.(p))))
       this.warp(0, ground(0, 115), 115, 0);
     const sp = hypot(v.x, v.z);
     if (this.left <= 0 && !this.air && !this.swim) {
