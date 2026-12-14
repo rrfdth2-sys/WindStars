@@ -21,7 +21,14 @@ const { compile, assertReady } = await loadForge(),
 const built = compile(recipe),
   ext = assertReady(built);
 const { height } = await loadForge("/src/land.ts");
-const start = [240, height(240, 132), 132, "L0"];
+const approach = process.env.V01_APPROACH
+  ? read(process.env.V01_APPROACH)
+  : [[240, 132]];
+const [sx, sz] = approach[0];
+const jade = baseline[0].ways
+  .find((w) => w.id === "jade-east")
+  .points.find(([x, , z]) => x === sx && z === sz);
+const start = jade ?? [sx, height(sx, sz), sz, "L0"];
 const cfg = {
   id: "windstars-underground-review",
   districts: [...baseline, ...ext],
@@ -58,7 +65,7 @@ try {
     }, cfg);
     const { state, go, drive, shot } = await pilot(page, {
       url: "/?studio=2",
-      start: [240, 132],
+      start: [sx, sz],
       prefix: "v01-a-",
     });
     await drive(45);
@@ -89,6 +96,28 @@ try {
       game.tick = (...args) => {
         const before = p.clone();
         oldTick(...args);
+        if (!trace.gaps) trace.gaps = [];
+        if (!phys.grounded || game.climb) {
+          const last = trace.gaps.at(-1);
+          if (!last || last.end < trace.steps - 1) {
+            trace.gaps.push({
+              start: trace.steps,
+              end: trace.steps,
+              from: p.toArray().map((v) => +v.toFixed(2)),
+              to: null,
+              climb: 0,
+              peakGap: 0,
+            });
+          }
+          const gap = trace.gaps.at(-1);
+          gap.to = p.toArray().map((v) => +v.toFixed(2));
+          gap.end = trace.steps;
+          if (game.climb) gap.climb++;
+          gap.peakGap = Math.max(
+            gap.peakGap,
+            +Math.abs(land.height(p.x, p.z) - p.y).toFixed(3),
+          );
+        }
         trace.steps++;
         if (!phys.grounded) trace.air++;
         if (game.climb) trace.climb++;
@@ -178,6 +207,7 @@ try {
     };
     await visit("old");
     const route = [
+      ...approach.slice(1),
       [246, 132],
       [250, 132],
       [260, 132],
@@ -189,7 +219,8 @@ try {
     for (const [i, [x, z]] of route.entries()) {
       await go(x, z, "L0");
       await visit("outbound");
-      if (i === 1 || i === 3 || i === 6) await shot("outbound-" + i);
+      const k = i - approach.length + 1;
+      if (k === 1 || k === 3 || k === 6) await shot("outbound-" + k);
     }
     const outerSave = await page.evaluate(() => {
       debug.save();
@@ -213,7 +244,7 @@ try {
     for (const [x, z] of route
       .slice(0, -1)
       .reverse()
-      .concat([[240, 132]])) {
+      .concat([[sx, sz]])) {
       await go(x, z, "L0");
       await visit("return");
     }
