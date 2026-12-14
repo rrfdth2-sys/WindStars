@@ -34,8 +34,8 @@ function chain(a){
  }};
 }
 
-function proofLoad(host,models,scene,withdraw){
- const a=makeRig(host,models,scene,{layout:oneAssembly,localFrame:true,substeps:6}),tr=a.assembly;
+function proofLoad(host,models,scene,withdraw,deepSolve=false){
+ const a=makeRig(host,models,scene,{layout:oneAssembly,localFrame:true,substeps:6,deepSolve}),tr=a.assembly;
  try{
    prime(a,gates());
    const r=tr.parts.get("connecting_rod").body,t=chain(a),z=r.translation().z;
@@ -65,8 +65,8 @@ function prime(a,g){
 const mutations=["missing_nose","missing_dog","pin_removed","missing_catch","unlocked","jam","frog_jam","not_seated",
      "occupied_entry","occupied_main","occupied_diverging","occupied_middle",
      "occupied_during_throw","wrong_route"];
-function negative(host,models,scene,kind){
- const a=makeRig(host,models,scene,{layout:oneAssembly,localFrame:true,substeps:6}), tr=a.assembly;
+function negative(host,models,scene,kind,deepSolve=false){
+ const a=makeRig(host,models,scene,{layout:oneAssembly,localFrame:true,substeps:6,deepSolve}), tr=a.assembly;
  try{
    const g=gates();prime(a,g);
    const at=a.sample().s;
@@ -124,8 +124,8 @@ function negative(host,models,scene,kind){
  }finally{a.free()}
 }
 
-function fullStroke(host,models,scene,render){
- const a=makeRig(host,models,scene,{layout:oneAssembly,localFrame:true,substeps:6, show:!!render}),tr=a.assembly;
+function fullStroke(host,models,scene,render,deepSolve=false){
+ const a=makeRig(host,models,scene,{layout:oneAssembly,localFrame:true,substeps:6,deepSolve, show:!!render}),tr=a.assembly;
  try{
    const g=gates();prime(a,g);
    const start=snapshot(tr.sensors());
@@ -166,14 +166,14 @@ function fullStroke(host,models,scene,render){
  }finally{a.free()}
 }
 
-export function preflight(host,models,scene,render){
+export function preflight(host,models,scene,render,deepSolve=false){
  const t=performance.now();
- const negatives=mutations.map(k=>negative(host,models,scene,k));
- const pin=[false,true].map(remove=>proofLoad(host,models,scene,remove));
+ const negatives=mutations.map(k=>negative(host,models,scene,k,deepSolve));
+ const pin=[false,true].map(remove=>proofLoad(host,models,scene,remove,deepSolve));
  check(pin[0].lockContactNs>0&&pin[1].lockContactNs===0&&pin[0].maxTravelM<pin[1].maxTravelM,"pin did not hold");
- const stroke=fullStroke(host,models,scene,render);
+ const stroke=fullStroke(host,models,scene,render,deepSolve);
  return {schema:"m2.b3.host.rejections.v3",step:host.step,ms:performance.now()-t,
-    negatives,pin,stroke,gate:"ISOLATED_STATIONARY_ONLY",authority:"HOLD",throughDrive:"NOT RUN",
+    negatives,pin,stroke,deepSolve,gate:"ISOLATED_STATIONARY_ONLY",authority:"HOLD",throughDrive:"NOT RUN",
     leverLink:"physical crank to carriage, both blade pins and insert crank; insert and blades are passive, no follower drives",
     android:"NOT RUN"};
 }

@@ -228,3 +228,31 @@ a second host run. Earlier reports must be reproduced at their own commits.
   rendering. No mobile performance claim. Android **NOT RUN**, A2 and Forge
   **HOLD**. Re-test both routes in one uninterrupted physical world before
   considering the experiment complete.
+
+## Single apparatus alternating routes (rolling-04)
+
+Run the same host command with a fresh private output directory and the
+additional argument `sequence`. Pair `m2-b3-rolling.json` with
+`m2-b3-private-traces-v6.json` in the recount command. The earlier independent
+worlds and sharp B2 control remain archived, not overwritten. See
+`checks/m2/b3-rolling-04{,-recount}.json`.
+
+* Six moving bodies and **one 280 kg sprung rig** with the experimental 6 mm
+  tread/flange edge radius, one physics world, no respawn or reset. Four real
+  throws (branch, main, branch, main), each locked after 83 ticks, maximum
+  stationary drift 0.828 mm. 2,665 occupied requests refused. At rest the
+  independent interlock negative suite still runs before driving. In separate
+  moving fault fixtures the actual nose or locking pin is removed; from
+  0.34985 m/s both stop after 7 ticks in 19.113 mm, with 189.944 mm margin.
+* 3,793 driving ticks, eight completed legs including reverse, target error at
+  rest <11.36 mm on every leg. Each wheel had a positive reaction in every
+  host tick and no off-steel wheel impulse. Each ±120 mm heart observation
+  window passed the per-wheel full-tick contact/load check. This is **not**
+  uninterrupted contact: on the negative-Z rear carrier the first branch
+  return lost two 1/360 s substeps in ticks 227/228; the next branch return
+  lost two in tick 291. Manifold-without-load substeps are distinct; all
+  counts retained. Intermittent contact remains **HOLD**.
+* Instrumented Chromium p95 14.3–15.9 ms before rendering, peak 198.7 ms.
+  This is an isolated drawbar-force test, not a gameplay travel grant,
+  a structural rating or a performance clearance. Android **NOT RUN**;
+  A2, gameplay and Forge admission **HOLD**.

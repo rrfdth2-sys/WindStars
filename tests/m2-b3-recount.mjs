@@ -19,6 +19,21 @@ for(const c of r.stroke.cycles){
     assert(c.rodContactNs[role]>0);
 }
 assert(r.pin[0].lockContactNs>0&&r.pin[1].lockContactNs===0&&r.pin[0].maxTravelM<r.pin[1].maxTravelM);
+const sequence=r.rolling.schema==="m2.b3.rolling.single-rig.v1";
+if(sequence){
+  assert(r.deepSolve&&r.rolling.sameHardware);
+  assert(r.rolling.hold!==null||r.rolling.changes.length===4);
+  for(const [i,t] of r.rolling.trials.entries()){
+    const c=r.rolling.changes[i],prev=r.rolling.trials[i-1]?.legs.at(-1)?.stop;
+    assert.equal(t.route,i%2?"main":"branch");
+    assert(t.oneSet&&c.arrival>0&&c.unlockedTicks>0&&c.pawls.every(Boolean));
+    assert(c.from!==c.to&&c.final===c.to&&c.to===t.route);
+    assert(Math.abs(c.startX-(prev?prev.x:2.55))<1e-3);
+    assert(c.maxCartDriftM<=.005);
+    assert.equal(t.deniedWhileOccupied,t.legs.reduce((sum,l)=>sum+l.occupied,0));
+    if(!r.rolling.hold)assert.equal(t.legs.length,2);
+  }
+}
 const list=[];
 for(const [i,t] of r.rolling.trials.entries()){
   const row=rows[i];
@@ -28,6 +43,12 @@ for(const [i,t] of r.rolling.trials.entries()){
   for(const [j,l] of t.legs.entries()){
     const data=row.data[j],{frames}=data;
     assert.equal(frames.length,l.ticks);assert.equal(l.dir,data.dir);
+    if(sequence){
+      const previous=j===0?r.rolling.changes[i].startX:t.legs[j-1].stop.x;
+      assert(Math.abs(frames[0][1]-previous)<.006);
+      for(let k=1;k<frames.length;k++)assert(
+        Math.hypot(...[1,2,3].map(axis=>frames[k][axis]-frames[k-1][axis]))<=.05);
+    }
     assert.equal(frames.filter(v=>v[9]).length,l.occupied);
     const total={missingSubsteps:0,unloadedSubsteps:0,tickLoadGaps:0,offSteelWheelTicks:0};
     for(const [k,w] of l.wheels.entries()){
@@ -50,7 +71,7 @@ for(const [i,t] of r.rolling.trials.entries()){
     }
     assert.equal(l.fullContactAndLoad,!total.missingSubsteps&&!total.tickLoadGaps&&l.wheels.every(w=>w.all.offRailNs===0));
     if(l.finished)assert(Math.abs(l.stop.errorM)<.05&&l.stop.speedMps<.001&&!l.unseatedSubsteps);
-    list.push({route:t.route,filletM:t.filletM,dir:l.dir,ticks:l.ticks,finished:l.finished,...total});
+    list.push({trial:i,route:t.route,filletM:t.filletM,dir:l.dir,ticks:l.ticks,finished:l.finished,...total});
   }
 }
 console.log(JSON.stringify({schema:"m2.private.trace-audit.v1",scope:"arithmetic only, not a new host run",list},null,2));

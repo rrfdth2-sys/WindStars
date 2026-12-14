@@ -29,8 +29,8 @@ function nominal(host,models,scene,route,setup={}){
 
 // Inject a missing part while a lightly rolling test vehicle is still in
 // the clear. Consume M2's brake output at the next real 60 Hz update.
-function failureStop(host,models,scene,id){
-  const a=nominal(host,models,scene,"main"),tr=a.assembly;
+function failureStop(host,models,scene,id,setup){
+  const a=nominal(host,models,scene,"main",setup),tr=a.assembly;
   try{
     const m=gates();
     for(let n=0;n<14;n++){
@@ -110,8 +110,8 @@ function flange(a,i,probe){
   });
 }
 
-function roll(host,models,scene,route,setup,render){
-  const a=nominal(host,models,scene,route,{contactDamping:true,sprung:true,...setup}),tr=a.assembly;
+function roll(host,models,scene,route,setup,render,existing=null){
+  const a=existing??nominal(host,models,scene,route,{contactDamping:true,sprung:true,...setup}),tr=a.assembly;
   const landing=route==="main"?13.60:14.25;
   try{
     const rows=[],legs=[],startY=a.sample().y;
@@ -213,7 +213,7 @@ function roll(host,models,scene,route,setup,render){
        chassisKg:a.body.mass(),carrierKg:a.bogies.map(b=>b.mass()),assemblyKg:a.combinedMass(),
        solverExtra:setup.deepSolve?12:8,internalPgs:a.w.numInternalPgsIterations,filletM:setup.fillet??options.fillet,substeps:a.substeps,
        reverse:legs.length>1?"ATTEMPTED":"NOT RUN",oneSet:tr.sameSet(),state:tr.state(),deniedWhileOccupied:denials,legs,lost,rows};
-  }finally{a.free()}
+  }finally{if(!existing)a.free()}
 }
 
 export function runBench(host,models,scene,render){
@@ -233,4 +233,62 @@ export function runBench(host,models,scene,render){
      traceColumns:["tick","x","z","y","vx","vz","station","lateral","lockRoute","occupied","netN","sideDampingN",...sideNames],
      wheelColumns:["missingSubsteps","positiveSubsteps","verticalNs","noseNs","offRailNs","axleOffsetM"],
      physicsGate:"HOLD",authority:"HOLD",android:"NOT RUN"};
+}
+
+// Reuse a single occupied 28 m rig in the actual host world. A departure
+// only occurs after the cart has stopped, cleared the detector volume and
+// released the previous route. The dyno has no authority over M01-A.
+export function runAlternating(host,models,scene,render){
+ const start=performance.now();
+ const setup={contactDamping:true,sprung:true,deepSolve:true,fillet:.006};
+ const failures=["nose","lock"].map(id=>failureStop(host,models,scene,id,setup));
+ const a=nominal(host,models,scene,"main",{...setup,show:!!render}),tr=a.assembly;
+ const immutable=[a.body,...a.bogies].map(b=>b.handle);
+ const same=()=>immutable.every((h,i)=>h===[a.body,...a.bogies][i].handle)&&tr.sameSet();
+ const trials=[],changes=[];
+ let hold=null;
+ try{
+   for(const route of ["branch","main","branch","main"]){
+     const before=a.sample(),initial=tr.sensors();
+     assert(same(),"RIG_IDENTITY_LOST");
+     if(before.speed>=fixtureB2.stopSpeed||initial.occupancy.busy||!tr.request(route)){
+       hold={reason:"ENTRY_NOT_SAFE",route,before};break;
+     }
+     let unlockedTicks=0,arrival=0,maxMotion=0,maxSpeed=0;
+     for(let t=1;t<=130;t++){
+       push(a,0);const p=a.sample(),obs=tr.sensors();
+       if(!obs.locked)unlockedTicks++;
+       if(!arrival&&obs.locked===route)arrival=t;
+       maxMotion=Math.max(maxMotion,Math.hypot(p.s-before.s,p.z-before.z));
+       maxSpeed=Math.max(maxSpeed,p.speed);
+       assert(same(),"CHANGED_DURING_THROW");
+       if(obs.occupancy.busy||tr.state().trip||maxMotion>.005){
+         hold={reason:"OBSTRUCTED_THROW",t,route};break;
+       }
+     }
+     const q=tr.sensors();
+     changes.push({from:initial.locked,to:route,startX:before.s,unlockedTicks,arrival,
+       maxCartDriftM:maxMotion,maxSpeedMps:maxSpeed,final:q.locked,pawls:q.pawls});
+     if(!arrival||q.locked!==route||q.occupancy.busy||!unlockedTicks||a.sample().speed>=fixtureB2.stopSpeed){
+       hold??={reason:"UNCONFIRMED",route};break;
+     }
+     if(hold)break;
+     const j=roll(host,models,scene,route,setup,trials.length===0?render:null,a);
+     trials.push(j);
+     assert(same(),"CHANGED_DURING_MOTION");
+     if(j.legs.length!==2||j.legs.some(l=>!l.finished)){
+       hold={reason:"INCOMPLETE_TRIP",route};break;
+     }
+   }
+   return {schema:"m2.b3.rolling.single-rig.v1",testSeconds:(performance.now()-start)/1000,
+     hostStep:host.step,fixtureKg:a.combinedMass(),failures,trials,changes,hold,sameHardware:same(),
+     suspension:{stiffnessNPerM:24000,dampingNsPerM:720,travelEachWayM:.038,loadKg:60,axleSlipLimitN:25},
+     wheel:"6 mm rim comparison, not baseline straight-wheel authorization",
+     emergencyFixture:"same sprung 280 kg configuration, low-speed injection on separate instance",
+     force:"External lab drawbar only; no live traffic or riding",
+     seat:"Measured pin and three bearing joint constraints. No separate pawl geometry.",
+     traceColumns:["tick","x","z","y","vx","vz","station","lateral","lockRoute","occupied","netN","sideDampingN",...sideNames],
+     wheelColumns:["missingSubsteps","positiveSubsteps","verticalNs","noseNs","offRailNs","axleOffsetM"],
+     physicsGate:"HOLD",authority:"HOLD",android:"NOT RUN"};
+ }finally{a.free()}
 }
