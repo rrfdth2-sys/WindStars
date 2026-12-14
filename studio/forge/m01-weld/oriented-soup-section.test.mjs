@@ -55,3 +55,11 @@ test("reject 2 loops, coincident face and a seam falsely unified by millimetre r
  T[7][2]=idx;
  assert.throws(()=>section({...m,indices:T.flat()},gate),/QUANTIZATION_ALIAS/);
 });
+
+test("asymmetric reservation hashes actual depth ranges without widening",()=>{
+ const m=separate(), {halfDepth,...frame}=gate;
+ const a=section(m,gate), b=section(m,{...frame,depthMin:-.3,depthMax:2.05});
+ assert.deepEqual(a.sectionUvMm,b.sectionUvMm);assert.equal(b.outsideTriangleCount,a.outsideTriangleCount-2);
+ assert.notEqual(a.outsideDigest,b.outsideDigest);assert.equal(a.sourceDigest,b.sourceDigest);
+ assert.throws(()=>section(m,{...gate,depthMin:-.3,depthMax:2.05}),/SECTION_GATE/);
+});
