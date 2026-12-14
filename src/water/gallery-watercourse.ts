@@ -1,7 +1,6 @@
 import * as T from "three";
 import { cellAt } from "../cartography/cells";
 import { waters } from "../cartography/water/map";
-import { flow } from "../world/spring";
 import { gallerySeep } from "./gallery-review";
 import type { XYZ } from "../cartography/water/schema";
 
@@ -50,11 +49,10 @@ function strip(r:Strip){
   return g;
 }
 const shades=[new T.Color(0x324b5d),new T.Color(0x476571),new T.Color(0x577383),new T.Color(0x283e50)];
-export function mountGalleryWatercourse(root:T.Group) {
+export function mountGalleryWatercourse(root:T.Group, water:T.Material) {
   const rows=galleryChuteRows();
   if(rows.length===0)return null;
   const local=new T.Group();local.name="s4/gallery-watercourse";root.add(local);
-  const water=flow(false);
   const [ox,oy,oz]=gallerySeep.points[0];
   // The dark, laminated alcove stays on the surveyed east face. The short
   // wet lip is visible and touches the existing S4 fall, not a floating card.
