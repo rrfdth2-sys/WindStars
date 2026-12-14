@@ -2,6 +2,9 @@
 
 ## 最新跨会话交接 · 2026-12-13（优先于下文历史）
 
+### M01-P 实体直轨真实动力首测通过 · 2026-12-14（UTC+8）
+[0b38a2e 说明和机器回执](https://github.com/rrfdth2-sys/WindStars/blob/0b38a2ebca284ef1c49f319d4df01d39c5e8540c/docs/M01P_DYNAMIC_STRAIGHT_LAB.md)：现有 WindStars Physics 类、实际 Chromium/WebGL/Rapier、固定 1/60s。可见承托/枕木/直轨/挡块与实体碰撞相符，车和载荷是真刚体，创建后不写位姿。280kg、640N、1.6s 末速 2.771m/s，撤力滑行 2.4s 行 4.753m；同速加 900N 制动，约 .733s/.997m 降到 0.04m/s 以下。85N·s 侧冲量后 126 步导缘接触、最大侧移 25.3mm；挡块与车全身实体接触。仅作平轨样段证据，不外推制动数值到正式玩法；无悬挂/真实坡轨/弯道/道岔/载人/升降/安卓。下一批同轨做质量和制动力对照、固定步长的不同画面帧率，并准备向 A 的实际速度反馈。旧样车跟路径运动仍只算净空对照。
+
 ### M01 A/B 原件接收、三项 A 修复及 B 静态闭合 · 2026-12-14（UTC+8）
 - 已从用户文件库核实两份原 ZIP（CRC 通过；原件保留原版本和私有权限）：A `974052ba49b9142f526e1989e7965c32ccba35971f21de227054eeb3e44511b6`、B `e25b95b753dad2596d0c4ec61735f46e9ffff469d596b251cb7a14061adedf02`。[共享隔离合同](https://github.com/rrfdth2-sys/WindStars/blob/2662316afaea9c9ff8a4b780a3dfa878c1a4c3cb/studio/forge/m01-lab/shared-contract-v1.json) 固定 2.40m 车长包络、4m 轨长平台、1.00m 轨头内距、1.06m 中心距、轨面相对基础 +0.18m、轨道三维弧长 s 和独立稳定 ID 映射，均非实体接通认定。
 - [A 独立复验](https://github.com/rrfdth2-sys/WindStars/blob/6570604ce9cac6b4dc7269a8378bce56d048b66f/checks/m01-rail/transit-a-independent-29.json)：原包 23/23；补丁修复非法变轨、未知设备/楼层、同轨相邻站绕行后，29/29（含 6 项新增）。Node 控制，不等于真实车体运行。
