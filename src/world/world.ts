@@ -67,7 +67,9 @@ export class WorldCore {
   registerVolumeWorldLab(regions:readonly VolumeLabRegion[], locate:(p:T.Vector3)=>VolumeLabRegion|null){
     if(!import.meta.env.DEV || !volumeWorldLab || this.volumeAt) throw Error("隔离叠洞启动条件不满足");
     if(regions.length!==2||new Set(regions.map(r=>r.id)).size!==regions.length||regions.some(r=>
-      !/^p3-generated-(upper|lower)$/.test(r.id)||this.origins.has(networkId(r.id))))
+      !/^p3-generated-(?:[a-z][a-z0-9]{1,11}-)?(?:upper|lower)$/.test(r.id)
+      || !r.id.endsWith(r.layer==="L-1"?"-upper":"-lower")
+      || this.origins.has(networkId(r.id))))
       throw Error("隔离叠洞区域冲突");
     const allowed=new Map(regions.map(r=>[r.id,r]));
     for(const r of regions)this.origins.set(networkId(r.id),new V());
