@@ -2,6 +2,11 @@
 
 ## 最新跨会话交接 · 2026-12-13（优先于下文历史）
 
+### 左道岔锁定直行实车通过但不能变轨；P4 西廊真实面板来源已证实 · 2026-12-14（UTC+8）
+- B2 [e0653ef 锁定构型](https://github.com/rrfdth2-sys/WindStars/commit/e0653ef5cae839d86804c5f99d388f3a1f568524) 主/支静态各93断面、延0.90m窗口，不是同一实体机械。实测两构型并置会让固定翼轨/辙叉堵住主77/906、支72/906轮缘样点；活动端约78mm横移且改约8°切线，不能单轴摆尖轨带过。[实际几何对照与装配HOLD](https://github.com/rrfdth2-sys/WindStars/commit/1c8d77b2415dd7f62206e41a9d675a4cdc1cd660)。需要真实两端限位/锁止、可动尖轨和可控辙叉，不可同时隐形换两套图。
+- [6c0e09f 真实锁定 MAIN](https://github.com/rrfdth2-sys/WindStars/blob/6c0e09f94e622c9606cabcbd0eec0006315ae50f/docs/M2_LEFT_LOCKED_MAIN_DYNAMICS.md) P 280kg 没有整面代理承托，真实前后轴越过辙叉、后轴越过出口 s10.9，标称通过。正常后轴每侧鼻口窗口仅3/6步有钢轨接触；缺右辙叉心前右接触2/6（正常6/6）、后右1/6，车仍从端口通过。失撑可观察不能保证识别制动，故两轴持续承托、缺件防护、真实机械及分岔均 HOLD/NOT RUN。不动旧B2侧推HOLD或第一批三杆PASS。独立 M2 实车跑完暂不反复；需要真实机械构型或可测分段证据才能继续。
+- P4 [3334d0c 候选截面](https://github.com/rrfdth2-sys/WindStars/blob/3334d0c4d79cebf4b9e53ce583518c3ceedf0350/checks/g07-west/west-apron-stock-section-c2c4aaf.json) 对旧正向共享体无交集，非工具失准。[9645359 实际单射线](https://github.com/rrfdth2-sys/WindStars/blob/964535997adda17eddaa7c96c73474499dcd1637/checks/g07-west/west-apron-hit-owner-7292c08.json) 命中唯一变换过的旧西廊壳而非前述正向岩层。[5a586d3 有序生成器实证](https://github.com/rrfdth2-sys/WindStars/blob/5a586d302bd9edaac7ea6c42bca6decbed990199/checks/g07-west/west-apron-rim-generator-9be4a5b.json) 将实际渲染/碰撞各 7544顶点/3772面逐值比对并命中原 `caverns.ts` 的 `trim-side` z段[74,79]（原变换）；不是凭面数猜测。隔溪 ≥6.50m 成对实体尚未证明。继续只找一次可验证的对向保护证据，未切壁未施工。所有工作仍为独立副本。
+
 ### M01-M 第一批同场联试 PASS，转实体左道岔 · 2026-12-14（UTC+8）
 [130c77b 实体三杆同一矿车往返](https://github.com/rrfdth2-sys/WindStars/blob/130c77b5c15fe436d23c66b310a5f012e6eaf4e4/docs/M01M_FIRST_BATCH_COMBINED.md) 非拼接：同一 280kg 样车真实动力杆 t101 起步、人工渐进普通制动 t160 停 s4.15542、释放实物制动并重给有向动力 t358、去站真实换挡 t634 零位移/授权、倒车 t635、t848 回位 s2.58394，实速约 .000157m/s 连续 12 帧符合门槛、无越权。独立实物卡杆+注入监督故障时，紧急制动接管，未重新牵引或倒行；这不是自动障碍定位。原独立 PASS/HOLD 和全日志仍保留。本批隔离（无坡轨/正式场景/玩家乘坐/Android），主线和版本不动。
 依用户顺序转第二批：B2 左道岔先查已有真实辙叉、翼轨、护轨和可动尖轨，原端口后0.158m不够实车双轴拓展；利用恢复的原件精确 SHA ee47db4f…4ee1，独立试验接受对照，只有几何通过才做车体主/支线运行。未把加长0.90m当作证明。P4 并行从实际共享岩层宿主只读导出截面摘要，未切墙。
