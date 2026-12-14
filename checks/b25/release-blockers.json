@@ -1,0 +1,1449 @@
+{
+  "schema": "windstars.b25.release-blockers/1",
+  "refs": {
+    "rc": "852a534c85eeaccf4b0b498735b5eea0bec652d2",
+    "f05c": "4190857bbff8c97d56f05f3bc74bb2abba9ef8df",
+    "f07": "3fb4e2d886461f02ca77559f4eba2f298baa86ec",
+    "b11": "127248549f710fa26256dda568e2b1487cee5792",
+    "g14": "ac4bee6b66ffbe449e7e4502fddafd30b0adda85",
+    "e10b": "f2d695ef7d68a0428661fa8247d57e0a26652a4d"
+  },
+  "web": {
+    "files": 71,
+    "bytes": 19785138,
+    "sha256": "ad6dddd474e6c7fcc9b96c6bbfa19121eceb178d22dc265bb9a702d8ceab71e4"
+  },
+  "status": "HOLD",
+  "sourceDeclaration": {
+    "cc0DeclaresProjectUse": true,
+    "licenseNoticesAndBytes": "VERIFIED",
+    "independentRightsAdjudication": "NOT RUN",
+    "runtimeAdmission": "HOLD",
+    "privateOwnerStagingPermission": "NOT AUTHORIZED"
+  },
+  "byGroup": {
+    "B11": {
+      "files": 4,
+      "bytes": 492868,
+      "visualAndCollisionIndexTrianglesNotRuntime": 3608
+    },
+    "G12": {
+      "files": 34,
+      "bytes": 274834,
+      "visualAndCollisionIndexTrianglesNotRuntime": 1552
+    }
+  },
+  "scope": [
+    {
+      "file": "v01f/b/ws_v01b_cottage_loft_s101_col.glb",
+      "group": "B11",
+      "sha256": "aeec7c41d2c03b1308a59cd4e84f3f9057059f697f24097debe98229d5b77167",
+      "bytes": 35944,
+      "metrics": {
+        "indexTriangles": 444,
+        "primitives": 1,
+        "embeddedImages": 0,
+        "textureMembers": []
+      },
+      "sceneUses": [
+        {
+          "lot": "cw-loft",
+          "slot": "collision"
+        }
+      ],
+      "gates": [
+        "asset-admission",
+        "b11-housing",
+        "bearing-door-cold"
+      ],
+      "release": "HOLD"
+    },
+    {
+      "file": "v01f/b/ws_v01b_cottage_loft_s101_lod0.glb",
+      "group": "B11",
+      "sha256": "e5477318c61707cb66e4038786019fadd2d2abfeecb301bdd583969292378158",
+      "bytes": 228380,
+      "metrics": {
+        "indexTriangles": 1480,
+        "primitives": 7,
+        "embeddedImages": 6,
+        "textureMembers": []
+      },
+      "sceneUses": [
+        {
+          "lot": "cw-loft",
+          "slot": "visual"
+        }
+      ],
+      "gates": [
+        "asset-admission",
+        "b11-housing",
+        "housing-render-budget"
+      ],
+      "release": "HOLD"
+    },
+    {
+      "file": "v01f/b/ws_v01b_cottage_single_s101_col.glb",
+      "group": "B11",
+      "sha256": "feeba0a759c77d8756fb2e9279e1486051c4056afbf8153ff9f19be3b723d9c0",
+      "bytes": 35956,
+      "metrics": {
+        "indexTriangles": 444,
+        "primitives": 1,
+        "embeddedImages": 0,
+        "textureMembers": []
+      },
+      "sceneUses": [
+        {
+          "lot": "cw-home",
+          "slot": "collision"
+        }
+      ],
+      "gates": [
+        "asset-admission",
+        "b11-housing",
+        "bearing-door-cold"
+      ],
+      "release": "HOLD"
+    },
+    {
+      "file": "v01f/b/ws_v01b_cottage_single_s101_lod0.glb",
+      "group": "B11",
+      "sha256": "326fadc1ca681ca5471c28abb9c6efd22b3ca7bb5e99fba1017dd12b62ad7f64",
+      "bytes": 192588,
+      "metrics": {
+        "indexTriangles": 1240,
+        "primitives": 6,
+        "embeddedImages": 5,
+        "textureMembers": []
+      },
+      "sceneUses": [
+        {
+          "lot": "cw-home",
+          "slot": "visual"
+        }
+      ],
+      "gates": [
+        "asset-admission",
+        "b11-housing",
+        "housing-render-budget"
+      ],
+      "release": "HOLD"
+    },
+    {
+      "file": "v01f/g/03c52da166706e266e662bac42b3a2942aedaf1bd3f73f8623b8a6a97562369e.glb",
+      "group": "G12",
+      "sha256": "03c52da166706e266e662bac42b3a2942aedaf1bd3f73f8623b8a6a97562369e",
+      "bytes": 2084,
+      "metrics": {
+        "indexTriangles": 12,
+        "primitives": 1,
+        "embeddedImages": 0,
+        "textureMembers": []
+      },
+      "sceneUses": [
+        {
+          "type": "crop_corn",
+          "slot": "col",
+          "ids": [
+            "creekwind/cw-crop-plant-south-1"
+          ],
+          "adaptation": null
+        }
+      ],
+      "gates": [
+        "asset-admission",
+        "g12-field",
+        "field-render-collision"
+      ],
+      "release": "HOLD"
+    },
+    {
+      "file": "v01f/g/05f3667fc89c521396fcf5c731682adc222ecb340199fa4df7a42a099123bf58.json",
+      "group": "G12",
+      "sha256": "05f3667fc89c521396fcf5c731682adc222ecb340199fa4df7a42a099123bf58",
+      "bytes": 29947,
+      "metrics": {},
+      "sceneUses": [
+        {
+          "slot": "whole field manifest",
+          "instances": 14,
+          "modelDefinitions": 12
+        }
+      ],
+      "gates": [
+        "asset-admission",
+        "g12-field",
+        "field-render-collision"
+      ],
+      "release": "HOLD"
+    },
+    {
+      "file": "v01f/g/17b6adddc818546d18376142c037f2b38ecfca0402638eefca9bee5523d9f39c.glb",
+      "group": "G12",
+      "sha256": "17b6adddc818546d18376142c037f2b38ecfca0402638eefca9bee5523d9f39c",
+      "bytes": 6008,
+      "metrics": {
+        "indexTriangles": 72,
+        "primitives": 1,
+        "embeddedImages": 0,
+        "textureMembers": [
+          "8eece329cb79bca9347d2f8554547c0d28f5efac74cdf224dce56c3996ca3d0d.png"
+        ]
+      },
+      "sceneUses": [
+        {
+          "type": "crop_cabbage",
+          "slot": "lod0",
+          "ids": [
+            "creekwind/cw-crop-plant-north-2"
+          ],
+          "adaptation": "trim-poles.1"
+        }
+      ],
+      "gates": [
+        "asset-admission",
+        "g12-field",
+        "field-render-collision"
+      ],
+      "release": "HOLD"
+    },
+    {
+      "file": "v01f/g/1d74b6e74ab4ba672953faa5d89a29568e7b17d0f148284073383c3abff04401.glb",
+      "group": "G12",
+      "sha256": "1d74b6e74ab4ba672953faa5d89a29568e7b17d0f148284073383c3abff04401",
+      "bytes": 8532,
+      "metrics": {
+        "indexTriangles": 84,
+        "primitives": 2,
+        "embeddedImages": 0,
+        "textureMembers": [
+          "ad7e023a28c4ef6745e3f6fe691746905e9e1e053ef220d12ae164048e489de4.png",
+          "1f19c48b12e2187a48517891edacba0352def0343f55dbb95819383d0764b09a.png"
+        ]
+      },
+      "sceneUses": [
+        {
+          "type": "farm_plot",
+          "slot": "lod0",
+          "ids": [
+            "creekwind/cw-crop-plot-north",
+            "creekwind/cw-crop-plot-south"
+          ],
+          "adaptation": "seated-furrows.1"
+        }
+      ],
+      "gates": [
+        "asset-admission",
+        "g12-field",
+        "field-render-collision"
+      ],
+      "release": "HOLD"
+    },
+    {
+      "file": "v01f/g/1f19c48b12e2187a48517891edacba0352def0343f55dbb95819383d0764b09a.png",
+      "group": "G12",
+      "sha256": "1f19c48b12e2187a48517891edacba0352def0343f55dbb95819383d0764b09a",
+      "bytes": 22334,
+      "metrics": {
+        "pixels": [
+          128,
+          128
+        ]
+      },
+      "sceneUses": [
+        {
+          "type": "irrigation_trough",
+          "slot": "lod0",
+          "ids": [
+            "creekwind/cw-crop-trough"
+          ],
+          "adaptation": "open-section.1",
+          "through": "b4ecbdb2a8b38a496716904144dd55f29ebdee84735c28102ae7310966b48b50.glb"
+        },
+        {
+          "type": "fence_gate",
+          "slot": "lod0",
+          "ids": [
+            "creekwind/cw-crop-gate"
+          ],
+          "adaptation": "gate-pivot.1",
+          "through": "ebdaca45700692e338fb696a77877861e97d4a76db7a74851883fdf7fed93a7a.glb"
+        },
+        {
+          "type": "farm_plot",
+          "slot": "lod0",
+          "ids": [
+            "creekwind/cw-crop-plot-north",
+            "creekwind/cw-crop-plot-south"
+          ],
+          "adaptation": "seated-furrows.1",
+          "through": "1d74b6e74ab4ba672953faa5d89a29568e7b17d0f148284073383c3abff04401.glb"
+        },
+        {
+          "type": "wooden_fence",
+          "slot": "lod0",
+          "ids": [
+            "creekwind/cw-crop-fence-l",
+            "creekwind/cw-crop-fence-r"
+          ],
+          "adaptation": "open-rails.1",
+          "through": "df3fc313ce5bcee16b4b942dd8b1f0b886c4a481119ad0d88778c30144154565.glb"
+        }
+      ],
+      "gates": [
+        "asset-admission",
+        "g12-field",
+        "decoded-residency",
+        "dry-only",
+        "gate-physics"
+      ],
+      "release": "HOLD"
+    },
+    {
+      "file": "v01f/g/2c117db1d5e9298a7c182f5774fa2cda379f17b8f17539958f28711351f13275.png",
+      "group": "G12",
+      "sha256": "2c117db1d5e9298a7c182f5774fa2cda379f17b8f17539958f28711351f13275",
+      "bytes": 12537,
+      "metrics": {
+        "pixels": [
+          128,
+          128
+        ]
+      },
+      "sceneUses": [
+        {
+          "type": "fence_gate",
+          "slot": "lod0",
+          "ids": [
+            "creekwind/cw-crop-gate"
+          ],
+          "adaptation": "gate-pivot.1",
+          "through": "ebdaca45700692e338fb696a77877861e97d4a76db7a74851883fdf7fed93a7a.glb"
+        }
+      ],
+      "gates": [
+        "asset-admission",
+        "g12-field",
+        "decoded-residency",
+        "gate-physics"
+      ],
+      "release": "HOLD"
+    },
+    {
+      "file": "v01f/g/3416ede5358abf12e21c6f07f67238f77d91f7c1171a87d4a205a3a87fd29517.glb",
+      "group": "G12",
+      "sha256": "3416ede5358abf12e21c6f07f67238f77d91f7c1171a87d4a205a3a87fd29517",
+      "bytes": 6012,
+      "metrics": {
+        "indexTriangles": 72,
+        "primitives": 1,
+        "embeddedImages": 0,
+        "textureMembers": [
+          "8eece329cb79bca9347d2f8554547c0d28f5efac74cdf224dce56c3996ca3d0d.png"
+        ]
+      },
+      "sceneUses": [
+        {
+          "type": "crop_cabbage",
+          "slot": "lod0",
+          "ids": [
+            "creekwind/cw-crop-plant-north-0"
+          ],
+          "adaptation": "trim-poles.1+seedling-none.1"
+        }
+      ],
+      "gates": [
+        "asset-admission",
+        "g12-field",
+        "field-render-collision"
+      ],
+      "release": "HOLD"
+    },
+    {
+      "file": "v01f/g/42c29f55c8de813e3ad843650dbef897d0c6fb4a912377980eb00b8568b8a4c1.glb",
+      "group": "G12",
+      "sha256": "42c29f55c8de813e3ad843650dbef897d0c6fb4a912377980eb00b8568b8a4c1",
+      "bytes": 2340,
+      "metrics": {
+        "indexTriangles": 12,
+        "primitives": 1,
+        "embeddedImages": 0,
+        "textureMembers": [
+          "8eece329cb79bca9347d2f8554547c0d28f5efac74cdf224dce56c3996ca3d0d.png"
+        ]
+      },
+      "sceneUses": [
+        {
+          "type": "crop_cabbage",
+          "slot": "lod1",
+          "ids": [
+            "creekwind/cw-crop-plant-north-2"
+          ],
+          "adaptation": "trim-poles.1"
+        }
+      ],
+      "gates": [
+        "asset-admission",
+        "g12-field",
+        "field-render-collision"
+      ],
+      "release": "HOLD"
+    },
+    {
+      "file": "v01f/g/4d46ad92b737caf0aa3ccdda122f0e1b8bc9f5e732bbf7dcbf129fa7cce6ccb9.glb",
+      "group": "G12",
+      "sha256": "4d46ad92b737caf0aa3ccdda122f0e1b8bc9f5e732bbf7dcbf129fa7cce6ccb9",
+      "bytes": 2088,
+      "metrics": {
+        "indexTriangles": 12,
+        "primitives": 1,
+        "embeddedImages": 0,
+        "textureMembers": []
+      },
+      "sceneUses": [
+        {
+          "type": "crop_cabbage",
+          "slot": "col",
+          "ids": [
+            "creekwind/cw-crop-plant-north-2"
+          ],
+          "adaptation": "trim-poles.1"
+        }
+      ],
+      "gates": [
+        "asset-admission",
+        "g12-field",
+        "field-render-collision"
+      ],
+      "release": "HOLD"
+    },
+    {
+      "file": "v01f/g/547903b4b27263922e3606ba0ea6ed19331773e6fe9d9f6f2709e8eccffcee34.glb",
+      "group": "G12",
+      "sha256": "547903b4b27263922e3606ba0ea6ed19331773e6fe9d9f6f2709e8eccffcee34",
+      "bytes": 2084,
+      "metrics": {
+        "indexTriangles": 12,
+        "primitives": 1,
+        "embeddedImages": 0,
+        "textureMembers": []
+      },
+      "sceneUses": [
+        {
+          "type": "crop_wheat",
+          "slot": "col",
+          "ids": [
+            "creekwind/cw-crop-plant-south-2"
+          ],
+          "adaptation": null
+        }
+      ],
+      "gates": [
+        "asset-admission",
+        "g12-field",
+        "field-render-collision"
+      ],
+      "release": "HOLD"
+    },
+    {
+      "file": "v01f/g/587f91864318821b0d8a86cbefa552256a07318deed2e6894fdab96c1b938d5b.glb",
+      "group": "G12",
+      "sha256": "587f91864318821b0d8a86cbefa552256a07318deed2e6894fdab96c1b938d5b",
+      "bytes": 4616,
+      "metrics": {
+        "indexTriangles": 48,
+        "primitives": 1,
+        "embeddedImages": 0,
+        "textureMembers": []
+      },
+      "sceneUses": [
+        {
+          "type": "wooden_fence",
+          "slot": "col",
+          "ids": [
+            "creekwind/cw-crop-fence-l",
+            "creekwind/cw-crop-fence-r"
+          ],
+          "adaptation": "open-rails.1"
+        }
+      ],
+      "gates": [
+        "asset-admission",
+        "g12-field",
+        "field-render-collision"
+      ],
+      "release": "HOLD"
+    },
+    {
+      "file": "v01f/g/5fe6928f700168b870152d76953ece70a575c9edd8012a4a2b7029e47c0090e2.glb",
+      "group": "G12",
+      "sha256": "5fe6928f700168b870152d76953ece70a575c9edd8012a4a2b7029e47c0090e2",
+      "bytes": 2084,
+      "metrics": {
+        "indexTriangles": 12,
+        "primitives": 1,
+        "embeddedImages": 0,
+        "textureMembers": []
+      },
+      "sceneUses": [
+        {
+          "type": "crop_wheat",
+          "slot": "col",
+          "ids": [
+            "creekwind/cw-crop-plant-south-3"
+          ],
+          "adaptation": null
+        }
+      ],
+      "gates": [
+        "asset-admission",
+        "g12-field",
+        "field-render-collision"
+      ],
+      "release": "HOLD"
+    },
+    {
+      "file": "v01f/g/697ca3d061455c0b08978644ff6e4d30f4070b322e865f80bf367d6e7ea8a6a7.glb",
+      "group": "G12",
+      "sha256": "697ca3d061455c0b08978644ff6e4d30f4070b322e865f80bf367d6e7ea8a6a7",
+      "bytes": 6008,
+      "metrics": {
+        "indexTriangles": 72,
+        "primitives": 1,
+        "embeddedImages": 0,
+        "textureMembers": [
+          "8eece329cb79bca9347d2f8554547c0d28f5efac74cdf224dce56c3996ca3d0d.png"
+        ]
+      },
+      "sceneUses": [
+        {
+          "type": "crop_cabbage",
+          "slot": "lod0",
+          "ids": [
+            "creekwind/cw-crop-plant-north-3"
+          ],
+          "adaptation": "trim-poles.1"
+        }
+      ],
+      "gates": [
+        "asset-admission",
+        "g12-field",
+        "field-render-collision"
+      ],
+      "release": "HOLD"
+    },
+    {
+      "file": "v01f/g/723c053c11049e87104d88047851836d58303556425f53b05f8b12d55529a442.glb",
+      "group": "G12",
+      "sha256": "723c053c11049e87104d88047851836d58303556425f53b05f8b12d55529a442",
+      "bytes": 2088,
+      "metrics": {
+        "indexTriangles": 12,
+        "primitives": 1,
+        "embeddedImages": 0,
+        "textureMembers": []
+      },
+      "sceneUses": [
+        {
+          "type": "crop_cabbage",
+          "slot": "col",
+          "ids": [
+            "creekwind/cw-crop-plant-north-3"
+          ],
+          "adaptation": "trim-poles.1"
+        }
+      ],
+      "gates": [
+        "asset-admission",
+        "g12-field",
+        "field-render-collision"
+      ],
+      "release": "HOLD"
+    },
+    {
+      "file": "v01f/g/7ba16c647d2d3528e965e2332f9f6f56ca68db388bedb47fb9a51ef0ebd74016.glb",
+      "group": "G12",
+      "sha256": "7ba16c647d2d3528e965e2332f9f6f56ca68db388bedb47fb9a51ef0ebd74016",
+      "bytes": 10724,
+      "metrics": {
+        "indexTriangles": 144,
+        "primitives": 1,
+        "embeddedImages": 0,
+        "textureMembers": [
+          "7dcf30a676b93ac92fc5b2ccf150ffcc2b02604d60af8fa94579efbe56017e64.png"
+        ]
+      },
+      "sceneUses": [
+        {
+          "type": "crop_wheat",
+          "slot": "lod0",
+          "ids": [
+            "creekwind/cw-crop-plant-south-3"
+          ],
+          "adaptation": null
+        }
+      ],
+      "gates": [
+        "asset-admission",
+        "g12-field",
+        "field-render-collision"
+      ],
+      "release": "HOLD"
+    },
+    {
+      "file": "v01f/g/7dcf30a676b93ac92fc5b2ccf150ffcc2b02604d60af8fa94579efbe56017e64.png",
+      "group": "G12",
+      "sha256": "7dcf30a676b93ac92fc5b2ccf150ffcc2b02604d60af8fa94579efbe56017e64",
+      "bytes": 18169,
+      "metrics": {
+        "pixels": [
+          128,
+          128
+        ]
+      },
+      "sceneUses": [
+        {
+          "type": "crop_wheat",
+          "slot": "lod0",
+          "ids": [
+            "creekwind/cw-crop-plant-south-3"
+          ],
+          "adaptation": null,
+          "through": "7ba16c647d2d3528e965e2332f9f6f56ca68db388bedb47fb9a51ef0ebd74016.glb"
+        },
+        {
+          "type": "crop_wheat",
+          "slot": "lod1",
+          "ids": [
+            "creekwind/cw-crop-plant-south-3"
+          ],
+          "adaptation": null,
+          "through": "cd228600812227ed277a33be68a0c73e184e25e54b7a4f8b8ab4674d9208d2ab.glb"
+        }
+      ],
+      "gates": [
+        "asset-admission",
+        "g12-field",
+        "decoded-residency"
+      ],
+      "release": "HOLD"
+    },
+    {
+      "file": "v01f/g/7ed0ad4913cae0e3705ef57d0a401b5695059083d7873eba9f671fdc24784dd7.glb",
+      "group": "G12",
+      "sha256": "7ed0ad4913cae0e3705ef57d0a401b5695059083d7873eba9f671fdc24784dd7",
+      "bytes": 6624,
+      "metrics": {
+        "indexTriangles": 72,
+        "primitives": 1,
+        "embeddedImages": 0,
+        "textureMembers": [
+          "8eece329cb79bca9347d2f8554547c0d28f5efac74cdf224dce56c3996ca3d0d.png"
+        ]
+      },
+      "sceneUses": [
+        {
+          "type": "crop_wheat",
+          "slot": "lod0",
+          "ids": [
+            "creekwind/cw-crop-plant-south-2"
+          ],
+          "adaptation": null
+        }
+      ],
+      "gates": [
+        "asset-admission",
+        "g12-field",
+        "field-render-collision"
+      ],
+      "release": "HOLD"
+    },
+    {
+      "file": "v01f/g/807dd2b817feadd4c55e68b2e9650fad7bd30b194056be16460ada00bdb9a9de.glb",
+      "group": "G12",
+      "sha256": "807dd2b817feadd4c55e68b2e9650fad7bd30b194056be16460ada00bdb9a9de",
+      "bytes": 4940,
+      "metrics": {
+        "indexTriangles": 48,
+        "primitives": 1,
+        "embeddedImages": 0,
+        "textureMembers": [
+          "8eece329cb79bca9347d2f8554547c0d28f5efac74cdf224dce56c3996ca3d0d.png"
+        ]
+      },
+      "sceneUses": [
+        {
+          "type": "crop_wheat",
+          "slot": "lod1",
+          "ids": [
+            "creekwind/cw-crop-plant-south-2"
+          ],
+          "adaptation": null
+        }
+      ],
+      "gates": [
+        "asset-admission",
+        "g12-field",
+        "field-render-collision"
+      ],
+      "release": "HOLD"
+    },
+    {
+      "file": "v01f/g/8eece329cb79bca9347d2f8554547c0d28f5efac74cdf224dce56c3996ca3d0d.png",
+      "group": "G12",
+      "sha256": "8eece329cb79bca9347d2f8554547c0d28f5efac74cdf224dce56c3996ca3d0d",
+      "bytes": 15392,
+      "metrics": {
+        "pixels": [
+          128,
+          128
+        ]
+      },
+      "sceneUses": [
+        {
+          "type": "crop_cabbage",
+          "slot": "lod0",
+          "ids": [
+            "creekwind/cw-crop-plant-north-0"
+          ],
+          "adaptation": "trim-poles.1+seedling-none.1",
+          "through": "3416ede5358abf12e21c6f07f67238f77d91f7c1171a87d4a205a3a87fd29517.glb"
+        },
+        {
+          "type": "crop_cabbage",
+          "slot": "lod1",
+          "ids": [
+            "creekwind/cw-crop-plant-north-0"
+          ],
+          "adaptation": "trim-poles.1+seedling-none.1",
+          "through": "a20abe82c4b7b67492b4761d638447547caed2f843ba7fd9224b1bf32d326c81.glb"
+        },
+        {
+          "type": "crop_carrot",
+          "slot": "lod0",
+          "ids": [
+            "creekwind/cw-crop-plant-north-1"
+          ],
+          "adaptation": "seedling-none.1",
+          "through": "dae16d6c457d59c5ef50baa9243e4d530379b11107d7ed0edfda87f2571efdf1.glb"
+        },
+        {
+          "type": "crop_carrot",
+          "slot": "lod1",
+          "ids": [
+            "creekwind/cw-crop-plant-north-1"
+          ],
+          "adaptation": "seedling-none.1",
+          "through": "dae16d6c457d59c5ef50baa9243e4d530379b11107d7ed0edfda87f2571efdf1.glb"
+        },
+        {
+          "type": "crop_cabbage",
+          "slot": "lod0",
+          "ids": [
+            "creekwind/cw-crop-plant-north-2"
+          ],
+          "adaptation": "trim-poles.1",
+          "through": "17b6adddc818546d18376142c037f2b38ecfca0402638eefca9bee5523d9f39c.glb"
+        },
+        {
+          "type": "crop_cabbage",
+          "slot": "lod1",
+          "ids": [
+            "creekwind/cw-crop-plant-north-2"
+          ],
+          "adaptation": "trim-poles.1",
+          "through": "42c29f55c8de813e3ad843650dbef897d0c6fb4a912377980eb00b8568b8a4c1.glb"
+        },
+        {
+          "type": "crop_cabbage",
+          "slot": "lod0",
+          "ids": [
+            "creekwind/cw-crop-plant-north-3"
+          ],
+          "adaptation": "trim-poles.1",
+          "through": "697ca3d061455c0b08978644ff6e4d30f4070b322e865f80bf367d6e7ea8a6a7.glb"
+        },
+        {
+          "type": "crop_cabbage",
+          "slot": "lod1",
+          "ids": [
+            "creekwind/cw-crop-plant-north-3"
+          ],
+          "adaptation": "trim-poles.1",
+          "through": "e9c241509c04c599228e77a7805de23a2a3fb1dce3e33187b45ca9ed33c9172d.glb"
+        },
+        {
+          "type": "crop_corn",
+          "slot": "lod0",
+          "ids": [
+            "creekwind/cw-crop-plant-south-1"
+          ],
+          "adaptation": null,
+          "through": "bf15c2db919ccdae30ffc53cf9c88c587261190f7814bdeeb4a3f5567f5531a0.glb"
+        },
+        {
+          "type": "crop_corn",
+          "slot": "lod1",
+          "ids": [
+            "creekwind/cw-crop-plant-south-1"
+          ],
+          "adaptation": null,
+          "through": "fb90e9e4b366bd72d7c24e0f52b451d11c53759222fee5a7ecc57d52da61c359.glb"
+        },
+        {
+          "type": "crop_corn",
+          "slot": "lod0",
+          "ids": [
+            "creekwind/cw-crop-plant-south-0"
+          ],
+          "adaptation": "seedling-none.1",
+          "through": "bb9f86207ebb609542feaf2ea5b9450a2cb1f7adf462197d4ee97c2f667c8719.glb"
+        },
+        {
+          "type": "crop_corn",
+          "slot": "lod1",
+          "ids": [
+            "creekwind/cw-crop-plant-south-0"
+          ],
+          "adaptation": "seedling-none.1",
+          "through": "dbd0b9763e20fe641f4aa49d0526a764334dbedeef995043717bebf0b416dcbd.glb"
+        },
+        {
+          "type": "crop_wheat",
+          "slot": "lod0",
+          "ids": [
+            "creekwind/cw-crop-plant-south-2"
+          ],
+          "adaptation": null,
+          "through": "7ed0ad4913cae0e3705ef57d0a401b5695059083d7873eba9f671fdc24784dd7.glb"
+        },
+        {
+          "type": "crop_wheat",
+          "slot": "lod1",
+          "ids": [
+            "creekwind/cw-crop-plant-south-2"
+          ],
+          "adaptation": null,
+          "through": "807dd2b817feadd4c55e68b2e9650fad7bd30b194056be16460ada00bdb9a9de.glb"
+        }
+      ],
+      "gates": [
+        "asset-admission",
+        "g12-field",
+        "decoded-residency"
+      ],
+      "release": "HOLD"
+    },
+    {
+      "file": "v01f/g/a20abe82c4b7b67492b4761d638447547caed2f843ba7fd9224b1bf32d326c81.glb",
+      "group": "G12",
+      "sha256": "a20abe82c4b7b67492b4761d638447547caed2f843ba7fd9224b1bf32d326c81",
+      "bytes": 2348,
+      "metrics": {
+        "indexTriangles": 12,
+        "primitives": 1,
+        "embeddedImages": 0,
+        "textureMembers": [
+          "8eece329cb79bca9347d2f8554547c0d28f5efac74cdf224dce56c3996ca3d0d.png"
+        ]
+      },
+      "sceneUses": [
+        {
+          "type": "crop_cabbage",
+          "slot": "lod1",
+          "ids": [
+            "creekwind/cw-crop-plant-north-0"
+          ],
+          "adaptation": "trim-poles.1+seedling-none.1"
+        }
+      ],
+      "gates": [
+        "asset-admission",
+        "g12-field",
+        "field-render-collision"
+      ],
+      "release": "HOLD"
+    },
+    {
+      "file": "v01f/g/a21c0262089441bd88e0afdfd069d8bb5ed7b277df9be58a209bd4ca47be1ab0.glb",
+      "group": "G12",
+      "sha256": "a21c0262089441bd88e0afdfd069d8bb5ed7b277df9be58a209bd4ca47be1ab0",
+      "bytes": 7148,
+      "metrics": {
+        "indexTriangles": 84,
+        "primitives": 1,
+        "embeddedImages": 0,
+        "textureMembers": []
+      },
+      "sceneUses": [
+        {
+          "type": "farm_plot",
+          "slot": "col",
+          "ids": [
+            "creekwind/cw-crop-plot-north",
+            "creekwind/cw-crop-plot-south"
+          ],
+          "adaptation": "seated-furrows.1"
+        }
+      ],
+      "gates": [
+        "asset-admission",
+        "g12-field",
+        "field-render-collision"
+      ],
+      "release": "HOLD"
+    },
+    {
+      "file": "v01f/g/ad7e023a28c4ef6745e3f6fe691746905e9e1e053ef220d12ae164048e489de4.png",
+      "group": "G12",
+      "sha256": "ad7e023a28c4ef6745e3f6fe691746905e9e1e053ef220d12ae164048e489de4",
+      "bytes": 27875,
+      "metrics": {
+        "pixels": [
+          128,
+          128
+        ]
+      },
+      "sceneUses": [
+        {
+          "type": "farm_plot",
+          "slot": "lod0",
+          "ids": [
+            "creekwind/cw-crop-plot-north",
+            "creekwind/cw-crop-plot-south"
+          ],
+          "adaptation": "seated-furrows.1",
+          "through": "1d74b6e74ab4ba672953faa5d89a29568e7b17d0f148284073383c3abff04401.glb"
+        }
+      ],
+      "gates": [
+        "asset-admission",
+        "g12-field",
+        "decoded-residency"
+      ],
+      "release": "HOLD"
+    },
+    {
+      "file": "v01f/g/b4ecbdb2a8b38a496716904144dd55f29ebdee84735c28102ae7310966b48b50.glb",
+      "group": "G12",
+      "sha256": "b4ecbdb2a8b38a496716904144dd55f29ebdee84735c28102ae7310966b48b50",
+      "bytes": 7464,
+      "metrics": {
+        "indexTriangles": 84,
+        "primitives": 1,
+        "embeddedImages": 0,
+        "textureMembers": [
+          "1f19c48b12e2187a48517891edacba0352def0343f55dbb95819383d0764b09a.png"
+        ]
+      },
+      "sceneUses": [
+        {
+          "type": "irrigation_trough",
+          "slot": "lod0",
+          "ids": [
+            "creekwind/cw-crop-trough"
+          ],
+          "adaptation": "open-section.1"
+        }
+      ],
+      "gates": [
+        "asset-admission",
+        "g12-field",
+        "field-render-collision",
+        "dry-only"
+      ],
+      "release": "HOLD"
+    },
+    {
+      "file": "v01f/g/bb9f86207ebb609542feaf2ea5b9450a2cb1f7adf462197d4ee97c2f667c8719.glb",
+      "group": "G12",
+      "sha256": "bb9f86207ebb609542feaf2ea5b9450a2cb1f7adf462197d4ee97c2f667c8719",
+      "bytes": 4620,
+      "metrics": {
+        "indexTriangles": 48,
+        "primitives": 1,
+        "embeddedImages": 0,
+        "textureMembers": [
+          "8eece329cb79bca9347d2f8554547c0d28f5efac74cdf224dce56c3996ca3d0d.png"
+        ]
+      },
+      "sceneUses": [
+        {
+          "type": "crop_corn",
+          "slot": "lod0",
+          "ids": [
+            "creekwind/cw-crop-plant-south-0"
+          ],
+          "adaptation": "seedling-none.1"
+        }
+      ],
+      "gates": [
+        "asset-admission",
+        "g12-field",
+        "field-render-collision"
+      ],
+      "release": "HOLD"
+    },
+    {
+      "file": "v01f/g/bc33583c69a814dd2215c7b185edd9ec0ebe649bb17d16185cc86ba0d1a00eae.glb",
+      "group": "G12",
+      "sha256": "bc33583c69a814dd2215c7b185edd9ec0ebe649bb17d16185cc86ba0d1a00eae",
+      "bytes": 7152,
+      "metrics": {
+        "indexTriangles": 84,
+        "primitives": 1,
+        "embeddedImages": 0,
+        "textureMembers": []
+      },
+      "sceneUses": [
+        {
+          "type": "irrigation_trough",
+          "slot": "col",
+          "ids": [
+            "creekwind/cw-crop-trough"
+          ],
+          "adaptation": "open-section.1"
+        }
+      ],
+      "gates": [
+        "asset-admission",
+        "g12-field",
+        "field-render-collision",
+        "dry-only"
+      ],
+      "release": "HOLD"
+    },
+    {
+      "file": "v01f/g/bf15c2db919ccdae30ffc53cf9c88c587261190f7814bdeeb4a3f5567f5531a0.glb",
+      "group": "G12",
+      "sha256": "bf15c2db919ccdae30ffc53cf9c88c587261190f7814bdeeb4a3f5567f5531a0",
+      "bytes": 7980,
+      "metrics": {
+        "indexTriangles": 96,
+        "primitives": 1,
+        "embeddedImages": 0,
+        "textureMembers": [
+          "8eece329cb79bca9347d2f8554547c0d28f5efac74cdf224dce56c3996ca3d0d.png"
+        ]
+      },
+      "sceneUses": [
+        {
+          "type": "crop_corn",
+          "slot": "lod0",
+          "ids": [
+            "creekwind/cw-crop-plant-south-1"
+          ],
+          "adaptation": null
+        }
+      ],
+      "gates": [
+        "asset-admission",
+        "g12-field",
+        "field-render-collision"
+      ],
+      "release": "HOLD"
+    },
+    {
+      "file": "v01f/g/cd228600812227ed277a33be68a0c73e184e25e54b7a4f8b8ab4674d9208d2ab.glb",
+      "group": "G12",
+      "sha256": "cd228600812227ed277a33be68a0c73e184e25e54b7a4f8b8ab4674d9208d2ab",
+      "bytes": 4956,
+      "metrics": {
+        "indexTriangles": 48,
+        "primitives": 1,
+        "embeddedImages": 0,
+        "textureMembers": [
+          "7dcf30a676b93ac92fc5b2ccf150ffcc2b02604d60af8fa94579efbe56017e64.png"
+        ]
+      },
+      "sceneUses": [
+        {
+          "type": "crop_wheat",
+          "slot": "lod1",
+          "ids": [
+            "creekwind/cw-crop-plant-south-3"
+          ],
+          "adaptation": null
+        }
+      ],
+      "gates": [
+        "asset-admission",
+        "g12-field",
+        "field-render-collision"
+      ],
+      "release": "HOLD"
+    },
+    {
+      "file": "v01f/g/dae16d6c457d59c5ef50baa9243e4d530379b11107d7ed0edfda87f2571efdf1.glb",
+      "group": "G12",
+      "sha256": "dae16d6c457d59c5ef50baa9243e4d530379b11107d7ed0edfda87f2571efdf1",
+      "bytes": 3260,
+      "metrics": {
+        "indexTriangles": 24,
+        "primitives": 1,
+        "embeddedImages": 0,
+        "textureMembers": [
+          "8eece329cb79bca9347d2f8554547c0d28f5efac74cdf224dce56c3996ca3d0d.png"
+        ]
+      },
+      "sceneUses": [
+        {
+          "type": "crop_carrot",
+          "slot": "lod0",
+          "ids": [
+            "creekwind/cw-crop-plant-north-1"
+          ],
+          "adaptation": "seedling-none.1"
+        },
+        {
+          "type": "crop_carrot",
+          "slot": "lod1",
+          "ids": [
+            "creekwind/cw-crop-plant-north-1"
+          ],
+          "adaptation": "seedling-none.1"
+        }
+      ],
+      "gates": [
+        "asset-admission",
+        "g12-field",
+        "field-render-collision"
+      ],
+      "release": "HOLD"
+    },
+    {
+      "file": "v01f/g/dbd0b9763e20fe641f4aa49d0526a764334dbedeef995043717bebf0b416dcbd.glb",
+      "group": "G12",
+      "sha256": "dbd0b9763e20fe641f4aa49d0526a764334dbedeef995043717bebf0b416dcbd",
+      "bytes": 4620,
+      "metrics": {
+        "indexTriangles": 48,
+        "primitives": 1,
+        "embeddedImages": 0,
+        "textureMembers": [
+          "8eece329cb79bca9347d2f8554547c0d28f5efac74cdf224dce56c3996ca3d0d.png"
+        ]
+      },
+      "sceneUses": [
+        {
+          "type": "crop_corn",
+          "slot": "lod1",
+          "ids": [
+            "creekwind/cw-crop-plant-south-0"
+          ],
+          "adaptation": "seedling-none.1"
+        }
+      ],
+      "gates": [
+        "asset-admission",
+        "g12-field",
+        "field-render-collision"
+      ],
+      "release": "HOLD"
+    },
+    {
+      "file": "v01f/g/df3fc313ce5bcee16b4b942dd8b1f0b886c4a481119ad0d88778c30144154565.glb",
+      "group": "G12",
+      "sha256": "df3fc313ce5bcee16b4b942dd8b1f0b886c4a481119ad0d88778c30144154565",
+      "bytes": 4928,
+      "metrics": {
+        "indexTriangles": 48,
+        "primitives": 1,
+        "embeddedImages": 0,
+        "textureMembers": [
+          "1f19c48b12e2187a48517891edacba0352def0343f55dbb95819383d0764b09a.png"
+        ]
+      },
+      "sceneUses": [
+        {
+          "type": "wooden_fence",
+          "slot": "lod0",
+          "ids": [
+            "creekwind/cw-crop-fence-l",
+            "creekwind/cw-crop-fence-r"
+          ],
+          "adaptation": "open-rails.1"
+        }
+      ],
+      "gates": [
+        "asset-admission",
+        "g12-field",
+        "field-render-collision"
+      ],
+      "release": "HOLD"
+    },
+    {
+      "file": "v01f/g/e9c241509c04c599228e77a7805de23a2a3fb1dce3e33187b45ca9ed33c9172d.glb",
+      "group": "G12",
+      "sha256": "e9c241509c04c599228e77a7805de23a2a3fb1dce3e33187b45ca9ed33c9172d",
+      "bytes": 2340,
+      "metrics": {
+        "indexTriangles": 12,
+        "primitives": 1,
+        "embeddedImages": 0,
+        "textureMembers": [
+          "8eece329cb79bca9347d2f8554547c0d28f5efac74cdf224dce56c3996ca3d0d.png"
+        ]
+      },
+      "sceneUses": [
+        {
+          "type": "crop_cabbage",
+          "slot": "lod1",
+          "ids": [
+            "creekwind/cw-crop-plant-north-3"
+          ],
+          "adaptation": "trim-poles.1"
+        }
+      ],
+      "gates": [
+        "asset-admission",
+        "g12-field",
+        "field-render-collision"
+      ],
+      "release": "HOLD"
+    },
+    {
+      "file": "v01f/g/ebdaca45700692e338fb696a77877861e97d4a76db7a74851883fdf7fed93a7a.glb",
+      "group": "G12",
+      "sha256": "ebdaca45700692e338fb696a77877861e97d4a76db7a74851883fdf7fed93a7a",
+      "bytes": 16300,
+      "metrics": {
+        "indexTriangles": 184,
+        "primitives": 4,
+        "embeddedImages": 0,
+        "textureMembers": [
+          "2c117db1d5e9298a7c182f5774fa2cda379f17b8f17539958f28711351f13275.png",
+          "1f19c48b12e2187a48517891edacba0352def0343f55dbb95819383d0764b09a.png"
+        ]
+      },
+      "sceneUses": [
+        {
+          "type": "fence_gate",
+          "slot": "lod0",
+          "ids": [
+            "creekwind/cw-crop-gate"
+          ],
+          "adaptation": "gate-pivot.1"
+        }
+      ],
+      "gates": [
+        "asset-admission",
+        "g12-field",
+        "field-render-collision",
+        "gate-physics"
+      ],
+      "release": "HOLD"
+    },
+    {
+      "file": "v01f/g/fb90e9e4b366bd72d7c24e0f52b451d11c53759222fee5a7ecc57d52da61c359.glb",
+      "group": "G12",
+      "sha256": "fb90e9e4b366bd72d7c24e0f52b451d11c53759222fee5a7ecc57d52da61c359",
+      "bytes": 6304,
+      "metrics": {
+        "indexTriangles": 72,
+        "primitives": 1,
+        "embeddedImages": 0,
+        "textureMembers": [
+          "8eece329cb79bca9347d2f8554547c0d28f5efac74cdf224dce56c3996ca3d0d.png"
+        ]
+      },
+      "sceneUses": [
+        {
+          "type": "crop_corn",
+          "slot": "lod1",
+          "ids": [
+            "creekwind/cw-crop-plant-south-1"
+          ],
+          "adaptation": null
+        }
+      ],
+      "gates": [
+        "asset-admission",
+        "g12-field",
+        "field-render-collision"
+      ],
+      "release": "HOLD"
+    },
+    {
+      "file": "v01f/g/fc6e4e19637b027adcbc0222a62c7cf04ebf4d1cdc17397386a23b2d83686719.glb",
+      "group": "G12",
+      "sha256": "fc6e4e19637b027adcbc0222a62c7cf04ebf4d1cdc17397386a23b2d83686719",
+      "bytes": 2928,
+      "metrics": {
+        "indexTriangles": 24,
+        "primitives": 1,
+        "embeddedImages": 0,
+        "textureMembers": []
+      },
+      "sceneUses": [
+        {
+          "type": "fence_gate",
+          "slot": "col",
+          "ids": [
+            "creekwind/cw-crop-gate"
+          ],
+          "adaptation": "gate-pivot.1"
+        }
+      ],
+      "gates": [
+        "asset-admission",
+        "g12-field",
+        "field-render-collision",
+        "gate-physics"
+      ],
+      "release": "HOLD"
+    }
+  ],
+  "negative": [
+    "drop file",
+    "swap B file identity",
+    "promote G budget",
+    "promote F boundary",
+    "promote G model",
+    "unregistered dependent atlas"
+  ],
+  "block": {
+    "asset-admission": "38 files mapped to local test uses only; approve exact derived files and exact scene placements only after evidence. Do not edit approved/releaseAllowed to make a package.",
+    "b11-housing": "2 visual + 2 collision files for the two real rooms; validated cold positions do not resolve the retained threshold failure.",
+    "bearing-door-cold": {
+      "thresholdRestoreMm": 60.003,
+      "gateMm": 50,
+      "knownBadLot": "cw-loft"
+    },
+    "housing-render-budget": "Check real art and door sweep, native touch, memory/GPU/lighting and full scene regressions on exact candidate.",
+    "g12-field": {
+      "instances": 14,
+      "definitions": 12,
+      "fieldOnlyProof": {
+        "drawCalls": [
+          19,
+          19,
+          19
+        ],
+        "indices": [
+          1132,
+          808,
+          1132
+        ],
+        "colliders": 42,
+        "decodedPng": [
+          21,
+          5
+        ]
+      },
+      "gate": "G9 draw/triangles/decode are scoped; combined scene and device gate required. Not a working farm simulator."
+    },
+    "decoded-residency": "Texture dimensions and reported G9 shared-decode savings are not Android peak GPU/WebView memory.",
+    "field-render-collision": "All GLB roles present, support and collider semantics remain limited to existing trial; no global scope.",
+    "gate-physics": "Only the dry field gate's tested use. Missing assets reject, no silent or static replacement.",
+    "dry-only": {
+      "minimumDeficitWithIdealHeadM": 3.198276070596666,
+      "bedWindowSolutions": 0,
+      "pumpMinimumJPerKg": 32.028305527982674,
+      "liveFlow": "NOT RUN"
+    },
+    "excludedCabinets": {
+      "inScopeFiles": 0,
+      "prior": "HOLD: step 4588 grounded=true inside=false; original collider unknown; not reproduced is not fixed",
+      "repeatSteps": [
+        13576,
+        48302
+      ],
+      "status": "HOLD optional; not required for present two-house scope"
+    }
+  },
+  "fallback": {
+    "approvedE09andE10B": [
+      15,
+      68
+    ],
+    "formalAlternateForHousesAndField": false,
+    "scopedVillageParts": [
+      {
+        "id": "qtn:village:Prop_Brick1",
+        "role": "floor-decor",
+        "scope": "仅干燥地表较外侧散石装饰，名义比例一，不作支撑、楼梯、通行挡块或互动。"
+      },
+      {
+        "id": "qtn:village:Prop_ExteriorBorder_Corner",
+        "role": "floor-decor",
+        "scope": "仅干燥地表庭墙边缘视觉收口，名义比例一，不贴原行走线；无碰撞，不承重。"
+      },
+      {
+        "id": "qtn:village:Prop_ExteriorBorder_Straight1",
+        "role": "floor-decor",
+        "scope": "仅干燥地表庭墙边缘的小段视觉装饰，名义比例一；不替代道路、桥面或碰撞。"
+      },
+      {
+        "id": "qtn:village:DoorFrame_Flat_WoodDark",
+        "role": "solid-offpath",
+        "scope": "仅干燥 L0 名义比例一的独立村屋直框，手工放在原路外；固定四体，不带门扇、机关、承重或传送。"
+      },
+      {
+        "id": "qtn:village:DoorFrame_Flat_Brick",
+        "role": "solid-offpath",
+        "scope": "仅干燥 L0 名义比例一的独立砌石门框，手工放在原路外；不视为承重、桥梁、拱或跨层入口。"
+      },
+      {
+        "id": "qtn:village:Balcony_Cross_Straight",
+        "role": "solid-offpath",
+        "scope": "只用在干燥 L0 新庭院地面的独立栏材，比例一；不覆盖旧路，不作桥、悬空防坠或承重零件。"
+      },
+      {
+        "id": "qtn:village:Balcony_Cross_Corner",
+        "role": "solid-offpath",
+        "scope": "只用在干燥 L0 独立庭院角落，比例一，保留开边并离开原路；不作通用路缘/桥梁能力。"
+      },
+      {
+        "id": "qtn:village:Wall_BottomCover",
+        "role": "mount-decor",
+        "scope": "干燥 L0，名义比例一；只手工贴已有实体墙根，远离原路与入口，不当板凳、踏板或支撑；静态无碰撞。"
+      },
+      {
+        "id": "qtn:village:WindowShutters_Wide_Flat_Closed",
+        "role": "mount-decor",
+        "scope": "干燥 L0，名义比例一；只装在有真实固定木档的窗棂处，固定不转动，不作玻璃/防护或可开窗逻辑。"
+      }
+    ],
+    "e09Fence": {
+      "name": "Prop_WoodenFence_Single",
+      "meaning": "static decoration neither equivalent gate nor validated field substitution"
+    },
+    "removedBOrG": "F05 production root explicitly rejects missing candidates/screens, does not stage a terrain-only release",
+    "oldMapZeroLoad": {
+      "f05CanColdStartWithoutBOrG": false,
+      "f05RequestedBeforeReady": 38,
+      "option": "F06 opt-in only",
+      "F07": {
+        "oldStartLoads": 0,
+        "loaded": 38,
+        "intendedStopX": 106,
+        "actualStopX": 106.83775329589844,
+        "errorM": 0.837753348738486,
+        "maxAllowedM": 0.255,
+        "longVillageReturn": "NOT RUN",
+        "decision": "HOLD under F07; no default promotion"
+      }
+    }
+  },
+  "tests": {
+    "buildTools": true,
+    "androidJar": true,
+    "adb": false,
+    "emulator": false,
+    "sdkManager": false,
+    "systemImageDir": false,
+    "kvm": false,
+    "binder": false,
+    "usbBus": false,
+    "deviceInstall": "NOT RUN",
+    "androidPerformance": "NOT RUN",
+    "note": "Capability check in this execution environment, no SDK downloads, adb daemon, device discovery by network, install or native execution. Hardware and registered lab access are separate."
+  },
+  "gates": {
+    "privateWebExact": "Scoped evidence, see RC; no new run",
+    "privateInstallStage": "HOLD: exact scope admission, combined route benchmark, approved test host and separate authorization before any signing/installation/delivery",
+    "formalShip": "HOLD: final exact version identity, true same-signer upgrade, OS-level savedata and mobile stress/recovery receipts; no public publication authorized"
+  }
+}
