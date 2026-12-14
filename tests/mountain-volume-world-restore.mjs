@@ -4,19 +4,25 @@ import {loadForge} from "../tools/forge-loader.mjs";
 import {withBrowser,manual,ready} from "./browser.mjs";
 const {compiler,assertReady}=await loadForge();
 const districts=assertReady(compiler()(JSON.parse(readFileSync("studio/examples/mountain-volume-lab.json","utf8"))));
-const base=districts[0],slot="windstars.save.2",trialSlot="windstars.trial.p3-closed-columns.v1:"+slot;
+const base=districts[0],slot="windstars.save.2";
+const {approveVolumeWorldTrial,volumeAuthoringKey,volumeStoragePrefix}=await loadForge("/studio/forge/volume-authoring.ts");
+const contract=readFileSync("studio/examples/mountain-volume-columns-lab.json","utf8");
+const {stamp}=await approveVolumeWorldTrial(contract);
+const trialSlot=volumeStoragePrefix+stamp+":"+slot;
 const validV1=JSON.stringify({open:[0,2],found:[1,3]});
 const flag="closed-column-world-v1";
 async function launch(page,{raw,enabled=true}={}){
  await manual(page);
- await page.addInitScript(({districts,base,raw,enabled,slot,trialSlot,validV1,flag})=>{
+ await page.addInitScript(({districts,base,raw,enabled,slot,trialSlot,validV1,flag,contract,volumeAuthoringKey})=>{
    sessionStorage.setItem("windstars.studio.trial.2",JSON.stringify({districts,id:base.id,start:base.start,hour:12,weather:0,
      ...(enabled?{volumeWorldLab:flag}:{})}));
+   // Raw authored data is inert unless the exact development opt-in is set.
+   sessionStorage.setItem(volumeAuthoringKey,contract);
    if(enabled)sessionStorage.setItem(slot,"unchanged ordinary studio slot");
    if(localStorage.getItem("wind-stars-v1")===null)localStorage.setItem("wind-stars-v1",validV1);
    if(localStorage.getItem(slot)===null)localStorage.setItem(slot,"unchanged ordinary production slot");
    if(raw!==undefined)sessionStorage.setItem(trialSlot,raw);
- },{districts,base,raw,enabled,slot,trialSlot,validV1,flag});
+ },{districts,base,raw,enabled,slot,trialSlot,validV1,flag,contract,volumeAuthoringKey});
  await page.goto("/?studio=2");
  await ready(page);
 }
