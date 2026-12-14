@@ -69,9 +69,16 @@ export function mountMinersLoopShoring(scene:T.Scene,shell:T.Mesh,phys:Physics,p
     // cheek; only a narrow face is exposed. Never duplicate collision in
     // the old walkable open strip to disguise a floating post.
     function strip(h:number,w:number,embed:number,exposed:number):XYZ[]{
+     // Native west/east vault shoulders slope in above walkingBand.
+     // Grounded posts keep the vertical-wall gate. Only their final
+     // two bound faces may seat in a surveyed inward rock shoulder.
+     const shoulder=f.along==="z"&&side===1&&h>=2.29&&h<=2.30;
      return [-w,w].flatMap((s,i)=>{
       const a=point(s,side*(lip-.14),Math.max(.14,h)),
-       q=hit(a,wallDir,1.35,n=>Math.abs(n.dot(wallDir))>.55&&Math.abs(n.y)<.46,"wall-cheek");
+       q=hit(a,wallDir,1.35,n=>shoulder
+        ?n.dot(wallDir)>.59&&n.y>=0&&n.y<.82
+        :Math.abs(n.dot(wallDir))>.55&&Math.abs(n.y)<.46,
+        shoulder?"upper-rock-shoulder":"wall-cheek");
       need(q.distance>.25&&q.distance<1.15,"wall-footprint");
       wall.push(q.at);
       const front=V(q.at).addScaledVector(wallDir,-exposed),back=V(q.at).addScaledVector(wallDir,embed);
