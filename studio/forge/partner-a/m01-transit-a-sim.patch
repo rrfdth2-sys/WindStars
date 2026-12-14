@@ -1,0 +1,90 @@
+--- a/prototype/sim.ts
++++ b/prototype/sim.ts
+@@ -21,7 +21,9 @@
+   function successors(st: RouteStep, leg: ProgramLeg): RouteStep[] {
+     const out: RouteStep[] = [];
+     const push = (edgeId: string, node: string, liftTo?: string) => {
+-      const e = edges.get(edgeId)!, dir: Dir = e.from === node ? 1 : -1;
++      const e = edges.get(edgeId);
++      if (!e || (e.from !== node && e.to !== node)) return;
++      const dir: Dir = e.from === node ? 1 : -1;
+       if (e.traffic === 'forward' && dir < 0) return;
+       out.push({ edgeId, dir, liftTo });
+     };
+@@ -48,16 +50,26 @@
+       if (st.edgeId === sw.trunk) {
+         for (const [b, e] of Object.entries(sw.branches)) if (!preset || preset === b) push(e, node);
+       } else {
+-        const b = Object.keys(sw.branches).find(k => sw.branches[k] === st.edgeId)!;
+-        if (!preset || preset === b) push(sw.trunk, node);
++        const b = Object.keys(sw.branches).find(k => sw.branches[k] === st.edgeId);
++        if (b !== undefined && (!preset || preset === b)) push(sw.trunk, node);
+       }
+     } else for (const e of net.edges) if (!e.liftId && e.id !== st.edgeId && (e.from === node || e.to === node)) push(e.id, node);
+     return out;
+   }
+ 
+-  function plan(edgeId: string, facing: Dir, canReverse: boolean, leg: ProgramLeg): RouteStep[] | null {
+-    const goal = net.stations.find(s => s.id === leg.to)!;
+-    const dirs: Dir[] = canReverse ? [facing, -facing as Dir] : [facing];
++  function plan(edgeId: string, facing: Dir, canReverse: boolean, leg: ProgramLeg,
++                fromS?: number): RouteStep[] | null {
++    const startEdge = edges.get(edgeId), goal = net.stations.find(s => s.id === leg.to);
++    if (!startEdge || !goal || (facing !== 1 && facing !== -1)) return null;
++    const at = fromS ?? (edgeId === cart.edgeId ? cart.s : facing === 1 ? 0 : L(edgeId));
++    if (!Number.isFinite(at) || at < 0 || at > L(edgeId)) return null;
++    const dirs = (canReverse ? [facing, -facing as Dir] : [facing])
++      .filter(dir => startEdge.traffic !== 'forward' || dir === 1);
++    if (goal.edgeId === edgeId) {
++      const dir = dirs.find(d => (goal.s - at) * d >= 0);
++      if (dir !== undefined) return [{edgeId, dir}];
++      // A destination behind the cart needs a real legal loop or allowed reversal.
++    }
+     const open = dirs.map(dir => ({ path: [{ edgeId, dir } as RouteStep], cost: dir === facing ? 0 : 1 }));
+     const seen = new Set<string>();
+     while (open.length) {
+@@ -101,8 +113,9 @@
+     return false;
+   };
+   function pullLever(swId: string, to?: string) {
+-    const def = net.switches.find(s => s.id === swId)!, st = switches.get(swId)!;
+-    if (st.target || fouls(def) || approachLocked(def)) return false;
++    const def = net.switches.find(s => s.id === swId), st = switches.get(swId);
++    if (!def || !st || (to !== undefined && !Object.hasOwn(def.branches, to)) ||
++        st.target || fouls(def) || approachLocked(def)) return false;
+     const keys = Object.keys(def.branches);
+     const next = to ?? keys[(keys.indexOf(st.position) + 1) % keys.length];
+     if (next !== st.position) { st.target = next; st.t = 0; }
+@@ -110,8 +123,10 @@
+   }
+   const levelH = (def: LiftDef, id: string) => (id === def.homeLevel ? 0 : dist(def.levels[0].offset, def.levels[1].offset));
+   const driveLift = (id: string, to: string) => {
+-    const st = lifts.get(id)!;
+-    if (st.phase === 'DOCKED' && st.level !== to) Object.assign(st, { phase: 'SECURING', target: to, timer: 0, level: null });
++    const def = net.lifts.find(l => l.id === id), st = lifts.get(id);
++    if (!st || !def?.levels.some(l => l.id === to) || st.phase !== 'DOCKED' || st.halted) return false;
++    if (st.level !== to) Object.assign(st, { phase: 'SECURING', target: to, timer: 0, level: null });
++    return true;
+   };
+ 
+   function tickDevices() {
+@@ -254,11 +269,15 @@
+     plan, arrivals, violations, cart, pullLever,
+     /** 呼叫空平台：有事务占用时拒绝 */
+     liftCall(id: string, level: string) {
+-      if (session?.liftId === id || cart.edgeId === net.lifts.find(l => l.id === id)!.deckEdge) return false;
+-      driveLift(id, level);
+-      return true;
++      const def = net.lifts.find(l => l.id === id);
++      if (!def || session?.liftId === id || cart.edgeId === def.deckEdge) return false;
++      return driveLift(id, level);
+     },
+-    liftStop(id: string, halted: boolean) { const l = lifts.get(id)!; l.halted = halted; l.vel = 0; },
++    liftStop(id: string, halted: boolean) {
++      const l = lifts.get(id);
++      if (!l || typeof halted !== 'boolean') return false;
++      l.halted = halted; l.vel = 0; return true;
++    },
+     update(frameDt: number) {
+       acc = Math.min(acc + Math.max(0, frameDt), 8 * H);
+       while (acc >= H) { acc -= H; tickDevices(); tickHandshake(); tickCart(); checkInvariants(); }
