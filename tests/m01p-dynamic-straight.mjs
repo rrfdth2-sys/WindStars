@@ -4,12 +4,13 @@ import {join} from "node:path";
 import {createHash} from "node:crypto";
 import {withBrowser,manual,ready} from "./browser.mjs";
 
+const extended=process.env.M01P_EXTEND==="1";
 const out=process.argv[2] || ".studio-build/m01p";
 mkdirSync(out,{recursive:true});
 await withBrowser(async page=>{
  await manual(page);
  await page.goto("/");await ready(page);
- const result=await page.evaluate(async()=>{
+ const result=await page.evaluate(async(extended)=>{
   const {R,T,Physics,step}=await import("/tests/m01p-host-deps.ts");
   const {scene,camera,renderer,phys,p}=debug;
   const old=JSON.stringify([localStorage,sessionStorage,p.toArray(),phys.carriers.length]);
@@ -18,16 +19,16 @@ await withBrowser(async page=>{
   const q=new T.Quaternion().setFromAxisAngle(V(1,0,0),Math.PI/2);
   const fixed=(v,x,y,z)=>v.setTranslation(x,y,z).setFriction(0).setRestitution(0);
   const C=R.ColliderDesc;
-  function rig(visible=false,hazard=false){
+  function rig(visible=false,hazard=false,cargoMass=60,parent=scene){
    const physics=new Physics(), w=physics.world;
    if(Math.abs(w.timestep-step)>.000001)throw Error("wrong existing WindStars Physics dt");
    // Rendering is a one-way copy of the simulated body pose.
    // The only position write is initial placement on body creation.
-   const group=new T.Group();const cart=new T.Group();group.add(cart);if(visible)scene.add(group);
+   const group=new T.Group();const cart=new T.Group();group.add(cart);if(visible)parent.add(group);
    function mesh(parent,geo,color,x,y,z,rot){
     if(!visible)return;
     const m=new T.Mesh(geo,new T.MeshBasicMaterial({color}));m.position.set(x,y,z);
-    if(rot)m.quaternion.copy(rot);parent.add(m);
+    if(rot)m.quaternion.copy(rot);parent.add(m);return m;
    }
    function fixedBox(x,y,z,sx,sy,sz,clr){
     mesh(group,new T.BoxGeometry(sx,sy,sz),clr,x,y,z);
@@ -46,9 +47,16 @@ await withBrowser(async page=>{
     return w.createCollider(fixed(C.cuboid(sx/2,sy/2,sz/2),x,y,z).setMass(mass),body);
    }
    const hull=cartBox(0,-.16,0,2.40,.68,1.24,0x835444,220);
-   const load=cartBox(0,.413,0,2.04,.50,1.03,0xd69556,60);
+   const load=cargoMass ? cartBox(0,.413,0,2.04,.50,1.03,0xd69556,cargoMass) : null;
+   const envelope=load?[hull,load]:[hull];
+   const spokePivots=[];
    function rollingCylinder(x,z,r,half,color){
     mesh(cart,new T.CylinderGeometry(r,r,half*2,24),color,x,-.46,z,q);
+    if(extended&&visible&&r===.16){
+      const pivot=new T.Group();pivot.position.set(x,-.46,z+Math.sign(z)*(half+.005));
+      cart.add(pivot);spokePivots.push(pivot);
+      mesh(pivot,new T.BoxGeometry(.024,.205,.01),0xaf8150,0,0,0);
+    }
     return w.createCollider(fixed(C.cylinder(half,r),x,-.46,z).setRotation(q).setMass(0),body);
    }
    const treads=[],flanges=[];
@@ -57,32 +65,37 @@ await withBrowser(async page=>{
     flanges.push(rollingCylinder(x,side*.454,.212,.022,0xadb9c2));
    }
    const sample=()=>({x:body.translation().x,y:body.translation().y,z:body.translation().z,vx:body.linvel().x,vz:body.linvel().z});
-   const sync=()=>{cart.position.copy(body.translation());cart.quaternion.copy(body.rotation());};
+   const initialX=body.translation().x;
+   const wheelPhase=()=>-(body.translation().x-initialX)/.16;
+   const sync=()=>{
+    cart.position.copy(body.translation());cart.quaternion.copy(body.rotation());
+    for(const pivot of spokePivots)pivot.rotation.z=wheelPhase();
+   };
    const contacts=(a,b)=>{
     let m=0;
     if(a&&b)w.contactPair(a,b,k=>{m+=k.numContacts();});
     return m;
    };
    let supportTicks=0,flangeTicks=0,supportLeak=0,barrierTicks=0,maxZ=0,minY=Infinity,maxJump=0,previous=sample();
-   const advance=(mode="coast")=>{
+   const advance=(mode="coast",brakeBudget=900)=>{
     const v=body.linvel().x, m=body.mass(), sign=Math.sign(v);
     body.resetForces(true);
     // Empirical rolling resistance, not a wheel-torque/suspension simulation.
     const drag=sign*Math.min(Math.abs(v)*m/step,108+34*Math.abs(v));
-    const brake=mode==="brake"?sign*Math.min(900,Math.max(0,Math.abs(v)*m/step-Math.abs(drag))):0;
+    const brake=mode==="brake"?sign*Math.min(brakeBudget,Math.max(0,Math.abs(v)*m/step-Math.abs(drag))):0;
     const traction=mode==="drive"?640:0;
     body.addForce(V(traction-drag-brake,0,0),true);
     w.step();sync();
     if(treads.some(t=>rails.some(r=>contacts(t,r)>0)))supportTicks++;
     if(flanges.some(t=>rails.some(r=>contacts(t,r)>0)))flangeTicks++;
-    if([hull,load].some(t=>[deck,...sleepers,...rails].some(r=>contacts(t,r)>0)))supportLeak++;
-    if(bumper&&[hull,load].some(t=>contacts(t,bumper)>0))barrierTicks++;
+    if(envelope.some(t=>[deck,...sleepers,...rails].some(r=>contacts(t,r)>0)))supportLeak++;
+    if(bumper&&envelope.some(t=>contacts(t,bumper)>0))barrierTicks++;
     const now=sample();
     maxZ=Math.max(maxZ,Math.abs(now.z-Z));minY=Math.min(minY,now.y-Y);
     maxJump=Math.max(maxJump,Math.abs(now.x-previous.x));previous=now;
    };
    for(let i=0;i<50;i++)advance();
-   return {body,sample,advance,sync,group,w,stats:()=>({supportTicks,flangeTicks,supportLeak,barrierTicks,maxZ,minY,maxJump})};
+   return {body,sample,advance,sync,group,w,wheelPhase,visualAngles:()=>spokePivots.map(o=>o.rotation.z),stats:()=>({supportTicks,flangeTicks,supportLeak,barrierTicks,maxZ,minY,maxJump})};
   }
   function condition(mode,shown){
    const a=rig(shown),start=a.sample(), count=96;
@@ -116,16 +129,67 @@ await withBrowser(async page=>{
   const hit=rig(false,true), bumperX=X+7.4-.24;
   for(let i=0;i<230;i++)hit.advance("drive");
   const obstacle={bumperX,bodyFront:hit.sample().x+1.20,finalSpeed:hit.sample().vx,...hit.stats()};hit.w.free();
+  function paced(cargoMass,brakeBudget,hz,matchSpeed=null){
+    const tiny=new T.Scene(), tinyCamera=new T.PerspectiveCamera(54,4/3,.1,100);
+    const target=new T.WebGLRenderTarget(64,48);
+    const r=rig(true,false,cargoMass,tiny);
+    const samples=[];
+    const start=r.sample(), observedBefore=r.wheelPhase();
+    let physicsTicks=0, frames=0, clock=0, brakingAt=null, brakeTick=null, nearestStop=null, debt=0, dwellTicks=0;
+    let previous=start.vx, maxDecel=0;
+    // An integer wall-clock quantum of 1/120 s avoids floating-point
+    // accumulator ambiguity when the renderer sees 30 vs 120 frames/s.
+    const frameSlice=120/hz;
+    const previousTarget=renderer.getRenderTarget();
+    try{
+      renderer.setRenderTarget(target);
+      for(;clock<480;clock+=frameSlice){
+        debt+=frameSlice;
+        while(debt>=2){
+          debt-=2;
+          if(brakingAt===null&&(matchSpeed===null ? physicsTicks===96 : r.sample().vx>=matchSpeed)){
+            brakingAt=r.sample();brakeTick=physicsTicks;previous=brakingAt.vx;
+          }
+          r.advance(brakingAt===null?"drive":"brake",brakeBudget);physicsTicks++;
+          const s=r.sample();
+          if(brakingAt){
+            maxDecel=Math.max(maxDecel,(previous-s.vx)/step);previous=s.vx;
+            if(nearestStop===null&&Math.abs(s.vx)<.04)
+             nearestStop={atTick:physicsTicks,seconds:(physicsTicks-brakeTick)*step,distance:s.x-brakingAt.x};
+            dwellTicks=Math.abs(s.vx)<=.001 ? dwellTicks+1 : 0;
+          }
+          if(physicsTicks%12===0)samples.push([physicsTicks,s.x,s.y,s.z,s.vx,s.vz]);
+        }
+        r.sync();const sx=r.sample().x;
+        tinyCamera.position.set(sx-3.1,Y+2.2,Z+4.4);tinyCamera.lookAt(sx,Y+.35,Z);
+        renderer.render(tiny,tinyCamera);frames++;
+      }
+    }finally{
+      renderer.setRenderTarget(previousTarget);target.dispose();
+    }
+    const finish=r.sample(), observedPhase=r.wheelPhase()-observedBefore;
+    const data={cargoMass,brakeBudget,hz,frames,physicsTicks,debt,brakingAt,brakeTick,dwellTicks,matchSpeed,
+      mass:r.body.mass(),start,finish,nearestStop,maxDecel,samples,
+      drivenDistance:brakingAt.x-start.x,averageDriveAcceleration:(brakingAt.vx-start.vx)/(brakeTick*step),
+      wheelVisual:{radius:.16,linearDistance:finish.x-start.x,observedPhase,spokeAngles:r.visualAngles(),
+       reconstructedDistance:-observedPhase*.16},...r.stats()};
+    r.w.free();
+    return data;
+  }
+  const loadedComparisons=extended?[
+    paced(0,900,30),paced(60,900,30),paced(120,900,30),paced(60,480,30),paced(60,900,120),
+    paced(0,900,30,2.75),paced(60,900,30,2.75),paced(120,900,30,2.75),
+  ]:null;
   const brake=condition("brake",true);
   return {source:"WindStars Physics class and Rapier step in isolated browser only; flat dynamic cart, fixed straight orientation, no production model",
    dt:step,length,rail:{innerGauge:1,centerGauge:1.06,aboveBase:railY,railHeadWidth:.06},
    cart:{length:2.4,width:1.24,loadedBodyHeight:1.335,axleSpacing:1.56,nominalMassKg:280,ccd:true},
    force:{tractionN:640,brakeN:900,rollingResistanceN:108,speedDragNsM:34,guideImpulseNs:85},
-   coast,brake,guided,obstacle,
+   coast,brake,guided,obstacle,loadedComparisons,
    hostUnchanged:JSON.stringify([localStorage,sessionStorage,p.toArray(),phys.carriers.length])===old,
    renderCalls:renderer.info.render.calls,
    notRun:["curves, grades and turnout", "riding and player occupancy integration", "suspension, wheel torque or variable loads", "lifts and save/load", "Android and production asset authorization"]};
- });
+ },extended);
  console.log(JSON.stringify(result));
  assert(result.hostUnchanged&&result.renderCalls>70);
  const {coast,brake,guided,obstacle}=result;
@@ -137,6 +201,28 @@ await withBrowser(async page=>{
  for(const run of [coast,brake,guided,obstacle])assert(run.supportTicks>160&&run.supportLeak===0&&run.minY>.798&&run.maxJump<.12,JSON.stringify(run));
  assert(guided.newGuideContacts>1&&guided.maxZ<.055&&guided.maxZ>.011);
  assert(obstacle.barrierTicks>8&&obstacle.bodyFront<=obstacle.bumperX+.022&&Math.abs(obstacle.finalSpeed)<.04);
+ if(extended){
+   const [empty,normal,ballast,softBrake,fasterFrames,matchEmpty,matchNormal,matchBallast]=result.loadedComparisons;
+   assert.deepEqual([empty.mass,normal.mass,ballast.mass],[220,280,340]);
+   assert(empty.averageDriveAcceleration>normal.averageDriveAcceleration&&normal.averageDriveAcceleration>ballast.averageDriveAcceleration);
+   assert(softBrake.nearestStop?.distance>normal.nearestStop?.distance*1.25);
+   assert(normal.frames===120&&fasterFrames.frames===480&&normal.physicsTicks===240&&fasterFrames.physicsTicks===240);
+   const max=(col)=>Math.max(...normal.samples.map((x,i)=>Math.abs(x[col]-fasterFrames.samples[i][col])));
+   const cadence={positionDeltaM:Math.hypot(max(1),max(2),max(3)),velocityDeltaMS:Math.hypot(max(4),max(5))};
+   assert(cadence.positionDeltaM<.002&&cadence.velocityDeltaMS<.002,JSON.stringify(cadence));
+   result.renderCadenceComparison=cadence;
+   const matched=[matchEmpty,matchNormal,matchBallast];
+   assert(matched.every(c=>c.brakingAt.vx>=2.75&&c.brakingAt.vx<2.795));
+   assert(matchEmpty.nearestStop.distance<matchNormal.nearestStop.distance&&matchNormal.nearestStop.distance<matchBallast.nearestStop.distance);
+   assert(normal.dwellTicks>=95&&normal.dwellTicks===fasterFrames.dwellTicks);
+   for(const c of result.loadedComparisons){
+     assert(c.physicsTicks===240&&c.debt===0);
+     assert(c.nearestStop!==null&&Math.abs(c.finish.vx)<.04&&c.supportTicks>=280&&c.supportLeak===0);
+     assert(Math.abs(c.wheelVisual.linearDistance-c.wheelVisual.reconstructedDistance)<1e-8);
+     assert.equal(c.wheelVisual.spokeAngles.length,4);
+     assert(c.wheelVisual.spokeAngles.every(a=>Math.abs(a-c.wheelVisual.observedPhase)<1e-8));
+   }
+ }
  const img=join(out,"straight-dynamic-brake.png");await page.screenshot({path:img,timeout:90000});
  result.screenshotSha256=createHash("sha256").update(readFileSync(img)).digest("hex");
  writeFileSync(join(out,"dynamic-straight.json"),JSON.stringify(result,null,2)+"\n");
