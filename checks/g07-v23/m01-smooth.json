@@ -1,0 +1,218 @@
+{
+  "mode": "ISOLATED SMOOTH NOMINAL ENVELOPE ONLY",
+  "nominalPredecessor": "484b890adde517c8659367345428be3400743f6f",
+  "loadedSourceRef": "174a38bac53ab9fcf266a31ee341d40f0c706e2a",
+  "blackBoxWestRef": "9e4ac28bb3abf0803aeecffa11f6caed86bb2380",
+  "unchangedAnchors": {
+    "ore-line-west": [
+      -134,
+      -9.7,
+      -91,
+      "L-1"
+    ],
+    "miners-loop-sw": [
+      -122,
+      -9.7,
+      -91,
+      "L-1"
+    ],
+    "ore-line-east": [
+      -86,
+      -9.7,
+      -91,
+      "L-1"
+    ],
+    "vault-link-west": [
+      -134,
+      -26,
+      -200,
+      "L-2"
+    ]
+  },
+  "oldWestSaveIds": [
+    "windstars.base.network.ore-line",
+    "windstars.base.selenite"
+  ],
+  "axisX": -134,
+  "unchangedFinalTurn": [
+    [
+      -134,
+      10,
+      44,
+      "L-1"
+    ],
+    [
+      -136,
+      10,
+      44,
+      "L-1"
+    ]
+  ],
+  "unchangedFlatWestM": 5,
+  "floorModel": "piecewise integrated cubic smoothstep grade; floor C2, grade C1",
+  "phases": [
+    {
+      "z0": -91,
+      "z1": -86,
+      "floor0": -9.7,
+      "grade0": 0,
+      "grade1": 0
+    },
+    {
+      "z0": -86,
+      "z1": -84.5,
+      "floor0": -9.7,
+      "grade0": 0,
+      "grade1": 0.219
+    },
+    {
+      "z0": -84.5,
+      "z1": -17,
+      "floor0": -9.53575,
+      "grade0": 0.219,
+      "grade1": 0.219
+    },
+    {
+      "z0": -17,
+      "z1": -13,
+      "floor0": 5.2467500000000005,
+      "grade0": 0.219,
+      "grade1": 0.0747229437229437
+    },
+    {
+      "z0": -13,
+      "z1": 41.5,
+      "floor0": 5.834195887445888,
+      "grade0": 0.0747229437229437,
+      "grade1": 0.0747229437229437
+    },
+    {
+      "z0": 41.5,
+      "z1": 44,
+      "floor0": 9.90659632034632,
+      "grade0": 0.0747229437229437,
+      "grade1": 0
+    }
+  ],
+  "samples": {
+    "spacingM": 0.25,
+    "count": 541,
+    "maxGrade": 0.219,
+    "analyticMaxGrade": 0.219,
+    "analyticMaxGradeChangePerM": 0.219
+  },
+  "M02Unchanged": [
+    [
+      -122,
+      -9.7,
+      -91,
+      "L-1"
+    ],
+    [
+      -122,
+      -9.7,
+      -16,
+      "L-1"
+    ],
+    [
+      -180,
+      2,
+      -16,
+      "L-1"
+    ],
+    [
+      -180,
+      2,
+      44,
+      "L-1"
+    ]
+  ],
+  "fernProjectedClearanceAfterPlanExpansionM": 14.9,
+  "fernRequiredM": 9,
+  "nominal": {
+    "assumptions": {
+      "planExpansionMPerSide": 0,
+      "upperFloorDownM": 0,
+      "lowerFloorUpM": 0,
+      "lowerRoofUpM": 0,
+      "additionalGrade": 0
+    },
+    "expandedFootprintXminXmaxZminZmax": [
+      -137.0,
+      -131.0,
+      -18.0,
+      -14.0
+    ],
+    "minimumRockM": 6.7018879310344825,
+    "rockReserveM": 0.20188793103448255,
+    "maximumGrade": 0.219,
+    "gradeReserve": 0.0010000000000000009,
+    "dimensionGate": "PASS"
+  },
+  "tolerance": {
+    "assumptions": {
+      "planExpansionMPerSide": 0.1,
+      "upperFloorDownM": 0.05,
+      "lowerFloorUpM": 0.05,
+      "lowerRoofUpM": 0.04,
+      "additionalGrade": 0.0005
+    },
+    "expandedFootprintXminXmaxZminZmax": [
+      -137.1,
+      -130.9,
+      -18.1,
+      -13.9
+    ],
+    "minimumRockM": 6.519815517241381,
+    "rockReserveM": 0.019815517241380753,
+    "maximumGrade": 0.2195,
+    "gradeReserve": 0.0005000000000000004,
+    "dimensionGate": "PASS"
+  },
+  "refusalCases": {
+    "seventyMmEachFloor": {
+      "assumptions": {
+        "planExpansionMPerSide": 0.1,
+        "upperFloorDownM": 0.07,
+        "lowerFloorUpM": 0.07,
+        "lowerRoofUpM": 0.04,
+        "additionalGrade": 0.0005
+      },
+      "expandedFootprintXminXmaxZminZmax": [
+        -137.1,
+        -130.9,
+        -18.1,
+        -13.9
+      ],
+      "minimumRockM": 6.479815517241381,
+      "rockReserveM": -0.020184482758619282,
+      "maximumGrade": 0.2195,
+      "gradeReserve": 0.0005000000000000004,
+      "dimensionGate": "HOLD"
+    },
+    "gradeErrorPoint15PercentagePoints": {
+      "assumptions": {
+        "planExpansionMPerSide": 0.1,
+        "upperFloorDownM": 0.05,
+        "lowerFloorUpM": 0.05,
+        "lowerRoofUpM": 0.04,
+        "additionalGrade": 0.0015
+      },
+      "expandedFootprintXminXmaxZminZmax": [
+        -137.1,
+        -130.9,
+        -18.1,
+        -13.9
+      ],
+      "minimumRockM": 6.519815517241381,
+      "rockReserveM": 0.019815517241380753,
+      "maximumGrade": 0.2205,
+      "gradeReserve": -0.0005000000000000004,
+      "dimensionGate": "HOLD"
+    }
+  },
+  "physicalM01Connection": "HOLD",
+  "productionCutChanged": false,
+  "formalExcavation": false,
+  "actualRockOrCollisionOrSaveTest": "NOT RUN"
+}
