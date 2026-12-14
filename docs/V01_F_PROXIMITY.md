@@ -22,10 +22,10 @@ node tools/creekwind-build.mjs --unsigned-private-near-test n03
 node tests/v01-f-residency.mjs n03
 node tests/v01-f-production.mjs n03 rooms cold
 node tests/v01-f-production.mjs n03 broken missing
-# 以下仅是继续验证入口，不是通过声明
+# 各次回执及失败边界详见下文
 WS_F05_CONTROL="$F05_ROOT" node tests/v01-f-production.mjs n03 distance r2
 node tests/v01-f-production.mjs n03 cycling r2
-node tests/v01-f-production.mjs n03 enter r1
+node tests/v01-f-production.mjs n03 delayedFailure r2
 ```
 
 `F05_ROOT` 需为另行只读保留的 F05a 带 inventory.json 与 web/ 的发布目录；不接受代理构建。回退只需使用原分支的冻结产物，或关闭独立 near 编译开关并验 71 件指纹。禁止用本实验覆盖发行目录。
@@ -71,3 +71,13 @@ node tests/v01-f-production.mjs n03 quick r1
 [农田和木桥](../checks/v01-f/proximity/field-r1.json)：冷启站在真实门把位置，点按开启后从 x307.387 行至 x312.342 m。另从近岸沿桥穿过中点到对岸并返回，实测 z85.042 → 72.598 → 60.089 → 85.990 m。地标取自游戏存档，不以此冒充每一步都有独立接触读数。复测：`node tests/v01-f-production.mjs n03 field r1`。仍是干槽，不新增水流或其他资产。
 
 本提交一并保存分开的开门后远离测试入口 `heldOpen`，结果另记；不把传送当成连续路径，也不把关门循环推论成开门不丢状态。
+
+## F06d · 已打开的活动构件不会因一次远离被回收
+
+[打开一扇门的两次独立实测](../checks/v01-f/proximity/heldOpen-r1.json)：\`node tests/v01-f-production.mjs n03 heldOpen r1\` 读取同产物的关门对照 \`cycling-r2.json\`。一次在单层户内打开木门，一次在菜地打开田门，提示均变为关闭指令；均从游戏地图**使用原有传送**返回旧草原，绝不作为步行接驳证据。按游戏每帧最多 0.1 s 计，远端分别观察 49 帧 / 4.250 s 和 56 帧 / 4.283 s，均超过两轮 2 s 的释放时限。
+
+关门对照会降回 814 个碰撞体，而单独留上述任一门打开时，远端实测仍为 25 刚体、932 碰撞体。重新开关全域地图后相同；各轮 B/G 自启动总读数始终是 38，无重取。此项验证的是**本会话保留这一批对象**，不是证明远端不可见门扇的精确角度，也未改变旧档协议。开门后不再靠近并关门会继续占用这批对象，不能同时计算远端卸载收益。
+
+### 对下一轮联合验收的限制
+
+冻结 QA 仍使用 F05a。F06a 是分支实验，不得用较少的首屏读取替代真机帧时、峰值内存、连续从远处走完全段并回程、任意门槛恢复、带版本界面打包或正式素材准入。安卓真机与 APK 更新均 NOT RUN；灌溉、水磨、柜体和其它占位建筑未加入。若继续试用，应独立对照 F05a，不能覆盖其 QA 目录。
