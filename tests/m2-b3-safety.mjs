@@ -68,7 +68,14 @@ const missingParts={
     wing:["wing_branch_in",0],
     closure:["closure_branch",-1]
 };
-const mutations=[...Object.keys(missingParts),"missing_nose","missing_dog","pin_removed","missing_catch","unlocked","jam","frog_jam","not_seated",
+const disconnectedParts={
+  guide_mask:["guard_branch",c=>c.setCollisionGroups(0)],
+  lock_mask:["locking_pin",c=>c.setSolverGroups(0)],
+  blade_mask:["switch_blade_str_side",c=>c.setActiveCollisionTypes(0)],
+  sensor_nose:["frog_point_movable",c=>c.setSensor(true)],
+  open_seat:["tie_04",c=>c.setEnabled(false)]
+};
+const mutations=[...Object.keys(missingParts),...Object.keys(disconnectedParts),"missing_nose","missing_dog","pin_removed","missing_catch","unlocked","jam","frog_jam","not_seated",
      "occupied_entry","occupied_main","occupied_diverging","occupied_middle",
      "occupied_during_throw","wrong_route"];
 function negative(host,models,scene,kind,deepSolve=false){
@@ -86,7 +93,15 @@ function negative(host,models,scene,kind,deepSolve=false){
        });
      }
    };
-   if(Object.hasOwn(missingParts,kind)){
+   if(Object.hasOwn(disconnectedParts,kind)){
+     const [name,breakIt]=disconnectedParts[kind],part=tr.parts.get(name);
+     const hardware=part.cols[0],handle=hardware.handle;
+     breakIt(hardware);
+     check(hardware.isValid()&&hardware.handle===handle,"expected retained hardware");
+     check(!tr.sameSet()&&!tr.sensors().locked&&!tr.request("branch"),"decoupled hardware accepted");
+     wind(2);
+     check(tr.state().trip==="MISSING_SOLID"&&tr.sensors().missing.includes(name),"unlatched hardware loss");
+   }else if(Object.hasOwn(missingParts,kind)){
      const [name,index]=missingParts[kind];
      tr.withdraw(name,index);wind(2);
      const seen=tr.sensors();
@@ -128,7 +143,7 @@ function negative(host,models,scene,kind,deepSolve=false){
    const sensor=tr.sensors(),next=grant(tr,14,kind==="wrong_route"?"branch":"main");
    const o=g.step(tr.m2Input(14,sensor,a.sample(),next));
    check(!o.permit&&o.motorDirection===0&&o.handshake===null&&o.brake!=="none","unsafe grant "+kind);
-   if(Object.hasOwn(missingParts,kind)||["missing_nose","missing_dog","pin_removed","missing_catch","jam","frog_jam","wrong_route"].includes(kind)||kind.startsWith("occupied_"))
+   if(Object.hasOwn(disconnectedParts,kind)||Object.hasOwn(missingParts,kind)||["missing_nose","missing_dog","pin_removed","missing_catch","jam","frog_jam","wrong_route"].includes(kind)||kind.startsWith("occupied_"))
      check(o.brake==="emergency","expected emergency: "+kind);
    check(Math.abs(a.sample().s-at)<.001,"negative moved the stationary cart");
    return {kind,permit:o.permit,handshake:o.handshake,brake:o.brake,reason:o.m2Reason,

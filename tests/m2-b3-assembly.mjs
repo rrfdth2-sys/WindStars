@@ -3,6 +3,13 @@ import {weighRod} from "./m2-b3-stock.mjs";
 // Sensor data comes from Rapier bodies / queries, never from commands or meshes.
 import { createM2SeatInterlock } from "./m01m2-seat-interlock.mjs";
 
+// Do not accept a model that remains visible but is decoupled physically.
+// Fields are sampled at construction, then re-read from each actual handle.
+const stampCollider=c=>[c.collisionGroups(),c.solverGroups(),c.activeCollisionTypes()];
+function isPhysical(c,stamp){
+ return c.isValid()&&c.isEnabled()&&!c.isSensor()&&
+    c.collisionGroups()===stamp[0]&&c.solverGroups()===stamp[1]&&c.activeCollisionTypes()===stamp[2];
+}
 const check=(v,msg)=>{if(!v)throw Error("B3_"+msg)};
 const clamp=x=>Math.max(0,Math.min(1,x));
 const roles=["stock","blade","frog","wing","closure","exit"];
@@ -151,8 +158,9 @@ export function oneAssembly({R,T,w,group,models,origin,show,options}){
  check(movers.length===6&&Object.values(label).every(k=>grade(k)?.joint),"NO_MECHANISM");
  const original=[...parts.values()];
  const ref=original.map(n=>[n.id,n.body.handle,n.cols.map(c=>c.handle),n.joint?.handle]);
- const intact=n=>!!n&&n.body.isValid()&&n.body.isEnabled()&&
-   (!n.motion||n.joint.isValid())&&n.cols.length>0&&n.cols.every(c=>c.isValid()&&c.isEnabled()&&!c.isSensor());
+ for(const n of original)n.stamps=n.cols.map(stampCollider);
+ const intact=n=>!!n&&n.body.isValid()&&n.body.isEnabled()&&n.body.isDynamic()===!!n.motion&&
+   (!n.motion||n.joint.isValid())&&n.cols.length>0&&n.cols.length===n.stamps.length&&n.cols.every((c,i)=>isPhysical(c,n.stamps[i]));
  const sync=()=>{
     if(!show)return;
     for(const n of parts.values()){

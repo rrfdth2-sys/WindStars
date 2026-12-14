@@ -435,3 +435,29 @@ the verifier matches all probes to the private trace and missing contacts.
   No live permission, device run or new admission. See rolling-12 and its
   separate arithmetic recount. Next: address physical flange/rail junction
   behaviour without deleting a solid, widening tolerances or steering the car.
+
+### Disconnected hardware and nominal shunt follow-up (rolling-13)
+
+A handle being present is not evidence of a physical component. At
+construction, record each collision and solver group and active contact type
+from the actual collider. Re-read the handle, enabled flag, sensor flag and
+these filters on each safety scan. A mismatch makes the assembly unavailable;
+the next mechanical tick latches MISSING_SOLID. Real injected failures keep the
+body and collider handles, but turn off a guard's collision filter, the pin's
+solver filter, a blade's active contact types, change the nose to a sensor, or
+disable a seat. This does not check every possible post-construction mutation.
+
+* 23/23 fault runs declined movement and handshake. Six pin-locked throws and
+  both in-motion removal stops passed; 7 ticks to stop, 19.113 mm travelled,
+  at least 189.943 mm clear. No consumer of a signed-A movement grant.
+* One real eight-leg 1.2 m/s cycle under the stronger hardware scan. Recount:
+  5,081 ticks, 121,944 wheel-substeps; 3,846 occupied throw denials. No
+  missing manifold, unloaded complete tick or off-rail tread impulse, but
+  52 zero-upward-reaction substeps as before. Direct poststep witness:
+  50 positive gaps, worst +0.564 mm at switch_blade_str_side:2, two signed
+  overlaps down to −0.133 mm. No such zero is counted as positive support.
+  Per-trial P95 before render 17.6–26 ms. Exact report and recount:
+  checks/m2/b3-rolling-13*.json.
+* Experimental HOLD. A lateral tread/rail contact witness at the old
+  higher target remains necessary. Neither Android, riding, Forge promotion
+  nor production integration was run by this experiment.

@@ -13,6 +13,11 @@ assert.equal(r.rolling.trials.length,rows.length);
 assert(r.negatives.length>=14&&r.negatives.every(v=>!v.permit&&!v.handshake&&v.brake==="emergency"));
 const steel=r.scenario?.startsWith("steel-");
 const slide=steel||r.scenario?.startsWith("slide-");
+for(const [name,part] of Object.entries({guide_mask:"guard_branch",lock_mask:"locking_pin",blade_mask:"switch_blade_str_side",sensor_nose:"frog_point_movable",open_seat:"tie_04"})){
+  const f=r.negatives.find(n=>n.kind===name);
+  assert(f&&f.trip==="MISSING_SOLID"&&f.observed.locked===null&&f.observed.missing.includes(part));
+}
+assert.equal(new Set(r.negatives.map(n=>n.kind)).size,r.negatives.length);
 if(steel){
   const w=r.stroke.slider;
   assert.equal(w.densityKgM3,7850);
