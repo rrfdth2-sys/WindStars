@@ -1,6 +1,7 @@
 import R from "@dimforge/rapier3d-compat";
 import * as THREE from 'three';
 export const fixtureThree = THREE;
+export const fixtureRay = (origin:THREE.Vector3,direction:THREE.Vector3)=>new R.Ray(origin,direction);
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 type Result={name:string; worldOccluded:number; samples:number; meshHit:number; exceeded:number; maxError:number; center:number[]; dimensions:number[]; tris:number};
 const names=['bridge','ladder','pier','stairs','woodbridge'];
@@ -39,5 +40,6 @@ export async function inspectCandidates(name:string, origin:{x:number;y:number;z
   }
   return stats;
  }
- return {result:compare(),cleanup:()=>{scene.remove(source.scene);phys.world.removeCollider(mounted,true);phys.world.updateSceneQueries();}};
+ const result=compare();
+ return {result,colliderHandle:mounted.handle,cleanup:()=>{scene.remove(source.scene);phys.world.removeCollider(mounted,true);phys.world.updateSceneQueries();}};
 }
