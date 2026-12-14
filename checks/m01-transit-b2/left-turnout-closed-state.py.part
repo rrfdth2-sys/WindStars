@@ -1,0 +1,62 @@
+
+# This source fragment is an opt-in test-only leaf, appended to the pinned B2
+# generator for in-memory measurement. It deliberately does not bind gameplay.
+def build_lab_left_state(params, state):
+    if state not in ("main","diverge"):
+        raise ValueError("lab left turnout requires one explicit closed state")
+    t=params["track"]
+    r=t["switch_radius_m"]
+    a0=math.radians(t["switch_angle_deg"])
+    rc=t["rail_center_offset_m"]
+    if (r,a0,rc)!=(8.0,math.pi/6,.53):
+        raise ValueError("unreviewed source geometry")
+    out_end=1+r*a0+.90 if state=="diverge" else 6.90
+    frog_angle=math.acos((r-rc)/(r+rc))
+    frog_run=1+r*frog_angle if state=="diverge" else 1+(r+rc)*math.sin(frog_angle)
+    def frame(s):
+        if state=="main" or s<=1:
+            return np.array([0.,0.,s]),np.array([1.,0.,0.])
+        a=min((s-1)/r,a0)
+        over=max(0.,s-1-r*a0)
+        return np.array([-r*(1-math.cos(a))-over*math.sin(a),0.,1+r*math.sin(a)+over*math.cos(a)]),np.array([math.cos(a),0.,math.sin(a)])
+    names=[]
+    visual=[{"name":"lab_left_"+state,"translation":[0,0,0],"children":[]}]
+    collision=[{"name":"lab_left_"+state+"_col","translation":[0,0,0],"children":[]}]
+    def sweep(name,u,a,b,profile,material,height):
+        k=1+r*a0
+        samples=[a,b]
+        if state=="diverge":
+            lo,hi=max(1.,a),min(k,b)
+            if lo<hi:
+                sections=max(1,int(math.ceil((hi-lo)/.18)))
+                samples.extend(lo+(hi-lo)*i/sections for i in range(sections+1))
+        frames=[]
+        for s in sorted(set(samples)):
+            c,right=frame(s)
+            c=c+right*u+np.array([0.,height,0.])
+            frames.append((c,right,np.array([0.,1.,0.])))
+        for root,mat in [(visual,material),(collision,"mat_collision")]:
+            mb=MeshBuilder()
+            mb.add_swept_profile(mat,frames,profile)
+            root[0]["children"].append(len(root))
+            root.append({"name":name,"translation":[0,0,0],"mesh":mb})
+        names.append(name)
+    prof=rail_profile_2d(t["rail_head_width_m"]/2,t["rail_height_m"])
+    sweep("foundation_ballast",0,0,out_end,bed_profile_2d(t["bed_width_m"],t["bed_height_m"]),"mat_stone_ballast",0)
+    # There is no assumption of an invisible continuous rail-height support.
+    # The true bed and sparse sleepers are distinct collision roles.
+    for i in range(int(out_end/.5)):
+        s=.25+.5*i
+        sweep("sleeper_%02d"%i,0,s-.08,s+.08,rail_profile_2d(.73,.06),"mat_aged_timber",.06)
+    limits=[0,1,2.12,frog_run-.30,frog_run-.12,frog_run+.12,frog_run+.30,out_end]
+    for i,name in enumerate(("approach","tongue","closure","wing_entry","frog_nose","wing_exit","exit")):
+        for side,u in (("left",-rc),("right",rc)):
+            sweep(name+"_"+side,u,limits[i],limits[i+1],prof,"mat_worn_steel",.12)
+    # Nominal flange margin as authored: check rail outside the empty lip and
+    # clear of the cart's flange samples, visibly marked. Dynamic restraint unproved.
+    sweep("check_guard",.390,frog_run-.30,frog_run+.30,rail_profile_2d(.012,.04),"mat_dark_iron",.12)
+    for name,s,sign in (("port_trunk",0,-1),("port_"+state,out_end,1)):
+        c,right=frame(s); tan=[-float(right[2])*sign,0,float(right[0])*sign]
+        visual[0]["children"].append(len(visual))
+        visual.append({"name":name,"translation":list(c),"extras":{"outward_tangent":tan,"railhead_y_above_foundation":.18}})
+    return visual,collision,frame,out_end,limits
