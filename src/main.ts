@@ -360,6 +360,10 @@ async function boot() {
   let startNotice =
     sessionStorage.getItem("windstars.rollback") || packs.note || book.notice;
   sessionStorage.removeItem("windstars.rollback");
+  // Optional Forge DEV fixtures must bind collision before the unmodified restore.
+  if (import.meta.env.DEV && preview && trialSettings &&
+      new URLSearchParams(location.search).get("rusticTrial") === "1")
+    await (await import("../studio/forge/rustic-lots")).mountRusticLots(scene, phys, world);
   if (book.data.position) {
     const pos = world.restore(book.data.position);
     if (pos) {
