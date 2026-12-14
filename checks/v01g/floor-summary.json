@@ -1,0 +1,141 @@
+{
+  "schema": "v01g-foundation-repro/1",
+  "references": {
+    "B09": "c704ba4e94519ef272ba1cf3425a099f60b300de",
+    "G8": "8a133bea0c4cee2df67ce3eecdb0f17f68efd0e9",
+    "G11": "ab57dba3c83c70946652963c769b2ebf62fc71ba"
+  },
+  "source": {
+    "tests/v01g-steptrace.mjs": "452e5d6d611139f8ce42092b311e4bbf6907366b58d182d28467141abc59c238",
+    "tests/v01g-step-joint.mjs": "5488186ceb634706b5745a9222d202c996b997c0696635255ac3869178eed960",
+    "tests/v01g-cycle-joint.mjs": "72111f6be5812b3e908cf92275918d563377c1067048d9cb846d1517bfc712bd",
+    "tests/v01g-flex2.mjs": "09696d3cd796dae5600ea8fb6f7c5099ccdd3569624c1a71dbb9005e56dd1f32",
+    ".studio-build/g11-step/walk.json": "f3602bbc9f522798c5b440e12dac97862a4755ad23092bd8de8957148c9b3a0f",
+    ".studio-build/g11-cycle/walk.json": "26f01713196cf8b43a2c5566a73c40ace4a236c30b4afbeb879448ea488825e4",
+    "flex.json": "b8f65c99dcedf52816344648dde2f53b2a9dc87f552b692a9a70d5acc758b274",
+    "tests/v01g-door-joint.mjs": "6fa28f9144ad7f8c6c44b1b1bb4a51caaf9ca7efa27e6e6efae766fbc5bda116",
+    ".studio-build/g11-door/walk.json": "e532975c36bd2569040c7894341d4b7e9e8d2625243876a9da0c74f1229a609f"
+  },
+  "step": {
+    "routeSteps": 13576,
+    "coldSteps": [
+      132,
+      132
+    ],
+    "coldErrMm": [
+      0,
+      0.071
+    ],
+    "forced": 0,
+    "air": 0,
+    "climb": 0,
+    "pressureSamples": 72,
+    "feetAboveFloor_m": [
+      0.011677856445312051,
+      0.012099380493163614
+    ],
+    "closedPhaseFeet_m": null,
+    "nonStepMax_m": 0.021182363033293683,
+    "recordedRows": 11,
+    "rowsWithoutKccContact": 2,
+    "postRayAndAllNonemptyContacts": "cw-loft:foundation_plinth",
+    "phaseSamples": {
+      "shut": 0,
+      "moving": 0,
+      "open": 11
+    },
+    "minNormalY": 0.9576616883277893,
+    "normalsBelow098": [
+      {
+        "i": 7772,
+        "ny": 0.9656275510787964,
+        "feetAboveFloor_m": 0.016066665649413614
+      },
+      {
+        "i": 11087,
+        "ny": 0.9576616883277893,
+        "feetAboveFloor_m": 0.01648246765136674
+      }
+    ],
+    "anomalies": 0,
+    "cabinetRemoved": 18
+  },
+  "cycle": {
+    "routeSteps": 48302,
+    "coldSteps": [
+      132,
+      132
+    ],
+    "coldErrMm": [
+      0.198,
+      0.229
+    ],
+    "forced": 0,
+    "air": 0,
+    "climb": 0,
+    "pressureSamples": 192,
+    "feetAboveFloor_m": [
+      0.011736984252929239,
+      0.012099380493163614
+    ],
+    "closedPhaseFeet_m": [
+      0.011679763793944864,
+      0.012129898071288614
+    ],
+    "nonStepMax_m": 0.02279556274413963,
+    "recordedRows": 50,
+    "rowsWithoutKccContact": 3,
+    "postRayAndAllNonemptyContacts": "cw-loft:foundation_plinth",
+    "phaseSamples": {
+      "shut": 9,
+      "moving": 10,
+      "open": 31
+    },
+    "minNormalY": 0.9537504315376282,
+    "normalsBelow098": [
+      {
+        "i": 40255,
+        "ny": 0.9537504315376282,
+        "feetAboveFloor_m": 0.015875930786132364
+      }
+    ],
+    "anomalies": 0,
+    "cabinetRemoved": 18
+  },
+  "setupFailure": {
+    "routeSteps": 4718,
+    "issue": "repeat key from shut door outside handle reach did not open",
+    "sample": {
+      "i": 0,
+      "xyz": [
+        324.9112548828125,
+        18.156883850097657,
+        106.16922760009766
+      ],
+      "inside": true,
+      "height": 0.011883850097655801,
+      "closed": 0,
+      "stop": 0.011784667968749551,
+      "opened": 0
+    },
+    "error": "Expected values to be strictly equal:\n\n1 !== 192\n"
+  },
+  "scope": "B09 + G8, actual Chromium host KCC. Stored rows are sparse; trigger logs first >40 mm inside mismatch and context. See G11 for earlier uninstrumented failure.",
+  "isolated": {
+    "type": "standalone 32 m terrain patch + floor + Rapier KCC, not game frames",
+    "seed": 1301199,
+    "requestedCases": 450000,
+    "upOver2mmOrDownOver10mmOrUngrounded": 249,
+    "downOver10mm": 0,
+    "worst_m": 0.010251444764435291,
+    "example": {
+      "x": 0.015994541347026825,
+      "y": 0.010251444764435291,
+      "z": -0.00636880099773407
+    }
+  },
+  "previousFailure": "HOLD: step 4588 grounded=true inside=false; original collider unknown; not reproduced is not fixed",
+  "runtimeChanged": false,
+  "admission": "HOLD",
+  "Android": "NOT RUN"
+}

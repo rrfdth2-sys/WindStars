@@ -1,0 +1,46 @@
+--- a/tests/v01g-step-joint.mjs
++++ b/tests/v01g-cycle-joint.mjs
+@@ -560,19 +560,31 @@
+             }
+             throw Error("blocked stride");
+           };
+-          for(let n=0;n<72;n++){
++          for(let n=0;n<192;n++){
+             const side=((n*17)%23-11)*.0013,d=-1.56+((n*13)%31-15)*.0016;
+             const local=(l,s)=>steer(x-l*Math.sin(angle)+s*Math.cos(angle),z+l*Math.cos(angle)+s*Math.sin(angle));
+             local(-2.12,side);local(d,-side);
+             if(lots.trace.floor.anomalies.length){pilot.drive(14);break;}
+-            rows.push({i:n,xyz:p.toArray(),inside:k.inside(p),height:k.toLocal(p).y-k.entry.y});
++            const close=debug.world.interact(p)?.prompt;
++            if(close!=="关门")throw Error("cannot close: "+close);
++            pilot.drive(1,["KeyF"]);pilot.drive(33);
++            const closed=k.state().phase,stop=k.toLocal(p).y-k.entry.y;
++            if(lots.trace.floor.anomalies.length){pilot.drive(14);break;}
++            local(-1.23,side);
++            const prompt=debug.world.interact(p)?.prompt;
++            if(prompt!=="开门")throw Error("cannot open: "+prompt);
++            pilot.drive(1,["KeyF"]);pilot.drive(33);
++            const opened=k.state().phase;
++            rows.push({i:n,xyz:p.toArray(),inside:k.inside(p),height:k.toLocal(p).y-k.entry.y,closed,stop,opened});
++            if(closed!==0||opened!==1||lots.trace.floor.anomalies.length){pilot.drive(14);break;}
+           }
++          if(!lots.trace.floor.anomalies.length)steer(x+1.56*Math.sin(angle),z-1.56*Math.cos(angle));
+           return rows;
+         },[x,z,-angle]);
+         result.pressure=pressure;await trace();
+         console.log("threshold repeat",pressure.length,result.trace.floor.anomalies.length,result.trace.maxPlainFloor);
+         if(result.trace.floor.anomalies.length)throw Error("inside floor excursion");
+-        assert.equal(pressure.length,72);assert(pressure.every(r=>r.inside&&r.height<.05&&r.height>=0));
++        assert.equal(pressure.length,192);assert(pressure.every(r=>r.inside&&r.height<.05&&r.height>=0&&r.closed===0&&r.opened===1&&r.stop<.05&&r.stop>=0));
+       }
+       await touch(0);
+       const inside = await check("inside closed");
+@@ -647,7 +659,7 @@
+         toggles: lots.homes.map((m) => m.probe.state().toggles),
+       }));
+       assert.deepEqual(end.water, setup.water);
+-      assert.deepEqual(end.toggles, [4, 4]);
++      assert.deepEqual(end.toggles, [388, 4]);
+       assert(end.gate);
+       result.oldSlot = end.gate;
+       result.waterEnd = h(end.water);

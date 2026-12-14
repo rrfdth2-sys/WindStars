@@ -1,0 +1,48 @@
+--- a/tests/v01g-foot-joint.mjs
++++ b/tests/v01g-step-joint.mjs
+@@ -132,7 +132,7 @@
+       maxAngle: 0,
+       firstIssue: null,
+     };
+-    (await import("/tests/v01g-foot.mjs")).attachFoottrace(debug,homes,trace);
++    (await import("/tests/v01g-steptrace.mjs")).attachFoottrace(debug,homes,trace);
+     const tick = game.tick.bind(game),
+       warp = game.warp.bind(game);
+     game.warp = (...args) => {
+@@ -544,6 +544,36 @@
+       await shot(id + "-room");
+       await orient(-angle);
+       await along(-1.56);
++      if(id==="cw-loft"){
++        const pressure=await page.evaluate(([x,z,angle])=>{
++          const rows=[],k=lots.select("cw-loft").probe;
++          const {p,game}=debug;
++          const steer=(tx,tz)=>{
++            for(let i=0;i<180;i++){
++              let dx=tx-p.x-game.v.x*.063,dz=tz-p.z-game.v.z*.063;
++              if(lots.trace.floor.anomalies.length)return;
++              if(Math.hypot(dx,dz)<.019&&Math.hypot(game.v.x,game.v.z)<.14){pilot.drive(15);return}
++              const r=dx*Math.cos(angle)+dz*Math.sin(angle), f=dx*Math.sin(angle)-dz*Math.cos(angle), a=["ControlLeft"];
++              if(Math.abs(r)>.011)a.push(r<0?"KeyA":"KeyD");
++              if(Math.abs(f)>.011)a.push(f<0?"KeyS":"KeyW");
++              pilot.drive(1,a);
++            }
++            throw Error("blocked stride");
++          };
++          for(let n=0;n<72;n++){
++            const side=((n*17)%23-11)*.0013,d=-1.56+((n*13)%31-15)*.0016;
++            const local=(l,s)=>steer(x-l*Math.sin(angle)+s*Math.cos(angle),z+l*Math.cos(angle)+s*Math.sin(angle));
++            local(-2.12,side);local(d,-side);
++            if(lots.trace.floor.anomalies.length){pilot.drive(14);break;}
++            rows.push({i:n,xyz:p.toArray(),inside:k.inside(p),height:k.toLocal(p).y-k.entry.y});
++          }
++          return rows;
++        },[x,z,-angle]);
++        result.pressure=pressure;await trace();
++        console.log("threshold repeat",pressure.length,result.trace.floor.anomalies.length,result.trace.maxPlainFloor);
++        if(result.trace.floor.anomalies.length)throw Error("inside floor excursion");
++        assert.equal(pressure.length,72);assert(pressure.every(r=>r.inside&&r.height<.05&&r.height>=0));
++      }
+       await touch(0);
+       const inside = await check("inside closed");
+       assert(inside.inside);

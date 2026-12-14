@@ -240,3 +240,24 @@ node tests/v01g-view-summary.mjs
 3. **机械提水**：若保留现址且只用现有同层水源，可优先评估外部做功；按 G10 重力 9.81 m/s² 和最高静水面，最少 32.028 J/kg，等价于每 kg/s 至少 32.028 W 静扬程功率。不是泵选型、可用功率或实供水量。未计吸程、终端水深、损失、效率；未解决供能、输水、槽尾至两畦 2.249/3.078 m 缺口和余水去向。不能用 W11 水轮机功率当作已安装泵。S4 仍是现地水场及角色交互的唯一所有者，C 线 `studio/forge/hydro-preview.ts`（SHA256 10db4ce35af8d35863efd63ee6c34ef02eef8d3e1eeec5809fe529aa8c4d68e7）仅做 W11 旁路观测，G 只保留干槽几何和未接驳端口。
 
 复现：沿 G10 的 F04d 隔离宿主复制 [脚本](../tests/v01g-alternatives.mjs)，运行 `node tests/v01g-alternatives.mjs "$G"`。原 G6b/G10、布局、水网与 F03 均锁定；输出只写入宿主副本的 `.studio-build/f/bridge/options.json`。对照正例为当前两畦，水源、桥头和房中心作为占地拒绝负例。工程实施、跨域转水、Android 全部 NOT RUN，正式准入 +0。
+
+## G14 | B09 × G8 装柜后的脚点回查，非 B25 合入项
+
+**先前 G11 首轮第 4,588 步异常保留 HOLD，归因 UNKNOWN。** 不更改角色控制器、相机、地板、门锁、身份判定或任何阈值。仅在 G11 的隔离 Chromium 游戏宿主挂接 [只读逐步追踪](../tests/v01g-steptrace.mjs)，记录进出目标区时脚底射线、Rapier KCC 接触、门相位和局部脚高；保留稀疏行及深处脚差超过 40 mm 时的上下文。不能由通过的样本反推首次失败时的支撑来源。
+
+- [汇总及散列](../checks/v01g/floor-summary.json)：cw-loft 在开门状态来回 72 次，路线 13,576 步，冷启各 132 步。第二组连续用实际 KeyF 关门再开 192 次，路线 48,302 步，冷启各 132 步；两户柜门仍走实际触屏交互。两组无强制位置、空中帧或攀爬，卸载均归还 18 个柜体碰撞。关门停点脚高均高于地板 11.680–12.130 mm。**不是用户设备实测**。
+- 两组分别记录 11 / 50 行地板样本；第二组关紧 9、运动中 10、打开 31 行。射线均落在同一 cw-loft:foundation_plinth。5 行当步无 KCC 接触记录，其余接触均来自该基座。开门组第 7,772 / 11,087 步，法线 Y 为 0.9656 / 0.9577，脚高 16.1 / 16.5 mm，下一采样回落；不能解释先前约 107 mm 下沉。没有复现不等于已修复。初版压力脚本站在原关门位置重复操作，关闭后没有够到开启把手，只跑到第 1 次，原始 HOLD 已保留。改为按原路线走近并验提示后才复测。
+- **非游戏辅助排查**：[独立 Rapier KCC 探针](../tests/v01g-flex2.mjs) 复制实测基座与 32 m 局部地形。固定种子 450,000 个独立初态，非连续运动；249 个初态触发向上 >2 mm、向下 >10 mm 或离地之一，向下 >10 mm 为 0，最大观察偏移向上 10.251 mm。没有实测证明相机、柜体或基础碰撞是根因。仍不把双柜带入联合或正式构建；新版本 B10/B11 叠柜、Android NOT RUN。
+- 私有档案 `WindStars-V01G-floor-proof.zip` 95,691 B，SHA-256 `ae0112137d99b2bfda9a7a4d423782a91e494a0859b284e899a6056e5e830c55`，仅三份原始走测、隔离输出及测试脚本，未包含模型及贴图。[汇总脚本](../tests/v01g-step-summary.mjs) 在独立解压目录运行 `node tests/v01g-step-summary.mjs --archive` 可复核，不能以汇总重放替代实际游戏。复测沿 G11 的一次性宿主、脚本、私有缓存和环境；不得覆盖原工作区：
+
+```sh
+cd "$B"
+cp "$G"/tests/v01g-{steptrace,step-summary,flex2}.mjs tests/
+patch --batch -s -o tests/v01g-foot-joint.mjs tests/v01g-pantry-joint.mjs < "$G/tests/v01g-foot.patch"
+patch --batch -s -o tests/v01g-step-joint.mjs tests/v01g-foot-joint.mjs < "$G/tests/v01g-step.patch"
+patch --batch -s -o tests/v01g-cycle-joint.mjs tests/v01g-step-joint.mjs < "$G/tests/v01g-cycle.patch"
+V01G_CONTROL=0 V01_OUT=.studio-build/g11-step node tests/v01g-step-joint.mjs
+V01G_CONTROL=0 V01_OUT=.studio-build/g11-cycle node tests/v01g-cycle-joint.mjs
+node tests/v01g-flex2.mjs
+node tests/v01g-step-summary.mjs
+```
