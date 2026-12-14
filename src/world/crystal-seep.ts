@@ -30,8 +30,20 @@ function film(base:T.ShaderMaterial,style:"veil"|"impact"){
   const original="gl_FragColor=vec4(col,mix(.6+.3*lace,.31+.39*strands,fall));";
   if(!m.fragmentShader.includes(original))throw Error("Crystal seep shared flow shader contract changed");
   m.fragmentShader=m.fragmentShader.replace(original,style==="veil"
-    ? "float a=(1.-smoothstep(.23,.5,abs(x-.5)))*(.32+.35*strands); vec3 wet=mix(vec3(.21,.36,.44),vec3(.70,.86,.89),.33+.60*lace); gl_FragColor=vec4(wet,a);"
+    ? "float lump=.56+.25*sin(v*.27+sin(x*6.3+v*.10))+.17*cos(v*.13+x*16.);"
+     +"float pulse=smoothstep(.60,.92,lump); float a=(1.-smoothstep(.20,.50,abs(x-.5)))*(.24+.37*lump);"
+     +"vec3 wet=mix(vec3(.23,.40,.46),vec3(.69,.82,.84),.17+.65*pulse); gl_FragColor=vec4(wet,a);"
     : "float rim=1.-smoothstep(.14,.50,abs(x-.5)); float attack=pow(max(0., y),2.); vec3 pale=mix(vec3(.25,.40,.46),vec3(.70,.78,.78),lace*.57); gl_FragColor=vec4(pale,rim*attack*(.10+.26*lace));");
+  if(style==="veil")m.vertexShader=`
+    uniform float clock;attribute float lanePhase;varying vec2 flowUV;
+    void main(){
+      float t=-uv.y;flowUV=vec2(uv.x,uv.y+.086*lanePhase);
+      float free=smoothstep(.04,.29,t)*(1.-smoothstep(.68,1.,t));
+      vec3 p=position;
+      p.x+=.09*free*sin(clock*1.1-t*12.+lanePhase);
+      p.z+=.064*free*cos(clock*.97-t*10.+lanePhase);
+      gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);
+    }`;
   return m;
 }
 export function mountCrystalSeep(root:T.Group,phys:Physics,fall:T.ShaderMaterial,surface:T.ShaderMaterial){
@@ -46,25 +58,31 @@ export function mountCrystalSeep(root:T.Group,phys:Physics,fall:T.ShaderMaterial
   const {lip,impact}=spec;
   const group=new T.Group();group.name="s4/crystal-spring-watercourse";root.add(group);
   group.userData.survey=spec;
-  const pos:number[]=[],uv:number[]=[],idx:number[]=[];
-  // Two feathered water ribbons, actual depth bend and width variation, with
-  // the same flow clock. Ring coordinates fall with gravity rather than a
-  // flat rectangular plane. They remain below/inside the measured roof.
-  for(let j=0;j<2;j++){
+  const pos:number[]=[],uv:number[]=[],idx:number[]=[],phase:number[]=[];
+  // Separate lanes of unequal sheet width and depth. Measured mouth and
+  // landing stay anchored; only the free fall drifts laterally.
+  const widths=[.30,.24,.134], phases=[.33,2.11,4.70];
+  for(let j=0;j<3;j++){
     const start=pos.length/3;
     for(let i=0;i<=13;i++){
-      const u=i/13,t=u*u,r=.37+.25*t-.055*Math.sin(u*4.7+j);
-      const z=lip[2]+(impact[2]-lip[2])*t+(j-.5)*.16*Math.sin(Math.PI*u);
-      const x=lip[0]+(impact[0]-lip[0])*t+(j-.5)*.23+Math.sin(u*5.4+j)*.08*t;
+      const u=i/13,t=u*u,group=phases[j],free=Math.sin(Math.PI*u);
+      const pinch=.80+.19*Math.sin(u*8.9+group)+.13*Math.sin(u*14.2-group);
+      const width=widths[j]*pinch*(.77+.68*t);
+      const x=lip[0]+(impact[0]-lip[0])*t+[-.22,.064,.31][j]+free*.22*Math.sin(u*6.8+group);
+      const z=lip[2]+(impact[2]-lip[2])*t+[-.08,.08,.02][j]+free*.18*Math.sin(u*5.8+group);
       const y=lip[1]+(impact[1]-lip[1])*t;
-      for(const side of [-1,1]){
-        pos.push(x+r*side,y,z+side*(.07*Math.sin(i*.80+j))+.042*u*side);
-        uv.push(side>0?1:0,-u);
+      for(const side of [-1,0,1]){
+        pos.push(x+width*side,y,z+free*(side*.067+(1-Math.abs(side))*.095)*Math.cos(u*7.3+group));
+        uv.push((side+1)*.5,-u);phase.push(group);
       }
-      if(i){const k=start+2*i;idx.push(k-2,k,k-1,k-1,k,k+1);}
+      if(i)for(let side=0;side<2;side++){
+        const k=start+3*i+side;idx.push(k-3,k,k-2,k-2,k,k+1);
+      }
     }
   }
-  const veil=new T.Mesh(geom(pos,uv,idx),film(fall,"veil"));
+  const veilMesh=geom(pos,uv,idx);
+  veilMesh.setAttribute("lanePhase",new T.Float32BufferAttribute(phase,1));
+  const veil=new T.Mesh(veilMesh,film(fall,"veil"));
   veil.name="s4/crystal-fall-feathered";group.add(veil);
   // Short dispersed wet landing is on the old shared water plane, exactly,
   // and extends down the existing crystalline creek. No collider is added.
@@ -91,13 +109,13 @@ export function mountCrystalSeep(root:T.Group,phys:Physics,fall:T.ShaderMaterial
     [lip[0]-.68,lip[1]-.073,lip[2]+.10],
   ];
   const a:number[]=[],b:number[]=[],ix:number[]=[];
-  a.push(lip[0]+.04,lip[1]-.081,lip[2]+.034);b.push(.91,.5);
+  a.push(lip[0]-.062,lip[1]-.101,lip[2]+.055);b.push(.97,.5);
   for(const [j,r] of rim.entries()){
-    a.push(...r);b.push(j>=4?.32:.08,.5);
+    a.push(...r);b.push(j>=4?.51:.16,.5);
     ix.push(0,j+1,1+(j+1)%rim.length);
   }
   const patina=new T.ShaderMaterial({
-    side:T.DoubleSide,transparent:true,depthWrite:false,uniforms:{slate:{value:new T.Color(0x495668)}},
+    side:T.DoubleSide,transparent:true,depthWrite:false,uniforms:{slate:{value:new T.Color(0x223244)}},
     vertexShader:`varying float blend;void main(){blend=uv.x;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
     fragmentShader:`uniform vec3 slate;varying float blend;void main(){
       gl_FragColor=vec4(slate,blend);
