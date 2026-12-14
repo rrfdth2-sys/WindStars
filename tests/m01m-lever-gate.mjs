@@ -13,9 +13,10 @@ const detented=(a,c)=>{const p=target(c);return a.gearDetent&&a.turnoutDetent&&
 // wheel motion, pose writes, route changes or grants are implemented here.
 export function createLeverGate({stationS,stationWindow,stations=[stationS],settleTicks,detentTicks=3,
  travelTimeoutTicks=120,stopSpeed=.001}){
- if(!Array.isArray(stations)||!stations.length||!stations.every(finite)||!finite(stationWindow)||stationWindow<=0||!goodTicks(settleTicks)||
+ if(!Array.isArray(stations)||!stations.length||!stations.every(finite)||!finite(stationWindow)||stationWindow<=0||!goodTicks(settleTicks)||settleTicks<12||
   !goodTicks(detentTicks)||!goodTicks(travelTimeoutTicks)||travelTimeoutTicks<=detentTicks||
-  !finite(stopSpeed)||stopSpeed<0||stopSpeed>.01)throw Error("INVALID_GATE_CONFIG");
+  !finite(stopSpeed)||stopSpeed<0||stopSpeed>.001)throw Error("INVALID_GATE_CONFIG");
+ const stationRefs=[...stations];
  let active={direction:1,turnout:"main"},requested=active,fault=null,last=-1;
  let stopped=0,seated=0,travel=0,armed=false;
  function request(cmd){
@@ -28,7 +29,8 @@ export function createLeverGate({stationS,stationWindow,stations=[stationS],sett
   requested={direction:cmd.direction,turnout:cmd.turnout};
   return true;
  }
- function step({tick,s,velocityMps,emergency=false,obstruction=false,actual,grant}={}){
+ function step(readback){
+  const {tick,s,velocityMps,emergency=false,obstruction=false,actual,grant}=readback??{};
   const reply=(permit=false,brake="service")=>({permit,brake,fault,motorDirection:permit?active.direction:0,
     target:target(active),active:{...active},pending:!same(active,requested),settledTicks:stopped,detentTicks:seated});
   if(emergency===true||obstruction===true)fault??=obstruction?"OBSTRUCTION":"EMERGENCY";
@@ -37,7 +39,7 @@ export function createLeverGate({stationS,stationWindow,stations=[stationS],sett
   if(fault)return reply(false,"emergency");
   last=tick;
   const atRest=Math.abs(velocityMps)<=stopSpeed;
-  const atStation=atRest&&stations.some(center=>Math.abs(s-center)<=stationWindow);
+  const atStation=atRest&&stationRefs.some(center=>Math.abs(s-center)<=stationWindow);
   stopped=atStation?stopped+1:0;
   if(armed&&!detented(actual,active)){
     fault="DETENT_LOST";return reply(false,"emergency");
