@@ -2,6 +2,9 @@
 
 ## 最新跨会话交接 · 2026-12-13（优先于下文历史）
 
+### 接续首批：P1 已验，P2 换向复查，P3 继续双层回读 · 2026-12-14（UTC+8）
+P1 [2142576 生产资源入口验收](https://github.com/rrfdth2-sys/WindStars/blob/2142576754003ea47c76735ac68ed9f2026e1978/checks/prism-bay/production-origin.json) 通过：真实 Chromium Android 资源入口读回合成旧档（约 4.6cm 落稳偏差），网页默认出生不变，触屏发一条触感消息、关闭后不发，未做真机性能或升级。无新运行时改动。P2 [08749fe 第一实坡拒绝证据](https://github.com/rrfdth2-sys/WindStars/blob/08749fe35ece5c56c0abb1169cefb8d01ef01319/checks/e10b/bridging/grounded-qa-no-fit-bd04b66.json)：固定朝向范围内没有一个站点通过保守地形预筛（0 候选，未进入实体射线或安装），不等于所有实坡不可用。接续记录拒绝类别并按实测地形有限换向搜索，不降门槛。P3 `b3177a9` 的上层实际回读测试通过，进下层后通用深度护栏把角色送回地表，依法拒绝；`a78776c` 隔离修复仅识别精准实验岩腔，正式地图回退逻辑保持，正在跑完整双层与洞外回退用例。P4 实体 HOLD 留在 7a3a99b，等待相关能力解锁。
+
 ### P4 西矿轨量化与真实岩壳负例 · 2026-12-14（UTC+8）
 [7a3a99b 隔离物理报告](https://github.com/rrfdth2-sys/WindStars/blob/7a3a99b2812bd1d29d7bf9ab6078b0e8e6a944f7/docs/G07_M01_SHELL_NEGATIVE.md)：实测已拉远端复跑 7 组 Chromium/Rapier 回执逐字一致。当前原生格只保留一个洞位，叠放时两注册方向均丢失一个洞，24 个交叉格无一同时保留上下洞；单独曲线方案的最大楼面偏差 5.38cm 超过 5cm，格线高差约 11.34cm。交汇实体工程 HOLD，不把数学纵剖通过当施工许可。后续待 P3 多高度独立 ID 与连续高程表示可用时再复测；其他独立工程继续。
 
