@@ -1,3 +1,4 @@
+import { assembleCompliant } from "./m01d-compliant-buffer.mjs";
 import { sameHead } from "./m01d-head-contact.mjs";
 // Stop-only, unpowered impact. No drive controller, brake, seat, joint,
 // pose correction or inferred route grant. Adapt existing M01-P dimensions
@@ -130,10 +131,13 @@ function track(
   continuous,
   solid,
   swap,
+  compliant,
 ) {
   const headsBySide = [[], []];
   const faultGate = [];
   const proofs = [];
+  let mechanism = null;
+  const backing = [];
   const r = source.meta.rail_spec;
   const rails = [],
     sleepers = [],
@@ -164,6 +168,10 @@ function track(
       else if (close(y, 0.3464) && z > 0.85) bucket = beams;
       else throw Error("unrecognized buffer collision box");
       if (k && bucket === beams) continue;
+      if (bucket === beams && compliant) {
+        backing.push(box);
+        continue;
+      }
       if (bucket === rails && continuous) {
         headsBySide[x > 0 ? 1 : 0].push({
           ...box,
@@ -178,7 +186,7 @@ function track(
         desc.setFriction(0).setRestitution(0);
       bucket.push(w.createCollider(desc, base));
     }
-    if (k) {
+    if (k || compliant) {
       const clone = visual.clone();
       clone.position.copy(at);
       clone.traverse((part) => {
@@ -189,7 +197,8 @@ function track(
         if (part.visible) captured.add(part.material.name);
       });
       group.add(clone);
-    } else {
+    }
+    if (!k) {
       // Independent left/right buffer face impulses; every triangle of the
       // actual mesh is assigned exactly once, including the struts.
       const [positions, indices] = iron,
@@ -203,22 +212,40 @@ function track(
         );
         sets[side < 0 ? 2 : side].push(...tri);
       }
-      for (const i of swap ? [1, 0, 2] : [0, 1, 2]) {
-        const idx = sets[i];
-        if (!idx.length) throw Error("missing independent iron component");
-        if (i < 2 && solid) {
-          const { desc, evidence } = sameHead(positions, idx);
-          proofs[i] = evidence;
-          heads[i] = w.createCollider(desc, base);
-        } else {
-          const col = w.createCollider(
-            C.trimesh(positions, new Uint32Array(idx)),
-            base,
-          );
-          if (i < 2) heads[i] = col;
-          else fronts.push(col);
+      if (compliant) {
+        mechanism = assembleCompliant({
+          w,
+          fixed: base,
+          group,
+          origin,
+          positions,
+          sets,
+          swap,
+          source,
+          parts: backing,
+          sleepers,
+          shape,
+        });
+        heads.push(...mechanism.faces);
+        beams.push(...mechanism.beams);
+        fronts.push(...mechanism.fixtures);
+      } else
+        for (const i of swap ? [1, 0, 2] : [0, 1, 2]) {
+          const idx = sets[i];
+          if (!idx.length) throw Error("missing independent iron component");
+          if (i < 2 && solid) {
+            const { desc, evidence } = sameHead(positions, idx);
+            proofs[i] = evidence;
+            heads[i] = w.createCollider(desc, base);
+          } else {
+            const col = w.createCollider(
+              C.trimesh(positions, new Uint32Array(idx)),
+              base,
+            );
+            if (i < 2) heads[i] = col;
+            else fronts.push(col);
+          }
         }
-      }
     }
   }
   if (continuous) {
@@ -255,7 +282,16 @@ function track(
     captured.size !== 2
   )
     throw Error("incomplete fixed assembly");
-  return { rails, sleepers, beams, heads, fronts, faultGate, proofs };
+  return {
+    rails,
+    sleepers,
+    beams,
+    heads,
+    fronts,
+    faultGate,
+    proofs,
+    mechanism,
+  };
 }
 
 function impulse(w, a, b) {
@@ -281,6 +317,7 @@ export function coastToStop({
   solid = false,
   swap = false,
   pgs = null,
+  compliant = false,
 }) {
   const r = source.meta.rail_spec;
   const host = new Physics(),
@@ -299,7 +336,16 @@ export function coastToStop({
     }
     host.stream(origin);
     if (Math.abs(w.timestep - step) > 1e-6) throw Error("wrong dt");
-    const { rails, sleepers, beams, heads, fronts, faultGate, proofs } = track(
+    const {
+      rails,
+      sleepers,
+      beams,
+      heads,
+      fronts,
+      faultGate,
+      proofs,
+      mechanism,
+    } = track(
       w,
       source,
       visual,
@@ -311,7 +357,10 @@ export function coastToStop({
       continuous,
       solid,
       swap,
+      compliant,
     );
+    if (compliant && (!continuous || !solid || pgs != null || extra))
+      throw Error("COMPLIANCE_INPUT_CONTROL");
     const start = origin.clone().add(V(0, 0.805, -2));
     const { body, treads, flanges, hull, cargo } = witness(w, r, start, view);
     if (extra) body.setAdditionalSolverIterations(extra);
@@ -330,7 +379,10 @@ export function coastToStop({
       view.position.copy(body.translation());
       view.quaternion.copy(body.rotation());
     };
-    for (let i = 0; i < 80; i++) w.step();
+    for (let i = 0; i < 80; i++) {
+      mechanism?.before();
+      w.step();
+    }
     if (!close(body.mass(), 280)) throw Error("wrong B2 rig mass");
     sync();
     capture("coastStart");
@@ -339,6 +391,7 @@ export function coastToStop({
     const speed0 = body.linvel().z;
     body.applyImpulse(V(0, 0, ref), true);
     const launch = body.linvel().z;
+    mechanism?.launched(body);
     let minY = Infinity,
       maxY = -Infinity,
       peakAngle = 0,
@@ -368,6 +421,7 @@ export function coastToStop({
         0,
       );
     for (let i = 0; i < 480; i++) {
+      mechanism?.before();
       const t = performance.now();
       w.step();
       timing.push(performance.now() - t);
@@ -383,6 +437,7 @@ export function coastToStop({
       );
       maxLateral = Math.max(maxLateral, Math.abs(p.x - initial.x));
       const headNs = heads.map((h) => impulse(w, hull, h));
+      mechanism?.after(i + 1, headNs, body, impulse);
       headNs.forEach((n, j) => (impulses[j] += n));
       if (!contact && headNs.some((n) => n > 1e-6)) {
         const tip = V(0, -0.16, r.cart_length_m / 2)
@@ -462,6 +517,7 @@ export function coastToStop({
       solid,
       swap,
       proofs,
+      ...(mechanism ? { compliance: mechanism.receipt() } : {}),
       lossSamples,
       dt: step,
       settleSteps: 80,

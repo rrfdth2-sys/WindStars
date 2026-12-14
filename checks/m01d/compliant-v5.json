@@ -1,0 +1,1846 @@
+{
+  "mode": "isolation / 280 kg passive stop, no route authority",
+  "archive": "a0aee5d675fba0cb5e4221d04c0265ba2a4dd01cdf8ee4a48e1952de94586bac",
+  "id": "m01d_station_v3_buffer_stop_979d2d556968565b",
+  "colSha256": "38f416ad02e3182e01c35063ed3bc46edbb51857eaa2f6218a7ae97b59f5d1ec",
+  "visualSha256": "0c1d614b9adc241088ce2440e2c37753ebc855944693be82368a67aa7d22d546",
+  "browser": "158.0.8127.0",
+  "config": {
+    "springNPerM": 6000,
+    "dampingNsPerM": 1200,
+    "headKg": 28.58,
+    "stemKg": 1.65,
+    "travelM": 0.06,
+    "jointSafetyLimitM": 0.061,
+    "backingShiftM": 0.15
+  },
+  "rapier": "0.17.3",
+  "groundSamples": 39,
+  "groundErrorM": 3.814697266402156e-8,
+  "rows": [
+    {
+      "kind": "unpowered free-axis bench, no driver or motor",
+      "massKg": 280,
+      "extraSolverIterations": 0,
+      "pgs": 1,
+      "outer": 4,
+      "muRail": 0,
+      "rails": 2,
+      "faultGate": [
+        "RAIL_NUMBER",
+        "RAIL_MISALIGNED",
+        "RAIL_NUMBER",
+        "RAIL_MISALIGNED"
+      ],
+      "solid": true,
+      "swap": false,
+      "proofs": [
+        {
+          "vertices": 26,
+          "triangles": 48,
+          "negative": [
+            "OPEN_HEAD",
+            "NON_CONVEX_HEAD"
+          ]
+        },
+        {
+          "vertices": 26,
+          "triangles": 48,
+          "negative": [
+            "OPEN_HEAD",
+            "NON_CONVEX_HEAD"
+          ]
+        }
+      ],
+      "lossSamples": [],
+      "dt": 0.016666666666666666,
+      "settleSteps": 80,
+      "coastSteps": 480,
+      "impulseNs": 84,
+      "speed0Mps": 0,
+      "launchMps": 0.3,
+      "contact": {
+        "step": 301,
+        "hullNoseM": 0.701274,
+        "zTravelM": 1.501328,
+        "speedBeforeMps": 0.3,
+        "speedAfterMps": -0.007701,
+        "maxBeforeLateralMm": 0,
+        "maxBeforeAngleRad": 0.000002,
+        "flangeBeforeNs": 0
+      },
+      "headNs": [
+        52.73379,
+        33.613183
+      ],
+      "supportNs": [
+        6762.122796,
+        6966.147768,
+        6840.435232,
+        6877.643228
+      ],
+      "lostBefore": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "lostAfter": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sleeperNs": 0,
+      "strutNs": 0,
+      "beamNs": 0,
+      "railFlangeNs": 12.789071,
+      "flangeImpulseNs": [
+        0,
+        3.186074,
+        0,
+        9.602997
+      ],
+      "peakTreadOffsetMm": [
+        23.98468,
+        23.986053,
+        24.110565,
+        24.111938
+      ],
+      "unknownContactNs": 0,
+      "peakAngleRad": 0.009268,
+      "runoutM": 0.02404,
+      "verticalRangeM": 0.000309,
+      "occupiedTicks": 480,
+      "finalZTravelM": 1.478996,
+      "finalVelMps": [
+        -0.000914,
+        0,
+        -0.008075
+      ],
+      "worldStepMs": {
+        "median": 0.1,
+        "p95": 0.2
+      }
+    },
+    {
+      "kind": "unpowered free-axis bench, no driver or motor",
+      "massKg": 280,
+      "extraSolverIterations": 0,
+      "pgs": 1,
+      "outer": 4,
+      "muRail": 0,
+      "rails": 2,
+      "faultGate": [
+        "RAIL_NUMBER",
+        "RAIL_MISALIGNED",
+        "RAIL_NUMBER",
+        "RAIL_MISALIGNED"
+      ],
+      "solid": true,
+      "swap": true,
+      "proofs": [
+        {
+          "vertices": 26,
+          "triangles": 48,
+          "negative": [
+            "OPEN_HEAD",
+            "NON_CONVEX_HEAD"
+          ]
+        },
+        {
+          "vertices": 26,
+          "triangles": 48,
+          "negative": [
+            "OPEN_HEAD",
+            "NON_CONVEX_HEAD"
+          ]
+        }
+      ],
+      "lossSamples": [],
+      "dt": 0.016666666666666666,
+      "settleSteps": 80,
+      "coastSteps": 480,
+      "impulseNs": 84,
+      "speed0Mps": 0,
+      "launchMps": 0.3,
+      "contact": {
+        "step": 301,
+        "hullNoseM": 0.701356,
+        "zTravelM": 1.501411,
+        "speedBeforeMps": 0.3,
+        "speedAfterMps": -0.003984,
+        "maxBeforeLateralMm": 0.003815,
+        "maxBeforeAngleRad": 0.000004,
+        "flangeBeforeNs": 0
+      },
+      "headNs": [
+        24.317965,
+        60.909128
+      ],
+      "supportNs": [
+        6886.072447,
+        6843.392968,
+        6932.803562,
+        6786.107532
+      ],
+      "lostBefore": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "lostAfter": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sleeperNs": 0,
+      "strutNs": 0,
+      "beamNs": 0,
+      "railFlangeNs": 6.659798,
+      "flangeImpulseNs": [
+        1.850723,
+        0,
+        4.809074,
+        0
+      ],
+      "peakTreadOffsetMm": [
+        24.011841,
+        24.010468,
+        23.992767,
+        23.991394
+      ],
+      "unknownContactNs": 0,
+      "peakAngleRad": 0.007602,
+      "runoutM": 0.023949,
+      "verticalRangeM": 0.000309,
+      "occupiedTicks": 480,
+      "finalZTravelM": 1.490112,
+      "finalVelMps": [
+        0.000081,
+        0,
+        -0.004424
+      ],
+      "worldStepMs": {
+        "median": 0.1,
+        "p95": 0.2
+      }
+    },
+    {
+      "kind": "unpowered free-axis bench, no driver or motor",
+      "massKg": 280,
+      "extraSolverIterations": 0,
+      "pgs": 1,
+      "outer": 4,
+      "muRail": 0,
+      "rails": 2,
+      "faultGate": [
+        "RAIL_NUMBER",
+        "RAIL_MISALIGNED",
+        "RAIL_NUMBER",
+        "RAIL_MISALIGNED"
+      ],
+      "solid": true,
+      "swap": false,
+      "proofs": [],
+      "compliance": {
+        "loadPaths": [
+          {
+            "stopM": 0.060006,
+            "missing": [
+              "DISCONTINUOUS_BACKING",
+              "DISCONTINUOUS_BACKING",
+              "DISCONTINUOUS_BACKING",
+              "DISCONTINUOUS_BACKING",
+              "MISSING_GUIDE",
+              "MISSING_GUIDE",
+              "DISCONNECTED_STEM"
+            ],
+            "shape": {
+              "vertices": 26,
+              "triangles": 48,
+              "negative": [
+                "OPEN_HEAD",
+                "NON_CONVEX_HEAD"
+              ]
+            },
+            "massKg": 30.23
+          },
+          {
+            "stopM": 0.060006,
+            "missing": [
+              "DISCONTINUOUS_BACKING",
+              "DISCONTINUOUS_BACKING",
+              "DISCONTINUOUS_BACKING",
+              "DISCONTINUOUS_BACKING",
+              "MISSING_GUIDE",
+              "MISSING_GUIDE",
+              "DISCONNECTED_STEM"
+            ],
+            "shape": {
+              "vertices": 26,
+              "triangles": 48,
+              "negative": [
+                "OPEN_HEAD",
+                "NON_CONVEX_HEAD"
+              ]
+            },
+            "massKg": 30.23
+          }
+        ],
+        "firstContactTick": 301,
+        "lastContactTick": 324,
+        "minStrokeMm": [
+          -0.002747,
+          -0.002747
+        ],
+        "maxStrokeMm": [
+          22.153015,
+          22.702332
+        ],
+        "maxDifferenceMm": 0.602722,
+        "finalStrokeMm": [
+          0.142212,
+          0.142212
+        ],
+        "finalHeadMps": [
+          -0.000711,
+          -0.000711
+        ],
+        "stopContactNs": [
+          0,
+          0
+        ],
+        "headContactNs": [
+          61.557099,
+          63.909292
+        ],
+        "maxAppliedAbsN": [
+          338.921721,
+          362.42363
+        ],
+        "initialEnergyJ": 12.599964,
+        "peakMechanicalJ": 12.600619,
+        "peakSpringJ": 3.018456,
+        "appliedWorkJ": [
+          -4.601602,
+          -4.775791
+        ],
+        "dashpotSampleEstimateJ": [
+          5.365762,
+          5.641373
+        ],
+        "trace": [
+          {
+            "tick": 301,
+            "strokeMm": [
+              4.368896,
+              4.681702
+            ],
+            "headVelMps": [
+              0.26059,
+              0.278611
+            ],
+            "forceN": [
+              0,
+              0
+            ],
+            "contactNs": [
+              7.877225,
+              8.421998
+            ],
+            "cartJ": 8.191495,
+            "springJ": 0.123017,
+            "headJ": 2.199709,
+            "gravityDeltaJ": -0.026196
+          },
+          {
+            "tick": 309,
+            "strokeMm": [
+              21.504517,
+              22.030945
+            ],
+            "headVelMps": [
+              0.03884,
+              0.040383
+            ],
+            "forceN": [
+              -194.222919,
+              -199.19443
+            ],
+            "contactNs": [
+              3.385626,
+              3.481013
+            ],
+            "cartJ": 0.223696,
+            "springJ": 2.84342,
+            "headJ": 0.047451,
+            "gravityDeltaJ": -0.011434
+          },
+          {
+            "tick": 317,
+            "strokeMm": [
+              19.215698,
+              19.772644
+            ],
+            "headVelMps": [
+              -0.053983,
+              -0.053149
+            ],
+            "forceN": [
+              -63.341137,
+              -67.517712
+            ],
+            "contactNs": [
+              1.124699,
+              1.215133
+            ],
+            "cartJ": 0.402108,
+            "springJ": 2.280602,
+            "headJ": 0.086745,
+            "gravityDeltaJ": 0.000443
+          },
+          {
+            "tick": 325,
+            "strokeMm": [
+              10.625,
+              11.174316
+            ],
+            "headVelMps": [
+              -0.060828,
+              -0.063391
+            ],
+            "forceN": [
+              8.782162,
+              7.454424
+            ],
+            "contactNs": [
+              0,
+              0
+            ],
+            "cartJ": 0.667351,
+            "springJ": 0.713268,
+            "headJ": 0.116663,
+            "gravityDeltaJ": -0.001965
+          },
+          {
+            "tick": 333,
+            "strokeMm": [
+              4.95636,
+              5.20813
+            ],
+            "headVelMps": [
+              -0.028735,
+              -0.03019
+            ],
+            "forceN": [
+              5.225088,
+              5.513828
+            ],
+            "contactNs": [
+              0,
+              0
+            ],
+            "cartJ": 0.667351,
+            "springJ": 0.15507,
+            "headJ": 0.026256,
+            "gravityDeltaJ": -0.00262
+          },
+          {
+            "tick": 341,
+            "strokeMm": [
+              2.30896,
+              2.423401
+            ],
+            "headVelMps": [
+              -0.013372,
+              -0.014059
+            ],
+            "forceN": [
+              2.420159,
+              2.55886
+            ],
+            "contactNs": [
+              0,
+              0
+            ],
+            "cartJ": 0.66735,
+            "springJ": 0.033613,
+            "headJ": 0.00569,
+            "gravityDeltaJ": -0.00262
+          },
+          {
+            "tick": 349,
+            "strokeMm": [
+              1.072998,
+              1.118774
+            ],
+            "headVelMps": [
+              -0.006259,
+              -0.006536
+            ],
+            "forceN": [
+              1.142324,
+              1.177999
+            ],
+            "contactNs": [
+              0,
+              0
+            ],
+            "cartJ": 0.667349,
+            "springJ": 0.007209,
+            "headJ": 0.001238,
+            "gravityDeltaJ": -0.00262
+          },
+          {
+            "tick": 357,
+            "strokeMm": [
+              0.493164,
+              0.523682
+            ],
+            "headVelMps": [
+              -0.002928,
+              -0.003082
+            ],
+            "forceN": [
+              0.557281,
+              0.560859
+            ],
+            "contactNs": [
+              0,
+              0
+            ],
+            "cartJ": 0.667349,
+            "springJ": 0.001552,
+            "headJ": 0.000273,
+            "gravityDeltaJ": -0.001965
+          },
+          {
+            "tick": 365,
+            "strokeMm": [
+              0.233765,
+              0.249023
+            ],
+            "headVelMps": [
+              -0.0014,
+              -0.001476
+            ],
+            "forceN": [
+              0.277043,
+              0.277181
+            ],
+            "contactNs": [
+              0,
+              0
+            ],
+            "cartJ": 0.667348,
+            "springJ": 0.00035,
+            "headJ": 0.000063,
+            "gravityDeltaJ": -0.001965
+          },
+          {
+            "tick": 373,
+            "strokeMm": [
+              0.142212,
+              0.142212
+            ],
+            "headVelMps": [
+              -0.000712,
+              -0.000713
+            ],
+            "forceN": [
+              0.00363,
+              0.007178
+            ],
+            "contactNs": [
+              0,
+              0
+            ],
+            "cartJ": 0.667348,
+            "springJ": 0.000121,
+            "headJ": 0.000015,
+            "gravityDeltaJ": -0.001965
+          },
+          {
+            "tick": 381,
+            "strokeMm": [
+              0.142212,
+              0.142212
+            ],
+            "headVelMps": [
+              -0.000711,
+              -0.000711
+            ],
+            "forceN": [
+              0.000001,
+              0.000001
+            ],
+            "contactNs": [
+              0,
+              0
+            ],
+            "cartJ": 0.667348,
+            "springJ": 0.000121,
+            "headJ": 0.000015,
+            "gravityDeltaJ": -0.001965
+          },
+          {
+            "tick": 389,
+            "strokeMm": [
+              0.142212,
+              0.142212
+            ],
+            "headVelMps": [
+              -0.000711,
+              -0.000711
+            ],
+            "forceN": [
+              0,
+              0
+            ],
+            "contactNs": [
+              0,
+              0
+            ],
+            "cartJ": 0.667348,
+            "springJ": 0.000121,
+            "headJ": 0.000015,
+            "gravityDeltaJ": -0.001965
+          },
+          {
+            "tick": 397,
+            "strokeMm": [
+              0.142212,
+              0.142212
+            ],
+            "headVelMps": [
+              -0.000711,
+              -0.000711
+            ],
+            "forceN": [
+              0,
+              0
+            ],
+            "contactNs": [
+              0,
+              0
+            ],
+            "cartJ": 0.667347,
+            "springJ": 0.000121,
+            "headJ": 0.000015,
+            "gravityDeltaJ": 0.000655
+          },
+          {
+            "tick": 405,
+            "strokeMm": [
+              0.142212,
+              0.142212
+            ],
+            "headVelMps": [
+              -0.000711,
+              -0.000711
+            ],
+            "forceN": [
+              0,
+              0
+            ],
+            "contactNs": [
+              0,
+              0
+            ],
+            "cartJ": 0.667347,
+            "springJ": 0.000121,
+            "headJ": 0.000015,
+            "gravityDeltaJ": -0.000655
+          },
+          {
+            "tick": 413,
+            "strokeMm": [
+              0.142212,
+              0.142212
+            ],
+            "headVelMps": [
+              -0.000711,
+              -0.000711
+            ],
+            "forceN": [
+              0,
+              0
+            ],
+            "contactNs": [
+              0,
+              0
+            ],
+            "cartJ": 0.667348,
+            "springJ": 0.000121,
+            "headJ": 0.000015,
+            "gravityDeltaJ": 0
+          },
+          {
+            "tick": 421,
+            "strokeMm": [
+              0.142212,
+              0.142212
+            ],
+            "headVelMps": [
+              -0.000711,
+              -0.000711
+            ],
+            "forceN": [
+              0,
+              0
+            ],
+            "contactNs": [
+              0,
+              0
+            ],
+            "cartJ": 0.667347,
+            "springJ": 0.000121,
+            "headJ": 0.000015,
+            "gravityDeltaJ": 0
+          },
+          {
+            "tick": 429,
+            "strokeMm": [
+              0.142212,
+              0.142212
+            ],
+            "headVelMps": [
+              -0.000711,
+              -0.000711
+            ],
+            "forceN": [
+              0,
+              0
+            ],
+            "contactNs": [
+              0,
+              0
+            ],
+            "cartJ": 0.667348,
+            "springJ": 0.000121,
+            "headJ": 0.000015,
+            "gravityDeltaJ": -0.000655
+          },
+          {
+            "tick": 437,
+            "strokeMm": [
+              0.142212,
+              0.142212
+            ],
+            "headVelMps": [
+              -0.000711,
+              -0.000711
+            ],
+            "forceN": [
+              0,
+              0
+            ],
+            "contactNs": [
+              0,
+              0
+            ],
+            "cartJ": 0.667347,
+            "springJ": 0.000121,
+            "headJ": 0.000015,
+            "gravityDeltaJ": 0
+          },
+          {
+            "tick": 445,
+            "strokeMm": [
+              0.142212,
+              0.142212
+            ],
+            "headVelMps": [
+              -0.000711,
+              -0.000711
+            ],
+            "forceN": [
+              0,
+              0
+            ],
+            "contactNs": [
+              0,
+              0
+            ],
+            "cartJ": 0.667348,
+            "springJ": 0.000121,
+            "headJ": 0.000015,
+            "gravityDeltaJ": -0.000655
+          },
+          {
+            "tick": 453,
+            "strokeMm": [
+              0.142212,
+              0.142212
+            ],
+            "headVelMps": [
+              -0.000711,
+              -0.000711
+            ],
+            "forceN": [
+              0,
+              0
+            ],
+            "contactNs": [
+              0,
+              0
+            ],
+            "cartJ": 0.667348,
+            "springJ": 0.000121,
+            "headJ": 0.000015,
+            "gravityDeltaJ": -0.000655
+          },
+          {
+            "tick": 461,
+            "strokeMm": [
+              0.142212,
+              0.142212
+            ],
+            "headVelMps": [
+              -0.000711,
+              -0.000711
+            ],
+            "forceN": [
+              0,
+              0
+            ],
+            "contactNs": [
+              0,
+              0
+            ],
+            "cartJ": 0.667348,
+            "springJ": 0.000121,
+            "headJ": 0.000015,
+            "gravityDeltaJ": -0.000655
+          },
+          {
+            "tick": 469,
+            "strokeMm": [
+              0.142212,
+              0.142212
+            ],
+            "headVelMps": [
+              -0.000711,
+              -0.000711
+            ],
+            "forceN": [
+              0,
+              0
+            ],
+            "contactNs": [
+              0,
+              0
+            ],
+            "cartJ": 0.667353,
+            "springJ": 0.000121,
+            "headJ": 0.000015,
+            "gravityDeltaJ": -0.00131
+          },
+          {
+            "tick": 477,
+            "strokeMm": [
+              0.142212,
+              0.142212
+            ],
+            "headVelMps": [
+              -0.000711,
+              -0.000711
+            ],
+            "forceN": [
+              0,
+              0
+            ],
+            "contactNs": [
+              0,
+              0
+            ],
+            "cartJ": 0.667353,
+            "springJ": 0.000121,
+            "headJ": 0.000015,
+            "gravityDeltaJ": -0.00131
+          },
+          {
+            "tick": 480,
+            "strokeMm": [
+              0.142212,
+              0.142212
+            ],
+            "headVelMps": [
+              -0.000711,
+              -0.000711
+            ],
+            "forceN": [
+              0,
+              0
+            ],
+            "contactNs": [
+              0,
+              0
+            ],
+            "cartJ": 0.667354,
+            "springJ": 0.000121,
+            "headJ": 0.000015,
+            "gravityDeltaJ": -0.000655
+          }
+        ]
+      },
+      "lossSamples": [],
+      "dt": 0.016666666666666666,
+      "settleSteps": 80,
+      "coastSteps": 480,
+      "impulseNs": 84,
+      "speed0Mps": 0,
+      "launchMps": 0.3,
+      "contact": {
+        "step": 301,
+        "hullNoseM": 0.705481,
+        "zTravelM": 1.505486,
+        "speedBeforeMps": 0.3,
+        "speedAfterMps": 0.241788,
+        "maxBeforeLateralMm": 0,
+        "maxBeforeAngleRad": 0.000007,
+        "flangeBeforeNs": 0
+      },
+      "headNs": [
+        61.557099,
+        63.909292
+      ],
+      "supportNs": [
+        6863.956534,
+        6863.908073,
+        6840.604057,
+        6827.937711
+      ],
+      "lostBefore": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "lostAfter": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sleeperNs": 0,
+      "strutNs": 0,
+      "beamNs": 0,
+      "railFlangeNs": 0,
+      "flangeImpulseNs": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "peakTreadOffsetMm": [
+        1.077423,
+        1.074982,
+        5.258331,
+        5.25589
+      ],
+      "unknownContactNs": 0,
+      "peakAngleRad": 0.002681,
+      "runoutM": 0.003166,
+      "verticalRangeM": 0.00001,
+      "occupiedTicks": 480,
+      "finalZTravelM": 1.332024,
+      "finalVelMps": [
+        0.000995,
+        0,
+        -0.069033
+      ],
+      "worldStepMs": {
+        "median": 0.1,
+        "p95": 0.2
+      }
+    },
+    {
+      "kind": "unpowered free-axis bench, no driver or motor",
+      "massKg": 280,
+      "extraSolverIterations": 0,
+      "pgs": 1,
+      "outer": 4,
+      "muRail": 0,
+      "rails": 2,
+      "faultGate": [
+        "RAIL_NUMBER",
+        "RAIL_MISALIGNED",
+        "RAIL_NUMBER",
+        "RAIL_MISALIGNED"
+      ],
+      "solid": true,
+      "swap": true,
+      "proofs": [],
+      "compliance": {
+        "loadPaths": [
+          {
+            "stopM": 0.060006,
+            "missing": [
+              "DISCONTINUOUS_BACKING",
+              "DISCONTINUOUS_BACKING",
+              "DISCONTINUOUS_BACKING",
+              "DISCONTINUOUS_BACKING",
+              "MISSING_GUIDE",
+              "MISSING_GUIDE",
+              "DISCONNECTED_STEM"
+            ],
+            "shape": {
+              "vertices": 26,
+              "triangles": 48,
+              "negative": [
+                "OPEN_HEAD",
+                "NON_CONVEX_HEAD"
+              ]
+            },
+            "massKg": 30.23
+          },
+          {
+            "stopM": 0.060006,
+            "missing": [
+              "DISCONTINUOUS_BACKING",
+              "DISCONTINUOUS_BACKING",
+              "DISCONTINUOUS_BACKING",
+              "DISCONTINUOUS_BACKING",
+              "MISSING_GUIDE",
+              "MISSING_GUIDE",
+              "DISCONNECTED_STEM"
+            ],
+            "shape": {
+              "vertices": 26,
+              "triangles": 48,
+              "negative": [
+                "OPEN_HEAD",
+                "NON_CONVEX_HEAD"
+              ]
+            },
+            "massKg": 30.23
+          }
+        ],
+        "firstContactTick": 301,
+        "lastContactTick": 324,
+        "minStrokeMm": [
+          -0.002747,
+          -0.002747
+        ],
+        "maxStrokeMm": [
+          22.145386,
+          22.748108
+        ],
+        "maxDifferenceMm": 0.640869,
+        "finalStrokeMm": [
+          0.142212,
+          0.142212
+        ],
+        "finalHeadMps": [
+          -0.000711,
+          -0.000711
+        ],
+        "stopContactNs": [
+          0,
+          0
+        ],
+        "headContactNs": [
+          61.446723,
+          63.992934
+        ],
+        "maxAppliedAbsN": [
+          337.009377,
+          365.971298
+        ],
+        "initialEnergyJ": 12.599964,
+        "peakMechanicalJ": 12.599964,
+        "peakSpringJ": 3.023684,
+        "appliedWorkJ": [
+          -4.593181,
+          -4.800678
+        ],
+        "dashpotSampleEstimateJ": [
+          5.341374,
+          5.671506
+        ],
+        "trace": [
+          {
+            "tick": 301,
+            "strokeMm": [
+              4.407043,
+              4.666443
+            ],
+            "headVelMps": [
+              0.258806,
+              0.281644
+            ],
+            "forceN": [
+              0,
+              0
+            ],
+            "contactNs": [
+              7.823285,
+              8.513677
+            ],
+            "cartJ": 8.180619,
+            "springJ": 0.123593,
+            "headJ": 2.211382,
+            "gravityDeltaJ": -0.013823
+          },
+          {
+            "tick": 309,
+            "strokeMm": [
+              21.527405,
+              22.076721
+            ],
+            "headVelMps": [
+              0.038597,
+              0.040283
+            ],
+            "forceN": [
+              -194.215959,
+              -199.248753
+            ],
+            "contactNs": [
+              3.38254,
+              3.486109
+            ],
+            "cartJ": 0.222257,
+            "springJ": 2.852432,
+            "headJ": 0.047046,
+            "gravityDeltaJ": 0.028674
+          },
+          {
+            "tick": 317,
+            "strokeMm": [
+              19.177551,
+              19.780273
+            ],
+            "headVelMps": [
+              -0.054083,
+              -0.05329
+            ],
+            "forceN": [
+              -63.041418,
+              -67.480367
+            ],
+            "contactNs": [
+              1.115787,
+              1.216153
+            ],
+            "cartJ": 0.403167,
+            "springJ": 2.277113,
+            "headJ": 0.087135,
+            "gravityDeltaJ": 0.004372
+          },
+          {
+            "tick": 325,
+            "strokeMm": [
+              10.594482,
+              11.174316
+            ],
+            "headVelMps": [
+              -0.060654,
+              -0.063398
+            ],
+            "forceN": [
+              8.843737,
+              7.480173
+            ],
+            "contactNs": [
+              0,
+              0
+            ],
+            "cartJ": 0.666759,
+            "springJ": 0.711325,
+            "headJ": 0.116359,
+            "gravityDeltaJ": -0.003274
+          },
+          {
+            "tick": 333,
+            "strokeMm": [
+              4.94873,
+              5.20813
+            ],
+            "headVelMps": [
+              -0.028696,
+              -0.03019
+            ],
+            "forceN": [
+              5.222629,
+              5.513828
+            ],
+            "contactNs": [
+              0,
+              0
+            ],
+            "cartJ": 0.666758,
+            "springJ": 0.154844,
+            "headJ": 0.026223,
+            "gravityDeltaJ": -0.00262
+          },
+          {
+            "tick": 341,
+            "strokeMm": [
+              2.30896,
+              2.423401
+            ],
+            "headVelMps": [
+              -0.013405,
+              -0.014059
+            ],
+            "forceN": [
+              2.402894,
+              2.55886
+            ],
+            "contactNs": [
+              0,
+              0
+            ],
+            "cartJ": 0.666757,
+            "springJ": 0.033613,
+            "headJ": 0.005704,
+            "gravityDeltaJ": -0.00262
+          },
+          {
+            "tick": 349,
+            "strokeMm": [
+              1.072998,
+              1.118774
+            ],
+            "headVelMps": [
+              -0.006259,
+              -0.006536
+            ],
+            "forceN": [
+              1.142346,
+              1.177999
+            ],
+            "contactNs": [
+              0,
+              0
+            ],
+            "cartJ": 0.666757,
+            "springJ": 0.007209,
+            "headJ": 0.001238,
+            "gravityDeltaJ": -0.003274
+          },
+          {
+            "tick": 357,
+            "strokeMm": [
+              0.493164,
+              0.523682
+            ],
+            "headVelMps": [
+              -0.002928,
+              -0.003082
+            ],
+            "forceN": [
+              0.557281,
+              0.560859
+            ],
+            "contactNs": [
+              0,
+              0
+            ],
+            "cartJ": 0.666756,
+            "springJ": 0.001552,
+            "headJ": 0.000273,
+            "gravityDeltaJ": -0.001965
+          },
+          {
+            "tick": 365,
+            "strokeMm": [
+              0.233765,
+              0.249023
+            ],
+            "headVelMps": [
+              -0.0014,
+              -0.001476
+            ],
+            "forceN": [
+              0.277043,
+              0.277181
+            ],
+            "contactNs": [
+              0,
+              0
+            ],
+            "cartJ": 0.666755,
+            "springJ": 0.00035,
+            "headJ": 0.000063,
+            "gravityDeltaJ": -0.00262
+          },
+          {
+            "tick": 373,
+            "strokeMm": [
+              0.142212,
+              0.142212
+            ],
+            "headVelMps": [
+              -0.000712,
+              -0.000713
+            ],
+            "forceN": [
+              0.003629,
+              0.007178
+            ],
+            "contactNs": [
+              0,
+              0
+            ],
+            "cartJ": 0.666755,
+            "springJ": 0.000121,
+            "headJ": 0.000015,
+            "gravityDeltaJ": -0.00262
+          },
+          {
+            "tick": 381,
+            "strokeMm": [
+              0.142212,
+              0.142212
+            ],
+            "headVelMps": [
+              -0.000711,
+              -0.000711
+            ],
+            "forceN": [
+              0.000001,
+              0.000001
+            ],
+            "contactNs": [
+              0,
+              0
+            ],
+            "cartJ": 0.666754,
+            "springJ": 0.000121,
+            "headJ": 0.000015,
+            "gravityDeltaJ": -0.001965
+          },
+          {
+            "tick": 389,
+            "strokeMm": [
+              0.142212,
+              0.142212
+            ],
+            "headVelMps": [
+              -0.000711,
+              -0.000711
+            ],
+            "forceN": [
+              0,
+              0
+            ],
+            "contactNs": [
+              0,
+              0
+            ],
+            "cartJ": 0.666754,
+            "springJ": 0.000121,
+            "headJ": 0.000015,
+            "gravityDeltaJ": -0.00262
+          },
+          {
+            "tick": 397,
+            "strokeMm": [
+              0.142212,
+              0.142212
+            ],
+            "headVelMps": [
+              -0.000711,
+              -0.000711
+            ],
+            "forceN": [
+              0,
+              0
+            ],
+            "contactNs": [
+              0,
+              0
+            ],
+            "cartJ": 0.666753,
+            "springJ": 0.000121,
+            "headJ": 0.000015,
+            "gravityDeltaJ": -0.00131
+          },
+          {
+            "tick": 405,
+            "strokeMm": [
+              0.142212,
+              0.142212
+            ],
+            "headVelMps": [
+              -0.000711,
+              -0.000711
+            ],
+            "forceN": [
+              0,
+              0
+            ],
+            "contactNs": [
+              0,
+              0
+            ],
+            "cartJ": 0.666754,
+            "springJ": 0.000121,
+            "headJ": 0.000015,
+            "gravityDeltaJ": -0.001965
+          },
+          {
+            "tick": 413,
+            "strokeMm": [
+              0.142212,
+              0.142212
+            ],
+            "headVelMps": [
+              -0.000711,
+              -0.000711
+            ],
+            "forceN": [
+              0,
+              0
+            ],
+            "contactNs": [
+              0,
+              0
+            ],
+            "cartJ": 0.666753,
+            "springJ": 0.000121,
+            "headJ": 0.000015,
+            "gravityDeltaJ": -0.000655
+          },
+          {
+            "tick": 421,
+            "strokeMm": [
+              0.142212,
+              0.142212
+            ],
+            "headVelMps": [
+              -0.000711,
+              -0.000711
+            ],
+            "forceN": [
+              0,
+              0
+            ],
+            "contactNs": [
+              0,
+              0
+            ],
+            "cartJ": 0.666755,
+            "springJ": 0.000121,
+            "headJ": 0.000015,
+            "gravityDeltaJ": -0.00131
+          },
+          {
+            "tick": 429,
+            "strokeMm": [
+              0.142212,
+              0.142212
+            ],
+            "headVelMps": [
+              -0.000711,
+              -0.000711
+            ],
+            "forceN": [
+              0,
+              0
+            ],
+            "contactNs": [
+              0,
+              0
+            ],
+            "cartJ": 0.666755,
+            "springJ": 0.000121,
+            "headJ": 0.000015,
+            "gravityDeltaJ": -0.000655
+          },
+          {
+            "tick": 437,
+            "strokeMm": [
+              0.142212,
+              0.142212
+            ],
+            "headVelMps": [
+              -0.000711,
+              -0.000711
+            ],
+            "forceN": [
+              0,
+              0
+            ],
+            "contactNs": [
+              0,
+              0
+            ],
+            "cartJ": 0.666755,
+            "springJ": 0.000121,
+            "headJ": 0.000015,
+            "gravityDeltaJ": -0.00131
+          },
+          {
+            "tick": 445,
+            "strokeMm": [
+              0.142212,
+              0.142212
+            ],
+            "headVelMps": [
+              -0.000711,
+              -0.000711
+            ],
+            "forceN": [
+              0,
+              0
+            ],
+            "contactNs": [
+              0,
+              0
+            ],
+            "cartJ": 0.666755,
+            "springJ": 0.000121,
+            "headJ": 0.000015,
+            "gravityDeltaJ": -0.00131
+          },
+          {
+            "tick": 453,
+            "strokeMm": [
+              0.142212,
+              0.142212
+            ],
+            "headVelMps": [
+              -0.000711,
+              -0.000711
+            ],
+            "forceN": [
+              0,
+              0
+            ],
+            "contactNs": [
+              0,
+              0
+            ],
+            "cartJ": 0.666755,
+            "springJ": 0.000121,
+            "headJ": 0.000015,
+            "gravityDeltaJ": -0.000655
+          },
+          {
+            "tick": 461,
+            "strokeMm": [
+              0.142212,
+              0.142212
+            ],
+            "headVelMps": [
+              -0.000711,
+              -0.000711
+            ],
+            "forceN": [
+              0,
+              0
+            ],
+            "contactNs": [
+              0,
+              0
+            ],
+            "cartJ": 0.666755,
+            "springJ": 0.000121,
+            "headJ": 0.000015,
+            "gravityDeltaJ": -0.00131
+          },
+          {
+            "tick": 469,
+            "strokeMm": [
+              0.142212,
+              0.142212
+            ],
+            "headVelMps": [
+              -0.000711,
+              -0.000711
+            ],
+            "forceN": [
+              0,
+              0
+            ],
+            "contactNs": [
+              0,
+              0
+            ],
+            "cartJ": 0.666761,
+            "springJ": 0.000121,
+            "headJ": 0.000015,
+            "gravityDeltaJ": -0.00131
+          },
+          {
+            "tick": 477,
+            "strokeMm": [
+              0.142212,
+              0.142212
+            ],
+            "headVelMps": [
+              -0.000711,
+              -0.000711
+            ],
+            "forceN": [
+              0,
+              0
+            ],
+            "contactNs": [
+              0,
+              0
+            ],
+            "cartJ": 0.666769,
+            "springJ": 0.000121,
+            "headJ": 0.000015,
+            "gravityDeltaJ": -0.003274
+          },
+          {
+            "tick": 480,
+            "strokeMm": [
+              0.142212,
+              0.142212
+            ],
+            "headVelMps": [
+              -0.000711,
+              -0.000711
+            ],
+            "forceN": [
+              0,
+              0
+            ],
+            "contactNs": [
+              0,
+              0
+            ],
+            "cartJ": 0.666772,
+            "springJ": 0.000121,
+            "headJ": 0.000015,
+            "gravityDeltaJ": -0.00131
+          }
+        ]
+      },
+      "lossSamples": [],
+      "dt": 0.016666666666666666,
+      "settleSteps": 80,
+      "coastSteps": 480,
+      "impulseNs": 84,
+      "speed0Mps": 0,
+      "launchMps": 0.3,
+      "contact": {
+        "step": 301,
+        "hullNoseM": 0.705482,
+        "zTravelM": 1.505486,
+        "speedBeforeMps": 0.3,
+        "speedAfterMps": 0.241653,
+        "maxBeforeLateralMm": 0.003815,
+        "maxBeforeAngleRad": 0.000006,
+        "flangeBeforeNs": 0
+      },
+      "headNs": [
+        61.446723,
+        63.992934
+      ],
+      "supportNs": [
+        6894.591652,
+        6850.027353,
+        6764.103404,
+        6878.838649
+      ],
+      "lostBefore": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "lostAfter": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sleeperNs": 0,
+      "strutNs": 0,
+      "beamNs": 0,
+      "railFlangeNs": 0,
+      "flangeImpulseNs": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "peakTreadOffsetMm": [
+        1.100311,
+        1.094055,
+        5.296478,
+        5.294037
+      ],
+      "unknownContactNs": 0,
+      "peakAngleRad": 0.002691,
+      "runoutM": 0.003193,
+      "verticalRangeM": 0.000016,
+      "occupiedTicks": 480,
+      "finalZTravelM": 1.331993,
+      "finalVelMps": [
+        0.001265,
+        0,
+        -0.068998
+      ],
+      "worldStepMs": {
+        "median": 0.1,
+        "p95": 0.2
+      }
+    }
+  ],
+  "hostUnchanged": true,
+  "review": {
+    "criteria": {
+      "maxImbalance": 0.05,
+      "maxRunoutM": 0.002,
+      "maxFlangeNs": 0,
+      "maxAbsFinalMps": 0.02
+    },
+    "summary": [
+      {
+        "fixture": "rigid",
+        "first": "-X",
+        "imbalance": 0.221439,
+        "runoutMm": 24.04,
+        "finalZMps": -0.008075,
+        "screen": "HOLD",
+        "reasons": [
+          "IMPULSE_IMBALANCE",
+          "LATERAL_RUNOUT",
+          "FLANGE_IMPULSE"
+        ]
+      },
+      {
+        "fixture": "rigid",
+        "first": "+X",
+        "imbalance": 0.429337,
+        "runoutMm": 23.949,
+        "finalZMps": -0.004424,
+        "screen": "HOLD",
+        "reasons": [
+          "IMPULSE_IMBALANCE",
+          "LATERAL_RUNOUT",
+          "FLANGE_IMPULSE"
+        ]
+      },
+      {
+        "fixture": "compliant",
+        "first": "-X",
+        "imbalance": 0.018748,
+        "runoutMm": 3.166,
+        "finalZMps": -0.069033,
+        "screen": "HOLD",
+        "reasons": [
+          "LATERAL_RUNOUT",
+          "REBOUND"
+        ]
+      },
+      {
+        "fixture": "compliant",
+        "first": "+X",
+        "imbalance": 0.020298,
+        "runoutMm": 3.193,
+        "finalZMps": -0.068998,
+        "screen": "HOLD",
+        "reasons": [
+          "LATERAL_RUNOUT",
+          "REBOUND"
+        ]
+      }
+    ]
+  },
+  "device": "NOT RUN",
+  "poweredBrake": "NOT RUN",
+  "admission": "HOLD",
+  "repeatRun": {
+    "rows": [
+      {
+        "exactIgnoringTiming": false,
+        "headNs": [
+          24.319909,
+          60.952947
+        ],
+        "worldStepMs": {
+          "median": 0.1,
+          "p95": 0.3
+        },
+        "fixture": "rigid",
+        "first": "-X",
+        "imbalance": 0.429598,
+        "runoutMm": 23.872,
+        "finalZMps": -0.004362,
+        "screen": "HOLD",
+        "reasons": [
+          "IMPULSE_IMBALANCE",
+          "LATERAL_RUNOUT",
+          "FLANGE_IMPULSE"
+        ]
+      },
+      {
+        "exactIgnoringTiming": true,
+        "headNs": [
+          24.317965,
+          60.909128
+        ],
+        "worldStepMs": {
+          "median": 0.1,
+          "p95": 0.2
+        },
+        "fixture": "rigid",
+        "first": "+X",
+        "imbalance": 0.429337,
+        "runoutMm": 23.949,
+        "finalZMps": -0.004424,
+        "screen": "HOLD",
+        "reasons": [
+          "IMPULSE_IMBALANCE",
+          "LATERAL_RUNOUT",
+          "FLANGE_IMPULSE"
+        ]
+      },
+      {
+        "exactIgnoringTiming": true,
+        "headNs": [
+          61.557099,
+          63.909292
+        ],
+        "worldStepMs": {
+          "median": 0.1,
+          "p95": 0.2
+        },
+        "fixture": "compliant",
+        "first": "-X",
+        "imbalance": 0.018748,
+        "runoutMm": 3.166,
+        "finalZMps": -0.069033,
+        "screen": "HOLD",
+        "reasons": [
+          "LATERAL_RUNOUT",
+          "REBOUND"
+        ]
+      },
+      {
+        "exactIgnoringTiming": true,
+        "headNs": [
+          61.446723,
+          63.992934
+        ],
+        "worldStepMs": {
+          "median": 0.1,
+          "p95": 0.2
+        },
+        "fixture": "compliant",
+        "first": "+X",
+        "imbalance": 0.020298,
+        "runoutMm": 3.193,
+        "finalZMps": -0.068998,
+        "screen": "HOLD",
+        "reasons": [
+          "LATERAL_RUNOUT",
+          "REBOUND"
+        ]
+      }
+    ]
+  }
+}

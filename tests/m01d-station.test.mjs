@@ -6,6 +6,7 @@ import assert from "node:assert/strict";
 import { withBrowser, manual, ready } from "./browser.mjs";
 const [zip, out] = process.argv.slice(2);
 const contactMatrix = process.env.M01D_CONTACT_MATRIX === "1";
+const compliantMatrix = process.env.M01D_COMPLIANT_MATRIX === "1";
 assert.ok(
   zip && out,
   "supply approved source ZIP and private output directory",
@@ -30,6 +31,37 @@ await withBrowser(async (page, context, baseURL, browser) => {
   await manual(page);
   await page.goto("/");
   await ready(page);
+  if (compliantMatrix) {
+    const batch = await page.evaluate(async (f) => {
+      const { compliantCommissioning } =
+        await import("/tests/m01d-station-rig.mjs");
+      const { compliance } = await import("/tests/m01d-compliant-buffer.mjs");
+      return { config: compliance, ...(await compliantCommissioning(f)) };
+    }, fixtures);
+    const {
+      buffer_stop: { id, colSha256, visualSha256 },
+    } = fixtures;
+    const review = reviewCompliance(batch);
+    const report = {
+      mode: "isolation / 280 kg passive stop, no route authority",
+      archive,
+      id,
+      colSha256,
+      visualSha256,
+      browser: browser.version(),
+      ...batch,
+      review,
+      device: "NOT RUN",
+      poweredBrake: "NOT RUN",
+      admission: "HOLD",
+    };
+    writeFileSync(
+      join(out, "compliant.json"),
+      JSON.stringify(report, null, 2) + "\n",
+    );
+    console.log(JSON.stringify(review));
+    return;
+  }
   const { result, frames } = await page.evaluate(
     async ({ f, contactMatrix }) => {
       const { commissioning } = await import("/tests/m01d-station-rig.mjs");
@@ -268,5 +300,116 @@ function headOrder(report) {
     rows,
     admission: "HOLD",
     device: "NOT RUN",
+  };
+}
+
+function reviewCompliance({
+  rows,
+  config,
+  groundSamples,
+  groundErrorM,
+  hostUnchanged,
+}) {
+  assert.equal(groundSamples, 39);
+  assert.ok(groundErrorM < 0.002);
+  assert.equal(hostUnchanged, true);
+  assert.equal(rows.length, 4);
+  assert.deepEqual(
+    rows.map((r) => r.swap),
+    [false, true, false, true],
+  );
+  assert.deepEqual(
+    rows.map((r) => !!r.compliance),
+    [false, false, true, true],
+  );
+  assert.equal(rows[0].outer, 4, "host defaults changed");
+  for (const r of rows) {
+    assert.equal(r.rails, 2);
+    assert.equal(r.massKg, 280);
+    assert.equal(r.impulseNs, 84);
+    assert.equal(r.occupiedTicks, 480);
+    assert.equal(r.extraSolverIterations, 0);
+    assert.equal(r.pgs, 1);
+    assert.equal(r.outer, rows[0].outer);
+    assert.ok(Math.abs(r.launchMps - 0.3) < 0.001);
+    assert.ok(Math.abs(r.contact.speedBeforeMps - 0.3) < 0.005);
+    assert.ok(Math.abs(r.contact.hullNoseM - 0.7) < 0.01);
+    assert.ok(r.headNs.every((n) => n > 0));
+    assert.equal(r.contact.flangeBeforeNs, 0);
+    assert.ok([...r.lostBefore, ...r.lostAfter].every((n) => n === 0));
+    assert.equal(r.sleeperNs + r.beamNs + r.strutNs + r.unknownContactNs, 0);
+    if (r.compliance) {
+      const c = r.compliance;
+      assert.ok(
+        c.maxStrokeMm.every((m) => m > 5 && m < 55),
+        "non-compressing or bottomed-out device",
+      );
+      assert.ok(c.minStrokeMm.every((m) => m > -2));
+      assert.ok(c.finalStrokeMm.every((m) => Math.abs(m) < 2));
+      assert.ok(c.finalHeadMps.every((v) => Math.abs(v) < 0.01));
+      assert.deepEqual(c.headContactNs, r.headNs);
+      assert.ok(c.lastContactTick > c.firstContactTick);
+      assert.ok(
+        c.stopContactNs.every((n) => n === 0),
+        "low-speed witness bottomed out",
+      );
+      assert.ok(c.appliedWorkJ.every((j) => j < 0));
+      assert.ok(
+        c.peakSpringJ > 0 && c.peakMechanicalJ <= 1.03 * c.initialEnergyJ,
+      );
+      assert.ok(
+        c.trace.some(
+          (t) =>
+            t.strokeMm.every((m) => m > 5) && t.contactNs.some((n) => n > 0),
+        ),
+      );
+      assert.equal(c.loadPaths.length, 2);
+      for (const x of c.loadPaths) {
+        assert.ok(Math.abs(x.stopM - config.travelM) < 0.00025);
+        assert.deepEqual(x.missing, [
+          "DISCONTINUOUS_BACKING",
+          "DISCONTINUOUS_BACKING",
+          "DISCONTINUOUS_BACKING",
+          "DISCONTINUOUS_BACKING",
+          "MISSING_GUIDE",
+          "MISSING_GUIDE",
+          "DISCONNECTED_STEM",
+        ]);
+        assert.deepEqual(x.shape.negative, ["OPEN_HEAD", "NON_CONVEX_HEAD"]);
+      }
+    }
+  }
+  // This gate is only for the 0.30 m/s bench. Hitting a buffer is not a
+  // substitute for the controlled station brake or formal equipment review.
+  const summary = rows.map((r) => {
+    const [a, b] = r.headNs,
+      balance = Math.abs(a - b) / (a + b);
+    const reasons = [];
+    if (balance > 0.05) reasons.push("IMPULSE_IMBALANCE");
+    if (r.runoutM > 0.002) reasons.push("LATERAL_RUNOUT");
+    if (r.railFlangeNs > 0) reasons.push("FLANGE_IMPULSE");
+    if (Math.abs(r.finalVelMps[2]) > 0.02) reasons.push("REBOUND");
+    return {
+      fixture: r.compliance ? "compliant" : "rigid",
+      first: r.swap ? "+X" : "-X",
+      imbalance: +balance.toFixed(6),
+      runoutMm: +(r.runoutM * 1e3).toFixed(3),
+      finalZMps: r.finalVelMps[2],
+      screen: reasons.length ? "HOLD" : "PASS",
+      reasons,
+    };
+  });
+  for (const [s, r] of summary.slice(2).entries()) {
+    assert.ok(r.imbalance < summary[s].imbalance);
+    assert.ok(r.runoutMm < summary[s].runoutMm);
+  }
+  return {
+    criteria: {
+      maxImbalance: 0.05,
+      maxRunoutM: 0.002,
+      maxFlangeNs: 0,
+      maxAbsFinalMps: 0.02,
+    },
+    summary,
   };
 }

@@ -552,3 +552,82 @@ export async function commissioning(fixtures, contactMatrix = false) {
   camera.updateMatrixWorld();
   return { result, frames };
 }
+
+// Separate entry point: no rendering exports, no old station mechanisms,
+// same host origin / temporary Physics and B3 v3 pinned geometry.
+export async function compliantCommissioning(fixtures) {
+  const { scene, phys, p } = debug;
+  const snapshot = () =>
+    JSON.stringify([
+      localStorage,
+      sessionStorage,
+      p.toArray(),
+      phys.carriers.length,
+      scene.children.length,
+    ]);
+  const before = snapshot();
+  const source = fixtures.buffer_stop;
+  const visual = (
+    await new GLTFLoader().loadAsync("/__m01d/buffer_stop/model.glb")
+  ).scene;
+  check(
+    !phys.world.intersectionWithShape(
+      V(40.02, 4.51, 82.3),
+      Q(),
+      new R.Cuboid(0.795, 1.25, 1.8),
+      R.QueryFilterFlags.EXCLUDE_SENSORS,
+    ),
+    "approach occupied",
+  );
+  const ground = [];
+  const temp = new Physics();
+  try {
+    temp.stream(origins.stop);
+    for (const z of [
+      -3.38, -3, -2.62, -2.18, -1.8, -1.42, -0.98, -0.6, -0.22, 0.22, 0.6, 0.98,
+      1.15,
+    ])
+      for (const x of [-0.73, 0, 0.73]) {
+        const ray = new R.Ray(
+          origins.stop.clone().add(V(x, 0.21, z)),
+          V(0, -1, 0),
+        );
+        const c = temp.world.castRay(
+          ray,
+          0.4,
+          true,
+          R.QueryFilterFlags.ONLY_FIXED,
+        );
+        check(c, "no ground under bench");
+        ground.push(Math.abs(c.timeOfImpact - 0.21));
+      }
+    check(Math.max(...ground) < 0.002, "poor ground fit");
+  } finally {
+    temp.world.free();
+  }
+  const iron = ironGeometry(visual);
+  const rows = [false, true].flatMap((compliant) =>
+    [false, true].map((swap) =>
+      coastToStop({
+        source,
+        visual,
+        iron,
+        shape,
+        origin: origins.stop,
+        scene,
+        solid: true,
+        continuous: true,
+        swap,
+        compliant,
+      }),
+    ),
+  );
+  check(before === snapshot(), "host modified");
+  return {
+    rapier: R.version(),
+    groundSamples: ground.length,
+    groundErrorM: Math.max(...ground),
+    rows,
+    hostUnchanged: true,
+  };
+}
