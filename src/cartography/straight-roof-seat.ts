@@ -2,12 +2,13 @@
 // ceiling facets; both consumers later use the same compiled triangle array.
 export const westStraightSeat={x:-122,z:-103.91,y:-4.89,a:2.506,h:.243,rimX:.074,rimZ:.55} as const;
 type Point=number[];
-export function insideWestSeat(x:number,z:number,pad=0){
- const s=westStraightSeat;
+type Seat={x:number;z:number;y:number;a:number;h:number;rimX:number;rimZ:number};
+export const densityStraightSeat:Seat={...westStraightSeat,z:-101,y:-4.99};
+export function insideWestSeat(x:number,z:number,pad=0,s:Seat=westStraightSeat){
  return Math.abs(x-s.x)<=s.a+pad&&Math.abs(z-s.z)<=s.h+pad;
 }
-export function splitWestSeat(pts:Point[]):Point[][]|null{
- const s=westStraightSeat, X=[s.x-s.a-s.rimX,s.x-s.a,s.x+s.a,s.x+s.a+s.rimX],
+export function splitWestSeat(pts:Point[],s:Seat=westStraightSeat):Point[][]|null{
+ const X=[s.x-s.a-s.rimX,s.x-s.a,s.x+s.a,s.x+s.a+s.rimX],
   Z=[s.z-s.h-s.rimZ,s.z-s.h,s.z+s.h,s.z+s.h+s.rimZ];
  const k=(i:number)=>pts.map(p=>p[i]), test=(axis:number,vals:number[])=>Math.min(...k(axis))<vals[3]&&Math.max(...k(axis))>vals[0];
  if(!test(0,X)||!test(2,Z))return null;
