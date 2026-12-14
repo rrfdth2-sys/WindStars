@@ -1,0 +1,55 @@
+{
+  "base": "130c77b5c15fe436d23c66b310a5f012e6eaf4e4",
+  "kind": "Chromium / WindStars Physics / Rapier; isolated straight only",
+  "fixture": "4139193b905bab113741bd562244b50f5cc57ed6a9ace20fb84ef012c3acee62",
+  "rawBefore": "f33092a88da8249dfd1b2261c9f3c82b6126ffa9c299191f24da531cd36e5669",
+  "rawAfter": "0c861ab9d6eb00b3b4539e8bd5b713330a0feab677dc5d9ef95b6d7ba2ddbd80",
+  "controller": "cfa3307f2beb904dc88215a95249bee7cb43420b",
+  "archive": "974052ba49b9142f526e1989e7965c32ccba35971f21de227054eeb3e44511b6",
+  "g07": "8775ef576ee05289e048b2911ca29ae877f0bdf86809c35fe24d15a4aae145cf",
+  "dt": 0.016666666666666666,
+  "handover": "A v3 zero-motion transition; G07 measured detents",
+  "note": "Same input pins, compare every tick and archived samples. Do not equate end-to-end WASM runs, generated modules with randomized staging comments or screenshots byte-for-byte.",
+  "nominal": {
+    "ticks": 849,
+    "maxDelta": {
+      "s": 0,
+      "sAfter": 0,
+      "speed": 0.00003877402339383829,
+      "vx": 2.980232238769531e-7,
+      "vz": 0.000038774029235355556,
+      "net": 0.00001430511474609375,
+      "angular": 0,
+      "engagement": 0,
+      "moveGrantM": 4.967053733595517e-9,
+      "targetSpeedMps": 1.5591583246710172e-8
+    },
+    "archivedSamples": 22,
+    "exactArchivedSamples": 22,
+    "station": 2.5839405059814453,
+    "speed": 0.00015697305269034805,
+    "phase": "returned"
+  },
+  "jammed": {
+    "ticks": 220,
+    "maxDelta": {
+      "s": 0,
+      "sAfter": 0,
+      "speed": 0,
+      "vx": 0,
+      "vz": 0,
+      "net": 0,
+      "angular": 0,
+      "engagement": 0,
+      "moveGrantM": 0,
+      "targetSpeedMps": 0
+    },
+    "archivedSamples": 17,
+    "exactArchivedSamples": 17,
+    "station": 3.972135543823242,
+    "speed": 0.00011001496132108405,
+    "phase": "outbound"
+  },
+  "status": "PASS_ISOLATED_BENCH_REGRESSION",
+  "rider": "NOT RUN"
+}
