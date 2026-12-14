@@ -1,0 +1,77 @@
+{
+  "schema": "windstars.m01.lab-contract.v1",
+  "status": "isolated-candidate",
+  "scope": {
+    "allow": [
+      "explicit dev-only sample",
+      "pure control and shape preflight",
+      "physical fixed-step lab"
+    ],
+    "deny": [
+      "authoritative map change",
+      "production storage migration",
+      "asset admission",
+      "Android release"
+    ]
+  },
+  "sourceArchive": {
+    "A": {
+      "name": "WindStars_M01_Transit_A.zip",
+      "sizeBytes": 32517,
+      "sha256": "974052ba49b9142f526e1989e7965c32ccba35971f21de227054eeb3e44511b6",
+      "originalTests": {
+        "method": "Node v24.24.0 node --test prototype/run.test.ts",
+        "pass": 23,
+        "fail": 0
+      },
+      "derivedPatchRef": "31f1cc81b8374fe8bd0afd27efdc300ce0434376"
+    },
+    "B": {
+      "name": "WindStars_M01_Transit_B.zip",
+      "sizeBytes": 21178,
+      "sha256": "e25b95b753dad2596d0c4ec61735f46e9ffff469d596b251cb7a14061adedf02",
+      "audit": "conditional static geometry, not real game",
+      "derivedAuditRef": "aa265036b07ea3b16e47ced982f67202d006e0df"
+    }
+  },
+  "meters": {
+    "axes": "Y-up, XZ horizontal, B source +Z direction; convert A world poses explicitly",
+    "cartEnvelope": {
+      "length": 2.4,
+      "width": 1.24,
+      "minimumLoadedHeight": 1.33,
+      "heightReference": "from declared vehicle bounding-box bottom; proof needs transformed full vehicle including wheels and cargo"
+    },
+    "rail": {
+      "insideGauge": 1,
+      "centreSpacing": 1.06,
+      "railheadAboveFoundation": 0.18,
+      "portDatum": "canonical join is railhead centerline; B foundation origin must be offset vertically by measured +0.18m before comparison; verify A pose datum instead of guessing"
+    },
+    "liftSingle": {
+      "clearRailLength": 4,
+      "clearWidth": 2.2,
+      "clearHeight": 2.8,
+      "heightReference": "above railhead; real min interior, not outside envelope"
+    },
+    "seams": {
+      "sampleCrossRails": [
+        "centerline",
+        "left rail center",
+        "right rail center"
+      ],
+      "groundSupport": "Separate mesh/collider support and appurtenance checks; do not accept no-gap points alone."
+    }
+  },
+  "arc": {
+    "position": "cumulative 3D metric distance on declared centerline, recorded with edge stableId and signed direction; not Euclidean chord and not XZ run",
+    "grade": "100*dy / horizontal XZ arc run",
+    "ownership": "preserve A stable IDs for routes/stops/switches/lifts and B stable IDs for authoring; explicit one-to-one mapping only after actual fit. Preserve existing IDs; no coordinate-derived IDs. Unknown IDs fail closed."
+  },
+  "gate": {
+    "control": "A policy authorizes route, turnout, interlock, target speed; no teleport or unvalidated output",
+    "physical": "P uses existing Rapier and fixed-step host; dynamic mass/inertia+force with rail constraint; actual velocity/distance/contacts back to A. Kinematic transform-following only spatial baseline, never propulsion evidence.",
+    "trainKit": "Author mirror CC0 v1.0 exact; inside gauge is 0.50 source units and centers are 0.60, cannot meet 1.00/1.06 via one uniform scale. Treat as candidate only; sample B/Rapier fixtures do not approve nor prove fit.",
+    "map": "Exploration first: gentle minecart trunk plus optional high/low walking loop. No existing bypass verified."
+  }
+}
