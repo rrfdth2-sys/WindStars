@@ -1,0 +1,3157 @@
+{
+  "schema": "windstars.rustic.joint/1",
+  "status": "PASS scoped only",
+  "base": "928ce5750be753d9886bc13ffe125608511c950004550ea55b5514970ea1b080",
+  "pair": "f236ca4a67662e64a5057cbcf65d262c5f536817cc6501b1ecb51dbb3f6b2cb0",
+  "contracts": "11fda473e3b0eda9737707e054c4493f2f414244295a943db9dd1760fcc8efb9",
+  "start": [
+    240,
+    21.502866119241368,
+    132,
+    "L0"
+  ],
+  "host": "WindStars F02 DEV B24 + A/C/D/E + B; Chromium WebGL software, keyboard & touch, fixed 60Hz (not display FPS)",
+  "scope": "S101 ground floors, parameterized S4. No bridge, mill, W11 dynamics, admission or release.",
+  "admission": "HOLD",
+  "android": "NOT RUN",
+  "cold": [
+    {
+      "tag": "cold cw-home",
+      "id": "cw-home",
+      "step": 0,
+      "xyz": [
+        305.1989,
+        19.2781,
+        93.1625
+      ],
+      "region": "windstars.base.network.creekwind",
+      "layer": "L0",
+      "grounded": true,
+      "inside": true,
+      "member": [
+        "cw-home"
+      ],
+      "rel": [
+        0.0066,
+        0.0121,
+        -1.5626
+      ],
+      "phase": 0,
+      "restoreMm": 12.075,
+      "errMm": 0.025,
+      "sameProgress": true,
+      "guard": true,
+      "exit": {
+        "tag": "post-restore exit cw-home",
+        "id": "cw-home",
+        "step": 132,
+        "xyz": [
+          301.7997,
+          19.2302,
+          93.8163
+        ],
+        "region": "windstars.base.network.creekwind",
+        "layer": "L0",
+        "grounded": true,
+        "inside": false,
+        "member": [],
+        "rel": [
+          -0.0002,
+          -0.0358,
+          1.8988
+        ],
+        "phase": 1,
+        "restoreMm": 13.961
+      },
+      "trace": {
+        "steps": 132,
+        "totalM": 3.504163341595509,
+        "air": 0,
+        "climb": 0,
+        "fly": 0,
+        "swim": 0,
+        "forced": 0,
+        "wet": 0,
+        "out": 0,
+        "crossings": 0,
+        "maxStep": 0.0909992514647266,
+        "maxHorizontal": 0.07673973498213847,
+        "maxChunks": 9,
+        "maxFloor": 0.13195056200027366,
+        "maxPlainFloor": 0.0142039704322805,
+        "maxStepSupportError": 0.015208292592164274,
+        "stepSamples": 13,
+        "risers": [
+          {
+            "id": "cw-home",
+            "first": 94,
+            "peakRay": 0.13195056200027366,
+            "peakSurface": 0.015208292592164274,
+            "last": 96
+          },
+          {
+            "id": "cw-home",
+            "first": 99,
+            "peakRay": 0.05611777782440086,
+            "peakSurface": 0.012188509072962206,
+            "last": 99
+          }
+        ],
+        "maxDoorMm": 0.014155240544491745,
+        "maxAngle": 5.16191365590357e-8,
+        "firstIssue": {
+          "step": 94,
+          "from": [
+            303.49853515625,
+            19.27785171508789,
+            93.49083709716797
+          ],
+          "to": [
+            303.4238586425781,
+            19.277950897216797,
+            93.50525665283203
+          ],
+          "delta": 0.07605599987397066,
+          "grounded": true,
+          "gap": 0.13195056200027366
+        }
+      }
+    },
+    {
+      "tag": "cold cw-loft",
+      "id": "cw-loft",
+      "step": 0,
+      "xyz": [
+        324.8974,
+        18.1571,
+        106.1525
+      ],
+      "region": "windstars.base.network.creekwind",
+      "layer": "L0",
+      "grounded": true,
+      "inside": true,
+      "member": [
+        "cw-loft"
+      ],
+      "rel": [
+        0.0019,
+        0.0121,
+        -1.5621
+      ],
+      "phase": 0,
+      "restoreMm": 12.073,
+      "errMm": 0.092,
+      "sameProgress": true,
+      "guard": true,
+      "exit": {
+        "tag": "post-restore exit cw-loft",
+        "id": "cw-loft",
+        "step": 132,
+        "xyz": [
+          321.4439,
+          17.99,
+          106.5284
+        ],
+        "region": "windstars.base.network.creekwind",
+        "layer": "L0",
+        "grounded": true,
+        "inside": false,
+        "member": [],
+        "rel": [
+          0.0148,
+          -0.155,
+          1.9118
+        ],
+        "phase": 1,
+        "restoreMm": 13.055
+      },
+      "trace": {
+        "steps": 132,
+        "totalM": 3.536369557121672,
+        "air": 0,
+        "climb": 0,
+        "fly": 0,
+        "swim": 0,
+        "forced": 0,
+        "wet": 0,
+        "out": 0,
+        "crossings": 0,
+        "maxStep": 0.09529340052609475,
+        "maxHorizontal": 0.07678447691283652,
+        "maxChunks": 9,
+        "maxFloor": 0.1321129846572866,
+        "maxPlainFloor": 0.015159254074095685,
+        "maxStepSupportError": 0.02084329679199537,
+        "stepSamples": 13,
+        "risers": [
+          {
+            "id": "cw-loft",
+            "first": 94,
+            "peakRay": 0.1321129846572866,
+            "peakSurface": 0.014133866845440601,
+            "last": 96
+          },
+          {
+            "id": "cw-loft",
+            "first": 100,
+            "peakRay": 0.1079425859451284,
+            "peakSurface": 0.02084329679199537,
+            "last": 101
+          }
+        ],
+        "maxDoorMm": 0.015172365969019289,
+        "maxAngle": 7.300048299977715e-8,
+        "firstIssue": {
+          "step": 94,
+          "from": [
+            323.175537109375,
+            18.156979217529297,
+            106.33544921875
+          ],
+          "to": [
+            323.09991455078125,
+            18.157112731933594,
+            106.3434829711914
+          ],
+          "delta": 0.07604821084451038,
+          "grounded": true,
+          "gap": 0.1321129846572866
+        }
+      }
+    }
+  ],
+  "stops": [
+    {
+      "tag": "old B24 start",
+      "step": 0,
+      "xyz": [
+        239.9995,
+        21.5228,
+        131.9995
+      ],
+      "region": "windstars.base.site.meadow",
+      "layer": "L0",
+      "grounded": true,
+      "inside": false,
+      "member": [],
+      "restoreMm": 20.042
+    },
+    {
+      "tag": "new shore",
+      "step": 205,
+      "xyz": [
+        250.9824,
+        23.8251,
+        131.975
+      ],
+      "region": "windstars.base.network.creekwind",
+      "layer": "L0",
+      "grounded": true,
+      "inside": false,
+      "member": [],
+      "restoreMm": 18.637
+    },
+    {
+      "tag": "west junction",
+      "step": 929,
+      "xyz": [
+        295.8969,
+        20.6552,
+        113.0474
+      ],
+      "region": "windstars.base.network.creekwind",
+      "layer": "L0",
+      "grounded": true,
+      "inside": false,
+      "member": [],
+      "restoreMm": 16.434
+    },
+    {
+      "tag": "cw-home lane",
+      "id": "cw-home",
+      "step": 1244,
+      "xyz": [
+        299.808,
+        19.4741,
+        94.1703
+      ],
+      "region": "windstars.base.network.creekwind",
+      "layer": "L0",
+      "grounded": true,
+      "inside": false,
+      "member": [],
+      "rel": [
+        -0.0327,
+        0.2081,
+        3.9215
+      ],
+      "phase": 0,
+      "restoreMm": 15.219
+    },
+    {
+      "tag": "cw-home outside",
+      "id": "cw-home",
+      "step": 1322,
+      "xyz": [
+        301.1117,
+        19.3058,
+        93.9549
+      ],
+      "region": "windstars.base.network.creekwind",
+      "layer": "L0",
+      "grounded": true,
+      "inside": false,
+      "member": [],
+      "rel": [
+        0.0047,
+        0.0398,
+        2.6007
+      ],
+      "phase": 0,
+      "restoreMm": 13.868
+    },
+    {
+      "tag": "cw-home approach",
+      "id": "cw-home",
+      "step": 1416,
+      "xyz": [
+        302.6823,
+        19.1472,
+        93.6502
+      ],
+      "region": "windstars.base.network.creekwind",
+      "layer": "L0",
+      "grounded": true,
+      "inside": false,
+      "member": [],
+      "rel": [
+        0.0052,
+        -0.1188,
+        1.0008
+      ],
+      "prompt": "开门",
+      "phase": 0,
+      "restoreMm": 13.352
+    },
+    {
+      "tag": "cw-home touch open",
+      "id": "cw-home",
+      "step": 1456,
+      "xyz": [
+        302.6921,
+        19.1463,
+        93.647
+      ],
+      "region": "windstars.base.network.creekwind",
+      "layer": "L0",
+      "grounded": true,
+      "inside": false,
+      "member": [],
+      "rel": [
+        0.0039,
+        -0.1197,
+        0.9906
+      ],
+      "prompt": "关门",
+      "phase": 1,
+      "restoreMm": 13.353
+    },
+    {
+      "tag": "cw-home room",
+      "id": "cw-home",
+      "step": 1546,
+      "xyz": [
+        305.7438,
+        19.2781,
+        93.0572
+      ],
+      "region": "windstars.base.network.creekwind",
+      "layer": "L0",
+      "grounded": true,
+      "inside": true,
+      "member": [
+        "cw-home"
+      ],
+      "rel": [
+        0.0073,
+        0.0121,
+        -2.1176
+      ],
+      "phase": 1,
+      "restoreMm": 12.05
+    },
+    {
+      "tag": "cw-home touch close",
+      "id": "cw-home",
+      "step": 1640,
+      "xyz": [
+        305.1989,
+        19.2781,
+        93.1625
+      ],
+      "region": "windstars.base.network.creekwind",
+      "layer": "L0",
+      "grounded": true,
+      "inside": true,
+      "member": [
+        "cw-home"
+      ],
+      "rel": [
+        0.0066,
+        0.0121,
+        -1.5626
+      ],
+      "phase": 0,
+      "restoreMm": 12.1
+    },
+    {
+      "tag": "cw-home inside closed",
+      "id": "cw-home",
+      "step": 1640,
+      "xyz": [
+        305.1989,
+        19.2781,
+        93.1625
+      ],
+      "region": "windstars.base.network.creekwind",
+      "layer": "L0",
+      "grounded": true,
+      "inside": true,
+      "member": [
+        "cw-home"
+      ],
+      "rel": [
+        0.0066,
+        0.0121,
+        -1.5626
+      ],
+      "phase": 0,
+      "restoreMm": 12.1
+    },
+    {
+      "tag": "cw-home sweep blocked",
+      "id": "cw-home",
+      "step": 1687,
+      "xyz": [
+        304.6797,
+        19.2779,
+        93.2626
+      ],
+      "region": "windstars.base.network.creekwind",
+      "layer": "L0",
+      "grounded": true,
+      "inside": true,
+      "member": [
+        "cw-home"
+      ],
+      "rel": [
+        0.0059,
+        0.0119,
+        -1.0339
+      ],
+      "prompt": "退后开门",
+      "phase": 0,
+      "restoreMm": 11.934
+    },
+    {
+      "tag": "cw-home sweep rejected",
+      "id": "cw-home",
+      "step": 1721,
+      "xyz": [
+        304.6796,
+        19.2781,
+        93.2627
+      ],
+      "region": "windstars.base.network.creekwind",
+      "layer": "L0",
+      "grounded": true,
+      "inside": true,
+      "member": [
+        "cw-home"
+      ],
+      "rel": [
+        0.0059,
+        0.0121,
+        -1.0337
+      ],
+      "prompt": "退后开门",
+      "phase": 0,
+      "restoreMm": 12.1
+    },
+    {
+      "tag": "cw-home clear of sweep",
+      "id": "cw-home",
+      "step": 1754,
+      "xyz": [
+        304.8696,
+        19.2779,
+        93.226
+      ],
+      "region": "windstars.base.network.creekwind",
+      "layer": "L0",
+      "grounded": true,
+      "inside": true,
+      "member": [
+        "cw-home"
+      ],
+      "rel": [
+        0.0062,
+        0.0119,
+        -1.2272
+      ],
+      "prompt": "开门",
+      "phase": 0,
+      "restoreMm": 11.924
+    },
+    {
+      "tag": "cw-home touch open",
+      "id": "cw-home",
+      "step": 1794,
+      "xyz": [
+        304.8698,
+        19.278,
+        93.226
+      ],
+      "region": "windstars.base.network.creekwind",
+      "layer": "L0",
+      "grounded": true,
+      "inside": true,
+      "member": [
+        "cw-home"
+      ],
+      "rel": [
+        0.0062,
+        0.012,
+        -1.2274
+      ],
+      "prompt": "关门",
+      "phase": 1,
+      "restoreMm": 11.963
+    },
+    {
+      "tag": "cw-home touch close",
+      "id": "cw-home",
+      "step": 1898,
+      "xyz": [
+        302.6769,
+        19.1476,
+        93.6482
+      ],
+      "region": "windstars.base.network.creekwind",
+      "layer": "L0",
+      "grounded": true,
+      "inside": false,
+      "member": [],
+      "rel": [
+        0.0022,
+        -0.1184,
+        1.0057
+      ],
+      "prompt": "开门",
+      "phase": 0,
+      "restoreMm": 13.316
+    },
+    {
+      "tag": "cw-home left",
+      "id": "cw-home",
+      "step": 1987,
+      "xyz": [
+        301.1214,
+        19.3044,
+        93.9428
+      ],
+      "region": "windstars.base.network.creekwind",
+      "layer": "L0",
+      "grounded": true,
+      "inside": false,
+      "member": [],
+      "rel": [
+        -0.0054,
+        0.0384,
+        2.5889
+      ],
+      "phase": 0,
+      "restoreMm": 13.942
+    },
+    {
+      "tag": "cw-home rejoined",
+      "id": "cw-home",
+      "step": 2034,
+      "xyz": [
+        299.7643,
+        19.484,
+        94.253
+      ],
+      "region": "windstars.base.network.creekwind",
+      "layer": "L0",
+      "grounded": true,
+      "inside": false,
+      "member": [],
+      "rel": [
+        0.0401,
+        0.218,
+        3.9802
+      ],
+      "phase": 0,
+      "restoreMm": 15.281
+    },
+    {
+      "tag": "back to junction",
+      "step": 2328,
+      "xyz": [
+        296,
+        20.6451,
+        112.865
+      ],
+      "region": "windstars.base.network.creekwind",
+      "layer": "L0",
+      "grounded": true,
+      "inside": false,
+      "member": [],
+      "restoreMm": 16.405
+    },
+    {
+      "tag": "main to loop",
+      "step": 2715,
+      "xyz": [
+        314.9042,
+        19.1027,
+        93.9468
+      ],
+      "region": "windstars.base.network.creekwind",
+      "layer": "L0",
+      "grounded": true,
+      "inside": false,
+      "member": [],
+      "restoreMm": 13.381
+    },
+    {
+      "tag": "cw-loft lane",
+      "id": "cw-loft",
+      "step": 2972,
+      "xyz": [
+        319.0909,
+        18.0672,
+        108.3768
+      ],
+      "region": "windstars.base.network.creekwind",
+      "layer": "L0",
+      "grounded": true,
+      "inside": false,
+      "member": [],
+      "rel": [
+        1.6071,
+        -0.0778,
+        4.4452
+      ],
+      "phase": 0,
+      "restoreMm": 13.299
+    },
+    {
+      "tag": "cw-loft outside",
+      "id": "cw-loft",
+      "step": 3095,
+      "xyz": [
+        320.7584,
+        18.0238,
+        106.5842
+      ],
+      "region": "windstars.base.network.creekwind",
+      "layer": "L0",
+      "grounded": true,
+      "inside": false,
+      "member": [],
+      "rel": [
+        -0.0014,
+        -0.1212,
+        2.5994
+      ],
+      "phase": 0,
+      "restoreMm": 13.353
+    },
+    {
+      "tag": "cw-loft approach",
+      "id": "cw-loft",
+      "step": 3189,
+      "xyz": [
+        322.349,
+        17.9517,
+        106.4292
+      ],
+      "region": "windstars.base.network.creekwind",
+      "layer": "L0",
+      "grounded": true,
+      "inside": false,
+      "member": [],
+      "rel": [
+        0.0107,
+        -0.1933,
+        1.0014
+      ],
+      "prompt": "开门",
+      "phase": 0,
+      "restoreMm": 13.136
+    },
+    {
+      "tag": "cw-loft touch open",
+      "id": "cw-loft",
+      "step": 3229,
+      "xyz": [
+        322.3539,
+        17.9511,
+        106.437
+      ],
+      "region": "windstars.base.network.creekwind",
+      "layer": "L0",
+      "grounded": true,
+      "inside": false,
+      "member": [],
+      "rel": [
+        0.0189,
+        -0.1939,
+        0.9973
+      ],
+      "prompt": "关门",
+      "phase": 1,
+      "restoreMm": 13.235
+    },
+    {
+      "tag": "cw-loft room",
+      "id": "cw-loft",
+      "step": 3312,
+      "xyz": [
+        325.4496,
+        18.157,
+        106.094
+      ],
+      "region": "windstars.base.network.creekwind",
+      "layer": "L0",
+      "grounded": true,
+      "inside": true,
+      "member": [
+        "cw-loft"
+      ],
+      "rel": [
+        0.0014,
+        0.012,
+        -2.1173
+      ],
+      "phase": 1,
+      "restoreMm": 11.955
+    },
+    {
+      "tag": "cw-loft touch close",
+      "id": "cw-loft",
+      "step": 3400,
+      "xyz": [
+        324.8974,
+        18.157,
+        106.1525
+      ],
+      "region": "windstars.base.network.creekwind",
+      "layer": "L0",
+      "grounded": true,
+      "inside": true,
+      "member": [
+        "cw-loft"
+      ],
+      "rel": [
+        0.0019,
+        0.012,
+        -1.5621
+      ],
+      "phase": 0,
+      "restoreMm": 11.982
+    },
+    {
+      "tag": "cw-loft inside closed",
+      "id": "cw-loft",
+      "step": 3400,
+      "xyz": [
+        324.8974,
+        18.157,
+        106.1525
+      ],
+      "region": "windstars.base.network.creekwind",
+      "layer": "L0",
+      "grounded": true,
+      "inside": true,
+      "member": [
+        "cw-loft"
+      ],
+      "rel": [
+        0.0019,
+        0.012,
+        -1.5621
+      ],
+      "phase": 0,
+      "restoreMm": 11.982
+    },
+    {
+      "tag": "cw-loft sweep blocked",
+      "id": "cw-loft",
+      "step": 3447,
+      "xyz": [
+        324.3716,
+        18.157,
+        106.2083
+      ],
+      "region": "windstars.base.network.creekwind",
+      "layer": "L0",
+      "grounded": true,
+      "inside": true,
+      "member": [
+        "cw-loft"
+      ],
+      "rel": [
+        0.0024,
+        0.012,
+        -1.0333
+      ],
+      "prompt": "退后开门",
+      "phase": 0,
+      "restoreMm": 12.014
+    },
+    {
+      "tag": "cw-loft sweep rejected",
+      "id": "cw-loft",
+      "step": 3481,
+      "xyz": [
+        324.3714,
+        18.1568,
+        106.2084
+      ],
+      "region": "windstars.base.network.creekwind",
+      "layer": "L0",
+      "grounded": true,
+      "inside": true,
+      "member": [
+        "cw-loft"
+      ],
+      "rel": [
+        0.0025,
+        0.0118,
+        -1.0331
+      ],
+      "prompt": "退后开门",
+      "phase": 0,
+      "restoreMm": 11.846
+    },
+    {
+      "tag": "cw-loft clear of sweep",
+      "id": "cw-loft",
+      "step": 3514,
+      "xyz": [
+        324.5638,
+        18.1568,
+        106.188
+      ],
+      "region": "windstars.base.network.creekwind",
+      "layer": "L0",
+      "grounded": true,
+      "inside": true,
+      "member": [
+        "cw-loft"
+      ],
+      "rel": [
+        0.0023,
+        0.0118,
+        -1.2265
+      ],
+      "prompt": "开门",
+      "phase": 0,
+      "restoreMm": 11.839
+    },
+    {
+      "tag": "cw-loft touch open",
+      "id": "cw-loft",
+      "step": 3554,
+      "xyz": [
+        324.564,
+        18.1571,
+        106.1879
+      ],
+      "region": "windstars.base.network.creekwind",
+      "layer": "L0",
+      "grounded": true,
+      "inside": true,
+      "member": [
+        "cw-loft"
+      ],
+      "rel": [
+        0.0023,
+        0.0121,
+        -1.2267
+      ],
+      "prompt": "关门",
+      "phase": 1,
+      "restoreMm": 12.058
+    },
+    {
+      "tag": "cw-loft touch close",
+      "id": "cw-loft",
+      "step": 3657,
+      "xyz": [
+        322.3362,
+        17.9522,
+        106.4301
+      ],
+      "region": "windstars.base.network.creekwind",
+      "layer": "L0",
+      "grounded": true,
+      "inside": false,
+      "member": [],
+      "rel": [
+        0.0103,
+        -0.1928,
+        1.0141
+      ],
+      "prompt": "开门",
+      "phase": 0,
+      "restoreMm": 13.235
+    },
+    {
+      "tag": "cw-loft left",
+      "id": "cw-loft",
+      "step": 3746,
+      "xyz": [
+        320.7625,
+        18.0239,
+        106.5794
+      ],
+      "region": "windstars.base.network.creekwind",
+      "layer": "L0",
+      "grounded": true,
+      "inside": false,
+      "member": [],
+      "rel": [
+        -0.0058,
+        -0.1211,
+        2.5949
+      ],
+      "phase": 0,
+      "restoreMm": 13.357
+    },
+    {
+      "tag": "cw-loft rejoined",
+      "id": "cw-loft",
+      "step": 3802,
+      "xyz": [
+        319.2069,
+        18.0637,
+        108.157
+      ],
+      "region": "windstars.base.network.creekwind",
+      "layer": "L0",
+      "grounded": true,
+      "inside": false,
+      "member": [],
+      "rel": [
+        1.4006,
+        -0.0813,
+        4.3068
+      ],
+      "phase": 0,
+      "restoreMm": 13.235
+    },
+    {
+      "tag": "loop to main",
+      "step": 4037,
+      "xyz": [
+        314.9735,
+        19.0971,
+        94.0316
+      ],
+      "region": "windstars.base.network.creekwind",
+      "layer": "L0",
+      "grounded": true,
+      "inside": false,
+      "member": [],
+      "restoreMm": 13.091
+    },
+    {
+      "tag": "back to seam",
+      "step": 5125,
+      "xyz": [
+        251.0827,
+        23.848,
+        132.0871
+      ],
+      "region": "windstars.base.network.creekwind",
+      "layer": "L0",
+      "grounded": true,
+      "inside": false,
+      "member": [],
+      "restoreMm": 18.454
+    },
+    {
+      "tag": "B24 returned",
+      "step": 5324,
+      "xyz": [
+        239.9465,
+        21.5199,
+        132.0811
+      ],
+      "region": "windstars.base.site.meadow",
+      "layer": "L0",
+      "grounded": true,
+      "inside": false,
+      "member": [],
+      "restoreMm": 19.76
+    }
+  ],
+  "shots": {
+    "cw-home-facade": {
+      "sha256": "01f1ecb9941f569e3d4312c3864bbd73c3be6458df8d77cda1f3c60cf99966da",
+      "calls": 56,
+      "tris": 268649,
+      "frame": 2,
+      "vegetation": [
+        {
+          "layer": "undergrowth",
+          "key": "18,5",
+          "generated": 22,
+          "removed": 0,
+          "kept": 22,
+          "before": 865,
+          "after": 865
+        },
+        {
+          "layer": "undergrowth",
+          "key": "18,6",
+          "generated": 22,
+          "removed": 0,
+          "kept": 22,
+          "before": 1180,
+          "after": 1180
+        },
+        {
+          "layer": "undergrowth",
+          "key": "19,5",
+          "generated": 30,
+          "removed": 4,
+          "kept": 26,
+          "before": 1530,
+          "after": 1430
+        },
+        {
+          "layer": "undergrowth",
+          "key": "19,6",
+          "generated": 22,
+          "removed": 0,
+          "kept": 22,
+          "before": 1410,
+          "after": 1410
+        },
+        {
+          "layer": "meadow",
+          "key": "30,8",
+          "generated": 1269,
+          "removed": 8,
+          "kept": 1261,
+          "before": 16614,
+          "after": 16497
+        },
+        {
+          "layer": "meadow",
+          "key": "30,9",
+          "generated": 1185,
+          "removed": 503,
+          "kept": 682,
+          "before": 16089,
+          "after": 8919
+        }
+      ]
+    },
+    "cw-home-room": {
+      "sha256": "99de05c510c747bba9d03a812c4884706fe7aeb6d32d559fc37bad97aafad602",
+      "calls": 48,
+      "tris": 235334,
+      "frame": 34,
+      "vegetation": [
+        {
+          "layer": "undergrowth",
+          "key": "18,5",
+          "generated": 22,
+          "removed": 0,
+          "kept": 22,
+          "before": 865,
+          "after": 865
+        },
+        {
+          "layer": "undergrowth",
+          "key": "18,6",
+          "generated": 22,
+          "removed": 0,
+          "kept": 22,
+          "before": 1180,
+          "after": 1180
+        },
+        {
+          "layer": "undergrowth",
+          "key": "19,5",
+          "generated": 30,
+          "removed": 4,
+          "kept": 26,
+          "before": 1530,
+          "after": 1430
+        },
+        {
+          "layer": "undergrowth",
+          "key": "19,6",
+          "generated": 22,
+          "removed": 0,
+          "kept": 22,
+          "before": 1410,
+          "after": 1410
+        },
+        {
+          "layer": "meadow",
+          "key": "30,8",
+          "generated": 1269,
+          "removed": 8,
+          "kept": 1261,
+          "before": 16614,
+          "after": 16497
+        },
+        {
+          "layer": "meadow",
+          "key": "30,9",
+          "generated": 1185,
+          "removed": 503,
+          "kept": 682,
+          "before": 16089,
+          "after": 8919
+        }
+      ]
+    },
+    "cw-loft-facade": {
+      "sha256": "d5455f42909f61ef5712cba58ac2c5a3b9bb07eb771c98fd82b0e0e7a96a4771",
+      "calls": 41,
+      "tris": 235822,
+      "frame": 59,
+      "vegetation": [
+        {
+          "layer": "undergrowth",
+          "key": "20,6",
+          "generated": 42,
+          "removed": 7,
+          "kept": 35,
+          "before": 2445,
+          "after": 1915
+        },
+        {
+          "layer": "meadow",
+          "key": "32,10",
+          "generated": 1440,
+          "removed": 560,
+          "kept": 880,
+          "before": 19611,
+          "after": 11967
+        },
+        {
+          "layer": "meadow",
+          "key": "32,11",
+          "generated": 768,
+          "removed": 14,
+          "kept": 754,
+          "before": 10350,
+          "after": 10161
+        }
+      ]
+    },
+    "cw-loft-room": {
+      "sha256": "322a2c178ef27c5f6c0d933b1670d12002e95562a9c7da051375fff98c042149",
+      "calls": 33,
+      "tris": 225558,
+      "frame": 89,
+      "vegetation": [
+        {
+          "layer": "undergrowth",
+          "key": "20,6",
+          "generated": 42,
+          "removed": 7,
+          "kept": 35,
+          "before": 2445,
+          "after": 1915
+        },
+        {
+          "layer": "meadow",
+          "key": "32,10",
+          "generated": 1440,
+          "removed": 560,
+          "kept": 880,
+          "before": 19611,
+          "after": 11967
+        },
+        {
+          "layer": "meadow",
+          "key": "32,11",
+          "generated": 768,
+          "removed": 14,
+          "kept": 754,
+          "before": 10350,
+          "after": 10161
+        }
+      ]
+    }
+  },
+  "negative": [
+    "wrong base",
+    "changed road",
+    "duplicate trial"
+  ],
+  "chromium": "158.0.8127.0",
+  "assets": [
+    "ws_v01b_cottage_loft_s101_col.glb",
+    "ws_v01b_cottage_loft_s101_lod0.glb",
+    "ws_v01b_cottage_single_s101_col.glb",
+    "ws_v01b_cottage_single_s101_lod0.glb"
+  ],
+  "homes": [
+    {
+      "key": "cw-loft/door_0_front",
+      "id": "cw-loft",
+      "fit": {
+        "samples": 693,
+        "minEmbed": 0.515,
+        "minFreeboard": 0.023,
+        "frontRise": 0.093
+      },
+      "finish": {
+        "sides": [
+          {
+            "plane": "x",
+            "at": -3.2,
+            "first": -2.700000047683716,
+            "last": 2.700000047683716,
+            "top": 3.85,
+            "y": 3.690000057220459,
+            "panels": 5,
+            "ends": 2
+          },
+          {
+            "plane": "x",
+            "at": 3.2,
+            "first": -2.700000047683716,
+            "last": 2.700000047683716,
+            "top": 3.85,
+            "y": 3.690000057220459,
+            "panels": 5,
+            "ends": 2
+          },
+          {
+            "plane": "z",
+            "at": -2.7,
+            "first": -3.200000047683716,
+            "last": 3.200000047683716,
+            "top": 3.85,
+            "y": 3.690000057220459,
+            "panels": 3,
+            "ends": 2
+          },
+          {
+            "plane": "z",
+            "at": 2.7,
+            "first": -3.200000047683716,
+            "last": 3.200000047683716,
+            "top": 3.85,
+            "y": 3.690000057220459,
+            "panels": 5,
+            "ends": 2
+          }
+        ],
+        "trimmedVertices": 36,
+        "removedTriangles": 16,
+        "envelopeUnchanged": true
+      },
+      "entry": [
+        323.3437314041666,
+        18.145,
+        106.31389713104433
+      ],
+      "outer": [
+        320.7579744762091,
+        18.145,
+        106.58567113554022
+      ],
+      "colliders": 38,
+      "tris": 1488
+    },
+    {
+      "key": "cw-home/door_0_front",
+      "id": "cw-home",
+      "fit": {
+        "samples": 593,
+        "minEmbed": 0.615,
+        "minFreeboard": 0.032,
+        "frontRise": 0.033
+      },
+      "finish": {
+        "sides": [
+          {
+            "plane": "x",
+            "at": -3,
+            "first": -2.5,
+            "last": 2.5,
+            "top": 3,
+            "y": 2.8400001525878906,
+            "panels": 5,
+            "ends": 2
+          },
+          {
+            "plane": "x",
+            "at": 3,
+            "first": -2.5,
+            "last": 2.5,
+            "top": 3,
+            "y": 2.8400001525878906,
+            "panels": 5,
+            "ends": 2
+          },
+          {
+            "plane": "z",
+            "at": -2.5,
+            "first": -3,
+            "last": 3,
+            "top": 3,
+            "y": 2.8400001525878906,
+            "panels": 1,
+            "ends": 2
+          },
+          {
+            "plane": "z",
+            "at": 2.5,
+            "first": -3,
+            "last": 3,
+            "top": 3,
+            "y": 2.8400001525878906,
+            "panels": 7,
+            "ends": 2
+          }
+        ],
+        "trimmedVertices": 36,
+        "removedTriangles": 16,
+        "envelopeUnchanged": true
+      },
+      "entry": [
+        303.6637273033946,
+        19.266000000000002,
+        93.45412540899618
+      ],
+      "outer": [
+        301.1114966264306,
+        19.266000000000002,
+        93.9502287969752
+      ],
+      "colliders": 38,
+      "tris": 1248
+    }
+  ],
+  "stationCount": 7,
+  "water": "3a37adbc1c5fb8f541c60d0d9693de41be69aa9d38c7288f0c86168db33200cd",
+  "trace": {
+    "steps": 5324,
+    "totalM": 276.56105162407204,
+    "air": 0,
+    "climb": 0,
+    "fly": 0,
+    "swim": 0,
+    "forced": 0,
+    "wet": 0,
+    "out": 0,
+    "crossings": 2,
+    "maxStep": 0.09640358535929645,
+    "maxHorizontal": 0.0770323100419693,
+    "maxChunks": 9,
+    "maxFloor": 0.1352521824836721,
+    "maxPlainFloor": 0.02160072803497215,
+    "maxStepSupportError": 0.018746444357511105,
+    "stepSamples": 70,
+    "risers": [
+      {
+        "id": "cw-home",
+        "first": 1470,
+        "peakRay": 0.059134964942931134,
+        "peakSurface": 0.016168932067562702,
+        "last": 1471
+      },
+      {
+        "id": "cw-home",
+        "first": 1475,
+        "peakRay": 0.1352521824836721,
+        "peakSurface": 0.018746444357511105,
+        "last": 1478
+      },
+      {
+        "id": "cw-home",
+        "first": 1824,
+        "peakRay": 0.13209742784500023,
+        "peakSurface": 0.015002333303473891,
+        "last": 1826
+      },
+      {
+        "id": "cw-home",
+        "first": 1829,
+        "peakRay": 0.05648118734359642,
+        "peakSurface": 0.012346364564494339,
+        "last": 1829
+      },
+      {
+        "id": "cw-loft",
+        "first": 3242,
+        "peakRay": 0.1096786904335012,
+        "peakSurface": 0.016383781529480723,
+        "last": 3244
+      },
+      {
+        "id": "cw-loft",
+        "first": 3248,
+        "peakRay": 0.13495874881744285,
+        "peakSurface": 0.018345491798172797,
+        "last": 3251
+      },
+      {
+        "id": "cw-loft",
+        "first": 3584,
+        "peakRay": 0.13200235843658348,
+        "peakSurface": 0.013778208740951814,
+        "last": 3586
+      },
+      {
+        "id": "cw-loft",
+        "first": 3590,
+        "peakRay": 0.09959197521209617,
+        "peakSurface": 0.012116139541617832,
+        "last": 3591
+      }
+    ],
+    "maxDoorMm": 0.015172365969019289,
+    "maxAngle": 7.300048299977715e-8,
+    "firstIssue": {
+      "step": 1470,
+      "from": [
+        302.9447021484375,
+        19.13830436706543,
+        93.59795379638672
+      ],
+      "to": [
+        302.995361328125,
+        19.156094207763672,
+        93.58818054199219
+      ],
+      "delta": 0.05457423769636614,
+      "grounded": true,
+      "gap": 0.05064285278320213
+    }
+  },
+  "passage": [
+    {
+      "id": "cw-home",
+      "direction": "in",
+      "hz": 30,
+      "table": "simStep,renderFrame,relativeZ,avatarInside,boomM,cameraStepM,angleDeg,leafDistanceM,leafContainsLens,nearClips,centralHit,grounded,avatarLayer",
+      "rows": [
+        [
+          1462,
+          4,
+          0.989129,
+          0,
+          6.25,
+          0,
+          0,
+          7.209729,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          1464,
+          5,
+          0.952415,
+          0,
+          6.25,
+          0.016618,
+          0,
+          7.193198,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          1466,
+          6,
+          0.879838,
+          0,
+          6.25,
+          0.05877,
+          0,
+          7.134694,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          1468,
+          7,
+          0.782242,
+          0,
+          6.25,
+          0.088165,
+          0,
+          7.046949,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          1470,
+          8,
+          0.681665,
+          0,
+          6.25,
+          0.100812,
+          0,
+          6.946835,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          1472,
+          9,
+          0.555722,
+          0,
+          6.25,
+          0.116339,
+          0,
+          6.832615,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          1474,
+          10,
+          0.420549,
+          0,
+          6.25,
+          0.131978,
+          0,
+          6.700933,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          1476,
+          11,
+          0.338818,
+          0,
+          6.25,
+          0.117057,
+          0,
+          6.603386,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          1478,
+          12,
+          0.208621,
+          0,
+          6.25,
+          0.121642,
+          0,
+          6.494657,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          1480,
+          13,
+          0.06086,
+          0,
+          6.25,
+          0.145296,
+          0,
+          6.349845,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          1482,
+          14,
+          -0.088804,
+          0,
+          6.25,
+          0.148916,
+          0,
+          6.201332,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          1484,
+          15,
+          -0.239827,
+          1,
+          2.82,
+          3.579563,
+          0,
+          2.657904,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          1486,
+          16,
+          -0.391751,
+          1,
+          2.82,
+          0.151576,
+          0,
+          2.508251,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          1488,
+          17,
+          -0.544304,
+          1,
+          2.82,
+          0.152311,
+          0,
+          2.358115,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          1490,
+          18,
+          -0.697318,
+          1,
+          2.82,
+          0.152828,
+          0,
+          2.207773,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          1492,
+          19,
+          -0.850615,
+          1,
+          2.82,
+          0.15319,
+          0,
+          2.057439,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          1494,
+          20,
+          -1.004126,
+          1,
+          2.82,
+          0.153431,
+          0,
+          1.907327,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          1496,
+          21,
+          -1.157784,
+          1,
+          2.82,
+          0.153611,
+          0,
+          1.757616,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          1498,
+          22,
+          -1.311546,
+          1,
+          2.82,
+          0.153701,
+          0,
+          1.608559,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          1500,
+          23,
+          -1.465398,
+          1,
+          2.732049,
+          0.241423,
+          0,
+          1.376696,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          1502,
+          24,
+          -1.619317,
+          1,
+          2.429978,
+          0.45531,
+          0.000002,
+          0.952934,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          1504,
+          25,
+          -1.773234,
+          1,
+          2.000898,
+          0.58223,
+          0.000002,
+          0.496413,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          1506,
+          26,
+          -1.882424,
+          1,
+          1.682745,
+          0.45142,
+          0.000002,
+          0.409999,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          1508,
+          27,
+          -1.950926,
+          1,
+          1.498524,
+          0.267795,
+          0,
+          0.410328,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          1510,
+          28,
+          -2.033635,
+          1,
+          1.307509,
+          0.261062,
+          0,
+          0.410634,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          1512,
+          29,
+          -2.096947,
+          1,
+          1.192947,
+          0.191863,
+          0,
+          0.410868,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          1514,
+          30,
+          -2.136639,
+          1,
+          1.137978,
+          0.103483,
+          0,
+          0.421403,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          1516,
+          31,
+          -2.161534,
+          1,
+          1.110822,
+          0.057568,
+          0,
+          0.437774,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          1518,
+          32,
+          -2.177134,
+          1,
+          1.096843,
+          0.033062,
+          0,
+          0.450241,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          1520,
+          33,
+          -2.186926,
+          1,
+          1.089279,
+          0.019535,
+          0.000002,
+          0.458577,
+          0,
+          0,
+          0,
+          1,
+          0
+        ]
+      ],
+      "transitions": 1,
+      "maxMoveM": 3.5795625360343513,
+      "maxBoomChangeM": 3.4300000000000264,
+      "maxAngleDeg": 0.0000017075472925031877,
+      "minDoorGapM": 0.40999892378938096,
+      "intersections": 0,
+      "nearHits": 0,
+      "centralHits": 0,
+      "peakDegPerSec": 0.00005122641877509563,
+      "ended": -2.1869256663181798,
+      "simulatedSeconds": 0.9666666666666667
+    },
+    {
+      "id": "cw-home",
+      "direction": "out",
+      "hz": 30,
+      "table": "simStep,renderFrame,relativeZ,avatarInside,boomM,cameraStepM,angleDeg,leafDistanceM,leafContainsLens,nearClips,centralHit,grounded,avatarLayer",
+      "rows": [
+        [
+          1800,
+          37,
+          -1.227419,
+          1,
+          2.82,
+          0,
+          0,
+          1.625952,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          1802,
+          38,
+          -1.190897,
+          1,
+          2.82,
+          0.016205,
+          0,
+          1.641639,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          1804,
+          39,
+          -1.118292,
+          1,
+          2.82,
+          0.058494,
+          0,
+          1.698346,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          1806,
+          40,
+          -1.020696,
+          1,
+          2.82,
+          0.087837,
+          0,
+          1.783712,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          1808,
+          41,
+          -0.905787,
+          1,
+          2.82,
+          0.108147,
+          0,
+          1.889132,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          1810,
+          42,
+          -0.778882,
+          1,
+          2.82,
+          0.122227,
+          0,
+          2.008622,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          1812,
+          43,
+          -0.643645,
+          1,
+          2.82,
+          0.131977,
+          0,
+          2.137996,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          1814,
+          44,
+          -0.502664,
+          1,
+          2.82,
+          0.138738,
+          0,
+          2.274315,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          1816,
+          45,
+          -0.357669,
+          1,
+          2.82,
+          0.143415,
+          0,
+          2.415519,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          1818,
+          46,
+          -0.209908,
+          1,
+          2.82,
+          0.146691,
+          0,
+          2.560204,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          1820,
+          47,
+          -0.060249,
+          0,
+          6.25,
+          3.577937,
+          0,
+          6.101102,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          1822,
+          48,
+          0.090748,
+          0,
+          6.25,
+          0.150486,
+          0,
+          6.25117,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          1824,
+          49,
+          0.242674,
+          0,
+          6.25,
+          0.151556,
+          0,
+          6.40232,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          1826,
+          50,
+          0.395223,
+          0,
+          6.25,
+          0.155207,
+          0,
+          6.553315,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          1828,
+          51,
+          0.548238,
+          0,
+          6.25,
+          0.177423,
+          0,
+          6.703877,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          1830,
+          52,
+          0.701533,
+          0,
+          6.25,
+          0.153195,
+          0,
+          6.856753,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          1832,
+          53,
+          0.809712,
+          0,
+          6.25,
+          0.136707,
+          0,
+          6.989475,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          1834,
+          54,
+          0.876915,
+          0,
+          6.25,
+          0.082827,
+          0,
+          7.071886,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          1836,
+          55,
+          0.918885,
+          0,
+          6.25,
+          0.051768,
+          0,
+          7.123402,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          1838,
+          56,
+          0.945006,
+          0,
+          6.25,
+          0.032262,
+          0,
+          7.155509,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          1840,
+          57,
+          0.961214,
+          0,
+          6.25,
+          0.020061,
+          0,
+          7.175467,
+          0,
+          0,
+          0,
+          1,
+          1
+        ]
+      ],
+      "transitions": 1,
+      "maxMoveM": 3.5779365879841345,
+      "maxBoomChangeM": 3.429999999999977,
+      "maxAngleDeg": 0,
+      "minDoorGapM": 1.625952368014127,
+      "intersections": 0,
+      "nearHits": 0,
+      "centralHits": 0,
+      "peakDegPerSec": 0,
+      "ended": 0.9612138636898138,
+      "simulatedSeconds": 0.6666666666666666
+    },
+    {
+      "id": "cw-loft",
+      "direction": "in",
+      "hz": 30,
+      "table": "simStep,renderFrame,relativeZ,avatarInside,boomM,cameraStepM,angleDeg,leafDistanceM,leafContainsLens,nearClips,centralHit,grounded,avatarLayer",
+      "rows": [
+        [
+          3235,
+          61,
+          0.996717,
+          0,
+          6.25,
+          0,
+          0,
+          7.218433,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          3237,
+          62,
+          0.960048,
+          0,
+          6.25,
+          0.016389,
+          0,
+          7.202113,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          3239,
+          63,
+          0.887342,
+          0,
+          6.25,
+          0.058667,
+          0,
+          7.143598,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          3241,
+          64,
+          0.821277,
+          0,
+          6.25,
+          0.07969,
+          0,
+          7.064269,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          3243,
+          65,
+          0.740039,
+          0,
+          6.25,
+          0.079004,
+          0,
+          7.001558,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          3245,
+          66,
+          0.620136,
+          0,
+          6.25,
+          0.109903,
+          0,
+          6.897911,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          3247,
+          67,
+          0.484919,
+          0,
+          6.25,
+          0.131521,
+          0,
+          6.76665,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          3249,
+          68,
+          0.375903,
+          0,
+          6.25,
+          0.142498,
+          0,
+          6.633397,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          3251,
+          69,
+          0.256306,
+          0,
+          6.25,
+          0.113641,
+          0,
+          6.537935,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          3253,
+          70,
+          0.108568,
+          0,
+          6.25,
+          0.140875,
+          0,
+          6.398354,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          3255,
+          71,
+          -0.041103,
+          0,
+          6.25,
+          0.148906,
+          0,
+          6.249852,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          3257,
+          72,
+          -0.192125,
+          0,
+          6.25,
+          0.150494,
+          0,
+          6.099784,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          3259,
+          73,
+          -0.344036,
+          1,
+          2.82,
+          3.580639,
+          0,
+          2.558674,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          3261,
+          74,
+          -0.496592,
+          1,
+          2.82,
+          0.152292,
+          0,
+          2.408625,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          3263,
+          75,
+          -0.649577,
+          1,
+          2.82,
+          0.152827,
+          0,
+          2.258353,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          3265,
+          76,
+          -0.8029,
+          1,
+          2.82,
+          0.153191,
+          0,
+          2.108091,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          3267,
+          77,
+          -0.956408,
+          1,
+          2.82,
+          0.153428,
+          0,
+          1.958053,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          3269,
+          78,
+          -1.110068,
+          1,
+          2.82,
+          0.153608,
+          0,
+          1.808407,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          3271,
+          79,
+          -1.263851,
+          1,
+          2.82,
+          0.153731,
+          0,
+          1.659367,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          3273,
+          80,
+          -1.417696,
+          1,
+          2.776401,
+          0.197194,
+          0,
+          1.469667,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          3275,
+          81,
+          -1.571572,
+          1,
+          2.529977,
+          0.399663,
+          0,
+          1.09408,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          3277,
+          82,
+          -1.725508,
+          1,
+          2.132106,
+          0.551048,
+          0.000002,
+          0.625417,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          3279,
+          83,
+          -1.879443,
+          1,
+          1.690815,
+          0.594478,
+          0,
+          0.424501,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          3281,
+          84,
+          -1.988639,
+          1,
+          1.412755,
+          0.411357,
+          0,
+          0.424067,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          3283,
+          85,
+          -2.057137,
+          1,
+          1.271882,
+          0.224511,
+          0.000002,
+          0.423795,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          3285,
+          86,
+          -2.100102,
+          1,
+          1.20099,
+          0.12333,
+          0.000002,
+          0.423657,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          3287,
+          87,
+          -2.127048,
+          1,
+          1.164334,
+          0.069575,
+          0.000002,
+          0.428118,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          3289,
+          88,
+          -2.143925,
+          1,
+          1.144661,
+          0.040324,
+          0.000002,
+          0.435752,
+          0,
+          0,
+          0,
+          1,
+          0
+        ]
+      ],
+      "transitions": 1,
+      "maxMoveM": 3.580639404331751,
+      "maxBoomChangeM": 3.4299999999999784,
+      "maxAngleDeg": 0.0000024148365394514667,
+      "minDoorGapM": 0.4236571978336579,
+      "intersections": 0,
+      "nearHits": 0,
+      "centralHits": 0,
+      "peakDegPerSec": 0.000072445096183544,
+      "ended": -2.1439253472429805,
+      "simulatedSeconds": 0.9
+    },
+    {
+      "id": "cw-loft",
+      "direction": "out",
+      "hz": 30,
+      "table": "simStep,renderFrame,relativeZ,avatarInside,boomM,cameraStepM,angleDeg,leafDistanceM,leafContainsLens,nearClips,centralHit,grounded,avatarLayer",
+      "rows": [
+        [
+          3560,
+          92,
+          -1.226717,
+          1,
+          2.82,
+          0,
+          0,
+          1.627223,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          3562,
+          93,
+          -1.190197,
+          1,
+          2.82,
+          0.016199,
+          0,
+          1.642908,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          3564,
+          94,
+          -1.117616,
+          1,
+          2.82,
+          0.058486,
+          0,
+          1.69962,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          3566,
+          95,
+          -1.020025,
+          1,
+          2.82,
+          0.087827,
+          0,
+          1.784996,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          3568,
+          96,
+          -0.905126,
+          1,
+          2.82,
+          0.108142,
+          0,
+          1.890427,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          3570,
+          97,
+          -0.778226,
+          1,
+          2.82,
+          0.122202,
+          0,
+          2.009914,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          3572,
+          98,
+          -0.64301,
+          1,
+          2.82,
+          0.13197,
+          0,
+          2.139296,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          3574,
+          99,
+          -0.502024,
+          1,
+          2.82,
+          0.138742,
+          0,
+          2.275638,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          3576,
+          100,
+          -0.357018,
+          1,
+          2.82,
+          0.143423,
+          0,
+          2.416868,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          3578,
+          101,
+          -0.20928,
+          0,
+          6.25,
+          3.575746,
+          0,
+          5.953096,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          3580,
+          102,
+          -0.059609,
+          0,
+          6.25,
+          0.148906,
+          0,
+          6.101595,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          3582,
+          103,
+          0.091411,
+          0,
+          6.25,
+          0.150493,
+          0,
+          6.251676,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          3584,
+          104,
+          0.243323,
+          0,
+          6.25,
+          0.151568,
+          0,
+          6.402863,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          3586,
+          105,
+          0.395879,
+          0,
+          6.25,
+          0.154424,
+          0,
+          6.554109,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          3588,
+          106,
+          0.548863,
+          0,
+          6.25,
+          0.179589,
+          0,
+          6.704991,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          3590,
+          107,
+          0.702186,
+          0,
+          6.25,
+          0.153191,
+          0,
+          6.857888,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          3592,
+          108,
+          0.81101,
+          0,
+          6.25,
+          0.137456,
+          0,
+          6.990835,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          3594,
+          109,
+          0.879138,
+          0,
+          6.25,
+          0.100645,
+          0,
+          7.074264,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          3596,
+          110,
+          0.921726,
+          0,
+          6.25,
+          0.052282,
+          0,
+          7.126459,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          3598,
+          111,
+          0.948353,
+          0,
+          6.25,
+          0.032717,
+          0,
+          7.159131,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          3600,
+          112,
+          0.964971,
+          0,
+          6.25,
+          0.020437,
+          0,
+          7.179545,
+          0,
+          0,
+          0,
+          1,
+          1
+        ]
+      ],
+      "transitions": 1,
+      "maxMoveM": 3.575745897546956,
+      "maxBoomChangeM": 3.429999999999995,
+      "maxAngleDeg": 0,
+      "minDoorGapM": 1.6272227235625956,
+      "intersections": 0,
+      "nearHits": 0,
+      "centralHits": 0,
+      "peakDegPerSec": 0,
+      "ended": 0.9649714045318531,
+      "simulatedSeconds": 0.6666666666666666
+    }
+  ],
+  "oldSlot": true,
+  "waterEnd": "3a37adbc1c5fb8f541c60d0d9693de41be69aa9d38c7288f0c86168db33200cd",
+  "growth": {
+    "rows": [
+      {
+        "id": "cw-loft",
+        "bounds": [
+          321.9672151309192,
+          103.44737905530799,
+          329.1076242286417,
+          110.55262094469201
+        ],
+        "tiles": [
+          {
+            "layer": "meadow",
+            "key": "32,10",
+            "generated": 1440,
+            "removed": 560,
+            "kept": 880,
+            "before": 19611,
+            "after": 11967
+          },
+          {
+            "layer": "meadow",
+            "key": "32,11",
+            "generated": 768,
+            "removed": 14,
+            "kept": 754,
+            "before": 10350,
+            "after": 10161
+          },
+          {
+            "layer": "undergrowth",
+            "key": "20,6",
+            "generated": 42,
+            "removed": 7,
+            "kept": 35,
+            "before": 2445,
+            "after": 1915
+          }
+        ],
+        "hits": {
+          "insideDraws": 586,
+          "removedClumps": 581,
+          "outsideDrawsKept": 189
+        },
+        "changed": 3,
+        "total": 18,
+        "before": "9e4af2b828a5c66b1a0e426c2097922cbf64442a0af0a0922f6709e30ab444cb",
+        "first": "450c54e063c9e425eddb47582979960ed34b2759328ae0ace187b18c9a677883",
+        "restored": "9e4af2b828a5c66b1a0e426c2097922cbf64442a0af0a0922f6709e30ab444cb"
+      },
+      {
+        "id": "cw-home",
+        "bounds": [
+          302.2530915997683,
+          89.48430106690971,
+          309.12028983905475,
+          96.51569893309029
+        ],
+        "tiles": [
+          {
+            "layer": "meadow",
+            "key": "30,8",
+            "generated": 1269,
+            "removed": 8,
+            "kept": 1261,
+            "before": 16614,
+            "after": 16497
+          },
+          {
+            "layer": "meadow",
+            "key": "30,9",
+            "generated": 1185,
+            "removed": 503,
+            "kept": 682,
+            "before": 16089,
+            "after": 8919
+          },
+          {
+            "layer": "undergrowth",
+            "key": "18,5",
+            "generated": 22,
+            "removed": 0,
+            "kept": 22,
+            "before": 865,
+            "after": 865
+          },
+          {
+            "layer": "undergrowth",
+            "key": "18,6",
+            "generated": 22,
+            "removed": 0,
+            "kept": 22,
+            "before": 1180,
+            "after": 1180
+          },
+          {
+            "layer": "undergrowth",
+            "key": "19,5",
+            "generated": 30,
+            "removed": 4,
+            "kept": 26,
+            "before": 1530,
+            "after": 1430
+          },
+          {
+            "layer": "undergrowth",
+            "key": "19,6",
+            "generated": 22,
+            "removed": 0,
+            "kept": 22,
+            "before": 1410,
+            "after": 1410
+          }
+        ],
+        "hits": {
+          "insideDraws": 523,
+          "removedClumps": 515,
+          "outsideDrawsKept": 244
+        },
+        "changed": 6,
+        "total": 18,
+        "before": "7f0d351a066653795eca9d0632c63270e306754a438b3d255fd0b691c4c9baea",
+        "first": "0560e5ad912d64c4eda7c19b3a21d0b2fc97c74ce09e470150e8ae79bfb4ed66",
+        "restored": "7f0d351a066653795eca9d0632c63270e306754a438b3d255fd0b691c4c9baea"
+      }
+    ],
+    "unregistered": 76,
+    "preservedPositionAndWater": true
+  }
+}

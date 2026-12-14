@@ -1,0 +1,172 @@
+{
+  "schema": "windstars.rustic.portal/1",
+  "scope": "Two S101 houses; straight neutral-yaw open-door entry and backing out; separate closed-door approach and leave. Simulated 30 Hz RAF; not a frame-rate benchmark. 11x7 lens rays per sample vs current leaf; no G furniture.",
+  "caps": {
+    "maxMoveM": 0.5,
+    "maxBoomChangeM": 0.35,
+    "maxYawOrPitchDeg": 1
+  },
+  "before": {
+    "sha": "be214aac75a43093670dfd5416f785f2eb9770d57f1eee6407091d0b7eb549e3",
+    "frames": 100,
+    "hidden": 6,
+    "steps": 5324,
+    "restoreMm": [
+      0.025,
+      0.092
+    ],
+    "legs": [
+      {
+        "id": "cw-home",
+        "route": "in",
+        "frames": 30,
+        "crossingM": 3.579563,
+        "moveM": 3.579563,
+        "boomChangeM": 3.43,
+        "peakDegPerSec": 0.00005122641877509563,
+        "minGapM": 0.40999892378938096
+      },
+      {
+        "id": "cw-home",
+        "route": "out",
+        "frames": 21,
+        "crossingM": 3.577937,
+        "moveM": 3.577937,
+        "boomChangeM": 3.43,
+        "peakDegPerSec": 0,
+        "minGapM": 1.625952368014127
+      },
+      {
+        "id": "cw-loft",
+        "route": "in",
+        "frames": 28,
+        "crossingM": 3.580639,
+        "moveM": 3.580639,
+        "boomChangeM": 3.43,
+        "peakDegPerSec": 0.000072445096183544,
+        "minGapM": 0.4236571978336579
+      },
+      {
+        "id": "cw-loft",
+        "route": "out",
+        "frames": 21,
+        "crossingM": 3.575746,
+        "moveM": 3.575746,
+        "boomChangeM": 3.43,
+        "peakDegPerSec": 0,
+        "minGapM": 1.6272227235625956
+      }
+    ]
+  },
+  "after": {
+    "sha": "a35a6682b4858910e020854585cd3e60879dc9214dde8f0b4df310ac7dcf6e98",
+    "frames": 195,
+    "hidden": 0,
+    "steps": 5486,
+    "restoreMm": [
+      0.099,
+      0.093
+    ],
+    "legs": [
+      {
+        "id": "cw-home",
+        "route": "approach",
+        "frames": 23,
+        "crossingM": null,
+        "moveM": 0.373075,
+        "boomChangeM": 0.219068,
+        "peakDegPerSec": 0.000072445096183544,
+        "minGapM": 4.753595772384403
+      },
+      {
+        "id": "cw-home",
+        "route": "in",
+        "frames": 31,
+        "crossingM": 0.159137,
+        "moveM": 0.46172,
+        "boomChangeM": 0.308519,
+        "peakDegPerSec": 0.000072445096183544,
+        "minGapM": 0.40419026283160003,
+        "view": {
+          "name": "cw-home-in",
+          "sha256": "46fbb077cffedf35afab837bdec06ae26a89934a63235a03a630f89f1f7cdbff"
+        }
+      },
+      {
+        "id": "cw-home",
+        "route": "out",
+        "frames": 21,
+        "crossingM": 0.161658,
+        "moveM": 0.305606,
+        "boomChangeM": 0.15285,
+        "peakDegPerSec": 0.00005122641877509563,
+        "minGapM": 1.611520051743116,
+        "view": {
+          "name": "cw-home-out",
+          "sha256": "ae582efad34735ea760b23c44340cf5ef35833a8fb2ab8afafd664ccd4a7ea32"
+        }
+      },
+      {
+        "id": "cw-home",
+        "route": "leave",
+        "frames": 25,
+        "crossingM": null,
+        "moveM": 0.346959,
+        "boomChangeM": 0.201822,
+        "peakDegPerSec": 0.000072445096183544,
+        "minGapM": 4.619867541555004
+      },
+      {
+        "id": "cw-loft",
+        "route": "approach",
+        "frames": 23,
+        "crossingM": null,
+        "moveM": 0.372488,
+        "boomChangeM": 0.219019,
+        "peakDegPerSec": 0,
+        "minGapM": 4.731149233302175
+      },
+      {
+        "id": "cw-loft",
+        "route": "in",
+        "frames": 28,
+        "crossingM": 0.152201,
+        "moveM": 0.493033,
+        "boomChangeM": 0.339798,
+        "peakDegPerSec": 0.00005122641877509563,
+        "minGapM": 0.41600571971598627,
+        "view": {
+          "name": "cw-loft-in",
+          "sha256": "0691f3831214bbf27cc6888b90c3a243f89cf647bbd556a02fc1325f09b8a206"
+        }
+      },
+      {
+        "id": "cw-loft",
+        "route": "out",
+        "frames": 21,
+        "crossingM": 0.146892,
+        "moveM": 0.308773,
+        "boomChangeM": 0.156036,
+        "peakDegPerSec": 0.00005122641877509563,
+        "minGapM": 1.628960591539958,
+        "view": {
+          "name": "cw-loft-out",
+          "sha256": "2657e17fa209a079ef110804c3aa92647daeea589b1c786467caae879fd0fc90"
+        }
+      },
+      {
+        "id": "cw-loft",
+        "route": "leave",
+        "frames": 23,
+        "crossingM": null,
+        "moveM": 0.348448,
+        "boomChangeM": 0.203291,
+        "peakDegPerSec": 0,
+        "minGapM": 4.664217185771035
+      }
+    ]
+  },
+  "status": "PASS scoped only",
+  "admission": "HOLD",
+  "android": "NOT RUN"
+}

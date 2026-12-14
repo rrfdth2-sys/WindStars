@@ -107,7 +107,24 @@ output.fixture=await withBrowser(async page=>{
       lod.clearance=third;
       later();
       check(lod.clearance===third,'overwrote later owner');
-      return {scope:'separate Rapier fixture with an analytical panel, not the game walk',radius,centre,capped,shifted,away,denied,nearerPreserved:true,outsidePreserved:true,movedPreserved:true,releaseTwice:true,laterOwnerPreserved:true};
+      const identity=(o,b,d)=>d;
+      const open={clearance:identity};
+      const portal={...home,inside:()=>false,toLocal:p=>p.clone(),anchors:{
+        floor_y:.35, walkable_zones:[{level:"ground",max_xyz:[2.68,2.35,2.18]}],
+        door_anchors:[{wall:"front",opening_bounds_min:[-.455,.35,2.26],opening_bounds_max:[.455,2.33,2.50],interaction_radius:1.2}],
+      }};
+      const unbind=guardDoorViews({player,lod:open},[portal],radius);
+      const approach=(x,y,z,d=6.47)=>{
+        player.set(x,y,z);return open.clearance(o,b,d);
+      };
+      const path=Array.from({length:31},(_,i)=>approach(.01,.35,2.18+.12*i));
+      const slopes=path.slice(1).map((n,i)=>n-path[i]);
+      check(Math.abs(path[0]-3.04)<1e-8 && path[30]===6.47 && slopes.every(n=>n>0&&n<.18),'portal interpolation');
+      const unaffected=[approach(2,.35,2.3),approach(.01,.35,1.9),approach(.01,1.15,2.4),approach(.01,.35,6.1)];
+      check(unaffected.every(n=>n===6.47) && approach(.01,.35,2.3,.25)===.25,'portal leaked beyond local bounds');
+      unbind();check(open.clearance===identity,'portal owner retained');
+      const exterior={lengthM:3.6,samples:path.length,maxStepM:Math.max(...slopes),unaffected,nearerPreserved:true};
+      return {exterior,scope:'separate Rapier fixture with an analytical panel, not the game walk',radius,centre,capped,shifted,away,denied,nearerPreserved:true,outsidePreserved:true,movedPreserved:true,releaseTwice:true,laterOwnerPreserved:true};
     }finally{phys.world.free();}
   });
 });

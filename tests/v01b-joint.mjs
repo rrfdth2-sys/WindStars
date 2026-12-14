@@ -511,6 +511,12 @@ try {
         [x, z, yawPx * 0.005],
       );
     }
+    const lead = process.env.V01_PASSAGE === "1" && process.env.V01_LEAD === "1";
+    if(lead) await page.exposeFunction("__passageFrame", async name=>{
+      assert.match(name,/^cw-(home|loft)-(in|out)$/);
+      const b=await page.screenshot({path:out+"/"+name+".png"});
+      return {name,sha256:sha(b)};
+    });
     const enter = async (plot) => {
       const { id, laneXZ } = plot;
       const home = result.homes.find((a) => a.id === id);
@@ -576,6 +582,19 @@ try {
         await zoom(-360);
       } else await shot(id + "-facade");
       const stopM = await page.evaluate((id) => lots.select(id).stopM, id);
+      const pass=async direction=>{
+        if(process.env.V01_PASSAGE!=="1")return;
+        const rec=await page.evaluate(async ([id,direction])=>
+          (await import("/tests/v01b-passage.mjs")).passage(id,direction),[id,direction]);
+        result.passage ||= [];
+        result.passage.push(rec);
+        publish();
+        console.log("passage",id,direction,rec.rows.length,rec.maxMoveM,rec.maxBoomChangeM,rec.maxAngleDeg,rec.minDoorGapM,rec.nearHits);
+      };
+      if (lead) {
+        await along(3.55);
+        await pass("approach");
+      }
       await along(stopM);
       const doorstep = await check("approach");
       assert.equal(doorstep.phase, 0);
@@ -588,6 +607,7 @@ try {
         assert.equal(r.phase, phase);
       };
       await touch(1);
+      await pass("in");
       await along(-2.12);
       const interior = await check("room");
       assert(interior.inside);
@@ -640,8 +660,10 @@ try {
       const clear = await check("clear of sweep");
       assert.equal(clear.prompt, "开门");
       await touch(1);
+      await pass("out");
       await along(stopM);
       await touch(0);
+      if(lead) await pass("leave");
       await along(2.6);
       const left = await check("left");
       assert(!left.inside);
