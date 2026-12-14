@@ -1,7 +1,7 @@
     col_nodes = [{"name": "track_collision", "translation": [0, 0, 0], "mesh": col}]
     # Isolated B2 candidate: exact 4m ground sample, matching visible load paths.
     # Do not start variants on trestles or introduce default global mesh changes.
-    if length_m == 4.0 and support_mode == "ground":
+    if lab_split_collision is True and length_m == 4.0 and support_mode == "ground":
         ballast = MeshBuilder()
         ballast.add_box("mat_collision", 0.0, t["bed_height_m"] / 2.0, length_m / 2.0,
                         t["bed_width_m"], t["bed_height_m"], length_m)
