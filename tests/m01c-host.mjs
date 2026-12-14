@@ -2,6 +2,7 @@
 // requestAnimationFrame, fixed-step cadence, actor, renderer and camera.
 import { R, T, Physics, step } from "./m01p-host-deps.ts";
 import { makeStraightBench } from "./m01m-three-shaft-fixture.mjs";
+import { dockJournal } from "./m01c-dock.mjs";
 import { startRider } from "./m01c-rider.mjs";
 
 const cache = new Map();
@@ -31,10 +32,14 @@ function controls(rider) {
  #ride-panel button{width:auto;white-space:nowrap}#ride-panel [hidden]{display:none!important}
  #ride-panel button:active,#ride-panel button[data-on="true"]{background:#1d645a;border-color:#9ce4be}
  #ride-panel [data-do="emergency"]{background:#7b302f}
- #ride-panel output{white-space:pre-line;max-width:69vw}
+ #ride-panel output{white-space:pre-line;min-width:0;flex:0 1 auto;max-width:min(48vw,440px)}
+ #ride-panel .dock{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;margin-left:auto;max-width:50vw}
+ #ride-panel .dock button{min-width:44px}
+ @media(max-width:680px){ #ride-panel button{padding:6px 9px;} #ride-panel .dock{max-width:48vw} }
+ @media(max-width:420px){ #ride-panel .dock{max-width:105px;} #ride-panel output{max-width:64vw} }
  #ride-panel>footer{justify-content:center;flex-wrap:wrap}
  </style>
- <header><output aria-live="off"></output><button data-do="leave">退出实验</button></header><footer></footer>`;
+ <header><output aria-live="off"></output><div class="dock"><button data-do="bookmark">记停靠</button><button data-do="clear">清除记录</button><button data-do="leave">退出实验</button></div></header><footer></footer>`;
   document.body.append(ui);
   const footer = ui.querySelector("footer");
   const commands = {
@@ -72,6 +77,19 @@ function controls(rider) {
           };
     } else button.onclick = () => rider.enqueue(id);
   }
+  const bookmark = ui.querySelector('[data-do="bookmark"]'),
+    clear = ui.querySelector('[data-do="clear"]');
+  bookmark.onclick = () => rider.bookmark();
+  clear.onclick = () => rider.clear();
+  const notes = {
+    FRESH: "",
+    RESTORED: "已恢复实验停靠",
+    SAVED: "已记录实验停靠",
+    CLEARED: "已清除实验记录",
+    REFUSED: "仅限在站内制动停稳后记录",
+    WRITE_FAILED: "无法保存实验记录",
+    LIMIT: "已超出实验记录时长或操作上限",
+  };
   ui.querySelector('[data-do="leave"]').onclick = () => location.replace("/");
   const keys = {
     KeyF: "board",
@@ -87,6 +105,12 @@ function controls(rider) {
   addEventListener(
     "keydown",
     (e) => {
+      // Do not expose the paused game's inventory or settings via a stray shortcut.
+      if (["KeyM", "KeyH", "KeyP", "KeyQ", "KeyE", "Escape"].includes(e.code)) {
+        e.stopImmediatePropagation();
+        e.preventDefault();
+        return;
+      }
       if (e.target?.tagName === "BUTTON" && e.code === "Enter") return;
       if (
         ![
@@ -137,6 +161,8 @@ function controls(rider) {
     render(s) {
       const walking = s.role === "walk",
         driving = s.role === "driving";
+      bookmark.hidden = walking || s.emergency;
+      clear.hidden = ["CLEARED", "FRESH"].includes(s.checkpoint);
       const shown = walking
         ? ["left", "right", "board"]
         : s.emergency
@@ -204,7 +230,10 @@ function controls(rider) {
         s.speed.toFixed(2) +
         " m/s\n" +
         tip +
-        (s.reason ? "　" + (why[s.reason] || s.reason) : "");
+        (s.reason ? "　" + (why[s.reason] || s.reason) : "") +
+        (s.checkpoint === "FRESH"
+          ? ""
+          : "\n" + (notes[s.checkpoint] ?? "实验记录不兼容 · 从起点开始"));
     },
   };
 }
@@ -256,21 +285,23 @@ export async function prepare({ hero, renderer, scene, camera }) {
   light.position.set(-22, 155, 40);
   const hemi = new T.HemisphereLight(0xdedfff, 0xa28678, 1.85);
   scene.add(light, hemi);
-  const rig = makeStraightBench({
-    R,
-    T,
-    Physics,
-    step,
-    createSim,
-    createLeverGate,
-    cfg: cfg.config,
-    calibration: true,
-    scene,
-    visible: true,
-    scripted: false,
-  });
+  const { rig, rider } = dockJournal(() => {
+    const rig = makeStraightBench({
+      R,
+      T,
+      Physics,
+      step,
+      createSim,
+      createLeverGate,
+      cfg: cfg.config,
+      calibration: true,
+      scene,
+      visible: true,
+      scripted: false,
+    });
+    return { rig, rider: startRider(rig, cfg.config) };
+  }, cfg.pin.host);
   const { a } = rig;
-  const rider = startRider(rig, cfg.config);
   const ui = controls(rider),
     overlay = poseOverlay(hero);
   let time = 0,

@@ -7,15 +7,17 @@
     "fixture": "m01p-flat-proxy",
     "controllerA": "cfa3307f2beb904dc88215a95249bee7cb43420b",
     "baseA": "d0ad6c2148abab1c6ea4c286c0a9b258334f84a6",
-    "archive": "974052ba49b9142f526e1989e7965c32ccba35971f21de227054eeb3e44511b6"
+    "archive": "974052ba49b9142f526e1989e7965c32ccba35971f21de227054eeb3e44511b6",
+    "host": "f4b59c1ea24d7018b13c943859e9049873c69885b006783b4ceb3adff51da84c"
   },
   "sha": {
     "src/main.ts": "3dc4beed65b9ff25df9b16b7ec2859f5f660932dc2e50b8ebf5828db1c3b3875",
     "tests/m01c-rider.mjs": "367246316254ee3393ad773734a91fb0dd0969516998617962c8a9a4e00499a5",
-    "tests/m01c-host.mjs": "00651f977843445b3e4215665f94c8056354cbb58b77b5c3987dce0b4031cc25",
+    "tests/m01c-host.mjs": "03465b4ea07f7a425fbbf1349a69c4b047653d1163d53a353dea9c7c62877985",
     "tests/m01m-three-shaft-fixture.mjs": "4139193b905bab113741bd562244b50f5cc57ed6a9ace20fb84ef012c3acee62",
-    "tests/m01c-lab-server.mjs": "7ce25447771718f351fc30de4240be50e960e6aaf1e04073789a4c381c1d04d0",
-    "tests/m01c-accept.mjs": "6af302a81bf2638160f88a6e8266e72578bf64cb1e973fbde906c256f84b8963",
+    "tests/m01c-lab-server.mjs": "4cca1570c8bc6553fc958cac7c9aa2d6ab9aa9fec35f378918a7212d2f5d2c85",
+    "tests/m01c-dock.mjs": "c3578964980f7f542d9f6f9c08a22303a5e528de59f1cf551aacdee10bc13448",
+    "tests/m01c-accept.mjs": "6dc9e0531e1ab5bc8103a5eaefd39c9a1422de2618d59108e52920818cc195e6",
     "public/liora.glb": "1fe99a8d6badd1eeaeeadf9f8bfe9e60318dccf594b793dfaaf34397f5ef7e9e"
   },
   "automatic": {
@@ -37,8 +39,8 @@
     },
     "rejectedExitMps": 1.6750031710918964,
     "walkAwayM": 0.7045154571533203,
-    "ticksSampled": 982,
-    "rawSHA": "1143006941f24cff2e788f7b7585142f224cc8be029294b910a92238b236b152",
+    "ticksSampled": 981,
+    "rawSHA": "65c9e88a4165f5343685bfe06ac1c8ac23575cf2b1049e9f9a21ebc82d0d62e6",
     "allSampledFourTreads": true,
     "nominalMassKg": 280,
     "maxCameraResponseM": 0.012349063301501297,
@@ -58,7 +60,7 @@
     "costMs": {
       "median": 0.20000000018626451,
       "p95": 0.6000000005587935,
-      "max": 52.09999999962747
+      "max": 14.899999999441206
     }
   },
   "manualDrive": {
@@ -80,34 +82,34 @@
     },
     "deniedDirection": "UNSAFE_REVERSE",
     "coast": "unpowered-coast",
-    "serviceSpeed": 1.566993832832475,
+    "serviceSpeed": 1.5573941470830086,
     "travelFraction": 0.006291644343812723,
-    "serviceStopM": 4.837764739990234,
+    "serviceStopM": 4.851802825927734,
     "offStationExit": "UNSAFE_EXIT",
     "obstructedExit": "BLOCKED_EXIT",
-    "farM": 7.464683532714844,
+    "farM": 7.466196060180664,
     "ticksSampled": 1470,
-    "rawSHA": "5c6019f3469569ddc9bd6749370a637c58dfed8b7dd57e1561e1dc55e2c984e6",
+    "rawSHA": "8b5f26d0328a1fb2ee2e5e75361eff5fddfb1f9994ccac7cd7c9601a811040e9",
     "allSampledFourTreads": true,
     "nominalMassKg": 280,
-    "maxCameraResponseM": 0.012360552365933811,
+    "maxCameraResponseM": 0.012279430624874332,
     "perTreadMinImpulseNs": [
       10.520897150039673,
       8.21132630854845,
       11.524145126342773,
       12.334257364273071
     ],
-    "VmaxMps": 2.500000250532588,
+    "VmaxMps": 2.5000000111511844,
     "maxSensorErrorM": 0.0000023983011218549147,
-    "switchTick": 1029,
-    "finalM": 2.5832042694091797,
+    "switchTick": 1030,
+    "finalM": 2.5804405212402344,
     "finalPhase": "returned",
     "safeGroundedExit": true,
     "originalWorldAndStorageUnchanged": true,
     "costMs": {
-      "median": 0.20000000018626451,
+      "median": 0.19999999925494194,
       "p95": 0.39999999944120646,
-      "max": 12.899999999441206
+      "max": 1.099999999627471
     }
   },
   "emergency": {
@@ -127,38 +129,79 @@
       "displacement": 2.7423973083496094,
       "at": 195
     },
-    "emergencyAt": 3.2782821655273438,
-    "emergencySpeed": 1.4750024081855573,
+    "emergencyAt": 3.3031253814697266,
+    "emergencySpeed": 1.5000025034916842,
     "locked": "STOP_LATCHED",
     "exitInMotion": "UNSAFE_EXIT",
-    "emergencyStopM": 3.615253448486328,
-    "brakingDistanceM": 0.3369712829589844,
-    "toRestTicks": 38,
+    "emergencyStopM": 3.6516151428222656,
+    "brakingDistanceM": 0.34848976135253906,
+    "toRestTicks": 39,
     "confirmedRestSamples": 12,
     "attemptToReboard": "NOT_PARKED",
-    "ticksSampled": 420,
-    "rawSHA": "f01c9706027dfea2789be3c020ad042ff6cd67d4162b149cc82a9dd20349a369",
+    "ticksSampled": 423,
+    "rawSHA": "52aa5f3d63a9575e1e8a0d96bcc519d440e1c1df04be61105ba0df4b757bc46a",
     "allSampledFourTreads": true,
     "nominalMassKg": 280,
-    "maxCameraResponseM": 0.015833533892399117,
+    "maxCameraResponseM": 0.015861417931369082,
     "perTreadMinImpulseNs": [
       10.520897150039673,
       8.21132630854845,
       11.524145126342773,
       12.334257364273071
     ],
-    "VmaxMps": 1.4750024081855573,
+    "VmaxMps": 1.5000025034916842,
     "maxSensorErrorM": 0.0000023983011218549147,
     "switchTick": null,
-    "finalM": 3.615253448486328,
+    "finalM": 3.6516151428222656,
     "finalPhase": "outbound",
     "safeGroundedExit": true,
     "originalWorldAndStorageUnchanged": true,
     "costMs": {
       "median": 0.20000000018626451,
-      "p95": 0.5,
-      "max": 2.5
+      "p95": 0.40000000037252903,
+      "max": 1.6000000005587935
     }
+  },
+  "cold": {
+    "slot": "windstars.dev.m01c.dock.v1",
+    "refusedWhileMoving": "REFUSED",
+    "speedMps": 1.5250025988436795,
+    "far": {
+      "bytes": 463,
+      "events": 9,
+      "steps": 635,
+      "role": "driving",
+      "phase": "outbound",
+      "station": "p-approach-marker",
+      "replayMs": 129.1000000005588,
+      "settledErrorM": 0,
+      "speedMps": 0.00007464909923839361,
+      "restTicks": 12,
+      "gear": 1
+    },
+    "home": {
+      "bytes": 504,
+      "events": 11,
+      "steps": 1196,
+      "role": "driving",
+      "phase": "returned",
+      "station": "p-dispatch-marker",
+      "replayMs": 236.40000000037253,
+      "settledErrorM": 0,
+      "speedMps": 0.000021912328893572034,
+      "restTicks": 12,
+      "gear": -1
+    },
+    "badCases": {
+      "MISMATCH": "REJECTED_MISMATCH",
+      "PIN": "REJECTED_PIN",
+      "INPUT": "REJECTED_INPUT",
+      "DURATION": "REJECTED_DURATION"
+    },
+    "manualReturnFromRestoredFar": true,
+    "walkAfterRestore": true,
+    "explicitClear": true,
+    "noGameplaySaveWrites": true
   },
   "frames": {
     "seated": {
@@ -179,7 +222,7 @@
         "bones": {},
         "loadGap": 0.00009120740959311924
       },
-      "alpha": 0.9639999999664753,
+      "alpha": 0.9700000000000029,
       "cameraResponseM": -3.9970410305702937e-13,
       "cart": [
         -29.450000762939453,
@@ -194,7 +237,7 @@
       "seatError": 0,
       "calls": 71,
       "triangles": 157956,
-      "imageSHA": "32f2a25901bf66a3565c473cd72416019bccb67e2467b2ab602368aa627be980"
+      "imageSHA": "c82e7268224af3f68972bf09da4109f40a32514c91d0e7b5c6e18c8f92935334"
     },
     "auto-out": {
       "tick": 374,
@@ -214,22 +257,22 @@
         "bones": {},
         "loadGap": 0.00009120740959311924
       },
-      "alpha": 0.9639999999664787,
+      "alpha": 0.9700000000000062,
       "cameraResponseM": -0.0074999033245038635,
       "cart": [
-        -28.69776897430503,
+        -28.697619915008545,
         142.7989044189453,
         31
       ],
       "anchor": [
-        -27.80776897430503,
+        -27.807619915008544,
         143.59110441894532,
         31
       ],
       "seatError": 0,
       "calls": 74,
       "triangles": 157992,
-      "imageSHA": "50729fc1c795eedcdd74fe1905c1030f7167ac3f7cc16ad896af231ed2b3fe29"
+      "imageSHA": "5ab2841bf6f79d33d2592d401c4365a33e721d9fd5c08462a4c4c1c29af23c42"
     },
     "return": {
       "tick": 715,
@@ -249,32 +292,32 @@
         "bones": {},
         "loadGap": 0.00009120740959311924
       },
-      "alpha": 0.963999999966482,
+      "alpha": 0.9700000000000095,
       "cameraResponseM": 0.007499949851797576,
       "cart": [
-        -26.004679328917288,
+        -26.004888401031494,
         142.7989044189453,
         31
       ],
       "anchor": [
-        -25.114679328917287,
+        -25.114888401031493,
         143.59110441894532,
         31
       ],
       "seatError": 0,
       "calls": 80,
       "triangles": 158064,
-      "imageSHA": "9879eb21a58647d2669f0a7e32b8d9768c974e54ccde204fc5eb0b839468ea36"
+      "imageSHA": "fedcf319021ba6097386f7c87e1a1eca265b5b7b51ea11a938bad63b9460557a"
     },
     "clear": {
-      "tick": 981,
+      "tick": 980,
       "role": "walk",
       "phase": "returned",
       "position": 2.5846920013427734,
-      "speed": 0.00002795419649942527,
+      "speed": 0.000027734433692490556,
       "localHip": [
         0.1854839324951172,
-        1.6022960396188068,
+        1.604036002267037,
         -1.2400989532470703
       ],
       "clipping": {
@@ -284,8 +327,8 @@
         "bones": {},
         "loadGap": null
       },
-      "alpha": 0.9639999999664853,
-      "cameraResponseM": -1.8298882179981974e-14,
+      "alpha": 0.36200000001118826,
+      "cameraResponseM": -2.198088711484281e-14,
       "cart": [
         -29.415307998657227,
         142.7989044189453,
@@ -299,14 +342,14 @@
       "seatError": null,
       "calls": 68,
       "triangles": 157920,
-      "imageSHA": "8208390bd9c158cdec10fa8b996da6cf78f47e42d95b52def4289cd4303c8cea"
+      "imageSHA": "1ac1985b7d6085550284047b1c20f3d2ffde6e6c34be228a896147aa18cbed80"
     },
     "service": {
       "tick": 394,
       "role": "driving",
       "phase": "outbound",
-      "position": 3.8213863372802734,
-      "speed": 1.477900147845077,
+      "position": 3.821430206298828,
+      "speed": 1.4791046385137314,
       "localHip": [
         0.8900000000000006,
         0.7922000000000082,
@@ -319,29 +362,29 @@
         "bones": {},
         "loadGap": 0.00009120740959311924
       },
-      "alpha": 0.6420000000111815,
-      "cameraResponseM": 0.0023334174081121933,
+      "alpha": 0.7559999999776524,
+      "cameraResponseM": 0.002288639032045279,
       "cart": [
-        -28.187455638885222,
+        -28.184600357056215,
         142.7989044189453,
         31
       ],
       "anchor": [
-        -27.29745563888522,
+        -27.294600357056215,
         143.59110441894532,
         31
       ],
       "seatError": 0,
       "calls": 77,
       "triangles": 158028,
-      "imageSHA": "6f98c39cd528a80a981c3cdab3b299c807fe6adf03d08645b08478ea11c00bcb"
+      "imageSHA": "282a9c653979583ba4faaed48aac705a341e175aec5f15ebca605b2afb4b39a8"
     },
     "emergency-stopped": {
-      "tick": 411,
+      "tick": 415,
       "role": "driving",
       "phase": "outbound",
-      "position": 3.615253448486328,
-      "speed": 0.000007556532726931365,
+      "position": 3.6516151428222656,
+      "speed": 0.00005560688137333442,
       "localHip": [
         0.8900000000000006,
         0.7922000000000082,
@@ -354,22 +397,92 @@
         "bones": {},
         "loadGap": 0.00009120740959311924
       },
-      "alpha": 0.08399999996647547,
-      "cameraResponseM": 0.000795112638973249,
+      "alpha": 0.5079999999888292,
+      "cameraResponseM": 0.0007205730593133734,
       "cart": [
-        -28.384746551513672,
+        -28.348384857177734,
         142.7989044189453,
         31
       ],
       "anchor": [
-        -27.49474655151367,
+        -27.458384857177734,
         143.59110441894532,
         31
       ],
       "seatError": 0,
       "calls": 76,
       "triangles": 158016,
-      "imageSHA": "e1a20dd35399e92f4f4348c561df2fc21c0fe58803e5442afda0e1d43f94a8bc"
+      "imageSHA": "781b975a0436073a1df9417ca9c6eab93934f5ad7bafcf6fbe888df8278205b8"
+    },
+    "cold-far": {
+      "tick": 646,
+      "role": "driving",
+      "phase": "outbound",
+      "position": 7.468446731567383,
+      "speed": 0.00007339394562566434,
+      "localHip": [
+        0.8900000000000006,
+        0.7922000000000082,
+        0
+      ],
+      "clipping": {
+        "vertices": 40520,
+        "hits": 0,
+        "depth": 0,
+        "bones": {},
+        "loadGap": 0.00009120740959311924
+      },
+      "alpha": 0.17400000002235336,
+      "cameraResponseM": 1.431791395646486e-13,
+      "cart": [
+        -24.531553268432617,
+        142.7989044189453,
+        31
+      ],
+      "anchor": [
+        -23.641553268432617,
+        143.59110441894532,
+        31
+      ],
+      "seatError": 0,
+      "calls": 83,
+      "triangles": 158100,
+      "imageSHA": "e13563fa3f9823d38bb93af824d16d86a13c48b3297f50d543fea6fc044ba679"
+    },
+    "cold-home": {
+      "tick": 1207,
+      "role": "driving",
+      "phase": "returned",
+      "position": 2.5846920013427734,
+      "speed": 0.000023729185583314066,
+      "localHip": [
+        0.8900000000000006,
+        0.7922000000000082,
+        0
+      ],
+      "clipping": {
+        "vertices": 40520,
+        "hits": 0,
+        "depth": 0,
+        "bones": {},
+        "loadGap": 0.00009120740959311924
+      },
+      "alpha": 0.21600000003352895,
+      "cameraResponseM": -3.7441381083499407e-13,
+      "cart": [
+        -29.415307998657227,
+        142.7989044189453,
+        31
+      ],
+      "anchor": [
+        -28.525307998657226,
+        143.59110441894532,
+        31
+      ],
+      "seatError": 0,
+      "calls": 72,
+      "triangles": 157968,
+      "imageSHA": "0fa34701952042e918ae58ab1c5dada63665ce892c0fa7ca50241984928b66c8"
     }
   },
   "errors": []

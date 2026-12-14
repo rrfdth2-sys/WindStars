@@ -7,7 +7,7 @@ import { mkdirSync, writeFileSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { chromium } from "playwright";
 import { manual, ready } from "./browser.mjs";
-import { openLab, entry } from "./m01c-lab-server.mjs";
+import { openLab, entry, stage } from "./m01c-lab-server.mjs";
 
 const path = process.argv[2] ?? ".studio-build/m01c/live";
 mkdirSync(path, { recursive: true });
@@ -17,6 +17,8 @@ const url = "http://127.0.0.1:" + server.httpServer.address().port;
 let browser;
 const hist = {};
 try {
+  // The temporary build directory must not invalidate a parked record.
+  assert.equal((await stage()).pin.host, pin.host);
   browser = await chromium.launch({
     executablePath: process.env.CHROMIUM || "/usr/bin/chromium",
     args: [
@@ -367,6 +369,9 @@ try {
   }
   await boot();
   const approachAuto = await approach(true);
+  await page.keyboard.press("KeyM");
+  await page.keyboard.press("Escape");
+  assert.equal(await page.locator("dialog").evaluate((el) => el.open), false);
   await frame("seated");
   const auto = await tap("auto");
   assert(auto.automatic);
@@ -496,6 +501,174 @@ try {
     confirmedRestSamples: stopped.rest,
     attemptToReboard: reentry.reason,
   });
+  // A cold start reconstructs only the isolated fixture, from bounded UI input.
+  const dockKey = "windstars.dev.m01c.dock.v1";
+  const readRecord = () =>
+    page.evaluate((key) => localStorage.getItem(key), dockKey);
+  const seedRecord = (text) =>
+    page.evaluate(
+      ([key, value]) => localStorage.setItem(key, value),
+      [dockKey, text],
+    );
+  const intact = () =>
+    page.evaluate(() => {
+      const { p, phys } = debug;
+      return (
+        initial ===
+          JSON.stringify([
+            p.toArray(),
+            phys.carriers.length,
+            phys.body.translation(),
+          ]) &&
+        localStorage["windstars.save.2"] === "must-not-read" &&
+        sessionStorage["windstars.rollback"] === "must-not-consume"
+      );
+    });
+  async function restoreDock(role, phase, raw, label) {
+    const record = JSON.parse(raw);
+    assert.equal(record.dock.phase, phase);
+    assert.equal(record.dock.role, role);
+    assert.equal(record.build, pin.host);
+    assert(await intact());
+    await boot();
+    const restored = await run(6);
+    console.log(
+      "restored",
+      label,
+      restored.checkpoint,
+      restored.replayedTicks,
+      restored.s,
+      restored.replayMs,
+    );
+    assert.equal(restored.checkpoint, "RESTORED");
+    assert.equal(restored.replayedTicks, record.ticks);
+    assert.equal(restored.row.phase, phase);
+    assert.equal(restored.role, role);
+    assert.equal(restored.station, record.dock.station);
+    assert(
+      restored.parked &&
+        restored.sensor &&
+        !restored.kcc &&
+        !restored.power &&
+        !restored.emergency,
+    );
+    assert(restored.impulses.every((f) => f > 0) && restored.speed <= 0.001);
+    assert(Math.abs(restored.s - record.dock.positionM) < 0.001);
+    assert.equal(await readRecord(), raw);
+    assert(await intact());
+    await frame(label);
+    return {
+      bytes: Buffer.byteLength(raw),
+      events: record.changes.length,
+      steps: record.ticks,
+      role,
+      phase,
+      station: restored.station,
+      replayMs: restored.replayMs,
+      settledErrorM: Math.abs(restored.s - record.dock.positionM),
+      speedMps: restored.speed,
+      restTicks: restored.rest,
+      gear: record.dock.gear,
+    };
+  }
+  await boot();
+  await approach(true);
+  await tap("drive");
+  await tap("power");
+  assert((await run(225, "fast")).speed >= 1.35);
+  const mid = await tap("bookmark");
+  assert.equal(mid.checkpoint, "REFUSED");
+  assert.equal(await readRecord(), null);
+  const dock = await run(650, "far");
+  assert(dock.parked);
+  assert.equal((await tap("bookmark")).checkpoint, "SAVED");
+  const warm = await readRecord();
+  const restoredFar = await restoreDock(
+    "driving",
+    "outbound",
+    warm,
+    "cold-far",
+  );
+  assert((await tap("reverse")).reverse);
+  assert.equal((await run(240, "reverse")).row.phase, "returning");
+  await tap("power");
+  const next = await run(660, "home");
+  assert(next.parked && next.row.phase === "returned");
+  assert.equal((await tap("bookmark")).checkpoint, "SAVED");
+  const raw = await readRecord();
+  const restoredHome = await restoreDock(
+    "driving",
+    "returned",
+    raw,
+    "cold-home",
+  );
+  const released = await tap("exit");
+  assert.equal(released.role, "walk");
+  assert(released.kcc && released.ground && !released.sensor);
+  assert(await intact());
+  const badCases = {};
+  for (const [kind, modify] of [
+    [
+      "MISMATCH",
+      (r) => {
+        r.dock.role = "seated";
+      },
+    ],
+    [
+      "PIN",
+      (r) => {
+        r.build = "old-build";
+      },
+    ],
+    [
+      "INPUT",
+      (r) => {
+        r.changes[0][2] = ["grant"];
+      },
+    ],
+    [
+      "DURATION",
+      (r) => {
+        r.ticks = 3601;
+      },
+    ],
+  ]) {
+    const record = JSON.parse(raw);
+    modify(record);
+    const text = JSON.stringify(record);
+    await seedRecord(text);
+    await boot();
+    const s = await run(105);
+    assert.equal(s.checkpoint, "REJECTED_" + kind);
+    assert.equal(s.role, "walk");
+    assert(s.kcc && !s.sensor);
+    assert(
+      s.parked &&
+        s.station === "p-dispatch-marker" &&
+        s.row.phase === "outbound" &&
+        s.row.tick < 125,
+    );
+    assert.equal(await readRecord(), text);
+    assert(await intact());
+    badCases[kind] = s.checkpoint;
+  }
+  const cleared = await tap("clear");
+  assert.equal(cleared.checkpoint, "CLEARED");
+  assert.equal(await readRecord(), null);
+  assert(await intact());
+  assert.equal(errors.length, 0);
+  const cold = {
+    slot: dockKey,
+    refusedWhileMoving: mid.checkpoint,
+    speedMps: mid.speed,
+    far: restoredFar,
+    home: restoredHome,
+    badCases,
+    manualReturnFromRestoredFar: true,
+    walkAfterRestore: true,
+    explicitClear: true,
+    noGameplaySaveWrites: true,
+  };
   const result = {
     scope:
       "WindStars DEV URL / isolated game, fixed tick replay / actual Rapier, Three, Liora, HTML touch & keyboard",
@@ -509,6 +682,7 @@ try {
         "tests/m01c-host.mjs",
         "tests/m01m-three-shaft-fixture.mjs",
         "tests/m01c-lab-server.mjs",
+        "tests/m01c-dock.mjs",
         "tests/m01c-accept.mjs",
         "public/liora.glb",
       ].map((p) => [p, sha(p)]),
@@ -516,6 +690,7 @@ try {
     automatic,
     manualDrive,
     emergency,
+    cold,
     frames: hist,
     errors,
   };

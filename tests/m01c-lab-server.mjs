@@ -32,6 +32,31 @@ export async function stage() {
     baseA: provenance.baseA,
     archive: provenance.sourceArchive,
   };
+  // Fail closed if any component which can affect the recreated run changes.
+  const replayFiles = [
+    "src/main.ts",
+    "tests/m01c-host.mjs",
+    "tests/m01c-rider.mjs",
+    "tests/m01c-dock.mjs",
+    "tests/m01m-three-shaft-fixture.mjs",
+    "tests/m01p-host-deps.ts",
+    "src/physics.ts",
+    "public/liora.glb",
+    "package-lock.json",
+  ];
+  // esbuild emits comments with an absolute randomized staging directory.
+  // Strip only those full-line labels, not executable text or config values.
+  const stableModule = module.replace(
+    /^\/\/ [^\n]*m01p-pinned-a-[^\n]*$/gm,
+    "",
+  );
+  pin.host = hash(
+    JSON.stringify([
+      pin,
+      hash(stableModule),
+      ...replayFiles.map((path) => hash(readFileSync(path))),
+    ]),
+  );
   const routes = new Map([
     ["/__m01c_gate.mjs", gate],
     ["/__m01c_sim.mjs", module],
@@ -42,11 +67,16 @@ export async function stage() {
 
 export async function openLab() {
   const { routes, pin } = await stage();
+  const port = Number(process.env.M01C_PORT ?? 0);
+  assert(
+    Number.isInteger(port) && (port === 0 || (port >= 1024 && port <= 65535)),
+  );
   const server = await createServer({
     logLevel: "error",
     server: {
       host: "127.0.0.1",
-      port: 0,
+      port,
+      strictPort: port > 0,
       hmr: false,
       watch: null,
       cors: false,

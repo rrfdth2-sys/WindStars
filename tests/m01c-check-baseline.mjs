@@ -54,6 +54,24 @@ for(const key of ["nominal","jammed"]) {
   }
   for (const [k,n] of Object.entries(maxDelta)) assert(n<=(["s","sAfter","moveGrantM"].includes(k)?1e-6:1e-4),k+": "+n);
   const exact=golden[key].sample.filter(x=>Object.keys(x).every(k=>JSON.stringify(x[k])===JSON.stringify(act[x.tick][k]))).length;
-  receipt[key]={ticks:act.length,maxDelta,archivedSamples:golden[key].sample.length,exactArchivedSamples:exact,station:act.at(-1).s,speed:act.at(-1).speed,phase:act.at(-1).phase};
+  // Cross-check every scalar in the independent archived subset as well.
+  // No tolerance for flags, tick numbers, controls, IDs or unknown fields.
+  const archiveDrift = {};
+  function compare(sample, actual, path) {
+    if (sample && typeof sample === "object") {
+      assert(actual && typeof actual === "object" && Array.isArray(sample) === Array.isArray(actual), path);
+      if (Array.isArray(sample)) assert.equal(actual.length, sample.length, path);
+      for (const [field, value] of Object.entries(sample)) compare(value, actual[field], path ? path + "." + field : field);
+    } else if (typeof sample === "number") {
+      assert(Number.isFinite(actual), path);
+      const delta = Math.abs(sample - actual);
+      const limit = ["s","sAfter","grant.moveGrantM"].includes(path) ? 1e-6 :
+        ["speed","vx","vz","net","angular","engagement","grant.targetSpeedMps"].includes(path) ? 1e-4 : 0;
+      assert(delta <= limit, key + "." + path + ": " + delta);
+      if (delta) archiveDrift[path] = Math.max(archiveDrift[path] ?? 0, delta);
+    } else assert.equal(actual, sample, path);
+  }
+  for (const row of golden[key].sample) compare(row, act[row.tick], "");
+  receipt[key]={ticks:act.length,maxDelta,archivedSamples:golden[key].sample.length,exactArchivedSamples:exact,archiveDrift,station:act.at(-1).s,speed:act.at(-1).speed,phase:act.at(-1).phase};
 }
 console.log(JSON.stringify({...receipt,status:"PASS_ISOLATED_BENCH_REGRESSION",rider:"NOT RUN"},null,2));
