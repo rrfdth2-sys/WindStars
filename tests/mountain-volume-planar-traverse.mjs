@@ -113,27 +113,38 @@ await withBrowser(async page=>{
        const at=p.clone().set(114.5,-9,154.5);
        const invalid={region:book.data.position.region,layer:"L-1",xyz:at.toArray(),yaw:0};
        const candidate=book.data;
+       const before=sessionStorage.getItem(slot);
+       const backupKey=slot.replace(/windstars\.save\.2$/,"windstars.backup.import");
        const bad={...candidate,position:invalid};
        if(world.isDryVolumeWorldLab(at)||world.restore(invalid)!==null)throw Error("spacer accepted while live");
        book.restore(bad); // persists schema-valid input and disables pagehide overwrite
-       return {invalid,raw:sessionStorage.getItem(slot),protected:!book.writable};
+       return {invalid,raw:sessionStorage.getItem(slot),protected:!book.writable,before,backupKey,backup:sessionStorage.getItem(backupKey)};
      },slots.own);
-     assert(injected.protected);assert.deepEqual(JSON.parse(injected.raw).position,injected.invalid);
+     assert(injected.protected);assert(injected.before);assert.equal(injected.backup,injected.before);assert.deepEqual(JSON.parse(injected.raw).position,injected.invalid);
      await page.reload();await ready(page);
-     rejected=await page.evaluate(slot=>{
+     rejected=await page.evaluate(({slot,backupKey})=>{
        const {p,world,book}=debug;
        return {p:p.toArray(),layer:world.layer(p),dry:world.isDryVolumeWorldLab(p),
-         raw:sessionStorage.getItem(slot),record:book.data.position,toast:document.querySelector("#toast")?.textContent};
-     },slots.own);
+         raw:sessionStorage.getItem(slot),backup:sessionStorage.getItem(backupKey),record:book.data.position,toast:document.querySelector("#toast")?.textContent};
+     },{slot:slots.own,backupKey:injected.backupKey});
+     console.log(JSON.stringify({failureControl:{injected:injected.invalid,loaded:rejected.record,position:rejected.p,layer:rejected.layer,notice:rejected.toast,backupIntact:rejected.backup===injected.before}}));
      assert.equal(rejected.layer,"L0");assert(!rejected.dry);
      assert(Math.abs(rejected.p[0])<.1&&Math.abs(rejected.p[2]-115)<.1);
-     assert.deepEqual(rejected.record,injected.invalid);assert.equal(rejected.raw,injected.raw);
+     // main.finish() autosaves the safe landing into this trial's own slot.
+     // The import backup must still be the exact pre-injection witness.
+     assert.notEqual(rejected.raw,injected.raw);assert.equal(rejected.backup,injected.before);
+     const safe=JSON.parse(rejected.raw),bad=JSON.parse(injected.raw);
+     assert.deepEqual(safe.position,rejected.record);
+     assert.equal(safe.position.layer,"L0");assert.notEqual(safe.position.region,injected.invalid.region);
+     assert(Math.hypot(...safe.position.xyz.map((v,i)=>v-rejected.p[i]))<.12);
+     for(const field of ["unlocked","stars","quests","visits","items","enabled"])
+       assert.deepEqual(safe[field],bad[field]);
      assert(rejected.toast?.includes("存档位置不可用"));
      await checkSlots();
    }
  }
  await checkSlots();
- const receipt={paths,rejected:{p:rejected.p,layer:rejected.layer,invalid:rejected.record,notice:rejected.toast},neighborAndOrdinaryPreserved:true};
+ const receipt={paths,rejected:{p:rejected.p,layer:rejected.layer,safeAutoSave:rejected.record,notice:rejected.toast,preImportBackupPreserved:true},neighborAndOrdinaryPreserved:true};
  if(process.argv[2])writeFileSync(process.argv[2],JSON.stringify(receipt,null,2)+"\n");
  console.log(JSON.stringify(receipt));
 });
