@@ -40,6 +40,35 @@ after the pin checks in this CLI; never use the supplier's switch labels as phys
   Candidate rail sits on discrete ties; ballast and full foundation qualification
   remain open. No registry, Forge, Android, official save, merge, B24 or APK change.
 
-Next: turn the single private assembly into physical bodies, derive the actual
-seat, lock and occupancy readings, reject missing-nose / missing-lock / obstructed
-cases before a nominal drive. Verify both ways per wheel, not just exit position.
+## Physical preflight (revision 2, stationary only)
+
+    CHROMIUM=/path/to/chromium node tests/m2-b3-host.mjs PRIVATE_OUTPUT/left-col.glb PRIVATE_RESULTS
+
+Run against the existing real-game asset set (including the ignored public/
+GLBs and Basis decoder). The first boot without them timed out; that was NOT a
+physics result. The re-run opened the game, used its actual scene, renderer and
+Physics class in a separate disposable world, then checked the player coordinates,
+carrier count and both storage snapshots. This is a collision diagnostic, not an
+art preview. See `checks/m2/b3-host.json` for hashes, version and raw samples.
+
+* Earlier rod/stand interference and blade heel overlap required machining
+  the relevant spans. A 36-tick lever trial failed closed on a later stroke.
+  Revision 2 uses a 60-tick request ramp with physical arrival required.
+* Six Rapier bodies keep their original colliders and joints for six consecutive
+  alternating throws. Each physical end and withdrawn pin are checked, not just
+  the requested state. Two blade, two nose, two rod-slot/locking-pin and three
+  occupancy readings come from colliders, joint/body transforms and shape queries;
+  the middle of the turnout is protected separately. The follower drives use real
+  joint feedback, not a claim of independent passive force transfer.
+* All eleven rejection fixtures run before the throws. They inject a hostile
+  grant to the existing M2/lever gates at rest. They test brake **requests**, not
+  the stopping distance of a moving car. The positive control is deliberately
+  disconnected from traction. Only the signed A gate can issue live authority.
+* `m2-native-rig.mjs` and `m2-steel-head.mjs` preserve the previous worker's
+  isolated bench. This test supplies the single B3 layout, not two snapshots.
+  Six unloaded strokes are not a loaded-contact pass. Subsequent exploratory
+  host-physics diagnostics showed intermittent unloading and unstable mechanical
+  feedback under load. Through-drive and real authorization remain HOLD.
+
+Next: preserve seat measurements under load and instrument all four wheels
+through the main crossing and diverging return before any admission decision.

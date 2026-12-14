@@ -93,7 +93,7 @@ def build(proof, target):
     # Do not patch the received schema, declare it confirmed, or silently clip
     # its three out-of-domain fields. Accept only this checksum-bound fixture.
     spec = RailSpecConfig(spec_source="M2_LEFT_LAB_ONLY_V1", **CANONICAL)
-    sig = dict(schema="m2.b3.lab.v1", hand="left", ports=proof['ports'],
+    sig = dict(schema="m2.b3.lab.v1", fittingRevision=2, hand="left", ports=proof['ports'],
                spec=dataclasses.asdict(spec), seed=101, tip=TIP, heel=HEEL, bar=BAR_Z,
                throw=THROW, halfNose=HALF_NOSE, cut=CUT, radius=R, supplier=proof["b3"])
     asset_id = "m2.left.lab."+digest(json.dumps(sig,sort_keys=True).encode())[:16]
@@ -196,7 +196,7 @@ def build(proof, target):
     # Wing heads at each end support the wheel up to the true rotating
     # insert, with a radial cut for *both* corners through the entire swing.
     for label,a,b,role in [
-        ("closure_main",HEEL+.002,FROG-.64,"closure"),
+        ("closure_main",HEEL+.0045,FROG-.64,"closure"),
         ("wing_main_in",FROG-.64,FROG-CUT,"wing"),
         ("wing_main_out",FROG+CUT,FROG+.64,"wing"),
         ("exit_main",FROG+.64,TRACK["mainLength"],"exit")]:
@@ -205,11 +205,11 @@ def build(proof, target):
         install(label,role,mc)
 
     ro=R+G
-    before=[*((section(ro,z),z,-asin((z-D)/ro)) for z in np.linspace(HEEL+.002,4.30,10)),
+    before=[*((section(ro,z),z,-asin((z-D)/ro)) for z in np.linspace(HEEL+.0045,4.30,10)),
             point_on_branch(ro,ro*BETA-.64)]
     # Cut normal to local blade at heel to avoid a nonzero seam across width.
     faces=[edge(*p) for p in before]
-    faces[0]=blade_edges(HEEL+.002,False)
+    faces[0]=blade_edges(HEEL+.0045,False)
     mc=MeshCollector()
     swept(mc,faces)
     install("closure_branch","closure",mc)
@@ -244,7 +244,7 @@ def build(proof, target):
     # retracting locking pin, and a lever on the vendor's original shaft axis.
     mc=MeshCollector()
     box(mc,(STAND, .15, BAR_Z-.13),(.29,.30,.12))
-    box(mc,(STAND,.28,BAR_Z-.06),(.12,.08,.06))
+    box(mc,(STAND,.28,BAR_Z-.078),(.12,.08,.072))
     install("stand","stand",mc,(0.,0.,0.))
     mc=MeshCollector()
     dz=.111
@@ -254,8 +254,8 @@ def build(proof, target):
     for x,w in [(STAND+.062,.060),(STAND-THROW/2,THROW-.064),(STAND-THROW-.062,.060)]:
         box(mc,(x,0.,dz),(w,.034,.19))
     box(mc,(STAND-THROW/2,0.,dz+.085),(.365,.034,.021))
-    for x in (-.506,.307):
-        box(mc,(x,.023,0.),(.015,.046,.023))
+    for x in (-.504,.305):
+        box(mc,(x,.0155,0.),(.008,.031,.018))
     install("connecting_rod","rod",mc,(0.,.088,BAR_Z),"slide_x",[0.,THROW])
     mc=MeshCollector()
     box(mc,(0.,.07,0.),(.048,.14,.048))

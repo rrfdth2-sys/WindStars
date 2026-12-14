@@ -1,0 +1,131 @@
+// DEV-only sensor/grant rejection rig. M2 is real; the grant is an
+// intentionally adversarial INPUT. There is no positive movement authority.
+import { makeRig } from "./m2-native-rig.mjs";
+import { gates, oneAssembly } from "./m2-b3-assembly.mjs";
+
+function check(v,msg){if(!v)throw Error("M2/negative: "+msg)}
+const snapshot=t=>({flags:t.flags.map(Number).join(""),locked:t.locked,
+  missing:t.missing,occupied:t.occupancy,stroke:Object.fromEntries(Object.entries(t.p)
+    .map(([k,x])=>[k,Number.isFinite(x)?+x.toFixed(6):null]))});
+const actual=(a)=>a.advance(0,{free:true,tickBefore(i){if(!i)a.assembly.drive()}});
+const grant=(tr,tick,turnout="main")=>({tick,turnout,routeId:tr.ids[turnout],
+  direction:1,moveGrantM:.01,targetSpeedMps:.5});
+
+function prime(a,g){
+ const tr=a.assembly;
+ for(let n=0;n<50;n++)actual(a);
+ for(let n=0;n<14;n++){
+   const r=tr.sensors();
+   check(r.locked==="main"&&!r.occupancy.busy,"wrong initial setup");
+   const reply=g.step(tr.m2Input(n,r,a.sample()));
+   check(!reply.permit&&!!reply.handshake===(n===13),"initial handshake "+n);
+   actual(a);
+ }
+}
+
+const mutations=["missing_nose","pin_removed","unlocked","jam","not_seated",
+     "occupied_entry","occupied_main","occupied_diverging","occupied_middle",
+     "occupied_during_throw","wrong_route"];
+function negative(host,models,scene,kind){
+ const a=makeRig(host,models,scene,{layout:oneAssembly}), tr=a.assembly;
+ try{
+   const g=gates();prime(a,g);
+   const at=a.sample().s;
+   let obstacle,contactNs=0,requested=null;
+   const wind=(n)=>{
+     for(let i=0;i<n;i++){
+       actual(a);
+       if(obstacle)for(const c of tr.parts.get("switch_blade_div_side").cols){
+         a.w.contactPair(c,obstacle,m=>{for(let j=0;j<m.numContacts();j++)contactNs+=Math.max(0,m.contactImpulse(j));});
+       }
+     }
+   };
+   if(kind==="missing_nose"||kind==="pin_removed"){
+     tr.withdraw(kind==="missing_nose"?"nose":"lock");wind(2);
+     check(!tr.sameSet(),"loss not detected");
+   }else if(kind==="jam"||kind==="not_seated"||kind==="unlocked"||kind==="occupied_during_throw"){
+     if(kind==="jam")obstacle=tr.blocker([-.415,.149,1.55],[.02,.022,.04]);
+     a.w.updateSceneQueries();requested=tr.request("branch");
+     check(requested,"release refused before fault");
+     wind(kind==="unlocked"?10:kind==="jam"?152:38);
+     if(kind==="occupied_during_throw"){
+       tr.blocker([0.,.8,3.5],[.22,.3,.3]);a.w.updateSceneQueries();wind(5);
+       check(tr.state().trip==="OCCUPIED","late obstruction ignored");
+     }
+     if(kind==="jam"){
+       check(contactNs>0&&tr.state().trip&&!tr.sensors().lock,"no physical obstruction or unsafe lock");
+     }
+     if(kind==="unlocked")check(tr.sensors().p.lock>.9&&!tr.sensors().lock,"pin retraction not observed");
+     if(kind==="not_seated"){
+       const {p}=tr.sensors();check(p.main>.05&&p.main<.95&&!tr.sensors().seated,"not mid-stroke");
+     }
+   }else if(kind.startsWith("occupied_")){
+     const zone={occupied_entry:"entry",occupied_main:"straight_exit",occupied_diverging:"diverging_exit"}[kind];
+     const key="occupancy_sensor_"+zone;
+     const p=zone?[...tr.info.sensors[key]]:[0.,.18,3.5];p[1]=.71;
+     tr.blocker(p,[.14,.32,.13]);a.w.updateSceneQueries();wind(1);
+     const r=tr.sensors();
+     check(r.occupancy.busy&&(!zone||r.occupancy.zones[key]>0),"occupancy probe miss "+kind);
+     requested=tr.request("branch");check(!requested,"live switch accepted over object");
+     check(r.locked==="main","occupied turnout changed");
+   }
+   const sensor=tr.sensors(),next=grant(tr,14,kind==="wrong_route"?"branch":"main");
+   const o=g.step(tr.m2Input(14,sensor,a.sample(),next));
+   check(!o.permit&&o.motorDirection===0&&o.handshake===null&&o.brake!=="none","unsafe grant "+kind);
+   if(["missing_nose","pin_removed","jam","wrong_route"].includes(kind)||kind.startsWith("occupied_"))
+     check(o.brake==="emergency","expected emergency: "+kind);
+   check(Math.abs(a.sample().s-at)<.001,"negative moved the stationary cart");
+   return {kind,permit:o.permit,handshake:o.handshake,brake:o.brake,reason:o.m2Reason,
+      trip:tr.state().trip,requested,obstructionImpulseNs:contactNs,observed:snapshot(sensor)};
+ }finally{a.free()}
+}
+
+function fullStroke(host,models,scene,render){
+ const a=makeRig(host,models,scene,{layout:oneAssembly, show:!!render}),tr=a.assembly;
+ try{
+   const g=gates();prime(a,g);
+   const start=snapshot(tr.sensors());
+   const inputs=tr.m2Input(14,tr.sensors(),a.sample(),grant(tr,14));
+   const positive=g.step(inputs);
+   check(positive.permit&&positive.motorDirection===1,"negative harness permanently closed");
+   // No step ever hands the artificial positive output to the motor.
+   const cycles=[];
+   for(let lap=0;lap<6;lap++){
+     const target=lap%2?"main":"branch";
+     check(tr.request(target),"throw refused "+lap);
+     let mid,unlocked=0,arrived=0,maxError=0,early=0;
+     const prior=tr.sensors(),minima={...prior.p},maxima={...prior.p};
+     for(let k=1;k<=130;k++){
+       actual(a);const t=tr.sensors();
+       check(tr.sameSet(),"replaced member");
+       for(const key of Object.keys(t.p)){
+         minima[key]=Math.min(minima[key],t.p[key]);maxima[key]=Math.max(maxima[key],t.p[key]);
+         check(t.p[key]>-.005&&t.p[key]<1.005,"limit breach "+key+":"+t.p[key]);
+       }
+       if(t.p.lock>.99)unlocked++;
+       if(Math.abs(t.p.rod-.5)<.025&&!mid)mid=snapshot(t);
+       if(t.p.rod>.02&&t.p.rod<.98&&(t.lock||t.locked||t.p.lock<.99))early++;
+       for(const key of ["main","branch","nose"])maxError=Math.max(maxError,Math.abs(t.p.rod-t.p[key]));
+       if(t.locked===target&&!arrived)arrived=k;
+     }
+     const final=tr.sensors();
+     check(mid&&arrived&&final.locked===target&&unlocked>0&&!early&&!tr.state().trip,"throw failed "+lap);
+     for(const key of Object.keys(minima))check(minima[key]<.005&&maxima[key]>.995,"incomplete "+key);
+     cycles.push({target,firstLockedTick:arrived,pinWithdrawnTicks:unlocked,maxFollowerDelta:maxError,
+       prematureLockTicks:early,mid,final:snapshot(final)});
+     if(lap===0)render?.(a);
+   }
+   return {initial:start,samePhysicalBodies:tr.sameSet(),jointCount:6,
+      strokeTicks:cycles.length*130,cycles,controlWitness:"hypothetical matching grant recognised at rest; not sent to traction"};
+ }finally{a.free()}
+}
+
+export function preflight(host,models,scene,render){
+ const t=performance.now();
+ const negatives=mutations.map(k=>negative(host,models,scene,k));
+ const stroke=fullStroke(host,models,scene,render);
+ return {schema:"m2.b3.host.rejections.v1",step:host.step,ms:performance.now()-t,
+    negatives,stroke,gate:"ISOLATED_STATIONARY_ONLY",authority:"HOLD",throughDrive:"NOT RUN",
+    leverLink:"servo followers from measured physical joints; no independent mechanical force-transfer claim",
+    android:"NOT RUN"};
+}

@@ -1,0 +1,246 @@
+// One opt-in COL asset, one world. No route-specific colliders are swapped.
+// Sensor data comes from Rapier bodies / queries, never from commands or meshes.
+import { createM2SeatInterlock } from "./m01m2-seat-interlock.mjs";
+
+const check=(v,msg)=>{if(!v)throw Error("B3_"+msg)};
+const clamp=x=>Math.max(0,Math.min(1,x));
+const roles=["stock","blade","frog","wing","closure","exit"];
+const ids={main:"m2.b3.left.main",branch:"m2.b3.left.branch"};
+const pins={blade:"m2.b3.blade",frog:"m2.b3.frog",lock:"m2.b3.lock",occupancy:"m2.b3.occupancy"};
+export const gates=()=>createM2SeatInterlock({routeIds:ids,sensorIds:pins,
+  leverOptions:{stations:[2.55,7.5],stationWindow:.05,settleTicks:12}});
+const label={main:"switch_blade_div_side",branch:"switch_blade_str_side",nose:"frog_point_movable",
+  rod:"connecting_rod",lever:"throw_lever",lock:"locking_pin"};
+const masses={blade:13,lever:6,rod:8,pin:1,frog:7};
+const colors={stock:0xb7c9dd,guard:0x708ea8,wing:0xb88556,blade:0x76d8df,frog:0xffce55,
+  closure:0x95aebe,exit:0xa6b1c6,sleeper:0x785744,rod:0xba5838,stand:0x58717f,lever:0xe03d1c,pin:0xfde025};
+const normalize=(x,[lo,hi])=>(x-lo)/(hi-lo);
+
+// The supplier COL exposes a box at each 12-triangle span. In the host,
+// tapered tips and mitered bends are exact 8-corner convex prisms instead.
+// The SHA and primitive topology are checked before constructing any solid.
+function colliders(R,T,g){
+ const p=g.attributes.position,idx=g.index?.array;
+ check(p&&idx&&p.count%24===0&&idx.length===p.count*1.5,"NOT_SOLID");
+ const out=[];
+ for(let i=0;i<p.count;i+=24){
+   const corners=new Map(),bounds=new T.Box3();
+   for(const k of idx.slice(i*1.5,i*1.5+36)){
+     check(k>=i&&k<i+24,"SPAN_INDEX");
+     const v=new T.Vector3().fromBufferAttribute(p,k);
+     bounds.expandByPoint(v);corners.set(v.toArray().join(),v);
+   }
+   check(corners.size===8,"SHAPE_DRIFT");
+   const vv=[...corners.values()];
+   if(vv.every(v=>["x","y","z"].every(k=>v[k]===bounds.min[k]||v[k]===bounds.max[k]))){
+     const halves=bounds.getSize(new T.Vector3()).multiplyScalar(.5);
+     check(Math.min(...halves.toArray())>0,"DEGENERATE_BOX");
+     out.push(R.ColliderDesc.cuboid(...halves.toArray()).setTranslation(...bounds.getCenter(new T.Vector3()).toArray()));
+   }else{
+     const c=R.ColliderDesc.convexHull(Float32Array.from(vv.flatMap(v=>v.toArray())));
+     check(c,"DEGENERATE_HULL");out.push(c);
+   }
+ }
+ return out;
+}
+
+export function oneAssembly({R,T,w,group,models,origin,show}){
+ const {X,Y,Z}=origin;
+ const V=(...v)=>new T.Vector3(...v),Q=()=>new T.Quaternion();
+ const base=Q().setFromAxisAngle(V(0,1,0),Math.PI/2), shift=V(X+4,Y,Z);
+ const toWorld=v=>V(...v).applyQuaternion(base).add(shift);
+ const local=b=>V().copy(b.translation()).sub(shift).applyQuaternion(base.clone().invert());
+ const asset=models.single.clone(true).children[0],info=asset.userData;
+ check(info.schema==="m2.b3.lab.v1"&&asset.children.length===33,"WRONG_ASSET");
+ check(Object.keys(info.sensors).length===9,"SENSOR_SET");
+ const anchor=w.createRigidBody(R.RigidBodyDesc.fixed().setTranslation(...shift.toArray()).setRotation(base));
+ const parts=new Map(),steel=new Map(),extras=new Map(),owned=new Set();
+ const grade=(name)=>parts.get(name);
+ const one=(id)=>grade(label[id]);
+ const zero=V(0,0,0);
+ for(const m of [...asset.children]){
+   check(m.isMesh&&!parts.has(m.name),"ROLE_MISSING_OR_DUPLICATE");
+   const {component:role,motion,limits}=m.userData;
+   const pos=m.position.clone(), game=toWorld(pos.toArray()), q=base.clone().multiply(m.quaternion);
+   const descs=colliders(R,T,m.geometry),isRail=roles.includes(role);
+   const node={id:m.name,role,motion,limits,axis:motion?.slice(-1),mesh:m,pos,cols:[]};
+   parts.set(m.name,node);
+   if(show){
+     m.material=new T.MeshBasicMaterial({color:colors[role]});
+     m.position.copy(game);m.quaternion.copy(q);group.add(m);
+   }
+   const d=motion?R.RigidBodyDesc.dynamic().setCanSleep(false).setGravityScale(0):
+     R.RigidBodyDesc.fixed();
+   node.body=w.createRigidBody(d.setTranslation(...game.toArray()).setRotation(q));
+   for(const [i,desc] of descs.entries()){
+     const name=m.name+":"+i;
+     if(motion)desc.setMass(masses[role]/descs.length);
+     const c=w.createCollider(desc.setFriction(0).setRestitution(0),node.body);
+     node.cols.push(c);owned.add(c.handle);
+     (isRail?steel:extras).set(name,c);
+   }
+   if(motion){
+     const a=V();a[node.axis]=1;
+     const revolute=motion.startsWith("hinge");
+     const pivot=pos.clone();
+     if(!revolute)pivot[node.axis]=0;
+     const data=revolute?R.JointData.revolute(pivot,zero,a):R.JointData.prismatic(pivot,zero,a);
+     const joint=w.createImpulseJoint(data,anchor,node.body,true);
+     joint.setLimits(Math.min(...limits),Math.max(...limits));
+     joint.configureMotorModel(R.MotorModel.AccelerationBased);
+     node.joint=joint;
+   }
+ }
+ const movers=[...parts.values()].filter(n=>n.motion);
+ check(movers.length===6&&Object.values(label).every(k=>grade(k)?.joint),"NO_MECHANISM");
+ const ref=movers.map(n=>[n.id,n.body.handle,n.cols.map(c=>c.handle),n.joint.handle]);
+ const intact=n=>!!n&&n.body.isValid()&&n.body.isEnabled()&&
+   (!n.motion||n.joint.isValid())&&n.cols.length>0&&n.cols.every(c=>c.isValid()&&c.isEnabled()&&!c.isSensor());
+ const sync=()=>{
+    if(!show)return;
+    for(const n of parts.values()){
+      n.mesh.visible=intact(n);
+      if(n.mesh.visible){n.mesh.position.copy(n.body.translation());n.mesh.quaternion.copy(n.body.rotation());}
+    }
+ };
+ const val=n=>{
+   if(!intact(n))return NaN;
+   if(n.motion.startsWith("slide"))return local(n.body)[n.axis];
+   const q=base.clone().invert().multiply(Q().copy(n.body.rotation()));
+   const a=2*Math.atan2(q[n.axis],q.w);
+   return Math.atan2(Math.sin(a),Math.cos(a));
+ };
+ const u=n=>normalize(val(n),n.limits);
+ const command=(id,x)=>{
+   const n=one(id);
+   if(!intact(n))return;
+   const [a,b]=n.limits;
+   n.joint.configureMotorPosition(a+clamp(x)*(b-a),3600,120);
+ };
+ const hit=(id,p,top)=>{
+    const n=one(id);
+    if(!intact(n)||!Number.isFinite(val(n)))return false;
+    return n.cols.some(c=>c.containsPoint(toWorld([p[0],top-.020,p[2]])));
+ };
+ const anchors=info.sensors;
+ const readPin=(name)=>{
+   if(!Number.isFinite(val(one("rod")))||!Number.isFinite(val(one("lock"))))return false;
+   // A pin has only vertical travel. Route identity comes from the *other*
+   // solid: which physical hole of the carriage is under the seated pin.
+   const rod=one("rod"),slot=V(...anchors[name]).sub(rod.pos)
+     .applyQuaternion(Q().copy(rod.body.rotation())).add(rod.body.translation());
+   const lock=one("lock"),b=lock.body.translation();
+   return Math.hypot(b.x-slot.x,b.z-slot.z)<.0015&&Math.abs(b.y-Y-.035)<.0006&&
+     lock.cols.some(c=>c.containsPoint(slot));
+ };
+ const occupied=()=>{
+   const zones={};
+   for(const [k,where] of Object.entries(anchors))if(k.startsWith("occupancy_")){
+     const exit=k.endsWith("diverging_exit"),rot=exit?
+       base.clone().multiply(Q().setFromAxisAngle(V(0,1,0),-Math.PI/6)):base;
+     let count=0;
+     const p=toWorld(where);p.y+=.865;
+     w.intersectionsWithShape(p,rot,new R.Cuboid(.76,.85,.35),c=>{
+       if(!owned.has(c.handle)&&!c.isSensor())count++;return true;
+     });
+     zones[k]=count;
+   }
+   // Also protect the gaps between detectors, including a stationary vehicle
+   // fully inside the turnout, not just wheel pulses at the three ports.
+   let block=0;
+   w.intersectionsWithShape(toWorld([-.75,1.05,3.45]),base,new R.Cuboid(1.58,.852,3.45),c=>{
+     if(!owned.has(c.handle)&&!c.isSensor())block++;return true;
+   });
+   return {zones,block,busy:block>0||Object.values(zones).some(Boolean)};
+ };
+ const sensors=()=>{
+    const p=Object.fromEntries(Object.keys(label).map(k=>[k,u(one(k))]));
+    const speed=Object.fromEntries(Object.keys(label).map(k=>{
+      const n=one(k);if(!intact(n))return [k,Infinity];
+      const v=n.motion.startsWith("slide")?n.body.linvel():n.body.angvel();
+      return [k,Math.hypot(v.x,v.y,v.z)];
+    }));
+    const b0=hit("main",anchors.blade_div_closed_sensor,.18);
+    const b1=hit("branch",anchors.blade_str_closed_sensor,.18);
+    const n0=hit("nose",anchors.frog_straight_seat_sensor,.18);
+    const n1=hit("nose",anchors.frog_diverging_seat_sensor,.18);
+    const l0=readPin("lock_pin_straight_sensor"), l1=readPin("lock_pin_diverging_sensor");
+    const occupancy=occupied(),missing=[...parts.values()].filter(n=>!intact(n)).map(n=>n.id);
+    const end=(a,b,list)=>!missing.length&&a!==b&&list.every(k=>Math.abs(p[k]-(b?1:0))<=.002&&speed[k]<.012)?
+        (b?"branch":"main"):null;
+    const blade=end(b0,b1,["main","branch","rod","lever"]),nose=end(n0,n1,["nose"]);
+    const lock=end(l0,l1,["rod"])&&speed.lock<.004?(l1?"branch":"main"):null;
+    const seated=blade&&blade===nose?blade:null;
+    const locked=!trip&&seated&&lock===seated?lock:null;
+    return {p,speed,flags:[b0,b1,n0,n1,l0,l1],occupancy,missing,blade,nose,lock,seated,locked};
+ };
+ function m2Input(tick,t,sample,grant=null){
+   const {p,blade,nose,lock,locked,occupancy}=t;
+   const tag=(key,route)=>({sensorId:pins[key],tick,routeId:ids[route]??null});
+   return {tick,s:sample.s,velocityMps:sample.vx,actual:{
+     // Fixed forward fixture, not a new gearbox or a game movement grant.
+     gearPosition:1,gearDetent:true,turnoutPosition:clamp(p.lever),turnoutDetent:!!locked},
+     grant,m2:{
+       blade:{...tag("blade",blade),position:clamp(p.main),seated:!!blade,travelling:t.speed.main>.012||t.speed.branch>.012},
+       frog:{...tag("frog",nose),position:clamp(p.nose),seated:!!nose,travelling:t.speed.nose>.012},
+       lock:{...tag("lock",lock),locked:!trip&&!!lock},
+       occupancy:{...tag("occupancy",locked??t.seated??"main"),clear:!occupancy.busy}
+     }};
+ }
+ let phase="locked",goal="main",elapsed=0,trip=null,handle=0;
+ function request(route){
+   const t=sensors();
+   if(!Object.hasOwn(ids,route)||trip||phase!=="locked"||!t.locked||t.occupancy.busy||route===t.locked)return false;
+   phase="release";goal=route;elapsed=0;return true;
+ }
+ function drive(){
+   const t=sensors();
+   if(t.missing.length)trip="MISSING_SOLID";
+   else if(!Object.values(t.p).every(Number.isFinite))trip="NONFINITE_POSE";
+   if(phase!=="locked"&&t.occupancy.busy)trip="OCCUPIED";
+   if(phase!=="locked"&&!trip){
+      if(++elapsed>145)trip="STROKE_TIMEOUT";
+      if(["main","branch","nose"].some(k=>Math.abs(t.p.rod-t.p[k])>.12))trip="FOLLOWER_DISAGREEMENT";
+   }
+   if(trip){
+      if(phase!=="fault")for(const k of Object.keys(label)){
+        if(Number.isFinite(t.p[k]))command(k,t.p[k]);
+      }
+      phase="fault";return;
+   }
+   if(phase==="release"&&Math.abs(t.p.lock-1)<.005&&t.speed.lock<.012)phase="travel";
+   if(phase==="travel"){
+     handle=clamp(handle+(goal==="main"?-1:1)/60);
+     if(t.seated===goal)phase="engage";
+   }
+   if(phase==="engage"&&t.locked===goal)phase="locked";
+   // Coupled servo experiment. Only the lever and pin get commands. Actual
+   // joint positions drive the followers, never commanded animation progress.
+   command("lock",phase==="release"||phase==="travel"?1:0);
+   command("lever",handle);
+   const theta=val(one("lever")),lo=one("lever").limits[0];
+   command("rod",(Math.sin(theta)-Math.sin(lo))/(-2*Math.sin(lo)));
+   const r=clamp(t.p.rod),sweep=-one("main").limits[1];
+   command("main",Math.asin(r*Math.sin(sweep))/sweep);
+   command("branch",1-Math.asin((1-r)*Math.sin(sweep))/sweep);
+   command("nose",r);
+ }
+ function withdraw(id){
+    const n=one(id);check(intact(n),"BAD_WITHDRAWAL");
+    w.removeCollider(n.cols[0],true);
+    n.mesh.visible=false;
+ }
+ function blocker(center,half){
+   const p=toWorld(center);
+   const c=w.createCollider(R.ColliderDesc.cuboid(...half).setRotation(base).setTranslation(...p.toArray()));
+   if(show){
+     const m=new T.Mesh(new T.BoxGeometry(...half.map(v=>2*v)),new T.MeshBasicMaterial({color:0xff1010}));
+     m.position.copy(p);m.quaternion.copy(base);group.add(m);
+   }
+   return c;
+ }
+ const sameSet=()=>movers.every((n,i)=>intact(n)&&n.body.handle===ref[i][1]&&n.joint.handle===ref[i][3]&&
+    n.cols.every((c,j)=>c.handle===ref[i][2][j]));
+ return {steel,extras,info,parts,sync,sensors,drive,m2Input,request,withdraw,blocker,sameSet,
+  state:()=>({phase,goal,elapsed,trip}),ids};
+}
