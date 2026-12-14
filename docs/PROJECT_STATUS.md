@@ -2,6 +2,9 @@
 
 ## 最新跨会话交接 · 2026-12-13（优先于下文历史）
 
+### P3 从远端精确复跑成功 · 2026-12-14（UTC+8）
+主工作区恢复可写后，清洁检出 21b67b3 实际 Chromium/Rapier 复跑并立即归档 [回执 1eeef3e](https://github.com/rrfdth2-sys/WindStars/blob/1eeef3ed6265bb58710d6c38347a72d9d2db7d94/checks/mountain-volume-lab/closed-columns-replay-21b67b3.json)；12/12 可站、双层各 97 步、旧地表复位坐标逐值相同、旧槽保护未变。澄清：原生仍将未登记试块识别为 L0，新洞与正式存档、入口水域、6591全段回归仍 NOT RUN；正式地图没改。
+
 ### 重连后的 P2/P3 源码保全 · 2026-12-14（UTC+8）
 云执行端重连中断了两项隔离测试的原始回执入库；重连快照未找到最新工作目录，旧原始回执恢复 UNKNOWN。P2 [e992fac 护边源码](https://github.com/rrfdth2-sys/WindStars/blob/e992fac7a184f3bb2036044d9712c7dd789df8c/docs/E10B_BRIDGING_STAIR_JOIN.md)：断线前采用实际可见网格加已有静态结构角色，观察两组 14/14；默认攀爬护边的四条斜压路线失败；重连后源码语法过，真实回执需重新生成，正式准入仍 HOLD。P3 [779a76c 封闭干洞列源码](https://github.com/rrfdth2-sys/WindStars/blob/779a76c467e8a932a75527fbae2ec2e6e98a3118/docs/MOUNTAIN_P3_CLOSED_COLUMNS_LAB.md)：隔离原型不拦截浏览器响应；断线前观察生成 26 列/296 三角、两低振幅试片各走 97 步，原生楼层仍 L0，旧档复跑未保全 UNKNOWN。两线分别从 Git 恢复，不改正式地图、主线或 APK。
 
