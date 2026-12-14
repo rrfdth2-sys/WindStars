@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import {readFileSync,writeFileSync} from "node:fs";
 const [before,after,out]=process.argv.slice(2);
 const [a,b]=[before,after].map(p=>JSON.parse(readFileSync(p)));
-const id="loop-straight-cross-117";
+const id="loop-straight-cross-97";
 for(const k of ["marks","lines","old"])assert.deepEqual(a[k],b[k]);
 assert.equal(a.old,"original-miners-loop-slot-untouched");
 for(const name of Object.keys(a.meshes))if(name!=="network/geology")assert.deepEqual(a.meshes[name],b.meshes[name]);
