@@ -164,7 +164,10 @@ export function mountRock(
        float mortar=1.-smoothstep(.010,.024,abs(fract(h/.285)-.5)*.285);
        vec3 ashlar=mix(vec3(.124,.122,.153),vec3(.077,.082,.109),mortar)
                     *(.76+grit*.54);
-       diffuseColor.rgb=mix(diffuseColor.rgb,ashlar,cut*.96*socket.z*(socket.w>0.5?1.-smoothstep(3.27,3.33,abs(q.x)):1.));
+       vec3 face=normalize(cross(dFdx(p0),dFdy(p0)));
+       float faceCut=socket.w>0.5
+         ?smoothstep(.66,.80,abs(face.z))*(1.-smoothstep(3.27,3.33,abs(q.x))):1.;
+       diffuseColor.rgb=mix(diffuseColor.rgb,ashlar,cut*.96*socket.z*faceCut);
        }
      `:""}
    }
