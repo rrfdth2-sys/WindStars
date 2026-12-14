@@ -1,0 +1,259 @@
+--- a/physics/cart-dynamics.ts
++++ b/physics/cart-dynamics.ts
+@@ -1,13 +1,18 @@
+ import type { Dir, Gear } from '../transport.types.ts';
+-import { massProperties, maxStableStep, type MassProperties, type PhysicsConfig } from './config.ts';
++import { massProperties, maxStableStep, validateConfig, type MassProperties, type PhysicsConfig } from './config.ts';
+ import { LongitudinalController, stoppingDistance, type DriveCommand, type LongitudinalTelemetry } from './longitudinal.ts';
+ import { railForces, type BodyState, type BogieState, type PointForce } from './rail.ts';
+ import { curveSpeedLimit, lateralRisk, type RiskLevel } from './safety.ts';
+ import type { SpeedZone, TrackPath } from './track-path.ts';
+ import type { Quat, Vec3 } from './vec.ts';
+-import { add, cross, dot, isFiniteVec, mul, quatFromBasis, rotate, unit, v3, UP } from './vec.ts';
+-
++import { add, cross, dot, isFiniteVec, mul, norm, quatFromBasis, rotate, unit, v3, UP } from './vec.ts';
++
++export type ForceOwner =
++  | { kind:'RAPIER_CONTACTS'; treadAndFlange:true; physicalBumper:true; tick:number; supportConfirmed:boolean }
++  | { kind:'A2_SURROGATE_EXCLUSIVE'; treadAndFlange:false; physicalBumper:false };
+ export interface StepContext {
++  // Required for a host step; absent never selects the experimental surrogate.
++  owner?: ForceOwner;
+   h: number;
+   path: TrackPath;
+   /** 行驶方向在进路坐标中的符号 */
+@@ -30,14 +35,20 @@
+   | { type: 'EMERGENCY_BRAKE'; active: boolean }
+   | { type: 'DERAILED'; cause: 'LATERAL_ACCEL' | 'CONSTRAINT' }
+   | { type: 'ADHESION_LIMIT' }
+-  | { type: 'FAULT'; code: 'INVALID_NUMERIC' | 'STEP_TOO_LARGE' | 'NEGATIVE_STEP' };
++  | { type: 'FAULT'; code: 'INVALID_NUMERIC' | 'STEP_TOO_LARGE' | 'NEGATIVE_STEP' | 'UNKNOWN_FORCE_OWNER' | 'INVALID_CONTACT_TICK' };
+ 
+ export interface DynamicsOutput {
+   /** 宿主先清除上步持续力，再施加下列力/力矩；impulses 只施加一次 */
+   forces: PointForce[];
+   impulses: { point: Vec3; impulse: Vec3 }[];
+   torque: Vec3;
+-  state: { q: number; edgeId: string; s: number; facing: Dir; v: number; stopped: boolean; derailed: boolean; fault: boolean };
++  forceOwner: 'none' | 'A2_SURROGATE_EXCLUSIVE';
++  // A stopped observation never grants a route. An external policy owns physical movement permission.
++  authorityEligible: false;
++  state: { q: number|null; edgeId: string|null; s: number|null; facing: Dir|null; v: number|null;
++    stopped: boolean; derailed: boolean; fault: boolean; measuredSpeed: number|null;
++    observation: 'unavailable'|'physical'|'platform'|'derailed'|'surrogate'; quietTicks:number };
++
+   telemetry: (LongitudinalTelemetry & { lateralAccel: number; riskRatio: number; bogies: [BogieState, BogieState] }) | null;
+   events: PhysicsEvent[];
+ }
+@@ -60,12 +71,21 @@
+   private derailTimer = 0;
+   private derailed = false;
+   private inBuffer = false;
++  private hostFault = false;
++  private boundOwner: ForceOwner['kind'] | null = null;
++  private contactTick: number | null = null;
++  private contactDwell = 0;
++  private contactPath: TrackPath | null = null;
+   private risk: RiskLevel = 'OK';
+   private emergencyOn = false;
+   private zones: { path: TrackPath; mass: number; list: SpeedZone[] } | null = null;
+ 
+   constructor(config: PhysicsConfig, payloadKg = 0) {
+-    this.config = config;
++    let problems: string[];
++    try { problems=validateConfig(config); } catch { problems=['unknown config shape']; }
++    if(problems.length)throw new RangeError('M01A2_INVALID_CONFIG: '+problems.join('; '));
++    this.config = structuredClone(config);
++    config = this.config;
+     this.tare = massProperties(config, 0);
+     this.mp = massProperties(config, payloadKg);
+     this.stable = maxStableStep(config);
+@@ -75,16 +95,24 @@
+ 
+   /** 仅允许静止时变更；返回 false 表示拒绝 */
+   setPayload(kg: number, speed: number): boolean {
+-    if (Math.abs(speed) > this.config.control.stopSpeed || !(kg >= 0 && kg <= this.config.body.maxPayloadKg)) return false;
++    if (!Number.isFinite(speed) || Math.abs(speed) > this.config.control.stopSpeed || !(kg >= 0 && kg <= this.config.body.maxPayloadKg)) return false;
+     this.mp = massProperties(this.config, kg);
+     return true;
+   }
+ 
+   /** 进路更换、读档、救援后调用。qHint 为车体质心在新进路上的逻辑坐标 */
+   resetTracking(qHint: number | null = null) {
++    if (qHint!==null && !Number.isFinite(qHint)) return;
+     this.q = qHint; this.bogieQ = null; this.derailTimer = 0; this.inBuffer = false;
+   }
+-  rescue(qHint: number) { this.resetTracking(qHint); this.derailed = false; this.controller.reset(); }
++  rescue(qHint: number) {
++    // An explicit rescue may reset model tracking only after real consecutive
++    // supported samples. It does not release movement authority or move a body.
++    if (!this.contactPath || this.contactDwell<12 || !Number.isFinite(qHint) ||
++        qHint<0 || qHint>this.contactPath.length) return false;
++    this.resetTracking(qHint); this.hostFault=false; this.derailed=false;
++    this.contactDwell=0; this.controller.reset(); return true;
++  }
+ 
+   stoppingDistance(v: number, sinGrade = 0, kind: 'service' | 'emergency' = 'service') {
+     return stoppingDistance(this.config, this.mp, v, sinGrade, kind);
+@@ -117,6 +145,7 @@
+   }
+ 
+   private checkStep(h: number): PhysicsEvent | null {
++    if (!Number.isFinite(h)) return {type:'FAULT',code:'INVALID_NUMERIC'};
+     if (!(h > 0)) return { type: 'FAULT', code: 'NEGATIVE_STEP' };
+     if (h > this.stable + 1e-12) return { type: 'FAULT', code: 'STEP_TOO_LARGE' };
+     return null;
+@@ -145,17 +174,59 @@
+   /** 刚体模式：读宿主状态，输出力。绝不输出坐标。 */
+   stepBody(body: BodyState, ctx: StepContext): DynamicsOutput {
+     const { path, travel } = ctx, c = this.config;
+-    const empty = (fault: boolean, events: PhysicsEvent[]): DynamicsOutput => ({
+-      forces: [], impulses: [], torque: v3(), telemetry: null, events,
+-      state: { ...this.edgeState(path, this.q ?? 0), facing: 1, v: 0, stopped: true, derailed: this.derailed, fault },
++    const measuredSpeed = body?.linvel && isFiniteVec(body.linvel) && Number.isFinite(norm(body.linvel))
++      ? norm(body.linvel) : null;
++    const empty = (observation: DynamicsOutput['state']['observation'], events:PhysicsEvent[]=[], stopped=false):DynamicsOutput => ({
++      forceOwner:'none', authorityEligible:false, forces:[],impulses:[],torque:v3(),telemetry:null,events,
++      state:{q:null,edgeId:null,s:null,facing:null,v:null,measuredSpeed,stopped,observation,
++        quietTicks:this.contactDwell,derailed:this.derailed,fault:this.hostFault||this.derailed},
+     });
+-    const bad = this.checkStep(ctx.h);
+-    const q4 = body.rotation;
+-    if (bad || !isFiniteVec(body.com) || !isFiniteVec(body.linvel) || !isFiniteVec(body.angvel)
+-      || ![q4.x, q4.y, q4.z, q4.w].every(Number.isFinite))
+-      return empty(true, [bad ?? { type: 'FAULT', code: 'INVALID_NUMERIC' }]);
+-    if (ctx.platformAttached) { this.controller.reset(); this.bogieQ = null; return empty(false, []); }
+-    if (this.derailed) return empty(false, []); // 不再约束，交给宿主刚体自由运动
++    const fail = (event:PhysicsEvent) => {
++      this.hostFault=true;this.contactDwell=0;this.contactPath=null;
++      return empty('unavailable',[event]);
++    };
++    const bad=this.checkStep(ctx.h), q4=body?.rotation;
++    if (bad || !path || !Number.isFinite(path.length) || path.length<=0 || measuredSpeed===null ||
++        !body?.com || !isFiniteVec(body.com) || !Number.isFinite(norm(body.com)) ||
++        !body.angvel || !isFiniteVec(body.angvel) || !Number.isFinite(norm(body.angvel)) ||
++        !q4 || ![q4.x,q4.y,q4.z,q4.w].every(Number.isFinite) ||
++        Math.abs(Math.hypot(q4.x,q4.y,q4.z,q4.w)-1)>1e-5 ||
++        (ctx.travel!==1&&ctx.travel!==-1) || !Number.isFinite(ctx.maDistance) || ctx.maDistance<0)
++      return fail(bad ?? {type:'FAULT',code:'INVALID_NUMERIC'});
++    const owner=ctx.owner;
++    const actual=owner?.kind==='RAPIER_CONTACTS'&&owner.treadAndFlange===true&&owner.physicalBumper===true;
++    const surrogate=owner?.kind==='A2_SURROGATE_EXCLUSIVE'&&owner.treadAndFlange===false&&owner.physicalBumper===false;
++    if((!actual&&!surrogate)||(this.boundOwner&&this.boundOwner!==owner?.kind))
++      return fail({type:'FAULT',code:'UNKNOWN_FORCE_OWNER'});
++    this.boundOwner=owner!.kind;
++    if(actual){
++      if(!Number.isSafeInteger(owner.tick)||owner.tick<0||Math.abs(ctx.h-1/60)>1e-12||
++         typeof owner.supportConfirmed!=='boolean'||(this.contactTick!==null&&owner.tick<=this.contactTick))
++        return fail({type:'FAULT',code:'INVALID_CONTACT_TICK'});
++      const gap=this.contactTick!==null&&owner.tick!==this.contactTick+1;
++      this.contactTick=owner.tick;
++      if(gap)return fail({type:'FAULT',code:'INVALID_CONTACT_TICK'});
++      if(ctx.platformAttached){
++        this.contactDwell=0;this.contactPath=null;return empty('platform');
++      }
++      if(this.contactPath!==path)this.contactDwell=0;
++      this.contactPath=path;
++      this.contactDwell=owner.supportConfirmed&&measuredSpeed<=.001&&norm(body.angvel)<=.001
++        ? Math.min(12,this.contactDwell+1) : 0;
++      if(this.derailed)return empty('derailed');
++      return empty('physical',[],!this.hostFault&&this.contactDwell>=12);
++    }
++    this.contactDwell=0;this.contactPath=null;
++    if(ctx.platformAttached){this.bogieQ=null;return empty('platform');}
++    if(this.derailed)return empty('derailed');
++    if(this.hostFault)return empty('unavailable');
++    const command=ctx.command;
++    if (!command || (command.mode!=='AUTO'&&command.mode!=='MANUAL') ||
++        (command.mode==='MANUAL'&&![command.throttle,command.brake,command.ageSec].every(Number.isFinite)) ||
++        !['F','N','R'].includes(ctx.gear) ||
++        (ctx.limits!==undefined && (!Array.isArray(ctx.limits) || ctx.limits.some(l=>!l||!Number.isFinite(l.distance)||
++          l.distance<0||!Number.isFinite(l.speed)||l.speed<0))))
++      return fail({type:'FAULT',code:'INVALID_NUMERIC'});
+ 
+     const hint = this.q ?? this.globalLocate(path, body.com);
+     const rail = railForces(c, this.mp, this.tare, path, body, hint, this.bogieQ, ctx.h);
+@@ -167,6 +238,10 @@
+     // 宿主刚体只有平动质量且自带重力：施加 F = m·a − m·g∥，使净加速度等于模型值
+     const gravityAlongT = -c.gravity * t.y * this.mp.mass;
+     const forces = [...rail.forces, { point: body.com, force: mul(t, travel * this.mp.mass * lon.accel - gravityAlongT) }];
++    if(!forces.every(f=>isFiniteVec(f.point)&&isFiniteVec(f.force))||!isFiniteVec(rail.torque)||
++       !rail.impulses.every(i=>isFiniteVec(i.point)&&isFiniteVec(i.impulse))||
++       ![rail.qCom,centre,v,lon.accel].every(Number.isFinite))
++      return fail({type:'FAULT',code:'INVALID_NUMERIC'});
+     const events: PhysicsEvent[] = rail.joints.map(j => ({ type: 'JOINT', bogie: j.bogie, impulseNs: j.impulseNs }));
+     if (rail.buffer) {
+       const sp = rail.buffer.speed;
+@@ -181,14 +256,16 @@
+     this.derailTimer = off || over ? this.derailTimer + ctx.h : 0;
+     if (this.derailTimer >= c.rail.derailSustainSec) {
+       this.derailed = true;
++      this.hostFault=true;
+       events.push({ type: 'DERAILED', cause: over ? 'LATERAL_ACCEL' : 'CONSTRAINT' });
++      return empty('derailed',events);
+     }
+     return {
+-      forces, impulses: rail.impulses, torque: rail.torque, events,
++      forceOwner:'A2_SURROGATE_EXCLUSIVE',authorityEligible:false,forces, impulses: rail.impulses, torque: rail.torque, events,
+       telemetry: { ...lon.telemetry, lateralAccel: risk.lateralAccel, riskRatio: risk.ratio, bogies: rail.bogies },
+       state: {
+         ...this.edgeState(path, centre), facing: (rail.bodySign * path.toEdge(centre).dir) as Dir, v,
+-        stopped: Math.abs(v) <= c.control.stopSpeed, derailed: this.derailed, fault: false,
++        stopped:false, measuredSpeed,observation:'surrogate',quietTicks:0,derailed:false,fault:false,
+       },
+     };
+   }
+--- a/physics/rapier-adapter.ts
++++ b/physics/rapier-adapter.ts
+@@ -3,7 +3,7 @@
+  * 方法名依据 @dimforge/rapier3d 的 RigidBody API 编写；本环境无法安装 Rapier，
+  * 尚未对任何实际版本验证 —— 见 HOST_INTERFACE.md 与 TEST_REPORT.md。
+  */
+-import type { CartDynamics, DynamicsOutput, StepContext } from './cart-dynamics.ts';
++import type { CartDynamics, DynamicsOutput, ForceOwner, StepContext } from './cart-dynamics.ts';
+ import type { Quat, Vec3 } from './vec.ts';
+ 
+ export interface RapierBodyLike {
+@@ -20,18 +20,37 @@
+   setAdditionalMassProperties(mass: number, centerOfMass: Vec3, principalAngularInertia: Vec3, localFrame: Quat, wakeUp: boolean): void;
+ }
+ 
+-/** 碰撞体密度须为 0，否则质量会叠加 */
+-export function applyMassProperties(body: RapierBodyLike, cart: CartDynamics) {
++const bindings=new WeakMap<RapierBodyLike,ForceOwner['kind']>();
++function own(body:RapierBodyLike,owner?:ForceOwner) {
++  const actual=owner?.kind==='RAPIER_CONTACTS'&&owner.treadAndFlange===true&&owner.physicalBumper===true;
++  const surrogate=owner?.kind==='A2_SURROGATE_EXCLUSIVE'&&owner.treadAndFlange===false&&owner.physicalBumper===false;
++  const current=bindings.get(body);
++  if(current&&(!owner||(!actual&&!surrogate)||current!==owner.kind))
++    throw new Error('M01A2_FORCE_OWNER_CHANGED');
++  if(owner&&(actual||surrogate))bindings.set(body,owner.kind);
++  return surrogate;
++}
++/** Surrogate only; fixture commissioning must verify non-mass-contributing colliders. */
++export function applyMassProperties(body: RapierBodyLike, cart: CartDynamics,
++  owner?:ForceOwner, verifiedZeroDensity=false) {
++  if(!verifiedZeroDensity||owner?.kind!=='A2_SURROGATE_EXCLUSIVE'||
++     owner.treadAndFlange!==false||owner.physicalBumper!==false||!own(body,owner))return false;
+   const m = cart.massProps;
+-  body.setAdditionalMassProperties(m.mass, m.com, m.inertia, { x: 0, y: 0, z: 0, w: 1 }, true);
++  body.setAdditionalMassProperties(m.mass, m.com, m.inertia, { x: 0, y: 0, z: 0, w: 1 }, true);return true;
+ }
+ 
+ /** 在每个 world.step() 之前调用一次 */
+ export function driveRigidBody(body: RapierBodyLike, cart: CartDynamics, ctx: StepContext): DynamicsOutput {
++  const exclusive=own(body,ctx.owner);
+   const out = cart.stepBody({ com: body.worldCom(), rotation: body.rotation(), linvel: body.linvel(), angvel: body.angvel() }, ctx);
+-  body.resetForces(false); // Rapier 的 addForce 会跨步持续
++  // Actual tread/flange/bumper and unrelated continuous forces belong to the
++  // host. Only a permanently dedicated, exclusive surrogate may be reset.
++  if(!exclusive)return out;
++  // In the dedicated surrogate, clear its previous forces even on a subsequent fault.
++  body.resetForces(false);
+   body.resetTorques(false);
+-  const wake = !out.state.stopped || ctx.command.mode === 'MANUAL' || ctx.maDistance > 0;
++  if(out.forceOwner!=='A2_SURROGATE_EXCLUSIVE')return out;
++  const wake = (out.state.measuredSpeed??0)>.001 || ctx.command.mode === 'MANUAL' || ctx.maDistance > 0;
+   for (const f of out.forces) body.addForceAtPoint(f.force, f.point, wake);
+   if (out.forces.length) body.addTorque(out.torque, wake);
+   for (const i of out.impulses) body.applyImpulseAtPoint(i.impulse, i.point, wake);
