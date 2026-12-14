@@ -7,6 +7,8 @@ import { waters } from "../cartography/water/map";
 import { underground } from "../cartography/cells";
 import { gallerySeep,reviewGalleryFall } from "./gallery-review";
 import { stoneBatch, rockIds } from "./stone";
+import { mountGalleryWatercourse } from "./gallery-watercourse";
+import { flow } from "../world/spring";
 const { sin, cos, PI, hypot, abs, max, min, sqrt } = Math;
 const TAU = 2 * PI;
 const V = T.Vector3;
@@ -370,7 +372,8 @@ export function falls(scene: T.Scene, phys: Physics, library: T.Object3D) {
     return fx;
   });
   const review=reviewGalleryFall()?createFallVisual(scene,gallerySeep,"ledge"):undefined;
-  const gallery={enabled:!!review,visible:false,triangles:0,particles:0,draws:0};
+  const course=review?mountGalleryWatercourse(review.root,flow(false)):null;
+  const gallery={enabled:!!review,visible:false,triangles:0,particles:0,draws:0,watercourse:!!course};
   let nextAudio = -1;
   const stats = {
     detail: false,

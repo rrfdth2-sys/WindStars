@@ -59,7 +59,10 @@ export class Traversal {
   private grounded = true;
   private modeTime = 0;
   private stroke = 0;
-  private trim = 0;
+  // Transient only: no persistence or water-volume changes. The first
+  // near-surface swim frame retains ordinary float recovery after entry.
+  private holdY: number | undefined;
+  private passiveEntry = false;
   private dt = 0;
   private desired = vec();
   private last?: { input: TraversalInput; env: Environment };
@@ -87,7 +90,7 @@ export class Traversal {
   reset() {
     this.mode = 'ground'; this.velocity = vec(); this.air = vec();
     this.grounded = true; this.modeTime = 0;
-    this.wind = vec(); this.glide = glideFromVelocity(vec(), 0); this.stroke = 0; this.trim = 0; this.dt = 0; this.desired = vec(); this.last = undefined;
+    this.wind = vec(); this.glide = glideFromVelocity(vec(), 0); this.stroke = 0; this.holdY = undefined; this.passiveEntry = false; this.dt = 0; this.desired = vec(); this.last = undefined;
   }
 
   step(dt: number, raw: TraversalInput, rawEnv: Environment, hostMode?: Mode): Command {
@@ -128,11 +131,24 @@ export class Traversal {
         const s = submersion(y, env.water, cfg.characterHeight);
         const effort = Math.min(1, Math.hypot(input.moveX,input.moveY,input.ascend));
         const cycle = h * (.32 + .71 * effort);
-        // Brief level glide after releasing dive. Ascend overrides immediately,
-        // passive buoyancy then restores the original hands-off surface return.
-        this.trim = input.ascend < 0 ? .62 : input.ascend > 0 ? 0 : Math.max(0,this.trim-h);
-        const neutral = input.ascend === 0 && s > .92 ? Math.min(1,this.trim/.19) : 0;
-        this.velocity = stepSwim(this.velocity, s, env.water?.current ?? vec(), input, h, cfg, this.stroke + cycle/2, neutral);
+        const floatY = (env.water?.surfaceY ?? y) - cfg.swim.floatSubmersion * cfg.characterHeight;
+        if (n === 0 && this.modeTime <= dt) this.passiveEntry = y >= floatY - .16;
+        if (input.ascend !== 0) {
+          this.holdY = undefined;
+          this.passiveEntry = false;
+        }
+        const neutral = input.ascend === 0 && !!env.water &&
+          !this.passiveEntry && (this.holdY !== undefined || y < floatY - .10);
+        const priorVy = this.velocity.y;
+        this.velocity = stepSwim(this.velocity, s, env.water?.current ?? vec(), input, h, cfg, this.stroke + cycle/2);
+        if (neutral) {
+          // Reuse the same collision-resolved motion command. The bounded
+          // damped correction returns to release depth without teleporting
+          // or affecting horizontal current and stroke acceleration.
+          this.holdY = Math.min(this.holdY ?? y, floatY);
+          const vz = finite((this.holdY - y) * 5, -.85, .85);
+          this.velocity.y = priorVy + (vz - priorVy) * approach(h, .095);
+        }
         this.stroke = (this.stroke + cycle) % 1;
       }
       moved = add(moved, scale(this.velocity, h));
@@ -156,6 +172,9 @@ export class Traversal {
         }
       }
       if (grounded && this.velocity.y < 0) { this.velocity.y = 0; blocked = true; }
+      if (this.holdY !== undefined && this.mode === 'swim' &&
+          Math.abs(actual.y - this.desired.y) > .001 + Math.abs(this.desired.y) * .08)
+        this.holdY = env.position.y + actual.y; // No correction through the bed/ceiling.
       if (blocked) this.rebase(this.mode);
     }
     this.grounded = grounded;
@@ -209,7 +228,7 @@ export class Traversal {
   }
 
   private enter(next: Mode) {
-    this.trim = 0;
+    this.holdY = undefined; this.passiveEntry = false;
     this.mode = next;
     this.modeTime = 0;
     this.rebase(next);
