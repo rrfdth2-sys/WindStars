@@ -4,3 +4,4 @@
 export {default as R} from "@dimforge/rapier3d-compat";
 export * as T from "three";
 export {Physics,step} from "../src/physics";
+export {GLTFLoader} from "three/addons/loaders/GLTFLoader.js";
