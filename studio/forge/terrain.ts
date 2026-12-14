@@ -6,6 +6,8 @@ import {
   type Field,
   type Surface,
 } from "../../src/cartography/region";
+import { sculptExterior } from "./exterior";
+import { edgeDistance,insideRing,LEGACY_EDGE } from "../../src/cartography/exterior";
 import { height } from "../../src/land";
 import type { Area, Brush } from "./spec";
 const clamp = (v: number) => Math.max(0, Math.min(1, v));
@@ -19,6 +21,10 @@ export function sculpt(area: Area, base = height) {
     heights: Array((right - left + 1) * (south - north + 1)).fill(null),
     tints: {},
   };
+  const exterior=area.exterior;
+  if (exterior) sculptExterior(exterior,area.seed,field,base);
+  const inside=(x:number,z:number,r=0)=>within(bounds,x,z,r) && (!exterior ||
+    (insideRing(exterior.ring,x,z)&&(!r||edgeDistance(exterior.ring,x,z)>=r)));
   const y = (x: number, z: number) => sample(field, x, z, base);
   const material = (x: number, z: number): Surface => {
     const tint = field.tints[indexOf(bounds, Math.round(x), Math.round(z))];
@@ -50,6 +56,8 @@ export function sculpt(area: Area, base = height) {
         x <= Math.min(right - 1, Math.ceil(Math.max(a, u) + span));
         x++
       ) {
+        // The original seam, shading samples and perimeter apron are immutable.
+        if(exterior && (!inside(x,z) || Math.max(Math.abs(x),Math.abs(z))<=LEGACY_EDGE+2))continue;
         const t = clamp(
           ((x - a) * dx + (z - c) * dz) / (dx * dx + dz * dz || 1),
         );
@@ -126,7 +134,7 @@ export function sculpt(area: Area, base = height) {
     y,
     material,
     grade,
-    inside: (x: number, z: number, r = 0) => within(bounds, x, z, r),
+    inside,
   };
 }
 export type Terrain = ReturnType<typeof sculpt>;

@@ -124,7 +124,7 @@ export function inspectArea(
   const nonmodels = features.filter((f) => f.kind !== "model");
   for (const [i, o] of obstacles.entries()) {
     const [x, y, z, l] = o.at;
-    if (!within(bounds, x, z, o.r))
+    if (!t.inside(x, z, o.r))
       issue("OUTSIDE", o.id, "碰撞范围超出区域", o.at);
     if (d.caveStudy) {
       const cell = cellAt(x, z);
@@ -273,7 +273,7 @@ export function inspectArea(
             x = u[0] + (v[0] - u[0]) * s,
             z = u[2] + (v[2] - u[2]) * s,
             y = u[1] + (v[1] - u[1]) * s;
-          if (!within(bounds, x, z, (f.width ?? 4) / 2))
+          if (!t.inside(x, z, (f.width ?? 4) / 2))
             issue("CAVE_EDGE", f.id, "洞壁越出地块", [x, y, z, u[3]]);
           if (
             (f.kind !== "portal" ||
@@ -294,7 +294,7 @@ export function inspectArea(
             z + (f.kind === "cable" && !i ? 3.55 : -3.55),
             l,
           ];
-        if (!within(bounds, bank[0], bank[2], 3))
+        if (!t.inside(bank[0], bank[2], 3))
           issue("BERTH", f.id, "泊位净空越界", bank);
         if (
           l.startsWith("L-") &&

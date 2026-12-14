@@ -118,6 +118,7 @@ export type Placement = {
 };
 export type Prefab = { id: string; title: string; members: Placement[] };
 export type Area = {
+  exterior?: import("./exterior").ExteriorDesign;
   caveStudy?: import("./geology").StudyInput;
   dryNooks?: import("../../src/cartography/geology").DryNook[];
   previewWater?: import("./water-api1").WaterPlan;

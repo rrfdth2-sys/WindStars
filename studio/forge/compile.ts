@@ -89,6 +89,7 @@ function buildArea(a: Area):{
     title: a.title,
     start: a.start,
     field: terrain.field,
+    ...(a.exterior ? { exterior: { version: a.exterior.version, ring: a.exterior.ring, seam: a.exterior.seam } } : {}),
     features,
     ways,
     structures,
@@ -147,7 +148,7 @@ export function compiler() {
     const districts = results.map((r) => r.district),
       findings = results.flatMap((r) => r.findings);
     const all = [...layout.features, ...districts.flatMap((d) => d.features)];
-    validate({ ...layout, features: all });
+    validate({ ...layout, features: all }, districts.flatMap(d=>d.exterior ? [d.exterior] : []));
     const ids = new Set(all.map((f) => f.id));
     for (const d of districts)
       for (const s of [d, ...d.structures]) {

@@ -1,3 +1,5 @@
+import { validateExterior } from "./exterior";
+import { insideRing, type Exterior, LEGACY_EDGE } from "../../src/cartography/exterior";
 import { geology } from "./geology";
 import { readWater } from "./water-api1";
 import { requireApproved } from "../../src/resources/registry";
@@ -52,10 +54,13 @@ function pair(v: number[], a: number, b: number) {
   list(v, 2, 2);
   v.forEach((x) => num(x, a, b));
 }
-function at(p: Point, b?: Bounds) {
+function at(p: Point, b?: Bounds, e?:Exterior) {
   list(p, 4, 4);
-  num(p[0], -240, 240);
-  num(p[2], -240, 240);
+  const limit=e?LEGACY_EDGE+192:240;
+  num(p[0], -limit, limit);
+  num(p[2], -limit, limit);
+  if(e) check(p[3]==="L0"&&insideRing(e.ring,p[0],p[2])&&
+    Math.max(Math.abs(p[0]),Math.abs(p[2]))>LEGACY_EDGE, "新区对象只能位于地表掩膜内");
   num(p[1], -33, 145);
   check(LAYERS.includes(p[3]), "无效图层");
   if (b) check(within(b, p[0], p[2]), "对象中心在区域外：" + p[0] + "," + p[2]);
@@ -70,11 +75,11 @@ export function compiledFeature(f: Feature): Feature {
     ? { ...f, model: requireApproved(f.model!).name }
     : f;
 }
-function placement(o: Placement, b?: Bounds) {
+function placement(o: Placement, b?: Bounds, e?:Exterior) {
   keys(o, "id title model at scale yaw solid", "lock group tint");
   id(o.id);
   text(o.title, 32);
-  at(o.at, b);
+  at(o.at, b, e);
   num(o.scale, 0.05, 5);
   num(o.yaw, -360, 360);
   if (o.group !== undefined) id(o.group);
@@ -106,14 +111,19 @@ export function parseProject(raw: unknown): Project {
     keys(
       a,
       "id title seed bounds start strokes templates ways features objects structures removed atmosphere",
-      "budget previewWater sourceByteBudget caveStudy dryNooks",
+      "budget previewWater sourceByteBudget caveStudy dryNooks exterior",
     );
     unique(a.id);
     text(a.title, 32);
     num(a.seed, 0, 0xffffffff, true);
     const b = a.bounds;
     list(b, 4, 4);
-    b.forEach((v) => num(v, -240, 240, true));
+    const limit=a.exterior?LEGACY_EDGE+192:240;
+    b.forEach((v) => num(v, -limit, limit, true));
+    if(a.exterior!==undefined){
+      validateExterior(a.exterior,b);
+      check(!a.caveStudy && !a.dryNooks, "外扩地形不能重写矿道");
+    }
     const W = b[2] - b[0],
       D = b[3] - b[1];
     check(W >= 6 && D >= 6 && W <= 192 && D <= 192, "单区边长须为 6…192 米");
@@ -124,7 +134,7 @@ export function parseProject(raw: unknown): Project {
       "区域交叠",
     );
     regions.push(b);
-    at(a.start, b);
+    at(a.start, b, a.exterior);
     cells += (W + 1) * (D + 1);
     list(a.strokes, 300);
     list(a.templates, 60);
@@ -156,7 +166,7 @@ export function parseProject(raw: unknown): Project {
       num(s.value, -32, 145);
       num(s.radius, 0.5, 128);
       if (s.end !== undefined) {
-        pair(s.end, -240, 240);
+        pair(s.end, -limit, limit);
         check(within(b, ...s.end), "笔刷终点超界");
       }
       opt(s.inner, 0, 0.98);
@@ -177,7 +187,7 @@ export function parseProject(raw: unknown): Project {
       );
       unique(t.id);
       check(Object.hasOwn(types, t.kind), "未知模板");
-      at(t.at, b);
+      at(t.at, b, a.exterior);
       num(t.radius, 0.5, 150);
       num(t.count, 1, 300, true);
       opt(t.seed, 0, 0xffffffff, true);
@@ -232,7 +242,7 @@ export function parseProject(raw: unknown): Project {
       if (t.anchors !== undefined) {
         list(t.anchors, 300, 1);
         t.anchors.forEach((v) => {
-          pair(v, -240, 240);
+          pair(v, -limit, limit);
           check(within(b, ...v), "控制点超界");
         });
       }
@@ -262,7 +272,7 @@ export function parseProject(raw: unknown): Project {
       list(w.nodes, 40, 2);
       let length = 0;
       for (const [i, n] of w.nodes.entries()) {
-        at(n, b);
+        at(n, b, a.exterior);
         if (i > 0) {
           const prev = w.nodes[i - 1],
             d = Math.hypot(prev[0] - n[0], prev[2] - n[2]);
@@ -276,17 +286,17 @@ export function parseProject(raw: unknown): Project {
       unique(f.id);
       text(f.title, 32);
       list(f.points, 40, 1);
-      f.points.forEach((p) => at(p, b));
+      f.points.forEach((p) => at(p, b, a.exterior));
     }
     for (const o of a.objects) {
       unique(o.id);
-      placement(o, b);
+      placement(o, b, a.exterior);
     }
     for (const o of a.structures) {
       keys(o, "id title kind at scale yaw color");
       unique(o.id);
       text(o.title, 32);
-      at(o.at, b);
+      at(o.at, b, a.exterior);
       num(o.scale, 0.25, 3);
       num(o.yaw, -360, 360);
       num(o.color, 0, 0xffffff, true);
@@ -316,7 +326,7 @@ export function parseProject(raw: unknown): Project {
       list(env.lights, 8);
       for (const l of env.lights) {
         keys(l, "at color intensity range");
-        at(l.at, b);
+        at(l.at, b, a.exterior);
         check(l.at[3] === env.layer, "灯光层不匹配");
         num(l.intensity, 0, 100);
         num(l.range, 1, 40);
@@ -331,7 +341,7 @@ export function parseProject(raw: unknown): Project {
   validate({
     ...layout,
     features: [...layout.features, ...p.areas.flatMap((a) => a.features.map(compiledFeature))],
-  });
+  }, p.areas.flatMap(a=>a.exterior?[a.exterior]:[]));
   const ids = new Set();
   for (const prefab of p.prefabs) {
     keys(prefab, "id title members");

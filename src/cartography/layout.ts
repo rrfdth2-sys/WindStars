@@ -1,3 +1,4 @@
+import { insideRing, type Exterior } from "./exterior";
 import { trial, districts } from "./active";
 import base from "./world.json";
 import { LAYERS, type Layer } from "../core/protocol";
@@ -39,7 +40,7 @@ export function line(kind: Feature["kind"]) {
 export function passage(kind: Feature["kind"]) {
   return kind === "tunnel" || kind === "portal";
 }
-export function validate(raw: unknown): Layout {
+export function validate(raw: unknown, exteriors: readonly Exterior[] = []): Layout {
   const doc = raw as Layout;
   if (
     doc?.world !== "windstars" ||
@@ -126,7 +127,9 @@ export function validate(raw: unknown): Layout {
       );
       const [x, y, z, l] = p;
       test(
-        Math.max(Math.abs(x), Math.abs(z)) <= 240 && y >= -33 && y <= 145,
+        (Math.max(Math.abs(x), Math.abs(z)) <= 240 ||
+          (l==="L0" && (f.kind==="mark" || f.kind==="model") &&
+            exteriors.some(e=>insideRing(e.ring,x,z)))) && y >= -33 && y <= 145,
         "坐标超出世界",
       );
       if (passage(f.kind))
@@ -174,6 +177,7 @@ export const layout = validate(
         ...base,
         features: [...base.features, ...districts.flatMap((d) => d.features)],
       },
+  originalPreview ? [] : districts.flatMap(d=>d.exterior?[d.exterior]:[]),
 );
 export const tunnels = layout.features.filter((f) => passage(f.kind));
 export const routes = layout.features.filter((f) =>
