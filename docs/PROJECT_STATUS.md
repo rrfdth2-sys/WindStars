@@ -2,6 +2,9 @@
 
 ## 最新跨会话交接 · 2026-12-13（优先于下文历史）
 
+### 20:56 V01-G 接收及 M01 并行续作
+V01-G 私有原件哈希一致、8 项复跑和 114 GLB 索引/共享纹理通过，已复现农田的水文实例参数覆写同名锚点；[接收与修复入口](https://github.com/rrfdth2-sys/WindStars/blob/2ce93264a4f2f89248cad53876c5029351f59a6a/docs/V01_G_RURAL_LIFE_INTAKE.md)。后续待空闲席接 Forge 离线身份隔离及单件机械，不枚举批准。M01 与 V01 并行，[恢复调度](https://github.com/rrfdth2-sys/WindStars/blob/12f9b4e4872e20304a9467b6bf601583dd364d74/docs/M01_PARALLEL_RESUME_2026-12-14.md)：道岔复现后轴双侧失撑 50ms，缺件仍通过、HOLD；直轨乘坐先完成控制基线抽取，不是乘车通过。B24、正式世界及已交付签名不动。
+
 ### 下次 Android 更新必须在设置里显示实际构建号
 用户要求以后每次更新可在游戏内确认。独立源码 `72ef384e60f8aee27e9c3d35cd77caafeaa27b53`，[两组解包设置页回执](https://github.com/rrfdth2-sys/WindStars/blob/0f6519b3dcb1344968480b05d8ce0176ee4a7e02/checks/android-visible-build/native-version-settings.json)：安卓壳取得已安装的 versionName / versionCode，经本地只读资源交给设置页，必须同时集成 Java 壳与游戏资产；已安装 B24 不自动出现此功能。下一包仍需授权、同包名签名、versionCode ≥25。Android 真机未测。
 
