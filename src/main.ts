@@ -1016,6 +1016,7 @@ async function boot() {
       game.traversalAnim,
       game.motion, acc / step,
     );
+    game.fx.traceBlade(hero.bone("blade"),game.anim,game.motion.age,dialog.open?0:dt);
     game.fx.draw(dialog.open ? 0 : dt, p, game.anim === "frost");
     zone.tick(t, dt);
     court(t);

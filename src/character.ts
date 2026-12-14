@@ -1,3 +1,4 @@
+import {ActionPose} from "./animation/actions";
 import { SwordMount } from "./animation/sword";
 import { WaterPose } from "./animation/water";
 import { MotionSample } from "./animation/motion";
@@ -20,6 +21,7 @@ export class Character {
   state = "";
   last?: T.AnimationAction;
   private pose: Pose;
+  private attacks=new ActionPose();
   private mount=new SwordMount();
   private water = new WaterPose();
   private ground = new GroundPose();
@@ -127,6 +129,7 @@ export class Character {
         this.impulse =
           0;
       this.water = new WaterPose();
+      this.attacks=new ActionPose();
       this.ground = new GroundPose();
       this.mix.stopAllAction();
       this.state = "";
@@ -351,6 +354,7 @@ export class Character {
         0.092 * sin(t * 3 + s),
       );
     }
+    this.attacks.update(sample,action,dt);
     this.ground.apply(
       this.pose,
       this.root,
@@ -360,6 +364,7 @@ export class Character {
       landed,
       dt,
       alpha,
+      this.attacks,
     );
     if (sample.crest > 0.05) this.poseState = "mantle";
     if (
@@ -368,6 +373,7 @@ export class Character {
       /^(start|run|walk|sprint)$/.test(action)
     )
       this.poseState = "step-over";
+    this.attacks.apply(this.pose);
     water.apply(this.pose);
     this.mount.apply(this.pose,sample,phys);
   }

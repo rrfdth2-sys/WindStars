@@ -418,3 +418,7 @@ fd2c55d 上补充 src/main.ts 双肩位射线与近距离遮挡保护、src/natu
 - 独立 feature/c06-character-actions，交接 c8cdd81 确认最新已交付新版 V0.4.0 B16 daaee98，B14 有真机反馈，B16 尚待用户手机验证。独立源码验证，不改正式 APK、地图、协议或签名。
 - B16 实拍第 5 帧见 checks/c06/frames/b16-front-05.jpg。面向 −Z，掌心 z −.276，剑端采样 z +.708，动作结束原挂点被缩至 .0001。复用 hand1 → blade、原角色材质与描边，重画同色系剑和腰扣。运行 npm run assets 后生效。
 - npm run audit:models 通过，41470 顶点、26 关节、28 片段。node tests/c06.mjs 腰侧、手心和归位三个宿主 GLB 检查通过。恢复 src/animation/sword.ts、src/game.ts，下一步接四段全身动作、技能与落地，待实拍复核。
+
+### 2026-12-14 · C06-02 四段动作
+- 继 36479ca。在原混合器和 C03 足部解算上叠加作者关键姿势，肩肘、腰胯、重心、跨步与末段整身转向随物理阶段取样。原独立光圈改为采样剑身端点的十段缓冲，至多增加一次透明绘制。仅缓存一次下一击，时限 240 ms。
+- npm run test:c06 通过 9 项。24 次点击只结算四次，四段前向伸展均超过 1.6 模型单位，手腕姿态受限，低频取样、过期输入和传送重置通过。见 checks/c06/ground.txt。待真实画面检查。恢复 src/animation/actions.ts、src/game.ts，下一步落地和蓄力技。没有构建 APK。

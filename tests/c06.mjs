@@ -84,5 +84,38 @@ await withBrowser(async (page) => {
       g.motion.draw === 0 && hip().distanceTo(pos(b)) < 1e-5,
       "return to hip",
     );
+    reset();
+    const track=[],front=[],contacts=[];
+    const impact=g.impact.bind(g);
+    g.impact=(...args)=>{
+      if(g.action.startsWith("slash"))contacts.push(g.combo);
+      impact(...args);
+    };
+    let shift=0,turn=0,pivot=0,steps=0,twist=0;
+    for(let t=0;t<168;t++){
+      if([0,23,48,75].includes(t))for(let j=0;j<6;j++)tap();
+      if(g.queue.filter(e=>e.code==="slash").length>1)throw Error("overflow");
+      run(1,zero,1,({tip,base})=>{
+       if(!g.anim.startsWith("slash"))return;
+       if(track.at(-1)!==g.anim)track.push(g.anim);
+       if(g.motion.draw===1){
+        shift=Math.max(shift,Math.abs(hero.bone("pelvis").position.x));
+        turn=Math.max(turn,Math.abs(hero.bone("chest").rotation.y));
+        steps=Math.max(steps,Math.abs(pos(hero.bone("foot1")).z-pos(hero.bone("foot-1")).z));
+        const v=pos(hero.bone("pelvis"),0,0,-1).sub(pos(hero.bone("pelvis")));
+        if(v.z>.8)pivot++;
+        twist=Math.max(twist,hero.bone("hand1").quaternion.angleTo(h.quaternion.clone().identity()));
+        if(!front[g.combo-1]||tip.z-g.p.z<front[g.combo-1])front[g.combo-1]=tip.z-g.p.z;
+       }
+      });
+    }
+    await check(track.join()==="slash1,slash2,slash3,slash4"&&contacts.join()==="1,2,3,4","four beats / 24 taps / four resolves",{track,contacts});
+    await check(front.length===4&&front.every(z=>z<-1.05),"forward arcs, per-stage min Z",front);
+    await check(shift>.035&&turn>.3&&pivot>1&&steps>.16&&twist<1.08,"balance / shoulder / pivot / stance / bounded wrist",{shift,turn,pivot,steps,twist});
+    reset();tap();run(3);tap();run(65);
+    await check(g.combo===1&&!g.queue.length,"early inputs expire");
+    reset();run(15);tap();run(36,zero,6);await check(g.combo===1&&g.motion.draw===1,"10 Hz sampling");
+    reset();g.press('down');g.press('down');run(5);g.press('up');run(4);g.warp(0,160,22,0);run(3);
+    await check(!g.combo&&!g.motion.draw&&!g.queue.length&&g.hold<0,"warp clears action");
   });
 });

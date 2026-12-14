@@ -29,13 +29,13 @@ export class Pose {
     for (const [bone, q] of this.saved) q.copy(bone.quaternion);
   }
   rotate(name: string, w: number, x: number, y = 0, z = 0) {
+    this.orient(name,w,this.target.setFromEuler(this.angles.set(x,y,z)));
+  }
+  orient(name:string,w:number,target:Quaternion) {
     if (w <= 0) return;
     const bone = this.get(name);
     if (!this.saved.has(bone)) this.saved.set(bone, bone.quaternion.clone());
-    bone.quaternion.slerp(
-      this.target.setFromEuler(this.angles.set(x, y, z)),
-      clamp(w),
-    );
+    bone.quaternion.slerp(target,clamp(w));
   }
 }
 

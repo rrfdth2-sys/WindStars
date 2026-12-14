@@ -137,6 +137,7 @@ export class Adventure {
     this.v.setScalar(0);
     this.left = this.strike = this.burst = 0;
     this.hold = -1;
+    this.chain=this.combo=0;
     this.focus = 0;
     this.action = "idle";
     this.queue = [];
@@ -153,13 +154,18 @@ export class Adventure {
   }
   press(code: string) {
     if (code === "down") {
-      this.hold = 0;
+      if(this.hold<0) this.hold = 0;
       return;
     }
     if (code === "up") {
       if (this.hold < 0) return;
       code = this.hold > 0.42 ? "heavy" : "slash";
       this.hold = -1;
+    }
+    if(code==="slash"||code==="heavy"){
+      if(this.queue.some(r=>r.code==="slash"||r.code==="heavy"))return;
+      if(this.queue.length<5)this.queue.push({code,until:this.time+.24});
+      return;
     }
     if (this.queue.length < 5)
       this.queue.push({ code, until: this.time + 0.34 });
@@ -206,6 +212,7 @@ export class Adventure {
       return true;
     }
     if (code === "jump") {
+      if(this.action==="slash4"&&this.left>.19)return false;
       if (this.action === "frost" && this.left > 0) return false;
       if (this.fly || this.ascendInWater) return true;
       if (this.swim || this.climb || !this.air || this.focus > 0) {
@@ -279,14 +286,14 @@ export class Adventure {
         this.strike = 0;
         return true;
       }
-      this.combo = this.chain > 0 ? (this.combo % 4) + 1 : 1;
-      this.chain = 0.96;
-      const heavy = code === "heavy";
+      const heavy=code==="heavy";
+      this.combo = heavy ? 0 : this.chain > 0 ? (this.combo % 4) + 1 : 1;
+      this.chain = heavy ? 0 : 1.02;
       this.play(
         heavy ? "heavy" : "slash" + this.combo,
-        heavy ? 0.79 : [0.44, 0.48, 0.51, 0.68][this.combo - 1],
+        heavy ? 0.79 : [0.46, 0.5, 0.54, 0.71][this.combo - 1],
       );
-      this.strike = heavy ? 0.39 : 0.132 + this.combo * 0.026;
+      this.strike = heavy ? 0.39 : [.233,.233,.266,.433][this.combo-1];
       this.yaw = Math.atan2(-this.look.x, -this.look.z);
       spell(heavy ? 4 : this.combo - 1);
     }
@@ -340,7 +347,6 @@ export class Adventure {
       }
     } else if (this.action === "heavy") this.impact(5.1, 57, 62, 0xffe49a);
     else if (this.action.startsWith("slash")) {
-      this.fx.cut(this.p, this.yaw, this.combo);
       this.impact(
         2.84 + this.combo * 0.19,
         14 + this.combo * 5,
@@ -421,8 +427,10 @@ export class Adventure {
       this.ice.visible = false;
     }
     if (this.left <= 0 && this.action === "hit") this.play("recover", 0.38);
-    if (dir.lengthSq() > 0.03) this.look.copy(dir).normalize();
-    else this.aim(yaw);
+    if(this.left<=.115||! /^(slash|heavy)/.test(this.action)){
+      if (dir.lengthSq() > 0.03) this.look.copy(dir).normalize();
+      else this.aim(yaw);
+    }
     const request = this.queue[0];
     if (request && (request.until < this.time || this.handle(request.code)))
       this.queue.shift();
@@ -502,6 +510,7 @@ export class Adventure {
                   ? 2.8
                   : 4.62;
     if (frost || this.hold > 0.42) speed *= 0.22;
+    if(this.left>0 && /^(slash|heavy)/.test(this.action))speed*=.25;
     let old = Math.hypot(v.x, v.z);
     if (!command) {
     if (this.burst <= 0) {
@@ -567,7 +576,7 @@ export class Adventure {
     if (
       sp > 0.15 &&
       stride > 0.07 &&
-      (!this.action.startsWith("slash") || this.left <= 0)
+      (!/^(slash|heavy)/.test(this.action) || this.left <= 0)
     ) {
       let a = Math.atan2(-v.x, -v.z) - this.yaw;
       this.yaw += Math.atan2(sin(a), cos(a)) * 0.21;

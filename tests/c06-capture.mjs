@@ -16,30 +16,32 @@ await withBrowser(
     await page.waitForFunction(() => window.debug && window.tick, null, {
       timeout: 180000,
     });
-    await page.evaluate(() => {
+    await page.evaluate(async full => {
+      const cached=full?null:(await import("/tests/c06-stage.ts")).stage(debug);
       const { renderer, camera, scene, hero } = debug;
       document.getElementById("adaptive").checked = false;
       document.getElementById("flow").checked = false;
       const render = renderer.render.bind(renderer);
       renderer.render = (sc, cam) => {
         if (sc === scene && cam === camera) {
-          const { x, y, z } = hero.root.position;
+          const { x, y, z } = window.anchor;
           const [dx, h, dz] = window.view;
           camera.position.set(x + dx, y + h, z + dz);
-          camera.lookAt(x, y + 1, z);
+          camera.lookAt(x, y + (window.view[3]??1), z);
           camera.layers.enable(1);
+          if(cached)return cached(render,window.view);
         }
         render(sc, cam);
       };
       window.now = 1e7;
-    });
+    },!!process.env.FULL);
     let frame = 0;
     for (const [name, view, n, events] of [
       ["front", [0.1, 1.35, -3.32], 56, chain],
       ["side", [3.32, 1.35, -0.2], 56, chain],
       ["back", [0, 1.52, 3.35], 56, chain],
       ["charge", [2.6, 1.57, -2.42], 50, { 3: "down", 19: "up" }],
-      ["drop", [3.34, 1.39, 1.23], 54, { 3: "jump", 17: "tap" }],
+      ["drop", [4.78, 2.22, 1.73, 2.1], 54, { 3: "jump", 17: "tap" }],
     ]) {
       if (process.env.ONLY && !process.env.ONLY.split(",").includes(name))
         continue;
@@ -47,6 +49,7 @@ await withBrowser(
         window.view = view;
         debug.game.warp(0, debug.ground(0, 115), 115, 0);
         for (let i = 0; i < 24; i++) debug.simulate(1 / 60);
+        window.anchor=debug.game.p.clone();
         tick((window.now += 1000 / 15));
       }, view);
       for (let i = 0; i < n; i++) {
@@ -61,7 +64,7 @@ await withBrowser(
           tick((window.now += 1000 / 15));
           const { hero, game, renderer, p } = debug;
           const hand = hero.bone("hand1"),
-            blade = hero.sword?.mesh || hero.bone("blade");
+            blade = hero.bone("blade");
           const pt = (b, y) =>
             b
               .localToWorld(p.clone().set(0, y, 0))

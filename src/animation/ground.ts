@@ -1,10 +1,13 @@
-import { MathUtils, Vector3 } from "three";
+import type {ActionPose} from "./actions";
+import { MathUtils, Vector3, Quaternion } from "three";
 import type { Physics } from "../physics";
 import { sin, cos, clamp, PI } from "../land";
 import type { MotionSample } from "./motion";
 import { ease, Pose, sides } from "./pose";
 
+const up=new Vector3(0,1,0);
 export class GroundPose {
+  private counter=new Quaternion();
   private pins = new Map<number, Vector3>();
   private support?: Physics["support"];
   private sink = 0;
@@ -21,13 +24,16 @@ export class GroundPose {
     grounded: boolean,
     dt: number,
     alpha: number,
+    pose: ActionPose,
   ) {
     const ordinary = /^(idle|walk|run|sprint|start|turn|brake|land|hard)$/.test(
       action,
     );
-    const active = ordinary && grounded;
+    const active = (ordinary || /^(slash[1-4]|heavy|charge)$/.test(action)) && grounded;
+    const combat=pose.weight>0;
+    if(combat)rig.rotate("pelvis",1,0,pose.spin+pose.hip);
     const base = root.position,
-      yaw = root.rotation.y;
+      yaw = root.rotation.y+pose.spin;
     const deck = phys.support;
     if (deck !== this.support || !active) this.pins.clear();
     this.support = deck;
@@ -110,9 +116,10 @@ export class GroundPose {
       move * (0.02 + 0.036 * speed) * cos(2 * (phase - PI * m.contact));
     pelvis.position.x = MathUtils.lerp(
       pelvis.position.x,
-      0.037 * move * cos(phase - PI * m.contact),
+      0.037 * move * cos(phase - PI * m.contact)+pose.shift*cos(pose.spin),
       w,
     );
+    if(combat) pelvis.position.z-=pose.shift*sin(pose.spin);
     const forward = new Vector3(-sin(yaw), 0, -cos(yaw));
     const right = new Vector3(cos(yaw), 0, -sin(yaw));
     const floor = (p: Vector3) =>
@@ -130,7 +137,11 @@ export class GroundPose {
         .clone()
         .addScaledVector(right, s * (0.103 + 0.034 * brake))
         .addScaledVector(forward, along * move);
-      if (!planted) this.pins.delete(s);
+      if(combat){
+        point.addScaledVector(forward,s*pose.step*.155);
+        point.addScaledVector(right,s*.055*pose.weight);
+      }
+      if (!planted||combat) this.pins.delete(s);
       else {
         let pin = this.pins.get(s);
         const local = point.clone().sub(this.offset);
@@ -156,7 +167,8 @@ export class GroundPose {
         move *
         (0.115 + speed * 0.26 + 0.19 * m.lift + 0.1 * clamp(m.depth * 3)) *
         (1 + 0.4 * cos(PI * swing));
-      point.y = ground + 0.105 + lift;
+      const pivotLift=.116*pose.pivot*Math.max(0,s*sin(pose.spin));
+      point.y = ground + 0.105 + lift + pivotLift + .047*Math.max(0,s*pose.step);
       return { s, point, slope, arc, swing };
     });
     this.sink = MathUtils.damp(this.sink, clamp(lowest, -0.16, 0), 18, dt);
@@ -168,7 +180,7 @@ export class GroundPose {
         bounce -
         0.268 * crouch -
         0.101 * brake -
-        0.064 * m.lift,
+        0.064 * m.lift - pose.sink,
       w,
     );
     rig.rotate(
@@ -224,6 +236,7 @@ export class GroundPose {
         0,
         clamp(Math.atan2(lateral, -v.y), -0.22, 0.22),
       );
+      if(combat) thigh.quaternion.premultiply(this.counter.setFromAxisAngle(up,-pose.hip));
       rig.rotate("calf" + s, w, bend);
       rig.rotate(
         "foot" + s,

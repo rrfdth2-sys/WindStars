@@ -21,21 +21,31 @@ export class Effects {
   );
   rune = new T.Group();
   light = new T.PointLight(0x73fdff, 0, 18);
+  private trace = new Float32Array(10*6);
+  private fading = new Float32Array(10);
+  private origin=new V();
+  private top=new V();
+  private count=0;
+  private prior="";
   swing = new T.Mesh(
-    new T.RingGeometry(1.33, 1.47, 46, 1, 0, PI * 0.87),
+    new T.BufferGeometry(),
     new T.MeshBasicMaterial({
-      color: 0xbdf7ff,
-      side: T.DoubleSide,
-      transparent: true,
-      blending: T.AdditiveBlending,
-      depthWrite: false,
+      vertexColors:true,side:T.DoubleSide,transparent:true,
+      blending:T.AdditiveBlending, depthWrite:false,opacity:.51
     }),
   );
   age = 3;
   size = 0;
-  arc = 2;
-  facing = 0;
+
   constructor(scene: T.Scene) {
+    const geo=this.swing.geometry,indices:number[]=[];
+    for(let i=0;i<18;i+=2)indices.push(i,i+1,i+2,i+1,i+3,i+2);
+    geo.setIndex(indices);
+    geo.setAttribute("position",new T.BufferAttribute(this.trace,3).setUsage(T.DynamicDrawUsage));
+    geo.setAttribute("color",new T.BufferAttribute(new Float32Array(60),3).setUsage(T.DynamicDrawUsage));
+    this.swing.visible=false;
+    this.swing.layers.set(1);
+    this.swing.frustumCulled=false;
     this.pool.frustumCulled = false;
     scene.add(this.pool, this.wave, this.light, this.rune, this.swing);
     this.wave.rotation.x = -PI / 2;
@@ -91,26 +101,43 @@ export class Effects {
     this.light.position.y += 1.7;
     this.light.color.set(c);
   }
-  cut(p: T.Vector3, angle: number, index: number) {
-    this.arc = 0;
-    this.facing = angle;
-    this.swing.rotation.order = "YXZ";
-    this.swing.rotation.x = PI / 2;
-    this.swing.rotation.z = index % 2 ? 0.38 : -0.36;
-    this.swing.position.copy(p);
-    this.swing.position.y += 0.99;
-    this.swing.scale.setScalar(1 + index * 0.165);
+  // One reusable ribbon. Samples are endpoints from the completed skin pose.
+  traceBlade(bone:T.Object3D,name:string,t:number,dt:number){
+    if(!dt)return;
+    const skill=name==="heavy",drop=name==="plunge";
+    const center=skill?.39:drop?.25:[0,.233,.233,.266,.433][Number(name.at(-1))];
+    const active=(skill||drop||name.startsWith("slash"))&&Math.abs(t-center)<(skill?.21:.158);
+    if(this.prior!==name||dt>.1)this.count=0;
+    this.prior=name;
+    for(let i=0;i<this.count;i++)this.fading[i]+=dt;
+    while(this.count&&this.fading[this.count-1]>.15)this.count--;
+    if(active){
+      bone.localToWorld(this.origin.set(0,.45,0));
+      bone.localToWorld(this.top.set(0,1.035,0));
+      this.count=Math.min(10,this.count+1);
+      this.fading.copyWithin(1,0,9);
+      this.fading[0]=0;
+      this.trace.copyWithin(6,0,54);
+      this.origin.toArray(this.trace,0);
+      this.top.toArray(this.trace,3);
+    }
+    this.swing.visible=this.count>1;
+    if(!this.swing.visible)return;
+    const geo=this.swing.geometry,c=geo.attributes.color;
+    for(let i=0;i<this.count;i++){
+      const a=(1-this.fading[i]/.15)*(skill?1.28:.76);
+      c.setXYZ(i*2,0,0,0);
+      c.setXYZ(i*2+1,skill?a:.24*a,.82*a,skill?.31*a:a);
+    }
+    c.needsUpdate=geo.attributes.position.needsUpdate=true;
+    geo.setDrawRange(0,(this.count-1)*6);
   }
   draw(dt: number, p: T.Vector3, cast: boolean) {
-    this.arc += dt;
     this.age += dt;
     let u = this.age / 0.66;
     this.wave.visible = u < 1;
     this.wave.scale.setScalar(0.02 + this.size * Math.min(1, u));
     this.wave.material.opacity = 1 - clamp(u);
-    this.swing.visible = this.arc < 0.32;
-    this.swing.rotation.y = this.facing + 0.59 - this.arc * 5;
-    this.swing.material.opacity = 1 - clamp(this.arc / 0.32);
     this.rune.visible = cast;
     this.rune.position.copy(p);
     this.rune.position.y += 0.075;
