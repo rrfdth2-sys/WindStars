@@ -18,3 +18,23 @@ node tests/v01-f-mount.mjs
 ```
 
 The six-place static survey only checks the height field; the mount test checks actual streaming, probes and teardown. Public receipts in checks/v01-f/lots; private cache, hashes of binaries and screenshot archives are distinct. Retain the F01–03 open holds, arbitrary stair-edge saves, candidate art review, and release gates.
+
+## F04d · a single connected trace, not a release
+
+Revert this batch only to da490334d1b57d7bd12f1a893456daf03c26783f (F04c). B07 aaeb73b219e29215922a0fc804a7748a86c160b0 replaces only rustic-probe and rustic-finish from the B06 intake. For each loaded cottage: 16 coincident eave triangles removed (1,248 / 1,488 triangles after trim), 38 live colliders, envelope unchanged. Same lot contract, same private assets and same F03 geometry as F04c. No cabinet or well. This test does not need B's separate DEV hook.
+
+Run the staging commands above, then:
+
+```sh
+export V01_OUTPUT=.studio-build/f/lots/recheck
+node tests/v01-f-settlement.mjs
+node tests/v01-f-settlement-verify.mjs --from-run   # includes eight private frame hash checks
+node tests/v01-f-settlement-verify.mjs              # public checked-in receipt; no browser
+```
+
+Real Chromium 158.0.8127.0, SwiftShader WebGL, Playwright + Rapier via main.ts. Studio session with synthetic progress, 60 Hz controlled host stepping, keyboard walking and actual touch for doors / gate / chart. This is not free-running FPS, joystick coverage, Android, nor an end-to-end player session on a device.
+
+- One uninterrupted host: original meadow → two cottages (open, enter, close, refuse opening in occupied sweep, move clear, reopen, leave and close) → closed garden gate physically stops capsule, touch open, walk past both beds and return, close → brook crossing both ways and return via loop to original meadow. 15,072 ticks / 15,072 move calls, 545.77 m measured 3D travel. The chunk window never exceeded 9. No air, climb, swimming, out-of-bounds, force move or wet character. Static native S4 sampled below 273 bridge steps; minimum vertical separation there 2.292 m. No duplicate hydrodynamics.
+- Keep the raw vertical ray flags at cottage step edges: a vertical center ray can see the lower stair while the rounded foot rests on an upper corner. The same B06 local surface distance check ran at every flagged step. Max error at riser support 14.36 mm and on ordinary floors 29.03 mm. This does **not** certify arbitrary stair-edge cold saves. Peak door / garden collider alignment drift 0.0152 / 0.0154 mm. Two independent closed-room cold boots (not counted in route ticks): 0.158 mm / 0 mm measured offset, correct room membership, progress unchanged; 132 further ticks per exit.
+- Radar, world overview and zoomed chart: 9 interior samples per live house per view; no exterior false positives or marks on the three reserved plots. Four normal touch zoom taps and reset. Keep rapid post-drag tap loss HOLD; see checks/v01-f/lots/driver-holds.json for the three earlier test interruptions. No synthetic click workaround.
+- Stored settlement.json has hashes only for frames; artwork stays private. The receipt gate also rejects 15 corrupted variants. web-default.sha256 lists the 20 default Vite --base=./ output hashes; all matched F04b using identical public inputs and dependencies. Unrelated large route, water-source/shoreline art, arbitrary stair saves, touch joystick, mill, W11, Android, whole village and admission gates remain separate.

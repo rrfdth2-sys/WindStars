@@ -483,3 +483,7 @@ or an Android benchmark. Old-map B24 geometry and storage untouched.
 ### V01-F04c：B06/G6b 原宿主联合装配
 - 仅限 DEV。F03 桥版同一地形，B06 两户、G6b 单块 14 件试验小田同场启动，真实旧区未载入地形导致的农田埋深误判已复现并修正。38 份私有输入不入库。
 - 重复装配、改地形拒绝，撤装回收 118 个碰撞体。详见 docs/V01_F_SETTLEMENT.md。下一项为旧图→两户→小田→桥→旧图整程、双地图像素和冷启验收；准入仍 HOLD，不发包。
+
+### V01-F04d：两户、试验菜地、桥与旧图区连走
+- 回退 F04c da49033。只取 B07 檐口修整，沿用 G6b 私有小田。Chromium + 宿主 Rapier 一次 15,072 tick / 545.77 m，旧区过界进两屋、触控开关和占位拒绝、菜地闭门阻挡及穿行、跨桥折返至旧区。另做两室冷启退出。三视图对实物，未画空地块。
+- 实测和 15 项回执负例见 docs/V01_F_SETTLEMENT.md、checks/v01-f/lots/settlement.json。保留快划后立即点按、任意门阶存档、岸线美术、整村与 Android 等门禁。无正式地图或签发变更。
