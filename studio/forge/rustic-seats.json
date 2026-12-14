@@ -1,0 +1,269 @@
+{
+  "schema": "windstars.forge.rustic-seats/1",
+  "runtimeBase": "9f32f9c7f71ad661cac8a64403fdf3426cf46636",
+  "zipSha256": "63432d37b06271fdc75ab0b853c33f352e9b4617a61e0e901729f32f82161a4e",
+  "sourceLicense": "CC0-1.0 (upstream declaration)",
+  "declarationSha256": "c6580e4addb183271a80a5db91f5a1cb522ca38cb4ea6e44fbe9100ca72f4016",
+  "units": "m; yawDeg around +Y; +X east; +Z south (front); anchorY is the local origin, not floor",
+  "identity": "use stable plot ID + '/' + door.id; do not key by model or LOD",
+  "placement": {
+    "maxSamplePitch": 0.25,
+    "minEmbed": 0.02,
+    "minFreeboard": 0.01,
+    "maxStep": 0.32
+  },
+  "lots": {
+    "cottage_loft": {
+      "assetId": "ws_v01b_cottage_loft_s101",
+      "seed": 101,
+      "state": "HOLD",
+      "envelope": {
+        "width": 6.4,
+        "depth": 5.4,
+        "bottom": -0.8227,
+        "floor": 0.4,
+        "doorX": -0.96,
+        "stepWidth": 1.41,
+        "visibleX": 3.606,
+        "visibleZ": 3.328
+      },
+      "base": {
+        "tag": "foundation_plinth",
+        "min": [
+          -3.28,
+          -0.8227,
+          -2.78
+        ],
+        "max": [
+          3.28,
+          0.4,
+          2.78
+        ]
+      },
+      "step": {
+        "tag": "entry_step_0",
+        "min": [
+          -1.665,
+          -0.8227,
+          2.78
+        ],
+        "max": [
+          -0.255,
+          0.28,
+          3.2
+        ]
+      },
+      "groundZone": {
+        "id": "ground_main",
+        "level": "ground",
+        "min_xyz": [
+          -2.86,
+          0.4,
+          -2.36
+        ],
+        "max_xyz": [
+          2.86,
+          2.43,
+          2.36
+        ],
+        "floor_y": 0.4
+      },
+      "door": {
+        "id": "door_0_front",
+        "wall": "front",
+        "hinge_pos": [
+          -1.415,
+          0.42,
+          2.57
+        ],
+        "hinge_axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "swing_angle_deg": 90.0,
+        "handle_pos": [
+          -0.605,
+          1.4,
+          2.62
+        ],
+        "interaction_radius": 1.2,
+        "opening_bounds_min": [
+          -1.415,
+          0.4,
+          2.44
+        ],
+        "opening_bounds_max": [
+          -0.505,
+          2.41,
+          2.7
+        ]
+      },
+      "threshold": [
+        -0.96,
+        0.4,
+        2.57
+      ],
+      "approachXZ": [
+        -0.96,
+        3.35
+      ],
+      "movingLeaf": {
+        "size": [
+          0.898,
+          1.982,
+          0.05
+        ],
+        "minRelativeToPivot": [
+          0,
+          0,
+          0
+        ],
+        "angleRangeDeg": [
+          0,
+          90
+        ],
+        "closedByDefault": true
+      },
+      "collision": {
+        "proxySha256": "aeec7c41d2c03b1308a59cd4e84f3f9057059f697f24097debe98229d5b77167",
+        "visualSha256": "e5477318c61707cb66e4038786019fadd2d2abfeecb301bdd583969292378158",
+        "staticBoxCount": 35,
+        "pitchedRoofCount": 2,
+        "movingLeafCount": 1,
+        "nonClimbableDoorIndices": [
+          4,
+          5,
+          6,
+          37
+        ]
+      }
+    },
+    "cottage_single": {
+      "assetId": "ws_v01b_cottage_single_s101",
+      "seed": 101,
+      "state": "HOLD",
+      "envelope": {
+        "width": 6.0,
+        "depth": 5.0,
+        "bottom": -0.5696,
+        "floor": 0.35,
+        "doorX": 0.0,
+        "stepWidth": 1.41,
+        "visibleX": 3.394,
+        "visibleZ": 3.128
+      },
+      "base": {
+        "tag": "foundation_plinth",
+        "min": [
+          -3.08,
+          -0.5696,
+          -2.58
+        ],
+        "max": [
+          3.08,
+          0.35,
+          2.58
+        ]
+      },
+      "step": {
+        "tag": "entry_step_0",
+        "min": [
+          -0.705,
+          -0.5696,
+          2.58
+        ],
+        "max": [
+          0.705,
+          0.23,
+          3.0
+        ]
+      },
+      "groundZone": {
+        "id": "ground_living",
+        "level": "ground",
+        "min_xyz": [
+          -2.68,
+          0.35,
+          -2.18
+        ],
+        "max_xyz": [
+          2.68,
+          2.35,
+          2.18
+        ],
+        "floor_y": 0.35
+      },
+      "door": {
+        "id": "door_0_front",
+        "wall": "front",
+        "hinge_pos": [
+          -0.455,
+          0.37,
+          2.38
+        ],
+        "hinge_axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "swing_angle_deg": 90.0,
+        "handle_pos": [
+          0.355,
+          1.35,
+          2.43
+        ],
+        "interaction_radius": 1.2,
+        "opening_bounds_min": [
+          -0.455,
+          0.35,
+          2.26
+        ],
+        "opening_bounds_max": [
+          0.455,
+          2.33,
+          2.5
+        ]
+      },
+      "threshold": [
+        0.0,
+        0.35,
+        2.38
+      ],
+      "approachXZ": [
+        0.0,
+        3.15
+      ],
+      "movingLeaf": {
+        "size": [
+          0.898,
+          1.952,
+          0.05
+        ],
+        "minRelativeToPivot": [
+          0,
+          0,
+          0
+        ],
+        "angleRangeDeg": [
+          0,
+          90
+        ],
+        "closedByDefault": true
+      },
+      "collision": {
+        "proxySha256": "feeba0a759c77d8756fb2e9279e1486051c4056afbf8153ff9f19be3b723d9c0",
+        "visualSha256": "326fadc1ca681ca5471c28abb9c6efd22b3ca7bb5e99fba1017dd12b62ad7f64",
+        "staticBoxCount": 35,
+        "pitchedRoofCount": 2,
+        "movingLeafCount": 1,
+        "nonClimbableDoorIndices": [
+          8,
+          9,
+          10,
+          37
+        ]
+      }
+    }
+  }
+}
