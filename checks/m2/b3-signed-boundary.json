@@ -1,0 +1,218 @@
+{
+  "schema": "m2.b3.A-route-denials.v1",
+  "source": {
+    "controllerA": "cfa3307f2beb904dc88215a95249bee7cb43420b",
+    "baseA": "d0ad6c2148abab1c6ea4c286c0a9b258334f84a6",
+    "version": "v3",
+    "sourceArchive": "974052ba49b9142f526e1989e7965c32ccba35971f21de227054eeb3e44511b6",
+    "moduleSha256": "587cd522e4a06b2f45dc387c8cbe5ff93df82f2890b693f3ad984395e3e08d17"
+  },
+  "scope": "synthetic detents; signed-A v3 direct call only",
+  "acceptedFixtureOnly": {
+    "reason": null,
+    "grant": 0.0006944444444444444,
+    "target": 2.5,
+    "brake": 0
+  },
+  "sample": [
+    {
+      "id": "diverging-lock",
+      "initial": {
+        "reason": "direction-detent-lost",
+        "grant": 0,
+        "target": 0,
+        "brake": 3.2
+      },
+      "followup": {
+        "reason": "fault-latched",
+        "grant": 0,
+        "target": 0,
+        "brake": 3.2
+      }
+    },
+    {
+      "id": "half-stroke",
+      "initial": {
+        "reason": "direction-detent-lost",
+        "grant": 0,
+        "target": 0,
+        "brake": 3.2
+      },
+      "followup": {
+        "reason": "fault-latched",
+        "grant": 0,
+        "target": 0,
+        "brake": 3.2
+      }
+    },
+    {
+      "id": "blade-unlocked",
+      "initial": {
+        "reason": "direction-detent-lost",
+        "grant": 0,
+        "target": 0,
+        "brake": 3.2
+      },
+      "followup": {
+        "reason": "fault-latched",
+        "grant": 0,
+        "target": 0,
+        "brake": 3.2
+      }
+    },
+    {
+      "id": "wheel-unloaded",
+      "initial": {
+        "reason": "invalid-roundtrip-witness",
+        "grant": 0,
+        "target": 0,
+        "brake": 3.2
+      },
+      "followup": {
+        "reason": "fault-latched",
+        "grant": 0,
+        "target": 0,
+        "brake": 3.2
+      }
+    },
+    {
+      "id": "stale",
+      "initial": {
+        "reason": "invalid-roundtrip-witness",
+        "grant": 0,
+        "target": 0,
+        "brake": 3.2
+      },
+      "followup": {
+        "reason": "fault-latched",
+        "grant": 0,
+        "target": 0,
+        "brake": 3.2
+      }
+    },
+    {
+      "id": "wrong-direction",
+      "initial": {
+        "reason": "direction-detent-lost",
+        "grant": 0,
+        "target": 0,
+        "brake": 3.2
+      },
+      "followup": {
+        "reason": "fault-latched",
+        "grant": 0,
+        "target": 0,
+        "brake": 3.2
+      }
+    },
+    {
+      "id": "outbound-past-authority",
+      "initial": {
+        "reason": "uncertified-envelope",
+        "grant": 0,
+        "target": 0,
+        "brake": 3.2
+      },
+      "followup": {
+        "reason": "fault-latched",
+        "grant": 0,
+        "target": 0,
+        "brake": 3.2
+      }
+    },
+    {
+      "id": "return-past-authority",
+      "initial": {
+        "reason": "invalid-roundtrip-witness",
+        "grant": 0,
+        "target": 0,
+        "brake": 3.2
+      },
+      "followup": {
+        "reason": "fault-latched",
+        "grant": 0,
+        "target": 0,
+        "brake": 3.2
+      }
+    },
+    {
+      "id": "endpoint-changed",
+      "initial": {
+        "reason": "uncertified-envelope",
+        "grant": 0,
+        "target": 0,
+        "brake": 3.2
+      },
+      "followup": {
+        "reason": "fault-latched",
+        "grant": 0,
+        "target": 0,
+        "brake": 3.2
+      }
+    },
+    {
+      "id": "bend",
+      "initial": {
+        "reason": "uncertified-envelope",
+        "grant": 0,
+        "target": 0,
+        "brake": 3.2
+      },
+      "followup": {
+        "reason": "fault-latched",
+        "grant": 0,
+        "target": 0,
+        "brake": 3.2
+      }
+    },
+    {
+      "id": "claimed-switch",
+      "initial": {
+        "reason": "uncertified-envelope",
+        "grant": 0,
+        "target": 0,
+        "brake": 3.2
+      },
+      "followup": {
+        "reason": "fault-latched",
+        "grant": 0,
+        "target": 0,
+        "brake": 3.2
+      }
+    },
+    {
+      "id": "claimed-extra-track",
+      "initial": {
+        "reason": "uncertified-envelope",
+        "grant": 0,
+        "target": 0,
+        "brake": 3.2
+      },
+      "followup": {
+        "reason": "fault-latched",
+        "grant": 0,
+        "target": 0,
+        "brake": 3.2
+      }
+    },
+    {
+      "id": "station-moved",
+      "initial": {
+        "reason": "uncertified-envelope",
+        "grant": 0,
+        "target": 0,
+        "brake": 3.2
+      },
+      "followup": {
+        "reason": "fault-latched",
+        "grant": 0,
+        "target": 0,
+        "brake": 3.2
+      }
+    }
+  ],
+  "vehicleCommandCount": 0,
+  "turnoutPermission": "HOLD",
+  "physicalReplay": "NOT RUN",
+  "android": "NOT RUN"
+}

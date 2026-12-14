@@ -461,3 +461,22 @@ disable a seat. This does not check every possible post-construction mutation.
 * Experimental HOLD. A lateral tread/rail contact witness at the old
   higher target remains necessary. Neither Android, riding, Forge promotion
   nor production integration was run by this experiment.
+
+### Signed-A permission boundary (not a physical replay)
+
+With the pinned A ZIP and existing signed-return inputs in the usual
+M01P_A_ZIP, M01M_BASE_DIR, M01M_A_RETURN_PATCH and M01M_A_RETURN_CONFIG
+environment variables, run `node tests/m2-b3-signed-boundary.test.mjs`.
+The staging helper checks the original archive and each Git blob; only the
+test and the numeric denial receipt are published.
+
+One synthetic commissioning packet from the exact unchanged flat fixture
+received a nonzero reply. **Not** exercised on the vehicle. Thirteen mutated
+probes were refused, each with zero speed and grant, 3.2 m/s² brake and
+a latched refusal on the next normal packet. Cases include an actual detent
+value for the diverging route (even fully thrown), incomplete seating, loss
+of wheel support, stale proof, reverse gear, extended outbound or return
+limits, moved endpoint/station, a bend, an added switch and a second edge.
+A green M2 lock can never be substituted for A's signed operating envelope.
+No re-use of the command output, controller changes, permission broadening,
+traffic, physical replay or release. See checks/m2/b3-signed-boundary.json.
