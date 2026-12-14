@@ -17,7 +17,7 @@ const east={...record,id:"loop-straight-east-102",span:4.34,at:[-92,-102]};
 child.caveStudy.fittings.push(east);
 const two=run(data);
 assert.equal(digest(two),"c26ee2b885698fc882f9d42c02d08a8c979c687b3c48f174a41b80e2594b19e0");
-const cross={...record,id:"loop-straight-cross-117",along:"x",span:4.34,at:[-117,-113]};
+const cross={...record,id:"loop-straight-cross-97",along:"x",span:4.34,at:[-97,-113]};
 child.caveStudy.fittings.push(cross);
 const cooked=run(data), unmodified=structuredClone(cooked);
 for(const a of unmodified)if(a.caveStudy?.fittings)a.caveStudy.fittings=a.caveStudy.fittings.filter(f=>f.id!==cross.id);
