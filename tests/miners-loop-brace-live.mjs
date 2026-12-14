@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import {createHash} from "node:crypto";
 import {readFileSync,writeFileSync,mkdirSync} from "node:fs";
 import {withBrowser,manual,ready} from "./browser.mjs";
-const [file,dir,mode]=process.argv.slice(2);
+const [file,dir,mode,check]=process.argv.slice(2);
 assert(file&&dir&&["stock","candidate"].includes(mode));
 mkdirSync(dir,{recursive:true});
 const districts=JSON.parse(readFileSync(file));
@@ -16,12 +16,14 @@ await withBrowser(async page=>{
   localStorage.setItem("windstars.save.2","original-miners-loop-slot-untouched");
  },districts);
  await page.goto("/?studio=2");await ready(page);
- const data=await page.evaluate(async()=>{
+ const data=await page.evaluate(async check=>{
   const {phys,world,scene,p,camera,renderer}=debug,V=p.constructor;
   const {studies}=await import("/src/cartography/active.ts");
   const {offsetAt}=await import("/src/cartography/geology.ts");
   const {cellAt}=await import("/src/cartography/cells.ts");
   const frame=scene.getObjectByName("network/miners-loop-frames-shoring");
+  if(check==="bearings-only")return {bearing:frame?.userData.bearing??[],held:frame?.userData.held??[],
+   colliderCount:phys.world.colliders.len(),savedSlot:localStorage.getItem("windstars.save.2")};
   const auth=studies[0].caveStudy,ids=["west-brace","east-brace","crosscut-west","crosscut-east"];
   const round=a=>a.map(v=>+v.toFixed(5));
   const poses=[],pathSamples=[],walking=[],cameras=[];
@@ -72,9 +74,10 @@ await withBrowser(async page=>{
    return {draws:renderer.info.render.calls,triangles:renderer.info.render.triangles};
   };
   return {poses,pathSamples,walking,meshes,cameras,geometryInstalled:!!frame,
-   bearing:frame?.userData.bearing??null,exactColliderInstances:instances,old:localStorage.getItem("windstars.save.2"),
+   bearing:frame?.userData.bearing??null,held:frame?.userData.held??[],exactColliderInstances:instances,old:localStorage.getItem("windstars.save.2"),
    lines:phys.carriers.filter(c=>c.line).map(c=>[c.line.id,c.line.points]),marks:world.markers.map(m=>[m.id,m.layer,m.at.toArray()])};
- });
+ },check??null);
+ if(check==="bearings-only"){console.log(JSON.stringify(data));return;}
  assert.equal(data.geometryInstalled,mode==="candidate");
  assert.equal(data.old,"original-miners-loop-slot-untouched");
  const images=[];
@@ -84,6 +87,6 @@ await withBrowser(async page=>{
   images.push({id:spec.id,sha:createHash("sha256").update(readFileSync(f)).digest("hex"),drawn});
  }
  writeFileSync(dir+"/"+mode+".json",JSON.stringify({mode,sha,...data,images},null,2)+"\n");
- const s={mode,poses:data.poses.length,walking:data.walking.length,bearing:data.bearing,colliders:data.exactColliderInstances,images};
+ const s={mode,poses:data.poses.length,walking:data.walking.length,bearing:data.bearing,held:data.held,colliders:data.exactColliderInstances,images};
  console.log(JSON.stringify(s));
  },{viewport:{width:1240,height:560},deviceScaleFactor:1});
