@@ -6,6 +6,9 @@ import { withBrowser } from "./browser.mjs";
 await withBrowser(async (page) => {
   await page.goto("/__blank");
   const data = await page.evaluate(async () => {
+    // /__blank bypasses Vite's HTML bootstrap. Load the project-defined
+    // DEV constants before importing the real Physics/cartography graph.
+    await import("/@vite/env");
     const { Physics, initPhysics } = await import("/src/physics.ts");
     const { timberHouse } = await import("/src/world/timber.ts");
     const { group, V } = await import("/src/art.ts");

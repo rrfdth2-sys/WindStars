@@ -509,3 +509,8 @@ or an Android benchmark. Old-map B24 geometry and storage untouched.
 
 ### V01-F05c：生产快触和旧区同机对照
 - 运行 49de70a、测试 1ce9f62，快速拖动至缩放按下 0.1 ms 与延迟 6694.7 ms 的整图 RGBA、PNG 各自一致；保留直接观测负例。原 B24 资产 vs F05 同一旧草原构图 static 绘制 595→614、三角面 860978→906193、刚体 25 不变、碰撞 785→912，38 件已全载入。见 docs/V01_F_PRIVATE.md、checks/v01-f/private/{quick,paired}.json。移动端实机、签发 NOT RUN，正式准入 HOLD。
+
+### Forge V1.1 · 分级增量验收首批（回退 F05c 4190857，仅工具、夹具及证据）
+- 保留原命令、runtimeId 和 Forge 最终实跑门禁。Node 24 + 锁定依赖，按 docs/V01_F_PRIVATE.md 准备 CHROMIUM、声明与隔离私有输入；不带 `--village` 不验私有闭包。执行 `npm run -s forge -- evidence plan L3 --village` 只读影响计划，`npm run -s forge -- evidence run L1 --village [--fresh]` 执行。L2 总重跑实景；L3 只登记原生产及安卓人工门禁，不能借缓存放行。
+- 本地 .studio-build/forge11-evidence 独立工作树单写；完整子树保守覆盖传递依赖，未知文件扩大复测，缺依赖 HOLD。仅复用最近完整且同合同的 L0/L1 PASS。回执、输入索引和日志 SHA-256 防误用，不是签名；禁止跨机导入作为授权。仅覆盖已登记入口，不含其他分支 M01。
+- `node --test tests/forge-evidence.mjs` 10/10；旧驿站楼梯空页补 Vite 真实环境后 3 轮通过。13 项强制实跑与同输入复用、农田 PNG 单字节负例及回退后强制再验见 checks/forge-v11/evidence.json；不推断整项目或手机加速。此批 L2、L3、安卓 NOT RUN，素材及发行 HOLD。

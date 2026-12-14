@@ -1,0 +1,321 @@
+{
+  "schema": "windstars.forge.evidence.sample/1",
+  "baseline": "4190857bbff8c97d56f05f3bc74bb2abba9ef8df",
+  "code": {
+    "tools/forge.mjs": "6d3c270dac8e6d0041dccca4030118afd163a4933a6aeb7686030d2f1bc43900",
+    "tools/forge-evidence.mjs": "1037829374a7fbf7e684ac10e3337d9b166f0308673d3b864c5820d3a47a83cd",
+    "tests/f01-stairs.mjs": "e157ba92fd71427372f5cdc0818cacff960c3f929871b03400824f0d3785f5d5",
+    "tests/forge-evidence.mjs": "0d5b940306b854be270675fc1bc8480d44a8082e55ddb3da5b8d075295a3fb1d"
+  },
+  "scope": "Original F05c, private isolated worktree. Fixed 38 files include textures and one JSON, not 38 approved assets. Cloud CPU + Chromium SwiftShader. No L2/L3 acceptance here.",
+  "environment": {
+    "node": "v24.24.0",
+    "os": "linux",
+    "release": "6.18.64",
+    "arch": "x64",
+    "versions": {
+      "vite": "6.4.6",
+      "esbuild": "0.25.12",
+      "three": "0.180.0",
+      "typescript": "5.9.3",
+      "@dimforge/rapier3d-compat": "0.17.3",
+      "playwright": "1.66.0",
+      "playwright-core": "1.66.0",
+      "rollup": "4.70.2",
+      "@esbuild/linux-x64": "0.25.12",
+      "@rollup/rollup-linux-x64-gnu": "4.70.2",
+      "@types/estree": "1.0.11",
+      "@types/stats.js": "0.17.4",
+      "@types/three": "0.180.0",
+      "@types/webxr": "0.5.24",
+      "fdir": "6.5.0",
+      "picomatch": "4.0.7",
+      "postcss": "8.5.35",
+      "tinyglobby": "0.2.17",
+      "@tweenjs/tween.js": "23.1.3",
+      "@webgpu/types": "0.1.74",
+      "fflate": "0.8.4",
+      "meshoptimizer": "0.22.0",
+      "nanoid": "3.3.20",
+      "picocolors": "1.1.1",
+      "source-map-js": "1.3.0"
+    },
+    "browser": "Chromium 158.0.8127.0"
+  },
+  "entry": "npm run -s forge -- evidence run L1 --village [--fresh]",
+  "index": "6f3d15444e81a8a18568a8be9bcd33f94438149d89c53b953a3a89ede80b7036",
+  "fixtureFaultTests": {
+    "command": "node --test tests/forge-evidence.mjs",
+    "passed": 10,
+    "failed": 0
+  },
+  "firstFailure": {
+    "error": "ReferenceError: __WS_PRIVATE_CREEK__ is not defined (blank Vite test HTML)",
+    "repair": "Import /@vite/env before real modules, unmodified thresholds; three old inn round trips then passed.",
+    "receipt": {
+      "id": "stairs",
+      "level": "L1",
+      "status": "FAIL",
+      "why": "DEPENDENCY_REEXECUTED",
+      "ms": 3412.296,
+      "key": "7b6f6ed7e83b84562b9d59b5948ae32d52bfe60a90171729d6efc89efb8bf185",
+      "receipt": "ccd4bea803903c544fe2d97f1917022b259d9307588c6711bd8acb13cde5e48a",
+      "log": "860ed500ed1e6c23e6e77e7572159a76b6d9dbd39ffce41d8cdd629d0f1aa142"
+    }
+  },
+  "runs": {
+    "fresh": {
+      "status": "PASS scoped only",
+      "totals": {
+        "elapsedMs": 35309.443,
+        "runs": 13,
+        "hits": 0,
+        "invalidations": 12,
+        "estimatedAvoidedTestMs": 0,
+        "levels": {
+          "L0": 10100.3,
+          "L1": 22041.365,
+          "L2": 0,
+          "L3": 0
+        },
+        "coordinatorPeakRSSKiB": 112720,
+        "writtenBytes": 771466,
+        "tokens": "UNKNOWN",
+        "gpu": "UNKNOWN",
+        "android": "NOT RUN"
+      }
+    },
+    "same": {
+      "status": "PASS scoped only",
+      "totals": {
+        "elapsedMs": 2182.856,
+        "runs": 0,
+        "hits": 13,
+        "invalidations": 0,
+        "estimatedAvoidedTestMs": 32141.665,
+        "levels": {
+          "L0": 0,
+          "L1": 0,
+          "L2": 0,
+          "L3": 0
+        },
+        "coordinatorPeakRSSKiB": 114536,
+        "writtenBytes": 0,
+        "tokens": "UNKNOWN",
+        "gpu": "UNKNOWN",
+        "android": "NOT RUN"
+      }
+    },
+    "mutant": {
+      "status": "HOLD",
+      "totals": {
+        "elapsedMs": 2300.259,
+        "runs": 1,
+        "hits": 12,
+        "invalidations": 1,
+        "estimatedAvoidedTestMs": 32021.1,
+        "levels": {
+          "L0": 80.186,
+          "L1": 0,
+          "L2": 0,
+          "L3": 0
+        },
+        "coordinatorPeakRSSKiB": 119528,
+        "writtenBytes": 2213,
+        "tokens": "UNKNOWN",
+        "gpu": "UNKNOWN",
+        "android": "NOT RUN"
+      }
+    },
+    "restored": {
+      "status": "PASS scoped only",
+      "totals": {
+        "elapsedMs": 2861.296,
+        "runs": 1,
+        "hits": 12,
+        "invalidations": 1,
+        "estimatedAvoidedTestMs": 32021.1,
+        "levels": {
+          "L0": 130.19,
+          "L1": 0,
+          "L2": 0,
+          "L3": 0
+        },
+        "coordinatorPeakRSSKiB": 124884,
+        "writtenBytes": 2504,
+        "tokens": "UNKNOWN",
+        "gpu": "UNKNOWN",
+        "android": "NOT RUN"
+      }
+    }
+  },
+  "counting": "Single comparison, in-scheduler wall ms includes input scanning, not npm startup; --fresh runs original commands, not a pre-1.1 benchmark. Avoided ms are summed prior child elapsed times. RSS is coordinator only; writtenBytes counts attempt directories, excluding the deduplicated input index. Not a project-wide or device speed claim.",
+  "freshReceipts": [
+    {
+      "id": "syntax",
+      "level": "L0",
+      "status": "PASS",
+      "why": "FORCE_FRESH",
+      "ms": 59.076,
+      "key": "36051049f889c8bdd0cec211b14ef27ccbc07ecc91ce617d4ac91a030c8268ba",
+      "receipt": "7da2e713f0189efee8fd3960be630874ee64ffc4b34155b7ef21315abd5b7701",
+      "log": "d8760763be63067f00789fcf42648cb7e89259b37690e733415676ec0b8b6596"
+    },
+    {
+      "id": "types",
+      "level": "L0",
+      "status": "PASS",
+      "why": "FORCE_FRESH",
+      "ms": 9642.581,
+      "key": "3a2cdac4ef31d240d2478e7143128574cd7ecd3c4dbe2e05a7c130b6258c0ff1",
+      "receipt": "8f96556010d7b7a703e01dc704b7e200e93ef8337aafb8a9f32eab0d4dea5c3c",
+      "log": "d8760763be63067f00789fcf42648cb7e89259b37690e733415676ec0b8b6596"
+    },
+    {
+      "id": "field-record",
+      "level": "L0",
+      "status": "PASS",
+      "why": "FORCE_FRESH",
+      "ms": 174.84,
+      "key": "b56c35a6a05409e650a35cb01ea066915a0bc4039b022803ec0ca72b7f71813c",
+      "receipt": "bfb8c5beeb8deaca5659613a44d38024d74adb0e9b4b3f21f561d9c9984359ee",
+      "log": "1194b1037c7bbcd48a08401c1368f1e24280d98de0da59d07567817f3ba4e4b9"
+    },
+    {
+      "id": "stairs-record",
+      "level": "L0",
+      "status": "PASS",
+      "why": "FORCE_FRESH",
+      "ms": 103.238,
+      "key": "b505a76490d9e5a3e83e518d21b7318e69d96b4ce6926a900cfe14205267b421",
+      "receipt": "5af57185594bb8adaae08a9cd6be3421a2814cd5b0c6818c7877cd54554f118d",
+      "log": "2a361aeeba5de01bfd431a3740e996a64faba470999ba1e894414bdfa31f3e4a"
+    },
+    {
+      "id": "private-inputs",
+      "level": "L0",
+      "status": "PASS",
+      "why": "FORCE_FRESH",
+      "ms": 120.565,
+      "key": "9005776e5af693fa536d7f17f3ab82da5780ef9717d0d685ce5485fd17b8f7ec",
+      "receipt": "369ad67ed1e454389e62798f84f4f3af7b28a3728a48b0f035d73b066da103c0",
+      "log": "b9c2fa810d8022ec87d261504b42e067afa49abfdc89998a54885947ee5e1f3f"
+    },
+    {
+      "id": "terrain",
+      "level": "L1",
+      "status": "PASS",
+      "why": "FORCE_FRESH",
+      "ms": 2880.533,
+      "key": "f6449c13db5fe928de5f6e015a4796fed5d5a68e916d2c4943aaf0635b649361",
+      "receipt": "a15cf3ee82f463c3ece79d1c41ec58e7d2d4c1cfd0c84a1787a117fb04faffcc",
+      "log": "6a808e842437f04bf8083da64370d72f77479b7b788e27c40b5889e33eb0f9ae"
+    },
+    {
+      "id": "roads",
+      "level": "L1",
+      "status": "PASS",
+      "why": "FORCE_FRESH",
+      "ms": 2492.249,
+      "key": "cfebe8a0da706f0953f7aeb5c26b246c1e4a41f29c99cb90bfa1834af13097d2",
+      "receipt": "1f9a4f098a7054a9b84d53c32ac49220cf8ad8cac9559ec88a2b6362ff1117a1",
+      "log": "27be26fd454a22e928fb58fb9e791b610ea38fb6b66fc0d1379cfe762f62366a"
+    },
+    {
+      "id": "compile",
+      "level": "L1",
+      "status": "PASS",
+      "why": "FORCE_FRESH",
+      "ms": 3865.815,
+      "key": "1048169203bc25711ec687e685fbf6901cc0db37b5685a3b811648ba7e51d347",
+      "receipt": "ea3e1c618088b8b5321b5cd9dd1cb563e2e7ac4b67b4dec38b5b305d9acdb0de",
+      "log": "5ade511f16509cee9af37d71190df5782e94b98e4790a23f1dc5fb7d2312f1b9"
+    },
+    {
+      "id": "objects",
+      "level": "L1",
+      "status": "PASS",
+      "why": "FORCE_FRESH",
+      "ms": 2969.613,
+      "key": "5a1e6ba3c740cf8915926cf498ca6f57c0aa2eb241cdd5944efe6f7b594bf214",
+      "receipt": "594ddebb5bac2e00890011b16500ea7395c5f96217fa379c42113b0855e562bb",
+      "log": "b6885f3dc9f0139645dca0d64ec73991ac37d88e38b60b243514923807a90e21"
+    },
+    {
+      "id": "journal",
+      "level": "L1",
+      "status": "PASS",
+      "why": "FORCE_FRESH",
+      "ms": 2269.205,
+      "key": "68cdec60fe9bbba6b82756751da3953bd5b05d30315cc88106135fa8fb81234c",
+      "receipt": "678e345676936a91b6e128052caf25d372a3d72428078de273078a61c07b97de",
+      "log": "e956a14249fc701fcf0296a97b7d80300f23355654832fd5ee0812f7e01e133f"
+    },
+    {
+      "id": "motion",
+      "level": "L1",
+      "status": "PASS",
+      "why": "FORCE_FRESH",
+      "ms": 883.079,
+      "key": "d36510e6dacd5add8084d8fef075b7058c551fd95f389fb45406ae3878bb88a6",
+      "receipt": "e86265b164ff947e4c12319dbfd20e555af0786d91ba7d6db86f45fbd157a54d",
+      "log": "0eda0726ae4eb668398a5d148b98ea684eea96ad5bda802250898662f7aec2e7"
+    },
+    {
+      "id": "stairs",
+      "level": "L1",
+      "status": "PASS",
+      "why": "FORCE_FRESH",
+      "ms": 4731.019,
+      "key": "53c0ad18c1532c19775565b24fbc4b68b7941b71483f61cbacabe557137c014a",
+      "receipt": "136a8c0c4bf73274f9eb752276477b55864f948816d14fbdd00a6f299683fda0",
+      "log": "448fdbaded41468419faed792a85e109855249e85337fc9b6e2f00a634fe9a2c"
+    },
+    {
+      "id": "save-codec",
+      "level": "L1",
+      "status": "PASS",
+      "why": "FORCE_FRESH",
+      "ms": 1949.852,
+      "key": "c13a5d857d53ecd2d839847f58f5d82e03a544d7402b42276c474c1515dada90",
+      "receipt": "23220af90f87d27decc7a9270015099471b2d13eb34a7fda3b977be8193b1224",
+      "log": "7e59869e50326b990ffa36a582602dc4a88f0c3bc8f82cab4c5707b5f423dac3"
+    }
+  ],
+  "sameHitDigestsMatch": true,
+  "oneByteMutant": {
+    "input": "First byte XOR 1, private worktree copy of a single G9 PNG; original not edited. Restored by byte/hash compare.",
+    "mutantIndex": "480728869a9052b5983eb0d64df777efd84f8a1715752bfaf3d1b86689a4b92b",
+    "changed": [
+      ".studio-build/f04-private/1f19c48b12e2187a48517891edacba0352def0343f55dbb95819383d0764b09a.png"
+    ],
+    "rejection": "Stale or mismatched screened input",
+    "blocked": [
+      "private-inputs"
+    ],
+    "failed": {
+      "id": "private-inputs",
+      "level": "L0",
+      "status": "FAIL",
+      "why": "INPUT_CHANGED",
+      "ms": 80.186,
+      "key": "48b9ee383ef587fa6ece1522c158f6f9d5afff87817d2919643d38c3609f1939",
+      "receipt": "c22224d77a97e1d07b07754c8a9b3e967c85a113e8b40dfb43598b70ddc9d534",
+      "log": "53d8860892e8217cf046bb9f60cdeaac3739029e9f2810ce6fd9cb2e8aee349d"
+    },
+    "afterRollback": {
+      "id": "private-inputs",
+      "level": "L0",
+      "status": "PASS",
+      "why": "LATEST_FAIL",
+      "ms": 130.19,
+      "key": "9005776e5af693fa536d7f17f3ab82da5780ef9717d0d685ce5485fd17b8f7ec",
+      "receipt": "e8549c19819269ade3ff8aef2a12c8b9c7ad1d2c2190b8098093e0d1e2ebe2ab",
+      "log": "b9c2fa810d8022ec87d261504b42e067afa49abfdc89998a54885947ee5e1f3f"
+    }
+  },
+  "realJointPlay": "NOT RUN",
+  "production": "NOT RUN",
+  "android": "NOT RUN",
+  "admission": "HOLD"
+}

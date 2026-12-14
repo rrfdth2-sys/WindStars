@@ -10,6 +10,7 @@ export const digest = (x) =>
   createHash("sha256").update(JSON.stringify(x)).digest("hex");
 const output = (file, data) => writeFileSync(file, fmt(data), { flag: "wx" });
 const help = `npm run forge -- <command>
+  evidence plan|run L0|L1|L2|L3 [--village] [--fresh]  scope-limited QA; no release
   inspect                           current immutable base survey
   cave                                     show reusable cave presets\n  cave base-project.json study.json output.json  append isolated cave overlay\n  water [water-plan.json|project.json]   S4 survey; editor preview only
   assets [query.json]               Chinese / structured asset filter
@@ -38,6 +39,10 @@ export async function run([command, ...args]) {
   ) {
     console.log(help);
     return;
+  }
+  if (command === "evidence") {
+    const { evidence } = await import("./forge-evidence.mjs");
+    return evidence(args);
   }
   const argLimit = { water: 1, generate: 2, trial: 3, build: 2, export: 3, pack: 2 };
   if (Object.hasOwn(argLimit, command) && args.length > argLimit[command])
