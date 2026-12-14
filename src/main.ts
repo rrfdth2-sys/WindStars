@@ -363,7 +363,7 @@ async function boot() {
   // Optional Forge DEV fixtures must bind collision before the unmodified restore.
   if (import.meta.env.DEV && preview && trialSettings &&
       new URLSearchParams(location.search).get("rusticTrial") === "1")
-    await (await import("../studio/forge/rustic-lots")).mountRusticLots(scene, phys, world);
+    await (await import("../studio/forge/rustic-lots")).mountRusticLots(scene, phys, world, {lod,player:p});
   if (book.data.position) {
     const pos = world.restore(book.data.position);
     if (pos) {

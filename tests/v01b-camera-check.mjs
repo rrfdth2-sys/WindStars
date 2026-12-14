@@ -1,0 +1,93 @@
+// Pair two immutable walk receipts before evaluating the separate Rapier fixture.
+import { withBrowser } from './browser.mjs';
+import { strict as assert } from 'node:assert';
+import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { join } from 'node:path';
+const sha=buffer=>createHash("sha256").update(buffer).digest("hex");
+const read=dir=>{
+  const raw=readFileSync(join(dir,"walk.json")), data=JSON.parse(raw);
+  assert.equal(data.status,"PASS scoped only");
+  assert.equal(data.camera.length,18);
+  for(const key of Object.keys(data.shots)){
+    assert.match(key,/^cw-(home|loft)-(facade|room|yaw0|yaw4)$/);
+    assert.equal(sha(readFileSync(join(dir,key+".png"))),data.shots[key].sha256);
+  }
+  return {sha:sha(raw),data};
+};
+const before=read(process.argv[2]), after=read(process.argv[3]);
+for(const key of ["base","pair","contracts","start","assets","chromium","water","waterEnd"]){
+  assert.deepEqual(before.data[key],after.data[key]);
+}
+const output={schema:"windstars.rustic.camera/1",scope:"Two S101 dwellings, existing camera path, open door yaw at specified standing points only. No G pantry, Android or general camera-smoothing approval.",before:before.sha,after:after.sha,rows:[]};
+const gap=(a,b)=>Math.hypot(...a.map((x,i)=>x-b[i]));
+for(const home of ['cw-home','cw-loft']){
+  const near=run=>run.data.camera.filter(f=>f.id===home);
+  const neg=near(before), pos=near(after);
+  assert.equal(neg.length,9);
+  assert.equal(pos.length,9);
+  const anchor=home==="cw-home"?[0,.362,-1.005]:[-.67,.412,-1.185];
+  for(let i=0;i<9;i++){
+    const a=neg[i], b=pos[i];
+    assert(gap(a.actor,b.actor)<.03 && gap(a.doorCentre,b.doorCentre)<.001);
+    for(const v of [a,b]){
+      assert(gap(v.actor,anchor)<.03 && Math.abs(v.delta-.05*i)<.001);
+      assert.deepEqual(v.grid,[41,23]);
+      assert(v.limit===.7 && v.actorVisible && v.inside && v.door===1 && v.grounded);
+      assert.equal(v.visual,v.both);
+      assert.equal(v.contacts,v.both);
+    }
+    assert.equal(b.visual,0);
+  }
+  if(home==="cw-home"){
+    assert.equal(neg[0].visual,0);
+    assert(neg[4].visual>41*23*.25 && neg[4].faces['#855635']===neg[4].visual && neg[4].centre.doorHit<0 && neg[4].maxDrift<.0001);
+  } else assert(neg.every(r=>r.visual===0));
+  const movement=frames=>Math.max(...frames.slice(1).map((r,i)=>gap(r.camera,frames[i].camera)));
+  output.rows.push({home,angleRad:.2,gridRays:41*23,maxActorDeltaMm:1000*Math.max(...pos.map((v,i)=>gap(v.actor,neg[i].actor))),control:neg.map(r=>r.visual),guard:pos.map(r=>r.visual),maxNeighborCameraDeltaM:[movement(neg),movement(pos)]});
+}
+output.fixture=await withBrowser(async page=>{
+  await page.goto('/__blank');
+  return page.evaluate(async()=>{
+    const {guardDoorViews}=await import('/studio/forge/rustic-camera.ts');
+    const {initPhysics,Physics}=await import('/src/physics.ts');
+    const {V}=await import('/src/art.ts');
+    const {check}=await import('/src/core/protocol.ts');
+    await initPhysics();
+    const phys=new Physics();
+    try{
+      const leafCollider=phys.box(-.43,1.346,1.931,.05,1.976,.898);
+      const home={inside:p=>p.z<0,leafCollider};
+      const original=(o,b,d)=>Math.min(d,3.04);
+      const lod={clearance:original};
+      const player=new V(0,.362,-1.005), arm={lod,player}, radius=phys.capsule.radius();
+      const o=new V(.007,1.822,-1.005);
+      const b=new V(-Math.sin(.20)*Math.cos(.115),Math.sin(.115),Math.cos(.20)*Math.cos(.115));
+      phys.world.updateSceneQueries();
+      const denied=[];
+      for(const r of [0,NaN,-1]){
+        try{guardDoorViews(arm,[home],r)}catch(e){denied.push(String(r));}
+        check(lod.clearance===original,'invalid radius accepted');
+      }
+      const release=guardDoorViews(arm,[home],radius);
+      const test=d=>lod.clearance(o,b,d);
+      const centre=phys.ray(o,b,3.04), capped=test(4);
+      check(centre===3.04 && capped>0 && capped<3.04,'no off-axis leaf');
+      check(test(.50)===.50,'overrode nearer host blocker');
+      player.z=5;
+      check(test(4)===3.04,'outside affected');
+      player.z=-1;
+      leafCollider.setTranslation({x:20,y:1.346,z:1.931});
+      check(test(4)===3.04,'stale position');
+      release();release();
+      check(lod.clearance===original,'lost host function');
+      const later=guardDoorViews(arm,[home],radius);
+      const third=()=>.4;
+      lod.clearance=third;
+      later();
+      check(lod.clearance===third,'overwrote later owner');
+      return {scope:'separate Rapier fixture with an analytical panel, not the game walk',radius,centre,capped,denied,nearerPreserved:true,outsidePreserved:true,movedPreserved:true,releaseTwice:true,laterOwnerPreserved:true};
+    }finally{phys.world.free();}
+  });
+});
+console.log(JSON.stringify({...output,status:'PASS scoped only'},null,2));

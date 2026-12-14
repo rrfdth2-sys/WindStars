@@ -1,5 +1,6 @@
 // Opt-in DEV trial only. No game-loop, save-file, district or catalogue format change.
 import * as T from "three";
+import {guardDoorViews,type Arm} from "./rustic-camera";
 import type { WorldCore } from "../../src/world/world";
 import { step, type Physics } from "../../src/physics";
 import { check, hash } from "../../src/core/protocol";
@@ -58,6 +59,7 @@ export async function mountRusticLots(
   scene: T.Scene,
   phys: Physics,
   world: WorldCore,
+  arm?: Arm,
 ) {
   check(
     import.meta.env.DEV &&
@@ -70,6 +72,7 @@ export async function mountRusticLots(
   await verifyGround(subset, exteriorDistricts);
   const mounted: Unit[] = [];
   const masks: { id: string; handle: Patch }[] = [];
+  let releaseArm: (()=>void)|undefined;
   const old = {
     tick: world.tick,
     inside: world.inside,
@@ -146,7 +149,11 @@ export async function mountRusticLots(
         handle: reserveMeadow(scene, porchMask(unit, phys.capsule.radius())),
       });
     }
+    if(arm && new URLSearchParams(location.search).get("rusticView")==="1"){
+      releaseArm=guardDoorViews(arm,mounted.map(u=>u.probe),phys.capsule.radius());
+    }
   } catch (e) {
+    releaseArm?.();
     for (const { handle } of masks) handle.release();
     for (const { probe } of mounted) probe.release();
     throw e;
@@ -171,6 +178,7 @@ export async function mountRusticLots(
   live.set(world, mounted);
   const release = () => {
     if (!live.has(world)) return;
+    releaseArm?.();
     for (const { handle } of masks) handle.release();
     overlays.delete(world);
     live.delete(world);

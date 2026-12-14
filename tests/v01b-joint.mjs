@@ -22,7 +22,8 @@ const target = "windstars.base.network.creekwind";
 const { height } = await loadForge("/src/land.ts");
 const eaveAudit = process.env.V01_EAVES === "1";
 const out = process.env.V01_OUT || ".studio-build/b-proofs/joint";
-const url = "/?studio=2&rusticTrial=1";
+const view = process.env.V01_GUARD==="1";
+const url = "/?studio=2&rusticTrial=1"+ (view?"&rusticView=1":"");
 const cfg = {
   id: "windstars-underground-review",
   districts: [...base, ...pair],
@@ -591,6 +592,29 @@ try {
       const interior = await check("room");
       assert(interior.inside);
       assert.deepEqual(interior.member, [id]);
+      if (process.env.V01_CAMERA === "1") {
+        const station = await page.evaluate((id) => {
+          const { probe } = lots.select(id);
+          // Same local ground-floor stops as the pantry trial, without a single furniture proxy.
+          const local = id === "cw-home" ? [0,.35,-1.005] : [-.67,.4,-1.185];
+          return probe.toWorld(debug.p.clone().set(...local)).toArray();
+        }, id);
+        await align(station[0],station[2]);
+        result.camera ||= [];
+        for (let i=0; i<=8;i++) {
+          const delta=i*.05;
+          await orient(-angle+delta);
+          await page.evaluate(()=>window.tick(performance.now()));
+          const frame = await page.evaluate(async id=>(await import('/tests/v01b-camera.mjs')).capture(id),id);
+          assert(frame.inside && frame.grounded && frame.door===1);
+          if(i===0 || i===4) await shot(id+"-yaw"+i);
+          result.camera.push({id,delta,...frame});
+          console.log('camera',id,delta,frame.visual,frame.contacts,frame.faces);
+        }
+        publish();
+        await orient(-angle);
+        await along(-2.12);
+      }
       await orient(-angle + 0.95);
       await shot(id + "-room");
       await orient(-angle);
