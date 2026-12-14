@@ -1,6 +1,6 @@
 import * as T from "three";
 import type {Physics} from "../physics";
-import {offsetAt,walkingBand,isWestRaisedHeaderRecord,type Fitting,type Study} from "./geology";
+import {offsetAt,walkingBand,isWestRaisedHeaderRecord,isWestLoopDensityRecord,type Fitting,type Study} from "./geology";
 import {cellAt} from "./cells";
 
 type XYZ=[number,number,number];
@@ -22,6 +22,8 @@ export function mountMinersLoopShoring(scene:T.Scene,shell:T.Mesh,phys:Physics,p
  const records=pins.map(p=>plan.fittings?.find(f=>f.id===p.id&&f.kind==="brace"&&f.along===p.along&&
    f.span===p.span&&f.at[0]===p.at[0]&&f.at[1]===p.at[1]&&!f.support));
  if(records.some(o=>!o))return;
+ const extra=plan.fittings?.find(isWestLoopDensityRecord);
+ if(extra)records.push(extra);
  const ground=scene.getObjectByName("network/rock");
  if(!ground)return;
  const stock=[ground,shell];stock.forEach(m=>m.updateWorldMatrix(true,false));
@@ -46,6 +48,7 @@ export function mountMinersLoopShoring(scene:T.Scene,shell:T.Mesh,phys:Physics,p
   }
  }
  for(const f of records as Fitting[]){
+  const density=isWestLoopDensityRecord(f), raised=density||isWestRaisedHeaderRecord(f);
   const sizes=[pos.length,indices.length,colors.length,traits.length,bleed.length];
   try{
    const cell=cellAt(...f.at);
@@ -104,7 +107,7 @@ export function mountMinersLoopShoring(scene:T.Scene,shell:T.Mesh,phys:Physics,p
     need(Math.min(...low.map(p=>p[1]))>=base+walkingBand+.035,"corbel-height");
     add([...low,...upper],0x9a6446,5.2);
 
-    if(!isWestRaisedHeaderRecord(f)){
+    if(!raised){
     // The replacement does not shift the old crosshead: a separate
     // fitted packer stands on that actual timber and meets the native roof
     // at all four corners, over the inward end (not outside at a void).
@@ -117,9 +120,9 @@ export function mountMinersLoopShoring(scene:T.Scene,shell:T.Mesh,phys:Physics,p
     sides.push({side,foot:foot.at,footDelta:foot.delta,wall,roof:roofs.map(q=>q.at),roofDelta:Math.max(...roofs.map(q=>q.delta))});
     }else sides.push({side,foot:foot.at,footDelta:foot.delta,wall,roof:[] as XYZ[],roofDelta:0});
    }
-   if(!isWestRaisedHeaderRecord(f)){bearing.push({id:f.id,sides});continue;}
+   if(!raised){bearing.push({id:f.id,sides});continue;}
    // Fit the actual header near the roof rather than span a deep void with infill.
-   const az=lip+.20, width=.218, crown=3.294, inset=.010, timberDepth=.356, headerOffset=.79;
+   const az=lip+.20, width=.218, crown=3.294, inset=.010, timberDepth=.356, headerOffset=density?0:.79;
    const count=Math.ceil(2*az/.075), columns=4, slice=2*width/columns, rows:XYZ[][]=[];
    let maxDelta=0,minDepth=Infinity,maxDepth=0,maxFit=0;
    const measure=(a:number,u:number)=>{
@@ -145,7 +148,8 @@ export function mountMinersLoopShoring(scene:T.Scene,shell:T.Mesh,phys:Physics,p
      maxFit=Math.max(maxFit,err);
     }
    }
-   need(maxFit<=.09,"collar-roof-fit");
+   need(maxFit<=(density?.055:.09),"collar-roof-fit");
+   if(density)need(crown+minDepth+inset-timberDepth>=3.15,"density-header-clearance");
    function patch(poly:XYZ[],tint:number,reverse:boolean){
     const start=pos.length/3, rgb=new T.Color(tint).toArray();
     for(const pt of poly){pos.push(...pt);colors.push(...rgb);traits.push(5.15,.83);bleed.push(0,0,0);}
