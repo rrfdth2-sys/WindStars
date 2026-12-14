@@ -1,0 +1,116 @@
+{
+  "runtime": "Chromium + installed B23 Rapier host; stock/candidate identical cooked fixture",
+  "candidate": "5b03b5acaef5adce9980ad70b4580cc2267de2b9",
+  "stock": "2142576754003ea47c76735ac68ed9f2026e1978",
+  "fixtureSha256": "928ce5750be753d9886bc13ffe125608511c950004550ea55b5514970ea1b080",
+  "harness": [
+    "tests/miners-loop-brace-live.mjs",
+    "tests/miners-loop-brace-compare.mjs"
+  ],
+  "visualReview": "Reviewed four candidate host screenshots; each shows wall-side feet set on native floor and upper posts continuing into rock. Screenshots are fixed diagnostic camera, not mobile performance evidence.",
+  "oldFeet": 1589,
+  "auditedPoseCount": 1760,
+  "routePasses": 24,
+  "measuredBearings": [
+    {
+      "id": "west-brace",
+      "feet": [
+        [
+          -119.02133471425789,
+          -9.699999809265137,
+          -104.7
+        ],
+        [
+          -124.98059815802429,
+          -9.699999809265137,
+          -104.7
+        ]
+      ],
+      "roofRays": 8,
+      "maxPhysicalDelta": 0.000001290143488041906
+    },
+    {
+      "id": "east-brace",
+      "feet": [
+        [
+          -89.02164497838562,
+          -9.699999809265137,
+          -106.4
+        ],
+        [
+          -94.97853904849138,
+          -9.699999809265137,
+          -106.4
+        ]
+      ],
+      "roofRays": 8,
+      "maxPhysicalDelta": 0.000003876858106544034
+    },
+    {
+      "id": "crosscut-west",
+      "feet": [
+        [
+          -113,
+          -9.699999809265137,
+          -115.9780477125608
+        ],
+        [
+          -113,
+          -9.699999809265137,
+          -110.01906212546271
+        ]
+      ],
+      "roofRays": 8,
+      "maxPhysicalDelta": 0.000004059762725994176
+    },
+    {
+      "id": "crosscut-east",
+      "feet": [
+        [
+          -102,
+          -9.699999809265137,
+          -115.97638980707885
+        ],
+        [
+          -102,
+          -9.699999809265137,
+          -110.0225847663276
+        ]
+      ],
+      "roofRays": 8,
+      "maxPhysicalDelta": 0.000006645023439055819
+    }
+  ],
+  "collisionTriangles": 480,
+  "lost": [],
+  "altered": [],
+  "pathChanged": [],
+  "images": [
+    {
+      "id": "west-brace",
+      "stock": "c661fef967f2ca01d56505ec370334405c03c73dffb027cb6af3986ef9656dbf",
+      "candidate": "c02101024c5ddc07dd35d25b0879cb9dbd19a4352569497ea449b1977723c58e",
+      "changed": true
+    },
+    {
+      "id": "east-brace",
+      "stock": "260244afec98ee4f8b1b87348c13cdc6386508908d5f6b1ec9bae8318cd13b47",
+      "candidate": "e821ae3f93b4145fd06d0e1a539fc8fa482ca7fe11cbb61f8501ea3e1d1a59e4",
+      "changed": true
+    },
+    {
+      "id": "crosscut-west",
+      "stock": "fbd5add140abac926d42b086abe579d1f2d001cb61f72f6a38a9e272720e5c6a",
+      "candidate": "66dcc0ec7877f7ffb5bfd117201585ca6d02393f5691fa6639df1e54e0d57aca",
+      "changed": true
+    },
+    {
+      "id": "crosscut-east",
+      "stock": "e4b4bb5f87fa5eee2d941a80047c5ac0e18f9bd05ed1c435599ab35fceffa6bd",
+      "candidate": "4924e894b2ff3af08133104e71c33a0a1d69bd3df13695a0bf4f6fac318d33e3",
+      "changed": true
+    }
+  ],
+  "storageAndStableWorldUnchanged": true,
+  "android": "NOT RUN"
+}
