@@ -1,0 +1,87 @@
+--- a/physics/config.ts
++++ b/physics/config.ts
+@@ -95,22 +95,65 @@
+ }
+ export const maxStableStep = (c: PhysicsConfig) => Math.min(...stabilityModes(c).map(m => m.maxStep));
+ 
+-/** 返回问题列表；空数组表示通过。maxGradeSin 来自轨道几何。 */
+-export function validateConfig(c: PhysicsConfig, maxGradeSin = 0, physicsStep = 1 / 60): string[] {
++/** The chat candidate is external data; reject unknown/ill-typed fields before numeric derivation. */
++export function validateConfig(input: unknown, maxGradeSin = 0, physicsStep = 1 / 60): string[] {
+   const errs: string[] = [];
+-  const walk = (o: object, path: string) => {
+-    for (const [k, v] of Object.entries(o)) {
+-      if (typeof v === 'number') {
+-        const mayBeZeroOrNegative = path === 'body.payload' && k === 'x';
+-        const mayBeZero = ['dragNs2PerM2', 'superelevationDeg', 'jointImpactFactor', 'inertiaKgM2', 'tractionLagSec', 'brakeLagSec', 'emergencyLagSec', 'rollingCoefficient', 'maxPayloadKg'].includes(k);
+-        if (!Number.isFinite(v) || (!mayBeZeroOrNegative && (mayBeZero ? v < 0 : v <= 0))) errs.push(`${path}${path ? '.' : ''}${k} 非法: ${v}`);
+-      } else if (v && typeof v === 'object') walk(v, `${path}${path ? '.' : ''}${k}`);
+-    }
++  const obj = (x: unknown): x is Record<string, unknown> =>
++    typeof x === 'object' && x !== null && !Array.isArray(x);
++  const pos = (o: Record<string, unknown>, k: string, where: string, zero = false) => {
++    const value = o[k];
++    if (typeof value !== 'number' || !Number.isFinite(value) || (zero ? value < 0 : value <= 0))
++      errs.push(`${where}${k} must be a finite ${zero ? 'nonnegative' : 'positive'} number`);
+   };
+-  walk(c, '');
++  const group = (o: Record<string, unknown>, k: string, where: string) => {
++    const value = o[k];
++    if (!obj(value)) { errs.push(`${where}${k} must be an object`); return {}; }
++    return value;
++  };
++  const keysOnly = (o: Record<string, unknown>, keys: string, where: string) => {
++    const allowed = new Set(keys.split(' '));
++    for (const k of Object.keys(o)) if (!allowed.has(k)) errs.push(`unknown field ${where}${k}`);
++  };
++  const fields = (o: Record<string, unknown>, keys: string, where: string, zero: string[] = [], extra = '') => {
++    keysOnly(o, keys + (extra ? ' '+extra : ''), where);
++    keys.split(' ').forEach(k => pos(o, k, where, zero.includes(k)));
++  };
++  if (!obj(input)) return ['config must be an object'];
++  keysOnly(input,'schemaVersion calibration note gravity body wheel resistance drive control curve rail buffer','');
++  if (input.schemaVersion !== 1) errs.push('unsupported schemaVersion');
++  if (input.calibration !== 'CANDIDATE' && input.calibration !== 'CALIBRATED') errs.push('invalid calibration');
++  if (input.note !== undefined && typeof input.note !== 'string') errs.push('note must be a string');
++  if (!Number.isFinite(maxGradeSin) || maxGradeSin < 0 || maxGradeSin >= 1) errs.push('maxGradeSin must be in [0,1)');
++  if (!Number.isFinite(physicsStep) || physicsStep <= 0) errs.push('physicsStep must be positive and finite');
++  pos(input,'gravity','');
++  const body = group(input,'body',''), payload = group(body,'payload','body.');
++  fields(body,'tareMassKg maxPayloadKg length width height comHeight','body.',['maxPayloadKg'],'payload');
++  fields(payload,'comHeight sizeX sizeY sizeZ','body.payload.',[],'x');
++  if (typeof payload.x !== 'number' || !Number.isFinite(payload.x)) errs.push('body.payload.x must be finite');
++  const wheel = group(input,'wheel',''), resistance = group(input,'resistance',''), drive = group(input,'drive','');
++  fields(wheel,'radius inertiaKgM2 count wheelbase gauge flangeAngleDeg flangeFriction','wheel.',['inertiaKgM2','flangeFriction']);
++  fields(resistance,'rollingCoefficient dragNs2PerM2','resistance.',['rollingCoefficient','dragNs2PerM2']);
++  fields(drive,'maxSpeed maxReverseSpeed maxTractionN maxPowerW tractionLagSec serviceBrakeN emergencyBrakeN brakeLagSec emergencyLagSec adhesion drivenFraction brakedFraction maxAccel serviceDecel','drive.',['tractionLagSec','brakeLagSec','emergencyLagSec'],'antiRollback');
++  if (typeof drive.antiRollback !== 'boolean') errs.push('drive.antiRollback must be boolean');
++  const control = group(input,'control',''), curve = group(input,'curve',''), rail = group(input,'rail',''), buffer = group(input,'buffer','');
++  fields(control,'speedGain approachGain creepSpeed stopTolerance stopSpeed overspeedTolerance manualTimeoutSec','control.',[],'protection');
++  // 'monitor' is useful offline, but cannot arm a shared authoritative host.
++  if (control.protection !== 'enforce') errs.push('host config requires control.protection=enforce');
++  fields(curve,'filletRadius minFilletRadius comfortLateralAccel lookahead','curve.',[],'superelevationDeg');
++  if (typeof curve.superelevationDeg !== 'number' || !Number.isFinite(curve.superelevationDeg) || Math.abs(curve.superelevationDeg) >= 90) errs.push('curve.superelevationDeg invalid');
++  fields(rail,'verticalHz verticalDamping lateralHz lateralDamping rollHz rollDamping maxSuspensionTravel maxLateralError jointSpacing jointImpactFactor derailSustainSec','rail.',['jointImpactFactor']);
++  fields(buffer,'stiffnessNPerM dampingRatio stroke','buffer.');
++  if (errs.length) return errs;
++  const c = input as unknown as PhysicsConfig;
++  if (!Number.isSafeInteger(c.wheel.count) || c.wheel.count < 2) errs.push('wheel.count must be an integer ≥2');
++  if (c.wheel.flangeAngleDeg >= 90 || Math.tan(c.wheel.flangeAngleDeg*Math.PI/180) <= c.wheel.flangeFriction) errs.push('invalid wheel flange/friction lateral margin');
++  if (c.curve.minFilletRadius > c.curve.filletRadius) errs.push('minimum curve radius exceeds requested fillet');
++  if (c.drive.maxReverseSpeed > c.drive.maxSpeed) errs.push('reverse cap exceeds forward cap');
++  if (Math.abs(c.body.payload.x) + c.body.payload.sizeX / 2 > c.body.length / 2) errs.push('payload exceeds vehicle length');
+   if (errs.length) return errs;
+   const d = c.drive, g = c.gravity;
+   const full = massProperties(c, c.body.maxPayloadKg);
++  if (![full.mass, full.effectiveMass, full.com.x, full.com.y, full.com.z, full.inertia.x, full.inertia.y, full.inertia.z].every(Number.isFinite)) return ['derived vehicle properties are not finite'];
+   const cos = Math.sqrt(1 - maxGradeSin ** 2), N = full.mass * g * cos;
+   const roll = c.resistance.rollingCoefficient * N, slope = full.mass * g * maxGradeSin;
+   const hold = Math.min(d.serviceBrakeN, d.adhesion * N * d.brakedFraction);
+@@ -122,6 +165,7 @@
+   if (d.adhesion > 1 || d.drivenFraction > 1 || d.brakedFraction > 1) errs.push('黏着系数与驱动/制动轴比例须 ≤ 1');
+   if (c.wheel.wheelbase >= c.body.length) errs.push('轴距须小于车长');
+   const maxStep = maxStableStep(c);
++  if (!Number.isFinite(maxStep) || maxStep <= 0) return ['derived stability limit is not positive and finite'];
+   if (physicsStep > maxStep) errs.push(`物理步长 ${physicsStep.toFixed(4)} s 超过稳定上限 ${maxStep.toFixed(4)} s`);
+   const mass0 = massProperties(c, 0).mass;
+   const sag = (c.body.maxPayloadKg * g) / (mass0 * (2 * Math.PI * c.rail.verticalHz) ** 2);
