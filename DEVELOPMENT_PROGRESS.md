@@ -468,3 +468,14 @@ One observed window of 9 loaded grass tiles: 14974 grass blade or stem
 bases inside S4; 7872 in submitted ranges, not a count of visible pixels or
 plants. HOLD; next reuse G6a to mask only terrestrial scatter in wet zones,
 then combine the reviewed B/G candidates. B24 untouched, no save or APK.
+
+### V01-F 04b — S4 dry-root mask, DEV terrain only
+Keep G6a 0970598d1b6d4cdcba4b444e6cf780b1e1cff52b hooks byte-identical.
+Same F03 [District], same 510 keyboard frames to the centre of the working
+bridge. Browser rerun: node tests/v01-f-riparian.mjs; checks/v01-f/lots/
+river-{before,after}.json. At this camera, wet blade/stem base samples
+14974→0, in-range samples 7872→0, 25916 blades and 514 stems remain.
+A second grid probe of static S4 inside the ring covers 5180 wet stations;
+no legacy cuts over 1169 controls, no extra field calls on the repeated grid.
+This is read-only vegetation exclusion, not shoreline art, hydraulic proof
+or an Android benchmark. Old-map B24 geometry and storage untouched.

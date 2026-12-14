@@ -1,3 +1,4 @@
+import { shieldBanks } from "./cartography/water/bank-roots";
 import { allowedStep, LEGACY_EDGE } from "./cartography/exterior";
 import { exteriors, trialSettings, trialStart } from "./cartography/active";
 import { stationById, stations } from "./cartography/stations";
@@ -137,6 +138,8 @@ async function boot() {
   const eco = undergrowth(scene);
   const grass = meadow(scene),
     landmarks = monuments(scene);
+  if (import.meta.env.DEV && preview && trialSettings && waters.ports.length)
+    shieldBanks(scene, waters);
   const zone = valley(
     scene,
     phys,

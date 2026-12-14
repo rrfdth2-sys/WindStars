@@ -116,9 +116,115 @@ if (import.meta.main) {
       assert(s.wet > 0 && s.wetSubmitted > 0);
       result.status = "HOLD terrestrial plants in S4";
     } else {
+      result.bank = await page.evaluate(scanBank);
+      save("riparian", result);
+      console.log(result.bank);
+      const b = result.bank;
+      assert(b.probes > b.cuts && b.wet > 1000 && b.under > 0 && b.legacy > 0);
+      assert.deepEqual(b.first, b.second);
+      assert.equal(
+        b.oldCut +
+          b.outsideCut +
+          b.missing +
+          b.edgeMiss +
+          b.underWet +
+          s.floatBoth,
+        0,
+      );
       assert.equal(s.wet, 0);
       result.status = "PASS scoped bank trial";
     }
     save("riparian", result);
   });
+}
+// Check sampling coverage against native S4, not the mask's internal lookup.
+// This is a grid probe, not a traversal or evidence of water rendering.
+async function scanBank() {
+  const { bankMask } = await import("/src/cartography/water/bank-roots.ts");
+  const { insideRing, oldWorld } = await import("/src/cartography/exterior.ts");
+  const { waters, scene } = debug;
+  if (waters.ports.length !== 1) throw Error("wrong count");
+  const [port] = waters.ports;
+  const { mask, stats } = bankMask(waters, port);
+  let probes = 0,
+    legacy = 0,
+    cuts = 0,
+    wet = 0,
+    missing = 0,
+    oldCut = 0,
+    outsideCut = 0,
+    edgeMiss = 0,
+    under = 0,
+    underWet = 0;
+  const [x0, z0, x1, z1] = mask.bounds;
+  for (let x = x0 - 0.21; x <= x1 + 0.5; x += 0.5)
+    for (let z = z0 - 0.117; z <= z1 + 0.5; z += 0.5) {
+      const c = waters.surface(x, z, 0),
+        retainOld = oldWorld(x, z),
+        cut = mask.contains(x, z, 0);
+      if (cut) cuts++;
+      if (retainOld) {
+        legacy++;
+        if (cut) oldCut++;
+        continue;
+      }
+      if (!insideRing(port.ring, x, z)) {
+        if (cut) outsideCut++;
+        continue;
+      }
+      probes++;
+      if (c && (c.body.id === port.body.id || c.body.id === port.target.id)) {
+        wet++;
+        if (!cut) missing++;
+        for (const [i, j] of [
+          [0.17, 0],
+          [-0.17, 0],
+          [0, 0.17],
+          [0, -0.17],
+        ]) {
+          if (
+            !oldWorld(x + i, z + j) &&
+            insideRing(port.ring, x + i, z + j) &&
+            !mask.contains(x + i, z + j, 0)
+          )
+            edgeMiss++;
+        }
+      }
+    }
+  const first = stats();
+  for (let x = x0 - 0.21; x <= x1 + 0.5; x += 0.5)
+    for (let z = z0 - 0.117; z <= z1 + 0.5; z += 0.5) mask.contains(x, z, 0);
+  const second = stats();
+  scene.traverse((m) => {
+    if (
+      !m.isMesh ||
+      !m.visible ||
+      !m.geometry.attributes.softness ||
+      !m.geometry.attributes.shade
+    )
+      return;
+    const p = m.geometry.attributes.position;
+    if (p.count % 5) throw Error("undergrowth geometry drift");
+    for (let i = 0; i < p.count; i += 5) {
+      const x = p.getX(i),
+        z = p.getZ(i);
+      if (oldWorld(x, z)) continue;
+      under++;
+      if (waters.surface(x, z, 0)) underWet++;
+    }
+  });
+  return {
+    probes,
+    legacy,
+    cuts,
+    wet,
+    missing,
+    oldCut,
+    outsideCut,
+    edgeMiss,
+    under,
+    underWet,
+    first,
+    second,
+  };
 }
