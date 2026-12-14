@@ -1,0 +1,753 @@
+{
+  "dt": 0.016666666666666666,
+  "calibration": true,
+  "hostUnchanged": true,
+  "g07SHA": "8775ef576ee05289e048b2911ca29ae877f0bdf86809c35fe24d15a4aae145cf",
+  "controllerPin": {
+    "controllerA": "cfa3307f2beb904dc88215a95249bee7cb43420b",
+    "baseA": "d0ad6c2148abab1c6ea4c286c0a9b258334f84a6",
+    "version": "v3",
+    "sourceArchive": "974052ba49b9142f526e1989e7965c32ccba35971f21de227054eeb3e44511b6",
+    "moduleSha256": "cc1bb316aacba250f4b23000c1b02bf6bb129c92b1c8478ee757e23ffae8b30b"
+  },
+  "imageSHA": "d4b6f8ec40fd9ddfec5f7c03c6e869d7aeff2b5734a74783dd27ab50509349e1",
+  "status": "PASS_ISOLATED_PROGRESSIVE_CALIBRATION_NOT_PRODUCTION",
+  "rawSha256": "8f10d385053bff2cd05db1f53ccb37e1140839f4951e1df57633a5d21d6f1ab4",
+  "baselineRawSha256": "7fb62e3f909e17182d8b927347d4784e1da3f0451ad2fd01cd3073ca262607f3",
+  "prior": {
+    "nominal": {
+      "request": {
+        "tick": 155,
+        "s": 3.1603126525878906,
+        "speed": 1.3500019312515816,
+        "vx": 1.3500019311904907,
+        "vz": 0.000012840988347306848,
+        "angular": 0,
+        "net": -0.5496430916445596,
+        "mode": "manual-wait-no-traction",
+        "support": 4,
+        "acceptedBrake": 0,
+        "emergency": false,
+        "gFault": null,
+        "grant": {
+          "tick": 155,
+          "direction": 1,
+          "turnout": "main",
+          "moveGrantM": 0.023194476630952626,
+          "targetSpeedMps": 2.5,
+          "stopReason": null
+        },
+        "dwell": 0,
+        "brake": {
+          "name": "service-brake",
+          "theta": 0.47999999373206303,
+          "omega": 0,
+          "sense": [
+            true,
+            false
+          ],
+          "seat": [
+            true,
+            false
+          ],
+          "position": 0.999999986941798
+        }
+      },
+      "firstManualBrake": {
+        "tick": 256,
+        "s": 4.702095031738281,
+        "speed": 0.5124399766443576,
+        "vx": 0.5124399662017822,
+        "vz": 0.00010345214832341298,
+        "angular": 0,
+        "net": -2.6,
+        "mode": "manual-detented-service",
+        "support": 4,
+        "acceptedBrake": 3,
+        "emergency": false,
+        "gFault": null,
+        "grant": {
+          "tick": 256,
+          "direction": 1,
+          "turnout": "main",
+          "moveGrantM": 0.009235110547807481,
+          "targetSpeedMps": 2.5,
+          "stopReason": null
+        },
+        "dwell": 0,
+        "brake": {
+          "name": "service-brake",
+          "theta": -0.47999053870566144,
+          "omega": -0.0001227499742526561,
+          "sense": [
+            false,
+            true
+          ],
+          "seat": [
+            false,
+            true
+          ],
+          "position": -0.999980288970128
+        }
+      },
+      "latencyS": 1.6833333333333333,
+      "significantExtraBrakeLatencyS": 1.6833333333333333,
+      "firstEndpointConfirmation": {
+        "tick": 256,
+        "s": 4.702095031738281,
+        "speed": 0.5124399766443576,
+        "vx": 0.5124399662017822,
+        "vz": 0.00010345214832341298,
+        "angular": 0,
+        "net": -2.6,
+        "mode": "manual-detented-service",
+        "support": 4,
+        "acceptedBrake": 3,
+        "emergency": false,
+        "gFault": null,
+        "grant": {
+          "tick": 256,
+          "direction": 1,
+          "turnout": "main",
+          "moveGrantM": 0.009235110547807481,
+          "targetSpeedMps": 2.5,
+          "stopReason": null
+        },
+        "dwell": 0,
+        "brake": {
+          "name": "service-brake",
+          "theta": -0.47999053870566144,
+          "omega": -0.0001227499742526561,
+          "sense": [
+            false,
+            true
+          ],
+          "seat": [
+            false,
+            true
+          ],
+          "position": -0.999980288970128
+        }
+      },
+      "firstEmergency": null,
+      "firstMeasuredRest": {
+        "tick": 268,
+        "s": 4.751569747924805,
+        "speed": 0.00010042791184360056,
+        "vx": 1.2278044358993156e-8,
+        "vz": 0.00010042791109299287,
+        "angular": 0,
+        "net": -7.366826615395894e-7,
+        "mode": "manual-detented-service",
+        "support": 4,
+        "acceptedBrake": 15,
+        "emergency": false,
+        "gFault": null,
+        "grant": {
+          "tick": 268,
+          "direction": 1,
+          "turnout": "main",
+          "moveGrantM": 0.0006944446490785171,
+          "targetSpeedMps": 2.5,
+          "stopReason": null
+        },
+        "dwell": 1,
+        "brake": {
+          "name": "service-brake",
+          "theta": -0.4799810842911986,
+          "omega": -0.0002575462858658284,
+          "sense": [
+            false,
+            true
+          ],
+          "seat": [
+            false,
+            true
+          ],
+          "position": -0.9999605922733305
+        }
+      },
+      "requestToRestDistanceM": 1.591257095336914,
+      "requestToRestSeconds": 1.8833333333333333,
+      "latest": {
+        "tick": 279,
+        "s": 4.751569747924805,
+        "speed": 0.00008281605125628367,
+        "vx": 2.237284491002356e-8,
+        "vz": 0.0000828160482342355,
+        "angular": 0,
+        "net": -0.0000013423706946014136,
+        "mode": "manual-detented-service",
+        "support": 4,
+        "acceptedBrake": 26,
+        "emergency": false,
+        "gFault": null,
+        "grant": {
+          "tick": 279,
+          "direction": 1,
+          "turnout": "main",
+          "moveGrantM": 0.0006944448173251929,
+          "targetSpeedMps": 2.5,
+          "stopReason": null
+        },
+        "dwell": 12,
+        "brake": {
+          "name": "service-brake",
+          "theta": -0.47999461610986477,
+          "omega": -0.00023956461518537253,
+          "sense": [
+            false,
+            true
+          ],
+          "seat": [
+            false,
+            true
+          ],
+          "position": -0.9999887835622183
+        }
+      }
+    },
+    "jammed": {
+      "request": {
+        "tick": 155,
+        "s": 3.1603126525878906,
+        "speed": 1.3500019312515816,
+        "vx": 1.3500019311904907,
+        "vz": 0.000012840988347306848,
+        "angular": 0,
+        "net": -0.5496430916445596,
+        "mode": "manual-wait-no-traction",
+        "support": 4,
+        "acceptedBrake": 0,
+        "emergency": false,
+        "gFault": null,
+        "grant": {
+          "tick": 155,
+          "direction": 1,
+          "turnout": "main",
+          "moveGrantM": 0.023194476630952626,
+          "targetSpeedMps": 2.5,
+          "stopReason": null
+        },
+        "dwell": 0,
+        "brake": {
+          "name": "service-brake",
+          "theta": 0.47999999373206303,
+          "omega": 0,
+          "sense": [
+            true,
+            false
+          ],
+          "seat": [
+            true,
+            false
+          ],
+          "position": 0.999999986941798
+        }
+      },
+      "firstManualBrake": null,
+      "latencyS": null,
+      "significantExtraBrakeLatencyS": null,
+      "firstEndpointConfirmation": null,
+      "firstEmergency": {
+        "tick": 191,
+        "s": 3.872976303100586,
+        "speed": 1.031632186078362,
+        "vx": 1.0316321849822998,
+        "vz": 0.00004755458212457597,
+        "angular": 0,
+        "net": -3.2,
+        "mode": "bypass-emergency",
+        "support": 4,
+        "acceptedBrake": 0,
+        "emergency": true,
+        "gFault": "EMERGENCY",
+        "grant": {
+          "tick": 191,
+          "direction": 1,
+          "turnout": "main",
+          "moveGrantM": 0,
+          "targetSpeedMps": 0,
+          "stopReason": "physical-obstruction"
+        },
+        "dwell": 0,
+        "brake": {
+          "name": "service-brake",
+          "theta": 0.18596103045449455,
+          "omega": 0.0014663193142041564,
+          "sense": [
+            false,
+            false
+          ],
+          "seat": [
+            false,
+            false
+          ],
+          "position": 0.3874188134468637
+        }
+      },
+      "firstMeasuredRest": {
+        "tick": 211,
+        "s": 4.03721809387207,
+        "speed": 0.00006884265703064529,
+        "vx": -6.876657465682001e-8,
+        "vz": 0.00006884262256789953,
+        "angular": 0,
+        "net": 0.000004125994479409201,
+        "mode": "bypass-emergency",
+        "support": 4,
+        "acceptedBrake": 0,
+        "emergency": true,
+        "gFault": "EMERGENCY",
+        "grant": {
+          "tick": 191,
+          "direction": 1,
+          "turnout": "main",
+          "moveGrantM": 0,
+          "targetSpeedMps": 0,
+          "stopReason": "fault-latched"
+        },
+        "dwell": 1,
+        "brake": {
+          "name": "service-brake",
+          "theta": 0.1859785444595191,
+          "omega": 2.637081904840327e-13,
+          "sense": [
+            false,
+            false
+          ],
+          "seat": [
+            false,
+            false
+          ],
+          "position": 0.3874553009573315
+        }
+      },
+      "requestToRestDistanceM": 0.8769054412841797,
+      "requestToRestSeconds": 0.9333333333333333,
+      "latest": {
+        "tick": 222,
+        "s": 4.03721809387207,
+        "speed": 0.00015311052047399648,
+        "vx": -6.087086035222455e-8,
+        "vz": 0.00015311050810851157,
+        "angular": 0,
+        "net": 0.0000036522516211334732,
+        "mode": "bypass-emergency",
+        "support": 4,
+        "acceptedBrake": 0,
+        "emergency": true,
+        "gFault": "EMERGENCY",
+        "grant": {
+          "tick": 191,
+          "direction": 1,
+          "turnout": "main",
+          "moveGrantM": 0,
+          "targetSpeedMps": 0,
+          "stopReason": "fault-latched"
+        },
+        "dwell": 12,
+        "brake": {
+          "name": "service-brake",
+          "theta": 0.1859785444595191,
+          "omega": 2.637081904840327e-13,
+          "sense": [
+            false,
+            false
+          ],
+          "seat": [
+            false,
+            false
+          ],
+          "position": 0.3874553009573315
+        }
+      }
+    }
+  },
+  "progressive": {
+    "nominal": {
+      "request": {
+        "tick": 155,
+        "s": 3.1603126525878906,
+        "speed": 1.3500018120311512,
+        "vx": 1.3500018119812012,
+        "vz": 0.00001161080308520468,
+        "angular": 0,
+        "net": -0.5496430771691458,
+        "mode": "manual-wait-no-traction",
+        "support": 4,
+        "acceptedBrake": 0,
+        "emergency": false,
+        "gFault": null,
+        "grant": {
+          "tick": 155,
+          "direction": 1,
+          "turnout": "main",
+          "moveGrantM": 0.02319447464413113,
+          "targetSpeedMps": 2.5,
+          "stopReason": null
+        },
+        "dwell": 0,
+        "brake": {
+          "name": "service-brake",
+          "theta": 0.47999999373206303,
+          "omega": 0,
+          "sense": [
+            true,
+            false
+          ],
+          "seat": [
+            true,
+            false
+          ],
+          "position": 0.999999986941798
+        }
+      },
+      "firstManualBrake": {
+        "tick": 160,
+        "s": 3.2708053588867188,
+        "speed": 1.3043832780470246,
+        "vx": 1.3043832778930664,
+        "vz": 0.000020040642993990332,
+        "angular": 0,
+        "net": -0.5546006810968901,
+        "mode": "manual-measured-progressive",
+        "support": 4,
+        "acceptedBrake": 0,
+        "emergency": false,
+        "gFault": null,
+        "grant": {
+          "tick": 160,
+          "direction": 1,
+          "turnout": "main",
+          "moveGrantM": 0.02243416574266222,
+          "targetSpeedMps": 2.5,
+          "stopReason": null
+        },
+        "dwell": 0,
+        "brake": {
+          "name": "service-brake",
+          "theta": 0.4548719149126603,
+          "omega": -0.4730275869369507,
+          "sense": [
+            true,
+            false
+          ],
+          "seat": [
+            false,
+            false
+          ],
+          "position": 0.947649822734709
+        }
+      },
+      "latencyS": 0.08333333333333333,
+      "significantExtraBrakeLatencyS": 0.2833333333333333,
+      "firstEndpointConfirmation": {
+        "tick": 256,
+        "s": 4.155420303344727,
+        "speed": 0.00008698213060371995,
+        "vx": -7.841013949239084e-10,
+        "vz": 0.00008698213059687987,
+        "angular": 0,
+        "net": 4.7046083695434504e-8,
+        "mode": "manual-detented-service",
+        "support": 4,
+        "acceptedBrake": 3,
+        "emergency": false,
+        "gFault": null,
+        "grant": {
+          "tick": 256,
+          "direction": 1,
+          "turnout": "main",
+          "moveGrantM": 0.000694444457512801,
+          "targetSpeedMps": 2.5,
+          "stopReason": null
+        },
+        "dwell": 27,
+        "brake": {
+          "name": "service-brake",
+          "theta": -0.47999053870566144,
+          "omega": -0.0001227499742526561,
+          "sense": [
+            false,
+            true
+          ],
+          "seat": [
+            false,
+            true
+          ],
+          "position": -0.999980288970128
+        }
+      },
+      "firstEmergency": null,
+      "firstMeasuredRest": {
+        "tick": 230,
+        "s": 4.155420303344727,
+        "speed": 0.0000736056681569772,
+        "vx": -9.510270349011307e-10,
+        "vz": 0.00007360566814895719,
+        "angular": 0,
+        "net": 5.706162209406784e-8,
+        "mode": "manual-measured-progressive",
+        "support": 4,
+        "acceptedBrake": 0,
+        "emergency": false,
+        "gFault": null,
+        "grant": {
+          "tick": 230,
+          "direction": 1,
+          "turnout": "main",
+          "moveGrantM": 0.000694444460294895,
+          "targetSpeedMps": 2.5,
+          "stopReason": null
+        },
+        "dwell": 1,
+        "brake": {
+          "name": "service-brake",
+          "theta": -0.2520000737071761,
+          "omega": -0.6083461046218872,
+          "sense": [
+            false,
+            false
+          ],
+          "seat": [
+            false,
+            false
+          ],
+          "position": -0.5250001535566169
+        }
+      },
+      "requestToRestDistanceM": 0.9951076507568359,
+      "requestToRestSeconds": 1.25,
+      "latest": {
+        "tick": 256,
+        "s": 4.155420303344727,
+        "speed": 0.00008698213060371995,
+        "vx": -7.841013949239084e-10,
+        "vz": 0.00008698213059687987,
+        "angular": 0,
+        "net": 4.7046083695434504e-8,
+        "mode": "manual-detented-service",
+        "support": 4,
+        "acceptedBrake": 3,
+        "emergency": false,
+        "gFault": null,
+        "grant": {
+          "tick": 256,
+          "direction": 1,
+          "turnout": "main",
+          "moveGrantM": 0.000694444457512801,
+          "targetSpeedMps": 2.5,
+          "stopReason": null
+        },
+        "dwell": 27,
+        "brake": {
+          "name": "service-brake",
+          "theta": -0.47999053870566144,
+          "omega": -0.0001227499742526561,
+          "sense": [
+            false,
+            true
+          ],
+          "seat": [
+            false,
+            true
+          ],
+          "position": -0.999980288970128
+        }
+      }
+    },
+    "jammed": {
+      "request": {
+        "tick": 155,
+        "s": 3.1603126525878906,
+        "speed": 1.3500019312515816,
+        "vx": 1.3500019311904907,
+        "vz": 0.000012840988347306848,
+        "angular": 0,
+        "net": -0.5496430916445596,
+        "mode": "manual-wait-no-traction",
+        "support": 4,
+        "acceptedBrake": 0,
+        "emergency": false,
+        "gFault": null,
+        "grant": {
+          "tick": 155,
+          "direction": 1,
+          "turnout": "main",
+          "moveGrantM": 0.023194476630952626,
+          "targetSpeedMps": 2.5,
+          "stopReason": null
+        },
+        "dwell": 0,
+        "brake": {
+          "name": "service-brake",
+          "theta": 0.47999999373206303,
+          "omega": 0,
+          "sense": [
+            true,
+            false
+          ],
+          "seat": [
+            true,
+            false
+          ],
+          "position": 0.999999986941798
+        }
+      },
+      "firstManualBrake": {
+        "tick": 160,
+        "s": 3.2708053588867188,
+        "speed": 1.3043833972719983,
+        "vx": 1.304383397102356,
+        "vz": 0.000021036723410361446,
+        "angular": 0,
+        "net": -0.5546006954810927,
+        "mode": "manual-measured-progressive",
+        "support": 4,
+        "acceptedBrake": 0,
+        "emergency": false,
+        "gFault": null,
+        "grant": {
+          "tick": 160,
+          "direction": 1,
+          "turnout": "main",
+          "moveGrantM": 0.02243416772948371,
+          "targetSpeedMps": 2.5,
+          "stopReason": null
+        },
+        "dwell": 0,
+        "brake": {
+          "name": "service-brake",
+          "theta": 0.4548719149126603,
+          "omega": -0.4730275869369507,
+          "sense": [
+            true,
+            false
+          ],
+          "seat": [
+            false,
+            false
+          ],
+          "position": 0.947649822734709
+        }
+      },
+      "latencyS": 0.08333333333333333,
+      "significantExtraBrakeLatencyS": 0.2833333333333333,
+      "firstEndpointConfirmation": null,
+      "firstEmergency": {
+        "tick": 191,
+        "s": 3.848997116088867,
+        "speed": 0.8941469199769925,
+        "vx": 0.8941469192504883,
+        "vz": 0.00003604284574976191,
+        "angular": 0,
+        "net": -3.2,
+        "mode": "bypass-emergency",
+        "support": 4,
+        "acceptedBrake": 0,
+        "emergency": true,
+        "gFault": "EMERGENCY",
+        "grant": {
+          "tick": 191,
+          "direction": 1,
+          "turnout": "main",
+          "moveGrantM": 0,
+          "targetSpeedMps": 0,
+          "stopReason": "physical-obstruction"
+        },
+        "dwell": 0,
+        "brake": {
+          "name": "service-brake",
+          "theta": 0.18596103045449455,
+          "omega": 0.0014663193142041564,
+          "sense": [
+            false,
+            false
+          ],
+          "seat": [
+            false,
+            false
+          ],
+          "position": 0.3874188134468637
+        }
+      },
+      "firstMeasuredRest": {
+        "tick": 208,
+        "s": 3.972135543823242,
+        "speed": 0.00006209325698260641,
+        "vx": -1.5230289918122253e-8,
+        "vz": 0.00006209325511008501,
+        "angular": 0,
+        "net": 9.138173950873352e-7,
+        "mode": "bypass-emergency",
+        "support": 4,
+        "acceptedBrake": 0,
+        "emergency": true,
+        "gFault": "EMERGENCY",
+        "grant": {
+          "tick": 191,
+          "direction": 1,
+          "turnout": "main",
+          "moveGrantM": 0,
+          "targetSpeedMps": 0,
+          "stopReason": "fault-latched"
+        },
+        "dwell": 1,
+        "brake": {
+          "name": "service-brake",
+          "theta": 0.1859785444595191,
+          "omega": 2.637081904840327e-13,
+          "sense": [
+            false,
+            false
+          ],
+          "seat": [
+            false,
+            false
+          ],
+          "position": 0.3874553009573315
+        }
+      },
+      "requestToRestDistanceM": 0.8118228912353516,
+      "requestToRestSeconds": 0.8833333333333333,
+      "latest": {
+        "tick": 219,
+        "s": 3.972135543823242,
+        "speed": 0.00011001496132108405,
+        "vx": -1.545009808978648e-8,
+        "vz": 0.00011001496022799984,
+        "angular": 0,
+        "net": 9.270058853871888e-7,
+        "mode": "bypass-emergency",
+        "support": 4,
+        "acceptedBrake": 0,
+        "emergency": true,
+        "gFault": "EMERGENCY",
+        "grant": {
+          "tick": 191,
+          "direction": 1,
+          "turnout": "main",
+          "moveGrantM": 0,
+          "targetSpeedMps": 0,
+          "stopReason": "fault-latched"
+        },
+        "dwell": 12,
+        "brake": {
+          "name": "service-brake",
+          "theta": 0.1859785444595191,
+          "omega": 2.637081904840327e-13,
+          "sense": [
+            false,
+            false
+          ],
+          "seat": [
+            false,
+            false
+          ],
+          "position": 0.3874553009573315
+        }
+      }
+    }
+  }
+}
