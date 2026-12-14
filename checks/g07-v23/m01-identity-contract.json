@@ -1,0 +1,117 @@
+{
+  "scope": "PURE TEST-ONLY COORDINATE AND METADATA CONTRACT",
+  "testedRoundTrips": 16170,
+  "exactOldCenterExample": {
+    "source": [
+      -134000,
+      -4321,
+      -16000
+    ],
+    "fixture": [
+      115000,
+      -14721,
+      155000
+    ]
+  },
+  "identities": [
+    {
+      "slot": "upper",
+      "sourcePassageId": "M01-MAIN-SEAM",
+      "sourceLayer": "L-1",
+      "fixtureRegionId": "p3-generated-g07test-upper",
+      "fixtureLayer": "L-1",
+      "scratchKey": "windstars.test.g07-m01-fixture-save.v1/upper"
+    },
+    {
+      "slot": "lower",
+      "sourcePassageId": "M02-ABANDONED-BRANCH",
+      "sourceLayer": "L-1",
+      "fixtureRegionId": "p3-generated-g07test-lower",
+      "fixtureLayer": "L-2",
+      "scratchKey": "windstars.test.g07-m01-fixture-save.v1/lower"
+    }
+  ],
+  "failures": [
+    {
+      "name": "old-id:windstars.base.selenite",
+      "error": "G07_TEST_SOURCE_NOT_PINNED"
+    },
+    {
+      "name": "old-id:windstars.base.network.ore-line",
+      "error": "G07_TEST_SOURCE_NOT_PINNED"
+    },
+    {
+      "name": "old-id:windstars.base.network.prism-atrium",
+      "error": "G07_TEST_SOURCE_NOT_PINNED"
+    },
+    {
+      "name": "old-id:windstars.base.network.vault-link",
+      "error": "G07_TEST_SOURCE_NOT_PINNED"
+    },
+    {
+      "name": "one-mm-translation-tamper",
+      "error": "G07_TEST_TRANSLATION"
+    },
+    {
+      "name": "scale-injection",
+      "error": "G07_TEST_SCOPE"
+    },
+    {
+      "name": "wrong-purpose",
+      "error": "G07_TEST_SCOPE"
+    },
+    {
+      "name": "enlarge-box",
+      "error": "G07_TEST_BOUNDS"
+    },
+    {
+      "name": "duplicate-geometry-slot",
+      "error": "G07_TEST_DUPLICATE_BAND"
+    },
+    {
+      "name": "duplicate-source-id",
+      "error": "G07_TEST_DUPLICATE_BAND"
+    },
+    {
+      "name": "duplicate-fixture-id",
+      "error": "G07_TEST_DUPLICATE_BAND"
+    },
+    {
+      "name": "rename-original-layer",
+      "error": "G07_TEST_SOURCE_SLOT_PIN"
+    },
+    {
+      "name": "legacy-save-alias",
+      "error": "G07_TEST_LEGACY_REGION_ALIAS"
+    },
+    {
+      "name": "native-save-key-as-fixture-id",
+      "error": "G07_TEST_SOURCE_SLOT_PIN"
+    },
+    {
+      "name": "actual-role-in-fixture-map",
+      "error": "G07_TEST_FIXTURE_NOT_PINNED"
+    },
+    {
+      "name": "fixture-role-in-source-map",
+      "error": "G07_TEST_SOURCE_NOT_PINNED"
+    },
+    {
+      "name": "source-point-outside-crossing",
+      "error": "G07_TEST_POINT_SCOPE"
+    },
+    {
+      "name": "fixture-point-outside-box",
+      "error": "G07_TEST_POINT_SCOPE"
+    },
+    {
+      "name": "fractional-mm",
+      "error": "G07_TEST_POINT_SCOPE"
+    }
+  ],
+  "actualSavedataReadOrWritten": false,
+  "gameplayLayerMappingModified": false,
+  "physicalTrialNewContract": "NOT RUN",
+  "B22Restore": "NOT RUN",
+  "formalM01Connection": "HOLD"
+}
