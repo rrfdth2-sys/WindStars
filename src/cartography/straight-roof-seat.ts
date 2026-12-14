@@ -1,6 +1,6 @@
 // One bounded, experimental ceiling dressing. Split only intersecting
 // ceiling facets; both consumers later use the same compiled triangle array.
-export const westStraightSeat={x:-122,z:-103.91,y:-4.89,a:2.53,h:.243,rimX:.42,rimZ:.55} as const;
+export const westStraightSeat={x:-122,z:-103.91,y:-4.89,a:2.506,h:.243,rimX:.074,rimZ:.55} as const;
 type Point=number[];
 export function insideWestSeat(x:number,z:number,pad=0){
  const s=westStraightSeat;
