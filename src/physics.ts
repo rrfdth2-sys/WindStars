@@ -1,3 +1,5 @@
+import { exteriors, renderedCell } from "./cartography/active";
+import { allowedStep, RENDER_EDGE } from "./cartography/exterior";
 import { propDelta } from "./water/interaction";
 import { perforated } from "./cartography/cells";
 import { mouth } from "./world/strata";
@@ -92,17 +94,24 @@ export class Physics {
           for (let v = 0; v <= 32; v++)
             values[33 * u + v] = height(x + u, z + v);
         let terrain: R.ColliderDesc;
-        if (perforated(x, z, 32)) {
-          // Only the entrance chunk needs a perforated surface.
+        const portal=perforated(x,z,32);
+        const clipped=exteriors.length>0&&Math.max(-x,-z,x+32,z+32)>RENDER_EDGE;
+        if (portal||clipped) {
+          // Keep legacy cave openings and clip only the outermost 32m chunks.
           const vertices: number[] = [],
             indices: number[] = [];
           for (let u = 0; u <= 32; u++)
             for (let v = 0; v <= 32; v++) {
               const n = 33 * u + v;
               vertices.push(x + u, values[n], z + v);
-              if (u < 32 && v < 32 && !mouth(x + u + 0.5, z + v + 0.5))
+              if (u < 32 && v < 32 && (!portal || !mouth(x + u + 0.5, z + v + 0.5)) &&
+                (!clipped || renderedCell(x+u,z+v)))
                 indices.push(n, n + 1, n + 33, n + 1, n + 34, n + 33);
             }
+          if(!indices.length){
+            this.chunks.set(key,[]);
+            continue;
+          }
           terrain = C.trimesh(
             new Float32Array(vertices),
             new Uint32Array(indices),
@@ -288,6 +297,8 @@ export class Physics {
       if (vel.y > 0 && y >= 1.06 && ferry.line && ferry.line.kind !== "boat")
         vel.y = 0;
     }
+    // A slope can redirect a permitted movement beyond the outer ridge.
+    if(exteriors.length) [d.x,d.z]=allowedStep(p.x,p.z,d.x,d.z,exteriors);
     this.relative.copy(d);
     this.support = riding || held ? ferry : undefined;
     this.supportDelta.setScalar(0);

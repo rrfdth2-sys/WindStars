@@ -1,4 +1,5 @@
-import { trialSettings, trialStart } from "./cartography/active";
+import { allowedStep, LEGACY_EDGE } from "./cartography/exterior";
+import { exteriors, trialSettings, trialStart } from "./cartography/active";
 import { stationById, stations } from "./cartography/stations";
 import { mineHint } from "./cartography/galleries";
 /// <reference types="vite/client" />
@@ -804,10 +805,15 @@ async function boot() {
     let run = !!(down || key("ShiftLeft") || key("ShiftRight"));
     if (key("ControlLeft")) dir.multiplyScalar(0.56);
     if (lens) {
-      free.addScaledVector(dir, dt * 16);
+      if(exteriors.length){
+        const [dx,dz]=allowedStep(free.x,free.z,dir.x*dt*16,dir.z*dt*16,exteriors);
+        free.x+=dx; free.z+=dz;
+      }else{
+        free.addScaledVector(dir, dt * 16);
+        free.x = clamp(free.x, -LEGACY_EDGE, LEGACY_EDGE);
+        free.z = clamp(free.z, -LEGACY_EDGE, LEGACY_EDGE);
+      }
       free.y += dt * 10 * ((up ? 1 : key("Space")) - Number(run));
-      free.x = clamp(free.x, -248, 248);
-      free.z = clamp(free.z, -248, 248);
       free.y = clamp(
         free.y,
         depthRegion(p) ? -32.7 : Math.max(-12, height(free.x, free.z)+.26),

@@ -1,4 +1,4 @@
-import { cleared, pigment, raised } from "./cartography/active";
+import { cleared, pigment, raised, exteriorCell, exteriorDistricts, withinWorld } from "./cartography/active";
 import { sculptBed } from "./cartography/water/bed";
 import { cablePlaza, earthwork, perforated, cellAt } from "./cartography/cells";
 import { lodge, mouth, lane } from "./world/strata";
@@ -61,6 +61,7 @@ function rawHeight(x: number, z: number) {
 // Permanent surveyed plots. The same footprint remains when an inn is uninstalled.
 const lots = [...plots.values(), lodge];
 export function reserved(x: number, z: number, pad = 0, legacy = false) {
+  if (!legacy && exteriorDistricts.length && !withinWorld(x,z)) return true;
   if (!legacy && (cablePlaza(x, z, pad) || cellAt(x, z)?.open || cleared(x, z))) return true;
   if (!legacy && lane(x, z) < 1.52 + pad) return true;
   if (!legacy && abs(x + 144) < 3.5 + pad && z < -21 && z > -57) return true;
@@ -150,7 +151,7 @@ export function area(x: number, z: number, y: number) {
           ? 3
           : 0;
 }
-export const color = (x: number, z: number, y: number) => {
+export const color = (x: number, z: number, y: number,noise=rand()) => {
   let c = new T.Color(
     y > 57 ? 0xa9bca9 : x < -87 && z < 87 ? 0x469686 : 0x589d67,
   );
@@ -170,8 +171,71 @@ export const color = (x: number, z: number, y: number) => {
         ),
       ),
     )
-    .multiplyScalar(0.91 + rand() * 0.15);
+    .multiplyScalar(0.91 + noise * 0.15);
 };
+function baked(x:number,z:number,y:number,noise?:number) {
+  let c = color(x, z, y, noise);
+  const tint = pigment(x, z);
+  if (tint !== undefined) c.lerp(new T.Color(tint), 0.86);
+  if (abs(height(x + 1, z) - y) + abs(height(x, z + 1) - y) > 1.4)
+    c.lerp(new T.Color(0x767f89), 0.7);
+  // Heightfield cavity occlusion, baked once at build-up.
+  let cavity =
+    height(x + 2, z) +
+    height(x - 2, z) +
+    height(x, z + 2) +
+    height(x, z - 2) -
+    4 * y;
+  c.multiplyScalar(1 - clamp(cavity * 0.095, 0, 0.35));
+  return c;
+}
+// Same metre vertices, SE/SW diagonal and cell filter as Physics.stream.
+// Only the part beyond the existing terrain apron adds geometry. Independent
+// stable colour jitter cannot advance the seeded B24 landscape stream.
+function exteriorTerrain(scene:T.Scene) {
+  const material=new T.MeshLambertMaterial({vertexColors:true});
+  material.name="valley-floor";
+  const chunks=new Set<string>();
+  for(const d of exteriorDistricts) {
+    const [x0,z0,x1,z1]=d.field.bounds;
+    for(let x=Math.floor(x0/32)*32;x<x1;x+=32)
+      for(let z=Math.floor(z0/32)*32;z<z1;z+=32){
+        const key=x+","+z;
+        if(chunks.has(key)) continue;
+        chunks.add(key);
+        const vertices:number[]=[],colors:number[]=[],faces:number[]=[];
+        const seen=new Map<number,number>();
+        function vertex(i:number,j:number) {
+          const key=i*33+j;
+          if(seen.has(key))return seen.get(key)!;
+          const index=vertices.length/3;
+          const u=x+i,v=z+j,y=height(u,v);
+          const noise=(Math.imul(u,73856093)^Math.imul(v,19349663))>>>0;
+          const tint=baked(u,v,y,noise/0x100000000);
+          seen.set(key,index);
+          vertices.push(u,y,v);
+          colors.push(tint.r,tint.g,tint.b);
+          return index;
+        }
+        for(let u=0;u<32;u++)for(let v=0;v<32;v++){
+          if(!exteriorCell(x+u,z+v))continue;
+          const a=vertex(u,v),b=vertex(u,v+1),c=vertex(u+1,v),e=vertex(u+1,v+1);
+          faces.push(a,b,c,b,e,c);
+        }
+        if(!faces.length)continue;
+        const g=new T.BufferGeometry();
+        g.setAttribute("position",new T.Float32BufferAttribute(vertices,3));
+        g.setAttribute("color",new T.Float32BufferAttribute(colors,3));
+        g.setIndex(faces);
+        g.computeVertexNormals();
+        const m=new T.Mesh(g,material);
+        m.name="forge-exterior:"+key;
+        m.receiveShadow=true;
+        scene.add(m);
+      }
+  }
+}
+
 export function terrain(scene: T.Scene) {
   const tiles: T.LOD[] = [];
   for (let i = -5; i < 5; i++)
@@ -186,19 +250,7 @@ export function terrain(scene: T.Scene) {
           z = p.getZ(k),
           y = height(x, z);
         p.setY(k, y);
-        let c = color(x, z, y);
-        const tint = pigment(x, z);
-        if (tint !== undefined) c.lerp(new T.Color(tint), 0.86);
-        if (abs(height(x + 1, z) - y) + abs(height(x, z + 1) - y) > 1.4)
-          c.lerp(new T.Color(0x767f89), 0.7);
-        // Heightfield cavity occlusion, baked once at build-up.
-        let cavity =
-          height(x + 2, z) +
-          height(x - 2, z) +
-          height(x, z + 2) +
-          height(x, z - 2) -
-          4 * y;
-        c.multiplyScalar(1 - clamp(cavity * 0.095, 0, 0.35));
+        const c = baked(x,z,y);
         cols.push(...c.toArray());
       }
       g.setAttribute("color", new T.Float32BufferAttribute(cols, 3));
@@ -261,6 +313,7 @@ export function terrain(scene: T.Scene) {
       scene.add(tile);
       tiles.push(tile);
     }
+  if(exteriorDistricts.length)exteriorTerrain(scene);
   return (quality: number) => {
     for (const t of tiles) t.levels[1].distance = [60, 107, 142, 190][quality];
   };

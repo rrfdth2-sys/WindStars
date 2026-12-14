@@ -1,4 +1,5 @@
-import { districts, districtAt } from "../cartography/active";
+import { oldWorld } from "../cartography/exterior";
+import { districts, districtAt, withinWorld } from "../cartography/active";
 import { buildInfrastructure } from "../cartography/roads";
 import {diveSites,siteAt,sitePrefix} from "../cartography/water/discovery";
 import { skyways, westSpur } from "../cartography/skyways";
@@ -327,13 +328,13 @@ export class WorldCore {
     // An old surface save still addresses the pre-expansion site. Reproject
     // only within a new survey and only if the original site ID matches.
     const legacy =
+      oldWorld(p.x,p.z) &&
       location.layer === "L0" &&
       SITE_IDS[area(p.x, p.z, p.y)] === location.region &&
       !!districtAt(p.x, p.z);
     if (legacy) p.y = ground(p.x, p.z);
     if (
-      Math.abs(p.x) > 248 ||
-      Math.abs(p.z) > 248 ||
+      !withinWorld(p.x,p.z) ||
       p.y > 151 ||
       p.y < -34 ||
       (p.y < -10 && !below(p) && !pool(p)) ||

@@ -1,3 +1,4 @@
+import {edgeDistance,insideRing,insideWorld,oldWorld,RENDER_EDGE} from "./exterior";
 import embedded from "./districts.json";
 import { indexOf, sample, within, type District } from "./region";
 import type { Point } from "./layout";
@@ -40,7 +41,8 @@ const fragment =
     ? new URLSearchParams(location.hash.slice(1)).get("showcase")
     : null;
 export const districts = inputs.filter(
-  d => !d.caveStudy || d.id === (androidCave ?? snapshot?.id ?? fragment),
+  d => (!d.caveStudy || d.id === (androidCave ?? snapshot?.id ?? fragment)) &&
+    (!d.exterior || !!snapshot || (!androidEntry && !!fragment && inputs.some(q=>q.id===fragment))),
 );
 export const studies = districts.filter(d=>d.caveStudy);
 const tour = fragment ? districts.find((d) => d.id === fragment) : undefined;
@@ -55,14 +57,33 @@ export const instanceFeatures = districts.flatMap((d) =>
   d.features.filter((f) => f.kind === "model"),
 );
 export const instanced = new Set(instanceFeatures.map((f) => f.id));
+export const exteriorDistricts = districts.filter((d) => !!d.exterior);
+export const exteriors = exteriorDistricts.map(d=>d.exterior!);
+export const withinWorld = (x:number,z:number)=>insideWorld(x,z,exteriors);
 export const districtAt = (x: number, z: number) =>
-  districts.find((d) => !d.caveStudy && within(d.field.bounds, x, z));
+  districts.find((d) => !d.caveStudy && within(d.field.bounds, x, z) &&
+    (!d.exterior || (!oldWorld(x,z) && insideRing(d.exterior.ring,x,z))));
+
+// Include only cells which meet the contour. Up to half a cell at the visual
+// rim protects the capsule. It is not a region or a valid save destination.
+export function exteriorCell(x:number,z:number) {
+  const a=x+.5,b=z+.5;
+  if(Math.max(Math.abs(a),Math.abs(b))<=RENDER_EDGE)return false;
+  return exteriorDistricts.some(d=>within(d.field.bounds,a,b)&&
+    (insideRing(d.exterior!.ring,a,b) || edgeDistance(d.exterior!.ring,a,b)<=Math.SQRT1_2));
+}
+export const renderedCell=(x:number,z:number)=>
+  Math.max(Math.abs(x+.5),Math.abs(z+.5))<=RENDER_EDGE || exteriorCell(x,z);
 export function raised(
   x: number,
   z: number,
   base: (x: number, z: number) => number,
 ) {
-  const d = districts.length && districtAt(x, z);
+  // The two ghost rows used by clipped triangles must share the values of
+  // the render mesh. They never grant movement or district ownership.
+  const d = districts.length && (districtAt(x, z) ||
+    (!oldWorld(x,z) && exteriorDistricts.find(q=>within(q.field.bounds,x,z)
+      && edgeDistance(q.exterior!.ring,x,z)<=2.5)));
   return d ? sample(d.field, x, z, base) : base(x, z);
 }
 export function pigment(x: number, z: number) {

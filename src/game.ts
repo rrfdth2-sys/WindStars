@@ -1,3 +1,5 @@
+import { exteriors } from "./cartography/active";
+import { allowedStep,LEGACY_EDGE } from "./cartography/exterior";
 import { MotionSample } from "./animation/motion";
 import {pool, waters} from "./cartography/water/map";
 import {windX} from "./cartography/water/field";
@@ -648,8 +650,14 @@ export class Adventure {
     }
     if (!this.fly) this.wing = clamp(this.wing + h * 0.048);
     if (this.burst > 0) this.fx.emit(p, 0x97ffef, 3, 2.5);
-    for (let axis of ["x", "z"] as const)
-      if (Math.abs(p[axis] + (command ? command.displacement[axis] : v[axis] * h)) > 248) {
+    if (exteriors.length) {
+      const dx = command ? command.displacement.x : v.x * h;
+      const dz = command ? command.displacement.z : v.z * h;
+      const [u,w]=allowedStep(p.x,p.z,dx,dz,exteriors);
+      if(command) { command.displacement.x=u; command.displacement.z=w; }
+      else { if(u!==dx)v.x=u/h; if(w!==dz)v.z=w/h; }
+    } else for (let axis of ["x", "z"] as const)
+      if (Math.abs(p[axis] + (command ? command.displacement[axis] : v[axis] * h)) > LEGACY_EDGE) {
         v[axis] = -Math.sign(p[axis]) * 2;
         if (command) command.displacement[axis] = v[axis] * h;
       }
