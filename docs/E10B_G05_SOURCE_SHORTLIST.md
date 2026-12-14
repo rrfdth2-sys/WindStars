@@ -8,3 +8,5 @@ Based on E09/E10-B approved registry at `3405067`. This is preparation only, not
 - **Ruins:** `kaykit:dungeon:pillar` and `wall_scaffold` are dry L-1 scale-1 off-route static collisions, not load bearing; `torch_mounted` requires an opaque backing and does not emit light; `bottle_C_brown` and `plate_stack` are static dry L-1 niche dressing. For surface ruins choose dry L0 `qtn:village:Prop_ExteriorBorder_Corner` / `Prop_ExteriorBorder_Straight1` as non-structural trim. No cross-layer re-use implied.
 
 M25 six opaque shared-atlas wall-dress models are not on the approved list. Candidate preview, source calibration and a backing scan are not evidence of production admission. Until measured fit, sight line, original passage preservation, and real game rendering complete, do not use them in a real map.
+
+M25 follow-up: kaykit:dungeon:banner_brown and kaykit:dungeon:shelf_small are now additionally approved. Both are fixed, dry L0, nominal placement scale 1, outside old traversal, with real opaque timber backing measured at multiple attachment points. Do not place them as standalone or functional support, and do not extend the approval to the other four M25 models.

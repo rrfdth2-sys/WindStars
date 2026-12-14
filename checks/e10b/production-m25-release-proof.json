@@ -1,0 +1,62 @@
+{
+  "schema": "windstars.e10b.rolling-delivery.1",
+  "priorApproved": 63,
+  "approved": [
+    "kaykit:dungeon:banner_brown",
+    "kaykit:dungeon:shelf_small"
+  ],
+  "actuallyUsedByOfficialMap": 0,
+  "totalE10BApproved": 65,
+  "testedReady": 2,
+  "holds": {
+    "kaykit:dungeon:banner_patternA_blue": "只适配，未测完本批的两处实景背贴要求，继续保留候选。",
+    "kaykit:dungeon:banner_thin_brown": "只适配，未测完本批的两处实景背贴要求，继续保留候选。",
+    "kaykit:dungeon:banner_triple_brown": "只适配，未测完本批的两处实景背贴要求，继续保留候选。",
+    "kaykit:dungeon:shelf_large": "只适配，未测完本批的两处实景背贴要求，继续保留候选。"
+  },
+  "seconds": {
+    "compile": 0.481,
+    "studio": 11.171,
+    "runtime": 34.997,
+    "total": 53.788
+  },
+  "proofSha256": "dfac4e4f87dc4f4fe07e119d533cd68819e8cfc9b7e10f76123beaab74e8ccb6",
+  "patch": {
+    "studioPreviewOnly": true,
+    "objects": 145,
+    "reused": 141,
+    "added": 4,
+    "addedBytes": 13532
+  },
+  "identicalRepeat": {
+    "studioPreviewOnly": true,
+    "objects": 145,
+    "reused": 145,
+    "added": 0,
+    "addedBytes": 0
+  },
+  "areas": [
+    {
+      "id": "approved-proof-L0",
+      "ids": [
+        "kaykit:dungeon:banner_brown",
+        "kaykit:dungeon:shelf_small"
+      ],
+      "instances": 2,
+      "triangles": 157,
+      "solidMeshTriangles": 0,
+      "upperDraws": 2,
+      "colliders": 0,
+      "bytes": 30579,
+      "gpuBaseTextureBytes": 4194304,
+      "objects": [
+        "02709e6934bfe01efbb549ab623084f7849c00e6c72c4d2af23f8239d037f18b.gltf",
+        "13585c797f1978a6ae1bebe1d8e464e1c4d3298e89956c5870cd42944e8f42cd.bin",
+        "8c82bb3513d50da5026fa3a15db7d218bef439693eeeafce353c3a258dbdf8ca.gltf",
+        "ceb331d6ed53273da5e26808560bca8496f8f6ebc12d83b570c0e317560f1d03.png",
+        "ef482c8f5946df82098f945b90e2c70b5b94692ae540531b870ef77a55e8a97a.bin"
+      ]
+    }
+  ],
+  "evidence": "isolated Studio V2 + WebGL game only; no Android or official map changes"
+}
