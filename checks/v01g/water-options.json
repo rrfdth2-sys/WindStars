@@ -1,0 +1,254 @@
+{
+  "schema": "v01g-irrigation-options/1",
+  "src": {
+    "G10": "8aa5a472a9623f125858c1fc2716e7c23c4a58047a2ceaa9f22501f637a7b1f2",
+    "G6b": "c211da3392445722e4250230c4e89586c6eeaa87ba6fad3dc5b5228dea371c69",
+    "layout": "d1ebfd2dbb71bffa71add4506b6a76af3db48fe61af4ef30d62d139f3e572dac",
+    "native": "dca81a69fa45d53a88fb84bbce6f513057aa1eafb0f8aecf7403854f577c8811",
+    "F03": "47f1c86bd5605bd794e6134624a39ff098246f1a4c58fb667ef2e914a176e75b",
+    "tributary": "9c1a2a5958ae16d94edef1b4f7cbd4432a4f4441c9950f48fad4dc792d32781a",
+    "way": "89f8efc79561fe8f7e649099415dc2ef3a38c77fc60693ec76e854619dedc65e"
+  },
+  "high": {
+    "native": [
+      {
+        "id": "sky-head",
+        "layer": "L+2",
+        "maxDatum_m": 36.24,
+        "eligibleLayer": false
+      },
+      {
+        "id": "sky-creek",
+        "layer": "L+2",
+        "maxDatum_m": 36.24,
+        "eligibleLayer": false
+      },
+      {
+        "id": "star-fall",
+        "layer": "L+2",
+        "maxDatum_m": 36.15,
+        "eligibleLayer": false
+      },
+      {
+        "id": "crystal-creek",
+        "layer": "L-1",
+        "maxDatum_m": -9.729,
+        "eligibleLayer": false
+      },
+      {
+        "id": "night-pool",
+        "layer": "L-2",
+        "maxDatum_m": -27,
+        "eligibleLayer": false
+      },
+      {
+        "id": "drowned-river",
+        "layer": "L-2",
+        "maxDatum_m": -27,
+        "eligibleLayer": false
+      },
+      {
+        "id": "ravine",
+        "layer": "L0",
+        "maxDatum_m": 0,
+        "eligibleLayer": true
+      },
+      {
+        "id": "moon-lake",
+        "layer": "L0",
+        "maxDatum_m": 0,
+        "eligibleLayer": true
+      },
+      {
+        "id": "echo-run",
+        "layer": "L-2",
+        "maxDatum_m": -27,
+        "eligibleLayer": false
+      },
+      {
+        "id": "echo-pool",
+        "layer": "L-2",
+        "maxDatum_m": -27,
+        "eligibleLayer": false
+      }
+    ],
+    "spring": [
+      358,
+      16,
+      76
+    ],
+    "inlet": [
+      311.0342459939285,
+      19.26486294882596,
+      112.30309692917695
+    ],
+    "inletDeficit_m": 3.264862948825961,
+    "evenIdealVelocityHeadDeficit_m": 3.198276070596666,
+    "closestObservedStreamXZ_m": 53.474242447186455,
+    "springToInletXZ_m": 59.360735305486564,
+    "straightGroundSamples": 120,
+    "crest": {
+      "xz": [
+        311.0342459939285,
+        112.30309692917695
+      ],
+      "chainage_m": 59.360735305486564,
+      "y_m": 19.022771000887182
+    },
+    "sensitivityOnly": {
+      "grade": 0.004999999999999512,
+      "minSourceDatum_m": 19.561666625353364
+    },
+    "verdict": "HOLD: no sufficiently high same-layer source. Grade extrapolation is not a route or design."
+  },
+  "relocation": {
+    "reserve": {
+      "id": "cw-crop",
+      "role": "field",
+      "center": [
+        310,
+        115
+      ],
+      "radius": 3.6
+    },
+    "existing": {
+      "xz": [
+        310,
+        115
+      ],
+      "y_m": 19.202,
+      "square_m": [
+        18.624,
+        19.545
+      ],
+      "bed5ptRelief_m": [
+        0.11709369387219937,
+        0.11478902852478257
+      ],
+      "yawDeg": 10.304846468766117,
+      "offsetXZ_m": 0,
+      "springXZ_m": 61.846584384264915
+    },
+    "search": "1 m integer centres; entire reserve inside ring east of original boundary; bankfull max endpoint half-width, route & deck half-width, plot envelope circle, other reserves, model origins only. Existing two raised plots 5-point burial range <=130 mm.",
+    "counts": {
+      "inside": 16293,
+      "bankClear": 13594,
+      "routeClear": 11607,
+      "anchorsClear": 10442,
+      "centerBelow": 714,
+      "squareBelow": 192,
+      "bedWindow": 0,
+      "centerBelowBedWindow": 0
+    },
+    "flattestLowerCenter": {
+      "xz": [
+        321,
+        47
+      ],
+      "y_m": 15.888,
+      "square_m": [
+        14.068,
+        18.513
+      ],
+      "bed5ptRelief_m": [
+        0.4760560346206226,
+        0.47769433957292406
+      ],
+      "yawDeg": -123.92109764287534,
+      "offsetXZ_m": 68.88396039717809,
+      "springXZ_m": 47.01063709417263,
+      "margin_m": {
+        "bank": 0.19679184094889957,
+        "street": 26.91599870362662,
+        "obstacles": 23.206695376342065
+      }
+    },
+    "closestLowerCenter": {
+      "xz": [
+        310,
+        64
+      ],
+      "y_m": 15.909,
+      "square_m": [
+        14.037,
+        18.915
+      ],
+      "bed5ptRelief_m": [
+        0.6161020762553022,
+        0.5900370868400291
+      ],
+      "yawDeg": 72.04922933755905,
+      "offsetXZ_m": 51,
+      "springXZ_m": 49.47726750741192,
+      "margin_m": {
+        "bank": 0.0312706632284141,
+        "street": 7.07675425099138,
+        "obstacles": 3.9222354390167875
+      }
+    },
+    "closestLowerEnclosingSquare": {
+      "xz": [
+        308,
+        38
+      ],
+      "y_m": 12.328,
+      "square_m": [
+        10.187,
+        15.767
+      ],
+      "bed5ptRelief_m": [
+        0.5447409872276658,
+        0.6444905539300834
+      ],
+      "yawDeg": -156.68492521580694,
+      "offsetXZ_m": 77.02596964660685,
+      "springXZ_m": 62.80127387243033,
+      "margin_m": {
+        "bank": 0.03371045490905056,
+        "street": 29.409255586866003,
+        "obstacles": 26.827751362859537
+      }
+    },
+    "flattestLowerEnclosingSquare": {
+      "xz": [
+        308,
+        38
+      ],
+      "y_m": 12.328,
+      "square_m": [
+        10.187,
+        15.767
+      ],
+      "bed5ptRelief_m": [
+        0.5447409872276658,
+        0.6444905539300834
+      ],
+      "yawDeg": -156.68492521580694,
+      "offsetXZ_m": 77.02596964660685,
+      "springXZ_m": 62.80127387243033,
+      "margin_m": {
+        "bank": 0.03371045490905056,
+        "street": 29.409255586866003,
+        "obstacles": 26.827751362859537
+      }
+    },
+    "closestSurvivor": null,
+    "verdict": "HOLD: conservative prefilter, no construction. No source connection, detailed asset extents, foundation seating, route, available flow or gameplay proof inferred."
+  },
+  "pump": {
+    "gravity": 9.81,
+    "minStaticHead_m": 3.264862948825961,
+    "minJPerKg": 32.028305527982674,
+    "downstreamGaps_m": [
+      2.2494893866151813,
+      3.078170209223382
+    ],
+    "verdict": "HOLD: minimum static work from highest free surface, no losses, no flow, efficiency, energy source, terminal depth or distributor credited."
+  },
+  "ownership": "S4 field + interaction; W11 shadow ledger only, no second flow/force; G geometry + dry anchors only.",
+  "mode": "Read-only offline survey on F03 + archived G10 runtime probes",
+  "changed": [],
+  "waterTransfer": "NOT RUN",
+  "Android": "NOT RUN",
+  "admission": "HOLD"
+}
