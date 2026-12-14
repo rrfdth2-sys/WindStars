@@ -1,0 +1,48 @@
+{
+  "status": "preparation-only",
+  "constructionAuthorized": false,
+  "worldCoordinates": null,
+  "references": {
+    "forgeBase": "399c7fc533286438632127076b7f2072f0b6195c",
+    "assetRegistry": "3405067c28d2b9a53ffdd9c3a3ef317dc55b98db",
+    "androidBaseline": "B17"
+  },
+  "stages": [
+    {
+      "id": "mountain-shell",
+      "scope": "外露山体、峡谷岩脊、内部洞厅",
+      "existingForgeTemplates": ["mountain_canyon", "natural_cave"],
+      "recipes": ["坡面分带，稀疏岩松为参照，保留山脊轮廓", "原有洞穴岩壳与岩层优先，保留原通行和水路，再连接自然洞厅"],
+      "decorOnly": ["qtn:nature:Rock_Medium_2", "qtn:nature:Grass_Wispy_Tall", "qtn:nature:Pine_5"],
+      "holds": ["洞厅开口及岩壳接缝尚未在正式山体勘测", "L0 装饰不移入 L-1 或湿区"]
+    },
+    {
+      "id": "mountain-transit",
+      "scope": "盘山道路、悬崖木栈道、石阶、过沟桥",
+      "existingForgeTemplates": ["mountain_canyon"],
+      "existingForgeWays": ["mountain", "timber", "stone"],
+      "recipes": ["用地形跟随或短折返分配爬升，路宽和局部横坡先过 Forge 勘测", "桥/栈道用 Forge 桥面承托，由 WorldCore/Rapier 接地，木石素材只作贴面"],
+      "decorOnly": ["qtn:nature:RockPath_Square_Small_3"],
+      "holds": ["独立户外石阶与悬崖无地基悬挑未验收", "庭院栏不得作为悬空防坠", "旧木梯、薄木楼板仍是 M20 候选"]
+    },
+    {
+      "id": "mountain-settlement",
+      "scope": "山腰聚落、贴岩建筑、带出入口的房屋",
+      "existingForgeTemplates": ["village_courtyard"],
+      "recipes": ["先定可着地、独立的台地再试屋，主路边留下回转净空", "建筑沿等高线分级，入口小路连回主线；窗板和墙裙依附真实墙体"],
+      "decorOnly": ["qtn:village:Wall_BottomCover", "qtn:village:WindowShutters_Wide_Flat_Closed"],
+      "qualifiedNonStructural": ["qtn:village:DoorFrame_Flat_WoodDark", "qtn:village:DoorFrame_Flat_Brick"],
+      "holds": ["建筑挑出悬崖、支柱和桥台需另测；门框批准不含承重、开关或传送"]
+    },
+    {
+      "id": "mountain-ruin",
+      "scope": "断壁残垣、古代遗迹、洞口与岔道地标",
+      "existingForgeTemplates": ["ancient_ruins"],
+      "recipes": ["在视线转折或开敞点布置显眼遗迹，正线视野与边路台阶并存", "短石墙与孤柱按楼层分组，断边不伸入原路或藏住碰撞边界"],
+      "decorOnly": ["qtn:nature:Pebble_Square_4", "qtn:nature:Pebble_Square_6"],
+      "qualifiedNonStructural": ["kaykit:dungeon:pillar", "kaykit:dungeon:wall_scaffold"],
+      "holds": ["干燥 L-1 矿柱不移到 L0，不作为房顶支撑", "地表可用的残拱、断墙立面、石阶待合格几何和现场验证"]
+    }
+  ],
+  "releaseGates": ["矿区精修已通过", "每种实装结构均有独立实走证据与素材用途相符", "主线路与旧区域连接、保存、回读均通过", "安卓目标设备预算另验，桌面帧率不当真机指标", "另行按条件进入正式施工，不由本清单触发"]
+}
