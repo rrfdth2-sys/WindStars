@@ -340,3 +340,36 @@ opposing linkage contacts measured approximately 0.203 N·s each. See
 failure, and a stalled rod is not an authorization. Next: check the swept
 blade joint against the top corner of the loaded seat, not just its two
 end poses. Keep the solid ties and the same mechanical fault thresholds.
+
+### Revision 6 — seat shoulders and real speed refusal (rolling-10)
+
+Run the private adapter with `--slide-seats`, then the game as above with
+`slide-shunt`. The geometric audit projects all 56 actual blade underside
+corners across the whole shaft travel, including interior extrema, against
+the two top edges of three bearing chairs. A 96 mm bearing face on a 160 mm
+foot lies between the two nearest swept bands (37.82 and 56.44 mm from
+centre). Real top height 120 mm and support at all three locations remain.
+The minimum measured shoulder clearance is 8.44 mm; the previous square
+edge is rejected, as are four more chair corruptions and four guide corruptions.
+
+* In the real-game isolated world, 18/18 stationary rejections and six
+  successive throws at 83/84 ticks worked on one assembly. Both low-speed
+  insert/pin losses still stopped the test vehicle in seven ticks.
+* Low-speed shunt **HOLD**. At tick 167, substep 1, x=5.41565 m, measured
+  rod speed 0.01517 m/s exceeded 0.012, though the insert still read seated.
+  Thrust was removed; the 280 kg body stopped at x=5.65018 m. 223 host
+  ticks, no top contact missing, four unloaded wheel-substeps, no whole
+  unloaded tick. That is not a successful pass. Other runs NOT RUN.
+* The game runs a second witness on the unpowered stationary car after all
+  drives, comparing force events, contact manifolds and momentum change.
+  Raw event and manifold sums agree within 0.00003 N·s, but exceed required
+  support by 8.33% at 4+8 solver iterations and 6.25% at 4+12. The local
+  0.17.3 WASM embeds rapier3d 0.26.1. Its [one-body update](https://github.com/dimforge/rapier/blob/v0.26.1/src/dynamics/solver/contact_constraint/one_body_constraint.rs#L279)
+  accumulates the previous impulse before warm starting; the
+  [reported sum](https://github.com/dimforge/rapier/blob/v0.26.1/src/dynamics/solver/contact_constraint/one_body_constraint_element.rs#L134)
+  includes the final impulse. This is consistent with one extra iteration of
+  reported load at *static equilibrium*. It is not a correction for moving
+  contacts. Do not scale readings or qualify load from either API alone.
+  Receipts: `checks/m2/b3-slide-geometry.json`, `b3-rolling-10.json`,
+  `b3-rolling-10-recount.json`. Next: measure rod mass from the steel stock,
+  retaining all position, speed and impact thresholds.

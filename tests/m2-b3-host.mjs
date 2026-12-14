@@ -7,10 +7,15 @@ import {withBrowser,manual,ready} from "./browser.mjs";
 
 const hash=b=>createHash("sha256").update(b).digest("hex");
 const [file,out,mode='comparison']=process.argv.slice(2);
-assert(['comparison','sequence','shunt','critical','guard-shunt','guard-critical'].includes(mode));
+assert(['comparison','sequence','shunt','critical','guard-shunt','guard-critical','slide-shunt','slide-critical'].includes(mode));
 const col=readFileSync(file);
-const guided=mode.startsWith("guard-");
-const proof=JSON.parse(readFileSync(guided?"checks/m2/b3-guard-geometry.json":"checks/m2/b3-private-geometry.json"));
+const slide=mode.startsWith("slide-"),guided=slide||mode.startsWith("guard-");
+const proof=JSON.parse(readFileSync(slide?"checks/m2/b3-slide-geometry.json":guided?"checks/m2/b3-guard-geometry.json":"checks/m2/b3-private-geometry.json"));
+if(slide){
+ assert.equal(proof.bladeSeats.bladeJoinCorners,56);
+ assert(proof.bladeSeats.sweptMinGapM>=.008);
+ assert.equal(proof.negativeSeatCases.legacyEdge,"joint reaches seat shoulder");
+}
 if(guided){
  assert.equal(proof.branchGuide.facesChecked,22);
  assert.equal(proof.branchGuide.workingSectionM,.60);
@@ -44,6 +49,10 @@ await withBrowser(async(page,context,url,browser)=>{
    const r=preflight(deps,models,scene,render,sequence);
    const rolling=(sequence?runAlternating:runBench)(deps,models,scene,render,mode==="shunt",mode==="critical");
    r.throughDrive="HOLD";r.rolling=rolling;
+   if(sequence){
+     const {reactionWitness}=await import("/tests/m2-b3-reaction.mjs");
+     r.impulseWitness=reactionWitness(deps,models,scene);
+   }
    return {hostUnchanged:initial===before(),three:T.REVISION,rapier:R.version(),...r};
  },guided?mode.slice(6):mode);
  assert(record.hostUnchanged);
@@ -51,14 +60,14 @@ await withBrowser(async(page,context,url,browser)=>{
  const rows=record.rolling.trials.map(t=>{const data=t.rows;delete t.rows;
       return {route:t.route,filletM:t.filletM,targetMps:t.targetMps,data};});
  const trace=JSON.stringify(rows)+"\n";
- writeFileSync(join(out,"m2-b3-private-traces-v9.json"),trace);
+ writeFileSync(join(out,"m2-b3-private-traces-v10.json"),trace);
  record.rolling.privateTraceSha256=hash(trace);
  record.privateCollisionSha256=hash(col);
- const img=join(out,"left-b3-rolling-v9.png");
+ const img=join(out,"left-b3-rolling-v10.png");
  await page.screenshot({path:img,timeout:90000});
  record.imageSha256=hash(readFileSync(img));
  record.sourceSha256=Object.fromEntries(["m2-b3-safety.mjs","m2-b3-roll.mjs","m2-b3-assembly.mjs","m2-b3-host.mjs",
-     "m2-native-rig.mjs","m2-steel-head.mjs","m01m2-seat-interlock.mjs","m01m-lever-gate.mjs"]
+     "m2-b3-reaction.mjs","m2-native-rig.mjs","m2-steel-head.mjs","m01m2-seat-interlock.mjs","m01m-lever-gate.mjs"]
      .map(k=>[k,hash(readFileSync("tests/"+k))]));
  writeFileSync(join(out,"m2-b3-rolling.json"),JSON.stringify(record,null,2)+"\n");
  console.log(JSON.stringify({host:record.hostUnchanged,branch:record.stroke.cycles[0].final,negative:record.negatives.length,

@@ -1,6 +1,6 @@
 """Isolated M2 host adapter. No generated geometry or vendor code checked in.
 
-python3 -B tests/m2_b3_adapter.py PRIVATE_B2_EXPORT PRIVATE_B3_ZIP PRIVATE_OUTPUT [--guard-leads]
+python3 -B tests/m2_b3_adapter.py PRIVATE_B2_EXPORT PRIVATE_B3_ZIP PRIVATE_OUTPUT [--guard-leads|--slide-seats]
 """
 import dataclasses
 import json
@@ -143,6 +143,92 @@ def guard_negatives(points):
     return reasons
 
 
+# Drive blade joins sweep across the old square shoulders at y=.120 m.
+# Keep a solid bearing surface, centered on the same pitch and rail bed.
+# The 96 mm top is between the two closest sampled join bands on tie 03:
+# 37.82 and 56.44 mm from its center. Bottom width and seat height unchanged.
+SLIDE_TOP=.096
+SLIDE_IDS=(3,4,5)
+
+
+def measure_slides(solids):
+    """Analytic projection of actual reloaded join corners over each full throw.
+
+    y-axis rotation extrema of z(theta)=z0 + z*cos(theta)-x*sin(theta)
+    occur at the two limits or atan2(-x,z) modulo pi. A span crossing either
+    edge of a flat chair is a *zero* margin even if both end stops clear.
+    """
+    intervals=[]
+    for name in ("switch_blade_div_side","switch_blade_str_side"):
+        local,pivot,limits=solids[name]
+        require(local.shape==(14*24,3),"blade section count")
+        require(abs(pivot[1]-.12)<2e-6 and 0.124<abs(limits[1]-limits[0])<.125,"blade limits")
+        lo,hi=sorted(limits)
+        for x,y,z in np.unique(local[:13*24],axis=0):
+            if abs(y)>.000002:
+                continue
+            alpha=atan2(-x,z)
+            ts=[lo,hi]+[u for u in (alpha-pi,alpha,alpha+pi) if lo<u<hi]
+            zz=[pivot[2]+z*cos(t)-x*sin(t) for t in ts]
+            intervals.append((min(zz),max(zz)))
+    require(len(intervals)==56,"blade underside joins")
+    measurements={}
+    for idx in SLIDE_IDS:
+        key="tie_%02d"%idx
+        require(key in solids,"missing sliding chair")
+        local,pivot,_=solids[key]
+        pts=np.unique(local+pivot,axis=0)
+        require(pts.shape==(8,3),"missing timber prism")
+        z=.25+idx*.50
+        x=sqrt(8.**2-(z-1.)**2)-8.
+        chair=pts[np.abs(pts[:,1]-.120)<2e-6]
+        foot=pts[np.abs(pts[:,1]-.060)<2e-6]
+        require(len(chair)==len(foot)==4,"seat height")
+        edges=[min(chair[:,2]),max(chair[:,2])]
+        clearance=min(max(a-e,e-b,0.) for a,b in intervals for e in edges)
+        require(clearance>=.008,"joint reaches seat shoulder")
+        for row,width in [(chair,.096),(foot,.160)]:
+            for dx in [x-.83,.83]:
+                got=sorted(row[np.abs(row[:,0]-dx)<2e-6,2])
+                require(len(got)==2,"short seat")
+                close(got,[z-width/2,z+width/2],"seat section")
+        measurements[key]=dict(minMarginM=clearance,topWidthM=edges[1]-edges[0])
+    return dict(bladeJoinCorners=len(intervals),sweptMinGapM=min(v['minMarginM'] for v in measurements.values()),
+                chairs=measurements,scope="kinematic shoulder check; not authorization or dynamic load")
+
+
+def slide_checks(document,parts):
+    solids={n["name"]:(next(parts(n))[0],np.asarray(n.get("translation",[0.,0.,0.])),n["extras"].get("limits"))
+            for n in document["nodes"] if n["name"].startswith(("tie_", "switch_blade_"))}
+    result=measure_slides(solids)
+    reasons={}
+    k="tie_04"
+    for name in ("missing","low","legacyEdge","short","narrow"):
+        clone=solids.copy()
+        if name=="missing":
+            del clone[k]
+        else:
+            pts,t,l=clone[k]
+            v=pts.copy()
+            clone[k]=(v,t,l)
+            top=v[:,1]>.1
+            if name=="low":
+                v[top,1]-=.003
+            elif name=="legacyEdge":
+                v[top,2]=2.25+np.sign(v[top,2]-2.25)*.08
+            elif name=="short":
+                v[v[:,0]>0,0]-=.40
+            else:
+                v[top,2]=2.25+np.sign(v[top,2]-2.25)*.046
+        try:
+            measure_slides(clone)
+        except ValueError as exc:
+            reasons[name]=str(exc)
+        else:
+            raise ValueError("false positive seat: "+name)
+    return result,reasons
+
+
 def load_vendor(archive, tmp):
     # Exact archive hash was checked by audit. No entrypoint, templates, tests
     # or side-loaded binaries executed; select only the generator and its schemas.
@@ -154,7 +240,7 @@ def load_vendor(archive, tmp):
     sys.path.insert(0, str(Path(tmp)/ROOT.rstrip("/")))
 
 
-def build(proof, target, leads=False):
+def build(proof, target, leads=False, seats=False):
     from windstars_rail import turnout_builder as tb
     from windstars_rail.params import RailSpecConfig, TurnoutParams
     from windstars_rail.mesh_ops import MeshCollector, add_box
@@ -174,6 +260,9 @@ def build(proof, target, leads=False):
                throw=THROW, halfNose=HALF_NOSE, cut=CUT, radius=R, supplier=proof["b3"])
     if leads:
         sig.update(fittingRevision=5,guideRunM=GUIDE_RUN,guideReliefM=GUIDE_RELIEF)
+    if seats:
+        require(leads,"slide chairs require guided revision")
+        sig.update(fittingRevision=6,slideTopM=SLIDE_TOP,slideIds=SLIDE_IDS)
     asset_id = "m2.left.lab."+digest(json.dumps(sig,sort_keys=True).encode())[:16]
     params = TurnoutParams("left","STRAIGHT",TRACK["mainLength"],R,"swing_nose_movable",
                            PITCH,.25,101,spec,asset_id,sig)
@@ -211,13 +300,16 @@ def build(proof, target, leads=False):
         for a,b in zip(faces, faces[1:]):
             poly = [a[0],a[1],b[1],b[0]]
             v = np.array([[x,y,z] for y in (y0,y1) for x,z in poly])
-            for q in [(0,1,2,3),(7,6,5,4),(0,4,5,1),(1,5,6,2),(2,6,7,3),(3,7,4,0)]:
-                ps = v[list(q)]
-                norm = np.cross(ps[1]-ps[0],ps[2]-ps[0])
-                require(np.linalg.norm(norm)>1e-9,"degenerate head")
-                norm /= np.linalg.norm(norm)
-                mc.add_raw("collision_proxy",ps,np.tile(norm,(4,1)),np.zeros((4,2)),
-                           np.array([0,1,2,0,2,3],dtype=np.uint32))
+            solid(mc,v)
+
+    def solid(mc,v):
+        for q in [(0,1,2,3),(7,6,5,4),(0,4,5,1),(1,5,6,2),(2,6,7,3),(3,7,4,0)]:
+            ps = v[list(q)]
+            norm = np.cross(ps[1]-ps[0],ps[2]-ps[0])
+            require(np.linalg.norm(norm)>1e-9,"degenerate head")
+            norm /= np.linalg.norm(norm)
+            mc.add_raw("collision_proxy",ps,np.tile(norm,(4,1)),np.zeros((4,2)),
+                       np.array([0,1,2,0,2,3],dtype=np.uint32))
 
     def install(name, role, collector, pivot=(0.,ROOT_Y,0.), axis=None, limits=None):
         primitives = collector if isinstance(collector,list) else collector.to_primitives(mat)
@@ -341,7 +433,12 @@ def build(proof, target, leads=False):
     for idx,z in enumerate(np.arange(.25,6.90,PITCH)):
         x=center_at(z)[0] if z<=6.09 else 0.
         mc=MeshCollector()
-        box(mc,(x/2,.09,z),(1.66-x,.06,.16))
+        if seats and idx in SLIDE_IDS:
+            v=np.array([[xx,yy,z+u*w] for yy,w in ((.060,.080),(.120,SLIDE_TOP/2))
+                        for xx,u in [(x-.83,-1),(.83,-1),(.83,1),(x-.83,1)]])
+            solid(mc,v)
+        else:
+            box(mc,(x/2,.09,z),(1.66-x,.06,.16))
         install("tie_%02d"%idx,"sleeper",mc,(0.,0.,0.))
     # A common sliding frame with TWO actual notches, a single independently
     # retracting locking pin, and a lever on the vendor's original shaft axis.
@@ -453,12 +550,12 @@ def inspect(data,roles,proof):
                 B3Zip=proof["b3"],movementAuthority="HOLD",abuseAndTransit="NOT RUN",android="NOT RUN")
 
 
-def main(base, archive, target, leads=False):
+def main(base, archive, target, leads=False, seats=False):
     proof = audit(base,archive)
     target.mkdir(parents=True,exist_ok=True)
     with TemporaryDirectory() as tmp:
         load_vendor(archive,tmp)
-        data,roles,drift=build(proof,target,leads)
+        data,roles,drift=build(proof,target,leads,seats)
         result=inspect(data,roles,proof)
         if leads:
             document,parts=read_glb(data)
@@ -466,11 +563,13 @@ def main(base, archive, target, leads=False):
             vertices=next(parts(guard))[0]+np.array(guard["translation"])
             result["branchGuide"]=verify_guard(vertices)
             result["negativeGuideCases"]=guard_negatives(vertices)
+        if seats:
+            result["bladeSeats"],result["negativeSeatCases"]=slide_checks(document,parts)
         result["rejectedDefaults"]=drift
         print(json.dumps(result, indent=2, sort_keys=True, allow_nan=False))
 
 
 if __name__=="__main__":
     args=sys.argv[1:]
-    require(len(args)==3 or (len(args)==4 and args[3]=="--guard-leads"),"expected directories and optional --guard-leads")
-    main(*map(Path,args[:3]),leads=len(args)==4)
+    require(len(args)==3 or (len(args)==4 and args[3] in ("--guard-leads","--slide-seats")),"expected directories and optional revision")
+    main(*map(Path,args[:3]),leads=len(args)==4,seats="--slide-seats" in args[3:])

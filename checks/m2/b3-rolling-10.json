@@ -1,0 +1,2045 @@
+{
+  "hostUnchanged": true,
+  "three": "180",
+  "rapier": "0.17.3",
+  "schema": "m2.b3.host.rejections.v3",
+  "step": 0.016666666666666666,
+  "ms": 25237.799999998882,
+  "negatives": [
+    {
+      "kind": "guard_near",
+      "permit": false,
+      "handshake": null,
+      "brake": "emergency",
+      "reason": "M2_MISSING_SEAT_OR_LOCK",
+      "trip": "MISSING_SOLID",
+      "requested": null,
+      "obstructionImpulseNs": 0,
+      "observed": {
+        "catches": [
+          true,
+          true,
+          true
+        ],
+        "flags": "101010",
+        "locked": null,
+        "missing": [
+          "guard_branch"
+        ],
+        "occupied": {
+          "zones": {
+            "occupancy_sensor_entry": 0,
+            "occupancy_sensor_straight_exit": 0,
+            "occupancy_sensor_diverging_exit": 0
+          },
+          "block": 0,
+          "busy": false
+        },
+        "stroke": {
+          "main": 0,
+          "branch": 0,
+          "nose": 0,
+          "rod": 0,
+          "lever": 0,
+          "lock": 0
+        }
+      }
+    },
+    {
+      "kind": "guard_far",
+      "permit": false,
+      "handshake": null,
+      "brake": "emergency",
+      "reason": "M2_MISSING_SEAT_OR_LOCK",
+      "trip": "MISSING_SOLID",
+      "requested": null,
+      "obstructionImpulseNs": 0,
+      "observed": {
+        "catches": [
+          true,
+          true,
+          true
+        ],
+        "flags": "101010",
+        "locked": null,
+        "missing": [
+          "guard_branch"
+        ],
+        "occupied": {
+          "zones": {
+            "occupancy_sensor_entry": 0,
+            "occupancy_sensor_straight_exit": 0,
+            "occupancy_sensor_diverging_exit": 0
+          },
+          "block": 0,
+          "busy": false
+        },
+        "stroke": {
+          "main": 0,
+          "branch": 0,
+          "nose": 0,
+          "rod": 0,
+          "lever": 0,
+          "lock": 0
+        }
+      }
+    },
+    {
+      "kind": "wing",
+      "permit": false,
+      "handshake": null,
+      "brake": "emergency",
+      "reason": "M2_MISSING_SEAT_OR_LOCK",
+      "trip": "MISSING_SOLID",
+      "requested": null,
+      "obstructionImpulseNs": 0,
+      "observed": {
+        "catches": [
+          true,
+          true,
+          true
+        ],
+        "flags": "101010",
+        "locked": null,
+        "missing": [
+          "wing_branch_in"
+        ],
+        "occupied": {
+          "zones": {
+            "occupancy_sensor_entry": 0,
+            "occupancy_sensor_straight_exit": 0,
+            "occupancy_sensor_diverging_exit": 0
+          },
+          "block": 0,
+          "busy": false
+        },
+        "stroke": {
+          "main": 0,
+          "branch": 0,
+          "nose": 0,
+          "rod": 0,
+          "lever": 0,
+          "lock": 0
+        }
+      }
+    },
+    {
+      "kind": "closure",
+      "permit": false,
+      "handshake": null,
+      "brake": "emergency",
+      "reason": "M2_MISSING_SEAT_OR_LOCK",
+      "trip": "MISSING_SOLID",
+      "requested": null,
+      "obstructionImpulseNs": 0,
+      "observed": {
+        "catches": [
+          true,
+          true,
+          true
+        ],
+        "flags": "101010",
+        "locked": null,
+        "missing": [
+          "closure_branch"
+        ],
+        "occupied": {
+          "zones": {
+            "occupancy_sensor_entry": 0,
+            "occupancy_sensor_straight_exit": 0,
+            "occupancy_sensor_diverging_exit": 0
+          },
+          "block": 0,
+          "busy": false
+        },
+        "stroke": {
+          "main": 0,
+          "branch": 0,
+          "nose": 0,
+          "rod": 0,
+          "lever": 0,
+          "lock": 0
+        }
+      }
+    },
+    {
+      "kind": "missing_nose",
+      "permit": false,
+      "handshake": null,
+      "brake": "emergency",
+      "reason": "M2_INVALID_SEAT_MEASUREMENT",
+      "trip": "MISSING_SOLID",
+      "requested": null,
+      "obstructionImpulseNs": 0,
+      "observed": {
+        "catches": [
+          true,
+          true,
+          true
+        ],
+        "flags": "100010",
+        "locked": null,
+        "missing": [
+          "frog_point_movable"
+        ],
+        "occupied": {
+          "zones": {
+            "occupancy_sensor_entry": 0,
+            "occupancy_sensor_straight_exit": 0,
+            "occupancy_sensor_diverging_exit": 0
+          },
+          "block": 0,
+          "busy": false
+        },
+        "stroke": {
+          "main": 0,
+          "branch": 0,
+          "nose": null,
+          "rod": 0,
+          "lever": 0,
+          "lock": 0
+        }
+      }
+    },
+    {
+      "kind": "missing_dog",
+      "permit": false,
+      "handshake": null,
+      "brake": "emergency",
+      "reason": "M2_INVALID_SEAT_MEASUREMENT",
+      "trip": "MISSING_SOLID",
+      "requested": null,
+      "obstructionImpulseNs": 0,
+      "observed": {
+        "catches": [
+          true,
+          true,
+          true
+        ],
+        "flags": "100010",
+        "locked": null,
+        "missing": [
+          "frog_point_movable"
+        ],
+        "occupied": {
+          "zones": {
+            "occupancy_sensor_entry": 0,
+            "occupancy_sensor_straight_exit": 0,
+            "occupancy_sensor_diverging_exit": 0
+          },
+          "block": 0,
+          "busy": false
+        },
+        "stroke": {
+          "main": 0,
+          "branch": 0,
+          "nose": null,
+          "rod": 0,
+          "lever": 0,
+          "lock": 0
+        }
+      }
+    },
+    {
+      "kind": "pin_removed",
+      "permit": false,
+      "handshake": null,
+      "brake": "emergency",
+      "reason": "M2_MISSING_SEAT_OR_LOCK",
+      "trip": "MISSING_SOLID",
+      "requested": null,
+      "obstructionImpulseNs": 0,
+      "observed": {
+        "catches": [
+          false,
+          false,
+          false
+        ],
+        "flags": "101000",
+        "locked": null,
+        "missing": [
+          "locking_pin"
+        ],
+        "occupied": {
+          "zones": {
+            "occupancy_sensor_entry": 0,
+            "occupancy_sensor_straight_exit": 0,
+            "occupancy_sensor_diverging_exit": 0
+          },
+          "block": 0,
+          "busy": false
+        },
+        "stroke": {
+          "main": 0,
+          "branch": 0.000002,
+          "nose": 0,
+          "rod": 0,
+          "lever": 0,
+          "lock": null
+        }
+      }
+    },
+    {
+      "kind": "missing_catch",
+      "permit": false,
+      "handshake": null,
+      "brake": "emergency",
+      "reason": "M2_MISSING_SEAT_OR_LOCK",
+      "trip": "MISSING_CATCH",
+      "requested": null,
+      "obstructionImpulseNs": 0,
+      "observed": {
+        "catches": [
+          true,
+          true,
+          false
+        ],
+        "flags": "101010",
+        "locked": null,
+        "missing": [],
+        "occupied": {
+          "zones": {
+            "occupancy_sensor_entry": 0,
+            "occupancy_sensor_straight_exit": 0,
+            "occupancy_sensor_diverging_exit": 0
+          },
+          "block": 0,
+          "busy": false
+        },
+        "stroke": {
+          "main": 0,
+          "branch": 0,
+          "nose": 0,
+          "rod": 0,
+          "lever": 0,
+          "lock": 0
+        }
+      }
+    },
+    {
+      "kind": "unlocked",
+      "permit": false,
+      "handshake": null,
+      "brake": "emergency",
+      "reason": "M2_PART_TRAVELLING",
+      "trip": null,
+      "requested": true,
+      "obstructionImpulseNs": 0,
+      "observed": {
+        "catches": [
+          false,
+          false,
+          false
+        ],
+        "flags": "101000",
+        "locked": null,
+        "missing": [],
+        "occupied": {
+          "zones": {
+            "occupancy_sensor_entry": 0,
+            "occupancy_sensor_straight_exit": 0,
+            "occupancy_sensor_diverging_exit": 0
+          },
+          "block": 0,
+          "busy": false
+        },
+        "stroke": {
+          "main": 0.001124,
+          "branch": 0.00112,
+          "nose": 0.001015,
+          "rod": 0.001521,
+          "lever": 0.003011,
+          "lock": 0.998672
+        }
+      }
+    },
+    {
+      "kind": "jam",
+      "permit": false,
+      "handshake": null,
+      "brake": "emergency",
+      "reason": "M2_MISSING_SEAT_OR_LOCK",
+      "trip": "ROD_STALL",
+      "requested": true,
+      "obstructionImpulseNs": 606.2410512687638,
+      "observed": {
+        "catches": [
+          false,
+          false,
+          false
+        ],
+        "flags": "000000",
+        "locked": null,
+        "missing": [],
+        "occupied": {
+          "zones": {
+            "occupancy_sensor_entry": 0,
+            "occupancy_sensor_straight_exit": 0,
+            "occupancy_sensor_diverging_exit": 0
+          },
+          "block": 0,
+          "busy": false
+        },
+        "stroke": {
+          "main": 0.363558,
+          "branch": 0.366088,
+          "nose": 0.368156,
+          "rod": 0.367796,
+          "lever": 0.39236,
+          "lock": 0.999996
+        }
+      }
+    },
+    {
+      "kind": "frog_jam",
+      "permit": false,
+      "handshake": null,
+      "brake": "emergency",
+      "reason": "M2_MISSING_SEAT_OR_LOCK",
+      "trip": "ROD_STALL",
+      "requested": true,
+      "obstructionImpulseNs": 776.0727385189384,
+      "observed": {
+        "catches": [
+          false,
+          false,
+          false
+        ],
+        "flags": "000000",
+        "locked": null,
+        "missing": [],
+        "occupied": {
+          "zones": {
+            "occupancy_sensor_entry": 0,
+            "occupancy_sensor_straight_exit": 0,
+            "occupancy_sensor_diverging_exit": 0
+          },
+          "block": 0,
+          "busy": false
+        },
+        "stroke": {
+          "main": 0.620879,
+          "branch": 0.621135,
+          "nose": 0.618551,
+          "rod": 0.62331,
+          "lever": 0.634488,
+          "lock": 0.999996
+        }
+      }
+    },
+    {
+      "kind": "not_seated",
+      "permit": false,
+      "handshake": null,
+      "brake": "emergency",
+      "reason": "M2_PART_TRAVELLING",
+      "trip": null,
+      "requested": true,
+      "obstructionImpulseNs": 0,
+      "observed": {
+        "catches": [
+          false,
+          false,
+          false
+        ],
+        "flags": "000000",
+        "locked": null,
+        "missing": [],
+        "occupied": {
+          "zones": {
+            "occupancy_sensor_entry": 0,
+            "occupancy_sensor_straight_exit": 0,
+            "occupancy_sensor_diverging_exit": 0
+          },
+          "block": 0,
+          "busy": false
+        },
+        "stroke": {
+          "main": 0.439981,
+          "branch": 0.440273,
+          "nose": 0.441925,
+          "rod": 0.442847,
+          "lever": 0.456971,
+          "lock": 0.999996
+        }
+      }
+    },
+    {
+      "kind": "occupied_entry",
+      "permit": false,
+      "handshake": null,
+      "brake": "emergency",
+      "reason": "M2_PROTECTED_OCCUPANCY",
+      "trip": null,
+      "requested": false,
+      "obstructionImpulseNs": 0,
+      "observed": {
+        "catches": [
+          true,
+          true,
+          true
+        ],
+        "flags": "101010",
+        "locked": "main",
+        "missing": [],
+        "occupied": {
+          "zones": {
+            "occupancy_sensor_entry": 1,
+            "occupancy_sensor_straight_exit": 0,
+            "occupancy_sensor_diverging_exit": 0
+          },
+          "block": 1,
+          "busy": true
+        },
+        "stroke": {
+          "main": 0,
+          "branch": 0,
+          "nose": 0,
+          "rod": 0,
+          "lever": 0,
+          "lock": 0
+        }
+      }
+    },
+    {
+      "kind": "occupied_main",
+      "permit": false,
+      "handshake": null,
+      "brake": "emergency",
+      "reason": "M2_PROTECTED_OCCUPANCY",
+      "trip": null,
+      "requested": false,
+      "obstructionImpulseNs": 0,
+      "observed": {
+        "catches": [
+          true,
+          true,
+          true
+        ],
+        "flags": "101010",
+        "locked": "main",
+        "missing": [],
+        "occupied": {
+          "zones": {
+            "occupancy_sensor_entry": 0,
+            "occupancy_sensor_straight_exit": 1,
+            "occupancy_sensor_diverging_exit": 0
+          },
+          "block": 1,
+          "busy": true
+        },
+        "stroke": {
+          "main": 0,
+          "branch": 0,
+          "nose": 0,
+          "rod": 0,
+          "lever": 0,
+          "lock": 0
+        }
+      }
+    },
+    {
+      "kind": "occupied_diverging",
+      "permit": false,
+      "handshake": null,
+      "brake": "emergency",
+      "reason": "M2_PROTECTED_OCCUPANCY",
+      "trip": null,
+      "requested": false,
+      "obstructionImpulseNs": 0,
+      "observed": {
+        "catches": [
+          true,
+          true,
+          true
+        ],
+        "flags": "101010",
+        "locked": "main",
+        "missing": [],
+        "occupied": {
+          "zones": {
+            "occupancy_sensor_entry": 0,
+            "occupancy_sensor_straight_exit": 0,
+            "occupancy_sensor_diverging_exit": 1
+          },
+          "block": 1,
+          "busy": true
+        },
+        "stroke": {
+          "main": 0,
+          "branch": 0,
+          "nose": 0,
+          "rod": 0,
+          "lever": 0,
+          "lock": 0
+        }
+      }
+    },
+    {
+      "kind": "occupied_middle",
+      "permit": false,
+      "handshake": null,
+      "brake": "emergency",
+      "reason": "M2_PROTECTED_OCCUPANCY",
+      "trip": null,
+      "requested": false,
+      "obstructionImpulseNs": 0,
+      "observed": {
+        "catches": [
+          true,
+          true,
+          true
+        ],
+        "flags": "101010",
+        "locked": "main",
+        "missing": [],
+        "occupied": {
+          "zones": {
+            "occupancy_sensor_entry": 0,
+            "occupancy_sensor_straight_exit": 0,
+            "occupancy_sensor_diverging_exit": 0
+          },
+          "block": 1,
+          "busy": true
+        },
+        "stroke": {
+          "main": 0,
+          "branch": 0,
+          "nose": 0,
+          "rod": 0,
+          "lever": 0,
+          "lock": 0
+        }
+      }
+    },
+    {
+      "kind": "occupied_during_throw",
+      "permit": false,
+      "handshake": null,
+      "brake": "emergency",
+      "reason": "M2_PROTECTED_OCCUPANCY",
+      "trip": "OCCUPIED",
+      "requested": true,
+      "obstructionImpulseNs": 0,
+      "observed": {
+        "catches": [
+          false,
+          false,
+          false
+        ],
+        "flags": "000000",
+        "locked": null,
+        "missing": [],
+        "occupied": {
+          "zones": {
+            "occupancy_sensor_entry": 0,
+            "occupancy_sensor_straight_exit": 0,
+            "occupancy_sensor_diverging_exit": 0
+          },
+          "block": 1,
+          "busy": true
+        },
+        "stroke": {
+          "main": 0.476956,
+          "branch": 0.477177,
+          "nose": 0.478275,
+          "rod": 0.476639,
+          "lever": 0.465637,
+          "lock": 0.999996
+        }
+      }
+    },
+    {
+      "kind": "wrong_route",
+      "permit": false,
+      "handshake": null,
+      "brake": "emergency",
+      "reason": "M2_GRANT_ROUTE_OR_TICK_MISMATCH",
+      "trip": null,
+      "requested": null,
+      "obstructionImpulseNs": 0,
+      "observed": {
+        "catches": [
+          true,
+          true,
+          true
+        ],
+        "flags": "101010",
+        "locked": "main",
+        "missing": [],
+        "occupied": {
+          "zones": {
+            "occupancy_sensor_entry": 0,
+            "occupancy_sensor_straight_exit": 0,
+            "occupancy_sensor_diverging_exit": 0
+          },
+          "block": 0,
+          "busy": false
+        },
+        "stroke": {
+          "main": 0,
+          "branch": 0,
+          "nose": 0,
+          "rod": 0,
+          "lever": 0,
+          "lock": 0
+        }
+      }
+    }
+  ],
+  "pin": [
+    {
+      "withdraw": false,
+      "inputN": 100,
+      "ticks": 12,
+      "maxTravelM": 0.00016152182070094945,
+      "lockContactNs": 10.456483869347721
+    },
+    {
+      "withdraw": true,
+      "inputN": 100,
+      "ticks": 12,
+      "maxTravelM": 0.0018174666911365822,
+      "lockContactNs": 0
+    }
+  ],
+  "stroke": {
+    "initial": {
+      "catches": [
+        true,
+        true,
+        true
+      ],
+      "flags": "101010",
+      "locked": "main",
+      "missing": [],
+      "occupied": {
+        "zones": {
+          "occupancy_sensor_entry": 0,
+          "occupancy_sensor_straight_exit": 0,
+          "occupancy_sensor_diverging_exit": 0
+        },
+        "block": 0,
+        "busy": false
+      },
+      "stroke": {
+        "main": 0,
+        "branch": 0,
+        "nose": 0,
+        "rod": 0,
+        "lever": 0,
+        "lock": 0
+      }
+    },
+    "samePhysicalBodies": true,
+    "permanentJointCount": 6,
+    "additionalCatches": 3,
+    "strokeTicks": 780,
+    "cycles": [
+      {
+        "target": "branch",
+        "rodContactNs": {
+          "switch_blade_div_side": 16.704883214679285,
+          "switch_blade_str_side": 10.5333310572918,
+          "frog_point_movable": 14.007765522918483,
+          "throw_lever": 31.789988894997805,
+          "locking_pin": 0
+        },
+        "firstLockedTick": 83,
+        "pinWithdrawnTicks": 65,
+        "maxFollowerDelta": 0.0030389375738294477,
+        "prematureLockTicks": 0,
+        "mid": {
+          "catches": [
+            false,
+            false,
+            false
+          ],
+          "flags": "000000",
+          "locked": null,
+          "missing": [],
+          "occupied": {
+            "zones": {
+              "occupancy_sensor_entry": 0,
+              "occupancy_sensor_straight_exit": 0,
+              "occupancy_sensor_diverging_exit": 0
+            },
+            "block": 0,
+            "busy": false
+          },
+          "stroke": {
+            "main": 0.47415,
+            "branch": 0.474444,
+            "nose": 0.475676,
+            "rod": 0.476997,
+            "lever": 0.490306,
+            "lock": 0.999996
+          }
+        },
+        "final": {
+          "catches": [
+            true,
+            true,
+            true
+          ],
+          "flags": "010101",
+          "locked": "branch",
+          "missing": [],
+          "occupied": {
+            "zones": {
+              "occupancy_sensor_entry": 0,
+              "occupancy_sensor_straight_exit": 0,
+              "occupancy_sensor_diverging_exit": 0
+            },
+            "block": 0,
+            "busy": false
+          },
+          "stroke": {
+            "main": 1.000059,
+            "branch": 1.000062,
+            "nose": 0.999878,
+            "rod": 0.999671,
+            "lever": 1,
+            "lock": 0
+          }
+        }
+      },
+      {
+        "target": "main",
+        "rodContactNs": {
+          "switch_blade_div_side": 12.428301379201002,
+          "switch_blade_str_side": 14.848405406861275,
+          "frog_point_movable": 12.356303835811559,
+          "throw_lever": 35.85420667957078,
+          "locking_pin": 0
+        },
+        "firstLockedTick": 84,
+        "pinWithdrawnTicks": 66,
+        "maxFollowerDelta": 0.0027469714698349634,
+        "prematureLockTicks": 0,
+        "mid": {
+          "catches": [
+            false,
+            false,
+            false
+          ],
+          "flags": "000000",
+          "locked": null,
+          "missing": [],
+          "occupied": {
+            "zones": {
+              "occupancy_sensor_entry": 0,
+              "occupancy_sensor_straight_exit": 0,
+              "occupancy_sensor_diverging_exit": 0
+            },
+            "block": 0,
+            "busy": false
+          },
+          "stroke": {
+            "main": 0.523106,
+            "branch": 0.523205,
+            "nose": 0.524039,
+            "rod": 0.522931,
+            "lever": 0.509643,
+            "lock": 0.999996
+          }
+        },
+        "final": {
+          "catches": [
+            true,
+            true,
+            true
+          ],
+          "flags": "101010",
+          "locked": "main",
+          "missing": [],
+          "occupied": {
+            "zones": {
+              "occupancy_sensor_entry": 0,
+              "occupancy_sensor_straight_exit": 0,
+              "occupancy_sensor_diverging_exit": 0
+            },
+            "block": 0,
+            "busy": false
+          },
+          "stroke": {
+            "main": -0.00038,
+            "branch": -0.000487,
+            "nose": -0.000625,
+            "rod": 0,
+            "lever": 0,
+            "lock": 0
+          }
+        }
+      },
+      {
+        "target": "branch",
+        "rodContactNs": {
+          "switch_blade_div_side": 10.540755722277343,
+          "switch_blade_str_side": 16.076780010048168,
+          "frog_point_movable": 13.978577654427891,
+          "throw_lever": 31.677011036759723,
+          "locking_pin": 0
+        },
+        "firstLockedTick": 83,
+        "pinWithdrawnTicks": 65,
+        "maxFollowerDelta": 0.0030411547434058273,
+        "prematureLockTicks": 0,
+        "mid": {
+          "catches": [
+            false,
+            false,
+            false
+          ],
+          "flags": "000000",
+          "locked": null,
+          "missing": [],
+          "occupied": {
+            "zones": {
+              "occupancy_sensor_entry": 0,
+              "occupancy_sensor_straight_exit": 0,
+              "occupancy_sensor_diverging_exit": 0
+            },
+            "block": 0,
+            "busy": false
+          },
+          "stroke": {
+            "main": 0.474154,
+            "branch": 0.474397,
+            "nose": 0.475675,
+            "rod": 0.476996,
+            "lever": 0.490306,
+            "lock": 0.999996
+          }
+        },
+        "final": {
+          "catches": [
+            true,
+            true,
+            true
+          ],
+          "flags": "010101",
+          "locked": "branch",
+          "missing": [],
+          "occupied": {
+            "zones": {
+              "occupancy_sensor_entry": 0,
+              "occupancy_sensor_straight_exit": 0,
+              "occupancy_sensor_diverging_exit": 0
+            },
+            "block": 0,
+            "busy": false
+          },
+          "stroke": {
+            "main": 1.00033,
+            "branch": 1.000252,
+            "nose": 0.999559,
+            "rod": 1,
+            "lever": 1,
+            "lock": 0
+          }
+        }
+      },
+      {
+        "target": "main",
+        "rodContactNs": {
+          "switch_blade_div_side": 12.422487986761553,
+          "switch_blade_str_side": 11.952896323469758,
+          "frog_point_movable": 9.799539385020466,
+          "throw_lever": 35.88128772343043,
+          "locking_pin": 0
+        },
+        "firstLockedTick": 84,
+        "pinWithdrawnTicks": 66,
+        "maxFollowerDelta": 0.002743042923133071,
+        "prematureLockTicks": 0,
+        "mid": {
+          "catches": [
+            false,
+            false,
+            false
+          ],
+          "flags": "000000",
+          "locked": null,
+          "missing": [],
+          "occupied": {
+            "zones": {
+              "occupancy_sensor_entry": 0,
+              "occupancy_sensor_straight_exit": 0,
+              "occupancy_sensor_diverging_exit": 0
+            },
+            "block": 0,
+            "busy": false
+          },
+          "stroke": {
+            "main": 0.523101,
+            "branch": 0.523226,
+            "nose": 0.524028,
+            "rod": 0.522925,
+            "lever": 0.509639,
+            "lock": 0.999996
+          }
+        },
+        "final": {
+          "catches": [
+            true,
+            true,
+            true
+          ],
+          "flags": "101010",
+          "locked": "main",
+          "missing": [],
+          "occupied": {
+            "zones": {
+              "occupancy_sensor_entry": 0,
+              "occupancy_sensor_straight_exit": 0,
+              "occupancy_sensor_diverging_exit": 0
+            },
+            "block": 0,
+            "busy": false
+          },
+          "stroke": {
+            "main": -0.000383,
+            "branch": -0.000488,
+            "nose": -0.000626,
+            "rod": 0,
+            "lever": 0,
+            "lock": 0
+          }
+        }
+      },
+      {
+        "target": "branch",
+        "rodContactNs": {
+          "switch_blade_div_side": 16.803284565841004,
+          "switch_blade_str_side": 10.567277830826242,
+          "frog_point_movable": 13.996551247386634,
+          "throw_lever": 31.789913550557685,
+          "locking_pin": 0
+        },
+        "firstLockedTick": 83,
+        "pinWithdrawnTicks": 65,
+        "maxFollowerDelta": 0.0030397648881835826,
+        "prematureLockTicks": 0,
+        "mid": {
+          "catches": [
+            false,
+            false,
+            false
+          ],
+          "flags": "000000",
+          "locked": null,
+          "missing": [],
+          "occupied": {
+            "zones": {
+              "occupancy_sensor_entry": 0,
+              "occupancy_sensor_straight_exit": 0,
+              "occupancy_sensor_diverging_exit": 0
+            },
+            "block": 0,
+            "busy": false
+          },
+          "stroke": {
+            "main": 0.474152,
+            "branch": 0.474396,
+            "nose": 0.475674,
+            "rod": 0.476995,
+            "lever": 0.490306,
+            "lock": 0.999996
+          }
+        },
+        "final": {
+          "catches": [
+            true,
+            true,
+            true
+          ],
+          "flags": "010101",
+          "locked": "branch",
+          "missing": [],
+          "occupied": {
+            "zones": {
+              "occupancy_sensor_entry": 0,
+              "occupancy_sensor_straight_exit": 0,
+              "occupancy_sensor_diverging_exit": 0
+            },
+            "block": 0,
+            "busy": false
+          },
+          "stroke": {
+            "main": 1.000364,
+            "branch": 1.000242,
+            "nose": 0.999706,
+            "rod": 1,
+            "lever": 1,
+            "lock": 0
+          }
+        }
+      },
+      {
+        "target": "main",
+        "rodContactNs": {
+          "switch_blade_div_side": 12.439336452134533,
+          "switch_blade_str_side": 14.849795351419743,
+          "frog_point_movable": 12.281902497505278,
+          "throw_lever": 35.83736314456473,
+          "locking_pin": 0
+        },
+        "firstLockedTick": 84,
+        "pinWithdrawnTicks": 66,
+        "maxFollowerDelta": 0.0027437873018013315,
+        "prematureLockTicks": 0,
+        "mid": {
+          "catches": [
+            false,
+            false,
+            false
+          ],
+          "flags": "000000",
+          "locked": null,
+          "missing": [],
+          "occupied": {
+            "zones": {
+              "occupancy_sensor_entry": 0,
+              "occupancy_sensor_straight_exit": 0,
+              "occupancy_sensor_diverging_exit": 0
+            },
+            "block": 0,
+            "busy": false
+          },
+          "stroke": {
+            "main": 0.523101,
+            "branch": 0.523226,
+            "nose": 0.524029,
+            "rod": 0.522927,
+            "lever": 0.509639,
+            "lock": 0.999996
+          }
+        },
+        "final": {
+          "catches": [
+            true,
+            true,
+            true
+          ],
+          "flags": "101010",
+          "locked": "main",
+          "missing": [],
+          "occupied": {
+            "zones": {
+              "occupancy_sensor_entry": 0,
+              "occupancy_sensor_straight_exit": 0,
+              "occupancy_sensor_diverging_exit": 0
+            },
+            "block": 0,
+            "busy": false
+          },
+          "stroke": {
+            "main": -0.000382,
+            "branch": -0.000486,
+            "nose": -0.000628,
+            "rod": 0,
+            "lever": 0,
+            "lock": 0
+          }
+        }
+      }
+    ],
+    "controlWitness": "hypothetical matching grant recognised at rest; not sent to traction"
+  },
+  "deepSolve": true,
+  "gate": "ISOLATED_STATIONARY_ONLY",
+  "authority": "HOLD",
+  "throughDrive": "HOLD",
+  "leverLink": "physical crank to carriage, both blade pins and insert crank; insert and blades are passive, no follower drives",
+  "android": "NOT RUN",
+  "rolling": {
+    "schema": "m2.b3.rolling.single-rig.v1",
+    "testSeconds": 7.31,
+    "hostStep": 0.016666666666666666,
+    "fixtureKg": 280,
+    "failures": [
+      {
+        "id": "nose",
+        "startSpeedMps": 0.34984681,
+        "ticks": 7,
+        "distanceM": 0.01911283,
+        "marginM": 0.18994384,
+        "trace": [
+          {
+            "tick": 28,
+            "reason": "M2_INVALID_SEAT_MEASUREMENT",
+            "netN": -896,
+            "s": 2.59631586,
+            "vx": 0.29568744
+          },
+          {
+            "tick": 29,
+            "reason": "M2_INVALID_SEAT_MEASUREMENT",
+            "netN": -896,
+            "s": 2.60078692,
+            "vx": 0.24179979
+          },
+          {
+            "tick": 30,
+            "reason": "M2_INVALID_SEAT_MEASUREMENT",
+            "netN": -896,
+            "s": 2.60436153,
+            "vx": 0.18818638
+          },
+          {
+            "tick": 31,
+            "reason": "M2_INVALID_SEAT_MEASUREMENT",
+            "netN": -896,
+            "s": 2.60703373,
+            "vx": 0.13482244
+          },
+          {
+            "tick": 32,
+            "reason": "M2_INVALID_SEAT_MEASUREMENT",
+            "netN": -896,
+            "s": 2.60882902,
+            "vx": 0.0816615
+          },
+          {
+            "tick": 33,
+            "reason": "M2_INVALID_SEAT_MEASUREMENT",
+            "netN": -896,
+            "s": 2.60973907,
+            "vx": 0.02864692
+          },
+          {
+            "tick": 34,
+            "reason": "M2_INVALID_SEAT_MEASUREMENT",
+            "netN": -481.26819035,
+            "s": 2.60997653,
+            "vx": 0.00067033
+          },
+          {
+            "tick": 35,
+            "reason": "M2_INVALID_SEAT_MEASUREMENT",
+            "netN": -11.26155034,
+            "s": 2.60999465,
+            "vx": 0.00091913
+          },
+          {
+            "tick": 36,
+            "reason": "M2_INVALID_SEAT_MEASUREMENT",
+            "netN": -15.44138424,
+            "s": 2.61001515,
+            "vx": 0.00071781
+          },
+          {
+            "tick": 37,
+            "reason": "M2_INVALID_SEAT_MEASUREMENT",
+            "netN": -12.05919502,
+            "s": 2.61002636,
+            "vx": 0.00048681
+          },
+          {
+            "tick": 38,
+            "reason": "M2_INVALID_SEAT_MEASUREMENT",
+            "netN": -8.17839015,
+            "s": 2.61002851,
+            "vx": 0.00025025
+          },
+          {
+            "tick": 39,
+            "reason": "M2_INVALID_SEAT_MEASUREMENT",
+            "netN": -4.20427758,
+            "s": 2.61003876,
+            "vx": 0.00003598
+          },
+          {
+            "tick": 40,
+            "reason": "M2_INVALID_SEAT_MEASUREMENT",
+            "netN": -0.60448611,
+            "s": 2.61004543,
+            "vx": -0.00014112
+          },
+          {
+            "tick": 41,
+            "reason": "M2_INVALID_SEAT_MEASUREMENT",
+            "netN": 2.37082863,
+            "s": 2.61005139,
+            "vx": -0.00026848
+          },
+          {
+            "tick": 42,
+            "reason": "M2_INVALID_SEAT_MEASUREMENT",
+            "netN": 4.51046122,
+            "s": 2.61005473,
+            "vx": -0.00034393
+          },
+          {
+            "tick": 43,
+            "reason": "M2_INVALID_SEAT_MEASUREMENT",
+            "netN": 5.7779863,
+            "s": 2.61005592,
+            "vx": -0.00037037
+          },
+          {
+            "tick": 44,
+            "reason": "M2_INVALID_SEAT_MEASUREMENT",
+            "netN": 6.22222891,
+            "s": 2.61005616,
+            "vx": -0.00035328
+          },
+          {
+            "tick": 45,
+            "reason": "M2_INVALID_SEAT_MEASUREMENT",
+            "netN": 5.93511051,
+            "s": 2.61005616,
+            "vx": -0.00030281
+          }
+        ]
+      },
+      {
+        "id": "lock",
+        "startSpeedMps": 0.34984681,
+        "ticks": 7,
+        "distanceM": 0.01911283,
+        "marginM": 0.18994384,
+        "trace": [
+          {
+            "tick": 28,
+            "reason": "M2_MISSING_SEAT_OR_LOCK",
+            "netN": -896,
+            "s": 2.59631586,
+            "vx": 0.29568744
+          },
+          {
+            "tick": 29,
+            "reason": "M2_MISSING_SEAT_OR_LOCK",
+            "netN": -896,
+            "s": 2.60078692,
+            "vx": 0.24179979
+          },
+          {
+            "tick": 30,
+            "reason": "M2_MISSING_SEAT_OR_LOCK",
+            "netN": -896,
+            "s": 2.60436153,
+            "vx": 0.18818638
+          },
+          {
+            "tick": 31,
+            "reason": "M2_MISSING_SEAT_OR_LOCK",
+            "netN": -896,
+            "s": 2.60703373,
+            "vx": 0.13482244
+          },
+          {
+            "tick": 32,
+            "reason": "M2_MISSING_SEAT_OR_LOCK",
+            "netN": -896,
+            "s": 2.60882902,
+            "vx": 0.0816615
+          },
+          {
+            "tick": 33,
+            "reason": "M2_MISSING_SEAT_OR_LOCK",
+            "netN": -896,
+            "s": 2.60973907,
+            "vx": 0.02864692
+          },
+          {
+            "tick": 34,
+            "reason": "M2_MISSING_SEAT_OR_LOCK",
+            "netN": -481.26819035,
+            "s": 2.60997653,
+            "vx": 0.00067033
+          },
+          {
+            "tick": 35,
+            "reason": "M2_MISSING_SEAT_OR_LOCK",
+            "netN": -11.26155034,
+            "s": 2.60999465,
+            "vx": 0.00091913
+          },
+          {
+            "tick": 36,
+            "reason": "M2_MISSING_SEAT_OR_LOCK",
+            "netN": -15.44138424,
+            "s": 2.61001515,
+            "vx": 0.00071781
+          },
+          {
+            "tick": 37,
+            "reason": "M2_MISSING_SEAT_OR_LOCK",
+            "netN": -12.05919502,
+            "s": 2.61002636,
+            "vx": 0.00048681
+          },
+          {
+            "tick": 38,
+            "reason": "M2_MISSING_SEAT_OR_LOCK",
+            "netN": -8.17839015,
+            "s": 2.61002851,
+            "vx": 0.00025025
+          },
+          {
+            "tick": 39,
+            "reason": "M2_MISSING_SEAT_OR_LOCK",
+            "netN": -4.20427758,
+            "s": 2.61003876,
+            "vx": 0.00003598
+          },
+          {
+            "tick": 40,
+            "reason": "M2_MISSING_SEAT_OR_LOCK",
+            "netN": -0.60448611,
+            "s": 2.61004543,
+            "vx": -0.00014112
+          },
+          {
+            "tick": 41,
+            "reason": "M2_MISSING_SEAT_OR_LOCK",
+            "netN": 2.37082863,
+            "s": 2.61005139,
+            "vx": -0.00026848
+          },
+          {
+            "tick": 42,
+            "reason": "M2_MISSING_SEAT_OR_LOCK",
+            "netN": 4.51046122,
+            "s": 2.61005473,
+            "vx": -0.00034393
+          },
+          {
+            "tick": 43,
+            "reason": "M2_MISSING_SEAT_OR_LOCK",
+            "netN": 5.7779863,
+            "s": 2.61005592,
+            "vx": -0.00037037
+          },
+          {
+            "tick": 44,
+            "reason": "M2_MISSING_SEAT_OR_LOCK",
+            "netN": 6.22222891,
+            "s": 2.61005616,
+            "vx": -0.00035328
+          },
+          {
+            "tick": 45,
+            "reason": "M2_MISSING_SEAT_OR_LOCK",
+            "netN": 5.93511051,
+            "s": 2.61005616,
+            "vx": -0.00030281
+          }
+        ]
+      }
+    ],
+    "trials": [
+      {
+        "route": "branch",
+        "targetMps": 1.2,
+        "benchTickMs": {
+          "p50": 9.400000000372529,
+          "p95": 19.59999999962747,
+          "max": 126.29999999888241
+        },
+        "chassisKg": 232,
+        "carrierKg": [
+          12,
+          12,
+          12,
+          12
+        ],
+        "assemblyKg": 280,
+        "solverExtra": 12,
+        "internalPgs": 4,
+        "filletM": 0.006,
+        "substeps": 6,
+        "reverse": "NOT RUN",
+        "oneSet": true,
+        "state": {
+          "phase": "locked",
+          "goal": "branch",
+          "elapsed": 83,
+          "trip": null
+        },
+        "deniedWhileOccupied": 188,
+        "legs": [
+          {
+            "dir": 1,
+            "ticks": 223,
+            "finished": false,
+            "stop": {
+              "x": 5.65018225,
+              "y": 0.79958183,
+              "z": 0.07584185,
+              "speedMps": 0.00036871,
+              "errorM": -8.595062
+            },
+            "verticalImpulse": {
+              "expectedNs": 10208.95110848,
+              "treadsNs": 10264.8337751,
+              "flangesNs": 16.77981154,
+              "residualNs": 72.66247816,
+              "fraction": 0.00711753
+            },
+            "observedLossTicks": 0,
+            "unseatedSubsteps": 1,
+            "occupied": 188,
+            "bothRear": 0,
+            "bothFront": 0,
+            "peakSpeedMps": 1.20186809,
+            "maxBodyAbsLateralM": 0.04927241,
+            "maxLiftM": 0.00043452,
+            "minLiftM": -0.00004512,
+            "wheels": [
+              {
+                "id": "rear-negativeZ",
+                "maxAxleAbsLateralM": 0.0179232656955719,
+                "all": {
+                  "ticks": 223,
+                  "contacts": 223,
+                  "positive": 223,
+                  "nose": 0,
+                  "noseNs": 0,
+                  "upNs": 2684.15259504,
+                  "offRailNs": 0,
+                  "zeroTicks": [],
+                  "blankTicks": []
+                },
+                "middle": {
+                  "ticks": 0,
+                  "contacts": 0,
+                  "positive": 0,
+                  "nose": 0,
+                  "noseNs": 0,
+                  "upNs": 0,
+                  "offRailNs": 0,
+                  "zeroTicks": [],
+                  "blankTicks": []
+                },
+                "insert": {
+                  "ticks": 0,
+                  "contacts": 0,
+                  "positive": 0,
+                  "nose": 0,
+                  "noseNs": 0,
+                  "upNs": 0,
+                  "offRailNs": 0,
+                  "zeroTicks": [],
+                  "blankTicks": []
+                },
+                "gap": {
+                  "head": 0.02371314,
+                  "guard": null,
+                  "tie": 0.00748496,
+                  "headId": "stock_main:0",
+                  "tieId": "tie_01:0"
+                }
+              },
+              {
+                "id": "rear-positiveZ",
+                "maxAxleAbsLateralM": 0.0179232656955719,
+                "all": {
+                  "ticks": 223,
+                  "contacts": 223,
+                  "positive": 223,
+                  "nose": 0,
+                  "noseNs": 0,
+                  "upNs": 2665.54118568,
+                  "offRailNs": 0,
+                  "zeroTicks": [],
+                  "blankTicks": []
+                },
+                "middle": {
+                  "ticks": 0,
+                  "contacts": 0,
+                  "positive": 0,
+                  "nose": 0,
+                  "noseNs": 0,
+                  "upNs": 0,
+                  "offRailNs": 0,
+                  "zeroTicks": [],
+                  "blankTicks": []
+                },
+                "insert": {
+                  "ticks": 0,
+                  "contacts": 0,
+                  "positive": 0,
+                  "nose": 0,
+                  "noseNs": 0,
+                  "upNs": 0,
+                  "offRailNs": 0,
+                  "zeroTicks": [],
+                  "blankTicks": []
+                },
+                "gap": {
+                  "head": -0.00028022,
+                  "guard": null,
+                  "tie": 0.0075235,
+                  "headId": "stock_branch:0",
+                  "tieId": "tie_00:0"
+                }
+              },
+              {
+                "id": "front-negativeZ",
+                "maxAxleAbsLateralM": 0.016172255769969723,
+                "all": {
+                  "ticks": 223,
+                  "contacts": 223,
+                  "positive": 223,
+                  "nose": 0,
+                  "noseNs": 0,
+                  "upNs": 2486.19265837,
+                  "offRailNs": 0,
+                  "zeroTicks": [],
+                  "blankTicks": []
+                },
+                "middle": {
+                  "ticks": 0,
+                  "contacts": 0,
+                  "positive": 0,
+                  "nose": 0,
+                  "noseNs": 0,
+                  "upNs": 0,
+                  "offRailNs": 0,
+                  "zeroTicks": [],
+                  "blankTicks": []
+                },
+                "insert": {
+                  "ticks": 0,
+                  "contacts": 0,
+                  "positive": 0,
+                  "nose": 0,
+                  "noseNs": 0,
+                  "upNs": 0,
+                  "offRailNs": 0,
+                  "zeroTicks": [],
+                  "blankTicks": []
+                },
+                "gap": {
+                  "head": -0.00036885,
+                  "guard": null,
+                  "tie": 0.00759162,
+                  "tieId": "tie_01:0",
+                  "headId": "switch_blade_str_side:3"
+                }
+              },
+              {
+                "id": "front-positiveZ",
+                "maxAxleAbsLateralM": 0.016172255769969723,
+                "all": {
+                  "ticks": 223,
+                  "contacts": 223,
+                  "positive": 223,
+                  "nose": 0,
+                  "noseNs": 0,
+                  "upNs": 2428.94733601,
+                  "offRailNs": 0,
+                  "zeroTicks": [],
+                  "blankTicks": []
+                },
+                "middle": {
+                  "ticks": 0,
+                  "contacts": 0,
+                  "positive": 0,
+                  "nose": 0,
+                  "noseNs": 0,
+                  "upNs": 0,
+                  "offRailNs": 0,
+                  "zeroTicks": [],
+                  "blankTicks": []
+                },
+                "insert": {
+                  "ticks": 0,
+                  "contacts": 0,
+                  "positive": 0,
+                  "nose": 0,
+                  "noseNs": 0,
+                  "upNs": 0,
+                  "offRailNs": 0,
+                  "zeroTicks": [],
+                  "blankTicks": []
+                },
+                "gap": {
+                  "head": 0.00423285,
+                  "guard": null,
+                  "tie": 0.00755158,
+                  "headId": "stock_branch:9",
+                  "tieId": "tie_03:0"
+                }
+              }
+            ],
+            "fullContactAndLoad": true,
+            "middleContactAndLoad": false,
+            "peakImpacts": [
+              {
+                "kind": "flange",
+                "index": 2,
+                "role": "switch_blade_str_side:4",
+                "tick": 134,
+                "substep": 4,
+                "impulseNs": 10.40282536,
+                "gapM": 0.00030441,
+                "pointM": [
+                  5.68000105,
+                  0.18,
+                  -0.47276557
+                ],
+                "normal": [
+                  -0.2284252,
+                  0.42020026,
+                  0.8782106
+                ],
+                "centreY": 0.34020492,
+                "vyMps": 0.26275343
+              },
+              {
+                "kind": "flange",
+                "index": 2,
+                "role": "switch_blade_str_side:6",
+                "tick": 144,
+                "substep": 1,
+                "impulseNs": 8.56947994,
+                "gapM": 0.00092508,
+                "pointM": [
+                  5.87000075,
+                  0.17999999,
+                  -0.45536684
+                ],
+                "normal": [
+                  -0.29006386,
+                  0.28835279,
+                  0.91253263
+                ],
+                "centreY": 0.34039804,
+                "vyMps": 0.02603176
+              },
+              {
+                "kind": "flange",
+                "index": 2,
+                "role": "switch_blade_str_side:9",
+                "tick": 158,
+                "substep": 2,
+                "impulseNs": 6.06450033,
+                "gapM": -0.00024104,
+                "pointM": [
+                  6.16455162,
+                  0.18,
+                  -0.4198039
+                ],
+                "normal": [
+                  -0.14554727,
+                  0.14419182,
+                  0.97878736
+                ],
+                "centreY": 0.33996576,
+                "vyMps": 0.06926015
+              },
+              {
+                "kind": "flange",
+                "index": 2,
+                "role": "switch_blade_str_side:3",
+                "tick": 133,
+                "substep": 3,
+                "impulseNs": 2.91503048,
+                "gapM": -0.00015661,
+                "pointM": [
+                  5.65492873,
+                  0.17999999,
+                  -0.47463663
+                ],
+                "normal": [
+                  -0.07411796,
+                  0.09203961,
+                  0.99299312
+                ],
+                "centreY": 0.33994997,
+                "vyMps": 0.00511017
+              },
+              {
+                "kind": "flange",
+                "index": 1,
+                "role": "stock_branch:0",
+                "tick": 175,
+                "substep": 1,
+                "impulseNs": 2.03857231,
+                "gapM": -0.00009824,
+                "pointM": [
+                  4.87797796,
+                  0.17999999,
+                  0.5
+                ],
+                "normal": [
+                  0.00000131,
+                  0.06565484,
+                  -0.99784237
+                ],
+                "centreY": 0.33958739,
+                "vyMps": 0.00141546
+              },
+              {
+                "kind": "flange",
+                "index": 2,
+                "role": "switch_blade_str_side:10",
+                "tick": 167,
+                "substep": 0,
+                "impulseNs": 1.59249878,
+                "gapM": 0.00053049,
+                "pointM": [
+                  6.34000045,
+                  0.18,
+                  -0.39371612
+                ],
+                "normal": [
+                  -0.19320053,
+                  0.19324367,
+                  0.961941
+                ],
+                "centreY": 0.33988637,
+                "vyMps": 0.05405229
+              },
+              {
+                "kind": "flange",
+                "index": 2,
+                "role": "switch_blade_str_side:8",
+                "tick": 155,
+                "substep": 4,
+                "impulseNs": 1.36123049,
+                "gapM": -0.00008186,
+                "pointM": [
+                  6.10968881,
+                  0.18,
+                  -0.42710799
+                ],
+                "normal": [
+                  -0.12953478,
+                  0.12629005,
+                  0.98349983
+                ],
+                "centreY": 0.33997765,
+                "vyMps": 0.00202628
+              },
+              {
+                "kind": "flange",
+                "index": 2,
+                "role": "switch_blade_str_side:5",
+                "tick": 142,
+                "substep": 4,
+                "impulseNs": 0.94204843,
+                "gapM": -0.00006651,
+                "pointM": [
+                  5.84255676,
+                  0.18,
+                  -0.45803541
+                ],
+                "normal": [
+                  -0.0961709,
+                  0.10765198,
+                  0.98952633
+                ],
+                "centreY": 0.34000033,
+                "vyMps": 0.00116156
+              }
+            ],
+            "strongestCollisionsNs": [
+              [
+                "flange.switch_blade_str_side:6",
+                18.275688529014587
+              ],
+              [
+                "flange.switch_blade_str_side:4",
+                11.195651710033417
+              ],
+              [
+                "flange.switch_blade_str_side:3",
+                7.2330542877316475
+              ],
+              [
+                "flange.switch_blade_str_side:9",
+                6.668179929256439
+              ],
+              [
+                "flange.stock_branch:0",
+                6.625983923266176
+              ],
+              [
+                "flange.switch_blade_str_side:10",
+                5.6515973270870745
+              ]
+            ],
+            "bodyOrNonrail": []
+          }
+        ],
+        "lost": {
+          "tick": 167,
+          "substep": 1,
+          "dir": 1,
+          "s": 5.41565275,
+          "blade": null,
+          "nose": "branch",
+          "lock": null,
+          "missing": [],
+          "p": {
+            "main": 1.0000587282397089,
+            "branch": 1.0000616100707707,
+            "nose": 0.9998777714318662,
+            "rod": 0.9998977968567307,
+            "lever": 0.99999996083531,
+            "lock": 1.7530777483271472e-9
+          },
+          "speed": {
+            "main": 0,
+            "branch": 1.1139476008281744e-9,
+            "nose": 0,
+            "rod": 0.015170341357588882,
+            "lever": 1.2919333489778902e-44,
+            "lock": 1.7012777363094526e-13
+          },
+          "flags": "010101"
+        }
+      }
+    ],
+    "changes": [
+      {
+        "from": "main",
+        "to": "branch",
+        "startX": 2.549999952316284,
+        "unlockedTicks": 82,
+        "arrival": 83,
+        "maxCartDriftM": 0.0008274545252788812,
+        "maxSpeedMps": 0.0006937209875145452,
+        "final": "branch",
+        "pawls": [
+          true,
+          true,
+          true
+        ]
+      }
+    ],
+    "hold": {
+      "reason": "INCOMPLETE_TRIP",
+      "route": "branch"
+    },
+    "sameHardware": true,
+    "shunt": true,
+    "critical": false,
+    "apronIncluded": true,
+    "peakPolicy": "max raw Rapier collision per component/wheel >=0.5 Ns; top eight; not calibrated load cells",
+    "suspension": {
+      "stiffnessNPerM": 24000,
+      "dampingNsPerM": 720,
+      "travelEachWayM": 0.038,
+      "loadKg": 60,
+      "axleSlipLimitN": 25
+    },
+    "wheel": "6 mm rim comparison, not baseline straight-wheel authorization",
+    "emergencyFixture": "same sprung 280 kg configuration, low-speed injection on separate instance",
+    "force": "External lab drawbar only; no live traffic or riding",
+    "seat": "Measured pin and three bearing joint constraints. No separate pawl geometry.",
+    "traceColumns": [
+      "tick",
+      "x",
+      "z",
+      "y",
+      "vx",
+      "vz",
+      "station",
+      "lateral",
+      "lockRoute",
+      "occupied",
+      "netN",
+      "sideDampingN",
+      "rear-negativeZ",
+      "rear-positiveZ",
+      "front-negativeZ",
+      "front-positiveZ"
+    ],
+    "wheelColumns": [
+      "missingSubsteps",
+      "positiveSubsteps",
+      "verticalNs",
+      "noseNs",
+      "offRailNs",
+      "axleOffsetM"
+    ],
+    "physicsGate": "HOLD",
+    "authority": "HOLD",
+    "android": "NOT RUN",
+    "privateTraceSha256": "05f696cf76e75003bb1f93e182291a375370fd09bfe2c05a1e092713b57b113a"
+  },
+  "impulseWitness": {
+    "schema": "m2.reaction.witness.v1",
+    "scope": "stationary, no traction, approach only",
+    "policy": "Record both raw APIs; never rescale reactions or grant production acceptance from them.",
+    "cases": [
+      {
+        "massKg": 280,
+        "clockHz": 60,
+        "substeps": 6,
+        "ticks": 20,
+        "warmupTicks": 50,
+        "solver": 4,
+        "extra": 8,
+        "pgs": 1,
+        "gravityNs": 915.60002217,
+        "deltaPyNs": 0.01759007,
+        "expectedNs": 915.61761224,
+        "eventNs": 991.91922687,
+        "manifoldNs": 991.91920239,
+        "relativeError": 0.08333347,
+        "loaded": [
+          120,
+          120,
+          120,
+          120
+        ],
+        "incident": 0,
+        "pairs": {
+          "entry_left": 494.06324218126576,
+          "entry_right": 497.8559846844005
+        }
+      },
+      {
+        "massKg": 280,
+        "clockHz": 60,
+        "substeps": 6,
+        "ticks": 20,
+        "warmupTicks": 50,
+        "solver": 4,
+        "extra": 12,
+        "pgs": 4,
+        "gravityNs": 915.60002217,
+        "deltaPyNs": 0.01273215,
+        "expectedNs": 915.61275432,
+        "eventNs": 972.83865339,
+        "manifoldNs": 972.83863243,
+        "relativeError": 0.06250009,
+        "loaded": [
+          120,
+          120,
+          120,
+          120
+        ],
+        "incident": 0,
+        "pairs": {
+          "entry_right": 487.27040652687276,
+          "entry_left": 485.5682468583772
+        }
+      }
+    ],
+    "quantitativeAdmission": "HOLD"
+  },
+  "chromium": "158.0.8127.0",
+  "fixtureId": "m2.left.lab.401f8261aa789744",
+  "scenario": "slide-shunt",
+  "privateCollisionSha256": "f0fb2754e543c2854dd81df1b0aafee818433524a3863631627dba7dd13fcc0a",
+  "imageSha256": "83bd2fe636c186c2ca505e64da3d744cc6e120bc1b2a5894ea95574ea2197159",
+  "sourceSha256": {
+    "m2-b3-safety.mjs": "f069f5266868609c9ff396d1be49db220d4102eb3286f1eb98a61a20bf15e3db",
+    "m2-b3-roll.mjs": "51102c574cc2feb29190f134c0ac318a6fcbc95c51e16bb34af4384390cea775",
+    "m2-b3-assembly.mjs": "35e8bc707b9533a3e16c403781029687ec0d98034c44a4da56c3b2be623dee99",
+    "m2-b3-host.mjs": "bbd496f9398b7515c71368fa922764ae95630e05e2e9cb7a501428a0aedddb3e",
+    "m2-b3-reaction.mjs": "c40b4d722f26c2c98413182e0945b7599631062f8035a59b3e42b175dce7f58c",
+    "m2-native-rig.mjs": "8df9016c5bc3c651c0140cf8fe362c2250fe60ae9513156c22f4e5c3ae42fb2e",
+    "m2-steel-head.mjs": "afbd768ca5558227f2e510769e6b4d558793cb66cd285dbe1a3fc127d59dde5e",
+    "m01m2-seat-interlock.mjs": "a6500bc51d88db0eaca94a90997e265c70dd66392399b044315f896015c16763",
+    "m01m-lever-gate.mjs": "8775ef576ee05289e048b2911ca29ae877f0bdf86809c35fe24d15a4aae145cf"
+  }
+}

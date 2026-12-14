@@ -11,8 +11,9 @@ for(const [fn,expected] of Object.entries(r.sourceSha256))assert.equal(hash(fs.r
 assert(r.hostUnchanged&&r.rolling.authority==="HOLD"&&r.rolling.physicsGate==="HOLD");
 assert.equal(r.rolling.trials.length,rows.length);
 assert(r.negatives.length>=14&&r.negatives.every(v=>!v.permit&&!v.handshake&&v.brake==="emergency"));
-if(r.scenario?.startsWith("guard-")){
-  const reference=JSON.parse(fs.readFileSync("checks/m2/b3-guard-geometry.json"));
+const slide=r.scenario?.startsWith("slide-");
+if(slide||r.scenario?.startsWith("guard-")){
+  const reference=JSON.parse(fs.readFileSync(slide?"checks/m2/b3-slide-geometry.json":"checks/m2/b3-guard-geometry.json"));
   assert.equal(r.privateCollisionSha256,reference.sha256);
   assert.equal(r.fixtureId,reference.asset);
   for(const [id,role] of Object.entries({guard_near:"guard_branch",guard_far:"guard_branch",wing:"wing_branch_in",closure:"closure_branch"})){
@@ -30,7 +31,16 @@ for(const c of r.stroke.cycles){
 assert(r.pin[0].lockContactNs>0&&r.pin[1].lockContactNs===0&&r.pin[0].maxTravelM<r.pin[1].maxTravelM);
 const sequence=r.rolling.schema==="m2.b3.rolling.single-rig.v1";
 if(sequence){
-  assert(r.deepSolve&&r.rolling.sameHardware);
+  assert(r.deepSolve&&r.rolling.sameHardware&&r.rolling.apronIncluded);
+  const meter=r.impulseWitness;
+  assert.equal(meter.quantitativeAdmission,"HOLD");
+  assert.deepEqual(meter.cases.map(v=>v.extra),[8,12]);
+  for(const v of meter.cases){
+    assert(v.loaded.every(n=>n===v.ticks*v.substeps)&&!v.incident);
+    assert(Math.abs(v.gravityNs+v.deltaPyNs-v.expectedNs)<1e-6);
+    assert(Math.abs(v.eventNs-v.manifoldNs)<.01);
+    assert(Math.abs(v.relativeError-(v.eventNs-v.expectedNs)/v.expectedNs)<1e-6);
+  }
   const {stiffnessNPerM:k,dampingNsPerM:c}=r.rolling.suspension;
   assert.equal(k,24000);
   const m=r.rolling.trials[0].carrierKg[0],sprung=(r.rolling.fixtureKg-4*m)/4;
