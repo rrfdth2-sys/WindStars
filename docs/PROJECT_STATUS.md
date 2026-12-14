@@ -2,6 +2,11 @@
 
 ## 最新跨会话交接 · 2026-12-13（优先于下文历史）
 
+### 木桥结构实测与 M01 隔离身份接续 · 2026-12-14（UTC+8）
+- P2 [dc46866](https://github.com/rrfdth2-sys/WindStars/blob/dc46866795c4dc94284fa8eac5781b22fd6db8c4/checks/e10b/bridging/wood-bridge-visible-deck-summary.json)：精确源码 926eb52，原桥网格五条走线各 26–37 处缺失真实面、原版 HOLD（fe1d2e8）。加入可见走面、纵梁、落地桥墩及端座后，真实浏览器坡地 14 条实走通过，无腾空或误攀；10 条有接缝支撑线与 10 条刻意断缝对照通过。下一项为可复用的安装条件/受力验证，不入正式资产库、不更改 83 款口径，Android NOT RUN。
+- P4 [62fd9af](https://github.com/rrfdth2-sys/WindStars/blob/62fd9af44d846b27d5efd066ae7493e675a18e0b/docs/G07_M01_IDENTITY_HOST.md)：已平移的近 M01 几何实验中，98 个实体碰撞/胶囊落点均能映射回两条真实语义 ID，共用原逻辑 L−1。原矩阵无开关结果逐字节不变；无存档访问、无正式注册。下一项仅核对实体入口前缘是否存在未重复的验证空间；B22 正式接驳/读档 NOT RUN，保持 HOLD。
+- P3 172bd3c 扩验首次在夹岩坏档后的保存值断言失败，启动回安全草原本身成功。源码显示普通启动会在结束时保存安全位置；候选验收脚本 6f7cf03 改按真实逻辑核查隔离备份字节、进度和邻接存档，真实重跑中。上次两层单点冷启动通过记录保留。
+
 ### P3 连续坡面两层真实保存冷加载通过 · 2026-12-14（UTC+8）
 [53605d2 真实宿主证据](https://github.com/rrfdth2-sys/WindStars/blob/53605d2ce12fc67c79e2bce8cc5170a6a09988e2/checks/mountain-volume-lab/planar-world-cold-restore-27c949a.json) 对应精确源码 27c949a。初次测试假写档时实际角色留在 L0，触发页面离开自动保存覆盖；改为在坡面落地、按常规流程保存再重新加载。实际同 XZ 上 L−1、下 L−2 分别读回各自区域身份和坐标，均无回退提示，原地表及平面实验槽哨兵未改；正常入口不开接入。TypeScript 通过；正式山体、真实用户存档及 Android 未触及。下一项：同层不同坡段实走后重启读档，以及坏档对照。
 
