@@ -2,21 +2,27 @@ import assert from "node:assert/strict";
 import {createHash} from "node:crypto";
 import {readFileSync,writeFileSync,mkdirSync} from "node:fs";
 import {withBrowser,manual,ready} from "./browser.mjs";
-const [file,dir,mode,check]=process.argv.slice(2);
+const [file,dir,mode,check,fixtureSha]=process.argv.slice(2);
 assert(file&&dir&&["stock","candidate"].includes(mode));
 mkdirSync(dir,{recursive:true});
 const districts=JSON.parse(readFileSync(file));
 const sha=createHash("sha256").update(JSON.stringify(districts)).digest("hex");
-assert.equal(sha,"928ce5750be753d9886bc13ffe125608511c950004550ea55b5514970ea1b080");
+assert.equal(sha,fixtureSha??"928ce5750be753d9886bc13ffe125608511c950004550ea55b5514970ea1b080");
+const density= districts.flatMap(a=>a.caveStudy?.fittings??[]).find(f=>f.id==="loop-west-101")??null;
+const exercised=structuredClone(districts);
+if(check==="density-base"){
+ assert(density);
+ for(const a of exercised)if(a.caveStudy?.fittings)a.caveStudy.fittings=a.caveStudy.fittings.filter(f=>f.id!==density.id);
+}
 await withBrowser(async page=>{
  await manual(page);
  await page.addInitScript(d=>{
   sessionStorage.setItem("windstars.studio.trial.2",JSON.stringify({districts:d,id:"windstars-underground-review",
    start:[-116.9,-9.7,-90.75,"L-1"],hour:21.45,weather:0}));
   localStorage.setItem("windstars.save.2","original-miners-loop-slot-untouched");
- },districts);
+ },exercised);
  await page.goto("/?studio=2");await ready(page);
- const data=await page.evaluate(async check=>{
+ const data=await page.evaluate(async ({check,density})=>{
   const {phys,world,scene,p,camera,renderer}=debug,V=p.constructor;
   const {studies}=await import("/src/cartography/active.ts");
   const {offsetAt}=await import("/src/cartography/geology.ts");
@@ -25,6 +31,7 @@ await withBrowser(async page=>{
   if(check==="bearings-only")return {bearing:frame?.userData.bearing??[],held:frame?.userData.held??[],
    colliderCount:phys.world.colliders.len(),savedSlot:localStorage.getItem("windstars.save.2")};
   const auth=studies[0].caveStudy,ids=["west-brace","east-brace","crosscut-west","crosscut-east"];
+  if(density)ids.push(density.id);
   if(check==="density-survey"){
    const {tunnels}=await import("/src/cartography/layout.ts");
    const route=tunnels?.find(t=>t.id==="miners-loop");
@@ -78,7 +85,7 @@ await withBrowser(async page=>{
   const round=a=>a.map(v=>+v.toFixed(5));
   const poses=[],pathSamples=[],walking=[],cameras=[];
   for(const id of ids){
-   const f=auth.fittings.find(f=>f.id===id);
+   const f=auth.fittings.find(f=>f.id===id)??density;
    const floor=cellAt(...f.at).floor(...f.at);
    for(const s of [-2,-1.5,-1,-.5,-.25,0,.25,.5,1,1.5,2])
     for(let a=-2.95;a<=2.95;a+=.15){
@@ -132,7 +139,7 @@ await withBrowser(async page=>{
   return {poses,pathSamples,walking,meshes,cameras,geometryInstalled:!!frame,
    bearing:frame?.userData.bearing??null,held:frame?.userData.held??[],exactColliderInstances:instances,old:localStorage.getItem("windstars.save.2"),
    lines:phys.carriers.filter(c=>c.line).map(c=>[c.line.id,c.line.points]),marks:world.markers.map(m=>[m.id,m.layer,m.at.toArray()])};
- },check??null);
+ },{check:check??null,density});
  if(check==="bearings-only"||check==="cheeks-only"||check==="density-survey"){console.log(JSON.stringify(data));return;}
  assert.equal(data.geometryInstalled,mode==="candidate");
  assert.equal(data.old,"original-miners-loop-slot-untouched");
