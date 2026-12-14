@@ -1,3 +1,4 @@
+import { cellAt } from "../../src/cartography/cells";
 import { check } from "../../src/core/protocol";
 import { g03Areas, sceneArea, sceneArgs } from "./scenes";
 import type { Project } from "./spec";
@@ -21,6 +22,23 @@ export function applyContinuous(base:Project,raw:unknown,prior:Own={}) {
     const s=fields(value,["source","recipe"]);
     check(s.source==="G03"||s.source==="G04","只允许已接入 G03/G04 原件契约");
     const source=s.source as "G03"|"G04";
+    if(source==="G03"){
+      const task=s.recipe as {params?:{start?:number[];end?:number[];layer?:string}};
+      const params=task?.params;
+      check(params&&[params.start,params.end].every(x=>Array.isArray(x)&&x.length===3&&x.every(Number.isFinite)), "G03 连续矿段需要旧 3D 起止点");
+      const start=params!.start!,end=params!.end!,host=cellAt(start[0],start[2]);
+      const metres=Math.hypot(end[0]-start[0],end[2]-start[2]);
+      check(host&&metres>2&&metres<=26,"G03 连续矿段长度或宿主不符");
+      const sampleCount=Math.ceil(metres*2);
+      for(let i=0;i<=sampleCount;i++){
+        const t=i/sampleCount, [x,y,z]=start.map((v,n)=>v+(end[n]-v)*t), cell=cellAt(x,z);
+        check(cell?.id===host!.id&&cell?.layer===params!.layer&&!cell?.open&&!cell?.shaft&&!cell?.exit&&
+          Math.abs(cell!.floor(x,z)-y)<.25,"G03 矿道中途离开旧层、旧干路或实际坡面");
+      }
+    }else{
+      const q=sceneArgs(s.recipe), [x,y,z]=q.center, cell=cellAt(x,z);
+      check(cell&&!cell.open&&!cell.shaft&&!cell.exit&&Math.abs(cell.floor(x,z)-y)<.16,"G04 连续岩壳坐标必须落在已勘旧地板");
+    }
     const made=source==="G03"?g03Areas({tasks:[s.recipe]}):sceneArea(sceneArgs(s.recipe));
     const areas="area" in made?[made.area]:made.areas, region=areas[0]?.caveStudy?.regional;
     check(areas.length===1&&region?.cuts.length===1,"当前只组合已勘旱矿道和天然岩壳");

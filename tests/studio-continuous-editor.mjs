@@ -20,6 +20,8 @@ await withBrowser(async (page,ctx)=>{
  await page.locator("#save").click();
  const readLocal=()=>page.evaluate(()=>JSON.parse(localStorage.getItem("windstars.studio.project.2")));
  assert.deepEqual(await readLocal(),expected);
+ await page.locator("#mode-scatter").click();
+ await page.locator("#compose-load-continuous").click();
  await page.locator("#compose-continuous").click();
  await page.locator("#save").click();
  assert.deepEqual(await readLocal(),expected);

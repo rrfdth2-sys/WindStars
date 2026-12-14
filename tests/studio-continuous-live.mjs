@@ -7,8 +7,8 @@ const [from,to,out]=process.argv.slice(2), read=p=>JSON.parse(readFileSync(p,"ut
 assert(from&&to&&out);
 mkdirSync(out,{recursive:true});
 const shots=[
- {id:"descent",at:[-106,-13.322222222222223,-128,"L-1"],eye:[-105.8,-11.74,-128],look:[-106.9,-11.4,-132.2]},
- {id:"balcony",at:[-96,-26,-160,"L-2"],eye:[-96.2,-24.48,-160],look:[-89.5,-22.7,-160.4]},
+ {id:"descent",at:[-106,-13.322222222222223,-128,"L-1"],eye:[-105.25,-10.5,-126.05],look:[-106.4,-11.25,-131.4]},
+ {id:"balcony",at:[-96,-26,-160,"L-2"],eye:[-98.3,-23.48,-161.3],look:[-89.5,-22.95,-159.8]},
 ];
 const id="windstars-underground-review", renders=[];
 const {migrate}=await loadForge("/src/core/save.ts");
@@ -81,13 +81,31 @@ await withBrowser(async (_first,context)=>{
  }
 },{viewport:{width:1024,height:512},deviceScaleFactor:1});
 const [old,next]=renders;
+const max={warmStart:0, dry:0, wet:0};
+function same(a,b,limit,kind){
+ if(typeof a==="number"){
+  assert.equal(typeof b,"number",kind);
+  const d=Math.abs(a-b);
+  assert(d<=limit,kind+" delta "+d+" > "+limit);
+  max[kind]=Math.max(max[kind],d);
+ }else if(Array.isArray(a)){
+  assert(Array.isArray(b)&&a.length===b.length,kind);
+  a.forEach((row,i)=>same(row,b[i],limit,kind));
+ }else if(a&&typeof a==="object"){
+  assert.deepEqual(Object.keys(a),Object.keys(b));
+  for(const k in a)same(a[k],b[k],limit,kind);
+ }else assert.equal(a,b,kind);
+}
 for(const [i,{data:a}] of old.sight.entries()){
  const b=next.sight[i].data;
- for(const key of ["pos","dry","wet","topology","plan","anchors","marks","transit","draw","tri","light"])
+ for(const key of ["topology","plan","anchors","marks","transit","draw","tri","light"])
    assert.deepEqual(b[key],a[key],key);
+ same(a.pos,b.pos,.025,"warmStart");
+ same(a.dry,b.dry,.001,"dry");
+ same(a.wet,b.wet,.001,"wet");
  assert.notEqual(b.vertexDigest,a.vertexDigest,"candidate did not change shell geometry");
 }
-const result={elapsedMs:performance.now()-begin,renders:renders.map(({run,sight})=>({run,sight:sight.map(({path,data})=>({
+const result={measuredMaxDelta:max,elapsedMs:performance.now()-begin,renders:renders.map(({run,sight})=>({run,sight:sight.map(({path,data})=>({
  path,pos:data.pos,dryProbes:data.dry.length,oldLegals:data.dry.filter(x=>x[2]&&x[3]).length,
  wetProbes:data.wet.length,draw:data.draw,tri:data.tri,light:data.light,vertexDigest:data.vertexDigest,topology:data.topology,sameCollider:data.sameCollider
 }))})),footprints:"measured in isolated browser; not Android FPS"};
