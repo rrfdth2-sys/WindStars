@@ -1,0 +1,66 @@
+{
+  "schema": "windstars.b25.touch-seam-recovery/1",
+  "upstream": "49de70ae96217fb7c356bb05e28964af78568383",
+  "web": {
+    "files": 71,
+    "bytes": 19785138,
+    "sha256": "ad6dddd474e6c7fcc9b96c6bbfa19121eceb178d22dc265bb9a702d8ceab71e4"
+  },
+  "old": "7450f311861139f418a50fd06a62f0dab7ad19bb8cda4a19b3cb13f4c8e68658",
+  "endpoint": "https://appassets.androidplatform.net/index.html",
+  "method": "Chromium SwiftShader on appassets HTTPS; B24 import and export via UI; real clock, touch and cold process restarts.",
+  "fixture": "One synthetic v2 import made from B24 default settings + F seam position. No injected local/session storage. No user save.",
+  "substitutes": "Chromium transport, file chooser, export sink, manifest metadata from SDK control. Not an Android upgrade, downgrade or field-physics claim.",
+  "phases": [
+    {
+      "phase": "B24-import",
+      "importSha256": "42caa11080ad479612f18c6eac4914afb2f99ee9a16dfecb0927d28271a51233",
+      "originalBackupSha256": "9516d0708ab4db6ebf60faf07fc8f57fdc38e98f31a9d9de2f4e050a725f474c",
+      "start": {
+        "region": "windstars.base.site.meadow",
+        "layer": "L0",
+        "xyz": [
+          239.99884033203125,
+          3.242988781139026,
+          16.99884033203125
+        ],
+        "yaw": 0
+      },
+      "restoreMm": 0.961,
+      "exportMm": 1.722,
+      "end": {
+        "region": "windstars.base.site.meadow",
+        "layer": "L0",
+        "xyz": [
+          239.99765014648438,
+          3.2426263848987915,
+          16.997650146484375
+        ],
+        "yaw": 0
+      },
+      "exportSha256": "0e7711b822f9a763cd76ba256dd1ec4172b311693d00c98714117ae8d63af21e",
+      "preImportBackupUnchanged": true,
+      "metadataGETs": 0,
+      "localResources": 0
+    },
+    {
+      "phase": "overlay-entry",
+      "start": {
+        "region": "windstars.base.site.meadow",
+        "layer": "L0",
+        "xyz": [
+          239.99693298339844,
+          3.2423708001819946,
+          16.996932983398438
+        ],
+        "yaw": 0
+      },
+      "restoreMm": 1.046,
+      "settings": "版本 0.4.0 · B25"
+    }
+  ],
+  "status": "HOLD",
+  "release": "HOLD",
+  "android": "NOT RUN",
+  "failure": "AssertionError [ERR_ASSERTION]: cross track drift relative to seed"
+}

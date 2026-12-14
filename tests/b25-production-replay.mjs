@@ -26,11 +26,15 @@ function compare(a,b) {
   for(const id of ["region","layer"])assert.equal(b.position[id],a.position[id],id);
   const offset = Math.hypot(...a.position.xyz.map((v,i)=>v-b.position.xyz[i]));
   assert(offset<.05,"restored foot error (m): "+offset);
+  assertProgress(a,b);
+  return speed(1000*offset);
+}
+
+export function assertProgress(a,b) {
   for (const id of ["saveSchemaVersion","worldId","prefs","unlocked","quests","stars","items","visits","enabled"]) {
     assert.deepEqual(b[id],a[id],id);
   }
   for (const id of ["seed","mode","hour","flow"])assert.equal(b.clock[id],a.clock[id],id);
-  return speed(1000*offset);
 }
 
 async function drag(p, dx, dy, until) {
@@ -101,6 +105,48 @@ async function measure(p) {
     colliders:+metrics[4],jsHeapBytes:val.jsHeapBytes,renderPixels:val.renderer};
 }
 
+// Use the same host transport for ordinary upgrade and boundary import tests.
+export async function nativeSession(profile,dir,metadata) {
+  const old=!metadata;
+  const ctx=await chromium.launchPersistentContext(profile,{
+    executablePath:process.env.CHROMIUM,viewport:{width:844,height:390},
+    isMobile:true,hasTouch:true,deviceScaleFactor:1,
+    args:["--no-sandbox","--use-angle=swiftshader","--enable-unsafe-swiftshader","--enable-precise-memory-info"]
+  });
+  try {
+    const faults=[],names=new Set();
+    let reads=0;
+    await ctx.route("**/*",async route=>{
+      const req=route.request(),url=new URL(req.url());
+      if(url.origin!==origin||req.method()!=="GET"||url.search||url.pathname.includes("..")){
+        faults.push("off-contract request");return route.abort();
+      }
+      if(url.pathname===endpoint && !old) {
+        ++reads;
+        return route.fulfill({json:metadata,headers:{"Cache-Control":"no-store"}});
+      }
+      const name=url.pathname.slice(1);
+      try {
+        const bytes=readFileSync(join(dir,name));
+        names.add(name);
+        return await route.fulfill({body:bytes,headers:{"Cache-Control":"no-store"},
+          contentType:mime[name.split(".").at(-1)]??"application/octet-stream"});
+      } catch {
+        faults.push("unexpected resource "+name);
+        return route.fulfill({status:404,body:"Missing"});
+      }
+    });
+    const p=ctx.pages()[0]??await ctx.newPage();
+    p.on("pageerror",e=>faults.push(e.message));
+    p.on("console",msg=>{ if(msg.type()==="error")faults.push(msg.text()); });
+    p.setDefaultTimeout(120000);
+    return {ctx,p,names,faults,metadataReads:()=>reads};
+  } catch (error) {
+    await ctx.close(); throw error;
+  }
+}
+export {read,frames,compare,drag,connectNative,saveViaUI,directExport,measure};
+
 export async function replay(oldDir, newDir, metadata, {variant="version-only", expectedLocal=[]}={}) {
   assert(variant==="version-only" ? expectedLocal.length===0 : expectedLocal.length===38);
   const profile=mkdtempSync(".studio-build/.b25-browser-");
@@ -113,38 +159,8 @@ export async function replay(oldDir, newDir, metadata, {variant="version-only", 
     for (const phase of ["B24",variant,variant+"-reopen"]) {
       const old=phase==="B24", fresh=phase===variant;
       const dir=old?oldDir:newDir;
-      const ctx=await chromium.launchPersistentContext(profile,{
-        executablePath:process.env.CHROMIUM,viewport:{width:844,height:390},
-        isMobile:true,hasTouch:true,deviceScaleFactor:1,
-        args:["--no-sandbox","--use-angle=swiftshader","--enable-unsafe-swiftshader","--enable-precise-memory-info"]
-      });
+      const {ctx,p,names,faults,metadataReads}=await nativeSession(profile,dir,old?null:metadata);
       try {
-        const faults=[],names=new Set();
-        let reads=0;
-        await ctx.route("**/*",async route=>{
-          const req=route.request(),url=new URL(req.url());
-          if(url.origin!==origin||req.method()!=="GET"||url.search||url.pathname.includes("..")){
-            faults.push("off-contract request");return route.abort();
-          }
-          if(url.pathname===endpoint && !old) {
-            ++reads;
-            return route.fulfill({json:metadata,headers:{"Cache-Control":"no-store"}});
-          }
-          const name=url.pathname.slice(1);
-          try {
-            const bytes=readFileSync(join(dir,name));
-            names.add(name);
-            return await route.fulfill({body:bytes,headers:{"Cache-Control":"no-store"},
-              contentType:mime[name.split(".").at(-1)]??"application/octet-stream"});
-          } catch {
-            faults.push("unexpected resource "+name);
-            return route.fulfill({status:404,body:"Missing"});
-          }
-        });
-        const p=ctx.pages()[0]??await ctx.newPage();
-        p.on("pageerror",e=>faults.push(e.message));
-        p.on("console",msg=>{ if(msg.type()==="error")faults.push(msg.text()); });
-        p.setDefaultTimeout(120000);
         const started=performance.now();
         await p.goto(receipt.url);
         await p.waitForFunction(()=>document.body.dataset.ready==="1"||
@@ -161,7 +177,7 @@ export async function replay(oldDir, newDir, metadata, {variant="version-only", 
         assert(state.ready==="1"&&!state.preview&&state.debug==="undefined"&&state.sessionSave===null&&!state.noGL,
           JSON.stringify({state,faults}));
         assert.equal(state.label,old?null:"");
-        assert.equal(reads,0);
+        assert.equal(metadataReads(),0);
         receipt.userAgent=state.graphics;
         const bootSave=await read(p);
         const row={phase,bootMs,restoreErrorMm:previous?compare(previous,bootSave):null};
@@ -236,8 +252,8 @@ export async function replay(oldDir, newDir, metadata, {variant="version-only", 
         row.region=previous.position.region;row.layer=previous.position.layer;
         row.persistedStarCount=previous.stars.length;
         row.exportedSha256=out.payloadSha256;
-        row.installMetadataGETs=reads;
-        assert.equal(reads,old?0:1);
+        row.installMetadataGETs=metadataReads();
+        assert.equal(metadataReads(),old?0:1);
         assert(names.has("liora.glb") && names.has("scenery.glb") && names.has("index.html"));
         const local=[...names].filter(x=>x.startsWith("v01f/")).sort();
         assert.deepEqual(local,old?[]:expectedLocal);
