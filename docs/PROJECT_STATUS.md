@@ -2,6 +2,11 @@
 
 ## 最新跨会话交接 · 2026-12-13（优先于下文历史）
 
+### B22 矿厅岩顶真支护，已私发 · 2026-12-14（UTC+8）
+折光大矿厅右侧顶梁通过三块按岩形拟合的垫木撑住洞顶、两根粗柱落石基；左侧装卸台不改。锁定 [409a05e 运行时](https://github.com/rrfdth2-sys/WindStars/commit/409a05ed1d5295533b821219c5df2109cbb62515) 和 [4b636ce 侧飞/验收记录](https://github.com/rrfdth2-sys/WindStars/commit/4b636ce108f1f8f1c4d8f3f10880e16dfe660dc3)。全新两路试走 3,723/9,156 步；梁下净开口 3.895 m，新增一个固定网格碰撞，飞行可撞梁并退离，保留旧落脚、地面向导、水域和 B19 触感。B19→B22 独立热更新与两次冷读在同一 Android 资产 origin 的 Chromium 重演通过，原档/通过路线/内容配置保留；非 Android 安装或真机测试。B22 13,528,520 B，正式包名 art.windstars.realm.release、vc22、同 B19 发布证书，SHA-256 `16186e9efc4a49c3e3473a98976c500ae94ba75df8c42044c4b5c08ac2b97809`；B20/21 不外发，下一版本至少 23。未合并主线；旧档迁移仅在已有 B19 正式线可按相同身份覆盖。
+G07 最终录像证据 [12 秒游戏加速预览回执](https://github.com/rrfdth2-sys/WindStars/blob/a6e7134eca872bd8e357a9abcea0a4e16df8a13b/checks/mountain-volume-lab/timelapse-receipt.json)，成片已私发。未施工正式山体。
+
+
 ### 山体施工前专项：隔离试验、四锚点及矿厅支护修正 · 2026-12-14（UTC+8）
 保留 C06/B19。G07 v2.3 36 套、22 节点、34 连接和四矿区接口的原件已归档；[正式施工门禁方案](https://github.com/rrfdth2-sys/WindStars/blob/174a38bac53ab9fcf266a31ee341d40f0c706e2a/docs/G07_MOUNTAIN_CONSTRUCTION_PLAN.md) 定案为仅做准备，不开工。隔离山体 5bacf6b 实际 WebGL/Rapier 6,591 步，L0/L−1/L−2 往返和五处恢复通过；室外实体台阶、真实贴壁悬挑、同一 XZ 叠洞及一处外侧横坡未验收。四锚点 941ece3 实走 3,822 步、100 点可站可恢复；西南点实际属折光大矿厅，东点距矿梯下站约 3.45m，两西接缝应保留双方旧存档 ID。M29 素材 f2d695e 正式仍为 83；取得合法枕木轨道候选，未准入。
 矿厅右侧候选 1aeffe5 的落地木柱已验证，但用户明确横梁应撑住上方岩体而不是只托住旧木架；该候选不发行。下一修正按岩顶→顶梁→粗柱→石基的真实可见承托链实施，左侧矿车台与右支护分别处理。B19 仍是已发送基线，B20/B21 为撤回的预留编号，不复用。正式山体、元素和雪山 DLC 未动。
