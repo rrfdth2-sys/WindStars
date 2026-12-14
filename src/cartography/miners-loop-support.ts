@@ -94,14 +94,14 @@ export function mountMinersLoopShoring(scene:T.Scene,shell:T.Mesh,phys:Physics,p
        wall.push(seat.at);
       }
       wall.push(q.at);
-      const reveal=density&&!ledge?(h<=0?.018:f.at[0]===-92&&side===1?-.067:-.037):exposed;
+      const reveal=density&&!ledge?(h<=0?(f.along==="x"?.032:.018):f.at[0]===-92&&side===1?-.067:-.037):exposed;
       const front=V(q.at).addScaledVector(wallDir,-reveal),back=V(q.at).addScaledVector(wallDir,embed);
       front.y=back.y=base+h;
       return (i===0?[front,back]:[back,front]).map(p=>p.toArray() as XYZ);
      });
     }
     const toe=strip(-.024,.30,.19,.025);
-    const footProbe=toe[0].map((x,i)=>i===1?base+(density?.40:.76):(x+toe[3][i])*.5) as XYZ;
+    const footProbe=toe[0].map((x,i)=>i===1?base+(density?(f.along==="x"?.28:.40):.76):(x+toe[3][i])*.5) as XYZ;
     const foot=hit(footProbe,wheelup.clone().negate(),1.08,n=>n.y>.90,"floor-toe");
     need(Math.abs(foot.at[1]-base)<.02,"toe-height");
     add([...toe,...strip(.34,.30,.19,.026)],0x695d63,1.2);
