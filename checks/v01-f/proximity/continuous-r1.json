@@ -1,0 +1,347 @@
+{
+  "schema": "windstars.v01-f.private-blackbox.1",
+  "lane": "continuous",
+  "browser": "158.0.8127.0",
+  "status": "HOLD",
+  "platform": "Chromium / SwiftShader mobile touch emulation, native RAF, not Android",
+  "viewport": {
+    "width": 844,
+    "height": 390
+  },
+  "entry": "https://appassets.androidplatform.net/index.html",
+  "payload": {
+    "files": 71,
+    "bytes": 19786921,
+    "sha256": "35526e15b6988bc9909eecd9dd70000a8b772c10759f853ce8dcef86de6f3ee8"
+  },
+  "control": {
+    "files": 33,
+    "bytes": 18760805,
+    "sha256": "333044b15029117fec69b6c70105e8c13a14bfa95bee08e2cbeb1707f6657bd8",
+    "apk": "7450f311861139f418a50fd06a62f0dab7ad19bb8cda4a19b3cb13f4c8e68658"
+  },
+  "fixture": "Isolated synthetic save v2, never session storage; no gameplay hooks",
+  "admission": "HOLD",
+  "signing": "NOT RUN",
+  "android": "NOT RUN",
+  "runs": [
+    {
+      "key": "f05-strip",
+      "position": {
+        "region": "windstars.base.site.meadow",
+        "layer": "L0",
+        "xyz": [
+          82,
+          -7.344865007201038,
+          -43
+        ],
+        "yaw": 0
+      },
+      "files": 63,
+      "privateFiles": 38,
+      "bytes": 19765360,
+      "errors": [],
+      "images": {},
+      "samples": [
+        {
+          "label": "ready",
+          "place": "风语草原",
+          "layer": "L0  ·  11 m",
+          "context": "",
+          "perf": "1.2 FPS  812.5 ms\n721 次绘制  1004555 三角面\n25 刚体  924 碰撞体\n100% 分辨率  183.1 MB JS",
+          "canvas": [
+            725,
+            335
+          ],
+          "memory": 194401043,
+          "t": 17946
+        },
+        {
+          "label": "before warm strip",
+          "place": "风语草原",
+          "layer": "L0  ·  11 m",
+          "context": "",
+          "perf": "9.2 FPS  108.8 ms\n715 次绘制  1003171 三角面\n25 刚体  924 碰撞体\n100% 分辨率  198.1 MB JS",
+          "canvas": [
+            725,
+            335
+          ],
+          "memory": 209365018,
+          "t": 21408
+        },
+        {
+          "label": "after warm strip",
+          "place": "风语草原",
+          "layer": "L0  ·  7 m",
+          "context": "",
+          "perf": "2.1 FPS  475.0 ms\n615 次绘制  1016972 三角面\n25 刚体  933 碰撞体\n100% 分辨率  120.4 MB JS",
+          "canvas": [
+            725,
+            335
+          ],
+          "memory": 126723669,
+          "t": 62160
+        }
+      ],
+      "boot": {
+        "ready": true,
+        "time": 17660,
+        "active": "https://appassets.androidplatform.net/index.html",
+        "noDebug": true,
+        "trialFree": true,
+        "webgl": true
+      },
+      "stages": [
+        {
+          "name": "prefetch strip",
+          "from": 16,
+          "to": 105,
+          "points": 1,
+          "updates": 27,
+          "xy": [
+            106.114,
+            72.001
+          ],
+          "endpointM": 0.114
+        }
+      ],
+      "mode": "native game time, radar draw observation + trusted CDP touch",
+      "hostStartLoad": [
+        3.46,
+        3.9,
+        8.74
+      ],
+      "inland": {
+        "region": "windstars.base.site.meadow",
+        "layer": "L0",
+        "xyz": [
+          82,
+          -7.331410213306775,
+          -43.000244140625
+        ],
+        "yaw": 0
+      },
+      "begin": [
+        715,
+        1003171,
+        25,
+        924
+      ],
+      "pending": null,
+      "warm": [
+        615,
+        1016972,
+        25,
+        933
+      ],
+      "trace": {
+        "file": "f05-strip-track.json",
+        "sha256": "228d01995534d8d0257467316b21a9ae78eec298893db9c349677aa45be0d6e1",
+        "bytes": 11585,
+        "body": {
+          "frames": 105,
+          "distance": 26.531,
+          "maxGapM": 0.462,
+          "wrongMode": 0,
+          "seam": [],
+          "moveWallMs": 44157.6,
+          "matchedStrip": {
+            "n": 54,
+            "p50": 386.15,
+            "p95": 864.6,
+            "max": 1085.6,
+            "over100Ms": 42
+          },
+          "aroundTransfer": null,
+          "resourceTiming": null,
+          "resourcesInMotion": 0,
+          "allIntervals": {
+            "n": 104,
+            "p50": 395.35,
+            "p95": 1085.6,
+            "max": 1261.2,
+            "over100Ms": 73
+          }
+        }
+      },
+      "hostEndLoad": [
+        6.42,
+        4.64,
+        8.76
+      ],
+      "final": {
+        "region": "windstars.base.site.meadow",
+        "layer": "L0",
+        "xyz": [
+          106.114013671875,
+          -10.92504481871449,
+          -42.99897003173828
+        ],
+        "yaw": 0
+      }
+    },
+    {
+      "key": "f06-without-break",
+      "position": {
+        "region": "windstars.base.site.meadow",
+        "layer": "L0",
+        "xyz": [
+          82,
+          -7.344865007201038,
+          -43
+        ],
+        "yaw": 0
+      },
+      "files": 63,
+      "privateFiles": 38,
+      "privateReads": 38,
+      "bytes": 19768225,
+      "errors": [],
+      "images": {},
+      "samples": [
+        {
+          "label": "ready",
+          "place": "风语草原",
+          "layer": "L0  ·  11 m",
+          "context": "",
+          "perf": "1.5 FPS  683.7 ms\n721 次绘制  1004555 三角面\n25 刚体  806 碰撞体\n100% 分辨率  153.1 MB JS",
+          "canvas": [
+            725,
+            335
+          ],
+          "memory": 163612092,
+          "t": 14500
+        },
+        {
+          "label": "before warm strip",
+          "place": "风语草原",
+          "layer": "L0  ·  11 m",
+          "context": "",
+          "perf": "13.2 FPS  75.9 ms\n715 次绘制  1003171 三角面\n25 刚体  806 碰撞体\n100% 分辨率  134.1 MB JS",
+          "canvas": [
+            725,
+            335
+          ],
+          "memory": 141417095,
+          "t": 16367
+        }
+      ],
+      "boot": {
+        "ready": true,
+        "time": 14133,
+        "active": "https://appassets.androidplatform.net/index.html",
+        "noDebug": true,
+        "trialFree": true,
+        "webgl": true
+      },
+      "cold": {
+        "files": 24,
+        "bytes": 18949436
+      },
+      "stages": [],
+      "mode": "native game time, radar draw observation + trusted CDP touch",
+      "hostStartLoad": [
+        6.36,
+        4.77,
+        8.69
+      ],
+      "inland": {
+        "region": "windstars.base.site.meadow",
+        "layer": "L0",
+        "xyz": [
+          82,
+          -7.331408305958142,
+          -43.00025177001953
+        ],
+        "yaw": 0
+      },
+      "begin": [
+        715,
+        1003171,
+        25,
+        806
+      ],
+      "pending": "prefetch strip",
+      "trace": {
+        "file": "f06-without-break-track.json",
+        "sha256": "5288dcb908a43b75147051a1e02e0353fd928375c077266a565d82df6d048af5",
+        "bytes": 9343
+      },
+      "hostEndLoad": [
+        7.62,
+        5.22,
+        8.72
+      ]
+    }
+  ],
+  "previous": {
+    "sha256": "1c01fa25581b085ee9084a058897e833a0dff2983677912c9c7759b506e044df",
+    "bytes": 19784056,
+    "files": 71
+  },
+  "route": {
+    "oldProfile": {
+      "start": [
+        82,
+        72
+      ],
+      "way": [
+        [
+          82,
+          72
+        ],
+        [
+          106,
+          72
+        ],
+        [
+          128,
+          81
+        ],
+        [
+          147,
+          95
+        ],
+        [
+          169,
+          103
+        ],
+        [
+          178,
+          105
+        ],
+        [
+          202,
+          105
+        ],
+        [
+          217,
+          112
+        ],
+        [
+          224,
+          119
+        ],
+        [
+          233,
+          121
+        ],
+        [
+          237,
+          131
+        ],
+        [
+          240,
+          132
+        ]
+      ],
+      "plotsSha": "668bf91d20cbac07bb8be8f83ac0a1e66d007adf24ed2c02a142b152d8b793fe",
+      "dryProbedSlope": 0.358516,
+      "purpose": "Isolated controls, no new road construction"
+    },
+    "source": "Exact district centre lines + already measured F04 entrance targets",
+    "oldControl": "F05 same early strip only; full F05 native continuous route NOT RUN",
+    "mode": "No direct go/warp or game write after legacy slot restore; headings with Canvas touch; 3 images maximum"
+  },
+  "failed": "AssertionError [ERR_ASSERTION]: Missed endpoint {\"tag\":\"prefetch strip\",\"index\":0,\"actual\":[106.83775329589844,72.00029754638672],\"error\":0.837753348738486,\"t\":83,\"target\":[106,72]}"
+}

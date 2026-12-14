@@ -6,6 +6,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { createHash } from "node:crypto";
 import { chromium } from "playwright";
+import { continuousWalk } from "./v01-f-production-route.mjs";
 const [id, lane, run] = process.argv.slice(2);
 assert(
   /^[a-z0-9][a-z0-9_-]{1,48}$/.test(id) &&
@@ -23,6 +24,7 @@ assert(
       "enter",
       "stone",
       "heldOpen",
+      "continuous",
       "cycling",
       "delayedFailure",
     ].includes(lane) &&
@@ -93,12 +95,13 @@ function verifiedB24() {
   };
 }
 const control =
-  lane === "paired" || lane === "stone"
+  lane === "paired" || lane === "stone" || lane === "continuous"
     ? verifiedB24()
     : lane === "distance"
       ? previousPayload()
       : undefined;
-const previous = lane === "stone" ? previousPayload() : undefined;
+const previous =
+  lane === "stone" || lane === "continuous" ? previousPayload() : undefined;
 const proof = path.join(root, lane + "-" + run);
 fs.mkdirSync(proof, { mode: 0o700 });
 const slot = "windstars.save.2",
@@ -230,7 +233,11 @@ const frames = (p, n = 6) =>
     n,
   );
 async function runAt(key, position, fn, opts = {}) {
-  const source = { ...unchanged, position };
+  const source = opts.resume ?? { ...unchanged, position };
+  if (opts.resume) {
+    assert.equal(lane, "continuous");
+    assert.deepEqual(stable(source), position);
+  }
   const files =
     opts.eager && previous
       ? previous.files
@@ -240,7 +247,7 @@ async function runAt(key, position, fn, opts = {}) {
   if (opts.sleeping) assert.equal(summary.residency, "near-1");
   if (opts.b24)
     assert(
-      (lane === "paired" || lane === "stone") &&
+      (lane === "paired" || lane === "stone" || lane === "continuous") &&
         key === "b24-control" &&
         position.region === legacy,
     );
@@ -958,6 +965,27 @@ try {
     enter,
     stone,
     heldOpen,
+    continuous: () =>
+      continuousWalk({
+        summary,
+        previous,
+        control,
+        report,
+        save,
+        runAt,
+        readSlot,
+        startStable,
+        count,
+        where,
+        read,
+        route,
+        layout,
+        root,
+        proof,
+        legacy,
+        district,
+        frames,
+      }),
     cycling,
     delayedFailure,
   }[lane]();

@@ -1,0 +1,59 @@
+{
+  "schema": "windstars.f06-native-strip-comparison.1",
+  "web": {
+    "files": 71,
+    "bytes": 19786921,
+    "sha256": "35526e15b6988bc9909eecd9dd70000a8b772c10759f853ce8dcef86de6f3ee8"
+  },
+  "timing": "Actual radar intervals from moving x83–105, |z−72|<0.4m. Software renderer. Passive draw translation and resource timing. Android NOT RUN.",
+  "scope": "HOLD continuous route; cold legacy replay and every village leg NOT RUN",
+  "control": {
+    "sha256": "1c01fa25581b085ee9084a058897e833a0dff2983677912c9c7759b506e044df",
+    "bytes": 19784056,
+    "files": 71
+  },
+  "rowSha": "171bb74b58296adda7aa6090390561c8355b83a96f006f1d616b1384ea798e9e",
+  "cases": [
+    {
+      "id": "f05-strip",
+      "coldReadyMs": 17660,
+      "frames": 105,
+      "poseLast": [
+        106.114,
+        72.001
+      ],
+      "movingStripN": 54,
+      "p50Ms": 386.15,
+      "p95Ms": 864.6,
+      "maxMs": 1085.6,
+      "allPrivateRequests": 38,
+      "privateAfterCold": 0,
+      "maxStepXZ": 0.462152
+    },
+    {
+      "id": "f06-without-break",
+      "coldReadyMs": 14133,
+      "frames": 83,
+      "poseLast": [
+        106.8378,
+        72.0003
+      ],
+      "movingStripN": 51,
+      "p50Ms": 414.6,
+      "p95Ms": 832.4,
+      "maxMs": 952.7,
+      "allPrivateRequests": 38,
+      "privateAfterCold": 38,
+      "maxStepXZ": 0.462145,
+      "requestWindow": {
+        "fromMs": 24002.6,
+        "durationMs": 167.5,
+        "bracketingFrameMs": 537.7,
+        "bracketingX": [
+          88.239,
+          88.701
+        ]
+      }
+    }
+  ]
+}
