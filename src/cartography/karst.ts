@@ -2,9 +2,9 @@
 // Same shell triangles go to the renderer and Rapier. Authoring can use this
 // module headlessly; no Three.js, DOM, collision world or timers here.
 import { cellAt } from "./cells";
-import { insideWestSeat,splitWestSeat } from "./straight-roof-seat";
+import { insideWestSeat,splitWestSeat,westStraightSeat,densityStraightSeat } from "./straight-roof-seat";
 import { fitMine } from "./mine-kit";
-import { footprintAt, walkingBand, isWestRaisedHeaderRecord } from "./geology";
+import { footprintAt, walkingBand, isWestRaisedHeaderRecord,isStraightDensityV1 } from "./geology";
 import { wallMount } from "./wall-mount";
 import type { Bed, Study } from "./geology";
 import type { Feature } from "./layout";
@@ -351,8 +351,12 @@ export function shapeRock(plan: Study, models: Feature[] = []) {
     stats.maxSpan = max(stats.maxSpan, ...heights);
     patch(bottom, bed, 0, 1.07);
     const quad=[top[3],top[2],top[1],top[0]];
-    const rect=preserveLegacy&&c.id==="miners-loop"&&plan.fittings?.some(isWestRaisedHeaderRecord);
-    const split=rect?splitWestSeat(quad):null;
+    let seats=[] as (typeof densityStraightSeat)[];
+    if(preserveLegacy&&c.id==="miners-loop"){
+     if(plan.fittings?.some(isWestRaisedHeaderRecord))seats.push(westStraightSeat);
+     if(plan.fittings?.some(isStraightDensityV1))seats.push(densityStraightSeat);
+    }
+    const split=seats.map(s=>splitWestSeat(quad,s)).find(v=>v!==null);
     if(split)for(const tri of split){
       const i=pos.length/3;tri.forEach(q=>vertex(q,bed,2,.9));indices.push(i,i+1,i+2);
     }else patch(quad,bed,2,.9);
@@ -368,7 +372,7 @@ export function shapeRock(plan: Study, models: Feature[] = []) {
       return top;
     // The 1→3 diagonal is also the GPU/Rapier diagonal. Place the root on it.
     const core = top[1].map((q, i) => (q + top[3][i]) * 0.5);
-    if(rect&&insideWestSeat(core[0],core[2],.40))return top;
+    if(seats.some(s=>insideWestSeat(core[0],core[2],.40,s)))return top;
     const len = min(
       core[1] - f - 2.85,
       (0.47 + 1.68 * karst) *
@@ -680,6 +684,7 @@ export function shapeRock(plan: Study, models: Feature[] = []) {
   function finish() {
     if (preserveLegacy) for (const f of models) shelf(f);
     for (const f of plan.fittings ?? []) {
+      if(isStraightDensityV1(f))continue;
       const c = cellAt(...f.at)!,
         bed = own(c)!;
       fitMine(f, c.floor(...f.at), bed, {
