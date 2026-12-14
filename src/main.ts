@@ -681,7 +681,7 @@ async function boot() {
       game.press(code === "attack" ? "down" : code);
     };
     if (code === "attack") {
-      b.title = "轻点挥剑 · 长按至充能后松开 · 下落时轻点";
+      b.title = "轻点挥剑 · 长按至充能后松开 · 飞行、滑翔或下落时轻点";
       b.onpointerup = () => game.press("up");
       b.onpointercancel = () => game.press("attackCancel");
       b.onlostpointercapture = () => {

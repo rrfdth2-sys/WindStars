@@ -1,3 +1,5 @@
+import { cellAt } from "../cartography/cells";
+import type { Plant } from "../cartography/water/habitat";
 import * as T from "three";
 import type { Physics } from "../physics";
 import { stock } from "../cartography/water/habitat";
@@ -191,6 +193,28 @@ function material(type: "fin" | "wing" | "frond", glow = false) {
   };
   return mat;
 }
+// Small rooted colonies in the protected edge band of the north run. Use
+// sampled old bed and actual collision clearance, not assumed tank heights.
+function echoFringe(phys:Physics):Plant[] {
+  const sites=[[-77.35,-176.62],[-75.76,-173.41],[-73.92,-176.56],[-71.50,-173.42]];
+  const seeds=sites.flatMap(([x,z],i)=>[[x,z,i],[x+.29,z+(i%2?-.08:.08),i]]);
+  const out:Plant[]=[];
+  for(const [x,z,i] of seeds) {
+    if(cellAt(x,z)?.id!=="echo-run"||[-.93,.93].every(p=>cellAt(x,z+p)?.id==="echo-run"))continue;
+    const b=waters.plan.bodies.find(q=>q.id==="echo-run");
+    if(!b)continue;
+    const col=waters.sample({x,y:b.points[0][1]-.05,z});
+    if(!col||col.body!==b)continue;
+    const y=col.bedY+.43, hit=phys.ray(new V(x,y,z),new V(0,-1,0),.77);
+    const bed=y-hit;
+    if(hit<.10||hit>=.77||Math.abs(bed-col.bedY)>.12)continue;
+    const root=waters.sample({x,y:bed+.14,z});
+    if(!root||root.body!==b||!phys.clearForFish(new V(x,bed+.37,z)))continue;
+    out.push({at:[x,bed-.028,z],height:.37+.14*(i%3),angle:.45+i*1.72,
+      lean:[root.current.x,root.current.z],alga:true});
+  }
+  return out;
+}
 export function reef(scene: T.Scene, phys: Physics, library: T.Object3D) {
   const stones = stoneBatch(library, scene, phys, rockIds[1]);
   const moon = waters.plan.bodies.find((b) => b.id === "moon-lake")!;
@@ -213,7 +237,8 @@ export function reef(scene: T.Scene, phys: Physics, library: T.Object3D) {
   const shoals = (waters.plan.habitats ?? []).map((h) => {
     const site = stock(waters, h),
       boids = school(site, phys);
-    const plants = site.plants,
+    const echo=h.body==="echo-run"&&h.id==="east-colony";
+    const plants = echo?echoFringe(phys):site.plants,
       geo = fronds.clone();
     const vectors = new T.InstancedBufferAttribute(
       new Float32Array(plants.length * 2),
@@ -222,12 +247,13 @@ export function reef(scene: T.Scene, phys: Physics, library: T.Object3D) {
     geo.setAttribute("flowLean", vectors);
     const mesh = new T.InstancedMesh(
       geo,
-      site.luminous ? glow : sward,
+      site.luminous&&!echo ? glow : sward,
       plants.length,
     );
     mesh.name = "s4/kelp/" + h.id;
+    if(echo)mesh.userData.echoFringe=plants;
     plants.forEach((a, i) => {
-      const w = a.alga ? 0.91 : 1.04;
+      const w = echo ? .58 : a.alga ? 0.91 : 1.04;
       prop.position.set(...a.at);
       prop.rotation.set(0, a.angle, 0);
       prop.scale.set(w, a.height, w);
@@ -236,7 +262,7 @@ export function reef(scene: T.Scene, phys: Physics, library: T.Object3D) {
       mesh.setColorAt(
         i,
         new T.Color(
-          site.luminous
+          echo? (i%3===0?0x88a974:0x72998d):site.luminous
             ? i % 3
               ? 0x74ebff
               : 0xbe9def
@@ -253,7 +279,7 @@ export function reef(scene: T.Scene, phys: Physics, library: T.Object3D) {
     mesh.receiveShadow = true;
     mesh.visible = false;
     scene.add(mesh);
-    return { site, boids, mesh };
+    return { site, boids, mesh,renderPlantCount:plants.length };
   });
   const fishCount = shoals.reduce((n, x) => n + x.boids.fish.length, 0);
   const fish = new T.InstancedMesh(
@@ -292,14 +318,14 @@ export function reef(scene: T.Scene, phys: Physics, library: T.Object3D) {
       stats.plants =
       stats.avoidance =
         0;
-    for (const { site, boids, mesh } of shoals) {
+    for (const { site,boids, mesh,renderPlantCount } of shoals) {
       const d = eye.distanceTo(boids.center);
       stats.avoidance += boids.deflections;
       mesh.visible = d < [21, 36, 48, 54][q];
       if (!mesh.visible) continue;
       stats.active++;
       mesh.count = Math.ceil(
-        site.plants.length * (d > 21 ? 0.29 : q === 0 ? 0.53 : 1),
+        renderPlantCount * (d > 21 ? 0.29 : q === 0 ? 0.53 : 1),
       );
       stats.plants += mesh.count;
       for (let i = 0; i < boids.moving; i++) {

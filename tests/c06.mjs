@@ -139,17 +139,34 @@ await withBrowser(async (page) => {
     await check(phases.join()==="plungePrep,plunge,plungeLand"&&strikes.join()==="plungeLand"&& !g.air&&tipBelow<-.25&&speed>12,
       "descending tap, visible sword below grip, real capsule floor and one recovery strike",{phases,strikes,tipBelow,speed});
     reset();
-    g.warp(120,108,22,0);g.press("R");run(42);tap();run(45);
-    await check(g.fly&&g.anim==="flight"&&g.hold<0&&!g.queue.length,"flight rejects sword without resetting traversal");
+    phys.box(80,109.5,22,14,1,14); g.warp(80,124,22,0);g.cd.R=0;g.press("R");run(10);
+    await check(g.fly&&g.anim==="flight","powered flight fixture is active before input");
+    g.press("down");
+    await check(!g.fly&&!g.glide&&g.action==="plunge"&&g.v.y<=-15.5&&g.hold<0&&!g.queue.length,
+      "flight press immediately exits flight and starts the shared sword plunge");
+    g.press("up");run(95);
+    await check(strikes.filter(x=>x==="plungeLand").length===2&&!g.air,
+      "airborne wings use the same single landing resolution as a jumping plunge");
     reset();g.climb=true;tap();
     await check(g.queue.length===0&&g.hold<0,"wall climb gate rejects a sword tap");
+    g.fly=g.air=true;tap();
+    await check(g.fly&&g.action!=="plunge","climbing conflict prevents wing plunge");
     reset();g.swim=true;tap();
     await check(g.queue.length===0&&g.hold<0,"swim gate rejects a sword tap");
+    g.fly=g.air=true;tap();
+    await check(g.fly&&g.action!=="plunge","swimming conflict prevents wing plunge");
     reset();
     phys.carriers.push({aboard:()=>true,supported:()=>false});
     tap();
     await check(g.queue.length===0&&g.hold<0,"carrier occupancy rejects sword without touching support");
+    g.fly=g.air=true;tap();
+    await check(g.fly&&g.action!=="plunge","occupied carrier prevents wing plunge");
     phys.carriers.pop();
+    phys.carriers.push({aboard:()=>false,supported:()=>true});
+    tap();
+    await check(g.fly&&g.action!=="plunge","supporting carrier prevents wing plunge");
+    phys.carriers.pop();
+    reset();
     reset();
     const foe=g.foes[0];
     foe.root.position.set(0,161,19.9);
