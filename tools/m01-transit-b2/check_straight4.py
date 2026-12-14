@@ -19,13 +19,13 @@ cfg=(args.original/'config/transit_params.json').read_bytes()
 assert sha(src)=='6837ca039c0b7c625730a95403cb0a0cc1c31ff7afe2ff2b01d2bb02d13004de'
 assert sha(cfg)=='58f3ba6ddd1446567a6bf85f2d404d9ff8353f5dc422c9f434aca5bf0419c960'
 fragment=args.patch_fragment.read_bytes()
-assert sha(fragment)=='959ed4938437189f3079b73d03aab585a9166b23f3904640e10c03b5b8851f15'
+assert sha(fragment)=='f0147ea3680acff106781eecc9e87433891ef9d75fefc7f03d9a963701b0d9ef'
 needle=b'    col_nodes = [{"name": "track_collision", "translation": [0, 0, 0], "mesh": col}]\n'
 assert needle in src
-def build(script, length):
+def build(script, length, opt=False):
     ns={'__name__':'b2_review_no_main'}
     exec(compile(script,'original_author_generator','exec'),ns)
-    nodes, col, _, _ = ns['build_straight_track'](length,json.loads(cfg))
+    nodes, col, _, _ = ns['build_straight_track'](length,json.loads(cfg),**({'lab_split_collision':True} if opt else {}))
     def output(n, name):
         glb=Out()
         ns['export_glb_and_obj'](glb,Out(),n,extras={'asset_id':name})
@@ -37,8 +37,11 @@ original=build(src,4)
 stored=((args.original/'assets/glb/track/rail_straight_4m.glb').read_bytes(),
         (args.original/'assets/glb/collision/rail_straight_4m_col.glb').read_bytes())
 assert original==stored, 'original regeneration differs'
-updated=src.replace(needle,fragment,1)
-visual,col=build(updated,4)
+signature=b'def build_straight_track(length_m, params, support_mode="ground"):'
+assert src.count(signature)==1
+updated=src.replace(signature,signature[:-2]+b', *, lab_split_collision=False):',1).replace(needle,fragment,1)
+visual,col=build(updated,4,True)
+assert build(updated,4)==original, 'default 4m must not affect downstream brake/station consumers'
 assert visual==stored[0]
 assert build(src,2)==build(updated,2) and build(src,8)==build(updated,8)
 
