@@ -125,7 +125,7 @@ await withBrowser(async page=>{
      rejected=await page.evaluate(({slot,backupKey})=>{
        const {p,world,book}=debug;
        return {p:p.toArray(),layer:world.layer(p),dry:world.isDryVolumeWorldLab(p),
-         raw:sessionStorage.getItem(slot),backup:sessionStorage.getItem(backupKey),record:book.data.position,toast:document.querySelector("#toast")?.textContent};
+         raw:sessionStorage.getItem(slot),backup:sessionStorage.getItem(backupKey),record:book.data.position,safeRestored:world.restore(book.data.position)?.toArray()??null,toast:document.querySelector("#toast")?.textContent};
      },{slot:slots.own,backupKey:injected.backupKey});
      console.log(JSON.stringify({failureControl:{injected:injected.invalid,loaded:rejected.record,position:rejected.p,layer:rejected.layer,notice:rejected.toast,backupIntact:rejected.backup===injected.before}}));
      assert.equal(rejected.layer,"L0");assert(!rejected.dry);
@@ -136,7 +136,7 @@ await withBrowser(async page=>{
      const safe=JSON.parse(rejected.raw),bad=JSON.parse(injected.raw);
      assert.deepEqual(safe.position,rejected.record);
      assert.equal(safe.position.layer,"L0");assert.notEqual(safe.position.region,injected.invalid.region);
-     assert(Math.hypot(...safe.position.xyz.map((v,i)=>v-rejected.p[i]))<.12);
+     assert(rejected.safeRestored&&Math.hypot(...rejected.safeRestored.map((v,i)=>v-rejected.p[i]))<.12);
      for(const field of ["unlocked","stars","quests","visits","items","enabled"])
        assert.deepEqual(safe[field],bad[field]);
      assert(rejected.toast?.includes("存档位置不可用"));
