@@ -2,6 +2,9 @@
 
 ## 最新跨会话交接 · 2026-12-13（优先于下文历史）
 
+### 持续接续：原生隔离楼层回读通过，另两线保持拒绝门禁 · 2026-12-14（UTC+8）
+P3 [82dd02a 精确宿主回执](https://github.com/rrfdth2-sys/WindStars/blob/82dd02ae12af646e3fb505fccc94eecdab6d7ffa/checks/mountain-volume-lab/native-world-cold-restore-a78776c.json)（运行源 a78776c、TypeScript 通过）：同 XZ 真正走原生 WorldCore 和既有 SaveBook，L−1/L−2 分别保存、解码、两次冷启动落回原层。错误层、隔岩和两处未登记深位拒绝/复位，旧地表档和普通试走档保护值未改。默认关闭的新能力仅限隔离测试；下一批已启动通用测试数据合同、第二套合法样板与失败负控。P2 [b2a45bb 两方向坡地实测](https://github.com/rrfdth2-sys/WindStars/blob/b2a45bb919a943e216c512d8f9e6b96c880411e7/checks/e10b/bridging/grounded-qa-two-bearing-no-fit-c1a4de5.json) 每方向扫描 2,760 个位置，均无合格预筛；8 个 Rapier 近似站点亦因坡度、填高或穿地等失败。无实体安装或普遍地形结论；下一批改按实测梯度定向和检验进近长度，不盲扩网格、不降低标准。P4 继续 HOLD 在 7a3a99b，待多洞区间与连续地板真实门禁后再试；P1 隔离生产入口完成，真机需另外验收。主线、正式山体与 B22 不动。
+
 ### 接续首批：P1 已验，P2 换向复查，P3 继续双层回读 · 2026-12-14（UTC+8）
 P1 [2142576 生产资源入口验收](https://github.com/rrfdth2-sys/WindStars/blob/2142576754003ea47c76735ac68ed9f2026e1978/checks/prism-bay/production-origin.json) 通过：真实 Chromium Android 资源入口读回合成旧档（约 4.6cm 落稳偏差），网页默认出生不变，触屏发一条触感消息、关闭后不发，未做真机性能或升级。无新运行时改动。P2 [08749fe 第一实坡拒绝证据](https://github.com/rrfdth2-sys/WindStars/blob/08749fe35ece5c56c0abb1169cefb8d01ef01319/checks/e10b/bridging/grounded-qa-no-fit-bd04b66.json)：固定朝向范围内没有一个站点通过保守地形预筛（0 候选，未进入实体射线或安装），不等于所有实坡不可用。接续记录拒绝类别并按实测地形有限换向搜索，不降门槛。P3 `b3177a9` 的上层实际回读测试通过，进下层后通用深度护栏把角色送回地表，依法拒绝；`a78776c` 隔离修复仅识别精准实验岩腔，正式地图回退逻辑保持，正在跑完整双层与洞外回退用例。P4 实体 HOLD 留在 7a3a99b，等待相关能力解锁。
 
