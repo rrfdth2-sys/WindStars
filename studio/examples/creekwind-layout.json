@@ -1,0 +1,86 @@
+{
+  "schema": "windstars.forge.exterior-layout.1",
+  "district": "creekwind",
+  "units": "m",
+  "maxGrade": 0.22,
+  "maxCrossGrade": 0.2,
+  "plantTriangles": 73500,
+  "sourceBytes": 24000000,
+  "ways": [
+    {"id":"cw-main","title":"溪风村口土路","role":"access","width":2.4,"xz":[[251,132],[265,132],[282,126],[296,113],[307,102],[315,94]]},
+    {"id":"cw-ring","title":"井场环径","role":"loop","width":1.85,"xz":[[315,94],[321,88],[332,86],[342,91],[346,101],[340,111],[325,114],[318,106],[315,94]]},
+    {"id":"cw-west","title":"溪崖观景径","role":"lookout","width":1.45,"xz":[[296,113],[298,105],[300,96],[298,87],[301,78],[301,71]]},
+    {"id":"cw-east","title":"上溪渡口小道","role":"bank","width":1.6,"xz":[[332,86],[336,84],[339,84],[342,85],[344,85]]}
+  ],
+  "patches": [
+    {"id":"cw-conifers","kind":"alpine","center":[280,100],"radius":11,"models":["Pine_2"],"count":4,"spacing":5,"grade":0.37,"scale":[0.82,1.07],"margin":1.5,"habitat":"dry-slope"},
+    {"id":"cw-copse","kind":"forest","center":[311,79],"radius":6,"models":["CommonTree_1"],"count":4,"spacing":4.8,"grade":0.17,"scale":[0.78,1.04],"margin":1.5,"habitat":"grove"},
+    {"id":"cw-fern","kind":"grassland","center":[307,68],"radius":5.4,"models":["Fern_1"],"count":12,"spacing":1.3,"grade":0.26,"scale":[0.42,0.68],"margin":0.9,"habitat":"brook-shoulder"},
+    {"id":"cw-bloom","kind":"flowers","center":[294,118],"radius":5.5,"models":["Bush_Common_Flowers","Flower_3_Group"],"count":12,"spacing":1.8,"grade":0.21,"scale":[0.47,0.72],"margin":0.8,"habitat":"sun-meadow"}
+  ],
+  "landing": [344,85],
+  "plots": [
+    {"id":"cw-home","model":"cottage_single","center":[306,93],"yaw":-79},
+    {"id":"cw-loft","model":"cottage_loft","center":[326,107],"yaw":-84},
+    {"id":"cw-store","model":"timber_barn","center":[349,90],"yaw":-58},
+    {"id":"cw-shop","model":"village_shop","center":[323,80],"yaw":45},
+    {"id":"cw-inn","model":"waystation","center":[331,121],"yaw":-158}
+  ],
+  "envelopes": {
+  "cottage_single": {
+    "width": 6,
+    "depth": 5,
+    "bottom": -0.5696,
+    "floor": 0.35,
+    "doorX": 0,
+    "stepWidth": 1.41,
+    "visibleX": 3.393,
+    "visibleZ": 3.127
+  },
+  "cottage_loft": {
+    "width": 6.4,
+    "depth": 5.4,
+    "bottom": -0.8227,
+    "floor": 0.4,
+    "doorX": -0.96,
+    "stepWidth": 1.41,
+    "visibleX": 3.605,
+    "visibleZ": 3.327
+  },
+  "timber_barn": {
+    "width": 5.6,
+    "depth": 4.6,
+    "bottom": -0.15,
+    "floor": 0.3,
+    "doorX": 0,
+    "stepWidth": 2.11,
+    "visibleX": 3.181,
+    "visibleZ": 2.927
+  },
+  "village_shop": {
+    "width": 6.2,
+    "depth": 5,
+    "bottom": -0.15,
+    "floor": 0.32,
+    "doorX": -1.364,
+    "stepWidth": 1.46,
+    "visibleX": 3.568,
+    "visibleZ": 3.243
+  },
+  "waystation": {
+    "width": 7.4,
+    "depth": 5.4,
+    "bottom": -0.15,
+    "floor": 0.38,
+    "doorX": 0,
+    "stepWidth": 1.61,
+    "visibleX": 4.218,
+    "visibleZ": 3.61
+  }
+},
+  "measurement": "V01-B / Gemini S101 envelope audit; siting constraints only. No structures deployed.",
+  "reserves": [
+    {"id":"cw-common","role":"gathering","center":[331,97],"radius":4},
+    {"id":"cw-crop","role":"field","center":[310,115],"radius":3.6}
+  ]
+}

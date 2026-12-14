@@ -1,0 +1,412 @@
+{
+  "scope": "V01-E 1 · measured L0 proposal only; no buildings, bridge, mill, published world or water written",
+  "coordinates": "absolute m, X east +Z south, Y up; rotations in degrees +Z toward +X",
+  "source": {
+    "b24": "9f32f9c7f71ad661cac8a64403fdf3426cf46636",
+    "a": "04bf5f0ad0c2c0f8a25b253f3e284dd22ec0c5a0",
+    "districtBare": "c747aec5fa5d5047bc411b9e68bf86057fa88ca18647a5afe61301dd869cefa8",
+    "fieldSha": "f82b1085b49becb3b3f901b263b0a798bd14a86efbb228cd08143a3bbafaebf2",
+    "recipeHash": "b8e0eecd3dd66853dbcc8f8a94232b3542aa05add6fce98a04fe9a14070db797",
+    "compiledLayout": "6231fd76c415ff59c327266967f467e40633facd8cf1a49f6d7bc6236b7ec724"
+  },
+  "gates": {
+    "profile": "PASS",
+    "sameSeed": "PASS",
+    "unchangedFieldStartRing": "PASS",
+    "sameProjectCacheHit": "PASS",
+    "realHost": "separate tests/v01-e-walk.mjs",
+    "bridge": "HOLD",
+    "water": "NOT RUN",
+    "buildingAdmission": "NOT RUN",
+    "android": "NOT RUN",
+    "tokenCost": "UNKNOWN"
+  },
+  "measured": {
+    "node": "v24.24.0",
+    "layoutMs": 217.15,
+    "scope": "process.hrtime-based performance.now around previewExterior; A bare field already compiled, no I/O",
+    "configuredSites": 5,
+    "screeningPosts": 3287,
+    "sourceRecipeBytes": 3197
+  },
+  "ways": [
+    {
+      "id": "cw-main",
+      "n": 124,
+      "planM": 78.183,
+      "traceM": 78.542,
+      "maxGrade": 0.201,
+      "maxCrossGrade": 0.179,
+      "maxDrapeBiasM": 0.034,
+      "bankSetbackM": 28.463,
+      "anchors": [
+        [
+          251,
+          23.865,
+          132,
+          "L0"
+        ],
+        [
+          315,
+          19.142,
+          94,
+          "L0"
+        ]
+      ]
+    },
+    {
+      "id": "cw-ring",
+      "n": 147,
+      "planM": 93.276,
+      "traceM": 93.485,
+      "maxGrade": 0.107,
+      "maxCrossGrade": 0.08,
+      "maxDrapeBiasM": 0.009,
+      "bankSetbackM": 12.303,
+      "anchors": [
+        [
+          315,
+          19.142,
+          94,
+          "L0"
+        ],
+        [
+          315,
+          19.142,
+          94,
+          "L0"
+        ]
+      ]
+    },
+    {
+      "id": "cw-west",
+      "n": 70,
+      "planM": 43.312,
+      "traceM": 43.369,
+      "maxGrade": 0.097,
+      "maxCrossGrade": 0.166,
+      "maxDrapeBiasM": 0.009,
+      "bankSetbackM": 13.553,
+      "anchors": [
+        [
+          296,
+          20.679,
+          113,
+          "L0"
+        ],
+        [
+          301,
+          19.4,
+          71,
+          "L0"
+        ]
+      ]
+    },
+    {
+      "id": "cw-east",
+      "n": 22,
+      "planM": 12.682,
+      "traceM": 12.718,
+      "maxGrade": 0.088,
+      "maxCrossGrade": 0.08,
+      "maxDrapeBiasM": 0.045,
+      "bankSetbackM": 7.079,
+      "anchors": [
+        [
+          332,
+          19.428,
+          86,
+          "L0"
+        ],
+        [
+          344,
+          18.488,
+          85,
+          "L0"
+        ]
+      ]
+    }
+  ],
+  "plots": [
+    {
+      "id": "cw-home",
+      "model": "cottage_single",
+      "x": 306,
+      "anchorY": 18.916,
+      "z": 93,
+      "yaw": -79,
+      "samples": 600,
+      "reliefM": 0.16,
+      "riseM": [
+        0.022,
+        0.042
+      ],
+      "frontClearM": 2.464,
+      "to": "cw-west",
+      "approachXZ": [
+        302.908,
+        93.601
+      ],
+      "laneXZ": [
+        299.78,
+        94.221
+      ],
+      "bankSetbackM": 31.691,
+      "headroomToUpperM": 0.278
+    },
+    {
+      "id": "cw-loft",
+      "model": "cottage_loft",
+      "x": 326,
+      "anchorY": 17.745,
+      "z": 107,
+      "yaw": -84,
+      "samples": 700,
+      "reliefM": 0.685,
+      "riseM": [
+        0.035,
+        0.15
+      ],
+      "frontClearM": 2.98,
+      "to": "cw-ring",
+      "approachXZ": [
+        322.568,
+        106.395
+      ],
+      "laneXZ": [
+        319.101,
+        108.193
+      ],
+      "bankSetbackM": 35.584,
+      "headroomToUpperM": 0.17
+    },
+    {
+      "id": "cw-store",
+      "model": "timber_barn",
+      "x": 349,
+      "anchorY": 17.966,
+      "z": 90,
+      "yaw": -58,
+      "samples": 565,
+      "reliefM": 0.327,
+      "riseM": [
+        0.037,
+        0.156
+      ],
+      "frontClearM": 2.327,
+      "to": "cw-ring",
+      "approachXZ": [
+        346.498,
+        91.563
+      ],
+      "laneXZ": [
+        343.743,
+        93.291
+      ],
+      "bankSetbackM": 9.92,
+      "headroomToUpperM": 0.08
+    },
+    {
+      "id": "cw-shop",
+      "model": "village_shop",
+      "x": 323,
+      "anchorY": 20.081,
+      "z": 80,
+      "yaw": 45,
+      "samples": 622,
+      "reliefM": 0.388,
+      "riseM": [
+        0.172,
+        0.185
+      ],
+      "frontClearM": 2.559,
+      "to": "cw-ring",
+      "approachXZ": [
+        324.263,
+        83.192
+      ],
+      "laneXZ": [
+        325.083,
+        86.578
+      ],
+      "bankSetbackM": 12.832,
+      "headroomToUpperM": 0.04
+    },
+    {
+      "id": "cw-inn",
+      "model": "waystation",
+      "x": 331,
+      "anchorY": 16.844,
+      "z": 121,
+      "yaw": -158,
+      "samples": 800,
+      "reliefM": 0.401,
+      "riseM": [
+        0.102,
+        0.153
+      ],
+      "frontClearM": 2.877,
+      "to": "cw-ring",
+      "approachXZ": [
+        329.745,
+        117.894
+      ],
+      "laneXZ": [
+        329.372,
+        114.11
+      ],
+      "bankSetbackM": 45.726,
+      "headroomToUpperM": 0.086
+    }
+  ],
+  "patches": [
+    {
+      "id": "cw-conifers",
+      "requested": 4,
+      "n": 4,
+      "minBankM": 42.088,
+      "maxSlope": 0.366,
+      "maxRootAnchorMm": 0.433
+    },
+    {
+      "id": "cw-copse",
+      "requested": 4,
+      "n": 4,
+      "minBankM": 14.556,
+      "maxSlope": 0.114,
+      "maxRootAnchorMm": 0.496
+    },
+    {
+      "id": "cw-fern",
+      "requested": 12,
+      "n": 10,
+      "minBankM": 10.393,
+      "maxSlope": 0.233,
+      "maxRootAnchorMm": 0.388
+    },
+    {
+      "id": "cw-bloom",
+      "requested": 12,
+      "n": 10,
+      "minBankM": 56.598,
+      "maxSlope": 0.173,
+      "maxRootAnchorMm": 0.468
+    }
+  ],
+  "findings": [
+    {
+      "level": "warning",
+      "item": "cw-fern",
+      "code": "DENSITY",
+      "msg": "预算/坡度/净空限制：10 / 12，未强行补满",
+      "at": [
+        307,
+        18.824,
+        68,
+        "L0"
+      ]
+    },
+    {
+      "level": "warning",
+      "item": "cw-bloom",
+      "code": "DENSITY",
+      "msg": "预算/坡度/净空限制：10 / 12，未强行补满",
+      "at": [
+        294,
+        20.75,
+        118,
+        "L0"
+      ]
+    },
+    {
+      "code": "RAPIER_REQUIRED",
+      "item": "creekwind",
+      "msg": "地表按同一米格生成，仍须在游戏检查碰撞、交界与旧存档",
+      "at": [
+        252,
+        24.011,
+        132,
+        "L0"
+      ],
+      "level": "warning"
+    }
+  ],
+  "negative": [
+    "masked notch",
+    "old scatter bleed",
+    "open loop",
+    "orphan spur",
+    "bank descent too steep",
+    "unapproved tree",
+    "false foundation undersized",
+    "overlapping plot",
+    "public ground in channel",
+    "triangle overspend",
+    "rejected 2-point main shortcut"
+  ],
+  "rejectedShortcut": [
+    "GRADE",
+    "BEND"
+  ],
+  "assetBudget": {
+    "sourcedBytes": 12474279,
+    "configuredBytes": 24000000,
+    "triangles": 54373,
+    "configuredTriangles": 73500,
+    "sourceFiles": 16,
+    "instances": 28,
+    "distinct": 5,
+    "records": [
+      {
+        "id": "qtn:nature:Pine_2",
+        "model": "Pine_2",
+        "license": "CC0-1.0",
+        "sourcePack": "nature",
+        "sha256": "57bd4732170b6c7e51bcf78fe5adaabf142f95a50378d8d3051d1f20a04d3c2f",
+        "triangles": 3648,
+        "instances": 4,
+        "collision": "trunk"
+      },
+      {
+        "id": "qtn:nature:CommonTree_1",
+        "model": "CommonTree_1",
+        "license": "CC0-1.0",
+        "sourcePack": "nature",
+        "sha256": "b51cdea6545edb51d102dd6c27caafe62aa75e3c328ac8f9039f4e7bfd690bfa",
+        "triangles": 6265,
+        "instances": 4,
+        "collision": "trunk"
+      },
+      {
+        "id": "qtn:nature:Fern_1",
+        "model": "Fern_1",
+        "license": "CC0-1.0",
+        "sourcePack": "nature",
+        "sha256": "d41915cffe9dbbde1ae88be381eb9c60f7caa2274511436cc78fe4de627468ab",
+        "triangles": 288,
+        "instances": 10,
+        "collision": "none"
+      },
+      {
+        "id": "qtn:nature:Bush_Common_Flowers",
+        "model": "Bush_Common_Flowers",
+        "license": "CC0-1.0",
+        "sourcePack": "nature",
+        "sha256": "08768c680e3abeafd25858c9d3f369bcb7eed014661d3b6825a397f2a6a3deea",
+        "triangles": 1368,
+        "instances": 7,
+        "collision": "none"
+      },
+      {
+        "id": "qtn:nature:Flower_3_Group",
+        "model": "Flower_3_Group",
+        "license": "CC0-1.0",
+        "sourcePack": "nature",
+        "sha256": "4df1612371982c543f930d6b213967372e0d459622d7eff7fc2ed1ddbfaa3b6c",
+        "triangles": 755,
+        "instances": 3,
+        "collision": "none"
+      }
+    ]
+  }
+}
