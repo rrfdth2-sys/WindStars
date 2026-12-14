@@ -1,0 +1,2 @@
+# Cross117 HOLD
+Candidate code 1ba1126e839316fbda969d744226daa5a6411cca compiles with TypeScript, but actual Forge commissioning refused STUDY_FITTING “装置与物件相交” for existing stope-fern-e. Neither repositioning nor suppressing the established asset is in scope. Do not ship or alter the constraint. Existing two validated incremental frames stay on exact East102 baseline; Cross117 Rapier, art and Android NOT RUN. Select a separately screened station and reapply the same gates.
