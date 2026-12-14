@@ -22,6 +22,15 @@ export function excavation(scene: T.Scene, phys: Physics) {
   const tideMark:number[]=[];
   const echoMark:number[]=[];
   let echoFaces=0;
+  const localEcho=(c?:Cell)=>c?.id==="echo-run"&&c.layer==="L-2"&&!c.open&&!c.shaft&&!c.exit;
+  function echoWeight(c?:Cell){
+    if(localEcho(c))return 1;
+    // Narrow colour transition on the immediately touching original faces.
+    // No extra face or other material scope; no change to the old floor.
+    if(!c||c.layer!=="L-2"||c.open||c.shaft||c.exit)return 0;
+    return [[0,1],[1,0],[0,-1],[-1,0]].some(([dx,dz])=>
+      localEcho(cellAt(c.x+dx,c.z+dz))) ? .35 : 0;
+  }
   const tread:number[]=[];
   let markedFaces=0;
   const pos: number[] = [],
@@ -43,11 +52,11 @@ export function excavation(scene: T.Scene, phys: Physics) {
     const i = pos.length / 3;
     const color=new T.Color(tint).toArray();
     let marked=false;
-    const echo=echoCell?.id==="echo-run"&&echoCell.layer==="L-2"&&!echoCell.open&&!echoCell.shaft&&!echoCell.exit;
+    const echo=echoWeight(echoCell);
     if(echo)echoFaces+=2;
     [a,b,c,d].forEach((v,i)=>{
       pos.push(...v);
-      echoMark.push(echo?1:0);
+      echoMark.push(echo);
       colors.push(...color);
       if(regional)marks.push(...(survey?.[i]??[0,0,0]));
       if(patina){
@@ -138,14 +147,14 @@ export function excavation(scene: T.Scene, phys: Physics) {
               Math.abs(lowB[1] - bottom[j][1]),
             ) > 0.001
           )
-            face(bottom[i], bottom[j], lowB, lowA, 0x445570);
+            face(bottom[i], bottom[j], lowB, lowA, 0x445570,undefined,undefined,false,undefined,localEcho(cell)?cell:n);
           if (
             Math.max(
               Math.abs(highA[1] - top[i][1]),
               Math.abs(highB[1] - top[j][1]),
             ) > 0.001
           )
-            face(highA, highB, top[j], top[i], 0x394c64,undefined,patina?.(cell,highA)?cell:n);
+            face(highA, highB, top[j], top[i], 0x394c64,undefined,patina?.(cell,highA)?cell:n,false,undefined,localEcho(cell)?cell:n);
         }
         return;
       }
