@@ -109,6 +109,9 @@ export function fitMine(
         course(k * 0.201, a, 1.94, 0.055, 0.119, 0.102, brass);
       }
     }
+    }
+    // In the west refit this historic course remains an occupied,
+    // collision-backed material shelf, not the vault bearing header.
     course(0, 0, h + 0.1, 0.47, span + 0.53, 0.32, ruin ? iron : timber);
     course(0, 0, h + 0.23, 0.49, span + 0.65, 0.073, ruin ? brass : edge);
     for (const k of [-1, 1])
@@ -116,7 +119,6 @@ export function fitMine(
     if (ruin)
       for (const k of [-1, 1])
         course(k * 0.257, 0, h + 0.06, 0.064, 0.62, 0.21, brass);
-    }
     const lit = bed.preset === "abandoned" ? 1 : -1;
     lamp(0, lit * (lip - 0.36), 1.61, lit);
     return;
