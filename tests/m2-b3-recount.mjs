@@ -87,17 +87,39 @@ for(const [i,t] of r.rolling.trials.entries()){
     assert.equal(frames.filter(v=>v[9]).length,l.occupied);
     const total={missingSubsteps:0,unloadedSubsteps:0,tickLoadGaps:0,offSteelWheelTicks:0};
     for(const [k,w] of l.wheels.entries()){
-      const blank=[],zero=[];
+      const blank=[],zero=[];let unloaded=0;
       for(const [n,f] of frames.entries()){
         assert.equal(n,f[0]);
         if(l.finished)assert.equal(f[8],t.route);
         const [absent,loaded,up,nose,other]=f[12+k];
         assert([absent,loaded].every(Number.isInteger)&&absent>=0&&loaded>=0&&loaded+absent<=t.substeps);
         assert(Number.isFinite(up)&&up>=0&&nose>=0&&other>=0);
+        unloaded+=t.substeps-loaded;
         if(absent)blank.push(n);
         if(!loaded)zero.push(n);
         if(other>0)total.offSteelWheelTicks++;
         total.missingSubsteps+=absent;total.unloadedSubsteps+=t.substeps-loaded;
+      }
+      const probes=w.zeroReactionChecks;
+      assert.equal(probes.length,unloaded);
+      assert.equal(new Set(probes.map(p=>p.tick+":"+p.sub)).size,unloaded);
+      const samples=frames.map(()=>[0,0]);
+      for(const p of probes){
+        assert(Number.isInteger(p.tick)&&p.tick>=0&&p.tick<frames.length);
+        assert(Number.isInteger(p.sub)&&p.sub>=0&&p.sub<t.substeps);
+        assert([...p.centerM,p.treadY,p.vyMps].every(Number.isFinite));
+        if(p.bearing){
+          const b=p.bearing;
+          assert(Number.isFinite(b.distanceM)&&b.distanceM<=.012001&&b.normalY>=.9);
+          assert(Math.abs(b.topY-.18)<.002001);
+          assert(!/guard|tie|deck|sleep/.test(b.role));
+        }
+        if(!p.manifold)samples[p.tick][0]++;
+        samples[p.tick][1]++;
+      }
+      for(const [i,[blankN,freeN]] of samples.entries()){
+        assert.equal(blankN,frames[i][12+k][0]);
+        assert.equal(freeN,t.substeps-frames[i][12+k][1]);
       }
       assert.deepEqual(blank,w.all.blankTicks);assert.deepEqual(zero,w.all.zeroTicks);
       total.tickLoadGaps+=zero.length;

@@ -110,6 +110,33 @@ function flange(a,i,probe){
   });
 }
 
+// A zero upward contact impulse may be a solver event or a true new
+// separation. Independently measure the closest load-bearing head after
+// w.step() for that wheel and substep. This is a geometric witness only;
+// no result here feeds force, pose, steering, motor, speed, or release.
+function freeWitness(a,index,tick,sub,record){
+ const c=a.treads[index],center=c.translation(),vel=c.parent().linvel(),lip=a.flanges[index];
+ let bearing=null,flange=null;
+ a.w.collidersWithAabbIntersectingAabb(center,{x:.34,y:.32,z:.28},b=>{
+   const head=a.steelNames.get(b.handle),other=a.other.get(b.handle);
+   if(head){
+     const q=c.contactCollider(b,.012);
+     if(q&&q.normal2.y>=.9&&Math.abs(q.point2.y-a.origin.Y-.180)<.002&&
+        (!bearing||q.distance<bearing.distanceM))
+         bearing={role:head,distanceM:round(q.distance),normalY:round(q.normal2.y),
+           topY:round(q.point2.y-a.origin.Y)};
+   }
+   if(head||other?.startsWith("guard_")){
+     const q=lip.contactCollider(b,.012);
+     if(q&&(!flange||q.distance<flange.distanceM))
+        flange={role:head??other,distanceM:round(q.distance),normalY:round(q.normal2.y)};
+   }
+   return true;
+ });
+ return {tick,sub,manifold:!!record.samples[sub][1],centerM:vec(center,a).map(round),
+    treadY:round(center.y-a.origin.Y),vyMps:round(vel.y),bearing,flange};
+}
+
 function roll(host,models,scene,route,setup,render,existing=null){
   const a=existing??nominal(host,models,scene,route,{contactDamping:true,sprung:true,...setup}),tr=a.assembly;
   const landing=route==="main"?13.60:14.25;
@@ -124,7 +151,7 @@ function roll(host,models,scene,route,setup,render,existing=null){
     for(const dir of [1,-1]){
       if(lost)break;
       const station=dir>0?landing:2.55;
-      const wheels=sideNames.map(id=>({id,all:tally(),middle:tally(),insert:tally(),
+      const wheels=sideNames.map(id=>({id,all:tally(),middle:tally(),insert:tally(),zeroReactionChecks:[],
         gap:{head:Infinity,guard:Infinity,tie:Infinity},maxAxleAbsLateralM:0}));
       const impulses={},events={};
       const momentum=()=>[a.body,...a.bogies].reduce((sum,b)=>sum+b.mass()*b.linvel().y,0);
@@ -179,7 +206,10 @@ function roll(host,models,scene,route,setup,render,existing=null){
               centreY:round(source.translation().y),vyMps:round(source.parent().linvel().y)};
           });
           for(const [key,ns] of Object.entries(details))impulses[key]=(impulses[key]??0)+ns;
-          for(let i=0;i<4;i++)flange(a,i,wheels[i].gap);
+          for(let i=0;i<4;i++){
+            flange(a,i,wheels[i].gap);
+            if(!at[i].samples[k][2])wheels[i].zeroReactionChecks.push(freeWitness(a,i,t,k,at[i]));
+          }
         }});
         hostMs.push(performance.now()-time);
         const p=a.sample(),path=reference(p.s,p.z,route),wheelData=[];

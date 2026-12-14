@@ -405,3 +405,33 @@ No added actuator, route force or looser threshold.
 * **HOLD**. This isolated test is a drawbar test, not A-issued live movement.
   Review zero-reaction gaps separately, including under higher target speeds.
   See `checks/m2/b3-rolling-11.json` and `b3-rolling-11-recount.json`.
+
+### Higher-speed contact metrology (rolling-12, retained HOLD)
+
+Mode `steel-critical`, otherwise the same private build as rolling-11.
+Straight targets +2.5/−2.0 m/s and branch ±1.5 m/s. Critical damping is
+for the **relative vertical** quarter model only. For every zero-upward-
+impulse substep, query the closest actual steel directly (Rapier solid
+pair distance after the step, upward normal ≥0.9, within 2 mm of head
+height). This independent measurement is not a support grant. The receipt
+records actual flange, tread, steel role, signed gap and vertical speed;
+the verifier matches all probes to the private trace and missing contacts.
+
+* Eight legs finished on one rig, 3,793 rolling ticks and 2,663 refused
+  occupied throws. All eight centre-of-insert checks held; no complete
+  zero-load tick. But 167 wheel-substeps had no upward reaction and a
+  positive measured tread gap (1.16 μm–2.418 mm). Three consecutive
+  substeps **did** lose the manifold. Retain that failure even though
+  each complete leg arrived and no full 60 Hz frame read zero.
+* Repeat branch return, rear −Z wheel, tick 227 substep 2: 17.21 N·s
+  **raw** flange indication at the sharp end of closure_branch:9,
+  x=8.53425 m, normal Y=0.580. At 227/4–228/0 the tread left the
+  incoming wing, with the worst gap over wing_branch_in at 227/5.
+  This is before the centre of the movable tip. No claim of uninterrupted
+  rolling, even at a correctly seated turnout.
+* Smallest flange distance to guide −0.459 mm, railhead −0.806 mm,
+  tie +7.095 mm. Largest axle offset 24.289 mm, body rise 0.646 mm;
+  maximum stop error 11.364 mm. P95 21–25.7 ms before rendering.
+  No live permission, device run or new admission. See rolling-12 and its
+  separate arithmetic recount. Next: address physical flange/rail junction
+  behaviour without deleting a solid, widening tolerances or steering the car.
