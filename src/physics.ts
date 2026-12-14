@@ -36,7 +36,7 @@ export class Physics {
   // The B door, G gate and F railing use the same DEV wall classification.
   declare readonly nonClimbableDoors: WeakSet<R.Collider>;
   constructor() {
-    if (import.meta.env.DEV) this.nonClimbableDoors = (this.barriers ??= new WeakSet<R.Collider>());
+    if ((import.meta.env.DEV || __WS_PRIVATE_CREEK__)) this.nonClimbableDoors = (this.barriers ??= new WeakSet<R.Collider>());
     const k = this.controller;
     this.world.timestep = step;
     k.enableSnapToGround(0.31);
@@ -63,7 +63,7 @@ export class Physics {
       R.TriMeshFlags.FIX_INTERNAL_EDGES,
     );
     const body = this.world.createCollider(desc.setTranslation(x, 0, 0));
-    if (import.meta.env.DEV && guard) (this.barriers ??= new WeakSet()).add(body);
+    if ((import.meta.env.DEV || __WS_PRIVATE_CREEK__) && guard) (this.barriers ??= new WeakSet()).add(body);
   }
   disc(x: number, y: number, z: number, r: number, h: number) {
     return this.world.createCollider(C.cylinder(h, r).setTranslation(x, y, z));
@@ -279,7 +279,7 @@ export class Physics {
       let hit = k.computedCollision(i);
       // A low stair riser is a walking contact, not a climbable wall.
       if (hit && Math.abs(hit.normal1.y) < 0.56 && hit.witness1.y > p.y + 0.32 &&
-          !(import.meta.env.DEV && hit.collider && this.barriers?.has(hit.collider)))
+          !((import.meta.env.DEV || __WS_PRIVATE_CREEK__) && hit.collider && this.barriers?.has(hit.collider)))
         this.wall = true;
     }
     this.grounded = k.computedGrounded() && vel.y <= 0;

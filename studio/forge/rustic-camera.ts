@@ -41,7 +41,7 @@ export function guardDoorViews(
   radiusM: number,
 ) {
   check(
-    import.meta.env.DEV && homes.length && Number.isFinite(radiusM) && radiusM > 0,
+    (import.meta.env.DEV || __WS_PRIVATE_CREEK__) && homes.length && Number.isFinite(radiusM) && radiusM > 0,
     "invalid DEV door guard",
   );
   const { lod, player } = arm;

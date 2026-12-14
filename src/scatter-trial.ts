@@ -13,7 +13,7 @@ type Layer="meadow"|"undergrowth";
 type Receipt={layer:Layer;key:string;generated:number;removed:number;kept:number;before:number;after:number};
 type Data={receipt:Receipt;ranges:[number,number][]};
 type Add=(mask:MeadowMask)=>{release():void;inspect():Receipt[]};
-const hooks=import.meta.env.DEV ? new WeakMap<T.Scene,Map<Layer,Add>>() : undefined;
+const hooks=(import.meta.env.DEV || __WS_PRIVATE_CREEK__) ? new WeakMap<T.Scene,Map<Layer,Add>>() : undefined;
 export function reserveMeadow(scene:T.Scene,mask:MeadowMask){
   const active=hooks?.get(scene);
   if(!active?.size)throw Error("no active DEV meadow");

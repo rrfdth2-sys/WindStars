@@ -222,7 +222,7 @@ function backdrop(c: CanvasRenderingContext2D, l: Layer, w: WorldCore) {
         c.fillRect(-width/2,-depth/2,width,depth);
         c.restore();
       }
-    if(import.meta.env.DEV && patch) drawGroundTraces(c,w,area);
+    if((import.meta.env.DEV || __WS_PRIVATE_CREEK__) && patch) drawGroundTraces(c,w,area);
     if(patch) c.restore();
   }
   // Always show the complete alignment of a route touching this layer.

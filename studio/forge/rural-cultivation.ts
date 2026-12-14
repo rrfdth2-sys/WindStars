@@ -79,7 +79,7 @@ function clearGarden(scene:T.Scene,rows:Row[],models:Batch["models"]){
 
 export async function mountGarden(scene:T.Scene,phys:Physics,batch:Batch,sockets:Socket[],
       files:Record<string,Uint8Array>,height:(x:number,z:number)=>number,sharedPixels=false) {
-  check(import.meta.env.DEV && batch.schema==="windstars.forge.rural-candidate.2" &&
+  check((import.meta.env.DEV || __WS_PRIVATE_CREEK__) && batch.schema==="windstars.forge.rural-candidate.2" &&
     batch.state==="HOLD","only isolated field trials");
   const cache=createFieldCache(sharedPixels),rigs=new Map<string,Rig>();
   const beds=new Map<string,Slot>(),links=new Map<string,string>();

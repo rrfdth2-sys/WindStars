@@ -6,6 +6,7 @@ import { step, type Physics } from "../../src/physics";
 import { check, hash } from "../../src/core/protocol";
 import {
   trialSettings,
+  districts,
   exteriorDistricts,
   districtAt,
 } from "../../src/cartography/active";
@@ -47,7 +48,7 @@ export async function verifyGround(base: unknown[], extension: unknown[]) {
 
 async function readPart(id: string, variant: "lod0" | "col") {
   const res = await fetch(
-    "/.studio-build/v01b-private/" + id + "_" + variant + ".glb",
+    (__WS_PRIVATE_CREEK__ ? "./v01f/b/" : "/.studio-build/v01b-private/") + id + "_" + variant + ".glb",
     {
       credentials: "omit",
       mode: "same-origin",
@@ -65,13 +66,13 @@ export async function mountRusticLots(
   arm?: Arm,
 ) {
   check(
-    import.meta.env.DEV &&
-      trialSettings &&
+    __WS_PRIVATE_CREEK__ ? (!trialSettings && !!arm) :
+    import.meta.env.DEV && trialSettings &&
       new URLSearchParams(location.search).get("studio") === "2",
-    "isolated trial only",
+    "isolated host only",
   );
   check(!live.has(world), "duplicate rustic mount");
-  const subset = trialSettings.districts.filter((d) => !d.exterior);
+  const subset = (__WS_PRIVATE_CREEK__ ? districts : trialSettings!.districts).filter((d) => !d.exterior);
   await verifyGround(subset, exteriorDistricts);
   const mounted: Unit[] = [];
   const masks: { id: string; handle: Patch }[] = [];
@@ -152,7 +153,7 @@ export async function mountRusticLots(
         handle: reserveMeadow(scene, porchMask(unit, phys.capsule.radius())),
       });
     }
-    if(arm && new URLSearchParams(location.search).get("rusticView")==="1"){
+    if(arm && (__WS_PRIVATE_CREEK__ || new URLSearchParams(location.search).get("rusticView")==="1")){
       releaseArm=guardDoorViews(arm,mounted.map(u=>u.probe),phys.capsule.radius());
     }
   } catch (e) {
@@ -180,7 +181,7 @@ export async function mountRusticLots(
   };
   live.set(world, mounted);
   const release = () => {
-    if (!live.has(world)) return;
+    if (live.get(world) !== mounted) return; // B11: an old release cannot retire a successor
     releaseArm?.();
     for (const { handle } of masks) handle.release();
     overlays.delete(world);

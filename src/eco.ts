@@ -20,7 +20,7 @@ export function undergrowth(scene: T.Scene) {
     fragmentShader:
       "varying vec3 colorV;void main(){gl_FragColor=vec4(colorV,1.);}",
   });
-  const trial=import.meta.env.DEV?trialScatter(scene,"undergrowth",16,tiles,tile):undefined;
+  const trial=(import.meta.env.DEV || __WS_PRIVATE_CREEK__)?trialScatter(scene,"undergrowth",16,tiles,tile):undefined;
   function tile(i: number, j: number) {
     let seed = (i * 65713 + j * 3499) ^ 5419;
     const pick = () =>
@@ -71,7 +71,7 @@ export function undergrowth(scene: T.Scene) {
         q + 3,
       );
     }
-    const groups=import.meta.env.DEV?trial!.capture(i,j,p,c,w,indices):undefined;
+    const groups=(import.meta.env.DEV || __WS_PRIVATE_CREEK__)?trial!.capture(i,j,p,c,w,indices):undefined;
     for (let k = 0; k < 86; k++) {
       const x = (i + pick()) * 16,
         z = (j + pick()) * 16,
@@ -84,7 +84,7 @@ export function undergrowth(scene: T.Scene) {
         hypot(x - 130, z + 142) < 8
       )
         continue;
-      if(import.meta.env.DEV)groups?.root(x,z,y);
+      if((import.meta.env.DEV || __WS_PRIVATE_CREEK__))groups?.root(x,z,y);
       let forest = x < -86 && z < 86;
       if (d < 1.85 || y > 41 || k % 4 === 0) {
         let size = pick() * 0.123 + 0.029;
@@ -144,7 +144,7 @@ export function undergrowth(scene: T.Scene) {
       }
     }
     let g = new T.BufferGeometry();
-    if(import.meta.env.DEV)groups?.finish(g);
+    if((import.meta.env.DEV || __WS_PRIVATE_CREEK__))groups?.finish(g);
     for (const [k, v, n] of [
       ["position", p, 3],
       ["shade", c, 3],

@@ -103,7 +103,7 @@ export function fieldDecodeStats(cache:PacketCache){
 }
 
 export async function readLayer(lod:Model["lods"]["lod0"],files:Record<string,Uint8Array>,cache?:PacketCache){
-  check(import.meta.env.DEV,"candidate data only");
+  check((import.meta.env.DEV || __WS_PRIVATE_CREEK__),"candidate data only");
   for(const key of [lod.sha256,...lod.textures]) {
     check(/^[a-f0-9]{64}$/.test(key) && files[key] && await hash(files[key])===key,"asset or texture hash");
   }
@@ -145,7 +145,7 @@ export async function readLayer(lod:Model["lods"]["lod0"],files:Record<string,Ui
 export async function readCandidate(scene:T.Scene, phys:Physics, model:Model, inst:Instance,
     files:Record<string,Uint8Array>, height:(x:number,z:number)=>number, cache?:PacketCache,
     bearing:"soil"|"floor"="soil") {
-  check(import.meta.env.DEV && !model.approved && model.id===inst.modelId,"isolated model only");
+  check((import.meta.env.DEV || __WS_PRIVATE_CREEK__) && !model.approved && model.id===inst.modelId,"isolated model only");
   const kind=model.local.asset_type;
   const rule:typeof rules[string]=kind==="cupboard"&&model.adaptation===cabinetProfile?
     [cabinetProfile,"cupboard_door",checkShelves(model as Model & {params:{width:number;length:number;height:number}}),2]:rules[kind];

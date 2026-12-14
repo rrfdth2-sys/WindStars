@@ -1,6 +1,6 @@
 import { Vector3 } from "three";
 // F04: compose already screened B and G trials, never author a second layout.
-// DEV dependency only. A missing private file must abort rather than create a pin.
+// Fail closed in the editor and the sealed private build. Never draw a missing home.
 import type { Scene } from "three";
 import { check, hash } from "../../src/core/protocol";
 import type { WorldCore } from "../../src/world/world";
@@ -38,7 +38,7 @@ export const settlementOf = (world: WorldCore) => live.get(world);
 async function readBlob(id: string, suffix: "json" | "png" | "glb") {
   check(/^[a-f0-9]{64}$/.test(id), "bad trial file ID");
   const response = await fetch(
-    "/.studio-build/f04-private/" + id + "." + suffix,
+    (__WS_PRIVATE_CREEK__ ? "./v01f/g/" : "/.studio-build/f04-private/") + id + "." + suffix,
     { credentials: "omit", mode: "same-origin", redirect: "error" },
   );
   check(response.ok, "missing G trial resource");
@@ -115,8 +115,8 @@ export async function mountSettlement(
   arm?: Parameters<typeof mountRusticLots>[3],
 ) {
   check(
-    import.meta.env.DEV &&
-      trialSettings &&
+    (__WS_PRIVATE_CREEK__ ? (!trialSettings && !!arm && shareGardenPixels) :
+      import.meta.env.DEV && trialSettings) &&
       !live.has(world) &&
       exteriorDistricts.length === 1 &&
       (await hash(JSON.stringify(exteriorDistricts))) === spanTrial,
@@ -125,7 +125,8 @@ export async function mountSettlement(
   const { batch, files, reserve } = await fieldInputs();
   const undo = [await mountRusticLots(scene, phys, world, arm)];
   const release = () => {
-    live.delete(world);
+    if (!undo.length) return;
+    if (live.get(world)?.release === release) live.delete(world);
     while (undo.length) undo.pop()!();
   };
   try {

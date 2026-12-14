@@ -138,7 +138,7 @@ async function boot() {
   const eco = undergrowth(scene);
   const grass = meadow(scene),
     landmarks = monuments(scene);
-  if (import.meta.env.DEV && preview && trialSettings && waters.ports.length)
+  if ((__WS_PRIVATE_CREEK__ || (import.meta.env.DEV && preview && trialSettings)) && waters.ports.length)
     shieldBanks(scene, waters);
   const zone = valley(
     scene,
@@ -363,9 +363,9 @@ async function boot() {
   let startNotice =
     sessionStorage.getItem("windstars.rollback") || packs.note || book.notice;
   sessionStorage.removeItem("windstars.rollback");
-  // V01-F private DEV trial: one scene and the native restore, never a production package.
-  if (import.meta.env.DEV && preview && trialSettings &&
-      new URLSearchParams(location.search).get("creekTrial") === "1")
+  // A typed compile switch, never an app URL. Bind before the native restore.
+  if (__WS_PRIVATE_CREEK__ || (import.meta.env.DEV && preview && trialSettings &&
+      new URLSearchParams(location.search).get("creekTrial") === "1"))
     await (await import("../studio/forge/settlement-trial")).mountSettlement(scene, phys, world, true, {lod,player:p});
   if (book.data.position) {
     const pos = world.restore(book.data.position);

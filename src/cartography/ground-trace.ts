@@ -20,7 +20,7 @@ export type GroundTrace = {
 };
 type Face = { role: "foundation" | "threshold"; corners: XZ[] };
 type Trace = { area: District; id: string; faces: Face[]; live: () => boolean };
-const registry = import.meta.env.DEV
+const registry = (import.meta.env.DEV || __WS_PRIVATE_CREEK__)
   ? new WeakMap<WorldCore, Map<string, Trace>>()
   : undefined;
 const eps = 0.002;

@@ -31,6 +31,12 @@ const androidEntry = !!(import.meta.env?.PROD &&
   typeof location !== "undefined" &&
   location.origin === "https://appassets.androidplatform.net" &&
   location.pathname === "/index.html");
+// The sealed static build can only run on the app's normal offline origin.
+// No query, fragment, editor snapshot or missing area can opt a build in.
+if (__WS_PRIVATE_CREEK__ && (!androidEntry || snapshot ||
+    inputs.filter(d => d.exterior).length !== 1 ||
+    !inputs.some(d => d.id === "creekwind" && d.exterior?.tributary)))
+  throw Error("溪风村候选入口或地图不匹配，保留现有存档");
 const androidCave = androidEntry ? "windstars-underground-review" : undefined;
 if (androidCave && !inputs.some(d => d.id === androidCave && d.caveStudy))
   throw Error("正式矿道数据缺失；停止加载，不改动存档");
@@ -42,7 +48,7 @@ const fragment =
     : null;
 export const districts = inputs.filter(
   d => (!d.caveStudy || d.id === (androidCave ?? snapshot?.id ?? fragment)) &&
-    (!d.exterior || !!snapshot || (!androidEntry && !!fragment && inputs.some(q=>q.id===fragment))),
+    (!d.exterior || (__WS_PRIVATE_CREEK__ ? androidEntry : !!snapshot) || (!androidEntry && !!fragment && inputs.some(q=>q.id===fragment))),
 );
 export const studies = districts.filter(d=>d.caveStudy);
 const tour = fragment ? districts.find((d) => d.id === fragment) : undefined;

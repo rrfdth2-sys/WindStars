@@ -43,7 +43,7 @@ export function buildInfrastructure(
       // would reintroduce the 55 mm lip at forks and steep crossfalls.
       if (d.exterior && w.kind === "path" && w.surface === "earth-v1") continue;
       if (w.span) {
-        if (!(import.meta.env.DEV && d.exterior?.tributary))
+        if (!((import.meta.env.DEV || __WS_PRIVATE_CREEK__) && d.exterior?.tributary))
           throw Error("Trial span requires an isolated S4 district");
         const wood = bankTimber(w, height);
         scene.add(bankMesh(w, wood));

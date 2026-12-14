@@ -30,7 +30,7 @@ export function surfaceView(
     b.setAttribute("aria-label", label);
     b.style.minWidth = "44px";
     b.onclick = action;
-    if (import.meta.env.DEV && typeof PointerEvent !== "undefined")
+    if ((import.meta.env.DEV || __WS_PRIVATE_CREEK__) && typeof PointerEvent !== "undefined")
       touchControl(b, action);
     buttons?.append(b);
     return b;
