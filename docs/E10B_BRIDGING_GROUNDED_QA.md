@@ -40,3 +40,15 @@ CHROMIUM=<Chromium> node tests/e10b-bridging-stair-join.mjs <证据目录> --gua
 - 正例全部采样须有结构承托并保持全世界实物支撑；14 条路线两端同样对照地形筛选与实际首个承托，不能只读一张标高表。
 - 30 cm 缝负例仍要求十条采样线都报告结构损失（每线至少 15 个样点）。还保留上侧五线须有真实物理失去支撑。下侧若实土承担，逐点记录是哪类承托，不虚报坠落，也不挖地改变测试场所。
 - 同一 `--guarded --terrain-fit` 命令，取原始 JSON 即停，无需等镜头。此次修改源在只读子执行器未浏览器实跑。正式地图、注册表和 APK 均不变。
+
+## 开发隔离候选：带护边、基础和承托的**整套**实坡模块
+
+以 [9b81296 原始 Chromium 证据](https://github.com/rrfdth2-sys/WindStars/commit/9b81296b23ebe5a32a7f0d8639e2578570acc607) 建立 [隔离候选契约](../checks/e10b/bridging/lab-guarded-stair-meadow-south-v1.json)，稳定 ID 为 `lab:bridging:guarded-stair-meadow-south-v1`。只有这套南向、完整护边＋座基＋平台组合是已验隔离候选，不把独立旧木阶、无护边临边、可误爬护边、另一段坡、正式材质或任何生产资源审批标为通过。测得 161 地形点、24 个基础段、实体足下净空 0.006～0.562 m、实体坡道约 5.52% / 18.76%，14 次实跑合计 2,224 帧。十条负例结构断开都必须检出，上侧确有空缺，下侧由现有泥土供承托。
+
+```sh
+node tests/e10b/verify-guarded-stair-lab.mjs
+# 可选，再验证临时目录里实际 GLB 文件的 SHA，不回填仓库：
+node tests/e10b/verify-guarded-stair-lab.mjs --asset <已适配的bridging-stairs.glb>
+```
+
+验证器以不可变原始回执绑定原资源哈希、地形角度和实际地脚，重算承托、物理支撑与脚接触条件；同命令内自检 10 个变更负例，涵盖哈希、朝向、坡度、架空座底、放松阈值、改为生产范围、伪装无护边安全、把 ID 插进正式 registry、漂移回执。独立 Node 读取远端**原始回执和正式注册表**的管道自检退出码 0；此轮没有重复跑 Chromium，也没有供应可选的本地 GLB 文件，因此当前库文件校验标记为 `verifiedGlbBytes:false`，原测试用 GLB 已有哈希见证。契约位于 `checks/`，使用不同于官方导入的 dev schema；验证器只读、不提供转换或写入入口；正式 registry 仍没有这个素材 ID，资源审批、正式地图与 APK 不动。
