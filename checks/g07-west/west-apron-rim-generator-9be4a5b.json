@@ -1,0 +1,228 @@
+{
+  "mode": "one previously surveyed B22 west apron rim ray, read-only",
+  "districtSha": "2e20a3ca2722d9977140f4a545c9545a0dbba4fd75f335b3deba03537830df2d",
+  "start": [
+    -134,
+    -9.7,
+    -91,
+    "L-1"
+  ],
+  "exactPrior": {
+    "source": "c4d4a8904e3f18e27fb10992f0bd69a2afebe611",
+    "rowInboardM": 0.75,
+    "offsetM": 0,
+    "heightAboveFloorM": 1.7
+  },
+  "origin": [
+    -138.74313775000002,
+    -7.999999999999999,
+    -76.53372825
+  ],
+  "direction": [
+    0.581241,
+    0,
+    0.813731
+  ],
+  "maxToi": 4,
+  "witness": {
+    "lineage": {
+      "hierarchy": [
+        {
+          "name": "",
+          "type": "Mesh",
+          "position": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "",
+          "type": "Group",
+          "position": [
+            -144,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "",
+          "type": "Scene",
+          "position": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "westSweep": {
+        "ranges": [
+          [
+            "low-adit",
+            59.3,
+            72.9
+          ],
+          [
+            "copper-slope",
+            109.7,
+            140.3
+          ],
+          [
+            "night-bank",
+            143.4,
+            164.8
+          ],
+          [
+            "abyss-north",
+            171.4,
+            203.4
+          ]
+        ],
+        "roofFaces": 1440,
+        "wallFaces": 1670,
+        "minCutCeiling": 6.3852161489948855,
+        "minWetCeiling": 9.817217631494483,
+        "maxCrownOffset": 2.182782368505517,
+        "wetRaisedAir": 89
+      },
+      "materialType": "ShaderMaterial",
+      "attributeNames": [
+        "color",
+        "normal",
+        "position",
+        "survey"
+      ],
+      "colliderTranslation": [
+        -144,
+        0,
+        0
+      ],
+      "colliderRotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "renderMatrix": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        -144,
+        0,
+        0,
+        1
+      ]
+    },
+    "regeneration": {
+      "sameOrderedSourceArrays": true,
+      "sameMineXTransform": true,
+      "mineX": -144,
+      "role": "src/world/caverns.ts / early mine longitudinal shell",
+      "bandCount": 4,
+      "reconstructedTriangles": 3772,
+      "sweepStats": {
+        "ranges": [
+          [
+            "low-adit",
+            59.3,
+            72.9
+          ],
+          [
+            "copper-slope",
+            109.7,
+            140.3
+          ],
+          [
+            "night-bank",
+            143.4,
+            164.8
+          ],
+          [
+            "abyss-north",
+            171.4,
+            203.4
+          ]
+        ],
+        "roofFaces": 1440,
+        "wallFaces": 1670,
+        "minCutCeiling": 6.3852161489948855,
+        "minWetCeiling": 9.817217631494483,
+        "maxCrownOffset": 2.182782368505517,
+        "wetRaisedAir": 89
+      }
+    },
+    "shape": 6,
+    "toi": 0.7500040531158447,
+    "normal": [
+      -0.5812381505966187,
+      0,
+      -0.8137335181236267
+    ],
+    "hitPoint": [
+      -138.3072046441629,
+      -7.999999999999999,
+      -75.92342670185398
+    ],
+    "feature": 4233,
+    "matchedRenderOwners": [
+      {
+        "name": "",
+        "verts": 7544,
+        "triangles": 3772,
+        "identityRenderTransform": false
+      }
+    ],
+    "identityColliderTransform": false,
+    "agreeingFaces": [
+      {
+        "triangleOrdinal": 461,
+        "generatorPanel": {
+          "part": "trim-side",
+          "span": [
+            74,
+            79
+          ],
+          "localXSign": 1
+        },
+        "vertexIds": [
+          920,
+          922,
+          923
+        ],
+        "normal": [
+          0.5812381937190964,
+          0,
+          0.8137334712067349
+        ],
+        "normalAbsCos": 1.000000013113414,
+        "observedHitPlaneErrorM": -0.0000011780294413288317,
+        "signedToFixedSectionM": [
+          -0.000007078785688507949,
+          0.000024921226464691415,
+          -0.000007078785688507949
+        ],
+        "maxHeightM": -7.46999979019165,
+        "minHeightM": -9.699999809265137
+      }
+    ],
+    "storedFixtureOnly": true,
+    "storeUnchanged": true
+  },
+  "reproducedPrior": true,
+  "exactOwner": "src/world/caverns.ts / early mine longitudinal shell",
+  "status": "HOLD",
+  "prescribedNext": "GENERATOR_ROLE_PROVED_NO_CUT",
+  "actualWeld": "NOT RUN",
+  "separator6p5": "NOT RUN",
+  "repeatedBroadSurvey": false,
+  "changedGeometry": false
+}
