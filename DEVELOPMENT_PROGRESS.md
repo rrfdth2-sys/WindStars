@@ -515,3 +515,6 @@ or an Android benchmark. Old-map B24 geometry and storage untouched.
 
 ### V01-F06b：远距只读对照与故障回退
 - [远距 x0,z115](docs/V01_F_PROXIMITY.md)：同次 F05a→F06a 少加载 815,924 B 和 118 个碰撞体，绘制数和三角面不变；软件节拍较慢，未证实终端提速。两轮开图卸载、缺件禁止续写已测。x82,z68 原石块单独能复现拒绝，移动带和旧包交叉验证另记。未替换 F05，未签发。
+
+### V01-F06c：同一按需样件的旧档、移动与触屏实测
+- [F06a Web 样件二次实测](docs/V01_F_PROXIMITY.md)：B24/F05a/F06a 的原石块负例均安全重置，另一个可站点经过预载带只读一批。东西边界分别实走跨回、开田门、往返木桥；地图实测触屏平移后直接与延迟缩放 RGBA 一致。保留 QA 冻结点，未签发，Android NOT RUN。

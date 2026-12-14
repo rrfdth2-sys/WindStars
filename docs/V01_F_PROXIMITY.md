@@ -49,3 +49,25 @@ node tests/v01-f-production.mjs n03 enter r1
 - [切图两轮](../checks/v01-f/proximity/cycling-r2.json)：实际点击地图，第一次暂扣批次响应直至点击全域；未装载时五点均不冒绘房屋，恢复后保留全域缩放，两个真实地基有房色、三块预留地无房色。两轮碰撞体均为 814→932→814，25 刚体不变，实测共 76 次 B/G 离线读取；**每次完整卸载后的开图都会重读**，非零成本缓存，也不是 RAM 无泄漏证明。
 - [远距首次开图缺失阁楼文件](../checks/v01-f/proximity/delayedFailure-r2.json)：故障态可见，地图关闭，游戏未放行，完整 v2 存档前后相等。复现 `node tests/v01-f-production.mjs n03 delayedFailure r2`。
 - [F06a x82,z68 点位隔离归因](../checks/v01-f/proximity/stone-control.json)：原 `src/world/plots.json` 的石块中心 (81.59412,68.71019)，径向距离 0.818 m，小于该石块与恢复胶囊合半径 1.011904 m。复用真 Rapier 及同一 Physics.canStand，裸地可站，仅合入该块即拒绝，z72 对照始终可站。仅为隔离归因，未修改旧石块或放宽验收。首测点位由 `be84a33` 的 enter 命令重放；新脚本 enter 改用 z72，stone 以首轮原始回执定位，同 B24、F05a 实包资源复核另记。
+
+## F06c · 真实触屏移动与档点保护
+
+同一 F06a 源码 `be84a3348d9593e3689ea4763c390ce3d25b6a09`、n03 产物（清单见上），只扩充验收。使用合成档经正式装载，测点间**分别冷启**，不把局部触控行走相加写成一路连续行程。
+
+- [预加载带触摸进出](../checks/v01-f/proximity/enter-r2.json)：风语草原 z≈72，实测 x82.000 → 93.877 → 81.965 m。越过 x≈88 触发带时从 0 个私有文件到 38 次读取，25 刚体不变，碰撞体 806→924；折返仍在滞回区，不重读。这一小段仍是旧区，不是新区边界。
+- [独立边界往返](../checks/v01-f/proximity/edge-r1.json)：z≈132 的真实 x248 新旧接缝，x239.999 → 251.173 → 245.231 m。用触摸摇杆跨界并原路返回，实际 v2 进度中的 ID 为 `windstars.base.site.meadow` → `windstars.base.network.creekwind` → 原 ID，未用传送。
+- [失败档对照](../checks/v01-f/proximity/stone-r1.json)：以首测原始错误点 x82,z68 分别加载 B24 已签包内 Web 文件、F05a、F06a。三者均回到同一个旧草原安全点，不以此点作为成功通行；不修改已存在的岩石或旧档恢复规则。
+- [触摸地图](../checks/v01-f/proximity/quick-r1.json)：原小图和大图均检出两栋真实房屋，三个空地不显示房屋。平移后 0.7 ms 及延后 1,485.3 ms 触发缩放，采用与 F05c 相同的脱离页面逐像素校验，两个结果一致（RGBA SHA-256 `c670bba8f083f2793e6508f0df368f67042bace11c9e005a4b84bc745f109edf`）。
+
+复测时先保留原始 `checks/v01-f/proximity/enter-r1.json`，勿用新版 `enter` 覆盖老记录。B24_ASSETS 指原签名包内离线资源目录，另见 [F05 配对说明](V01_F_PRIVATE.md)。复制输出到全新 run ID，仅在原产物目录下生成回执，非安装。
+
+```sh
+node tests/v01-f-production.mjs n03 enter r2
+node tests/v01-f-production.mjs n03 edge r1
+WS_B24_ASSETS="$B24_ASSETS" WS_F05_CONTROL="$F05_ROOT" node tests/v01-f-production.mjs n03 stone r1
+node tests/v01-f-production.mjs n03 quick r1
+```
+
+[农田和木桥](../checks/v01-f/proximity/field-r1.json)：冷启站在真实门把位置，点按开启后从 x307.387 行至 x312.342 m。另从近岸沿桥穿过中点到对岸并返回，实测 z85.042 → 72.598 → 60.089 → 85.990 m。地标取自游戏存档，不以此冒充每一步都有独立接触读数。复测：`node tests/v01-f-production.mjs n03 field r1`。仍是干槽，不新增水流或其他资产。
+
+本提交一并保存分开的开门后远离测试入口 `heldOpen`，结果另记；不把传送当成连续路径，也不把关门循环推论成开门不丢状态。

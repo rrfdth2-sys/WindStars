@@ -1,0 +1,160 @@
+{
+  "schema": "windstars.v01-f.private-blackbox.1",
+  "lane": "enter",
+  "browser": "158.0.8127.0",
+  "status": "PASS scoped WebGL only",
+  "platform": "Chromium / SwiftShader mobile touch emulation, native RAF, not Android",
+  "viewport": {
+    "width": 844,
+    "height": 390
+  },
+  "entry": "https://appassets.androidplatform.net/index.html",
+  "payload": {
+    "files": 71,
+    "bytes": 19786921,
+    "sha256": "35526e15b6988bc9909eecd9dd70000a8b772c10759f853ce8dcef86de6f3ee8"
+  },
+  "fixture": "Isolated synthetic save v2, never session storage; no gameplay hooks",
+  "admission": "HOLD",
+  "signing": "NOT RUN",
+  "android": "NOT RUN",
+  "runs": [
+    {
+      "key": "approach",
+      "position": {
+        "region": "windstars.base.site.meadow",
+        "layer": "L0",
+        "xyz": [
+          82,
+          -7.344865007201038,
+          -43
+        ],
+        "yaw": 0
+      },
+      "files": 63,
+      "privateFiles": 38,
+      "privateReads": 38,
+      "bytes": 19768225,
+      "errors": [],
+      "images": {},
+      "samples": [
+        {
+          "label": "ready",
+          "place": "风语草原",
+          "layer": "L0  ·  11 m",
+          "context": "",
+          "perf": "0.4 FPS  2761.2 ms\n721 次绘制  1004555 三角面\n25 刚体  806 碰撞体\n100% 分辨率  117.6 MB JS",
+          "canvas": [
+            725,
+            335
+          ],
+          "memory": 123053902,
+          "t": 33637
+        },
+        {
+          "label": "before",
+          "place": "风语草原",
+          "layer": "L0  ·  11 m",
+          "context": "",
+          "perf": "8.6 FPS  116.7 ms\n718 次绘制  1003287 三角面\n25 刚体  806 碰撞体\n100% 分辨率  119.3 MB JS",
+          "canvas": [
+            725,
+            335
+          ],
+          "memory": 124723275,
+          "t": 35842
+        },
+        {
+          "label": "after",
+          "place": "风语草原",
+          "layer": "L0  ·  10 m",
+          "context": "",
+          "perf": "0.9 FPS  1086.1 ms\n657 次绘制  991330 三角面\n25 刚体  924 碰撞体\n100% 分辨率  120.2 MB JS",
+          "canvas": [
+            725,
+            335
+          ],
+          "memory": 126095799,
+          "t": 83465
+        },
+        {
+          "label": "still-near",
+          "place": "风语草原",
+          "layer": "L0  ·  11 m",
+          "context": "",
+          "perf": "1.8 FPS  544.4 ms\n710 次绘制  996723 三角面\n25 刚体  924 碰撞体\n100% 分辨率  120.5 MB JS",
+          "canvas": [
+            725,
+            335
+          ],
+          "memory": 126377517,
+          "t": 119829
+        }
+      ],
+      "boot": {
+        "ready": true,
+        "time": 32406,
+        "active": "https://appassets.androidplatform.net/index.html",
+        "noDebug": true,
+        "trialFree": true,
+        "webgl": true
+      },
+      "cold": {
+        "files": 24,
+        "bytes": 18949436
+      },
+      "before": {
+        "region": "windstars.base.site.meadow",
+        "layer": "L0",
+        "xyz": [
+          82,
+          -7.331430240467419,
+          -43.00048065185547
+        ],
+        "yaw": 0
+      },
+      "beforeHUD": [
+        718,
+        1003287,
+        25,
+        806
+      ],
+      "after": {
+        "region": "windstars.base.site.meadow",
+        "layer": "L0",
+        "xyz": [
+          93.87694549560547,
+          -7.881646915272107,
+          -43.07738494873047
+        ],
+        "yaw": 0
+      },
+      "afterHUD": [
+        657,
+        991330,
+        25,
+        924
+      ],
+      "back": {
+        "region": "windstars.base.site.meadow",
+        "layer": "L0",
+        "xyz": [
+          81.96479797363281,
+          -7.359356685474744,
+          -43.339508056640625
+        ],
+        "yaw": 0
+      },
+      "final": {
+        "region": "windstars.base.site.meadow",
+        "layer": "L0",
+        "xyz": [
+          81.96467590332031,
+          -7.359677120045056,
+          -43.3421630859375
+        ],
+        "yaw": 0
+      }
+    }
+  ]
+}

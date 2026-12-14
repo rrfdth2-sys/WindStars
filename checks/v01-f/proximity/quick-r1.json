@@ -1,0 +1,632 @@
+{
+  "schema": "windstars.v01-f.private-blackbox.1",
+  "lane": "quick",
+  "browser": "158.0.8127.0",
+  "status": "PASS scoped WebGL only",
+  "platform": "Chromium / SwiftShader mobile touch emulation, native RAF, not Android",
+  "viewport": {
+    "width": 844,
+    "height": 390
+  },
+  "entry": "https://appassets.androidplatform.net/index.html",
+  "payload": {
+    "files": 71,
+    "bytes": 19786921,
+    "sha256": "35526e15b6988bc9909eecd9dd70000a8b772c10759f853ce8dcef86de6f3ee8"
+  },
+  "fixture": "Isolated synthetic save v2, never session storage; no gameplay hooks",
+  "admission": "HOLD",
+  "signing": "NOT RUN",
+  "android": "NOT RUN",
+  "runs": [
+    {
+      "key": "survey",
+      "position": {
+        "region": "windstars.base.network.creekwind",
+        "layer": "L0",
+        "xyz": [
+          295.8972,
+          20.6552,
+          113.0476
+        ],
+        "yaw": 0
+      },
+      "files": 63,
+      "privateFiles": 38,
+      "bytes": 19768225,
+      "errors": [],
+      "images": {
+        "survey-junction.png": "7ff302939fab6b80b950683ad6f19ff4e9536ac717077ba4931a7202ddffb332",
+        "survey-atlas.png": "27a723d9a4553843a9cf4ae56e3cbf9136a114dd7bc6b2b9d4636eae64e59720",
+        "atlas-reference.png": "1933717ad666bff6ee8870e64d06c0f10a93e0a486236722271703b9863c29ba",
+        "atlas-direct.png": "1933717ad666bff6ee8870e64d06c0f10a93e0a486236722271703b9863c29ba",
+        "survey-zoom.png": "36b0b88bfe1ac60672b616681ff0572cbf66174676df62bf1e22a0ad45ba4b3a"
+      },
+      "samples": [
+        {
+          "label": "ready",
+          "place": "溪风村",
+          "layer": "L0  ·  21 m",
+          "context": "",
+          "perf": "0.7 FPS  1447.9 ms\n473 次绘制  639858 三角面\n25 刚体  893 碰撞体\n100% 分辨率  181.5 MB JS",
+          "canvas": [
+            725,
+            335
+          ],
+          "memory": 192758474,
+          "t": 33807
+        }
+      ],
+      "boot": {
+        "ready": true,
+        "time": 33182,
+        "active": "https://appassets.androidplatform.net/index.html",
+        "noDebug": true,
+        "trialFree": true,
+        "webgl": true
+      },
+      "pre": {
+        "region": "windstars.base.network.creekwind",
+        "layer": "L0",
+        "xyz": [
+          295.8986511230469,
+          20.655008926391602,
+          113.04796600341797
+        ],
+        "yaw": 0
+      },
+      "radar": [
+        {
+          "id": "cw-home",
+          "xy": [
+            157,
+            104
+          ],
+          "rgba": [
+            184,
+            105,
+            81,
+            255
+          ],
+          "expected": true,
+          "found": true
+        },
+        {
+          "id": "cw-loft",
+          "xy": [
+            192,
+            129
+          ],
+          "rgba": [
+            184,
+            105,
+            81,
+            255
+          ],
+          "expected": true,
+          "found": true
+        },
+        {
+          "id": "cw-store",
+          "xy": [
+            232,
+            99
+          ],
+          "rgba": [
+            133,
+            182,
+            101,
+            255
+          ],
+          "expected": false,
+          "found": false
+        },
+        {
+          "id": "cw-shop",
+          "xy": [
+            187,
+            82
+          ],
+          "rgba": [
+            133,
+            182,
+            101,
+            255
+          ],
+          "expected": false,
+          "found": false
+        },
+        {
+          "id": "cw-inn",
+          "xy": [
+            201,
+            153
+          ],
+          "rgba": [
+            133,
+            182,
+            101,
+            255
+          ],
+          "expected": false,
+          "found": false
+        }
+      ],
+      "observer": "detached 1:1 RGBA, exact SHA-256",
+      "atlas": [
+        {
+          "id": "cw-home",
+          "xy": [
+            866,
+            648
+          ],
+          "rgba": [
+            184,
+            105,
+            81,
+            255
+          ],
+          "expected": true,
+          "found": true
+        },
+        {
+          "id": "cw-loft",
+          "xy": [
+            895,
+            668
+          ],
+          "rgba": [
+            184,
+            105,
+            81,
+            255
+          ],
+          "expected": true,
+          "found": true
+        },
+        {
+          "id": "cw-store",
+          "xy": [
+            929,
+            643
+          ],
+          "rgba": [
+            133,
+            182,
+            101,
+            255
+          ],
+          "expected": false,
+          "found": false
+        },
+        {
+          "id": "cw-shop",
+          "xy": [
+            891,
+            628
+          ],
+          "rgba": [
+            133,
+            182,
+            101,
+            255
+          ],
+          "expected": false,
+          "found": false
+        },
+        {
+          "id": "cw-inn",
+          "xy": [
+            903,
+            689
+          ],
+          "rgba": [
+            133,
+            182,
+            101,
+            255
+          ],
+          "expected": false,
+          "found": false
+        }
+      ],
+      "whole": {
+        "pixels": "309a772bdebae7cdb6d88216364c0902dab3b1d277fd66dde2a408d7b604b66f",
+        "all": true,
+        "old": false,
+        "less": false
+      },
+      "old": {
+        "pixels": "bcb2880d24e224b97459d6c7906d464d5edd21df57987471104cdcb654ae0cdf",
+        "all": false,
+        "old": true,
+        "less": true
+      },
+      "rect": {
+        "x": 94.46875,
+        "y": 166.5,
+        "width": 198.890625,
+        "height": 198.890625
+      },
+      "pan": {
+        "pixels": "35f27435f1a7dbb7bf0fac13651cf0725ab68e477e52a348ee95699f6adfff7b",
+        "all": false,
+        "old": false,
+        "less": false
+      },
+      "zoom": {
+        "pixels": "c670bba8f083f2793e6508f0df368f67042bace11c9e005a4b84bc745f109edf",
+        "all": false,
+        "old": false,
+        "less": true
+      },
+      "direct": {
+        "pixels": "c670bba8f083f2793e6508f0df368f67042bace11c9e005a4b84bc745f109edf",
+        "all": false,
+        "old": false,
+        "less": true
+      },
+      "events": [
+        [
+          "chartAll",
+          "pointerdown",
+          390.546875,
+          67,
+          "touch",
+          51302.199999999255,
+          true
+        ],
+        [
+          "chartAll",
+          "pointerup",
+          390.546875,
+          67,
+          "touch",
+          51623,
+          true
+        ],
+        [
+          "chartAll",
+          "click",
+          391,
+          67,
+          "touch",
+          51623,
+          true
+        ],
+        [
+          "chartBase",
+          "pointerdown",
+          444.546875,
+          67,
+          "touch",
+          66990.19999999925,
+          true
+        ],
+        [
+          "chartBase",
+          "pointerup",
+          444.546875,
+          67,
+          "touch",
+          67467.69999999925,
+          true
+        ],
+        [
+          "chartBase",
+          "click",
+          445,
+          67,
+          "touch",
+          67467.69999999925,
+          true
+        ],
+        [
+          "chartAll",
+          "pointerdown",
+          390.546875,
+          67,
+          "touch",
+          73716,
+          true
+        ],
+        [
+          "chartAll",
+          "pointerup",
+          390.546875,
+          67,
+          "touch",
+          73799,
+          true
+        ],
+        [
+          "chartAll",
+          "click",
+          391,
+          67,
+          "touch",
+          73799,
+          true
+        ],
+        [
+          "atlas",
+          "pointerdown",
+          253.5812530517578,
+          291.80108642578125,
+          "touch",
+          77802,
+          true
+        ],
+        [
+          "atlas",
+          "pointermove",
+          217.78094482421875,
+          275.88983154296875,
+          "touch",
+          77868.90000000037,
+          true
+        ],
+        [
+          "atlas",
+          "pointermove",
+          181.98062133789062,
+          261.9674987792969,
+          "touch",
+          77937.59999999963,
+          true
+        ],
+        [
+          "atlas",
+          "pointerup",
+          181.98062133789062,
+          261.9674987792969,
+          "touch",
+          77978.90000000037,
+          true
+        ],
+        [
+          "chartAll",
+          "pointerdown",
+          390.546875,
+          67,
+          "touch",
+          84702.19999999925,
+          true
+        ],
+        [
+          "chartAll",
+          "pointerup",
+          390.546875,
+          67,
+          "touch",
+          84841.69999999925,
+          true
+        ],
+        [
+          "chartAll",
+          "click",
+          391,
+          67,
+          "touch",
+          84841.69999999925,
+          true
+        ],
+        [
+          "atlas",
+          "pointerdown",
+          253.5812530517578,
+          291.80108642578125,
+          "touch",
+          84914.29999999888,
+          true
+        ],
+        [
+          "atlas",
+          "pointermove",
+          217.78094482421875,
+          275.88983154296875,
+          "touch",
+          85011,
+          true
+        ],
+        [
+          "atlas",
+          "pointermove",
+          181.98062133789062,
+          261.9674987792969,
+          "touch",
+          85088.90000000037,
+          true
+        ],
+        [
+          "atlas",
+          "pointerup",
+          181.98062133789062,
+          261.9674987792969,
+          "touch",
+          85671,
+          true
+        ],
+        [
+          "chartIn",
+          "pointerdown",
+          546.546875,
+          67,
+          "touch",
+          87156.29999999888,
+          true
+        ],
+        [
+          "chartIn",
+          "pointerup",
+          546.546875,
+          67,
+          "touch",
+          89017.19999999925,
+          true
+        ],
+        [
+          "chartIn",
+          "click",
+          547,
+          67,
+          "touch",
+          89017.19999999925,
+          true
+        ],
+        [
+          "chartAll",
+          "pointerdown",
+          390.546875,
+          67,
+          "touch",
+          105311.79999999888,
+          true
+        ],
+        [
+          "chartAll",
+          "pointerup",
+          390.546875,
+          67,
+          "touch",
+          105361.40000000037,
+          true
+        ],
+        [
+          "chartAll",
+          "click",
+          391,
+          67,
+          "touch",
+          105361.40000000037,
+          true
+        ],
+        [
+          "atlas",
+          "pointerdown",
+          253.5812530517578,
+          291.80108642578125,
+          "touch",
+          105430,
+          true
+        ],
+        [
+          "atlas",
+          "pointermove",
+          217.78094482421875,
+          275.88983154296875,
+          "touch",
+          105510.09999999963,
+          true
+        ],
+        [
+          "atlas",
+          "pointermove",
+          181.98062133789062,
+          261.9674987792969,
+          "touch",
+          105990.5,
+          true
+        ],
+        [
+          "atlas",
+          "pointerup",
+          181.98062133789062,
+          261.9674987792969,
+          "touch",
+          107734.5,
+          true
+        ],
+        [
+          "chartIn",
+          "pointerdown",
+          546.546875,
+          67,
+          "touch",
+          107735.19999999925,
+          true
+        ],
+        [
+          "chartIn",
+          "pointerup",
+          546.546875,
+          67,
+          "touch",
+          107735.19999999925,
+          true
+        ],
+        [
+          "chartIn",
+          "click",
+          547,
+          67,
+          "touch",
+          107735.19999999925,
+          true
+        ]
+      ],
+      "rawGapMs": 0.6999999992549419,
+      "delayedGapMs": 1485.2999999988824,
+      "dragEnds": [
+        [
+          181.98062133789062,
+          261.9674987792969
+        ],
+        [
+          181.98062133789062,
+          261.9674987792969
+        ],
+        [
+          181.98062133789062,
+          261.9674987792969
+        ]
+      ],
+      "dragLengths": [
+        [
+          217.78094482421875,
+          275.88983154296875
+        ],
+        [
+          181.98062133789062,
+          261.9674987792969
+        ],
+        [
+          217.78094482421875,
+          275.88983154296875
+        ],
+        [
+          181.98062133789062,
+          261.9674987792969
+        ],
+        [
+          217.78094482421875,
+          275.88983154296875
+        ],
+        [
+          181.98062133789062,
+          261.9674987792969
+        ]
+      ],
+      "post": {
+        "region": "windstars.base.network.creekwind",
+        "layer": "L0",
+        "xyz": [
+          295.90234375,
+          20.654373779296876,
+          113.04888916015625
+        ],
+        "yaw": 0
+      },
+      "final": {
+        "region": "windstars.base.network.creekwind",
+        "layer": "L0",
+        "xyz": [
+          295.9027099609375,
+          20.65416015625,
+          113.04898071289062
+        ],
+        "yaw": 0
+      }
+    }
+  ]
+}

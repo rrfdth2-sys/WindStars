@@ -1,0 +1,266 @@
+{
+  "schema": "windstars.v01-f.private-blackbox.1",
+  "lane": "field",
+  "browser": "158.0.8127.0",
+  "status": "PASS scoped WebGL only",
+  "platform": "Chromium / SwiftShader mobile touch emulation, native RAF, not Android",
+  "viewport": {
+    "width": 844,
+    "height": 390
+  },
+  "entry": "https://appassets.androidplatform.net/index.html",
+  "payload": {
+    "files": 71,
+    "bytes": 19786921,
+    "sha256": "35526e15b6988bc9909eecd9dd70000a8b772c10759f853ce8dcef86de6f3ee8"
+  },
+  "fixture": "Isolated synthetic save v2, never session storage; no gameplay hooks",
+  "admission": "HOLD",
+  "signing": "NOT RUN",
+  "android": "NOT RUN",
+  "runs": [
+    {
+      "key": "gate",
+      "position": {
+        "region": "windstars.base.network.creekwind",
+        "layer": "L0",
+        "xyz": [
+          307.3866,
+          19.4563,
+          115.4748
+        ],
+        "yaw": 1.3899719228665923
+      },
+      "files": 63,
+      "privateFiles": 38,
+      "bytes": 19768225,
+      "errors": [],
+      "images": {
+        "gate-opened.png": "a98fdddcd83b16c8bb9aedb65871978879bf8ccf44060f47cbf40ed35df25574",
+        "gate-beds.png": "5caf19b5b3994ede46a4b5b62844d465256e1417fb0ff823a7737cb2f00b0790"
+      },
+      "samples": [
+        {
+          "label": "ready",
+          "place": "溪风村",
+          "layer": "L0  ·  19 m",
+          "context": "点按 ◇  开启",
+          "perf": "0.8 FPS  1303.4 ms\n65 次绘制  243647 三角面\n25 刚体  893 碰撞体\n100% 分辨率  169.4 MB JS",
+          "canvas": [
+            725,
+            335
+          ],
+          "memory": 153396480,
+          "t": 25437
+        },
+        {
+          "label": "open",
+          "place": "溪风村",
+          "layer": "L0  ·  19 m",
+          "context": "点按 ◇  关闭",
+          "perf": "2.0 FPS  511.1 ms\n65 次绘制  243791 三角面\n25 刚体  893 碰撞体\n100% 分辨率  117.5 MB JS",
+          "canvas": [
+            725,
+            335
+          ],
+          "memory": 123089247,
+          "t": 44338
+        },
+        {
+          "label": "beds",
+          "place": "溪风村",
+          "layer": "L0  ·  19 m",
+          "context": "",
+          "perf": "2.0 FPS  488.9 ms\n63 次绘制  239567 三角面\n25 刚体  893 碰撞体\n100% 分辨率  120.3 MB JS",
+          "canvas": [
+            725,
+            335
+          ],
+          "memory": 124259515,
+          "t": 56774
+        }
+      ],
+      "boot": {
+        "ready": true,
+        "time": 24591,
+        "active": "https://appassets.androidplatform.net/index.html",
+        "noDebug": true,
+        "trialFree": true,
+        "webgl": true
+      },
+      "initial": {
+        "region": "windstars.base.network.creekwind",
+        "layer": "L0",
+        "xyz": [
+          307.3865966796875,
+          19.456219329833985,
+          115.47480010986328
+        ],
+        "yaw": 1.3899719228665923
+      },
+      "beds": {
+        "region": "windstars.base.network.creekwind",
+        "layer": "L0",
+        "xyz": [
+          312.34234619140625,
+          18.935740127563477,
+          114.5685806274414
+        ],
+        "yaw": 1.3899719228665923
+      },
+      "final": {
+        "region": "windstars.base.network.creekwind",
+        "layer": "L0",
+        "xyz": [
+          312.3884582519531,
+          18.929804458618165,
+          114.55918884277344
+        ],
+        "yaw": 1.3899719228665923
+      }
+    },
+    {
+      "key": "bridge",
+      "position": {
+        "region": "windstars.base.network.creekwind",
+        "layer": "L0",
+        "xyz": [
+          343.8872,
+          18.4536,
+          85.0415
+        ],
+        "yaw": 0.4636476090008061
+      },
+      "files": 63,
+      "privateFiles": 38,
+      "bytes": 19768225,
+      "errors": [],
+      "images": {
+        "bridge-on-deck.png": "7730e37df504cd53c283503db846f522e7cf0528aa43820b4f9dfd546e3b6b9e"
+      },
+      "samples": [
+        {
+          "label": "ready",
+          "place": "溪风村",
+          "layer": "L0  ·  18 m",
+          "context": "",
+          "perf": "1.6 FPS  645.0 ms\n48 次绘制  260716 三角面\n25 刚体  893 碰撞体\n100% 分辨率  180.7 MB JS",
+          "canvas": [
+            725,
+            335
+          ],
+          "memory": 191750174,
+          "t": 20885
+        },
+        {
+          "label": "deck",
+          "place": "溪风村",
+          "layer": "L0  ·  18 m",
+          "context": "",
+          "perf": "3.8 FPS  266.6 ms\n45 次绘制  240828 三角面\n25 刚体  893 碰撞体\n100% 分辨率  118.2 MB JS",
+          "canvas": [
+            725,
+            335
+          ],
+          "memory": 123059635,
+          "t": 65705
+        },
+        {
+          "label": "opposite",
+          "place": "溪风村",
+          "layer": "L0  ·  17 m",
+          "context": "",
+          "perf": "3.3 FPS  300.0 ms\n39 次绘制  234940 三角面\n25 刚体  890 碰撞体\n100% 分辨率  123.1 MB JS",
+          "canvas": [
+            725,
+            335
+          ],
+          "memory": 128442697,
+          "t": 89748
+        },
+        {
+          "label": "return",
+          "place": "溪风村",
+          "layer": "L0  ·  18 m",
+          "context": "",
+          "perf": "3.3 FPS  300.0 ms\n49 次绘制  260790 三角面\n25 刚体  893 碰撞体\n100% 分辨率  123.6 MB JS",
+          "canvas": [
+            725,
+            335
+          ],
+          "memory": 130466288,
+          "t": 149919
+        }
+      ],
+      "boot": {
+        "ready": true,
+        "time": 20126,
+        "active": "https://appassets.androidplatform.net/index.html",
+        "noDebug": true,
+        "trialFree": true,
+        "webgl": true
+      },
+      "start": {
+        "region": "windstars.base.network.creekwind",
+        "layer": "L0",
+        "xyz": [
+          343.88720703125,
+          18.453533782958985,
+          85.04150390625
+        ],
+        "yaw": 0.4636476090008061
+      },
+      "out": [
+        [
+          349.11669921875,
+          18.063221588134766,
+          74.58622741699219
+        ],
+        [
+          350.1105041503906,
+          18.035631790161133,
+          72.59770965576172
+        ]
+      ],
+      "bank": [
+        [
+          354.9729309082031,
+          17.48825325012207,
+          62.87421798706055
+        ],
+        [
+          356.3863830566406,
+          17.366171493530274,
+          60.08909606933594
+        ]
+      ],
+      "returned": [
+        [
+          351.8687744140625,
+          17.987442626953126,
+          69.12784576416016
+        ],
+        [
+          346.7552795410156,
+          18.129185333251954,
+          79.35786437988281
+        ],
+        [
+          343.45391845703125,
+          18.466990127563477,
+          85.99032592773438
+        ]
+      ],
+      "final": {
+        "region": "windstars.base.network.creekwind",
+        "layer": "L0",
+        "xyz": [
+          343.45391845703125,
+          18.466972961425782,
+          85.99032592773438
+        ],
+        "yaw": 0.4636476090008061
+      }
+    }
+  ]
+}

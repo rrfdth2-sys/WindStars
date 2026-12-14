@@ -22,6 +22,7 @@ assert(
       "distance",
       "enter",
       "stone",
+      "heldOpen",
       "cycling",
       "delayedFailure",
     ].includes(lane) &&
@@ -265,7 +266,7 @@ async function runAt(key, position, fn, opts = {}) {
     position,
     files: 0,
     privateFiles: 0,
-    ...(opts.sleeping ? { privateReads: 0 } : {}),
+    ...(opts.sleeping || opts.retention ? { privateReads: 0 } : {}),
     bytes: 0,
     errors: [],
     images: {},
@@ -292,7 +293,7 @@ async function runAt(key, position, fn, opts = {}) {
       log.files++;
       if (n.startsWith("v01f/")) log.privateFiles++;
     }
-    if (opts.sleeping && n.startsWith("v01f/")) {
+    if ((opts.sleeping || opts.retention) && n.startsWith("v01f/")) {
       log.privateReads++;
       if (opts.wait && !opts.wait.waited && n.endsWith(".json")) {
         opts.wait.waited = true;
@@ -956,6 +957,7 @@ try {
     distance,
     enter,
     stone,
+    heldOpen,
     cycling,
     delayedFailure,
   }[lane]();
@@ -1322,5 +1324,91 @@ async function stone() {
       },
       opts,
     );
+  }
+}
+
+// A real fast-travel exit is separately tested, not claimed as walking or
+// a new transport path. An open house/gate may not be silently shut or erased.
+async function heldOpen() {
+  assert.equal(summary.residency, "near-1");
+  const reference = read("checks/v01-f/proximity/cycling-r2.json");
+  assert.equal(reference.payload.sha256, summary.web.sha256);
+  assert.equal(reference.status, "PASS scoped WebGL only");
+  const { loaded, cleared } = reference.runs[0].cycles[1];
+  assert(loaded[3] > cleared[3] && loaded[2] === cleared[2]);
+  const home = layout.plots.find((q) => q.id === "cw-home");
+  const inside = where("cw-home inside closed", (-home.yaw * Math.PI) / 180);
+  const garden = where("garden handle"),
+    to = where("garden beyond beds");
+  garden.yaw = Math.atan2(to.xyz[0] - garden.xyz[0], garden.xyz[2] - to.xyz[2]);
+  for (const [key, start, open, close] of [
+    ["open-house", inside, "开门", "关门"],
+    ["open-gate", garden, "开启", "关闭"],
+  ]) {
+    const result = await runAt(
+      key,
+      start,
+      async ({ page, waitPrompt, stick, log, measure, persist, waitName }) => {
+        log.start = await persist();
+        startStable(log.start, start);
+        if (key === "open-house") {
+          await stick(0, 7, async () => await waitPrompt(open));
+          await frames(page, 4);
+        } else await waitPrompt(open);
+        const handle = await measure("handle");
+        assert(
+          handle.context.endsWith(open) && !handle.context.includes("退后"),
+        );
+        await page.tap("#F");
+        await waitPrompt(close);
+        await frames(page, 8);
+        const latched = await measure("latched");
+        assert(latched.context.endsWith(close));
+        await page.tap("#map");
+        await page.tap("#wayFast");
+        assert(await page.locator("#site-0").isEnabled());
+        await page.tap("#site-0");
+        await waitName("风语草原");
+        assert(!(await page.locator("dialog").isVisible()));
+        // Observe the same capped RAF cadence the host consumes, without
+        // modifying any clocks or controls. More than two release periods.
+        log.interval = await page.evaluate(
+          () =>
+            new Promise((resolve) => {
+              let elapsed = 0,
+                n = 0,
+                last;
+              function check(t) {
+                if (last !== undefined)
+                  elapsed += Math.min(Math.max(0, (t - last) / 1000), 0.1);
+                last = t;
+                n++;
+                if (elapsed >= 4.2) resolve({ frames: n, capped: elapsed });
+                else requestAnimationFrame(check);
+              }
+              requestAnimationFrame(check);
+            }),
+        );
+        const remote = count(await measure("distant"));
+        assert.deepEqual(remote.slice(2), loaded.slice(2));
+        assert.equal(log.privateReads, 38);
+        log.end = await persist();
+        startStable(log.end, farStart());
+        await page.tap("#map");
+        await page.tap("#chartAll");
+        assert.equal(
+          await page.locator("#atlas").getAttribute("aria-busy"),
+          null,
+        );
+        await frames(page, 3);
+        await page.tap("#close");
+        await frames(page, 3);
+        const retained = count(await measure("still-mounted"));
+        assert.deepEqual(retained.slice(2), remote.slice(2));
+        assert.equal(log.privateReads, 38);
+      },
+      { retention: true },
+    );
+    startStable(result.final, farStart());
   }
 }
