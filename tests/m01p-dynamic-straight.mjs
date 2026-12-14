@@ -7,10 +7,14 @@ import {withBrowser,manual,ready} from "./browser.mjs";
 const extended=process.env.M01P_EXTEND==="1";
 const out=process.argv[2] || ".studio-build/m01p";
 mkdirSync(out,{recursive:true});
+const aInputs=process.env.M01P_A_ROOT || process.env.M01P_A_ZIP
+ ? await (await import("./m01p-stage-a.mjs")).stagePartnerA(process.env.M01P_A_ROOT,process.env.M01P_A_ZIP)
+ : null;
 await withBrowser(async page=>{
+ if(aInputs)await page.route("**/__m01a_pinned__.mjs",route=>route.fulfill({contentType:"application/javascript",body:aInputs.module}));
  await manual(page);
  await page.goto("/");await ready(page);
- const result=await page.evaluate(async(extended)=>{
+ const result=await page.evaluate(async({extended,aConfig})=>{
   const {R,T,Physics,step}=await import("/tests/m01p-host-deps.ts");
   const {scene,camera,renderer,phys,p}=debug;
   const old=JSON.stringify([localStorage,sessionStorage,p.toArray(),phys.carriers.length]);
@@ -84,7 +88,10 @@ await withBrowser(async page=>{
     const drag=sign*Math.min(Math.abs(v)*m/step,108+34*Math.abs(v));
     const brake=mode==="brake"?sign*Math.min(brakeBudget,Math.max(0,Math.abs(v)*m/step-Math.abs(drag))):0;
     const traction=mode==="drive"?640:0;
-    body.addForce(V(traction-drag-brake,0,0),true);
+    // The optional, separately audited A adapter requests net acceleration only.
+    // A bounded motor compensates calibrated drag; solver alone advances pose.
+    const motor=typeof mode==="number"?Math.max(-900,Math.min(640,mode*m+drag)):traction;
+    body.addForce(V(motor-drag-brake,0,0),true);
     w.step();sync();
     if(treads.some(t=>rails.some(r=>contacts(t,r)>0)))supportTicks++;
     if(flanges.some(t=>rails.some(r=>contacts(t,r)>0)))flangeTicks++;
@@ -180,16 +187,73 @@ await withBrowser(async page=>{
     paced(0,900,30),paced(60,900,30),paced(120,900,30),paced(60,480,30),paced(60,900,120),
     paced(0,900,30,2.75),paced(60,900,30,2.75),paced(120,900,30,2.75),
   ]:null;
+  let coupledA=null;
+  if(aConfig){
+    const {createSim,validateFlatProxy}=await import("/__m01a_pinned__.mjs");
+    const {edgeId,targetS,holdTicks}=validateFlatProxy(aConfig);
+    const spec=aConfig.a.carts[0], window=aConfig.evidence.stationSafety.windowM;
+    const create=()=>createSim(aConfig.a,{physicalEdgeId:edgeId});
+    const feedback=(s,tick,patch={})=>({schema:"windstars.m01.feedback.v1",tick,edgeId,dir:1,
+      s:s.x-X,speed:Math.abs(s.vx),stopped:Math.abs(s.vx)<=.001,fault:null,...patch});
+    const actuator=(s,cmd)=>{
+      if(cmd.stopReason||cmd.targetSpeedMps<s.vx){
+        const strength=cmd.brakeMps2||spec.serviceBrake;
+        return Math.max(-strength, -Math.max(s.vx,0)/step);
+      }
+      return Math.min(spec.accel,Math.max(0,(cmd.targetSpeedMps-s.vx)/step));
+    };
+    const wrongRig=rig(),badSim=create(), initial=wrongRig.sample();
+    const wrong=badSim.physicalFeedback(feedback(initial,0,{edgeId:"e_depot"}));
+    for(let j=0;j<18;j++)wrongRig.advance(actuator(wrongRig.sample(),wrong));
+    const wrongID={reply:wrong,displacement:wrongRig.sample().x-initial.x,finalSpeed:Math.abs(wrongRig.sample().vx)};
+    wrongRig.w.free();
+    function trial(inject=false){
+     const a=rig(), sim=create(), trace=[];
+     let status=null, firstOverrun=null, maxOverrun=0, maxS=0, dwell=0, fault=null, latched=null, emergencyWindow=null;
+     for(let k=0;k<450;k++){
+      const before=a.sample(), testFault=inject&&k===48?"obstruction":null;
+      const cmd=sim.physicalFeedback(feedback(before,k,{fault:testFault}));
+      if(testFault)fault={k,before,cmd};
+      if(fault&&k===fault.k+1)latched=cmd;
+      // Local host cap and emergency policy are independent of controller status.
+      const authority=firstOverrun||emergencyWindow;
+      const net=authority?Math.max(-spec.emergencyBrake,-Math.max(before.vx,0)/step):actuator(before,cmd);
+      a.advance(net);
+      const after=a.sample(), dx=after.x-before.x, s=after.x-X,
+        delta=dx-cmd.moveGrantM, h=Math.hypot(after.vx,after.vz);
+      maxS=Math.max(s,maxS);maxOverrun=Math.max(maxOverrun,delta);
+      if(k%4===0||testFault||cmd.stopReason)trace.push({k,s,speed:h,target:cmd.targetSpeedMps,grant:cmd.moveGrantM,dx,overrun:delta,reason:cmd.stopReason,net});
+      if(!inject&&!firstOverrun&&delta>.001){
+       firstOverrun={k,sBefore:before.x-X,sAfter:s,speedBefore:before.vx,target:cmd.targetSpeedMps,
+        grant:cmd.moveGrantM,actual:dx,overrun:delta,reason:cmd.stopReason};
+      }
+      if(testFault)emergencyWindow={k,x:before.x};
+      if(inject&&emergencyWindow && k>emergencyWindow.k && h<=.001){
+        status="EMERGENCY_STOP";break;
+      }
+      dwell=(Math.abs(s-targetS)<=window && h<=.001)?dwell+1:0;
+      if(dwell>=holdTicks){status=firstOverrun?"HOLD_GRANT_VIOLATION":"PASS_STATION";break;}
+      if(firstOverrun&&h<=.001){status="HOLD_GRANT_VIOLATION";break;}
+     }
+     const final=a.sample();
+     const out={status:status??"HOLD_NOT_SETTLED",maxOverrun,firstOverrun,maxS,dwell,
+      finalS:final.x-X,finalSpeed:Math.hypot(final.vx,final.vz),targetS,centerError:Math.abs(final.x-X-targetS),
+      fault,latched,safeRetreatAfterFaultM:fault?final.x-fault.before.x:null,trace,...a.stats()};
+     a.w.free();return out;
+    }
+    coupledA={edgeId,targetS,strokeSeconds:step,stationWindow:window,requiredDwell:holdTicks,wrongID,
+      nominal:trial(false),emergency:trial(true)};
+  }
   const brake=condition("brake",true);
   return {source:"WindStars Physics class and Rapier step in isolated browser only; flat dynamic cart, fixed straight orientation, no production model",
    dt:step,length,rail:{innerGauge:1,centerGauge:1.06,aboveBase:railY,railHeadWidth:.06},
    cart:{length:2.4,width:1.24,loadedBodyHeight:1.335,axleSpacing:1.56,nominalMassKg:280,ccd:true},
    force:{tractionN:640,brakeN:900,rollingResistanceN:108,speedDragNsM:34,guideImpulseNs:85},
-   coast,brake,guided,obstacle,loadedComparisons,
+   coast,brake,guided,obstacle,loadedComparisons,coupledA,
    hostUnchanged:JSON.stringify([localStorage,sessionStorage,p.toArray(),phys.carriers.length])===old,
    renderCalls:renderer.info.render.calls,
    notRun:["curves, grades and turnout", "riding and player occupancy integration", "suspension, wheel torque or variable loads", "lifts and save/load", "Android and production asset authorization"]};
- },extended);
+ },{extended,aConfig:aInputs?.config??null});
  console.log(JSON.stringify(result));
  assert(result.hostUnchanged&&result.renderCalls>70);
  const {coast,brake,guided,obstacle}=result;
@@ -223,7 +287,17 @@ await withBrowser(async page=>{
      assert(c.wheelVisual.spokeAngles.every(a=>Math.abs(a-c.wheelVisual.observedPhase)<1e-8));
    }
  }
+ if(aInputs){
+  const c=result.coupledA;
+  assert(c.edgeId==="m01p-flat-proxy"&&c.targetS===7.5);
+  assert(c.wrongID.reply.stopReason==="invalid-feedback"&&c.wrongID.reply.moveGrantM===0);
+  assert(Math.abs(c.wrongID.displacement)<.001&&c.wrongID.finalSpeed<.001);
+  assert(c.emergency.fault.cmd.stopReason==="physical-obstruction"&&c.emergency.fault.cmd.moveGrantM===0);
+  assert(c.emergency.latched?.stopReason==="fault-latched");
+  assert(c.emergency.status==="EMERGENCY_STOP"&&c.emergency.finalSpeed<=.001&&c.emergency.maxS<7.5);
+  result.coupledA.provenance=aInputs.provenance;
+ }
  const img=join(out,"straight-dynamic-brake.png");await page.screenshot({path:img,timeout:90000});
  result.screenshotSha256=createHash("sha256").update(readFileSync(img)).digest("hex");
- writeFileSync(join(out,"dynamic-straight.json"),JSON.stringify(result,null,2)+"\n");
+ writeFileSync(join(out,aInputs?"coupled-a-flat.json":"dynamic-straight.json"),JSON.stringify(result,null,2)+"\n");
 },{viewport:{width:1136,height:540},deviceScaleFactor:1,isMobile:false,hasTouch:false});
