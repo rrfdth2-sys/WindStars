@@ -1,0 +1,101 @@
+{
+  "schema": "windstars.dev.lab.stair-fit.1",
+  "id": "lab:bridging:guarded-stair-meadow-south-v1",
+  "admission": "vetted-lab-candidate",
+  "scope": "isolated-development-only",
+  "productionImport": false,
+  "asset": {
+    "id": "facadegaikan:bridging:bridging-stairs",
+    "geometrySha256": "4836af82da36b0c9e1b15f4ecbe2c62759e6102da7973106af8dade440099d09",
+    "glbSha256": "e99f780b97992a388c79cedea7ab0371dfa47fa3cb7b71a489bf324f50940a08",
+    "triangles": 320
+  },
+  "evidence": {
+    "sourceCommit": "eda1f547282c34630c4e70d57dda9d4488acae83",
+    "rawSha256": "d22545407983f8a14f2137723c88acd2d1ba3570906f4fdbe1b26d937c6d45cc",
+    "path": "checks/e10b/bridging/grounded-fit-support-proof-eda1f54.json.gz"
+  },
+  "transform": {
+    "x": -8,
+    "y": 18.033966476913694,
+    "z": 120.25,
+    "yawRadians": -3.141592653589793,
+    "bearing": "south-uphill",
+    "layer": "L0"
+  },
+  "foundation": {
+    "profile": "surveyed-draped-solid",
+    "terrainSamples": 161,
+    "footingSections": 24,
+    "approachM": 2.25,
+    "outerM": 4.9,
+    "widthM": 2.6,
+    "riseM": 0.78,
+    "grade": [
+      0.05517815768224654,
+      0.1876248522859214
+    ],
+    "naturalHeightRangeM": [
+      17.4571723311931,
+      18.95018154698011
+    ],
+    "measuredBearingClearanceM": [
+      0.006000000000000227,
+      0.5619230639302621
+    ],
+    "maxVisibleFillM": 0.3813216566471179,
+    "underlay": "measured-ground-with-embedded-masonry",
+    "earthCut": false
+  },
+  "roles": {
+    "steps": "original-indexed-stair-triangle-mesh",
+    "approaches": "visible-fixed-structural-support",
+    "footings": "visible-fixed-measured-embed",
+    "guard": "visible-solid-no-auto-climb-per-collider",
+    "controller": "unchanged"
+  },
+  "limits": {
+    "maxApproachGrade": 0.21,
+    "minApproachGrade": 0.02,
+    "minBearingClearanceM": 0.006,
+    "maxBearingClearanceM": 0.72,
+    "terrainMinY": 3.5,
+    "terrainConcordanceM": 0.095,
+    "maxOuterShoulderDeltaM": 0.25,
+    "maxShoulderCrossfallM": 0.125,
+    "nominalFootingEmbedM": 0.06,
+    "maxPositiveSeatErrorM": 0.035,
+    "widthM": 2.6,
+    "coverOverlapM": 0.012,
+    "negativeGapM": 0.3,
+    "minNegativeMissingSamplesPerLine": 15,
+    "maxCenterOffsetM": 0.62,
+    "minDiagonalPressureFrames": 12,
+    "guideSections": 6,
+    "guideThicknessM": 0.12,
+    "footingSections": 24,
+    "steps": [
+      0.26,
+      0.52,
+      0.78
+    ],
+    "laneOffsets": [
+      0,
+      -0.62,
+      0.62,
+      -0.82,
+      0.82
+    ],
+    "expectedSampledSeamLines": 10,
+    "expectedSamplesPerLine": 41,
+    "expectedStraightRuns": 10,
+    "expectedDiagonalRuns": 4
+  },
+  "unsupportedEdge": {
+    "unguardedCandidate": false,
+    "unmarkedAutoClimbGuide": false,
+    "verifiedPath": "complete-measured-composite-only",
+    "highSideNegative": "structural-gap-and-world-void",
+    "lowSideNegative": "structural-gap-supported-by-existing-soil"
+  }
+}
