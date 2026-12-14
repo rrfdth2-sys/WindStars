@@ -65,11 +65,15 @@ await withBrowser(async page=>{
  const layers=[];
  for(const [id,layer,bottom] of [[U,"L-1",-5],[D,"L-2",-17]]){
    const write=await page.evaluate(({bottom,prefix,stamp})=>{
-     const {book,world,p}=debug;
-     const at=p.clone().set(114.5,bottom+.4+.035,154.5);
-     const record=world.locate(at,.21);
-     book.data.position=record;
-     const persisted=book.persist();
+     const {book,world,p,game,simulate,save}=debug;
+     // Reload triggers the host pagehide save: move the actual avatar first,
+     // not merely the temporary SaveBook record which pagehide replaces.
+     game.warp(114.5,bottom+.4,154.5,-.21);
+     for(let i=0;i<12;i++)simulate(1/60);
+     const at=p.clone();
+     save();
+     const record=book.data.position;
+     const persisted=book.writable&&record!==null;
      const key=[...Object.keys(sessionStorage)].find(k=>k.startsWith(prefix+stamp+":"))??null;
      return {persisted,record,layer:world.layer(at),key,liveRestore:world.restore(record)?.toArray()??null,stored:!!key&&sessionStorage.getItem(key)?.includes(record.region)};
    },{bottom,prefix,stamp:gates.stamp});
@@ -88,7 +92,8 @@ await withBrowser(async page=>{
    },{record:write.record,key:write.key});
    if(fresh.layer!==layer)console.error(JSON.stringify({expected:layer,write,fresh}));
    assert.equal(fresh.layer,layer);assert(fresh.visible&&!fresh.spacer);
-   assert(JSON.stringify(fresh.located).includes(id));assert.deepEqual(fresh.record,write.record);
+   assert(JSON.stringify(fresh.located).includes(id));assert.equal(fresh.record.region,write.record.region);assert.equal(fresh.record.layer,write.record.layer);
+   assert(Math.hypot(...fresh.record.xyz.map((x,i)=>x-write.record.xyz[i]))<.025);
    assert(Math.abs(fresh.p[0]-114.5)<.02&&Math.abs(fresh.p[1]-(bottom+.4))<.09&&Math.abs(fresh.p[2]-154.5)<.02);
    layers.push({write,fresh});
  }
