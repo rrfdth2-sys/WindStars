@@ -110,12 +110,17 @@ async function thumbWalk(){
  try{
    await dev.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{...point,y:point.y-32}]});
    assert.notEqual(await p.locator('#stick > div').evaluate(n=>n.style.transform),'translate(0px, 0px)');
-   await p.waitForFunction(({slot,xyz})=>{
-    const cur=JSON.parse(localStorage.getItem(slot)).position.xyz;
-    return Math.hypot(cur[0]-xyz[0],cur[2]-xyz[2])>.12;
-   },{slot,xyz:before.position.xyz},{timeout:15000});
+   // Count frames, rather than waiting for the 4s simulation-time autosave
+   // under an arbitrarily throttled software renderer.
+   await p.evaluate(async()=>{for(let i=0;i<20;i++)await new Promise(requestAnimationFrame)});
  }finally{await dev.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await dev.detach()}
- assert.equal(await p.locator('#stick > div').evaluate(n=>n.style.transform),'');
+ await p.waitForFunction(()=>document.querySelector('#stick > div').style.transform==='');
+ // Closing the ordinary settings menu saves current grounded position.
+ await p.tap('#settings');await p.tap('#close');
+ await p.waitForFunction(({slot,xyz})=>{
+   const cur=JSON.parse(localStorage.getItem(slot)).position.xyz;
+   return Math.hypot(cur[0]-xyz[0],cur[2]-xyz[2])>.12;
+ },{slot,xyz:before.position.xyz},{timeout:20000});
  const after=await read();
  assert.equal(after.position.layer,before.position.layer);
  return Math.hypot(after.position.xyz[0]-before.position.xyz[0],after.position.xyz[2]-before.position.xyz[2]);
@@ -128,7 +133,7 @@ function compare(before,after){
  const d=Math.hypot(...after.position.xyz.map((n,i)=>n-before.position.xyz[i]));assert(d<.36,JSON.stringify({d,before:before.position,after:after.position}));return d;
 }
 try{
- await boot(old); await p.goto(url,{timeout:45000});await ready();
+ await boot(old);
  const envelope=JSON.parse(readFileSync(fixturePath));assert.equal(sha(envelope.payload),envelope.sha256);
  const fixture=JSON.parse(envelope.payload);
  Object.assign(fixture,{enabled:[],position:{region:'windstars.base.network.prism-atrium',layer:'L-1',xyz:[-.65,.012,0],yaw:1.61},
