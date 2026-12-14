@@ -1,0 +1,221 @@
+{
+  "schema": "windstars.b25.combined-web-evidence/1",
+  "source": "49de70ae96217fb7c356bb05e28964af78568383",
+  "control": "68d391d4a4cf95286cb4b298fdbf66c57d35bd23",
+  "diagnostics": "1ce9f62249587b4e2c3118aa60f15470d2640a5f",
+  "web": {
+    "files": 71,
+    "bytes": 19785138,
+    "sha256": "ad6dddd474e6c7fcc9b96c6bbfa19121eceb178d22dc265bb9a702d8ceab71e4"
+  },
+  "uncompressedBytes": {
+    "b24": 18760805,
+    "f05a": 19784056,
+    "vsB24": 1024333,
+    "vsF05a": 1082
+  },
+  "prepared": {
+    "regular": {
+      "source": "86a48936e749581298d5d48b1a94b60f7188b5ab45626547ab04dd09dd6365e6",
+      "star": 1,
+      "walkM": 11.979,
+      "restoreMm": [
+        0.952,
+        17.573
+      ],
+      "label": "版本 0.4.0 · B25",
+      "changedCamera": "Not a matched benchmark. Different player poses and shared-load software rendering.",
+      "grassland": [
+        {
+          "phase": "B24",
+          "bootMs": 31703.641,
+          "frameSampleCount": 16,
+          "rafMedianMs": 1175,
+          "rafMaxMs": 2599.9,
+          "drawCalls": 1074,
+          "triangles": 1749293,
+          "rigidBodies": 25,
+          "colliders": 805,
+          "jsHeapBytes": 128541369,
+          "renderPixels": [
+            725,
+            335
+          ]
+        },
+        {
+          "phase": "F05a-version",
+          "bootMs": 54204.174,
+          "frameSampleCount": 16,
+          "rafMedianMs": 375,
+          "rafMaxMs": 3383.2,
+          "drawCalls": 1073,
+          "triangles": 1743921,
+          "rigidBodies": 25,
+          "colliders": 932,
+          "jsHeapBytes": 131910892,
+          "renderPixels": [
+            725,
+            335
+          ]
+        },
+        {
+          "phase": "F05a-version-reopen",
+          "bootMs": 64410.32,
+          "frameSampleCount": 16,
+          "rafMedianMs": 2341.6,
+          "rafMaxMs": 4133.1,
+          "drawCalls": 1164,
+          "triangles": 1752863,
+          "rigidBodies": 25,
+          "colliders": 932,
+          "jsHeapBytes": 125492021,
+          "renderPixels": [
+            725,
+            335
+          ]
+        }
+      ]
+    },
+    "boundary": {
+      "source": "36217e786eba6bcce7c51cf52491f807f131d7a501320d6b8a9193b6e28be718",
+      "importBackup": "unchanged",
+      "crossedXmeters": [
+        239.997314453125,
+        251.39068603515625,
+        251.39004516601562,
+        244.548828125
+      ],
+      "restoredMm": [
+        0.879,
+        0.856,
+        0.645,
+        0.614
+      ],
+      "maxDriftZmm": 24.234497070324323,
+      "returnOnly": "Old version replayed only AFTER returning to the old meadow; not an Android downgrade."
+    },
+    "map": {
+      "source": "921e368f66845aa8c646a60e5014bef6330891dd1fd456f1ad4bfb3365252bdd",
+      "positiveAnchors": 2,
+      "negativeAnchors": 3,
+      "radarAndAtlas": true,
+      "rapidGapMs": 0.09999999962747097,
+      "controlGapMs": 3409.10000000149,
+      "rgba": "c670bba8f083f2793e6508f0df368f67042bace11c9e005a4b84bc745f109edf",
+      "png": "1933717ad666bff6ee8870e64d06c0f10a93e0a486236722271703b9863c29ba",
+      "postCloseErrorMm": 4.247052131715009
+    }
+  },
+  "negatives": [
+    "wrong package",
+    "upgrade code",
+    "wrong signer",
+    "world transverse",
+    "stale Web",
+    "old progress",
+    "metadata",
+    "backup",
+    "seam restore",
+    "RGBA",
+    "wrong map anchor",
+    "untrusted input",
+    "timing"
+  ],
+  "sameSignerReadiness": {
+    "reference": {
+      "applicationId": "art.windstars.realm.release",
+      "versionName": "0.4.0",
+      "versionCode": 24,
+      "minSdk": 26,
+      "targetSdk": 35,
+      "declaresNetwork": false,
+      "permissions": [],
+      "aligned16KiB": true,
+      "sha256": "7450f311861139f418a50fd06a62f0dab7ad19bb8cda4a19b3cb13f4c8e68658",
+      "bytes": 13532592,
+      "v2": true,
+      "v3": true,
+      "singleCertificateSha256": "1bf07bcb9a4d56968f89082c5dd29bb1390bad86a9e66c6fe10f38c3244c3393"
+    },
+    "control": {
+      "scope": "Only B24 world plus settings UI. Separate unsigned SDK fixture, not a village package.",
+      "sha256": "0003d75075185f20dbb2f62d2b8c99f7457aeba4867643fe955a9f5f81f4fcb2",
+      "applicationId": "art.windstars.realm.release",
+      "versionCode": 25,
+      "versionName": "0.4.0"
+    },
+    "samePackagePreflight": true,
+    "monotonicCodePreflight": true,
+    "villageApk": "NOT RUN",
+    "actualSignerMatch": "NOT RUN",
+    "androidUpdate": "NOT RUN",
+    "authorization": "HOLD"
+  },
+  "fControl": {
+    "source": "4190857bbff8c97d56f05f3bc74bb2abba9ef8df",
+    "control": {
+      "files": 33,
+      "bytes": 18760805,
+      "sha256": "333044b15029117fec69b6c70105e8c13a14bfa95bee08e2cbeb1707f6657bd8",
+      "apk": "7450f311861139f418a50fd06a62f0dab7ad19bb8cda4a19b3cb13f4c8e68658"
+    },
+    "web": {
+      "files": 71,
+      "bytes": 19784056,
+      "sha256": "1c01fa25581b085ee9084a058897e833a0dff2983677912c9c7759b506e044df"
+    },
+    "position": {
+      "region": "windstars.base.site.meadow",
+      "layer": "L0",
+      "xyz": [
+        239.9995,
+        3.2432174249378534,
+        16.999500000000012
+      ],
+      "yaw": 0
+    },
+    "separationMm": 0.17639623787670594,
+    "rows": [
+      {
+        "variant": "b24-control",
+        "privateFiles": 0,
+        "drawCalls": 595,
+        "triangles": 860978,
+        "bodies": 25,
+        "colliders": 785,
+        "heapBytes": 121360464,
+        "rafMs": {
+          "median": 1483.25,
+          "p95": 3666.6,
+          "max": 4866.5
+        }
+      },
+      {
+        "variant": "f05-control",
+        "privateFiles": 38,
+        "drawCalls": 614,
+        "triangles": 906193,
+        "bodies": 25,
+        "colliders": 912,
+        "heapBytes": 126541722,
+        "rafMs": {
+          "median": 1499.85,
+          "p95": 2399.9,
+          "max": 3566.5
+        }
+      }
+    ],
+    "scope": "F controls, not the combined UI build: old meadow pose, 24 SwiftShader RAFs, final static HUD counters (not averages); no Android timing inference."
+  },
+  "gates": {
+    "bAndG": "HOLD",
+    "scope": "Local unsigned packaging tests only, no public release",
+    "acceptance": "HOLD",
+    "release": "HOLD"
+  },
+  "limits": [
+    "No candidate signer or install; Android device, performance budget and user save NOT RUN.",
+    "Web replay includes 38 local-only B/G resources at old-region cold start. Local testing permission does not imply runtime admission.",
+    "Not a complete village or original-world or water regression. No track or vehicle included."
+  ]
+}
