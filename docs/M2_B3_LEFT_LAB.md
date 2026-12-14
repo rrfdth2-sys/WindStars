@@ -554,3 +554,42 @@ This is protection on the test drawbar, **not** production control.
   New SSR fault injection separately found the legacy solid-integrity scan
   did not track fixed run-out/approach pieces or detect displaced fixed
   heads. Keep these withheld until fixed and re-run. See rolling-15 receipts.
+
+### Reject displaced heads and disconnected approach solids (rolling-16)
+
+A valid body or collider handle does not prove a usable rail. An isolated
+Vite SSR run with the real host Physics and Rapier found **six unsafe local
+M2 permits** at rest in `c07545d`. No command was forwarded to traction.
+See `checks/m2/b3-fixed-faults.json` and reproduce from repository root
+with `node tests/m2-b3-solid-injection.mjs /path/to/host-v6/left-col.glb`.
+The comparison uses hypothetical matching input at tick 14, not live M01-A.
+Use this probe only in a disposable checkout of the pre-fix snapshot to
+repeat the negative baseline. This is distinct from browser acceptance.
+
+* Observe the fixed approach, run-out, branch sleepers and aprons by
+  independent Rapier handle as well as internal COL spans, not a requested
+  route. Check actual enabled/solver/collision settings, kind, static
+  position, rotation and fixed box half-extents against construction
+  state. Pose tolerance 1e-6, not a licence to shrink the wheel profile.
+  Signature is **not** a full mesh digest or a decorative fit check.
+* Turning the branch rail into a sensor, disabling the main exit,
+  disconnecting entry solver groups or a branch support, dropping
+  closure_branch:9 by 6 mm and rotating wing_branch_in:0 now all invalidate
+  lock, identify the role, latch MISSING_SOLID and demand emergency braking.
+  The extra browser mutation shrinks the right approach half-height by
+  4 mm. No mechanical request or grant can stand in for these readbacks.
+* Chromium/real host preflight: **30/30** fault rejections. The two physical
+  pre-entry stops, removable-pin proof and six alternating strokes remained
+  active. The 2,728-tick guarded traversal trace exactly matches rolling-15
+  (SHA-256 `2d1754da32656ecafc34f27934eda845d53889ad43fa8f449f984f1cd0015de8`).
+  Keep one private trace. Run the same steel-watch and three-input recount
+  commands as rolling-15; private filenames retain the mode suffix v15.
+  Per-trial diagnostic P95 20.6–29.3 ms, no rendering or device budget claim.
+  Six legs attempted, five completed, three missing manifolds and 103
+  unloaded wheel-substeps. The hardware negative fix did not cure the
+  rear-wheel kick. Last two legs, player, Android **NOT RUN**. No Forge,
+  branch movement or mechanical admission. **HOLD**.
+* Additional private SSR-only screen: 3 mm shoulder chamfer, no display
+  collision pairing, 155 unloaded wheel-substeps, nearest steel gap up to
+  1.949 mm on unloaded probes. Rejected, not installed; diagnostic archive
+  SHA-256 `80857307cdd0585e694a39650d2b32a7170e2a56501b1af8755ca9522f57932a`.

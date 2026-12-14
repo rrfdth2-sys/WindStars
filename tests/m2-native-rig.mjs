@@ -52,7 +52,7 @@ export function makeRig(host,models,scene,options={}){
    box(X+(a+b)/2,Y+.124,Z+side*f.halfGauge,b-a,.112,f.headWidth,0xacb3bf));
  };
  addRail(0,S0,"entry"); addRail(S1,length,"runout");
- const assembly=layout({R,T,models,w,group,vec:V,show,box,origin,rectangular,missingNose,mesh,options});
+ const assembly=layout({R,T,models,w,group,vec:V,show,box,origin,rectangular,missingNose,mesh,options,proxy,apron});
  const steel=new Map([...proxy,...assembly.steel]);
  const steelNames=new Map([...steel].map(([key,v])=>[v.handle,key]));
  const other=new Map([...assembly.extras].map(([key,v])=>[v.handle,key]));

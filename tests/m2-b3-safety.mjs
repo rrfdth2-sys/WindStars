@@ -75,7 +75,20 @@ const disconnectedParts={
   sensor_nose:["frog_point_movable",c=>c.setSensor(true)],
   open_seat:["tie_04",c=>c.setEnabled(false)]
 };
-const mutations=[...Object.keys(missingParts),...Object.keys(disconnectedParts),"missing_nose","missing_dog","pin_removed","missing_catch","unlocked","jam","frog_jam","not_seated",
+const fixedFaults={
+  branch_exit_sensor:["branch_runout_1","branch_runout_1",c=>c.setSensor(true)],
+  straight_exit_disabled:["runout_right","runout_right",c=>c.setEnabled(false)],
+  entry_unloaded:["entry_left","entry_left",c=>c.setSolverGroups(0)],
+  branch_seat_disabled:["branch_tie_0.25","branch_tie_0.25",c=>c.setCollisionGroups(0)],
+  closure_dropped:["closure_branch:9","closure_branch",c=>{
+    const p=c.translation();c.setTranslation({x:p.x,y:p.y-.006,z:p.z});
+  }],
+  wing_rotated:["wing_branch_in:0","wing_branch_in",c=>c.setRotation({x:0,y:0,z:0,w:1})],
+  shrunken_entry:["entry_right","entry_right",c=>{
+    const h=c.halfExtents();c.setHalfExtents({x:h.x,y:h.y-.004,z:h.z});
+  }]
+};
+const mutations=[...Object.keys(missingParts),...Object.keys(fixedFaults),...Object.keys(disconnectedParts),"missing_nose","missing_dog","pin_removed","missing_catch","unlocked","jam","frog_jam","not_seated",
      "occupied_entry","occupied_main","occupied_diverging","occupied_middle",
      "occupied_during_throw","wrong_route"];
 function negative(host,models,scene,kind,deepSolve=false){
@@ -93,7 +106,18 @@ function negative(host,models,scene,kind,deepSolve=false){
        });
      }
    };
-   if(Object.hasOwn(disconnectedParts,kind)){
+   if(Object.hasOwn(fixedFaults,kind)){
+     const [role,name,breakIt]=fixedFaults[kind];
+     const h=[...a.steelNames,...a.other].find(([,id])=>id===role)?.[0];
+     check(h!==undefined,"role absent before injection");
+     const c=a.w.getCollider(h);
+     check(c.isValid()&&c.isEnabled()&&!c.isSensor()&&tr.sameSet(),"invalid initial member");
+     breakIt(c);
+     check(c.isValid()&&c.handle===h&&!tr.sameSet()&&tr.sensors().missing.includes(name),"drift accepted");
+     check(!tr.sensors().locked&&!tr.request("branch"),"motion with broken approach");
+     wind(2);
+     check(tr.state().trip==="MISSING_SOLID","drift not latched");
+   }else if(Object.hasOwn(disconnectedParts,kind)){
      const [name,breakIt]=disconnectedParts[kind],part=tr.parts.get(name);
      const hardware=part.cols[0],handle=hardware.handle;
      breakIt(hardware);

@@ -5,10 +5,23 @@ import { createM2SeatInterlock } from "./m01m2-seat-interlock.mjs";
 
 // Do not accept a model that remains visible but is decoupled physically.
 // Fields are sampled at construction, then re-read from each actual handle.
-const stampCollider=c=>[c.collisionGroups(),c.solverGroups(),c.activeCollisionTypes()];
-function isPhysical(c,stamp){
- return c.isValid()&&c.isEnabled()&&!c.isSensor()&&
-    c.collisionGroups()===stamp[0]&&c.solverGroups()===stamp[1]&&c.activeCollisionTypes()===stamp[2];
+// The test segment includes approach/run-out rails and supporting ties.
+// Presence is not enough if a fixed part slides off its designed pose.
+// Never compare a hinge to its initial pose; moving feedback is sensed
+// separately by independent body, contact and position measurements.
+function stampCollider(R,c,stationary){
+ const kind=c.shapeType();
+ return {mask:c.collisionGroups(),solver:c.solverGroups(),active:c.activeCollisionTypes(),kind,
+   p:stationary?c.translation():null,q:stationary?c.rotation():null,
+   half:stationary&&kind===R.ShapeType.Cuboid?c.halfExtents():null};
+}
+const same3=(a,b)=>Math.abs(a.x-b.x)<=1e-6&&Math.abs(a.y-b.y)<=1e-6&&Math.abs(a.z-b.z)<=1e-6;
+function isPhysical(c,s){
+ if(!c.isValid()||!c.isEnabled()||c.isSensor()||c.collisionGroups()!==s.mask||
+    c.solverGroups()!==s.solver||c.activeCollisionTypes()!==s.active||c.shapeType()!==s.kind)return false;
+ if(!s.p)return true;
+ const q=c.rotation();
+ return same3(s.p,c.translation())&&same3(s.q,q)&&Math.abs(s.q.w-q.w)<=1e-6&&(!s.half||same3(s.half,c.halfExtents()));
 }
 const check=(v,msg)=>{if(!v)throw Error("B3_"+msg)};
 const clamp=x=>Math.max(0,Math.min(1,x));
@@ -52,7 +65,7 @@ function colliders(R,T,g){
  return out;
 }
 
-export function oneAssembly({R,T,w,group,models,origin,show,options}){
+export function oneAssembly({R,T,w,group,models,origin,show,options,proxy,apron}){
  const {X,Y,Z}=origin;
  const V=(...v)=>new T.Vector3(...v),Q=()=>new T.Quaternion();
  const base=Q().setFromAxisAngle(V(0,1,0),Math.PI/2), shift=V(X+4,Y,Z);
@@ -158,7 +171,16 @@ export function oneAssembly({R,T,w,group,models,origin,show,options}){
  check(movers.length===6&&Object.values(label).every(k=>grade(k)?.joint),"NO_MECHANISM");
  const original=[...parts.values()];
  const ref=original.map(n=>[n.id,n.body.handle,n.cols.map(c=>c.handle),n.joint?.handle]);
- for(const n of original)n.stamps=n.cols.map(stampCollider);
+ for(const n of original)n.stamps=n.cols.map(c=>stampCollider(R,c,!n.motion));
+ // These handles are not children of the B3 COL node, but are essential
+ // parts of the exact same protected segment. Capture after construction.
+ const runout=[...steel,...extras].filter(([id])=>id.startsWith("branch_runout_")||id.startsWith("branch_tie_"));
+ const external=[...proxy,...runout,...[...apron].map(([h,id])=>[id,w.getCollider(h)])].map(
+   ([id,c])=>({id,c,stamp:stampCollider(R,c,true)}));
+ check(proxy.size===4&&runout.length===17&&apron.size>2&&
+   new Set(external.map(e=>e.id)).size===external.length&&
+   new Set(external.map(e=>e.c.handle)).size===external.length,"INCOMPLETE_APPROACH");
+ const sound=e=>isPhysical(e.c,e.stamp);
  const intact=n=>!!n&&n.body.isValid()&&n.body.isEnabled()&&n.body.isDynamic()===!!n.motion&&
    (!n.motion||n.joint.isValid())&&n.cols.length>0&&n.cols.length===n.stamps.length&&n.cols.every((c,i)=>isPhysical(c,n.stamps[i]));
  const sync=()=>{
@@ -242,7 +264,8 @@ export function oneAssembly({R,T,w,group,models,origin,show,options}){
     const n0=hit("nose",anchors.frog_straight_seat_sensor,.18);
     const n1=hit("nose",anchors.frog_diverging_seat_sensor,.18);
     const l0=readPin("lock_pin_straight_sensor"), l1=readPin("lock_pin_diverging_sensor");
-    const occupancy=occupied(),missing=[...parts.values()].filter(n=>!intact(n)).map(n=>n.id);
+    const occupancy=occupied(),missing=original.filter(n=>!intact(n)).map(n=>n.id);
+    for(const e of external)if(!sound(e))missing.push(e.id);
     const end=(a,b,list)=>!missing.length&&a!==b&&list.every(k=>Math.abs(p[k]-(b?1:0))<=.002&&speed[k]<.012)?
         (b?"branch":"main"):null;
     const blade=end(b0,b1,["main","branch","rod","lever"]),nose=end(n0,n1,["nose"]);
@@ -350,7 +373,7 @@ export function oneAssembly({R,T,w,group,models,origin,show,options}){
    }
    return c;
  }
- const sameSet=()=>parts.size===original.length&&original.every((n,i)=>intact(n)&&parts.get(ref[i][0])===n&&
+ const sameSet=()=>external.every(sound)&&parts.size===original.length&&original.every((n,i)=>intact(n)&&parts.get(ref[i][0])===n&&
     n.body.handle===ref[i][1]&&n.joint?.handle===ref[i][3]&&n.cols.length===ref[i][2].length&&
     n.cols.every((c,j)=>c.handle===ref[i][2][j]));
  return {steel,extras,info,slider,parts,sync,sensors,drive,m2Input,request,withdraw,removeCatch,blocker,sameSet,

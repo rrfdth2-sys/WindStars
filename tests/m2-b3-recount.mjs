@@ -18,6 +18,20 @@ for(const [name,part] of Object.entries({guide_mask:"guard_branch",lock_mask:"lo
   assert(f&&f.trip==="MISSING_SOLID"&&f.observed.locked===null&&f.observed.missing.includes(part));
 }
 assert.equal(new Set(r.negatives.map(n=>n.kind)).size,r.negatives.length);
+
+if(r.scenario==="steel-watch" && r.sourceSha256["m2-b3-assembly.mjs"]!==JSON.parse(fs.readFileSync("checks/m2/b3-rolling-15.json")).sourceSha256["m2-b3-assembly.mjs"]){
+  // A previous test had blind spots at approach/apron, branching sleepers
+  // and translated fixed rail heads, despite preserving collider handles.
+  assert(r.negatives.length>=30);
+  for(const [fault,name] of Object.entries({
+    branch_exit_sensor:"branch_runout_1",straight_exit_disabled:"runout_right",
+    entry_unloaded:"entry_left",branch_seat_disabled:"branch_tie_0.25",
+    closure_dropped:"closure_branch",wing_rotated:"wing_branch_in",shrunken_entry:"entry_right"
+  })){
+    const n=r.negatives.find(v=>v.kind===fault);
+    assert(n&&n.trip==="MISSING_SOLID"&&n.observed.locked===null&&n.observed.missing.includes(name),fault);
+  }
+}
 if(steel){
   const w=r.stroke.slider;
   assert.equal(w.densityKgM3,7850);

@@ -1,0 +1,150 @@
+{
+  "schema": "m2.b3.fixed-witness.v1",
+  "kind": "SSR diagnostic only; Vite, host Physics + Rapier; no browser, no driving, no A permission",
+  "authority": "HOLD",
+  "beforeSource": "c07545de400c4a3cf6759d54a224dbaa5bc195b4",
+  "afterSource": "this tree",
+  "probe": "tests/m2-b3-solid-injection.mjs",
+  "observedAtGateTick": 14,
+  "withheldFromTraction": true,
+  "results": [
+    {
+      "fault": "branch_exit_sensor",
+      "before": {
+        "role": "branch_runout_1",
+        "locked": "main",
+        "same": true,
+        "missing": [],
+        "trip": null,
+        "grant": true,
+        "brake": "none"
+      },
+      "after": {
+        "role": "branch_runout_1",
+        "locked": null,
+        "same": false,
+        "missing": [
+          "branch_runout_1"
+        ],
+        "trip": "MISSING_SOLID",
+        "grant": false,
+        "brake": "emergency"
+      }
+    },
+    {
+      "fault": "straight_exit_disabled",
+      "before": {
+        "role": "runout_right",
+        "locked": "main",
+        "same": true,
+        "missing": [],
+        "trip": null,
+        "grant": true,
+        "brake": "none"
+      },
+      "after": {
+        "role": "runout_right",
+        "locked": null,
+        "same": false,
+        "missing": [
+          "runout_right"
+        ],
+        "trip": "MISSING_SOLID",
+        "grant": false,
+        "brake": "emergency"
+      }
+    },
+    {
+      "fault": "entry_unloaded",
+      "before": {
+        "role": "entry_left",
+        "locked": "main",
+        "same": true,
+        "missing": [],
+        "trip": null,
+        "grant": true,
+        "brake": "none"
+      },
+      "after": {
+        "role": "entry_left",
+        "locked": null,
+        "same": false,
+        "missing": [
+          "entry_left"
+        ],
+        "trip": "MISSING_SOLID",
+        "grant": false,
+        "brake": "emergency"
+      }
+    },
+    {
+      "fault": "branch_seat_disabled",
+      "before": {
+        "role": "branch_tie_0.25",
+        "locked": "main",
+        "same": true,
+        "missing": [],
+        "trip": null,
+        "grant": true,
+        "brake": "none"
+      },
+      "after": {
+        "role": "branch_tie_0.25",
+        "locked": null,
+        "same": false,
+        "missing": [
+          "branch_tie_0.25"
+        ],
+        "trip": "MISSING_SOLID",
+        "grant": false,
+        "brake": "emergency"
+      }
+    },
+    {
+      "fault": "closure_dropped",
+      "before": {
+        "role": "closure_branch:9",
+        "locked": "main",
+        "same": true,
+        "missing": [],
+        "trip": null,
+        "grant": true,
+        "brake": "none"
+      },
+      "after": {
+        "role": "closure_branch:9",
+        "locked": null,
+        "same": false,
+        "missing": [
+          "closure_branch"
+        ],
+        "trip": "MISSING_SOLID",
+        "grant": false,
+        "brake": "emergency"
+      }
+    },
+    {
+      "fault": "wing_rotated",
+      "before": {
+        "role": "wing_branch_in:0",
+        "locked": "main",
+        "same": true,
+        "missing": [],
+        "trip": null,
+        "grant": true,
+        "brake": "none"
+      },
+      "after": {
+        "role": "wing_branch_in:0",
+        "locked": null,
+        "same": false,
+        "missing": [
+          "wing_branch_in"
+        ],
+        "trip": "MISSING_SOLID",
+        "grant": false,
+        "brake": "emergency"
+      }
+    }
+  ]
+}
