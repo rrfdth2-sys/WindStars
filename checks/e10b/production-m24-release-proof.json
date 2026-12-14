@@ -1,0 +1,98 @@
+{
+  "schema": "windstars.e10b.rolling-delivery.1",
+  "priorApproved": 57,
+  "approved": [
+    "kaykit:dungeon:stool",
+    "kaykit:dungeon:table_medium_broken",
+    "kaykit:dungeon:table_medium_tablecloth_decorated_B",
+    "qtn:nature:Grass_Common_Short",
+    "qtn:nature:Grass_Wispy_Tall",
+    "qtn:nature:Rock_Medium_2"
+  ],
+  "actuallyUsedByOfficialMap": 0,
+  "totalE10BApproved": 63,
+  "testedReady": 14,
+  "holds": {
+    "kaykit:dungeon:bed_frame": "实景外观已复核；活动家具易让玩家误读为可坐可用，或与本批视觉布景重复，保留候选。",
+    "kaykit:dungeon:chair": "实景外观已复核；活动家具易让玩家误读为可坐可用，或与本批视觉布景重复，保留候选。",
+    "kaykit:dungeon:shelves": "实际可见两块悬挑木板，贴地零碰撞门禁不能证明壁挂支撑，需要独立后锚。",
+    "kaykit:dungeon:table_medium_tablecloth": "实景外观已复核；活动家具易让玩家误读为可坐可用，或与本批视觉布景重复，保留候选。",
+    "kaykit:dungeon:table_small": "实景外观已复核；活动家具易让玩家误读为可坐可用，或与本批视觉布景重复，保留候选。",
+    "kaykit:dungeon:table_small_decorated_A": "实景桌面有显眼钥匙，容易误导为拾取机关，暂不向地图生产开放。",
+    "qtn:nature:Clover_2": "颜色差 10.52371/255 超过原上限10，同机位遮罩门禁不放宽。",
+    "qtn:nature:Petal_4": "遮罩与颜色已过。但贴地实景看起来像无茎的竖直杯壳，不像林径落花，保留候选。"
+  },
+  "seconds": {
+    "compile": 0.441,
+    "studio": 18.766,
+    "runtime": 58.941,
+    "total": 79.307
+  },
+  "proofSha256": "03cee88e8aa24ac2b776887b779fb5a851bc6014ffb4f6a7b637f2004efc6de7",
+  "patch": {
+    "studioPreviewOnly": true,
+    "objects": 141,
+    "reused": 128,
+    "added": 13,
+    "addedBytes": 1086903
+  },
+  "identicalRepeat": {
+    "studioPreviewOnly": true,
+    "objects": 141,
+    "reused": 141,
+    "added": 0,
+    "addedBytes": 0
+  },
+  "areas": [
+    {
+      "id": "approved-proof-L-1",
+      "ids": [
+        "kaykit:dungeon:stool",
+        "kaykit:dungeon:table_medium_broken",
+        "kaykit:dungeon:table_medium_tablecloth_decorated_B"
+      ],
+      "instances": 3,
+      "triangles": 1619,
+      "solidMeshTriangles": 0,
+      "upperDraws": 3,
+      "colliders": 0,
+      "bytes": 108395,
+      "gpuBaseTextureBytes": 4194304,
+      "objects": [
+        "02ea3a00e945f1fedc47e3e4071330f96fba040389aefc3456f422450cc70518.bin",
+        "0b3a4e36976a45477678fb301a829b3bb878c2ebebb29dce6ee8b85495bf457a.gltf",
+        "1f700d1d33d81ffb7306e164c074fd74aea71dfeb22de80baf639674fa451e9e.bin",
+        "3895262bcfdc3b9e4545c9f80a7f7e0aafb30c964c7bc2c5b62641df2a7dc99b.gltf",
+        "4cf7db61c1ca636b575ed3d4d9a6842051aac1ee3e2752820b4579c65446bacb.bin",
+        "9fdd56680ded9b5c5d24978bd8b0c948903125d0fcbce6ef1f23fba266dadd9f.gltf",
+        "ceb331d6ed53273da5e26808560bca8496f8f6ebc12d83b570c0e317560f1d03.png"
+      ]
+    },
+    {
+      "id": "approved-proof-L0",
+      "ids": [
+        "qtn:nature:Grass_Common_Short",
+        "qtn:nature:Grass_Wispy_Tall",
+        "qtn:nature:Rock_Medium_2"
+      ],
+      "instances": 3,
+      "triangles": 1021,
+      "solidMeshTriangles": 0,
+      "upperDraws": 3,
+      "colliders": 0,
+      "bytes": 1029160,
+      "gpuBaseTextureBytes": 5242880,
+      "objects": [
+        "5d69048193b246a73c996b892607fb36c75d0c60afcb2dab8aa12de3c0b2d9bd.png",
+        "6c14402c6bc11e3d63a2fb6f20f9e2e0c55c2422d65c78e63b0cd5cb75978b6c.png",
+        "76b60bf8349f71abdb0ed462b3223d93c2dcabdfb5754bc132e18b021cc6c805.bin",
+        "7a0f0f7a9ac39cfa4b303bac03a6594f43e48d873b73553fa06a79e4df1271e9.bin",
+        "a46e091f39958242a96722ea331efa8d7fb055c6e24d21aea6b0ac091a7b1b66.bin",
+        "ce7b49912785fc4e2cc0c29b3dd808d951c55de44251869785a6e137fe5ee5ce.gltf",
+        "e6f914926ea76f9a203a8ab28d185d009b8321da5df028eea1b5a4de27fd0d63.gltf",
+        "f048971be620a897ab47cab8afb8e2ef16c54b35f524385be32c47d01e3424b9.gltf"
+      ]
+    }
+  ],
+  "evidence": "isolated Studio V2 + WebGL game only; no Android or official map changes"
+}

@@ -1,0 +1,64 @@
+{
+  "schema": "windstars.e10b.art-decisions.1",
+  "batch": "distinct-understory-and-workshop-m24",
+  "promote": [
+    {
+      "id": "kaykit:dungeon:stool",
+      "layers": [
+        "L-1"
+      ],
+      "art": "木制短凳立脚剪影能在封闭干龛暗示旧工位，不给任何坐、踩或攀爬行为。",
+      "placementRule": "仅干燥 L-1、名义倍率 1、封闭不可达布景龛；绝不放进通行、交互、坐立或攀爬范围；无碰撞。"
+    },
+    {
+      "id": "kaykit:dungeon:table_medium_broken",
+      "layers": [
+        "L-1"
+      ],
+      "art": "断面、斜坠桌板可辨，适合不可达废弃干角落的损坏陈设，不读作活动家具。",
+      "placementRule": "仅干燥 L-1、名义倍率 1、封闭不可达布景龛；绝不放进通行、交互、坐立或攀爬范围；无碰撞。"
+    },
+    {
+      "id": "kaykit:dungeon:table_medium_tablecloth_decorated_B",
+      "layers": [
+        "L-1"
+      ],
+      "art": "宽布面横向收拢并明确展示静态用品，给较大的封闭生活龛提供独立故事。",
+      "placementRule": "仅干燥 L-1、名义倍率 1、封闭不可达布景龛；绝不放进通行、交互、坐立或攀爬范围；无碰撞。"
+    },
+    {
+      "id": "qtn:nature:Grass_Common_Short",
+      "layers": [
+        "L0"
+      ],
+      "art": "低宽叶尖在真实干坡像连续的短青苔草边，和已批直立长叶在地表层次互补。",
+      "placementRule": "仅干燥 L0、名义倍率 1、旧脚点之外的稀疏地景；不可踏、采、碰撞或用作遮挡物。"
+    },
+    {
+      "id": "qtn:nature:Grass_Wispy_Tall",
+      "layers": [
+        "L0"
+      ],
+      "art": "草针高低细疏形成明显长线，宜零星布在坡脚，不为它铺出路面或盖住岔口。",
+      "placementRule": "仅干燥 L0、名义倍率 1、旧脚点之外的稀疏地景；不可踏、采、碰撞或用作遮挡物。"
+    },
+    {
+      "id": "qtn:nature:Rock_Medium_2",
+      "layers": [
+        "L0"
+      ],
+      "art": "长灰岩脊和粗棱面能提供野外荫坡近景对比，只在动线外做不可踏近景。",
+      "placementRule": "仅干燥 L0、名义倍率 1、旧脚点之外的稀疏地景；不可踏、采、碰撞或用作遮挡物。"
+    }
+  ],
+  "hold": {
+    "kaykit:dungeon:bed_frame": "实景外观已复核；活动家具易让玩家误读为可坐可用，或与本批视觉布景重复，保留候选。",
+    "kaykit:dungeon:chair": "实景外观已复核；活动家具易让玩家误读为可坐可用，或与本批视觉布景重复，保留候选。",
+    "kaykit:dungeon:shelves": "实际可见两块悬挑木板，贴地零碰撞门禁不能证明壁挂支撑，需要独立后锚。",
+    "kaykit:dungeon:table_medium_tablecloth": "实景外观已复核；活动家具易让玩家误读为可坐可用，或与本批视觉布景重复，保留候选。",
+    "kaykit:dungeon:table_small": "实景外观已复核；活动家具易让玩家误读为可坐可用，或与本批视觉布景重复，保留候选。",
+    "kaykit:dungeon:table_small_decorated_A": "实景桌面有显眼钥匙，容易误导为拾取机关，暂不向地图生产开放。",
+    "qtn:nature:Clover_2": "颜色差 10.52371/255 超过原上限10，同机位遮罩门禁不放宽。",
+    "qtn:nature:Petal_4": "遮罩与颜色已过。但贴地实景看起来像无茎的竖直杯壳，不像林径落花，保留候选。"
+  }
+}
