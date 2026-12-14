@@ -427,3 +427,21 @@ A R4 + C 参数化 S4 + D 地图独立试走：617a9f5 接入，2b74f9e 修复�
 
 ## 2026-12-14 · V01-F 02 / 湿版旱路联合验收
 在 F01 湿版 f0fc793 上复用 E 的本地 earth-v1 修复，保留原 21 步离地负例。按键+Rapier 5,613 步过界、主径、环径、双支、返回；双图各 24 路点、两档各 554 水点；同构建单独冷启误差 0.206 mm。旧画布 11/11，保留首帧 Y 时序差和触控重置失败记录。下一步独立实桥满岸承托和水道净空；房屋、全村、W11、Android 未验，发布关闭。[源码入口与复验](docs/V01_F_TRAILS.md)。
+
+### V01-F03a · bank-truss-v1 · DEV · HOLD
+
+Parent 265e1969. See tests/v01-f-bridge.mjs, tests/v01-f-bridge-host.mjs and
+checks/v01-f/bridge. Regenerate F02 roads using docs/V01_F_TRAILS.md. With its
+same V01_B24 and CHROMIUM, export V01_OUTPUT=.studio-build/f/bridge and run
+node tests/v01-f-bridge.mjs, then node tests/v01-f-bridge-host.mjs.
+Only new way cw-brook-span; remove it to recover the F02 district hash.
+First geometry blocked: a two-node trace doubled back and toe lip >50 mm.
+Revised static checks include 72 indexed load-path probes + 18 adverse cases.
+B24 protection, tsc and test:forge passed. Initial attempt to compare raw
+Rapier vertex allocations misclassified its vertex welding. Rechecked all
+18,072 ordered triangle coordinates exactly against the rendered mesh, plus
+1,014 terrain and 612 upward rays. All ten longitudinal crossings supported;
+DO NOT ADMIT. Four side-pressure traversals triggered 16 auto-climb ticks,
+345 air ticks. World map first probe occluded, swim stop missed in current.
+Keep the failures; next correct the physical guard, its contact classification,
+view test and steering; retest before any change of status. W11/Android NOT RUN.

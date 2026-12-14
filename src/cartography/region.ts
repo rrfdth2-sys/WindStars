@@ -19,6 +19,8 @@ export type Field = {
 export type Way = {
   /** An opt-in footpath baked into the existing metre field, not a deck. */
   surface?: "earth-v1";
+  /** Opt-in exterior timber profile; indices into this Way's own centreline. */
+  span?: { profile: "bank-truss-v1"; ends: number[] };
   drape?: boolean;
   id: string;
   title: string;

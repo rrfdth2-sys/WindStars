@@ -1,6 +1,7 @@
 import { validate, layout } from "../../src/cartography/layout";
 import { check } from "../../src/core/protocol";
 import { nookAsset } from "../../src/cartography/dry-nooks";
+import { checkBankSpan } from "./bank-clearance";
 import { inspectRegional } from "../../src/cartography/regional-rock";
 import { auditSelection } from "../../src/resources/registry";
 import type { District } from "../../src/cartography/region";
@@ -79,7 +80,10 @@ function buildArea(a: Area):{
   const findings: Finding[] = [],
     terrain = sculpt(a);
   const ways = a.ways.map((w) => survey(w, terrain, findings));
-  for (const way of ways) earthTrail(way, terrain, findings);
+  for (const way of ways) {
+    earthTrail(way, terrain, findings);
+    if (way.span) checkBankSpan(way, terrain, a.exterior!.channel!, findings);
+  }
   const { features, structures, selected } = distribute(
     a,
     terrain,

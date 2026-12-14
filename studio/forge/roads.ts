@@ -9,6 +9,7 @@ import {
 } from "../../src/cartography/paths";
 import { indexOf, paints } from "../../src/cartography/region";
 import { LEGACY_EDGE } from "../../src/cartography/exterior";
+import { spanStations } from "../../src/cartography/bank-span";
 import type { Route, Finding } from "./spec";
 import { mm, type Terrain } from "./terrain";
 const colors = {
@@ -26,7 +27,8 @@ export function survey(
 ): Way {
   const { id, title, kind, width, nodes } = route;
   const bridge = isBridge(route),
-    points = trace(nodes, route.tension);
+    bearing = route.profile ? spanStations(nodes) : undefined,
+    points = bearing?.points ?? trace(nodes, route.tension);
   const report = (
     code: string,
     msg: string,
@@ -65,6 +67,7 @@ export function survey(
     points,
     support: route.support ?? 5,
     ...(route.surface ? { surface: route.surface } : {}),
+    ...(bearing ? { span: bearing.span } : {}),
     color:
       route.surface === "earth-v1"
         ? paints.earth

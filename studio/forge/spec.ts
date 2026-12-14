@@ -70,6 +70,7 @@ export type Route = {
   maxGrade?: number;
   drape?: boolean;
   surface?: Way["surface"];
+  profile?: NonNullable<Way["span"]>["profile"];
   sag?: number;
 };
 export type Template = {

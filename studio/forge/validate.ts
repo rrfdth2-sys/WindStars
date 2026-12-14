@@ -256,7 +256,7 @@ export function parseProject(raw: unknown): Project {
       keys(
         w,
         "id title kind width nodes",
-        "tension support color maxGrade drape sag surface",
+        "tension support color maxGrade drape sag surface profile",
       );
       unique(w.id);
       text(w.title, 32);
@@ -277,6 +277,12 @@ export function parseProject(raw: unknown): Project {
         );
       color(w.color);
       list(w.nodes, 40, 2);
+      if(w.profile !== undefined)
+        check(w.profile==="bank-truss-v1" && !!a.exterior?.channel && !!a.exterior.s4 &&
+          w.kind==="timber" && w.nodes.length===4 && w.width>=2.4 && w.width<=3.2 &&
+          w.support!==undefined && w.support<=18 && w.maxGrade!==undefined && w.maxGrade<=.22 &&
+          w.sag===undefined && w.tension===undefined && !w.drape && w.surface===undefined,
+          "桁架试桥需要已量测地表水道、两处桥头和两道支承、明确的跨度与坡度上限");
       let length = 0;
       for (const [i, n] of w.nodes.entries()) {
         at(n, b, a.exterior);
@@ -285,6 +291,17 @@ export function parseProject(raw: unknown): Project {
             d = Math.hypot(prev[0] - n[0], prev[2] - n[2]);
           check(d >= 0.8, "路线节点过近");
           length += d;
+        }
+      }
+      if (w.profile) {
+        const [start,,,end] = w.nodes;
+        const dx = end[0]-start[0], dz = end[2]-start[2];
+        let previous = -1;
+        const len = Math.hypot(dx,dz);
+        for (const node of w.nodes) {
+          const along = ((node[0]-start[0])*dx+(node[2]-start[2])*dz)/len;
+          check(node[3]==="L0" && along-previous>=0.75, "桥台和支承必须位于地表，并沿主轴依次布置");
+          previous = along;
         }
       }
       check(length <= 600, "单条路线超过 600 米");

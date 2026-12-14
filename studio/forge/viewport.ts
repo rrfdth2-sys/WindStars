@@ -10,6 +10,7 @@ import type { Point } from "../../src/cartography/layout";
 import { indexOf, within, type Field } from "../../src/cartography/region";
 import { track } from "../../src/cartography/paths";
 import { ribbon } from "../../src/cartography/roads";
+import { bankMesh, bankTimber } from "../../src/cartography/bank-span";
 import { timberHouse } from "../../src/world/timber";
 import type { Layer } from "../../src/core/protocol";
 export type Host = {
@@ -465,6 +466,10 @@ export function viewport(h: Host) {
     }
     for (const w of d.ways)
       if (w.surface !== "earth-v1" && w.points.some((p) => p[3] === layer)) {
+        if (w.span) {
+          overlay.add(bankMesh(w, bankTimber(w, terrain.y)));
+          continue;
+        }
         const road = new T.Mesh(
           ribbon(w, terrain.y).geometry,
           new T.MeshLambertMaterial({ color: w.color, side: T.DoubleSide }),

@@ -4,6 +4,7 @@ import { height } from "../land";
 import { edges, isBridge } from "./paths";
 import { districts } from "./active";
 import type { Way } from "./region";
+import { bankMesh, bankTimber } from "./bank-span";
 import type { Physics } from "../physics";
 
 // A shared continuous strip drives road geometry, editor preview and Rapier.
@@ -41,6 +42,12 @@ export function buildInfrastructure(
       // A ground trail is the painted valley itself. A second Rapier mesh here
       // would reintroduce the 55 mm lip at forks and steep crossfalls.
       if (d.exterior && w.kind === "path" && w.surface === "earth-v1") continue;
+      if (import.meta.env.DEV && d.exterior?.tributary && w.span) {
+        const wood = bankTimber(w, height);
+        scene.add(bankMesh(w, wood));
+        phys.shell(wood.positions, wood.indices, 0);
+        continue;
+      }
       const { positions, indices, geometry, sides } = ribbon(w);
       const road = mesh(scene, geometry, w.color);
       road.name = "network/way/" + w.id;
