@@ -22,9 +22,10 @@ const write = (p, data) =>
     flag: "wx",
   });
 const [gate, runId] = process.argv.slice(2);
+const near = gate === "--unsigned-private-near-test";
 assert(
   process.argv.length === 4 &&
-    gate === "--unsigned-private-test" &&
+    (gate === "--unsigned-private-test" || near) &&
     /^[a-z0-9][a-z0-9_-]{1,48}$/.test(runId),
   "Expected --unsigned-private-test and a unique run ID",
 );
@@ -128,7 +129,7 @@ await build({
   mode: "production",
   base: "./",
   logLevel: "error",
-  define: { __WS_PRIVATE_CREEK__: "true" },
+  define: { __WS_PRIVATE_CREEK__: "true", __WS_NEAR_FIELD__: String(near) },
   build: { outDir: web, emptyOutDir: false, sourcemap: false },
   plugins: [
     approvedVite(closure),
@@ -145,6 +146,7 @@ await build({
         );
         flag = c.define?.__WS_PRIVATE_CREEK__;
         assert.equal(flag, "true");
+        assert.equal(c.define?.__WS_NEAR_FIELD__, String(near));
         assert(!c.define?.["import.meta.env.DEV"]);
       },
       load(id) {
@@ -180,6 +182,7 @@ for (const s of [
   "rusticView",
   "?studio=2",
   "__WS_PRIVATE_CREEK__",
+  "__WS_NEAR_FIELD__",
   "window.debug",
   "v01b-private",
   "f04-private",
@@ -223,6 +226,7 @@ const index = {
   origin: "https://appassets.androidplatform.net/index.html",
   dev: false,
   loads,
+  ...(near ? { residency: "near-1" } : {}),
   embedded: digest(districts),
   baseline: digest(b24),
   extension: digest(ext),

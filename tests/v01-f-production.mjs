@@ -19,6 +19,10 @@ assert(
       "profile",
       "paired",
       "broken",
+      "distance",
+      "enter",
+      "cycling",
+      "delayedFailure",
     ].includes(lane) &&
     /^[a-z0-9_-]{1,36}$/.test(run),
 );
@@ -86,7 +90,12 @@ function verifiedB24() {
     },
   };
 }
-const control = lane === "paired" ? verifiedB24() : undefined;
+const control =
+  lane === "paired"
+    ? verifiedB24()
+    : lane === "distance"
+      ? previousPayload()
+      : undefined;
 const proof = path.join(root, lane + "-" + run);
 fs.mkdirSync(proof, { mode: 0o700 });
 const slot = "windstars.save.2",
@@ -219,7 +228,8 @@ const frames = (p, n = 6) =>
   );
 async function runAt(key, position, fn, opts = {}) {
   const source = { ...unchanged, position };
-  const files = opts.b24 ? control.files : contents;
+  const files = opts.b24 || opts.eager ? control.files : contents;
+  if (opts.sleeping) assert.equal(summary.residency, "near-1");
   if (opts.b24)
     assert(
       lane === "paired" && key === "b24-control" && position.region === legacy,
@@ -246,6 +256,7 @@ async function runAt(key, position, fn, opts = {}) {
     position,
     files: 0,
     privateFiles: 0,
+    ...(opts.sleeping ? { privateReads: 0 } : {}),
     bytes: 0,
     errors: [],
     images: {},
@@ -272,7 +283,15 @@ async function runAt(key, position, fn, opts = {}) {
       log.files++;
       if (n.startsWith("v01f/")) log.privateFiles++;
     }
-    if (opts.missing === n)
+    if (opts.sleeping && n.startsWith("v01f/")) {
+      log.privateReads++;
+      if (opts.wait && !opts.wait.waited && n.endsWith(".json")) {
+        opts.wait.waited = true;
+        opts.wait.seen.resolve();
+        await opts.wait.release.promise;
+      }
+    }
+    if (opts.missing === n || opts.late === n)
       return route.fulfill({ status: 404, body: "not found" });
     return route.fulfill({
       status: 200,
@@ -398,6 +417,10 @@ async function runAt(key, position, fn, opts = {}) {
       assert.equal(log.privateFiles, 0);
       assert.equal(key, "b24-control");
       log.inventory = control.summary;
+    } else if (opts.sleeping) {
+      assert.equal(log.privateFiles, 0);
+      assert.equal(log.privateReads, 0);
+      log.cold = { files: log.files, bytes: log.bytes };
     } else assert.equal(log.privateFiles, 38);
     assert.deepEqual(log.errors, []);
     await frames(page, 7);
@@ -419,7 +442,8 @@ async function runAt(key, position, fn, opts = {}) {
     });
     await page.goto("about:blank");
     log.final = stable(await readSlot(ctx));
-    assert.deepEqual(log.errors, []);
+    if (opts.late) assert.equal(log.refused, true);
+    else assert.deepEqual(log.errors, []);
   } finally {
     save();
     await ctx.close();
@@ -900,54 +924,7 @@ async function profile(compare = false) {
         assert(
           log.sited.region === seed.region && d(log.sited.xyz, seed.xyz) < 0.05,
         );
-        const sample = () =>
-          page.evaluate(
-            () =>
-              new Promise((resolve) => {
-                const dt = [],
-                  hud = new Set();
-                let before;
-                function step(t) {
-                  if (before !== undefined)
-                    dt.push(Math.round(1000 * (t - before)) / 1000);
-                  before = t;
-                  hud.add(document.querySelector("#perf").textContent);
-                  if (dt.length === 24) {
-                    const gl = document
-                        .querySelector("#world")
-                        .getContext("webgl2"),
-                      ext = gl.getExtension("WEBGL_debug_renderer_info");
-                    resolve({
-                      dt,
-                      renderer: ext
-                        ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL)
-                        : "UNKNOWN",
-                      hud: [...hud],
-                      heap: performance.memory?.usedJSHeapSize ?? null,
-                      contextLost: gl.isContextLost(),
-                    });
-                  } else requestAnimationFrame(step);
-                }
-                requestAnimationFrame(step);
-              }),
-          );
-        log.profile = await sample();
-        const times = [...log.profile.dt].sort((a, b) => a - b);
-        log.profile.rafMs = {
-          median: (times[11] + times[12]) / 2,
-          p95: times[22],
-          max: times[23],
-        };
-        assert(
-          times.length === 24 &&
-            times.every((x) => Number.isFinite(x) && x > 0),
-        );
-        assert(
-          !log.profile.contextLost &&
-            log.profile.hud.every((text) =>
-              /\d+ 次绘制\s+\d+ 三角面/.test(text),
-            ),
-        );
+        log.profile = await sampleProfile(page);
         await measure("static");
         log.gate = "Device performance NOT RUN";
         if (compare) await snap("old-view");
@@ -957,9 +934,21 @@ async function profile(compare = false) {
   }
 }
 try {
-  await { edge, rooms, broken, map, quick, observe, field, profile, paired }[
-    lane
-  ]();
+  await {
+    edge,
+    rooms,
+    broken,
+    map,
+    quick,
+    observe,
+    field,
+    profile,
+    paired,
+    distance,
+    enter,
+    cycling,
+    delayedFailure,
+  }[lane]();
   report.status = "PASS scoped WebGL only";
 } catch (e) {
   report.failed = String(e).slice(0, 320);
@@ -970,5 +959,328 @@ try {
   console.log(
     report.status,
     report.runs.map((q) => [q.key, q.files, q.privateFiles, q.final?.region]),
+  );
+}
+
+async function sampleProfile(page) {
+  const sample = () =>
+    page.evaluate(
+      () =>
+        new Promise((resolve) => {
+          const dt = [],
+            hud = new Set();
+          let before;
+          function step(t) {
+            if (before !== undefined)
+              dt.push(Math.round(1000 * (t - before)) / 1000);
+            before = t;
+            hud.add(document.querySelector("#perf").textContent);
+            if (dt.length === 24) {
+              const gl = document.querySelector("#world").getContext("webgl2"),
+                ext = gl.getExtension("WEBGL_debug_renderer_info");
+              resolve({
+                dt,
+                renderer: ext
+                  ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL)
+                  : "UNKNOWN",
+                hud: [...hud],
+                heap: performance.memory?.usedJSHeapSize ?? null,
+                contextLost: gl.isContextLost(),
+              });
+            } else requestAnimationFrame(step);
+          }
+          requestAnimationFrame(step);
+        }),
+    );
+  const profile = await sample();
+  const times = [...profile.dt].sort((a, b) => a - b);
+  profile.rafMs = {
+    median: (times[11] + times[12]) / 2,
+    p95: times[22],
+    max: times[23],
+  };
+  assert(
+    times.length === 24 && times.every((x) => Number.isFinite(x) && x > 0),
+  );
+  assert(
+    !profile.contextLost &&
+      profile.hud.every((text) => /\d+ 次绘制\s+\d+ 三角面/.test(text)),
+  );
+  return profile;
+}
+// F06 is an opt-in branch. Always compare against the exact, sealed F05a;
+// never replace its files, receipts, or the B24 control with a rebuilt proxy.
+function previousPayload() {
+  const root = process.env.WS_F05_CONTROL;
+  assert(root && fs.lstatSync(root).isDirectory());
+  const prior = read(path.join(root, "inventory.json"));
+  assert.equal(prior.length, 71);
+  const hash = digest(prior);
+  assert.equal(
+    hash,
+    "1c01fa25581b085ee9084a058897e833a0dff2983677912c9c7759b506e044df",
+  );
+  const files = new Map();
+  let bytes = 0;
+  for (const row of prior) {
+    const p = path.join(root, "web", row.name);
+    assert(fs.lstatSync(p).isFile());
+    const body = fs.readFileSync(p);
+    assert(
+      body.length === row.bytes &&
+        sha(body) === row.sha256 &&
+        !files.has(row.name),
+    );
+    files.set(row.name, body);
+    bytes += body.length;
+  }
+  assert.equal(bytes, 19784056);
+  return { files, summary: { sha256: hash, bytes, files: files.size } };
+}
+function count(q) {
+  const match = q.perf.match(
+    /(\d+) 次绘制\s+(\d+) 三角面\s+(\d+) 刚体\s+(\d+) 碰撞体/,
+  );
+  assert(match, q.perf);
+  return match.slice(1).map(Number);
+}
+function farStart() { return {
+  region: legacy,
+  layer: "L0",
+  xyz: [0, 0, 0],
+  yaw: 0,
+}; }
+function startStable(a, b, mm = 50) {
+  assert.equal(a.region, b.region);
+  assert.equal(a.layer, b.layer);
+  assert(1000 * d(a.xyz, b.xyz) < mm, JSON.stringify([a, b]));
+}
+async function distance() {
+  assert.equal(summary.residency, "near-1");
+  const seed = farStart();
+  for (const compare of [true, false]) {
+    await runAt(
+      compare ? "f05-eager" : "f06-far",
+      seed,
+      async ({ page, log, persist, measure }) => {
+        log.sited = await persist();
+        startStable(log.sited, seed);
+        log.profile = await sampleProfile(page);
+        const snap = await measure("static");
+        assert.equal(snap.place, "风语草原");
+        assert(!log.profile.contextLost);
+        log.observed = count(snap);
+        assert.equal(log.privateFiles, compare ? 38 : 0);
+      },
+      { eager: compare, sleeping: !compare },
+    );
+  }
+  const [a, b] = report.runs;
+  startStable(a.sited, b.sited);
+  assert.deepEqual(a.samples.at(-1).canvas, b.samples.at(-1).canvas);
+  assert(
+    a.profile.renderer === b.profile.renderer &&
+      b.profile.renderer !== "UNKNOWN",
+  );
+  const [draw, tri, bodies, colliders] = a.observed.map(
+    (v, i) => v - b.observed[i],
+  );
+  assert.equal(bodies, 0);
+  assert(colliders >= 76 && a.bytes - b.bytes > 700000);
+  report.savings = {
+    draw,
+    tri,
+    bodies,
+    colliders,
+    bytes: a.bytes - b.bytes,
+    heapDeltaB: a.profile.heap - b.profile.heap,
+    poseDeltaMm: 1000 * d(a.sited.xyz, b.sited.xyz),
+  };
+}
+async function enter() {
+  assert.equal(summary.residency, "near-1");
+  // Native x82 z68 sampled in the unmodified meadow, six metres from the
+  // prefetch boundary; the player is never placed inside the streamed set.
+  const seed = {
+    region: legacy,
+    layer: "L0",
+    xyz: [82, -7.588188702220926, -47],
+    yaw: 0,
+  };
+  await runAt(
+    "approach",
+    seed,
+    async ({ page, stick, log, measure, persist }) => {
+      log.before = await persist();
+      startStable(log.before, seed);
+      log.beforeHUD = count(await measure("before"));
+      assert.equal(log.privateFiles, 0);
+      await stick(41, 0, async () => {
+        await page.waitForFunction(
+          () =>
+            performance
+              .getEntriesByType("resource")
+              .some((r) => r.name.includes("/v01f/g/")),
+          null,
+          { timeout: 100000 },
+        );
+        await frames(page, 8);
+      });
+      await frames(page, 12);
+      log.after = await persist();
+      log.afterHUD = count(await measure("after"));
+      assert.equal(log.privateFiles, 38);
+      assert.equal(log.after.region, legacy);
+      assert.equal(log.after.layer, "L0");
+      assert(
+        log.after.xyz[0] > 88 &&
+          log.after.xyz[0] < 105 &&
+          Math.abs(log.after.xyz[2] + 47) < 1,
+      );
+      assert.equal(log.beforeHUD[2], log.afterHUD[2]);
+      assert(log.afterHUD[3] - log.beforeHUD[3] >= 76);
+      await stick(-41, 0, () => frames(page, 26));
+      await frames(page, 6);
+      log.back = await persist();
+      assert(log.back.region === legacy && log.back.xyz[0] < 88);
+      const q = count(await measure("still-near"));
+      assert(q[3] - log.beforeHUD[3] >= 76);
+      assert.equal(log.privateReads, 38);
+    },
+    { sleeping: true },
+  );
+}
+async function cycling() {
+  assert.equal(summary.residency, "near-1");
+  const seed = farStart();
+  const stop = Promise.withResolvers(),
+    release = Promise.withResolvers();
+  const wait = { seen: stop, release, waited: false };
+  await runAt(
+    "atlas-residency",
+    seed,
+    async ({ page, log, measure, persist }) => {
+      log.start = await persist();
+      startStable(log.start, seed);
+      const baseline = count(await measure("baseline"));
+      assert.equal(log.privateFiles, 0);
+      log.cycles = [];
+      const houses = async () =>
+        page.evaluate((points) => {
+          const el = document.querySelector("#atlas"),
+            clone = document.createElement("canvas");
+          clone.width = el.width;
+          clone.height = el.height;
+          const ctx = clone.getContext("2d", { willReadFrequently: true });
+          ctx.drawImage(el, 0, 0);
+          return points.map(({ id, uv, hit }) => {
+            const [x, y] = uv.map(Math.floor),
+              rgba = [...ctx.getImageData(x, y, 1, 1).data];
+            return {
+              id,
+              expected: hit,
+              found: rgba.join(",") === "184,105,81,255",
+              rgba,
+            };
+          });
+        }, route.map.overview.atlas);
+      for (let i = 0; i < 2; i++) {
+        await page.tap("#map");
+        const canvas = page.locator("#atlas");
+        await canvas.waitFor({ state: "visible" });
+        if (!i) {
+          await stop.promise;
+          assert.equal(await canvas.getAttribute("aria-busy"), "true");
+        }
+        await page.tap("#chartAll");
+        if (!i) {
+          log.unloaded = await houses();
+          assert(
+            log.unloaded.every((r) => !r.found),
+            "unbound footprint",
+          );
+          release.resolve();
+        }
+        await page
+          .locator("#atlas:not([aria-busy])")
+          .waitFor({ state: "visible" });
+        assert.equal(
+          await page.locator("#chartAll").getAttribute("aria-pressed"),
+          "true",
+        );
+        assert.equal(log.privateFiles, 38);
+        const actual = await houses();
+        assert(
+          actual.length === 5 && actual.every((r) => r.found === r.expected),
+          JSON.stringify(actual),
+        );
+        await frames(page, 9);
+        const loaded = count(await measure("on-" + i));
+        assert.equal(loaded[2], baseline[2]);
+        assert(loaded[3] - baseline[3] >= 76);
+        await page.tap("#close");
+        await page.waitForFunction(
+          (n) =>
+            new RegExp(" " + n + " 碰撞体").test(
+              document.querySelector("#perf").textContent,
+            ),
+          baseline[3],
+          { timeout: 110000 },
+        );
+        const cleared = count(await measure("off-" + i));
+        assert.deepEqual(cleared.slice(2), baseline.slice(2));
+        const pose = await persist();
+        startStable(pose, seed);
+        log.cycles.push({
+          actual,
+          loaded,
+          cleared,
+          pose,
+          privateReads: log.privateReads,
+        });
+        save();
+      }
+      assert.deepEqual(
+        log.cycles[0].loaded.slice(2),
+        log.cycles[1].loaded.slice(2),
+      );
+    },
+    { sleeping: true, wait },
+  );
+}
+async function delayedFailure() {
+  assert.equal(summary.residency, "near-1");
+  const gap = [...contents.keys()].find(
+    (n) =>
+      n.startsWith("v01f/b/") && n.includes("loft") && n.endsWith("_lod0.glb"),
+  );
+  assert(gap);
+  await runAt(
+    "missing-on-open",
+    farStart(),
+    async ({ page, ctx, log }) => {
+      assert.equal(log.privateFiles, 0);
+      const before = await readSlot(ctx);
+      await page.tap("#map");
+      await page
+        .locator("#loading[role='alert']")
+        .waitFor({ state: "visible" });
+      assert(!(await page.locator("dialog").isVisible()));
+      await frames(page, 3);
+      log.notice = await page.locator("#loading").textContent();
+      assert(log.notice.includes("加载失败"));
+      assert(
+        log.errors.some((v) => v.includes("private V01-B candidate missing")),
+      );
+      assert(
+        log.errors.every(
+          (v) =>
+            v.includes("404") || v.includes("private V01-B candidate missing"),
+        ),
+      );
+      assert.deepEqual(await readSlot(ctx), before);
+      log.refused = true;
+    },
+    { sleeping: true, late: gap },
   );
 }

@@ -1,3 +1,4 @@
+import { residentWindow, atlasResidents, type ResidentWindow } from "./cartography/resident-window";
 import { shieldBanks } from "./cartography/water/bank-roots";
 import { allowedStep, LEGACY_EDGE } from "./cartography/exterior";
 import { exteriors, trialSettings, trialStart } from "./cartography/active";
@@ -364,7 +365,34 @@ async function boot() {
     sessionStorage.getItem("windstars.rollback") || packs.note || book.notice;
   sessionStorage.removeItem("windstars.rollback");
   // A typed compile switch, never an app URL. Bind before the native restore.
-  if (__WS_PRIVATE_CREEK__ || (import.meta.env.DEV && preview && trialSettings &&
+  let local: ResidentWindow | undefined;
+  if (__WS_NEAR_FIELD__) {
+    if (!__WS_PRIVATE_CREEK__ || exteriors.length !== 1)
+      throw Error("未审核的区域组合");
+    local = residentWindow(exteriors[0], async () => {
+      const set = await import("../studio/forge/settlement-trial");
+      const release = await set.mountSettlement(scene, phys, world, true, {lod, player:p});
+      const { tick, inside, interact } = world;
+      return {release, mayRelease:()=>world.tick === tick && world.inside === inside &&
+        world.interact === interact && set.restorable(world,release)};
+    }, (cause) => {
+      canWrite = false;
+      // A late offline error must be explicit and terminal. Never save an
+      // incomplete district, redirect online, or silently continue on bare soil.
+      if (dialog.open) dialog.close();
+      console.error(cause);
+      const warning = el("loading") || document.body.appendChild(document.createElement("div"));
+      warning.id = "loading";
+      warning.setAttribute("role","alert");
+      warning.textContent = "加载失败 · 区域资源未就绪，进度已保留";
+    });
+    atlasResidents!.set(world, local);
+    const slot = book.data.position;
+    const origin = slot ? world.origins.get(slot.region) : undefined;
+    await local.beforeRestore(slot ? origin && {
+      x: origin.x + slot.xyz[0], z: origin.z + slot.xyz[2]
+    } : p);
+  } else if (__WS_PRIVATE_CREEK__ || (import.meta.env.DEV && preview && trialSettings &&
       new URLSearchParams(location.search).get("creekTrial") === "1"))
     await (await import("../studio/forge/settlement-trial")).mountSettlement(scene, phys, world, true, {lod,player:p});
   if (book.data.position) {
@@ -965,6 +993,7 @@ async function boot() {
       resizing = false;
     }
     let dt = clamp((now - last) / 1000, 0, 0.1);
+    if (__WS_NEAR_FIELD__ && !local!.monitor(p,lens ? free : undefined,dt,dialog.open)) return;
     ms = now - last;
     last = now;
     renderer.info.reset();

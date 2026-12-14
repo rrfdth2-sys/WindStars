@@ -30,6 +30,8 @@ export class Physics {
     rot: T.Quaternion;
   }[] = [];
   sleeping = new Set<R.RigidBody>();
+  // Transient second neighbourhood for opt-in support surveys. No tick or save state.
+  declare lease?: { keep: Set<string>; observed: Set<string>; token: T.Vector3; release: () => void };
   center = "";
   grounded = true;
   wall = false;
@@ -143,6 +145,10 @@ export class Physics {
             );
         this.chunks.set(key, list);
       }
+    if (__WS_NEAR_FIELD__ && this.lease) {
+      this.lease.observed = new Set(keep);
+      for (const key of this.lease.keep) keep.add(key);
+    }
     for (const [key, list] of this.chunks)
       if (!keep.has(key)) {
         list.forEach((c) => this.world.removeCollider(c, false));

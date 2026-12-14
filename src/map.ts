@@ -1,3 +1,4 @@
+import {atlasResidents} from "./cartography/resident-window";
 import {drawGroundTraces} from "./cartography/ground-trace";
 import { wayEdges, wayMarks, wayNodes, waySlice, type WayGoal, type WayPlan } from "./cartography/wayfinding";
 import { districts } from "./cartography/active";
@@ -346,16 +347,30 @@ export function atlas(
     "aria-label",
     layerNames[layer] + (guide ? "地图，点标记设置步行导航" : "地图，点标记可查看传送项目"),
   );
+  let latest: Frame | undefined;
   const draw = (frame?: Frame) => {
+    if (__WS_NEAR_FIELD__) latest = frame;
     const c = canvas.getContext("2d")!;
     c.save();
     c.clearRect(0, 0, canvas.width, canvas.height);
     drawAtlas(canvas,c,x,z,stars,open,route,layer,world,current,guide,frame);
     c.restore();
   };
-  if(layer === "L0" && surfaceSurvey)
+  if(layer === "L0" && surfaceSurvey) {
     surfaceView(canvas,surfaceSurvey.bounds,x,z,draw);
-  else draw();
+    if (__WS_NEAR_FIELD__) {
+      // No estimated plans: paint only after live ground traces bind. Keep
+      // the user's latest pan/zoom; never reopen an abandoned map.
+      const pending = atlasResidents!.get(world)?.request();
+      if (pending) {
+        canvas.setAttribute("aria-busy","true");
+        void pending.then(ok=>{
+          if (ok && canvas.isConnected) draw(latest);
+          canvas.removeAttribute("aria-busy");
+        });
+      }
+    }
+  } else draw();
   return canvas;
 }
 function drawAtlas(

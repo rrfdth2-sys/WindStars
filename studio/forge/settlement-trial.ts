@@ -1,4 +1,5 @@
 import { Vector3 } from "three";
+import { holdTerrain, releaseTerrain } from "./hold-terrain";
 // F04: compose already screened B and G trials, never author a second layout.
 // Fail closed in the editor and the sealed private build. Never draw a missing home.
 import type { Scene } from "three";
@@ -170,7 +171,8 @@ export async function mountSettlement(
       prior = new Vector3().copy(phys.body.translation());
     let garden: Garden;
     try {
-      phys.stream(new Vector3(x, fieldY, z));
+      if (__WS_NEAR_FIELD__) holdTerrain(phys, new Vector3(x, fieldY, z), arm!.player, prior);
+      else phys.stream(new Vector3(x, fieldY, z));
       stream.push(read());
       check(
         Math.abs(stream[1].surfaceY - fieldY) < 0.002,
@@ -187,7 +189,8 @@ export async function mountSettlement(
       );
       undo.push(garden.remove);
     } finally {
-      phys.stream(prior);
+      if (__WS_NEAR_FIELD__) releaseTerrain(phys, prior);
+      else phys.stream(prior);
       stream.push(read());
     }
     const { tick, interact } = world;
@@ -205,4 +208,18 @@ export async function mountSettlement(
     release();
     throw e;
   }
+}
+
+
+// A live door or gate is never force-closed, discarded, or represented via a
+// new save field. Keep that one resident set until the original pose recurs.
+export function restorable(world: WorldCore, token: () => void) {
+  const homes = homesOf(world), active = settlementOf(world);
+  if (active?.release !== token || !homes || homes.length !== 2) return false;
+  const gate = active.garden.gate.state();
+  if (gate.phase !== 0 || gate.target !== 0) return false;
+  return homes.every(({probe}) => {
+    const door = probe.state();
+    return door.phase === 0 && door.goal === 0;
+  });
 }

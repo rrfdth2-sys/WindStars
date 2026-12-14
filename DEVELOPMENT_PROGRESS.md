@@ -509,3 +509,6 @@ or an Android benchmark. Old-map B24 geometry and storage untouched.
 
 ### V01-F05c：生产快触和旧区同机对照
 - 运行 49de70a、测试 1ce9f62，快速拖动至缩放按下 0.1 ms 与延迟 6694.7 ms 的整图 RGBA、PNG 各自一致；保留直接观测负例。原 B24 资产 vs F05 同一旧草原构图 static 绘制 595→614、三角面 860978→906193、刚体 25 不变、碰撞 785→912，38 件已全载入。见 docs/V01_F_PRIVATE.md、checks/v01-f/private/{quick,paired}.json。移动端实机、签发 NOT RUN，正式准入 HOLD。
+
+### V01-F06a：区域按需驻留独立试验
+- [源码入口、回退和实测](docs/V01_F_PROXIMITY.md)。原 F05a/b/c 继续冻结。按外扩多边形借用现有流式物理，近区两屋冷启和两类缺件拒绝已有私有生产根入口回执。旧点 x82,z68 回退待比较；远距和反复装卸待验。Android NOT RUN，签发和准入 HOLD。

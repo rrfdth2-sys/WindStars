@@ -20,6 +20,7 @@ export type GroundTrace = {
 };
 type Face = { role: "foundation" | "threshold"; corners: XZ[] };
 type Trace = { area: District; id: string; faces: Face[]; live: () => boolean };
+import {atlasResidents} from "./resident-window";
 const registry = (import.meta.env.DEV || __WS_PRIVATE_CREEK__)
   ? new WeakMap<WorldCore, Map<string, Trace>>()
   : undefined;
@@ -160,6 +161,7 @@ export function drawGroundTraces(
   world: WorldCore,
   area: District,
 ) {
+  if (__WS_NEAR_FIELD__ && atlasResidents!.get(world)?.phase() !== "active") return;
   const traces = registry?.get(world);
   if (!traces) return;
   for (const trace of traces.values()) {
