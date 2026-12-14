@@ -1,0 +1,23 @@
+    col_nodes = [{"name": "track_collision", "translation": [0, 0, 0], "mesh": col}]
+    # Isolated B2 candidate: exact 4m ground sample, matching visible load paths.
+    # Do not start variants on trestles or introduce default global mesh changes.
+    if length_m == 4.0 and support_mode == "ground":
+        ballast = MeshBuilder()
+        ballast.add_box("mat_collision", 0.0, t["bed_height_m"] / 2.0, length_m / 2.0,
+                        t["bed_width_m"], t["bed_height_m"], length_m)
+        sleepers = MeshBuilder()
+        for i in range(n_sleep):
+            sleepers.add_box("mat_collision", 0.0, t["bed_height_m"] + t["sleeper_height_m"] / 2.0,
+                             (i + 0.5) * dz, t["sleeper_width_m"], t["sleeper_height_m"], t["sleeper_depth_m"])
+        # Distinct contact roles allow a runner to prove tread support from steel
+        # only and reject support leaks to wood or ballast.
+        col_nodes = [
+            {"name": "track_collision", "translation": [0, 0, 0], "children": [1, 2, 3, 4]},
+            {"name": "foundation_ballast", "translation": [0, 0, 0], "mesh": ballast},
+            {"name": "support_sleepers", "translation": [0, 0, 0], "mesh": sleepers},
+        ]
+        for name, x in [("rail_running_left", -rc), ("rail_running_right", rc)]:
+            steel = MeshBuilder()
+            steel.add_box("mat_collision", x, rail_cy, length_m / 2.0,
+                          t["rail_head_width_m"], t["rail_height_m"], length_m)
+            col_nodes.append({"name": name, "translation": [0, 0, 0], "mesh": steel})
