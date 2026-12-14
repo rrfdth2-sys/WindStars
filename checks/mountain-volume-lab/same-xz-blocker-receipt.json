@@ -1,0 +1,144 @@
+{
+  "scope": "isolated negative real runtime probe, no change to authoring compiler",
+  "outcome": "BLOCKED; first tunnel owns overlapping projected cells, second layer absent",
+  "rows": [
+    {
+      "order": [
+        "first",
+        "second"
+      ],
+      "surviving": "p3-overlap-upper",
+      "checked": [
+        {
+          "y": -5,
+          "x": 118.5,
+          "z": 156.5,
+          "cell": "p3-overlap-upper",
+          "layer": "L-1",
+          "support": -4.999999885559082,
+          "stand": true,
+          "floorAligned": true
+        },
+        {
+          "y": -5,
+          "x": 122.5,
+          "z": 156.5,
+          "cell": "p3-overlap-upper",
+          "layer": "L-1",
+          "support": -4.999999885559082,
+          "stand": true,
+          "floorAligned": true
+        },
+        {
+          "y": -5,
+          "x": 126.5,
+          "z": 156.5,
+          "cell": "p3-overlap-upper",
+          "layer": "L-1",
+          "support": -4.999999885559082,
+          "stand": true,
+          "floorAligned": true
+        },
+        {
+          "y": -17,
+          "x": 118.5,
+          "z": 156.5,
+          "cell": null,
+          "layer": null,
+          "support": -17.68,
+          "stand": false,
+          "floorAligned": false
+        },
+        {
+          "y": -17,
+          "x": 122.5,
+          "z": 156.5,
+          "cell": null,
+          "layer": null,
+          "support": -17.68,
+          "stand": false,
+          "floorAligned": false
+        },
+        {
+          "y": -17,
+          "x": 126.5,
+          "z": 156.5,
+          "cell": null,
+          "layer": null,
+          "support": -17.68,
+          "stand": false,
+          "floorAligned": false
+        }
+      ]
+    },
+    {
+      "order": [
+        "second",
+        "first"
+      ],
+      "surviving": "p3-overlap-lower",
+      "checked": [
+        {
+          "y": -5,
+          "x": 118.5,
+          "z": 156.5,
+          "cell": null,
+          "layer": null,
+          "support": -5.68,
+          "stand": false,
+          "floorAligned": false
+        },
+        {
+          "y": -5,
+          "x": 122.5,
+          "z": 156.5,
+          "cell": null,
+          "layer": null,
+          "support": -5.68,
+          "stand": false,
+          "floorAligned": false
+        },
+        {
+          "y": -5,
+          "x": 126.5,
+          "z": 156.5,
+          "cell": null,
+          "layer": null,
+          "support": -5.68,
+          "stand": false,
+          "floorAligned": false
+        },
+        {
+          "y": -17,
+          "x": 118.5,
+          "z": 156.5,
+          "cell": "p3-overlap-lower",
+          "layer": "L-2",
+          "support": -17.000000839233397,
+          "stand": true,
+          "floorAligned": true
+        },
+        {
+          "y": -17,
+          "x": 122.5,
+          "z": 156.5,
+          "cell": "p3-overlap-lower",
+          "layer": "L-2",
+          "support": -17.000000839233397,
+          "stand": true,
+          "floorAligned": true
+        },
+        {
+          "y": -17,
+          "x": 126.5,
+          "z": 156.5,
+          "cell": "p3-overlap-lower",
+          "layer": "L-2",
+          "support": -17.000000839233397,
+          "stand": true,
+          "floorAligned": true
+        }
+      ]
+    }
+  ]
+}
