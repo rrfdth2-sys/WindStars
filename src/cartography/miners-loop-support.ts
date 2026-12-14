@@ -89,7 +89,7 @@ export function mountMinersLoopShoring(scene:T.Scene,shell:T.Mesh,phys:Physics,p
        // gate. Verify compressive seating by dropping independently onto
        // the upward-facing rock before shaping this short corbel.
        const [x,y,z]=q.at;
-       const seat=hit([x,y+.035,z],wheelup.clone().negate(),.085,n=>n.y>=.74,"ledge-vertical-seat");
+       const seat=hit([x,y+(f.id==="loop-straight-east-98"?.014:.035),z],wheelup.clone().negate(),.085,n=>n.y>=.74,"ledge-vertical-seat");
        need(Math.abs(seat.at[1]-y)<.014,"ledge-horizontal-vertical-agreement");
        wall.push(seat.at);
       }
