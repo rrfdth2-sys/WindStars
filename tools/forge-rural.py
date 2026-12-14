@@ -142,7 +142,18 @@ def validate(doc):
     return sorted(rows, key=lambda r: r["instanceId"])
 
 
-def neutral_glb(path, source_id, layer, anchors, cache, texdir):
+# Provider seedling proxies deliberately have no geometry. A null contact
+# is a packet, never an invalid glTF with empty primitives or a fallback box.
+NO_COL = {"mode":"none","reason":"v01g-seedling.1","bytes":0,
+          "triangles":0,"primitives":0,"textures":[]}
+
+
+def no_contact(sig):
+    return sig["growth_stage"] == "seedling" and sig["asset_type"] in (
+        "crop_cabbage","crop_carrot","crop_corn","crop_wheat")
+
+
+def neutral_glb(path, source_id, layer, anchors, cache, texdir, sig):
     raw = path.read_bytes()
     n, tag = struct.unpack_from("<I4s", raw, 12)
     check(struct.unpack_from("<4sII", raw) == (b"glTF", 2, len(raw)) and tag == b"JSON", "container")
@@ -159,6 +170,14 @@ def neutral_glb(path, source_id, layer, anchors, cache, texdir):
         if layer == "col":
             check(meta["collision_only"] is True and meta["collision_boxes"] == anchors["collision_boxes"],
                   "collision manifest divergence")
+            if no_contact(sig):
+                check(meta.get("asset_type")==sig["asset_type"]==anchors["asset_type"] and
+                      not meta["collision_boxes"] and len(tail)==8 and
+                      not any(doc.get(k) for k in ("images","textures","accessors","bufferViews")) and
+                      len(doc["meshes"])==1 and doc["meshes"][0]["primitives"]==[],
+                      "seedling unexpectedly has a collider")
+                return NO_COL.copy()
+    check(doc["meshes"] and all(m["primitives"] for m in doc["meshes"]), "empty GLB")
     # Move the single local anchor contract to the neutral recipe. LOD/COL are data, not owners.
     # Normalise the upstream per-seed layer labels too, so byte-identical geometry shares one blob.
     root, = scene["nodes"]
@@ -187,15 +206,21 @@ def neutral_glb(path, source_id, layer, anchors, cache, texdir):
 def resolve_model(normalized, stage, cache, generate, variants):
     sig = normalized.canonical_signature  # all normalized geometry settings, never the placement
     variant = variants.get(normalized.asset_type)
+    if no_contact(sig):
+        variant = (variant+"+" if variant else "") + "seedling-none.1"
     mid = sha(encode([ADAPTER, SOURCE, sig] + ([variant] if variant else [])))
     path = cache / "recipes" / (mid + ".json")
     if path.exists():
         saved = decode(plain(path))
         m = saved["model"]
         check(saved["sha256"] == sha(encode(m)) and m["params"] == sig and m["id"] == "v01g:" + mid
+              and m.get("adaptation")==variant and m["approved"] is False
               and m["upstreamId"] == normalized.asset_id and set(m["lods"]) == {"lod0","lod1","col"},
               "damaged recipe")
-        for lod in m["lods"].values():
+        for layer,lod in m["lods"].items():
+            if layer=="col" and no_contact(sig):
+                check(lod==NO_COL and not m["local"]["collision_boxes"],"damaged seedling contact")
+                continue
             digest = lod["sha256"]
             check(HASH.fullmatch(digest) and sha(plain(cache/"objects"/(digest+".glb"))) == digest,
                   "damaged GLB")
@@ -213,7 +238,7 @@ def resolve_model(normalized, stage, cache, generate, variants):
     check(result["asset_id"] == normalized.asset_id and result["canonical_signature"] == sig,
           "normalization drift")
     local = decode(Path(result["anchors_file"]).read_bytes())
-    lods = {k: neutral_glb(Path(v["file"]), result["asset_id"], k, local, cache, stage/"dist"/"textures")
+    lods = {k: neutral_glb(Path(v["file"]), result["asset_id"], k, local, cache, stage/"dist"/"textures", sig)
             for k, v in result["lods"].items()}
     for group in GROUPS:
         for point in local[group]:

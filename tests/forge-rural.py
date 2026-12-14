@@ -137,6 +137,43 @@ def suite(game):
     with_old["placements"][0]["params"]={"asset_type":"stone_well"}
     run("grade-wrong-asset",with_old,expect="unexpected fall")
 
+    # Preserve the placement and harvest socket as growth-stage inputs change.
+    growth = json.loads((ROOT/"studio/examples/rural-growth.json").read_bytes())
+    cold, profiles = run("seven-affected-families",growth)
+    before = tree(cache)
+    warm, again = run("growth-warm",growth)
+    require(cold["generated"]==7 and warm["reused"]==7 and profiles==again and
+            tree(cache)==before,"growth warm path")
+    seed = copy.deepcopy(growth["placements"][0])
+    slot = seed["instanceId"]
+    def stage(name):
+        crop = copy.deepcopy(seed)
+        crop["params"]["growth_stage"]=name
+        r,batch = run("growth-slot-"+name,{**growth,"placements":[crop]})
+        placement,=batch["instances"]
+        m=batch["models"][placement["modelId"]]
+        require(r["generated"]==0 and placement["instanceId"]==slot and
+                [*placement["anchors"]]==[slot+"/harvest_crop"],"growth identity")
+        col=m["lods"]["col"]
+        if name=="seedling":
+            require(col.get("mode")=="none" and "sha256" not in col and
+                    not m["local"]["collision_boxes"],"invalid null contact")
+        else:
+            require(col["triangles"]>0 and m["local"]["collision_boxes"],"lost mature collision")
+        return m["id"]
+    first_seed=stage("seedling")
+    require(len({first_seed,stage("growing"),stage("mature")})==3,"stage geometry frozen")
+    # Even with an updated cache checksum a seedling cannot gain an invented collider.
+    recipe=cache/"recipes"/(first_seed.split(":")[-1]+".json")
+    original_recipe=recipe.read_bytes()
+    changed=json.loads(original_recipe)
+    changed["model"]["lods"]["col"]["triangles"]=12
+    changed["sha256"]=sha(json.dumps(changed["model"],sort_keys=True,separators=(",",":"),
+                                     ensure_ascii=False).encode())
+    recipe.write_text(json.dumps(changed))
+    run("seedling-forged-collider",growth,expect="damaged seedling contact")
+    recipe.write_bytes(original_recipe)
+
     def reject(label, text, **fields):
         data = copy.deepcopy(FIX)
         data["placements"][0].update(fields)

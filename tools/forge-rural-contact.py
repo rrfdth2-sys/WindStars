@@ -7,7 +7,8 @@ import numpy as np
 # Version only changed families. Existing plots, crops and décor retain their cache.
 VARIANTS = {"fence_gate": "gate-pivot.1", "cupboard": "front-clear.2",
             "sluice_gate": "sluice-travel.1", "irrigation_trough": "open-section.1",
-            "stone_well": "windlass-tangent.1"}
+            "stone_well": "windlass-tangent.1",
+            "crop_cabbage": "trim-poles.1", "fruit_tree": "trim-poles.1"}
 
 
 def require(ok, why):
@@ -100,6 +101,33 @@ def well_contact(builder, mc, boxes, lod, nodes, solid):
               ("well_bucket",pail,(0.,axle-drop,tangent),{"travel_axis":[0.,1.,0.]})]
 
 
+def trim_repeated_faces(mesh):
+    """Only repeated position indices at provider ellipsoid poles. Preserve every
+    vertex, normal, UV, material, winding and the order of surviving triangles.
+    E10-B signature quantizes positions relative to the visible scene minimum.
+    """
+    floor = np.minimum.reduce([p.min(0) for b in mesh.buckets.values() for p in b.positions])
+    for b in mesh.buckets.values():
+        require(len(b.positions) == len(b.indices), "mismatched crop geometry")
+        offset = 0
+        for i, (points, indices) in enumerate(zip(b.positions, b.indices)):
+            tri = indices.reshape(-1,3)
+            require(np.all(np.isfinite(points)) and np.all(tri>=offset) and
+                    np.all(tri<offset+len(points)), "bad crop mesh")
+            local = tri-offset
+            quantized = np.rint((points.astype(np.float64)-floor)*100000)
+            corners = quantized[local]
+            duplicate = np.any(np.all(corners == np.roll(corners,1,axis=1),axis=2),axis=1)
+            if np.any(duplicate):
+                # Never silently remove a narrow but intentional sliver.
+                actual = points[local[duplicate]].astype(np.float64)
+                gap = np.linalg.norm(actual-np.roll(actual,1,axis=1),axis=2)
+                require(np.all(gap.min(axis=1)<1e-8) and not duplicate.all(), "nonzero crop triangle")
+                b.indices[i] = tri[~duplicate].reshape(-1)
+            offset += len(points)
+        require(offset==b.vert_count,"crop vertex offset")
+
+
 class Contact:
     def build_geometry(self, mc, boxes, lod, sub_nodes):
         super().build_geometry(mc, boxes, lod, sub_nodes)
@@ -112,6 +140,9 @@ class Contact:
                 add_box(mc, lo, hi, material)
             self._add_col(boxes, lo, hi, key)
 
+        if kind in ("crop_cabbage", "fruit_tree"):
+            require(not sub_nodes,"expected static vegetation")
+            return trim_repeated_faces(mc)
         if kind == "stone_well":
             return well_contact(self,mc,boxes,lod,sub_nodes,solid)
         if kind == "irrigation_trough":

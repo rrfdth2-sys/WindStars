@@ -93,3 +93,16 @@ cd "$THROWAWAY_E_1eafae16"
 CHROMIUM=/path/to/chromium WS_NAV_TIMEOUT=180000 node tests/v01g-rural-host.mjs "$G/.studio-build/v01g" --channel
 # 去掉 --channel 重放 G.2/G.3
 ```
+
+## G.5｜七个生长阶段模型的增量修正（离线，+0 准入）
+
+- 仅处理 G.2 发现问题的 7 款：三阶段甘蓝、成熟果树、小麦/玉米/胡萝卜幼苗。沿用供应方 mesh collector，从甘蓝和果树的 8 份视觉 LOD 中去掉 204 个极点重顶点三角形。不按包围盒随意删面：先按 E10-B 相对场景最小值 0.01 mm 量化，再要求实际顶点间距小于 10 nm；有意的极窄面超限拒绝，不静默更改。
+- 避免把空 primitive GLB 当成可加载资源。仅限四类种植幼苗，确认无接触盒、无索引/顶点/纹理数据、原碰撞 BIN 为空后，`lods.col` 输出 `{mode:"none", reason:"v01g-seedling.1", bytes:0, triangles:0, primitives:0, textures:[]}`；不下发无效 GLB，不发明隐形阻挡。成年甘蓝和树干等保留原实体。配方变体键仅调整这几类；不可变历史记录可回读，但旧加载器不应将 none 当成 URL。
+- [7 款核查](../checks/v01g/growth.json)：E10-B 既有规范化器逐档计数，204→0；原顶点、法向、UV、材质、纹理与剩余绕序逐项一致。4 份空代理排除，17 个有效 LOD/COL 引用共 16 个独立文件，胡萝卜幼苗双 LOD 相同复用；玉米幼苗双 LOD 同为 48 面，**不**计为减面。冷 7/7、热 7/7 命中；[Forge CLI](../checks/v01g/pair.json) 16 正/26 负，阶段变化保留同一实例及收获锚点 ID，伪造幼苗碰撞（即使重签缓存摘要）拒绝。
+- 仅保留阶段数据和挂点，不实现经营。示例坐标为离线夹具，非实地种植。机内落地、生态、通行、动态 LOD 与手机性能未由本测试证明，HOLD。复跑（沿用 G.2 的 E10 工具及索引）：
+
+```sh
+npm run --silent forge -- rural-stage "$V01G_ZIP" studio/examples/rural-growth.json growth
+python3 -I -B tests/v01g-growth.py "$V01G_ZIP" "$E10/tools" "$NORMALIZED/index.json"
+python3 -I -B tests/forge-rural.py "$V01G_ZIP"
+```
