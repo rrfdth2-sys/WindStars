@@ -1,0 +1,75 @@
+{
+  "mode": "DISPOSABLE_REAL_B22_DESIGN_INPUT; NOT A CUT OR A WELD",
+  "base": {
+    "source": "ed45670012b97cc3ed1d5efcd1a191e6d1828d11",
+    "cookedSha256": "2e20a3ca2722d9977140f4a545c9545a0dbba4fd75f335b3deba03537830df2d",
+    "westProvenance": "a214d1e9a85746a7a7d53c95d69a20241ae3db33"
+  },
+  "anchors": {
+    "ore-line-west": [
+      -134,
+      -9.7,
+      -91,
+      "L-1"
+    ],
+    "miners-loop-sw": [
+      -122,
+      -9.7,
+      -91,
+      "L-1"
+    ],
+    "ore-line-east": [
+      -86,
+      -9.7,
+      -91,
+      "L-1"
+    ],
+    "vault-link-west": [
+      -134,
+      -26,
+      -200,
+      "L-2"
+    ]
+  },
+  "legacyIds": [
+    "windstars.base.network.ore-line",
+    "windstars.base.selenite"
+  ],
+  "tunnel": {
+    "id": "g07-west-isolated-18m",
+    "localScopeXZ": [
+      -142,
+      -130,
+      -88,
+      -70
+    ],
+    "centerX": [
+      [
+        -88,
+        -138
+      ],
+      [
+        -78,
+        -138
+      ],
+      [
+        -70,
+        -134
+      ]
+    ],
+    "horizontalInterpolation": "x remains -138 up to -78; cubic 3t²−2t³ until -70; two ends tangent along +Z; no rail",
+    "floorDatum": {
+      "holdToZ": -78,
+      "y": -9.7
+    },
+    "endY": -6.36025,
+    "scope": "reject before meshing; exact first 18m longitudinal extent, not actual available arclength; no changes to stock assets"
+  },
+  "limits": {
+    "minimumWidthM": 6,
+    "minimumHeadroomM": 3,
+    "maximumGrade": 0.22,
+    "maximumWeldDistanceM": 0.05,
+    "minimumRockSeparatorM": 6.5
+  }
+}
