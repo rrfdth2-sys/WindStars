@@ -65,8 +65,8 @@ await withBrowser(async page=>{
     const loc=world.locate(q,.2);const final=[id,a,dir,round(q.toArray()),loc.layer,loc.region];
     pathSamples.push(final);walking.push({id,a,dir,air,wall,advanced});
    }
-   const [cx,cz]=offsetAt(f,-3.35,0),[lx,lz]=offsetAt(f,.10,0);
-   cameras.push({id,pos:[cx,floor+1.60,cz],look:[lx,floor+2.40,lz]});
+   const [cx,cz]=offsetAt(f,-4.85,0),[lx,lz]=offsetAt(f,.10,0);
+   cameras.push({id,pos:[cx,floor+1.85,cz],look:[lx,floor+2.57,lz]});
   }
   phys.warp(p.clone());
   const hash=async a=>[...new Uint8Array(await crypto.subtle.digest("SHA-256",a.buffer.slice(a.byteOffset,a.byteOffset+a.byteLength)))].map(x=>x.toString(16).padStart(2,"0")).join("");
@@ -85,6 +85,12 @@ await withBrowser(async page=>{
    });
   }
   window.loopFrameCamera=({pos,look})=>{
+   // Paired diagnostic camera: frame native floor/toes and rock roof in
+   // one image. Do not show actor HUD while its pose remains untouched.
+   renderer.domElement.style.position="fixed";
+   renderer.domElement.style.inset="0";
+   renderer.domElement.style.zIndex="9999";
+   camera.fov=70;camera.updateProjectionMatrix();
    camera.position.set(...pos);camera.lookAt(...look);camera.updateMatrixWorld();
    renderer.info.reset();renderer.render(scene,camera);
    return {draws:renderer.info.render.calls,triangles:renderer.info.render.triangles};
