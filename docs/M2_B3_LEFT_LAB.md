@@ -527,3 +527,30 @@ fifth leg with moving nose feedback beyond the 0.012 limit. It did not pass.
 No steering, mass change or solver relaxation from these trials is installed.
 Next: latch the dyno brake when a tread actually loses its manifold, without
 altering the missing support or granting A movement. **HOLD**.
+
+### Actual loss-triggered drawbar cut-out (rolling-15)
+
+New mode `steel-watch` uses the same high-speed test. For the recount,
+supply the private rolling-12 (or identical rolling-14) trace as the
+third CLI parameter, after this run's report and trace. No manual fault
+injection, artificial gap, steering, pose write or extra force is used.
+At the first missing upward tread manifold the external bench resets its
+own persistent force/torque, latches the loss, and uses the existing brake
+law from the next 60 Hz control tick. It does not clear mechanical occupancy.
+This is protection on the test drawbar, **not** production control.
+
+* Chromium and the real host physics completed 5 legs. Sixth leg HOLD;
+  legs 7 and 8 NOT RUN. The first 2,669 ticks are identical to the prior unarmed
+  trace. Same loss on rear −Z at 227/4, still physically locked in branch,
+  no upward wheel reaction, 2.234 mm vertical lower bound. All six observed
+  runs used the same vehicle and geometry.
+* Loss at 1.472 m/s. Emergency braking at tick 228, 2.78 ms of simulation
+  after detection. At tick 274, below 0.001 m/s after 0.786 s; held for
+  12 ticks, signed route travel 0.34154 m. The car remained in the protected
+  zone; a fresh throw was denied. 1,924 total occupancy refusals during
+  rolling. No auto rearm. Per-trial diagnostic P95 25.3–33.8 ms.
+* The 3 absent manifolds and 103 unreacted wheel-substeps remain in the
+  trace. Real contact not fixed, A movement and devices **not** cleared.
+  New SSR fault injection separately found the legacy solid-integrity scan
+  did not track fixed run-out/approach pieces or detect displaced fixed
+  heads. Keep these withheld until fixed and re-run. See rolling-15 receipts.

@@ -160,7 +160,7 @@ function roll(host,models,scene,route,setup,render,existing=null){
       let flangeY=0;
       let stopped=0,peak=0,maxLift=0,minLift=0,lat=0,occupied=0,bothRear=0,bothFront=0;
       let badTick=0,t=0,unseatedSubsteps=0;
-      const frames=[];
+      const frames=[],faultRows=[];
       for(;t<=860;t++){
         const time=performance.now();
         const b=a.sample(),readback=tr.sensors();
@@ -181,6 +181,7 @@ function roll(host,models,scene,route,setup,render,existing=null){
           Math.sqrt(Math.max(0,2*1.8*(left-.012))),Math.max(0,left*4));
         const cmd=lost?brake(a,fixtureB2.emergency):
             dir*Math.min(fixtureB2.accel,Math.max(-fixtureB2.service,(target-dir*u)/host.step));
+        const braking=!!(lost?.reason==="LOST_WHEEL_CONTACT");
         const contact=a.advance(cmd,{details:true,tickBefore:k=>tr.drive(k),observeSub(at,k){
           const sample=tr.sensors();
           if(sample.locked!==route||tr.state().trip){
@@ -209,11 +210,27 @@ function roll(host,models,scene,route,setup,render,existing=null){
           for(const [key,ns] of Object.entries(details))impulses[key]=(impulses[key]??0)+ns;
           for(let i=0;i<4;i++){
             flange(a,i,wheels[i].gap);
-            if(!at[i].samples[k][2])wheels[i].zeroReactionChecks.push(freeWitness(a,i,t,k,at[i],host.R));
+            const [,manifold,verticalImpulse]=at[i].samples[k];
+            if(!verticalImpulse)wheels[i].zeroReactionChecks.push(freeWitness(a,i,t,k,at[i],host.R));
+            if(setup.watch&&!lost&&!manifold){
+               // Never wait for the next sampled grant or an averaged tick.
+               // This is only an emergency cut-out on the external drawbar:
+               // no additional velocity, support or rigid pose is commanded.
+               const q=a.sample(),z=reference(q.s,q.z,route);
+               lost={tick:t,substep:k,dir,wheel:i,reason:"LOST_WHEEL_CONTACT",
+                 s:round(q.s),projected:round(z.station),speed:round(q.speed),vx:round(q.vx),
+                 lock:sample.lock,occupied:sample.occupancy.busy,shaftNs:round(verticalImpulse)};
+               a.body.resetForces(true);a.body.resetTorques(true);
+            }
           }
         }});
         hostMs.push(performance.now()-time);
         const p=a.sample(),path=reference(p.s,p.z,route),wheelData=[];
+        if(braking){
+          assert(cmd*u<=0&&Math.abs(cmd)<=fixtureB2.emergency,"ACTUATED_AFTER_TRIP");
+          faultRows.push([t,round(u),round(cmd),round(contact.motor-contact.drag),
+            round(p.speed),round(path.station),readback.occupancy.busy]);
+        }
         peak=Math.max(peak,p.speed);maxLift=Math.max(maxLift,p.y-startY);minLift=Math.min(minLift,p.y-startY);
         lat=Math.max(lat,Math.abs(path.lateral));
         for(const i of [0,2]){
@@ -257,7 +274,18 @@ function roll(host,models,scene,route,setup,render,existing=null){
       const treadY=stats.reduce((sum,w)=>sum+w.all.upNs,0);
       const budget={expectedNs:round(needY),treadsNs:round(treadY),flangesNs:round(flangeY),
         residualNs:round(treadY+flangeY-needY),fraction:round((treadY+flangeY-needY)/needY)};
-      legs.push({dir,ticks:frames.length,finished,stop,verticalImpulse:budget,observedLossTicks:badTick,unseatedSubsteps,occupied,bothRear,bothFront,
+      let tripStop=null;
+      if(faultRows.length){
+        const dt=(frames.length-lost.tick-(lost.substep+1)/a.substeps)*host.step;
+        const restStart=faultRows.findIndex((q,i)=>q[4]<.001&&faultRows.slice(i).every(x=>x[4]<.001));
+        const denied=tr.request(route==="branch"?"main":"branch")===false;
+        tripStop={trigger:lost.reason,firstBrakeTick:faultRows[0][0],firstStillTick:restStart<0?null:faultRows[restStart][0],
+          settledTicks:stopped,secondsUntilBenchPaused:round(dt),held:stopped>=12,
+          protected:tr.sensors().occupancy.busy,refusedThrow:denied,
+          signedTravelM:round(dir*(pos.station-lost.projected)),maxSpeedAfterMps:Math.max(...faultRows.map(x=>x[4])),
+          columns:["tick","actualForwardMps","requestedBrakeMps2","netN","speedMps","stationM","occupied"],rows:faultRows};
+      }
+      legs.push({dir,ticks:frames.length,tripStop,finished,stop,verticalImpulse:budget,observedLossTicks:badTick,unseatedSubsteps,occupied,bothRear,bothFront,
         peakSpeedMps:round(peak),maxBodyAbsLateralM:round(lat),maxLiftM:round(maxLift),minLiftM:round(minLift),
         wheels:stats,fullContactAndLoad:all,middleContactAndLoad:inspect,
         everyWheelSubstepLoaded:finished&&all&&stats.every(m=>!m.zeroReactionChecks.length),
@@ -297,9 +325,9 @@ export function runBench(host,models,scene,render){
 // Reuse a single occupied 28 m rig in the actual host world. A departure
 // only occurs after the cart has stopped, cleared the detector volume and
 // released the previous route. The dyno has no authority over M01-A.
-export function runAlternating(host,models,scene,render,shunt=false,critical=false){
+export function runAlternating(host,models,scene,render,shunt=false,critical=false,watch=false){
  const start=performance.now();
- const setup={shunt,critical,auditApron:true,contactDamping:true,sprung:true,deepSolve:true,fillet:.006};
+ const setup={shunt,critical,watch,auditApron:true,contactDamping:true,sprung:true,deepSolve:true,fillet:.006};
  const failures=["nose","lock"].map(id=>failureStop(host,models,scene,id,setup));
  const a=nominal(host,models,scene,"main",{...setup,show:!!render}),tr=a.assembly;
  const immutable=[a.body,...a.bogies].map(b=>b.handle);
@@ -336,11 +364,12 @@ export function runAlternating(host,models,scene,render,shunt=false,critical=fal
      trials.push(j);
      assert(same(),"CHANGED_DURING_MOTION");
      if(j.legs.length!==2||j.legs.some(l=>!l.finished)){
-       hold={reason:"INCOMPLETE_TRIP",route};break;
+       hold={reason:j.lost?.reason??"INCOMPLETE_TRIP",route};break;
      }
    }
    return {schema:"m2.b3.rolling.single-rig.v1",testSeconds:(performance.now()-start)/1000,
      hostStep:host.step,fixtureKg:a.combinedMass(),failures,trials,changes,hold,sameHardware:same(),shunt,critical,apronIncluded:true,
+     watch:watch?"first missing upward tread manifold cuts thrust; brake at next control tick; latched":"off: metrology only",
      peakPolicy:"max raw Rapier collision per component/wheel >=0.5 Ns; top eight; not calibrated load cells",
      suspension:{...a.rates,travelEachWayM:.038,loadKg:60,axleSlipLimitN:25},
      wheel:"6 mm rim comparison, not baseline straight-wheel authorization",

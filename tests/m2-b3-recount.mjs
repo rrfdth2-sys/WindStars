@@ -154,6 +154,35 @@ for(const [i,t] of r.rolling.trials.entries()){
       total.verticalIsolation=spans;
       total.strictEveryWheelSubstep=l.everyWheelSubstepLoaded;
     }
+    if(r.scenario==="steel-watch"){
+      if(!l.tripStop)assert(!total.missingSubsteps);
+      else{
+        const p=t.lost,s=l.tripStop,q=l.wheels[p.wheel].zeroReactionChecks.find(x=>x.tick===p.tick&&x.sub===p.substep);
+        assert(!l.finished&&!l.observedLossTicks&&p.reason==="LOST_WHEEL_CONTACT"&&p.occupied&&p.lock===t.route);
+        assert.equal(r.rolling.hold.reason,p.reason);
+        assert(q&&!q.manifold&&!p.shaftNs);
+        assert.equal(s.firstBrakeTick,p.tick+1);
+        assert(Number.isFinite(s.signedTravelM)&&s.signedTravelM>0&&Math.abs(s.signedTravelM-p.dir*(frames.at(-1)[6]-p.projected))<1e-6);
+        assert(s.protected&&s.refusedThrow&&s.held&&s.settledTicks>=12);
+        assert.equal(s.rows.length,frames.length-s.firstBrakeTick);
+        for(const [k,[tick,speed,cmd,force,v,station,busy]] of s.rows.entries()){
+          assert.equal(tick,k+s.firstBrakeTick);
+          const frame=frames[tick];
+          assert(busy&&frame[9]&&frame[8]===t.route);
+          assert.equal(frame[10],force);
+          assert.equal(frame[6],station);
+          assert([speed,cmd,force,v,station].every(Number.isFinite));
+          assert(Math.abs(cmd)<=3.2&&cmd*speed<=1e-8&&force*speed<=1e-6);
+          assert(Math.hypot(frame[4],frame[5])<=v+1e-6);
+          if(tick>=s.firstStillTick)assert(v<=.001);
+        }
+        const [_,v,c]=s.rows[0];
+        assert(Math.abs(c)===3.2&&Math.sign(v)===p.dir);
+        assert(s.firstStillTick>=s.firstBrakeTick&&s.firstStillTick===frames.length-s.settledTicks);
+        total.emergencyAfterLoss={trigger:p.tick,substep:p.substep,wheel:p.wheel,firstBrakeTick:s.firstBrakeTick,firstStillTick:s.firstStillTick,
+          settled:s.settledTicks,travelM:s.signedTravelM,occupied:s.protected,switchDenied:s.refusedThrow};
+      }
+    }
     if(l.finished)assert(Math.abs(l.stop.errorM)<.05&&l.stop.speedMps<.001&&!l.unseatedSubsteps);
     for(const e of l.peakImpacts){
       assert(Number.isSafeInteger(e.tick)&&Number.isSafeInteger(e.substep));
@@ -173,4 +202,41 @@ for(const [i,t] of r.rolling.trials.entries()){
     list.push({trial:i,residualFraction:y.fraction,targetMps:t.targetMps,peakMps:l.peakSpeedMps,route:t.route,filletM:t.filletM,dir:l.dir,ticks:l.ticks,finished:l.finished,...total});
   }
 }
-console.log(JSON.stringify({schema:"m2.private.trace-audit.v1",scope:"arithmetic only, not a new host run",list},null,2));
+// Paired observation. The cut-out cannot get credit by changing speed,
+// route, or rollout before the incident. Supply the exact private command
+// trace from rolling-12 or rolling-14 (identical), not a new reconstruction.
+let paired;
+if(r.scenario==="steel-watch"){
+  assert(process.argv[4],"reference trace required");
+  const ref=JSON.parse(fs.readFileSync("checks/m2/b3-rolling-14.json"));
+  assert.equal(r.privateCollisionSha256,ref.privateCollisionSha256);
+  const unarmed=fs.readFileSync(process.argv[4]);
+  assert.equal(hash(unarmed),ref.rolling.privateTraceSha256);
+  const base=JSON.parse(unarmed);
+  const idx=r.rolling.trials.findIndex(t=>t.lost?.reason==="LOST_WHEEL_CONTACT");
+  assert(idx>=0&&idx===r.rolling.trials.length-1);
+  let matched=0;
+  for(let i=0;i<idx;i++){
+    assert.deepEqual(rows[i],base[i]);
+    for(const l of rows[i].data)matched+=l.frames.length;
+  }
+  const t=r.rolling.trials[idx],p=t.lost,last=t.legs.length-1;
+  assert.equal(rows[idx].route,base[idx].route);
+  for(let l=0;l<last;l++){
+    assert.deepEqual(rows[idx].data[l],base[idx].data[l]);matched+=rows[idx].data[l].frames.length;
+  }
+  const take=trace=>trace[idx].data[last].frames.slice(0,p.tick);
+  assert.deepEqual(take(rows),take(base));matched+=p.tick;
+  const proof=trial=>trial.legs[last].wheels[p.wheel].zeroReactionChecks.find(v=>v.tick===p.tick&&v.sub===p.substep);
+  const first=proof(t);
+  assert.deepEqual(first,proof(ref.rolling.trials[idx]));
+  assert(first.shape.minSeparationM>1e-6&&!first.manifold);
+  const action=t.legs[last].tripStop;
+  assert(action&&action.protected&&action.refusedThrow&&action.held&&action.firstBrakeTick===p.tick+1);
+  assert(Math.abs(base[idx].data[last].frames[action.firstStillTick][6]-rows[idx].data[last].frames[action.firstStillTick][6])>.05);
+  paired={previousSha256:hash(unarmed),identicalTicksBeforeLoss:matched,trigger:idx,
+    leg:last,firstLoss:first,brakeLatencySec:(t.substeps-p.substep-1)*r.rolling.hostStep/t.substeps,
+    firstStillAfterSec:(action.firstStillTick-p.tick+1-(p.substep+1)/t.substeps)*r.rolling.hostStep,
+    releaseAuthority:"HOLD"};
+}
+console.log(JSON.stringify({paired,schema:"m2.private.trace-audit.v1",scope:"arithmetic only, not a new host run",list},null,2));
