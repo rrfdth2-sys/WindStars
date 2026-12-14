@@ -1,0 +1,16 @@
+# M2 left locked-MAIN dynamic geometry: nominal traversal only
+
+This isolated run uses the B2 e0653ef5cae839d86804c5f99d388f3a1f568524 closed MAIN candidate, byte-verified pin, exact authored triangle meshes interpreted by WindStars Physics/Rapier. The 280 kg rigid chassis uses the previous flat force-only test model, 60 Hz, speed target capped 2.5 m/s and service 2.6 m/s²; there are no per-tick pose writes or accepted turnout authority. The early approach and runout remain the fixture, with +90° geometry mapping B2 +X to world −Z and B2 +Z to world +X. In s=[4,10.9] there is **no underlaid proxy deck, rail, or sleepers**. There is the candidate's exact bed, sparse sleepers, independent steel roles and authored check guard. This is only one axial straight movement across an already fixed state. Geometry visual and collision SHA values are in the receipt.
+
+- Continuous full-proxy comparator: true rear clears s10.9 at tick 269, all treads supported, and stops s13.209867. Candidate: front frog center tick 189, rear tick 227, physically clears the far port with rear s10.940789 and four support contacts tick 270 (axial 2.49945 m/s), reaches s13.186153 and real rest (same 12 rest samples). Body height .798141–.810440 m above base (up to 11.54 mm above continuous comparator height); max lateral 2.55 mm. No measured ballast, sleeper or check-guard impulses. Nominal passage is genuine; continuous wheel support is not proven.
+- At 2.5 m/s in (s8.998252,9.238252), the cart spends **six sampled ticks, ~100 ms**, per axle. Each entry below indicates count with an active steel contact (not a claim of full load or individual wheel adhesion):
+
+| Case | Front B-right / left | Rear B-right / left |
+|---|---:|---:|
+| Continuous proxy | 6 / 6 | 6 / 6 |
+| Closed MAIN | 6 / 6 | 3 / 3 |
+| Right nose collider removed | 2 / 6 | 1 / 3 |
+
+The nominal rear has 3 rows during which **neither** rear contact is reported, even though the cart passes. The negative also passes both ports with constrained rotation / other axle support and reaches longitudinal rest, but not 12 full-speed rest samples before the 620-step limit, and lateral offset peaks 11.06 mm. Active contact counts and positive impulse role counts are distinct. Nominal right nose has one positive front-tread impulse sample; the right nose role is physically omitted in the negative. A per-axle safety condition or live loss-of-rail detector is **HOLD**; cannot claim this missing-nose model reliably stops or derails. More support/load evidence would require the real movable turnout mechanism/pitch/axle-load instrumentation, not a re-run with tuned limits. The old B2 4 m disturbed seam HOLD is unchanged.
+
+No diverging run, actuator/tongue/lock movement, device authoring, lateral qualification, player occupancy, Android or production. Reproduction: run private pinned B2 checker/export for MAIN, retaining exact SHA: `M01M_MAIN_VISUAL=/path/main.glb M01M_MAIN_COLLISION=/path/main_col.glb CHROMIUM=/path/chromium node tests/m2-left-locked-main.mjs <fresh-dir>`. [Focused evidence](../checks/m2/b2-left-locked-main-nominal.json); full raw SHA-256 e1d78d1404589c4fedbd94a8348c80a4a0d2e0e21451479990345139c828f4f8 and genuine frame SHA-256 c871baefd2a16e9da7f5b072fc37e10b5c9a7e4bc4687bbacc3a19355213c9b4. First-batch M01-M and official game files were not changed.
