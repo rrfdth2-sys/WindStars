@@ -14,7 +14,8 @@ const points:{
 // Attached trim only. The measured B19 shell, fixed loading line, fixture
 // colliders and historic walkable envelopes stay exactly where they were.
 export function mountPrismSupports(scene:T.Scene,shell:T.Mesh,phys:Physics,plan:Study,material:T.Material) {
-  const active=new Set((plan.fittings??[]).filter(f=>f.support==="prism-anchors-v1").map(f=>f.id));
+  const active=new Set((plan.fittings??[]).filter(f=>f.support==="prism-anchors-v1" || (f.id===keys.siding&&f.support==="prism-bay-v4")).map(f=>f.id));
+  const bearing=(plan.fittings??[]).some(f=>f.id===keys.siding&&f.support==="prism-bay-v4");
   const collar=plan.fittings?.find(f=>f.id==="entry-collar")?.support;
   const roofBearing=collar==="prism-roof-v3", grounded=roofBearing||collar==="prism-grounded-v2";
   if(!active.size&&!grounded)return;
@@ -146,6 +147,48 @@ export function mountPrismSupports(scene:T.Scene,shell:T.Mesh,phys:Physics,plan:
     // surfaces, not a broad invisible box across the opening.
     phys.shell(pos.slice(roofStart*3),idx.slice(roofFirstFace).map(n=>n-roofStart),0);
   }
+  const baySeats:{pier:number[];seat:number[];joins:{at:number[];rayDelta:number}[];floorY:number}[]=[];
+  if (bearing) {
+    const floor=scene.getObjectByName("network/rock");
+    if(!floor)throw Error("装卸台原地坪缺失");
+    floor.updateWorldMatrix(true,false);
+    const firstVert=pos.length/3, firstIndex=idx.length;
+    const up=new T.Vector3(0,1,0), down=new T.Vector3(0,-1,0);
+    // Only seats and bracing, fitted under the existing platform. Two old
+    // standing stone piers already complete the load path to ground.
+    for(const [pier,seat] of [[-119,-116.46],[-107,-111.36]]){
+      const z=-97;
+      const ray=new T.Raycaster(new T.Vector3(pier,-8.7,z),down,.8,1.3);
+      const foot=ray.intersectObjects([floor,shell],false)[0];
+      if(!foot?.face||foot.face.normal.y<.90||Math.abs(foot.point.y+9.7)>.03)
+        throw Error("装卸台承载柱原地坪未命中");
+      // The two original gallery piers are mounted after excavation;
+      // the paired host test also measures their actual cylinder sides.
+      const joins=[];
+      for(const [x,q] of [[seat-.16,-97.35],[seat+.16,-97.35],[seat-.16,-96.30],[seat+.16,-96.30]]){
+        const from=new T.Vector3(x,-7.68,q);
+        const hit=new T.Raycaster(from,up,.24,.48).intersectObject(shell,false)[0];
+        if(!hit?.face||hit.face.normal.y>-.95||Math.abs(hit.point.y+7.3076)>.018)
+          throw Error("装卸台承梁座未贴到原台下端");
+        const rayDelta=Math.abs(phys.ray(from,up,.48)-hit.distance);
+        if(rayDelta>.014)throw Error("装卸台可见梁座与物理面不一致");
+        joins.push({at:hit.point.toArray(),rayDelta});
+      }
+      const sign=Math.sign(seat-pier);
+      const root=new T.Vector3(pier+sign*.36,-7.415,z), junction=new T.Vector3(seat,-7.415,z);
+      // The outboard runner transfers load to the old pier; its knee is
+      // above the original walking ceiling rather than a new floor post.
+      box(root,junction,.175,.119,0x875234,5);
+      box(new T.Vector3(pier+sign*.34,-7.76,z),new T.Vector3(seat-sign*.10,-7.47,z),.12,.105,0x754730,5);
+      box(new T.Vector3(seat,-7.410,-97.48),new T.Vector3(seat,-7.410,-96.16),.215,.116,0x9d603e,5);
+      // Short external steel seat overlaps the original stone column, at
+      // load height only. Its lower world remains exactly the old assets.
+      box(new T.Vector3(pier+sign*.28,-7.64,z),new T.Vector3(pier+sign*.63,-7.64,z),.31,.27,0x4e4851,6);
+      baySeats.push({pier:[pier,-7.415,z],seat:junction.toArray(),joins,floorY:foot.point.y});
+    }
+    // Exact faces for overhead contact; no filled invisible platform slab.
+    phys.shell(pos.slice(firstVert*3),idx.slice(firstIndex).map(n=>n-firstVert),0);
+  }
   const g=new T.BufferGeometry();
   g.setAttribute("position",new T.Float32BufferAttribute(pos,3));
   g.setAttribute("color",new T.Float32BufferAttribute(col,3));
@@ -158,5 +201,6 @@ export function mountPrismSupports(scene:T.Scene,shell:T.Mesh,phys:Physics,plan:
   supports.userData.survey=report;
   supports.userData.foundations=foundations;
   supports.userData.roofPads=roofPads;
+  supports.userData.baySeats=baySeats;
   scene.add(supports);
 }
