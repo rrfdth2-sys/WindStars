@@ -2,6 +2,9 @@
 
 ## 最新跨会话交接 · 2026-12-13（优先于下文历史）
 
+### B25 生产 Web 存档首帧复测 · 2026-12-15 UTC+8
+[生产回执](https://github.com/rrfdth2-sys/WindStars/blob/b383e7862c7999bf2a6c10c7e1097657a8f8811d/checks/b25/rendered-restore.json)：原 B24 与 F05 候选通过相同的三个 v2 合成档及原 UI 对照。B25 旧区、阁楼平路、踏步边首次无遮盖画面偏差分别为 37.830、44.919、3.427 mm，均低于 50 mm；再保存最大 3.398 mm。B24 对两个新区位置按预期回退旧区，不作新区定位通过。本次为真实生产 Web 观察，未覆盖底层 restore 旧失败或 Android；38 件素材正式准入未完成，F06 不提升，无村庄 APK，不签发。
+
 ### 01:41 巡检：B25 按 F05 继续，M01 保持隔离 · 2026-12-15 UTC+8
 [B25 逐文件与设备门禁](https://github.com/rrfdth2-sys/WindStars/commit/9b527091cad9c3e754a31c839ff50e0ec7e6e7be) 38 件来源已核对、测试白名单不等于发行准入；无 adb/模拟器/KVM/Android 设备，覆盖安装 NOT RUN。F07 [3fb4e2d](https://github.com/rrfdth2-sys/WindStars/commit/3fb4e2d886461f02ca77559f4eba2f298baa86ec) 近区收益不提前推广，完整触屏未过停点；保留 F05。[外踏步隔离对照](https://github.com/rrfdth2-sys/WindStars/commit/ef65e7a0124b9aa4d20ae90ed0833ee5688ac7a4) 修正原始定位误差，不放宽 50 mm 冷启动首帧门禁；接续真实生产与未改 B24 对照。水磨隔离去撞后仍无整机、水流及真机，柜组合掉层保留不带，不签发。
 [M01 A2 P0](https://github.com/rrfdth2-sys/WindStars/commit/90aa2f330ef318243b4044feb9f4846686b3c5ab) 仅脚本文本私有，修改后源和历史输出 UNKNOWN，编译/运行 NOT RUN，反溜位移、防溜施力和实体平台握手未闭合，不合并。[左岔入口](https://github.com/rrfdth2-sys/WindStars/commit/6808af393774d62ba462ff208e11868c549c60a6) 新构型只是把真实失撑推迟 95.7 mm，HOLD。[双头弹性止挡](https://github.com/rrfdth2-sys/WindStars/commit/c1aae89ffec1bd41b1908b314d38d9d6a0b12ebb) 偏载减小，横移/回弹仍超限。原直轨保留，不重复调参，不阻塞溪风村。
