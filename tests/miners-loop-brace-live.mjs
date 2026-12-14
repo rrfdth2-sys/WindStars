@@ -25,6 +25,40 @@ await withBrowser(async page=>{
   if(check==="bearings-only")return {bearing:frame?.userData.bearing??[],held:frame?.userData.held??[],
    colliderCount:phys.world.colliders.len(),savedSlot:localStorage.getItem("windstars.save.2")};
   const auth=studies[0].caveStudy,ids=["west-brace","east-brace","crosscut-west","crosscut-east"];
+  if(check==="density-survey"){
+   const {tunnels}=await import("/src/cartography/layout.ts");
+   const route=tunnels?.find(t=>t.id==="miners-loop");
+   const T=await import("/node_modules/.vite/deps/three.js");
+   const stock=["network/rock","network/geology"].map(n=>scene.getObjectByName(n));
+   const probes=[];
+   for(const [a,b] of [[[-122,-91],[-122,-113]],[[-122,-113],[-92,-113]],[[-92,-113],[-92,-91]]]){
+    const length=Math.hypot(b[0]-a[0],b[1]-a[1]),dx=(b[0]-a[0])/length,dz=(b[1]-a[1])/length;
+    for(let d=4;d<=length-4;d++){
+     const x=a[0]+dx*d,z=a[1]+dz*d;
+     const ray=(q,n,max=4)=>new T.Raycaster(q,n,.005,max).intersectObjects(stock,false)[0]?.distance??null;
+     const q=(s,w,h)=>new V(x+dx*s-dz*w,-9.7+h,z+dz*s+dx*w);
+     const width=[],roof=[],feet=[];
+     for(const s of [-.32,0,.32]){
+      const left=ray(q(s,0,.7),new V(dz,0,-dx)),right=ray(q(s,0,.7),new V(-dz,0,dx));
+      width.push(left!==null&&right!==null?left+right:null);
+      for(const w of [-2,-1,0,1,2]){
+       const cap=ray(q(s,w,2.4),new V(0,1,0));
+       roof.push(cap===null?null:cap+2.4);
+      }
+      for(const w of [-2.9,2.9])feet.push(ray(q(s,w,.5),new V(0,-1,0),.8));
+     }
+     const fitting=auth.fittings.find(f=>f.kind==="brace"&&Math.hypot(f.at[0]-x,f.at[1]-z)<2.25);
+     const junction=tunnels.filter(t=>t.id!=="miners-loop"&&t.points[0][3]==="L-1").some(t=>
+      t.points.slice(1).some((p,i)=>{const o=t.points[i],u=p[0]-o[0],v=p[2]-o[2],l=u*u+v*v;if(l===0)return false;
+       const n=Math.max(0,Math.min(1,((x-o[0])*u+(z-o[2])*v)/l));return Math.hypot(x-o[0]-u*n,z-o[2]-v*n)<4.5;}));
+     const range=roof.some(v=>v===null)?null:Math.max(...roof)-Math.min(...roof);
+     probes.push({x,z,width:width.some(v=>v===null)?null:Math.min(...width),minRoof:roof.some(v=>v===null)?null:Math.min(...roof),
+      roofRange:range,feet:feet.every(v=>v!==null&&Math.abs(v-.5)<.035),junction,nearExisting:fitting?.id??null,
+      cell:cellAt(x,z)?.id??null});
+    }
+   }
+   return {route:route?.points??null,probes};
+  }
   if(check==="cheeks-only"){
    const T=await import("/node_modules/.vite/deps/three.js");
    const targets=["network/rock","network/geology"].map(n=>scene.getObjectByName(n));
@@ -99,7 +133,7 @@ await withBrowser(async page=>{
    bearing:frame?.userData.bearing??null,held:frame?.userData.held??[],exactColliderInstances:instances,old:localStorage.getItem("windstars.save.2"),
    lines:phys.carriers.filter(c=>c.line).map(c=>[c.line.id,c.line.points]),marks:world.markers.map(m=>[m.id,m.layer,m.at.toArray()])};
  },check??null);
- if(check==="bearings-only"||check==="cheeks-only"){console.log(JSON.stringify(data));return;}
+ if(check==="bearings-only"||check==="cheeks-only"||check==="density-survey"){console.log(JSON.stringify(data));return;}
  assert.equal(data.geometryInstalled,mode==="candidate");
  assert.equal(data.old,"original-miners-loop-slot-untouched");
  const images=[];
