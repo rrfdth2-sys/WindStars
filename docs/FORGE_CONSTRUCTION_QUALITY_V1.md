@@ -25,3 +25,13 @@
 - 闭环：登记反馈 → 回归复现 → 实地修复 → 从验收成果提取规则 → 更新**原**生成器/测试适配器 → 正反例 + 实景复核 → 正式准入。后续再把 Rapier、现有水域采样器、资源与真机回执适配到这个合同；当前没有迁移任何地图生成器或把候选统计填作生产回执。六元素、正式山体施工、雪山不在范围。
 
 测试：`node tests/forge-quality.mjs`，1 个合成可复核件、17 个拒绝用例。Android 真机 NOT RUN，此分支仅工具与规范。
+
+## 实测报告适配示例：B23 浮空遗迹夜间飞行
+
+`tools/forge-quality-ambient.mjs` 的 `observeAmbientNightFlight(reportText, {baseline,candidate,sha256})` 只读入一个既有 WebGL 实景报告类型，输出 `observation-only`（或 `rejected`）。调用方须从受信记录确认两侧代码提交及报告原字节哈希，不能从待验文件自己取信任值。适配器核验匹配的区域/时间、各侧样本数、WebGL 及计数关系，但只保留报告中的机位描述和帧哈希引用，不验证截图原件或实际机位。该适配接口不新增 UI 或生产审批路径。
+
+- 原始报告：[固定 Git 版本](https://github.com/rrfdth2-sys/WindStars/blob/ea2df20f76b6f1ecb6d32645e90ad73a5dd5f06c/checks/ambient-sky/night-flight-ab.json)，SHA-256 `615759e04671287c191f46246ff1d88acdcff6756cb858e603f916cf0c5cd0b4`，测试夹具保留相同字节。
+- 同机位四帧/侧：已记录花瓣和光点合计峰值 515 → 86；候选可见光点中心 11–13。以上仅是该次画面的实测观测，不是全区域密度、随机性或长期峰值验收；渲染调用和三角面数量也不代表 Android 性能。
+- `qualityChecks` 保持空；仍缺移镜连续性、完整场景样本、兼容与存档证据、真机帧时/内存及人工复核。Android **NOT RUN**。Forge 生成器、其他类别原生适配、发行门禁不变。
+
+`node tests/forge-quality-ambient.mjs` 用原始回执验证两侧统计，并拒绝篡改、错误提交、缺帧、计数矛盾、场景时间不匹配、假真机结论和重复画面引用；观测数据独立交合同检查仍为 HOLD。
