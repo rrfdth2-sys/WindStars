@@ -13,3 +13,13 @@
 CHROMIUM=/path/to/chromium node tests/mountain-volume-authoring.mjs /tmp/p3-authored.json
 CHROMIUM=/path/to/chromium node tests/mountain-volume-world-restore.mjs /tmp/p3-authored-restore.json
 ```
+
+## 精确远端源码的实际宿主复验
+
+9fda187 在独立可写宿主跑完 TypeScript、两个实景输入与默认关闭、原冷启动回读。两个项目高度不同（−5/−17 与 −6/−18），都是两个独立原生身份；两组试走使用不同指纹名的游戏存档槽；输入丢失和中途篡改测试按预期拒绝。
+
+- [两个不同输入、运行期拒绝原始回执](../checks/mountain-volume-lab/authored-two-fixture-browser-9fda187.json)（7958e0d）
+- [首次工程两层冷启动与兼容性原始回执](../checks/mountain-volume-lab/authored-cold-restore-9fda187.json)（144c656）
+- [本地 release 模式 Web 构建中隔离标志不存在](../checks/mountain-volume-lab/authored-trial-production-strip-9fda187.json)。未发布该构建。
+
+这不验证正式地图、真实用户存档、安卓性能或斜坡交汇；下一档在隔离范围试连续高度接缝，不用竖直格阶代替坡面。
