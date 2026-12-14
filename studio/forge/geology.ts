@@ -60,6 +60,7 @@ export type StudyInput = {
   westRim?: Study["westRim"];
   westBands?: Study["westBands"];
   westDress?: Study["westDress"];
+  extraWestLamps?: Study["extraWestLamps"];
   galleryFall?: Study["galleryFall"];
   regional?: Study["regional"];
 };
@@ -85,9 +86,9 @@ export function geology(a: Area): Study | undefined {
       "合立试样不能附加原图改动");
     return;
   }
-  shape(g, "beds keep fittings preserveLegacy west westRim westBands westDress regional galleryFall");
+  shape(g, "beds keep fittings preserveLegacy west westRim westBands westDress extraWestLamps regional galleryFall");
   check(g.galleryFall===undefined||(g.galleryFall==="cliff-seep-v1"&&g.regional?.cuts.some(c=>c.target==="river-balcony"&&c.profile==="karst")),"瀑布只允许选中悬瀑望台天然试样的轻量画面");
-  check(g.westDress===undefined||!!g.westBands?.length,"先有核准的原西廊再放置高位灯托");
+  check((g.westDress===undefined&&g.extraWestLamps===undefined)||!!g.westBands?.length,"先有核准的原西廊再放置高位灯托");
   check(g.westBands===undefined||!!g.west?.length,"西侧续段必须与旧已核准矿廊一起验收");
   check(g.westRim === undefined || (g.westRim === "laminated-v1" && !!g.west?.length), "连续岩面只能用于已审核西线壳");
   check(g.preserveLegacy === undefined || g.preserveLegacy === true, "原位净空保护值无效");
@@ -178,20 +179,23 @@ export function geology(a: Area): Study | undefined {
     }else check(Math.abs(y+9.7)<.015 && g.west.some(c=> z<=-c.from && z>=-c.to &&
       Math.abs(x-mineX)<westWidth(westProfile(c)!,-z)-0.65),
       "试走点必须在本区原水平干燥走道上");
-    const piece=g.westDress;
-    if(piece){
-      shape(piece,"asset depth height side scale");
-      const catalog=artByKey(piece.asset), at=westSection(piece.depth);
-      check(piece.asset==="kaykit:dungeon:torch_mounted"&&catalog?.anchor==="rear"&&!catalog.colliders.length&&
-        e10Placement(catalog,piece.scale,false,"L-1")&&at?.layer==="L-1"&&
-        Number.isFinite(piece.depth+piece.height)&&piece.depth>=113&&piece.depth<=123&&piece.height>=3.6&&piece.height<=4.1&&
-        (piece.side===1||piece.side===-1),"陈设只可用已批准的干燥L-1高位固定灯托");
+    const piece=g.westDress, extra=g.extraWestLamps;
+    check(extra===undefined||(!!piece&&Array.isArray(extra)&&extra.length===1),"只可在保留已测旧灯的前提下增设一处旱壁灯");
+    for(const mount of [...(piece?[piece]:[]),...(extra??[])]){
+      shape(mount,"asset depth height side scale");
+      const catalog=artByKey(mount.asset), at=westSection(mount.depth);
+      check(mount.asset==="kaykit:dungeon:torch_mounted"&&catalog?.anchor==="rear"&&!catalog.colliders.length&&
+        e10Placement(catalog,mount.scale,false,"L-1")&&at?.layer==="L-1"&&
+        Number.isFinite(mount.depth+mount.height)&&mount.depth>=113&&mount.depth<=123&&mount.height>=3.6&&mount.height<=4.1&&
+        (mount.side===1||mount.side===-1),"陈设只可用已批准的干燥L-1高位固定灯托");
+      if(mount!==piece)check(Math.abs(mount.depth-piece!.depth)>=4,"新增灯与原固定灯间距不足");
     }
     const study:Study = {
       seed:a.seed,beds:[],keep:[],preserveLegacy:true,west:g.west,
       ...(g.westRim ? {westRim:g.westRim} : {}),
       ...(g.westBands ? {westBands:g.westBands} : {}),
       ...(piece ? {westDress:piece} : {}),
+      ...(extra ? {extraWestLamps:extra} : {}),
     };
     buildWest(study); // same pure shell as actual runtime, before a trial is allowed
     return study;

@@ -8,7 +8,7 @@ import type { WestDress } from "./geology";
 
 // One review-approved rear mounted, above-route accent. The visible face is
 // found using the ACTUAL host Rapier shell. Nothing is made solid or lit.
-export async function mountWestDetail(root:T.Group,phys:Physics,detail:WestDress,pool=new ApprovedAssetPool()) {
+export async function mountWestDetail(root:T.Group,phys:Physics,detail:WestDress,pool=new ApprovedAssetPool(),suffix="") {
   const row=artByKey(detail.asset);
   const section=westSection(detail.depth);
   if(!row||!section||row.role!=="mount-decor"||row.anchor!=="rear"||row.colliders.length||
@@ -23,7 +23,7 @@ export async function mountWestDetail(root:T.Group,phys:Physics,detail:WestDress
   if(length<section.width-.78||length>section.width+.025)throw Error("Mounted detail did not hit a checked wall");
   const lease=pool.lease(row), prototype=await lease.mesh;
   const g=prototype.clone();
-  g.name="west/approved/"+detail.asset;
+  g.name="west/approved/"+detail.asset+suffix;
   g.position.set(detail.side*(length-.012),y,-detail.depth);
   g.rotation.y=-detail.side*Math.PI*.5;
   g.scale.setScalar(detail.scale);

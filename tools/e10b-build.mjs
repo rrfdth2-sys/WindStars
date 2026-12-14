@@ -157,6 +157,7 @@ export function approvedForDistricts(districts) {
     const w=d.caveStudy?.westDress;
     const decor=(d.caveStudy?.dryNooks??[]).map(n=>({id:n.id,kind:"model",model:n.asset,solid:false,scale:1,points:[n.at]}));
     if(w)decor.push({id:"west-high-torch",kind:"model",model:w.asset,solid:false,scale:w.scale,points:[[-144,0,-w.depth,"L-1"]]});
+    for(const w of d.caveStudy?.extraWestLamps??[])decor.push({id:"west-g05-torch",kind:"model",model:w.asset,solid:false,scale:w.scale,points:[[-144,0,-w.depth,"L-1"]]});
     return decor.length?{...d,features:[...d.features,...decor]}:d;
   }));
 }

@@ -1,0 +1,367 @@
+{
+  "schema": "windstars.g05.vignettes.1",
+  "version": "1.0.0",
+  "registryRef": "e09+e10b-approved",
+  "vignettes": [
+    {
+      "id": "vig-abandoned-minecart",
+      "title": "废弃矿车",
+      "category": "地下矿道",
+      "layer": "L-1",
+      "footprintRadius": 2.4,
+      "clearanceMargin": 0.6,
+      "navigationRole": "trail_breadcrumb",
+      "realizationStatus": "hybrid_with_pending_upgrade",
+      "upgradeNote": "现用 Prop_Wagon + Wood_Planks_Stack_Small + Parts_Cog 组合表现倾覆矿车；待专用 minecart/mine_rail 准入后可直接替换主件。",
+      "items": [
+        { "role": "primary", "model": "qtn:village:Prop_Wagon", "offset": [0, 0, 0], "yaw": 28, "scale": 0.85, "solid": true },
+        { "role": "secondary", "model": "kaykit:resource-bits:Wood_Planks_Stack_Small", "offset": [-1.15, 0, 0.7], "yaw": 112, "scale": 1.0, "solid": false },
+        { "role": "detail", "model": "kaykit:resource-bits:Copper_Nugget_Large", "offset": [0.95, 0, -0.55], "yaw": 45, "scale": 1.0, "solid": false },
+        { "role": "detail", "model": "kaykit:resource-bits:Parts_Cog", "offset": [1.1, 0, 0.45], "yaw": 190, "scale": 1.0, "solid": false }
+      ]
+    },
+    {
+      "id": "vig-miner-rest-area",
+      "title": "矿工休息区",
+      "category": "地下矿道",
+      "layer": "L-1",
+      "footprintRadius": 2.6,
+      "clearanceMargin": 0.6,
+      "navigationRole": "rest_pocket",
+      "realizationStatus": "ready_with_current_assets",
+      "items": [
+        { "role": "primary", "model": "kaykit:dungeon:wall_scaffold", "offset": [-1.1, 0, -0.8], "yaw": 15, "scale": 1.0, "solid": true },
+        { "role": "secondary", "model": "qtn:village:Prop_Crate", "offset": [0.4, 0, -0.2], "yaw": 42, "scale": 0.9, "solid": true },
+        { "role": "secondary", "model": "kaykit:resource-bits:Wood_Planks_Stack_Small", "offset": [-0.3, 0, 0.65], "yaw": 95, "scale": 1.0, "solid": false },
+        { "role": "detail", "model": "kaykit:dungeon:bottle_B_brown", "offset": [0.7, 0, 0.35], "yaw": 210, "scale": 1.0, "solid": false },
+        { "role": "detail", "model": "kaykit:dungeon:torch_mounted", "offset": [-1.25, 1.4, -0.85], "yaw": 15, "scale": 0.9, "solid": false }
+      ]
+    },
+    {
+      "id": "vig-wall-torch-niche",
+      "title": "岩壁灯龛",
+      "category": "地下矿道",
+      "layer": "L-1",
+      "footprintRadius": 1.6,
+      "clearanceMargin": 0.4,
+      "navigationRole": "sightline_anchor",
+      "realizationStatus": "ready_with_current_assets",
+      "items": [
+        { "role": "primary", "model": "kaykit:dungeon:pillar", "offset": [0, 0, -0.5], "yaw": 0, "scale": 1.0, "solid": true },
+        { "role": "secondary", "model": "kaykit:dungeon:torch_mounted", "offset": [0, 1.55, -0.15], "yaw": 0, "scale": 1.0, "solid": false },
+        { "role": "detail", "model": "kaykit:resource-bits:Stone_Chunks_Small", "offset": [-0.6, 0, 0.3], "yaw": 64, "scale": 0.85, "solid": false },
+        { "role": "detail", "model": "qtn:nature:Pebble_Round_1", "offset": [0.55, 0, 0.25], "yaw": 140, "scale": 0.9, "solid": false }
+      ]
+    },
+    {
+      "id": "vig-ore-vein-pocket",
+      "title": "露头铜矿脉点",
+      "category": "地下矿道",
+      "layer": "L-1",
+      "footprintRadius": 2.0,
+      "clearanceMargin": 0.5,
+      "navigationRole": "exploration_reward",
+      "realizationStatus": "ready_with_current_assets",
+      "items": [
+        { "role": "primary", "model": "qtn:nature:Rock_Medium_3", "offset": [0, 0, -0.4], "yaw": 35, "scale": 1.1, "solid": true },
+        { "role": "secondary", "model": "kaykit:resource-bits:Copper_Nugget_Large", "offset": [-0.55, 0, 0.45], "yaw": 120, "scale": 1.0, "solid": false },
+        { "role": "secondary", "model": "kaykit:resource-bits:Copper_Nugget_Large", "offset": [0.65, 0, 0.3], "yaw": 255, "scale": 1.0, "solid": false },
+        { "role": "detail", "model": "kaykit:resource-bits:Stone_Chunks_Small", "offset": [0.1, 0, 0.75], "yaw": 18, "scale": 0.95, "solid": false }
+      ]
+    },
+    {
+      "id": "vig-mine-timber-arch",
+      "title": "矿道双柱支护门架",
+      "category": "地下矿道",
+      "layer": "L-1",
+      "footprintRadius": 2.8,
+      "clearanceMargin": 0.5,
+      "navigationRole": "junction_landmark",
+      "realizationStatus": "ready_with_current_assets",
+      "items": [
+        { "role": "primary", "model": "kaykit:dungeon:wall_scaffold", "offset": [-1.8, 0, 0], "yaw": 90, "scale": 1.0, "solid": true },
+        { "role": "primary", "model": "kaykit:dungeon:wall_scaffold", "offset": [1.8, 0, 0], "yaw": 270, "scale": 1.0, "solid": true },
+        { "role": "detail", "model": "kaykit:dungeon:torch_mounted", "offset": [-1.5, 1.5, 0.1], "yaw": 90, "scale": 0.95, "solid": false },
+        { "role": "detail", "model": "qtn:nature:Pebble_Square_2", "offset": [1.35, 0, 0.45], "yaw": 40, "scale": 1.0, "solid": false }
+      ]
+    },
+    {
+      "id": "vig-machinery-repair-bay",
+      "title": "绞盘齿轮检修角",
+      "category": "地下矿道",
+      "layer": "L-1",
+      "footprintRadius": 2.2,
+      "clearanceMargin": 0.5,
+      "navigationRole": "narrative_vignette",
+      "realizationStatus": "ready_with_current_assets",
+      "items": [
+        { "role": "primary", "model": "qtn:village:Prop_Crate", "offset": [-0.5, 0, -0.4], "yaw": 18, "scale": 1.0, "solid": true },
+        { "role": "secondary", "model": "kaykit:resource-bits:Parts_Cog", "offset": [0.55, 0, -0.2], "yaw": 75, "scale": 1.0, "solid": false },
+        { "role": "secondary", "model": "kaykit:resource-bits:Wood_Planks_Stack_Small", "offset": [0.3, 0, 0.65], "yaw": 150, "scale": 1.0, "solid": false },
+        { "role": "detail", "model": "kaykit:dungeon:bottle_B_brown", "offset": [-0.75, 0, 0.4], "yaw": 310, "scale": 1.0, "solid": false }
+      ]
+    },
+    {
+      "id": "vig-underground-shore",
+      "title": "地下水岸浅滩",
+      "category": "洞穴水岸",
+      "layer": "L-1",
+      "footprintRadius": 2.8,
+      "clearanceMargin": 0.5,
+      "navigationRole": "shoreline_anchor",
+      "realizationStatus": "hybrid_with_pending_upgrade",
+      "upgradeNote": "现用圆石/碎石与微发光色点缀水岸；待水生芦苇/地下发光菌群 L-1 许可后可进一步丰富水际线。",
+      "items": [
+        { "role": "primary", "model": "qtn:nature:Rock_Medium_1", "offset": [-1.2, 0, -0.6], "yaw": 50, "scale": 1.15, "solid": true },
+        { "role": "secondary", "model": "qtn:nature:RockPath_Round_Wide", "offset": [0.1, 0, 0.2], "yaw": 15, "scale": 1.0, "solid": false },
+        { "role": "detail", "model": "qtn:nature:Pebble_Round_1", "offset": [0.95, 0, -0.35], "yaw": 130, "scale": 1.05, "solid": false },
+        { "role": "detail", "model": "qtn:nature:Pebble_Round_1", "offset": [-0.4, 0, 0.9], "yaw": 240, "scale": 0.75, "solid": false },
+        { "role": "detail", "model": "kaykit:resource-bits:Stone_Chunks_Small", "offset": [1.1, 0, 0.6], "yaw": 88, "scale": 0.9, "solid": false }
+      ]
+    },
+    {
+      "id": "vig-subterranean-pillar-collapse",
+      "title": "地下坍塌石柱堆",
+      "category": "洞穴水岸",
+      "layer": "L-1",
+      "footprintRadius": 2.4,
+      "clearanceMargin": 0.6,
+      "navigationRole": "boundary_blocker",
+      "realizationStatus": "ready_with_current_assets",
+      "items": [
+        { "role": "primary", "model": "kaykit:dungeon:pillar", "offset": [0, 0, -0.3], "yaw": 25, "scale": 1.0, "solid": true },
+        { "role": "secondary", "model": "qtn:nature:Rock_Medium_3", "offset": [0.95, 0, 0.35], "yaw": 140, "scale": 0.9, "solid": true },
+        { "role": "detail", "model": "kaykit:resource-bits:Stone_Chunks_Small", "offset": [-0.85, 0, 0.5], "yaw": 210, "scale": 1.1, "solid": false },
+        { "role": "detail", "model": "qtn:nature:Pebble_Square_2", "offset": [0.2, 0, 0.9], "yaw": 60, "scale": 1.0, "solid": false }
+      ]
+    },
+    {
+      "id": "vig-ruins-entrance-gate",
+      "title": "遗迹入口双柱门庭",
+      "category": "遗迹探索",
+      "layer": "L0",
+      "footprintRadius": 3.4,
+      "clearanceMargin": 0.8,
+      "navigationRole": "junction_landmark",
+      "realizationStatus": "hybrid_with_pending_upgrade",
+      "upgradeNote": "现用 Rock_Medium_3 巨石柱 + TwistedTree_1 + RockPath_Square_Small_2 构成入口门庭；待 L0 遗迹拱门/断柱准入后可升级石构轮廓。",
+      "items": [
+        { "role": "primary", "model": "qtn:nature:Rock_Medium_3", "offset": [-2.2, 0, 0], "yaw": 12, "scale": 1.45, "solid": true },
+        { "role": "primary", "model": "qtn:nature:Rock_Medium_3", "offset": [2.2, 0, 0], "yaw": 198, "scale": 1.35, "solid": true },
+        { "role": "secondary", "model": "qtn:nature:TwistedTree_1", "offset": [-2.8, 0, -1.2], "yaw": 75, "scale": 0.95, "solid": true },
+        { "role": "detail", "model": "qtn:nature:RockPath_Square_Small_2", "offset": [0, 0, 0.8], "yaw": 5, "scale": 1.0, "solid": false },
+        { "role": "detail", "model": "qtn:nature:Fern_1", "offset": [1.8, 0, 0.95], "yaw": 135, "scale": 0.9, "solid": false }
+      ]
+    },
+    {
+      "id": "vig-ruins-overgrown-shrine",
+      "title": "蔓生古树石坛",
+      "category": "遗迹探索",
+      "layer": "L0",
+      "footprintRadius": 3.0,
+      "clearanceMargin": 0.7,
+      "navigationRole": "sightline_anchor",
+      "realizationStatus": "ready_with_current_assets",
+      "items": [
+        { "role": "primary", "model": "qtn:nature:TwistedTree_1", "offset": [0, 0, -0.6], "yaw": 40, "scale": 1.15, "solid": true },
+        { "role": "secondary", "model": "qtn:nature:Rock_Medium_1", "offset": [-1.2, 0, 0.45], "yaw": 160, "scale": 1.1, "solid": true },
+        { "role": "secondary", "model": "qtn:village:Prop_Vine1", "offset": [0.9, 0, -0.2], "yaw": 290, "scale": 1.1, "solid": false },
+        { "role": "detail", "model": "qtn:nature:Mushroom_Common", "offset": [-0.5, 0, 1.0], "yaw": 25, "scale": 1.0, "solid": false },
+        { "role": "detail", "model": "qtn:nature:Flower_3_Group", "offset": [0.85, 0, 0.9], "yaw": 195, "scale": 0.95, "solid": false }
+      ]
+    },
+    {
+      "id": "vig-ruins-stepstone-way",
+      "title": "遗迹残道碎石铺装",
+      "category": "遗迹探索",
+      "layer": "L0",
+      "footprintRadius": 2.0,
+      "clearanceMargin": 0.3,
+      "navigationRole": "trail_breadcrumb",
+      "realizationStatus": "ready_with_current_assets",
+      "items": [
+        { "role": "primary", "model": "qtn:nature:RockPath_Square_Small_2", "offset": [0, 0, -0.7], "yaw": 10, "scale": 1.0, "solid": false },
+        { "role": "primary", "model": "qtn:nature:RockPath_Square_Small_2", "offset": [0.15, 0, 0.7], "yaw": 192, "scale": 1.0, "solid": false },
+        { "role": "detail", "model": "qtn:nature:Grass_Wispy_Short", "offset": [-0.8, 0, 0.1], "yaw": 85, "scale": 1.0, "solid": false },
+        { "role": "detail", "model": "qtn:nature:Fern_1", "offset": [0.85, 0, -0.25], "yaw": 230, "scale": 0.8, "solid": false }
+      ]
+    },
+    {
+      "id": "vig-forest-camp",
+      "title": "林间营地",
+      "category": "森林营地",
+      "layer": "L0",
+      "footprintRadius": 3.0,
+      "clearanceMargin": 0.7,
+      "navigationRole": "rest_pocket",
+      "realizationStatus": "hybrid_with_pending_upgrade",
+      "upgradeNote": "现以货箱、围栏、树荫与石圈构成营地；待 L0 营火/帐篷准入后可于中心石圈替换真实篝火。",
+      "items": [
+        { "role": "primary", "model": "qtn:nature:CommonTree_5", "offset": [-1.8, 0, -1.5], "yaw": 30, "scale": 1.05, "solid": true },
+        { "role": "secondary", "model": "qtn:village:Prop_Crate", "offset": [1.0, 0, -0.6], "yaw": 145, "scale": 0.95, "solid": true },
+        { "role": "secondary", "model": "qtn:village:Prop_WoodenFence_Single", "offset": [-0.6, 0, 1.3], "yaw": 15, "scale": 0.9, "solid": true },
+        { "role": "detail", "model": "qtn:nature:RockPath_Round_Wide", "offset": [0.1, 0, 0.1], "yaw": 60, "scale": 0.8, "solid": false },
+        { "role": "detail", "model": "qtn:nature:Grass_Wispy_Short", "offset": [1.4, 0, 0.8], "yaw": 210, "scale": 1.0, "solid": false }
+      ]
+    },
+    {
+      "id": "vig-forest-mushroom-hollow",
+      "title": "林下腐木菌丛",
+      "category": "森林营地",
+      "layer": "L0",
+      "footprintRadius": 1.8,
+      "clearanceMargin": 0.4,
+      "navigationRole": "micro_detail_cluster",
+      "realizationStatus": "ready_with_current_assets",
+      "items": [
+        { "role": "primary", "model": "qtn:nature:Rock_Medium_1", "offset": [-0.3, 0, -0.2], "yaw": 75, "scale": 0.85, "solid": true },
+        { "role": "secondary", "model": "qtn:nature:Mushroom_Common", "offset": [0.5, 0, 0.25], "yaw": 15, "scale": 1.0, "solid": false },
+        { "role": "detail", "model": "qtn:nature:Fern_1", "offset": [-0.75, 0, 0.5], "yaw": 145, "scale": 0.95, "solid": false },
+        { "role": "detail", "model": "qtn:nature:Grass_Wispy_Short", "offset": [0.25, 0, -0.75], "yaw": 270, "scale": 1.0, "solid": false }
+      ]
+    },
+    {
+      "id": "vig-forest-flower-glade",
+      "title": "林间向阳花甸",
+      "category": "森林营地",
+      "layer": "L0",
+      "footprintRadius": 2.5,
+      "clearanceMargin": 0.3,
+      "navigationRole": "visual_breathing_space",
+      "realizationStatus": "ready_with_current_assets",
+      "items": [
+        { "role": "primary", "model": "qtn:nature:Bush_Common_Flowers", "offset": [-0.8, 0, -0.5], "yaw": 40, "scale": 1.05, "solid": false },
+        { "role": "secondary", "model": "qtn:nature:Flower_3_Group", "offset": [0.7, 0, 0.1], "yaw": 155, "scale": 1.1, "solid": false },
+        { "role": "detail", "model": "qtn:nature:Flower_3_Group", "offset": [-0.2, 0, 0.9], "yaw": 280, "scale": 0.85, "solid": false },
+        { "role": "detail", "model": "qtn:nature:Grass_Wispy_Short", "offset": [0.85, 0, -0.75], "yaw": 110, "scale": 1.0, "solid": false }
+      ]
+    },
+    {
+      "id": "vig-trail-waystone-marker",
+      "title": "岔路指路石堆",
+      "category": "森林营地",
+      "layer": "L0",
+      "footprintRadius": 1.6,
+      "clearanceMargin": 0.5,
+      "navigationRole": "junction_landmark",
+      "realizationStatus": "ready_with_current_assets",
+      "items": [
+        { "role": "primary", "model": "qtn:nature:Rock_Medium_3", "offset": [0, 0, 0], "yaw": 15, "scale": 0.95, "solid": true },
+        { "role": "detail", "model": "qtn:nature:RockPath_Round_Wide", "offset": [0.7, 0, 0.35], "yaw": 95, "scale": 0.75, "solid": false },
+        { "role": "detail", "model": "qtn:nature:Flower_3_Group", "offset": [-0.65, 0, 0.45], "yaw": 215, "scale": 0.9, "solid": false }
+      ]
+    },
+    {
+      "id": "vig-village-courtyard",
+      "title": "村庄庭院",
+      "category": "村庄庭院",
+      "layer": "L0",
+      "footprintRadius": 3.4,
+      "clearanceMargin": 0.7,
+      "navigationRole": "rest_pocket",
+      "realizationStatus": "ready_with_current_assets",
+      "items": [
+        { "role": "primary", "model": "qtn:nature:CommonTree_1", "offset": [-1.9, 0, -1.4], "yaw": 55, "scale": 1.0, "solid": true },
+        { "role": "secondary", "model": "qtn:village:Prop_WoodenFence_Single", "offset": [1.2, 0, -1.5], "yaw": 0, "scale": 1.0, "solid": true },
+        { "role": "secondary", "model": "qtn:village:Prop_WoodenFence_Single", "offset": [2.2, 0, -0.4], "yaw": 90, "scale": 1.0, "solid": true },
+        { "role": "secondary", "model": "qtn:village:Prop_Crate", "offset": [-0.6, 0, 0.9], "yaw": 120, "scale": 0.95, "solid": true },
+        { "role": "detail", "model": "qtn:nature:Bush_Common_Flowers", "offset": [0.7, 0, 1.1], "yaw": 210, "scale": 0.9, "solid": false },
+        { "role": "detail", "model": "qtn:village:Prop_Vine1", "offset": [1.5, 0, -1.35], "yaw": 180, "scale": 0.95, "solid": false }
+      ]
+    },
+    {
+      "id": "vig-village-wagon-stop",
+      "title": "村口货车补给站",
+      "category": "村庄庭院",
+      "layer": "L0",
+      "footprintRadius": 3.0,
+      "clearanceMargin": 0.8,
+      "navigationRole": "sightline_anchor",
+      "realizationStatus": "ready_with_current_assets",
+      "items": [
+        { "role": "primary", "model": "qtn:village:Prop_Wagon", "offset": [0, 0, 0], "yaw": 35, "scale": 1.0, "solid": true },
+        { "role": "secondary", "model": "qtn:village:Prop_Crate", "offset": [-1.35, 0, 0.65], "yaw": 60, "scale": 0.95, "solid": true },
+        { "role": "secondary", "model": "qtn:village:Prop_Crate", "offset": [-1.15, 0, -0.55], "yaw": 115, "scale": 0.8, "solid": true },
+        { "role": "detail", "model": "qtn:nature:RockPath_Square_Small_2", "offset": [1.2, 0, 0.85], "yaw": 25, "scale": 1.0, "solid": false }
+      ]
+    },
+    {
+      "id": "vig-village-garden-border",
+      "title": "庭院花篱边界",
+      "category": "村庄庭院",
+      "layer": "L0",
+      "footprintRadius": 2.4,
+      "clearanceMargin": 0.5,
+      "navigationRole": "edge_framing",
+      "realizationStatus": "ready_with_current_assets",
+      "items": [
+        { "role": "primary", "model": "qtn:village:Prop_WoodenFence_Single", "offset": [-0.9, 0, 0], "yaw": 5, "scale": 1.0, "solid": true },
+        { "role": "primary", "model": "qtn:village:Prop_WoodenFence_Single", "offset": [0.9, 0, 0], "yaw": 5, "scale": 1.0, "solid": true },
+        { "role": "detail", "model": "qtn:nature:Bush_Common_Flowers", "offset": [0, 0, 0.55], "yaw": 120, "scale": 0.9, "solid": false },
+        { "role": "detail", "model": "qtn:nature:Flower_3_Group", "offset": [-1.1, 0, 0.55], "yaw": 240, "scale": 0.95, "solid": false }
+      ]
+    },
+    {
+      "id": "vig-lakeside-boulder-reed",
+      "title": "地表湖畔巨石浅滩",
+      "category": "洞穴水岸",
+      "layer": "L0",
+      "footprintRadius": 2.8,
+      "clearanceMargin": 0.6,
+      "navigationRole": "shoreline_anchor",
+      "realizationStatus": "ready_with_current_assets",
+      "items": [
+        { "role": "primary", "model": "qtn:nature:Rock_Medium_3", "offset": [-1.0, 0, -0.5], "yaw": 48, "scale": 1.2, "solid": true },
+        { "role": "secondary", "model": "qtn:nature:Fern_1", "offset": [0.7, 0, -0.35], "yaw": 135, "scale": 1.05, "solid": false },
+        { "role": "detail", "model": "qtn:nature:RockPath_Round_Wide", "offset": [0.1, 0, 0.8], "yaw": 20, "scale": 0.95, "solid": false },
+        { "role": "detail", "model": "qtn:nature:Grass_Wispy_Short", "offset": [-0.6, 0, 0.95], "yaw": 260, "scale": 1.0, "solid": false }
+      ]
+    },
+    {
+      "id": "vig-canyon-pine-outcrop",
+      "title": "峡谷松岩峭壁角",
+      "category": "山地高空",
+      "layer": "L0",
+      "footprintRadius": 3.0,
+      "clearanceMargin": 0.6,
+      "navigationRole": "ridge_silhouette",
+      "realizationStatus": "ready_with_current_assets",
+      "items": [
+        { "role": "primary", "model": "qtn:nature:Pine_5", "offset": [-0.9, 0, -0.9], "yaw": 22, "scale": 1.25, "solid": true },
+        { "role": "secondary", "model": "qtn:nature:Rock_Medium_3", "offset": [0.85, 0, 0.25], "yaw": 145, "scale": 1.3, "solid": true },
+        { "role": "detail", "model": "qtn:nature:Fern_1", "offset": [-0.35, 0, 0.85], "yaw": 280, "scale": 0.9, "solid": false }
+      ]
+    },
+    {
+      "id": "vig-sky-island-sanctuary",
+      "title": "浮空岛云端古树坛",
+      "category": "山地高空",
+      "layer": "L+2",
+      "footprintRadius": 3.2,
+      "clearanceMargin": 0.6,
+      "navigationRole": "sky_beacon",
+      "realizationStatus": "ready_with_current_assets",
+      "items": [
+        { "role": "primary", "model": "qtn:nature:TwistedTree_1", "offset": [0, 0, -0.8], "yaw": 65, "scale": 1.05, "solid": true },
+        { "role": "secondary", "model": "qtn:nature:Rock_Medium_1", "offset": [-1.2, 0, 0.3], "yaw": 190, "scale": 0.95, "solid": true },
+        { "role": "detail", "model": "qtn:nature:Bush_Common_Flowers", "offset": [1.0, 0, 0.45], "yaw": 310, "scale": 0.9, "solid": false },
+        { "role": "detail", "model": "qtn:nature:Flower_3_Group", "offset": [0.25, 0, 1.05], "yaw": 120, "scale": 0.95, "solid": false }
+      ]
+    },
+    {
+      "id": "vig-sky-island-lookout",
+      "title": "浮空岛迎风松石角",
+      "category": "山地高空",
+      "layer": "L+2",
+      "footprintRadius": 2.4,
+      "clearanceMargin": 0.5,
+      "navigationRole": "sightline_anchor",
+      "realizationStatus": "ready_with_current_assets",
+      "items": [
+        { "role": "primary", "model": "qtn:nature:Pine_2", "offset": [-0.6, 0, -0.5], "yaw": 110, "scale": 0.95, "solid": true },
+        { "role": "secondary", "model": "qtn:nature:Rock_Medium_1", "offset": [0.75, 0, 0.25], "yaw": 245, "scale": 0.85, "solid": true },
+        { "role": "detail", "model": "qtn:nature:Flower_3_Group", "offset": [0.1, 0, 0.8], "yaw": 35, "scale": 0.85, "solid": false }
+      ]
+    }
+  ]
+}

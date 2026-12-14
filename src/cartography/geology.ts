@@ -52,6 +52,7 @@ export type Study = {
   westSeed?: number;
   westBands?: WestBand[];
   westDress?: WestDress;
+  extraWestLamps?: WestDress[];
   galleryFall?: "cliff-seep-v1";
   tidalFinish?: import("./tidal-finish").TidalFinish;
   dryNooks?: DryNook[];

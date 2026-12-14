@@ -36,7 +36,7 @@ function buildTogether(a:Area,parts:Area[]):ReturnType<typeof buildArea> {
     regions.filter(s=>s.galleryFall).length===1,"需要保留原位矿脉、同源三片岩壳、西侧和独立的视觉水线");
   const targets=new Set(old[0].beds.map(b=>b.target));
   if(a.dryNooks!==undefined){
-    check(Array.isArray(a.dryNooks)&&a.dryNooks.length>=1&&a.dryNooks.length<=2,"边龛增量只允许 1–2 件");
+    check(Array.isArray(a.dryNooks)&&a.dryNooks.length>=1&&a.dryNooks.length<=4,"边龛增量只允许 1–4 件");
     const ids=new Set();
     for(const n of a.dryNooks){
       nookAsset(n,targets,a.bounds);
@@ -56,6 +56,7 @@ function buildTogether(a:Area,parts:Area[]):ReturnType<typeof buildArea> {
   result.district.caveStudy={
     ...old[0],west:west[0].west,westRim:west[0].westRim,westSeed:west[0].seed,
     westBands:west[0].westBands,westDress:west[0].westDress,regional:region,galleryFall:"cliff-seep-v1",
+    ...(west[0].extraWestLamps?{extraWestLamps:west[0].extraWestLamps}:{}),
     ...(a.caveStudy?.tidalFinish?{tidalFinish:a.caveStudy.tidalFinish}:{}),
     ...(a.dryNooks?{dryNooks:a.dryNooks}:{}),
   };

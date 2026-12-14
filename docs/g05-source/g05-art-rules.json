@@ -1,0 +1,172 @@
+{
+  "schema": "windstars.g05.art_rules.1",
+  "version": "1.0.0",
+  "hierarchyRules": {
+    "description": "场景四层分布规则（主景 / 次景 / 背景 / 细节装饰），避免随机堆砌与同模连续重复。",
+    "antiRepetition": {
+      "goldenAngleYawStepDeg": 137.508,
+      "jitterDeg": 18,
+      "maxConsecutiveSameModel": 1,
+      "scaleVarianceByTier": {
+        "primary": [0.95, 1.35],
+        "secondary": [0.8, 1.15],
+        "backdrop": [1.1, 1.6],
+        "detail": [0.65, 1.05]
+      }
+    },
+    "tiers": {
+      "primary": {
+        "title": "主景 (Focal / Landmark)",
+        "budgetShare": 0.15,
+        "minSpacingM": 5.5,
+        "placementRule": "置于视线焦点、路口转折或高差平台边缘，与道路保持 >= 1.5m 边缘退让，确立区域辨识度。"
+      },
+      "secondary": {
+        "title": "次景 (Midground Framing)",
+        "budgetShare": 0.30,
+        "minSpacingM": 2.6,
+        "placementRule": "围绕主景与道路两侧形成半包围框景（2~4件成组），构建视线走廊而非均匀网格。"
+      },
+      "backdrop": {
+        "title": "背景 (Silhouette & Enclosure)",
+        "budgetShare": 0.20,
+        "minSpacingM": 4.2,
+        "placementRule": "分布于外环高坡或洞壁外缘，采用高大乔木/巨石/岩柱拉出天际线与空间包裹感。"
+      },
+      "detail": {
+        "title": "细节装饰 (Micro Scatter & Grounding)",
+        "budgetShare": 0.35,
+        "minSpacingM": 0.9,
+        "placementRule": "仅吸附于主/次景根部、墙角、水岸线与道路边缘 0.6~2.2m 范围，禁止在开阔空地孤立撒点。"
+      }
+    }
+  },
+  "environmentalNavigation": {
+    "description": "环境式导航方案：不依赖悬浮 UI 箭头，通过空间节奏、材质、光影与地标引导玩家自然前行。",
+    "channels": [
+      {
+        "id": "nav-mine-corridor",
+        "method": "矿轨与支护节律引导",
+        "layer": "L-1",
+        "rule": "主矿道每 10~14m 对称布置 wall_scaffold 形成透视框；岔路前 4m 放置 vig-abandoned-minecart 或 vig-miner-rest-area 作为方向暗示。",
+        "fallbackNote": "真实铁轨待 E10-B 后续准入，当前以 Way 通道纹理 + Wood_Planks_Stack_Small 横枕暗示轨道走向。"
+      },
+      {
+        "id": "nav-lighting-warmth",
+        "method": "灯光色温与明暗锚点",
+        "layer": "L-1 / L0",
+        "rule": "安全主线与休息区采用暖琥珀火光 (torch_mounted / 0xffb36b)，死胡同或危险支线降低照明密度至 30% 并以坍塌石柱收束。"
+      },
+      {
+        "id": "nav-road-material",
+        "method": "道路材质与铺石面包屑",
+        "layer": "L0",
+        "rule": "主干道保持 4.2~5.0m 连续净空；支线小径与遗迹入口前 12m 逐步混入 RockPath_Square_Small_2 与 RockPath_Round_Wide 形成踩踏石过渡。"
+      },
+      {
+        "id": "nav-architecture-funnel",
+        "method": "建筑布局与围栏漏斗引导",
+        "layer": "L0",
+        "rule": "村庄入口以 Prop_WoodenFence_Single 呈 25°~35° 外八字收束视线，配合 Prop_Wagon 车头朝向指向广场中心或下一出口。"
+      },
+      {
+        "id": "nav-skyline-landmark",
+        "method": "景观地标天际线",
+        "layer": "L0 / L+2",
+        "rule": "高差转折与目标区域使用高出周边 1.3x 的 TwistedTree_1、Pine_5 或双巨石门庭形成远景剪影，确保玩家在 40m 外即可建立方向预期。"
+      }
+    ]
+  },
+  "zoneArtRules": [
+    {
+      "zoneId": "zone-mine-corridor",
+      "title": "人工矿道",
+      "layer": "L-1",
+      "densityPer100m2": [1.8, 3.2],
+      "whitespaceRatio": 0.48,
+      "roadClearanceWidth": 4.6,
+      "palette": {
+        "primaryHex": "#4A4E58",
+        "secondaryHex": "#7A5C43",
+        "accentHex": "#E89A3C",
+        "recommendedTintHex": "0x8a7d70"
+      },
+      "transitionRule": "与天然洞穴交界 12m 过渡带：支护木架间距由 10m 渐疏至 18m，木板与齿轮逐渐减少，碎石与圆石占比提升至 70%。"
+    },
+    {
+      "zoneId": "zone-cave-shore",
+      "title": "天然洞穴与地下水岸",
+      "layer": "L-1",
+      "densityPer100m2": [1.5, 2.8],
+      "whitespaceRatio": 0.55,
+      "roadClearanceWidth": 4.4,
+      "palette": {
+        "primaryHex": "#3A4652",
+        "secondaryHex": "#52666E",
+        "accentHex": "#6BC5B8",
+        "recommendedTintHex": "0x6b828c"
+      },
+      "transitionRule": "近水 3m 内仅允许圆石与低矮碎石，保持至少 55% 留白以凸显水面反光与洞顶钟乳投影。"
+    },
+    {
+      "zoneId": "zone-forest-trail",
+      "title": "森林与林间小径",
+      "layer": "L0",
+      "densityPer100m2": [2.2, 4.0],
+      "whitespaceRatio": 0.42,
+      "roadClearanceWidth": 4.2,
+      "palette": {
+        "primaryHex": "#3E6B48",
+        "secondaryHex": "#6B8E4E",
+        "accentHex": "#E6B84C",
+        "recommendedTintHex": "0x7ea365"
+      },
+      "transitionRule": "林径两侧 1.2m 为纯草花过渡缓冲带；接近山地峡谷时，阔叶树 (CommonTree) 占比在 15m 内由 80% 过渡为 20%，松树 (Pine) 升至 80%。"
+    },
+    {
+      "zoneId": "zone-ancient-ruins",
+      "title": "古代遗迹",
+      "layer": "L0",
+      "densityPer100m2": [1.6, 3.0],
+      "whitespaceRatio": 0.52,
+      "roadClearanceWidth": 4.0,
+      "palette": {
+        "primaryHex": "#7A7E78",
+        "secondaryHex": "#566B54",
+        "accentHex": "#C8A96B",
+        "recommendedTintHex": "0x8e9189"
+      },
+      "transitionRule": "遗迹核心广场保留 52% 以上地面留白，石柱与巨石呈轴线或残环排布；藤蔓 (Prop_Vine1) 与蕨类仅攀附石基周围 1.5m。"
+    },
+    {
+      "zoneId": "zone-village-courtyard",
+      "title": "村庄与庭院",
+      "layer": "L0",
+      "densityPer100m2": [2.0, 3.4],
+      "whitespaceRatio": 0.45,
+      "roadClearanceWidth": 4.8,
+      "palette": {
+        "primaryHex": "#8F6B4E",
+        "secondaryHex": "#C9B393",
+        "accentHex": "#D96B52",
+        "recommendedTintHex": "0xc4a484"
+      },
+      "transitionRule": "村口向外 16m 为半人工过渡带：围栏由连续围合转为断续孤段，货箱消失，花丛与原生灌木逐步接管路缘。"
+    },
+    {
+      "zoneId": "zone-sky-island",
+      "title": "高空浮岛",
+      "layer": "L+2",
+      "densityPer100m2": [1.4, 2.5],
+      "whitespaceRatio": 0.58,
+      "roadClearanceWidth": 3.5,
+      "palette": {
+        "primaryHex": "#7FA88A",
+        "secondaryHex": "#A4B8C4",
+        "accentHex": "#F2D16B",
+        "recommendedTintHex": "0x9ec4b0"
+      },
+      "transitionRule": "浮岛边缘 1.8m 保持视野通透，高大树木集中于背风一侧或中心微高台，迎风观景侧仅留低矮花灌以保云海视线。"
+    }
+  ]
+}

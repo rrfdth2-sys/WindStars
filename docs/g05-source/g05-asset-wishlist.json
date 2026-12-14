@@ -1,0 +1,68 @@
+{
+  "schema": "windstars.g05.asset_gap.1",
+  "version": "1.0.0",
+  "baselineRegistry": {
+    "e09ApprovedCount": 15,
+    "e10bApprovedCount": 13,
+    "totalApproved": 28
+  },
+  "achievableWithCurrentAssets": [
+    {
+      "capability": "L-1 人工矿道基础支护与物资角",
+      "assetsUsed": ["kaykit:dungeon:wall_scaffold", "kaykit:dungeon:pillar", "kaykit:dungeon:torch_mounted", "kaykit:resource-bits:Wood_Planks_Stack_Small", "kaykit:resource-bits:Parts_Cog", "kaykit:resource-bits:Copper_Nugget_Large", "kaykit:dungeon:bottle_B_brown"],
+      "qualityLevel": "可直接落地生产"
+    },
+    {
+      "capability": "L0 森林小径、山地松岩、村庄庭院与浮空岛生态",
+      "assetsUsed": ["qtn:nature:CommonTree_1", "qtn:nature:CommonTree_5", "qtn:nature:Pine_2", "qtn:nature:Pine_5", "qtn:nature:TwistedTree_1", "qtn:nature:Bush_Common_Flowers", "qtn:nature:Fern_1", "qtn:nature:Flower_3_Group", "qtn:nature:Rock_Medium_1", "qtn:nature:Rock_Medium_3", "qtn:nature:RockPath_Round_Wide", "qtn:nature:Grass_Wispy_Short", "qtn:nature:Mushroom_Common", "qtn:nature:RockPath_Square_Small_2", "qtn:village:Prop_Crate", "qtn:village:Prop_Vine1", "qtn:village:Prop_Wagon", "qtn:village:Prop_WoodenFence_Single"],
+      "qualityLevel": "可直接落地生产"
+    }
+  ],
+  "pendingNewAssets": [
+    {
+      "id": "wish-minecart-and-rail",
+      "name": "专用矿车与直/弯铁轨组 (minecart, mine_rail_straight, mine_rail_curve)",
+      "targetLayer": "L-1",
+      "priority": "P0",
+      "suggestedRole": "solid-offpath / floor-decor",
+      "currentWorkaround": "现用 Prop_Wagon + Wood_Planks_Stack_Small 替代",
+      "visualUpgrade": "建立清晰的连续铁轨导视线，消除村庄木马车在矿洞中的时代违和感"
+    },
+    {
+      "id": "wish-campfire-and-lantern",
+      "name": "地表营火堆与路边立式风灯 (campfire_stones, lantern_post)",
+      "targetLayer": "L0",
+      "priority": "P0",
+      "suggestedRole": "solid-offpath / landmark",
+      "currentWorkaround": "现用 RockPath_Round_Wide 石圈占位，torch_mounted 受限于仅 L-1 可用",
+      "visualUpgrade": "补足林间营地视觉中心与夜间/黄昏道路暖光导航锚点"
+    },
+    {
+      "id": "wish-ruin-arch-and-monolith",
+      "name": "古代石拱门与刻纹断碑 (ruin_arch, ruin_monolith_broken)",
+      "targetLayer": "L0",
+      "priority": "P1",
+      "suggestedRole": "solid-offpath",
+      "currentWorkaround": "现用 Rock_Medium_3 双巨石柱加 TwistedTree_1 模拟入口门庭",
+      "visualUpgrade": "强化人工文明遗迹感，区分自然岩堆与古代建筑"
+    },
+    {
+      "id": "wish-riparian-reeds-and-dock",
+      "name": "水岸芦苇丛与木质小栈桥 (reed_clump, wooden_pier_small)",
+      "targetLayer": "L-1 / L0",
+      "priority": "P1",
+      "suggestedRole": "floor-decor / solid-offpath",
+      "currentWorkaround": "现用 Fern_1 + Pebble_Round_1 + RockPath_Round_Wide 过渡水岸",
+      "visualUpgrade": "提升河岸、湖畔与地下水岸的生态层次与停泊交互暗示"
+    },
+    {
+      "id": "wish-cave-glow-mushroom-l1",
+      "name": "L-1 地下微光菌簇与钟乳石笋 (glow_mushroom_cluster, stalagmite_small)",
+      "targetLayer": "L-1",
+      "priority": "P2",
+      "suggestedRole": "floor-decor / solid-offpath",
+      "currentWorkaround": "当前 Mushroom_Common 仅批准用于 L0",
+      "visualUpgrade": "为天然溶洞与地下水岸提供无火把区域的自然冷色微光导引"
+    }
+  ]
+}
