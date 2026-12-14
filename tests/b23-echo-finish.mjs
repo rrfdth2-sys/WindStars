@@ -12,6 +12,7 @@ assert(cave);
 mkdirSync(out,{recursive:true});
 const marker="echo-b23-test-normal-storage-sentinel";
 const account=(x)=>createHash("sha256").update(x).digest("hex");
+assert.equal(account(JSON.stringify(districts)),"928ce5750be753d9886bc13ffe125608511c950004550ea55b5514970ea1b080");
 await withBrowser(async page=>{
  await manual(page);
  await page.addInitScript(({districts,id,marker})=>{
