@@ -183,7 +183,8 @@ async function boot() {
         });
     }
   });
-  const game = new Adventure(scene, phys, zone, toast);
+  const trialDryDepth=volumeModule?(at:T.Vector3)=>world.isDryVolumeWorldLab(at):undefined;
+  const game = new Adventure(scene, phys, zone, toast, trialDryDepth);
   game.localUse = () => {
     const use = world.interact(game.p);
     if (!use) return false;
@@ -820,7 +821,7 @@ async function boot() {
       free.z = clamp(free.z, -248, 248);
       free.y = clamp(
         free.y,
-        depthRegion(p) ? -32.7 : Math.max(-12, height(free.x, free.z)+.26),
+        (depthRegion(p) || trialDryDepth?.(p)) ? -32.7 : Math.max(-12, height(free.x, free.z)+.26),
         165,
       );
       return;
@@ -917,7 +918,7 @@ async function boot() {
     if (range < 1.18) camera.layers.disable(1);
     else camera.layers.enable(1);
     camera.position.copy(target).addScaledVector(back, range);
-    if (!depthRegion(p) && !game.swim) camera.position.y = Math.max(0.23, camera.position.y);
+    if (!depthRegion(p) && !trialDryDepth?.(p) && !game.swim) camera.position.y = Math.max(0.23, camera.position.y);
     camera.lookAt(target);
     if (input("shake").checked)
       camera.rotation.z += sin(t * 89) * game.shake * 0.057;
@@ -1004,7 +1005,7 @@ async function boot() {
       node.visible =
         pos.distanceToSquared(camera.position) <
         (range * (quality === 0 ? 1 : 1.7)) ** 2;
-    const underground = !!depthRegion(p);
+    const underground = !!depthRegion(p) || !!trialDryDepth?.(p);
     // The decorative far-mountain skirts extend down to -24 m at the NW vault.
     range.forEach(
       (m, i) => (m.visible = !underground && (i === 0 || quality >= i)),
