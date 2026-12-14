@@ -45,3 +45,5 @@ CHROMIUM=<chromium> node tests/e10b-bridging-stair-join.mjs <receipt-dir>
 ## 恢复可写工作区后的精确复跑
 
 清洁检出 `e992fac`，从已核验的原包重制相同 SHA 的单个木阶 GLB，不运行导入器，启动原 Chromium/Rapier 宿主。静态防误爬的可见护边复玩 **14/14**（10 直线、4 斜向，1,773 个 60 Hz 移动步），零离地、零攀爬、最大阶中横偏 0.5551 m，接缝 410/410 有承托，30 cm 缺口负例每线检出。[原始回执](../checks/e10b/bridging/actual-stair-join-guarded-replay-e992fac.json) 已归档于 `04dafcc`；原掉线前文件仍不可用，但这份独立等源回执是已持久化实测。样板在隔离试验台，不是山坡落位、雨天、临崖地基或正式准入；无正式地图、注册表、主线或 APK 改动。
+
+同一高位台架禁用防误爬角色，保留可见网格与接缝形状不变，[预期失败负控](../checks/e10b/bridging/actual-stair-join-default-climb-negative-e992fac.json) 仍通过正接缝/缺口测量，但通行门禁失败；四条斜压均离开安全行走区且出现攀爬。这是保留已有结构角色的证据，不是放宽角色动作或用隐形挡板解决。
