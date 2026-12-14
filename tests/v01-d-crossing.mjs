@@ -1,18 +1,20 @@
 // Integration-only test. Requires V01-A's isolated terrain and movement code,
-// plus D's chart. No actor placement after the host's ordinary studio spawn.
+// plus D's chart, with C's S4 tributary when the wet survey is supplied. No actor placement after the host's ordinary studio spawn.
 import {readFileSync,writeFileSync,mkdirSync} from "node:fs";
 import {createHash} from "node:crypto";
 import assert from "node:assert/strict";
 import {withBrowser} from "./browser.mjs";
 import {pilot} from "./network-controls.mjs";
+import {wetAtlas} from "./v01-f-wet-atlas.mjs";
 const read=p=>JSON.parse(readFileSync(p,"utf8")), hash=x=>createHash("sha256").update(x).digest("hex"), digest=o=>hash(JSON.stringify(o));
 const base=read(process.argv[2]), extra=read(process.argv[3]);
 assert.equal(digest(base),"928ce5750be753d9886bc13ffe125608511c950004550ea55b5514970ea1b080");
-assert.equal(digest(extra),"c747aec5fa5d5047bc411b9e68bf86057fa88ca18647a5afe61301dd869cefa8");
-const root=process.env.V01_D_OUTPUT || ".studio-build/v01-d";
+const wet = !!extra[0]?.exterior?.tributary;
+assert.equal(digest(extra),wet ? "e06b181a69b66f13a65305806a042c6dacaa91eb7bf6805b3b0367fa1d4c41ff" : "c747aec5fa5d5047bc411b9e68bf86057fa88ca18647a5afe61301dd869cefa8");
+const root=process.env.V01_D_OUTPUT || (wet ? ".studio-build/f/crossing" : ".studio-build/v01-d");
 mkdirSync(root,{recursive:true});
 const receipt={
-  status:"HOLD", kind:"V01-A + D /?studio=2, local Chromium software WebGL. Keyboard Adventure tick + Rapier, pointer map controls.",
+  status:"HOLD", kind:(wet ? "V01-F: A R4 + C + D " : "V01-A + D ") + "/?studio=2, local Chromium software WebGL. Keyboard Adventure tick + Rapier, pointer map controls.",
   base:digest(base),districts:digest(extra),start:[240,21.502866119241368,132,"L0"],stops:[],files:{},
   android:"NOT RUN",finalVillage:"NOT RUN",newRiver:"NOT RUN",coldStart:"NOT RUN",displayFPS:"NOT MEASURED",
 };
@@ -92,6 +94,18 @@ const run=async page=>{
     return {expected:[px,py],actual:[sx/n,sy/n],pixels:n,errorPx:Math.hypot(px-sx/n,py-sy/n)};
   },before);
   receipt.pin=pin;save();assert(pin.pixels>10&&pin.errorPx<1,JSON.stringify(pin));
+  if(wet){
+    receipt.newRiver = await wetAtlas(page, extra[0].exterior.tributary, bytes=>store("zoom",bytes));
+    save();
+    for(const r of [receipt.newRiver.full,receipt.newRiver.panned]){
+      for(const zone of ["old","apron","brook"]){
+        assert(r[zone].count>0 && !r[zone].fieldMiss && !r[zone].chartMiss && r[zone].maxHeadError<.001, JSON.stringify(r[zone]));
+      }
+      assert(r.radar.count>0 && !r.radar.chartMiss, JSON.stringify(r.radar));
+      assert(r.dry.every(s=>s.dry && !s.blue),JSON.stringify(r.dry));
+      assert(r.pin.pixels>10 && r.pin.errorPx<1,JSON.stringify(r.pin));
+    }
+  }
   await page.tap("#wayFast");await page.tap("#chartAll");
   store("travel",fromURL(await atlas.evaluate(c=>c.toDataURL())));
   await page.tap("#close");assert.deepEqual(await position(),before);
@@ -140,5 +154,6 @@ const run=async page=>{
   assert(t.radar.length===receipt.stops.length && t.radar.every(f=>f.scale===1.75&&f.err<.001));
 };
 save();
-try{await withBrowser(run);receipt.status="PASS: A+D dry crossing + map only";}
+try{await withBrowser(run);receipt.status=wet?"PASS: A R4+C+D dry crossing with registered S4, map, touch zoom and water-centre pixels only":"PASS: A+D dry crossing + map only";}
+catch (e){receipt.failure=String(e).slice(0,450);throw e}
 finally{save()}

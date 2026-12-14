@@ -1,0 +1,165 @@
+{
+  "label": "Parameterised S4 tributary, browser WebGL photo mode. Not a W11, mobile hardware, walking or art approval.",
+  "B24": "9f32f9c7f71ad661cac8a64403fdf3426cf46636",
+  "orig": "928ce5750be753d9886bc13ffe125608511c950004550ea55b5514970ea1b080",
+  "fixture": "e06b181a69b66f13a65305806a042c6dacaa91eb7bf6805b3b0367fa1d4c41ff",
+  "runtime": {
+    "src/cartography/active.ts": "bb0b4ccd6daa744f56ba8733284535ff562c1f727d838e36239b0be405fa8162",
+    "src/world/scenery.ts": "d599776d62540646eb1dbf15980095e2f7eab098996779a8372c828b1ec3fc56",
+    "src/cartography/water/map.ts": "f9006599c94bd75b231550e89f16b60aea4af1c2c1f8197a70fa8d902d300dcc",
+    "src/cartography/water/field.ts": "44c0c7976d89ecf0280cdb97627d02be49ade826a25b3df7ed816f2d5cb1bdd1",
+    "src/sky.ts": "4b4aab74586bf083159450a168c5635e299c6121a5e0722d27eec441768c6165",
+    "src/water/tributary.ts": "59327e5cf6cb58a26c7b6d9e0f88375baa61b8a200ef8a5129ee080077385548"
+  },
+  "result": "PASS",
+  "art": "HOLD",
+  "W11": "NOT RUN",
+  "Android": "NOT RUN",
+  "views": [
+    {
+      "name": "mouth",
+      "path": "v03-shots/v01-c-mouth.png",
+      "position": [
+        246.13333333333364,
+        11.071367323150294,
+        13.942050735297059
+      ],
+      "dir": [
+        0.8452330841218493,
+        -0.5132780260467263,
+        0.14875046717050333
+      ],
+      "info": {
+        "frame": 4,
+        "calls": 40,
+        "triangles": 295210,
+        "points": 210,
+        "lines": 0
+      },
+      "size": [
+        1050,
+        541
+      ],
+      "sha256": "ef133c91944527ae29aef85b13c8d2d55a61877fb0cbfd7a12841591d1df4f24"
+    },
+    {
+      "name": "reach",
+      "path": "v03-shots/v01-c-reach.png",
+      "position": [
+        283.9999999999992,
+        17.071367323150284,
+        33.942050735297
+      ],
+      "dir": [
+        -0.64307649936045,
+        -0.5404736797528129,
+        -0.5425318584790786
+      ],
+      "info": {
+        "frame": 7,
+        "calls": 329,
+        "triangles": 682272,
+        "points": 355,
+        "lines": 0
+      },
+      "size": [
+        966,
+        498
+      ],
+      "sha256": "0681fc203981b6235c9a48f49c16ac43c04ffdf006629613550fa9ffee74b34c"
+    },
+    {
+      "name": "spring",
+      "path": "v03-shots/v01-c-spring.png",
+      "position": [
+        337.06666666666285,
+        28.071367323150362,
+        57.94205073529692
+      ],
+      "dir": [
+        0.6342841535645738,
+        -0.4925348490361086,
+        0.5958968325321508
+      ],
+      "info": {
+        "frame": 10,
+        "calls": 27,
+        "triangles": 233527,
+        "points": 224,
+        "lines": 0
+      },
+      "size": [
+        966,
+        498
+      ],
+      "sha256": "37ed09bcc50a3cd201cd7a20e41853b6d552263d9a198e34f08b8b0da70c2bae"
+    }
+  ],
+  "rays": {
+    "geometry": {
+      "cells": 4346,
+      "queries": 10675,
+      "vertices": 1889,
+      "channelTriangles": 3040,
+      "baseTriangles": 10
+    },
+    "actualTriangles": 3050,
+    "drawOwner": 1,
+    "wetLines": 681,
+    "bedRays": 681,
+    "misses": 0,
+    "stacked": 0,
+    "dryHits": 0,
+    "port": [
+      {
+        "x": 255.8,
+        "z": 15.301,
+        "drawY": 0,
+        "surfaceY": 0,
+        "physicalBed": -2.4499998092651367,
+        "bed": -2.45,
+        "owner": "ravine"
+      },
+      {
+        "x": 255.999,
+        "z": 15.301,
+        "drawY": 0,
+        "surfaceY": 0,
+        "physicalBed": -2.4499998092651367,
+        "bed": -2.45,
+        "owner": "ravine"
+      },
+      {
+        "x": 256,
+        "z": 15.301,
+        "drawY": 0,
+        "surfaceY": 0,
+        "physicalBed": -2.4499998092651367,
+        "bed": -2.45,
+        "owner": "ravine"
+      },
+      {
+        "x": 256.001,
+        "z": 15.301,
+        "drawY": 0.000024412551894226198,
+        "surfaceY": 0.000024999811598439003,
+        "physicalBed": -2.4499600275016338,
+        "bed": -2.449960000000001,
+        "owner": "creekwind-brook"
+      },
+      {
+        "x": 256.2,
+        "z": 15.301,
+        "drawY": 0.004882510378956706,
+        "surfaceY": 0.004992475245745573,
+        "physicalBed": -2.441999445225446,
+        "bed": -2.4420000000000006,
+        "owner": "creekwind-brook"
+      }
+    ],
+    "maxY_m": 0.003280208259820977,
+    "maxBed_m": 0.000010070253747329616,
+    "maxGridError_m": 4.765184389299293e-7,
+    "failures": []
+  }
+}

@@ -1,14 +1,10 @@
 import type { Bounds, District } from "./region";
 
-// Shared with the Forge exterior survey. Narrow structurally to allow this
-// isolated map branch to run against the unmodified B24 District definition.
-type XZ = [number, number];
-type Extension = District & {
-  exterior: { version: 1; ring: XZ[]; seam: [XZ, XZ] };
-};
+import { LEGACY_EDGE as legalEdge, type XZ } from "./exterior";
+export { legalEdge };
+type Extension = District & { exterior: NonNullable<District["exterior"]> };
 export type Frame = { ox: number; oz: number; zoom: number };
 export const original: Frame = { ox: 0, oz: 0, zoom: 1 };
-export const legalEdge = 248; // B24 traversal/restore limit, not visual apron.
 const half = 255;
 const tileSize = 32,
   tileLimit = 64;
@@ -33,7 +29,7 @@ export function zoomAt(view: Frame, u: number, v: number, zoom: number): Frame {
   return { ox: x - u / zoom, oz: z - v / zoom, zoom };
 }
 function hasRing(d: District): d is Extension {
-  const e = (d as Partial<Extension>).exterior;
+  const e = d.exterior;
   if (!e) return false;
   // Authoring owns topology checks. Never silently substitute the storage box.
   if (
@@ -129,7 +125,8 @@ export function surfaceChart(districts: District[], read: SurfaceSample) {
     return tile.image;
   };
   function draw(c: CanvasRenderingContext2D, base: HTMLCanvasElement) {
-    const t = c.getTransform().inverse();
+    const transform = c.getTransform(),
+      t = transform.inverse();
     const { x, y: z } = t.transformPoint({ x: 0, y: 0 }),
       { x: X, y: Z } = t.transformPoint({
         x: c.canvas.width,
@@ -157,6 +154,13 @@ export function surfaceChart(districts: District[], read: SurfaceSample) {
       if (!overlap(visible, b)) continue;
       c.save();
       c.clip(mask);
+      // Atlas zooms and the radar use north-up scale+translation. Fractional
+      // quad edges were being blended twice against the empty backdrop (dark
+      // hairlines every 32 m). Keep clip and vectors exact, but give adjacent
+      // raster tiles the *same* device pixel edge; never grow the world mask.
+      const px = (u: number) => Math.round(transform.a * u + transform.e);
+      const py = (v: number) => Math.round(transform.d * v + transform.f);
+      c.resetTransform();
       for (
         let i = chunk(Math.max(x, b[0]));
         i < Math.min(X, b[2]);
@@ -167,7 +171,13 @@ export function surfaceChart(districts: District[], read: SurfaceSample) {
           j < Math.min(Z, b[3]);
           j += tileSize
         )
-          c.drawImage(bake(d.id, mask, i, j), i, j);
+          c.drawImage(
+            bake(d.id, mask, i, j),
+            px(i),
+            py(j),
+            px(i + tileSize) - px(i),
+            py(j + tileSize) - py(j),
+          );
       c.restore();
     }
     c.restore();
