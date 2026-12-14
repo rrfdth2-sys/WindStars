@@ -2,6 +2,11 @@
 
 ## 最新跨会话交接 · 2026-12-13（优先于下文历史）
 
+### 四处斜坡冷启动、坏档回退及首道接驳缺口 · 2026-12-14（UTC+8）
+- P3 [f2e782f 原生试走回执](https://github.com/rrfdth2-sys/WindStars/blob/f2e782fdae4969dbb10eb55c3fde6f828e03e2ec/checks/mountain-volume-lab/planar-traverse-cold-6f7cf03.json)：独立刷新后精确源码 6f7cf03 在实际 Chromium 用键盘驱动角色逐层走过三个接缝，48 步/层、抬升约 0.514m、无离地；四个分层落点冷读均恢复正确。夹岩档被拒绝返回风语草原，探索进度和导入前备份均保留，邻接和平常槽字节未变。运行时/正式地图未改；P3 后续仅配合 P4 分离真实接驳证据，避免重复。
+- P4 [327a184](https://github.com/rrfdth2-sys/WindStars/blob/327a184fe2fb86ca490077574ba999ef53a2cb05/docs/G07_M01_FIRST_CONNECTOR_HOLD.md)：旧实测 −Z 碰壁不是拟议 +Z 线路；已验证的平移实体段距锚点 73m，不能外推到首段。接续单做隔离副本 +Z 原锚点前 5m 的可核验承托和退回，若需正式切壁则保持 HOLD。
+- P2 0ef6768 独立验证器通过，核实真实模型字节、14 条通行和 9 种变造反例；已接续同库木栈桥/码头的隔离岸缘落地与净空门禁，非正式开放。主线、签名、B22 与用户档未改。
+
 ### 木桥结构实测与 M01 隔离身份接续 · 2026-12-14（UTC+8）
 - P2 [dc46866](https://github.com/rrfdth2-sys/WindStars/blob/dc46866795c4dc94284fa8eac5781b22fd6db8c4/checks/e10b/bridging/wood-bridge-visible-deck-summary.json)：精确源码 926eb52，原桥网格五条走线各 26–37 处缺失真实面、原版 HOLD（fe1d2e8）。加入可见走面、纵梁、落地桥墩及端座后，真实浏览器坡地 14 条实走通过，无腾空或误攀；10 条有接缝支撑线与 10 条刻意断缝对照通过。下一项为可复用的安装条件/受力验证，不入正式资产库、不更改 83 款口径，Android NOT RUN。
 - P4 [62fd9af](https://github.com/rrfdth2-sys/WindStars/blob/62fd9af44d846b27d5efd066ae7493e675a18e0b/docs/G07_M01_IDENTITY_HOST.md)：已平移的近 M01 几何实验中，98 个实体碰撞/胶囊落点均能映射回两条真实语义 ID，共用原逻辑 L−1。原矩阵无开关结果逐字节不变；无存档访问、无正式注册。下一项仅核对实体入口前缘是否存在未重复的验证空间；B22 正式接驳/读档 NOT RUN，保持 HOLD。
