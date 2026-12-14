@@ -1,0 +1,193 @@
+{
+  "source": "WindStars Physics class and Rapier step in isolated browser only; flat dynamic cart, fixed straight orientation, no production model",
+  "dt": 0.016666666666666666,
+  "length": 28,
+  "rail": {
+    "innerGauge": 1,
+    "centerGauge": 1.06,
+    "aboveBase": 0.18,
+    "railHeadWidth": 0.06
+  },
+  "cart": {
+    "length": 2.4,
+    "width": 1.24,
+    "loadedBodyHeight": 1.335,
+    "axleSpacing": 1.56,
+    "nominalMassKg": 280,
+    "ccd": true
+  },
+  "force": {
+    "tractionN": 640,
+    "brakeN": 900,
+    "rollingResistanceN": 108,
+    "speedDragNsM": 34,
+    "guideImpulseNs": 85
+  },
+  "coast": {
+    "start": {
+      "x": -29.450000762939453,
+      "y": 142.7989044189453,
+      "z": 31,
+      "vx": -7.4064510080518176e-9,
+      "vz": -0.00005473734199767932
+    },
+    "approach": {
+      "x": -27.150897979736328,
+      "y": 142.7989044189453,
+      "z": 31,
+      "vx": 2.7707531452178955,
+      "vz": 0.00007729046046733856
+    },
+    "finish": {
+      "x": -22.397668838500977,
+      "y": 142.7989044189453,
+      "z": 31.00079345703125,
+      "vx": 1.2659516334533691,
+      "vz": 0.0006129752728156745
+    },
+    "mass": 280,
+    "driveSeconds": 1.6,
+    "driveMeanAcceleration": 1.7317207203902165,
+    "driveDistance": 2.299102783203125,
+    "phaseDistance": 4.753229141235352,
+    "stop": null,
+    "marks": [
+      {
+        "seconds": 0.5,
+        "distance": 1.2960853576660156,
+        "speed": 2.420067071914673
+      },
+      {
+        "seconds": 1,
+        "distance": 2.422100067138672,
+        "speed": 2.090062379837036
+      },
+      {
+        "seconds": 1.5,
+        "distance": 3.3880577087402344,
+        "speed": 1.7795157432556152
+      },
+      {
+        "seconds": 2,
+        "distance": 4.203411102294922,
+        "speed": 1.4872827529907227
+      }
+    ],
+    "maxDecel": 0.7221794128417969,
+    "supportTicks": 289,
+    "flangeTicks": 0,
+    "supportLeak": 0,
+    "barrierTicks": 0,
+    "maxZ": 0.00079345703125,
+    "minY": 0.7988739013671875,
+    "maxJump": 0.046054840087890625
+  },
+  "brake": {
+    "start": {
+      "x": -29.450000762939453,
+      "y": 142.7989044189453,
+      "z": 31,
+      "vx": -1.1305076874634779e-8,
+      "vz": -0.00008624514885013923
+    },
+    "approach": {
+      "x": -27.150897979736328,
+      "y": 142.7989044189453,
+      "z": 31,
+      "vx": 2.7707531452178955,
+      "vz": 0.00006320163811324164
+    },
+    "finish": {
+      "x": -26.15348243713379,
+      "y": 142.7989044189453,
+      "z": 31.000734329223633,
+      "vx": -1.4086751320974145e-8,
+      "vz": 0.000337726145517081
+    },
+    "mass": 280,
+    "driveSeconds": 1.6,
+    "driveMeanAcceleration": 1.7317207228268576,
+    "driveDistance": 2.299102783203125,
+    "phaseDistance": 0.9974155426025391,
+    "stop": {
+      "seconds": 0.7333333333333333,
+      "distance": 0.9973773956298828
+    },
+    "marks": [
+      {
+        "seconds": 0.5,
+        "distance": 0.8986663818359375,
+        "speed": 0.8592120409011841
+      },
+      {
+        "seconds": 1,
+        "distance": 0.9974155426025391,
+        "speed": -1.4324553099243076e-8
+      },
+      {
+        "seconds": 1.5,
+        "distance": 0.9974155426025391,
+        "speed": -1.3653765229548753e-8
+      },
+      {
+        "seconds": 2,
+        "distance": 0.9974155426025391,
+        "speed": -1.4227939715283355e-8
+      }
+    ],
+    "maxDecel": 3.9364242553710938,
+    "supportTicks": 289,
+    "flangeTicks": 0,
+    "supportLeak": 0,
+    "barrierTicks": 0,
+    "maxZ": 0.0007343292236328125,
+    "minY": 0.7988739013671875,
+    "maxJump": 0.046016693115234375
+  },
+  "guided": {
+    "initial": {
+      "x": -29.450000762939453,
+      "y": 142.7989044189453,
+      "z": 31,
+      "vx": -1.1305076874634779e-8,
+      "vz": -0.00008624514885013923
+    },
+    "final": {
+      "x": -27.637088775634766,
+      "y": 142.7989044189453,
+      "z": 31.025012969970703,
+      "vx": -3.1004702805148554e-8,
+      "vz": -1.2945802584470348e-17
+    },
+    "newGuideContacts": 126,
+    "supportTicks": 179,
+    "flangeTicks": 126,
+    "supportLeak": 0,
+    "barrierTicks": 0,
+    "maxZ": 0.02529144287109375,
+    "minY": 0.7988739013671875,
+    "maxJump": 0.034397125244140625
+  },
+  "obstacle": {
+    "bumperX": -24.84,
+    "bodyFront": -24.838970947265626,
+    "finalSpeed": 1.4568422856964247e-11,
+    "supportTicks": 279,
+    "flangeTicks": 0,
+    "supportLeak": 0,
+    "barrierTicks": 113,
+    "maxZ": 0.0007171630859375,
+    "minY": 0.7988739013671875,
+    "maxJump": 0.055377960205078125
+  },
+  "hostUnchanged": true,
+  "renderCalls": 3645,
+  "notRun": [
+    "curves, grades and turnout",
+    "riding and player occupancy integration",
+    "suspension, wheel torque or variable loads",
+    "lifts and save/load",
+    "Android and production asset authorization"
+  ],
+  "screenshotSha256": "48a828926b5beba4f8c7bdbffdf4fdeb75ef962e38f62cd2620818ee9d2fe200"
+}
