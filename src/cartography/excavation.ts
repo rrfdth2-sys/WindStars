@@ -1,3 +1,4 @@
+import { bodyById } from "./water/catalog";
 import { studies } from "./active";
 import { shapeRock } from "./karst";
 import { sculptExisting } from "./regional-rock";
@@ -19,6 +20,8 @@ export function excavation(scene: T.Scene, phys: Physics) {
   const patina=plan?.tidalFinish?tidalFinish(plan.tidalFinish):undefined;
   type Cell=NonNullable<ReturnType<typeof cellAt>>;
   const tideMark:number[]=[];
+  const echoMark:number[]=[];
+  let echoFaces=0;
   const tread:number[]=[];
   let markedFaces=0;
   const pos: number[] = [],
@@ -35,12 +38,16 @@ export function excavation(scene: T.Scene, phys: Physics) {
     finishCell?:Cell,
     rockWall=false,
     floorTrail?:Cell,
+    echoCell?:Cell,
   ) {
     const i = pos.length / 3;
     const color=new T.Color(tint).toArray();
     let marked=false;
+    const echo=echoCell?.id==="echo-run"&&echoCell.layer==="L-2"&&!echoCell.open&&!echoCell.shaft&&!echoCell.exit;
+    if(echo)echoFaces+=2;
     [a,b,c,d].forEach((v,i)=>{
       pos.push(...v);
+      echoMark.push(echo?1:0);
       colors.push(...color);
       if(regional)marks.push(...(survey?.[i]??[0,0,0]));
       if(patina){
@@ -93,7 +100,7 @@ export function excavation(scene: T.Scene, phys: Physics) {
         undefined,undefined,false,cell,
       );
     if (!open && !targeted && !tie)
-      face(top[3], top[2], top[1], top[0], 0x30345a,crown?.finish.slice().reverse(),cell);
+      face(top[3], top[2], top[1], top[0], 0x30345a,crown?.finish.slice().reverse(),cell,false,undefined,cell);
     if(crown)for(const {positions:[a,b,c,d],finish} of regional!.pendants(cell))face(a,b,c,d,0x655a63,finish);
     const dirs = [
       [-1, 0],
@@ -151,9 +158,9 @@ export function excavation(scene: T.Scene, phys: Physics) {
         geology!.patch([bottom[i], bottom[j], top[j], top[i]], tie, 1, 0.91);
       else if(crown)
         for(const {positions:[a,b,c,d],finish} of regional!.wall(cell,bottom[i] as [number,number,number],bottom[j] as [number,number,number]))
-          face(a,b,c,d,0x445570,finish,cell);
+          face(a,b,c,d,0x445570,finish,cell,false,undefined,cell);
       else
-        face(bottom[i], bottom[j], top[j], top[i], shaft ? 0x533e48 : 0x445570,undefined,cell,true);
+        face(bottom[i], bottom[j], top[j], top[i], shaft ? 0x533e48 : 0x445570,undefined,cell,true,undefined,cell);
       if (!open && (x + z) % 9 === 0) {
         const [a, y, b] = bottom[i],
           u = a + (bottom[j][0] - a) * 0.5 - dx * 0.12,
@@ -192,9 +199,12 @@ export function excavation(scene: T.Scene, phys: Physics) {
     geo.setAttribute("tidePatina",new T.Float32BufferAttribute(tideMark,1));
     geo.setAttribute("mineTread",new T.Float32BufferAttribute(tread,1));
   }
+  if(echoFaces)geo.setAttribute("echoFace",new T.Float32BufferAttribute(echoMark,1));
   geo.setIndex(idx);
   geo.computeVertexNormals();
-  const surface = mesh(scene, geo, mineStone(time,0,undefined,!!regional,!!patina));
+  const surfaceY=echoFaces?bodyById("echo-run").points[0][1]:undefined;
+  const surface = mesh(scene, geo, mineStone(time,0,undefined,!!regional,!!patina,surfaceY));
+  if(echoFaces)surface.userData.echoFinish={triangles:echoFaces,surfaceY};
   if(patina)surface.userData.tidePatina={faces:markedFaces,profile:plan!.tidalFinish!.profile};
   if(regional){
     surface.userData.regionalShell=regional.stats();
