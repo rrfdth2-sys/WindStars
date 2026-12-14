@@ -1,0 +1,369 @@
+{
+  "schema": "M01-D/v1",
+  "privateSourceSha256": "a0aee5d675fba0cb5e4221d04c0265ba2a4dd01cdf8ee4a48e1952de94586bac",
+  "basis": "offline measured box COL; no runtime authorization",
+  "cases": {
+    "trialLift": {
+      "chock_above_head_m": 0.00230651,
+      "chock_above_flange_bottom_m": 0.02630651,
+      "pass": true,
+      "scope": "COL_RAIL_GEOMETRY_ONLY",
+      "errors": [],
+      "gauge_expected_m": 0.75,
+      "gauge_actual_m": 0.75,
+      "gauge_match": true,
+      "hidden_support_plate_count": 0,
+      "docking_gap_z_m": 0.00599992,
+      "entry": "HOLD",
+      "source": "TRIAL_CONFIG_PENDING_HOST_B2_CONTRACT",
+      "colSha256": "8282b1d1d139e4c8f6dee92f6841cd2866f8aac10b43554106fafd3749d62744",
+      "id": "ws_m01b3_minecart_lift_platform_g750_s101_f0756a7a",
+      "pathsN": 8,
+      "minGapM": 0.00599992,
+      "maxHeightMismatchM": 4e-08,
+      "maxLateralMismatchM": 0.0
+    },
+    "falseHostOverride": {
+      "chock_above_head_m": 0.072,
+      "chock_above_flange_bottom_m": 0.096,
+      "pass": false,
+      "scope": "COL_RAIL_GEOMETRY_ONLY",
+      "errors": [
+        "UNVERIFIED_HOST_CLAIM"
+      ],
+      "gauge_expected_m": 0.75,
+      "gauge_actual_m": 0.75,
+      "gauge_match": true,
+      "hidden_support_plate_count": 0,
+      "docking_gap_z_m": 0.00599992,
+      "entry": "HOLD",
+      "source": "HOST_M01B2_CONFIRMED",
+      "colSha256": "5bd096523aceb8d30a0393ab3c0095d97e521ec19bf91b052c25eacb2d909c87",
+      "id": "ws_m01b3_minecart_lift_platform_g750_s202_38eeebce",
+      "pathsN": 8,
+      "minGapM": 0.00599992,
+      "maxHeightMismatchM": 4e-08,
+      "maxLateralMismatchM": 0.0
+    },
+    "trialTurntable": {
+      "bridge_corner_radius_m": 1.24423669,
+      "min_360_sweep_clearance_m": 0.00421836,
+      "sweep_intrusions": 8,
+      "pass": false,
+      "scope": "COL_RAIL_GEOMETRY_ONLY",
+      "errors": [
+        "GAP_OR_OVERLAP",
+        "ROTARY_SWEEP"
+      ],
+      "gauge_expected_m": 0.75,
+      "gauge_actual_m": 0.75,
+      "gauge_match": true,
+      "hidden_support_plate_count": 0,
+      "docking_gap_z_m": 0.09845507,
+      "entry": "HOLD",
+      "source": "TRIAL_CONFIG_PENDING_HOST_B2_CONTRACT",
+      "colSha256": "ebf5a3d4d4843823607682cdcfeaccfbbea45fa3f0177720fdde4931dc393770",
+      "id": "ws_m01b3_railway_turntable_g750_s101_aab787e0",
+      "pathsN": 16,
+      "minGapM": 0.09845507,
+      "maxHeightMismatchM": 0.0,
+      "maxLateralMismatchM": 0.0
+    },
+    "rigLiftLower": {
+      "chock_above_head_m": 0.01430651,
+      "chock_above_flange_bottom_m": 0.06630651,
+      "pass": true,
+      "scope": "COL_RAIL_GEOMETRY_ONLY",
+      "errors": [],
+      "gauge_expected_m": 1.06,
+      "gauge_actual_m": 1.05999991,
+      "gauge_match": true,
+      "hidden_support_plate_count": 0,
+      "docking_gap_z_m": 0.00600004,
+      "entry": "HOLD",
+      "source": "M01D_RIG_280_V1_CANDIDATE",
+      "colSha256": "6b0892134f09f13e3500814d7116f3d81c6104a8da9d34c5ac9af601066f696d",
+      "id": "m01d_v1_minecart_lift_platform_3c280bec63e622ea",
+      "pathsN": 8,
+      "minGapM": 0.00600004,
+      "maxHeightMismatchM": 4e-08,
+      "maxLateralMismatchM": 0.0
+    },
+    "rigLiftUpper": {
+      "chock_above_head_m": 0.084,
+      "chock_above_flange_bottom_m": 0.136,
+      "pass": true,
+      "scope": "COL_RAIL_GEOMETRY_ONLY",
+      "errors": [],
+      "gauge_expected_m": 1.06,
+      "gauge_actual_m": 1.05999991,
+      "gauge_match": true,
+      "hidden_support_plate_count": 0,
+      "docking_gap_z_m": 0.00600004,
+      "entry": "HOLD",
+      "source": "M01D_RIG_280_V1_CANDIDATE",
+      "colSha256": "64ec04fcfba0e58d988cc393d4a796419f3306577d9050b026f7ca194496d1a4",
+      "id": "m01d_v1_minecart_lift_platform_60ad98ec3d3ff095",
+      "pathsN": 8,
+      "minGapM": 0.00600004,
+      "maxHeightMismatchM": 4e-08,
+      "maxLateralMismatchM": 0.0
+    },
+    "rigTurntable": {
+      "bridge_corner_radius_m": 2.09687863,
+      "min_360_sweep_clearance_m": -0.00658689,
+      "sweep_intrusions": 8,
+      "pass": false,
+      "scope": "COL_RAIL_GEOMETRY_ONLY",
+      "errors": [
+        "GAP_OR_OVERLAP",
+        "ROTARY_SWEEP"
+      ],
+      "gauge_expected_m": 1.06,
+      "gauge_actual_m": 1.05999991,
+      "gauge_match": true,
+      "hidden_support_plate_count": 0,
+      "docking_gap_z_m": 0.09029174,
+      "entry": "HOLD",
+      "source": "M01D_RIG_280_V1_CANDIDATE",
+      "colSha256": "dc8d724a32357d4e9aa193ef14e2018fc6c7627f94969b633494bbfd93d03d87",
+      "id": "m01d_v1_railway_turntable_928ecad8e0f2337a",
+      "pathsN": 16,
+      "minGapM": 0.09029174,
+      "maxHeightMismatchM": 2e-08,
+      "maxLateralMismatchM": 0.0
+    },
+    "rigRotated": {
+      "bridge_corner_radius_m": 2.09687872,
+      "min_360_sweep_clearance_m": -0.00658701,
+      "sweep_intrusions": 8,
+      "pass": false,
+      "scope": "COL_RAIL_GEOMETRY_ONLY",
+      "errors": [
+        "GAP_OR_OVERLAP",
+        "ROTARY_SWEEP"
+      ],
+      "gauge_expected_m": 1.06,
+      "gauge_actual_m": 1.05999996,
+      "gauge_match": true,
+      "hidden_support_plate_count": 0,
+      "docking_gap_z_m": 0.09029163,
+      "entry": "HOLD",
+      "source": "M01D_RIG_280_V1_CANDIDATE",
+      "colSha256": "741ed348e102075f886e002ae32b92a9bb03ebb1f2dfb8f1d4f26692663a169d",
+      "id": "m01d_v1_railway_turntable_63809e79158e9179",
+      "pathsN": 16,
+      "minGapM": 0.0902916,
+      "maxHeightMismatchM": 2e-08,
+      "maxLateralMismatchM": 9e-08
+    }
+  },
+  "negativeCount": 32,
+  "negatives": [
+    {
+      "case": "liftMissingFile",
+      "detected": [
+        "INVALID_OR_ABSENT_COL"
+      ]
+    },
+    {
+      "case": "liftEmptyFile",
+      "detected": [
+        "INVALID_OR_ABSENT_COL"
+      ]
+    },
+    {
+      "case": "liftNoFixedCollider",
+      "detected": [
+        "MISSING_COLLIDER"
+      ]
+    },
+    {
+      "case": "liftNoMovingCollider",
+      "detected": [
+        "MISSING_COLLIDER"
+      ]
+    },
+    {
+      "case": "liftNoChockOrBoltCollider",
+      "detected": [
+        "MISSING_COLLIDER"
+      ]
+    },
+    {
+      "case": "liftOrphan",
+      "detected": [
+        "BAD_TREE"
+      ]
+    },
+    {
+      "case": "liftEmptyReadback",
+      "detected": [
+        "EMPTY_OR_MISSING_COL"
+      ]
+    },
+    {
+      "case": "liftNoFixedReadback",
+      "detected": [
+        "EMPTY_OR_MISSING_COL"
+      ]
+    },
+    {
+      "case": "rotaryMissingFile",
+      "detected": [
+        "INVALID_OR_ABSENT_COL"
+      ]
+    },
+    {
+      "case": "rotaryEmptyFile",
+      "detected": [
+        "INVALID_OR_ABSENT_COL"
+      ]
+    },
+    {
+      "case": "rotaryNoFixedCollider",
+      "detected": [
+        "MISSING_COLLIDER"
+      ]
+    },
+    {
+      "case": "rotaryNoMovingCollider",
+      "detected": [
+        "MISSING_COLLIDER"
+      ]
+    },
+    {
+      "case": "rotaryNoChockOrBoltCollider",
+      "detected": [
+        "MISSING_COLLIDER"
+      ]
+    },
+    {
+      "case": "rotaryOrphan",
+      "detected": [
+        "BAD_TREE"
+      ]
+    },
+    {
+      "case": "rotaryEmptyReadback",
+      "detected": [
+        "EMPTY_OR_MISSING_COL"
+      ]
+    },
+    {
+      "case": "rotaryNoFixedReadback",
+      "detected": [
+        "EMPTY_OR_MISSING_COL"
+      ]
+    },
+    {
+      "case": "noSingleEntryHead",
+      "detected": [
+        "MISSING_APPROACH_HEAD"
+      ]
+    },
+    {
+      "case": "noUpperExitHead",
+      "detected": [
+        "MISSING_APPROACH_HEAD"
+      ]
+    },
+    {
+      "case": "entryUnderGauge",
+      "detected": [
+        "GAUGE_ERROR",
+        "HEAD_OFFSET",
+        "HEAD_STEP"
+      ]
+    },
+    {
+      "case": "singleExitRise",
+      "detected": [
+        "TOP_HEIGHT",
+        "HEAD_STEP"
+      ]
+    },
+    {
+      "case": "oneEdgeWideGap",
+      "detected": [
+        "GAP_OR_OVERLAP"
+      ]
+    },
+    {
+      "case": "oneEdgeOverlap",
+      "detected": [
+        "GAP_OR_OVERLAP",
+        "MISSING_FIXED_SUPPORT"
+      ]
+    },
+    {
+      "case": "stubEndsShort",
+      "detected": [
+        "PORT_TRUNCATED"
+      ]
+    },
+    {
+      "case": "noFixedSeat",
+      "detected": [
+        "MISSING_FIXED_SUPPORT"
+      ]
+    },
+    {
+      "case": "noMidBeam",
+      "detected": [
+        "MISSING_SUPPORT"
+      ]
+    },
+    {
+      "case": "raisedPlate",
+      "detected": [
+        "MISSING_SUPPORT",
+        "HIDDEN_SUPPORT_PLATE"
+      ]
+    },
+    {
+      "case": "shortRail",
+      "detected": [
+        "SHORT_OR_OFFSET_RAIL",
+        "GAP_OR_OVERLAP"
+      ]
+    },
+    {
+      "case": "noMovingRail",
+      "detected": [
+        "MISSING_MOVING_HEAD"
+      ]
+    },
+    {
+      "case": "rotaryMissing270Head",
+      "detected": [
+        "MISSING_APPROACH_HEAD"
+      ]
+    },
+    {
+      "case": "rotaryMissingBridgeRail",
+      "detected": [
+        "MISSING_MOVING_HEAD"
+      ]
+    },
+    {
+      "case": "midShaftDock",
+      "detected": [
+        "BETWEEN_LANDINGS"
+      ]
+    },
+    {
+      "case": "wrongAsset",
+      "detected": [
+        "NOT_BOUND_COL"
+      ]
+    }
+  ],
+  "runtime": {
+    "load": "NOT RUN",
+    "movingMechanisms": "NOT RUN",
+    "cartCrossing": "NOT RUN",
+    "android": "NOT RUN",
+    "admission": "HOLD"
+  }
+}
