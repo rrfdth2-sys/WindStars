@@ -2,7 +2,7 @@
 // wall contract. Never alter existing dwellings, floor height, or openings.
 import * as T from "three";
 import {check} from "../../src/core/protocol";
-import type {XYZ,Model} from "./rural-frame";
+import {type XYZ,type Model,cabinetProfile,checkShelves} from "./rural-frame";
 type Row={tag:string;min:XYZ;max:XYZ};
 export type Shell={
   asset_id:string;template:string;floor_y:number;
@@ -16,7 +16,7 @@ const fixed=(x:number)=>Math.round(x*1e6)/1e6;
 const up=new T.Vector3(0,1,0);
 
 export function planCabinet(district:string,plot:Plot,shell:Shell,model:Case){
-  check(!model.approved&&model.local.asset_type==="cupboard"&&model.adaptation==="front-clear.2"
+  check(!model.approved&&model.local.asset_type==="cupboard"&&(model.adaptation==="front-clear.2"||model.adaptation===cabinetProfile)
     &&plot.model===shell.template&&shell.door_anchors.length===1,"unreviewed room or model");
   const zones=shell.walkable_zones.filter(z=>z.level==="ground"),floor=shell.floor_y;
   check(zones.length===1&&zones[0].min_xyz[1]===floor,"ambiguous floor");
@@ -25,7 +25,8 @@ export function planCabinet(district:string,plot:Plot,shell:Shell,model:Case){
   const portal=shell.door_anchors[0],lane=(portal.opening_bounds_min[0]+portal.opening_bounds_max[0])/2;
   const handle=model.local.interaction_anchors[0],hinge=model.local.mechanical_pivots[0];
   check(w>0&&d>0&&h>0&&h+floor<=hi[1]-.025&&hinge?.metadata.swing_angle_deg===-90
-    &&handle?.id==="open_cupboard"&&model.local.collision_boxes.length===1,"bad cabinet dimensions");
+    &&handle?.id==="open_cupboard"&&(model.adaptation===cabinetProfile?
+      checkShelves(model)===7:model.local.collision_boxes.length===1),"bad cabinet dimensions");
   const walls=shell.collision_boxes.filter(b=>b.tag==="wall_back"&&b.min[1]<=floor&&
     b.max[1]>=floor+h&&Math.abs(b.max[2]-lo[2])<=.15);
   const block=shell.collision_boxes.filter(b=>b.min[1]<floor+Math.max(h,1.8)&&b.max[1]>floor+.001);

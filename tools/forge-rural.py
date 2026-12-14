@@ -18,6 +18,8 @@ INPUT = "windstars.forge.rural-placements.1"
 ADAPTER = "windstars.forge.rural-candidate.1"  # immutable, grade is not a new mesh
 GRADE_INPUT = "windstars.forge.rural-placements.2"
 GRADE_OUTPUT = "windstars.forge.rural-candidate.2"
+CASE_INPUT = "windstars.forge.rural-placements.3"
+CASE_OUTPUT = "windstars.forge.rural-candidate.3"
 ID = re.compile(r"[a-z][a-z0-9_-]{0,47}")
 HASH = re.compile(r"[0-9a-f]{64}")
 GROUPS = ("mount_anchors", "grasp_anchors", "interaction_anchors", "mechanical_pivots")
@@ -78,7 +80,7 @@ def publish(path, payload):
     check(plain(path) == payload, "immutable cache conflict: " + path.name)
 
 
-def load_source(path, stage):
+def load_source(path, stage, shelves=False):
     # Pin BEFORE importing any supplied code. Never import from CWD or an editable unpack.
     check(path.stat().st_size == 2385421, "unexpected ZIP length")
     raw = plain(path)
@@ -95,7 +97,8 @@ def load_source(path, stage):
         declaration = z.read(prefix + "LICENSE_AND_PROVENANCE.md")
     sys.path.insert(0, str(stage))
     from windstars_rural import generate_asset, parse_asset_params, __version__
-    variants = runpy.run_path(str(Path(__file__).with_name("forge-rural-contact.py")))["VARIANTS"]
+    variants = runpy.run_path(str(Path(__file__).with_name("forge-rural-contact.py")),
+                             init_globals={"RURAL_SHELVES": shelves})["VARIANTS"]
     return generate_asset, parse_asset_params, variants, {
         "file": "WindStars_V01G_RuralLife.zip", "sha256": SOURCE,
         "version": __version__, "provider": "Gemini / WindStars",
@@ -111,12 +114,12 @@ def vector(v):
 
 def validate(doc):
     check(isinstance(doc, dict) and set(doc) == {"schema", "district", "placements"}
-          and doc["schema"] in (INPUT,GRADE_INPUT) and ID.fullmatch(doc["district"]), "invalid placement contract")
+          and doc["schema"] in (INPUT,GRADE_INPUT,CASE_INPUT) and ID.fullmatch(doc["district"]), "invalid placement contract")
     rows = doc["placements"]
     check(isinstance(rows, list) and len(rows) <= 256, "invalid batch size")
     known = set()
     for row in rows:
-        graded = doc["schema"] == GRADE_INPUT
+        graded = doc["schema"] in (GRADE_INPUT,CASE_INPUT)
         check(isinstance(row, dict) and set(row) - ({"fallPct"} if graded else set()) == {"instanceId", "position", "yawDeg", "params"},
               "placement keys")
         identity = row["instanceId"]
@@ -290,7 +293,7 @@ def main(archive, manifest, review):
     rows = validate(data)
     with tempfile.TemporaryDirectory() as tmp:
         stage = Path(tmp)
-        generate, parse, variants, provider = load_source(archive, stage)
+        generate, parse, variants, provider = load_source(archive, stage, data["schema"] == CASE_INPUT)
         inputs = [(row, parse(row["params"])) for row in rows]  # preflight before publishing
         cache = folder(folder(Path(__file__).resolve().parents[1], ".studio-build"), "v01g")
         for sub in ("objects", "textures", "recipes", "batches"):
@@ -307,8 +310,8 @@ def main(archive, manifest, review):
         batch = {"schema": ADAPTER, "base": BASE, "source": provider, "district": data["district"],
                  "state": "HOLD", "units": "metres,+Y up,+Z south,yawDeg around +Y",
                  "models": {m["id"]: m for m in models.values()}, "instances": instances}
-        if data["schema"] == GRADE_INPUT:
-            batch.update(schema=GRADE_OUTPUT, units=batch["units"]+",fallPct drop/run in % along local +Z before yaw")
+        if data["schema"] in (GRADE_INPUT,CASE_INPUT):
+            batch.update(schema=CASE_OUTPUT if data["schema"] == CASE_INPUT else GRADE_OUTPUT, units=batch["units"]+",fallPct drop/run in % along local +Z before yaw")
         payload = encode(batch)
         dest = batches / (sha(payload) + ".json")
         publish(dest, payload)  # immutable snapshot is the sole commit point

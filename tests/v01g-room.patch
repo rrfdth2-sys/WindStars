@@ -31,7 +31,7 @@
        assert.deepEqual(interior.member, [id]);
 +      const room=await page.evaluate(id=>lots.select(id).probe.entry.z,id);
 +      await along(-room-.80);
-+      await usePantry(page,result.furniture,id,align,drive,shot);
++      await usePantry(page,result.furniture,id,align,drive,shot,async delta=>orient(-angle+delta));
 +      await along(-room-.80);
 +      await along(-2.12);
        await orient(-angle + 0.95);

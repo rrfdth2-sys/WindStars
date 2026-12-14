@@ -11,6 +11,9 @@ VARIANTS = {"fence_gate": "gate-pivot.1", "cupboard": "front-clear.2",
             "crop_cabbage": "trim-poles.1", "fruit_tree": "trim-poles.1",
             "farm_plot":"seated-furrows.1", "wooden_fence":"open-rails.1"}
 
+if globals().get("RURAL_SHELVES"):
+    VARIANTS["cupboard"] = "shelves.3"
+
 
 def require(ok, why):
     if not ok:
@@ -221,7 +224,24 @@ class Contact:
                     "cupboard intake size range")
             # The shipped full-depth proxy occupied the movable front even when open.
             boxes.clear()
-            solid((-w,0,-d),(w,h,d-.04),"cupboard-case")
+            if VARIANTS[kind] == "shelves.3":
+                # Keep the upstream moving leaf, handle, pivot and external span.
+                # A 60 mm stile and an 80 mm rail surround the supplier's opening.
+                timber = mc.buckets[self.wood_mat]
+                require(len(timber.positions) == 1 and len(boxes) == 0, "cupboard topology")
+                del mc.buckets[self.wood_mat]
+                front, back, rail, inside = d-.04, -d+.025, .08, w-.06
+                solid((-w,0,-d),(w,rail,front),"plinth",self.wood_mat)
+                solid((-w,h-rail,-d),(w,h,front),"cap",self.wood_mat)
+                solid((-w,rail,-d),(-inside,h-rail,front),"left-stile",self.wood_mat)
+                solid((inside,rail,-d),(w,h-rail,front),"right-stile",self.wood_mat)
+                solid((-inside,rail,-d),(inside,h-rail,back),"back",self.wood_mat)
+                for level in (1,2):
+                    y = rail + level*(h-2*rail)/3
+                    solid((-inside,y-.0125,back),(inside,y+.0125,front-.018),
+                          "shelf-"+str(level),self.wood_mat)
+            else:
+                solid((-w,0,-d),(w,h,d-.04),"cupboard-case")
             self.anchors.interaction_anchors[-1].pos[0] = round(w-.10, 6)
             motion.update(swing_angle_deg=-90.)
             self.anchors.mechanical_pivots[-1].metadata.update(swing_angle_deg=-90.)

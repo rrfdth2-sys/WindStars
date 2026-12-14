@@ -6,6 +6,7 @@ import {check} from "../../src/core/protocol";
 import {step,type Physics} from "../../src/physics";
 import type {WorldCore} from "../../src/world/world";
 import {mountContact,releasePacketCache,type Instance,type PacketCache} from "./rural-contact";
+import {cabinetProfile} from "./rural-frame";
 import {planCabinet,type Case,type Plot,type Shell} from "./rural-room";
 type Home={plot:Plot;probe:{
   anchors:Shell;root:T.Group;colliders:readonly R.Collider[];
@@ -16,7 +17,8 @@ type Unit={home:Home;plan:ReturnType<typeof planCabinet>;rig:Awaited<ReturnType<
 const live=new WeakSet<WorldCore>();
 export async function mountPantries(scene:T.Scene,phys:Physics,world:WorldCore,player:T.Vector3,
     homes:readonly Home[],batch:Batch,files:Record<string,Uint8Array>){
-  check(import.meta.env.DEV&&batch.schema==="windstars.forge.rural-candidate.1"&&batch.state==="HOLD",
+  const shelves=batch.schema==="windstars.forge.rural-candidate.3";
+  check(import.meta.env.DEV&&(shelves||batch.schema==="windstars.forge.rural-candidate.1")&&batch.state==="HOLD",
     "isolated pantry trial");
   check(!live.has(world),"duplicate furniture overlay");
   check(homes.length>0&&batch.instances.length===homes.length&&new Set(homes.map(h=>h.plot.id)).size===homes.length,
@@ -34,7 +36,7 @@ export async function mountPantries(scene:T.Scene,phys:Physics,world:WorldCore,p
       const instance=batch.instances.find(x=>x.instanceId===instanceId);
       check(instance && !("fallPct" in instance) && probe.root.parent===scene,"missing active home");
       const model=batch.models[instance.modelId];
-      check(model&&model.id===instance.modelId&&model.approved===false,"unreviewed pantry");
+      check(model&&model.id===instance.modelId&&model.approved===false&&shelves===(model.adaptation===cabinetProfile),"unreviewed pantry");
       const plan=planCabinet(batch.district,plot,probe.anchors,model);
       const centre=new T.Vector3(...instance.position);
       check(instance.yawDeg===plot.yaw&&probe.toWorld(new T.Vector3(...plan.local)).distanceTo(centre)<.00001,

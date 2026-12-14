@@ -51,3 +51,30 @@ export function groundContact(model:Model,instance:Instance,height:(x:number,z:n
   }
   return {supports:supports.length,n,min,max};
 }
+
+// Both profiles keep their qualified instance ID and upstream hinge. Verify
+// the clear cavity from the actual contact contract, not from a render flag.
+export const cabinetProfile="shelves.3";
+export function checkShelves(model:Model & {params:{width:number;height:number;length:number}}){
+  const {width,height:h,length}=model.params, w=width/2,d=length/2;
+  const panels=model.local.collision_boxes;
+  check(model.local.asset_type==="cupboard" && model.adaptation===cabinetProfile &&
+    w>=.32&&h>=.65&&d>=.16&&panels.length===7,"incomplete shelving");
+  const r=.08,f=d-.04,b=-d+.025,i=w-.06;
+  let index=0;
+  const test=(tag:string,lo:XYZ,hi:XYZ)=>{
+    const part=panels[index++];
+    check(part.tag===tag&&[...lo,...hi].every((v,n)=>
+      Math.abs(v-(n<3?part.min[n]:part.max[n-3]))<=.000051),"shelf or frame gap");
+  };
+  test("plinth",[-w,0,-d],[w,r,f]);
+  test("cap",[-w,h-r,-d],[w,h,f]);
+  test("left-stile",[-w,r,-d],[-i,h-r,f]);
+  test("right-stile",[i,r,-d],[w,h-r,f]);
+  test("back",[-i,r,-d],[i,h-r,b]);
+  for(const level of [1,2]){
+    const y=r+level*(h-2*r)/3;
+    test("shelf-"+level,[-i,y-.0125,b],[i,y+.0125,f-.018]);
+  }
+  return panels.length;
+}

@@ -7,7 +7,7 @@ import { check, hash } from "../../src/core/protocol";
 import type { Physics } from "../../src/physics";
 import type { Interaction } from "../../src/world/world";
 
-import {groundContact,fieldFrame,type Instance,type Model,type XYZ} from "./rural-frame";
+import {groundContact,fieldFrame,cabinetProfile,checkShelves,type Instance,type Model,type XYZ} from "./rural-frame";
 export type {Model,Instance} from "./rural-frame";
 type Body = {centre:T.Vector3; size:T.Vector3; rotation:T.Quaternion};
 const vec = (p:XYZ)=>new T.Vector3(...p);
@@ -25,10 +25,13 @@ const rules:Record<string,[string,string,number,number]> = {
 
 // V01-B box topology: recover the orientation as well as the size of each
 // independent 12-triangle member, including the diagonal brace, never a slab.
-export function boxes(node:T.Object3D) {
+export function boxes(node:T.Object3D,exclude?:T.Object3D) {
   const members:Body[]=[];
   node.traverse(o=>{
     if (!(o instanceof T.Mesh))return;
+    if(exclude){
+      for(let it:T.Object3D|null=o;it;it=it.parent)if(it===exclude)return;
+    }
     const geom=o.geometry, pos=geom.getAttribute("position"), idx=geom.index;
     check(idx && idx.count%36===0 && pos.count===idx.count*2/3,"box topology");
     for(let i=0;i<idx.count;i+=36) {
@@ -83,7 +86,9 @@ export async function readCandidate(scene:T.Scene, phys:Physics, model:Model, in
     files:Record<string,Uint8Array>, height:(x:number,z:number)=>number, cache?:PacketCache,
     bearing:"soil"|"floor"="soil") {
   check(import.meta.env.DEV && !model.approved && model.id===inst.modelId,"isolated model only");
-  const kind=model.local.asset_type, rule=rules[kind];
+  const kind=model.local.asset_type;
+  const rule:typeof rules[string]=kind==="cupboard"&&model.adaptation===cabinetProfile?
+    [cabinetProfile,"cupboard_door",checkShelves(model as Model & {params:{width:number;length:number;height:number}}),2]:rules[kind];
   check(rule && model.adaptation===rule[0],"unreviewed correction");
   // Reuse the tested V01-B classification. No silent fallback to climbable closed doors.
   const noClimb=(phys as Physics & {nonClimbableDoors?:WeakSet<R.Collider>}).nonClimbableDoors;
@@ -111,8 +116,8 @@ export async function mountContact(scene:T.Scene, phys:Physics, model:Model, ins
     check(rotation.angleTo(ZERO)<1e-5&&centre.distanceTo(min.clone().lerp(max,.5))<1e-4&&
       size.distanceTo(max.sub(min))<1e-4,"COL extents mismatch");
   });
-  const staticVisual=leaf?[]:boxes(visual);
-  if(!leaf){
+  const staticVisual=!leaf||model.adaptation===cabinetProfile ? boxes(visual,leaf):[];
+  if(!leaf||model.adaptation===cabinetProfile){
     check(staticVisual.length===stat.length && staticVisual.every((b,i)=>
       b.centre.distanceTo(stat[i].centre)<1e-5 && b.size.distanceTo(stat[i].size)<1e-5 &&
       b.rotation.angleTo(stat[i].rotation)<1e-5),"visible members do not match colliders");
