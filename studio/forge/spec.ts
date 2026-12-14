@@ -74,6 +74,8 @@ export type Route = {
 export type Template = {
   id: string;
   kind: keyof typeof types;
+  pattern?: "rings"|"ring"|"ridge"|"corners"|"deck"|"deck-loose";
+  margin?: number;
   at: Point;
   radius: number;
   count: number;

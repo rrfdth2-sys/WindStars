@@ -13,8 +13,9 @@ type Mark = [number,number,number];
 type Bound = [number,number,number,number]; // minX,maxX,minZ,maxZ
 export const profiles = { adit: 1, vault: 2, karst: 3, erosion: 4 } as const;
 export type RockProfile = keyof typeof profiles;
+export type RockPocket = { id:string; box:Bound; relief:number; seed:number };
 export type RegionalPlan = {
-  cuts: { target:string; box:Bound; profile:RockProfile; relief:number; seed?:number; localKeep?:[number,number,number][] }[];
+  cuts: { target:string; box:Bound; profile:RockProfile; relief:number; seed?:number; localKeep?:[number,number,number][]; pockets?:RockPocket[] }[];
   keep: [number,number,number][]; // protect measured joins, fixtures and openings
 };
 type Cut = RegionalPlan["cuts"][number];
@@ -131,7 +132,17 @@ export function sculptExisting(plan:RegionalPlan,seed:number) {
     // When the original roof is already too low, do not move it at all.
     const floor=c.floor(x,z), protectedRise=water?Math.max(margin,s.waterline!-floor+2.24):margin;
     const open=water?ease((c.height-protectedRise-.36)/.72):1;
-    const strata=Math.pow(across,vault?2.35:natural?2.05:2.70), strength=fade*s.cut.relief*open;
+    // Pockets alter relief through the same host profile; zero at every
+    // boundary and subject to the same wet rim, clearance and seam masks.
+    let relief=s.cut.relief;
+    for(const p of s.cut.pockets??[]){
+      const [x0,x1,z0,z1]=p.box;
+      const edge=Math.min(x-x0,x1-x,z-z0,z1-z);
+      if(edge<=0)continue;
+      const grain=noise(x*.61,z*.67,p.seed)*.28+.72;
+      relief=blend(relief,p.relief,ease(edge/2.1)*grain);
+    }
+    const strata=Math.pow(across,vault?2.35:natural?2.05:2.70), strength=fade*relief*open;
     const drop=(vault
       ? .12+broad*.19+strata*(.73+c.height*.122)+.42*masonry
       : natural ? .17+.55*broad+.30*splinter+strata*(.67+1.17*broad)+.21*Math.sin(along*.61)**2

@@ -173,7 +173,7 @@ export function parseProject(raw: unknown): Project {
       keys(
         t,
         "id kind at radius count",
-        "seed density spacing scale yaw grade altitude materials models style tint budget anchors assetQuery",
+        "seed density spacing scale yaw grade altitude materials models style tint budget anchors assetQuery pattern margin",
       );
       unique(t.id);
       check(Object.hasOwn(types, t.kind), "未知模板");
@@ -183,6 +183,8 @@ export function parseProject(raw: unknown): Project {
       opt(t.seed, 0, 0xffffffff, true);
       opt(t.density, 0, 2);
       opt(t.spacing, 0, 48);
+      opt(t.margin,0,2);
+      if(t.pattern!==undefined)check(["rings","ring","ridge","corners","deck","deck-loose"].includes(t.pattern),"未知分布");
       opt(t.grade, 0, 8);
       for (const [v, min, max] of [
         [t.scale, 0.05, 5],

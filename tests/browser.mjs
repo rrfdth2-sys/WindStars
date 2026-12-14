@@ -64,8 +64,9 @@ export async function withBrowser(run, options = {}) {
     if (process.env.WS_NAV_TIMEOUT)
       page.setDefaultNavigationTimeout(Number(process.env.WS_NAV_TIMEOUT));
     mkdirSync("v03-shots", { recursive: true });
-    await run(page, context, baseURL, browser);
+    const result=await run(page, context, baseURL, browser);
     assert.deepEqual(errors, []);
+    return result;
   } finally {
     await browser?.close();
     await server.close();
@@ -79,9 +80,10 @@ export async function manual(page) {
   });
 }
 export async function ready(page) {
-  await page.waitForFunction(() => window.debug && window.tick, null, {
-    timeout: 120000,
-  });
+  await page.waitForFunction(() => window.debug && window.tick ||
+    document.querySelector("#loading")?.textContent.includes("加载失败"), null, { timeout: 120000 });
+  if(!await page.evaluate(()=>!!window.debug&&!!window.tick))
+    throw Error(await page.locator("#loading").textContent());
   await page.evaluate(() => tick(performance.now()));
   await page.waitForFunction(() => document.body.dataset.ready === "1");
 }

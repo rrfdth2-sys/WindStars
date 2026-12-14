@@ -116,13 +116,28 @@ export function geology(a: Area): Study | undefined {
       p.every(Number.isFinite)&&within(a.bounds,p[0],p[1])&&p[2]>=.8&&p[2]<=8), "区段净空保护点有误");
     const ids=new Set<string>();
     for(const c of scope.cuts){
-      shape(c,"target box profile relief seed");
+      shape(c,"target box profile relief seed pockets");
       check(typeof c.target==="string"&&!ids.has(c.target)&&layout.features.some(f=>f.id===c.target&&(f.kind==="tunnel"||f.kind==="portal")), "只能雕绘既有隧道或旧坡道");
       ids.add(c.target);
       check(Array.isArray(c.box)&&c.box.length===4&&c.box.every(Number.isInteger)&&
         c.box[0]<c.box[1]&&c.box[2]<c.box[3]&&within(a.bounds,c.box[0],c.box[2])&&within(a.bounds,c.box[1],c.box[3]),"雕绘范围越界或不完整");
       check(Object.hasOwn(profiles,c.profile)&&Number.isFinite(c.relief)&&c.relief>=.03&&c.relief<=1&&
         (c.seed===undefined||(Number.isSafeInteger(c.seed)&&c.seed>=0&&c.seed<=4294967295)),"岩面轮廓、起伏或种子错误");
+      if(c.pockets!==undefined){
+        check(c.profile!=="erosion"&&Array.isArray(c.pockets)&&c.pockets.length>0&&c.pockets.length<=6,
+          "局部配方只用于旱通道，每段至多 6 片");
+        const seen=new Set<string>();
+        for(const p of c.pockets){
+          shape(p,"id box relief seed");
+          check(typeof p.id==="string"&&/^[a-z][a-z0-9-]{0,23}$/.test(p.id)&&!seen.has(p.id),"重复或无效的局部配方");
+          seen.add(p.id);
+          check(Array.isArray(p.box)&&p.box.length===4&&p.box.every(Number.isInteger)&&p.box[0]>=c.box[0]&&p.box[1]<=c.box[1]&&
+            p.box[2]>=c.box[2]&&p.box[3]<=c.box[3]&&p.box[1]-p.box[0]>=5&&p.box[3]-p.box[2]>=5&&
+            Number.isFinite(p.relief)&&p.relief>=.06&&p.relief<=1&&Number.isInteger(p.seed)&&p.seed>=0&&p.seed<=4294967295,"局部范围/雕绘强度未落在宿主");
+        }
+        for(const [i,a] of c.pockets.entries())for(const b of c.pockets.slice(i+1))
+          check(Math.min(a.box[1],b.box[1])<=Math.max(a.box[0],b.box[0])||Math.min(a.box[3],b.box[3])<=Math.max(a.box[2],b.box[2]),"同一宿主局部配方不能重叠");
+      }
       if(c.profile==="erosion")check(baseWater.bodies.some(w=>w.id===c.target&&w.layer==="L-2"&&w.bed==="gallery"),"水蚀只作用于已登记深层旧水洞");
     }
     inspectRegional(scope);
