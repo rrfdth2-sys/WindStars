@@ -2,6 +2,9 @@
 
 ## 最新跨会话交接 · 2026-12-13（优先于下文历史）
 
+### 木栈桥真实岸缘原件 HOLD · 2026-12-14（UTC+8）
+[138ff99 岸缘原始测量](https://github.com/rrfdth2-sys/WindStars/blob/138ff993093dc6be0c0533d11f79d2fcd984b9fc/checks/e10b/bridging/pier-shore-stock-hold-b9b37fc.json)：独立复用已适配 GLB（a8ced254…bc3b），精确源码 b9b37fc，TypeScript PASS；真实月湖副本岸缘 27 点筛选后仅测最佳一处。网格与物理匹配最大误差约 0.016mm，但接岸、桩底、湿区净空全部拒绝，实走 NOT RUN。下一项仅在隔离站位尝试有可见结构的短引桥、桩底延长与抬面；原件及正式世界、地形和水均不更改，不影响准入统计。
+
 ### 四处斜坡冷启动、坏档回退及首道接驳缺口 · 2026-12-14（UTC+8）
 - P3 [f2e782f 原生试走回执](https://github.com/rrfdth2-sys/WindStars/blob/f2e782fdae4969dbb10eb55c3fde6f828e03e2ec/checks/mountain-volume-lab/planar-traverse-cold-6f7cf03.json)：独立刷新后精确源码 6f7cf03 在实际 Chromium 用键盘驱动角色逐层走过三个接缝，48 步/层、抬升约 0.514m、无离地；四个分层落点冷读均恢复正确。夹岩档被拒绝返回风语草原，探索进度和导入前备份均保留，邻接和平常槽字节未变。运行时/正式地图未改；P3 后续仅配合 P4 分离真实接驳证据，避免重复。
 - P4 [327a184](https://github.com/rrfdth2-sys/WindStars/blob/327a184fe2fb86ca490077574ba999ef53a2cb05/docs/G07_M01_FIRST_CONNECTOR_HOLD.md)：旧实测 −Z 碰壁不是拟议 +Z 线路；已验证的平移实体段距锚点 73m，不能外推到首段。接续单做隔离副本 +Z 原锚点前 5m 的可核验承托和退回，若需正式切壁则保持 HOLD。
