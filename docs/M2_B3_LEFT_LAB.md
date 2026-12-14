@@ -256,3 +256,23 @@ worlds and sharp B2 control remain archived, not overwritten. See
   This is an isolated drawbar-force test, not a gameplay travel grant,
   a structural rating or a performance clearance. Android **NOT RUN**;
   A2, gameplay and Forge admission **HOLD**.
+
+## Deliberate restricted-speed counterexample (rolling-05)
+
+Use mode `shunt`; see `checks/m2/b3-rolling-05{,-recount}.json`, traces v7.
+The experiment limits both routes to a target of 1.2 m/s and leaves all prior
+support criteria and the higher speed control unmodified. The largest recorded
+ground speed was 1.2029 m/s. The older solver and 720 N·s/m damping are unchanged.
+Only 0.5 N·s or larger flange/body contacts are candidates for the eight listed
+per-leg peaks (raw Rapier values, not calibrated load cells).
+
+A no-render diagnostic suggested no blank substeps, but the **actual Chromium
+game** contradicted it. On the first branch departure the front positive-Z
+wheel lost eight 1/360 s contacts over ticks 285–286, including one whole tick
+without a positive tread reaction. The same wheel's minimum signed contact
+distance to the first branch guard was −2.262 mm. This is outside the narrow
+nose window. Investigate the guard entry and the approach yaw; do not use the
+lower target alone to clear the HOLD. All 8 legs still reached their stop,
+5,081 driving ticks, 3,846 occupied denials, no off-steel wheel impulse and
+14 safety negatives. P95 16.8–24.7 ms before rendering. **HOLD** for actual
+traffic and physics, no Android run or Forge admission.

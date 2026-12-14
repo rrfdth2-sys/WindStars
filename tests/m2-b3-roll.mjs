@@ -117,13 +117,16 @@ function roll(host,models,scene,route,setup,render,existing=null){
     const rows=[],legs=[],startY=a.sample().y;
     let lost=null,seenRender=false,denials=0;
     const hostMs=[];
-    const forwardLimit=route==="main"?fixtureB2.maxSpeed:1.5;
+    // A low-speed shunt is an extra trial, not a replacement for either
+    // previous target. Both routes share the switch when their speed is capped.
+    const fast=route==="main"?fixtureB2.maxSpeed:1.5;
+    const forwardLimit=setup.shunt?1.2:fast;
     for(const dir of [1,-1]){
       if(lost)break;
       const station=dir>0?landing:2.55;
       const wheels=sideNames.map(id=>({id,all:tally(),middle:tally(),insert:tally(),
         gap:{head:Infinity,guard:Infinity,tie:Infinity},maxAxleAbsLateralM:0}));
-      const impulses={};
+      const impulses={},events={};
       let stopped=0,peak=0,maxLift=0,minLift=0,lat=0,occupied=0,bothRear=0,bothFront=0;
       let badTick=0,t=0,unseatedSubsteps=0;
       const frames=[];
@@ -159,7 +162,19 @@ function roll(host,models,scene,route,setup,render,existing=null){
               a.body.resetForces(true);a.body.resetTorques(true);
             }
           }
-          for(const [key,ns] of Object.entries(a.criticalContacts()))impulses[key]=(impulses[key]??0)+ns;
+          const details=a.criticalContacts((kind,index,role,b,m,j,flip,impulse)=>{
+            const key=kind+"."+index+"."+role;
+            if(impulse<.5||impulse<=(events[key]?.impulseNs??0))return;
+            const contact=flip?m.localContactPoint1(j):m.localContactPoint2(j);
+            const point=new host.T.Vector3().copy(contact).applyQuaternion(b.rotation()).add(b.translation());
+            const normal=new host.T.Vector3().copy(m.normal()).multiplyScalar(flip?1:-1);
+            const source=(kind==="flange"?a.flanges[index]:index?a.load:a.hull);
+            const gap=m.contactDist(j);
+            events[key]={kind,index,role,tick:t,substep:k,impulseNs:round(impulse),gapM:round(gap),
+              pointM:point.toArray().map(round),normal:normal.toArray().map(round),
+              centreY:round(source.translation().y),vyMps:round(source.parent().linvel().y)};
+          });
+          for(const [key,ns] of Object.entries(details))impulses[key]=(impulses[key]??0)+ns;
           for(let i=0;i<4;i++)flange(a,i,wheels[i].gap);
         }});
         hostMs.push(performance.now()-time);
@@ -203,13 +218,14 @@ function roll(host,models,scene,route,setup,render,existing=null){
       legs.push({dir,ticks:frames.length,finished,stop,observedLossTicks:badTick,unseatedSubsteps,occupied,bothRear,bothFront,
         peakSpeedMps:round(peak),maxBodyAbsLateralM:round(lat),maxLiftM:round(maxLift),minLiftM:round(minLift),
         wheels:stats,fullContactAndLoad:all,middleContactAndLoad:inspect,
+        peakImpacts:Object.values(events).sort((a,b)=>b.impulseNs-a.impulseNs).slice(0,8),
         strongestCollisionsNs:critical.slice(0,6),bodyOrNonrail:critical.filter(([k])=>/^body\.|tie_|sleeper|stand|lever/.test(k))});
       rows.push({dir,frames});
       if(!finished)break;
     }
     hostMs.sort((a,b)=>a-b);
     const ms=q=>hostMs[Math.min(hostMs.length-1,Math.floor(q*hostMs.length))];
-    return {route,benchTickMs:{p50:ms(.5),p95:ms(.95),max:ms(1)},
+    return {route,targetMps:forwardLimit,benchTickMs:{p50:ms(.5),p95:ms(.95),max:ms(1)},
        chassisKg:a.body.mass(),carrierKg:a.bogies.map(b=>b.mass()),assemblyKg:a.combinedMass(),
        solverExtra:setup.deepSolve?12:8,internalPgs:a.w.numInternalPgsIterations,filletM:setup.fillet??options.fillet,substeps:a.substeps,
        reverse:legs.length>1?"ATTEMPTED":"NOT RUN",oneSet:tr.sameSet(),state:tr.state(),deniedWhileOccupied:denials,legs,lost,rows};
@@ -238,9 +254,9 @@ export function runBench(host,models,scene,render){
 // Reuse a single occupied 28 m rig in the actual host world. A departure
 // only occurs after the cart has stopped, cleared the detector volume and
 // released the previous route. The dyno has no authority over M01-A.
-export function runAlternating(host,models,scene,render){
+export function runAlternating(host,models,scene,render,shunt=false){
  const start=performance.now();
- const setup={contactDamping:true,sprung:true,deepSolve:true,fillet:.006};
+ const setup={shunt,contactDamping:true,sprung:true,deepSolve:true,fillet:.006};
  const failures=["nose","lock"].map(id=>failureStop(host,models,scene,id,setup));
  const a=nominal(host,models,scene,"main",{...setup,show:!!render}),tr=a.assembly;
  const immutable=[a.body,...a.bogies].map(b=>b.handle);
@@ -281,7 +297,8 @@ export function runAlternating(host,models,scene,render){
      }
    }
    return {schema:"m2.b3.rolling.single-rig.v1",testSeconds:(performance.now()-start)/1000,
-     hostStep:host.step,fixtureKg:a.combinedMass(),failures,trials,changes,hold,sameHardware:same(),
+     hostStep:host.step,fixtureKg:a.combinedMass(),failures,trials,changes,hold,sameHardware:same(),shunt,
+     peakPolicy:"max raw Rapier collision per component/wheel >=0.5 Ns; top eight; not calibrated load cells",
      suspension:{stiffnessNPerM:24000,dampingNsPerM:720,travelEachWayM:.038,loadKg:60,axleSlipLimitN:25},
      wheel:"6 mm rim comparison, not baseline straight-wheel authorization",
      emergencyFixture:"same sprung 280 kg configuration, low-speed injection on separate instance",

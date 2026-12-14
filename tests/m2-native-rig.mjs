@@ -208,15 +208,16 @@ export function makeRig(host,models,scene,options={}){
   last=load;supported=load.filter(o=>!o.blank.length).length;
   sync();return {wheels:load,supported,motor,drag,side,guide};
  }
- const criticalContacts=()=>{
+ const criticalContacts=(visit)=>{
    const result={};
    for(const [name,list] of [["flange",flanges],["body",[hull,load]]])
     for(const c of list)w.contactPairsWith(c,b=>{
      const role=steelNames.get(b.handle)??other.get(b.handle);
      if(!role)return;
-     w.contactPair(c,b,m=>{
+     w.contactPair(c,b,(m,flip)=>{
       for(let i=0;i<m.numContacts();i++){
        const impulse=m.contactImpulse(i);
+       if(impulse>0&&visit)visit(name,list.indexOf(c),role,b,m,i,flip,impulse);
        if(impulse>0)result[name+"."+role]=(result[name+"."+role]??0)+impulse;
       }
      });

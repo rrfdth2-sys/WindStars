@@ -26,6 +26,7 @@ if(sequence){
   for(const [i,t] of r.rolling.trials.entries()){
     const c=r.rolling.changes[i],prev=r.rolling.trials[i-1]?.legs.at(-1)?.stop;
     assert.equal(t.route,i%2?"main":"branch");
+    assert(t.targetMps===(r.rolling.shunt?1.2:t.route==="main"?2.5:1.5));
     assert(t.oneSet&&c.arrival>0&&c.unlockedTicks>0&&c.pawls.every(Boolean));
     assert(c.from!==c.to&&c.final===c.to&&c.to===t.route);
     assert(Math.abs(c.startX-(prev?prev.x:2.55))<1e-3);
@@ -37,7 +38,7 @@ if(sequence){
 const list=[];
 for(const [i,t] of r.rolling.trials.entries()){
   const row=rows[i];
-  assert.deepEqual([t.route,t.filletM,t.legs.length],[row.route,row.filletM,row.data.length]);
+  assert.deepEqual([t.route,t.filletM,t.legs.length,t.targetMps],[row.route,row.filletM,row.data.length,row.targetMps]);
   assert.equal(t.assemblyKg,280);
   assert.equal(t.chassisKg+t.carrierKg.reduce((a,b)=>a+b,0),t.assemblyKg);
   for(const [j,l] of t.legs.entries()){
@@ -71,7 +72,17 @@ for(const [i,t] of r.rolling.trials.entries()){
     }
     assert.equal(l.fullContactAndLoad,!total.missingSubsteps&&!total.tickLoadGaps&&l.wheels.every(w=>w.all.offRailNs===0));
     if(l.finished)assert(Math.abs(l.stop.errorM)<.05&&l.stop.speedMps<.001&&!l.unseatedSubsteps);
-    list.push({trial:i,route:t.route,filletM:t.filletM,dir:l.dir,ticks:l.ticks,finished:l.finished,...total});
+    for(const e of l.peakImpacts){
+      assert(Number.isSafeInteger(e.tick)&&Number.isSafeInteger(e.substep));
+      assert(e.tick>=0&&e.tick<l.ticks&&e.substep>=0&&e.substep<t.substeps);
+      assert(e.impulseNs>=.5&&Math.abs(Math.hypot(...e.normal)-1)<.0001);
+      assert([...e.pointM,e.gapM,e.centreY,e.vyMps].every(Number.isFinite));
+    }
+    const peakXZ=Math.max(...frames.map(f=>Math.hypot(f[4],f[5])));
+    assert(peakXZ<=l.peakSpeedMps+1e-6);
+    // Contact describes a manifold even if its positive reaction momentarily
+    // vanishes. Neither count is a waiver of the other.
+    list.push({trial:i,targetMps:t.targetMps,peakMps:l.peakSpeedMps,route:t.route,filletM:t.filletM,dir:l.dir,ticks:l.ticks,finished:l.finished,...total});
   }
 }
 console.log(JSON.stringify({schema:"m2.private.trace-audit.v1",scope:"arithmetic only, not a new host run",list},null,2));
