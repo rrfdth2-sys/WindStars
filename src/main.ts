@@ -79,13 +79,18 @@ async function fail(err: unknown) {
   if (msg) msg.textContent = "加载失败 · " + String(err);
 }
 async function boot() {
+  // M01-C is available only on the opt-in isolated, staged DEV server.
+  // Don't construct a rider store or probe a lab URL in any release build.
+  const riderModule = import.meta.env.DEV && !preview &&
+    location.search === "?lab=m01c-rider-v1"
+    ? await import("../tests/m01c-host.mjs") : undefined;
   const volumeModule = import.meta.env.DEV && volumeWorldLab
     ? await (await import("../studio/forge/volume-world-lab")).prepareVolumeWorldLab(sessionStorage)
     : undefined;
-  const book = new SaveBook(volumeModule
+  const book = new SaveBook(riderModule ? riderModule.scratch : volumeModule
     ? volumeModule.storage : preview ? sessionStorage : localStorage),
     prefs = book.data.prefs;
-  const loadingPacks = packs.start(preview);
+  const loadingPacks = riderModule ? Promise.resolve(packs) : packs.start(preview);
   if (trialSettings && !book.data.position) {
     if (trialSettings.hour !== undefined)
       book.data.clock.hour = trialSettings.hour;
@@ -382,8 +387,8 @@ async function boot() {
     timer = window.setTimeout(() => (el("toast").style.opacity = "0"), 2900);
   }
   let startNotice =
-    sessionStorage.getItem("windstars.rollback") || packs.note || book.notice;
-  sessionStorage.removeItem("windstars.rollback");
+    (!riderModule && sessionStorage.getItem("windstars.rollback")) || packs.note || book.notice;
+  if (!riderModule) sessionStorage.removeItem("windstars.rollback");
   if (book.data.position) {
     const pos = world.restore(book.data.position);
     if (pos) {
@@ -807,7 +812,10 @@ async function boot() {
   el("run").onlostpointercapture = () => (down = false);
   const key = (s: string) => Number(keys.has(s)),
     dir = new V();
+  const riderLab = import.meta.env.DEV && riderModule
+    ? await riderModule.prepare({hero, renderer, scene, camera}) : undefined;
   function simulate(dt: number) {
+    if (import.meta.env.DEV && riderLab?.active) return riderLab.step();
     let x = key("KeyD") - key("KeyA") + stickX,
       z = key("KeyW") - key("KeyS") + stickY;
     dir
@@ -975,6 +983,15 @@ async function boot() {
         simulate(step);
         acc -= step;
       }
+    }
+    if (import.meta.env.DEV && riderLab?.active) {
+      riderLab.draw(dt, acc / step);
+      if (starting) {
+        starting = false;
+        void finish().catch(fail);
+      }
+      requestAnimationFrame(animate);
+      return;
     }
     let region = area(p.x, p.z, p.y),
       weather = select("weather").selectedIndex;
@@ -1249,6 +1266,7 @@ async function boot() {
   if (import.meta.env.DEV)
     Object.assign(window, {
       debug: {
+        riderLab,
         cascades,
         wayfinding,
         waters,

@@ -1,0 +1,168 @@
+{
+  "scope": "WindStars DEV URL / isolated game, fixed tick replay / actual Rapier, Three, Liora, HTML touch & keyboard",
+  "clock": "host simulate at 1/60; sampled tick() renders, no Android or real-time FPS claim",
+  "pin": {
+    "g07": "8775ef576ee05289e048b2911ca29ae877f0bdf86809c35fe24d15a4aae145cf",
+    "configSha": "c22c2aaeb4e75004dd5e18de83be9e34379205bfc979b27e4408bff7025ed96b",
+    "fixture": "m01p-flat-proxy",
+    "controllerA": "cfa3307f2beb904dc88215a95249bee7cb43420b",
+    "baseA": "d0ad6c2148abab1c6ea4c286c0a9b258334f84a6",
+    "archive": "974052ba49b9142f526e1989e7965c32ccba35971f21de227054eeb3e44511b6"
+  },
+  "sha": {
+    "src/main.ts": "3dc4beed65b9ff25df9b16b7ec2859f5f660932dc2e50b8ebf5828db1c3b3875",
+    "tests/m01c-rider.mjs": "4ead17b1d53899b6b12da748a91f5686c16e738ee8e17141dfe78afb4877043c",
+    "tests/m01c-host.mjs": "fbb8f1c44f2256abf926fee553313c843efa18122aba95644a633ee7939a219b",
+    "tests/m01m-three-shaft-fixture.mjs": "4139193b905bab113741bd562244b50f5cc57ed6a9ace20fb84ef012c3acee62",
+    "tests/m01c-lab-server.mjs": "7ce25447771718f351fc30de4240be50e960e6aaf1e04073789a4c381c1d04d0",
+    "tests/m01c-accept.mjs": "ab5bfe411d8ea37eaeafefe5307fddc739a37d44375c2d40ef61af6963252c04",
+    "public/liora.glb": "1fe99a8d6badd1eeaeeadf9f8bfe9e60318dccf594b793dfaaf34397f5ef7e9e"
+  },
+  "automatic": {
+    "approach": {
+      "early": "NOT_PARKED",
+      "far": "OUT_OF_REACH",
+      "from": [
+        -31.32000160217285,
+        143.4740148925781,
+        29.760007858276367
+      ],
+      "standing": [
+        -28.577604293823242,
+        143.4740148925781,
+        29.760059356689453
+      ],
+      "displacement": 2.7423973083496094,
+      "at": 202
+    },
+    "rejectedExitMps": 1.6750031710918833,
+    "walkAwayM": 0.7045154571533203,
+    "ticksSampled": 935,
+    "rawSHA": "f95a022725b9c1e3f126bd9f8e851f9d3eddbadd9d55a0b0fedcb749256e6e71",
+    "allSampledFourTreads": true,
+    "nominalMassKg": 280,
+    "VmaxMps": 2.5000004851805238,
+    "maxSensorErrorM": 0.0000023983011218549147,
+    "switchTick": 633,
+    "finalM": 2.5846920013427734,
+    "finalPhase": "returned",
+    "safeGroundedExit": true,
+    "originalWorldAndStorageUnchanged": true,
+    "costMs": {
+      "median": 0.20000000018626451,
+      "p95": 0.7999999998137355,
+      "max": 13.700000000186265
+    }
+  },
+  "frames": {
+    "seated": {
+      "tick": 209,
+      "role": "seated",
+      "phase": "outbound",
+      "position": 2.549999237060547,
+      "speed": 0.00009142161490860416,
+      "localHip": [
+        0.8900000000000006,
+        0.8129999999999882,
+        0
+      ],
+      "alpha": 0.5779999999888265,
+      "cart": [
+        -29.450000762939453,
+        142.7989044189453,
+        31
+      ],
+      "anchor": [
+        -28.560000762939453,
+        143.6119044189453,
+        31
+      ],
+      "seatError": 0,
+      "calls": 71,
+      "triangles": 157956,
+      "imageSHA": "a1552cb94ae54a675a91e8d5396aa740696377129c35c0d4bef867a342cb3059"
+    },
+    "auto-out": {
+      "tick": 376,
+      "role": "seated",
+      "phase": "outbound",
+      "position": 3.3031253814697266,
+      "speed": 1.5000025034916464,
+      "localHip": [
+        0.8900000000000006,
+        0.8129999999999882,
+        0
+      ],
+      "alpha": 0.5779999999888298,
+      "cart": [
+        -28.707358455658238,
+        142.7989044189453,
+        31
+      ],
+      "anchor": [
+        -27.817358455658237,
+        143.6119044189453,
+        31
+      ],
+      "seatError": 0,
+      "calls": 74,
+      "triangles": 157992,
+      "imageSHA": "4f14789743696b6728c33edb2db770759c055fe1fed9e6fa9c25877b284ca607"
+    },
+    "return": {
+      "tick": 717,
+      "role": "seated",
+      "phase": "returning",
+      "position": 5.99406623840332,
+      "speed": 2.100003726967398,
+      "localHip": [
+        0.8900000000000006,
+        0.8129999999999882,
+        0
+      ],
+      "alpha": 0.5779999999888331,
+      "cart": [
+        -25.991229022979347,
+        142.7989044189453,
+        31
+      ],
+      "anchor": [
+        -25.101229022979346,
+        143.6119044189453,
+        31
+      ],
+      "seatError": 0,
+      "calls": 80,
+      "triangles": 158064,
+      "imageSHA": "f9194ef240e5652cf283fcfc5dd45e19aa15c4dcfa525b021a9c735e895b1cc4"
+    },
+    "clear": {
+      "tick": 983,
+      "role": "walk",
+      "phase": "returned",
+      "position": 2.5846920013427734,
+      "speed": 0.000027954196499440184,
+      "localHip": [
+        0.1854839324951172,
+        1.6023047727287576,
+        -1.2400989532470703
+      ],
+      "alpha": 0.5779999999888364,
+      "cart": [
+        -29.415307998657227,
+        142.7989044189453,
+        31
+      ],
+      "anchor": [
+        -29.22982406616211,
+        143.4740148925781,
+        29.75990104675293
+      ],
+      "seatError": null,
+      "calls": 68,
+      "triangles": 157920,
+      "imageSHA": "5f11193983e2ff5f467e7d03c60e600d14ff71404772fa40263d87a853579a95"
+    }
+  },
+  "errors": []
+}
