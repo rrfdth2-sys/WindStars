@@ -36,7 +36,12 @@ function exchange(source){
  return {...recap,gearTravelTicks:40,turnoutTravelTicks:25,obstructionLatched:true};
 }
 const manual=exchange("manual"),auto=exchange("auto");assert.deepEqual(auto,manual);
-const noGrant=bench(); for(let i=0;i<12;i++)assert.equal(noGrant.step({grant:false}).permit,false);
+const noGrant=bench();
+for(let i=0;i<14;i++){
+ const o=noGrant.step({grant:false});
+ assert.equal(o.permit,false);assert.equal(!!o.handshake,i===13);
+ if(o.handshake)assert.equal(o.handshake.observedTick,13);
+}
 assert(!noGrant.step({direction:-1}).permit);
 assert(!noGrant.step({turnout:"branch"}).permit);
 assert.equal(noGrant.step({v:.1,grant:false}).fault,"GRANT_LOST_IN_MOTION");
@@ -59,4 +64,4 @@ assert.equal(absent.gate.step(null).fault,"INVALID_MEASURED_STATE");
 const hard=bench();assert.equal(hard.step({emergency:true,grant:false}).brake,"emergency");
 console.log(JSON.stringify({mode:"pure command/interlock + modeled actuator; no Rapier, native UI, or actual detent hardware",manual,auto,
  refused:["no grant","wrong gear grant","wrong turnout grant","grant lost while moving","stale tick","stuck actuator",
- "invalid request","detent lost","nonfinite measurement","absent measurement","11-tick or excess speed calibration"],emergencyWithoutGrant:true},null,2));
+ "invalid request","detent lost","nonfinite measurement","absent measurement","11-tick or excess speed calibration"],handshakeWithoutGrantOnlyWhenConfirmed:true,emergencyWithoutGrant:true},null,2));
