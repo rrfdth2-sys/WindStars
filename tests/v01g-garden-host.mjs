@@ -19,7 +19,7 @@ export async function testGarden({page,report,payload,cache,sha,step,draw,batch}
   }
   for(const f of Object.values(files))bytes+=Buffer.from(f,"base64").length;
   for(const p of ["studio/forge/rural-cultivation.ts","studio/forge/rural-section.ts",
-       "tests/v01g-garden-host.mjs","src/cartography/active.ts","src/nature.ts","src/eco.ts","src/scatter-trial.ts"])report.overlay.files[p]=sha(readFileSync(p));
+       "tests/v01g-garden-host.mjs","tests/v01g-textures.mjs","src/cartography/active.ts","src/nature.ts","src/eco.ts","src/scatter-trial.ts"])report.overlay.files[p]=sha(readFileSync(p));
   report.overlay.cartography="b74e0f4b1d5adee65c5fe48718587892db5e1fae";
   report.overlay.layout=sha(raw);
   report.setup="one setup warp outside closed gate; unopened -> real KCC walk blocked -> touch -> walk between both planted beds -> return -> touch -> close";
@@ -132,7 +132,8 @@ export async function testGarden({page,report,payload,cache,sha,step,draw,batch}
     };
     render(false);render(true);
     const baseline=[render(false),render(true)];
-    const garden=await mountGarden(scene,phys,batch,sockets,buf,height);
+    const {auditFieldTextures}=await import("/tests/v01g-textures.mjs");
+    const {garden,retired,proof}=await auditFieldTextures({scene,phys,batch,sockets,buf,height,mountGarden});
     const probe=garden.gate,groups=garden.groups;
     // Count only what Three.js actually submits for this group. Other host LODs
     // depend on camera history, so subtracting scene totals is not reliable.
@@ -185,10 +186,10 @@ export async function testGarden({page,report,payload,cache,sha,step,draw,batch}
       },
       release(){
         Object.assign(world,old);garden.remove();
-        return {stats,delta:count()-before,children:scene.children.length-children,after:render(false)};
+        return {stats,retired:retired(),delta:count()-before,children:scene.children.length-children,after:render(false)};
       }
     };
-    return {info:garden.info,baseline,samples,negative,clip,actualMask:garden.cover.inspect()};
+    return {textures:proof,info:garden.info,baseline,samples,negative,clip,actualMask:garden.cover.inspect()};
   },{batch,sockets:layout.anchors,files,gate});
   report.garden={...preview,uniqueBytes:bytes,objects:Object.keys(files).length,sequence:[],shots:{},roundtrips:[]};
   const g=report.garden,trace=async(label,promise)=>{
@@ -209,7 +210,17 @@ export async function testGarden({page,report,payload,cache,sha,step,draw,batch}
   assert.equal(g.info.counters.contactless,3);
   assert.equal(g.info.cropBoxes,5);
   assert(g.info.staticError<.0001&&g.info.counters.farTriangles<g.info.counters.nearTriangles);
-  assert(g.info.atlas.bound<g.info.atlas.decoded);
+  const {before,after,alias,broken}=g.textures;
+  assert.equal(before.refs,after.refs);assert(before.refs>0);
+  assert.equal(before.closure,after.closure);
+  assert.equal(before.observedPng,before.atlas.decoded);
+  assert.equal(after.observedPng,after.atlas.decoded);
+  assert(after.atlas.shared&&!before.atlas.shared);
+  assert.equal(before.atlas.requests,after.atlas.requests);
+  assert.equal(before.atlas.bound,after.atlas.bound);
+  assert.equal(after.atlas.bound,after.atlas.decoded);
+  assert(after.rgbaBytes<before.rgbaBytes&&after.observedPng<before.observedPng);
+  assert(alias.independentSampler&&alias.sameImage&&broken.length===2);
   for(const [i,s] of g.samples.entries()){
     assert.equal(s.levels.length,8);
     assert(s.levels.every(k=>k===i%2),"actual LOD switch");
@@ -242,5 +253,6 @@ export async function testGarden({page,report,payload,cache,sha,step,draw,batch}
   const {stats:v,delta,children}=g.result;
   assert(v.peakErrorM<.0001&&v.peakAngleRad<.0001&&v.climb+v.air+v.fly+v.swim===0,"field contact");
   assert(v.peakLateralM<.16&&v.motionSteps>0);
+  assert.equal(g.result.retired,after.observedPng);
   assert.equal(delta,0);assert.equal(children,0);
 }

@@ -1,0 +1,620 @@
+{
+  "schema": "windstars.forge.rural-host.1",
+  "base": "9f32f9c7f71ad661cac8a64403fdf3426cf46636",
+  "overlay": {
+    "E": "1eafae16231001a67cdc2735e29d2851e3f040a1",
+    "BContact": "9b7a8171553c1dbdde195f2923de2708137d516f",
+    "district": "2ef6898aa8b03c6259b0ee4a069b1fe9f5a9df4e039394588ba539a11d37f135",
+    "baseDistricts": "928ce5750be753d9886bc13ffe125608511c950004550ea55b5514970ea1b080",
+    "recipe": "75c01bfca52bea32f7a476100f40f88d2ecefb5ea17b3f03c02072b62da6a30f",
+    "reserve": {
+      "id": "cw-crop",
+      "role": "field",
+      "center": [
+        310,
+        115
+      ],
+      "radius": 3.6
+    },
+    "files": {
+      "src/physics.ts": "9939ae6e6f951c636f1459ad8477eb44562358a54a19b77cf139d9565f3e435a",
+      "src/main.ts": "804b28fdc9edb6799df33d8564f2f6d5cb84037ea00a9f5b1be907571eaa6675",
+      "studio/forge/rural-contact.ts": "96556087b304f709740043d8151c2f8aa2bba3cb83cce78b851b535faad2d2e5",
+      "studio/forge/rural-frame.ts": "c44d647c6004c25c008636250d9846d023050e72c5f8d946a07ea8cebbc6a629",
+      "tests/v01g-rural-host.mjs": "289a8e6c7bdab49f676b3f67e0bb307248f9bd3ed31d04c4b5346a53b54d3a72",
+      "tests/browser.mjs": "3deac0cc7c0357fbfc886ead538a969b0dfef10a8c0c8b77e20594d5fb5471c3",
+      "public/liora.glb": "1fe99a8d6badd1eeaeeadf9f8bfe9e60318dccf594b793dfaaf34397f5ef7e9e",
+      "public/scenery.glb": "1ae7b576bf0bad72e76cbbf9d21495ce4d9c44ecb9ace35147c08908e61c63ed",
+      "studio/forge/rural-cultivation.ts": "45c0fcf782ea3136a17fb38ea06ef8fd202ff84517f7bdda8b31398e5e9bf8ff",
+      "studio/forge/rural-section.ts": "7ff1b32bfaafedda8e659f02b6d8e25d2c584175a167bdb2f3202bea93bc9ba2",
+      "tests/v01g-garden-host.mjs": "8fc2f533e9b39073e5d79492d487dd321cadb17ab4dd49dcc6fdb165d21a899e",
+      "tests/v01g-textures.mjs": "9953e094228d353a717a283413f59441b7dbe9c11caf9eeb3515415b1b411523",
+      "src/cartography/active.ts": "bb0b4ccd6daa744f56ba8733284535ff562c1f727d838e36239b0be405fa8162",
+      "src/nature.ts": "d6a1ade6d3f91d6152c95822f4bee6c7eecd827513593b7e3e64127c9923abac",
+      "src/eco.ts": "08a7b918ba602737b544ead9b490451906107d7660ce233548dd747023e607b9",
+      "src/scatter-trial.ts": "e1bf641833bc7eb9afc0c0297c4277ffe1201249c0d4a6c40b00c2ac9863100b"
+    },
+    "cartography": "b74e0f4b1d5adee65c5fe48718587892db5e1fae",
+    "layout": "c211da3392445722e4250230c4e89586c6eeaa87ba6fad3dc5b5228dea371c69"
+  },
+  "snapshot": "05f3667fc89c521396fcf5c731682adc222ecb340199fa4df7a42a099123bf58",
+  "host": "V01-E earth-v1 + V01-B door classification / Chromium software WebGL / DEV combined field",
+  "setup": "one setup warp outside closed gate; unopened -> real KCC walk blocked -> touch -> walk between both planted beds -> return -> touch -> close",
+  "contact": [],
+  "admission": "HOLD",
+  "Android": "NOT RUN",
+  "W11": "NOT RUN",
+  "chromium": "158.0.8127.0",
+  "garden": {
+    "textures": {
+      "before": {
+        "refs": 27,
+        "observedPng": 21,
+        "rgbaBytes": 1376256,
+        "closure": "422a86609c9131df711f2f28de4f43d002878ef91902d6c90075c8bb95b35d13",
+        "atlas": {
+          "decoded": 21,
+          "bound": 5,
+          "wrappers": 21,
+          "shared": false,
+          "requests": 21
+        },
+        "mountMs": 134.7999999988824
+      },
+      "after": {
+        "refs": 27,
+        "observedPng": 5,
+        "rgbaBytes": 327680,
+        "closure": "422a86609c9131df711f2f28de4f43d002878ef91902d6c90075c8bb95b35d13",
+        "atlas": {
+          "decoded": 5,
+          "bound": 5,
+          "wrappers": 21,
+          "shared": true,
+          "requests": 21
+        },
+        "mountMs": 51.30000000074506
+      },
+      "broken": [
+        "asset or texture hash",
+        "cache texture closure"
+      ],
+      "alias": {
+        "sameImage": true,
+        "independentSampler": true
+      }
+    },
+    "info": {
+      "survey": {
+        "creekwind/cw-crop-fence-l": {
+          "supports": 2,
+          "n": 8,
+          "min": 0.07835890821612779,
+          "max": 0.09164250407815899
+        },
+        "creekwind/cw-crop-fence-r": {
+          "supports": 2,
+          "n": 8,
+          "min": 0.0734943626607425,
+          "max": 0.0965052504071977
+        },
+        "creekwind/cw-crop-gate": {
+          "supports": 2,
+          "n": 8,
+          "min": 0.07812881185337162,
+          "max": 0.09187255852304688
+        },
+        "creekwind/cw-crop-plot-north": {
+          "supports": 1,
+          "n": 140,
+          "min": 0.02635641573791503,
+          "max": 0.14364527247428072
+        },
+        "creekwind/cw-crop-plot-south": {
+          "supports": 1,
+          "n": 140,
+          "min": 0.027605553435389396,
+          "max": 0.14239410372860917
+        },
+        "creekwind/cw-crop-trough": {
+          "supports": 4,
+          "n": 16,
+          "min": 0.05649695991987258,
+          "max": 0.1135061934229391
+        }
+      },
+      "roots": [
+        {
+          "id": "creekwind/cw-crop-plant-north-0",
+          "count": 7,
+          "under_m": 0.0010214400244876742,
+          "miss_m": 1.1801719665416321e-7
+        },
+        {
+          "id": "creekwind/cw-crop-plant-north-1",
+          "count": 8,
+          "under_m": 0,
+          "miss_m": 1.1801719665416321e-7
+        },
+        {
+          "id": "creekwind/cw-crop-plant-north-2",
+          "count": 7,
+          "under_m": 0.0022617599461227655,
+          "miss_m": 1.1801719665416321e-7
+        },
+        {
+          "id": "creekwind/cw-crop-plant-north-3",
+          "count": 7,
+          "under_m": 0.003648000070825219,
+          "miss_m": 1.1801719665416321e-7
+        },
+        {
+          "id": "creekwind/cw-crop-plant-south-0",
+          "count": 7,
+          "under_m": 0,
+          "miss_m": 1.1801719665416321e-7
+        },
+        {
+          "id": "creekwind/cw-crop-plant-south-1",
+          "count": 7,
+          "under_m": 0,
+          "miss_m": 1.1801719665416321e-7
+        },
+        {
+          "id": "creekwind/cw-crop-plant-south-2",
+          "count": 40,
+          "under_m": 0,
+          "miss_m": 1.1801719665416321e-7
+        },
+        {
+          "id": "creekwind/cw-crop-plant-south-3",
+          "count": 40,
+          "under_m": 0,
+          "miss_m": 1.1801719665416321e-7
+        }
+      ],
+      "channels": [
+        {
+          "schema": "forge-rural-section/1",
+          "id": "creekwind/cw-crop-trough/reach",
+          "section": {
+            "bottomWidth_m": 0.33,
+            "sideSlope": 0,
+            "bankfullDepth_m": 0.16000199998750014
+          },
+          "inlet": {
+            "id": "creekwind/cw-crop-trough/hydrology_inlet",
+            "invert_m": [
+              311.0342459939285,
+              19.26486294882596,
+              112.30309692917695
+            ],
+            "sensor_m": [
+              311.0343,
+              19.324862,
+              112.303392
+            ]
+          },
+          "outlet": {
+            "id": "creekwind/cw-crop-trough/hydrology_outlet",
+            "invert_m": [
+              311.32761443229265,
+              19.25666305132404,
+              113.91662341518601
+            ],
+            "sensor_m": [
+              311.327668,
+              19.316662,
+              113.916919
+            ]
+          },
+          "length_m": 1.6399795003843745,
+          "drop_m": 0.008199897501921072,
+          "grade": 0.004999999999999512,
+          "status": "SHADOW_ONLY",
+          "supports": 4
+        }
+      ],
+      "counters": {
+        "nearTriangles": 600,
+        "farTriangles": 276,
+        "contactless": 3
+      },
+      "staticError": 0.000015228383101984867,
+      "atlas": {
+        "decoded": 5,
+        "bound": 5,
+        "wrappers": 21,
+        "shared": true,
+        "requests": 21
+      },
+      "buffers": 28,
+      "cropBoxes": 5,
+      "structures": 6,
+      "mount_ms": 51.30000000074506
+    },
+    "baseline": [
+      {
+        "calls": 24,
+        "triangles": 222482,
+        "textures": 14,
+        "geometries": 418,
+        "fieldDraws": 0,
+        "fieldTriangles": 0,
+        "cpuSubmitMs": 3.899999998509884,
+        "levels": [],
+        "colliders": 774
+      },
+      {
+        "calls": 36,
+        "triangles": 260728,
+        "textures": 14,
+        "geometries": 418,
+        "fieldDraws": 0,
+        "fieldTriangles": 0,
+        "cpuSubmitMs": 6.299999998882413,
+        "levels": [],
+        "colliders": 774
+      }
+    ],
+    "samples": [
+      {
+        "calls": 43,
+        "triangles": 222911,
+        "textures": 19,
+        "geometries": 434,
+        "fieldDraws": 19,
+        "fieldTriangles": 1132,
+        "cpuSubmitMs": 149.09999999962747,
+        "levels": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "colliders": 816
+      },
+      {
+        "calls": 55,
+        "triangles": 260833,
+        "textures": 19,
+        "geometries": 441,
+        "fieldDraws": 19,
+        "fieldTriangles": 808,
+        "cpuSubmitMs": 34.5,
+        "levels": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "colliders": 816
+      },
+      {
+        "calls": 43,
+        "triangles": 222911,
+        "textures": 19,
+        "geometries": 441,
+        "fieldDraws": 19,
+        "fieldTriangles": 1132,
+        "cpuSubmitMs": 10.299999998882413,
+        "levels": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "colliders": 816
+      }
+    ],
+    "negative": [
+      "duplicate crop slot",
+      "bad model binding",
+      "not seated"
+    ],
+    "clip": {
+      "tiles": 18,
+      "rejected": 2,
+      "checks": [
+        {
+          "layer": "meadow",
+          "key": "30,11",
+          "generated": 1516,
+          "removed": 477,
+          "kept": 1039,
+          "before": 20460,
+          "after": 13749
+        },
+        {
+          "layer": "meadow",
+          "key": "31,11",
+          "generated": 1487,
+          "removed": 83,
+          "kept": 1404,
+          "before": 20133,
+          "after": 19074
+        },
+        {
+          "layer": "undergrowth",
+          "key": "19,7",
+          "generated": 37,
+          "removed": 4,
+          "kept": 33,
+          "before": 1870,
+          "after": 1660
+        }
+      ],
+      "prefix": "retained ordered subset",
+      "reload": "stable",
+      "release": "exact"
+    },
+    "actualMask": [
+      {
+        "layer": "undergrowth",
+        "key": "19,6",
+        "generated": 22,
+        "removed": 0,
+        "kept": 22,
+        "before": 1410,
+        "after": 1410
+      },
+      {
+        "layer": "undergrowth",
+        "key": "19,7",
+        "generated": 37,
+        "removed": 4,
+        "kept": 33,
+        "before": 1870,
+        "after": 1660
+      },
+      {
+        "layer": "meadow",
+        "key": "30,11",
+        "generated": 1516,
+        "removed": 223,
+        "kept": 1293,
+        "before": 20460,
+        "after": 17427
+      }
+    ],
+    "uniqueBytes": 244887,
+    "objects": 33,
+    "sequence": [
+      {
+        "label": "settle",
+        "at": [
+          0,
+          0.2623,
+          2.3
+        ],
+        "phase": 0,
+        "toggles": 0,
+        "prompt": null,
+        "grounded": true
+      },
+      {
+        "label": "closed gate",
+        "at": [
+          -0.0033,
+          0.1255,
+          0.3421
+        ],
+        "phase": 0,
+        "toggles": 0,
+        "prompt": "开启",
+        "grounded": true
+      },
+      {
+        "label": "retreat",
+        "at": [
+          -0.003,
+          0.1425,
+          0.559
+        ],
+        "phase": 0,
+        "toggles": 0,
+        "prompt": "开启",
+        "grounded": true
+      },
+      {
+        "label": "ready",
+        "at": [
+          -0.0025,
+          0.1574,
+          0.749
+        ],
+        "phase": 0,
+        "toggles": 0,
+        "prompt": "开启",
+        "grounded": true
+      },
+      {
+        "label": "open",
+        "at": [
+          -0.0024,
+          0.1575,
+          0.7513
+        ],
+        "phase": 1,
+        "toggles": 1,
+        "prompt": "关闭",
+        "grounded": true
+      },
+      {
+        "label": "through both beds",
+        "at": [
+          -0.0079,
+          -0.4504,
+          -5.0263
+        ],
+        "phase": 1,
+        "toggles": 1,
+        "prompt": null,
+        "grounded": true
+      },
+      {
+        "label": "pause",
+        "at": [
+          -0.0082,
+          -0.488,
+          -5.3126
+        ],
+        "phase": 1,
+        "toggles": 1,
+        "prompt": null,
+        "grounded": true
+      },
+      {
+        "label": "return",
+        "at": [
+          -0.0027,
+          0.1449,
+          0.5896
+        ],
+        "phase": 1,
+        "toggles": 1,
+        "prompt": "关闭",
+        "grounded": true
+      },
+      {
+        "label": "ready to close",
+        "at": [
+          -0.0021,
+          0.1668,
+          0.8688
+        ],
+        "phase": 1,
+        "toggles": 1,
+        "prompt": "关闭",
+        "grounded": true
+      },
+      {
+        "label": "close",
+        "at": [
+          -0.0019,
+          0.1672,
+          0.8746
+        ],
+        "phase": 0,
+        "toggles": 2,
+        "prompt": "开启",
+        "grounded": true
+      }
+    ],
+    "shots": {
+      "front": {
+        "sha256": "2c507ea914cace9bf3cad840b385e06f9c76a178bc8a4990e2f022fb69264eca",
+        "calls": 56,
+        "triangles": 242147,
+        "textures": 19,
+        "normalFrameSubmitMs": 35,
+        "camera": "player"
+      },
+      "open": {
+        "sha256": "b2a3817251f91c841aaef4a84f415833529be8c8a78212d311eb7ea01306386e",
+        "calls": 77,
+        "triangles": 316812,
+        "textures": 20,
+        "normalFrameSubmitMs": 11,
+        "camera": "detail"
+      },
+      "beds": {
+        "sha256": "9b1c9b09e0781abc344681329c57bcf5994a01dbaf911cadf3d0dd707ef279ae",
+        "calls": 937,
+        "triangles": 983626,
+        "textures": 24,
+        "normalFrameSubmitMs": 15.8,
+        "camera": "detail"
+      }
+    },
+    "roundtrips": [
+      {
+        "region": "windstars.base.network.creekwind",
+        "errorMm": 14.7705
+      },
+      {
+        "region": "windstars.base.network.creekwind",
+        "errorMm": 13.0593
+      }
+    ],
+    "onsiteMask": [
+      {
+        "layer": "undergrowth",
+        "key": "19,6",
+        "generated": 22,
+        "removed": 0,
+        "kept": 22,
+        "before": 1410,
+        "after": 1410
+      },
+      {
+        "layer": "undergrowth",
+        "key": "19,7",
+        "generated": 37,
+        "removed": 4,
+        "kept": 33,
+        "before": 1870,
+        "after": 1660
+      },
+      {
+        "layer": "meadow",
+        "key": "30,11",
+        "generated": 1516,
+        "removed": 223,
+        "kept": 1293,
+        "before": 20460,
+        "after": 17427
+      },
+      {
+        "layer": "meadow",
+        "key": "31,11",
+        "generated": 1487,
+        "removed": 144,
+        "kept": 1343,
+        "before": 20133,
+        "after": 18300
+      }
+    ],
+    "result": {
+      "stats": {
+        "steps": 387,
+        "motionSteps": 48,
+        "peakErrorM": 0.00001530534192083303,
+        "peakAngleRad": 1.0745380149674385e-7,
+        "climb": 0,
+        "air": 0,
+        "fly": 0,
+        "swim": 0,
+        "peakLateralM": 0.00822962322494547,
+        "contactMs": 50.09999999962747,
+        "peakContactMs": 1.800000000745058
+      },
+      "retired": 5,
+      "delta": 0,
+      "children": 0,
+      "after": {
+        "calls": 30,
+        "triangles": 235470,
+        "textures": 19,
+        "geometries": 777,
+        "fieldDraws": 0,
+        "fieldTriangles": 0,
+        "cpuSubmitMs": 8.099999999627471,
+        "levels": [],
+        "colliders": 774
+      }
+    }
+  }
+}

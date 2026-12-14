@@ -59,25 +59,85 @@ export function contactFit(model:Model,instance:Instance,height:(x:number,z:numb
 
 // Optional cache belongs to the mounted group. Independent clones share buffers.
 export type PacketCache=Map<string,T.Group>;
+// Share only verified image pixels; every material still receives its own
+// sampler and colour-space state until shareTextures verifies equivalence.
+// Ownership is local to a transient mount, never a process-wide Three cache.
+type Pool={active:boolean;images:Map<string,Promise<ImageBitmap>>;
+  refs:Map<string,string>;decoded:Set<ImageBitmap>;requests:number};
+const pools=new WeakMap<PacketCache,Pool>();
+export function createFieldCache(shared:boolean):PacketCache{
+  const cache:PacketCache=new Map();
+  if(shared&&typeof createImageBitmap==="function"&&!T.Cache.enabled){
+    pools.set(cache,{active:true,images:new Map(),refs:new Map(),decoded:new Set(),requests:0});
+  }
+  return cache;
+}
+
+const atlasPath=/^\.\.\/textures\/([0-9a-f]{64})\.png$/;
+class FieldBitmapLoader extends T.ImageBitmapLoader {
+  constructor(manager:T.LoadingManager,private pool:Pool,private checkUri:(path:string)=>string){
+    super(manager);
+  }
+  override load(url:string,onLoad?:(bitmap:ImageBitmap)=>void,progress?:(e:ProgressEvent)=>void,
+      onError?:(err:unknown)=>void){
+    const key=this.checkUri(url),pool=this.pool;
+    check(pool.active,"released image pool");
+    pool.requests++;
+    let image=pool.images.get(key);
+    if(!image){
+      image=new Promise<ImageBitmap>((resolve,reject)=>{
+        super.load(url,bitmap=>{
+          if(!pool.active){bitmap.close();reject(Error("released image pool"));return;}
+          pool.decoded.add(bitmap);resolve(bitmap);
+        },progress,reject);
+      });
+      pool.images.set(key,image);
+    }
+    image.then(onLoad,onError);
+  }
+}
+
+export function fieldDecodeStats(cache:PacketCache){
+  const p=pools.get(cache);
+  return p?{requests:p.requests,images:p.decoded.size}:null;
+}
+
 export async function readLayer(lod:Model["lods"]["lod0"],files:Record<string,Uint8Array>,cache?:PacketCache){
   check(import.meta.env.DEV,"candidate data only");
   for(const key of [lod.sha256,...lod.textures]) {
     check(/^[a-f0-9]{64}$/.test(key) && files[key] && await hash(files[key])===key,"asset or texture hash");
   }
+  const pool=cache&&pools.get(cache), fingerprint=JSON.stringify([...lod.textures].sort());
   const cached=cache?.get(lod.sha256);
-  if(cached)return cached.clone();
-  const resources=new Resources(), urls=new Map<string,string>();
-  resources.manager.setURLModifier(uri=>{
-    const parts=/^\.\.\/textures\/([0-9a-f]{64})\.png$/.exec(uri);
+  if(cached){
+    check(!pool||pool.refs.get(lod.sha256)===fingerprint,"cache texture closure");
+    return cached.clone();
+  }
+  const resources=new Resources(),urls=new Map<string,string>(),used=new Set<string>();
+  const checkUri=(uri:string)=>{
+    const parts=atlasPath.exec(uri);
     check(parts&&lod.textures.includes(parts[1]),"unlisted texture");
-    const key=parts[1];
+    used.add(parts[1]);
+    return parts[1];
+  };
+  if(pool)resources.manager.addHandler(atlasPath,new FieldBitmapLoader(resources.manager,pool,checkUri));
+  resources.manager.setURLModifier(uri=>{
+    const key=checkUri(uri);
     if(!urls.has(key))urls.set(key,URL.createObjectURL(new Blob([new Uint8Array(files[key])],{type:"image/png"})));
     return urls.get(key)!;
   });
   const parse=async(key:string)=>(await resources.gltf.parseAsync(new Uint8Array(files[key]).buffer,"")).scene;
   const root=await parse(lod.sha256)
     .finally(()=>urls.forEach(url=>URL.revokeObjectURL(url)));
-  check(urls.size===lod.textures.length,"texture closure");
+  check(used.size===lod.textures.length,"texture closure");
+  if(pool){
+    // The glTF parser can absorb texture errors. Never accept a silent fallback.
+    check(pool.active&&pools.get(cache!)===pool,"released image pool");
+    for(const key of used){
+      const pending=pool.images.get(key);check(pending,"image decoder bypass");await pending;
+    }
+    pool.refs.set(lod.sha256,fingerprint);
+  }
   cache?.set(lod.sha256,root);
   return cache?root.clone():root;
 }
@@ -247,4 +307,8 @@ export function releasePacketCache(cache:PacketCache){
     }
   });
   maps.forEach(t=>t.dispose());cache.clear();
+  const pool=pools.get(cache);
+  if(pool){
+    pool.active=false;pool.decoded.forEach(bitmap=>bitmap.close());pools.delete(cache);
+  }
 }
