@@ -1,6 +1,7 @@
 import * as T from "three";
 import type {Physics} from "../physics";
 import {offsetAt,walkingBand,isWestRaisedHeaderRecord,type Fitting,type Study} from "./geology";
+import {westStraightSeat} from "./straight-roof-seat";
 import {cellAt} from "./cells";
 
 type XYZ=[number,number,number];
@@ -124,10 +125,11 @@ export function mountMinersLoopShoring(scene:T.Scene,shell:T.Mesh,phys:Physics,p
    let maxDelta=0,minDepth=Infinity,maxDepth=0,maxFit=0;
    const measure=(a:number,u:number)=>{
     const q=hit(point(u+headerOffset,a,3.54),wheelup,2.9,n=>n.y<-.25,"collar-roof");
-    const d=q.at[1]-base-crown;
+    need(Math.abs(q.at[1]-westStraightSeat.y)<.007,"straight-seat-not-planar");
+    const d=westStraightSeat.y-base-crown;
     need(d>.32&&d<2.65,"collar-envelope");
     maxDelta=Math.max(maxDelta,q.delta);minDepth=Math.min(minDepth,d);maxDepth=Math.max(maxDepth,d);
-    return q.at;
+    return [q.at[0],westStraightSeat.y,q.at[2]] as XYZ;
    };
    for(let i=0;i<=count;i++){
     const a=-az+2*az*i/count;
