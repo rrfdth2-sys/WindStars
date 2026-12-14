@@ -2,6 +2,9 @@
 
 ## 最新跨会话交接 · 2026-12-13（优先于下文历史）
 
+### P3 连续坡面双层隔离实走通过 · 2026-12-14（UTC+8）
+[e8ab209 完整宿主回执](https://github.com/rrfdth2-sys/WindStars/blob/e8ab20942629ed9e743fd44972f8f552715109ce/checks/mountain-volume-lab/continuous-shell-host-af09f21.json) 为精确 af09f21：TypeScript 与纯几何用例通过，二层约 16% 连续坡、272 三角面、邻接无新台阶，真实胶囊两路通过，旧档标记不变。这一狭窄平面样板不能代替正式地图楼层和实际矿轨交汇。已接续 P3 将连续平面接入受限的开发数据入口，P4 并行检查实际 M01/M02 是否能用此窄合同而不降低隔岩、坡度和落脚误差门槛。仍未开工或发布。
+
 ### 坡地护边真实承托负控通过 · 2026-12-14（UTC+8）
 P2 [9b81296 实坡回执摘要](https://github.com/rrfdth2-sys/WindStars/blob/9b81296b23ebe5a32a7f0d8639e2578570acc607/checks/e10b/bridging/grounded-fit-support-proof-eda1f54-summary.json) 与同提交 `.json.gz` 原始数据：源码 eda1f54，真实室外试片（−8,120.25），14/14、2224 步，实际自然地面起落，零离地/攀爬。正例真实支撑和构件支撑同时有；负例十线各 20 点结构断开，上端五线全缺实际支撑，下端五线土坡继续承托、未假装跌落。原 JSON SHA-256 d22545407983f8a14f2137723c88acd2d1ba3570906f4fdbe1b26d937c6d45cc。仅验证一个受控实坡场景，不批准正式素材或部署。顺接只读导出样板验收元数据/拒绝变更；P3 连续坡面宿主仍在复验，P4 正式接驳继续 HOLD。
 
