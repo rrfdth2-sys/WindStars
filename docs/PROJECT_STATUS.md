@@ -2,6 +2,10 @@
 
 ## 最新跨会话交接 · 2026-12-13（优先于下文历史）
 
+### E10-B 山地结构候选：Castle 与 Bridging 技术入库 · 2026-12-14（UTC+8）
+Castle 原包许可证与哈希已核；[独立 M31 5852c71](https://github.com/rrfdth2-sys/WindStars/blob/5852c71212ce1f4f36a9f6dfdb8125ee955e9a87/docs/E10B_M31_CASTLE_COMPLETION.md) 76/76 技术入库，分 11+65；重导零写入。直桥在正确方向贴缝时有支撑，横向余量仅 0.20 m，20 mm 接缝已有支撑缺口；拱门和窄原尺石阶挡角色胶囊，两种岩石实景外观不合自然坡面。Bridging 已核原发布页与 ZIP 字节相同；[独立分支 19b48e6](https://github.com/rrfdth2-sys/WindStars/blob/19b48e68128bb20bddab4640831a1856115f6ef4/docs/E10B_BRIDGING_STRUCTURAL_INTAKE.md) 五件拆分、UV/PBR 适配、E10-B 初次入库 5/5，重复导入 0 写入。五件实景隔离碰撞检查，木阶带两端临时实体平台实走上下 51/50 步；石桥碰撞对位有 26 处超差，木桥中心有开孔。先以木阶做独立接缝/临边/山坡落地测试，修复或更换桥件再做桥墩及接缝试验。正式准入仍为 83；两分支未合并，不进正式地图、核心或 B22。
+
+
 ### B22 矿厅岩顶真支护，已私发 · 2026-12-14（UTC+8）
 折光大矿厅右侧顶梁通过三块按岩形拟合的垫木撑住洞顶、两根粗柱落石基；左侧装卸台不改。锁定 [409a05e 运行时](https://github.com/rrfdth2-sys/WindStars/commit/409a05ed1d5295533b821219c5df2109cbb62515) 和 [4b636ce 侧飞/验收记录](https://github.com/rrfdth2-sys/WindStars/commit/4b636ce108f1f8f1c4d8f3f10880e16dfe660dc3)。全新两路试走 3,723/9,156 步；梁下净开口 3.895 m，新增一个固定网格碰撞，飞行可撞梁并退离，保留旧落脚、地面向导、水域和 B19 触感。B19→B22 独立热更新与两次冷读在同一 Android 资产 origin 的 Chromium 重演通过，原档/通过路线/内容配置保留；非 Android 安装或真机测试。B22 13,528,520 B，正式包名 art.windstars.realm.release、vc22、同 B19 发布证书，SHA-256 `16186e9efc4a49c3e3473a98976c500ae94ba75df8c42044c4b5c08ac2b97809`；B20/21 不外发，下一版本至少 23。未合并主线；旧档迁移仅在已有 B19 正式线可按相同身份覆盖。
 G07 最终录像证据 [12 秒游戏加速预览回执](https://github.com/rrfdth2-sys/WindStars/blob/a6e7134eca872bd8e357a9abcea0a4e16df8a13b/checks/mountain-volume-lab/timelapse-receipt.json)，成片已私发。未施工正式山体。
