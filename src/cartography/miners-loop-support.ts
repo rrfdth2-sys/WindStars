@@ -78,14 +78,25 @@ export function mountMinersLoopShoring(scene:T.Scene,shell:T.Mesh,phys:Physics,p
      // two bound faces may seat in a surveyed inward rock shoulder.
      const shoulder=f.along==="z"&&side===1&&h>=2.29&&h<=2.30;
      return [-w,w].flatMap((s,i)=>{
+      const ledge=density&&h>=2.29&&h<=2.30;
       const a=point(s,side*(lip-.14),Math.max(.14,h)),
-       q=hit(a,wallDir,1.35,n=>shoulder
-        ?n.dot(wallDir)>.59&&n.y>=0&&n.y<.82
+       q=hit(a,wallDir,1.35,n=>ledge?n.y>=.74
+        :shoulder?n.dot(wallDir)>.59&&n.y>=0&&n.y<.82
         :Math.abs(n.dot(wallDir))>.55&&Math.abs(n.y)<.46,
-        shoulder?"upper-rock-shoulder":"wall-cheek");
+        ledge?"ledge-locate":shoulder?"upper-rock-shoulder":"wall-cheek");
       need(q.distance>.25&&q.distance<1.15,"wall-footprint");
+      if(ledge){
+       // A different joint type, not an exception to the vertical cheek
+       // gate. Verify compressive seating by dropping independently onto
+       // the upward-facing rock before shaping this short corbel.
+       const [x,y,z]=q.at;
+       const seat=hit([x,y+.22,z],wheelup.clone().negate(),.39,n=>n.y>=.74,"ledge-vertical-seat");
+       need(Math.abs(seat.at[1]-y)<.014,"ledge-horizontal-vertical-agreement");
+       wall.push(seat.at);
+      }
       wall.push(q.at);
-      const front=V(q.at).addScaledVector(wallDir,-exposed),back=V(q.at).addScaledVector(wallDir,embed);
+      const reveal=density&&!ledge?0:exposed;
+      const front=V(q.at).addScaledVector(wallDir,-reveal),back=V(q.at).addScaledVector(wallDir,embed);
       front.y=back.y=base+h;
       return (i===0?[front,back]:[back,front]).map(p=>p.toArray() as XYZ);
      });
