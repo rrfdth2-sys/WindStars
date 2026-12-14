@@ -32,7 +32,10 @@ export function createLeverGate({stationS,stationWindow,stations=[stationS],sett
  function step(readback){
   const {tick,s,velocityMps,emergency=false,obstruction=false,actual,grant}=readback??{};
   const reply=(permit=false,brake="service")=>({permit,brake,fault,motorDirection:permit?active.direction:0,
-    target:target(active),active:{...active},pending:!same(active,requested),settledTicks:stopped,detentTicks:seated});
+    target:target(active),active:{...active},pending:!same(active,requested),settledTicks:stopped,detentTicks:seated,
+    handshake:!fault&&armed&&stopped>=settleTicks&&same(active,requested)&&detented(actual,active)
+       ?{observedTick:tick,direction:active.direction,turnout:active.turnout,s,velocityMps,
+         settledTicks:stopped,detentTicks:seated,actual:{...actual}}:null});
   if(emergency===true||obstruction===true)fault??=obstruction?"OBSTRUCTION":"EMERGENCY";
   if(!Number.isSafeInteger(tick)||tick!==last+1||!finite(s)||!finite(velocityMps)||
     typeof emergency!=="boolean"||typeof obstruction!=="boolean"||!reading(actual))fault??="INVALID_MEASURED_STATE";
