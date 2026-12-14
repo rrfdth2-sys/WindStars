@@ -106,3 +106,20 @@ npm run --silent forge -- rural-stage "$V01G_ZIP" studio/examples/rural-growth.j
 python3 -I -B tests/v01g-growth.py "$V01G_ZIP" "$E10/tools" "$NORMALIZED/index.json"
 python3 -I -B tests/forge-rural.py "$V01G_ZIP"
 ```
+
+## G.6a · 两层草花局部遮让（DEV，B / F 共用）
+
+实际照片可见原草花穿过菜畦；不能直接禁用整片生态。沿用 `src/nature.ts` 的 10 m 草簇和 `src/eco.ts` 的 16 m 林下层，新增 `src/scatter-trial.ts` 局部遮让。只在 DEV 且已创建场景的散播层时可注册：
+
+```ts
+import {reserveMeadow} from "./nature";
+const patch = reserveMeadow(scene, {
+  bounds: [minX,minZ,maxX,maxZ], // 世界米
+  contains(x,z,y) { return insideFootprint(x,z,y); } // 纯函数，不改状态
+});
+const stats = patch.inspect(); // 相交驻留块；多个遮让统计并集，勿相加重复计数
+patch.release(); // 幂等，只撤当前遮让
+```
+
+保留原始掷骰次序，按完整簇删顶点、索引，并从原始绘制前缀扣减，而不是额外唤醒其他远处植物。不改地形、碰撞、旧世界永久占地、存档或资源注册。装卸只重建相交驻留块，不用作每帧接口。
+[隔离构建](../checks/v01g/garden-prod.json)：B05 `9f09af27d1541dacc1f8ee4cb83d5e58b036686a` 与其只叠加上述 3 个源码的副本，在相同 B24 公共模型、依赖下分别用 `vite build --base=./ --outDir .studio-build/g6-before` 和 `... g6-after`；再执行 `node "$G/tests/v01g-scatter-build.mjs" .studio-build/g6-before .studio-build/g6-after`。两个目录 16/16 文件逐一同哈希；非 APK 验收。真实宿主量测随下节单独记录。

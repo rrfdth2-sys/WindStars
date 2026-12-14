@@ -1,3 +1,5 @@
+import {trialScatter} from "./scatter-trial";
+export {reserveMeadow,type MeadowMask} from "./scatter-trial";
 import { reserved } from "./land";
 import * as T from "three";
 import { height, path, cos, sin, hypot, clamp, PI } from "./land";
@@ -23,6 +25,7 @@ gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);}`,
 varying vec3 v;uniform float day;void main(){gl_FragColor=vec4(v*mix(vec3(.21,.29,.55),vec3(1.),day),1.);}`,
   });
   const tiles = new Map<string, T.Mesh>();
+  const trial=import.meta.env.DEV?trialScatter(scene,"meadow",10,tiles,tile):undefined;
   function tile(a: number, b: number) {
     let seed = (a * 51421 + b * 7331) ^ 431;
     const rand = () =>
@@ -30,6 +33,7 @@ varying vec3 v;uniform float day;void main(){gl_FragColor=vec4(v*mix(vec3(.21,.2
     const pos: number[] = [],
       cols: number[] = [],
       sway: number[] = [];
+    const groups=import.meta.env.DEV?trial!.capture(a,b,pos,cols,sway):undefined;
     function point(
       x: number,
       y: number,
@@ -55,6 +59,7 @@ varying vec3 v;uniform float day;void main(){gl_FragColor=vec4(v*mix(vec3(.21,.2
         p < 1.12 + rand() * 0.49
       )
         continue;
+      if(import.meta.env.DEV)groups?.root(x,z,y);
       let size = 0.164 + rand() * 0.255,
         bright = rand() * 0.32;
       for (let j = 0; j < 4; j++) {
@@ -101,6 +106,7 @@ varying vec3 v;uniform float day;void main(){gl_FragColor=vec4(v*mix(vec3(.21,.2
       }
     }
     let g = new T.BufferGeometry();
+    if(import.meta.env.DEV)groups?.finish(g);
     for (let [key, arr, n] of [
       ["position", pos, 3],
       ["tint", cols, 3],
@@ -125,11 +131,12 @@ varying vec3 v;uniform float day;void main(){gl_FragColor=vec4(v*mix(vec3(.21,.2
         g.setDrawRange(
           0,
           Math.floor(
-            (g.attributes.position.count / 3) *
+            ((import.meta.env.DEV?trial!.count(g):g.attributes.position.count) / 3) *
               (q === 0 ? 0.54 : 1) *
               clamp(1.6 - hypot(i, j) * 0.48, 0.22),
           ) * 3,
         );
+        if(import.meta.env.DEV)trial!.adjust(g);
       }
     for (let [k, m] of tiles)
       if (!keys.has(k)) {
