@@ -1,0 +1,74 @@
+{
+  "schema": "windstars.forge.rail-review.v1",
+  "status": "HOLD",
+  "scope": "C4_STRAIGHT_LAB_ONLY",
+  "geometry": "STATIC_CROSS_CHECK_ONLY",
+  "labMassKg": 280,
+  "cartId": "p-proxy-cart",
+  "source": {
+    "host": "c86248181a9e5606a70abc773c248510cc7d8dd09fe6c55a0fc7f098693e9203",
+    "graphSHA256": "469f8def7d515b5268eda445f1121953561324ba49f1f05167831a27a75cdcfc",
+    "surveySHA256": "a1c11f3b8100e150d44507194d58a52c85d626ffd7ec81483e21cb079cdca3e9"
+  },
+  "route": {
+    "key": {
+      "frame": "windstars.lab.xyz-m-y-up-north-minus-z",
+      "networkId": "m01p-flat-proxy-roundtrip-lab",
+      "revision": 1,
+      "edgeId": "m01p-flat-proxy"
+    },
+    "from": "test-shoe-head",
+    "to": "test-shoe-tail",
+    "points": [
+      {
+        "x": -32,
+        "y": 142.18,
+        "z": 31
+      },
+      {
+        "x": -4,
+        "y": 142.18,
+        "z": 31
+      }
+    ],
+    "lengthM": 28,
+    "stations": [
+      {
+        "id": "p-dispatch-marker",
+        "s": 2.55
+      },
+      {
+        "id": "p-approach-marker",
+        "s": 7.5
+      }
+    ],
+    "home": {
+      "id": "p-home",
+      "edgeId": "m01p-flat-proxy",
+      "s": 2.55,
+      "facing": 1
+    },
+    "hardEndsM": [
+      2.5,
+      7.55
+    ]
+  },
+  "seats": {
+    "pitchM": 1.0600013732910156,
+    "innerGaugeM": 1.0000013746321201,
+    "railSeatCount": 90,
+    "bedSeatCount": 45,
+    "maxGapM": 0.0000036619603633880615,
+    "maxEmbedM": 0.0020107440650463104
+  },
+  "publishable": false,
+  "movementAuthority": false,
+  "missing": [
+    "TERRAIN_AND_LAYER_OWNERSHIP",
+    "FULL_STEEL_SUPPORT",
+    "ROUTE_PHYSICS_ACCEPTANCE",
+    "LIVE_A_AND_M2_AUTHORITY"
+  ],
+  "productionMapRoutes": [],
+  "android": "NOT RUN"
+}

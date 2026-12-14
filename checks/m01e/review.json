@@ -1,0 +1,80 @@
+{
+  "scope": "M01E Forge pinned review • no runtime injection",
+  "surveySHA256": "a1c11f3b8100e150d44507194d58a52c85d626ffd7ec81483e21cb079cdca3e9",
+  "status": "HOLD",
+  "cli": {
+    "entry": "npm run -s forge -- rail-review",
+    "reviewedWithHold": 1,
+    "rejected": 3
+  },
+  "mutantsRejected": [
+    "absent geometry",
+    "injected approval",
+    "injected authority",
+    "unverified fixture",
+    "foreign coordinate frame",
+    "stale cart",
+    "foreign graph",
+    "reused edge",
+    "foreign station",
+    "foreign anchor",
+    "revision drift",
+    "reversed edge",
+    "coincident layer",
+    "zero length",
+    "station drift",
+    "turnout hidden as flat",
+    "weight mismatch",
+    "end gap",
+    "missing stock",
+    "doubled stock",
+    "reversed stocks",
+    "injected slab",
+    "wrong section",
+    "750 mm",
+    "no bed",
+    "missing tie",
+    "duplicated tie",
+    "lifted tie",
+    "suspended stock",
+    "missing ordinate",
+    "corrupt sleeper",
+    "cutoff bypass",
+    "cutoff inverted"
+  ],
+  "foreignKeysRejected": 7,
+  "invalidPositionsRejected": 9,
+  "projectionRejects": 2,
+  "projectSchemaRejects": 2,
+  "c4Replay": {
+    "traceSHA256": "30244ec25cb970281900c4f8d27fc1a905bdb0f1aea69ab6b6133f9c3f898051",
+    "samples": 739,
+    "nPins": 374,
+    "minNs": 11.871027112007141,
+    "maxAxisErrorM": 0
+  },
+  "sampledHostStepMsNotFrameTime": {
+    "median": 0.2999999988824129,
+    "p95": 0.599999999627471,
+    "max": 23.600000001490116
+  },
+  "defaults": {
+    "baseline": {
+      "project": "7ed321b72ca9bd70b835e4fa82dec6141d57aee6ccab5b7cf9c8a0dbf17ce7bf",
+      "districts": "928ce5750be753d9886bc13ffe125608511c950004550ea55b5514970ea1b080"
+    },
+    "bridge": {
+      "project": "6225781bb30b28f0f817f4308ca43c467960edaa95593b073bffee0019bacf8a",
+      "districts": "47f1c86bd5605bd794e6134624a39ff098246f1a4c58fb667ef2e914a176e75b"
+    }
+  },
+  "chartTest": {
+    "frames": 3,
+    "checks": 2229,
+    "maxRoundTripM": 1.4210854715202004e-14
+  },
+  "realAtlasRendering": "NOT RUN",
+  "wholeLineAcceptance": "NOT RUN",
+  "turnout": "HOLD",
+  "android": "NOT RUN"
+}

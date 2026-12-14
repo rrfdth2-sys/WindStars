@@ -11,6 +11,7 @@ export const digest = (x) =>
 const output = (file, data) => writeFileSync(file, fmt(data), { flag: "wx" });
 const help = `npm run forge -- <command>
   inspect                           current immutable base survey
+  rail-review survey.json           C4 straight, read-only, never a route grant
   cave                                     show reusable cave presets\n  cave base-project.json study.json output.json  append isolated cave overlay\n  water [water-plan.json|project.json]   S4 survey; editor preview only
   assets [query.json]               Chinese / structured asset filter
   select query.json                 deterministic approved selection
@@ -37,6 +38,18 @@ export async function run([command, ...args]) {
     args.includes("--help")
   ) {
     console.log(help);
+    return;
+  }
+  if (command === "rail-review") {
+    try {
+      if (args.length !== 1) throw Error("rail-review needs exactly one survey.json");
+      const { compileRailReview } = await loadForge("/studio/forge/rail-review.ts");
+      print((await compileRailReview(read(args[0]))).record);
+    } catch (error) {
+      print({ status: "HOLD", geometry: "REJECTED", publishable: false,
+        movementAuthority: false, productionMapRoutes: [], reason: error.message });
+      process.exitCode = 2;
+    }
     return;
   }
   const argLimit = { water: 1, generate: 2, trial: 3, build: 2, export: 3, pack: 2 };
