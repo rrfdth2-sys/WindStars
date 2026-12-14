@@ -197,11 +197,7 @@ export async function traceMap(page, plots, shot) {
     { polling: 40, timeout: 8000 },
   );
   await cdp.detach();
-  // Chromium mobile may swallow click when the next tap overlaps the
-  // post-swipe fling. Observe the actual end event and double-tap window.
-  await page.waitForFunction(
-    () => performance.now() - window.v01Chart.touch.at(-1)[0] > 620,
-  );
+  // No post-pan delay. A real pointer release should trigger exactly once.
   for (let i = 0; i < 4; i++) await tapDraw("#chartIn", false);
   const zoom = await read();
   await shot("map-detail");

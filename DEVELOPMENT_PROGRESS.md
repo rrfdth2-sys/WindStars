@@ -487,3 +487,6 @@ or an Android benchmark. Old-map B24 geometry and storage untouched.
 ### V01-F04d：两户、试验菜地、桥与旧图区连走
 - 回退 F04c da49033。只取 B07 檐口修整，沿用 G6b 私有小田。Chromium + 宿主 Rapier 一次 15,072 tick / 545.77 m，旧区过界进两屋、触控开关和占位拒绝、菜地闭门阻挡及穿行、跨桥折返至旧区。另做两室冷启退出。三视图对实物，未画空地块。
 - 实测和 15 项回执负例见 docs/V01_F_SETTLEMENT.md、checks/v01-f/lots/settlement.json。保留快划后立即点按、任意门阶存档、岸线美术、整村与 Android 等门禁。无正式地图或签发变更。
+
+### V01-F04e：地表地图划动后短触
+- 旧版 12 次漏 3 次，实际按下/松开而无 click。DEV 有效松开响应并去重，两轮 24/24 画面投影正确，另测 7 类输入及 10 步边界序列。撤掉 F04d 路线测试的等待。默认产物 20/20 SHA 不变，安卓真机 NOT RUN。回退 988a919。

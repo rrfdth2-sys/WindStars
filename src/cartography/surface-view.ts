@@ -30,6 +30,8 @@ export function surfaceView(
     b.setAttribute("aria-label", label);
     b.style.minWidth = "44px";
     b.onclick = action;
+    if (import.meta.env.DEV && typeof PointerEvent !== "undefined")
+      touchControl(b, action);
     buttons?.append(b);
     return b;
   };
@@ -144,4 +146,43 @@ export function surfaceScale(c: CanvasRenderingContext2D, zoom: number) {
   c.strokeText(metres + " m", size / 2, -6);
   c.fillText(metres + " m", size / 2, -6);
   c.restore();
+}
+
+// Chromium can deliver both trusted pointer events but suppress click after a
+// map drag. Activate at a verified touch release, never on press. Retain native
+// keyboard, accessibility and mouse activation; don't count a second click.
+function touchControl(button: HTMLButtonElement, activate: () => void) {
+  let press: PointerEvent | undefined;
+  const valid = (e: PointerEvent) =>
+    press?.pointerId === e.pointerId &&
+    Math.hypot(e.clientX - press.clientX, e.clientY - press.clientY) < 8 &&
+    !button.disabled &&
+    button.isConnected &&
+    button.contains(document.elementFromPoint(e.clientX, e.clientY));
+  button.onpointerdown = (e) => {
+    press =
+      e.pointerType === "touch" && e.isPrimary && e.button === 0
+        ? e
+        : undefined;
+  };
+  button.onpointermove = (e) => {
+    if (press?.pointerId === e.pointerId && !valid(e)) press = undefined;
+  };
+  button.onpointercancel = button.onlostpointercapture = (e) => {
+    if (press?.pointerId === e.pointerId) press = undefined;
+  };
+  button.onpointerup = (e) => {
+    if (press?.pointerId !== e.pointerId) return;
+    const accept = valid(e);
+    press = undefined;
+    if (accept) activate();
+  };
+  button.onclick = (e) => {
+    // Some WebViews still report the compatibility click as MouseEvent.
+    const touch =
+      ("pointerType" in e && e.pointerType === "touch") ||
+      (e as MouseEvent & { sourceCapabilities?: { firesTouchEvents: boolean } })
+        .sourceCapabilities?.firesTouchEvents;
+    if (!touch || e.detail === 0) activate();
+  };
 }
