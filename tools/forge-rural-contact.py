@@ -1,15 +1,103 @@
 """Small, opt-in contact corrections on top of pinned V01-G builders. No new generator."""
 from windstars_rural.generators import ASSET_BUILDER_REGISTRY as registry
-from windstars_rural.mesh_ops import add_box, add_cylinder
+from windstars_rural.mesh_ops import MeshCollector, add_box, add_cylinder, add_oriented_box
+import math
+import numpy as np
 
 # Version only changed families. Existing plots, crops and décor retain their cache.
 VARIANTS = {"fence_gate": "gate-pivot.1", "cupboard": "front-clear.2",
-            "sluice_gate": "sluice-travel.1", "irrigation_trough": "open-section.1"}
+            "sluice_gate": "sluice-travel.1", "irrigation_trough": "open-section.1",
+            "stone_well": "windlass-tangent.1"}
 
 
 def require(ok, why):
     if not ok:
         raise ValueError(why)
+
+
+def well_contact(builder, mc, boxes, lod, nodes, solid):
+    """Adapt the actual upstream windlass; open a dry shaft; separate rope and pail.
+    A variant with no aquifer binding is deliberately not a source of water.
+    """
+    (name, wind, pivot, motion), = nodes
+    require(name == "well_windlass" and tuple(pivot) == (0.,1.33,0.),"windlass datum")
+    w, h, L = builder.W, builder.H, builder.L
+    r, curb = boxes[0][1][:2]
+    post_x = .5*(boxes[2][0][0]+boxes[2][1][0])
+    require(.54 <= r <= .77 and h >= 1.95 and max(w,L) <= min(w,L)*1.2, "well seat range")
+    require(abs(post_x-r*.88)<1e-6 and abs(curb-.78)<1e-6, "well shed geometry drift")
+    axle = pivot[1]
+    interior = r*.74
+    require(post_x-.05 >= interior and post_x+.05 <= r, "post off curb")
+    wood, stone, iron = builder.wood_mat, "stone_masonry", "dark_iron"
+    # The original opaque, filled stone cylinder covers its own recessed water.
+    # Four real contiguous curb solids leave the bore open. No artificial water.
+    del mc.buckets["stone_masonry"], mc.buckets["water_clear"]
+    del mc.buckets[wood]
+    boxes.clear()
+    solid((-r,0.,-r), (r,curb,-interior), "rim-n", stone)
+    solid((-r,0.,interior), (r,curb,r), "rim-s", stone)
+    for sign, side in ((-1,"l"),(1,"r")):
+        x = sign*post_x
+        a, b = sorted((sign*r,sign*interior))
+        solid((a,0.,-interior), (b,curb,interior), "rim-"+side, stone)
+        # Upstream Ø70 mm axle, seated along a timber saddle with upper clearance.
+        solid((x-.05,curb,-.065), (x+.05,axle-.035,.065), "pier-"+side, wood)
+        solid((x-.05,axle+.037,-.065), (x+.05,h,.065), "stem-"+side, wood)
+        for edge,z0,z1 in (("n",-.065,-.037), ("s",.037,.065)):
+            solid((x-.05,axle-.035,z0), (x+.05,axle+.037,z1), "bearing-"+side+edge,iron)
+    solid((-r,h,-.06), (r,h+.12,.06), "ridge", wood)
+    # Correct the inward V, hold the underside at the outer edges of the ridge.
+    pitch, reach = .48, .26
+    roof_y = h+.12+.04/math.cos(pitch)-(reach-.06)*math.tan(pitch)
+    for side in (-1,1):
+        add_oriented_box(mc,(0.,roof_y,side*reach),(w*.95,.08,.52/math.cos(pitch)),
+                         (side*pitch,0.,0.),wood)
+    # Original shaft was short of the crank at small diameters. Extend the
+    # actual axial vertices only. Keep upstream handle, pivot and bearing span.
+    iron_mesh = wind.buckets[iron]
+    require(len(iron_mesh.positions)==2, "axle topology")
+    shaft = iron_mesh.positions[0]
+    shaft[:,0] *= (post_x+.12)/float(shaft[:,0].max())
+    timber = wind.buckets["wood_timber"]
+    require(len(timber.positions)==3 and len(timber.indices[-1])==96, "bucket topology")
+    # Preserve the provider's drum. Clear the support backs by 8 mm each.
+    drum = timber.positions[0]
+    drum[:,0] *= (post_x-.058)/float(drum[:,0].max())
+    # Preserve the sides and true bottom of the upstream eight-sided pail,
+    # but remove its sealed top, add a matching interior and a load-bearing bail.
+    pts, ns, uv, idx = [getattr(timber,k).pop() for k in ("positions","normals","uvs","indices")]
+    timber.vert_count -= len(pts)
+    idx = idx.reshape(-1,3)-timber.vert_count
+    require(len(pts)==50 and np.allclose(pts[32],(0.,-.36,0.)), "bucket cap")
+    pts[:,1] += .25  # side y = [-.35, -.11] from the eye
+    pail = MeshCollector()
+    outer = np.concatenate([idx[:16],idx[24:]])
+    pail.add_raw("wood_timber",pts,ns,uv,outer.reshape(-1))
+    inner = pts*np.array([.90,1.,.90])
+    inner[inner[:,1]<-.25,1] += .012
+    pail.add_raw("wood_timber",inner,-ns,uv,outer[:,::-1].reshape(-1))
+    for j in range(8):
+        i = j*4+2
+        ring = np.array([pts[i],pts[i+1],inner[i+1],inner[i]])
+        pail.add_raw("wood_timber",ring,np.tile([0.,1.,0.],(4,1)),ring[:,(0,2)],
+                     np.array([0,1,2,0,2,3]))
+    for x in (-.134,.134):
+        add_box(pail,(x-.008,-.132,-.009),(x+.008,-.005,.009),iron)
+    add_box(pail,(-.142,-.014,-.009),(.142,0.,.009),iron)
+    # Centreline just outside the original drum. A narrow winding band
+    # removes any gap between a polygonal drum and the moving tangent rope.
+    tangent, rope_radius = .106,.008
+    add_cylinder(wind,(0.,0.,0.),.102,.042,"x",20,"bamboo_weave")
+    rope = MeshCollector()
+    drop, travel = .61,.30
+    add_cylinder(rope,(0.,-drop/2,0.),rope_radius,drop,"y",8 if lod==0 else 5,"bamboo_weave")
+    motion.update(drop_m=drop,stroke_m=travel,tangent_m=tangent,rope_radius_m=rope_radius)
+    builder.anchors.mechanical_pivots[0].metadata.update(
+        drop_m=drop,stroke_m=travel,tangent_m=tangent,rope_radius_m=rope_radius,bore_half_m=interior,
+        post_x_m=post_x)
+    nodes += [("well_rope",rope,(0.,axle,tangent),{"length_axis":[0.,-1.,0.]}),
+              ("well_bucket",pail,(0.,axle-drop,tangent),{"travel_axis":[0.,1.,0.]})]
 
 
 class Contact:
@@ -24,6 +112,8 @@ class Contact:
                 add_box(mc, lo, hi, material)
             self._add_col(boxes, lo, hi, key)
 
+        if kind == "stone_well":
+            return well_contact(self,mc,boxes,lod,sub_nodes,solid)
         if kind == "irrigation_trough":
             require(self.W >= .28 and self.L >= .68 and h >= .14, "trough has no usable channel")
             # S4 owns water; remove the sealed decorative strip. Extract exact floor,

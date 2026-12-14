@@ -201,6 +201,8 @@ await withBrowser(async(page,context,url,browser)=>{
       "host location roundtrip");
     report.contact.push(s);
   }
+  const {testWell}=await import("./v01g-windlass.mjs");
+  await testWell({page,report,payload,cache,sha,recipe,step,draw,orientation});
   assert.equal(await page.evaluate(()=>localStorage.getItem("windstars.save.2")),"v01g-isolation-guard");
 });
 console.log(JSON.stringify(report,null,2));

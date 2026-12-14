@@ -9,19 +9,20 @@ import type { Interaction } from "../../src/world/world";
 
 type XYZ = [number, number, number];
 type Box = { min:XYZ; max:XYZ; tag:string };
-type Model = {
+export type Model = {
   id:string; approved:boolean; adaptation:string;
   local:{ asset_type:string; collision_boxes:Box[];
     mechanical_pivots:{pos:XYZ;axis:XYZ;metadata:Record<string,number>}[];
     interaction_anchors:{pos:XYZ;id:string;radius:number}[] };
   lods:Record<"lod0"|"col",{sha256:string;textures:string[]}>;
 };
-type Instance = {instanceId:string; modelId:string; position:XYZ; yawDeg:number};
+export type Instance = {instanceId:string; modelId:string; position:XYZ; yawDeg:number};
 type Body = {centre:T.Vector3; size:T.Vector3; rotation:T.Quaternion};
 const vec = (p:XYZ)=>new T.Vector3(...p);
 const up = new T.Vector3(0,1,0);
 const ZERO = new T.Quaternion();
 const rules:Record<string,[string,string,number,number]> = {
+  stone_well:["windlass-tangent.1","",13,0],
   fence_gate:["gate-pivot.1","gate_leaf",2,6],
   cupboard:["front-clear.2","cupboard_door",1,2],
   sluice_gate:["sluice-travel.1","sluice_gate_leaf",7,2],
@@ -73,7 +74,7 @@ export function contactFit(model:Model, instance:Instance, height:(x:number,z:nu
   return {supports:supports.length,n,min,max};
 }
 
-export async function mountContact(scene:T.Scene, phys:Physics, model:Model, inst:Instance,
+export async function readCandidate(scene:T.Scene, phys:Physics, model:Model, inst:Instance,
     files:Record<string,Uint8Array>, height:(x:number,z:number)=>number) {
   check(import.meta.env.DEV && !model.approved && model.id===inst.modelId,"isolated model only");
   const kind=model.local.asset_type, rule=rules[kind];
@@ -98,6 +99,14 @@ export async function mountContact(scene:T.Scene, phys:Physics, model:Model, ins
   const [visual,proxy]=await Promise.all([parse(lod.sha256),parse(col.sha256)])
     .finally(()=>urls.forEach(url=>URL.revokeObjectURL(url)));
   check(urls.size===lod.textures.length,"texture closure");
+  return {visual,proxy,noClimb,fit,kind,rule};
+}
+
+export async function mountContact(scene:T.Scene, phys:Physics, model:Model, inst:Instance,
+    files:Record<string,Uint8Array>, height:(x:number,z:number)=>number) {
+  check(model.local.asset_type!=="stone_well","use windlass loader");
+  const {visual,proxy,noClimb,fit,kind,rule}=await readCandidate(scene,phys,model,inst,files,height);
+  const lod=model.lods.lod0;
   const local=model.local, stat=boxes(proxy), leaf=rule[1]?visual.getObjectByName(rule[1]):undefined;
   const moving=leaf?boxes(leaf):[];
   check(stat.length===rule[2] && moving.length===rule[3] && local.collision_boxes.length===stat.length,
@@ -200,7 +209,7 @@ export async function mountContact(scene:T.Scene, phys:Physics, model:Model, ins
       angleErrorRad=Math.max(angleErrorRad,q.angleTo(new T.Quaternion().copy(c.rotation()).normalize()));
     });
     return {phase,target,refused,reopened,toggles,positionErrorM,angleErrorRad,
-      moving:active.length,stationary:fixed.length,loadedTextures:urls.size,throwM,swing};
+      moving:active.length,stationary:fixed.length,loadedTextures:lod.textures.length,throwM,swing};
   }
   function release(){
     scene.remove(visual);
