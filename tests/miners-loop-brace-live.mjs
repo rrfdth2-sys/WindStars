@@ -8,7 +8,7 @@ mkdirSync(dir,{recursive:true});
 const districts=JSON.parse(readFileSync(file));
 const sha=createHash("sha256").update(JSON.stringify(districts)).digest("hex");
 assert.equal(sha,fixtureSha??"928ce5750be753d9886bc13ffe125608511c950004550ea55b5514970ea1b080");
-const density=districts.flatMap(a=>a.caveStudy?.fittings??[]).find(f=>f.id==="loop-straight-cross-117")??null;
+const density=districts.flatMap(a=>a.caveStudy?.fittings??[]).find(f=>f.id==="loop-straight-cross-97")??null;
 const exercised=structuredClone(districts);
 if(check==="density-base"){
  assert(density);
