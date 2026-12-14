@@ -2,6 +2,7 @@
 // Same shell triangles go to the renderer and Rapier. Authoring can use this
 // module headlessly; no Three.js, DOM, collision world or timers here.
 import { cellAt } from "./cells";
+import { insideWestSeat,splitWestSeat } from "./straight-roof-seat";
 import { fitMine } from "./mine-kit";
 import { footprintAt, walkingBand, isWestRaisedHeaderRecord } from "./geology";
 import { wallMount } from "./wall-mount";
@@ -349,7 +350,13 @@ export function shapeRock(plan: Study, models: Feature[] = []) {
     stats.minSpan = min(stats.minSpan, ...heights);
     stats.maxSpan = max(stats.maxSpan, ...heights);
     patch(bottom, bed, 0, 1.07);
-    patch([top[3], top[2], top[1], top[0]], bed, 2, 0.9);
+    const quad=[top[3],top[2],top[1],top[0]];
+    const rect=preserveLegacy&&c.id==="miners-loop"&&plan.fittings?.some(isWestRaisedHeaderRecord);
+    const split=rect?splitWestSeat(quad):null;
+    if(split)for(const tri of split){
+      const i=pos.length/3;tri.forEach(q=>vertex(q,bed,2,.9));indices.push(i,i+1,i+2);
+    }else patch(quad,bed,2,.9);
+
     const n = hash(x, z, seed + 27),
       karst = noise(x * 0.29, z * 0.25, seed + 8);
     if (
@@ -361,6 +368,7 @@ export function shapeRock(plan: Study, models: Feature[] = []) {
       return top;
     // The 1→3 diagonal is also the GPU/Rapier diagonal. Place the root on it.
     const core = top[1].map((q, i) => (q + top[3][i]) * 0.5);
+    if(rect&&insideWestSeat(core[0],core[2],.40))return top;
     const len = min(
       core[1] - f - 2.85,
       (0.47 + 1.68 * karst) *
