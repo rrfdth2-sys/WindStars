@@ -72,7 +72,8 @@ export const straightDensityV1={id:"loop-straight-west-108",kind:"brace",along:"
  at:[-122,-108] as [number,number],span:4.60,support:"loop-straight-seat-v1"} satisfies Fitting;
 export const straightDensityEastV1={...straightDensityV1,id:"loop-straight-east-102",span:4.34,at:[-92,-102] as [number,number]} satisfies Fitting;
 export const straightDensityCrossV1={...straightDensityV1,id:"loop-straight-cross-97",along:"x",span:4.34,at:[-97,-113] as [number,number]} satisfies Fitting;
+export const straightDensityEast98V1={...straightDensityEastV1,id:"loop-straight-east-98",at:[-92,-98] as [number,number]} satisfies Fitting;
 export function isStraightDensityV1(f:Fitting){
- return [straightDensityV1,straightDensityEastV1,straightDensityCrossV1].some(d=>
+ return [straightDensityV1,straightDensityEastV1,straightDensityCrossV1,straightDensityEast98V1].some(d=>
   f.id===d.id&&f.kind===d.kind&&f.along===d.along&&f.at[0]===d.at[0]&&f.at[1]===d.at[1]&&f.span===d.span&&f.support===d.support);
 }
