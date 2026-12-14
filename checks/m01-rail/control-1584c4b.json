@@ -1,0 +1,57 @@
+{
+  "source": "1584c4b654e41ade9469b39ebd034bcf1cbc1bd1",
+  "method": "Exact GitHub source and test verified byte equal and executed in Node in memory; only import location replaced with data URL to work without filesystem writes",
+  "exitCode": 0,
+  "topology": [
+    [
+      "approach",
+      "straight"
+    ],
+    [
+      "bend",
+      "curve"
+    ],
+    [
+      "junction",
+      "manual-switch"
+    ],
+    [
+      "main",
+      "survey-rail-grade"
+    ],
+    [
+      "branch",
+      "siding-stop"
+    ],
+    [
+      "lift",
+      "locked-transfer"
+    ],
+    [
+      "high",
+      "high-station-stop"
+    ]
+  ],
+  "mainTicks": {
+    "entranceToSwitch": 28,
+    "switchToTransferQueue": 28,
+    "lockedLift": 30
+  },
+  "sidingTicks": 46,
+  "accepted": [
+    "auto dispatch",
+    "guarded manual turnout",
+    "mutual exclusion with occupied corridor",
+    "lift dwell and interlock",
+    "idempotent parked checkpoint",
+    "unknown or unsafe checkpoint fallback"
+  ],
+  "notRun": [
+    "Rapier vehicle/sweeps",
+    "player collision and boarding",
+    "survey and grades/curvature/stopping",
+    "Train Kit origin file/license metadata/hash/geometry",
+    "lift pose/collider contract",
+    "real save IO and reverse service"
+  ]
+}
