@@ -2,6 +2,11 @@
 
 ## 最新跨会话交接 · 2026-12-13（优先于下文历史）
 
+### M01-M 机械到位门禁、A2 力所有权、B2 接缝实测 · 2026-12-14（UTC+8）
+- [机械门禁 3659b13](https://github.com/rrfdth2-sys/WindStars/blob/3659b13b1fb8695ded171303f408b1710322a63a/docs/M01M_MECHANICAL_INTERLOCK.md)：模拟拨杆原型，手动/自动同请求入口；≤.001 m/s 且站位连续 ≥12 步，机械挡位连续另验 3 步，且当步必须有同方向同轨授权，不合条件不牵引。11 步不放行、障碍/卡住等负验收有记录。下一批在现有 Rapier 样段验证可见实际杆件和挡位指示，并等隔离反向签发实现，**未实际往返**。
+- [A2 三补丁联合 22/22](https://github.com/rrfdth2-sys/WindStars/blob/3e69e2925001a12b0254e66057d5b1856cf58248/checks/m01-rail/a2-config-track-ownership-combined.json)：真实 P 余速读数约1.266m/s可使旧 A2 挂平台状态错误报停；补丁将无有效物理、平台、脱轨和异常切面保持非停稳且不给授权。真实轮轨占主模式只读，不盖掉 P 的质量、力、力矩、碰撞、弹簧或挡块；虚拟约束保留为独占纯实验。仅核心 TypeScript PASS，缺 MotionModel 的全 A2 和真实力联试 NOT RUN。
+- B2 [接触诊断 9c9c2cd](https://github.com/rrfdth2-sys/WindStars/blob/9c9c2cd9bd801effbc126cc98a9db2c68c324020/checks/m01p/b2-exit-contact-diagnostic.json) 复现强斜向前轮轮缘撞右轨出口顶边；[a6aab53 形状等价对照](https://github.com/rrfdth2-sys/WindStars/blob/a6aab535d32b967a22c5d113d0376c873b273b3f/docs/M01P_B2_EQUIVALENT_SUPPORT_COLLISION.md) 以实际钢轨棱柱相同的碰撞盒消除第一次冲击，但后轴近接缝仍减速、最大抬升约 49mm。不得据此归因具体后轮接触或放行。B2 真车准入保持 HOLD，下一道须验证贯通轨头形状和承托，暂不反复调整或用于机械往返。实验、存档和发行状态不变。
+
 ### 接手 Claude A2，并启动 M01-M 第一批 · 2026-12-14（UTC+8）
 - A2 从用户原聊天完整恢复 10 个源文件；私有归档 SHA `932227ec38387d847f49b0d810200485816d2baadf6411ee81dcec308454c080`，未执行外部 shell，不冒称 Claude 成品 ZIP。原 A 未导出 `MotionModel`，全量 TypeScript FAIL。[A2 配置门禁 13/13](https://github.com/rrfdth2-sys/WindStars/blob/86fb7022883ac5dca2d9eb563a15b4c39d94243c/docs/M01_TRANSIT_A2_SOURCE_INTAKE.md)；[轨道边界回归 4 组](https://github.com/rrfdth2-sys/WindStars/blob/beb69d4a002dfd773ac46508aa3e4d078731e3c8/docs/M01_TRANSIT_A2_TRACK_GUARD.md) 抓到空间弯道真实坡角正弦 .647、原报 .514。600kg/0.9m 不覆盖实测 P 基线，纯模型+修复不等于 A2 宿主实车。接续报错/脱轨/无证据时不得假定停稳，真实钢轨承托/挡块和虚拟弹簧只能择一，不能叠加抵消缺口。
 - B2 [4m 实物换装](https://github.com/rrfdth2-sys/WindStars/blob/302760c15efe5c29caed06f69c105a627ea20819/docs/M01P_B2_SINGLE_STRAIGHT_SWAP.md)：正常实车双接缝通过，左右钢轨独立承重；85N·s 侧推导致约 54mm 抬升及卡住，HOLD。下一步 [655a345 接触仪器](https://github.com/rrfdth2-sys/WindStars/commit/655a34540a8cfb4bd0e6eed9af3aa7057ac90935) 同条件查轨壁/端面，禁止以减侧推或加整板通过。B2 [2.40m 车/4m 台静态候选](https://github.com/rrfdth2-sys/WindStars/commit/68e91b3544fc78c4e6086ed3e7afdd1fda7e0487) 未实车；[左道岔 HOLD](https://github.com/rrfdth2-sys/WindStars/commit/437f81aa93fff18cef15d72b54c0daac3ac3f473) 要先解决辙叉、翼轨、护轨和端延伸，不是单拆尖轨。
