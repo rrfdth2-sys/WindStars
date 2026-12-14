@@ -1,0 +1,24 @@
+import assert from "node:assert/strict";
+import {readFileSync,writeFileSync} from "node:fs";
+import {loadForge} from "../tools/forge-loader.mjs";
+import {digest} from "../tools/forge.mjs";
+const [input,project,output]=process.argv.slice(2);
+const data=JSON.parse(readFileSync(input));
+const {compiler,assertReady}=await loadForge(), run=p=>assertReady(compiler()(p));
+const stock=run(data);
+assert.equal(digest(stock),"928ce5750be753d9886bc13ffe125608511c950004550ea55b5514970ea1b080");
+const child=data.areas.flatMap(a=>a.caveStudy?.production??[]).find(a=>a.caveStudy.fittings?.some(f=>f.id==="west-brace"));
+assert(child,"load the same production owner as the existing west brace");
+const record={id:"loop-west-101",kind:"brace",along:"z",at:[-122,-101],span:4.60,support:"loop-raised-density-v1"};
+child.caveStudy.fittings.push(record);
+const cooked=run(data);
+const unchanged=structuredClone(cooked);
+for(const a of unchanged)if(a.caveStudy?.fittings)
+ a.caveStudy.fittings=a.caveStudy.fittings.filter(f=>f.id!==record.id);
+assert.deepEqual(unchanged,stock);
+record.at[1]+=.25;
+assert.throws(()=>run(data),/加密锚件/);
+record.at[1]-=.25;
+writeFileSync(project,JSON.stringify(data));
+writeFileSync(output,JSON.stringify(cooked));
+console.log(digest(cooked));
