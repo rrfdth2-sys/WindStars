@@ -111,6 +111,7 @@ export async function mountSettlement(
   scene: Scene,
   phys: Physics,
   world: WorldCore,
+  shareGardenPixels = true,
 ) {
   check(
     import.meta.env.DEV &&
@@ -180,6 +181,7 @@ export async function mountSettlement(
         gardenPlan.anchors,
         files,
         height,
+        shareGardenPixels,
       );
       undo.push(garden.remove);
     } finally {

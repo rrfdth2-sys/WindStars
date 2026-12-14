@@ -47,3 +47,23 @@ Rollback and failure host: 988a9197bea539612819978361481d5491110c4b. With the sa
 - Four surface-chart buttons only, in DEV when PointerEvent is available: act on valid primary release on the same live enabled target, cancel on capture loss or travel of 8 CSS px, ignore the matching touch compatibility click. Mouse, keyboard and accessibility activation still use native click. No effect on map painting, gestures for selecting a destination or transport. The artificial 620 ms rest in the earlier route test is gone.
 - Two runs: 24/24 taps, including 4 browser-suppressed clicks in the first run and 20 with a native compatibility click. Exactly one draw and 1.5× in every case. Seven controls per run: cancellation, release outside, out-and-back, normal touch, mouse, Enter and Space. Extra 10-input sequence verifies no early action, original/full views, both limits and disabled controls. See chart-before, chart-release and chart-bounds in checks/v01-f/lots.
 - TypeScript and the 20 default Web hashes matched F04d. This clears only the isolated Chromium reproduction, **not** the installed Android touch path or a production release.
+
+## F04f · G9 image ownership in the joint fixture
+
+Rollback: F04e 7da095bbca582c9b88b914ae895249a812f960ba. Use G9 9e0ed04620af508d512d1d34a3e49ecba8ade348's rural-contact, rural-frame, rural-cultivation and textures audit, retaining rural-section. The same G6b private fixture, same B07 homes and same F03 world. Only the DEV trial opts into the shared path. No irrigation: G10 0eefa9bcd64b57eee5509a204a24a52947469d44 found the feed higher than this stream by 3.198 m even allowing ideal velocity head. No W11 forces or host water changes.
+
+After F04c staging, using an empty output directory:
+
+    export V01_OUTPUT=.studio-build/f/lots/fresh-g9
+    node tests/v01-f-decode.mjs
+    node tests/v01-f-settlement.mjs
+    node tests/v01-f-settlement-verify.mjs --from-run
+    node tests/v01-f-decode-verify.mjs --from-run
+
+The last command compares one complete live route with the F04d data and writes a reversible delta, not a new golden result. Without --from-run it verifies only the checked-in receipts and 12 rejection fixtures. Private frames are checked against the fresh route manifest in the preceding step, not committed. For the renderer/CI environment use the same browser and viewport as F04d; see tests/browser.mjs. WebGL pixels or PNGs across different GPUs or elapsed wall-clock runs are not claimed to match.
+
+- The first assertion failed: 32 decoded PNGs vs 21 expected. It counted both dwellings as garden work. Retest traces actual material/bitmap ownership rather than subtracting a nominal constant: 11 house sources and 21 garden decodes with sharing off, 11 and 5 with sharing on. Garden RGBA decode work 1,376,256 → 327,680 bytes, not a device-memory or speed claim. Each sampler keeps its own settings. All 27 slot digests agree.
+- Four actual mounts (entry, control, shared, fresh shared) × near/far/near. GPU readback of each fixed view matches its counterpart (725 × 335 × 4; 19 field draws and 1,132 / 808 / 1,132 triangles). This pixel check is separate from the unsynchronised live walk. Five shared bitmaps close on teardown. No retired source reused between new mounts. B07's own 11 inputs are still open immediately after dispose; separate ownership review, not evidence of a persistent leak.
+- Wrong image hash and changed texture set fail in the warm test. One deliberately damaged loopback response fails before installation; roots, colliders and unmounted state preserved. See checks/v01-f/lots/decode.json. No persistent cross-scene image cache.
+- Full 15,072-tick walk and two real reloads repeated. The replay delta reconstructs receipt a39d6713e8d07a8ade5e0c8bbe23790ec91e3ca2d387ec89d6d3cce1473cdaa8 from F04d with only new live PNG hashes and decode counters. Route, contacts, doors, maps and cold returns identical. Old chart: all 11 pixel hashes unchanged. Unsynchronised initial y differs from the F03 capture (8.1402756 vs 8.1130001 m); it equals tick 1 rather than tick 0. The direct capture and manual 45-step probe match checks/v01-f/e/base-canvas.json and startup.json byte for byte. No new default artifact: tsc passes, all 20 normal output hashes match.
+- Still HOLD: production admission, incomplete art/water and continuous threshold-camera review. Android NOT RUN. This is not a distribution.

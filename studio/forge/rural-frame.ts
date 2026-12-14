@@ -27,7 +27,9 @@ export function fieldFrame(instance:Instance,kind:string){
 
 // The same footprint sampler seats a candidate offline and checks it against
 // live geometry. Positive depth is soil covering the bottom, not hovering.
-export function groundContact(model:Model,instance:Instance,height:(x:number,z:number)=>number,fit=false){
+export function groundContact(model:Model,instance:Instance,height:(x:number,z:number)=>number,fit=false,
+    bearing:"soil"|"floor"="soil"){
+  check(bearing==="soil"||bearing==="floor"&&model.local.asset_type==="cupboard"&&!fit,"bad bearing");
   const q=fieldFrame(instance,model.local.asset_type);
   const origin=new T.Vector3(...instance.position);
   let min=Infinity,max=-Infinity,n=0;
@@ -41,10 +43,38 @@ export function groundContact(model:Model,instance:Instance,height:(x:number,z:n
       const p=new T.Vector3(T.MathUtils.lerp(b.min[0],b.max[0],i/nx),b.min[1],
         T.MathUtils.lerp(b.min[2],b.max[2],j/nz)).applyQuaternion(q).add(origin);
       const embed=height(p.x,p.z)-p.y;
-      check(Number.isFinite(embed) && (fit || (embed>=.020-1e-6 && embed<=.15 &&
-        embed<=b.max[1]-b.min[1]-.01)),"unsupported/buried");
+      const seated=bearing==="floor"?Math.abs(embed)<=.0005:
+        embed>=.020-1e-6 && embed<=.15 && embed<=b.max[1]-b.min[1]-.01;
+      check(Number.isFinite(embed) && (fit || seated),"unsupported/buried");
       n++;min=Math.min(min,embed);max=Math.max(max,embed);
     }
   }
   return {supports:supports.length,n,min,max};
+}
+
+// Both profiles keep their qualified instance ID and upstream hinge. Verify
+// the clear cavity from the actual contact contract, not from a render flag.
+export const cabinetProfile="shelves.3";
+export function checkShelves(model:Model & {params:{width:number;height:number;length:number}}){
+  const {width,height:h,length}=model.params, w=width/2,d=length/2;
+  const panels=model.local.collision_boxes;
+  check(model.local.asset_type==="cupboard" && model.adaptation===cabinetProfile &&
+    w>=.32&&h>=.65&&d>=.16&&panels.length===7,"incomplete shelving");
+  const r=.08,f=d-.04,b=-d+.025,i=w-.06;
+  let index=0;
+  const test=(tag:string,lo:XYZ,hi:XYZ)=>{
+    const part=panels[index++];
+    check(part.tag===tag&&[...lo,...hi].every((v,n)=>
+      Math.abs(v-(n<3?part.min[n]:part.max[n-3]))<=.000051),"shelf or frame gap");
+  };
+  test("plinth",[-w,0,-d],[w,r,f]);
+  test("cap",[-w,h-r,-d],[w,h,f]);
+  test("left-stile",[-w,r,-d],[-i,h-r,f]);
+  test("right-stile",[i,r,-d],[w,h-r,f]);
+  test("back",[-i,r,-d],[i,h-r,b]);
+  for(const level of [1,2]){
+    const y=r+level*(h-2*r)/3;
+    test("shelf-"+level,[-i,y-.0125,b],[i,y+.0125,f-.018]);
+  }
+  return panels.length;
 }

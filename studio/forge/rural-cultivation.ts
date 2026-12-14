@@ -5,7 +5,7 @@ import type R from "@dimforge/rapier3d-compat";
 import {check} from "../../src/core/protocol";
 import {reserveMeadow} from "../../src/nature";
 import type {Physics} from "../../src/physics";
-import {mountContact,readLayer,contactFit,boxes,type PacketCache} from "./rural-contact";
+import {mountContact,createFieldCache,fieldDecodeStats,releasePacketCache,readLayer,contactFit,boxes,type PacketCache} from "./rural-contact";
 import {fieldFrame,type Model,type Instance,type XYZ} from "./rural-frame";
 import {ruralSection} from "./rural-section";
 type Slot={kind:string;at:XYZ;axis:XYZ};
@@ -38,21 +38,10 @@ function shareTextures(cache:PacketCache,files:Record<string,Uint8Array>){
       }
     });
   }
-  return {decoded:seen.size,bound:refs.size};
+  const stats=fieldDecodeStats(cache);
+  return {decoded:stats?.images??seen.size,bound:refs.size,wrappers:seen.size,shared:!!stats,
+    requests:stats?.requests??seen.size};
 }
-
-function clear(cache:PacketCache){
-  const maps=new Set<T.Texture>();
-  for(const root of cache.values())root.traverse(o=>{
-    if(!(o instanceof T.Mesh))return;
-    o.geometry.dispose();
-    for(const m of [o.material].flat()){
-      if(m.map)maps.add(m.map);m.dispose();
-    }
-  });
-  maps.forEach(t=>t.dispose());cache.clear();
-}
-
 
 // Rectangle footprints in the actual gate frame, not an entire district or
 // even an entire reserve. Account for wind and the 130 mm blade spread.
@@ -89,10 +78,10 @@ function clearGarden(scene:T.Scene,rows:Row[],models:Batch["models"]){
 }
 
 export async function mountGarden(scene:T.Scene,phys:Physics,batch:Batch,sockets:Socket[],
-      files:Record<string,Uint8Array>,height:(x:number,z:number)=>number) {
+      files:Record<string,Uint8Array>,height:(x:number,z:number)=>number,sharedPixels=false) {
   check(import.meta.env.DEV && batch.schema==="windstars.forge.rural-candidate.2" &&
     batch.state==="HOLD","only isolated field trials");
-  const cache:PacketCache=new Map(),rigs=new Map<string,Rig>();
+  const cache=createFieldCache(sharedPixels),rigs=new Map<string,Rig>();
   const beds=new Map<string,Slot>(),links=new Map<string,string>();
   const groups:T.LOD[]=[], contacts:R.Collider[]=[];
   const vegetation:Row[]=[],structures:Row[]=[];
@@ -109,7 +98,7 @@ export async function mountGarden(scene:T.Scene,phys:Physics,batch:Batch,sockets
     groups.forEach(x=>scene.remove(x));
     contacts.forEach(x=>phys.world.removeCollider(x,false));
     rigs.forEach(x=>x.release());
-    clear(cache);phys.world.updateSceneQueries();
+    releasePacketCache(cache);phys.world.updateSceneQueries();
   }
   for(const i of batch.instances){
     check(!own.has(i.instanceId),"duplicate field member");own.add(i.instanceId);

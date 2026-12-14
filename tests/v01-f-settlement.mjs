@@ -289,6 +289,7 @@ async function boot(page, snapshot = null) {
     };
     return {
       water: queryWater(),
+      plotDecodes: garden.info.atlas,
       homes: homes.map(({ key, probe, plot }) => {
         const entry = probe.toWorld(probe.entry);
         if (
@@ -381,6 +382,14 @@ try {
     result.fileCount = loaded.size;
     assert.equal(result.fileCount, 38);
     result.homes = setup.homes;
+    result.plotDecodes = setup.plotDecodes;
+    assert.deepEqual(result.plotDecodes, {
+      decoded: 5,
+      bound: 5,
+      wrappers: 21,
+      shared: true,
+      requests: 21,
+    });
     result.stationCount = setup.water.length;
     result.water = h(setup.water);
     assert.equal(

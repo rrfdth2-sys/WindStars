@@ -7,7 +7,7 @@ import { check, hash } from "../../src/core/protocol";
 import type { Physics } from "../../src/physics";
 import type { Interaction } from "../../src/world/world";
 
-import {groundContact,fieldFrame,type Instance,type Model,type XYZ} from "./rural-frame";
+import {groundContact,fieldFrame,cabinetProfile,checkShelves,type Instance,type Model,type XYZ} from "./rural-frame";
 export type {Model,Instance} from "./rural-frame";
 type Body = {centre:T.Vector3; size:T.Vector3; rotation:T.Quaternion};
 const vec = (p:XYZ)=>new T.Vector3(...p);
@@ -25,10 +25,13 @@ const rules:Record<string,[string,string,number,number]> = {
 
 // V01-B box topology: recover the orientation as well as the size of each
 // independent 12-triangle member, including the diagonal brace, never a slab.
-export function boxes(node:T.Object3D) {
+export function boxes(node:T.Object3D,exclude?:T.Object3D) {
   const members:Body[]=[];
   node.traverse(o=>{
     if (!(o instanceof T.Mesh))return;
+    if(exclude){
+      for(let it:T.Object3D|null=o;it;it=it.parent)if(it===exclude)return;
+    }
     const geom=o.geometry, pos=geom.getAttribute("position"), idx=geom.index;
     check(idx && idx.count%36===0 && pos.count===idx.count*2/3,"box topology");
     for(let i=0;i<idx.count;i+=36) {
@@ -56,47 +59,111 @@ export function contactFit(model:Model,instance:Instance,height:(x:number,z:numb
 
 // Optional cache belongs to the mounted group. Independent clones share buffers.
 export type PacketCache=Map<string,T.Group>;
+// Share only verified image pixels; every material still receives its own
+// sampler and colour-space state until shareTextures verifies equivalence.
+// Ownership is local to a transient mount, never a process-wide Three cache.
+type Pool={active:boolean;images:Map<string,Promise<ImageBitmap>>;
+  refs:Map<string,string>;decoded:Set<ImageBitmap>;requests:number};
+const pools=new WeakMap<PacketCache,Pool>();
+export function createFieldCache(shared:boolean):PacketCache{
+  const cache:PacketCache=new Map();
+  if(shared&&typeof createImageBitmap==="function"&&!T.Cache.enabled){
+    pools.set(cache,{active:true,images:new Map(),refs:new Map(),decoded:new Set(),requests:0});
+  }
+  return cache;
+}
+
+const atlasPath=/^\.\.\/textures\/([0-9a-f]{64})\.png$/;
+class FieldBitmapLoader extends T.ImageBitmapLoader {
+  constructor(manager:T.LoadingManager,private pool:Pool,private checkUri:(path:string)=>string){
+    super(manager);
+  }
+  override load(url:string,onLoad?:(bitmap:ImageBitmap)=>void,progress?:(e:ProgressEvent)=>void,
+      onError?:(err:unknown)=>void){
+    const key=this.checkUri(url),pool=this.pool;
+    check(pool.active,"released image pool");
+    pool.requests++;
+    let image=pool.images.get(key);
+    if(!image){
+      image=new Promise<ImageBitmap>((resolve,reject)=>{
+        super.load(url,bitmap=>{
+          if(!pool.active){bitmap.close();reject(Error("released image pool"));return;}
+          pool.decoded.add(bitmap);resolve(bitmap);
+        },progress,reject);
+      });
+      pool.images.set(key,image);
+    }
+    image.then(onLoad,onError);
+  }
+}
+
+export function fieldDecodeStats(cache:PacketCache){
+  const p=pools.get(cache);
+  return p?{requests:p.requests,images:p.decoded.size}:null;
+}
+
 export async function readLayer(lod:Model["lods"]["lod0"],files:Record<string,Uint8Array>,cache?:PacketCache){
   check(import.meta.env.DEV,"candidate data only");
   for(const key of [lod.sha256,...lod.textures]) {
     check(/^[a-f0-9]{64}$/.test(key) && files[key] && await hash(files[key])===key,"asset or texture hash");
   }
+  const pool=cache&&pools.get(cache), fingerprint=JSON.stringify([...lod.textures].sort());
   const cached=cache?.get(lod.sha256);
-  if(cached)return cached.clone();
-  const resources=new Resources(), urls=new Map<string,string>();
-  resources.manager.setURLModifier(uri=>{
-    const parts=/^\.\.\/textures\/([0-9a-f]{64})\.png$/.exec(uri);
+  if(cached){
+    check(!pool||pool.refs.get(lod.sha256)===fingerprint,"cache texture closure");
+    return cached.clone();
+  }
+  const resources=new Resources(),urls=new Map<string,string>(),used=new Set<string>();
+  const checkUri=(uri:string)=>{
+    const parts=atlasPath.exec(uri);
     check(parts&&lod.textures.includes(parts[1]),"unlisted texture");
-    const key=parts[1];
+    used.add(parts[1]);
+    return parts[1];
+  };
+  if(pool)resources.manager.addHandler(atlasPath,new FieldBitmapLoader(resources.manager,pool,checkUri));
+  resources.manager.setURLModifier(uri=>{
+    const key=checkUri(uri);
     if(!urls.has(key))urls.set(key,URL.createObjectURL(new Blob([new Uint8Array(files[key])],{type:"image/png"})));
     return urls.get(key)!;
   });
   const parse=async(key:string)=>(await resources.gltf.parseAsync(new Uint8Array(files[key]).buffer,"")).scene;
   const root=await parse(lod.sha256)
     .finally(()=>urls.forEach(url=>URL.revokeObjectURL(url)));
-  check(urls.size===lod.textures.length,"texture closure");
+  check(used.size===lod.textures.length,"texture closure");
+  if(pool){
+    // The glTF parser can absorb texture errors. Never accept a silent fallback.
+    check(pool.active&&pools.get(cache!)===pool,"released image pool");
+    for(const key of used){
+      const pending=pool.images.get(key);check(pending,"image decoder bypass");await pending;
+    }
+    pool.refs.set(lod.sha256,fingerprint);
+  }
   cache?.set(lod.sha256,root);
   return cache?root.clone():root;
 }
 
 export async function readCandidate(scene:T.Scene, phys:Physics, model:Model, inst:Instance,
-    files:Record<string,Uint8Array>, height:(x:number,z:number)=>number, cache?:PacketCache) {
+    files:Record<string,Uint8Array>, height:(x:number,z:number)=>number, cache?:PacketCache,
+    bearing:"soil"|"floor"="soil") {
   check(import.meta.env.DEV && !model.approved && model.id===inst.modelId,"isolated model only");
-  const kind=model.local.asset_type, rule=rules[kind];
+  const kind=model.local.asset_type;
+  const rule:typeof rules[string]=kind==="cupboard"&&model.adaptation===cabinetProfile?
+    [cabinetProfile,"cupboard_door",checkShelves(model as Model & {params:{width:number;length:number;height:number}}),2]:rules[kind];
   check(rule && model.adaptation===rule[0],"unreviewed correction");
   // Reuse the tested V01-B classification. No silent fallback to climbable closed doors.
   const noClimb=(phys as Physics & {nonClimbableDoors?:WeakSet<R.Collider>}).nonClimbableDoors;
   check(noClimb,"requires V01-B contact classification");
-  const fit=contactFit(model,inst,height);
+  const fit=groundContact(model,inst,height,false,bearing);
   const visual=await readLayer(model.lods.lod0,files,cache);
   const proxy=await readLayer(model.lods.col,files,cache);
   return {visual,proxy,noClimb,fit,kind,rule};
 }
 
 export async function mountContact(scene:T.Scene, phys:Physics, model:Model, inst:Instance,
-    files:Record<string,Uint8Array>, height:(x:number,z:number)=>number, cache?:PacketCache) {
+    files:Record<string,Uint8Array>, height:(x:number,z:number)=>number, cache?:PacketCache,
+    bearing:"soil"|"floor"="soil") {
   check(model.local.asset_type!=="stone_well","use windlass loader");
-  const {visual,proxy,noClimb,fit,kind,rule}=await readCandidate(scene,phys,model,inst,files,height,cache);
+  const {visual,proxy,noClimb,fit,kind,rule}=await readCandidate(scene,phys,model,inst,files,height,cache,bearing);
   const lod=model.lods.lod0;
   const local=model.local, stat=boxes(proxy), leaf=rule[1]?visual.getObjectByName(rule[1]):undefined;
   const moving=leaf?boxes(leaf):[];
@@ -109,8 +176,8 @@ export async function mountContact(scene:T.Scene, phys:Physics, model:Model, ins
     check(rotation.angleTo(ZERO)<1e-5&&centre.distanceTo(min.clone().lerp(max,.5))<1e-4&&
       size.distanceTo(max.sub(min))<1e-4,"COL extents mismatch");
   });
-  const staticVisual=leaf?[]:boxes(visual);
-  if(!leaf){
+  const staticVisual=!leaf||model.adaptation===cabinetProfile ? boxes(visual,leaf):[];
+  if(!leaf||model.adaptation===cabinetProfile){
     check(staticVisual.length===stat.length && staticVisual.every((b,i)=>
       b.centre.distanceTo(stat[i].centre)<1e-5 && b.size.distanceTo(stat[i].size)<1e-5 &&
       b.rotation.angleTo(stat[i].rotation)<1e-5),"visible members do not match colliders");
@@ -228,4 +295,20 @@ export async function mountContact(scene:T.Scene, phys:Physics, model:Model, ins
     });
   }
   return {interaction,tick,state,release,visual,active,fixed,fit,localOf,world};
+}
+
+export function releasePacketCache(cache:PacketCache){
+  const maps=new Set<T.Texture>();
+  for(const root of cache.values())root.traverse(o=>{
+    if(!(o instanceof T.Mesh))return;
+    o.geometry.dispose();
+    for(const m of [o.material].flat()){
+      if(m.map)maps.add(m.map);m.dispose();
+    }
+  });
+  maps.forEach(t=>t.dispose());cache.clear();
+  const pool=pools.get(cache);
+  if(pool){
+    pool.active=false;pool.decoded.forEach(bitmap=>bitmap.close());pools.delete(cache);
+  }
 }
