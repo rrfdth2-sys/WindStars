@@ -2,6 +2,10 @@
 
 ## 最新跨会话交接 · 2026-12-13（优先于下文历史）
 
+### 280kg 真实机械往返 PASS；45 点旧落脚面确认 · 2026-12-14（UTC+8）
+- [95e8e68 实际签发与 Rapier 动态往返](https://github.com/rrfdth2-sys/WindStars/blob/95e8e68ad010c25b5f32caa9c3f443b209310d16/docs/M01M_CALIBRATED_SUPPORTED_RETURN.md)：原真实 HOLD 保留。只在≥2真实轮面承托时沿横向施加反速度、1s时间常数且限50N的被动耗散；此法全段生效、不写位姿不调公差。正常280kg峰值横力0.05697N，无正功；真实换向零位移，返回s2.58469，t543连续12步≤.001m/s及≤.001rad/s、速度0.00008863m/s，越权0。阻挡换向机构仍无反向动力，空载扰动耗能小样、无轮接触力为0。仅已验隔离直轨、现有实际换向杆；实体动力与常用制动杆仍另测，坡道/曲线/升降/载人/B2和Android NOT RUN。
+- P4 [c4d4a89 旧岩壁法向 45 点](https://github.com/rrfdth2-sys/WindStars/blob/c4d4a8904e3f18e27fb10992f0bd69a2afebe611/checks/g07-west/west-apron-normal-45-summary.json)：0.10m贴内墙整排0/9可站、中心净高2.31546m；在墙内0.75/1.50/2.25/3.0m的四排各9/9可在旧辉晶廊站稳，0.75排最低净高6.25095m，确定保留的旧入口落脚面。剩余洞口面和对向隔岩≥6.50m仍未证明；下一批只针对这一已知旧入口做局部预留和成对保护，不凭空洞射线猜空间。正式地图/旧档/版本未变。
+
 ### 实体往返路程已走完但停稳 HOLD；P4 短折回换局部入口验证 · 2026-12-14（UTC+8）
 - [5ac6104](https://github.com/rrfdth2-sys/WindStars/blob/5ac6104c904c7481c222ea50672362f9301437cc/docs/M01M_SIGNED_PHYSICAL_RETURN_HOLD.md)：真实 280kg 车和实体换向杆，正向至 7.46845m、真实签发的换向帧零授权零位移，反向至 2.58469m，均在硬端/授权内。第一遍修正轴向旧字段与二维实速口径后，仍有 0.00145–0.00175m/s 横向余速；虽进站窗口，连续12步二维停稳为0，未报返程完成。实物卡杆重复阻断反向。接续只对照在真实车轮承托时施加受限耗散横向力（全轨、生效方向与速度相反、不改位姿/停稳阈值）；另设无承托和空载对照。动力和制动杆实体未单独验完。
 - P4 [短折回 6528374](https://github.com/rrfdth2-sys/WindStars/blob/65283741310f54065d7a872adf7ffea56c019f5b/docs/G07_M01_WEST_REALCOPY_18M.md) 保持旧地板需升3.34m，原短距离最多2.74m，不满足22%。[80点真实测量](https://github.com/rrfdth2-sys/WindStars/blob/c34d2d85745baf0a2ca4284931b1a24725bcbe28/checks/g07-west/west-alternatives-80-summary.json) 显示早起坡侵入旧辉晶廊，20m外绕纸面坡度约18.55%，但入口后七个中心无匹配地面/顶面，不当成空腔。[3eecdcd 入口](https://github.com/rrfdth2-sys/WindStars/commit/3eecdcdafddd0d59ad205a456bb2a44740b55208) 仅3/5断面点有旧地面，负侧两点缺地面和洞顶，需按实际岩壁法向测量；共享岩壁不拆。[只读焊接预检](https://github.com/rrfdth2-sys/WindStars/blob/771567a0a25ec71217bf7c35e65a71af39f93455/docs/G07_M01_SHARED_GEOLOGY_WELD_PREFLIGHT.md) 14/14拒绝测试通过，尚不支持编译和真实焊合。下一批只检全宽靠岸式旧入口及独立隔岩，若不成立保留 HOLD；尚未施工或改变正式地图/存档。
