@@ -31,6 +31,8 @@ export class Physics {
   center = "";
   grounded = true;
   wall = false;
+  // Voluntary hatch/door classification. Does not change the movement or contact solver.
+  readonly nonClimbableDoors = new WeakSet<R.Collider>();
   constructor() {
     const k = this.controller;
     this.world.timestep = step;
@@ -262,7 +264,8 @@ export class Physics {
     for (let i = 0; i < k.numComputedCollisions(); i++) {
       let hit = k.computedCollision(i);
       // A low stair riser is a walking contact, not a climbable wall.
-      if (hit && Math.abs(hit.normal1.y) < 0.56 && hit.witness1.y > p.y + 0.32)
+      if (hit && Math.abs(hit.normal1.y) < 0.56 && hit.witness1.y > p.y + 0.32 &&
+          (!hit.collider || !this.nonClimbableDoors.has(hit.collider)))
         this.wall = true;
     }
     this.grounded = k.computedGrounded() && vel.y <= 0;
