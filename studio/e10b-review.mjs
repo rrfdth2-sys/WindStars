@@ -189,7 +189,7 @@ const e10b=Object.freeze({
    const card=document.createElement("div");card.className="sample";
    const img=document.createElement("img");img.alt=a.name;img.src=thumbPath(a);
    card.append(img,text(document.createElement("strong"),a.name),
-    text(document.createElement("small"),a.category+" · "+a.triangles+" 面 · "+(a.pack.startsWith("qtn:")?"QTN":"KayKit")));
+    text(document.createElement("small"),a.category+" · "+a.triangles+" 面 · "+(a.pack.startsWith("qtn:")?"QTN":a.pack.startsWith("kaykit:")?"KayKit":a.pack)));
    if(styleMap[id])card.append(text(document.createElement("small"),styleMap[id]));
    card.title=a.id;grid.append(card);pictures.push(img.decode());
   }

@@ -1,0 +1,361 @@
+{
+  "GPUUtilization": "UNKNOWN",
+  "L2Game": "NOT RUN",
+  "L3Android": "NOT RUN",
+  "baseline": "f2d695ef7d68a0428661fa8247d57e0a26652a4d",
+  "controls": {
+    "node tests/e10b-incremental.mjs <nature.zip> <external>": {
+      "localStudioWebGL2": "PASS",
+      "optionalRawResourceBits": "NOT RUN",
+      "studioAndCliStateSha256": "fa5c3efe47437f9df217f9d5d3792c7db06f70915616457b868f2982e65549b1"
+    },
+    "npm run -s forge -- asset-batch <second.zip with preview> <external>": {
+      "distinctThumbnailPaths": 3,
+      "metrics": {
+        "assetRows": 5,
+        "candidateColliders": 0,
+        "lodGlbCandidates": 0,
+        "previews": 4,
+        "uniqueGeometry": 3,
+        "uniqueTextures": 3
+      },
+      "receiptSha256": "0a6d5e838fb5ae25bf9431447a08f27e8c90bcb3b44dcdc0daaa9881e72b3e12",
+      "singleMissingBufferHoldsOnlyItsRow": true
+    },
+    "npm run -s forge -- assets": {
+      "existingIds": 83
+    },
+    "python3 -B tests/e10b-import-guards.py <nature.zip> <inventory>": "PASS: glTF/GLB, malformed, over budget, missing license, unsafe archive",
+    "retainedEarlierFailure": {
+      "retry": "Chromium 158.0.8127.0; realPreview above",
+      "systemChromium": "wrapper could not find binary; six previews held"
+    },
+    "scope": "Offline E10-B and local asset studio only. No mapping of 38 village approvals. No production, L2, L3 or savings claim."
+  },
+  "environment": {
+    "node": "v24.24.0",
+    "pillow": "13.0.0",
+    "python": "3.12.16"
+  },
+  "inputSha256": [
+    "e471872c817bb65187d7a7e6e4e6bdd5eb14b0d964e5e2e8504de04ec00613ec",
+    "1832eebd43ce8cbbb4d1f0ca494c2507df78b2e62e33cc6cbc6d17a94568fd8d",
+    "69f20fc3fa6fe9306720aebdf984e9f02a5a44710448d8fa1ccad21c75c0b35d"
+  ],
+  "peakPythonRSSBytes": 35328000,
+  "preview": {
+    "browser": "Chromium 158.0.8127.0",
+    "lod": {
+      "bound": 0.006606697104871273,
+      "id": "qtn:nature:Mushroom_Laetiporus",
+      "lodTriangles": 1672,
+      "measured": [
+        {
+          "commonSilhouette": 0.9968094804010939,
+          "meanAlphaError": 0.7365542388331814,
+          "meanRgbError": 1.55758128228502,
+          "pixels": [
+            4388,
+            4374
+          ]
+        },
+        {
+          "commonSilhouette": 0.9954760878931495,
+          "meanAlphaError": 1.1716932356742784,
+          "meanRgbError": 1.7698549475800662,
+          "pixels": [
+            4638,
+            4625
+          ]
+        }
+      ],
+      "review": "two-view diagnostic passed; art pending",
+      "runtimeApproved": false,
+      "sourceTriangles": 3216
+    },
+    "metrics": {
+      "assetRows": 7,
+      "candidateColliders": 1,
+      "lodGlbCandidates": 1,
+      "previews": 6,
+      "uniqueGeometry": 7,
+      "uniqueTextures": 6
+    },
+    "ms": {
+      "adaptation": 95.664,
+      "intake": 1.069,
+      "lod": 336.316,
+      "lodVisual": 3146.65,
+      "preview": 9253.14,
+      "sourceClosure": 110.635,
+      "total": 12984.917
+    },
+    "renderer": "WebGL2, SwiftShader; not game",
+    "thumbSha256": {
+      "kaykit:dungeon:barrel_large": "7a1c5ce324bf29ffc9d1b3f54aa08c338c3171ac6b98ccaaf2033659c7a105db",
+      "qtn:nature:Mushroom_Laetiporus": "0cfe0f85589960dae4c08d2b8e8a0d119c71181107360fd7ce700a5b31a26d3b",
+      "qtn:nature:Pebble_Round_1": "e546651d0846ae11965b6dcd4685cb766ec974fea2ceebcfd40de560e9e8687d",
+      "qtn:nature:Pebble_Square_2": "ae7d26539b1bdeb7ff83f36e0c5e47c121cabcffa958984176c14496c208a369",
+      "qtn:village:Prop_Crate": "6e7b82bf5e0aa9fea64892010cf4c4d8758b120ce0934fc897d370ee793d16da",
+      "qtn:village:Prop_Wagon": "b88380fc36fc0fc1418da6c4da896a1efe32d05b2f0465d53ff5223eb92d3d33"
+    }
+  },
+  "retainedRuns": 20,
+  "runs": {
+    "busyWorkspace": {
+      "counts": {},
+      "exit": 3,
+      "failure": "active lock",
+      "hold": {},
+      "receiptSha256": "1756d734a3f0a628b57a2f9215d04d5d0eab2cffcd535f3192c90e37e212e8cf",
+      "wallMs": 598.4
+    },
+    "cold": {
+      "counts": {
+        "REVIEW": 2
+      },
+      "exit": 0,
+      "healthyCommitted": 2,
+      "hold": {},
+      "identicalM4StateSha256": "157e38662d705caafa313bd301a245c633474d11f18c491019fcb3f019aae63b",
+      "m4OnlyWallMs": 211.284,
+      "receiptSha256": "d7e027e667196633778f6c1130c1e3cbd8f3ca25792a56a125e255b937c5ebd4",
+      "unchangedReused": 0,
+      "wallMs": 876.292
+    },
+    "correctedRevision": {
+      "counts": {
+        "REVIEW": 4
+      },
+      "exit": 0,
+      "healthyCommitted": 3,
+      "hold": {},
+      "receiptSha256": "3e613a6b3e29c835cc4880db674bae5d36024a936501b12e146d44478aa360a3",
+      "unchangedReused": 1,
+      "wallMs": 627.117
+    },
+    "corruptedCache": {
+      "counts": {
+        "HOLD": 1,
+        "REVIEW": 1
+      },
+      "exit": 2,
+      "healthyCommitted": 0,
+      "hold": {
+        "format-or-dependency": 1
+      },
+      "receiptSha256": "87d13944626a3e4128406cd8c882b622aeaea58918bae3bd09132714d83b46c2",
+      "unchangedReused": 1,
+      "wallMs": 1226.356
+    },
+    "m8Cold": {
+      "adaptationMs": 1139.509,
+      "atlasTransforms": 1,
+      "counts": {
+        "HOLD": 1,
+        "LOCAL_TEST": 3,
+        "REVIEW": 3
+      },
+      "exit": 2,
+      "hold": {
+        "authored-hold": 1
+      },
+      "rebuilt": 3,
+      "receiptSha256": "4ac39b04e3f69e9fc3b2a89dbfae40234cd560784cc003c4d33ff7c641e8a584",
+      "reused": 0,
+      "stageSha256": "a9267f3994a10dbfe50acac1064b12e4a91f5659e4bfcdb8b27fd072ad20a812",
+      "wallMs": 2206.021
+    },
+    "m8Warm": {
+      "adaptationMs": 49.872,
+      "atlasTransforms": 0,
+      "counts": {
+        "HOLD": 1,
+        "LOCAL_TEST": 3,
+        "REVIEW": 3
+      },
+      "exit": 2,
+      "hold": {
+        "authored-hold": 1
+      },
+      "rebuilt": 0,
+      "receiptSha256": "962153ab998788dc0ac2b5ed57b263e64b75bddfb784abfbb4dfcae51477e763",
+      "reused": 3,
+      "stageSha256": "a9267f3994a10dbfe50acac1064b12e4a91f5659e4bfcdb8b27fd072ad20a812",
+      "wallMs": 629.148
+    },
+    "missingPeer": {
+      "counts": {
+        "HOLD": 1,
+        "REVIEW": 4
+      },
+      "exit": 2,
+      "healthyCommitted": 3,
+      "hold": {
+        "format-or-dependency": 1
+      },
+      "receiptSha256": "b8b813d6be709c4883d7117dd0a76652a64fcbcd65f7a8ae5b99b5a8045b0585",
+      "unchangedReused": 1,
+      "wallMs": 746.756
+    },
+    "missingReview": {
+      "counts": {},
+      "exit": 3,
+      "failure": "missing/replaced local state or index",
+      "healthyCommitted": 2,
+      "hold": {},
+      "receiptSha256": "c2b8380cc363a8e442960989b2542890ba247cabb73e401efbf826b387506eb1",
+      "unchangedReused": 0,
+      "wallMs": 562.839
+    },
+    "mixedGlb": {
+      "counts": {
+        "HOLD": 3,
+        "REVIEW": 1
+      },
+      "exit": 2,
+      "healthyCommitted": 1,
+      "hold": {
+        "format-or-dependency": 3
+      },
+      "receiptSha256": "26eadc9d2eccb233e736059b63870ac215137f0cfdee0dde27fbd91630112e71",
+      "unchangedReused": 0,
+      "wallMs": 596.487
+    },
+    "newRole": {
+      "counts": {
+        "REVIEW": 4
+      },
+      "exit": 0,
+      "healthyCommitted": 0,
+      "hold": {},
+      "receiptSha256": "80e605cb25f32c6f162f00f8305bfd08e8f744c37705fdd1b79f4a9d9427a8da",
+      "unchangedReused": 4,
+      "wallMs": 879.519
+    },
+    "realPreview": {
+      "counts": {
+        "HOLD": 1,
+        "LOCAL_TEST": 3,
+        "REVIEW": 3
+      },
+      "exit": 2,
+      "hold": {
+        "authored-hold": 1
+      },
+      "receiptSha256": "9c62887a9b6294ff0391aa483076d37b47f9834282d8f6770fbd6db6ea73f1c3",
+      "wallMs": 13478.186
+    },
+    "repair": {
+      "counts": {
+        "REVIEW": 2
+      },
+      "exit": 0,
+      "healthyCommitted": 0,
+      "hold": {},
+      "receiptSha256": "657f9e27f0ee060b709703ce44eb5dd3b556ac7c313c9be62a9735b6bc6ebd23",
+      "unchangedReused": 2,
+      "wallMs": 820.867
+    },
+    "resume": {
+      "counts": {
+        "REVIEW": 2
+      },
+      "exit": 0,
+      "healthyCommitted": 0,
+      "hold": {},
+      "receiptSha256": "1bc797257f27a63c9eab7d0ae704ee6676c58440b6a9f2439828d7425c648774",
+      "unchangedReused": 2,
+      "wallMs": 774.43
+    },
+    "scopeGuard": {
+      "counts": {
+        "REVIEW": 1
+      },
+      "exit": 0,
+      "hold": {},
+      "receiptSha256": "074aa881ad10724de814cc22f44e691810fa23eda437cc371e9fdf28ddf82ba3",
+      "wallMs": 645.419
+    },
+    "staleInventory": {
+      "counts": {},
+      "exit": 3,
+      "failure": "normalized inventory fingerprint changed",
+      "hold": {},
+      "receiptSha256": "c69d9117d09f06462a62b687b2da74868bdb40e0e163cba7df72456406e20a0b",
+      "wallMs": 589.996
+    },
+    "unknownId": {
+      "counts": {
+        "HOLD": 1,
+        "REVIEW": 1
+      },
+      "exit": 2,
+      "hold": {
+        "origin": 1
+      },
+      "receiptSha256": "8311076400cf8f0207e6468489e4094e3894913d4370e1ded7767007a0c6edb7",
+      "wallMs": 1123.915
+    },
+    "unknownLicense": {
+      "counts": {},
+      "exit": 3,
+      "failure": "no locally matching author/CC0 license evidence",
+      "hold": {},
+      "receiptSha256": "db3002719a778c6cd6921da69e8e3beab36a0e255e8ce5c742f7931dbb038af2",
+      "wallMs": 1186.872
+    },
+    "unreviewedRevision": {
+      "counts": {
+        "HOLD": 3,
+        "REVIEW": 1
+      },
+      "exit": 2,
+      "healthyCommitted": 0,
+      "hold": {
+        "revision": 3
+      },
+      "receiptSha256": "f4320d71981122ee5a7d64af38da68132c22aa0125ab76179731b1c1f3828b2b",
+      "unchangedReused": 1,
+      "wallMs": 606.009
+    },
+    "warm": {
+      "counts": {
+        "REVIEW": 2
+      },
+      "exit": 0,
+      "healthyCommitted": 0,
+      "hold": {},
+      "identicalM4StateSha256": "157e38662d705caafa313bd301a245c633474d11f18c491019fcb3f019aae63b",
+      "m4OnlyWallMs": 157.259,
+      "receiptSha256": "7afd5374b0fbbe65e1aa75c18a1fa742150b2654c65c6a50b1d8f25c01f38b4b",
+      "unchangedReused": 2,
+      "wallMs": 483.301
+    },
+    "zipSlip": {
+      "counts": {},
+      "exit": 3,
+      "failure": "unsafe archive member path",
+      "hold": {},
+      "receiptSha256": "93e35013d0612496d310dc19acc3a147f3b3eefdbf7796adaeab33afe9e3e851",
+      "wallMs": 438.119
+    }
+  },
+  "runtimeNewApproved": 0,
+  "sampleIds": [
+    "qtn:nature:Mushroom_Laetiporus",
+    "qtn:nature:Pebble_Round_1",
+    "qtn:nature:Pebble_Square_2",
+    "kaykit:dungeon:barrel_large",
+    "qtn:village:Prop_Crate",
+    "qtn:village:Prop_Wagon",
+    "kaykit:dungeon:crates_stacked"
+  ],
+  "schema": "windstars.forge.asset-batch-trial.1",
+  "tokens": "UNKNOWN",
+  "toolsFingerprint": "888afeebc18cfe7671fb313cae78c91caade1461db5948f95701d9ac24bc6baa",
+  "unchangedRegisters": [
+    "bc24e6d8efb77fa014834a648c67253ec21f6e650cde25c221b460d6dd6743c1",
+    "f184a310f510b6d0b2b4db504dca857689376ea81cb717b966adc9884751608d"
+  ]
+}

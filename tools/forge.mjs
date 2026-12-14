@@ -13,6 +13,7 @@ const help = `npm run forge -- <command>
   inspect                           current immutable base survey
   water [water-plan.json|project.json]   S4 survey; editor preview only
   assets [query.json]               Chinese / structured asset filter
+  asset-batch plan.json external-dir  E10-B candidate queue; never promotes
   select query.json                 deterministic approved selection
   new area.json output.json         create region from {id,title,bounds,start}
   edit project.json actions.json output.json
@@ -61,6 +62,17 @@ export async function run([command, ...args]) {
   if (command === "trial") {
     const { runTrial } = await import("../tests/forge-trial.mjs");
     await runTrial(...args);
+    return;
+  }
+  if (command === "asset-batch") {
+    if (args.length !== 2) throw Error("asset-batch requires a plan JSON and an external cache");
+    const { spawnSync } = await import("node:child_process");
+    const { fileURLToPath } = await import("node:url");
+    const script = fileURLToPath(new URL("./e10b-batch.py", import.meta.url));
+    const r = spawnSync(process.env.PYTHON ?? (process.platform === "win32" ? "python" : "python3"),
+      ["-B", script, ...args], { stdio: "inherit", shell: false });
+    if (r.error) throw r.error;
+    if (r.status !== 0) process.exitCode = r.status ?? 1;
     return;
   }
   const forge = await loadForge();

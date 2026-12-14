@@ -122,6 +122,7 @@ def unpack_glb(raw):
     need(k==b"JSON" and n%4==0 and 20+n+8<=len(raw),"bad GLB JSON chunk")
     doc=read_json(raw[20:20+n]); num,t=struct.unpack_from("<I4s",raw,20+n)
     need(t==b"BIN\0" and num%4==0 and 28+n+num==len(raw),"bad GLB BIN chunk")
+    need(isinstance(doc,dict),"GLB document must be an object")
     bu=doc.get("buffers",[])
     need(len(bu)==1 and "uri" not in bu[0] and (0<=num-bu[0]["byteLength"]<=3),"unsupported GLB buffer bundle")
     need(all("uri" not in t for t in doc.get("images",[])),"external GLB images require declarative glTF manifest")
@@ -149,7 +150,8 @@ def unpack_glb(raw):
         i=a.pop("bufferView")
         kind=a.pop("mimeType",None)
         prefix="embedded-image-"+str(i)+"."
-        uri=next(x for x in parts if x.startswith(prefix))
+        uri=next((x for x in parts if x.startswith(prefix)),None)
+        need(uri is not None,"missing GLB image bufferView")
         need(kind in ("image/png","image/jpeg") and uri.endswith(".png" if kind=="image/png" else ".jpg"),
              "GLB MIME and actual image bytes differ")
         a["uri"]=uri
@@ -185,7 +187,7 @@ def read_candidate(z,r,origin):
             need(uri not in d and sha(data)==q["sha256"] and len(data)==q["bytes"],
                  "dependency repeated or checksum/size differs")
             d[uri]=data
-    need(doc.get("asset",{}).get("version")=="2.0","requires glTF 2.0")
+    need(isinstance(doc,dict) and doc.get("asset",{}).get("version")=="2.0","requires glTF 2.0")
     need(not doc.get("extensionsUsed") and not doc.get("animations") and not doc.get("skins"),
          "unsupported extension or animated model; separate review")
     deps=[]; touched=set()
@@ -283,7 +285,7 @@ def describe_raw(z, details):
                     deps[uri]={"uri":uri,"sha256":sha(data),"bytes":len(data)}
             assets.append({"key":key,"path":path,"sha256":sha(raw),
                            "dependencies":sorted(deps.values(),key=lambda x:x["uri"])})
-        except (ValueError,KeyError,TypeError,IndexError,BadZipFile) as e:
+        except (ValueError,KeyError,TypeError,IndexError,AttributeError,RecursionError,BadZipFile) as e:
             assets.append({"key":key})
             errors[i]=str(e)[:650]
     return {"schema":"windstars.e10b.pack.1","source":source,"assets":assets},errors
@@ -388,7 +390,7 @@ def apply(z,path,workspace,profile,source_info=None,custom_policy=None):
                              "artifactSha256":address,"geometrySha256":meta["geometrySha256"],"cause":change_cause,
                              "sourceDependencyChanges":dependency_changes,
                              "normalizedBytesChanged":not prev or address!=prev["current"]["normalizedSha256"]})
-        except (ValueError,KeyError,TypeError,IndexError,OverflowError,struct.error,BadZipFile) as e:
+        except (ValueError,KeyError,TypeError,IndexError,AttributeError,RecursionError,OverflowError,struct.error,BadZipFile) as e:
             quarantine.append({"row":ordinal,"key":display,"reason":str(e)[:650],"stage":"isolated; original active revision unchanged"})
         finally: work_ms+=(time.perf_counter()-t)*1000
     exact=defaultdict(list); geometry=defaultdict(list)

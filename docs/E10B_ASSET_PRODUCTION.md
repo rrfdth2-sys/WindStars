@@ -210,3 +210,49 @@ python3 -B tools/e10b-incremental.py import <本地CC0包.zip> <开发缓存> \
 - 可恢复验证：`python3 -B tests/e10b-atlas-cache.py <已有的Village原版ZIP> <E10来源回执> <规范化目录> <新试验父目录>`。不下载或更改原包，测试用副本只修改一张 PNG 的辅助注释；公开测试结果见 `checks/e10b/production-m17-atlas-cas-proof.json`。
 - 冷处理真实六件各三图，仅计算三个图集；相同重跑 0 模型/0 图集，只改一个转角尺寸 1 模型/0 图集（该次 0.104 秒）。同一源图集一份字节变化同时影响两个独立村庄模型时，仅重算一张图集，旧产物字节不重复写；无效位置先拦截，0 媒体和 0 缓存回执落盘。
 - 可把该方式用于 `production-m16-inventory-plan.json` 中最大 58 款的同源组，先共享贴图开销再分多批验证尺寸、造型、实际碰撞和通行。透明混合、移动装置、高位结构及真实地面仍使用各自独立门禁。
+
+## Forge 1.1 · 统一批次（只做开发侧加工，不发布）
+
+在 E10-B 生产分支根目录调用，使用已有 Node 依赖与 Python 3.11+/Pillow。
+指定 `PYTHON` 选择解释器；预览需要 `CHROMIUM` 指向可用的 Chromium。
+计划内路径相对计划文件，缓存必须在任何源码检出目录之外。
+
+```sh
+npm run -s forge -- asset-batch /work/plan.json /work/cache
+```
+
+```json
+{
+  "schema":"windstars.forge.asset-batch.1",
+  "batch":"village-bank", "scope":"v01.dry-bank.local", "role":"static",
+  "stage":"normalized-neutral", "evidence":"e10b-intake.json",
+  "indexSha256":"替换为已知来源的 index.json 文件 SHA-256",
+  "ids":["qtn:nature:Pebble_Round_1","qtn:nature:Mushroom_Laetiporus","qtn:village:Prop_Wagon"],
+  "roles":{"qtn:village:Prop_Wagon":"mechanical"},
+  "review":"/checkout/tools/e10b-production-reviews.json",
+  "preview":true, "lod":true
+}
+```
+
+- 只读库存模式使用 M1 原始接收回执或 M4 配套 state.json，复查所选模型及依赖闭包。
+  新包模式把 `stage/evidence/indexSha256/ids` 换成 `"zip":"new.zip"`；M4 清单包无需额外字段。
+  无清单包按 M4 传 `source:{namespace,pack,author,url,licensePath?}`，不代写或覆盖原授权。
+  仅支持可核对的 CC0 glTF 或自包含 GLB；外部贴图 GLB、机械行为等仍走各自专审。
+  预算 `profile` 与 `policy` 复用原 M4 review/low/custom，不代表发行预算。
+- `role` 或逐项 `roles` 可选 static/structural/interior/interactive/mechanical。
+  只有显式指定审阅单的静态 test 记录才交 M8 复核源指纹，适配材质、落点及既定代理。
+  原人工 HOLD 不会因未传审阅单而消失。结构/室内/交互/机械不自动套静态碰撞或减面；
+  按用途列必测项。旧 E09/已批准 ID 仅提供引用，不自动跨版本、跨用途继承准入。
+- `preview` 和 `lod` 默认关闭；启用时每批最多 60 个健康条目、450 MiB 引用字节。
+  预览使用原 M3 双视角验像，非真实游戏；仅向 M5 传静态适配范围内的复杂模型。
+  两项同开时复用 M5 的双视角差异诊断。明确要求渲染/减面时重跑该项；
+  断点复用限已有 M4/M8 内容寻址产物，不复用不明设备或失败的画面、物理、发行回执。
+- 退出码 0 表示技术阶段结束，2 有独立 HOLD（其他项仍处理），3 整批无效或工作区被占用。
+  输出 JSON 给出唯一 `runs/*/receipt.json`，按 `holdByCategory` 中的下标定位条目。
+  重跑同一批次保留历次回执；改源须按 M4 给出旧指纹 `revisionOf`，不得用旧成功替代本次失败。
+  出现遗留锁时先核对是否仍有批次执行，不能自动抢锁。回退可停用新命令并保留外部缓存，
+  不涉及地图、运行注册表、APK 或存档更新。
+
+复验入口：`python3 -B tests/e10b-batch.py <原版 Nature 瘦包> <M2 目录> <M1 回执> <全新外部目录> --preview`。
+紧凑实测见 `checks/e10b/forge-v11-asset-batch.json`。同包 M4 比较包含进程启动，
+新入口额外校验来源、依赖与用途；M8 冷/热耗时是原有适配缓存的实测，不代表全流程提速。
