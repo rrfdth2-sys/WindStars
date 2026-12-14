@@ -2,6 +2,9 @@
 
 ## 最新跨会话交接 · 2026-12-13（优先于下文历史）
 
+### P2 护边真实回执复跑 · 2026-12-14（UTC+8）
+重获可写工作区后清洁检出 e992fac，用已核原包单独重制同字节木阶 GLB、不重复入库。在有效原有静态结构角色下，[04dafcc 原始行走回执](https://github.com/rrfdth2-sys/WindStars/blob/04dafcc160f137ba3284b81ab79b2ecfff9d502c/checks/e10b/bridging/actual-stair-join-guarded-replay-e992fac.json) 验证 14/14（10 条直线、4 条斜压，1773 步），接缝 410/410 有支撑、所有线检测到 30cm 缺口负例、零离地／误爬。与断线前原文件不是同一回执，这是独立已持久化复跑。仅隔离台架；真正山坡落地、外横坡、临崖地基、安卓和正式准入不通过或 NOT RUN，维持 83 正式款。
+
 ### P3 从远端精确复跑成功 · 2026-12-14（UTC+8）
 主工作区恢复可写后，清洁检出 21b67b3 实际 Chromium/Rapier 复跑并立即归档 [回执 1eeef3e](https://github.com/rrfdth2-sys/WindStars/blob/1eeef3ed6265bb58710d6c38347a72d9d2db7d94/checks/mountain-volume-lab/closed-columns-replay-21b67b3.json)；12/12 可站、双层各 97 步、旧地表复位坐标逐值相同、旧槽保护未变。澄清：原生仍将未登记试块识别为 L0，新洞与正式存档、入口水域、6591全段回归仍 NOT RUN；正式地图没改。
 
