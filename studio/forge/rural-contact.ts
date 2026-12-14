@@ -80,23 +80,25 @@ export async function readLayer(lod:Model["lods"]["lod0"],files:Record<string,Ui
 }
 
 export async function readCandidate(scene:T.Scene, phys:Physics, model:Model, inst:Instance,
-    files:Record<string,Uint8Array>, height:(x:number,z:number)=>number, cache?:PacketCache) {
+    files:Record<string,Uint8Array>, height:(x:number,z:number)=>number, cache?:PacketCache,
+    bearing:"soil"|"floor"="soil") {
   check(import.meta.env.DEV && !model.approved && model.id===inst.modelId,"isolated model only");
   const kind=model.local.asset_type, rule=rules[kind];
   check(rule && model.adaptation===rule[0],"unreviewed correction");
   // Reuse the tested V01-B classification. No silent fallback to climbable closed doors.
   const noClimb=(phys as Physics & {nonClimbableDoors?:WeakSet<R.Collider>}).nonClimbableDoors;
   check(noClimb,"requires V01-B contact classification");
-  const fit=contactFit(model,inst,height);
+  const fit=groundContact(model,inst,height,false,bearing);
   const visual=await readLayer(model.lods.lod0,files,cache);
   const proxy=await readLayer(model.lods.col,files,cache);
   return {visual,proxy,noClimb,fit,kind,rule};
 }
 
 export async function mountContact(scene:T.Scene, phys:Physics, model:Model, inst:Instance,
-    files:Record<string,Uint8Array>, height:(x:number,z:number)=>number, cache?:PacketCache) {
+    files:Record<string,Uint8Array>, height:(x:number,z:number)=>number, cache?:PacketCache,
+    bearing:"soil"|"floor"="soil") {
   check(model.local.asset_type!=="stone_well","use windlass loader");
-  const {visual,proxy,noClimb,fit,kind,rule}=await readCandidate(scene,phys,model,inst,files,height,cache);
+  const {visual,proxy,noClimb,fit,kind,rule}=await readCandidate(scene,phys,model,inst,files,height,cache,bearing);
   const lod=model.lods.lod0;
   const local=model.local, stat=boxes(proxy), leaf=rule[1]?visual.getObjectByName(rule[1]):undefined;
   const moving=leaf?boxes(leaf):[];
@@ -228,4 +230,16 @@ export async function mountContact(scene:T.Scene, phys:Physics, model:Model, ins
     });
   }
   return {interaction,tick,state,release,visual,active,fixed,fit,localOf,world};
+}
+
+export function releasePacketCache(cache:PacketCache){
+  const maps=new Set<T.Texture>();
+  for(const root of cache.values())root.traverse(o=>{
+    if(!(o instanceof T.Mesh))return;
+    o.geometry.dispose();
+    for(const m of [o.material].flat()){
+      if(m.map)maps.add(m.map);m.dispose();
+    }
+  });
+  maps.forEach(t=>t.dispose());cache.clear();
 }

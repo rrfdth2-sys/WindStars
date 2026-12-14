@@ -1,0 +1,63 @@
+--- a/tests/v01b-joint.mjs
++++ b/tests/v01g-pantry-joint.mjs
+@@ -1,5 +1,6 @@
+ // A real DEV trial: fixed-physics keyboard route, actual touch interactions, fresh game reads.
+ // Never call warp, switch map, set position/velocity or move a collider from the driver.
++import {prepareRoom,usePantry,releaseRoom} from "./v01g-room-host.mjs";
+ import { auditGrowth } from "./v01b-growth.mjs";
+ import { withBrowser } from "./browser.mjs";
+ import { pilot } from "./network-controls.mjs";
+@@ -30,7 +31,8 @@
+   start: [240, height(240, 132), 132, "L0"],
+ };
+ const result = {
+-  schema: "windstars.rustic.joint/1",
++  schema: "windstars.rural.pantry-joint/1",
++  source:"V01-B06 b3a7c9adb187d4b1cd7f41d30805ea7a9176c2c5 + G",
+   status: "HOLD",
+   base: h(base),
+   pair: h(pair),
+@@ -317,6 +319,7 @@
+     result.chromium = browser.version();
+     const { controls, setup } = await boot(page);
+     const { drive, go } = controls;
++    result.furniture=await prepareRoom(page,true);publish();
+     result.assets = [...new Set(loaded)].sort();
+     assert.equal(result.assets.length, 4);
+     result.homes = setup.homes;
+@@ -500,6 +503,11 @@
+       const interior = await check("room");
+       assert(interior.inside);
+       assert.deepEqual(interior.member, [id]);
++      const room=await page.evaluate(id=>lots.select(id).probe.entry.z,id);
++      await along(-room-.80);
++      await usePantry(page,result.furniture,id,align,drive,shot);
++      await along(-room-.80);
++      await along(-2.12);
+       await orient(-angle + 0.95);
+       await shot(id + "-room");
+       await orient(-angle);
+@@ -585,6 +593,7 @@
+     } finally {
+       await trace();
+     }
++    await releaseRoom(page,result.furniture);
+     result.growth = await auditGrowth(page);
+     publish();
+     for (const [id, snapshot] of allSaves) {
+@@ -594,6 +603,7 @@
+       try {
+         const { setup: reload, controls: c } = await boot(cold, snapshot);
+         assert.deepEqual(reload, setup);
++        const furniture=await prepareRoom(cold);
+         const row = await inspect(cold, "cold " + id, id);
+         const receipt = await cold.evaluate((expected) => {
+           const loc = debug.world.locate(debug.p, 0);
+@@ -643,6 +653,7 @@
+             report.exit.phase === 1 &&
+             report.exit.rel[2] > 1.2,
+         );
++        await releaseRoom(cold,furniture);report.furniture=furniture;
+         report.trace = await cold.evaluate(() => lots.trace);
+         assert.deepEqual(errs, []);
+       } finally {

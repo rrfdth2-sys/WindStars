@@ -1,0 +1,2125 @@
+{
+  "schema": "windstars.rural.pantry-joint/1",
+  "source": "V01-B06 b3a7c9adb187d4b1cd7f41d30805ea7a9176c2c5 + G",
+  "status": "PASS scoped only",
+  "base": "928ce5750be753d9886bc13ffe125608511c950004550ea55b5514970ea1b080",
+  "pair": "f236ca4a67662e64a5057cbcf65d262c5f536817cc6501b1ecb51dbb3f6b2cb0",
+  "contracts": "11fda473e3b0eda9737707e054c4493f2f414244295a943db9dd1760fcc8efb9",
+  "start": [
+    240,
+    21.502866119241368,
+    132,
+    "L0"
+  ],
+  "host": "WindStars F02 DEV B24 + A/C/D/E + B; Chromium WebGL software, keyboard & touch, fixed 60Hz (not display FPS)",
+  "scope": "S101 ground floors, parameterized S4. No bridge, mill, W11 dynamics, admission or release.",
+  "admission": "HOLD",
+  "android": "NOT RUN",
+  "cold": [
+    {
+      "tag": "cold cw-home",
+      "id": "cw-home",
+      "step": 0,
+      "xyz": [
+        305.2056,
+        19.2779,
+        93.1618
+      ],
+      "region": "windstars.base.network.creekwind",
+      "layer": "L0",
+      "grounded": true,
+      "inside": true,
+      "member": [
+        "cw-home"
+      ],
+      "rel": [
+        0.0072,
+        0.0119,
+        -1.5694
+      ],
+      "phase": 0,
+      "restoreMm": 11.879,
+      "errMm": 0.196,
+      "sameProgress": true,
+      "guard": true,
+      "exit": {
+        "tag": "post-restore exit cw-home",
+        "id": "cw-home",
+        "step": 132,
+        "xyz": [
+          301.8069,
+          19.2294,
+          93.8159
+        ],
+        "region": "windstars.base.network.creekwind",
+        "layer": "L0",
+        "grounded": true,
+        "inside": false,
+        "member": [],
+        "rel": [
+          0.0008,
+          -0.0366,
+          1.8918
+        ],
+        "phase": 1,
+        "restoreMm": 13.961
+      },
+      "furniture": {
+        "key": "670344a5f103b8400c23622dcd9c847fc602bd75fd5cddc5655377e25bb32e2b",
+        "overlay": {
+          "negative": [],
+          "colliders": 6,
+          "buffers": 2,
+          "ms": 16.699999999254942,
+          "plans": [
+            {
+              "id": "cw-loft",
+              "plan": {
+                "shell": "ws_v01b_cottage_loft_s101",
+                "plot": "cw-loft",
+                "local": [
+                  -1.32,
+                  0.4,
+                  -2.1149999999999998
+                ],
+                "stand": [
+                  -0.67,
+                  0.4,
+                  -1.185
+                ],
+                "alternatives": 133,
+                "placement": {
+                  "instanceId": "creekwind/cw-loft-pantry",
+                  "position": [
+                    327.965436,
+                    18.145,
+                    105.466153
+                  ],
+                  "yawDeg": -84,
+                  "params": {
+                    "asset_type": "cupboard"
+                  }
+                }
+              },
+              "fit": {
+                "supports": 1,
+                "n": 45,
+                "min": -2.503395073460979e-7,
+                "max": -2.503395073460979e-7
+              },
+              "stand": [
+                327.10847437562205,
+                18.145,
+                106.20980410113108
+              ]
+            },
+            {
+              "id": "cw-home",
+              "plan": {
+                "shell": "ws_v01b_cottage_single_s101",
+                "plot": "cw-home",
+                "local": [
+                  -0.65,
+                  0.35,
+                  -1.935
+                ],
+                "stand": [
+                  0,
+                  0.35,
+                  -1.005
+                ],
+                "alternatives": 81,
+                "placement": {
+                  "instanceId": "creekwind/cw-home-pantry",
+                  "position": [
+                    307.775423,
+                    19.266,
+                    91.992727
+                  ],
+                  "yawDeg": -79,
+                  "params": {
+                    "asset_type": "cupboard"
+                  }
+                }
+              },
+              "fit": {
+                "supports": 1,
+                "n": 45,
+                "min": 4.7683716530855236e-8,
+                "max": 4.7683716530855236e-8
+              },
+              "stand": [
+                306.9865353193649,
+                19.266000000000002,
+                92.80823695964658
+              ]
+            }
+          ]
+        },
+        "events": [],
+        "source": {
+          "src/main.ts": "bd4b87c09e802dadd9e9555c20870c5091514300d13707146ebf8a2447006207",
+          "src/physics.ts": "992441b8a25ffd922b96af4bee41393b8aded0d452563e0c1f79aa0b8028a741",
+          "studio/forge/rustic-lots.ts": "f5ee638ca448ed9c463249b29c74f280583b20ea14eebea3f4eb97bb6db1de45",
+          "studio/forge/rustic-probe.ts": "ab4e191368f952e962c730d1052dceaeb08648b5975e3f25d77518eac3d057de",
+          "studio/forge/rural-pantry.ts": "b436cf4dae2d2ed0226c80eba679358509ec9c44a6017d1012370734bf2814b0",
+          "studio/forge/rural-room.ts": "23d94f1ee30a7161870a531fc8792147d181de528528c336b2cd8630728a6a3e",
+          "studio/forge/rural-contact.ts": "0571686a0a63ab0c27868a035b6a37ae144bc3ce516d210c9c4cd6834a4f63e4",
+          "studio/forge/rural-frame.ts": "87156930b3d6d809445205effb0a40bdb151d61a1f9168a0cdb9adb5d58ec194",
+          "tests/v01g-room-host.mjs": "12cdeec197e84c9c4c594345c796cf46458b79da3de2df6ed17c2c4f1da29d67",
+          "tests/v01g-pantry-joint.mjs": "e304a01f784ff41a6bb611496c7b47277a627ebd95ab2ac09e81633d55462cb5"
+        },
+        "unload": {
+          "removed": 6,
+          "traces": {
+            "steps": 132,
+            "moving": 0,
+            "maxErrorM": 0.000009749203572832446,
+            "maxAngle": 4.2146848510894035e-8
+          }
+        }
+      },
+      "trace": {
+        "steps": 132,
+        "totalM": 3.5079816085024174,
+        "air": 0,
+        "climb": 0,
+        "fly": 0,
+        "swim": 0,
+        "forced": 0,
+        "wet": 0,
+        "out": 0,
+        "crossings": 0,
+        "maxStep": 0.09404667285814619,
+        "maxHorizontal": 0.07673973498213847,
+        "maxChunks": 9,
+        "maxFloor": 0.1321527409553518,
+        "maxPlainFloor": 0.014778797626494367,
+        "maxStepSupportError": 0.02157778535064525,
+        "stepSamples": 13,
+        "risers": [
+          {
+            "id": "cw-home",
+            "first": 94,
+            "peakRay": 0.1321527409553518,
+            "peakSurface": 0.014497184631699689,
+            "last": 96
+          },
+          {
+            "id": "cw-home",
+            "first": 99,
+            "peakRay": 0.05652618885040184,
+            "peakSurface": 0.02157778535064525,
+            "last": 100
+          }
+        ],
+        "maxDoorMm": 0.014155240544491745,
+        "maxAngle": 5.16191365590357e-8,
+        "firstIssue": {
+          "step": 94,
+          "from": [
+            303.50543212890625,
+            19.27796615600586,
+            93.49028778076172
+          ],
+          "to": [
+            303.4307556152344,
+            19.278153076171876,
+            93.50472259521484
+          ],
+          "delta": 0.07605905930019345,
+          "grounded": true,
+          "gap": 0.1321527409553518
+        }
+      }
+    },
+    {
+      "tag": "cold cw-loft",
+      "id": "cw-loft",
+      "step": 0,
+      "xyz": [
+        324.8889,
+        18.1568,
+        106.157
+      ],
+      "region": "windstars.base.network.creekwind",
+      "layer": "L0",
+      "grounded": true,
+      "inside": true,
+      "member": [
+        "cw-loft"
+      ],
+      "rel": [
+        0.0055,
+        0.0118,
+        -1.5531
+      ],
+      "phase": 0,
+      "restoreMm": 11.782,
+      "errMm": 0,
+      "sameProgress": true,
+      "guard": true,
+      "exit": {
+        "tag": "post-restore exit cw-loft",
+        "id": "cw-loft",
+        "step": 132,
+        "xyz": [
+          321.4354,
+          17.9902,
+          106.5333
+        ],
+        "region": "windstars.base.network.creekwind",
+        "layer": "L0",
+        "grounded": true,
+        "inside": false,
+        "member": [],
+        "rel": [
+          0.0187,
+          -0.1548,
+          1.9208
+        ],
+        "phase": 1,
+        "restoreMm": 13.155
+      },
+      "furniture": {
+        "key": "670344a5f103b8400c23622dcd9c847fc602bd75fd5cddc5655377e25bb32e2b",
+        "overlay": {
+          "negative": [],
+          "colliders": 6,
+          "buffers": 2,
+          "ms": 37.600000001490116,
+          "plans": [
+            {
+              "id": "cw-loft",
+              "plan": {
+                "shell": "ws_v01b_cottage_loft_s101",
+                "plot": "cw-loft",
+                "local": [
+                  -1.32,
+                  0.4,
+                  -2.1149999999999998
+                ],
+                "stand": [
+                  -0.67,
+                  0.4,
+                  -1.185
+                ],
+                "alternatives": 133,
+                "placement": {
+                  "instanceId": "creekwind/cw-loft-pantry",
+                  "position": [
+                    327.965436,
+                    18.145,
+                    105.466153
+                  ],
+                  "yawDeg": -84,
+                  "params": {
+                    "asset_type": "cupboard"
+                  }
+                }
+              },
+              "fit": {
+                "supports": 1,
+                "n": 45,
+                "min": -2.503395073460979e-7,
+                "max": -2.503395073460979e-7
+              },
+              "stand": [
+                327.10847437562205,
+                18.145,
+                106.20980410113108
+              ]
+            },
+            {
+              "id": "cw-home",
+              "plan": {
+                "shell": "ws_v01b_cottage_single_s101",
+                "plot": "cw-home",
+                "local": [
+                  -0.65,
+                  0.35,
+                  -1.935
+                ],
+                "stand": [
+                  0,
+                  0.35,
+                  -1.005
+                ],
+                "alternatives": 81,
+                "placement": {
+                  "instanceId": "creekwind/cw-home-pantry",
+                  "position": [
+                    307.775423,
+                    19.266,
+                    91.992727
+                  ],
+                  "yawDeg": -79,
+                  "params": {
+                    "asset_type": "cupboard"
+                  }
+                }
+              },
+              "fit": {
+                "supports": 1,
+                "n": 45,
+                "min": 4.7683716530855236e-8,
+                "max": 4.7683716530855236e-8
+              },
+              "stand": [
+                306.9865353193649,
+                19.266000000000002,
+                92.80823695964658
+              ]
+            }
+          ]
+        },
+        "events": [],
+        "source": {
+          "src/main.ts": "bd4b87c09e802dadd9e9555c20870c5091514300d13707146ebf8a2447006207",
+          "src/physics.ts": "992441b8a25ffd922b96af4bee41393b8aded0d452563e0c1f79aa0b8028a741",
+          "studio/forge/rustic-lots.ts": "f5ee638ca448ed9c463249b29c74f280583b20ea14eebea3f4eb97bb6db1de45",
+          "studio/forge/rustic-probe.ts": "ab4e191368f952e962c730d1052dceaeb08648b5975e3f25d77518eac3d057de",
+          "studio/forge/rural-pantry.ts": "b436cf4dae2d2ed0226c80eba679358509ec9c44a6017d1012370734bf2814b0",
+          "studio/forge/rural-room.ts": "23d94f1ee30a7161870a531fc8792147d181de528528c336b2cd8630728a6a3e",
+          "studio/forge/rural-contact.ts": "0571686a0a63ab0c27868a035b6a37ae144bc3ce516d210c9c4cd6834a4f63e4",
+          "studio/forge/rural-frame.ts": "87156930b3d6d809445205effb0a40bdb151d61a1f9168a0cdb9adb5d58ec194",
+          "tests/v01g-room-host.mjs": "12cdeec197e84c9c4c594345c796cf46458b79da3de2df6ed17c2c4f1da29d67",
+          "tests/v01g-pantry-joint.mjs": "e304a01f784ff41a6bb611496c7b47277a627ebd95ab2ac09e81633d55462cb5"
+        },
+        "unload": {
+          "removed": 6,
+          "traces": {
+            "steps": 132,
+            "moving": 0,
+            "maxErrorM": 0.000009749203572832446,
+            "maxAngle": 4.2146848510894035e-8
+          }
+        }
+      },
+      "trace": {
+        "steps": 132,
+        "totalM": 3.529669448872767,
+        "air": 0,
+        "climb": 0,
+        "fly": 0,
+        "swim": 0,
+        "forced": 0,
+        "wet": 0,
+        "out": 0,
+        "crossings": 0,
+        "maxStep": 0.0912423392504733,
+        "maxHorizontal": 0.07678447691283652,
+        "maxChunks": 9,
+        "maxFloor": 0.1287999200820913,
+        "maxPlainFloor": 0.015325312614439923,
+        "maxStepSupportError": 0.012173295021057129,
+        "stepSamples": 13,
+        "risers": [
+          {
+            "id": "cw-loft",
+            "first": 94,
+            "peakRay": 0.1287999200820913,
+            "peakSurface": 0.012007121576348534,
+            "last": 96
+          },
+          {
+            "id": "cw-loft",
+            "first": 99,
+            "peakRay": 0.1108294177055349,
+            "peakSurface": 0.012062554957819827,
+            "last": 101
+          }
+        ],
+        "maxDoorMm": 0.015172365969019289,
+        "maxAngle": 7.300048299977715e-8,
+        "firstIssue": {
+          "step": 94,
+          "from": [
+            323.1669921875,
+            18.15717185974121,
+            106.34016418457031
+          ],
+          "to": [
+            323.09136962890625,
+            18.1537996673584,
+            106.34819793701172
+          ],
+          "delta": 0.07612282330563976,
+          "grounded": true,
+          "gap": 0.1287999200820913
+        }
+      }
+    }
+  ],
+  "stops": [
+    {
+      "tag": "old B24 start",
+      "step": 0,
+      "xyz": [
+        239.9995,
+        21.5229,
+        131.9995
+      ],
+      "region": "windstars.base.site.meadow",
+      "layer": "L0",
+      "grounded": true,
+      "inside": false,
+      "member": [],
+      "restoreMm": 20.187
+    },
+    {
+      "tag": "new shore",
+      "step": 205,
+      "xyz": [
+        250.9825,
+        23.8252,
+        131.9747
+      ],
+      "region": "windstars.base.network.creekwind",
+      "layer": "L0",
+      "grounded": true,
+      "inside": false,
+      "member": [],
+      "restoreMm": 18.646
+    },
+    {
+      "tag": "west junction",
+      "step": 929,
+      "xyz": [
+        295.8972,
+        20.6552,
+        113.0476
+      ],
+      "region": "windstars.base.network.creekwind",
+      "layer": "L0",
+      "grounded": true,
+      "inside": false,
+      "member": [],
+      "restoreMm": 16.499
+    },
+    {
+      "tag": "cw-home lane",
+      "id": "cw-home",
+      "step": 1244,
+      "xyz": [
+        299.8075,
+        19.4741,
+        94.1702
+      ],
+      "region": "windstars.base.network.creekwind",
+      "layer": "L0",
+      "grounded": true,
+      "inside": false,
+      "member": [],
+      "rel": [
+        -0.0328,
+        0.2081,
+        3.9221
+      ],
+      "phase": 0,
+      "restoreMm": 15.16
+    },
+    {
+      "tag": "cw-home outside",
+      "id": "cw-home",
+      "step": 1322,
+      "xyz": [
+        301.1111,
+        19.3058,
+        93.9549
+      ],
+      "region": "windstars.base.network.creekwind",
+      "layer": "L0",
+      "grounded": true,
+      "inside": false,
+      "member": [],
+      "rel": [
+        0.0045,
+        0.0398,
+        2.6013
+      ],
+      "phase": 0,
+      "restoreMm": 13.871
+    },
+    {
+      "tag": "cw-home approach",
+      "id": "cw-home",
+      "step": 1416,
+      "xyz": [
+        302.6808,
+        19.1473,
+        93.6509
+      ],
+      "region": "windstars.base.network.creekwind",
+      "layer": "L0",
+      "grounded": true,
+      "inside": false,
+      "member": [],
+      "rel": [
+        0.0056,
+        -0.1187,
+        1.0024
+      ],
+      "prompt": "开门",
+      "phase": 0,
+      "restoreMm": 13.251
+    },
+    {
+      "tag": "cw-home touch open",
+      "id": "cw-home",
+      "step": 1456,
+      "xyz": [
+        302.6906,
+        19.1464,
+        93.6477
+      ],
+      "region": "windstars.base.network.creekwind",
+      "layer": "L0",
+      "grounded": true,
+      "inside": false,
+      "member": [],
+      "rel": [
+        0.0044,
+        -0.1196,
+        0.9922
+      ],
+      "prompt": "关门",
+      "phase": 1,
+      "restoreMm": 13.353
+    },
+    {
+      "tag": "cw-home room",
+      "id": "cw-home",
+      "step": 1606,
+      "xyz": [
+        305.7405,
+        19.2781,
+        93.0585
+      ],
+      "region": "windstars.base.network.creekwind",
+      "layer": "L0",
+      "grounded": true,
+      "inside": true,
+      "member": [
+        "cw-home"
+      ],
+      "rel": [
+        0.0079,
+        0.0121,
+        -2.1141
+      ],
+      "phase": 1,
+      "restoreMm": 12.062
+    },
+    {
+      "tag": "cw-home touch close",
+      "id": "cw-home",
+      "step": 2142,
+      "xyz": [
+        305.2056,
+        19.2781,
+        93.1618
+      ],
+      "region": "windstars.base.network.creekwind",
+      "layer": "L0",
+      "grounded": true,
+      "inside": true,
+      "member": [
+        "cw-home"
+      ],
+      "rel": [
+        0.0072,
+        0.0121,
+        -1.5694
+      ],
+      "phase": 0,
+      "restoreMm": 12.075
+    },
+    {
+      "tag": "cw-home inside closed",
+      "id": "cw-home",
+      "step": 2142,
+      "xyz": [
+        305.2056,
+        19.2781,
+        93.1618
+      ],
+      "region": "windstars.base.network.creekwind",
+      "layer": "L0",
+      "grounded": true,
+      "inside": true,
+      "member": [
+        "cw-home"
+      ],
+      "rel": [
+        0.0072,
+        0.0121,
+        -1.5694
+      ],
+      "phase": 0,
+      "restoreMm": 12.075
+    },
+    {
+      "tag": "cw-home sweep blocked",
+      "id": "cw-home",
+      "step": 2190,
+      "xyz": [
+        304.671,
+        19.2781,
+        93.2649
+      ],
+      "region": "windstars.base.network.creekwind",
+      "layer": "L0",
+      "grounded": true,
+      "inside": true,
+      "member": [
+        "cw-home"
+      ],
+      "rel": [
+        0.0064,
+        0.0121,
+        -1.0248
+      ],
+      "prompt": "退后开门",
+      "phase": 0,
+      "restoreMm": 12.1
+    },
+    {
+      "tag": "cw-home sweep rejected",
+      "id": "cw-home",
+      "step": 2224,
+      "xyz": [
+        304.6708,
+        19.2781,
+        93.2649
+      ],
+      "region": "windstars.base.network.creekwind",
+      "layer": "L0",
+      "grounded": true,
+      "inside": true,
+      "member": [
+        "cw-home"
+      ],
+      "rel": [
+        0.0064,
+        0.0121,
+        -1.0246
+      ],
+      "prompt": "退后开门",
+      "phase": 0,
+      "restoreMm": 12.1
+    },
+    {
+      "tag": "cw-home clear of sweep",
+      "id": "cw-home",
+      "step": 2258,
+      "xyz": [
+        304.8773,
+        19.278,
+        93.225
+      ],
+      "region": "windstars.base.network.creekwind",
+      "layer": "L0",
+      "grounded": true,
+      "inside": true,
+      "member": [
+        "cw-home"
+      ],
+      "rel": [
+        0.0066,
+        0.012,
+        -1.235
+      ],
+      "prompt": "开门",
+      "phase": 0,
+      "restoreMm": 11.982
+    },
+    {
+      "tag": "cw-home touch open",
+      "id": "cw-home",
+      "step": 2298,
+      "xyz": [
+        304.8776,
+        19.2779,
+        93.2249
+      ],
+      "region": "windstars.base.network.creekwind",
+      "layer": "L0",
+      "grounded": true,
+      "inside": true,
+      "member": [
+        "cw-home"
+      ],
+      "rel": [
+        0.0066,
+        0.0119,
+        -1.2353
+      ],
+      "prompt": "关门",
+      "phase": 1,
+      "restoreMm": 11.884
+    },
+    {
+      "tag": "cw-home touch close",
+      "id": "cw-home",
+      "step": 2451,
+      "xyz": [
+        302.6835,
+        19.147,
+        93.6478
+      ],
+      "region": "windstars.base.network.creekwind",
+      "layer": "L0",
+      "grounded": true,
+      "inside": false,
+      "member": [],
+      "rel": [
+        0.0031,
+        -0.119,
+        0.9992
+      ],
+      "prompt": "开门",
+      "phase": 0,
+      "restoreMm": 13.352
+    },
+    {
+      "tag": "cw-home left",
+      "id": "cw-home",
+      "step": 2541,
+      "xyz": [
+        301.1092,
+        19.3058,
+        93.9458
+      ],
+      "region": "windstars.base.network.creekwind",
+      "layer": "L0",
+      "grounded": true,
+      "inside": false,
+      "member": [],
+      "rel": [
+        -0.0048,
+        0.0398,
+        2.6014
+      ],
+      "phase": 0,
+      "restoreMm": 13.938
+    },
+    {
+      "tag": "cw-home rejoined",
+      "id": "cw-home",
+      "step": 2588,
+      "xyz": [
+        299.7705,
+        19.4833,
+        94.2551
+      ],
+      "region": "windstars.base.network.creekwind",
+      "layer": "L0",
+      "grounded": true,
+      "inside": false,
+      "member": [],
+      "rel": [
+        0.0433,
+        0.2173,
+        3.9745
+      ],
+      "phase": 0,
+      "restoreMm": 15.384
+    },
+    {
+      "tag": "back to junction",
+      "step": 2882,
+      "xyz": [
+        296.0058,
+        20.644,
+        112.8671
+      ],
+      "region": "windstars.base.network.creekwind",
+      "layer": "L0",
+      "grounded": true,
+      "inside": false,
+      "member": [],
+      "restoreMm": 16.304
+    },
+    {
+      "tag": "main to loop",
+      "step": 3269,
+      "xyz": [
+        314.9123,
+        19.1023,
+        93.9534
+      ],
+      "region": "windstars.base.network.creekwind",
+      "layer": "L0",
+      "grounded": true,
+      "inside": false,
+      "member": [],
+      "restoreMm": 13.391
+    },
+    {
+      "tag": "cw-loft lane",
+      "id": "cw-loft",
+      "step": 3526,
+      "xyz": [
+        319.101,
+        18.0663,
+        108.3826
+      ],
+      "region": "windstars.base.network.creekwind",
+      "layer": "L0",
+      "grounded": true,
+      "inside": false,
+      "member": [],
+      "rel": [
+        1.6139,
+        -0.0787,
+        4.4357
+      ],
+      "phase": 0,
+      "restoreMm": 13.375
+    },
+    {
+      "tag": "cw-loft outside",
+      "id": "cw-loft",
+      "step": 3648,
+      "xyz": [
+        320.7595,
+        18.0235,
+        106.5907
+      ],
+      "region": "windstars.base.network.creekwind",
+      "layer": "L0",
+      "grounded": true,
+      "inside": false,
+      "member": [],
+      "rel": [
+        0.0051,
+        -0.1215,
+        2.599
+      ],
+      "phase": 0,
+      "restoreMm": 13.441
+    },
+    {
+      "tag": "cw-loft approach",
+      "id": "cw-loft",
+      "step": 3742,
+      "xyz": [
+        322.3409,
+        17.9527,
+        106.4193
+      ],
+      "region": "windstars.base.network.creekwind",
+      "layer": "L0",
+      "grounded": true,
+      "inside": false,
+      "member": [],
+      "rel": [
+        0,
+        -0.1923,
+        1.0083
+      ],
+      "prompt": "开门",
+      "phase": 0,
+      "restoreMm": 13.101
+    },
+    {
+      "tag": "cw-loft touch open",
+      "id": "cw-loft",
+      "step": 3782,
+      "xyz": [
+        322.3458,
+        17.952,
+        106.427
+      ],
+      "region": "windstars.base.network.creekwind",
+      "layer": "L0",
+      "grounded": true,
+      "inside": false,
+      "member": [],
+      "rel": [
+        0.0082,
+        -0.193,
+        1.0043
+      ],
+      "prompt": "关门",
+      "phase": 1,
+      "restoreMm": 13.135
+    },
+    {
+      "tag": "cw-loft room",
+      "id": "cw-loft",
+      "step": 3935,
+      "xyz": [
+        325.4453,
+        18.157,
+        106.0994
+      ],
+      "region": "windstars.base.network.creekwind",
+      "layer": "L0",
+      "grounded": true,
+      "inside": true,
+      "member": [
+        "cw-loft"
+      ],
+      "rel": [
+        0.0063,
+        0.012,
+        -2.1125
+      ],
+      "phase": 1,
+      "restoreMm": 12.016
+    },
+    {
+      "tag": "cw-loft touch close",
+      "id": "cw-loft",
+      "step": 4479,
+      "xyz": [
+        324.8889,
+        18.1568,
+        106.157
+      ],
+      "region": "windstars.base.network.creekwind",
+      "layer": "L0",
+      "grounded": true,
+      "inside": true,
+      "member": [
+        "cw-loft"
+      ],
+      "rel": [
+        0.0055,
+        0.0118,
+        -1.5531
+      ],
+      "phase": 0,
+      "restoreMm": 11.782
+    },
+    {
+      "tag": "cw-loft inside closed",
+      "id": "cw-loft",
+      "step": 4479,
+      "xyz": [
+        324.8889,
+        18.1568,
+        106.157
+      ],
+      "region": "windstars.base.network.creekwind",
+      "layer": "L0",
+      "grounded": true,
+      "inside": true,
+      "member": [
+        "cw-loft"
+      ],
+      "rel": [
+        0.0055,
+        0.0118,
+        -1.5531
+      ],
+      "phase": 0,
+      "restoreMm": 11.782
+    },
+    {
+      "tag": "cw-loft sweep blocked",
+      "id": "cw-loft",
+      "step": 4526,
+      "xyz": [
+        324.373,
+        18.157,
+        106.2119
+      ],
+      "region": "windstars.base.network.creekwind",
+      "layer": "L0",
+      "grounded": true,
+      "inside": true,
+      "member": [
+        "cw-loft"
+      ],
+      "rel": [
+        0.0061,
+        0.012,
+        -1.0343
+      ],
+      "prompt": "退后开门",
+      "phase": 0,
+      "restoreMm": 12.014
+    },
+    {
+      "tag": "cw-loft sweep rejected",
+      "id": "cw-loft",
+      "step": 4560,
+      "xyz": [
+        324.3728,
+        18.1568,
+        106.2119
+      ],
+      "region": "windstars.base.network.creekwind",
+      "layer": "L0",
+      "grounded": true,
+      "inside": true,
+      "member": [
+        "cw-loft"
+      ],
+      "rel": [
+        0.0061,
+        0.0118,
+        -1.0341
+      ],
+      "prompt": "退后开门",
+      "phase": 0,
+      "restoreMm": 11.814
+    },
+    {
+      "tag": "cw-loft clear of sweep",
+      "id": "cw-loft",
+      "step": 4593,
+      "xyz": [
+        324.5574,
+        18.1571,
+        106.1922
+      ],
+      "region": "windstars.base.network.creekwind",
+      "layer": "L0",
+      "grounded": true,
+      "inside": true,
+      "member": [
+        "cw-loft"
+      ],
+      "rel": [
+        0.0058,
+        0.0121,
+        -1.2197
+      ],
+      "prompt": "开门",
+      "phase": 0,
+      "restoreMm": 12.098
+    },
+    {
+      "tag": "cw-loft touch open",
+      "id": "cw-loft",
+      "step": 4633,
+      "xyz": [
+        324.5576,
+        18.1571,
+        106.1922
+      ],
+      "region": "windstars.base.network.creekwind",
+      "layer": "L0",
+      "grounded": true,
+      "inside": true,
+      "member": [
+        "cw-loft"
+      ],
+      "rel": [
+        0.0058,
+        0.0121,
+        -1.2199
+      ],
+      "prompt": "关门",
+      "phase": 1,
+      "restoreMm": 12.058
+    },
+    {
+      "tag": "cw-loft touch close",
+      "id": "cw-loft",
+      "step": 4785,
+      "xyz": [
+        322.3452,
+        17.9517,
+        106.4322
+      ],
+      "region": "windstars.base.network.creekwind",
+      "layer": "L0",
+      "grounded": true,
+      "inside": false,
+      "member": [],
+      "rel": [
+        0.0133,
+        -0.1933,
+        1.0055
+      ],
+      "prompt": "开门",
+      "phase": 0,
+      "restoreMm": 13.225
+    },
+    {
+      "tag": "cw-loft left",
+      "id": "cw-loft",
+      "step": 4874,
+      "xyz": [
+        320.7657,
+        18.0234,
+        106.5853
+      ],
+      "region": "windstars.base.network.creekwind",
+      "layer": "L0",
+      "grounded": true,
+      "inside": false,
+      "member": [],
+      "rel": [
+        0.0004,
+        -0.1216,
+        2.5923
+      ],
+      "phase": 0,
+      "restoreMm": 13.42
+    },
+    {
+      "tag": "cw-loft rejoined",
+      "id": "cw-loft",
+      "step": 4930,
+      "xyz": [
+        319.2101,
+        18.0633,
+        108.1629
+      ],
+      "region": "windstars.base.network.creekwind",
+      "layer": "L0",
+      "grounded": true,
+      "inside": false,
+      "member": [],
+      "rel": [
+        1.4068,
+        -0.0817,
+        4.3043
+      ],
+      "phase": 0,
+      "restoreMm": 13.296
+    },
+    {
+      "tag": "loop to main",
+      "step": 5165,
+      "xyz": [
+        314.9762,
+        19.0967,
+        94.037
+      ],
+      "region": "windstars.base.network.creekwind",
+      "layer": "L0",
+      "grounded": true,
+      "inside": false,
+      "member": [],
+      "restoreMm": 13.176
+    },
+    {
+      "tag": "back to seam",
+      "step": 6253,
+      "xyz": [
+        251.0894,
+        23.8495,
+        132.0924
+      ],
+      "region": "windstars.base.network.creekwind",
+      "layer": "L0",
+      "grounded": true,
+      "inside": false,
+      "member": [],
+      "restoreMm": 18.434
+    },
+    {
+      "tag": "B24 returned",
+      "step": 6452,
+      "xyz": [
+        239.9532,
+        21.5218,
+        132.0863
+      ],
+      "region": "windstars.base.site.meadow",
+      "layer": "L0",
+      "grounded": true,
+      "inside": false,
+      "member": [],
+      "restoreMm": 19.786
+    }
+  ],
+  "shots": {
+    "cw-home-facade": {
+      "sha256": "d3c89c1b18efc9026f1efe988e9a7f8123b7c5dd12fecb36e20bca84819c4c75",
+      "calls": 62,
+      "tris": 268753,
+      "frame": 2,
+      "vegetation": [
+        {
+          "layer": "undergrowth",
+          "key": "18,5",
+          "generated": 22,
+          "removed": 0,
+          "kept": 22,
+          "before": 865,
+          "after": 865
+        },
+        {
+          "layer": "undergrowth",
+          "key": "18,6",
+          "generated": 22,
+          "removed": 0,
+          "kept": 22,
+          "before": 1180,
+          "after": 1180
+        },
+        {
+          "layer": "undergrowth",
+          "key": "19,5",
+          "generated": 30,
+          "removed": 4,
+          "kept": 26,
+          "before": 1530,
+          "after": 1430
+        },
+        {
+          "layer": "undergrowth",
+          "key": "19,6",
+          "generated": 22,
+          "removed": 0,
+          "kept": 22,
+          "before": 1410,
+          "after": 1410
+        },
+        {
+          "layer": "meadow",
+          "key": "30,8",
+          "generated": 1269,
+          "removed": 8,
+          "kept": 1261,
+          "before": 16614,
+          "after": 16497
+        },
+        {
+          "layer": "meadow",
+          "key": "30,9",
+          "generated": 1185,
+          "removed": 503,
+          "kept": 682,
+          "before": 16089,
+          "after": 8919
+        }
+      ]
+    },
+    "cw-home-cupboard": {
+      "sha256": "74cf0a5c735fd918bed81d0cbdb6108de477e72bd2ebeff1be04b2392923241b",
+      "calls": 59,
+      "tris": 267658,
+      "frame": 8,
+      "vegetation": [
+        {
+          "layer": "undergrowth",
+          "key": "18,5",
+          "generated": 22,
+          "removed": 0,
+          "kept": 22,
+          "before": 865,
+          "after": 865
+        },
+        {
+          "layer": "undergrowth",
+          "key": "18,6",
+          "generated": 22,
+          "removed": 0,
+          "kept": 22,
+          "before": 1180,
+          "after": 1180
+        },
+        {
+          "layer": "undergrowth",
+          "key": "19,5",
+          "generated": 30,
+          "removed": 4,
+          "kept": 26,
+          "before": 1530,
+          "after": 1430
+        },
+        {
+          "layer": "undergrowth",
+          "key": "19,6",
+          "generated": 22,
+          "removed": 0,
+          "kept": 22,
+          "before": 1410,
+          "after": 1410
+        },
+        {
+          "layer": "meadow",
+          "key": "30,8",
+          "generated": 1269,
+          "removed": 8,
+          "kept": 1261,
+          "before": 16614,
+          "after": 16497
+        },
+        {
+          "layer": "meadow",
+          "key": "30,9",
+          "generated": 1185,
+          "removed": 503,
+          "kept": 682,
+          "before": 16089,
+          "after": 8919
+        }
+      ]
+    },
+    "cw-home-room": {
+      "sha256": "5fac2179caa5c88d444ac5f85173a0760badfb85f435ff6cd7c1a1a3897dbd8f",
+      "calls": 53,
+      "tris": 233162,
+      "frame": 10,
+      "vegetation": [
+        {
+          "layer": "undergrowth",
+          "key": "18,5",
+          "generated": 22,
+          "removed": 0,
+          "kept": 22,
+          "before": 865,
+          "after": 865
+        },
+        {
+          "layer": "undergrowth",
+          "key": "18,6",
+          "generated": 22,
+          "removed": 0,
+          "kept": 22,
+          "before": 1180,
+          "after": 1180
+        },
+        {
+          "layer": "undergrowth",
+          "key": "19,5",
+          "generated": 30,
+          "removed": 4,
+          "kept": 26,
+          "before": 1530,
+          "after": 1430
+        },
+        {
+          "layer": "undergrowth",
+          "key": "19,6",
+          "generated": 22,
+          "removed": 0,
+          "kept": 22,
+          "before": 1410,
+          "after": 1410
+        },
+        {
+          "layer": "meadow",
+          "key": "30,8",
+          "generated": 1269,
+          "removed": 8,
+          "kept": 1261,
+          "before": 16614,
+          "after": 16497
+        },
+        {
+          "layer": "meadow",
+          "key": "30,9",
+          "generated": 1185,
+          "removed": 503,
+          "kept": 682,
+          "before": 16089,
+          "after": 8919
+        }
+      ]
+    },
+    "cw-loft-facade": {
+      "sha256": "a258a939f2cb2620eab6dad9e3053ad978b1030538a2b4f49f3f059ae736e5bd",
+      "calls": 44,
+      "tris": 235946,
+      "frame": 14,
+      "vegetation": [
+        {
+          "layer": "undergrowth",
+          "key": "20,6",
+          "generated": 42,
+          "removed": 7,
+          "kept": 35,
+          "before": 2445,
+          "after": 1915
+        },
+        {
+          "layer": "meadow",
+          "key": "32,10",
+          "generated": 1440,
+          "removed": 560,
+          "kept": 880,
+          "before": 19611,
+          "after": 11967
+        },
+        {
+          "layer": "meadow",
+          "key": "32,11",
+          "generated": 768,
+          "removed": 14,
+          "kept": 754,
+          "before": 10350,
+          "after": 10161
+        }
+      ]
+    },
+    "cw-loft-cupboard": {
+      "sha256": "feaee7e9c6d8784e1e3d5c82e7d02519a2d24aad213dd7631856d9edddde6637",
+      "calls": 42,
+      "tris": 237822,
+      "frame": 20,
+      "vegetation": [
+        {
+          "layer": "undergrowth",
+          "key": "20,6",
+          "generated": 42,
+          "removed": 7,
+          "kept": 35,
+          "before": 2445,
+          "after": 1915
+        },
+        {
+          "layer": "meadow",
+          "key": "32,10",
+          "generated": 1440,
+          "removed": 560,
+          "kept": 880,
+          "before": 19611,
+          "after": 11967
+        },
+        {
+          "layer": "meadow",
+          "key": "32,11",
+          "generated": 768,
+          "removed": 14,
+          "kept": 754,
+          "before": 10350,
+          "after": 10161
+        }
+      ]
+    },
+    "cw-loft-room": {
+      "sha256": "dff8b685045df2d4f518a8fd003791bc91db1ef7a7c063fac4688c68675cb72e",
+      "calls": 37,
+      "tris": 225622,
+      "frame": 22,
+      "vegetation": [
+        {
+          "layer": "undergrowth",
+          "key": "20,6",
+          "generated": 42,
+          "removed": 7,
+          "kept": 35,
+          "before": 2445,
+          "after": 1915
+        },
+        {
+          "layer": "meadow",
+          "key": "32,10",
+          "generated": 1440,
+          "removed": 560,
+          "kept": 880,
+          "before": 19611,
+          "after": 11967
+        },
+        {
+          "layer": "meadow",
+          "key": "32,11",
+          "generated": 768,
+          "removed": 14,
+          "kept": 754,
+          "before": 10350,
+          "after": 10161
+        }
+      ]
+    }
+  },
+  "negative": [
+    "wrong base",
+    "changed road",
+    "duplicate trial"
+  ],
+  "chromium": "158.0.8127.0",
+  "furniture": {
+    "key": "670344a5f103b8400c23622dcd9c847fc602bd75fd5cddc5655377e25bb32e2b",
+    "overlay": {
+      "negative": [
+        "expired furniture seat",
+        "ambiguous homes",
+        "occupied save",
+        "detached floor",
+        "duplicate furniture overlay"
+      ],
+      "colliders": 6,
+      "buffers": 2,
+      "ms": 22.199999999254942,
+      "plans": [
+        {
+          "id": "cw-loft",
+          "plan": {
+            "shell": "ws_v01b_cottage_loft_s101",
+            "plot": "cw-loft",
+            "local": [
+              -1.32,
+              0.4,
+              -2.1149999999999998
+            ],
+            "stand": [
+              -0.67,
+              0.4,
+              -1.185
+            ],
+            "alternatives": 133,
+            "placement": {
+              "instanceId": "creekwind/cw-loft-pantry",
+              "position": [
+                327.965436,
+                18.145,
+                105.466153
+              ],
+              "yawDeg": -84,
+              "params": {
+                "asset_type": "cupboard"
+              }
+            }
+          },
+          "fit": {
+            "supports": 1,
+            "n": 45,
+            "min": -2.503395073460979e-7,
+            "max": -2.503395073460979e-7
+          },
+          "stand": [
+            327.10847437562205,
+            18.145,
+            106.20980410113108
+          ]
+        },
+        {
+          "id": "cw-home",
+          "plan": {
+            "shell": "ws_v01b_cottage_single_s101",
+            "plot": "cw-home",
+            "local": [
+              -0.65,
+              0.35,
+              -1.935
+            ],
+            "stand": [
+              0,
+              0.35,
+              -1.005
+            ],
+            "alternatives": 81,
+            "placement": {
+              "instanceId": "creekwind/cw-home-pantry",
+              "position": [
+                307.775423,
+                19.266,
+                91.992727
+              ],
+              "yawDeg": -79,
+              "params": {
+                "asset_type": "cupboard"
+              }
+            }
+          },
+          "fit": {
+            "supports": 1,
+            "n": 45,
+            "min": 4.7683716530855236e-8,
+            "max": 4.7683716530855236e-8
+          },
+          "stand": [
+            306.9865353193649,
+            19.266000000000002,
+            92.80823695964658
+          ]
+        }
+      ]
+    },
+    "events": [
+      {
+        "id": "cw-home",
+        "label": "occupied arc",
+        "inside": true,
+        "phase": 0,
+        "prompt": "开启",
+        "local": [
+          0.2119,
+          0.0119,
+          0.931
+        ],
+        "toggles": 0,
+        "refused": 0,
+        "front": 0.3749903440475464,
+        "other": [
+          0
+        ],
+        "grounded": true
+      },
+      {
+        "id": "cw-home",
+        "label": "blocked by player",
+        "inside": true,
+        "phase": 0,
+        "prompt": "开启",
+        "local": [
+          0.2119,
+          0.012,
+          0.931
+        ],
+        "toggles": 0,
+        "refused": 1,
+        "front": 0.3749903440475464,
+        "other": [
+          0
+        ],
+        "grounded": true
+      },
+      {
+        "id": "cw-home",
+        "label": "case seated",
+        "inside": true,
+        "phase": 0,
+        "prompt": "开启",
+        "local": [
+          0.6528,
+          0.012,
+          0.9317
+        ],
+        "toggles": 0,
+        "refused": 1,
+        "front": 0.3749903440475464,
+        "other": [
+          0
+        ],
+        "grounded": true
+      },
+      {
+        "id": "cw-home",
+        "label": "touch cupboard",
+        "inside": true,
+        "phase": 1,
+        "prompt": "关闭",
+        "local": [
+          0.6528,
+          0.012,
+          0.9317
+        ],
+        "toggles": 1,
+        "refused": 1,
+        "front": 0.41497987508773804,
+        "other": [
+          0
+        ],
+        "grounded": true
+      },
+      {
+        "id": "cw-home",
+        "label": "close cupboard",
+        "inside": true,
+        "phase": 0,
+        "prompt": "开启",
+        "local": [
+          0.6528,
+          0.0121,
+          0.9317
+        ],
+        "toggles": 2,
+        "refused": 1,
+        "front": 0.3749903440475464,
+        "other": [
+          0
+        ],
+        "grounded": true
+      },
+      {
+        "id": "cw-loft",
+        "label": "occupied arc",
+        "inside": true,
+        "phase": 0,
+        "prompt": "开启",
+        "local": [
+          0.2182,
+          0.012,
+          0.93
+        ],
+        "toggles": 0,
+        "refused": 0,
+        "front": 0.37500181794166565,
+        "other": [
+          0
+        ],
+        "grounded": true
+      },
+      {
+        "id": "cw-loft",
+        "label": "blocked by player",
+        "inside": true,
+        "phase": 0,
+        "prompt": "开启",
+        "local": [
+          0.218,
+          0.0121,
+          0.93
+        ],
+        "toggles": 0,
+        "refused": 1,
+        "front": 0.37500181794166565,
+        "other": [
+          0
+        ],
+        "grounded": true
+      },
+      {
+        "id": "cw-loft",
+        "label": "case seated",
+        "inside": true,
+        "phase": 0,
+        "prompt": "开启",
+        "local": [
+          0.659,
+          0.012,
+          0.9296
+        ],
+        "toggles": 0,
+        "refused": 1,
+        "front": 0.37500181794166565,
+        "other": [
+          0
+        ],
+        "grounded": true
+      },
+      {
+        "id": "cw-loft",
+        "label": "touch cupboard",
+        "inside": true,
+        "phase": 1,
+        "prompt": "关闭",
+        "local": [
+          0.659,
+          0.0121,
+          0.9296
+        ],
+        "toggles": 1,
+        "refused": 1,
+        "front": 0.41498875617980957,
+        "other": [
+          0
+        ],
+        "grounded": true
+      },
+      {
+        "id": "cw-loft",
+        "label": "close cupboard",
+        "inside": true,
+        "phase": 0,
+        "prompt": "开启",
+        "local": [
+          0.6591,
+          0.012,
+          0.9296
+        ],
+        "toggles": 2,
+        "refused": 1,
+        "front": 0.37500181794166565,
+        "other": [
+          0
+        ],
+        "grounded": true
+      }
+    ],
+    "source": {
+      "src/main.ts": "bd4b87c09e802dadd9e9555c20870c5091514300d13707146ebf8a2447006207",
+      "src/physics.ts": "992441b8a25ffd922b96af4bee41393b8aded0d452563e0c1f79aa0b8028a741",
+      "studio/forge/rustic-lots.ts": "f5ee638ca448ed9c463249b29c74f280583b20ea14eebea3f4eb97bb6db1de45",
+      "studio/forge/rustic-probe.ts": "ab4e191368f952e962c730d1052dceaeb08648b5975e3f25d77518eac3d057de",
+      "studio/forge/rural-pantry.ts": "b436cf4dae2d2ed0226c80eba679358509ec9c44a6017d1012370734bf2814b0",
+      "studio/forge/rural-room.ts": "23d94f1ee30a7161870a531fc8792147d181de528528c336b2cd8630728a6a3e",
+      "studio/forge/rural-contact.ts": "0571686a0a63ab0c27868a035b6a37ae144bc3ce516d210c9c4cd6834a4f63e4",
+      "studio/forge/rural-frame.ts": "87156930b3d6d809445205effb0a40bdb151d61a1f9168a0cdb9adb5d58ec194",
+      "tests/v01g-room-host.mjs": "12cdeec197e84c9c4c594345c796cf46458b79da3de2df6ed17c2c4f1da29d67",
+      "tests/v01g-pantry-joint.mjs": "e304a01f784ff41a6bb611496c7b47277a627ebd95ab2ac09e81633d55462cb5"
+    },
+    "unload": {
+      "removed": 6,
+      "traces": {
+        "steps": 6452,
+        "moving": 92,
+        "maxErrorM": 0.00001538600860533982,
+        "maxAngle": 6.664001874625056e-8
+      }
+    }
+  },
+  "assets": [
+    "ws_v01b_cottage_loft_s101_col.glb",
+    "ws_v01b_cottage_loft_s101_lod0.glb",
+    "ws_v01b_cottage_single_s101_col.glb",
+    "ws_v01b_cottage_single_s101_lod0.glb"
+  ],
+  "homes": [
+    {
+      "key": "cw-loft/door_0_front",
+      "id": "cw-loft",
+      "fit": {
+        "samples": 693,
+        "minEmbed": 0.515,
+        "minFreeboard": 0.023,
+        "frontRise": 0.093
+      },
+      "entry": [
+        323.3437314041666,
+        18.145,
+        106.31389713104433
+      ],
+      "outer": [
+        320.7579744762091,
+        18.145,
+        106.58567113554022
+      ],
+      "colliders": 38,
+      "tris": 1504
+    },
+    {
+      "key": "cw-home/door_0_front",
+      "id": "cw-home",
+      "fit": {
+        "samples": 593,
+        "minEmbed": 0.615,
+        "minFreeboard": 0.032,
+        "frontRise": 0.033
+      },
+      "entry": [
+        303.6637273033946,
+        19.266000000000002,
+        93.45412540899618
+      ],
+      "outer": [
+        301.1114966264306,
+        19.266000000000002,
+        93.9502287969752
+      ],
+      "colliders": 38,
+      "tris": 1264
+    }
+  ],
+  "stationCount": 7,
+  "water": "3a37adbc1c5fb8f541c60d0d9693de41be69aa9d38c7288f0c86168db33200cd",
+  "trace": {
+    "steps": 6452,
+    "totalM": 284.67695422899925,
+    "air": 0,
+    "climb": 0,
+    "fly": 0,
+    "swim": 0,
+    "forced": 0,
+    "wet": 0,
+    "out": 0,
+    "crossings": 2,
+    "maxStep": 0.07880915282869062,
+    "maxHorizontal": 0.07702691279004979,
+    "maxChunks": 9,
+    "maxFloor": 0.1330549168586721,
+    "maxPlainFloor": 0.023531382083891828,
+    "maxStepSupportError": 0.014197074744029037,
+    "stepSamples": 169,
+    "risers": [
+      {
+        "id": "cw-home",
+        "first": 1474,
+        "peakRay": 0.05598497867584129,
+        "peakSurface": 0.012929375210252947,
+        "last": 1475
+      },
+      {
+        "id": "cw-home",
+        "first": 1485,
+        "peakRay": 0.1330549168586721,
+        "peakSurface": 0.014197074744029037,
+        "last": 1495
+      },
+      {
+        "id": "cw-home",
+        "first": 2358,
+        "peakRay": 0.13209933519363304,
+        "peakSurface": 0.01239499693692181,
+        "last": 2365
+      },
+      {
+        "id": "cw-home",
+        "first": 2374,
+        "peakRay": 0.05638689279556175,
+        "peakSurface": 0.013306230337597591,
+        "last": 2375
+      },
+      {
+        "id": "cw-loft",
+        "first": 3796,
+        "peakRay": 0.1103006649017324,
+        "peakSurface": 0.012968587995908165,
+        "last": 3803
+      },
+      {
+        "id": "cw-loft",
+        "first": 3814,
+        "peakRay": 0.1316990900039663,
+        "peakSurface": 0.013314479433781667,
+        "last": 3823
+      },
+      {
+        "id": "cw-loft",
+        "first": 4693,
+        "peakRay": 0.13209963321685692,
+        "peakSurface": 0.01227707909467568,
+        "last": 4700
+      },
+      {
+        "id": "cw-loft",
+        "first": 4709,
+        "peakRay": 0.11075836896896263,
+        "peakSurface": 0.012086741863515327,
+        "last": 4715
+      }
+    ],
+    "maxDoorMm": 0.015172365969019289,
+    "maxAngle": 7.300048299977715e-8,
+    "firstIssue": {
+      "step": 1474,
+      "from": [
+        302.9925537109375,
+        19.15215934753418,
+        93.58921813964844
+      ],
+      "to": [
+        303.01593017578125,
+        19.15618003845215,
+        93.58470916748047
+      ],
+      "delta": 0.024144479577336782,
+      "grounded": true,
+      "gap": 0.05213165760040184
+    }
+  },
+  "oldSlot": true,
+  "waterEnd": "3a37adbc1c5fb8f541c60d0d9693de41be69aa9d38c7288f0c86168db33200cd",
+  "growth": {
+    "rows": [
+      {
+        "id": "cw-loft",
+        "bounds": [
+          321.9672151309192,
+          103.44737905530799,
+          329.1076242286417,
+          110.55262094469201
+        ],
+        "tiles": [
+          {
+            "layer": "meadow",
+            "key": "32,10",
+            "generated": 1440,
+            "removed": 560,
+            "kept": 880,
+            "before": 19611,
+            "after": 11967
+          },
+          {
+            "layer": "meadow",
+            "key": "32,11",
+            "generated": 768,
+            "removed": 14,
+            "kept": 754,
+            "before": 10350,
+            "after": 10161
+          },
+          {
+            "layer": "undergrowth",
+            "key": "20,6",
+            "generated": 42,
+            "removed": 7,
+            "kept": 35,
+            "before": 2445,
+            "after": 1915
+          }
+        ],
+        "hits": {
+          "insideDraws": 586,
+          "removedClumps": 581,
+          "outsideDrawsKept": 189
+        },
+        "changed": 3,
+        "total": 18,
+        "before": "9e4af2b828a5c66b1a0e426c2097922cbf64442a0af0a0922f6709e30ab444cb",
+        "first": "450c54e063c9e425eddb47582979960ed34b2759328ae0ace187b18c9a677883",
+        "restored": "9e4af2b828a5c66b1a0e426c2097922cbf64442a0af0a0922f6709e30ab444cb"
+      },
+      {
+        "id": "cw-home",
+        "bounds": [
+          302.2530915997683,
+          89.48430106690971,
+          309.12028983905475,
+          96.51569893309029
+        ],
+        "tiles": [
+          {
+            "layer": "meadow",
+            "key": "30,8",
+            "generated": 1269,
+            "removed": 8,
+            "kept": 1261,
+            "before": 16614,
+            "after": 16497
+          },
+          {
+            "layer": "meadow",
+            "key": "30,9",
+            "generated": 1185,
+            "removed": 503,
+            "kept": 682,
+            "before": 16089,
+            "after": 8919
+          },
+          {
+            "layer": "undergrowth",
+            "key": "18,5",
+            "generated": 22,
+            "removed": 0,
+            "kept": 22,
+            "before": 865,
+            "after": 865
+          },
+          {
+            "layer": "undergrowth",
+            "key": "18,6",
+            "generated": 22,
+            "removed": 0,
+            "kept": 22,
+            "before": 1180,
+            "after": 1180
+          },
+          {
+            "layer": "undergrowth",
+            "key": "19,5",
+            "generated": 30,
+            "removed": 4,
+            "kept": 26,
+            "before": 1530,
+            "after": 1430
+          },
+          {
+            "layer": "undergrowth",
+            "key": "19,6",
+            "generated": 22,
+            "removed": 0,
+            "kept": 22,
+            "before": 1410,
+            "after": 1410
+          }
+        ],
+        "hits": {
+          "insideDraws": 523,
+          "removedClumps": 515,
+          "outsideDrawsKept": 244
+        },
+        "changed": 6,
+        "total": 18,
+        "before": "7f0d351a066653795eca9d0632c63270e306754a438b3d255fd0b691c4c9baea",
+        "first": "0560e5ad912d64c4eda7c19b3a21d0b2fc97c74ce09e470150e8ae79bfb4ed66",
+        "restored": "7f0d351a066653795eca9d0632c63270e306754a438b3d255fd0b691c4c9baea"
+      }
+    ],
+    "unregistered": 76,
+    "preservedPositionAndWater": true
+  }
+}

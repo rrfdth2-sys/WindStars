@@ -144,3 +144,28 @@ cp tests/v01g-{rural-host,garden-host}.mjs "$THROWAWAY_E_1eafae16/tests/"
 cd "$THROWAWAY_E_1eafae16"
 CHROMIUM=/path/to/chromium WS_NAV_TIMEOUT=180000 node tests/v01g-rural-host.mjs "$G/.studio-build/v01g" --garden
 ```
+
+## G.7 · 两屋一模双实例，真实室内柜门联动（隔离）
+
+在 V01-B06 `b3a7c9adb187d4b1cd7f41d30805ea7a9176c2c5`（tree `306be4037c771c89a8fe1ec372d3be41f4d63ad8`）一次性副本施工，继承 F02 配对地形、B 两户、真实地基及既有门禁。**不用正式地图，不创建通用存档字段。** G.2 柜体 `front-clear.2` 仅作运动验证基线：本次观察到门后仍是实心木箱，储物空间与美术准入 HOLD。
+
+- [离线](../checks/v01g/room-layout.json)：核对两屋实件 GLB 的 LOD0/COL 和锚点，按后墙、窗、既有家具、门口、人物可达性和柜门全转弧自动选位。10 个负例。新旧顺序得到相同快照 `670344a5f103b8400c23622dcd9c847fc602bd75fd5cddc5655377e25bb32e2b`，2 个实例仅 1 个模型。无坡度参数的输入仍是 .1，最初误读为 .2 已纠正，未改旧 ID。
+- [运行](../checks/v01g/room-host.json)：从 B24 一侧连续进入村庄，行走、开门、两户各进入柜门扫掠区点按被拒、侧移再点开关、离屋，回原图。Chromium/Rapier 6452 步、284.677 m、两次过界，0 腾空、自动攀爬、飞行、强制位移；两柜依次独立开关，92 运动步跟随误差 ≤0.0154 mm。实地基 90 个射线座点；地面与楼板区分，原土壤规则不变。额外拒绝过期位置、重号房屋、旧档重叠位置输入、缺地基、重复挂载，不遗留物件。两次新开页各 132 步，复原偏差 0.196 / 0 mm，进度与旧槽哨兵保留，均能再开屋门离开。柜门状态不持久化，未替代正式存档回归。
+- [菜地回归](../checks/v01g/room-garden.json)：抽取公共模型缓存释放后，G.6b 387 步、42 碰撞、近远近 1132/808/1132，卸载无新增节点或碰撞。真实 DEV 截图两张及运行回执私有包 SHA-256 `6f2dfa56faaffd4f4c65a5b0bcdad3954b9cef95adea4f2a812b9173cc2d58d6`。
+- [生产隔离](../checks/v01g/room-prod.json)：早期 G.6a 的 16 文件对照只是同等输入的烟测，缺四个大文件，不能代表完整资源。G.7 首次启动缺 pavilion，补齐已授权相同 public 资源后重新启动；本次完整 Vite 输出对照 F02 排序散列和全部字节一致，20 文件 / 18,435,611 B；这不是 Android 验收。APK、真机 NOT RUN，正式准入 0。
+
+复跑：在 G.2 的 mechanics 快照存在后，先以 B06 自带的真实测试前置条件准备两个地形文件和四个私有 S101 GLB，补齐 B24 public，在一次性 B06 副本执行（G、B 为绝对路径）：
+
+```sh
+cd "$G"
+node tests/v01g-room.mjs "$V01G_ZIP" "$B" > checks/v01g/room-layout.json
+cp studio/forge/rural-{frame,room,contact,pantry}.ts "$B/studio/forge/"
+cp tests/v01g-room-host.mjs "$B/tests/"
+cd "$B"
+test "$(sha256sum tests/v01b-joint.mjs | cut -d' ' -f1)" = f77c4674be44b19d8fffecf5da1a46e745bf2cb709659a427d31a3a156263f46
+patch --batch -s -o tests/v01g-pantry-joint.mjs tests/v01b-joint.mjs < "$G/tests/v01g-room.patch"
+node_modules/.bin/tsc --noEmit
+CHROMIUM=/path/to/chromium WS_NAV_TIMEOUT=180000 V01G_CACHE="$G/.studio-build/v01g" V01_OUT=.studio-build/g7-room node tests/v01g-pantry-joint.mjs
+```
+
+先释放家具，再释放住宅；附加物都由测试入口显式开启。移除一次性副本可完全回滚。

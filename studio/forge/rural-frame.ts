@@ -27,7 +27,9 @@ export function fieldFrame(instance:Instance,kind:string){
 
 // The same footprint sampler seats a candidate offline and checks it against
 // live geometry. Positive depth is soil covering the bottom, not hovering.
-export function groundContact(model:Model,instance:Instance,height:(x:number,z:number)=>number,fit=false){
+export function groundContact(model:Model,instance:Instance,height:(x:number,z:number)=>number,fit=false,
+    bearing:"soil"|"floor"="soil"){
+  check(bearing==="soil"||bearing==="floor"&&model.local.asset_type==="cupboard"&&!fit,"bad bearing");
   const q=fieldFrame(instance,model.local.asset_type);
   const origin=new T.Vector3(...instance.position);
   let min=Infinity,max=-Infinity,n=0;
@@ -41,8 +43,9 @@ export function groundContact(model:Model,instance:Instance,height:(x:number,z:n
       const p=new T.Vector3(T.MathUtils.lerp(b.min[0],b.max[0],i/nx),b.min[1],
         T.MathUtils.lerp(b.min[2],b.max[2],j/nz)).applyQuaternion(q).add(origin);
       const embed=height(p.x,p.z)-p.y;
-      check(Number.isFinite(embed) && (fit || (embed>=.020-1e-6 && embed<=.15 &&
-        embed<=b.max[1]-b.min[1]-.01)),"unsupported/buried");
+      const seated=bearing==="floor"?Math.abs(embed)<=.0005:
+        embed>=.020-1e-6 && embed<=.15 && embed<=b.max[1]-b.min[1]-.01;
+      check(Number.isFinite(embed) && (fit || seated),"unsupported/buried");
       n++;min=Math.min(min,embed);max=Math.max(max,embed);
     }
   }
