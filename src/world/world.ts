@@ -1,4 +1,4 @@
-import { districts, districtAt } from "../cartography/active";
+import { districts, districtAt, volumeWorldLab } from "../cartography/active";
 import { buildInfrastructure } from "../cartography/roads";
 import {diveSites,siteAt,sitePrefix} from "../cartography/water/discovery";
 import { skyways, westSpur } from "../cartography/skyways";
@@ -33,6 +33,7 @@ export type Point = {
 };
 type Place = { point: Point; origin: T.Vector3; gem: T.Group; house?: House };
 export type Interaction = { prompt: string; action: () => void };
+type VolumeLabRegion = {id:string;title:string;layer:"L-1"|"L-2"};
 const zero = new V();
 export class WorldCore {
   readonly markers = [
@@ -59,6 +60,19 @@ export class WorldCore {
   readonly cavern: ReturnType<typeof caverns>;
   origins = new Map<string, T.Vector3>();
   points: Point[] = [];
+  private volumeAt?: (p:T.Vector3)=>VolumeLabRegion|null;
+  registerVolumeWorldLab(regions:readonly VolumeLabRegion[], locate:(p:T.Vector3)=>VolumeLabRegion|null){
+    if(!import.meta.env.DEV || !volumeWorldLab || this.volumeAt) throw Error("隔离叠洞启动条件不满足");
+    if(regions.length!==2||new Set(regions.map(r=>r.id)).size!==regions.length||regions.some(r=>
+      !/^p3-generated-(upper|lower)$/.test(r.id)||this.origins.has(networkId(r.id))))
+      throw Error("隔离叠洞区域冲突");
+    const allowed=new Map(regions.map(r=>[r.id,r]));
+    for(const r of regions)this.origins.set(networkId(r.id),new V());
+    this.volumeAt=p=>{
+      const found=locate(p), registered=found&&allowed.get(found.id);
+      return found&&registered&&registered.layer===found.layer?registered:null;
+    };
+  }
   constructor(
     scene: T.Scene,
     private phys: Physics,
@@ -206,6 +220,8 @@ export class WorldCore {
     });
   }
   label(p: T.Vector3) {
+    const volume=this.volumeAt?.(p);
+    if(volume)return volume.title;
     const place = this.local(p);
     if (!place) {
       for (const c of this.phys.carriers)
@@ -252,9 +268,11 @@ export class WorldCore {
     );
   }
   inside(p: T.Vector3) {
-    return !!depthRegion(p) || !!this.local(p)?.house?.inside(p);
+    return !!this.volumeAt?.(p) || !!depthRegion(p) || !!this.local(p)?.house?.inside(p);
   }
   layer(p: T.Vector3): Layer {
+    const volume=this.volumeAt?.(p);
+    if(volume)return volume.layer;
     const local = this.local(p);
     if (local) return local.point.layer;
     const ride = this.phys.carriers.find(
@@ -274,6 +292,8 @@ export class WorldCore {
         : "L0";
   }
   identify(p: T.Vector3) {
+    const volume=this.volumeAt?.(p);
+    if(volume)return networkId(volume.id);
     if (
       this.origins.has(westSpur) &&
       p.x >= 105.4 &&
@@ -331,17 +351,19 @@ export class WorldCore {
       SITE_IDS[area(p.x, p.z, p.y)] === location.region &&
       !!districtAt(p.x, p.z);
     if (legacy) p.y = ground(p.x, p.z);
+    const volume=this.volumeAt?.(p);
+    const matchingDry=!!(volume&&networkId(volume.id)===location.region&&volume.layer===location.layer);
     if (
       Math.abs(p.x) > 248 ||
       Math.abs(p.z) > 248 ||
       p.y > 151 ||
       p.y < -34 ||
-      (p.y < -10 && !below(p) && !pool(p)) ||
+      (p.y < -10 && !matchingDry && !below(p) && !pool(p)) ||
       this.layer(p) !== location.layer ||
       (!legacy && this.identify(p) !== location.region)
     )
       return null;
-    const wet=pool(p);
+    const wet=matchingDry?undefined:pool(p);
     const swimming=!!wet && p.y < wet.surfaceY-.08;
     if (!this.phys.canStand(p, swimming)) return null;
     if (swimming) return p;
