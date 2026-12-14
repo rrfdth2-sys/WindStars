@@ -1,0 +1,30 @@
+{
+  "schema": "windstars.b25.storage-control/1",
+  "source": "294264c3788ac6511e1318cb859633afb8957daf",
+  "sourceClosure": "ea3afb5b242d787ff07460f7f4af3e663838a3b61ec9a65670e5da6154e67868",
+  "command": "npm run test:storage",
+  "passed": 21,
+  "tests": [
+    "inspection cannot modify enabled packs",
+    "concurrent install rejected by generation",
+    "offline first launch reads immutable slot",
+    "offline restart after commit",
+    "unconfirmed phase journaled",
+    "interrupted launch rolls back",
+    "failed scene rolls back",
+    "corruption on disk rejects trial",
+    "two packages coexist and update",
+    "old package remained available across clean",
+    "only unreferenced object removed",
+    "uninstall leaves other namespace intact",
+    "old bytes backed up before v2 migration",
+    "stable v1 numbering and deduplication",
+    "repeat launch is idempotent",
+    "stale tab cannot overwrite active progress",
+    "export import roundtrip",
+    "tampered backup rejected",
+    "explicit import preserves previous save",
+    "export prior snapshot",
+    "invalid save protected from overwrite"
+  ]
+}
