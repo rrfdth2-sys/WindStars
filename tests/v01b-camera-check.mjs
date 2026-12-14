@@ -46,6 +46,22 @@ for(const home of ['cw-home','cw-loft']){
   const movement=frames=>Math.max(...frames.slice(1).map((r,i)=>gap(r.camera,frames[i].camera)));
   output.rows.push({home,angleRad:.2,gridRays:41*23,maxActorDeltaMm:1000*Math.max(...pos.map((v,i)=>gap(v.actor,neg[i].actor))),control:neg.map(r=>r.visual),guard:pos.map(r=>r.visual),maxNeighborCameraDeltaM:[movement(neg),movement(pos)]});
 }
+const motionGate = .25; // m per measured 0.05 rad step, scoped to these two measured stops.
+if(process.argv[4]){
+ const held=read(process.argv[4]);
+ output.schema='windstars.rustic.camera/2';
+ output.held=held.sha;
+ for(const row of output.rows){
+  const lower=held.data.camera.filter(f=>f.id===row.home);
+  assert.equal(lower.length,9);
+  const prior=Math.max(...lower.slice(1).map((r,i)=>gap(r.camera,lower[i].camera)));
+  if(row.home==='cw-home')assert(prior>.9,'control no longer exhibits the shoulder jump');
+  const [old,newer]=row.maxNeighborCameraDeltaM;
+  row.interimJumpM=prior;
+  row.gateM=motionGate;
+  assert(newer<motionGate && newer<prior && newer<=old+.01,'camera jump or regression: '+row.home);
+ }
+}
 output.fixture=await withBrowser(async page=>{
   await page.goto('/__blank');
   return page.evaluate(async()=>{
@@ -74,6 +90,11 @@ output.fixture=await withBrowser(async page=>{
       const centre=phys.ray(o,b,3.04), capped=test(4);
       check(centre===3.04 && capped>0 && capped<3.04,'no off-axis leaf');
       check(test(.50)===.50,'overrode nearer host blocker');
+      const shoulder=o.clone().add(new V(.92,0,0));
+      const shifted=lod.clearance(shoulder,b,3.04);
+      const away=lod.clearance(o,b.clone().negate(),3.04);
+      check(shifted<=capped+.01,'unsafe overshoot in alternate shoulder');
+      check(away===3.04,'look-away should be unchanged');
       player.z=5;
       check(test(4)===3.04,'outside affected');
       player.z=-1;
@@ -86,7 +107,7 @@ output.fixture=await withBrowser(async page=>{
       lod.clearance=third;
       later();
       check(lod.clearance===third,'overwrote later owner');
-      return {scope:'separate Rapier fixture with an analytical panel, not the game walk',radius,centre,capped,denied,nearerPreserved:true,outsidePreserved:true,movedPreserved:true,releaseTwice:true,laterOwnerPreserved:true};
+      return {scope:'separate Rapier fixture with an analytical panel, not the game walk',radius,centre,capped,shifted,away,denied,nearerPreserved:true,outsidePreserved:true,movedPreserved:true,releaseTwice:true,laterOwnerPreserved:true};
     }finally{phys.world.free();}
   });
 });
