@@ -1,0 +1,72 @@
+{
+  "source": "a560ffce1c000a76abc3cde1420c6fc8b9aa87a7",
+  "entry": "actual browser Chromium, Three/Rapier game",
+  "input": "keyboard Z/Space and Chromium native touch",
+  "facing": "fixed review camera",
+  "frames": 134,
+  "fps": 15,
+  "sha256": "944e2f75dc4bdb65ac1cd4ec512123a0c6f2f44627dac325e97a2ef04d7788b4",
+  "group": {
+    "combo": {
+      "samples": 46,
+      "states": [
+        "idle",
+        "slash1",
+        "slash2",
+        "slash3",
+        "slash4"
+      ],
+      "impacts": [
+        "slash1",
+        "slash2",
+        "slash3",
+        "slash4"
+      ],
+      "releaseReady": false,
+      "tiltDuringPlunge": []
+    },
+    "charge": {
+      "samples": 42,
+      "states": [
+        "idle",
+        "charge",
+        "heavy"
+      ],
+      "impacts": [
+        "heavy"
+      ],
+      "releaseReady": true,
+      "tiltDuringPlunge": []
+    },
+    "drop": {
+      "samples": 46,
+      "states": [
+        "idle",
+        "jump",
+        "air",
+        "fall",
+        "plungePrep",
+        "plunge",
+        "plungeLand"
+      ],
+      "impacts": [
+        "plungeLand"
+      ],
+      "releaseReady": false,
+      "tiltDuringPlunge": [
+        -0.760301
+      ]
+    },
+    "cancel": {
+      "samples": 22,
+      "states": [
+        "idle",
+        "charge"
+      ],
+      "impacts": [],
+      "releaseReady": true,
+      "tiltDuringPlunge": []
+    }
+  },
+  "android": "NOT RUN"
+}
