@@ -1,0 +1,142 @@
+{
+  "authorityEligible": false,
+  "forceOwner": "none",
+  "brakingGuarantee": "HOLD",
+  "status": "VERIFIED_C4_REPLAY_ONLY",
+  "source": {
+    "c4": "52602187a8b85ab29476321dade517784a1d471f",
+    "v3": "343caa8f7f94ba859f5dc2da11b77b8add36565c",
+    "ownerBase": "e6e901f36c60e9f785259fafe06417b4113f2365",
+    "traceHash": "24613530864786c6de1212ccb266c2682432f6beaece091e34b336c000951c15",
+    "receiptHash": "6064af0aac2f24e96d425974fc42bd03d0771f0130acdbe73404df75b7889ea3",
+    "host": "c86248181a9e5606a70abc773c248510cc7d8dd09fe6c55a0fc7f098693e9203"
+  },
+  "ownership": {
+    "actuator": "host/P",
+    "rollingResistance": "host/P",
+    "contacts": "Rapier",
+    "authority": "A-v3/M",
+    "a2": "none",
+    "observer": "read-only",
+    "forceClampN": [
+      -900,
+      640
+    ]
+  },
+  "clockHz": 60,
+  "massKg": 280,
+  "scopedTrackM": [
+    2.55,
+    7.5
+  ],
+  "cases": [
+    {
+      "id": "gauge-forward-fast",
+      "rawSHA": "041ba9a9849de7674a30f156eb052d3114411bf22219a092175de39094d3f327",
+      "direction": 1,
+      "triggerTick": 385,
+      "firstAxialStillTick": 421,
+      "lastTick": 432,
+      "speedMps": 1.95000422000885,
+      "travelM": 0.5901908874511719,
+      "clearanceM": 0.42855804443359463,
+      "fullSteps": 36,
+      "below2p8": 0,
+      "clippedPlus640": 0,
+      "minimum": {
+        "tick": 385,
+        "preVxMps": 1.95000422000885,
+        "measuredMps2": 3.1999969482421875,
+        "netInferredN": -895.9991455078125,
+        "requestedActuatorN": -721.6998565196991,
+        "clampedActuatorN": -721.6998565196991
+      },
+      "maxAbsResidualMps2": 0.0000030517578126776357,
+      "bareShortCount": 0,
+      "maxBareShortfallM": 0,
+      "maxBareShortfallTick": null,
+      "minV3FormulaMarginM": 0.028851529036475122
+    },
+    {
+      "id": "gauge-reverse-fast",
+      "rawSHA": "42342d6f4ce9147a24909654c4109a3bd138f1f6b78a80cc0fb87a994dfb6fc8",
+      "direction": -1,
+      "triggerTick": 702,
+      "firstAxialStillTick": 743,
+      "lastTick": 754,
+      "speedMps": 1.9500051736831665,
+      "travelM": 0.6675624847412109,
+      "clearanceM": 0.351184539794923,
+      "fullSteps": 41,
+      "below2p8": 22,
+      "clippedPlus640": 41,
+      "minimum": {
+        "tick": 742,
+        "preVxMps": -0.08578476309776306,
+        "measuredMps2": 2.681846022605896,
+        "netInferredN": 750.9168863296509,
+        "requestedActuatorN": 785.083318054676,
+        "clampedActuatorN": 640
+      },
+      "maxAbsResidualMps2": 0.00001369629587433252,
+      "bareShortCount": 21,
+      "maxBareShortfallM": 0.0009573971714367246,
+      "maxBareShortfallTick": 724,
+      "minV3FormulaMarginM": 0.0288041778976805
+    },
+    {
+      "id": "gauge-forward-cap",
+      "rawSHA": "238013208f3e1606cea230b69971322a3fe91795af8e05b8df33e155d1e05de8",
+      "direction": 1,
+      "triggerTick": 407,
+      "firstAxialStillTick": 453,
+      "lastTick": 464,
+      "speedMps": 2.4999966621398926,
+      "travelM": 0.9713993072509766,
+      "clearanceM": 0.5486006927490242,
+      "fullSteps": 46,
+      "below2p8": 0,
+      "clippedPlus640": 0,
+      "minimum": {
+        "tick": 407,
+        "preVxMps": 2.4999966621398926,
+        "measuredMps2": 3.1999969482421875,
+        "netInferredN": -895.9991455078125,
+        "requestedActuatorN": -703.0001134872437,
+        "clampedActuatorN": -703.0001134872437
+      },
+      "maxAbsResidualMps2": 0.0000030517578126776357,
+      "bareShortCount": 0,
+      "maxBareShortfallM": 0,
+      "maxBareShortfallTick": null,
+      "minV3FormulaMarginM": 0.029544863992063353
+    },
+    {
+      "id": "gauge-reverse-cap",
+      "rawSHA": "0fac43cd152cd114b2334e9112405dd38442c025847cbbeeda765da3d0c37825",
+      "direction": -1,
+      "triggerTick": 724,
+      "firstAxialStillTick": 777,
+      "lastTick": 788,
+      "speedMps": 2.499997615814209,
+      "travelM": 1.081817626953125,
+      "clearanceM": 0.43818237304687596,
+      "fullSteps": 52,
+      "below2p8": 22,
+      "clippedPlus640": 52,
+      "minimum": {
+        "tick": 775,
+        "preVxMps": -0.0950610563158989,
+        "measuredMps2": 2.682972103357315,
+        "netInferredN": 751.2321889400482,
+        "requestedActuatorN": 784.7679240852594,
+        "clampedActuatorN": 640
+      },
+      "maxAbsResidualMps2": 0.00002741473061718125,
+      "bareShortCount": 20,
+      "maxBareShortfallM": 0.0009670918785685267,
+      "maxBareShortfallTick": 758,
+      "minV3FormulaMarginM": 0.029091214732506546
+    }
+  ]
+}

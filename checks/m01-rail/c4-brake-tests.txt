@@ -1,0 +1,55 @@
+Node v24.24.0; offline C4 observer, no runtime or APK.
+✔ exact archive and all four separate time windows, without motion privileges (1.799858ms)
+✔ observed velocity changes are not requested deceleration or motor force readings (0.241954ms)
+✔ v3 margin is distinct from a bare constant-braking shortcut and obstacle clearance (0.156185ms)
+✔ HOLD: missing input (1.692937ms)
+✔ HOLD: unapproved control override (0.633703ms)
+✔ HOLD: A2 assigned drag again (0.595485ms)
+✔ HOLD: symmetric clamp substituted (1.402739ms)
+✔ HOLD: different cart load (1.305474ms)
+✔ HOLD: unlatched emergency (1.15641ms)
+✔ HOLD: different config (1.105633ms)
+✔ HOLD: wrong test clock (1.273966ms)
+✔ HOLD: same trace at a different tick (1.138823ms)
+✔ HOLD: clock replay (2.929917ms)
+✔ HOLD: dropped tick (1.253645ms)
+✔ HOLD: window swapped (1.298523ms)
+✔ HOLD: unrelated raw case (1.199955ms)
+✔ HOLD: one wheel lost support (1.579656ms)
+✔ HOLD: missing velocity (1.907088ms)
+✔ HOLD: controller command used instead of measured drop (3.794898ms)
+✔ HOLD: incorrect emergency request (2.844158ms)
+✔ HOLD: changed but still positive contact impulse (6.344983ms)
+✔ HOLD: truncated axial rest (3.619765ms)
+✔ HOLD: extra duplicate trace (1.749401ms)
+✔ HOLD: missing ownership contract (0.517529ms)
+✔ HOLD: clock indeterminate (2.788945ms)
+✔ HOLD: false still position (2.806892ms)
+✔ HOLD: malformed or truncated receipt (6.276852ms)
+✔ HOLD: unverified source host (2.527422ms)
+ℹ tests 28
+ℹ suites 0
+ℹ pass 28
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 306.909855
+
+CLI with unavailable pinned git objects (expected exit nonzero, empty stdout):
+HOLD: missing or unverified C4, v3 or A2 ownership source. Check pinned git objects.
+
+Owner patch only; pasting recovery 932227ec38387d847f49b0d810200485816d2baadf6411ee81dcec308454c080, NOT new A2.
+✔ no owner, platform or malformed pose cannot invent stopped/authority from actual moving sample (7.650953ms)
+✔ real support + twelve raw near-zero consecutive samples only; mobile near-stop insufficient (2.448675ms)
+✔ duplicate or gap latches fault; silence and finite q hint alone cannot rescue (0.636488ms)
+✔ observed steel/bumper never receives or clears forces, mass or impulses; cannot switch owner (2.91723ms)
+✔ standalone surrogate math may produce forces, but derail step cuts all effort and never claims stopped (10.626676ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 260.416235
