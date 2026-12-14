@@ -13,7 +13,7 @@ await withBrowser(async page=>{
   districts:data,id:"windstars-underground-review",start:[-116.9,-9.7,-90.75,"L-1"],hour:21.45,weather:0})),districts);
  await page.goto("/?studio=2");await ready(page);
  const receipt=await page.evaluate(async ids=>{
-  const R=(await import("/tests/g07-m01-rapier-ref.fixture.ts")).default;
+  const R=(await import("/tests/miners-loop-rapier.fixture.ts")).default;
   const T=await import("/node_modules/.vite/deps/three.js");
   const {studies}=await import("/src/cartography/active.ts");
   const {offsetAt,walkingBand}=await import("/src/cartography/geology.ts");
