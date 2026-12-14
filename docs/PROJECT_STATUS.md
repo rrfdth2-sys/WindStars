@@ -2,6 +2,9 @@
 
 ## 最新跨会话交接 · 2026-12-13（优先于下文历史）
 
+### V01 溪风村：授权启动真实外扩隔离实验
+[集成登记与门禁](https://github.com/rrfdth2-sys/WindStars/blob/af7cd0aa8b8a121b221057f99751c744296c5b7b/docs/V01_XIFENG_WORLD_EXPANSION.md)，B24 精确运行源码基线。A/D 先启动，现已核实旧世界移动 ±248、渲染 ±260 和地图裁剪是不同边界；共同使用 X/Z 米制不规则边界，村址未定。C 仅准备 W11/S4 数据适配；Gemini 建筑与水磨坊待实际原件、Claude M01-A2 不重做。外扩连续试走、地图同步、真实水文、Android 尚未验收；正式地图/签名 APK 不动。西段 -108 新增支架另线[通过](https://github.com/rrfdth2-sys/WindStars/blob/12d1c72dca3c50a099540646471a08f56fa9058d/checks/miners-loop/west108-straight-frame-native-socle-runtime.json)，未入 B24，东段继续隔离。
+
 ### B24 私有安装候选已交付 · 2026-12-14 UTC+8
 B23 同包名、同签名，versionCode 24，下一版至少 25；[APK 签名和恢复说明](https://github.com/rrfdth2-sys/WindStars/blob/06439e6c4e6809bd63a088455435e854e2986297/docs/R01_ANDROID_B24_PRIVATE_UPDATE.md)，[真实解包入口测试](https://github.com/rrfdth2-sys/WindStars/blob/ed706f22e0df80ebd5506942cee58c217ed0c8e2/checks/b24/unsigned-extracted-production.json)。合入六项已验证反馈；签名包与实测包内所有条目字节一致。模拟旧档与启动通过；Android 真机覆盖安装和性能 NOT RUN。未公开发布；W11、直梁和加密未入包。
 
