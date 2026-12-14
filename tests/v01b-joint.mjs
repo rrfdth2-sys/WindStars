@@ -20,6 +20,7 @@ const index = read("studio/forge/rustic-probe.json");
 const seats = read("studio/forge/rustic-seats.json");
 const target = "windstars.base.network.creekwind";
 const { height } = await loadForge("/src/land.ts");
+const eaveAudit = process.env.V01_EAVES === "1";
 const out = process.env.V01_OUT || ".studio-build/b-proofs/joint";
 const url = "/?studio=2&rusticTrial=1";
 const cfg = {
@@ -254,6 +255,7 @@ async function boot(page, snapshot = null) {
           key,
           id: plot.id,
           fit: probe.fit,
+          finish: probe.finish,
           entry: entry.toArray(),
           outer: toLine(2.6),
           colliders: probe.state().colliders,
@@ -327,6 +329,17 @@ try {
       76,
     );
     for (const home of result.homes) {
+      const previous = read("checks/v01b/cleared.json").homes.find(
+        (m) => m.id === home.id,
+      );
+      assert.deepEqual(previous.fit, home.fit);
+      if (process.env.V01_CONTROL === "B06") {
+        assert.equal(previous.tris, home.tris);
+        assert.equal(home.finish, undefined);
+      } else {
+        assert.equal(previous.tris - home.tris, 16);
+        assert(home.finish.envelopeUnchanged && home.finish.sides.length === 4);
+      }
       assert(
         home.fit.minEmbed >= 0.02 &&
           home.fit.minFreeboard >= 0.01 &&
@@ -404,7 +417,35 @@ try {
           label.startsWith(r.id + "-"),
         ).tiles;
       }, label);
-      result.shots[label] = { sha256: sha(b), ...stats, vegetation };
+      const view = eaveAudit
+        ? await page.evaluate((label) => {
+            const { probe } = lots.homes.find((m) =>
+              label.startsWith(m.plot.id + "-"),
+            );
+            const front = probe.anchors.collision_boxes.filter(
+              (b) => b.tag === "wall_front",
+            );
+            const y = Math.max(...front.map((b) => b.max[1])) - 0.08,
+              z = Math.max(...front.map((b) => b.max[2]));
+            const x0 = Math.min(...front.map((b) => b.min[0])),
+              x1 = Math.max(...front.map((b) => b.max[0]));
+            const pt = (x) => probe.toWorld(debug.p.clone().set(x, y, z));
+            const plane = (x) => {
+              const q = pt(x).project(debug.camera);
+              return [
+                (1 + q.x) * innerWidth * 0.5,
+                (1 - q.y) * innerHeight * 0.5,
+              ];
+            };
+            return {
+              camera: debug.camera.position.toArray(),
+              player: debug.p.toArray(),
+              distance: pt((x0 + x1) / 2).distanceTo(debug.camera.position),
+              strip: [plane(x0), plane(x1)],
+            };
+          }, label)
+        : undefined;
+      result.shots[label] = { sha256: sha(b), ...stats, vegetation, view };
       assert(
         vegetation.some((t) => t.removed > 0),
         "home has no applied meadow mask",
@@ -482,7 +523,57 @@ try {
       await orient(-angle);
       await along(2.6);
       await check("outside");
-      await shot(id + "-facade");
+      if (eaveAudit) {
+        const tilt = async (delta) => {
+          await page.mouse.move(352, 163);
+          await page.mouse.down({ button: "right" });
+          await page.mouse.move(352, 163 + delta, { steps: 12 });
+          await page.mouse.up({ button: "right" });
+        };
+        const zoom = async (delta) => {
+          await page.mouse.move(352, 163);
+          await page.mouse.wheel(0, delta);
+          await page.evaluate(
+            () =>
+              new Promise((resolve) =>
+                requestAnimationFrame(() =>
+                  requestAnimationFrame(() => resolve()),
+                ),
+              ),
+          );
+        };
+        // Z-fighting may only occur at some camera distances. Sample both
+        // ranges with their actual neighboring 14/28 cm wheel steps; include
+        // every frame (not just the one worst-looking frame in the control).
+        const sweep = async (label) => {
+          for (const [delta, suffix] of [
+            [-56, "-m28"],
+            [28, "-m14"],
+            [28, ""],
+            [28, "-p14"],
+            [28, "-p28"],
+          ]) {
+            await zoom(delta);
+            await shot(label + suffix);
+          }
+          await zoom(-56);
+        };
+        await tilt(-36);
+        await zoom(-600);
+        await sweep(id + "-facade");
+        // Return to the normal pitch for the longer shot. At the low pitch
+        // the camera is inside a foreground patch of flowers on the outer road.
+        await tilt(36);
+        await zoom(960);
+        await sweep(id + "-far");
+        const near = result.shots[id + "-facade"].view,
+          far = result.shots[id + "-far"].view;
+        assert(
+          far.distance - near.distance > 2.5,
+          "insufficient change in physical camera distance",
+        );
+        await zoom(-360);
+      } else await shot(id + "-facade");
       const stopM = await page.evaluate((id) => lots.select(id).stopM, id);
       await along(stopM);
       const doorstep = await check("approach");

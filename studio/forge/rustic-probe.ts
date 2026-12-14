@@ -4,6 +4,7 @@ import { Resources } from "../../src/assets";
 import { check, hash } from "../../src/core/protocol";
 import type { Physics } from "../../src/physics";
 import type { Interaction } from "../../src/world/world";
+import { finishEaves } from "./rustic-finish";
 import { mm } from "./terrain";
 import index from "./rustic-probe.json";
 
@@ -79,6 +80,7 @@ export async function mountDwelling(
     JSON.stringify(a)===JSON.stringify(hull.userData.windstars_v01b),"anchor mismatch");
   const d=validatePortal(a), fit=fitDwelling(a,origin,yaw,sample);
   const lo=vec(d.opening_bounds_min),hi=vec(d.opening_bounds_max);
+  const finish=finishEaves(visible,a.collision_boxes);
   const toLocal=(v:T.Vector3)=>v.clone().sub(origin).applyAxisAngle(up,-yaw);
   const toWorld=(v:T.Vector3)=>v.clone().applyAxisAngle(up,yaw).add(origin);
   const baseRotation=new T.Quaternion().setFromAxisAngle(up,yaw);
@@ -183,7 +185,7 @@ export async function mountDwelling(
     });
   }
   return {id,root,tick,interaction,inside,toLocal,toWorld,release,fit,anchors:a,
-    colliders:Object.freeze([...colliders]),
+    finish,colliders:Object.freeze([...colliders]),
     entry:new T.Vector3((lo.x+hi.x)/2,a.floor_y,hinge.z),
     state:()=>({
       phase,goal,toggles,openingBlocked,closedGuard,colliders:colliders.length,
