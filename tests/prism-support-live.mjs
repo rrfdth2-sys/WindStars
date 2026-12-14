@@ -103,8 +103,8 @@ const run=async(label,file)=>withBrowser(async page=>{
      return q.toArray();
    };
    const direct=sim([-113,-9.59,-84.66],{x:0,y:.17,z:0},28);
-   const face=sim([-113,-6.75,-86.04],{x:0,y:0,z:.14},17);
-   const release=sim(face,{x:0,y:0,z:-.14},5);
+   const face=sim([-109.3,-7,-83.92],{x:0,y:0,z:-.122},10);
+   const release=sim(face,{x:0,y:0,z:.14},5);
    const floor=sim([-113,-9.69,-87.7],{x:0,y:0,z:.13},32);
    const underside=phys.ray(new V(-113,-7.62,-84.66),new V(0,1,0),3)-7.62;
    const freeHeight=underside-(-9.7);
@@ -130,7 +130,7 @@ if (roof) {
  assert(after.flight.freeHeight>3.85&&after.flight.freeHeight<3.95,JSON.stringify(after.flight));
  assert(after.flight.direct[1]+1.72<=after.flight.underside+.025,JSON.stringify(after.flight));
  assert(prior.flight.direct[1]>after.flight.direct[1]+.65);
- assert(after.flight.face[2]<-85.16&&after.flight.release[2]<after.flight.face[2]-.50,JSON.stringify(after.flight));
+ assert(prior.flight.face[2]<-85.10&&after.flight.face[2]>-84.08&&after.flight.release[2]>after.flight.face[2]+.50,JSON.stringify(after.flight));
  assert(after.flight.floor[2]>-84.4,JSON.stringify(after.flight));
 }
 assert.equal(prior.old,"original-prism-slot-untouched");
