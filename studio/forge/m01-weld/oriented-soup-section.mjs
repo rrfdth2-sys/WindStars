@@ -11,12 +11,15 @@ const axis=(o)=>o&&valid(o.origin)&&valid(o.u)&&valid(o.v)&&valid(o.normal)&&
  norm(delta(cross(o.u,o.v),o.normal))<=1e-8;
 const eps=1e-8, joinEps=2e-7;
 function gate(g){
- if(!axis(g)||![g.halfWidth,g.halfHeight,g.halfDepth].every(x=>Number.isFinite(x)&&x>eps&&x<=32)||
-   (g.expectedWinding!==undefined&&![-1,1].includes(g.expectedWinding)))
-  fail("GATE");
- // Clone the declared orthonormal right-handed frame. Units are world metres.
+ const asymmetric=g?.depthMin!==undefined||g?.depthMax!==undefined;
+ const width=x=>Number.isFinite(x)&&x>eps&&x<=32;
+ if(!axis(g)||![g.halfWidth,g.halfHeight].every(width)||
+   (asymmetric?(g.halfDepth!==undefined||!width(-g.depthMin)||!width(g.depthMax)):!width(g.halfDepth))||
+   (g.expectedWinding!==undefined&&![-1,1].includes(g.expectedWinding)))fail("GATE");
+ // Asymmetric support exactly preserves a published allocation on each side.
  return {origin:[...g.origin],u:[...g.u],v:[...g.v],normal:[...g.normal],
-  halfWidth:g.halfWidth,halfHeight:g.halfHeight,halfDepth:g.halfDepth,
+  halfWidth:g.halfWidth,halfHeight:g.halfHeight,
+  ...(asymmetric?{depthMin:g.depthMin,depthMax:g.depthMax}:{halfDepth:g.halfDepth}),
   ...(g.expectedWinding===undefined?{}:{expectedWinding:g.expectedWinding})};
 }
 function exactVertex(v){
@@ -32,7 +35,8 @@ const digest=arr=>{
  const h=createHash("sha256");for(const f of arr.sort())h.update(f,"hex");return h.digest("hex");
 };
 function local(g,v){const p=delta(v,g.origin);return [dot(p,g.u),dot(p,g.v),dot(p,g.normal)];}
-const overlap=(p,i,lim)=>Math.min(...p.map(x=>x[i]))<=lim+eps&&Math.max(...p.map(x=>x[i]))>=-lim-eps;
+const across=(p,i,min,max)=>Math.min(...p.map(x=>x[i]))<=max+eps&&Math.max(...p.map(x=>x[i]))>=min-eps;
+const overlap=(p,i,lim)=>across(p,i,-lim,lim);
 const in2=(p,g)=>Math.abs(p[0])<=g.halfWidth+eps&&Math.abs(p[1])<=g.halfHeight+eps;
 const eqPt=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1])<=joinEps;
 function pointMm(p){return [Math.round(p[0]*1000)||0,Math.round(p[1]*1000)||0];}
@@ -88,7 +92,7 @@ export function sectionExactTriangleSoup(soup,orientedGate){
   if(!ids.every(id=>Number.isSafeInteger(id)&&id>=0&&id<world.length)||new Set(ids).size!==3)fail("INDEX");
   const xyz=ids.map(id=>world[id]), p=ids.map(id=>projected[id]), fk=faceKey(xyz);
   all.push(fk);
-  if(!overlap(p,0,g.halfWidth)||!overlap(p,1,g.halfHeight)||!overlap(p,2,g.halfDepth)){
+  if(!overlap(p,0,g.halfWidth)||!overlap(p,1,g.halfHeight)||!across(p,2,g.depthMin??-g.halfDepth,g.depthMax??g.halfDepth)){
    outside.push(fk);continue;
   }
   if(!overlap(p,2,0))continue;
