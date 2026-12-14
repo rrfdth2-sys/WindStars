@@ -4,10 +4,10 @@
 Only dependency packaging is changed. Outputs are for the standard E10-B import
 into a separately chosen review directory, not the production allowlist.
 """
+import argparse
 import importlib.util
 import json
 import struct
-import sys
 import zipfile
 from hashlib import sha256
 from pathlib import Path
@@ -84,7 +84,7 @@ def probe(role,shape,lo,hi,extent):
     return dict(centerExactLevelsAlongZ=exact_center_levels(geom,500),scope='source-space down rays across center and quarter lateral offsets; not Rapier, seam or collider proof',
                 threeRayTopSamplesZ=count, heightlines=heightlines)
 
-def work(zp,stock,out,destination):
+def work(zp,stock,out,destination,remaining=False):
     src=zp.read_bytes()
     assert hash_(src)==PIN and len(src)==2232589
     neutral=stock.read_bytes()
@@ -93,7 +93,7 @@ def work(zp,stock,out,destination):
     for r in rows:
         old_raw.setdefault(r['sourceSha256'],[]).append(r['id'])
         old_geo.setdefault(r['geometrySha256'],[]).append(r['id'])
-    records=[]; assets=[]; internal={}; listing=[]; rapier_meshes=[]
+    records=[]; assets=[]; internal={}; listing=[]; rapier_meshes=[]; exceptions=[]
     with zipfile.ZipFile(zp) as z, zipfile.ZipFile(out,'x',compression=zipfile.ZIP_DEFLATED,compresslevel=9) as w:
         assert z.testzip() is None
         def add(name,data):
@@ -105,14 +105,20 @@ def work(zp,stock,out,destination):
         kind,dims=norm.dimensions(tex)
         assert kind=='png'
         add('License.txt',lic);add('pack/'+COLOR,tex)
-        for key,role in ROLES.items():
+        listing=[n for n in z.namelist() if n.startswith(ROOT) and n.endswith('.glb')]
+        selection={Path(n).stem:'technical-only' for n in listing if Path(n).stem not in ROLES} if remaining else ROLES
+        for key,role in (sorted(selection.items()) if remaining else selection.items()):
             member=ROOT+key+'.glb'
             raw=z.read(member)
-            doc,data=read_glb(raw)
-            shape,lo,hi,extent,tris,degenerate,geo=norm.shape(doc,[data])
+            try:
+                doc,data=read_glb(raw)
+                shape,lo,hi,extent,tris,degenerate,geo=norm.shape(doc,[data])
+                drop_documented_noop_extension(doc)
+            except (AssertionError,ValueError,IndexError,KeyError,struct.error) as err:
+                exceptions.append(dict(member=member,sha256=hash_(raw),reason=str(err) or 'not exact guarded GLB/texture identity profile'))
+                continue
             internal.setdefault(geo,[]).append(key)
             model='pack/'+key+'.gltf'
-            drop_documented_noop_extension(doc)
             bu=key+'.bin';doc['buffers'][0]['uri']=bu
             body=encode(doc)
             add(model,body);add('pack/'+bu,data)
@@ -124,7 +130,7 @@ def work(zp,stock,out,destination):
                         sourceTriangles=tris,repeatedVertexTriangles=degenerate,draws=len(shape),
                         sourceBounds=[list(map(lambda v:round(v,6),x))for x in [lo,hi,extent]],
                         droppedNoopExtension='KHR_texture_transform[texCoord=0, no offset/rotation/scale]',structuralApproval=False)
-            if role not in ('rock','pier/visual'):
+            if role not in ('rock','pier/visual','technical-only'):
                 record['sourceProbe']=probe(role,shape,lo,hi,extent)
             records.append(record)
             if role in ('stairs','deck','deck+piers','arch'):
@@ -143,7 +149,12 @@ def work(zp,stock,out,destination):
                 officialPage='https://kenney.nl/assets/castle-kit',licenseSha256=hash_(lic),packVersion='2.0',
                 sourceTotalGLBs=len(listing),priorInventorySha256=hash_(neutral),priorInventoryCount=len(rows),
                 reviewZipSha256=hash_(out.read_bytes()),sharedTexture=dict(source=ROOT+COLOR,dimensions=dims,sha256=hash_(tex)),
-                withinBatchGeometryMatches=[v for v in internal.values() if len(v)>1],runtimeApproved=0,rows=records)
+                rawSelectionCount=len(selection),adapterExceptions=exceptions,withinBatchGeometryMatches=[v for v in internal.values() if len(v)>1],runtimeApproved=0,rows=records)
     destination.write_text(json.dumps(report,indent=2,ensure_ascii=False)+'\n')
     out.with_suffix('.rapier.json').write_bytes(encode(rapier_meshes))
-if __name__=='__main__': work(*map(Path,sys.argv[1:]))
+if __name__=='__main__':
+    p=argparse.ArgumentParser(description=__doc__)
+    for name in ('original','stock','review','source_evidence'):p.add_argument(name,type=Path)
+    p.add_argument('--remaining',action='store_true')
+    a=p.parse_args()
+    work(a.original,a.stock,a.review,a.source_evidence,a.remaining)

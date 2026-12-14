@@ -1,0 +1,400 @@
+{
+  "schema": "windstars.e10b.environment-fixture.1",
+  "reviewOnly": true,
+  "label": "castle-dry-rock-decor-m31",
+  "territory": "level dry example regions; no aquatic or official map",
+  "oneStudioBoot": 1,
+  "oneRuntimeBoot": 1,
+  "oneBrowserBoot": 1,
+  "projectSha256": "249cfbe7379b264f3f2c5673be547b4bc5a6dbb93a4ee5486f66f83953725692",
+  "hold": [],
+  "seconds": {
+    "compile": 0.428,
+    "studio": 12.992,
+    "runtime": 69.716,
+    "total": 83.412
+  },
+  "memory": {
+    "e10b-dry-bank": {
+      "state": {
+        "id": "e10b-dry-bank",
+        "assets": 3,
+        "instances": 3,
+        "draws": 3,
+        "fixed": 0,
+        "status": "active"
+      },
+      "pool": {
+        "residentModelPrototypes": 3,
+        "residentObjectBytes": 57345,
+        "gpuTextureObjects": 1
+      }
+    }
+  },
+  "joints": [],
+  "pack": {
+    "areas": [
+      {
+        "id": "e10b-dry-bank",
+        "ids": [
+          "kenney:castle-kit:rocks-large",
+          "kenney:castle-kit:rocks-small",
+          "kenney:castle-kit:wall-pillar"
+        ],
+        "instances": 3,
+        "triangles": 476,
+        "solidMeshTriangles": 0,
+        "upperDraws": 3,
+        "colliders": 0,
+        "bytes": 57345,
+        "gpuBaseTextureBytes": 1048576,
+        "objects": [
+          "01cc3e2c1b10005dce42d5cfe0bd20a15fc23bc7dde42da9a358274fdecfe5e9.bin",
+          "186cd00962cafb7b7d00a04835561d9f1b7faa68fca3eca6d4a7a2502eb82639.gltf",
+          "66fd49be148f32e88f6c8cace67120250d1943a7856601158ad0ff24651db0b0.png",
+          "a1bb0f5b50e055e3e2495e4428c3584ce2a13b0458fa3bcfc7f2d7690d5fc14d.gltf",
+          "dfbb249737aae67df164c001f9b015964c25881bae0449241712108d5422d790.gltf",
+          "edffbc8e913746f08d17b9b8c7fc5a4eedffea95a2315e4997ce35d3665b8604.bin",
+          "fbcb8308f9ff3a57762f60e85a76d245fcc992e92f7ba1e72a49ea4071d8750a.bin"
+        ]
+      }
+    ],
+    "objects": 7,
+    "bytes": 57345
+  },
+  "checks": [
+    {
+      "id": "kenney:castle-kit:rocks-large",
+      "source": {
+        "archiveSha256": "2d195809a444ff179d3df3888e4e2d1268c232f07e3248127923feea313a1efc",
+        "author": "Kenney",
+        "license": "CC0-1.0",
+        "licenseSha256": "aac944f18106b3a3e29c6fdeec02523d4cab4c735abc01f5a8fa88a79ae173ef",
+        "normalizedArtifact": "8966ee7c89e5dcfbeb425a254511b4bf9dc108b02b76f25d31c1dcdb19335a9d",
+        "publisher": "https://kenney.nl/assets/castle-kit",
+        "sourceFiles": [
+          {
+            "bytes": 7529,
+            "sha256": "66fd49be148f32e88f6c8cace67120250d1943a7856601158ad0ff24651db0b0",
+            "uri": "Textures/colormap.png"
+          },
+          {
+            "bytes": 14340,
+            "sha256": "01cc3e2c1b10005dce42d5cfe0bd20a15fc23bc7dde42da9a358274fdecfe5e9",
+            "uri": "rocks-large.bin"
+          }
+        ],
+        "sourceHistory": [],
+        "sourcePath": "pack/rocks-large.gltf",
+        "sourceSetSha256": "ebdb717ac3b6fc1d8a73e04a31430654c7758c04ee2941095cd6247e20985651",
+        "sourceSha256": "119a6f0a7641d64e9a002dd093ca7b72d23e861db5067e23a56978d6aa87d0c5"
+      },
+      "artifact": "a1bb0f5b50e055e3e2495e4428c3584ce2a13b0458fa3bcfc7f2d7690d5fc14d.gltf",
+      "triangles": 150,
+      "nominalSize": [
+        1.200814,
+        0.5,
+        1.34815
+      ],
+      "placementLayers": [
+        "L0"
+      ],
+      "studio": {
+        "rendered": true,
+        "seconds": 4.602
+      },
+      "runtime": {
+        "L0": {
+          "size": [
+            1.2008136510849,
+            0.5,
+            1.3481504321098328
+          ],
+          "bounds": {
+            "min": [
+              41.599593937397,
+              8,
+              181.5259217619896
+            ],
+            "max": [
+              42.8004075884819,
+              8.5,
+              182.87407219409943
+            ]
+          },
+          "bottom": 8,
+          "kind": "opaque",
+          "alphaTest": [
+            0
+          ],
+          "pixels": [
+            {
+              "live": {
+                "changed": 11479,
+                "averageDelta": 101,
+                "box": [
+                  2,
+                  11,
+                  167,
+                  125
+                ]
+              },
+              "disabledMask": null,
+              "graphicsOK": true
+            },
+            {
+              "live": {
+                "changed": 10589,
+                "averageDelta": 80,
+                "box": [
+                  3,
+                  11,
+                  150,
+                  128
+                ]
+              },
+              "disabledMask": null,
+              "graphicsOK": true
+            }
+          ],
+          "draws": 1,
+          "triangles": 150,
+          "simpleMaterial": true,
+          "pbrMaps": false,
+          "worldPigment": true,
+          "stand": true,
+          "surface": 8.000000114440917,
+          "layer": "L0",
+          "wet": false,
+          "farCulled": true,
+          "returns": true,
+          "actualSampleSha256": "eee5ee62451849932b30380ca5a77c0da5bb4e51e21d91f59c6f54abfae6f435",
+          "seconds": 13.624
+        }
+      },
+      "technicalPass": true
+    },
+    {
+      "id": "kenney:castle-kit:rocks-small",
+      "source": {
+        "archiveSha256": "2d195809a444ff179d3df3888e4e2d1268c232f07e3248127923feea313a1efc",
+        "author": "Kenney",
+        "license": "CC0-1.0",
+        "licenseSha256": "aac944f18106b3a3e29c6fdeec02523d4cab4c735abc01f5a8fa88a79ae173ef",
+        "normalizedArtifact": "eb56ad7691cfa2c8e35fd2e225f975c594124e211b77707d47e3e353adea7849",
+        "publisher": "https://kenney.nl/assets/castle-kit",
+        "sourceFiles": [
+          {
+            "bytes": 7529,
+            "sha256": "66fd49be148f32e88f6c8cace67120250d1943a7856601158ad0ff24651db0b0",
+            "uri": "Textures/colormap.png"
+          },
+          {
+            "bytes": 13320,
+            "sha256": "edffbc8e913746f08d17b9b8c7fc5a4eedffea95a2315e4997ce35d3665b8604",
+            "uri": "rocks-small.bin"
+          }
+        ],
+        "sourceHistory": [],
+        "sourcePath": "pack/rocks-small.gltf",
+        "sourceSetSha256": "1e5c38bd56ad30f082868ceff61b44458db587aa08496224cc5cc8349dd95219",
+        "sourceSha256": "9841e5cb03a184aad0f2e08e2fdf8a2f4126c087df41a10dd5ea39d25eafcb7d"
+      },
+      "artifact": "186cd00962cafb7b7d00a04835561d9f1b7faa68fca3eca6d4a7a2502eb82639.gltf",
+      "triangles": 140,
+      "nominalSize": [
+        1.030042,
+        0.5,
+        1.105309
+      ],
+      "placementLayers": [
+        "L0"
+      ],
+      "studio": {
+        "rendered": true,
+        "seconds": 1.783
+      },
+      "runtime": {
+        "L0": {
+          "size": [
+            1.0300421714782715,
+            0.5,
+            1.105308711528778
+          ],
+          "bounds": {
+            "min": [
+              43.93497967720032,
+              8,
+              181.64734256267548
+            ],
+            "max": [
+              44.96502184867859,
+              8.5,
+              182.75265127420425
+            ]
+          },
+          "bottom": 8,
+          "kind": "opaque",
+          "alphaTest": [
+            0
+          ],
+          "pixels": [
+            {
+              "live": {
+                "changed": 15415,
+                "averageDelta": 91,
+                "box": [
+                  0,
+                  0,
+                  159,
+                  143
+                ]
+              },
+              "disabledMask": null,
+              "graphicsOK": true
+            },
+            {
+              "live": {
+                "changed": 14481,
+                "averageDelta": 67,
+                "box": [
+                  14,
+                  0,
+                  167,
+                  127
+                ]
+              },
+              "disabledMask": null,
+              "graphicsOK": true
+            }
+          ],
+          "draws": 1,
+          "triangles": 140,
+          "simpleMaterial": true,
+          "pbrMaps": false,
+          "worldPigment": true,
+          "stand": true,
+          "surface": 8.000000114440917,
+          "layer": "L0",
+          "wet": false,
+          "farCulled": true,
+          "returns": true,
+          "actualSampleSha256": "71d977cf66d0e8e321f3603df2f80dc60158b03ba713057b05d04dd0d7c9bcb8",
+          "seconds": 9.932
+        }
+      },
+      "technicalPass": true
+    },
+    {
+      "id": "kenney:castle-kit:wall-pillar",
+      "source": {
+        "archiveSha256": "2d195809a444ff179d3df3888e4e2d1268c232f07e3248127923feea313a1efc",
+        "author": "Kenney",
+        "license": "CC0-1.0",
+        "licenseSha256": "aac944f18106b3a3e29c6fdeec02523d4cab4c735abc01f5a8fa88a79ae173ef",
+        "normalizedArtifact": "b04637fb649b22b04389495660c1751da12f1f5828d77526634140555fce9db9",
+        "publisher": "https://kenney.nl/assets/castle-kit",
+        "sourceFiles": [
+          {
+            "bytes": 7529,
+            "sha256": "66fd49be148f32e88f6c8cace67120250d1943a7856601158ad0ff24651db0b0",
+            "uri": "Textures/colormap.png"
+          },
+          {
+            "bytes": 16476,
+            "sha256": "fbcb8308f9ff3a57762f60e85a76d245fcc992e92f7ba1e72a49ea4071d8750a",
+            "uri": "wall-pillar.bin"
+          }
+        ],
+        "sourceHistory": [],
+        "sourcePath": "pack/wall-pillar.gltf",
+        "sourceSetSha256": "a01bc2fb8e18b7788b244b50bea72b725dcded228680f66c94cbc2aba62c9947",
+        "sourceSha256": "704e472b466815d019dc468ef8fc23e07f4dce015a473567134c313d7496a735"
+      },
+      "artifact": "dfbb249737aae67df164c001f9b015964c25881bae0449241712108d5422d790.gltf",
+      "triangles": 186,
+      "nominalSize": [
+        0.38,
+        0.4978,
+        0.38
+      ],
+      "placementLayers": [
+        "L0"
+      ],
+      "studio": {
+        "rendered": true,
+        "seconds": 1.841
+      },
+      "runtime": {
+        "L0": {
+          "size": [
+            0.3799999952316284,
+            0.4977999720096591,
+            0.3799999952316284
+          ],
+          "bounds": {
+            "min": [
+              46.51000076532364,
+              8,
+              182.00999695062637
+            ],
+            "max": [
+              46.89000076055527,
+              8.497799972009659,
+              182.389996945858
+            ]
+          },
+          "bottom": 8,
+          "kind": "opaque",
+          "alphaTest": [
+            0
+          ],
+          "pixels": [
+            {
+              "live": {
+                "changed": 26977,
+                "averageDelta": 69,
+                "box": [
+                  0,
+                  0,
+                  167,
+                  167
+                ]
+              },
+              "disabledMask": null,
+              "graphicsOK": true
+            },
+            {
+              "live": {
+                "changed": 26409,
+                "averageDelta": 66,
+                "box": [
+                  0,
+                  0,
+                  167,
+                  167
+                ]
+              },
+              "disabledMask": null,
+              "graphicsOK": true
+            }
+          ],
+          "draws": 1,
+          "triangles": 186,
+          "simpleMaterial": true,
+          "pbrMaps": false,
+          "worldPigment": true,
+          "stand": true,
+          "surface": 8.000000114440917,
+          "layer": "L0",
+          "wet": false,
+          "farCulled": true,
+          "returns": true,
+          "actualSampleSha256": "c1eae53d03fa976eeae0ce5653ce057bb7645f4c84a81662eb4d430b0a3c0308",
+          "seconds": 15.008
+        }
+      },
+      "technicalPass": true
+    }
+  ]
+}
