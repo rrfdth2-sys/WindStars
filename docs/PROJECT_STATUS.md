@@ -2,6 +2,9 @@
 
 ## 最新跨会话交接 · 2026-12-13（优先于下文历史）
 
+### 下次 Android 更新必须在设置里显示实际构建号
+用户要求以后每次更新可在游戏内确认。独立源码 `72ef384e60f8aee27e9c3d35cd77caafeaa27b53`，[两组解包设置页回执](https://github.com/rrfdth2-sys/WindStars/blob/0f6519b3dcb1344968480b05d8ce0176ee4a7e02/checks/android-visible-build/native-version-settings.json)：安卓壳取得已安装的 versionName / versionCode，经本地只读资源交给设置页，必须同时集成 Java 壳与游戏资产；已安装 B24 不自动出现此功能。下一包仍需授权、同包名签名、versionCode ≥25。Android 真机未测。
+
 ### V01 溪风村：授权启动真实外扩隔离实验
 [集成登记与门禁](https://github.com/rrfdth2-sys/WindStars/blob/af7cd0aa8b8a121b221057f99751c744296c5b7b/docs/V01_XIFENG_WORLD_EXPANSION.md)，B24 精确运行源码基线。A/D 先启动，现已核实旧世界移动 ±248、渲染 ±260 和地图裁剪是不同边界；共同使用 X/Z 米制不规则边界，村址未定。C 仅准备 W11/S4 数据适配；Gemini 建筑与水磨坊待实际原件、Claude M01-A2 不重做。外扩连续试走、地图同步、真实水文、Android 尚未验收；正式地图/签名 APK 不动。西段 -108 新增支架另线[通过](https://github.com/rrfdth2-sys/WindStars/blob/12d1c72dca3c50a099540646471a08f56fa9058d/checks/miners-loop/west108-straight-frame-native-socle-runtime.json)，未入 B24，东段继续隔离。
 
