@@ -21,31 +21,45 @@ import "./wayfinding.css";
 const key = "windstars.wayfinding.1";
 const v = (x: number, y: number, z: number) => new T.Vector3(x, y, z);
 
+// Fixed limestone/bronze markers belong to the mine, not the camera.
 function signTexture(s: Sign) {
   const c = document.createElement("canvas");
   c.width = 512;
   c.height = 236;
   const p = c.getContext("2d")!;
-  p.roundRect(4, 4, 504, 228, 15);
-  p.fillStyle = "#182630";
-  p.fill();
-  p.strokeStyle = "#b89966";
-  p.lineWidth = 5;
-  p.stroke();
-  p.fillStyle = "#f5e1b9";
-  p.font = '600 36px "Noto Sans CJK SC", sans-serif';
-  p.fillText(s.title, 24, 52, 463);
-  p.fillStyle = "#997b51";
-  p.fillRect(24, 66, 463, 2);
-  p.font = '28px "Noto Sans CJK SC", sans-serif';
+  const stone = p.createLinearGradient(0, 0, 0, 236);
+  stone.addColorStop(0, "#645d4a");
+  stone.addColorStop(.48, "#413d32");
+  stone.addColorStop(1, "#302c25");
+  p.fillStyle = stone;
+  p.fillRect(0, 0, 512, 236);
+  for (let i = 0; i < 75; i++) {
+    p.fillStyle = i % 2 ? "#c8a47418" : "#14141035";
+    p.fillRect((i * 157) % 512, (i * 43) % 236, 20 + (i * 23) % 77, 1 + i % 3);
+  }
+  p.strokeStyle = "#ac9566";
+  p.lineWidth = 3;
+  p.strokeRect(10, 10, 492, 216);
+  for (const x of [21,491]) for (const y of [22,214]) {
+    p.beginPath();
+    p.arc(x, y, 6, 0, Math.PI * 2);
+    p.fillStyle = "#c4a772";
+    p.fill();
+    p.fillStyle = "#443629";
+    p.fillRect(x - 4, y, 8, 2);
+  }
+  p.font = '600 38px "Noto Sans CJK SC", sans-serif';
+  p.fillStyle = "#ffecbc";
+  p.fillText(s.title, 41, 59, 426);
+  p.fillStyle = "#a98d60";
+  p.fillRect(41, 71, 430, 2);
+  p.font = 'bold 28px "Noto Sans CJK SC", sans-serif';
   for (let i = 0; i < s.lines.length; i++) {
-    const [kind, text] = s.lines[i],
-      mark = wayMarks[kind],
-      y = 105 + i * 32;
-    p.fillStyle = mark.color;
-    p.fillText(mark.glyph, 24, y, 27);
-    p.fillStyle = "#e6e2d3";
-    p.fillText(text, 62, y, 424);
+    const [kind, text] = s.lines[i], y = 111 + i * 31;
+    p.fillStyle = kind === "wet" ? "#aed7cc" : "#eacc8d";
+    p.fillText(wayMarks[kind].glyph, 41, y, 30);
+    p.fillStyle = "#fcf2dc";
+    p.fillText(text, 83, y, 389);
   }
   const texture = new T.CanvasTexture(c);
   texture.colorSpace = T.SRGBColorSpace;
@@ -103,47 +117,63 @@ export class CaveGuide {
     group.name = "wayfinding/boards";
     group.userData.dynamic = true; // preserve atlas UVs and distance culling
     scene.add(group);
-    const plane = new T.PlaneGeometry(1.95, 0.9);
+    const rock = ["network/rock","network/geology"]
+      .map(name=>scene.getObjectByName(name))
+      .filter((object)=>object instanceof T.Mesh);
+    if (!rock.length) return;
+    for (const shell of rock) shell.updateWorldMatrix(true, false);
+    const ray = new T.Raycaster();
+    ray.far = 9;
+    const width = 1.78, height = .82;
+    const front = new T.PlaneGeometry(width, height);
+    const base = new T.BoxGeometry(width + .08, height + .08, .54);
+    const bronze = new T.MeshStandardMaterial({color:0x564633, roughness:.83});
     for (const data of waySigns) {
       const { x, y, z } = data.at;
+      const anchor = v(x, y - .72, z);
+      const choices = [v(0,0,1), v(-1,0,0), v(0,0,-1), v(1,0,0)]
+        .flatMap((direction) => {
+          const side = v(direction.z,0,-direction.x);
+          for (const slide of [0, -.55, .55, -1.1, 1.1, -1.65, 1.65, -2.2, 2.2]) {
+            const origin = anchor.clone().addScaledVector(side,slide);
+            const probe = (u:number,h:number) => {
+              ray.set(origin.clone().addScaledVector(side,u).add(v(0,h,0)),direction);
+              return ray.intersectObjects(rock,false)[0];
+            };
+            const middle = probe(0,0);
+            if (!middle || middle.distance < .95 || middle.distance > 7 ||
+                !middle.face?.normal || Math.abs(middle.face?.normal.dot(direction)) < .86) continue;
+            const corners = [-width*.5,width*.5].flatMap(u => [-height*.5,height*.5].map(h => probe(u,h)));
+            if (corners.some(c => !c || Math.abs(c.distance-middle.distance) > .20 ||
+                !c.face?.normal || Math.abs(c.face.normal.dot(direction)) < .68)) continue;
+            return [{ point:middle.point, direction, score:middle.distance + Math.abs(slide)*.4 }];
+          }
+          return [];
+        }).sort((a,b) => a.score-b.score);
+      const mount = choices[0];
+      if (!mount) continue; // never substitute a floating placard
       const mesh = new T.Mesh(
-        plane,
-        new T.MeshBasicMaterial({
-          map: signTexture(data),
-          alphaTest: 0.6,
-          toneMapped: false,
-        }),
+        front,
+        new T.MeshBasicMaterial({map:signTexture(data), fog:true}),
       );
-      mesh.position.set(x, y, z);
+      mesh.position.copy(mount.point).addScaledVector(mount.direction,-.226);
+      mesh.rotation.y = Math.atan2(-mount.direction.x,-mount.direction.z);
+      const frame = new T.Mesh(base,bronze);
+      frame.position.z = -.28;
+      frame.name = "wayfinding/masonry-backing";
+      mesh.add(frame);
       mesh.name = "wayfinding/" + data.id;
       mesh.visible = false;
       mesh.userData.wayfinding = data.id;
+      mesh.userData.mountNormal = mount.direction.clone().negate().toArray();
       group.add(mesh);
       this.boards.push({ data, mesh });
     }
   }
-  /** A plain-language version of the nearest physical decision sign.
-   * This still works with the map closed and an untracked destination. */
-  signHint(p: T.Vector3, layer: Layer) {
-    if (!this.available || !this.signs) return undefined;
-    let best: Sign | undefined,
-      d = 8.5 ** 2;
-    for (const sign of waySigns) {
-      const dx = p.distanceToSquared(sign.at);
-      if (sign.at.layer === layer && dx < d) {
-        best = sign;
-        d = dx;
-      }
-    }
-    if (!best) return undefined;
-    const first = best.lines[0],
-      second = best.lines[1];
-    return (
-      wayMarks[first[0]].glyph +
-      " " +
-      first[1] +
-      (second ? "　" + wayMarks[second[0]].glyph + " " + second[1] : "")
-    );
+  // Nearby physical plaques replace duplicated on-screen fork instructions.
+  hasLocalMarker(p: T.Vector3, layer: Layer) {
+    return this.signs && this.boards.some(({data,mesh}) =>
+      data.at.layer === layer && p.distanceToSquared(mesh.position) < 10 ** 2);
   }
   private persist() {
     try {
@@ -200,7 +230,6 @@ export class CaveGuide {
     p: T.Vector3,
     layer: Layer,
     wet: boolean,
-    camera: T.Camera,
     suspended: boolean,
   ) {
     if (this.boards.length) {
@@ -211,16 +240,8 @@ export class CaveGuide {
           !suspended &&
           layer === data.at.layer &&
           mesh.position.distanceToSquared(p) < 19 ** 2 &&
-          shown < 2;
-        if (mesh.visible) {
-          shown++;
-          // Classic fixed-location facing sign; rotates only around one axis,
-          // no reveal through walls (depth-tested) and no light component.
-          mesh.rotation.y = Math.atan2(
-            camera.position.x - data.at.x,
-            camera.position.z - data.at.z,
-          );
-        }
+          shown < 3;
+        if (mesh.visible) shown++;
       }
     }
     if (!this.target || suspended) {

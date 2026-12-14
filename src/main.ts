@@ -1122,10 +1122,9 @@ async function boot() {
       el("name").textContent =
         world.label(p) || (inCourt ? "天弦星庭" : sites[region][0]);
       const next = route.next, layer=world.layer(p);
-      const signed=underground?wayfinding.signHint(p,layer):undefined;
-      el("route").classList.toggle("way-signed",!!signed);
+      const signed=underground && wayfinding.hasLocalMarker(p,layer);
       el("route").textContent = underground
-        ? signed ?? "✧ " + mineHint(p)
+        ? (signed ? "" : "✧ " + mineHint(p))
         : next
           ? "✧ " +
             next.name +
@@ -1147,7 +1146,7 @@ async function boot() {
         .map((n) => String(n).padStart(2, "0"))
         .join(":");
       el("count").textContent = String(found.length);
-      wayfinding.update(p,layer,game.swim,camera,lens);
+      wayfinding.update(p,layer,game.swim,lens);
       radar(p.x, p.z, yaw, points, open, route, layer, world,wayfinding.plan);
     }
     el("bar").style.width = game.energy * 100 + "%";

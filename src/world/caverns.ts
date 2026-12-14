@@ -497,12 +497,12 @@ export function mineStone(clock: { value: number }, originX = 0, rimSeed?: numbe
     },
     vertexShader: `varying vec3 at,tint;
    ${survey?"attribute vec3 survey; varying vec3 surveyMark;":""}
-   ${tide?"attribute float tidePatina; varying float tidalMark;":""}
-   void main(){at=position;tint=color;${tide?"tidalMark=tidePatina;":""}${survey?"surveyMark=survey;":""}gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+   ${tide?"attribute float tidePatina, mineTread; varying float tidalMark, tread;":""}
+   void main(){at=position;tint=color;${tide?"tidalMark=tidePatina; tread=mineTread;":""}${survey?"surveyMark=survey;":""}gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
     fragmentShader: `varying vec3 at,tint;uniform float clock,originX;
    ${rim ? westFinish : ""}
    ${survey ? regionalFinish : ""}
-   ${tide?"varying float tidalMark;":""}
+   ${tide?"varying float tidalMark, tread;":""}
    void main(){
     vec3 n=normalize(cross(dFdx(at),dFdy(at)));
     float veins=sin(at.y*3.+sin(at.z*.7)+cos(at.x*.9)+.45*sin(at.z*2.5+at.x));
@@ -519,6 +519,12 @@ export function mineStone(clock: { value: number }, originX = 0, rimSeed?: numbe
     col+=water*vec3(.04,.43,.53)*pow(1.-min(1.,caustic),7.);
     ${rim ? "col=westRimFinish(col,at+vec3(originX,0.,0.),1.0);" : ""}
     ${survey ? `col=stoneSurvey(col,at,surveyMark.x,surveyMark.y,surveyMark.z,${tide?"tidalMark":"0."});` : ""}
+    ${tide ? `if (tread > .5) {
+      float along=min(abs(at.x+106.1),abs(at.z+160.3)+(1.-smoothstep(-108.,-106.,at.x))*8.);
+      float grain=fract(at.x*.72+at.z*.94+.09*veins+.04*glow);
+      float inset=(1.-smoothstep(.48,1.45,along))*(.8+.2*smoothstep(.06,.15,grain));
+      col=mix(col,vec3(.175,.137,.094)*(.86+.19*glow)-.018*abs(veins),.52*inset);
+    }` : ""}
     float haze=1.-exp(-.019*length(cameraPosition-(at+vec3(originX,0.,0.))));
     gl_FragColor=vec4(mix(col,vec3(.035,.074,.16),haze),1.);
     #include <colorspace_fragment>

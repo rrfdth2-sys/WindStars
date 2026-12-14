@@ -48,7 +48,7 @@ async function seed(page, spawn = start) {
     window.guideUpdate = () => {
       const { wayfinding, p, world, game, camera, simulate } = debug;
       const layer = world.layer(p);
-      wayfinding.update(p, layer, game.swim, camera, false);
+      wayfinding.update(p, layer, game.swim, false);
       const plan = wayfinding.plan;
       if (wayQA.layers.at(-1) !== layer) wayQA.layers.push(layer);
       if (plan?.nextId && wayQA.lastNode !== plan.nextId) {
@@ -263,8 +263,7 @@ if (!["lift", "pins", "moon"].includes(process.env.WS_WAY_CASE))
     await snap(page, "wayfinding-03-physical-sign");
     await ride.steer(-106, -166);
     await page.evaluate(() => tick(performance.now()));
-    assert.match(await page.innerText("#route"), /干路到祭场/);
-    assert.match(await page.innerText("#route"), /观景|悬瀑望台/);
+    assert.equal(await page.innerText("#route"), "");
     const routeNoMap = await page.evaluate(() => {
       const b = debug.scene.getObjectByName("wayfinding/waterfall-fork");
       return {

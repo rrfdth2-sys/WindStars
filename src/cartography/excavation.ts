@@ -19,6 +19,7 @@ export function excavation(scene: T.Scene, phys: Physics) {
   const patina=plan?.tidalFinish?tidalFinish(plan.tidalFinish):undefined;
   type Cell=NonNullable<ReturnType<typeof cellAt>>;
   const tideMark:number[]=[];
+  const tread:number[]=[];
   let markedFaces=0;
   const pos: number[] = [],
     idx: number[] = [],
@@ -33,6 +34,7 @@ export function excavation(scene: T.Scene, phys: Physics) {
     survey?: number[][],
     finishCell?:Cell,
     rockWall=false,
+    floorTrail?:Cell,
   ) {
     const i = pos.length / 3;
     const color=new T.Color(tint).toArray();
@@ -45,6 +47,15 @@ export function excavation(scene: T.Scene, phys: Physics) {
         const val=finishCell?patina(finishCell,v,rockWall):0;
         marked||=val>.005;
         tideMark.push(val);
+        const x=floorTrail?.x, z=floorTrail?.z;
+        // Wear in the existing floor, not a mesh or HUD line. The dry
+        // north/south route is worn; the short viewing spur tapers off
+        // before the drop towards the optional submerged route.
+        tread.push(plan?.tidalFinish?.balcony&&x!==undefined&&z!==undefined&&
+          floorTrail?.layer==="L-2"&&!floorTrail.open&&!floorTrail.shaft&&
+          ((floorTrail.id==="dry-descent"&&x>=-108&&x<=-105&&z>=-168&&z<=-155)||
+           (floorTrail.id==="river-balcony"&&x>=-105&&x<=-93&&z>=-162&&z<=-159))
+          ? 1 : 0);
       }
     });
     if(marked)markedFaces+=2;
@@ -79,6 +90,7 @@ export function excavation(scene: T.Scene, phys: Physics) {
         bottom[2],
         bottom[3],
         cell.layer === "L-2" ? 0x427c8b : 0x697993,
+        undefined,undefined,false,cell,
       );
     if (!open && !targeted && !tie)
       face(top[3], top[2], top[1], top[0], 0x30345a,crown?.finish.slice().reverse(),cell);
@@ -176,7 +188,10 @@ export function excavation(scene: T.Scene, phys: Physics) {
   geo.setAttribute("position", new T.Float32BufferAttribute(pos, 3));
   geo.setAttribute("color", new T.Float32BufferAttribute(colors, 3));
   if(regional)geo.setAttribute("survey",new T.Float32BufferAttribute(marks,3));
-  if(patina)geo.setAttribute("tidePatina",new T.Float32BufferAttribute(tideMark,1));
+  if(patina) {
+    geo.setAttribute("tidePatina",new T.Float32BufferAttribute(tideMark,1));
+    geo.setAttribute("mineTread",new T.Float32BufferAttribute(tread,1));
+  }
   geo.setIndex(idx);
   geo.computeVertexNormals();
   const surface = mesh(scene, geo, mineStone(time,0,undefined,!!regional,!!patina));
