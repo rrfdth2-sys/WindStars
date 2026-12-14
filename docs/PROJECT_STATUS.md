@@ -2,6 +2,10 @@
 
 ## 最新跨会话交接 · 2026-12-13（优先于下文历史）
 
+### V01 与 M01 双线：晚间可恢复位置 · 2026-12-14 UTC+8
+V01-A [896c685](https://github.com/rrfdth2-sys/WindStars/commit/896c685d7cd21e0e18a7f3b5e6c57775646b15ab) 两个外扩实走，各 2,782/2,764 步，冷重启验证；旧玉道长回线 HOLD。D [7913a36](https://github.com/rrfdth2-sys/WindStars/commit/7913a36b93410a476227ef39ee462db607430aa8) 干路联合 2,976 步及地图投影通过。C [483c115](https://github.com/rrfdth2-sys/WindStars/commit/483c115f64b2846c90de5ab286a7b65f4d80c627) 同一 S4 新水场取样和泳走验证，源池/草显示或动态 W11 未放行。F 接上述证据联合复验，不将独立子测试当完整体验。B 两户本地独立走测，E 正式联合和桥仍未验，G 独立修场景实例锚点。
+- M01 [B3 道岔接收](https://github.com/rrfdth2-sys/WindStars/blob/1d6eb85ee315daf71ce0db63be5feff21c84922a/docs/M01_B3_MOVABLE_TURNOUT_INTAKE.md) 与 [B3 机械接收](https://github.com/rrfdth2-sys/WindStars/blob/2d6ae9f4a9055ffafce8976508461d9bffa34837/docs/M01_B3_RAIL_MACHINERY_INTAKE.md) 已保留原件和原测试。机械两项漏检实证已记录，D 隔离修复，不发布。A 保留实际缺辙叉/后轮失撑。C 乘坐从 [86d1dcd](https://github.com/rrfdth2-sys/WindStars/commit/86d1dcd9c8f203fc596912f1c8f75effdf4d39ed) 实测三杆抽取接续，不称载人通过。正式地图、Android 和签名不动。
+
 ### 20:56 V01-G 接收及 M01 并行续作
 V01-G 私有原件哈希一致、8 项复跑和 114 GLB 索引/共享纹理通过，已复现农田的水文实例参数覆写同名锚点；[接收与修复入口](https://github.com/rrfdth2-sys/WindStars/blob/2ce93264a4f2f89248cad53876c5029351f59a6a/docs/V01_G_RURAL_LIFE_INTAKE.md)。后续待空闲席接 Forge 离线身份隔离及单件机械，不枚举批准。M01 与 V01 并行，[恢复调度](https://github.com/rrfdth2-sys/WindStars/blob/12f9b4e4872e20304a9467b6bf601583dd364d74/docs/M01_PARALLEL_RESUME_2026-12-14.md)：道岔复现后轴双侧失撑 50ms，缺件仍通过、HOLD；直轨乘坐先完成控制基线抽取，不是乘车通过。B24、正式世界及已交付签名不动。
 
