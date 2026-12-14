@@ -460,13 +460,20 @@ function drawAtlas(
     c.fillText(name, a, b);
   }
   if(frame && surfaceSurvey) {
-    for(const {d,mask} of surfaceSurvey.entries){
+    for(const {d,mask,bounds:[a,b,A,B]} of surfaceSurvey.entries){
       const [u,,v,l] = d.start;
       // A district title is not a travel point. Only real registry entries
       // retain hit targets, discovery state and itinerary permissions.
       if(l!=="L0" || !g.isPointInPath(mask,u,v)) continue;
       dot(u,v,4.5,"#ffe2a5");
-      label(d.title,u,v,0,-12);
+      // Keep a district name off the surveyed roads and notch when overviewed.
+      // If neither outer margin fits, suppress the title rather than clip text.
+      const center=(a+A)/2, w=c.measureText(d.title).width;
+      const cx=(center-ox)*zoom;
+      if(Math.abs(cx)+Math.max(w,18*d.title.length)/2>246) continue;
+      const below=(B-oz)*zoom+24, above=(b-oz)*zoom-12;
+      if(below<=242 && below>=-226) label(d.title,center,B,0,24);
+      else if(above>=-226 && above<=242) label(d.title,center,b,0,-12);
     }
   }
   if(guide){
