@@ -8,16 +8,16 @@
     "controllerA": "cfa3307f2beb904dc88215a95249bee7cb43420b",
     "baseA": "d0ad6c2148abab1c6ea4c286c0a9b258334f84a6",
     "archive": "974052ba49b9142f526e1989e7965c32ccba35971f21de227054eeb3e44511b6",
-    "host": "f4b59c1ea24d7018b13c943859e9049873c69885b006783b4ceb3adff51da84c"
+    "host": "c86248181a9e5606a70abc773c248510cc7d8dd09fe6c55a0fc7f098693e9203"
   },
   "sha": {
     "src/main.ts": "3dc4beed65b9ff25df9b16b7ec2859f5f660932dc2e50b8ebf5828db1c3b3875",
-    "tests/m01c-rider.mjs": "367246316254ee3393ad773734a91fb0dd0969516998617962c8a9a4e00499a5",
-    "tests/m01c-host.mjs": "03465b4ea07f7a425fbbf1349a69c4b047653d1163d53a353dea9c7c62877985",
+    "tests/m01c-rider.mjs": "c290e44b6b23f52df50e129eb624108d1bad3e3e73fcf4d4c89dcf72f0fda410",
+    "tests/m01c-host.mjs": "3d8b2228008420c98a73602211cf2c96ea57d815190610320acc8129fe173581",
     "tests/m01m-three-shaft-fixture.mjs": "4139193b905bab113741bd562244b50f5cc57ed6a9ace20fb84ef012c3acee62",
     "tests/m01c-lab-server.mjs": "4cca1570c8bc6553fc958cac7c9aa2d6ab9aa9fec35f378918a7212d2f5d2c85",
     "tests/m01c-dock.mjs": "c3578964980f7f542d9f6f9c08a22303a5e528de59f1cf551aacdee10bc13448",
-    "tests/m01c-accept.mjs": "6dc9e0531e1ab5bc8103a5eaefd39c9a1422de2618d59108e52920818cc195e6",
+    "tests/m01c-accept.mjs": "937d14c3c7d70fd43c881f92e4e85f32f98184ca6a25b230c868ab480519e358",
     "public/liora.glb": "1fe99a8d6badd1eeaeeadf9f8bfe9e60318dccf594b793dfaaf34397f5ef7e9e"
   },
   "automatic": {
@@ -35,32 +35,32 @@
         29.760059356689453
       ],
       "displacement": 2.7423973083496094,
-      "at": 201
+      "at": 203
     },
-    "rejectedExitMps": 1.6750031710918964,
+    "rejectedExitMps": 1.675003171091876,
     "walkAwayM": 0.7045154571533203,
-    "ticksSampled": 981,
-    "rawSHA": "65c9e88a4165f5343685bfe06ac1c8ac23575cf2b1049e9f9a21ebc82d0d62e6",
+    "ticksSampled": 983,
+    "rawSHA": "3cd1f1b018362bb7f84f5089bf40684dbbaf2f3d936a648e47a8fc0c1f2c6171",
     "allSampledFourTreads": true,
     "nominalMassKg": 280,
     "maxCameraResponseM": 0.012349063301501297,
     "perTreadMinImpulseNs": [
-      10.520897150039673,
+      11.696704387664795,
       8.21132630854845,
       11.524145126342773,
       12.334257364273071
     ],
     "VmaxMps": 2.5000004851805206,
-    "maxSensorErrorM": 0.0000023983011218549147,
-    "switchTick": 631,
+    "maxSensorErrorM": 0.000007324616110322968,
+    "switchTick": 634,
     "finalM": 2.5846920013427734,
     "finalPhase": "returned",
     "safeGroundedExit": true,
     "originalWorldAndStorageUnchanged": true,
     "costMs": {
       "median": 0.20000000018626451,
-      "p95": 0.6000000005587935,
-      "max": 14.899999999441206
+      "p95": 0.7999999998137355,
+      "max": 140.70000000018626
     }
   },
   "manualDrive": {
@@ -82,34 +82,34 @@
     },
     "deniedDirection": "UNSAFE_REVERSE",
     "coast": "unpowered-coast",
-    "serviceSpeed": 1.5573941470830086,
+    "serviceSpeed": 1.591691613264682,
     "travelFraction": 0.006291644343812723,
-    "serviceStopM": 4.851802825927734,
+    "serviceStopM": 4.8987274169921875,
     "offStationExit": "UNSAFE_EXIT",
     "obstructedExit": "BLOCKED_EXIT",
-    "farM": 7.466196060180664,
+    "farM": 7.465570449829102,
     "ticksSampled": 1470,
-    "rawSHA": "8b5f26d0328a1fb2ee2e5e75361eff5fddfb1f9994ccac7cd7c9601a811040e9",
+    "rawSHA": "8bf70c797b79a5e71d43bb03e58e66f0476d9f6bf670f27f33ee1a9c9f4072e7",
     "allSampledFourTreads": true,
     "nominalMassKg": 280,
-    "maxCameraResponseM": 0.012279430624874332,
+    "maxCameraResponseM": 0.01227943062487126,
     "perTreadMinImpulseNs": [
       10.520897150039673,
       8.21132630854845,
       11.524145126342773,
       12.334257364273071
     ],
-    "VmaxMps": 2.5000000111511844,
-    "maxSensorErrorM": 0.0000023983011218549147,
-    "switchTick": 1030,
-    "finalM": 2.5804405212402344,
+    "VmaxMps": 2.4999995351242137,
+    "maxSensorErrorM": 0.000007324616110322968,
+    "switchTick": 1029,
+    "finalM": 2.5809574127197266,
     "finalPhase": "returned",
     "safeGroundedExit": true,
     "originalWorldAndStorageUnchanged": true,
     "costMs": {
-      "median": 0.19999999925494194,
-      "p95": 0.39999999944120646,
-      "max": 1.099999999627471
+      "median": 0.20000000018626451,
+      "p95": 0.599999999627471,
+      "max": 5.7000000001862645
     }
   },
   "emergency": {
@@ -130,7 +130,7 @@
       "at": 195
     },
     "emergencyAt": 3.3031253814697266,
-    "emergencySpeed": 1.5000025034916842,
+    "emergencySpeed": 1.5000025034916962,
     "locked": "STOP_LATCHED",
     "exitInMotion": "UNSAFE_EXIT",
     "emergencyStopM": 3.6516151428222656,
@@ -139,7 +139,7 @@
     "confirmedRestSamples": 12,
     "attemptToReboard": "NOT_PARKED",
     "ticksSampled": 423,
-    "rawSHA": "52aa5f3d63a9575e1e8a0d96bcc519d440e1c1df04be61105ba0df4b757bc46a",
+    "rawSHA": "8941d2a4fb8b7917203f06b71dde5c677687f13885281b8c8b486a13911b3a1a",
     "allSampledFourTreads": true,
     "nominalMassKg": 280,
     "maxCameraResponseM": 0.015861417931369082,
@@ -149,8 +149,8 @@
       11.524145126342773,
       12.334257364273071
     ],
-    "VmaxMps": 1.5000025034916842,
-    "maxSensorErrorM": 0.0000023983011218549147,
+    "VmaxMps": 1.5000025034916962,
+    "maxSensorErrorM": 0.000007324616110322968,
     "switchTick": null,
     "finalM": 3.6516151428222656,
     "finalPhase": "outbound",
@@ -158,37 +158,37 @@
     "originalWorldAndStorageUnchanged": true,
     "costMs": {
       "median": 0.20000000018626451,
-      "p95": 0.40000000037252903,
-      "max": 1.6000000005587935
+      "p95": 1.2999999998137355,
+      "max": 86.09999999962747
     }
   },
   "cold": {
     "slot": "windstars.dev.m01c.dock.v1",
     "refusedWhileMoving": "REFUSED",
-    "speedMps": 1.5250025988436795,
+    "speedMps": 1.5250025988436846,
     "far": {
       "bytes": 463,
       "events": 9,
-      "steps": 635,
+      "steps": 634,
       "role": "driving",
       "phase": "outbound",
       "station": "p-approach-marker",
-      "replayMs": 129.1000000005588,
+      "replayMs": 168.90000000037253,
       "settledErrorM": 0,
-      "speedMps": 0.00007464909923839361,
+      "speedMps": 0.00007464917199797018,
       "restTicks": 12,
       "gear": 1
     },
     "home": {
       "bytes": 504,
       "events": 11,
-      "steps": 1196,
+      "steps": 1195,
       "role": "driving",
       "phase": "returned",
       "station": "p-dispatch-marker",
-      "replayMs": 236.40000000037253,
+      "replayMs": 241.5,
       "settledErrorM": 0,
-      "speedMps": 0.000021912328893572034,
+      "speedMps": 0.00002191232525563075,
       "restTicks": 12,
       "gear": -1
     },
@@ -203,27 +203,334 @@
     "explicitClear": true,
     "noGameplaySaveWrites": true
   },
+  "hazardChecks": [
+    {
+      "how": {
+        "early": "NOT_PARKED",
+        "far": "OUT_OF_REACH",
+        "blockedBoard": "BLOCKED_BOARD",
+        "from": [
+          -31.32000160217285,
+          143.4740148925781,
+          29.760007858276367
+        ],
+        "standing": [
+          -28.577604293823242,
+          143.4740148925781,
+          29.760059356689453
+        ],
+        "displacement": 2.7423973083496094,
+        "at": 198
+      },
+      "obstacleConfig": {
+        "centerM": 6.530312652587892,
+        "halfM": 0.08,
+        "bottomM": 1.43,
+        "aboveLoadM": 0.7669999999999999
+      },
+      "hit": {
+        "kind": "AHEAD",
+        "direction": 1,
+        "atM": 3.821563720703125,
+        "atMps": 1.95000422000885,
+        "tick": 385,
+        "hitM": 1.018749475479126,
+        "horizonM": 1.0262535870109473
+      },
+      "brake": {
+        "fullSteps": 36,
+        "ticksToStill": 37,
+        "allBypass": true,
+        "minMps2": 3.1999969482421875,
+        "maxMps2": 3.200000524520874,
+        "peakDemand": 3.2,
+        "below2p8": 0
+      },
+      "actualAtTrigger": 1.0187489318847665,
+      "finalClearanceM": 0.42855804443359463,
+      "travelAfterTriggerM": 0.5901908874511719,
+      "resume": "STOP_LATCHED",
+      "ticksSampled": 447,
+      "rawSHA": "041ba9a9849de7674a30f156eb052d3114411bf22219a092175de39094d3f327",
+      "allSampledFourTreads": true,
+      "nominalMassKg": 280,
+      "maxCameraResponseM": 0.015968024370028415,
+      "perTreadMinImpulseNs": [
+        10.520897150039673,
+        8.21132630854845,
+        11.524145126342773,
+        12.334257364273071
+      ],
+      "VmaxMps": 1.9500042203642378,
+      "maxSensorErrorM": 0.000007324616110322968,
+      "switchTick": null,
+      "finalM": 4.411754608154297,
+      "finalPhase": "outbound",
+      "safeGroundedExit": true,
+      "originalWorldAndStorageUnchanged": true,
+      "costMs": {
+        "median": 0.20000000018626451,
+        "p95": 0.599999999627471,
+        "max": 4.599999999627471
+      }
+    },
+    {
+      "how": {
+        "early": "NOT_PARKED",
+        "far": "OUT_OF_REACH",
+        "blockedBoard": "BLOCKED_BOARD",
+        "from": [
+          -31.32000160217285,
+          143.4740148925781,
+          29.760007858276367
+        ],
+        "standing": [
+          -28.577604293823242,
+          143.4740148925781,
+          29.760059356689453
+        ],
+        "displacement": 2.7423973083496094,
+        "at": 198
+      },
+      "obstacleConfig": {
+        "centerM": 4.828133316040038,
+        "halfM": 0.08,
+        "bottomM": 1.43,
+        "aboveLoadM": 0.7669999999999999
+      },
+      "hit": {
+        "kind": "AHEAD",
+        "direction": -1,
+        "atM": 6.196880340576172,
+        "atMps": 1.9500051736831665,
+        "tick": 702,
+        "hitM": 1.0187475681304932,
+        "horizonM": 1.0262543976358391
+      },
+      "brake": {
+        "fullSteps": 41,
+        "ticksToStill": 42,
+        "allBypass": true,
+        "minMps2": 2.681846022605896,
+        "maxMps2": 2.908201217651367,
+        "peakDemand": 3.2,
+        "below2p8": 22
+      },
+      "actualAtTrigger": 1.0187470245361339,
+      "finalClearanceM": 0.351184539794923,
+      "travelAfterTriggerM": 0.6675624847412109,
+      "resume": "STOP_LATCHED",
+      "ticksSampled": 768,
+      "rawSHA": "42342d6f4ce9147a24909654c4109a3bd138f1f6b78a80cc0fb87a994dfb6fc8",
+      "allSampledFourTreads": true,
+      "nominalMassKg": 280,
+      "maxCameraResponseM": 0.013778045350647049,
+      "perTreadMinImpulseNs": [
+        10.520897150039673,
+        8.21132630854845,
+        11.524145126342773,
+        12.334257364273071
+      ],
+      "VmaxMps": 2.500000479575819,
+      "maxSensorErrorM": 0.000007324616110322968,
+      "switchTick": 623,
+      "finalM": 5.529317855834961,
+      "finalPhase": "returning",
+      "safeGroundedExit": true,
+      "originalWorldAndStorageUnchanged": true,
+      "costMs": {
+        "median": 0.20000000018626451,
+        "p95": 0.40000000037252903,
+        "max": 45.90000000037253
+      }
+    },
+    {
+      "how": {
+        "early": "NOT_PARKED",
+        "far": "OUT_OF_REACH",
+        "blockedBoard": "BLOCKED_BOARD",
+        "from": [
+          -31.32000160217285,
+          143.4740148925781,
+          29.760007858276367
+        ],
+        "standing": [
+          -28.577604293823242,
+          143.4740148925781,
+          29.760059356689453
+        ],
+        "displacement": 2.7423973083496094,
+        "at": 198
+      },
+      "obstacleConfig": {
+        "centerM": 7.84854217529297,
+        "halfM": 0.08,
+        "bottomM": 1.43,
+        "aboveLoadM": 0.7669999999999999
+      },
+      "hit": {
+        "kind": "AHEAD",
+        "direction": 1,
+        "atM": 4.638542175292969,
+        "atMps": 2.4999966621398926,
+        "tick": 407,
+        "hitM": 1.5199986696243286,
+        "horizonM": 1.5519195336583362
+      },
+      "brake": {
+        "fullSteps": 46,
+        "ticksToStill": 47,
+        "allBypass": true,
+        "minMps2": 3.1999969482421875,
+        "maxMps2": 3.200000524520874,
+        "peakDemand": 3.2,
+        "below2p8": 0
+      },
+      "actualAtTrigger": 1.5200000000000007,
+      "finalClearanceM": 0.5486006927490242,
+      "travelAfterTriggerM": 0.9713993072509766,
+      "resume": "STOP_LATCHED",
+      "ticksSampled": 479,
+      "rawSHA": "238013208f3e1606cea230b69971322a3fe91795af8e05b8df33e155d1e05de8",
+      "allSampledFourTreads": true,
+      "nominalMassKg": 280,
+      "maxCameraResponseM": 0.015994881559121793,
+      "perTreadMinImpulseNs": [
+        10.520897150039673,
+        8.21132630854845,
+        11.524145126342773,
+        12.334257364273071
+      ],
+      "VmaxMps": 2.4999966626791776,
+      "maxSensorErrorM": 0.000007324616110322968,
+      "switchTick": null,
+      "finalM": 5.609941482543945,
+      "finalPhase": "outbound",
+      "safeGroundedExit": true,
+      "originalWorldAndStorageUnchanged": true,
+      "costMs": {
+        "median": 0.20000000018626451,
+        "p95": 0.40000000037252903,
+        "max": 1.8999999994412065
+      }
+    },
+    {
+      "how": {
+        "early": "NOT_PARKED",
+        "far": "OUT_OF_REACH",
+        "blockedBoard": "BLOCKED_BOARD",
+        "from": [
+          -31.32000160217285,
+          143.4740148925781,
+          29.760007858276367
+        ],
+        "standing": [
+          -28.577604293823242,
+          143.4740148925781,
+          29.760059356689453
+        ],
+        "displacement": 2.7423973083496094,
+        "at": 198
+      },
+      "obstacleConfig": {
+        "centerM": 3.509901885986327,
+        "halfM": 0.08,
+        "bottomM": 1.43,
+        "aboveLoadM": 0.7669999999999999
+      },
+      "hit": {
+        "kind": "AHEAD",
+        "direction": -1,
+        "atM": 5.379901885986328,
+        "atMps": 2.499997615814209,
+        "tick": 724,
+        "hitM": 1.5200005769729614,
+        "horizonM": 1.5519205460192533
+      },
+      "brake": {
+        "fullSteps": 52,
+        "ticksToStill": 54,
+        "allBypass": true,
+        "minMps2": 2.682972103357315,
+        "maxMps2": 2.975006103515625,
+        "peakDemand": 3.2,
+        "below2p8": 22
+      },
+      "actualAtTrigger": 1.520000000000001,
+      "finalClearanceM": 0.43818237304687596,
+      "travelAfterTriggerM": 1.081817626953125,
+      "resume": "STOP_LATCHED",
+      "ticksSampled": 803,
+      "rawSHA": "0fac43cd152cd114b2334e9112405dd38442c025847cbbeeda765da3d0c37825",
+      "allSampledFourTreads": true,
+      "nominalMassKg": 280,
+      "maxCameraResponseM": 0.014095647095795399,
+      "perTreadMinImpulseNs": [
+        10.520897150039673,
+        8.21132630854845,
+        11.524145126342773,
+        12.334257364273071
+      ],
+      "VmaxMps": 2.500000479575819,
+      "maxSensorErrorM": 0.000007324616110322968,
+      "switchTick": 623,
+      "finalM": 4.298084259033203,
+      "finalPhase": "returning",
+      "safeGroundedExit": true,
+      "originalWorldAndStorageUnchanged": true,
+      "costMs": {
+        "median": 0.20000000018626451,
+        "p95": 0.5,
+        "max": 4.5
+      }
+    }
+  ],
   "frames": {
     "seated": {
-      "tick": 207,
+      "tick": 210,
       "role": "seated",
       "phase": "outbound",
       "position": 2.549999237060547,
-      "speed": 0.00009139069936528444,
+      "speed": 0.0000914358321295164,
       "localHip": [
         0.8900000000000006,
         0.7922000000000082,
         0
       ],
       "clipping": {
+        "min": [
+          -0.1818938015887177,
+          0.29992754402417177,
+          -0.5524442726418889
+        ],
+        "max": [
+          1.5194337681344408,
+          2.0196162742277295,
+          0.9768007547554661
+        ],
+        "envelope": {
+          "schema": "windstars.m01c.rider-sweep.v1",
+          "min": [
+            -0.27,
+            0.23,
+            -0.605
+          ],
+          "max": [
+            1.61,
+            2.13,
+            1.105
+          ],
+          "reactionSec": 0.1,
+          "reserveM": 0.1
+        },
         "vertices": 40520,
         "hits": 0,
         "depth": 0,
         "bones": {},
         "loadGap": 0.00009120740959311924
       },
-      "alpha": 0.9700000000000029,
-      "cameraResponseM": -3.9970410305702937e-13,
+      "alpha": 0.8140000000223536,
+      "cameraResponseM": -4.2195776072849505e-13,
       "cart": [
         -29.450000762939453,
         142.7989044189453,
@@ -237,98 +544,173 @@
       "seatError": 0,
       "calls": 71,
       "triangles": 157956,
-      "imageSHA": "c82e7268224af3f68972bf09da4109f40a32514c91d0e7b5c6e18c8f92935334"
+      "imageSHA": "1941de6b95fca14ed7d6cb202f95409cb906b196c36fc527f83d92884f0bbbd1"
     },
     "auto-out": {
-      "tick": 374,
+      "tick": 377,
       "role": "seated",
       "phase": "outbound",
       "position": 3.3031253814697266,
-      "speed": 1.5000025034916604,
+      "speed": 1.5000025034916384,
       "localHip": [
         0.8900000000000006,
         0.7922000000000082,
         0
       ],
       "clipping": {
+        "min": [
+          -0.1818938015887177,
+          0.29992754402417177,
+          -0.5524442726418889
+        ],
+        "max": [
+          1.5194337681344408,
+          2.0209835263617606,
+          0.9506586570288676
+        ],
+        "envelope": {
+          "schema": "windstars.m01c.rider-sweep.v1",
+          "min": [
+            -0.27,
+            0.23,
+            -0.605
+          ],
+          "max": [
+            1.61,
+            2.13,
+            1.105
+          ],
+          "reactionSec": 0.1,
+          "reserveM": 0.1
+        },
         "vertices": 40520,
         "hits": 0,
         "depth": 0,
         "bones": {},
         "loadGap": 0.00009120740959311924
       },
-      "alpha": 0.9700000000000062,
-      "cameraResponseM": -0.0074999033245038635,
+      "alpha": 0.814000000022357,
+      "cameraResponseM": -0.007499903324503887,
       "cart": [
-        -28.697619915008545,
+        -28.701495456695,
         142.7989044189453,
         31
       ],
       "anchor": [
-        -27.807619915008544,
+        -27.811495456695,
         143.59110441894532,
         31
       ],
       "seatError": 0,
       "calls": 74,
       "triangles": 157992,
-      "imageSHA": "5ab2841bf6f79d33d2592d401c4365a33e721d9fd5c08462a4c4c1c29af23c42"
+      "imageSHA": "c176ef7c2473eac4b13109cf13f359881cd1dc01c6345be41909ccb88889d272"
     },
     "return": {
-      "tick": 715,
+      "tick": 718,
       "role": "seated",
       "phase": "returning",
       "position": 5.99406623840332,
-      "speed": 2.100003726967397,
+      "speed": 2.1000037269673992,
       "localHip": [
         0.8900000000000006,
         0.7922000000000082,
         0
       ],
       "clipping": {
+        "min": [
+          -0.1818938015887177,
+          0.29992754402417177,
+          -0.5524442726418889
+        ],
+        "max": [
+          1.5194337681344408,
+          2.022811435767977,
+          0.9186224251944887
+        ],
+        "envelope": {
+          "schema": "windstars.m01c.rider-sweep.v1",
+          "min": [
+            -0.27,
+            0.23,
+            -0.605
+          ],
+          "max": [
+            1.61,
+            2.13,
+            1.105
+          ],
+          "reactionSec": 0.1,
+          "reserveM": 0.1
+        },
         "vertices": 40520,
         "hits": 0,
         "depth": 0,
         "bones": {},
         "loadGap": 0.00009120740959311924
       },
-      "alpha": 0.9700000000000095,
+      "alpha": 0.8140000000223603,
       "cameraResponseM": 0.007499949851797576,
       "cart": [
-        -26.004888401031494,
+        -25.999452526093307,
         142.7989044189453,
         31
       ],
       "anchor": [
-        -25.114888401031493,
+        -25.109452526093307,
         143.59110441894532,
         31
       ],
       "seatError": 0,
       "calls": 80,
       "triangles": 158064,
-      "imageSHA": "fedcf319021ba6097386f7c87e1a1eca265b5b7b51ea11a938bad63b9460557a"
+      "imageSHA": "e82f63544195cd614d45a2c2da251c412659e5762ff948739b975c061aa787dd"
     },
     "clear": {
-      "tick": 980,
+      "tick": 984,
       "role": "walk",
       "phase": "returned",
       "position": 2.5846920013427734,
-      "speed": 0.000027734433692490556,
+      "speed": 0.0000279542037753857,
       "localHip": [
         0.1854839324951172,
-        1.604036002267037,
+        1.6023070557778851,
         -1.2400989532470703
       ],
       "clipping": {
+        "min": [
+          -0.16180397594646578,
+          0.6461827048869395,
+          -2.3950200692878347
+        ],
+        "max": [
+          0.964582076620495,
+          2.8234858060819477,
+          -0.7734510016771486
+        ],
+        "envelope": {
+          "schema": "windstars.m01c.rider-sweep.v1",
+          "min": [
+            -0.27,
+            0.23,
+            -0.605
+          ],
+          "max": [
+            1.61,
+            2.13,
+            1.105
+          ],
+          "reactionSec": 0.1,
+          "reserveM": 0.1
+        },
         "vertices": 40520,
         "hits": 0,
         "depth": 0,
         "bones": {},
         "loadGap": null
       },
-      "alpha": 0.36200000001118826,
-      "cameraResponseM": -2.198088711484281e-14,
+      "alpha": 0.8140000000223636,
+      "cameraResponseM": -1.830076116450796e-14,
       "cart": [
         -29.415307998657227,
         142.7989044189453,
@@ -342,63 +724,113 @@
       "seatError": null,
       "calls": 68,
       "triangles": 157920,
-      "imageSHA": "1ac1985b7d6085550284047b1c20f3d2ffde6e6c34be228a896147aa18cbed80"
+      "imageSHA": "f77235a4d8e65871210c9162dd1d98041d565a7b1e4db9d4e81e9b2f219dd17b"
     },
     "service": {
-      "tick": 394,
+      "tick": 395,
       "role": "driving",
       "phase": "outbound",
-      "position": 3.821430206298828,
-      "speed": 1.4791046385137314,
+      "position": 3.879810333251953,
+      "speed": 1.491197705744553,
       "localHip": [
         0.8900000000000006,
         0.7922000000000082,
         0
       ],
       "clipping": {
+        "min": [
+          -0.1818938015887177,
+          0.29992754402417177,
+          -0.5524442726418889
+        ],
+        "max": [
+          1.5194337681344408,
+          2.0331759470813893,
+          0.929596692916924
+        ],
+        "envelope": {
+          "schema": "windstars.m01c.rider-sweep.v1",
+          "min": [
+            -0.27,
+            0.23,
+            -0.605
+          ],
+          "max": [
+            1.61,
+            2.13,
+            1.105
+          ],
+          "reactionSec": 0.1,
+          "reserveM": 0.1
+        },
         "vertices": 40520,
         "hits": 0,
         "depth": 0,
         "bones": {},
         "loadGap": 0.00009120740959311924
       },
-      "alpha": 0.7559999999776524,
-      "cameraResponseM": 0.002288639032045279,
+      "alpha": 0.740000000055885,
+      "cameraResponseM": 0.002504686098260817,
       "cart": [
-        -28.184600357056215,
+        -28.126670227049388,
         142.7989044189453,
         31
       ],
       "anchor": [
-        -27.294600357056215,
+        -27.236670227049387,
         143.59110441894532,
         31
       ],
       "seatError": 0,
       "calls": 77,
       "triangles": 158028,
-      "imageSHA": "282a9c653979583ba4faaed48aac705a341e175aec5f15ebca605b2afb4b39a8"
+      "imageSHA": "7e25077d09a5d1c23d503c026ece62c53f66a208f493a5919f372baaf4e1a9ca"
     },
     "emergency-stopped": {
-      "tick": 415,
+      "tick": 414,
       "role": "driving",
       "phase": "outbound",
       "position": 3.6516151428222656,
-      "speed": 0.00005560688137333442,
+      "speed": 0.00005661689705939534,
       "localHip": [
         0.8900000000000006,
         0.7922000000000082,
         0
       ],
       "clipping": {
+        "min": [
+          -0.1818938015887177,
+          0.29992754402417177,
+          -0.5524442726418889
+        ],
+        "max": [
+          1.5194337681344408,
+          2.031394802797422,
+          0.9550465253140602
+        ],
+        "envelope": {
+          "schema": "windstars.m01c.rider-sweep.v1",
+          "min": [
+            -0.27,
+            0.23,
+            -0.605
+          ],
+          "max": [
+            1.61,
+            2.13,
+            1.105
+          ],
+          "reactionSec": 0.1,
+          "reserveM": 0.1
+        },
         "vertices": 40520,
         "hits": 0,
         "depth": 0,
         "bones": {},
         "loadGap": 0.00009120740959311924
       },
-      "alpha": 0.5079999999888292,
-      "cameraResponseM": 0.0007205730593133734,
+      "alpha": 0.05599999997765295,
+      "cameraResponseM": 0.000599870307173617,
       "cart": [
         -28.348384857177734,
         142.7989044189453,
@@ -412,28 +844,293 @@
       "seatError": 0,
       "calls": 76,
       "triangles": 158016,
-      "imageSHA": "781b975a0436073a1df9417ca9c6eab93934f5ad7bafcf6fbe888df8278205b8"
+      "imageSHA": "21edef9d5f7a118e74abc20ddf10cb22581e299f217f5b2cee4eb7175937d690"
     },
-    "cold-far": {
-      "tick": 646,
-      "role": "driving",
+    "gauge-forward-fast": {
+      "tick": 438,
+      "role": "seated",
       "phase": "outbound",
-      "position": 7.468446731567383,
-      "speed": 0.00007339394562566434,
+      "position": 4.411754608154297,
+      "speed": 0.00012772110081099965,
       "localHip": [
         0.8900000000000006,
         0.7922000000000082,
         0
       ],
       "clipping": {
+        "min": [
+          -0.1818938015887177,
+          0.29992754402417177,
+          -0.5524442726418889
+        ],
+        "max": [
+          1.5194337681344408,
+          2.0193697822238335,
+          0.9812100216123235
+        ],
+        "envelope": {
+          "schema": "windstars.m01c.rider-sweep.v1",
+          "min": [
+            -0.27,
+            0.23,
+            -0.605
+          ],
+          "max": [
+            1.61,
+            2.13,
+            1.105
+          ],
+          "reactionSec": 0.1,
+          "reserveM": 0.1
+        },
         "vertices": 40520,
         "hits": 0,
         "depth": 0,
         "bones": {},
         "loadGap": 0.00009120740959311924
       },
-      "alpha": 0.17400000002235336,
-      "cameraResponseM": 1.431791395646486e-13,
+      "alpha": 0.13799999998882664,
+      "cameraResponseM": 0.0006557572228654794,
+      "cart": [
+        -27.588245391845703,
+        142.7989044189453,
+        31
+      ],
+      "anchor": [
+        -26.698245391845703,
+        143.59110441894532,
+        31
+      ],
+      "seatError": 0,
+      "calls": 80,
+      "triangles": 158064,
+      "imageSHA": "2c70afd4881985af8070d6e97a1899e495fb2a59f23aafcedcfca4dc725ce18a"
+    },
+    "gauge-reverse-fast": {
+      "tick": 760,
+      "role": "seated",
+      "phase": "returning",
+      "position": 5.529317855834961,
+      "speed": 0.00020691604167205724,
+      "localHip": [
+        0.8900000000000006,
+        0.7922000000000082,
+        0
+      ],
+      "clipping": {
+        "min": [
+          -0.1818938015887177,
+          0.29992754402417177,
+          -0.5524442726418889
+        ],
+        "max": [
+          1.5194337681344408,
+          2.0193763989975366,
+          0.9810987426428569
+        ],
+        "envelope": {
+          "schema": "windstars.m01c.rider-sweep.v1",
+          "min": [
+            -0.27,
+            0.23,
+            -0.605
+          ],
+          "max": [
+            1.61,
+            2.13,
+            1.105
+          ],
+          "reactionSec": 0.1,
+          "reserveM": 0.1
+        },
+        "vertices": 40520,
+        "hits": 0,
+        "depth": 0,
+        "bones": {},
+        "loadGap": 0.00009120740959311924
+      },
+      "alpha": 0.2100000000000031,
+      "cameraResponseM": -0.000590642308316929,
+      "cart": [
+        -26.47068214416504,
+        142.7989044189453,
+        31
+      ],
+      "anchor": [
+        -25.58068214416504,
+        143.59110441894532,
+        31
+      ],
+      "seatError": 0,
+      "calls": 81,
+      "triangles": 158076,
+      "imageSHA": "2c98f9f1ff75441cbbf7383db0b66335565bbf4c4fba56497399b645e3fc5c80"
+    },
+    "gauge-forward-cap": {
+      "tick": 470,
+      "role": "seated",
+      "phase": "outbound",
+      "position": 5.609941482543945,
+      "speed": 0.00017312455980564428,
+      "localHip": [
+        0.8900000000000006,
+        0.7922000000000082,
+        0
+      ],
+      "clipping": {
+        "min": [
+          -0.1818938015887177,
+          0.29992754402417177,
+          -0.5524442726418889
+        ],
+        "max": [
+          1.5194337681344408,
+          2.019385222698986,
+          0.9809497378891338
+        ],
+        "envelope": {
+          "schema": "windstars.m01c.rider-sweep.v1",
+          "min": [
+            -0.27,
+            0.23,
+            -0.605
+          ],
+          "max": [
+            1.61,
+            2.13,
+            1.105
+          ],
+          "reactionSec": 0.1,
+          "reserveM": 0.1
+        },
+        "vertices": 40520,
+        "hits": 0,
+        "depth": 0,
+        "bones": {},
+        "loadGap": 0.00009120740959311924
+      },
+      "alpha": 0.3059999999776504,
+      "cameraResponseM": 0.0006938393177421103,
+      "cart": [
+        -26.390058517456055,
+        142.7989044189453,
+        31
+      ],
+      "anchor": [
+        -25.500058517456054,
+        143.59110441894532,
+        31
+      ],
+      "seatError": 0,
+      "calls": 82,
+      "triangles": 158088,
+      "imageSHA": "ea8689529ba0829ea5914d2d1e3bb4e61b61948c53d7d37340f62efc8bcc11eb"
+    },
+    "gauge-reverse-cap": {
+      "tick": 794,
+      "role": "seated",
+      "phase": "returning",
+      "position": 4.298084259033203,
+      "speed": 0.000039835178493571534,
+      "localHip": [
+        0.8900000000000006,
+        0.7922000000000082,
+        0
+      ],
+      "clipping": {
+        "min": [
+          -0.1818938015887177,
+          0.29992754402417177,
+          -0.5524442726418889
+        ],
+        "max": [
+          1.5194337681344408,
+          2.019420532727196,
+          0.9803464840640502
+        ],
+        "envelope": {
+          "schema": "windstars.m01c.rider-sweep.v1",
+          "min": [
+            -0.27,
+            0.23,
+            -0.605
+          ],
+          "max": [
+            1.61,
+            2.13,
+            1.105
+          ],
+          "reactionSec": 0.1,
+          "reserveM": 0.1
+        },
+        "vertices": 40520,
+        "hits": 0,
+        "depth": 0,
+        "bones": {},
+        "loadGap": 0.00009120740959311924
+      },
+      "alpha": 0.6900000000000018,
+      "cameraResponseM": -0.0005114915687685972,
+      "cart": [
+        -27.701915740966797,
+        142.7989044189453,
+        31
+      ],
+      "anchor": [
+        -26.811915740966796,
+        143.59110441894532,
+        31
+      ],
+      "seatError": 0,
+      "calls": 79,
+      "triangles": 158052,
+      "imageSHA": "31e4dcc342e9427dafeb33cf14cd0c7609e166c559995463195cce7e5a996d3d"
+    },
+    "cold-far": {
+      "tick": 645,
+      "role": "driving",
+      "phase": "outbound",
+      "position": 7.468446731567383,
+      "speed": 0.00007339401838523959,
+      "localHip": [
+        0.8900000000000006,
+        0.7922000000000082,
+        0
+      ],
+      "clipping": {
+        "min": [
+          -0.1818938015887177,
+          0.29992754402417177,
+          -0.5524442726418924
+        ],
+        "max": [
+          1.5194337681344408,
+          2.0279717299250706,
+          0.9885553563624827
+        ],
+        "envelope": {
+          "schema": "windstars.m01c.rider-sweep.v1",
+          "min": [
+            -0.27,
+            0.23,
+            -0.605
+          ],
+          "max": [
+            1.61,
+            2.13,
+            1.105
+          ],
+          "reactionSec": 0.1,
+          "reserveM": 0.1
+        },
+        "vertices": 40520,
+        "hits": 0,
+        "depth": 0,
+        "bones": {},
+        "loadGap": 0.00009120740959311924
+      },
+      "alpha": 0.6120000000111774,
+      "cameraResponseM": 1.4295002318362782e-13,
       "cart": [
         -24.531553268432617,
         142.7989044189453,
@@ -447,28 +1144,53 @@
       "seatError": 0,
       "calls": 83,
       "triangles": 158100,
-      "imageSHA": "e13563fa3f9823d38bb93af824d16d86a13c48b3297f50d543fea6fc044ba679"
+      "imageSHA": "5d204ba97951db1ed742b5dcbb5c9aafd339990cd8352eaf259d5ba9b80c7429"
     },
     "cold-home": {
-      "tick": 1207,
+      "tick": 1206,
       "role": "driving",
       "phase": "returned",
       "position": 2.5846920013427734,
-      "speed": 0.000023729185583314066,
+      "speed": 0.000023729181945346064,
       "localHip": [
         0.8900000000000006,
         0.7922000000000082,
         0
       ],
       "clipping": {
+        "min": [
+          -0.1818938015887177,
+          0.29992754402417177,
+          -0.5524442726418889
+        ],
+        "max": [
+          1.5194337681344408,
+          2.027892322677644,
+          0.9890459326681056
+        ],
+        "envelope": {
+          "schema": "windstars.m01c.rider-sweep.v1",
+          "min": [
+            -0.27,
+            0.23,
+            -0.605
+          ],
+          "max": [
+            1.61,
+            2.13,
+            1.105
+          ],
+          "reactionSec": 0.1,
+          "reserveM": 0.1
+        },
         "vertices": 40520,
         "hits": 0,
         "depth": 0,
         "bones": {},
         "loadGap": 0.00009120740959311924
       },
-      "alpha": 0.21600000003352895,
-      "cameraResponseM": -3.7441381083499407e-13,
+      "alpha": 0.167999999988825,
+      "cameraResponseM": -3.7453926681635295e-13,
       "cart": [
         -29.415307998657227,
         142.7989044189453,
@@ -482,7 +1204,7 @@
       "seatError": 0,
       "calls": 72,
       "triangles": 157968,
-      "imageSHA": "0fa34701952042e918ae58ab1c5dada63665ce892c0fa7ca50241984928b66c8"
+      "imageSHA": "61b6179d2b04dc597f8d318ee74ce7837ff6ad5267989dc7a722056ff73d268d"
     }
   },
   "errors": []

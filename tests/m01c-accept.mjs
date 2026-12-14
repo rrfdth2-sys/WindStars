@@ -69,11 +69,17 @@ try {
           .clone()
           .invert()
           .multiply(skin.matrixWorld);
+      const min = [Infinity, Infinity, Infinity],
+        max = [-Infinity, -Infinity, -Infinity];
       let depth = 0,
         hits = 0,
         loadGap = Infinity;
       for (let i = 0; i < skin.geometry.attributes.position.count; i++) {
         skin.getVertexPosition(i, pt).applyMatrix4(matrix);
+        pt.toArray().forEach((v, j) => {
+          min[j] = Math.min(min[j], v);
+          max[j] = Math.max(max[j], v);
+        });
         const d = Math.max(
           Math.min(
             1.02 - Math.abs(pt.x),
@@ -100,6 +106,9 @@ try {
         }
       }
       const clipping = {
+        min,
+        max,
+        envelope: s.riderVolume,
         vertices: skin.geometry.attributes.position.count,
         hits,
         depth,
@@ -124,6 +133,11 @@ try {
       console.log("sample", name, JSON.stringify(frame.clipping));
       assert.equal(frame.clipping.hits, 0);
       assert(Math.abs(frame.clipping.loadGap) < 0.001);
+      const { min, max, envelope } = frame.clipping;
+      assert(
+        min.every((v, i) => v >= envelope.min[i]) &&
+          max.every((v, i) => v <= envelope.max[i]),
+      );
       assert(frame.seatError < 0.0001);
       assert(
         Math.hypot(
@@ -159,6 +173,8 @@ try {
           v: s.speed,
           phase: r.phase,
           mode: r.mode,
+          vxBefore: r.vx,
+          vxAfter: lab.chassis.linvel().x,
           permitted: r.grant?.direction,
           gear: s.detents.gear,
           brake: s.detents.brake,
@@ -192,6 +208,7 @@ try {
             r = s.row;
           if (
             (stop === "fast" && s.speed >= 1.35) ||
+            (stop === "cap" && s.speed >= 2.499) ||
             (stop === "far" && s.parked && s.station === "p-approach-marker") ||
             (stop === "reverse" && r.phase === "returning") ||
             (stop === "home" && s.parked && r.phase === "returned") ||
@@ -216,7 +233,48 @@ try {
     await button(id).tap();
     return run();
   };
-  async function approach(touch = false) {
+  // Temporary, visible overhead loading gauge: only the seated envelope can
+  // touch its crossbar. The column is outside the rails, on the real walkway.
+  async function obstacle(offsetM = null) {
+    return page.evaluate(async (offset) => {
+      const { physics, chassis } = debug.riderLab,
+        w = physics.world;
+      if (offset === null) {
+        for (const { body, mesh } of window.obstacleSet) {
+          w.removeCollider(body, false);
+          mesh.removeFromParent();
+          mesh.geometry.dispose();
+          mesh.material.dispose();
+        }
+        window.obstacleSet = [];
+        w.updateSceneQueries();
+        return;
+      }
+      const { T } = await import("/tests/m01p-host-deps.ts");
+      const set = (window.obstacleSet = []);
+      const { x, y, z } = chassis.translation();
+      function part(cx, cy, cz, w, h, d) {
+        const mesh = new T.Mesh(
+          new T.BoxGeometry(w, h, d),
+          new T.MeshLambertMaterial({ color: 0xc95b38 }),
+        );
+        mesh.position.set(cx, cy, cz);
+        debug.scene.add(mesh);
+        set.push({ body: physics.box(cx, cy, cz, w, h, d), mesh });
+      }
+      const center = x + offset;
+      part(center, y + 1.53, z - 0.13, 0.16, 0.2, 1.42);
+      part(center, y + 1.046, z - 0.78, 0.16, 0.768, 0.12);
+      w.updateSceneQueries();
+      return {
+        centerM: center + 32,
+        halfM: 0.08,
+        bottomM: 1.43,
+        aboveLoadM: 1.43 - 0.663,
+      };
+    }, offsetM);
+  }
+  async function approach(touch = false, testBarrier = false) {
     const early = await key("KeyF");
     assert.equal(early.reason, "NOT_PARKED");
     const parked = await run(120);
@@ -245,6 +303,16 @@ try {
     }
     const close = await run(2);
     assert(close.near && close.ground && close.kcc);
+    let blockedBoard;
+    if (testBarrier) {
+      await obstacle(0.04);
+      const denial = await key("KeyF");
+      blockedBoard = denial.reason;
+      assert.equal(blockedBoard, "BLOCKED_BOARD");
+      assert(denial.kcc && !denial.sensor);
+      await obstacle();
+      await run(2);
+    }
     const on = touch ? await tap("board") : await key("KeyF");
     assert.equal(on.role, "seated");
     assert(on.sensor && !on.kcc);
@@ -252,6 +320,7 @@ try {
     return {
       early: early.reason,
       far: tooFar.reason,
+      blockedBoard,
       from: parked.walk,
       standing: close.walk,
       displacement: close.walk[0] - parked.walk[0],
@@ -501,6 +570,95 @@ try {
     confirmedRestSamples: stopped.rest,
     attemptToReboard: reentry.reason,
   });
+  // Same seated volume and safety bypass work in both directions. Exercise
+  // the actual loading-gauge obstacle, not a scripted fake sensor signal.
+  const hazardChecks = [];
+  for (const [direction, target] of [
+    [1, "fast"],
+    [-1, "fast"],
+    [1, "cap"],
+    [-1, "cap"],
+  ]) {
+    await boot();
+    const how = await approach(false, true);
+    await tap("auto");
+    if (direction === -1)
+      assert.equal((await run(810, "reverse")).row.phase, "returning");
+    const fast = await run(300, target);
+    assert(
+      fast.speed >= (target === "fast" ? 1.35 : 2.499) &&
+        direction * fast.row.vx > 0,
+    );
+    const e = fast.riderVolume,
+      edge = direction > 0 ? e.max[0] : e.min[0];
+    const obstacleConfig = await obstacle(
+      edge + direction * (target === "fast" ? 1.76 : 1.6),
+    );
+    const held = await run(440, "emergency");
+    const hit = held.obstruction;
+    assert(
+      held.emergency &&
+        held.rest === 12 &&
+        held.row.mode === "bypass-emergency" &&
+        held.speed <= 0.001,
+    );
+    assert(hit?.direction === direction && hit.kind === "AHEAD");
+    const actualAtTrigger =
+      (obstacleConfig.centerM - hit.atM - edge) * direction -
+      obstacleConfig.halfM;
+    const finalClearanceM =
+      (obstacleConfig.centerM - held.s - edge) * direction -
+      obstacleConfig.halfM;
+    assert(Math.abs(actualAtTrigger - hit.hitM) < 0.002);
+    assert(
+      finalClearanceM >= 0.07 &&
+        actualAtTrigger > finalClearanceM &&
+        hit.hitM <= hit.horizonM + 0.002,
+    );
+    const label = (direction > 0 ? "forward" : "reverse") + "-" + target;
+    // Compute full-step deceleration from the actual rigid body. Ignore only
+    // the final partial stop impulse, not the actuator-limited low speeds.
+    const brake = await page.evaluate((start) => {
+      const rows = rideRows.filter((r) => r.tick >= start);
+      const braking = rows.filter((r) => Math.abs(r.vxAfter) > 0.01);
+      const decels = braking.map(
+        (r) => (Math.abs(r.vxBefore) - Math.abs(r.vxAfter)) * 60,
+      );
+      const firstStill = rows.find((r) => Math.abs(r.vxAfter) <= 0.001);
+      return {
+        fullSteps: decels.length,
+        ticksToStill: firstStill.tick - start + 1,
+        allBypass: rows.every((r) => r.emergencyBrake && !r.movingPower),
+        minMps2: Math.min(...decels),
+        maxMps2: Math.max(...decels),
+        peakDemand: Math.max(...braking.map((r) => Math.abs(r.net))),
+        below2p8: decels.filter((d) => d < 2.8).length,
+      };
+    }, hit.tick);
+    assert(brake.fullSteps > 0 && brake.allBypass && brake.minMps2 >= 2.6);
+    if (target === "cap")
+      assert(
+        hit.atMps >= 2.49,
+        JSON.stringify({ hit, fast: fast.s, obstacleConfig }),
+      );
+    console.log(label, hit, finalClearanceM);
+    await frame("gauge-" + label);
+    const blockedPower = await key("KeyW");
+    assert.equal(blockedPower.reason, "STOP_LATCHED");
+    const evacuate = await tap("exit");
+    assert(evacuate.kcc && !evacuate.sensor);
+    const info = await finish("gauge-" + label, {
+      how,
+      obstacleConfig,
+      hit,
+      brake,
+      actualAtTrigger,
+      finalClearanceM,
+      travelAfterTriggerM: (held.s - hit.atM) * direction,
+      resume: blockedPower.reason,
+    });
+    hazardChecks.push(info);
+  }
   // A cold start reconstructs only the isolated fixture, from bounded UI input.
   const dockKey = "windstars.dev.m01c.dock.v1";
   const readRecord = () =>
@@ -691,6 +849,7 @@ try {
     manualDrive,
     emergency,
     cold,
+    hazardChecks,
     frames: hist,
     errors,
   };

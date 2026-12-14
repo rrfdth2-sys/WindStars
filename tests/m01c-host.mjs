@@ -144,6 +144,7 @@ function controls(rider) {
     NOT_PARKED: "等待停车和制动杆到位",
     OCCUPIED: "已经在车上",
     OUT_OF_REACH: "请靠近车前的金色标记",
+    RIDER_OBSTRUCTION: "乘员净空不足",
     BLOCKED_BOARD: "上车通道被阻挡",
     BLOCKED_EXIT: "下车通道被阻挡",
     UNSAFE_EXIT: "还不能离车，须在站内停稳",
@@ -198,7 +199,9 @@ function controls(rider) {
           ? "已安全离车 · 急停锁定"
           : s.emergency
             ? s.rest === 12
-              ? "急停锁定 · 确认可安全离车"
+              ? s.reason === "BLOCKED_EXIT"
+                ? "急停锁定 · 请等待通道清空"
+                : "急停锁定 · 停稳后可尝试离车"
               : "紧急制动中"
             : walking
               ? s.near

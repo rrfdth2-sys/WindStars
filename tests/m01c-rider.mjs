@@ -19,7 +19,15 @@ export const design = Object.freeze({
   walkSpeed: 2.35,
   brakeSeatTicks: 3,
   walkStand: 0.86,
-  occupantHeight: 1.36,
+  // Chassis-local metres. Padded bounds of the sampled Liora skinned poses,
+  // including ears, hands, feet and tail; lockfile and rig pinned on replay.
+  riderVolume: Object.freeze({
+    schema: "windstars.m01c.rider-sweep.v1",
+    min: Object.freeze([-0.27, 0.23, -0.605]),
+    max: Object.freeze([1.61, 2.13, 1.105]),
+    reactionSec: 0.1,
+    reserveM: 0.1,
+  }),
 });
 export function startRider(rig, cfg) {
   const {
@@ -150,7 +158,10 @@ export function startRider(rig, cfg) {
   let now = observe(),
     prev = now;
   const stationary = (t) =>
-    t.support === 4 && t.v <= gate.maxHorizontalMps && t.omega <= 0.001;
+    t.support === 4 &&
+    treadImpulses().every((f) => f > 0) &&
+    t.v <= gate.maxHorizontalMps &&
+    t.omega <= 0.001;
   const stable = (t) =>
     stationary(t) &&
     rest >= gate.requiredConsecutiveTicks &&
@@ -168,6 +179,77 @@ export function startRider(rig, cfg) {
   const capsule = new R.Capsule(0.56, 0.3),
     up = new V(0, 1, 0);
   const flags = R.QueryFilterFlags.EXCLUDE_SENSORS;
+  const vol = design.riderVolume;
+  const min = new V(...vol.min),
+    max = new V(...vol.max);
+  const volumeCenter = min.clone().lerp(max, 0.5);
+  const extents = max.clone().sub(min).multiplyScalar(0.5);
+  const sweepBox = new R.Cuboid(...extents.toArray());
+  const probe = (t) => volumeCenter.clone().applyQuaternion(t.q).add(t.pos);
+  const occupiedBody = (t) =>
+    w.intersectionWithShape(
+      probe(t),
+      t.q,
+      sweepBox,
+      flags,
+      undefined,
+      p.capsule,
+      chassis,
+    );
+  const spec = cfg.a.carts[0];
+  // This branch requests the original safety bypass, never adds a new force.
+  // Use the LOWER existing service capability for a conservative static sweep.
+  const decel = Math.min(spec.serviceBrake, spec.emergencyBrake);
+  if (!(decel > 0 && Number.isFinite(decel)))
+    throw Error("missing straight brake contract");
+  let obstruction = null;
+  function checkRoute(t) {
+    if (!occupant || emergency) return;
+    const vx = chassis.linvel().x,
+      v = Math.abs(vx);
+    const moving = v > gate.maxHorizontalMps;
+    const direction = moving
+      ? Math.sign(vx)
+      : last?.phase === "returning"
+        ? -1
+        : 1;
+    const horizon =
+      moving || power
+        ? vol.reserveM + v * vol.reactionSec + (v * v) / (2 * decel)
+        : 0;
+    const inside = occupiedBody(t);
+    // Velocity = unit signed X. Rapier returns seconds at 1 m/s, i.e. metres.
+    const hit =
+      !inside && horizon > 0
+        ? w.castShape(
+            probe(t),
+            t.q,
+            new V(direction, 0, 0),
+            sweepBox,
+            0,
+            horizon,
+            true,
+            flags,
+            undefined,
+            p.capsule,
+            chassis,
+          )
+        : null;
+    if (inside || hit) {
+      obstruction = {
+        kind: inside ? "OCCUPIED" : "AHEAD",
+        direction,
+        atM: t.s,
+        atMps: v,
+        tick: (last?.tick ?? -1) + 1,
+        hitM: inside ? 0 : hit.time_of_impact,
+        horizonM: horizon,
+      };
+      hold();
+      emergency = true;
+      reason = "RIDER_OBSTRUCTION";
+    }
+  }
   function deckBelow(at) {
     for (const [dx, dz] of [
       [0, 0],
@@ -247,8 +329,8 @@ export function startRider(rig, cfg) {
     // the live chassis occupies the rider's volume (no extra impulse or mass).
     p.body.setEnabled(false);
     occupant = w.createCollider(
-      R.ColliderDesc.capsule(design.occupantHeight / 2 - 0.3, 0.3)
-        .setTranslation(seatX, seatTop + design.occupantHeight / 2, 0)
+      R.ColliderDesc.cuboid(...extents.toArray())
+        .setTranslation(...volumeCenter.toArray())
         .setMass(0)
         .setSensor(true),
       chassis,
@@ -281,7 +363,7 @@ export function startRider(rig, cfg) {
         new V().copy(p.body.translation()).distanceTo(t.stand) > design.reach
       )
         return "OUT_OF_REACH";
-      if (!accessible(t, true)) return "BLOCKED_BOARD";
+      if (!accessible(t, true) || occupiedBody(t)) return "BLOCKED_BOARD";
       mount();
       return null;
     }
@@ -362,6 +444,7 @@ export function startRider(rig, cfg) {
     }
     inputs.length = 0;
     prev = observe();
+    checkRoute(prev);
     if (role === "walk") {
       const dx = Number.isFinite(axis) ? T.MathUtils.clamp(axis, -1, 1) : 0;
       const k = p.controller;
@@ -417,10 +500,7 @@ export function startRider(rig, cfg) {
       emergency = true;
     }
     if (occupant) {
-      const probe = new V(seatX, seatTop + design.occupantHeight / 2, 0)
-        .applyQuaternion(now.q)
-        .add(now.pos);
-      sensorError = new V().copy(occupant.translation()).distanceTo(probe);
+      sensorError = new V().copy(occupant.translation()).distanceTo(probe(now));
       if (!Number.isFinite(sensorError) || sensorError > 0.0001) {
         hold();
         emergency = true;
@@ -480,6 +560,8 @@ export function startRider(rig, cfg) {
       sensor: !!occupant?.isSensor(),
       impulses: treadImpulses(),
       sensorError,
+      obstruction,
+      riderVolume: vol,
       ground: p.grounded,
       detents: Object.fromEntries(
         Object.entries(shafts).map(([name, s]) => [name, s.seat]),
