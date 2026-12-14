@@ -1,0 +1,134 @@
+{
+  "candidateSource": "070daff84414500d643f378e2a8435bece7f499d",
+  "originalB23": "2142576754003ea47c76735ac68ed9f2026e1978",
+  "fixtureCanonicalSha256": "928ce5750be753d9886bc13ffe125608511c950004550ea55b5514970ea1b080",
+  "notes": "Actual Chromium/Rapier. Unchanged dry-nook host guards run at boot. Raised frame only west-brace; no new dense placements. Other three frames are experimental earlier supports in this isolated branch, not production or user-approved final art.",
+  "earlierResults": [
+    {
+      "label": "centered",
+      "status": "FAIL",
+      "reason": "copper stock probe caught roof frame"
+    },
+    {
+      "label": "offset, three columns",
+      "status": "FAIL",
+      "roofFitM": 0.06166692255130201
+    }
+  ],
+  "mode": "west-raised",
+  "westRefit": {
+    "span": 4.99,
+    "stations": 68,
+    "maxFitM": 0.029725310796826714,
+    "minHeadroomM": 3.7673952411408447,
+    "depthM": [
+      0.356,
+      0.356
+    ]
+  },
+  "oldFeet": 1589,
+  "auditedPoseCount": 1760,
+  "routePasses": 24,
+  "measuredBearings": [
+    {
+      "id": "west-brace",
+      "feet": [
+        [
+          -119.02133471425789,
+          -9.699999809265137,
+          -104.7
+        ],
+        [
+          -124.98059815802429,
+          -9.699999809265137,
+          -104.7
+        ]
+      ],
+      "roofRays": 8,
+      "maxPhysicalDelta": 0.000007126040633131936
+    },
+    {
+      "id": "east-brace",
+      "feet": [
+        [
+          -89.02164497838562,
+          -9.699999809265137,
+          -106.4
+        ],
+        [
+          -94.97853904849138,
+          -9.699999809265137,
+          -106.4
+        ]
+      ],
+      "roofRays": 8,
+      "maxPhysicalDelta": 0.000003876858106544034
+    },
+    {
+      "id": "crosscut-west",
+      "feet": [
+        [
+          -113,
+          -9.699999809265137,
+          -115.9780477125608
+        ],
+        [
+          -113,
+          -9.699999809265137,
+          -110.01906212546271
+        ]
+      ],
+      "roofRays": 8,
+      "maxPhysicalDelta": 0.000004059762725994176
+    },
+    {
+      "id": "crosscut-east",
+      "feet": [
+        [
+          -102,
+          -9.699999809265137,
+          -115.97638980707885
+        ],
+        [
+          -102,
+          -9.699999809265137,
+          -110.0225847663276
+        ]
+      ],
+      "roofRays": 8,
+      "maxPhysicalDelta": 0.000006645023439055819
+    }
+  ],
+  "collisionTriangles": 2388,
+  "lost": [],
+  "altered": [],
+  "pathChanged": [],
+  "images": [
+    {
+      "id": "west-brace",
+      "stock": "59da1f337c29d7e1432bf20dce37cbfd6251e65f138f302c3ea3ea04b9d84a25",
+      "candidate": "58ef901ad86fd49f6062cd6510a889ef72d1982b06480bf30237c653e618b1a3",
+      "changed": true
+    },
+    {
+      "id": "east-brace",
+      "stock": "0ad95d7bff92ba22acd752c6aff8aed9bdedd9c40134601b8813ac0880b0b8b3",
+      "candidate": "3c267afeab94dac39fe8879858164c4568ec07069d2a57a0f2c74b79abc6ccef",
+      "changed": true
+    },
+    {
+      "id": "crosscut-west",
+      "stock": "98f9831d0720188f869afcde08ede6953ab1c9e3af9c6fd98aee3cff24cbe6b9",
+      "candidate": "b6941df9f15b7ab70f9e334f712ac6a9edefeedc39ab820e51895d08fae04b7b",
+      "changed": true
+    },
+    {
+      "id": "crosscut-east",
+      "stock": "f63b885e2682a45519be2a996d616c4ab00c81f77c3606c542ed25c31b7cdfd4",
+      "candidate": "576a93103626fea105f96724f02186fbbf57252ab249c50bd635f622e33028a6",
+      "changed": true
+    }
+  ],
+  "storageAndStableWorldUnchanged": true,
+  "android": "NOT RUN"
+}
