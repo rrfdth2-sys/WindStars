@@ -9,7 +9,17 @@ import { chromium } from "playwright";
 const [id, lane, run] = process.argv.slice(2);
 assert(
   /^[a-z0-9][a-z0-9_-]{1,48}$/.test(id) &&
-    ["edge", "rooms", "map", "field", "profile", "broken"].includes(lane) &&
+    [
+      "edge",
+      "rooms",
+      "map",
+      "observe",
+      "quick",
+      "field",
+      "profile",
+      "paired",
+      "broken",
+    ].includes(lane) &&
     /^[a-z0-9_-]{1,36}$/.test(run),
 );
 const root = path.resolve(".studio-build/f/production", id),
@@ -38,6 +48,45 @@ for (const row of inventory) {
   assert.equal(sha(bytes), row.sha256);
   contents.set(row.name, bytes);
 }
+// Optional matched control: only the pinned, unpacked 33 B24 assets. A
+// development build, repacked server, unsigned substitute or altered file fails.
+function verifiedB24() {
+  const dir = process.env.WS_B24_ASSETS;
+  assert(
+    dir && fs.lstatSync(dir).isDirectory(),
+    "Provide the genuine B24 unpacked assets folder",
+  );
+  const names = fs.readdirSync(dir, { recursive: true }).sort();
+  const files = new Map();
+  const inventory = [];
+  for (const name of names) {
+    const file = path.join(dir, name),
+      stat = fs.lstatSync(file);
+    if (stat.isDirectory()) continue;
+    assert(stat.isFile(), "Non-regular asset");
+    const body = fs.readFileSync(file);
+    inventory.push({ name, bytes: body.length, sha256: sha(body) });
+    files.set(name, body);
+  }
+  assert.equal(inventory.length, 33);
+  const hash = digest(inventory);
+  assert.equal(
+    hash,
+    "333044b15029117fec69b6c70105e8c13a14bfa95bee08e2cbeb1707f6657bd8",
+  );
+  const bytes = inventory.reduce((n, row) => n + row.bytes, 0);
+  assert.equal(bytes, 18760805);
+  return {
+    files,
+    summary: {
+      files: inventory.length,
+      bytes,
+      sha256: hash,
+      apk: "7450f311861139f418a50fd06a62f0dab7ad19bb8cda4a19b3cb13f4c8e68658",
+    },
+  };
+}
+const control = lane === "paired" ? verifiedB24() : undefined;
 const proof = path.join(root, lane + "-" + run);
 fs.mkdirSync(proof, { mode: 0o700 });
 const slot = "windstars.save.2",
@@ -118,6 +167,7 @@ const report = {
   viewport,
   entry,
   payload: summary.web,
+  control: control?.summary,
   fixture:
     "Isolated synthetic save v2, never session storage; no gameplay hooks",
   admission: "HOLD",
@@ -169,6 +219,11 @@ const frames = (p, n = 6) =>
   );
 async function runAt(key, position, fn, opts = {}) {
   const source = { ...unchanged, position };
+  const files = opts.b24 ? control.files : contents;
+  if (opts.b24)
+    assert(
+      lane === "paired" && key === "b24-control" && position.region === legacy,
+    );
   const ctx = await browser.newContext({
     serviceWorkers: "block",
     viewport,
@@ -206,11 +261,11 @@ async function runAt(key, position, fn, opts = {}) {
   await ctx.route("**/*", async (route) => {
     const u = new URL(route.request().url()),
       n = u.pathname.slice(1);
-    if (u.origin !== native || !contents.has(n) || u.search || u.hash) {
+    if (u.origin !== native || !files.has(n) || u.search || u.hash) {
       log.errors.push("outside payload: " + n.slice(0, 144));
       return route.abort();
     }
-    const body = contents.get(n);
+    const body = files.get(n);
     if (!names.has(n)) {
       names.add(n);
       log.bytes += body.length;
@@ -339,7 +394,11 @@ async function runAt(key, position, fn, opts = {}) {
       return;
     }
     assert(log.boot.ready, log.boot.message);
-    assert.equal(log.privateFiles, 38);
+    if (opts.b24) {
+      assert.equal(log.privateFiles, 0);
+      assert.equal(key, "b24-control");
+      log.inventory = control.summary;
+    } else assert.equal(log.privateFiles, 38);
     assert.deepEqual(log.errors, []);
     await frames(page, 7);
     await measure("ready");
@@ -465,7 +524,13 @@ async function broken() {
   }
 }
 
-async function map() {
+async function observe() {
+  await map(false, true);
+}
+async function quick() {
+  await map(true, true);
+}
+async function map(quick = false, detached = false) {
   const start = where("west junction");
   await runAt(
     "survey",
@@ -476,9 +541,16 @@ async function map() {
       assert(log.pre.region === district && d(log.pre.xyz, start.xyz) < 0.05);
       const sample = async (selector) =>
         page.evaluate(
-          ({ selector, points }) => {
-            const el = document.querySelector("#" + selector),
-              c = el.getContext("2d");
+          ({ selector, points, detached }) => {
+            const el = document.querySelector("#" + selector);
+            let c;
+            if (detached) {
+              const sample = document.createElement("canvas");
+              sample.width = el.width;
+              sample.height = el.height;
+              c = sample.getContext("2d", { willReadFrequently: true });
+              c.drawImage(el, 0, 0);
+            } else c = el.getContext("2d");
             return points.map(({ id, uv, hit }) => {
               const [x, y] = uv.map(Math.floor);
               const rgba = Array.from(c.getImageData(x, y, 1, 1).data);
@@ -491,22 +563,80 @@ async function map() {
               };
             });
           },
-          { selector, points: route.map.overview[selector] },
+          { selector, points: route.map.overview[selector], detached },
         );
       log.radar = await sample("radar");
       await snap("junction");
       await page.tap("#map");
       await page.locator("#atlas").waitFor({ state: "visible" });
+      // Passive evidence only. No canvas methods, events or game globals are patched.
+      const events = await page.evaluateHandle(() => {
+        const log = [];
+        for (const type of [
+          "pointerdown",
+          "pointermove",
+          "pointerup",
+          "pointercancel",
+          "click",
+        ]) {
+          document.addEventListener(
+            type,
+            (e) => {
+              if (
+                !["atlas", "chartIn", "chartAll", "chartBase"].includes(
+                  e.target.id,
+                )
+              )
+                return;
+              log.push([
+                e.target.id,
+                e.type,
+                e.clientX,
+                e.clientY,
+                e.pointerType,
+                e.timeStamp,
+                e.isTrusted,
+              ]);
+            },
+            { capture: true, passive: true },
+          );
+        }
+        return log;
+      });
+      const capture = async (key) => {
+        const png = Buffer.from(
+          await page
+            .locator("#atlas")
+            .evaluate((el) => el.toDataURL().split(",")[1]),
+          "base64",
+        );
+        const name = "atlas-" + key + ".png";
+        fs.writeFileSync(path.join(proof, name), png, { flag: "wx" });
+        log.images[name] = sha(png);
+      };
+      const buttons = new Map();
+      if (detached)
+        for (const selector of ["#chartAll", "#chartBase", "#chartIn"])
+          buttons.set(selector, await point(selector));
       const tap = async (s) => {
-        const p = await point(s);
+        const p = detached ? buttons.get(s) : await point(s);
         await touch("touchStart", p);
         await touch("touchEnd");
       };
       await tap("#chartAll");
       const m = async () =>
-        page.evaluate(async () => {
-          const el = document.querySelector("#atlas"),
-            c = el.getContext("2d");
+        page.evaluate(async (detached) => {
+          const el = document.querySelector("#atlas");
+          // Read all 1,040,400 pixels after a 1:1 copy to a detached canvas.
+          // Never round locations, ignore edge pixels or set flags on the game.
+          let c;
+          if (detached) {
+            const sample = document.createElement("canvas");
+            sample.width = el.width;
+            sample.height = el.height;
+            c = sample.getContext("2d", { willReadFrequently: true });
+            c.drawImage(el, 0, 0);
+          } else c = el.getContext("2d");
           const bits = c.getImageData(0, 0, el.width, el.height).data;
           const hash = Array.from(
             new Uint8Array(await crypto.subtle.digest("SHA-256", bits)),
@@ -525,7 +655,10 @@ async function map() {
                 .getAttribute("aria-pressed") === "true",
             less: !document.querySelector("#chartOut").disabled,
           };
-        });
+        }, detached);
+      log.observer = detached
+        ? "detached 1:1 RGBA, exact SHA-256"
+        : "direct getImageData, exact SHA-256";
       log.atlas = await sample("atlas");
       log.whole = await m();
       await snap("atlas");
@@ -545,32 +678,93 @@ async function map() {
       log.rect = b;
       const move = (t, x, y) =>
         touch(t, { x: b.x + b.width * x, y: b.y + b.height * y });
-      const pan = async () => {
+      const zoomPoint = buttons.get("#chartIn");
+      const pan = async (chain = false) => {
         await move("touchStart", 0.8, 0.63);
         await move("touchMove", 0.62, 0.55);
         await move("touchMove", 0.44, 0.48);
-        await touch("touchEnd");
+        if (chain) {
+          // CDP preserves FIFO order; no fake timestamps, clock or synthetic
+          // DOM dispatch. Evidence must show separate trusted release+press.
+          await Promise.all([
+            touch("touchEnd"),
+            touch("touchStart", zoomPoint),
+            touch("touchEnd"),
+          ]);
+        } else await touch("touchEnd");
       };
       await pan();
       log.pan = await m();
       assert(
         !log.pan.less && !log.pan.all && log.pan.pixels !== log.whole.pixels,
       );
+      if (quick) {
+        // A readback inside only one of the gestures changes AA on an old
+        // path. Exercise pan and record it separately above. Run two intact
+        // gestures here; neither contains a readback between drag and tap.
+        await tap("#chartAll");
+        await pan();
+        await frames(page, 2);
+      }
       await tap("#chartIn");
       log.zoom = await m();
+      await capture("reference");
       assert(
         log.zoom.less && !log.zoom.all && log.zoom.pixels !== log.pan.pixels,
       );
       await tap("#chartAll");
-      await pan();
-      await tap("#chartIn");
+      if (quick) await pan(true);
+      else {
+        await pan();
+        await tap("#chartIn");
+      }
       log.direct = await m();
+      await capture("direct");
+      log.events = await events.jsonValue();
+      assert(
+        log.events.every((e) => e.at(-1)),
+        "untrusted event",
+      );
+      const releases = log.events.filter(
+        (e) => e[0] === "chartIn" && e[1] === "pointerup" && e[4] === "touch",
+      );
+      assert.equal(releases.length, 2);
+      const idx = log.events.findLastIndex(
+        (e) => e[0] === "atlas" && e[1] === "pointerup",
+      );
+      const following = log.events[idx + 1];
+      assert(
+        idx >= 0 &&
+          following[0] === "chartIn" &&
+          following[1] === "pointerdown",
+      );
+      log.rawGapMs = following[5] - log.events[idx][5];
+      const ends = log.events.filter(
+        (e) => e[0] === "atlas" && e[1] === "pointerup",
+      );
+      const clicks = log.events.filter(
+        (e) => e[0] === "chartIn" && e[1] === "pointerdown",
+      );
+      log.delayedGapMs = clicks[0][5] - ends.at(-2)[5];
+      log.dragEnds = ends.map((e) => e.slice(2, 4));
+      log.dragLengths = log.events
+        .filter((e) => e[0] === "atlas" && e[1] === "pointermove")
+        .map((e) => e.slice(2, 4));
       save();
       assert.deepEqual(
         log.direct,
         log.zoom,
         "Immediate zoom after drag changed dose or missed",
       );
+      if (quick) {
+        assert.equal(log.dragEnds.length, 3);
+        for (const end of log.dragEnds) assert.deepEqual(end, log.dragEnds[0]);
+        assert(log.delayedGapMs > 160);
+        assert(
+          log.rawGapMs >= 0 && log.rawGapMs <= 160,
+          "Rapid tap not measured",
+        );
+      }
       await snap("zoom");
       await touch("touchStart", await point("#chartIn"));
       await touch("touchCancel");
@@ -657,76 +851,115 @@ async function field() {
     },
   );
 }
-async function profile() {
+async function paired() {
+  await profile(true);
+  const [a, b] = report.runs;
+  assert.equal(report.runs.length, 2);
+  assert.deepEqual(a.position, b.position);
+  assert.equal(a.profile.renderer, b.profile.renderer);
+  assert.deepEqual(a.samples[0].canvas, b.samples[0].canvas);
+  assert.equal(a.samples[0].place, b.samples[0].place);
+  assert.equal(a.samples[0].layer, b.samples[0].layer);
+  assert(a.profile.renderer && a.profile.renderer !== "UNKNOWN");
+  assert(a.gate === b.gate);
+  assert(a.privateFiles === 0 && b.privateFiles === 38);
+  assert(
+    a.sited.layer === b.sited.layer &&
+      a.sited.region === b.sited.region &&
+      d(a.sited.xyz, b.sited.xyz) < 0.05,
+  );
+  report.paired = {
+    notes:
+      "Fresh contexts in one Chromium process, identical level-0 settings, fixed clock and old meadow pose; no on-device, thermal or latency inference.",
+    separationMm: d(a.sited.xyz, b.sited.xyz) * 1000,
+  };
+}
+async function profile(compare = false) {
   // Honest wall times under software rendering. Public player-facing HUD
   // reports the engine's draws and triangles, not inferred mesh statistics.
-  for (const [key, pose] of [
-    ["meadow", "old B24 start"],
-    ["crossroad", "west junction"],
-    ["garden", "garden outside"],
-    ["span", "over brook"],
-  ]) {
+  for (const [key, pose] of compare
+    ? [
+        ["b24-control", "old B24 start"],
+        ["f05-control", "old B24 start"],
+      ]
+    : [
+        ["meadow", "old B24 start"],
+        ["crossroad", "west junction"],
+        ["garden", "garden outside"],
+        ["span", "over brook"],
+      ]) {
     const seed = where(
       pose,
       key === "span" ? Math.atan2(1, 2) : key === "garden" ? 1.38 : 0,
     );
-    await runAt(key, seed, async ({ page, log, measure, persist }) => {
-      log.sited = await persist();
-      assert(
-        log.sited.region === seed.region && d(log.sited.xyz, seed.xyz) < 0.05,
-      );
-      const sample = () =>
-        page.evaluate(
-          () =>
-            new Promise((resolve) => {
-              const dt = [],
-                hud = new Set();
-              let before;
-              function step(t) {
-                if (before !== undefined)
-                  dt.push(Math.round(1000 * (t - before)) / 1000);
-                before = t;
-                hud.add(document.querySelector("#perf").textContent);
-                if (dt.length === 24) {
-                  const gl = document
-                      .querySelector("#world")
-                      .getContext("webgl2"),
-                    ext = gl.getExtension("WEBGL_debug_renderer_info");
-                  resolve({
-                    dt,
-                    renderer: ext
-                      ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL)
-                      : "UNKNOWN",
-                    hud: [...hud],
-                    heap: performance.memory?.usedJSHeapSize ?? null,
-                    contextLost: gl.isContextLost(),
-                  });
-                } else requestAnimationFrame(step);
-              }
-              requestAnimationFrame(step);
-            }),
+    await runAt(
+      key,
+      seed,
+      async ({ page, log, measure, persist, snap }) => {
+        log.sited = await persist();
+        assert(
+          log.sited.region === seed.region && d(log.sited.xyz, seed.xyz) < 0.05,
         );
-      log.profile = await sample();
-      const times = [...log.profile.dt].sort((a, b) => a - b);
-      log.profile.rafMs = {
-        median: (times[11] + times[12]) / 2,
-        p95: times[22],
-        max: times[23],
-      };
-      assert(
-        times.length === 24 && times.every((x) => Number.isFinite(x) && x > 0),
-      );
-      assert(
-        !log.profile.contextLost &&
-          log.profile.hud.every((text) => /\d+ 次绘制\s+\d+ 三角面/.test(text)),
-      );
-      await measure("static");
-      log.gate = "Device performance NOT RUN";
-    });
+        const sample = () =>
+          page.evaluate(
+            () =>
+              new Promise((resolve) => {
+                const dt = [],
+                  hud = new Set();
+                let before;
+                function step(t) {
+                  if (before !== undefined)
+                    dt.push(Math.round(1000 * (t - before)) / 1000);
+                  before = t;
+                  hud.add(document.querySelector("#perf").textContent);
+                  if (dt.length === 24) {
+                    const gl = document
+                        .querySelector("#world")
+                        .getContext("webgl2"),
+                      ext = gl.getExtension("WEBGL_debug_renderer_info");
+                    resolve({
+                      dt,
+                      renderer: ext
+                        ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL)
+                        : "UNKNOWN",
+                      hud: [...hud],
+                      heap: performance.memory?.usedJSHeapSize ?? null,
+                      contextLost: gl.isContextLost(),
+                    });
+                  } else requestAnimationFrame(step);
+                }
+                requestAnimationFrame(step);
+              }),
+          );
+        log.profile = await sample();
+        const times = [...log.profile.dt].sort((a, b) => a - b);
+        log.profile.rafMs = {
+          median: (times[11] + times[12]) / 2,
+          p95: times[22],
+          max: times[23],
+        };
+        assert(
+          times.length === 24 &&
+            times.every((x) => Number.isFinite(x) && x > 0),
+        );
+        assert(
+          !log.profile.contextLost &&
+            log.profile.hud.every((text) =>
+              /\d+ 次绘制\s+\d+ 三角面/.test(text),
+            ),
+        );
+        await measure("static");
+        log.gate = "Device performance NOT RUN";
+        if (compare) await snap("old-view");
+      },
+      { b24: key === "b24-control" },
+    );
   }
 }
 try {
-  await { edge, rooms, broken, map, field, profile }[lane]();
+  await { edge, rooms, broken, map, quick, observe, field, profile, paired }[
+    lane
+  ]();
   report.status = "PASS scoped WebGL only";
 } catch (e) {
   report.failed = String(e).slice(0, 320);

@@ -34,3 +34,31 @@ node tests/v01-f-production.mjs pass1 broken run1
 - [missing.json](../checks/v01-f/private/missing.json)：分别对两户、小田各截断一个 GLB 请求；均触发正常启动失败，旧位点和整份合成档不变。这是预期反例，不代表已测试部分资源可用时的降级游玩。
 - 待跑完地图、田桥及性能边界检查：`node tests/v01-f-production.mjs pass1 map run1`、`node tests/v01-f-production.mjs pass1 field run1`、`node tests/v01-f-production.mjs pass1 profile run1` 。本断点不以自动报告通过这些专项。
 - 首次生产地图触控为 **HOLD**，见 [map-initial-hold.json](../checks/v01-f/private/map-initial-hold.json)。同处小地图与全图两栋真实房足迹及三个空地均命中预期，拖图后放大按钮状态也改变，但两遍相同操作的画布 SHA 不一致。须追查手势、变换与像素差异；不得仅凭按钮状态放行。
+
+## F05b · 生产触控、地图读回与软件渲染基线
+
+本批不改变 49de70a 的运行时、地形或资产，不重新打包。沿用前述 pass1 输出。WebView 根地址、844×390 触控视口、SwiftShader、未修改的渲染循环和 v2 合成档均不变。自动测试程序在源码里，不进入可游玩内容。
+
+- [田桥](../checks/v01-f/private/field.json) 由已验收位置冷开两个独立上下文，不把两次开局说成单次连续步行。真实交互键开启围栏，HUD 从“开启”变“关闭”，触屏摇杆从 x=307.387 到 311.741，过畦后写回。桥侧 z≈85→桥面 z=72.736（y=18.038）→对岸 z=60.023→原岸 z=85.855，存档抽查均在同一地区 L0，未测任意桥栏保存或跳桥。受控全程步行、碰撞仍看 [F05a 两次联合复跑](../checks/v01-f/private/b11.json)。
+- [帧样本](../checks/v01-f/private/profile.json) 为真实 HUD 与相邻原生 RAF 间隔，共四处各 24 个间隔。质量档位 0、日时 10:30、分辨率自适应关闭，使用公共 HUD 内的实际绘制与三角面计数；HUD 为周期刷新，并非每帧单独上报。其中旧区 x≈240 朝原北侧视野 614 次绘制 / 906,193 面，新区西岔 462–465 次 / 峰值 639,110 面，菜畦 66 次 / 峰值 246,894 面，桥 45 次 / 峰值 240,864 面。末样本 JS 堆约 117.6–119.4 MiB，不包括 GPU、WASM、WebView 进程总内存。云端软件渲染并发负担极高，四点 RAF 中位数约 958 / 408 / 575 / 575 ms，**不能作为手机预计帧率或通过手机预算**。
+
+### 地图误报定位，保留原负例
+
+复查 [首轮 HOLD](../checks/v01-f/private/map-initial-hold.json) 及[带可信事件和原图 SHA 的重放](../checks/v01-f/private/map-trace.json)。两次按下、滑动、抬手的坐标完全一致，玩家位置及两户基础色一致。差异精确定位为 1,040,400 像素中的 (263,701) 一个像素：RGBA 230,222,161,255 与 211,218,148,255。回算地表约 (202.696,189.119) 位于旧区 jade-east 第 13 号边（从零计），距描边外缘内侧仅 0.248 像素。未改旧路。
+
+额外八组同构操作：拖拽和点击之间直接执行 getImageData 的 3 组均为 2d5e626f…，不读取的 3 组以及仅等两次 RAF 的 2 组均为 c670bba8…。[单笔画对照](../checks/v01-f/private/atlas-control.json) 也证明固定变换的旧路单独重绘时，直接反复读取可出现不同覆盖率，分离画布读回则稳定。该渲染器试验不是整图或 Android 验收，也不声称查明浏览器内部实现。
+
+保留原 map 断言和失败回执。observe 入口只在测试进程用等尺寸独立画布做原始 RGBA 读回，不切换游戏渲染模式，不覆盖事件，不缩放、四舍五入、遮罩或忽略任何像素。仍逐字节核对 **整张 1020×1020 画布** SHA-256、控件状态、取消操作和原地读档。quick 增加对真实输入时间戳、三个拖动终点和连续快速操作的单独要求。paired 只收原签 B24 解包后 33 个 assets，清单不符拒测；对照与新版本在同一浏览器的两个全新上下文、同一旧区合成档、同一朝向和质量配置测试。
+
+```sh
+node tests/v01-f-production.mjs pass1 field run1
+node tests/v01-f-production.mjs pass1 profile run1
+# 复现干扰型读取，不预设每个硬件后端都能复现；若出现同一故障再运行单笔画定位
+node tests/v01-f-production.mjs pass1 map direct
+node tests/v01-f-atlas-readback.mjs pass1 direct calibrated
+# 分离读回 + 实测短触控，不替代直接读回历史
+node tests/v01-f-production.mjs pass1 observe run1
+node tests/v01-f-production.mjs pass1 quick run1
+WS_B24_ASSETS=/path/to/extracted/assets node tests/v01-f-production.mjs pass1 paired run1
+```
+- 生产分离画布首跑：[map-detached.json](../checks/v01-f/private/map-detached.json) 的两次 RGBA SHA 均为 c670bba8…，请求的两张原始 PNG 也完全一致，触控取消和位置保留通过。它来自整合 observe 命令前的等价测试片段，并非伪称已跑最终脚本；实测输入间隔 2051.8 ms，不能充作快触验证。上面的 8 组合成对照是原版实际应用里追加的诊断手势，见[完整像素散列和可信输入](../checks/v01-f/private/map-observer-split.json)。quick 与 paired 另计，不因提前提供入口而宣称通过。
