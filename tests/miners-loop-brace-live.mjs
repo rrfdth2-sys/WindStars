@@ -25,6 +25,22 @@ await withBrowser(async page=>{
   if(check==="bearings-only")return {bearing:frame?.userData.bearing??[],held:frame?.userData.held??[],
    colliderCount:phys.world.colliders.len(),savedSlot:localStorage.getItem("windstars.save.2")};
   const auth=studies[0].caveStudy,ids=["west-brace","east-brace","crosscut-west","crosscut-east"];
+  if(check==="cheeks-only"){
+   const T=await import("/node_modules/.vite/deps/three.js");
+   const targets=["network/rock","network/geology"].map(n=>scene.getObjectByName(n));
+   const output=[];
+   for(const id of ids.slice(0,2)){
+    const f=auth.fittings.find(q=>q.id===id),floor=cellAt(...f.at).floor(...f.at);
+    for(const side of [-1,1])for(const h of [.14,.27,.34,.65,1.0,1.24,1.60,1.92,2.10,2.29,2.30,2.40,2.55])
+     for(const s of [-.40,-.30,-.245,-.23,0,.23,.245,.30,.40]){
+      const hpos=a=>{const [x,z]=offsetAt(f,s,side*a);return new V(x,floor+h,z);};
+      const start=hpos(f.span/2-.14),dir=hpos(1).sub(hpos(0)).normalize();
+      const q=new T.Raycaster(start,dir,.004,1.60).intersectObjects(targets,false)[0];
+      output.push({id,side,h,s,d:q?.distance??null,y:q?.face?.normal.y??null,nd:q?.face?.normal.dot(dir)??null,dyn:phys.ray(start,dir,1.60)});
+     }
+   }
+   return output;
+  }
   const round=a=>a.map(v=>+v.toFixed(5));
   const poses=[],pathSamples=[],walking=[],cameras=[];
   for(const id of ids){
@@ -77,7 +93,7 @@ await withBrowser(async page=>{
    bearing:frame?.userData.bearing??null,held:frame?.userData.held??[],exactColliderInstances:instances,old:localStorage.getItem("windstars.save.2"),
    lines:phys.carriers.filter(c=>c.line).map(c=>[c.line.id,c.line.points]),marks:world.markers.map(m=>[m.id,m.layer,m.at.toArray()])};
  },check??null);
- if(check==="bearings-only"){console.log(JSON.stringify(data));return;}
+ if(check==="bearings-only"||check==="cheeks-only"){console.log(JSON.stringify(data));return;}
  assert.equal(data.geometryInstalled,mode==="candidate");
  assert.equal(data.old,"original-miners-loop-slot-untouched");
  const images=[];
