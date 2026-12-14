@@ -1,0 +1,205 @@
+{
+  "schema": "m2.b3.host.lab.v1",
+  "status": "MEASURED_B2_ONLY",
+  "host": "1e31a23e69239cdb4cc53b35ac14a74362ae95857e8f97df5b4b3cb4e60769f3",
+  "b2": {
+    "main": "2f79f20612ca22d2a009cfa886b6a2bc477fa7cb7594b601b58755b3d34e8df3",
+    "main_col": "1f3c78f4cae42da4822cdd0ab86dd3c8128bb6cf927e60ed51afce3992a62634",
+    "diverge": "3681490f0d01359f7b04287af8c0124dc8582233893a22eb63d1c4fbc5a559b3",
+    "diverge_col": "d231233c3b11d8554d1984841ee52647617c1c57f4b55f8cc777cbba7e465c27"
+  },
+  "b3": "6a7b56a66d5daec09b869c71ffbef47a5a6961cd0a32609eb64e703baf1d29fc",
+  "units": "m, kg; local X right, Y up, Z forward; outbound tangents",
+  "axis": [
+    [
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      -1.0,
+      0.0,
+      0.0
+    ]
+  ],
+  "gameOriginOffset": [
+    4.0,
+    0.0,
+    0.0
+  ],
+  "car": {
+    "massKg": 280,
+    "hullKg": 220,
+    "cargoKg": 60,
+    "length": 2.4,
+    "width": 1.24,
+    "wheelbase": 1.56,
+    "treadRadius": 0.16,
+    "treadWidth": 0.12,
+    "treadCenter": 0.53,
+    "flangeRadius": 0.212,
+    "flangeWidth": 0.044,
+    "flangeCenter": 0.454
+  },
+  "track": {
+    "radius": 8.0,
+    "angleDeg": 30.0,
+    "lead": 1.0,
+    "branchTangent": 0.9,
+    "mainLength": 6.9,
+    "centerSpacing": 1.06,
+    "innerGauge": 1.0,
+    "headWidth": 0.06,
+    "steelHeight": 0.06,
+    "runningY": 0.18,
+    "ballastTop": 0.06,
+    "sleeperTop": 0.12,
+    "sleeperPitch": 0.5
+  },
+  "labOnlyGeneratorInput": {
+    "cart_mass_kg": 280,
+    "gauge_m": 1.06,
+    "rail_head_width_m": 0.06,
+    "rail_height_m": 0.06,
+    "rail_base_width_m": 0.06,
+    "wheel_diameter_m": 0.32,
+    "wheel_tread_width_m": 0.12,
+    "flange_height_m": 0.052,
+    "flange_thickness_m": 0.044,
+    "axle_base_m": 1.56,
+    "cart_width_m": 1.24,
+    "cart_length_m": 2.4,
+    "min_flangeway_m": 0.098
+  },
+  "nominalFlangeSideGap": 0.024,
+  "flangeToSleeperGap": 0.008,
+  "guardResidual": 0.03,
+  "b3ExampleRejectedOn": [
+    "axle_base_m",
+    "cart_length_m",
+    "cart_width_m",
+    "flange_height_m",
+    "flange_thickness_m",
+    "gauge_m",
+    "min_flangeway_m",
+    "rail_base_width_m",
+    "rail_head_width_m",
+    "rail_height_m",
+    "wheel_diameter_m",
+    "wheel_tread_width_m"
+  ],
+  "b3SchemaConflicts": {
+    "flange_height_m": {
+      "trialMax": 0.045,
+      "lab": 0.052
+    },
+    "flange_thickness_m": {
+      "trialMax": 0.032,
+      "lab": 0.044
+    },
+    "min_flangeway_m": {
+      "trialMax": 0.07,
+      "lab": 0.098
+    }
+  },
+  "singleFieldNegatives": {
+    "cart_mass_kg": "REJECT",
+    "gauge_m": "REJECT",
+    "rail_head_width_m": "REJECT",
+    "rail_height_m": "REJECT",
+    "rail_base_width_m": "REJECT",
+    "wheel_diameter_m": "REJECT",
+    "wheel_tread_width_m": "REJECT",
+    "flange_height_m": "REJECT",
+    "flange_thickness_m": "REJECT",
+    "axle_base_m": "REJECT",
+    "cart_width_m": "REJECT",
+    "cart_length_m": "REJECT",
+    "min_flangeway_m": "REJECT"
+  },
+  "ports": {
+    "entry": {
+      "localRailTop": [
+        0.0,
+        0.18,
+        0.0
+      ],
+      "outward": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "gameRelative": [
+        4.0,
+        0.18,
+        0.0
+      ],
+      "gameOutward": [
+        -1.0,
+        0.0,
+        0.0
+      ]
+    },
+    "main": {
+      "localRailTop": [
+        0.0,
+        0.18,
+        6.9
+      ],
+      "outward": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "gameRelative": [
+        10.9,
+        0.18,
+        0.0
+      ],
+      "gameOutward": [
+        1.0,
+        0.0,
+        0.0
+      ]
+    },
+    "branch": {
+      "localRailTop": [
+        -1.5217967697244903,
+        0.18,
+        5.779422863405995
+      ],
+      "outward": [
+        -0.49999999999999994,
+        0.0,
+        0.8660254037844387
+      ],
+      "gameRelative": [
+        9.779422863405994,
+        0.18,
+        1.5217967697244903
+      ],
+      "gameOutward": [
+        0.8660254037844387,
+        0.0,
+        0.49999999999999994
+      ]
+    }
+  },
+  "centerFrogLocal": [
+    -0.53,
+    0.18,
+    5.1182520563948
+  ],
+  "verifiedMeshPairs": {
+    "main": 29,
+    "diverge": 28
+  },
+  "movementAuthority": "HOLD",
+  "B3Dynamic": "NOT RUN",
+  "android": "NOT RUN"
+}
