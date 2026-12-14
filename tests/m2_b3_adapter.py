@@ -1,0 +1,335 @@
+"""Isolated M2 host adapter. No generated geometry or vendor code checked in.
+
+python3 -B tests/m2_b3_adapter.py PRIVATE_B2_EXPORT PRIVATE_B3_ZIP PRIVATE_OUTPUT
+"""
+import dataclasses
+import json
+from math import asin, atan2, cos, hypot, pi, sin, sqrt
+from pathlib import Path
+import sys
+from tempfile import TemporaryDirectory
+import zipfile
+
+import numpy as np
+
+from m2_b3_contract import ROOT, CANONICAL, CLEARANCE, TRACK, audit, close, digest, read_glb, require
+
+# Body-relative dimensions below are metres. Shape the head footprint, not an
+# enlarged path ribbon. Open/closed blades share one rigid tapered steel member.
+R, D, G = TRACK['radius'], TRACK['lead'], TRACK['centerSpacing']/2
+ANGLE = pi/6
+PITCH = TRACK["sleeperPitch"]
+ROOT_Y = TRACK["sleeperTop"]
+TOP_Y = TRACK["runningY"]
+TIP, HEEL, THROW = 1.30, 2.95, .19
+BAR_Z = 1.42
+FROG = D + sqrt(4*R*G)
+BETA = asin((FROG-D)/(R+G))
+HALF_NOSE = .36
+CUT = .3616  # clears hypot(.36,.03) during rotation; keep measurable joint gaps
+BLADE_ANGLE = asin(THROW/(HEEL-BAR_Z))
+HANDLE_ANGLE = 34*pi/180
+STAND = -G-.85
+# Local X right, Z forward. No B3 default minimum radius, equal-Z exit or
+# tangent-from-frog assumption. The old B2 arc continues to 30 degrees.
+def section(radius, z):
+    return -R + sqrt(radius**2-(z-D)**2)
+
+
+def center_at(z):
+    if z <= D:
+        return 0., 0.
+    if z < D + R*sin(ANGLE):
+        return section(R,z), -asin((z-D)/R)
+    return -R*(1-cos(ANGLE)) - (z-D-R*sin(ANGLE))*sin(ANGLE)/cos(ANGLE), -ANGLE
+
+
+def point_on_branch(radius, s):
+    angle = min(s/radius, ANGLE)
+    runout = max(0., s-radius*ANGLE)
+    return (-R+radius*cos(angle)-runout*sin(angle), D+radius*sin(angle)+runout*cos(angle), -angle)
+
+
+def edge(x, z, yaw, width=.06):
+    dx, dz = cos(yaw)*width*.5, -sin(yaw)*width*.5
+    return (x-dx,z-dz), (x+dx,z+dz)
+
+
+def blade_edges(z, main):
+    # Seat beside, not on top of, the corresponding stock head. The tip face
+    # has a 1 mm relief; cut the matching taper instead of stacking two rails.
+    if main:
+        return (max(-G-.03, section(R-G+.03, z)+.001),z),(-G+.03,z)
+    return (section(R+G-.03,z),z),(min(G-.031,section(R+G+.03,z)),z)
+
+
+def shifted(e, dx, dz):
+    return tuple((x+dx,z+dz) for x,z in e)
+
+
+def load_vendor(archive, tmp):
+    # Exact archive hash was checked by audit. No entrypoint, templates, tests
+    # or side-loaded binaries executed; select only the generator and its schemas.
+    with zipfile.ZipFile(archive) as z:
+        for name in z.namelist():
+            if name.startswith((ROOT+"windstars_rail/", ROOT+"schemas/")) and name.endswith((".py",".json")):
+                require(".." not in Path(name).parts, "bad source path")
+                z.extract(name,tmp)
+    sys.path.insert(0, str(Path(tmp)/ROOT.rstrip("/")))
+
+
+def build(proof, target):
+    from windstars_rail import turnout_builder as tb
+    from windstars_rail.params import RailSpecConfig, TurnoutParams
+    from windstars_rail.mesh_ops import MeshCollector, add_box
+    from windstars_rail.rail_profile import add_rail_collision_segments
+    from windstars_rail.glb_builder import NodeDef
+    from windstars_rail.turnout_geometry import TurnoutLayout
+
+    class Layout(TurnoutLayout):
+        def centerline_diverging(self, z):
+            return center_at(z)
+
+    # Do not patch the received schema, declare it confirmed, or silently clip
+    # its three out-of-domain fields. Accept only this checksum-bound fixture.
+    spec = RailSpecConfig(spec_source="M2_LEFT_LAB_ONLY_V1", **CANONICAL)
+    sig = dict(schema="m2.b3.lab.v1", hand="left", ports=proof['ports'],
+               spec=dataclasses.asdict(spec), seed=101, tip=TIP, heel=HEEL, bar=BAR_Z,
+               throw=THROW, halfNose=HALF_NOSE, cut=CUT, radius=R, supplier=proof["b3"])
+    asset_id = "m2.left.lab."+digest(json.dumps(sig,sort_keys=True).encode())[:16]
+    params = TurnoutParams("left","STRAIGHT",TRACK["mainLength"],R,"swing_nose_movable",
+                           PITCH,.25,101,spec,asset_id,sig)
+    vendor = tb.TurnoutBuilder(params)
+    native = vendor.lay
+    vendor.lay = Layout("left",-1.,TRACK["mainLength"],R,G*2,D,TIP,HEEL,FROG,-G,BETA,
+                        THROW,TOP_Y,ROOT_Y)
+    # Reuse B3's sole mechanical hierarchy, material, hinge + slider nodes and
+    # acquisition IDs. Do not load a second diverging-state GLB.
+    glb,_ = vendor._build_turnout_glb(-1, target, target/"textures")
+    glb.generator = "WindStars-M2-B3-private-host-adapter/1"
+    nodes = {n.name:n for n in glb.nodes}
+    root = glb.nodes[glb.root_nodes[0]]
+    moving = [glb.nodes[i] for i in root.children]
+    require(len(moving)==6 and len(glb.meshes)==7,"B3 hierarchy drift")
+    mat = {"collision_proxy":0}
+    require(len(glb.materials)==1,"not B3 COL")
+    raw = {n.name:glb.meshes[n.mesh_index] for n in moving}
+    root.mesh_index = None
+    glb.meshes.clear()
+    surveys = {}
+    roles = {}
+
+    def box(mc, pos, size):
+        p = np.array(pos)
+        h = np.array(size)/2
+        add_box(mc,tuple(p-h),tuple(p+h),"collision_proxy")
+
+    def rail(mc, pts):
+        add_rail_collision_segments(mc,pts,0,.06,.06)
+
+    def swept(mc, faces, y0=0, y1=.06):
+        # One convex steel prism between each *shared* pair of cross-sections.
+        # No collision pad, hidden rail, coplanar cover or foundation plate.
+        for a,b in zip(faces, faces[1:]):
+            poly = [a[0],a[1],b[1],b[0]]
+            v = np.array([[x,y,z] for y in (y0,y1) for x,z in poly])
+            for q in [(0,1,2,3),(7,6,5,4),(0,4,5,1),(1,5,6,2),(2,6,7,3),(3,7,4,0)]:
+                ps = v[list(q)]
+                norm = np.cross(ps[1]-ps[0],ps[2]-ps[0])
+                require(np.linalg.norm(norm)>1e-9,"degenerate head")
+                norm /= np.linalg.norm(norm)
+                mc.add_raw("collision_proxy",ps,np.tile(norm,(4,1)),np.zeros((4,2)),
+                           np.array([0,1,2,0,2,3],dtype=np.uint32))
+
+    def install(name, role, collector, pivot=(0.,ROOT_Y,0.), axis=None, limits=None):
+        primitives = collector if isinstance(collector,list) else collector.to_primitives(mat)
+        n = nodes.get(name)
+        if n is None:
+            require(axis is None, "moving role absent")
+            n=NodeDef(name=name)
+            nodes[name]=n
+            root.children.append(glb.add_node(n,is_root=False))
+        require(name not in roles, "double role")
+        n.mesh_index=glb.add_mesh(primitives)
+        n.translation=tuple(pivot)
+        n.rotation=(0.,0.,0.,1.)
+        n.extras=dict(component=role)
+        if axis:
+            n.extras.update(motion=axis,limits=limits)
+            if axis=="hinge_y":
+                n.rotation=tb._quat_y(limits[0])
+            elif axis=="hinge_z":
+                n.rotation=tb._quat_z(limits[0])
+        roles[name]=role
+        return n
+
+    # Split the supplier's monolithic root into independently named and
+    # removable solids. A single stock head is shared before the toe.
+    mc=MeshCollector()
+    rail(mc,[(G,0),(G,TRACK["mainLength"])])
+    install("stock_main","stock",mc)
+    mc=MeshCollector()
+    rail(mc,[(-G,0),(-G,D)])
+    ri=R-G
+    outer=[edge(*point_on_branch(ri,s)) for s in [*np.linspace(0.,ri*ANGLE,26),ri*ANGLE+.9]]
+    swept(mc,outer)
+    install("stock_branch","stock",mc)
+
+    # Nominal geometry of both blade tips and both frog seats measured in
+    # steel, not inferred from selected route or supplied 'sensor' labels.
+    for main,label in [(True,"switch_blade_div_side"),(False,"switch_blade_str_side")]:
+        x=-G if main else section(R+G,HEEL)
+        limits=[0.,-BLADE_ANGLE] if main else [BLADE_ANGLE,0.]
+        run=[*np.linspace(TIP,2.06,9),2.16,2.34,2.55,2.75,HEEL]
+        cap=[shifted(blade_edges(z,main),-x,-HEEL) for z in run]
+        mc=MeshCollector()
+        swept(mc,cap)
+        install(label,"blade",mc,(x,ROOT_Y,HEEL),"hinge_y",limits)
+        probes=blade_edges(1.56,main)
+        surveys["blade_"+("div" if main else "str")+"_closed_sensor"]=[sum(p[0] for p in probes)/2,.15,1.56]
+
+    mc=MeshCollector()
+    rail(mc,[(0.,-HALF_NOSE),(0.,HALF_NOSE)])
+    install("frog_point_movable","frog",mc,(-G,ROOT_Y,FROG),"hinge_y",[0.,-BETA])
+    for key,yaw in [("straight",0.),("diverging",-BETA)]:
+        surveys["frog_"+key+"_seat_sensor"]=[-G-.27*sin(yaw),.15,FROG-.27*cos(yaw)]
+    # Wing heads at each end support the wheel up to the true rotating
+    # insert, with a radial cut for *both* corners through the entire swing.
+    for label,a,b,role in [
+        ("closure_main",HEEL+.002,FROG-.64,"closure"),
+        ("wing_main_in",FROG-.64,FROG-CUT,"wing"),
+        ("wing_main_out",FROG+CUT,FROG+.64,"wing"),
+        ("exit_main",FROG+.64,TRACK["mainLength"],"exit")]:
+        mc=MeshCollector()
+        rail(mc,[(-G,a),(-G,b)])
+        install(label,role,mc)
+
+    ro=R+G
+    before=[*((section(ro,z),z,-asin((z-D)/ro)) for z in np.linspace(HEEL+.002,4.30,10)),
+            point_on_branch(ro,ro*BETA-.64)]
+    # Cut normal to local blade at heel to avoid a nonzero seam across width.
+    faces=[edge(*p) for p in before]
+    faces[0]=blade_edges(HEEL+.002,False)
+    mc=MeshCollector()
+    swept(mc,faces)
+    install("closure_branch","closure",mc)
+    def nose_edge(offset):
+        return edge(-G-offset*sin(BETA),FROG+offset*cos(BETA),-BETA)
+    after=edge(*point_on_branch(ro,ro*BETA+.64))
+    for name,role,faces in [
+        ("wing_branch_in","wing",[faces[-1],nose_edge(-CUT)]),
+        ("wing_branch_out","wing",[nose_edge(CUT),after]),
+        ("exit_branch","exit",[after,edge(*point_on_branch(ro,ro*ANGLE+.90))])]:
+        mc=MeshCollector()
+        swept(mc,faces)
+        install(name,role,mc)
+    # Preserve the B2 guide's real face (.402), section (.024 x .04) and height.
+    for name in ("main","branch"):
+        mc=MeshCollector()
+        if name=="main":
+            box(mc,(.390,.02,FROG),(.024,.04,.60))
+        else:
+            rg=R-.390
+            swept(mc,[edge(*point_on_branch(rg,s),width=.024)
+                      for s in np.linspace(rg*BETA-.30,rg*BETA+.30,6)],0.,.04)
+        install("guard_"+name,"guard",mc)
+    # Ties only; no broad collision-proxy slab. Keep the tie-bar clear in
+    # the open 90 mm-high race below the blades and above the ballast.
+    for idx,z in enumerate(np.arange(.25,6.90,PITCH)):
+        x=center_at(z)[0] if z<=6.09 else 0.
+        mc=MeshCollector()
+        box(mc,(x/2,.09,z),(1.66-x,.06,.16))
+        install("tie_%02d"%idx,"sleeper",mc,(0.,0.,0.))
+    # A common sliding frame with TWO actual notches, a single independently
+    # retracting locking pin, and a lever on the vendor's original shaft axis.
+    mc=MeshCollector()
+    box(mc,(STAND, .15, BAR_Z-.13),(.29,.30,.12))
+    box(mc,(STAND,.28,BAR_Z-.06),(.12,.08,.06))
+    install("stand","stand",mc,(0.,0.,0.))
+    mc=MeshCollector()
+    dz=.111
+    box(mc,(-.52,0.,0.),(2.36,.034,.042))
+    # Window radius 32 mm, pin half-width 24 mm. The three webs move across
+    # a fixed lock center; the pin is not a copy of the lever's angle.
+    for x,w in [(STAND+.062,.060),(STAND-THROW/2,THROW-.064),(STAND-THROW-.062,.060)]:
+        box(mc,(x,0.,dz),(w,.034,.19))
+    box(mc,(STAND-THROW/2,0.,dz+.085),(.365,.034,.021))
+    for x in (-.506,.307):
+        box(mc,(x,.023,0.),(.015,.046,.023))
+    install("connecting_rod","rod",mc,(0.,.088,BAR_Z),"slide_x",[0.,THROW])
+    mc=MeshCollector()
+    box(mc,(0.,.07,0.),(.048,.14,.048))
+    install("locking_pin","pin",mc,(STAND,.035,BAR_Z+dz),"slide_y",[.035,.120])
+    for key,dx in [("straight",0.),("diverging",-THROW)]:
+        surveys["lock_pin_"+key+"_sensor"]=[STAND+dx,.088,BAR_Z+dz]
+    install("throw_lever","lever",raw["throw_lever"],(STAND,.30,BAR_Z),"hinge_z",[-HANDLE_ANGLE,HANDLE_ANGLE])
+    # Derive the three occlusion checkpoints from real ports; branch sensor
+    # follows the outgoing tangent rather than a longitudinal Z subtraction.
+    for key,alias in [("entry","entry"),("straight_exit","main"),("diverging_exit","branch")]:
+        p=proof["ports"][alias]
+        surveys["occupancy_sensor_"+key]=(np.array(p["localRailTop"])-.35*np.array(p["outward"])).tolist()
+    supplier=vendor._build_anchors_payload(False,[],STAND,BAR_Z)
+    require(set(surveys)=={s["id"] for s in supplier["sensors"]},"sensor IDs changed")
+    root.extras=dict(schema=sig['schema'],asset=asset_id,ports=proof['ports'],sensors=surveys)
+    glb.scene_extras=dict(qualification="HOLD",axis="B2_LOCAL")
+    data=glb.build_bytes()
+    (target/"left-col.glb").write_bytes(data)
+    return data, roles, dict(originalRadiusClamp=native.R,originalCurveStart=native.z_curve_start,
+                             originalXatMainEnd=native.centerline_diverging(native.L)[0])
+
+
+def inspect(data,roles,proof):
+    gltf,parts=read_glb(data)
+    nodes={n["name"]:n for n in gltf["nodes"]}
+    root=gltf["nodes"][gltf["scenes"][0]["nodes"][0]]
+    expect={"stock":2,"guard":2,"blade":2,"wing":4,"frog":1,"closure":2,"exit":2,
+            "rod":1,"lever":1,"pin":1,"stand":1,"sleeper":14}
+    require(len(nodes)==len(roles)+1 and len(root["children"])==len(roles),"bad role coverage")
+    counts={k:list(roles.values()).count(k) for k in set(roles.values())}
+    require(counts==expect,"unreviewed role count")
+    points={}
+    triangles=0
+    for name,role in roles.items():
+        n=nodes[name]
+        require(n["extras"]["component"]==role,"role changed")
+        chunks=list(parts(n))
+        require(len(chunks)==1,"multimaterial collision")
+        v,t=chunks[0]
+        require(len(v)%24==0 and len(t)==len(v)//2,"expected boxed spans")
+        triangles+=len(t)
+        v+=np.array(n.get("translation",[0]*3))
+        points[name]=v
+        if role in ("stock","wing","frog","blade","closure","exit"):
+            close([v[:,1].min(),v[:,1].max()],[.12,.18],name+" steel")
+    deviations=[]
+    for k,names in [("entry",["stock_branch","stock_main"]),("main",["exit_main","stock_main"]),
+                    ("branch",["stock_branch","exit_branch"])]:
+        p=proof["ports"][k]
+        tx,_,tz=p["outward"]
+        for sign,name in zip((-1,1),names):
+            for delta in (-.03,.03):
+                target=np.array(p["localRailTop"])+(sign*G+delta)*np.array([tz,0,-tx])*(-1 if k=="entry" else 1)
+                deviations.append(float(np.linalg.norm(points[name]-target,axis=1).min()))
+    close(max(deviations),0.,"port mismatch")
+    require(hypot(HALF_NOSE,.03)<CUT,"nose swing blocked")
+    return dict(schema="m2.b3.private-collision.v1",asset=root["extras"]["asset"],sha256=digest(data),
+                roles=counts, mechanicalNodes=sum("motion" in n.get("extras",{}) for n in nodes.values()),
+                sensorIds=len(root["extras"]["sensors"]),triangles=triangles,
+                endpointCorners=len(deviations),maxPortErrorM=max(deviations),
+                observedHeadRangeM=[.12,.18],noseSideGapM=CUT-HALF_NOSE,
+                B3Zip=proof["b3"],movementAuthority="HOLD",abuseAndTransit="NOT RUN",android="NOT RUN")
+
+
+def main(base, archive, target):
+    proof = audit(base,archive)
+    target.mkdir(parents=True,exist_ok=True)
+    with TemporaryDirectory() as tmp:
+        load_vendor(archive,tmp)
+        data,roles,drift=build(proof,target)
+        result=inspect(data,roles,proof)
+        result["rejectedDefaults"]=drift
+        print(json.dumps(result, indent=2, sort_keys=True, allow_nan=False))
+
+
+if __name__=="__main__":
+    main(*map(Path,sys.argv[1:]))
