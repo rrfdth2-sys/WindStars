@@ -1,0 +1,918 @@
+{
+  "schema": "windstars.forge.rustic-step-recovery/1",
+  "scope": "isolated grounded outer loft tread; no formal flag, signer, or schema",
+  "priorIssue": {
+    "originalB05Step": 3315,
+    "thresholdDistance": 0.7919,
+    "centerRayErrorMm": 60.003
+  },
+  "currentVerdict": {
+    "validWarmRecovery": "PASS isolated exact poses",
+    "coldRestedPhysics": "PASS isolated fixed-step",
+    "coldFirstFrame": "HOLD strict unchanged 50mm; native startup lift",
+    "apk": "NOT RUN",
+    "android": "NOT RUN"
+  },
+  "gateMm": 50,
+  "anchorMap": "F02 base B24 / F05c exact F03 span, immutable lot verified",
+  "runtimeSHA256": "ba9d793524b6aadca0ce275be7441f105441d25331193d1f769dce2fe58454f2",
+  "defaultBuild": {
+    "files": 20,
+    "bytes": 18435611,
+    "B11ReferenceComparison": "diff -rq no differences"
+  },
+  "witnesses": [
+    {
+      "host": "B11-native",
+      "packageBase": "928ce5750be753d9886bc13ffe125608511c950004550ea55b5514970ea1b080",
+      "exterior": "f236ca4a67662e64a5057cbcf65d262c5f536817cc6501b1ecb51dbb3f6b2cb0",
+      "browser": "158.0.8127.0",
+      "rawReceiptSHA256": "f428a6a9207a81f7af91a6735765660cddbcfff1ed0d82dc97d2517a7221eb8d",
+      "strictExisting50mmGate": "HOLD original",
+      "counts": {
+        "positions": 8,
+        "sourcePoseOver50": 4,
+        "firstColdFrameOver50": 0,
+        "settledColdOver50": 0
+      },
+      "controlChecks": [
+        [
+          "unknown region",
+          true
+        ],
+        [
+          "wrong native layer",
+          true
+        ],
+        [
+          "room unchanged by trial at exterior point",
+          true
+        ]
+      ],
+      "samples": [
+        {
+          "label": "from path before edge",
+          "direction": "outside-in",
+          "steps": 3096,
+          "worldXYZ": [
+            322.328,
+            17.953,
+            106.422
+          ],
+          "localRelativeToDoor": [
+            0.001,
+            -0.192,
+            1.022
+          ],
+          "centerRayY": 17.94,
+          "actualColliderSupportMm": 12.102,
+          "centerRayErrorMm": 13.137,
+          "nativeOrQualifiedPlacementErrorMm": 13.137,
+          "coldFirstFrameErrorMm": 44.863,
+          "firstFrameRapierGrounded": true,
+          "coldAfterFixedStepsErrorMm": 0.253,
+          "fixedSteps": 38
+        },
+        {
+          "label": "nearest recorded HOLD",
+          "direction": "outside-in",
+          "steps": 3145,
+          "worldXYZ": [
+            322.549,
+            17.987,
+            106.403
+          ],
+          "localRelativeToDoor": [
+            0.006,
+            -0.158,
+            0.8
+          ],
+          "centerRayY": 17.932,
+          "actualColliderSupportMm": 12.006,
+          "centerRayErrorMm": 54.243,
+          "nativeOrQualifiedPlacementErrorMm": 54.243,
+          "coldFirstFrameErrorMm": 3.757,
+          "firstFrameRapierGrounded": true,
+          "coldAfterFixedStepsErrorMm": 2.723,
+          "fixedSteps": 38
+        },
+        {
+          "label": "outer lip neighboring hit",
+          "direction": "outside-in",
+          "steps": 3167,
+          "worldXYZ": [
+            322.579,
+            18.005,
+            106.383
+          ],
+          "localRelativeToDoor": [
+            -0.011,
+            -0.14,
+            0.767
+          ],
+          "centerRayY": 17.933,
+          "actualColliderSupportMm": 12.001,
+          "centerRayErrorMm": 72.52,
+          "nativeOrQualifiedPlacementErrorMm": 72.52,
+          "coldFirstFrameErrorMm": 14.52,
+          "firstFrameRapierGrounded": true,
+          "coldAfterFixedStepsErrorMm": 1.278,
+          "fixedSteps": 38
+        },
+        {
+          "label": "on level tread",
+          "direction": "outside-in",
+          "steps": 3198,
+          "worldXYZ": [
+            322.75,
+            18.037,
+            106.373
+          ],
+          "localRelativeToDoor": [
+            -0.003,
+            -0.108,
+            0.597
+          ],
+          "centerRayY": 18.025,
+          "actualColliderSupportMm": 12.0,
+          "centerRayErrorMm": 12.0,
+          "nativeOrQualifiedPlacementErrorMm": 12.0,
+          "coldFirstFrameErrorMm": 46.0,
+          "firstFrameRapierGrounded": true,
+          "coldAfterFixedStepsErrorMm": 0.092,
+          "fixedSteps": 38
+        },
+        {
+          "label": "from room onto tread",
+          "direction": "inside-out",
+          "steps": 3461,
+          "worldXYZ": [
+            322.765,
+            18.037,
+            106.373
+          ],
+          "localRelativeToDoor": [
+            -0.002,
+            -0.108,
+            0.582
+          ],
+          "centerRayY": 18.025,
+          "actualColliderSupportMm": 12.101,
+          "centerRayErrorMm": 12.101,
+          "nativeOrQualifiedPlacementErrorMm": 12.101,
+          "coldFirstFrameErrorMm": 45.899,
+          "firstFrameRapierGrounded": true,
+          "coldAfterFixedStepsErrorMm": 0,
+          "fixedSteps": 38
+        },
+        {
+          "label": "return through toe edge",
+          "direction": "inside-out",
+          "steps": 3594,
+          "worldXYZ": [
+            322.588,
+            18.008,
+            106.401
+          ],
+          "localRelativeToDoor": [
+            0.007,
+            -0.137,
+            0.761
+          ],
+          "centerRayY": 17.931,
+          "actualColliderSupportMm": 12.016,
+          "centerRayErrorMm": 77.326,
+          "nativeOrQualifiedPlacementErrorMm": 77.326,
+          "coldFirstFrameErrorMm": 19.326,
+          "firstFrameRapierGrounded": true,
+          "coldAfterFixedStepsErrorMm": 1.245,
+          "fixedSteps": 38
+        },
+        {
+          "label": "return through recorded rim",
+          "direction": "inside-out",
+          "steps": 3619,
+          "worldXYZ": [
+            322.551,
+            17.989,
+            106.388
+          ],
+          "localRelativeToDoor": [
+            -0.009,
+            -0.156,
+            0.796
+          ],
+          "centerRayY": 17.933,
+          "actualColliderSupportMm": 12.113,
+          "centerRayErrorMm": 55.639,
+          "nativeOrQualifiedPlacementErrorMm": 55.639,
+          "coldFirstFrameErrorMm": 2.361,
+          "firstFrameRapierGrounded": true,
+          "coldAfterFixedStepsErrorMm": 2.766,
+          "fixedSteps": 38
+        },
+        {
+          "label": "back onto natural path",
+          "direction": "inside-out",
+          "steps": 3654,
+          "worldXYZ": [
+            322.336,
+            17.953,
+            106.419
+          ],
+          "localRelativeToDoor": [
+            -0.001,
+            -0.192,
+            1.013
+          ],
+          "centerRayY": 17.94,
+          "actualColliderSupportMm": 12.068,
+          "centerRayErrorMm": 13.103,
+          "nativeOrQualifiedPlacementErrorMm": 13.103,
+          "coldFirstFrameErrorMm": 44.897,
+          "firstFrameRapierGrounded": true,
+          "coldAfterFixedStepsErrorMm": 0.272,
+          "fixedSteps": 38
+        }
+      ]
+    },
+    {
+      "host": "reject-exact-saved-y",
+      "packageBase": "928ce5750be753d9886bc13ffe125608511c950004550ea55b5514970ea1b080",
+      "exterior": "f236ca4a67662e64a5057cbcf65d262c5f536817cc6501b1ecb51dbb3f6b2cb0",
+      "browser": "158.0.8127.0",
+      "rawReceiptSHA256": "668051fd63a7d7e00b292f57d1a4efcb9b665fe1bc0e4f975c2f64da7ab4787d",
+      "strictExisting50mmGate": "HOLD",
+      "counts": {
+        "positions": 8,
+        "sourcePoseOver50": 0,
+        "firstColdFrameOver50": 4,
+        "settledColdOver50": 0
+      },
+      "controlChecks": [
+        [
+          "unwitnessed elevated edge save stays on native path",
+          true
+        ],
+        [
+          "old segment remains native",
+          true
+        ],
+        [
+          "always outside the room at path stop",
+          true
+        ],
+        [
+          "unknown region",
+          true
+        ],
+        [
+          "wrong native layer",
+          true
+        ],
+        [
+          "room unchanged by trial at exterior point",
+          true
+        ]
+      ],
+      "samples": [
+        {
+          "label": "from path before edge",
+          "direction": "outside-in",
+          "steps": 3096,
+          "worldXYZ": [
+            322.328,
+            17.953,
+            106.422
+          ],
+          "localRelativeToDoor": [
+            0.001,
+            -0.192,
+            1.022
+          ],
+          "centerRayY": 17.94,
+          "actualColliderSupportMm": 12.102,
+          "centerRayErrorMm": 13.137,
+          "nativeOrQualifiedPlacementErrorMm": 13.137,
+          "coldFirstFrameErrorMm": 44.863,
+          "firstFrameRapierGrounded": true,
+          "coldAfterFixedStepsErrorMm": 0.253,
+          "fixedSteps": 38
+        },
+        {
+          "label": "nearest recorded HOLD",
+          "direction": "outside-in",
+          "steps": 3145,
+          "worldXYZ": [
+            322.549,
+            17.987,
+            106.403
+          ],
+          "localRelativeToDoor": [
+            0.006,
+            -0.158,
+            0.8
+          ],
+          "centerRayY": 17.932,
+          "actualColliderSupportMm": 12.006,
+          "centerRayErrorMm": 54.243,
+          "nativeOrQualifiedPlacementErrorMm": 0,
+          "coldFirstFrameErrorMm": 58.0,
+          "firstFrameRapierGrounded": true,
+          "coldAfterFixedStepsErrorMm": 2.288,
+          "fixedSteps": 38
+        },
+        {
+          "label": "outer lip neighboring hit",
+          "direction": "outside-in",
+          "steps": 3167,
+          "worldXYZ": [
+            322.579,
+            18.005,
+            106.383
+          ],
+          "localRelativeToDoor": [
+            -0.011,
+            -0.14,
+            0.767
+          ],
+          "centerRayY": 17.933,
+          "actualColliderSupportMm": 12.001,
+          "centerRayErrorMm": 72.52,
+          "nativeOrQualifiedPlacementErrorMm": 0,
+          "coldFirstFrameErrorMm": 58.0,
+          "firstFrameRapierGrounded": true,
+          "coldAfterFixedStepsErrorMm": 1.079,
+          "fixedSteps": 38
+        },
+        {
+          "label": "on level tread",
+          "direction": "outside-in",
+          "steps": 3198,
+          "worldXYZ": [
+            322.75,
+            18.037,
+            106.373
+          ],
+          "localRelativeToDoor": [
+            -0.003,
+            -0.108,
+            0.597
+          ],
+          "centerRayY": 18.025,
+          "actualColliderSupportMm": 12.0,
+          "centerRayErrorMm": 12.0,
+          "nativeOrQualifiedPlacementErrorMm": 12.0,
+          "coldFirstFrameErrorMm": 46.0,
+          "firstFrameRapierGrounded": true,
+          "coldAfterFixedStepsErrorMm": 0.092,
+          "fixedSteps": 38
+        },
+        {
+          "label": "from room onto tread",
+          "direction": "inside-out",
+          "steps": 3461,
+          "worldXYZ": [
+            322.765,
+            18.037,
+            106.373
+          ],
+          "localRelativeToDoor": [
+            -0.002,
+            -0.108,
+            0.582
+          ],
+          "centerRayY": 18.025,
+          "actualColliderSupportMm": 12.101,
+          "centerRayErrorMm": 12.101,
+          "nativeOrQualifiedPlacementErrorMm": 12.101,
+          "coldFirstFrameErrorMm": 45.899,
+          "firstFrameRapierGrounded": true,
+          "coldAfterFixedStepsErrorMm": 0,
+          "fixedSteps": 38
+        },
+        {
+          "label": "return through toe edge",
+          "direction": "inside-out",
+          "steps": 3594,
+          "worldXYZ": [
+            322.588,
+            18.008,
+            106.401
+          ],
+          "localRelativeToDoor": [
+            0.007,
+            -0.137,
+            0.761
+          ],
+          "centerRayY": 17.931,
+          "actualColliderSupportMm": 12.016,
+          "centerRayErrorMm": 77.326,
+          "nativeOrQualifiedPlacementErrorMm": 0,
+          "coldFirstFrameErrorMm": 58.0,
+          "firstFrameRapierGrounded": true,
+          "coldAfterFixedStepsErrorMm": 1.111,
+          "fixedSteps": 38
+        },
+        {
+          "label": "return through recorded rim",
+          "direction": "inside-out",
+          "steps": 3619,
+          "worldXYZ": [
+            322.551,
+            17.989,
+            106.388
+          ],
+          "localRelativeToDoor": [
+            -0.009,
+            -0.156,
+            0.796
+          ],
+          "centerRayY": 17.933,
+          "actualColliderSupportMm": 12.113,
+          "centerRayErrorMm": 55.639,
+          "nativeOrQualifiedPlacementErrorMm": 0,
+          "coldFirstFrameErrorMm": 58.0,
+          "firstFrameRapierGrounded": true,
+          "coldAfterFixedStepsErrorMm": 2.343,
+          "fixedSteps": 38
+        },
+        {
+          "label": "back onto natural path",
+          "direction": "inside-out",
+          "steps": 3654,
+          "worldXYZ": [
+            322.336,
+            17.953,
+            106.419
+          ],
+          "localRelativeToDoor": [
+            -0.001,
+            -0.192,
+            1.013
+          ],
+          "centerRayY": 17.94,
+          "actualColliderSupportMm": 12.068,
+          "centerRayErrorMm": 13.103,
+          "nativeOrQualifiedPlacementErrorMm": 13.103,
+          "coldFirstFrameErrorMm": 44.897,
+          "firstFrameRapierGrounded": true,
+          "coldAfterFixedStepsErrorMm": 0.272,
+          "fixedSteps": 38
+        }
+      ]
+    },
+    {
+      "host": "bare-contact-on-B11",
+      "packageBase": "928ce5750be753d9886bc13ffe125608511c950004550ea55b5514970ea1b080",
+      "exterior": "f236ca4a67662e64a5057cbcf65d262c5f536817cc6501b1ecb51dbb3f6b2cb0",
+      "browser": "158.0.8127.0",
+      "rawReceiptSHA256": "29fa4f2e49f83cf5af2aee6a0ade869db23621a96b2204d89258301defd07272",
+      "strictExisting50mmGate": "HOLD",
+      "counts": {
+        "positions": 8,
+        "sourcePoseOver50": 0,
+        "firstColdFrameOver50": 5,
+        "settledColdOver50": 0
+      },
+      "controlChecks": [
+        [
+          "unwitnessed elevated edge save stays on native path",
+          true
+        ],
+        [
+          "old segment remains native",
+          true
+        ],
+        [
+          "always outside the room at path stop",
+          true
+        ],
+        [
+          "unknown region",
+          true
+        ],
+        [
+          "wrong native layer",
+          true
+        ],
+        [
+          "room unchanged by trial at exterior point",
+          true
+        ]
+      ],
+      "samples": [
+        {
+          "label": "from path before edge",
+          "direction": "outside-in",
+          "steps": 3096,
+          "worldXYZ": [
+            322.328,
+            17.953,
+            106.422
+          ],
+          "localRelativeToDoor": [
+            0.001,
+            -0.192,
+            1.022
+          ],
+          "centerRayY": 17.94,
+          "actualColliderSupportMm": 12.102,
+          "centerRayErrorMm": 13.137,
+          "nativeOrQualifiedPlacementErrorMm": 13.137,
+          "coldFirstFrameErrorMm": 72.138,
+          "firstFrameRapierGrounded": false,
+          "coldAfterFixedStepsErrorMm": 0.287,
+          "fixedSteps": 38
+        },
+        {
+          "label": "nearest recorded HOLD",
+          "direction": "outside-in",
+          "steps": 3145,
+          "worldXYZ": [
+            322.549,
+            17.987,
+            106.403
+          ],
+          "localRelativeToDoor": [
+            0.006,
+            -0.158,
+            0.8
+          ],
+          "centerRayY": 17.932,
+          "actualColliderSupportMm": 12.006,
+          "centerRayErrorMm": 54.243,
+          "nativeOrQualifiedPlacementErrorMm": 14.435,
+          "coldFirstFrameErrorMm": 43.565,
+          "firstFrameRapierGrounded": true,
+          "coldAfterFixedStepsErrorMm": 2.438,
+          "fixedSteps": 38
+        },
+        {
+          "label": "outer lip neighboring hit",
+          "direction": "outside-in",
+          "steps": 3167,
+          "worldXYZ": [
+            322.579,
+            18.005,
+            106.383
+          ],
+          "localRelativeToDoor": [
+            -0.011,
+            -0.14,
+            0.767
+          ],
+          "centerRayY": 17.933,
+          "actualColliderSupportMm": 12.001,
+          "centerRayErrorMm": 72.52,
+          "nativeOrQualifiedPlacementErrorMm": 13.437,
+          "coldFirstFrameErrorMm": 71.836,
+          "firstFrameRapierGrounded": false,
+          "coldAfterFixedStepsErrorMm": 1.144,
+          "fixedSteps": 38
+        },
+        {
+          "label": "on level tread",
+          "direction": "outside-in",
+          "steps": 3198,
+          "worldXYZ": [
+            322.75,
+            18.037,
+            106.373
+          ],
+          "localRelativeToDoor": [
+            -0.003,
+            -0.108,
+            0.597
+          ],
+          "centerRayY": 18.025,
+          "actualColliderSupportMm": 12.0,
+          "centerRayErrorMm": 12.0,
+          "nativeOrQualifiedPlacementErrorMm": 12.0,
+          "coldFirstFrameErrorMm": 73.275,
+          "firstFrameRapierGrounded": false,
+          "coldAfterFixedStepsErrorMm": 0.092,
+          "fixedSteps": 38
+        },
+        {
+          "label": "from room onto tread",
+          "direction": "inside-out",
+          "steps": 3461,
+          "worldXYZ": [
+            322.765,
+            18.037,
+            106.373
+          ],
+          "localRelativeToDoor": [
+            -0.002,
+            -0.108,
+            0.582
+          ],
+          "centerRayY": 18.025,
+          "actualColliderSupportMm": 12.101,
+          "centerRayErrorMm": 12.101,
+          "nativeOrQualifiedPlacementErrorMm": 12.101,
+          "coldFirstFrameErrorMm": 73.174,
+          "firstFrameRapierGrounded": false,
+          "coldAfterFixedStepsErrorMm": 0,
+          "fixedSteps": 38
+        },
+        {
+          "label": "return through toe edge",
+          "direction": "inside-out",
+          "steps": 3594,
+          "worldXYZ": [
+            322.588,
+            18.008,
+            106.401
+          ],
+          "localRelativeToDoor": [
+            0.007,
+            -0.137,
+            0.761
+          ],
+          "centerRayY": 17.931,
+          "actualColliderSupportMm": 12.016,
+          "centerRayErrorMm": 77.326,
+          "nativeOrQualifiedPlacementErrorMm": 13.174,
+          "coldFirstFrameErrorMm": 44.826,
+          "firstFrameRapierGrounded": true,
+          "coldAfterFixedStepsErrorMm": 1.107,
+          "fixedSteps": 38
+        },
+        {
+          "label": "return through recorded rim",
+          "direction": "inside-out",
+          "steps": 3619,
+          "worldXYZ": [
+            322.551,
+            17.989,
+            106.388
+          ],
+          "localRelativeToDoor": [
+            -0.009,
+            -0.156,
+            0.796
+          ],
+          "centerRayY": 17.933,
+          "actualColliderSupportMm": 12.113,
+          "centerRayErrorMm": 55.639,
+          "nativeOrQualifiedPlacementErrorMm": 14.421,
+          "coldFirstFrameErrorMm": 70.852,
+          "firstFrameRapierGrounded": false,
+          "coldAfterFixedStepsErrorMm": 2.619,
+          "fixedSteps": 38
+        },
+        {
+          "label": "back onto natural path",
+          "direction": "inside-out",
+          "steps": 3654,
+          "worldXYZ": [
+            322.336,
+            17.953,
+            106.419
+          ],
+          "localRelativeToDoor": [
+            -0.001,
+            -0.192,
+            1.013
+          ],
+          "centerRayY": 17.94,
+          "actualColliderSupportMm": 12.068,
+          "centerRayErrorMm": 13.103,
+          "nativeOrQualifiedPlacementErrorMm": 13.103,
+          "coldFirstFrameErrorMm": 44.897,
+          "firstFrameRapierGrounded": true,
+          "coldAfterFixedStepsErrorMm": 0.272,
+          "fixedSteps": 38
+        }
+      ]
+    },
+    {
+      "host": "bare-contact-on-F05c",
+      "packageBase": "928ce5750be753d9886bc13ffe125608511c950004550ea55b5514970ea1b080",
+      "exterior": "47f1c86bd5605bd794e6134624a39ff098246f1a4c58fb667ef2e914a176e75b",
+      "browser": "158.0.8127.0",
+      "rawReceiptSHA256": "66889abc69ee77bd4c3cbb961d06431ee3ebddb19dc554a5051d02799c9601a4",
+      "strictExisting50mmGate": "PASS scoped B only",
+      "counts": {
+        "positions": 8,
+        "sourcePoseOver50": 0,
+        "firstColdFrameOver50": 0,
+        "settledColdOver50": 0
+      },
+      "controlChecks": [
+        [
+          "unwitnessed elevated edge save stays on native path",
+          true
+        ],
+        [
+          "old segment remains native",
+          true
+        ],
+        [
+          "always outside the room at path stop",
+          true
+        ],
+        [
+          "unknown region",
+          true
+        ],
+        [
+          "wrong native layer",
+          true
+        ],
+        [
+          "room unchanged by trial at exterior point",
+          true
+        ]
+      ],
+      "samples": [
+        {
+          "label": "from path before edge",
+          "direction": "outside-in",
+          "steps": 3096,
+          "worldXYZ": [
+            322.328,
+            17.953,
+            106.422
+          ],
+          "localRelativeToDoor": [
+            0.001,
+            -0.192,
+            1.022
+          ],
+          "centerRayY": 17.94,
+          "actualColliderSupportMm": 12.102,
+          "centerRayErrorMm": 13.137,
+          "nativeOrQualifiedPlacementErrorMm": 13.137,
+          "coldFirstFrameErrorMm": 44.863,
+          "firstFrameRapierGrounded": true,
+          "coldAfterFixedStepsErrorMm": 0.253,
+          "fixedSteps": 38
+        },
+        {
+          "label": "nearest recorded HOLD",
+          "direction": "outside-in",
+          "steps": 3145,
+          "worldXYZ": [
+            322.549,
+            17.987,
+            106.403
+          ],
+          "localRelativeToDoor": [
+            0.006,
+            -0.158,
+            0.8
+          ],
+          "centerRayY": 17.932,
+          "actualColliderSupportMm": 12.006,
+          "centerRayErrorMm": 54.243,
+          "nativeOrQualifiedPlacementErrorMm": 14.435,
+          "coldFirstFrameErrorMm": 43.565,
+          "firstFrameRapierGrounded": true,
+          "coldAfterFixedStepsErrorMm": 2.438,
+          "fixedSteps": 38
+        },
+        {
+          "label": "outer lip neighboring hit",
+          "direction": "outside-in",
+          "steps": 3167,
+          "worldXYZ": [
+            322.579,
+            18.005,
+            106.383
+          ],
+          "localRelativeToDoor": [
+            -0.011,
+            -0.14,
+            0.767
+          ],
+          "centerRayY": 17.933,
+          "actualColliderSupportMm": 12.001,
+          "centerRayErrorMm": 72.52,
+          "nativeOrQualifiedPlacementErrorMm": 13.437,
+          "coldFirstFrameErrorMm": 44.563,
+          "firstFrameRapierGrounded": true,
+          "coldAfterFixedStepsErrorMm": 1.113,
+          "fixedSteps": 38
+        },
+        {
+          "label": "on level tread",
+          "direction": "outside-in",
+          "steps": 3198,
+          "worldXYZ": [
+            322.75,
+            18.037,
+            106.373
+          ],
+          "localRelativeToDoor": [
+            -0.003,
+            -0.108,
+            0.597
+          ],
+          "centerRayY": 18.025,
+          "actualColliderSupportMm": 12.0,
+          "centerRayErrorMm": 12.0,
+          "nativeOrQualifiedPlacementErrorMm": 12.0,
+          "coldFirstFrameErrorMm": 46.0,
+          "firstFrameRapierGrounded": true,
+          "coldAfterFixedStepsErrorMm": 0.092,
+          "fixedSteps": 38
+        },
+        {
+          "label": "from room onto tread",
+          "direction": "inside-out",
+          "steps": 3461,
+          "worldXYZ": [
+            322.765,
+            18.037,
+            106.373
+          ],
+          "localRelativeToDoor": [
+            -0.002,
+            -0.108,
+            0.582
+          ],
+          "centerRayY": 18.025,
+          "actualColliderSupportMm": 12.101,
+          "centerRayErrorMm": 12.101,
+          "nativeOrQualifiedPlacementErrorMm": 12.101,
+          "coldFirstFrameErrorMm": 45.899,
+          "firstFrameRapierGrounded": true,
+          "coldAfterFixedStepsErrorMm": 0,
+          "fixedSteps": 38
+        },
+        {
+          "label": "return through toe edge",
+          "direction": "inside-out",
+          "steps": 3594,
+          "worldXYZ": [
+            322.588,
+            18.008,
+            106.401
+          ],
+          "localRelativeToDoor": [
+            0.007,
+            -0.137,
+            0.761
+          ],
+          "centerRayY": 17.931,
+          "actualColliderSupportMm": 12.016,
+          "centerRayErrorMm": 77.326,
+          "nativeOrQualifiedPlacementErrorMm": 13.174,
+          "coldFirstFrameErrorMm": 44.826,
+          "firstFrameRapierGrounded": true,
+          "coldAfterFixedStepsErrorMm": 1.107,
+          "fixedSteps": 38
+        },
+        {
+          "label": "return through recorded rim",
+          "direction": "inside-out",
+          "steps": 3619,
+          "worldXYZ": [
+            322.551,
+            17.989,
+            106.388
+          ],
+          "localRelativeToDoor": [
+            -0.009,
+            -0.156,
+            0.796
+          ],
+          "centerRayY": 17.933,
+          "actualColliderSupportMm": 12.113,
+          "centerRayErrorMm": 55.639,
+          "nativeOrQualifiedPlacementErrorMm": 14.421,
+          "coldFirstFrameErrorMm": 43.579,
+          "firstFrameRapierGrounded": true,
+          "coldAfterFixedStepsErrorMm": 2.481,
+          "fixedSteps": 38
+        },
+        {
+          "label": "back onto natural path",
+          "direction": "inside-out",
+          "steps": 3654,
+          "worldXYZ": [
+            322.336,
+            17.953,
+            106.419
+          ],
+          "localRelativeToDoor": [
+            -0.001,
+            -0.192,
+            1.013
+          ],
+          "centerRayY": 17.94,
+          "actualColliderSupportMm": 12.068,
+          "centerRayErrorMm": 13.103,
+          "nativeOrQualifiedPlacementErrorMm": 13.103,
+          "coldFirstFrameErrorMm": 44.897,
+          "firstFrameRapierGrounded": true,
+          "coldAfterFixedStepsErrorMm": 0.272,
+          "fixedSteps": 38
+        }
+      ]
+    }
+  ]
+}

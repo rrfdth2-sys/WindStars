@@ -11,6 +11,7 @@ import {
 } from "../../src/cartography/active";
 import { reserveMeadow } from "../../src/nature";
 import { porchMask } from "./rustic-clearance";
+import { surveyedOuterTread } from "./rustic-step";
 import { height } from "../../src/land";
 import { mountDwelling, dwellings } from "./rustic-probe";
 import seats from "./rustic-seats.json";
@@ -72,11 +73,13 @@ export async function mountRusticLots(
   await verifyGround(subset, exteriorDistricts);
   const mounted: Unit[] = [];
   const masks: { id: string; handle: Patch }[] = [];
+  let supportedRestore: ReturnType<typeof surveyedOuterTread>;
   let releaseArm: (()=>void)|undefined;
   const old = {
     tick: world.tick,
     inside: world.inside,
     interact: world.interact,
+    restore: world.restore,
   };
   try {
     for (const row of dwellings) {
@@ -149,6 +152,12 @@ export async function mountRusticLots(
         handle: reserveMeadow(scene, porchMask(unit, phys.capsule.radius())),
       });
     }
+    if (new URLSearchParams(location.search).get("rusticStep") === "1") {
+      const loft = mounted.find(u => u.plot.id === "cw-loft");
+      check(loft, "screened loft step is absent");
+      supportedRestore = surveyedOuterTread(world, phys, loft.probe);
+      check(supportedRestore, "loft step collider is not the surveyed one");
+    }
     if(arm && new URLSearchParams(location.search).get("rusticView")==="1"){
       releaseArm=guardDoorViews(arm,mounted.map(u=>u.probe),phys.capsule.radius());
     }
@@ -175,6 +184,12 @@ export async function mountRusticLots(
     }
     return undefined;
   };
+  if (supportedRestore) {
+    const fit = supportedRestore;
+    world.restore = function (location) {
+      return fit(location, old.restore.call(this, location));
+    };
+  }
   live.set(world, mounted);
   const release = () => {
     if (live.get(world) !== mounted) return; // a retired slot cannot release its successor
