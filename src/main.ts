@@ -80,9 +80,10 @@ async function fail(err: unknown) {
 }
 async function boot() {
   const volumeModule = import.meta.env.DEV && volumeWorldLab
-    ? await import("../studio/forge/volume-world-lab") : undefined;
+    ? await (await import("../studio/forge/volume-world-lab")).prepareVolumeWorldLab(sessionStorage)
+    : undefined;
   const book = new SaveBook(volumeModule
-    ? volumeModule.volumeLabStorage(sessionStorage) : preview ? sessionStorage : localStorage),
+    ? volumeModule.storage : preview ? sessionStorage : localStorage),
     prefs = book.data.prefs;
   const loadingPacks = packs.start(preview);
   if (trialSettings && !book.data.position) {
@@ -155,7 +156,7 @@ async function boot() {
     toast,
     save,
   );
-  volumeModule?.installVolumeWorldLab(scene, phys, world);
+  volumeModule?.install(scene, phys, world);
   const wayfinding = new CaveGuide(scene, world, phys);
   const court = starCourt(scene, phys);
   const gateId = "windstars.base.moon.open";
