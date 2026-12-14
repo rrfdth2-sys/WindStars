@@ -1,3 +1,4 @@
+import {drawGroundTraces} from "./cartography/ground-trace";
 import { wayEdges, wayMarks, wayNodes, waySlice, type WayGoal, type WayPlan } from "./cartography/wayfinding";
 import { districts } from "./cartography/active";
 import { isBridge, edges } from "./cartography/paths";
@@ -221,6 +222,7 @@ function backdrop(c: CanvasRenderingContext2D, l: Layer, w: WorldCore) {
         c.fillRect(-width/2,-depth/2,width,depth);
         c.restore();
       }
+    if(import.meta.env.DEV && patch) drawGroundTraces(c,w,area);
     if(patch) c.restore();
   }
   // Always show the complete alignment of a route touching this layer.

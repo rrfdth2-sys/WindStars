@@ -455,3 +455,16 @@ cold restore 0.0382 mm; 5,881-tick B24 meadow → trail → far abutment →
 loop → meadow without warp. No change to B24, admissions or save contract.
 Separate plot screen only, no houses in this trial. Old Jade approach,
 spring/shoreline art and village release remain HOLD. Android/W11 NOT RUN.
+
+### V01-F 04a — live footprint contract and river failure (DEV only)
+F03 e829e2b with the same [District] 47f1c86b…, no new buildings yet.
+After the F03 setup run node tests/v01-f-ground-trace.mjs (Three and
+Rapier geometry probe, not game acceptance), node tests/v01-f-riparian.mjs
+--before (pre-mask Chromium game, 510 keyboard steps to bridge). Receipts:
+checks/v01-f/lots/. Both maps use a common DEV-only static plinth + step
+projection guarded by render attachment, stable instance ID and 8-corner
+Rapier agreement (2mm, 17 rejection/teardown cases). Real buildings NOT RUN.
+One observed window of 9 loaded grass tiles: 14974 grass blade or stem
+bases inside S4; 7872 in submitted ranges, not a count of visible pixels or
+plants. HOLD; next reuse G6a to mask only terrestrial scatter in wet zones,
+then combine the reviewed B/G candidates. B24 untouched, no save or APK.
