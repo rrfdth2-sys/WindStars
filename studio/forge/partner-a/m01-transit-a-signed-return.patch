@@ -1,0 +1,202 @@
+--- a/prototype/sim.ts
++++ b/prototype/sim.ts
+@@ -23,7 +23,19 @@
+   schema: 'windstars.m01.command.v2'; authorityRemainingM: number;
+   physicalStepCeilingM: number; emergencyStopReserveM: number;
+ };
+-export function createSim(cfg: TransportConfigFile, opt?: { physicalEdgeId: string; envelope?: CertifiedEnvelope }) {
++type Detents={gearPosition:number;turnoutPosition:number;gearDetent:boolean;turnoutDetent:boolean};
++type ReturnPhase='outbound'|'transition'|'returning'|'returned';
++type ReturnWitness={
++  tick:number;s:number;velocityMps:number;horizontalSpeedMps:number;angularSpeedRadS:number;
++  supported:boolean;actual:Detents;detentSource:'measured-native-commissioning';request?:'return-to-start';
++  handshake?:null|{observedTick:number;direction:Dir;turnout:'main';s:number;velocityMps:number;settledTicks:number;detentTicks:number;actual:Detents};
++};
++type RoundTripCommand=Omit<EnclosedCommand,'schema'>&{
++  schema:'windstars.m01.command.v3';direction:Dir;turnout:'main';phase:ReturnPhase;settledTicks:number;
++};
++export function createSim(cfg: TransportConfigFile, opt?: {
++  physicalEdgeId: string; envelope?: CertifiedEnvelope; roundTrip?: {returnHardEndS:number};
++}) {
+   const net = cfg.network, spec = cfg.carts[0], prog = cfg.programs[0];
+   const edges = new Map(net.edges.map(e => [e.id, e]));
+   const len = (e: TrackEdge) => e.points.slice(1).reduce((t, p, i) => t + dist(e.points[i], p), 0);
+@@ -234,34 +246,49 @@
+   let physicalFault = false;
+   let previousPhysical: PhysicalFeedback | undefined;
+   let priorGrant: number | undefined;
+-  function physicalFeedback(input: unknown): PhysicalCommand | EnclosedCommand {
++  let phase:ReturnPhase='outbound', roundDwell=0;
++  const v3=opt?.roundTrip;
++  function physicalFeedback(input: unknown, proof?: ReturnWitness): PhysicalCommand | EnclosedCommand | RoundTripCommand {
+     const brake = (value: number) => Number.isFinite(value) && value > 0 ? value : 0;
+     const envelope = opt?.envelope;
+-    const stop = (stopReason: string): PhysicalCommand | EnclosedCommand => {
++    const direction = ():Dir => phase==='outbound'?1:-1;
++    const wrap = (cmd:EnclosedCommand):EnclosedCommand|RoundTripCommand => v3 ? {
++      ...cmd,schema:'windstars.m01.command.v3',direction:direction(),turnout:'main',phase,settledTicks:roundDwell,
++    } : cmd;
++    const stop = (stopReason: string): PhysicalCommand | EnclosedCommand | RoundTripCommand => {
+       const cmd = { ackTick: feedbackTick, stopReason, targetSpeedMps: 0,
+         brakeMps2: brake(spec.emergencyBrake), moveGrantM: 0, turnoutLock:'hold' as const };
+-      return envelope ? { ...cmd, schema:'windstars.m01.command.v2', authorityRemainingM:0,
+-        physicalStepCeilingM:0, emergencyStopReserveM:0 } : { ...cmd, schema:'windstars.m01.command.v1' };
++      return envelope ? wrap({ ...cmd, schema:'windstars.m01.command.v2', authorityRemainingM:0,
++        physicalStepCeilingM:0, emergencyStopReserveM:0 }) : { ...cmd, schema:'windstars.m01.command.v1' };
+     };
+     if (!opt || opt.physicalEdgeId !== start.edgeId ||
+         ![spec.maxSpeed, spec.serviceBrake, spec.emergencyBrake].every(x => brake(x) > 0))
+       return stop('not-armed');
+     if (physicalFault) return stop('fault-latched');
+     if (!input || typeof input !== 'object' || Array.isArray(input) ||
+-        Object.keys(input).sort().join(',') !== 'dir,edgeId,fault,s,schema,speed,stopped,tick')
++        Object.keys(input).sort().join(',') !== 'dir,edgeId,fault,s,schema,speed,stopped,tick'){
++      if(v3)physicalFault=true;
+       return stop('invalid-feedback');
++    }
+     const f = input as PhysicalFeedback, edge = edges.get(opt.physicalEdgeId);
+     if (!edge || f.schema !== 'windstars.m01.feedback.v1' || f.edgeId !== edge.id ||
+         (f.dir !== 1 && f.dir !== -1) || (edge.traffic === 'forward' && f.dir < 0) ||
+         !Number.isSafeInteger(f.tick) || f.tick < 0 || !Number.isFinite(f.s) || f.s < 0 || f.s > L(edge.id) ||
+         !Number.isFinite(f.speed) || f.speed < 0 || f.speed > 4 * spec.maxSpeed ||
+         typeof f.stopped !== 'boolean' || f.stopped !== (f.speed <= .001) ||
+-        ![null, 'obstruction', 'derail', 'emergency'].includes(f.fault)) return stop('invalid-feedback');
+-    if (feedbackTick !== null && f.tick <= feedbackTick) return stop('stale-feedback');
++        ![null, 'obstruction', 'derail', 'emergency'].includes(f.fault)){
++      if(v3)physicalFault=true;
++      return stop('invalid-feedback');
++    }
++    if (feedbackTick !== null && f.tick <= feedbackTick) {
++      if(v3)physicalFault=true;
++      return stop('stale-feedback');
++    }
+     if (feedbackTick !== null && f.tick !== feedbackTick + 1) {
+       physicalFault = true; return stop('missed-fixed-tick');
+     }
+-    if (previousPhysical && (f.dir !== previousPhysical.dir ||
++    if (previousPhysical && ((phase==='transition'&&Math.abs(f.s-previousPhysical.s)>1e-6) ||
++        f.dir !== previousPhysical.dir ||
+         (f.s - previousPhysical.s) * f.dir < -.002 ||
+         Math.abs(f.s - previousPhysical.s) > Math.max(f.speed, previousPhysical.speed) * H + .015)) {
+       physicalFault = true; return stop('incoherent-motion');
+@@ -272,10 +299,73 @@
+     }
+     feedbackTick = f.tick;
+     if (f.fault !== null) { physicalFault = true; return stop('physical-' + f.fault); }
++    if(v3&&(!envelope||edge.id!=='m01p-flat-proxy'||net.edges.length!==1||
++        net.switches.length!==0||net.lifts.length!==0||edge.points.length!==2||
++        !edge.points.every((p,i)=>p.x===(i===0?-32:-4)&&p.y===142.18&&p.z===31)||
++        envelope.hardEndS!==7.55||
++        Object.keys(envelope).sort().join(',')!=='hardEndS,maxPositiveAccel,minEmergencyDecel,minServiceDecel,stopReserveM'||
++        !Object.values(envelope).every(x=>typeof x==='number'&&Number.isFinite(x)&&x>0)||
++        envelope.minServiceDecel>spec.serviceBrake||envelope.minEmergencyDecel>spec.emergencyBrake||
++        envelope.minServiceDecel>envelope.minEmergencyDecel||
++        !net.stations.some(s=>s.id===prog.legs[0]?.to&&s.edgeId===edge.id&&s.s===7.5))){
++      physicalFault=true;return stop('uncertified-envelope');
++    }
++    if (v3) {
++      const verified = (a:Detents|undefined,d:Dir) => !!a && a.gearDetent===true && a.turnoutDetent===true &&
++        Number.isFinite(a.gearPosition)&&Number.isFinite(a.turnoutPosition)&&
++        Math.abs(a.gearPosition-d)<=.002&&Math.abs(a.turnoutPosition)<=.002;
++      const knownActual = (a:Detents|undefined) => !!a &&
++        Number.isFinite(a.gearPosition)&&Math.abs(a.gearPosition)<=1&&
++        Number.isFinite(a.turnoutPosition)&&a.turnoutPosition>=0&&a.turnoutPosition<=1&&
++        typeof a.gearDetent==='boolean'&&typeof a.turnoutDetent==='boolean';
++      const readyStart=previousPhysical!==undefined|| (Math.abs(f.s-2.55)<=.05 && f.speed<=.001);
++      if(!envelope||v3.returnHardEndS!==2.5||start.s!==2.55||prog.legs.length!==2||
++         prog.legs[1].to!==start.id||edge.traffic!=='both'||!spec.doubleEnded||
++         !(spec.maxReverseSpeed>0&&spec.maxReverseSpeed<=spec.maxSpeed)||!readyStart||f.dir!==direction()||
++         !proof||proof.detentSource!=='measured-native-commissioning'||proof.tick!==f.tick||
++         Math.abs(proof.s-f.s)>1e-6||proof.supported!==true||
++         ![proof.s,proof.velocityMps,proof.horizontalSpeedMps,proof.angularSpeedRadS].every(Number.isFinite)||
++         proof.horizontalSpeedMps < 0 || proof.angularSpeedRadS < 0 ||
++         proof.horizontalSpeedMps+1e-6<Math.abs(proof.velocityMps)||
++         Math.abs(Math.abs(proof.velocityMps)-f.speed)>1e-6||proof.velocityMps*f.dir<-.001||
++         (proof.request!==undefined&&proof.request!=='return-to-start')||!knownActual(proof.actual)) {
++        physicalFault=true;return stop('invalid-roundtrip-witness');
++      }
++      const atRest = f.speed<=.001&&proof.horizontalSpeedMps<=.001&&proof.angularSpeedRadS<=.001;
++      const parked = atRest&&Math.abs(f.s-(phase==='outbound'?7.5:2.55))<=.05;
++      roundDwell=parked?Math.min(12,roundDwell+1):0;
++      if(phase==='transition'){
++        if(!atRest||Math.abs(f.s-7.5)>.05||!verified(proof.actual,-1)){
++          physicalFault=true;return stop('reverse-detent-or-motion-lost');
++        }
++        phase='returning';roundDwell=0;
++      }
++      if(phase==='outbound'&&parked){
++        const h=proof.handshake;
++        if(proof.request==='return-to-start'&&roundDwell>=12&&h&&h.observedTick===f.tick-1&&
++           h.direction===-1&&h.turnout==='main'&&Number.isFinite(h.s)&&Math.abs(h.s-f.s)<=.00005&&
++           Math.abs(h.s-7.5)<=.05&&Number.isFinite(h.velocityMps)&&Math.abs(h.velocityMps)<=.001&&
++           Number.isSafeInteger(h.settledTicks)&&h.settledTicks>=12&&Number.isSafeInteger(h.detentTicks)&&h.detentTicks>=3&&
++           verified(h.actual,-1)&&verified(proof.actual,-1)){
++          // Old signed grant is revoked before exposing new direction. Require a
++          // separate still tick with actual detents before any returning movement.
++          phase='transition';roundDwell=0;priorGrant=0;
++          previousPhysical={...f,dir:-1};
++          Object.assign(cart,{edgeId:f.edgeId,s:f.s,facing:f.dir,v:f.speed});
++          return wrap({schema:'windstars.m01.command.v2',ackTick:feedbackTick,
++            stopReason:'terminal-braking',targetSpeedMps:0,brakeMps2:spec.serviceBrake,moveGrantM:0,
++            turnoutLock:'hold',authorityRemainingM:f.s-v3.returnHardEndS,physicalStepCeilingM:0,emergencyStopReserveM:0});
++        }
++      } else if(!verified(proof.actual,direction())){
++        physicalFault=true;return stop('direction-detent-lost');
++      }
++      if(phase==='returning'&&parked&&roundDwell===12) phase='returned';
++    }
+     if (envelope) {
+-      const goal = net.stations.find(s=>s.id===prog.legs[0]?.to);
+-      if (edge.id!=='m01p-flat-proxy' || f.dir!==1 || net.edges.length!==1 ||
+-          !goal || goal.edgeId!==edge.id || goal.s!==7.5 || liftOfDeck(edge.id) ||
++      const selected=phase==='outbound'?0:1;
++      const goal = net.stations.find(s=>s.id===prog.legs[selected]?.to);
++      if (edge.id!=='m01p-flat-proxy' || f.dir!==direction() || net.edges.length!==1 ||
++          !goal || goal.edgeId!==edge.id || goal.s!==(selected===0?7.5:2.55) || liftOfDeck(edge.id) ||
+           edge.points.length!==2 ||
+           !edge.points.every((p,i)=>p.x===(i===0?-32:-4)&&p.y===142.18&&p.z===31) ||
+           Object.keys(envelope).sort().join(',')!=='hardEndS,maxPositiveAccel,minEmergencyDecel,minServiceDecel,stopReserveM' ||
+@@ -286,7 +376,8 @@
+         return stop('uncertified-envelope');
+       previousPhysical={...f};
+       Object.assign(cart,{edgeId:f.edgeId,s:f.s,facing:f.dir,v:f.speed});
+-      const authorityRemainingM=envelope.hardEndS-f.s;
++      const hardEnd=selected===0?envelope.hardEndS:v3!.returnHardEndS;
++      const authorityRemainingM=(hardEnd-f.s)*f.dir;
+       if (authorityRemainingM<0) { physicalFault=true;return stop('physical-hard-end-overrun'); }
+       // Semi-implicit conservative bound: a whole step at the largest possible
+       // forward end-speed. No promise that the chassis instantaneously meets its servo target.
+@@ -295,25 +386,26 @@
+       // Allow one latency tick then a pessimistic constant net emergency decel.
+       const emergencyStopReserveM=physicalStepCeilingM+futureSpeed**2/(2*envelope.minEmergencyDecel)+envelope.stopReserveM;
+       const serviceReserveM=physicalStepCeilingM+futureSpeed**2/(2*envelope.minServiceDecel)+envelope.stopReserveM;
+-      const remainingToMarker=Math.max(0,goal.s-f.s);
++      const remainingToMarker=Math.max(0,(goal.s-f.s)*f.dir);
+       let stopReason:string|null=null, brakeMps2=0, targetSpeedMps=0;
+       if (physicalStepCeilingM>authorityRemainingM || (f.speed>.001 && emergencyStopReserveM>authorityRemainingM)) {
+         stopReason='insufficient-stopping-authority';brakeMps2=spec.emergencyBrake;physicalFault=true;
+-      } else if (remainingToMarker<=SNAP || f.s>=goal.s) {
++      } else if (remainingToMarker<=SNAP || phase==='returned') {
+         stopReason='terminal-braking';brakeMps2=spec.serviceBrake;
+       } else if (f.speed>.001 && serviceReserveM>=remainingToMarker) {
+         stopReason='early-braking';brakeMps2=spec.serviceBrake;
+       } else {
+-        const direct=plan(edge.id,f.dir,false,prog.legs[0],f.s);
++        const direct=plan(edge.id,f.dir,false,prog.legs[selected],f.s);
+         if(!direct||direct.length!==1)return stop('unmapped-transport');
+-        route=direct;step=0;
++        route=direct;step=0;legIndex=selected;
+         targetSpeedMps=targetSpeed(authority(),f.speed);
++        if(selected===1) targetSpeedMps=Math.min(targetSpeedMps,spec.maxReverseSpeed);
+         if (f.speed>targetSpeedMps) brakeMps2=spec.serviceBrake;
+       }
+-      const moveGrantM=Math.min(authorityRemainingM,physicalStepCeilingM);
++      const moveGrantM=phase==='returned'?0:Math.min(authorityRemainingM,physicalStepCeilingM);
+       priorGrant=moveGrantM;
+-      return {schema:'windstars.m01.command.v2',ackTick:feedbackTick,stopReason,targetSpeedMps,brakeMps2,
+-        moveGrantM,turnoutLock:'hold',authorityRemainingM,physicalStepCeilingM,emergencyStopReserveM};
++      return wrap({schema:'windstars.m01.command.v2',ackTick:feedbackTick,stopReason,targetSpeedMps,brakeMps2,
++        moveGrantM,turnoutLock:'hold',authorityRemainingM,physicalStepCeilingM,emergencyStopReserveM});
+     }
+     const direct = plan(edge.id, f.dir, false, prog.legs[0], f.s);
+     if (!direct || direct.length !== 1 || liftOfDeck(edge.id)) return stop('unmapped-transport');
