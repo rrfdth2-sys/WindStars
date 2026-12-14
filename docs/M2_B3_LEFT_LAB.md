@@ -307,3 +307,23 @@ and nine invalid cases, not physical transit.
   was **NOT RUN** in Chromium and was not adopted. No hidden steel, bearing
   masks, route steering or teleportation. **HOLD** until guard transitions,
   impulse diagnostics and the live movement interface are validated.
+
+## Revision 5 guard entry — retained failure, not an acceptance
+
+Run the original Python builder with a private, new target and append
+`--guard-leads`. It preserves the 0.600 m check rail and extends both ends
+by 0.240 m using a quadratic run-in. Its 0.024 m outward relief comes from
+the B2 side play, .500 − .454 − .022. The actual GLB with the single guard
+is still private. `checks/m2/b3-guard-geometry.json` records 22 matched faces,
+0.098 m working and 0.122 m lead openings and four rejected vertex/section
+corruptions. Corner fits are not assertions of swept dynamic clearance.
+
+Run the host command with mode `guard-shunt` on the new left-col.glb.
+The four new hardware-loss negatives (either end of the guide, wing,
+closure) require an actual removed solid, broken hardware identity, lost
+lock and emergency rejection. The original deck and approach sleepers
+are now also measured as non-steel contacts. The real game reached the
+stationary throw suite but failed at **zero-based lap 3** before a rolling
+run. The standalone non-rendered stroke diagnostic did not reproduce it.
+Do not use that diagnostic as a pass, change the tolerances or replace
+one physical gate with another. See `checks/m2/b3-guard-preflight-07.json`.

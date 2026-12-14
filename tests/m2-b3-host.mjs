@@ -7,9 +7,16 @@ import {withBrowser,manual,ready} from "./browser.mjs";
 
 const hash=b=>createHash("sha256").update(b).digest("hex");
 const [file,out,mode='comparison']=process.argv.slice(2);
-assert(['comparison','sequence','shunt','critical'].includes(mode));
+assert(['comparison','sequence','shunt','critical','guard-shunt','guard-critical'].includes(mode));
 const col=readFileSync(file);
-const proof=JSON.parse(readFileSync("checks/m2/b3-private-geometry.json"));
+const guided=mode.startsWith("guard-");
+const proof=JSON.parse(readFileSync(guided?"checks/m2/b3-guard-geometry.json":"checks/m2/b3-private-geometry.json"));
+if(guided){
+ assert.equal(proof.branchGuide.facesChecked,22);
+ assert.equal(proof.branchGuide.workingSectionM,.60);
+ assert(proof.branchGuide.minRadialOpeningM>=.098-2e-6);
+ assert(proof.branchGuide.runInOpeningsM.every(v=>Math.abs(v-.122)<2e-6));
+}
 assert.equal(hash(col),proof.sha256,"unreviewed COL");
 assert.equal(proof.mechanicalNodes,6);assert.equal(proof.sensorIds,9);
 mkdirSync(out,{recursive:true});
@@ -38,16 +45,16 @@ await withBrowser(async(page,context,url,browser)=>{
    const rolling=(sequence?runAlternating:runBench)(deps,models,scene,render,mode==="shunt",mode==="critical");
    r.throughDrive="HOLD";r.rolling=rolling;
    return {hostUnchanged:initial===before(),three:T.REVISION,rapier:R.version(),...r};
- },mode);
+ },guided?mode.slice(6):mode);
  assert(record.hostUnchanged);
- record.chromium=browser.version();
+ record.chromium=browser.version();record.fixtureId=proof.asset;record.scenario=mode;
  const rows=record.rolling.trials.map(t=>{const data=t.rows;delete t.rows;
       return {route:t.route,filletM:t.filletM,targetMps:t.targetMps,data};});
  const trace=JSON.stringify(rows)+"\n";
- writeFileSync(join(out,"m2-b3-private-traces-v8.json"),trace);
+ writeFileSync(join(out,"m2-b3-private-traces-v9.json"),trace);
  record.rolling.privateTraceSha256=hash(trace);
  record.privateCollisionSha256=hash(col);
- const img=join(out,"left-b3-rolling-v8.png");
+ const img=join(out,"left-b3-rolling-v9.png");
  await page.screenshot({path:img,timeout:90000});
  record.imageSha256=hash(readFileSync(img));
  record.sourceSha256=Object.fromEntries(["m2-b3-safety.mjs","m2-b3-roll.mjs","m2-b3-assembly.mjs","m2-b3-host.mjs",

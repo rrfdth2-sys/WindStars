@@ -62,7 +62,13 @@ function prime(a,g){
  }
 }
 
-const mutations=["missing_nose","missing_dog","pin_removed","missing_catch","unlocked","jam","frog_jam","not_seated",
+const missingParts={
+    guard_near:["guard_branch",0],
+    guard_far:["guard_branch",-1],
+    wing:["wing_branch_in",0],
+    closure:["closure_branch",-1]
+};
+const mutations=[...Object.keys(missingParts),"missing_nose","missing_dog","pin_removed","missing_catch","unlocked","jam","frog_jam","not_seated",
      "occupied_entry","occupied_main","occupied_diverging","occupied_middle",
      "occupied_during_throw","wrong_route"];
 function negative(host,models,scene,kind,deepSolve=false){
@@ -80,7 +86,13 @@ function negative(host,models,scene,kind,deepSolve=false){
        });
      }
    };
-   if(kind==="missing_catch"){
+   if(Object.hasOwn(missingParts,kind)){
+     const [name,index]=missingParts[kind];
+     tr.withdraw(name,index);wind(2);
+     const seen=tr.sensors();
+     check(!tr.sameSet()&&!seen.locked&&seen.missing.includes(name)&&
+           tr.state().trip==="MISSING_SOLID"&&!tr.request("branch"),"fixed loss not detected");
+   }else if(kind==="missing_catch"){
      tr.removeCatch("nose");wind(2);
      check(tr.state().trip==="MISSING_CATCH"&&!tr.sensors().locked,"missing latch rearmed");
    }else if(kind==="missing_nose"||kind==="pin_removed"||kind==="missing_dog"){
@@ -116,7 +128,7 @@ function negative(host,models,scene,kind,deepSolve=false){
    const sensor=tr.sensors(),next=grant(tr,14,kind==="wrong_route"?"branch":"main");
    const o=g.step(tr.m2Input(14,sensor,a.sample(),next));
    check(!o.permit&&o.motorDirection===0&&o.handshake===null&&o.brake!=="none","unsafe grant "+kind);
-   if(["missing_nose","missing_dog","pin_removed","missing_catch","jam","frog_jam","wrong_route"].includes(kind)||kind.startsWith("occupied_"))
+   if(Object.hasOwn(missingParts,kind)||["missing_nose","missing_dog","pin_removed","missing_catch","jam","frog_jam","wrong_route"].includes(kind)||kind.startsWith("occupied_"))
      check(o.brake==="emergency","expected emergency: "+kind);
    check(Math.abs(a.sample().s-at)<.001,"negative moved the stationary cart");
    return {kind,permit:o.permit,handshake:o.handshake,brake:o.brake,reason:o.m2Reason,

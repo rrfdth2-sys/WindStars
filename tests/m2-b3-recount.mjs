@@ -11,6 +11,15 @@ for(const [fn,expected] of Object.entries(r.sourceSha256))assert.equal(hash(fs.r
 assert(r.hostUnchanged&&r.rolling.authority==="HOLD"&&r.rolling.physicsGate==="HOLD");
 assert.equal(r.rolling.trials.length,rows.length);
 assert(r.negatives.length>=14&&r.negatives.every(v=>!v.permit&&!v.handshake&&v.brake==="emergency"));
+if(r.scenario?.startsWith("guard-")){
+  const reference=JSON.parse(fs.readFileSync("checks/m2/b3-guard-geometry.json"));
+  assert.equal(r.privateCollisionSha256,reference.sha256);
+  assert.equal(r.fixtureId,reference.asset);
+  for(const [id,role] of Object.entries({guard_near:"guard_branch",guard_far:"guard_branch",wing:"wing_branch_in",closure:"closure_branch"})){
+    const n=r.negatives.find(v=>v.kind===id);
+    assert(n.trip==="MISSING_SOLID"&&n.observed.locked===null&&n.observed.missing.includes(role));
+  }
+}
 assert(r.stroke.samePhysicalBodies&&r.stroke.cycles.length>=6);
 for(const c of r.stroke.cycles){
   assert.equal(c.final.locked,c.target);

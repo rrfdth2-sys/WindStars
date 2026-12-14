@@ -141,7 +141,8 @@ export function oneAssembly({R,T,w,group,models,origin,show,options}){
  for(let j=.25;j<span;j+=.50)outlet("branch_tie_"+j,0,j,-.09,[.16,.06,1.58],"sleeper");
  const movers=[...parts.values()].filter(n=>n.motion);
  check(movers.length===6&&Object.values(label).every(k=>grade(k)?.joint),"NO_MECHANISM");
- const ref=movers.map(n=>[n.id,n.body.handle,n.cols.map(c=>c.handle),n.joint.handle]);
+ const original=[...parts.values()];
+ const ref=original.map(n=>[n.id,n.body.handle,n.cols.map(c=>c.handle),n.joint?.handle]);
  const intact=n=>!!n&&n.body.isValid()&&n.body.isEnabled()&&
    (!n.motion||n.joint.isValid())&&n.cols.length>0&&n.cols.every(c=>c.isValid()&&c.isEnabled()&&!c.isSensor());
  const sync=()=>{
@@ -320,7 +321,7 @@ export function oneAssembly({R,T,w,group,models,origin,show,options}){
     w.removeImpulseJoint(j,true);
  }
  function withdraw(id,index=0){
-    const n=one(id);check(intact(n),"BAD_WITHDRAWAL");
+    const n=one(id)??grade(id);check(intact(n)&&n.cols.at(index),"BAD_WITHDRAWAL");
     w.removeCollider(n.cols.at(index),true);
     n.mesh.visible=false;
  }
@@ -333,7 +334,8 @@ export function oneAssembly({R,T,w,group,models,origin,show,options}){
    }
    return c;
  }
- const sameSet=()=>movers.every((n,i)=>intact(n)&&n.body.handle===ref[i][1]&&n.joint.handle===ref[i][3]&&
+ const sameSet=()=>parts.size===original.length&&original.every((n,i)=>intact(n)&&parts.get(ref[i][0])===n&&
+    n.body.handle===ref[i][1]&&n.joint?.handle===ref[i][3]&&n.cols.length===ref[i][2].length&&
     n.cols.every((c,j)=>c.handle===ref[i][2][j]));
  return {steel,extras,info,parts,sync,sensors,drive,m2Input,request,withdraw,removeCatch,blocker,sameSet,
   state:()=>({phase,goal,elapsed,trip}),ids};

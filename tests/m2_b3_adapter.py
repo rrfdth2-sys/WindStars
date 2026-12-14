@@ -1,6 +1,6 @@
 """Isolated M2 host adapter. No generated geometry or vendor code checked in.
 
-python3 -B tests/m2_b3_adapter.py PRIVATE_B2_EXPORT PRIVATE_B3_ZIP PRIVATE_OUTPUT
+python3 -B tests/m2_b3_adapter.py PRIVATE_B2_EXPORT PRIVATE_B3_ZIP PRIVATE_OUTPUT [--guard-leads]
 """
 import dataclasses
 import json
@@ -67,6 +67,82 @@ def shifted(e, dx, dz):
     return tuple((x+dx,z+dz) for x,z in e)
 
 
+# The original, centred 600 mm check section stays unchanged. The two
+# run-in ends are additional visible portions of the SAME guard, not rails.
+# 24 mm is the B2 nominal side play (.500-.454-.022). Spread over 240 mm
+# as a quadratic relief to approach the working face with a flat tangent.
+GUIDE_RELIEF = G-.03-.454-.022
+GUIDE_RUN = .24
+
+
+def guard_faces(rg):
+    centre = np.linspace(rg*BETA-.30, rg*BETA+.30, 6)
+    extra = np.linspace(GUIDE_RUN/3, GUIDE_RUN, 3)
+    for s in [*(centre[0]-extra[::-1]),*centre,*(centre[-1]+extra)]:
+        x,z,yaw = point_on_branch(rg, s)
+        t = max(0., abs(s-rg*BETA)-.30)/GUIDE_RUN
+        relief = GUIDE_RELIEF*t*t
+        yield edge(x+relief*cos(yaw), z-relief*sin(yaw), yaw, width=.024)
+
+
+def verify_guard(points):
+    """Read the actual reloaded prisms, independent of guard_faces and edge."""
+    require(points.shape==(11*24,3), "missing or extra guard spans")
+    rg=R-.390
+    offsets=[-.54,-.46,-.38,-.30,-.18,-.06,.06,.18,.30,.38,.46,.54]
+    observed=[]
+    for j,d in enumerate(offsets):
+        theta=min(BETA+d/rg, ANGLE)
+        tangent=max(0.,d-rg*(ANGLE-BETA))
+        c,s=cos(theta),sin(theta)
+        x,z=-R+rg*c-tangent*s, D+rg*s+tangent*c
+        # Each join must be witnessed by BOTH adjacent faces in the file.
+        a=max(0,j-1)
+        b=min(j+1,len(offsets)-1)
+        for i in range(a,b):
+            span=np.unique(points[24*i:24*(i+1)],axis=0)
+            require(len(span)==8,"invalid guard solid")
+            proj=np.column_stack([(span[:,0]-x)*c+(span[:,2]-z)*s,
+                                  span[:,1],(span[:,2]-z)*c-(span[:,0]-x)*s])
+            face=proj[np.abs(proj[:,2])<2e-6]
+            require(len(face)==4,"guard seam gap")
+            offsets_r=[]
+            for y in (.12,.16):
+                vals=sorted(face[np.abs(face[:,1]-y)<2e-6,0])
+                require(len(vals)==2,"guard height")
+                close(vals[1]-vals[0],.024,"guard section")
+                offsets_r.extend(vals)
+            relief=sum(offsets_r)/4
+            close(relief,.024*(max(0.,abs(d)-.3)/.24)**2,"guard flare mismatch")
+            observed.append(.110+min(offsets_r))
+    require(min(observed)>=.098-2e-6,"narrow guard mouth")
+    return dict(facesChecked=len(observed),minRadialOpeningM=min(observed),
+                runInOpeningsM=[observed[0],observed[-1]],workingSectionM=.60,
+                scope="section corners only; actual rolling and sweep must be tested")
+
+
+def guard_negatives(points):
+    variants={"missing":points[24:], "gap":points.copy(), "width":points.copy(), "height":points.copy()}
+    variants["gap"][:24,2]+=.002
+    # Change the actual section normal, retaining its longitudinal seat.
+    theta=BETA-.54/(R-.390)
+    c,s=cos(theta),sin(theta)
+    dx,dz=points[:24,0]+R,points[:24,2]-D
+    altered=(np.abs(dz*c-dx*s)<2e-6) & (dx*c+dz*s>R-.390+.024)
+    require(sum(altered)==6,"width mutation not targeted")
+    variants["width"][:24][altered]+=np.array([.001*c,0.,.001*s])
+    variants["height"][48:72,1]+=.002
+    reasons={}
+    for k,v in variants.items():
+        try:
+            verify_guard(v)
+        except ValueError as exc:
+            reasons[k]=str(exc)
+        else:
+            raise ValueError("false positive guard: "+k)
+    return reasons
+
+
 def load_vendor(archive, tmp):
     # Exact archive hash was checked by audit. No entrypoint, templates, tests
     # or side-loaded binaries executed; select only the generator and its schemas.
@@ -78,7 +154,7 @@ def load_vendor(archive, tmp):
     sys.path.insert(0, str(Path(tmp)/ROOT.rstrip("/")))
 
 
-def build(proof, target):
+def build(proof, target, leads=False):
     from windstars_rail import turnout_builder as tb
     from windstars_rail.params import RailSpecConfig, TurnoutParams
     from windstars_rail.mesh_ops import MeshCollector, add_box
@@ -96,6 +172,8 @@ def build(proof, target):
     sig = dict(schema="m2.b3.lab.v1", fittingRevision=4, hand="left", ports=proof['ports'],
                spec=dataclasses.asdict(spec), seed=101, tip=TIP, heel=HEEL, bar=BAR_Z,
                throw=THROW, halfNose=HALF_NOSE, cut=CUT, radius=R, supplier=proof["b3"])
+    if leads:
+        sig.update(fittingRevision=5,guideRunM=GUIDE_RUN,guideReliefM=GUIDE_RELIEF)
     asset_id = "m2.left.lab."+digest(json.dumps(sig,sort_keys=True).encode())[:16]
     params = TurnoutParams("left","STRAIGHT",TRACK["mainLength"],R,"swing_nose_movable",
                            PITCH,.25,101,spec,asset_id,sig)
@@ -253,8 +331,10 @@ def build(proof, target):
             box(mc,(.390,.02,FROG),(.024,.04,.60))
         else:
             rg=R-.390
-            swept(mc,[edge(*point_on_branch(rg,s),width=.024)
-                      for s in np.linspace(rg*BETA-.30,rg*BETA+.30,6)],0.,.04)
+            faces=list(guard_faces(rg)) if leads else [
+                edge(*point_on_branch(rg,s),width=.024)
+                for s in np.linspace(rg*BETA-.30,rg*BETA+.30,6)]
+            swept(mc,faces,0.,.04)
         install("guard_"+name,"guard",mc)
     # Ties only; no broad collision-proxy slab. Keep the tie-bar clear in
     # the open 90 mm-high race below the blades and above the ballast.
@@ -373,16 +453,24 @@ def inspect(data,roles,proof):
                 B3Zip=proof["b3"],movementAuthority="HOLD",abuseAndTransit="NOT RUN",android="NOT RUN")
 
 
-def main(base, archive, target):
+def main(base, archive, target, leads=False):
     proof = audit(base,archive)
     target.mkdir(parents=True,exist_ok=True)
     with TemporaryDirectory() as tmp:
         load_vendor(archive,tmp)
-        data,roles,drift=build(proof,target)
+        data,roles,drift=build(proof,target,leads)
         result=inspect(data,roles,proof)
+        if leads:
+            document,parts=read_glb(data)
+            guard=next(n for n in document["nodes"] if n["name"]=="guard_branch")
+            vertices=next(parts(guard))[0]+np.array(guard["translation"])
+            result["branchGuide"]=verify_guard(vertices)
+            result["negativeGuideCases"]=guard_negatives(vertices)
         result["rejectedDefaults"]=drift
         print(json.dumps(result, indent=2, sort_keys=True, allow_nan=False))
 
 
 if __name__=="__main__":
-    main(*map(Path,sys.argv[1:]))
+    args=sys.argv[1:]
+    require(len(args)==3 or (len(args)==4 and args[3]=="--guard-leads"),"expected directories and optional --guard-leads")
+    main(*map(Path,args[:3]),leads=len(args)==4)

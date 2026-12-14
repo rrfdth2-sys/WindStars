@@ -230,7 +230,7 @@ function roll(host,models,scene,route,setup,render,existing=null){
         peakSpeedMps:round(peak),maxBodyAbsLateralM:round(lat),maxLiftM:round(maxLift),minLiftM:round(minLift),
         wheels:stats,fullContactAndLoad:all,middleContactAndLoad:inspect,
         peakImpacts:Object.values(events).sort((a,b)=>b.impulseNs-a.impulseNs).slice(0,8),
-        strongestCollisionsNs:critical.slice(0,6),bodyOrNonrail:critical.filter(([k])=>/^body\.|tie_|sleeper|stand|lever/.test(k))});
+        strongestCollisionsNs:critical.slice(0,6),bodyOrNonrail:critical.filter(([k])=>/^body\.|tie_|sleeper|stand|lever|deck_/.test(k))});
       rows.push({dir,frames});
       if(!finished)break;
     }
@@ -267,7 +267,7 @@ export function runBench(host,models,scene,render){
 // released the previous route. The dyno has no authority over M01-A.
 export function runAlternating(host,models,scene,render,shunt=false,critical=false){
  const start=performance.now();
- const setup={shunt,critical,contactDamping:true,sprung:true,deepSolve:true,fillet:.006};
+ const setup={shunt,critical,auditApron:true,contactDamping:true,sprung:true,deepSolve:true,fillet:.006};
  const failures=["nose","lock"].map(id=>failureStop(host,models,scene,id,setup));
  const a=nominal(host,models,scene,"main",{...setup,show:!!render}),tr=a.assembly;
  const immutable=[a.body,...a.bogies].map(b=>b.handle);
@@ -308,7 +308,7 @@ export function runAlternating(host,models,scene,render,shunt=false,critical=fal
      }
    }
    return {schema:"m2.b3.rolling.single-rig.v1",testSeconds:(performance.now()-start)/1000,
-     hostStep:host.step,fixtureKg:a.combinedMass(),failures,trials,changes,hold,sameHardware:same(),shunt,critical,
+     hostStep:host.step,fixtureKg:a.combinedMass(),failures,trials,changes,hold,sameHardware:same(),shunt,critical,apronIncluded:true,
      peakPolicy:"max raw Rapier collision per component/wheel >=0.5 Ns; top eight; not calibrated load cells",
      suspension:{...a.rates,travelEachWayM:.038,loadKg:60,axleSlipLimitN:25},
      wheel:"6 mm rim comparison, not baseline straight-wheel authorization",

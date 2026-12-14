@@ -40,10 +40,13 @@ export function makeRig(host,models,scene,options={}){
  }
  // The deck and approach stop BEFORE the candidate; no slab or duplicate rail.
  const {start:S0,end:S1}=f,length=28;
- const floor=(s0,s1)=>box(X+(s0+s1)/2,Y-.25,Z,s1-s0,.5,3.6,0x4d535c);
+ // Off-steel audit includes the old approach and run-out, not just B3's
+ // own sleepers. Keep these in a distinct map; never include them as steel.
+ const apron=new Map();
+ const floor=(s0,s1)=>apron.set(box(X+(s0+s1)/2,Y-.25,Z,s1-s0,.5,3.6,0x4d535c).handle,"deck_"+s0);
  floor(0,S0);floor(S1,length);
  for(let s=.25;s<length;s+=.62)
-  if(s+.12<S0||s-.12>S1)box(X+s,Y+.035,Z,.24,.07,1.63,0x775946);
+  if(s+.12<S0||s-.12>S1)apron.set(box(X+s,Y+.035,Z,.24,.07,1.63,0x775946).handle,"approach_tie_"+s);
  const addRail=(a,b,tag)=>{
   for(const side of [-1,1])proxy.set(tag+(side<0?"_right":"_left"),
    box(X+(a+b)/2,Y+.124,Z+side*f.halfGauge,b-a,.112,f.headWidth,0xacb3bf));
@@ -53,6 +56,10 @@ export function makeRig(host,models,scene,options={}){
  const steel=new Map([...proxy,...assembly.steel]);
  const steelNames=new Map([...steel].map(([key,v])=>[v.handle,key]));
  const other=new Map([...assembly.extras].map(([key,v])=>[v.handle,key]));
+ if(options.auditApron)for(const [handle,role] of apron){
+   if(steelNames.has(handle)||other.has(handle))throw Error("M2_AMBIGUOUS_BEARING");
+   other.set(handle,role);
+ }
  const bodyDesc=R.RigidBodyDesc.dynamic().setTranslation(X+2.55,Y+.805,Z)
     .setCanSleep(false).setCcdEnabled(true);
  if(pitch||steer||roll)bodyDesc.enabledRotations(roll,steer,pitch);else bodyDesc.lockRotations();
