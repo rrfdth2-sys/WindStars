@@ -1,0 +1,128 @@
+{
+  "schema": "windstars.forge.rural-host.1",
+  "base": "9f32f9c7f71ad661cac8a64403fdf3426cf46636",
+  "overlay": {
+    "E": "1eafae16231001a67cdc2735e29d2851e3f040a1",
+    "BContact": "9b7a8171553c1dbdde195f2923de2708137d516f",
+    "district": "2ef6898aa8b03c6259b0ee4a069b1fe9f5a9df4e039394588ba539a11d37f135",
+    "baseDistricts": "928ce5750be753d9886bc13ffe125608511c950004550ea55b5514970ea1b080",
+    "recipe": "75c01bfca52bea32f7a476100f40f88d2ecefb5ea17b3f03c02072b62da6a30f",
+    "reserve": {
+      "id": "cw-crop",
+      "role": "field",
+      "center": [
+        310,
+        115
+      ],
+      "radius": 3.6
+    },
+    "files": {
+      "src/physics.ts": "9939ae6e6f951c636f1459ad8477eb44562358a54a19b77cf139d9565f3e435a",
+      "src/main.ts": "804b28fdc9edb6799df33d8564f2f6d5cb84037ea00a9f5b1be907571eaa6675",
+      "studio/forge/rural-contact.ts": "cc909539e4c23881e65dd5a185d0c75e5d3103351b22a3d097718099928465c6",
+      "studio/forge/rural-frame.ts": "ef3140fbde0e90f391f58399b07154d4d4fcb1c7df8e38aaad8aee598456dca6",
+      "tests/v01g-rural-host.mjs": "6b2ddfdc80c05e68cff6953021a498ddbb6fe51b815974ba6fc4ba9fe016d75a",
+      "tests/browser.mjs": "3deac0cc7c0357fbfc886ead538a969b0dfef10a8c0c8b77e20594d5fb5471c3",
+      "public/liora.glb": "1fe99a8d6badd1eeaeeadf9f8bfe9e60318dccf594b793dfaaf34397f5ef7e9e",
+      "public/scenery.glb": "1ae7b576bf0bad72e76cbbf9d21495ce4d9c44ecb9ace35147c08908e61c63ed"
+    }
+  },
+  "snapshot": "a8f2c91cf841c609cb91155381b9e9b001c3afaf6073e6b1b4c8e1fd6b84de1c",
+  "host": "V01-E earth-v1 + V01-B door classification / Chromium software WebGL / DEV single fixtures",
+  "setup": "one warp per independent fixture; only gate tests two-way traversal",
+  "contact": [
+    {
+      "id": "creekwind/lab-trough",
+      "position": [
+        311,
+        18.991,
+        114
+      ],
+      "yawDeg": 0,
+      "fit": {
+        "supports": 4,
+        "n": 16,
+        "min": 0.023410422367081907,
+        "max": 0.12887970025562367
+      },
+      "fitPhys": {
+        "supports": 4,
+        "n": 16,
+        "min": 0.02341029838942177,
+        "max": 0.12887862260364713
+      },
+      "negative": [
+        "unsupported",
+        "texture hash",
+        "isolated model"
+      ],
+      "initial": {
+        "phase": 0,
+        "target": 0,
+        "refused": 0,
+        "reopened": 0,
+        "toggles": 0,
+        "positionErrorM": 0.0000064175400578550305,
+        "angleErrorRad": 0,
+        "moving": 0,
+        "stationary": 7,
+        "loadedTextures": 1,
+        "throwM": 0,
+        "swing": 0
+      },
+      "measurements": {
+        "closed": {
+          "free": 2.8,
+          "bottom": 0.12,
+          "side": 0.165,
+          "underside": 0.074999,
+          "sections": 25,
+          "maxBedError_m": 0.000001000000000001,
+          "maxSectionError_m": 0.000001000000000001,
+          "dropBetweenProbes_m": 0.012899838753021697,
+          "dropPct": 0.49999999999993505
+        }
+      },
+      "sequence": [
+        {
+          "label": "settle",
+          "at": [
+            0,
+            0.1524,
+            2.2993
+          ],
+          "phase": 0,
+          "target": 0,
+          "toggles": 0,
+          "refused": 0,
+          "reopened": 0,
+          "prompt": null,
+          "grounded": true
+        }
+      ],
+      "shots": {},
+      "result": {
+        "restore": "windstars.base.network.creekwind",
+        "errorMm": 13.7917,
+        "removed": 7,
+        "delta": 0,
+        "stats": {
+          "steps": 36,
+          "motionSteps": 0,
+          "peakErrorM": 0.0000064175400578550305,
+          "peakAngleRad": 0,
+          "climb": 0,
+          "airAfterSettling": 0,
+          "fly": 0,
+          "swim": 0,
+          "contactMs": 2.8999999994412065,
+          "peakContactMs": 0.39999999944120646
+        }
+      }
+    }
+  ],
+  "admission": "HOLD",
+  "Android": "NOT RUN",
+  "W11": "NOT RUN",
+  "chromium": "158.0.8127.0"
+}

@@ -67,3 +67,29 @@ E 版土方 `1eafae16231001a67cdc2735e29d2851e3f040a1`，沿用 A 旧边缘保�
 - E 的 cw-common 留地中心 [331, 97]，不平整地形；样件宽 1.26 m，朝向 27.5°。114 个 Rapier 实地基础采样，埋入量 23.28–143.96 mm。实际 60 Hz 宿主 1,083 步，角色从井边走近并点击交互，五轮升降；中途反向输入被拒绝，实物阻挡时停于 0.13389 m，清障后不自启，需再次点按。井口、井沿、吊环、摇柄上下两态射线经实际碰撞回读。几何与碰撞最大偏差 0.00517 mm 以内，整桶保持直立，角色离地/攀爬 0，移除 4 碰撞体后无残留，溪风村恢复误差 13.77 mm。
 - 本轮复跑 G.2 四件；井控步峰值 1.1 ms，井旁细节镜头包含场景总 2,599–2,604 calls、约 266 万三角形，仅本次 Chromium，**不是手机预算通过**。完整回执 [rural-well.json](../checks/v01g/rural-well.json)，独立私有 4 图证据 WindStars-V01G-windlass-proof.zip SHA256 `befdafa9d66d97d983ffcde8e825cfa48328586ba6641da1f261a0f7309277de`。安卓、W11、整村联放、正式部署 NOT RUN，准入 HOLD / +0。
 - 在 G.2 重放步骤上追加：先在 G 目录执行 `npm run --silent forge -- rural-stage "$ZIP" studio/examples/rural-well.json well`（需同时保留 mechanics 快照）；再将 `studio/forge/rural-windlass.ts` 与 `tests/v01g-windlass.mjs` 分别复制到临时 E 的同名目录。按上文运行 tsc --noEmit 和同一宿主入口；井与其他四件先后挂接到同一页，不改变 B24 或 E 仓库。候选一次生成、二次 1/1 命中，G.2 4/4 命中，G.1 8 正 / 17 负复跑。
+
+## G.4｜实体灌溉槽与 W11 影子演算
+
+**两份测试分开**。现场是真实 Rapier 干槽，不是通水截图；W11 仅在 Node 中用同一个已采样的断面演算，不改 S4、玩家运动、正式水网或存档。
+
+- 兼容旧 `windstars.forge.rural-placements.1` 与不可变旧快照。新 `.2` 要求槽实例写 `fallPct`，本次隔离范围 (0, 2] %，按局部 +Z 先绕 X 俯，再绕 Y 偏航；不允许混填 `params.slope_deg`，其他器件禁止加坡。保持同一模型及同一实例 ID，按新姿态重算各自世界端口。示例 0.5% 仅为细小正坡试验，未校准。旧平槽仍能装载但不编成重力明渠。复跑 CLI 11 正 / 25 负，含同物异向、异坡共享原网格、双重坡度和错版本拒绝。
+- `studio/forge/rural-frame.ts` 让离线导入和 DEV 渲染/碰撞使用相同姿态，避免离线 SSR 引入浏览器物理模块。`rural-section.ts` 从槽底及两壁内缘反推净断面，逐腿验证位置、承托与接缝；核对两端传感器位置和朝向。标记高于槽底 60 mm，不当床高，另算进出口床面和下游 XZ 长度。传感器 ID、通道及断面均由稳定实例命名。任意水源和去向都必须由调用方声明，决不从 `hydrologyRefWorld` 猜造。
+- [现场记录](../checks/v01g/channel-host.json)：同一 E 农地留位，四足 16 点埋入 23.41–128.88 mm；7 件可见网格逐一核对 COL 盒，再以真实 25 道断面射线回读，两取样端相隔 2.58 m 跌落 12.900 mm，净宽 330 mm、槽深 160 mm。可见/实体位置差峰值 0.00642 mm，卸载零残留。36 步站姿与射线测试，不是农田通行。旧版 [G.2/G.3 重放](../checks/v01g/channel-legacy.json) 另列：3,014 步复跑，井控步单次峰值达 20.5 ms，长尾耗时仍须复查，不作性能通过结论。
+- [W11 记录](../checks/v01g/channel-w11.json)：域外原件的快照 V2 候选编译器和 HydroSim，C 只读接口 `readHydroReach`。约 2.6 m 槽长，四个求解单元，输入 4 L/s、隔离出水边界、n=0.035 取 W11 默认参数，均非实测。2,400 × 0.025 s，0.2400 m³ 输入，0.19556 m³ 输出，0.04444 m³ 留槽，最大残差 1.41e−15 m³，中心水深约 51.8 mm，平均流速 0.234 m/s。V2 半程恢复一致，异网格拒绝；19 个反例含断腿、短壁、反向端口、抬高端口及平/逆坡。水位只读前后逐字节比较序列化快照；不以 structuredClone 改写 `Object.create(null)` 的原型差异误判状态变更。
+- 下游尚未取得真实水源及田渠网络接点，不能把仿真出水量记入溪风村。S4 实际供水、动态灌溉、生产预算和 Android 均 NOT RUN；不准入。
+
+在 G.2/G.3 依赖之外，新快照重放：
+
+```sh
+cd "$G"
+npm run --silent forge -- rural-stage "$V01G_ZIP" studio/examples/rural-channel.json channel
+mkdir -p .studio-build/v01g/c
+git show e25bf424de745ed3ab112674885b9fca43a530a7:studio/forge/hydro-preview.ts > .studio-build/v01g/c/hydro-preview.ts
+W11_DIST=/path/to/private/snapshot-v2/dist node tests/v01g-channel.mjs
+# 保留 G.2/G.3 四件及干井快照；每次更新 contact 与宿主用例后同步到临时 E。
+cp studio/forge/rural-{contact,frame,windlass}.ts "$THROWAWAY_E_1eafae16/studio/forge/"
+cp tests/v01g-{rural-host,windlass}.mjs "$THROWAWAY_E_1eafae16/tests/"
+cd "$THROWAWAY_E_1eafae16"
+CHROMIUM=/path/to/chromium WS_NAV_TIMEOUT=180000 node tests/v01g-rural-host.mjs "$G/.studio-build/v01g" --channel
+# 去掉 --channel 重放 G.2/G.3
+```

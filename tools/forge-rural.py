@@ -15,7 +15,9 @@ from zipfile import ZipFile
 BASE = "9f32f9c7f71ad661cac8a64403fdf3426cf46636"
 SOURCE = "620f135b59fa9f922b4c76920ef5b67434751158947838cda4a83866a3bc5f8e"
 INPUT = "windstars.forge.rural-placements.1"
-ADAPTER = "windstars.forge.rural-candidate.1"
+ADAPTER = "windstars.forge.rural-candidate.1"  # immutable, grade is not a new mesh
+GRADE_INPUT = "windstars.forge.rural-placements.2"
+GRADE_OUTPUT = "windstars.forge.rural-candidate.2"
 ID = re.compile(r"[a-z][a-z0-9_-]{0,47}")
 HASH = re.compile(r"[0-9a-f]{64}")
 GROUPS = ("mount_anchors", "grasp_anchors", "interaction_anchors", "mechanical_pivots")
@@ -109,12 +111,13 @@ def vector(v):
 
 def validate(doc):
     check(isinstance(doc, dict) and set(doc) == {"schema", "district", "placements"}
-          and doc["schema"] == INPUT and ID.fullmatch(doc["district"]), "invalid placement contract")
+          and doc["schema"] in (INPUT,GRADE_INPUT) and ID.fullmatch(doc["district"]), "invalid placement contract")
     rows = doc["placements"]
     check(isinstance(rows, list) and len(rows) <= 256, "invalid batch size")
     known = set()
     for row in rows:
-        check(isinstance(row, dict) and set(row) == {"instanceId", "position", "yawDeg", "params"},
+        graded = doc["schema"] == GRADE_INPUT
+        check(isinstance(row, dict) and set(row) - ({"fallPct"} if graded else set()) == {"instanceId", "position", "yawDeg", "params"},
               "placement keys")
         identity = row["instanceId"]
         check(isinstance(identity, str) and identity.startswith(doc["district"] + "/")
@@ -125,6 +128,12 @@ def validate(doc):
               and -360 <= row["yawDeg"] <= 360, "invalid transform")
         p = row["params"]
         check(isinstance(p, dict), "invalid asset parameters")
+        if graded and p.get("asset_type") == "irrigation_trough":
+            check(type(row.get("fallPct")) in (float, int) and 0 < row["fallPct"] <= 2,
+                  "expected channel drop/run in (0,2] percent")
+            check("slope_deg" not in p, "ambiguous pitch")
+        else:
+            check("fallPct" not in row, "unexpected fall on asset")
         if "hydrology_pos" in p:
             check(vector(p["hydrology_pos"]) and p.get("asset_type") in ("farm_plot", "irrigation_trough"),
                   "no hydrology inlet")
@@ -223,8 +232,12 @@ def bind(row, model):
     a = math.radians(row["yawDeg"])
     c, s = math.cos(a), math.sin(a)
 
+    pitch = math.atan(row.get("fallPct", 0)/100)
+    cp, sp = math.cos(pitch), math.sin(pitch)
     def transform(v, translate):
         x, y, z = v
+        if pitch:
+            y, z = y*cp-z*sp, y*sp+z*cp
         return [round(coord + (pos[i] if translate else 0), 6)
                 for i, coord in enumerate((x*c+z*s, y, z*c-x*s))]
 
@@ -241,7 +254,8 @@ def bind(row, model):
         check(key in bindings and bindings[key]["kind"] == "hydrology_inlet", "missing inlet")
         bindings[key]["hydrologyRefWorld"] = row["params"]["hydrology_pos"]
     return {"instanceId": identity, "modelId": model["id"], "position": pos,
-            "yawDeg": row["yawDeg"], "anchors": bindings}
+            "yawDeg": row["yawDeg"], "anchors": bindings,
+            **({"fallPct": row["fallPct"]} if pitch else {})}
 
 
 def main(archive, manifest, review):
@@ -268,6 +282,8 @@ def main(archive, manifest, review):
         batch = {"schema": ADAPTER, "base": BASE, "source": provider, "district": data["district"],
                  "state": "HOLD", "units": "metres,+Y up,+Z south,yawDeg around +Y",
                  "models": {m["id"]: m for m in models.values()}, "instances": instances}
+        if data["schema"] == GRADE_INPUT:
+            batch.update(schema=GRADE_OUTPUT, units=batch["units"]+",fallPct drop/run in % along local +Z before yaw")
         payload = encode(batch)
         dest = batches / (sha(payload) + ".json")
         publish(dest, payload)  # immutable snapshot is the sole commit point

@@ -104,6 +104,39 @@ def suite(game):
     _, clear = run("empty-snapshot", {**FIX,"placements":[]})
     require(not clear["instances"] and not clear["models"], "stale binding")
 
+    # Placement protocol 2 pitches the *instance*, not the shared mesh or v1 assets.
+    graded = json.loads((ROOT/"studio/examples/rural-channel.json").read_bytes())
+    flat = copy.deepcopy(graded)
+    flat["schema"] = FIX["schema"]
+    del flat["placements"][0]["fallPct"]
+    _, level = run("level-channel", flat)
+    info, slope = run("pitched-channel", graded)
+    require(info["generated"] == 0 and info["reused"] == 1 and level["models"] == slope["models"],
+            "fall rebuilt the mesh")
+    i = slope["instances"][0]
+    require(i["instanceId"] == level["instances"][0]["instanceId"] and
+            inlet(i)["at"] == [311,19.377495,112.701916], "pitch binding")
+    twin = copy.deepcopy(graded)
+    sibling = copy.deepcopy(graded["placements"][0])
+    sibling.update(instanceId="creekwind/rotated", yawDeg=90, fallPct=1, position=[-20,2,31])
+    twin["placements"].append(sibling)
+    report, together = run("independent-pitches", twin)
+    p, q = together["instances"]
+    require(report["generated"] == 0 and p == i and inlet(q)["axis"] == [-.99995,.01,0] and
+            inlet(q)["at"][2] == 31 and p["modelId"] == q["modelId"], "world pitch clobbered")
+    for label, fall in (("uphill",-1),("flat-v2",0),("steep",3),("boolean",True),("string","1")):
+        bad_grade = copy.deepcopy(graded)
+        bad_grade["placements"][0]["fallPct"] = fall
+        run("grade-"+label,bad_grade,expect="expected channel")
+    with_old = copy.deepcopy(graded)
+    with_old["schema"] = FIX["schema"]
+    run("grade-old-schema",with_old,expect="placement keys")
+    with_old["schema"] = graded["schema"]
+    with_old["placements"][0]["params"]["slope_deg"]=1
+    run("grade-double",with_old,expect="ambiguous pitch")
+    with_old["placements"][0]["params"]={"asset_type":"stone_well"}
+    run("grade-wrong-asset",with_old,expect="unexpected fall")
+
     def reject(label, text, **fields):
         data = copy.deepcopy(FIX)
         data["placements"][0].update(fields)

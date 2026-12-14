@@ -1,0 +1,966 @@
+{
+  "schema": "windstars.forge.rural-host.1",
+  "base": "9f32f9c7f71ad661cac8a64403fdf3426cf46636",
+  "overlay": {
+    "E": "1eafae16231001a67cdc2735e29d2851e3f040a1",
+    "BContact": "9b7a8171553c1dbdde195f2923de2708137d516f",
+    "district": "2ef6898aa8b03c6259b0ee4a069b1fe9f5a9df4e039394588ba539a11d37f135",
+    "baseDistricts": "928ce5750be753d9886bc13ffe125608511c950004550ea55b5514970ea1b080",
+    "recipe": "75c01bfca52bea32f7a476100f40f88d2ecefb5ea17b3f03c02072b62da6a30f",
+    "reserve": {
+      "id": "cw-crop",
+      "role": "field",
+      "center": [
+        310,
+        115
+      ],
+      "radius": 3.6
+    },
+    "files": {
+      "src/physics.ts": "9939ae6e6f951c636f1459ad8477eb44562358a54a19b77cf139d9565f3e435a",
+      "src/main.ts": "804b28fdc9edb6799df33d8564f2f6d5cb84037ea00a9f5b1be907571eaa6675",
+      "studio/forge/rural-contact.ts": "cc909539e4c23881e65dd5a185d0c75e5d3103351b22a3d097718099928465c6",
+      "studio/forge/rural-frame.ts": "ef3140fbde0e90f391f58399b07154d4d4fcb1c7df8e38aaad8aee598456dca6",
+      "tests/v01g-rural-host.mjs": "6b2ddfdc80c05e68cff6953021a498ddbb6fe51b815974ba6fc4ba9fe016d75a",
+      "tests/browser.mjs": "3deac0cc7c0357fbfc886ead538a969b0dfef10a8c0c8b77e20594d5fb5471c3",
+      "public/liora.glb": "1fe99a8d6badd1eeaeeadf9f8bfe9e60318dccf594b793dfaaf34397f5ef7e9e",
+      "public/scenery.glb": "1ae7b576bf0bad72e76cbbf9d21495ce4d9c44ecb9ace35147c08908e61c63ed",
+      "src/cartography/active.ts": "bb0b4ccd6daa744f56ba8733284535ff562c1f727d838e36239b0be405fa8162",
+      "studio/forge/rural-windlass.ts": "48c027df7628fcc8155cc67147aa326bacb98817c1feb354c8d9e3455b99ef36",
+      "tests/v01g-windlass.mjs": "60483f5a340c6ba4e93980e21ba337d16422261e3f124f0d28ecac7881f54bc0"
+    }
+  },
+  "snapshot": "5039b37ef23de32e004dff745b95c94b02ef7c1e402bcfec520b20cc2cbd9f7e",
+  "host": "V01-E earth-v1 + V01-B door classification / Chromium software WebGL / DEV single fixtures",
+  "setup": "one warp per independent fixture; only gate tests two-way traversal",
+  "contact": [
+    {
+      "id": "creekwind/cw-crop-gate",
+      "position": [
+        308,
+        19.35,
+        115
+      ],
+      "yawDeg": -90,
+      "fit": {
+        "supports": 2,
+        "n": 8,
+        "min": 0.024679999999996483,
+        "max": 0.052984999999999616
+      },
+      "fitPhys": {
+        "supports": 2,
+        "n": 8,
+        "min": 0.02468005483627067,
+        "max": 0.05298493562698425
+      },
+      "negative": [
+        "unsupported",
+        "texture hash",
+        "isolated model"
+      ],
+      "initial": {
+        "phase": 0,
+        "target": 0,
+        "refused": 0,
+        "reopened": 0,
+        "toggles": 0,
+        "positionErrorM": 0.0000027920271459720904,
+        "angleErrorRad": 2.9802322387695312e-8,
+        "moving": 6,
+        "stationary": 2,
+        "loadedTextures": 2,
+        "throwM": 0,
+        "swing": 1.5707963267948966
+      },
+      "measurements": {
+        "closed": {
+          "bar": 0.570006,
+          "gap": 1.2
+        },
+        "open": {
+          "bar": 1.2,
+          "gap": 1.2
+        }
+      },
+      "sequence": [
+        {
+          "label": "settle",
+          "at": [
+            0,
+            0.2199,
+            2.3
+          ],
+          "phase": 0,
+          "target": 0,
+          "toggles": 0,
+          "refused": 0,
+          "reopened": 0,
+          "prompt": null,
+          "grounded": true
+        },
+        {
+          "label": "walk into closed gate",
+          "at": [
+            -0.0038,
+            0.0807,
+            0.3421
+          ],
+          "phase": 0,
+          "target": 0,
+          "toggles": 0,
+          "refused": 0,
+          "reopened": 0,
+          "prompt": "开启",
+          "grounded": true
+        },
+        {
+          "label": "retreat",
+          "at": [
+            -0.0042,
+            0.0977,
+            0.5591
+          ],
+          "phase": 0,
+          "target": 0,
+          "toggles": 0,
+          "refused": 0,
+          "reopened": 0,
+          "prompt": "开启",
+          "grounded": true
+        },
+        {
+          "label": "ready",
+          "at": [
+            -0.0048,
+            0.1125,
+            0.7491
+          ],
+          "phase": 0,
+          "target": 0,
+          "toggles": 0,
+          "refused": 0,
+          "reopened": 0,
+          "prompt": "开启",
+          "grounded": true
+        },
+        {
+          "label": "tap open",
+          "at": [
+            -0.0053,
+            0.1127,
+            0.7514
+          ],
+          "phase": 1,
+          "target": 1,
+          "toggles": 1,
+          "refused": 0,
+          "reopened": 0,
+          "prompt": "关闭",
+          "grounded": true
+        },
+        {
+          "label": "enter",
+          "at": [
+            -0.0059,
+            0.056,
+            0.0265
+          ],
+          "phase": 1,
+          "target": 1,
+          "toggles": 1,
+          "refused": 0,
+          "reopened": 0,
+          "prompt": "关闭",
+          "grounded": true
+        },
+        {
+          "label": "refuse in doorway",
+          "at": [
+            -0.0073,
+            0.0317,
+            -0.2495
+          ],
+          "phase": 1,
+          "target": 1,
+          "toggles": 1,
+          "refused": 1,
+          "reopened": 0,
+          "prompt": "关闭",
+          "grounded": true
+        },
+        {
+          "label": "other side",
+          "at": [
+            -0.0085,
+            -0.1068,
+            -1.7201
+          ],
+          "phase": 1,
+          "target": 1,
+          "toggles": 1,
+          "refused": 1,
+          "reopened": 0,
+          "prompt": null,
+          "grounded": true
+        },
+        {
+          "label": "walk back",
+          "at": [
+            -0.0132,
+            0.0985,
+            0.5709
+          ],
+          "phase": 1,
+          "target": 1,
+          "toggles": 1,
+          "refused": 1,
+          "reopened": 0,
+          "prompt": "关闭",
+          "grounded": true
+        },
+        {
+          "label": "stop",
+          "at": [
+            -0.014,
+            0.1202,
+            0.8498
+          ],
+          "phase": 1,
+          "target": 1,
+          "toggles": 1,
+          "refused": 1,
+          "reopened": 0,
+          "prompt": "关闭",
+          "grounded": true
+        },
+        {
+          "label": "begin closing",
+          "at": [
+            -0.0146,
+            0.1206,
+            0.8557
+          ],
+          "phase": 0.8300000000000001,
+          "target": 0,
+          "toggles": 42,
+          "refused": 1,
+          "reopened": 0,
+          "prompt": "开启",
+          "grounded": true
+        },
+        {
+          "label": "enter while closing",
+          "at": [
+            -0.017,
+            -0.1508,
+            -2.1499
+          ],
+          "phase": 1,
+          "target": 1,
+          "toggles": 42,
+          "refused": 1,
+          "reopened": 1,
+          "prompt": null,
+          "grounded": true
+        },
+        {
+          "label": "last exit",
+          "at": [
+            -0.0229,
+            0.1869,
+            1.8139
+          ],
+          "phase": 1,
+          "target": 1,
+          "toggles": 42,
+          "refused": 1,
+          "reopened": 1,
+          "prompt": null,
+          "grounded": true
+        }
+      ],
+      "shots": {
+        "closed": {
+          "sha256": "b5bd7adf505bcc3d7a6a496de263d99e9016fbfc563604d811b5682790186e97",
+          "calls": 1484,
+          "triangles": 1876837,
+          "textures": 19,
+          "normalFrameSubmitMs": 167.4,
+          "camera": "detail"
+        },
+        "open": {
+          "sha256": "c8cb9d887885963ad745e40d2636008d2490c337ee37775a36c70129ad559e93",
+          "calls": 1466,
+          "triangles": 1878454,
+          "textures": 19,
+          "normalFrameSubmitMs": 15.2,
+          "camera": "detail"
+        }
+      },
+      "cycles": 20,
+      "result": {
+        "restore": "windstars.base.network.creekwind",
+        "errorMm": 12.8155,
+        "removed": 8,
+        "delta": 0,
+        "stats": {
+          "steps": 1612,
+          "motionSteps": 1000,
+          "peakErrorM": 0.000015398337096483693,
+          "peakAngleRad": 6.664001874625056e-8,
+          "climb": 0,
+          "airAfterSettling": 0,
+          "fly": 0,
+          "swim": 0,
+          "contactMs": 646.4999999850988,
+          "peakContactMs": 19.09999999962747
+        }
+      }
+    },
+    {
+      "id": "creekwind/lab-case",
+      "position": [
+        310,
+        19.087,
+        112
+      ],
+      "yawDeg": 105,
+      "fit": {
+        "supports": 1,
+        "n": 45,
+        "min": 0.021188539459132016,
+        "max": 0.06991292449740882
+      },
+      "fitPhys": {
+        "supports": 1,
+        "n": 45,
+        "min": 0.021187163783931595,
+        "max": 0.06991262170581436
+      },
+      "negative": [
+        "unsupported",
+        "texture hash",
+        "isolated model"
+      ],
+      "initial": {
+        "phase": 0,
+        "target": 0,
+        "refused": 0,
+        "reopened": 0,
+        "toggles": 0,
+        "positionErrorM": 0.000014110316816415113,
+        "angleErrorRad": 0,
+        "moving": 2,
+        "stationary": 1,
+        "loadedTextures": 2,
+        "throwM": 0,
+        "swing": -1.5707963267948966
+      },
+      "measurements": {
+        "closed": {
+          "front": 0.374994
+        },
+        "open": {
+          "front": 0.415005
+        }
+      },
+      "sequence": [
+        {
+          "label": "settle",
+          "at": [
+            0,
+            -0.2162,
+            2.3
+          ],
+          "phase": 0,
+          "target": 0,
+          "toggles": 0,
+          "refused": 0,
+          "reopened": 0,
+          "prompt": null,
+          "grounded": true
+        },
+        {
+          "label": "beside handle",
+          "at": [
+            0.3214,
+            -0.2143,
+            2.3022
+          ],
+          "phase": 0,
+          "target": 0,
+          "toggles": 0,
+          "refused": 0,
+          "reopened": 0,
+          "prompt": null,
+          "grounded": true
+        },
+        {
+          "label": "approach",
+          "at": [
+            0.5466,
+            -0.0733,
+            1.1622
+          ],
+          "phase": 0,
+          "target": 0,
+          "toggles": 0,
+          "refused": 0,
+          "reopened": 0,
+          "prompt": null,
+          "grounded": true
+        },
+        {
+          "label": "hold",
+          "at": [
+            0.5461,
+            -0.0431,
+            0.8955
+          ],
+          "phase": 0,
+          "target": 0,
+          "toggles": 0,
+          "refused": 0,
+          "reopened": 0,
+          "prompt": "开启",
+          "grounded": true
+        },
+        {
+          "label": "operate",
+          "at": [
+            0.546,
+            -0.0425,
+            0.8889
+          ],
+          "phase": 1,
+          "target": 1,
+          "toggles": 1,
+          "refused": 0,
+          "reopened": 0,
+          "prompt": "关闭",
+          "grounded": true
+        },
+        {
+          "label": "reset",
+          "at": [
+            0.546,
+            -0.0423,
+            0.8889
+          ],
+          "phase": 0,
+          "target": 0,
+          "toggles": 2,
+          "refused": 0,
+          "reopened": 0,
+          "prompt": "开启",
+          "grounded": true
+        }
+      ],
+      "shots": {},
+      "result": {
+        "restore": "windstars.base.network.creekwind",
+        "errorMm": 14.1977,
+        "removed": 3,
+        "delta": 0,
+        "stats": {
+          "steps": 150,
+          "motionSteps": 48,
+          "peakErrorM": 0.00001525593752369609,
+          "peakAngleRad": 7.300048299977715e-8,
+          "climb": 0,
+          "airAfterSettling": 0,
+          "fly": 0,
+          "swim": 0,
+          "contactMs": 16.300000000745058,
+          "peakContactMs": 1.7000000001862645
+        }
+      }
+    },
+    {
+      "id": "creekwind/lab-sluice",
+      "position": [
+        308,
+        19.365,
+        117
+      ],
+      "yawDeg": 90,
+      "fit": {
+        "supports": 3,
+        "n": 45,
+        "min": 0.02062000000000097,
+        "max": 0.06333000000000055
+      },
+      "fitPhys": {
+        "supports": 3,
+        "n": 45,
+        "min": 0.020620889301302014,
+        "max": 0.06332969720840609
+      },
+      "negative": [
+        "unsupported",
+        "texture hash",
+        "isolated model"
+      ],
+      "initial": {
+        "phase": 0,
+        "target": 0,
+        "refused": 0,
+        "reopened": 0,
+        "toggles": 0,
+        "positionErrorM": 6.783008608124419e-7,
+        "angleErrorRad": 0,
+        "moving": 2,
+        "stationary": 7,
+        "loadedTextures": 3,
+        "throwM": 0.342,
+        "swing": 0
+      },
+      "measurements": {
+        "closed": {
+          "slot": 0.269988
+        },
+        "open": {
+          "slot": 0.6
+        }
+      },
+      "sequence": [
+        {
+          "label": "settle",
+          "at": [
+            0,
+            -0.1492,
+            2.3
+          ],
+          "phase": 0,
+          "target": 0,
+          "toggles": 0,
+          "refused": 0,
+          "reopened": 0,
+          "prompt": null,
+          "grounded": true
+        },
+        {
+          "label": "approach",
+          "at": [
+            0.0022,
+            -0.0185,
+            0.9246
+          ],
+          "phase": 0,
+          "target": 0,
+          "toggles": 0,
+          "refused": 0,
+          "reopened": 0,
+          "prompt": null,
+          "grounded": true
+        },
+        {
+          "label": "hold",
+          "at": [
+            0.0032,
+            0.0041,
+            0.6519
+          ],
+          "phase": 0,
+          "target": 0,
+          "toggles": 0,
+          "refused": 0,
+          "reopened": 0,
+          "prompt": "开启",
+          "grounded": true
+        },
+        {
+          "label": "operate",
+          "at": [
+            0.0036,
+            0.0047,
+            0.6443
+          ],
+          "phase": 1,
+          "target": 1,
+          "toggles": 1,
+          "refused": 0,
+          "reopened": 0,
+          "prompt": "关闭",
+          "grounded": true
+        },
+        {
+          "label": "reset",
+          "at": [
+            0.0036,
+            0.0048,
+            0.6443
+          ],
+          "phase": 0,
+          "target": 0,
+          "toggles": 2,
+          "refused": 0,
+          "reopened": 0,
+          "prompt": "开启",
+          "grounded": true
+        }
+      ],
+      "shots": {},
+      "result": {
+        "restore": "windstars.base.network.creekwind",
+        "errorMm": 13.2799,
+        "removed": 9,
+        "delta": 0,
+        "stats": {
+          "steps": 133,
+          "motionSteps": 48,
+          "peakErrorM": 9.449481979117991e-7,
+          "peakAngleRad": 0,
+          "climb": 0,
+          "airAfterSettling": 0,
+          "fly": 0,
+          "swim": 0,
+          "contactMs": 16.299999996088445,
+          "peakContactMs": 2.5
+        }
+      }
+    },
+    {
+      "id": "creekwind/lab-trough",
+      "position": [
+        311,
+        18.991,
+        114
+      ],
+      "yawDeg": 0,
+      "fit": {
+        "supports": 4,
+        "n": 16,
+        "min": 0.028860000000001662,
+        "max": 0.12342999999999904
+      },
+      "fitPhys": {
+        "supports": 4,
+        "n": 16,
+        "min": 0.028859637603762422,
+        "max": 0.12342904155731205
+      },
+      "negative": [
+        "unsupported",
+        "texture hash",
+        "isolated model"
+      ],
+      "initial": {
+        "phase": 0,
+        "target": 0,
+        "refused": 0,
+        "reopened": 0,
+        "toggles": 0,
+        "positionErrorM": 0.000006847412888897388,
+        "angleErrorRad": 0,
+        "moving": 0,
+        "stationary": 7,
+        "loadedTextures": 1,
+        "throwM": 0,
+        "swing": 0
+      },
+      "measurements": {
+        "closed": {
+          "free": 2.8,
+          "bottom": 0.12,
+          "side": 0.165,
+          "underside": 0.075,
+          "sections": 25,
+          "maxBedError_m": 0,
+          "maxSectionError_m": 2.7755575615628914e-17,
+          "dropBetweenProbes_m": 0,
+          "dropPct": 0
+        }
+      },
+      "sequence": [
+        {
+          "label": "settle",
+          "at": [
+            0,
+            0.1409,
+            2.3
+          ],
+          "phase": 0,
+          "target": 0,
+          "toggles": 0,
+          "refused": 0,
+          "reopened": 0,
+          "prompt": null,
+          "grounded": true
+        }
+      ],
+      "shots": {},
+      "result": {
+        "restore": "windstars.base.network.creekwind",
+        "errorMm": 13.7917,
+        "removed": 7,
+        "delta": 0,
+        "stats": {
+          "steps": 36,
+          "motionSteps": 0,
+          "peakErrorM": 0.000006847412888897388,
+          "peakAngleRad": 0,
+          "climb": 0,
+          "airAfterSettling": 0,
+          "fly": 0,
+          "swim": 0,
+          "contactMs": 0.9999999981373549,
+          "peakContactMs": 0.20000000018626451
+        }
+      }
+    }
+  ],
+  "admission": "HOLD",
+  "Android": "NOT RUN",
+  "W11": "NOT RUN",
+  "chromium": "158.0.8127.0",
+  "well": {
+    "id": "creekwind/cw-common-well",
+    "position": [
+      331,
+      18.658,
+      97
+    ],
+    "yawDeg": 27.5,
+    "fit": {
+      "supports": 4,
+      "n": 114,
+      "min": 0.02327651881595827,
+      "max": 0.1439650811348656
+    },
+    "fitPhys": {
+      "supports": 4,
+      "n": 114,
+      "min": 0.023275202745402623,
+      "max": 0.14396471873862637
+    },
+    "state": {
+      "travel": 0,
+      "rate": 0,
+      "dest": 0,
+      "blocked": false,
+      "cycles": 0,
+      "refused": 0,
+      "joined": 0,
+      "error": 0.000005104369806074517,
+      "angular": 0,
+      "paid": 0.6100000143051147,
+      "rotation": 0,
+      "bucketUpright": 0,
+      "triangles": [
+        180,
+        188,
+        100,
+        32
+      ]
+    },
+    "negative": [
+      "reverse while moving",
+      "rig obstruction"
+    ],
+    "sequence": [
+      {
+        "label": "settle",
+        "p": [
+          -0.0001,
+          -0.1379,
+          2.3002
+        ],
+        "travel": 0,
+        "dest": 0,
+        "cycles": 0,
+        "refused": 0,
+        "rotation": 0,
+        "paid": 0.6100000143051147,
+        "blocked": false
+      },
+      {
+        "label": "walk to rim",
+        "p": [
+          -0.0013,
+          0.0068,
+          0.879
+        ],
+        "travel": 0,
+        "dest": 0,
+        "cycles": 0,
+        "refused": 0,
+        "rotation": 0,
+        "paid": 0.6100000143051147,
+        "blocked": false,
+        "prompt": "提起吊桶"
+      },
+      {
+        "label": "handle",
+        "p": [
+          -0.0007,
+          0.0067,
+          0.879
+        ],
+        "travel": 0,
+        "dest": 0,
+        "cycles": 0,
+        "refused": 0,
+        "rotation": 0,
+        "paid": 0.6100000143051147,
+        "blocked": false,
+        "prompt": "提起吊桶"
+      },
+      {
+        "label": "down",
+        "bore": 0.7,
+        "rim": 0.16,
+        "eye": 0.42,
+        "crank": 0.16836
+      },
+      {
+        "label": "moving-reverse",
+        "p": [
+          -0.0009,
+          0.0067,
+          0.8795
+        ],
+        "travel": 0.13388888888888892,
+        "dest": 0.3,
+        "cycles": 0,
+        "refused": 1,
+        "rotation": -1.2631027253668767,
+        "paid": 0.47611111402511597,
+        "blocked": true,
+        "prompt": "重新试转"
+      },
+      {
+        "label": "manual reset required",
+        "p": [
+          -0.001,
+          0.0067,
+          0.8796
+        ],
+        "travel": 0.13388888888888892,
+        "dest": 0.3,
+        "cycles": 0,
+        "refused": 1,
+        "rotation": -1.2631027253668767,
+        "paid": 0.47611111402511597,
+        "blocked": true,
+        "prompt": "重新试转"
+      },
+      {
+        "label": "re-arm",
+        "p": [
+          -0.0013,
+          0.0067,
+          0.8802
+        ],
+        "travel": 0.3,
+        "dest": 0.3,
+        "cycles": 1,
+        "refused": 1,
+        "rotation": -2.830188679245283,
+        "paid": 0.3100000023841858,
+        "blocked": false,
+        "prompt": "放下吊桶"
+      },
+      {
+        "label": "up",
+        "bore": 0.7,
+        "rim": 0.16,
+        "eye": 0.12,
+        "crank": 0.38
+      },
+      {
+        "label": "lower",
+        "p": [
+          -0.0016,
+          0.0066,
+          0.8808
+        ],
+        "travel": 0,
+        "dest": 0,
+        "cycles": 2,
+        "refused": 1,
+        "rotation": 0,
+        "paid": 0.6100000143051147,
+        "blocked": false,
+        "prompt": "提起吊桶"
+      },
+      {
+        "label": "five complete cycles",
+        "p": [
+          -0.004,
+          0.0062,
+          0.8855
+        ],
+        "travel": 0,
+        "dest": 0,
+        "cycles": 10,
+        "refused": 1,
+        "rotation": 0,
+        "paid": 0.6100000143051147,
+        "blocked": false,
+        "prompt": "提起吊桶"
+      }
+    ],
+    "shots": {
+      "down": {
+        "sha256": "511aff00ae0c19a4b345d658200d3565dceaca4778a4769a67d920fa891ce731",
+        "calls": 2604,
+        "triangles": 2657196,
+        "textures": 23,
+        "normalFrameSubmitMs": 74.8,
+        "camera": "detail"
+      },
+      "up": {
+        "sha256": "3de4457d5a44d382ff7183f97db59774a39780a94fdd5667be2a3c34835db98e",
+        "calls": 2599,
+        "triangles": 2657206,
+        "textures": 23,
+        "normalFrameSubmitMs": 15,
+        "camera": "detail"
+      }
+    },
+    "deployment": "dry windlass, no aquifer or water abstraction",
+    "snapshot": "cb0ac20e523b30d8daf2235cd62ceb7fa2cbe30a6a7f486888210b83375a8d55",
+    "reserve": {
+      "id": "cw-common",
+      "role": "gathering",
+      "center": [
+        331,
+        97
+      ],
+      "radius": 4
+    },
+    "down": {
+      "bore": 0.7,
+      "rim": 0.16,
+      "eye": 0.42,
+      "crank": 0.16836
+    },
+    "up": {
+      "bore": 0.7,
+      "rim": 0.16,
+      "eye": 0.12,
+      "crank": 0.38
+    },
+    "release": {
+      "restore": "windstars.base.network.creekwind",
+      "errorMm": 13.7703,
+      "removed": 4,
+      "delta": 0,
+      "stats": {
+        "steps": 1083,
+        "peakMismatchM": 0.000005160114734718899,
+        "peakAngleRad": 7.300048299977715e-8,
+        "maxLengthErrorM": 2.9400288981129563e-8,
+        "maxTravelStepM": 0.007500000000000007,
+        "air": 0,
+        "climb": 0,
+        "sumControlMs": 179.49999999813735,
+        "maxControlMs": 20.5,
+        "maxCableToBailM": 3.552713678800501e-15,
+        "tilt": 0
+      }
+    }
+  }
+}

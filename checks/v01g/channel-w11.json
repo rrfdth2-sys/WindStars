@@ -1,0 +1,127 @@
+{
+  "schema": "ws.v01g.w11-specimen.1",
+  "sources": {
+    "stage": [
+      "5039b37ef23de32e004dff745b95c94b02ef7c1e402bcfec520b20cc2cbd9f7e",
+      "a8f2c91cf841c609cb91155381b9e9b001c3afaf6073e6b1b4c8e1fd6b84de1c"
+    ],
+    "w11": "98cf6e97553d814eaaaefb0ad75436e6bde567b79d23b6a2f264e7e3ace7dff3",
+    "c": "10db4ce35af8d35863efd63ee6c34ef02eef8d3e1eeec5809fe529aa8c4d68e7",
+    "cRef": "e25bf424de745ed3ab112674885b9fca43a530a7",
+    "files": {
+      "studio/forge/rural-section.ts": "7ff1b32bfaafedda8e659f02b6d8e25d2c584175a167bdb2f3202bea93bc9ba2",
+      "studio/forge/rural-frame.ts": "ef3140fbde0e90f391f58399b07154d4d4fcb1c7df8e38aaad8aee598456dca6",
+      "tests/v01g-channel.mjs": "1c272c8a1e8d79616b29e5a0d17b6f5a4d3a6b2bff2ce4d0aa4c1a88926714ac"
+    }
+  },
+  "physicalSpec": {
+    "schema": "forge-rural-section/1",
+    "id": "creekwind/lab-trough/reach",
+    "section": {
+      "bottomWidth_m": 0.33,
+      "sideSlope": 0,
+      "bankfullDepth_m": 0.16000199998750014
+    },
+    "inlet": {
+      "id": "creekwind/lab-trough/hydrology_inlet",
+      "invert_m": [
+        311,
+        19.31749591882652,
+        112.70161622969569
+      ],
+      "sensor_m": [
+        311,
+        19.377495,
+        112.701916
+      ]
+    },
+    "outlet": {
+      "id": "creekwind/lab-trough/hydrology_outlet",
+      "invert_m": [
+        311,
+        19.304496081323474,
+        115.30158373030505
+      ],
+      "sensor_m": [
+        311,
+        19.364495,
+        115.301884
+      ]
+    },
+    "length_m": 2.5999675006093668,
+    "drop_m": 0.012999837503045342,
+    "grade": 0.004999999999999426,
+    "status": "SHADOW_ONLY",
+    "supports": 4
+  },
+  "flat": "HOLD_FLAT",
+  "negatives": [
+    "G2 flat",
+    "excess roughness",
+    "non-integral cells",
+    "stale attitude",
+    "missing support",
+    "raised support",
+    "detached support",
+    "support duplicated",
+    "wall gap",
+    "wall truncated",
+    "full plank",
+    "port reversed",
+    "port stolen",
+    "port height",
+    "reverse grade",
+    "NaN grade",
+    "W11 flat",
+    "W11 uphill",
+    "changed geometry"
+  ],
+  "fixture": "synthetic inflow -> actual inclined mesh section -> isolated outlet",
+  "manningN": 0.035,
+  "calibrated": false,
+  "cells": 4,
+  "sourceFlow_m3s": 0.004,
+  "steps": 2400,
+  "dt": 0.025,
+  "issues": [],
+  "readings": [
+    {
+      "mode": "w11-shadow",
+      "depth_m": 0.0517970763462812,
+      "meanVelocity_ms": 0.23401344199771723,
+      "surfaceElevation_m": 19.369292995172803,
+      "area_m2": 0.0170930351942728,
+      "outletFlow_m3s": 0.003999999999505788
+    },
+    {
+      "mode": "w11-shadow",
+      "depth_m": 0.051797076345911845,
+      "meanVelocity_ms": 0.23401344199687052,
+      "surfaceElevation_m": 19.36279307642091,
+      "area_m2": 0.01709303519415091,
+      "outletFlow_m3s": 0.003999999999505788
+    },
+    {
+      "mode": "w11-shadow",
+      "depth_m": 0.05179707634203655,
+      "meanVelocity_ms": 0.23401344198798713,
+      "surfaceElevation_m": 19.35629315766551,
+      "area_m2": 0.01709303519287206,
+      "outletFlow_m3s": 0.003999999999505788
+    }
+  ],
+  "ledger": {
+    "initial_m3": 0,
+    "externalIn_m3": 0.24000000000000002,
+    "externalOut_m3": 0.19555866400911143,
+    "overtop_m3": 0,
+    "circulated_m3": 0,
+    "stored_m3": 0.04444133599088721,
+    "residual_m3": 1.3808398868775384e-15
+  },
+  "residual_m3": 1.4085954624931674e-15,
+  "replay": "snapshot V2, second half identical",
+  "S4": "NOT RUN",
+  "Android": "NOT RUN",
+  "admission": "HOLD"
+}

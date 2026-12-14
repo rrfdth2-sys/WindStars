@@ -7,16 +7,8 @@ import { check, hash } from "../../src/core/protocol";
 import type { Physics } from "../../src/physics";
 import type { Interaction } from "../../src/world/world";
 
-type XYZ = [number, number, number];
-type Box = { min:XYZ; max:XYZ; tag:string };
-export type Model = {
-  id:string; approved:boolean; adaptation:string;
-  local:{ asset_type:string; collision_boxes:Box[];
-    mechanical_pivots:{pos:XYZ;axis:XYZ;metadata:Record<string,number>}[];
-    interaction_anchors:{pos:XYZ;id:string;radius:number}[] };
-  lods:Record<"lod0"|"col",{sha256:string;textures:string[]}>;
-};
-export type Instance = {instanceId:string; modelId:string; position:XYZ; yawDeg:number};
+import {fieldFrame,type Instance,type Model,type XYZ} from "./rural-frame";
+export type {Model,Instance} from "./rural-frame";
 type Body = {centre:T.Vector3; size:T.Vector3; rotation:T.Quaternion};
 const vec = (p:XYZ)=>new T.Vector3(...p);
 const up = new T.Vector3(0,1,0);
@@ -57,8 +49,8 @@ function boxes(node:T.Object3D) {
 }
 
 export function contactFit(model:Model, instance:Instance, height:(x:number,z:number)=>number) {
-  const yaw=instance.yawDeg*Math.PI/180, origin=vec(instance.position);
-  const map=(x:number,z:number)=>new T.Vector3(x,0,z).applyAxisAngle(up,yaw).add(origin);
+  const frame=fieldFrame(instance,model.local.asset_type), origin=vec(instance.position);
+  const map=(x:number,z:number)=>new T.Vector3(x,0,z).applyQuaternion(frame).add(origin);
   let min=Infinity,max=-Infinity,n=0;
   const supports=model.local.collision_boxes.filter(b=>b.min[1]===0);
   check(supports.length>0,"no ground contact");
@@ -116,6 +108,12 @@ export async function mountContact(scene:T.Scene, phys:Physics, model:Model, ins
     check(rotation.angleTo(ZERO)<1e-5&&centre.distanceTo(min.clone().lerp(max,.5))<1e-4&&
       size.distanceTo(max.sub(min))<1e-4,"COL extents mismatch");
   });
+  const channelBodies=kind==="irrigation_trough"?boxes(visual):[];
+  if(kind==="irrigation_trough"){
+    check(channelBodies.length===stat.length && channelBodies.every((b,i)=>
+      b.centre.distanceTo(stat[i].centre)<1e-5 && b.size.distanceTo(stat[i].size)<1e-5 &&
+      b.rotation.angleTo(stat[i].rotation)<1e-5),"visible channel does not match colliders");
+  }
   const start=leaf?.position.clone()??new T.Vector3(), meta=leaf?.userData??{};
   const throwM=meta.max_lift_m??0, swing=(meta.swing_angle_deg??0)*Math.PI/180;
   const pivot=local.mechanical_pivots[0], control=local.interaction_anchors[0];
@@ -127,10 +125,9 @@ export async function mountContact(scene:T.Scene, phys:Physics, model:Model, ins
         vec(meta.hinge_axis).equals(up)&& Math.abs(swing)===Math.PI/2 &&
         meta.swing_angle_deg===pivot.metadata.swing_angle_deg),"invalid motion datum");
   }
-  const yaw=inst.yawDeg*Math.PI/180, origin=vec(inst.position);
-  const q0=new T.Quaternion().setFromAxisAngle(up,yaw);
+  const origin=vec(inst.position), q0=fieldFrame(inst,kind), inverse=q0.clone().invert();
   const world=(p:T.Vector3)=>p.clone().applyQuaternion(q0).add(origin);
-  const localOf=(p:T.Vector3)=>p.clone().sub(origin).applyAxisAngle(up,-yaw);
+  const localOf=(p:T.Vector3)=>p.clone().sub(origin).applyQuaternion(inverse);
   const pose=(b:Body,t:number,move:boolean)=>{
     const q=new T.Quaternion().setFromAxisAngle(up,move?swing*t:0);
     const c=b.centre.clone().applyQuaternion(q);
@@ -202,6 +199,13 @@ export async function mountContact(scene:T.Scene, phys:Physics, model:Model, ins
   }
   function state(){
     let positionErrorM=0,angleErrorRad=0;
+    channelBodies.forEach((b,i)=>{
+      const c=fixed[i];
+      const centre=visual.localToWorld(b.centre.clone());
+      const q=visual.getWorldQuaternion(new T.Quaternion()).multiply(b.rotation);
+      positionErrorM=Math.max(positionErrorM,centre.distanceTo(c.translation()));
+      angleErrorRad=Math.max(angleErrorRad,q.angleTo(new T.Quaternion().copy(c.rotation()).normalize()));
+    });
     if(leaf)active.forEach((c,i)=>{
       const b=moving[i], centre=leaf.localToWorld(b.centre.clone());
       const q=leaf.getWorldQuaternion(new T.Quaternion()).multiply(b.rotation);

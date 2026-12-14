@@ -8,8 +8,9 @@ const read=p=>JSON.parse(readFileSync(p));
 const sha=b=>createHash("sha256").update(b).digest("hex");
 const key=o=>sha(JSON.stringify(o));
 const cache=process.argv[2];
-const digest="5039b37ef23de32e004dff745b95c94b02ef7c1e402bcfec520b20cc2cbd9f7e";
-const raw=readFileSync(join(cache,"batches/mechanics",digest+".json"));
+const channelOnly=process.argv.includes("--channel");
+const digest=channelOnly?"a8f2c91cf841c609cb91155381b9e9b001c3afaf6073e6b1b4c8e1fd6b84de1c":"5039b37ef23de32e004dff745b95c94b02ef7c1e402bcfec520b20cc2cbd9f7e";
+const raw=readFileSync(join(cache,channelOnly?"batches/channel":"batches/mechanics",digest+".json"));
 assert.equal(sha(raw),digest);
 const batch=JSON.parse(raw), district=read("district.json"), base=read("b24.json"), recipe=read("studio/examples/creekwind-layout.json");
 assert.equal(key(district),"2ef6898aa8b03c6259b0ee4a069b1fe9f5a9df4e039394588ba539a11d37f135");
@@ -20,7 +21,7 @@ assert(batch.instances.every(({position:[x,,z]})=>Math.hypot(x-reserve.center[0]
 const report={schema:"windstars.forge.rural-host.1",base:batch.base,overlay:{
   E:"1eafae16231001a67cdc2735e29d2851e3f040a1", BContact:"9b7a8171553c1dbdde195f2923de2708137d516f",
   district:key(district),baseDistricts:key(base),recipe:key(recipe),reserve,
-  files:Object.fromEntries(["src/physics.ts","src/main.ts","studio/forge/rural-contact.ts","tests/v01g-rural-host.mjs",
+  files:Object.fromEntries(["src/physics.ts","src/main.ts","studio/forge/rural-contact.ts","studio/forge/rural-frame.ts","tests/v01g-rural-host.mjs",
      "tests/browser.mjs","public/liora.glb","public/scenery.glb"].map(p=>[p,sha(readFileSync(p))]))},
   snapshot:digest,host:"V01-E earth-v1 + V01-B door classification / Chromium software WebGL / DEV single fixtures",
   setup:"one warp per independent fixture; only gate tests two-way traversal",
@@ -120,10 +121,26 @@ await withBrowser(async(page,context,url,browser)=>{
         probe(){
           const point=(x,y,z)=>probe.world(p.clone().set(x,y,z));
           const hit=(x,y,z,dx,dy,dz,d)=>+phys.ray(point(x,y,z),p.clone().set(dx,dy,dz)
-              .applyAxisAngle(p.clone().set(0,1,0),yaw),d).toFixed(5);
-          if(model.local.asset_type==="irrigation_trough")
+              .applyQuaternion(probe.visual.quaternion),d).toFixed(6);
+          if(model.local.asset_type==="irrigation_trough"){
+            const sections=[];
+            for(let i=0;i<=24;i++){
+              const z=-1.29+2.58*i/24;
+              const left=hit(0,.4,z,-1,0,0,.4),right=hit(0,.4,z,1,0,0,.4);
+              const bed=hit(0,.44,z,0,-1,0,.4),top=hit(.19,.55,z,0,-1,0,.4);
+              const world=point(0,.44-bed,z);
+              sections.push({z,width:left+right,bed,top,y:world.y});
+            }
+            const bedErrors=sections.map(({bed})=>Math.abs(bed-.12));
+            const errors=sections.map(({width,bed,top})=>Math.max(
+              Math.abs(width-.33),Math.abs(.55-top-(.44-bed)-.16)));
+            const drop_m=sections[0].y-sections.at(-1).y;
             return {free:hit(0,.4,-1.4,0,0,1,2.8),bottom:hit(0,.44,0,0,-1,0,.4),
-              side:hit(0,.4,0,1,0,0,.4),underside:hit(0,.2,0,0,1,0,.4)};
+              side:hit(0,.4,0,1,0,0,.4),underside:hit(0,.2,0,0,1,0,.4),
+              sections:sections.length,maxBedError_m:Math.max(...bedErrors),
+              maxSectionError_m:Math.max(...errors),dropBetweenProbes_m:drop_m,
+              dropPct:drop_m/Math.sqrt(2.58**2-drop_m**2)*100};
+          }
           if(model.local.asset_type==="sluice_gate")return {slot:hit(0,.24,.3,0,0,-1,.6)};
           if(model.local.asset_type==="cupboard")return {front:hit(.1,.7,.6,0,0,-1,.6)};
           return {bar:hit(0,.864,.6,0,0,-1,1.2),gap:hit(0,.63,.6,0,0,-1,1.2)};
@@ -180,6 +197,8 @@ await withBrowser(async(page,context,url,browser)=>{
     }else if(kind==="irrigation_trough"){
       assert(closed.free===2.8&&Math.abs(closed.bottom-.12)<.0001&&Math.abs(closed.side-.165)<.0001
         &&Math.abs(closed.underside-.075)<.0001,"true U channel");
+      assert(closed.maxBedError_m<.00005 && closed.maxSectionError_m<.00005 &&
+             Math.abs(closed.dropPct-(inst.fallPct??0))<.001,"section mismatch");
     }else{
       if(kind==="cupboard"){ await trace("beside handle",step(8,"d")); await step(12); }
       const distance=kind==="cupboard"?1.22:.96;
@@ -201,8 +220,10 @@ await withBrowser(async(page,context,url,browser)=>{
       "host location roundtrip");
     report.contact.push(s);
   }
+  if (!channelOnly){
   const {testWell}=await import("./v01g-windlass.mjs");
   await testWell({page,report,payload,cache,sha,recipe,step,draw,orientation});
+  }
   assert.equal(await page.evaluate(()=>localStorage.getItem("windstars.save.2")),"v01g-isolation-guard");
 });
 console.log(JSON.stringify(report,null,2));
