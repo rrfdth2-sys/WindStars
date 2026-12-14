@@ -1,0 +1,15 @@
+{
+  "sources": {
+    "chatIntakeArchive": "932227ec38387d847f49b0d810200485816d2baadf6411ee81dcec308454c080",
+    "config": "75f9f8dba89904b1a7207bf3fa062749ecbc2be0",
+    "track": "beb69d4a002dfd773ac46508aa3e4d078731e3c8",
+    "forceOwnership": "fcc2f79c5cb6eb44f0ad36112fa1ec7fef0447a6"
+  },
+  "combinedTestCount": 22,
+  "passed": 22,
+  "failed": 0,
+  "typescriptCore": "PASS without unimplemented sim-motion.ts handoff",
+  "fullTransitA2Compile": "HOLD: pasted sim-motion hook missing",
+  "actualRapierA2": "NOT RUN (mock/readback replay, no real force admission)",
+  "output": "✔ original finite nominal candidate, no runtime admission implied (4.190459ms)\n✔ missing device group does not throw (0.767459ms)\n✔ undefined wheelbase rejected (0.411481ms)\n✔ numeric string rejected (1.97272ms)\n✔ calibration and schema enum checked (0.286843ms)\n✔ cannot arm host with monitor-only protection (0.446044ms)\n✔ unexpected override rejected instead of silently ignored (0.409499ms)\n✔ NaN rejected as a scalar (0.401256ms)\n✔ mass-derived overflow rejected (0.574257ms)\n✔ invalid flange angle avoids a singular mechanics relation (0.634548ms)\n✔ missing/null payload and array config rejected without throw (0.606356ms)\n✔ bad grade, invalid time and unsupported actual step are distinct (1.035514ms)\n✔ 22% walking limit cannot be transferred to fully loaded A2 candidate (0.528298ms)\n✔ no owner, platform or malformed pose cannot invent stopped/authority from actual moving sample (4.26363ms)\n✔ real support + twelve raw near-zero consecutive samples only; mobile near-stop insufficient (1.088254ms)\n✔ duplicate or gap latches fault; silence and finite q hint alone cannot rescue (0.848241ms)\n✔ observed steel/bumper never receives or clears forces, mass or impulses; cannot switch owner (1.286744ms)\n✔ standalone surrogate math may produce forces, but derail step cuts all effort and never claims stopped (4.6749ms)\n✔ admission rejects empty, malformed direction, NaN, vertical and per-edge collapse early (3.007672ms)\n✔ spatial arc grade maximum includes interior rather than only endpoint slopes (20.274389ms)\n✔ invalid queries reject and accepted same geometry detaches from source/readback edits (1.823153ms)\n✔ reverse and repeated edge route preserve stable offsets; tangent extension still exists for tread references (1.052569ms)\nℹ tests 22\nℹ suites 0\nℹ pass 22\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 465.757806\n"
+}
