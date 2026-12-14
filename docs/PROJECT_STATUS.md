@@ -2,6 +2,13 @@
 
 ## 最新跨会话交接 · 2026-12-13（优先于下文历史）
 
+### B24 私有安装候选已交付 · 2026-12-14 UTC+8
+B23 同包名、同签名，versionCode 24，下一版至少 25；[APK 签名和恢复说明](https://github.com/rrfdth2-sys/WindStars/blob/06439e6c4e6809bd63a088455435e854e2986297/docs/R01_ANDROID_B24_PRIVATE_UPDATE.md)，[真实解包入口测试](https://github.com/rrfdth2-sys/WindStars/blob/ed706f22e0df80ebd5506942cee58c217ed0c8e2/checks/b24/unsigned-extracted-production.json)。合入六项已验证反馈；签名包与实测包内所有条目字节一致。模拟旧档与启动通过；Android 真机覆盖安装和性能 NOT RUN。未公开发布；W11、直梁和加密未入包。
+
+### 西支直梁与 W11 均独立于 B24
+用户批准上抬平直木梁、岩体局部找平，早期弯木仿形从准入候选撤回。[西支直梁回执](https://github.com/rrfdth2-sys/WindStars/blob/068d9200e0d53158b52b8cfe061e01b595120bef/checks/miners-loop/straight-west-seat-v2-runtime.json)：原料架保留、旧落脚 1589、24 条双向无回归。加密首选 -101 影响 9 个旧点而拒绝；改进的 -108 岩台托座仍待完整回归。W11 原件私有归档、39/39 独立复跑与重建通过；隔离快照指纹候选 42/42，S4/Forge/真机未接入或未测。
+
+
 ### 西支首榀抬梁整跨贴岩原生实测通过 · 2026-12-14 UTC+8
 独立 [36dd82e 回执](https://github.com/rrfdth2-sys/WindStars/blob/36dd82efe5a3374119e8d5c950863e08bdb25bef/checks/miners-loop/west-raised-native-pass.json)，源码 `070daff84414500d643f378e2a8435bece7f499d`。原主梁设计与已准入铜条承托射线冲突（实际加载 FAIL）；改为保留原料架、新梁沿轴错开 0.79m、提高样点分辨率，不改陈设、不降旧校验。实际 Chromium/Rapier 贴岩跨 4.99m/68站，顶拟合最大误差29.7mm，最低净高3.767m，厚0.356m；1760样点、其中1589旧落脚、24路线、旧存档标记和宿主标识不变。仅西支一榀通过新样式，其余三榀还是对照支护、未把六点视作已施工。继续用已有 Forge 与矿道合同先从53断面筛出的六点中选一个验真实加密。联合候选仍 `9f32f9c`，未纳入该木架实验、未建APK、Android NOT RUN。
 
