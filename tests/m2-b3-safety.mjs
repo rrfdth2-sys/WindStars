@@ -27,7 +27,7 @@ const mutations=["missing_nose","pin_removed","unlocked","jam","not_seated",
      "occupied_entry","occupied_main","occupied_diverging","occupied_middle",
      "occupied_during_throw","wrong_route"];
 function negative(host,models,scene,kind){
- const a=makeRig(host,models,scene,{layout:oneAssembly}), tr=a.assembly;
+ const a=makeRig(host,models,scene,{layout:oneAssembly,localFrame:true}), tr=a.assembly;
  try{
    const g=gates();prime(a,g);
    const at=a.sample().s;
@@ -81,7 +81,7 @@ function negative(host,models,scene,kind){
 }
 
 function fullStroke(host,models,scene,render){
- const a=makeRig(host,models,scene,{layout:oneAssembly, show:!!render}),tr=a.assembly;
+ const a=makeRig(host,models,scene,{layout:oneAssembly,localFrame:true, show:!!render}),tr=a.assembly;
  try{
    const g=gates();prime(a,g);
    const start=snapshot(tr.sensors());

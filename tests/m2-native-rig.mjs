@@ -10,10 +10,16 @@ export function makeRig(host,models,scene,options={}){
  const physics=new Physics(),w=physics.world;
  if(Math.abs(w.timestep-step)>1e-7||step!==1/60)throw Error("host timestep changed");
  w.timestep=step/substeps;
- const X=-32,Y=142,Z=31,origin={X,Y,Z},C=R.ColliderDesc;
+ const origin=options.localFrame?{X:0,Y:0,Z:0}:{X:-32,Y:142,Z:31};
+ const {X,Y,Z}=origin,C=R.ColliderDesc;
  const V=(x,y,z)=>new T.Vector3(x,y,z),q=new T.Quaternion().setFromAxisAngle(V(1,0,0),Math.PI/2);
  const group=new T.Group(),cart=new T.Group(),proxy=new Map();
- if(show){group.add(cart);scene.add(group)}
+ if(show){
+   // Coordinates are local to this dedicated host Physics world. The display
+   // group alone is placed over the original isolated test location.
+   if(options.localFrame)group.position.set(-32,142,31);
+   group.add(cart);scene.add(group)
+ }
  const mesh=(parent,geo,color,x,y,z,rot)=>{
   if(!show)return;
   const obj=new T.Mesh(geo,new T.MeshBasicMaterial({color}));obj.position.set(x,y,z);
@@ -51,15 +57,25 @@ export function makeRig(host,models,scene,options={}){
  const load=cartBox(0,.413,0,2.04,.50,1.03,0xd69556,60);
  const pivots=[];
  function cylinder(x,z,r,half,color){
+   const edge=options.fillet??0;
+   if(![0,.006].includes(edge))throw Error("unreviewed wheel profile");
    if(show){
-    mesh(cart,new T.CylinderGeometry(r,r,half*2,24),color,x,-.46,z,q);
+    // Match the optional rounded rim of the physical collider. No change to
+    // the measured outboard bounds, rolling radius, flange lip or wheelbase.
+    const section=[];
+    if(edge)for(const side of [-1,1])for(let i=0;i<=6;i++){
+       const theta=(side<0?i-6:i)*Math.PI/12;
+       section.push(new T.Vector2(r-edge+edge*Math.cos(theta),side*(half-edge)+edge*Math.sin(theta)));
+    }
+    if(edge){section.unshift(new T.Vector2(0,-half));section.push(new T.Vector2(0,half))}
+    mesh(cart,edge?new T.LatheGeometry(section,40):new T.CylinderGeometry(r,r,half*2,24),color,x,-.46,z,q);
     if(r===.16){
      const pivot=new T.Group();pivot.position.set(x,-.46,z+Math.sign(z)*(half+.005));
      cart.add(pivot);pivots.push(pivot);
      mesh(pivot,new T.BoxGeometry(.024,.205,.01),0xaf8150,0,0,0);
     }
    }
-   return w.createCollider(fixed(C.cylinder(half,r),x,-.46,z).setRotation(q).setMass(0),body);
+   return w.createCollider(fixed(edge?C.roundCylinder(half-edge,r-edge,edge):C.cylinder(half,r),x,-.46,z).setRotation(q).setMass(0),body);
  }
  const treads=[],flanges=[];
  for(const x of [-f.wheelbase/2,f.wheelbase/2])for(const side of [-1,1]){
@@ -68,10 +84,12 @@ export function makeRig(host,models,scene,options={}){
  }
  if(body.mass()!==f.mass)throw Error("M2_BENCH_MASS_DRIFT");
  const startX=body.translation().x;
+ let rollDistance=0;
+ const direction=()=>V(1,0,0).applyQuaternion(new T.Quaternion().copy(body.rotation())).setY(0).normalize();
  function sync(){
   if(!show)return;
   cart.position.copy(body.translation());cart.quaternion.copy(body.rotation());
-  for(const pivot of pivots)pivot.rotation.z=-(body.translation().x-startX)/.16;
+  for(const pivot of pivots)pivot.rotation.z=-(options.axialDrive?rollDistance:body.translation().x-startX)/.16;
   assembly.sync?.();
  }
  const norm=v=>Math.hypot(v.x,v.y,v.z);
@@ -114,19 +132,32 @@ export function makeRig(host,models,scene,options={}){
  let last=record(),supported=0;
  function advance(command=0,{details=false,tickBefore,observeSub,free=false}={}){
   const load=record();
-  const v=body.linvel(),m=body.mass(),sign=Math.sign(v.x);
+  const v=body.linvel(),m=body.mass();
+  const axis=options.axialDrive?direction():V(1,0,0),lon=axis.dot(v),sign=Math.sign(lon);
   // This is the previous one-sided flat A/P test law, not a new controller.
   // A negative motor limit is a braking limit; no signed A grants are issued.
-  const drag=sign*Math.min(Math.abs(v.x)*m/step,108+34*Math.abs(v.x));
-  const motor=free?0:Math.max(-900,Math.min(640,command*m+drag));
+  const drag=sign*Math.min(Math.abs(lon)*m/step,108+34*Math.abs(lon));
+  const force=command*m+drag;
+  const motor=free?0:options.axialDrive&&force*lon>=0?
+    Math.max(-640,Math.min(640,force)):options.axialDrive?
+    Math.max(-900,Math.min(900,force)):Math.max(-900,Math.min(640,force));
   const side=lateralDamping&&supported>=2?Math.max(-50,Math.min(50,-m*v.z)):0;
+  // The new diagnostic may use the earlier 50 N side-force ceiling, but
+  // projected on the *actual car's* transverse axis, never a route tangent.
+  // Only dissipate kinetic energy with load on two or more physical treads.
+  let guide=0;
+  if(options.contactDamping&&last.filter(t=>t.upNs>0).length>=2){
+    const slip=v.z*axis.x-v.x*axis.z;
+    const gain=Math.abs(lon)<.05?1/step:5;
+    guide=Math.max(-50,Math.min(50,-gain*m*slip));
+  }
   body.resetForces(true);
-  body.addForce(V(motor-drag,0,side),true);
+  body.addForce(V(axis.x*(motor-drag)-guide*axis.z,0,axis.z*(motor-drag)+side+guide*axis.x),true);
   for(let i=0;i<substeps;i++){
-    tickBefore?.(i);w.step();collect(load,i,details);observeSub?.(load,i);
+    tickBefore?.(i);w.step();if(options.axialDrive)rollDistance+=direction().dot(body.linvel())*w.timestep;collect(load,i,details);observeSub?.(load,i);
   }
   last=load;supported=load.filter(o=>!o.blank.length).length;
-  sync();return {wheels:load,supported,motor,drag,side};
+  sync();return {wheels:load,supported,motor,drag,side,guide};
  }
  const criticalContacts=()=>{
    const result={};
@@ -144,6 +175,6 @@ export function makeRig(host,models,scene,options={}){
    return result;
  };
  const free=()=>{if(show)scene.remove(group);w.free()};
- return {w,origin,group,body,hull,load,treads,flanges,assembly,sample,sync,advance,
+ return {w,origin,group,body,hull,load,treads,flanges,assembly,sample,sync,advance,direction,steelNames,other,
    last:()=>last,criticalContacts,substeps,free};
 }

@@ -18,31 +18,40 @@ await withBrowser(async(page,context,url,browser)=>{
  const record=await page.evaluate(async()=>{
    const deps=await import("/tests/m01p-host-deps.ts");
    const {preflight}=await import("/tests/m2-b3-safety.mjs");
+   const {runBench}=await import("/tests/m2-b3-roll.mjs");
    const {T,R,GLTFLoader}=deps;
    const {scene,camera,renderer,phys,p}=debug;
    const before=()=>JSON.stringify([localStorage,sessionStorage,p.toArray(),phys.carriers.length]);
    const initial=before();
    const models={single:(await new GLTFLoader().loadAsync("/__m2_single.glb")).scene};
    const render=(rig)=>{
-      const {X,Y,Z}=rig.origin;
+      const X=rig.origin.X+rig.group.position.x,
+            Y=rig.origin.Y+rig.group.position.y,Z=rig.origin.Z+rig.group.position.z;
       const s=camera.position.clone(),q=camera.quaternion.clone();
-      camera.position.set(X+6.8,Y+5.6,Z+4.7);camera.lookAt(new T.Vector3(X+7.4,Y+.25,Z+.36));
+      camera.position.set(X+7.25,Y+4.8,Z+5.5);camera.lookAt(new T.Vector3(X+8.2,Y+.24,Z+.6));
       camera.updateMatrixWorld();renderer.render(scene,camera);renderer.getContext().finish();
       camera.position.copy(s);camera.quaternion.copy(q);camera.updateMatrixWorld();
    };
    const r=preflight(deps,models,scene,render);
+   const rolling=runBench(deps,models,scene,render);
+   r.throughDrive="HOLD";r.rolling=rolling;
    return {hostUnchanged:initial===before(),three:T.REVISION,rapier:R.version(),...r};
  });
  assert(record.hostUnchanged);
  record.chromium=browser.version();
+ const rows=record.rolling.trials.map(t=>{const data=t.rows;delete t.rows;
+      return {route:t.route,filletM:t.filletM,data};});
+ const trace=JSON.stringify(rows)+"\n";
+ writeFileSync(join(out,"m2-b3-private-traces.json"),trace);
+ record.rolling.privateTraceSha256=hash(trace);
  record.privateCollisionSha256=hash(col);
- const img=join(out,"left-b3-host.png");
+ const img=join(out,"left-b3-rolling.png");
  await page.screenshot({path:img,timeout:90000});
  record.imageSha256=hash(readFileSync(img));
- record.sourceSha256=Object.fromEntries(["m2-b3-safety.mjs","m2-b3-assembly.mjs","m2-b3-host.mjs",
+ record.sourceSha256=Object.fromEntries(["m2-b3-safety.mjs","m2-b3-roll.mjs","m2-b3-assembly.mjs","m2-b3-host.mjs",
      "m2-native-rig.mjs","m2-steel-head.mjs","m01m2-seat-interlock.mjs","m01m-lever-gate.mjs"]
      .map(k=>[k,hash(readFileSync("tests/"+k))]));
- writeFileSync(join(out,"m2-b3-host.json"),JSON.stringify(record,null,2)+"\n");
+ writeFileSync(join(out,"m2-b3-rolling.json"),JSON.stringify(record,null,2)+"\n");
  console.log(JSON.stringify({host:record.hostUnchanged,branch:record.stroke.cycles[0].final,negative:record.negatives.length,
-   same:record.stroke.samePhysicalBodies,shot:record.imageSha256,ms:record.ms}));
+   rolling:record.rolling.trials.map(t=>[t.route,t.filletM,t.legs.map(l=>l.finished),t.lost?.s]),same:record.stroke.samePhysicalBodies,shot:record.imageSha256,ms:record.ms}));
 },{viewport:{width:1136,height:540},deviceScaleFactor:1,isMobile:false,hasTouch:false});

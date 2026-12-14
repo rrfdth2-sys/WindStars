@@ -70,5 +70,57 @@ art preview. See `checks/m2/b3-host.json` for hashes, version and raw samples.
   host-physics diagnostics showed intermittent unloading and unstable mechanical
   feedback under load. Through-drive and real authorization remain HOLD.
 
-Next: preserve seat measurements under load and instrument all four wheels
-through the main crossing and diverging return before any admission decision.
+## Rolling witness 01: emergency stops and two distinct HOLD causes
+
+The command above now reruns the stationary suite **and** the new rolling
+witness in the same browser. Previous exact evidence is retained at
+`ef44530`; do not compare wall-clock times byte for byte. Read
+`checks/m2/b3-rolling-01.json`; the separate private game image and
+per-host-tick trace can be matched by the two SHA-256s.
+
+**What changed and why.** The far-offset rig quantized a retracted/inserted pin
+at the smaller solver dt. Measure in rig-local metres; offset only the rendered
+group. Three reduced-coordinate hinges, each on its own physical pivot, prevent
+spurious off-axis flex. A shared multibody parent trapped in Rapier 0.17.3.
+The guide trial using overlapping fixed and moving constraints was unstable and
+is rejected. None of those failed sketches is a live fallback. Blade and insert
+mass now use the actual collision volumes and candidate 7850 kg/m³ steel;
+axis torque uses the collider inertia plus the parallel-axis term. A seated
+servo remains compliant and does not qualify as a passive mechanical lock.
+
+The 28 m reference alignment, 280 kg mass split, wheel and lip envelopes and
+1.56 m axle centres remain pinned. This **new** bench frees pitch, yaw and roll,
+uses 6 explicit Rapier steps per 60 Hz host tick, and includes a visible 7.5 m
+run-out at the measured branch exit. No route force or pose correction.
+The bounded 50 N damping candidate opposes measured side-slip only on loaded
+treads. Drawbar tests follow the body's real heading. The 6 mm round-edge
+variant is a separately labelled hypothesis, **not** the original B2 wheel.
+Grant injection is deliberately isolated from traction. Faults actuate real
+braking. This is not gameplay dispatch, live M01-A permission or A2 validation.
+
+* All eleven stationary refusals held; six alternating throws took 102 ticks
+  each on the new unloaded hinge setup. Missing insert and missing locking pin
+  each triggered measured emergency stops from 0.35008 m/s in seven ticks,
+  19.14 mm longitudinal travel, 189.89 mm front clearance at the entry plane.
+  These are slow-roll witnesses only, not full-speed stopping guarantees.
+* Main / unfilleted: in the old ±120 mm window, positive reactions on **both**
+  wheels were observed at 6/6 forward-axle and 7/7 rear-axle ticks. The crossing
+  wheel used the real movable nose. This includes the braking interval, not a
+  successful traversal: the insert rotated at 0.01627 rad/s at tick 218,
+  above the 0.012 limit. Outside the window, other unloaded ticks remain.
+* Diverging / unfilleted: the blade read 1.00498 (normalized travel) at
+  X=5.31070 m, outside the 0.002 end tolerance. The trolley stopped early.
+  Both round-edge trials also stopped for loss of seating. No reverse runs
+  after the four failed departures. Substep failures are recorded separately
+  from host-tick decisions; neither proves uninterrupted wheel support.
+* Trace: per wheel, a contact counts a 60 Hz tick only when every substep
+  contains a positive-upward normal. Positive impulse counts the integrated
+  tick, not every substep. Gaps are Rapier nearest signed 3D distances in
+  metres, not nominal flange spacing. A negative gap is solver penetration.
+  Body offset tracks the arc; wheel offsets use actual axle centres to avoid
+  including rigid-wheelbase chord sag. A zero-tick window is NOT RUN.
+
+Next: couple physical locking seats to the rod and frog, without relaxing
+speed, contact or end-position thresholds. Repeat in both directions before
+considering any live movement grant. Forge admission, Android and B24 remain
+outside this experiment.

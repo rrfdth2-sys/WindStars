@@ -11,7 +11,7 @@ export const gates=()=>createM2SeatInterlock({routeIds:ids,sensorIds:pins,
   leverOptions:{stations:[2.55,7.5],stationWindow:.05,settleTicks:12}});
 const label={main:"switch_blade_div_side",branch:"switch_blade_str_side",nose:"frog_point_movable",
   rod:"connecting_rod",lever:"throw_lever",lock:"locking_pin"};
-const masses={blade:13,lever:6,rod:8,pin:1,frog:7};
+const masses={lever:6,rod:8,pin:1};
 const colors={stock:0xb7c9dd,guard:0x708ea8,wing:0xb88556,blade:0x76d8df,frog:0xffce55,
   closure:0x95aebe,exit:0xa6b1c6,sleeper:0x785744,rod:0xba5838,stand:0x58717f,lever:0xe03d1c,pin:0xfde025};
 const normalize=(x,[lo,hi])=>(x-lo)/(hi-lo);
@@ -74,7 +74,9 @@ export function oneAssembly({R,T,w,group,models,origin,show}){
    node.body=w.createRigidBody(d.setTranslation(...game.toArray()).setRotation(q));
    for(const [i,desc] of descs.entries()){
      const name=m.name+":"+i;
-     if(motion)desc.setMass(masses[role]/descs.length);
+     // Candidate steel density (kg/m³), not supplied or calibrated A2 mass.
+     if(motion==="hinge_y")desc.setDensity(7850);
+     else if(motion)desc.setMass(masses[role]/descs.length);
      const c=w.createCollider(desc.setFriction(0).setRestitution(0),node.body);
      node.cols.push(c);owned.add(c.handle);
      (isRail?steel:extras).set(name,c);
@@ -85,12 +87,42 @@ export function oneAssembly({R,T,w,group,models,origin,show}){
      const pivot=pos.clone();
      if(!revolute)pivot[node.axis]=0;
      const data=revolute?R.JointData.revolute(pivot,zero,a):R.JointData.prismatic(pivot,zero,a);
+     if(motion==="hinge_y"){
+       data.limitsEnabled=true;data.limits=[Math.min(...limits),Math.max(...limits)];
+       // One bearing pedestal per spindle. A shared root for all three
+       // multibodies gave an unreachable trap on Rapier 0.17.3.
+       const bearing=w.createRigidBody(R.RigidBodyDesc.fixed().setTranslation(...shift.toArray()).setRotation(base));
+       node.joint=w.createMultibodyJoint(data,bearing,node.body,true);
+       node.guided=true;
+       const moment=node.body.principalInertia(),u=V(0,1,0).applyQuaternion(Q().copy(node.body.principalInertiaLocalFrame()).invert());
+       const offset=node.body.localCom();
+       node.inertia=moment.x*u.x**2+moment.y*u.y**2+moment.z*u.z**2+node.body.mass()*(offset.x**2+offset.z**2);
+       continue;
+     }
      const joint=w.createImpulseJoint(data,anchor,node.body,true);
      joint.setLimits(Math.min(...limits),Math.max(...limits));
      joint.configureMotorModel(R.MotorModel.AccelerationBased);
      node.joint=joint;
    }
  }
+ // A measured exit continuation: two separate steel rails on visible ties.
+ // No overlay in the frog or throat; join exactly at the surveyed exit plane.
+ const port=info.ports.branch,v=V(...port.gameOutward),side=V(-v.z,0,v.x);
+ const exitBase=V(X,Y,Z).add(V(...port.gameRelative)),outQ=Q().setFromAxisAngle(V(0,1,0),-Math.atan2(v.z,v.x));
+ const span=7.5;
+ function outlet(name,lateral,along,height,size,role){
+   const center=exitBase.clone().addScaledVector(v,along).addScaledVector(side,lateral);
+   center.y+=height;
+   const c=w.createCollider(R.ColliderDesc.cuboid(...size.map(x=>x/2))
+     .setFriction(0).setRestitution(0).setTranslation(...center.toArray()).setRotation(outQ));
+   owned.add(c.handle); (role==="exit"?steel:extras).set(name,c);
+   if(show){
+     const m=new T.Mesh(new T.BoxGeometry(...size),new T.MeshBasicMaterial({color:colors[role]}));
+     m.position.copy(center);m.quaternion.copy(outQ);group.add(m);
+   }
+ }
+ for(const s of [-1,1])outlet("branch_runout_"+s,s*.53,span/2,-.03,[span,.06,.06],"exit");
+ for(let j=.25;j<span;j+=.50)outlet("branch_tie_"+j,0,j,-.09,[.16,.06,1.58],"sleeper");
  const movers=[...parts.values()].filter(n=>n.motion);
  check(movers.length===6&&Object.values(label).every(k=>grade(k)?.joint),"NO_MECHANISM");
  const ref=movers.map(n=>[n.id,n.body.handle,n.cols.map(c=>c.handle),n.joint.handle]);
@@ -115,6 +147,14 @@ export function oneAssembly({R,T,w,group,models,origin,show}){
    const n=one(id);
    if(!intact(n))return;
    const [a,b]=n.limits;
+   if(n.guided){
+      const theta=val(n),error=a+clamp(x)*(b-a)-theta,v=n.body.angvel().y;
+      n.body.resetTorques(true);
+      // Stiff servo only after seating. A lateral impulse can still dislodge
+      // a member; NEVER infer seating from the motor setpoint or pin alone.
+      const omega=phase==="locked"&&val(one("lock"))<.0356?Math.min(135,.69/w.timestep):24;
+      n.body.addTorque(V(0,n.inertia*(error*omega**2-2*omega*v),0),true);return;
+   }
    n.joint.configureMotorPosition(a+clamp(x)*(b-a),3600,120);
  };
  const hit=(id,p,top)=>{
@@ -193,12 +233,12 @@ export function oneAssembly({R,T,w,group,models,origin,show}){
    if(!Object.hasOwn(ids,route)||trip||phase!=="locked"||!t.locked||t.occupancy.busy||route===t.locked)return false;
    phase="release";goal=route;elapsed=0;return true;
  }
- function drive(){
+ function drive(sub=0){
    const t=sensors();
    if(t.missing.length)trip="MISSING_SOLID";
    else if(!Object.values(t.p).every(Number.isFinite))trip="NONFINITE_POSE";
    if(phase!=="locked"&&t.occupancy.busy)trip="OCCUPIED";
-   if(phase!=="locked"&&!trip){
+   if(!sub&&phase!=="locked"&&!trip){
       if(++elapsed>145)trip="STROKE_TIMEOUT";
       if(["main","branch","nose"].some(k=>Math.abs(t.p.rod-t.p[k])>.12))trip="FOLLOWER_DISAGREEMENT";
    }
@@ -209,7 +249,7 @@ export function oneAssembly({R,T,w,group,models,origin,show}){
       phase="fault";return;
    }
    if(phase==="release"&&Math.abs(t.p.lock-1)<.005&&t.speed.lock<.012)phase="travel";
-   if(phase==="travel"){
+   if(!sub&&phase==="travel"){
      handle=clamp(handle+(goal==="main"?-1:1)/60);
      if(t.seated===goal)phase="engage";
    }

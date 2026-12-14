@@ -1,0 +1,215 @@
+// Servo station regression + rolling dyno. No positive authority enters
+// the motor. Existing A's signed route still covers the earlier straight only.
+import { makeRig } from "./m2-native-rig.mjs";
+import { fixture as fixtureB2 } from "./m2-steel-head.mjs";
+import { gates, oneAssembly } from "./m2-b3-assembly.mjs";
+
+const assert=(v,msg)=>{if(!v)throw Error("M2_ROLL_"+msg)};
+const options={layout:oneAssembly,substeps:6,pitch:true,steer:true,roll:true,
+  localFrame:true,fillet:.006,axialDrive:true};
+const sideNames=["rear-negativeZ","rear-positiveZ","front-negativeZ","front-positiveZ"];
+const round=x=>Number.isFinite(x)?+x.toFixed(8):null;
+const speed=a=>a.direction().dot(a.body.linvel());
+const push=(a,n)=>a.advance(n,{tickBefore:k=>a.assembly.drive(k)});
+const stepN=(a,n)=>{for(let k=0;k<n;k++)push(a,0)};
+const brake=(a,limit)=>-Math.sign(speed(a))*Math.min(limit,Math.abs(speed(a))*60);
+
+function nominal(host,models,scene,route,setup={}){
+  const a=makeRig(host,models,scene,{...options,...setup}),tr=a.assembly;
+  stepN(a,50);
+  assert(tr.sensors().locked==="main"&&!tr.sensors().occupancy.busy,"BOOT_SENSOR");
+  if(route==="branch"){
+    assert(tr.request(route),"THROW_DENIED");stepN(a,130);
+  }
+  const state=tr.sensors();
+  assert(!tr.state().trip&&state.locked===route&&tr.sameSet(),"UNSAFE_LAUNCH");
+  assert(a.body.mass()===280&&Math.abs(a.sample().s-2.55)<.001,"DRIFT");
+  return a;
+}
+
+// Inject a missing part while a lightly rolling test vehicle is still in
+// the clear. Consume M2's brake output at the next real 60 Hz update.
+function failureStop(host,models,scene,id){
+  const a=nominal(host,models,scene,"main"),tr=a.assembly;
+  try{
+    const m=gates();
+    for(let n=0;n<14;n++){
+      const r=m.step(tr.m2Input(n,tr.sensors(),a.sample()));
+      assert(!r.permit&&!!r.handshake===(n===13),"PREGRANT");
+      push(a,0);
+    }
+    for(let tick=14;tick<28;tick++){
+      // The matching input tests that no earlier interlock fault is latched.
+      // The external test shove is independent of the permit field.
+      const g=m.step(tr.m2Input(tick,tr.sensors(),a.sample(),{tick,turnout:"main",
+        routeId:tr.ids.main,direction:1,moveGrantM:.04,targetSpeedMps:.5}));
+      assert(!g.fault&&g.permit,"PRIOR_FAULT");
+      push(a,1.5);
+    }
+    const p=a.sample();
+    assert(p.vx>.30&&!tr.sensors().occupancy.busy,"MOVING_SAMPLE");
+    tr.withdraw(id);
+    const trace=[];
+    for(let n=0;n<18;n++){
+      const tick=28+n;
+      const g=m.step(tr.m2Input(tick,tr.sensors(),a.sample(),{tick,turnout:"main",
+        routeId:tr.ids.main,direction:1,moveGrantM:.04,targetSpeedMps:.5}));
+      assert(!g.permit&&!g.handshake&&!g.motorDirection&&g.brake==="emergency","BRAKE_NOT_ISSUED");
+      const r=push(a,brake(a,fixtureB2.emergency));
+      const s=a.sample();
+      assert(s.s+1.2<4&&!tr.sensors().occupancy.busy,"UNSAFE_STOP");
+      trace.push({tick,reason:g.m2Reason,netN:round(r.motor-r.drag),s:round(s.s),vx:round(s.vx)});
+    }
+    const stop=trace.findIndex(t=>Math.abs(t.vx)<.001),end=a.sample();
+    assert(stop>=0&&trace.slice(stop).every(t=>Math.abs(t.vx)<.0015)&&end.s>p.s,"SETTLE");
+    return {id,startSpeedMps:round(p.vx),ticks:stop+1,distanceM:round(end.s-p.s),marginM:round(4-end.s-1.2),trace};
+  }finally{a.free()}
+}
+
+const vec=(p,a)=>[p.x-a.origin.X,p.z-a.origin.Z];
+function reference(x,z,route){
+  if(route==="main"||x<5)return {lateral:z,station:x};
+  const theta=Math.atan2(x-5,8-z);
+  if(theta>Math.PI/6){
+    const dx=x-9,dz=z-8*(1-Math.sqrt(3)/2);
+    return {station:5+8*Math.PI/6+dx*Math.sqrt(3)/2+dz/2,lateral:-dx/2+dz*Math.sqrt(3)/2};
+  }
+  return {lateral:8-Math.hypot(x-5,z-8),station:5+theta*8};
+}
+const wheelzone=(x,z,route)=>{
+  const s=reference(x,z,route);
+  const back=route==="main"?fixtureB2.nose:5+8*Math.asin((fixtureB2.nose-5)/8.53);
+  return {middle:Math.abs(s.station-back)<.12,body:Math.abs(s.station-back)<.36};
+};
+
+function tally(){
+ return {ticks:0,contacts:0,positive:0,nose:0,noseNs:0,upNs:0,offRailNs:0,zeroTicks:[],blankTicks:[]};
+}
+function add(k,t,w){
+  k.ticks++;k.upNs+=w.upNs;k.offRailNs+=w.offSteelNs;
+  const n=w.roles["frog_point_movable:0"]??0;
+  if(w.blank.length)k.blankTicks.push(t);else k.contacts++;
+  if(w.upNs>0)k.positive++;else k.zeroTicks.push(t);
+  if(n>0)k.nose++;k.noseNs+=n;
+}
+function finish(g){
+  return {...g,upNs:round(g.upNs),offRailNs:round(g.offRailNs),noseNs:round(g.noseNs)};
+}
+// Query only physical heads/guards and independently report the vertical
+// gap to sleepers. The first is a nearest signed 3D distance, not an XZ ray.
+function flange(a,i,probe){
+  const c=a.flanges[i];
+  a.w.collidersWithAabbIntersectingAabb(c.translation(),{x:.33,y:.30,z:.28},b=>{
+    const head=a.steelNames.get(b.handle),other=a.other.get(b.handle);
+    const kind=head?"head":other?.startsWith("guard_")?"guard":other?.includes("tie_")?"tie":null;
+    if(kind){
+      const q=c.contactCollider(b,.08);
+      if(q&&probe[kind]>q.distance){probe[kind]=q.distance;probe[kind+"Id"]=head??other;}
+    }
+    return true;
+  });
+}
+
+function roll(host,models,scene,route,setup,render){
+  const a=nominal(host,models,scene,route,{contactDamping:true,...setup}),tr=a.assembly;
+  const landing=route==="main"?13.60:14.25;
+  try{
+    const rows=[],legs=[],startY=a.sample().y;
+    let lost=null,seenRender=false,denials=0;
+    const forwardLimit=route==="main"?fixtureB2.maxSpeed:1.5;
+    for(const dir of [1,-1]){
+      if(lost)break;
+      const station=dir>0?landing:2.55;
+      const wheels=sideNames.map(id=>({id,all:tally(),middle:tally(),insert:tally(),
+        gap:{head:Infinity,guard:Infinity,tie:Infinity},maxAxleAbsLateralM:0}));
+      const impulses={};
+      let stopped=0,peak=0,maxLift=0,minLift=0,lat=0,occupied=0,bothRear=0,bothFront=0;
+      let badTick=0,t=0,unseatedSubsteps=0;
+      const frames=[];
+      for(;t<=860;t++){
+        const b=a.sample(),readback=tr.sensors();
+        const loc=reference(b.s,b.z,route);
+        if(readback.occupancy.busy){
+          occupied++;
+          assert(!tr.request(route==="main"?"branch":"main"),"SWITCHED_UNDER_CART");
+          denials++;
+        }
+        if(readback.locked!==route||!tr.sameSet()||tr.state().trip){
+          if(!lost)lost={tick:t,dir,s:round(b.s),blade:readback.blade,nose:readback.nose,
+           lock:readback.lock,missing:readback.missing,p:readback.p,speed:readback.speed,
+           flags:readback.flags.map(Number).join("")};
+          badTick++;
+        }
+        const u=speed(a),left=dir*(station-loc.station),target=Math.min(
+          dir>0?forwardLimit:Math.min(forwardLimit,2),
+          Math.sqrt(Math.max(0,2*1.8*(left-.012))),Math.max(0,left*4));
+        const cmd=lost?brake(a,fixtureB2.emergency):
+            dir*Math.min(fixtureB2.accel,Math.max(-fixtureB2.service,(target-dir*u)/host.step));
+        const contact=a.advance(cmd,{details:true,tickBefore:k=>tr.drive(k),observeSub(at,k){
+          if(tr.sensors().locked!==route)unseatedSubsteps++;
+          for(const [key,ns] of Object.entries(a.criticalContacts()))impulses[key]=(impulses[key]??0)+ns;
+          for(let i=0;i<4;i++)flange(a,i,wheels[i].gap);
+        }});
+        const p=a.sample(),path=reference(p.s,p.z,route),wheelData=[];
+        peak=Math.max(peak,p.speed);maxLift=Math.max(maxLift,p.y-startY);minLift=Math.min(minLift,p.y-startY);
+        lat=Math.max(lat,Math.abs(path.lateral));
+        for(const i of [0,2]){
+          const ta=a.treads[i].translation(),tb=a.treads[i+1].translation();
+          const x=(ta.x+tb.x)/2-a.origin.X,z=(ta.z+tb.z)/2-a.origin.Z;
+          const {middle,body}=wheelzone(x,z,route),off=reference(x,z,route).lateral;
+          if(!contact.wheels[i].upNs&&!contact.wheels[i+1].upNs){if(i)bothFront++;else bothRear++;}
+          for(const j of [i,i+1]){
+            const w=contact.wheels[j],m=wheels[j];
+            m.maxAxleAbsLateralM=Math.max(m.maxAxleAbsLateralM,Math.abs(off));
+            add(m.all,t,w);
+            if(middle)add(m.middle,t,w);
+            if(body)add(m.insert,t,w);
+            wheelData.push([w.blank.length,w.loaded,round(w.upNs),round(w.roles["frog_point_movable:0"]??0),
+                round(w.offSteelNs),round(off)]);
+          }
+          if(render&&i===0&&middle&&!seenRender){render(a);seenRender=true;}
+        }
+        frames.push([t,round(p.s),round(p.z),round(p.y),round(p.vx),round(p.vz),round(path.station),
+          round(path.lateral),readback.locked,readback.occupancy.busy,round(contact.motor-contact.drag),round(contact.guide),...wheelData]);
+        assert([p.s,p.z,p.y,p.speed].every(Number.isFinite),"NONFINITE");
+        if(p.y<.45||p.y>1.1||lat>.15){lost??={tick:t,dir,reason:"OUT_OF_ENVELOPE"};break;}
+        if(p.speed<.001&&(lost||Math.abs(path.station-station)<.05))stopped++;else stopped=0;
+        if(stopped>=12)break;
+      }
+      const p=a.sample(),pos=reference(p.s,p.z,route);
+      const endError=pos.station-station;
+      const finished=stopped>=12&&Math.abs(endError)<.05&&!lost;
+      const stats=wheels.map(({gap,all,middle,insert,...rest})=>({...rest,all:finish(all),
+         middle:finish(middle),insert:finish(insert),gap:Object.fromEntries(Object.entries(gap)
+            .map(([k,v])=>[k,typeof v==="string"?v:round(v)]))}));
+      const inspect=stats.every((m,i)=>m.middle.ticks>0&&m.middle.positive===m.middle.ticks&&
+        m.middle.contacts===m.middle.ticks&&((i%2)===(route==="main"?1:0)?m.middle.nose===m.middle.ticks:m.middle.nose===0));
+      const all=stats.every(m=>m.all.ticks===m.all.contacts&&m.all.ticks===m.all.positive&&m.all.offRailNs===0);
+      const stop={x:round(p.s),y:round(p.y),z:round(p.z),speedMps:round(p.speed),errorM:round(endError)};
+      const critical=Object.entries(impulses).sort((a,b)=>b[1]-a[1]);
+      legs.push({dir,ticks:frames.length,finished,stop,observedLossTicks:badTick,unseatedSubsteps,occupied,bothRear,bothFront,
+        peakSpeedMps:round(peak),maxBodyAbsLateralM:round(lat),maxLiftM:round(maxLift),minLiftM:round(minLift),
+        wheels:stats,fullContactAndLoad:all,middleContactAndLoad:inspect,
+        strongestCollisionsNs:critical.slice(0,6),bodyOrNonrail:critical.filter(([k])=>/^body\.|tie_|sleeper|stand|lever/.test(k))});
+      rows.push({dir,frames});
+      if(!finished)break;
+    }
+    return {route,filletM:setup.fillet??options.fillet,substeps:a.substeps,
+       reverse:legs.length>1?"ATTEMPTED":"NOT RUN",oneSet:tr.sameSet(),state:tr.state(),deniedWhileOccupied:denials,legs,lost,rows};
+  }finally{a.free()}
+}
+
+export function runBench(host,models,scene,render){
+  const start=performance.now();
+  const failures=["nose","lock"].map(id=>failureStop(host,models,scene,id));
+  const trials=[roll(host,models,scene,"main",{fillet:0,show:!!render},render),
+       roll(host,models,scene,"main",{}),
+       roll(host,models,scene,"branch",{fillet:0}),roll(host,models,scene,"branch",{})];
+  return {schema:"m2.b3.rolling.v1",testSeconds:(performance.now()-start)/1000,
+     hostStep:host.step,fixtureKg:280,failures,trials,
+     force:"Isolated external drawbar force along measured vehicle heading only. No A movement authority.",
+     positionFrame:"X forward, Y up, +Z to diverging side; 0,0,0 is the 28m bench origin",
+     traceColumns:["tick","x","z","y","vx","vz","station","lateral","lockRoute","occupied","netN","sideDampingN",...sideNames],
+     wheelColumns:["missingSubsteps","positiveSubsteps","verticalNs","noseNs","offRailNs","axleOffsetM"],
+     physicsGate:"HOLD",authority:"HOLD",android:"NOT RUN"};
+}
