@@ -1,3 +1,4 @@
+import { echoRockFinish } from "../cartography/echo-rock-finish";
 import { cellAt } from "../cartography/cells";
 import { studies } from "../cartography/active";
 import { walkingBand } from "../cartography/geology";
@@ -487,21 +488,24 @@ export function caverns(scene: T.Scene, phys: Physics, collection: T.Group) {
 
 // Both old and newly cut galleries use the same vein, caustic and fog response.
 
-export function mineStone(clock: { value: number }, originX = 0, rimSeed?: number, survey=false, tide=false) {
-  const rim = rimSeed !== undefined;
+export function mineStone(clock: { value: number }, originX = 0, rimSeed?: number, survey=false, tide=false, echoSurfaceY?: number) {
+  const rim = rimSeed !== undefined, echo=echoSurfaceY!==undefined;
   const material = new T.ShaderMaterial({
     side: T.DoubleSide,
     vertexColors: true,
 
     uniforms: {
       clock, originX: { value: originX },
+      ...(echo ? { echoSurfaceY:{value:echoSurfaceY} } : {}),
       ...(rim ? { westRimPhase: { value: westPhase(rimSeed!) } } : {}),
     },
     vertexShader: `varying vec3 at,tint;
    ${survey?"attribute vec3 survey; varying vec3 surveyMark;":""}
    ${tide?"attribute float tidePatina, mineTread; varying float tidalMark, tread;":""}
-   void main(){at=position;tint=color;${tide?"tidalMark=tidePatina; tread=mineTread;":""}${survey?"surveyMark=survey;":""}gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+   ${echo?"attribute float echoFace; varying float echoMark;":""}
+   void main(){at=position;tint=color;${echo?"echoMark=echoFace;":""}${tide?"tidalMark=tidePatina; tread=mineTread;":""}${survey?"surveyMark=survey;":""}gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
     fragmentShader: `varying vec3 at,tint;uniform float clock,originX;
+   ${echo?`varying float echoMark; uniform float echoSurfaceY; ${echoRockFinish}`:""}
    ${rim ? westFinish : ""}
    ${survey ? regionalFinish : ""}
    ${tide?"varying float tidalMark, tread;":""}
@@ -527,6 +531,7 @@ export function mineStone(clock: { value: number }, originX = 0, rimSeed?: numbe
       float inset=(1.-smoothstep(.48,1.45,along))*(.8+.2*smoothstep(.06,.15,grain));
       col=mix(col,vec3(.175,.137,.094)*(.86+.19*glow)-.018*abs(veins),.52*inset);
     }` : ""}
+    ${echo?"col=echoErodedFace(col,at,n,echoSurfaceY,echoMark);":""}
     float haze=1.-exp(-.019*length(cameraPosition-(at+vec3(originX,0.,0.))));
     gl_FragColor=vec4(mix(col,vec3(.035,.074,.16),haze),1.);
     #include <colorspace_fragment>
