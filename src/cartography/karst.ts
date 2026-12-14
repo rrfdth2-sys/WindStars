@@ -3,7 +3,7 @@
 // module headlessly; no Three.js, DOM, collision world or timers here.
 import { cellAt } from "./cells";
 import { fitMine } from "./mine-kit";
-import { footprintAt, walkingBand, isWestRaisedHeaderRecord } from "./geology";
+import { footprintAt, walkingBand, isWestRaisedHeaderRecord, isWestLoopDensityRecord } from "./geology";
 import { wallMount } from "./wall-mount";
 import type { Bed, Study } from "./geology";
 import type { Feature } from "./layout";
@@ -672,6 +672,7 @@ export function shapeRock(plan: Study, models: Feature[] = []) {
   function finish() {
     if (preserveLegacy) for (const f of models) shelf(f);
     for (const f of plan.fittings ?? []) {
+      if(isWestLoopDensityRecord(f))continue; // host adds only if all native bearing checks pass
       const c = cellAt(...f.at)!,
         bed = own(c)!;
       fitMine(f, c.floor(...f.at), bed, {
