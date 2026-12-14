@@ -1,4 +1,4 @@
-import {edgeDistance,insideRing,insideWorld,oldWorld,RENDER_EDGE} from "./exterior";
+import {edgeDistance,insideRing,insideWorld,oldWorld,LEGACY_EDGE,RENDER_EDGE} from "./exterior";
 import embedded from "./districts.json";
 import { indexOf, sample, within, type District } from "./region";
 import type { Point } from "./layout";
@@ -84,6 +84,11 @@ export function raised(
   const d = districts.length && (districtAt(x, z) ||
     (!oldWorld(x,z) && exteriorDistricts.find(q=>within(q.field.bounds,x,z)
       && edgeDistance(q.exterior!.ring,x,z)<=2.5)));
+  // The original shader computes cavity lighting at ±2 m and normals at ±1 m.
+  // The first two immutable rows are not allowed through the Forge millimetre
+  // quantizer: sub-millimetre heights there would change B24's edge shading.
+  if (d && d.exterior && Math.max(Math.abs(x), Math.abs(z)) <= LEGACY_EDGE + 2)
+    return base(x,z);
   return d ? sample(d.field, x, z, base) : base(x, z);
 }
 export function pigment(x: number, z: number) {

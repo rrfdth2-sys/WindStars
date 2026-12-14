@@ -1,0 +1,12 @@
+
+> wind-and-stars@0.4.0 test:forge
+> node tests/forge-terrain.mjs && node tests/forge-roads.mjs && node tests/forge-compile.mjs && node tests/forge-objects.mjs
+
+PASS 14 brushes · 1m lattice · unaffected border · reproducibility · undo/redo · schema roundtrip · 7 invalid/unsafe cases
+PASS 6 path profiles · 3m continuous gauge · exact controls · steep span rejected · curved tunnel opt-in · legacy grid guard
+首次生成: 67.92ms
+静态结果 [{"id":"jade-valley","title":"栖灯谷","editedMeters":14183,"ways":5,"structures":4,"features":85,"models":77,"distinct":6,"triangles":257308}] warnings [ 'RAPIER_REQUIRED', 'RIDE_REQUIRED', 'ART_REVIEW' ]
+独立复现: 37.244ms
+PASS repeat f66bbf1ceefa49b7f9b2aaac699fcee6c9c8ec2bd388cd4a7c9377cbe1603173 · delta compile · pin/delete · selection · 12 negative cases · real playtest pending
+PASS water API 1 preview isolation, bounds, links, slope and source budget
+PASS multiselection · local overrides · lock guard · replace · align · snap · grouped prefab · transform · restore · delete
