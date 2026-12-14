@@ -11,7 +11,7 @@ const started=performance.now();
 const {rows,label="environment",captureIdSamples=false,gameViewport=[1110,650],joints=[]}=JSON.parse(readFileSync(fixture));
 assert(gameViewport.length===2&&gameViewport.every((v,i)=>Number.isSafeInteger(v)&&v>=(i?450:760)&&v<=1400));
 assert(rows.every(q=>typeof q.id==="string"&&q.layers.every(l=>["L0","L-1"].includes(l))));
-assert(rows.length>2&&rows.length<=12);
+assert(rows.length>2&&rows.length<=60);
 const project=JSON.parse(readFileSync(base));
 const api=await loadForge(), hold=[];
 const sha=b=>createHash("sha256").update(b).digest("hex");
@@ -71,9 +71,8 @@ await withBrowser(async(page)=>{
   }catch(e){hold.push({id:q.id,phase:"studio",reason:String(e.message).slice(0,180)});}
  }
  studioMs=performance.now()-t;
-},{isMobile:false,hasTouch:false,viewport:{width:900,height:650}});
-await withBrowser(async(page)=>{
- const t=performance.now();
+ await page.setViewportSize({width:gameViewport[0],height:gameViewport[1]});
+ const runtimeStart=performance.now();
  await manual(page);
  page.on("request",r=>{const p=new URL(r.url()).pathname;if(p.startsWith("/e10b-assets/objects/"))network.push(p.split("/").at(-1));});
  await page.addInitScript(data=>sessionStorage.setItem("windstars.studio.trial.2",JSON.stringify(data)),{
@@ -140,8 +139,8 @@ await withBrowser(async(page)=>{
  }
  assert.deepEqual([...new Set(network)].sort(),planApproved(data).objects.map(r=>r.path).sort());
  assert(network.length===pack.objects.length,"duplicate source binaries requested on area transfer");
- runtimeMs=performance.now()-t;
-},{isMobile:false,hasTouch:false,viewport:{width:gameViewport[0],height:gameViewport[1]}});
+ runtimeMs=performance.now()-runtimeStart;
+},{isMobile:false,hasTouch:false,viewport:{width:900,height:650}});
 const jointsResult=joints.map(({layer,left,right})=>{
  const a=runtime[left]?.[layer]?.bounds,b=runtime[right]?.[layer]?.bounds;
  assert(a&&b,"the two actual game instances did not independently pass");
@@ -152,7 +151,7 @@ const jointsResult=joints.map(({layer,left,right})=>{
  return {left,right,layer,gap,spanY,spanZ,collider:false,proves:"visual-only measured seam, never load-bearing or navigable"};
 });
 const report={schema:"windstars.e10b.environment-fixture.1",reviewOnly:true,label,territory:"level dry example regions; no aquatic or official map",
-oneStudioBoot:1,oneRuntimeBoot:1,projectSha256:sha(JSON.stringify(data)),hold,
+oneStudioBoot:1,oneRuntimeBoot:1,oneBrowserBoot:1,projectSha256:sha(JSON.stringify(data)),hold,
 seconds:{compile:+(compileMs/1000).toFixed(3),studio:+(studioMs/1000).toFixed(3),runtime:+(runtimeMs/1000).toFixed(3),
   total:+((performance.now()-started)/1000).toFixed(3)},
 memory,joints:jointsResult,pack:{areas:pack.areas,objects:pack.objects.length,bytes:pack.releaseBytes},

@@ -28,7 +28,8 @@ def run(stage,recipe,out,revision):
     raw_stage=read(stage/"stage.json")
     stage_rows={p["id"]:p for p in raw_stage["rows"]}
     assert revision=="HEAD" or re.fullmatch(r"[a-f0-9]{7,40}",revision),"expected an exact source revision"
-    assert minimal<=len(q["rows"])<=12 and len(set(p["id"] for p in q["rows"]))==len(q["rows"])
+    limit=60 if q["schema"]=="windstars.e10b.cohort-fixture.1" else 12
+    assert minimal<=len(q["rows"])<=limit and len(set(p["id"] for p in q["rows"]))==len(q["rows"])
     if sum(p["id"] in stage_rows for p in q["rows"])<minimal:
         raise ValueError("not enough eligible assets for this live fixture; inspect the staged quarantine rows")
     out.mkdir(parents=True,exist_ok=True)
