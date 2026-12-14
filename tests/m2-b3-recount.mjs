@@ -11,7 +11,16 @@ for(const [fn,expected] of Object.entries(r.sourceSha256))assert.equal(hash(fs.r
 assert(r.hostUnchanged&&r.rolling.authority==="HOLD"&&r.rolling.physicsGate==="HOLD");
 assert.equal(r.rolling.trials.length,rows.length);
 assert(r.negatives.length>=14&&r.negatives.every(v=>!v.permit&&!v.handshake&&v.brake==="emergency"));
-const slide=r.scenario?.startsWith("slide-");
+const steel=r.scenario?.startsWith("steel-");
+const slide=steel||r.scenario?.startsWith("slide-");
+if(steel){
+  const w=r.stroke.slider;
+  assert.equal(w.densityKgM3,7850);
+  assert.equal(w.massKg.length,16);
+  assert(Math.abs(w.totalKg-51.54953824017256)<1e-5);
+  assert(Math.abs(w.physicalKg-w.totalKg)<1e-4);
+  assert(w.sumIgnoringOverlapKg>w.totalKg);
+}
 if(slide||r.scenario?.startsWith("guard-")){
   const reference=JSON.parse(fs.readFileSync(slide?"checks/m2/b3-slide-geometry.json":"checks/m2/b3-guard-geometry.json"));
   assert.equal(r.privateCollisionSha256,reference.sha256);

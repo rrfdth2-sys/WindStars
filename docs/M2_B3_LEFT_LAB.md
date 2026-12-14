@@ -373,3 +373,35 @@ edge is rejected, as are four more chair corruptions and four guide corruptions.
   Receipts: `checks/m2/b3-slide-geometry.json`, `b3-rolling-10.json`,
   `b3-rolling-10-recount.json`. Next: measure rod mass from the steel stock,
   retaining all position, speed and impact thresholds.
+
+### Measured prismatic stock (rolling-11, low-speed shunt)
+
+Same private revision 6 GLB, `steel-shunt` in the host command.
+`node tests/m2-b3-stock.test.mjs` exercises overlap, face adjacency,
+disconnection and invalid sections (three positive and five negative).
+The previous ad hoc 8 kg connecting-rod mass cannot represent these 16
+solid steel sections. Their total box volume × candidate steel density
+would give 53.355 kg, overcounting weld intersections. Exact occupied
+volume × 7850 kg/m³ yields **51.549538 kg** (independent Python corner
+integration and JS sweep). Actual solver slider mass **51.549541 kg**.
+The slide is prismatic: this is not a rotational mass tensor or a
+manufacturer calibration. Car and suspension unchanged from rolling-10.
+No added actuator, route force or looser threshold.
+
+* The real Chromium fixture repeated 18 stationary negative cases, two
+  measured test stops (19.113 mm in 7 ticks from ≈0.350 m/s), six alternating
+  changes, the 100 N pin comparison (0.095 mm pinned, 1.834 mm withdrawn)
+  and a continuous loaded branch/main/branch/main cycle with both directions
+  at 1.2 m/s. All eight rail legs completed, measured stops within 11.345 mm,
+  3,846 occupied throws refused. One physical assembly; no respawn.
+* Independent trace recount: 5,081 rolling ticks, 121,944 wheel-substeps,
+  zero missing upward-facing manifolds, zero entire zero-load ticks, zero
+  off-steel tread impulse ticks. All eight centre-window checks held.
+  **52 unloaded wheel-substeps**, however. Minimum signed flange distance:
+  guide −0.324 mm (the earlier blunt-guide comparison was −2.262 mm),
+  track head −0.615 mm, tie +7.270 mm. Peak measured axle lateral offset
+  25.711 mm; peak chassis rise 0.446 mm. Per-leg raw vertical residual
+  −4.49% to +2.58%. Bench P95 before render 14–28 ms; not a device result.
+* **HOLD**. This isolated test is a drawbar test, not A-issued live movement.
+  Review zero-reaction gaps separately, including under higher target speeds.
+  See `checks/m2/b3-rolling-11.json` and `b3-rolling-11-recount.json`.

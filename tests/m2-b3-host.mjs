@@ -7,9 +7,10 @@ import {withBrowser,manual,ready} from "./browser.mjs";
 
 const hash=b=>createHash("sha256").update(b).digest("hex");
 const [file,out,mode='comparison']=process.argv.slice(2);
-assert(['comparison','sequence','shunt','critical','guard-shunt','guard-critical','slide-shunt','slide-critical'].includes(mode));
+assert(['comparison','sequence','shunt','critical','guard-shunt','guard-critical','slide-shunt','slide-critical','steel-shunt','steel-critical'].includes(mode));
 const col=readFileSync(file);
-const slide=mode.startsWith("slide-"),guided=slide||mode.startsWith("guard-");
+const steel=mode.startsWith("steel-");
+const slide=steel||mode.startsWith("slide-"),guided=slide||mode.startsWith("guard-");
 const proof=JSON.parse(readFileSync(slide?"checks/m2/b3-slide-geometry.json":guided?"checks/m2/b3-guard-geometry.json":"checks/m2/b3-private-geometry.json"));
 if(slide){
  assert.equal(proof.bladeSeats.bladeJoinCorners,56);
@@ -28,7 +29,7 @@ mkdirSync(out,{recursive:true});
 await withBrowser(async(page,context,url,browser)=>{
  await page.route("**/__m2_single.glb",r=>r.fulfill({contentType:"model/gltf-binary",body:col}));
  await manual(page);await page.goto("/");await ready(page);
- const record=await page.evaluate(async mode=>{
+ const record=await page.evaluate(async ({mode,steel})=>{
    const sequence=mode!=="comparison";
    const deps=await import("/tests/m01p-host-deps.ts");
    const {preflight}=await import("/tests/m2-b3-safety.mjs");
@@ -37,7 +38,7 @@ await withBrowser(async(page,context,url,browser)=>{
    const {scene,camera,renderer,phys,p}=debug;
    const before=()=>JSON.stringify([localStorage,sessionStorage,p.toArray(),phys.carriers.length]);
    const initial=before();
-   const models={single:(await new GLTFLoader().loadAsync("/__m2_single.glb")).scene};
+   const models={steelRod:steel,single:(await new GLTFLoader().loadAsync("/__m2_single.glb")).scene};
    const render=(rig)=>{
       const X=rig.origin.X+rig.group.position.x,
             Y=rig.origin.Y+rig.group.position.y,Z=rig.origin.Z+rig.group.position.z;
@@ -54,20 +55,20 @@ await withBrowser(async(page,context,url,browser)=>{
      r.impulseWitness=reactionWitness(deps,models,scene);
    }
    return {hostUnchanged:initial===before(),three:T.REVISION,rapier:R.version(),...r};
- },guided?mode.slice(6):mode);
+ },{mode:guided?mode.slice(6):mode,steel});
  assert(record.hostUnchanged);
  record.chromium=browser.version();record.fixtureId=proof.asset;record.scenario=mode;
  const rows=record.rolling.trials.map(t=>{const data=t.rows;delete t.rows;
       return {route:t.route,filletM:t.filletM,targetMps:t.targetMps,data};});
  const trace=JSON.stringify(rows)+"\n";
- writeFileSync(join(out,"m2-b3-private-traces-v10.json"),trace);
+ writeFileSync(join(out,"m2-b3-private-traces-v11.json"),trace);
  record.rolling.privateTraceSha256=hash(trace);
  record.privateCollisionSha256=hash(col);
- const img=join(out,"left-b3-rolling-v10.png");
+ const img=join(out,"left-b3-rolling-v11.png");
  await page.screenshot({path:img,timeout:90000});
  record.imageSha256=hash(readFileSync(img));
  record.sourceSha256=Object.fromEntries(["m2-b3-safety.mjs","m2-b3-roll.mjs","m2-b3-assembly.mjs","m2-b3-host.mjs",
-     "m2-b3-reaction.mjs","m2-native-rig.mjs","m2-steel-head.mjs","m01m2-seat-interlock.mjs","m01m-lever-gate.mjs"]
+     "m2-b3-reaction.mjs","m2-b3-stock.mjs","m2-native-rig.mjs","m2-steel-head.mjs","m01m2-seat-interlock.mjs","m01m-lever-gate.mjs"]
      .map(k=>[k,hash(readFileSync("tests/"+k))]));
  writeFileSync(join(out,"m2-b3-rolling.json"),JSON.stringify(record,null,2)+"\n");
  console.log(JSON.stringify({host:record.hostUnchanged,branch:record.stroke.cycles[0].final,negative:record.negatives.length,

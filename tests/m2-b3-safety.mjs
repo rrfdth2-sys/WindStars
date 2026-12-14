@@ -199,7 +199,7 @@ function fullStroke(host,models,scene,render,deepSolve=false){
        prematureLockTicks:early,mid,final:snapshot(final)});
      if(lap===0)render?.(a);
    }
-   return {initial:start,samePhysicalBodies:tr.sameSet(),permanentJointCount:6,additionalCatches:3,
+   return {initial:start,slider:tr.slider,samePhysicalBodies:tr.sameSet(),permanentJointCount:6,additionalCatches:3,
       strokeTicks:cycles.length*130,cycles,controlWitness:"hypothetical matching grant recognised at rest; not sent to traction"};
  }finally{a.free()}
 }

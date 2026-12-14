@@ -1,0 +1,12 @@
+import assert from "node:assert/strict";
+import {integrateStock} from "./m2-b3-stock.mjs";
+const box=(lo,hi)=>({lo,hi}),a=box([0,0,0],[1,1,1]),b=box([.5,0,0],[1.5,1,1]);
+assert.deepEqual(integrateStock([a,b],4),{densityKgM3:4,massKg:[3,3],totalKg:6,sumIgnoringOverlapKg:8});
+assert(Math.abs(integrateStock([a,b,a],4).totalKg-6)<1e-12);
+assert.equal(integrateStock([a,box([1,0,0],[2,1,1])],4).totalKg,8);
+assert.throws(()=>integrateStock([],1),/COUNT/);
+assert.throws(()=>integrateStock([a],NaN),/DENSITY/);
+assert.throws(()=>integrateStock([a,box([1.001,0,0],[2,1,1])],4),/DETACHED/);
+assert.throws(()=>integrateStock([a,box([1,1,0],[2,2,1])],4),/DETACHED/);
+assert.throws(()=>integrateStock([box([0,0,0],[1,0,1])],4),/EXTENT/);
+console.log("M2 stock: three union checks and five refusals; physics NOT RUN here.");

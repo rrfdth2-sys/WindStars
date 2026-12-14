@@ -1,3 +1,4 @@
+import {weighRod} from "./m2-b3-stock.mjs";
 // One opt-in COL asset, one world. No route-specific colliders are swapped.
 // Sensor data comes from Rapier bodies / queries, never from commands or meshes.
 import { createM2SeatInterlock } from "./m01m2-seat-interlock.mjs";
@@ -57,6 +58,7 @@ export function oneAssembly({R,T,w,group,models,origin,show,options}){
  // contact tolerance (1 mm) would swallow it. Candidate local world only.
  w.integrationParameters.normalizedAllowedLinearError=.00005;
  if(options.deepSolve)w.numInternalPgsIterations=4;
+ let slider=null;
  const anchor=w.createRigidBody(R.RigidBodyDesc.fixed().setTranslation(...shift.toArray()).setRotation(base));
  const parts=new Map(),steel=new Map(),extras=new Map(),owned=new Set();
  const grade=(name)=>parts.get(name);
@@ -79,14 +81,20 @@ export function oneAssembly({R,T,w,group,models,origin,show,options}){
      R.RigidBodyDesc.fixed();
    node.body=w.createRigidBody(d.setTranslation(...game.toArray()).setRotation(q));
    if(motion)node.body.setAdditionalSolverIterations(options.deepSolve?12:8);
+   if(role==="rod"&&models.steelRod)slider=weighRod(m.geometry);
    for(const [i,desc] of descs.entries()){
      const name=(i>=node.top?"link_":"")+m.name+":"+i;
      // Candidate steel density (kg/m³), not supplied or calibrated A2 mass.
      if(motion==="hinge_y")desc.setDensity(7850);
+     else if(role==="rod"&&slider)desc.setMass(slider.massKg[i]);
      else if(motion)desc.setMass(masses[role]/descs.length);
      const c=w.createCollider(desc.setFriction(0).setRestitution(0),node.body);
      node.cols.push(c);owned.add(c.handle);
      (isRail&&i<node.top?steel:extras).set(name,c);
+   }
+   if(role==="rod"&&slider){
+     slider.physicalKg=node.body.mass();
+     check(Math.abs(slider.physicalKg-slider.totalKg)<1e-4,"WEIGHT_DRIFT");
    }
    if(motion){
      const a=V();a[node.axis]=1;
@@ -337,6 +345,6 @@ export function oneAssembly({R,T,w,group,models,origin,show,options}){
  const sameSet=()=>parts.size===original.length&&original.every((n,i)=>intact(n)&&parts.get(ref[i][0])===n&&
     n.body.handle===ref[i][1]&&n.joint?.handle===ref[i][3]&&n.cols.length===ref[i][2].length&&
     n.cols.every((c,j)=>c.handle===ref[i][2][j]));
- return {steel,extras,info,parts,sync,sensors,drive,m2Input,request,withdraw,removeCatch,blocker,sameSet,
+ return {steel,extras,info,slider,parts,sync,sensors,drive,m2Input,request,withdraw,removeCatch,blocker,sameSet,
   state:()=>({phase,goal,elapsed,trip}),ids};
 }
