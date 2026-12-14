@@ -1,0 +1,88 @@
+{
+  "locked": {
+    "stockStrata": "ed45670:src/world/strata.ts",
+    "existingWestCenterX": -144,
+    "stockBoundsSample": [
+      {
+        "z": -88,
+        "floor": -9.7,
+        "halfWidth": 10
+      },
+      {
+        "z": -78,
+        "floor": -9.7,
+        "halfWidth": 8.6
+      },
+      {
+        "z": -75,
+        "floor": -9.7,
+        "halfWidth": 4.4
+      },
+      {
+        "z": -74,
+        "floor": -9.7,
+        "halfWidth": 3
+      },
+      {
+        "z": -70,
+        "floor": -7.7,
+        "halfWidth": 3
+      }
+    ]
+  },
+  "candidateA": {
+    "begin": [
+      -138,
+      -9.7,
+      -88
+    ],
+    "end": [
+      -134,
+      -6.36025,
+      -70
+    ],
+    "formula": "XZ subdivided straight for screening, plus 2m linear easing of grade at each end",
+    "scope": "exploration foot only; no use of old floor as raised ramp"
+  },
+  "candidateB": {
+    "begin": [
+      -138,
+      -9.7,
+      -78
+    ],
+    "via": [
+      -127,
+      -75
+    ],
+    "end": [
+      -134,
+      -6.36025,
+      -70
+    ],
+    "formula": "meandering eastward side from known west ledge over an unmapped area; 2m grade easing at ends; plan corners NOT a final walking or rail geometry",
+    "westernSwingRefusedVia": [
+      -145,
+      -75
+    ]
+  },
+  "limits": {
+    "halfWidth": 3,
+    "fullHeadroom": 3,
+    "grade": 0.22,
+    "weld": 0.05,
+    "rock": 6.5,
+    "fern": 9
+  },
+  "screened": {
+    "early": {
+      "planM": 18.439089,
+      "idealEasedPeak": 0.203159069,
+      "stockOverlap": "At planned departure x=-138,z=-88 y=-9.7, legacy selenite has center x=-144, halfwidth10, floor -9.7; proposed point is inside standable/resumable stock; unmodified route is not independent"
+    },
+    "side": {
+      "planM": 20.00408,
+      "idealEasedPeak": 0.185499625,
+      "cutReserveStatus": "UNKNOWN outside original surveyed X span; test corner easing must retain >=17.180682m arclength, requires M02 three dimensional separator and independent legacy volume"
+    }
+  }
+}
