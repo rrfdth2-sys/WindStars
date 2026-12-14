@@ -2,6 +2,9 @@
 
 ## 最新跨会话交接 · 2026-12-13（优先于下文历史）
 
+### 坡地护边真实承托负控通过 · 2026-12-14（UTC+8）
+P2 [9b81296 实坡回执摘要](https://github.com/rrfdth2-sys/WindStars/blob/9b81296b23ebe5a32a7f0d8639e2578570acc607/checks/e10b/bridging/grounded-fit-support-proof-eda1f54-summary.json) 与同提交 `.json.gz` 原始数据：源码 eda1f54，真实室外试片（−8,120.25），14/14、2224 步，实际自然地面起落，零离地/攀爬。正例真实支撑和构件支撑同时有；负例十线各 20 点结构断开，上端五线全缺实际支撑，下端五线土坡继续承托、未假装跌落。原 JSON SHA-256 d22545407983f8a14f2137723c88acd2d1ba3570906f4fdbe1b26d937c6d45cc。仅验证一个受控实坡场景，不批准正式素材或部署。顺接只读导出样板验收元数据/拒绝变更；P3 连续坡面宿主仍在复验，P4 正式接驳继续 HOLD。
+
 ### 新一批：双层数据输入通过，坡面与承托继续迭代 · 2026-12-14（UTC+8）
 P3 [6038996 工坊数据合同与回执](https://github.com/rrfdth2-sys/WindStars/blob/6038996d1d6c2a40289f40215b707ceb2fa0d8a2/docs/MOUNTAIN_P3_AUTHORED_TRIAL.md)：精确 9fda187 TypeScript 与真实浏览器双样板成功（−5/−17m 和 −6/−18m 组分别识别，指纹分别隔离，缺数据／中途被改拒绝），原双层冷启动旧档保护继续通过，生产模式本地 Web 构建不含开发试走入口标记。已从已验收点接续下一批：独立连续高程接缝原型，不做正式坡面。P2 [c6d812b 木阶实坡回执](https://github.com/rrfdth2-sys/WindStars/blob/c6d812b62dbbea3eed225f6252c4795230c838d6/checks/e10b/bridging/grounded-fit-held-gap-c01f786.json)：（−8,120.25）实坡 14 条、2224 步均上/下自然地面，浸没/埋地约束和正例通过；移除低边接头后土坡可承托，旧检查无法识别结构断开，总体仍 HOLD。已从 eda1f54 启动分开检测结构、地表和整世界真实支撑，留存旧失败原始回执。P4 等候连续高程，P1 测完本独立生产入口。没有发版或施工正式山体。
 
