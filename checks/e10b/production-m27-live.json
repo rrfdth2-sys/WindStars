@@ -1,0 +1,308 @@
+{
+  "schema": "windstars.e10b.environment-fixture.1",
+  "reviewOnly": true,
+  "label": "dry-mountain-shoulder-and-masonry-m27",
+  "territory": "level dry example regions; no aquatic or official map",
+  "oneStudioBoot": 1,
+  "oneRuntimeBoot": 1,
+  "oneBrowserBoot": 1,
+  "projectSha256": "4eba9c54beb324ecb096fecd1e13fafbf68a63b25e3ffa88b14bbc3ee8623252",
+  "hold": [
+    {
+      "id": "kaykit:resource-bits:Stone_Chunks_Large",
+      "phase": "source",
+      "reason": "The expression evaluated to a falsy value:\n\n  assert(item&&item.model.path.endsWith(\".gltf\")&&item.colliders.length===0&&item.source.license===\"CC0-1.0\"\n"
+    },
+    {
+      "id": "kaykit:resource-bits:Stone_Bricks_Stack_Large",
+      "phase": "source",
+      "reason": "The expression evaluated to a falsy value:\n\n  assert(item&&item.model.path.endsWith(\".gltf\")&&item.colliders.length===0&&item.source.license===\"CC0-1.0\"\n"
+    },
+    {
+      "id": "qtn:nature:RockPath_Round_Thin",
+      "phase": "source",
+      "reason": "The expression evaluated to a falsy value:\n\n  assert(item&&item.model.path.endsWith(\".gltf\")&&item.colliders.length===0&&item.source.license===\"CC0-1.0\"\n"
+    },
+    {
+      "id": "qtn:nature:RockPath_Square_Thin",
+      "phase": "source",
+      "reason": "The expression evaluated to a falsy value:\n\n  assert(item&&item.model.path.endsWith(\".gltf\")&&item.colliders.length===0&&item.source.license===\"CC0-1.0\"\n"
+    },
+    {
+      "id": "qtn:nature:RockPath_Square_Wide",
+      "phase": "source",
+      "reason": "The expression evaluated to a falsy value:\n\n  assert(item&&item.model.path.endsWith(\".gltf\")&&item.colliders.length===0&&item.source.license===\"CC0-1.0\"\n"
+    }
+  ],
+  "seconds": {
+    "compile": 0.363,
+    "studio": 7.599,
+    "runtime": 58.32,
+    "total": 66.942
+  },
+  "memory": {
+    "e10b-dry-bank": {
+      "state": {
+        "id": "e10b-dry-bank",
+        "assets": 2,
+        "instances": 2,
+        "draws": 2,
+        "fixed": 0,
+        "status": "active"
+      },
+      "pool": {
+        "residentModelPrototypes": 2,
+        "residentObjectBytes": 52819,
+        "gpuTextureObjects": 1
+      }
+    }
+  },
+  "joints": [],
+  "pack": {
+    "areas": [
+      {
+        "id": "e10b-dry-bank",
+        "ids": [
+          "kaykit:dungeon:wall_corner_small",
+          "kaykit:dungeon:wall_endcap"
+        ],
+        "instances": 2,
+        "triangles": 445,
+        "solidMeshTriangles": 0,
+        "upperDraws": 2,
+        "colliders": 0,
+        "bytes": 52819,
+        "gpuBaseTextureBytes": 4194304,
+        "objects": [
+          "734021adb62a6f324f8c72d88d9134586c0cff1a318eb416a86af2c9f4436553.bin",
+          "76f2cfd6748635c939e207845eacb96ff8cf0d2eeaf29071ebb05887c952c02d.bin",
+          "861a008b211f621fff3544a3e69177ad82792646b4366552a2d5544d0d09df0b.gltf",
+          "b225356e8efe82ac6c03085ce372f71ff87051464e02738716aa5d08fff6ad02.gltf",
+          "ceb331d6ed53273da5e26808560bca8496f8f6ebc12d83b570c0e317560f1d03.png"
+        ]
+      }
+    ],
+    "objects": 5,
+    "bytes": 52819
+  },
+  "checks": [
+    {
+      "id": "kaykit:dungeon:wall_corner_small",
+      "source": {
+        "archiveSha256": "6acb859d1aefae074f937d1e6f13656a7312b2bdb6d9f1232ebdade8d93d6a1c",
+        "author": "Kay Lousberg",
+        "license": "CC0-1.0",
+        "licenseSha256": "3ad9bfddc7e218841ee558f6c462369230021192183a29e5ed1793942c752290",
+        "publisher": "https://kaylousberg.itch.io/kaykit-dungeon-pack",
+        "sourceFiles": [
+          {
+            "bytes": 17047,
+            "sha256": "ceb331d6ed53273da5e26808560bca8496f8f6ebc12d83b570c0e317560f1d03",
+            "uri": "dungeon_texture.png"
+          },
+          {
+            "bytes": 16316,
+            "sha256": "76f2cfd6748635c939e207845eacb96ff8cf0d2eeaf29071ebb05887c952c02d",
+            "uri": "wall_corner_small.bin"
+          }
+        ],
+        "sourcePath": "KayKit_Dungeon_Pack_1.1_FREE/Assets/gltf/wall_corner_small.gltf",
+        "sourceSetSha256": "5327387d8dc5504cf358d43531bd85526e83c103f34c7278e2745405e32d3145",
+        "sourceSha256": "e55b08d1c3e927a51e1dc5138d54a122af7c863f3819a0a6e22a2a391e1a2f95"
+      },
+      "artifact": "861a008b211f621fff3544a3e69177ad82792646b4366552a2d5544d0d09df0b.gltf",
+      "triangles": 223,
+      "nominalSize": [
+        0.255,
+        0.68,
+        0.255011
+      ],
+      "placementLayers": [
+        "L0"
+      ],
+      "studio": {
+        "rendered": true,
+        "seconds": 3.146
+      },
+      "runtime": {
+        "L0": {
+          "size": [
+            0.25500024586916226,
+            0.6800000071525574,
+            0.2550106167794297
+          ],
+          "bounds": {
+            "min": [
+              44.32250006020069,
+              8,
+              184.47249512135983
+            ],
+            "max": [
+              44.57750030606985,
+              8.680000007152557,
+              184.72750573813926
+            ]
+          },
+          "bottom": 8,
+          "kind": "opaque",
+          "alphaTest": [
+            0
+          ],
+          "pixels": [
+            {
+              "live": {
+                "changed": 13192,
+                "averageDelta": 105,
+                "box": [
+                  38,
+                  0,
+                  134,
+                  167
+                ]
+              },
+              "disabledMask": null,
+              "graphicsOK": true
+            },
+            {
+              "live": {
+                "changed": 12103,
+                "averageDelta": 78,
+                "box": [
+                  38,
+                  3,
+                  133,
+                  167
+                ]
+              },
+              "disabledMask": null,
+              "graphicsOK": true
+            }
+          ],
+          "draws": 1,
+          "triangles": 223,
+          "simpleMaterial": true,
+          "pbrMaps": false,
+          "worldPigment": true,
+          "stand": true,
+          "surface": 8.000000114440917,
+          "layer": "L0",
+          "wet": false,
+          "farCulled": true,
+          "returns": true,
+          "actualSampleSha256": "f35f24f15819e5dc627d3cfa5d0578e1047bd71d00408127a61778db9424f7f9",
+          "seconds": 15.138
+        }
+      },
+      "technicalPass": true
+    },
+    {
+      "id": "kaykit:dungeon:wall_endcap",
+      "source": {
+        "archiveSha256": "6acb859d1aefae074f937d1e6f13656a7312b2bdb6d9f1232ebdade8d93d6a1c",
+        "author": "Kay Lousberg",
+        "license": "CC0-1.0",
+        "licenseSha256": "3ad9bfddc7e218841ee558f6c462369230021192183a29e5ed1793942c752290",
+        "publisher": "https://kaylousberg.itch.io/kaykit-dungeon-pack",
+        "sourceFiles": [
+          {
+            "bytes": 17047,
+            "sha256": "ceb331d6ed53273da5e26808560bca8496f8f6ebc12d83b570c0e317560f1d03",
+            "uri": "dungeon_texture.png"
+          },
+          {
+            "bytes": 16436,
+            "sha256": "734021adb62a6f324f8c72d88d9134586c0cff1a318eb416a86af2c9f4436553",
+            "uri": "wall_endcap.bin"
+          }
+        ],
+        "sourcePath": "KayKit_Dungeon_Pack_1.1_FREE/Assets/gltf/wall_endcap.gltf",
+        "sourceSetSha256": "78cc83cb5c5e7e989d5e3a64b5ac60d7127cbad1c55eb2576ba6f6387841b809",
+        "sourceSha256": "8fe95864c6e574db851e9f960daeb3dd01a3cf86ee9022847a35d4a4737b5c7e"
+      },
+      "artifact": "b225356e8efe82ac6c03085ce372f71ff87051464e02738716aa5d08fff6ad02.gltf",
+      "triangles": 222,
+      "nominalSize": [
+        0.170705,
+        0.64,
+        0.16
+      ],
+      "placementLayers": [
+        "L0"
+      ],
+      "studio": {
+        "rendered": true,
+        "seconds": 1.192
+      },
+      "runtime": {
+        "L0": {
+          "size": [
+            0.170704837798219,
+            0.6399999856948853,
+            0.1599999821186202
+          ],
+          "bounds": {
+            "min": [
+              46.614646911621094,
+              8,
+              184.52000610530376
+            ],
+            "max": [
+              46.78535174941931,
+              8.639999985694885,
+              184.68000608742238
+            ]
+          },
+          "bottom": 8,
+          "kind": "opaque",
+          "alphaTest": [
+            0
+          ],
+          "pixels": [
+            {
+              "live": {
+                "changed": 8898,
+                "averageDelta": 86,
+                "box": [
+                  51,
+                  0,
+                  114,
+                  167
+                ]
+              },
+              "disabledMask": null,
+              "graphicsOK": true
+            },
+            {
+              "live": {
+                "changed": 7920,
+                "averageDelta": 64,
+                "box": [
+                  55,
+                  7,
+                  118,
+                  167
+                ]
+              },
+              "disabledMask": null,
+              "graphicsOK": true
+            }
+          ],
+          "draws": 1,
+          "triangles": 222,
+          "simpleMaterial": true,
+          "pbrMaps": false,
+          "worldPigment": true,
+          "stand": true,
+          "surface": 8.000000114440917,
+          "layer": "L0",
+          "wet": false,
+          "farCulled": true,
+          "returns": true,
+          "actualSampleSha256": "e70218807dc929b7342969ae77a17ab102f8eccff2c404e5df5d5dc1ca8357b1",
+          "seconds": 19.645
+        }
+      },
+      "technicalPass": true
+    }
+  ]
+}
