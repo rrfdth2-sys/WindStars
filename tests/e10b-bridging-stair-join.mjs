@@ -24,19 +24,22 @@ await withBrowser(async page=>{
  receipt=await page.evaluate(async ({guarded,roleNoAutoClimb,originY,terrainFixture})=>{
   const {inspectCandidates,fixtureThree}=await import('/tests/e10b-bridging-collision.fixture.ts');
   const {game,phys,p,camera,renderer,scene}=debug;
-  const {BoxGeometry,BufferGeometry,Float32BufferAttribute,Mesh,MeshStandardMaterial}=fixtureThree;
+  const {BoxGeometry,BufferGeometry,Float32BufferAttribute,Matrix4,Mesh,MeshStandardMaterial}=fixtureThree;
   const terrain=terrainFixture?(await import('/tests/e10b-bridging-stair-terrain.fixture.ts')).findGroundedStairSite(debug):null;
   if(terrainFixture&&terrain.status!=='FIT')return {terrain};
   const origin=terrainFixture?{x:terrain.x,y:terrain.datum,z:terrain.z}:{x:4,y:originY,z:120};
   const northRise=terrainFixture?terrain.northEdge-(terrain.datum+.78):.225;
   const southFall=terrainFixture?terrain.datum-terrain.southEdge:.225;
   const {x,y,z}=origin, width=2.60;
+  const bearing=terrainFixture?terrain.bearing:1;
+  const rotate=bearing===-1?new Matrix4().makeRotationY(Math.PI).setPosition(2*x,0,2*z):null;
   const north=y+.78, south=y;
-  const q=await inspectCandidates('stairs',origin);
+  const q=await inspectCandidates('stairs',origin,bearing);
   const half=q.result.dimensions[2]/2;
   const material=new MeshStandardMaterial({color:0x837966,roughness:.92});
   const mount=(mesh,noAutoClimb=false)=>{
    const geom=mesh.geometry;
+   if(rotate)mesh.applyMatrix4(rotate);
    scene.add(mesh);
    mesh.updateMatrixWorld(true);
    const points=geom.attributes.position, vertices=[], triangles=[];
@@ -99,7 +102,7 @@ await withBrowser(async page=>{
   const seams=()=>lines.flatMap(offset=>[-1,1].map(side=>{
    let low=Infinity, high=-Infinity, unsupported=0;
    for(let i=-20;i<=20;i++){
-    const at=p.clone().set(x+offset,y+1.75,z+side*half+i*.01), dn=p.clone().set(0,-1,0);
+    const at=p.clone().set(x+bearing*offset,y+1.75,z+bearing*(side*half+i*.01)), dn=p.clone().set(0,-1,0);
     const hit=phys.ray(at,dn,2.0);
     const surface=at.y-hit;
     // In the terrain variant earth below a deliberately open gap is not the
@@ -139,22 +142,23 @@ await withBrowser(async page=>{
   }
   fitGuides();
   const walk=(offset,toNorth,diagonal=false)=>{
-   const direction=toNorth?-1:1, start=z-direction*(terrainFixture?5.4:4.15), target=z+direction*(terrainFixture?5.4:4);
+   const direction=toNorth?-1:1, heading=bearing*direction;
+   const start=z-heading*(terrainFixture?5.4:4.15), target=z+heading*(terrainFixture?5.4:4);
    const startY=terrainFixture?terrainPoint(offset,-direction*5.4).height:(toNorth?south-.15:north+.15);
-   game.warp(x+offset,startY+.03,start,0);tick(performance.now()+150);pilot.drive(18);
+   game.warp(x+bearing*offset,startY+.03,start,0);tick(performance.now()+150);pilot.drive(18);
    const started=phys.grounded;
    let reached=false,lowest=Infinity,highest=-Infinity,maxLaneError=0;
    let frames=0,airFrames=0,climbFrames=0,diagonalFrames=0,maxStairOffset=0;
    const treads=new Set();
    for(;frames<230;frames++){
-    const keys=[toNorth?'KeyW':'KeyS'];
+    const keys=[heading<0?'KeyW':'KeyS'];
     if(diagonal&&Math.abs(p.z-z)<2.64&&Math.abs(p.z-z)>.13){
-     keys.push(offset<0?'KeyA':'KeyD');diagonalFrames++;
+     keys.push(bearing*offset<0?'KeyA':'KeyD');diagonalFrames++;
     }
     pilot.drive(1,keys);
     if(Math.abs(p.z-z)<half+.07)maxStairOffset=Math.max(maxStairOffset,Math.abs(p.x-x));
     lowest=Math.min(lowest,p.y-y);highest=Math.max(highest,p.y-y);
-    maxLaneError=Math.max(maxLaneError,Math.abs(p.x-x-offset));
+    maxLaneError=Math.max(maxLaneError,Math.abs(p.x-x-bearing*offset));
     if(!phys.grounded)airFrames++;
     if(game.climb)climbFrames++;
     if(phys.grounded&&Math.abs(p.z-z)<half+.15){
@@ -162,12 +166,12 @@ await withBrowser(async page=>{
       if(Math.abs((p.y-y)-step)<.045)treads.add(step);
      }
     }
-    if((p.z-target)*direction>=0){reached=true;break;}
+    if((p.z-target)*heading>=0){reached=true;break;}
    }
    pilot.drive(10);
    const targetSigma=terrainFixture?terrainPoint(offset,direction*5.4).height:null;
    const endOnGround=terrainFixture?Math.abs(p.y-debug.ground(p.x,p.z))<.20:null;
-   return {offset,toNorth,diagonal,diagonalFrames,started,reached,landed:phys.grounded,lowest,highest,maxLaneError,maxStairOffset,targetSigma,endOnGround,
+   return {offset,toNorth,heading,bearing,diagonal,diagonalFrames,started,reached,landed:phys.grounded,lowest,highest,maxLaneError,maxStairOffset,targetSigma,endOnGround,
     frames:Math.min(230,frames+1),airFrames,climbFrames,treads:[...treads].sort(),end:p.toArray()};
   };
   const traversals=[];
