@@ -1,0 +1,166 @@
+{
+  "status": "VISUAL_HOLD",
+  "source": "e9e9cff028e3bdd7c1461f0fa67909024039e18d",
+  "profiles": [
+    [
+      "west-brace",
+      {
+        "span": 4.99,
+        "stations": 68,
+        "maxFitM": 0.026596433510779997,
+        "minHeadroomM": 3.294,
+        "depthM": [
+          0.8445456538667071,
+          2.039270039387564
+        ]
+      }
+    ],
+    [
+      "east-brace",
+      {
+        "span": 4.86,
+        "stations": 66,
+        "maxFitM": 0.02617598567151202,
+        "minHeadroomM": 3.294,
+        "depthM": [
+          0.9300155679705413,
+          2.0517363947720493
+        ]
+      }
+    ],
+    [
+      "crosscut-west",
+      {
+        "span": 4.79,
+        "stations": 65,
+        "maxFitM": 0.05031248145315569,
+        "minHeadroomM": 3.294,
+        "depthM": [
+          1.1593053478382163,
+          2.095491144037059
+        ]
+      }
+    ],
+    [
+      "crosscut-east",
+      {
+        "span": 4.95,
+        "stations": 67,
+        "maxFitM": 0.05315812421679066,
+        "minHeadroomM": 3.294,
+        "depthM": [
+          0.986948751598065,
+          2.0963997554043785
+        ]
+      }
+    ]
+  ],
+  "sampleProtocol": "3 width sample rays per station, at most 75mm apart, plus 4 independent triangle centroid samples per segment, renderer/Rapier parity; tested previous real B23 synthetic legacy fixture, Android NOT RUN",
+  "blocker": "Long stock-beam to roof gaps (0.84-2.10 m) make broad structural filler look heavy. Do not promote. Retain native geology and historical lower jambs. Refit the load-bearing header itself, then sample native roof and new jamb-to-header junctions, and only use thin bedding at real residual gaps.",
+  "revisedScope": "No rock, floor, transport, navigation or existing synthetic save mutation",
+  "oldFeet": 1589,
+  "auditedPoseCount": 1760,
+  "routePasses": 24,
+  "measuredBearings": [
+    {
+      "id": "west-brace",
+      "feet": [
+        [
+          -119.02133471425789,
+          -9.699999809265137,
+          -104.7
+        ],
+        [
+          -124.98059815802429,
+          -9.699999809265137,
+          -104.7
+        ]
+      ],
+      "roofRays": 8,
+      "maxPhysicalDelta": 5.399526039617797e-06
+    },
+    {
+      "id": "east-brace",
+      "feet": [
+        [
+          -89.02164497838562,
+          -9.699999809265137,
+          -106.4
+        ],
+        [
+          -94.97853904849138,
+          -9.699999809265137,
+          -106.4
+        ]
+      ],
+      "roofRays": 8,
+      "maxPhysicalDelta": 4.69764741772849e-06
+    },
+    {
+      "id": "crosscut-west",
+      "feet": [
+        [
+          -113,
+          -9.699999809265137,
+          -115.9780477125608
+        ],
+        [
+          -113,
+          -9.699999809265137,
+          -110.01906212546271
+        ]
+      ],
+      "roofRays": 8,
+      "maxPhysicalDelta": 7.940708906417626e-06
+    },
+    {
+      "id": "crosscut-east",
+      "feet": [
+        [
+          -102,
+          -9.699999809265137,
+          -115.97638980707885
+        ],
+        [
+          -102,
+          -9.699999809265137,
+          -110.0225847663276
+        ]
+      ],
+      "roofRays": 8,
+      "maxPhysicalDelta": 7.428396243902569e-06
+    }
+  ],
+  "collisionTriangles": 7736,
+  "lost": [],
+  "altered": [],
+  "pathChanged": [],
+  "images": [
+    {
+      "id": "west-brace",
+      "stock": "c661fef967f2ca01d56505ec370334405c03c73dffb027cb6af3986ef9656dbf",
+      "candidate": "cdc8b68d577c23143a446460750671ef7507039dd293b8f45022b1505a11ea01",
+      "changed": true
+    },
+    {
+      "id": "east-brace",
+      "stock": "260244afec98ee4f8b1b87348c13cdc6386508908d5f6b1ec9bae8318cd13b47",
+      "candidate": "51634a3969bc8a4fea9820fc32e298f3fa8edd68df0ba8dff175c7082ec50373",
+      "changed": true
+    },
+    {
+      "id": "crosscut-west",
+      "stock": "fbd5add140abac926d42b086abe579d1f2d001cb61f72f6a38a9e272720e5c6a",
+      "candidate": "7f1a1c4ce83fdc14692e0b80a66990d5ecd841ba1753a88f6ff1a0e1f9c953a0",
+      "changed": true
+    },
+    {
+      "id": "crosscut-east",
+      "stock": "e4b4bb5f87fa5eee2d941a80047c5ac0e18f9bd05ed1c435599ab35fceffa6bd",
+      "candidate": "35df56ed271f667ef4050a315e1388c2243974de42d282fa3b71cd921c260ba2",
+      "changed": true
+    }
+  ],
+  "storageAndStableWorldUnchanged": true,
+  "android": "NOT RUN"
+}
