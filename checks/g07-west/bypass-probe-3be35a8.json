@@ -1,0 +1,4462 @@
+{
+  "mode": "B22 original terrain ray/contact samples only; no new geometry or character traversal",
+  "districtSha": "2e20a3ca2722d9977140f4a545c9545a0dbba4fd75f335b3deba03537830df2d",
+  "designRef": "983a963ab4455a0ef64467968915d0e066e82256",
+  "notes": "Null ray means no hit in the configured window; zero ray, insufficient roof or absent support must not be called clear. Cross-section hit heights do not validate a continuous envelope.",
+  "before": {
+    "layer": "L-1",
+    "name": "辉晶东西矿轨",
+    "xyz": [
+      -134,
+      -9.642,
+      -91
+    ],
+    "anim": "idle",
+    "aboard": -1,
+    "swimming": false,
+    "ground": true,
+    "frames": 0,
+    "swimFrames": 0,
+    "minY": -9.64,
+    "layers": []
+  },
+  "after": {
+    "layer": "L-1",
+    "name": "辉晶东西矿轨",
+    "xyz": [
+      -134,
+      -9.642,
+      -91
+    ],
+    "anim": "idle",
+    "aboard": -1,
+    "swimming": false,
+    "ground": true,
+    "frames": 0,
+    "swimFrames": 0,
+    "minY": -9.64,
+    "layers": []
+  },
+  "samples": [
+    {
+      "section": "west-foldback",
+      "stationZ": -77.5,
+      "offset": -3,
+      "x": -139.62149,
+      "z": -76.44663,
+      "intendedY": -8.00275,
+      "down": {
+        "m": 1.81725,
+        "normal": [
+          0,
+          1,
+          0
+        ],
+        "shape": 6
+      },
+      "floor": -9.7,
+      "floorDelta": -1.69725,
+      "roof": {
+        "m": 8.92275,
+        "normal": [
+          0,
+          -1,
+          0
+        ],
+        "shape": 6
+      },
+      "headroomFromDesign": 9.00275,
+      "walls": [
+        {
+          "h": 0.35,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 0.35,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 1,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 1,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 1.7,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 1.7,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 2.6,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 2.6,
+          "side": 1,
+          "hit": null
+        }
+      ],
+      "standAtDesign": false,
+      "standAtFloor": true,
+      "designRegion": "windstars.base.selenite",
+      "floorRegion": "windstars.base.selenite",
+      "waterAtDesign": false
+    },
+    {
+      "section": "west-foldback",
+      "stationZ": -77.5,
+      "offset": -2.7,
+      "x": -139.34059,
+      "z": -76.55197,
+      "intendedY": -8.00275,
+      "down": {
+        "m": 1.81725,
+        "normal": [
+          0,
+          1,
+          0
+        ],
+        "shape": 6
+      },
+      "floor": -9.7,
+      "floorDelta": -1.69725,
+      "roof": {
+        "m": 8.92275,
+        "normal": [
+          0,
+          -1,
+          0
+        ],
+        "shape": 6
+      },
+      "headroomFromDesign": 9.00275,
+      "walls": [
+        {
+          "h": 0.35,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 0.35,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 1,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 1,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 1.7,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 1.7,
+          "side": 1,
+          "hit": {
+            "m": 3.14905,
+            "normal": [
+              -0.50011,
+              0.042,
+              -0.86494
+            ],
+            "shape": 6
+          }
+        },
+        {
+          "h": 2.6,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 2.6,
+          "side": 1,
+          "hit": null
+        }
+      ],
+      "standAtDesign": false,
+      "standAtFloor": true,
+      "designRegion": "windstars.base.selenite",
+      "floorRegion": "windstars.base.selenite",
+      "waterAtDesign": false
+    },
+    {
+      "section": "west-foldback",
+      "stationZ": -77.5,
+      "offset": 0,
+      "x": -136.8125,
+      "z": -77.5,
+      "intendedY": -8.00275,
+      "down": {
+        "m": 1.81725,
+        "normal": [
+          0,
+          1,
+          0
+        ],
+        "shape": 6
+      },
+      "floor": -9.7,
+      "floorDelta": -1.69725,
+      "roof": {
+        "m": 8.92275,
+        "normal": [
+          0,
+          -1,
+          0
+        ],
+        "shape": 6
+      },
+      "headroomFromDesign": 9.00275,
+      "walls": [
+        {
+          "h": 0.35,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 0.35,
+          "side": 1,
+          "hit": {
+            "m": 1.602,
+            "normal": [
+              -0.58124,
+              0,
+              -0.81373
+            ],
+            "shape": 6
+          }
+        },
+        {
+          "h": 1,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 1,
+          "side": 1,
+          "hit": {
+            "m": 1.04153,
+            "normal": [
+              -0.49489,
+              -0.13682,
+              -0.85812
+            ],
+            "shape": 6
+          }
+        },
+        {
+          "h": 1.7,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 1.7,
+          "side": 1,
+          "hit": {
+            "m": 0.44906,
+            "normal": [
+              -0.50011,
+              0.042,
+              -0.86494
+            ],
+            "shape": 6
+          }
+        },
+        {
+          "h": 2.6,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 2.6,
+          "side": 1,
+          "hit": {
+            "m": 0.68829,
+            "normal": [
+              -0.48471,
+              0.03455,
+              -0.87399
+            ],
+            "shape": 6
+          }
+        }
+      ],
+      "standAtDesign": false,
+      "standAtFloor": true,
+      "designRegion": "windstars.base.selenite",
+      "floorRegion": "windstars.base.selenite",
+      "waterAtDesign": false
+    },
+    {
+      "section": "west-foldback",
+      "stationZ": -77.5,
+      "offset": 2.7,
+      "x": -134.28441,
+      "z": -78.44803,
+      "intendedY": -8.00275,
+      "down": null,
+      "floor": null,
+      "floorDelta": null,
+      "roof": null,
+      "headroomFromDesign": null,
+      "walls": [
+        {
+          "h": 0.35,
+          "side": -1,
+          "hit": {
+            "m": 1.098,
+            "normal": [
+              0.58124,
+              0,
+              0.81373
+            ],
+            "shape": 6
+          }
+        },
+        {
+          "h": 0.35,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 1,
+          "side": -1,
+          "hit": {
+            "m": 1.65846,
+            "normal": [
+              0.49489,
+              0.13682,
+              0.85812
+            ],
+            "shape": 6
+          }
+        },
+        {
+          "h": 1,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 1.7,
+          "side": -1,
+          "hit": {
+            "m": 2.25094,
+            "normal": [
+              0.50011,
+              -0.042,
+              0.86494
+            ],
+            "shape": 6
+          }
+        },
+        {
+          "h": 1.7,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 2.6,
+          "side": -1,
+          "hit": {
+            "m": 2.0117,
+            "normal": [
+              0.48471,
+              -0.03455,
+              0.87399
+            ],
+            "shape": 6
+          }
+        },
+        {
+          "h": 2.6,
+          "side": 1,
+          "hit": null
+        }
+      ],
+      "standAtDesign": false,
+      "standAtFloor": false,
+      "designRegion": "windstars.base.site.silver",
+      "floorRegion": null,
+      "waterAtDesign": false
+    },
+    {
+      "section": "west-foldback",
+      "stationZ": -77.5,
+      "offset": 3,
+      "x": -134.00351,
+      "z": -78.55337,
+      "intendedY": -8.00275,
+      "down": null,
+      "floor": null,
+      "floorDelta": null,
+      "roof": null,
+      "headroomFromDesign": null,
+      "walls": [
+        {
+          "h": 0.35,
+          "side": -1,
+          "hit": {
+            "m": 1.39801,
+            "normal": [
+              0.58124,
+              0,
+              0.81373
+            ],
+            "shape": 6
+          }
+        },
+        {
+          "h": 0.35,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 1,
+          "side": -1,
+          "hit": {
+            "m": 1.95849,
+            "normal": [
+              0.49489,
+              0.13682,
+              0.85812
+            ],
+            "shape": 6
+          }
+        },
+        {
+          "h": 1,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 1.7,
+          "side": -1,
+          "hit": {
+            "m": 2.55097,
+            "normal": [
+              0.50011,
+              -0.042,
+              0.86494
+            ],
+            "shape": 6
+          }
+        },
+        {
+          "h": 1.7,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 2.6,
+          "side": -1,
+          "hit": {
+            "m": 2.31173,
+            "normal": [
+              0.48471,
+              -0.03455,
+              0.87399
+            ],
+            "shape": 6
+          }
+        },
+        {
+          "h": 2.6,
+          "side": 1,
+          "hit": null
+        }
+      ],
+      "standAtDesign": false,
+      "standAtFloor": false,
+      "designRegion": "windstars.base.site.silver",
+      "floorRegion": null,
+      "waterAtDesign": false
+    },
+    {
+      "section": "west-foldback",
+      "stationZ": -76,
+      "offset": -3,
+      "x": -139.05899,
+      "z": -74.94663,
+      "intendedY": -7.67425,
+      "down": null,
+      "floor": null,
+      "floorDelta": null,
+      "roof": null,
+      "headroomFromDesign": null,
+      "walls": [
+        {
+          "h": 0.35,
+          "side": -1,
+          "hit": {
+            "m": 1.38441,
+            "normal": [
+              0.58124,
+              0,
+              0.81373
+            ],
+            "shape": 6
+          }
+        },
+        {
+          "h": 0.35,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 1,
+          "side": -1,
+          "hit": {
+            "m": 1.38441,
+            "normal": [
+              0.58124,
+              0,
+              0.81373
+            ],
+            "shape": 6
+          }
+        },
+        {
+          "h": 1,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 1.7,
+          "side": -1,
+          "hit": {
+            "m": 1.38441,
+            "normal": [
+              0.58124,
+              0,
+              0.81373
+            ],
+            "shape": 6
+          }
+        },
+        {
+          "h": 1.7,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 2.6,
+          "side": -1,
+          "hit": {
+            "m": 1.38441,
+            "normal": [
+              0.58124,
+              0,
+              0.81373
+            ],
+            "shape": 6
+          }
+        },
+        {
+          "h": 2.6,
+          "side": 1,
+          "hit": null
+        }
+      ],
+      "standAtDesign": false,
+      "standAtFloor": false,
+      "designRegion": "windstars.base.site.silver",
+      "floorRegion": null,
+      "waterAtDesign": false
+    },
+    {
+      "section": "west-foldback",
+      "stationZ": -76,
+      "offset": -2.7,
+      "x": -138.77809,
+      "z": -75.05197,
+      "intendedY": -7.67425,
+      "down": null,
+      "floor": null,
+      "floorDelta": null,
+      "roof": null,
+      "headroomFromDesign": null,
+      "walls": [
+        {
+          "h": 0.35,
+          "side": -1,
+          "hit": {
+            "m": 1.68443,
+            "normal": [
+              0.58124,
+              0,
+              0.81373
+            ],
+            "shape": 6
+          }
+        },
+        {
+          "h": 0.35,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 1,
+          "side": -1,
+          "hit": {
+            "m": 1.68443,
+            "normal": [
+              0.58124,
+              0,
+              0.81373
+            ],
+            "shape": 6
+          }
+        },
+        {
+          "h": 1,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 1.7,
+          "side": -1,
+          "hit": {
+            "m": 1.68443,
+            "normal": [
+              0.58124,
+              0,
+              0.81373
+            ],
+            "shape": 6
+          }
+        },
+        {
+          "h": 1.7,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 2.6,
+          "side": -1,
+          "hit": {
+            "m": 1.68443,
+            "normal": [
+              0.58124,
+              0,
+              0.81373
+            ],
+            "shape": 6
+          }
+        },
+        {
+          "h": 2.6,
+          "side": 1,
+          "hit": null
+        }
+      ],
+      "standAtDesign": false,
+      "standAtFloor": false,
+      "designRegion": "windstars.base.site.silver",
+      "floorRegion": null,
+      "waterAtDesign": false
+    },
+    {
+      "section": "west-foldback",
+      "stationZ": -76,
+      "offset": 0,
+      "x": -136.25,
+      "z": -76,
+      "intendedY": -7.67425,
+      "down": null,
+      "floor": null,
+      "floorDelta": null,
+      "roof": null,
+      "headroomFromDesign": null,
+      "walls": [
+        {
+          "h": 0.35,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 0.35,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 1,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 1,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 1.7,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 1.7,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 2.6,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 2.6,
+          "side": 1,
+          "hit": null
+        }
+      ],
+      "standAtDesign": false,
+      "standAtFloor": false,
+      "designRegion": "windstars.base.site.silver",
+      "floorRegion": null,
+      "waterAtDesign": false
+    },
+    {
+      "section": "west-foldback",
+      "stationZ": -76,
+      "offset": 2.7,
+      "x": -133.72191,
+      "z": -76.94803,
+      "intendedY": -7.67425,
+      "down": null,
+      "floor": null,
+      "floorDelta": null,
+      "roof": null,
+      "headroomFromDesign": null,
+      "walls": [
+        {
+          "h": 0.35,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 0.35,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 1,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 1,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 1.7,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 1.7,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 2.6,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 2.6,
+          "side": 1,
+          "hit": null
+        }
+      ],
+      "standAtDesign": false,
+      "standAtFloor": false,
+      "designRegion": "windstars.base.site.silver",
+      "floorRegion": null,
+      "waterAtDesign": false
+    },
+    {
+      "section": "west-foldback",
+      "stationZ": -76,
+      "offset": 3,
+      "x": -133.44101,
+      "z": -77.05337,
+      "intendedY": -7.67425,
+      "down": null,
+      "floor": null,
+      "floorDelta": null,
+      "roof": null,
+      "headroomFromDesign": null,
+      "walls": [
+        {
+          "h": 0.35,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 0.35,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 1,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 1,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 1.7,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 1.7,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 2.6,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 2.6,
+          "side": 1,
+          "hit": null
+        }
+      ],
+      "standAtDesign": false,
+      "standAtFloor": false,
+      "designRegion": "windstars.base.site.silver",
+      "floorRegion": null,
+      "waterAtDesign": false
+    },
+    {
+      "section": "west-foldback",
+      "stationZ": -74,
+      "offset": -3,
+      "x": -138.30899,
+      "z": -72.94663,
+      "intendedY": -7.23625,
+      "down": null,
+      "floor": null,
+      "floorDelta": null,
+      "roof": null,
+      "headroomFromDesign": null,
+      "walls": [
+        {
+          "h": 0.35,
+          "side": -1,
+          "hit": {
+            "m": 2.874,
+            "normal": [
+              1,
+              0,
+              0
+            ],
+            "shape": 6
+          }
+        },
+        {
+          "h": 0.35,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 1,
+          "side": -1,
+          "hit": {
+            "m": 2.874,
+            "normal": [
+              1,
+              0,
+              0
+            ],
+            "shape": 6
+          }
+        },
+        {
+          "h": 1,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 1.7,
+          "side": -1,
+          "hit": {
+            "m": 2.89445,
+            "normal": [
+              0.99113,
+              0.11347,
+              0.06919
+            ],
+            "shape": 6
+          }
+        },
+        {
+          "h": 1.7,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 2.6,
+          "side": -1,
+          "hit": {
+            "m": 2.99168,
+            "normal": [
+              0.99403,
+              0,
+              0.10911
+            ],
+            "shape": 6
+          }
+        },
+        {
+          "h": 2.6,
+          "side": 1,
+          "hit": null
+        }
+      ],
+      "standAtDesign": false,
+      "standAtFloor": false,
+      "designRegion": "windstars.base.site.silver",
+      "floorRegion": null,
+      "waterAtDesign": false
+    },
+    {
+      "section": "west-foldback",
+      "stationZ": -74,
+      "offset": -2.7,
+      "x": -138.02809,
+      "z": -73.05197,
+      "intendedY": -7.23625,
+      "down": null,
+      "floor": null,
+      "floorDelta": null,
+      "roof": null,
+      "headroomFromDesign": null,
+      "walls": [
+        {
+          "h": 0.35,
+          "side": -1,
+          "hit": {
+            "m": 3.174,
+            "normal": [
+              1,
+              0,
+              0
+            ],
+            "shape": 6
+          }
+        },
+        {
+          "h": 0.35,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 1,
+          "side": -1,
+          "hit": {
+            "m": 3.174,
+            "normal": [
+              1,
+              0,
+              0
+            ],
+            "shape": 6
+          }
+        },
+        {
+          "h": 1,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 1.7,
+          "side": -1,
+          "hit": {
+            "m": 3.19446,
+            "normal": [
+              0.99113,
+              0.11347,
+              0.06919
+            ],
+            "shape": 6
+          }
+        },
+        {
+          "h": 1.7,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 2.6,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 2.6,
+          "side": 1,
+          "hit": null
+        }
+      ],
+      "standAtDesign": false,
+      "standAtFloor": false,
+      "designRegion": "windstars.base.site.silver",
+      "floorRegion": null,
+      "waterAtDesign": false
+    },
+    {
+      "section": "west-foldback",
+      "stationZ": -74,
+      "offset": 0,
+      "x": -135.5,
+      "z": -74,
+      "intendedY": -7.23625,
+      "down": null,
+      "floor": null,
+      "floorDelta": null,
+      "roof": null,
+      "headroomFromDesign": null,
+      "walls": [
+        {
+          "h": 0.35,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 0.35,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 1,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 1,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 1.7,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 1.7,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 2.6,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 2.6,
+          "side": 1,
+          "hit": null
+        }
+      ],
+      "standAtDesign": false,
+      "standAtFloor": false,
+      "designRegion": "windstars.base.site.silver",
+      "floorRegion": null,
+      "waterAtDesign": false
+    },
+    {
+      "section": "west-foldback",
+      "stationZ": -74,
+      "offset": 2.7,
+      "x": -132.97191,
+      "z": -74.94803,
+      "intendedY": -7.23625,
+      "down": null,
+      "floor": null,
+      "floorDelta": null,
+      "roof": null,
+      "headroomFromDesign": null,
+      "walls": [
+        {
+          "h": 0.35,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 0.35,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 1,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 1,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 1.7,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 1.7,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 2.6,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 2.6,
+          "side": 1,
+          "hit": null
+        }
+      ],
+      "standAtDesign": false,
+      "standAtFloor": false,
+      "designRegion": "windstars.base.site.silver",
+      "floorRegion": null,
+      "waterAtDesign": false
+    },
+    {
+      "section": "west-foldback",
+      "stationZ": -74,
+      "offset": 3,
+      "x": -132.69101,
+      "z": -75.05337,
+      "intendedY": -7.23625,
+      "down": null,
+      "floor": null,
+      "floorDelta": null,
+      "roof": null,
+      "headroomFromDesign": null,
+      "walls": [
+        {
+          "h": 0.35,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 0.35,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 1,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 1,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 1.7,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 1.7,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 2.6,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 2.6,
+          "side": 1,
+          "hit": null
+        }
+      ],
+      "standAtDesign": false,
+      "standAtFloor": false,
+      "designRegion": "windstars.base.site.silver",
+      "floorRegion": null,
+      "waterAtDesign": false
+    },
+    {
+      "section": "west-foldback",
+      "stationZ": -72,
+      "offset": -3,
+      "x": -137.55899,
+      "z": -70.94663,
+      "intendedY": -6.79825,
+      "down": null,
+      "floor": null,
+      "floorDelta": null,
+      "roof": null,
+      "headroomFromDesign": null,
+      "walls": [
+        {
+          "h": 0.35,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 0.35,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 1,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 1,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 1.7,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 1.7,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 2.6,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 2.6,
+          "side": 1,
+          "hit": null
+        }
+      ],
+      "standAtDesign": false,
+      "standAtFloor": false,
+      "designRegion": "windstars.base.site.silver",
+      "floorRegion": null,
+      "waterAtDesign": false
+    },
+    {
+      "section": "west-foldback",
+      "stationZ": -72,
+      "offset": -2.7,
+      "x": -137.27809,
+      "z": -71.05197,
+      "intendedY": -6.79825,
+      "down": null,
+      "floor": null,
+      "floorDelta": null,
+      "roof": null,
+      "headroomFromDesign": null,
+      "walls": [
+        {
+          "h": 0.35,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 0.35,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 1,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 1,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 1.7,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 1.7,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 2.6,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 2.6,
+          "side": 1,
+          "hit": null
+        }
+      ],
+      "standAtDesign": false,
+      "standAtFloor": false,
+      "designRegion": "windstars.base.site.silver",
+      "floorRegion": null,
+      "waterAtDesign": false
+    },
+    {
+      "section": "west-foldback",
+      "stationZ": -72,
+      "offset": 0,
+      "x": -134.75,
+      "z": -72,
+      "intendedY": -6.79825,
+      "down": null,
+      "floor": null,
+      "floorDelta": null,
+      "roof": null,
+      "headroomFromDesign": null,
+      "walls": [
+        {
+          "h": 0.35,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 0.35,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 1,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 1,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 1.7,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 1.7,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 2.6,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 2.6,
+          "side": 1,
+          "hit": null
+        }
+      ],
+      "standAtDesign": false,
+      "standAtFloor": false,
+      "designRegion": "windstars.base.site.silver",
+      "floorRegion": null,
+      "waterAtDesign": false
+    },
+    {
+      "section": "west-foldback",
+      "stationZ": -72,
+      "offset": 2.7,
+      "x": -132.22191,
+      "z": -72.94803,
+      "intendedY": -6.79825,
+      "down": null,
+      "floor": null,
+      "floorDelta": null,
+      "roof": null,
+      "headroomFromDesign": null,
+      "walls": [
+        {
+          "h": 0.35,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 0.35,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 1,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 1,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 1.7,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 1.7,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 2.6,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 2.6,
+          "side": 1,
+          "hit": null
+        }
+      ],
+      "standAtDesign": false,
+      "standAtFloor": false,
+      "designRegion": "windstars.base.site.silver",
+      "floorRegion": null,
+      "waterAtDesign": false
+    },
+    {
+      "section": "west-foldback",
+      "stationZ": -72,
+      "offset": 3,
+      "x": -131.94101,
+      "z": -73.05337,
+      "intendedY": -6.79825,
+      "down": null,
+      "floor": null,
+      "floorDelta": null,
+      "roof": null,
+      "headroomFromDesign": null,
+      "walls": [
+        {
+          "h": 0.35,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 0.35,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 1,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 1,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 1.7,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 1.7,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 2.6,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 2.6,
+          "side": 1,
+          "hit": null
+        }
+      ],
+      "standAtDesign": false,
+      "standAtFloor": false,
+      "designRegion": "windstars.base.site.silver",
+      "floorRegion": null,
+      "waterAtDesign": false
+    },
+    {
+      "section": "west-foldback",
+      "stationZ": -70.5,
+      "offset": -3,
+      "x": -136.99649,
+      "z": -69.44663,
+      "intendedY": -6.46975,
+      "down": null,
+      "floor": null,
+      "floorDelta": null,
+      "roof": null,
+      "headroomFromDesign": null,
+      "walls": [
+        {
+          "h": 0.35,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 0.35,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 1,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 1,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 1.7,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 1.7,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 2.6,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 2.6,
+          "side": 1,
+          "hit": null
+        }
+      ],
+      "standAtDesign": false,
+      "standAtFloor": false,
+      "designRegion": "windstars.base.site.silver",
+      "floorRegion": null,
+      "waterAtDesign": false
+    },
+    {
+      "section": "west-foldback",
+      "stationZ": -70.5,
+      "offset": -2.7,
+      "x": -136.71559,
+      "z": -69.55197,
+      "intendedY": -6.46975,
+      "down": null,
+      "floor": null,
+      "floorDelta": null,
+      "roof": null,
+      "headroomFromDesign": null,
+      "walls": [
+        {
+          "h": 0.35,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 0.35,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 1,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 1,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 1.7,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 1.7,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 2.6,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 2.6,
+          "side": 1,
+          "hit": null
+        }
+      ],
+      "standAtDesign": false,
+      "standAtFloor": false,
+      "designRegion": "windstars.base.site.silver",
+      "floorRegion": null,
+      "waterAtDesign": false
+    },
+    {
+      "section": "west-foldback",
+      "stationZ": -70.5,
+      "offset": 0,
+      "x": -134.1875,
+      "z": -70.5,
+      "intendedY": -6.46975,
+      "down": null,
+      "floor": null,
+      "floorDelta": null,
+      "roof": null,
+      "headroomFromDesign": null,
+      "walls": [
+        {
+          "h": 0.35,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 0.35,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 1,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 1,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 1.7,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 1.7,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 2.6,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 2.6,
+          "side": 1,
+          "hit": null
+        }
+      ],
+      "standAtDesign": false,
+      "standAtFloor": false,
+      "designRegion": "windstars.base.site.silver",
+      "floorRegion": null,
+      "waterAtDesign": false
+    },
+    {
+      "section": "west-foldback",
+      "stationZ": -70.5,
+      "offset": 2.7,
+      "x": -131.65941,
+      "z": -71.44803,
+      "intendedY": -6.46975,
+      "down": null,
+      "floor": null,
+      "floorDelta": null,
+      "roof": null,
+      "headroomFromDesign": null,
+      "walls": [
+        {
+          "h": 0.35,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 0.35,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 1,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 1,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 1.7,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 1.7,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 2.6,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 2.6,
+          "side": 1,
+          "hit": null
+        }
+      ],
+      "standAtDesign": false,
+      "standAtFloor": false,
+      "designRegion": "windstars.base.site.silver",
+      "floorRegion": null,
+      "waterAtDesign": false
+    },
+    {
+      "section": "west-foldback",
+      "stationZ": -70.5,
+      "offset": 3,
+      "x": -131.37851,
+      "z": -71.55337,
+      "intendedY": -6.46975,
+      "down": null,
+      "floor": null,
+      "floorDelta": null,
+      "roof": null,
+      "headroomFromDesign": null,
+      "walls": [
+        {
+          "h": 0.35,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 0.35,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 1,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 1,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 1.7,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 1.7,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 2.6,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 2.6,
+          "side": 1,
+          "hit": null
+        }
+      ],
+      "standAtDesign": false,
+      "standAtFloor": false,
+      "designRegion": "windstars.base.site.silver",
+      "floorRegion": null,
+      "waterAtDesign": false
+    },
+    {
+      "section": "east-departure",
+      "stationZ": -90,
+      "offset": -3,
+      "x": -129,
+      "z": -90,
+      "intendedY": -9.7,
+      "down": {
+        "m": 0.12,
+        "normal": [
+          0,
+          1,
+          0
+        ],
+        "shape": 6
+      },
+      "floor": -9.7,
+      "floorDelta": 0,
+      "roof": {
+        "m": 4.93837,
+        "normal": [
+          -0.61703,
+          -0.78693,
+          -0.00194
+        ],
+        "shape": 6
+      },
+      "headroomFromDesign": 5.01837,
+      "walls": [
+        {
+          "h": 0.35,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 0.35,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 1,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 1,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 1.7,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 1.7,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 2.6,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 2.6,
+          "side": 1,
+          "hit": null
+        }
+      ],
+      "standAtDesign": true,
+      "standAtFloor": true,
+      "designRegion": "windstars.base.network.ore-line",
+      "floorRegion": "windstars.base.network.ore-line",
+      "waterAtDesign": false
+    },
+    {
+      "section": "east-departure",
+      "stationZ": -90,
+      "offset": -2.7,
+      "x": -128.7,
+      "z": -90,
+      "intendedY": -9.7,
+      "down": {
+        "m": 0.12,
+        "normal": [
+          0,
+          1,
+          0
+        ],
+        "shape": 6
+      },
+      "floor": -9.7,
+      "floorDelta": 0,
+      "roof": {
+        "m": 4.98299,
+        "normal": [
+          0.16239,
+          -0.98648,
+          0.0223
+        ],
+        "shape": 6
+      },
+      "headroomFromDesign": 5.06299,
+      "walls": [
+        {
+          "h": 0.35,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 0.35,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 1,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 1,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 1.7,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 1.7,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 2.6,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 2.6,
+          "side": 1,
+          "hit": null
+        }
+      ],
+      "standAtDesign": true,
+      "standAtFloor": true,
+      "designRegion": "windstars.base.network.ore-line",
+      "floorRegion": "windstars.base.network.ore-line",
+      "waterAtDesign": false
+    },
+    {
+      "section": "east-departure",
+      "stationZ": -90,
+      "offset": 0,
+      "x": -126,
+      "z": -90,
+      "intendedY": -9.7,
+      "down": {
+        "m": 0.12,
+        "normal": [
+          0,
+          1,
+          0
+        ],
+        "shape": 6
+      },
+      "floor": -9.7,
+      "floorDelta": 0,
+      "roof": {
+        "m": 4.97444,
+        "normal": [
+          -0.1353,
+          -0.98634,
+          -0.09396
+        ],
+        "shape": 6
+      },
+      "headroomFromDesign": 5.05444,
+      "walls": [
+        {
+          "h": 0.35,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 0.35,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 1,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 1,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 1.7,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 1.7,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 2.6,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 2.6,
+          "side": 1,
+          "hit": null
+        }
+      ],
+      "standAtDesign": true,
+      "standAtFloor": true,
+      "designRegion": "windstars.base.network.ore-line",
+      "floorRegion": "windstars.base.network.ore-line",
+      "waterAtDesign": false
+    },
+    {
+      "section": "east-departure",
+      "stationZ": -90,
+      "offset": 2.7,
+      "x": -123.3,
+      "z": -90,
+      "intendedY": -9.7,
+      "down": {
+        "m": 0.12,
+        "normal": [
+          0,
+          1,
+          0
+        ],
+        "shape": 6
+      },
+      "floor": -9.7,
+      "floorDelta": 0,
+      "roof": {
+        "m": 7.69586,
+        "normal": [
+          0.42652,
+          -0.90197,
+          0.06738
+        ],
+        "shape": 6
+      },
+      "headroomFromDesign": 7.77586,
+      "walls": [
+        {
+          "h": 0.35,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 0.35,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 1,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 1,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 1.7,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 1.7,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 2.6,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 2.6,
+          "side": 1,
+          "hit": null
+        }
+      ],
+      "standAtDesign": true,
+      "standAtFloor": true,
+      "designRegion": "windstars.base.network.prism-atrium",
+      "floorRegion": "windstars.base.network.prism-atrium",
+      "waterAtDesign": false
+    },
+    {
+      "section": "east-departure",
+      "stationZ": -90,
+      "offset": 3,
+      "x": -123,
+      "z": -90,
+      "intendedY": -9.7,
+      "down": {
+        "m": 0.12,
+        "normal": [
+          0,
+          1,
+          0
+        ],
+        "shape": 6
+      },
+      "floor": -9.7,
+      "floorDelta": 0,
+      "roof": {
+        "m": 7.81176,
+        "normal": [
+          0.03215,
+          -0.9968,
+          0.07317
+        ],
+        "shape": 6
+      },
+      "headroomFromDesign": 7.89176,
+      "walls": [
+        {
+          "h": 0.35,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 0.35,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 1,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 1,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 1.7,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 1.7,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 2.6,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 2.6,
+          "side": 1,
+          "hit": null
+        }
+      ],
+      "standAtDesign": true,
+      "standAtFloor": true,
+      "designRegion": "windstars.base.network.prism-atrium",
+      "floorRegion": "windstars.base.network.prism-atrium",
+      "waterAtDesign": false
+    },
+    {
+      "section": "east-departure",
+      "stationZ": -88,
+      "offset": -3,
+      "x": -129,
+      "z": -88,
+      "intendedY": -9.7,
+      "down": {
+        "m": 0.12,
+        "normal": [
+          0.00343,
+          0.04438,
+          -0.99901
+        ],
+        "shape": 6
+      },
+      "floor": null,
+      "floorDelta": null,
+      "roof": {
+        "m": 2.15,
+        "normal": [
+          -0.07225,
+          -0.63621,
+          -0.76812
+        ],
+        "shape": 6
+      },
+      "headroomFromDesign": 2.23,
+      "walls": [
+        {
+          "h": 0.35,
+          "side": -1,
+          "hit": {
+            "m": 2,
+            "normal": [
+              0.0001,
+              0,
+              -1
+            ],
+            "shape": 6
+          }
+        },
+        {
+          "h": 0.35,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 1,
+          "side": -1,
+          "hit": {
+            "m": 2,
+            "normal": [
+              0.0001,
+              0,
+              -1
+            ],
+            "shape": 6
+          }
+        },
+        {
+          "h": 1,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 1.7,
+          "side": -1,
+          "hit": {
+            "m": 1.91982,
+            "normal": [
+              0.0001,
+              -0.00017,
+              -1
+            ],
+            "shape": 6
+          }
+        },
+        {
+          "h": 1.7,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 2.6,
+          "side": -1,
+          "hit": {
+            "m": 2,
+            "normal": [
+              0.0005,
+              0,
+              1
+            ],
+            "shape": 6
+          }
+        },
+        {
+          "h": 2.6,
+          "side": 1,
+          "hit": {
+            "m": 2.35498,
+            "normal": [
+              -0.4059,
+              0.0659,
+              0.91154
+            ],
+            "shape": 6
+          }
+        }
+      ],
+      "standAtDesign": false,
+      "standAtFloor": false,
+      "designRegion": "windstars.base.site.silver",
+      "floorRegion": null,
+      "waterAtDesign": false
+    },
+    {
+      "section": "east-departure",
+      "stationZ": -88,
+      "offset": -2.7,
+      "x": -128.7,
+      "z": -88,
+      "intendedY": -9.7,
+      "down": {
+        "m": 0.12,
+        "normal": [
+          0,
+          0.05808,
+          -0.99831
+        ],
+        "shape": 6
+      },
+      "floor": null,
+      "floorDelta": null,
+      "roof": {
+        "m": 2.15,
+        "normal": [
+          0,
+          -0.78221,
+          -0.62302
+        ],
+        "shape": 6
+      },
+      "headroomFromDesign": 2.23,
+      "walls": [
+        {
+          "h": 0.35,
+          "side": -1,
+          "hit": {
+            "m": 2.3,
+            "normal": [
+              0.0001,
+              0,
+              -1
+            ],
+            "shape": 6
+          }
+        },
+        {
+          "h": 0.35,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 1,
+          "side": -1,
+          "hit": {
+            "m": 2.3,
+            "normal": [
+              0.0001,
+              0,
+              -1
+            ],
+            "shape": 6
+          }
+        },
+        {
+          "h": 1,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 1.7,
+          "side": -1,
+          "hit": {
+            "m": 2.21982,
+            "normal": [
+              0.0001,
+              -0.00017,
+              -1
+            ],
+            "shape": 6
+          }
+        },
+        {
+          "h": 1.7,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 2.6,
+          "side": -1,
+          "hit": {
+            "m": 2.3,
+            "normal": [
+              0.0005,
+              0,
+              1
+            ],
+            "shape": 6
+          }
+        },
+        {
+          "h": 2.6,
+          "side": 1,
+          "hit": {
+            "m": 2.05498,
+            "normal": [
+              -0.4059,
+              0.0659,
+              0.91154
+            ],
+            "shape": 6
+          }
+        }
+      ],
+      "standAtDesign": false,
+      "standAtFloor": false,
+      "designRegion": "windstars.base.site.silver",
+      "floorRegion": null,
+      "waterAtDesign": false
+    },
+    {
+      "section": "east-departure",
+      "stationZ": -88,
+      "offset": 0,
+      "x": -126,
+      "z": -88,
+      "intendedY": -9.7,
+      "down": {
+        "m": 0.12,
+        "normal": [
+          0,
+          0.05459,
+          -0.99851
+        ],
+        "shape": 6
+      },
+      "floor": null,
+      "floorDelta": null,
+      "roof": {
+        "m": 2.15,
+        "normal": [
+          0.00244,
+          -0.05706,
+          -0.99837
+        ],
+        "shape": 6
+      },
+      "headroomFromDesign": 2.23,
+      "walls": [
+        {
+          "h": 0.35,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 0.35,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 1,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 1,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 1.7,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 1.7,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 2.6,
+          "side": -1,
+          "hit": {
+            "m": 0.22625,
+            "normal": [
+              0.62698,
+              0.03861,
+              0.77808
+            ],
+            "shape": 6
+          }
+        },
+        {
+          "h": 2.6,
+          "side": 1,
+          "hit": {
+            "m": 1.07195,
+            "normal": [
+              -0.84362,
+              -0.20273,
+              -0.4972
+            ],
+            "shape": 6
+          }
+        }
+      ],
+      "standAtDesign": false,
+      "standAtFloor": false,
+      "designRegion": "windstars.base.site.silver",
+      "floorRegion": null,
+      "waterAtDesign": false
+    },
+    {
+      "section": "east-departure",
+      "stationZ": -88,
+      "offset": 2.7,
+      "x": -123.3,
+      "z": -88,
+      "intendedY": -9.7,
+      "down": {
+        "m": 0.12,
+        "normal": [
+          0,
+          1,
+          0
+        ],
+        "shape": 6
+      },
+      "floor": -9.7,
+      "floorDelta": 0,
+      "roof": {
+        "m": 6.52875,
+        "normal": [
+          0.45015,
+          -0.8654,
+          -0.22009
+        ],
+        "shape": 6
+      },
+      "headroomFromDesign": 6.60875,
+      "walls": [
+        {
+          "h": 0.35,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 0.35,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 1,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 1,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 1.7,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 1.7,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 2.6,
+          "side": -1,
+          "hit": {
+            "m": 0.97755,
+            "normal": [
+              0.32433,
+              0.88726,
+              -0.328
+            ],
+            "shape": 6
+          }
+        },
+        {
+          "h": 2.6,
+          "side": 1,
+          "hit": null
+        }
+      ],
+      "standAtDesign": true,
+      "standAtFloor": true,
+      "designRegion": "windstars.base.network.prism-atrium",
+      "floorRegion": "windstars.base.network.prism-atrium",
+      "waterAtDesign": false
+    },
+    {
+      "section": "east-departure",
+      "stationZ": -88,
+      "offset": 3,
+      "x": -123,
+      "z": -88,
+      "intendedY": -9.7,
+      "down": {
+        "m": 0.12,
+        "normal": [
+          0,
+          1,
+          0
+        ],
+        "shape": 6
+      },
+      "floor": -9.7,
+      "floorDelta": 0,
+      "roof": {
+        "m": 6.70765,
+        "normal": [
+          0.54521,
+          -0.81487,
+          -0.19681
+        ],
+        "shape": 6
+      },
+      "headroomFromDesign": 6.78765,
+      "walls": [
+        {
+          "h": 0.35,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 0.35,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 1,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 1,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 1.7,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 1.7,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 2.6,
+          "side": -1,
+          "hit": {
+            "m": 1.27755,
+            "normal": [
+              0.32433,
+              0.88726,
+              -0.328
+            ],
+            "shape": 6
+          }
+        },
+        {
+          "h": 2.6,
+          "side": 1,
+          "hit": null
+        }
+      ],
+      "standAtDesign": true,
+      "standAtFloor": true,
+      "designRegion": "windstars.base.network.prism-atrium",
+      "floorRegion": "windstars.base.network.prism-atrium",
+      "waterAtDesign": false
+    },
+    {
+      "section": "east-departure",
+      "stationZ": -86,
+      "offset": -3,
+      "x": -129,
+      "z": -86,
+      "intendedY": -9.7,
+      "down": null,
+      "floor": null,
+      "floorDelta": null,
+      "roof": null,
+      "headroomFromDesign": null,
+      "walls": [
+        {
+          "h": 0.35,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 0.35,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 1,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 1,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 1.7,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 1.7,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 2.6,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 2.6,
+          "side": 1,
+          "hit": null
+        }
+      ],
+      "standAtDesign": false,
+      "standAtFloor": false,
+      "designRegion": "windstars.base.site.silver",
+      "floorRegion": null,
+      "waterAtDesign": false
+    },
+    {
+      "section": "east-departure",
+      "stationZ": -86,
+      "offset": -2.7,
+      "x": -128.7,
+      "z": -86,
+      "intendedY": -9.7,
+      "down": null,
+      "floor": null,
+      "floorDelta": null,
+      "roof": null,
+      "headroomFromDesign": null,
+      "walls": [
+        {
+          "h": 0.35,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 0.35,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 1,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 1,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 1.7,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 1.7,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 2.6,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 2.6,
+          "side": 1,
+          "hit": null
+        }
+      ],
+      "standAtDesign": false,
+      "standAtFloor": false,
+      "designRegion": "windstars.base.site.silver",
+      "floorRegion": null,
+      "waterAtDesign": false
+    },
+    {
+      "section": "east-departure",
+      "stationZ": -86,
+      "offset": 0,
+      "x": -126,
+      "z": -86,
+      "intendedY": -9.7,
+      "down": null,
+      "floor": null,
+      "floorDelta": null,
+      "roof": null,
+      "headroomFromDesign": null,
+      "walls": [
+        {
+          "h": 0.35,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 0.35,
+          "side": 1,
+          "hit": {
+            "m": 0.97088,
+            "normal": [
+              -0.99593,
+              -0.09012,
+              -0.00175
+            ],
+            "shape": 6
+          }
+        },
+        {
+          "h": 1,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 1,
+          "side": 1,
+          "hit": {
+            "m": 0.93425,
+            "normal": [
+              -0.99937,
+              -0.03552,
+              -0.00133
+            ],
+            "shape": 6
+          }
+        },
+        {
+          "h": 1.7,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 1.7,
+          "side": 1,
+          "hit": {
+            "m": 0.9559,
+            "normal": [
+              -0.99656,
+              0.08293,
+              -0.00083
+            ],
+            "shape": 6
+          }
+        },
+        {
+          "h": 2.6,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 2.6,
+          "side": 1,
+          "hit": {
+            "m": 1.22681,
+            "normal": [
+              -0.85256,
+              0.52262,
+              0
+            ],
+            "shape": 6
+          }
+        }
+      ],
+      "standAtDesign": false,
+      "standAtFloor": false,
+      "designRegion": "windstars.base.site.silver",
+      "floorRegion": null,
+      "waterAtDesign": false
+    },
+    {
+      "section": "east-departure",
+      "stationZ": -86,
+      "offset": 2.7,
+      "x": -123.3,
+      "z": -86,
+      "intendedY": -9.7,
+      "down": {
+        "m": 0.12,
+        "normal": [
+          0,
+          1,
+          0
+        ],
+        "shape": 6
+      },
+      "floor": -9.7,
+      "floorDelta": 0,
+      "roof": {
+        "m": 6.7534,
+        "normal": [
+          0.37295,
+          -0.83005,
+          0.41464
+        ],
+        "shape": 6
+      },
+      "headroomFromDesign": 6.8334,
+      "walls": [
+        {
+          "h": 0.35,
+          "side": -1,
+          "hit": {
+            "m": 1.72912,
+            "normal": [
+              0.99593,
+              0.09012,
+              0.00049
+            ],
+            "shape": 6
+          }
+        },
+        {
+          "h": 0.35,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 1,
+          "side": -1,
+          "hit": {
+            "m": 1.76575,
+            "normal": [
+              0.99937,
+              0.03552,
+              0.00133
+            ],
+            "shape": 6
+          }
+        },
+        {
+          "h": 1,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 1.7,
+          "side": -1,
+          "hit": {
+            "m": 1.7441,
+            "normal": [
+              0.99656,
+              -0.08293,
+              0.00083
+            ],
+            "shape": 6
+          }
+        },
+        {
+          "h": 1.7,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 2.6,
+          "side": -1,
+          "hit": {
+            "m": 1.22094,
+            "normal": [
+              0.59028,
+              0.52803,
+              -0.61054
+            ],
+            "shape": 6
+          }
+        },
+        {
+          "h": 2.6,
+          "side": 1,
+          "hit": null
+        }
+      ],
+      "standAtDesign": true,
+      "standAtFloor": true,
+      "designRegion": "windstars.base.network.prism-atrium",
+      "floorRegion": "windstars.base.network.prism-atrium",
+      "waterAtDesign": false
+    },
+    {
+      "section": "east-departure",
+      "stationZ": -86,
+      "offset": 3,
+      "x": -123,
+      "z": -86,
+      "intendedY": -9.7,
+      "down": {
+        "m": 0.12,
+        "normal": [
+          0,
+          1,
+          0
+        ],
+        "shape": 6
+      },
+      "floor": -9.7,
+      "floorDelta": 0,
+      "roof": {
+        "m": 6.91949,
+        "normal": [
+          0.7091,
+          -0.64275,
+          0.28992
+        ],
+        "shape": 6
+      },
+      "headroomFromDesign": 6.99949,
+      "walls": [
+        {
+          "h": 0.35,
+          "side": -1,
+          "hit": {
+            "m": 2.02912,
+            "normal": [
+              0.99593,
+              0.09012,
+              0.00049
+            ],
+            "shape": 6
+          }
+        },
+        {
+          "h": 0.35,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 1,
+          "side": -1,
+          "hit": {
+            "m": 2.06575,
+            "normal": [
+              0.99937,
+              0.03552,
+              0.00133
+            ],
+            "shape": 6
+          }
+        },
+        {
+          "h": 1,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 1.7,
+          "side": -1,
+          "hit": {
+            "m": 2.0441,
+            "normal": [
+              0.99656,
+              -0.08293,
+              0.00083
+            ],
+            "shape": 6
+          }
+        },
+        {
+          "h": 1.7,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 2.6,
+          "side": -1,
+          "hit": {
+            "m": 1.52094,
+            "normal": [
+              0.59028,
+              0.52803,
+              -0.61054
+            ],
+            "shape": 6
+          }
+        },
+        {
+          "h": 2.6,
+          "side": 1,
+          "hit": null
+        }
+      ],
+      "standAtDesign": true,
+      "standAtFloor": true,
+      "designRegion": "windstars.base.network.prism-atrium",
+      "floorRegion": "windstars.base.network.prism-atrium",
+      "waterAtDesign": false
+    },
+    {
+      "section": "east-departure",
+      "stationZ": -83,
+      "offset": -3,
+      "x": -129,
+      "z": -83,
+      "intendedY": -9.20725,
+      "down": null,
+      "floor": null,
+      "floorDelta": null,
+      "roof": null,
+      "headroomFromDesign": null,
+      "walls": [
+        {
+          "h": 0.35,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 0.35,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 1,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 1,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 1.7,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 1.7,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 2.6,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 2.6,
+          "side": 1,
+          "hit": null
+        }
+      ],
+      "standAtDesign": false,
+      "standAtFloor": false,
+      "designRegion": "windstars.base.site.silver",
+      "floorRegion": null,
+      "waterAtDesign": false
+    },
+    {
+      "section": "east-departure",
+      "stationZ": -83,
+      "offset": -2.7,
+      "x": -128.7,
+      "z": -83,
+      "intendedY": -9.20725,
+      "down": null,
+      "floor": null,
+      "floorDelta": null,
+      "roof": null,
+      "headroomFromDesign": null,
+      "walls": [
+        {
+          "h": 0.35,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 0.35,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 1,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 1,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 1.7,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 1.7,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 2.6,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 2.6,
+          "side": 1,
+          "hit": null
+        }
+      ],
+      "standAtDesign": false,
+      "standAtFloor": false,
+      "designRegion": "windstars.base.site.silver",
+      "floorRegion": null,
+      "waterAtDesign": false
+    },
+    {
+      "section": "east-departure",
+      "stationZ": -83,
+      "offset": 0,
+      "x": -126,
+      "z": -83,
+      "intendedY": -9.20725,
+      "down": null,
+      "floor": null,
+      "floorDelta": null,
+      "roof": null,
+      "headroomFromDesign": null,
+      "walls": [
+        {
+          "h": 0.35,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 0.35,
+          "side": 1,
+          "hit": {
+            "m": 0.95705,
+            "normal": [
+              -0.99956,
+              -0.02749,
+              0.01141
+            ],
+            "shape": 6
+          }
+        },
+        {
+          "h": 1,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 1,
+          "side": 1,
+          "hit": {
+            "m": 0.9619,
+            "normal": [
+              -0.99959,
+              0.02401,
+              0.01538
+            ],
+            "shape": 6
+          }
+        },
+        {
+          "h": 1.7,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 1.7,
+          "side": 1,
+          "hit": {
+            "m": 0.99797,
+            "normal": [
+              -0.99845,
+              0.05454,
+              0.0114
+            ],
+            "shape": 6
+          }
+        },
+        {
+          "h": 2.6,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 2.6,
+          "side": 1,
+          "hit": {
+            "m": 1.60507,
+            "normal": [
+              -0.8923,
+              0.44822,
+              0.05394
+            ],
+            "shape": 6
+          }
+        }
+      ],
+      "standAtDesign": false,
+      "standAtFloor": false,
+      "designRegion": "windstars.base.site.silver",
+      "floorRegion": null,
+      "waterAtDesign": false
+    },
+    {
+      "section": "east-departure",
+      "stationZ": -83,
+      "offset": 2.7,
+      "x": -123.3,
+      "z": -83,
+      "intendedY": -9.20725,
+      "down": {
+        "m": 0.61275,
+        "normal": [
+          0,
+          1,
+          0
+        ],
+        "shape": 6
+      },
+      "floor": -9.7,
+      "floorDelta": -0.49275,
+      "roof": {
+        "m": 5.76309,
+        "normal": [
+          0.22111,
+          -0.67289,
+          -0.70592
+        ],
+        "shape": 6
+      },
+      "headroomFromDesign": 5.84309,
+      "walls": [
+        {
+          "h": 0.35,
+          "side": -1,
+          "hit": {
+            "m": 1.74295,
+            "normal": [
+              0.99956,
+              0.02749,
+              -0.01141
+            ],
+            "shape": 6
+          }
+        },
+        {
+          "h": 0.35,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 1,
+          "side": -1,
+          "hit": {
+            "m": 1.7381,
+            "normal": [
+              0.99959,
+              -0.02401,
+              -0.01538
+            ],
+            "shape": 6
+          }
+        },
+        {
+          "h": 1,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 1.7,
+          "side": -1,
+          "hit": {
+            "m": 1.70203,
+            "normal": [
+              0.99845,
+              -0.05454,
+              -0.0114
+            ],
+            "shape": 6
+          }
+        },
+        {
+          "h": 1.7,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 2.6,
+          "side": -1,
+          "hit": {
+            "m": 1.09492,
+            "normal": [
+              0.8923,
+              -0.44822,
+              -0.05394
+            ],
+            "shape": 6
+          }
+        },
+        {
+          "h": 2.6,
+          "side": 1,
+          "hit": {
+            "m": 0.16266,
+            "normal": [
+              -0.9733,
+              0,
+              0.22954
+            ],
+            "shape": 1
+          }
+        }
+      ],
+      "standAtDesign": false,
+      "standAtFloor": true,
+      "designRegion": "windstars.base.network.prism-atrium",
+      "floorRegion": "windstars.base.network.prism-atrium",
+      "waterAtDesign": false
+    },
+    {
+      "section": "east-departure",
+      "stationZ": -83,
+      "offset": 3,
+      "x": -123,
+      "z": -83,
+      "intendedY": -9.20725,
+      "down": {
+        "m": 0.61275,
+        "normal": [
+          0,
+          1,
+          0
+        ],
+        "shape": 6
+      },
+      "floor": -9.7,
+      "floorDelta": -0.49275,
+      "roof": {
+        "m": 1.90931,
+        "normal": [
+          0,
+          -1,
+          0
+        ],
+        "shape": 1
+      },
+      "headroomFromDesign": 1.98931,
+      "walls": [
+        {
+          "h": 0.35,
+          "side": -1,
+          "hit": {
+            "m": 2.04295,
+            "normal": [
+              0.99956,
+              0.02749,
+              -0.01141
+            ],
+            "shape": 6
+          }
+        },
+        {
+          "h": 0.35,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 1,
+          "side": -1,
+          "hit": {
+            "m": 2.0381,
+            "normal": [
+              0.99959,
+              -0.02401,
+              -0.01538
+            ],
+            "shape": 6
+          }
+        },
+        {
+          "h": 1,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 1.7,
+          "side": -1,
+          "hit": {
+            "m": 2.00203,
+            "normal": [
+              0.99845,
+              -0.05454,
+              -0.0114
+            ],
+            "shape": 6
+          }
+        },
+        {
+          "h": 1.7,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 2.6,
+          "side": -1,
+          "hit": {
+            "m": 0,
+            "normal": [
+              0,
+              0,
+              0
+            ],
+            "shape": 1
+          }
+        },
+        {
+          "h": 2.6,
+          "side": 1,
+          "hit": {
+            "m": 0,
+            "normal": [
+              0,
+              0,
+              0
+            ],
+            "shape": 1
+          }
+        }
+      ],
+      "standAtDesign": false,
+      "standAtFloor": true,
+      "designRegion": "windstars.base.network.prism-atrium",
+      "floorRegion": "windstars.base.network.prism-atrium",
+      "waterAtDesign": false
+    },
+    {
+      "section": "east-departure",
+      "stationZ": -80,
+      "offset": -3,
+      "x": -129,
+      "z": -80,
+      "intendedY": -8.55025,
+      "down": null,
+      "floor": null,
+      "floorDelta": null,
+      "roof": null,
+      "headroomFromDesign": null,
+      "walls": [
+        {
+          "h": 0.35,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 0.35,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 1,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 1,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 1.7,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 1.7,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 2.6,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 2.6,
+          "side": 1,
+          "hit": null
+        }
+      ],
+      "standAtDesign": false,
+      "standAtFloor": false,
+      "designRegion": "windstars.base.site.silver",
+      "floorRegion": null,
+      "waterAtDesign": false
+    },
+    {
+      "section": "east-departure",
+      "stationZ": -80,
+      "offset": -2.7,
+      "x": -128.7,
+      "z": -80,
+      "intendedY": -8.55025,
+      "down": null,
+      "floor": null,
+      "floorDelta": null,
+      "roof": null,
+      "headroomFromDesign": null,
+      "walls": [
+        {
+          "h": 0.35,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 0.35,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 1,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 1,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 1.7,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 1.7,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 2.6,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 2.6,
+          "side": 1,
+          "hit": null
+        }
+      ],
+      "standAtDesign": false,
+      "standAtFloor": false,
+      "designRegion": "windstars.base.site.silver",
+      "floorRegion": null,
+      "waterAtDesign": false
+    },
+    {
+      "section": "east-departure",
+      "stationZ": -80,
+      "offset": 0,
+      "x": -126,
+      "z": -80,
+      "intendedY": -8.55025,
+      "down": null,
+      "floor": null,
+      "floorDelta": null,
+      "roof": null,
+      "headroomFromDesign": null,
+      "walls": [
+        {
+          "h": 0.35,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 0.35,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 1,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 1,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 1.7,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 1.7,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 2.6,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 2.6,
+          "side": 1,
+          "hit": null
+        }
+      ],
+      "standAtDesign": false,
+      "standAtFloor": false,
+      "designRegion": "windstars.base.site.silver",
+      "floorRegion": null,
+      "waterAtDesign": false
+    },
+    {
+      "section": "east-departure",
+      "stationZ": -80,
+      "offset": 2.7,
+      "x": -123.3,
+      "z": -80,
+      "intendedY": -8.55025,
+      "down": null,
+      "floor": null,
+      "floorDelta": null,
+      "roof": null,
+      "headroomFromDesign": null,
+      "walls": [
+        {
+          "h": 0.35,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 0.35,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 1,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 1,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 1.7,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 1.7,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 2.6,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 2.6,
+          "side": 1,
+          "hit": null
+        }
+      ],
+      "standAtDesign": false,
+      "standAtFloor": false,
+      "designRegion": "windstars.base.site.silver",
+      "floorRegion": null,
+      "waterAtDesign": false
+    },
+    {
+      "section": "east-departure",
+      "stationZ": -80,
+      "offset": 3,
+      "x": -123,
+      "z": -80,
+      "intendedY": -8.55025,
+      "down": null,
+      "floor": null,
+      "floorDelta": null,
+      "roof": null,
+      "headroomFromDesign": null,
+      "walls": [
+        {
+          "h": 0.35,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 0.35,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 1,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 1,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 1.7,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 1.7,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 2.6,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 2.6,
+          "side": 1,
+          "hit": null
+        }
+      ],
+      "standAtDesign": false,
+      "standAtFloor": false,
+      "designRegion": "windstars.base.site.silver",
+      "floorRegion": null,
+      "waterAtDesign": false
+    },
+    {
+      "section": "east-departure",
+      "stationZ": -78,
+      "offset": -3,
+      "x": -129,
+      "z": -78,
+      "intendedY": -8.11225,
+      "down": null,
+      "floor": null,
+      "floorDelta": null,
+      "roof": null,
+      "headroomFromDesign": null,
+      "walls": [
+        {
+          "h": 0.35,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 0.35,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 1,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 1,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 1.7,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 1.7,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 2.6,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 2.6,
+          "side": 1,
+          "hit": null
+        }
+      ],
+      "standAtDesign": false,
+      "standAtFloor": false,
+      "designRegion": "windstars.base.site.silver",
+      "floorRegion": null,
+      "waterAtDesign": false
+    },
+    {
+      "section": "east-departure",
+      "stationZ": -78,
+      "offset": -2.7,
+      "x": -128.7,
+      "z": -78,
+      "intendedY": -8.11225,
+      "down": null,
+      "floor": null,
+      "floorDelta": null,
+      "roof": null,
+      "headroomFromDesign": null,
+      "walls": [
+        {
+          "h": 0.35,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 0.35,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 1,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 1,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 1.7,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 1.7,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 2.6,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 2.6,
+          "side": 1,
+          "hit": null
+        }
+      ],
+      "standAtDesign": false,
+      "standAtFloor": false,
+      "designRegion": "windstars.base.site.silver",
+      "floorRegion": null,
+      "waterAtDesign": false
+    },
+    {
+      "section": "east-departure",
+      "stationZ": -78,
+      "offset": 0,
+      "x": -126,
+      "z": -78,
+      "intendedY": -8.11225,
+      "down": null,
+      "floor": null,
+      "floorDelta": null,
+      "roof": null,
+      "headroomFromDesign": null,
+      "walls": [
+        {
+          "h": 0.35,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 0.35,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 1,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 1,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 1.7,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 1.7,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 2.6,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 2.6,
+          "side": 1,
+          "hit": null
+        }
+      ],
+      "standAtDesign": false,
+      "standAtFloor": false,
+      "designRegion": "windstars.base.site.silver",
+      "floorRegion": null,
+      "waterAtDesign": false
+    },
+    {
+      "section": "east-departure",
+      "stationZ": -78,
+      "offset": 2.7,
+      "x": -123.3,
+      "z": -78,
+      "intendedY": -8.11225,
+      "down": null,
+      "floor": null,
+      "floorDelta": null,
+      "roof": null,
+      "headroomFromDesign": null,
+      "walls": [
+        {
+          "h": 0.35,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 0.35,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 1,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 1,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 1.7,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 1.7,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 2.6,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 2.6,
+          "side": 1,
+          "hit": null
+        }
+      ],
+      "standAtDesign": false,
+      "standAtFloor": false,
+      "designRegion": "windstars.base.site.silver",
+      "floorRegion": null,
+      "waterAtDesign": false
+    },
+    {
+      "section": "east-departure",
+      "stationZ": -78,
+      "offset": 3,
+      "x": -123,
+      "z": -78,
+      "intendedY": -8.11225,
+      "down": null,
+      "floor": null,
+      "floorDelta": null,
+      "roof": null,
+      "headroomFromDesign": null,
+      "walls": [
+        {
+          "h": 0.35,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 0.35,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 1,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 1,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 1.7,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 1.7,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 2.6,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 2.6,
+          "side": 1,
+          "hit": null
+        }
+      ],
+      "standAtDesign": false,
+      "standAtFloor": false,
+      "designRegion": "windstars.base.site.silver",
+      "floorRegion": null,
+      "waterAtDesign": false
+    },
+    {
+      "section": "common-rejoin",
+      "stationZ": -70,
+      "offset": -3,
+      "x": -137,
+      "z": -70,
+      "intendedY": -6.36025,
+      "down": null,
+      "floor": null,
+      "floorDelta": null,
+      "roof": null,
+      "headroomFromDesign": null,
+      "walls": [
+        {
+          "h": 0.35,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 0.35,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 1,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 1,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 1.7,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 1.7,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 2.6,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 2.6,
+          "side": 1,
+          "hit": null
+        }
+      ],
+      "standAtDesign": false,
+      "standAtFloor": false,
+      "designRegion": "windstars.base.site.silver",
+      "floorRegion": null,
+      "waterAtDesign": false
+    },
+    {
+      "section": "common-rejoin",
+      "stationZ": -70,
+      "offset": -2.7,
+      "x": -136.7,
+      "z": -70,
+      "intendedY": -6.36025,
+      "down": null,
+      "floor": null,
+      "floorDelta": null,
+      "roof": null,
+      "headroomFromDesign": null,
+      "walls": [
+        {
+          "h": 0.35,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 0.35,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 1,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 1,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 1.7,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 1.7,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 2.6,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 2.6,
+          "side": 1,
+          "hit": null
+        }
+      ],
+      "standAtDesign": false,
+      "standAtFloor": false,
+      "designRegion": "windstars.base.site.silver",
+      "floorRegion": null,
+      "waterAtDesign": false
+    },
+    {
+      "section": "common-rejoin",
+      "stationZ": -70,
+      "offset": 0,
+      "x": -134,
+      "z": -70,
+      "intendedY": -6.36025,
+      "down": null,
+      "floor": null,
+      "floorDelta": null,
+      "roof": null,
+      "headroomFromDesign": null,
+      "walls": [
+        {
+          "h": 0.35,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 0.35,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 1,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 1,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 1.7,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 1.7,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 2.6,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 2.6,
+          "side": 1,
+          "hit": null
+        }
+      ],
+      "standAtDesign": false,
+      "standAtFloor": false,
+      "designRegion": "windstars.base.site.silver",
+      "floorRegion": null,
+      "waterAtDesign": false
+    },
+    {
+      "section": "common-rejoin",
+      "stationZ": -70,
+      "offset": 2.7,
+      "x": -131.3,
+      "z": -70,
+      "intendedY": -6.36025,
+      "down": null,
+      "floor": null,
+      "floorDelta": null,
+      "roof": null,
+      "headroomFromDesign": null,
+      "walls": [
+        {
+          "h": 0.35,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 0.35,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 1,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 1,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 1.7,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 1.7,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 2.6,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 2.6,
+          "side": 1,
+          "hit": null
+        }
+      ],
+      "standAtDesign": false,
+      "standAtFloor": false,
+      "designRegion": "windstars.base.site.silver",
+      "floorRegion": null,
+      "waterAtDesign": false
+    },
+    {
+      "section": "common-rejoin",
+      "stationZ": -70,
+      "offset": 3,
+      "x": -131,
+      "z": -70,
+      "intendedY": -6.36025,
+      "down": null,
+      "floor": null,
+      "floorDelta": null,
+      "roof": null,
+      "headroomFromDesign": null,
+      "walls": [
+        {
+          "h": 0.35,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 0.35,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 1,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 1,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 1.7,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 1.7,
+          "side": 1,
+          "hit": null
+        },
+        {
+          "h": 2.6,
+          "side": -1,
+          "hit": null
+        },
+        {
+          "h": 2.6,
+          "side": 1,
+          "hit": null
+        }
+      ],
+      "standAtDesign": false,
+      "standAtFloor": false,
+      "designRegion": "windstars.base.site.silver",
+      "floorRegion": null,
+      "waterAtDesign": false
+    }
+  ],
+  "stock": true,
+  "normalStoreKeys": 0,
+  "physicalJoin": "HOLD",
+  "constructionAndNewSave": "NOT RUN"
+}
