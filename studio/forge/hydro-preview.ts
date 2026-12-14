@@ -93,6 +93,57 @@ type Reason =
 const fallback = (reason: Reason) =>
   Object.freeze({ mode: "s4-only" as const, reason });
 
+// Also usable by an OFFLINE Forge station test before a new S4 body is registered.
+export function readHydroReach(
+  reader: Pick<HydroReader, "area" | "sampleReach" | "linkState">,
+  id: string,
+  t: number,
+) {
+  if (!validT(t)) return fallback("invalid");
+  try {
+    const { depth_m, meanVelocity_ms, surfaceElevation_m, section } =
+      reader.sampleReach(id, t);
+    const { flow_m3s, overbank } = reader.linkState(id);
+    const { bottomWidth_m, sideSlope, bankfullDepth_m } = section;
+    if (
+      !finite(
+        depth_m,
+        meanVelocity_ms,
+        surfaceElevation_m,
+        flow_m3s,
+        bottomWidth_m,
+        sideSlope,
+        bankfullDepth_m,
+      ) ||
+      Math.min(depth_m, meanVelocity_ms, flow_m3s, sideSlope) < 0 ||
+      bottomWidth_m <= 0 ||
+      bankfullDepth_m <= 0 ||
+      typeof overbank !== "boolean"
+    )
+      return fallback("invalid");
+    if (overbank || depth_m > bankfullDepth_m) return fallback("overbank");
+    const area_m2 = reader.area(section, depth_m);
+    if (
+      !finite(area_m2) ||
+      area_m2 < 0 ||
+      depth_m > 0 !== area_m2 > 0 ||
+      (!depth_m && meanVelocity_ms !== 0)
+    )
+      return fallback("invalid");
+    // The link flux is the previous step's downstream volume/time, not local discharge.
+    return Object.freeze({
+      mode: "w11-shadow" as const,
+      depth_m,
+      meanVelocity_ms,
+      surfaceElevation_m,
+      area_m2,
+      outletFlow_m3s: flow_m3s,
+    });
+  } catch {
+    return fallback("invalid");
+  }
+}
+
 // plan: validated S4 catalogue. network: validated by W11 before binding.
 // The editor can narrow coverage further with the actual exterior mask (x,z metres).
 export function createHydroPreview(
@@ -207,47 +258,15 @@ export function createHydroPreview(
           });
         }
         const { t, lateral_m } = route(id).project(position);
-        const { depth_m, meanVelocity_ms, surfaceElevation_m, section } =
-          reader.sampleReach(id, t);
-        const { flow_m3s, overbank } = reader.linkState(id);
-        const { bottomWidth_m, sideSlope, bankfullDepth_m } = section;
-        if (
-          !finite(
-            depth_m,
-            meanVelocity_ms,
-            surfaceElevation_m,
-            flow_m3s,
-            bottomWidth_m,
-            sideSlope,
-            bankfullDepth_m,
-          ) ||
-          Math.min(depth_m, meanVelocity_ms, flow_m3s, sideSlope) < 0 ||
-          bottomWidth_m <= 0 ||
-          bankfullDepth_m <= 0 ||
-          typeof overbank !== "boolean"
-        )
-          return fallback("invalid");
-        if (overbank || depth_m > bankfullDepth_m) return fallback("overbank");
-        const area_m2 = reader.area(section, depth_m);
-        if (
-          !finite(area_m2) ||
-          area_m2 < 0 ||
-          depth_m > 0 !== area_m2 > 0 ||
-          (!depth_m && meanVelocity_ms !== 0)
-        )
-          return fallback("invalid");
-        // The link flux is the previous step's downstream volume/time, not local discharge.
+        const candidate = readHydroReach(reader, id, t);
+        if (candidate.mode === "s4-only") return candidate;
         return Object.freeze({
           ...base,
           type,
           ...ends.get(id)!,
           t,
           lateral_m,
-          depth_m,
-          meanVelocity_ms,
-          surfaceElevation_m,
-          area_m2,
-          outletFlow_m3s: flow_m3s,
+          ...candidate,
         });
       } catch {
         return fallback("invalid");

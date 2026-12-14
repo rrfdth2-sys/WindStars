@@ -1,0 +1,88 @@
+{
+  "test": "tests/v01-c-profile.mjs",
+  "design_sha256": "841811392c7ee8c974b51f9a6cd3400f116e56253b2021bed4547f4183f0b3e4",
+  "district_sha256": "e6f515c231b081dbe6057f1af74b682c5348c29255a8829b57de7cddcac9f062",
+  "mode": "archived rejected survey",
+  "result": "HOLD",
+  "points": 486,
+  "segments": [
+    {
+      "segment": 1,
+      "intervals": 108,
+      "length_m": 26.83281573,
+      "upOver1mm": 0,
+      "maxRise_m": 0,
+      "minDepth_m": 1.4,
+      "maxBedError_m": 0,
+      "measuredStart_m": 14.6,
+      "measuredEnd_m": 13.4
+    },
+    {
+      "segment": 2,
+      "intervals": 97,
+      "length_m": 24.166091947,
+      "upOver1mm": 0,
+      "maxRise_m": 0,
+      "minDepth_m": 1.5,
+      "maxBedError_m": 0.003824742,
+      "measuredStart_m": 13.4,
+      "measuredEnd_m": 12.15
+    },
+    {
+      "segment": 3,
+      "intervals": 134,
+      "length_m": 33.421549934,
+      "upOver1mm": 0,
+      "maxRise_m": 0,
+      "minDepth_m": 1.65,
+      "maxBedError_m": 0.000447761,
+      "measuredStart_m": 12.15,
+      "measuredEnd_m": 3.65
+    },
+    {
+      "segment": 4,
+      "intervals": 74,
+      "length_m": 18.384776311,
+      "upOver1mm": 0,
+      "maxRise_m": 0,
+      "minDepth_m": 1.95,
+      "maxBedError_m": 0.000432433,
+      "measuredStart_m": 3.65,
+      "measuredEnd_m": -0.15
+    },
+    {
+      "segment": 5,
+      "intervals": 55,
+      "length_m": 13.646336505,
+      "upOver1mm": 5,
+      "maxRise_m": 0.036277273,
+      "minDepth_m": 1.94035,
+      "maxBedError_m": 0.43965,
+      "measuredStart_m": -0.15,
+      "measuredEnd_m": -1.84035
+    },
+    {
+      "segment": 6,
+      "intervals": 17,
+      "length_m": 4.03749935,
+      "upOver1mm": 9,
+      "maxRise_m": 0.050928765,
+      "minDepth_m": 1.582027824,
+      "maxBedError_m": 0.835031,
+      "measuredStart_m": -1.84035,
+      "measuredEnd_m": -1.752398
+    }
+  ],
+  "port": {
+    "target": "ravine",
+    "pointGap_m": 0,
+    "surfaceGap_m": 0,
+    "bedGap_m": 0.697602,
+    "downstreamCos": 0.997821851
+  },
+  "faults": [
+    "port",
+    "bed"
+  ],
+  "scope": "Geometric centreline only. 1mm sampling tolerance, 10mm vertical budget, wet >9mm. No player, rendering or dynamic coupling."
+}

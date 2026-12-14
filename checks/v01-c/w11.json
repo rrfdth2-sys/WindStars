@@ -1,0 +1,105 @@
+{
+  "test": "tests/v01-c-w11.mjs",
+  "design_sha256": "841811392c7ee8c974b51f9a6cd3400f116e56253b2021bed4547f4183f0b3e4",
+  "w11BuildSha256": "98cf6e97553d814eaaaefb0ad75436e6bde567b79d23b6a2f264e7e3ace7dff3",
+  "mode": "Node, genuine W11 candidate, first four generated cross-sections only; synthetic input and outlet",
+  "assumptions": {
+    "sourceFlow_m3s": 2,
+    "manningN": 0.05,
+    "cellsPerReach": 4,
+    "fixedStep_s": 0.25,
+    "maxSubsteps": 4,
+    "calibrated": false
+  },
+  "result": "PASS isolated transfer and conservation",
+  "steps": 960,
+  "time_s": 240,
+  "maxResidual_m3": 2.842170943040401e-14,
+  "ledger": {
+    "initial_m3": 0,
+    "externalIn_m3": 480,
+    "externalOut_m3": 390.3089510115738,
+    "overtop_m3": 0,
+    "circulated_m3": 0,
+    "stored_m3": 89.69104898842619,
+    "residual_m3": 0
+  },
+  "outfall_m3": 390.30895101157364,
+  "outletFlow_m3s": 1.9999999999999627,
+  "issues": [],
+  "replay": "exact same-config restore + 480 steps",
+  "negative": "changed width rejected before mutation; flat reach rejected",
+  "reader": "detached, no model mutation",
+  "observation": [
+    {
+      "id": "segment-1",
+      "length_m": 26.832815729997478,
+      "bedGrade": 0.044721359549995766,
+      "outletFroude": 1.0710495309105097,
+      "midpoint": {
+        "mode": "w11-shadow",
+        "depth_m": 0.38876521756858184,
+        "meanVelocity_ms": 1.8216917530802454,
+        "surfaceElevation_m": 14.388765217568581,
+        "area_m2": 1.097880580849047,
+        "outletFlow_m3s": 1.9999999999999716
+      },
+      "staticMidpointMinusDynamic_m": 1.0612347824314181
+    },
+    {
+      "id": "segment-2",
+      "length_m": 24.16609194718914,
+      "bedGrade": 0.051725368037648004,
+      "outletFroude": 1.1411623170381169,
+      "midpoint": {
+        "mode": "w11-shadow",
+        "depth_m": 0.3429713093585396,
+        "meanVelocity_ms": 1.8892204633908385,
+        "surfaceElevation_m": 13.11797130935854,
+        "area_m2": 1.058637696740987,
+        "outletFlow_m3s": 1.9999999999999893
+      },
+      "staticMidpointMinusDynamic_m": 1.232028690641462
+    },
+    {
+      "id": "segment-3",
+      "length_m": 33.421549934136806,
+      "bedGrade": 0.2543269242973705,
+      "outletFroude": 2.36090184736116,
+      "midpoint": {
+        "mode": "w11-shadow",
+        "depth_m": 0.19377690415627805,
+        "meanVelocity_ms": 3.1029653681469678,
+        "surfaceElevation_m": 8.093776904156279,
+        "area_m2": 0.6445447379241366,
+        "outletFlow_m3s": 1.9999999999999574
+      },
+      "staticMidpointMinusDynamic_m": 1.6062230958437205
+    },
+    {
+      "id": "segment-4",
+      "length_m": 18.38477631085024,
+      "bedGrade": 0.20669275142376,
+      "outletFroude": 2.119772761682017,
+      "midpoint": {
+        "mode": "w11-shadow",
+        "depth_m": 0.1825305341392407,
+        "meanVelocity_ms": 2.747864695033389,
+        "surfaceElevation_m": 1.9325305341392407,
+        "area_m2": 0.7278378748469121,
+        "outletFlow_m3s": 1.9999999999999627
+      },
+      "staticMidpointMinusDynamic_m": 1.8674694658607591
+    }
+  ],
+  "uniformFlowAtProposedDepth_m3s": [
+    26.92071560257998,
+    32.68922163895448,
+    96.58152031645912,
+    127.99780455593454,
+    147.83117144352335,
+    116.78570220435428
+  ],
+  "dynamicCoupling": "HOLD: proposed levels do not represent a single steady discharge. No backwater or hydraulic jump model.",
+  "host": "NOT RUN: no S4 injection, no old river transfer, no mechanical wheel or Android."
+}
