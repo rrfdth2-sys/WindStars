@@ -1,6 +1,9 @@
 import { wayEdges, wayMarks, wayNodes, waySlice, type WayGoal, type WayPlan } from "./cartography/wayfinding";
 import { districts } from "./cartography/active";
-import { isBridge } from "./cartography/paths";
+import { isBridge, edges } from "./cartography/paths";
+import { waters, baseWater } from "./cartography/water/map";
+import { surfaceChart, project, type Frame } from "./cartography/surface-chart";
+import { surfaceScale, surfaceView } from "./cartography/surface-view";
 import {diveSites,sitePrefix} from "./cartography/water/discovery";
 import { stations, terraces, stationById } from "./cartography/stations";
 import { routes } from "./cartography/layout";
@@ -87,9 +90,35 @@ const active = (layer: Layer, w: WorldCore) =>
   [...w.markers, ...w.points].filter((m) => m.layer === layer);
 const lit = (w: WorldCore, m: { id: string }) =>
   "region" in m || w.save.visits.includes(m.id);
+// Read the S4 surface envelope, not y=terrain (deep beds can be outside
+// the column's vertical search band). Only the installed L0 field is valid.
+const levels = baseWater.bodies.filter(b=>b.layer==="L0" && b.kind!=="waterfall")
+  .flatMap(b=>b.points.map(p=>p[1]));
+const top = Math.max(...levels), range = top - Math.min(...levels);
+export const surfaceSurvey = surfaceChart(districts, (x,z) => {
+  const h = height(x,z);
+  const col = levels.length ? waters.sample({x,y:top,z},0,range+.01) : null;
+  return { h, depth: col?.body.layer==="L0" && col.surfaceY>h ? col.depth : 0 };
+});
+const exteriorWays = new Map<Parameters<typeof edges>[0], Path2D>();
+for(const {d} of surfaceSurvey?.entries ?? []) {
+  for(const way of d.ways) {
+    if(!way.points.every(p=>p[3]==="L0")) continue;
+    // Use the same two strip edges as roads.ribbon, including bridge widths.
+    const sides=edges(way), footprint=new Path2D();
+    for(const [a] of sides) footprint.lineTo(a[0],a[2]);
+    for(const [,b] of sides.reverse()) footprint.lineTo(b[0],b[2]);
+    footprint.closePath();
+    exteriorWays.set(way, footprint);
+  }
+}
+
 function backdrop(c: CanvasRenderingContext2D, l: Layer, w: WorldCore) {
   c.save();
-  if (l === "L0") c.drawImage(map, -255, -255);
+  if (l === "L0") {
+    if(surfaceSurvey) surfaceSurvey.draw(c,map);
+    else c.drawImage(map, -255, -255);
+  }
   else {
     const deep = l.startsWith("L-");
     c.fillStyle = deep ? "#15263e" : l === "L+1" ? "#437593" : "#25395d";
@@ -167,8 +196,15 @@ function backdrop(c: CanvasRenderingContext2D, l: Layer, w: WorldCore) {
     }
   }
   for (const area of districts) {
+    const patch = l==="L0" && surfaceSurvey?.entries.find(entry=>entry.d===area);
+    if(patch) { c.save(); c.clip(patch.mask); }
     for (const w of area.ways)
       if (w.points.some((p) => p[3] === l)) {
+        if(patch && exteriorWays.has(w)){
+          c.fillStyle = isBridge(w) ? "#bb6637" : "#f8e1ad";
+          c.fill(exteriorWays.get(w)!);
+          continue;
+        }
         c.strokeStyle = isBridge(w) ? "#bb6637" : "#f8e1ad";
         c.lineWidth = w.width;
         c.beginPath();
@@ -179,7 +215,16 @@ function backdrop(c: CanvasRenderingContext2D, l: Layer, w: WorldCore) {
       if (o.at[3] === l && o.kind === "inn") {
         c.fillStyle = "#b86951";
         c.fillRect(o.at[0] - 6.2, o.at[2] - 5.4, 12.4, 10.8);
+      } else if(patch && o.at[3]===l && (o.kind==="hall" || o.kind==="platform")){
+        // Dimensions and orientation of the existing roads.ts collision boxes.
+        const [width,depth]=o.kind==="hall"?[7.3,7.3]:[5.8,3.3];
+        c.save();
+        c.translate(o.at[0],o.at[2]); c.rotate(-o.yaw*PI/180); c.scale(o.scale,o.scale);
+        c.fillStyle = o.kind==="hall" ? "#b86951" : "#be9457";
+        c.fillRect(-width/2,-depth/2,width,depth);
+        c.restore();
       }
+    if(patch) c.restore();
   }
   // Always show the complete alignment of a route touching this layer.
   // Reached stops have separate hit targets; a route is never a warp.
@@ -302,7 +347,24 @@ export function atlas(
     "aria-label",
     layerNames[layer] + (guide ? "地图，点标记设置步行导航" : "地图，点标记可查看传送项目"),
   );
-  const c = canvas.getContext("2d")!;
+  const draw = (frame?: Frame) => {
+    const c = canvas.getContext("2d")!;
+    c.save();
+    c.clearRect(0, 0, canvas.width, canvas.height);
+    drawAtlas(canvas,c,x,z,stars,open,route,layer,world,current,guide,frame);
+    c.restore();
+  };
+  if(layer === "L0" && surfaceSurvey)
+    surfaceView(canvas,surfaceSurvey.bounds,x,z,draw);
+  else draw();
+  return canvas;
+}
+function drawAtlas(
+  canvas: HTMLCanvasElement, c: CanvasRenderingContext2D,
+  x:number, z:number, stars:(number[]|null)[], open:number[],
+  route:Pilgrimage, layer:Layer, world: WorldCore, current:Layer,
+  guide?:GuideAtlas, frame?:Frame,
+){
   const deep = layer.startsWith("L-");
   const high = layer === "L+2",
     summit = layer === "L+1";
@@ -320,8 +382,8 @@ export function atlas(
         ? 498 / Math.max(xmax - xmin, zmax - zmin)
         : summit
           ? 1.38
-          : 1,
-    ox = deep ? -118 : high ? (xmax + xmin) / 2 : summit ? 58 : 0,
+          : frame?.zoom ?? 1,
+    ox = deep ? -118 : high ? (xmax + xmin) / 2 : summit ? 58 : frame?.ox ?? 0,
     oz =
       layer === "L-1"
         ? -96
@@ -331,7 +393,7 @@ export function atlas(
             ? (zmin + zmax) / 2
             : summit
               ? -93
-              : 0;
+              : frame?.oz ?? 0;
   c.scale(2, 2);
   c.translate(255, 255);
   c.save();
@@ -352,7 +414,19 @@ export function atlas(
   }
   c.restore();
   c.strokeStyle = "#ffffff23";
-  for (let i = -200; i <= 200; i += 50) {
+  if(frame){
+    // 50m world grid; only the visible lines, at the same scale on both axes.
+    const size=50*zoom;
+    c.beginPath();
+    for(let a=(-ox*zoom)%size - Math.ceil(255/size)*size; a<=255; a+=size){
+      c.moveTo(a,-255);c.lineTo(a,255);
+    }
+    for(let b=(-oz*zoom)%size - Math.ceil(255/size)*size; b<=255; b+=size){
+      c.moveTo(-255,b);c.lineTo(255,b);
+    }
+    c.stroke();
+    surfaceScale(c,zoom);
+  } else for (let i = -200; i <= 200; i += 50) {
     c.beginPath();
     c.moveTo(-255, i);
     c.lineTo(255, i);
@@ -371,7 +445,7 @@ export function atlas(
     c.strokeStyle = "#253850";
     c.lineWidth = 1.5;
     c.stroke();
-    if (id) hit.push({ a, b, id });
+    if (id && (!frame || (Math.abs(a)<255 && Math.abs(b)<255))) hit.push({ a, b, id });
   }
   function label(name: string, u: number, v: number, dx = 0, dy = -18) {
     const a = (u - ox) * zoom + dx,
@@ -384,6 +458,16 @@ export function atlas(
     c.fillStyle = "#fff4d9";
     c.strokeText(name, a, b);
     c.fillText(name, a, b);
+  }
+  if(frame && surfaceSurvey) {
+    for(const {d,mask} of surfaceSurvey.entries){
+      const [u,,v,l] = d.start;
+      // A district title is not a travel point. Only real registry entries
+      // retain hit targets, discovery state and itinerary permissions.
+      if(l!=="L0" || !g.isPointInPath(mask,u,v)) continue;
+      dot(u,v,4.5,"#ffe2a5");
+      label(d.title,u,v,0,-12);
+    }
   }
   if(guide){
     canvas.dataset.navigation="true";
@@ -424,7 +508,10 @@ export function atlas(
   c.lineWidth = 2.5;
   c.strokeStyle = layer === "L0" ? "#764144b0" : "#ffda8e";
   c.beginPath();
-  for (const s of here) c.lineTo(s.x, s.z);
+  for (const s of here) {
+    if(frame) c.lineTo(...project(frame,s.x,s.z));
+    else c.lineTo(s.x,s.z);
+  }
   c.stroke();
   c.restore();
   stars.forEach(
