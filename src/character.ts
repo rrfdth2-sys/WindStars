@@ -1,3 +1,4 @@
+import { SwordMount } from "./animation/sword";
 import { WaterPose } from "./animation/water";
 import { MotionSample } from "./animation/motion";
 import { Pose, ease, sides } from "./animation/pose";
@@ -19,6 +20,7 @@ export class Character {
   state = "";
   last?: T.AnimationAction;
   private pose: Pose;
+  private mount=new SwordMount();
   private water = new WaterPose();
   private ground = new GroundPose();
   private sample?: MotionSample;
@@ -186,9 +188,6 @@ export class Character {
     this.pose.sample();
     this.bone("eyes").scale.y =
       0.04 + 0.96 * clamp(Math.abs((t % 3.84) - 2.19) * 12);
-    this.bone("blade").scale.setScalar(
-      /slash|charge|heavy|plunge/.test(action) ? 1 : 0.0001,
-    );
     const fly = ["glide", "flight", "frost"].includes(action);
     this.spread = damp(this.spread, fly ? 1 : 0.0001, fly ? 14 : 10, dt);
     const travel =
@@ -370,5 +369,6 @@ export class Character {
     )
       this.poseState = "step-over";
     water.apply(this.pose);
+    this.mount.apply(this.pose,sample,phys);
   }
 }
