@@ -1,0 +1,165 @@
+--- a/physics/track-path.ts
++++ b/physics/track-path.ts
+@@ -1,6 +1,6 @@
+ import type { Dir, EdgeId } from '../transport.types.ts';
+ import type { Vec3 } from './vec.ts';
+-import { add, cross, dot, mul, norm, rotateAxis, sub, unit, v3 } from './vec.ts';
++import { add, cross, dot, isFiniteVec, mul, norm, rotateAxis, sub, unit, v3 } from './vec.ts';
+ 
+ /**
+  * 一辆车当前进路的连续中心线。
+@@ -11,6 +11,12 @@
+ export interface RailSample { pos: Vec3; tangent: Vec3; curvature: Vec3; ratio: number; }
+ export interface SpeedZone { q0: number; q1: number; speed: number; }
+ 
++const minSpan = 1e-9;
++const minHorizontalUnit = 1e-5;
++const maxUsableSin = Math.sqrt(1 - minHorizontalUnit ** 2);
++function finite(n:number, label:string) {
++  if (!Number.isFinite(n)) throw new RangeError('M01A2_PATH_NONFINITE_' + label);
++}
+ interface Piece { q0: number; q1: number; p0: Vec3; t: Vec3; center?: Vec3; axis?: Vec3; angle: number; radius: number; }
+ 
+ export class TrackPath {
+@@ -23,19 +29,36 @@
+   private pieces: Piece[] = [];
+ 
+   constructor(input: PathStep[], filletRadius: number, minRadius = 0) {
+-    if (!input.length) throw new Error('空进路');
++    if (!Array.isArray(input) || !input.length) throw new Error('M01A2_PATH_EMPTY');
++    if (!(Number.isFinite(filletRadius) && filletRadius > 0 &&
++          Number.isFinite(minRadius) && minRadius >= 0 && minRadius <= filletRadius))
++      throw new RangeError('M01A2_PATH_RADIUS');
+     const verts: Vec3[] = [], qs: number[] = [];
+     let q = 0;
+     for (const st of input) {
+-      const pts = st.dir > 0 ? st.points : [...st.points].reverse();
++      if (!st || typeof st.edgeId !== 'string' || !st.edgeId.trim() || (st.dir !== 1 && st.dir !== -1) ||
++          !Array.isArray(st.points) || st.points.length < 2)
++        throw new Error('M01A2_PATH_EDGE');
++      if (Array.from(st.points).some(p=>!p || !isFiniteVec(p)))
++        throw new RangeError('M01A2_PATH_POINT');
++      // Detach generated geometry from later changes to authoring/host data.
++      const fresh = st.points.map(p=>v3(p.x,p.y,p.z));
++      const pts = st.dir > 0 ? fresh : fresh.reverse();
+       const q0 = q;
+       pts.forEach((p, i) => {
+         if (!verts.length) { verts.push(p); qs.push(0); return; }
+         const last = verts[verts.length - 1], len = norm(sub(p, last));
++        finite(len,'SEGMENT');
+         if (i === 0) { if (len > 1e-3) throw new Error(`进路不连续: ${st.edgeId}`); return; }
+-        if (len < 1e-9) return;
+-        q += len; verts.push(p); qs.push(q);
++        if (len < minSpan) return;
++        const horizontal = Math.hypot(p.x-last.x,p.z-last.z);
++        if (horizontal/len < minHorizontalUnit) throw new RangeError('M01A2_PATH_VERTICAL');
++        const next=q+len;
++        finite(next,'ACCUMULATION');
++        if (!(next>q)) throw new RangeError('M01A2_PATH_DEGENERATE_EDGE');
++        q=next;verts.push(p);qs.push(q);
+       });
++      if (!(q-q0>=minSpan)) throw new RangeError('M01A2_PATH_DEGENERATE_EDGE');
+       this.steps.push({ edgeId: st.edgeId, dir: st.dir, q0, q1: q });
+     }
+     this.length = q;
+@@ -65,7 +88,14 @@
+       this.pieces.push({ q0: qs[i] - trim, q1: qs[i] + trim, p0: a, t: d1, center, axis: unit(cross(d1, d2)), angle: theta, radius });
+       start = b; qStart = qs[i] + trim;
+     }
+-    this.pieces = this.pieces.filter(p => p.q1 - p.q0 > 1e-9);
++    this.pieces = this.pieces.filter(p => p.q1 - p.q0 > minSpan);
++    if (!this.pieces.length) throw new RangeError('M01A2_PATH_DEGENERATE_EDGE');
++    for(const p of this.pieces){
++      if(![p.q0,p.q1,p.angle,p.radius].every(Number.isFinite)||!isFiniteVec(p.p0)||!isFiniteVec(p.t)||
++         (p.center&&!isFiniteVec(p.center))||(p.axis&&!isFiniteVec(p.axis)))
++        throw new RangeError('M01A2_PATH_NONFINITE_GEOMETRY');
++    }
++    if (this.maxGradeSin() >= maxUsableSin) throw new RangeError('M01A2_PATH_VERTICAL');
+   }
+ 
+   private pieceAt(q: number): Piece {
+@@ -76,8 +106,13 @@
+ 
+   /** 端点之外沿切线直线外推 */
+   sample(q: number): RailSample {
++    finite(q,'ARC');
+     const p = this.pieceAt(q);
+-    if (!p.center) return { pos: add(p.p0, mul(p.t, q - p.q0)), tangent: p.t, curvature: v3(), ratio: 1 };
++    if (!p.center) {
++      const pos=add(p.p0,mul(p.t,q-p.q0));
++      if (!isFiniteVec(pos)) throw new RangeError('M01A2_PATH_NONFINITE_ARC');
++      return {pos,tangent:{...p.t},curvature:v3(),ratio:1};
++    }
+     const u = (q - p.q0) / (p.q1 - p.q0), uc = Math.max(0, Math.min(1, u)), a = uc * p.angle;
+     const ratio = (p.radius * p.angle) / (p.q1 - p.q0);
+     const tangent = rotateAxis(p.t, p.axis!, a);
+@@ -88,10 +123,13 @@
+ 
+   /** 弧长定位：以 qHint 为初值的局部投影 */
+   locate(pos: Vec3, qHint: number, window = 3): number {
++    if (!pos || !isFiniteVec(pos) || !Number.isFinite(qHint) || !Number.isFinite(window) || window < 0)
++      throw new RangeError('M01A2_PATH_PROJECTION');
+     let q = qHint;
+     for (let i = 0; i < 8; i++) {
+       const s = this.sample(q);
+       const dq = dot(sub(pos, s.pos), s.tangent) / s.ratio;
++      finite(dq,'PROJECTION');
+       q = Math.max(qHint - window, Math.min(qHint + window, q + dq));
+       if (Math.abs(dq) < 1e-7) break;
+     }
+@@ -99,8 +137,9 @@
+   }
+ 
+   physicalDistance(q0: number, q1: number): number {
++    finite(q0,'ARC');finite(q1,'ARC');
+     if (q1 < q0) return -this.physicalDistance(q1, q0);
+-    let d = q1 - q0;
++    let d = q1 - q0;finite(d,'DISTANCE');
+     for (const p of this.pieces) {
+       if (!p.center) continue;
+       const overlap = Math.min(q1, p.q1) - Math.max(q0, p.q0);
+@@ -117,17 +156,42 @@
+     });
+   }
+ 
+-  maxGradeSin(): number { return Math.max(0, ...this.pieces.map(p => Math.abs(p.t.y))); }
++  maxGradeSin(): number {
++    let max=0;
++    for (const p of this.pieces) {
++      max=Math.max(max,Math.abs(p.t.y));
++      if (!p.axis || p.angle===0) continue;
++      // Rodrigues y-component is C + A cos(a) + B sin(a); extrema also occur
++      // between the endpoints on spatial arcs joining different ascent headings.
++      const C=p.axis.y*dot(p.axis,p.t), A=p.t.y-C, B=cross(p.axis,p.t).y;
++      const check=(a:number)=>{max=Math.max(max,Math.abs(C+A*Math.cos(a)+B*Math.sin(a)));};
++      check(p.angle);
++      const phase=Math.atan2(B,A);
++      for(let k=-1;k<=2;k++){
++        const a=phase+k*Math.PI;
++        if(a>0&&a<p.angle)check(a);
++      }
++    }
++    return Math.min(1,max);
++  }
+ 
+   fromEdge(edgeId: EdgeId, s: number, fromStep = 0): number {
++    if (!Number.isSafeInteger(fromStep) || fromStep < 0) throw new RangeError('M01A2_PATH_STEP');
++    finite(s,'STATION');
+     for (let i = fromStep; i < this.steps.length; i++) {
+       const st = this.steps[i];
+-      if (st.edgeId === edgeId) return st.dir > 0 ? st.q0 + s : st.q1 - s;
++      if (st.edgeId === edgeId) {
++        const len=st.q1-st.q0;
++        if (s < -minSpan || s > len+minSpan) throw new RangeError('M01A2_PATH_STATION');
++        const at=Math.max(0,Math.min(len,s));
++        return st.dir > 0 ? st.q0 + at : st.q1 - at;
++      }
+     }
+     throw new Error(`进路中没有边 ${edgeId}`);
+   }
+ 
+   toEdge(q: number): { edgeId: EdgeId; s: number; dir: Dir } {
++    finite(q,'ARC');
+     const st = this.steps.find(x => q <= x.q1) ?? this.steps[this.steps.length - 1];
+     const local = Math.max(0, Math.min(st.q1 - st.q0, q - st.q0));
+     return { edgeId: st.edgeId, dir: st.dir, s: st.dir > 0 ? local : st.q1 - st.q0 - local };
