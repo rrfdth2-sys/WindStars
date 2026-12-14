@@ -1,4 +1,4 @@
-// Servo station regression + rolling dyno. No positive authority enters
+// Linkage and pin regression + rolling dyno. No positive authority enters
 // the motor. Existing A's signed route still covers the earlier straight only.
 import { makeRig } from "./m2-native-rig.mjs";
 import { fixture as fixtureB2 } from "./m2-steel-head.mjs";
@@ -146,7 +146,17 @@ function roll(host,models,scene,route,setup,render){
         const cmd=lost?brake(a,fixtureB2.emergency):
             dir*Math.min(fixtureB2.accel,Math.max(-fixtureB2.service,(target-dir*u)/host.step));
         const contact=a.advance(cmd,{details:true,tickBefore:k=>tr.drive(k),observeSub(at,k){
-          if(tr.sensors().locked!==route)unseatedSubsteps++;
+          const sample=tr.sensors();
+          if(sample.locked!==route||tr.state().trip){
+            unseatedSubsteps++;
+            if(!lost){
+              lost={tick:t,substep:k,dir,s:round(a.sample().s),blade:sample.blade,nose:sample.nose,
+                 lock:sample.lock,missing:sample.missing,p:sample.p,speed:sample.speed,flags:sample.flags.map(Number).join("")};
+              // Immediately remove test thrust. The full emergency brake
+              // starts on the next 60 Hz control tick. Never auto-rearm.
+              a.body.resetForces(true);
+            }
+          }
           for(const [key,ns] of Object.entries(a.criticalContacts()))impulses[key]=(impulses[key]??0)+ns;
           for(let i=0;i<4;i++)flange(a,i,wheels[i].gap);
         }});
@@ -167,7 +177,7 @@ function roll(host,models,scene,route,setup,render){
             wheelData.push([w.blank.length,w.loaded,round(w.upNs),round(w.roles["frog_point_movable:0"]??0),
                 round(w.offSteelNs),round(off)]);
           }
-          if(render&&i===0&&middle&&!seenRender){render(a);seenRender=true;}
+          if(render&&i===1&&x>=5.13&&!seenRender){render(a);seenRender=true;}
         }
         frames.push([t,round(p.s),round(p.z),round(p.y),round(p.vx),round(p.vz),round(path.station),
           round(path.lateral),readback.locked,readback.occupancy.busy,round(contact.motor-contact.drag),round(contact.guide),...wheelData]);
@@ -205,7 +215,7 @@ export function runBench(host,models,scene,render){
   const trials=[roll(host,models,scene,"main",{fillet:0,show:!!render},render),
        roll(host,models,scene,"main",{}),
        roll(host,models,scene,"branch",{fillet:0}),roll(host,models,scene,"branch",{})];
-  return {schema:"m2.b3.rolling.v1",testSeconds:(performance.now()-start)/1000,
+  return {schema:"m2.b3.rolling.v2",testSeconds:(performance.now()-start)/1000,
      hostStep:host.step,fixtureKg:280,failures,trials,
      force:"Isolated external drawbar force along measured vehicle heading only. No A movement authority.",
      positionFrame:"X forward, Y up, +Z to diverging side; 0,0,0 is the 28m bench origin",

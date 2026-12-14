@@ -7,9 +7,48 @@ function check(v,msg){if(!v)throw Error("M2/negative: "+msg)}
 const snapshot=t=>({flags:t.flags.map(Number).join(""),locked:t.locked,
   missing:t.missing,occupied:t.occupancy,stroke:Object.fromEntries(Object.entries(t.p)
     .map(([k,x])=>[k,Number.isFinite(x)?+x.toFixed(6):null]))});
-const actual=(a)=>a.advance(0,{free:true,tickBefore(i){if(!i)a.assembly.drive()}});
+const actual=(a,observeSub)=>a.advance(0,{free:true,observeSub,tickBefore(i){a.assembly.drive(i)}});
 const grant=(tr,tick,turnout="main")=>({tick,turnout,routeId:tr.ids[turnout],
   direction:1,moveGrantM:.01,targetSpeedMps:.5});
+
+// Sum only solver contacts. Comparison of requested positions is not force transfer.
+function contactPairNs(w,c,b){
+ let ns=0;
+ w.contactPair(c,b,m=>{
+   for(let j=0;j<m.numContacts();j++)ns+=Math.max(0,m.contactImpulse(j));
+ });
+ return ns;
+}
+function chain(a){
+ const names=new Map(),ns={};
+ const tr=a.assembly,rod=tr.parts.get("connecting_rod");
+ for(const n of tr.parts.values())if(n.motion&&n!==rod){
+   ns[n.id]=0;
+   n.cols.forEach(c=>names.set(c.handle,n.id));
+ }
+ return {ns,observe(){
+   for(const c of rod.cols)a.w.contactPairsWith(c,b=>{
+     const name=names.get(b.handle);
+     if(name)ns[name]+=contactPairNs(a.w,c,b);
+   });
+ }};
+}
+
+function proofLoad(host,models,scene,withdraw){
+ const a=makeRig(host,models,scene,{layout:oneAssembly,localFrame:true,substeps:6}),tr=a.assembly;
+ try{
+   prime(a,gates());
+   const r=tr.parts.get("connecting_rod").body,t=chain(a),z=r.translation().z;
+   if(withdraw)tr.withdraw("lock");
+   let maxTravelM=0;
+   // A measured pin must actually carry side load; a withdrawal comparison
+   // is made in a separate world. The standing car is never driven here.
+   r.addForce({x:0,y:0,z:-100},true);
+   for(let i=0;i<12;i++)actual(a,()=>{t.observe();maxTravelM=Math.max(maxTravelM,Math.abs(r.translation().z-z))});
+   r.resetForces(true);
+   return {withdraw,inputN:100,ticks:12,maxTravelM,lockContactNs:t.ns.locking_pin};
+ }finally{a.free()}
+}
 
 function prime(a,g){
  const tr=a.assembly;
@@ -23,36 +62,38 @@ function prime(a,g){
  }
 }
 
-const mutations=["missing_nose","pin_removed","unlocked","jam","not_seated",
+const mutations=["missing_nose","missing_dog","pin_removed","unlocked","jam","frog_jam","not_seated",
      "occupied_entry","occupied_main","occupied_diverging","occupied_middle",
      "occupied_during_throw","wrong_route"];
 function negative(host,models,scene,kind){
- const a=makeRig(host,models,scene,{layout:oneAssembly,localFrame:true}), tr=a.assembly;
+ const a=makeRig(host,models,scene,{layout:oneAssembly,localFrame:true,substeps:6}), tr=a.assembly;
  try{
    const g=gates();prime(a,g);
    const at=a.sample().s;
    let obstacle,contactNs=0,requested=null;
    const wind=(n)=>{
      for(let i=0;i<n;i++){
-       actual(a);
-       if(obstacle)for(const c of tr.parts.get("switch_blade_div_side").cols){
-         a.w.contactPair(c,obstacle,m=>{for(let j=0;j<m.numContacts();j++)contactNs+=Math.max(0,m.contactImpulse(j));});
-       }
+       actual(a,()=>{
+         if(!obstacle)return;
+         const name=kind==="jam"?"switch_blade_div_side":"frog_point_movable";
+         for(const c of tr.parts.get(name).cols)contactNs+=contactPairNs(a.w,c,obstacle);
+       });
      }
    };
-   if(kind==="missing_nose"||kind==="pin_removed"){
-     tr.withdraw(kind==="missing_nose"?"nose":"lock");wind(2);
+   if(kind==="missing_nose"||kind==="pin_removed"||kind==="missing_dog"){
+     tr.withdraw(kind==="pin_removed"?"lock":"nose",kind==="missing_dog"?-1:0);wind(2);
      check(!tr.sameSet(),"loss not detected");
-   }else if(kind==="jam"||kind==="not_seated"||kind==="unlocked"||kind==="occupied_during_throw"){
+   }else if(kind==="frog_jam"||kind==="jam"||kind==="not_seated"||kind==="unlocked"||kind==="occupied_during_throw"){
      if(kind==="jam")obstacle=tr.blocker([-.415,.149,1.55],[.02,.022,.04]);
+     if(kind==="frog_jam")obstacle=tr.blocker([-.405,.148,4.880],[.012,.020,.016]);
      a.w.updateSceneQueries();requested=tr.request("branch");
      check(requested,"release refused before fault");
-     wind(kind==="unlocked"?10:kind==="jam"?152:38);
+     wind(kind==="unlocked"?10:kind.endsWith("jam")?152:38);
      if(kind==="occupied_during_throw"){
        tr.blocker([0.,.8,3.5],[.22,.3,.3]);a.w.updateSceneQueries();wind(5);
        check(tr.state().trip==="OCCUPIED","late obstruction ignored");
      }
-     if(kind==="jam"){
+     if(kind.endsWith("jam")){
        check(contactNs>0&&tr.state().trip&&!tr.sensors().lock,"no physical obstruction or unsafe lock");
      }
      if(kind==="unlocked")check(tr.sensors().p.lock>.9&&!tr.sensors().lock,"pin retraction not observed");
@@ -72,7 +113,7 @@ function negative(host,models,scene,kind){
    const sensor=tr.sensors(),next=grant(tr,14,kind==="wrong_route"?"branch":"main");
    const o=g.step(tr.m2Input(14,sensor,a.sample(),next));
    check(!o.permit&&o.motorDirection===0&&o.handshake===null&&o.brake!=="none","unsafe grant "+kind);
-   if(["missing_nose","pin_removed","jam","wrong_route"].includes(kind)||kind.startsWith("occupied_"))
+   if(["missing_nose","missing_dog","pin_removed","jam","frog_jam","wrong_route"].includes(kind)||kind.startsWith("occupied_"))
      check(o.brake==="emergency","expected emergency: "+kind);
    check(Math.abs(a.sample().s-at)<.001,"negative moved the stationary cart");
    return {kind,permit:o.permit,handshake:o.handshake,brake:o.brake,reason:o.m2Reason,
@@ -81,7 +122,7 @@ function negative(host,models,scene,kind){
 }
 
 function fullStroke(host,models,scene,render){
- const a=makeRig(host,models,scene,{layout:oneAssembly,localFrame:true, show:!!render}),tr=a.assembly;
+ const a=makeRig(host,models,scene,{layout:oneAssembly,localFrame:true,substeps:6, show:!!render}),tr=a.assembly;
  try{
    const g=gates();prime(a,g);
    const start=snapshot(tr.sensors());
@@ -91,12 +132,13 @@ function fullStroke(host,models,scene,render){
    // No step ever hands the artificial positive output to the motor.
    const cycles=[];
    for(let lap=0;lap<6;lap++){
+     const tchain=chain(a);
      const target=lap%2?"main":"branch";
      check(tr.request(target),"throw refused "+lap);
      let mid,unlocked=0,arrived=0,maxError=0,early=0;
      const prior=tr.sensors(),minima={...prior.p},maxima={...prior.p};
      for(let k=1;k<=130;k++){
-       actual(a);const t=tr.sensors();
+       actual(a,tchain.observe);const t=tr.sensors();
        check(tr.sameSet(),"replaced member");
        for(const key of Object.keys(t.p)){
          minima[key]=Math.min(minima[key],t.p[key]);maxima[key]=Math.max(maxima[key],t.p[key]);
@@ -111,7 +153,8 @@ function fullStroke(host,models,scene,render){
      const final=tr.sensors();
      check(mid&&arrived&&final.locked===target&&unlocked>0&&!early&&!tr.state().trip,"throw failed "+lap);
      for(const key of Object.keys(minima))check(minima[key]<.005&&maxima[key]>.995,"incomplete "+key);
-     cycles.push({target,firstLockedTick:arrived,pinWithdrawnTicks:unlocked,maxFollowerDelta:maxError,
+     for(const [name,ns] of Object.entries(tchain.ns))if(name!=="locking_pin")check(ns>0,"unloaded chain "+name);
+     cycles.push({target,rodContactNs:tchain.ns,firstLockedTick:arrived,pinWithdrawnTicks:unlocked,maxFollowerDelta:maxError,
        prematureLockTicks:early,mid,final:snapshot(final)});
      if(lap===0)render?.(a);
    }
@@ -123,9 +166,11 @@ function fullStroke(host,models,scene,render){
 export function preflight(host,models,scene,render){
  const t=performance.now();
  const negatives=mutations.map(k=>negative(host,models,scene,k));
+ const pin=[false,true].map(remove=>proofLoad(host,models,scene,remove));
+ check(pin[0].lockContactNs>0&&pin[1].lockContactNs===0&&pin[0].maxTravelM<pin[1].maxTravelM,"pin did not hold");
  const stroke=fullStroke(host,models,scene,render);
- return {schema:"m2.b3.host.rejections.v1",step:host.step,ms:performance.now()-t,
-    negatives,stroke,gate:"ISOLATED_STATIONARY_ONLY",authority:"HOLD",throughDrive:"NOT RUN",
-    leverLink:"servo followers from measured physical joints; no independent mechanical force-transfer claim",
+ return {schema:"m2.b3.host.rejections.v2",step:host.step,ms:performance.now()-t,
+    negatives,pin,stroke,gate:"ISOLATED_STATIONARY_ONLY",authority:"HOLD",throughDrive:"NOT RUN",
+    leverLink:"physical crank to carriage, both blade pins and insert crank; insert and blades are passive, no follower drives",
     android:"NOT RUN"};
 }

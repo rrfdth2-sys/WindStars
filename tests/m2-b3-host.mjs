@@ -42,10 +42,10 @@ await withBrowser(async(page,context,url,browser)=>{
  const rows=record.rolling.trials.map(t=>{const data=t.rows;delete t.rows;
       return {route:t.route,filletM:t.filletM,data};});
  const trace=JSON.stringify(rows)+"\n";
- writeFileSync(join(out,"m2-b3-private-traces.json"),trace);
+ writeFileSync(join(out,"m2-b3-private-traces-v4.json"),trace);
  record.rolling.privateTraceSha256=hash(trace);
  record.privateCollisionSha256=hash(col);
- const img=join(out,"left-b3-rolling.png");
+ const img=join(out,"left-b3-rolling-v4.png");
  await page.screenshot({path:img,timeout:90000});
  record.imageSha256=hash(readFileSync(img));
  record.sourceSha256=Object.fromEntries(["m2-b3-safety.mjs","m2-b3-roll.mjs","m2-b3-assembly.mjs","m2-b3-host.mjs",

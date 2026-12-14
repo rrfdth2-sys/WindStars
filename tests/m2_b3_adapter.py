@@ -93,7 +93,7 @@ def build(proof, target):
     # Do not patch the received schema, declare it confirmed, or silently clip
     # its three out-of-domain fields. Accept only this checksum-bound fixture.
     spec = RailSpecConfig(spec_source="M2_LEFT_LAB_ONLY_V1", **CANONICAL)
-    sig = dict(schema="m2.b3.lab.v1", fittingRevision=2, hand="left", ports=proof['ports'],
+    sig = dict(schema="m2.b3.lab.v1", fittingRevision=4, hand="left", ports=proof['ports'],
                spec=dataclasses.asdict(spec), seed=101, tip=TIP, heel=HEEL, bar=BAR_Z,
                throw=THROW, halfNose=HALF_NOSE, cut=CUT, radius=R, supplier=proof["b3"])
     asset_id = "m2.left.lab."+digest(json.dumps(sig,sort_keys=True).encode())[:16]
@@ -177,6 +177,12 @@ def build(proof, target):
 
     # Nominal geometry of both blade tips and both frog seats measured in
     # steel, not inferred from selected route or supplied 'sensor' labels.
+    # A common rod must move both jaws by exactly THROW. The radial heel
+    # arms produce identical X travel; fork depth absorbs the residual Z arc.
+    blade_pins=[]
+    def striker(mc,x,z,theta,y0,y1,depth):
+        faces=[edge(x+t*sin(theta),z+t*cos(theta),theta,.012) for t in [-depth/2,depth/2]]
+        swept(mc,faces,y0-ROOT_Y,y1-ROOT_Y)
     for main,label in [(True,"switch_blade_div_side"),(False,"switch_blade_str_side")]:
         x=-G if main else section(R+G,HEEL)
         limits=[0.,-BLADE_ANGLE] if main else [BLADE_ANGLE,0.]
@@ -184,13 +190,30 @@ def build(proof, target):
         cap=[shifted(blade_edges(z,main),-x,-HEEL) for z in run]
         mc=MeshCollector()
         swept(mc,cap)
-        install(label,"blade",mc,(x,ROOT_Y,HEEL),"hinge_y",limits)
+        stem_x=(-.504 if main else .494)-x
+        stem_z=(stem_x*((cos(BLADE_ANGLE)-1) if main else (1-cos(BLADE_ANGLE)))-THROW)/sin(BLADE_ANGLE)
+        pins=[(x+stem_x*cos(t)+stem_z*sin(t),HEEL+stem_z*cos(t)-stem_x*sin(t)) for t in limits]
+        close(pins[1][0]-pins[0][0],THROW,"jaw stroke")
+        blade_pins.append((pins[0][0],(pins[0][1]+pins[1][1])/2))
+        striker(mc,stem_x,stem_z,-sum(limits)/2,.098,.120,.007)
+        blade=install(label,"blade",mc,(x,ROOT_Y,HEEL),"hinge_y",limits)
+        blade.extras["headSpans"]=len(cap)-1
         probes=blade_edges(1.56,main)
         surveys["blade_"+("div" if main else "str")+"_closed_sensor"]=[sum(p[0] for p in probes)/2,.15,1.56]
 
     mc=MeshCollector()
     rail(mc,[(0.,-HALF_NOSE),(0.,HALF_NOSE)])
-    install("frog_point_movable","frog",mc,(-G,ROOT_Y,FROG),"hinge_y",[0.,-BETA])
+    # Crank and drive dog occupy the trench between ties, not a second rail.
+    arm_x=-THROW/2
+    arm_z=arm_x*(1+cos(BETA))/sin(BETA)
+    arm_len=hypot(arm_x,arm_z)
+    box(mc,(0.,.078-ROOT_Y,0.),(.032,.084,.032))
+    yaw=atan2(arm_x,arm_z)
+    swept(mc,[edge(s*sin(yaw),s*cos(yaw),yaw,.032) for s in [-.017,arm_len+.015]],
+          .010-ROOT_Y,.036-ROOT_Y)
+    striker(mc,arm_x,arm_z,BETA/2,-.031,.010,.003)
+    nose=install("frog_point_movable","frog",mc,(-G,ROOT_Y,FROG),"hinge_y",[0.,-BETA])
+    nose.extras["headSpans"]=1
     for key,yaw in [("straight",0.),("diverging",-BETA)]:
         surveys["frog_"+key+"_seat_sensor"]=[-G-.27*sin(yaw),.15,FROG-.27*cos(yaw)]
     # Wing heads at each end support the wheel up to the true rotating
@@ -248,21 +271,46 @@ def build(proof, target):
     install("stand","stand",mc,(0.,0.,0.))
     mc=MeshCollector()
     dz=.111
-    box(mc,(-.52,0.,0.),(2.36,.034,.042))
-    # Window radius 32 mm, pin half-width 24 mm. The three webs move across
-    # a fixed lock center; the pin is not a copy of the lever's angle.
-    for x,w in [(STAND+.062,.060),(STAND-THROW/2,THROW-.064),(STAND-THROW-.062,.060)]:
+    box(mc,(-.52,-.005,0.),(2.36,.020,.042))
+    # Machined slot extends 0.08 mm beyond each side of the locking pin.
+    half_slot=.02408
+    for x,w in [(STAND+.03+half_slot,.060),(STAND-THROW/2,THROW-2*half_slot),(STAND-THROW-.03-half_slot,.060)]:
         box(mc,(x,0.,dz),(w,.034,.19))
     box(mc,(STAND-THROW/2,0.,dz+.085),(.365,.034,.021))
-    for x in (-.504,.305):
-        box(mc,(x,.0155,0.),(.008,.031,.018))
+    for x,z in blade_pins:
+        for d in (-1,1):
+            box(mc,(x+d*.01428,.0175,z-BAR_Z),(.016,.025,.052))
+    # Continuous recessed pushbar below the sleepers from the blade carriage
+    # to the fork driving the lower crank of the insert. Baseline field and
+    # production ballast are untouched. Foundation design remains separate.
+    post_x=-.86
+    fork_x=-G+arm_x
+    fork_dz=FROG+arm_z-BAR_Z
+    box(mc,(post_x,.009-.088,0.),(.024,.128,.024))
+    box(mc,(post_x,-.055-.088,fork_dz/2),(.024,.024,fork_dz+.024))
+    box(mc,((post_x+fork_x+.031)/2,-.055-.088,fork_dz),(fork_x+.031-post_x,.030,.076))
+    for d in (-1,1):
+        box(mc,(fork_x+d*.01428,-.018-.088,fork_dz),(.016,.044,.076))
+    # Vertical lost-motion slot for the handle crank. Both hard shoulders
+    # belong to the same carriage as the two blade forks and the lower bar.
+    for d in (-1,1):
+        box(mc,(STAND-THROW/2+d*.0175,.145-.088,.046),(.018,.080,.021))
     install("connecting_rod","rod",mc,(0.,.088,BAR_Z),"slide_x",[0.,THROW])
     mc=MeshCollector()
     box(mc,(0.,.07,0.),(.048,.14,.048))
     install("locking_pin","pin",mc,(STAND,.035,BAR_Z+dz),"slide_y",[.035,.120])
     for key,dx in [("straight",0.),("diverging",-THROW)]:
         surveys["lock_pin_"+key+"_sensor"]=[STAND+dx,.088,BAR_Z+dz]
-    install("throw_lever","lever",raw["throw_lever"],(STAND,.30,BAR_Z),"hinge_z",[-HANDLE_ANGLE,HANDLE_ANGLE])
+    # Keep the supplied lever. Extend its existing spindle as a bell crank.
+    lever_mesh=raw["throw_lever"]
+    require(len(lever_mesh)==1,"unexpected lever primitive")
+    mc=MeshCollector()
+    hand=lever_mesh[0]
+    mc.add_raw("collision_proxy",hand.positions,hand.normals,hand.uvs,hand.indices)
+    r=THROW/(2*sin(HANDLE_ANGLE))
+    box(mc,(0.,-r/2,0.),(.020,r+.012,.024))
+    box(mc,(0.,-r,.035),(.012,.012,.056))
+    install("throw_lever","lever",mc,(STAND,.30,BAR_Z),"hinge_z",[-HANDLE_ANGLE,HANDLE_ANGLE])
     # Derive the three occlusion checkpoints from real ports; branch sensor
     # follows the outgoing tangent rather than a longitudinal Z subtraction.
     for key,alias in [("entry","entry"),("straight_exit","main"),("diverging_exit","branch")]:
@@ -300,7 +348,12 @@ def inspect(data,roles,proof):
         v+=np.array(n.get("translation",[0]*3))
         points[name]=v
         if role in ("stock","wing","frog","blade","closure","exit"):
-            close([v[:,1].min(),v[:,1].max()],[.12,.18],name+" steel")
+            n_top=n["extras"].get("headSpans",len(v)//24)*24
+            expected={"blade":13,"frog":1}.get(role)
+            if expected is not None:
+                require(n_top==expected*24 and len(v)>n_top,"missing actual drive feature")
+                require(v[n_top:,1].max()<=.120001,"dog above the steel underside")
+            close([v[:n_top,1].min(),v[:n_top,1].max()],[.12,.18],name+" steel")
     deviations=[]
     for k,names in [("entry",["stock_branch","stock_main"]),("main",["exit_main","stock_main"]),
                     ("branch",["stock_branch","exit_branch"])]:

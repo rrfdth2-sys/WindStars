@@ -53,6 +53,9 @@ export function oneAssembly({R,T,w,group,models,origin,show}){
  const asset=models.single.clone(true).children[0],info=asset.userData;
  check(info.schema==="m2.b3.lab.v1"&&asset.children.length===33,"WRONG_ASSET");
  check(Object.keys(info.sensors).length===9,"SENSOR_SET");
+ // The slot has 80 µm clearance on either side; the solver's factory
+ // contact tolerance (1 mm) would swallow it. Candidate local world only.
+ w.integrationParameters.normalizedAllowedLinearError=.00005;
  const anchor=w.createRigidBody(R.RigidBodyDesc.fixed().setTranslation(...shift.toArray()).setRotation(base));
  const parts=new Map(),steel=new Map(),extras=new Map(),owned=new Set();
  const grade=(name)=>parts.get(name);
@@ -64,6 +67,8 @@ export function oneAssembly({R,T,w,group,models,origin,show}){
    const pos=m.position.clone(), game=toWorld(pos.toArray()), q=base.clone().multiply(m.quaternion);
    const descs=colliders(R,T,m.geometry),isRail=roles.includes(role);
    const node={id:m.name,role,motion,limits,axis:motion?.slice(-1),mesh:m,pos,cols:[]};
+   node.top=m.userData.headSpans??descs.length;
+   if(role==="blade"||role==="frog")check(node.top===(role==="blade"?13:1)&&descs.length>node.top,"MISSING_DOG");
    parts.set(m.name,node);
    if(show){
      m.material=new T.MeshBasicMaterial({color:colors[role]});
@@ -73,13 +78,13 @@ export function oneAssembly({R,T,w,group,models,origin,show}){
      R.RigidBodyDesc.fixed();
    node.body=w.createRigidBody(d.setTranslation(...game.toArray()).setRotation(q));
    for(const [i,desc] of descs.entries()){
-     const name=m.name+":"+i;
+     const name=(i>=node.top?"link_":"")+m.name+":"+i;
      // Candidate steel density (kg/m³), not supplied or calibrated A2 mass.
      if(motion==="hinge_y")desc.setDensity(7850);
      else if(motion)desc.setMass(masses[role]/descs.length);
      const c=w.createCollider(desc.setFriction(0).setRestitution(0),node.body);
      node.cols.push(c);owned.add(c.handle);
-     (isRail?steel:extras).set(name,c);
+     (isRail&&i<node.top?steel:extras).set(name,c);
    }
    if(motion){
      const a=V();a[node.axis]=1;
@@ -88,11 +93,12 @@ export function oneAssembly({R,T,w,group,models,origin,show}){
      if(!revolute)pivot[node.axis]=0;
      const data=revolute?R.JointData.revolute(pivot,zero,a):R.JointData.prismatic(pivot,zero,a);
      if(motion==="hinge_y"){
-       data.limitsEnabled=true;data.limits=[Math.min(...limits),Math.max(...limits)];
+       const journal=R.JointData.revolute(zero,zero,a);
+       journal.limitsEnabled=true;journal.limits=[Math.min(...limits)-limits[0],Math.max(...limits)-limits[0]];
        // One bearing pedestal per spindle. A shared root for all three
        // multibodies gave an unreachable trap on Rapier 0.17.3.
-       const bearing=w.createRigidBody(R.RigidBodyDesc.fixed().setTranslation(...shift.toArray()).setRotation(base));
-       node.joint=w.createMultibodyJoint(data,bearing,node.body,true);
+       const bearing=w.createRigidBody(R.RigidBodyDesc.fixed().setTranslation(...game.toArray()).setRotation(q));
+       node.joint=w.createMultibodyJoint(journal,bearing,node.body,true);
        node.guided=true;
        const moment=node.body.principalInertia(),u=V(0,1,0).applyQuaternion(Q().copy(node.body.principalInertiaLocalFrame()).invert());
        const offset=node.body.localCom();
@@ -147,13 +153,11 @@ export function oneAssembly({R,T,w,group,models,origin,show}){
    const n=one(id);
    if(!intact(n))return;
    const [a,b]=n.limits;
+   if(id==="rod")return; // passive only: eccentric crank, captured pins and guides
    if(n.guided){
-      const theta=val(n),error=a+clamp(x)*(b-a)-theta,v=n.body.angvel().y;
+      const v=n.body.angvel().y;
       n.body.resetTorques(true);
-      // Stiff servo only after seating. A lateral impulse can still dislodge
-      // a member; NEVER infer seating from the motor setpoint or pin alone.
-      const omega=phase==="locked"&&val(one("lock"))<.0356?Math.min(135,.69/w.timestep):24;
-      n.body.addTorque(V(0,n.inertia*(error*omega**2-2*omega*v),0),true);return;
+      n.body.addTorque(V(0,-n.inertia*3*v,0),true);return;
    }
    n.joint.configureMotorPosition(a+clamp(x)*(b-a),3600,120);
  };
@@ -227,6 +231,7 @@ export function oneAssembly({R,T,w,group,models,origin,show}){
        occupancy:{...tag("occupancy",locked??t.seated??"main"),clear:!occupancy.busy}
      }};
  }
+ const holdOnTrip=new Map();
  let phase="locked",goal="main",elapsed=0,trip=null,handle=0;
  function request(route){
    const t=sensors();
@@ -240,12 +245,16 @@ export function oneAssembly({R,T,w,group,models,origin,show}){
    if(phase!=="locked"&&t.occupancy.busy)trip="OCCUPIED";
    if(!sub&&phase!=="locked"&&!trip){
       if(++elapsed>145)trip="STROKE_TIMEOUT";
+      if(Math.abs(t.p.rod-t.p.lever)>.15||Math.abs(handle-t.p.lever)>.15)trip="ROD_STALL";
       if(["main","branch","nose"].some(k=>Math.abs(t.p.rod-t.p[k])>.12))trip="FOLLOWER_DISAGREEMENT";
    }
    if(trip){
-      if(phase!=="fault")for(const k of Object.keys(label)){
-        if(Number.isFinite(t.p[k]))command(k,t.p[k]);
+      for(const k of ["lever","lock"]){
+        if(!Number.isFinite(t.p[k]))continue;
+        if(!holdOnTrip.has(k))holdOnTrip.set(k,t.p[k]);
+        command(k,holdOnTrip.get(k));
       }
+      for(const k of ["main","branch","nose"])command(k);
       phase="fault";return;
    }
    if(phase==="release"&&Math.abs(t.p.lock-1)<.005&&t.speed.lock<.012)phase="travel";
@@ -254,20 +263,16 @@ export function oneAssembly({R,T,w,group,models,origin,show}){
      if(t.seated===goal)phase="engage";
    }
    if(phase==="engage"&&t.locked===goal)phase="locked";
-   // Coupled servo experiment. Only the lever and pin get commands. Actual
-   // joint positions drive the followers, never commanded animation progress.
+   // Only the handle and the locking pin are actuated. The rod receives
+   // no commands; all three hinge joints have passive bearing drag only.
+   // Their positions are consequences of load transfer at the solid jaws.
    command("lock",phase==="release"||phase==="travel"?1:0);
    command("lever",handle);
-   const theta=val(one("lever")),lo=one("lever").limits[0];
-   command("rod",(Math.sin(theta)-Math.sin(lo))/(-2*Math.sin(lo)));
-   const r=clamp(t.p.rod),sweep=-one("main").limits[1];
-   command("main",Math.asin(r*Math.sin(sweep))/sweep);
-   command("branch",1-Math.asin((1-r)*Math.sin(sweep))/sweep);
-   command("nose",r);
+   for(const k of ["main","branch","nose"])command(k);
  }
- function withdraw(id){
+ function withdraw(id,index=0){
     const n=one(id);check(intact(n),"BAD_WITHDRAWAL");
-    w.removeCollider(n.cols[0],true);
+    w.removeCollider(n.cols.at(index),true);
     n.mesh.visible=false;
  }
  function blocker(center,half){

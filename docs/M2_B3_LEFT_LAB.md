@@ -124,3 +124,50 @@ Next: couple physical locking seats to the rod and frog, without relaxing
 speed, contact or end-position thresholds. Repeat in both directions before
 considering any live movement grant. Forge admission, Android and B24 remain
 outside this experiment.
+
+## Physical crank and jaw transmission (rolling-02, supersedes rolling-01)
+
+Rebuild the private collision asset with the adapter above. Use the command
+from rolling-01 with the new output directory: the pin in
+`checks/m2/b3-private-geometry.json` must match. Filename and logical asset ID
+are stable; version the actual content by SHA, **not** just by its name.
+Only text checksums, code and `checks/m2/b3-rolling-02.json` are published.
+
+A single physical crank acts against the sliding carriage, which captures both
+blade pins and the crank pin of a recessed pushbar under the moving nose. The
+pushbar and its forks are rigid parts of the carriage. No second track and no
+servo drives those four followers. Only the handle and locking pin are
+actuated. Local engineering hypotheses: 7850 kg/m³ steel on the three head
+spindles, passive bearing torque −3 I ω, slot clearance 80 µm / side and
+50 µm solver allowance. The carriage and pin use prismatic impulse joints.
+Each spindle uses a separate fixed pedestal with a revolute multibody joint;
+sharing the roots caused an unreachable WASM trap on 0.17.3. A real foundation
+and service recess in the host geology remain unbuilt. The collision GLB is
+a physics experiment, not a final art asset.
+
+**Chromium / actual host Physics and renderer**, six 1/360 s solver steps per
+60 Hz tick, same 280 kg bench. Sensors are checked after **each** substep:
+the first loss now cancels external thrust immediately and latches the test
+brake from the next host tick. No nominal A grants are issued. The private
+shot is the approaching front axle, not a claim that it crossed.
+
+* Six alternating throws locked in 86 / 88 ticks. Measured normal impulses
+  on the first stroke (N·s): lever→rod 36.47; rod↔blades 12.13 / 12.18;
+  rod↔movable insert 15.47. All four pairs had positive contact impulse on
+  each stroke. No early insertion while the carriage was in transit.
+* All **13** injected unsafe conditions refused the input grant; 0 applied
+  motor directions. Actual blade and insert obstructions both stalled the
+  chain. A removed crank pin was separately rejected. The rolling missing
+  nose/pin trials stopped in seven ticks from 0.34995 m/s with 189.93 mm
+  front clearance; these are not full-speed stopping tests.
+* A separate 100 N, 12-tick transverse load on the carriage registered
+  14.03 N·s at the locking pin versus 0 without it. Maximum displacement
+  1.130 mm with / 2.067 mm without. **HOLD**: this is load transfer, not
+  sufficient pin rigidity. A prismatic guide is the next independent test.
+* All four nominal starts are **HOLD**. First lost seating at X=4.86562 /
+  5.97745 m (main, stock / rounded tread) and 4.88887 / 4.82935 m (branch).
+  The pin and blade flags alone still appeared aligned at the first loss,
+  but speed or end-position checks correctly rejected them. No run reached
+  the crossing in this revision. Reverse **NOT RUN**. Keep rolling-01's
+  crossing-window result distinct; it cannot be combined with this linkage.
+  Full route, Forge, mobile performance and Android remain unapproved.
