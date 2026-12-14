@@ -1,0 +1,459 @@
+{
+  "mode": "planning-only",
+  "noWorldCoordinates": true,
+  "runtimeImport": false,
+  "sourceSha256": "15e15f748038b4bce46c96085ef6c208cd27c5ce65721608979e70edef5e1698",
+  "registry": "504e77b48a77e8204d560102a6ae4a74516189cb",
+  "roadMetric": "absolute delta Y / horizontal XZ polyline length; resurvey on actual spline/terrain",
+  "roads": [
+    {
+      "id": "g06-switchback-way",
+      "kind": "way",
+      "inputWidthM": 4.6,
+      "plannedWidthM": 4.6,
+      "checkedMaxGrade": 0.22,
+      "legs": [
+        {
+          "heightChangeM": 4.5,
+          "sourceHorizontalRunM": 18.439,
+          "sourceGrade": 0.244,
+          "minHorizontalRunAtRoadLimitM": 20.455
+        },
+        {
+          "heightChangeM": 8,
+          "sourceHorizontalRunM": 14.422,
+          "sourceGrade": 0.5547,
+          "minHorizontalRunAtRoadLimitM": 36.364
+        }
+      ]
+    },
+    {
+      "id": "g06-mountain-portal",
+      "kind": "portal",
+      "inputWidthM": 4,
+      "plannedWidthM": 4.4,
+      "checkedMaxGrade": null,
+      "legs": [
+        {
+          "heightChangeM": 29.5,
+          "sourceHorizontalRunM": 56,
+          "sourceGrade": 0.5268,
+          "minHorizontalRunAtRoadLimitM": null
+        }
+      ]
+    },
+    {
+      "id": "g06-through-tunnel",
+      "kind": "tunnel",
+      "inputWidthM": 4,
+      "plannedWidthM": 4.4,
+      "checkedMaxGrade": null,
+      "legs": [
+        {
+          "heightChangeM": 0,
+          "sourceHorizontalRunM": 86,
+          "sourceGrade": 0,
+          "minHorizontalRunAtRoadLimitM": null
+        }
+      ]
+    }
+  ],
+  "vignettes": [
+    {
+      "id": "mtn-foothill-welcome-gate",
+      "title": "山脚村落木栅迎宾口",
+      "oldTriangles": 7330,
+      "limit": 2800,
+      "projectedTriangles": 6265,
+      "omittedSourceIndices": [
+        4,
+        3,
+        1,
+        2
+      ],
+      "status": "hold-replace-primary-required",
+      "notChecked": [
+        "terrain fit",
+        "layer/role approval",
+        "physical support",
+        "draws/texture budget",
+        "aesthetic acceptance"
+      ]
+    },
+    {
+      "id": "mtn-foothill-supply-yard",
+      "title": "山脚骡马补给驿站",
+      "oldTriangles": 3310,
+      "limit": 2400,
+      "projectedTriangles": 1942,
+      "omittedSourceIndices": [
+        3
+      ],
+      "status": "under-cap-after-proposed-detail-trim",
+      "notChecked": [
+        "terrain fit",
+        "layer/role approval",
+        "physical support",
+        "draws/texture budget",
+        "aesthetic acceptance"
+      ]
+    },
+    {
+      "id": "mtn-switchback-corner-guard",
+      "title": "盘山道外缘巨石护坡弯角",
+      "oldTriangles": 1192,
+      "limit": 1800,
+      "projectedTriangles": 1192,
+      "omittedSourceIndices": [],
+      "status": "within-triangle-cap",
+      "notChecked": [
+        "terrain fit",
+        "layer/role approval",
+        "physical support",
+        "draws/texture budget",
+        "aesthetic acceptance"
+      ]
+    },
+    {
+      "id": "mtn-midslope-terrace-camp",
+      "title": "山腰阶地采石聚落台",
+      "oldTriangles": 5273,
+      "limit": 2900,
+      "projectedTriangles": 3648,
+      "omittedSourceIndices": [
+        3,
+        4,
+        2,
+        1
+      ],
+      "status": "hold-replace-primary-required",
+      "notChecked": [
+        "terrain fit",
+        "layer/role approval",
+        "physical support",
+        "draws/texture budget",
+        "aesthetic acceptance"
+      ]
+    },
+    {
+      "id": "mtn-midslope-stone-steps",
+      "title": "山腰石阶歇脚平台",
+      "oldTriangles": 1748,
+      "limit": 1500,
+      "projectedTriangles": 1460,
+      "omittedSourceIndices": [
+        3
+      ],
+      "status": "under-cap-after-proposed-detail-trim",
+      "notChecked": [
+        "terrain fit",
+        "layer/role approval",
+        "physical support",
+        "draws/texture budget",
+        "aesthetic acceptance"
+      ]
+    },
+    {
+      "id": "mtn-cliff-boardwalk-lookout",
+      "title": "悬崖栈道外挑观景台",
+      "oldTriangles": 5416,
+      "limit": 2100,
+      "projectedTriangles": 1916,
+      "omittedSourceIndices": [
+        3
+      ],
+      "status": "under-cap-after-proposed-detail-trim",
+      "notChecked": [
+        "terrain fit",
+        "layer/role approval",
+        "physical support",
+        "draws/texture budget",
+        "aesthetic acceptance"
+      ]
+    },
+    {
+      "id": "mtn-cliff-bridge-anchor",
+      "title": "峡谷吊桥岩壁锚墩",
+      "oldTriangles": 1124,
+      "limit": 2200,
+      "projectedTriangles": 1124,
+      "omittedSourceIndices": [],
+      "status": "within-triangle-cap",
+      "notChecked": [
+        "terrain fit",
+        "layer/role approval",
+        "physical support",
+        "draws/texture budget",
+        "aesthetic acceptance"
+      ]
+    },
+    {
+      "id": "mtn-cliff-windswept-outcrop",
+      "title": "绝壁迎风松岩角",
+      "oldTriangles": 10374,
+      "limit": 1950,
+      "projectedTriangles": 9564,
+      "omittedSourceIndices": [
+        2,
+        1
+      ],
+      "status": "hold-replace-primary-required",
+      "notChecked": [
+        "terrain fit",
+        "layer/role approval",
+        "physical support",
+        "draws/texture budget",
+        "aesthetic acceptance"
+      ]
+    },
+    {
+      "id": "mtn-portal-outer-gate",
+      "title": "山体洞口外侧巨石门框",
+      "oldTriangles": 1562,
+      "limit": 2300,
+      "projectedTriangles": 1562,
+      "omittedSourceIndices": [],
+      "status": "within-triangle-cap",
+      "notChecked": [
+        "terrain fit",
+        "layer/role approval",
+        "physical support",
+        "draws/texture budget",
+        "aesthetic acceptance"
+      ]
+    },
+    {
+      "id": "mtn-interior-tunnel-rib",
+      "title": "贯山通道支护拱架段",
+      "oldTriangles": 2000,
+      "limit": 1900,
+      "projectedTriangles": 1446,
+      "omittedSourceIndices": [
+        3
+      ],
+      "status": "under-cap-after-proposed-detail-trim",
+      "notChecked": [
+        "terrain fit",
+        "layer/role approval",
+        "physical support",
+        "draws/texture budget",
+        "aesthetic acceptance"
+      ]
+    },
+    {
+      "id": "mtn-interior-cavern-pillar",
+      "title": "主洞厅天然承重石柱群",
+      "oldTriangles": 894,
+      "limit": 1750,
+      "projectedTriangles": 894,
+      "omittedSourceIndices": [],
+      "status": "within-triangle-cap",
+      "notChecked": [
+        "terrain fit",
+        "layer/role approval",
+        "physical support",
+        "draws/texture budget",
+        "aesthetic acceptance"
+      ]
+    },
+    {
+      "id": "mtn-interior-underground-house",
+      "title": "山腹地下工匠屋舍角",
+      "oldTriangles": 1790,
+      "limit": 2500,
+      "projectedTriangles": 1790,
+      "omittedSourceIndices": [],
+      "status": "within-triangle-cap",
+      "notChecked": [
+        "terrain fit",
+        "layer/role approval",
+        "physical support",
+        "draws/texture budget",
+        "aesthetic acceptance"
+      ]
+    },
+    {
+      "id": "mtn-interior-subterranean-shrine",
+      "title": "山体深处地下古代神龛",
+      "oldTriangles": 1150,
+      "limit": 2600,
+      "projectedTriangles": 1150,
+      "omittedSourceIndices": [],
+      "status": "within-triangle-cap",
+      "notChecked": [
+        "terrain fit",
+        "layer/role approval",
+        "physical support",
+        "draws/texture budget",
+        "aesthetic acceptance"
+      ]
+    },
+    {
+      "id": "mtn-interior-underwater-shore",
+      "title": "山腹暗河卵石浅滩",
+      "oldTriangles": 4532,
+      "limit": 1600,
+      "projectedTriangles": 342,
+      "omittedSourceIndices": [
+        3,
+        2,
+        1
+      ],
+      "status": "under-cap-after-proposed-detail-trim",
+      "notChecked": [
+        "terrain fit",
+        "layer/role approval",
+        "physical support",
+        "draws/texture budget",
+        "aesthetic acceptance"
+      ]
+    },
+    {
+      "id": "mtn-ruins-broken-wall",
+      "title": "古代断壁残垣遗迹段",
+      "oldTriangles": 1440,
+      "limit": 1850,
+      "projectedTriangles": 1440,
+      "omittedSourceIndices": [],
+      "status": "within-triangle-cap",
+      "notChecked": [
+        "terrain fit",
+        "layer/role approval",
+        "physical support",
+        "draws/texture budget",
+        "aesthetic acceptance"
+      ]
+    },
+    {
+      "id": "mtn-ruins-broken-columns",
+      "title": "山顶破损石柱阵列",
+      "oldTriangles": 1945,
+      "limit": 2100,
+      "projectedTriangles": 1945,
+      "omittedSourceIndices": [],
+      "status": "within-triangle-cap",
+      "notChecked": [
+        "terrain fit",
+        "layer/role approval",
+        "physical support",
+        "draws/texture budget",
+        "aesthetic acceptance"
+      ]
+    },
+    {
+      "id": "mtn-ruins-ancient-arch",
+      "title": "山顶神殿古代拱门",
+      "oldTriangles": 11249,
+      "limit": 2650,
+      "projectedTriangles": 1044,
+      "omittedSourceIndices": [
+        3,
+        4,
+        2
+      ],
+      "status": "under-cap-after-proposed-detail-trim",
+      "notChecked": [
+        "terrain fit",
+        "layer/role approval",
+        "physical support",
+        "draws/texture budget",
+        "aesthetic acceptance"
+      ]
+    },
+    {
+      "id": "mtn-ruins-abandoned-temple",
+      "title": "山顶废弃神殿祭坛广场",
+      "oldTriangles": 12264,
+      "limit": 3400,
+      "projectedTriangles": 10608,
+      "omittedSourceIndices": [
+        5,
+        4,
+        3
+      ],
+      "status": "hold-replace-primary-required",
+      "notChecked": [
+        "terrain fit",
+        "layer/role approval",
+        "physical support",
+        "draws/texture budget",
+        "aesthetic acceptance"
+      ]
+    },
+    {
+      "id": "mtn-alpine-timberline-transition",
+      "title": "山腰至高海拔林线过渡簇",
+      "oldTriangles": 5458,
+      "limit": 2200,
+      "projectedTriangles": 1988,
+      "omittedSourceIndices": [
+        3,
+        1
+      ],
+      "status": "under-cap-after-proposed-detail-trim",
+      "notChecked": [
+        "terrain fit",
+        "layer/role approval",
+        "physical support",
+        "draws/texture budget",
+        "aesthetic acceptance"
+      ]
+    },
+    {
+      "id": "mtn-summit-wind-carved-rocks",
+      "title": "山顶风蚀裸岩与矮花带",
+      "oldTriangles": 2113,
+      "limit": 1500,
+      "projectedTriangles": 1358,
+      "omittedSourceIndices": [
+        2
+      ],
+      "status": "under-cap-after-proposed-detail-trim",
+      "notChecked": [
+        "terrain fit",
+        "layer/role approval",
+        "physical support",
+        "draws/texture budget",
+        "aesthetic acceptance"
+      ]
+    },
+    {
+      "id": "mtn-summit-skyway-pier",
+      "title": "山顶云舟/缆车接驳渡口",
+      "oldTriangles": 5286,
+      "limit": 2100,
+      "projectedTriangles": 3648,
+      "omittedSourceIndices": [
+        3,
+        2,
+        1
+      ],
+      "status": "hold-replace-primary-required",
+      "notChecked": [
+        "terrain fit",
+        "layer/role approval",
+        "physical support",
+        "draws/texture budget",
+        "aesthetic acceptance"
+      ]
+    },
+    {
+      "id": "mtn-interior-ore-cart-siding",
+      "title": "贯山矿道岔线矿车停靠点",
+      "oldTriangles": 2212,
+      "limit": 2200,
+      "projectedTriangles": 2020,
+      "omittedSourceIndices": [
+        3
+      ],
+      "status": "under-cap-after-proposed-detail-trim",
+      "notChecked": [
+        "terrain fit",
+        "layer/role approval",
+        "physical support",
+        "draws/texture budget",
+        "aesthetic acceptance"
+      ]
+    }
+  ]
+}
