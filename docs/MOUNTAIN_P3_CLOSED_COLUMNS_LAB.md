@@ -13,3 +13,6 @@ CHROMIUM=/path/to/chromium node tests/mountain-volume-columns.mjs /tmp/native-la
 ```
  
 净空和脚下支撑只对闭合干洞和有限采样有效。原生区域 ID 和存档、垂直边接驳、开放口、曲／坡面、水域、正式 Forge 工程准入、6591 全回归和 Android 仍未完成。
+## 恢复可写工作区后，精确重放通过
+
+重新取回 `21b67b3`，从空 checkout 用现有 Chromium/Rapier 宿主执行上方命令，非拦截网络响应。实际 [完整机器回执](../checks/mountain-volume-lab/closed-columns-replay-21b67b3.json)（归档提交 `1eeef3e`）记录 12/12 落脚点、两层分别 97 步真实键盘通行、邻墙局部开口、296 个三角面、同一旧地表点恢复前后坐标逐值一致、旧槽保护不变。原生世界仍将这个未注册试块归 L0；下阶段才做正式定位/保存解析接入。未对新洞恢复、入口连通、水域及整段 6,591 步进行复验。
