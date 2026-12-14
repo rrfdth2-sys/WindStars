@@ -7,7 +7,54 @@ from pathlib import Path
 import sys
 from tempfile import TemporaryDirectory
 
-from stage import stage, rig_params, sha, PACKAGE
+from stage import stage, rig_params, sha, PACKAGE, generate
+
+
+def replace_toe_posts(stat, p):
+    """Replace the supplier's isolated toe posts with real outside braces.
+
+    Each pair uses the existing material, beam and sleeper geometry. Never
+    shorten the vehicle or move an iron collider independently of its mesh.
+    """
+    from windstars_machinery.mesh_ops import MeshCollector, add_oriented_box
+    import numpy as np
+
+    def extent(vertices):
+        return vertices.min(0), vertices.max(0)
+
+    iron = stat.buckets["cast_iron"]
+    sleeper = min(stat.buckets["creosote_timber"].positions, key=lambda a: a[:,2].mean())
+    foot_lo, foot_hi = extent(sleeper)
+    (beam,) = stat.buckets["safety_red"].positions
+    beam_lo, beam_hi = extent(beam)
+    y0, z0 = float(foot_hi[1]), float((foot_lo[2]+foot_hi[2])/2)
+    y1, z1 = float((beam_hi[1]+beam_lo[1])/2), float((beam_lo[2]+beam_hi[2])/2)
+    dy, dz = y1-y0, z1-z0
+    expected = p.rail_spec
+    outside = expected.cart_width_m/2+.030+.040
+    if (min(float(foot_hi[0]),float(beam_hi[0])) < outside+.04 or
+            max(float(foot_lo[0]),float(beam_lo[0])) > -outside-.04 or dy<=0 or dz<=0):
+        raise ValueError("M01D_BRACE_NO_LANDING")
+    changed = set()
+    for i, old in enumerate(iron.positions):
+        lo, hi = extent(old)
+        if not lo[2] <= z0 <= hi[2]:
+            continue
+        side = 1 if lo[0]>0 else -1
+        if (side in changed or len(old)!=24 or
+                abs((lo[0]+hi[0])/2-side*expected.gauge_m/2)>2e-6):
+            raise ValueError("M01D_UNEXPECTED_TOE_POST")
+        changed.add(side)
+        brace = MeshCollector()
+        add_oriented_box(brace, (side*outside, (y0+y1)/2, (z0+z1)/2),
+                         (.08, math.hypot(dy,dz), .08), (math.atan2(dz,dy),0,0),"cast_iron")
+        part = brace.buckets["cast_iron"]
+        if not np.array_equal(iron.indices[i]-iron.indices[i].min(), part.indices[0]):
+            raise ValueError("M01D_UNEXPECTED_POST_INDICES")
+        for attr in ("positions","normals","uvs"):
+            getattr(iron,attr)[i] = getattr(part,attr)[0]
+    if changed!={-1,1}:
+        raise ValueError("M01D_MISSING_TOE_POSTS")
 
 
 def build(p, lod):
@@ -51,6 +98,8 @@ def build(p, lod):
             (vertices,) = visible.buckets[material].positions
             add_box(flag, vertices.min(0), vertices.max(0), "collision_proxy")
         children[0] = (name, flag, pivot, rotation, motion)
+    if p.asset_type == "buffer_stop" and lod != -1:
+        replace_toe_posts(stat, p)
     if lod == -1 and p.asset_type == "buffer_stop":
         from windstars_machinery.rail_profile import add_rail_collision_segments
         # The original static proxy was a flat slab. Retain physical sleepers,
@@ -103,7 +152,13 @@ def bundle(root, temp):
         if kind == "track_occupancy_indicator":
             raw["occupied"] = True
         p = rig_params(raw)
-        p = replace(p, asset_id=p.asset_id.replace("m01d_v1_", "m01d_station_v2_"))
+        if kind == "buffer_stop":
+            original = generate(p, temp)
+            read("stock_b2_pitch_stop", p, original, True)
+            version = "m01d_station_v3_"
+        else:
+            version = "m01d_station_v2_"
+        p = replace(p, asset_id=p.asset_id.replace("m01d_v1_", version))
         out = export_machinery_asset(p,temp/kind,temp/"textures",lambda lod:build(p,lod))
         read(kind,p,Path(out["lods"]["col"]["file"]),True)
     for png in (temp/"textures").glob("*.png"):

@@ -52,7 +52,7 @@ await withBrowser(async (page, context, baseURL, browser) => {
     frames: hashes,
     ...result,
     device: "NOT RUN",
-    realVehicle: "NOT RUN",
+    realVehicle: "passive lab mass only, powered vehicle NOT RUN",
     liveTurnout: "NOT RUN",
     admission: "HOLD",
   };
@@ -74,9 +74,56 @@ await withBrowser(async (page, context, baseURL, browser) => {
   }
   assert.equal(
     new Set(Object.values(hashes)).size,
-    3,
+    6,
     "missing or occluded motion in rendered frames",
   );
+  assert.equal(result.terrainSamples, 96);
+  const [friction, segmented, segmentedExtra, continuousExtra] =
+    result.controls;
+  assert.equal(friction.contact, null);
+  assert.ok(friction.finalZTravelM < 0.02 && friction.muRail === 0.5);
+  for (const control of [segmented, segmentedExtra]) {
+    assert.equal(control.rails, 8);
+    assert.equal(control.muRail, 0);
+    assert.ok(
+      control.lostBefore.some((n) => n > 0),
+      "segmented reference changed; re-review seam evidence",
+    );
+  }
+  for (const b of [result.coast, continuousExtra]) {
+    assert.equal(b.rails, 2);
+    assert.deepEqual(b.faultGate, [
+      "RAIL_NUMBER",
+      "RAIL_MISALIGNED",
+      "RAIL_NUMBER",
+      "RAIL_MISALIGNED",
+    ]);
+    assert.equal(b.unknownContactNs, 0);
+    assert.ok(b.lostAfter.every((n) => n === 0));
+    assert.equal(b.massKg, 280);
+    assert.equal(b.occupiedTicks, b.coastSteps);
+    assert.ok(Math.abs(b.launchMps - 0.3) < 0.001);
+    assert.ok(b.headNs.every((n) => n > 0));
+    assert.ok(Math.abs(b.contact.hullNoseM - 0.7) < 0.01);
+    assert.ok(b.lostBefore.every((n) => n === 0));
+    assert.equal(b.sleeperNs + b.strutNs + b.beamNs, 0);
+    assert.ok(b.supportNs.every((n) => n > 0));
+    assert.ok(Math.abs(b.contact.speedBeforeMps - 0.3) < 0.005);
+    assert.ok(Math.abs(b.contact.speedAfterMps) < 0.02);
+    assert.ok(Math.abs(b.finalVelMps[2]) < 0.02);
+    assert.ok(b.verticalRangeM < 0.002);
+    assert.ok(
+      b.peakTreadOffsetMm.every((n) => n < 30),
+      "tread no longer fully spans head",
+    );
+  }
+  const { stock, revised, faults } = result.sweep;
+  assert.equal(stock.error, "FRONT_INTERFERENCE");
+  assert.ok(stock.delta < -0.49);
+  assert.equal(revised.clearUntilHead, true);
+  assert.ok(Math.abs(revised.delta) < 0.002);
+  assert.ok(revised.headZ.every((z) => Math.abs(z - 0.7) < 0.002));
+  assert.deepEqual(faults, ["HEAD_OR_HULL_MISSING", "HEAD_OR_HULL_MISSING"]);
   assert.equal(result.hostUnchanged, true);
   assert.equal(result.foreignTarget, "INVALID_PROBE_OR_HINGE");
   assert.ok(result.peakPivotDriftM < 0.002);

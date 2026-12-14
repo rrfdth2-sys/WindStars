@@ -1,3 +1,5 @@
+import { coastToStop } from "./m01d-buffer-coast.mjs";
+import { ironGeometry, ironScreen, missingHead } from "./m01d-buffer-sweep.mjs";
 import { R, T, Physics, step } from "./m01p-host-deps.ts";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { readHinge, createStationObserver } from "./m01d-station-observer.mjs";
@@ -156,7 +158,7 @@ function contactNs(w, a, b) {
   return impulse;
 }
 
-function stopRig(w, source, visual) {
+function stopRig(w, source, iron) {
   const origin = origins.stop;
   const base = w.createRigidBody(
     R.RigidBodyDesc.fixed().setTranslation(...origin.toArray()),
@@ -166,29 +168,7 @@ function stopRig(w, source, visual) {
   );
   // The stock COL beam does not include its visible cast-iron buffer heads.
   // Use the actual indexed iron geometry, not a portal marker or an invisible plate.
-  visual.updateMatrixWorld(true);
-  let stop;
-  visual.traverse((node) => {
-    if (node.isMesh && node.material.name === "mat_cast_iron") {
-      check(!stop, "unexpected second iron primitive");
-      const point = V(),
-        points = [];
-      const pos = node.geometry.attributes.position;
-      for (let k = 0; k < pos.count; k++) {
-        point
-          .fromBufferAttribute(pos, k)
-          .applyMatrix4(node.matrixWorld)
-          .sub(origin);
-        points.push(...point.toArray());
-      }
-      const triangles = node.geometry.index.array;
-      stop = w.createCollider(
-        C.trimesh(new Float32Array(points), new Uint32Array(triangles)),
-        base,
-      );
-    }
-  });
-  check(stop, "missing visible stop head");
+  const stop = w.createCollider(C.trimesh(...iron), base);
   const { rail_spec: r } = source.meta;
   const probeCenter = origin
     .clone()
@@ -255,7 +235,9 @@ export async function commissioning(fixtures) {
       kind === "stop" ? [0.73, 0.08, [0.22, 0.6, 0.98]] : [0.14, 0.12, [0]];
     for (const x of [-l, 0, l])
       for (const z of [-d, d])
-        for (const dz of dx) {
+        for (const dz of kind === "stop"
+          ? [0, -1.2, -2.4, -3.6].flatMap((z) => dx.map((v) => v + z))
+          : dx) {
           const ray = new R.Ray(
             V(o.x + x, o.y + 0.21, o.z + z + dz),
             V(0, -1, 0),
@@ -305,7 +287,23 @@ export async function commissioning(fixtures) {
   const block = w.createCollider(
     C.cuboid(0.06, 0.07, 0.08).setTranslation(0, 142 + 0.18 + 0.79, 50),
   );
-  const stop = stopRig(w, fixtures.buffer_stop, visuals.stop);
+  const stock = (
+    await new GLTFLoader().loadAsync("/__m01d/stock_b2_pitch_stop/model.glb")
+  ).scene;
+  const iron = ironGeometry(visuals.stop),
+    meta = fixtures.buffer_stop.meta;
+  const sweep = {
+    stock: ironScreen(ironGeometry(stock), fixtures.stock_b2_pitch_stop.meta),
+    revised: ironScreen(iron, meta),
+    faults: [-1, 1].map(
+      (side) => ironScreen(missingHead(iron, meta.rail_spec, side), meta).error,
+    ),
+  };
+  check(
+    sweep.revised.clearUntilHead && !sweep.stock.clearUntilHead,
+    "unproved buffer head",
+  );
+  const stop = stopRig(w, fixtures.buffer_stop, iron);
   const samples = [],
     readings = (parts) =>
       Object.fromEntries(
@@ -319,6 +317,7 @@ export async function commissioning(fixtures) {
     stepSeconds: w.timestep,
     rapier: R.version(),
     phases: [],
+    sweep,
     terrainSamples: groundErrors.length,
     terrainMaxGapM: Math.max(...groundErrors),
   };
@@ -459,6 +458,47 @@ export async function commissioning(fixtures) {
     lastSpeedMps: +stop.body.linvel().z.toFixed(6),
   };
   render("m2Stop");
+  camera.position.set(39.24, 4.18, 82.94);
+  camera.lookAt(39.99, 3.48, 84.71);
+  camera.updateMatrixWorld();
+  renderer.render(scene, camera);
+  renderer.getContext().finish();
+  frames.push(["braces", renderer.domElement.toDataURL("image/png")]);
+  check(
+    !phys.world.intersectionWithShape(
+      V(40.02, 4.51, 82.3),
+      Q(),
+      new R.Cuboid(0.795, 1.25, 1.8),
+      R.QueryFilterFlags.EXCLUDE_SENSORS,
+    ),
+    "approach occupied by existing geometry",
+  );
+  const coastFixture = {
+    source: fixtures.buffer_stop,
+    visual: visuals.stop,
+    iron,
+    shape,
+    origin: origins.stop,
+    scene,
+  };
+  result.controls = [
+    { defaultFriction: true },
+    {},
+    { extra: 4 },
+    { continuous: true, extra: 4 },
+  ].map((options) => coastToStop({ ...coastFixture, ...options }));
+  result.coast = coastToStop({
+    ...coastFixture,
+    continuous: true,
+    capture(label) {
+      camera.position.set(36.53, 5.21, 82.26);
+      camera.lookAt(40.02, 3.82, 82.95);
+      camera.updateMatrixWorld();
+      renderer.render(scene, camera);
+      renderer.getContext().finish();
+      frames.push([label, renderer.domElement.toDataURL("image/png")]);
+    },
+  });
   // Fault injections after commissioning, never used for positive measurements.
   const detached = h.lever.target;
   h.lever.target = h.position.target;

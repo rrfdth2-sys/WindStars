@@ -1,0 +1,1081 @@
+{
+  "mode": "isolated real Physics rig; no rail movement authority",
+  "archive": "a0aee5d675fba0cb5e4221d04c0265ba2a4dd01cdf8ee4a48e1952de94586bac",
+  "assets": {
+    "asDelivered_switch_control_lever": {
+      "id": "ws_m01b3_switch_control_lever_g750_s101_44f072c5",
+      "col": "60c2b600cae19e703dd0bf1ced2d2d8ed990f0a17f953ef87ee9e4b9f255224c"
+    },
+    "asDelivered_turnout_position_indicator": {
+      "id": "ws_m01b3_turnout_position_indicator_g750_s101_2bf2d7ef",
+      "col": "0e16a9bdd629309a1a7745d5598a7316866ec4288c85a0acf1cbdd92cee8b53d"
+    },
+    "semaphore_signal": {
+      "id": "m01d_station_v2_semaphore_signal_75fe9776735e0bfa",
+      "col": "cf4391af11e4ad53f09a400d792f2ca50f4538c60ff9e2da180f8c5b2c28612c",
+      "visual": "191063c0e8658969d3cecf48b57638ae422376338f429c12296dd292c7e25f86"
+    },
+    "switch_control_lever": {
+      "id": "m01d_station_v2_switch_control_lever_ee3045981521474f",
+      "col": "a3690e34cb5992d409823cd437e7c43803f277a59907fa9959ebc3462c3b920d",
+      "visual": "f8706cd2c2b68513049333753103c1510e149b26d0d6e882f2cc8edb0c3884ff"
+    },
+    "turnout_position_indicator": {
+      "id": "m01d_station_v2_turnout_position_indicator_ffd045b178d3de0f",
+      "col": "826f91681e4af9ec6405ae3f3719215b5ac4b8fb7df853b6048af20a5e52986a",
+      "visual": "6357f5ec8e7485b4b559774311b74a68784b3e1e914f4f27392acfc952a3153b"
+    },
+    "track_occupancy_indicator": {
+      "id": "m01d_station_v2_track_occupancy_indicator_286cb61a9280d1f2",
+      "col": "18efedda9cc8922cec909dfe2e1bc327b673174783fd026f2782a4059810aa57",
+      "visual": "77daeabaa95cea5faf92b5c8916424abfecb94d49dee93215a4d09a20726e5d4"
+    },
+    "stock_b2_pitch_stop": {
+      "id": "m01d_v1_buffer_stop_979d2d556968565b",
+      "col": "aac97cd77285f356df6ad1a71504339950c268cb90ae60f0df2553aaf2cee4bd",
+      "visual": "dd321191842523244447199236324b851106dbec496aadb94fb3ef58d0bda6b7"
+    },
+    "buffer_stop": {
+      "id": "m01d_station_v3_buffer_stop_979d2d556968565b",
+      "col": "38f416ad02e3182e01c35063ed3bc46edbb51857eaa2f6218a7ae97b59f5d1ec",
+      "visual": "0c1d614b9adc241088ce2440e2c37753ebc855944693be82368a67aa7d22d546"
+    }
+  },
+  "browser": "158.0.8127.0",
+  "frames": {
+    "end0": "ebbbe3266b8d89e694435572a18e7e0e89fec87976b70254bf869666f50da149",
+    "end1": "54001713b1e8a1d7cf0aed42693d2f536f0e68db0602c19b0754f68e73b15516",
+    "m2Stop": "51616cdad18a354bed7bf5893395b9abf232bd51efe8f8b3956ac8fb78bf4c0e",
+    "braces": "4570aa33053ffc9af5a726702ff33bd8ea6f7012cc704676321095cac91dd1c1",
+    "coastStart": "1a46cc795aec3c9fbabd1d56a56ab061233a3f86ff2bd3b8e898f11ac5b6b950",
+    "coastContact": "458a0bd062346a461abba74439a749b50b85fc9d2929642f54387c5cd8684c50"
+  },
+  "stepSeconds": 0.01666666753590107,
+  "rapier": "0.17.3",
+  "phases": [
+    {
+      "end": 0,
+      "observed": {
+        "signal": {
+          "end": 0,
+          "error": null,
+          "contacts": [
+            true,
+            false
+          ],
+          "rad": -0.0003,
+          "omega": 0.00805
+        },
+        "lever": {
+          "end": 0,
+          "error": null,
+          "contacts": [
+            true,
+            false
+          ],
+          "rad": -0.59342,
+          "omega": -0.00015
+        },
+        "position": {
+          "end": 0,
+          "error": null,
+          "contacts": [
+            true,
+            false
+          ],
+          "rad": 0,
+          "omega": 0
+        },
+        "flag": {
+          "end": 0,
+          "error": null,
+          "contacts": [
+            true,
+            false
+          ],
+          "rad": -0.00089,
+          "omega": 0.01526
+        }
+      },
+      "raw": {
+        "lever": {
+          "end": null,
+          "error": null,
+          "contacts": [
+            false,
+            false
+          ],
+          "rad": 0.1931,
+          "omega": 0.72093
+        },
+        "position": {
+          "end": null,
+          "error": "AMBIGUOUS_CONTACTS",
+          "contacts": [
+            true,
+            true
+          ],
+          "rad": 1.5708,
+          "omega": 0
+        }
+      },
+      "settledAt": {
+        "signal": 3,
+        "lever": 3,
+        "position": 3,
+        "flag": 3
+      }
+    },
+    {
+      "end": 1,
+      "observed": {
+        "signal": {
+          "end": 1,
+          "error": null,
+          "contacts": [
+            false,
+            true
+          ],
+          "rad": -0.7854,
+          "omega": 0
+        },
+        "lever": {
+          "end": 1,
+          "error": null,
+          "contacts": [
+            false,
+            true
+          ],
+          "rad": 0.59341,
+          "omega": 0
+        },
+        "position": {
+          "end": 1,
+          "error": null,
+          "contacts": [
+            false,
+            true
+          ],
+          "rad": 1.5708,
+          "omega": 0.00008
+        },
+        "flag": {
+          "end": 1,
+          "error": null,
+          "contacts": [
+            false,
+            true
+          ],
+          "rad": -1.309,
+          "omega": 0
+        }
+      },
+      "raw": {
+        "lever": {
+          "end": null,
+          "error": null,
+          "contacts": [
+            false,
+            false
+          ],
+          "rad": 0.2057,
+          "omega": 1.43611
+        },
+        "position": {
+          "end": null,
+          "error": "AMBIGUOUS_CONTACTS",
+          "contacts": [
+            true,
+            true
+          ],
+          "rad": 1.5708,
+          "omega": 0
+        }
+      },
+      "settledAt": {
+        "signal": 25,
+        "lever": 35,
+        "flag": 39,
+        "position": 48
+      }
+    },
+    {
+      "end": 0,
+      "observed": {
+        "signal": {
+          "end": 0,
+          "error": null,
+          "contacts": [
+            true,
+            false
+          ],
+          "rad": -0.0003,
+          "omega": 0.00801
+        },
+        "lever": {
+          "end": 0,
+          "error": null,
+          "contacts": [
+            true,
+            false
+          ],
+          "rad": -0.59341,
+          "omega": 0
+        },
+        "position": {
+          "end": 0,
+          "error": null,
+          "contacts": [
+            true,
+            false
+          ],
+          "rad": 0,
+          "omega": -0.00007
+        },
+        "flag": {
+          "end": 0,
+          "error": null,
+          "contacts": [
+            true,
+            false
+          ],
+          "rad": -0.00089,
+          "omega": 0.0152
+        }
+      },
+      "raw": {
+        "lever": {
+          "end": null,
+          "error": null,
+          "contacts": [
+            false,
+            false
+          ],
+          "rad": 0.20283,
+          "omega": -0.11007
+        },
+        "position": {
+          "end": null,
+          "error": "AMBIGUOUS_CONTACTS",
+          "contacts": [
+            true,
+            true
+          ],
+          "rad": 1.5708,
+          "omega": 0
+        }
+      },
+      "settledAt": {
+        "signal": 25,
+        "lever": 35,
+        "flag": 39,
+        "position": 48
+      }
+    },
+    {
+      "end": 1,
+      "observed": {
+        "signal": {
+          "end": 1,
+          "error": null,
+          "contacts": [
+            false,
+            true
+          ],
+          "rad": -0.7854,
+          "omega": 0
+        },
+        "lever": {
+          "end": 1,
+          "error": null,
+          "contacts": [
+            false,
+            true
+          ],
+          "rad": 0.59341,
+          "omega": 0
+        },
+        "position": {
+          "end": 1,
+          "error": null,
+          "contacts": [
+            false,
+            true
+          ],
+          "rad": 1.5708,
+          "omega": 0.00008
+        },
+        "flag": {
+          "end": 1,
+          "error": null,
+          "contacts": [
+            false,
+            true
+          ],
+          "rad": -1.309,
+          "omega": 0
+        }
+      },
+      "raw": {
+        "lever": {
+          "end": null,
+          "error": null,
+          "contacts": [
+            false,
+            false
+          ],
+          "rad": 0.22697,
+          "omega": 0.06983
+        },
+        "position": {
+          "end": null,
+          "error": "AMBIGUOUS_CONTACTS",
+          "contacts": [
+            true,
+            true
+          ],
+          "rad": 1.5708,
+          "omega": 0
+        }
+      },
+      "settledAt": {
+        "signal": 25,
+        "lever": 35,
+        "flag": 39,
+        "position": 48
+      }
+    }
+  ],
+  "sweep": {
+    "stock": {
+      "hull": 0.199999,
+      "headZ": [
+        0.7,
+        0.699984
+      ],
+      "wheels": [
+        {
+          "axle": 1,
+          "side": -1,
+          "tread": 0.459989,
+          "flange": 0.908
+        },
+        {
+          "axle": 1,
+          "side": 1,
+          "tread": 0.46,
+          "flange": 0.908
+        },
+        {
+          "axle": -1,
+          "side": -1,
+          "tread": 2.019998,
+          "flange": 2.467996
+        },
+        {
+          "axle": -1,
+          "side": 1,
+          "tread": 2.02,
+          "flange": 2.467996
+        }
+      ],
+      "delta": -0.499985,
+      "clearUntilHead": false,
+      "error": "FRONT_INTERFERENCE"
+    },
+    "revised": {
+      "hull": 0.699999,
+      "headZ": [
+        0.699984,
+        0.699984
+      ],
+      "wheels": [
+        {
+          "axle": 1,
+          "side": -1,
+          "tread": 1.219998,
+          "flange": 0.908
+        },
+        {
+          "axle": 1,
+          "side": 1,
+          "tread": 1.22,
+          "flange": 0.908
+        },
+        {
+          "axle": -1,
+          "side": -1,
+          "tread": 2.779999,
+          "flange": 2.467999
+        },
+        {
+          "axle": -1,
+          "side": 1,
+          "tread": 2.779999,
+          "flange": 2.467996
+        }
+      ],
+      "delta": 0.000015,
+      "clearUntilHead": true,
+      "error": null
+    },
+    "faults": [
+      "HEAD_OR_HULL_MISSING",
+      "HEAD_OR_HULL_MISSING"
+    ]
+  },
+  "terrainSamples": 96,
+  "terrainMaxGapM": 3.814697266402156e-8,
+  "jam": {
+    "end": null,
+    "error": null,
+    "contacts": [
+      false,
+      false
+    ],
+    "rad": -0.13458,
+    "omega": -0.00397,
+    "impulseNs": 521.32232
+  },
+  "interlock": {
+    "reasons": [
+      "M2_MISSING_STALE_OR_ALIASED_SENSOR"
+    ],
+    "firstStop": 23,
+    "firstFlag": 55,
+    "blocks": [
+      {
+        "tick": 0,
+        "clear": true
+      },
+      {
+        "tick": 18,
+        "clear": false
+      },
+      {
+        "tick": 115,
+        "clear": true
+      }
+    ],
+    "occupiedTicks": 97,
+    "final": {
+      "signal": {
+        "end": 0,
+        "error": null,
+        "contacts": [
+          true,
+          false
+        ],
+        "rad": -0.0003,
+        "omega": 0.00804
+      },
+      "lever": {
+        "end": 1,
+        "error": null,
+        "contacts": [
+          false,
+          true
+        ],
+        "rad": 0.59341,
+        "omega": 0
+      },
+      "position": {
+        "end": 1,
+        "error": null,
+        "contacts": [
+          false,
+          true
+        ],
+        "rad": 1.5708,
+        "omega": 0.00008
+      },
+      "flag": {
+        "end": 1,
+        "error": null,
+        "contacts": [
+          false,
+          true
+        ],
+        "rad": -1.309,
+        "omega": 0
+      }
+    },
+    "hitTicks": 1,
+    "first": {
+      "tick": 157,
+      "zM": 0.648482
+    },
+    "headImpulseNs": 1,
+    "mainBeamImpulseNs": 0,
+    "lastSpeedMps": 0
+  },
+  "controls": [
+    {
+      "kind": "unpowered free-axis bench, no driver or motor",
+      "massKg": 280,
+      "extraSolverIterations": 0,
+      "muRail": 0.5,
+      "rails": 8,
+      "faultGate": [],
+      "lossSamples": [],
+      "dt": 0.016666666666666666,
+      "settleSteps": 80,
+      "coastSteps": 480,
+      "impulseNs": 84,
+      "speed0Mps": 0.000004,
+      "launchMps": 0.300004,
+      "contact": null,
+      "headNs": [
+        0,
+        0
+      ],
+      "supportNs": [
+        6852.026761,
+        6895.752124,
+        6858.170402,
+        6838.165342
+      ],
+      "lostBefore": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "lostAfter": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sleeperNs": 0,
+      "strutNs": 0,
+      "beamNs": 0,
+      "railFlangeNs": 0,
+      "flangeImpulseNs": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "peakTreadOffsetMm": [
+        0.150909,
+        0.149536,
+        0.139008,
+        0.140381
+      ],
+      "unknownContactNs": 0,
+      "peakAngleRad": 0.000509,
+      "runoutM": 0.000019,
+      "verticalRangeM": 0.000386,
+      "occupiedTicks": 480,
+      "finalZTravelM": 0.014389,
+      "finalVelMps": [
+        0.000006,
+        0,
+        0.000007
+      ],
+      "worldStepMs": {
+        "median": 0.1,
+        "p95": 0.2
+      }
+    },
+    {
+      "kind": "unpowered free-axis bench, no driver or motor",
+      "massKg": 280,
+      "extraSolverIterations": 0,
+      "muRail": 0,
+      "rails": 8,
+      "faultGate": [],
+      "lossSamples": [
+        {
+          "tick": 3,
+          "wheel": 3,
+          "z": -2.770807,
+          "nearestSeamMm": -370.806885,
+          "centreY": 0.339512
+        },
+        {
+          "tick": 6,
+          "wheel": 1,
+          "z": -1.197557,
+          "nearestSeamMm": 2.442932,
+          "centreY": 0.340276
+        },
+        {
+          "tick": 6,
+          "wheel": 2,
+          "z": -2.76584,
+          "nearestSeamMm": -365.840149,
+          "centreY": 0.339116
+        },
+        {
+          "tick": 7,
+          "wheel": 1,
+          "z": -1.193307,
+          "nearestSeamMm": 6.692505,
+          "centreY": 0.340223
+        },
+        {
+          "tick": 7,
+          "wheel": 2,
+          "z": -2.76169,
+          "nearestSeamMm": -361.689758,
+          "centreY": 0.339288
+        },
+        {
+          "tick": 8,
+          "wheel": 1,
+          "z": -1.189096,
+          "nearestSeamMm": 10.903931,
+          "centreY": 0.340056
+        },
+        {
+          "tick": 8,
+          "wheel": 2,
+          "z": -2.757608,
+          "nearestSeamMm": -357.608032,
+          "centreY": 0.339427
+        },
+        {
+          "tick": 88,
+          "wheel": 2,
+          "z": -2.429117,
+          "nearestSeamMm": -29.116821,
+          "centreY": 0.33953
+        },
+        {
+          "tick": 89,
+          "wheel": 2,
+          "z": -2.425233,
+          "nearestSeamMm": -25.233459,
+          "centreY": 0.33966
+        },
+        {
+          "tick": 95,
+          "wheel": 3,
+          "z": -2.385057,
+          "nearestSeamMm": 14.942932,
+          "centreY": 0.339849
+        },
+        {
+          "tick": 324,
+          "wheel": 2,
+          "z": -1.573381,
+          "nearestSeamMm": -373.381042,
+          "centreY": 0.339374
+        },
+        {
+          "tick": 325,
+          "wheel": 2,
+          "z": -1.570238,
+          "nearestSeamMm": -370.237732,
+          "centreY": 0.339541
+        },
+        {
+          "tick": 326,
+          "wheel": 2,
+          "z": -1.567247,
+          "nearestSeamMm": -367.247009,
+          "centreY": 0.339664
+        },
+        {
+          "tick": 327,
+          "wheel": 2,
+          "z": -1.56434,
+          "nearestSeamMm": -364.34021,
+          "centreY": 0.339714
+        },
+        {
+          "tick": 330,
+          "wheel": 0,
+          "z": 0.00379,
+          "nearestSeamMm": 3.790283,
+          "centreY": 0.339763
+        },
+        {
+          "tick": 330,
+          "wheel": 3,
+          "z": -1.573564,
+          "nearestSeamMm": -373.564148,
+          "centreY": 0.339279
+        }
+      ],
+      "dt": 0.016666666666666666,
+      "settleSteps": 80,
+      "coastSteps": 480,
+      "impulseNs": 84,
+      "speed0Mps": -0.006678,
+      "launchMps": 0.293322,
+      "contact": {
+        "step": 444,
+        "hullNoseM": 0.686978,
+        "zTravelM": 1.496887,
+        "speedBeforeMps": 0.078126,
+        "speedAfterMps": -0.003256,
+        "maxBeforeLateralMm": 3.643036,
+        "maxBeforeAngleRad": 0.02631,
+        "flangeBeforeNs": 16.698003
+      },
+      "headNs": [
+        15.852873,
+        0
+      ],
+      "supportNs": [
+        7262.2313,
+        5877.370556,
+        5891.939067,
+        7230.241417
+      ],
+      "lostBefore": [
+        5,
+        4,
+        9,
+        4
+      ],
+      "lostAfter": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sleeperNs": 0,
+      "strutNs": 69.205375,
+      "beamNs": 0,
+      "railFlangeNs": 19.88635,
+      "flangeImpulseNs": [
+        0,
+        12.296296,
+        7.590054,
+        0
+      ],
+      "peakTreadOffsetMm": [
+        20.692596,
+        20.327759,
+        20.818939,
+        21.088409
+      ],
+      "unknownContactNs": 0,
+      "peakAngleRad": 0.026311,
+      "runoutM": 0.003643,
+      "verticalRangeM": 0.000803,
+      "occupiedTicks": 480,
+      "finalZTravelM": 1.494698,
+      "finalVelMps": [
+        -0.00059,
+        -0.000001,
+        -0.004046
+      ],
+      "worldStepMs": {
+        "median": 0.1,
+        "p95": 0.3
+      }
+    },
+    {
+      "kind": "unpowered free-axis bench, no driver or motor",
+      "massKg": 280,
+      "extraSolverIterations": 4,
+      "muRail": 0,
+      "rails": 8,
+      "faultGate": [],
+      "lossSamples": [
+        {
+          "tick": 285,
+          "wheel": 1,
+          "z": -0.013277,
+          "nearestSeamMm": -13.276672,
+          "centreY": 0.339386
+        },
+        {
+          "tick": 286,
+          "wheel": 0,
+          "z": -0.012613,
+          "nearestSeamMm": -12.612915,
+          "centreY": 0.339447
+        },
+        {
+          "tick": 286,
+          "wheel": 1,
+          "z": -0.00947,
+          "nearestSeamMm": -9.469604,
+          "centreY": 0.339608
+        },
+        {
+          "tick": 287,
+          "wheel": 0,
+          "z": -0.008875,
+          "nearestSeamMm": -8.874512,
+          "centreY": 0.339556
+        },
+        {
+          "tick": 289,
+          "wheel": 2,
+          "z": -1.561647,
+          "nearestSeamMm": -361.647034,
+          "centreY": 0.339128
+        }
+      ],
+      "dt": 0.016666666666666666,
+      "settleSteps": 80,
+      "coastSteps": 480,
+      "impulseNs": 84,
+      "speed0Mps": 0.000001,
+      "launchMps": 0.300001,
+      "contact": {
+        "step": 369,
+        "hullNoseM": 0.699644,
+        "zTravelM": 1.49968,
+        "speedBeforeMps": 0.211139,
+        "speedAfterMps": 0.014415,
+        "maxBeforeLateralMm": 0.030518,
+        "maxBeforeAngleRad": 0.003552,
+        "flangeBeforeNs": 0
+      },
+      "headNs": [
+        8.458691,
+        55.040741
+      ],
+      "supportNs": [
+        6048.674058,
+        6033.584851,
+        6102.502713,
+        6019.894216
+      ],
+      "lostBefore": [
+        2,
+        2,
+        1,
+        0
+      ],
+      "lostAfter": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sleeperNs": 0,
+      "strutNs": 0,
+      "beamNs": 0,
+      "railFlangeNs": 8.818287,
+      "flangeImpulseNs": [
+        0,
+        0,
+        8.818287,
+        0
+      ],
+      "peakTreadOffsetMm": [
+        23.8974,
+        23.899841,
+        24.061432,
+        24.063873
+      ],
+      "unknownContactNs": 0,
+      "peakAngleRad": 0.009549,
+      "runoutM": 0.023941,
+      "verticalRangeM": 0.000593,
+      "occupiedTicks": 480,
+      "finalZTravelM": 1.473824,
+      "finalVelMps": [
+        0.00033,
+        0,
+        -0.01556
+      ],
+      "worldStepMs": {
+        "median": 0.1,
+        "p95": 0.3
+      }
+    },
+    {
+      "kind": "unpowered free-axis bench, no driver or motor",
+      "massKg": 280,
+      "extraSolverIterations": 4,
+      "muRail": 0,
+      "rails": 2,
+      "faultGate": [
+        "RAIL_NUMBER",
+        "RAIL_MISALIGNED",
+        "RAIL_NUMBER",
+        "RAIL_MISALIGNED"
+      ],
+      "lossSamples": [],
+      "dt": 0.016666666666666666,
+      "settleSteps": 80,
+      "coastSteps": 480,
+      "impulseNs": 84,
+      "speed0Mps": 0.000013,
+      "launchMps": 0.300013,
+      "contact": {
+        "step": 301,
+        "hullNoseM": 0.701329,
+        "zTravelM": 1.501373,
+        "speedBeforeMps": 0.300013,
+        "speedAfterMps": -0.005333,
+        "maxBeforeLateralMm": 0,
+        "maxBeforeAngleRad": 0.000007,
+        "flangeBeforeNs": 0
+      },
+      "headNs": [
+        59.199279,
+        26.297612
+      ],
+      "supportNs": [
+        6111.683456,
+        6244.739483,
+        6297.882913,
+        6031.215883
+      ],
+      "lostBefore": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "lostAfter": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sleeperNs": 0,
+      "strutNs": 0,
+      "beamNs": 0,
+      "railFlangeNs": 3.913086,
+      "flangeImpulseNs": [
+        0,
+        0.560757,
+        0,
+        3.352329
+      ],
+      "peakTreadOffsetMm": [
+        23.977051,
+        23.978424,
+        24.251709,
+        24.249268
+      ],
+      "unknownContactNs": 0,
+      "peakAngleRad": 0.007684,
+      "runoutM": 0.024117,
+      "verticalRangeM": 0.000247,
+      "occupiedTicks": 480,
+      "finalZTravelM": 1.489632,
+      "finalVelMps": [
+        -0.000455,
+        0,
+        -0.005334
+      ],
+      "worldStepMs": {
+        "median": 0.1,
+        "p95": 0.3
+      }
+    }
+  ],
+  "coast": {
+    "kind": "unpowered free-axis bench, no driver or motor",
+    "massKg": 280,
+    "extraSolverIterations": 0,
+    "muRail": 0,
+    "rails": 2,
+    "faultGate": [
+      "RAIL_NUMBER",
+      "RAIL_MISALIGNED",
+      "RAIL_NUMBER",
+      "RAIL_MISALIGNED"
+    ],
+    "lossSamples": [],
+    "dt": 0.016666666666666666,
+    "settleSteps": 80,
+    "coastSteps": 480,
+    "impulseNs": 84,
+    "speed0Mps": 0,
+    "launchMps": 0.3,
+    "contact": {
+      "step": 301,
+      "hullNoseM": 0.701277,
+      "zTravelM": 1.501328,
+      "speedBeforeMps": 0.3,
+      "speedAfterMps": -0.005288,
+      "maxBeforeLateralMm": 0.003815,
+      "maxBeforeAngleRad": 0.000004,
+      "flangeBeforeNs": 0
+    },
+    "headNs": [
+      59.825513,
+      25.654961
+    ],
+    "supportNs": [
+      6796.108003,
+      6932.86499,
+      7015.004178,
+      6705.015046
+    ],
+    "lostBefore": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "lostAfter": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "sleeperNs": 0,
+    "strutNs": 0,
+    "beamNs": 0,
+    "railFlangeNs": 5.919229,
+    "flangeImpulseNs": [
+      0,
+      2.736952,
+      0,
+      3.182276
+    ],
+    "peakTreadOffsetMm": [
+      24.034271,
+      24.035645,
+      23.996124,
+      23.993683
+    ],
+    "unknownContactNs": 0,
+    "peakAngleRad": 0.00733,
+    "runoutM": 0.023838,
+    "verticalRangeM": 0.000262,
+    "occupiedTicks": 480,
+    "finalZTravelM": 1.484871,
+    "finalVelMps": [
+      -0.000271,
+      0,
+      -0.005287
+    ],
+    "worldStepMs": {
+      "median": 0.1,
+      "p95": 0.2
+    }
+  },
+  "foreignTarget": "INVALID_PROBE_OR_HINGE",
+  "duplicate": "INVALID_PROBE_OR_HINGE",
+  "removed": "INVALID_PROBE_OR_HINGE",
+  "unplugged": {
+    "block": {
+      "tick": 260,
+      "clear": false,
+      "error": "NO_BLOCK_PROBE"
+    },
+    "signal": 0,
+    "brake": "emergency",
+    "stop": {
+      "error": "MISSING_STOP_COLLIDER",
+      "impulseNs": null
+    }
+  },
+  "peakPivotDriftM": 0.00000722,
+  "benchTicks": 980,
+  "stepMs": {
+    "median": 0.20000000018626451,
+    "p95": 0.5
+  },
+  "hostUnchanged": true,
+  "device": "NOT RUN",
+  "realVehicle": "passive lab mass only, powered vehicle NOT RUN",
+  "liveTurnout": "NOT RUN",
+  "admission": "HOLD"
+}
