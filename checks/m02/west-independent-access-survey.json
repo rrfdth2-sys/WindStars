@@ -1,0 +1,157 @@
+{
+  "schema": "windstars.m02.level-access-survey.v1",
+  "stage": "SURVEY_ONLY_NO_APPROVAL",
+  "source": {
+    "terrain": "6965ad94cb706f301705201e1b56b5284c541cb5",
+    "layoutSha256": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+    "previousSurvey": "3cfa9b4",
+    "unchangedWestHold": "bfd8a52"
+  },
+  "frame": {
+    "units": "m",
+    "xyz": "Y-up, +X east, -Z north",
+    "availableLayers": [
+      "L-2",
+      "L-1",
+      "L0",
+      "L+1",
+      "L+2"
+    ],
+    "entryLayers": [
+      "L0",
+      "L0"
+    ],
+    "note": "Same L0 regardless of elevation. No L-1 entry authorized or inferred."
+  },
+  "isolatedColumn": {
+    "axisXZ": [
+      215.6,
+      179
+    ],
+    "lowGroundXYZ": [
+      215.6,
+      8,
+      179
+    ],
+    "upperLandXYZ": [
+      223,
+      28.1894626820466,
+      179
+    ],
+    "groundHeightDifferenceM": 20.1894626820466,
+    "upperLinkHorizontalM": 7.4,
+    "reservedProbes": 0,
+    "wetFootprintProbes": 0,
+    "staticEnvelopeOnly": true
+  },
+  "profiles": {
+    "pedestrian": {
+      "baseWidthM": 1.5,
+      "baseLengthM": 2,
+      "probes": 441,
+      "groundRangeM": [
+        8,
+        8.1747
+      ],
+      "stepsEquivalentCountAt18cm": 113,
+      "minimumUnwrappedRunAt28cmTreadM": 31.64,
+      "note": "Study foot-only vertical device first; stair alternative needs switchbacks and larger actual footprint. Not a build authorization."
+    },
+    "cart": {
+      "platformXZ_M": [
+        2.5,
+        4.6
+      ],
+      "baseClearanceXZ_M": [
+        3.35,
+        5.55
+      ],
+      "probes": 441,
+      "areaSquareM": 18.5925,
+      "groundRangeM": [
+        8,
+        8.8254
+      ],
+      "riderSweptXYZ_M": [
+        3.4,
+        2.29,
+        2.05
+      ],
+      "minimumCartTopAboveRailDatumM": 2.397,
+      "upperLandTrackMissing": true,
+      "lowerLandTrackMissing": true,
+      "larger5by7BaseMaxGroundM": 10.1518,
+      "note": "Station/apron, structural height and both rail approaches not shown feasible. NOT READY."
+    },
+    "inlandShaftNegative": {
+      "axisXZ": [
+        221,
+        177
+      ],
+      "groundRangeM": [
+        8.004225,
+        27.8210732062
+      ],
+      "reject": "standing envelope straddles nearly 19.82m of terrain; could not substitute an excavation without altering the rock shell"
+    }
+  },
+  "entrances": {
+    "upper": {
+      "naturalLinkToXYZ": [
+        223,
+        28.014,
+        178
+      ],
+      "lengthM": 1,
+      "maxSlope": 0.175462682,
+      "bridgeLegBottomMayBecomeBuried": true,
+      "measuredMaxGroundInLinkM": 28.1894626820466,
+      "idealFlatDeckTopWith24cmDepthM": 28.429462682046598,
+      "extraThresholdStepM": 0.24,
+      "note": "Future supported short grading or separate stairs require geometry; do not treat ideal deck top as a walkable step."
+    },
+    "lower": {
+      "naturalLinkToXYZ": [
+        207,
+        8.033,
+        166
+      ],
+      "lengthM": 15.587174214718969,
+      "maxSlope": 0.04711566,
+      "reservedTerminalProbes": 1,
+      "note": "Touches existing jade-east frontage only at end. Do not modify, and junction geometry is not verified."
+    }
+  },
+  "protect": {
+    "minPlanEdgesFromAxisM": {
+      "jade_road": 8.3913129121,
+      "old_lift_axis": 20.2425294862,
+      "jade_cut_declared_side": 18.8805850013,
+      "portal_declared_side": 38.6,
+      "jade_chamber_declared_side": 26.7544071197
+    },
+    "nearestOldHomeCenterXYZ": [
+      134,
+      8.14,
+      172
+    ],
+    "nearestOldHomeCenterDistanceM": 81.899939,
+    "variedS4WaterScan": {
+      "stepM": 0.5,
+      "bounds": [
+        175,
+        138,
+        257,
+        220
+      ],
+      "wetSamples": 0,
+      "note": "No wet query in scan, no assertion outside sampled bounds or flood conditions."
+    },
+    "rockCover": {
+      "status": "NOT VERIFIED",
+      "reason": "declared tunnel plan envelopes do not overlap this candidate, but lateral setbacks are not a geological cover measurement; no downhole mesh, overburden or structural check was performed"
+    },
+    "oldAssetsAndLayersUnmodified": true
+  },
+  "recommendation": "Survey a separate foot-only vertical access and supported upper approach first. No rail/nav edge; no vehicle lift without unique platform and old-world compatible approach field proof. No excavations, formal edits or APK."
+}
