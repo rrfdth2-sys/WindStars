@@ -21,13 +21,14 @@ export function showWayLayer(
   world: WorldCore,
   guide: CaveGuide,
   choose: (id: string) => void,
+  inspect?: (id: string) => void,
 ) {
   const journey = el("journey");
   journey.dataset.navigation = "true";
   const intro = document.createElement("p");
   intro.id = "wayTop";
   intro.textContent = guide.available
-    ? "点图上编号或目的地。只引导已勘定的通道，不会传送。"
+    ? "点编号步行导航，点地标查看详情。双指缩放，单指拖动。"
     : "此工坊草图未配套正式矿道路线；可继续查看层级。";
   const list = document.createElement("div");
   list.id = "wayList";
@@ -38,13 +39,17 @@ export function showWayLayer(
   const active = document.createElement("strong");
   active.textContent = guide.target
     ? "正在引导 · " + wayNodes[guide.target.node].title
-    : "矿区通行图";
+    : layer.startsWith("L-")
+      ? "矿区通行图"
+      : "步行导航";
   details.append(
     active,
     document.createElement("br"),
     guide.target
       ? "关闭地图后继续按标线行走；可在这里清除。"
-      : "主线走干路。悬瀑望台是原路返回的观景支路，琉璃暗河须潜水。",
+      : layer.startsWith("L-")
+        ? "主线走干路。悬瀑望台需原路返回。"
+        : "仅引导已勘定的路线。其他地点可在「地标」中追踪方位。",
   );
   const rows = guide.available
     ? wayGoals.filter((g) => wayNodes[g.node].layer === layer)
@@ -118,6 +123,7 @@ export function showWayLayer(
   }
   const canvas = atlas(x, z, stars, open, pilgrimage, layer, world, current, {
     goals: rows,
+    inspect,
     plan: guide.plan,
     selected: guide.target?.id,
     choose,

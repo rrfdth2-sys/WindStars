@@ -8,19 +8,22 @@
     />
     <meta name="theme-color" content="#5686bb" />
     <link rel="icon" href="data:," />
-    <title>风与群星之境 · 0.3</title>
+    <title>风与群星之境</title>
     <link rel="stylesheet" href="/src/style.css" />
   </head>
   <body>
     <div id="loading">
-      <span>✧</span>风与群星之境<small>正在唤醒星海　·　V0.4.0 · 五境潮汐</small>
+      <span>✧</span>风与群星之境<small>正在唤醒星海　·　五境潮汐</small>
     </div>
     <canvas id="world"></canvas>
     <div id="hud">
       <div class="left">
+        <div id="radarMount">
         <button id="map" title="展开地图导航 M" aria-label="展开地图导航" aria-haspopup="dialog">
           <canvas width="280" height="280" id="radar" aria-hidden="true"></canvas><b>N</b><span class="map-caption">地图</span>
         </button>
+        <button id="radarCenter" type="button" title="回中并跟随角色" aria-label="小地图回中并跟随角色" hidden><span>◎ 回中</span></button>
+        </div>
         <div class="region">
           <strong id="name">风语草原</strong
           ><small id="en">WHISPERING MEADOW</small><div id="route"></div>
@@ -130,6 +133,7 @@
       <button id="close" aria-label="返回游戏">×</button>
       <h2 id="title"></h2>
       <section id="options">
+        <p id="installed-build" aria-live="polite"></p>
         <details id="content">
           <summary>世界扩展与存档</summary>
           <div class="actions">

@@ -1,6 +1,6 @@
 import { loadForge } from "./forge-loader.mjs";
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import { createHash } from "node:crypto";
 export const example = "studio/examples/jade-valley.json";
 const read = (p) => JSON.parse(readFileSync(p, "utf8"));
@@ -25,6 +25,9 @@ const help = `npm run forge -- <command>
   build [project.json] [dir]       web game + reviewed data; base untouched
   pack [config.json] [dir]         separate protocol-1 inn / terrace only
   scene-list                             eight native G04 scene templates
+  cottage                               list three versioned exterior grammars
+  cottage build archive.zip new-dir      repeatable CC0 Forge/V01-B shells, not admission
+  cottage site project.json generated.json [sites.json]   dry placement screening
   continuous-plan project.json recipes.json review-id [previous-recipes.json]
   scene-plan project.json|- recipes.json review-id [previous-recipes.json]
   scene-review project.json review-id   isolated G03 static candidate only
@@ -38,6 +41,32 @@ export async function run([command, ...args]) {
   ) {
     console.log(help);
     return;
+  }
+  if (command === "cottage") {
+    if (!args.length) { print(read("studio/forge/rustic-cottages.json")); return; }
+    if (args[0] === "build" && args.length === 3) {
+      const { execFileSync } = await import("node:child_process");
+      execFileSync("python3", ["-B", "tools/creekwind-generate-cottages.py", args[1], args[2]], {stdio:"inherit"});
+      return;
+    }
+    if (args[0] === "site" && (args.length === 3 || args.length === 4)) {
+      const generated = read(args[2]);
+      const recipe = createHash("sha256").update(readFileSync("studio/forge/rustic-cottages.json")).digest("hex");
+      if (generated.recipe !== recipe || !Array.isArray(generated.rows) || generated.rows.length !== 3)
+        throw Error("cottage site requires the current three-preset build receipt");
+      for (const r of generated.rows) {
+        if (!/^ws_v01b_[a-z_0-9]+_s[0-9]{3}_lod1\.glb$/.test(r.file)) throw Error("unexpected cottage asset path");
+        const b = readFileSync(join(dirname(args[2]),r.file));
+        if (b.length !== r.bytes || b.length > 330000 || createHash("sha256").update(b).digest("hex") !== r.sha256)
+          throw Error("cottage asset changed; rebuild the three presets");
+      }
+      const { reviewCottages } = await loadForge("/studio/forge/cottage-siting.ts");
+      const sites = reviewCottages(read(args[1]), generated,args[3] ? read(args[3]):undefined);
+      print(sites);
+      if (sites.some(s=>s.decision==="HOLD")) process.exitCode=2;
+      return;
+    }
+    throw Error("cottage | cottage build archive.zip new-dir | cottage site project.json generated.json");
   }
   const argLimit = { water: 1, generate: 2, trial: 3, build: 2, export: 3, pack: 2 };
   if (Object.hasOwn(argLimit, command) && args.length > argLimit[command])

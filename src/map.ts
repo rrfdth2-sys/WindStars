@@ -1,11 +1,16 @@
+import { atlasCatalog, resolveAtlasTravel, type AtlasCatalog, type AtlasItem } from "./cartography/atlas-host";
+import { legend, type PointOfInterest } from "./cartography/atlas-ink";
+import { notes, tracking, type Directory } from "./cartography/atlas-directory";
+import { bindChartInput } from "./cartography/chart-input";
+import type { Bounds } from "./cartography/region";
 import {drawGroundTraces} from "./cartography/ground-trace";
 import { wayEdges, wayMarks, wayNodes, waySlice, type WayGoal, type WayPlan } from "./cartography/wayfinding";
 import { districts } from "./cartography/active";
 import { isBridge, edges } from "./cartography/paths";
 import { waters } from "./cartography/water/map";
-import { surfaceChart, project, type Frame } from "./cartography/surface-chart";
+import { surfaceChart, project, unproject, type Frame } from "./cartography/surface-chart";
 import { surfaceScale, surfaceView } from "./cartography/surface-view";
-import {diveSites,sitePrefix} from "./cartography/water/discovery";
+import {diveSites} from "./cartography/water/discovery";
 import { stations, terraces, stationById } from "./cartography/stations";
 import { routes } from "./cartography/layout";
 import { hasWestSpur } from "./cartography/skyways";
@@ -89,8 +94,34 @@ const starLayer = ([x, z, y]: number[]) =>
   y && x > 0 ? "L+2" : (y ?? height(x, z)) > 30 ? "L+1" : "L0";
 const active = (layer: Layer, w: WorldCore) =>
   [...w.markers, ...w.points].filter((m) => m.layer === layer);
-const lit = (w: WorldCore, m: { id: string }) =>
-  "region" in m || w.save.visits.includes(m.id);
+// The catalog is a snapshot of the mounted world, never a second world or
+// travel registry. Refresh on opening/changing the layer or discovering a
+// location. The live radar reuses it without sampling S4 on every frame.
+let snapshot: {world:WorldCore;revision:string;catalog:AtlasCatalog}|undefined;
+export function atlasData(world:WorldCore,open:number[],refresh=false){
+  const revision=open.length+":"+world.save.visits.length+":"+world.save.unlocked.length+":"+world.points.length+":"+world.markers.length;
+  if(refresh||!snapshot||snapshot.world!==world||snapshot.revision!==revision)
+    snapshot={world,revision,catalog:atlasCatalog(world,open,siteLayers)};
+  return snapshot.catalog;
+}
+export function inspectTravel(world:WorldCore,open:number[],layer:Layer,item:AtlasItem){
+  if(item.layer!==layer||!item.travel)return;
+  const key=resolveAtlasTravel(world,open,siteLayers,layer,item);
+  const list=el("destinations");
+  if(!list)return;
+  const button=document.getElementById(item.travel.buttonId);
+  if(!(button instanceof HTMLButtonElement)||!list.contains(button))return;
+  list.querySelectorAll("[data-inspected]").forEach(n=>n.removeAttribute("data-inspected"));
+  button.dataset.inspected="";
+  button.scrollIntoView({block:"nearest"});
+  // Inspection only, even for an unlocked target. Actual travel intentionally
+  // requires pressing a current enabled button in the existing list.
+  if(key===button.id && !button.disabled)button.focus({preventScroll:true});
+}
+export function centerItem(item:PointOfInterest){
+  view?.center(item.x,item.z,Math.max(view.read().zoom,item.kind==="region"?2.5:3.25));
+}
+export function repaintChart(){view?.redraw()}
 // Survey the registered L0 field, including tributaries outside the original
 // vertical envelope. This is a read-only tile bake, not another water step.
 export const surfaceSurvey = surfaceChart(districts, (x,z) => {
@@ -267,7 +298,54 @@ function guideStroke(c:CanvasRenderingContext2D, line:{x:number;z:number}[], wid
   c.lineWidth=width+1.4;c.strokeStyle="#132333";c.stroke();
   c.lineWidth=width;c.strokeStyle=color;c.stroke();c.restore();
 }
-const r = el<HTMLCanvasElement>("radar").getContext("2d")!;
+// Retain the last view only during this map session. Browsing never writes
+// player position or discovered IDs and is not part of the save schema.
+const shown = new Map<Layer, Frame>();
+let view: ReturnType<typeof surfaceView> | undefined;
+export function closeChart() {
+  view?.cancel();
+  view = undefined;
+  shown.clear();
+}
+export function forgetChartFrame(layer: Layer) { shown.delete(layer); }
+function layerFrame(layer: Layer, w: WorldCore): Frame | undefined {
+  if (layer==="L0") return;
+  if (layer.startsWith("L-")) return {ox:-118,oz:layer==="L-1"?-96:-170,zoom:3.65};
+  if (layer==="L+1") return {ox:58,oz:-93,zoom:1.38};
+  const pins=w.points.filter(m=>m.layer===layer);
+  const xmin=Math.min(-18,...pins.map(m=>m.at.x-72)),xmax=275;
+  const zmin=-263,zmax=Math.max(35,...pins.map(m=>m.at.z+50));
+  return {ox:(xmax+xmin)/2,oz:(zmax+zmin)/2,zoom:498/Math.max(xmax-xmin,zmax-zmin)};
+}
+function limits(layer: Layer, w: WorldCore): Bounds {
+  if (layer==="L0" && surfaceSurvey) return surfaceSurvey.bounds;
+  const base=layerFrame(layer,w);
+  if (!base) return [-248,-248,248,248];
+  const radius=255/base.zoom;
+  const bounds:Bounds=[base.ox-radius,base.oz-radius,base.ox+radius,base.oz+radius];
+  for (const {at} of active(layer,w)) {
+    bounds[0]=Math.min(bounds[0],at.x);
+    bounds[1]=Math.min(bounds[1],at.z);
+    bounds[2]=Math.max(bounds[2],at.x);
+    bounds[3]=Math.max(bounds[3],at.z);
+  }
+  return bounds;
+}
+const radarCanvas = el<HTMLCanvasElement>("radar");
+const r = radarCanvas.getContext("2d")!;
+const mapButton=el("map"), recenter=el<HTMLButtonElement>("radarCenter");
+let follow:Frame={ox:0,oz:0,zoom:1.75}, browse:Frame|undefined;
+let radarLayer: Layer | undefined, radarBounds:Bounds=[-248,-248,248,248];
+let paintRadar:(()=>void)|undefined;
+function setRadar(frame?:Frame) {
+  browse=frame;
+  recenter.hidden=!browse;
+  mapButton.classList.toggle("detached",!!browse);
+  paintRadar?.();
+}
+const cancelRadar=bindChartInput(mapButton,radarCanvas,280,()=>browse??follow,
+  ()=>({bounds:radarBounds,min:follow.zoom*.45,max:follow.zoom*4}),setRadar);
+recenter.onclick=()=>{cancelRadar();setRadar()};
 export function radar(
   x: number,
   z: number,
@@ -279,23 +357,39 @@ export function radar(
   world: WorldCore,
   guidance?:WayPlan,
 ) {
-  r.fillStyle = "#a7c9b9";
-  r.fillRect(0, 0, 280, 280);
-  const zoom = layer.startsWith("L-") ? 4 : 1.75;
+  if (radarLayer!==layer) {
+    cancelRadar();
+    browse=undefined;
+    recenter.hidden=true;
+    mapButton.classList.remove("detached");
+    radarLayer=layer;
+    radarBounds=limits(layer,world);
+  }
+  follow={ox:x,oz:z,zoom:layer.startsWith("L-")?4:1.75};
+  paintRadar=()=>paintRadarFrame(x,z,yaw,stars,open,route,layer,world,guidance);
+  paintRadar();
+}
+function paintRadarFrame(
+  x:number,z:number,yaw:number,stars:(number[]|null)[],open:number[],
+  route:Pilgrimage,layer:Layer,world:WorldCore,guidance?:WayPlan,
+){
+  r.fillStyle = "#294658";
+  r.fillRect(0,0,280,280);
+  const f=browse??follow;
+  const {ox,oz,zoom}=f;
   r.save();
   r.translate(140, 140);
   r.scale(zoom, zoom);
-  r.translate(-x, -z);
+  r.translate(-ox, -oz);
   backdrop(r, layer, world);
   if(guidance?.line.length) guideStroke(r,waySlice(guidance.line,layer),1.04,"#ffd89a");
   r.restore();
   r.save();
   r.translate(140, 140);
   function icon(a: number, b: number, c: string, s: number) {
-    let u = (a - x) * zoom,
-      v = (b - z) * zoom;
+    let [u,v]=project(browse??follow,a,b);
     let f = Math.max(1, Math.hypot(u, v) / 124);
-    if (f > 1 && s < 10) return;
+    if (f > 1 && s < 18) return;
     r.save();
     r.translate(u / f, v / f);
     r.rotate(PI / 4);
@@ -306,22 +400,24 @@ export function radar(
     r.strokeRect(-s / 2, -s / 2, s, s);
     r.restore();
   }
-  for (const m of active(layer, world))
-    icon(m.at.x, m.at.z, lit(world, m) ? "#71ffdc" : "#e4d9fe", 11);
-  stars.forEach(
-    (p) => p && starLayer(p) === layer && icon(p[0], p[1], "#ffe380", 7),
-  );
-  sites.forEach(
-    ([, a, b], i) =>
-      siteLayers[i] === layer &&
-      icon(i ? a + 3 : 6.3, b, open.includes(i) ? "#87ffff" : "white", 14),
-  );
+  const [px,pz]=project(f,x,z), length=Math.hypot(px,pz);
+  stars.forEach((p)=>p&&starLayer(p)===layer&&icon(p[0],p[1],"#ffe380",7));
+  legend(r,atlasData(world,open),layer,f,{
+    mini:true,pins:notes,selected:tracking?.id,avoid:[{u:px,v:pz,r:17}],
+  });
+  if(tracking?.layer===layer){
+    const [u,v]=project(f,tracking.x,tracking.z);
+    if(Math.hypot(u,v)>115)icon(tracking.x,tracking.z,"#ffab81",19);
+  }
   const target = route.next;
-  if (target?.at.layer === layer && !guidance) icon(target.x, target.z, "#ff9870", 19);
+  if (target?.at.layer === layer && !guidance && !tracking) icon(target.x, target.z, "#ff9870", 19);
   const next=guidance?.next;
   if(next&&guidance?.state!=="arrived") icon(next.x,next.z,"#ffcc79",18);
-  r.rotate(yaw);
-  r.fillStyle = "#244566";
+  const edge=length>114;
+  const scale=edge?114/length:1;
+  r.translate(px*scale,pz*scale);
+  r.rotate(edge?Math.atan2(px,-pz):yaw);
+  r.fillStyle = edge ? "#ab5826" : "#244566";
   r.strokeStyle = "white";
   r.lineWidth = 4;
   r.beginPath();
@@ -340,6 +436,7 @@ export type GuideAtlas = {
   selected?: string;
   choose: (id: string) => void;
   ambiguous: (ids:string[]) => void;
+  inspect?: (id:string)=>void;
 };
 export function atlas(
   x: number,
@@ -351,61 +448,54 @@ export function atlas(
   world: WorldCore,
   current: Layer,
   guide?: GuideAtlas,
+  directory?:Directory,
 ) {
+  const catalog=atlasData(world,open,!directory);
   const canvas = document.createElement("canvas");
   canvas.width = canvas.height = 1020;
   canvas.id = "atlas";
   canvas.setAttribute(
     "aria-label",
-    layerNames[layer] + (guide ? "地图，点标记设置步行导航" : "地图，点标记可查看传送项目"),
+    layerNames[layer] + (directory?"地标与自定义标记":guide ? "地图，点标记设置步行导航" : "地图，点标记可查看传送项目"),
   );
-  const draw = (frame?: Frame) => {
+  // The first draw is requested while the canvas is being built, before it
+  // inherits the page's Chinese font/language. Rasterize after the synchronous
+  // mount but before first paint. Every redraw then uses the same font context,
+  // even when switching back from the travel list to a remembered layer.
+  let pending=false;
+  const draw = (frame: Frame):void => {
+    if(!canvas.isConnected){
+      if(!pending) {
+        pending=true;
+        queueMicrotask(()=>{
+          if(pending && canvas.isConnected)control.redraw();
+        });
+      }
+      return;
+    }
+    pending=false;
     const c = canvas.getContext("2d")!;
     c.save();
     c.clearRect(0, 0, canvas.width, canvas.height);
-    drawAtlas(canvas,c,x,z,stars,open,route,layer,world,current,guide,frame);
+    drawAtlas(canvas,c,x,z,stars,open,route,layer,world,current,guide,frame,catalog,directory);
     c.restore();
   };
-  if(layer === "L0" && surfaceSurvey)
-    surfaceView(canvas,surfaceSurvey.bounds,x,z,draw);
-  else draw();
+  view?.cancel();
+  const control=surfaceView(canvas,limits(layer,world),x,z,draw,{
+    base:layerFrame(layer,world), initial:shown.get(layer),
+    onPlayerLayer:layer===current,onFrame:f=>shown.set(layer,f),
+  });
+  view=control;
   return canvas;
 }
 function drawAtlas(
   canvas: HTMLCanvasElement, c: CanvasRenderingContext2D,
   x:number, z:number, stars:(number[]|null)[], open:number[],
   route:Pilgrimage, layer:Layer, world: WorldCore, current:Layer,
-  guide?:GuideAtlas, frame?:Frame,
+  guide:GuideAtlas|undefined, frame:Frame, catalog:AtlasCatalog,directory?:Directory,
 ){
   const deep = layer.startsWith("L-");
-  const high = layer === "L+2",
-    summit = layer === "L+1";
-  const xs = world.points.filter((m) => m.layer === layer).map((m) => m.at.x);
-  const zs = world.points.filter((m) => m.layer === layer).map((m) => m.at.z);
-  // Frame the actual sky network and installed add-ons. Leave room for
-  // labels at the chart edge instead of clipping the westernmost terrace.
-  const xmin = Math.min(-18, ...xs.map((x) => x - 72)),
-    xmax = 275;
-  const zmin = -263,
-    zmax = Math.max(35, ...zs.map((z) => z + 50));
-  const zoom = deep
-      ? 3.65
-      : high
-        ? 498 / Math.max(xmax - xmin, zmax - zmin)
-        : summit
-          ? 1.38
-          : frame?.zoom ?? 1,
-    ox = deep ? -118 : high ? (xmax + xmin) / 2 : summit ? 58 : frame?.ox ?? 0,
-    oz =
-      layer === "L-1"
-        ? -96
-        : layer === "L-2"
-          ? -170
-          : high
-            ? (zmin + zmax) / 2
-            : summit
-              ? -93
-              : frame?.oz ?? 0;
+  const {ox,oz,zoom}=frame;
   c.scale(2, 2);
   c.translate(255, 255);
   c.save();
@@ -426,7 +516,7 @@ function drawAtlas(
   }
   c.restore();
   c.strokeStyle = "#ffffff23";
-  if(frame){
+  {
     // 50m world grid; only the visible lines, at the same scale on both axes.
     const size=50*zoom;
     c.beginPath();
@@ -438,13 +528,6 @@ function drawAtlas(
     }
     c.stroke();
     surfaceScale(c,zoom);
-  } else for (let i = -200; i <= 200; i += 50) {
-    c.beginPath();
-    c.moveTo(-255, i);
-    c.lineTo(255, i);
-    c.moveTo(i, -255);
-    c.lineTo(i, 255);
-    c.stroke();
   }
   const hit: { a: number; b: number; id: string }[] = [];
   function dot(u: number, v: number, r: number, color: string, id?: string) {
@@ -457,7 +540,7 @@ function drawAtlas(
     c.strokeStyle = "#253850";
     c.lineWidth = 1.5;
     c.stroke();
-    if (id && (!frame || (Math.abs(a)<255 && Math.abs(b)<255))) hit.push({ a, b, id });
+    if (id && Math.abs(a)<255 && Math.abs(b)<255) hit.push({ a, b, id });
   }
   function label(name: string, u: number, v: number, dx = 0, dy = -18) {
     const a = (u - ox) * zoom + dx,
@@ -471,22 +554,45 @@ function drawAtlas(
     c.strokeText(name, a, b);
     c.fillText(name, a, b);
   }
-  if(frame && surfaceSurvey) {
-    for(const {d,mask,bounds:[a,b,A,B]} of surfaceSurvey.entries){
-      const [u,,v,l] = d.start;
-      // A district title is not a travel point. Only real registry entries
-      // retain hit targets, discovery state and itinerary permissions.
-      if(l!=="L0" || !g.isPointInPath(mask,u,v)) continue;
-      dot(u,v,4.5,"#ffe2a5");
-      // Keep a district name off the surveyed roads and notch when overviewed.
-      // If neither outer margin fits, suppress the title rather than clip text.
-      const center=(a+A)/2, w=c.measureText(d.title).width;
-      const cx=(center-ox)*zoom;
-      if(Math.abs(cx)+Math.max(w,18*d.title.length)/2>246) continue;
-      const below=(B-oz)*zoom+24, above=(b-oz)*zoom-12;
-      if(below<=242 && below>=-226) label(d.title,center,B,0,24);
-      else if(above>=-226 && above<=242) label(d.title,center,b,0,-12);
+  // The player is neither a destination nor a landmark. Use a separate ring
+  // that stays the same CSS size while the route and layer move underneath.
+  function player(color="#ff826e") {
+    if (current !== layer) return;
+    const [u,v]=project(frame,x,z);
+    c.save();
+    c.beginPath(); c.arc(u,v,10.5,0,2*PI);
+    c.lineWidth=5; c.strokeStyle="#183850"; c.stroke();
+    c.lineWidth=2; c.strokeStyle="#fff7d6"; c.stroke();
+    c.restore();
+    dot(x,z,7,color);
+  }
+  const paintLegend=(panel:"index"|"navigate"|"travel")=>{
+    const avoid=hit.map(h=>({u:h.a,v:h.b,r:panel==="navigate"?22:13}));
+    avoid.push({u:-231,v:-223,r:12},{u:-197,v:218,r:41});
+    if(layer===current){
+      const [u,v]=project(frame,x,z);
+      avoid.push({u,v,r:13});
     }
+    const drawn=legend(c,catalog,layer,frame,{panel,pins:notes,selected:directory?.selected??tracking?.id,avoid});
+    return (e:MouseEvent)=>{
+      const rect=canvas.getBoundingClientRect();
+      const u=((e.clientX-rect.x)/rect.width-.5)*510;
+      const v=((e.clientY-rect.y)/rect.height-.5)*510;
+      const dist=(p:{u:number;v:number})=>Math.hypot((p.u-u)*rect.width/510,(p.v-v)*rect.height/510);
+      const closest=drawn.filter(p=>dist(p)<=20).sort((a,b)=>dist(a)-dist(b))[0];
+      const [a,b]=unproject(frame,u,v);
+      return {a,b,item:closest?.item};
+    };
+  };
+  if(directory){
+    const pick=paintLegend("index");
+    player();
+    label("N",ox,oz,-231,-218);
+    canvas.onclick=e=>{
+      const {a,b,item}=pick(e);
+      directory.tap(a,b,item);
+    };
+    return;
   }
   if(guide){
     canvas.dataset.navigation="true";
@@ -504,9 +610,10 @@ function drawAtlas(
       c.textAlign="center";c.textBaseline="middle";c.font="700 24px sans-serif";c.fillStyle="#1a2e42";
       c.fillText(goal.code,dx,dy+.4);
     }
+    const pick=paintLegend("navigate");
     if(layer==="L-2") label("↑",wayNodes["ramp-lo"].x,wayNodes["ramp-lo"].z,-12,2);
     if(layer==="L-1") label("↓",wayNodes["ramp-hi"].x,wayNodes["ramp-hi"].z,-12,2);
-    if(current===layer) dot(x,z,7,"#ff826e");
+    player();
     label("N",ox,oz,-231,-218);
     canvas.onclick=(e)=>{
       const rect=canvas.getBoundingClientRect();
@@ -514,7 +621,11 @@ function drawAtlas(
         (p.a+255)*rect.width/510-(e.clientX-rect.left),
         (p.b+255)*rect.height/510-(e.clientY-rect.top));
       const near=hit.filter(p=>dist(p)<=23).sort((a,b)=>dist(a)-dist(b));
-      if(!near.length)return;
+      if(!near.length){
+        const item=pick(e).item;
+        if(item)guide.inspect?.(item.id);
+        return;
+      }
       if(near.length>1&&dist(near[0])>9&&dist(near[1])-dist(near[0])<7)
         guide.ambiguous(near.filter(q=>dist(q)-dist(near[0])<7).map(q=>q.id));
       else guide.choose(near[0].id);
@@ -528,8 +639,7 @@ function drawAtlas(
   c.strokeStyle = layer === "L0" ? "#764144b0" : "#ffda8e";
   c.beginPath();
   for (const s of here) {
-    if(frame) c.lineTo(...project(frame,s.x,s.z));
-    else c.lineTo(s.x,s.z);
+    c.lineTo(...project(frame,s.x,s.z));
   }
   c.stroke();
   c.restore();
@@ -544,33 +654,14 @@ function drawAtlas(
       route.seen(s) ? "#74ffec" : "#ff9976",
       s === route.sites.at(-1) ? "toCourt" : undefined,
     );
-  sites.forEach(([name, a, b], i) => {
-    if (siteLayers[i] !== layer) return;
-    dot(a, b, 8, open.includes(i) ? "#79f6fc" : "white", "site-" + i);
-    const [dx, dy] = [
-      [-56, 42],
-      [-53, -26],
-      [0, -18],
-      [-51, -12],
-      [0, 24],
-      [67, 10],
-      [37, 26],
-    ][i];
-    label(name, a, b, dx, dy);
-  });
   const dive=diveSites.filter(a=>a.layer===layer);
   if(dive.length){
     c.save();c.strokeStyle="#a3fbf4";c.lineWidth=2.2;c.setLineDash([3,2]);c.beginPath();
     for(const s of dive)c.lineTo((s.at[0]-ox)*zoom,(s.at[2]-oz)*zoom);
     c.stroke();c.restore();
-    if(layer==="L0")label("潜水 · 镜潮岩廊",20,32,84,-4);
-    if(layer==="L-2")label("蓝萤庭", -64,-178,-12,-22);
+
   }
   for (const m of active(layer, world)) {
-    if(m.id.startsWith(sitePrefix)){
-      dot(m.at.x,m.at.z,4.6,lit(world,m)?"#8affee":"#94cbfb",m.id);
-      continue;
-    }
     const stop = stationById(m.id);
     if (stop) {
       // Close transfer stops require independent, fingertip-sized hit targets.
@@ -600,7 +691,7 @@ function drawAtlas(
         stop.x + dx / zoom,
         stop.z + dy / zoom,
         12,
-        lit(world, m) ? "#7cffde" : "#ffcf88",
+        world.save.visits.includes(m.id) ? "#7cffde" : "#ffcf88",
         m.id,
       );
       c.textAlign = "center";
@@ -611,60 +702,25 @@ function drawAtlas(
       c.restore();
       continue;
     }
-    dot(m.at.x, m.at.z, 7, lit(world, m) ? "#56ffe6" : "#dac6f4", m.id);
-    const right =
-      m.at.x > 140 || deep || m.at.x === -144 || (m.at.x > 65 && m.at.x < 120);
-    if (m.id.endsWith(".fern-mouth")) label(m.title, m.at.x, m.at.z, 54, 4);
-    else if (m.id.endsWith(".pine") || m.id.endsWith(".adit"))
-      label(m.title, m.at.x, m.at.z, -57, 6);
-    else if (m.id.endsWith(".hearth")) label(m.title, m.at.x, m.at.z, 47, 25);
-    else if (m.id.endsWith(".meadow-way"))
-      label(m.title, m.at.x, m.at.z, -67, 6);
-    else if (m.id.endsWith(".dew.entry"))
-      label(m.title, m.at.x, m.at.z, -45, 24);
-    else if (deep && m.id.includes(".network."))
-      label(m.title, m.at.x, m.at.z, 55, m.id.endsWith(".fork") ? 22 : -13);
-    else if (m.id.endsWith(".zenith")) label(m.title, m.at.x, m.at.z, 38, 26);
-    else if (m.id.endsWith(".pier")) label(m.title, m.at.x, m.at.z, -56, 8);
-    else
-      label(
-        m.title,
-        m.at.x,
-        m.at.z,
-        deep ? -65 : right ? 53 : -50,
-        deep ? 6 : m.at.z > 95 ? 24 : 6,
-      );
   }
-  if (layer === "L+2") {
-    label("天弦星庭", 130, -233, -52, 5);
-    label("云舟", 149, -208, -44, 37);
-    label("流芳花园", 145, -132, -57, 45);
-    label("观澜天台", 196, -132, 2, 54);
-  }
-  if (layer === "L+1") label("渡风台", -72, -86);
-  if (layer === "L-1") {
-    label("南 · 银月林", mineX, -40, -80, 4);
-    if (cells.size) label("蕨林东口", -113, -50, 64, 3);
-    label("沉钟遗迹", mineX, -101, -78, 5);
-    label("北 · 夜镜地湖", mineX, -123, -76, 4);
-  }
-  if (layer === "L-2") {
-    label("水下石幕", mineX, -168, -80, 4);
-    if (cells.size) label("暗河石门", -84, -178, 57, 4);
-    label("南 · 回矿道", mineX, -129, -77, 5);
-  }
-  if (current === layer) dot(x, z, 5, "#ff623f");
+  const pick=paintLegend("travel");
+  player("#ff623f");
   label("N", ox, oz, -231, -218);
   canvas.onclick = (e) => {
     const b = canvas.getBoundingClientRect(),
       a = ((e.clientX - b.x) * 510) / b.width - 255,
       v = ((e.clientY - b.y) * 510) / b.height - 255;
     const dist = (t: (typeof hit)[number]) => Math.hypot(t.a - a, t.b - v);
-    const nearest = hit.sort((q, t) => dist(q) - dist(t))[0];
-    if (nearest && dist(nearest) < 21) {
-      const e=document.getElementById(nearest.id);
-      e?.scrollIntoView({block:"nearest"});
-      if(e instanceof HTMLButtonElement&&!e.disabled) e.focus({preventScroll:true});
+    const nearest = hit.sort((q,t)=>dist(q)-dist(t))[0];
+    const key=nearest && dist(nearest)*b.width/510<20 ? nearest.id : undefined;
+    const item=key?catalog.items.find(q=>q.travel?.buttonId===key):pick(e).item;
+    if(item && item.kind!=="pin")inspectTravel(world,open,layer,item);
+    else if(key==="toCourt"){
+      const button=document.getElementById(key);
+      if(button instanceof HTMLButtonElement&&el("destinations").contains(button)&&!button.disabled){
+        button.scrollIntoView({block:"nearest"});
+        button.focus({preventScroll:true});
+      }
     }
   };
   return canvas;
