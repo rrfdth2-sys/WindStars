@@ -12,7 +12,7 @@ const output = (file, data) => writeFileSync(file, fmt(data), { flag: "wx" });
 const help = `npm run forge -- <command>
   inspect                           current immutable base survey
   cave                                     show reusable cave presets\n  cave base-project.json study.json output.json  append isolated cave overlay\n  water [water-plan.json|project.json]   S4 survey; editor preview only
-  rail [line.json]                        isolated rail geometry survey; NOT runtime acceptance
+  rail [line.json|network-batch.json]     isolated line/network geometry; NOT runtime acceptance
   assets [query.json]               Chinese / structured asset filter
   select query.json                 deterministic approved selection
   new area.json output.json         create region from {id,title,bounds,start}
@@ -66,8 +66,15 @@ export async function run([command, ...args]) {
   }
   if (command === "rail") {
     if (args.length > 1) throw Error("rail only accepts a line recipe");
-    const { compileRailLine, railLineReceipt } = await loadForge("/src/cartography/rail-line.ts");
-    print(railLineReceipt(compileRailLine(read(args[0] ?? "studio/examples/m01-gameplay-line.json"))));
+    const spec=read(args[0] ?? "studio/examples/m01-gameplay-line.json");
+    if(spec.schema==="windstars.rail.network-workshop.v1"){
+      const {compileNetworkRecipe,networkRecipeReceipt}=await loadForge("/src/cartography/rail-network-recipe.ts");
+      const receipt=networkRecipeReceipt(compileNetworkRecipe(spec));
+      print({...receipt,fingerprint:digest(receipt)});
+    }else{
+      const { compileRailLine, railLineReceipt } = await loadForge("/src/cartography/rail-line.ts");
+      print(railLineReceipt(compileRailLine(spec)));
+    }
     return;
   }
   const forge = await loadForge();

@@ -34,11 +34,11 @@ async function launch(){
   const [heroFile]=await Promise.all([new Resources().gltf.loadAsync("./liora.glb"),initPhysics()]);
   const hero=new Character(scene,heroFile,sun);
   const layoutKey="m01.qa7.preview-layout"; // independent preview only, never touches a game save
-  const terminalPreview=sessionStorage.getItem(layoutKey)!=="junction";
-  const switchPreview=()=>{sessionStorage.setItem(layoutKey,terminalPreview?"junction":"terminal");location.reload();};
+  const layout=sessionStorage.getItem(layoutKey)??"network";
+  const switchPreview=()=>{sessionStorage.setItem(layoutKey,layout==="network"?"junction":layout==="junction"?"terminal":"network");location.reload();};
   const rail=await prepare({scene,renderer,camera,hero},
-    {version:"QA 7",freeDrive:true,threeD:true,freeCamera:true,analogWalk:true,terminalPreview,
-      junctionSignal:!terminalPreview,restart:()=>location.reload(),switchPreview});
+    {version:"QA 7",freeDrive:true,threeD:true,freeCamera:true,analogWalk:true,terminalPreview:layout==="terminal",
+      networkPreview:layout==="network",junctionSignal:layout==="junction",restart:()=>location.reload(),switchPreview});
   let last=performance.now(),acc=0,first=true;
   function frame(now:number){
     try{

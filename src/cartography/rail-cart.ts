@@ -14,8 +14,8 @@ export type RailStop="RUN"|"BERTH"|"BRAKE"|"EMERGENCY"|"OBSTACLE"|"QUERY_FAULT"|
 const clamp=(x:number,lo:number,hi:number)=>Math.max(lo,Math.min(hi,x));
 const approach=(x:number,y:number,max:number)=>x+clamp(y-x,-max,max);
 export function createRailCart(line:RailLine,query:RailProbe,{explicitChoice=false,fixedLane=null,startM=line.homeM,
-  speedLimitMps=railCartPreset.maxForwardMps}:{
-  explicitChoice?:boolean;fixedLane?:RailBranch|null;startM?:number;speedLimitMps?:number;
+  speedLimitMps=railCartPreset.maxForwardMps,scopedStop}:{
+  explicitChoice?:boolean;fixedLane?:RailBranch|null;startM?:number;speedLimitMps?:number;scopedStop?:()=>number|null;
 }={}) {
   const cfg=railCartPreset;
   let branch:RailBranch=fixedLane??"main", arm:RailOrder="brake", direction:1|-1=1;
@@ -23,6 +23,7 @@ export function createRailCart(line:RailLine,query:RailProbe,{explicitChoice=fal
   let s=startM,prev=s,v=0,travelM=0,tick=0,brake=1,reason:RailStop="BRAKE",blockedBy:string|null=null;
   let denied="",safetyInterventions=0;
   const route=()=>line.routes[branch];
+  const berth=()=>{const n=scopedStop?.();return typeof n==="number"&&Number.isFinite(n)&&n>=startM&&n<=route().berthM?n:route().berthM;};
   const footprint=cfg.occupiedHalfM+1.2;
   const switchStopM=line.switchM-footprint-.65;
   if(explicitChoice&&switchStopM<line.homeM+1)throw Error("rail: no stopping berth before the turnout");
@@ -30,7 +31,7 @@ export function createRailCart(line:RailLine,query:RailProbe,{explicitChoice=fal
   let choice=!explicitChoice;
   const occupied=()=>!fixedLane&&Math.abs(s-line.switchM)<=footprint;
   const station=()=>Math.abs(s-line.homeM)<=cfg.stationToleranceM?"home":
-      Math.abs(s-route().berthM)<=cfg.stationToleranceM?branch:null;
+      Math.abs(s-berth())<=cfg.stationToleranceM?branch:null;
   const park=()=>v===0&&(arm==="brake"||arm==="emergency")&&station()!==null;
   function input(op:RailOrder) {
     denied="";
@@ -60,7 +61,7 @@ export function createRailCart(line:RailLine,query:RailProbe,{explicitChoice=fal
     if(reason==="QUERY_FAULT")return;
     const r=route(), sign=Math.sign(v)||direction;
     const waitingChoice=sign===1&&!choice;
-    const end=sign===1?(waitingChoice?switchStopM:r.berthM):line.homeM;
+    const end=sign===1?(waitingChoice?switchStopM:berth()):line.homeM;
     const distance=Math.max(0,(end-s)*sign);
     const max=direction===1?Math.min(cfg.maxForwardMps,speedLimitMps):cfg.maxReverseMps;
     // Include actuator ramp + conservative full braking, then a final
@@ -94,6 +95,9 @@ export function createRailCart(line:RailLine,query:RailProbe,{explicitChoice=fal
     // The playable direction selector is a bounded hill-hold. Never run
     // backwards in a selected forward gear or jump to a berth marker.
     if(next*direction<0&&v*direction>=0)next=0;
+    // A one-way game-grade service must never exceed the lower vehicle/lane
+    // cap, even between sampled authority ticks or on a descending grade.
+    if(fixedLane&&next>max)next=max;
     const delta=clamp(next*dt,-distance,distance);
     if(delta&&gap<=.024)next=0;
     else if(delta){
@@ -112,7 +116,7 @@ export function createRailCart(line:RailLine,query:RailProbe,{explicitChoice=fal
   return { input,step,
     view:()=>({s,prev,v,travelM,tick,branch,direction,arm,reason,blockedBy,denied,
       occupied:occupied(),parked:park(),station:station(),safetyInterventions,
-      edge:routedEdge(),limitM:route().berthM,choice,choiceStopM:switchStopM,
+      edge:routedEdge(),limitM:berth(),choice,choiceStopM:switchStopM,
       switchContext:explicitChoice&&(occupied()||(direction===1&&s>=choicePromptM&&s<=line.switchM-footprint))}),
     at(alpha:number,offset=0){return route().at(prev+(s-prev)*clamp(alpha,0,1)+offset);}
   };

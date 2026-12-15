@@ -22,11 +22,11 @@ export const wheelRadiusM=.16,railHeadTopM=.206,wheelCenterM=railHeadTopM+wheelR
 export const bogieOffsets=[-.78,.78] as const;
 export type CameraMesh={vertices:Float32Array;indices:Uint32Array};
 
-export function mountRailCut(line:RailLine,view:T.Group,withCollision=false):CameraMesh[]{
+export function mountRailCut(line:RailLine,view:T.Group,withCollision=false, extras:RailLine["routes"]["main"][]=[]):CameraMesh[]{
   const meshes:CameraMesh[]=[];
   const marks:RailVec[]=[];
   const unique=new Set<string>();
-  for(const route of Object.values(line.routes))for(const e of route.edges){
+  for(const route of [...Object.values(line.routes),...extras])for(const e of route.edges){
     if(unique.has(e.id))continue;
     unique.add(e.id);
     for(let s=0;s<e.lengthM;s+=1)marks.push(e.at(s).position);
@@ -39,7 +39,7 @@ export function mountRailCut(line:RailLine,view:T.Group,withCollision=false):Cam
     const ridge=Math.sin(.19*x+.11*z)*Math.cos(.15*z-.08*x);
     return base+edge*(.70+1.45*ridge+1.05*Math.sin(z*.11)*Math.sin(x*.12));
   };
-  const pos:number[]=[],colors:number[]=[],idx:number[]=[],nx=47,nz=36, color=new T.Color();
+  const pos:number[]=[],colors:number[]=[],idx:number[]=[],nx=Math.max(47, extras.length?Math.ceil((Math.max(...marks.map(x=>x[0]))+31)/2):47),nz=36, color=new T.Color();
   for(let ix=0;ix<=nx;ix++)for(let iz=0;iz<=nz;iz++){
     const x=-18+ix*2,z=-22+iz*2,y=yardY(x,z);
     pos.push(x,y,z);

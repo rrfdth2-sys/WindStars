@@ -2,7 +2,7 @@
 // Positions and arc length are metres; grade is rise / horizontal run.
 export type RailVec = readonly [number, number, number];
 export type RailBranch = "main" | "siding";
-export type RailEdge = { id: string; bankDeg?: number; points: readonly [RailVec, RailVec, RailVec, RailVec] };
+export type RailEdge = { id: string; bankDeg?: number; undulationM?:number; points: readonly [RailVec, RailVec, RailVec, RailVec] };
 export type RailSpec = {
   schema: "windstars.rail.gameplay.v1";
   id: string; gaugeM: number;
@@ -22,10 +22,12 @@ const dot = (a: RailVec,b: RailVec) => a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
 const sum = (a: RailVec,b: RailVec,f:number): RailVec => [
   a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f,a[2]+(b[2]-a[2])*f
 ];
-const mix=(a:RailVec,b:RailVec,c:RailVec,d:RailVec,t:number) => {
+const mix=(a:RailVec,b:RailVec,c:RailVec,d:RailVec,t:number,hump=0) => {
   const p=sum(a,b,t),q=sum(b,c,t),r=sum(c,d,t);
   const u=sum(p,q,t),v=sum(q,r,t);
-  return {position:sum(u,v,t),tangent:unit(minus(v,u))};
+  const position=sum(u,v,t),tan=minus(v,u);
+  return {position:[position[0],position[1]+hump*Math.sin(Math.PI*t)**2,position[2]] as RailVec,
+    tangent:unit([tan[0],tan[1]+hump*Math.PI*Math.sin(2*Math.PI*t)/3,tan[2]])};
 };
 const N=192;
 const radians=Math.PI/180;
@@ -34,15 +36,16 @@ function check(condition:unknown,msg:string): asserts condition {
 }
 function validScalar(x:number,min:number,max:number) {return Number.isFinite(x)&&x>=min&&x<=max;}
 const idPattern=/^[a-z][a-z0-9.-]{0,63}$/;
-function compileEdge(raw: RailEdge, maxGrade:number,minRadiusM:number) {
+function compileEdge(raw: RailEdge, maxGrade:number,minRadiusM:number,maxBankDeg=9.8) {
   check(typeof raw?.id==="string"&&idPattern.test(raw.id),"edge ID");
   check(Array.isArray(raw.points)&&raw.points.length===4&&raw.points.every(p=>
     Array.isArray(p)&&p.length===3&&p.every(n=>typeof n==="number"&&validScalar(n,-10000,10000))),
   "non-finite or incomplete edge geometry: "+raw.id);
-  check(raw.bankDeg===undefined||(typeof raw.bankDeg==="number"&&validScalar(raw.bankDeg,-9.8,9.8)), "bank angle out of preview bounds: "+raw.id);
-  const bankDeg=raw.bankDeg??0;
+  check(raw.bankDeg===undefined||(typeof raw.bankDeg==="number"&&validScalar(raw.bankDeg,-maxBankDeg,maxBankDeg)), "bank angle out of preview bounds: "+raw.id);
+  const bankDeg=raw.bankDeg??0,undulation=raw.undulationM??0;
+  check(validScalar(undulation,0,maxBankDeg>9.8?.48:0),"rail vertical profile out of bounds: "+raw.id);
   const edge=raw.points.map(p=>[...p] as RailVec) as [RailVec,RailVec,RailVec,RailVec];
-  const sample=(x:number)=>mix(...edge,x);
+  const sample=(x:number)=>mix(...edge,x,undulation);
   const lengths=new Float64Array(N+1);
   let last=sample(0), grade=0, radius=Infinity;
   for(let i=0;i<=N;i++){
@@ -117,13 +120,13 @@ export function railLineReceipt(line:RailLine) {
 
 /** Shared independent itinerary for a declared fixed lane. Uses exactly the
  * same edge validation, arc length sampling and stable port conditions. */
-export function compileFixedRailLane(branch:RailBranch,raw:readonly RailEdge[],maxGrade:number,minRadiusM:number,berthInsetM:number){
+export function compileFixedRailLane(branch:RailBranch,raw:readonly RailEdge[],maxGrade:number,minRadiusM:number,berthInsetM:number,maxBankDeg=9.8){
   check(raw.length>0,"fixed lane has no edges");
   const seen=new Set<string>();
   let lengthM=0;
   const compiled=raw.map(c=>{
     check(!seen.has(c.id),"duplicate edge ID");seen.add(c.id);
-    return compileEdge(c,maxGrade,minRadiusM);
+    return compileEdge(c,maxGrade,minRadiusM,maxBankDeg);
   });
   const edges=compiled.map((e,i)=>{
     if(i){

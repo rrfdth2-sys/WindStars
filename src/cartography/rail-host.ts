@@ -13,6 +13,10 @@ import { bindRailStick } from "./rail-stick";
 import { mountJunctionIndication } from "./rail-signal";
 import {createTerminalRailCart,table,terminalLine} from "./rail-terminal";
 import {mountRailTerminal} from "./rail-terminal-view";
+import {ridgeNetwork} from "./rail-network-recipe";
+import {createRailNetworkCart,type Destination} from "./rail-network";
+import {mountNetworkDevices} from "./rail-network-view";
+import {makeNetworkMap} from "./rail-network-map";
 import { createRailCart, railCartPreset, type RailOrder } from "./rail-cart";
 import { compileRailLine, railLineReceipt, type RailBranch, type RailLine, type RailSpec, type RailVec } from "./rail-line";
 import type { Character } from "../character";
@@ -42,8 +46,11 @@ function cover(hero:Character) {
   };
 }
 
-export async function prepare({scene,renderer,camera,hero}:Host, qa?: {version:string;restart:()=>void;freeDrive?:boolean;threeD?:boolean;freeCamera?:boolean;analogWalk?:boolean;junctionSignal?:boolean;terminalPreview?:boolean;switchPreview?:()=>void}) {
-  const terminalMode=qa?.terminalPreview===true,line=terminalMode?terminalLine:qa6Line,meta=railLineReceipt(line);
+export async function prepare({scene,renderer,camera,hero}:Host, qa?: {version:string;restart:()=>void;freeDrive?:boolean;threeD?:boolean;freeCamera?:boolean;analogWalk?:boolean;junctionSignal?:boolean;terminalPreview?:boolean;networkPreview?:boolean;switchPreview?:()=>void}) {
+  const networkMode=qa?.networkPreview===true,terminalMode=qa?.terminalPreview===true,
+    directed=terminalMode||networkMode,line=networkMode?ridgeNetwork.representative:terminalMode?terminalLine:qa6Line,meta=railLineReceipt(line);
+  const railExtras=networkMode?Object.values(ridgeNetwork.paths):[];
+  const omitRail=(id:string)=>networkMode?ridgeNetwork.hidden.has(id):terminalMode&&table.portIDs.includes(id);
   const simple=qa?.freeDrive===true, dimensional=qa?.threeD===true, freer=qa?.freeCamera===true, analog=qa?.analogWalk===true, signalPreview=qa?.junctionSignal===true;
   if(freer)hero.root.traverse(o=>{if(o instanceof T.Mesh||o instanceof T.Line||o instanceof T.Sprite)o.layers.set(1);});
   const pose=(sample:FrameSample)=>railFrame(dimensional?sample:{...sample,bankRad:0});
@@ -70,7 +77,7 @@ export async function prepare({scene,renderer,camera,hero}:Host, qa?: {version:s
     queue(color,[len+.006,h,w],a.clone().lerp(b,.5),q);
   }
   if(dimensional){
-    for(const [i,part] of mountRailCut(line,root,freer).entries()){
+    for(const [i,part] of mountRailCut(line,root,freer,railExtras).entries()){
       const collider=world.createCollider(R.ColliderDesc.trimesh(part.vertices,part.indices,R.TriMeshFlags.FIX_INTERNAL_EDGES));
       viewSolids.add(collider);
       if(i===0)footGround.add(collider); // only the gravel terrain, not arbitrary rocks
@@ -88,9 +95,9 @@ export async function prepare({scene,renderer,camera,hero}:Host, qa?: {version:s
   // Both paths use the same analytic edge placements and rail offsets.
   const dimAfter=(frame:ReturnType<typeof pose>)=>dimensional?frame.u:up;
   const painted=new Set<string>();
-  for(const route of Object.values(line.routes)){
+  for(const route of [...Object.values(line.routes),...railExtras]){
     for(const edge of route.edges){
-      if(painted.has(edge.id)||terminalMode&&table.portIDs.includes(edge.id))continue;painted.add(edge.id);
+      if(painted.has(edge.id)||omitRail(edge.id))continue;painted.add(edge.id);
       const segs=Math.ceil(edge.lengthM/(dimensional?.37:.49));
       for(let j=0;j<segs;j++){
         const a=pose(edge.at(j*edge.lengthM/segs)),b=pose(edge.at((j+1)*edge.lengthM/segs));
@@ -136,7 +143,7 @@ export async function prepare({scene,renderer,camera,hero}:Host, qa?: {version:s
   const solid=new Map<number,string>();
   const dockByKey=new Map<string,{point:InstanceType<typeof V>;f:InstanceType<typeof V>;yaw:number;collider:R.Collider}>();
   for(const station of ["home","main","siding"] as const){
-    if(terminalMode&&station==="main")continue;
+    if(directed&&station==="main")continue;
     const r=station==="home"?line.routes.main:line.routes[station];
     const s=station==="home"?line.homeM:r.berthM;
     const {p,f,right,q}=pose(r.at(s));
@@ -167,9 +174,15 @@ export async function prepare({scene,renderer,camera,hero}:Host, qa?: {version:s
   const lever=box(signal,palette.copper,[.063,.61,.063],new V(.19,.64,.20));
   const junctionSignal=signalPreview?mountJunctionIndication(line,root,(p,size,yaw)=>
     viewSolids.add(physics.box(p.x,p.y,p.z,...size,yaw))):null;
-  if(junctionSignal||terminalMode)signal.visible=false;
+  if(junctionSignal||directed)signal.visible=false;
   const terminalView=terminalMode?mountRailTerminal(root,(p,r,h)=>
     viewSolids.add(physics.disc(p.x,p.y,p.z,r,h*.5))):null;
+  const networkView=networkMode?mountNetworkDevices(ridgeNetwork,root,(p,r,h)=>
+    viewSolids.add(physics.disc(p.x,p.y,p.z,r,h*.5)),(p,size,yaw,hard)=>{
+      const c=physics.box(p.x,p.y,p.z,...size,yaw);viewSolids.add(c);
+      if(hard)solid.set(c.handle,"network.visible.mechanical.gate."+c.handle);
+      return c;
+    }):null;
   for(const [color,rows] of instances){
     const n=new T.InstancedMesh(boxGeom,mat(color),rows.length),mx=new T.Matrix4();
     for(const [i,m] of rows.entries())n.setMatrixAt(i,mx.compose(m.p,m.q,new V(...m.size)));
@@ -272,12 +285,12 @@ export async function prepare({scene,renderer,camera,hero}:Host, qa?: {version:s
     }
   }
   // Padded C4 envelope (2.40 m hull plus seated player's original sweep).
-  const shape=new R.Cuboid(1.70,1.12,1.145), probeCentre=new V(0,1.34,0);
+  const shape=new R.Cuboid(1.70,networkMode?1.025:1.12,1.145), probeCentre=new V(0,networkMode?1.23:1.34,0);
   const filters=(c:R.Collider)=>solid.has(c.handle)&&c.isEnabled()&&!c.isSensor();
   const walkway=simple?createServiceWalkway(line,root,world,(c,size,p)=>{
     box(root,c,[...size],p);
     if(freer)viewSolids.add(physics.box(p.x,p.y,p.z,...size));
-  },filters,freer,analog,id=>terminalMode&&table.portIDs.includes(id)):null;
+  },filters,freer,analog,omitRail,railExtras):null;
   if(analog){
     // Wider boarding apron at the starter track. Same visible surface and
     // collider, joined to the walk strip, not a virtual movement plane.
@@ -311,9 +324,9 @@ export async function prepare({scene,renderer,camera,hero}:Host, qa?: {version:s
     }
     world.updateSceneQueries();
   }
-  function trackProbe(from:number,to:number,branch:RailBranch){
+  function trackProbe(from:number,to:number,branch:RailBranch,run=line.routes[branch]){
     if(!solid.size)return {freeM:Math.abs(to-from),blockerId:null};
-    const r=line.routes[branch],d=Math.abs(to-from), n=Math.max(1,Math.ceil(d/.25));
+    const r=run,d=Math.abs(to-from), n=Math.max(1,Math.ceil(d/.25));
     let a=pose(r.at(from));
     const centred=(p:ReturnType<typeof pose>)=>probeCentre.clone().applyQuaternion(p.q).add(p.p);
     for(let i=1;i<=n;i++){
@@ -331,7 +344,8 @@ export async function prepare({scene,renderer,camera,hero}:Host, qa?: {version:s
     return {freeM:d,blockerId:null};
   }
   const terminal=terminalMode?createTerminalRailCart(trackProbe):null;
-  const vehicle=terminal??createRailCart(line,trackProbe,{explicitChoice:simple});
+  const network=networkMode?createRailNetworkCart((a,b,run)=>trackProbe(a,b,run.branch,run)):null;
+  const vehicle=network??terminal??createRailCart(line,trackProbe,{explicitChoice:simple});
 
   let mounted=false,station="home",offset=-1.33,walkVelocity=0,why="",boardCount=0,exitCount=0;
   let held="", t=0,lastV=0,brakeNudge=0,cameraBank=0;
@@ -378,8 +392,10 @@ export async function prepare({scene,renderer,camera,hero}:Host, qa?: {version:s
   const boardingSpot=(state:ReturnType<typeof vehicle.view>)=>{
     if(!walkway||state.v!==0)return null;
     const opposite=walkSide===1?-1:1;
-    const candidates=[walkway.landing(state.branch,state.s,walkSide),
-      ...(analog?[walkway.landing(state.branch,state.s,opposite)]:[])];
+    const reference=network?vehicle.at(1):undefined;
+    if(network?.onDeck())return null;
+    const candidates=[walkway.landing(state.branch,state.s,walkSide,reference),
+      ...(analog?[walkway.landing(state.branch,state.s,opposite,reference)]:[])];
     const p=walkPoint();
     return candidates.find((s):s is Landing=>!!s&&
       p.distanceTo(s.at)<=(analog?.66:.57)&&walkway.clearPath(s))??null;
@@ -388,6 +404,15 @@ export async function prepare({scene,renderer,camera,hero}:Host, qa?: {version:s
     const before=vehicle.view();
     why="";
     if(transfer)return;
+    if(network&&op.startsWith("net:")){
+      network.cancel();intent.clear();driver.park();network.operate(op.slice(4),mounted);return;
+    }
+    if(network&&op.startsWith("dest:")){
+      intent.clear();
+      if(op==="dest:cancel"){network.cancel();driver.park();}
+      else network.destination(op.slice(5) as Destination,mounted);
+      return;
+    }
     if(op==="turntable"&&terminal){
       if(!mounted){why="先上车，再驶入转盘";return;}
       if(!terminal.rotate()){why="矿车先停稳在转盘中心";return;}
@@ -403,7 +428,8 @@ export async function prepare({scene,renderer,camera,hero}:Host, qa?: {version:s
     }
     if(walkway&&op==="exit"){
       if(!mounted||exitPending)return;
-      if(terminal?.onDeck()){why="转盘上不能下车，驶离后再找步道";return;}
+      network?.cancel();
+      if(terminal?.onDeck()||network?.onDeck()){why="机械平台上不能下车，驶离后再找步道";return;}
       intent.clear();driver.park();exitPending=true;exitDwell=0;return;
     }
     if(op==="board"){
@@ -425,11 +451,11 @@ export async function prepare({scene,renderer,camera,hero}:Host, qa?: {version:s
     if(eventLog.length>128)eventLog.shift();
   }
   const labels:Record<string,string>=simple?
-    {...(analog?{}:{left:"◀左",right:"右▶"}),board:"上车",forward:"前进",backward:terminalMode?"制动":"后退",exit:"下车",
-      ...(terminalMode?{turntable:"转盘调头"}:{main:"主线",siding:"支线"})}:{left:"◀左",right:"右▶",board:"上车",power:"牵引",coast:"滑行",brake:"制动",
+    {...(analog?{}:{left:"◀左",right:"右▶"}),board:"上车",forward:"前进",backward:directed?"制动":"后退",exit:"下车",
+      ...(networkMode?{}:terminalMode?{turntable:"转盘调头"}:{main:"主线",siding:"支线"})}:{left:"◀左",right:"右▶",board:"上车",power:"牵引",coast:"滑行",brake:"制动",
     reverse:"换向",switch:"道岔",exit:"下车",emergency:"急停"};
   const ui=document.createElement("section");ui.id="rail-game";
-  ui.innerHTML='<style>body #hud,html body:not(.hidden) #touch,body #touch,body #camera,body #toast{display:none!important}#world{pointer-events:none}#rail-game{position:fixed;inset:0;z-index:10;display:flex;flex-flow:column;justify-content:space-between;padding:10px;pointer-events:none;color:#fff6e0;font:650 clamp(12px,1.7vw,17px)/1.4 system-ui}#rail-game header,#rail-game footer{display:flex;gap:6px;justify-content:space-between;align-items:flex-start}#rail-game footer{justify-content:center;flex-wrap:wrap}#rail-game button,#rail-game output{pointer-events:auto;touch-action:none;background:#143047ee;border:1px solid #afc3b4;border-radius:11px;color:inherit;min-height:44px;min-width:47px;padding:7px 9px;font:inherit;user-select:none}#rail-game button{white-space:nowrap;width:auto;height:auto;line-height:1.16}#rail-game .rail-choice{display:flex;gap:6px;margin-right:auto;pointer-events:auto}#rail-game .rail-choice[hidden]{display:none}#rail-game [aria-disabled="true"]{border-color:#f7bd55}#rail-game [data-rail=forward],#rail-game [data-rail=backward]{min-width:82px;min-height:49px}#rail-game .view-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}#rail-game .view-actions button[hidden]{display:none}#rail-game output{white-space:pre-line;max-width:70vw}#rail-game button[hidden]{display:none}#rail-game button[data-on="true"]{background:#215944}#rail-game .rail-stick{position:absolute;bottom:max(15px,env(safe-area-inset-bottom));left:max(20px,env(safe-area-inset-left));width:clamp(82px,12vw,110px);aspect-ratio:1;border:1px solid #e4f2ecdc;border-radius:50%;background:#182e3b85;display:grid;place-items:center;pointer-events:auto;touch-action:none;user-select:none}#rail-game .rail-stick[hidden]{display:none}#rail-game .rail-stick i{display:block;width:40%;aspect-ratio:1;background:#e7f6f4af;box-shadow:0 0 6px #1118;border-radius:50%;pointer-events:none}#rail-game.analog footer{justify-content:flex-end;align-self:flex-end;margin:0 6px max(5px,env(safe-area-inset-bottom)) 0}#rail-game.analog[data-rail-seated=true] footer{align-self:center;justify-content:center;margin:0 0 max(6px,env(safe-area-inset-bottom)) 0}#rail-game .terminal-action{position:absolute;bottom:calc(72px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);pointer-events:none}#rail-game button[data-rail="emergency"]{background:#8f3b39}@media(max-width:520px){#rail-game footer{max-width:410px;margin:0 auto}#rail-game button{padding:5px 7px}}</style><header><output></output><div class="rail-choice" hidden></div><div class="view-actions"><button data-rail="view" hidden>第一人称</button><button data-rail="view-reset" hidden title="重置视角" aria-label="重置视角">↺</button><button data-rail="other-sample" hidden>岔口线</button><button data-rail="leave">退出试验</button></div></header><div class="terminal-action"></div><footer></footer>';
+  ui.innerHTML='<style>body #hud,html body:not(.hidden) #touch,body #touch,body #camera,body #toast{display:none!important}#world{pointer-events:none}#rail-game{position:fixed;inset:0;z-index:10;display:flex;flex-flow:column;justify-content:space-between;padding:10px;pointer-events:none;color:#fff6e0;font:650 clamp(12px,1.7vw,17px)/1.4 system-ui}#rail-game header,#rail-game footer{display:flex;gap:6px;justify-content:space-between;align-items:flex-start}#rail-game footer{justify-content:center;flex-wrap:wrap}#rail-game button,#rail-game output{pointer-events:auto;touch-action:none;background:#143047ee;border:1px solid #afc3b4;border-radius:11px;color:inherit;min-height:44px;min-width:47px;padding:7px 9px;font:inherit;user-select:none}#rail-game button{white-space:nowrap;width:auto;height:auto;line-height:1.16}#rail-game .rail-choice{display:flex;gap:6px;margin-right:auto;pointer-events:auto}#rail-game .rail-choice[hidden]{display:none}#rail-game [aria-disabled="true"]{border-color:#f7bd55}#rail-game [data-rail=forward],#rail-game [data-rail=backward]{min-width:82px;min-height:49px}#rail-game .view-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}#rail-game .view-actions button[hidden]{display:none}#rail-game output{white-space:pre-line;max-width:70vw}#rail-game button[hidden]{display:none}#rail-game button[data-on="true"]{background:#215944}#rail-game .rail-stick{position:absolute;bottom:max(15px,env(safe-area-inset-bottom));left:max(20px,env(safe-area-inset-left));width:clamp(82px,12vw,110px);aspect-ratio:1;border:1px solid #e4f2ecdc;border-radius:50%;background:#182e3b85;display:grid;place-items:center;pointer-events:auto;touch-action:none;user-select:none}#rail-game .rail-stick[hidden]{display:none}#rail-game .rail-stick i{display:block;width:40%;aspect-ratio:1;background:#e7f6f4af;box-shadow:0 0 6px #1118;border-radius:50%;pointer-events:none}#rail-game.analog footer{justify-content:flex-end;align-self:flex-end;margin:0 6px max(5px,env(safe-area-inset-bottom)) 0}#rail-game.analog[data-rail-seated=true] footer{align-self:center;justify-content:center;margin:0 0 max(6px,env(safe-area-inset-bottom)) 0}#rail-game .terminal-action{position:absolute;bottom:calc(72px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);pointer-events:none;display:flex;gap:7px;white-space:nowrap}#rail-game .network-menu{position:absolute;right:max(12px,env(safe-area-inset-right));top:63px;display:grid;gap:6px;pointer-events:none}#rail-game .network-menu[hidden]{display:none}#rail-game .network-chart{position:absolute;top:62px;left:50%;transform:translateX(-50%);padding:5px;background:#102631e9;border:1px solid #879f91;max-width:70vw;width:435px;border-radius:10px;pointer-events:none}#rail-game .network-chart[hidden]{display:none}#rail-game .network-chart canvas{width:100%;height:auto;display:block}#rail-game .network-chart small{display:block;text-align:center;font-size:10px;color:#e5edec}#rail-game [data-rail=network-map]{position:absolute;top:102px;left:max(10px,env(safe-area-inset-left))}#rail-game button[data-rail="emergency"]{background:#8f3b39}@media(max-width:520px){#rail-game footer{max-width:410px;margin:0 auto}#rail-game button{padding:5px 7px}}</style><header><output></output><div class="rail-choice" hidden></div><div class="view-actions"><button data-rail="view" hidden>第一人称</button><button data-rail="view-reset" hidden title="重置视角" aria-label="重置视角">↺</button><button data-rail="network-auto" hidden>自动</button><button data-rail="other-sample" hidden>岔口线</button><button data-rail="leave">退出试验</button></div></header><div class="terminal-action"></div><div class="network-menu" hidden></div><button data-rail="network-map" hidden>线路图</button><footer></footer>';
   document.body.append(ui);
   const stickControl=analog?document.createElement("div"):null;
   const stick=stickControl?bindRailStick((()=>{
@@ -437,6 +463,12 @@ export async function prepare({scene,renderer,camera,hero}:Host, qa?: {version:s
     stickControl.setAttribute("aria-label","移动摇杆");stickControl.dataset.rail="joystick";
     stickControl.innerHTML="<i></i>";ui.append(stickControl);return stickControl;
   })()):null;
+  const networkBar=ui.querySelector<HTMLElement>(".terminal-action")!,menu=ui.querySelector<HTMLElement>(".network-menu")!;
+  let networkButtonSignature="";
+  const atlasDock=network?makeNetworkMap(ui):null;
+  const mapKey=ui.querySelector<HTMLButtonElement>('button[data-rail="network-map"]')!;
+  if(atlasDock)mapKey.hidden=false;
+  const autoMenu=ui.querySelector<HTMLButtonElement>('button[data-rail="network-auto"]')!;
   const output=ui.querySelector("output")!, choiceUI=ui.querySelector<HTMLDivElement>(".rail-choice")!,
     buttons=new Map<string,HTMLButtonElement>();
   function activate(button:HTMLButtonElement,action:()=>void){
@@ -464,6 +496,7 @@ export async function prepare({scene,renderer,camera,hero}:Host, qa?: {version:s
     button.onpointerdown=e=>{
       if(exitPending||transfer||isDriving!==mounted||e.button!==0||
         terminal&&["rotating","latching","fault"].includes(terminal.mechanism().stage))return;
+      if(network){network.cancel();why="";if(["rotaryBusy","liftBusy","fault"].includes(network.state().phase))return;}
       e.preventDefault();button.setPointerCapture(e.pointerId);
       why="";intent.press(token(e.pointerId),sign);
     };
@@ -490,8 +523,16 @@ export async function prepare({scene,renderer,camera,hero}:Host, qa?: {version:s
   if(qa)leave.textContent="回到起点";
   activate(leave,qa?.restart??(()=>location.replace("/")));
   const otherSample=ui.querySelector<HTMLButtonElement>('button[data-rail="other-sample"]')!;
-  if(qa?.switchPreview){otherSample.hidden=false;otherSample.textContent=terminalMode?"岔口线":"折返线";
+  if(qa?.switchPreview){otherSample.hidden=false;otherSample.textContent=networkMode?"岔口线":terminalMode?"环线":"折返线";
     activate(otherSample,qa.switchPreview);
+  }
+  if(network){
+    activate(mapKey,()=>atlasDock?.toggle());
+    activate(autoMenu,()=>{menu.hidden=!menu.hidden;});
+    for(const [id,label] of [["arrival","归谷站"],["ridge","观景高台"],["junction","岔口驿站"],["cancel","退出自动"]]){
+      const b=document.createElement("button");b.textContent=label;b.dataset.rail="auto-"+id;
+      activate(b,()=>{menu.hidden=true;order("dest:"+id);});menu.append(b);
+    }
   }
   const viewToggle=ui.querySelector<HTMLButtonElement>('button[data-rail="view"]')!;
   const viewReset=ui.querySelector<HTMLButtonElement>('button[data-rail="view-reset"]')!;
@@ -513,13 +554,16 @@ export async function prepare({scene,renderer,camera,hero}:Host, qa?: {version:s
     if(!key)return;
     e.preventDefault();e.stopImmediatePropagation();
     if(simple&&["left","right","forward","backward"].includes(key)){
-      if(!e.repeat&&!exitPending&&!transfer&&(["forward","backward"].includes(key)===mounted))
-        intent.press("k:"+e.code,key==="left"||key==="backward"?-1:1);
+      if(!e.repeat&&!exitPending&&!transfer&&(["forward","backward"].includes(key)===mounted)){
+        network?.cancel();
+        if(!network||!["rotaryBusy","liftBusy","fault"].includes(network.state().phase))
+          intent.press("k:"+e.code,key==="left"||key==="backward"?-1:1);
+      }
     }else if(key==="left"||key==="right")held=key;
     else if(!e.repeat)order(key);
   },true);
   addEventListener("keyup",e=>{walkKeys.delete(e.code);if(simple)intent.release("k:"+e.code);else if(keymap[e.code]===held)held="";},true);
-  const focusLoss=()=>{held="";walkKeys.clear();stick?.clear();orbit?.stopDrag();if(simple){intent.clear();driver.park();}else if(mounted)order("brake");};
+  const focusLoss=()=>{held="";network?.cancel();walkKeys.clear();stick?.clear();orbit?.stopDrag();if(simple){intent.clear();driver.park();}else if(mounted)order("brake");};
   addEventListener("blur",focusLoss);document.addEventListener("visibilitychange",()=>{if(document.hidden)focusLoss();});
   if(walkway){
     world.updateSceneQueries();
@@ -598,20 +642,21 @@ export async function prepare({scene,renderer,camera,hero}:Host, qa?: {version:s
     if(simple){
       const state=vehicle.view();
       const switching=junctionSignal?.indicator.step(state.choice?state.branch:null,step);
-      const deck=terminal?.mechanism();
+      const deck=terminal?.mechanism(),autoDrive=network?.updateAuto(mounted);
       if(deck&&!deck.locked)intent.clear();
-      if(transfer||exitPending||switching||deck&&!deck.locked||terminal&&intent.sign()===-1)vehicle.input("brake");
-      else driver.apply(mounted?intent.sign():0,step);
+      if(transfer||exitPending||switching||deck&&!deck.locked||directed&&intent.sign()===-1||autoDrive==="hold")vehicle.input("brake");
+      else driver.apply(mounted?(autoDrive==="drive"?1:intent.sign()):0,step);
     }
-    vehicle.step(step);
-    if(exitPending&&terminal?.onDeck()){
+    if(network)network.step(step,mounted);else vehicle.step(step);
+    if(exitPending&&(terminal?.onDeck()||network?.onDeck())){
       exitPending=false;exitDwell=0;why="转盘上不能下车，驶离后再找步道";
     }
     if(exitPending&&walkway){
       const v=vehicle.view();
       exitDwell=v.v===0?exitDwell+step:0;
       if(exitDwell>=.15){
-        const options=[walkway.landing(v.branch,v.s,walkSide),walkway.landing(v.branch,v.s,walkSide===1?-1:1)];
+        const reference=network?vehicle.at(1):undefined;
+        const options=[walkway.landing(v.branch,v.s,walkSide,reference),walkway.landing(v.branch,v.s,walkSide===1?-1:1,reference)];
         const spot=options.find((p):p is Landing=>p!==null&&walkway.clearPath(p));
         if(spot)moveRider(spot,false);
         else why="两侧没有安全落脚点，已停稳";
@@ -627,7 +672,20 @@ export async function prepare({scene,renderer,camera,hero}:Host, qa?: {version:s
   },draw(dt:number,alpha:number){
     t+=dt;
     const state=vehicle.view(), p=pose(vehicle.at(alpha));
-    const turntable=terminal?.mechanism();
+    const turntable=terminal?.mechanism(),net=network?.state(alpha);
+    if(net&&networkView){
+      const device=networkView.draw(net);
+      const c=renderer.domElement.dataset;
+      c.networkPhase=net.phase;c.networkLeg=net.id;c.networkTarget=net.target??"";c.networkArrived=net.arrived??"";
+      c.networkPlan=net.plan.join(",");c.networkBed=(device.yaw*180/Math.PI).toFixed(5);
+      c.networkBedPort=net.hub.aligned;c.networkBedLock=String(net.hub.locked);
+      c.networkGatePorts=device.ports.join(",");c.networkBedGap=device.gapM.toFixed(6);
+      c.networkLift=net.lift.phase;c.networkLiftY=device.liftY.toFixed(6);c.networkCircuits=net.cycles.bypass+","+net.cycles.ridge;
+      c.networkEdge=vehicle.at(alpha).edgeId;
+      c.networkCar=p.p.toArray().map(x=>x.toFixed(6)).join(",");
+      c.networkOnDevice=String(network!.onDeck());
+      world.updateSceneQueries();atlasDock?.draw(net,p.p.toArray(),p.f.toArray(),dt);
+    }
     if(turntable&&terminalView){
       const drawHeading=turntable.locked?turntable.heading:Math.atan2(p.f.z,p.f.x);
       const tableYaw=terminalView.draw(drawHeading,turntable.stage,turntable.locked);
@@ -744,6 +802,24 @@ export async function prepare({scene,renderer,camera,hero}:Host, qa?: {version:s
     if(stickControl&&stickControl.hidden!==(mounted||!!transfer)){
       stickControl.hidden=mounted||!!transfer;if(stickControl.hidden)stick?.clear();
     }
+    if(network){
+      autoMenu.hidden=!seated;if(!seated)menu.hidden=true;
+      autoMenu.textContent=net?.target?"自动："+net.stationNames[net.target]:"自动";
+      const opts=seated&&!exitPending&&net?net.options:[];
+      const signature=opts.map(o=>o.id).join(",");
+      if(signature!==networkButtonSignature){
+        networkButtonSignature=signature;networkBar.replaceChildren();
+        for(const a of opts){
+          const b=document.createElement("button");b.textContent=a.label;b.dataset.rail="net-"+a.id;
+          activate(b,()=>order("net:"+a.id));networkBar.append(b);
+        }
+      }
+    }
+    const networkTips=net?(why||net.note||(net.phase==="rotaryBusy"?"转盘转动 · 锁住车轮":net.phase==="liftBusy"?"升降台运行 · 锁住车辆":
+      net.phase==="fault"?"机械未对齐 · 已锁停":net.phase==="rotaryReady"?"已停稳 · 请选择转盘出口":
+      net.phase==="forkReady"?"岔口驿站 · 请选择低环或高环":net.phase==="liftReady"?"居中停稳 · 可以升降":
+      net.arrived?net.stationNames[net.arrived]+" · 已到达":!seated?(canBoard?"靠近停稳的矿车 · 可上车":"摇杆移动 · 拖动画面转视角"):
+      net.target?"自动前往 "+net.stationNames[net.target]+" · 按驾驶键随时接管":"按住前进；按住制动停车")):null;
     const terminalTips=turntable?(why?why:transfer?(transfer.onto?"上车中":"下车中"):!mounted?
       (canBoard?"靠近停稳的矿车 · 可上车":"摇杆移动 · 拖动画面转视角"):exitPending?"正在停车 · 停稳后下车":
       turntable.stage==="fault"?"转盘未对齐 · 已锁停":turntable.stage==="rotating"?"正在调头 · 车辆固定在转盘上":
@@ -751,7 +827,7 @@ export async function prepare({scene,renderer,camera,hero}:Host, qa?: {version:s
       state.branch==="siding"&&state.station==="siding"&&state.v===0?"归谷站 · 已到达，可下车":
       turntable.nearTable&&state.branch==="main"?"沿去程轨驶入转盘中心，停稳后调头":
       intent.sign()===-1?"人工制动 · 单向轨不倒车":"按住前进，松手滑行；按住制动停车"):null;
-    const tips=terminalTips??(!simple?previousTips:why?(commandNote[why]??why):exitPending?"制动停车 · 停稳后下车":
+    const tips=networkTips??terminalTips??(!simple?previousTips:why?(commandNote[why]??why):exitPending?"制动停车 · 停稳后下车":
       transfer?(transfer.onto?"上车中":"下车中"):!mounted?
         (analog?(canBoard?"靠近停稳的矿车 · 可上车":"摇杆移动 · 拖动画面转视角"):"沿步道走到矿车旁，再上车"):
       state.occupied?"道岔占用 · 已锁定":indication?.travel?"道岔正在切换 · 已收动力":state.switchContext&&!state.choice?
@@ -765,11 +841,12 @@ export async function prepare({scene,renderer,camera,hero}:Host, qa?: {version:s
       Math.abs(grade)>.6?(grade>0?"上坡 ":"下坡 ")+Math.abs(grade).toFixed(1)+"%":"",
       Math.abs(rollDeg)>.7?(rollDeg>0?"右倾 ":"左倾 ")+Math.abs(rollDeg).toFixed(1)+"°":"",
     ].filter(Boolean).join(" · "):"";
-    output.textContent=(qa ? "试玩 "+qa.version+" · " : "")+((terminalMode?"折返线":"铜脉线")+(seated?" · 驾驶":" · 步道"))+"　"+Math.abs(state.v).toFixed(2)+" m/s\n"+
-      (terminalMode?(state.branch==="main"?"去程 · 转盘台":"回程 · 归谷站"):(simple&&!state.choice?"路线未选":(indication?.branch&&!state.occupied&&state.direction===1?
+    output.textContent=(qa ? "试玩 "+qa.version+" · " : "")+((networkMode?"矿山环线":terminalMode?"折返线":"铜脉线")+(seated?" · 驾驶":" · 步道"))+"　"+Math.abs(state.v).toFixed(2)+" m/s\n"+
+      (net?({outbound:"去程 · 出发站",return:"回程 · 归谷站",fanout:"双环 · 岔口驿站",
+       bypass:"低环 · 缓坡",toLift:"高环 · 升降台",ridge:"高环 · 观景高台"}[net.id]):terminalMode?(state.branch==="main"?"去程 · 转盘台":"回程 · 归谷站"):(simple&&!state.choice?"路线未选":(indication?.branch&&!state.occupied&&state.direction===1?
          junctionSignal!.routes[indication.branch].arrow+" ":"")+(state.branch==="main"?"主线 · 翻坡":"支线 · 采掘站")))+
       " · "+(state.direction===1?"前进":"倒车")+(simple?" · "+state.s.toFixed(2)+" m":"")+(angleText?"\n"+angleText:"")+"\n"+tips;
-    choiceUI.hidden=terminalMode||!simple||!seated||!state.switchContext||!!transfer||exitPending;
+    choiceUI.hidden=directed||!simple||!seated||!state.switchContext||!!transfer||exitPending;
     for(const [id,b] of buttons){
       if(id==="turntable"){
         b.hidden=!seated||!turntable?.nearTable||state.branch!=="main";
