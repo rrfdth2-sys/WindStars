@@ -1,0 +1,131 @@
+{
+  "schema": "windstars.m02.greenfield-loop.screen.v1",
+  "result": "HOLD; none of three fixed candidate footprints qualifies",
+  "base": "7a10d4b1704a085a4f12cbe733dbd2eb080f2232",
+  "test": "node tests/m02-greenfield-loop-screen.mjs <geography> <districts.json> <rail-line.ts> <creekwind-layout.json>",
+  "measurements": [
+    {
+      "id": "jade-east-wood",
+      "probes": 2934,
+      "lapM": 58.458381369692006,
+      "flatToRoad": {
+        "stop": [
+          188,
+          169.85999999999999
+        ],
+        "road": "jade-east",
+        "waypoint": [
+          199,
+          8.055,
+          163,
+          "L0"
+        ],
+        "lengthM": 12.963780312856269,
+        "groundMaxGrade": 4.1107380637389204e-15,
+        "failed": 0,
+        "probes": 183,
+        "rawApproachOnly": true
+      },
+      "maxGrade": 0,
+      "minRadius": 6.071411390415634,
+      "closure": 0,
+      "water": 0,
+      "reserved": 843,
+      "outside": 0,
+      "road": 0,
+      "oldAsset": 54,
+      "assetNames": [
+        "jade-maple-4",
+        "jade-maple-5",
+        "old-stone",
+        "jade-maple-3"
+      ],
+      "terrainClear": 0.18299999999999983,
+      "fill": 0.08000000000000096,
+      "cut": 0
+    },
+    {
+      "id": "jade-lane-south",
+      "probes": 3537,
+      "lapM": 70.45838136969202,
+      "flatToRoad": {
+        "stop": [
+          121,
+          198.85999999999999
+        ],
+        "road": "jade-lane",
+        "waypoint": [
+          120.936,
+          8.055,
+          196,
+          "L0"
+        ],
+        "lengthM": 2.860715994292323,
+        "groundMaxGrade": 0,
+        "failed": 67,
+        "probes": 183,
+        "rawApproachOnly": true
+      },
+      "maxGrade": 0,
+      "minRadius": 6.071411390415634,
+      "closure": 0,
+      "water": 0,
+      "reserved": 503,
+      "outside": 0,
+      "road": 0,
+      "oldAsset": 221,
+      "assetNames": [
+        "jade-pines-i",
+        "old-stone",
+        "jade-pines-d",
+        "jade-pines-f",
+        "jade-pines-3",
+        "jade-pines-a",
+        "old-trunk",
+        "jade-pines-7",
+        "jade-pines-k"
+      ],
+      "terrainClear": 0.18299999999999983,
+      "fill": 0.08000000000000007,
+      "cut": 0
+    },
+    {
+      "id": "creekwind-east-meadow",
+      "probes": 2844,
+      "lapM": 56.58154041620585,
+      "flatToRoad": {
+        "stop": [
+          342.5,
+          99.86
+        ],
+        "road": "cw-east",
+        "waypoint": [
+          342.57,
+          18.537,
+          85.07,
+          "L0"
+        ],
+        "lengthM": 14.790165651540223,
+        "groundMaxGrade": 0.05556932870119049,
+        "failed": 0,
+        "probes": 183,
+        "rawApproachOnly": true
+      },
+      "maxGrade": 0.09667467976476846,
+      "minRadius": 6.054311078550756,
+      "closure": 0,
+      "water": 0,
+      "reserved": 607,
+      "outside": 0,
+      "road": 267,
+      "oldAsset": 34,
+      "assetNames": [
+        "cw-loft"
+      ],
+      "terrainClear": -4.705766059839473,
+      "fill": 1.2820754665047254,
+      "cut": 4.890467803506326
+    }
+  ],
+  "scope": "One fixed natural-layout trial per site on actual pinned ground and S4 data. Distinct directed outbound and return chain per loop. Nine-position swept probes and three offsets for 1.26m raw approach. Source radii/candidate buildings and registered ways are conservative geometry exclusions, not runtime collision evidence; station deck setup/runtime/Android NOT RUN. This does not rule out future geometry elsewhere. No track region, service, save or release changes."
+}
