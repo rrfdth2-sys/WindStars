@@ -1,0 +1,164 @@
+{
+  "schema": "windstars.m02.world-touch.v1",
+  "result": "HOLD",
+  "android": "NOT RUN",
+  "saveIsolation": "NOT RUN",
+  "source": {
+    "terrain": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+    "route": "1f2a175020adacd175be909d71db90c20d90b584addbfad1e3d0831aa5e12feb",
+    "earthwork": "a9c422432083f56aaad05d8f940f97d4faada87f73a6ec6654b6a2eb38568809",
+    "web": "8a44572cd59dc063de7104f67c489146b7280a757cada2bf7978f228b044ed58",
+    "files": 78,
+    "bytes": 20747703,
+    "exactBuilderCase": "shore-span"
+  },
+  "events": [
+    {
+      "name": "ordinary old-region save boot",
+      "p": [
+        215.60000610351562,
+        8.0327001953125,
+        179
+      ],
+      "ground": true,
+      "wall": false,
+      "loc": {
+        "region": "windstars.base.network.jade-valley",
+        "layer": "L0",
+        "xyz": [
+          215.60000610351562,
+          8.0327001953125,
+          179
+        ],
+        "yaw": 0
+      }
+    },
+    {
+      "name": "touch endpoint",
+      "p": [
+        212.86282348632812,
+        8.01212085723877,
+        174.86215209960938
+      ],
+      "ground": true,
+      "wall": false,
+      "loc": {
+        "region": "windstars.base.network.jade-valley",
+        "layer": "L0",
+        "xyz": [
+          212.86282348632812,
+          8.01212085723877,
+          174.86215209960938
+        ],
+        "yaw": 0
+      }
+    }
+  ],
+  "snapshots": {},
+  "faults": [],
+  "stage": "shore-span",
+  "negative": false,
+  "template": {
+    "portLinks": 0,
+    "access": [
+      [
+        "m02.reuse.drystone-span-v1.near",
+        "MEASURED_STAIRS"
+      ],
+      [
+        "m02.reuse.drystone-span-v1.far",
+        "MEASURED_STAIRS"
+      ]
+    ],
+    "protected": {
+      "bridge": "a3cb027a1c11cb71f82255cf10db471faa9fb06b171458c72c2b50ea5fe7a6b6",
+      "stableTimberPolyline": "a01b471de771dd8666889d9a9a3b14064082195b628c6751e1528f8422242af4",
+      "hours": 3.14,
+      "grid": [
+        332,
+        357,
+        56,
+        84,
+        0.5
+      ],
+      "wetSamples": 991,
+      "totalSamples": 2907,
+      "waterAndBedSha256": "217edb77ffe045a7d13b3fc17752d585d5c1b1d9e3bb2f56362f569e05b0bdcb"
+    }
+  },
+  "error": "Error: touch could not reach 209.924,170.42; actual {\"p\":[210.1526641845703,8.012079849243165,170.81509399414062],\"ground\":true,\"wall\":true,\"loc\":{\"region\":\"windstars.base.network.jade-valley\",\"layer\":\"L0\",\"xyz\":[210.1526641845703,8.012079849243165,170.81509399414062],\"yaw\":0}}\n    at walk (file:///workspace/scratch/c753729e0362/m02-west-access-endpoints/tests/m02-west-end-access.mjs:93:8)\n    at async file:///workspace/scratch/c753729e0362/m02-west-access-endpoints/tests/m02-west-end-access.mjs:138:34",
+  "walkTail": [
+    [
+      [
+        210.15283203125,
+        8.012016906738282,
+        170.81500244140625
+      ],
+      true,
+      null
+    ],
+    [
+      [
+        210.1527557373047,
+        8.01200164794922,
+        170.81504821777344
+      ],
+      true,
+      null
+    ],
+    [
+      [
+        210.15260314941406,
+        8.01200164794922,
+        170.8151397705078
+      ],
+      true,
+      null
+    ],
+    [
+      [
+        210.15260314941406,
+        8.012000694274903,
+        170.81515502929688
+      ],
+      true,
+      null
+    ],
+    [
+      [
+        210.1524658203125,
+        8.012004508972169,
+        170.8151397705078
+      ],
+      true,
+      null
+    ],
+    [
+      [
+        210.15245056152344,
+        8.011996879577637,
+        170.8152313232422
+      ],
+      true,
+      null
+    ],
+    [
+      [
+        210.15264892578125,
+        8.012000694274903,
+        170.8151397705078
+      ],
+      true,
+      null
+    ],
+    [
+      [
+        210.1526641845703,
+        8.012079849243165,
+        170.81509399414062
+      ],
+      true,
+      null
+    ]
+  ]
+}
