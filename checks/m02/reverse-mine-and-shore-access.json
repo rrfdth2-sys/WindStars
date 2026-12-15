@@ -1,0 +1,116 @@
+{
+  "schema": "windstars.forge.m02.reverse-access-survey.v1",
+  "world": "windstars",
+  "units": "m",
+  "source": {
+    "terrain": "6965ad94cb706f301705201e1b56b5284c541cb5",
+    "districtSha256": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+    "westernHold": "bfd8a52af68fd76df8e3380ed8575435fb0f1556",
+    "isolatedShoreDrive": "ce33c84f036fc69bf8366ffa5ffcc386025e37b7"
+  },
+  "west": {
+    "state": "HOLD",
+    "oldLift": {
+      "id": "jade-lift",
+      "worldXYZ": [
+        198,
+        8.12,
+        169
+      ],
+      "layer": "L0"
+    },
+    "publicWay": {
+      "id": "jade-east",
+      "nearXYZ": [
+        203.723,
+        8.055,
+        166.411
+      ]
+    },
+    "reverseSeed": [
+      207,
+      8.033,
+      166
+    ],
+    "seedStatus": "first surveyed unprotected ground next to existing protected road; route to lift remains unmodified",
+    "contourMethod": {
+      "bounds": [
+        173,
+        120,
+        248,
+        205
+      ],
+      "spacingM": 1,
+      "neighbors": 8,
+      "samplesPerMove": 4,
+      "maxSlope": 0.22,
+      "exclude": [
+        "water",
+        "protected"
+      ],
+      "westernSeedXZ": [
+        231,
+        143
+      ],
+      "reachedRailHeadSide": 1665,
+      "reachedMineSide": 2014,
+      "componentsJoin": false
+    },
+    "closestComponentEdges": [
+      {
+        "xyz": [
+          223,
+          28.014,
+          178
+        ],
+        "side": "western rail head"
+      },
+      {
+        "xyz": [
+          219,
+          8.524,
+          176
+        ],
+        "side": "mine"
+      }
+    ],
+    "closestHorizontalM": 4.47213595499958,
+    "heightDifferenceM": 19.49,
+    "structuralOption": {
+      "sameSpotShortBridge": "REJECT: portal elevations do not match",
+      "minimumWalkRunM": 88.59090909090908,
+      "minimumRailRunM": 121.81249999999999,
+      "separateLift": "No permission or engineering sizing; would require independent shaft/two founded decks, clearance and user decision. Never change existing lift or cave."
+    }
+  },
+  "shore": {
+    "state": "NATURAL_WALK_SURVEY_PASS_NEEDS_HOST_WALK",
+    "station": "m02.reuse.drystone-span-v1.near",
+    "stationSource": "existing independently driven shoreline template",
+    "walkStartXYZ": [
+      333.42586,
+      19.36281,
+      81.93462
+    ],
+    "roadWay": "cw-east",
+    "roadEndXYZ": [
+      333.172,
+      19.279,
+      85.37
+    ],
+    "roadLayer": "L0",
+    "lengthM": 3.4447468185630203,
+    "traversalWidthM": 0.9,
+    "samples": 400,
+    "maximumGrade": 0.029529909,
+    "maximumCrossSlope": 0.102454792,
+    "wetSamples": 0,
+    "insideExistingProtectedRoadVergeSamples": 267,
+    "intervention": "None. Approaches and road verge stay existing geometry; traverse natural surface, no new grading, collider, branch pin or construction."
+  },
+  "authority": false,
+  "siteWrites": false,
+  "protectedAssetsUnchanged": true,
+  "gameNewWalk": "NOT RUN",
+  "B25Changed": false
+}
