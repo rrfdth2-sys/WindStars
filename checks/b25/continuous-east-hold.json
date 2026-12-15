@@ -1,0 +1,69 @@
+{
+  "schema": "windstars.b25.tour-east-second-hold.1",
+  "web": {
+    "files": 71,
+    "bytes": 19785138,
+    "sha256": "ad6dddd474e6c7fcc9b96c6bbfa19121eceb178d22dc265bb9a702d8ceab71e4"
+  },
+  "entry": "https://appassets.androidplatform.net/index.html",
+  "host": {
+    "viewportCSS": [
+      844,
+      390
+    ],
+    "deviceScaleFactor": 0.5,
+    "engine": "Chromium SwiftShader; not Android performance evidence",
+    "initialFrame": {
+      "dpr": 0.5,
+      "canvas": [
+        422,
+        195
+      ],
+      "css": [
+        844,
+        390
+      ]
+    }
+  },
+  "state": "HOLD",
+  "successfulPhases": {
+    "legs": 24,
+    "homes": [
+      "cw-home",
+      "cw-loft"
+    ],
+    "gardenGate": {
+      "targetM": [
+        307.16377169057796,
+        115.6681369566639
+      ],
+      "localM": [
+        0.176039270502969,
+        0.900388581114806
+      ],
+      "latchRadiusM": 1.1
+    },
+    "action": {
+      "label": "garden gate close",
+      "before": "点按 ◇  关闭",
+      "after": "点按 ◇  开启"
+    }
+  },
+  "stoppedAt": "east to bridge",
+  "endpoint": "AssertionError [ERR_ASSERTION]: waypoint limit {\"tag\":\"east to bridge\",\"pos\":[336.493408203125,83.17449951171875],\"i\":19}",
+  "controlTail": {
+    "targetM": [
+      337.272,
+      83.808
+    ],
+    "rawSamples": 256,
+    "minRadialErrorM": 0.8246359853284524,
+    "maxRadialErrorM": 1.0993322950061652,
+    "requestedWaypointRadiusM": 0.63,
+    "description": "Sustained circulation observable in actual avatar ground coordinates; this is not a collision attribution."
+  },
+  "rawTrace": "5fcd9964c65513443aa3c678def021e1966ac83f5ce0c7330ebb348c144b739f",
+  "fullBridgeAndReturn": "NOT RUN in this attempt",
+  "apk": "NOT RUN",
+  "android": "NOT RUN"
+}

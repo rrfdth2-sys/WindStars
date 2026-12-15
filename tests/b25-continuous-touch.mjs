@@ -296,6 +296,9 @@ try {
       target = points.at(-1),
       cap = arrival + 0.095;
     let i = 0,
+      previousIndex = -1,
+      best = Infinity,
+      noImprovement = 0,
       updates = 0,
       fine = 0,
       stale = 0;
@@ -314,7 +317,19 @@ try {
             d = dist(s.p, here),
             last = i === points.length - 1;
           if (last && d <= arrival) break;
-          const speed = last ? Math.min(1, d / 1.72) : 1;
+          // Slow near intermediate bends too. Full joystick around a sharp
+          // bend can orbit the target, even when there is clear terrain.
+          if (i !== previousIndex || d < best - 0.014) {
+            previousIndex = i;
+            best = d;
+            noImprovement = 0;
+          } else noImprovement++;
+          if (updates % 16 === 0 || noImprovement > 48) {
+            phase.progress = { tag, i, n: points.length, xy: s.p, target: here, d, frames: s.n, updates, noImprovement };
+            flush();
+          }
+          assert(noImprovement <= 48, "no meaningful progress " + JSON.stringify(phase.progress));
+          const speed = Math.min(1, d / (last ? 1.72 : 1.85), noImprovement >= 8 ? 0.44 : 1);
           const dx = here[0] - s.p[0],
             dz = here[1] - s.p[1];
           const c = Math.cos(yaw),
