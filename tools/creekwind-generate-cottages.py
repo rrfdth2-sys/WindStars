@@ -129,6 +129,7 @@ def build_all(out: Path, stage: bool):
     rows = []
     assets = {}
     prototype = None
+    fronts = []
     for p in CAT["presets"]:
         assert 4 <= p["width"] <= 6 and 4 <= p["length"] <= 6 and p["floors"] == 1
         area = p["width"] * p["length"]
@@ -153,8 +154,10 @@ def build_all(out: Path, stage: bool):
                "pavingWidth":p["pavingWidth"],"groundAnchor":p["groundAnchor"],
                "admission":"HOLD","placedInProduction":False}
         rows.append(row)
+        front = projection(data,p,row)
+        fronts.extend(front["rows"])
         if row["id"] == CAT["worldPrototype"]:
-            prototype = projection(data,p,row)
+            prototype = front
         if not stage or p["id"] == CAT["worldPrototype"]:
             assets[row["file"]] = data
     assert len(rows) == 3 and len({p["sha256"] for p in rows}) == 3
@@ -163,6 +166,7 @@ def build_all(out: Path, stage: bool):
         with (out/name).open("xb") as f: f.write(data)
     assert prototype
     (out/"visual-prototype.json").write_text(json.dumps(prototype,ensure_ascii=False,indent=2)+"\n")
+    (out/"visual-cluster.json").write_text(json.dumps({**prototype,"rows":fronts},ensure_ascii=False,indent=2)+"\n")
     (out/"presets.json").write_text(json.dumps({"recipe":RECIPE_SHA,"rows":rows},indent=2)+"\n")
     print(json.dumps(rows,indent=2))
 
@@ -183,11 +187,32 @@ def projection(data, preset, record):
     eave = preset["height"]+preset["foundation_height"]
     polys=doc["meshes"][0]["primitives"]
     vertices=[]; roof=0; triangles=0
+    annex = record["supports"].get("leanTo")
+    extra = {}
+    bottom_vertices = 0
     for g in polys:
         xyz=read(g["attributes"]["POSITION"]); idx=read(g["indices"]); vertices.extend(xyz)
         triangles += len(idx)//3
         roof+=sum(all(xyz[j][1]>=eave-.36 for j in idx[i:i+3]) for i in range(0,len(idx),3))
-    assert triangles<=2600 and roof<=400 and len(doc["images"])<=5
+        # The annex roof is the last box in its pinned roof material bucket.
+        # Verify real bounds; no invisible rectangular apron in the collider.
+        name = doc["materials"][g["material"]]["name"]
+        if name == "mat_stone_masonry":
+            bottom = record["supports"]["plinth"]["min"][1]
+            bottom_vertices += sum(abs(v[1]-bottom)<1e-5 for v in xyz)
+        if annex and name == "mat_" + preset["roof_material"]:
+            ar = [xyz[j] for j in idx[-36:]]
+            lo, hi = [min(v[i] for v in ar) for i in range(3)], [max(v[i] for v in ar) for i in range(3)]
+            assert len(set(idx[-36:])) == 24 and lo[0] > annex["min"][0]-.18 and hi[0] > annex["max"][0]+.08
+            assert lo[1] > annex["max"][1]-.2 and hi[1] < annex["max"][1]+.7
+            extra = {"annex":annex,"annexRoof":{"meshMaterial":name,"start":len(idx)//3-12,"count":12,
+                     "limits":{"min":[round(v,5) for v in lo],"max":[round(v,5) for v in hi]}}}
+            roof += sum(not all(xyz[j][1]>=eave-.36 for j in idx[i:i+3]) for i in range(len(idx)-36,len(idx),3))
+    assert bool(annex) == bool(extra)
+    assert bottom_vertices == 24 + (12 if annex else 0)
+    if annex:
+        extra["bottomVertices"] = bottom_vertices
+    assert triangles<=3000 and roof<=510 and len(doc["images"])<=5
     halfW,halfD=preset["width"]/2,preset["length"]/2
     t=record["supports"]["tread"]
     f=record["supports"]["plinth"]
@@ -195,16 +220,21 @@ def projection(data, preset, record):
     leaf = preset["door"]["width"]/2-.07
     bottom=f["max"][1]
     shutter = {"min":[dx-leaf,bottom,halfD-.24],"max":[dx+leaf,bottom+preset["door"]["height"]-.07,halfD]}
+    plot, model = {
+        "ridge-stone-v1": ("cw-inn","waystation"),
+        "bench-farm-v1": ("cw-shop","village_shop"),
+        "side-lean-v1": ("cw-store","timber_barn"),
+    }[preset["id"]]
     return {"schema":"windstars.creekwind.facade-candidate/1","admission":"HOLD","license":CAT["source"]["license"],
         "copyright":doc["asset"]["copyright"],"archive":{"sha256":CAT["source"]["sha256"],
           "licensePath":"windstars_v01b/LICENSE_AND_PROVENANCE.md","licenseSha256":CAT["source"]["licenseSha256"]},
-        "authoredRecipeSha256":RECIPE_SHA,"rows":[{"plot":"cw-inn","model":"waystation","grammar":preset["id"],
+        "authoredRecipeSha256":RECIPE_SHA,"rows":[{"plot":plot,"model":model,"grammar":preset["id"],
           "asset":record["asset"],"visual":{"file":record["file"],"sha256":record["sha256"],"bytes":record["bytes"],
           "triangles":triangles,"primitives":len(polys),"inlinePng":len(doc["images"])},
           "limits":{"min":[round(min(v[i] for v in vertices),5) for i in range(3)],
                     "max":[round(max(v[i] for v in vertices),5) for i in range(3)]},
           "eaveY":round(eave,5),"wallHalf":[halfW,halfD],"footprintM2":record["area"],"paving":preset["pavingWidth"],
-          "foundation":f,"step":t,"shutters":[shutter],"roofTriangles":roof}]}
+          "foundation":f,"step":t,"shutters":[shutter],"roofTriangles":roof,**extra}]}
 
 
 if __name__ == "__main__":

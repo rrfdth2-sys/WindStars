@@ -1,4 +1,4 @@
-// Private unsigned candidate. Reuse the S101 low-poly exteriors without
+// Private unsigned candidate. Reuse the Forge S101-derived exteriors without
 // mounting a dwelling, room, portal, interaction, save identity, or content pack.
 import R from "@dimforge/rapier3d-compat";
 import * as T from "three";
@@ -18,6 +18,7 @@ import layout from "../../checks/v01-f/e/layout.json";
 import spec from "../examples/creekwind-layout.json";
 import { localXZ, roadNear } from "./exterior-siting";
 import catalog from "./rustic-fronts.json";
+import { waters } from "../../src/cartography/water/map";
 
 type XYZ = [number, number, number];
 type Bounds = { min: XYZ; max: XYZ };
@@ -57,8 +58,9 @@ export async function mountDecorativeFronts(
     "isolated facade host only",
   );
   check(
-    catalog.rows.length === 1 &&
-      new Set(catalog.rows.map((q) => q.plot)).size === catalog.rows.length,
+    catalog.rows.length === 3 &&
+      new Set(catalog.rows.map((q) => q.plot)).size === catalog.rows.length &&
+      new Set(catalog.rows.map((q) => q.grammar)).size === catalog.rows.length,
     "ambiguous exterior lot",
   );
   const remove: (() => void)[] = [];
@@ -174,7 +176,17 @@ export async function mountDecorativeFronts(
       phys.stream(new V(x, anchorY, z));
       const base = volume(row.foundation),
         tread = volume(row.step);
+      const annex = row.annex ? volume(row.annex) : null;
+      if (annex) {
+        check(annex.min[1] === base.min[1] && row.annexRoof, "invalid lean-to fit contract");
+      }
       const original = base.min[1];
+      // The lean-to walls stand on a distinct stone curb, not a box under
+      // the full roof projection. Use the exact rendered plinth top.
+      const annexBase: Bounds | null = annex
+        ? { min: [...annex.min], max: [annex.max[0], base.max[1], annex.max[2]] }
+        : null;
+
       const lowerEdge = (b: Bounds) => {
         let ground = Infinity;
         const nx = Math.ceil((b.max[0] - b.min[0]) / 0.25),
@@ -189,16 +201,18 @@ export async function mountDecorativeFronts(
             check(
               districtAt(wx, wz) === area &&
                 Math.abs(phys.surface(wx, y, wz) - y) < 0.002 &&
+                (row.grammar === "ridge-stone-v1" || !waters.sample({ x: wx, y, z: wz })) &&
                 y - anchorY <= b.max[1] - 0.0095,
-              "unsupported or buried facade seat",
+              `unsupported or buried facade seat: ${row.plot} ${wx.toFixed(2)},${wz.toFixed(2)}`,
             );
             ground = Math.min(ground, y - anchorY);
           }
         return ground - 0.025;
       };
-      const bottom = Math.min(original, lowerEdge(base), lowerEdge(tread));
+      const bottom = Math.min(original, lowerEdge(base), lowerEdge(tread), annexBase ? lowerEdge(annexBase) : Infinity);
       check(bottom >= -0.72 && bottom < base.max[1], "facade needs earthwork");
       base.min[1] = tread.min[1] = bottom;
+      if (annexBase) annexBase.min[1] = bottom;
       remove.push(
         mountCottageYard(
           scene,
@@ -206,6 +220,7 @@ export async function mountDecorativeFronts(
           collection,
           area,
           row.plot,
+          row.grammar,
           surveyed.to,
           to,
           yaw,
@@ -214,9 +229,9 @@ export async function mountDecorativeFronts(
         ),
       );
       const dark = mats.get("mat_wood_dark"),
-        timber = mats.get("mat_wood_timber"),
+        timber = mats.get(row.grammar === "bench-farm-v1" ? "mat_wood_dark" : "mat_wood_timber"),
         glass = mats.get("mat_glass_window");
-      check(dark && timber && glass, "missing stock exterior material");
+      check(dark && timber && glass, "missing stock exterior material for " + row.grammar);
       glass.color.setHex(0x3f5662);
       glass.metalness = 0;
       glass.roughness = 0.8;
@@ -227,6 +242,8 @@ export async function mountDecorativeFronts(
       const pt = new V();
       let sunk = 0,
         sourceTriangles = 0;
+      const leanRoof = new T.Box3();
+      let leanRoofFaces = 0;
       root.traverse((o) => {
         if (!(o instanceof T.Mesh)) return;
         const geo = o.geometry,
@@ -255,7 +272,15 @@ export async function mountDecorativeFronts(
         // shell triangles; ground-level contact stays as small rotated cuboids.
         for (let i = 0; i < index.count; i += 3) {
           const ids = [index.getX(i), index.getX(i + 1), index.getX(i + 2)];
-          if (!ids.every((n) => attr.getY(n) >= row.eaveY - 0.36)) continue;
+          const annexFace = row.annexRoof &&
+            o.material.name === row.annexRoof.meshMaterial &&
+            i / 3 >= row.annexRoof.start &&
+            i / 3 < row.annexRoof.start + row.annexRoof.count;
+          if (annexFace) {
+            for (const n of ids) leanRoof.expandByPoint(pt.fromBufferAttribute(attr, n));
+            leanRoofFaces++;
+          }
+          if (!annexFace && !ids.every((n) => attr.getY(n) >= row.eaveY - 0.36)) continue;
           const offset = roofVerts.length / 3;
           for (const n of ids) {
             pt.fromBufferAttribute(attr, n);
@@ -265,19 +290,25 @@ export async function mountDecorativeFronts(
         }
       });
       check(
-        sunk === 24 &&
+        sunk === (row.bottomVertices ?? 24) &&
           sourceTriangles === row.visual.triangles &&
           roofIndices.length === row.roofTriangles * 3,
-        "unexpected S101 plinth or roof geometry for " + row.plot,
+        `unexpected S101 plinth/roof geometry for ${row.plot}: ${sunk}/${sourceTriangles}/${roofIndices.length / 3}`,
       );
-      // One reusable finish per shell, with the original S101 walls, stone
-      // and roofs. Trim is batched by shared material; no props or extra shapes.
+      if (row.annexRoof) check(
+        leanRoofFaces === row.annexRoof.count &&
+        leanRoof.min.distanceTo(new V().fromArray(row.annexRoof.limits.min)) < .0001 &&
+        leanRoof.max.distanceTo(new V().fromArray(row.annexRoof.limits.max)) < .0001,
+        "disconnected annex roof source geometry",
+      );
+      // The doors are permanently closed. Retain the ridge finish; upper
+      // trims follow the same grammar without adding retail/stable canopies.
       const trims = new Map<T.Material, T.BufferGeometry[]>();
       const accent = new T.MeshStandardMaterial({
         color:
-          row.model === "village_shop"
+          row.grammar === "bench-farm-v1"
             ? 0x90674a
-            : row.model === "waystation"
+            : row.grammar === "ridge-stone-v1"
               ? 0x867763
               : 0x997550,
         roughness: 0.92,
@@ -319,43 +350,7 @@ export async function mountDecorativeFronts(
             eave - sill - 0.14,
             0.095,
           );
-          if (row.model === "timber_barn")
-            panel(
-              dark,
-              side * (halfW - 0.37),
-              eave - 0.41,
-              z,
-              0.11,
-              0.75,
-              0.12,
-              -side * 0.69,
-            );
         }
-        if (row.model === "timber_barn") {
-          // Use-specific upper ventilation grille, not an enterable opening.
-          panel(dark, 0, eave + 0.54, z, 0.81, 0.55, 0.079);
-          for (const y of [0.41, 0.54, 0.67])
-            panel(accent, 0, eave + y, z + n * 0.05, 0.7, 0.068, 0.045);
-        }
-      }
-      if (row.model === "village_shop") {
-        // The existing S101 shop eave color, on a small fixed market hood.
-        // Keep it above head height and within the already audited roof reach.
-        const clay = mats.get("mat_roof_clay_tile");
-        check(clay, "missing shop roof finish");
-        panel(
-          clay,
-          1.24,
-          sill + 2.35,
-          halfD + 0.195,
-          1.94,
-          0.075,
-          0.47,
-          0,
-          0.23,
-        );
-        for (const x of [0.46, 2.02])
-          panel(dark, x, sill + 2.2, halfD + 0.12, 0.09, 0.08, 0.28, 0, -0.68);
       }
       // Permanently boarded openings, no movable leaf, interior or prompt.
       for (const p of row.shutters.map(volume)) {
@@ -475,6 +470,10 @@ export async function mountDecorativeFronts(
         ],
         max: [row.wallHalf[0] + 0.082, row.eaveY, row.wallHalf[1] + 0.082],
       });
+      if (annex && annexBase) {
+        box(annexBase);
+        box({ min: [annex.min[0], annexBase.max[1] - .012, annex.min[2]], max: annex.max });
+      }
       add(
         phys.world.createCollider(
           R.ColliderDesc.trimesh(

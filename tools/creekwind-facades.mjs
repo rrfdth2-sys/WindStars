@@ -4,7 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import manifest from "../studio/forge/rustic-fronts.json" with { type: "json" };
 
-export function inspectFacades(root = ".studio-build/v01b-fronts") {
+export function inspectFacades(root = ".studio-build/v01b-courts-fronts") {
   assert.equal(manifest.schema, "windstars.creekwind.facade-candidate/1");
   assert.equal(manifest.admission, "HOLD");
   assert.equal(manifest.license, "CC0-1.0");
@@ -70,8 +70,8 @@ export function inspectFacades(root = ".studio-build/v01b-fronts") {
     blobs.set("v01f/facades/" + v.file, bytes);
   }
   assert(
-    blobs.size === 1 &&
-      [...blobs.values()].reduce((n, b) => n + b.length, 0) <= 320000,
+    blobs.size === 3 &&
+      [...blobs.values()].reduce((n, b) => n + b.length, 0) <= 860000,
   );
   return blobs;
 }

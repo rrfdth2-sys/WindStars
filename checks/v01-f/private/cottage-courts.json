@@ -1,0 +1,109 @@
+{
+  "schema": "windstars.v01-f.cottage-courts.receipt/1",
+  "baseCommit": "46b65d4be4a61116ef7d6b4676e009e6c5b7a281",
+  "scope": "Opt-in unsigned private production Web; two existing interior homes not modified. B25, Android, signer, official admission and map edits excluded.",
+  "source": {
+    "archive": "63432d37b06271fdc75ab0b853c33f352e9b4617a61e0e901729f32f82161a4e",
+    "license": "CC0-1.0",
+    "recipe": "750781bfda2d7f2ad0600a3ef16c8ade64c4a6f7d7b42fb78ff88ac0798cdb8c"
+  },
+  "assets": [
+    {
+      "lot": "cw-inn",
+      "preset": "ridge-stone-v1",
+      "areaM2": 21.15,
+      "GLB": {
+        "file": "ws_v01b_ridge_stone_v1_s317_lod1.glb",
+        "sha256": "9822eb27aa857223794c460a38d364d3e40d99cd6933ad5acba9b4a224bf4fc3",
+        "bytes": 252312,
+        "triangles": 2460,
+        "primitives": 5,
+        "inlinePng": 4
+      },
+      "roofContactTriangles": 364
+    },
+    {
+      "lot": "cw-shop",
+      "preset": "bench-farm-v1",
+      "areaM2": 30.087,
+      "GLB": {
+        "file": "ws_v01b_bench_farm_v1_s331_lod1.glb",
+        "sha256": "9c08e40c73bb649cac31e9fda1f3041295b22dca9d220fcc84d9b22c297157b2",
+        "bytes": 311956,
+        "triangles": 2856,
+        "primitives": 5,
+        "inlinePng": 5
+      },
+      "roofContactTriangles": 430
+    },
+    {
+      "lot": "cw-store",
+      "preset": "side-lean-v1",
+      "areaM2": 24.656,
+      "GLB": {
+        "file": "ws_v01b_side_lean_v1_s347_lod1.glb",
+        "sha256": "9087f5c48219ad59dc8f61b985e9e882868332e8bb6b7142d5ec0889f40154bc",
+        "bytes": 254028,
+        "triangles": 2484,
+        "primitives": 5,
+        "inlinePng": 4
+      },
+      "roofContactTriangles": 400
+    }
+  ],
+  "production": {
+    "status": "COMPILED · native root cold boot ready",
+    "build": "cottage-courts-c",
+    "files": 76,
+    "bytes": 20617680,
+    "sha256": "222586f191df4c0d76fc8b3699a423c122bfb0757383828a54ed31348569220c",
+    "privateResourcesUnchanged": true,
+    "priorSingleCottageBytes": 20048929,
+    "deltaBytes": 568751,
+    "coldBoot": {
+      "ready": true,
+      "time": 30532,
+      "active": "https://appassets.androidplatform.net/index.html",
+      "noDebug": true,
+      "trialFree": true,
+      "webgl": true
+    },
+    "privateFiles": 41
+  },
+  "firstCottage": {
+    "binaryAndDecodedManifestRow": "unchanged from 46b65d4",
+    "gameReplay": "NOT RUN; prior proof retained"
+  },
+  "tests": {
+    "typecheck": "PASS",
+    "repeatGeneration": "3/3 GLB bytes unchanged from previous independently generated recipe",
+    "firstFailedBoot": "AssertionError [ERR_ASSERTION]: 加载失败 · Error: missing stock exterior material",
+    "secondFailedBoot": "AssertionError [ERR_ASSERTION]: 加载失败 · Error: unexpected S101 plinth or roof geometry for cw-store",
+    "initialPhotoFailure": {
+      "reason": "steep slope synthetic restore correctly fell back to the old meadow; next fixture chooses an existing ring-road point",
+      "start": {
+        "region": "windstars.base.site.meadow",
+        "layer": "L0",
+        "xyz": [
+          -0.00024261765065602958,
+          0.0184118310657837,
+          -0.00125885009765625
+        ],
+        "yaw": 0
+      },
+      "status": "HOLD"
+    },
+    "spurs": "PENDING actual touch",
+    "leanTo": "PENDING actual side-wall and clear shoulder",
+    "photo": "PENDING photograph from safe ring-road restore",
+    "android": "NOT RUN",
+    "combinedB25": "NOT RUN"
+  },
+  "reproduce": {
+    "stage": "python3 -B tools/creekwind-stage-facades.py <pinned V01-B ZIP> (new stage only)",
+    "build": "WS_B_PROOF=<V01-B receipt> WS_G_PROOF=<V01-G receipt> node tools/creekwind-build.mjs --unsigned-private-facades-test <fresh ID>",
+    "start": "WS_FACADE_CAMERA=overview node tests/v01-f-production.mjs <build ID> facades <fresh ID>",
+    "rollback": "Switch to 46b65d4 for the single cottage or use the normal facade-off F05a test; neither requires a save/schema change."
+  },
+  "admission": "HOLD"
+}

@@ -731,11 +731,43 @@ async function profile() {
 async function facades() {
   const control = !summary.frontFiles;
   const only = process.env.WS_FACADE_PLOT;
-  assert(!only || fronts.rows.some((r) => r.plot === only));
-  const targets = fronts.rows.filter((r) => !only || r.plot === only);
+  const selected = only?.split(",");
+  assert(!selected || selected.every((id) => fronts.rows.some((r) => r.plot === id)));
+  const targets = fronts.rows.filter((r) => !selected || selected.includes(r.plot));
   const angle = process.env.WS_FACADE_CAMERA;
-  assert(!angle || ["yard","walk"].includes(angle));
+  assert(!angle || ["yard","walk","overview","annex"].includes(angle));
   const districtData = read(path.join(root, "districts.json")).find((d) => d.id === "creekwind");
+  if (angle === "overview") {
+    assert.equal(summary.frontFiles, 3);
+    // Cold restore on the real loop, not on the steep shoulder above it.
+    const road = districtData.ways.find((w)=>w.id==="cw-ring");
+    const [x,,z] = road.points.find((v)=>v[0]===345.512 && v[2]===103.357);
+    const focus = [332.5,97.5];
+    const seed = {
+      region:district, layer:"L0",
+      xyz:[x,sample(districtData.field,x,z,()=>NaN),z],
+      yaw:Math.atan2(focus[0]-x,z-focus[1]),
+    };
+    return runAt("three-cottages", seed, async ({page, log, persist, snap, measure}) => {
+      log.start = await persist();
+      assert(d(log.start.xyz, seed.xyz) < .05);
+      await page.tap("#photo");
+      assert(await page.locator("body").evaluate(b=>b.classList.contains("lens")));
+      await page.keyboard.down("Space");
+      try { await frames(page, 23); } finally { await page.keyboard.up("Space"); }
+      // Native photography lens, not a Web debugger or camera override.
+      await page.mouse.move(408, 62);
+      await page.mouse.down();
+      await page.mouse.move(408, 263, {steps:5});
+      await page.mouse.up();
+      await frames(page,3);
+      await snap("survey");
+      await measure("three exteriors in native photo lens");
+      await page.tap("#back");
+      log.end = await persist();
+      assert(d(log.start.xyz,log.end.xyz)<.05, "photo displaced the avatar");
+    });
+  }
   for (const shape of targets) {
     const lot = layout.plots.find((p) => p.id === shape.plot);
     const yaw = (lot.yaw * Math.PI) / 180,
@@ -750,7 +782,7 @@ async function facades() {
     let access;
     if (angle === "walk") {
       const way=districtData.ways.find(w=>w.id===lot.to);
-      assert(way && summary.frontFiles === 1, "real activated cottage and approach required");
+      assert(way && summary.frontFiles === fronts.rows.length, "real activated cottage and approach required");
       const nearest = way.points.slice(1).map((b,i)=>{
         const a=way.points[i], {d,t}=onSpan(...porch,a,b);
         return {d, x:a[0]+(b[0]-a[0])*t,z:a[2]+(b[2]-a[2])*t};
@@ -759,6 +791,12 @@ async function facades() {
       facing = Math.atan2(porch[0]-x,z-porch[1]);
       const [dx,dz]=[porch[0]-x,porch[1]-z], span=Math.hypot(dx,dz);
       access = {dx:dx/span,dz:dz/span,span};
+    }
+    if (angle === "annex") {
+      assert(shape.annex && shape.plot === "cw-store" && !control);
+      const p = shape.annex, sideZ = (p.min[2]+p.max[2])/2;
+      [x,z] = worldXZ(p.max[0]+1.74,sideZ);
+      facing = Math.atan2(-c,-s);
     }
     const height = sample(districtData.field, x, z, () => NaN);
     const seed = { region: district, layer: "L0", xyz: [x, height, z], yaw: facing };
@@ -793,6 +831,42 @@ async function facades() {
         assert(!(await page.locator("#context").textContent()).trim(), "decorative entry prompt");
         log.pathM=access.span;log.footXZ=[foot[0],foot[2]];
         await snap("full-dry-approach");
+        return;
+      }
+      if (angle === "annex") {
+        const max=shape.annex.max[0], sideZ=(shape.annex.min[2]+shape.annex.max[2])/2;
+        for(let attempt=0;attempt<2;attempt++) {
+          await stick(0,-40,()=>frames(page,8));
+          log.contact = await persist();
+          if (local(log.contact)[0] < max+.45) break;
+        }
+        const hit=local(log.contact);
+        assert(stillDry(log.contact) && hit[0] >= max+.18 && hit[0] <= max+.44 &&
+          Math.abs(hit[2]-sideZ)<.35 &&
+          (await page.locator("#jump").textContent()).trim()==="跃" &&
+          !(await page.locator("#context").textContent()).trim(),
+          JSON.stringify({annexContact:hit,expectedX:max,expectedZ:sideZ}));
+        await snap("annex-outer-wall");
+        // Keep the same x, walk toward the front beyond the real annex
+        // envelope and cross its x-plane through the dry, open shoulder.
+        for(let attempt=0;attempt<3;attempt++){
+          await stick(-40,0,()=>frames(page,6));
+          log.shoulder=await persist();
+          if(local(log.shoulder)[2] > shape.annexRoof.limits.max[2]+.50) break;
+        }
+        const free=local(log.shoulder);
+        assert(stillDry(log.shoulder) && free[2]>shape.annexRoof.limits.max[2]+.4 &&
+          Math.abs(free[0]-hit[0])<.3, JSON.stringify({blockedAnnexShoulder:free}));
+        for(let attempt=0;attempt<2;attempt++){
+          await stick(0,-40,()=>frames(page,5));
+          log.passed=await persist();
+          if(local(log.passed)[0] < max-.1) break;
+        }
+        const pass=local(log.passed);
+        assert(stillDry(log.passed) && pass[0] < max-.1 && pass[2]>shape.annex.max[2]+.4 &&
+          (await page.locator("#jump").textContent()).trim()==="跃",
+          JSON.stringify({blockedDryShoulder:pass}));
+        log.local={hit, free, pass};
         return;
       }
       if (angle || (control && shape.plot !== "cw-store" && !only)) return;
