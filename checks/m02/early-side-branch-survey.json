@@ -1,0 +1,79 @@
+{
+  "schema": "windstars.m02.earlier-branch-dry-survey.v1",
+  "stage": "HOLD_NO_UNPROTECTED_LINK",
+  "sources": [
+    "6965ad94cb706f301705201e1b56b5284c541cb5",
+    "d52979e",
+    "ce33c84f036fc69bf8366ffa5ffcc386025e37b7"
+  ],
+  "comparison": "Straight sight-line ground survey only, not compiled turnouts, arc grades or drive permissions; 150 terrain/protection samples each, with 250 samples in final road crossing check.",
+  "nodes": [
+    {
+      "sM": 23.14753148543,
+      "xyz": [
+        260.000515,
+        24.694014,
+        136.068887
+      ],
+      "shoreLengthM": 91.2239,
+      "shoreRoadHits": 46,
+      "ringPlotHits": 16
+    },
+    {
+      "sM": 41.23154045842,
+      "xyz": [
+        277.953472,
+        23.590392,
+        135.466014
+      ],
+      "shoreLengthM": 77.08953,
+      "shoreRoadHits": 9,
+      "ringPlotHits": 23
+    },
+    {
+      "sM": 54.975387277896,
+      "xyz": [
+        290.718533,
+        21.73048,
+        130.75545
+      ],
+      "shoreLengthM": 64.86439,
+      "shoreGroundSlopeMax": 0.121944,
+      "wetHits": 0,
+      "shoreRoadHits": 12,
+      "ringPlotHits": 29,
+      "roadCrossings": [
+        {
+          "distanceM": 38.14026,
+          "xyz": [
+            315.83044,
+            18.53011,
+            102.0488
+          ]
+        },
+        {
+          "distanceM": 60.71307,
+          "xyz": [
+            330.69259,
+            19.53526,
+            85.05915
+          ]
+        }
+      ]
+    },
+    {
+      "sM": 71.53603589,
+      "xyz": [
+        304.349014,
+        20.42,
+        121.61499
+      ],
+      "shoreLengthM": 49.19344,
+      "shoreRoadHits": 14,
+      "shorePlotHits": 22,
+      "ringPlotHits": 52
+    }
+  ],
+  "reject": "All surveyed chords intersect an existing road or protected plot. Grade separation plus a different station approach would need a separate design and authorization; no further similar trial.",
+  "retain": "Shore template stays independent. No changes to B25, current railway, water, roads or saves."
+}
