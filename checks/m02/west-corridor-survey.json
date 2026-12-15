@@ -1,0 +1,156 @@
+{
+  "schema": "windstars.m02.west-corridor-survey.v1",
+  "stage": "SURVEY_ONLY_NO_PERMISSION",
+  "source": {
+    "worldCommit": "6965ad94cb706f301705201e1b56b5284c541cb5",
+    "districtSha256": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+    "originalWorldDrive": "4c0353758b948edb98e2626a6760630800d4077d",
+    "compilerSha256": "05d0301bf6f1ea6cabf6b0d8cf5db773172a7897fc60892552c9ea7a9a219e38"
+  },
+  "frame": {
+    "origin": [
+      237.5,
+      23.74,
+      139.1
+    ],
+    "heading": [
+      -0.930835276547995,
+      0,
+      0.36543903449661425
+    ],
+    "layer": "L0",
+    "units": "m",
+    "east": "+X",
+    "north": "-Z",
+    "sharesGeometryOnly": true
+  },
+  "method": {
+    "curve": "circle from existing outward west tangent, then straight along bearing, split at arc end and terminal flat start; circular cubic handles 4R*tan(turn/4)/3; graded easing shoulders <=2.8m",
+    "checks": "QA rail compiler, actual S4 water surface and land height/reserved ground; sampled crosswise both toes and center, at deck datum−0.04m; not a full obstacle or runtime test"
+  },
+  "candidates": [
+    {
+      "id": "mine-first",
+      "shape": {
+        "radiusM": 9,
+        "bearingRad": 2.55,
+        "straightM": 5,
+        "endDatumM": 23.45,
+        "flatM": 2.7
+      },
+      "end": [
+        231.6195301777707,
+        23.45,
+        142.79545425877203
+      ],
+      "lengthM": 6.969104937043625,
+      "maxGrade": 0.09934474546192362,
+      "minRadiusM": 6.660471983765903,
+      "cutM": 0.1942850050080942,
+      "maxSupportM": 1.4565002911614826,
+      "halfWidthM": 1.2,
+      "intervals": 60,
+      "wet": 0,
+      "reserved": 0,
+      "decision": "SURVEY_FURTHER_ONLY; new dry earthwork and corridors remain unapproved"
+    },
+    {
+      "id": "mine-long",
+      "shape": {
+        "radiusM": 16,
+        "bearingRad": 2.45,
+        "straightM": 9,
+        "endDatumM": 24.5,
+        "flatM": 3
+      },
+      "end": [
+        226.21070803136809,
+        24.5,
+        147.4095466792215
+      ],
+      "lengthM": 14.110311762014236,
+      "maxGrade": 0.09695268674301112,
+      "minRadiusM": 13.278113409343872,
+      "cutM": 0.7734713247841256,
+      "maxSupportM": 2.854696038382677,
+      "halfWidthM": 1.28,
+      "intervals": 200,
+      "wet": 0,
+      "reserved": 0,
+      "decision": "HOLD_RISE_AND_CUT"
+    },
+    {
+      "id": "lake-direct",
+      "shape": {
+        "radiusM": 14,
+        "bearingRad": 3.55,
+        "straightM": 12,
+        "endDatumM": 22.7,
+        "flatM": 3
+      },
+      "end": [
+        215.8107251034486,
+        22.7,
+        134.15109120442443
+      ],
+      "lengthM": 22.98630916373559,
+      "maxGrade": 0.0712258585023114,
+      "minRadiusM": 13.626457558940844,
+      "cutM": 7.085762447517894,
+      "maxSupportM": 2.9167812755735625,
+      "halfWidthM": 1.28,
+      "intervals": 200,
+      "wet": 0,
+      "reserved": 0,
+      "decision": "REJECT_DIRECT_ROCK_CUT; no water or lake connection surveyed"
+    }
+  ],
+  "protected": {
+    "mineLift": {
+      "id": "jade-lift",
+      "ends": [
+        [
+          198,
+          -6,
+          169,
+          "L-1"
+        ],
+        [
+          198,
+          8.12,
+          169,
+          "L0"
+        ]
+      ]
+    },
+    "minePortal": {
+      "id": "jade-portal",
+      "ends": [
+        [
+          174,
+          -6,
+          157,
+          "L-1"
+        ],
+        [
+          174,
+          8,
+          192,
+          "L0"
+        ]
+      ]
+    },
+    "groundSampleNegative": [
+      198,
+      8,
+      163
+    ],
+    "groundSampleNegativeReserved": true,
+    "mineAnchorsNotMoved": true,
+    "existingPedestrianRoadConnections": "NOT VERIFIED beyond surveyed corridor; preserve old walkways and shafts",
+    "liveRail": "NOT RUN",
+    "Android": "NOT RUN",
+    "b25Changed": false
+  },
+  "recommendation": "Survey a contour or new independent land package toward mine surface access first. Do not promise a cross-layer branch or excavate the existing assets. No registered map edges."
+}
