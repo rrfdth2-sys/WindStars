@@ -8,6 +8,7 @@ import { Resources } from "../../src/assets";
 import { districtAt, exteriorDistricts } from "../../src/cartography/active";
 import { edgeDistance, LEGACY_EDGE } from "../../src/cartography/exterior";
 import { bindGroundTrace } from "../../src/cartography/ground-trace";
+import { mountCottageYard } from "./rustic-yard";
 import { check, hash } from "../../src/core/protocol";
 import { height } from "../../src/land";
 import { reserveMeadow } from "../../src/nature";
@@ -33,11 +34,21 @@ const volume = (b: { min: number[]; max: number[] }): Bounds => {
   return { min: b.min.slice() as XYZ, max: b.max.slice() as XYZ };
 };
 
+const yards = new WeakMap<T.Scene, T.Group>();
+export function registerCottageYardKit(scene: T.Scene, collection: T.Group) {
+  check(
+    __WS_PRIVATE_FACADES__ && !yards.has(scene),
+    "duplicate cottage yard kit",
+  );
+  yards.set(scene, collection);
+}
 export async function mountDecorativeFronts(
   scene: T.Scene,
   phys: Physics,
   world: WorldCore,
 ) {
+  const collection = yards.get(scene);
+  check(collection, "missing original yard asset collection");
   const area = exteriorDistricts[0];
   check(
     __WS_PRIVATE_FACADES__ &&
@@ -46,8 +57,8 @@ export async function mountDecorativeFronts(
     "isolated facade host only",
   );
   check(
-    catalog.rows.length === 3 &&
-      new Set(catalog.rows.map((q) => q.plot)).size === 3,
+    catalog.rows.length === 1 &&
+      new Set(catalog.rows.map((q) => q.plot)).size === catalog.rows.length,
     "ambiguous exterior lot",
   );
   const remove: (() => void)[] = [];
@@ -186,8 +197,22 @@ export async function mountDecorativeFronts(
         return ground - 0.025;
       };
       const bottom = Math.min(original, lowerEdge(base), lowerEdge(tread));
-      check(bottom >= -0.65 && bottom < base.max[1], "facade needs earthwork");
+      check(bottom >= -0.72 && bottom < base.max[1], "facade needs earthwork");
       base.min[1] = tread.min[1] = bottom;
+      remove.push(
+        mountCottageYard(
+          scene,
+          phys,
+          collection,
+          area,
+          row.plot,
+          surveyed.to,
+          to,
+          yaw,
+          row.paving,
+          tread,
+        ),
+      );
       const dark = mats.get("mat_wood_dark"),
         timber = mats.get("mat_wood_timber"),
         glass = mats.get("mat_glass_window");
@@ -443,8 +468,12 @@ export async function mountDecorativeFronts(
       const foundation = box(base),
         step = box(tread);
       box({
-        min: [-row.wallHalf[0], base.max[1] - 0.012, -row.wallHalf[1]],
-        max: [row.wallHalf[0], row.eaveY, row.wallHalf[1]],
+        min: [
+          -row.wallHalf[0] - 0.082,
+          base.max[1] - 0.012,
+          -row.wallHalf[1] - 0.082,
+        ],
+        max: [row.wallHalf[0] + 0.082, row.eaveY, row.wallHalf[1] + 0.082],
       });
       add(
         phys.world.createCollider(

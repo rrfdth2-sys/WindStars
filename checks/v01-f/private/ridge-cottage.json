@@ -1,0 +1,188 @@
+{
+  "schema": "windstars.forge.mountain-cottage-pilot/1",
+  "scope": "One isolated stone-timber cottage in the F05a private non-signing production host; the 2 other generated geometries are not loaded or placed in real gameplay.",
+  "status": "PASS scoped WebGL only; art review, official package and Android remain HOLD",
+  "history": {
+    "largerExteriorsVisual": "HOLD and superseded",
+    "historicalProof": "92a4b016515ad102f9d5e85a8cd5d75c37348cf3",
+    "originalHomes": "Unchanged runtime/showcase boundaries. Prior two-room regression retained at historical proof; not rerun for this one exterior."
+  },
+  "actualBuild": {
+    "files": 74,
+    "bytes": 20048929,
+    "sha256": "b77a8d62748e570ec51bd0061c21f5f4de27068c74d59645670c8cbbaca1444c"
+  },
+  "originalF05aOff": {
+    "inventory": {
+      "files": 71,
+      "bytes": 19784056,
+      "sha256": "1c01fa25581b085ee9084a058897e833a0dff2983677912c9c7759b506e044df"
+    },
+    "filesIdentical": 71
+  },
+  "payloadDeltaBytes": 264873,
+  "nativeProductionMapHashes": {
+    "extension": "47f1c86bd5605bd794e6134624a39ff098246f1a4c58fb667ef2e914a176e75b",
+    "embedded": "8c3a97a351ec219d93c62e3eb485aaba898cdd961a7a9e9edf0a4ec2f1422c06",
+    "baseline": "928ce5750be753d9886bc13ffe125608511c950004550ea55b5514970ea1b080",
+    "tracked": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+  },
+  "closure": {
+    "originalPrivateFiles": 38,
+    "newGeneratedVisualFiles": 1,
+    "newIndoorParts": 0,
+    "exteriorShapeCount": 4,
+    "sharedLicensedE09Props": [
+      "qtn:village:Prop_Crate",
+      "qtn:village:Prop_WoodenFence_Single"
+    ]
+  },
+  "preset": {
+    "id": "ridge-stone-v1",
+    "dimensionsM": [
+      4.7,
+      4.5
+    ],
+    "houseFootprintM2": 21.15,
+    "humanDoorM": [
+      0.92,
+      1.98
+    ],
+    "cladding": "actual stone courses + timber shell; slate roof and timber rafter pieces",
+    "stageGLB": {
+      "file": "ws_v01b_ridge_stone_v1_s317_lod1.glb",
+      "sha256": "9822eb27aa857223794c460a38d364d3e40d99cd6933ad5acba9b4a224bf4fc3",
+      "bytes": 252312,
+      "triangles": 2460,
+      "primitives": 5,
+      "inlinePng": 4
+    }
+  },
+  "recipeRebuild": {
+    "presetBytesSha256": "750781bfda2d7f2ad0600a3ef16c8ade64c4a6f7d7b42fb78ff88ac0798cdb8c",
+    "runs": 2,
+    "exactArtifactHashes": {
+      "presets.json": "1c06a33eda45b923f3212cab3cf452360db2042dbbff00f2598b937b182d4ddc",
+      "visual-prototype.json": "1cc6fc82010664f4bf2170c85754fbf4a8f1db5b7b71d1edab553abbf583052d",
+      "ws_v01b_bench_farm_v1_s331_lod1.glb": "9c08e40c73bb649cac31e9fda1f3041295b22dca9d220fcc84d9b22c297157b2",
+      "ws_v01b_ridge_stone_v1_s317_lod1.glb": "9822eb27aa857223794c460a38d364d3e40d99cd6933ad5acba9b4a224bf4fc3",
+      "ws_v01b_side_lean_v1_s347_lod1.glb": "9087f5c48219ad59dc8f61b985e9e882868332e8bb6b7142d5ec0889f40154bc"
+    },
+    "runtimeTextures": "Original upstream hash seed pinned to 0 across processes. No need to change existing licensed source.",
+    "versions": {
+      "python": "3.12.16",
+      "numpy": "2.3.5",
+      "pillow": "13.0.0",
+      "jsonschema": "4.26.0"
+    }
+  },
+  "staticSiteScreenOnly": [
+    {
+      "preset": "ridge-stone-v1",
+      "id": "cw-inn",
+      "xyM": [
+        331,
+        121
+      ],
+      "yawDeg": -158,
+      "roadSetbackM": 2.8088925708429997,
+      "waterSetbackM": 41.81372948297136,
+      "onPatch": true,
+      "terrainFit": true,
+      "overlap": false,
+      "annexFit": true,
+      "suggestedAnchorY": 16.79,
+      "decision": "SEAT_CANDIDATE",
+      "runtime": "NOT RUN by this command",
+      "admission": "HOLD"
+    },
+    {
+      "preset": "bench-farm-v1",
+      "id": "cw-shop",
+      "xyM": [
+        323,
+        80
+      ],
+      "yawDeg": 45,
+      "roadSetbackM": 1.5220565159511488,
+      "waterSetbackM": 8.50771238024021,
+      "onPatch": true,
+      "terrainFit": true,
+      "overlap": false,
+      "annexFit": true,
+      "suggestedAnchorY": 20.065,
+      "decision": "SEAT_CANDIDATE",
+      "runtime": "NOT RUN by this command",
+      "admission": "HOLD"
+    },
+    {
+      "preset": "side-lean-v1",
+      "id": "cw-store",
+      "xyM": [
+        349,
+        90
+      ],
+      "yawDeg": -58,
+      "roadSetbackM": 2.6833961930962555,
+      "waterSetbackM": 6.158219397594538,
+      "onPatch": true,
+      "terrainFit": true,
+      "overlap": false,
+      "annexFit": true,
+      "suggestedAnchorY": 17.953,
+      "decision": "SEAT_CANDIDATE",
+      "runtime": "NOT RUN by this command",
+      "admission": "HOLD"
+    }
+  ],
+  "negativeInputs": {
+    "overlappingLots": "HOLD by existing site gate, exit 2",
+    "glbBitChanged": "rejected before terrain screening",
+    "elapsedMs": 2461.076
+  },
+  "environment": {
+    "root": "https://appassets.androidplatform.net/index.html",
+    "browser": "158.0.8127.0",
+    "runtime": "Actual production WebGL + existing Rapier. Real touch with synthetic isolated saves; not Android.",
+    "viewport": {
+      "width": 844,
+      "height": 390
+    }
+  },
+  "actualExteriorTouch": {
+    "stopOutsideWallM": 0.3941,
+    "noDoorPrompt": true,
+    "sameRegion": "windstars.base.network.creekwind"
+  },
+  "actualRoadToTreadWalk": {
+    "pathCenterLengthM": 4.20165,
+    "progressM": 4.0212,
+    "crossTrackM": 0.01257,
+    "maxSampledGroundMismatchAllowedM": 0.002,
+    "finalLocalXZ": [
+      -0.5983614515813154,
+      2.9525924737884224
+    ],
+    "gate": "No swim, warp or new path floor. Stop 0.203 m outside the tread; separate front-field wall contact. Same progress and existing v2 fixture."
+  },
+  "photos": {
+    "close": {
+      "cw-inn-same-seed.png": "1461309f3a777a07800d4888906ba8ab0c8ca03994dd514eb9780364f2c4164f",
+      "cw-inn-closed-wall.png": "23a1ef922601003d43288762402fdf6b586648b6eea82f25df968b640ab97340"
+    },
+    "yard": {
+      "cw-inn-same-seed.png": "f96be0e3b11d46e11f167380d3c103c378e9687e68ce9f00f92c7ffbc9e7dbb9"
+    },
+    "walk2": {
+      "cw-inn-same-seed.png": "584400175a78af97c3218ce3a7c4cb40e7e6da73d34628576205c90aff3ee482",
+      "cw-inn-full-dry-approach.png": "60e60639e37155d339b4e1b68ac5ec6bc6bb291cfce0e9224aac744a32e7222e"
+    }
+  },
+  "earlierRejectedTrial": "An uncontrolled diagonal push beyond the foot slid along the solid edge. Foot-approach and perpendicular wall-contact are separate verified events, no gate relaxed.",
+  "android": "NOT RUN",
+  "roofFlight": "NOT RUN",
+  "otherPresetsGameplay": "NOT RUN",
+  "priorWaterOrBoardwalkIntegration": "NOT RUN",
+  "admission": "HOLD",
+  "signing": "NOT RUN"
+}

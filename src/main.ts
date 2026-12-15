@@ -364,6 +364,8 @@ async function boot() {
     sessionStorage.getItem("windstars.rollback") || packs.note || book.notice;
   sessionStorage.removeItem("windstars.rollback");
   // A typed compile switch, never an app URL. Bind before the native restore.
+  if (__WS_PRIVATE_FACADES__)
+    (await import("../studio/forge/rustic-fronts")).registerCottageYardKit(scene,assets.scenery.scene);
   if (__WS_PRIVATE_CREEK__ || (import.meta.env.DEV && preview && trialSettings &&
       new URLSearchParams(location.search).get("creekTrial") === "1"))
     await (await import("../studio/forge/settlement-trial")).mountSettlement(scene, phys, world, true, {lod,player:p});

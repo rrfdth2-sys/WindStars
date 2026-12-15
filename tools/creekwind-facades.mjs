@@ -9,13 +9,22 @@ export function inspectFacades(root = ".studio-build/v01b-fronts") {
   assert.equal(manifest.admission, "HOLD");
   assert.equal(manifest.license, "CC0-1.0");
   const blobs = new Map();
+  const presetPath = new URL(
+    "../studio/forge/rustic-cottages.json",
+    import.meta.url,
+  );
+  assert.equal(
+    createHash("sha256").update(fs.readFileSync(presetPath)).digest("hex"),
+    manifest.authoredRecipeSha256,
+    "changed cottage grammar",
+  );
   root = path.resolve(root);
   assert.equal(fs.realpathSync(root), root, "redirected facade inputs");
   for (const { asset, visual: v } of manifest.rows) {
     assert(
-      /^ws_v01b_[a-z_]+_s101$/.test(asset) &&
+      /^ws_v01b_[a-z_0-9]+_s[0-9]{3}$/.test(asset) &&
         v.file === asset + "_lod1.glb" &&
-        v.bytes <= 180000,
+        v.bytes <= 320000,
       "bad exterior input contract",
     );
     const file = path.join(root, v.file);
@@ -61,8 +70,8 @@ export function inspectFacades(root = ".studio-build/v01b-fronts") {
     blobs.set("v01f/facades/" + v.file, bytes);
   }
   assert(
-    blobs.size === 3 &&
-      [...blobs.values()].reduce((n, b) => n + b.length, 0) <= 420000,
+    blobs.size === 1 &&
+      [...blobs.values()].reduce((n, b) => n + b.length, 0) <= 320000,
   );
   return blobs;
 }

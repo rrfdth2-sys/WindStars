@@ -510,3 +510,8 @@ or an Android benchmark. Old-map B24 geometry and storage untouched.
 - 复现：沿 F05a 私有输入流程，然后 `python3 -B tools/creekwind-stage-facades.py <已核对 V01-B 原 ZIP>`，`node tools/creekwind-build.mjs --unsigned-private-facades-test facades1`，`node tests/v01-f-production.mjs facades1 facades run1`。环境同 docs/V01_F_PRIVATE.md。此入口不签名、不出 APK，不修改原准入。安卓及跨其他地形分支 NOT RUN。
 
 - 原三栋已收齐独立真实触屏证据（其中木仓绕行，另外两栋外墙接触），旧户冷启开门退出两处通过，关闭开关的私有 F05a 产物 71/71 字节一致。见 checks/v01-f/private/decorative-fronts.json。实景美术已被更小的石木民居方向替代，这一批视觉 HOLD，不合入，也不签发。
+
+### V01-F · Forge 山地小屋配方与首栋原宿主样板
+- 按小尺度方向新做参数化石木小屋：4.70×4.50m（21.15㎡）、0.92×1.98m 人尺度门；石质下墙和门框、木上墙、短檐透出椽尾。真实支路从原环路通到踏步，复用 E09 木箱、短栏。没有室内几何/物理、可开门、额外行走地板、导航 ID 或存档规则。
+- npm run forge -- cottage：列出单间、双开间、偏檐三套尺寸/材质/屋顶配置。cottage build <原始V01-B已锁定ZIP> <全新目录> 复用上游导出器，只生成外壳；固定源码贴图所用哈希种子，两次独立进程三件及清单逐字节一致。cottage site <已编译输入工程> <presets.json> [sites.json] 校验真实 GLB 和旱地席位；后两种已生成并静态筛查，未落图或实游。
+- 首栋生产网页实测由环路触屏走 4.021m 至门阶外，横偏 12.6mm；分开实测正面外墙，摄录正面与小院。关闭开关的 71 件 F05a 产物字节相同；验收见 checks/v01-f/private/ridge-cottage.json。新地形联编及 Android NOT RUN，视觉/发行 HOLD，不签发。

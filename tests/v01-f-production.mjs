@@ -7,6 +7,7 @@ import path from "node:path";
 import { createHash } from "node:crypto";
 import { chromium } from "playwright";
 import { sample } from "../src/cartography/region.ts";
+import { onSpan } from "../src/cartography/paths.ts";
 import fronts from "../studio/forge/rustic-fronts.json" with { type: "json" };
 const [id, lane, run] = process.argv.slice(2);
 assert(
@@ -732,6 +733,8 @@ async function facades() {
   const only = process.env.WS_FACADE_PLOT;
   assert(!only || fronts.rows.some((r) => r.plot === only));
   const targets = fronts.rows.filter((r) => !only || r.plot === only);
+  const angle = process.env.WS_FACADE_CAMERA;
+  assert(!angle || ["yard","walk"].includes(angle));
   const districtData = read(path.join(root, "districts.json")).find((d) => d.id === "creekwind");
   for (const shape of targets) {
     const lot = layout.plots.find((p) => p.id === shape.plot);
@@ -740,10 +743,25 @@ async function facades() {
     const [w, depth] = shape.wallHalf;
     // First stand along the surveyed public front at the same orientation in
     // the control and candidate. Offset toward the open shoulder, never inside.
-    const lx = -w + 1.23, lz = depth + 1.9;
-    const x = lot.x + c * lx + s * lz, z = lot.z - s * lx + c * lz;
+    const lx = angle ? -2.95 : -w + 1.23, lz = depth + (angle ? 3.25 : 1.9);
+    const worldXZ = (x,z) => [lot.x + c*x + s*z, lot.z - s*x + c*z];
+    let [x, z] = worldXZ(lx,lz), facing = angle ? Math.atan2(lot.x-x,z-lot.z) : -yaw;
+    const porch = worldXZ((shape.step.min[0]+shape.step.max[0])/2,shape.step.max[2]+.025);
+    let access;
+    if (angle === "walk") {
+      const way=districtData.ways.find(w=>w.id===lot.to);
+      assert(way && summary.frontFiles === 1, "real activated cottage and approach required");
+      const nearest = way.points.slice(1).map((b,i)=>{
+        const a=way.points[i], {d,t}=onSpan(...porch,a,b);
+        return {d, x:a[0]+(b[0]-a[0])*t,z:a[2]+(b[2]-a[2])*t};
+      }).sort((a,b)=>a.d-b.d)[0];
+      ({x,z}=nearest);
+      facing = Math.atan2(porch[0]-x,z-porch[1]);
+      const [dx,dz]=[porch[0]-x,porch[1]-z], span=Math.hypot(dx,dz);
+      access = {dx:dx/span,dz:dz/span,span};
+    }
     const height = sample(districtData.field, x, z, () => NaN);
-    const seed = { region: district, layer: "L0", xyz: [x, height, z], yaw: -yaw };
+    const seed = { region: district, layer: "L0", xyz: [x, height, z], yaw: facing };
     assert(Number.isFinite(height));
     const local = ({ xyz: [x, y, z] }) =>
       [(x - lot.x) * c - (z - lot.z) * s, y, (x - lot.x) * s + (z - lot.z) * c];
@@ -755,7 +773,29 @@ async function facades() {
       await frames(page, 7);
       await snap("same-seed");
       const before = await measure("exterior");
-      if (control && shape.plot !== "cw-store") return;
+      if (access) {
+        log.walk = [];
+        for (let attempt=0;attempt<4;attempt++) {
+          await stick(0,-40,()=>frames(page,attempt ? 4 : 7));
+          const p=await persist(), [u, ,v]=p.xyz;
+          const along=access.dx*(u-x)+access.dz*(v-z);
+          const cross=Math.abs(access.dz*(u-x)-access.dx*(v-z));
+          log.walk.push({p,along,cross});
+          assert(stillDry(p) && cross < .62 && (await page.locator("#jump").textContent()).trim()==="跃",
+            "cottage approach left its dry aisle");
+          // Stop at the foot of the doorstep. The separate head-on fixture
+          // tests the wall; never measure a diagonal wall slide as trail travel.
+          if (along >= access.span-.63) break;
+        }
+        const last=log.walk.at(-1), foot=local(last.p);
+        assert(last.along>=access.span-.63 && foot[2]>=shape.step.max[2]-.12 &&
+          foot[2]<=shape.step.max[2]+.74, JSON.stringify({missedTrack:log.walk,foot,access}));
+        assert(!(await page.locator("#context").textContent()).trim(), "decorative entry prompt");
+        log.pathM=access.span;log.footXZ=[foot[0],foot[2]];
+        await snap("full-dry-approach");
+        return;
+      }
+      if (angle || (control && shape.plot !== "cw-store" && !only)) return;
       for (let attempt = 0; attempt < 3; attempt++) {
         await stick(0, -40, () => frames(page, 9));
         log.contact = await persist();
