@@ -1,0 +1,1458 @@
+{
+  "schema": "windstars.m01.rail-android-qa.v6",
+  "testedEntry": "https://appassets.androidplatform.net/index.html",
+  "normalAnimationLoop": true,
+  "noQueryEntry": true,
+  "noDebugHook": true,
+  "APK": {
+    "package": "art.windstars.realm.railpreview2",
+    "label": "矿车试玩 2",
+    "versionCode": 6,
+    "versionName": "0.4.0-m01-qa6",
+    "sizeBytes": 1525185,
+    "sha256": "82abaf863bd9b84c482df7d06627aec63a9165b9ad4b2fad0bbf509475344b46",
+    "signerSHA256": "e6365abcb1734e60380b429b814d5390ace21dbc3a5fddc77d02bdc0893b3aea",
+    "signed": true,
+    "zipalign16KiB": true,
+    "permissions": [],
+    "minSdk": 26,
+    "targetSdk": 35
+  },
+  "browser": {
+    "version": "158.0.8127.0",
+    "payload": "exact signed APK",
+    "externalRequests": 0,
+    "coldRootLoads": 2,
+    "assetSHA": [
+      {
+        "name": "THREE-LICENSE.txt",
+        "sha256": "bfe119ea4fd413f5f7ca3fcd63adb0c4a073ed39daa2fe7d3e6b769e21272601"
+      },
+      {
+        "name": "assets/rail-preview-BBOZYam9.css",
+        "sha256": "2fe4333053a1b92d9c42a4558f441804baf16df3bc5a350bea7f09bb1283dc78"
+      },
+      {
+        "name": "assets/rail-preview-BWSQIYTx.js",
+        "sha256": "4dfe28c9187e37548b3b4690ddfde1b71951cdc56f97e30e4c5efad5ab4f14d6"
+      },
+      {
+        "name": "assets/rapier-wasm-DtoftTa9.js",
+        "sha256": "39ad97eeb000b7faed71a38e1f9e9f793a2c112277493626d251349c126cd9e5"
+      },
+      {
+        "name": "assets/three-DUbbj00_.js",
+        "sha256": "c2e0a00b32704f40ddcc7ca9642d130b873d8852c34e0326476e8a90b8357cc9"
+      },
+      {
+        "name": "index.html",
+        "sha256": "d94c69287f7eb609398935519c599085f0a92803c01e94a1a0b65f28fe46e8ad"
+      },
+      {
+        "name": "licenses/Apache-2.0.txt",
+        "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+      },
+      {
+        "name": "licenses/NOTICE.txt",
+        "sha256": "01f2a4dbf18953c49c1c05db3b766fe3c4b5b2f4fe1adaf476ccab6c2eff4460"
+      },
+      {
+        "name": "licenses/Quaternius-Medieval_Village.txt",
+        "sha256": "27e495b22510f862cbcd1f8b954ffe53cb5278ca2f6e3b8f0a658dc45bff8c39"
+      },
+      {
+        "name": "licenses/Quaternius-Nature.txt",
+        "sha256": "b7a9351ca5f22ca91178b292748892e521515a6e98189dbfcd32a9cefeabe5ef"
+      },
+      {
+        "name": "licenses/gltf-transform.md",
+        "sha256": "2c4f111d00dbf22b10d31a14813c5f5de6a828640f7311f26b9dda89b3fce165"
+      },
+      {
+        "name": "licenses/meshopt-MIT.md",
+        "sha256": "d1bc307ff896c7fc65e3ff4823cc478194f7a5bc6436f99534ebede4d9e2017a"
+      },
+      {
+        "name": "liora.glb",
+        "sha256": "1fe99a8d6badd1eeaeeadf9f8bfe9e60318dccf594b793dfaaf34397f5ef7e9e"
+      }
+    ],
+    "routes": {
+      "main": {
+        "start": {
+          "text": "试玩 QA 6 · 铜脉线 · 步道　0.00 m/s\n路线未选 · 前进 · 3.00 m\n摇杆移动 · 拖动画面转视角",
+          "m": 3,
+          "v": 0,
+          "back": false,
+          "riding": false,
+          "bank": 0,
+          "grade": 0,
+          "mode": "third",
+          "yaw": -39,
+          "pitch": -23,
+          "arm": 5.85,
+          "safe": true,
+          "retracted": false,
+          "own": true,
+          "horizon": 0,
+          "eyeBodyY": 0,
+          "seatM": 0,
+          "forwardHeld": false,
+          "choices": false,
+          "driveReady": false,
+          "board": false,
+          "exit": false,
+          "stick": true,
+          "foot": [
+            1.67,
+            142.512,
+            2.02
+          ],
+          "walk": 0,
+          "heading": 0,
+          "grounded": true,
+          "gaze": [
+            0.715367,
+            -0.390731,
+            -0.579292
+          ],
+          "arrow": "WARN",
+          "signalBranch": "",
+          "signalStatus": "hold",
+          "lever": 0,
+          "signalTravel": false,
+          "screen": [
+            1.4672,
+            0.6225,
+            0.9895
+          ],
+          "bearings": [
+            0,
+            -50.18
+          ]
+        },
+        "approach": {
+          "text": "试玩 QA 6 · 铜脉线 · 驾驶　3.02 m/s\n路线未选 · 前进 · 15.42 m\n右倾 6.1°\n接近道岔 · 请选择路线",
+          "m": 15.42,
+          "v": 3.02,
+          "back": false,
+          "riding": true,
+          "bank": 6.1,
+          "grade": 0,
+          "mode": "first",
+          "yaw": -39,
+          "pitch": -23,
+          "arm": 0,
+          "safe": true,
+          "retracted": false,
+          "own": false,
+          "horizon": 0,
+          "eyeBodyY": 1.63,
+          "seatM": 0,
+          "forwardHeld": true,
+          "choices": true,
+          "driveReady": true,
+          "board": false,
+          "exit": true,
+          "stick": false,
+          "foot": [
+            0
+          ],
+          "walk": 0,
+          "heading": 43.046,
+          "grounded": false,
+          "gaze": [
+            0.715367,
+            -0.390731,
+            -0.579292
+          ],
+          "arrow": "WARN",
+          "signalBranch": "",
+          "signalStatus": "hold",
+          "lever": 0,
+          "signalTravel": false,
+          "screen": [
+            -3.3243,
+            0.4036,
+            1.0411
+          ],
+          "bearings": [
+            0,
+            -50.18
+          ]
+        },
+        "approachAim": {
+          "text": "试玩 QA 6 · 铜脉线 · 驾驶　2.31 m/s\n路线未选 · 前进 · 17.11 m\n右倾 1.8°\n接近道岔 · 请选择路线",
+          "m": 17.11,
+          "v": 2.31,
+          "back": false,
+          "riding": true,
+          "bank": 1.8,
+          "grade": 0,
+          "mode": "first",
+          "yaw": 45.27,
+          "pitch": -4,
+          "arm": 0,
+          "safe": true,
+          "retracted": false,
+          "own": false,
+          "horizon": 0,
+          "eyeBodyY": 1.631,
+          "seatM": 0,
+          "forwardHeld": false,
+          "choices": true,
+          "driveReady": true,
+          "board": false,
+          "exit": true,
+          "stick": false,
+          "foot": [
+            0
+          ],
+          "walk": 0,
+          "heading": 45.388,
+          "grounded": false,
+          "gaze": [
+            0.702055,
+            -0.069756,
+            0.708697
+          ],
+          "arrow": "WARN",
+          "signalBranch": "",
+          "signalStatus": "hold",
+          "lever": 0,
+          "signalTravel": false,
+          "screen": [
+            0.4113,
+            0.2426,
+            0.9875
+          ],
+          "bearings": [
+            0,
+            -50.18
+          ]
+        },
+        "stop": {
+          "text": "试玩 QA 6 · 铜脉线 · 驾驶　0.00 m/s\n路线未选 · 前进 · 19.36 m\n已在道岔前停稳 · 请选择路线",
+          "m": 19.36,
+          "v": 0,
+          "back": false,
+          "riding": true,
+          "bank": 0,
+          "grade": 0,
+          "mode": "first",
+          "yaw": 45.27,
+          "pitch": -4,
+          "arm": 0,
+          "safe": true,
+          "retracted": false,
+          "own": false,
+          "horizon": 0,
+          "eyeBodyY": 1.631,
+          "seatM": 0,
+          "forwardHeld": true,
+          "choices": true,
+          "driveReady": true,
+          "board": false,
+          "exit": true,
+          "stick": false,
+          "foot": [
+            0
+          ],
+          "walk": 0,
+          "heading": 45,
+          "grounded": false,
+          "gaze": [
+            0.702055,
+            -0.069756,
+            0.708697
+          ],
+          "arrow": "WARN",
+          "signalBranch": "",
+          "signalStatus": "hold",
+          "lever": 0,
+          "signalTravel": false,
+          "screen": [
+            0.6267,
+            0.2994,
+            0.9808
+          ],
+          "bearings": [
+            0,
+            -50.18
+          ]
+        },
+        "selected": {
+          "text": "试玩 QA 6 · 铜脉线 · 驾驶　0.00 m/s\n↑ 主线 · 翻坡 · 前进 · 19.36 m\n按住前进或后退，松手滑行",
+          "m": 19.36,
+          "v": 0,
+          "back": false,
+          "riding": true,
+          "bank": 0,
+          "grade": 0,
+          "mode": "first",
+          "yaw": 45,
+          "pitch": -4,
+          "arm": 0,
+          "safe": true,
+          "retracted": false,
+          "own": false,
+          "horizon": 0,
+          "eyeBodyY": 1.631,
+          "seatM": 0,
+          "forwardHeld": false,
+          "choices": true,
+          "driveReady": true,
+          "board": false,
+          "exit": true,
+          "stick": false,
+          "foot": [
+            0
+          ],
+          "walk": 0,
+          "heading": 45,
+          "grounded": false,
+          "gaze": [
+            0.705384,
+            -0.069756,
+            0.705384
+          ],
+          "arrow": "STRAIGHT",
+          "signalBranch": "main",
+          "signalStatus": "opened",
+          "lever": -0.49,
+          "signalTravel": false,
+          "screen": [
+            0.633,
+            0.2999,
+            0.9807
+          ],
+          "bearings": [
+            0,
+            -50.18
+          ]
+        },
+        "actuationFrames": [
+          [
+            "travel",
+            "WARN",
+            "",
+            "true",
+            "-0.03417",
+            "试玩 QA 6 · 铜脉线 · 驾驶　0.00 m/s\n主线 · 翻坡 · 前进 · 19.36 m\n道岔正在切换 · 已收动力"
+          ],
+          [
+            "travel",
+            "WARN",
+            "",
+            "true",
+            "-0.23917",
+            "试玩 QA 6 · 铜脉线 · 驾驶　0.00 m/s\n主线 · 翻坡 · 前进 · 19.36 m\n道岔正在切换 · 已收动力"
+          ],
+          [
+            "travel",
+            "WARN",
+            "",
+            "true",
+            "-0.44417",
+            "试玩 QA 6 · 铜脉线 · 驾驶　0.00 m/s\n主线 · 翻坡 · 前进 · 19.36 m\n道岔正在切换 · 已收动力"
+          ],
+          [
+            "travel",
+            "WARN",
+            "",
+            "true",
+            "-0.47833",
+            "试玩 QA 6 · 铜脉线 · 驾驶　0.00 m/s\n主线 · 翻坡 · 前进 · 19.36 m\n道岔正在切换 · 已收动力"
+          ]
+        ],
+        "concurrent": {
+          "text": "试玩 QA 6 · 铜脉线 · 驾驶　1.73 m/s\n主线 · 翻坡 · 前进 · 20.73 m\n道岔占用 · 已锁定",
+          "m": 20.73,
+          "v": 1.73,
+          "back": false,
+          "riding": true,
+          "bank": 0,
+          "grade": 0,
+          "mode": "first",
+          "yaw": 21.795,
+          "pitch": -4,
+          "arm": 0,
+          "safe": true,
+          "retracted": false,
+          "own": false,
+          "horizon": 0,
+          "eyeBodyY": 1.631,
+          "seatM": 0,
+          "forwardHeld": true,
+          "choices": true,
+          "driveReady": true,
+          "board": false,
+          "exit": true,
+          "stick": false,
+          "foot": [
+            0
+          ],
+          "walk": 0,
+          "heading": 45,
+          "grounded": false,
+          "gaze": [
+            0.926255,
+            -0.069756,
+            0.370386
+          ],
+          "arrow": "STRAIGHT",
+          "signalBranch": "main",
+          "signalStatus": "locked",
+          "lever": -0.49,
+          "signalTravel": false,
+          "screen": [
+            2.3644,
+            0.6237,
+            0.9426
+          ],
+          "bearings": [
+            0,
+            -50.18
+          ]
+        },
+        "occupied": {
+          "text": "试玩 QA 6 · 铜脉线 · 驾驶　1.73 m/s\n主线 · 翻坡 · 前进 · 20.73 m\n道岔占用 · 已锁定",
+          "m": 20.73,
+          "v": 1.73,
+          "back": false,
+          "riding": true,
+          "bank": 0,
+          "grade": 0,
+          "mode": "first",
+          "yaw": 21.795,
+          "pitch": -4,
+          "arm": 0,
+          "safe": true,
+          "retracted": false,
+          "own": false,
+          "horizon": 0,
+          "eyeBodyY": 1.631,
+          "seatM": 0,
+          "forwardHeld": true,
+          "choices": true,
+          "driveReady": true,
+          "board": false,
+          "exit": true,
+          "stick": false,
+          "foot": [
+            0
+          ],
+          "walk": 0,
+          "heading": 45,
+          "grounded": false,
+          "gaze": [
+            0.926255,
+            -0.069756,
+            0.370386
+          ],
+          "arrow": "STRAIGHT",
+          "signalBranch": "main",
+          "signalStatus": "locked",
+          "lever": -0.49,
+          "signalTravel": false,
+          "screen": [
+            2.3644,
+            0.6237,
+            0.9426
+          ],
+          "bearings": [
+            0,
+            -50.18
+          ]
+        },
+        "denied": {
+          "text": "试玩 QA 6 · 铜脉线 · 驾驶　1.85 m/s\n主线 · 翻坡 · 前进 · 21.67 m\n道岔区有车，拒绝变轨",
+          "m": 21.67,
+          "v": 1.85,
+          "back": false,
+          "riding": true,
+          "bank": 0,
+          "grade": 0,
+          "mode": "first",
+          "yaw": 21.795,
+          "pitch": -4,
+          "arm": 0,
+          "safe": true,
+          "retracted": false,
+          "own": false,
+          "horizon": 0,
+          "eyeBodyY": 1.631,
+          "seatM": 0,
+          "forwardHeld": false,
+          "choices": true,
+          "driveReady": true,
+          "board": false,
+          "exit": true,
+          "stick": false,
+          "foot": [
+            0
+          ],
+          "walk": 0,
+          "heading": 45,
+          "grounded": false,
+          "gaze": [
+            0.926255,
+            -0.069756,
+            0.370386
+          ],
+          "arrow": "STRAIGHT",
+          "signalBranch": "main",
+          "signalStatus": "denied",
+          "lever": -0.49,
+          "signalTravel": false,
+          "screen": [
+            4.8617,
+            1.2422,
+            0.8698
+          ],
+          "bearings": [
+            0,
+            -50.18
+          ]
+        },
+        "passed": {
+          "text": "试玩 QA 6 · 铜脉线 · 驾驶　3.00 m/s\n↑ 主线 · 翻坡 · 前进 · 26.27 m\n上坡 9.8%\n按住前进或后退，松手滑行",
+          "m": 26.27,
+          "v": 3,
+          "back": false,
+          "riding": true,
+          "bank": 0,
+          "grade": 9.8,
+          "mode": "first",
+          "yaw": 45,
+          "pitch": -4,
+          "arm": 0,
+          "safe": true,
+          "retracted": false,
+          "own": false,
+          "horizon": 0,
+          "eyeBodyY": 1.63,
+          "seatM": 0,
+          "forwardHeld": true,
+          "choices": false,
+          "driveReady": true,
+          "board": false,
+          "exit": true,
+          "stick": false,
+          "foot": [
+            0
+          ],
+          "walk": 0,
+          "heading": 45,
+          "grounded": false,
+          "gaze": [
+            0.705384,
+            -0.069756,
+            0.705384
+          ],
+          "arrow": "STRAIGHT",
+          "signalBranch": "main",
+          "signalStatus": "opened",
+          "lever": -0.49,
+          "signalTravel": false,
+          "screen": [
+            -1.2546,
+            -0.0725,
+            1.0408
+          ],
+          "bearings": [
+            0,
+            -50.18
+          ]
+        },
+        "egress": {
+          "text": "试玩 QA 6 · 铜脉线 · 步道　0.00 m/s\n↑ 主线 · 翻坡 · 前进 · 29.52 m\n上坡 14.1%\n靠近停稳的矿车 · 可上车",
+          "m": 29.52,
+          "v": 0,
+          "back": false,
+          "riding": false,
+          "bank": 0,
+          "grade": 14.1,
+          "mode": "first",
+          "yaw": 45,
+          "pitch": -4,
+          "arm": 0,
+          "safe": true,
+          "retracted": false,
+          "own": false,
+          "horizon": 0,
+          "eyeBodyY": 0,
+          "seatM": 0,
+          "forwardHeld": false,
+          "choices": false,
+          "driveReady": false,
+          "board": true,
+          "exit": false,
+          "stick": true,
+          "foot": [
+            23.2066,
+            143.0892,
+            14.0633
+          ],
+          "walk": 0,
+          "heading": 45,
+          "grounded": true,
+          "gaze": [
+            0.705384,
+            -0.069756,
+            0.705384
+          ],
+          "arrow": "STRAIGHT",
+          "signalBranch": "main",
+          "signalStatus": "opened",
+          "lever": -0.49,
+          "signalTravel": false,
+          "screen": [
+            -0.1941,
+            0.3233,
+            1.0167
+          ],
+          "bearings": [
+            0,
+            -50.18
+          ]
+        }
+      },
+      "siding": {
+        "start": {
+          "text": "试玩 QA 6 · 铜脉线 · 步道　0.00 m/s\n路线未选 · 前进 · 3.00 m\n摇杆移动 · 拖动画面转视角",
+          "m": 3,
+          "v": 0,
+          "back": false,
+          "riding": false,
+          "bank": 0,
+          "grade": 0,
+          "mode": "third",
+          "yaw": -39,
+          "pitch": -23,
+          "arm": 5.85,
+          "safe": true,
+          "retracted": false,
+          "own": true,
+          "horizon": 0,
+          "eyeBodyY": 0,
+          "seatM": 0,
+          "forwardHeld": false,
+          "choices": false,
+          "driveReady": false,
+          "board": false,
+          "exit": false,
+          "stick": true,
+          "foot": [
+            1.67,
+            142.512,
+            2.02
+          ],
+          "walk": 0,
+          "heading": 0,
+          "grounded": true,
+          "gaze": [
+            0.715367,
+            -0.390731,
+            -0.579292
+          ],
+          "arrow": "WARN",
+          "signalBranch": "",
+          "signalStatus": "hold",
+          "lever": 0,
+          "signalTravel": false,
+          "screen": [
+            1.4672,
+            0.6225,
+            0.9895
+          ],
+          "bearings": [
+            0,
+            -50.18
+          ]
+        },
+        "approach": {
+          "text": "试玩 QA 6 · 铜脉线 · 驾驶　3.08 m/s\n路线未选 · 前进 · 15.27 m\n右倾 6.5°\n接近道岔 · 请选择路线",
+          "m": 15.27,
+          "v": 3.08,
+          "back": false,
+          "riding": true,
+          "bank": 6.5,
+          "grade": 0,
+          "mode": "first",
+          "yaw": -39,
+          "pitch": -23,
+          "arm": 0,
+          "safe": true,
+          "retracted": false,
+          "own": false,
+          "horizon": 0,
+          "eyeBodyY": 1.63,
+          "seatM": 0,
+          "forwardHeld": true,
+          "choices": true,
+          "driveReady": true,
+          "board": false,
+          "exit": true,
+          "stick": false,
+          "foot": [
+            0
+          ],
+          "walk": 0,
+          "heading": 42.633,
+          "grounded": false,
+          "gaze": [
+            0.715367,
+            -0.390731,
+            -0.579292
+          ],
+          "arrow": "WARN",
+          "signalBranch": "",
+          "signalStatus": "hold",
+          "lever": 0,
+          "signalTravel": false,
+          "screen": [
+            -3.4242,
+            0.3978,
+            1.0416
+          ],
+          "bearings": [
+            0,
+            -50.18
+          ]
+        },
+        "approachAim": {
+          "text": "试玩 QA 6 · 铜脉线 · 驾驶　2.59 m/s\n路线未选 · 前进 · 16.54 m\n右倾 3.2°\n接近道岔 · 请选择路线",
+          "m": 16.54,
+          "v": 2.59,
+          "back": false,
+          "riding": true,
+          "bank": 3.2,
+          "grade": 0,
+          "mode": "first",
+          "yaw": 44.573,
+          "pitch": -4,
+          "arm": 0,
+          "safe": true,
+          "retracted": false,
+          "own": false,
+          "horizon": 0,
+          "eyeBodyY": 1.631,
+          "seatM": 0,
+          "forwardHeld": false,
+          "choices": true,
+          "driveReady": true,
+          "board": false,
+          "exit": true,
+          "stick": false,
+          "foot": [
+            0
+          ],
+          "walk": 0,
+          "heading": 45.002,
+          "grounded": false,
+          "gaze": [
+            0.710625,
+            -0.069756,
+            0.700105
+          ],
+          "arrow": "WARN",
+          "signalBranch": "",
+          "signalStatus": "hold",
+          "lever": 0,
+          "signalTravel": false,
+          "screen": [
+            0.3875,
+            0.2348,
+            0.9885
+          ],
+          "bearings": [
+            0,
+            -50.18
+          ]
+        },
+        "stop": {
+          "text": "试玩 QA 6 · 铜脉线 · 驾驶　0.00 m/s\n路线未选 · 前进 · 19.36 m\n已在道岔前停稳 · 请选择路线",
+          "m": 19.36,
+          "v": 0,
+          "back": false,
+          "riding": true,
+          "bank": 0,
+          "grade": 0,
+          "mode": "first",
+          "yaw": 44.573,
+          "pitch": -4,
+          "arm": 0,
+          "safe": true,
+          "retracted": false,
+          "own": false,
+          "horizon": 0,
+          "eyeBodyY": 1.631,
+          "seatM": 0,
+          "forwardHeld": true,
+          "choices": true,
+          "driveReady": true,
+          "board": false,
+          "exit": true,
+          "stick": false,
+          "foot": [
+            0
+          ],
+          "walk": 0,
+          "heading": 45,
+          "grounded": false,
+          "gaze": [
+            0.710625,
+            -0.069756,
+            0.700105
+          ],
+          "arrow": "WARN",
+          "signalBranch": "",
+          "signalStatus": "hold",
+          "lever": 0,
+          "signalTravel": false,
+          "screen": [
+            0.6429,
+            0.3009,
+            0.9806
+          ],
+          "bearings": [
+            0,
+            -50.18
+          ]
+        },
+        "selected": {
+          "text": "试玩 QA 6 · 铜脉线 · 驾驶　0.00 m/s\n← 支线 · 采掘站 · 前进 · 19.36 m\n按住前进或后退，松手滑行",
+          "m": 19.36,
+          "v": 0,
+          "back": false,
+          "riding": true,
+          "bank": 0,
+          "grade": 0,
+          "mode": "first",
+          "yaw": 45,
+          "pitch": -4,
+          "arm": 0,
+          "safe": true,
+          "retracted": false,
+          "own": false,
+          "horizon": 0,
+          "eyeBodyY": 1.631,
+          "seatM": 0,
+          "forwardHeld": false,
+          "choices": true,
+          "driveReady": true,
+          "board": false,
+          "exit": true,
+          "stick": false,
+          "foot": [
+            0
+          ],
+          "walk": 0,
+          "heading": 45,
+          "grounded": false,
+          "gaze": [
+            0.705384,
+            -0.069756,
+            0.705384
+          ],
+          "arrow": "LEFT",
+          "signalBranch": "siding",
+          "signalStatus": "opened",
+          "lever": 0.49,
+          "signalTravel": false,
+          "screen": [
+            0.633,
+            0.2999,
+            0.9807
+          ],
+          "bearings": [
+            0,
+            -50.18
+          ]
+        },
+        "actuationFrames": [
+          [
+            "travel",
+            "WARN",
+            "",
+            "true",
+            "0.20500",
+            "试玩 QA 6 · 铜脉线 · 驾驶　0.00 m/s\n支线 · 采掘站 · 前进 · 19.36 m\n道岔正在切换 · 已收动力"
+          ],
+          [
+            "travel",
+            "WARN",
+            "",
+            "true",
+            "0.41000",
+            "试玩 QA 6 · 铜脉线 · 驾驶　0.00 m/s\n支线 · 采掘站 · 前进 · 19.36 m\n道岔正在切换 · 已收动力"
+          ]
+        ],
+        "concurrent": {
+          "text": "试玩 QA 6 · 铜脉线 · 驾驶　1.86 m/s\n支线 · 采掘站 · 前进 · 20.94 m\n道岔占用 · 已锁定",
+          "m": 20.94,
+          "v": 1.86,
+          "back": false,
+          "riding": true,
+          "bank": 0,
+          "grade": 0,
+          "mode": "first",
+          "yaw": 21.795,
+          "pitch": -4,
+          "arm": 0,
+          "safe": true,
+          "retracted": false,
+          "own": false,
+          "horizon": 0,
+          "eyeBodyY": 1.631,
+          "seatM": 0,
+          "forwardHeld": true,
+          "choices": true,
+          "driveReady": true,
+          "board": false,
+          "exit": true,
+          "stick": false,
+          "foot": [
+            0
+          ],
+          "walk": 0,
+          "heading": 45,
+          "grounded": false,
+          "gaze": [
+            0.926255,
+            -0.069756,
+            0.370386
+          ],
+          "arrow": "LEFT",
+          "signalBranch": "siding",
+          "signalStatus": "locked",
+          "lever": 0.49,
+          "signalTravel": false,
+          "screen": [
+            2.6483,
+            0.694,
+            0.9344
+          ],
+          "bearings": [
+            0,
+            -50.18
+          ]
+        },
+        "occupied": {
+          "text": "试玩 QA 6 · 铜脉线 · 驾驶　1.86 m/s\n支线 · 采掘站 · 前进 · 20.94 m\n道岔占用 · 已锁定",
+          "m": 20.94,
+          "v": 1.86,
+          "back": false,
+          "riding": true,
+          "bank": 0,
+          "grade": 0,
+          "mode": "first",
+          "yaw": 21.795,
+          "pitch": -4,
+          "arm": 0,
+          "safe": true,
+          "retracted": false,
+          "own": false,
+          "horizon": 0,
+          "eyeBodyY": 1.631,
+          "seatM": 0,
+          "forwardHeld": true,
+          "choices": true,
+          "driveReady": true,
+          "board": false,
+          "exit": true,
+          "stick": false,
+          "foot": [
+            0
+          ],
+          "walk": 0,
+          "heading": 45,
+          "grounded": false,
+          "gaze": [
+            0.926255,
+            -0.069756,
+            0.370386
+          ],
+          "arrow": "LEFT",
+          "signalBranch": "siding",
+          "signalStatus": "locked",
+          "lever": 0.49,
+          "signalTravel": false,
+          "screen": [
+            2.6483,
+            0.694,
+            0.9344
+          ],
+          "bearings": [
+            0,
+            -50.18
+          ]
+        },
+        "denied": {
+          "text": "试玩 QA 6 · 铜脉线 · 驾驶　1.83 m/s\n支线 · 采掘站 · 前进 · 21.89 m\n道岔区有车，拒绝变轨",
+          "m": 21.89,
+          "v": 1.83,
+          "back": false,
+          "riding": true,
+          "bank": 0,
+          "grade": 0,
+          "mode": "first",
+          "yaw": 21.795,
+          "pitch": -4,
+          "arm": 0,
+          "safe": true,
+          "retracted": false,
+          "own": false,
+          "horizon": 0,
+          "eyeBodyY": 1.631,
+          "seatM": 0,
+          "forwardHeld": false,
+          "choices": true,
+          "driveReady": true,
+          "board": false,
+          "exit": true,
+          "stick": false,
+          "foot": [
+            0
+          ],
+          "walk": 0,
+          "heading": 45,
+          "grounded": false,
+          "gaze": [
+            0.926255,
+            -0.069756,
+            0.370386
+          ],
+          "arrow": "LEFT",
+          "signalBranch": "siding",
+          "signalStatus": "denied",
+          "lever": 0.49,
+          "signalTravel": false,
+          "screen": [
+            6.7507,
+            1.71,
+            0.8148
+          ],
+          "bearings": [
+            0,
+            -50.18
+          ]
+        },
+        "passed": {
+          "text": "试玩 QA 6 · 铜脉线 · 驾驶　3.11 m/s\n← 支线 · 采掘站 · 前进 · 26.31 m\n左倾 2.3°\n按住前进或后退，松手滑行",
+          "m": 26.31,
+          "v": 3.11,
+          "back": false,
+          "riding": true,
+          "bank": -2.3,
+          "grade": 0,
+          "mode": "first",
+          "yaw": 21.795,
+          "pitch": -4,
+          "arm": 0,
+          "safe": true,
+          "retracted": false,
+          "own": false,
+          "horizon": 0,
+          "eyeBodyY": 1.631,
+          "seatM": 0,
+          "forwardHeld": true,
+          "choices": false,
+          "driveReady": true,
+          "board": false,
+          "exit": true,
+          "stick": false,
+          "foot": [
+            0
+          ],
+          "walk": 0,
+          "heading": 4.153,
+          "grounded": false,
+          "gaze": [
+            0.926255,
+            -0.069756,
+            0.370386
+          ],
+          "arrow": "LEFT",
+          "signalBranch": "siding",
+          "signalStatus": "opened",
+          "lever": 0.49,
+          "signalTravel": false,
+          "screen": [
+            -0.7252,
+            -0.0766,
+            1.025
+          ],
+          "bearings": [
+            0,
+            -50.18
+          ]
+        },
+        "egress": {
+          "text": "试玩 QA 6 · 铜脉线 · 步道　0.00 m/s\n← 支线 · 采掘站 · 前进 · 29.77 m\n左倾 6.9°\n靠近停稳的矿车 · 可上车",
+          "m": 29.77,
+          "v": 0,
+          "back": false,
+          "riding": false,
+          "bank": -6.9,
+          "grade": 0,
+          "mode": "first",
+          "yaw": 21.795,
+          "pitch": -4,
+          "arm": 0,
+          "safe": true,
+          "retracted": false,
+          "own": false,
+          "horizon": 0,
+          "eyeBodyY": 0,
+          "seatM": 0,
+          "forwardHeld": false,
+          "choices": false,
+          "driveReady": false,
+          "board": true,
+          "exit": false,
+          "stick": true,
+          "foot": [
+            27.1495,
+            142.512,
+            10.4631
+          ],
+          "walk": 0,
+          "heading": -26.252,
+          "grounded": true,
+          "gaze": [
+            0.926255,
+            -0.069756,
+            0.370386
+          ],
+          "arrow": "LEFT",
+          "signalBranch": "siding",
+          "signalStatus": "opened",
+          "lever": 0.49,
+          "signalTravel": false,
+          "screen": [
+            -0.3983,
+            0.1352,
+            1.012
+          ],
+          "bearings": [
+            0,
+            -50.18
+          ]
+        }
+      }
+    },
+    "screenshots": {
+      "qa6-approach-warn": "66e37fe06916ba489bbb8d3b9813d52093cd04bf4229e12e2ea2faf90c54e0fd",
+      "qa6-stop-no-route": "ab006d4ce86f35895bac98707a1b46fe65542471e4f6d9823803632d3575e809",
+      "qa6-open-main": "f720dd2780b8831919772aece7c230796f2f9f73ac62f072213d38e1326fafc7",
+      "qa6-open-siding": "cd9a17dbcef608d331a1b266a2c0ea47b81a6541873bdbc65004ac001326ffcb",
+      "qa6-rejected": "e4463b457c345c1bfe9684d3c290e22979f1db5ca64e51a08a7b17be2173e736"
+    },
+    "syntheticSaveUnchanged": true,
+    "stationaryOccupancyNegative": {
+      "selected": {
+        "text": "试玩 QA 6 · 铜脉线 · 驾驶　0.00 m/s\n↑ 主线 · 翻坡 · 前进 · 19.36 m\n按住前进或后退，松手滑行",
+        "m": 19.36,
+        "v": 0,
+        "back": false,
+        "riding": true,
+        "bank": 0,
+        "grade": 0,
+        "mode": "first",
+        "yaw": 45,
+        "pitch": -4,
+        "arm": 0,
+        "safe": true,
+        "retracted": false,
+        "own": false,
+        "horizon": 0,
+        "eyeBodyY": 1.631,
+        "seatM": 0,
+        "forwardHeld": false,
+        "choices": true,
+        "driveReady": true,
+        "board": false,
+        "exit": true,
+        "stick": false,
+        "foot": [
+          0
+        ],
+        "walk": 0,
+        "heading": 45,
+        "grounded": false,
+        "gaze": [
+          0.705384,
+          -0.069756,
+          0.705384
+        ],
+        "arrow": "STRAIGHT",
+        "signalBranch": "main",
+        "signalStatus": "opened",
+        "lever": -0.49,
+        "signalTravel": false,
+        "screen": [
+          0.633,
+          0.2999,
+          0.9807
+        ],
+        "bearings": [
+          0,
+          -50.18
+        ]
+      },
+      "occupied": {
+        "text": "试玩 QA 6 · 铜脉线 · 驾驶　1.71 m/s\n主线 · 翻坡 · 前进 · 20.70 m\n道岔占用 · 已锁定",
+        "m": 20.7,
+        "v": 1.71,
+        "back": false,
+        "riding": true,
+        "bank": 0,
+        "grade": 0,
+        "mode": "first",
+        "yaw": 21.795,
+        "pitch": -4,
+        "arm": 0,
+        "safe": true,
+        "retracted": false,
+        "own": false,
+        "horizon": 0,
+        "eyeBodyY": 1.631,
+        "seatM": 0,
+        "forwardHeld": true,
+        "choices": true,
+        "driveReady": true,
+        "board": false,
+        "exit": true,
+        "stick": false,
+        "foot": [
+          0
+        ],
+        "walk": 0,
+        "heading": 45,
+        "grounded": false,
+        "gaze": [
+          0.926255,
+          -0.069756,
+          0.370386
+        ],
+        "arrow": "STRAIGHT",
+        "signalBranch": "main",
+        "signalStatus": "locked",
+        "lever": -0.49,
+        "signalTravel": false,
+        "screen": [
+          2.3303,
+          0.6152,
+          0.9436
+        ],
+        "bearings": [
+          0,
+          -50.18
+        ]
+      },
+      "safeStop": {
+        "text": "试玩 QA 6 · 铜脉线 · 步道　0.00 m/s\n主线 · 翻坡 · 前进 · 22.24 m\n靠近停稳的矿车 · 可上车",
+        "m": 22.24,
+        "v": 0,
+        "back": false,
+        "riding": false,
+        "bank": 0,
+        "grade": 0,
+        "mode": "first",
+        "yaw": 21.795,
+        "pitch": -4,
+        "arm": 0,
+        "safe": true,
+        "retracted": false,
+        "own": false,
+        "horizon": 0,
+        "eyeBodyY": 0,
+        "seatM": 0,
+        "forwardHeld": false,
+        "choices": false,
+        "driveReady": false,
+        "board": true,
+        "exit": false,
+        "stick": true,
+        "foot": [
+          18.0836,
+          142.512,
+          8.9403
+        ],
+        "walk": 0,
+        "heading": 45,
+        "grounded": true,
+        "gaze": [
+          0.926255,
+          -0.069756,
+          0.370386
+        ],
+        "arrow": "STRAIGHT",
+        "signalBranch": "main",
+        "signalStatus": "locked",
+        "lever": -0.49,
+        "signalTravel": false,
+        "screen": [
+          1.8371,
+          0.0639,
+          0.8952
+        ],
+        "bearings": [
+          0,
+          -50.18
+        ]
+      },
+      "framed": {
+        "text": "试玩 QA 6 · 铜脉线 · 驾驶　0.00 m/s\n主线 · 翻坡 · 前进 · 22.24 m\n道岔占用 · 已锁定",
+        "m": 22.24,
+        "v": 0,
+        "back": false,
+        "riding": true,
+        "bank": 0,
+        "grade": 0,
+        "mode": "first",
+        "yaw": 90.378,
+        "pitch": -4,
+        "arm": 0,
+        "safe": true,
+        "retracted": false,
+        "own": false,
+        "horizon": 0,
+        "eyeBodyY": 1.631,
+        "seatM": 0,
+        "forwardHeld": false,
+        "choices": true,
+        "driveReady": true,
+        "board": false,
+        "exit": true,
+        "stick": false,
+        "foot": [
+          0
+        ],
+        "walk": 0,
+        "heading": 45,
+        "grounded": false,
+        "gaze": [
+          -0.006586,
+          -0.069756,
+          0.997542
+        ],
+        "arrow": "STRAIGHT",
+        "signalBranch": "main",
+        "signalStatus": "locked",
+        "lever": -0.49,
+        "signalTravel": false,
+        "screen": [
+          0.288,
+          0.3493,
+          0.9749
+        ],
+        "bearings": [
+          0,
+          -50.18
+        ]
+      },
+      "refused": {
+        "text": "试玩 QA 6 · 铜脉线 · 驾驶　0.00 m/s\n主线 · 翻坡 · 前进 · 22.24 m\n道岔区有车，拒绝变轨",
+        "m": 22.24,
+        "v": 0,
+        "back": false,
+        "riding": true,
+        "bank": 0,
+        "grade": 0,
+        "mode": "first",
+        "yaw": 90.378,
+        "pitch": -4,
+        "arm": 0,
+        "safe": true,
+        "retracted": false,
+        "own": false,
+        "horizon": 0,
+        "eyeBodyY": 1.631,
+        "seatM": 0,
+        "forwardHeld": false,
+        "choices": true,
+        "driveReady": true,
+        "board": false,
+        "exit": true,
+        "stick": false,
+        "foot": [
+          0
+        ],
+        "walk": 0,
+        "heading": 45,
+        "grounded": false,
+        "gaze": [
+          -0.006586,
+          -0.069756,
+          0.997542
+        ],
+        "arrow": "STRAIGHT",
+        "signalBranch": "main",
+        "signalStatus": "denied",
+        "lever": -0.49,
+        "signalTravel": false,
+        "screen": [
+          0.288,
+          0.3493,
+          0.9749
+        ],
+        "bearings": [
+          0,
+          -50.18
+        ]
+      }
+    }
+  },
+  "android": "NOT RUN; no device attached",
+  "b25": "NOT MODIFIED",
+  "network": "not part of this package; future layout is outbound and inbound tracks with verified turntable",
+  "geometryAndActuation": {
+    "schema": "windstars.m01.qa6.signal.v1",
+    "routes": {
+      "main": {
+        "direction": "STRAIGHT",
+        "bearing": 0,
+        "arrow": "↑",
+        "name": "翻坡",
+        "label": "↑ 主线"
+      },
+      "siding": {
+        "direction": "LEFT",
+        "bearing": -50.1756600969342,
+        "arrow": "←",
+        "name": "采掘站",
+        "label": "← 支线"
+      }
+    },
+    "mirrored": {
+      "main": {
+        "direction": "STRAIGHT",
+        "bearing": 0,
+        "arrow": "↑",
+        "name": "翻坡",
+        "label": "↑ 主线"
+      },
+      "siding": {
+        "direction": "RIGHT",
+        "bearing": 50.1756600969342,
+        "arrow": "→",
+        "name": "采掘站",
+        "label": "→ 支线"
+      }
+    },
+    "transitionTicksWithoutArrow": [
+      [
+        "main",
+        14
+      ],
+      [
+        "siding",
+        28
+      ]
+    ],
+    "dt": 0.016666666666666666
+  }
+}

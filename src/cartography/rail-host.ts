@@ -10,6 +10,7 @@ import { createServiceWalkway,type Landing } from "./rail-walkway";
 import { railFrame,railSteels,mountRailCut,wheelCenterM,bogieOffsets,type FrameSample } from "./rail-volume";
 import { createRailView } from "./rail-camera";
 import { bindRailStick } from "./rail-stick";
+import { mountJunctionIndication } from "./rail-signal";
 import { createRailCart, railCartPreset, type RailOrder } from "./rail-cart";
 import { compileRailLine, railLineReceipt, type RailBranch, type RailLine, type RailSpec, type RailVec } from "./rail-line";
 import type { Character } from "../character";
@@ -40,8 +41,8 @@ function cover(hero:Character) {
   };
 }
 
-export async function prepare({scene,renderer,camera,hero}:Host, qa?: {version:string;restart:()=>void;freeDrive?:boolean;threeD?:boolean;freeCamera?:boolean;analogWalk?:boolean}) {
-  const simple=qa?.freeDrive===true, dimensional=qa?.threeD===true, freer=qa?.freeCamera===true, analog=qa?.analogWalk===true;
+export async function prepare({scene,renderer,camera,hero}:Host, qa?: {version:string;restart:()=>void;freeDrive?:boolean;threeD?:boolean;freeCamera?:boolean;analogWalk?:boolean;junctionSignal?:boolean}) {
+  const simple=qa?.freeDrive===true, dimensional=qa?.threeD===true, freer=qa?.freeCamera===true, analog=qa?.analogWalk===true, signalPreview=qa?.junctionSignal===true;
   if(freer)hero.root.traverse(o=>{if(o instanceof T.Mesh||o instanceof T.Line||o instanceof T.Sprite)o.layers.set(1);});
   const pose=(sample:FrameSample)=>railFrame(dimensional?sample:{...sample,bankRad:0});
   for(const child of scene.children)child.visible=child===hero.root;
@@ -161,6 +162,9 @@ export async function prepare({scene,renderer,camera,hero}:Host, qa?: {version:s
   const directionArrow=new T.Mesh(new T.ConeGeometry(.17,.52,4),green);
   directionArrow.position.set(0,1.65,.19);signal.add(directionArrow);
   const lever=box(signal,palette.copper,[.063,.61,.063],new V(.19,.64,.20));
+  const junctionSignal=signalPreview?mountJunctionIndication(line,root,(p,size,yaw)=>
+    viewSolids.add(physics.box(p.x,p.y,p.z,...size,yaw))):null;
+  if(junctionSignal)signal.visible=false;
   for(const [color,rows] of instances){
     const n=new T.InstancedMesh(boxGeom,mat(color),rows.length),mx=new T.Matrix4();
     for(const [i,m] of rows.entries())n.setMatrixAt(i,mx.compose(m.p,m.q,new V(...m.size)));
@@ -458,7 +462,8 @@ export async function prepare({scene,renderer,camera,hero}:Host, qa?: {version:s
   }
   for(const [id,label] of Object.entries(labels)){
     const button=document.createElement("button");
-    button.dataset.rail=id;button.textContent=label;
+    button.dataset.rail=id;button.textContent=(id==="main"||id==="siding")&&junctionSignal?
+      junctionSignal.routes[id].label:label;
     (id==="main"||id==="siding"?choiceUI:ui.querySelector("footer")!).append(button);buttons.set(id,button);
     if(simple&&["left","right","forward","backward"].includes(id))holdPointer(button,id);
     else if(id==="left"||id==="right"){
@@ -572,7 +577,9 @@ export async function prepare({scene,renderer,camera,hero}:Host, qa?: {version:s
       walkVelocity=(offset-(before.clone().sub(dock.point).dot(dock.f)))/step;
     }
     if(simple){
-      if(transfer||exitPending)vehicle.input("brake");
+      const state=vehicle.view();
+      const switching=junctionSignal?.indicator.step(state.choice?state.branch:null,step);
+      if(transfer||exitPending||switching)vehicle.input("brake");
       else driver.apply(mounted?intent.sign():0,step);
     }
     vehicle.step(step);
@@ -678,6 +685,18 @@ export async function prepare({scene,renderer,camera,hero}:Host, qa?: {version:s
     green.color.setHex(color);
     directionArrow.rotation.z=state.branch==="main"?-.40:-1.95;
     lever.rotation.z=state.branch==="main"?-.33:.33;
+    const switchRejected=why==="SWITCH_OCCUPIED"||why==="ROUTE_RESERVED"||why==="SWITCH_APPROACH";
+    const indication=junctionSignal?.draw({occupied:state.occupied,denied:switchRejected});
+    if(indication&&junctionSignal){
+      const c=renderer.domElement.dataset;
+      c.signalArrow=indication.display;c.signalBranch=indication.branch??"";
+      c.signalStatus=indication.status;c.signalLeverRad=indication.lever.toFixed(5);
+      c.signalTravel=String(indication.travel);
+      camera.updateMatrixWorld();
+      c.signalScreen=new V(indication.distances.x,indication.distances.y+2.03,indication.distances.z)
+        .project(camera).toArray().map(x=>x.toFixed(4)).join(",");
+      c.signalApproachBearingsDeg=[junctionSignal.routes.main.bearing,junctionSignal.routes.siding.bearing].map(x=>x.toFixed(2)).join(",");
+    }
     const commandNote:Record<string,string>={SWITCH_OCCUPIED:"道岔区有车，拒绝变轨",ROUTE_RESERVED:"回到分岔前才可变轨",
       SWITCH_APPROACH:"已进入道岔制动区，拒绝变轨",BRAKE_BEFORE_REVERSE:"请制动停稳后换向",EMERGENCY_LATCH:"急停未完成"};
     const previousTips=why?(commandNote[why]??why):state.blockedBy?"前方障碍，制动保护":mounted?
@@ -690,7 +709,7 @@ export async function prepare({scene,renderer,camera,hero}:Host, qa?: {version:s
     const tips=!simple?previousTips:why?(commandNote[why]??why):exitPending?"制动停车 · 停稳后下车":
       transfer?(transfer.onto?"上车中":"下车中"):!mounted?
         (analog?(canBoard?"靠近停稳的矿车 · 可上车":"摇杆移动 · 拖动画面转视角"):"沿步道走到矿车旁，再上车"):
-      state.occupied?"道岔占用 · 已锁定":state.switchContext&&!state.choice?
+      state.occupied?"道岔占用 · 已锁定":indication?.travel?"道岔正在切换 · 已收动力":state.switchContext&&!state.choice?
         (state.reason==="SWITCH_WAIT"?"已在道岔前停稳 · 请选择路线":"接近道岔 · 请选择路线"):
       intent.conflict()?"方向冲突 · 已收动力":driver.view().label==="REVERSAL_BRAKE"?"反向制动":
       driver.view().label==="DWELL"?"停稳 · 准备换向":state.blockedBy?"前方障碍 · 已保护":
@@ -702,7 +721,8 @@ export async function prepare({scene,renderer,camera,hero}:Host, qa?: {version:s
       Math.abs(rollDeg)>.7?(rollDeg>0?"右倾 ":"左倾 ")+Math.abs(rollDeg).toFixed(1)+"°":"",
     ].filter(Boolean).join(" · "):"";
     output.textContent=(qa ? "试玩 "+qa.version+" · " : "")+(seated?"铜脉线 · 驾驶":"铜脉线 · 步道")+"　"+Math.abs(state.v).toFixed(2)+" m/s\n"+
-      (simple&&!state.choice?"路线未选":state.branch==="main"?"主线 · 翻坡":"支线 · 采掘站")+
+      (simple&&!state.choice?"路线未选":(indication?.branch&&!state.occupied&&state.direction===1?
+         junctionSignal!.routes[indication.branch].arrow+" ":"")+(state.branch==="main"?"主线 · 翻坡":"支线 · 采掘站"))+
       " · "+(state.direction===1?"前进":"倒车")+(simple?" · "+state.s.toFixed(2)+" m":"")+(angleText?"\n"+angleText:"")+"\n"+tips;
     choiceUI.hidden=!simple||!seated||!state.switchContext||!!transfer||exitPending;
     for(const [id,b] of buttons){
