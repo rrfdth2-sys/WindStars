@@ -2,6 +2,9 @@
 
 ## 最新跨会话交接 · 2026-12-13（优先于下文历史）
 
+### M02 双线后续连接否决 · 2026-12-16 UTC+8
+[两线步行换乘勘测 ca75205](https://github.com/rrfdth2-sys/WindStars/commit/ca752051e0ad6f8924bb673595b8ca6864386d1e)：夹口水平 5.408m / 高差 20.582m；绕现有栖月桥约 323m 的自然野地变体仅旧地形离散通过，无双线共存触控；无证据表明新铁路截断旧正式道路。连续换乘 HOLD，不造线/传送。[玉谷南直线就地闭环负例 6bd3a76](https://github.com/rrfdth2-sys/WindStars/commit/6bd3a768dc1fa8945844a1b4e454272bdac2c3b1)：101.458m几何环半径6.071m但南绕伤旧水与石且需大挖填、北绕侵朝灯山道，均不施工。下一批若选闭环需另择开阔可到站区域，不再重复固定玉谷两端的相似调参。双线5站实测基线完整保存，Web恢复包已私下逐字节回验，B25冻结，Android未测、未签发。
+
 ### M02 同一大世界双线五站 · 2026-12-16 UTC+8
 [联合源码及实测 7a10d4b](https://github.com/rrfdth2-sys/WindStars/commit/7a10d4b1704a085a4f12cbe733dbd2eb080f2232)。保留 91.381m 溪风村三站自选经停，增 [玉谷南数据 90b4782](https://github.com/rrfdth2-sys/WindStars/commit/90b4782b37d6bcd1b4d1f48fd3e4e0e2e26495a79f0262) 与 [31.5m 两站单线实驾 e40242d](https://github.com/rrfdth2-sys/WindStars/commit/e40242dd9f1918c031c282b5b0f74db9c8473ff6)。同一 77 文件 Web 构建 SHA `723648a28903c94410a15db8407e0b274967083a78010213d8d3575bcf7283ca`，各自以旧档实际走进站、触控上车与短程运行；另一车零速、无授权；全域 5 站/11 段/2 车金线仅本线，地图暂停／关闭制动，原槽字节不变。[双线地图合同 4a8f4e5](https://github.com/rrfdth2-sys/WindStars/commit/4a8f4e584735818ee41fabcf7cb37202d984eee5) 保留稳定ID与隔离，未虚构连通/传送。两个各自全程实测见已有回执，未声称同会话跨区步行；正在只沿原有路径勘测两线间步行换乘。B25/正式地图未变，无APK/签发，Android NOT RUN。
 
