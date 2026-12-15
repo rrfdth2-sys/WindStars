@@ -10,11 +10,19 @@ type Frame={focus:T.Vector3;eye:T.Vector3;along:T.Vector3;bankRad:number};
 export function createRailView(canvas:HTMLCanvasElement,camera:T.PerspectiveCamera,world:R.World,
   blocks:(c:R.Collider)=>boolean){
   const probe=new R.Ball(.19),eyeProbe=new R.Ball(.075);
-  const third={yaw:39*rad,pitch:23*rad},first={yaw:0,pitch:-4*rad};
+  // One world-space gaze whose positive yaw turns right (X forward, +Z right).
+  // Third-person reverses the complete look vector for its arm; it does not
+  // reinterpret the horizontal drag as an orbit-angle with opposite sign.
+  let yaw:number|null=null,pitch=-23*rad,bearing=0;
+  const gaze=()=>new V(Math.cos(yaw??bearing)*Math.cos(pitch),Math.sin(pitch),Math.sin(yaw??bearing)*Math.cos(pitch));
+  const limitPitch=(a:number)=>T.MathUtils.clamp(a,mode==="first"?-.84:-1.06,mode==="first"?.87:.35);
   let mode:Mode="third",pointer:number|null=null,lastX=0,lastY=0,length=5.85,roll=0;
   const unobstructed=(p:T.Vector3,shape:R.Shape)=>
     !world.intersectionWithShape(p,Q0,shape,undefined,undefined,undefined,undefined,blocks);
-  function stopDrag(){pointer=null;}
+  function stopDrag(){
+    const id=pointer;pointer=null;
+    if(id!==null&&canvas.hasPointerCapture(id))canvas.releasePointerCapture(id);
+  }
   canvas.style.pointerEvents="auto";
   canvas.style.touchAction="none";
   canvas.addEventListener("pointerdown",e=>{
@@ -24,9 +32,8 @@ export function createRailView(canvas:HTMLCanvasElement,camera:T.PerspectiveCame
   });
   canvas.addEventListener("pointermove",e=>{
     if(e.pointerId!==pointer)return;
-    const a=mode==="first"?first:third;
-    a.yaw=wrap(a.yaw-(e.clientX-lastX)*.009);
-    a.pitch=T.MathUtils.clamp(a.pitch+(e.clientY-lastY)*.007,mode==="first"?-.84:-.35,mode==="first"?.87:1.06);
+    yaw=wrap((yaw??bearing)+(e.clientX-lastX)*.009);
+    pitch=limitPitch(pitch-(e.clientY-lastY)*.007);
     lastX=e.clientX;lastY=e.clientY;
   });
   const release=(e:PointerEvent)=>{if(pointer===e.pointerId)stopDrag();};
@@ -34,14 +41,15 @@ export function createRailView(canvas:HTMLCanvasElement,camera:T.PerspectiveCame
   canvas.addEventListener("pointercancel",release);
   canvas.addEventListener("lostpointercapture",release);
   canvas.addEventListener("contextmenu",e=>e.preventDefault());
-  function use(next:Mode){mode=next;length=5.85;stopDrag();}
+  function use(next:Mode){mode=next;pitch=limitPitch(pitch);length=5.85;stopDrag();}
   function reset(){
-    third.yaw=39*rad;third.pitch=23*rad;first.yaw=0;first.pitch=-4*rad;
+    yaw=wrap(bearing+(mode==="third"?-39:0)*rad);pitch=(mode==="third"?-23:-4)*rad;
     stopDrag();
   }
   let retracted=false;
   function draw({focus,eye,along,bankRad}:Frame,dt:number) {
-    const horizontal=along.clone().setY(0).normalize(),side=horizontal.clone().cross(up);
+    bearing=Math.atan2(along.z,along.x);
+    if(yaw===null)reset();
     let eyeSafe=unobstructed(eye,eyeProbe);
     if(mode==="first"&&!eyeSafe){
       // Try a modest head-height clearance before using the protected orbit.
@@ -52,9 +60,7 @@ export function createRailView(canvas:HTMLCanvasElement,camera:T.PerspectiveCame
       if(!eyeSafe)use("third");
     }
     if(mode==="first"){
-      const aim=horizontal.clone().multiplyScalar(Math.cos(first.yaw))
-        .addScaledVector(side,Math.sin(first.yaw)).multiplyScalar(Math.cos(first.pitch))
-        .addScaledVector(up,Math.sin(first.pitch));
+      const aim=gaze();
       camera.near=.045;
       camera.position.copy(eye);camera.lookAt(eye.clone().add(aim));
       camera.layers.disable(1);
@@ -67,8 +73,7 @@ export function createRailView(canvas:HTMLCanvasElement,camera:T.PerspectiveCame
         if(unobstructed(pivot,probe))break;
         pivot.copy(focus).addScaledVector(up,h);
       }
-      const ray=horizontal.multiplyScalar(-Math.cos(third.yaw)).addScaledVector(side,Math.sin(third.yaw))
-        .multiplyScalar(Math.cos(third.pitch)).addScaledVector(up,Math.sin(third.pitch)).normalize();
+      const ray=gaze().negate();
       const d=5.85;
       const hit=world.castShape(pivot,Q0,ray.clone().multiplyScalar(d),probe,.028,1,true,
         undefined,undefined,undefined,undefined,blocks);
@@ -87,10 +92,10 @@ export function createRailView(canvas:HTMLCanvasElement,camera:T.PerspectiveCame
     }
     camera.updateProjectionMatrix();
     const clear=unobstructed(camera.position,mode==="first"?eyeProbe:probe);
-    const modeYaw=mode==="first"?first:third;
+    const actual=camera.getWorldDirection(new V());
     canvas.dataset.cameraMode=mode;
-    canvas.dataset.cameraYawDeg=(modeYaw.yaw/rad).toFixed(2);
-    canvas.dataset.cameraPitchDeg=(modeYaw.pitch/rad).toFixed(2);
+    canvas.dataset.cameraYawDeg=(Math.atan2(actual.z,actual.x)/rad).toFixed(3);
+    canvas.dataset.cameraPitchDeg=(Math.atan2(actual.y,Math.hypot(actual.x,actual.z))/rad).toFixed(3);
     canvas.dataset.cameraArmM=(mode==="first"?0:length).toFixed(3);
     canvas.dataset.cameraClear=String(clear);
     canvas.dataset.cameraRetracted=String(retracted);
@@ -98,5 +103,5 @@ export function createRailView(canvas:HTMLCanvasElement,camera:T.PerspectiveCame
     canvas.dataset.horizonDeg=(roll/rad).toFixed(3);
     return {mode,roll,clear,length,retracted};
   }
-  return {draw,stopDrag,reset,toggle:()=>use(mode==="first"?"third":"first"),mode:()=>mode};
+  return {draw,stopDrag,reset,gaze,toggle:()=>use(mode==="first"?"third":"first"),mode:()=>mode};
 }

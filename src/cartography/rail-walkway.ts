@@ -8,7 +8,7 @@ export const serviceWalkOffset=2.02,serviceWalkY=.5;
 export type Landing={at:T.Vector3;side:1|-1;s:number;branch:RailBranch};
 type Builder=(color:number,size:RailVec,p:T.Vector3,q?:T.Quaternion)=>void;
 export function createServiceWalkway(line:RailLine,scene:T.Group,world:R.World,add:Builder,
-  solid:(x:R.Collider)=>boolean, protectOtherTrack=false) {
+  solid:(x:R.Collider)=>boolean, protectOtherTrack=false, sweptShell=false) {
   const surfaces=new Set<R.Collider>(), painted=new Set<string>();
   const floor=new T.MeshLambertMaterial({color:0x695343,side:T.DoubleSide});
   const sole=new R.Capsule(.53,.27);
@@ -26,7 +26,48 @@ export function createServiceWalkway(line:RailLine,scene:T.Group,world:R.World,a
       refs.push({id:e.id,p:e.at(e.lengthM).position});
     }
   }
+  // Trim actual panels, not only their center point. The carriage is 2.40m
+  // long and changes yaw on the diverging curve. A neighboring edge that
+  // looks clear by its center can still run into the wagon end/corner.
+  const sweeps:{x:number;z:number;fx:number;fz:number;xMin:number;xMax:number;zMin:number;zMax:number}[]=[];
+  if(sweptShell){
+    const seen=new Set<string>();
+    for(const r of Object.values(line.routes))for(const e of r.edges){
+      if(seen.has(e.id))continue;seen.add(e.id);
+      const n=Math.ceil(e.lengthM/.18);
+      for(let i=0;i<=n;i++){
+        const sample=e.at(e.lengthM*i/n),[x,,z]=sample.position;
+        const [fx,,fz]=sample.tangent,k=1/Math.hypot(fx,fz),nx=fx*k,nz=fz*k;
+        const hx=Math.abs(nx)*1.37+Math.abs(nz)*.89,hz=Math.abs(nz)*1.37+Math.abs(nx)*.89;
+        sweeps.push({x,z,fx:nx,fz:nz,xMin:x-hx,xMax:x+hx,zMin:z-hz,zMax:z+hz});
+      }
+    }
+  }
+  function separatedPanel(panel:T.Vector3[]){
+    const xs=panel.map(p=>p.x),zs=panel.map(p=>p.z);
+    const xmin=Math.min(...xs),xmax=Math.max(...xs),zmin=Math.min(...zs),zmax=Math.max(...zs);
+    const limits=(vs:number[],half:number)=>Math.min(...vs)>half||Math.max(...vs)<-half;
+    const sides=panel.map((p,i)=>{
+      const q=panel[(i+1)%panel.length],dx=q.x-p.x,dz=q.z-p.z,n=Math.hypot(dx,dz);
+      return n>1e-7?[-dz/n,dx/n,p.x*(-dz/n)+p.z*(dx/n)]:[0,0,0];
+    });
+    return !sweeps.some(r=>{
+      if(r.xMin>xmax||r.xMax<xmin||r.zMin>zmax||r.zMax<zmin)return false;
+      if(limits(panel.map(p=>(p.x-r.x)*r.fx+(p.z-r.z)*r.fz),1.37)||
+        limits(panel.map(p=>(p.z-r.z)*r.fx-(p.x-r.x)*r.fz),.89))return false;
+      for(const [nx,nz,pmin] of sides){
+        const cap=Math.abs(nx*r.fx+nz*r.fz)*1.37+Math.abs(nz*r.fx-nx*r.fz)*.89;
+        const d=r.x*nx+r.z*nz-pmin;
+        const hi=Math.max(...panel.map(p=>p.x*nx+p.z*nz-pmin));
+        const lo=Math.min(...panel.map(p=>p.x*nx+p.z*nz-pmin));
+        if(d-cap>hi||d+cap<lo)return false;
+      }
+      return true;
+    });
+  }
   let skippedCrossings=0;
+  const panelClear=(previous:{position:RailVec;tangent:RailVec},current:{position:RailVec;tangent:RailVec},off:number)=>
+    separatedPanel([point(previous,off-.63),point(previous,off+.63),point(current,off+.63),point(current,off-.63)]);
   const clearTrack=(id:string,p:T.Vector3)=>!refs.some(r=>r.id!==id&&Math.abs(p.y-r.p[1])<.63&&
     (p.x-r.p[0])**2+(p.z-r.p[2])**2<1.19**2);
   for(const r of Object.values(line.routes))for(const e of r.edges){
@@ -41,7 +82,8 @@ export function createServiceWalkway(line:RailLine,scene:T.Group,world:R.World,a
           ...b.clone().addScaledVector(UP,-.10).toArray());
         else vertices.push(...a.toArray(),...b.toArray());
         const center=point(e.at(e.lengthM*(i-.5)/n),side*serviceWalkOffset);
-        const safe=clearTrack(e.id,center);
+        const safe=sweptShell?i>0&&panelClear(e.at(e.lengthM*(i-1)/n),p,side*serviceWalkOffset)
+          :clearTrack(e.id,center);
         if(i&&safe){
           if(protectOtherTrack){
             const k=(i-1)*4;indices.push(k,k+1,k+4,k+1,k+5,k+4,k,k+4,k+2,k+2,k+4,k+6,

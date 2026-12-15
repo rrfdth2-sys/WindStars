@@ -9,6 +9,7 @@ import { holdIntent,createHoldDriver } from "./rail-hold";
 import { createServiceWalkway,type Landing } from "./rail-walkway";
 import { railFrame,railSteels,mountRailCut,wheelCenterM,bogieOffsets,type FrameSample } from "./rail-volume";
 import { createRailView } from "./rail-camera";
+import { bindRailStick } from "./rail-stick";
 import { createRailCart, railCartPreset, type RailOrder } from "./rail-cart";
 import { compileRailLine, railLineReceipt, type RailBranch, type RailLine, type RailSpec, type RailVec } from "./rail-line";
 import type { Character } from "../character";
@@ -39,8 +40,8 @@ function cover(hero:Character) {
   };
 }
 
-export async function prepare({scene,renderer,camera,hero}:Host, qa?: {version:string;restart:()=>void;freeDrive?:boolean;threeD?:boolean;freeCamera?:boolean}) {
-  const simple=qa?.freeDrive===true, dimensional=qa?.threeD===true, freer=qa?.freeCamera===true;
+export async function prepare({scene,renderer,camera,hero}:Host, qa?: {version:string;restart:()=>void;freeDrive?:boolean;threeD?:boolean;freeCamera?:boolean;analogWalk?:boolean}) {
+  const simple=qa?.freeDrive===true, dimensional=qa?.threeD===true, freer=qa?.freeCamera===true, analog=qa?.analogWalk===true;
   if(freer)hero.root.traverse(o=>{if(o instanceof T.Mesh||o instanceof T.Line||o instanceof T.Sprite)o.layers.set(1);});
   const pose=(sample:FrameSample)=>railFrame(dimensional?sample:{...sample,bankRad:0});
   for(const child of scene.children)child.visible=child===hero.root;
@@ -49,7 +50,7 @@ export async function prepare({scene,renderer,camera,hero}:Host, qa?: {version:s
   const root=new T.Group(), light=new T.DirectionalLight(0xffe9cc,2.1);
   light.position.set(-12,16,9);
   scene.add(root,light,new T.HemisphereLight(0xc2e1f9,0x836856,2.35));
-  const physics=new Physics(), world=physics.world, viewSolids=new Set<R.Collider>();
+  const physics=new Physics(), world=physics.world, viewSolids=new Set<R.Collider>(), footGround=new Set<R.Collider>();
   const boxGeom=new T.BoxGeometry(1,1,1);
   const mat=(c:number)=>new T.MeshLambertMaterial({color:c});
   function box(parent:T.Group, c:number, size:[number,number,number], p:InstanceType<typeof V>,q=identity){
@@ -66,8 +67,11 @@ export async function prepare({scene,renderer,camera,hero}:Host, qa?: {version:s
     queue(color,[len+.006,h,w],a.clone().lerp(b,.5),q);
   }
   if(dimensional){
-    for(const part of mountRailCut(line,root,freer))viewSolids.add(world.createCollider(
-      R.ColliderDesc.trimesh(part.vertices,part.indices,R.TriMeshFlags.FIX_INTERNAL_EDGES)));
+    for(const [i,part] of mountRailCut(line,root,freer).entries()){
+      const collider=world.createCollider(R.ColliderDesc.trimesh(part.vertices,part.indices,R.TriMeshFlags.FIX_INTERNAL_EDGES));
+      viewSolids.add(collider);
+      if(i===0)footGround.add(collider); // only the gravel terrain, not arbitrary rocks
+    }
   }else queue(palette.soil,[88,.40,56],new V(26,141.41,11));
   if(freer){
     // A visible field abutment by the boarding platform is a real scene
@@ -219,6 +223,24 @@ export async function prepare({scene,renderer,camera,hero}:Host, qa?: {version:s
     box(cartObj,0x76554a,[.09,.38,1.14],new V(side*1.13,.76,0));
   }
   box(cartObj,palette.timber,[.39,.098,1.01],new V(-.18,.83,0));
+  if(analog){
+    // Fixed physical nose and tail; reverse never rotates the chassis or beam.
+    box(cartObj,0xd5b179,[.086,.12,.75],new V(1.196,.66,0));
+    const lamp=(x:number,y:number,z:number,color:number,r:number)=>{
+      cylinder(cartObj,r+.025,.086,0x26353b,new V(x,y,z)).rotation.z=Math.PI/2;
+      const face=new T.Mesh(new T.CircleGeometry(r,16),new T.MeshBasicMaterial({color}));
+      face.position.set(x+(x>0?.046:-.046),y,z);
+      face.rotation.y=(x>0?1:-1)*Math.PI/2;cartObj.add(face);
+    };
+    lamp(1.213,.90,0,0xffe0a4,.125);
+    lamp(-1.206,.81,-.34,0xdb4141,.057);lamp(-1.206,.81,.34,0xdb4141,.057);
+    box(cartObj,0x34434a,[.25,.082,.18],new V(-1.245,.51,0));
+    const eyelet=new T.Mesh(new T.TorusGeometry(.077,.017,8,14),mat(0xadb2ab));
+    eyelet.position.set(-1.39,.51,0);eyelet.rotation.x=Math.PI/2;cartObj.add(eyelet);
+    const beam=new T.SpotLight(0xffd79d,23,11.5,.43,.68,1.55);
+    beam.position.set(1.263,.90,0);beam.target.position.set(9.6,-.26,0);
+    cartObj.add(beam,beam.target); // local light, no shadow pass
+  }
   const rims:T.Group[]=[];
   for(const x of bogieOffsets)for(const z of [-line.gaugeM/2,line.gaugeM/2]){
     const g=bogies.get(x)??cartObj;
@@ -246,7 +268,23 @@ export async function prepare({scene,renderer,camera,hero}:Host, qa?: {version:s
   const walkway=simple?createServiceWalkway(line,root,world,(c,size,p)=>{
     box(root,c,[...size],p);
     if(freer)viewSolids.add(physics.box(p.x,p.y,p.z,...size));
-  },filters,freer):null;
+  },filters,freer,analog):null;
+  if(analog){
+    // Wider boarding apron at the starter track. Same visible surface and
+    // collider, joined to the walk strip, not a virtual movement plane.
+    const position=new V(3.4,142.5-.10-.009,3.38);
+    const size:[number,number,number]=[5.5,.20,1.46];
+    box(root,0x745c49,size,position);
+    const collider=physics.box(position.x,position.y,position.z,...size);
+    footGround.add(collider);viewSolids.add(collider);
+    for(const x of [1.1,3.4,5.7]){
+      const pos=new V(x,142.001,3.7);
+      box(root,palette.dark,[.25,.78,.31],pos);
+      viewSolids.add(physics.box(pos.x,pos.y,pos.z,.25,.78,.31));
+    }
+  }
+  const walkCart=analog?physics.box(-100,142,-100,2.49,.70,1.36):null;
+  const walkSolid=(c:R.Collider)=>footGround.has(c)||viewSolids.has(c)||!!walkway?.surfaces.has(c)||filters(c)||c===walkCart;
   const orbit=freer?createRailView(renderer.domElement,camera,world,c=>
     viewSolids.has(c)||!!walkway?.surfaces.has(c)||filters(c)):null;
   let casts=0,hits=0, obstacle:{c:R.Collider;m:T.Mesh<T.BoxGeometry,T.MeshLambertMaterial>}|null=null;
@@ -288,10 +326,32 @@ export async function prepare({scene,renderer,camera,hero}:Host, qa?: {version:s
   let held="", t=0,lastV=0,brakeNudge=0,cameraBank=0;
   const intent=holdIntent(),driver=createHoldDriver(vehicle);
   let walkS=line.homeM-1.33,walkBranch:RailBranch="main",walkSide:1|-1=1;
-  const foot=new V(), transferSeconds=.42;
+  const foot=new V(),oldFoot=new V(), walkKeys=new Set<string>(), transferSeconds=.42;
+  let walkYaw=-Math.PI/2,grounded=true;
+  const wish=new V(),relative=new V(),movement=new V(),footF=new V(),footRight=new V();
+  const down=new V(0,-1,0),walkClearance=new R.Capsule(.535,.275),walkRate=2.55;
+  function stepFoot(dx:T.Vector3){
+    physics.body.setTranslation(foot.clone().addScaledVector(up,.89),false);
+    world.propagateModifiedBodyPositionsToColliders();world.updateSceneQueries();
+    physics.controller.computeColliderMovement(physics.capsule,dx.clone().addScaledVector(up,-.03),
+      undefined,undefined,walkSolid);
+    const m=physics.controller.computedMovement();
+    if(Math.hypot(m.x,m.z)<1e-5)return false;
+    const next=foot.clone().add(new V(m.x,0,m.z)),top=next.clone().addScaledVector(up,.25);
+    const supported=(c:R.Collider)=>footGround.has(c)||!!walkway?.surfaces.has(c);
+    const hit=world.castRayAndGetNormal(new R.Ray(top,down),.48,true,undefined,undefined,undefined,undefined,supported);
+    if(!hit||hit.normal.y<.70)return false;
+    next.y=top.y-hit.timeOfImpact+.015;
+    if(Math.abs(next.y-foot.y)>.24)return false;
+    if(world.intersectionWithShape(next.clone().addScaledVector(up,.895),identity,walkClearance,
+      undefined,undefined,undefined,undefined,walkSolid))return false;
+    foot.copy(next);return true;
+  }
   let transfer:{onto:boolean,spot:Landing,time:number}|null=null,exitPending=false,exitDwell=0;
   const walkPoint=()=>{if(simple)return foot.clone();const d=dockByKey.get(station)!;return d.point.clone().addScaledVector(d.f,offset);};
-  function moveRider(spot:Landing,onto:boolean){intent.clear();driver.park();transfer={onto,spot,time:0};}
+  function moveRider(spot:Landing,onto:boolean){
+    intent.clear();stick?.clear();walkKeys.clear();driver.park();transfer={onto,spot,time:0};
+  }
 
   const eventLog:{tick:number;op:string;accepted:boolean;reason:string}[]=[];
   const cameraFocus=new V(),viewPosition=new V(),actorMotion=new MotionSample();
@@ -304,17 +364,25 @@ export async function prepare({scene,renderer,camera,hero}:Host, qa?: {version:s
     return !!support&&!world.intersectionWithShape(at.clone().addScaledVector(up, .90),identity,
       new R.Capsule(.53,.27),undefined,undefined,undefined,undefined,filters);
   };
+  const boardingSpot=(state:ReturnType<typeof vehicle.view>)=>{
+    if(!walkway||state.v!==0)return null;
+    const opposite=walkSide===1?-1:1;
+    const candidates=[walkway.landing(state.branch,state.s,walkSide),
+      ...(analog?[walkway.landing(state.branch,state.s,opposite)]:[])];
+    const p=walkPoint();
+    return candidates.find((s):s is Landing=>!!s&&
+      p.distanceTo(s.at)<=(analog?.66:.57)&&walkway.clearPath(s))??null;
+  };
   function order(op:string){
     const before=vehicle.view();
     why="";
     if(transfer)return;
     if(walkway&&op==="board"){
       if(mounted)return;
-      const spot=walkway.landing(before.branch,before.s,walkSide);
+      const spot=boardingSpot(before);
       if(before.v!==0)why="等矿车完全停稳再上车";
-      else if(!spot||walkPoint().distanceTo(spot.at)>.57)why="走到车旁，再点上车";
-      else if(!walkway.clearPath(spot))why="这侧上车通道被挡";
-      else{mounted=true;boardCount++;moveRider(spot,true);}
+      else if(!spot)why="走到车旁的安全步道，再点上车";
+      else{walkSide=spot.side;mounted=true;boardCount++;moveRider(spot,true);}
       return;
     }
     if(walkway&&op==="exit"){
@@ -340,13 +408,38 @@ export async function prepare({scene,renderer,camera,hero}:Host, qa?: {version:s
     if(eventLog.length>128)eventLog.shift();
   }
   const labels:Record<string,string>=simple?
-    {left:"◀左",right:"右▶",board:"上车",forward:"前进",backward:"后退",exit:"下车",main:"主线",siding:"支线"}:{left:"◀左",right:"右▶",board:"上车",power:"牵引",coast:"滑行",brake:"制动",
+    {...(analog?{}:{left:"◀左",right:"右▶"}),board:"上车",forward:"前进",backward:"后退",exit:"下车",main:"主线",siding:"支线"}:{left:"◀左",right:"右▶",board:"上车",power:"牵引",coast:"滑行",brake:"制动",
     reverse:"换向",switch:"道岔",exit:"下车",emergency:"急停"};
   const ui=document.createElement("section");ui.id="rail-game";
-  ui.innerHTML='<style>body #hud,html body:not(.hidden) #touch,body #touch,body #camera,body #toast{display:none!important}#world{pointer-events:none}#rail-game{position:fixed;inset:0;z-index:10;display:flex;flex-flow:column;justify-content:space-between;padding:10px;pointer-events:none;color:#fff6e0;font:650 clamp(12px,1.7vw,17px)/1.4 system-ui}#rail-game header,#rail-game footer{display:flex;gap:6px;justify-content:space-between;align-items:flex-start}#rail-game footer{justify-content:center;flex-wrap:wrap}#rail-game button,#rail-game output{pointer-events:auto;touch-action:none;background:#143047ee;border:1px solid #afc3b4;border-radius:11px;color:inherit;min-height:44px;min-width:47px;padding:7px 9px;font:inherit;user-select:none}#rail-game button{white-space:nowrap;width:auto;height:auto;line-height:1.16}#rail-game .rail-choice{display:flex;gap:6px;margin-right:auto;pointer-events:auto}#rail-game .rail-choice[hidden]{display:none}#rail-game [aria-disabled="true"]{border-color:#f7bd55}#rail-game [data-rail=forward],#rail-game [data-rail=backward]{min-width:82px;min-height:49px}#rail-game .view-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}#rail-game .view-actions button[hidden]{display:none}#rail-game output{white-space:pre-line;max-width:70vw}#rail-game button[hidden]{display:none}#rail-game button[data-on="true"]{background:#215944}#rail-game button[data-rail="emergency"]{background:#8f3b39}@media(max-width:520px){#rail-game footer{max-width:410px;margin:0 auto}#rail-game button{padding:5px 7px}}</style><header><output></output><div class="rail-choice" hidden></div><div class="view-actions"><button data-rail="view" hidden>第一人称</button><button data-rail="view-reset" hidden title="重置视角" aria-label="重置视角">↺</button><button data-rail="leave">退出试验</button></div></header><footer></footer>';
+  ui.innerHTML='<style>body #hud,html body:not(.hidden) #touch,body #touch,body #camera,body #toast{display:none!important}#world{pointer-events:none}#rail-game{position:fixed;inset:0;z-index:10;display:flex;flex-flow:column;justify-content:space-between;padding:10px;pointer-events:none;color:#fff6e0;font:650 clamp(12px,1.7vw,17px)/1.4 system-ui}#rail-game header,#rail-game footer{display:flex;gap:6px;justify-content:space-between;align-items:flex-start}#rail-game footer{justify-content:center;flex-wrap:wrap}#rail-game button,#rail-game output{pointer-events:auto;touch-action:none;background:#143047ee;border:1px solid #afc3b4;border-radius:11px;color:inherit;min-height:44px;min-width:47px;padding:7px 9px;font:inherit;user-select:none}#rail-game button{white-space:nowrap;width:auto;height:auto;line-height:1.16}#rail-game .rail-choice{display:flex;gap:6px;margin-right:auto;pointer-events:auto}#rail-game .rail-choice[hidden]{display:none}#rail-game [aria-disabled="true"]{border-color:#f7bd55}#rail-game [data-rail=forward],#rail-game [data-rail=backward]{min-width:82px;min-height:49px}#rail-game .view-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}#rail-game .view-actions button[hidden]{display:none}#rail-game output{white-space:pre-line;max-width:70vw}#rail-game button[hidden]{display:none}#rail-game button[data-on="true"]{background:#215944}#rail-game .rail-stick{position:absolute;bottom:max(15px,env(safe-area-inset-bottom));left:max(20px,env(safe-area-inset-left));width:clamp(82px,12vw,110px);aspect-ratio:1;border:1px solid #e4f2ecdc;border-radius:50%;background:#182e3b85;display:grid;place-items:center;pointer-events:auto;touch-action:none;user-select:none}#rail-game .rail-stick[hidden]{display:none}#rail-game .rail-stick i{display:block;width:40%;aspect-ratio:1;background:#e7f6f4af;box-shadow:0 0 6px #1118;border-radius:50%;pointer-events:none}#rail-game.analog footer{justify-content:flex-end;align-self:flex-end;margin:0 6px max(5px,env(safe-area-inset-bottom)) 0}#rail-game button[data-rail="emergency"]{background:#8f3b39}@media(max-width:520px){#rail-game footer{max-width:410px;margin:0 auto}#rail-game button{padding:5px 7px}}</style><header><output></output><div class="rail-choice" hidden></div><div class="view-actions"><button data-rail="view" hidden>第一人称</button><button data-rail="view-reset" hidden title="重置视角" aria-label="重置视角">↺</button><button data-rail="leave">退出试验</button></div></header><footer></footer>';
   document.body.append(ui);
+  const stickControl=analog?document.createElement("div"):null;
+  const stick=stickControl?bindRailStick((()=>{
+    ui.classList.add("analog");stickControl.className="rail-stick";stickControl.setAttribute("role","group");
+    stickControl.setAttribute("aria-label","移动摇杆");stickControl.dataset.rail="joystick";
+    stickControl.innerHTML="<i></i>";ui.append(stickControl);return stickControl;
+  })()):null;
   const output=ui.querySelector("output")!, choiceUI=ui.querySelector<HTMLDivElement>(".rail-choice")!,
     buttons=new Map<string,HTMLButtonElement>();
+  function activate(button:HTMLButtonElement,action:()=>void){
+    if(!analog){button.onclick=action;return;}
+    // The click synthesized after a look drag can be suppressed by mobile
+    // browsers. Give a tap its own pointer-up action, and keep keyboard activation.
+    let owner:number|null=null;
+    button.onpointerdown=e=>{
+      if(owner!==null||button.disabled||button.hidden||e.button!==0)return;
+      owner=e.pointerId;button.setPointerCapture(owner);e.preventDefault();
+    };
+    button.onpointerup=e=>{
+      if(owner!==e.pointerId)return;
+      owner=null;
+      const p=button.getBoundingClientRect();
+      if(!button.hidden&&!button.disabled&&e.clientX>=p.left-5&&e.clientX<=p.right+5&&
+        e.clientY>=p.top-5&&e.clientY<=p.bottom+5)action();
+    };
+    button.onlostpointercapture=button.onpointercancel=e=>{if(e.pointerId===owner)owner=null;};
+    button.onclick=e=>{if(e.detail===0&&!button.hidden&&!button.disabled)action();};
+  }
   function holdPointer(button:HTMLButtonElement,id:string){
     const sign=id==="left"||id==="backward"?-1:1,isDriving=id==="forward"||id==="backward";
     const token=(n:number)=>"p:"+n;
@@ -371,22 +464,27 @@ export async function prepare({scene,renderer,camera,hero}:Host, qa?: {version:s
     else if(id==="left"||id==="right"){
       button.onpointerdown=e=>{button.setPointerCapture(e.pointerId);held=id;};
       button.onpointerup=button.onpointercancel=button.onlostpointercapture=()=>{if(held===id)held="";};
-    }else button.onclick=()=>order(id);
+    }else activate(button,()=>order(id));
   }
   const leave=ui.querySelector<HTMLButtonElement>('button[data-rail="leave"]')!;
   if(qa)leave.textContent="回到起点";
-  leave.onclick=qa?.restart??(()=>location.replace("/"));
+  activate(leave,qa?.restart??(()=>location.replace("/")));
   const viewToggle=ui.querySelector<HTMLButtonElement>('button[data-rail="view"]')!;
   const viewReset=ui.querySelector<HTMLButtonElement>('button[data-rail="view-reset"]')!;
   if(orbit){
     viewToggle.hidden=viewReset.hidden=false;
-    viewToggle.onclick=()=>orbit.toggle();
-    viewReset.onclick=()=>orbit.reset();
+    activate(viewToggle,()=>orbit.toggle());
+    activate(viewReset,()=>orbit.reset());
   }
   const keymap:Record<string,string>=simple?
     {KeyA:"left",KeyD:"right",KeyF:"board",KeyX:"exit",ArrowRight:"forward",ArrowLeft:"backward"}:{KeyA:"left",KeyD:"right",KeyF:"board",KeyX:"exit",KeyW:"power",KeyN:"coast",
     KeyB:"brake",KeyR:"reverse",KeyT:"switch",Space:"emergency"};
   addEventListener("keydown",e=>{
+    if(analog&&["KeyW","KeyA","KeyS","KeyD"].includes(e.code)){
+      e.preventDefault();e.stopImmediatePropagation();
+      if(!mounted&&!transfer&&!e.repeat)walkKeys.add(e.code);
+      return;
+    }
     const key=keymap[e.code];
     if(!key)return;
     e.preventDefault();e.stopImmediatePropagation();
@@ -396,14 +494,14 @@ export async function prepare({scene,renderer,camera,hero}:Host, qa?: {version:s
     }else if(key==="left"||key==="right")held=key;
     else if(!e.repeat)order(key);
   },true);
-  addEventListener("keyup",e=>{if(simple)intent.release("k:"+e.code);else if(keymap[e.code]===held)held="";},true);
-  const focusLoss=()=>{held="";orbit?.stopDrag();if(simple){intent.clear();driver.park();}else if(mounted)order("brake");};
+  addEventListener("keyup",e=>{walkKeys.delete(e.code);if(simple)intent.release("k:"+e.code);else if(keymap[e.code]===held)held="";},true);
+  const focusLoss=()=>{held="";walkKeys.clear();stick?.clear();orbit?.stopDrag();if(simple){intent.clear();driver.park();}else if(mounted)order("brake");};
   addEventListener("blur",focusLoss);document.addEventListener("visibilitychange",()=>{if(document.hidden)focusLoss();});
   if(walkway){
     world.updateSceneQueries();
     const ground=walkway.landing(walkBranch,walkS,walkSide);
     if(!ground)throw Error("rail: no safe spawn footing");
-    foot.copy(ground.at);
+    foot.copy(ground.at);oldFoot.copy(foot);
   }
   physics.body.setTranslation(walkPoint().addScaledVector(up,.89),true);
   world.propagateModifiedBodyPositionsToColliders();world.updateSceneQueries();
@@ -417,17 +515,39 @@ export async function prepare({scene,renderer,camera,hero}:Host, qa?: {version:s
     },testBlocker:hazard}:{}),
     step(){
     const before=walkPoint();
+    oldFoot.copy(foot);
     if(transfer){
       transfer.time+=step;
       if(transfer.time>=transferSeconds){
         if(!transfer.onto){
           mounted=false;exitCount++;walkS=transfer.spot.s;walkBranch=transfer.spot.branch;
-          walkSide=transfer.spot.side;foot.copy(transfer.spot.at);
+          walkSide=transfer.spot.side;foot.copy(transfer.spot.at);oldFoot.copy(foot);
         }
         transfer=null;
       }
     }
-    if(walkway&&!mounted){
+    if(analog&&walkway&&!mounted){
+      const axes=stick?.axes()??{x:0,y:0};
+      const sign=(a:string,b:string)=>Number(walkKeys.has(a))-Number(walkKeys.has(b));
+      const x=axes.x+sign("KeyD","KeyA"),y=axes.y+sign("KeyW","KeyS");
+      footF.copy(orbit!.gaze()).setY(0).normalize();
+      footRight.crossVectors(footF,up).normalize();
+      wish.copy(footF).multiplyScalar(y).addScaledVector(footRight,x).clampLength(0,1).multiplyScalar(step*walkRate);
+      if(wish.lengthSq()>1e-9){
+        const last=pose(vehicle.at(1));
+        if(walkCart){
+          walkCart.setTranslation(last.p.clone().addScaledVector(last.u,.78));walkCart.setRotation(last.q);
+        }
+        stepFoot(wish);
+      }
+      movement.subVectors(foot,oldFoot);
+      walkVelocity=Math.hypot(movement.x,movement.z)/step;
+      if(walkVelocity>.04){
+        const desiredYaw=Math.atan2(-movement.x,-movement.z),d=desiredYaw-walkYaw;
+        walkYaw+=Math.atan2(Math.sin(d),Math.cos(d))*(1-Math.exp(-step*18));
+      }
+      grounded=true; // stepFoot refuses steps lacking actual terrain/deck support.
+    }else if(walkway&&!mounted){
       const at=Math.max(.45,Math.min(line.routes[walkBranch].lengthM-.45,walkS+intent.sign()*step*2.15));
       const point=at!==walkS?walkway.landing(walkBranch,at,walkSide):null;
       walkVelocity=0;
@@ -470,8 +590,8 @@ export async function prepare({scene,renderer,camera,hero}:Host, qa?: {version:s
     const after=vehicle.view();
     brakeNudge=T.MathUtils.damp(brakeNudge,T.MathUtils.clamp((lastV-after.v)/step*.012,-.04,.04),9,step);
     lastV=after.v;
-    const facing=dockByKey.get(station)!.yaw;
-    actorMotion.observe(step,mounted?new V():walkPoint().sub(before),facing,Math.abs(walkVelocity)>.015&&!mounted?"walk":"idle",
+    const facing=analog?walkYaw:dockByKey.get(station)!.yaw;
+    actorMotion.observe(step,mounted?new V():relative.subVectors(walkPoint(),before),facing,Math.abs(walkVelocity)>.015&&!mounted?"walk":"idle",
       !mounted,0,0);
   },draw(dt:number,alpha:number){
     t+=dt;
@@ -488,10 +608,10 @@ export async function prepare({scene,renderer,camera,hero}:Host, qa?: {version:s
     const scroll=state.travelM-(1-alpha)*(state.s-state.prev);
     for(const rim of rims)rim.rotation.z=-scroll/railCartPreset.wheelRadiusM;
     overlay.restore();
-    const point=mounted?new V(-.18,.999,0).applyQuaternion(p.q).add(p.p):walkPoint();
+    const point=mounted?new V(-.18,.999,0).applyQuaternion(p.q).add(p.p):analog?oldFoot.clone().lerp(foot,alpha):walkPoint();
     hero.root.position.copy(point);
     const facing=simple?pose(line.routes[walkBranch].at(walkS)).f:dockByKey.get(station)!.f;
-    const yaw=mounted?-Math.PI/2:
+    const yaw=mounted?-Math.PI/2:analog?walkYaw:
       Math.atan2(-facing.x*(Math.sign(walkVelocity)||1),-facing.z*(Math.sign(walkVelocity)||1));
     hero.root.rotation.set(0,yaw,0);
     if(mounted)hero.root.quaternion.premultiply(p.q);
@@ -515,8 +635,9 @@ export async function prepare({scene,renderer,camera,hero}:Host, qa?: {version:s
     if(!lastDraw){cameraFocus.copy(desiredFocus);viewPosition.copy(desired);}
     cameraFocus.lerp(desiredFocus,a);viewPosition.lerp(desired,a);
     if(orbit){
-      const along=mounted?p.f:new V(0,0,-1).applyQuaternion(hero.root.quaternion);
-      const eye=hero.bone("head").getWorldPosition(new V()).addScaledVector(along,.135).addScaledVector(up,.105);
+      const along=p.f;
+      const eyeTowards=mounted?p.f:orbit.gaze().setY(0).normalize();
+      const eye=hero.bone("head").getWorldPosition(new V()).addScaledVector(eyeTowards,.135).addScaledVector(up,.105);
       let eyeBodyY=0;
       if(mounted){
         eyeBodyY=eye.clone().sub(p.p).applyQuaternion(p.q.clone().invert()).y;
@@ -530,6 +651,14 @@ export async function prepare({scene,renderer,camera,hero}:Host, qa?: {version:s
       renderer.domElement.dataset.eyeBodyY=eyeBodyY.toFixed(3);
       renderer.domElement.dataset.seatAnchorM=mounted&&!transfer?
         hero.bone("pelvis").getWorldPosition(new V()).distanceTo(point).toFixed(6):"";
+      if(analog){
+        renderer.domElement.dataset.actorFoot=mounted?"":point.toArray().map(x=>x.toFixed(4)).join(",");
+        renderer.domElement.dataset.actorWalkMps=mounted?"0":walkVelocity.toFixed(3);
+        renderer.domElement.dataset.actorHeadingDeg=(walkYaw*180/Math.PI).toFixed(2);
+        renderer.domElement.dataset.actorGrounded=String(!mounted&&grounded);
+        renderer.domElement.dataset.carHeadingDeg=(Math.atan2(p.f.z,p.f.x)*180/Math.PI).toFixed(3);
+        renderer.domElement.dataset.cameraDirection=camera.getWorldDirection(new V()).toArray().map(x=>x.toFixed(6)).join(",");
+      }
     }else{
       camera.position.copy(viewPosition);camera.lookAt(cameraFocus);
       // Maintain a comfortable horizon, borrowing only a little body roll.
@@ -553,8 +682,14 @@ export async function prepare({scene,renderer,camera,hero}:Host, qa?: {version:s
       SWITCH_APPROACH:"已进入道岔制动区，拒绝变轨",BRAKE_BEFORE_REVERSE:"请制动停稳后换向",EMERGENCY_LATCH:"急停未完成"};
     const previousTips=why?(commandNote[why]??why):state.blockedBy?"前方障碍，制动保护":mounted?
       state.occupied?"道岔占用 · 已锁定":state.station?"站内 · 制动停稳后可下车":"手动驾驶 · 先制动再换向":"沿站台走到金色标记，再上车";
+    const seated=mounted&&(!analog||!transfer);
+    const canBoard=analog&&!mounted&&!transfer?!!boardingSpot(state):false;
+    if(stickControl&&stickControl.hidden!==(mounted||!!transfer)){
+      stickControl.hidden=mounted||!!transfer;if(stickControl.hidden)stick?.clear();
+    }
     const tips=!simple?previousTips:why?(commandNote[why]??why):exitPending?"制动停车 · 停稳后下车":
-      transfer?(transfer.onto?"上车中":"下车中"):!mounted?"沿步道走到矿车旁，再上车":
+      transfer?(transfer.onto?"上车中":"下车中"):!mounted?
+        (analog?(canBoard?"靠近停稳的矿车 · 可上车":"摇杆移动 · 拖动画面转视角"):"沿步道走到矿车旁，再上车"):
       state.occupied?"道岔占用 · 已锁定":state.switchContext&&!state.choice?
         (state.reason==="SWITCH_WAIT"?"已在道岔前停稳 · 请选择路线":"接近道岔 · 请选择路线"):
       intent.conflict()?"方向冲突 · 已收动力":driver.view().label==="REVERSAL_BRAKE"?"反向制动":
@@ -566,21 +701,22 @@ export async function prepare({scene,renderer,camera,hero}:Host, qa?: {version:s
       Math.abs(grade)>.6?(grade>0?"上坡 ":"下坡 ")+Math.abs(grade).toFixed(1)+"%":"",
       Math.abs(rollDeg)>.7?(rollDeg>0?"右倾 ":"左倾 ")+Math.abs(rollDeg).toFixed(1)+"°":"",
     ].filter(Boolean).join(" · "):"";
-    output.textContent=(qa ? "试玩 "+qa.version+" · " : "")+(mounted?"铜脉线 · 驾驶":"铜脉线 · 步道")+"　"+Math.abs(state.v).toFixed(2)+" m/s\n"+
+    output.textContent=(qa ? "试玩 "+qa.version+" · " : "")+(seated?"铜脉线 · 驾驶":"铜脉线 · 步道")+"　"+Math.abs(state.v).toFixed(2)+" m/s\n"+
       (simple&&!state.choice?"路线未选":state.branch==="main"?"主线 · 翻坡":"支线 · 采掘站")+
       " · "+(state.direction===1?"前进":"倒车")+(simple?" · "+state.s.toFixed(2)+" m":"")+(angleText?"\n"+angleText:"")+"\n"+tips;
-    choiceUI.hidden=!simple||!mounted||!state.switchContext||!!transfer||exitPending;
+    choiceUI.hidden=!simple||!seated||!state.switchContext||!!transfer||exitPending;
     for(const [id,b] of buttons){
       if(id==="main"||id==="siding"){
         b.hidden=choiceUI.hidden;b.dataset.on=String(state.choice&&state.branch===id);
         b.setAttribute("aria-disabled",String(state.occupied));continue;
       }
-      b.hidden=mounted?["left","right","board"].includes(id):!["left","right","board"].includes(id);
+      b.hidden=analog?(id==="board"?!canBoard:!seated)
+        :mounted?["left","right","board"].includes(id):!["left","right","board"].includes(id);
       if(walkway){
         b.disabled=!!transfer||exitPending;
         const face=id==="forward"?1:id==="backward"?-1:0;
-        b.dataset.on=String(face!==0&&face===intent.sign()||id==="board"&&state.v===0&&
-          walkPoint().distanceTo(walkway.target(state.branch,state.s,walkSide))<=.57);
+        b.dataset.on=String(face!==0&&face===intent.sign()||id==="board"&&(analog?canBoard:state.v===0&&
+          walkPoint().distanceTo(walkway.target(state.branch,state.s,walkSide))<=.57));
       }else b.dataset.on=String(id===state.arm||id==="switch"&&state.occupied||id==="board"&&Math.abs(offset)<=.38);
     }
     renderer.render(scene,camera);
