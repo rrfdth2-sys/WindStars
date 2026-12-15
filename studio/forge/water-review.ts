@@ -1,4 +1,4 @@
-import { aquaticPresets, aquaticPresentationSchema, moonPresentation } from "../../src/water/presentation-profile";
+import { aquaticPresets, aquaticPresentationSchema, moonPresentation, ravinePilot, ravinePresentation } from "../../src/water/presentation-profile";
 import { contactProfile } from "../../src/water/contact-profile";
 // Read-only survey shared by Studio and the CLI. No second flow, asset or physics runtime.
 import { basin, readWater, type XYZ } from "./water-api1";
@@ -112,8 +112,12 @@ export function waterReview(
       schema: aquaticPresentationSchema,
       presets: aquaticPresets,
       trialBindings: plan.bodies.flatMap(b => {
-        const preset = moonPresentation(b);
-        return preset ? [{ body: b.id, layer: b.layer, preset }] : [];
+        const preset=moonPresentation(b);
+        return preset?[{body:b.id,layer:b.layer,preset}]:[];
+      }),
+      boundedRiverTrials: plan.bodies.flatMap(b=>{
+        const preset=ravinePresentation(b);
+        return preset?[{body:b.id,layer:b.layer,preset,reachX:[ravinePilot.fromX,ravinePilot.toX]}]:[];
       }),
     },
     seed: plan.seed,

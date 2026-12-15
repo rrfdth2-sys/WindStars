@@ -165,7 +165,8 @@ async function boot() {
   const lod = scenery(scene, phys, assets.scenery.scene);
   bloom(scene);
   const cascades=falls(scene,phys,assets.scenery.scene);
-  const lakeLook=import.meta.env.VITE_WS_PRIVATE_AQUATIC==="moon-lake" ? aquaticLook(waters) : null;
+  const waterTrial=import.meta.env.VITE_WS_PRIVATE_AQUATIC;
+  const lakeLook=waterTrial==="moon-lake"||waterTrial==="ravine" ? aquaticLook(waters,waterTrial) : null;
   const optics=diveOptics(scene,sky,lakeLook);
   expedition(scene,phys,assets.scenery.scene);
   const school=reef(scene,phys,assets.scenery.scene,lakeLook);

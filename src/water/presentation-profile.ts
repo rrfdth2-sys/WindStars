@@ -23,6 +23,16 @@ export function moonPresentation(body: Pick<Body, "id" | "kind" | "bed" | "layer
     ? moonPresentationId
     : null;
 }
+// An independent, surveyed reach of the existing river, not the new
+// tributary or a whole-river claim. World X is a stable construction station.
+export const ravinePilot = { body: "ravine", fromX: 164, toX: 188, size: 128 } as const;
+export const ravinePresentationId = "TurbidRiverineChannel";
+export function ravinePresentation(body: Pick<Body, "id" | "kind" | "bed" | "layer">) {
+  return body.id === ravinePilot.body && body.kind === "river" &&
+    body.bed === "terrain" && body.layer === "L0"
+    ? ravinePresentationId
+    : null;
+}
 export const presentationBudgets = [
   { particles: 36, shafts: 0, interference: 0 },
   { particles: 76, shafts: 3, interference: 1 },

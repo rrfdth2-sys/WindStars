@@ -1,7 +1,7 @@
 import * as T from "three";
 import type { Body } from "../cartography/water/schema";
 import type { Column } from "../cartography/water/field";
-import { aquaticPresets, moonPresentation, presentationBudget } from "./presentation-profile";
+import { aquaticPresets, moonPresentation, presentationBudget, ravinePilot, ravinePresentation } from "./presentation-profile";
 
 // A static, read-only L0 visual stencil from the existing S4 field. No
 // solver, scene mutation or water geometry. R8 256² = 64 KiB; one sample
@@ -11,13 +11,13 @@ type SurfaceField = {
   plan: { bodies: readonly Body[] };
   surface(x: number, z: number, time?: number): Column | null;
 };
-export function lakeStencil(field: SurfaceField) {
-  const lake = field.plan.bodies.find(moonPresentation);
-  if (!lake) return null;
-  const xs = lake.points.map(p => p[0]), zs = lake.points.map(p => p[2]);
-  const x = Math.min(...xs), z = Math.min(...zs);
-  const dx = Math.max(...xs) - x, dz = Math.max(...zs) - z;
-  const y = lake.points[0][1];
+function stencilFor(
+  field: SurfaceField, lake: Body, bounds: readonly [number,number,number,number],
+  size: number, feather = 0,
+) {
+  const [x,z,dx,dz]=bounds, y=lake.points[0][1];
+  // This first, low-cost S4 stencil assumes one real surveyed surface Y.
+  // A graded/mixed waterbody needs an explicit height sampler, never y=0.
   if (!Number.isFinite(x + z + dx + dz + y) || dx <= 0 || dz <= 0 ||
       lake.points.some(p => p[1] !== y)) return null;
   const mask = new Uint8Array(size * size);
@@ -25,18 +25,38 @@ export function lakeStencil(field: SurfaceField) {
   for (let j = 0; j < size; j++) for (let i = 0; i < size; i++) {
     const c = field.surface(x + dx * (i + .5) / size, z + dz * (j + .5) / size, 0);
     if (c?.body !== lake || c.surfaceY !== y || c.depth < .08) continue;
-    mask[j * size + i] = Math.round(T.MathUtils.smoothstep(c.depth, .08, .66) * 255);
+    const u=(i+.5)/size,v=(j+.5)/size;
+    const fade=feather?T.MathUtils.smoothstep(Math.min(u*dx,(1-u)*dx,v*dz,(1-v)*dz),.50,feather):1;
+    mask[j * size + i] = Math.round(T.MathUtils.smoothstep(c.depth, .08, .66) * fade * 255);
     if (mask[j * size + i]) owned++;
   }
-  return owned ? { lake, bounds: [x, z, dx, dz] as const, mask, y, size, owned } : null;
+  return owned ? { lake, bounds, mask, y, size, owned } : null;
 }
-export function aquaticLook(field: SurfaceField) {
-  const stencil = lakeStencil(field);
-  if (!stencil) return null;
-  const id = moonPresentation(stencil.lake)!;
-  const preset = aquaticPresets[id];
-  const water = new T.DataTexture(stencil.mask, size, size, T.RedFormat);
-  water.name = "w14/moon-lake/ground-stencil";
+export function lakeStencil(field: SurfaceField) {
+  const lake=field.plan.bodies.find(moonPresentation);
+  if(!lake)return null;
+  const xs=lake.points.map(p=>p[0]),zs=lake.points.map(p=>p[2]);
+  const x=Math.min(...xs),z=Math.min(...zs);
+  return stencilFor(field,lake,[x,z,Math.max(...xs)-x,Math.max(...zs)-z],size);
+}
+export function ravineStencil(field: SurfaceField) {
+  const b=field.plan.bodies.find(ravinePresentation);
+  if(!b)return null;
+  const path=b.points.filter(p=>p[0]>=ravinePilot.fromX&&p[0]<=ravinePilot.toX);
+  if(path.length<2 || !path.some(p=>p[0]===ravinePilot.fromX) ||
+     !path.some(p=>p[0]===ravinePilot.toX))return null;
+  const pad=b.width*.5+1, z=Math.min(...path.map(p=>p[2]))-pad,
+        top=Math.max(...path.map(p=>p[2]))+pad;
+  return stencilFor(field,b,[ravinePilot.fromX-pad,z,ravinePilot.toX-ravinePilot.fromX+2*pad,top-z],ravinePilot.size,2.8);
+}
+export function aquaticLook(field: SurfaceField, pilot:"moon-lake"|"ravine"="moon-lake") {
+  const river=pilot==="ravine";
+  const stencil=river?ravineStencil(field):lakeStencil(field);
+  if(!stencil)return null;
+  const id=river?ravinePresentation(stencil.lake)!:moonPresentation(stencil.lake)!;
+  const preset=aquaticPresets[id];
+  const water=new T.DataTexture(stencil.mask,stencil.size,stencil.size,T.RedFormat);
+  water.name="w14/"+stencil.lake.id+"/ground-stencil";
   water.minFilter = water.magFilter = T.LinearFilter;
   water.needsUpdate = true;
   const c = preset.caustics, depth = preset.depth_lighting, bed = preset.substrate_blend;
@@ -57,9 +77,16 @@ export function aquaticLook(field: SurfaceField) {
     w14Deep: { value: colors.deep },
     w14Dual: { value: 0 },
   };
+  const weight=(b:Body,p?:{x:number;z:number})=>{
+    if(b!==stencil.lake)return 0;
+    if(!river)return 1;
+    if(!p)return 0;
+    const [x,z,w,h]=stencil.bounds;
+    return T.MathUtils.smoothstep(Math.min(p.x-x,x+w-p.x,p.z-z,z+h-p.z),.5,2.8);
+  }
   return {
-    id, preset, colors, stencil, uniforms,
-    accepts: (b: Body) => b === stencil.lake,
+    id, preset, colors, stencil, uniforms, river, weight,
+    accepts: (b: Body,p?:{x:number;z:number}) => weight(b,p)>0,
     quality(q: number) { uniforms.w14Dual.value = presentationBudget(q).interference; },
   };
 }

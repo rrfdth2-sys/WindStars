@@ -39,7 +39,10 @@ export function diveOptics(
     light = { value: 1 };
   const siltTint = { value: new T.Vector3(.68, .95, 1.) },
     siltSize={value:new T.Vector2(1,5)}, beamGain={value:1};
-  const uniforms = { clock, blend, surface, velocity, light, siltTint, siltSize, beamGain };
+  const river=look?.river?look:null;
+  const riverDust={value:0};
+  const uniforms = { clock, blend, surface, velocity, light, siltTint, siltSize, beamGain,riverDust,
+    ...(river?{w14Mask:river.uniforms.w14Mask,w14Bounds:river.uniforms.w14Bounds}:{}) };
   const g = new T.BufferGeometry(),
     points = [];
   for (let j = 0; j < 256; j++)
@@ -57,6 +60,7 @@ export function diveOptics(
       depthWrite: false,
       vertexShader: `
      uniform float clock,surface;uniform vec2 velocity,siltSize;varying float fade;
+     ${river?"uniform sampler2D w14Mask;uniform vec4 w14Bounds;uniform float riverDust;":""}
      void main(){
        vec3 q=position*13.;
        q.y+=clock*(.046+.039*position.x);q.xz+=velocity*clock*.57;
@@ -64,6 +68,11 @@ export function diveOptics(
        vec4 v=viewMatrix*vec4(p,1.);
        gl_PointSize=clamp(8.*(.36+position.z)/max(1.,-v.z),siltSize.x,siltSize.y);
        fade=(1.-smoothstep(3.4,6.45,length(offset)))*smoothstep(.0,.35,surface-p.y);
+       ${river?`if(riverDust>.5){
+        vec2 cell=(p.xz-w14Bounds.xy)/w14Bounds.zw;
+        float ok=step(0.,cell.x)*step(0.,cell.y)*step(cell.x,1.)*step(cell.y,1.);
+        fade*=ok*smoothstep(.3,.91,texture2D(w14Mask,cell).r);
+       }`:""}
        gl_Position=projectionMatrix*v;
      }`,
       fragmentShader: `
@@ -130,11 +139,16 @@ export function diveOptics(
     stats.particles = stats.beams = 0;
     stats.density = fog.density;
     dust.visible = beams.visible = false;
+    riverDust.value=0;
     if (!col || w <= 0) return;
     const b = col.body,
       mine = b.ecology === "glow",
-      style = look?.accepts(b) ? look : null,
-      attenuation = style?.preset.depth_lighting.absorption_coeff ?? (0.07 + 0.21 * b.turbidity);
+      w14=look?.weight(b,p)??0,
+      style=w14>0 ? look : null,
+      legacyAbsorption=.07+.21*b.turbidity,
+      attenuation=style
+        ? T.MathUtils.lerp(legacyAbsorption,style.preset.depth_lighting.absorption_coeff,w14)
+        : legacyAbsorption;
     const openness = Math.exp(-attenuation * Math.max(0, depth));
     light.value = mine ? 0.32 : (0.22 + 0.78 * day) * (0.36 + 0.64 * openness);
     clock.value = t;
@@ -144,12 +158,14 @@ export function diveOptics(
       .set(mine ? 0x08375d : 0x066495)
       .lerp(fill.set(mine ? 0x146c81 : 0x43abb9), openness * 0.65);
     if (style) {
-      const v = style.preset.visibility_and_particles;
-      haze.copy(style.colors.deep).lerp(style.colors.mid, openness)
-        .lerp(style.colors.shallow, .56 * openness * openness);
-      siltTint.value.set(v.particle_tint[0],v.particle_tint[1],v.particle_tint[2]);
-      siltSize.value.set(Math.min(1.4,v.particle_size_px[0]),v.particle_size_px[1]);
-      beamGain.value=style.preset.depth_lighting.sunbeam_strength;
+      if(style.river)riverDust.value=1;
+      const v=style.preset.visibility_and_particles,L=T.MathUtils.lerp;
+      fill.copy(style.colors.deep).lerp(style.colors.mid,openness)
+        .lerp(style.colors.shallow,.56*openness*openness);
+      haze.lerp(fill,w14);
+      siltTint.value.set(L(.68,v.particle_tint[0],w14),L(.95,v.particle_tint[1],w14),L(1.,v.particle_tint[2],w14));
+      siltSize.value.set(L(1.,Math.min(1.4,v.particle_size_px[0]),w14),L(5.,v.particle_size_px[1],w14));
+      beamGain.value=L(1.,style.preset.depth_lighting.sunbeam_strength,w14);
     } else {
       siltTint.value.set(.68,.95,1);
       siltSize.value.set(1,5);
@@ -157,24 +173,22 @@ export function diveOptics(
     }
     haze.multiplyScalar(mine ? 0.91 : 0.29 + 0.71 * day);
     fog.color.lerp(haze, w);
-    fog.density = T.MathUtils.lerp(
-      fog.density,
-      style ? style.preset.visibility_and_particles.fog_density
-        + .45 / style.preset.visibility_and_particles.visibility_range_m
-        + .022 * (1 - openness)
-        : (mine ? 0.078 : 0.044) + 0.074 * b.turbidity + 0.029 * (1 - openness),
-      w,
-    );
+    const legacyFog=(mine?.078:.044)+.074*b.turbidity+.029*(1-openness);
+    const styleFog=style
+      ? style.preset.visibility_and_particles.fog_density+.45/style.preset.visibility_and_particles.visibility_range_m+.022*(1-openness)
+      : legacyFog;
+    fog.density=T.MathUtils.lerp(fog.density,T.MathUtils.lerp(legacyFog,styleFog,w14),w);
     sky.sun.intensity *= 1 - w * (1 - openness * 0.87);
     sky.sun.color.lerp(fill.set(0xbbeef5), w);
     sky.ambient.color.lerp(fill.set(mine ? 0x63bbda : 0xadf9f6), w * 0.78);
     sky.ambient.groundColor.lerp(fill.set(0x397b9d), w * 0.92);
     stats.density = fog.density;
-    stats.particles = style ? presentationBudget(quality).particles : [52, 100, 175, 256][quality];
+    const budget=presentationBudget(quality);
+    stats.particles=Math.round(T.MathUtils.lerp([52,100,175,256][quality],budget.particles,w14));
     g.setDrawRange(0, stats.particles);
     dust.visible = true;
     if (quality > 0 && !mine && !insideVault(p)) {
-      const n = style ? presentationBudget(quality).shafts : [0, 4, 8, 12][quality];
+      const n=Math.round(T.MathUtils.lerp([0,4,8,12][quality],budget.shafts,w14));
       let count = 0;
       for (let i = 0; i < n; i++) {
         const x = Math.round(p.x / 17) * 17 + Math.sin(i * 2.41) * 12;

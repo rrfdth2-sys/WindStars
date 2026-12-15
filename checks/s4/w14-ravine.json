@@ -1,0 +1,942 @@
+{
+  "schema": "windstars.w14.scoped-ravine-pilot/1",
+  "checkedUtc": "2026-12-15T14:53:16+00:00",
+  "scope": {
+    "existingBody": "碧峡河 (ravine), L0",
+    "previewPreset": "TurbidRiverineChannel",
+    "surveyStationsX": [
+      164,
+      188
+    ],
+    "rasterBoundsXZWH": [
+      153,
+      -19.617,
+      46,
+      30.048000000000002
+    ],
+    "surfaceY": 0,
+    "state": "Independent opt-in prototype; not Creekwind tributary or full river coverage",
+    "hydrology": "The selected S4 reach is at a constant level. A graded or differently owned body is rejected, not rendered as flat. Do not activate on the sloped Creekwind brook.",
+    "geometry": "No geometry, channel, ecology assets, player, save or physics source modifications in this feature."
+  },
+  "status": {
+    "code": "PASS strict typecheck and guarded builds",
+    "S4survey": "PASS production district fixture and exact ports",
+    "productionDiveAndRise": "PASS native WebGL",
+    "shoreLocal": "PASS existing ravine S4 / experimental W14 Web visuals only",
+    "lake": "Shared L1 contract checked. Full lake production replay NOT RUN; retained original independent dab33510 evidence.",
+    "Android": "NOT RUN",
+    "release": "HOLD",
+    "signing": "NOT RUN"
+  },
+  "baselines": {
+    "W14": "dab33510dabc86a428c83e8cf3f28be8ceff74a6",
+    "productionTerrainAndWater": "f4ba643d6a8d4dd2b92147e27fca481008488299",
+    "terrain": "e7a520b4154dca07d9c08b79312e82e85c96860f",
+    "water": "faece9770a2a147d323e2eab7f171b2142aec54c",
+    "embedded": "8c3a97a351ec219d93c62e3eb485aaba898cdd961a7a9e9edf0a4ec2f1422c06",
+    "unchangedSourceFiles": {
+      "src/cartography/water/map.ts": "ba79e1c2f44cb198b30ff34cd8bbb2b7d9daa91912ef2e348d38934c0978f957",
+      "src/cartography/water/field.ts": "44c0c7976d89ecf0280cdb97627d02be49ade826a25b3df7ed816f2d5cb1bdd1",
+      "src/cartography/water/network.json": "dca81a69fa45d53a88fb84bbce6f513057aa1eafb0f8aecf7403854f577c8811",
+      "src/cartography/active.ts": "107e312a8b50c910f9a75fe35f1f750d7a94c574705a75fe093747a49fc39d85",
+      "src/land.ts": "ed2c0cc3de9e618562626ccb24cb9548aafab4ce1b1eb5f28954b1e0366d891c",
+      "src/cartography/valley-pass.ts": "c0f49c650f0f3f01f654483a4abb22115739f9cb06db6d11933833a6e7ddea4f",
+      "src/game.ts": "644a5034be9807a8a53a401d16c50042ced94bf7be5d186af9f1a003066fdb9c",
+      "src/physics.ts": "48d83555af26a135b94605ac2d28cd1b86c551952a4d87139eddfb2ffbcc73d0"
+    }
+  },
+  "budget": {
+    "newTextureBytes": 16384,
+    "newParticleOrLightObjects": 0,
+    "siltCapLow": [
+      52,
+      36
+    ],
+    "shaftsLow": 0,
+    "pass": "Reused terrain shader, existing scene lights and silt batch. One static R8 stencil; no full-screen pass. The same wet mask clips extra river silt shading. Layout scenes are not changed.",
+    "precision": "Raster locality 46x30.048 m at 128x128. Same-body texel checks and dry-route observation are not pixel-exact waterlines. Soft 2.8 m boundary mix returns original optics."
+  },
+  "survey": {
+    "state": "PASS L1 existing S4 field and optics",
+    "size": 128,
+    "bounds": [
+      153,
+      -19.617,
+      46,
+      30.048000000000002
+    ],
+    "waterline": 0,
+    "ports": 1,
+    "counts": {
+      "same": 9260,
+      "other": 0,
+      "dry": 7124,
+      "lit": 8920
+    },
+    "observations": [
+      {
+        "water": "river",
+        "points": 36,
+        "body": "ravine",
+        "beams": 0
+      },
+      {
+        "water": "same river outside scope",
+        "points": 52,
+        "body": "ravine",
+        "beams": 0
+      },
+      {
+        "water": "dry bank",
+        "points": 0,
+        "body": "",
+        "beams": 0
+      },
+      {
+        "water": "lake with the river trial selected",
+        "points": 52,
+        "body": "moon-lake",
+        "beams": 0
+      }
+    ],
+    "riverSHA": "No river solver added"
+  },
+  "web": {
+    "driverSHA256": "f6d49f6440f311ce62d58ce4748ecb1d369ff4f233d37d6cb3f8131100e7164e",
+    "disabled": {
+      "files": 71,
+      "bytes": 19803102,
+      "sha256": "89271f6af1848375adb109aa93219650ed6d7b3ac015d944eb2dbd414c2fcf97"
+    },
+    "active": {
+      "files": 71,
+      "bytes": 19808228,
+      "sha256": "a205a7063fb4727735048164f85055c0c8502baa3c08236d6d491814f1d899bf"
+    },
+    "matchedStaticFiles": 66,
+    "executedRunnerSHA256": {
+      "w14-ravine-local-bank.mjs": "662f6f279204529bc4360f877c164f51f013aa51bed4575826d5e7e3dbff82e6",
+      "w14-ravine-open-full.mjs": "3eeb0aeced5624b40f01f2ca0387d0cc2d4d52c5004ffb0756330722c0ffaaf0"
+    },
+    "physicalRiverRoute": {
+      "summarySHA256": "af261f3048c77f71ee3dcb4c6d5c37a31d49cf2703788a8de54a963d30664efb",
+      "comparison": {
+        "surface": {
+          "cameraDistanceM": 0.056027399167547814,
+          "quaternionDelta": 1.734723475976807e-18,
+          "particles": [
+            0,
+            0
+          ],
+          "calls": [
+            535,
+            535
+          ],
+          "textures": [
+            21,
+            22
+          ]
+        },
+        "dive": {
+          "cameraDistanceM": 0.14667562942155288,
+          "quaternionDelta": 6.938893903907228e-18,
+          "particles": [
+            52,
+            36
+          ],
+          "calls": [
+            534,
+            534
+          ],
+          "textures": [
+            21,
+            22
+          ]
+        },
+        "rise": {
+          "cameraDistanceM": 0.18928263123704764,
+          "quaternionDelta": 1.734723475976807e-18,
+          "particles": [
+            0,
+            0
+          ],
+          "calls": [
+            536,
+            536
+          ],
+          "textures": [
+            21,
+            22
+          ]
+        }
+      },
+      "originalUnscopedWalk": "HOLD",
+      "runs": [
+        {
+          "name": "disabled",
+          "frames": 547,
+          "neutral": {
+            "dx": -0.10575314331052255,
+            "dy": -0.0917129735946598,
+            "dz": 0.04777291774749859,
+            "from": [
+              175.17116867065428,
+              -2.002059621810918,
+              -7.30758927822113
+            ],
+            "to": [
+              175.06541552734376,
+              -2.0937725954055777,
+              -7.259816360473631
+            ]
+          },
+          "programs": {
+            "compiled": 29,
+            "linked": 29,
+            "w14": 0,
+            "river": 0,
+            "counts": {
+              "silt": 1,
+              "shaft": 1,
+              "lights": 12,
+              "flora": 0
+            }
+          },
+          "inputs": [
+            [
+              "touch",
+              true,
+              "world"
+            ],
+            [
+              "touch",
+              true,
+              "run"
+            ],
+            [
+              "touch",
+              true,
+              "jump"
+            ],
+            [
+              "touch",
+              true,
+              ""
+            ]
+          ],
+          "traceSHA256": "0d4680257f381d31782a9bef6a34b1a30ef2fc54f6138bb907a391e6bb9d3f83",
+          "faults": [],
+          "errors": [],
+          "last": {
+            "t": 109514.09999999963,
+            "p": [
+              218.4479937744141,
+              0.28825054168701175,
+              22.802924995422373
+            ],
+            "eye": [
+              218.4479937744141,
+              1.8919878525187714,
+              16.554578047548397
+            ],
+            "look": [
+              0,
+              0.9999338757287494,
+              0.011499746522509458,
+              0
+            ],
+            "viewport": [
+              422,
+              195
+            ],
+            "dust": 0,
+            "shaft": 0,
+            "wake": 0,
+            "flow": [
+              -1.0273318769474857,
+              0.24013882623647492
+            ],
+            "styleDust": 0,
+            "density": 0.00276,
+            "calls": 378,
+            "tris": 590124,
+            "textures": 30
+          },
+          "events": {
+            "surface": {
+              "p": [
+                175.68910009765625,
+                -0.6489764080643653,
+                -7.541567934036254
+              ],
+              "eye": [
+                175.68910009765625,
+                0.3948050638595874,
+                -13.78991488191023
+              ],
+              "dust": 0,
+              "shaft": 0,
+              "flow": [
+                0,
+                0
+              ],
+              "density": 0.00276,
+              "styleDust": 0,
+              "sha256": "73391e7efdad0705ed172658e6739f0dd662a8d72a8f2eaac1b982abb1451bbe",
+              "file": "disabled-surface.png"
+            },
+            "dive": {
+              "p": [
+                175.27669692993163,
+                -1.5447017562389456,
+                -7.355266547203064
+              ],
+              "eye": [
+                175.27669692993163,
+                -0.5009643204690091,
+                -13.603613495077038
+              ],
+              "dust": 52,
+              "shaft": 0,
+              "flow": [
+                -0.9646277662236497,
+                0.22548174035477825
+              ],
+              "density": 0.061151155347570034,
+              "styleDust": 0,
+              "sha256": "c5eb12b1b25c3c8e0794eb3a73cf4ad510eb08b0a31e7ce1f2383cb5fbbe2aac",
+              "file": "disabled-dive.png"
+            },
+            "rise": {
+              "p": [
+                174.4843064880371,
+                -0.7409245999902471,
+                -6.99730062007904
+              ],
+              "eye": [
+                174.4843064880371,
+                0.30281272639213025,
+                -13.245647567953014
+              ],
+              "dust": 0,
+              "shaft": 0,
+              "flow": [
+                -1.0273318769474857,
+                0.24013882623647492
+              ],
+              "density": 0.00276,
+              "styleDust": 0,
+              "sha256": "8c912401fd2e666399cb0379f08ab8249b45d9ebc0c55236c9cb61a0062840fd",
+              "file": "disabled-rise.png"
+            },
+            "bank": {
+              "p": [
+                218.19724157714847,
+                0.23031227016450967,
+                22.66498614501956
+              ],
+              "eye": [
+                218.19724157714847,
+                1.8340495521454887,
+                16.416639197145585
+              ],
+              "dust": 0,
+              "shaft": 0,
+              "flow": [
+                -1.0273318769474857,
+                0.24013882623647492
+              ],
+              "density": 0.00276,
+              "styleDust": 0,
+              "sha256": "7200b278b3428134b30457c48ceae48b174685a56ede6a1d2a241c571cb7be83",
+              "file": "disabled-bank.png"
+            }
+          }
+        },
+        {
+          "name": "active",
+          "frames": 527,
+          "neutral": {
+            "dx": -0.11412811279296875,
+            "dy": -0.08183291554450989,
+            "dz": 0.05156692218780545,
+            "from": [
+              175.2532880859375,
+              -2.090946085691452,
+              -7.344703145027161
+            ],
+            "to": [
+              175.13915997314453,
+              -2.172779001235962,
+              -7.2931362228393555
+            ]
+          },
+          "programs": {
+            "compiled": 29,
+            "linked": 29,
+            "w14": 2,
+            "river": 1,
+            "counts": {
+              "silt": 1,
+              "shaft": 1,
+              "lights": 12,
+              "flora": 0
+            }
+          },
+          "inputs": [
+            [
+              "touch",
+              true,
+              "world"
+            ],
+            [
+              "touch",
+              true,
+              "run"
+            ],
+            [
+              "touch",
+              true,
+              "jump"
+            ],
+            [
+              "touch",
+              true,
+              ""
+            ]
+          ],
+          "traceSHA256": "7c840f463d8347705870cd17de825d24454c41f4a12ffb331f268abde8ac69a4",
+          "faults": [],
+          "errors": [],
+          "last": {
+            "t": 128819.39999999851,
+            "p": [
+              218.64469940185558,
+              0.28434132814407365,
+              22.849467773437528
+            ],
+            "eye": [
+              218.64469940185558,
+              1.8880786482007845,
+              16.60112082556355
+            ],
+            "look": [
+              0,
+              0.9999338757287494,
+              0.011499746522509458,
+              0
+            ],
+            "viewport": [
+              422,
+              195
+            ],
+            "dust": 0,
+            "shaft": 0,
+            "wake": 0,
+            "flow": [
+              -1.026384721847168,
+              0.23991742873177568
+            ],
+            "styleDust": 0,
+            "density": 0.00276,
+            "calls": 378,
+            "tris": 590196,
+            "textures": 31
+          },
+          "events": {
+            "surface": {
+              "p": [
+                175.7400392150879,
+                -0.6528506452739239,
+                -7.564584459304809
+              ],
+              "eye": [
+                175.7400392150879,
+                0.3909951639493567,
+                -13.812931407178784
+              ],
+              "dust": 0,
+              "shaft": 0,
+              "flow": [
+                0,
+                0
+              ],
+              "density": 0.00276,
+              "styleDust": 0,
+              "sha256": "ff97b251e08975d67d8bd6aac2934d66c072607144d63d712666467ef97f44e0",
+              "file": "active-surface.png"
+            },
+            "dive": {
+              "p": [
+                175.3555145263672,
+                -1.6631616210937443,
+                -7.390887260437013
+              ],
+              "eye": [
+                175.3555145263672,
+                -0.6194239825782488,
+                -13.639234208310988
+              ],
+              "dust": 36,
+              "shaft": 0,
+              "flow": [
+                -0.9381877837226199,
+                0.21930139444516253
+              ],
+              "density": 0.10268342729131799,
+              "styleDust": 1,
+              "sha256": "0cf9851b28579c3fd26dd2e9e151f273b77e6f155a498e9c1c9a5b503552d43a",
+              "file": "active-dive.png"
+            },
+            "rise": {
+              "p": [
+                174.64429107666015,
+                -0.8116831770166767,
+                -7.069592180252076
+              ],
+              "eye": [
+                174.64429107666015,
+                0.232054149393417,
+                -13.317939128126051
+              ],
+              "dust": 0,
+              "shaft": 0,
+              "flow": [
+                -1.026384721847168,
+                0.23991742873177568
+              ],
+              "density": 0.00276,
+              "styleDust": 0,
+              "sha256": "c3a9e631e2aa786c9c88b0ff0a70497809f7b2dd26c28c4491a008c13365d17d",
+              "file": "active-rise.png"
+            },
+            "bank": {
+              "p": [
+                218.40226080322276,
+                0.2840490474700929,
+                22.78938557052615
+              ],
+              "eye": [
+                218.40226080322276,
+                1.8877863557806993,
+                16.541038622652174
+              ],
+              "dust": 0,
+              "shaft": 0,
+              "flow": [
+                -1.026384721847168,
+                0.23991742873177568
+              ],
+              "density": 0.00276,
+              "styleDust": 0,
+              "sha256": "2d72544b7fa4a3f727ef441815b40055167ee0c517b185c6d2ed5a603f81818e",
+              "file": "active-bank.png"
+            }
+          }
+        }
+      ]
+    },
+    "nearBank": {
+      "summarySHA256": "e2cf08141c078546dc3805b556d1a0fbd3fe18505d08fb8eb070a2d991923ff1",
+      "comparison": {
+        "surface": {
+          "cameraDeltaM": 0.08264550603722683,
+          "quaternionDelta": 3.469446951953614e-18,
+          "particles": [
+            0,
+            0
+          ],
+          "calls": [
+            509,
+            509
+          ],
+          "tris": [
+            672954,
+            672954
+          ],
+          "textures": [
+            24,
+            25
+          ]
+        },
+        "approach": {
+          "cameraDeltaM": 0.17994579851682552,
+          "quaternionDelta": 1.734723475976807e-18,
+          "particles": [
+            0,
+            0
+          ],
+          "calls": [
+            509,
+            509
+          ],
+          "tris": [
+            672954,
+            672954
+          ],
+          "textures": [
+            24,
+            25
+          ]
+        },
+        "shore": {
+          "cameraDeltaM": 0.19349081948834324,
+          "quaternionDelta": 0,
+          "particles": [
+            0,
+            0
+          ],
+          "calls": [
+            510,
+            512
+          ],
+          "tris": [
+            672214,
+            675106
+          ],
+          "textures": [
+            24,
+            25
+          ]
+        }
+      },
+      "runs": [
+        {
+          "name": "disabled",
+          "frames": 100,
+          "programs": null,
+          "settled": {
+            "t": 49736.59999999963,
+            "p": [
+              172.85881616210938,
+              1.8034851398468013,
+              3.166187324523926
+            ],
+            "eye": [
+              172.85881616210938,
+              3.4069556414802085,
+              -3.0821596233500497
+            ],
+            "look": [
+              0,
+              0.9999338757287494,
+              0.011499746522509477,
+              0
+            ],
+            "viewport": [
+              422,
+              195
+            ],
+            "dust": 0,
+            "shaft": 0,
+            "wake": 0,
+            "flow": [
+              0,
+              0
+            ],
+            "styleDust": 0,
+            "density": 0.00276,
+            "calls": 510,
+            "tris": 673310,
+            "textures": 24
+          },
+          "inputs": [
+            [
+              "touch",
+              true,
+              "world"
+            ],
+            [
+              "touch",
+              true,
+              ""
+            ],
+            [
+              "touch",
+              true,
+              "jump"
+            ]
+          ],
+          "traceSHA256": "8e130c6e8c46a38c245642e314327babc53a6a4f7dac1f61d1270fc686e45c38",
+          "faults": [],
+          "errors": [],
+          "last": {
+            "t": 49771.89999999851,
+            "p": [
+              172.85747052001952,
+              1.7988622512817376,
+              3.164867848396301
+            ],
+            "eye": [
+              172.85747052001952,
+              3.4024020275925326,
+              -3.0834790994776746
+            ],
+            "look": [
+              0,
+              0.9999338757287494,
+              0.011499746522509477,
+              0
+            ],
+            "viewport": [
+              422,
+              195
+            ],
+            "dust": 0,
+            "shaft": 0,
+            "wake": 0,
+            "flow": [
+              0,
+              0
+            ],
+            "styleDust": 0,
+            "density": 0.00276,
+            "calls": 510,
+            "tris": 673310,
+            "textures": 24
+          },
+          "events": {
+            "surface": {
+              "p": [
+                173.02278973388673,
+                -0.6735342243313788,
+                0.8890342462062839
+              ],
+              "eye": [
+                173.02278973388673,
+                0.3702833476560112,
+                -5.359312701667692
+              ],
+              "dust": 0,
+              "shaft": 0,
+              "flow": [
+                0,
+                0
+              ],
+              "density": 0.00276,
+              "styleDust": 0,
+              "sha256": "936779aa472b280ec37d2bb4f83d050bd0ae1374317faa0401e5c0d59eae195e",
+              "file": "disabled-surface.png"
+            },
+            "approach": {
+              "p": [
+                172.69405294799805,
+                -0.6182285713851454,
+                1.3078809654712722
+              ],
+              "eye": [
+                172.69405294799805,
+                0.4255087793713584,
+                -4.940465982402703
+              ],
+              "dust": 0,
+              "shaft": 0,
+              "flow": [
+                0,
+                0
+              ],
+              "density": 0.00276,
+              "styleDust": 0,
+              "sha256": "56e859d295c7768f1ab51e0ee79cda3a71be5b9d30ba717fa8a16593652fbdba",
+              "file": "disabled-approach.png"
+            },
+            "shore": {
+              "p": [
+                172.7761179199219,
+                0.6719593048095978,
+                2.313527009964013
+              ],
+              "eye": [
+                172.7761179199219,
+                2.20710045637284,
+                -3.9348199379099627
+              ],
+              "dust": 0,
+              "shaft": 0,
+              "flow": [
+                0,
+                0
+              ],
+              "density": 0.00276,
+              "styleDust": 0,
+              "sha256": "905f3dc4a503b77c03b8dd8ab24b3b3a824fd044830a77168f19127f305c3991",
+              "file": "disabled-shore.png"
+            }
+          }
+        },
+        {
+          "name": "active",
+          "frames": 93,
+          "programs": null,
+          "settled": {
+            "t": 29013,
+            "p": [
+              173.03802001953125,
+              1.8538080978393556,
+              3.098580736160278
+            ],
+            "eye": [
+              173.03802001953125,
+              3.456889141412484,
+              -3.1497662117136973
+            ],
+            "look": [
+              0,
+              0.9999338757287494,
+              0.011499746522509477,
+              0
+            ],
+            "viewport": [
+              422,
+              195
+            ],
+            "dust": 0,
+            "shaft": 0,
+            "wake": 1,
+            "flow": [
+              0,
+              0
+            ],
+            "styleDust": 0,
+            "density": 0.00276,
+            "calls": 510,
+            "tris": 672722,
+            "textures": 25
+          },
+          "inputs": [
+            [
+              "touch",
+              true,
+              "world"
+            ],
+            [
+              "touch",
+              true,
+              ""
+            ],
+            [
+              "touch",
+              true,
+              "jump"
+            ]
+          ],
+          "traceSHA256": "2165cababf57b7e001646ead20acadb61480e8b12b4bac0ac00298e6d75660ff",
+          "faults": [],
+          "errors": [],
+          "last": {
+            "t": 29013,
+            "p": [
+              173.03802001953125,
+              1.8538080978393556,
+              3.098580736160278
+            ],
+            "eye": [
+              173.03802001953125,
+              3.456889141412484,
+              -3.1497662117136973
+            ],
+            "look": [
+              0,
+              0.9999338757287494,
+              0.011499746522509477,
+              0
+            ],
+            "viewport": [
+              422,
+              195
+            ],
+            "dust": 0,
+            "shaft": 0,
+            "wake": 1,
+            "flow": [
+              0,
+              0
+            ],
+            "styleDust": 0,
+            "density": 0.00276,
+            "calls": 510,
+            "tris": 672722,
+            "textures": 25
+          },
+          "events": {
+            "surface": {
+              "p": [
+                173.093017578125,
+                -0.6796772933006286,
+                0.8458216190338135
+              ],
+              "eye": [
+                173.093017578125,
+                0.36471572566390303,
+                -5.402525328840162
+              ],
+              "dust": 0,
+              "shaft": 0,
+              "flow": [
+                0,
+                0
+              ],
+              "density": 0.00276,
+              "styleDust": 0,
+              "sha256": "77311230cce175bc278aa8f572e4a1e2faeca4741e9cd2fb702b7118425177a0",
+              "file": "active-surface.png"
+            },
+            "approach": {
+              "p": [
+                172.8638201904297,
+                -0.6081347576975821,
+                1.249078943967824
+              ],
+              "eye": [
+                172.8638201904297,
+                0.435603137603582,
+                -4.999268003906152
+              ],
+              "dust": 0,
+              "shaft": 0,
+              "flow": [
+                0,
+                0
+              ],
+              "density": 0.00276,
+              "styleDust": 0,
+              "sha256": "158e26559d9948f7e9396c2dfb4a7fc3b919d96ce3a3057ba73a555d2285cae1",
+              "file": "active-approach.png"
+            },
+            "shore": {
+              "p": [
+                172.96326586914063,
+                0.6986776828765984,
+                2.272290258407603
+              ],
+              "eye": [
+                172.96326586914063,
+                2.233818851731942,
+                -3.9760566894663727
+              ],
+              "dust": 0,
+              "shaft": 0,
+              "flow": [
+                0,
+                0
+              ],
+              "density": 0.00276,
+              "styleDust": 0,
+              "sha256": "179585ada51b87eeecd2de5bf8de4b0e53943230aec69da5111692a2d6de5c6a",
+              "file": "active-shore.png"
+            }
+          }
+        }
+      ]
+    },
+    "raw": "Verifiable production WebGL with trusted touch, device scale .5, synthetic v2 fixture; similar directions and gameplay targets, not pixel-aligned; no Android or device performance claim.",
+    "knownLanes": "Initial unrestricted no-jump playthrough followed the existing steep bank downstream before finding a walk-out, not a short local shore pass. The nearer fixture tests actual space/jump at the same near bank and preserves existing terrain."
+  },
+  "replay": [
+    "Use the pinned f4ba643 guarded production stage, inputs from docs/B25_CREEK_PRODUCTION_WATER.md and exact screened private Forge asset pins. Copy only into a disposable stage and preserve the installed-version overlay.",
+    "Apply git diff 49de70ae96217fb7c356bb05e28964af78568383 HEAD -- src/main.ts src/render.ts src/water studio/forge/water-review.ts to the stage. Production S4 and terrain stay unchanged. Do not use the generated R2 input.",
+    "Build --unsigned-private-test ravine-v1 with VITE_WS_PRIVATE_AQUATIC=ravine, and ravine-off with no aquatic flag, using the existing production build script and pins. Types and class versions match.",
+    "In the staged source: NODE_ENV=production node <checkout>/tests/w14-ravine.mjs <active build directory>. From checkout: CHROMIUM and WS_B25_QA_DRIVER as usual, node tests/w14-ravine-production.mjs <disabled build> <active build> <new output>. Use W14_RAVINE_LOCAL_BANK=1 for the separate short near-bank action and landing. The original unrestricted walk is a retained diagnostic (W14_RAVINE_UNSCOPED_WALK=1), not an acceptance criterion."
+  ]
+}
