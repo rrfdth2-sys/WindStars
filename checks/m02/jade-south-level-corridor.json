@@ -1,0 +1,226 @@
+{
+  "schema": "windstars.forge.m02.independent-corridor-survey.v1",
+  "stage": "STATIC_RECOMMENDED_NOT_BUILT",
+  "world": "windstars",
+  "axes": "XYZ metres +Y up, -Z north",
+  "layer": "L0",
+  "region": "windstars.base.network.jade-valley",
+  "source": {
+    "geometry": "6965ad94cb706f301705201e1b56b5284c541cb5",
+    "datasetSha256": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+    "westVerticalHold": "9234b70"
+  },
+  "survey": {
+    "method": "Station, route and ramp terrain probes against existing height/S4 fields and original scenery cylinders. Survey only, with no registration or motion proof.",
+    "protected": "No grades cut, old village road, houses, Jade crossing, earlier boulder or lift modification."
+  },
+  "recommended": {
+    "id": "m02.survey.jade-south-flat",
+    "edges": [
+      {
+        "id": "m02.survey.jade-south-flat.1",
+        "points": [
+          [
+            167,
+            8.12,
+            204.4
+          ],
+          [
+            177.5,
+            8.12,
+            204.4
+          ],
+          [
+            188,
+            8.12,
+            204.4
+          ],
+          [
+            198.5,
+            8.12,
+            204.4
+          ]
+        ]
+      }
+    ],
+    "lengthM": 31.5,
+    "maxGrade": 0,
+    "minRadiusM": null,
+    "gaugeCandidateM": 1.06,
+    "formationBottomSampleOffsetM": -0.04,
+    "formationHalfWidthM": 1.38,
+    "formationGapM": [
+      0.08,
+      0.08
+    ],
+    "probes": 805,
+    "wet": 0,
+    "protectedSamples": 0,
+    "minimumExistingRoadEdgeGapM": 5.27,
+    "minimumOriginalTreeStoneEdgeGapM": 1.7660200853,
+    "wouldJoinExistingThreeStations": false,
+    "stops": [
+      {
+        "id": "m02.survey.jade-south-flat.west",
+        "berthSM": 3.6,
+        "stationRailXYZ": [
+          170.6,
+          8.12,
+          204.4
+        ],
+        "deckCenter": [
+          170.6,
+          8.62,
+          202.38
+        ],
+        "deckSizeM": [
+          5.9,
+          1.26
+        ],
+        "rampEndpointsXYZ": [
+          [
+            167.65,
+            8.62,
+            202.38
+          ],
+          [
+            164.2,
+            8.026,
+            201.25
+          ]
+        ],
+        "rampGrade": 0.163620842812,
+        "rampFootprintWet": 0,
+        "rampFootprintReserved": 0,
+        "rampProbes": 459,
+        "naturalPathXZ": [
+          [
+            164.2,
+            201.25
+          ],
+          [
+            165.6,
+            198.95
+          ],
+          [
+            165.6,
+            196
+          ]
+        ],
+        "existingWay": "jade-trail",
+        "nearestAuthoredWayPoint": [
+          165.38,
+          8.055,
+          196,
+          "L0"
+        ]
+      },
+      {
+        "id": "m02.survey.jade-south-flat.east",
+        "berthSM": 27.9,
+        "stationRailXYZ": [
+          194.9,
+          8.12,
+          204.4
+        ],
+        "deckCenter": [
+          194.9,
+          8.62,
+          202.38
+        ],
+        "deckSizeM": [
+          5.9,
+          1.26
+        ],
+        "rampEndpointsXYZ": [
+          [
+            197.85,
+            8.62,
+            202.38
+          ],
+          [
+            201.25,
+            8.026,
+            201.25
+          ]
+        ],
+        "rampGrade": 0.165789249647,
+        "rampFootprintWet": 0,
+        "rampFootprintReserved": 0,
+        "rampProbes": 459,
+        "naturalPathXZ": [
+          [
+            201.25,
+            201.25
+          ],
+          [
+            199.2,
+            199.4
+          ],
+          [
+            197.8,
+            196
+          ]
+        ],
+        "existingWay": "jade-trail",
+        "nearestAuthoredWayPoint": [
+          198,
+          8.055,
+          196,
+          "L0"
+        ]
+      }
+    ],
+    "access": "Remain on untouched existing terrain in the road reserve. Separate removable walkway meshes would stay outside its boundary. Both scopes still require real connected collision/contact test, platform nose turnaround and old saves tests."
+  },
+  "alternatives": [
+    {
+      "id": "jade-west-old-lane",
+      "endpoints": [
+        [
+          109,
+          8.12,
+          203.4
+        ],
+        [
+          139,
+          8.12,
+          203.4
+        ]
+      ],
+      "lengthM": 30,
+      "slope": 0,
+      "minRadiusM": null,
+      "restrictedSamples": 169,
+      "oldObstacleMinM": 0.410943,
+      "disposition": "REJECT_PROTECTED_SITE"
+    },
+    {
+      "id": "jade-north-old-trail",
+      "endpoints": [
+        [
+          166,
+          8.12,
+          190
+        ],
+        [
+          195,
+          8.12,
+          190
+        ]
+      ],
+      "lengthM": 29,
+      "slope": 0,
+      "minRadiusM": null,
+      "restrictedSamples": 357,
+      "oldObstacleMinM": -2.667459,
+      "disposition": "REJECT_PROTECTED_SITE_AND_PHYSICAL_OBSTACLE"
+    }
+  ],
+  "realGameplay": "NOT RUN",
+  "native": "NOT RUN",
+  "Android": "NOT RUN",
+  "officialEdges": false,
+  "B25Changed": false,
+  "scope": "Survey only, no excavation, protection changes, runtime asset or signature."
+}
