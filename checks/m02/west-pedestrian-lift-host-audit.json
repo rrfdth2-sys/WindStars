@@ -1,0 +1,114 @@
+{
+  "schema": "windstars.m02.pedestrian-lift-readiness.v1",
+  "status": "HOLD_PRE_MOUNT",
+  "frame": "Y up, both ends L0",
+  "source": {
+    "groundSha256": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+    "survey": "d3b4d9a287dc46cb9c0e9302176b7134e9039bc4",
+    "lowerEndpoint": "9d191f238543808c9f511949138dd46c6394672c",
+    "upperEndpoint": "055ea17"
+  },
+  "method": {
+    "spacingMaxM": 0.05,
+    "terrain": "actual src/land.ts height from the pinned field-habitat snapshot; no Rapier or dynamic tests",
+    "shaftXZ": [
+      215.6,
+      179
+    ],
+    "configuredHypotheticalFloorsY": [
+      8.33,
+      28.42946
+    ],
+    "verticalDeltaM": 20.09946,
+    "rectangles": [
+      [
+        213.1,
+        218.1,
+        177,
+        181
+      ],
+      [
+        214.85,
+        216.35,
+        178,
+        180
+      ],
+      [
+        216.35,
+        222,
+        178.25,
+        179.75
+      ]
+    ]
+  },
+  "output": {
+    "sha": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+    "native5by4": {
+      "n": 8181,
+      "max": [
+        218.1,
+        10.151799999999984,
+        179
+      ],
+      "min": 8,
+      "intrusions": 8181,
+      "bottom": 7.91,
+      "minTerrainGapM": -2.2417999999999836
+    },
+    "nativeAtWalkSurface": {
+      "n": 8181,
+      "max": [
+        218.1,
+        10.151799999999984,
+        179
+      ],
+      "min": 8,
+      "intrusions": 1526,
+      "bottom": 8.33,
+      "minTerrainGapM": -1.8217999999999837
+    },
+    "smallPedestrianSurvey": {
+      "n": 1271,
+      "max": [
+        216.35,
+        8.174699999999998,
+        179
+      ],
+      "min": 8,
+      "intrusions": 0,
+      "bottom": 8.21,
+      "minTerrainGapM": 0.035300000000002996
+    },
+    "upperGap21635To222": {
+      "n": 3565,
+      "max": [
+        222,
+        27.087,
+        179
+      ],
+      "min": 8.057849999999998,
+      "intrusions": 0,
+      "bottom": 28.18946,
+      "minTerrainGapM": 1.1024600000000007
+    },
+    "unknown": "No Rapier/assembly sweep, no rock/geotechnical or support approval"
+  },
+  "negative": [
+    {
+      "source": "src/cartography/traffic.ts carrier and src/physics.ts supported clamp",
+      "reason": "Existing non-cable lift uses a fixed 5x4x0.42 m deck and fixed rider bounds. Non-cable gate callbacks do not acknowledge physical closed/locked before departure; rescaling a mesh is not an acceptable repair."
+    },
+    {
+      "source": "QA8 src/cartography/rail-lift.ts createRailLift",
+      "reason": "Hard admitted 1.6–8 m rise; minimum 4.2x2.2 m deck; rail-vehicle occupancy; downward movement requires empty. Not an equivalent 20 m passenger carrier."
+    }
+  ],
+  "notVerified": [
+    "lower approach ramp to hypothetical deck at y8.33",
+    "upper bridge load path and terrain-structure connections",
+    "geologic cover or buried foundation",
+    "live capsule envelope and opening clearance",
+    "powered motion with physical gate/obstruction/lost-authorization negatives"
+  ],
+  "decision": "Keep both separately verified foot endpoints available in their own engineering snapshot. Do not mount, call, board, move, open a map edge, excavate, substitute a new controller, admit a cart, or claim a pass."
+}
