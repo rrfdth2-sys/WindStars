@@ -2,6 +2,9 @@
 
 ## 最新跨会话交接 · 2026-12-13（优先于下文历史）
 
+### 铁路 QA3 已私发；地图交互独立开发 · 2026-12-15 UTC+8
+[铁路 QA3 c85faab](https://github.com/rrfdth2-sys/WindStars/commit/c85faab455e7a0a68236bd7f5007182e618e28a3) 与 QA2 试玩专用包 `art.windstars.realm.railpreview2` 同证书，vCode3，1,508,801 B SHA-256 `346926980d55a79a400226d15634496f333d196d14475f3e9f2410b87a475c41`。三维车体车轨、左右缓倾与高差通过精确生产触控，五处上/下；真机覆盖待验，不动 B25，环线及升降留后续。地图升级继承 V01-D，数据端 [d1e0388](https://github.com/rrfdth2-sys/WindStars/commit/d1e03885cd37da28ce57b39347523879a9ec52e2) 70 条共享目录、原五层 43 控件通过；大/小图触控新线独立，联验待完。石木小屋 [46b65d4](https://github.com/rrfdth2-sys/WindStars/commit/46b65d4be4a61116ef7d6b4676e009e6c5b7a281) 三型可重复生成，首栋已实走，后两栋落位仍待实测。
+
 ### 备用机反馈处理断点 · 2026-12-15 UTC+8
 [西接缝 d74d485](https://github.com/rrfdth2-sys/WindStars/commit/d74d485bb8d9ec1492ca80c8ffd6c1a965f24df4) 旧石桥→新木栈道→溪风村主路往返 510.05m 实触屏、三处旧档冷启；贴面土路局部仍独立优化；[桥水联合 7efde5b](https://github.com/rrfdth2-sys/WindStars/commit/7efde5bc4bcfd0877ca46f65df9ee9de71e82f54) 一处 S4 端口、约 7.4 万旧水/湿带采样不变、汇流口实际触控游过 5.522m；[水面反馈 588a04d](https://github.com/rrfdth2-sys/WindStars/commit/588a04de8e4e3eb036875d8d7c317fb4d983b8e7) 镜月湖真实双尾浪与入水对照，保持单一水域所有权，未与新水道合并。房屋旧候选 dcfe66d 体量美术 HOLD，按单层石木小屋、短支路与院外细节制作基于 Forge 的不同预设，原双可入民居保留。轨道 QA2 改双向长按、松手滑行、相反方向先刹停，岔前缓停车提示、任意路段停稳上下车；独立试玩不得覆盖正式包。上述修复均未签发，Android 真机另验。
 
