@@ -4,7 +4,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createServer } from 'vite';
-import { applyBenchHeight, buildM02Earthwork } from '../studio/forge/m02-earthwork.ts';
+import { Vector3 } from 'three';
+import { applyBenchHeight, assertStripWinding, buildM02Earthwork } from '../studio/forge/m02-earthwork.ts';
 
 const here=path.dirname(fileURLToPath(import.meta.url));
 const fixturePath=path.resolve(here,'../checks/m02/creekwind-south.json');
@@ -41,18 +42,45 @@ try {
   const {SITE_IDS}=await server.ssrLoadModule('/src/core/save.ts');
   assert(riverPass&&riverPass.deck.points.length>50,'original real-world boardwalk absent');
   assert.equal(SITE_IDS[area(...[237.5,139.1,23.74])],'windstars.base.site.meadow');
-  assert.equal(districtAt(309,114.43)?.id,'creekwind');
-  const protectedAt=(x,z)=>!withinWorld(x,z)||reserved(x,z)||Boolean(waters.surface(x,z));
+  assert.equal(districtAt(305,121.15)?.id,'creekwind');
+  const farmInfo=spec.protected.farm;
+  const farmFile=path.join(path.dirname(districtFile),'web','v01f','g',farmInfo.packetSha256+'.json');
+  assert.equal(shaFile(farmFile),farmInfo.packetSha256,'actual farm collision packet differs');
+  const {fieldFrame,groundContact}=await server.ssrLoadModule('/studio/forge/rural-frame.ts');
+  const {instances,models}=JSON.parse(fs.readFileSync(farmFile));
+  const farmPlan=JSON.parse(fs.readFileSync(path.join(geography,'studio/examples/creekwind-layout.json')));
+  const farmReserve=farmPlan.reserves.find(r=>r.id===farmInfo.reserveId);
+  assert(farmReserve&&instances.length>0,'existing farm absent');
+  const boxes=[];let cropContactSamples=0;
+  for(const i of instances){
+    const m=models[i.modelId];assert(m,'unknown staged farm model');
+    if(!i.instanceId.includes('/cw-crop-')||/^crop_/.test(m.local.asset_type))continue;
+    const q=fieldFrame(i,m.local.asset_type), pos=new Vector3(...i.position);
+    cropContactSamples+=groundContact(m,i,height,true).n;
+    for(const b of m.local.collision_boxes){
+      const corners=[].concat(...[b.min[0],b.max[0]].map(x=>[].concat(...[b.min[1],b.max[1]].map(y=>
+        [b.min[2],b.max[2]].map(z=>new Vector3(x,y,z).applyQuaternion(q).add(pos))))));
+      boxes.push({id:i.instanceId,loX:Math.min(...corners.map(v=>v.x)),hiX:Math.max(...corners.map(v=>v.x)),
+        loZ:Math.min(...corners.map(v=>v.z)),hiZ:Math.max(...corners.map(v=>v.z))});
+    }
+  }
+  assert(boxes.length>=6&&cropContactSamples>280,'field transformed foundation columns missing');
+  const farmDistance=(x,z)=>{
+    let d=Math.hypot(x-farmReserve.center[0],z-farmReserve.center[1])-farmReserve.radius;
+    for(const b of boxes)d=Math.min(d,Math.max(b.loX-x,x-b.hiX,b.loZ-z,z-b.hiZ));
+    return d;
+  };
+  const protectedAt=(x,z)=>!withinWorld(x,z)||reserved(x,z)||Boolean(waters.surface(x,z))||farmDistance(x,z)<farmInfo.footingMarginM;
   const paths=[
     {stopId:'m02.east-meadow',nose:'east',waypoints:[[245.77,138.2],[247.39,139.3]],anchorId:'m02.east-meadow.old-ground'},
-    {stopId:'m02.creekwind-sw',nose:'west',waypoints:[[301.15,117.7],[297.90,115.4]],anchorId:'m02.creekwind-sw.outer-ground'}
+    {stopId:'m02.creekwind-sw',nose:'east',waypoints:[[305.8,118.4],[301.2,111.9]],leadM:1.8,landingFeatherM:5.4,anchorId:'m02.creekwind-sw.outer-ground'}
   ];
   const policy={maxWalkGrade:.22,maxRiseM:1.55,terrainMarginM:.018};
   const earth=buildM02Earthwork(lane,spec.stops,paths,height,protectedAt,policy);
   const land=applyBenchHeight(height,earth.benches);
   const routeMetrics={meters:lane.lengthM,maxGrade:Math.max(...lane.edges.map(e=>e.grade)),
     minRadius:Math.min(...lane.edges.map(e=>e.radius??Infinity)),crossing:null,worstGroundClearM:Infinity,sweptTerrainChecks:0,
-    roadClearM:Infinity,boardwalkClearM:Infinity,wetSamples:0};
+    roadClearM:Infinity,boardwalkClearM:Infinity,farmClearM:Infinity,farmBoxCount:boxes.length,cropContactSamples,wetSamples:0};
   const box=spec.railHost.loadedSweep;
   const r=box.widthM/2+box.marginM,tail=box.lengthM/2+box.marginM;
   const n=Math.ceil(lane.lengthM/.20), riverSkeleton=riverPass.deck.points;
@@ -68,6 +96,7 @@ try {
       routeMetrics.sweptTerrainChecks++;
       assert(dy>.05,'seat/car ground envelope fails');
       assert(!waters.surface(X,Z),'main run intersects actual water');
+      assert(farmDistance(X,Z)>=farmInfo.footingMarginM,'occupied farm overlaps loaded vehicle');
     }
     for(const v of [-1.38,1.38]){
       const X=x-v*tz/m,Z=z+v*tx/m;
@@ -78,9 +107,13 @@ try {
     }
   }
   assert(routeMetrics.crossing&&routeMetrics.roadClearM>.90&&routeMetrics.boardwalkClearM>40,'wrong route corridor');
+  for(const strip of earth.strips)for(const row of strip.rows)for(const u of [0,.25,.5,.75,1])
+    routeMetrics.farmClearM=Math.min(routeMetrics.farmClearM,farmDistance(row.left[0]*(1-u)+row.right[0]*u,row.left[2]*(1-u)+row.right[2]*u));
+  assert(routeMetrics.farmClearM>.65,'foundation or apron intrudes on protected live farm');
+  assert(farmDistance(309,114.43)<0,'must flag prior actual host farm collision');
   assert(earth.approaches[0].landAt[0]<248&&earth.approaches[1].landAt[0]>248);
   const dryGroundLinks=earth.approaches.map((a,i)=>{
-    const [x,,z]=a.landAt, end=i===0?[242.5,141.2]:[296.99,112.043];
+    const [x,,z]=a.landAt, end=i===0?[242.5,141.2]:[299.846,109.228];
     const distance=Math.hypot(x-end[0],z-end[1]), n=Math.ceil(distance/.15);
     let y=land(x,z),maxGrade=0;
     for(let i=1;i<=n;i++){
@@ -116,8 +149,10 @@ try {
   assert.throws(()=>buildM02Earthwork(lane,spec.stops,paths,height,(x,z)=>protectedAt(x,z)||(x>248&&x<250&&z>135&&z<142),policy),/protected ground/);
   assert.throws(()=>buildM02Earthwork(lane,spec.stops,paths,height,(x,z)=>protectedAt(x,z)||x>239&&x<240&&z>141&&z<142,policy),/bench would modify protected ground|protected ground/);
   assert.throws(()=>buildM02Earthwork(lane,spec.stops,paths,(x,z)=>height(x,z)+(x>239&&x<241&&z>140&&z<142?.40:0),protectedAt,policy),/deep grading/);
-  const folded=paths.map(q=>q.stopId==='m02.creekwind-sw'?{...q,leadM:.45}:q);
-  assert.throws(()=>buildM02Earthwork(lane,spec.stops,folded,height,protectedAt,policy),/folded strip cross-section/);
+  assert.throws(()=>assertStripWinding('turn reversal',[
+    {left:[0,0,-1],right:[0,0,1],leftGroundY:0,rightGroundY:0},
+    {left:[1,0,1],right:[1,0,-1],leftGroundY:0,rightGroundY:0},
+  ]),/folded strip cross-section/);
   const broken=structuredClone(run.edges);broken[1].points[0][0]+=.020;
   assert.throws(()=>build(broken),/discontinuous fixed lane/);
   assert.equal(earth.benches.length,1);assert(earth.measurements.maxBenchCutM<=.16);
@@ -125,12 +160,12 @@ try {
   assert.equal(land(256,15.301),height(256,15.301));
   assert.equal(land(350,73),height(350,73));
   const data={schema:'windstars.forge.rail-ground-survey.v1',inputs:{terrainSource:spec.landscape.source,
-    geometrySha256:sha(bytes),districtsSha256:shaFile(districtFile),compilerSha256:shaFile(qa9RailCompiler)},
+    geometrySha256:sha(bytes),districtsSha256:shaFile(districtFile),farmPacketSha256:shaFile(farmFile),compilerSha256:shaFile(qa9RailCompiler)},
     stage:'AUTHORIZED_ISOLATED_CANDIDATE',evidence:'Actual 6965ad9 world terrain and S4 fields via isolated Vite SSR. This proves surveyed geometry only.',
     routeMetrics, research, dryGroundLinks, runtime:'NOT RUN', android:'NOT RUN', signature:'NOT RUN',...earth};
   // The immutable strip geometry is used by the visual/collider installer; no opaque binary.
   fs.writeFileSync(output,JSON.stringify(data)+'\n');
-  console.log(JSON.stringify({routeMetrics,research,dryGroundLinks,measurements:earth.measurements,approaches:earth.approaches,negative:5},null,2));
+  console.log(JSON.stringify({routeMetrics,research,dryGroundLinks,measurements:earth.measurements,approaches:earth.approaches,negative:6},null,2));
 } finally {
   await server.close();
 }
