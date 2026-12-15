@@ -10,6 +10,7 @@ const [id, lane, run] = process.argv.slice(2);
 assert(
   /^[a-z0-9][a-z0-9_-]{1,48}$/.test(id) &&
     [
+      "maptouch",
       "edge",
       "rooms",
       "map",
@@ -704,7 +705,13 @@ async function map(quick = false, detached = false) {
         // gestures here; neither contains a readback between drag and tap.
         await tap("#chartAll");
         await pan();
-        await frames(page, 2);
+        // A paused atlas can now draw at display cadence instead of retaining
+        // the WebGL frame time. Keep the control lane truly slower than 160 ms.
+        await page.evaluate(() => new Promise(resolve => {
+          const start = performance.now();
+          const next = () => performance.now()-start > 175 ? resolve() : requestAnimationFrame(next);
+          requestAnimationFrame(next);
+        }));
       }
       await tap("#chartIn");
       log.zoom = await m();
@@ -957,7 +964,7 @@ async function profile(compare = false) {
   }
 }
 try {
-  await { edge, rooms, broken, map, quick, observe, field, profile, paired }[
+  await { maptouch: async()=>runAt("map",where("old B24 start"),(await import("./v01-map-touch.mjs")).default),edge, rooms, broken, map, quick, observe, field, profile, paired }[
     lane
   ]();
   report.status = "PASS scoped WebGL only";

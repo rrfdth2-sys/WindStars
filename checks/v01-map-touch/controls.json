@@ -1,0 +1,391 @@
+{
+  "schema": "windstars.v01-f.private-blackbox.1",
+  "lane": "maptouch",
+  "browser": "158.0.8127.0",
+  "status": "PASS scoped WebGL only",
+  "platform": "Chromium / SwiftShader mobile touch emulation, native RAF, not Android",
+  "viewport": {
+    "width": 844,
+    "height": 390
+  },
+  "entry": "https://appassets.androidplatform.net/index.html",
+  "payload": {
+    "files": 71,
+    "bytes": 19793545,
+    "sha256": "e45f55e7b42b29e1bfa7be834ba85069d510e1ec27fa350050a88d1301747400"
+  },
+  "fixture": "Isolated synthetic save v2, never session storage; no gameplay hooks",
+  "admission": "HOLD",
+  "signing": "NOT RUN",
+  "android": "NOT RUN",
+  "runs": [
+    {
+      "key": "map",
+      "position": {
+        "region": "windstars.base.site.meadow",
+        "layer": "L0",
+        "xyz": [
+          239.9995,
+          3.2432174249378534,
+          16.999500000000012
+        ],
+        "yaw": 0
+      },
+      "files": 63,
+      "privateFiles": 38,
+      "bytes": 19774849,
+      "errors": [],
+      "images": {
+        "map-radar-browse.png": "454e5e83f5af0a74e17ab481711a134d5ec8e30c0ec9e27332a1f37f4ba03471",
+        "map-anchored-zoom.png": "79987a54f03247d68de4900283f8c3bb2d7b49c6887362ebad311749ceed821d",
+        "map-whole.png": "573aa008fc1d0faacae075f9d0c5e84bd6659dd35a1dfce05f2f222c71e4a7a8",
+        "map-travel.png": "dfeb5e319ad5d2743394a2195ebac522bc714688e342f080fe2459e9b3e7d1b4",
+        "map-portrait.png": "9cff9d8d16eaf66e19889e9eb380f8b914036fccd1fcf9ec5d1adeae86e55350"
+      },
+      "samples": [
+        {
+          "label": "ready",
+          "place": "风语草原",
+          "layer": "L0  ·  22 m",
+          "context": "",
+          "perf": "0.4 FPS  2592.0 ms\n625 次绘制  908717 三角面\n25 刚体  912 碰撞体\n100% 分辨率  118.1 MB JS",
+          "canvas": [
+            725,
+            335
+          ],
+          "memory": 124628863,
+          "t": 34955
+        }
+      ],
+      "boot": {
+        "ready": true,
+        "time": 33869,
+        "active": "https://appassets.androidplatform.net/index.html",
+        "noDebug": true,
+        "trialFree": true,
+        "webgl": true
+      },
+      "radar": {
+        "mini": {
+          "x": 17.993749618530273,
+          "y": 17.993749618530273,
+          "width": 87.77250099182129,
+          "height": 87.77250099182129
+        },
+        "initial": {
+          "hash": "de6419d8be9df5e65430e2e6e619eeef16338085854ba8261311470caf75438b",
+          "n": 249,
+          "point": [
+            139.94979919678715,
+            140.3152610441767
+          ]
+        },
+        "dragged": {
+          "hash": "50793c8a286c040ddcd5a501448f4ae2d67dc9955652c638ff307d4a1c7b7f47",
+          "n": 251,
+          "point": [
+            176.4442231075697,
+            162.6394422310757
+          ]
+        },
+        "panErrorPx": 0.12109652079031527,
+        "resetButton": {
+          "x": 27.68000030517578,
+          "y": 88.16000366210938,
+          "width": 68.4000015258789,
+          "height": 46.08000183105469
+        },
+        "home": {
+          "hash": "83324542208875ae3f4b10d5f32fb030ee4b2aab6c46ced7bc3ffc54f6de2e1d",
+          "n": 249,
+          "point": [
+            139.94979919678715,
+            140.3152610441767
+          ]
+        },
+        "recenter": 0.0025850340136054422,
+        "pinch": {
+          "hash": "a7317b78ce97f5e588412ad02579cd93c20f09ad75ab9e949aeb6abffe9fdcd8",
+          "n": 250,
+          "point": [
+            139.98,
+            175.584
+          ]
+        },
+        "anchorErrorPx": 0.032231965975567566,
+        "cancel": 0.0037032312925170067
+      },
+      "atlas": {
+        "x": 136.546875,
+        "y": 73,
+        "width": 298,
+        "height": 298
+      },
+      "focus": {
+        "hash": "7c335e48daf5c8f3e9b829b53ccb450fd984c812bd7c38afb9fca3ac4c3a711b",
+        "n": 460,
+        "point": [
+          510,
+          510
+        ]
+      },
+      "pan": {
+        "hash": "68c3834df81275add1ba5d9bcc5356b80ca073d28bca7ec0b3d412891215ddab",
+        "n": 461,
+        "point": [
+          550.8297180043384,
+          550.8297180043384
+        ]
+      },
+      "panErrorPx": 0.04202760478203623,
+      "pinch": {
+        "hash": "0a53dbdfaa9a38d4c7cd186d1d213835e9d0c11cec83da1069a771e94f9cd3ca",
+        "n": 459,
+        "point": [
+          583.4346405228758,
+          711.9749455337691
+        ]
+      },
+      "anchorErrorPx": 0.07035201389049646,
+      "layers": [
+        {
+          "layer": "L-1",
+          "base": "6fb57aeebee109109bcdfae5348a0ba1251fd8d07e78572d9f5f4c7dbaa274b7",
+          "moved": "31c4489ea22558fbc48c3797a86dd773e6e163ec883a32acc237ebb5f2ec2a30",
+          "zoomed": "1ad36c79992faf0c282293fb9c0d2d6d3d30978bfc40c1ec9b1c530fc0dc811f",
+          "restored": "1ad36c79992faf0c282293fb9c0d2d6d3d30978bfc40c1ec9b1c530fc0dc811f"
+        },
+        {
+          "layer": "L-2",
+          "base": "9f713ad729ce8afe78a362acbdf9c24ba0ec1bfd26de393527b602b3e85f84b2",
+          "moved": "e9fe7fb2005e82f1ff1f97cf5ea204671770af41b727d576483806cf4d13acb0",
+          "zoomed": "2fbd9b087690e55ddd6a394c711724f2c12880768cae2c15862b2451ba134f2f",
+          "restored": "2fbd9b087690e55ddd6a394c711724f2c12880768cae2c15862b2451ba134f2f"
+        },
+        {
+          "layer": "L+1",
+          "base": "f728692ef84746f65e272a4d3702a1657fa9110ccaa3e76ccd2e95fe58983108",
+          "moved": "47b08ffe88b2d79d6a923147c91122db557c85ea58f7be1680e5056b33bec7a8",
+          "zoomed": "c9336e9b1821d91f9ebea407faaed55997bb2b7ee94dd0083f32306acfe2489a",
+          "restored": "c9336e9b1821d91f9ebea407faaed55997bb2b7ee94dd0083f32306acfe2489a"
+        },
+        {
+          "layer": "L+2",
+          "base": "6a09b1656a08c78d723f57d274e49a4373f05ee504614e574ecd7504decd48ff",
+          "moved": "030ab34b66ea12143fd66e9bcc1c0ac943239a66d6743ad8d9b75c806b03effc",
+          "zoomed": "27e4d28a3991fd84fca569b654dd94a282169727879449bacd16b95e7e621bc1",
+          "restored": "27e4d28a3991fd84fca569b654dd94a282169727879449bacd16b95e7e621bc1"
+        }
+      ],
+      "focused": "site-0",
+      "locked": "windstars.base.network.ore-lift-1",
+      "portraitLayer": "L-1",
+      "portrait": {
+        "x": 25,
+        "y": 219,
+        "width": 343,
+        "height": 343
+      },
+      "guide": "windstars.base.network.fork",
+      "mapEnd": {
+        "region": "windstars.base.site.meadow",
+        "layer": "L0",
+        "xyz": [
+          239.99462890625,
+          3.241705135509143,
+          16.99462890625
+        ],
+        "yaw": 0
+      },
+      "displacementXZ": 0.00688876684485754,
+      "input": [
+        ["pointerdown","radar",2,"touch",57.49,57.49,46928,true],
+        ["pointermove","map",2,"touch",68.9,64.51,47036,true],
+        ["pointerup","map",2,"touch",68.9,64.51,47186,true],
+        ["click","radar",2,"touch",57,57,47186,true],
+        ["pointerdown","radarCenter",3,"touch",61.88,111.2,60535,true],
+        ["pointerup","radarCenter",3,"touch",61.88,111.2,60535,true],
+        ["click","radarCenter",3,"touch",62,111,60535,true],
+        ["pointerdown","radar",4,"touch",53.1,55.74,73103,true],
+        ["pointerdown","radar",5,"touch",70.66,55.74,73103,true],
+        ["pointermove","map",5,"touch",74.17,58.37,73153,true],
+        ["pointermove","map",4,"touch",49.59,58.37,73153,true],
+        ["pointermove","map",5,"touch",77.68,61.88,73206,true],
+        ["pointermove","map",4,"touch",46.08,61.88,73206,true],
+        ["pointerup","map",4,"touch",46.08,61.88,73245,true],
+        ["pointerup","map",5,"touch",77.68,61.88,73245,true],
+        ["pointerdown","radarCenter",6,"touch",61.88,111.2,84971,true],
+        ["pointerup","radarCenter",6,"touch",61.88,111.2,84971,true],
+        ["click","radarCenter",6,"touch",62,111,84971,true],
+        ["pointerdown","radar",7,"touch",61.88,61.88,85132,true],
+        ["pointercancel","map",7,"touch",61.88,61.88,85198,true],
+        ["pointerdown","radar",8,"touch",61.88,61.88,98647,true],
+        ["pointerup","map",8,"touch",61.88,61.88,98647,true],
+        ["click","radar",8,"touch",62,62,98647,true],
+        ["pointerdown","chartFocus",9,"touch",624.45,39,99139,true],
+        ["pointerup","chartFocus",9,"touch",624.45,39,99139,true],
+        ["click","chartFocus",9,"touch",624,39,99139,true],
+        ["pointerdown","atlas",10,"touch",270.65,207.1,111633,true],
+        ["pointermove","atlas",10,"touch",282.57,219.02,111637,true],
+        ["pointerup","atlas",10,"touch",282.57,219.02,111671,true],
+        ["pointerdown","atlas",11,"touch",255.75,201.14,112183,true],
+        ["pointerdown","atlas",12,"touch",315.35,201.14,112183,true],
+        ["pointermove","atlas",12,"touch",327.27,210.08,112191,true],
+        ["pointermove","atlas",11,"touch",243.83,210.08,112191,true],
+        ["pointermove","atlas",12,"touch",339.19,222,112223,true],
+        ["pointermove","atlas",11,"touch",231.91,222,112223,true],
+        ["pointerup","atlas",11,"touch",231.91,222,112235,true],
+        ["pointerup","atlas",12,"touch",339.19,222,112235,true],
+        ["pointerdown","atlas",13,"touch",285.55,222,112811,true],
+        ["pointercancel","atlas",13,"touch",285.55,222,112819,true],
+        ["pointerdown","L-1",14,"touch",83.54,145.24,112954,true],
+        ["pointerup","L-1",14,"touch",83.54,145.24,112954,true],
+        ["click","L-1",14,"touch",84,145,112954,true],
+        ["pointerdown","atlas",15,"touch",270.65,207.1,113270,true],
+        ["pointermove","atlas",15,"touch",294.49,227.96,113286,true],
+        ["pointerup","atlas",15,"touch",294.49,227.96,113322,true],
+        ["pointerdown","atlas",16,"touch",255.75,201.14,113596,true],
+        ["pointerdown","atlas",17,"touch",315.35,201.14,113596,true],
+        ["pointermove","atlas",17,"touch",327.27,210.08,113612,true],
+        ["pointermove","atlas",16,"touch",243.83,210.08,113612,true],
+        ["pointermove","atlas",17,"touch",339.19,222,113636,true],
+        ["pointermove","atlas",16,"touch",231.91,222,113636,true],
+        ["pointerup","atlas",16,"touch",231.91,222,113654,true],
+        ["pointerup","atlas",17,"touch",339.19,222,113654,true],
+        ["pointerdown","wayFast",18,"touch",159.54,39,114055,true],
+        ["pointerup","wayFast",18,"touch",159.54,39,114055,true],
+        ["click","wayFast",18,"touch",160,39,114055,true],
+        ["pointerdown","wayNavigate",19,"touch",78.54,39,114139,true],
+        ["pointerup","wayNavigate",19,"touch",78.54,39,114139,true],
+        ["click","wayNavigate",19,"touch",79,39,114139,true],
+        ["pointerdown","L-2",20,"touch",83.54,94.07,114554,true],
+        ["pointerup","L-2",20,"touch",83.54,94.07,114554,true],
+        ["click","L-2",20,"touch",84,94,114554,true],
+        ["pointerdown","atlas",21,"touch",270.65,207.1,114764,true],
+        ["pointermove","atlas",21,"touch",294.49,227.96,114769,true],
+        ["pointerup","atlas",21,"touch",294.49,227.96,114805,true],
+        ["pointerdown","atlas",22,"touch",255.75,201.14,114985,true],
+        ["pointerdown","atlas",23,"touch",315.35,201.14,114985,true],
+        ["pointermove","atlas",23,"touch",327.27,210.08,115022,true],
+        ["pointermove","atlas",22,"touch",243.83,210.08,115022,true],
+        ["pointermove","atlas",23,"touch",339.19,222,115053,true],
+        ["pointermove","atlas",22,"touch",231.91,222,115053,true],
+        ["pointerup","atlas",22,"touch",231.91,222,115070,true],
+        ["pointerup","atlas",23,"touch",339.19,222,115070,true],
+        ["pointerdown","wayFast",24,"touch",159.54,39,115321,true],
+        ["pointerup","wayFast",24,"touch",159.54,39,115321,true],
+        ["click","wayFast",24,"touch",160,39,115321,true],
+        ["pointerdown","wayNavigate",25,"touch",78.54,39,115389,true],
+        ["pointerup","wayNavigate",25,"touch",78.54,39,115389,true],
+        ["click","wayNavigate",25,"touch",79,39,115389,true],
+        ["pointerdown","L+1",26,"touch",83.54,247.57,115854,true],
+        ["pointerup","L+1",26,"touch",83.54,247.57,115854,true],
+        ["click","L+1",26,"touch",84,248,115854,true],
+        ["pointerdown","atlas",27,"touch",270.65,207.1,116233,true],
+        ["pointermove","atlas",27,"touch",294.49,227.96,116235,true],
+        ["pointerup","atlas",27,"touch",294.49,227.96,116273,true],
+        ["pointerdown","atlas",28,"touch",255.75,201.14,116642,true],
+        ["pointerdown","atlas",29,"touch",315.35,201.14,116642,true],
+        ["pointermove","atlas",29,"touch",327.27,210.08,116657,true],
+        ["pointermove","atlas",28,"touch",243.83,210.08,116657,true],
+        ["pointermove","atlas",29,"touch",339.19,222,116687,true],
+        ["pointermove","atlas",28,"touch",231.91,222,116687,true],
+        ["pointerup","atlas",28,"touch",231.91,222,116702,true],
+        ["pointerup","atlas",29,"touch",339.19,222,116702,true],
+        ["pointerdown","wayFast",30,"touch",159.54,39,116954,true],
+        ["pointerup","wayFast",30,"touch",159.54,39,116954,true],
+        ["click","wayFast",30,"touch",160,39,116954,true],
+        ["pointerdown","wayNavigate",31,"touch",78.54,39,117021,true],
+        ["pointerup","wayNavigate",31,"touch",78.54,39,117021,true],
+        ["click","wayNavigate",31,"touch",79,39,117021,true],
+        ["pointerdown","L+2",32,"touch",83.54,298.74,117505,true],
+        ["pointerup","L+2",32,"touch",83.54,298.74,117505,true],
+        ["click","L+2",32,"touch",84,299,117505,true],
+        ["pointerdown","atlas",33,"touch",270.65,207.1,117843,true],
+        ["pointermove","atlas",33,"touch",294.49,227.96,117852,true],
+        ["pointerup","atlas",33,"touch",294.49,227.96,117885,true],
+        ["pointerdown","atlas",34,"touch",255.75,201.14,118109,true],
+        ["pointerdown","atlas",35,"touch",315.35,201.14,118109,true],
+        ["pointermove","atlas",35,"touch",327.27,210.08,118125,true],
+        ["pointermove","atlas",34,"touch",243.83,210.08,118125,true],
+        ["pointermove","atlas",35,"touch",339.19,222,118232,true],
+        ["pointermove","atlas",34,"touch",231.91,222,118232,true],
+        ["pointerup","atlas",34,"touch",231.91,222,118239,true],
+        ["pointerup","atlas",35,"touch",339.19,222,118239,true],
+        ["pointerdown","wayFast",36,"touch",159.54,39,118411,true],
+        ["pointerup","wayFast",36,"touch",159.54,39,118411,true],
+        ["click","wayFast",36,"touch",160,39,118411,true],
+        ["pointerdown","wayNavigate",37,"touch",78.54,39,118496,true],
+        ["pointerup","wayNavigate",37,"touch",78.54,39,118496,true],
+        ["click","wayNavigate",37,"touch",79,39,118496,true],
+        ["pointerdown","L0",38,"touch",83.54,196.4,118854,true],
+        ["pointerup","L0",38,"touch",83.54,196.4,118854,true],
+        ["click","L0",38,"touch",84,196,118854,true],
+        ["pointerdown","chartAll",39,"touch",514.45,39,119110,true],
+        ["pointerup","chartAll",39,"touch",514.45,39,119111,true],
+        ["click","chartAll",39,"touch",514,39,119111,true],
+        ["pointerdown","wayFast",40,"touch",159.54,39,119437,true],
+        ["pointerup","wayFast",40,"touch",159.54,39,119437,true],
+        ["click","wayFast",40,"touch",160,39,119437,true],
+        ["pointerdown","chartBase",41,"touch",569.45,39,119938,true],
+        ["pointerup","chartBase",41,"touch",569.45,39,119938,true],
+        ["click","chartBase",41,"touch",569,39,119938,true],
+        ["pointerdown","atlas",42,"touch",285.55,289.2,119998,true],
+        ["pointermove","atlas",42,"touch",324.29,289.2,120005,true],
+        ["pointerup","atlas",42,"touch",324.29,289.2,120036,true],
+        ["pointerdown","chartBase",43,"touch",569.45,39,120121,true],
+        ["pointerup","chartBase",43,"touch",569.45,39,120121,true],
+        ["pointerdown","atlas",44,"touch",285.55,289.2,120140,true],
+        ["pointerup","atlas",44,"touch",285.55,289.2,120140,true],
+        ["click","atlas",44,"touch",286,289,120140,true],
+        ["pointerdown","wayNavigate",45,"touch",78.54,39,120221,true],
+        ["pointerup","wayNavigate",45,"touch",78.54,39,120221,true],
+        ["click","wayNavigate",45,"touch",79,39,120221,true],
+        ["pointerdown","L-1",46,"touch",83.54,145.24,120311,true],
+        ["pointerup","L-1",46,"touch",83.54,145.24,120311,true],
+        ["click","L-1",46,"touch",84,145,120311,true],
+        ["pointerdown","chartBase",47,"touch",569.45,39,120379,true],
+        ["pointerup","chartBase",47,"touch",569.45,39,120379,true],
+        ["click","chartBase",47,"touch",569,39,120379,true],
+        ["pointerdown","atlas",48,"touch",267.67,210.08,120393,true],
+        ["pointerup","atlas",48,"touch",267.67,210.08,120443,true],
+        ["pointerdown","atlas",49,"touch",258.24,356.17,121806,true],
+        ["pointermove","atlas",49,"touch",285.68,369.89,121819,true],
+        ["pointerup","atlas",49,"touch",285.68,369.89,121852,true],
+        ["pointerdown","chartBase",50,"touch",151,139,121905,true],
+        ["pointerup","chartBase",50,"touch",151,139,121905,true],
+        ["pointerdown","atlas",51,"touch",258.24,356.17,121923,true],
+        ["pointerup","atlas",51,"touch",258.24,356.17,121923,true],
+        ["click","atlas",51,"touch",258,356,121923,true],
+        ["pointerdown","radar",52,"touch",51.44,51.44,122131,true],
+        ["pointerup","map",52,"touch",51.44,51.44,122131,true],
+        ["click","radar",52,"touch",51,51,122131,true],
+        ["pointerdown","L-1",53,"touch",109.99,190,122224,true],
+        ["pointerup","L-1",53,"touch",109.99,190,122224,true],
+        ["click","L-1",53,"touch",110,190,122224,true],
+        ["pointerdown","wayClear",54,"touch",254,91,122288,true],
+        ["pointerup","wayClear",54,"touch",254,91,122288,true],
+        ["click","wayClear",54,"touch",254,91,122288,true],
+        ["pointerdown","close",55,"touch",346,91,122403,true],
+        ["pointerup","close",55,"touch",346,91,122403,true],
+        ["click","close",55,"touch",346,91,122403,true],
+        ["pointerdown","settings",56,"touch",363.58,29.4,122499,true],
+        ["pointerup","settings",56,"touch",363.58,29.4,122499,true],
+        ["click","settings",56,"touch",364,29,122499,true],
+        ["pointerdown","close",57,"touch",335.49,85.62,123022,true],
+        ["pointerup","close",57,"touch",335.49,85.62,123022,true],
+        ["click","close",57,"touch",335,86,123022,true]
+      ],
+      "final": {
+        "region": "windstars.base.site.meadow",
+        "layer": "L0",
+        "xyz": [
+          239.9944610595703,
+          3.241697506114612,
+          16.994461059570312
+        ],
+        "yaw": 0
+      }
+    }
+  ]
+}

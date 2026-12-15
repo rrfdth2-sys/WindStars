@@ -1,3 +1,4 @@
+import { bindChartInput } from "./chart-input";
 import type { Bounds } from "./region";
 import { type Frame, fit, original, zoomAt, legalEdge } from "./surface-chart";
 
@@ -9,13 +10,21 @@ export function surfaceView(
   playerX: number,
   playerZ: number,
   render: (f: Frame) => void,
+  options: {
+    initial?: Frame;
+    base?: Frame;
+    onPlayerLayer?: boolean;
+    onFrame?: (f: Frame) => void;
+  } = {},
 ) {
-  const full = fit(bounds),
-    maxZoom = 6;
+  const base = options.base ?? original;
+  const full = options.base ?? fit(bounds);
+  const maxZoom = Math.max(6, base.zoom * 4);
   let frame =
-    Math.max(Math.abs(playerX), Math.abs(playerZ)) > legalEdge
+    options.initial ??
+    (!options.base && Math.max(Math.abs(playerX), Math.abs(playerZ)) > legalEdge
       ? full
-      : original;
+      : base);
   const buttons = document.getElementById("wayControls");
   const control = (
     id: string,
@@ -30,25 +39,38 @@ export function surfaceView(
     b.setAttribute("aria-label", label);
     b.style.minWidth = "44px";
     b.onclick = action;
-    if ((import.meta.env.DEV || __WS_PRIVATE_CREEK__) && typeof PointerEvent !== "undefined")
+    if (
+      (import.meta.env.DEV || __WS_PRIVATE_CREEK__) &&
+      typeof PointerEvent !== "undefined"
+    )
       touchControl(b, action);
     buttons?.append(b);
     return b;
   };
-  const all = control("chartAll", "全域", "显示全部地表区域", () => draw(full));
-  const home = control("chartBase", "原图", "恢复原地图中心及比例", () =>
-    draw(original),
+  const all = options.base
+    ? undefined
+    : control("chartAll", "全域", "显示全部地表区域", () => draw(full));
+  const home = control(
+    "chartBase",
+    options.base ? "全层" : "原图",
+    "恢复本层中心及比例",
+    () => draw(base),
   );
+  const focus = control("chartFocus", "定位", "将本层地图对准角色", () =>
+    center(playerX, playerZ, Math.max(frame.zoom, base.zoom * 1.6)),
+  );
+  focus.disabled = options.onPlayerLayer === false;
   const less = control("chartOut", "−", "缩小地图", () => magnify(0.67));
   const more = control("chartIn", "＋", "放大地图", () => magnify(1.5));
   function draw(f: Frame) {
     frame = f;
     const equal = (a: Frame) =>
       a.ox === f.ox && a.oz === f.oz && a.zoom === f.zoom;
-    all.setAttribute("aria-pressed", String(equal(full)));
-    home.setAttribute("aria-pressed", String(equal(original)));
+    all?.setAttribute("aria-pressed", String(equal(full)));
+    home.setAttribute("aria-pressed", String(equal(base)));
     less.disabled = f.zoom <= full.zoom;
     more.disabled = f.zoom >= maxZoom;
+    options.onFrame?.(f);
     render(f);
   }
   function bounded(f: Frame) {
@@ -62,62 +84,25 @@ export function surfaceView(
     const z = Math.min(maxZoom, Math.max(full.zoom, frame.zoom * factor));
     draw(z === full.zoom ? full : bounded(zoomAt(frame, u, v, z)));
   }
-  canvas.style.touchAction = "none";
-  canvas.addEventListener(
-    "wheel",
-    (e) => {
-      if (e.ctrlKey || !e.deltaY) return;
-      const b = canvas.getBoundingClientRect();
-      e.preventDefault();
-      magnify(
-        e.deltaY > 0 ? 0.8 : 1.25,
-        ((e.clientX - b.left) * 510) / b.width - 255,
-        ((e.clientY - b.top) * 510) / b.height - 255,
-      );
-    },
-    { passive: false },
-  );
-  let start: { x: number; y: number; id: number; frame: Frame } | undefined;
-  let dragged = false;
-  canvas.onpointerdown = (e) => {
-    if (!e.isPrimary || e.button !== 0) return;
-    start = { x: e.clientX, y: e.clientY, id: e.pointerId, frame };
-    dragged = false;
-    canvas.setPointerCapture(e.pointerId);
-  };
-  canvas.onpointermove = (e) => {
-    if (!start || start.id !== e.pointerId) return;
-    const dx = e.clientX - start.x,
-      dy = e.clientY - start.y;
-    if (!dragged && Math.hypot(dx, dy) < 6) return;
-    dragged = true;
-    const { width, height } = canvas.getBoundingClientRect(),
-      a = start.frame;
+  function center(x: number, z: number, zoom = frame.zoom) {
     draw(
       bounded({
-        ox: a.ox - (dx * 510) / width / a.zoom,
-        oz: a.oz - (dy * 510) / height / a.zoom,
-        zoom: a.zoom,
+        ox: x,
+        oz: z,
+        zoom: Math.min(maxZoom, Math.max(full.zoom, zoom)),
       }),
     );
-  };
-  canvas.onlostpointercapture =
-    canvas.onpointercancel =
-    canvas.onpointerup =
-      (e) => {
-        if (e.pointerId === start?.id) start = undefined;
-      };
-  canvas.addEventListener(
-    "click",
-    (e) => {
-      if (dragged) {
-        e.stopImmediatePropagation();
-        dragged = false;
-      }
-    },
-    true,
+  }
+  const cancel = bindChartInput(
+    canvas,
+    canvas,
+    510,
+    () => frame,
+    () => ({ bounds, min: full.zoom, max: maxZoom }),
+    draw,
   );
   draw(frame);
+  return { center, cancel, read: () => frame, redraw: () => draw(frame) };
 }
 
 export function surfaceScale(c: CanvasRenderingContext2D, zoom: number) {

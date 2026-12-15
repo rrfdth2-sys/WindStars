@@ -13,6 +13,7 @@ import { scenery } from "./world/scenery";
 import { starCourt } from "./world/starCourt";
 import { CaveGuide } from "./exploration/wayfinding";
 import { showWayLayer } from "./exploration/wayfinding-menu";
+import "./exploration/chart.css";
 import { wayGoal, wayNodes } from "./cartography/wayfinding";
 import { pilgrimage } from "./exploration/pilgrimage";
 import { guideLines } from "./exploration/guides";
@@ -56,7 +57,7 @@ import { falls } from "./water/falls";
 import { atmosphere, day } from "./sky";
 import { monuments, mesh, group, V, glow, gold, blur } from "./art";
 import { LAYERS, type Layer } from "./core/protocol";
-import { el, radar, atlas, siteLayers, layerNames } from "./map";
+import { el, radar, atlas, siteLayers, layerNames, closeChart, forgetChartFrame } from "./map";
 import { surface } from "./sound/valley";
 import { start, sound, chime } from "./audio";
 const packs = new UpdateManager();
@@ -410,6 +411,10 @@ async function boot() {
   for (const key of ["adaptive", "shake", "blur"] as const)
     input(key).checked = prefs[key];
   dialog.addEventListener("close", save);
+  dialog.addEventListener("close", () => {
+    closeChart();
+    dialog.classList.remove("atlas-dialog");
+  });
   addEventListener("pagehide", save);
   addEventListener("ws-export", (e) => toast((e as CustomEvent).detail));
   document.addEventListener("visibilitychange", () => {
@@ -433,6 +438,7 @@ async function boot() {
     const nav = el("layerNav"), controls=el("wayControls");
     nav.hidden = controls.hidden = false;
     dialog.classList.toggle("way-dialog",mode==="navigate");
+    dialog.classList.add("atlas-dialog");
     function draw(layer: Layer) {
       nav.replaceChildren();controls.replaceChildren();
       function control(id:string,text:string,action:()=>void,pressed?:boolean){
@@ -465,7 +471,7 @@ async function boot() {
       locate.type="button";
       locate.id = "locate";
       locate.textContent = "◎ 当前";
-      locate.onclick = () => draw(current);
+      locate.onclick = () => { forgetChartFrame(current); draw(current); };
       nav.append(locate);
       if(mode==="navigate"){
         showWayLayer(layer,current,p.x,p.z,points,open,route,world,wayfinding,id=>{
@@ -475,6 +481,7 @@ async function boot() {
           dialog.close();
           toast("已设置导航 · "+wayNodes[goal.node].title);
         });
+        groupMapPanel();
         dialog.scrollTop=0;
         return;
       }
@@ -605,7 +612,16 @@ async function boot() {
         "beforeend",
         "<p>红点为当前位置，编号为车站。到站后可传送；空站按交互召回，三站云舟在中站可左右换向。</p>",
       );
+      groupMapPanel();
       dialog.scrollTop = 0;
+    }
+    // Keep the map visible while scrolling landmarks on short touch screens.
+    function groupMapPanel(){
+      const journey=el("journey"),panel=document.createElement("div");
+      panel.id="mapPanel";
+      for(const child of Array.from(journey.children))
+        if(child.id!=="atlas") panel.append(child);
+      journey.append(panel);
     }
     draw(initial ?? current);
     if(!dialog.open) dialog.showModal();
@@ -616,7 +632,7 @@ async function boot() {
     el("options").hidden = false;
     el("journey").hidden = true;
     el("layerNav").hidden = el("wayControls").hidden = true;
-    dialog.classList.remove("way-dialog");
+    dialog.classList.remove("way-dialog","atlas-dialog");
     el("title").textContent = "世界设置";
     input("sun").value = String(hour);
     dialog.showModal();
@@ -960,6 +976,14 @@ async function boot() {
     }
   }
   function render(now: number) {
+    // The atlas already pauses simulation. Retain the last composited world
+    // rather than resubmitting its WebGL passes on each two-finger gesture.
+    // Rotation still gets a real frame; no elapsed-time catch-up on return.
+    if (!starting && !resizing && dialog.open && dialog.classList.contains("atlas-dialog")) {
+      last=now;
+      requestAnimationFrame(animate);
+      return;
+    }
     if (resizing) {
       resize();
       resizing = false;

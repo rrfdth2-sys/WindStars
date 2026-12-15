@@ -1,3 +1,5 @@
+import { bindChartInput } from "./cartography/chart-input";
+import type { Bounds } from "./cartography/region";
 import {drawGroundTraces} from "./cartography/ground-trace";
 import { wayEdges, wayMarks, wayNodes, waySlice, type WayGoal, type WayPlan } from "./cartography/wayfinding";
 import { districts } from "./cartography/active";
@@ -254,7 +256,54 @@ function guideStroke(c:CanvasRenderingContext2D, line:{x:number;z:number}[], wid
   c.lineWidth=width+1.4;c.strokeStyle="#132333";c.stroke();
   c.lineWidth=width;c.strokeStyle=color;c.stroke();c.restore();
 }
-const r = el<HTMLCanvasElement>("radar").getContext("2d")!;
+// Retain the last view only during this map session. Browsing never writes
+// player position or discovered IDs and is not part of the save schema.
+const shown = new Map<Layer, Frame>();
+let view: ReturnType<typeof surfaceView> | undefined;
+export function closeChart() {
+  view?.cancel();
+  view = undefined;
+  shown.clear();
+}
+export function forgetChartFrame(layer: Layer) { shown.delete(layer); }
+function layerFrame(layer: Layer, w: WorldCore): Frame | undefined {
+  if (layer==="L0") return;
+  if (layer.startsWith("L-")) return {ox:-118,oz:layer==="L-1"?-96:-170,zoom:3.65};
+  if (layer==="L+1") return {ox:58,oz:-93,zoom:1.38};
+  const pins=w.points.filter(m=>m.layer===layer);
+  const xmin=Math.min(-18,...pins.map(m=>m.at.x-72)),xmax=275;
+  const zmin=-263,zmax=Math.max(35,...pins.map(m=>m.at.z+50));
+  return {ox:(xmax+xmin)/2,oz:(zmax+zmin)/2,zoom:498/Math.max(xmax-xmin,zmax-zmin)};
+}
+function limits(layer: Layer, w: WorldCore): Bounds {
+  if (layer==="L0" && surfaceSurvey) return surfaceSurvey.bounds;
+  const base=layerFrame(layer,w);
+  if (!base) return [-248,-248,248,248];
+  const radius=255/base.zoom;
+  const bounds:Bounds=[base.ox-radius,base.oz-radius,base.ox+radius,base.oz+radius];
+  for (const {at} of active(layer,w)) {
+    bounds[0]=Math.min(bounds[0],at.x);
+    bounds[1]=Math.min(bounds[1],at.z);
+    bounds[2]=Math.max(bounds[2],at.x);
+    bounds[3]=Math.max(bounds[3],at.z);
+  }
+  return bounds;
+}
+const radarCanvas = el<HTMLCanvasElement>("radar");
+const r = radarCanvas.getContext("2d")!;
+const mapButton=el("map"), recenter=el<HTMLButtonElement>("radarCenter");
+let follow:Frame={ox:0,oz:0,zoom:1.75}, browse:Frame|undefined;
+let radarLayer: Layer | undefined, radarBounds:Bounds=[-248,-248,248,248];
+let paintRadar:(()=>void)|undefined;
+function setRadar(frame?:Frame) {
+  browse=frame;
+  recenter.hidden=!browse;
+  mapButton.classList.toggle("detached",!!browse);
+  paintRadar?.();
+}
+const cancelRadar=bindChartInput(mapButton,radarCanvas,280,()=>browse??follow,
+  ()=>({bounds:radarBounds,min:follow.zoom*.45,max:follow.zoom*4}),setRadar);
+recenter.onclick=()=>{cancelRadar();setRadar()};
 export function radar(
   x: number,
   z: number,
@@ -266,23 +315,39 @@ export function radar(
   world: WorldCore,
   guidance?:WayPlan,
 ) {
-  r.fillStyle = "#a7c9b9";
-  r.fillRect(0, 0, 280, 280);
-  const zoom = layer.startsWith("L-") ? 4 : 1.75;
+  if (radarLayer!==layer) {
+    cancelRadar();
+    browse=undefined;
+    recenter.hidden=true;
+    mapButton.classList.remove("detached");
+    radarLayer=layer;
+    radarBounds=limits(layer,world);
+  }
+  follow={ox:x,oz:z,zoom:layer.startsWith("L-")?4:1.75};
+  paintRadar=()=>paintRadarFrame(x,z,yaw,stars,open,route,layer,world,guidance);
+  paintRadar();
+}
+function paintRadarFrame(
+  x:number,z:number,yaw:number,stars:(number[]|null)[],open:number[],
+  route:Pilgrimage,layer:Layer,world:WorldCore,guidance?:WayPlan,
+){
+  r.fillStyle = "#294658";
+  r.fillRect(0,0,280,280);
+  const f=browse??follow;
+  const {ox,oz,zoom}=f;
   r.save();
   r.translate(140, 140);
   r.scale(zoom, zoom);
-  r.translate(-x, -z);
+  r.translate(-ox, -oz);
   backdrop(r, layer, world);
   if(guidance?.line.length) guideStroke(r,waySlice(guidance.line,layer),1.04,"#ffd89a");
   r.restore();
   r.save();
   r.translate(140, 140);
   function icon(a: number, b: number, c: string, s: number) {
-    let u = (a - x) * zoom,
-      v = (b - z) * zoom;
+    let [u,v]=project(browse??follow,a,b);
     let f = Math.max(1, Math.hypot(u, v) / 124);
-    if (f > 1 && s < 10) return;
+    if (f > 1 && s < 18) return;
     r.save();
     r.translate(u / f, v / f);
     r.rotate(PI / 4);
@@ -307,8 +372,12 @@ export function radar(
   if (target?.at.layer === layer && !guidance) icon(target.x, target.z, "#ff9870", 19);
   const next=guidance?.next;
   if(next&&guidance?.state!=="arrived") icon(next.x,next.z,"#ffcc79",18);
-  r.rotate(yaw);
-  r.fillStyle = "#244566";
+  const [px,pz]=project(f,x,z), length=Math.hypot(px,pz);
+  const edge=length>114;
+  const scale=edge?114/length:1;
+  r.translate(px*scale,pz*scale);
+  r.rotate(edge?Math.atan2(px,-pz):yaw);
+  r.fillStyle = edge ? "#ab5826" : "#244566";
   r.strokeStyle = "white";
   r.lineWidth = 4;
   r.beginPath();
@@ -346,53 +415,28 @@ export function atlas(
     "aria-label",
     layerNames[layer] + (guide ? "地图，点标记设置步行导航" : "地图，点标记可查看传送项目"),
   );
-  const draw = (frame?: Frame) => {
+  const draw = (frame: Frame) => {
     const c = canvas.getContext("2d")!;
     c.save();
     c.clearRect(0, 0, canvas.width, canvas.height);
     drawAtlas(canvas,c,x,z,stars,open,route,layer,world,current,guide,frame);
     c.restore();
   };
-  if(layer === "L0" && surfaceSurvey)
-    surfaceView(canvas,surfaceSurvey.bounds,x,z,draw);
-  else draw();
+  view?.cancel();
+  view=surfaceView(canvas,limits(layer,world),x,z,draw,{
+    base:layerFrame(layer,world), initial:shown.get(layer),
+    onPlayerLayer:layer===current,onFrame:f=>shown.set(layer,f),
+  });
   return canvas;
 }
 function drawAtlas(
   canvas: HTMLCanvasElement, c: CanvasRenderingContext2D,
   x:number, z:number, stars:(number[]|null)[], open:number[],
   route:Pilgrimage, layer:Layer, world: WorldCore, current:Layer,
-  guide?:GuideAtlas, frame?:Frame,
+  guide:GuideAtlas|undefined, frame:Frame,
 ){
   const deep = layer.startsWith("L-");
-  const high = layer === "L+2",
-    summit = layer === "L+1";
-  const xs = world.points.filter((m) => m.layer === layer).map((m) => m.at.x);
-  const zs = world.points.filter((m) => m.layer === layer).map((m) => m.at.z);
-  // Frame the actual sky network and installed add-ons. Leave room for
-  // labels at the chart edge instead of clipping the westernmost terrace.
-  const xmin = Math.min(-18, ...xs.map((x) => x - 72)),
-    xmax = 275;
-  const zmin = -263,
-    zmax = Math.max(35, ...zs.map((z) => z + 50));
-  const zoom = deep
-      ? 3.65
-      : high
-        ? 498 / Math.max(xmax - xmin, zmax - zmin)
-        : summit
-          ? 1.38
-          : frame?.zoom ?? 1,
-    ox = deep ? -118 : high ? (xmax + xmin) / 2 : summit ? 58 : frame?.ox ?? 0,
-    oz =
-      layer === "L-1"
-        ? -96
-        : layer === "L-2"
-          ? -170
-          : high
-            ? (zmin + zmax) / 2
-            : summit
-              ? -93
-              : frame?.oz ?? 0;
+  const {ox,oz,zoom}=frame;
   c.scale(2, 2);
   c.translate(255, 255);
   c.save();
@@ -413,7 +457,7 @@ function drawAtlas(
   }
   c.restore();
   c.strokeStyle = "#ffffff23";
-  if(frame){
+  {
     // 50m world grid; only the visible lines, at the same scale on both axes.
     const size=50*zoom;
     c.beginPath();
@@ -425,13 +469,6 @@ function drawAtlas(
     }
     c.stroke();
     surfaceScale(c,zoom);
-  } else for (let i = -200; i <= 200; i += 50) {
-    c.beginPath();
-    c.moveTo(-255, i);
-    c.lineTo(255, i);
-    c.moveTo(i, -255);
-    c.lineTo(i, 255);
-    c.stroke();
   }
   const hit: { a: number; b: number; id: string }[] = [];
   function dot(u: number, v: number, r: number, color: string, id?: string) {
@@ -444,7 +481,7 @@ function drawAtlas(
     c.strokeStyle = "#253850";
     c.lineWidth = 1.5;
     c.stroke();
-    if (id && (!frame || (Math.abs(a)<255 && Math.abs(b)<255))) hit.push({ a, b, id });
+    if (id && Math.abs(a)<255 && Math.abs(b)<255) hit.push({ a, b, id });
   }
   function label(name: string, u: number, v: number, dx = 0, dy = -18) {
     const a = (u - ox) * zoom + dx,
@@ -458,7 +495,7 @@ function drawAtlas(
     c.strokeText(name, a, b);
     c.fillText(name, a, b);
   }
-  if(frame && surfaceSurvey) {
+  if(layer==="L0" && surfaceSurvey) {
     for(const {d,mask,bounds:[a,b,A,B]} of surfaceSurvey.entries){
       const [u,,v,l] = d.start;
       // A district title is not a travel point. Only real registry entries
@@ -515,8 +552,7 @@ function drawAtlas(
   c.strokeStyle = layer === "L0" ? "#764144b0" : "#ffda8e";
   c.beginPath();
   for (const s of here) {
-    if(frame) c.lineTo(...project(frame,s.x,s.z));
-    else c.lineTo(s.x,s.z);
+    c.lineTo(...project(frame,s.x,s.z));
   }
   c.stroke();
   c.restore();

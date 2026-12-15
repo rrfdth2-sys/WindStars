@@ -1,0 +1,110 @@
+{
+  "parent": "4190857bbff8c97d56f05f3bc74bb2abba9ef8df",
+  "cmds": [
+    "node_modules/.bin/tsc --noEmit",
+    "node tests/v01-map-projection.mjs",
+    "WS_B_PROOF=… WS_G_PROOF=… node tools/creekwind-build.mjs --unsigned-private-test mt03",
+    "CHROMIUM=… node tests/v01-f-production.mjs mt03 maptouch run-a"
+  ],
+  "tools": {
+    "node": "v24.24.0",
+    "types": "5.9.3",
+    "playwright": "1.66.0",
+    "browser": "158.0.8127.0"
+  },
+  "geometry": {
+    "scope": "projection only",
+    "n": 324,
+    "err": 2.842170943040401e-14,
+    "units": "world metres",
+    "boundedPan": 3
+  },
+  "isolatedProduction": "Chromium / SwiftShader mobile touch emulation, native RAF, not Android",
+  "schema": "Isolated synthetic save v2, never session storage; no gameplay hooks",
+  "payload": {
+    "files": 71,
+    "bytes": 19793545,
+    "sha256": "e45f55e7b42b29e1bfa7be834ba85069d510e1ec27fa350050a88d1301747400"
+  },
+  "embedded": "8c3a97a351ec219d93c62e3eb485aaba898cdd961a7a9e9edf0a4ec2f1422c06",
+  "rawSHA256": "4c06f8f4476970ae9835f77fe1b095a8dc53c3b3554cd494f53634f66b926047",
+  "previous": [
+    {
+      "scope": "control: normal production HUD and atlas observation",
+      "payload": {
+        "files": 71,
+        "bytes": 19784056,
+        "sha256": "1c01fa25581b085ee9084a058897e833a0dff2983677912c9c7759b506e044df"
+      },
+      "images": {
+        "map-radar.png": "20182b670131a341a91ad700d47e1bcdd5d670e987b7d619917179e84baf122d",
+        "map-nav.png": "8e0b2574ce2ba5b2dea2d7c2127e1cf6d69cfa688e6c2f0b7c47f09dafcb003f",
+        "map-fast.png": "28c24ba70aaad2a6f1e3bfa03998bff4ae187bbc549696f6e4291e9a06a68e28",
+        "map-mine.png": "12cfc00779d563b73d5def48e2a9aa5b2907ce5312339fa13d41a8b3443adacb"
+      }
+    },
+    {
+      "scope": "mt01 HOLD: frame-exact HUD comparison included subpixel live follow drift; cancellation assertion in finally masked first failure. Changed HUD evidence to centre AND RGB mean drift <0.25/255; paused atlas and quick lane still compare exact hashes.",
+      "rawSHA256": "e71c01f9d9ab86acf7a07a3085867b6b5404512c424d6bc243e97d06ae61a447"
+    },
+    {
+      "scope": "mt02 HOLD: captured atlas release after rotation activated wrong tab",
+      "payload": {
+        "files": 71,
+        "bytes": 19793123,
+        "sha256": "7c59a21fcfe0e6547fe1b41363b5efda8191cbef70cc384cb1c93d164062e60d"
+      },
+      "rawSHA256": "0777203988079a6c8adf686a3906b7f3ebffe37eec074ea7422bfa911009c6a1",
+      "trace": [
+        [
+          "pointerdown",
+          "atlas",
+          48,
+          "touch",
+          267.67,
+          210.08,
+          227755,
+          true
+        ],
+        [
+          "pointerup",
+          "atlas",
+          48,
+          "touch",
+          267.67,
+          210.08,
+          228078,
+          true
+        ],
+        [
+          "click",
+          "L+2",
+          48,
+          "touch",
+          268,
+          210,
+          228078,
+          true
+        ]
+      ],
+      "navigatedAfterRotation": "L+2",
+      "expected": "L-1",
+      "png": "acad07f0daa1d07734a7a6de1c997aae3917125762e913f16b74bd375d2a3226"
+    }
+  ],
+  "gestureUnits": "backing px (280 HUD, 1020 atlas); pixels from detached 1:1 copies",
+  "eventKeys": [
+    "type",
+    "targetIdOrLayer",
+    "pointerId",
+    "pointerType",
+    "cssX",
+    "cssY",
+    "timestampMs",
+    "trusted"
+  ],
+  "android": "NOT RUN",
+  "signing": "NOT RUN",
+  "release": "HOLD",
+  "code": "UI + navigation only. No new persistence, coordinates, controls or permissions for travel."
+}
