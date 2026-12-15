@@ -2,7 +2,7 @@
 // Positions and arc length are metres; grade is rise / horizontal run.
 export type RailVec = readonly [number, number, number];
 export type RailBranch = "main" | "siding";
-export type RailEdge = { id: string; points: readonly [RailVec, RailVec, RailVec, RailVec] };
+export type RailEdge = { id: string; bankDeg?: number; points: readonly [RailVec, RailVec, RailVec, RailVec] };
 export type RailSpec = {
   schema: "windstars.rail.gameplay.v1";
   id: string; gaugeM: number;
@@ -28,6 +28,7 @@ const mix=(a:RailVec,b:RailVec,c:RailVec,d:RailVec,t:number) => {
   return {position:sum(u,v,t),tangent:unit(minus(v,u))};
 };
 const N=192;
+const radians=Math.PI/180;
 function check(condition:unknown,msg:string): asserts condition {
   if(!condition) throw Error("rail: "+msg);
 }
@@ -38,6 +39,8 @@ function compileEdge(raw: RailEdge, maxGrade:number,minRadiusM:number) {
   check(Array.isArray(raw.points)&&raw.points.length===4&&raw.points.every(p=>
     Array.isArray(p)&&p.length===3&&p.every(n=>typeof n==="number"&&validScalar(n,-10000,10000))),
   "non-finite or incomplete edge geometry: "+raw.id);
+  check(raw.bankDeg===undefined||(typeof raw.bankDeg==="number"&&validScalar(raw.bankDeg,-6.5,6.5)), "bank angle out of preview bounds: "+raw.id);
+  const bankDeg=raw.bankDeg??0;
   const edge=raw.points.map(p=>[...p] as RailVec) as [RailVec,RailVec,RailVec,RailVec];
   const sample=(x:number)=>mix(...edge,x);
   const lengths=new Float64Array(N+1);
@@ -57,12 +60,15 @@ function compileEdge(raw: RailEdge, maxGrade:number,minRadiusM:number) {
   }
   check(lengths[N]>=1&&grade<=maxGrade&&radius>=minRadiusM,"grade or curvature out of bounds: "+raw.id);
   return {
-    id:raw.id,lengthM:lengths[N],grade,radius:Number.isFinite(radius)?radius:null,
+    id:raw.id,lengthM:lengths[N],grade,bankDeg,radius:Number.isFinite(radius)?radius:null,
     at(s:number){
       const pos=Math.min(lengths[N],Math.max(0,s));
       let lo=0,hi=N;
       while(hi-lo>1){const m=(lo+hi)>>1;if(pos<=lengths[m])hi=m;else lo=m;}
-      return sample((lo+(pos-lengths[lo])/(lengths[hi]-lengths[lo]))/N);
+      const u=(lo+(pos-lengths[lo])/(lengths[hi]-lengths[lo]))/N;
+      // Zero roll/roll-slope at ports makes opposite banks join without a jerk.
+      const bankRad=bankDeg*radians*Math.sin(Math.PI*pos/lengths[N])**2;
+      return {...sample(u),bankRad};
     },
   };
 }
@@ -106,5 +112,5 @@ export type RailLine=ReturnType<typeof compileRailLine>;
 export function railLineReceipt(line:RailLine) {
   return {schema:line.schema,id:line.id,gaugeM:line.gaugeM,switchM:line.switchM,homeM:line.homeM,
     routes:Object.fromEntries(Object.entries(line.routes).map(([id,r])=>[id,{lengthM:r.lengthM,berthM:r.berthM,
-      edges:r.edges.map(({id,lengthM,grade,radius})=>({id,lengthM,grade,radiusM:radius}))}]))};
+      edges:r.edges.map(({id,lengthM,grade,radius,bankDeg})=>({id,lengthM,grade,radiusM:radius,bankDeg}))}]))};
 }

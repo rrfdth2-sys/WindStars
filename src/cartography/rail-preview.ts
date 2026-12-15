@@ -34,7 +34,7 @@ async function launch(){
   const [heroFile]=await Promise.all([new Resources().gltf.loadAsync("./liora.glb"),initPhysics()]);
   const hero=new Character(scene,heroFile,sun);
   const rail=await prepare({scene,renderer,camera,hero},
-    {version:"QA 2",freeDrive:true,restart:()=>location.reload()});
+    {version:"QA 3",freeDrive:true,threeD:true,restart:()=>location.reload()});
   let last=performance.now(),acc=0,first=true;
   function frame(now:number){
     try{

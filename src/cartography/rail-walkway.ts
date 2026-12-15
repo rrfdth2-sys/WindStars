@@ -1,6 +1,7 @@
 import R from "@dimforge/rapier3d-compat";
 import * as T from "three";
 import type {RailBranch,RailLine,RailVec} from "./rail-line";
+import {railFrame} from "./rail-volume";
 
 const V=T.Vector3,UP=new V(0,1,0),I=new T.Quaternion();
 export const serviceWalkOffset=2.02,serviceWalkY=.5;
@@ -56,7 +57,8 @@ export function createServiceWalkway(line:RailLine,scene:T.Group,world:R.World,a
     return {at,s,side,branch};
   }
   function clearPath(l:Landing) {
-    const p=line.routes[l.branch].at(l.s),from=new V(...p.position).addScaledVector(UP,1.39);
+    const track=railFrame(line.routes[l.branch].at(l.s));
+    const from=new V(-.18,1.39,0).applyQuaternion(track.q).add(track.p);
     const to=l.at.clone().addScaledVector(UP,.89);
     return !world.castShape(from,I,to.sub(from),clearance,.02,1,true,undefined,undefined,
       undefined,undefined,solid);

@@ -7,6 +7,7 @@ import { Physics, step } from "../physics";
 import { MotionSample } from "../animation/motion";
 import { holdIntent,createHoldDriver } from "./rail-hold";
 import { createServiceWalkway,type Landing } from "./rail-walkway";
+import { railFrame,railSteels,mountRailCut,type FrameSample } from "./rail-volume";
 import { createRailCart, railCartPreset, type RailOrder } from "./rail-cart";
 import { compileRailLine, railLineReceipt, type RailBranch, type RailLine, type RailSpec, type RailVec } from "./rail-line";
 import type { Character } from "../character";
@@ -16,12 +17,6 @@ const V=T.Vector3, Q=T.Quaternion;
 const up=new V(0,1,0), identity=new Q();
 const line=compileRailLine(lineSpec as unknown as RailSpec);
 const meta=railLineReceipt(line);
-function pose(sample:{position:RailVec;tangent:RailVec}) {
-  const p=new V(...sample.position),f=new V(...sample.tangent);
-  const right=f.clone().cross(up).normalize(),vertical=right.clone().cross(f);
-  const q=new Q().setFromRotationMatrix(new T.Matrix4().makeBasis(f,vertical,right));
-  return {p,f,right,q};
-}
 type Host={scene:T.Scene; renderer:T.WebGLRenderer; camera:T.PerspectiveCamera; hero:Character};
 const palette={steel:0xb8ced5, dark:0x394c55, copper:0xd7a35a,timber:0x71564a, stone:0x556470, soil:0x35464b};
 function cover(hero:Character) {
@@ -43,11 +38,12 @@ function cover(hero:Character) {
   };
 }
 
-export async function prepare({scene,renderer,camera,hero}:Host, qa?: {version:string;restart:()=>void;freeDrive?:boolean}) {
-  const simple=qa?.freeDrive===true;
+export async function prepare({scene,renderer,camera,hero}:Host, qa?: {version:string;restart:()=>void;freeDrive?:boolean;threeD?:boolean}) {
+  const simple=qa?.freeDrive===true, dimensional=qa?.threeD===true;
+  const pose=(sample:FrameSample)=>railFrame(dimensional?sample:{...sample,bankRad:0});
   for(const child of scene.children)child.visible=child===hero.root;
   scene.background=new T.Color(0x263540);
-  scene.fog=new T.FogExp2(0x263540,.032);
+  scene.fog=new T.FogExp2(0x263540,dimensional?.026:.032);
   const root=new T.Group(), light=new T.DirectionalLight(0xffe9cc,2.1);
   light.position.set(-12,16,9);
   scene.add(root,light,new T.HemisphereLight(0xc2e1f9,0x836856,2.35));
@@ -62,31 +58,46 @@ export async function prepare({scene,renderer,camera,hero}:Host, qa?: {version:s
   function queue(color:number,size:RailVec,p:InstanceType<typeof V>,q=identity) {
     const all=instances.get(color)??[];all.push({size,p,q});instances.set(color,all);
   }
-  function beam(color:number,a:InstanceType<typeof V>,b:InstanceType<typeof V>,h:number,w:number){
-    const d=b.clone().sub(a), len=d.length(), f=d.normalize(),right=f.clone().cross(up).normalize();
+  function beam(color:number,a:InstanceType<typeof V>,b:InstanceType<typeof V>,h:number,w:number,normal=up){
+    const d=b.clone().sub(a), len=d.length(), f=d.normalize(),right=f.clone().cross(normal).normalize();
     const q=new Q().setFromRotationMatrix(new T.Matrix4().makeBasis(f,right.clone().cross(f),right));
     queue(color,[len+.006,h,w],a.clone().lerp(b,.5),q);
   }
-  queue(palette.soil,[88,.40,56],new V(26,141.41,11));
+  if(dimensional)mountRailCut(line,root);
+  else queue(palette.soil,[88,.40,56],new V(26,141.41,11));
   const anchor=pose(line.routes.main.at(0)).p.y;
   // Both paths use the same analytic edge placements and rail offsets.
+  const dimAfter=(frame:ReturnType<typeof pose>)=>dimensional?frame.u:up;
   const painted=new Set<string>();
   for(const route of Object.values(line.routes)){
     for(const edge of route.edges){
       if(painted.has(edge.id))continue;painted.add(edge.id);
-      const segs=Math.ceil(edge.lengthM/.49);
+      const segs=Math.ceil(edge.lengthM/(dimensional?.37:.49));
       for(let j=0;j<segs;j++){
         const a=pose(edge.at(j*edge.lengthM/segs)),b=pose(edge.at((j+1)*edge.lengthM/segs));
         for(const side of [-1,1]){
           const x=side*line.gaugeM/2;
-          beam(palette.steel,a.p.clone().addScaledVector(a.right,x).addScaledVector(up,.166),
+          if(dimensional)for(const profile of railSteels){
+            const normal=a.u.clone().add(b.u).normalize();
+            beam(profile.color,a.p.clone().addScaledVector(a.right,x).addScaledVector(a.u,profile.y),
+              b.p.clone().addScaledVector(b.right,x).addScaledVector(b.u,profile.y),profile.height,profile.width,normal);
+          }else beam(palette.steel,a.p.clone().addScaledVector(a.right,x).addScaledVector(up,.166),
             b.p.clone().addScaledVector(b.right,x).addScaledVector(up,.166),.074,.068);
         }
-        beam(palette.stone,a.p.clone().addScaledVector(up,-.16),b.p.clone().addScaledVector(up,-.16),.31,1.83);
+        const u=dimensional?a.u.clone().add(b.u).normalize():up;
+        beam(palette.stone,a.p.clone().addScaledVector(dimAfter(a),-.16),b.p.clone().addScaledVector(dimAfter(b),-.16),.31,1.83,u);
+        if(dimensional)beam(0x4c5552,a.p.clone().addScaledVector(a.u,-.28),b.p.clone().addScaledVector(b.u,-.28),.18,2.10,u);
       }
       for(let s=.22;s<edge.lengthM;s+=.62){
         const a=pose(edge.at(s));
-        queue(palette.timber,[.24,.10,1.72],a.p.clone().addScaledVector(up,.055),a.q);
+        const timber=dimensional&&Math.floor(s/.62)%2?0x7c6152:palette.timber;
+        queue(timber,[.24,.102,1.72],a.p.clone().addScaledVector(dimAfter(a),.055),a.q);
+        if(dimensional)for(const side of [-1,1]){
+          const plate=a.p.clone().addScaledVector(a.right,side*line.gaugeM/2).addScaledVector(a.u,.107);
+          queue(0x3e5155,[.17,.028,.22],plate.clone(),a.q);
+          for(const x of [-.054,.054])
+            queue(0x948b70,[.036,.026,.036],plate.clone().addScaledVector(a.f,x).addScaledVector(a.right,side*.078),a.q);
+        }
       }
       for(let s=1.3;s<edge.lengthM;s+=2.65){
         const a=pose(edge.at(s)), base=anchor-.39, top=a.p.y-.15;
@@ -142,6 +153,41 @@ export async function prepare({scene,renderer,camera,hero}:Host, qa?: {version:s
   const cartObj=new T.Group();root.add(cartObj);
   box(cartObj,palette.dark,[2.40,.14,1.15],new V(0,.44,0));
   box(cartObj,0x966040,[2.24,.19,1.19],new V(0,.57,0));
+  function cylinder(parent:T.Group,r:number,h:number,color:number,p:InstanceType<typeof V>,zAxis=false){
+    const wheel=new T.Mesh(new T.CylinderGeometry(r,r,h,dimensional?18:12),mat(color));
+    wheel.position.copy(p);
+    if(zAxis)wheel.rotation.x=Math.PI/2;
+    parent.add(wheel);
+    return wheel;
+  }
+  if(dimensional){
+    // A lowered ladder-frame, visible axles and bearing boxes. Drawn from
+    // the chassis, not four independent physical wheels.
+    for(const z of [-.39,.39])box(cartObj,0x40515a,[2.25,.155,.10],new V(0,.423,z));
+    for(const x of [-.78,.78]){
+      cylinder(cartObj,.042,1.30,0x9aabaf,new V(x,.365,0),true);
+      for(const z of [-.40,.40])box(cartObj,0x78868a,[.27,.15,.18],new V(x,.403,z));
+    }
+    for(const x of [-1.115,1.115]){
+      box(cartObj,0x55646b,[.20,.14,1.25],new V(x,.473,0));
+      box(cartObj,0x464f54,[.22,.095,.33],new V(x*1.11,.47,0));
+      cylinder(cartObj,.09,.075,0x7c8a8b,new V(x*1.16,.473,0),true).rotation.set(0,0,Math.PI/2);
+      for(const z of [-.25,.25])box(cartObj,0xc0a67d,[.045,.041,.045],new V(x*1.10,.51,z));
+    }
+    for(const i of [-2,-1,0,1,2]){
+      box(cartObj,i%2===0?0x7a4f31:0x915f3d,[2.00,.038,.186],new V(0,.686,i*.186));
+    }
+    for(const side of [-1,1])for(const x of [-.84,.84]){
+      // Inboard bevel with plank seams, metal corner straps and rivet caps.
+      const stiff=box(cartObj,0x485a61,[.065,.46,.070],new V(x,.80,side*.622));
+      stiff.rotation.x=side*-.10;
+      const shoulder=box(cartObj,0xad794c,[.69,.114,.080],new V(x,.923,side*.593));
+      shoulder.rotation.x=side*-.16;
+      for(const y of [.70,.90]) {
+        box(cartObj,0xaca088,[.037,.037,.037],new V(x,y,side*.662));
+      }
+    }
+  }
   for(const side of [-1,1]){
     if(simple){
       for(const x of [-.84,.84]){
@@ -159,10 +205,22 @@ export async function prepare({scene,renderer,camera,hero}:Host, qa?: {version:s
   const rims:T.Group[]=[];
   for(const x of [-.78,.78])for(const z of [-.53,.53]){
     const spin=new T.Group();spin.position.set(x,.363,z);cartObj.add(spin);rims.push(spin);
-    const tyre=new T.Mesh(new T.CylinderGeometry(.16,.16,.117,12),mat(palette.dark));
-    tyre.rotation.x=Math.PI/2;spin.add(tyre);
-    box(spin,palette.steel,[.23,.03,.126],new V());
-    box(spin,palette.steel,[.03,.23,.126],new V());
+    cylinder(spin,.16,.117,palette.dark,new V(),true);
+    if(dimensional){
+      for(const side of [-1,1]){
+        cylinder(spin,.156,.024,0x809298,new V(0,0,side*.057),true);
+        cylinder(spin,.114,.026,0x41545c,new V(0,0,side*.075),true);
+        cylinder(spin,.052,.042,0xa6b3af,new V(0,0,side*.084),true);
+        for(let i=0;i<4;i++){
+          const r=i*Math.PI/2;
+          const spoke=box(spin,palette.steel,[.08,.022,.022],new V(Math.cos(r)*.077,Math.sin(r)*.077,side*.088));
+          spoke.rotation.z=r;
+        }
+      }
+    }else{
+      box(spin,palette.steel,[.23,.03,.126],new V());
+      box(spin,palette.steel,[.03,.23,.126],new V());
+    }
   }
   // Padded C4 envelope (2.40 m hull plus seated player's original sweep).
   const shape=new R.Cuboid(1.70,1.12,1.145), probeCentre=new V(0,1.34,0);
@@ -204,7 +262,7 @@ export async function prepare({scene,renderer,camera,hero}:Host, qa?: {version:s
   },{explicitChoice:simple});
 
   let mounted=false,station="home",offset=-1.33,walkVelocity=0,why="",boardCount=0,exitCount=0;
-  let held="", t=0,lastV=0,brakeNudge=0;
+  let held="", t=0,lastV=0,brakeNudge=0,cameraBank=0;
   const intent=holdIntent(),driver=createHoldDriver(vehicle);
   let walkS=line.homeM-1.33,walkBranch:RailBranch="main",walkSide:1|-1=1;
   const foot=new V(), transferSeconds=.42;
@@ -409,12 +467,28 @@ export async function prepare({scene,renderer,camera,hero}:Host, qa?: {version:s
       if(transfer)hero.root.position.lerp(transfer.spot.at,1-seated).addScaledVector(up,.24*Math.sin(Math.PI*f));
     }
     const desiredFocus=(transfer?hero.root.position:point).clone().add(new V(0,mounted?.54:.78,0));
-    const desired=desiredFocus.clone().add(mounted ? new V(2*brakeNudge,3.15,5.8).addScaledVector(p.f,-1.48):
+    const flat=p.f.clone().setY(0).normalize(), levelSide=flat.clone().cross(up);
+    if(dimensional)desiredFocus.addScaledVector(flat,mounted?.94:.60);
+    const desired=dimensional?desiredFocus.clone().addScaledVector(flat,mounted?-4.65+2*brakeNudge:-3.85)
+      .addScaledVector(levelSide,mounted?3.52:4.65).addScaledVector(up,mounted?2.40:2.92)
+      :desiredFocus.clone().add(mounted ? new V(2*brakeNudge,3.15,5.8).addScaledVector(p.f,-1.48):
       new V(-1.45,2.25,5.2));
-    const a=1-Math.exp(-8*Math.max(dt,0));
+    const a=1-Math.exp(-(dimensional?5.8:8)*Math.max(dt,0));
     if(!lastDraw){cameraFocus.copy(desiredFocus);viewPosition.copy(desired);}
     cameraFocus.lerp(desiredFocus,a);viewPosition.lerp(desired,a);
     camera.position.copy(viewPosition);camera.lookAt(cameraFocus);
+    // Maintain a comfortable horizon, borrowing only a little body roll.
+    cameraBank=T.MathUtils.damp(cameraBank,dimensional&&mounted?p.bankRad*.19:0,4.5,Math.max(0,dt));
+    camera.rotateZ(cameraBank);
+    if(dimensional){
+      // Readback describes the rendered camera; no control/debug hook.
+      const f=camera.getWorldDirection(new V()), r=f.clone().cross(up).normalize(), u=r.clone().cross(f);
+      const screenUp=up.clone().applyQuaternion(camera.quaternion);
+      renderer.domElement.dataset.horizonDeg=(Math.atan2(-screenUp.dot(r),screenUp.dot(u))*180/Math.PI).toFixed(3);
+      const delta=camera.position.clone().sub(cameraFocus).setY(0);
+      renderer.domElement.dataset.viewQuarterDeg=(Math.atan2(Math.abs(delta.dot(levelSide)),-delta.dot(flat))*180/Math.PI).toFixed(2);
+      renderer.domElement.dataset.cameraHeightM=(camera.position.y-point.y).toFixed(3);
+    }
     const color=state.occupied||state.reason==="SWITCH_WAIT"?0xf7bd55:state.branch==="main"?0x65e8a5:0x81baf5;
     green.color.setHex(color);
     directionArrow.rotation.z=state.branch==="main"?-.40:-1.95;
@@ -430,9 +504,15 @@ export async function prepare({scene,renderer,camera,hero}:Host, qa?: {version:s
       intent.conflict()?"方向冲突 · 已收动力":driver.view().label==="REVERSAL_BRAKE"?"反向制动":
       driver.view().label==="DWELL"?"停稳 · 准备换向":state.blockedBy?"前方障碍 · 已保护":
       driver.view().label==="COAST"&&state.v!==0?"滑行":"按住前进或后退，松手滑行";
+    const rollDeg=Math.atan2(-p.right.y,p.u.y)*180/Math.PI;
+    const grade=100*p.f.y/Math.hypot(p.f.x,p.f.z);
+    const angleText=dimensional?[
+      Math.abs(grade)>.6?(grade>0?"上坡 ":"下坡 ")+Math.abs(grade).toFixed(1)+"%":"",
+      Math.abs(rollDeg)>.7?(rollDeg>0?"右倾 ":"左倾 ")+Math.abs(rollDeg).toFixed(1)+"°":"",
+    ].filter(Boolean).join(" · "):"";
     output.textContent=(qa ? "试玩 "+qa.version+" · " : "")+(mounted?"铜脉线 · 驾驶":"铜脉线 · 步道")+"　"+Math.abs(state.v).toFixed(2)+" m/s\n"+
       (simple&&!state.choice?"路线未选":state.branch==="main"?"主线 · 翻坡":"支线 · 采掘站")+
-      " · "+(state.direction===1?"前进":"倒车")+(simple?" · "+state.s.toFixed(2)+" m":"")+"\n"+tips;
+      " · "+(state.direction===1?"前进":"倒车")+(simple?" · "+state.s.toFixed(2)+" m":"")+(angleText?"\n"+angleText:"")+"\n"+tips;
     choiceUI.hidden=!simple||!mounted||!state.switchContext||!!transfer||exitPending;
     for(const [id,b] of buttons){
       if(id==="main"||id==="siding"){
@@ -450,6 +530,7 @@ export async function prepare({scene,renderer,camera,hero}:Host, qa?: {version:s
     renderer.render(scene,camera);
     lastDraw={cart:p.p.toArray(),seat:mounted?point.toArray():null,camera:camera.position.toArray(),
       seatError:mounted?hero.bone("pelvis").getWorldPosition(new V()).distanceTo(point):null,
-      signal:color,calls:renderer.info.render.calls,triangles:renderer.info.render.triangles};
+      signal:color,trackRollDeg:rollDeg,gradePct:grade,cameraRollDeg:cameraBank*180/Math.PI,
+      calls:renderer.info.render.calls,triangles:renderer.info.render.triangles};
   }};
 }
