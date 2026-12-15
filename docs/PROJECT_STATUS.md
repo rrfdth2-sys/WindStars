@@ -2,6 +2,9 @@
 
 ## 最新跨会话交接 · 2026-12-13（优先于下文历史）
 
+### M02 首段实景联调 · 2026-12-16 00:40 UTC+8
+QA10 已以同一独立试玩身份私发；[源码](https://github.com/rrfdth2-sys/WindStars/commit/59e3267561223759cfd6b670e84271a357ed5f61) / [生产触屏回执](https://github.com/rrfdth2-sys/WindStars/blob/1da4afe52cb363c6262f6fa47efe9c8f351e48eb/checks/m01game/rail-qa10-combined.json)。自动/手动接近未对齐空盘可提前召唤，锁定对齐后才放行；Android 真机 NOT RUN。用户 00:21 确认大世界铺轨。以 `6965ad9` 隔离候选为基线，东草甸至溪风村西南入口初版 [4a48244](https://github.com/rrfdth2-sys/WindStars/commit/4a48244f69be21de243b1621c21210d2dea01e96) 79.477m、两端接路；[地图校验 d521ba8](https://github.com/rrfdth2-sys/WindStars/commit/d521ba8c93275a4cd921793f8eb2672c5d0f8b67) 为数据级结果。实景启动发现该初版东端路基与现有农田承托冲突，故此线路尺寸仍是初版，游戏验收 HOLD。保持农田和宿主门禁，先局部改线、再实测全程触控和正反向。横坡/跨溪独立验证，未扩大正式施工。冻结 B25 未改，未签新主包。
+
 ### M02 全图铁路 · 2026-12-16 00:13 UTC+8
 用户批准独立候选内真实世界建设，冻结 B25 不变。QA9 [源码](https://github.com/rrfdth2-sys/WindStars/commit/5ba4fdffc9c5510cefe564d538ff3281af0eb0a2) / [同站闭环回执](https://github.com/rrfdth2-sys/WindStars/blob/30f1946db4cfbc13247d2bebd1cc37159a8710f9/checks/m01game/rail-qa9-combined.json) 已私发。QA10 空盘提前召唤 `59e3267` 尚跑最终打包触控，不能冒充已发。M02 先真实地形/五层勘测一个首段及两种不同地形样本，扩现有 Forge、版本化区域端口和只读地图位置；明确旧世界/存档不变、无缩放欺骗。手动自订途经/回站及单程/往返/环游在真实站点后统一扩展，保持机械唯一所有者。未授权在冻结包施工，不做多车/NPC/货运。
 
