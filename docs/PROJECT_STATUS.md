@@ -2,6 +2,9 @@
 
 ## 最新跨会话交接 · 2026-12-13（优先于下文历史）
 
+### M02 全图铁路 · 2026-12-16 00:13 UTC+8
+用户批准独立候选内真实世界建设，冻结 B25 不变。QA9 [源码](https://github.com/rrfdth2-sys/WindStars/commit/5ba4fdffc9c5510cefe564d538ff3281af0eb0a2) / [同站闭环回执](https://github.com/rrfdth2-sys/WindStars/blob/30f1946db4cfbc13247d2bebd1cc37159a8710f9/checks/m01game/rail-qa9-combined.json) 已私发。QA10 空盘提前召唤 `59e3267` 尚跑最终打包触控，不能冒充已发。M02 先真实地形/五层勘测一个首段及两种不同地形样本，扩现有 Forge、版本化区域端口和只读地图位置；明确旧世界/存档不变、无缩放欺骗。手动自订途经/回站及单程/往返/环游在真实站点后统一扩展，保持机械唯一所有者。未授权在冻结包施工，不做多车/NPC/货运。
+
 ### 铁路 QA8 已私发，QA9 按真机反馈修正 · 2026-12-15 UTC+8
 QA8 [源码](https://github.com/rrfdth2-sys/WindStars/commit/13f2aa40fa943f4e21d980b8e0b38d290e0ac4c8)及[签名包触屏回执](https://github.com/rrfdth2-sys/WindStars/blob/71abdaef7c50f1aa8c194211c31fcce8fdd589df/checks/m01game/rail-qa8-combined.json)，可同签覆盖 QA7。实测连续右、右、左转，锁定后放行，升降 2.8m，实体导向牌；Android 安装性能未测。用户随后截图报告低环缓坡 41.10m 的高低环交叠及无法手动倒车，已由同一负责人从 QA8 开始修复，不重复派发；修复同一包验收，冻结 B25 不改。R01 R2 隔离审计 13/13、补丁 19/19；R02 独立物理站台样本通过，原件与详细回执私有，未接入运行包。
 
