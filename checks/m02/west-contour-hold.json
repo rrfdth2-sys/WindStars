@@ -1,0 +1,150 @@
+{
+  "schema": "windstars.forge.m02-west-contour.v1",
+  "stage": "HOLD_NO_WALKABLE_OLD_ROAD_CONNECTION",
+  "layer": "L0",
+  "units": "m",
+  "gaugeM": 1.06,
+  "recognizedWorldDrive": "d52979e",
+  "surveys": "da719ac00d541197195b92a12a47fe5c29e9bbe6",
+  "registration": false,
+  "stops": [],
+  "xzyConvention": "XYZ, Y up, +X east",
+  "edges": [
+    {
+      "id": "m02.west-contour-candidate.1",
+      "points": [
+        [
+          237.5,
+          23.74,
+          139.1
+        ],
+        [
+          237.08401296572544,
+          23.74,
+          139.26331342827075
+        ],
+        [
+          236.68244189271516,
+          23.76955492433694,
+          139.46119642268332
+        ],
+        [
+          236.29950130140122,
+          23.81222694150579,
+          139.69157218543236
+        ]
+      ]
+    },
+    {
+      "id": "m02.west-contour-candidate.2",
+      "points": [
+        [
+          236.29950130140122,
+          23.81222694150579,
+          139.69157218543236
+        ],
+        [
+          235.57114586103762,
+          23.89338938957529,
+          140.1297483514806
+        ],
+        [
+          234.842790420674,
+          24,
+          140.56792451752887
+        ],
+        [
+          234.1144349803104,
+          24,
+          141.0061006835771
+        ]
+      ]
+    },
+    {
+      "id": "m02.west-contour-candidate.3",
+      "points": [
+        [
+          234.1144349803104,
+          24,
+          141.0061006835771
+        ],
+        [
+          232.27212416056716,
+          24,
+          142.11442863299325
+        ],
+        [
+          230.42981334082393,
+          24,
+          143.2227565824094
+        ],
+        [
+          228.5875025210807,
+          24,
+          144.33108453182555
+        ]
+      ]
+    }
+  ],
+  "terrain": {
+    "lengthM": 10.350399711153917,
+    "maxGrade": 0.10125458015603127,
+    "minRadiusM": 6.283182682563708,
+    "formationHalfWidthM": 1.2,
+    "probeCount": 603,
+    "cutM": 0.21372946101254087,
+    "supportM": 2.281964649260445,
+    "wet": 0,
+    "reserved": 0,
+    "berthCandidateNotRegistered": [
+      231.6723020332089,
+      24,
+      142.47527959326825
+    ]
+  },
+  "walkNegative": {
+    "nearestPublishedSample": {
+      "way": "jade-east",
+      "xyz": [
+        203.723,
+        8.055,
+        166.411
+      ],
+      "distanceM": 36.36440520790899
+    },
+    "directMaxGrade": 3.5880331674345185,
+    "directProtectedProbes": 14,
+    "grid": {
+      "startXZ": [
+        231,
+        143
+      ],
+      "bounds": [
+        173,
+        120,
+        248,
+        205
+      ],
+      "stepM": 1,
+      "subsamplesPerEdge": 4,
+      "blocked": [
+        "water",
+        "reserved"
+      ],
+      "maxGrade": 0.22,
+      "reached": 1665,
+      "closestToWayM": 17.188017279488648,
+      "closestReachableXYZ": [
+        223,
+        28.014,
+        178
+      ],
+      "roadReached": false,
+      "diagnosticEvenAt30Percent": {
+        "reached": 1989,
+        "roadReached": false
+      }
+    }
+  },
+  "guards": "No stopping facility, path, or map registration. Geometry only. Existing west rail, lifts, portals, stable IDs and saves unchanged. No Rapier/Android test."
+}
