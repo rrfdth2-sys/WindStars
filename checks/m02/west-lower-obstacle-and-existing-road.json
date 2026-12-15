@@ -1,0 +1,101 @@
+{
+  "schema": "windstars.m02.existing-obstruction-survey.v1",
+  "stage": "MEASURED_ONLY_NO_GEOMETRY_CHANGES",
+  "world": "windstars",
+  "region": "windstars.base.network.jade-valley",
+  "layer": "L0",
+  "source": {
+    "actualTouch": "055ea178221b5b5c63205d8db7c61175ce4c44b2",
+    "terrain": "6965ad94cb706f301705201e1b56b5284c541cb5",
+    "assets": [
+      "src/world/plots.json:stones[185]",
+      "src/world/scenery.ts: frozen stone blocker",
+      "src/physics.ts:stream and character capsule"
+    ]
+  },
+  "attribution": {
+    "kind": "static natural rock, not rail or mine wall",
+    "centerXZ": [
+      208.73976,
+      168.3754
+    ],
+    "scale": 3.134,
+    "heightRefM": 8,
+    "colliderRadiusM": 2.5072,
+    "colliderY": [
+      7,
+      10.44452
+    ],
+    "retainedByOldSitingRules": true,
+    "playerRadiusM": 0.3,
+    "solverOffsetM": 0.012,
+    "expectedPlaneContactDistanceM": 2.8192,
+    "observed": [
+      {
+        "xz": [
+          210.1526641845703,
+          170.81509399414062
+        ],
+        "distanceM": 2.819326
+      },
+      {
+        "xz": [
+          211.36891174316406,
+          167.3575439453125
+        ],
+        "distanceM": 2.819209
+      }
+    ],
+    "note": "Both wall reports match this object; the nearer tiny decorative stone does not meet scale>0.9 so does not mount a collider. A rock has no portal; use existing open terrain around it."
+  },
+  "detour": {
+    "startWay": "jade-east",
+    "pointsXYZ": [
+      [
+        204.458,
+        8.055,
+        167.513
+      ],
+      [
+        207,
+        8.033,
+        166
+      ],
+      [
+        209.6,
+        8.3646,
+        163.6
+      ],
+      [
+        212.4,
+        8.1579,
+        164.5
+      ],
+      [
+        212.3,
+        8,
+        168.3
+      ],
+      [
+        212.86,
+        8,
+        174.86
+      ],
+      [
+        215.6,
+        8.0204,
+        179
+      ]
+    ],
+    "horizontalLengthM": 24.78741628957353,
+    "maximumSlope": 0.16493511164798524,
+    "minimumKnownObstacleEdgeGapM": 0.437165809066534,
+    "minimumAfterCapsuleAndOffsetM": 0.125165809066534,
+    "walkClearanceCaveat": "Pointwise route against frozen scene cylinders and terrain only; this bypass has NOT RUN in host. No change to protected road surfaces, rocks or saves.",
+    "waterProbes": 0,
+    "existingRoadReview": "Only meet already authored L0 jade-east approach at start"
+  },
+  "construction": false,
+  "officialEdge": false,
+  "Android": "NOT RUN"
+}
