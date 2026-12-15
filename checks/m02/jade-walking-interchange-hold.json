@@ -1,0 +1,102 @@
+{
+  "schema": "windstars.m02.walking-interchange.survey.v1",
+  "status": "HOLD",
+  "continuousTouch": "NOT RUN",
+  "terrainHash": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+  "firstRailWorksHash": "608833946ec505734f42bc4bec630bf36076318c0095e8411c67459154be0c6f",
+  "grid": {
+    "spacingM": 0.75,
+    "boundsXZ": [
+      64,
+      -20,
+      258.25,
+      256
+    ],
+    "count": 95940,
+    "grade": 0.22,
+    "maxLocalGradient": 0.55,
+    "water": "S4 actual surface",
+    "stone": "existing scenery blocker proxy",
+    "origins": [
+      [
+        242.5,
+        24.864744,
+        141.25
+      ],
+      [
+        198.25,
+        8,
+        196
+      ]
+    ],
+    "reachable": [
+      39478,
+      6334
+    ]
+  },
+  "direct": {
+    "minHorizontalM": 5.4083269,
+    "pair": [
+      [
+        225.25,
+        28.706156,
+        175.75
+      ],
+      [
+        220.75,
+        8.1245,
+        172.75
+      ]
+    ],
+    "verticalGapM": 20.581656,
+    "note": "Existing natural cliff, different dry components; no short walking connection found even at 36% grid grade. At 22% a grade-compliant climb requires at least 93.55m of horizontal run or a true staircase/lift facility; not authorized here."
+  },
+  "bridge": {
+    "id": "jade-crossing",
+    "L0": [
+      [
+        144,
+        8.07,
+        196
+      ],
+      [
+        162,
+        8.07,
+        196
+      ]
+    ],
+    "endpointGridGapsM": [
+      0.265622,
+      0.259615
+    ],
+    "oldGeometryOnly": [
+      {
+        "distanceM": 285.325,
+        "poses": 328,
+        "cannotStand": 11
+      },
+      {
+        "distanceM": 321.871,
+        "poses": 373,
+        "cannotStand": 4
+      },
+      {
+        "distanceM": 323.189,
+        "poses": 376,
+        "cannotStand": 0,
+        "maxTerrainRapierDifferenceM": 0.009641
+      }
+    ],
+    "jointGuard": {
+      "grade22": "Disjoint after applying exact surveyed stations and formation strips with pedestrian cylinder envelope; conservative L1 geometric screening, not full mounted host collision",
+      "grade26": "473.753m initial candidate, ten old Rapier standing/support failures; second 475.253m candidate fifteen; no accepted chain after excluding failed areas"
+    },
+    "scope": "The surveyed shortcut from meadow to bridge crosses unregistered natural terrain around north hillside. Evidence does NOT show a previously registered formal road severed by the rail formation. Do not modify rail or original roads on this result."
+  },
+  "devices": {
+    "jadeLift": "[198,-6,169,L-1] to [198,8.12,169,L0]; does not access high meadow",
+    "jadePortal": "[174,-6,157,L-1] to [174,8,192,L0]; same low-side access only"
+  },
+  "recommendation": "Keep disconnected services; no artificial edge, flight or teleport. If later building an interchange, survey a separate purpose-built facility or a different naturally accessible corridor.",
+  "changes": "Evidence only; no gameplay, geographic, Android or release changes"
+}
