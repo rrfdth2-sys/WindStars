@@ -13,10 +13,14 @@ export type RailOrder="power"|"coast"|"brake"|"emergency"|"reverse"|RailBranch;
 export type RailStop="RUN"|"BERTH"|"BRAKE"|"EMERGENCY"|"OBSTACLE"|"QUERY_FAULT"|"SWITCH_WAIT";
 const clamp=(x:number,lo:number,hi:number)=>Math.max(lo,Math.min(hi,x));
 const approach=(x:number,y:number,max:number)=>x+clamp(y-x,-max,max);
-export function createRailCart(line:RailLine,query:RailProbe,{explicitChoice=false}={}) {
+export function createRailCart(line:RailLine,query:RailProbe,{explicitChoice=false,fixedLane=null,startM=line.homeM,
+  speedLimitMps=railCartPreset.maxForwardMps}:{
+  explicitChoice?:boolean;fixedLane?:RailBranch|null;startM?:number;speedLimitMps?:number;
+}={}) {
   const cfg=railCartPreset;
-  let branch:RailBranch="main", arm:RailOrder="brake", direction:1|-1=1;
-  let s=line.homeM,prev=s,v=0,travelM=0,tick=0,brake=1,reason:RailStop="BRAKE",blockedBy:string|null=null;
+  let branch:RailBranch=fixedLane??"main", arm:RailOrder="brake", direction:1|-1=1;
+  if(fixedLane&&(!Number.isFinite(startM)||startM<0||startM>line.routes[fixedLane].berthM))throw Error("rail: invalid fixed lane start");
+  let s=startM,prev=s,v=0,travelM=0,tick=0,brake=1,reason:RailStop="BRAKE",blockedBy:string|null=null;
   let denied="",safetyInterventions=0;
   const route=()=>line.routes[branch];
   const footprint=cfg.occupiedHalfM+1.2;
@@ -24,20 +28,22 @@ export function createRailCart(line:RailLine,query:RailProbe,{explicitChoice=fal
   if(explicitChoice&&switchStopM<line.homeM+1)throw Error("rail: no stopping berth before the turnout");
   const choicePromptM=Math.max(line.homeM+.5,switchStopM-4.25);
   let choice=!explicitChoice;
-  const occupied=()=>Math.abs(s-line.switchM)<=footprint;
+  const occupied=()=>!fixedLane&&Math.abs(s-line.switchM)<=footprint;
   const station=()=>Math.abs(s-line.homeM)<=cfg.stationToleranceM?"home":
       Math.abs(s-route().berthM)<=cfg.stationToleranceM?branch:null;
   const park=()=>v===0&&(arm==="brake"||arm==="emergency")&&station()!==null;
   function input(op:RailOrder) {
     denied="";
     if(op==="main"||op==="siding"){
-      if(occupied())denied="SWITCH_OCCUPIED";
+      if(fixedLane)denied="FIXED_LANE";
+      else if(occupied())denied="SWITCH_OCCUPIED";
       else if(s>line.switchM-footprint)denied="ROUTE_RESERVED";
       else if(v>0&&line.switchM-footprint-s<v*.23+v*v/(2*1.1))denied="SWITCH_APPROACH";
       else if(explicitChoice&&s<choicePromptM)denied="SWITCH_NOT_NEAR";
       else {branch=op;choice=true;}
     }else if(op==="reverse"){
-      if(v!==0||arm!=="brake")denied="BRAKE_BEFORE_REVERSE";
+      if(fixedLane)denied="ONE_WAY";
+      else if(v!==0||arm!=="brake")denied="BRAKE_BEFORE_REVERSE";
       else direction=direction===1?-1:1;
     }else if(op==="emergency")arm="emergency";
     else if(arm==="emergency"&&v!==0)denied="EMERGENCY_LATCH";
@@ -56,7 +62,7 @@ export function createRailCart(line:RailLine,query:RailProbe,{explicitChoice=fal
     const waitingChoice=sign===1&&!choice;
     const end=sign===1?(waitingChoice?switchStopM:r.berthM):line.homeM;
     const distance=Math.max(0,(end-s)*sign);
-    const max=direction===1?cfg.maxForwardMps:cfg.maxReverseMps;
+    const max=direction===1?Math.min(cfg.maxForwardMps,speedLimitMps):cfg.maxReverseMps;
     // Include actuator ramp + conservative full braking, then a final
     // swept movement check. A2/B2 stopping estimates give no movement grant.
     const probeM=Math.min(distance, Math.max(1.25,Math.abs(v)*.35+v*v/(2*.90)+.85));

@@ -33,8 +33,12 @@ async function launch(){
   sun.position.set(-12,16,9);
   const [heroFile]=await Promise.all([new Resources().gltf.loadAsync("./liora.glb"),initPhysics()]);
   const hero=new Character(scene,heroFile,sun);
+  const layoutKey="m01.qa7.preview-layout"; // independent preview only, never touches a game save
+  const terminalPreview=sessionStorage.getItem(layoutKey)!=="junction";
+  const switchPreview=()=>{sessionStorage.setItem(layoutKey,terminalPreview?"junction":"terminal");location.reload();};
   const rail=await prepare({scene,renderer,camera,hero},
-    {version:"QA 6",freeDrive:true,threeD:true,freeCamera:true,analogWalk:true,junctionSignal:true,restart:()=>location.reload()});
+    {version:"QA 7",freeDrive:true,threeD:true,freeCamera:true,analogWalk:true,terminalPreview,
+      junctionSignal:!terminalPreview,restart:()=>location.reload(),switchPreview});
   let last=performance.now(),acc=0,first=true;
   function frame(now:number){
     try{

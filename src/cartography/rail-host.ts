@@ -11,6 +11,8 @@ import { railFrame,railSteels,mountRailCut,wheelCenterM,bogieOffsets,type FrameS
 import { createRailView } from "./rail-camera";
 import { bindRailStick } from "./rail-stick";
 import { mountJunctionIndication } from "./rail-signal";
+import {createTerminalRailCart,table,terminalLine} from "./rail-terminal";
+import {mountRailTerminal} from "./rail-terminal-view";
 import { createRailCart, railCartPreset, type RailOrder } from "./rail-cart";
 import { compileRailLine, railLineReceipt, type RailBranch, type RailLine, type RailSpec, type RailVec } from "./rail-line";
 import type { Character } from "../character";
@@ -18,8 +20,7 @@ import lineSpec from "../../studio/examples/m01-gameplay-line.json";
 
 const V=T.Vector3, Q=T.Quaternion;
 const up=new V(0,1,0), identity=new Q();
-const line=compileRailLine(lineSpec as unknown as RailSpec);
-const meta=railLineReceipt(line);
+const qa6Line=compileRailLine(lineSpec as unknown as RailSpec);
 type Host={scene:T.Scene; renderer:T.WebGLRenderer; camera:T.PerspectiveCamera; hero:Character};
 const palette={steel:0xb8ced5, dark:0x394c55, copper:0xd7a35a,timber:0x71564a, stone:0x556470, soil:0x35464b};
 function cover(hero:Character) {
@@ -41,7 +42,8 @@ function cover(hero:Character) {
   };
 }
 
-export async function prepare({scene,renderer,camera,hero}:Host, qa?: {version:string;restart:()=>void;freeDrive?:boolean;threeD?:boolean;freeCamera?:boolean;analogWalk?:boolean;junctionSignal?:boolean}) {
+export async function prepare({scene,renderer,camera,hero}:Host, qa?: {version:string;restart:()=>void;freeDrive?:boolean;threeD?:boolean;freeCamera?:boolean;analogWalk?:boolean;junctionSignal?:boolean;terminalPreview?:boolean;switchPreview?:()=>void}) {
+  const terminalMode=qa?.terminalPreview===true,line=terminalMode?terminalLine:qa6Line,meta=railLineReceipt(line);
   const simple=qa?.freeDrive===true, dimensional=qa?.threeD===true, freer=qa?.freeCamera===true, analog=qa?.analogWalk===true, signalPreview=qa?.junctionSignal===true;
   if(freer)hero.root.traverse(o=>{if(o instanceof T.Mesh||o instanceof T.Line||o instanceof T.Sprite)o.layers.set(1);});
   const pose=(sample:FrameSample)=>railFrame(dimensional?sample:{...sample,bankRad:0});
@@ -88,7 +90,7 @@ export async function prepare({scene,renderer,camera,hero}:Host, qa?: {version:s
   const painted=new Set<string>();
   for(const route of Object.values(line.routes)){
     for(const edge of route.edges){
-      if(painted.has(edge.id))continue;painted.add(edge.id);
+      if(painted.has(edge.id)||terminalMode&&table.portIDs.includes(edge.id))continue;painted.add(edge.id);
       const segs=Math.ceil(edge.lengthM/(dimensional?.37:.49));
       for(let j=0;j<segs;j++){
         const a=pose(edge.at(j*edge.lengthM/segs)),b=pose(edge.at((j+1)*edge.lengthM/segs));
@@ -134,6 +136,7 @@ export async function prepare({scene,renderer,camera,hero}:Host, qa?: {version:s
   const solid=new Map<number,string>();
   const dockByKey=new Map<string,{point:InstanceType<typeof V>;f:InstanceType<typeof V>;yaw:number;collider:R.Collider}>();
   for(const station of ["home","main","siding"] as const){
+    if(terminalMode&&station==="main")continue;
     const r=station==="home"?line.routes.main:line.routes[station];
     const s=station==="home"?line.homeM:r.berthM;
     const {p,f,right,q}=pose(r.at(s));
@@ -164,7 +167,9 @@ export async function prepare({scene,renderer,camera,hero}:Host, qa?: {version:s
   const lever=box(signal,palette.copper,[.063,.61,.063],new V(.19,.64,.20));
   const junctionSignal=signalPreview?mountJunctionIndication(line,root,(p,size,yaw)=>
     viewSolids.add(physics.box(p.x,p.y,p.z,...size,yaw))):null;
-  if(junctionSignal)signal.visible=false;
+  if(junctionSignal||terminalMode)signal.visible=false;
+  const terminalView=terminalMode?mountRailTerminal(root,(p,r,h)=>
+    viewSolids.add(physics.disc(p.x,p.y,p.z,r,h*.5))):null;
   for(const [color,rows] of instances){
     const n=new T.InstancedMesh(boxGeom,mat(color),rows.length),mx=new T.Matrix4();
     for(const [i,m] of rows.entries())n.setMatrixAt(i,mx.compose(m.p,m.q,new V(...m.size)));
@@ -272,7 +277,7 @@ export async function prepare({scene,renderer,camera,hero}:Host, qa?: {version:s
   const walkway=simple?createServiceWalkway(line,root,world,(c,size,p)=>{
     box(root,c,[...size],p);
     if(freer)viewSolids.add(physics.box(p.x,p.y,p.z,...size));
-  },filters,freer,analog):null;
+  },filters,freer,analog,id=>terminalMode&&table.portIDs.includes(id)):null;
   if(analog){
     // Wider boarding apron at the starter track. Same visible surface and
     // collider, joined to the walk strip, not a virtual movement plane.
@@ -306,7 +311,7 @@ export async function prepare({scene,renderer,camera,hero}:Host, qa?: {version:s
     }
     world.updateSceneQueries();
   }
-  const vehicle=createRailCart(line,(from,to,branch)=>{
+  function trackProbe(from:number,to:number,branch:RailBranch){
     if(!solid.size)return {freeM:Math.abs(to-from),blockerId:null};
     const r=line.routes[branch],d=Math.abs(to-from), n=Math.max(1,Math.ceil(d/.25));
     let a=pose(r.at(from));
@@ -324,7 +329,9 @@ export async function prepare({scene,renderer,camera,hero}:Host, qa?: {version:s
       a=b;
     }
     return {freeM:d,blockerId:null};
-  },{explicitChoice:simple});
+  }
+  const terminal=terminalMode?createTerminalRailCart(trackProbe):null;
+  const vehicle=terminal??createRailCart(line,trackProbe,{explicitChoice:simple});
 
   let mounted=false,station="home",offset=-1.33,walkVelocity=0,why="",boardCount=0,exitCount=0;
   let held="", t=0,lastV=0,brakeNudge=0,cameraBank=0;
@@ -381,6 +388,11 @@ export async function prepare({scene,renderer,camera,hero}:Host, qa?: {version:s
     const before=vehicle.view();
     why="";
     if(transfer)return;
+    if(op==="turntable"&&terminal){
+      if(!mounted){why="先上车，再驶入转盘";return;}
+      if(!terminal.rotate()){why="矿车先停稳在转盘中心";return;}
+      intent.clear();driver.park();return;
+    }
     if(walkway&&op==="board"){
       if(mounted)return;
       const spot=boardingSpot(before);
@@ -391,6 +403,7 @@ export async function prepare({scene,renderer,camera,hero}:Host, qa?: {version:s
     }
     if(walkway&&op==="exit"){
       if(!mounted||exitPending)return;
+      if(terminal?.onDeck()){why="转盘上不能下车，驶离后再找步道";return;}
       intent.clear();driver.park();exitPending=true;exitDwell=0;return;
     }
     if(op==="board"){
@@ -412,10 +425,11 @@ export async function prepare({scene,renderer,camera,hero}:Host, qa?: {version:s
     if(eventLog.length>128)eventLog.shift();
   }
   const labels:Record<string,string>=simple?
-    {...(analog?{}:{left:"◀左",right:"右▶"}),board:"上车",forward:"前进",backward:"后退",exit:"下车",main:"主线",siding:"支线"}:{left:"◀左",right:"右▶",board:"上车",power:"牵引",coast:"滑行",brake:"制动",
+    {...(analog?{}:{left:"◀左",right:"右▶"}),board:"上车",forward:"前进",backward:terminalMode?"制动":"后退",exit:"下车",
+      ...(terminalMode?{turntable:"转盘调头"}:{main:"主线",siding:"支线"})}:{left:"◀左",right:"右▶",board:"上车",power:"牵引",coast:"滑行",brake:"制动",
     reverse:"换向",switch:"道岔",exit:"下车",emergency:"急停"};
   const ui=document.createElement("section");ui.id="rail-game";
-  ui.innerHTML='<style>body #hud,html body:not(.hidden) #touch,body #touch,body #camera,body #toast{display:none!important}#world{pointer-events:none}#rail-game{position:fixed;inset:0;z-index:10;display:flex;flex-flow:column;justify-content:space-between;padding:10px;pointer-events:none;color:#fff6e0;font:650 clamp(12px,1.7vw,17px)/1.4 system-ui}#rail-game header,#rail-game footer{display:flex;gap:6px;justify-content:space-between;align-items:flex-start}#rail-game footer{justify-content:center;flex-wrap:wrap}#rail-game button,#rail-game output{pointer-events:auto;touch-action:none;background:#143047ee;border:1px solid #afc3b4;border-radius:11px;color:inherit;min-height:44px;min-width:47px;padding:7px 9px;font:inherit;user-select:none}#rail-game button{white-space:nowrap;width:auto;height:auto;line-height:1.16}#rail-game .rail-choice{display:flex;gap:6px;margin-right:auto;pointer-events:auto}#rail-game .rail-choice[hidden]{display:none}#rail-game [aria-disabled="true"]{border-color:#f7bd55}#rail-game [data-rail=forward],#rail-game [data-rail=backward]{min-width:82px;min-height:49px}#rail-game .view-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}#rail-game .view-actions button[hidden]{display:none}#rail-game output{white-space:pre-line;max-width:70vw}#rail-game button[hidden]{display:none}#rail-game button[data-on="true"]{background:#215944}#rail-game .rail-stick{position:absolute;bottom:max(15px,env(safe-area-inset-bottom));left:max(20px,env(safe-area-inset-left));width:clamp(82px,12vw,110px);aspect-ratio:1;border:1px solid #e4f2ecdc;border-radius:50%;background:#182e3b85;display:grid;place-items:center;pointer-events:auto;touch-action:none;user-select:none}#rail-game .rail-stick[hidden]{display:none}#rail-game .rail-stick i{display:block;width:40%;aspect-ratio:1;background:#e7f6f4af;box-shadow:0 0 6px #1118;border-radius:50%;pointer-events:none}#rail-game.analog footer{justify-content:flex-end;align-self:flex-end;margin:0 6px max(5px,env(safe-area-inset-bottom)) 0}#rail-game button[data-rail="emergency"]{background:#8f3b39}@media(max-width:520px){#rail-game footer{max-width:410px;margin:0 auto}#rail-game button{padding:5px 7px}}</style><header><output></output><div class="rail-choice" hidden></div><div class="view-actions"><button data-rail="view" hidden>第一人称</button><button data-rail="view-reset" hidden title="重置视角" aria-label="重置视角">↺</button><button data-rail="leave">退出试验</button></div></header><footer></footer>';
+  ui.innerHTML='<style>body #hud,html body:not(.hidden) #touch,body #touch,body #camera,body #toast{display:none!important}#world{pointer-events:none}#rail-game{position:fixed;inset:0;z-index:10;display:flex;flex-flow:column;justify-content:space-between;padding:10px;pointer-events:none;color:#fff6e0;font:650 clamp(12px,1.7vw,17px)/1.4 system-ui}#rail-game header,#rail-game footer{display:flex;gap:6px;justify-content:space-between;align-items:flex-start}#rail-game footer{justify-content:center;flex-wrap:wrap}#rail-game button,#rail-game output{pointer-events:auto;touch-action:none;background:#143047ee;border:1px solid #afc3b4;border-radius:11px;color:inherit;min-height:44px;min-width:47px;padding:7px 9px;font:inherit;user-select:none}#rail-game button{white-space:nowrap;width:auto;height:auto;line-height:1.16}#rail-game .rail-choice{display:flex;gap:6px;margin-right:auto;pointer-events:auto}#rail-game .rail-choice[hidden]{display:none}#rail-game [aria-disabled="true"]{border-color:#f7bd55}#rail-game [data-rail=forward],#rail-game [data-rail=backward]{min-width:82px;min-height:49px}#rail-game .view-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}#rail-game .view-actions button[hidden]{display:none}#rail-game output{white-space:pre-line;max-width:70vw}#rail-game button[hidden]{display:none}#rail-game button[data-on="true"]{background:#215944}#rail-game .rail-stick{position:absolute;bottom:max(15px,env(safe-area-inset-bottom));left:max(20px,env(safe-area-inset-left));width:clamp(82px,12vw,110px);aspect-ratio:1;border:1px solid #e4f2ecdc;border-radius:50%;background:#182e3b85;display:grid;place-items:center;pointer-events:auto;touch-action:none;user-select:none}#rail-game .rail-stick[hidden]{display:none}#rail-game .rail-stick i{display:block;width:40%;aspect-ratio:1;background:#e7f6f4af;box-shadow:0 0 6px #1118;border-radius:50%;pointer-events:none}#rail-game.analog footer{justify-content:flex-end;align-self:flex-end;margin:0 6px max(5px,env(safe-area-inset-bottom)) 0}#rail-game.analog[data-rail-seated=true] footer{align-self:center;justify-content:center;margin:0 0 max(6px,env(safe-area-inset-bottom)) 0}#rail-game .terminal-action{position:absolute;bottom:calc(72px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);pointer-events:none}#rail-game button[data-rail="emergency"]{background:#8f3b39}@media(max-width:520px){#rail-game footer{max-width:410px;margin:0 auto}#rail-game button{padding:5px 7px}}</style><header><output></output><div class="rail-choice" hidden></div><div class="view-actions"><button data-rail="view" hidden>第一人称</button><button data-rail="view-reset" hidden title="重置视角" aria-label="重置视角">↺</button><button data-rail="other-sample" hidden>岔口线</button><button data-rail="leave">退出试验</button></div></header><div class="terminal-action"></div><footer></footer>';
   document.body.append(ui);
   const stickControl=analog?document.createElement("div"):null;
   const stick=stickControl?bindRailStick((()=>{
@@ -448,7 +462,8 @@ export async function prepare({scene,renderer,camera,hero}:Host, qa?: {version:s
     const sign=id==="left"||id==="backward"?-1:1,isDriving=id==="forward"||id==="backward";
     const token=(n:number)=>"p:"+n;
     button.onpointerdown=e=>{
-      if(exitPending||transfer||isDriving!==mounted||e.button!==0)return;
+      if(exitPending||transfer||isDriving!==mounted||e.button!==0||
+        terminal&&["rotating","latching","fault"].includes(terminal.mechanism().stage))return;
       e.preventDefault();button.setPointerCapture(e.pointerId);
       why="";intent.press(token(e.pointerId),sign);
     };
@@ -464,7 +479,7 @@ export async function prepare({scene,renderer,camera,hero}:Host, qa?: {version:s
     const button=document.createElement("button");
     button.dataset.rail=id;button.textContent=(id==="main"||id==="siding")&&junctionSignal?
       junctionSignal.routes[id].label:label;
-    (id==="main"||id==="siding"?choiceUI:ui.querySelector("footer")!).append(button);buttons.set(id,button);
+    (id==="main"||id==="siding"?choiceUI:id==="turntable"?ui.querySelector(".terminal-action")!:ui.querySelector("footer")!).append(button);buttons.set(id,button);
     if(simple&&["left","right","forward","backward"].includes(id))holdPointer(button,id);
     else if(id==="left"||id==="right"){
       button.onpointerdown=e=>{button.setPointerCapture(e.pointerId);held=id;};
@@ -474,6 +489,10 @@ export async function prepare({scene,renderer,camera,hero}:Host, qa?: {version:s
   const leave=ui.querySelector<HTMLButtonElement>('button[data-rail="leave"]')!;
   if(qa)leave.textContent="回到起点";
   activate(leave,qa?.restart??(()=>location.replace("/")));
+  const otherSample=ui.querySelector<HTMLButtonElement>('button[data-rail="other-sample"]')!;
+  if(qa?.switchPreview){otherSample.hidden=false;otherSample.textContent=terminalMode?"岔口线":"折返线";
+    activate(otherSample,qa.switchPreview);
+  }
   const viewToggle=ui.querySelector<HTMLButtonElement>('button[data-rail="view"]')!;
   const viewReset=ui.querySelector<HTMLButtonElement>('button[data-rail="view-reset"]')!;
   if(orbit){
@@ -579,10 +598,15 @@ export async function prepare({scene,renderer,camera,hero}:Host, qa?: {version:s
     if(simple){
       const state=vehicle.view();
       const switching=junctionSignal?.indicator.step(state.choice?state.branch:null,step);
-      if(transfer||exitPending||switching)vehicle.input("brake");
+      const deck=terminal?.mechanism();
+      if(deck&&!deck.locked)intent.clear();
+      if(transfer||exitPending||switching||deck&&!deck.locked||terminal&&intent.sign()===-1)vehicle.input("brake");
       else driver.apply(mounted?intent.sign():0,step);
     }
     vehicle.step(step);
+    if(exitPending&&terminal?.onDeck()){
+      exitPending=false;exitDwell=0;why="转盘上不能下车，驶离后再找步道";
+    }
     if(exitPending&&walkway){
       const v=vehicle.view();
       exitDwell=v.v===0?exitDwell+step:0;
@@ -603,6 +627,19 @@ export async function prepare({scene,renderer,camera,hero}:Host, qa?: {version:s
   },draw(dt:number,alpha:number){
     t+=dt;
     const state=vehicle.view(), p=pose(vehicle.at(alpha));
+    const turntable=terminal?.mechanism();
+    if(turntable&&terminalView){
+      const drawHeading=turntable.locked?turntable.heading:Math.atan2(p.f.z,p.f.x);
+      const tableYaw=terminalView.draw(drawHeading,turntable.stage,turntable.locked);
+      const c=renderer.domElement.dataset;
+      c.terminalStage=turntable.stage;c.terminalDeckYawDeg=(tableYaw*180/Math.PI).toFixed(5);
+      c.terminalGapM=turntable.gapM.toFixed(6);c.terminalCanRotate=String(turntable.canRotate);
+      c.terminalCentreM=turntable.centringM.toFixed(6);c.terminalLock=String(turntable.locked);
+      c.terminalAngularRate=turntable.angularRate.toFixed(6);
+      c.terminalCar=p.p.toArray().map(x=>x.toFixed(6)).join(",");
+      c.terminalLane=state.branch==="main"?"OUT":"RETURN";
+      c.terminalOnDeck=String(terminal!.onDeck());
+    }
     cartObj.position.copy(p.p);cartObj.quaternion.copy(p.q);
     if(freer){
       const inverse=p.q.clone().invert();
@@ -702,30 +739,43 @@ export async function prepare({scene,renderer,camera,hero}:Host, qa?: {version:s
     const previousTips=why?(commandNote[why]??why):state.blockedBy?"前方障碍，制动保护":mounted?
       state.occupied?"道岔占用 · 已锁定":state.station?"站内 · 制动停稳后可下车":"手动驾驶 · 先制动再换向":"沿站台走到金色标记，再上车";
     const seated=mounted&&(!analog||!transfer);
+    ui.dataset.railSeated=String(seated);
     const canBoard=analog&&!mounted&&!transfer?!!boardingSpot(state):false;
     if(stickControl&&stickControl.hidden!==(mounted||!!transfer)){
       stickControl.hidden=mounted||!!transfer;if(stickControl.hidden)stick?.clear();
     }
-    const tips=!simple?previousTips:why?(commandNote[why]??why):exitPending?"制动停车 · 停稳后下车":
+    const terminalTips=turntable?(why?why:transfer?(transfer.onto?"上车中":"下车中"):!mounted?
+      (canBoard?"靠近停稳的矿车 · 可上车":"摇杆移动 · 拖动画面转视角"):exitPending?"正在停车 · 停稳后下车":
+      turntable.stage==="fault"?"转盘未对齐 · 已锁停":turntable.stage==="rotating"?"正在调头 · 车辆固定在转盘上":
+      turntable.stage==="latching"?"转盘正在对齐锁定":turntable.canRotate?"已停稳在转盘中心 · 可调头":
+      state.branch==="siding"&&state.station==="siding"&&state.v===0?"归谷站 · 已到达，可下车":
+      turntable.nearTable&&state.branch==="main"?"沿去程轨驶入转盘中心，停稳后调头":
+      intent.sign()===-1?"人工制动 · 单向轨不倒车":"按住前进，松手滑行；按住制动停车"):null;
+    const tips=terminalTips??(!simple?previousTips:why?(commandNote[why]??why):exitPending?"制动停车 · 停稳后下车":
       transfer?(transfer.onto?"上车中":"下车中"):!mounted?
         (analog?(canBoard?"靠近停稳的矿车 · 可上车":"摇杆移动 · 拖动画面转视角"):"沿步道走到矿车旁，再上车"):
       state.occupied?"道岔占用 · 已锁定":indication?.travel?"道岔正在切换 · 已收动力":state.switchContext&&!state.choice?
         (state.reason==="SWITCH_WAIT"?"已在道岔前停稳 · 请选择路线":"接近道岔 · 请选择路线"):
       intent.conflict()?"方向冲突 · 已收动力":driver.view().label==="REVERSAL_BRAKE"?"反向制动":
       driver.view().label==="DWELL"?"停稳 · 准备换向":state.blockedBy?"前方障碍 · 已保护":
-      driver.view().label==="COAST"&&state.v!==0?"滑行":"按住前进或后退，松手滑行";
+      driver.view().label==="COAST"&&state.v!==0?"滑行":"按住前进或后退，松手滑行");
     const rollDeg=Math.atan2(-p.right.y,p.u.y)*180/Math.PI;
     const grade=100*p.f.y/Math.hypot(p.f.x,p.f.z);
     const angleText=dimensional?[
       Math.abs(grade)>.6?(grade>0?"上坡 ":"下坡 ")+Math.abs(grade).toFixed(1)+"%":"",
       Math.abs(rollDeg)>.7?(rollDeg>0?"右倾 ":"左倾 ")+Math.abs(rollDeg).toFixed(1)+"°":"",
     ].filter(Boolean).join(" · "):"";
-    output.textContent=(qa ? "试玩 "+qa.version+" · " : "")+(seated?"铜脉线 · 驾驶":"铜脉线 · 步道")+"　"+Math.abs(state.v).toFixed(2)+" m/s\n"+
-      (simple&&!state.choice?"路线未选":(indication?.branch&&!state.occupied&&state.direction===1?
-         junctionSignal!.routes[indication.branch].arrow+" ":"")+(state.branch==="main"?"主线 · 翻坡":"支线 · 采掘站"))+
+    output.textContent=(qa ? "试玩 "+qa.version+" · " : "")+((terminalMode?"折返线":"铜脉线")+(seated?" · 驾驶":" · 步道"))+"　"+Math.abs(state.v).toFixed(2)+" m/s\n"+
+      (terminalMode?(state.branch==="main"?"去程 · 转盘台":"回程 · 归谷站"):(simple&&!state.choice?"路线未选":(indication?.branch&&!state.occupied&&state.direction===1?
+         junctionSignal!.routes[indication.branch].arrow+" ":"")+(state.branch==="main"?"主线 · 翻坡":"支线 · 采掘站")))+
       " · "+(state.direction===1?"前进":"倒车")+(simple?" · "+state.s.toFixed(2)+" m":"")+(angleText?"\n"+angleText:"")+"\n"+tips;
-    choiceUI.hidden=!simple||!seated||!state.switchContext||!!transfer||exitPending;
+    choiceUI.hidden=terminalMode||!simple||!seated||!state.switchContext||!!transfer||exitPending;
     for(const [id,b] of buttons){
+      if(id==="turntable"){
+        b.hidden=!seated||!turntable?.nearTable||state.branch!=="main";
+        b.dataset.on=String(!!turntable?.canRotate);
+        b.setAttribute("aria-disabled",String(!turntable?.canRotate));continue;
+      }
       if(id==="main"||id==="siding"){
         b.hidden=choiceUI.hidden;b.dataset.on=String(state.choice&&state.branch===id);
         b.setAttribute("aria-disabled",String(state.occupied));continue;

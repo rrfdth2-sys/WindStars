@@ -114,3 +114,30 @@ export function railLineReceipt(line:RailLine) {
     routes:Object.fromEntries(Object.entries(line.routes).map(([id,r])=>[id,{lengthM:r.lengthM,berthM:r.berthM,
       edges:r.edges.map(({id,lengthM,grade,radius,bankDeg})=>({id,lengthM,grade,radiusM:radius,bankDeg}))}]))};
 }
+
+/** Shared independent itinerary for a declared fixed lane. Uses exactly the
+ * same edge validation, arc length sampling and stable port conditions. */
+export function compileFixedRailLane(branch:RailBranch,raw:readonly RailEdge[],maxGrade:number,minRadiusM:number,berthInsetM:number){
+  check(raw.length>0,"fixed lane has no edges");
+  const seen=new Set<string>();
+  let lengthM=0;
+  const compiled=raw.map(c=>{
+    check(!seen.has(c.id),"duplicate edge ID");seen.add(c.id);
+    return compileEdge(c,maxGrade,minRadiusM);
+  });
+  const edges=compiled.map((e,i)=>{
+    if(i){
+      const last=compiled[i-1],a=last.at(last.lengthM),b=e.at(0);
+      check(norm(minus(a.position,b.position))<.001&&dot(a.tangent,b.tangent)>.99985,"discontinuous fixed lane: "+e.id);
+    }
+    const s0=lengthM;lengthM+=e.lengthM;
+    return {...e,s0,s1:lengthM};
+  });
+  check(berthInsetM>=0&&berthInsetM<lengthM-2,"invalid fixed lane berth");
+  return {branch,edges,lengthM,berthM:lengthM-berthInsetM,
+    at(s:number){
+      if(!Number.isFinite(s))throw Error("rail: non-finite fixed lane position");
+      const e=edges.find(e=>e.s1>=s)??edges[edges.length-1];
+      return {...e.at(s-e.s0),edgeId:e.id};
+    }};
+}

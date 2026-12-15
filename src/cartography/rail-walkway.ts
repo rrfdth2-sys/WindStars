@@ -8,7 +8,7 @@ export const serviceWalkOffset=2.02,serviceWalkY=.5;
 export type Landing={at:T.Vector3;side:1|-1;s:number;branch:RailBranch};
 type Builder=(color:number,size:RailVec,p:T.Vector3,q?:T.Quaternion)=>void;
 export function createServiceWalkway(line:RailLine,scene:T.Group,world:R.World,add:Builder,
-  solid:(x:R.Collider)=>boolean, protectOtherTrack=false, sweptShell=false) {
+  solid:(x:R.Collider)=>boolean, protectOtherTrack=false, sweptShell=false, omitEdge:(id:string)=>boolean=()=>false) {
   const surfaces=new Set<R.Collider>(), painted=new Set<string>();
   const floor=new T.MeshLambertMaterial({color:0x695343,side:T.DoubleSide});
   const sole=new R.Capsule(.53,.27);
@@ -71,7 +71,7 @@ export function createServiceWalkway(line:RailLine,scene:T.Group,world:R.World,a
   const clearTrack=(id:string,p:T.Vector3)=>!refs.some(r=>r.id!==id&&Math.abs(p.y-r.p[1])<.63&&
     (p.x-r.p[0])**2+(p.z-r.p[2])**2<1.19**2);
   for(const r of Object.values(line.routes))for(const e of r.edges){
-    if(painted.has(e.id))continue;painted.add(e.id);
+    if(painted.has(e.id)||omitEdge(e.id))continue;painted.add(e.id);
     const n=Math.ceil(e.lengthM/.34);
     for(const side of [-1,1]){
       const vertices:number[]=[],indices:number[]=[];
