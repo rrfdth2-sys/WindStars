@@ -1,0 +1,15 @@
+{
+  "schema": "windstars.rail.atlas.fixture/1",
+  "scope": "L1 synthetic display contract only; no runtime acceptance",
+  "passed": [
+    "version_immutable_sources_and_shared_ink",
+    "preview_never_leaks_into_world_or_grants_travel",
+    "north_up_two_directed_line_directions_overlay_only_real_sections",
+    "layer_picking_selects_only_explicit_registered_spans",
+    "vehicle_display_follows_exact_live_pose_and_heading",
+    "stale_runtime_hides_vehicles_and_route_but_keeps_survey",
+    "selected_rail_is_atomic_on_invalid_slices_or_wrong_way",
+    "safe_bounds_filters_offscreen_points_not_crossing_lines",
+    "malformed_surveys_and_alias_conflicts_fail_at_compile"
+  ]
+}

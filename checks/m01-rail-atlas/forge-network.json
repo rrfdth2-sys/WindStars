@@ -1,0 +1,65 @@
+{
+  "schema": "windstars.rail.atlas.forge-input/1",
+  "scope": "L1 actual compiled recipe and controller with open probe; WebGL/Rapier/Android NOT RUN",
+  "source": {
+    "head": "c6bf15ea29634d5a0b8cf0ce0e18c29a5ac82c2a",
+    "workingFiles": [
+      "M src/cartography/rail-line.ts",
+      "?? src/cartography/rail-lift.ts",
+      "?? src/cartography/rail-network-recipe.ts",
+      "?? src/cartography/rail-network.ts",
+      "?? src/cartography/rail-rotary.ts",
+      "?? studio/examples/m01-network-batch.json"
+    ],
+    "files": {
+      "src/cartography/rail-line.ts": "ae95f2962a78c2af1c524212556cb1fd7d46eb1ef3b30b24cb1b2c81fee4d576",
+      "src/cartography/rail-lift.ts": "e7eec088373f739e3242037587969f4ba833f141ace66304374a81dc3ee17675",
+      "src/cartography/rail-cart.ts": "6a9dd5c9f775458f88262278e3f7ab4073bba5449d82d9fd03b825608f8c8de4",
+      "src/cartography/rail-rotary.ts": "a18b6c391b5e1ca693e75037bbe14a63d5ddff188fc76ed8da6e85c0633f096d",
+      "src/cartography/rail-network-recipe.ts": "40deeba5e5714d55a8e486bebf3dc2262b70991403954f8ca9c127fc7a3e84d8",
+      "src/cartography/rail-network.ts": "ea176233a717ca819287fa04c9f4f34925ae67cc39a8552418a0e3ccdd4949f6",
+      "studio/examples/m01-network-batch.json": "b4ecb6ee2a1150d1901bad65bce18ad213b0a60d7ba6473b5a301a6c500193a9"
+    }
+  },
+  "network": "trial.rail.ridge-circuit",
+  "lanes": 6,
+  "chartedSections": 15,
+  "stations": [
+    {
+      "id": "atlas/rail/trial.rail.ridge-circuit/home",
+      "title": "出发站",
+      "x": 2.9999999999999996,
+      "z": 0
+    },
+    {
+      "id": "atlas/rail/trial.rail.ridge-circuit/arrival",
+      "title": "归谷站",
+      "x": 2.099999999999998,
+      "z": -5.2
+    },
+    {
+      "id": "atlas/rail/trial.rail.ridge-circuit/ridge",
+      "title": "观景高台",
+      "x": 82.6,
+      "z": 15.4
+    },
+    {
+      "id": "atlas/rail/trial.rail.ridge-circuit/junction",
+      "title": "岔口驿站",
+      "x": 61.95,
+      "z": -2.6
+    }
+  ],
+  "target": [
+    82.6,
+    15.4
+  ],
+  "selectedLegs": [
+    "outbound",
+    "fanout",
+    "toLift",
+    "ridge"
+  ],
+  "positionChangeM": 0.408919527147314,
+  "clearedAfterCancel": true
+}
