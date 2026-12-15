@@ -6,10 +6,12 @@ import fs from "node:fs";
 import path from "node:path";
 import { createHash } from "node:crypto";
 import { chromium } from "playwright";
+import { sample } from "../src/cartography/region.ts";
+import fronts from "../studio/forge/rustic-fronts.json" with { type: "json" };
 const [id, lane, run] = process.argv.slice(2);
 assert(
   /^[a-z0-9][a-z0-9_-]{1,48}$/.test(id) &&
-    ["edge", "rooms", "map", "field", "profile", "broken"].includes(lane) &&
+    ["edge", "rooms", "map", "field", "profile", "broken", "facades"].includes(lane) &&
     /^[a-z0-9_-]{1,36}$/.test(run),
 );
 const root = path.resolve(".studio-build/f/production", id),
@@ -339,7 +341,7 @@ async function runAt(key, position, fn, opts = {}) {
       return;
     }
     assert(log.boot.ready, log.boot.message);
-    assert.equal(log.privateFiles, 38);
+    assert.equal(log.privateFiles, 38 + (summary.frontFiles ?? 0));
     assert.deepEqual(log.errors, []);
     await frames(page, 7);
     await measure("ready");
@@ -725,8 +727,75 @@ async function profile() {
     });
   }
 }
+async function facades() {
+  const control = !summary.frontFiles;
+  const districtData = read(path.join(root, "districts.json")).find((d) => d.id === "creekwind");
+  for (const shape of fronts.rows) {
+    const lot = layout.plots.find((p) => p.id === shape.plot);
+    const yaw = (lot.yaw * Math.PI) / 180,
+      c = Math.cos(yaw), s = Math.sin(yaw);
+    const [w, depth] = shape.wallHalf;
+    // First stand along the surveyed public front at the same orientation in
+    // the control and candidate. Offset toward the open shoulder, never inside.
+    const lx = -w + 1.23, lz = depth + 1.9;
+    const x = lot.x + c * lx + s * lz, z = lot.z - s * lx + c * lz;
+    const height = sample(districtData.field, x, z, () => NaN);
+    const seed = { region: district, layer: "L0", xyz: [x, height, z], yaw: -yaw };
+    assert(Number.isFinite(height));
+    const local = ({ xyz: [x, y, z] }) =>
+      [(x - lot.x) * c - (z - lot.z) * s, y, (x - lot.x) * s + (z - lot.z) * c];
+    const startError = (o) => d(o.xyz, seed.xyz);
+    const stillDry = (o) => o.region === district && o.layer === "L0";
+    await runAt(shape.plot, seed, async ({ page, log, measure, snap, stick, persist }) => {
+      log.start = await persist();
+      assert(stillDry(log.start) && startError(log.start) < .05, "bad cold exterior pose");
+      await frames(page, 7);
+      await snap("same-seed");
+      const before = await measure("exterior");
+      if (control && shape.plot !== "cw-store") return;
+      for (let attempt = 0; attempt < 3; attempt++) {
+        await stick(0, -40, () => frames(page, 9));
+        log.contact = await persist();
+        if (local(log.contact)[2] < depth + (control ? -.12 : .50)) break;
+      }
+      const wall = local(log.contact);
+      const at = await measure("held-forward");
+      assert(stillDry(log.contact) && Math.abs(wall[0] - lx) < .75, "lost front approach");
+      assert(!/(开门|关门|交互|退后)/.test(at.context) && !/(开门|关门|交互|退后)/.test(before.context), "decorative building offered an interaction");
+      if (control) {
+        assert(wall[2] < depth - .12, JSON.stringify({ notReached: wall, shape: shape.plot }));
+        return;
+      }
+      assert(wall[2] >= depth + .27 && wall[2] <= depth + .48,
+        JSON.stringify({ blockedByWall: wall, depth, shape: shape.plot }));
+      await snap("closed-wall");
+      assert((await page.locator("#jump").textContent()).trim() === "跃", "wall visit entered water");
+      if (shape.plot !== "cw-store") return;
+      // Same mobile stick and world session: steer around the shoulder then
+      // move past the plane which the solid facade blocked.
+      for (let attempt = 0; attempt < 3; attempt++) {
+        await stick(-40, 0, () => frames(page, 7));
+        log.shoulder = await persist();
+        if (local(log.shoulder)[0] < -w - .55) break;
+      }
+      const shoulder = local(log.shoulder);
+      assert(stillDry(log.shoulder) && shoulder[0] < -w - .55 &&
+        shoulder[2] > depth + .19, JSON.stringify({ dryShoulder: shoulder, shape: shape.plot }));
+      for (let attempt = 0; attempt < 3; attempt++) {
+        await stick(0, -40, () => frames(page, 6));
+        log.passed = await persist();
+        if (local(log.passed)[2] < depth - .1) break;
+      }
+      assert(stillDry(log.passed) && local(log.passed)[2] < depth - .1 &&
+        (await page.locator("#jump").textContent()).trim() === "跃",
+        JSON.stringify({ besideWall: local(log.passed), shape: shape.plot }));
+      log.local = { front: wall, shoulder, beside: local(log.passed) };
+      await snap("passed-wall");
+    });
+  }
+}
 try {
-  await { edge, rooms, broken, map, field, profile }[lane]();
+  await { edge, rooms, broken, map, field, profile, facades }[lane]();
   report.status = "PASS scoped WebGL only";
 } catch (e) {
   report.failed = String(e).slice(0, 320);

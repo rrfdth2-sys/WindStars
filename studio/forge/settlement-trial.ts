@@ -190,6 +190,8 @@ export async function mountSettlement(
       phys.stream(prior);
       stream.push(read());
     }
+    if (__WS_PRIVATE_FACADES__)
+      undo.push(await (await import("./rustic-fronts")).mountDecorativeFronts(scene, phys, world));
     const { tick, interact } = world;
     world.tick = function (p) {
       tick.call(this, p);

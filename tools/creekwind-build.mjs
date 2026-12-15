@@ -22,11 +22,12 @@ const write = (p, data) =>
     flag: "wx",
   });
 const [gate, runId] = process.argv.slice(2);
+const facades = gate === "--unsigned-private-facades-test";
 assert(
   process.argv.length === 4 &&
-    gate === "--unsigned-private-test" &&
+    (gate === "--unsigned-private-test" || facades) &&
     /^[a-z0-9][a-z0-9_-]{1,48}$/.test(runId),
-  "Expected --unsigned-private-test and a unique run ID",
+  "Expected --unsigned-private-test or --unsigned-private-facades-test and a unique run ID",
 );
 assert.equal(process.env.NODE_ENV ?? "production", "production");
 // Forge opens a Vite SSR resolver before build(); never inherit its default DEV mode.
@@ -38,6 +39,7 @@ const dir = path.join(folder, runId),
   web = path.join(dir, "web");
 assert(!fs.existsSync(dir), "Use a fresh run ID; never overwrite artifacts");
 const { blobs } = loadSet(process.env.WS_B_PROOF, process.env.WS_G_PROOF);
+const fronts = facades ? (await import("./creekwind-facades.mjs")).inspectFacades() : new Map();
 const b24 = read(".studio-build/production-probe/districts.json");
 const wet = read(".studio-build/f/roads/project.json");
 const my = read("studio/examples/creekwind-bridge.json");
@@ -128,7 +130,7 @@ await build({
   mode: "production",
   base: "./",
   logLevel: "error",
-  define: { __WS_PRIVATE_CREEK__: "true" },
+  define: { __WS_PRIVATE_CREEK__: "true", __WS_PRIVATE_FACADES__: String(facades) },
   build: { outDir: web, emptyOutDir: false, sourcemap: false },
   plugins: [
     approvedVite(closure),
@@ -145,6 +147,7 @@ await build({
         );
         flag = c.define?.__WS_PRIVATE_CREEK__;
         assert.equal(flag, "true");
+        assert.equal(c.define?.__WS_PRIVATE_FACADES__, String(facades));
         assert(!c.define?.["import.meta.env.DEV"]);
       },
       load(id) {
@@ -164,6 +167,11 @@ assert.equal(
 );
 const objects = fromStage(closure, path.resolve("studio/approved-west"), web);
 emitSet(blobs, web);
+if (facades) {
+  fs.mkdirSync(path.join(web, "v01f/facades"), { mode: 0o700 });
+  for (const [name, bytes] of fronts)
+    fs.writeFileSync(path.join(web, name), bytes, { mode: 0o600, flag: "wx" });
+}
 const files = inventory(web);
 const js = files
   .filter((q) => q.name.endsWith(".js") && q.name.startsWith("assets/"))
@@ -180,6 +188,7 @@ for (const s of [
   "rusticView",
   "?studio=2",
   "__WS_PRIVATE_CREEK__",
+  "__WS_PRIVATE_FACADES__",
   "window.debug",
   "v01b-private",
   "f04-private",
@@ -195,6 +204,7 @@ for (const file of files) {
   const allowed = staticInputs.find((x) => x.name === n);
   if (allowed) assert.deepEqual(file, allowed);
   else if (blobs.has(n)) assert.equal(sha(blobs.get(n)), file.sha256);
+  else if (fronts.has(n)) assert.equal(sha(fronts.get(n)), file.sha256);
   else if (n.startsWith("e10b-assets/objects/"))
     assert(
       closure.objects.some(
@@ -210,7 +220,7 @@ for (const file of files) {
       "Unexpected output " + n,
     );
 }
-assert.equal(files.filter((q) => q.name.startsWith("v01f/")).length, 38);
+assert.equal(files.filter((q) => q.name.startsWith("v01f/")).length, 38 + fronts.size);
 assert.equal(
   files.filter((q) => q.name.startsWith("e10b-assets/objects/")).length,
   closure.objects.length,
@@ -228,6 +238,7 @@ const index = {
   extension: digest(ext),
   tracked: sourceBefore,
   contract,
+  ...(facades ? { frontFiles: fronts.size } : {}),
   e10b: closure.objects.length,
   web: {
     files: files.length,

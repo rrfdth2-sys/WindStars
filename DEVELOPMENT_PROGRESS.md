@@ -503,3 +503,8 @@ or an Android benchmark. Old-map B24 geometry and storage untouched.
 
 ### V01-F05a：私有生产构建入口（无签发）
 - B10 路径 + B11 所有权 + G9 干槽继承，闭包 38 件，整体仍 HOLD。生产开关关闭时，F04h 默认输出 20/20，旧地区 Forge 输出 32/32 字节一致；显式开启后只做私有生产测试，复建两次 71/71 一致。无查询原生入口真实触摸从 x=240 越界折返，双室新上下文冷启与真实开门退出，B/G 缺件均阻断并不写档。见 docs/V01_F_PRIVATE.md，回退 f0e951f。Android/签发 NOT RUN，地图及田桥生产复核另计。
+
+### V01-F · 溪风村纯外观补充（独立候选）
+- 沿用 F05a 两栋可进民居及原工坊三块勘测地：木仓、铺面、驿站。复用 CC0 V01-B 一套 S101 的三个 LOD1（416,452 B、2,064 面），按实际 Rapier 地面采样延伸已有石台，用共享木/瓦材质封住原开口及修饰立面；没有内景、室内碰撞、交互、标签、任务或新存档格式。
+- 地形、道路、河道、菜地及原 38 件闭包不写入；每栋只附固定外壳碰撞与原地图占地投影。需独立组合候选，不影响 B25；默认产物保持原散列。
+- 复现：沿 F05a 私有输入流程，然后 `python3 -B tools/creekwind-stage-facades.py <已核对 V01-B 原 ZIP>`，`node tools/creekwind-build.mjs --unsigned-private-facades-test facades1`，`node tests/v01-f-production.mjs facades1 facades run1`。环境同 docs/V01_F_PRIVATE.md。此入口不签名、不出 APK，不修改原准入。安卓及跨其他地形分支 NOT RUN。
