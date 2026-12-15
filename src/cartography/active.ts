@@ -27,7 +27,11 @@ const inputs: District[] =
 // The unchanged Android WebView loads precisely this app-private URL. Enable
 // only the reviewed, compiled mine there. This is the official map, so never
 // set trialSettings or choose a different save store at this entry point.
-const androidEntry = !!(import.meta.env?.PROD &&
+// The separately packaged, save-less copper line shares Character/Physics,
+// not the original map. Only its own Vite config defines this token.
+const railQA = typeof __WINDSTARS_RAIL_QA__ !== "undefined" &&
+  __WINDSTARS_RAIL_QA__ && import.meta.env?.MODE === "windstars-rail-preview";
+const androidEntry = !!(!railQA && import.meta.env?.PROD &&
   typeof location !== "undefined" &&
   location.origin === "https://appassets.androidplatform.net" &&
   location.pathname === "/index.html");

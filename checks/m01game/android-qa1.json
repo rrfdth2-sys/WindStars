@@ -1,0 +1,126 @@
+{
+  "schema": "windstars.m01.rail-android-qa.v1",
+  "testedEntry": "https://appassets.androidplatform.net/index.html",
+  "normalAnimationLoop": true,
+  "noQueryEntry": true,
+  "noDebugHook": true,
+  "APK": {
+    "package": "art.windstars.realm.railpreview",
+    "label": "\u77ff\u8f66\u8bd5\u73a9",
+    "versionCode": 1,
+    "versionName": "0.4.0-m01-qa1",
+    "sizeBytes": 1504705,
+    "sha256": "1fd9da2f74f27f0311bb5eb18ad28b9708b8856ccb56e0e73330b071dee5dda5",
+    "signerSHA256": "05a1113e3c886830e33755655f0e53bdb05ec800f6264ee8d0d40be1e207cc16",
+    "labelFromBadging": true,
+    "signed": true,
+    "zipalign16KiB": true,
+    "permissions": [],
+    "minSdk": 26,
+    "targetSdk": 35
+  },
+  "web": {
+    "browser": "158.0.8127.0",
+    "mode": "production assets read directly from signed APK, offline local interception, mobile touch",
+    "requestedFiles": [
+      "assets/rail-preview-BBOZYam9.css",
+      "assets/rail-preview-DyM-fPzz.js",
+      "assets/rapier-wasm-DtoftTa9.js",
+      "assets/three-e-SWCAdo.js",
+      "index.html",
+      "liora.glb"
+    ],
+    "assets": [
+      {
+        "asset": "THREE-LICENSE.txt",
+        "sha256": "bfe119ea4fd413f5f7ca3fcd63adb0c4a073ed39daa2fe7d3e6b769e21272601"
+      },
+      {
+        "asset": "assets/rail-preview-BBOZYam9.css",
+        "sha256": "2fe4333053a1b92d9c42a4558f441804baf16df3bc5a350bea7f09bb1283dc78"
+      },
+      {
+        "asset": "assets/rail-preview-DyM-fPzz.js",
+        "sha256": "a38a69e7595f5a237387fa18058ddfd2a3e1e701e447bb8d47880b5113b4bd93"
+      },
+      {
+        "asset": "assets/rapier-wasm-DtoftTa9.js",
+        "sha256": "39ad97eeb000b7faed71a38e1f9e9f793a2c112277493626d251349c126cd9e5"
+      },
+      {
+        "asset": "assets/three-e-SWCAdo.js",
+        "sha256": "a12beb7efef620f849278f590628c9bde12aa4ee83bb6668dc4839958d2d05c2"
+      },
+      {
+        "asset": "index.html",
+        "sha256": "fa677e5dbae6b6247dce66909688ea7f993dc9f71a75ad6269818089a5b0d0e8"
+      },
+      {
+        "asset": "licenses/Apache-2.0.txt",
+        "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+      },
+      {
+        "asset": "licenses/NOTICE.txt",
+        "sha256": "01f2a4dbf18953c49c1c05db3b766fe3c4b5b2f4fe1adaf476ccab6c2eff4460"
+      },
+      {
+        "asset": "licenses/Quaternius-Medieval_Village.txt",
+        "sha256": "27e495b22510f862cbcd1f8b954ffe53cb5278ca2f6e3b8f0a658dc45bff8c39"
+      },
+      {
+        "asset": "licenses/Quaternius-Nature.txt",
+        "sha256": "b7a9351ca5f22ca91178b292748892e521515a6e98189dbfcd32a9cefeabe5ef"
+      },
+      {
+        "asset": "licenses/gltf-transform.md",
+        "sha256": "2c4f111d00dbf22b10d31a14813c5f5de6a828640f7311f26b9dda89b3fce165"
+      },
+      {
+        "asset": "licenses/meshopt-MIT.md",
+        "sha256": "d1bc307ff896c7fc65e3ff4823cc478194f7a5bc6436f99534ebede4d9e2017a"
+      },
+      {
+        "asset": "liora.glb",
+        "sha256": "1fe99a8d6badd1eeaeeadf9f8bfe9e60318dccf594b793dfaaf34397f5ef7e9e"
+      }
+    ],
+    "visibleSpeedWhileDriving": "0.95 m/s",
+    "visibleSpeedAfterBrake": "0.00 m/s",
+    "coldRootLoads": 2,
+    "syntheticSaveUnchanged": true,
+    "externalRequests": 0,
+    "screenshots": {
+      "startSHA256": "787d1cd1c874ea9f735de024fff23fbc8353991846521a29d750a24f904dcd25",
+      "whileDrivingSHA256": "a18aa8e70548320252e9484fd498ab0c2ddab7c1f521392b7c943024e406bbff"
+    }
+  },
+  "trueAndroid": "NOT RUN; no device attached",
+  "releaseB25": "NOT MODIFIED",
+  "apkAssetIdentitiesVerifiedAtLink": 13,
+  "sourceInputSHAs": {
+    "android/Game.java": "6b887436f3ce1a147ed7f891df4cbe1c18c8a098b754660156494819f70dd973",
+    "android/AndroidManifest.xml": "a23474c5faebf6ccdd0d4e1ec488b61bda4804057a1667cb28f7dd0f9a7611ad",
+    "android/build-m01-rail-preview.sh": "59514f46f903cf7c683ba6c8f965194ddde9500fb85ef2a5090833aa49b7b176",
+    "src/cartography/active.ts": "3db6867c84b66dd263b4e2812095812311c315a00cd687aee455fa0a2d1f8d20",
+    "src/cartography/rail-line.ts": "631e310edff6ed5abae7c2649568eda760eded0f49e1ee89b298d3e23002d2ab",
+    "src/cartography/rail-cart.ts": "3f9409ed747d88ddb62a8a83d6142ec54974caf53b4e3661b70f9b41de51d6c6",
+    "src/cartography/rail-host.ts": "bded1ca5d34aba894ec2a09d94bda31070752fa451396a7f75f0245e9aebe481",
+    "src/cartography/rail-preview.ts": "cc28a7ca2a1fcdecd0fd3d6f2b75533081a44bee2cdb27708e0fc924e19535cf",
+    "src/vite-env.d.ts": "188e4bf963860fdfcebee09c791ef846d5c9249ba0398a03befe9dc7589fc923",
+    "rail-preview.html": "2790fe4cfafda11b599f9658f52c3902a34ad3807cbb2bfc01f3614601a5bd43",
+    "vite.rail-preview.config.ts": "48fe7413a17b46a560b52ea595e09e4281837437addc83a11fa31df9c2a3fea6",
+    "studio/examples/m01-gameplay-line.json": "2e7a36711c97ce9e7e8b66b2576bac9e4ae9799337647c30b78a0f9cbf5db361",
+    "tests/m01-rail-apk-touch.mjs": "0abf81dd9f9634a898369b8e55d0ef4646b08c5e6260f13b0020161b17693ca4",
+    "package-lock.json": "42709e94cc046b50e3cc48bd459e8b8b19d0668e77df05e8fe71bee9c64de30f"
+  },
+  "retainedBlockers": [
+    {
+      "case": "baseline compile",
+      "result": "javac absent; reused existing ECJ JAR to produce Java 8 classes"
+    },
+    {
+      "case": "first archive at real Android asset origin",
+      "result": "blocked by official cave-data guard; superseded. Dedicated compile token + preview mode now opt out only for separate product."
+    }
+  ]
+}
