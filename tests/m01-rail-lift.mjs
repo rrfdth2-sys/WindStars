@@ -56,10 +56,38 @@ const beam=(x,y,z,kind,inward)=>{
  const from={x:spec.center[0]+x*spec.forward[0]+z*cross[0],y,z:spec.center[2]+x*spec.forward[2]+z*cross[2]};
  return world.castRay(new R.Ray(from,inward),12,true,undefined,undefined,undefined,undefined,c=>roles.get(c.handle)===kind);
 };
+const assemblySamples=[];
+function checkAssembly(state){
+ const a=visual.assembly();
+ assert(a.contacts.length>=64&&a.contacts.every(c=>c.overlapM>.009),JSON.stringify(a.contacts.filter(c=>c.overlapM<=.009)));
+ assert.equal(a.sliding.length,4);
+ assert(a.sliding.every(m=>m>=-.001&&m<=.006));
+ assert.equal(a.ropes.length,2);
+ const maxGap=Math.max(...a.ropes.flatMap(r=>[r.cabinEyeGapM,r.cabinTangentGapM,r.counterTangentGapM,r.counterEyeGapM]));
+ assert(maxGap<.000001);
+ assert(a.ropes.every(r=>r.grooveGapM>=-.005&&r.grooveGapM<=.001));
+ assemblySamples.push({heightM:state.heightM,minRigidOverlapM:Math.min(...a.contacts.map(c=>c.overlapM)),maxRopeJointGapM:maxGap,
+  guideShoeLapM:Math.min(...a.sliding),signedRopeRimClearanceM:a.ropes[0].grooveGapM});
+}
+function checkVehicleApproach(state){
+ const shape=new R.Cuboid(1.05,.92,.68);
+ const yaw=-Math.atan2(spec.forward[2],spec.forward[0]);
+ const rotation={x:0,y:Math.sin(yaw/2),z:0,w:Math.cos(yaw/2)};
+ const side=state.boardOpen?-1:1,far=spec.deckLengthM/2+1.7;
+ for(let n=0;n<=24;n++){
+   const s=side*far*n/24;
+   const p={x:spec.center[0]+spec.forward[0]*s,y:142+state.heightM+1.19,z:spec.center[2]+spec.forward[2]*s};
+   const hit=[];
+   world.intersectionsWithShape(p,rotation,shape,c=>{hit.push(roles.get(c.handle));return true;});
+   assert.deepEqual(hit,[],JSON.stringify({side,s,hit}));
+ }
+}
 function checkGeometry(state){
  const shape=visual.draw(state);
  world.updateSceneQueries();
  assert.equal(shape.platformY,142+state.heightM);
+ checkAssembly(state);
+ if(state.boardOpen||state.releaseOpen)checkVehicleApproach(state);
  const top=142+state.heightM+3.2;
  const floor=beam(0,top,0,"deck",{x:0,y:-1,z:0});
  const steel=beam(0,top,spec.gaugeM*.5,"rail",{x:0,y:-1,z:0});
@@ -136,5 +164,7 @@ checks.push("unexpected shaft occupancy freezes empty reset");
 console.log(JSON.stringify({schema:"windstars.m01.vertical-deck.v1",positive:{
   portSeparationM:spec.riseM,travelS:spec.travelS,finalPlatformY:topState.deckCenter[1],
   maxStepM:round(maxDelta),visibleMatchedColliders:created,matchSamples:tracked+3+emptyMatch,colliderUpdates:updated,emptyResetPhases:returning,maxDownStepM:round(maxDown),
+ assemblyPoseSamples:[assemblySamples[0],assemblySamples.reduce((a,b)=>Math.abs(a.heightM-1.4)<Math.abs(b.heightM-1.4)?a:b),
+  assemblySamples.find(s=>s.heightM===2.8)],
 },checks,scope:"actual procedural Three geometry and Rapier query colliders, fixed controller; standalone, not signed APK or Android"}));
 world.free();

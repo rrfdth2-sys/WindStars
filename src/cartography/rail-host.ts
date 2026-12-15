@@ -680,6 +680,16 @@ export async function prepare({scene,renderer,camera,hero}:Host, qa?: {version:s
       c.networkPlan=net.plan.join(",");c.networkBed=(device.yaw*180/Math.PI).toFixed(5);
       c.networkBedPort=net.hub.aligned;c.networkBedLock=String(net.hub.locked);
       c.networkGatePorts=device.ports.join(",");c.networkBedGap=device.gapM.toFixed(6);
+      c.networkOrdinal=String(net.hub.ordinal);c.networkTurn=String(net.hub.turnSign);
+      c.networkBedHeld=String(net.hub.held);c.networkPortRole=net.hub.alignedRole;
+      c.networkPortLabel=ridgeNetwork.hub.map.get(net.hub.aligned)?.label??"";
+      c.networkSigns=Object.values(device.signs).map(x=>x.title+":"+x.status).join("|");
+      c.networkForkArrow=device.fork.display;c.networkForkStatus=device.fork.status;
+      c.networkLiftAssembly=[device.assembly.join,device.assembly.jaw,device.assembly.gap].map(x=>x.toFixed(7)).join(",");
+      camera.updateMatrixWorld();
+      c.networkForkScreen=new V(device.fork.distances.x,device.fork.distances.y+2.03,device.fork.distances.z)
+        .project(camera).toArray().map(x=>x.toFixed(4)).join(",");
+      c.networkPortSigns=Object.entries(device.signs).map(([k,x])=>k+":"+x.status).join("|");
       c.networkLift=net.lift.phase;c.networkLiftY=device.liftY.toFixed(6);c.networkCircuits=net.cycles.bypass+","+net.cycles.ridge;
       c.networkEdge=vehicle.at(alpha).edgeId;
       c.networkCar=p.p.toArray().map(x=>x.toFixed(6)).join(",");
@@ -817,7 +827,9 @@ export async function prepare({scene,renderer,camera,hero}:Host, qa?: {version:s
     }
     const networkTips=net?(why||net.note||(net.phase==="rotaryBusy"?"转盘转动 · 锁住车轮":net.phase==="liftBusy"?"升降台运行 · 锁住车辆":
       net.phase==="fault"?"机械未对齐 · 已锁停":net.phase==="rotaryReady"?"已停稳 · 请选择转盘出口":
-      net.phase==="forkReady"?"岔口驿站 · 请选择低环或高环":net.phase==="liftReady"?"居中停稳 · 可以升降":
+      net.phase==="rotaryDocked"?"转盘 "+net.hub.ordinal+"/"+net.hub.portCount+" · "+(ridgeNetwork.hub.map.get(net.hub.aligned)?.label??"")+
+        (net.hub.alignedRole==="in"?" · 仅进场，可继续左右转":" · 出口已锁定，可驶离或继续左右转"):
+      net.phase==="forkSwitch"?"机械切换中 · 已收动力":net.phase==="forkReady"?"岔口驿站 · 请选择低环或高环":net.phase==="liftReady"?"居中停稳 · 可以升降":
       net.arrived?net.stationNames[net.arrived]+" · 已到达":!seated?(canBoard?"靠近停稳的矿车 · 可上车":"摇杆移动 · 拖动画面转视角"):
       net.target?"自动前往 "+net.stationNames[net.target]+" · 按驾驶键随时接管":"按住前进；按住制动停车")):null;
     const terminalTips=turntable?(why?why:transfer?(transfer.onto?"上车中":"下车中"):!mounted?

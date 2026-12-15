@@ -1,0 +1,14 @@
+# M01 QA8: rotary re-selection, supported lift assembly and world signs
+
+QA8 is an isolated, same-signer successor to the combined QA7 preview. It does not alter B25, user saves, official maps, the existing QA7 recipe/track geometry, or app permissions. Cold launch remains a safe fresh trip (no platform-trip persistence). No formal APK key or public release.
+
+## Observed behavior and correction
+
+- In QA7 the controller released the cart from the table at the first aligned port, so the drive menu appeared and there was no stationary repeated-turn operation. The source guard also required an ingress socket for any loaded rotation. QA8 keeps device custody after alignment. Physical left/right controls step to the next actual socket in the corresponding angular direction, show which port is locked, and permit another turn without driving off. An ingress-only port can be physically lined up but its gate and traction stay locked. No handoff until a real valid drive request and congruent pose at the authorized departure. A stopped car that rolled slightly but remains fully within the deck can be recaptured; moving, rotating and overhanging cars cannot. Named automatic routing still goes through the same mechanical interlock.
+- QA7 lift steel parts had visual pedestal, carriage and rope-end gaps. QA8 connects moving brackets with fixed guides and visible grounded plinths; twin ropes run continuously from deck eyelets over actual sheave grooves to the guided counterweights. Motion still comes only from the established lift actuator. Added shapes use rendered-matched collider bounds outside the running envelope; no separate cart lift or physical force pass.
+- The new network now shows raised, QA6-style arrow plaques at the actual low/high split, on the four rotary accesses and lift landings. Actual branch bearings choose straight/right, not a word-to-arrow guess. Waiting, occupancy, ingress-only sockets and unlocked lift landings do not display a green arrow. Canceling an automatic plan also clears its gold route; the measured map cart remains visible.
+- Platform controls remain on a separate row from the centered permanent drive controls. Use the defaults for the network or 岔口线 for the original reference loop.
+
+## Reproduction
+
+Build with `android/build-m01-rail-qa8.sh` and the dedicated private preview signer plus SDK 35. Run `tests/m01-rail-qa8-rotary.mjs` for fixed-step reorientation/retention, `tests/m01-rail-network-port-colliders.mjs` for real visible-matched gate negatives, `tests/m01-rail-lift.mjs` for actual Rapier rig/guide/rope clearance, then `tests/m01-rail-qa8-low-touch.mjs` and `tests/m01-rail-qa8-high-touch.mjs` on the same exact signed APK at production AppAssets. Browser verification is not an Android installer, device performance or formal-world release claim. The autonomous controller and rail fixtures are unchanged outside the authorized mechanism/indication fixes.

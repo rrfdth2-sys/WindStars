@@ -63,8 +63,10 @@ function raisedArrow(parent:T.Group,y:number,z:number,turn:Turn,color:number,rev
   outside.add(mesh);return outside;
 }
 export function mountJunctionIndication(line:RailLine,scene:T.Group,
-  collider:(p:T.Vector3,size:[number,number,number],yaw:number)=>void){
+  collider:(p:T.Vector3,size:[number,number,number],yaw:number)=>void,
+  labels:{title?:string;reverse?:string;names?:Record<RailBranch,string>}={}){
   const {approach,right,routes}=junctionIndications(line);
+  if(labels.names)for(const k of branches)routes[k].name=labels.names[k];
   const baseY=line.routes.main.at(line.homeM).position[1]-.39;
   const junction=new V(...line.routes.main.at(line.switchM+.94).position);
   const post=junction.clone().addScaledVector(right,3.32);
@@ -85,8 +87,8 @@ export function mountJunctionIndication(line:RailLine,scene:T.Group,
   panel(decor,[1.17,.075,.31],[0,2.61,.016],0x475456);
   for(const x of [-.48,.48])for(const y of [1.54,2.51])
     panel(decor,[.032,.032,.029],[x,y,.119],0xb5a16e);
-  text(decor,"铜脉岔口",[0,2.46,.124],.78,.13,"#f3dcac");
-  text(decor,"回起点",[0,1.65,-.126],.74,.16,"#f4e3be",true);
+  text(decor,labels.title??"铜脉岔口",[0,2.46,.124],.78,.13,"#f3dcac");
+  text(decor,labels.reverse??"回起点",[0,1.65,-.126],.74,.16,"#f4e3be",true);
   raisedArrow(decor,2.09,-.126,"STRAIGHT",0xefdba5,true);
   const wait=new T.Group();decor.add(wait);
   panel(wait,[.09,.30,.05],[0,2.19,.146],0xffb95c).material=new T.MeshLambertMaterial({color:0xffbc52,emissive:0xffa33a,emissiveIntensity:.82});
@@ -106,8 +108,8 @@ export function mountJunctionIndication(line:RailLine,scene:T.Group,
   panel(lever,[.21,.073,.095],[0,.65,0],0xe3c787);
   panel(stand,[.08,.082,.49],[.23,.01,.22],0x676b56);
   const indicator=junctionActuation();
-  return {indicator,routes,draw({occupied,denied}:{occupied:boolean;denied:boolean}){
-    const state=indicator.view();
+  return {indicator,routes,draw({occupied,denied,reading}:{occupied:boolean;denied:boolean;reading?:ReturnType<ReturnType<typeof junctionActuation>["view"]>}){
+    const state=reading??indicator.view();
     const status=denied?"denied":occupied?"locked":state.settled?"opened":state.commanded?"travel":"hold";
     lever.rotation.z=state.position;
     for(const k of branches)options[k].visible=state.settled===k;
@@ -117,5 +119,48 @@ export function mountJunctionIndication(line:RailLine,scene:T.Group,
     return {display:visible?routes[visible].direction:"WARN",branch:visible,indicated:state.settled,
       travel:state.commanded!==null&&state.settled===null,lever:lever.rotation.z,status,
       distances:{s:line.switchM+.94,x:post.x,y:post.y,z:post.z}};
+  }};
+}
+
+
+// Uses the identical QA6 raised-arrow/material and per-state baked text, but
+// driven by the real gate at the site rather than a destination request.
+export function mountRailWaymark(scene:T.Group,origin:T.Vector3,approach:T.Vector3,title:string,baseY:number,
+  collider:(p:T.Vector3,size:[number,number,number],yaw:number)=>void){
+  const f=approach.clone().setY(0).normalize(),right=f.clone().cross(UP).normalize();
+  const decor=new T.Group();decor.position.copy(origin);
+  decor.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(right,UP,f.clone().negate()));scene.add(decor);
+  const yaw=-Math.atan2(right.z,right.x);
+  const solid=(dims:[number,number,number],pos:[number,number,number],color:number)=>{
+    const m=panel(decor,dims,pos,color);
+    collider(m.getWorldPosition(new V()),dims,yaw);
+  };
+  const base=baseY-origin.y,pole=1.94-base;
+  solid([.43,.26,.43],[0,base+.13,0],0x5c6661);
+  solid([.19,pole,.21],[0,base+pole/2,0],0x435552);
+  solid([1.21,1.12,.19],[0,2.03,0],0x54483b);
+  panel(decor,[1.11,1.02,.032],[0,2.03,.103],0x162b2a);
+  panel(decor,[1.28,.062,.29],[0,2.64,.02],0x56655c);
+  text(decor,title,[0,2.43,.128],1.10,.175,"#f4dbab");
+  panel(decor,[1.11,1.02,.032],[0,2.03,-.103],0x242a29);
+  text(decor,title,[0,2.37,-.129],1.09,.18,"#f4dbab",true);
+  text(decor,"按指定方向通行",[0,1.86,-.129],1.07,.18,"#e9b17d",true);
+  const open=raisedArrow(decor,2.02,.136,"STRAIGHT",0xc5ffd9);
+  const wait=new T.Group();decor.add(wait);
+  for(const [i,h] of [.29,.079].entries()){
+    const mark=panel(wait,[.088,h,.04],[0,i?1.854:2.095,.15],0xeaba61);
+    mark.material.emissive.setHex(0xb57325);mark.material.emissiveIntensity=.85;
+  }
+  const description={
+    open:text(decor,"已对齐 · 通行",[0,1.62,.127],1.12,.158,"#dbf6ca"),
+    wait:text(decor,"等待对齐",[0,1.62,.127],1.12,.158,"#ffbe64"),
+    busy:text(decor,"机械运行中",[0,1.62,.127],1.12,.158,"#ffbe64"),
+    occupied:text(decor,"占用 · 锁闭",[0,1.62,.127],1.12,.158,"#ffbe64"),
+    inbound:text(decor,"仅进场 · 禁驶离",[0,1.62,.127],1.12,.158,"#ffbe64"),
+  };
+  return {location:origin.clone().addScaledVector(UP,2.03),draw(state:keyof typeof description){
+    for(const [name,mesh] of Object.entries(description))mesh.visible=name===state;
+    open.visible=state==="open";wait.visible=!open.visible;
+    return {title,status:state,arrow:open.visible?"STRAIGHT":"WARN"};
   }};
 }

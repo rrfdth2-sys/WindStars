@@ -21,14 +21,14 @@ type State=ReturnType<ReturnType<typeof createRailNetworkCart>["state"]>;
 export function makeNetworkMap(parent:HTMLElement){
   const sheet=document.createElement("section");sheet.className="network-chart";sheet.hidden=true;
   sheet.setAttribute("aria-label","铁路线路图");
-  sheet.innerHTML='<canvas width="860" height="276" aria-label="四站、轨道方向、矿车与已选路线"></canvas><small>北 ↑　青线：轨道方向　金线：已选路线　白点：矿车</small>';
+  sheet.innerHTML='<canvas width="860" height="276" aria-label="四站、轨道方向、矿车与已选路线"></canvas><small>北 ↑　青线：轨道方向　金线：自动路线　白点：矿车</small>';
   parent.append(sheet);const canvas=sheet.querySelector("canvas")!,c=canvas.getContext("2d")!;
   let elapsed=1;
   function draw(state:State,pos:RailVec,axis:RailVec,dt:number){
     if(sheet.hidden)return;
     elapsed+=dt;if(elapsed<.068)return;elapsed=0;
     const seen=new Set<string>();
-    const selected=(state.plan.length?state.plan:[state.id]).flatMap(id=>{
+    const selected=state.plan.flatMap(id=>{
       if(seen.has(id))return [];seen.add(id);return [{runId:id,fromM:0,toM:n.paths[id].lengthM}];
     });
     const frame=projectRailAtlas(atlas,view,{id:n.id,revision,scope:"preview",
