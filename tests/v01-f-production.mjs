@@ -9,7 +9,7 @@ import { chromium } from "playwright";
 const [id, lane, run] = process.argv.slice(2);
 assert(
   /^[a-z0-9][a-z0-9_-]{1,48}$/.test(id) &&
-    ["edge", "rooms", "map", "field", "profile", "broken", "ravine"].includes(lane) &&
+    ["edge", "rooms", "map", "field", "profile", "broken", "ravine", "footing", "footcontrol"].includes(lane) &&
     /^[a-z0-9_-]{1,36}$/.test(run),
 );
 const root = path.resolve(".studio-build/f/production", id),
@@ -180,7 +180,9 @@ async function runAt(key, position, fn, opts = {}) {
       origins: [
         {
           origin: native,
-          localStorage: [{ name: slot, value: JSON.stringify(source) }],
+          localStorage: [{ name: slot, value: JSON.stringify(source) },
+            ...(opts.mineGoal ? [{name:"windstars.wayfinding.1",
+              value: JSON.stringify({target:"windstars.base.network.fern-mouth",signs:true})}]:[])],
         },
       ],
     },
@@ -207,6 +209,13 @@ async function runAt(key, position, fn, opts = {}) {
   await ctx.route("**/*", async (route) => {
     const u = new URL(route.request().url()),
       n = u.pathname.slice(1);
+    // Frozen B25's settings sheet calls the wrapper, not a Web asset. This
+    // fixture is pinned to the old control SHA and never served in new builds.
+    if (lane==="footcontrol" && u.href===native+"/__windstars_installed_build.json" &&
+      route.request().method()==="GET") {
+      log.simulatedOldMetadataReads=(log.simulatedOldMetadataReads??0)+1;
+      return route.fulfill({json:{versionName:"0.4.0",versionCode:25},headers:{"Cache-Control":"no-store"}});
+    }
     if (u.origin !== native || !contents.has(n) || u.search || u.hash) {
       log.errors.push("outside payload: " + n.slice(0, 144));
       return route.abort();
@@ -730,8 +739,19 @@ async function ravine() {
   const { walkRavine } = await import("./v01-ravine-touch.mjs");
   await walkRavine({runAt, root, proof, save, unchanged, district, frames, sha});
 }
+async function footing() {
+  const { oldRavineSaves } = await import("./v01-ravine-touch.mjs");
+  await oldRavineSaves({runAt, unchanged, district});
+}
+async function footcontrol() {
+  // Only the exact pre-repair Web release can provide the old reproduction.
+  assert.equal(summary.web.sha256, "ad6dddd474e6c7fcc9b96c6bbfa19121eceb178d22dc265bb9a702d8ceab71e4");
+  report.scope = "Pre-repair control (not an approval); same synthetic inputs, not fixed camera altitude.";
+  const { oldRavineSaves } = await import("./v01-ravine-touch.mjs");
+  await oldRavineSaves({runAt, unchanged, district, control:true});
+}
 try {
-  await { edge, rooms, broken, map, field, profile, ravine }[lane]();
+  await { edge, rooms, broken, map, field, profile, ravine, footing, footcontrol }[lane]();
   report.status = "PASS scoped WebGL only";
 } catch (e) {
   report.failed = String(e).slice(0, 320);

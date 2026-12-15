@@ -136,7 +136,21 @@ export async function walkRavine({
               q = sub[i],
               d = dist(p, q);
             if (d < (i === last ? 0.22 : 0.83)) {
-              if (i === last) break;
+              if (i === last) {
+                // Settle the stick before measuring: slow software-rendered
+                // frames may deliver a release two frames after the request.
+                await touch("touchMove", { x: sx, y: sy });
+                s = await observe(s.n + 6);
+                if (dist(s.p, q) < 0.22) break;
+                leg.corrections = (leg.corrections || 0) + 1;
+                assert(
+                  leg.corrections <= 4 && dist(s.p, q) < 1.1,
+                  JSON.stringify(leg),
+                );
+                best = Infinity;
+                stall = 0;
+                continue;
+              }
               i++;
               best = Infinity;
               stall = 0;
@@ -148,13 +162,22 @@ export async function walkRavine({
             } else stall++;
             if (stall > 33 || s.n - leg.from > 2600)
               throw Error(JSON.stringify({ tag: leg.name, i, q, p, d, stall }));
-            const k = (39.8 * Math.min(1, d / (i === last ? 1.65 : 1.25))) / d;
+            const k =
+              (39.8 *
+                Math.min(
+                  1,
+                  d / (i === last ? 2.85 : 1.25),
+                  dist(p, sub[last]) / 3.8,
+                )) /
+              d;
             // The camera remains at +pi/2 throughout.
             await touch("touchMove", {
               x: sx + k * (q[1] - p[1]),
               y: sy - k * (q[0] - p[0]),
             });
-            s = await observe(s.n + (d > 2.6 ? 3 : 1));
+            s = await observe(
+              s.n + (d > 2.6 && dist(p, sub[last]) > 4 ? 3 : 1),
+            );
             if ((s.n - leg.from) % 12 <= 1) {
               leg.progress = [i, ...s.p];
               save();
@@ -226,4 +249,117 @@ export async function walkRavine({
     },
   );
   assert.equal(entry.final.region, legacy);
+}
+// Old plaque selection reported on the surface. Keep the target in storage
+// while hiding the irrelevant subterranean warning only in this corridor.
+export async function oldRavineSaves({
+  runAt,
+  unchanged,
+  district,
+  control = false,
+}) {
+  const jade = "windstars.base.site.jade";
+  unchanged.unlocked.push(jade);
+  const origin = [107, 4.1, 34.973662306992555];
+  const samples = [
+    // Original B25 slab j=51 at its eastern downstream edge; after adding a
+    // physical handrail the original capsule would overlap the post.
+    [
+      "edge",
+      [195.14, 16.195, 8.020005692140769],
+      jade,
+      "L0",
+      2.06,
+      6.739674302523755,
+      16.07,
+    ],
+    // Original old-world dry shoulder, not an arbitrary elevated save.
+    [
+      "shoulder",
+      [245, 44.77401400289264 + 0.012, 44],
+      jade,
+      "L+1",
+      -1.06,
+      44,
+      20.7723512693519,
+    ],
+    [
+      "east",
+      [251, 56.769 + 0.012, 45],
+      district,
+      "L0",
+      -1.03,
+      45,
+      21.34922101666934,
+    ],
+  ];
+  for (const [key, old, region, layer, yaw, expectZ, expectY] of samples) {
+    if (control && key === "shoulder") continue; // Original >200% bank slope.
+    const local = region === jade ? origin : [0, 0, 0];
+    const seed = { region, layer, yaw, xyz: old.map((v, i) => v - local[i]) };
+    await runAt(
+      key,
+      seed,
+      async ({ log, persist, page, snap }) => {
+        const restored = await persist();
+        log.restored = restored;
+        const [x, y, z] = restored.xyz.map((v, i) => v + local[i]);
+        const guide = await page.evaluate(() => ({
+          hidden: document.getElementById("way-hud").hidden,
+          target: JSON.parse(localStorage.getItem("windstars.wayfinding.1"))
+            .target,
+        }));
+        log.fixture = [x, y, z];
+        log.guide = guide;
+        await snap("cold");
+        if (control) {
+          log.expectedReproduction =
+            "A selected cave target showing an irrelevant HUD warning on the surface, before repair";
+          log.preexistingDelta = [x - old[0], y - old[1], z - old[2]];
+          assert(guide.target === "windstars.base.network.fern-mouth");
+          assert.equal(restored.region, region);
+          assert.equal(restored.layer, layer);
+          assert(!guide.hidden);
+          return;
+        }
+        assert.equal(restored.region, region);
+        assert.equal(restored.layer, "L0");
+        assert(
+          Math.abs(x - old[0]) < 0.05 &&
+            Math.abs(z - expectZ) < 0.05 &&
+            Math.abs(y - expectY) < 0.16,
+          JSON.stringify({ x, y, z, expectZ, expectY }),
+        );
+        assert(
+          guide.hidden && guide.target === "windstars.base.network.fern-mouth",
+        );
+        if (key !== "edge") return;
+        // Check both cartographic views use the same timber colour as the mesh
+        // route; copy to a separate canvas so live raster state cannot be changed.
+        const trace = async (selector) =>
+          page.evaluate((sel) => {
+            const el = document.getElementById(sel),
+              tmp = document.createElement("canvas");
+            tmp.width = el.width;
+            tmp.height = el.height;
+            const c = tmp.getContext("2d");
+            c.drawImage(el, 0, 0);
+            const a = c.getImageData(0, 0, tmp.width, tmp.height).data;
+            let n = 0;
+            for (let j = 0; j < a.length; j += 4)
+              if (a[j] === 187 && a[j + 1] === 102 && a[j + 2] === 55) n++;
+            return n;
+          }, selector);
+        log.radarTimber = await trace("radar");
+        await page.tap("#map");
+        await page.locator("#atlas").waitFor({ state: "visible" });
+        await page.tap("#chartAll");
+        log.atlasTimber = await trace("atlas");
+        await snap("atlas");
+        await page.tap("#close");
+        assert(log.radarTimber > 200 && log.atlasTimber > 300);
+      },
+      { mineGoal: true },
+    );
+  }
 }

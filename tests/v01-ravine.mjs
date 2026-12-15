@@ -233,9 +233,7 @@ try {
   phys.warp(p);
   let count = 0,
     jumps = 0,
-    wall = 0,
-    drift = 0,
-    maxStep = 0;
+    wall = 0;
   for (const outbound of [true, false]) {
     let dist = 0,
       error = 0,
@@ -279,6 +277,22 @@ try {
     });
   }
   phys.world.free();
+  if (process.argv[3] === "--contacts") {
+    const { checkContacts } = await import("./v01-ravine-contact.mjs");
+    out.contacts = await checkContacts({
+      d,
+      wood,
+      r,
+      h,
+      b,
+      reserved,
+      hillsideClusters,
+      server,
+      edges,
+      Physics,
+      step,
+    });
+  }
   console.log(JSON.stringify(out, null, 2));
 } finally {
   await server.close();
