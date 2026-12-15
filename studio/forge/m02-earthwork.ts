@@ -10,10 +10,11 @@ type PlatformSpec = { id: string; sM: number; platform: {
 export type GroundProbe = (x:number,z:number)=>number;
 export type TerrainGuard = (x:number,z:number)=>boolean;
 export type Waypoint = readonly [number,number];
-export type FootpathSpec = { stopId:string; nose:'west'|'east'; waypoints:readonly Waypoint[];
+export type FootpathSpec = { stopId:string; nose:'west'|'east'; waypoints:readonly Waypoint[]; leadM?:number;
   /** Stable published old-region anchor, not a teleport or entrance radius. */
   anchorId:string; };
 const stationStrip='PLATFORM';
+const projectArea=(p:WorldPoint,q:WorldPoint,r:WorldPoint)=>(q[0]-p[0])*(r[2]-p[2])-(q[2]-p[2])*(r[0]-p[0]);
 const bevelM=.28, lowerM=.024, maxWestBenchCutM=.16;
 const float=(n:number)=>Number(n.toFixed(4));
 const offset=(p:WorldPoint,t:WorldPoint,u:number,v:number,y=p[1]):WorldPoint=>{
@@ -49,7 +50,7 @@ export function buildM02Earthwork(lane:RailSurveyLane, stops:readonly PlatformSp
   check(Number.isFinite(lane.lengthM)&&lane.lengthM>=8,'incomplete lane');
   check(stops.length===paths.length&&stops.length===2&&new Set(stops.map(s=>s.id)).size===stops.length,'expected distinct paired stops and approach specifications');
   const strips:Strip[]=[], benches:Bench[]=[];
-  const stats={gridStepM:.20,supportCheckCount:0,slopeCheckCount:0,benchProbeCount:0,maxBenchCutM:0,
+  const stats={gridStepM:.20,supportCheckCount:0,slopeCheckCount:0,benchProbeCount:0,maxBenchCutM:0,stripTriangles:0,
     minFormationGapM:Infinity,maxFormationGapM:0,maxApproachGrade:0,maxSupportRiseM:0};
   const planned=stops.map(c=>{
     const q=lane.at(c.sM),{position:p,tangent:t}=q,{side,centerOffsetM,widthM,lengthM,datumOffsetM}=c.platform;
@@ -111,8 +112,8 @@ export function buildM02Earthwork(lane:RailSurveyLane, stops:readonly PlatformSp
   for(const site of planned){
     const {stop,center,tangent,halfLengthM,halfWidthM}=site;
     const detail=paths.find(a=>a.stopId===stop.id);
-    check(detail&&detail!.waypoints.length>=2,'missing local access '+stop.id);
-    const {nose,waypoints,anchorId}=detail!, sign=nose==='west'?-1:1;
+    check(detail&&detail!.waypoints.length===2,'missing apron control and dry landing '+stop.id);
+    const {nose,waypoints,anchorId,leadM=1.15}=detail!, sign=nose==='west'?-1:1;
     const deck:Row[]=[], n=Math.ceil(2*halfLengthM/stats.gridStepM);
     for(let i=0;i<=n;i++){
       const u=halfLengthM*(2*i/n-1);
@@ -121,44 +122,62 @@ export function buildM02Earthwork(lane:RailSurveyLane, stops:readonly PlatformSp
     strips.push({id:stop.id+'.deck',stopId:stop.id,kind:'platform',rows:deck});
     const join=offset(center,tangent,sign*halfLengthM,0);
     const direction:WorldPoint=[tangent[0]*sign,0,tangent[2]*sign];
-    const knots=[join, offset(join,direction,.45,0),...waypoints.map(([x,z])=>[x,0,z] as WorldPoint)];
-    const radius:number[]=[0];
-    for(let i=1;i<knots.length;i++)radius.push(radius[i-1]+Math.hypot(knots[i][0]-knots[i-1][0],knots[i][2]-knots[i-1][2]));
-    const last=knots.length-1, endY=base(knots[last][0],knots[last][2])+.03;
-    const grade=(endY-join[1])/radius[last];stats.slopeCheckCount++;
-    check(Math.abs(grade)<=policy.maxWalkGrade,'approach grade to real dry ground '+stop.id);
+    check(Number.isFinite(leadM)&&leadM>=.30&&leadM<=2.0,'invalid approach tangent lead '+stop.id);
+    const knots=[join, offset(join,direction,leadM,0),...waypoints.map(([x,z])=>[x,0,z] as WorldPoint)];
+    const last=knots.length-1, endY=base(knots[last][0],knots[last][2])+.024;
+    // Cubic, rather than separate straight quads, to preserve cross-section
+    // ordering around the two inside turns. Exact tangent at the deck interface.
+    const curve=(t:number)=>{
+      const u=1-t,a=knots[0],b=knots[1],c=knots[2],d=knots[3];
+      const coord=(i:0|2)=>u*u*u*a[i]+3*u*u*t*b[i]+3*u*t*t*c[i]+t*t*t*d[i];
+      const deriv=(i:0|2)=>3*(u*u*(b[i]-a[i])+2*u*t*(c[i]-b[i])+t*t*(d[i]-c[i]));
+      return {p:[coord(0),0,coord(2)] as WorldPoint,t:[deriv(0),0,deriv(2)] as WorldPoint};
+    };
+    const arc:number[]=[0];
+    let p=curve(0).p;
+    for(let i=1;i<=128;i++){
+      const q=curve(i/128).p;
+      arc[i]=arc[i-1]+Math.hypot(q[0]-p[0],q[2]-p[2]); p=q;
+    }
+    const length=arc[128], grade=(endY-join[1])/length;stats.slopeCheckCount++;
+    check(length>=2&&Math.abs(grade)<=policy.maxWalkGrade,'approach grade to real dry ground '+stop.id);
     stats.maxApproachGrade=Math.max(stats.maxApproachGrade,Math.abs(grade));
-    const stripsAccess:Row[]=[];
+    const stripsAccess:Row[]=[], nAccess=Math.ceil(length/stats.gridStepM);
     let maxLocalWalkGrade=0, maxLocalCrossSlope=0;
-    for(let i=1;i<=last;i++){
-      const a=knots[i-1],b=knots[i],len=radius[i]-radius[i-1], n=Math.ceil(len/stats.gridStepM);
-      for(let j=+(i!==1);j<=n;j++){
-        const f=j/n,s=radius[i-1]+f*len,p:WorldPoint=[a[0]+f*(b[0]-a[0]),join[1]+s*grade,a[2]+f*(b[2]-a[2])];
-        // Match the platform face exactly. At the last row a 3-cm raised cap
-        // bridges the tessellation tolerance; the original terrain continues.
-        const section=i===1?direction:[b[0]-a[0],0,b[2]-a[2]] as WorldPoint;
-        const width=halfWidthM*(1-.24*smooth((s-radius[last]+1.1)/1.1));
-        const seatFoot=(v:number):WorldPoint=>{
-          const q=offset(p,section,0,v),h=ground(q[0],q[2]);
-          const weathered=q[1]+Math.max(0,h+.009-q[1])*smooth(s/.52);
-          const feather=smooth((s-radius[last]+.60)/.60);
-          return [q[0],weathered*(1-feather)+(h+.024)*feather,q[2]];
-        };
-        const L=seatFoot(-width),R=seatFoot(width),before=stripsAccess.at(-1);
-        maxLocalCrossSlope=Math.max(maxLocalCrossSlope,Math.abs(R[1]-L[1])/(2*width));
-        if(before)for(const [a,b] of [[before.left,L],[before.right,R]] as const){
-          const len=Math.hypot(b[0]-a[0],b[2]-a[2]);
-          if(len>1e-6)maxLocalWalkGrade=Math.max(maxLocalWalkGrade,Math.abs(b[1]-a[1])/len);
-        }
-        stripsAccess.push(row(L,R,'approach '+stop.id));
+    for(let i=0;i<=nAccess;i++){
+      const distance=length*i/nAccess;
+      let j=1;while(j<128&&arc[j]<distance)j++;
+      const t=(j-1+(distance-arc[j-1])/(arc[j]-arc[j-1]))/128;
+      const {p,t:section}=curve(t), position:WorldPoint=[p[0],join[1]+distance*grade,p[2]];
+      const width=halfWidthM*(1-.24*smooth((distance-length+1.1)/1.1));
+      const seatFoot=(v:number):WorldPoint=>{
+        const q=offset(position,section,0,v),h=ground(q[0],q[2]);
+        const weathered=q[1]+Math.max(0,h+.009-q[1])*smooth(distance/.60);
+        const feather=smooth((distance-length+.95)/.95);
+        return [q[0],weathered*(1-feather)+(h+.024)*feather,q[2]];
+      };
+      // Approaches at a platform's western nose travel reversed. Flip the
+      // cross-frame as well, keeping the same positive-up triangle winding.
+      const L=seatFoot(-width),R=seatFoot(width),before=stripsAccess.at(-1);
+      maxLocalCrossSlope=Math.max(maxLocalCrossSlope,Math.abs(R[1]-L[1])/(2*width));
+      if(before)for(const [a,b] of [[before.left,L],[before.right,R]] as const){
+        const len=Math.hypot(b[0]-a[0],b[2]-a[2]);
+        if(len>1e-6)maxLocalWalkGrade=Math.max(maxLocalWalkGrade,Math.abs(b[1]-a[1])/len);
       }
+      stripsAccess.push(row(L,R,'approach '+stop.id));
     }
     check(Math.max(maxLocalWalkGrade,maxLocalCrossSlope)<=policy.maxWalkGrade,
       'actual approach grade or crossfall exceeds budget '+stop.id+' ('+maxLocalWalkGrade.toFixed(3)+', '+maxLocalCrossSlope.toFixed(3)+')');
     stats.maxApproachGrade=Math.max(stats.maxApproachGrade,maxLocalWalkGrade);
     strips.push({id:stop.id+'.apron',stopId:stop.id,kind:'approach',rows:stripsAccess});
-    approaches.push({stopId:stop.id,anchorId,laneDistanceM:float(stop.sM),lengthM:float(radius[last]),grade:float(grade),maxEdgeGrade:float(maxLocalWalkGrade),maxCrossSlope:float(maxLocalCrossSlope),
+    approaches.push({stopId:stop.id,anchorId,laneDistanceM:float(stop.sM),lengthM:float(length),grade:float(grade),maxEdgeGrade:float(maxLocalWalkGrade),maxCrossSlope:float(maxLocalCrossSlope),
       platformNose:writePoint(join),landAt:writePoint([knots[last][0],endY,knots[last][2]])});
+  }
+  for(const strip of strips)for(let i=1;i<strip.rows.length;i++){
+    const a=strip.rows[i-1],b=strip.rows[i];
+    check(projectArea(a.left,a.right,b.left)<-.008&&projectArea(b.left,a.right,b.right)<-.008,
+      'folded strip cross-section '+strip.id+' at row '+i);
+    stats.stripTriangles+=2;
   }
   return {strips,benches,approaches,measurements:stats};
 }
