@@ -427,9 +427,10 @@ export async function habitatViews({runAt, unchanged, district, frames, subset, 
     ["opposite", [144, 15.660021708771552, -8], jade, 2.2363237705203995, 0],
     ["upward", [161.29, 9.671, 10.428371151722928], jade, 1.78, -180],
     ["crest", [251, 56.16825269398553, 45], district, -1.03, 0],
+    ["grassclose", [163.03700600169793, 21.89069443396159, -22.288740822568005], jade, 1.929203673205104, 37],
   ];
   for (const [key, xyz, region, yaw, dy] of tests) {
-    if (subset?.length && !subset.includes(key)) continue;
+    if (subset?.length ? !subset.includes(key) : key==="grassclose") continue;
     const offset = region === jade ? origin : [0,0,0];
     await runAt(key, { region, layer: "L0", xyz: xyz.map((v,i)=>v-offset[i]), yaw },
       async ({page, log, persist, touch, snap, measure}) => {

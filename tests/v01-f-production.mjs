@@ -756,7 +756,7 @@ async function footcontrol() {
 async function habitat() {
   const {habitatViews}=await import("./v01-ravine-touch.mjs");
   const subset = (process.env.WS_RAVINE_VIEW ?? "").split(",").filter(Boolean);
-  assert(subset.every(q=>["opposite", "upward", "crest"].includes(q)));
+  assert(subset.every(q=>["opposite", "upward", "crest", "grassclose"].includes(q)));
   report.scope="Habitat only, same station and touch input. No full village or Android test.";
   report.views=subset.length ? subset : ["opposite", "upward", "crest"];
   await habitatViews({runAt, unchanged, district, frames, subset, rock: lane==="crag"});
