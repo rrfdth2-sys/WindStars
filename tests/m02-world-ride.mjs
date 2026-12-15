@@ -13,10 +13,11 @@ const web=resolve(paths),out=resolve(reportPath),geo=resolve(districtFile),origi
 const hash=b=>createHash("sha256").update(b).digest("hex");
 const stage=process.env.WS_M02_TEMPLATE??"", negative=process.env.WS_M02_TEMPLATE_OBSTRUCTION==="1";
 assert(["","hillside","shore-span"].includes(stage)&&(!negative||stage));
+const jade=process.env.WS_M02_JADE==="1";
 const template=stage?JSON.parse(read("studio/examples/m02/"+stage+".ride.json")):undefined;
-const earth=template??JSON.parse(read("studio/examples/m02/creekwind-south.earthwork.json"));
-const route=template??JSON.parse(read("studio/examples/m02/creekwind-south.route.json"));
-const baseRegion=stage?"windstars.base.network.creekwind":"windstars.base.site.meadow";
+const earth=jade?JSON.parse(read("studio/examples/m02/jade-south.earthwork.json")):template??JSON.parse(read("studio/examples/m02/creekwind-south.earthwork.json"));
+const route=jade?JSON.parse(read("studio/examples/m02/jade-south.route.json")):template??JSON.parse(read("studio/examples/m02/creekwind-south.route.json"));
+const baseRegion=jade?"windstars.base.network.jade-valley":stage?"windstars.base.network.creekwind":"windstars.base.site.meadow";
 const snapshot=JSON.parse(read(geo));
 mkdirSync(out,{recursive:true,mode:0o700});
 const files=readdirSync(web,{recursive:true}).sort().flatMap(name=>{const p=join(web,name);return statSync(p).isFile()?[{name,sha256:hash(read(p)),bytes:statSync(p).size}]:[]});
@@ -28,6 +29,7 @@ if(template){report.source.route=hash(read("studio/examples/m02/"+stage+".ride.j
   report.source.earthwork=hash(read("studio/examples/m02/terrain-reuse-results.json"));
   report.source.exactBuilderCase=stage;
 }
+if(jade){report.source.route=hash(read("studio/examples/m02/jade-south.route.json"));report.source.earthwork=hash(read("studio/examples/m02/jade-south.earthwork.json"));}
 const flush=()=>{write(join(out,"receipt.json"),JSON.stringify(report,null,2)+"\n",{mode:0o600});};
 const log=(name,q)=>{report.events.push({name,...q});flush();console.log(name,q);};
 flush();
@@ -42,12 +44,12 @@ let fixture;
 try{
  const {ground}=await vite.ssrLoadModule("/src/land.ts");
  const {migrate}=await vite.ssrLoadModule("/src/core/save.ts");
- const west=template?template.accessWitness[0].start:earth.dryGroundLinks[0].endXYZ;
+ const west=jade?earth.dryGroundLinks[0].to.slice(0,3):template?template.accessWitness[0].start:earth.dryGroundLinks[0].endXYZ;
  fixture=migrate({open:[0,1],found:[5,20]});
  fixture.clock.hour=10.35;fixture.clock.flow=false;
  Object.assign(fixture.prefs,{quality:0,adaptive:false,volume:0,blur:false,shake:false});
- fixture.position={region:baseRegion,layer:"L0",xyz:stage?[...west]:[west[0],west[1]-ground(0,115),west[2]-115],yaw:0};
- report.stage=stage||"open-world-first-line";report.negative=negative;
+ fixture.position={region:baseRegion,layer:"L0",xyz:stage||jade?[...west]:[west[0],west[1]-ground(0,115),west[2]-115],yaw:0};
+ report.stage=jade?"jade-south-isolated":stage||"open-world-first-line";report.negative=negative;
  if(template)report.template={portLinks:template.map.links.length,access:template.accessWitness.map(a=>[a.stopId,a.kind]),protected:template.protectedOld};
 }catch(e){report.error=String(e.stack??e);flush();throw e;}
 finally{delete globalThis.location;delete globalThis.sessionStorage;await vite.close();}
@@ -68,14 +70,14 @@ await ctx.route(origin+"/**",async r=>{
 await ctx.route(/^https?:\/\/(?!appassets\.androidplatform\.net)/,r=>r.abort());
 page.on("pageerror",e=>report.faults.push(String(e)));
 page.on("console",msg=>{if(msg.type()==="error"&&!msg.text().includes("Failed to load resource"))report.faults.push(msg.text());});
-const saveKey="windstars.save.2",hold=ms=>new Promise(r=>setTimeout(r,ms));
+const saveKey="windstars.save.2",candidateKey=jade?"windstars.m02-jade."+saveKey:saveKey,hold=ms=>new Promise(r=>setTimeout(r,ms));
 const state=()=>page.locator("#world").evaluate(c=>{
  const d=c.dataset, ary=k=>d[k]?.split(",").map(Number)??[];
  return {x:ary("m02Cart")[0],s:+d.m02RailS,v:+d.m02Speed,p:ary("m02Player"),cart:ary("m02Cart"),
   phase:d.m02RidePhase,board:d.m02CanBoard==="true",station:d.m02Station,ground:d.m02Feet==="true",
   collider:d.m02AvatarCollider==="true",target:d.m02Target??null,queries:+d.m02Queries,revision:+d.m02RideRevision,
   actualFixedMotion:ary("m02RailMotion"),seam:ary("m02SeamWitness"),blocker:d.m02Blocker??null,
-  protectedWater:d.m02ProtectedWater??null,buildWaterBridge:d.m02WaterBridge??null,label:document.querySelector("#m02-rail-controls output")?.textContent};
+  protectedWater:d.m02ProtectedWater??null,buildWaterBridge:d.m02WaterBridge??null,line:d.m02JadeLine??null,oldColliders:+(d.m02JadeOldColliders??0),label:document.querySelector("#m02-rail-controls output")?.textContent};
 });
 const where=q=>q.p.length?q.p:[0,0,0],pos=a=>[a[0],a[2]],dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
 const by=k=>page.locator('#m02-rail-controls [data-m02="'+k+'"]');
@@ -111,7 +113,7 @@ async function waitState(pred,timeout,label,observations=[]){
 const center=r=>[(r.left[0]+r.right[0])/2,(r.left[2]+r.right[2])/2];
 const [vWest,vEast]=route.construction.stops;
 const west={stopId:vWest.id,...earth.approaches.find(a=>a.stopId===vWest.id)},east={stopId:vEast.id,...earth.approaches.find(a=>a.stopId===vEast.id)};
-const firstFoot=template?template.accessWitness[0].start:earth.dryGroundLinks[0].endXYZ;
+const firstFoot=jade?earth.dryGroundLinks[0].to:template?template.accessWitness[0].start:earth.dryGroundLinks[0].endXYZ;
 const fromNose=(id)=>{
  const s=template?.stairways.find(a=>a.stopId===id);
  if(template)return s?s.path.map(pos):[];
@@ -130,16 +132,62 @@ async function boot(){
  assert.equal(observed[0],"1",String(observed[1]));
 }
 try{
- await page.addInitScript(({saveKey,fixture})=>{
+ await page.addInitScript(({saveKey,candidateKey,fixture,jade})=>{
    if(location.origin!=="https://appassets.androidplatform.net")return;
-   if(!sessionStorage.getItem(saveKey))sessionStorage.setItem(saveKey,JSON.stringify(fixture));
+   if(!sessionStorage.getItem(candidateKey))sessionStorage.setItem(candidateKey,JSON.stringify(fixture));
+   if(jade&&!sessionStorage.getItem(saveKey))sessionStorage.setItem(saveKey,JSON.stringify({...fixture,visits:["windstars.test.frozen-preview"]}));
    if(!localStorage.getItem(saveKey))localStorage.setItem(saveKey,JSON.stringify({...fixture,visits:["windstars.test.unmodified"]}));
- },{saveKey,fixture});
+ },{saveKey,candidateKey,fixture,jade});
  await boot();
  const initial=await state();
  log("ordinary old-region save boot",initial);
  assert.equal(initial.phase,"walk");assert(initial.collider);assert(!initial.board);
  assert(dist(pos(where(initial)),pos(firstFoot))<.18);
+ if(jade){
+   assert.equal(initial.line,"m02.jade-south.level");assert(initial.oldColliders>0);assert(/^[a-f0-9]{64}$/.test(initial.protectedWater));
+   const checkRoad=async(p,reverse=false)=>{
+    const a=earth.approaches.find(x=>x.stopId===p.id),l=earth.dryGroundLinks.find(x=>x.stopId===p.id);
+    const vec=[pos(l.to),pos(a.landAt),...fromNose(p.id).reverse(),pos(a.platformNose),pos(p.platform.center)];
+    if(reverse)vec.reverse();
+    for(const g of vec){
+      const q=await walk(g,.37);
+      assert(q.ground&&q.collider&&q.line===initial.line&&q.protectedWater===initial.protectedWater);
+      log("native route endpoint walk",{id:p.id,reverse,p:q.p});
+    }
+   };
+   const board=async()=>{await waitState(q=>q.board,8500,"supported physical boarding");await by("board").tap();await waitState(q=>q.phase==="ride",9000,"seated");};
+   const exit=async()=>{await by("exit").tap();return waitState(q=>q.phase==="walk"&&q.ground&&q.collider,13000,"normal native walking");};
+   await checkRoad(vWest);await board();
+   await by("auto").tap();
+   const go=[];
+   const there=await waitState(isAt(vEast.id),110000,"Jade east goal actual motion",go);
+   assert(Math.abs(there.s-27.9)<.04&&there.actualFixedMotion[1]<=.052&&go.some(q=>q.v>.5));
+   log("Jade east berth",there);await capture("jade-east-arrival");
+   await page.locator("#map").tap();await page.locator("#chartIndex").tap();
+   const m=page.locator("canvas[data-m02-rail]");
+   await m.waitFor({state:"visible",timeout:14000});
+   assert.equal(await m.getAttribute("data-m02-rail"),"2/1/1");
+   await capture("jade-independent-atlas");await page.locator("#close").tap();
+   await exit();await checkRoad(vEast,true);await checkRoad(vEast);await board();
+   await by("auto").tap();
+   const back=[];
+   const home=await waitState(isAt(vWest.id),155000,"Jade bounded reverse",back);
+   assert(Math.abs(home.s-3.6)<.04&&back.some(q=>q.v<-.35)&&back.every(q=>q.v>=-1.251));
+   log("Jade west berth",home);await exit();await checkRoad(vWest,true);await capture("jade-original-road-return");
+   const stores=await page.evaluate(({saveKey,candidateKey})=>({
+      official:localStorage.getItem(saveKey),previous:sessionStorage.getItem(saveKey),
+      reserved:JSON.parse(sessionStorage.getItem(candidateKey)),
+   }),{saveKey,candidateKey});
+   assert.equal(stores.official,JSON.stringify({...fixture,visits:["windstars.test.unmodified"]}));
+   assert.equal(stores.previous,JSON.stringify({...fixture,visits:["windstars.test.frozen-preview"]}));
+   assert.equal(stores.reserved.position.region,baseRegion);assert.equal(stores.reserved.position.layer,"L0");
+   await boot();const an=await state();assert(an.ground&&an.collider&&an.line===initial.line);
+   assert(Math.abs(an.s-3.6)<.002);
+   assert.deepEqual(report.faults,[]);
+   report.result="PASS Jade South in native Web with old road both ends";report.saveIsolation="PASS existing Jade L0 and untouched previous/ordinary save bytes";
+   report.forwardSamples=go.length;report.reverseSamples=back.length;report.walkTouchSamples=walkHistory.length;flush();
+ }else{
+
  if(template){
   assert.equal(initial.protectedWater,template.protectedOld.totalSamples+"/"+template.protectedOld.wetSamples);
   assert.equal(initial.buildWaterBridge,stage==="shore-span"?"1":"0");
@@ -245,6 +293,7 @@ try{
  report.walkTouchSamples=walkHistory.length;report.forwardSamples=observations.length;report.reverseSamples=reverse.length;
  report.saveIsolation="PASS canonical v2 session with same old-world region, official data bytes untouched; no carriage pose persisted";
  assert.deepEqual(report.faults,[]);report.result=template?"PASS actual scoped L2 M02 engineering sample drive":"PASS actual scoped isolated L2 M02 World touch";flush();
+ }
  }
 }catch(e){report.error=String(e.stack??e);report.walkTail=walkHistory.slice(-8);flush();try{await capture("HOLD");}catch{}throw e;}
 finally{await browser.close();}

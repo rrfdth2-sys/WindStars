@@ -35,11 +35,16 @@ try{
  const result=inventory(outDir);
  assert.deepEqual(result.filter(retained),pinned.filter(retained),"an authored asset was changed by rail build");
  const mode=process.env.WS_M02_TEMPLATE??"";
- const route=mode?mode+".ride.json":"creekwind-south.route.json";
- const works=mode?"terrain-reuse-results.json":"creekwind-south.earthwork.json";
+ const jade=process.env.WS_M02_JADE==="1";
+ const route=jade?"jade-south.route.json":mode?mode+".ride.json":"creekwind-south.route.json";
+ const works=jade?"jade-south.earthwork.json":mode?"terrain-reuse-results.json":"creekwind-south.earthwork.json";
+ if(jade){
+   assert.equal(sha(read("studio/examples/m02/"+route)),"237d6e3c65f05d909bd05c1368dfd6e29682e9cdbc2180e6f21c576946f86f9a");
+   assert.equal(sha(read("studio/examples/m02/"+works)),"43150d9fe463c9d71f8a05d5b0ef62fc655a1ddd002aa56d54c7ecd50b81b4d3");
+ }
  const receipt={scope:"ISOLATED WEB ONLY",source:{world:expectedField,earlierWeb:expectedWeb,
    route:sha(read("studio/examples/m02/"+route)),surveyedWorks:sha(read("studio/examples/m02/"+works)),
-   ...(mode?{template:mode,obstruction:process.env.WS_M02_TEMPLATE_OBSTRUCTION==="1"}:{})},
+   ...(jade?{jade:true}:mode?{template:mode,obstruction:process.env.WS_M02_TEMPLATE_OBSTRUCTION==="1"}:{})},
    result:{files:result.length,bytes:result.reduce((s,f)=>s+f.bytes,0),sha256:sha(enc(result))},android:"NOT RUN",signing:"NOT RUN"};
  write(outDir+".receipt.json",JSON.stringify(receipt,null,2)+"\n",{mode:0o600});console.log(receipt);
 }finally{rmSync(pub,{force:true,recursive:true});}
