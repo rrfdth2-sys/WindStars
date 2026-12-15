@@ -7,16 +7,17 @@ import { Physics, step } from "../physics";
 import { MotionSample } from "../animation/motion";
 import { holdIntent,createHoldDriver } from "./rail-hold";
 import { createServiceWalkway,type Landing } from "./rail-walkway";
-import { railFrame,railSteels,mountRailCut,wheelCenterM,bogieOffsets,type FrameSample } from "./rail-volume";
+import { railFrame,mountRailCut,wheelCenterM,bogieOffsets,type FrameSample } from "./rail-volume";
 import { createRailView } from "./rail-camera";
 import { bindRailStick } from "./rail-stick";
 import { mountJunctionIndication } from "./rail-signal";
 import {createTerminalRailCart,table,terminalLine} from "./rail-terminal";
 import {mountRailTerminal} from "./rail-terminal-view";
-import {ridgeNetwork} from "./rail-network-recipe";
+import {ridgeNetwork,keepNetworkWalkSide} from "./rail-network-recipe";
 import {createRailNetworkCart,type Destination} from "./rail-network";
 import {mountNetworkDevices} from "./rail-network-view";
 import {makeNetworkMap} from "./rail-network-map";
+import {mountRailTrack} from "./rail-fixed-track";
 import { createRailCart, railCartPreset, type RailOrder } from "./rail-cart";
 import { compileRailLine, railLineReceipt, type RailBranch, type RailLine, type RailSpec, type RailVec } from "./rail-line";
 import type { Character } from "../character";
@@ -92,53 +93,8 @@ export async function prepare({scene,renderer,camera,hero}:Host, qa?: {version:s
     viewSolids.add(physics.box(wall.x,wall.y,wall.z,2.13,3.94,.81,Math.atan2(-hp.f.z,hp.f.x)));
   }
   const anchor=pose(line.routes.main.at(0)).p.y;
-  // Both paths use the same analytic edge placements and rail offsets.
-  const dimAfter=(frame:ReturnType<typeof pose>)=>dimensional?frame.u:up;
-  const painted=new Set<string>();
-  for(const route of [...Object.values(line.routes),...railExtras]){
-    for(const edge of route.edges){
-      if(painted.has(edge.id)||omitRail(edge.id))continue;painted.add(edge.id);
-      const segs=Math.ceil(edge.lengthM/(dimensional?.37:.49));
-      for(let j=0;j<segs;j++){
-        const a=pose(edge.at(j*edge.lengthM/segs)),b=pose(edge.at((j+1)*edge.lengthM/segs));
-        for(const side of [-1,1]){
-          const x=side*line.gaugeM/2;
-          if(dimensional)for(const profile of railSteels){
-            const normal=a.u.clone().add(b.u).normalize();
-            beam(profile.color,a.p.clone().addScaledVector(a.right,x).addScaledVector(a.u,profile.y),
-              b.p.clone().addScaledVector(b.right,x).addScaledVector(b.u,profile.y),profile.height,profile.width,normal);
-          }else beam(palette.steel,a.p.clone().addScaledVector(a.right,x).addScaledVector(up,.166),
-            b.p.clone().addScaledVector(b.right,x).addScaledVector(up,.166),.074,.068);
-        }
-        const u=dimensional?a.u.clone().add(b.u).normalize():up;
-        beam(palette.stone,a.p.clone().addScaledVector(dimAfter(a),-.16),b.p.clone().addScaledVector(dimAfter(b),-.16),.31,1.83,u);
-        if(dimensional)beam(0x4c5552,a.p.clone().addScaledVector(a.u,-.28),b.p.clone().addScaledVector(b.u,-.28),.18,2.10,u);
-      }
-      for(let s=.22;s<edge.lengthM;s+=.62){
-        const a=pose(edge.at(s));
-        const timber=dimensional&&Math.floor(s/.62)%2?0x7c6152:palette.timber;
-        queue(timber,[.24,.102,1.72],a.p.clone().addScaledVector(dimAfter(a),.055),a.q);
-        if(dimensional)for(const side of [-1,1]){
-          const plate=a.p.clone().addScaledVector(a.right,side*line.gaugeM/2).addScaledVector(a.u,.107);
-          queue(0x3e5155,[.17,.028,.22],plate.clone(),a.q);
-          for(const x of [-.054,.054])
-            queue(0x948b70,[.036,.026,.036],plate.clone().addScaledVector(a.f,x).addScaledVector(a.right,side*.078),a.q);
-        }
-      }
-      for(let s=1.3;s<edge.lengthM;s+=2.65){
-        const a=pose(edge.at(s)), base=anchor-.39, top=a.p.y-.15;
-        const h=top-base;
-        if(h>.13){
-          for(const side of [-1,1]) {
-            const point=a.p.clone().addScaledVector(a.right,side*.58);point.y=base+h/2;
-            queue(palette.dark,[.32,h,.31],point);
-            queue(palette.stone,[.49,.1,.49],point.clone().setY(base+.05));
-          }
-          queue(palette.timber,[.40,.14,1.62],a.p.clone().setY(top),a.q);
-        }
-      }
-    }
-  }
+  mountRailTrack(line,railExtras,omitRail,dimensional,networkMode?ridgeNetwork.merge:null,
+    (part)=>queue(part.color,part.size,part.position,part.rotation),root);
 
   const solid=new Map<number,string>();
   const dockByKey=new Map<string,{point:InstanceType<typeof V>;f:InstanceType<typeof V>;yaw:number;collider:R.Collider}>();
@@ -157,6 +113,7 @@ export async function prepare({scene,renderer,camera,hero}:Host, qa?: {version:s
     queue(palette.copper,[.40,.022,.74],ground.clone().addScaledVector(up,.012),q);
     const collider=physics.box(ground.x,ground.y-.09,ground.z,4.5,.18,1.16,yaw);
     dockByKey.set(station,{point:ground,f,yaw,collider});
+    if(networkMode)continue; // closure uses the real rail between both named stations
     const bumper=pose(r.at(station==="home"?0:r.lengthM));
     queue(palette.dark,[.22,.78,1.34],bumper.p.clone().addScaledVector(up,.41),bumper.q);
     queue(0xa84f35,[.25,.16,1.43],bumper.p.clone().addScaledVector(up,.75),bumper.q);
@@ -290,7 +247,7 @@ export async function prepare({scene,renderer,camera,hero}:Host, qa?: {version:s
   const walkway=simple?createServiceWalkway(line,root,world,(c,size,p)=>{
     box(root,c,[...size],p);
     if(freer)viewSolids.add(physics.box(p.x,p.y,p.z,...size));
-  },filters,freer,analog,omitRail,railExtras):null;
+  },filters,freer,analog,omitRail,railExtras,networkMode?(id,side,q)=>keepNetworkWalkSide(ridgeNetwork,id,side,q):undefined):null;
   if(analog){
     // Wider boarding apron at the starter track. Same visible surface and
     // collider, joined to the walk strip, not a virtual movement plane.
@@ -451,7 +408,7 @@ export async function prepare({scene,renderer,camera,hero}:Host, qa?: {version:s
     if(eventLog.length>128)eventLog.shift();
   }
   const labels:Record<string,string>=simple?
-    {...(analog?{}:{left:"◀左",right:"右▶"}),board:"上车",forward:"前进",backward:directed?"制动":"后退",exit:"下车",
+    {...(analog?{}:{left:"◀左",right:"右▶"}),board:"上车",forward:"前进",backward:terminalMode?"制动":"后退",exit:"下车",
       ...(networkMode?{}:terminalMode?{turntable:"转盘调头"}:{main:"主线",siding:"支线"})}:{left:"◀左",right:"右▶",board:"上车",power:"牵引",coast:"滑行",brake:"制动",
     reverse:"换向",switch:"道岔",exit:"下车",emergency:"急停"};
   const ui=document.createElement("section");ui.id="rail-game";
@@ -644,7 +601,7 @@ export async function prepare({scene,renderer,camera,hero}:Host, qa?: {version:s
       const switching=junctionSignal?.indicator.step(state.choice?state.branch:null,step);
       const deck=terminal?.mechanism(),autoDrive=network?.updateAuto(mounted);
       if(deck&&!deck.locked)intent.clear();
-      if(transfer||exitPending||switching||deck&&!deck.locked||directed&&intent.sign()===-1||autoDrive==="hold")vehicle.input("brake");
+      if(transfer||exitPending||switching||deck&&!deck.locked||terminalMode&&intent.sign()===-1||autoDrive==="hold")vehicle.input("brake");
       else driver.apply(mounted?(autoDrive==="drive"?1:intent.sign()):0,step);
     }
     if(network)network.step(step,mounted);else vehicle.step(step);
@@ -694,6 +651,9 @@ export async function prepare({scene,renderer,camera,hero}:Host, qa?: {version:s
       c.networkEdge=vehicle.at(alpha).edgeId;
       c.networkCar=p.p.toArray().map(x=>x.toFixed(6)).join(",");
       c.networkOnDevice=String(network!.onDeck());
+      c.networkDriveSignedMps=state.v.toFixed(5);
+      c.networkBackingLimit=net.backing?.min.toFixed(5)??"";
+      c.networkDriveStage=driver.view().label;
       world.updateSceneQueries();atlasDock?.draw(net,p.p.toArray(),p.f.toArray(),dt);
     }
     if(turntable&&terminalView){
@@ -831,7 +791,11 @@ export async function prepare({scene,renderer,camera,hero}:Host, qa?: {version:s
         (net.hub.alignedRole==="in"?" · 仅进场，可继续左右转":" · 出口已锁定，可驶离或继续左右转"):
       net.phase==="forkSwitch"?"机械切换中 · 已收动力":net.phase==="forkReady"?"岔口驿站 · 请选择低环或高环":net.phase==="liftReady"?"居中停稳 · 可以升降":
       net.arrived?net.stationNames[net.arrived]+" · 已到达":!seated?(canBoard?"靠近停稳的矿车 · 可上车":"摇杆移动 · 拖动画面转视角"):
-      net.target?"自动前往 "+net.stationNames[net.target]+" · 按驾驶键随时接管":"按住前进；按住制动停车")):null;
+      net.target?"自动前往 "+net.stationNames[net.target]+" · 按驾驶键随时接管":
+      driver.view().label==="REVERSAL_BRAKE"?"正在制动 · 停稳前不会换向":
+      driver.view().label==="DWELL"?"停稳 · 等待安全换向":
+      state.direction===-1&&net.backing&&state.s<=net.backing.min+.03?"已到安全倒车边界 · 可向前驶离":
+      "按住前进或后退 · 反向键先制动")):null;
     const terminalTips=turntable?(why?why:transfer?(transfer.onto?"上车中":"下车中"):!mounted?
       (canBoard?"靠近停稳的矿车 · 可上车":"摇杆移动 · 拖动画面转视角"):exitPending?"正在停车 · 停稳后下车":
       turntable.stage==="fault"?"转盘未对齐 · 已锁停":turntable.stage==="rotating"?"正在调头 · 车辆固定在转盘上":
@@ -855,7 +819,7 @@ export async function prepare({scene,renderer,camera,hero}:Host, qa?: {version:s
     ].filter(Boolean).join(" · "):"";
     output.textContent=(qa ? "试玩 "+qa.version+" · " : "")+((networkMode?"矿山环线":terminalMode?"折返线":"铜脉线")+(seated?" · 驾驶":" · 步道"))+"　"+Math.abs(state.v).toFixed(2)+" m/s\n"+
       (net?({outbound:"去程 · 出发站",return:"回程 · 归谷站",fanout:"双环 · 岔口驿站",
-       bypass:"低环 · 缓坡",toLift:"高环 · 升降台",ridge:"高环 · 观景高台"}[net.id]):terminalMode?(state.branch==="main"?"去程 · 转盘台":"回程 · 归谷站"):(simple&&!state.choice?"路线未选":(indication?.branch&&!state.occupied&&state.direction===1?
+       bypass:"低环 · 缓坡",toLift:"高环 · 升降台",ridge:"高环 · 观景高台",closure:"折返 · 出发站"}[net.id]):terminalMode?(state.branch==="main"?"去程 · 转盘台":"回程 · 归谷站"):(simple&&!state.choice?"路线未选":(indication?.branch&&!state.occupied&&state.direction===1?
          junctionSignal!.routes[indication.branch].arrow+" ":"")+(state.branch==="main"?"主线 · 翻坡":"支线 · 采掘站")))+
       " · "+(state.direction===1?"前进":"倒车")+(simple?" · "+state.s.toFixed(2)+" m":"")+(angleText?"\n"+angleText:"")+"\n"+tips;
     choiceUI.hidden=directed||!simple||!seated||!state.switchContext||!!transfer||exitPending;

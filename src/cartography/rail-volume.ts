@@ -39,9 +39,10 @@ export function mountRailCut(line:RailLine,view:T.Group,withCollision=false, ext
     const ridge=Math.sin(.19*x+.11*z)*Math.cos(.15*z-.08*x);
     return base+edge*(.70+1.45*ridge+1.05*Math.sin(z*.11)*Math.sin(x*.12));
   };
-  const pos:number[]=[],colors:number[]=[],idx:number[]=[],nx=Math.max(47, extras.length?Math.ceil((Math.max(...marks.map(x=>x[0]))+31)/2):47),nz=36, color=new T.Color();
+  const x0=extras.length?Math.min(-18,Math.floor(Math.min(...marks.map(a=>a[0]))-8)):-18;
+  const pos:number[]=[],colors:number[]=[],idx:number[]=[],nx=Math.max(47,extras.length?Math.ceil((Math.max(...marks.map(a=>a[0]))+13-x0)/2):47),nz=36,color=new T.Color();
   for(let ix=0;ix<=nx;ix++)for(let iz=0;iz<=nz;iz++){
-    const x=-18+ix*2,z=-22+iz*2,y=yardY(x,z);
+    const x=x0+ix*2,z=-22+iz*2,y=yardY(x,z);
     pos.push(x,y,z);
     const gravel=.5+.5*Math.sin(x*.81+z*.38)*Math.cos(z*.57-x*.46);
     color.set(0x414e53).lerp(new T.Color(0x626760),gravel*.47+Math.min(.25,Math.max(0,y-base)/12));

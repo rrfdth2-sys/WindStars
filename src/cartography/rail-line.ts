@@ -2,7 +2,7 @@
 // Positions and arc length are metres; grade is rise / horizontal run.
 export type RailVec = readonly [number, number, number];
 export type RailBranch = "main" | "siding";
-export type RailEdge = { id: string; bankDeg?: number; undulationM?:number; points: readonly [RailVec, RailVec, RailVec, RailVec] };
+export type RailEdge = { id: string; bankDeg?: number; undulationM?:number; bankWindow?:readonly [number,number]; undulationWindow?:readonly [number,number]; points: readonly [RailVec, RailVec, RailVec, RailVec] };
 export type RailSpec = {
   schema: "windstars.rail.gameplay.v1";
   id: string; gaugeM: number;
@@ -22,12 +22,18 @@ const dot = (a: RailVec,b: RailVec) => a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
 const sum = (a: RailVec,b: RailVec,f:number): RailVec => [
   a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f,a[2]+(b[2]-a[2])*f
 ];
-const mix=(a:RailVec,b:RailVec,c:RailVec,d:RailVec,t:number,hump=0) => {
+function wave(t:number,w:readonly [number,number]){
+  if(t<=w[0]||t>=w[1])return [0,0];
+  const u=(t-w[0])/(w[1]-w[0]);
+  return [Math.sin(Math.PI*u)**2,Math.PI*Math.sin(2*Math.PI*u)/(w[1]-w[0])];
+}
+const mix=(a:RailVec,b:RailVec,c:RailVec,d:RailVec,t:number,hump:number,window:readonly [number,number]) => {
   const p=sum(a,b,t),q=sum(b,c,t),r=sum(c,d,t);
   const u=sum(p,q,t),v=sum(q,r,t);
   const position=sum(u,v,t),tan=minus(v,u);
-  return {position:[position[0],position[1]+hump*Math.sin(Math.PI*t)**2,position[2]] as RailVec,
-    tangent:unit([tan[0],tan[1]+hump*Math.PI*Math.sin(2*Math.PI*t)/3,tan[2]])};
+  const [h,slope]=wave(t,window);
+  return {position:[position[0],position[1]+hump*h,position[2]] as RailVec,
+    tangent:unit([tan[0],tan[1]+hump*slope/3,tan[2]])};
 };
 const N=192;
 const radians=Math.PI/180;
@@ -45,7 +51,10 @@ function compileEdge(raw: RailEdge, maxGrade:number,minRadiusM:number,maxBankDeg
   const bankDeg=raw.bankDeg??0,undulation=raw.undulationM??0;
   check(validScalar(undulation,0,maxBankDeg>9.8?.48:0),"rail vertical profile out of bounds: "+raw.id);
   const edge=raw.points.map(p=>[...p] as RailVec) as [RailVec,RailVec,RailVec,RailVec];
-  const sample=(x:number)=>mix(...edge,x,undulation);
+  const bankWindow=raw.bankWindow??[0,1],undulationWindow=raw.undulationWindow??[0,1];
+  for(const w of [bankWindow,undulationWindow])check(w.length===2&&w.every(x=>validScalar(x,0,1))&&w[1]-w[0]>=.46,
+    "invalid smooth bank/lift window: "+raw.id);
+  const sample=(x:number)=>mix(...edge,x,undulation,undulationWindow);
   const lengths=new Float64Array(N+1);
   let last=sample(0), grade=0, radius=Infinity;
   for(let i=0;i<=N;i++){
@@ -70,7 +79,7 @@ function compileEdge(raw: RailEdge, maxGrade:number,minRadiusM:number,maxBankDeg
       while(hi-lo>1){const m=(lo+hi)>>1;if(pos<=lengths[m])hi=m;else lo=m;}
       const u=(lo+(pos-lengths[lo])/(lengths[hi]-lengths[lo]))/N;
       // Zero roll/roll-slope at ports makes opposite banks join without a jerk.
-      const bankRad=bankDeg*radians*Math.sin(Math.PI*pos/lengths[N])**2;
+      const bankRad=bankDeg*radians*wave(pos/lengths[N],bankWindow)[0];
       return {...sample(u),bankRad};
     },
   };

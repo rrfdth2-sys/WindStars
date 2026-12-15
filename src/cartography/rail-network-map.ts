@@ -10,13 +10,17 @@ const defs=[
   ["ridge",n.names.ridge,n.paths.ridge.at(n.stops.ridge).position],
   ["junction","岔口驿站",n.paths.fanout.at(n.stops.junction).position],
 ] as const;
-const revision="qa7-network-v1";
+const revision="qa9-network-v2";
 const atlas=compileRailAtlas({id:n.id,revision,scope:"preview",
   runs:Object.entries(n.paths).map(([id,lane])=>({id,lengthM:lane.lengthM,direction:1,at:s=>lane.at(s),
     spans:lane.edges.filter(e=>!n.hidden.has(e.id)).map(e=>({id:e.id,layer:"L0" as const,fromM:e.s0,toM:e.s1}))})),
   stops:defs.map(([id,title,position])=>({id,title,position,layer:"L0"})),
 });
-const view={scope:"preview" as const,layer:"L0" as const,w,h,project:(x:number,z:number)=>[(x-46)*4.2,(z-4.3)*4.2] as const};
+const extent=[...Object.values(n.paths)].flatMap(r=>r.edges.flatMap(e=>Array.from({length:9},(_,i)=>e.at(i*e.lengthM/8).position)));
+const bounds=([0,2] as const).map(axis=>[Math.min(...extent.map(q=>q[axis])),Math.max(...extent.map(q=>q[axis]))]);
+const scale=Math.min((w-50)/(bounds[0][1]-bounds[0][0]),(h-32)/(bounds[1][1]-bounds[1][0]));
+const view={scope:"preview" as const,layer:"L0" as const,w,h,project:(x:number,z:number)=>[
+  (x-(bounds[0][0]+bounds[0][1])/2)*scale,(z-(bounds[1][0]+bounds[1][1])/2)*scale] as const};
 type State=ReturnType<ReturnType<typeof createRailNetworkCart>["state"]>;
 export function makeNetworkMap(parent:HTMLElement){
   const sheet=document.createElement("section");sheet.className="network-chart";sheet.hidden=true;
@@ -40,7 +44,7 @@ export function makeNetworkMap(parent:HTMLElement){
     drawRailAtlas(c,frame,view,true);
     const v=radial(state.hub.yaw), center=n.hub.center, at=(p:RailVec)=>view.project(p[0],p[2]);
     const [x,z]=at(center), a=at(plus(center,v,-n.hub.radiusM)),b=at(plus(center,v,n.hub.radiusM));
-    c.strokeStyle="#9da8a5";c.lineWidth=1.2;c.beginPath();c.arc(x,z,n.hub.radiusM*4.2,0,Math.PI*2);c.stroke();
+    c.strokeStyle="#9da8a5";c.lineWidth=1.2;c.beginPath();c.arc(x,z,n.hub.radiusM*scale,0,Math.PI*2);c.stroke();
     c.strokeStyle=state.hub.locked?"#84dcc2":"#efbc65";c.lineWidth=2.7;c.beginPath();c.moveTo(...a);c.lineTo(...b);c.stroke();
     const l=at(state.lift.deckCenter);c.font="600 10px system-ui";c.fillStyle="#c8e8fd";
     c.fillText("升降 "+state.lift.heightM.toFixed(1)+"m",l[0]+5,l[1]+16);

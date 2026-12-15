@@ -7,8 +7,8 @@ const {rotaryBed}=await loadForge("/src/cartography/rail-rotary.ts");
 const {createRailNetworkCart,routeTo}=await loadForge("/src/cartography/rail-network.ts");
 const n=compileNetworkRecipe(a),same=compileNetworkRecipe(a),small=compileNetworkRecipe({...a,topology:"low-loop"});
 assert.deepEqual(networkRecipeReceipt(n),networkRecipeReceipt(same));
-assert.equal(networkRecipeReceipt(small).directed.length,4);
-assert.equal(networkRecipeReceipt(n).directed.length,6);
+assert.equal(networkRecipeReceipt(small).directed.length,5);
+assert.equal(networkRecipeReceipt(n).directed.length,7);
 assert.notDeepEqual(small.graph,n.graph);
 assert.equal(routeTo(small,"outbound","ridge"),null);
 assert.equal(n.hub.ports.length,4);
@@ -61,6 +61,13 @@ assert(bot.destination("arrival",true));
 const returned=run(x=>x.arrived==="arrival");
 assert(returned.cycles.ridge===1&&Math.abs(bot.at(1).position[2]+5.2)<.0001);
 assert(maxRelatedStep<.09);
+assert.deepEqual(n.graph.return,["closure"]);assert.deepEqual(n.graph.closure,["outbound"]);
+assert(bot.operate("closure",true));
+for(let i=0;i<20000&&bot.state().arrived!=="home";i++){bot.input("power");bot.step(dt);}
+assert(bot.state().arrived==="home"&&bot.view().v===0);
+assert(Math.hypot(...bot.at(1).position.map((x,i)=>x-n.paths.outbound.at(n.stops.home).position[i]))<.001);
+assert(bot.operate("outbound",true)&&bot.state().id==="outbound");
+
 console.log(JSON.stringify({schema:"windstars.rail.workshop-network.fixture.v1",geometry:networkRecipeReceipt(n),
   alternate:networkRecipeReceipt(small),authorityNegative:true,obstructionFixture:true,maxRelatedStep,transitions,
   scope:"Contract/controller fixture only; cannot substitute for exact signed production game or Android evidence"}));

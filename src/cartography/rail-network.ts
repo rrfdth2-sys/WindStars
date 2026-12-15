@@ -1,4 +1,4 @@
-import {createRailCart,type RailOrder,type RailProbe} from "./rail-cart";
+import {createRailCart,railCartPreset,type RailOrder,type RailProbe} from "./rail-cart";
 import {createRailLift,type LiftSample} from "./rail-lift";
 import {plus,radial,rotaryBed,separation} from "./rail-rotary";
 import {ridgeNetwork,compileNetworkRecipe} from "./rail-network-recipe";
@@ -7,16 +7,43 @@ import {junctionActuation} from "./rail-signal";
 type Data=ReturnType<typeof compileNetworkRecipe>;
 export type NetworkLeg=keyof Data["paths"];
 export type Destination="arrival"|"ridge"|"junction";
+type Arrived=Destination|"home";
 type Phase="road"|"rotaryReady"|"rotaryBusy"|"rotaryDocked"|"forkReady"|"forkSwitch"|"liftReady"|"liftBusy"|"station"|"fault";
 type DriverMode="drive"|"hold"|"manual";
 const dot=(a:RailVec,b:RailVec)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
 const startPort:Partial<Record<NetworkLeg,string>>={return:"west-return",fanout:"east-loop"};
 const portRoad:Record<string,NetworkLeg|undefined>={"west-return":"return","east-loop":"fanout"};
 const endPort:Partial<Record<NetworkLeg,string>>={outbound:"west-in",bypass:"north-in",ridge:"north-in"};
-const named:Record<Destination,string>={arrival:"归谷站",ridge:"观景高台",junction:"岔口驿站"};
+const named:Record<Arrived,string>={home:"出发站",arrival:"归谷站",ridge:"观景高台",junction:"岔口驿站"};
 const nid:Record<Destination,NetworkLeg>={arrival:"return",ridge:"ridge",junction:"fanout"};
-const ids=["outbound","return","fanout","bypass","toLift","ridge"] as const;
+const ids=["outbound","return","fanout","bypass","toLift","ridge","closure"] as const;
 const has=(x:string):x is NetworkLeg=>(ids as readonly string[]).includes(x);
+export const networkReverseCapMps=1.25;
+const tailClearance=railCartPreset.occupiedHalfM+.24;
+
+// Stop one complete vehicle envelope short of a moving deck or a shared
+// junction. A driver can back within the current clear segment, never reverse
+// through a switch, lift or turntable, or change directed auto topology.
+export function networkBackingCorridor(data:Data,leg:NetworkLeg,s:number){
+  const r=data.paths[leg],edge=(id:string)=>r.edges.find(e=>e.id===id)!;
+  let min=0,max=r.berthM;
+  if(leg==="outbound"||leg==="bypass"||leg==="ridge")max=Math.min(max,r.lengthM-data.hub.radiusM-tailClearance);
+  if(leg==="return"||leg==="fanout")min=data.handoff+data.hub.radiusM+tailClearance;
+  if(leg==="outbound")min=data.stops.home;
+  if(leg==="closure")min=data.handoff+tailClearance;
+  if(leg==="fanout")max=r.berthM; // waiting berth remains more than one car-length before the fork
+  if(leg==="bypass"||leg==="toLift")
+    min=edge(leg==="bypass"?"ring.low.right":"ring.lift.approach").s0+9;
+  if(leg==="toLift")max=Math.min(max,r.lengthM-data.lift.deckLengthM/2-tailClearance);
+  if(leg==="ridge")min=data.handoff+data.lift.deckLengthM/2+tailClearance;
+  if(leg==="bypass"||leg==="ridge"){
+    const merge=edge(data.merge?.sharedEdge??"ring.common.rejoin").s0;
+    if(s<merge)max=Math.min(max,merge-7.3); // converging split is not a reverseable edge
+    else min=Math.max(min,merge+tailClearance);
+  }
+  if(min>=max||s<min-.001||s>max+.001)return null;
+  return {min,max};
+}
 
 /** A destination follows legal directed successors; road motion/authorization
  * remains in the existing cart. Positive edge weights prefer a real shortcut. */
@@ -38,7 +65,7 @@ export function routeTo(data:Data,from:NetworkLeg,target:Destination,startS=0){
 export function createRailNetworkCart(query:(from:number,to:number,path:Data["paths"][NetworkLeg])=>ReturnType<RailProbe>,
  data:Data=ridgeNetwork){
   let id:NetworkLeg="outbound",phase:Phase="road",note="",pending:NetworkLeg|null=null,wait=0;
-  let target:Destination|null=null,plan:NetworkLeg[]=[],arrived:Destination|null=null;
+  let target:Destination|null=null,plan:NetworkLeg[]=[],arrived:Arrived|null=null;
   let autoStage:DriverMode="manual",cycles={bypass:0,ridge:0},lastArc=0,travel=0,serial=0,faultPose:ReturnType<typeof active.at>|null=null;
   const bed=rotaryBed(data.hub,"west-in");
   const lift=createRailLift(data.lift),fork=junctionActuation();
@@ -50,15 +77,17 @@ export function createRailNetworkCart(query:(from:number,to:number,path:Data["pa
     return createRailCart(line,(a,b)=>{
       const port=endPort[leg];
       const limit=route.lengthM-data.hub.radiusM-1.78;
-      if(port&&!bed.lockedAt(port)&&b>limit){
+      if(b>a&&port&&!bed.lockedAt(port)&&b>limit){
         return {freeM:Math.max(0,Math.min(b-a,limit-a)),blockerId:"rotary.port.not.aligned"};
       }
       const liftLimit=route.lengthM-data.lift.deckLengthM*.5-1.65;
-      if(leg==="toLift"&&!lift.view().boardOpen&&b>liftLimit)
+      if(b>a&&leg==="toLift"&&!lift.view().boardOpen&&b>liftLimit)
         return {freeM:Math.max(0,Math.min(b-a,liftLimit-a)),blockerId:"lift.lower.gate.not.open"};
       return query(a,b,route);
     },{fixedLane:route.branch,startM:s,speedLimitMps:leg==="outbound"||leg==="return"?3.95:3.2,
-      scopedStop:()=>leg==="ridge"&&ridgeStopAllowed&&target==="ridge"?data.stops.ridge:null});
+      scopedStop:()=>leg==="ridge"&&ridgeStopAllowed&&target==="ridge"?data.stops.ridge:null,
+      localReverse:{minimum:s=>networkBackingCorridor(data,leg,s)?.min??null,maxMps:networkReverseCapMps},
+      endContinuous:leg==="closure"});
   }
   let active=road(id,data.stops.home);
   function pose(alpha:number,dx=0){
@@ -130,6 +159,12 @@ export function createRailNetworkCart(query:(from:number,to:number,path:Data["pa
       }
       phase="liftBusy";note="";return true;
     }
+    if(phase==="station"&&(id==="return"&&next==="closure"||id==="closure"&&next==="outbound")){
+      const from=pose(1),s=next==="closure"?data.handoff+relativeS():data.stops.home;
+      const ok=dock(next,s,from);
+      if(ok)arrived=null;
+      return ok;
+    }
     if(phase==="station"&&focusedStop()&&next==="resume"){
       const s=active.view().s,src=pose(1);target=null;arrived=null;plan=[];
       return dock("ridge",s,src);
@@ -158,7 +193,7 @@ export function createRailNetworkCart(query:(from:number,to:number,path:Data["pa
     }else if(phase==="road"){
       active.step(dt);
       const v=active.view();
-      travel+=Math.max(0,v.travelM-lastArc);lastArc=v.travelM;
+      travel+=v.travelM-lastArc;lastArc=v.travelM;
       if(id==="fanout"&&v.s>data.handoff+data.hub.radiusM+1.9&&bed.view().target!=="north-in")bed.begin("north-in",null);
       const lv=lift.view();
       if(id==="ridge"&&lv.releaseOpen&&v.s-data.handoff>data.lift.deckLengthM*.5+data.lift.cartHalfM+.03){
@@ -166,12 +201,14 @@ export function createRailNetworkCart(query:(from:number,to:number,path:Data["pa
         // Extended lift slices may safely park the now empty deck below.
         lift.requestReturnEmpty();
       }
-      if(v.v===0&&v.s>=v.limitM-.038){
+      if(v.direction===1&&v.v===0&&v.s>=v.limitM-(id==="closure"?.00001:.038)&&!v.blockedBy){
         wait+=dt;
         if(wait>=.18){
           active.input("brake");
-          if(id==="return"||focusedStop()){
-            phase="station";arrived=id==="return"?"arrival":"ridge";target=null;plan=[];note="";
+          if(id==="return"||id==="closure"||focusedStop()){
+            phase="station";arrived=id==="return"?"arrival":id==="closure"?"home":"ridge";
+            if(!target||target===arrived){target=null;plan=[];}
+            note="";
           }else if(id==="fanout"){
             phase="forkReady";forkPick=null;
             if(target==="junction"){arrived=target;target=null;plan=[];}
@@ -201,14 +238,14 @@ export function createRailNetworkCart(query:(from:number,to:number,path:Data["pa
       autoStage="drive";return autoStage;
     }
     const next=plan[1];
-    if((phase==="rotaryReady"||phase==="forkReady"||phase==="liftReady")&&next){
+    if((phase==="rotaryReady"||phase==="forkReady"||phase==="liftReady"||phase==="station"&&(id==="return"||id==="closure"))&&next){
       if(operate(next,aboard)&&target&&id===next)plan=routeTo(data,id,target,active.view().s)??[];
     }
     autoStage="hold";return autoStage;
   }
   function cancel(){const was=!!target;target=null;plan=[];autoStage="manual";if(was)note="已切回手动";return was;}
   function destination(to:Destination,aboard:boolean){
-    if(!aboard||!(to in named)||phase==="fault" ){
+    if(!aboard||!(to in nid)||phase==="fault" ){
       note="此刻不能设置该终点";return false;
     }
     if(phase==="station"&&focusedStop()&&to!=="ridge"){
@@ -230,7 +267,25 @@ export function createRailNetworkCart(query:(from:number,to:number,path:Data["pa
     target=to;plan=found;arrived=null;note="";return true;
   }
   function input(cmd:RailOrder){
-    if(cmd==="reverse"||cmd==="main"||cmd==="siding")return false;
+    if(cmd==="main"||cmd==="siding")return false;
+    if(cmd==="reverse"){
+      const s=active.view().s;
+      if((phase!=="road"&&phase!=="forkReady"&&phase!=="station")||onDeck()){
+        note="机械区内不能倒车";return false;
+      }
+      if(active.view().direction===1&&!networkBackingCorridor(data,id,s)){
+        note="后方是道岔或机械平台 · 不能倒车";return false;
+      }
+      if(!active.input("reverse")){
+        if(active.view().denied==="REVERSE_NOT_CLEAR")note="已到安全倒车边界";
+        return false;
+      }
+      if(phase==="station"||phase==="forkReady"){
+        phase="road";arrived=null;wait=0;
+      }
+      note="";
+      return true;
+    }
     if(phase==="rotaryDocked"&&cmd==="power"){
       const p=pending?startPort[pending]:null,m=bed.view();
       if(!p||!pending||!bed.lockedAt(p)||!m.held||!bed.fit(m.offset)){
@@ -254,16 +309,18 @@ export function createRailNetworkCart(query:(from:number,to:number,path:Data["pa
     if(phase==="forkReady")return [{id:"bypass",label:"低环 · 走缓坡"},{id:"toLift",label:"高环 · 升降台"}];
     if(phase==="liftReady")return [{id:"ridge",label:"升至观景高台"}];
     if(phase==="station"&&focusedStop())return [{id:"resume",label:"继续环线"}];
+    if(phase==="station"&&id==="return")return [{id:"closure",label:"绕回出发站"}];
+    if(phase==="station"&&id==="closure")return [{id:"outbound",label:"再次出发"}];
     return [];
   }
   return {at:pose,step,operate,onDeck,input,updateAuto,cancel,destination,
     view(){
       const o=active.view();
       const d=phase==="rotaryDocked"&&pending?{s:data.handoff+bed.view().offset,prev:data.handoff+bed.view().offset,branch:data.paths[pending].branch}:null;
-      return {...o,...d,direction:1 as const,travelM:travel,tick:o.tick+serial*100000,switchContext:false};
+      return {...o,...d,travelM:travel,tick:o.tick+serial*100000,switchContext:false};
     },
     state(alpha=1){return {id:phase==="rotaryDocked"&&pending?pending:id,phase,note,arrived,target,plan:[...plan],options:options(),
-      autoStage,cycles:{...cycles},hub:bed.view(alpha),lift:lift.view(),stationNames:named,serial,
+      autoStage,backing:networkBackingCorridor(data,id,active.view().s),cycles:{...cycles},hub:bed.view(alpha),lift:lift.view(),stationNames:named,serial,
       fork:fork.view(),forkBusy:phase==="forkSwitch",forkOccupied:(id==="bypass"||id==="toLift")&&
         active.view().s>3.0&&active.view().s<7.2,
       port:endPort[id]??startPort[id]??null};}};
