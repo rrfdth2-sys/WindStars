@@ -1,0 +1,81 @@
+{
+  "schema": "windstars.m02.service-atlas.v1",
+  "scope": "L1 exact survey inputs; movement/collision/Web game/Android/signing NOT RUN",
+  "source": {
+    "legacyProduction": "4c0353758b948edb98e2626a6760630800d4077d",
+    "legacySha256": "01af9ed62078c029e11bfd8a07ad72c369e1d1c43675b3fe5d9fff90faa91c0f",
+    "extensionSha256": "38688031419c1266e03eb84ab7a70798e562a23efe082bebdae180f27cfdde1e",
+    "extensionCommit": "9a15a8cbb18b741ae2b1bbb09782ea35abb77dc7",
+    "geographyReceiptCommit": "cf5af9edcf81dfd565a5e5f65f90e652dbdb3f71"
+  },
+  "oldRun": "m02.east-meadow.creekwind-sw",
+  "newRun": "m02.creekwind-sw.village-south",
+  "oldRegionRevision": 2,
+  "newRegionRevision": 2,
+  "lengthsM": {
+    "legacy": 72.33603589196898,
+    "extension": 19.04489848753252,
+    "total": 91.3809343795015
+  },
+  "link": {
+    "id": "m02.link.creekwind-southfield",
+    "at": [
+      305,
+      20.42,
+      121.15
+    ],
+    "gapM": 0,
+    "tangentDot": 1,
+    "revision2Pin": "0dfc9715ae9c57d51cc5738f9bf8efb9506064af7cb2cfd2e96a60863bfca546",
+    "extensionPin": "1ecd600f52bd0f945b49a389956d0fea54726114edadee35ea5b1322d4c856e7"
+  },
+  "stops": [
+    {
+      "id": "m02.east-meadow",
+      "atlasId": "atlas/rail/m02.creekwind-south/m02.east-meadow",
+      "localM": 3.6,
+      "cumulativeM": 3.6,
+      "x": 240.85100698156552,
+      "z": 137.7844194813113
+    },
+    {
+      "id": "m02.creekwind-sw",
+      "atlasId": "atlas/rail/m02.creekwind-south/m02.creekwind-sw",
+      "localM": 68.73603589196898,
+      "cumulativeM": 68.73603589196898,
+      "x": 302.070559136376,
+      "z": 123.24245775973145
+    },
+    {
+      "id": "m02.village-south",
+      "atlasId": "atlas/rail/m02.village-south/m02.village-south",
+      "localM": 15.444898487532521,
+      "cumulativeM": 87.7809343795015,
+      "x": 318.8245311364911,
+      "z": 125.09326882858157
+    }
+  ],
+  "sameOldObjects": true,
+  "canceledTraceEmpty": true,
+  "oneCartMarker": true,
+  "drawnSpans": 10,
+  "forwardAtlas": [
+    "m02.east-meadow.creekwind-sw",
+    "m02.creekwind-sw.village-south"
+  ],
+  "westboundAtlas": [
+    "m02.creekwind-sw.village-south",
+    "m02.east-meadow.creekwind-sw"
+  ],
+  "rejected": {
+    "unknownOrStaleGate": 7,
+    "unadmittedReverse": true,
+    "absentOrReversedLink": true,
+    "stalePort": true,
+    "duplicateSpan": true,
+    "duplicateSilhouette": true,
+    "duplicateStop": true,
+    "remountOldAuthority": true
+  },
+  "rollbackExact": true
+}
