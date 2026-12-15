@@ -2,6 +2,7 @@ import * as T from "three";
 import { time, day } from "./sky";
 import { walker, blockers } from "./nature";
 import { height, clamp } from "./land";
+import { rockVertex, rockFragment, rockFinish } from "./world/ravine-rock-look";
 // Project occluders into a half-metre ambient visibility atlas. Sample on
 // the surface mesh only, never on a cave or island sharing the same XZ.
 function visibility(scene: T.Scene) {
@@ -56,8 +57,19 @@ function visibility(scene: T.Scene) {
   tex.needsUpdate = true;
   return tex;
 }
+export function rockAtlas(collection: T.Object3D) {
+  // Rock Medium 1 and 3 share the same preloaded CC0 material UV atlas.
+  let atlas: T.Texture | undefined;
+  collection.getObjectByName("Rock_Medium_1")?.traverse(o => {
+    if(o instanceof T.Mesh && o.material instanceof T.MeshStandardMaterial &&
+       o.material.name === "Rocks" && o.material.map) atlas ??= o.material.map;
+  });
+  return atlas;
+}
 // Pigment, three light bands, cloud occlusion, low lying mist.
-export function paintWorld(scene: T.Scene, brush: T.Texture) {
+export function paintWorld(scene: T.Scene, brush: T.Texture, collection: T.Object3D, quality: number) {
+  const stone=rockAtlas(collection);
+  const tier={value:Number(quality > 0)};
   const atlas = visibility(scene);
   const seen = new Set<T.Material>();
   scene.traverse((o) => {
@@ -75,6 +87,7 @@ export function paintWorld(scene: T.Scene, brush: T.Texture) {
     const mineral = /^(PathRocks|Rocks)$/.test(m.name);
     const timber = /^(MI_WoodTrim|Bark_)/.test(m.name);
     const terrain = m.name === "valley-floor";
+    const gorge = !!(stone && terrain && m.userData.ravineGeology);
     const finish = terrain
       ? "ground"
       : mineral
@@ -84,7 +97,7 @@ export function paintWorld(scene: T.Scene, brush: T.Texture) {
           : "";
     const hook = m.onBeforeCompile.bind(m);
     const key = m.customProgramCacheKey();
-    m.customProgramCacheKey = () => key + "-pigment" + finish;
+    m.customProgramCacheKey = () => key + "-pigment" + finish + (gorge ? "-ravine" : "");
     m.onBeforeCompile = (s, r) => {
       hook(s, r);
       if (mineral || timber) {
@@ -109,8 +122,9 @@ export function paintWorld(scene: T.Scene, brush: T.Texture) {
         uLight: day,
         uWalk: walker,
       });
+      if(gorge)Object.assign(s.uniforms,{ravineStone:{value:stone},uRockDetail:tier});
       s.vertexShader =
-        "varying vec3 vLand;\n" +
+        (gorge ? rockVertex : "") + "varying vec3 vLand;\n" +
         s.vertexShader.replace(
           "#include <project_vertex>",
           `#include <project_vertex>
@@ -118,10 +132,11 @@ export function paintWorld(scene: T.Scene, brush: T.Texture) {
  #ifdef USE_INSTANCING
  landPoint=instanceMatrix*landPoint;
  #endif
- vLand=(modelMatrix*landPoint).xyz;`,
+ vLand=(modelMatrix*landPoint).xyz;
+ ${gorge?"vLithology=ravineLithology;":""}`,
         );
       s.fragmentShader =
-        "varying vec3 vLand; uniform sampler2D brush,visibilityAtlas;uniform float uClock,uLight; uniform vec3 uWalk;\n" +
+        (gorge ? rockFragment : "") + "varying vec3 vLand; uniform sampler2D brush,visibilityAtlas;uniform float uClock,uLight; uniform vec3 uWalk;\n" +
         s.fragmentShader.replace(
           "#include <opaque_fragment>",
           `
@@ -152,7 +167,8 @@ export function paintWorld(scene: T.Scene, brush: T.Texture) {
  float flakes=smoothstep(.41,.69,pigment.g*.65+dab.r*.35);
  float ledge=1.-smoothstep(.59,.83,N.y+.085*(flakes-.5));
  float stratum=smoothstep(.31,.49,fract(vLand.y*.49+.44*dab.r+.08*vLand.x+.13*pigment.r));
- outgoingLight=mix(outgoingLight,outgoingLight*.41+vec3(.041,.072,.114)*(.78+.34*stratum)*uLight,ledge*.83);
+ outgoingLight=mix(outgoingLight,outgoingLight*.41+vec3(.041,.072,.114)*(.78+.34*stratum)*uLight,ledge*.83${gorge?"*(1.-.85*vLithology.x)":""});
+ ${gorge ? rockFinish : ""}
  outgoingLight*=mix(vec3(.44,.58,.75),vec3(1.),occ)*mix(vec3(.81,.91,.96),vec3(1.11,1.06,.93),flakes);
  `
      : ""
@@ -169,6 +185,7 @@ export function paintWorld(scene: T.Scene, brush: T.Texture) {
         );
     };
   });
+  return (quality:number)=>{tier.value=Number(quality>0);};
 }
 export function shoreMap() {
   const n = 512,

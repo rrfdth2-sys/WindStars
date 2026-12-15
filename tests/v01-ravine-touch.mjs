@@ -419,7 +419,7 @@ export async function oldRavineSaves({
 
 // Three independent start points on untouched ground or the same deck.
 // Browser input is delivered through the real camera controls, not a DEV jump.
-export async function habitatViews({runAt, unchanged, district, frames, subset}) {
+export async function habitatViews({runAt, unchanged, district, frames, subset, rock=false}) {
   const jade = "windstars.base.site.jade";
   unchanged.unlocked.push(jade);
   const origin = [107, 4.1, 34.973662306992555];
@@ -429,7 +429,7 @@ export async function habitatViews({runAt, unchanged, district, frames, subset})
     ["crest", [251, 56.16825269398553, 45], district, -1.03, 0],
   ];
   for (const [key, xyz, region, yaw, dy] of tests) {
-    if (subset && key !== subset) continue;
+    if (subset?.length && !subset.includes(key)) continue;
     const offset = region === jade ? origin : [0,0,0];
     await runAt(key, { region, layer: "L0", xyz: xyz.map((v,i)=>v-offset[i]), yaw },
       async ({page, log, persist, touch, snap, measure}) => {
@@ -458,6 +458,30 @@ export async function habitatViews({runAt, unchanged, district, frames, subset})
         }
         await snap("habitat");
         await measure("habitat");
+        if (rock && key==="upward") {
+          await page.tap("#settings");
+          await page.locator("#quality").selectOption({index:1});
+          await page.tap("#close");
+          await frames(page,9);
+          const stored=await page.evaluate(()=>JSON.parse(localStorage.getItem("windstars.save.2")));
+          assert.deepEqual(stored.prefs,{...unchanged.prefs,quality:1});
+          const q=stored.position;
+          assert.equal(q.region,p.region);
+          assert.equal(q.layer,p.layer);
+          assert.equal(q.yaw,p.yaw);
+          log.mediumFootingDrift=Math.hypot(...q.xyz.map((v,i)=>v-p.xyz[i]));
+          assert(log.mediumFootingDrift < .002);
+          await snap("medium");
+          await measure("medium");
+          await page.tap("#settings");
+          await page.locator("#quality").selectOption({index:0});
+          await page.tap("#close");
+          await frames(page,5);
+          const low=await persist();
+          assert.equal(low.region,p.region);
+          assert.equal(low.yaw,p.yaw);
+          await measure("low-restored");
+        }
       }, {mineGoal:true});
   }
 }

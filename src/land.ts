@@ -1,4 +1,5 @@
 import { ravineTransition } from "./cartography/valley-pass";
+import { ravineGeology } from "./cartography/ravine-geology";
 import { cleared, pigment, raised, exteriorCell, exteriorDistricts, withinWorld } from "./cartography/active";
 import { sculptBed } from "./cartography/water/bed";
 import { cablePlaza, earthwork, perforated, cellAt } from "./cartography/cells";
@@ -204,9 +205,24 @@ function baked(x:number,z:number,y:number,noise?:number) {
 // Same metre vertices, SE/SW diagonal and cell filter as Physics.stream.
 // Only the part beyond the existing terrain apron adds geometry. Independent
 // stable colour jitter cannot advance the seeded B24 landscape stream.
-function exteriorTerrain(scene:T.Scene) {
+function lithology(g: T.BufferGeometry, enabled: boolean) {
+  if (!enabled || !riverPass) return false;
+  const p=g.getAttribute("position"), code=new Uint8Array(p.count*2);
+  let present=false;
+  for(let i=0;i<p.count;i++){
+    const [rock,sediment]=ravineGeology(p.getX(i),p.getY(i),p.getZ(i),height,river,riverPass.dry);
+    code[2*i]=rock;
+    code[2*i+1]=sediment;
+    present ||= rock > 0;
+  }
+  if(present)g.setAttribute("ravineLithology",new T.Uint8BufferAttribute(code,2,true));
+  return present;
+}
+function exteriorTerrain(scene:T.Scene, withRock:boolean) {
   const material=new T.MeshLambertMaterial({vertexColors:true});
   material.name="valley-floor";
+  const detailed=material.clone();
+  detailed.userData.ravineGeology=true;
   const chunks=new Set<string>();
   for(const d of exteriorDistricts) {
     const [x0,z0,x1,z1]=d.field.bounds;
@@ -240,7 +256,7 @@ function exteriorTerrain(scene:T.Scene) {
         g.setAttribute("color",new T.Float32BufferAttribute(colors,3));
         g.setIndex(faces);
         g.computeVertexNormals();
-        const m=new T.Mesh(g,material);
+        const m=new T.Mesh(g,lithology(g,withRock)?detailed:material);
         m.name="forge-exterior:"+key;
         m.receiveShadow=true;
         scene.add(m);
@@ -248,7 +264,7 @@ function exteriorTerrain(scene:T.Scene) {
   }
 }
 
-export function terrain(scene: T.Scene) {
+export function terrain(scene: T.Scene, withRock=true) {
   const tiles: T.LOD[] = [];
   for (let i = -5; i < 5; i++)
     for (let j = -5; j < 5; j++) {
@@ -279,6 +295,7 @@ export function terrain(scene: T.Scene) {
       g.computeVertexNormals();
       let m = new T.Mesh(g, new T.MeshLambertMaterial({ vertexColors: true }));
       m.material.name = "valley-floor";
+      if(lithology(g,withRock))m.material.userData.ravineGeology=true;
       m.receiveShadow = true;
       // Keep each edge at full resolution. Fan the outer row into a coarser interior.
       const indices: number[] = [];
@@ -314,6 +331,7 @@ export function terrain(scene: T.Scene) {
       const far = new T.BufferGeometry();
       for (let key of ["position", "normal", "color"])
         far.setAttribute(key, g.getAttribute(key));
+      if(g.hasAttribute("ravineLithology"))far.setAttribute("ravineLithology",g.getAttribute("ravineLithology"));
       far.setIndex(cut ? g.index : indices);
       const tile = new T.LOD();
       tile.position.set(i * 52 + 26, 0, j * 52 + 26);
@@ -325,7 +343,7 @@ export function terrain(scene: T.Scene) {
       scene.add(tile);
       tiles.push(tile);
     }
-  if(exteriorDistricts.length)exteriorTerrain(scene);
+  if(exteriorDistricts.length)exteriorTerrain(scene,withRock);
   return (quality: number) => {
     for (const t of tiles) t.levels[1].distance = [60, 107, 142, 190][quality];
   };
