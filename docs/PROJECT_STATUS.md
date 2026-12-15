@@ -2,6 +2,9 @@
 
 ## 最新跨会话交接 · 2026-12-13（优先于下文历史）
 
+### M02 矿口独立接驳的边界 · 2026-12-16 UTC+8
+[站位测绘 d3b4d9a](https://github.com/rrfdth2-sys/WindStars/commit/d3b4d9a287dc46cb9c0e9302176b7134e9039bc4)、[上端往返 055ea17](https://github.com/rrfdth2-sys/WindStars/commit/055ea178221b5b5c63205d8db7c61175ce4c44b2)、[下端绕原固定巨石 9d191f2](https://github.com/rrfdth2-sys/WindStars/commit/9d191f238543808c9f511949138dd46c6394672c) 各自独立验证。并未垂直接通，两端其实同属 L0；无地下/载车验证。[宿主审计 9234b70](https://github.com/rrfdth2-sys/WindStars/commit/9234b701b1094e6e601ecfdbdc2d04d3849444eb) 显示原生 5×4m 台在下端候选穿地最高1.822m、闭锁确认不足；QA8 原升降合同最高8m且只许空台下降，不能复用于该20m行程。此处 HOLD，不安装、不造连线、不动原矿梯/签包。保留91.381m三站及可选经停的实测基线。并行转向真实旧道路和缓坡筛选另一条可双端步行接入的区域样板，仍明确不与主线假连。
+
 ### M02-03 自选经停、往返与人工接管 · 2026-12-16 UTC+8
 [生产 Web 实测 034229b](https://github.com/rrfdth2-sys/WindStars/commit/034229b66511dd5561a1ae56fd1bd564121d026b)。自选西南站经停和南田终点后实际跑出东草甸→西南→南田停稳换向→西南→原东草甸，回站误差22.23mm；途中可暂停锁停、明确确认才续行，按住后退接管则取消目标、先过零速度再反向。91.381m既有三站和地图几何不变，无实体闭环故循环入口禁用，不签包、Android未测、B25不改。
 [矿区反勘 / 南田东接 3cfa9b4](https://github.com/rrfdth2-sys/WindStars/commit/3cfa9b4930b9e67d651414a2c171e5f766a14b35)：矿区断面两侧可走地形水平仅4.47m但落差19.49m，按现坡度短桥不可行；保留10.350m几何线头，不设假站。不改原矿梯，先勘测独立垂直方案。三条南田东向和后续早节点侧支均未满足保护门禁，跨溪保留独立。[跨溪南岸实走 8a0bd1c](https://github.com/rrfdth2-sys/WindStars/commit/8a0bd1c95749464a9b6ba2225475f5b6d832fff6)：原候选 Web 双向走3.445m接现有村东路，不把步行验证当铁路连通。
