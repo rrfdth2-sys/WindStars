@@ -2,6 +2,9 @@
 
 ## 最新跨会话交接 · 2026-12-13（优先于下文历史）
 
+### M02-05 两种地形实驾验证 · 2026-12-16 UTC+8
+[源码及生产 Web 回执](https://github.com/rrfdth2-sys/WindStars/commit/ce33c84f036fc69bf8366ffa5ffcc386025e37b7)。24.488m 贴坡和 24.446m 双岸跨溪样板各独立正反向、回站与读档，回站误差 21.56/23.81mm；跨溪双岸实体台阶可步行，467 条真实 Rapier 射线水中零碰撞，桥下最低净空 2.6597m。2,907 点旧桥及旧水联合指纹保持，活体实体挡杆负例在接缝前 2.237m 稳停。贴坡台外自然步路仍 HOLD，两样板未接入正式线路，Android NOT RUN，冻结包未改。验收已交接后续溪风村接续线测绘，从真实站点延伸而非假连样板。
+
 ### M02 大世界首段触屏往返通过 · 2026-12-16 UTC+8
 [运行源码 d9dac9b](https://github.com/rrfdth2-sys/WindStars/commit/d9dac9b31370fcc7ad1e36c69815ce130085af2b) / [真实触屏回执 4c03537](https://github.com/rrfdth2-sys/WindStars/commit/4c0353758b948edb98e2626a6760630800d4077d)。[改线 7b111e8](https://github.com/rrfdth2-sys/WindStars/commit/7b111e89b06a43b1abf7245f3c68919547d8ef1f) 缩回东端避让实体农田，保持原地块、道路、稳定站 ID；总长 72.336 m，泊位间 65.136 m。Chromium 生产触屏用隔离旧档实走上车，滑行与行进拒绝下车、自动跨原 x248 界停东站、步行进入既有村路，返程实驾回西站，停车误差 23.77 mm，隔离档重载、正式档字节不改。大小地图 2 站 / 7 段 / 1 实时车。Web 77 文件 20,770,446 B，清单 SHA256 `efcbca736a54ee6357de117ab82c810c50ac4e88aae47d40667ea608b138dfd8`。此批未含多区枢纽/升降/环游，未签包，Android NOT RUN，B25 冻结。下一批继续 [贴坡及跨溪两种样板 fc02e59](https://github.com/rrfdth2-sys/WindStars/commit/fc02e59b15195a390f66412a5d404eef68b9bb8c) 的真实游戏复用验证，几何通过不等于实驾通过。
 
