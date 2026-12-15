@@ -1,0 +1,54 @@
+{
+  "schema": "windstars.m02.jade-south-return.survey.v1",
+  "status": "HOLD no low-impact continuation established from fixed endpoints",
+  "commitUnderTest": "7a10d4b1704a085a4f12cbe733dbd2eb080f2232",
+  "fixture": "tests/m02-jade-south-return-survey.mjs",
+  "command": "node tests/m02-jade-south-return-survey.mjs <pinned-geography-checkout> <pinned-districts.json> <pinned-rail-line.ts>",
+  "topology": {
+    "forwardFromWest": [
+      167,
+      8.12,
+      204.4
+    ],
+    "forwardToEast": [
+      198.5,
+      8.12,
+      204.4
+    ],
+    "fixedForwardM": 31.5,
+    "newDirectedReturnM": 69.958381369692,
+    "lapM": 101.458381369692,
+    "bothSeams": {
+      "gapM": 0,
+      "tangentDot": 1
+    },
+    "minCurveRadiusM": 6.071411390415634,
+    "maxRailGrade": 0,
+    "note": "Compiler geometry only, east→west return is a new physical alignment, not driving the existing rail backwards. No runtime port was opened."
+  },
+  "southern": {
+    "surfaceProbes": 1749,
+    "oldWetProbes": 38,
+    "rockId": "plots.stones at [162.86153,213.5717]",
+    "rockApproxSweepIntrusionM": 1.7317631,
+    "rawFormationBelowTerrainM": 4.4713268,
+    "rawFormationAboveTerrainM": 10.9437838,
+    "cartBottomMaxTerrainInterferenceM": 3.8140585,
+    "note": "Bridge or substantial rock/terrain work would require separate review; no such work done."
+  },
+  "northern": {
+    "surfaceProbes": 1749,
+    "oldJadeTrailIntrusions": 51,
+    "maxUnsupportedFormationM": 1.9579277,
+    "oldRoadId": "jade-trail"
+  },
+  "negativeCases": [
+    "80 percent developed radius rejected by existing rail compiler",
+    "20mm opened join rejected by existing rail compiler",
+    "original S4 water, existing scenery and jade-trail protection fail the two tested alignments"
+  ],
+  "scope": "Exact fixed endpoints, two near-minimum capsule-like return layouts. Not an exhaustive proof against all future alternative loops; no construction output from a failed survey.",
+  "runtime": "NOT RUN",
+  "android": "NOT RUN",
+  "release": "Not changed"
+}
