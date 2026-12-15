@@ -748,21 +748,24 @@ async function facades() {
       xyz:[x,sample(districtData.field,x,z,()=>NaN),z],
       yaw:Math.atan2(focus[0]-x,z-focus[1]),
     };
-    return runAt("three-cottages", seed, async ({page, log, persist, snap, measure}) => {
+    return runAt("three-cottages", seed, async ({page, log, persist, snap, measure, touch}) => {
       log.start = await persist();
       assert(d(log.start.xyz, seed.xyz) < .05);
       await page.tap("#photo");
       assert(await page.locator("body").evaluate(b=>b.classList.contains("lens")));
       await page.keyboard.down("Space");
       try { await frames(page, 23); } finally { await page.keyboard.up("Space"); }
-      // Native photography lens, not a Web debugger or camera override.
-      await page.mouse.move(408, 62);
-      await page.mouse.down();
-      await page.mouse.move(408, 263, {steps:5});
-      await page.mouse.up();
+      // Use the normal hide-UI action, then drag the actual canvas, not a
+      // floating photo control. A native touch pointer works in mobile mode.
+      await page.keyboard.press("KeyH");
+      assert.equal(await page.evaluate(()=>document.elementFromPoint(408,88)?.id), "world");
+      await touch("touchStart",{x:408,y:88});
+      for(const y of [130,171,213,254,289]) await touch("touchMove",{x:408,y});
+      await touch("touchEnd");
       await frames(page,3);
       await snap("survey");
-      await measure("three exteriors in native photo lens");
+      await measure("courts survey in native photo lens");
+      await page.keyboard.press("KeyH");
       await page.tap("#back");
       log.end = await persist();
       assert(d(log.start.xyz,log.end.xyz)<.05, "photo displaced the avatar");

@@ -93,11 +93,99 @@
       },
       "status": "HOLD"
     },
-    "spurs": "PENDING actual touch",
-    "leanTo": "PENDING actual side-wall and clear shoulder",
-    "photo": "PENDING photograph from safe ring-road restore",
+    "spurs": {
+      "status": "PASS scoped WebGL only",
+      "run": "spurs-c",
+      "from": "existing cw-ring path",
+      "allStayIn": "Creekwind/L0; active real touch, no door prompts, no swimming",
+      "walks": [
+        {
+          "lot": "cw-shop",
+          "measuredProgressM": 3.735554364466157,
+          "maximumCrossTrackM": 0.19914131841997684,
+          "localFootXZ": [
+            -1.088259951233483,
+            3.0240856081757075
+          ],
+          "sha256": {
+            "cw-shop-same-seed.png": "ff25a63a06a941c501b0fb1e17e8f0f0d9015e67714c5c1428e18d9257e6c160",
+            "cw-shop-full-dry-approach.png": "a987a0857a4097bec4283c1a0b5b422b76f1bcd0616f70fcd702491f2eb33a8c"
+          }
+        },
+        {
+          "lot": "cw-store",
+          "measuredProgressM": 3.459362027802266,
+          "maximumCrossTrackM": 0.014969045850949492,
+          "localFootXZ": [
+            -0.8850559212740418,
+            2.7640426815687356
+          ],
+          "sha256": {
+            "cw-store-same-seed.png": "11ad4b985c8518ec50c6783239879d9068df6d0ab565423d3978a07da3ef112e",
+            "cw-store-full-dry-approach.png": "f6ad460e18f3e44956115ccda196fe36982737c49abed0b43ee29c8e11dc27c4"
+          }
+        }
+      ]
+    },
+    "leanTo": {
+      "status": "PASS scoped WebGL only",
+      "run": "annex-c",
+      "hitLocal": [
+        3.6671049355654373,
+        17.96050895690918,
+        0.586064642620505
+      ],
+      "capsuleStoppedOutsideAnnexM": 0.3121049355654373,
+      "aroundShoulderLocal": [
+        3.671769848200694,
+        17.85797752380371,
+        3.9628519908119815
+      ],
+      "clearedLocal": [
+        0.5505573219893707,
+        18.020304336547852,
+        3.968646926162678
+      ],
+      "forwardPastOpenShoulderM": 3.1212125262113233,
+      "sha256": {
+        "cw-store-same-seed.png": "a4ecd7ae499833888a068763a6d8ac3f23c523e34dd9a18c2420d73b0354df72",
+        "cw-store-annex-outer-wall.png": "d5a58cefa73d38a5ddf03319dc9b9c302dd7cd1a5c7427cac5d69ffafd7e6b5a"
+      }
+    },
+    "photo": {
+      "status": "PASS scoped WebGL only",
+      "run": "overview-e",
+      "evidence": "Untouched WebGL game screenshot, native photography at existing dry ring route, UI hidden through normal input; three distinct decorative cottage exteriors visible in a single camera frame; top edge crops part of the red roof. Visual framing assessment, not final art approval.",
+      "resolution": [
+        844,
+        390
+      ],
+      "avatarBefore": {
+        "region": "windstars.base.network.creekwind",
+        "layer": "L0",
+        "xyz": [
+          345.5119934082031,
+          17.599100723266602,
+          103.35700225830078
+        ],
+        "yaw": -1.1478401488864867
+      },
+      "avatarAfter": {
+        "region": "windstars.base.network.creekwind",
+        "layer": "L0",
+        "xyz": [
+          345.5119934082031,
+          17.599156036376954,
+          103.35700225830078
+        ],
+        "yaw": -1.1478401488864867
+      },
+      "avatarOffsetM": 5.53131103515625e-05,
+      "sha256": "02fc0fc21ba3cec57cd11667b0688357d0fe2b821c4183c36cebd050fbb8f6bb"
+    },
     "android": "NOT RUN",
-    "combinedB25": "NOT RUN"
+    "combinedB25": "NOT RUN",
+    "earlierPhotoFraming": "overview-d accepted native photography and unchanged position but captured only a partial settlement; not claimed as a three-cottage image."
   },
   "reproduce": {
     "stage": "python3 -B tools/creekwind-stage-facades.py <pinned V01-B ZIP> (new stage only)",
