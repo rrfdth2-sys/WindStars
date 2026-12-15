@@ -16,6 +16,10 @@ export function timberBend(way: Way, ground: (x: number, z: number) => number) {
     lo: number;
     hi: number;
     bearing: number;
+    type: "beam" | "knee" | "sill";
+    cross: number;
+    exposed: number;
+    naturalRise: number;
   }[] = [];
   const stations = edges(way),
     V = T.Vector3,
@@ -144,61 +148,80 @@ export function timberBend(way: Way, ground: (x: number, z: number) => number) {
     span = 0;
     bearing.push(i);
     const top = -board - chord;
-    box(
-      at(i, -r, top - head / 2),
-      at(i, r, top - head / 2),
-      head,
-      0.26,
-      0x71482d,
-    );
-    const pair: T.Vector3[] = [];
-    for (const side of [-1, 1]) {
-      const a = at(i, side * post, top - head),
-        { x, z } = a;
-      let lo = Infinity,
-        hi = -Infinity;
+    // +u is the bank on this oriented Way. Stop at the *first* rock
+    // socket in a bounded search. Missing or flat inland faces are an
+    // error, never a reason to grow a row of piles through the river.
+    const bed = (p: T.Vector3) => {
+      const y = ground(p.x, p.z);
+      if (!Number.isFinite(y)) throw Error("Missing bank bearing");
+      return y;
+    };
+    const exposed = way.points[i][1] - bed(at(i, -r));
+    const naturalRise = bed(at(i, r + 2.6)) - bed(at(i, -r));
+    const anchor = (
+      u: number,
+      y: number,
+      type: (typeof feet)[number]["type"],
+    ) => {
+      const p = at(i, u, y);
+      let floor = Infinity;
       for (let m = -2; m <= 2; m++)
-        for (let n = -2; n <= 2; n++) {
-          const v = ground(x + m * 0.17, z + n * 0.17);
-          lo = Math.min(lo, v);
-          hi = Math.max(hi, v);
-        }
-      if (!Number.isFinite(lo + hi))
-        throw Error("Missing dry or riverbed bearing");
-      const bottom = Math.min(lo - 0.22, a.y - 0.32),
-        foot = Math.min(a.y, Math.max(bottom + 0.48, hi + 0.24));
-      const b = new V(x, foot, z);
-      box(new V(x, bottom, z), b, 0.68, 0.68, 0x888079);
-      if (a.y > foot + 1e-6) box(b, a, 0.31, 0.31, 0x613923);
-      feet.push({ x, z, lo: bottom, hi: foot, bearing: i });
-      pair.push(a);
-    }
-    const low = Math.max(feet.at(-1)!.hi, feet.at(-2)!.hi);
-    const high = pair[0].y;
-    if (high - low > 1.25) {
-      const levels = Math.ceil((high - low) / 3.8);
-      const leg = (s: number, level: number) =>
-        pair[s].clone().setY(low + ((high - low) * level) / levels);
-      for (let k = 0; k < levels; k++) {
-        box(leg(0, k), leg(1, k), 0.19, 0.18, 0x754127);
-        box(leg(k % 2, k), leg(1 - (k % 2), k + 1), 0.19, 0.2, 0x915a32);
+        for (let n = -2; n <= 2; n++)
+          floor = Math.min(
+            floor,
+            bed(new V(p.x + m * 0.17, p.y, p.z + n * 0.17)),
+          );
+      if (floor - p.y < 0.26) return;
+      feet.push({
+        x: p.x,
+        z: p.z,
+        lo: p.y - 0.12,
+        hi: p.y + 0.12,
+        bearing: i,
+        type,
+        cross: u,
+        exposed,
+        naturalRise,
+      });
+      return p;
+    };
+    if (i === 0 || i === last || exposed <= 0.75) {
+      // A solid threshold across the two chords, on actual dry soil.
+      box(
+        at(i, -r, top - head / 2),
+        at(i, r, top - head / 2),
+        head,
+        head,
+        0x71482d,
+      );
+      for (const side of [-1, 1]) {
+        const u = side * post;
+        const threshold = at(i, u, top - head);
+        let block: T.Vector3 | undefined;
+        for (let drop = 0.18; !block && drop <= 1.8; drop += 0.08)
+          block = anchor(u, top - head - drop, "sill");
+        if (!block) throw Error("Missing sill bearing " + i);
+        box(block, threshold, 0.55, 0.55, 0x888079, 0.025);
       }
+      continue;
     }
-    if (bearing.length > 1)
-      for (const s of [0, 1]) {
-        const prev = feet.at(s - 4)!,
-          next = feet.at(s - 2)!;
-        const y0 = Math.max(prev.hi, next.hi),
-          y1 = Math.min(way.points[prev.bearing][1] + top - head, high);
-        if (y1 - y0 < 2) continue;
-        const n = Math.ceil((y1 - y0) / 4.2);
-        const point = (f: typeof prev, k: number) =>
-          new V(f.x, y0 + ((y1 - y0) * k) / n, f.z);
-        for (let k = 0; k < n; k++) {
-          const a = (k + bearing.length + s) % 2;
-          box(point(prev, k + a), point(next, k + 1 - a), 0.18, 0.19, 0x8d5934);
-        }
-      }
+    if (naturalRise < 1) throw Error("No exposed same-bank face " + i);
+    let socket: T.Vector3 | undefined;
+    for (let u = r + 0.1; !socket && u <= 5.6; u += 0.05)
+      socket = anchor(u, top - head / 2, "beam");
+    if (!socket) throw Error("Missing bank beam bearing " + i);
+    box(at(i, -r, top - head / 2), socket, head, head, 0x71482d);
+    // The knee is a straight timber in the same transverse frame. Its
+    // lower pin must intersect dry bank rock, not the water surface.
+    let pin: T.Vector3 | undefined;
+    const nose = -post - 0.06;
+    for (let u = 0.26; !pin && u <= 5.6; u += 0.05) {
+      const dy = top - head * 0.7 - (u - nose) * 0.91;
+      if (way.points[i][1] + dy < 0.48) break;
+      pin = anchor(u, dy, "knee");
+    }
+    if (!pin) throw Error("Missing bank knee bearing " + i);
+    box(at(i, nose, top - head * 0.7), pin, 0.26, 0.27, 0x865339, 0.035);
   }
   return { positions, indices, shades, feet, bearing, deckIndices };
 }

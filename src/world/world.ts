@@ -353,7 +353,22 @@ export class WorldCore {
             (id ? networkId(id) : SITE_IDS[area(p.x,p.z,p.y)]) === location.region &&
             location.layer === (id || p.y <= 30 ? "L0" : "L+1") &&
             !pool(p) && !this.phys.canStand(p)) {
+          // A new tree can occupy exactly the old standing point. Only
+          // use an adjacent patch of the same layer and site, after real
+          // capsule, water and terrain support checks. No general warp.
+          const ring = riverPass.rootSpace(p.x,p.z,p.y);
           p.y = y;
+          if (ring.length && !this.phys.canStand(p)) {
+            for (const [u,level,v] of ring) {
+              const q = new V(u, level, v);
+              if (withinWorld(u,v) && this.identify(q) === location.region &&
+                  this.layer(q) === location.layer && !pool(q) && this.phys.canStand(q) &&
+                  Math.abs(this.phys.surface(u,level,v)-level) < .05) {
+                p.copy(q);
+                break;
+              }
+            }
+          }
           reprojected = true;
         }
       }

@@ -1,6 +1,6 @@
 import {trialScatter} from "./scatter-trial";
 export {reserveMeadow,type MeadowMask} from "./scatter-trial";
-import { reserved } from "./land";
+import { reserved, riverPass } from "./land";
 import * as T from "three";
 import { height, path, cos, sin, hypot, clamp, PI } from "./land";
 import { time, day } from "./sky";
@@ -52,7 +52,7 @@ varying vec3 v;uniform float day;void main(){gl_FragColor=vec4(v*mix(vec3(.21,.2
         y = height(x, z),
         p = path(x, z);
       if (
-        reserved(x, z) ||
+        reserved(x, z) || riverPass?.cliff(x,z) ||
         hypot(x - 38, z - 76) < 15 ||
         hypot(x - 130, z + 142) < 8 ||
         y < 0.58 ||

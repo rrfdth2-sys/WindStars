@@ -9,7 +9,7 @@ import { chromium } from "playwright";
 const [id, lane, run] = process.argv.slice(2);
 assert(
   /^[a-z0-9][a-z0-9_-]{1,48}$/.test(id) &&
-    ["edge", "rooms", "map", "field", "profile", "broken", "ravine", "footing", "footcontrol"].includes(lane) &&
+    ["edge", "rooms", "map", "field", "profile", "broken", "ravine", "footing", "footcontrol", "bank"].includes(lane) &&
     /^[a-z0-9_-]{1,36}$/.test(run),
 );
 const root = path.resolve(".studio-build/f/production", id),
@@ -173,7 +173,7 @@ async function runAt(key, position, fn, opts = {}) {
     serviceWorkers: "block",
     viewport,
     isMobile: true,
-    deviceScaleFactor: lane === "ravine" ? 0.7 : 1,
+    deviceScaleFactor: lane === "ravine" || lane === "bank" ? 0.7 : 1,
     hasTouch: true,
     storageState: {
       cookies: [],
@@ -737,7 +737,8 @@ async function profile() {
 }
 async function ravine() {
   const { walkRavine } = await import("./v01-ravine-touch.mjs");
-  await walkRavine({runAt, root, proof, save, unchanged, district, frames, sha});
+  if(lane==="bank") report.scope="Old stone bridge to dry saddle, through the changed south-bank path to x229 z84, then reverse. Not a full village test.";
+  await walkRavine({runAt, root, proof, save, unchanged, district, frames, sha, short:lane==="bank"});
 }
 async function footing() {
   const { oldRavineSaves } = await import("./v01-ravine-touch.mjs");
@@ -751,7 +752,7 @@ async function footcontrol() {
   await oldRavineSaves({runAt, unchanged, district, control:true});
 }
 try {
-  await { edge, rooms, broken, map, field, profile, ravine, footing, footcontrol }[lane]();
+  await { edge, rooms, broken, map, field, profile, ravine, bank:ravine, footing, footcontrol }[lane]();
   report.status = "PASS scoped WebGL only";
 } catch (e) {
   report.failed = String(e).slice(0, 320);

@@ -19,7 +19,7 @@ const smooth = (v: number) => {
   return t * t * (3 - 2 * t);
 };
 
-// Reusable U-shaped relief cap: roots, terrain vertices, approach colouring,
+// Local shoulder pockets: roots, terrain vertices, approach colouring,
 // collision and the surface chart read one clipped, non-destructive survey.
 export function ravineTransition(
   d: District,
@@ -35,7 +35,7 @@ export function ravineTransition(
     return at(x, 4.3 + j * 0.233, river(x) + 9);
   });
   const start = at(127, 4.3, 23.7),
-    end = at(223, 14.0, 50);
+    end = at(219.1, 22.06, 32);
   const deck: Way = {
     id: "ravine-walk-v1",
     title: "碧峡栈道",
@@ -53,11 +53,13 @@ export function ravineTransition(
       ...trace(
         [
           original.at(-1)!,
-          at(208, 18.04, 17.8),
-          at(212.9, 17.7, 23.7),
-          at(216.7, 16.72, 31.4),
-          at(218, 15.46, 39.5),
-          at(220, 14.53, 46),
+          // Follow the existing south escarpment to its low saddle. These
+          // stations are metres above the channel, not over the village lawn.
+          at(207.5, 18.65, river(207.5) + 9.24),
+          at(212, 19.79, river(212) + 9.8),
+          at(216, 20.73, river(216) + 10.6),
+          at(218.1, 21.25, river(218.1) + 11.8),
+          at(219.1, 21.71, river(219.1) + 14.1),
           end,
         ],
         0.46,
@@ -75,10 +77,13 @@ export function ravineTransition(
     ]),
     trace([
       end,
-      at(228, 14.48, 56),
-      at(231, 16.3, 67),
-      at(229, 17.43, 74),
-      at(229, 17.72, 84),
+      at(218.5, 22.87, 37),
+      at(218.2, 23.97, 44),
+      at(218.8, 23.88, 51),
+      at(220, 22.36, 60),
+      at(222.4, 20.89, 68),
+      at(226.8, 19.2, 76),
+      at(229, 17.97, 84),
       at(231, 18.56, 96),
       at(235, 20.1, 105),
       at(236, 20.45, 118),
@@ -88,6 +93,25 @@ export function ravineTransition(
       main,
     ]),
   ];
+  // Small soil pockets on the upper lip. The channel, lower walls and
+  // geology between pockets retain their original metre-grid elevations.
+  // A patch can shave a crest by at most 2.2 m, never raise a cliff face.
+  const shelves = [
+    [144, 31],
+    [163, -20],
+    [172, 12],
+    [185, 13],
+    [196, -21],
+    [207, 31],
+    [208, -20],
+    [230, 44],
+    [230, -9],
+    [240, 42],
+    [253, 44],
+    [252, -19],
+    [265, 46],
+    [268, -5],
+  ].map(([x, z]) => ({ x, z, crown: base(x, z) }));
   const bounds: Bounds = [104, -76, 292, 142];
   const count = (bounds[2] - bounds[0] + 1) * (bounds[3] - bounds[1] + 1);
   const field: Field = {
@@ -138,10 +162,10 @@ export function ravineTransition(
         }
     }
   };
-  for (const a of approaches) raster(a, earth, level, 11);
+  for (const a of approaches) raster(a, earth, level, 14);
   raster(deck.points, timber, deckY, 7);
   // The wet bed and bank are fixed, including the 10.5 m inlet buffer.
-  // The low terrace fades into the untouched northern ridge / open meadows.
+  // A clear uphill bank is not a request to regrade the opposite cliff.
   for (let x = bounds[0]; x <= bounds[2]; x++) {
     let z0 = river(x),
       head = 0;
@@ -155,14 +179,12 @@ export function ravineTransition(
         head = y + k * (h - y);
         break;
       }
-    const east = smooth((x - 124) / 27) * smooth((292 - x) / 22);
-    const flared = smooth((x - 217) / 32) * smooth((273 - x) / 17);
+    const local = shelves.filter((p) => Math.abs(x - p.x) < 8.5);
     for (let z = bounds[1]; z <= bounds[3]; z++) {
       const key = indexOf(bounds, x, z),
         bank = Math.abs(z - z0);
-      const belt =
-        east * smooth(((z < z0 ? 65 : 71) - bank) / 19) * smooth((91 - z) / 14);
-      if (!belt && earth[key] >= 11 && timber[key] >= 7) continue;
+      const patches = local.filter((p) => Math.abs(z - p.z) < 8.5);
+      if (!patches.length && earth[key] >= 14 && timber[key] >= 3.5) continue;
       const old = base(x, z);
       if (old <= head + 1.2 || (x < 245 && bank < 9.5)) continue;
       if (x >= 245 && x <= 256 && bank <= 11.75) continue;
@@ -174,34 +196,58 @@ export function ravineTransition(
         })
       )
         continue;
-      const relief = Math.max(0, bank - 7);
-      const ripples =
-        1.28 * Math.sin(0.099 * x + 0.052 * z) +
-        0.73 * Math.cos(0.15 * z - 0.069 * x) +
-        0.34 * Math.cos(0.21 * x + 0.17 * z);
-      const cap =
-        head +
-        0.97 +
-        relief * 0.46 +
-        smooth(relief / 14) * ripples +
-        flared * 13.25 * (1 - smooth((bank - 11) / 52));
-      let y = old - Math.max(0, old - cap) * belt;
+      let y = old;
+      if (bank > 16)
+        for (const patch of patches) {
+          const radius = Math.hypot(x - patch.x, z - patch.z);
+          const weight =
+            smooth((8.5 - radius) / 6.0) * smooth((bank - 16) / 2.5);
+          const cap =
+            patch.crown -
+            1.55 -
+            0.017 * radius * radius +
+            0.18 * Math.sin(x * 0.54 + z * 0.31);
+          y = Math.min(y, old - Math.min(2.2, Math.max(0, old - cap)) * weight);
+        }
       // Soft shoulders go to full bearing width at the two thresholds. Do
       // not cut the old stone bridge, the survey pin or original village gate.
-      if (earth[key] < 11) {
+      if (earth[key] < 14) {
         const r = earth[key],
           landing = timber[key] < 3 && endGap[key] < 1.2;
         const spread =
-          smooth((9 - r) / 6.5) *
+          (level[key] > y && timber[key] < 6
+            ? smooth((4.4 - r) / 1.9)
+            : smooth((9 - r) / 6.5)) *
           smooth((x - 108.3) / 4) *
           (1 - smooth((x - 235) / 5) * smooth((z - 120) / 8));
-        y += (level[key] - y) * (landing ? 1 : spread);
+        // Ease the saddle cut into bedrock instead of flattening the rim.
+        // 2.3 m inner shoulder then a rounded toe; the 2.18 rise/run
+        // describes the unwalkable rock face, not the path's grade.
+        const pad = Math.max(0, r - 2.3),
+          run = pad * 2.18 - 0.8 * (1 - Math.exp(-2.71 * pad));
+        const drop = y - level[key];
+        const taper = (1 - smooth((z - 59) / 13)) * smooth((x - 175) / 15);
+        const saddle = y - Math.max(0, drop - run) * smooth((14 - r) / 1.7);
+        if (!landing && drop > 0)
+          y += (saddle - y) * taper + (level[key] - y) * spread * (1 - taper);
+        else y += (level[key] - y) * (landing ? 1 : spread);
       }
       if (timber[key] < 7) {
-        const clearance = 0.018 + smooth((endGap[key] - 0.65) / 2.35) * 1.12;
+        const clearance = 0.018 + smooth((endGap[key] - 0.65) / 2.35) * 0.72;
         const edge = deckY[key] - clearance;
-        const desired = endGap[key] < 1.2 ? edge : Math.min(y, edge);
-        y += (desired - y) * smooth((6.5 - timber[key]) / 3.6);
+        const desired =
+          endGap[key] < 0.7 && earth[key] < timber[key]
+            ? level[key] - 0.018
+            : endGap[key] < 1.2
+              ? edge
+              : Math.min(y, edge);
+        // Only mill an abutment beneath the deck itself. Maintain the wall
+        // immediately uphill so the outriggers can bear in natural rock.
+        y +=
+          (desired - y) *
+          (endGap[key] < 1.2
+            ? smooth((3.5 - timber[key]) / 1.1)
+            : smooth((2.38 - timber[key]) / 0.62));
       }
       if (y !== old) field.heights[key] = y;
     }
@@ -244,6 +290,33 @@ export function ravineTransition(
       ((1 - dx) * grid[i + width] + dx * grid[i + width + 1]) * dz
     );
   };
+  // Seeded meadow batches share a cached grade mask. Do not draw turf
+  // or place trees on a near-vertical face merely because it is above water.
+  const grades = new Uint8Array(count);
+  // These exist only after the scene actually instantiates its trunks.
+  // A prior dry footpoint is not permission to rescue an arbitrary fall.
+  let stems: { x: number; z: number; scale: number }[] = [];
+  const occupiedRoot = (x: number, z: number, y: number) =>
+    stems.some((o) => Math.hypot(x - o.x, z - o.z) < 0.33 + 0.3 * o.scale) &&
+    Math.abs(y - sample({ bounds, heights: [], tints: {} }, x, z, base)) < 0.08;
+  const cliff = (x: number, z: number) => {
+    if (!inside(x, z) || x < 125 || x > 275 || Math.abs(z - river(x)) > 54)
+      return false;
+    const u = Math.floor(x),
+      v = Math.floor(z),
+      k = indexOf(bounds, u, v);
+    if (!grades[k]) {
+      const a = h(u, v),
+        b = h(u + 1, v),
+        c = h(u, v + 1),
+        t = h(u + 1, v + 1);
+      grades[k] =
+        Math.max(Math.hypot(b - a, c - a), Math.hypot(c - t, b - t)) > 0.58
+          ? 2
+          : 1;
+    }
+    return grades[k] === 2;
+  };
   const dry = (x: number, z: number) => near(earth, x, z);
   const clear = (x: number, z: number, pad = 0) =>
     near(timber, x, z) < 2.1 + pad || dry(x, z) < 1.6 + pad;
@@ -277,14 +350,41 @@ export function ravineTransition(
       cz + Math.max(-0.9, Math.min(0.9, z - cz)),
     );
   };
+  const rootSpace = (x: number, z: number, y: number) => {
+    if (!occupiedRoot(x, z, y) || y < 0.4) return [];
+    const around: Point[] = [];
+    for (const dist of [0.78, 1.15, 1.4])
+      for (let i = 0; i < 12; i++) {
+        const t = (i * Math.PI) / 6,
+          a = x + dist * Math.cos(t),
+          b = z + dist * Math.sin(t),
+          v = h(a, b);
+        if (
+          v > 0.5 &&
+          Math.abs(v - h(x, z)) <= 0.55 * dist &&
+          !cliff(a, b) &&
+          !clear(a, b, 1)
+        )
+          around.push(at(a, v, b));
+      }
+    return around;
+  };
   const restoredGround = (x: number, z: number, y: number) => {
-    if (!changed(x, z) || y < 0.4) return;
+    if (y < 0.4) return;
+    if (occupiedRoot(x, z, y)) return h(x, z);
+    if (!changed(x, z)) return;
     const old = sample({ bounds, heights: [], tints: {} }, x, z, base);
     if (Math.abs(old - y) > 0.42 || Math.abs(h(x, z) - y) < 0.42) return;
     return h(x, z);
   };
   return {
-    version: 1,
+    version: 2,
+    shelves,
+    attachStems: (batch: typeof stems) => {
+      stems = batch;
+    },
+    rootSpace,
+    cliff,
     deck,
     approaches,
     height: h,
@@ -316,28 +416,19 @@ export function hillsideClusters(
   let seed = 0x5a162b91;
   const pick = () =>
     (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296;
-  const roots = [
-    [149, -11],
-    [172, 22],
-    [192, -37],
-    [208, 48],
-    [228, -12],
-    [245, 57],
-    [266, 54],
-    [255, -1],
-  ];
+  const roots = pass.shelves.map((o) => [o.x, o.z]);
   for (const [ox, oz] of roots) {
-    for (let i = 0; i < 6; i++) {
-      const isTree = i < 2,
+    for (let i = 0; i < 3; i++) {
+      const isTree = i === 0,
         arr = isTree ? trees : bushes;
       if (isTree ? trees.length >= 14 : bushes.length >= 22) continue;
-      for (let j = 0; j < 14; j++) {
+      for (let j = 0; j < 30; j++) {
         const angle = pick() * Math.PI * 2,
-          r = 0.5 + pick() * 8,
+          r = 0.4 + pick() * 5,
           x = ox + r * Math.cos(angle),
           z = oz + r * Math.sin(angle);
         if (
-          !pass.changed(x, z) ||
+          pass.cliff(x, z) ||
           pass.clear(x, z, isTree ? 4.1 : 1.3) ||
           reserved(x, z, 1)
         )

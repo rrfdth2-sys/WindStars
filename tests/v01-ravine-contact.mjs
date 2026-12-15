@@ -19,7 +19,10 @@ export async function checkContacts({
   const { plotsClear } = await server.ssrLoadModule("/src/world/strata.ts");
   const { plants } = JSON.parse(fs.readFileSync("src/world/plots.json"));
   const blocked = plants
-    .filter(([x, z, s]) => !plotsClear(x, z) && !r.clear(x, z, s * 2.4))
+    .filter(
+      ([x, z, s]) =>
+        !plotsClear(x, z) && !r.clear(x, z, s * 2.4) && !r.cliff(x, z),
+    )
     .map(([x, z, s]) => [x, z, 0.34 * s]);
   const { trees, bushes } = hillsideClusters(r, reserved, blocked);
   assert(
@@ -32,6 +35,23 @@ export async function checkContacts({
     ({ x, z, root }) => h(x, z) - root,
   );
   assert(landings.every((e) => e > 0.05 && e < 0.2));
+  assert([...trees, ...bushes].every((o) => !r.cliff(o.x, o.z)));
+  r.attachStems(trees);
+  for (const tree of trees) {
+    const x = tree.x,
+      z = tree.z;
+    const { sample } = await server.ssrLoadModule("/src/cartography/region.ts");
+    const old = sample(
+      { bounds: [100, -80, 300, 145], heights: [], tints: {} },
+      x,
+      z,
+      b,
+    );
+    assert.deepEqual(r.rootSpace(x, z, old + 1), []);
+    const ring = r.rootSpace(x, z, old + 0.012);
+    assert(ring.length > 0);
+    assert(ring.every(([u, , v]) => Math.hypot(x - u, z - v) <= 1.401));
+  }
   let stations = 0;
   for (const way of d.ways)
     for (const [x, , z] of way.points) {
@@ -103,7 +123,7 @@ export async function checkContacts({
 
   // Walk into the real physical railing from both sides. Deck-only controls
   // must cross the edge; a painted rail or a controller clamp is not support.
-  const push = (full, ix, side) => {
+  const push = (full, ix, side, unsupported = false) => {
     const phys = new Physics();
     phys.shell(
       wood.positions,
@@ -120,16 +140,37 @@ export async function checkContacts({
       free = 0,
       rise = 0;
     const vel = new V();
+    let firstBank = null,
+      touches = 0;
     phys.warp(p);
+    // Preserve the old unsupported-drop negative as an additional isolated
+    // fixture. Remove ONLY its terrain; all tests above and below retain it.
+    if (unsupported) {
+      for (const cells of phys.chunks.values())
+        for (const c of cells) phys.world.removeCollider(c, false);
+      phys.world.updateSceneQueries();
+    }
     for (let j = 0; j < 72; j++) {
       vel.set(sideV.x * 4.62, vel.y - 9.81 * step, sideV.z * 4.62);
       phys.move(p, vel, j * step);
       if (!phys.grounded) free++;
       off = Math.max(off, p.clone().sub(o).dot(sideV));
       rise = Math.max(rise, p.y - o.y);
+      for (let k = 0; k < phys.controller.numComputedCollisions(); k++) {
+        const hit = phys.controller.computedCollision(k);
+        if (
+          hit?.collider &&
+          [...phys.chunks.values()].some(
+            (slot) => slot[0]?.handle === hit.collider.handle,
+          )
+        ) {
+          if (firstBank === null) firstBank = off;
+          touches++;
+        }
+      }
     }
     phys.world.free();
-    return { ix, side, off, free, rise };
+    return { ix, side, off, free, rise, firstBank, touches };
   };
   const held = [],
     control = [];
@@ -142,7 +183,29 @@ export async function checkContacts({
   assert(
     held.every((q) => !q.free && q.off > 1.1 && q.off < 1.34 && q.rise < 0.05),
   );
-  assert(control.every((q) => q.free > 30 && q.off > r.deck.width / 2));
+  assert(held.every((q) => !q.touches));
+  // With no rail on the landward side the capsule first falls clear, then
+  // contacts the real rock. Requiring 30 falling ticks there would reward
+  // removing the cliff. Keep that check on every exposed and isolated test.
+  assert(control.every((q) => q.off > r.deck.width / 2 && q.free > 0));
+  assert(
+    control
+      .filter((q) => q.side === 0)
+      .every((q) => q.free > 30 && q.touches === 0),
+  );
+  assert(
+    control
+      .filter((q) => q.side === 1)
+      .every((q) => q.firstBank > r.deck.width / 2 && q.touches > 0),
+  );
+  const unsupported = control
+    .filter((q) => q.side === 1)
+    .map((q) => push(false, q.ix, q.side, true));
+  assert(
+    unsupported.every(
+      (q) => q.free > 30 && q.off > r.deck.width / 2 && q.touches === 0,
+    ),
+  );
   return {
     unchanged: { wayCount: rows, stations },
     coppices: {
@@ -158,6 +221,7 @@ export async function checkContacts({
       metresPerSecond: 4.62,
       held,
       railsRemoved: control,
+      isolatedNoRailOrBank: unsupported,
     },
   };
 }

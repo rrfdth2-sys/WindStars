@@ -46,7 +46,7 @@ try {
   );
   const wood = timberBend(r.deck, h);
   const out = {
-    schema: "windstars.valley-touch.1",
+    schema: "windstars.valley-touch.2",
     districtSHA: hash(input),
     source:
       "WindStars Physics + streamed metre grid, Vite SSR isolated terrain; not a WebGL or APK test",
@@ -74,6 +74,63 @@ try {
     assert.equal(y, 4.3 + i * 0.233);
     assert.equal(z, river(x) + 9);
   }
+  // Eligibility is measured against the untouched *same* bank across the
+  // actual 3.6 m deck, not against our cut, the opposite bank or a path tag.
+  const sections = edges(r.deck);
+  const bank = wood.feet
+    .filter((f) => f.type === "beam")
+    .map((beam) => {
+      const i = beam.bearing;
+      const [x, y, z] = points[i],
+        [water, rock] = sections[i];
+      const knee = wood.feet.find((o) => o.bearing === i && o.type === "knee");
+      const raw = ([a, , b1]) => b(a, b1);
+      const rise = raw(rock) - raw(water);
+      const drop = y - Math.max(0, raw(water));
+      assert(water[2] > river(water[0]) && rock[2] > river(rock[0]));
+      assert(
+        knee &&
+          knee.lo > 0.45 &&
+          beam.cross > r.deck.width * 0.5 &&
+          knee.cross > 0,
+      );
+      assert(
+        rise / r.deck.width > 0.8 &&
+          drop > 3 &&
+          beam.cross <= 5.6 &&
+          knee.cross < beam.cross,
+      );
+      return {
+        i,
+        x,
+        z,
+        y,
+        grade: rise / r.deck.width,
+        drop,
+        upperSocket: beam.cross,
+        lowerSocket: knee.cross,
+      };
+    });
+  assert(bank.length === wood.bearing.length - 2);
+  const sill = wood.feet.filter((f) => f.type === "sill");
+  assert(
+    sill.length === 4 &&
+      sill.every((f) => f.bearing === 0 || f.bearing === points.length - 1),
+  );
+  assert.throws(
+    () =>
+      timberBend(r.deck, (x, z) =>
+        Math.abs(x - 184.66) < 5 && z > river(x) + 9 ? 0 : h(x, z),
+      ),
+    /Missing bank beam bearing 45/,
+  );
+  out.bank = {
+    measurement:
+      "B25 pre-cut points at both deck edges on +z side of river. Drop to higher of river level and ground, metres. Grade is rise/run.",
+    sections: bank,
+    sills: sill.length,
+    lostUphillRock: "REJECTED with opposite bank unchanged",
+  };
   const spans = [...r.approaches, points].map((arr) => {
     let length = 0,
       worst = 0;
@@ -88,6 +145,47 @@ try {
     assert(worst <= 0.22);
     return { length, peakStationGrade: worst };
   });
+  const slope = (g, x, z) =>
+    Math.hypot(
+      (g(x + 1, z) - g(x - 1, z)) / 2,
+      (g(x, z + 1) - g(x, z - 1)) / 2,
+    );
+  const walls = { examined: 0, unchanged: 0, steepBefore: 0, stillSteep: 0 };
+  const lip = { examined: 0, gentleBefore: 0, gentleNow: 0, maxTrim: 0 };
+  for (let x = 125; x <= 271; x++)
+    for (let z = -64; z < 86; z++) {
+      const d = Math.abs(z - river(x));
+      if (d > 9.5 && d <= 16) {
+        walls.examined++;
+        if (h(x, z) === b(x, z)) walls.unchanged++;
+        if (slope(b, x, z) > 1) {
+          walls.steepBefore++;
+          if (slope(h, x, z) > 1) walls.stillSteep++;
+        }
+      }
+      if (
+        d > 16 &&
+        r.dry(x, z) >= 13.9 &&
+        r.shelves.some((p) => Math.hypot(p.x - x, p.z - z) < 8.5)
+      ) {
+        lip.examined++;
+        if (slope(b, x, z) < 0.58) lip.gentleBefore++;
+        if (slope(h, x, z) < 0.58) lip.gentleNow++;
+        assert(h(x, z) <= b(x, z));
+        lip.maxTrim = Math.max(lip.maxTrim, b(x, z) - h(x, z));
+      }
+    }
+  assert(
+    walls.unchanged > 0.93 * walls.examined &&
+      walls.stillSteep > 0.97 * walls.steepBefore,
+  );
+  assert(lip.gentleNow > lip.gentleBefore && lip.maxTrim <= 2.2 + 1e-8);
+  out.terrain = {
+    scope:
+      "1 m grid x125..271 z-64..85. Walls: 9.5 < |z-river| <=16 m, steep >100%. Lips: >16 m and within surveyed 8.5 m shelter pockets excluding earth cuts. Gentle gradient <58%; not an automatic planting permit.",
+    walls,
+    lip,
+  };
   const groundCount = wood.feet.length;
   assert.equal(groundCount, wood.bearing.length * 2);
   for (const { x, z, lo, hi } of wood.feet) {
@@ -181,6 +279,29 @@ try {
     median: [quant(before, 0.5), quant(after, 0.5)],
     p95: [quant(before, 0.95), quant(after, 0.95)],
     profilesAt45: [245, 248, 251, 255].map((x) => [x, b(x, 45), h(x, 45)]),
+  };
+  const local = [];
+  for (const p of r.approaches) {
+    const rows = edges({ points: p, width: 2.2 });
+    let cross = 0,
+      warp = 0,
+      samples = 0;
+    for (let i = 0; i < p.length; i++) {
+      const [x, , z] = p[i];
+      if (z > 84) continue; // The unchanged far bend is not being admitted as a prefab.
+      samples++;
+      const [a, c] = rows[i].map(([u, , v]) => h(u, v));
+      cross = Math.max(cross, Math.abs(a - c) / 2.2);
+      warp = Math.max(warp, Math.abs((a + c) / 2 - h(x, z)));
+    }
+    assert(samples && cross <= 0.2 && warp <= 0.05);
+    local.push({ samples, cross, warp });
+  }
+  out.road = {
+    width: 2.2,
+    extent:
+      "West and changed east trough through z84 only. Far bend prefab HOLD.",
+    local,
   };
   const { initPhysics, Physics, step } =
     await server.ssrLoadModule("/src/physics.ts");

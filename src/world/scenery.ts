@@ -80,7 +80,7 @@ export function scenery(scene: T.Scene, phys: Physics, collection: T.Object3D) {
   // The original seeded layout is frozen in plots.json. It is independent
   // of the number of mesh primitives used for each tree or stone.
   for (const [x, z, s, angle, pink] of survey.plants) {
-    if (plotsClear(x, z) || riverPass?.clear(x,z,2.4*s)) continue;
+    if (plotsClear(x, z) || riverPass?.clear(x,z,2.4*s) || riverPass?.cliff(x,z)) continue;
     const y = x === 41 && z === -14 ? 36 : height(x, z);
     const high = y > 23 && !pink;
     const name = high ? "Pine_2" : "CommonTree_1";
@@ -93,7 +93,7 @@ export function scenery(scene: T.Scene, phys: Physics, collection: T.Object3D) {
           : 0xa8d763;
     place(name, x, z, 1.24 * s, angle, y - 0.1, false, tint);
     blockers.push([x, z, 0.34 * s, y, y + 5 * s]);
-    if (s > 1.1 && y < 36 && !reserved(x + 1.2, z) && path(x + 1.2, z) > 2.1) {
+    if (s > 1.1 && y < 36 && !riverPass?.cliff(x+1.2,z) && !reserved(x + 1.2, z) && path(x + 1.2, z) > 2.1) {
       place(
         x < -86 ? "Fern_1" : "Bush_Common_Flowers",
         x + 1.2,
@@ -107,6 +107,7 @@ export function scenery(scene: T.Scene, phys: Physics, collection: T.Object3D) {
     const {trees,bushes}=hillsideClusters(riverPass,reserved,blockers);
     for(const o of [...trees,...bushes])
       place(o.model,o.x,o.z,o.scale,o.yaw,o.root,false,o.tint);
+    riverPass.attachStems(trees);
     for(const o of trees)
       blockers.push([o.x,o.z,.30*o.scale,o.root,o.root+4*o.scale]);
   }
@@ -122,7 +123,7 @@ export function scenery(scene: T.Scene, phys: Physics, collection: T.Object3D) {
       y - 0.3 * s,
     );
     if (s > 0.9) blockers.push([x, z, s * 0.8, y - 1, y + s * 0.78]);
-    if (s > 1.7 && y < 37 && path(x, z) > 4)
+    if (s > 1.7 && y < 37 && !riverPass?.cliff(x,z+s*.85) && path(x, z) > 4)
       place("Flower_3_Group", x, z + s * 0.85, 0.36, angle);
   }
   for (const [x, z, y, r] of islands)

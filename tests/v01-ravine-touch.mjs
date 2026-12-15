@@ -15,6 +15,7 @@ export async function walkRavine({
   district,
   frames,
   sha,
+  short = false,
 }) {
   const data = JSON.parse(fs.readFileSync(path.join(root, "districts.json")));
   const d = data.find((q) => q.id === "creekwind");
@@ -38,13 +39,27 @@ export async function walkRavine({
     deck = pass.deck.points;
   const planar = (q) => [q[0], q[2]];
   const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+  const saddle = east.findIndex((p) => p[0] === 229 && p[2] === 84);
+  if (short) assert(saddle > 0);
   const legs = [
     ["west", west, 5],
     ["planks", deck.slice(0, 27), 2],
     ["old-end", deck.slice(26, 64), 2],
     ["landing", deck.slice(63), 2],
-    ["creekwind", east.concat(main.points.slice(1, 9)), 6],
+    short
+      ? ["saddle", east.slice(0, saddle + 1), 5]
+      : ["creekwind", east.concat(main.points.slice(1, 9)), 6],
   ];
+  const expectedMetres =
+    2 *
+    legs.reduce(
+      (m, [, points]) =>
+        m +
+        points
+          .slice(1)
+          .reduce((s, p, i) => s + dist(planar(p), planar(points[i])), 0),
+      0,
+    );
   const entry = await runAt(
     "across",
     seed,
@@ -221,6 +236,7 @@ export async function walkRavine({
         const rows = trace.observations;
         log.trace = {
           sha256: sha(raw),
+          expectedMetres,
           samples: rows.length,
           events: trace.events.length,
           metres: 0,
@@ -240,7 +256,8 @@ export async function walkRavine({
         save();
       }
       assert(
-        log.trace.metres > 495 &&
+        log.trace.metres > (short ? expectedMetres * 0.98 : 495) &&
+          log.trace.metres < expectedMetres * 1.04 &&
           log.trace.maxStep < 1.1 &&
           log.trace.events === 20 &&
           !log.trace.lostControl &&
@@ -273,15 +290,16 @@ export async function oldRavineSaves({
       6.739674302523755,
       16.07,
     ],
-    // Original old-world dry shoulder, not an arbitrary elevated save.
+    // A genuine dry, walkable lip on the opposite side is the camera
+    // only. It must not be an input to the +u bank socket calculation.
     [
-      "shoulder",
-      [245, 44.77401400289264 + 0.012, 44],
+      "lip",
+      [196, 23.285912634830673 + 0.012, -23],
       jade,
-      "L+1",
-      -1.06,
-      44,
-      20.7723512693519,
+      "L0",
+      2.78,
+      -23,
+      21.085912634830674,
     ],
     [
       "east",
@@ -290,11 +308,20 @@ export async function oldRavineSaves({
       "L0",
       -1.03,
       45,
-      21.34922101666934,
+      56.15625269398553,
+    ],
+    [
+      "trunk",
+      [145.43, 12.84719907301688 + 0.012, 29.95],
+      jade,
+      "L0",
+      1.17,
+      29.95,
+      11.656641154329735,
     ],
   ];
   for (const [key, old, region, layer, yaw, expectZ, expectY] of samples) {
-    if (control && key === "shoulder") continue; // Original >200% bank slope.
+    if (control && key !== "trunk") continue; // Other controls retained at 1038899.
     const local = region === jade ? origin : [0, 0, 0];
     const seed = { region, layer, yaw, xyz: old.map((v, i) => v - local[i]) };
     await runAt(
@@ -325,7 +352,7 @@ export async function oldRavineSaves({
         assert.equal(restored.region, region);
         assert.equal(restored.layer, "L0");
         assert(
-          Math.abs(x - old[0]) < 0.05 &&
+          Math.abs(x - (key === "trunk" ? 146.21 : old[0])) < 0.05 &&
             Math.abs(z - expectZ) < 0.05 &&
             Math.abs(y - expectY) < 0.16,
           JSON.stringify({ x, y, z, expectZ, expectY }),
