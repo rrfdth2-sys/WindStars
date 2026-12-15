@@ -2,6 +2,9 @@
 
 ## 最新跨会话交接 · 2026-12-13（优先于下文历史）
 
+### 铁路 QA8 已私发，QA9 按真机反馈修正 · 2026-12-15 UTC+8
+QA8 [源码](https://github.com/rrfdth2-sys/WindStars/commit/13f2aa40fa943f4e21d980b8e0b38d290e0ac4c8)及[签名包触屏回执](https://github.com/rrfdth2-sys/WindStars/blob/71abdaef7c50f1aa8c194211c31fcce8fdd589df/checks/m01game/rail-qa8-combined.json)，可同签覆盖 QA7。实测连续右、右、左转，锁定后放行，升降 2.8m，实体导向牌；Android 安装性能未测。用户随后截图报告低环缓坡 41.10m 的高低环交叠及无法手动倒车，已由同一负责人从 QA8 开始修复，不重复派发；修复同一包验收，冻结 B25 不改。R01 R2 隔离审计 13/13、补丁 19/19；R02 独立物理站台样本通过，原件与详细回执私有，未接入运行包。
+
 ### 铁路 V1（QA7）合包已私发 · 2026-12-15 UTC+8
 精确源码 `ba528e08`，[最终签名包生产触屏回执](https://github.com/rrfdth2-sys/WindStars/blob/adeac3e99e56e502ef22b16894b06349f6f38fec/checks/m01game/rail-qa7-combined.json)。四站地图、双单向线、高低两环、四向实体转盘、2.8m 升降、手动及自动改目的地/取消/接管均有对应回执；重新启动为停稳重置，不持久化转盘中途。精确 QA7 与 QA6 同专用证书，vCode7；SHA256 `d5c8dd85cc930033e6a292b9125d3b84147c71fa6699f5fcb6df32cdaa8a2165`。仅私发，原生 Android 安装/性能待测，冻结 B25 不变；外部 R01 R2 和 R02 部件未接进该包。
 
