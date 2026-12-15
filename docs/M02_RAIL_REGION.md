@@ -25,3 +25,16 @@ CHROMIUM=/path/to/chromium node tests/m02-rail-region-browser.mjs
 - [浏览器合同回执](../checks/m02-rail-region/browser-contract.json)：Node Forge 与 Chromium WebCrypto 的区域和端口指纹逐项一致。哈希绑定原始几何而非解析器浮点截面；实际接缝仍以采样验证。不是 Android 或游戏运行测试。
 - 基座：`5ba4fdffc9c5510cefe564d538ff3281af0eb0a2`。QA10 `59e3267` 的空转盘呼叫未改变该几何合同；本分支不接管它。
 - 下一步由首段实景候选提供真实可建端口及加载生命周期，再由既有运行时正向验证跨区进入、倒车/折返、阻挡与卸载后的旧权限。实际跨区游戏、碰撞、Android、安装包：NOT RUN。
+
+## 首段精确线路的只读复核
+
+`e5ed20b` 线路与 `6166eb4` 地面勘测绑定，读取 `6965ad9` 地图投影，不另造场景或改旧世界。现有东草甸、溪风村旧区 ID 不变；本线跨越 x=248 是同一条 L0 轨道和车辆标识，不是传送或新跨区授权。详见[实际数据 L1 回执](../checks/m02-rail-region/exact-survey-atlas.json)。
+
+```sh
+node tests/m02-rail-survey-atlas.mjs \
+  <e5ed20b 的 creekwind-south.json> <6166eb4 的 creekwind-south-ground.json> \
+  <与勘测哈希一致的 districts.json> <6965ad9 世界投影源码目录>
+```
+
+- 可选 `runs[].direction: "both"` 只向地图表示地方线上可以有反馈的双向行程；运行时仍检查实体许可、占用和速度。显示已接受的行程时用真实的 `fromM`、`toM`，**不得排序后再传入**，否则西行箭头会指向东。默认方向、边界假设和宿主权限不变。
+- 两个车站使用测绘里程，不改原导航锚点，不产生传送权限。用实际终端 pin 做合成扩建负例，不生成真实附加线路，也没有自动通行。实际跨区实载、施工碰撞、旧档读取和 Android 均由之后独立验收。

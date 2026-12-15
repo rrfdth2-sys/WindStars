@@ -1,0 +1,79 @@
+{
+  "schema": "windstars.m02.exact-survey-atlas/1",
+  "scope": "L1 exact surveyed data + canonical map projection/evidence; mounted game/Rapier/Android NOT RUN",
+  "source": {
+    "layoutCommit": "e5ed20bcabccc4795ea0f006b32beaf653a67fcd",
+    "surveyCommit": "6166eb447a26746c6ee05341615f94bf82228b2e",
+    "registrySeedCommit": "67f39ce8c9977cb3629163ad5bf27284ed8eec83",
+    "worldCommit": "6965ad94cb706f301705201e1b56b5284c541cb5",
+    "geometrySha256": "709f87093f31bee1e0dc2e3f3937dfc63fe3c111c0e22048d203bce4b7a13f6e",
+    "surveySha256": "6317fece0d0b6c827297a9e04008c3c19b948421abeb7408705c46f3e4b5ce8a",
+    "districtsSha256": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4"
+  },
+  "line": "m02.east-meadow.creekwind-sw",
+  "layer": "L0",
+  "runLengthM": 79.47693739482455,
+  "railEdges": 7,
+  "stops": [
+    {
+      "id": "m02.east-meadow",
+      "atlasId": "atlas/rail/m02.creekwind-south/m02.east-meadow",
+      "region": "windstars.base.site.meadow",
+      "sM": 3.6,
+      "xyz": [
+        240.85100698156552,
+        23.74,
+        137.7844194813113
+      ]
+    },
+    {
+      "id": "m02.creekwind-sw",
+      "atlasId": "atlas/rail/m02.creekwind-south/m02.creekwind-sw",
+      "region": "windstars.base.network.creekwind",
+      "sM": 75.87693739482455,
+      "xyz": [
+        306.36907608426213,
+        20.03,
+        116.88728293729913
+      ]
+    }
+  ],
+  "boundary": {
+    "sM": 11.098216522515624,
+    "xyz": [
+      247.99999999999997,
+      24.03318363191406,
+      135.74949649305208
+    ],
+    "sourceSample": {
+      "s": 11.182684658568279,
+      "x": 248.0837342172745,
+      "y": 24.043807144925374,
+      "z": 135.74634389861302
+    },
+    "sameRunBothSides": true,
+    "cartMarkerId": "m02.creekwind-south.cart",
+    "projectionErrorM": 2.842170943040401e-14,
+    "continuousLegacyAndExterior": true
+  },
+  "map": {
+    "forward": 1,
+    "authorizedReverseFixture": -1,
+    "reverseOffByDefault": true,
+    "wrongLayersRejected": 4,
+    "staleAndCanceledRouteHidden": true,
+    "newTeleportAuthorities": 0
+  },
+  "expansion": {
+    "realDeclaredPorts": [
+      "m02.east-meadow.creekwind-sw.west",
+      "m02.east-meadow.creekwind-sw.east"
+    ],
+    "realCrossRegionLinks": 0,
+    "syntheticProbeGapM": 0,
+    "autoMovementGrants": 0,
+    "staleRejected": true,
+    "originalObjectsReused": true,
+    "restoredContentHashMatches": true
+  }
+}

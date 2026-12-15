@@ -24,6 +24,9 @@ type Scope = "preview" | "world";
 type RunSpec = Readonly<{
   id: string;
   layer: Layer;
+  /** Local two-way track chart support, not movement authority. Exported
+   * regional joins are still directed tail-to-head. Defaults to forward. */
+  direction?: 1 | "both";
   gaugeM: number;
   maxGrade: number;
   minRadiusM: number;
@@ -194,6 +197,9 @@ async function compileRegion(
     q.runs.map((r) => {
       check(
         LAYERS.includes(r.layer) &&
+          (r.direction === undefined ||
+            r.direction === 1 ||
+            r.direction === "both") &&
           finite(r.gaugeM, 0.5, 1.6) &&
           finite(r.maxGrade, 0.02, 0.18) &&
           finite(r.minRadiusM, 2.5, 60) &&
@@ -335,7 +341,7 @@ async function compileRegion(
     runs: [...lanes].map(([id, { spec, lane }]) => ({
       id,
       lengthM: lane.lengthM,
-      direction: 1,
+      direction: spec.direction ?? 1,
       at: lane.at,
       spans: lane.edges.map((e) => ({
         id: e.id,
