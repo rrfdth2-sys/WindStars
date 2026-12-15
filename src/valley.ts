@@ -1,5 +1,7 @@
 import * as T from "three";
-import { PI, cos, sin, rand, height, river, hypot } from "./land";
+import { bankMesh } from "./cartography/bank-span";
+import { timberBend } from "./cartography/timber-bend";
+import { riverPass, PI, cos, sin, rand, height, river, hypot } from "./land";
 import { group, mesh, glow, cyl, blue, blur, V } from "./art";
 import { Physics } from "./physics";
 import { day } from "./sky";
@@ -102,7 +104,11 @@ export function valley(
       }
     }
   }
-  for (let j = 0; j < 58; j++) {
+  if(riverPass){
+    const wood=timberBend(riverPass.deck,height);
+    scene.add(bankMesh(riverPass.deck,wood));
+    physics.shell(wood.positions,wood.indices,0,true);
+  } else for (let j = 0; j < 58; j++) {
     let x = 133 + j * 1.23,
       z = river(x) + 9,
       y = 4.3 + j * 0.233;

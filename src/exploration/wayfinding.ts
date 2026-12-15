@@ -1,5 +1,6 @@
 import * as T from "three";
-import { trial } from "../cartography/active";
+import { area, riverPass } from "../land";
+import { districtAt, trial } from "../cartography/active";
 import { layout } from "../cartography/layout";
 import original from "../cartography/world.json";
 import { pool } from "../cartography/water/map";
@@ -298,6 +299,14 @@ export class CaveGuide {
     }
     const plan = this.plan;
     if (!plan) return;
+    // Retain the owner's cave target, but do not show a false “broken
+    // road” warning over an unrelated, usable surface route or village.
+    if(riverPass && layer==="L0" && (plan.state==="outside"||plan.state==="wet") &&
+      (area(p.x,p.z,p.y)===6 || riverPass.clear(p.x,p.z,4) ||
+       districtAt(p.x,p.z)?.id==="creekwind")) {
+      this.hud.hidden=true;
+      return;
+    }
     const mark = wayMarks[plan.kind];
     const stamp = [
       this.target.id,

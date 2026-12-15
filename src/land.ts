@@ -1,3 +1,4 @@
+import { ravineTransition } from "./cartography/valley-pass";
 import { cleared, pigment, raised, exteriorCell, exteriorDistricts, withinWorld } from "./cartography/active";
 import { sculptBed } from "./cartography/water/bed";
 import { cablePlaza, earthwork, perforated, cellAt } from "./cartography/cells";
@@ -19,6 +20,7 @@ export const trail = (z: number) =>
   0.55 * (z - 115) + 3 * sin((z - 115) * 0.15);
 export function path(x: number, z: number) {
   return min(
+    riverPass?.dry(x,z) ?? 999,
     abs(dist(x, z) - 91),
     z > 95 && z < 115 ? abs(x - 17 + max(0, z - 100) * 1.13) : 999,
     z > 59 && z < 110 ? abs(x + 1.15 * (z - 109)) : 999,
@@ -61,6 +63,7 @@ function rawHeight(x: number, z: number) {
 // Permanent surveyed plots. The same footprint remains when an inn is uninstalled.
 const lots = [...plots.values(), lodge];
 export function reserved(x: number, z: number, pad = 0, legacy = false) {
+  if (!legacy && riverPass?.clear(x,z,pad)) return true;
   if (!legacy && exteriorDistricts.length && !withinWorld(x,z)) return true;
   if (!legacy && (cablePlaza(x, z, pad) || cellAt(x, z)?.open || cleared(x, z))) return true;
   if (!legacy && lane(x, z) < 1.52 + pad) return true;
@@ -109,10 +112,15 @@ function baseline(x: number, z: number, legacy = false) {
     }
   return h;
 }
+export const priorSurvey = (x:number,z:number) =>
+  sculptBed(x, z, earthwork(x, z, raised(x, z, baseline)));
+// Only the exact extended corridor owns this field. No editor/old-world
+// survey change and no mutation of a frozen district, source asset or save.
+const valleyDistrict=(import.meta.env.DEV || __WS_PRIVATE_CREEK__) &&
+  exteriorDistricts.find(d=>d.id==="creekwind" && d.exterior?.tributary?.flowTo==="ravine" && d.ways.some(w=>w.id==="cw-main"));
+export const riverPass=valleyDistrict ? ravineTransition(valleyDistrict,river,priorSurvey) : undefined;
 export function height(x: number, z: number, legacy = false) {
-  return legacy
-    ? baseline(x, z, true)
-    : sculptBed(x, z, earthwork(x, z, raised(x, z, baseline)));
+  return legacy ? baseline(x,z,true) : riverPass ? riverPass.height(x,z) : priorSurvey(x,z);
 }
 export const sites = [
   ["风语草原", 0, 115],

@@ -327,7 +327,7 @@ export function bankTimber(w: Way, ground: XZ) {
   return { parts, positions, indices, shades, pierBases };
 }
 export type TimberMesh = ReturnType<typeof bankTimber>;
-export function bankMesh(w: Way, data: TimberMesh) {
+export function bankMesh(w: Way, data: Pick<TimberMesh,"positions"|"indices"|"shades">) {
   const source = new T.BufferGeometry();
   source.setAttribute(
     "position",

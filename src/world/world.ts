@@ -16,7 +16,7 @@ import { depthRegion, below, belowIds, lodge, homeId } from "./strata";
 import { caverns } from "./caverns";
 import * as T from "three";
 import { V, glow, mesh, group } from "../art";
-import { area, sites, ground } from "../land";
+import { riverPass, area, sites, ground } from "../land";
 import { plots, type Layer, type Region } from "../core/protocol";
 import { record, SITE_IDS, type Save, type Location } from "../core/save";
 import { timberHouse, STOREY } from "./timber";
@@ -333,12 +333,37 @@ export class WorldCore {
       SITE_IDS[area(p.x, p.z, p.y)] === location.region &&
       !!districtAt(p.x, p.z);
     if (legacy) p.y = ground(p.x, p.z);
+    let reprojected = false;
+    if (!legacy && riverPass && (location.layer === "L+1" || location.layer === "L0")) {
+      // A new physical rail may obstruct an old slab edge. Only project
+      // blocked contacts inward; all valid local positions stay untouched.
+      const timber = location.layer === "L0" && location.region === SITE_IDS[6]
+        ? riverPass.restoredDeck(p.x,p.z,p.y)
+        : undefined;
+      if (timber && !this.phys.canStand(p)) {
+        // At an oblique guard rail Y varies across the old slab. Re-read
+        // the exact triangle under the new footprint, not its axis height.
+        p.set(timber[0], this.phys.surface(timber[0],timber[1],timber[2]), timber[2]);
+      } else {
+        // Only an old dry ground contact with the same site identity may
+        // follow grading. Do not move an airborne, swimming or lifted save.
+        const y = riverPass.restoredGround(p.x,p.z,p.y);
+        const id = districtAt(p.x,p.z)?.id;
+        if (y !== undefined &&
+            (id ? networkId(id) : SITE_IDS[area(p.x,p.z,p.y)]) === location.region &&
+            location.layer === (id || p.y <= 30 ? "L0" : "L+1") &&
+            !pool(p) && !this.phys.canStand(p)) {
+          p.y = y;
+          reprojected = true;
+        }
+      }
+    }
     if (
       !withinWorld(p.x,p.z) ||
       p.y > 151 ||
       p.y < -34 ||
       (p.y < -10 && !below(p) && !pool(p)) ||
-      this.layer(p) !== location.layer ||
+      (this.layer(p) !== location.layer && !(reprojected && this.layer(p) === "L0")) ||
       (!legacy && this.identify(p) !== location.region)
     )
       return null;

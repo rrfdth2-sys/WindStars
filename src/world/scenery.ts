@@ -2,7 +2,8 @@ import { edgeDistance, insideRing, RENDER_EDGE, type Exterior } from "../cartogr
 import { instanceFeatures, exteriors } from "../cartography/active";
 import { terraces } from "../cartography/stations";
 import * as T from "three";
-import { height, islands, path, reserved, trail } from "../land";
+import { hillsideClusters } from "../cartography/valley-pass";
+import { riverPass, height, islands, path, reserved, trail } from "../land";
 import { blockers } from "../nature";
 import { plotsClear } from "./strata";
 import survey from "./plots.json";
@@ -79,7 +80,7 @@ export function scenery(scene: T.Scene, phys: Physics, collection: T.Object3D) {
   // The original seeded layout is frozen in plots.json. It is independent
   // of the number of mesh primitives used for each tree or stone.
   for (const [x, z, s, angle, pink] of survey.plants) {
-    if (plotsClear(x, z)) continue;
+    if (plotsClear(x, z) || riverPass?.clear(x,z,2.4*s)) continue;
     const y = x === 41 && z === -14 ? 36 : height(x, z);
     const high = y > 23 && !pink;
     const name = high ? "Pine_2" : "CommonTree_1";
@@ -102,8 +103,15 @@ export function scenery(scene: T.Scene, phys: Physics, collection: T.Object3D) {
       );
     }
   }
+  if(riverPass){
+    const {trees,bushes}=hillsideClusters(riverPass,reserved,blockers);
+    for(const o of [...trees,...bushes])
+      place(o.model,o.x,o.z,o.scale,o.yaw,o.root,false,o.tint);
+    for(const o of trees)
+      blockers.push([o.x,o.z,.30*o.scale,o.root,o.root+4*o.scale]);
+  }
   for (const [x, z, s, angle] of survey.stones) {
-    if (plotsClear(x, z)) continue;
+    if (plotsClear(x, z) || riverPass?.clear(x,z,s+1.3)) continue;
     const y = height(x, z);
     place(
       angle > 3 ? "Rock_Medium_3" : "Rock_Medium_1",

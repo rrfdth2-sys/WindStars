@@ -9,7 +9,7 @@ import { chromium } from "playwright";
 const [id, lane, run] = process.argv.slice(2);
 assert(
   /^[a-z0-9][a-z0-9_-]{1,48}$/.test(id) &&
-    ["edge", "rooms", "map", "field", "profile", "broken"].includes(lane) &&
+    ["edge", "rooms", "map", "field", "profile", "broken", "ravine"].includes(lane) &&
     /^[a-z0-9_-]{1,36}$/.test(run),
 );
 const root = path.resolve(".studio-build/f/production", id),
@@ -173,6 +173,7 @@ async function runAt(key, position, fn, opts = {}) {
     serviceWorkers: "block",
     viewport,
     isMobile: true,
+    deviceScaleFactor: lane === "ravine" ? 0.7 : 1,
     hasTouch: true,
     storageState: {
       cookies: [],
@@ -725,8 +726,12 @@ async function profile() {
     });
   }
 }
+async function ravine() {
+  const { walkRavine } = await import("./v01-ravine-touch.mjs");
+  await walkRavine({runAt, root, proof, save, unchanged, district, frames, sha});
+}
 try {
-  await { edge, rooms, broken, map, field, profile }[lane]();
+  await { edge, rooms, broken, map, field, profile, ravine }[lane]();
   report.status = "PASS scoped WebGL only";
 } catch (e) {
   report.failed = String(e).slice(0, 320);

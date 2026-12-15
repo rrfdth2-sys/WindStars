@@ -12,7 +12,7 @@ import { hasWestSpur } from "./cartography/skyways";
 import { cells } from "./cartography/cells";
 import type { Pilgrimage } from "./exploration/pilgrimage";
 import { courtIsles } from "./world/starCourt";
-import { height, path, sites, PI, islands } from "./land";
+import { riverPass, height, path, sites, PI, islands } from "./land";
 export const el = <T extends HTMLElement = HTMLElement>(id: string) =>
   document.getElementById(id) as T;
 // Cache excavation geometry once. The atlas and small radar consume the same
@@ -192,6 +192,19 @@ function backdrop(c: CanvasRenderingContext2D, l: Layer, w: WorldCore) {
         c.stroke();
       }
     }
+  }
+  if(l==="L0" && riverPass){
+    c.save();
+    for(const line of [...riverPass.approaches,riverPass.deck.points]){
+      const wood=line===riverPass.deck.points;
+      c.strokeStyle=wood?"#bb6637":"#f8e1ad";
+      c.lineWidth=wood?riverPass.deck.width:3.1;
+      c.lineJoin="round";
+      c.beginPath();
+      for(const [x,,z] of line)c.lineTo(x,z);
+      c.stroke();
+    }
+    c.restore();
   }
   for (const area of districts) {
     const patch = l==="L0" && surfaceSurvey?.entries.find(entry=>entry.d===area);
