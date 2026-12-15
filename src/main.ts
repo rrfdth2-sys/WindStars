@@ -52,6 +52,7 @@ import { expedition } from "./water/expedition";
 import { diveSites,siteAt,insideVault } from "./cartography/water/discovery";
 import { reef } from "./water/reef";
 import { diveOptics } from "./water/optics";
+import { aquaticLook } from "./water/presentation-look";
 import { falls } from "./water/falls";
 import { atmosphere, day } from "./sky";
 import { monuments, mesh, group, V, glow, gold, blur } from "./art";
@@ -164,12 +165,13 @@ async function boot() {
   const lod = scenery(scene, phys, assets.scenery.scene);
   bloom(scene);
   const cascades=falls(scene,phys,assets.scenery.scene);
-  const optics=diveOptics(scene,sky);
+  const lakeLook=import.meta.env.VITE_WS_PRIVATE_AQUATIC==="moon-lake" ? aquaticLook(waters) : null;
+  const optics=diveOptics(scene,sky,lakeLook);
   expedition(scene,phys,assets.scenery.scene);
-  const school=reef(scene,phys,assets.scenery.scene);
+  const school=reef(scene,phys,assets.scenery.scene,lakeLook);
   if(world.cavern.artsReady)await world.cavern.artsReady;
   batch(scene);
-  paintWorld(scene, assets.paint);
+  paintWorld(scene, assets.paint, lakeLook);
   // Cull local lights and decorative effects independently of landmark silhouettes.
   const details: { node: T.Object3D; pos: T.Vector3; range: number }[] = [];
   scene.updateMatrixWorld(true);

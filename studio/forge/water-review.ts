@@ -1,3 +1,4 @@
+import { aquaticPresets, aquaticPresentationSchema, moonPresentation } from "../../src/water/presentation-profile";
 import { contactProfile } from "../../src/water/contact-profile";
 // Read-only survey shared by Studio and the CLI. No second flow, asset or physics runtime.
 import { basin, readWater, type XYZ } from "./water-api1";
@@ -107,6 +108,14 @@ export function waterReview(
       warnings.push(p.id + "：水下地标未命中指定水柱，需试走核验");
   return {
     previewOnly: true,
+    aquaticPresentation: {
+      schema: aquaticPresentationSchema,
+      presets: aquaticPresets,
+      trialBindings: plan.bodies.flatMap(b => {
+        const preset = moonPresentation(b);
+        return preset ? [{ body: b.id, layer: b.layer, preset }] : [];
+      }),
+    },
     seed: plan.seed,
     paths,
     falls,

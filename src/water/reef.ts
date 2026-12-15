@@ -8,6 +8,8 @@ import type { XYZ } from "../cartography/water/schema";
 import { rockIds, stoneBatch } from "./stone";
 import { time } from "../sky";
 import { school } from "./flock";
+import type { AquaticLook } from "./presentation-look";
+import { aquaticFloraBound, loadAquaticFlora } from "./presentation-flora";
 const { PI, cos, sin, hypot } = Math;
 const V = T.Vector3,
   axis = new V(1, 0, 0),
@@ -215,7 +217,8 @@ function echoFringe(phys:Physics):Plant[] {
   }
   return out;
 }
-export function reef(scene: T.Scene, phys: Physics, library: T.Object3D) {
+export function reef(scene: T.Scene, phys: Physics, library: T.Object3D,
+  look: AquaticLook | null = null) {
   const stones = stoneBatch(library, scene, phys, rockIds[1]);
   const moon = waters.plan.bodies.find((b) => b.id === "moon-lake")!;
   for (const [x, z, r] of moon.obstacles ?? []) {
@@ -279,7 +282,8 @@ export function reef(scene: T.Scene, phys: Physics, library: T.Object3D) {
     mesh.receiveShadow = true;
     mesh.visible = false;
     scene.add(mesh);
-    return { site, boids, mesh,renderPlantCount:plants.length };
+    return { site, boids, mesh, plants, kept:plants.length, checked: false,
+      replacement: null as T.InstancedMesh | null };
   });
   const fishCount = shoals.reduce((n, x) => n + x.boids.fish.length, 0);
   const fish = new T.InstancedMesh(
@@ -318,16 +322,47 @@ export function reef(scene: T.Scene, phys: Physics, library: T.Object3D) {
       stats.plants =
       stats.avoidance =
         0;
-    for (const { site,boids, mesh,renderPlantCount } of shoals) {
+    for (const shoal of shoals) {
+      const { site,boids } = shoal;
       const d = eye.distanceTo(boids.center);
+      if (look && !shoal.checked && d < 29 && look.accepts(site.b) && aquaticFloraBound(site.h)) {
+        shoal.checked = true;
+        loadAquaticFlora(look,phys,shoal.plants).then(result=>{
+          const core=shoal.mesh;
+          core.userData.w14R2 = result ? "candidate" : "fallback";
+          if (!result) return;
+          const replaced=new Set(result.slots), flow=core.geometry.getAttribute("flowLean");
+          const M=new T.Matrix4(), C=new T.Color();
+          let kept=0;
+          for(let i=0;i<shoal.plants.length;i++){
+            if(replaced.has(i))continue;
+            core.getMatrixAt(i,M);core.setMatrixAt(kept,M);
+            core.getColorAt(i,C);core.setColorAt(kept,C);
+            flow.setXY(kept++,flow.getX(i),flow.getY(i));
+          }
+          core.count=shoal.kept=kept;
+          core.instanceMatrix.needsUpdate=true;
+          core.instanceColor!.needsUpdate=true;
+          flow.needsUpdate=true;
+          core.computeBoundingSphere();
+          shoal.replacement = result.mesh;
+          scene.add(result.mesh);
+        }).catch(err=>{
+          // Missing/invalid vendor asset never blocks the host ecology.
+          shoal.mesh.userData.w14R2 = "fallback: " + String(err);
+        });
+      }
+      const mesh=shoal.mesh,r2=shoal.replacement;
       stats.avoidance += boids.deflections;
       mesh.visible = d < [21, 36, 48, 54][q];
+      if(r2)r2.visible=mesh.visible;
       if (!mesh.visible) continue;
       stats.active++;
-      mesh.count = Math.ceil(
-        renderPlantCount * (d > 21 ? 0.29 : q === 0 ? 0.53 : 1),
-      );
-      stats.plants += mesh.count;
+      const fraction=d > 21 ? 0.29 : q === 0 ? 0.53 : 1;
+      const whole=Math.ceil(shoal.plants.length*fraction);
+      if(r2)r2.count=Math.min(r2.instanceMatrix.count,Math.floor(r2.instanceMatrix.count*fraction));
+      mesh.count=Math.min(shoal.kept,whole-(r2?.count??0));
+      stats.plants += mesh.count+(r2?.count??0);
       for (let i = 0; i < boids.moving; i++) {
         const f = boids.fish[i],
           m = f.special ? manta : fish;

@@ -1,4 +1,5 @@
 import * as T from "three";
+import { aquaticGround, aquaticGroundMask, aquaticGroundUniforms, type AquaticLook } from "./water/presentation-look";
 import { time, day } from "./sky";
 import { walker, blockers } from "./nature";
 import { height, clamp } from "./land";
@@ -57,7 +58,7 @@ function visibility(scene: T.Scene) {
   return tex;
 }
 // Pigment, three light bands, cloud occlusion, low lying mist.
-export function paintWorld(scene: T.Scene, brush: T.Texture) {
+export function paintWorld(scene: T.Scene, brush: T.Texture, look: AquaticLook | null = null) {
   const atlas = visibility(scene);
   const seen = new Set<T.Material>();
   scene.traverse((o) => {
@@ -84,7 +85,8 @@ export function paintWorld(scene: T.Scene, brush: T.Texture) {
           : "";
     const hook = m.onBeforeCompile.bind(m);
     const key = m.customProgramCacheKey();
-    m.customProgramCacheKey = () => key + "-pigment" + finish;
+    const waterLook = terrain ? look : null;
+    m.customProgramCacheKey = () => key + "-pigment" + finish + (waterLook ? "-aquatic-1" : "");
     m.onBeforeCompile = (s, r) => {
       hook(s, r);
       if (mineral || timber) {
@@ -109,6 +111,7 @@ export function paintWorld(scene: T.Scene, brush: T.Texture) {
         uLight: day,
         uWalk: walker,
       });
+      if (waterLook) Object.assign(s.uniforms, waterLook.uniforms);
       s.vertexShader =
         "varying vec3 vLand;\n" +
         s.vertexShader.replace(
@@ -122,6 +125,7 @@ export function paintWorld(scene: T.Scene, brush: T.Texture) {
         );
       s.fragmentShader =
         "varying vec3 vLand; uniform sampler2D brush,visibilityAtlas;uniform float uClock,uLight; uniform vec3 uWalk;\n" +
+        (waterLook ? aquaticGroundUniforms : "") +
         s.fragmentShader.replace(
           "#include <opaque_fragment>",
           `
@@ -138,7 +142,8 @@ export function paintWorld(scene: T.Scene, brush: T.Texture) {
  // below it, attenuated exponentially with depth (terrain only).
  float wet=1.-smoothstep(.06,.72,vLand.y+.08*sin(uClock*1.7+vLand.x*.41));
  outgoingLight*=mix(vec3(1.),vec3(.69,.85,.86),wet);
- if(vLand.y<0.){
+ ${waterLook ? aquaticGroundMask : ""}
+ if(vLand.y<0. ${waterLook ? "&& lakeWeight<.999" : ""}){
    float d=-vLand.y;
    vec2 uv=vLand.xz*1.31;
    float a=sin(uv.x+sin(uv.y*.73+uClock*.62)+uClock*.51);
@@ -149,6 +154,7 @@ export function paintWorld(scene: T.Scene, brush: T.Texture) {
  }
  float occ=texture2D(visibilityAtlas,vLand.xz/512.+.5).r;
  vec3 pigment=texture2D(brush,uvLand*.52).rgb;
+ ${waterLook ? aquaticGround : ""}
  float flakes=smoothstep(.41,.69,pigment.g*.65+dab.r*.35);
  float ledge=1.-smoothstep(.59,.83,N.y+.085*(flakes-.5));
  float stratum=smoothstep(.31,.49,fract(vLand.y*.49+.44*dab.r+.08*vLand.x+.13*pigment.r));
