@@ -1,0 +1,94 @@
+{
+  "schema": "windstars.forge.m02.southfield-east-survey.v1",
+  "stage": "HOLD_NO_CONTINUOUS_ROUTE",
+  "source": {
+    "terrain": "6965ad94cb706f301705201e1b56b5284c541cb5",
+    "firstConnectedDrive": "d52979e",
+    "shoreAccessSurvey": "a94b575afd042c89224883ef21671c87e02e581b"
+  },
+  "start": {
+    "position": [
+      321.91228238940084,
+      19.38,
+      126.94415839853278
+    ],
+    "forward": [
+      0.8577086813638269,
+      0,
+      0.5141359916531084
+    ],
+    "layer": "L0",
+    "runId": "m02.creekwind-sw.village-south"
+  },
+  "sampling": {
+    "gaugeM": 1.06,
+    "formationHalfWidthM": 1.2,
+    "probesEach": 453,
+    "existingRoadAndPlotBuffers": true
+  },
+  "options": [
+    {
+      "id": "inner",
+      "radiusM": 6.35,
+      "bearingRad": -1.4,
+      "straightM": 12,
+      "flatM": 4,
+      "lengthM": 24.340329,
+      "minRadiusM": 6.22974,
+      "maxGrade": 0.050778,
+      "end": [
+        333.474257,
+        18.65,
+        110.751603
+      ],
+      "roadGapM": -0.892159,
+      "plotGapM": -3.95774,
+      "keepoutSamples": 86,
+      "decision": "REJECT_CROSSES_RING_ROAD_AND_PLOT"
+    },
+    {
+      "id": "outer",
+      "radiusM": 10,
+      "bearingRad": -1.35,
+      "straightM": 15,
+      "flatM": 4,
+      "lengthM": 33.908013,
+      "minRadiusM": 9.83699,
+      "maxGrade": 0.000935,
+      "end": [
+        340.095976,
+        19.4,
+        105.921288
+      ],
+      "roadGapM": -0.909987,
+      "plotGapM": -1.38898,
+      "keepoutSamples": 80,
+      "decision": "REJECT_CROSSES_ROAD_AND_PLOT"
+    },
+    {
+      "id": "mild-east",
+      "radiusM": 7,
+      "bearingRad": -0.1,
+      "straightM": 10,
+      "flatM": 4,
+      "lengthM": 14.485762,
+      "minRadiusM": 6.941648,
+      "maxGrade": 0.04401,
+      "end": [
+        336.16011,
+        19.7,
+        126.906893
+      ],
+      "cutM": 0.8896,
+      "supportM": 2.213954,
+      "roadGapM": 11.243388,
+      "plotGapM": 0.032042,
+      "keepoutSamples": 0,
+      "decision": "HOLD_EARTHWORK_AND_NO_ACCESS; cannot claim existing-road station from this"
+    }
+  ],
+  "dryShoreStationIndependent": true,
+  "construction": false,
+  "registeredEdges": false,
+  "Android": "NOT RUN"
+}
