@@ -2,6 +2,10 @@
 
 ## 最新跨会话交接 · 2026-12-13（优先于下文历史）
 
+### 22:40 巡检与阶段断点 · 2026-12-15 UTC+8
+[铁路 QA6](https://github.com/rrfdth2-sys/WindStars/commit/807d8a858b4c7b7885bdf0707d80ae79b8d6851f) 已同 QA5 专用证书私发，已验两路实体箭头、占用拒绝和签名包生产触屏，Android 安装未测。QA7 独立做去回双线与末端转盘；用户要求驾驶键底部居中，保留步行摇杆。B25 不动。
+[场景四路 Web 组合](https://github.com/rrfdth2-sys/WindStars/commit/36badbb09e8de6ab6222442a4f39cdf202f404ab)已通过生产预检；[加高岸植被](https://github.com/rrfdth2-sys/WindStars/commit/6965ad94cb706f301705201e1b56b5284c541cb5)只做编译和窄复核，未整线、未签发。岩壁材质 [6b7f462](https://github.com/rrfdth2-sys/WindStars/commit/6b7f462d3ae219b80f43902dfea62cd22fecee80)已验，稀疏短草仍独立。中世纪首栋 [5a61a05](https://github.com/rrfdth2-sys/WindStars/commit/5a61a05b0e809216e6880b4b2cc5349f553defeb)实景对照已发。G15 四个原件找到，验证中；雪山仅储备。W14+R2 独立镜月湖实测归档中，不阻塞既有候选。全部运行中的子 Agent 保持原 6.3 Astra 持续配置，不重启。
+
 ### 最新场景反馈与真实验收 · 2026-12-15 UTC+8
 [贴崖线 e7a520b](https://github.com/rrfdth2-sys/WindStars/commit/e7a520b4154dca07d9c08b79312e82e85c96860f) 保留陡谷，木段同岸斜撑入岩，天然落脚接14.69m土路，去掉拒收的12.85m路堑；生产网页往返480.19m真触控、6处旧址冷启。[水联合 f4ba643](https://github.com/rrfdth2-sys/WindStars/commit/f4ba643d6a8d4dd2b92147e27fca481008488299) 检查42,657水岸点、9,293湿床和单一S4，桥段未变而复用游泳证据。不视为整村/Android PASS。[三型小屋 d1998a1](https://github.com/rrfdth2-sys/WindStars/commit/d1998a1032376a11c384d992b2c1bf3b17f8224d) 外墙与旱路通过，按体验反馈独立补共享小院与生活化细节，不增房数。地图[触控 2cf582d](https://github.com/rrfdth2-sys/WindStars/commit/2cf582d5a1b47d637b255056bb30a98c24e5469a) 拖、捏、回中兼容已有层与传送权限，正在做 69/70 按生产水体启用的上下文对照及临时标记。铁路 QA4 正处理复现轮轨穿模、8–10°缓倾、自由看与一/三人称，原 QA3 已私发。所有场景修复未签；冻结 B25 不改。
 
