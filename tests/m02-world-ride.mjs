@@ -149,6 +149,38 @@ async function throughJourney(){
   await waitState(q=>q.board,8000,"real first platform boarding");
   await by("board").tap();
   await waitState(q=>q.phase==="ride",12000,"seat attached at old stop");
+  if(process.env.WS_M02_CRUISE_TEST==="1"){
+    const btn=text=>page.getByRole("button",{name:text,exact:true});
+    const itinerary=page.locator('[data-m02-cruise]');
+    await by("auto").tap();
+    await btn("编辑巡航").tap();
+    assert(await btn("环线（当前未闭合）").isDisabled());
+    await btn("途经 溪风村西南站").tap();
+    await btn("终点 南田站").tap();
+    await btn("往返").tap();
+    await btn("确认巡航").tap();
+    await waitState(q=>q.v>.4,19000,"first cruise motion");
+    await itinerary.getByRole("button",{name:"暂停巡航",exact:true}).tap();
+    const paused=await waitState(q=>q.v===0&&q.label.includes("巡航暂停"),16000,"actual controlled pause");
+    await hold(900);
+    assert(Math.abs((await state()).s-paused.s)<.001);
+    log("stopped and held pending reconfirmation",paused);
+    await btn("确认巡航").tap();
+    const observed=[];
+    const m=await waitState(isAt(middle),175000,"actual outward intermediate rest",observed);
+    log("outbound scheduled intermediate",m);
+    const south=await waitState(isAt(far),105000,"actual far scheduled berth",observed);
+    log("far scheduled stop before safe reverse",south);
+    const back=await waitState(isAt(middle),130000,"actual return intermediate rest",observed);
+    log("return scheduled intermediate",back);
+    const home=await waitState(isAt(vWest.id),300000,"actual return to exact origin berth",observed);
+    assert(Math.abs(home.s-vWest.sM)<.04&&home.label.includes("巡航完成"));
+    assert(home.seam[0]>south.seam[0]&&home.actualFixedMotion[1]<=.052&&observed.some(q=>q.v<-.3));
+    log("same named origin reached without teleport",home);
+    assert.deepEqual(report.faults,[]);
+    await capture("cruise-return-origin");
+    report.result="PASS actual stop and return cruise";report.forwardSamples=observed.length;flush();return;
+  }
   const choose=async(id,mode="AUTO")=>{
     await by("auto").tap();
     await page.locator('[data-m02-mode="'+mode+'"]').tap();

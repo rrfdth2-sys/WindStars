@@ -235,9 +235,40 @@ export async function mountWorldRail(o:Props){
     });b.dataset.m02Destination=p.id;return b;
   });
   autoMode.dataset.m02Mode="AUTO";manualMode.dataset.m02Mode="MANUAL";
+  let via:string[]=[], final:string|null=null, round=false, list:string[]=[], editOpen=false, trip:"off"|"run"|"pause"="off", dwell=0;
+  const editor=button("编辑巡航",()=>{editOpen=!editOpen;});
+  editor.hidden=!through;
+  const cruise=document.createElement("div");cruise.dataset.m02Cruise="1"; cruise.hidden=true; output.after(cruise);
+  const create=(title:string,fn:()=>void)=>{const b=document.createElement("button");b.type="button";b.textContent=title;
+    b.onclick=()=>{if(mounted()&&o.uiAvailable())fn();};cruise.append(b);return b;};
+  const editable=()=>trip==="off"&&vehicle.view().v===0;
+  const viaButtons=platforms.map(p=>create("途经 "+p.title,()=>{if(!editable())return;
+    via=via.includes(p.id)?via.filter(x=>x!==p.id):[...via,p.id];}));
+  const endButtons=platforms.map(p=>create("终点 "+p.title,()=>{if(editable())final=p.id;}));
+  const roundButton=create("往返",()=>{if(editable())round=!round;});
+  const loop=create("环线（当前未闭合）",()=>{});loop.disabled=true;
+  const info=document.createElement("output");cruise.prepend(info);
+  const halt=(keep:boolean)=>{
+    if(trip==="off")return;
+    trip=keep?"pause":"off";if(!keep)list=[];
+    stopControl.cancel();intent.clear();driver.park();dwell=0;
+    note=keep?"巡航暂停 · 停稳后重新确认":"巡航已结束";
+  };
+  const start=create("确认巡航",()=>{
+    if(!vehicle.view().v&&trip==="pause"&&list.length){trip="run";note="";dwell=0;return;}
+    const home=stationAt();
+    if(!editable()||!home||!final||home.id===final||via.includes(home.id)||via.includes(final)){
+      note="请在站台停稳，各途经站和终点不得重复";return;
+    }
+    list=[...via,final,...(round?[...via].reverse().concat(home.id):[])];
+    trip="run";dwell=0;chooseOpen=false;editOpen=false;note="";intent.clear();driver.park();
+  });
+  const pause=create("暂停巡航",()=>halt(true));
+  const abandon=create("取消巡航",()=>halt(false));
+
   for(const [id,sign] of [["forward",1],["back",-1]] as const){
     const b=key(id);b.onpointerdown=e=>{if(!mounted()||e.button!==0||!o.uiAvailable())return;
-      e.preventDefault();b.setPointerCapture(e.pointerId);stopControl.hand(sign);chooseOpen=false;note="";intent.press("p:"+e.pointerId,sign);};
+      e.preventDefault();b.setPointerCapture(e.pointerId);halt(false);stopControl.hand(sign);chooseOpen=false;note="";intent.press("p:"+e.pointerId,sign);};
     const release=(e:PointerEvent)=>intent.release("p:"+e.pointerId);
     b.onpointerup=b.onpointercancel=b.onlostpointercapture=release;
   }
@@ -297,6 +328,7 @@ export async function mountWorldRail(o:Props){
   key("board").onclick=board;
   key("exit").onclick=()=>{
     if(!mounted()||!o.uiAvailable())return;
+    halt(false);
     const p=stationAt();
     if(!p){note="请先在任一站台停稳再下车";stopControl.cancel();chooseOpen=false;intent.clear();driver.park();return;}
     const foot=stationFoot(p),s=seat();
@@ -306,14 +338,17 @@ export async function mountWorldRail(o:Props){
   };
   key("auto").onclick=()=>{
     if(!mounted()||!o.uiAvailable())return;
+    if(trip==="run"){halt(true);return;}
+    if(trip==="pause"){chooseOpen=!chooseOpen;return;}
     const active=stopControl.view();
-    if(active){stopControl.cancel();chooseOpen=false;intent.clear();driver.park();note="已取消停靠";return;}
-    if(platforms.length>2){chooseOpen=!chooseOpen;return;}
+    if(active){stopControl.cancel();chooseOpen=false;editOpen=false;intent.clear();driver.park();note="已取消停靠";return;}
+    if(platforms.length>2){chooseOpen=!chooseOpen;if(!chooseOpen)editOpen=false;return;}
     const v=vehicle.view(),target=v.s>(west.sM+east.sM)/2?west:east;
     stopControl.choose(target.id,"AUTO",v);
     note="";intent.clear();driver.park();
   };
   function clear(){
+    halt(true);
     intent.clear();driver.park();chooseOpen=false;
     if(stopControl.view()){stopControl.cancel();note="已停用到站指令";}
   }
@@ -324,7 +359,7 @@ export async function mountWorldRail(o:Props){
     // Only the selected riding locomotion commands are owned here.
     const sign=e.code==="ArrowUp"||e.code==="KeyW"?1:e.code==="ArrowDown"||e.code==="KeyS"?-1:0;
     if(sign&&mounted()){
-      if(down&&!e.repeat){stopControl.hand(sign);chooseOpen=false;intent.press("k:"+e.code,sign);note="";}
+      if(down&&!e.repeat){halt(false);stopControl.hand(sign);chooseOpen=false;intent.press("k:"+e.code,sign);note="";}
       else if(!down)intent.release("k:"+e.code);
       return true;
     }
@@ -338,6 +373,18 @@ export async function mountWorldRail(o:Props){
     game.time+=dt;
     if(phase==="ride"){
       const moving=vehicle.view();
+      if(trip==="run"&&!stopControl.view()){
+        if(moving.blockedBy){halt(true);}
+        else if(list.length&&moving.v===0){
+          dwell=Math.max(0,dwell-dt);
+          if(dwell===0){
+            const v=stopControl.choose(list[0],"AUTO",moving);
+            if(v==="REJECTED")halt(true);
+            else if(v==="HERE"){list.shift();dwell=1.1;if(!list.length)trip="off";}
+            else note="";
+          }
+        }
+      }
       const sign=stopControl.desired(moving,intent.sign());
       const before=moving.s;
       driver.apply(sign,dt);vehicle.step(dt);
@@ -345,7 +392,10 @@ export async function mountWorldRail(o:Props){
       const d=Math.abs(v.s-before);
       if(d){motionSteps++;maxObservedStepM=Math.max(maxObservedStepM,d);}
       const arrival=stopControl.atRest(v);
-      if(arrival){note=arrival.title+" · 已到站";intent.clear();driver.park();}
+      if(arrival){
+        note=arrival.title+" · 已到站";intent.clear();driver.park();
+        if(trip==="run"&&list[0]===arrival.id){list.shift();dwell=1.1;if(!list.length){trip="off";note=arrival.title+" · 巡航完成";}}
+      }else if(trip==="run"&&v.blockedBy&&v.v===0)halt(true);
       game.p.copy(seat());
     }else{
       elapsed=Math.min(transferS,elapsed+dt);
@@ -413,10 +463,20 @@ export async function mountWorldRail(o:Props){
     key("board").hidden=!berth;
     for(const id of ["forward","back","auto","exit"])key(id).hidden=!mounted();
     const request=stopControl.view(),target=request?.station;
-    chooser.hidden=!mounted()||!chooseOpen;
+    chooser.hidden=!mounted()||!chooseOpen||trip!=="off";
+    cruise.hidden=!through||!mounted()||(trip==="off"&&!(chooseOpen&&editOpen));
+    const can=editable();
+    for(const [j,p] of platforms.entries()){
+      viaButtons[j].hidden=!can;viaButtons[j].disabled=!can;viaButtons[j].setAttribute("aria-pressed",String(via.includes(p.id)));
+      endButtons[j].hidden=!can;endButtons[j].disabled=!can;endButtons[j].setAttribute("aria-pressed",String(final===p.id));
+    }
+    roundButton.hidden=!can;loop.hidden=!can;roundButton.disabled=!can;roundButton.setAttribute("aria-pressed",String(round));
+    start.hidden=trip==="run";start.disabled=v.v!==0;pause.hidden=trip!=="run";abandon.hidden=trip==="off";
+    info.textContent=(trip!=="off"?list:[...via,...(final?[final]:[])]).map(x=>platforms.find(p=>p.id===x)?.title).join(" → ");
+    if(through)canvas.dataset.m02Cruise=trip;
     autoMode.setAttribute("aria-pressed",String(mode==="AUTO"));manualMode.setAttribute("aria-pressed",String(mode==="MANUAL"));
     for(const [j,p] of platforms.entries())destinations[j].disabled=v.v===0&&Math.abs(v.s-p.sM)<=stationToleranceM;
-    key("auto").textContent=request?(request.mode==="AUTO"?"退出自动":"取消手动停靠"):
+    key("auto").textContent=trip==="run"?"暂停巡航":trip==="pause"?"查看巡航":request?(request.mode==="AUTO"?"退出自动":"取消手动停靠"):
       platforms.length>2?"选择站点":"自动到"+(v.s>(west.sM+east.sM)/2?west.title:east.title);
     output.textContent=busy()?(phase==="ride"?Math.abs(v.v).toFixed(2)+" m/s · "+(v.blockedBy
       ?v.blockedBy==="m02.track.unsupported-seam"?"接缝承托异常 · 已制动":"路线上有实体障碍 · 已制动"
