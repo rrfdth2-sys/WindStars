@@ -1,0 +1,183 @@
+{
+  "schema": "windstars.m01.qa8.acceptance.v1",
+  "sourceCommit": "13f2aa40fa943f4e21d980b8e0b38d290e0ac4c8",
+  "release": "private segregated railway preview; never signed with official B24/B25 certificate",
+  "package": {
+    "id": "art.windstars.realm.railpreview2",
+    "label": "矿车试玩 2",
+    "buildCode": 8,
+    "version": "0.4.0-m01-qa8",
+    "bytes": 1545665,
+    "sha256": "81d99e4de2c6a318fb496f510c78b6502f4c263e54ed45e2aea9487de4064956",
+    "signerSHA256": "e6365abcb1734e60380b429b814d5390ace21dbc3a5fddc77d02bdc0893b3aea",
+    "signatureSchemes": [
+      2,
+      3
+    ],
+    "alignmentKiB": 16,
+    "declaredPermissions": 0,
+    "payloadFilesVerifiedByteIdentical": 13
+  },
+  "entry": "https://appassets.androidplatform.net/index.html",
+  "acceptance": {
+    "exactPackageManualLow": "PASS",
+    "exactPackageAutomaticHigh": "PASS",
+    "rotaryUnitContinuousCustodyAndRefusals": "PASS",
+    "renderedLiftCollisionAndAssembly": "PASS",
+    "forgeNetworkAlternativeAndBadGeometry": "PASS",
+    "rapierActualClosedPortNegative": "PASS",
+    "androidNative": "NOT RUN",
+    "nativeOverlayInstallation": "NOT RUN",
+    "mobilePerformance": "NOT RUN",
+    "formalB25": "NOT MODIFIED"
+  },
+  "manualLow": {
+    "physicalPortOrder": [
+      "west-in",
+      "east-loop",
+      "north-in",
+      "east-loop"
+    ],
+    "angularDirection": [
+      1,
+      1,
+      -1
+    ],
+    "lockedPortDegrees": [
+      0,
+      90,
+      0
+    ],
+    "gateAtEachLock": [
+      "east-loop",
+      "",
+      "east-loop"
+    ],
+    "allStoppedAndHeldWhileTurning": true,
+    "movingCannotTurnAgain": true,
+    "partlyOffCannotTurnAgain": true,
+    "forkArrowBeforeAndAfter": [
+      "WARN",
+      "RIGHT"
+    ],
+    "bankDeg": 11.6,
+    "bankSpeedMPS": 3.09,
+    "returnGate": "west-return",
+    "station": "arrival",
+    "groundedExit": true
+  },
+  "automaticHigh": {
+    "forkArrow": "STRAIGHT",
+    "selectedRouteMarkersAfterCancel": 0,
+    "cancelDuringRotorStops": true,
+    "lowY": 142,
+    "highY": 144.8,
+    "liftRiseM": 2.8,
+    "liftRenderedCouplingM": [
+      [
+        0.0125,
+        0.0035,
+        0
+      ],
+      [
+        0.0125,
+        0.0035,
+        0
+      ],
+      [
+        0.0125,
+        0.0035,
+        0
+      ]
+    ],
+    "bankDeg": 11.5,
+    "station": "ridge",
+    "descentGradePercent": -10.2,
+    "completedLoop": "0,1",
+    "arrival": "arrival",
+    "groundedExit": true,
+    "coldStart": {
+      "leg": "outbound",
+      "lift": "low",
+      "velocity": 0,
+      "rotary": "west-in"
+    },
+    "measured": {
+      "maxSpeed": 3.1,
+      "maxLiftStep": 0.14222200000000385,
+      "maxRotorStep": 0.0015577066476057278,
+      "liftRenderSamples": 43,
+      "rotaryRenderSamples": 48
+    }
+  },
+  "liftVisualPhysicalFixture": {
+    "portSeparationM": 2.8,
+    "travelS": 3.6879999999999997,
+    "finalPlatformY": 144.8,
+    "maxStepM": 0.023725,
+    "visibleMatchedColliders": 115,
+    "matchSamples": 69,
+    "colliderUpdates": 3380,
+    "emptyResetPhases": [
+      "closingTop",
+      "lowering",
+      "lowLock",
+      "lowOpening",
+      "low"
+    ],
+    "maxDownStepM": 0.023725,
+    "assemblyPoseSamples": [
+      {
+        "heightM": 0,
+        "minRigidOverlapM": 0.012499999999999942,
+        "maxRopeJointGapM": 2.220446049250313e-16,
+        "guideShoeLapM": 0.0034999999999999545,
+        "signedRopeRimClearanceM": -0.003000000000000169
+      },
+      {
+        "heightM": 1.3440245737778223,
+        "minRigidOverlapM": 0.012499999999999942,
+        "maxRopeJointGapM": 4.440892098500626e-16,
+        "guideShoeLapM": 0.0034999999999999545,
+        "signedRopeRimClearanceM": -0.003000000000000169
+      },
+      {
+        "heightM": 2.8,
+        "minRigidOverlapM": 0.012499999999999942,
+        "maxRopeJointGapM": 1.1102230246251565e-16,
+        "guideShoeLapM": 0.0034999999999999545,
+        "signedRopeRimClearanceM": -0.003000000000000169
+      }
+    ]
+  },
+  "rawEvidenceHashes": {
+    "checks/high-exact-apk-touch.json": "e1745e356c2c8da9e816dab14819577e03c1c5ef6744c1d7953c594dcd10e86f",
+    "checks/low-exact-apk-touch.json": "1c17aa480d545c9425e0b8d463d34e3ab10b8166d68c2fcb72b9d3c2a518794e",
+    "checks/rotary-contract.json": "970cf42536df14d8cd23afc7c9aa7667ceb73587047f97f5fe3be18792be88f2",
+    "checks/lift-assembly.json": "7dd8fb2bcd7d7be89844b2f40b629d8b4d84449d9cbd2441554fa4a4ef5121f6",
+    "checks/network-forge-contract.json": "295d92327475b51d55dd62381a2e396e4aca38c50ad4791ae838962184b0abbf",
+    "checks/rapier-generated-gates.json": "7e5e87715789bdac01d3b372ae0af354dff95e90b35a85a512dea7fa62aabcf0"
+  },
+  "photosSHA256": {
+    "photos/qa8-network-atlas.png": "2be60a76224facc287fa9de5a2f5340c9194be46200f86c785f1c2528c3796a4",
+    "photos/qa8-network-rotating.png": "cc18302e5c8d73d83b74363ef51531f909907ccf0bf2c5c41f154b98d62c40e8",
+    "photos/qa8-fork-high-straight.png": "735c7531a551e24a75255bc02637fe09269577af01bb84b77132c72a8443f661",
+    "photos/qa8-network-lift.png": "89c0a095fccee0efe01688182978d7b0e56a4c1c4c13bc1a408cf7389963e705",
+    "photos/qa8-network-ridge.png": "891401aa193b522bfb23d9c46b5f36ce7f2240ca7bc6ec4e40c27433bea8924b",
+    "photos/qa8-network-arrival.png": "8356221bb2ef554bbc54b05707e74fa582dc79346af50a50caee5d6b98c0274c",
+    "photos/qa8-west-wait.png": "3b14a57ba241b117f2feb9e7ce6548dd29750df50a8de589b158172dba41e604",
+    "photos/qa8-east-aligned.png": "0ac747fdf5fd964c10c116d96d02e59f0ef3e96b5e85ef589643f2d4147501d2",
+    "photos/qa8-north-no-depart.png": "4c861408159fca5e13ef4bff694453a4080eaf8c1c3ca9a26eb554fc47bffd66",
+    "photos/qa8-fork-wait.png": "ac0827a0499cdf7c4aa31285aaad371b557dc657ccb6f80a22984249c39aa6d0",
+    "photos/qa8-fork-low-right.png": "d4c47344d8f33b2cb6b6bc0868dccd3c40514f7e3f19c088c3602ceb19adfa7c",
+    "photos/qa8-low-bank.png": "49847b234d732535183743616b6e42abc3490b9b35fa994b0fa811df6f27ce5f",
+    "photos/qa8-low-north-hub.png": "18ca790763e4e9c8b79ac27cec529169f935c3886750ce057cb17fb52eaa6822",
+    "photos/qa8-low-return-aligned.png": "e4d19e549812cb795755519d29bcbd0953d3ad0f2e52d9fc3ed74960f7991e89",
+    "photos/qa8-low-arrival-exit.png": "25181861a52a8fe43eb27b315f89f8474f61bf4eb39db769d446cf98143bbac7"
+  },
+  "limitations": [
+    "Browser injected touch / offline appassets Chromium 158, not Android native installation, WebView or GPU performance.",
+    "Restart is a fresh isolated preview, not a claim of persisting in-flight mechanical state.",
+    "Game-grade guided rail remains the sole path integrator; Rapier owns collision probes. No new official save writes, no B25 changes."
+  ]
+}
