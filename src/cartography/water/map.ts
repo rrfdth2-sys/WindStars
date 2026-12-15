@@ -40,13 +40,13 @@ export function surveyedBed(b: Body, x: number, z: number) {
   if (b.kind === "sky") return 36;
   return undefined;
 }
-import { exteriorDistricts, trial } from "../active";
+import { exteriorDistricts } from "../active";
 import { checkTributary } from "./tributary";
-const tributaries = trial
-  ? exteriorDistricts.flatMap(({ exterior: e, field }) =>
-      e?.tributary ? [checkTributary(e.tributary, e, field, baseWater)] : [],
-    )
-  : [];
+// Active cartography already selects trusted exterior districts for each
+// entry. Production can publish an exterior without enabling trial saves.
+const tributaries = exteriorDistricts.flatMap(({ exterior: e, field }) =>
+  e?.tributary ? [checkTributary(e.tributary, e, field, baseWater)] : [],
+);
 export const waters = createField(baseWater, surveyedBed, tributaries);
 
 // The existing Traversal controller owns buoyancy/drag and animated strokes.
