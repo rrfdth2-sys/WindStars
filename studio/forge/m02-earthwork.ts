@@ -55,9 +55,10 @@ export function assertStripWinding(id:string, rows:readonly Row[]):number {
 }
 
 export function buildM02Earthwork(lane:RailSurveyLane, stops:readonly PlatformSpec[], paths:readonly FootpathSpec[],
-  base:GroundProbe, protectedAt:TerrainGuard, policy:{maxWalkGrade:number;maxRiseM:number;terrainMarginM?:number}) {
+  base:GroundProbe, protectedAt:TerrainGuard, policy:{maxWalkGrade:number;maxRiseM:number;terrainMarginM?:number;maxPedestrianRiseM?:number;
+    formation?:{id:string;halfWidths:(sM:number)=>readonly[number,number]}}) {
   check(Number.isFinite(lane.lengthM)&&lane.lengthM>=8,'incomplete lane');
-  check(stops.length===paths.length&&stops.length===2&&new Set(stops.map(s=>s.id)).size===stops.length,'expected distinct paired stops and approach specifications');
+  check(stops.length===paths.length&&stops.length>0&&stops.length<=8&&new Set(stops.map(s=>s.id)).size===stops.length,'expected one or more distinct stops with an approach');
   const strips:Strip[]=[], benches:Bench[]=[];
   const stats={gridStepM:.20,supportCheckCount:0,slopeCheckCount:0,benchProbeCount:0,maxBenchCutM:0,stripTriangles:0,
     minFormationGapM:Infinity,maxFormationGapM:0,maxApproachGrade:0,maxSupportRiseM:0};
@@ -97,7 +98,8 @@ export function buildM02Earthwork(lane:RailSurveyLane, stops:readonly PlatformSp
   const contact=(p:WorldPoint,role:string)=>{
     const h=ground(p[0],p[2]),gap=p[1]-h;
     check(Number.isFinite(h)&&!protectedAt(p[0],p[2]),role+' crosses protected ground');
-    check(gap>=-(policy.terrainMarginM??.012)&&gap<=policy.maxRiseM, role+' lacks surface clearance or support budget ('+gap.toFixed(3)+'m)');
+    const cap=role==='formation'?policy.maxRiseM:(policy.maxPedestrianRiseM??policy.maxRiseM);
+    check(gap>=-(policy.terrainMarginM??.012)&&gap<=cap, role+' lacks surface clearance or support budget ('+gap.toFixed(3)+'m)');
     stats.supportCheckCount++;stats.maxSupportRiseM=Math.max(stats.maxSupportRiseM,gap);
     return h;
   };
@@ -113,10 +115,11 @@ export function buildM02Earthwork(lane:RailSurveyLane, stops:readonly PlatformSp
   for(let i=0;i<=sc;i++){
     const s=lane.lengthM*i/sc, {position:p,tangent:t}=lane.at(s);
     const tapered=smooth((s-10.5)/1.2)*smooth((18-s)/1.2);
-    const left=1.38-(1.38-1.24)*tapered;
-    rows.push(row(offset(p,t,0,-left,p[1]-.04),offset(p,t,0,1.38,p[1]-.04),'formation'));
+    const [left,right]=policy.formation?.halfWidths(s)??[1.38-(1.38-1.24)*tapered,1.38];
+    check([left,right].every(w=>Number.isFinite(w)&&w>=.98&&w<=2.0),'formation width outside rail/sleeper envelope');
+    rows.push(row(offset(p,t,0,-left,p[1]-.04),offset(p,t,0,right,p[1]-.04),'formation'));
   }
-  strips.push({id:'m02.east-meadow.creekwind-sw.formation',kind:'formation',rows});
+  strips.push({id:policy.formation?.id??'m02.east-meadow.creekwind-sw.formation',kind:'formation',rows});
   const approaches=[];
   for(const site of planned){
     const {stop,center,tangent,halfLengthM,halfWidthM}=site;
