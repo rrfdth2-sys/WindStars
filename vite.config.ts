@@ -7,7 +7,7 @@ const prefix="/e10b-assets/objects/";
 const media:Record<string,string>={bin:"application/octet-stream",gltf:"model/gltf+json",png:"image/png",jpg:"image/jpeg"};
 export default defineConfig({
   base: "./",
-  define: { __WS_PRIVATE_CREEK__: "false", __WS_PRIVATE_FACADES__: "false", __WS_PRIVATE_MEDIEVAL__: "false" },
+  define: { __WS_PRIVATE_CREEK__: "false", __WS_PRIVATE_FACADES__: "false", __WS_PRIVATE_MEDIEVAL__: "false", __WS_PRIVATE_G15__: "false" },
   plugins:[{
     name:"windstars-exact-e10b-development-cache",
     apply:"serve",

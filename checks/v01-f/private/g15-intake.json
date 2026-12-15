@@ -1,0 +1,2687 @@
+{
+  "schema": "windstars.g15-intake.receipt/1",
+  "base": "5a61a05b0e809216e6880b4b2cc5349f553defeb",
+  "completeStaticAuditSha256": "8ec1bf2c4cda6e965c48c600d0b636f4ca1d98cefa09a5cfccb84e0b3f4b61dd",
+  "e10bAuditToolRevision": "27233de691835c4131bd32ef6d3c21218dd9d98c",
+  "originals": "Four pinned private version-zero Library archives preserved, no archive code executed and no files extracted wholesale.",
+  "counts": {
+    "logicalAssets": 33,
+    "GLBs": 66,
+    "recipes": 14,
+    "extractionPathNegativeCases": 8
+  },
+  "packs": {
+    "architecture": {
+      "name": "WindStars_G15_Batch1_Architecture.zip",
+      "bytes": 247574,
+      "sha256": "791e63edb4630149dadb45b047fcce478c1ec4fd775b482a3ad5609b723e1768",
+      "expandedBytes": 343306,
+      "members": 32,
+      "assetCount": 12,
+      "glbCount": 24,
+      "crc": "PASS",
+      "archivePathSafety": "PASS",
+      "declaredLicense": "WindStars Internal / CC0",
+      "rightsEvidence": "Embedded project CC0 statement; no independent authority check or release approval.",
+      "accompanyingProvenanceNotes": [
+        "ASSET_SOURCE_AUDIT.md"
+      ],
+      "thirdPartyCodeExecuted": false,
+      "prefabs": {
+        "PF_Village_StoneTimberHouse": {
+          "parts": 7,
+          "declaredFootprintM": [
+            7.5,
+            6.8
+          ],
+          "assembledVisualExtentM": [
+            6.45,
+            7.825,
+            5.76
+          ],
+          "lowestY": 0.0,
+          "use": "Saved design recipe with validated references/transforms. Not grounded or construction-approved."
+        },
+        "PF_Village_Farmhouse_Cottage": {
+          "parts": 6,
+          "declaredFootprintM": [
+            8.5,
+            7.2
+          ],
+          "assembledVisualExtentM": [
+            7.8105,
+            4.7215,
+            6.816
+          ],
+          "lowestY": 0.0,
+          "use": "Saved design recipe with validated references/transforms. Not grounded or construction-approved."
+        },
+        "PF_Village_MerchantShop": {
+          "parts": 6,
+          "declaredFootprintM": [
+            7.5,
+            7.5
+          ],
+          "assembledVisualExtentM": [
+            6.93,
+            7.2205,
+            6.27
+          ],
+          "lowestY": 0.0,
+          "use": "Saved design recipe with validated references/transforms. Not grounded or construction-approved."
+        },
+        "PF_Village_BlacksmithWorkshop": {
+          "parts": 6,
+          "declaredFootprintM": [
+            8.8,
+            7.5
+          ],
+          "assembledVisualExtentM": [
+            7.434,
+            7.7812,
+            7.279
+          ],
+          "lowestY": 0.0,
+          "use": "Saved design recipe with validated references/transforms. Not grounded or construction-approved."
+        },
+        "PF_Village_WatchmanTowerHouse": {
+          "parts": 5,
+          "declaredFootprintM": [
+            6.5,
+            6.5
+          ],
+          "assembledVisualExtentM": [
+            5.67,
+            9.5375,
+            6.174
+          ],
+          "lowestY": 0.0,
+          "use": "Saved design recipe with validated references/transforms. Not grounded or construction-approved."
+        },
+        "PF_Village_TavernInn": {
+          "parts": 8,
+          "declaredFootprintM": [
+            11.5,
+            8.2
+          ],
+          "assembledVisualExtentM": [
+            10.626,
+            8.7787,
+            6.778
+          ],
+          "lowestY": 0.0,
+          "use": "Saved design recipe with validated references/transforms. Not grounded or construction-approved."
+        }
+      },
+      "stableIds": [
+        "SM_Arch_Awning_Shop",
+        "SM_Arch_Chimney_Stone",
+        "SM_Arch_Dormer_Window",
+        "SM_Arch_GableRoof_Slate",
+        "SM_Arch_GableRoof_Tile",
+        "SM_Arch_Porch_Eave",
+        "SM_Arch_StoneBase",
+        "SM_Arch_TimberUpper",
+        "SM_Courtyard_Barrel",
+        "SM_Courtyard_Fence",
+        "SM_Courtyard_Firewood",
+        "SM_Courtyard_FlowerBox"
+      ],
+      "degenerateLod0": 0,
+      "degenerateLod1": 0,
+      "explicitSnowReserve": false,
+      "officialApproval": "NOT GRANTED",
+      "atlas": {
+        "sha256": "1a4d8a9ebe138fbc6fcd164bb89795548a37939bbc5bd92a6a02b2276f2308c0",
+        "pixels": [
+          512,
+          512
+        ],
+        "bytes": 13440,
+        "role": "albedo-srgb"
+      },
+      "assets": {
+        "SM_Arch_StoneBase": {
+          "lod0": {
+            "sha256": "5f3ef7f07200c72c7d99fca58a226dc792ade06f69f76d7457ad924e3dbe0458",
+            "geometry": "f17b490a67e9f331bbe0341d53ced1f46e94cc3410617e9a8bb0843645c8849b",
+            "bytes": 5940,
+            "triangles": 60,
+            "degenerateRepeated": 0,
+            "degenerateCollinear": 0,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "usedBounds": {
+              "min": [
+                -2.65,
+                0.0,
+                -2.25
+              ],
+              "max": [
+                2.65,
+                2.6,
+                2.25
+              ]
+            },
+            "issues": []
+          },
+          "lod1": {
+            "sha256": "3a91ebab01d67da01c0c18b2515c18a7545bed310ce3b5933d1dfde0f34362ca",
+            "geometry": "d0295e4bc50917a3ff9a3a2dde024fdab8a5daf259f833a192169793e4f7704b",
+            "bytes": 3412,
+            "triangles": 24,
+            "degenerateRepeated": 0,
+            "degenerateCollinear": 0,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "usedBounds": {
+              "min": [
+                -2.65,
+                0.0,
+                -2.25
+              ],
+              "max": [
+                2.65,
+                2.6,
+                2.25
+              ]
+            },
+            "issues": []
+          },
+          "lodFlags": [
+            "LOD1_STRICT_FACE_SUBSET"
+          ],
+          "lodAreaRatio": 0.9453,
+          "lodExtentChangeM": 0.0,
+          "admission": "HOLD",
+          "rootAnchors": [
+            {
+              "name": "Anchor_Root",
+              "translation": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ]
+        },
+        "SM_Arch_TimberUpper": {
+          "lod0": {
+            "sha256": "b095cf2e0bb286c77c5d0331351ad5230a149608f42fb9cfac0cbc103775b1a0",
+            "geometry": "9bb270942a27c08adbf461b29c2d7a31c15a57acffd2054d28830c1e977da3b3",
+            "bytes": 9352,
+            "triangles": 108,
+            "degenerateRepeated": 0,
+            "degenerateCollinear": 0,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "usedBounds": {
+              "min": [
+                -2.77,
+                -0.025,
+                -2.37
+              ],
+              "max": [
+                2.77,
+                2.525,
+                2.39
+              ]
+            },
+            "issues": []
+          },
+          "lod1": {
+            "sha256": "c2696d17c826ddba6523544c56b795cd1fdc00e45335b5bc7389c9a7ab11f35b",
+            "geometry": "de1d04d7abab4864593ee99195c9ac840f3934786264e3b08e0b9ada80c49f55",
+            "bytes": 2584,
+            "triangles": 12,
+            "degenerateRepeated": 0,
+            "degenerateCollinear": 0,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "usedBounds": {
+              "min": [
+                -2.7,
+                0.0,
+                -2.3
+              ],
+              "max": [
+                2.7,
+                2.5,
+                2.3
+              ]
+            },
+            "issues": []
+          },
+          "lodFlags": [
+            "LOD1_STRICT_FACE_SUBSET",
+            "LOD1_SILHOUETTE_SHIFT"
+          ],
+          "lodAreaRatio": 0.8393,
+          "lodExtentChangeM": 0.09,
+          "admission": "HOLD",
+          "rootAnchors": [
+            {
+              "name": "Anchor_Root",
+              "translation": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ]
+        },
+        "SM_Arch_GableRoof_Tile": {
+          "lod0": {
+            "sha256": "75531cb86112e15a546276e64bc5c3ad6a5ff629a3e99288f3e67bcb18dbf94d",
+            "geometry": "f4e9995e78c1eecec4ac4655ec757c5d4432609a4b48305b868265474ce91f40",
+            "bytes": 3116,
+            "triangles": 18,
+            "degenerateRepeated": 0,
+            "degenerateCollinear": 0,
+            "boundaryEdges": 12,
+            "nonManifoldEdges": 0,
+            "usedBounds": {
+              "min": [
+                -3.15,
+                -0.15,
+                -2.7
+              ],
+              "max": [
+                3.15,
+                2.39,
+                2.7
+              ]
+            },
+            "issues": []
+          },
+          "lod1": {
+            "sha256": "98489f16e79c25f93b80047128444e3b38608eba4484fbe7e997223775ca660e",
+            "geometry": "6998051f0cfcb8fd6d9e59414f30518e62fbd683b9ea13ab548575c474bef108",
+            "bytes": 2276,
+            "triangles": 6,
+            "degenerateRepeated": 0,
+            "degenerateCollinear": 0,
+            "boundaryEdges": 12,
+            "nonManifoldEdges": 0,
+            "usedBounds": {
+              "min": [
+                -3.15,
+                -0.15,
+                -2.7
+              ],
+              "max": [
+                3.15,
+                2.3,
+                2.7
+              ]
+            },
+            "issues": []
+          },
+          "lodFlags": [
+            "LOD1_STRICT_FACE_SUBSET",
+            "LOD1_SILHOUETTE_SHIFT"
+          ],
+          "lodAreaRatio": 0.9203,
+          "lodExtentChangeM": 0.09,
+          "admission": "HOLD",
+          "rootAnchors": [
+            {
+              "name": "Anchor_Root",
+              "translation": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ]
+        },
+        "SM_Arch_GableRoof_Slate": {
+          "lod0": {
+            "sha256": "83a2888c7647a10eab08d823b921bdfe4a36290e47667bb2f89579cffee28b1c",
+            "geometry": "3b0decccda621ace2973892d6cb0e335443afeaeb7fb498f99b24b5a3d8f83a0",
+            "bytes": 3124,
+            "triangles": 18,
+            "degenerateRepeated": 0,
+            "degenerateCollinear": 0,
+            "boundaryEdges": 12,
+            "nonManifoldEdges": 0,
+            "usedBounds": {
+              "min": [
+                -3.15,
+                -0.15,
+                -2.7
+              ],
+              "max": [
+                3.15,
+                2.79,
+                2.7
+              ]
+            },
+            "issues": []
+          },
+          "lod1": {
+            "sha256": "afcc7298ccf6049af4d5fdf4ab2d77cb118e570597d534d7b47f9cf6dae1d085",
+            "geometry": "b4a577d092b74641e9e736ae009ad4b5f510f760c1d193dfe72c505e926d75af",
+            "bytes": 2280,
+            "triangles": 6,
+            "degenerateRepeated": 0,
+            "degenerateCollinear": 0,
+            "boundaryEdges": 12,
+            "nonManifoldEdges": 0,
+            "usedBounds": {
+              "min": [
+                -3.15,
+                -0.15,
+                -2.7
+              ],
+              "max": [
+                3.15,
+                2.7,
+                2.7
+              ]
+            },
+            "issues": []
+          },
+          "lodFlags": [
+            "LOD1_STRICT_FACE_SUBSET",
+            "LOD1_SILHOUETTE_SHIFT"
+          ],
+          "lodAreaRatio": 0.9264,
+          "lodExtentChangeM": 0.09,
+          "admission": "HOLD",
+          "rootAnchors": [
+            {
+              "name": "Anchor_Root",
+              "translation": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ]
+        },
+        "SM_Arch_Chimney_Stone": {
+          "lod0": {
+            "sha256": "85a895747161bb9b3e9367c6a244cad57abb3c38478313a0c8dd40f38aed1a7b",
+            "geometry": "72c51f5584da270604acce25cfc331155de42e313a762084da37a5a35aae0e62",
+            "bytes": 3456,
+            "triangles": 24,
+            "degenerateRepeated": 0,
+            "degenerateCollinear": 0,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "usedBounds": {
+              "min": [
+                -0.525,
+                0.0,
+                -0.525
+              ],
+              "max": [
+                0.525,
+                5.025,
+                0.525
+              ]
+            },
+            "issues": []
+          },
+          "lod1": {
+            "sha256": "d60a1289af272cbed7102b244ad13cd8e24117decc3c73694f199aad66002cd4",
+            "geometry": "f0c30aedad8799cc77581179966aea15a53ca293903d127d5a084ea2b1b6a583",
+            "bytes": 2616,
+            "triangles": 12,
+            "degenerateRepeated": 0,
+            "degenerateCollinear": 0,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "usedBounds": {
+              "min": [
+                -0.425,
+                0.0,
+                -0.425
+              ],
+              "max": [
+                0.425,
+                4.8,
+                0.425
+              ]
+            },
+            "issues": []
+          },
+          "lodFlags": [
+            "LOD1_STRICT_FACE_SUBSET",
+            "LOD1_SILHOUETTE_SHIFT"
+          ],
+          "lodAreaRatio": 0.8451,
+          "lodExtentChangeM": 0.225,
+          "admission": "HOLD",
+          "rootAnchors": [
+            {
+              "name": "Anchor_Root",
+              "translation": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ]
+        },
+        "SM_Arch_Dormer_Window": {
+          "lod0": {
+            "sha256": "57865fd9312119e37802b557b9ab601ba95c8bd0c850db76c4fd2860f6cd597b",
+            "geometry": "30b14a3abe724bbacadcbb2a7a0c5a26069b64cfb758f717a1ae792b3d2629be",
+            "bytes": 3924,
+            "triangles": 30,
+            "degenerateRepeated": 0,
+            "degenerateCollinear": 0,
+            "boundaryEdges": 12,
+            "nonManifoldEdges": 0,
+            "usedBounds": {
+              "min": [
+                -0.975,
+                0.0,
+                -0.95
+              ],
+              "max": [
+                0.975,
+                1.75,
+                0.95
+              ]
+            },
+            "issues": []
+          },
+          "lod1": {
+            "sha256": "486e17a189d465d178f0606c53e0c4dfc3684cf5e16ce3bc91e8a52647a9869b",
+            "geometry": "cc14d56b61dc2ac1d67eb5e652b2122c4ef709fe3d612526047fd82215adaa1b",
+            "bytes": 2608,
+            "triangles": 12,
+            "degenerateRepeated": 0,
+            "degenerateCollinear": 0,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "usedBounds": {
+              "min": [
+                -0.55,
+                0.0,
+                -0.6
+              ],
+              "max": [
+                0.55,
+                1.1,
+                0.6
+              ]
+            },
+            "issues": []
+          },
+          "lodFlags": [
+            "LOD1_STRICT_FACE_SUBSET",
+            "LOD1_SILHOUETTE_SHIFT",
+            "LOD1_AREA_LOSS"
+          ],
+          "lodAreaRatio": 0.5363,
+          "lodExtentChangeM": 0.65,
+          "admission": "HOLD",
+          "rootAnchors": [
+            {
+              "name": "Anchor_Root",
+              "translation": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ]
+        },
+        "SM_Arch_Awning_Shop": {
+          "lod0": {
+            "sha256": "51d14ea91a618b49d6b66c8ddb91f3d2f02a8833c43a16c0ccf2c69f26e67606",
+            "geometry": "aae20c822d7c47878fdccb6f256aeb7ead96e20f5241f3f25608b8748b2e78c6",
+            "bytes": 4288,
+            "triangles": 36,
+            "degenerateRepeated": 0,
+            "degenerateCollinear": 0,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "usedBounds": {
+              "min": [
+                -1.7,
+                0.0,
+                -0.1
+              ],
+              "max": [
+                1.7,
+                2.22,
+                1.4
+              ]
+            },
+            "issues": []
+          },
+          "lod1": {
+            "sha256": "de07cc1437c0178aa6eed446c7f260b88e8079c3a55c70de847e0ea125b528af",
+            "geometry": "9d27d4128a2c27fc96211d815e10fde64d62b42c1457803ec1e295f092de97c6",
+            "bytes": 2620,
+            "triangles": 12,
+            "degenerateRepeated": 0,
+            "degenerateCollinear": 0,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "usedBounds": {
+              "min": [
+                -1.7,
+                2.08,
+                -0.1
+              ],
+              "max": [
+                1.7,
+                2.22,
+                1.4
+              ]
+            },
+            "issues": []
+          },
+          "lodFlags": [
+            "LOD1_STRICT_FACE_SUBSET",
+            "LOD1_SILHOUETTE_SHIFT"
+          ],
+          "lodAreaRatio": 0.8264,
+          "lodExtentChangeM": 2.08,
+          "admission": "HOLD",
+          "rootAnchors": [
+            {
+              "name": "Anchor_Root",
+              "translation": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ]
+        },
+        "SM_Arch_Porch_Eave": {
+          "lod0": {
+            "sha256": "be6cfd2957bf71bcdd3ce45432efd51a4a8c6402cbd09bcea110234f9336459d",
+            "geometry": "3af21e8b4416c7ea04581e252cbcdbf81db8d6d1590f592fe714a7d234bbc1ac",
+            "bytes": 4284,
+            "triangles": 36,
+            "degenerateRepeated": 0,
+            "degenerateCollinear": 0,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "usedBounds": {
+              "min": [
+                -1.3,
+                0.0,
+                -0.1
+              ],
+              "max": [
+                1.3,
+                2.44,
+                1.7
+              ]
+            },
+            "issues": []
+          },
+          "lod1": {
+            "sha256": "c11a9bbb28a2f9bec17527728433505887221b300f609b308ceaff6c2f5f5896",
+            "geometry": "31e4a4ece1799da38808ef2d2bd20201523b6638aafd11f2b098382c9defce82",
+            "bytes": 2616,
+            "triangles": 12,
+            "degenerateRepeated": 0,
+            "degenerateCollinear": 0,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "usedBounds": {
+              "min": [
+                -1.3,
+                2.26,
+                -0.1
+              ],
+              "max": [
+                1.3,
+                2.44,
+                1.7
+              ]
+            },
+            "issues": []
+          },
+          "lodFlags": [
+            "LOD1_STRICT_FACE_SUBSET",
+            "LOD1_SILHOUETTE_SHIFT"
+          ],
+          "lodAreaRatio": 0.7823,
+          "lodExtentChangeM": 2.26,
+          "admission": "HOLD",
+          "rootAnchors": [
+            {
+              "name": "Anchor_Root",
+              "translation": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ]
+        },
+        "SM_Courtyard_Fence": {
+          "lod0": {
+            "sha256": "a5673e6c7a32e37c94ca43945d0e0963a9541da45adbfe9eb1d090cbd12ee11e",
+            "geometry": "ecb36ec60f94ccd852d298d0ae6256cc6541707cbcf88b3ee94d3baee471b43c",
+            "bytes": 5972,
+            "triangles": 60,
+            "degenerateRepeated": 0,
+            "degenerateCollinear": 0,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "usedBounds": {
+              "min": [
+                -1.1,
+                0.0,
+                -0.06
+              ],
+              "max": [
+                1.1,
+                0.9,
+                0.06
+              ]
+            },
+            "issues": []
+          },
+          "lod1": {
+            "sha256": "ca90e795795db941a5bc9705a6b3f50e0f19ee61cd4aec949f299f0c2c745add",
+            "geometry": "50d602ec353f0bd41ffc8ec0384ecd97df0311fb50889f62a3cc7c45af503a5a",
+            "bytes": 2600,
+            "triangles": 12,
+            "degenerateRepeated": 0,
+            "degenerateCollinear": 0,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "usedBounds": {
+              "min": [
+                -1.1,
+                0.0,
+                -0.06
+              ],
+              "max": [
+                1.1,
+                0.9,
+                0.06
+              ]
+            },
+            "issues": []
+          },
+          "lodFlags": [],
+          "lodAreaRatio": 1.5688,
+          "lodExtentChangeM": 0.0,
+          "admission": "REVIEW",
+          "rootAnchors": [
+            {
+              "name": "Anchor_Root",
+              "translation": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ]
+        },
+        "SM_Courtyard_Firewood": {
+          "lod0": {
+            "sha256": "214360999193c0da4964a793093876acfbeffd5e5fdecc695ae2fc67ef104e9a",
+            "geometry": "4fd622d8ee3f63e82f7eba15c0154c130592864444f8f306bd7890ea1e60357d",
+            "bytes": 6844,
+            "triangles": 72,
+            "degenerateRepeated": 0,
+            "degenerateCollinear": 0,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "usedBounds": {
+              "min": [
+                -0.34,
+                0.02,
+                -0.425
+              ],
+              "max": [
+                0.34,
+                0.62,
+                0.425
+              ]
+            },
+            "issues": []
+          },
+          "lod1": {
+            "sha256": "d2cfc52544c9c176ce7e1fe2ad42f0970614f570d0a05d017e42e40c5c244e42",
+            "geometry": "7ea8ef9466eafd9db07fdb7ec6a580222a35513111dfb9431bdaea418cb5caa2",
+            "bytes": 2616,
+            "triangles": 12,
+            "degenerateRepeated": 0,
+            "degenerateCollinear": 0,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "usedBounds": {
+              "min": [
+                -0.36,
+                0.0,
+                -0.425
+              ],
+              "max": [
+                0.36,
+                0.6,
+                0.425
+              ]
+            },
+            "issues": []
+          },
+          "lodFlags": [
+            "LOD1_AREA_LOSS"
+          ],
+          "lodAreaRatio": 0.6816,
+          "lodExtentChangeM": 0.02,
+          "admission": "HOLD",
+          "rootAnchors": [
+            {
+              "name": "Anchor_Root",
+              "translation": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ]
+        },
+        "SM_Courtyard_FlowerBox": {
+          "lod0": {
+            "sha256": "9be8d2c9b2828921f6e181a8f871293b667bd988de5a48cb8babc2ebb51d9d1d",
+            "geometry": "96ddcf0c4f082591c82ab5d4535151156878acae1bf2989de59b72fefc317e23",
+            "bytes": 3464,
+            "triangles": 24,
+            "degenerateRepeated": 0,
+            "degenerateCollinear": 0,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "usedBounds": {
+              "min": [
+                -0.475,
+                0.0,
+                -0.17
+              ],
+              "max": [
+                0.475,
+                0.51,
+                0.17
+              ]
+            },
+            "issues": []
+          },
+          "lod1": {
+            "sha256": "7dbb157a1d3b0d1234e48498a7327b6eb2b322cb9188dcdace05c0e7f14aa49b",
+            "geometry": "723ab40507cb17923c601a16f5a8bf51c4451647084c4bc3699f8d8b0e761d49",
+            "bytes": 2620,
+            "triangles": 12,
+            "degenerateRepeated": 0,
+            "degenerateCollinear": 0,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "usedBounds": {
+              "min": [
+                -0.475,
+                0.0,
+                -0.17
+              ],
+              "max": [
+                0.475,
+                0.44,
+                0.17
+              ]
+            },
+            "issues": []
+          },
+          "lodFlags": [
+            "LOD1_SILHOUETTE_SHIFT",
+            "LOD1_AREA_LOSS"
+          ],
+          "lodAreaRatio": 0.7371,
+          "lodExtentChangeM": 0.07,
+          "admission": "HOLD",
+          "rootAnchors": [
+            {
+              "name": "Anchor_Root",
+              "translation": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ]
+        },
+        "SM_Courtyard_Barrel": {
+          "lod0": {
+            "sha256": "4e0aab6ff025f0c29018e68904ebade6095307e9e7c0095ccb062d4cd41d5795",
+            "geometry": "fb6f58ea5cff3a6e18d097898669840fabe8ab074c393278bb0e0279494a314d",
+            "bytes": 4292,
+            "triangles": 36,
+            "degenerateRepeated": 0,
+            "degenerateCollinear": 0,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "usedBounds": {
+              "min": [
+                -0.3,
+                0.0,
+                -0.3
+              ],
+              "max": [
+                0.3,
+                0.84,
+                0.3
+              ]
+            },
+            "issues": []
+          },
+          "lod1": {
+            "sha256": "471e9fdab15950a9d1cc87eeadecd67cf3c97b55a42d46eb25f8fb0512bf6e7f",
+            "geometry": "95899c551cbc8858c424f3cb5767160a84312e803bdc2ea0de1c2ebffe03b1c0",
+            "bytes": 2604,
+            "triangles": 12,
+            "degenerateRepeated": 0,
+            "degenerateCollinear": 0,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "usedBounds": {
+              "min": [
+                -0.28,
+                0.0,
+                -0.28
+              ],
+              "max": [
+                0.28,
+                0.84,
+                0.28
+              ]
+            },
+            "issues": []
+          },
+          "lodFlags": [
+            "LOD1_STRICT_FACE_SUBSET",
+            "LOD1_AREA_LOSS"
+          ],
+          "lodAreaRatio": 0.579,
+          "lodExtentChangeM": 0.02,
+          "admission": "HOLD",
+          "rootAnchors": [
+            {
+              "name": "Anchor_Root",
+              "translation": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "nature": {
+      "name": "WindStars_G15_Batch2_Nature.zip",
+      "bytes": 97249,
+      "sha256": "c0f0dca44cf4335529a22736e00a159ab4687383b6cc9411ad5493fdca397891",
+      "expandedBytes": 131805,
+      "members": 23,
+      "assetCount": 8,
+      "glbCount": 16,
+      "crc": "PASS",
+      "archivePathSafety": "PASS",
+      "declaredLicense": "WindStars Internal / CC0",
+      "rightsEvidence": "Embedded project CC0 statement; no independent authority check or release approval.",
+      "accompanyingProvenanceNotes": [],
+      "thirdPartyCodeExecuted": false,
+      "prefabs": {
+        "PF_Biome_MountainCliff": {
+          "parts": 3,
+          "declaredFootprintM": null,
+          "assembledVisualExtentM": [
+            5.828,
+            4.0979,
+            4.4228
+          ],
+          "lowestY": 0.0,
+          "use": "Saved design recipe with validated references/transforms. Not grounded or construction-approved."
+        },
+        "PF_Biome_HillsideMeadow": {
+          "parts": 3,
+          "declaredFootprintM": null,
+          "assembledVisualExtentM": [
+            3.0127,
+            0.9145,
+            2.1148
+          ],
+          "lowestY": 0.0,
+          "use": "Saved design recipe with validated references/transforms. Not grounded or construction-approved."
+        },
+        "PF_Biome_RiverbankWetland": {
+          "parts": 3,
+          "declaredFootprintM": null,
+          "assembledVisualExtentM": [
+            3.2939,
+            1.2018,
+            2.2778
+          ],
+          "lowestY": 0.0,
+          "use": "Saved design recipe with validated references/transforms. Not grounded or construction-approved."
+        },
+        "PF_Biome_ForestUnderstory": {
+          "parts": 3,
+          "declaredFootprintM": null,
+          "assembledVisualExtentM": [
+            2.65,
+            0.8314,
+            2.0745
+          ],
+          "lowestY": 0.0,
+          "use": "Saved design recipe with validated references/transforms. Not grounded or construction-approved."
+        }
+      },
+      "stableIds": [
+        "SM_Nature_CliffStrata",
+        "SM_Nature_GravelShoal",
+        "SM_Nature_HillShrub",
+        "SM_Nature_MeadowTuft",
+        "SM_Nature_OutcropRock",
+        "SM_Nature_UnderstoryFern",
+        "SM_Nature_WetlandSedge",
+        "SM_Nature_WildflowerCluster"
+      ],
+      "degenerateLod0": 29,
+      "degenerateLod1": 20,
+      "explicitSnowReserve": false,
+      "officialApproval": "NOT GRANTED",
+      "atlas": {
+        "sha256": "113764e5d36a9527518d2d6e640ff8ffb08096b6c97aa70ffedbed6db3c28424",
+        "pixels": [
+          512,
+          512
+        ],
+        "bytes": 28380,
+        "role": "albedo-srgb"
+      },
+      "assets": {
+        "SM_Nature_CliffStrata": {
+          "lod0": {
+            "sha256": "0ffd18e2608cd3e8f51030c84f9272cab9945ea1164faf2875884b2a075bac9e",
+            "geometry": "672e00ed87fa140c380b6ae54bd5e088ea8df0c781a6c430ea5a3b895726a4cf",
+            "bytes": 3760,
+            "triangles": 80,
+            "degenerateRepeated": 8,
+            "degenerateCollinear": 0,
+            "boundaryEdges": 8,
+            "nonManifoldEdges": 0,
+            "usedBounds": {
+              "min": [
+                -2.53398,
+                0.0,
+                -1.72401
+              ],
+              "max": [
+                2.74619,
+                4.09786,
+                1.74296
+              ]
+            },
+            "issues": [
+              "DEGENERATE_FACES"
+            ]
+          },
+          "lod1": {
+            "sha256": "1712b797c08ad9d1bf7bbba62f6920c0242cd157ac6e75c5249e8e6471b49c1f",
+            "geometry": "de5a1fde90004adbcc35bea74734334515602fca3b9bd482668aba9df133c184",
+            "bytes": 2560,
+            "triangles": 30,
+            "degenerateRepeated": 5,
+            "degenerateCollinear": 0,
+            "boundaryEdges": 5,
+            "nonManifoldEdges": 0,
+            "usedBounds": {
+              "min": [
+                -1.89491,
+                0.0,
+                -1.35417
+              ],
+              "max": [
+                2.3103,
+                4.09786,
+                1.69632
+              ]
+            },
+            "issues": [
+              "DEGENERATE_FACES"
+            ]
+          },
+          "lodFlags": [
+            "LOD1_SILHOUETTE_SHIFT"
+          ],
+          "lodAreaRatio": 0.7951,
+          "lodExtentChangeM": 0.6391,
+          "admission": "HOLD",
+          "rootAnchors": [
+            {
+              "name": "Anchor_Root",
+              "translation": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ]
+        },
+        "SM_Nature_OutcropRock": {
+          "lod0": {
+            "sha256": "34f270abc0c6a2174db0e007e559e0126232c2093e385a4729fdfacb532df039",
+            "geometry": "c470dfedf92eb6fa93f67a68cd1808c94467cdb0360e5ad9d21b729d83641555",
+            "bytes": 3200,
+            "triangles": 56,
+            "degenerateRepeated": 7,
+            "degenerateCollinear": 0,
+            "boundaryEdges": 7,
+            "nonManifoldEdges": 0,
+            "usedBounds": {
+              "min": [
+                -1.07089,
+                0.0,
+                -0.75669
+              ],
+              "max": [
+                1.06263,
+                1.02728,
+                1.0579
+              ]
+            },
+            "issues": [
+              "DEGENERATE_FACES"
+            ]
+          },
+          "lod1": {
+            "sha256": "3cd260597d97cc8c8e9dba31adf56a48e5a56578c6003cbb79f92fc0154e685b",
+            "geometry": "5d08590223f16a20ff0a6937b38c7aa08f6a52e74dc690c652880bd3cc4e771b",
+            "bytes": 2560,
+            "triangles": 30,
+            "degenerateRepeated": 5,
+            "degenerateCollinear": 0,
+            "boundaryEdges": 5,
+            "nonManifoldEdges": 0,
+            "usedBounds": {
+              "min": [
+                -0.8281,
+                0.0,
+                -0.79262
+              ],
+              "max": [
+                1.04843,
+                1.02728,
+                0.63948
+              ]
+            },
+            "issues": [
+              "DEGENERATE_FACES"
+            ]
+          },
+          "lodFlags": [
+            "LOD1_SILHOUETTE_SHIFT"
+          ],
+          "lodAreaRatio": 0.7858,
+          "lodExtentChangeM": 0.4184,
+          "admission": "HOLD",
+          "rootAnchors": [
+            {
+              "name": "Anchor_Root",
+              "translation": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ]
+        },
+        "SM_Nature_HillShrub": {
+          "lod0": {
+            "sha256": "2a927cef89dfdbc18dc220e1aa6c19a7910b9fe0c344b8244ee2e10a8d61c4fc",
+            "geometry": "cdac49c0a9dd2bad2cd50ed4d9df2e23fa7800ca1803ce4559e1c380da551993",
+            "bytes": 3192,
+            "triangles": 56,
+            "degenerateRepeated": 7,
+            "degenerateCollinear": 0,
+            "boundaryEdges": 7,
+            "nonManifoldEdges": 0,
+            "usedBounds": {
+              "min": [
+                -0.83194,
+                0.0,
+                -0.75311
+              ],
+              "max": [
+                0.93895,
+                0.91454,
+                0.79797
+              ]
+            },
+            "issues": [
+              "DEGENERATE_FACES"
+            ]
+          },
+          "lod1": {
+            "sha256": "fa9cbc5dec0ea84f90fabf4f41f0a50983d2f7f79893398fa079e91f802d064a",
+            "geometry": "525b08d44ba9740d28420c43192d625114a74d8f3ec0b30b26ed6df81b9db953",
+            "bytes": 2552,
+            "triangles": 30,
+            "degenerateRepeated": 5,
+            "degenerateCollinear": 0,
+            "boundaryEdges": 5,
+            "nonManifoldEdges": 0,
+            "usedBounds": {
+              "min": [
+                -0.657,
+                0.0,
+                -0.77336
+              ],
+              "max": [
+                0.71446,
+                0.91454,
+                0.70525
+              ]
+            },
+            "issues": [
+              "DEGENERATE_FACES"
+            ]
+          },
+          "lodFlags": [
+            "LOD1_SILHOUETTE_SHIFT"
+          ],
+          "lodAreaRatio": 0.7886,
+          "lodExtentChangeM": 0.2245,
+          "admission": "HOLD",
+          "rootAnchors": [
+            {
+              "name": "Anchor_Root",
+              "translation": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ]
+        },
+        "SM_Nature_MeadowTuft": {
+          "lod0": {
+            "sha256": "727c94dcf5a8c160bfa80c68185bc4f2470cb01c2ed78682af5ee606add99d40",
+            "geometry": "c872dfabcf987a864e7f870fca4eb6394fb6d306ae3a150426c220506c4430b6",
+            "bytes": 2964,
+            "triangles": 12,
+            "degenerateRepeated": 0,
+            "degenerateCollinear": 0,
+            "boundaryEdges": 36,
+            "nonManifoldEdges": 0,
+            "usedBounds": {
+              "min": [
+                -0.35443,
+                0.0,
+                -0.29628
+              ],
+              "max": [
+                0.31472,
+                0.54695,
+                0.40647
+              ]
+            },
+            "issues": []
+          },
+          "lod1": {
+            "sha256": "2a361ce8559bdc7050f1af07a2a2c6b8e802a95a1b0adef6ae8d69e480a82c6b",
+            "geometry": "a0be2fc0fac3551f8274f1739807b7b7ac69c1b35512e93dcc4092bfd310a3d5",
+            "bytes": 2348,
+            "triangles": 6,
+            "degenerateRepeated": 0,
+            "degenerateCollinear": 0,
+            "boundaryEdges": 18,
+            "nonManifoldEdges": 0,
+            "usedBounds": {
+              "min": [
+                -0.40647,
+                0.0,
+                -0.37644
+              ],
+              "max": [
+                0.30782,
+                0.54695,
+                0.25869
+              ]
+            },
+            "issues": []
+          },
+          "lodFlags": [
+            "LOD1_SILHOUETTE_SHIFT",
+            "LOD1_AREA_LOSS"
+          ],
+          "lodAreaRatio": 0.6656,
+          "lodExtentChangeM": 0.1478,
+          "admission": "HOLD",
+          "rootAnchors": [
+            {
+              "name": "Anchor_Root",
+              "translation": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ]
+        },
+        "SM_Nature_WildflowerCluster": {
+          "lod0": {
+            "sha256": "c460e37318de2971bd2a81f43b1a6574bca75c580b9707574e3a522acc8412cd",
+            "geometry": "1261ece28d04d24bfbf15e620afd778b08df7f2988daa89168cab2b2a18cc9de",
+            "bytes": 2788,
+            "triangles": 10,
+            "degenerateRepeated": 0,
+            "degenerateCollinear": 0,
+            "boundaryEdges": 30,
+            "nonManifoldEdges": 0,
+            "usedBounds": {
+              "min": [
+                -0.33627,
+                0.0,
+                -0.3695
+              ],
+              "max": [
+                0.38105,
+                0.62672,
+                0.30182
+              ]
+            },
+            "issues": []
+          },
+          "lod1": {
+            "sha256": "0ab84ec175e47ea6ad25e60a2c815ae5e7c72550b46198d6fdfdad92e4059879",
+            "geometry": "2be9c12d7c6e5fd51b566eaf4ca8825108c0e1b5c643ee6982848e2d3852bdb1",
+            "bytes": 2280,
+            "triangles": 5,
+            "degenerateRepeated": 0,
+            "degenerateCollinear": 0,
+            "boundaryEdges": 15,
+            "nonManifoldEdges": 0,
+            "usedBounds": {
+              "min": [
+                -0.2344,
+                0.0,
+                -0.40633
+              ],
+              "max": [
+                0.38105,
+                0.62672,
+                0.18694
+              ]
+            },
+            "issues": []
+          },
+          "lodFlags": [
+            "LOD1_SILHOUETTE_SHIFT",
+            "LOD1_AREA_LOSS"
+          ],
+          "lodAreaRatio": 0.6295,
+          "lodExtentChangeM": 0.1149,
+          "admission": "HOLD",
+          "rootAnchors": [
+            {
+              "name": "Anchor_Root",
+              "translation": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ]
+        },
+        "SM_Nature_GravelShoal": {
+          "lod0": {
+            "sha256": "9156aeba96622e03ef277c116fbc5e0736e68c17eac35100203f54b527ac6c7c",
+            "geometry": "5238cdd633de7dbc32280bf26ede3770164533cbb6423c58ced157518a5d5c8b",
+            "bytes": 2892,
+            "triangles": 42,
+            "degenerateRepeated": 7,
+            "degenerateCollinear": 0,
+            "boundaryEdges": 7,
+            "nonManifoldEdges": 0,
+            "usedBounds": {
+              "min": [
+                -1.26068,
+                0.0,
+                -0.98366
+              ],
+              "max": [
+                1.38688,
+                0.2769,
+                0.91447
+              ]
+            },
+            "issues": [
+              "DEGENERATE_FACES"
+            ]
+          },
+          "lod1": {
+            "sha256": "51ba269948b689150ab4226a4bfdfeaf465d2024431f748e9ebd23e45f6b4bc3",
+            "geometry": "dd30e7b0b2270d54351efdb51689a3af4649645c2649702c6e45b639b9c111ee",
+            "bytes": 2340,
+            "triangles": 20,
+            "degenerateRepeated": 5,
+            "degenerateCollinear": 0,
+            "boundaryEdges": 5,
+            "nonManifoldEdges": 0,
+            "usedBounds": {
+              "min": [
+                -1.22229,
+                0.0,
+                -0.95194
+              ],
+              "max": [
+                1.48178,
+                0.2769,
+                1.22881
+              ]
+            },
+            "issues": [
+              "DEGENERATE_FACES"
+            ]
+          },
+          "lodFlags": [
+            "LOD1_SILHOUETTE_SHIFT"
+          ],
+          "lodAreaRatio": 0.9933,
+          "lodExtentChangeM": 0.3143,
+          "admission": "HOLD",
+          "rootAnchors": [
+            {
+              "name": "Anchor_Root",
+              "translation": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ]
+        },
+        "SM_Nature_WetlandSedge": {
+          "lod0": {
+            "sha256": "5820911b5ae8d0cf5c9c4d5383b04e2bd2e0d9ff4f55a700a292903b64cbd147",
+            "geometry": "e44623551a0610032473a9e5c6219b475836825bf26dd2be5495de87b124a5b6",
+            "bytes": 3180,
+            "triangles": 14,
+            "degenerateRepeated": 0,
+            "degenerateCollinear": 0,
+            "boundaryEdges": 42,
+            "nonManifoldEdges": 0,
+            "usedBounds": {
+              "min": [
+                -0.39363,
+                0.0,
+                -0.35426
+              ],
+              "max": [
+                0.40482,
+                1.10183,
+                0.32954
+              ]
+            },
+            "issues": []
+          },
+          "lod1": {
+            "sha256": "6d0545f74de41003cbae8e1cb50678012bb10f583588735c7e6f6f3ecc3a2548",
+            "geometry": "72757427b46fa3e54a750578c58b2f7d904ba7a1dbc645d43024f16f3a531156",
+            "bytes": 2356,
+            "triangles": 6,
+            "degenerateRepeated": 0,
+            "degenerateCollinear": 0,
+            "boundaryEdges": 18,
+            "nonManifoldEdges": 0,
+            "usedBounds": {
+              "min": [
+                -0.26271,
+                0.0,
+                -0.36678
+              ],
+              "max": [
+                0.40482,
+                1.09911,
+                0.36674
+              ]
+            },
+            "issues": []
+          },
+          "lodFlags": [
+            "LOD1_SILHOUETTE_SHIFT",
+            "LOD1_AREA_LOSS"
+          ],
+          "lodAreaRatio": 0.6084,
+          "lodExtentChangeM": 0.1309,
+          "admission": "HOLD",
+          "rootAnchors": [
+            {
+              "name": "Anchor_Root",
+              "translation": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ]
+        },
+        "SM_Nature_UnderstoryFern": {
+          "lod0": {
+            "sha256": "34dc20e993640d9936fa9bb4c982f282d8a5bfb41a59a0665d7715ed52825b81",
+            "geometry": "bc50aa5d673822105042056ddb863655fe35bc55794989545a28d8a47e254d7f",
+            "bytes": 2776,
+            "triangles": 10,
+            "degenerateRepeated": 0,
+            "degenerateCollinear": 0,
+            "boundaryEdges": 30,
+            "nonManifoldEdges": 0,
+            "usedBounds": {
+              "min": [
+                -0.27061,
+                0.0,
+                -0.25085
+              ],
+              "max": [
+                0.42592,
+                0.7558,
+                0.26999
+              ]
+            },
+            "issues": []
+          },
+          "lod1": {
+            "sha256": "0e16f3c8e36e4c7d601fa4e52d028ae0582b7ad8e9150ca6efcd1ba4505b21b2",
+            "geometry": "0fcf122dc0a53bb358edf20359598ba1beee5b3472e85e58b64f8b5f20ac8b89",
+            "bytes": 2268,
+            "triangles": 5,
+            "degenerateRepeated": 0,
+            "degenerateCollinear": 0,
+            "boundaryEdges": 15,
+            "nonManifoldEdges": 0,
+            "usedBounds": {
+              "min": [
+                -0.22194,
+                0.0,
+                -0.23236
+              ],
+              "max": [
+                0.42592,
+                0.72917,
+                0.39093
+              ]
+            },
+            "issues": []
+          },
+          "lodFlags": [
+            "LOD1_SILHOUETTE_SHIFT",
+            "LOD1_AREA_LOSS"
+          ],
+          "lodAreaRatio": 0.5729,
+          "lodExtentChangeM": 0.1209,
+          "admission": "HOLD",
+          "rootAnchors": [
+            {
+              "name": "Anchor_Root",
+              "translation": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "village-props": {
+      "name": "WindStars_G15_Batch3_VillageProps.zip",
+      "bytes": 56377,
+      "sha256": "4d00bdf6012c825f5710acbe0d5d751c7d6a7fe6f67682e6f50ea83d6cf7dc57",
+      "expandedBytes": 120310,
+      "members": 21,
+      "assetCount": 8,
+      "glbCount": 16,
+      "crc": "PASS",
+      "archivePathSafety": "PASS",
+      "declaredLicense": "WindStars Internal / CC0",
+      "rightsEvidence": "Embedded project CC0 statement; no independent authority check or release approval.",
+      "accompanyingProvenanceNotes": [],
+      "thirdPartyCodeExecuted": false,
+      "prefabs": {
+        "PF_Living_MarketSquare": {
+          "parts": 3,
+          "declaredFootprintM": null,
+          "assembledVisualExtentM": [
+            5.88,
+            2.8,
+            1.5
+          ],
+          "lowestY": 0.0,
+          "use": "Saved design recipe with validated references/transforms. Not grounded or construction-approved."
+        },
+        "PF_Living_WellsidePlaza": {
+          "parts": 3,
+          "declaredFootprintM": null,
+          "assembledVisualExtentM": [
+            5.76,
+            2.43,
+            1.75
+          ],
+          "lowestY": 0.0,
+          "use": "Saved design recipe with validated references/transforms. Not grounded or construction-approved."
+        },
+        "PF_Living_BridgeEntrance": {
+          "parts": 4,
+          "declaredFootprintM": null,
+          "assembledVisualExtentM": [
+            4.69,
+            2.8,
+            2.84
+          ],
+          "lowestY": 0.0,
+          "use": "Saved design recipe with validated references/transforms. Not grounded or construction-approved."
+        }
+      },
+      "stableIds": [
+        "SM_Prop_BridgeRail",
+        "SM_Prop_DryingRack",
+        "SM_Prop_FarmToolRack",
+        "SM_Prop_FirewoodStack",
+        "SM_Prop_MarketStall",
+        "SM_Prop_Signpost",
+        "SM_Prop_StoneWell",
+        "SM_Prop_StreetLamp"
+      ],
+      "degenerateLod0": 0,
+      "degenerateLod1": 0,
+      "explicitSnowReserve": false,
+      "officialApproval": "NOT GRANTED",
+      "atlas": {
+        "sha256": "6197aad0bb5fe71b2a439941c1d70e0cd2a41187e3ce5b6b48808614897f8f82",
+        "pixels": [
+          512,
+          512
+        ],
+        "bytes": 3026,
+        "role": "albedo-srgb"
+      },
+      "assets": {
+        "SM_Prop_StreetLamp": {
+          "lod0": {
+            "sha256": "e9f14c4a5fb6c46026ab750d11fb782dfc4c03b95b45b125fba961bf7ab88df1",
+            "geometry": "8ca13b4ab6a221ab5eac0c1a4060ab13b2e08fb99a9600f5151423d33be9c5cc",
+            "bytes": 4248,
+            "triangles": 36,
+            "degenerateRepeated": 0,
+            "degenerateCollinear": 0,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "usedBounds": {
+              "min": [
+                -0.09,
+                0.0,
+                -0.16
+              ],
+              "max": [
+                0.84,
+                2.8,
+                0.16
+              ]
+            },
+            "issues": []
+          },
+          "lod1": {
+            "sha256": "cdf428e2cf0cc63ec63e9e62eae5de4cfced8fa7e093d920f69469c94a8367a3",
+            "geometry": "20b37e7923fe9e22ba3a7789d49c62c7d4c53ca740e912bfbf13652271fb8713",
+            "bytes": 3408,
+            "triangles": 24,
+            "degenerateRepeated": 0,
+            "degenerateCollinear": 0,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "usedBounds": {
+              "min": [
+                -0.09,
+                0.0,
+                -0.16
+              ],
+              "max": [
+                0.84,
+                2.8,
+                0.16
+              ]
+            },
+            "issues": []
+          },
+          "lodFlags": [
+            "LOD1_STRICT_FACE_SUBSET"
+          ],
+          "lodAreaRatio": 0.8724,
+          "lodExtentChangeM": 0.0,
+          "admission": "HOLD",
+          "rootAnchors": [
+            {
+              "name": "Anchor_Root",
+              "translation": [
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        "SM_Prop_Signpost": {
+          "lod0": {
+            "sha256": "c69731903d3fdda40308e90fd0d22f7efe993b123b3e92283bb441a3ad28d820",
+            "geometry": "6479052566dcc48758c44e1c57bd859d143e7b22a7aff4af1618c965dab1ab1d",
+            "bytes": 4240,
+            "triangles": 36,
+            "degenerateRepeated": 0,
+            "degenerateCollinear": 0,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "usedBounds": {
+              "min": [
+                -0.64,
+                0.0,
+                -0.07
+              ],
+              "max": [
+                0.705,
+                2.2,
+                0.07
+              ]
+            },
+            "issues": []
+          },
+          "lod1": {
+            "sha256": "84135eb9f0176a002cdce2f7e3f64e8d42affb87e041ba5d57c19815cf4e90f0",
+            "geometry": "edef889dc33e09edfb5a56c2875864d8e2885f7bb81bf1f6021fc29bc4a09ed0",
+            "bytes": 3404,
+            "triangles": 24,
+            "degenerateRepeated": 0,
+            "degenerateCollinear": 0,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "usedBounds": {
+              "min": [
+                -0.45,
+                0.0,
+                -0.07
+              ],
+              "max": [
+                0.45,
+                2.2,
+                0.07
+              ]
+            },
+            "issues": []
+          },
+          "lodFlags": [
+            "LOD1_SILHOUETTE_SHIFT"
+          ],
+          "lodAreaRatio": 0.8684,
+          "lodExtentChangeM": 0.255,
+          "admission": "HOLD",
+          "rootAnchors": [
+            {
+              "name": "Anchor_Root",
+              "translation": [
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        "SM_Prop_BridgeRail": {
+          "lod0": {
+            "sha256": "e963bfa1cbb384fed5bad5cfb1f0fc9bb013ab1f900413969bf7bc8a4782599d",
+            "geometry": "9ecbdc7dbde0f6355b701dc8fa326cbde386137be23e026f7d95297d8fd7af32",
+            "bytes": 5920,
+            "triangles": 60,
+            "degenerateRepeated": 0,
+            "degenerateCollinear": 0,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "usedBounds": {
+              "min": [
+                -1.3,
+                0.0,
+                -0.08
+              ],
+              "max": [
+                1.3,
+                1.0,
+                0.08
+              ]
+            },
+            "issues": []
+          },
+          "lod1": {
+            "sha256": "8955e7dcac269e1d3eaeb48a79f363589d19ca9f55adfb411badff543920774d",
+            "geometry": "4972efa8096b9740fcf101db3cd7aa74fddd1c54188cdc34eb81a4009d92a6ca",
+            "bytes": 2552,
+            "triangles": 12,
+            "degenerateRepeated": 0,
+            "degenerateCollinear": 0,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "usedBounds": {
+              "min": [
+                -1.3,
+                0.0,
+                -0.08
+              ],
+              "max": [
+                1.3,
+                1.0,
+                0.08
+              ]
+            },
+            "issues": []
+          },
+          "lodFlags": [],
+          "lodAreaRatio": 1.3723,
+          "lodExtentChangeM": 0.0,
+          "admission": "REVIEW",
+          "rootAnchors": [
+            {
+              "name": "Anchor_Root",
+              "translation": [
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        "SM_Prop_DryingRack": {
+          "lod0": {
+            "sha256": "275d2b27634cc33549e20fa31e1ca620ab725d0b22c36afa1f41d748d026401c",
+            "geometry": "0926ac46b813ffd45e8894330e32ec3d432a5b41eaeb4f61aebc6b51a1ee15ea",
+            "bytes": 5092,
+            "triangles": 48,
+            "degenerateRepeated": 0,
+            "degenerateCollinear": 0,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "usedBounds": {
+              "min": [
+                -0.8,
+                0.0,
+                -0.05
+              ],
+              "max": [
+                0.8,
+                1.7,
+                0.05
+              ]
+            },
+            "issues": []
+          },
+          "lod1": {
+            "sha256": "0bc96875d9199553ddbb554c1bbd553b13e89f3105a6f998090d7455f5d7c843",
+            "geometry": "291e7f73b5605f5796afa948332377a251f95a2c4a5cf4e7e85b253a6f811484",
+            "bytes": 2536,
+            "triangles": 12,
+            "degenerateRepeated": 0,
+            "degenerateCollinear": 0,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "usedBounds": {
+              "min": [
+                -0.75,
+                0.0,
+                -0.06
+              ],
+              "max": [
+                0.75,
+                1.7,
+                0.06
+              ]
+            },
+            "issues": []
+          },
+          "lodFlags": [
+            "LOD1_SILHOUETTE_SHIFT"
+          ],
+          "lodAreaRatio": 1.4295,
+          "lodExtentChangeM": 0.05,
+          "admission": "HOLD",
+          "rootAnchors": [
+            {
+              "name": "Anchor_Root",
+              "translation": [
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        "SM_Prop_FarmToolRack": {
+          "lod0": {
+            "sha256": "e10ea6dc8d9fa9756cdf5e73a7a042210163d5ecbf31cc13b57471285390cbff",
+            "geometry": "0cc4196caf50da07ddd9b63e1da1133a79c94355933fae189c6d98c81dfc82dd",
+            "bytes": 6784,
+            "triangles": 72,
+            "degenerateRepeated": 0,
+            "degenerateCollinear": 0,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "usedBounds": {
+              "min": [
+                -0.6,
+                0.0,
+                -0.2
+              ],
+              "max": [
+                0.6,
+                1.34,
+                0.2
+              ]
+            },
+            "issues": []
+          },
+          "lod1": {
+            "sha256": "ec3e7c473b3e5426dea1a75cdb9f692cbe274b834123776e9fa2a0c483820a0b",
+            "geometry": "e1f23a9c47d6f831d66bca656454d63620a5015b9344e99d82628b1c99c86cc3",
+            "bytes": 2572,
+            "triangles": 12,
+            "degenerateRepeated": 0,
+            "degenerateCollinear": 0,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "usedBounds": {
+              "min": [
+                -0.6,
+                0.0,
+                -0.2
+              ],
+              "max": [
+                0.6,
+                1.2,
+                0.2
+              ]
+            },
+            "issues": []
+          },
+          "lodFlags": [
+            "LOD1_SILHOUETTE_SHIFT"
+          ],
+          "lodAreaRatio": 1.4775,
+          "lodExtentChangeM": 0.14,
+          "admission": "HOLD",
+          "rootAnchors": [
+            {
+              "name": "Anchor_Root",
+              "translation": [
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        "SM_Prop_MarketStall": {
+          "lod0": {
+            "sha256": "58cc7105aebac544c67f7ec467d6895801ec914d987f69678683c436f0924edd",
+            "geometry": "a2633b55d91ba8ad9032fd53f17daac731194074fd9ecc7fbe42897d2da8dfc5",
+            "bytes": 6748,
+            "triangles": 72,
+            "degenerateRepeated": 0,
+            "degenerateCollinear": 0,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "usedBounds": {
+              "min": [
+                -1.4,
+                0.0,
+                -0.75
+              ],
+              "max": [
+                1.4,
+                2.54,
+                0.75
+              ]
+            },
+            "issues": []
+          },
+          "lod1": {
+            "sha256": "209b3972895ddefdf336a8ba1d6bb93c51812cf0b0c1ea6faaa5d1fe17bd9076",
+            "geometry": "2a49a55abb45a648369831fe9f820da9428cbcebd08ea4a55fb2a6122a1b0c15",
+            "bytes": 3380,
+            "triangles": 24,
+            "degenerateRepeated": 0,
+            "degenerateCollinear": 0,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "usedBounds": {
+              "min": [
+                -1.4,
+                0.0,
+                -0.75
+              ],
+              "max": [
+                1.4,
+                2.54,
+                0.75
+              ]
+            },
+            "issues": []
+          },
+          "lodFlags": [],
+          "lodAreaRatio": 0.8376,
+          "lodExtentChangeM": 0.0,
+          "admission": "REVIEW",
+          "rootAnchors": [
+            {
+              "name": "Anchor_Root",
+              "translation": [
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        "SM_Prop_FirewoodStack": {
+          "lod0": {
+            "sha256": "a92656e68c36ba79d2cb7ebd8b6f1805cb2c1820feae0f1310ce236e842297c8",
+            "geometry": "0a242907c67996b503bd9a77cfddd6533391edb6b44bac554f64b49b5d54c718",
+            "bytes": 9328,
+            "triangles": 108,
+            "degenerateRepeated": 0,
+            "degenerateCollinear": 0,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "usedBounds": {
+              "min": [
+                -0.46,
+                0.02,
+                -0.45
+              ],
+              "max": [
+                0.46,
+                0.62,
+                0.45
+              ]
+            },
+            "issues": []
+          },
+          "lod1": {
+            "sha256": "b9e70e375ffc6593ff0904e6bbe37288b2b081ab34f3ceb470fb0f6e784a45b0",
+            "geometry": "306323fd57facd8ab49181c941266dd34519794226e618481570749a64014961",
+            "bytes": 2576,
+            "triangles": 12,
+            "degenerateRepeated": 0,
+            "degenerateCollinear": 0,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "usedBounds": {
+              "min": [
+                -0.475,
+                0.0,
+                -0.45
+              ],
+              "max": [
+                0.475,
+                0.6,
+                0.45
+              ]
+            },
+            "issues": []
+          },
+          "lodFlags": [
+            "LOD1_AREA_LOSS"
+          ],
+          "lodAreaRatio": 0.5458,
+          "lodExtentChangeM": 0.02,
+          "admission": "HOLD",
+          "rootAnchors": [
+            {
+              "name": "Anchor_Root",
+              "translation": [
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        "SM_Prop_StoneWell": {
+          "lod0": {
+            "sha256": "86b0444b7d63988c26e4009683445c8ae97b638711c1ea6962500c2959326574",
+            "geometry": "91850253c671bf22b5374b19f199f4d3b14c332cf8e1e5889ff7322101f42f0b",
+            "bytes": 5084,
+            "triangles": 48,
+            "degenerateRepeated": 0,
+            "degenerateCollinear": 0,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "usedBounds": {
+              "min": [
+                -0.9,
+                0.0,
+                -0.8
+              ],
+              "max": [
+                0.9,
+                2.43,
+                0.8
+              ]
+            },
+            "issues": []
+          },
+          "lod1": {
+            "sha256": "1a947fb6d34fc975e545b841f26e83ac1f50a396dc4dd06f0c10dd714e6c7aa1",
+            "geometry": "4f0cb268bce64a0e472939ffe7e998731238c79aab01f5614cd23e3aa5e65fc1",
+            "bytes": 3400,
+            "triangles": 24,
+            "degenerateRepeated": 0,
+            "degenerateCollinear": 0,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "usedBounds": {
+              "min": [
+                -0.9,
+                0.0,
+                -0.8
+              ],
+              "max": [
+                0.9,
+                2.43,
+                0.8
+              ]
+            },
+            "issues": []
+          },
+          "lodFlags": [
+            "LOD1_STRICT_FACE_SUBSET"
+          ],
+          "lodAreaRatio": 0.8942,
+          "lodExtentChangeM": 0.0,
+          "admission": "HOLD",
+          "rootAnchors": [
+            {
+              "name": "Anchor_Root",
+              "translation": [
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "snow-reserve": {
+      "name": "WindStars_G15_Bonus_SnowDLC.zip",
+      "bytes": 25818,
+      "sha256": "162700011373605fa5a8238be529aa394b30dc2f67b2c3af373ddeeca2ce2bad",
+      "expandedBytes": 43466,
+      "members": 15,
+      "assetCount": 5,
+      "glbCount": 10,
+      "crc": "PASS",
+      "archivePathSafety": "PASS",
+      "declaredLicense": "WindStars Internal / CC0",
+      "rightsEvidence": "Embedded project CC0 statement; no independent authority check or release approval.",
+      "accompanyingProvenanceNotes": [],
+      "thirdPartyCodeExecuted": false,
+      "prefabs": {
+        "PF_Snow_AlpineOutpost": {
+          "parts": 5,
+          "declaredFootprintM": null,
+          "assembledVisualExtentM": [
+            7.3411,
+            3.6,
+            5.6495
+          ],
+          "lowestY": 0.0,
+          "use": "Saved design recipe with validated references/transforms. Not grounded or construction-approved."
+        }
+      },
+      "stableIds": [
+        "SM_Snow_CappedRock",
+        "SM_Snow_ColdChalet",
+        "SM_Snow_ColdShrub",
+        "SM_Snow_IceCrystal",
+        "SM_Snow_IcicleCluster"
+      ],
+      "degenerateLod0": 0,
+      "degenerateLod1": 0,
+      "explicitSnowReserve": true,
+      "officialApproval": "NOT GRANTED",
+      "atlas": {
+        "sha256": "adefea7b36d51accdc8fd7b48a4926ee9a1d80397998419aceccc8d258a5fb76",
+        "pixels": [
+          512,
+          512
+        ],
+        "bytes": 2817,
+        "role": "albedo-srgb"
+      },
+      "assets": {
+        "SM_Snow_CappedRock": {
+          "lod0": {
+            "sha256": "0e8f62d3a79531a4c24b95a79ae97d9054e7189f0a9ad9e0b94f858df365bf95",
+            "geometry": "01cb9133329cc1c354a6d4e33b2d4662531c2e190d95c2f66447803a5a22c64e",
+            "bytes": 1980,
+            "triangles": 7,
+            "degenerateRepeated": 0,
+            "degenerateCollinear": 0,
+            "boundaryEdges": 7,
+            "nonManifoldEdges": 0,
+            "usedBounds": {
+              "min": [
+                -0.99107,
+                0.0,
+                -1.07242
+              ],
+              "max": [
+                1.1,
+                1.35,
+                1.07242
+              ]
+            },
+            "issues": []
+          },
+          "lod1": {
+            "sha256": "2578d1cd5018dada5ee85581cd49a965727bdc4cdbc62402b684b30542f0f9be",
+            "geometry": "5bfb73bcf37e3230b260e5ef1531b9ccf899f8bdac14f4b0f3a5298cd15acb5b",
+            "bytes": 1904,
+            "triangles": 5,
+            "degenerateRepeated": 0,
+            "degenerateCollinear": 0,
+            "boundaryEdges": 5,
+            "nonManifoldEdges": 0,
+            "usedBounds": {
+              "min": [
+                -0.88992,
+                0.0,
+                -1.04616
+              ],
+              "max": [
+                1.1,
+                1.35,
+                1.04616
+              ]
+            },
+            "issues": []
+          },
+          "lodFlags": [
+            "LOD1_SILHOUETTE_SHIFT"
+          ],
+          "lodAreaRatio": 0.9343,
+          "lodExtentChangeM": 0.1011,
+          "admission": "HOLD",
+          "rootAnchors": [
+            {
+              "name": "Anchor_Root",
+              "translation": [
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        "SM_Snow_IceCrystal": {
+          "lod0": {
+            "sha256": "a435015bf2ed41df72ddb38d0d2ab4b532d77de7147bbe71f1345de12dcfc6f8",
+            "geometry": "5cb0dc48865685f36973113f8398e25509e05bdb7bfe5d9a15a96afe3313f10a",
+            "bytes": 1944,
+            "triangles": 6,
+            "degenerateRepeated": 0,
+            "degenerateCollinear": 0,
+            "boundaryEdges": 6,
+            "nonManifoldEdges": 0,
+            "usedBounds": {
+              "min": [
+                -0.45,
+                0.0,
+                -0.38971
+              ],
+              "max": [
+                0.45,
+                1.65,
+                0.38971
+              ]
+            },
+            "issues": []
+          },
+          "lod1": {
+            "sha256": "698ba2fcfa117bb357fc681bd043fab6ae8ad610b5fc24471de24499307ca73a",
+            "geometry": "2ad60fa4e5766bc556d0f690f43fa392465123d5c9561dec9921bed9bdc18f2b",
+            "bytes": 1872,
+            "triangles": 4,
+            "degenerateRepeated": 0,
+            "degenerateCollinear": 0,
+            "boundaryEdges": 4,
+            "nonManifoldEdges": 0,
+            "usedBounds": {
+              "min": [
+                -0.45,
+                0.0,
+                -0.45
+              ],
+              "max": [
+                0.45,
+                1.65,
+                0.45
+              ]
+            },
+            "issues": []
+          },
+          "lodFlags": [
+            "LOD1_SILHOUETTE_SHIFT"
+          ],
+          "lodAreaRatio": 0.9345,
+          "lodExtentChangeM": 0.0603,
+          "admission": "HOLD",
+          "rootAnchors": [
+            {
+              "name": "Anchor_Root",
+              "translation": [
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        "SM_Snow_IcicleCluster": {
+          "lod0": {
+            "sha256": "58966737e58c0ad981bcc529bf4dacf5f0b64ca0576737101306359d67e4b960",
+            "geometry": "eae0eb49910befab9c54a555b135ce9744f56a6393703a1502df7afb23d96676",
+            "bytes": 1924,
+            "triangles": 5,
+            "degenerateRepeated": 0,
+            "degenerateCollinear": 0,
+            "boundaryEdges": 5,
+            "nonManifoldEdges": 0,
+            "usedBounds": {
+              "min": [
+                -0.17798,
+                -0.95,
+                -0.20923
+              ],
+              "max": [
+                0.22,
+                0.0,
+                0.20923
+              ]
+            },
+            "issues": []
+          },
+          "lod1": {
+            "sha256": "b04c3227e1c98694fb9d80e0d3e58ecce02cee3ac38bb19506925c71ba0a8f67",
+            "geometry": "e85b763b23a165d27ac77ea82540c1994566d0b3a61fc5b261b752d6e3e6c68a",
+            "bytes": 1844,
+            "triangles": 3,
+            "degenerateRepeated": 0,
+            "degenerateCollinear": 0,
+            "boundaryEdges": 3,
+            "nonManifoldEdges": 0,
+            "usedBounds": {
+              "min": [
+                -0.11,
+                -0.95,
+                -0.19053
+              ],
+              "max": [
+                0.22,
+                0.0,
+                0.19053
+              ]
+            },
+            "issues": []
+          },
+          "lodFlags": [
+            "LOD1_SILHOUETTE_SHIFT"
+          ],
+          "lodAreaRatio": 0.8747,
+          "lodExtentChangeM": 0.068,
+          "admission": "HOLD",
+          "rootAnchors": [
+            {
+              "name": "Anchor_Root",
+              "translation": [
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        "SM_Snow_ColdShrub": {
+          "lod0": {
+            "sha256": "feadf391c04ea25d3a147c764b13a107cacec4c0fae392f4c161a0d3f84ab7db",
+            "geometry": "1587866dfd563002ded4207a208e34d128276f4c68c30825121a136a6623a7f6",
+            "bytes": 1896,
+            "triangles": 6,
+            "degenerateRepeated": 0,
+            "degenerateCollinear": 0,
+            "boundaryEdges": 6,
+            "nonManifoldEdges": 0,
+            "usedBounds": {
+              "min": [
+                -0.75,
+                0.0,
+                -0.64952
+              ],
+              "max": [
+                0.75,
+                1.25,
+                0.64952
+              ]
+            },
+            "issues": []
+          },
+          "lod1": {
+            "sha256": "e2d3844671dd642692df298eece41faec688bdbb916e38f2463e1e4ece45af9a",
+            "geometry": "810a744f861eb8e4878433994753587b2a68a8c68373618bb8c23e28ed573af9",
+            "bytes": 1792,
+            "triangles": 4,
+            "degenerateRepeated": 0,
+            "degenerateCollinear": 0,
+            "boundaryEdges": 4,
+            "nonManifoldEdges": 0,
+            "usedBounds": {
+              "min": [
+                -0.75,
+                0.0,
+                -0.75
+              ],
+              "max": [
+                0.75,
+                1.25,
+                0.75
+              ]
+            },
+            "issues": []
+          },
+          "lodFlags": [
+            "LOD1_SILHOUETTE_SHIFT"
+          ],
+          "lodAreaRatio": 0.9088,
+          "lodExtentChangeM": 0.1005,
+          "admission": "HOLD",
+          "rootAnchors": [
+            {
+              "name": "Anchor_Root",
+              "translation": [
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        "SM_Snow_ColdChalet": {
+          "lod0": {
+            "sha256": "75227c6c729c260c78596fadab08835e38c6d3456126d0099a11e6ae66e1d0c3",
+            "geometry": "bbef97e0a3aca75c60237c1bda14cb48a9ed78ee217d9bbfcc1434b68939c3c8",
+            "bytes": 1864,
+            "triangles": 4,
+            "degenerateRepeated": 0,
+            "degenerateCollinear": 0,
+            "boundaryEdges": 4,
+            "nonManifoldEdges": 0,
+            "usedBounds": {
+              "min": [
+                -2.8,
+                0.0,
+                -2.8
+              ],
+              "max": [
+                2.8,
+                3.6,
+                2.8
+              ]
+            },
+            "issues": []
+          },
+          "lod1": {
+            "sha256": "cbc21f39fd56ae45e8958a32b81e1b2b5482672f68b482bad99bd476f4c99a87",
+            "geometry": "bbef97e0a3aca75c60237c1bda14cb48a9ed78ee217d9bbfcc1434b68939c3c8",
+            "bytes": 1864,
+            "triangles": 4,
+            "degenerateRepeated": 0,
+            "degenerateCollinear": 0,
+            "boundaryEdges": 4,
+            "nonManifoldEdges": 0,
+            "usedBounds": {
+              "min": [
+                -2.8,
+                0.0,
+                -2.8
+              ],
+              "max": [
+                2.8,
+                3.6,
+                2.8
+              ]
+            },
+            "issues": []
+          },
+          "lodFlags": [
+            "LOD1_NOT_REDUCED",
+            "LOD_GEOMETRY_IDENTICAL"
+          ],
+          "lodAreaRatio": 1.0,
+          "lodExtentChangeM": 0.0,
+          "admission": "HOLD",
+          "rootAnchors": [
+            {
+              "name": "Anchor_Root",
+              "translation": [
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "filteredOfflineCandidates": {
+    "SM_Prop_FirewoodStack": {
+      "file": "g15-sm-prop-firewoodstack-near.glb",
+      "bytes": 12392,
+      "sha256": "9f3e9468ece4762f2ad19e9d672abbb32650cda4a73423d25162a63d9043c9a3",
+      "triangles": 108,
+      "geometry": "0a242907c67996b503bd9a77cfddd6533391edb6b44bac554f64b49b5d54c718",
+      "sourceArchiveSha256": "4d00bdf6012c825f5710acbe0d5d751c7d6a7fe6f67682e6f50ea83d6cf7dc57",
+      "sourceGlbSha256": "a92656e68c36ba79d2cb7ebd8b6f1805cb2c1820feae0f1310ce236e842297c8",
+      "bounds": {
+        "min": [
+          -0.46,
+          0.02,
+          -0.45
+        ],
+        "max": [
+          0.46,
+          0.62,
+          0.45
+        ]
+      },
+      "strippedDegenerateFaces": 0,
+      "atlasSha256": "6197aad0bb5fe71b2a439941c1d70e0cd2a41187e3ce5b6b48808614897f8f82",
+      "licenseDeclaration": "WindStars Internal / CC0",
+      "role": "private decoration, no collision",
+      "lod": "LOD0 only; unaccepted LOD1 excluded"
+    },
+    "SM_Nature_CliffStrata": {
+      "file": "g15-sm-nature-cliffstrata-near.glb",
+      "bytes": 33188,
+      "sha256": "81ead9af31f704081c5300728311d5758328874e1bdd63c0b990d4ea28f82e51",
+      "triangles": 72,
+      "geometry": "b2537f2bb312611fe11f8d72f531d99fa3f196112e28778ae4e5b1ac5362b6c1",
+      "sourceArchiveSha256": "c0f0dca44cf4335529a22736e00a159ab4687383b6cc9411ad5493fdca397891",
+      "sourceGlbSha256": "0ffd18e2608cd3e8f51030c84f9272cab9945ea1164faf2875884b2a075bac9e",
+      "bounds": {
+        "min": [
+          -2.53398,
+          0.0,
+          -1.72401
+        ],
+        "max": [
+          2.74619,
+          4.09786,
+          1.74296
+        ]
+      },
+      "strippedDegenerateFaces": 8,
+      "atlasSha256": "113764e5d36a9527518d2d6e640ff8ffb08096b6c97aa70ffedbed6db3c28424",
+      "licenseDeclaration": "WindStars Internal / CC0",
+      "role": "offline terrain candidate, no map activation",
+      "lod": "LOD0 only; unaccepted LOD1 excluded"
+    },
+    "SM_Nature_GravelShoal": {
+      "file": "g15-sm-nature-gravelshoal-near.glb",
+      "bytes": 31880,
+      "sha256": "e24a8a63025c0c721cf649e4edb7d6c2032fd13e2e46d6aa2f3631283f0f7aaf",
+      "triangles": 35,
+      "geometry": "e92d9bc1f8f34e00badf7f86e4107672c14e8b2dca728224437b28385b47810f",
+      "sourceArchiveSha256": "c0f0dca44cf4335529a22736e00a159ab4687383b6cc9411ad5493fdca397891",
+      "sourceGlbSha256": "9156aeba96622e03ef277c116fbc5e0736e68c17eac35100203f54b527ac6c7c",
+      "bounds": {
+        "min": [
+          -1.26068,
+          0.0,
+          -0.98366
+        ],
+        "max": [
+          1.38688,
+          0.2769,
+          0.91447
+        ]
+      },
+      "strippedDegenerateFaces": 7,
+      "atlasSha256": "113764e5d36a9527518d2d6e640ff8ffb08096b6c97aa70ffedbed6db3c28424",
+      "licenseDeclaration": "WindStars Internal / CC0",
+      "role": "offline terrain candidate, no map activation",
+      "lod": "LOD0 only; unaccepted LOD1 excluded"
+    }
+  },
+  "decision": {
+    "architecture": "Keep six actual recipe IDs/ref graphs as design references; not grounded or art-admitted. 18-triangle G15 tile roof near mesh versus 1,996-triangle authored curved-tile stock roof with PBR and tested 5a61 sample. Preserve the better-established existing shell, not bulk-deploy these generated meshes. LOD1 deleted surfaces/silhouette losses need correction.",
+    "nature": "8 zero-area faces removed from CliffStrata LOD0 and 7 from GravelShoal LOD0, preserving source albedo. Only read-only derivatives staged offline; remaining bad close/far triangles and all affected LOD1s stay HOLD. No active canyon, ground, or water edits.",
+    "props": "Try one small 108-triangle G15 firewood pile, near-only. Two existing individual KayKit wood logs approved for floor decoration (580/756 triangles); loaded catalogue's normalized stack candidate is 3,576 triangles at 1.68×1.50×1.50 m and not selected. G15 0.92×0.60×0.90 m bounded close-range display has stronger fit/cost for this one test, not automatic approval. Its 12-face far LOD loses surface and is excluded.",
+    "snow": "Reserve only. ColdChalet LOD0/LOD1 both the same four faces; neither visual quality nor switching/site validity demonstrated."
+  },
+  "web": {
+    "state": "PASS scoped production Web only",
+    "nativeOrigin": "https://appassets.androidplatform.net/index.html",
+    "unchangedDistricts": true,
+    "old": {
+      "files": 76,
+      "bytes": 23308783,
+      "sha256": "f689b6dc8fad3fb51455efac5d7b57770dba58d316b8917cfb4a834db940af2c"
+    },
+    "new": {
+      "files": 78,
+      "bytes": 23324753,
+      "sha256": "2b57a9b5cd06b0a10f44670f328925bef16cf8a1520baead870fba51414c7af5"
+    },
+    "bytesDelta": 15970,
+    "packedOnly": "Embedded exact audited firewood albedo and 108-triangle source near geometry. No other G15 asset loaded.",
+    "sameSeed": {
+      "xyz": [
+        343.59064139162194,
+        17.52268614981994,
+        107.40395590803236
+      ],
+      "region": "windstars.base.network.creekwind",
+      "layer": "L0",
+      "yaw": -0.9883558430829165
+    },
+    "restoreDeltaM": 9.5367431640625e-06,
+    "control": {
+      "calls": 1742,
+      "triangles": 1722253,
+      "colliders": 910
+    },
+    "candidate": {
+      "calls": 1741,
+      "triangles": 1722301,
+      "colliders": 910
+    },
+    "scope": "Actual one HUD sample per same-position SwiftShader render; whole-scene draws and tri counts can fluctuate. No performance or FPS inference for phones.",
+    "sharedCameraBefore": {
+      "before-shared-court-same-ring-camera.png": "a62046efa878223bb7e2e23198e05c4bbac1d14206ef5f650eb644a82245c9b4"
+    },
+    "candidateScreens": {
+      "with-shared-court-same-ring-camera.png": "77fc5321f9739125ed59a598fc665150cc7e53c8ccb5c338400c3fc166c7a982",
+      "with-shared-court-on-open-court.png": "eb4f7c47a06c7353d88b4f0eba2a9eca61fce27e3a8cba51e5fa4733074244cc"
+    },
+    "touch": {
+      "enter": [
+        {
+          "p": {
+            "region": "windstars.base.network.creekwind",
+            "layer": "L0",
+            "xyz": [
+              340.3413391113281,
+              17.71281494140625,
+              105.27230834960938
+            ],
+            "yaw": -0.9883558430829165
+          },
+          "along": 3.8861080403913424,
+          "cross": 0.007135857281336699,
+          "bedMismatchM": 0.012807800292968352,
+          "ringErrorM": 3.886108040391317
+        }
+      ],
+      "return": [
+        {
+          "p": {
+            "region": "windstars.base.network.creekwind",
+            "layer": "L0",
+            "xyz": [
+              343.15130615234375,
+              17.555321350097657,
+              107.12611389160156
+            ],
+            "yaw": -0.9883558430829165
+          },
+          "along": 0.5197296395749422,
+          "cross": 0.009630177218551889,
+          "bedMismatchM": 0.012366683959960767,
+          "ringErrorM": 0.5197296395749286
+        }
+      ],
+      "course": {
+        "lane": "cw-ring",
+        "span": 3.461337278378019,
+        "exitsWithoutPrompt": true
+      },
+      "clearance": "Native corners validate real Rapier terrain within 2 mm and remain >2 m beyond ring edge. Decorative, no collider, interaction, route or save changes."
+    }
+  },
+  "notRun": [
+    "Android",
+    "combined B25",
+    "formal asset admission",
+    "nature runtime/canyon",
+    "snow runtime",
+    "architectural fit/collisions",
+    "G15 far LOD production"
+  ],
+  "reproduce": {
+    "intake": "python3 -B tools/forge-g15-intake.py <four archive directories> <existing E10B normalization helper> <new audit.json> --private-stage <new stage-v2>",
+    "build": "WS_B_PROOF=<existing B> WS_G_PROOF=<existing G> node tools/creekwind-build.mjs --unsigned-private-g15-props-test <new build>",
+    "test": "WS_SHARED_COURT=1 node tests/v01-f-production.mjs <G15 build> court <new run>",
+    "control": "WS_SHARED_COURT=0 node tests/v01-f-production.mjs <5a61 base build> court <new run>",
+    "rollback": "Do not enable the explicit private G15 flag. The existing medieval and F05 build gates are unchanged."
+  }
+}

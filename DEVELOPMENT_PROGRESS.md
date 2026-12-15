@@ -528,3 +528,7 @@ or an Android benchmark. Old-map B24 geometry and storage untouched.
 ### V01-F · 坡南小屋，第一栋改用真实中世纪构件
 - 核对已有 531 项规范化库及 176 项 Quaternius CC0 构件。瓦顶、木格灰泥墙、木百叶、砖烟囱由 12 款来源模块组合，沿用旧石基、台阶、道路及庭院；无室内或新交互。
 - [同机位及触屏回执](checks/v01-f/private/medieval-ridge-reuse.json)：原环路到踏步走过 3.994m。仅独立无签名 Web 候选，未自动替换其余两栋或修改正式准入；Android 和联合 B25 NOT RUN。
+
+### Forge / G15 四包独立接收
+- 33 个逻辑资产、66 GLB、14 份真实配方（建筑 6）；完整性、路径、CRC、内容哈希、原始声明、LOD 与实体网格见 [接收回执](checks/v01-f/private/g15-intake.json)。架构仅保留配方参考，实装仍优先现有 CC0 构件；私有筛除自然岩层/砾滩近模 15 个零面积面，不动峡谷；雪山库存不激活。
+- 仅将一个 108 面室外柴堆试装进共用小院作为不阻路、不挂交互的装饰。真实生产 Web 同机位前后对照及触屏进院/返原环路 PASS、碰撞体未增加。正式准入、组合 B25 与 Android NOT RUN。

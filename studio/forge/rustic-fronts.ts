@@ -537,6 +537,8 @@ export async function mountDecorativeFronts(
       );
     }
     remove.push(mountRuralCourt(scene, phys, collection, area));
+    if (__WS_PRIVATE_G15__)
+      remove.push(await (await import("./g15-court-prop")).mountG15CourtProp(scene, phys, area));
     return release;
   } catch (e) {
     release();

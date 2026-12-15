@@ -104,3 +104,19 @@ export function replaceWithMedievalRidge(blobs) {
   blobs.set("v01f/facades/"+v.file,b);
   assert.equal(blobs.size,3);
 }
+
+export function includeG15CourtDecoration(blobs) {
+  const p=JSON.parse(fs.readFileSync(new URL("../studio/forge/g15-court-prop.json",import.meta.url)));
+  assert(p.file==="g15-sm-prop-firewoodstack-near.glb" && p.bytes<=16384 && p.triangles===108);
+  const file=path.resolve(".studio-build/g15-intake/stage-v2",p.file);
+  assert(fs.realpathSync(file)===file && fs.lstatSync(file).isFile());
+  const b=fs.readFileSync(file);
+  assert.equal(b.length,p.bytes);
+  assert.equal(createHash("sha256").update(b).digest("hex"),p.sha256);
+  assert(b.toString("ascii",0,4)==="glTF" && b.readUInt32LE(4)===2 && b.readUInt32LE(8)===b.length);
+  const g=JSON.parse(b.subarray(20,20+b.readUInt32LE(12)));
+  assert(!g.animations?.length&&!g.skins?.length&&g.images.length===1 && g.images.every(q=>!q.uri&&q.mimeType==="image/png"&&Number.isInteger(q.bufferView)));
+  assert(g.nodes.some(n=>n.name==="Anchor_Root"));
+  blobs.set("v01f/facades/"+p.file,b);
+  assert.equal(blobs.size,4);
+}

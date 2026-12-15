@@ -22,7 +22,8 @@ const write = (p, data) =>
     flag: "wx",
   });
 const [gate, runId] = process.argv.slice(2);
-const medieval = gate === "--unsigned-private-medieval-test";
+const g15 = gate === "--unsigned-private-g15-props-test";
+const medieval = gate === "--unsigned-private-medieval-test" || g15;
 const facades = gate === "--unsigned-private-facades-test" || medieval;
 assert(
   process.argv.length === 4 &&
@@ -42,6 +43,7 @@ assert(!fs.existsSync(dir), "Use a fresh run ID; never overwrite artifacts");
 const { blobs } = loadSet(process.env.WS_B_PROOF, process.env.WS_G_PROOF);
 const fronts = facades ? (await import("./creekwind-facades.mjs")).inspectFacades() : new Map();
 if (medieval) (await import("./creekwind-facades.mjs")).replaceWithMedievalRidge(fronts);
+if (g15) (await import("./creekwind-facades.mjs")).includeG15CourtDecoration(fronts);
 const b24 = read(".studio-build/production-probe/districts.json");
 const wet = read(".studio-build/f/roads/project.json");
 const my = read("studio/examples/creekwind-bridge.json");
@@ -132,7 +134,7 @@ await build({
   mode: "production",
   base: "./",
   logLevel: "error",
-  define: { __WS_PRIVATE_CREEK__: "true", __WS_PRIVATE_FACADES__: String(facades), __WS_PRIVATE_MEDIEVAL__: String(medieval) },
+  define: { __WS_PRIVATE_CREEK__: "true", __WS_PRIVATE_FACADES__: String(facades), __WS_PRIVATE_MEDIEVAL__: String(medieval), __WS_PRIVATE_G15__: String(g15) },
   build: { outDir: web, emptyOutDir: false, sourcemap: false },
   plugins: [
     approvedVite(closure),
@@ -151,6 +153,7 @@ await build({
         assert.equal(flag, "true");
         assert.equal(c.define?.__WS_PRIVATE_FACADES__, String(facades));
         assert.equal(c.define?.__WS_PRIVATE_MEDIEVAL__, String(medieval));
+        assert.equal(c.define?.__WS_PRIVATE_G15__, String(g15));
         assert(!c.define?.["import.meta.env.DEV"]);
       },
       load(id) {
@@ -193,6 +196,7 @@ for (const s of [
   "__WS_PRIVATE_CREEK__",
   "__WS_PRIVATE_FACADES__",
   "__WS_PRIVATE_MEDIEVAL__",
+  "__WS_PRIVATE_G15__",
   "window.debug",
   "v01b-private",
   "f04-private",
@@ -244,6 +248,7 @@ const index = {
   contract,
   ...(facades ? { frontFiles: fronts.size } : {}),
   ...(medieval ? { medievalSample: true } : {}),
+  ...(g15 ? { g15CourtSample: true } : {}),
   e10b: closure.objects.length,
   web: {
     files: files.length,
