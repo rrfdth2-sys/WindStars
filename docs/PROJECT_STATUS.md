@@ -2,6 +2,9 @@
 
 ## 最新跨会话交接 · 2026-12-13（优先于下文历史）
 
+### 最新场景反馈与真实验收 · 2026-12-15 UTC+8
+[贴崖线 e7a520b](https://github.com/rrfdth2-sys/WindStars/commit/e7a520b4154dca07d9c08b79312e82e85c96860f) 保留陡谷，木段同岸斜撑入岩，天然落脚接14.69m土路，去掉拒收的12.85m路堑；生产网页往返480.19m真触控、6处旧址冷启。[水联合 f4ba643](https://github.com/rrfdth2-sys/WindStars/commit/f4ba643d6a8d4dd2b92147e27fca481008488299) 检查42,657水岸点、9,293湿床和单一S4，桥段未变而复用游泳证据。不视为整村/Android PASS。[三型小屋 d1998a1](https://github.com/rrfdth2-sys/WindStars/commit/d1998a1032376a11c384d992b2c1bf3b17f8224d) 外墙与旱路通过，按体验反馈独立补共享小院与生活化细节，不增房数。地图[触控 2cf582d](https://github.com/rrfdth2-sys/WindStars/commit/2cf582d5a1b47d637b255056bb30a98c24e5469a) 拖、捏、回中兼容已有层与传送权限，正在做 69/70 按生产水体启用的上下文对照及临时标记。铁路 QA4 正处理复现轮轨穿模、8–10°缓倾、自由看与一/三人称，原 QA3 已私发。所有场景修复未签；冻结 B25 不改。
+
 ### 铁路 QA3 已私发；地图交互独立开发 · 2026-12-15 UTC+8
 [铁路 QA3 c85faab](https://github.com/rrfdth2-sys/WindStars/commit/c85faab455e7a0a68236bd7f5007182e618e28a3) 与 QA2 试玩专用包 `art.windstars.realm.railpreview2` 同证书，vCode3，1,508,801 B SHA-256 `346926980d55a79a400226d15634496f333d196d14475f3e9f2410b87a475c41`。三维车体车轨、左右缓倾与高差通过精确生产触控，五处上/下；真机覆盖待验，不动 B25，环线及升降留后续。地图升级继承 V01-D，数据端 [d1e0388](https://github.com/rrfdth2-sys/WindStars/commit/d1e03885cd37da28ce57b39347523879a9ec52e2) 70 条共享目录、原五层 43 控件通过；大/小图触控新线独立，联验待完。石木小屋 [46b65d4](https://github.com/rrfdth2-sys/WindStars/commit/46b65d4be4a61116ef7d6b4676e009e6c5b7a281) 三型可重复生成，首栋已实走，后两栋落位仍待实测。
 
