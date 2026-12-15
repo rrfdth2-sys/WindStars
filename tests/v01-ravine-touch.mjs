@@ -416,3 +416,48 @@ export async function oldRavineSaves({
     );
   }
 }
+
+// Three independent start points on untouched ground or the same deck.
+// Browser input is delivered through the real camera controls, not a DEV jump.
+export async function habitatViews({runAt, unchanged, district, frames, subset}) {
+  const jade = "windstars.base.site.jade";
+  unchanged.unlocked.push(jade);
+  const origin = [107, 4.1, 34.973662306992555];
+  const tests = [
+    ["opposite", [144, 15.660021708771552, -8], jade, 2.2363237705203995, 0],
+    ["upward", [161.29, 9.671, 10.428371151722928], jade, 1.78, -180],
+    ["crest", [251, 56.16825269398553, 45], district, -1.03, 0],
+  ];
+  for (const [key, xyz, region, yaw, dy] of tests) {
+    if (subset && key !== subset) continue;
+    const offset = region === jade ? origin : [0,0,0];
+    await runAt(key, { region, layer: "L0", xyz: xyz.map((v,i)=>v-offset[i]), yaw },
+      async ({page, log, persist, touch, snap, measure}) => {
+        const p = await persist();
+        assert.equal(p.region, region);
+        assert.equal(p.layer, "L0");
+        assert.equal(p.yaw, yaw);
+        log.world = p.xyz.map((v,i)=>v+offset[i]);
+        assert(Math.hypot(...log.world.map((v,i)=>v-xyz[i])) < 0.075);
+        if (dy) {
+          await page.evaluate(() => {
+            const moves = [];
+            document.getElementById("world").addEventListener("pointermove", e => {
+              if (e.isTrusted && e.pointerType === "touch") moves.push(e.clientY);
+            }, true);
+            window.__habitatSwipe = moves;
+          });
+          const b=await page.locator("#world").boundingBox();
+          assert(b);
+          const x=Math.round(b.x+b.width*.60), y=Math.round(b.y+b.height*.80);
+          await touch("touchStart",{x,y});
+          try { await touch("touchMove",{x,y:y+dy}); } finally { await touch("touchEnd"); }
+          await frames(page,6);
+          log.swipe={start:[x,y],end:[x,y+dy],read:await page.evaluate(()=>window.__habitatSwipe)};
+          assert(log.swipe.read.includes(y+dy), JSON.stringify(log.swipe));
+        }
+        await snap("habitat");
+        await measure("habitat");
+      }, {mineGoal:true});
+  }
+}

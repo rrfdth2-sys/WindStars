@@ -9,7 +9,7 @@ import { chromium } from "playwright";
 const [id, lane, run] = process.argv.slice(2);
 assert(
   /^[a-z0-9][a-z0-9_-]{1,48}$/.test(id) &&
-    ["edge", "rooms", "map", "field", "profile", "broken", "ravine", "footing", "footcontrol", "bank", "bankview", "oldbankview"].includes(lane) &&
+    ["edge", "rooms", "map", "field", "profile", "broken", "ravine", "footing", "footcontrol", "bank", "bankview", "oldbankview", "habitat"].includes(lane) &&
     /^[a-z0-9_-]{1,36}$/.test(run),
 );
 const root = path.resolve(".studio-build/f/production", id),
@@ -753,8 +753,16 @@ async function footcontrol() {
   if(lane==="oldbankview") report.scope="Frozen control; unmodified lip, fixed pose facing the bank. Visual cross-section only.";
   await oldRavineSaves({runAt, unchanged, district, control:true, view:lane==="oldbankview"});
 }
+async function habitat() {
+  const {habitatViews}=await import("./v01-ravine-touch.mjs");
+  const subset = process.env.WS_RAVINE_VIEW;
+  assert(!subset || ["opposite", "upward", "crest"].includes(subset));
+  report.scope="Habitat only, same station and touch input. No full village or Android test.";
+  report.views=subset?[subset]:["opposite", "upward", "crest"];
+  await habitatViews({runAt, unchanged, district, frames, subset});
+}
 try {
-  await { edge, rooms, broken, map, field, profile, ravine, bank:ravine, footing, footcontrol, bankview:footing, oldbankview:footcontrol }[lane]();
+  await { edge, rooms, broken, map, field, profile, ravine, bank:ravine, footing, footcontrol, bankview:footing, oldbankview:footcontrol, habitat }[lane]();
   report.status = "PASS scoped WebGL only";
 } catch (e) {
   report.failed = String(e).slice(0, 320);

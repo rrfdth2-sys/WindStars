@@ -3,6 +3,7 @@ import { instanceFeatures, exteriors } from "../cartography/active";
 import { terraces } from "../cartography/stations";
 import * as T from "three";
 import { hillsideClusters } from "../cartography/valley-pass";
+import { habitatPlants } from "../cartography/ravine-habitat";
 import { riverPass, height, islands, path, reserved, trail } from "../land";
 import { blockers } from "../nature";
 import { plotsClear } from "./strata";
@@ -103,12 +104,21 @@ export function scenery(scene: T.Scene, phys: Physics, collection: T.Object3D) {
       );
     }
   }
-  if(riverPass){
-    const {trees,bushes}=hillsideClusters(riverPass,reserved,blockers);
-    for(const o of [...trees,...bushes])
+  const pass = riverPass;
+  if (pass) {
+    const {trees,bushes}=hillsideClusters(pass,reserved,blockers);
+    const habitat=habitatPlants(
+      pass.habitatSites, pass.habitatGround,
+      (x,z,pad)=>pass.habitatSafe(x,z,pad) && !reserved(x,z,pad),
+      pass.habitatAt,
+      [...blockers.map(([x,z,s])=>[x,z,s] as const), ...survey.stones.map(([x,z,s])=>[x,z,.55*s] as const),
+        ...trees.map(o=>[o.x,o.z,1.42] as const)],
+    );
+    for(const o of [...trees,...bushes,...habitat.trees,...habitat.bushes])
       place(o.model,o.x,o.z,o.scale,o.yaw,o.root,false,o.tint);
-    riverPass.attachStems(trees);
-    for(const o of trees)
+    const stems=[...trees,...habitat.trees];
+    pass.attachStems(stems);
+    for(const o of stems)
       blockers.push([o.x,o.z,.30*o.scale,o.root,o.root+4*o.scale]);
   }
   for (const [x, z, s, angle] of survey.stones) {

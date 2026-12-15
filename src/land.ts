@@ -187,6 +187,10 @@ function baked(x:number,z:number,y:number,noise?:number) {
   if (tint !== undefined) c.lerp(new T.Color(tint), 0.86);
   if (abs(height(x + 1, z) - y) + abs(height(x, z + 1) - y) > 1.4)
     c.lerp(new T.Color(0x767f89), 0.7);
+  const habitat = riverPass?.habitatAt(x, z);
+  if (habitat)
+    c.lerp(new T.Color(0x57724f).lerp(new T.Color(0x99ab6f), habitat.sun),
+      habitat.soil * 0.68);
   // Heightfield cavity occlusion, baked once at build-up.
   let cavity =
     height(x + 2, z) +
