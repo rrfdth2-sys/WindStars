@@ -1,0 +1,158 @@
+{
+  "schema": "windstars.forge.asset-batch.layout-audit.1",
+  "scope": "L0 only. Existing F05c E09 vegetation references, not 38 private candidate files, F05c runtime placement or a transfer of approvals.",
+  "commits": {
+    "F05c": "4190857bbff8c97d56f05f3bc74bb2abba9ef8df",
+    "Forge2": "926c5d1926b538aa450c1e8ef1181403c3cbf5c6",
+    "Forge1": "9dd9a0cd2293a885b42febfe84c06d2a74b4effa"
+  },
+  "input": {
+    "path": "checks/v01-f/e/layout.json",
+    "sha256": "4dec71b39312455d1710e6d63563123849175258bfd100b27c98183aaffc1859",
+    "sourceScope": "V01-F 02 / E earth-v1, L0 screening only; no buildings, bridge, mill or production changes.",
+    "intakeSHA256": "69f20fc3fa6fe9306720aebdf984e9f02a5a44710448d8fa1ccad21c75c0b35d",
+    "normalizedIndexSHA256": "1832eebd43ce8cbbb4d1f0ca494c2507df78b2e62e33cc6cbc6d17a94568fd8d",
+    "natureArchiveSHA256": "e471872c817bb65187d7a7e6e4e6bdd5eb14b0d964e5e2e8504de04ec00613ec",
+    "licenseFileSHA256": "120710e542c3ebaf83856c4eb55b4a1e680593b39302eba7fdc5d942dfe78c58",
+    "license": "CC0-1.0"
+  },
+  "method": "At each registry revision: node tools/e09-assets.mjs audit - with {keys:assetBudget.records.flatMap(r=>Array(r.instances).fill(r.id))}; hash records, sourceBytes, sourceFiles, instances, distinct, triangles using sorted UTF8 compact JSON keys. Python runpy tools/e10b-batch.py: prod.official_provenance and proof per ID; read pinned archive and compare raw source hashes. No material writes.",
+  "registries": {
+    "F05c": {
+      "registryTS": "c21d61b2c0c1dc759a42ec8f5a98cd96329ed032d488f7fca15fddb2b0029ea2",
+      "cliMS": 148.247,
+      "selectedSha256": "dd81ec97bf7c5cd089b38928d08fafbbddafc28df2ebe365a36ae1dd2cfdbf1f"
+    },
+    "Forge2": {
+      "registryTS": "41449716c0dbe137ff07eca4d2e4664eb8757adda1d977d1d827cecd71b61531",
+      "cliMS": 118.725,
+      "selectedSha256": "dd81ec97bf7c5cd089b38928d08fafbbddafc28df2ebe365a36ae1dd2cfdbf1f"
+    },
+    "allSelectedFieldsAndDependenciesEqual": true,
+    "admissionTotalsComparedOrPropagated": false
+  },
+  "result": {
+    "models": [
+      {
+        "id": "qtn:nature:Pine_2",
+        "instances": 4,
+        "trianglesEach": 3648,
+        "collision": "trunk",
+        "sha256": "57bd4732170b6c7e51bcf78fe5adaabf142f95a50378d8d3051d1f20a04d3c2f",
+        "dependenciesIncludingModel": 5
+      },
+      {
+        "id": "qtn:nature:CommonTree_1",
+        "instances": 4,
+        "trianglesEach": 6265,
+        "collision": "trunk",
+        "sha256": "b51cdea6545edb51d102dd6c27caafe62aa75e3c328ac8f9039f4e7bfd690bfa",
+        "dependenciesIncludingModel": 5
+      },
+      {
+        "id": "qtn:nature:Fern_1",
+        "instances": 10,
+        "trianglesEach": 288,
+        "collision": "none",
+        "sha256": "d41915cffe9dbbde1ae88be381eb9c60f7caa2274511436cc78fe4de627468ab",
+        "dependenciesIncludingModel": 3
+      },
+      {
+        "id": "qtn:nature:Bush_Common_Flowers",
+        "instances": 7,
+        "trianglesEach": 1368,
+        "collision": "none",
+        "sha256": "08768c680e3abeafd25858c9d3f369bcb7eed014661d3b6825a397f2a6a3deea",
+        "dependenciesIncludingModel": 4
+      },
+      {
+        "id": "qtn:nature:Flower_3_Group",
+        "instances": 3,
+        "trianglesEach": 755,
+        "collision": "none",
+        "sha256": "4df1612371982c543f930d6b213967372e0d459622d7eff7fc2ed1ddbfaa3b6c",
+        "dependenciesIncludingModel": 4
+      }
+    ],
+    "instances": 28,
+    "trunkReferences": 8,
+    "collisionOwnership": "Keep E09 role. M2 none-suggestion is not an override or runtime physics proof.",
+    "weightedTriangles": 54373,
+    "configuredTriangles": 73500,
+    "sourceFiles": 16,
+    "sourceBytes": 12474279,
+    "configuredBytes": 24000000,
+    "normalizedDependencies": 11,
+    "sharedTextures": {
+      "glTF/Bark_NormalTree.png": [
+        "Pine_2",
+        "CommonTree_1"
+      ],
+      "glTF/Bark_NormalTree_Normal.png": [
+        "Pine_2",
+        "CommonTree_1"
+      ],
+      "glTF/Leaves_NormalTree_C.png": [
+        "CommonTree_1",
+        "Bush_Common_Flowers"
+      ],
+      "glTF/Leaves.png": [
+        "Fern_1",
+        "Flower_3_Group"
+      ],
+      "glTF/Flowers.png": [
+        "Bush_Common_Flowers",
+        "Flower_3_Group"
+      ]
+    }
+  },
+  "negativeChecks": {
+    "scope": "In-memory comparison assertions, not new production validators. Last check calls existing E10B proof.",
+    "tree collision removed": "rejected:record",
+    "unknown source": "rejected:record",
+    "incorrect total": "rejected:count",
+    "over triangle cap": "rejected:budget",
+    "E10B proof changed dependency": "dependency/source receipt mismatch"
+  },
+  "forge1DryPlan": {
+    "scope": "Injected partial scan with only the E09 catalog SHA; no project cache, replay or game. schedule(run:false,max:3,village:true).",
+    "family": "world",
+    "path": "src/resources/e09-data.json",
+    "baseline": "bc24e6d8efb77fa014834a648c67253ec21f6e650cde25c221b460d6dd6743c1",
+    "mutation": "in-memory last catalog byte XOR 1",
+    "changedContractKeys": [
+      "types",
+      "terrain",
+      "roads",
+      "compile",
+      "objects",
+      "journal",
+      "motion",
+      "stairs",
+      "save-codec",
+      "loft-restore",
+      "creek-walk",
+      "production",
+      "android"
+    ],
+    "unchangedRepeatedPlan": true,
+    "privateInputs": "UNKNOWN_DEPENDENCY",
+    "executed": 0,
+    "hits": 0,
+    "msForThreePlans": 4.176
+  },
+  "metrics": {
+    "node": "v24.24.0",
+    "python": "3.12.16",
+    "sourceVerificationMS": 176.949,
+    "totalElapsedMS": 527.263,
+    "timingNotes": "Single runs include local process startup; not a speed comparison. No preview or L2/L3.",
+    "gpu": "UNKNOWN",
+    "tokens": "UNKNOWN"
+  },
+  "admissionChanges": 0,
+  "production": "HOLD",
+  "L2": "NOT RUN",
+  "L3": "NOT RUN",
+  "android": "NOT RUN"
+}
