@@ -12,7 +12,7 @@ const output = (file, data) => writeFileSync(file, fmt(data), { flag: "wx" });
 const help = `npm run forge -- <command>
   inspect                           current immutable base survey
   cave                                     show reusable cave presets\n  cave base-project.json study.json output.json  append isolated cave overlay\n  water [water-plan.json|project.json]   S4 survey; editor preview only
-  rail [line.json|network-batch.json]     isolated line/network geometry; NOT runtime acceptance
+  rail [line.json|network-batch.json|regional-batch.json]  isolated rail static review; NOT runtime acceptance
   assets [query.json]               Chinese / structured asset filter
   select query.json                 deterministic approved selection
   new area.json output.json         create region from {id,title,bounds,start}
@@ -67,7 +67,14 @@ export async function run([command, ...args]) {
   if (command === "rail") {
     if (args.length > 1) throw Error("rail only accepts a line recipe");
     const spec=read(args[0] ?? "studio/examples/m01-gameplay-line.json");
-    if(spec.schema==="windstars.rail.network-workshop.v1"){
+    if(spec.schema==="windstars.rail.regional-batch.v1"){
+      if(!Array.isArray(spec.regions)||spec.regions.length===0)
+        throw Error("区域铁路批次必须包含地区，并按依赖顺序登记");
+      const {emptyRailRegions,registerRailRegion,railRegionReceipt}=await loadForge("/src/cartography/rail-region.ts");
+      let reviewed=await emptyRailRegions();
+      for(const region of spec.regions)reviewed=await registerRailRegion(reviewed,region,reviewed.fingerprint);
+      print({...railRegionReceipt(reviewed),note:"Forge preview only; not loaded or driven in game"});
+    }else if(spec.schema==="windstars.rail.network-workshop.v1"){
       const {compileNetworkRecipe,networkRecipeReceipt}=await loadForge("/src/cartography/rail-network-recipe.ts");
       const receipt=networkRecipeReceipt(compileNetworkRecipe(spec));
       print({...receipt,fingerprint:digest(receipt)});

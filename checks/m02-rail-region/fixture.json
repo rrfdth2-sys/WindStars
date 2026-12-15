@@ -1,0 +1,209 @@
+{
+  "schema": "windstars.rail.regional-index.v1",
+  "scope": "preview",
+  "fingerprint": "0e538dce47fc8ee8239a338c8d1ced035b4ee298b6875fcf36bbdfff929dc0b3",
+  "regions": [
+    {
+      "id": "trial.m02-old-region",
+      "revision": 1,
+      "fingerprint": "6deb044b323b182bdcd82337c1a733af9e49bafe2a7b49d6025d3ebe484e5833",
+      "atlasStops": [
+        {
+          "id": "atlas/rail/trial.m02-old-region/harbor",
+          "title": "合成旧站",
+          "layer": "L0",
+          "x": 414.19997868982284,
+          "z": -50
+        }
+      ],
+      "runs": [
+        {
+          "id": "main",
+          "layer": "L0",
+          "lengthM": 15
+        }
+      ],
+      "ports": [
+        {
+          "id": "head",
+          "runId": "main",
+          "end": "start",
+          "regionId": "trial.m02-old-region",
+          "portId": "head",
+          "revision": 1,
+          "gaugeM": 1.06,
+          "layer": "L0",
+          "position": [
+            410,
+            11,
+            -50
+          ],
+          "forward": [
+            1,
+            0,
+            0
+          ],
+          "fingerprint": "ef4170c704248b07a0ef335c9abef05067aec54f65f03fe7f7012b692195950e"
+        },
+        {
+          "id": "tail",
+          "runId": "main",
+          "end": "end",
+          "regionId": "trial.m02-old-region",
+          "portId": "tail",
+          "revision": 1,
+          "gaugeM": 1.06,
+          "layer": "L0",
+          "position": [
+            425,
+            11,
+            -50
+          ],
+          "forward": [
+            1,
+            0,
+            0
+          ],
+          "fingerprint": "9dd55d6f20ee2daedb9c2bc272507a81af4a91bf421facb596a92bf79eb73075"
+        }
+      ],
+      "lines": [
+        {
+          "id": "connector",
+          "title": "合成旧站",
+          "runs": [
+            "main"
+          ]
+        }
+      ],
+      "devices": [
+        {
+          "id": "switch-checkpoint",
+          "kind": "turnout",
+          "runId": "main",
+          "sM": 5.3,
+          "resources": [
+            "fixture.turnout"
+          ],
+          "layer": "L0",
+          "position": [
+            415.299982914855,
+            11,
+            -50
+          ]
+        }
+      ],
+      "resources": [
+        "fixture.pitch-track",
+        "fixture.turnout"
+      ]
+    },
+    {
+      "id": "trial.m02-synthetic-dlc",
+      "revision": 1,
+      "fingerprint": "1ccb36ad8c0116125fd330e2711a06057c9c02bd43dcad4b070ae10e3cd6aba2",
+      "atlasStops": [
+        {
+          "id": "atlas/rail/trial.m02-synthetic-dlc/harbor",
+          "title": "合成扩建站",
+          "layer": "L0",
+          "x": 429.1875685860192,
+          "z": -49.714742338707154
+        }
+      ],
+      "runs": [
+        {
+          "id": "main",
+          "layer": "L0",
+          "lengthM": 18.413869340407444
+        }
+      ],
+      "ports": [
+        {
+          "id": "head",
+          "runId": "main",
+          "end": "start",
+          "regionId": "trial.m02-synthetic-dlc",
+          "portId": "head",
+          "revision": 1,
+          "gaugeM": 1.06,
+          "layer": "L0",
+          "position": [
+            425,
+            11,
+            -50
+          ],
+          "forward": [
+            1,
+            0,
+            0
+          ],
+          "fingerprint": "47e82815eff696dfcd4277b326bb45a4d5824110a1cfc1b12d84911f88455906"
+        },
+        {
+          "id": "tail",
+          "runId": "main",
+          "end": "end",
+          "regionId": "trial.m02-synthetic-dlc",
+          "portId": "tail",
+          "revision": 1,
+          "gaugeM": 1.06,
+          "layer": "L0",
+          "position": [
+            443,
+            11.5,
+            -46.5
+          ],
+          "forward": [
+            0.9451695549972556,
+            0.04050726664273962,
+            0.324058133141916
+          ],
+          "fingerprint": "42580712226fa78cb0a96d3c77bf461578e821d0a68e54563889a288e8ebfc65"
+        }
+      ],
+      "lines": [
+        {
+          "id": "connector",
+          "title": "合成扩建站",
+          "runs": [
+            "main"
+          ]
+        }
+      ],
+      "devices": [
+        {
+          "id": "switch-checkpoint",
+          "kind": "turnout",
+          "runId": "main",
+          "sM": 5.3,
+          "resources": [
+            "fixture.turnout"
+          ],
+          "layer": "L0",
+          "position": [
+            430.27805599801763,
+            11.071547515378734,
+            -49.57263717107526
+          ]
+        }
+      ],
+      "resources": [
+        "fixture.pitch-track",
+        "fixture.turnout"
+      ]
+    }
+  ],
+  "links": [
+    {
+      "id": "synthetic-border",
+      "owner": "trial.m02-synthetic-dlc",
+      "clearance": "requires-host-grant",
+      "from": "trial.m02-old-region:tail",
+      "to": "trial.m02-synthetic-dlc:head",
+      "gapM": 0,
+      "tangentDot": 1
+    }
+  ],
+  "note": "Forge preview only; not loaded or driven in game"
+}

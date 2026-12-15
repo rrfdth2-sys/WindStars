@@ -1,0 +1,26 @@
+{
+  "schema": "windstars.m02.inherited-regressions/1",
+  "standardTypeScript": "PASS",
+  "nativeQa9RailFixture": {
+    "authorityNegative": true,
+    "obstructionFixture": true,
+    "contractTransitions": 18,
+    "scope": "Contract/controller fixture only; cannot substitute for exact signed production game or Android evidence"
+  },
+  "forgeCore": {
+    "oldProjectFingerprint": "f66bbf1ceefa49b7f9b2aaac699fcee6c9c8ec2bd388cd4a7c9377cbe1603173",
+    "negativeChecks": 12
+  },
+  "existingBrowserSaveChecks": [
+    "PASS old bytes backed up before v2 migration",
+    "PASS stable v1 numbering and deduplication",
+    "PASS repeat launch is idempotent",
+    "PASS stale tab cannot overwrite active progress",
+    "PASS export import roundtrip",
+    "PASS tampered backup rejected",
+    "PASS explicit import preserves previous save",
+    "PASS export prior snapshot",
+    "PASS invalid save protected from overwrite"
+  ],
+  "scope": "Existing save/Forge regressions only. Not a new cross-region game, physics, Android or signed package test."
+}

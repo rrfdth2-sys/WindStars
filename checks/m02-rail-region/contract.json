@@ -1,0 +1,32 @@
+{
+  "schema": "windstars.m02.region-evidence/1",
+  "scope": "L1 Forge and synthetic region registration only; real map, Rapier, save IO and Android NOT RUN",
+  "engine": "v24.24.0",
+  "graphBaseline": "5ba4fdffc9c5510cefe564d538ff3281af0eb0a2",
+  "passed": [
+    "incremental_append_reuses_region_and_atlas_identity",
+    "live_navigation_requires_both_residencies_and_explicit_matching_grant",
+    "refuses_stale_port_generation_content_and_base",
+    "geometry_and_directions_are_independent_of_valid_identity",
+    "prevent_phantom_double_link_and_unknown_registrations",
+    "atomic_rollback_and_dependency_removal",
+    "parallel_append_publishes_only_on_its_original_snapshot",
+    "old_qa9_map_and_save_bytes_are_invariant"
+  ],
+  "original": {
+    "qa9Recipe": "9b53ef293d3fc0d5ff386849a6d992bedc50e90746a35384ed1b13898b948b9a",
+    "v01Map": "f66bbf1ceefa49b7f9b2aaac699fcee6c9c8ec2bd388cd4a7c9377cbe1603173",
+    "syntheticLegacySave": "c5c505f6d2e088c119d47779b15fd5ebcb089d949d4f3c288161242f3df12547",
+    "syntheticV2Save": "ad3d41a63a8ed56d5df65e280f8a4f7ad27fe88044b57d2eb9d8cdc93c912537"
+  },
+  "measuredJoin": {
+    "gapM": 0,
+    "tangentDot": 1,
+    "gaugeM": 1.06
+  },
+  "short": {
+    "unchangedRegionsReused": 1,
+    "compiledRegionCount": 1,
+    "candidateInitiallyAuthorized": false
+  }
+}
