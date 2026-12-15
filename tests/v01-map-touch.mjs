@@ -22,7 +22,7 @@ export default async function mapTouch({ page, log, cdp, snap, persist }) {
       document.addEventListener(
         name,
         (e) => {
-          const t = e.target.closest("button,canvas") ?? e.target;
+          const t = e.target.closest("button,canvas,#stick") ?? e.target;
           events.push([
             name,
             t.id || t.dataset?.layer || "",
@@ -164,6 +164,61 @@ export default async function mapTouch({ page, log, cdp, snap, persist }) {
     await gesture("touchCancel", mini);
     assert(!(await hasDialog()));
     await sameHUD("cancel", await radar());
+    // Neither the left-thumb stick nor an action button counts as a second
+    // finger on the radar. Prove actual pointer ownership at the same instant,
+    // with the stationary thumb held, and then release via touchCancel.
+    const paired = (log.paired = []);
+    for (const control of ["stick", "attack"]) {
+      const b = await box("#" + control);
+      const thumb = {
+        x: b.x + (control === "stick" ? 55 : b.width / 2),
+        y: b.y + (control === "stick" ? 55 : b.height / 2),
+        id: 1,
+      };
+      const browse = (dx) => ({
+        x: mini.x + mini.width * (0.38 + dx),
+        y: mini.y + 0.41 * mini.height,
+        id: 2,
+      });
+      await cdp.send("Input.dispatchTouchEvent", {
+        type: "touchStart",
+        touchPoints: [thumb, browse(0)],
+      });
+      await cdp.send("Input.dispatchTouchEvent", {
+        type: "touchMove",
+        touchPoints: [thumb, browse(0.17)],
+      });
+      const capture = await trace.evaluate(
+        (events, id) =>
+          events
+            .filter((e) => e[0] === "pointerdown")
+            .slice(-2)
+            .map(([_, key, pointer]) => ({
+              key,
+              active: document
+                .getElementById(key === id ? id : "map")
+                .hasPointerCapture(pointer),
+            })),
+        control,
+      );
+      await gesture("touchCancel", mini);
+      const position = (await radar()).point;
+      const delta = check(
+        position,
+        [initial.point[0] + 0.17 * 280, initial.point[1]],
+        4,
+        control + " concurrent radar pan",
+      );
+      paired.push({ control, capture, delta });
+      assert(
+        capture.length === 2 &&
+          capture[0].active &&
+          capture[0].key === control &&
+          capture[1].active,
+      );
+      assert(!(await hasDialog()));
+      await tap("#radarCenter");
+    }
     await before.dispose();
     console.log("HUD follow, pan, pinch, reset and cancellation verified");
     await tap("#map");

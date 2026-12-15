@@ -173,3 +173,17 @@ export function drawGroundTraces(
     }
   }
 }
+
+// Read-only map labels for mounted geometry. Recheck the same renderer and
+// collider handles as drawGroundTraces; don't leak mutable trace data/handles.
+export function liveFoundations(world: WorldCore, area: District) {
+  const out: {id: string; x: number; z: number}[] = [];
+  const traces = registry?.get(world);
+  if (traces) for (const trace of traces.values()) {
+    if (trace.area !== area || !trace.live()) continue;
+    const { corners } = trace.faces.find(f => f.role === "foundation")!;
+    const [a,,b] = corners;
+    out.push({id: trace.id, x: (a[0]+b[0])/2, z:(a[1]+b[1])/2});
+  }
+  return out;
+}

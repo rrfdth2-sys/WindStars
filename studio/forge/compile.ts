@@ -199,3 +199,6 @@ export function assertReady(result: Built) {
     );
   return result.districts;
 }
+
+// Read-only projection of the existing compiled survey. No new pack or save fields.
+export { districtAtlas, indexAtlas } from "../../src/cartography/atlas-catalog";

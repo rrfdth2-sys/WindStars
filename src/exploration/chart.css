@@ -51,7 +51,7 @@
 #atlas.chart-dragging {
   cursor: grabbing;
 }
-dialog.atlas-dialog[open] {
+dialog.atlas-dialog[open]:has(#journey:not([hidden])) {
   --space: 10px;
   --chart: min(100dvh - 92px, 47vw, 636px);
   display: grid;
@@ -271,7 +271,7 @@ dialog.atlas-dialog[open] {
   outline-offset: -2px;
 }
 @media (max-width: 800px) {
-  dialog.atlas-dialog[open] {
+  dialog.atlas-dialog[open]:has(#journey:not([hidden])) {
     --space: 7px;
     grid-template-columns: 74px minmax(0, 1fr) 44px;
   }
@@ -279,10 +279,29 @@ dialog.atlas-dialog[open] {
     padding: 0 7px;
   }
 }
-@media (min-width: 651px) and (max-height: 360px) {
-  dialog.atlas-dialog[open] {
+@media (orientation: landscape) and (min-width: 541px) and (max-width: 756px) {
+  .atlas-dialog #wayControls:not([hidden]) {
+    gap: 2px;
+    flex-wrap: nowrap;
+  }
+  .atlas-dialog #wayControls button {
+    min-width: 44px;
+    padding: 0 3px;
+    white-space: normal;
+    text-wrap: balance;
+    font-size: 12px;
+  }
+  .atlas-dialog #wayControls #waySigns {
+    font-size: 11px;
+    padding: 0 1px;
+    white-space: nowrap;
+  }
+}
+@media (orientation: landscape) and (min-width: 541px) and (max-height: 370px) {
+  dialog.atlas-dialog[open]:has(#journey:not([hidden])) {
     --space: 5px;
-    --chart: calc(100dvh - 80px);
+    --chart: min(46vw, 100dvh - 80px);
+    grid-template-columns: 100px minmax(0, 1fr) 44px;
   }
   .atlas-dialog #layerNav:not([hidden]) {
     display: grid;
@@ -292,10 +311,11 @@ dialog.atlas-dialog[open] {
   .atlas-dialog #layerNav button {
     white-space: normal;
     font-size: 11px;
+    min-width: 44px;
   }
 }
-@media (max-width: 650px), (orientation: portrait) {
-  dialog.atlas-dialog[open] {
+@media (max-width: 540px), (orientation: portrait) {
+  dialog.atlas-dialog[open]:has(#journey:not([hidden])) {
     --space: 7px;
     --chart: min(100%, 43dvh);
     grid-template-columns: minmax(0, 1fr) 44px;
@@ -341,5 +361,152 @@ dialog.atlas-dialog[open] {
     grid-row: 2;
     grid-column: 1;
     gap: 6px;
+  }
+}
+/* Chart index is a sibling of, not an overlay on, the playable area. */
+#journey #mapPanel #chartDirectory {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+  height: 100%;
+  color: #f0f6ef;
+}
+#chartDirectory .poi-tools {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+#chartDirectory input,
+#chartDirectory select {
+  min-width: 0;
+  height: 44px;
+  border: 1px solid #6696af8c;
+  border-radius: 10px;
+  background: #0d2338bf;
+  color: inherit;
+  font:
+    14px/1.35 system-ui,
+    sans-serif;
+  user-select: text;
+  pointer-events: auto;
+  touch-action: manipulation;
+}
+#chartDirectory input {
+  padding: 0 10px;
+  flex: 1;
+  width: 76px;
+}
+#chartDirectory select {
+  padding: 0 5px;
+}
+#chartDirectory input::placeholder {
+  color: #cadbe6;
+}
+#chartDirectory :is(input, select):focus {
+  outline: 2px solid #ffdfa5;
+  outline-offset: -2px;
+}
+#chartDirectory canvas {
+  width: 30px;
+  height: 30px;
+}
+#journey #mapPanel #chartDirectory button {
+  width: auto;
+  min-width: 44px;
+  min-height: 44px;
+  height: auto;
+  margin: 0;
+  padding: 6px 9px;
+  font:
+    600 13px/1.25 system-ui,
+    sans-serif;
+  border: 1px solid #7ca7bd87;
+  border-radius: 10px;
+  background: #233e54;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+#journey
+  #mapPanel
+  #chartDirectory
+  .poi-tools
+  :is(#poiSave, #poiTrack, #poiNew[aria-pressed="true"]) {
+  background: #f8dca4;
+  color: #172d42;
+}
+#journey #mapPanel #chartDirectory #poiRemove {
+  color: #ffcca6;
+}
+#poiList {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-height: 80px;
+  scrollbar-width: thin;
+  scrollbar-color: #a2becd88 transparent;
+}
+#journey #mapPanel #chartDirectory #poiList button {
+  flex: none;
+  text-align: left;
+  gap: 5px;
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr) auto;
+  background: #152d42ac;
+}
+#journey #mapPanel #chartDirectory #poiList button[aria-pressed="true"] {
+  background: #295269;
+  border-color: #f6d595;
+}
+#chartDirectory #poiList button span:last-child {
+  white-space: nowrap;
+  font-size: 11px;
+  color: #c0d6dd;
+}
+#poiCard {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border-left: 3px solid #ccb487;
+  border-radius: 0 8px 8px 0;
+  padding: 6px 8px;
+  background: #b0946030;
+}
+#mapPanel #poiCard p {
+  color: #fff0cd;
+  overflow-wrap: anywhere;
+}
+#mapPanel #poiList button span {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 800px) {
+  .atlas-dialog #wayControls button {
+    padding: 0 6px;
+    font-size: 12px;
+  }
+  #chartDirectory :is(input, select) {
+    font-size: 13px;
+  }
+}
+
+/* Never cover the swimming controls/hint with an off-layer target. */
+#route.chart-tracking {
+  background: #132c43dc;
+  border-left: 3px solid #ffd695;
+  border-radius: 4px 12px 12px 4px;
+  color: #ffedc9;
+  width: fit-content;
+  padding: 3px 8px;
+  line-height: 1.45;
+  font-size: 15px;
+  font-weight: 600;
+}
+@media (max-width: 550px) {
+  #route.chart-tracking {
+    font-size: 12px;
   }
 }

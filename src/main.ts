@@ -57,7 +57,9 @@ import { falls } from "./water/falls";
 import { atmosphere, day } from "./sky";
 import { monuments, mesh, group, V, glow, gold, blur } from "./art";
 import { LAYERS, type Layer } from "./core/protocol";
-import { el, radar, atlas, siteLayers, layerNames, closeChart, forgetChartFrame } from "./map";
+import { el, radar, atlas, siteLayers, layerNames, closeChart, forgetChartFrame, atlasData, centerItem, repaintChart, inspectTravel } from "./map";
+import {bearing,makeDirectory,stopTracking} from "./cartography/atlas-directory";
+import type {AtlasItem} from "./cartography/atlas-host";
 import { surface } from "./sound/valley";
 import { start, sound, chime } from "./audio";
 const packs = new UpdateManager();
@@ -425,7 +427,7 @@ async function boot() {
     acc = 0;
     last = performance.now();
   });
-  function showMap(mode:"navigate"|"travel" = "navigate", initial?:Layer) {
+  function showMap(mode:"navigate"|"travel"|"index" = "navigate", initial?:Layer, inspectId?:string, travelItem?:AtlasItem) {
     game.press("attackCancel");
     keys.clear();
     stickX=stickY=0;
@@ -433,7 +435,7 @@ async function boot() {
     el("options").hidden = true;
     el("journey").hidden = false;
     const current = world.layer(p);
-    el("title").textContent = (mode==="navigate"?"星图导航":"观景传送")+
+    el("title").textContent = (mode==="navigate"?"星图导航":mode==="travel"?"观景传送":"地标与标记")+
       " · " + current + " · " + Math.round(p.y) + " m";
     const nav = el("layerNav"), controls=el("wayControls");
     nav.hidden = controls.hidden = false;
@@ -449,6 +451,7 @@ async function boot() {
       }
       control("wayNavigate","步行导航",()=>showMap("navigate",layer),mode==="navigate");
       control("wayFast","观景传送",()=>showMap("travel",layer),mode==="travel");
+      control("chartIndex","地标与标记",()=>showMap("index",layer),mode==="index");
       if(mode==="navigate"){
         control("waySigns",wayfinding.signs?"路牌：开":"路牌：关",()=>{
           wayfinding.setSigns(!wayfinding.signs);draw(layer);
@@ -477,15 +480,36 @@ async function boot() {
         showWayLayer(layer,current,p.x,p.z,points,open,route,world,wayfinding,id=>{
           const goal=wayGoal(id);
           if(!goal)return;
+          stopTracking();
           wayfinding.select(goal);
           dialog.close();
           toast("已设置导航 · "+wayNodes[goal.node].title);
-        });
+        },id=>showMap("index",layer,id));
         groupMapPanel();
         dialog.scrollTop=0;
         return;
       }
       delete el("journey").dataset.navigation;
+      if(mode==="index"){
+        const data=atlasData(world,open,true);
+        const directory=makeDirectory(data,layer,p.x,p.z,inspectId,{
+          center:centerItem,paint:repaintChart,
+          inspect:item=>showMap("travel",layer,undefined,item),
+          follow:item=>{
+            wayfinding.select();
+            dialog.close();
+            toast("已追踪 · "+item.title);
+          },
+        });
+        const canvas=atlas(p.x,p.z,points,open,route,layer,world,current,undefined,directory);
+        el("journey").replaceChildren(canvas,directory.panel);
+        groupMapPanel();
+        dialog.scrollTop=0;
+        const selected=data.items.find(i=>i.layer===layer && i.id===inspectId);
+        if(selected)centerItem(selected);
+        inspectId=undefined;
+        return;
+      }
       el("journey").replaceChildren(
         atlas(p.x, p.z, points, open, route, layer, world, current),
       );
@@ -614,6 +638,10 @@ async function boot() {
       );
       groupMapPanel();
       dialog.scrollTop = 0;
+      if(travelItem) {
+        inspectTravel(world,open,layer,travelItem);
+        travelItem=undefined;
+      }
     }
     // Keep the map visible while scrolling landmarks on short touch screens.
     function groupMapPanel(){
@@ -1158,6 +1186,10 @@ async function boot() {
         .join(":");
       el("count").textContent = String(found.length);
       wayfinding.update(p,layer,game.swim,lens);
+      const target=bearing(p.x,p.z,layer);
+      const routeHud=el("route");
+      routeHud.classList.toggle("chart-tracking",!!target&&!wet);
+      if(target&&!wet)routeHud.textContent=target;
       radar(p.x, p.z, yaw, points, open, route, layer, world,wayfinding.plan);
     }
     el("bar").style.width = game.energy * 100 + "%";

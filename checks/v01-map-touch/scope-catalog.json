@@ -1,0 +1,250 @@
+{
+  "schema": "windstars.v01-d.atlas-ui.1",
+  "parents": [
+    "2cf582d5a1b47d637b255056bb30a98c24e5469a",
+    "d1e03885cd37da28ce57b39347523879a9ec52e2"
+  ],
+  "scope": "Production browser root, isolated fake v2 progress. Natural Android, overlay install, signing and release NOT RUN. Markers and bearing tracker are session-only. No save schema update.",
+  "commands": [
+    "node_modules/.bin/tsc --noEmit",
+    "WS_B_PROOF=… WS_G_PROOF=… node tools/creekwind-build.mjs --unsigned-private-test mt06",
+    "WS_ATLAS_DRY_CONTROL=1 CHROMIUM=… node tests/v01-f-production.mjs mt06 mapindex dry-a",
+    "CHROMIUM=… node tests/v01-f-production.mjs mt06 maptouch touch-a",
+    "CHROMIUM=… node tests/v01-f-production.mjs mt06 mapconfirm confirm-a"
+  ],
+  "overlay": {
+    "scope": "Disposable copy only. Real F05c production is missing creekwind-brook: S4 HOLD. Do NOT credit 70/11 to this branch.",
+    "source": "faece9770a2a147d323e2eab7f171b2142aec54c",
+    "path": "src/cartography/water/map.ts",
+    "drySHA256": "f9006599c94bd75b231550e89f16b60aea4af1c2c1f8197a70fa8d902d300dcc",
+    "wetSHA256": "ba79e1c2f44cb198b30ff34cd8bbb2b7d9daa91912ef2e348d38934c0978f957",
+    "commands": [
+      "git show faece9770a2a147d323e2eab7f171b2142aec54c:src/cartography/water/map.ts >src/cartography/water/map.ts",
+      "node_modules/.bin/tsc --noEmit",
+      "WS_B_PROOF=… WS_G_PROOF=… node tools/creekwind-build.mjs --unsigned-private-test mt06w",
+      "CHROMIUM=… node tests/v01-f-production.mjs mt06w mapindex registered-a"
+    ]
+  },
+  "receipts": {
+    "directory-negative": {
+      "report": "directory-negative.json",
+      "sha256": "b2f07a36811123b53add4e2372a8fec540f974b811cc0fd7769ddeb9a458edea",
+      "rawSHA256": "ea64b8106f3242a490ebd222133d3d5ddec5cb04559607e0ef069ac16d8cdd2f",
+      "run": "mt06/mapindex-dry-a",
+      "payload": "329b33468accaaf4b219197c6df75e3f6b26ab402aab919440338fe6d4347495",
+      "events": 100
+    },
+    "directory-positive": {
+      "report": "directory-positive.json",
+      "sha256": "568af3c8b89ff73ca53ff8aeb538bd8c3b70d50668a8db1c6f39053e2b61a7f6",
+      "rawSHA256": "6aadcb6b35758a87101d072bdf106482275b8caefb32f1183778c8ce327034d0",
+      "run": "mt06w/mapindex-registered-a",
+      "payload": "5a4f4adc2d6fe745a108c736cba3d210d138b609a037cca9f3a15e57ea15981b",
+      "events": 100
+    },
+    "integrated": {
+      "report": "integrated.json",
+      "sha256": "ebbfe102460b044ad7397e4a793465d53dbf7045fa51a0b60bbaf668fc34d3d1",
+      "rawSHA256": "12802e2e1d4880585141bd407fb097479c51ac057d694282cf15817809b72a5e",
+      "run": "mt06/maptouch-touch-a",
+      "payload": "329b33468accaaf4b219197c6df75e3f6b26ab402aab919440338fe6d4347495",
+      "events": 192
+    },
+    "quick-travel": {
+      "report": "quick-travel.json",
+      "sha256": "83286fc4e4bad6a8671a9f3c82c4a79bff1941595bfad957693068016b29a86c",
+      "rawSHA256": "c85e7d187943e92c8767864528a17f60edf47009b98647c1ed3d3fdfc2790a81",
+      "run": "mt06/mapconfirm-confirm-a",
+      "payload": "329b33468accaaf4b219197c6df75e3f6b26ab402aab919440338fe6d4347495",
+      "events": 39
+    }
+  },
+  "prior": [
+    {
+      "run": "mt04/mapindex-index-a",
+      "rawSHA256": "a30bac3193c187500ee682f765fb10492c9ac40c2853606cfd72dd1e47a128e4",
+      "status": "HOLD",
+      "reason": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n69 !== 70\n",
+      "payload": {
+        "files": 71,
+        "bytes": 19809008,
+        "sha256": "79947290349faa4aefbb170fd6ea628af88ea237ffa27e01d570856efabd6021"
+      }
+    },
+    {
+      "run": "mt05/maptouch-touch-a",
+      "rawSHA256": "579859ff7beda9484ce72a239a09955d0db616ec2b2896f7a479bcff045bc79a",
+      "status": "HOLD",
+      "reason": "AssertionError [ERR_ASSERTION]: viewport changed when switching modes\n+ actual - expected\n\n+ '8177fb93d38c7005b15cbf8510b0e63a78e908171b22d8e82c5f17b4850869e1'\n- '71b93df439a28f708e91818eaf351be0550bead21be76f5bb417bcd4b4e970e8'\n",
+      "payload": {
+        "files": 71,
+        "bytes": 19810264,
+        "sha256": "71e5d5ea52c7b68f8d70dae431fd15e54535e057ce8c1ea28d78a7d46cd3d0c9"
+      }
+    }
+  ],
+  "firstPaint": {
+    "issue": "Pan/pinch then swap tabs. Detached canvas used a different text context from subsequent attached redraws. Before: 433/2689 RGBA pixels changed on L-2/L+2. Fixed by deferring the first raster to mount, before first paint. Centred 1020² RGBA hashes unchanged across all layers after fix; exact check retained in tests/v01-map-touch.mjs.",
+    "diagnostic": "Focused production replay of maptouch layer loop with an additional detached same-size source copy before and after mode switch.",
+    "results": {
+      "mt05": {
+        "scope": "HOLD",
+        "rawSHA256": "89ce60985e320ca80112e22224346c2ea15e8810d4b33a43888a9ccc57d1a2a6",
+        "layers": {
+          "L-1": {
+            "pixelDifference": 0,
+            "zoomed": "ee9c6c3dd60cbf80b7bdbcaa12409f8778fe61e12cd1d3bba741b97f0538ca89",
+            "restored": "ee9c6c3dd60cbf80b7bdbcaa12409f8778fe61e12cd1d3bba741b97f0538ca89"
+          },
+          "L-2": {
+            "pixelDifference": 433,
+            "zoomed": "71b93df439a28f708e91818eaf351be0550bead21be76f5bb417bcd4b4e970e8",
+            "restored": "8177fb93d38c7005b15cbf8510b0e63a78e908171b22d8e82c5f17b4850869e1"
+          },
+          "L+1": {
+            "pixelDifference": 0,
+            "zoomed": "c9336e9b1821d91f9ebea407faaed55997bb2b7ee94dd0083f32306acfe2489a",
+            "restored": "c9336e9b1821d91f9ebea407faaed55997bb2b7ee94dd0083f32306acfe2489a"
+          },
+          "L+2": {
+            "pixelDifference": 2689,
+            "zoomed": "e4b216a181ae4663cbd115ce0f8cad1b4b898c58b998d107fac610ab9424ea5b",
+            "restored": "ce548dd683bd2e747eb68639afc4c9074e7c2253c202f8c9443740bb538bc97c"
+          }
+        }
+      },
+      "mt06": {
+        "scope": "PASS scoped WebGL only",
+        "rawSHA256": "43137972909f350f9d7b49d19e44b3aa1feed0021bbfff06d2603f071343b4d1",
+        "layers": {
+          "L-1": {
+            "pixelDifference": 0,
+            "zoomed": "ee9c6c3dd60cbf80b7bdbcaa12409f8778fe61e12cd1d3bba741b97f0538ca89",
+            "restored": "ee9c6c3dd60cbf80b7bdbcaa12409f8778fe61e12cd1d3bba741b97f0538ca89"
+          },
+          "L-2": {
+            "pixelDifference": 0,
+            "zoomed": "71b93df439a28f708e91818eaf351be0550bead21be76f5bb417bcd4b4e970e8",
+            "restored": "71b93df439a28f708e91818eaf351be0550bead21be76f5bb417bcd4b4e970e8"
+          },
+          "L+1": {
+            "pixelDifference": 0,
+            "zoomed": "c9336e9b1821d91f9ebea407faaed55997bb2b7ee94dd0083f32306acfe2489a",
+            "restored": "c9336e9b1821d91f9ebea407faaed55997bb2b7ee94dd0083f32306acfe2489a"
+          },
+          "L+2": {
+            "pixelDifference": 0,
+            "zoomed": "e4b216a181ae4663cbd115ce0f8cad1b4b898c58b998d107fac610ab9424ea5b",
+            "restored": "e4b216a181ae4663cbd115ce0f8cad1b4b898c58b998d107fac610ab9424ea5b"
+          }
+        }
+      }
+    }
+  },
+  "priorScopedPassBeforeFontFix": {
+    "mt05/mapindex-dry-a": {
+      "rawSHA256": "0132bf738446fbf32e7241b5ba84b7eaa1e9498fdc79407835842639793e960f",
+      "status": "PASS scoped WebGL only",
+      "images": {
+        "index-default.png": "50094f289d6e9e0247ec08ce9d3ce886c0b1108273d18829f1541db194ff05e7",
+        "index-directory.png": "ab7227bf64655f546b6949228976d01d2ad607246f9e0216f7b5bf679c3f904e",
+        "index-bridge.png": "d2584fab802df656dffc5540a58f9fd4c1b93fd81d70f5528181090069717582",
+        "index-pin.png": "cc81b3d43a1f33fefaa2b5ec2852cd094bc3b457c3a7444a6d1e29024c18b8a3",
+        "index-tracking.png": "ba9f61a34b6f049f3547cce277a49ee8dd9888e874396f2cddd8b0606af4df6f",
+        "index-compact.png": "6ce8523ae45aa6e32b19aee07ad1fe5146e7a813c3a9641ce6c17b1c4022a6d0"
+      },
+      "payload": {
+        "files": 71,
+        "bytes": 19810264,
+        "sha256": "71e5d5ea52c7b68f8d70dae431fd15e54535e057ce8c1ea28d78a7d46cd3d0c9"
+      },
+      "water": {
+        "mode": "F05c dry negative: water admission HOLD",
+        "total": 69,
+        "ids": [
+          "atlas/water/ravine",
+          "atlas/water/moon-lake",
+          "atlas/water/crystal-creek",
+          "atlas/water/echo-pool",
+          "atlas/water/echo-run",
+          "atlas/water/drowned-river",
+          "atlas/water/night-pool",
+          "atlas/water/sky-creek",
+          "atlas/water/star-fall",
+          "atlas/water/sky-head"
+        ]
+      },
+      "confirmed": null
+    },
+    "mt05w/mapindex-registered-a": {
+      "rawSHA256": "2f950c526c2bc642e9446de50f40c549512724d2e93f95937908bd7322d9ad9a",
+      "status": "PASS scoped WebGL only",
+      "images": {
+        "index-default.png": "5d322b58777c9347e69d8f113456852a1d76f3ef365fff876ca783d6911c798b",
+        "index-directory.png": "7ad19ae9251c5c6bdbbae445acab7faa86e073d98e57eef516e2e74105ee4305",
+        "index-bridge.png": "60e6abdc86a4b10be22db91ed4c9bec7c675ac4a7388f699e84d7d8b883703a7",
+        "index-pin.png": "6803e6f71786843cc9c6100e04f1c12935a304fec8ebe4038041b5ed82be9f7d",
+        "index-tracking.png": "4e443fa02407f9339b6cf54a9cd801a49f54d3696d1c66ba72fc6dc47000116b",
+        "index-compact.png": "926ac0a6b500cdb5227a37865e4d1eca7cf72cf8358e0cab233b06b30db56532"
+      },
+      "payload": {
+        "files": 71,
+        "bytes": 19810258,
+        "sha256": "00b9b0e0fe14aedfd0b3fac3b614fa604c04cb3bcb3ccfbd568963cdff6ef74e"
+      },
+      "water": {
+        "mode": "live tributary required",
+        "total": 70,
+        "ids": [
+          "atlas/water/creekwind-brook",
+          "atlas/water/ravine",
+          "atlas/water/moon-lake",
+          "atlas/water/crystal-creek",
+          "atlas/water/echo-pool",
+          "atlas/water/echo-run",
+          "atlas/water/drowned-river",
+          "atlas/water/night-pool",
+          "atlas/water/sky-creek",
+          "atlas/water/star-fall",
+          "atlas/water/sky-head"
+        ]
+      },
+      "confirmed": null
+    },
+    "mt05/mapconfirm-confirm-a": {
+      "rawSHA256": "efc5325b14802bf8ba3d98f9332b65cbc62197402841fbb0ef863a394b0a4533",
+      "status": "PASS scoped WebGL only",
+      "images": {
+        "survey-junction.png": "772cd06ce057c500ae656b13398ad86508e7c3121b14da090f8da88c18c5ee2a",
+        "survey-atlas.png": "2de5cc908af259982a4f8f606add208675479f90a85285731ad458abec0fd815",
+        "atlas-reference.png": "9e5e85535e00c4bc53def93d7529736b05c59e52f32c4505763679944aa13877",
+        "atlas-direct.png": "9e5e85535e00c4bc53def93d7529736b05c59e52f32c4505763679944aa13877",
+        "survey-zoom.png": "e3e05fda466ce929049f3f586034f0a2e57043570ac5e208ad6eb820d4b3edc5",
+        "survey-confirm.png": "e77d26867b92df7bd260fa0efb647aac7c70d145cb0ca6177d4acbf856ee59ca",
+        "survey-landed.png": "ecc60802c04d53235c0159473c4dfe2fbfe8ec8be34ceb1083c093bda7a93eca"
+      },
+      "payload": {
+        "files": 71,
+        "bytes": 19810264,
+        "sha256": "71e5d5ea52c7b68f8d70dae431fd15e54535e057ce8c1ea28d78a7d46cd3d0c9"
+      },
+      "water": null,
+      "confirmed": {
+        "region": "windstars.base.site.meadow",
+        "layer": "L0",
+        "xyz": [
+          -0.00013233628123998642,
+          0.01851101319468995,
+          -0.0006866455078125
+        ],
+        "yaw": 0
+      }
+    }
+  },
+  "reuse": {
+    "l0": "Unchanged projection contract tests/v01-map-projection.mjs + chart-input.ts under scope.json",
+    "l1": "checks/v01-d-atlas/forge.json; index and host adapter are byte-identical to data parent. Host DEV evidence remains separately scoped.",
+    "l2": "All browser interaction lanes re-executed against this production build after correcting first paint; maptouch also checks simultaneous thumb control and independent drag.",
+    "l3": "NOT RUN"
+  }
+}

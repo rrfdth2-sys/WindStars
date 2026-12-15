@@ -11,6 +11,8 @@ assert(
   /^[a-z0-9][a-z0-9_-]{1,48}$/.test(id) &&
     [
       "maptouch",
+      "mapindex",
+      "mapconfirm",
       "edge",
       "rooms",
       "map",
@@ -531,7 +533,7 @@ async function observe() {
 async function quick() {
   await map(true, true);
 }
-async function map(quick = false, detached = false) {
+async function map(quick = false, detached = false, confirm = false) {
   const start = where("west junction");
   await runAt(
     "survey",
@@ -782,6 +784,43 @@ async function map(quick = false, detached = false) {
       assert(
         log.post.region === district && d(log.post.xyz, log.pre.xyz) < 0.05,
       );
+      if (confirm) {
+        // This lane adds a positive legacy travel to the full quick test.
+        // Stay in the map until a SECOND, explicit tap on the enabled button.
+        save();
+        const trace = await page.evaluateHandle(() => {
+          const series = [];
+          document.addEventListener("pointerup", (e) => {
+            const button=e.target.closest("button");
+            if(button) series.push([button.id || button.dataset.poi, e.pointerType, e.timeStamp, e.isTrusted]);
+          }, {capture:true, passive:true});
+          return series;
+        });
+        try {
+          await page.tap("#map");
+          await page.tap("#chartIndex");
+          await page.tap('[data-poi="windstars.base.site.meadow"]');
+          await page.tap("#poiTravel");
+          assert(await page.locator("dialog").isVisible());
+          assert.equal(await page.evaluate(() => document.activeElement?.id), "site-0");
+          assert.equal(await label(), "溪风村");
+          const site = page.locator("#site-0");
+          assert(await site.isEnabled());
+          await snap("confirm");
+          await site.tap();
+          await page.locator("dialog").waitFor({state:"hidden"});
+          await page.waitForFunction(()=>document.querySelector("#name")?.textContent==="风语草原");
+          const landed = (log.landed = await persist());
+          assert.equal(landed.layer, "L0");
+          assert.equal(landed.region, legacy);
+          assert(Math.hypot(landed.xyz[0],landed.xyz[2])<.05, "legacy local XZ offset");
+          await snap("landed");
+        } finally {
+          log.confirmations = await trace.jsonValue();
+        }
+        assert(log.confirmations.every(e=>e[1]==="touch" && e[3]));
+        assert.deepEqual(log.confirmations.slice(0,5).map(e=>e[0]), ["map","chartIndex",legacy,"poiTravel","site-0"]);
+      }
     },
   );
 }
@@ -964,7 +1003,14 @@ async function profile(compare = false) {
   }
 }
 try {
-  await { maptouch: async()=>runAt("map",where("old B24 start"),(await import("./v01-map-touch.mjs")).default),edge, rooms, broken, map, quick, observe, field, profile, paired }[
+  await {
+    maptouch: async () =>
+      runAt("map", where("old B24 start"), (await import("./v01-map-touch.mjs")).default),
+    mapindex: async () =>
+      runAt("index", where("west junction"), (await import("./v01-map-index.mjs")).default),
+    mapconfirm: async () => map(true, true, true),
+    edge, rooms, broken, map, quick, observe, field, profile, paired,
+  }[
     lane
   ]();
   report.status = "PASS scoped WebGL only";
