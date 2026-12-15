@@ -9,10 +9,11 @@ import { chromium } from "playwright";
 import { sample } from "../src/cartography/region.ts";
 import { onSpan } from "../src/cartography/paths.ts";
 import fronts from "../studio/forge/rustic-fronts.json" with { type: "json" };
+import sharedCourt from "../studio/forge/rural-court.json" with { type: "json" };
 const [id, lane, run] = process.argv.slice(2);
 assert(
   /^[a-z0-9][a-z0-9_-]{1,48}$/.test(id) &&
-    ["edge", "rooms", "map", "field", "profile", "broken", "facades"].includes(lane) &&
+    ["edge", "rooms", "map", "field", "profile", "broken", "facades", "court"].includes(lane) &&
     /^[a-z0-9_-]{1,36}$/.test(run),
 );
 const root = path.resolve(".studio-build/f/production", id),
@@ -914,8 +915,57 @@ async function facades() {
     });
   }
 }
+async function court() {
+  const expected = process.env.WS_SHARED_COURT === "1";
+  const area = read(path.join(root,"districts.json")).find(q=>q.id===sharedCourt.district);
+  const road = area.ways.find(q=>q.id===sharedCourt.existingLane);
+  const [cx,cz]=sharedCourt.center;
+  const pavement = (x,z)=>road.points.slice(1).map((b,i)=>{
+    const a=road.points[i], {d,t}=onSpan(x,z,a,b);
+    return {d,x:a[0]+t*(b[0]-a[0]),z:a[2]+t*(b[2]-a[2])};
+  }).sort((a,b)=>a.d-b.d)[0];
+  const {x,z,d:span}=pavement(cx,cz), dx=(cx-x)/span,dz=(cz-z)/span;
+  const at = [x,sample(area.field,x,z,()=>NaN),z];
+  assert(span>3 && span<4.25);
+  await runAt(expected?"with-shared-court":"before-shared-court",{
+    xyz:at,region:district,layer:"L0",yaw:Math.atan2(dx,-dz),
+  },async ({page,log,stick,persist,measure,snap})=>{
+    log.start=await persist();
+    assert(log.start.region===district&&log.start.layer==="L0"&&d(log.start.xyz,at)<.05);
+    await frames(page,6);
+    const q=await measure("same-ring-camera");
+    const draw=q.perf.match(/(\d+) 次绘制\s+(\d+) 三角面/),
+      colliders=q.perf.match(/(\d+) 碰撞体/);
+    assert(draw&&colliders,"native cost counter unavailable");
+    log.draw={calls:+draw[1],triangles:+draw[2],colliders:+colliders[1]};
+    await snap("same-ring-camera");
+    if(!expected)return;
+    const approach = async (kind,y,total,n)=>{
+      const a=[];
+      for(let i=0;i<3;i++){
+        await stick(0,y,()=>frames(page,i?4:n));
+        const p=await persist(),[u,h,v]=p.xyz, along=(u-x)*dx+(v-z)*dz;
+        const cross=Math.abs((u-x)*dz-(v-z)*dx);
+        const ground=sample(area.field,u,v,()=>NaN);
+        a.push({p,along,cross,bedMismatchM:h-ground,ringErrorM:pavement(u,v).d});
+        assert(p.region===district&&p.layer==="L0"&&cross<.6&&
+          Math.abs(h-ground)<.055&&(await page.locator("#jump").textContent()).trim()==="跃"&&
+          !(await page.locator("#context").textContent()).trim(),
+          JSON.stringify({dryRoundTrip:kind,last:a.at(-1)}));
+        if(total(a.at(-1)))break;
+      }
+      log[kind]=a;
+      assert(total(a.at(-1)),JSON.stringify({stayOnLane:kind,steps:a}));
+    };
+    await approach("enter",-40,v=>v.along>=span-.7&&v.along<=span+1.1,7);
+    await snap("on-open-court");
+    await approach("return",40,v=>Math.abs(v.along)<.85&&v.ringErrorM<.83,6);
+    log.course={lane:road.id,span,exitsWithoutPrompt:true};
+  });
+}
+
 try {
-  await { edge, rooms, broken, map, field, profile, facades }[lane]();
+  await { edge, rooms, broken, map, field, profile, facades, court }[lane]();
   report.status = "PASS scoped WebGL only";
 } catch (e) {
   report.failed = String(e).slice(0, 320);

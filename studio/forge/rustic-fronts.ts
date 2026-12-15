@@ -9,6 +9,7 @@ import { districtAt, exteriorDistricts } from "../../src/cartography/active";
 import { edgeDistance, LEGACY_EDGE } from "../../src/cartography/exterior";
 import { bindGroundTrace } from "../../src/cartography/ground-trace";
 import { mountCottageYard } from "./rustic-yard";
+import { mountRuralCourt } from "./rural-court";
 import { check, hash } from "../../src/core/protocol";
 import { height } from "../../src/land";
 import { reserveMeadow } from "../../src/nature";
@@ -525,6 +526,7 @@ export async function mountDecorativeFronts(
         }).release,
       );
     }
+    remove.push(mountRuralCourt(scene, phys, collection, area));
     return release;
   } catch (e) {
     release();

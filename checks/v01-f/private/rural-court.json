@@ -1,0 +1,160 @@
+{
+  "schema": "windstars.v01-f.rural-court.receipt/1",
+  "baseCommit": "d1998a1032376a11c384d992b2c1bf3b17f8224d",
+  "scope": "Unsigned, isolated production-mode Web from F05a / earlier cottage candidate. Incremental court only. Three decorative cottages and two enterable homes remain unchanged; their earlier gameplay tests were not repeated.",
+  "plan": {
+    "recipe": "studio/forge/rural-court.json",
+    "sha256": "c3c110046f1bf67846451591f61d571de199e64a04b851e6d2039d1e7b7724cc",
+    "use": "Open shoulder on existing cw-ring connects all prior entrance paths without re-routing them. One dry shared gathering point, two small ornamental kitchen-garden beds, low stone edges, fixed seat and crate corner.",
+    "alteredTerrain": false,
+    "roadOrWaterChanged": false,
+    "saveProtocolChanged": false,
+    "rockVisibleHeightMaxM": 0.28,
+    "nativeGroundContactToleranceM": 0.002,
+    "solidCollision": "Three actual boxes matching the visible bench deck and its two grounded feet; no false ground slab and no decorative interactions."
+  },
+  "assetReuse": {
+    "sceneryGlbSha256": "1ae7b576bf0bad72e76cbbf9d21495ce4d9c44ecb9ace35147c08908e61c63ed",
+    "identicalBinaryAssetFiles": 47,
+    "licenses": [
+      "public/licenses/Quaternius-Nature.txt",
+      "public/licenses/Quaternius-Medieval_Village.txt"
+    ],
+    "names": [
+      "Fern_1",
+      "Flower_3_Group",
+      "Rock_Medium_1",
+      "Rock_Medium_3",
+      "Prop_Crate",
+      "Prop_WoodenFence_Single"
+    ],
+    "note": "Existing immutable mesh and texture references mounted as local instance batches so the native E09 wind material still receives instanceMatrix; no new external assets."
+  },
+  "web": {
+    "entry": "https://appassets.androidplatform.net/index.html",
+    "control": {
+      "files": 76,
+      "bytes": 20617680,
+      "sha256": "222586f191df4c0d76fc8b3699a423c122bfb0757383828a54ed31348569220c"
+    },
+    "candidate": {
+      "files": 76,
+      "bytes": 20624198,
+      "sha256": "f2c9b7d1cbe4eb36712b0ec107992232997f500066c9c185ca84c610dd7f2939"
+    },
+    "deltaBytes": 6518,
+    "districtFilesIdentical": true,
+    "candidateResourceSet": 38,
+    "retainedExteriorFiles": 3
+  },
+  "sameCamera": {
+    "fixture": {
+      "xyz": [
+        343.59064139162194,
+        17.52268614981994,
+        107.40395590803236
+      ],
+      "region": "windstars.base.network.creekwind",
+      "layer": "L0",
+      "yaw": -0.9883558430829165
+    },
+    "control": {
+      "calls": 1724,
+      "triangles": 1714864,
+      "colliders": 907
+    },
+    "candidate": {
+      "calls": 1740,
+      "triangles": 1722157,
+      "colliders": 910
+    },
+    "change": {
+      "calls": 16,
+      "triangles": 7293,
+      "colliders": 3
+    },
+    "limits": "Single scoped same-seed Chromium SwiftShader native HUD sample per build. Frame time, memory and Android performance are not inferred.",
+    "controlScreenshot": {
+      "before-shared-court-same-ring-camera.png": "75e7b67ddafdbffbb7f73deeafc77c7ff0bdaaf39f1129b9cf3baca608bec9f8"
+    },
+    "candidateScreenshots": {
+      "with-shared-court-same-ring-camera.png": "37c25743aeedc333793caa4c66085171d66093c48db8365d5a5ef069c72b650f",
+      "with-shared-court-on-open-court.png": "ded70c062b8138ba74093085c06a2259c6fb738d717036c08a5f948a5e108144"
+    }
+  },
+  "walk": {
+    "result": "PASS scoped WebGL only",
+    "rawCapture": "rural-court-c/court-test-c/result.json",
+    "start": {
+      "region": "windstars.base.network.creekwind",
+      "layer": "L0",
+      "xyz": [
+        343.59063720703125,
+        17.53505195617676,
+        107.4039535522461
+      ],
+      "yaw": -0.9883558430829165
+    },
+    "enter": [
+      {
+        "p": {
+          "region": "windstars.base.network.creekwind",
+          "layer": "L0",
+          "xyz": [
+            340.974365234375,
+            17.67262519836426,
+            105.68780517578125
+          ],
+          "yaw": -0.9883558430829165
+        },
+        "along": 3.1289038330498156,
+        "cross": 0.005922019173103532,
+        "bedMismatchM": 0.01254646301270057,
+        "ringErrorM": 3.1289038330497934
+      }
+    ],
+    "return": [
+      {
+        "p": {
+          "region": "windstars.base.network.creekwind",
+          "layer": "L0",
+          "xyz": [
+            343.7285461425781,
+            17.529764785766602,
+            107.50421142578125
+          ],
+          "yaw": -0.9883558430829165
+        },
+        "along": -0.17031430893158933,
+        "cross": 0.007869266073789377,
+        "bedMismatchM": 0.012267990112306393,
+        "ringErrorM": 0.17031430893160068
+      }
+    ],
+    "course": {
+      "lane": "cw-ring",
+      "span": 3.461337278378019,
+      "exitsWithoutPrompt": true
+    },
+    "asserted": "Touch only; stays Creekwind/L0 dry with floor alignment and no interact prompt. Starts on the existing inner ring and returns to its centreline neighbourhood without crossing fences."
+  },
+  "failurePreserved": {
+    "build": "rural-court-a",
+    "why": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ [\n+   'THREE.WebGLProgram: Shader Error 0 - VALIDATE_STATUS false\\n' +\n+     '\\n' +\n+     'Material Name: Leaves\\n' +\n+     'Material Type: MeshStandardMaterial\\n' +\n+     '\\n' +\n+     'P'\n+ ]\n- []\n",
+    "change": "Moved native foliage and borrowed decor to an explicit local instance batch; unchanged original E09 shader kept. Revised visually oversized stones after intermediate valid gameplay run."
+  },
+  "platforms": {
+    "TypeScript": "PASS",
+    "WebProduction": "PASS scoped WebGL only",
+    "B25Integration": "NOT RUN",
+    "Android": "NOT RUN",
+    "signing": "NOT RUN",
+    "visualAdmission": "HOLD"
+  },
+  "reproduce": {
+    "build": "WS_B_PROOF=<pinned B receipt> WS_G_PROOF=<pinned G receipt> node tools/creekwind-build.mjs --unsigned-private-facades-test <fresh ID>",
+    "candidate": "WS_SHARED_COURT=1 node tests/v01-f-production.mjs <fresh ID> court <fresh run>",
+    "control": "WS_SHARED_COURT=0 node tests/v01-f-production.mjs <d1998a1 build ID> court <fresh run>",
+    "rollback": "Use d1998a1 for the three-cottage scene or the existing facade-off candidate. No save migration needed."
+  }
+}
