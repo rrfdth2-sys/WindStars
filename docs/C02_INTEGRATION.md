@@ -1,4 +1,0 @@
-# C02 integration R1
-Base: b3f920dd5286b533e8164195d06459fb7ce1522a (S1 worldcore-content); original C02 retained on handoff/ai-resources at aa618a8701931d9f7fe729826064ed48f67cce4b.
-Changed: integrated C02 into Adventure.tick and Physics.move on an isolated branch. Original Rapier version and game loop retained; no second world.step, no dependency version change. Host owns R/E/Q, stamina/wing/height limits, input, warp and existing animation state. Scripted updraft route stays on legacy path until manually toggled or landed; avoid breaking route used by historical game tests. S1 water adapter uses current visible water plane and procedural terrain only; future caves require explicit WorldCore water volume. C01 not integrated; traversalAnim exported for later mapping. No performance work.
-Tests: CI is required before acceptance; not a merge approval. Source changes are reviewable independently. Existing main/develop and Codex branches untouched.
