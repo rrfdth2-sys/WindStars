@@ -1,0 +1,106 @@
+{
+  "schema": "windstars.m01.qa10.empty-call.acceptance.v1",
+  "sourceCommit": "59e3267561223759cfd6b670e84271a357ed5f61",
+  "release": "Private isolated rail preview. No official certificate, map, APK or B25 changes.",
+  "package": {
+    "id": "art.windstars.realm.railpreview2",
+    "versionCode": 10,
+    "versionName": "0.4.0-m01-qa10",
+    "sha256": "93a3b668b8e235449e1fabab2366dd78f286f683284649c27f9bda5676479fb1",
+    "sizeBytes": 1549761,
+    "signerSHA256": "e6365abcb1734e60380b429b814d5390ace21dbc3a5fddc77d02bdc0893b3aea",
+    "grantedPermissions": 0,
+    "alignmentKiB": 16,
+    "payloadFilesVerified": 13
+  },
+  "reportedQA9": {
+    "userNativeArcM": 39.04,
+    "sourceRegressionArcM": 39.24200959468252,
+    "sourceBlocker": "rotary.port.not.aligned",
+    "approach": "outbound/west-in",
+    "emptyTableAlignment": "west-return",
+    "autoDestination": "ridge",
+    "stoppedThirtySimSeconds": true,
+    "manualCallMissing": true
+  },
+  "actualAppAssets": {
+    "manual": "PASS",
+    "auto": "PASS",
+    "browser": "158.0.8127.0",
+    "entry": "https://appassets.androidplatform.net/index.html",
+    "samePhysicalDepartureAfterPriorTrip": true,
+    "autoArrival": "ridge",
+    "autoMotionLockedUntilIngress": true,
+    "manualCallShown": [
+      "net-call-hub"
+    ],
+    "onDeckLeftRightRetained": [
+      "net-turn-left",
+      "net-turn-right",
+      "net-return",
+      "net-fanout"
+    ],
+    "loadedRotationObserved": true,
+    "routeSampleCounts": {
+      "manual": 175,
+      "auto": 297
+    },
+    "actualCallStopArcM": [
+      39.81,
+      38.76
+    ],
+    "actualCallStopPose": [
+      [
+        39.79724,
+        142,
+        -0.287443
+      ],
+      [
+        38.752345,
+        142,
+        -0.169817
+      ]
+    ]
+  },
+  "mechanismRapier": {
+    "schema": "windstars.m01.qa10.call-rapier.v1",
+    "refused": true,
+    "before": 38.32609392920436,
+    "s": 47.36805361876113,
+    "samples": 236,
+    "penetration": 0,
+    "maxMotion": 0,
+    "queries": 106682,
+    "obstacleHits": 1,
+    "heldAtDestination": true,
+    "authorizedGate": "west-in",
+    "scope": "Actual generated gate colliders and Rapier sweeps; intentionally inserted rendered matching obstruction in independent scenario."
+  },
+  "fixtureNegative": {
+    "tooFar": true,
+    "moving": true,
+    "unseated": true,
+    "blocked": true,
+    "duplicate": true,
+    "alreadyAligned": true,
+    "occupied": true,
+    "tractionLocked": true,
+    "actualObstacleQueries": 1
+  },
+  "filesSHA256": {
+    "checks/real-auto-reentry.json": "97fbc198dae1490aa564ffd83dc7dc414a7604de844db5cdbfdc6586d84584da",
+    "checks/real-manual-reentry.json": "18f10829c2d9e604b93174748e4e1d286a15842cbc5fe71ed74aee45d4d56d5b",
+    "checks/rotary-controller-fixture.json": "128d66d55aa25c42f10d65d0c1105a1b51b40e15b17f9fd870929d4644988669",
+    "checks/real-gate-crate-rapier.json": "90416358615516f4909011853a80cfb0082e2122716317a5eec4be1b3556a783"
+  },
+  "photosSHA256": {
+    "shots/qa10-auto-real-destination.png": "ae4c2611792963fe6d116f68109772ee01a5d63223783adcfc8122fc5764b2cd",
+    "shots/qa10-approach-call-offered.png": "e353a3bcb1c433ff21d26bc037c061f65699974f3de937821290650907fffa94",
+    "shots/qa10-call-safe-locked.png": "5839199da4d7c2669f8693bfbff633c44faec92195a3d845e82343d3092d7ad8"
+  },
+  "androidNativeInstallAndGpu": "NOT RUN",
+  "knownScope": [
+    "Seat-based local call on the already playable preview route. The same state machine selects the current port; the exact re-entry repeated the affected west port.",
+    "Phone field evidence was read but not copied into this artifact. No claim of native Android compatibility, mobile performance, or official B25 integration."
+  ]
+}
