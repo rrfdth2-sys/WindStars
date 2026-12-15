@@ -1,0 +1,118 @@
+{
+  "schema": "windstars.m02.through-service.L1.v1",
+  "scope": "actual final surveyed port bytes; synthetic clearance and no game host, Android NOT RUN",
+  "rails": 91.3809343795015,
+  "stops": [
+    {
+      "id": "m02.east-meadow",
+      "title": "东草甸站",
+      "runId": "m02.east-meadow.creekwind-sw",
+      "sM": 3.6,
+      "localM": 3.6
+    },
+    {
+      "id": "m02.creekwind-sw",
+      "title": "溪风村西南站",
+      "runId": "m02.east-meadow.creekwind-sw",
+      "sM": 68.73603589196898,
+      "localM": 68.73603589196898
+    },
+    {
+      "id": "m02.village-south",
+      "title": "南田站",
+      "runId": "m02.creekwind-sw.village-south",
+      "sM": 87.7809343795015,
+      "localM": 15.444898487532521
+    }
+  ],
+  "join": {
+    "sM": 72.33603589196898,
+    "gapM": 0,
+    "dot": 1
+  },
+  "operations": [
+    [
+      "old stop now a selectable intermediate",
+      {
+        "id": "m02.creekwind-sw",
+        "s": 68.73603589196898,
+        "v": 0,
+        "passes": 1,
+        "maxNearMid": 1.3862019651259438,
+        "turns": 0,
+        "ticks": 1490
+      }
+    ],
+    [
+      "actual new stop selected",
+      {
+        "id": "m02.village-south",
+        "s": 87.7809343795015,
+        "v": 0,
+        "passes": 0,
+        "maxNearMid": 1.4776532998242804,
+        "turns": 0,
+        "ticks": 586
+      }
+    ],
+    [
+      "same intermediate from reverse",
+      {
+        "id": "m02.creekwind-sw",
+        "s": 68.75993681850628,
+        "v": 0,
+        "passes": 0,
+        "maxNearMid": 1.25,
+        "turns": 0,
+        "ticks": 1037
+      }
+    ],
+    [
+      "skip unselected old intermediate",
+      {
+        "id": "m02.village-south",
+        "s": 87.7809343795015,
+        "v": 0,
+        "passes": 1,
+        "maxNearMid": 3.1,
+        "turns": 0,
+        "ticks": 1857
+      }
+    ],
+    [
+      "manual selected stop needs held drive",
+      {
+        "id": "m02.creekwind-sw",
+        "s": 68.73603589196898,
+        "v": 0,
+        "passes": 1,
+        "maxNearMid": 1.3862019651259438,
+        "turns": 0,
+        "ticks": 1489
+      }
+    ],
+    [
+      "moving retarget brakes to rest before reverse",
+      {
+        "id": "m02.east-meadow",
+        "s": 3.6239622097026816,
+        "v": 0,
+        "passes": 0,
+        "maxNearMid": 0,
+        "turns": 0,
+        "ticks": 486
+      }
+    ],
+    [
+      "simulated unavailable seam never crossed",
+      70.52443013131557
+    ]
+  ],
+  "rejected": [
+    "no gate",
+    "unmounted neighbor",
+    "stale first pin",
+    "real geometric port gap even with fresh pin"
+  ],
+  "result": "PASS gated service L1 only; actual Rapier and touch NOT RUN here"
+}

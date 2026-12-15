@@ -8,8 +8,9 @@ import {createHoldDriver,holdIntent} from "./rail-hold";
 import {compileFixedRailLane,type RailLine,type RailVec} from "./rail-line";
 import {railFrame,wheelCenterM,bogieOffsets} from "./rail-volume";
 import {mountRailTrack,type RailPart} from "./rail-fixed-track";
-import {emptyRailRegions,railRegistry,type RailRegionSpec} from "./rail-region";
-import type {RailAtlasLive} from "./rail-atlas";
+import {emptyRailRegions,railRegistry,railBoundarySuccessors,type RailRegionSpec,type RegionalRailIndex} from "./rail-region";
+import type {RailAtlas,RailAtlasLive} from "./rail-atlas";
+import {createM02NamedStopControl,type M02ThroughService,type StopMode} from "./m02-through-service";
 import {withinWorld} from "./active";
 
 const V=T.Vector3,Q=T.Quaternion,up=new V(0,1,0),down=new V(0,-1,0),upright=new Q();
@@ -23,7 +24,12 @@ export type WorldRailInfrastructure={
   floors:ReadonlyMap<string,ReadonlySet<R.Collider>>;
   supports?:ReadonlySet<R.Collider>;templateRailSeams?:readonly number[];
 };
+export type M02MapGate={
+  indexFingerprint:string;indexGeneration:number;regionReady:(id:string)=>boolean;
+  permitsBoundary:(link:RegionalRailIndex["links"][number],direction:1|-1)=>boolean;
+};
 type Props={scene:T.Scene;phys:Physics;game:Adventure;hero:Character;spec:RailRegionSpec;
+  through?:{service:M02ThroughService;atlas:RailAtlas;selected:(fromM:number,toM:number,gate:M02MapGate)=>NonNullable<RailAtlasLive["selected"]>};
   infrastructure:WorldRailInfrastructure;save:()=>void;uiAvailable:()=>boolean;toast:(text:string)=>void;
   canvas:HTMLCanvasElement;clearFootInput:()=>void;seatedPhysics:(p:T.Vector3,t:number)=>void;releasePhysics:(p:T.Vector3)=>void};
 type PartCal=ReturnType<typeof railFrame>;
@@ -33,24 +39,30 @@ type PartCal=ReturnType<typeof railFrame>;
  * arc length comes from the same QA10 directed-integration/cart controls. */
 export async function mountWorldRail(o:Props){
   const {scene,phys,game,hero,canvas,spec,infrastructure:i}=o,world=phys.world;
+  const through=o.through;
   const registry=railRegistry(await emptyRailRegions("world"));
-  const idx=await registry.register(spec,registry.read().fingerprint);
+  const idx=through?.service.index??await registry.register(spec,registry.read().fingerprint);
   const region=idx.regions.find(r=>r.id===spec.id),run=spec.runs[0],compiled=region?.runs[0];
-  if(!region||!compiled||spec.runs.length!==1||i.platforms.length!==2||spec.stops.length!==2||
+  const berths=through?.service.berths??spec.stops;
+  if(!region||!compiled||spec.runs.length!==1||i.platforms.length<2||i.platforms.length>12||
+    i.platforms.length!==berths.length||new Set(i.platforms.map(p=>p.id)).size!==i.platforms.length||
     spec.devices.length||!i.platforms.every(p=>i.floors.get(p.id)?.size))
-    throw Error("M02 actual route, two supported stops and matching world index required");
+    throw Error("M02 actual route, supported stops and matching world index required");
   const liveRegion=region;
-  for(let s=0;s<=compiled.lengthM;s+=.25){
-    const a=compiled.at(s);if(!withinWorld(a.position[0],a.position[2]))throw Error("M02 rail leaves the registered world");
-  }
-  const platforms=[...i.platforms].sort((a,b)=>a.sM-b.sM);
-  const [west,east]=platforms;
-  if(west.sM<railCartPreset.occupiedHalfM||east.sM>compiled.lengthM-railCartPreset.occupiedHalfM||
-     east.sM-west.sM<8||platforms.some(p=>!spec.stops.some(m=>m.runId===run.id&&m.id===p.id&&m.sM===p.sM)))
+  const platforms=[...i.platforms].sort((a,b)=>a.sM-b.sM),west=platforms[0],east=platforms.at(-1)!;
+  const length=through?.service.line.routes.main.lengthM??compiled.lengthM;
+  if(west.sM<railCartPreset.occupiedHalfM||east.sM>length-railCartPreset.occupiedHalfM||
+     east.sM-west.sM<8||platforms.some(p=>!berths.some(m=>m.id===p.id&&Math.abs(m.sM-p.sM)<=1e-7))||
+     through&&(through.service.order[0]?.regionId!==spec.id||!i.supports?.size||!through.service.seams.length||
+       Math.abs(through.service.line.routes.main.berthM-east.sM)>1e-7))
     throw Error("M02 livery cannot safely berth at the surveyed stations");
-  const lane=compileFixedRailLane("main",run.edges,run.maxGrade,run.minRadiusM,compiled.lengthM-east.sM,run.maxBankDeg??9.8);
-  const line:RailLine={schema:"windstars.rail.gameplay.v1",id:run.id,gaugeM:run.gaugeM,maxGrade:run.maxGrade,
+  const lane=through?.service.line.routes.main??
+    compileFixedRailLane("main",run.edges,run.maxGrade,run.minRadiusM,compiled.lengthM-east.sM,run.maxBankDeg??9.8);
+  const line:RailLine=through?.service.line??{schema:"windstars.rail.gameplay.v1",id:run.id,gaugeM:run.gaugeM,maxGrade:run.maxGrade,
     routes:{main:lane,siding:lane},switchM:lane.lengthM,homeM:west.sM};
+  for(let s=0;s<=lane.lengthM;s+=.25){
+    const a=lane.at(s);if(!withinWorld(a.position[0],a.position[2]))throw Error("M02 rail leaves the registered world");
+  }
   // Bounded before any rails are visible: an incorrect station index cannot
   // silently register an unlandable passenger stop or adjust a ground datum.
   for(const p of platforms){
@@ -149,12 +161,34 @@ export async function mountWorldRail(o:Props){
     }
     return true;
   };
+  const ready=new Set(through?.service.order.map(o=>o.regionId)??[]);
+  const physicalSeams=new Map<RegionalRailIndex["links"][number],boolean>();
+  world.updateSceneQueries();
+  for(const s of through?.service.seams??[])physicalSeams.set(s.link,seamSupport(s.railM));
+  const mapGate=():M02MapGate=>({
+    indexFingerprint:idx.fingerprint,indexGeneration:idx.generation,
+    regionReady:id=>ready.has(id)&&floorOwners.size>0,
+    // The painter only reads the most recent real support witness. It never
+    // tests physics or authorizes a new region during a map redraw.
+    permitsBoundary:(link,direction)=>(direction===1||direction===-1)&&physicalSeams.get(link)===true
+  });
   function query(a:number,b:number){
     const length=Math.abs(b-a),count=Math.max(1,Math.ceil(length/.26));
     // Stream the actual area using the same neighboring chunk policy even
     // before a seated player reaches the new district.
     const at=railFrame(lane.at(a));
     phys.stream(at.p);
+    for(const s of through?.service.seams??[]){
+      const margin=railCartPreset.occupiedHalfM+.12;
+      if(s.railM>=Math.min(a,b)-margin&&s.railM<=Math.max(a,b)+margin){
+        const signed:1|-1=b>=a?1:-1;
+        physicalSeams.set(s.link,seamSupport(s.railM));
+        const gate=mapGate(), allowed=railBoundarySuccessors(idx,s.link.from.regionId,s.link.from.runId,{
+          ...gate,permitsBoundary:link=>link===s.link&&gate.permitsBoundary(link,signed)
+        }).includes(s.link);
+        if(!allowed)return {freeM:T.MathUtils.clamp(Math.abs(s.railM-a)-margin,0,length),blockerId:"m02.track.unsupported-seam"};
+      }
+    }
     for(const seam of i.templateRailSeams??[]){
       if(seam>=Math.min(a,b)-.08&&seam<=Math.max(a,b)+.08&&!seamSupport(seam))
         return {freeM:T.MathUtils.clamp(Math.abs(seam-a)-.12,0,length),blockerId:"m02.track.unsupported-seam"};
@@ -172,10 +206,12 @@ export async function mountWorldRail(o:Props){
     }
     return {freeM:length,blockerId:null};
   }
+  const stopControl=createM02NamedStopControl(platforms,stationToleranceM);
   const vehicle=createRailCart(line,query,{fixedLane:"main",startM:west.sM,
-    localReverse:{minimum:()=>west.sM,maxMps:reverseCapMps},endContinuous:true});
+    scopedStop:()=>stopControl.bounds().upper,
+    localReverse:{minimum:()=>stopControl.bounds().lower??west.sM,maxMps:reverseCapMps},endContinuous:true});
   const driver=createHoldDriver(vehicle),intent=holdIntent();
-  let phase:Phase="walk",target:WorldRailPlatform|null=null,note="",elapsed=0,serial=0;
+  let phase:Phase="walk",note="",elapsed=0,serial=0,mode:StopMode="AUTO",chooseOpen=false;
   let from=new V(),to=new V(),anchor:WorldRailPlatform|null=null,renderWeight=0;
   let maxObservedStepM=0,motionSteps=0;
   const mounted=()=>phase==="ride";
@@ -184,9 +220,24 @@ export async function mountWorldRail(o:Props){
   controls.innerHTML='<output aria-live="off"></output><div><button data-m02="board" type="button">上车</button><button data-m02="forward" type="button">前进</button><button data-m02="back" type="button">后退</button><button data-m02="auto" type="button">自动前往</button><button data-m02="exit" type="button">下车</button></div>';
   document.body.append(controls);
   const output=controls.querySelector("output")!,key=(s:string)=>controls.querySelector<HTMLButtonElement>(`[data-m02="${s}"]`)!;
+  const chooser=document.createElement("div");chooser.dataset.m02Picker="true";chooser.hidden=true;controls.prepend(chooser);
+  const button=(text:string,handler:()=>void)=>{
+    const b=document.createElement("button");b.type="button";b.textContent=text;b.onclick=handler;chooser.append(b);return b;
+  };
+  const autoMode=button("自动驾驶",()=>mode="AUTO"),manualMode=button("手动停靠",()=>mode="MANUAL");
+  const destinations=platforms.map(p=>{
+    const b=button(p.title,()=>{
+      if(!mounted()||!o.uiAvailable())return;
+      const result=stopControl.choose(p.id,mode,vehicle.view());
+      if(result==="REJECTED")return;
+      note=result==="HERE"?"已在"+p.title:mode==="MANUAL"?"手动停靠已设定 · "+p.title:"";
+      chooseOpen=false;intent.clear();driver.park();
+    });b.dataset.m02Destination=p.id;return b;
+  });
+  autoMode.dataset.m02Mode="AUTO";manualMode.dataset.m02Mode="MANUAL";
   for(const [id,sign] of [["forward",1],["back",-1]] as const){
     const b=key(id);b.onpointerdown=e=>{if(!mounted()||e.button!==0||!o.uiAvailable())return;
-      e.preventDefault();b.setPointerCapture(e.pointerId);target=null;note="";intent.press("p:"+e.pointerId,sign);};
+      e.preventDefault();b.setPointerCapture(e.pointerId);stopControl.hand(sign);chooseOpen=false;note="";intent.press("p:"+e.pointerId,sign);};
     const release=(e:PointerEvent)=>intent.release("p:"+e.pointerId);
     b.onpointerup=b.onpointercancel=b.onlostpointercapture=release;
   }
@@ -237,7 +288,7 @@ export async function mountWorldRail(o:Props){
     const k=available();if(!k)return false;
     const s=seat();
     if(!transferClear(game.p,s,k.p)){o.toast("站台与矿车之间有障碍");return false;}
-    o.clearFootInput();o.save();phase="board";serial++;elapsed=0;anchor=k.p;target=null;
+    o.clearFootInput();o.save();phase="board";serial++;elapsed=0;anchor=k.p;stopControl.cancel();chooseOpen=false;
     from=game.p.clone();to=s;
     intent.clear();driver.park();phys.capsule.setEnabled(false);
     game.queue.length=0;game.hold=-1;game.action="idle";game.anim="idle";game.strike=0;game.v.setScalar(0);
@@ -247,20 +298,25 @@ export async function mountWorldRail(o:Props){
   key("exit").onclick=()=>{
     if(!mounted()||!o.uiAvailable())return;
     const p=stationAt();
-    if(!p){note="请先在任一站台停稳再下车";target=null;intent.clear();driver.park();return;}
+    if(!p){note="请先在任一站台停稳再下车";stopControl.cancel();chooseOpen=false;intent.clear();driver.park();return;}
     const foot=stationFoot(p),s=seat();
     if(!foot||!transferClear(s,foot,p)){note="站台落点暂不安全";return;}
     phase="exit";serial++;elapsed=0;anchor=p;from=s;to=foot;
-    target=null;intent.clear();driver.park();
+    stopControl.cancel();chooseOpen=false;intent.clear();driver.park();
   };
   key("auto").onclick=()=>{
     if(!mounted()||!o.uiAvailable())return;
-    if(target){target=null;intent.clear();driver.park();note="已切回手动";return;}
-    const v=vehicle.view();
-    target=v.s>(west.sM+east.sM)/2?west:east;
+    const active=stopControl.view();
+    if(active){stopControl.cancel();chooseOpen=false;intent.clear();driver.park();note="已取消停靠";return;}
+    if(platforms.length>2){chooseOpen=!chooseOpen;return;}
+    const v=vehicle.view(),target=v.s>(west.sM+east.sM)/2?west:east;
+    stopControl.choose(target.id,"AUTO",v);
     note="";intent.clear();driver.park();
   };
-  function clear(){intent.clear();driver.park();if(target){target=null;note="已停用自动";}}
+  function clear(){
+    intent.clear();driver.park();chooseOpen=false;
+    if(stopControl.view()){stopControl.cancel();note="已停用到站指令";}
+  }
   window.addEventListener("blur",clear);
   document.addEventListener("visibilitychange",()=>{if(document.hidden)clear();});
   function keyEvent(e:KeyboardEvent,down:boolean){
@@ -268,7 +324,7 @@ export async function mountWorldRail(o:Props){
     // Only the selected riding locomotion commands are owned here.
     const sign=e.code==="ArrowUp"||e.code==="KeyW"?1:e.code==="ArrowDown"||e.code==="KeyS"?-1:0;
     if(sign&&mounted()){
-      if(down&&!e.repeat){target=null;intent.press("k:"+e.code,sign);note="";}
+      if(down&&!e.repeat){stopControl.hand(sign);chooseOpen=false;intent.press("k:"+e.code,sign);note="";}
       else if(!down)intent.release("k:"+e.code);
       return true;
     }
@@ -281,13 +337,15 @@ export async function mountWorldRail(o:Props){
     game.fly=game.glide=game.swim=game.climb=game.air=false;
     game.time+=dt;
     if(phase==="ride"){
-      const sign=target?(target===east?1:-1):intent.sign();
-      const before=vehicle.view().s;
+      const moving=vehicle.view();
+      const sign=stopControl.desired(moving,intent.sign());
+      const before=moving.s;
       driver.apply(sign,dt);vehicle.step(dt);
       const v=vehicle.view();
       const d=Math.abs(v.s-before);
       if(d){motionSteps++;maxObservedStepM=Math.max(maxObservedStepM,d);}
-      if(target&&Math.abs(v.s-target.sM)<=stationToleranceM&&v.v===0){note=target.title+" · 已到站";target=null;driver.park();}
+      const arrival=stopControl.atRest(v);
+      if(arrival){note=arrival.title+" · 已到站";intent.clear();driver.park();}
       game.p.copy(seat());
     }else{
       elapsed=Math.min(transferS,elapsed+dt);
@@ -354,10 +412,16 @@ export async function mountWorldRail(o:Props){
     document.body.classList.toggle("m02-riding",busy()&&visible);
     key("board").hidden=!berth;
     for(const id of ["forward","back","auto","exit"])key(id).hidden=!mounted();
-    key("auto").textContent=target?"退出自动":`自动到${v.s>(west.sM+east.sM)/2?west.title:east.title}`;
+    const request=stopControl.view(),target=request?.station;
+    chooser.hidden=!mounted()||!chooseOpen;
+    autoMode.setAttribute("aria-pressed",String(mode==="AUTO"));manualMode.setAttribute("aria-pressed",String(mode==="MANUAL"));
+    for(const [j,p] of platforms.entries())destinations[j].disabled=v.v===0&&Math.abs(v.s-p.sM)<=stationToleranceM;
+    key("auto").textContent=request?(request.mode==="AUTO"?"退出自动":"取消手动停靠"):
+      platforms.length>2?"选择站点":"自动到"+(v.s>(west.sM+east.sM)/2?west.title:east.title);
     output.textContent=busy()?(phase==="ride"?Math.abs(v.v).toFixed(2)+" m/s · "+(v.blockedBy
       ?v.blockedBy==="m02.track.unsupported-seam"?"接缝承托异常 · 已制动":"路线上有实体障碍 · 已制动"
-      :note||(target?"自动前往 "+target.title:v.direction<0?"后退":"前进")):phase==="board"?"正在上车":"正在下车"):
+      :request?.phase==="settle"?"正在制动 · 停稳后前往 "+request.station.title:
+        note||(target?(request?.mode==="MANUAL"?"手动停靠 ":"自动前往 ")+target.title:v.direction<0?"后退":"前进")):phase==="board"?"正在上车":"正在下车"):
       berth?berth.p.title+" · 矿车已停稳":"";
     const sample=vehicle.at(1),d=canvas.dataset;
     d.m02RidePhase=phase;d.m02Cart=sample.position.map(x=>x.toFixed(5)).join(",");
@@ -366,18 +430,21 @@ export async function mountWorldRail(o:Props){
     d.m02Player=game.p.toArray().map(x=>x.toFixed(5)).join(",");
     d.m02Feet=String(phys.grounded);d.m02AvatarCollider=String(phys.capsule.isEnabled());
     d.m02CanBoard=String(!!berth);d.m02Queries=String(shapeQueries);d.m02RideRevision=String(serial);
-    if(i.templateRailSeams)d.m02SeamWitness=[seamMeasurements,maxSeamErrorM.toFixed(7)].join(",");
+    if(i.templateRailSeams||through)d.m02SeamWitness=[seamMeasurements,maxSeamErrorM.toFixed(7)].join(",");
+    if(request)d.m02StopMode=request.mode;else delete d.m02StopMode;
     if(v.blockedBy)d.m02Blocker=v.blockedBy;else delete d.m02Blocker;
     if(target)d.m02Target=target.id;else delete d.m02Target;
   }
   function map():{index:typeof idx;atlas:typeof liveRegion.atlas;dynamic:RailAtlasLive}{
-    const v=vehicle.view(),a=vehicle.at(1);
-    return {index:idx,atlas:liveRegion.atlas,dynamic:{id:liveRegion.id,revision:liveRegion.atlas.revision,scope:"world",
-      vehicles:[{id:spec.id+".cart",layer:run.layer,position:a.position,forwardXZ:[a.tangent[0],a.tangent[2]]}],
-      selected:target&&Math.abs(target.sM-v.s)>.001?[{runId:run.id,fromM:v.s,toM:target.sM}]:[]}};
+    const v=vehicle.view(),a=vehicle.at(1),state=stopControl.view();
+    const target=state?.phase==="armed"?state.station:null, atlas=through?.atlas??liveRegion.atlas;
+    const selected=target&&Math.abs(target.sM-v.s)>.001
+      ?through?through.selected(v.s,target.sM,mapGate()):[{runId:run.id,fromM:v.s,toM:target.sM}]:[];
+    return {index:idx,atlas,dynamic:{id:atlas.id,revision:atlas.revision,scope:"world",
+      vehicles:[{id:spec.id+".cart",layer:run.layer,position:a.position,forwardXZ:[a.tangent[0],a.tangent[2]]}],selected}};
   }
   // The native map pauses simulation. Keep any accepted destination but
   // never carry a manual contact across the pause/open overlay.
-  const pauseManual=()=>{intent.clear();if(!target)driver.park();};
+  const pauseManual=()=>{intent.clear();chooseOpen=false;if(stopControl.view()?.mode!=="AUTO")driver.park();};
   return {board,tick,draw,updateUI,keyEvent,mounted,busy,restoreHero,map,clear,pauseManual};
 }

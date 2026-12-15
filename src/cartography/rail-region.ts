@@ -88,12 +88,14 @@ type CompiledRun = Readonly<{
   lengthM: number;
   at: FixedLane["at"];
 }>;
+type AnchoredStop = StopSpec & Readonly<{ layer: Layer; position: RailVec }>;
 type CompiledRegion = Readonly<{
   id: string;
   revision: number;
   fingerprint: string;
   atlas: RailAtlas;
   runs: readonly CompiledRun[];
+  stopAnchors: readonly AnchoredStop[];
   ports: readonly CompiledPort[];
   lines: readonly LineSpec[];
   devices: readonly (DeviceSpec & { layer: Layer; position: RailVec })[];
@@ -241,9 +243,15 @@ async function compileRegion(
     check(r && finite(sM, 0, r.lane.lengthM), "铁路锚点不在对应线路：" + runId);
     return { layer: r.spec.layer, position: vector(r.lane.at(sM).position) };
   };
-  const positions = q.stops.map((s) => {
+  const positions = q.stops.map((s): AnchoredStop => {
     text(s.title);
-    return { id: s.id, title: s.title, ...location(s) };
+    return Object.freeze({
+      id: s.id,
+      title: s.title,
+      runId: s.runId,
+      sM: s.sM,
+      ...location(s),
+    });
   });
   const lines = q.lines.map((l) => {
     text(l.title);
@@ -358,6 +366,7 @@ async function compileRegion(
     fingerprint,
     atlas,
     runs: list(runs),
+    stopAnchors: list(positions),
     ports: list(ports),
     lines: list(lines),
     devices: list(devices),

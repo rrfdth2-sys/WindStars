@@ -11,7 +11,11 @@ const [paths,districtFile,reportPath]=process.argv.slice(2);
 assert(paths&&districtFile&&reportPath,"WEB DISTRICTS EVIDENCE_DIR required");
 const web=resolve(paths),out=resolve(reportPath),geo=resolve(districtFile),origin="https://appassets.androidplatform.net";
 const hash=b=>createHash("sha256").update(b).digest("hex");
-const stage=process.env.WS_M02_TEMPLATE??"", negative=process.env.WS_M02_TEMPLATE_OBSTRUCTION==="1";
+const stage=process.env.WS_M02_TEMPLATE??"", negative=process.env.WS_M02_TEMPLATE_OBSTRUCTION==="1", through=process.env.WS_M02_THROUGH==="1";
+assert(!through||!stage&&!negative);
+const throughRoute=through?JSON.parse(read("studio/examples/m02/village-south-extension.route.json")):null;
+const throughEarth=through?JSON.parse(read("studio/examples/m02/village-south-extension.earthwork.json")):null;
+const candidateSlot=through?"windstars.m02-through.windstars.save.2":"windstars.save.2";
 assert(["","hillside","shore-span"].includes(stage)&&(!negative||stage));
 const template=stage?JSON.parse(read("studio/examples/m02/"+stage+".ride.json")):undefined;
 const earth=template??JSON.parse(read("studio/examples/m02/creekwind-south.earthwork.json"));
@@ -24,6 +28,12 @@ const report={schema:"windstars.m02.world-touch.v1",result:"HOLD",android:"NOT R
   source:{terrain:hash(read(geo)),route:hash(read("studio/examples/m02/creekwind-south.route.json")),
     earthwork:hash(read("studio/examples/m02/creekwind-south.earthwork.json")),web:hash(JSON.stringify(files)),files:files.length,
     bytes:files.reduce((n,f)=>n+f.bytes,0)},events:[],snapshots:{},faults:[]};
+if(through){
+ report.source.route=hash(read("studio/examples/m02/village-south-extension.route.json"));
+ report.source.earthwork=hash(read("studio/examples/m02/village-south-extension.earthwork.json"));
+ report.source.firstLineRoute=hash(read("studio/examples/m02/creekwind-south.route.json"));
+ report.source.firstLineWorks=hash(read("studio/examples/m02/creekwind-south.earthwork.json"));
+}
 if(template){report.source.route=hash(read("studio/examples/m02/"+stage+".ride.json"));
   report.source.earthwork=hash(read("studio/examples/m02/terrain-reuse-results.json"));
   report.source.exactBuilderCase=stage;
@@ -42,12 +52,14 @@ let fixture;
 try{
  const {ground}=await vite.ssrLoadModule("/src/land.ts");
  const {migrate}=await vite.ssrLoadModule("/src/core/save.ts");
- const west=template?template.accessWitness[0].start:earth.dryGroundLinks[0].endXYZ;
+ const first=route.construction.stops[0].platform;
+ const west=through?first.center.map((v,i)=>i===1?v+.015:v+1.88*first.tangent[i]):
+   template?template.accessWitness[0].start:earth.dryGroundLinks[0].endXYZ;
  fixture=migrate({open:[0,1],found:[5,20]});
  fixture.clock.hour=10.35;fixture.clock.flow=false;
  Object.assign(fixture.prefs,{quality:0,adaptive:false,volume:0,blur:false,shake:false});
  fixture.position={region:baseRegion,layer:"L0",xyz:stage?[...west]:[west[0],west[1]-ground(0,115),west[2]-115],yaw:0};
- report.stage=stage||"open-world-first-line";report.negative=negative;
+ report.stage=through?"open-world-village-south-through":stage||"open-world-first-line";report.negative=negative;
  if(template)report.template={portLinks:template.map.links.length,access:template.accessWitness.map(a=>[a.stopId,a.kind]),protected:template.protectedOld};
 }catch(e){report.error=String(e.stack??e);flush();throw e;}
 finally{delete globalThis.location;delete globalThis.sessionStorage;await vite.close();}
@@ -129,13 +141,103 @@ async function boot(){
  const observed=await page.evaluate(()=>[document.body.dataset.ready,document.querySelector("#loading")?.textContent]);
  assert.equal(observed[0],"1",String(observed[1]));
 }
+async function throughJourney(){
+  const p=throughRoute.construction.stop, far=p.id, middle=vEast.id;
+  const first=await state();assert.equal(first.phase,"walk");assert(first.ground&&first.collider&&!first.board);
+  log("restored an ordinary v2 save outside boarding radius on original dock",first);
+  await walk(pos(vWest.platform.center),.32);
+  await waitState(q=>q.board,8000,"real first platform boarding");
+  await by("board").tap();
+  await waitState(q=>q.phase==="ride",12000,"seat attached at old stop");
+  const choose=async(id,mode="AUTO")=>{
+    await by("auto").tap();
+    await page.locator('[data-m02-mode="'+mode+'"]').tap();
+    await page.locator('[data-m02-destination="'+id+'"]').tap();
+  };
+  await choose(far);
+  const noStop=[];
+  await waitState(q=>q.target===far&&q.s>70,145000,"ordinary auto skips unselected middle",noStop);
+  const pass=noStop.find(q=>Math.abs(q.s-vEast.sM)<2.4&&q.v>1);
+  assert(pass&&!noStop.some(q=>q.station===middle));
+  log("unselected original southwest station passed",pass);
+  const link=72.33603589196898;
+  const join=await waitState(q=>q.x>305.18&&q.s>link+.2,46000,"real two-region port crossed");
+  assert(join.seam[0]>=6&&join.seam[1]<.023&&join.blocker===null);
+  log("capable hull crossed joined rail, positive Rapier seam support",join);
+  await capture("01-real-port-through");
+  const arrived=await waitState(isAt(far),80000,"new station berth");
+  assert(Math.abs(arrived.s-(link+p.sM))<=.04);
+  assert(arrived.actualFixedMotion[1]<=.052);
+  log("south village true final berth",arrived);
+  await capture("02-south-village-station");
+  await page.locator("#map").tap();await page.locator("#chartIndex").tap();
+  const c=page.locator("canvas[data-m02-rail]");
+  await c.waitFor({state:"visible",timeout:14000});
+  const counts=await c.getAttribute("data-m02-rail");
+  const [stops,spans,cars]=counts.split("/").map(Number);
+  assert(stops===3&&cars===1&&spans===route.map.runs[0].edges.length+throughRoute.map.runs[0].edges.length);
+  log("all actual original and additive registered spans in native atlas",{counts});
+  await capture("03-three-station-atlas");await page.locator("#close").tap();
+  await by("exit").tap();
+  const foot=await waitState(q=>q.phase==="walk"&&q.ground&&q.collider,14000,"new actual deck footing regained");
+  assert(dist(pos(foot.p),pos(p.platform.center))<=.20);
+  const rawApproach=throughEarth.approaches[0],ramp=throughEarth.strips.find(x=>x.kind==="approach");
+  const rows=ramp.rows,step=Math.ceil((rows.length-1)/8);
+  const dry=throughEarth.groundLink.endXYZ??throughEarth.groundLink.roadAnchor??throughEarth.groundLink.point??throughRoute.construction.landingToRoad.point;
+  const out=[pos(rawApproach.platformNose)];
+  for(let i=step;i<rows.length-1;i+=step)out.push(center(rows[i]));
+  out.push(pos(rawApproach.landAt));
+  for(const g of [...out,pos(dry)])log("walked real new apron toward existing village road", await walk(g,.41));
+  await capture("04-real-road-connection");
+  for(const g of [...out].reverse().concat([pos(p.platform.center)]))log("walked back from ground to new stop",await walk(g,.41));
+  await waitState(q=>q.board,9500,"second real footing and return boarding");
+  await by("board").tap();
+  await waitState(q=>q.phase==="ride",14000,"return seat physically attached");
+  await choose(middle,"MANUAL");
+  const stopped=await state();
+  await hold(800);
+  const notAuto=await state();
+  assert(Math.abs(notAuto.s-stopped.s)<.001&&notAuto.v===0&&notAuto.target===middle);
+  log("manual stop reserves destination without propulsion",notAuto);
+  const btn=await by("back").boundingBox();assert(btn);
+  const reverse=[];
+  await event("touchStart",btn.x+btn.width/2,btn.y+btn.height/2);
+  try{
+    await waitState(q=>q.x<304.80&&q.s<link-.2&&q.v<-.25,95000,"manual reverse crosses the physically admitted port",reverse);
+    const middlePark=await waitState(isAt(middle),105000,"manual selected intermediate settles at old west-south berth",reverse);
+    assert(Math.abs(middlePark.s-vEast.sM)<.04&&middlePark.seam[0]>join.seam[0]);
+    assert(reverse.every(q=>q.v>=-1.251));
+    log("reverse manual target stopped at same original southwest station",middlePark);
+  }finally{await event("touchEnd");}
+  await by("exit").tap();
+  const after=await waitState(q=>q.phase==="walk"&&q.ground&&q.collider,13000,"original middle station regained usual character");
+  await capture("05-original-middle-station-return");
+  const saved=await page.evaluate(({candidateSlot,saveKey})=>({after:JSON.parse(sessionStorage.getItem(candidateSlot)),
+    official:localStorage.getItem(saveKey),baseline:sessionStorage.getItem(saveKey),hook:typeof window.debug}),{candidateSlot,saveKey});
+  assert.equal(saved.official,JSON.stringify({...fixture,visits:["windstars.test.unmodified"]}));
+  assert.equal(saved.baseline,JSON.stringify({...fixture,visits:["windstars.test.frozen-preview"]}));
+  assert.equal(saved.after.position.region,"windstars.base.network.creekwind");assert.equal(saved.after.position.layer,"L0");
+  assert.equal(saved.hook,"undefined");
+  await boot();
+  const reloaded=await waitState(q=>q.phase==="walk"&&q.ground&&q.collider,15000,"isolated middle stop coordinates recovered without a moving carriage");
+  assert(Math.hypot(...reloaded.p.map((v,i)=>v-after.p[i]))<.05);
+  assert(Math.abs(reloaded.s-vWest.sM)<.002);
+  log("rollback-safe older fixture and exact safeguarded world-save reload",reloaded);
+  assert.deepEqual(report.faults,[]);
+  report.result="PASS additive real three-station production touch";
+  report.saveIsolation="PASS dedicated v2 namespace; original trial session and ordinary store byte-identical; never saved moving cart or persisted request";
+  report.forwardSamples=noStop.length;report.reverseSamples=reverse.length;report.walkTouchSamples=walkHistory.length;flush();
+}
 try{
- await page.addInitScript(({saveKey,fixture})=>{
+ await page.addInitScript(({saveKey,candidateSlot,through,fixture})=>{
    if(location.origin!=="https://appassets.androidplatform.net")return;
-   if(!sessionStorage.getItem(saveKey))sessionStorage.setItem(saveKey,JSON.stringify(fixture));
+   if(!sessionStorage.getItem(candidateSlot))sessionStorage.setItem(candidateSlot,JSON.stringify(fixture));
+   if(through&&!sessionStorage.getItem(saveKey))sessionStorage.setItem(saveKey,JSON.stringify({...fixture,visits:["windstars.test.frozen-preview"]}));
    if(!localStorage.getItem(saveKey))localStorage.setItem(saveKey,JSON.stringify({...fixture,visits:["windstars.test.unmodified"]}));
- },{saveKey,fixture});
+ },{saveKey,candidateSlot,through,fixture});
  await boot();
+ if(through)await throughJourney();
+ else {
  const initial=await state();
  log("ordinary old-region save boot",initial);
  assert.equal(initial.phase,"walk");assert(initial.collider);assert(!initial.board);
@@ -245,6 +347,7 @@ try{
  report.walkTouchSamples=walkHistory.length;report.forwardSamples=observations.length;report.reverseSamples=reverse.length;
  report.saveIsolation="PASS canonical v2 session with same old-world region, official data bytes untouched; no carriage pose persisted";
  assert.deepEqual(report.faults,[]);report.result=template?"PASS actual scoped L2 M02 engineering sample drive":"PASS actual scoped isolated L2 M02 World touch";flush();
+ }
  }
 }catch(e){report.error=String(e.stack??e);report.walkTail=walkHistory.slice(-8);flush();try{await capture("HOLD");}catch{}throw e;}
 finally{await browser.close();}

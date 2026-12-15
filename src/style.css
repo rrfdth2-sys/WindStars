@@ -802,3 +802,8 @@ body.m02-riding #touch,body.m02-riding #skills,body.m02-riding #context {display
 #m02-rail-controls output {background:#1b3549e8;color:#fff5d8;border:1px solid #aba48e;border-radius:9px;padding:4px 9px;font-size:13px}
 #m02-rail-controls>div {display:flex;justify-content:center;gap:6px;flex-wrap:wrap}
 #m02-rail-controls button {background:#1b3549;color:#fff0cb;width:auto;height:auto;min-width:47px;min-height:44px;white-space:nowrap;line-height:1.12;border:1px solid #bfc7af;border-radius:10px;padding:5px 12px;pointer-events:auto;touch-action:none}
+
+#m02-rail-controls [data-m02-picker][hidden] {display:none}
+#m02-rail-controls [data-m02-picker]:not([hidden]) {padding:5px;border-radius:9px;background:#112435e8}
+#m02-rail-controls [aria-pressed="true"] {background:#456055}
+#m02-rail-controls button:disabled {opacity:.52}

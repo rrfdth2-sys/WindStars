@@ -34,12 +34,18 @@ try{
  await build({configFile:resolve("vite.m02-world.config.ts"),mode:"production",build:{outDir,emptyOutDir:false}});
  const result=inventory(outDir);
  assert.deepEqual(result.filter(retained),pinned.filter(retained),"an authored asset was changed by rail build");
- const mode=process.env.WS_M02_TEMPLATE??"";
- const route=mode?mode+".ride.json":"creekwind-south.route.json";
- const works=mode?"terrain-reuse-results.json":"creekwind-south.earthwork.json";
+ const mode=process.env.WS_M02_TEMPLATE??"",through=process.env.WS_M02_THROUGH==="1";
+ const route=through?"village-south-extension.route.json":mode?mode+".ride.json":"creekwind-south.route.json";
+ const works=through?"village-south-extension.earthwork.json":mode?"terrain-reuse-results.json":"creekwind-south.earthwork.json";
+ if(through){
+  assert.equal(sha(read("studio/examples/m02/"+route)),"38688031419c1266e03eb84ab7a70798e562a23efe082bebdae180f27cfdde1e");
+  assert.equal(sha(read("studio/examples/m02/"+works)),"71a327b36555d3aeaa1c454c524d175e66b63a0b9398a961216e738c8d71f1b2");
+ }
  const receipt={scope:"ISOLATED WEB ONLY",source:{world:expectedField,earlierWeb:expectedWeb,
    route:sha(read("studio/examples/m02/"+route)),surveyedWorks:sha(read("studio/examples/m02/"+works)),
-   ...(mode?{template:mode,obstruction:process.env.WS_M02_TEMPLATE_OBSTRUCTION==="1"}:{})},
+   ...(mode?{template:mode,obstruction:process.env.WS_M02_TEMPLATE_OBSTRUCTION==="1"}:through?{
+    isolatedThrough:true,originalRoute:sha(read("studio/examples/m02/creekwind-south.route.json")),
+    originalWorks:sha(read("studio/examples/m02/creekwind-south.earthwork.json"))}:{})},
    result:{files:result.length,bytes:result.reduce((s,f)=>s+f.bytes,0),sha256:sha(enc(result))},android:"NOT RUN",signing:"NOT RUN"};
  write(outDir+".receipt.json",JSON.stringify(receipt,null,2)+"\n",{mode:0o600});console.log(receipt);
 }finally{rmSync(pub,{force:true,recursive:true});}

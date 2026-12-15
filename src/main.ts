@@ -58,6 +58,7 @@ import { falls } from "./water/falls";
 import { atmosphere, day } from "./sky";
 import { monuments, mesh, group, V, glow, gold, blur } from "./art";
 import { LAYERS, type Layer } from "./core/protocol";
+import {localRailCandidateStorage} from "./core/m02-save-scope";
 import type { mountWorldRail } from "./cartography/m02-world-ride";
 import { el, radar, atlas, siteLayers, layerNames, closeChart, forgetChartFrame, atlasData, centerItem, repaintChart, inspectTravel } from "./map";
 import {bearing,makeDirectory,stopTracking} from "./cartography/atlas-directory";
@@ -66,6 +67,7 @@ import { surface } from "./sound/valley";
 import { start, sound, chime } from "./audio";
 const packs = new UpdateManager();
 const m02Candidate=import.meta.env.VITE_WS_M02_WORLD==="1";
+const m02Through=m02Candidate&&import.meta.env.VITE_WS_M02_THROUGH==="1";
 let recovering = false;
 async function fail(err: unknown) {
   if (recovering) return;
@@ -88,10 +90,10 @@ async function fail(err: unknown) {
   if (msg) msg.textContent = "加载失败 · " + String(err);
 }
 async function boot() {
-  const book = new SaveBook(preview||m02Candidate ? sessionStorage : localStorage),
+  const book = new SaveBook(m02Through?localRailCandidateStorage(sessionStorage):preview||m02Candidate?sessionStorage:localStorage),
     prefs = book.data.prefs;
-  const loadingPacks = packs.start(m02Candidate?"m02-candidate":preview);
-  const railEntry=m02Candidate?(import.meta.env.VITE_WS_M02_TEMPLATE
+  const loadingPacks = packs.start(m02Through?"m02-through-candidate":m02Candidate?"m02-candidate":preview);
+  const railEntry=m02Candidate?(m02Through?await import("./cartography/m02-world-through-entry"):import.meta.env.VITE_WS_M02_TEMPLATE
     ?await import("./cartography/m02-template-entry"):await import("./cartography/m02-world-entry")):undefined;
   railEntry?.mountM02Landscape();
   if (trialSettings && !book.data.position) {

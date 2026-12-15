@@ -18,13 +18,18 @@ export function mountM02Landscape(){
 }
 
 type Host=Omit<Parameters<typeof mountWorldRail>[0],"spec"|"infrastructure">;
-export async function openM02WorldRail(host:Host){
+export function firstWorldRailInput(){
   const m=raw.map;
   const spec={...m,runs:m.runs.map(r=>({...r,direction:"both" as const})),lines:[{id:m.runs[0].id,title:"东草甸—溪风村",runs:[m.runs[0].id]}],devices:[],resources:[]} as unknown as RailRegionSpec;
   const floors=raw.construction.stops.map(s=>({id:s.id,title:s.title,sM:s.sM,side:s.platform.side as 1|-1,
     center:s.platform.center as unknown as RailVec}));
   if(!Array.isArray(construction.strips)||construction.strips.length<3)throw Error("M02 verified earthwork missing");
-  const infrastructure=mountM02Earthwork(host.scene,host.phys,construction.strips as unknown as readonly EarthStrip[],floors);
+  return {spec,floors,strips:construction.strips as unknown as readonly EarthStrip[]};
+}
+
+export async function openM02WorldRail(host:Host){
+  const {spec,strips,floors}=firstWorldRailInput();
+  const infrastructure=mountM02Earthwork(host.scene,host.phys,strips,floors);
   const service=await mountWorldRail({...host,spec,infrastructure});
   bindM02Map(service);
   return service;
