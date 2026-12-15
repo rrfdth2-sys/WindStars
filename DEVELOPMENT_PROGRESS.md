@@ -501,6 +501,10 @@ or an Android benchmark. Old-map B24 geometry and storage untouched.
 ### V01-F04h：B10 门槛与脚下实体接触复验（独立 DEV）
 - 同一湿地两户+G9 主路径仍 15,072 tick。另跑 14,952 tick，192 帧四次门内外切换位移 ≤0.1641 m，正向直走峰值 0.4945 m；四次冷启偏差均不超 0.298 mm。两批都无柜，带柜掉位仍 HOLD。正常编译输出 20/20 文件不变。私有输入 38 件及 14 类反例核验，不改资产准入。见 docs/V01_F_THRESHOLD.md；回退 92c1a83。
 
+### V01-D · 交互升级数据分支，2026-12-15，基于 F05c 4190857
+- 只读数据端。Forge 用 `indexAtlas(districtAtlas(assertReady(compile(project))))`，游戏端用 `atlasCatalog(world,open,siteLayers)`；复用原坐标、S4、地基和传送注册，不修改绘制、地形、导航、存档、安装包或授权。窗口打开/实例装卸后刷新快照，拖动时仅用 `visibleAtlasItems`，选择时 `resolveAtlasTravel` 复查且仍须通过现有可用按钮。未挂载地块不标房，交通点本身不授权传送，剧情终点仍由旧剧情卡片处理。
+- Node 24.24.0、TS 5.9.3；`node tests/v01-d-atlas.mjs`、`node tests/forge-compile.mjs`、`tsc --noEmit` 通过。系统 Chromium 缺少二进制；指定 CHROMIUM 指向 Chromium 158 后 `node tests/saves.mjs` 9 项通过。先按 F05c 备妥私有资源与原 F03 联合 districts.json，再执行 `node tests/v01-d-atlas-host.mjs <联合 districts.json>`。见 [L1](checks/v01-d-atlas/forge.json)、[原游戏 DEV 触控探针](checks/v01-d-atlas/host.json)：5 层共 43 个站点/观景/传送按钮的可用性与 70 条数据逐项比对，释放村庄去掉两处住宅，不写入保存进度。回退可直接撤销本提交。新 UI 联验、实际传送、持久自定义标记、物理 Android、发行 NOT RUN；不作为合入授权。
+
 ### V01-F05a：私有生产构建入口（无签发）
 - B10 路径 + B11 所有权 + G9 干槽继承，闭包 38 件，整体仍 HOLD。生产开关关闭时，F04h 默认输出 20/20，旧地区 Forge 输出 32/32 字节一致；显式开启后只做私有生产测试，复建两次 71/71 一致。无查询原生入口真实触摸从 x=240 越界折返，双室新上下文冷启与真实开门退出，B/G 缺件均阻断并不写档。见 docs/V01_F_PRIVATE.md，回退 f0e951f。Android/签发 NOT RUN，地图及田桥生产复核另计。
 
