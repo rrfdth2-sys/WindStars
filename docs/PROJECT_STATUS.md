@@ -2,6 +2,9 @@
 
 ## 最新跨会话交接 · 2026-12-13（优先于下文历史）
 
+### M02 大世界首段触屏往返通过 · 2026-12-16 UTC+8
+[运行源码 d9dac9b](https://github.com/rrfdth2-sys/WindStars/commit/d9dac9b31370fcc7ad1e36c69815ce130085af2b) / [真实触屏回执 4c03537](https://github.com/rrfdth2-sys/WindStars/commit/4c0353758b948edb98e2626a6760630800d4077d)。[改线 7b111e8](https://github.com/rrfdth2-sys/WindStars/commit/7b111e89b06a43b1abf7245f3c68919547d8ef1f) 缩回东端避让实体农田，保持原地块、道路、稳定站 ID；总长 72.336 m，泊位间 65.136 m。Chromium 生产触屏用隔离旧档实走上车，滑行与行进拒绝下车、自动跨原 x248 界停东站、步行进入既有村路，返程实驾回西站，停车误差 23.77 mm，隔离档重载、正式档字节不改。大小地图 2 站 / 7 段 / 1 实时车。Web 77 文件 20,770,446 B，清单 SHA256 `efcbca736a54ee6357de117ab82c810c50ac4e88aae47d40667ea608b138dfd8`。此批未含多区枢纽/升降/环游，未签包，Android NOT RUN，B25 冻结。下一批继续 [贴坡及跨溪两种样板 fc02e59](https://github.com/rrfdth2-sys/WindStars/commit/fc02e59b15195a390f66412a5d404eef68b9bb8c) 的真实游戏复用验证，几何通过不等于实驾通过。
+
 ### M02 首段实景联调 · 2026-12-16 00:40 UTC+8
 QA10 已以同一独立试玩身份私发；[源码](https://github.com/rrfdth2-sys/WindStars/commit/59e3267561223759cfd6b670e84271a357ed5f61) / [生产触屏回执](https://github.com/rrfdth2-sys/WindStars/blob/1da4afe52cb363c6262f6fa47efe9c8f351e48eb/checks/m01game/rail-qa10-combined.json)。自动/手动接近未对齐空盘可提前召唤，锁定对齐后才放行；Android 真机 NOT RUN。用户 00:21 确认大世界铺轨。以 `6965ad9` 隔离候选为基线，东草甸至溪风村西南入口初版 [4a48244](https://github.com/rrfdth2-sys/WindStars/commit/4a48244f69be21de243b1621c21210d2dea01e96) 79.477m、两端接路；[地图校验 d521ba8](https://github.com/rrfdth2-sys/WindStars/commit/d521ba8c93275a4cd921793f8eb2672c5d0f8b67) 为数据级结果。实景启动发现该初版东端路基与现有农田承托冲突，故此线路尺寸仍是初版，游戏验收 HOLD。保持农田和宿主门禁，先局部改线、再实测全程触控和正反向。横坡/跨溪独立验证，未扩大正式施工。冻结 B25 未改，未签新主包。
 
