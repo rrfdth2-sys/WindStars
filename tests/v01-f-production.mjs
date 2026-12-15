@@ -729,8 +729,11 @@ async function profile() {
 }
 async function facades() {
   const control = !summary.frontFiles;
+  const only = process.env.WS_FACADE_PLOT;
+  assert(!only || fronts.rows.some((r) => r.plot === only));
+  const targets = fronts.rows.filter((r) => !only || r.plot === only);
   const districtData = read(path.join(root, "districts.json")).find((d) => d.id === "creekwind");
-  for (const shape of fronts.rows) {
+  for (const shape of targets) {
     const lot = layout.plots.find((p) => p.id === shape.plot);
     const yaw = (lot.yaw * Math.PI) / 180,
       c = Math.cos(yaw), s = Math.sin(yaw);

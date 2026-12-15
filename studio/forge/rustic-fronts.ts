@@ -134,7 +134,11 @@ export async function mountDecorativeFronts(
         for (const v of Object.values(o.material)) {
           if (!(v instanceof T.Texture)) continue;
           owned.add(v);
-          if (v.image instanceof ImageBitmap) images.add(v.image);
+          if (
+            typeof ImageBitmap !== "undefined" &&
+            v.image instanceof ImageBitmap
+          )
+            images.add(v.image);
         }
         check(
           !o.material.transparent && (!o.material.map || o.material.map.image),
@@ -145,7 +149,7 @@ export async function mountDecorativeFronts(
       check(
         root.userData.windstars_v01b?.lod === 1 &&
           root.userData.windstars_v01b?.asset_id === row.asset,
-        "not the approved source geometry revision",
+        "wrong pinned exterior source revision",
       );
       const bounds = new T.Box3().setFromObject(root);
       check(

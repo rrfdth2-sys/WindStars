@@ -508,3 +508,5 @@ or an Android benchmark. Old-map B24 geometry and storage untouched.
 - 沿用 F05a 两栋可进民居及原工坊三块勘测地：木仓、铺面、驿站。复用 CC0 V01-B 一套 S101 的三个 LOD1（416,452 B、2,064 面），按实际 Rapier 地面采样延伸已有石台，用共享木/瓦材质封住原开口及修饰立面；没有内景、室内碰撞、交互、标签、任务或新存档格式。
 - 地形、道路、河道、菜地及原 38 件闭包不写入；每栋只附固定外壳碰撞与原地图占地投影。需独立组合候选，不影响 B25；默认产物保持原散列。
 - 复现：沿 F05a 私有输入流程，然后 `python3 -B tools/creekwind-stage-facades.py <已核对 V01-B 原 ZIP>`，`node tools/creekwind-build.mjs --unsigned-private-facades-test facades1`，`node tests/v01-f-production.mjs facades1 facades run1`。环境同 docs/V01_F_PRIVATE.md。此入口不签名、不出 APK，不修改原准入。安卓及跨其他地形分支 NOT RUN。
+
+- 原三栋已收齐独立真实触屏证据（其中木仓绕行，另外两栋外墙接触），旧户冷启开门退出两处通过，关闭开关的私有 F05a 产物 71/71 字节一致。见 checks/v01-f/private/decorative-fronts.json。实景美术已被更小的石木民居方向替代，这一批视觉 HOLD，不合入，也不签发。
