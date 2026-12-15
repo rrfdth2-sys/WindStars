@@ -11,6 +11,7 @@ import {
   type Way,
 } from "./region";
 import type { Point } from "./layout";
+import { dryHabitat, terrainSurface } from "./ravine-habitat";
 type Ground = (x: number, z: number) => number;
 const at = (x: number, y: number, z: number): Point => [x, y, z, "L0"];
 const unit = (x: number) => Math.min(1, Math.max(0, x));
@@ -25,6 +26,7 @@ export function ravineTransition(
   d: District,
   river: (x: number) => number,
   base: Ground,
+  withHabitat = true,
 ) {
   const inlet = d.exterior!.tributary!.points;
   const main = d.ways.find((w) => w.id === "cw-west")!.points.at(-1)!;
@@ -113,6 +115,9 @@ export function ravineTransition(
     [265, 46],
     [268, -5],
   ].map(([x, z]) => ({ x, z, crown: base(x, z) }));
+  const habitats = withHabitat ? dryHabitat(base) : undefined;
+  const protectedEdges = [...approaches, deck.points].flatMap(line=>
+    line.slice(1).map((p, i)=>[line[i], p] as const));
   const bounds: Bounds = [104, -34, 308, 80];
   const count = (bounds[2] - bounds[0] + 1) * (bounds[3] - bounds[1] + 1);
   const field: Field = {
@@ -185,7 +190,14 @@ export function ravineTransition(
       const key = indexOf(bounds, x, z),
         bank = Math.abs(z - z0);
       const patches = local.filter((p) => Math.abs(z - p.z) < 8.5);
-      if (!patches.length && earth[key] >= 5 && timber[key] >= 3.5) continue;
+      // Protect the whole metre cell as well as the walk and wet margins:
+      // sampling a cut neighbouring vertex can affect the unchanged corner.
+      const top = habitats && bank > 17.2 && earth[key] >= 7 && timber[key] >= 7 &&
+        habitats.hasRelief(x, z) &&
+        !protectedEdges.some(([a, b]) => onSpan(x, z, a, b).d < 7.5) &&
+        (x < 245 || inlet.slice(1).every((p, i) =>
+          onSpan(x, z, at(...inlet[i]), at(...p)).d > 14));
+      if (!top && !patches.length && earth[key] >= 5 && timber[key] >= 3.5) continue;
       const old = base(x, z);
       if (old <= head + 1.2 || (x < 245 && bank < 9.5)) continue;
       if (x >= 245 && x <= 256 && bank <= 11.75) continue;
@@ -223,6 +235,7 @@ export function ravineTransition(
             old - Math.min(2.2, Math.max(0, old - cap)) * weight * convexity,
           );
         }
+      if (top) y = habitats.trim(x, z, y);
       // Soft shoulders go to full bearing width at the two thresholds. Do
       // not cut the old stone bridge, the survey pin or original village gate.
       if (earth[key] < 5) {
@@ -321,6 +334,15 @@ export function ravineTransition(
   const dry = (x: number, z: number) => near(earth, x, z);
   const clear = (x: number, z: number, pad = 0) =>
     near(timber, x, z) < 2.1 + pad || dry(x, z) < 1.6 + pad;
+  const habitatSafe = (x: number, z: number, pad: number) => {
+    if (!inside(x, z) || clear(x, z, 4.5 + pad) || h(x, z) <= 2) return false;
+    if (x < 256) return Math.abs(z - river(x)) > 15.7 + pad;
+    return inlet.slice(1).every((p, i) =>
+      onSpan(x, z, at(...inlet[i]), at(...p)).d > 15.7 + pad);
+  };
+  const habitatGround = (x: number, z: number) => terrainSurface(h, x, z);
+  const habitatAt = (x: number, z: number) =>
+    habitats?.habitat(habitatGround, habitatSafe, x, z);
   // B25 used 58 horizontal slabs. Once both rails are physical some former
   // edge contacts overlap a rail. Only a recorded top face qualifies; never
   // rescue an arbitrary airborne, submerged or off-deck point onto the span.
@@ -385,6 +407,10 @@ export function ravineTransition(
   return {
     version: 3,
     shelves,
+    habitatSites: habitats?.sites ?? [],
+    habitatAt,
+    habitatGround,
+    habitatSafe,
     attachStems: (batch: typeof stems) => {
       stems = batch;
     },
