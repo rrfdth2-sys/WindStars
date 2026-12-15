@@ -34,21 +34,28 @@ export async function walkRavine({
     xyz: [0, 0, 34.8 - origin[2]],
     yaw,
   };
-  const main = d.ways.find((w) => w.id === "cw-main");
+  const main = d.ways.find((w) => w.id === "cw-west");
   const [west, east] = pass.approaches,
     deck = pass.deck.points;
   const planar = (q) => [q[0], q[2]];
   const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
-  const saddle = east.findIndex((p) => p[0] === 229 && p[2] === 84);
-  if (short) assert(saddle > 0);
+  assert.deepEqual(east.at(-1), main.points.at(-1));
+  assert(Math.abs(deck[63][0] - 203.11) < 1e-4);
   const legs = [
     ["west", west, 5],
     ["planks", deck.slice(0, 27), 2],
     ["old-end", deck.slice(26, 64), 2],
     ["landing", deck.slice(63), 2],
-    short
-      ? ["saddle", east.slice(0, saddle + 1), 5]
-      : ["creekwind", east.concat(main.points.slice(1, 9)), 6],
+    [
+      "creekwind",
+      east.concat(
+        main.points
+          .slice()
+          .reverse()
+          .slice(1, short ? 7 : 36),
+      ),
+      4,
+    ],
   ];
   const expectedMetres =
     2 *
@@ -299,7 +306,7 @@ export async function oldRavineSaves({
       "L0",
       2.78,
       -23,
-      21.085912634830674,
+      23.513574016276266,
     ],
     [
       "east",
@@ -317,11 +324,21 @@ export async function oldRavineSaves({
       "L0",
       1.17,
       29.95,
-      11.656641154329735,
+      12.4821502222239,
+    ],
+    ["toe", [296, 19.996 + 0.012, 66], district, "L0", -0.52, 66, 20.22315],
+    [
+      "bend",
+      [264.984, 21.687 + 0.012, 28.619],
+      district,
+      "L0",
+      2.31,
+      28.619,
+      21.687,
     ],
   ];
   for (const [key, old, region, layer, yaw, expectZ, expectY] of samples) {
-    if (control && key !== "trunk") continue; // Other controls retained at 1038899.
+    if (control && key !== "toe") continue; // Prior controls: 1038899, a5e1af6. New deck did not exist on B25.
     const local = region === jade ? origin : [0, 0, 0];
     const seed = { region, layer, yaw, xyz: old.map((v, i) => v - local[i]) };
     await runAt(
@@ -352,7 +369,7 @@ export async function oldRavineSaves({
         assert.equal(restored.region, region);
         assert.equal(restored.layer, "L0");
         assert(
-          Math.abs(x - (key === "trunk" ? 146.21 : old[0])) < 0.05 &&
+          Math.abs(x - (key === "lip" ? 196.78 : old[0])) < 0.05 &&
             Math.abs(z - expectZ) < 0.05 &&
             Math.abs(y - expectY) < 0.16,
           JSON.stringify({ x, y, z, expectZ, expectY }),

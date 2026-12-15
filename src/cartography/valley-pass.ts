@@ -27,15 +27,15 @@ export function ravineTransition(
   base: Ground,
 ) {
   const inlet = d.exterior!.tributary!.points;
-  const main = d.ways.find((w) => w.id === "cw-main")!.points[0];
-  if (main[0] !== 251 || main[2] !== 132 || inlet.at(-1)![0] !== 256)
+  const main = d.ways.find((w) => w.id === "cw-west")!.points.at(-1)!;
+  if (main[0] !== 301 || main[2] !== 71 || inlet.at(-1)![0] !== 256)
     throw Error("Resurvey the dry junction before moving the creek");
   const original = Array.from({ length: 58 }, (_, j) => {
     const x = 133 + j * 1.23;
     return at(x, 4.3 + j * 0.233, river(x) + 9);
   });
   const start = at(127, 4.3, 23.7),
-    end = at(219.1, 22.06, 32);
+    end = at(292, 21.03, 60);
   const deck: Way = {
     id: "ravine-walk-v1",
     title: "碧峡栈道",
@@ -45,7 +45,7 @@ export function ravineTransition(
     color: 0x995f39,
     points: [
       ...trace(
-        [start, at(129, 4.3, 22), at(131, 4.3, 21), original[0]],
+        [start, at(129, 4.3, 22.5), at(131, 4.3, 21.3), original[0]],
         0.5,
         1.36,
       ).slice(0, -1),
@@ -53,13 +53,28 @@ export function ravineTransition(
       ...trace(
         [
           original.at(-1)!,
-          // Follow the existing south escarpment to its low saddle. These
-          // stations are metres above the channel, not over the village lawn.
-          at(207.5, 18.65, river(207.5) + 9.24),
-          at(212, 19.79, river(212) + 9.8),
-          at(216, 20.73, river(216) + 10.6),
-          at(218.1, 21.25, river(218.1) + 11.8),
-          at(219.1, 21.71, river(219.1) + 14.1),
+          // The old saddle is at 34.48 m, more than 10 m above the direct route.
+          // Follow the measured 18–22 m contour of the same escarpment
+          // instead. The first walkable side-slope is at the brook bend.
+          at(207.5, 18.39, 16.15),
+          at(213, 19.4, 21.18),
+          at(217, 20.03, 25.02),
+          at(220, 20.26, 26.92),
+          at(223, 20.45, 27.37),
+          at(232, 21.3, 26.82),
+          at(240, 22.06, 26.78),
+          at(245, 22.05, 25.66),
+          at(250, 21.96, 24.59),
+          at(255, 21.87, 24.46),
+          at(259, 21.8, 25.5),
+          at(263, 21.72, 27.73),
+          at(266, 21.67, 29.2),
+          at(270, 21.6, 32.52),
+          at(275, 21.51, 38.66),
+          at(281, 21.4, 44.64),
+          at(286, 21.31, 49.01),
+          at(289, 21.22, 52.87),
+          at(290.8, 21.13, 55.8),
           end,
         ],
         0.46,
@@ -71,27 +86,13 @@ export function ravineTransition(
     trace([
       at(107, 4.1, 34.8),
       at(111.2, 4.12, 34.8),
-      at(117, 4.57, 31.2),
-      at(122.1, 4.71, 27.8),
+      at(115.2, 4.68, 30.9),
+      at(119.3, 4.85, 26.78),
+      at(123.1, 4.65, 24.65),
+      at(125.5, 4.32, 24.2),
       start,
     ]),
-    trace([
-      end,
-      at(218.5, 22.87, 37),
-      at(218.2, 23.97, 44),
-      at(218.8, 23.88, 51),
-      at(220, 22.36, 60),
-      at(222.4, 20.89, 68),
-      at(226.8, 19.2, 76),
-      at(229, 17.97, 84),
-      at(231, 18.56, 96),
-      at(235, 20.1, 105),
-      at(236, 20.45, 118),
-      at(238, 21.48, 127),
-      at(243, 22.5, 132),
-      at(248, 23.1, 132),
-      main,
-    ]),
+    trace([end, at(294.2, 20.51, 64.7), at(297.5, 19.74, 69.05), main]),
   ];
   // Small soil pockets on the upper lip. The channel, lower walls and
   // geology between pockets retain their original metre-grid elevations.
@@ -112,7 +113,7 @@ export function ravineTransition(
     [265, 46],
     [268, -5],
   ].map(([x, z]) => ({ x, z, crown: base(x, z) }));
-  const bounds: Bounds = [104, -76, 292, 142];
+  const bounds: Bounds = [104, -34, 308, 80];
   const count = (bounds[2] - bounds[0] + 1) * (bounds[3] - bounds[1] + 1);
   const field: Field = {
     bounds,
@@ -162,7 +163,7 @@ export function ravineTransition(
         }
     }
   };
-  for (const a of approaches) raster(a, earth, level, 14);
+  for (const a of approaches) raster(a, earth, level, 5);
   raster(deck.points, timber, deckY, 7);
   // The wet bed and bank are fixed, including the 10.5 m inlet buffer.
   // A clear uphill bank is not a request to regrade the opposite cliff.
@@ -184,7 +185,7 @@ export function ravineTransition(
       const key = indexOf(bounds, x, z),
         bank = Math.abs(z - z0);
       const patches = local.filter((p) => Math.abs(z - p.z) < 8.5);
-      if (!patches.length && earth[key] >= 14 && timber[key] >= 3.5) continue;
+      if (!patches.length && earth[key] >= 5 && timber[key] >= 3.5) continue;
       const old = base(x, z);
       if (old <= head + 1.2 || (x < 245 && bank < 9.5)) continue;
       if (x >= 245 && x <= 256 && bank <= 11.75) continue;
@@ -197,6 +198,16 @@ export function ravineTransition(
       )
         continue;
       let y = old;
+      const localMean =
+        patches.length && bank > 16
+          ? (base(x + 2, z) +
+              base(x - 2, z) +
+              base(x, z + 2) +
+              base(x, z - 2)) /
+            4
+          : old;
+      // Erode convex caps, not gullies or the lower cliff. Two metre stencil.
+      const convexity = smooth((old - localMean + 0.1) / 0.4);
       if (bank > 16)
         for (const patch of patches) {
           const radius = Math.hypot(x - patch.x, z - patch.z);
@@ -207,30 +218,20 @@ export function ravineTransition(
             1.55 -
             0.017 * radius * radius +
             0.18 * Math.sin(x * 0.54 + z * 0.31);
-          y = Math.min(y, old - Math.min(2.2, Math.max(0, old - cap)) * weight);
+          y = Math.min(
+            y,
+            old - Math.min(2.2, Math.max(0, old - cap)) * weight * convexity,
+          );
         }
       // Soft shoulders go to full bearing width at the two thresholds. Do
       // not cut the old stone bridge, the survey pin or original village gate.
-      if (earth[key] < 14) {
-        const r = earth[key],
-          landing = timber[key] < 3 && endGap[key] < 1.2;
+      if (earth[key] < 5) {
+        const r = earth[key];
         const spread =
-          (level[key] > y && timber[key] < 6
-            ? smooth((4.4 - r) / 1.9)
-            : smooth((9 - r) / 6.5)) *
+          smooth((4.6 - r) / 2.28) *
           smooth((x - 108.3) / 4) *
-          (1 - smooth((x - 235) / 5) * smooth((z - 120) / 8));
-        // Ease the saddle cut into bedrock instead of flattening the rim.
-        // 2.3 m inner shoulder then a rounded toe; the 2.18 rise/run
-        // describes the unwalkable rock face, not the path's grade.
-        const pad = Math.max(0, r - 2.3),
-          run = pad * 2.18 - 0.8 * (1 - Math.exp(-2.71 * pad));
-        const drop = y - level[key];
-        const taper = (1 - smooth((z - 59) / 13)) * smooth((x - 175) / 15);
-        const saddle = y - Math.max(0, drop - run) * smooth((14 - r) / 1.7);
-        if (!landing && drop > 0)
-          y += (saddle - y) * taper + (level[key] - y) * spread * (1 - taper);
-        else y += (level[key] - y) * (landing ? 1 : spread);
+          (1 - smooth((x - 297) / 3));
+        y += (level[key] - y) * spread;
       }
       if (timber[key] < 7) {
         const clearance = 0.018 + smooth((endGap[key] - 0.65) / 2.35) * 0.72;
@@ -374,11 +375,15 @@ export function ravineTransition(
     if (occupiedRoot(x, z, y)) return h(x, z);
     if (!changed(x, z)) return;
     const old = sample({ bounds, heights: [], tints: {} }, x, z, base);
-    if (Math.abs(old - y) > 0.42 || Math.abs(h(x, z) - y) < 0.42) return;
+    // A narrow new threshold can intrude into an old capsule even when
+    // the vertical change is under a step. Require a measured old surface
+    // in that case; the caller still checks a blocked, dry, same-site pose.
+    const tolerance = Math.abs(h(x, z) - y) < 0.42 ? 0.08 : 0.42;
+    if (Math.abs(old - y) > tolerance) return;
     return h(x, z);
   };
   return {
-    version: 2,
+    version: 3,
     shelves,
     attachStems: (batch: typeof stems) => {
       stems = batch;

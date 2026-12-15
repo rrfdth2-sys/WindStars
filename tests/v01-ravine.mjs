@@ -46,7 +46,7 @@ try {
   );
   const wood = timberBend(r.deck, h);
   const out = {
-    schema: "windstars.valley-touch.2",
+    schema: "windstars.valley-touch.3",
     districtSHA: hash(input),
     source:
       "WindStars Physics + streamed metre grid, Vite SSR isolated terrain; not a WebGL or APK test",
@@ -86,8 +86,30 @@ try {
       const knee = wood.feet.find((o) => o.bearing === i && o.type === "knee");
       const raw = ([a, , b1]) => b(a, b1);
       const rise = raw(rock) - raw(water);
-      const drop = y - Math.max(0, raw(water));
-      assert(water[2] > river(water[0]) && rock[2] > river(rock[0]));
+      const w = d.exterior.tributary.points;
+      const j =
+        water[0] > 256
+          ? w.findIndex(
+              (q, j) => j > 0 && q[0] <= water[0] && water[0] <= w[j - 1][0],
+            )
+          : -1;
+      const waterline =
+        j < 0
+          ? 0
+          : w[j][1] +
+            ((w[j - 1][1] - w[j][1]) * (water[0] - w[j][0])) /
+              (w[j - 1][0] - w[j][0]);
+      const drop = y - Math.max(waterline, raw(water));
+      for (const [u, , v] of [water, rock]) {
+        const k = w.findIndex((q, j) => j > 0 && q[0] <= u && u <= w[j - 1][0]);
+        const centre =
+          k < 0
+            ? river(u)
+            : w[k][2] +
+              ((w[k - 1][2] - w[k][2]) * (u - w[k][0])) /
+                (w[k - 1][0] - w[k][0]);
+        assert(v > centre);
+      }
       assert(
         knee &&
           knee.lo > 0.45 &&
@@ -213,7 +235,7 @@ try {
   assert.throws(() => timberBend(r.deck, () => NaN), /bearing/);
   assert.throws(() => timberBend({ ...r.deck, width: 1 }, h), /survey/);
   const shifted = structuredClone(d);
-  shifted.ways.find((q) => q.id === "cw-main").points[0][0]++;
+  shifted.ways.find((q) => q.id === "cw-west").points.at(-1)[0]++;
   assert.throws(() => ravineTransition(shifted, river, b), /Resurvey/);
   out.ways = {
     spans,
@@ -244,8 +266,8 @@ try {
         protectedInlet++;
       }
     }
-  for (let x = 256; x <= 292; x += 0.25)
-    for (let z = -5; z < 62; z += 0.25) {
+  for (let x = 256; x <= 308; x += 0.25)
+    for (let z = -5; z < 80; z += 0.25) {
       const a = d.exterior.tributary.points;
       if (a.slice(1).some((p, i) => onSpan(x, z, a[i], p).d <= 10.5)) {
         assert.equal(h(x, z), b(x, z));
@@ -280,6 +302,44 @@ try {
     p95: [quant(before, 0.95), quant(after, 0.95)],
     profilesAt45: [245, 248, 251, 255].map((x) => [x, b(x, 45), h(x, 45)]),
   };
+  // Compare both faces of the rejected cut and the local envelope, not
+  // just the new centreline. Original dry old-world and village land.
+  const limits = {
+    cut: 0,
+    fill: 0,
+    cells: 0,
+    oldPass: [215, 43, b(215, 43), h(215, 43)],
+    saddleGridChanges: 0,
+  };
+  for (let x = 104; x <= 308; x++)
+    for (let z = -34; z <= 80; z++) {
+      const change = h(x, z) - b(x, z);
+      if (change === 0) continue;
+      limits.cells++;
+      limits.fill = Math.max(limits.fill, change);
+      limits.cut = Math.max(limits.cut, -change);
+      if (x >= 213 && x <= 223 && z >= 35 && z <= 55)
+        limits.saddleGridChanges++;
+    }
+  assert(
+    !limits.saddleGridChanges &&
+      limits.oldPass[2] === limits.oldPass[3] &&
+      limits.cut < 3 &&
+      limits.fill < 3,
+  );
+  const rawLanding = r.approaches[1].map(([x, y, z]) => ({
+    x,
+    z,
+    y,
+    pre: b(x, z),
+    post: h(x, z),
+  }));
+  const eastDeviation = Math.max(
+    ...rawLanding.map((p) => Math.abs(p.pre - p.post)),
+  );
+  assert(eastDeviation < 0.5);
+  const ledgeAt = rawLanding[0];
+  out.contour = { limits, ledgeAt, eastDeviation };
   const local = [];
   for (const p of r.approaches) {
     const rows = edges({ points: p, width: 2.2 });
@@ -288,7 +348,7 @@ try {
       samples = 0;
     for (let i = 0; i < p.length; i++) {
       const [x, , z] = p[i];
-      if (z > 84) continue; // The unchanged far bend is not being admitted as a prefab.
+
       samples++;
       const [a, c] = rows[i].map(([u, , v]) => h(u, v));
       cross = Math.max(cross, Math.abs(a - c) / 2.2);
@@ -300,7 +360,7 @@ try {
   out.road = {
     width: 2.2,
     extent:
-      "West and changed east trough through z84 only. Far bend prefab HOLD.",
+      "Old stone bridge and new ground link into the pre-existing cw-west only.",
     local,
   };
   const { initPhysics, Physics, step } =
@@ -345,10 +405,18 @@ try {
   assert.equal(r.restoredGround(248, 45, b(248, 45) + 5), undefined);
   assert.equal(r.restoredGround(251, 45, b(251, 45)), h(251, 45));
   assert(phys.canStand(new V(251, h(251, 45), 45)));
+  assert.equal(r.restoredGround(296, 66, b(296, 66) + 0.012), h(296, 66));
+  assert.equal(r.restoredGround(296, 66, b(296, 66) + 0.55), undefined);
+  assert(!phys.canStand(new V(296, b(296, 66) + 0.012, 66)));
+  assert(phys.canStand(new V(296, h(296, 66), 66)));
   out.controller = [];
   const [west, east] = r.approaches,
     deck = r.deck.points,
-    road = d.ways.find((q) => q.id === "cw-main").points.slice(1, 9);
+    road = d.ways
+      .find((q) => q.id === "cw-west")
+      .points.slice()
+      .reverse()
+      .slice(1, 36);
   const path = [...west, ...deck.slice(1), ...east.slice(1), ...road];
   const p = new V(...west[0].slice(0, 3));
   phys.warp(p);

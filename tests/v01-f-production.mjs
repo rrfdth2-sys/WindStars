@@ -737,7 +737,7 @@ async function profile() {
 }
 async function ravine() {
   const { walkRavine } = await import("./v01-ravine-touch.mjs");
-  if(lane==="bank") report.scope="Old stone bridge to dry saddle, through the changed south-bank path to x229 z84, then reverse. Not a full village test.";
+  if(lane==="bank") report.scope="Old stone bridge, exposed same-bank contour, dry path to village cw-west, then reverse. Not a full village test.";
   await walkRavine({runAt, root, proof, save, unchanged, district, frames, sha, short:lane==="bank"});
 }
 async function footing() {

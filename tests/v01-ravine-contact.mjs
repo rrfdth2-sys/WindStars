@@ -174,7 +174,7 @@ export async function checkContacts({
   };
   const held = [],
     control = [];
-  for (const ix of [20, 44, 64, 78])
+  for (const ix of [20, 44, 64, 78, 100, 112, 124, 139])
     for (const side of [0, 1]) {
       held.push(push(true, ix, side));
       control.push(push(false, ix, side));
