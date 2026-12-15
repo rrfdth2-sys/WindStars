@@ -1,0 +1,59 @@
+{
+  "schema": "windstars.b25.tour-gate-first-hold.1",
+  "web": {
+    "files": 71,
+    "bytes": 19785138,
+    "sha256": "ad6dddd474e6c7fcc9b96c6bbfa19121eceb178d22dc265bb9a702d8ceab71e4"
+  },
+  "entry": "https://appassets.androidplatform.net/index.html",
+  "host": {
+    "viewportCSS": [
+      844,
+      390
+    ],
+    "deviceScaleFactor": 0.5,
+    "engine": "Chromium SwiftShader; not Android performance evidence",
+    "initialFrame": {
+      "dpr": 0.5,
+      "canvas": [
+        422,
+        195
+      ],
+      "css": [
+        844,
+        390
+      ]
+    }
+  },
+  "status": "HOLD",
+  "position": "garden gate close",
+  "passedLegs": 21,
+  "openedAndClosedHomes": [
+    "cw-home",
+    "cw-loft"
+  ],
+  "completedInteractions": [
+    "cw-home open",
+    "cw-home close",
+    "cw-loft open",
+    "cw-loft close",
+    "garden gate open"
+  ],
+  "failedCheck": "No open prompt after a trusted close touch within 35 seconds",
+  "distinctInputSafety": "Closing-tap was near the swept area; geometric candidate explanation, not an internal guard probe",
+  "actualGateLocalXZ_M": [
+    0.006480787086026868,
+    0.4645900703540264
+  ],
+  "guardCapsuleRadiusM": 0.53,
+  "traces": {
+    "hash": "53c1aedbe6d959feeca3166f8ac536e0e04ef90b5cf22d8e461f051b5fea345d",
+    "frames": 1326,
+    "actualPathM": 262.9773377390336,
+    "closeTapTrusted": true
+  },
+  "next": "Use real gameplay touch to back into a closure stance derived from the candidate gate transform and use the same mechanism. No source geometry, runtime, or guard changes.",
+  "bridgeAndOldReturn": "NOT RUN in this continuous attempt",
+  "android": "NOT RUN",
+  "unsignedBuild": "Not triggered by failed gate"
+}

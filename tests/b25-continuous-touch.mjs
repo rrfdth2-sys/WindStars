@@ -20,7 +20,7 @@ const [id, take, render] = process.argv.slice(2);
 assert((process.argv.length === 4 || (process.argv.length === 5 && render === "--half-dpr")) && /^[a-z][a-z0-9-]{1,31}$/.test(take ?? ""));
 const dpr = render === "--half-dpr" ? 0.5 : 1;
 assert(process.env.CHROMIUM, "pinned Chromium path");
-const { root, build, summary, newRoot, versionName, versionCode } =
+const { root, build, summary, newRoot, inventory, versionName, versionCode } =
   verifyReview(id);
 const { seed } = surveyZ(build);
 const legacy = "windstars.base.site.meadow",
@@ -64,6 +64,27 @@ const lline = rline.slice(0, near(rline, loft.laneXZ) + 1);
 const bridgeMid = near(span, at("over brook"));
 assert(bridgeMid > 0 && bridgeMid < span.length - 1);
 assert.equal(seed.region, legacy);
+// Closing position is derived from the exact live assembly, rather than
+// weakening the existing swept capsule or moving the character via test code.
+const fieldManifest = inventory.filter((r) => /^v01f\/g\/[a-f0-9]{64}\.json$/.test(r.name));
+assert.equal(fieldManifest.length, 1);
+const fieldBatch = json(join(newRoot, fieldManifest[0].name));
+const gate = fieldBatch.instances.find((r) => r.instanceId === "creekwind/cw-crop-gate");
+const gateModel = fieldBatch.models[gate.modelId];
+assert.equal(gateModel.local.asset_type, "fence_gate");
+assert.equal(gateModel.approved, false);
+const gateAngle = gate.yawDeg * Math.PI / 180,
+  [gateX, , gateZ] = gate.position,
+  gCos = Math.cos(gateAngle), gSin = Math.sin(gateAngle);
+const gateLocal = ([x, z]) => [
+  (x - gateX) * gCos - (z - gateZ) * gSin,
+  (x - gateX) * gSin + (z - gateZ) * gCos,
+];
+const gateWorld = ([x, z]) => [gateX + x * gCos + z * gSin, gateZ - x * gSin + z * gCos];
+const gateLatch = gateModel.local.interaction_anchors.find((a) => a.id === "gate_latch");
+assert(gateLatch && gateLatch.radius >= 1.05 && gateLocal(at("garden back"))[1] > 0.55);
+const closeStance = gateWorld([0.15, 0.86]);
+
 
 const phase = {
   schema: "windstars.b25.continuous-touch.1",
@@ -458,6 +479,13 @@ try {
   await walk("garden inside", [at("garden beyond beds")]);
   const bed = await saved("bed", ext, "garden beyond beds");
   await walk("garden exit", [at("garden back")], { arrival: 0.13 });
+  await walk("garden clear closing sweep", [closeStance], { arrival: 0.075 });
+  const gateStop = gateLocal((await observe()).p);
+  assert(gateStop[1] > 0.67, "player still too near the closing sweep");
+  assert(Math.hypot(gateStop[0] - gateLatch.pos[0], gateStop[1] - gateLatch.pos[2]) < gateLatch.radius,
+    "player outside the latch interaction radius");
+  phase.gardenCloseStance = { targetM: closeStance, localM: gateStop, latchRadiusM: gateLatch.radius };
+  flush();
   await tap("关闭", "开启", "garden gate close");
   await walk("garden back to main", [at("garden outside"), main[a]]);
   phase.garden = { bed, dry: true, opened: true, closed: true };
