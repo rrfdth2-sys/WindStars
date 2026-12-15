@@ -53,8 +53,13 @@ try {
   });
   await manual(page);
   const button = (id) => page.locator('[data-do="' + id + '"]');
-  const advance = (n = 1, stop = "") =>
-    page.evaluate(
+  const stream = process.argv.includes("--stream");
+  const emit = (event) => {
+    if (stream) process.stdout.write(JSON.stringify(event) + "\n");
+  };
+  let active;
+  const advance = async (n = 1, stop = "") => {
+    const batch = await page.evaluate(
       ([n, stop]) => {
         const lab = debug.riderLab;
         while (n-- > 0) {
@@ -74,10 +79,15 @@ try {
           )
             break;
         }
-        return lab.inspect();
+        const rows = straight.slice(cursor);
+        window.cursor = straight.length;
+        return { rows, state: lab.inspect() };
       },
       [n, stop],
     );
+    emit({ name: active, rows: batch.rows });
+    return batch.state;
+  };
   const render = () => page.evaluate(() => tick(performance.now()));
   const tap = async (id) => {
     await render();
@@ -97,7 +107,8 @@ try {
     ).version,
     lockSHA: hash(readFileSync("package-lock.json")),
   };
-  async function boot() {
+  async function boot(name) {
+    active = name;
     await page.goto(entry);
     await ready(page);
     await page.evaluate(() => {
@@ -116,7 +127,46 @@ try {
       window.untouched = () => originalState === state();
       const original = lab.step,
         integrate = world.step.bind(world);
-      let calls = 0;
+      // A retained contact manifold can outlive its collider by a tick.
+      // Validate the two original fixed rail identities BEFORE each step.
+      function isRail(c, side) {
+        if (
+          !c ||
+          !c.isValid() ||
+          !c.isEnabled() ||
+          c.isSensor() ||
+          c.parent() ||
+          c.shapeType() !== 1
+        )
+          return false;
+        const p = c.translation(),
+          h = c.halfExtents();
+        return (
+          Math.abs(p.x + 18) < 1e-4 &&
+          Math.abs(p.y - 142.124) < 1e-4 &&
+          Math.abs(p.z - (31 + 0.53 * side)) < 1e-4 &&
+          Math.abs(h.x - 14) < 1e-5 &&
+          Math.abs(h.y - 0.056) < 1e-5 &&
+          Math.abs(h.z - 0.03) < 1e-5
+        );
+      }
+      const originals = [-1, 1].map((side) => {
+        const found = [];
+        world.forEachCollider((c) => {
+          if (isRail(c, side)) found.push(c);
+        });
+        if (found.length !== 1) throw Error("ambiguous original steel");
+        return found[0];
+      });
+      window.faultRail = originals[0];
+      window.cursor = 0;
+      let calls = 0,
+        writes = 0;
+      const add = body.addForce.bind(body);
+      body.addForce = (...args) => {
+        writes++;
+        return add(...args);
+      };
       world.step = (...args) => {
         calls++;
         return integrate(...args);
@@ -124,7 +174,11 @@ try {
       const log = (window.straight = []);
       lab.step = () => {
         const pre = lab.inspect(),
-          before = calls;
+          before = calls,
+          priorWrites = writes;
+        const connected = originals.map(
+          (c, i) => world.getCollider(c.handle) === c && isRail(c, i ? 1 : -1),
+        );
         original();
         const t = lab.inspect(),
           r = t.row;
@@ -132,6 +186,9 @@ try {
           tick: r.tick,
           dt: world.timestep,
           steps: calls - before,
+          forceCalls: writes - priorWrites,
+          connected,
+          serviceRequested: r.manual,
           role: t.role,
           mass: t.totalMass,
           s: r.s,
@@ -200,6 +257,7 @@ try {
         (r, i) =>
           r.tick === rows[0].tick + i &&
           r.steps === 1 &&
+          r.forceCalls === 1 &&
           r.mass === 280 &&
           Math.abs(r.dt - 1 / 60) < 1e-8,
       ),
@@ -210,9 +268,11 @@ try {
       worldAndStorageUnchanged: ok,
       ...extra,
     };
-    console.log(name, JSON.stringify(runs[name]));
+    assert.equal(active, name);
+    emit({ name, receipt: runs[name] });
+    console.error(name, JSON.stringify(runs[name]));
   }
-  await boot();
+  await boot("drive");
   const denied = (await tap("reverse")).reason;
   assert.equal(denied, "UNSAFE_REVERSE");
   assert.equal((await tap("neutral")).row.mode, "unpowered-coast");
@@ -240,7 +300,7 @@ try {
     homeM: home.s,
     serviceM: atRest.s,
   });
-  await boot();
+  await boot("emergency");
   const warn = await tap("emergency");
   assert(warn.emergency && warn.row.mode === "bypass-emergency");
   const noExit = (await tap("exit")).reason;
@@ -254,28 +314,12 @@ try {
     speedMps: warn.row.vx,
     brakingM: stop.s - warn.row.s,
   });
-  await boot();
+  await boot("rail-loss");
   // Sacrificial DEV world only. Remove one actual rail and measure the response;
   // never fabricate a dropped contact or a stop. The visual is not evidence.
   const missing = await page.evaluate(() => {
     const w = debug.riderLab.physics.world,
-      rails = [];
-    w.forEachCollider((c) => {
-      if (c.parent() || c.shapeType() !== 1) return;
-      const p = c.translation(),
-        h = c.halfExtents();
-      if (
-        Math.abs(p.x + 18) < 1e-4 &&
-        Math.abs(p.y - 142.124) < 1e-4 &&
-        Math.abs(p.z - 30.47) < 1e-4 &&
-        Math.abs(h.x - 14) < 1e-5 &&
-        Math.abs(h.y - 0.056) < 1e-5 &&
-        Math.abs(h.z - 0.03) < 1e-5
-      )
-        rails.push(c);
-    });
-    if (rails.length !== 1) throw Error("ambiguous rail selector");
-    const rail = rails[0],
+      rail = window.faultRail,
       at = rail.translation();
     window.removedAt = straight.at(-1).tick + 1;
     w.removeCollider(rail, false);
@@ -288,6 +332,7 @@ try {
     finalSupport: lost.support,
   });
   write("capture.json", JSON.stringify({ environment, runs }, null, 2) + "\n");
+  emit({ environment });
 } finally {
   await browser?.close();
   await server.close();

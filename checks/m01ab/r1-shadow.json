@@ -1,0 +1,259 @@
+{
+  "mode": "SHADOW_ONLY",
+  "source": "52602187a8b85ab29476321dade517784a1d471f",
+  "environment": {
+    "host": "c86248181a9e5606a70abc773c248510cc7d8dd09fe6c55a0fc7f098693e9203",
+    "tag": "WindStars C4 DEV / fixed game simulation / software WebGL",
+    "entry": "/?lab=m01c-rider-v1",
+    "browser": "158.0.8127.0",
+    "node": "v24.24.0",
+    "captureSHA": "0e8c0822901c554d5554b0d3a824f7bd50a9790d36ede8687d105a4a1c71a00c",
+    "rapier": "0.17.3",
+    "lockSHA": "42709e94cc046b50e3cc48bd459e8b8b19d0668e77df05e8fe71bee9c64de30f"
+  },
+  "configSHA": "e6ac8948e2278f5f75067f3491b27b4e296e9e74f154fe2daf0058a2784e16d7",
+  "intake": {
+    "archive": "5e7989fd25a09b4cb1d05abf1ca3bef063cdee763086f2ca261c95612cf35484",
+    "zip": "5977bc0384ec94c34262e49cf65d2f9bcf84ea0abfd96a57b4af9a9ac37bd92c",
+    "unified": {
+      "sha256": "aa829498a2d70342656e5f89088de5ae3efc8a75804ed6bb03d2698dbd482f16",
+      "entries": 109
+    },
+    "vendor": {
+      "sha256": "b003e464f92d1cde7ab6f5adcee8b088558caa6f86b347f1dacfff1d60058bad",
+      "entries": 33
+    },
+    "a2": {
+      "passed": 116,
+      "total": 116,
+      "logSHA": "e82caeca9566a0d0d4c36df942a96e02a72c240df05e643bc298117c93f5d467",
+      "scope": "prior independent test log only"
+    },
+    "b2": {
+      "passed": 55,
+      "total": 55,
+      "logSHA": "61dbfa09e7cffb615d9cc3f1c8e84fedd059e154f5edab97cc0aae6e41ff893d",
+      "scope": "prior independent test log only"
+    }
+  },
+  "observerSHA": "8587c0d58a483b5311a04991003bf841c84895786a3c82a23811ff9021d1e4a4",
+  "adapterSHA": "216ed555a338bc9de2d21c9a0eec401540b8d91e311ffebcf0e74de04f5cf76c",
+  "observation": "one-way batches during C4 drive / no browser return channel",
+  "runs": {
+    "drive": {
+      "traceSHA": "56ad6c74ab84d49a35121296a8805f1271e4a44bff9365d35b2fafb3e1fcf3b7",
+      "rows": 1419,
+      "worldAndStorageUnchanged": true,
+      "denied": "UNSAFE_REVERSE",
+      "exitDenied": "UNSAFE_EXIT",
+      "farM": 7.468784332275391,
+      "homeM": 2.5850296020507812,
+      "serviceM": 4.986528396606445,
+      "minImpulseNs": 8.21132630854845,
+      "vxRange": [
+        -2.500000476837158,
+        2.100001096725464
+      ],
+      "bodyForceN": [
+        -728,
+        728
+      ],
+      "peakGrantM": 0.04236111905839708,
+      "invalidOrLatchedAck": 0,
+      "missingSupport": 0,
+      "unsupportedOrUnverifiedPowerTicks": [],
+      "calls": {
+        "rapierSteps": 1419,
+        "chassisForceWrites": 1419
+      },
+      "hostP95ms": 0.5,
+      "shadowNodeP95ms": 0.05261900000004971,
+      "a2": {
+        "compared": 1418,
+        "vRmseMps": 0.0016426679849685097,
+        "vMaxErrorMps": 0.00643117138297656,
+        "sMaxErrorM": 0.0002705839827892298
+      },
+      "b2": {
+        "stopEnvelopeObservations": 1419,
+        "actualMotorOverModelCapacity": 0,
+        "actualBrakeOverModelCapacity": 0
+      },
+      "progressive": {
+        "from": 397,
+        "at": 485,
+        "v0": 1.4718648195266724,
+        "actualM": 1.1404495239257812,
+        "a2M": 0.6024256856500777,
+        "b2M": 0.6869797221046561,
+        "a2ErrorM": -0.5380238382757035,
+        "b2ErrorM": -0.4534698018211252
+      },
+      "forward": {
+        "from": 745,
+        "at": 762,
+        "v0": 0.29999804496765137,
+        "actualM": 0.0167083740234375,
+        "a2M": 0.06085453973598426,
+        "b2M": 0.06834805886757755,
+        "a2ErrorM": 0.04414616571254676,
+        "b2ErrorM": 0.051639684844140055
+      },
+      "reverse": {
+        "from": 1284,
+        "at": 1304,
+        "v0": -0.39666634798049927,
+        "actualM": 0.02948760986328125,
+        "a2M": 0.08721882325134205,
+        "b2M": 0.09818938452482052,
+        "a2ErrorM": 0.057731213388060795,
+        "b2ErrorM": 0.06870177466153927
+      }
+    },
+    "emergency": {
+      "traceSHA": "8c1d864680d72295d4162b13aa667f38d1f2c16e26919392c8386dfb3ce24987",
+      "rows": 420,
+      "worldAndStorageUnchanged": true,
+      "noExit": "UNSAFE_EXIT",
+      "speedMps": 1.5000025033950806,
+      "brakingM": 0.34848976135253906,
+      "minImpulseNs": 8.21132630854845,
+      "vxRange": [
+        -9.976387218557647e-7,
+        1.5000025033950806
+      ],
+      "bodyForceN": [
+        -896,
+        420
+      ],
+      "peakGrantM": 0.025277817911571927,
+      "invalidOrLatchedAck": 45,
+      "missingSupport": 0,
+      "unsupportedOrUnverifiedPowerTicks": [],
+      "calls": {
+        "rapierSteps": 420,
+        "chassisForceWrites": 420
+      },
+      "hostP95ms": 0.4000000001396984,
+      "shadowNodeP95ms": 0.04302499999903375,
+      "a2": {
+        "compared": 374,
+        "vRmseMps": 0.0007626550781355271,
+        "vMaxErrorMps": 0.006429570563389348,
+        "sMaxErrorM": 0.00020592874720692933
+      },
+      "b2": {
+        "stopEnvelopeObservations": 375,
+        "actualMotorOverModelCapacity": 0,
+        "actualBrakeOverModelCapacity": 0
+      },
+      "stop": {
+        "from": 374,
+        "at": 413,
+        "v0": 1.5000025033950806,
+        "actualM": 0.34848976135253906,
+        "a2M": 0.5163775142602955,
+        "b2M": 0.6037173694549003,
+        "a2ErrorM": 0.16788775290775648,
+        "b2ErrorM": 0.2552276081023612
+      }
+    },
+    "rail-loss": {
+      "traceSHA": "db4abe614bab9dfac88259baf4b356158762a261cd8bf4cc9e0004c90b104063",
+      "rows": 459,
+      "worldAndStorageUnchanged": true,
+      "missing": {
+        "at": {
+          "x": -18,
+          "y": 142.12399291992188,
+          "z": 30.469999313354492
+        },
+        "tick": 369
+      },
+      "finalEmergency": true,
+      "finalSupport": 2,
+      "minImpulseNs": 0,
+      "vxRange": [
+        -9.976437240766245e-7,
+        1.3750020265579224
+      ],
+      "bodyForceN": [
+        -896,
+        420
+      ],
+      "peakGrantM": 0.023194476630952626,
+      "invalidOrLatchedAck": 88,
+      "missingSupport": 90,
+      "unsupportedOrUnverifiedPowerTicks": [
+        369
+      ],
+      "calls": {
+        "rapierSteps": 459,
+        "chassisForceWrites": 459
+      },
+      "hostP95ms": 0.4000000001396984,
+      "shadowNodeP95ms": 0.05424199999833945,
+      "a2": {
+        "compared": 368,
+        "vRmseMps": 0.0006648325448471482,
+        "vMaxErrorMps": 0.00642957057339379,
+        "sMaxErrorM": 0.00019835501817588863
+      },
+      "b2": {
+        "stopEnvelopeObservations": 369,
+        "actualMotorOverModelCapacity": 0,
+        "actualBrakeOverModelCapacity": 0
+      },
+      "firstLoss": {
+        "tick": 369,
+        "priorImpulses": [
+          14.376755714416504,
+          15.073087215423584,
+          14.975694417953491,
+          14.770364046096802
+        ],
+        "verifiedRails": [
+          false,
+          true
+        ],
+        "postImpulses": [
+          0,
+          17.15987753868103,
+          0,
+          14.76559567451477
+        ],
+        "hostForceX": 420,
+        "hostMode": "signed-measured-power",
+        "b2TractionN": 0,
+        "firstEmergencyTick": 370
+      }
+    }
+  },
+  "negatives": {
+    "copiedFeedbackOnly": {
+      "missingFeedback": "INVALID_INPUT",
+      "duplicateFeedback": "STALE_FEEDBACK",
+      "expiredGrant": "AUTHORITY_EXPIRED",
+      "revokedGrant": "AUTHORITY_REVOKED",
+      "sameRevisionContentChange": "AUTHORITY_CONFLICT",
+      "mismatchedBrakeRequest": "BRAKE_INEFFECTIVE"
+    },
+    "realLossCandidate": "CONTACT_LOST",
+    "rejectedMechanicalOrStaleCopies": [
+      "gear",
+      "power",
+      "brake",
+      "accepted",
+      "grant",
+      "preImpulse"
+    ]
+  },
+  "status": "HOLD: stale support on C4 rail loss, candidate not an actuator; no route-horizon lease",
+  "notRun": [
+    "real brake impairment / missing telemetry / lease withdrawal / power loss",
+    "physical hill hold",
+    "A2/B2 actuator integration",
+    "Android",
+    "release/save migration"
+  ]
+}
