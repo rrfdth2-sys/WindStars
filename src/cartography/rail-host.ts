@@ -365,7 +365,7 @@ export async function prepare({scene,renderer,camera,hero}:Host, qa?: {version:s
       network.cancel();intent.clear();driver.park();network.operate(op.slice(4),mounted);return;
     }
     if(network&&op.startsWith("dest:")){
-      intent.clear();
+      intent.clear();driver.park();
       if(op==="dest:cancel"){network.cancel();driver.park();}
       else network.destination(op.slice(5) as Destination,mounted);
       return;
@@ -453,7 +453,7 @@ export async function prepare({scene,renderer,camera,hero}:Host, qa?: {version:s
     button.onpointerdown=e=>{
       if(exitPending||transfer||isDriving!==mounted||e.button!==0||
         terminal&&["rotating","latching","fault"].includes(terminal.mechanism().stage))return;
-      if(network){network.cancel();why="";if(["rotaryBusy","liftBusy","fault"].includes(network.state().phase))return;}
+      if(network){network.cancel();why="";if(["rotaryCall","rotaryBusy","liftBusy","fault"].includes(network.state().phase))return;}
       e.preventDefault();button.setPointerCapture(e.pointerId);
       why="";intent.press(token(e.pointerId),sign);
     };
@@ -513,7 +513,7 @@ export async function prepare({scene,renderer,camera,hero}:Host, qa?: {version:s
     if(simple&&["left","right","forward","backward"].includes(key)){
       if(!e.repeat&&!exitPending&&!transfer&&(["forward","backward"].includes(key)===mounted)){
         network?.cancel();
-        if(!network||!["rotaryBusy","liftBusy","fault"].includes(network.state().phase))
+        if(!network||!["rotaryCall","rotaryBusy","liftBusy","fault"].includes(network.state().phase))
           intent.press("k:"+e.code,key==="left"||key==="backward"?-1:1);
       }
     }else if(key==="left"||key==="right")held=key;
@@ -639,6 +639,7 @@ export async function prepare({scene,renderer,camera,hero}:Host, qa?: {version:s
       c.networkGatePorts=device.ports.join(",");c.networkBedGap=device.gapM.toFixed(6);
       c.networkOrdinal=String(net.hub.ordinal);c.networkTurn=String(net.hub.turnSign);
       c.networkBedHeld=String(net.hub.held);c.networkPortRole=net.hub.alignedRole;
+      c.networkCallPort=net.callPort??"";
       c.networkPortLabel=ridgeNetwork.hub.map.get(net.hub.aligned)?.label??"";
       c.networkSigns=Object.values(device.signs).map(x=>x.title+":"+x.status).join("|");
       c.networkForkArrow=device.fork.display;c.networkForkStatus=device.fork.status;
@@ -785,12 +786,13 @@ export async function prepare({scene,renderer,camera,hero}:Host, qa?: {version:s
         }
       }
     }
-    const networkTips=net?(why||net.note||(net.phase==="rotaryBusy"?"转盘转动 · 锁住车轮":net.phase==="liftBusy"?"升降台运行 · 锁住车辆":
+    const networkTips=net?(why||net.note||(net.phase==="rotaryCall"?"转盘空载转向"+net.callerName+" · 请在入口外等待":net.phase==="rotaryBusy"?"转盘转动 · 锁住车轮":net.phase==="liftBusy"?"升降台运行 · 锁住车辆":
       net.phase==="fault"?"机械未对齐 · 已锁停":net.phase==="rotaryReady"?"已停稳 · 请选择转盘出口":
       net.phase==="rotaryDocked"?"转盘 "+net.hub.ordinal+"/"+net.hub.portCount+" · "+(ridgeNetwork.hub.map.get(net.hub.aligned)?.label??"")+
         (net.hub.alignedRole==="in"?" · 仅进场，可继续左右转":" · 出口已锁定，可驶离或继续左右转"):
       net.phase==="forkSwitch"?"机械切换中 · 已收动力":net.phase==="forkReady"?"岔口驿站 · 请选择低环或高环":net.phase==="liftReady"?"居中停稳 · 可以升降":
       net.arrived?net.stationNames[net.arrived]+" · 已到达":!seated?(canBoard?"靠近停稳的矿车 · 可上车":"摇杆移动 · 拖动画面转视角"):
+      net.options.some(x=>x.id==="call-hub")?(net.target?"已停在入口外 · 自动召唤转盘":"已停在入口外 · 可召唤转盘"):
       net.target?"自动前往 "+net.stationNames[net.target]+" · 按驾驶键随时接管":
       driver.view().label==="REVERSAL_BRAKE"?"正在制动 · 停稳前不会换向":
       driver.view().label==="DWELL"?"停稳 · 等待安全换向":

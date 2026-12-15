@@ -8,7 +8,7 @@ type Data=ReturnType<typeof compileNetworkRecipe>;
 export type NetworkLeg=keyof Data["paths"];
 export type Destination="arrival"|"ridge"|"junction";
 type Arrived=Destination|"home";
-type Phase="road"|"rotaryReady"|"rotaryBusy"|"rotaryDocked"|"forkReady"|"forkSwitch"|"liftReady"|"liftBusy"|"station"|"fault";
+type Phase="road"|"rotaryReady"|"rotaryCall"|"rotaryBusy"|"rotaryDocked"|"forkReady"|"forkSwitch"|"liftReady"|"liftBusy"|"station"|"fault";
 type DriverMode="drive"|"hold"|"manual";
 const dot=(a:RailVec,b:RailVec)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
 const startPort:Partial<Record<NetworkLeg,string>>={return:"west-return",fanout:"east-loop"};
@@ -20,6 +20,8 @@ const ids=["outbound","return","fanout","bypass","toLift","ridge","closure"] as 
 const has=(x:string):x is NetworkLeg=>(ids as readonly string[]).includes(x);
 export const networkReverseCapMps=1.25;
 const tailClearance=railCartPreset.occupiedHalfM+.24;
+const rotaryBlock="rotary.port.not.aligned";
+const callEnvelopeM=Math.hypot(railCartPreset.occupiedHalfM,1.145)+.22;
 
 // Stop one complete vehicle envelope short of a moving deck or a shared
 // junction. A driver can back within the current clear segment, never reverse
@@ -70,15 +72,20 @@ export function createRailNetworkCart(query:(from:number,to:number,path:Data["pa
   const bed=rotaryBed(data.hub,"west-in");
   const lift=createRailLift(data.lift),fork=junctionActuation();
   let forkPick:RailBranch|null=null,forkLane:NetworkLeg|null=null;
-  let ridgeStopAllowed=false;
+  let ridgeStopAllowed=false,callPort:string|null=null,callRetry=0;
+  const entryLimit=(leg:NetworkLeg)=>data.paths[leg].lengthM-data.hub.radiusM-callEnvelopeM;
   function road(leg:NetworkLeg,s:number) {
     const route=data.paths[leg];
     const line={...data.representative,routes:{main:route,siding:route}};
     return createRailCart(line,(a,b)=>{
       const port=endPort[leg];
-      const limit=route.lengthM-data.hub.radiusM-1.78;
+      const limit=entryLimit(leg);
       if(b>a&&port&&!bed.lockedAt(port)&&b>limit){
-        return {freeM:Math.max(0,Math.min(b-a,limit-a)),blockerId:"rotary.port.not.aligned"};
+        // Observe the real walkway/approach first; the intentional stop
+        // boundary must never hide a genuine intervening physical blocker.
+        const stop=Math.max(a,limit),seen=query(a,stop,route),span=stop-a;
+        if(!seen||seen.blockerId!==null||!Number.isFinite(seen.freeM)||Math.abs(seen.freeM-span)>1e-6)return seen;
+        return {freeM:span,blockerId:rotaryBlock};
       }
       const liftLimit=route.lengthM-data.lift.deckLengthM*.5-1.65;
       if(b>a&&leg==="toLift"&&!lift.view().boardOpen&&b>liftLimit)
@@ -136,7 +143,35 @@ export function createRailNetworkCart(query:(from:number,to:number,path:Data["pa
     }
     return null;
   }
+  function callCandidate(){
+    const entry=endPort[id],v=active.view(),h=bed.view();
+    if(phase!=="road"||!entry||data.hub.map.get(entry)?.role!=="in"||
+      h.held||h.phase!=="locked"||bed.lockedAt(entry)||onDeck()||
+      v.v!==0||v.direction!==1||v.reason==="EMERGENCY"||v.reason==="QUERY_FAULT"||
+      v.blockedBy&&v.blockedBy!==rotaryBlock)return null;
+    const limit=entryLimit(id),p=active.at(1).position,c=data.hub.center;
+    if(v.s<limit-2.8||v.s>limit+.001||Math.hypot(p[0]-c[0],p[2]-c[2])<data.hub.radiusM+callEnvelopeM-.01)return null;
+    return {entry,limit,s:v.s};
+  }
+  function callEmpty(aboard:boolean){
+    const q=callCandidate();
+    if(!aboard||!q){note="停稳并离开转盘范围后才能召唤";return false;}
+    // Terminal rocker can move only when all of this car is outside and
+    // the accessible approach from its current position is actually clear.
+    const to=Math.max(q.s,q.limit-.025);
+    try{
+      const a=query(q.s,to,data.paths[id]);
+      if(!a||a.blockerId!==null||!Number.isFinite(a.freeM)||Math.abs(a.freeM-(to-q.s))>1e-6){
+        note="进路有障碍 · 无法召唤转盘";callRetry=.32;return false;
+      }
+    }catch{note="进路检测异常 · 转盘未解锁";callRetry=.32;return false;}
+    if(!bed.begin(q.entry,null)){note="转盘占用或运行中";return false;}
+    active.input("brake");
+    callPort=q.entry;callRetry=0;phase="rotaryCall";note="";
+    return true;
+  }
   function operate(next:string,aboard:boolean){
+    if(next==="call-hub")return callEmpty(aboard);
     if(!aboard||!stopped()){note="先在可操作处停车";return false;}
     const capture=deckCapture();
     if(capture&&(phase==="rotaryReady"||phase==="rotaryDocked"||phase==="road")){
@@ -172,7 +207,7 @@ export function createRailNetworkCart(query:(from:number,to:number,path:Data["pa
     note="道岔、转盘或升降台此刻不可操作";return false;
   }
   function step(dt:number,aboard=true){
-    bed.step(dt);
+    bed.step(dt);callRetry=Math.max(0,callRetry-dt);
     const forkChanging=fork.step(forkPick,dt);
     if(phase==="forkSwitch"&&!forkChanging&&forkLane){
       const choice=forkLane;forkLane=null;
@@ -186,7 +221,14 @@ export function createRailNetworkCart(query:(from:number,to:number,path:Data["pa
     }else{
       lift.step(dt,{aboard:false,sM:99,vMps:0,clear:true});
     }
-    if(phase==="rotaryBusy"){
+    if(phase==="rotaryCall"){
+      const v=bed.view(),entry=endPort[id];
+      if(v.phase==="fault"||v.held||!entry||callPort!==entry){
+        faultPose=active.at(1);phase="fault";note="空载转盘未能对齐 · 已锁停";callPort=null;target=null;plan=[];
+      }else if(bed.lockedAt(entry)&&!v.noseOut&&v.gapM<.025){
+        callPort=null;phase="road";wait=0;note="";
+      }
+    }else if(phase==="rotaryBusy"){
       const v=bed.view();
       if(v.phase==="fault"){faultPose=pose(1);phase="fault";note="转盘未对齐 · 已锁停";target=null;plan=[];}
       else if(bed.alignedAt(v.target)){phase="rotaryDocked";}
@@ -232,9 +274,13 @@ export function createRailNetworkCart(query:(from:number,to:number,path:Data["pa
       if(leg)operate(leg,aboard);
       autoStage="hold";return autoStage;
     }
+    if(phase==="rotaryCall"){autoStage="hold";return autoStage;}
     if(phase==="road"){
-      const blocker=active.view().blockedBy;
-      if(blocker){autoStage="hold";return autoStage;}
+      const before=active.view(),entry=endPort[id];
+      if(entry&&!bed.lockedAt(entry)&&before.v===0&&callCandidate()&&callRetry===0){
+        callEmpty(aboard);autoStage="hold";return autoStage;
+      }
+      if(before.blockedBy){autoStage="hold";return autoStage;}
       autoStage="drive";return autoStage;
     }
     const next=plan[1];
@@ -301,6 +347,7 @@ export function createRailNetworkCart(query:(from:number,to:number,path:Data["pa
     return active.input(cmd);
   }
   function options(){
+    if(callCandidate())return [{id:"call-hub",label:"召唤转盘"}];
     if(deckCapture()){
       const turns=[{id:"turn-left",label:"左转"},{id:"turn-right",label:"右转"}];
       if(phase==="rotaryReady")return [...turns,{id:"return",label:"转向归谷站"},{id:"fanout",label:"转向东侧双环"}];
@@ -320,6 +367,7 @@ export function createRailNetworkCart(query:(from:number,to:number,path:Data["pa
       return {...o,...d,travelM:travel,tick:o.tick+serial*100000,switchContext:false};
     },
     state(alpha=1){return {id:phase==="rotaryDocked"&&pending?pending:id,phase,note,arrived,target,plan:[...plan],options:options(),
+      callPort,callerName:callPort?data.hub.map.get(callPort)?.label??"":null,
       autoStage,backing:networkBackingCorridor(data,id,active.view().s),cycles:{...cycles},hub:bed.view(alpha),lift:lift.view(),stationNames:named,serial,
       fork:fork.view(),forkBusy:phase==="forkSwitch",forkOccupied:(id==="bypass"||id==="toLift")&&
         active.view().s>3.0&&active.view().s<7.2,

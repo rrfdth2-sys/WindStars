@@ -28,7 +28,7 @@ export function createHoldDriver(cart:Cart){
   let label:"COAST"|"DRIVE"|"REVERSAL_BRAKE"|"DWELL"|"PARK"|"SAFETY"="PARK";
   return {
     park(){
-      parking=true;dwell=0;staged=0;cart.input("brake");
+      parking=true;dwell=0;staged=0;obstacleLock=false;cart.input("brake");
     },
     apply(sign:Direction, dt:number){
       const v=cart.view();

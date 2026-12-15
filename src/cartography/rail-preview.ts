@@ -37,7 +37,7 @@ async function launch(){
   const layout=sessionStorage.getItem(layoutKey)??"network";
   const switchPreview=()=>{sessionStorage.setItem(layoutKey,layout==="network"?"junction":layout==="junction"?"terminal":"network");location.reload();};
   const rail=await prepare({scene,renderer,camera,hero},
-    {version:"QA 9",freeDrive:true,threeD:true,freeCamera:true,analogWalk:true,terminalPreview:layout==="terminal",
+    {version:"QA 10",freeDrive:true,threeD:true,freeCamera:true,analogWalk:true,terminalPreview:layout==="terminal",
       networkPreview:layout==="network",junctionSignal:layout==="junction",restart:()=>location.reload(),switchPreview});
   let last=performance.now(),acc=0,first=true;
   function frame(now:number){
