@@ -1,0 +1,1290 @@
+{
+  "schema": "windstars.ravine.habitat-release-note.1",
+  "source": "725b7f89b0d6362763ba1568e8f13852fb8ecf6e",
+  "baseline": "1c5ade089be135e6c86271e6bd112f884de28fb0",
+  "method": "Native RAF touch and WebGL in production Chromium/SwiftShader; no manual photo manipulation; repeated synthetic v2 fixtures",
+  "status": "PASS scoped visual and ground checks",
+  "android": "NOT RUN",
+  "signing": "NOT RUN",
+  "admission": "HOLD",
+  "jointS4": "NOT RUN on this isolated branch; route and water are protected",
+  "preservedEvidence": "Reuse the e7a520b full round trip where unchanged: timber, 116 anchors and 37705 footing/bank/river queries bit-for-bit. Not a rerun.",
+  "assets": {
+    "unmodifiedFiles": 68,
+    "previousWeb": {
+      "files": 71,
+      "bytes": 19794733,
+      "sha256": "4c9190701094f697b48e0b0c49a199c73e0738fc3e65fab70335c7c55054d726"
+    },
+    "newWeb": {
+      "files": 71,
+      "bytes": 19798849,
+      "sha256": "8f2cf1fd381ca3f8aecbe3054603c972f6d35beffe4ca4db7ae57a151e90028d"
+    },
+    "webDelta": 4116,
+    "samePrivate": 38
+  },
+  "priorFailures": [
+    {
+      "draft": "habitat1",
+      "finding": "Before protecting whole triangles, one off-walk sample in extended buffer: x162,z17.2, route distance 5.9093 m, delta -0.041064 m",
+      "resolved": "Exact 7.5 m vertex envelope preserves all closest wet and dry route samples."
+    },
+    {
+      "draft": "habitat2",
+      "finding": "Smooth analytical y diverged from mesh/real Rapier face by up to 0.076702 m under shrubs",
+      "resolved": "Root and slope now use the same vertex triangles as collision; tested at centre and four footprint offsets."
+    }
+  ],
+  "viewComparison": {
+    "measurements": [
+      {
+        "view": "opposite",
+        "deltaMetres": 0.00010412097216763444,
+        "counts": [
+          {
+            "draws": 219,
+            "tris": 511737,
+            "colliders": 857
+          },
+          {
+            "draws": 221,
+            "tris": 547597,
+            "colliders": 860
+          }
+        ]
+      },
+      {
+        "view": "upward",
+        "deltaMetres": 3.533746206979543e-05,
+        "counts": [
+          {
+            "draws": 97,
+            "tris": 411915,
+            "colliders": 864
+          },
+          {
+            "draws": 99,
+            "tris": 455420,
+            "colliders": 871
+          }
+        ]
+      },
+      {
+        "view": "crest",
+        "deltaMetres": 4.5935037913483794e-05,
+        "counts": [
+          {
+            "draws": 1505,
+            "tris": 1559959,
+            "colliders": 854
+          },
+          {
+            "draws": 1509,
+            "tris": 1587719,
+            "colliders": 856
+          }
+        ]
+      }
+    ],
+    "old": {
+      "schema": "windstars.v01-f.private-blackbox.1",
+      "lane": "habitat",
+      "browser": "158.0.8127.0",
+      "status": "PASS scoped WebGL only",
+      "platform": "Chromium / SwiftShader mobile touch emulation, native RAF, not Android",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "entry": "https://appassets.androidplatform.net/index.html",
+      "payload": {
+        "files": 71,
+        "bytes": 19794733,
+        "sha256": "4c9190701094f697b48e0b0c49a199c73e0738fc3e65fab70335c7c55054d726"
+      },
+      "fixture": "Isolated synthetic save v2, never session storage; no gameplay hooks",
+      "admission": "HOLD",
+      "signing": "NOT RUN",
+      "android": "NOT RUN",
+      "runs": [
+        {
+          "key": "opposite",
+          "position": {
+            "region": "windstars.base.site.jade",
+            "layer": "L0",
+            "xyz": [
+              37,
+              11.560021708771552,
+              -42.97366230699256
+            ],
+            "yaw": 2.2363237705203995
+          },
+          "files": 63,
+          "privateFiles": 38,
+          "bytes": 19776037,
+          "errors": [],
+          "images": {
+            "opposite-habitat.png": "fefc394b4a0160d4ebc8125088b5af6cc4abdaa38017cbfb5ebaff38eb56d17c"
+          },
+          "samples": [
+            {
+              "label": "ready",
+              "place": "碧峡栈道",
+              "layer": "L0  ·  16 m",
+              "context": "",
+              "perf": "0.8 FPS  1195.0 ms\n219 次绘制  511845 三角面\n25 刚体  857 碰撞体\n100% 分辨率  197.9 MB JS",
+              "canvas": [
+                725,
+                335
+              ],
+              "memory": 210364832,
+              "t": 23594
+            },
+            {
+              "label": "habitat",
+              "place": "碧峡栈道",
+              "layer": "L0  ·  16 m",
+              "context": "",
+              "perf": "1.9 FPS  530.5 ms\n219 次绘制  511737 三角面\n25 刚体  857 碰撞体\n100% 分辨率  120.9 MB JS",
+              "canvas": [
+                725,
+                335
+              ],
+              "memory": 125008072,
+              "t": 37706
+            }
+          ],
+          "boot": {
+            "ready": true,
+            "time": 22783,
+            "active": "https://appassets.androidplatform.net/index.html",
+            "noDebug": true,
+            "trialFree": true,
+            "webgl": true
+          },
+          "world": [
+            144,
+            15.675642623901368,
+            -8.001647949218743
+          ],
+          "final": {
+            "region": "windstars.base.site.jade",
+            "layer": "L0",
+            "xyz": [
+              37,
+              11.574351348876954,
+              -42.978974272934934
+            ],
+            "yaw": 2.2363237705203995
+          }
+        },
+        {
+          "key": "upward",
+          "position": {
+            "region": "windstars.base.site.jade",
+            "layer": "L0",
+            "xyz": [
+              54.28999999999999,
+              5.571,
+              -24.54529115526963
+            ],
+            "yaw": 1.696
+          },
+          "files": 63,
+          "privateFiles": 38,
+          "bytes": 19776037,
+          "errors": [],
+          "images": {
+            "upward-habitat.png": "bc70f9807cfcd2e847cd409f4d06bcbda8a60cd2d50a237474bae94ed7ab7036"
+          },
+          "samples": [
+            {
+              "label": "ready",
+              "place": "碧峡栈道",
+              "layer": "L0  ·  10 m",
+              "context": "",
+              "perf": "5.6 FPS  178.1 ms\n131 次绘制  410790 三角面\n25 刚体  864 碰撞体\n100% 分辨率  183.5 MB JS",
+              "canvas": [
+                725,
+                335
+              ],
+              "memory": 195686241,
+              "t": 18089
+            },
+            {
+              "label": "habitat",
+              "place": "碧峡栈道",
+              "layer": "L0  ·  10 m",
+              "context": "",
+              "perf": "5.4 FPS  186.1 ms\n66 次绘制  343783 三角面\n25 刚体  864 碰撞体\n100% 分辨率  197.3 MB JS",
+              "canvas": [
+                725,
+                335
+              ],
+              "memory": 206943688,
+              "t": 26606
+            }
+          ],
+          "boot": {
+            "ready": true,
+            "time": 17628,
+            "active": "https://appassets.androidplatform.net/index.html",
+            "noDebug": true,
+            "trialFree": true,
+            "webgl": true
+          },
+          "world": [
+            161.28932189941406,
+            9.674580230712891,
+            10.428750991821296
+          ],
+          "swipe": {
+            "start": [
+              506,
+              312
+            ],
+            "end": [
+              506,
+              77
+            ],
+            "read": [
+              77
+            ]
+          },
+          "final": {
+            "region": "windstars.base.site.jade",
+            "layer": "L0",
+            "xyz": [
+              54.2864990234375,
+              5.573981323242188,
+              -24.54331200334265
+            ],
+            "yaw": 1.696
+          }
+        },
+        {
+          "key": "crest",
+          "position": {
+            "region": "windstars.base.network.creekwind",
+            "layer": "L0",
+            "xyz": [
+              251,
+              56.16825269398553,
+              45
+            ],
+            "yaw": -1.03
+          },
+          "files": 63,
+          "privateFiles": 38,
+          "bytes": 19776037,
+          "errors": [],
+          "images": {
+            "crest-habitat.png": "9a0e69947f602636b4527a472af1b28c65709b0547f978a6f387cf853984ad32"
+          },
+          "samples": [
+            {
+              "label": "ready",
+              "place": "溪风村",
+              "layer": "L0  ·  56 m",
+              "context": "",
+              "perf": "1.5 FPS  665.9 ms\n1563 次绘制  1604295 三角面\n25 刚体  854 碰撞体\n100% 分辨率  179.8 MB JS",
+              "canvas": [
+                725,
+                335
+              ],
+              "memory": 193757078,
+              "t": 14604
+            },
+            {
+              "label": "habitat",
+              "place": "溪风村",
+              "layer": "L0  ·  56 m",
+              "context": "",
+              "perf": "1.7 FPS  580.5 ms\n1505 次绘制  1559959 三角面\n25 刚体  854 碰撞体\n100% 分辨率  194.7 MB JS",
+              "canvas": [
+                725,
+                335
+              ],
+              "memory": 208413928,
+              "t": 25942
+            }
+          ],
+          "boot": {
+            "ready": true,
+            "time": 14304,
+            "active": "https://appassets.androidplatform.net/index.html",
+            "noDebug": true,
+            "trialFree": true,
+            "webgl": true
+          },
+          "world": [
+            250.9994659423828,
+            56.169876708984376,
+            45
+          ],
+          "final": {
+            "region": "windstars.base.network.creekwind",
+            "layer": "L0",
+            "xyz": [
+              250.99790954589844,
+              56.169720306396485,
+              45
+            ],
+            "yaw": -1.03
+          }
+        }
+      ],
+      "scope": "Habitat only: same controls on a dry opposite lip, intact plank and upper ridge. No full village or Android test."
+    },
+    "newUpwardControl": {
+      "schema": "windstars.v01-f.private-blackbox.1",
+      "lane": "habitat",
+      "browser": "158.0.8127.0",
+      "status": "PASS scoped WebGL only",
+      "platform": "Chromium / SwiftShader mobile touch emulation, native RAF, not Android",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "entry": "https://appassets.androidplatform.net/index.html",
+      "payload": {
+        "files": 71,
+        "bytes": 19794733,
+        "sha256": "4c9190701094f697b48e0b0c49a199c73e0738fc3e65fab70335c7c55054d726"
+      },
+      "fixture": "Isolated synthetic save v2, never session storage; no gameplay hooks",
+      "admission": "HOLD",
+      "signing": "NOT RUN",
+      "android": "NOT RUN",
+      "runs": [
+        {
+          "key": "upward",
+          "position": {
+            "region": "windstars.base.site.jade",
+            "layer": "L0",
+            "xyz": [
+              54.28999999999999,
+              5.571,
+              -24.54529115526963
+            ],
+            "yaw": 1.78
+          },
+          "files": 63,
+          "privateFiles": 38,
+          "bytes": 19776037,
+          "errors": [],
+          "images": {
+            "upward-habitat.png": "3833ad5aad8622c9537c05cb8fd415d48eb391b4e6a816c83997f94d298a51e4"
+          },
+          "samples": [
+            {
+              "label": "ready",
+              "place": "碧峡栈道",
+              "layer": "L0  ·  10 m",
+              "context": "",
+              "perf": "4.6 FPS  217.4 ms\n130 次绘制  411334 三角面\n25 刚体  864 碰撞体\n100% 分辨率  175.7 MB JS",
+              "canvas": [
+                725,
+                335
+              ],
+              "memory": 187055810,
+              "t": 13779
+            },
+            {
+              "label": "habitat",
+              "place": "碧峡栈道",
+              "layer": "L0  ·  10 m",
+              "context": "",
+              "perf": "5.5 FPS  183.3 ms\n97 次绘制  411915 三角面\n25 刚体  864 碰撞体\n100% 分辨率  187.6 MB JS",
+              "canvas": [
+                725,
+                335
+              ],
+              "memory": 198528641,
+              "t": 21567
+            }
+          ],
+          "boot": {
+            "ready": true,
+            "time": 13528,
+            "active": "https://appassets.androidplatform.net/index.html",
+            "noDebug": true,
+            "trialFree": true,
+            "webgl": true
+          },
+          "world": [
+            161.28948974609375,
+            9.674507751464844,
+            10.428656578063972
+          ],
+          "swipe": {
+            "start": [
+              506,
+              312
+            ],
+            "end": [
+              506,
+              132
+            ],
+            "read": [
+              132
+            ]
+          },
+          "final": {
+            "region": "windstars.base.site.jade",
+            "layer": "L0",
+            "xyz": [
+              54.286651611328125,
+              5.5739088439941415,
+              -24.543397834031126
+            ],
+            "yaw": 1.78
+          }
+        }
+      ],
+      "scope": "Habitat only, same station and touch input. No full village or Android test.",
+      "views": [
+        "upward"
+      ]
+    },
+    "after": {
+      "schema": "windstars.v01-f.private-blackbox.1",
+      "lane": "habitat",
+      "browser": "158.0.8127.0",
+      "status": "PASS scoped WebGL only",
+      "platform": "Chromium / SwiftShader mobile touch emulation, native RAF, not Android",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "entry": "https://appassets.androidplatform.net/index.html",
+      "payload": {
+        "files": 71,
+        "bytes": 19798849,
+        "sha256": "8f2cf1fd381ca3f8aecbe3054603c972f6d35beffe4ca4db7ae57a151e90028d"
+      },
+      "fixture": "Isolated synthetic save v2, never session storage; no gameplay hooks",
+      "admission": "HOLD",
+      "signing": "NOT RUN",
+      "android": "NOT RUN",
+      "runs": [
+        {
+          "key": "opposite",
+          "position": {
+            "region": "windstars.base.site.jade",
+            "layer": "L0",
+            "xyz": [
+              37,
+              11.560021708771552,
+              -42.97366230699256
+            ],
+            "yaw": 2.2363237705203995
+          },
+          "files": 63,
+          "privateFiles": 38,
+          "bytes": 19780153,
+          "errors": [],
+          "images": {
+            "opposite-habitat.png": "3ed8a391a7d6b255eab820ad034c52ef773144469e8fc3d8b17a80cbd11af219"
+          },
+          "samples": [
+            {
+              "label": "ready",
+              "place": "碧峡栈道",
+              "layer": "L0  ·  16 m",
+              "context": "",
+              "perf": "3.4 FPS  298.3 ms\n221 次绘制  547705 三角面\n25 刚体  860 碰撞体\n100% 分辨率  189.0 MB JS",
+              "canvas": [
+                725,
+                335
+              ],
+              "memory": 200949014,
+              "t": 12955
+            },
+            {
+              "label": "habitat",
+              "place": "碧峡栈道",
+              "layer": "L0  ·  16 m",
+              "context": "",
+              "perf": "2.9 FPS  341.6 ms\n221 次绘制  547597 三角面\n25 刚体  860 碰撞体\n100% 分辨率  162.5 MB JS",
+              "canvas": [
+                725,
+                335
+              ],
+              "memory": 171360459,
+              "t": 21053
+            }
+          ],
+          "boot": {
+            "ready": true,
+            "time": 12332,
+            "active": "https://appassets.androidplatform.net/index.html",
+            "noDebug": true,
+            "trialFree": true,
+            "webgl": true
+          },
+          "world": [
+            144,
+            15.67569221496582,
+            -8.001556396484368
+          ],
+          "final": {
+            "region": "windstars.base.site.jade",
+            "layer": "L0",
+            "xyz": [
+              37,
+              11.574456253051759,
+              -42.97882168504431
+            ],
+            "yaw": 2.2363237705203995
+          }
+        },
+        {
+          "key": "upward",
+          "position": {
+            "region": "windstars.base.site.jade",
+            "layer": "L0",
+            "xyz": [
+              54.28999999999999,
+              5.571,
+              -24.54529115526963
+            ],
+            "yaw": 1.78
+          },
+          "files": 63,
+          "privateFiles": 38,
+          "bytes": 19780153,
+          "errors": [],
+          "images": {
+            "upward-habitat.png": "84019a2b123ad719e72c6dc3425d0fa30a6fcbb6c0fde3e9fd48084a82c0850a"
+          },
+          "samples": [
+            {
+              "label": "ready",
+              "place": "碧峡栈道",
+              "layer": "L0  ·  10 m",
+              "context": "",
+              "perf": "5.4 FPS  184.4 ms\n134 次绘制  455942 三角面\n25 刚体  871 碰撞体\n100% 分辨率  198.3 MB JS",
+              "canvas": [
+                725,
+                335
+              ],
+              "memory": 210987929,
+              "t": 10993
+            },
+            {
+              "label": "habitat",
+              "place": "碧峡栈道",
+              "layer": "L0  ·  10 m",
+              "context": "",
+              "perf": "4.7 FPS  213.9 ms\n99 次绘制  455420 三角面\n25 刚体  871 碰撞体\n100% 分辨率  205.7 MB JS",
+              "canvas": [
+                725,
+                335
+              ],
+              "memory": 217975581,
+              "t": 18820
+            }
+          ],
+          "boot": {
+            "ready": true,
+            "time": 10638,
+            "active": "https://appassets.androidplatform.net/index.html",
+            "noDebug": true,
+            "trialFree": true,
+            "webgl": true
+          },
+          "world": [
+            161.28945922851562,
+            9.674502983093262,
+            10.428673744201667
+          ],
+          "swipe": {
+            "start": [
+              506,
+              312
+            ],
+            "end": [
+              506,
+              132
+            ],
+            "read": [
+              132
+            ]
+          },
+          "final": {
+            "region": "windstars.base.site.jade",
+            "layer": "L0",
+            "xyz": [
+              54.28643798828125,
+              5.573970832824708,
+              -24.54327767106726
+            ],
+            "yaw": 1.78
+          }
+        },
+        {
+          "key": "crest",
+          "position": {
+            "region": "windstars.base.network.creekwind",
+            "layer": "L0",
+            "xyz": [
+              251,
+              56.16825269398553,
+              45
+            ],
+            "yaw": -1.03
+          },
+          "files": 63,
+          "privateFiles": 38,
+          "bytes": 19780153,
+          "errors": [],
+          "images": {
+            "crest-habitat.png": "f1ca93452f5e2c5a3750364aa4c7e2202086374b8a547d2806c2a1aa4dfaf1c1"
+          },
+          "samples": [
+            {
+              "label": "ready",
+              "place": "溪风村",
+              "layer": "L0  ·  56 m",
+              "context": "",
+              "perf": "1.5 FPS  651.2 ms\n1567 次绘制  1632055 三角面\n25 刚体  856 碰撞体\n100% 分辨率  215.1 MB JS",
+              "canvas": [
+                725,
+                335
+              ],
+              "memory": 231026582,
+              "t": 13701
+            },
+            {
+              "label": "habitat",
+              "place": "溪风村",
+              "layer": "L0  ·  56 m",
+              "context": "",
+              "perf": "2.0 FPS  488.9 ms\n1509 次绘制  1587719 三角面\n25 刚体  856 碰撞体\n100% 分辨率  163.7 MB JS",
+              "canvas": [
+                725,
+                335
+              ],
+              "memory": 172755577,
+              "t": 24011
+            }
+          ],
+          "boot": {
+            "ready": true,
+            "time": 13265,
+            "active": "https://appassets.androidplatform.net/index.html",
+            "noDebug": true,
+            "trialFree": true,
+            "webgl": true
+          },
+          "world": [
+            250.99942016601562,
+            56.16987289428711,
+            45
+          ],
+          "final": {
+            "region": "windstars.base.network.creekwind",
+            "layer": "L0",
+            "xyz": [
+              250.9980926513672,
+              56.16973556518555,
+              45
+            ],
+            "yaw": -1.03
+          }
+        }
+      ],
+      "scope": "Habitat only, same station and touch input. No full village or Android test.",
+      "views": [
+        "opposite",
+        "upward",
+        "crest"
+      ]
+    }
+  },
+  "contact": {
+    "schema": "windstars.ravine.habitat-qa.1",
+    "old": "e7a520b/1c5ade0",
+    "districtSHA": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+    "status": "PASS scoped SSR and real Rapier terrain only",
+    "android": "NOT RUN",
+    "admission": "HOLD",
+    "habitatSites": 13,
+    "changedMetreVertices": 226,
+    "maximumCutMetres": 0.8200000000000003,
+    "fill": 0,
+    "cutSum": 45.76996296989898,
+    "originalSteep": 7642,
+    "unchangedSteep": 7580,
+    "tintedVertices": 465,
+    "gentleBefore": 273,
+    "gentleAfter": 298,
+    "exactProtected": 37705,
+    "sameTimber": "1c8cac4b8fab880bf4cec17bc35b53389c05a99d5e9af03b59e3c951bb8ff0d2",
+    "oldFootingProbes": [
+      [
+        144,
+        15.648021708771552,
+        -8
+      ],
+      [
+        161.29,
+        9.658999999999999,
+        10.428371151722928
+      ],
+      [
+        251,
+        56.15625269398553,
+        45
+      ],
+      [
+        296,
+        20.2231502532959,
+        66
+      ]
+    ],
+    "newTrees": 8,
+    "newBushes": 22,
+    "newCreviceFerns": 14,
+    "roots": [
+      {
+        "kind": "tree",
+        "model": "Pine_5",
+        "xyz": [
+          151.49893180165023,
+          12.481607116935743,
+          34.69061418214015
+        ],
+        "grade": 0.583577533508221,
+        "embed": 0.16999999999999993,
+        "rapierRootGap": 1.7285346984863281e-06
+      },
+      {
+        "kind": "tree",
+        "model": "Pine_5",
+        "xyz": [
+          164.01921905472122,
+          27.07003088440881,
+          27.88612995890645
+        ],
+        "grade": 0.4739560553202308,
+        "embed": 0.1700000000000017,
+        "rapierRootGap": 2.2649765014648438e-06
+      },
+      {
+        "kind": "tree",
+        "model": "Pine_5",
+        "xyz": [
+          165.55800466238404,
+          29.671771251651037,
+          34.97144611495889
+        ],
+        "grade": 0.4547861143841216,
+        "embed": 0.1700000000000017,
+        "rapierRootGap": 1.1324882507324219e-06
+      },
+      {
+        "kind": "tree",
+        "model": "CommonTree_5",
+        "xyz": [
+          172.67528699729425,
+          22.277695020126234,
+          27.742057079936174
+        ],
+        "grade": 0.5556782360133349,
+        "embed": 0.1700000000000017,
+        "rapierRootGap": 2.2649765014648438e-06
+      },
+      {
+        "kind": "tree",
+        "model": "Pine_5",
+        "xyz": [
+          185.37912238457358,
+          39.802263191411015,
+          27.064278864248145
+        ],
+        "grade": 0.40405059796709664,
+        "embed": 0.1700000000000017,
+        "rapierRootGap": 1.1920928955078125e-06
+      },
+      {
+        "kind": "tree",
+        "model": "Pine_5",
+        "xyz": [
+          186.65644142083727,
+          44.87573741832658,
+          37.30908651161995
+        ],
+        "grade": 0.35008009471005164,
+        "embed": 0.1700000000000017,
+        "rapierRootGap": 3.0994415283203125e-06
+      },
+      {
+        "kind": "tree",
+        "model": "CommonTree_5",
+        "xyz": [
+          196.07660045561784,
+          27.92838320567928,
+          24.707290131295657
+        ],
+        "grade": 0.43252175775141133,
+        "embed": 0.1700000000000017,
+        "rapierRootGap": 1.3113021850585938e-06
+      },
+      {
+        "kind": "tree",
+        "model": "Pine_5",
+        "xyz": [
+          231.42119540362268,
+          47.30851955465257,
+          36.251224416461525
+        ],
+        "grade": 0.49484953122928277,
+        "embed": 0.1700000000000017,
+        "rapierRootGap": 2.6226043701171875e-06
+      },
+      {
+        "kind": "bush",
+        "model": "Bush_Common_Flowers",
+        "xyz": [
+          150.00532005249505,
+          11.675467217335196,
+          27.726787049398425
+        ],
+        "grade": 0.25183588851842287,
+        "embed": 0.07199999999999918,
+        "rapierRootGap": 1.0728836059570312e-06
+      },
+      {
+        "kind": "bush",
+        "model": "Bush_Common_Flowers",
+        "xyz": [
+          165.05979311858516,
+          26.094280419294716,
+          23.058007546441264
+        ],
+        "grade": 0.21110268852193892,
+        "embed": 0.07199999999999918,
+        "rapierRootGap": 7.152557373046875e-07
+      },
+      {
+        "kind": "bush",
+        "model": "Bush_Common_Flowers",
+        "xyz": [
+          172.80691093021295,
+          26.244565468588608,
+          35.56291857522286
+        ],
+        "grade": 0.3771851396496471,
+        "embed": 0.07199999999999918,
+        "rapierRootGap": 1.6689300537109375e-06
+      },
+      {
+        "kind": "bush",
+        "model": "Bush_Common_Flowers",
+        "xyz": [
+          172.26861040363153,
+          21.126841464535428,
+          17.88937490413258
+        ],
+        "grade": 0.4937630150078829,
+        "embed": 0.07199999999999918,
+        "rapierRootGap": 3.3974647521972656e-06
+      },
+      {
+        "kind": "bush",
+        "model": "Bush_Common_Flowers",
+        "xyz": [
+          188.0543975817307,
+          39.38311315477073,
+          11.258119678911196
+        ],
+        "grade": 0.5604170815026346,
+        "embed": 0.07200000000000273,
+        "rapierRootGap": 3.337860107421875e-06
+      },
+      {
+        "kind": "bush",
+        "model": "Bush_Common_Flowers",
+        "xyz": [
+          207.46771305881262,
+          36.32410682360081,
+          -20.314796670611816
+        ],
+        "grade": 0.08962466118771295,
+        "embed": 0.07200000000000273,
+        "rapierRootGap": 1.7881393432617188e-06
+      },
+      {
+        "kind": "bush",
+        "model": "Bush_Common_Flowers",
+        "xyz": [
+          206.90021196372842,
+          47.14077035586617,
+          40.806290122596764
+        ],
+        "grade": 0.11085723746315841,
+        "embed": 0.07200000000000273,
+        "rapierRootGap": 2.5033950805664062e-06
+      },
+      {
+        "kind": "bush",
+        "model": "Bush_Common_Flowers",
+        "xyz": [
+          228.31058471243722,
+          47.800536357946925,
+          43.467238483478894
+        ],
+        "grade": 0.5935504196189649,
+        "embed": 0.07200000000000273,
+        "rapierRootGap": 2.0265579223632812e-06
+      },
+      {
+        "kind": "bush",
+        "model": "Bush_Common_Flowers",
+        "xyz": [
+          251.6358743906919,
+          56.1402008670493,
+          45.329202708347175
+        ],
+        "grade": 0.11755622164214641,
+        "embed": 0.07200000000000273,
+        "rapierRootGap": 2.384185791015625e-06
+      },
+      {
+        "kind": "bush",
+        "model": "Bush_Common_Flowers",
+        "xyz": [
+          149.2774698086371,
+          11.842598687233156,
+          29.221032378677833
+        ],
+        "grade": 0.13809590332229926,
+        "embed": 0.07199999999999918,
+        "rapierRootGap": 5.364418029785156e-07
+      },
+      {
+        "kind": "bush",
+        "model": "Bush_Common_Flowers",
+        "xyz": [
+          163.81017922554614,
+          25.848551734136574,
+          20.191100568576108
+        ],
+        "grade": 0.21059040815677899,
+        "embed": 0.07199999999999918,
+        "rapierRootGap": 1.5497207641601562e-06
+      },
+      {
+        "kind": "bush",
+        "model": "Bush_Common_Flowers",
+        "xyz": [
+          172.77425159927623,
+          26.77843585746956,
+          37.563342034484855
+        ],
+        "grade": 0.2548439111664207,
+        "embed": 0.07199999999999918,
+        "rapierRootGap": 1.0132789611816406e-06
+      },
+      {
+        "kind": "bush",
+        "model": "Bush_Common_Flowers",
+        "xyz": [
+          174.49334122527844,
+          21.2711736990417,
+          18.05349066175153
+        ],
+        "grade": 0.6248890939346968,
+        "embed": 0.07199999999999918,
+        "rapierRootGap": 3.159046173095703e-06
+      },
+      {
+        "kind": "bush",
+        "model": "Bush_Common_Flowers",
+        "xyz": [
+          187.19489022484615,
+          39.45661252853903,
+          12.184198860791488
+        ],
+        "grade": 0.10530751759236077,
+        "embed": 0.07200000000000273,
+        "rapierRootGap": 1.1920928955078125e-06
+      },
+      {
+        "kind": "bush",
+        "model": "Bush_Common_Flowers",
+        "xyz": [
+          185.95639652974222,
+          39.25151115859026,
+          18.947867008829903
+        ],
+        "grade": 0.2883514804365234,
+        "embed": 0.07200000000000273,
+        "rapierRootGap": 2.1457672119140625e-06
+      },
+      {
+        "kind": "bush",
+        "model": "Bush_Common_Flowers",
+        "xyz": [
+          185.35397623895847,
+          43.30216735356868,
+          32.698016793255924
+        ],
+        "grade": 0.6496053345879811,
+        "embed": 0.07200000000000273,
+        "rapierRootGap": 1.9073486328125e-06
+      },
+      {
+        "kind": "bush",
+        "model": "Bush_Common_Flowers",
+        "xyz": [
+          196.62490198132227,
+          33.98766535266314,
+          35.25406837605459
+        ],
+        "grade": 0.5840017400297874,
+        "embed": 0.07200000000000273,
+        "rapierRootGap": 3.993511199951172e-06
+      },
+      {
+        "kind": "bush",
+        "model": "Bush_Common_Flowers",
+        "xyz": [
+          207.45892811313846,
+          36.222372517836234,
+          -22.502529401463516
+        ],
+        "grade": 0.0513638121736283,
+        "embed": 0.07200000000000273,
+        "rapierRootGap": 1.3113021850585938e-06
+      },
+      {
+        "kind": "bush",
+        "model": "Bush_Common_Flowers",
+        "xyz": [
+          208.6071504105338,
+          47.22897369992985,
+          44.237573033182
+        ],
+        "grade": 0.2800665588723626,
+        "embed": 0.07200000000000273,
+        "rapierRootGap": 1.9073486328125e-06
+      },
+      {
+        "kind": "bush",
+        "model": "Bush_Common_Flowers",
+        "xyz": [
+          231.0238438708669,
+          47.808716068229266,
+          41.1256879046191
+        ],
+        "grade": 0.1060383351110811,
+        "embed": 0.07200000000000273,
+        "rapierRootGap": 2.562999725341797e-06
+      },
+      {
+        "kind": "bush",
+        "model": "Bush_Common_Flowers",
+        "xyz": [
+          252.86948023879097,
+          56.24975082989826,
+          44.34656541633787
+        ],
+        "grade": 0.10695967633907505,
+        "embed": 0.07200000000000273,
+        "rapierRootGap": 1.0728836059570312e-06
+      },
+      {
+        "kind": "bush",
+        "model": "Bush_Common_Flowers",
+        "xyz": [
+          265.1252752776856,
+          45.72432533979244,
+          45.725655315921905
+        ],
+        "grade": 0.5750859782811892,
+        "embed": 0.07200000000000273,
+        "rapierRootGap": 4.708766937255859e-06
+      },
+      {
+        "kind": "crevice",
+        "model": "Fern_1",
+        "xyz": [
+          152.36177121961268,
+          12.433952706360685,
+          25.805570917332354
+        ],
+        "grade": 0.7656256375697332,
+        "embed": 0.07199999999999918,
+        "rapierRootGap": 2.2649765014648438e-06
+      },
+      {
+        "kind": "crevice",
+        "model": "Fern_1",
+        "xyz": [
+          172.39229760291528,
+          25.752992880708437,
+          34.08649515253501
+        ],
+        "grade": 0.4745652361793491,
+        "embed": 0.07199999999999918,
+        "rapierRootGap": 1.5497207641601562e-06
+      },
+      {
+        "kind": "crevice",
+        "model": "Fern_1",
+        "xyz": [
+          172.61925946334148,
+          20.79679431360187,
+          19.278025635978803
+        ],
+        "grade": 0.34704785249904124,
+        "embed": 0.07199999999999918,
+        "rapierRootGap": 2.1457672119140625e-06
+      },
+      {
+        "kind": "crevice",
+        "model": "Fern_1",
+        "xyz": [
+          185.44954657280965,
+          39.64941668193094,
+          12.19723417165456
+        ],
+        "grade": 0.26409085796194576,
+        "embed": 0.07200000000000273,
+        "rapierRootGap": 2.0265579223632812e-06
+      },
+      {
+        "kind": "crevice",
+        "model": "Fern_1",
+        "xyz": [
+          196.48537418902563,
+          32.66069291461947,
+          33.011651328755974
+        ],
+        "grade": 0.708577595421555,
+        "embed": 0.07200000000000273,
+        "rapierRootGap": 1.5497207641601562e-06
+      },
+      {
+        "kind": "crevice",
+        "model": "Fern_1",
+        "xyz": [
+          209.14911946680846,
+          36.45880870660166,
+          -19.93593371211063
+        ],
+        "grade": 0.08185530710711271,
+        "embed": 0.07200000000000273,
+        "rapierRootGap": 2.8014183044433594e-06
+      },
+      {
+        "kind": "crevice",
+        "model": "Fern_1",
+        "xyz": [
+          266.18295638603024,
+          45.643810897493026,
+          48.73888248588728
+        ],
+        "grade": 0.5231503706900702,
+        "embed": 0.07200000000000273,
+        "rapierRootGap": 4.112720489501953e-06
+      },
+      {
+        "kind": "crevice",
+        "model": "Fern_1",
+        "xyz": [
+          151.2585028358836,
+          11.9962341327815,
+          27.506068001520845
+        ],
+        "grade": 0.49352187022941063,
+        "embed": 0.07199999999999918,
+        "rapierRootGap": 2.86102294921875e-06
+      },
+      {
+        "kind": "crevice",
+        "model": "Fern_1",
+        "xyz": [
+          164.23848662938994,
+          26.023132903249998,
+          23.96446459693621
+        ],
+        "grade": 0.363209236741982,
+        "embed": 0.07199999999999918,
+        "rapierRootGap": 1.7881393432617188e-06
+      },
+      {
+        "kind": "crevice",
+        "model": "Fern_1",
+        "xyz": [
+          166.8879448348927,
+          27.860918390881153,
+          31.466849923939684
+        ],
+        "grade": 0.7407083180359378,
+        "embed": 0.07199999999999918,
+        "rapierRootGap": 3.5762786865234375e-06
+      },
+      {
+        "kind": "crevice",
+        "model": "Fern_1",
+        "xyz": [
+          173.90059506900013,
+          20.636680508719962,
+          20.450213679264778
+        ],
+        "grade": 0.4189767625666174,
+        "embed": 0.07199999999999918,
+        "rapierRootGap": 1.6689300537109375e-06
+      },
+      {
+        "kind": "crevice",
+        "model": "Fern_1",
+        "xyz": [
+          185.34630411230862,
+          39.336258257067875,
+          16.831478899907957
+        ],
+        "grade": 0.1321273658169056,
+        "embed": 0.07200000000000273,
+        "rapierRootGap": 2.3245811462402344e-06
+      },
+      {
+        "kind": "crevice",
+        "model": "Fern_1",
+        "xyz": [
+          196.09786746198887,
+          30.38764467226444,
+          29.751641361601692
+        ],
+        "grade": 0.7099221657445972,
+        "embed": 0.07199999999999918,
+        "rapierRootGap": 2.562999725341797e-06
+      },
+      {
+        "kind": "crevice",
+        "model": "Fern_1",
+        "xyz": [
+          205.22977218094985,
+          36.13824097284177,
+          -21.845847135362376
+        ],
+        "grade": 0.7267064798759484,
+        "embed": 0.07200000000000273,
+        "rapierRootGap": 3.337860107421875e-06
+      }
+    ],
+    "rootGrade": 0.7656256375697332,
+    "rootGap": 4.708766937255859e-06,
+    "terrainRays": 220,
+    "controls": [
+      "Artificial sheer slope rejected all instances",
+      "Excluded wet ground rejected all instances",
+      "5-sample root gap and installed trunk negative checks"
+    ]
+  }
+}
