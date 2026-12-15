@@ -2,6 +2,9 @@
 
 ## 最新跨会话交接 · 2026-12-13（优先于下文历史）
 
+### B25 备用机私测签发 · 2026-12-15 UTC+8
+[联合触控及未签构建回执](https://github.com/rrfdth2-sys/WindStars/commit/2c6cdc379c77c32a7af4f6fb47905a20fe5c5473)：同会话 31 段、511.211m，旧地图→两户→农田→木桥→旧地图；阁楼原异常见证在当版生产 Web 首显 2.042mm，真机仍待验。用户仅授权同 B24 原证书签名并私发备用安卓 QA。签名后包名 `art.windstars.realm.release`，versionName 0.4.0/versionCode 25，v2/v3 验证、16KiB 对齐、75 ZIP 条目含 71 资产逐项与原候选一致。14,032,969 B，SHA-256 `e391b257e5479dda5035544612cfefb075524c5004a12295d79c6c08656a169c`。已向本人私发 B25 与 B24 对照。未公开、未自动安装、未确认 Android 覆盖/存档/性能，不升正式准入。
+
 ### 游戏级半物理铁路首段及 B25 恢复 · 2026-12-15 UTC+8
 按[长期交通标准](WINDSTARS_EVOLUTION_AND_HANDOFF.md#交通玩法标准--2026-12-15)，[首段 c4e4cd0](https://github.com/rrfdth2-sys/WindStars/blob/c4e4cd07b2ef71d02ee2210d516e9594f9373046/checks/m01game/p1-touch.json) 在真实 Chromium 手机触控跑通 57.848m 直弯坡主线、正反向及道岔支线、两次上下车、占用与行进换向拒绝、实际障碍扫掠停车。路径唯一积分，保留实验物理原样，不入 B25；移动真机及联运未测。B25 71 件候选产物已按哈希恢复，私有备份已回读，双屋/农田通过；路点触控未完成木桥及回旧区的整段验收，封装仍拒绝、未签发。
 
