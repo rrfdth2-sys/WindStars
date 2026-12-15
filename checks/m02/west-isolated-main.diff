@@ -1,0 +1,30 @@
+diff --git a/src/main.ts b/src/main.ts
+index be899ad..e9bece5 100644
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -136,6 +136,7 @@ async function boot() {
+   const [assets] = await Promise.all([manager.load(renderer), initPhysics()]);
+   await loadingPacks;
+   const phys = new Physics();
++  if(import.meta.env.VITE_WS_WEST_ENDPOINT === "1") (await import("./cartography/m02-west-endpoint")).mountUpperEndpoint(scene,phys);
+   const sky = atmosphere(scene);
+   sky.quality(quality);
+   const grade = new Grade();
+@@ -1039,7 +1040,8 @@ async function boot() {
+     // Rotation still gets a real frame; no elapsed-time catch-up on return.
+     if (!starting && !resizing && dialog.open && dialog.classList.contains("atlas-dialog")) {
+       last=now;
+-      requestAnimationFrame(animate);
++      if(import.meta.env.VITE_WS_WEST_ENDPOINT === "1") document.documentElement.dataset.endTest=JSON.stringify({p:game.p.toArray(),ground:phys.grounded,wall:phys.wall,loc:world.locate(game.p,0)});
++    requestAnimationFrame(animate);
+       return;
+     }
+     if (resizing) {
+@@ -1313,6 +1315,7 @@ async function boot() {
+       }
+       samples = elapsed = 0;
+     }
++    if(import.meta.env.VITE_WS_WEST_ENDPOINT === "1") document.documentElement.dataset.endTest=JSON.stringify({p:game.p.toArray(),ground:phys.grounded,wall:phys.wall,loc:world.locate(game.p,0)});
+     requestAnimationFrame(animate);
+   }
+   requestAnimationFrame(animate);
