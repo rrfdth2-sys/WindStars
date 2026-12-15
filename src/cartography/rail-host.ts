@@ -7,7 +7,8 @@ import { Physics, step } from "../physics";
 import { MotionSample } from "../animation/motion";
 import { holdIntent,createHoldDriver } from "./rail-hold";
 import { createServiceWalkway,type Landing } from "./rail-walkway";
-import { railFrame,railSteels,mountRailCut,type FrameSample } from "./rail-volume";
+import { railFrame,railSteels,mountRailCut,wheelCenterM,bogieOffsets,type FrameSample } from "./rail-volume";
+import { createRailView } from "./rail-camera";
 import { createRailCart, railCartPreset, type RailOrder } from "./rail-cart";
 import { compileRailLine, railLineReceipt, type RailBranch, type RailLine, type RailSpec, type RailVec } from "./rail-line";
 import type { Character } from "../character";
@@ -38,8 +39,9 @@ function cover(hero:Character) {
   };
 }
 
-export async function prepare({scene,renderer,camera,hero}:Host, qa?: {version:string;restart:()=>void;freeDrive?:boolean;threeD?:boolean}) {
-  const simple=qa?.freeDrive===true, dimensional=qa?.threeD===true;
+export async function prepare({scene,renderer,camera,hero}:Host, qa?: {version:string;restart:()=>void;freeDrive?:boolean;threeD?:boolean;freeCamera?:boolean}) {
+  const simple=qa?.freeDrive===true, dimensional=qa?.threeD===true, freer=qa?.freeCamera===true;
+  if(freer)hero.root.traverse(o=>{if(o instanceof T.Mesh||o instanceof T.Line||o instanceof T.Sprite)o.layers.set(1);});
   const pose=(sample:FrameSample)=>railFrame(dimensional?sample:{...sample,bankRad:0});
   for(const child of scene.children)child.visible=child===hero.root;
   scene.background=new T.Color(0x263540);
@@ -47,7 +49,7 @@ export async function prepare({scene,renderer,camera,hero}:Host, qa?: {version:s
   const root=new T.Group(), light=new T.DirectionalLight(0xffe9cc,2.1);
   light.position.set(-12,16,9);
   scene.add(root,light,new T.HemisphereLight(0xc2e1f9,0x836856,2.35));
-  const physics=new Physics(), world=physics.world;
+  const physics=new Physics(), world=physics.world, viewSolids=new Set<R.Collider>();
   const boxGeom=new T.BoxGeometry(1,1,1);
   const mat=(c:number)=>new T.MeshLambertMaterial({color:c});
   function box(parent:T.Group, c:number, size:[number,number,number], p:InstanceType<typeof V>,q=identity){
@@ -63,8 +65,18 @@ export async function prepare({scene,renderer,camera,hero}:Host, qa?: {version:s
     const q=new Q().setFromRotationMatrix(new T.Matrix4().makeBasis(f,right.clone().cross(f),right));
     queue(color,[len+.006,h,w],a.clone().lerp(b,.5),q);
   }
-  if(dimensional)mountRailCut(line,root);
-  else queue(palette.soil,[88,.40,56],new V(26,141.41,11));
+  if(dimensional){
+    for(const part of mountRailCut(line,root,freer))viewSolids.add(world.createCollider(
+      R.ColliderDesc.trimesh(part.vertices,part.indices,R.TriMeshFlags.FIX_INTERNAL_EDGES)));
+  }else queue(palette.soil,[88,.40,56],new V(26,141.41,11));
+  if(freer){
+    // A visible field abutment by the boarding platform is a real scene
+    // obstacle; its renderer and shape share the same bounds.
+    const hp=pose(line.routes.main.at(line.homeM));
+    const wall=hp.p.clone().addScaledVector(hp.right,4.5).addScaledVector(up,1.58);
+    box(root,0x526063,[2.13,3.94,.81],wall,hp.q);
+    viewSolids.add(physics.box(wall.x,wall.y,wall.z,2.13,3.94,.81,Math.atan2(-hp.f.z,hp.f.x)));
+  }
   const anchor=pose(line.routes.main.at(0)).p.y;
   // Both paths use the same analytic edge placements and rail offsets.
   const dimAfter=(frame:ReturnType<typeof pose>)=>dimensional?frame.u:up;
@@ -160,13 +172,18 @@ export async function prepare({scene,renderer,camera,hero}:Host, qa?: {version:s
     parent.add(wheel);
     return wheel;
   }
+  const bogies=new Map<number,T.Group>();
+  if(freer)for(const at of bogieOffsets){
+    const g=new T.Group();g.position.x=at;cartObj.add(g);bogies.set(at,g);
+  }
   if(dimensional){
     // A lowered ladder-frame, visible axles and bearing boxes. Drawn from
     // the chassis, not four independent physical wheels.
     for(const z of [-.39,.39])box(cartObj,0x40515a,[2.25,.155,.10],new V(0,.423,z));
-    for(const x of [-.78,.78]){
-      cylinder(cartObj,.042,1.30,0x9aabaf,new V(x,.365,0),true);
-      for(const z of [-.40,.40])box(cartObj,0x78868a,[.27,.15,.18],new V(x,.403,z));
+    for(const x of bogieOffsets){
+      const g=bogies.get(x)??cartObj, lx=freer?0:x;
+      cylinder(g,.042,1.30,0x9aabaf,new V(lx,freer?wheelCenterM:.365,0),true);
+      for(const z of [-.40,.40])box(g,0x78868a,[.27,.15,.18],new V(lx,.403,z));
     }
     for(const x of [-1.115,1.115]){
       box(cartObj,0x55646b,[.20,.14,1.25],new V(x,.473,0));
@@ -203,8 +220,9 @@ export async function prepare({scene,renderer,camera,hero}:Host, qa?: {version:s
   }
   box(cartObj,palette.timber,[.39,.098,1.01],new V(-.18,.83,0));
   const rims:T.Group[]=[];
-  for(const x of [-.78,.78])for(const z of [-.53,.53]){
-    const spin=new T.Group();spin.position.set(x,.363,z);cartObj.add(spin);rims.push(spin);
+  for(const x of bogieOffsets)for(const z of [-line.gaugeM/2,line.gaugeM/2]){
+    const g=bogies.get(x)??cartObj;
+    const spin=new T.Group();spin.position.set(freer?0:x,freer?wheelCenterM:.363,z);g.add(spin);rims.push(spin);
     cylinder(spin,.16,.117,palette.dark,new V(),true);
     if(dimensional){
       for(const side of [-1,1]){
@@ -225,7 +243,12 @@ export async function prepare({scene,renderer,camera,hero}:Host, qa?: {version:s
   // Padded C4 envelope (2.40 m hull plus seated player's original sweep).
   const shape=new R.Cuboid(1.70,1.12,1.145), probeCentre=new V(0,1.34,0);
   const filters=(c:R.Collider)=>solid.has(c.handle)&&c.isEnabled()&&!c.isSensor();
-  const walkway=simple?createServiceWalkway(line,root,world,(c,size,p)=>box(root,c,[...size],p),filters):null;
+  const walkway=simple?createServiceWalkway(line,root,world,(c,size,p)=>{
+    box(root,c,[...size],p);
+    if(freer)viewSolids.add(physics.box(p.x,p.y,p.z,...size));
+  },filters,freer):null;
+  const orbit=freer?createRailView(renderer.domElement,camera,world,c=>
+    viewSolids.has(c)||!!walkway?.surfaces.has(c)||filters(c)):null;
   let casts=0,hits=0, obstacle:{c:R.Collider;m:T.Mesh<T.BoxGeometry,T.MeshLambertMaterial>}|null=null;
   function hazard(branch:RailBranch|null) {
     if(obstacle){
@@ -320,7 +343,7 @@ export async function prepare({scene,renderer,camera,hero}:Host, qa?: {version:s
     {left:"◀左",right:"右▶",board:"上车",forward:"前进",backward:"后退",exit:"下车",main:"主线",siding:"支线"}:{left:"◀左",right:"右▶",board:"上车",power:"牵引",coast:"滑行",brake:"制动",
     reverse:"换向",switch:"道岔",exit:"下车",emergency:"急停"};
   const ui=document.createElement("section");ui.id="rail-game";
-  ui.innerHTML='<style>body #hud,html body:not(.hidden) #touch,body #touch,body #camera,body #toast{display:none!important}#world{pointer-events:none}#rail-game{position:fixed;inset:0;z-index:10;display:flex;flex-flow:column;justify-content:space-between;padding:10px;pointer-events:none;color:#fff6e0;font:650 clamp(12px,1.7vw,17px)/1.4 system-ui}#rail-game header,#rail-game footer{display:flex;gap:6px;justify-content:space-between;align-items:flex-start}#rail-game footer{justify-content:center;flex-wrap:wrap}#rail-game button,#rail-game output{pointer-events:auto;touch-action:none;background:#143047ee;border:1px solid #afc3b4;border-radius:11px;color:inherit;min-height:44px;min-width:47px;padding:7px 9px;font:inherit;user-select:none}#rail-game button{white-space:nowrap;width:auto;height:auto;line-height:1.16}#rail-game .rail-choice{display:flex;gap:6px;margin-right:auto;pointer-events:auto}#rail-game .rail-choice[hidden]{display:none}#rail-game [aria-disabled="true"]{border-color:#f7bd55}#rail-game [data-rail=forward],#rail-game [data-rail=backward]{min-width:82px;min-height:49px}#rail-game output{white-space:pre-line;max-width:70vw}#rail-game button[hidden]{display:none}#rail-game button[data-on="true"]{background:#215944}#rail-game button[data-rail="emergency"]{background:#8f3b39}@media(max-width:520px){#rail-game footer{max-width:410px;margin:0 auto}#rail-game button{padding:5px 7px}}</style><header><output></output><div class="rail-choice" hidden></div><button data-rail="leave">退出试验</button></header><footer></footer>';
+  ui.innerHTML='<style>body #hud,html body:not(.hidden) #touch,body #touch,body #camera,body #toast{display:none!important}#world{pointer-events:none}#rail-game{position:fixed;inset:0;z-index:10;display:flex;flex-flow:column;justify-content:space-between;padding:10px;pointer-events:none;color:#fff6e0;font:650 clamp(12px,1.7vw,17px)/1.4 system-ui}#rail-game header,#rail-game footer{display:flex;gap:6px;justify-content:space-between;align-items:flex-start}#rail-game footer{justify-content:center;flex-wrap:wrap}#rail-game button,#rail-game output{pointer-events:auto;touch-action:none;background:#143047ee;border:1px solid #afc3b4;border-radius:11px;color:inherit;min-height:44px;min-width:47px;padding:7px 9px;font:inherit;user-select:none}#rail-game button{white-space:nowrap;width:auto;height:auto;line-height:1.16}#rail-game .rail-choice{display:flex;gap:6px;margin-right:auto;pointer-events:auto}#rail-game .rail-choice[hidden]{display:none}#rail-game [aria-disabled="true"]{border-color:#f7bd55}#rail-game [data-rail=forward],#rail-game [data-rail=backward]{min-width:82px;min-height:49px}#rail-game .view-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}#rail-game .view-actions button[hidden]{display:none}#rail-game output{white-space:pre-line;max-width:70vw}#rail-game button[hidden]{display:none}#rail-game button[data-on="true"]{background:#215944}#rail-game button[data-rail="emergency"]{background:#8f3b39}@media(max-width:520px){#rail-game footer{max-width:410px;margin:0 auto}#rail-game button{padding:5px 7px}}</style><header><output></output><div class="rail-choice" hidden></div><div class="view-actions"><button data-rail="view" hidden>第一人称</button><button data-rail="view-reset" hidden title="重置视角" aria-label="重置视角">↺</button><button data-rail="leave">退出试验</button></div></header><footer></footer>';
   document.body.append(ui);
   const output=ui.querySelector("output")!, choiceUI=ui.querySelector<HTMLDivElement>(".rail-choice")!,
     buttons=new Map<string,HTMLButtonElement>();
@@ -353,6 +376,13 @@ export async function prepare({scene,renderer,camera,hero}:Host, qa?: {version:s
   const leave=ui.querySelector<HTMLButtonElement>('button[data-rail="leave"]')!;
   if(qa)leave.textContent="回到起点";
   leave.onclick=qa?.restart??(()=>location.replace("/"));
+  const viewToggle=ui.querySelector<HTMLButtonElement>('button[data-rail="view"]')!;
+  const viewReset=ui.querySelector<HTMLButtonElement>('button[data-rail="view-reset"]')!;
+  if(orbit){
+    viewToggle.hidden=viewReset.hidden=false;
+    viewToggle.onclick=()=>orbit.toggle();
+    viewReset.onclick=()=>orbit.reset();
+  }
   const keymap:Record<string,string>=simple?
     {KeyA:"left",KeyD:"right",KeyF:"board",KeyX:"exit",ArrowRight:"forward",ArrowLeft:"backward"}:{KeyA:"left",KeyD:"right",KeyF:"board",KeyX:"exit",KeyW:"power",KeyN:"coast",
     KeyB:"brake",KeyR:"reverse",KeyT:"switch",Space:"emergency"};
@@ -367,7 +397,7 @@ export async function prepare({scene,renderer,camera,hero}:Host, qa?: {version:s
     else if(!e.repeat)order(key);
   },true);
   addEventListener("keyup",e=>{if(simple)intent.release("k:"+e.code);else if(keymap[e.code]===held)held="";},true);
-  const focusLoss=()=>{held="";if(simple){intent.clear();driver.park();}else if(mounted)order("brake");};
+  const focusLoss=()=>{held="";orbit?.stopDrag();if(simple){intent.clear();driver.park();}else if(mounted)order("brake");};
   addEventListener("blur",focusLoss);document.addEventListener("visibilitychange",()=>{if(document.hidden)focusLoss();});
   if(walkway){
     world.updateSceneQueries();
@@ -447,6 +477,14 @@ export async function prepare({scene,renderer,camera,hero}:Host, qa?: {version:s
     t+=dt;
     const state=vehicle.view(), p=pose(vehicle.at(alpha));
     cartObj.position.copy(p.p);cartObj.quaternion.copy(p.q);
+    if(freer){
+      const inverse=p.q.clone().invert();
+      for(const [s,g] of bogies){
+        const axle=pose(vehicle.at(alpha,s));
+        g.position.copy(axle.p).sub(p.p).applyQuaternion(inverse);
+        g.quaternion.copy(inverse).multiply(axle.q);
+      }
+    }
     const scroll=state.travelM-(1-alpha)*(state.s-state.prev);
     for(const rim of rims)rim.rotation.z=-scroll/railCartPreset.wheelRadiusM;
     overlay.restore();
@@ -476,10 +514,28 @@ export async function prepare({scene,renderer,camera,hero}:Host, qa?: {version:s
     const a=1-Math.exp(-(dimensional?5.8:8)*Math.max(dt,0));
     if(!lastDraw){cameraFocus.copy(desiredFocus);viewPosition.copy(desired);}
     cameraFocus.lerp(desiredFocus,a);viewPosition.lerp(desired,a);
-    camera.position.copy(viewPosition);camera.lookAt(cameraFocus);
-    // Maintain a comfortable horizon, borrowing only a little body roll.
-    cameraBank=T.MathUtils.damp(cameraBank,dimensional&&mounted?p.bankRad*.19:0,4.5,Math.max(0,dt));
-    camera.rotateZ(cameraBank);
+    if(orbit){
+      const along=mounted?p.f:new V(0,0,-1).applyQuaternion(hero.root.quaternion);
+      const eye=hero.bone("head").getWorldPosition(new V()).addScaledVector(along,.135).addScaledVector(up,.105);
+      let eyeBodyY=0;
+      if(mounted){
+        eyeBodyY=eye.clone().sub(p.p).applyQuaternion(p.q.clone().invert()).y;
+        if(eyeBodyY<1.23)eye.addScaledVector(p.u,1.23-eyeBodyY);
+        eyeBodyY=Math.max(1.23,eyeBodyY);
+      }
+      camera.fov=orbit.mode()==="first"?57:49;
+      const entry=orbit.draw({focus:desiredFocus,eye,along,bankRad:mounted?p.bankRad:0},dt);
+      cameraBank=entry.roll;
+      viewToggle.textContent=entry.mode==="first"?"第三人称":"第一人称";
+      renderer.domElement.dataset.eyeBodyY=eyeBodyY.toFixed(3);
+      renderer.domElement.dataset.seatAnchorM=mounted&&!transfer?
+        hero.bone("pelvis").getWorldPosition(new V()).distanceTo(point).toFixed(6):"";
+    }else{
+      camera.position.copy(viewPosition);camera.lookAt(cameraFocus);
+      // Maintain a comfortable horizon, borrowing only a little body roll.
+      cameraBank=T.MathUtils.damp(cameraBank,dimensional&&mounted?p.bankRad*.19:0,4.5,Math.max(0,dt));
+      camera.rotateZ(cameraBank);
+    }
     if(dimensional){
       // Readback describes the rendered camera; no control/debug hook.
       const f=camera.getWorldDirection(new V()), r=f.clone().cross(up).normalize(), u=r.clone().cross(f);

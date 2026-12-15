@@ -108,7 +108,7 @@ export function createRailCart(line:RailLine,query:RailProbe,{explicitChoice=fal
       occupied:occupied(),parked:park(),station:station(),safetyInterventions,
       edge:routedEdge(),limitM:route().berthM,choice,choiceStopM:switchStopM,
       switchContext:explicitChoice&&(occupied()||(direction===1&&s>=choicePromptM&&s<=line.switchM-footprint))}),
-    at(alpha:number){return route().at(prev+(s-prev)*clamp(alpha,0,1));}
+    at(alpha:number,offset=0){return route().at(prev+(s-prev)*clamp(alpha,0,1)+offset);}
   };
   function routedEdge(){return route().at(s).edgeId;}
 }

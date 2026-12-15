@@ -18,7 +18,12 @@ export const railSteels=Object.freeze([
   {y:.19,width:.077,height:.032,color:0xc1d4d3},
 ]);
 
-export function mountRailCut(line:RailLine,view:T.Group){
+export const wheelRadiusM=.16,railHeadTopM=.206,wheelCenterM=railHeadTopM+wheelRadiusM;
+export const bogieOffsets=[-.78,.78] as const;
+export type CameraMesh={vertices:Float32Array;indices:Uint32Array};
+
+export function mountRailCut(line:RailLine,view:T.Group,withCollision=false):CameraMesh[]{
+  const meshes:CameraMesh[]=[];
   const marks:RailVec[]=[];
   const unique=new Set<string>();
   for(const route of Object.values(line.routes))for(const e of route.edges){
@@ -50,6 +55,7 @@ export function mountRailCut(line:RailLine,view:T.Group){
   terrain.setAttribute("color",new T.Float32BufferAttribute(colors,3));
   terrain.setIndex(idx);terrain.computeVertexNormals();
   view.add(new T.Mesh(terrain,new T.MeshLambertMaterial({vertexColors:true,flatShading:true})));
+  if(withCollision)meshes.push({vertices:new Float32Array(pos),indices:new Uint32Array(idx)});
   const outcrops:{p:T.Vector3;scale:T.Vector3;angle:number}[]=[];
   for(let i=0;i<90;i++){
     const x=-12+(i*29.86)%82,z=-18+(i*17.63)%63;
@@ -58,11 +64,21 @@ export function mountRailCut(line:RailLine,view:T.Group){
     const w=.58+(i*7.37)%2.4,h=.38+(i*2.37)%1.62;
     outcrops.push({p:new V(x,yardY(x,z)+h*.24,z),scale:new V(w,h,w*.70),angle:(i*5.79)%6.28});
   }
-  const rocks=new T.InstancedMesh(new T.DodecahedronGeometry(1,0),new T.MeshLambertMaterial({color:0x657479,flatShading:true}),outcrops.length);
+  const rock=new T.DodecahedronGeometry(1,0);
+  const rocks=new T.InstancedMesh(rock,new T.MeshLambertMaterial({color:0x657479,flatShading:true}),outcrops.length);
   const mx=new T.Matrix4();
   for(const [i,v] of outcrops.entries()){
     const q=new T.Quaternion().setFromAxisAngle(UP,v.angle);
     rocks.setMatrixAt(i,mx.compose(v.p,q,v.scale));
+    if(withCollision){
+      const attr=rock.getAttribute("position"),verts=[],indices:number[]=[];
+      const v=new V();
+      for(let k=0;k<attr.count;k++){
+        verts.push(...v.fromBufferAttribute(attr,k).applyMatrix4(mx).toArray());indices.push(k);
+      }
+      meshes.push({vertices:new Float32Array(verts),indices:new Uint32Array(indices)});
+    }
   }
   rocks.computeBoundingSphere();view.add(rocks);
+  return meshes;
 }

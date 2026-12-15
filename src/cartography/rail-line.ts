@@ -39,7 +39,7 @@ function compileEdge(raw: RailEdge, maxGrade:number,minRadiusM:number) {
   check(Array.isArray(raw.points)&&raw.points.length===4&&raw.points.every(p=>
     Array.isArray(p)&&p.length===3&&p.every(n=>typeof n==="number"&&validScalar(n,-10000,10000))),
   "non-finite or incomplete edge geometry: "+raw.id);
-  check(raw.bankDeg===undefined||(typeof raw.bankDeg==="number"&&validScalar(raw.bankDeg,-6.5,6.5)), "bank angle out of preview bounds: "+raw.id);
+  check(raw.bankDeg===undefined||(typeof raw.bankDeg==="number"&&validScalar(raw.bankDeg,-9.8,9.8)), "bank angle out of preview bounds: "+raw.id);
   const bankDeg=raw.bankDeg??0;
   const edge=raw.points.map(p=>[...p] as RailVec) as [RailVec,RailVec,RailVec,RailVec];
   const sample=(x:number)=>mix(...edge,x);
