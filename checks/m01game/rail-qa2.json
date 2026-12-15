@@ -1,0 +1,327 @@
+{
+  "schema": "windstars.m01.rail-android-qa.v2",
+  "testedEntry": "https://appassets.androidplatform.net/index.html",
+  "normalAnimationLoop": true,
+  "noQueryEntry": true,
+  "noDebugHook": true,
+  "APK": {
+    "package": "art.windstars.realm.railpreview2",
+    "label": "矿车试玩 2",
+    "versionCode": 2,
+    "versionName": "0.4.0-m01-qa2",
+    "sizeBytes": 1504705,
+    "sha256": "12922157a3811f97aa4e6cf501a49192b4309926840d4acdf9733f6c7fe10b71",
+    "signerSHA256": "e6365abcb1734e60380b429b814d5390ace21dbc3a5fddc77d02bdc0893b3aea",
+    "labelFromBadging": true,
+    "signed": true,
+    "zipalign16KiB": true,
+    "permissions": [],
+    "minSdk": 26,
+    "targetSdk": 35
+  },
+  "web": {
+    "browser": "158.0.8127.0",
+    "mode": "production assets read directly from signed APK, offline, native touch events, realtime",
+    "requestedFiles": [
+      "assets/rail-preview-BBOZYam9.css",
+      "assets/rail-preview-tQyJArHW.js",
+      "assets/rapier-wasm-DtoftTa9.js",
+      "assets/three-DHTBOQqG.js",
+      "index.html",
+      "liora.glb"
+    ],
+    "assets": [
+      {
+        "asset": "THREE-LICENSE.txt",
+        "sha256": "bfe119ea4fd413f5f7ca3fcd63adb0c4a073ed39daa2fe7d3e6b769e21272601"
+      },
+      {
+        "asset": "assets/rail-preview-BBOZYam9.css",
+        "sha256": "2fe4333053a1b92d9c42a4558f441804baf16df3bc5a350bea7f09bb1283dc78"
+      },
+      {
+        "asset": "assets/rail-preview-tQyJArHW.js",
+        "sha256": "6de02c19ad503eb570da61efc545fcb3365a0f7c7a9826281c982f0758513352"
+      },
+      {
+        "asset": "assets/rapier-wasm-DtoftTa9.js",
+        "sha256": "39ad97eeb000b7faed71a38e1f9e9f793a2c112277493626d251349c126cd9e5"
+      },
+      {
+        "asset": "assets/three-DHTBOQqG.js",
+        "sha256": "1ab37a62e04943cc265b50049ba837283f22b5f73b64c5d8f6016c8b60d9e88f"
+      },
+      {
+        "asset": "index.html",
+        "sha256": "8bcd31b0b2eec4e85f04540306328400b88835c0d845fa9afc53227f82695b18"
+      },
+      {
+        "asset": "licenses/Apache-2.0.txt",
+        "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+      },
+      {
+        "asset": "licenses/NOTICE.txt",
+        "sha256": "01f2a4dbf18953c49c1c05db3b766fe3c4b5b2f4fe1adaf476ccab6c2eff4460"
+      },
+      {
+        "asset": "licenses/Quaternius-Medieval_Village.txt",
+        "sha256": "27e495b22510f862cbcd1f8b954ffe53cb5278ca2f6e3b8f0a658dc45bff8c39"
+      },
+      {
+        "asset": "licenses/Quaternius-Nature.txt",
+        "sha256": "b7a9351ca5f22ca91178b292748892e521515a6e98189dbfcd32a9cefeabe5ef"
+      },
+      {
+        "asset": "licenses/gltf-transform.md",
+        "sha256": "2c4f111d00dbf22b10d31a14813c5f5de6a828640f7311f26b9dda89b3fce165"
+      },
+      {
+        "asset": "licenses/meshopt-MIT.md",
+        "sha256": "d1bc307ff896c7fc65e3ff4823cc478194f7a5bc6436f99534ebede4d9e2017a"
+      },
+      {
+        "asset": "liora.glb",
+        "sha256": "1fe99a8d6badd1eeaeeadf9f8bfe9e60318dccf594b793dfaaf34397f5ef7e9e"
+      }
+    ],
+    "forward": {
+      "v": 1.26,
+      "m": 5.15,
+      "back": false,
+      "text": "试玩 QA 2 · 铜脉线 · 驾驶　1.26 m/s\n路线未选 · 前进 · 5.15 m\n按住前进或后退，松手滑行"
+    },
+    "coast": {
+      "v": 1.24,
+      "m": 13.42,
+      "back": false,
+      "text": "试玩 QA 2 · 铜脉线 · 驾驶　1.24 m/s\n路线未选 · 前进 · 13.42 m\n滑行"
+    },
+    "reversal": {
+      "brake": {
+        "v": 1.18,
+        "m": 13.6,
+        "back": false,
+        "text": "试玩 QA 2 · 铜脉线 · 驾驶　1.18 m/s\n路线未选 · 前进 · 13.60 m\n反向制动"
+      },
+      "stopped": {
+        "v": 0,
+        "m": 13.92,
+        "back": false,
+        "text": "试玩 QA 2 · 铜脉线 · 驾驶　0.00 m/s\n路线未选 · 前进 · 13.92 m\n停稳 · 准备换向"
+      },
+      "backward": {
+        "v": 0.2,
+        "m": 13.91,
+        "back": true,
+        "text": "试玩 QA 2 · 铜脉线 · 驾驶　0.20 m/s\n路线未选 · 倒车 · 13.91 m\n按住前进或后退，松手滑行"
+      },
+      "cancel": {
+        "v": 0.19,
+        "m": 13.61,
+        "back": true,
+        "text": "试玩 QA 2 · 铜脉线 · 驾驶　0.19 m/s\n路线未选 · 倒车 · 13.61 m\n滑行"
+      }
+    },
+    "egress": [
+      {
+        "stage": "arbitrary straight",
+        "before": {
+          "v": 1.26,
+          "m": 3.72,
+          "back": false,
+          "text": "试玩 QA 2 · 铜脉线 · 驾驶　1.26 m/s\n路线未选 · 前进 · 3.72 m\n按住前进或后退，松手滑行"
+        },
+        "holding": {
+          "v": 1.1,
+          "m": 4.18,
+          "back": false,
+          "text": "试玩 QA 2 · 铜脉线 · 驾驶　1.10 m/s\n路线未选 · 前进 · 4.18 m\n制动停车 · 停稳后下车"
+        },
+        "after": {
+          "v": 0,
+          "m": 4.43,
+          "back": false,
+          "text": "试玩 QA 2 · 铜脉线 · 步道　0.00 m/s\n路线未选 · 前进 · 4.43 m\n沿步道走到矿车旁，再上车"
+        },
+        "touchReboard": true,
+        "screenshotSHA256": "db7296666f88bde11599bf2856ed4dd467f9497f3ce79ade9532bcc07401b4f1"
+      },
+      {
+        "stage": "arbitrary curve",
+        "before": {
+          "v": 0.87,
+          "m": 13.86,
+          "back": false,
+          "text": "试玩 QA 2 · 铜脉线 · 驾驶　0.87 m/s\n路线未选 · 前进 · 13.86 m\n按住前进或后退，松手滑行"
+        },
+        "holding": {
+          "v": 0.83,
+          "m": 13.96,
+          "back": false,
+          "text": "试玩 QA 2 · 铜脉线 · 驾驶　0.83 m/s\n路线未选 · 前进 · 13.96 m\n制动停车 · 停稳后下车"
+        },
+        "after": {
+          "v": 0,
+          "m": 14.14,
+          "back": false,
+          "text": "试玩 QA 2 · 铜脉线 · 步道　0.00 m/s\n路线未选 · 前进 · 14.14 m\n沿步道走到矿车旁，再上车"
+        },
+        "touchReboard": true,
+        "screenshotSHA256": "0b0d911bd46039f838aaf835f2c81d8aa7ffd227f55ed2b15cec26a5a8ffe5ab"
+      },
+      {
+        "stage": "arbitrary turnout approach",
+        "before": {
+          "v": 0,
+          "m": 19.36,
+          "back": false,
+          "text": "试玩 QA 2 · 铜脉线 · 驾驶　0.00 m/s\n路线未选 · 前进 · 19.36 m\n已在道岔前停稳 · 请选择路线"
+        },
+        "holding": {
+          "v": 0,
+          "m": 19.36,
+          "back": false,
+          "text": "试玩 QA 2 · 铜脉线 · 驾驶　0.00 m/s\n路线未选 · 前进 · 19.36 m\n制动停车 · 停稳后下车"
+        },
+        "after": {
+          "v": 0,
+          "m": 19.36,
+          "back": false,
+          "text": "试玩 QA 2 · 铜脉线 · 步道　0.00 m/s\n路线未选 · 前进 · 19.36 m\n沿步道走到矿车旁，再上车"
+        },
+        "touchReboard": true,
+        "screenshotSHA256": "686796cabd2890170d6ba893e7716d5d500af453eda31e6cd79574bb5597f3c3"
+      },
+      {
+        "stage": "arbitrary uphill",
+        "before": {
+          "v": 3.1,
+          "m": 30.01,
+          "back": false,
+          "text": "试玩 QA 2 · 铜脉线 · 驾驶　3.10 m/s\n主线 · 翻坡 · 前进 · 30.01 m\n按住前进或后退，松手滑行"
+        },
+        "holding": {
+          "v": 2.84,
+          "m": 30.85,
+          "back": false,
+          "text": "试玩 QA 2 · 铜脉线 · 驾驶　2.84 m/s\n主线 · 翻坡 · 前进 · 30.85 m\n制动停车 · 停稳后下车"
+        },
+        "after": {
+          "v": 0,
+          "m": 32.25,
+          "back": false,
+          "text": "试玩 QA 2 · 铜脉线 · 步道　0.00 m/s\n主线 · 翻坡 · 前进 · 32.25 m\n沿步道走到矿车旁，再上车"
+        },
+        "touchReboard": true,
+        "screenshotSHA256": "84dda40c82dd9989c019930ce256034199b95faf60d093547e7b237f690687c0"
+      },
+      {
+        "stage": "arbitrary downhill",
+        "before": {
+          "v": 3.11,
+          "m": 40.44,
+          "back": false,
+          "text": "试玩 QA 2 · 铜脉线 · 驾驶　3.11 m/s\n主线 · 翻坡 · 前进 · 40.44 m\n按住前进或后退，松手滑行"
+        },
+        "holding": {
+          "v": 3.04,
+          "m": 41.47,
+          "back": false,
+          "text": "试玩 QA 2 · 铜脉线 · 驾驶　3.04 m/s\n主线 · 翻坡 · 前进 · 41.47 m\n制动停车 · 停稳后下车"
+        },
+        "after": {
+          "v": 0,
+          "m": 43.57,
+          "back": false,
+          "text": "试玩 QA 2 · 铜脉线 · 步道　0.00 m/s\n主线 · 翻坡 · 前进 · 43.57 m\n沿步道走到矿车旁，再上车"
+        },
+        "touchReboard": true,
+        "screenshotSHA256": "cf53e891506394cdd0063bf935c0abfcd9970fdbb3c50a8955f39449d5735989"
+      }
+    ],
+    "switch": {
+      "unselectedStop": {
+        "v": 0,
+        "m": 19.36,
+        "back": false,
+        "text": "试玩 QA 2 · 铜脉线 · 驾驶　0.00 m/s\n路线未选 · 前进 · 19.36 m\n已在道岔前停稳 · 请选择路线"
+      },
+      "occupied": {
+        "v": 1.24,
+        "m": 20.06,
+        "back": false,
+        "text": "试玩 QA 2 · 铜脉线 · 驾驶　1.24 m/s\n主线 · 翻坡 · 前进 · 20.06 m\n道岔占用 · 已锁定"
+      },
+      "denied": {
+        "v": 1.27,
+        "m": 20.27,
+        "back": false,
+        "text": "试玩 QA 2 · 铜脉线 · 驾驶　1.27 m/s\n主线 · 翻坡 · 前进 · 20.27 m\n道岔区有车，拒绝变轨"
+      },
+      "unselectedAgain": {
+        "v": 0,
+        "m": 19.36,
+        "back": false,
+        "text": "试玩 QA 2 · 铜脉线 · 驾驶　0.00 m/s\n路线未选 · 前进 · 19.36 m\n已在道岔前停稳 · 请选择路线"
+      },
+      "siding": {
+        "v": 3.1,
+        "m": 31.1,
+        "back": false,
+        "text": "试玩 QA 2 · 铜脉线 · 驾驶　3.10 m/s\n支线 · 采掘站 · 前进 · 31.10 m\n按住前进或后退，松手滑行"
+      }
+    },
+    "coldRootLoads": 2,
+    "syntheticSaveUnchanged": true,
+    "externalRequests": 0,
+    "screenshots": {
+      "start": "5848ab561eab7f61d34e3b7a5e8ef56334c0040c9ea1af2fad1983074083ce84",
+      "forward": "2a7d04c182b17f20bde77c92884afa08977c59d2d07f82f88bd81d4ab64bed18",
+      "unselected": "9b6c9754e505d899f72493c1659019f1cfcccf87023e409a07402a13244fa48d",
+      "interlocked": "c78aafd64c5b6fd5c1cfa7f471c73a2c1b0b80f8f87886938384a1c0a302cf26",
+      "uphill": "0b258d3154504dfe00de701abc868e2e45c7de8949819706b7089a28cc9b118e",
+      "siding": "314c499e14ee866fb6b5b1d0a94a680fdad67b058b7620b3b1db474a7d45987e"
+    }
+  },
+  "trueAndroid": "NOT RUN; no device attached",
+  "QA1": "unchanged; installs alongside",
+  "releaseB25": "NOT MODIFIED",
+  "components": {
+    "schema": "windstars.rail.qa2-component.v1",
+    "holdIntent": "PASS",
+    "coastV": 0.053821589677272685,
+    "reversalZeroTicks": 8,
+    "unselectedStopM": 19.359177985892412,
+    "selectedWhileHeld": true,
+    "occupiedReject": true,
+    "actualRapierFooting": {
+      "samples": 608,
+      "both": 608,
+      "minM": 142.51200241160393,
+      "maxM": 143.8115944080414,
+      "oneSideBlockedReject": true,
+      "bothSidesBlockedReject": true
+    }
+  },
+  "sourceSha256": {
+    "rail-preview.html": "dd82026fa8e9c06c896dcda3780b3170b0d3132f2cf1b4d293709b50dd376c10",
+    "src/cartography/rail-line.ts": "631e310edff6ed5abae7c2649568eda760eded0f49e1ee89b298d3e23002d2ab",
+    "src/cartography/rail-cart.ts": "916f837ba8456cb70f1eb373d3060c958aca69d17755f3d392f1c4810cbc2f7c",
+    "src/cartography/rail-host.ts": "907b4bd7dbbdcad34be4db2425db43e5bf51afd3f90d2a4daf317f0f1889f14e",
+    "src/cartography/rail-preview.ts": "0bb0ab4907a27c733a0fee77a1df04dfbde084177d06f1bc510faf655a955d5e",
+    "src/cartography/rail-walkway.ts": "cf4740dd7a7372bf84e73aa0d935b5744f742a98e2bea12432fad437d22353b9",
+    "src/cartography/rail-hold.ts": "96e453f8a307180dea1ed391a578912530d7d7184810168538c348f74f2f644c",
+    "studio/examples/m01-gameplay-line.json": "2e7a36711c97ce9e7e8b66b2576bac9e4ae9799337647c30b78a0f9cbf5db361",
+    "tests/m01-rail-qa2-contract.mjs": "446bc6285b7bddf7413e7145bb90fad1c5c19bb6427c3e471f822b37fd5cbdec",
+    "tests/m01-rail-qa2-touch.mjs": "b8754171871b48a8b533eabe3e4ecb66cb82b882a3a62b1715b6e804f6f6341c",
+    "android/Game.java": "6b887436f3ce1a147ed7f891df4cbe1c18c8a098b754660156494819f70dd973",
+    "android/build-m01-rail-qa2.sh": "7f5c9cdd7ddf8ee65c54553e655afdc0448b532fc4a01d0ec671dcfd6220ac93",
+    "package-lock.json": "42709e94cc046b50e3cc48bd459e8b8b19d0668e77df05e8fe71bee9c64de30f"
+  },
+  "limitations": [
+    "Stability and UX measured on Chromium source payload and isolated Rapier queries; no Android device was attached.",
+    "QA2 uses its own package identity and RSA signer; QA1 and B25 compatibility stems from coexistence, not an in-place upgrade.",
+    "The footing survey is discrete every 0.16 m; each actual new landing also checks live physical surfaces and clearance.",
+    "Focus/multiple direction loss checked in hold-state contract; real pointer cancellation additionally checked in the production browser."
+  ]
+}

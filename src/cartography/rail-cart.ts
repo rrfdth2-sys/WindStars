@@ -10,16 +10,20 @@ export const railCartPreset=Object.freeze({
 });
 export type RailProbe=(fromM:number,toM:number,branch:RailBranch)=>{freeM:number,blockerId:string|null};
 export type RailOrder="power"|"coast"|"brake"|"emergency"|"reverse"|RailBranch;
-export type RailStop="RUN"|"BERTH"|"BRAKE"|"EMERGENCY"|"OBSTACLE"|"QUERY_FAULT";
+export type RailStop="RUN"|"BERTH"|"BRAKE"|"EMERGENCY"|"OBSTACLE"|"QUERY_FAULT"|"SWITCH_WAIT";
 const clamp=(x:number,lo:number,hi:number)=>Math.max(lo,Math.min(hi,x));
 const approach=(x:number,y:number,max:number)=>x+clamp(y-x,-max,max);
-export function createRailCart(line:RailLine,query:RailProbe) {
+export function createRailCart(line:RailLine,query:RailProbe,{explicitChoice=false}={}) {
   const cfg=railCartPreset;
   let branch:RailBranch="main", arm:RailOrder="brake", direction:1|-1=1;
   let s=line.homeM,prev=s,v=0,travelM=0,tick=0,brake=1,reason:RailStop="BRAKE",blockedBy:string|null=null;
   let denied="",safetyInterventions=0;
   const route=()=>line.routes[branch];
   const footprint=cfg.occupiedHalfM+1.2;
+  const switchStopM=line.switchM-footprint-.65;
+  if(explicitChoice&&switchStopM<line.homeM+1)throw Error("rail: no stopping berth before the turnout");
+  const choicePromptM=Math.max(line.homeM+.5,switchStopM-4.25);
+  let choice=!explicitChoice;
   const occupied=()=>Math.abs(s-line.switchM)<=footprint;
   const station=()=>Math.abs(s-line.homeM)<=cfg.stationToleranceM?"home":
       Math.abs(s-route().berthM)<=cfg.stationToleranceM?branch:null;
@@ -30,7 +34,8 @@ export function createRailCart(line:RailLine,query:RailProbe) {
       if(occupied())denied="SWITCH_OCCUPIED";
       else if(s>line.switchM-footprint)denied="ROUTE_RESERVED";
       else if(v>0&&line.switchM-footprint-s<v*.23+v*v/(2*1.1))denied="SWITCH_APPROACH";
-      else branch=op;
+      else if(explicitChoice&&s<choicePromptM)denied="SWITCH_NOT_NEAR";
+      else {branch=op;choice=true;}
     }else if(op==="reverse"){
       if(v!==0||arm!=="brake")denied="BRAKE_BEFORE_REVERSE";
       else direction=direction===1?-1:1;
@@ -48,7 +53,8 @@ export function createRailCart(line:RailLine,query:RailProbe) {
     prev=s;tick++;
     if(reason==="QUERY_FAULT")return;
     const r=route(), sign=Math.sign(v)||direction;
-    const end=sign===1?r.berthM:line.homeM;
+    const waitingChoice=sign===1&&!choice;
+    const end=sign===1?(waitingChoice?switchStopM:r.berthM):line.homeM;
     const distance=Math.max(0,(end-s)*sign);
     const max=direction===1?cfg.maxForwardMps:cfg.maxReverseMps;
     // Include actuator ramp + conservative full braking, then a final
@@ -73,7 +79,7 @@ export function createRailCart(line:RailLine,query:RailProbe) {
     // Grip takes time to build on manual brake; an immediate bounded safety
     // brake has no ramp on an obstruction, limit, or emergency.
     brake=approach(brake,arm==="brake"?1:0,dt/cfg.brakeRampS);
-    const hazardBrake=arm==="emergency"?cfg.emergencyMps2:stopClose||speed>target+.065?cfg.brakeMps2:0;
+    const hazardBrake=arm==="emergency"?cfg.emergencyMps2:stopClose||speed>target+.065||(explicitChoice&&v===0&&arm==="brake")?cfg.brakeMps2:0;
     const throttle=arm==="power"&&!stopClose&&speed<target&&hazardBrake===0?cfg.tractionMps2:0;
     const drag=cfg.dragBaseMps2+cfg.dragSpeedFactor*speed;
     const raw=v+(grade+direction*throttle)*dt;
@@ -93,13 +99,15 @@ export function createRailCart(line:RailLine,query:RailProbe) {
     }
     if(blocker&&next===0&&arm!=="emergency")arm="brake";
     v=next;blockedBy=blocker;
+    if(explicitChoice&&direction===-1&&s<choicePromptM-.30)choice=false;
     reason=arm==="emergency"?"EMERGENCY":blocker?"OBSTACLE":
-      distance<=.024?"BERTH":arm==="brake"?"BRAKE":"RUN";
+      distance<=.024?(waitingChoice?"SWITCH_WAIT":"BERTH"):arm==="brake"?"BRAKE":"RUN";
   }
   return { input,step,
     view:()=>({s,prev,v,travelM,tick,branch,direction,arm,reason,blockedBy,denied,
       occupied:occupied(),parked:park(),station:station(),safetyInterventions,
-      edge:routedEdge(),limitM:route().berthM}),
+      edge:routedEdge(),limitM:route().berthM,choice,choiceStopM:switchStopM,
+      switchContext:explicitChoice&&(occupied()||(direction===1&&s>=choicePromptM&&s<=line.switchM-footprint))}),
     at(alpha:number){return route().at(prev+(s-prev)*clamp(alpha,0,1));}
   };
   function routedEdge(){return route().at(s).edgeId;}
