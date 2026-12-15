@@ -2,6 +2,9 @@
 
 ## 最新跨会话交接 · 2026-12-13（优先于下文历史）
 
+### M02-06 东草甸—南田三站实驾 · 2026-12-16 UTC+8
+[生产源码及回执 d52979e](https://github.com/rrfdth2-sys/WindStars/commit/d52979e8fcf3753e1a8721792a1b7c481b64ba5f)，[实测地形 cf5af9e](https://github.com/rrfdth2-sys/WindStars/commit/cf5af9edcf81dfd565a5e5f65f90e652dbdb3f71)，[注册验证 ce5bea8](https://github.com/rrfdth2-sys/WindStars/commit/ce5bea83624dc190c7a5b2101e61a684585a87e3)。全长 91.381m、新增 19.045m，初始旧站坐标与 ID 不变。生产 Web 真实触屏：东草甸上车、自动越过未选的西南站、南田停车，实际走进原井场环径再返回上车、手动倒回西南站，停靠误差 22.52mm，接缝支承探测最大 0.110mm。地图 3 站/10 段/1 车，普通旧档槽字节不改。两次生产构建 77 文件逐字节一致；Android、签发 NOT RUN，B25/主线未改。西向矿区 [测绘 da719ac](https://github.com/rrfdth2-sys/WindStars/commit/da719ac00d541197195b92a12a47fe5c29e9bbe6) 进入下一独立候选，优先可接旧步路方向，不改既有矿梯。湖向所测直连需切约7.09m岩坡，已拒绝。
+
 ### M02-05 两种地形实驾验证 · 2026-12-16 UTC+8
 [源码及生产 Web 回执](https://github.com/rrfdth2-sys/WindStars/commit/ce33c84f036fc69bf8366ffa5ffcc386025e37b7)。24.488m 贴坡和 24.446m 双岸跨溪样板各独立正反向、回站与读档，回站误差 21.56/23.81mm；跨溪双岸实体台阶可步行，467 条真实 Rapier 射线水中零碰撞，桥下最低净空 2.6597m。2,907 点旧桥及旧水联合指纹保持，活体实体挡杆负例在接缝前 2.237m 稳停。贴坡台外自然步路仍 HOLD，两样板未接入正式线路，Android NOT RUN，冻结包未改。验收已交接后续溪风村接续线测绘，从真实站点延伸而非假连样板。
 
