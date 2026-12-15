@@ -2,10 +2,10 @@ import raw from "../../studio/examples/m02/creekwind-south.route.json";
 import construction from "../../studio/examples/m02/creekwind-south.earthwork.json";
 import {mountWorldRail} from "./m02-world-ride";
 import {mountM02Earthwork,type EarthStrip} from "./m02-earthwork-mount";
-import {drawRailAtlas,projectRailAtlas,railAtlasStops,type RailAtlasView} from "./rail-atlas";
+import {bindM02Map} from "./m02-atlas-mount";
 import type {RailRegionSpec} from "./rail-region";
 import type {RailVec} from "./rail-line";
-import {mountRailWorldPainter} from "../map";
+
 import {mountLocalGroundCandidate} from "../land";
 import {applyBenchHeight,type Bench} from "../../studio/forge/m02-earthwork";
 
@@ -26,11 +26,6 @@ export async function openM02WorldRail(host:Host){
   if(!Array.isArray(construction.strips)||construction.strips.length<3)throw Error("M02 verified earthwork missing");
   const infrastructure=mountM02Earthwork(host.scene,host.phys,construction.strips as unknown as readonly EarthStrip[],floors);
   const service=await mountWorldRail({...host,spec,infrastructure});
-  mountRailWorldPainter((context,layer,w,h,project,full)=>{
-    const q=service.map(),view:RailAtlasView={scope:"world",layer,w,h,project,circle:!full};
-    const p=projectRailAtlas(q.atlas,view,q.dynamic);
-    drawRailAtlas(context,p,view,false);
-    if(full&&context.canvas instanceof HTMLCanvasElement)context.canvas.dataset.m02Rail=[p.stops.length,p.network.length,p.vehicles.length].join("/");
-  },railAtlasStops(service.map().atlas,"world"));
+  bindM02Map(service);
   return service;
 }

@@ -11,8 +11,12 @@ const [paths,districtFile,reportPath]=process.argv.slice(2);
 assert(paths&&districtFile&&reportPath,"WEB DISTRICTS EVIDENCE_DIR required");
 const web=resolve(paths),out=resolve(reportPath),geo=resolve(districtFile),origin="https://appassets.androidplatform.net";
 const hash=b=>createHash("sha256").update(b).digest("hex");
-const earth=JSON.parse(read("studio/examples/m02/creekwind-south.earthwork.json"));
-const route=JSON.parse(read("studio/examples/m02/creekwind-south.route.json"));
+const stage=process.env.WS_M02_TEMPLATE??"", negative=process.env.WS_M02_TEMPLATE_OBSTRUCTION==="1";
+assert(["","hillside","shore-span"].includes(stage)&&(!negative||stage));
+const template=stage?JSON.parse(read("studio/examples/m02/"+stage+".ride.json")):undefined;
+const earth=template??JSON.parse(read("studio/examples/m02/creekwind-south.earthwork.json"));
+const route=template??JSON.parse(read("studio/examples/m02/creekwind-south.route.json"));
+const baseRegion=stage?"windstars.base.network.creekwind":"windstars.base.site.meadow";
 const snapshot=JSON.parse(read(geo));
 mkdirSync(out,{recursive:true,mode:0o700});
 const files=readdirSync(web,{recursive:true}).sort().flatMap(name=>{const p=join(web,name);return statSync(p).isFile()?[{name,sha256:hash(read(p)),bytes:statSync(p).size}]:[]});
@@ -20,6 +24,10 @@ const report={schema:"windstars.m02.world-touch.v1",result:"HOLD",android:"NOT R
   source:{terrain:hash(read(geo)),route:hash(read("studio/examples/m02/creekwind-south.route.json")),
     earthwork:hash(read("studio/examples/m02/creekwind-south.earthwork.json")),web:hash(JSON.stringify(files)),files:files.length,
     bytes:files.reduce((n,f)=>n+f.bytes,0)},events:[],snapshots:{},faults:[]};
+if(template){report.source.route=hash(read("studio/examples/m02/"+stage+".ride.json"));
+  report.source.earthwork=hash(read("studio/examples/m02/terrain-reuse-results.json"));
+  report.source.exactBuilderCase=stage;
+}
 const flush=()=>{write(join(out,"receipt.json"),JSON.stringify(report,null,2)+"\n",{mode:0o600});};
 const log=(name,q)=>{report.events.push({name,...q});flush();console.log(name,q);};
 flush();
@@ -34,11 +42,13 @@ let fixture;
 try{
  const {ground}=await vite.ssrLoadModule("/src/land.ts");
  const {migrate}=await vite.ssrLoadModule("/src/core/save.ts");
- const west=earth.dryGroundLinks[0].endXYZ;
+ const west=template?template.accessWitness[0].start:earth.dryGroundLinks[0].endXYZ;
  fixture=migrate({open:[0,1],found:[5,20]});
  fixture.clock.hour=10.35;fixture.clock.flow=false;
  Object.assign(fixture.prefs,{quality:0,adaptive:false,volume:0,blur:false,shake:false});
- fixture.position={region:"windstars.base.site.meadow",layer:"L0",xyz:[west[0],west[1]-ground(0,115),west[2]-115],yaw:0};
+ fixture.position={region:baseRegion,layer:"L0",xyz:stage?[...west]:[west[0],west[1]-ground(0,115),west[2]-115],yaw:0};
+ report.stage=stage||"open-world-first-line";report.negative=negative;
+ if(template)report.template={portLinks:template.map.links.length,access:template.accessWitness.map(a=>[a.stopId,a.kind]),protected:template.protectedOld};
 }catch(e){report.error=String(e.stack??e);flush();throw e;}
 finally{delete globalThis.location;delete globalThis.sessionStorage;await vite.close();}
 const cli=process.env.CHROMIUM_BIN??"/usr/bin/chromium";
@@ -64,7 +74,8 @@ const state=()=>page.locator("#world").evaluate(c=>{
  return {x:ary("m02Cart")[0],s:+d.m02RailS,v:+d.m02Speed,p:ary("m02Player"),cart:ary("m02Cart"),
   phase:d.m02RidePhase,board:d.m02CanBoard==="true",station:d.m02Station,ground:d.m02Feet==="true",
   collider:d.m02AvatarCollider==="true",target:d.m02Target??null,queries:+d.m02Queries,revision:+d.m02RideRevision,
-  actualFixedMotion:ary("m02RailMotion"),label:document.querySelector("#m02-rail-controls output")?.textContent};
+  actualFixedMotion:ary("m02RailMotion"),seam:ary("m02SeamWitness"),blocker:d.m02Blocker??null,
+  protectedWater:d.m02ProtectedWater??null,buildWaterBridge:d.m02WaterBridge??null,label:document.querySelector("#m02-rail-controls output")?.textContent};
 });
 const where=q=>q.p.length?q.p:[0,0,0],pos=a=>[a[0],a[2]],dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
 const by=k=>page.locator('#m02-rail-controls [data-m02="'+k+'"]');
@@ -98,12 +109,19 @@ async function waitState(pred,timeout,label,observations=[]){
  }
 }
 const center=r=>[(r.left[0]+r.right[0])/2,(r.left[2]+r.right[2])/2];
-const west=earth.approaches.find(a=>a.stopId==="m02.east-meadow");
-const east=earth.approaches.find(a=>a.stopId==="m02.creekwind-sw");
-const vWest=route.construction.stops.find(s=>s.id===west.stopId),vEast=route.construction.stops.find(s=>s.id===east.stopId);
-const westPad=earth.strips.find(s=>s.kind==="approach"&&s.stopId===west.stopId).rows;
-const eastPad=earth.strips.find(s=>s.kind==="approach"&&s.stopId===east.stopId).rows;
-const fromNose=(strip)=>[.25,.50,.75].map(u=>center(strip[Math.round(u*(strip.length-1))]));
+const [vWest,vEast]=route.construction.stops;
+const west={stopId:vWest.id,...earth.approaches.find(a=>a.stopId===vWest.id)},east={stopId:vEast.id,...earth.approaches.find(a=>a.stopId===vEast.id)};
+const firstFoot=template?template.accessWitness[0].start:earth.dryGroundLinks[0].endXYZ;
+const fromNose=(id)=>{
+ const s=template?.stairways.find(a=>a.stopId===id);
+ if(template)return s?s.path.map(pos):[];
+ const strip=earth.strips.find(s=>s.kind==="approach"&&s.stopId===id).rows;
+ return [.25,.50,.75].map(u=>center(strip[Math.round(u*(strip.length-1))]));
+};
+const outboundRamp=(stop)=>stop.platformNose?[pos(stop.platformNose),...fromNose(stop.stopId),pos(stop.landAt)]:[];
+const midM=template?template.seamsM.reduce((a,b)=>a+b,0)/template.seamsM.length:0;
+const westGoals=[...outboundRamp(west).reverse(),pos(vWest.platform.center)];
+const eastGoals=outboundRamp(east);
 const isAt=(id)=>q=>q.station===id&&Math.abs(q.v)<1e-5;
 async function boot(){
  await page.goto(origin+"/index.html",{waitUntil:"domcontentloaded"});
@@ -121,9 +139,13 @@ try{
  const initial=await state();
  log("ordinary old-region save boot",initial);
  assert.equal(initial.phase,"walk");assert(initial.collider);assert(!initial.board);
- assert(dist(pos(where(initial)),pos(earth.dryGroundLinks[0].endXYZ))<.18);
+ assert(dist(pos(where(initial)),pos(firstFoot))<.18);
+ if(template){
+  assert.equal(initial.protectedWater,template.protectedOld.totalSamples+"/"+template.protectedOld.wetSamples);
+  assert.equal(initial.buildWaterBridge,stage==="shore-span"?"1":"0");
+ }
  await capture("01-west-on-foot");
- for(const g of [pos(west.landAt),...fromNose(westPad).reverse(),pos(west.platformNose),pos(vWest.platform.center)]){
+ for(const g of westGoals){
   log("west approach",await walk(g,.39));
  }
  const board=await waitState(q=>q.board,5500,"west-supported boarding admission");
@@ -139,6 +161,16 @@ try{
  assert(ui[3].every(b=>b.height>=43.9&&b.left>=0&&b.right<=720&&b.bottom<=405));
  log("clean seated touch controls",{buttons:ui[3].length,left:ui[3][0].left,right:ui[3].at(-1).right});
  await capture("02-west-seated");
+ if(negative){
+  await by("auto").tap();
+  const stop=await waitState(q=>q.blocker==="m02.visible.obstruction"&&q.v===0,22000,"actual locked construction obstruction intercepted");
+  assert(stop.s<template.seamsM[0]-.45&&stop.v===0);
+  assert(stop.label.includes("实体障碍"));await hold(1200);
+  const after=await state();assert.equal(after.s,stop.s);assert.equal(after.v,0);
+  log("physical barrier refused route while driving",after);
+  await capture("03-real-seam-obstruction");
+  report.result="PASS real template obstruction refused";assert.deepEqual(report.faults,[]);flush();
+ }else{
  const btn=await by("forward").boundingBox();assert(btn);
  await event("touchStart",btn.x+btn.width*.5,btn.y+btn.height*.5);
  await waitState(q=>q.s>vWest.sM+.48&&q.v>.35,12000,"forward touch");
@@ -151,18 +183,19 @@ try{
  log("midline exit held safely",seatedStop);
  await by("auto").tap();
  const observations=[];
- await waitState(q=>q.target===east.stopId&&q.x>249,40000,"normal auto traverses world seam",observations);
- log("real x248 boundary crossed",observations.at(-1));
+ await waitState(q=>q.target===east.stopId&&(template?q.s>midM:q.x>249),46000,"normal auto traverses measured seam",observations);
+ log(template?"verified template joint crossed":"real x248 boundary crossed",observations.at(-1));
  await capture("03-crossing-east");
  const beforeDisembark=await waitState(isAt(east.stopId),110000,"real east platform arrival",observations);
  assert(beforeDisembark.queries>10);
  assert(observations.every((q,i,a)=>i===0||q.s>=a[i-1].s-.015));
  // A screenshot may delay the next wall-clock observation for several
  // seconds. Verify actual host steps, not the spacing of observation polls.
- assert(beforeDisembark.actualFixedMotion[0]>1150);
+ assert(beforeDisembark.actualFixedMotion[0]>Math.floor((vEast.sM-vWest.sM)/.052*.9));
  assert(beforeDisembark.actualFixedMotion[1]<=.052);
+ if(template)assert(beforeDisembark.seam[0]>=template.seamsM.length*6&&beforeDisembark.seam[1]<=.023);
  log("arrived east with continuous fixed steps",beforeDisembark);
- assert.equal(await page.evaluate(k=>JSON.parse(sessionStorage.getItem(k)).position.region,saveKey),"windstars.base.site.meadow");
+ assert.equal(await page.evaluate(k=>JSON.parse(sessionStorage.getItem(k)).position.region,saveKey),baseRegion);
  const boardAtlas=await page.locator("#map").boundingBox();assert(boardAtlas);await page.locator("#map").tap();await page.locator("#chartIndex").tap();
  await page.locator("canvas[data-m02-rail]").waitFor({state:"visible",timeout:14000});
  const counts=await page.locator("canvas[data-m02-rail]").getAttribute("data-m02-rail");log("existing map draws World-coordinate actual rail", {counts});
@@ -175,12 +208,17 @@ try{
  assert(dist(pos(unseated.p),pos(vEast.platform.center))<.15);log("east actual platform regained ordinary walking",unseated);
  assert(await page.locator("#skills").isVisible());assert(await page.locator("#stick").isVisible());
  await capture("05-east-on-foot");
- for(const g of [pos(east.platformNose),...fromNose(eastPad),pos(east.landAt),pos(earth.dryGroundLinks[1].endXYZ)]){
-  log("east approaches real village path",await walk(g,.42));
- }
- await capture("06-actual-village-path");
- for(const g of [pos(east.landAt),...fromNose(eastPad).reverse(),pos(east.platformNose),pos(vEast.platform.center)]){
-  log("east return to boarding",await walk(g,.42));
+ if(eastGoals.length){
+  const end=earth.dryGroundLinks.find(l=>l.stopId===east.stopId).endXYZ;
+  for(const g of [...eastGoals,pos(end)])log("east approaches real dry ground",await walk(g,.42));
+  await capture("06-actual-village-path");
+  for(const g of [...eastGoals].reverse().concat([pos(vEast.platform.center)]))log("east return to boarding",await walk(g,.42));
+ }else{
+  const dock=template.accessWitness[1];assert.equal(dock.kind,"DOCK_ONLY");
+  // Demonstrate real movement on the reversible test dock; do not claim
+  // that this raised dry dock is linked to an existing pedestrian route.
+  await walk(pos(dock.start),.42);await walk(pos(vEast.platform.center),.42);
+  report.restraints="Natural access beyond the trial dock remains HOLD";
  }
  await waitState(q=>q.board,8500,"east reboard");
  await by("board").tap();
@@ -190,7 +228,7 @@ try{
  await waitState(q=>q.target===west.stopId&&q.v<-.25,15000,"direction-relative reverse from east",reverse);
  log("local bounded westbound",reverse.at(-1));
  await waitState(isAt(west.stopId),225000,"real west repeat route",reverse);
- assert(reverse.every(q=>q.v>=-1.251));assert(reverse.some(q=>q.x<248));
+ assert(reverse.every(q=>q.v>=-1.251));assert(reverse.some(q=>template?q.s<Math.min(...template.seamsM):q.x<248));
  await by("exit").tap();
  const home=await waitState(q=>q.phase==="walk"&&q.collider&&q.ground,8500,"returned to exact west platform");
  assert(dist(pos(home.p),pos(vWest.platform.center))<.13);log("home platform",home);
@@ -199,13 +237,14 @@ try{
  assert.deepEqual(active.official,{...fixture,visits:["windstars.test.unmodified"]});
  assert.equal(active.raw,JSON.stringify({...fixture,visits:["windstars.test.unmodified"]}));
  assert.deepEqual(active.candidate.stars,fixture.stars);
- assert.equal(active.candidate.position.region,"windstars.base.site.meadow");assert.equal(active.candidate.position.layer,"L0");
+ assert.equal(active.candidate.position.region,baseRegion);assert.equal(active.candidate.position.layer,"L0");
  assert.deepEqual([active.dev,active.trial],["undefined",null]);
  const before=home.p;await boot();
  const after=await waitState(q=>q.phase==="walk"&&q.ground&&q.collider,8500,"cold-start platform save");
  assert(Math.hypot(...after.p.map((x,i)=>before[i]-x))<.05);
  report.walkTouchSamples=walkHistory.length;report.forwardSamples=observations.length;report.reverseSamples=reverse.length;
  report.saveIsolation="PASS canonical v2 session with same old-world region, official data bytes untouched; no carriage pose persisted";
- assert.deepEqual(report.faults,[]);report.result="PASS actual scoped isolated L2 M02 World touch";flush();
+ assert.deepEqual(report.faults,[]);report.result=template?"PASS actual scoped L2 M02 engineering sample drive":"PASS actual scoped isolated L2 M02 World touch";flush();
+ }
 }catch(e){report.error=String(e.stack??e);report.walkTail=walkHistory.slice(-8);flush();try{await capture("HOLD");}catch{}throw e;}
 finally{await browser.close();}

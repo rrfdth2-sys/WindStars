@@ -21,7 +21,7 @@ export type WorldRailInfrastructure={
    * colliders. Boarding is forbidden until a station has owned support. */
   platforms:readonly WorldRailPlatform[];
   floors:ReadonlyMap<string,ReadonlySet<R.Collider>>;
-  supports?:ReadonlySet<R.Collider>;
+  supports?:ReadonlySet<R.Collider>;templateRailSeams?:readonly number[];
 };
 type Props={scene:T.Scene;phys:Physics;game:Adventure;hero:Character;spec:RailRegionSpec;
   infrastructure:WorldRailInfrastructure;save:()=>void;uiAvailable:()=>boolean;toast:(text:string)=>void;
@@ -133,13 +133,32 @@ export async function mountWorldRail(o:Props){
   // the surveyed gate/surface must be outside the frame's swept volume.
   const solid=(c:R.Collider)=>c.handle!==obstacle.handle&&c.handle!==phys.capsule.handle&&!c.isSensor()&&c.isEnabled();
   const pos=(f:PartCal)=>probeCenter.clone().applyQuaternion(f.q).add(f.p);
-  let shapeQueries=0,lastObstacleS=NaN;
+  let shapeQueries=0,lastObstacleS=NaN,seamMeasurements=0,maxSeamErrorM=0;
+  const floorOwners=new Set([...(i.supports??[])].map(c=>c.handle));
+  const seamSupport=(s:number)=>{
+    for(const offset of [-.04,0,.04])for(const side of [-.28,.28]){
+      const frame=railFrame(lane.at(s+offset));
+      const origin=frame.p.clone().addScaledVector(frame.right,side).addScaledVector(up,.24);
+      const hit=world.castRayAndGetNormal(new R.Ray(origin,down),.37,true,
+       undefined,undefined,undefined,undefined,c=>floorOwners.has(c.handle));
+      seamMeasurements++;
+      if(!hit||hit.normal.y<.87)return false;
+      const error=Math.abs(hit.timeOfImpact-.28);
+      maxSeamErrorM=Math.max(maxSeamErrorM,error);
+      if(error>.023)return false;
+    }
+    return true;
+  };
   function query(a:number,b:number){
     const length=Math.abs(b-a),count=Math.max(1,Math.ceil(length/.26));
     // Stream the actual area using the same neighboring chunk policy even
     // before a seated player reaches the new district.
     const at=railFrame(lane.at(a));
     phys.stream(at.p);
+    for(const seam of i.templateRailSeams??[]){
+      if(seam>=Math.min(a,b)-.08&&seam<=Math.max(a,b)+.08&&!seamSupport(seam))
+        return {freeM:T.MathUtils.clamp(Math.abs(seam-a)-.12,0,length),blockerId:"m02.track.unsupported-seam"};
+    }
     let prev=at;
     for(let j=1;j<=count;j++){
       const f=railFrame(lane.at(a+(b-a)*j/count)),start=pos(prev),to=pos(f);
@@ -336,8 +355,9 @@ export async function mountWorldRail(o:Props){
     key("board").hidden=!berth;
     for(const id of ["forward","back","auto","exit"])key(id).hidden=!mounted();
     key("auto").textContent=target?"退出自动":`自动到${v.s>(west.sM+east.sM)/2?west.title:east.title}`;
-    output.textContent=busy()?(phase==="ride"?Math.abs(v.v).toFixed(2)+" m/s · "+(note||(target?"自动前往 "+target.title:
-      v.blockedBy?"路线上有实体障碍 · 已制动":v.direction<0?"后退":"前进")):phase==="board"?"正在上车":"正在下车"):
+    output.textContent=busy()?(phase==="ride"?Math.abs(v.v).toFixed(2)+" m/s · "+(v.blockedBy
+      ?v.blockedBy==="m02.track.unsupported-seam"?"接缝承托异常 · 已制动":"路线上有实体障碍 · 已制动"
+      :note||(target?"自动前往 "+target.title:v.direction<0?"后退":"前进")):phase==="board"?"正在上车":"正在下车"):
       berth?berth.p.title+" · 矿车已停稳":"";
     const sample=vehicle.at(1),d=canvas.dataset;
     d.m02RidePhase=phase;d.m02Cart=sample.position.map(x=>x.toFixed(5)).join(",");
@@ -346,6 +366,8 @@ export async function mountWorldRail(o:Props){
     d.m02Player=game.p.toArray().map(x=>x.toFixed(5)).join(",");
     d.m02Feet=String(phys.grounded);d.m02AvatarCollider=String(phys.capsule.isEnabled());
     d.m02CanBoard=String(!!berth);d.m02Queries=String(shapeQueries);d.m02RideRevision=String(serial);
+    if(i.templateRailSeams)d.m02SeamWitness=[seamMeasurements,maxSeamErrorM.toFixed(7)].join(",");
+    if(v.blockedBy)d.m02Blocker=v.blockedBy;else delete d.m02Blocker;
     if(target)d.m02Target=target.id;else delete d.m02Target;
   }
   function map():{index:typeof idx;atlas:typeof liveRegion.atlas;dynamic:RailAtlasLive}{

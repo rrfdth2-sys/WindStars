@@ -27,7 +27,7 @@ const check=(ok:unknown,msg:string)=>{if(!ok)throw Error('M02: '+msg)};
 const smooth=(x:number)=>{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x);};
 export type Row = {left:WorldPoint; right:WorldPoint; leftGroundY:number; rightGroundY:number};
 type Strip = {id:string;stopId?:string;kind:'formation'|'platform'|'approach';rows:Row[]};
-export type Bench = {stopId:string;center:WorldPoint;tangent:WorldPoint;halfLengthM:number;halfWidthM:number;bevelM:number;floorYM:number;maxCutM:number};
+export type Bench = {stopId:string;center:WorldPoint;tangent:WorldPoint;halfLengthM:number;halfWidthM:number;bevelM:number;floorYM:number;maxCutM:number;grade?:number};
 const writePoint=(p:WorldPoint):WorldPoint=>[float(p[0]),float(p[1]),float(p[2])];
 export function applyBenchHeight(base:GroundProbe, benches:readonly Bench[]):GroundProbe{
   return (x,z)=>{
@@ -38,7 +38,7 @@ export function applyBenchHeight(base:GroundProbe, benches:readonly Bench[]):Gro
       const fx=dx*tx+dz*tz, side=-dx*tz+dz*tx;
       const excess=Math.max(Math.abs(fx)-b.halfLengthM,Math.abs(side)-b.halfWidthM);
       if(excess>=b.bevelM) continue;
-      const limit=h-Math.min(b.maxCutM, Math.max(0,h-b.floorYM))*(1-smooth(excess/b.bevelM));
+      const limit=h-Math.min(b.maxCutM, Math.max(0,h-b.floorYM-(b.grade??0)*fx))*(1-smooth(excess/b.bevelM));
       lower=Math.min(lower,limit);
     }
     return lower;

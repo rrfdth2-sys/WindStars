@@ -34,9 +34,12 @@ try{
  await build({configFile:resolve("vite.m02-world.config.ts"),mode:"production",build:{outDir,emptyOutDir:false}});
  const result=inventory(outDir);
  assert.deepEqual(result.filter(retained),pinned.filter(retained),"an authored asset was changed by rail build");
+ const mode=process.env.WS_M02_TEMPLATE??"";
+ const route=mode?mode+".ride.json":"creekwind-south.route.json";
+ const works=mode?"terrain-reuse-results.json":"creekwind-south.earthwork.json";
  const receipt={scope:"ISOLATED WEB ONLY",source:{world:expectedField,earlierWeb:expectedWeb,
-   route:sha(read("studio/examples/m02/creekwind-south.route.json")),
-   surveyedWorks:sha(read("studio/examples/m02/creekwind-south.earthwork.json"))},
+   route:sha(read("studio/examples/m02/"+route)),surveyedWorks:sha(read("studio/examples/m02/"+works)),
+   ...(mode?{template:mode,obstruction:process.env.WS_M02_TEMPLATE_OBSTRUCTION==="1"}:{})},
    result:{files:result.length,bytes:result.reduce((s,f)=>s+f.bytes,0),sha256:sha(enc(result))},android:"NOT RUN",signing:"NOT RUN"};
  write(outDir+".receipt.json",JSON.stringify(receipt,null,2)+"\n",{mode:0o600});console.log(receipt);
 }finally{rmSync(pub,{force:true,recursive:true});}

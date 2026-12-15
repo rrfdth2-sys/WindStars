@@ -91,7 +91,8 @@ async function boot() {
   const book = new SaveBook(preview||m02Candidate ? sessionStorage : localStorage),
     prefs = book.data.prefs;
   const loadingPacks = packs.start(m02Candidate?"m02-candidate":preview);
-  const railEntry=m02Candidate?await import("./cartography/m02-world-entry"):undefined;
+  const railEntry=m02Candidate?(import.meta.env.VITE_WS_M02_TEMPLATE
+    ?await import("./cartography/m02-template-entry"):await import("./cartography/m02-world-entry")):undefined;
   railEntry?.mountM02Landscape();
   if (trialSettings && !book.data.position) {
     if (trialSettings.hour !== undefined)

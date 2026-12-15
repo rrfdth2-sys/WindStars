@@ -1,0 +1,525 @@
+{
+  "schema": "windstars.m02.world-touch.v1",
+  "result": "PASS actual scoped L2 M02 engineering sample drive",
+  "android": "NOT RUN",
+  "saveIsolation": "PASS canonical v2 session retains the existing Creekwind region; official store raw bytes unchanged; no carriage pose persisted",
+  "source": {
+    "terrain": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+    "route": "5f40195c599da3bdb993248c944141f831619f76d9b8b018733a18dc7825ce7b",
+    "earthwork": "a9c422432083f56aaad05d8f940f97d4faada87f73a6ec6654b6a2eb38568809",
+    "web": "61c0b97e3d19883d15f25b19eb28e29ea2bc14e62c7defa47bce78b35a2ceea0",
+    "files": 77,
+    "bytes": 20750961,
+    "exactBuilderCase": "hillside",
+    "readback": "All exact artifact files re-hashed; independent build and test encoders vary only the JSON object key order."
+  },
+  "events": [
+    {
+      "name": "ordinary old-region save boot",
+      "x": 256.07288,
+      "s": 3.1,
+      "v": 0,
+      "p": [
+        257.82938,
+        28.50106,
+        120.27011
+      ],
+      "cart": [
+        256.07288,
+        28.21751,
+        118.14184
+      ],
+      "phase": "walk",
+      "board": false,
+      "station": "m02.reuse.hillside-v1.near",
+      "ground": true,
+      "collider": true,
+      "target": null,
+      "queries": 0,
+      "revision": 0,
+      "actualFixedMotion": [
+        0,
+        0
+      ],
+      "seam": [
+        0,
+        0
+      ],
+      "blocker": null,
+      "protectedWater": "2907/991",
+      "buildWaterBridge": "0",
+      "label": ""
+    },
+    {
+      "name": "west approach",
+      "x": 256.07288,
+      "s": 3.1,
+      "v": 0,
+      "p": [
+        256.19412,
+        28.70233,
+        120.17268
+      ],
+      "cart": [
+        256.07288,
+        28.21751,
+        118.14184
+      ],
+      "phase": "walk",
+      "board": true,
+      "station": "m02.reuse.hillside-v1.near",
+      "ground": true,
+      "collider": true,
+      "target": null,
+      "queries": 0,
+      "revision": 0,
+      "actualFixedMotion": [
+        0,
+        0
+      ],
+      "seam": [
+        0,
+        0
+      ],
+      "blocker": null,
+      "protectedWater": "2907/991",
+      "buildWaterBridge": "0",
+      "label": "坡上试验站 · 矿车已停稳"
+    },
+    {
+      "name": "west true fixture reached",
+      "x": 256.07288,
+      "s": 3.1,
+      "v": 0,
+      "p": [
+        256.07053,
+        28.71738,
+        120.16529
+      ],
+      "cart": [
+        256.07288,
+        28.21751,
+        118.14184
+      ],
+      "phase": "walk",
+      "board": true,
+      "station": "m02.reuse.hillside-v1.near",
+      "ground": true,
+      "collider": true,
+      "target": null,
+      "queries": 0,
+      "revision": 0,
+      "actualFixedMotion": [
+        0,
+        0
+      ],
+      "seam": [
+        0,
+        0
+      ],
+      "blocker": null,
+      "protectedWater": "2907/991",
+      "buildWaterBridge": "0",
+      "label": "坡上试验站 · 矿车已停稳"
+    },
+    {
+      "name": "sat in real cart",
+      "x": 256.07288,
+      "s": 3.1,
+      "v": 0,
+      "p": [
+        256.01615,
+        29.231,
+        118.13846
+      ],
+      "cart": [
+        256.07288,
+        28.21751,
+        118.14184
+      ],
+      "phase": "ride",
+      "board": false,
+      "station": "m02.reuse.hillside-v1.near",
+      "ground": true,
+      "collider": false,
+      "target": null,
+      "queries": 5,
+      "revision": 1,
+      "actualFixedMotion": [
+        0,
+        0
+      ],
+      "seam": [
+        0,
+        0
+      ],
+      "blocker": null,
+      "protectedWater": "2907/991",
+      "buildWaterBridge": "0",
+      "label": "0.00 m/s · 前进"
+    },
+    {
+      "name": "clean seated touch controls",
+      "buttons": 4,
+      "left": 193.96875,
+      "right": 526.03125
+    },
+    {
+      "name": "manual acceleration and lift-finger coast",
+      "pressed": {
+        "x": 256.83938,
+        "s": 3.87368,
+        "v": 1.49552,
+        "p": [
+          256.78247,
+          29.13674,
+          118.18485
+        ],
+        "cart": [
+          256.83938,
+          28.12326,
+          118.18834
+        ],
+        "phase": "ride",
+        "board": false,
+        "station": "",
+        "ground": true,
+        "collider": false,
+        "target": null,
+        "queries": 1206,
+        "revision": 1,
+        "actualFixedMotion": [
+          65,
+          0.02492533
+        ],
+        "seam": [
+          0,
+          0
+        ],
+        "blocker": null,
+        "protectedWater": "2907/991",
+        "buildWaterBridge": "0",
+        "label": "1.50 m/s · 前进"
+      },
+      "released": {
+        "x": 257.11202,
+        "s": 4.14887,
+        "v": 1.50562,
+        "p": [
+          257.0551,
+          29.10323,
+          118.20157
+        ],
+        "cart": [
+          257.11202,
+          28.08975,
+          118.20506
+        ],
+        "phase": "ride",
+        "board": false,
+        "station": "",
+        "ground": true,
+        "collider": false,
+        "target": null,
+        "queries": 1338,
+        "revision": 1,
+        "actualFixedMotion": [
+          76,
+          0.02509364
+        ],
+        "seam": [
+          0,
+          0
+        ],
+        "blocker": null,
+        "protectedWater": "2907/991",
+        "buildWaterBridge": "0",
+        "label": "1.51 m/s · 前进"
+      }
+    },
+    {
+      "name": "midline exit held safely",
+      "x": 258.47637,
+      "s": 5.5259,
+      "v": 0,
+      "p": [
+        258.41998,
+        28.93532,
+        118.28302
+      ],
+      "cart": [
+        258.47637,
+        27.92181,
+        118.2862
+      ],
+      "phase": "ride",
+      "board": false,
+      "station": "",
+      "ground": true,
+      "collider": false,
+      "target": null,
+      "queries": 2081,
+      "revision": 1,
+      "actualFixedMotion": [
+        151,
+        0.02551365
+      ],
+      "seam": [
+        0,
+        0
+      ],
+      "blocker": null,
+      "protectedWater": "2907/991",
+      "buildWaterBridge": "0",
+      "label": "0.00 m/s · 请先在任一站台停稳再下车"
+    },
+    {
+      "name": "verified template joint crossed",
+      "x": 265.20961,
+      "s": 12.32185,
+      "v": 3.1,
+      "p": [
+        265.16857,
+        28.06517,
+        118.28474
+      ],
+      "cart": [
+        265.20961,
+        27.05092,
+        118.28083
+      ],
+      "phase": "ride",
+      "board": false,
+      "station": "",
+      "ground": true,
+      "collider": false,
+      "target": "m02.reuse.hillside-v1.far",
+      "queries": 5948,
+      "revision": 1,
+      "actualFixedMotion": [
+        350,
+        0.05166667
+      ],
+      "seam": [
+        606,
+        0.0006135
+      ],
+      "blocker": null,
+      "protectedWater": "2907/991",
+      "buildWaterBridge": "0",
+      "label": "3.10 m/s · 自动前往 坡下试验站"
+    },
+    {
+      "name": "arrived east with continuous fixed steps",
+      "x": 274.00628,
+      "s": 21.38818,
+      "v": 0,
+      "p": [
+        273.97684,
+        26.75032,
+        116.56955
+      ],
+      "cart": [
+        274.00628,
+        25.73568,
+        116.56263
+      ],
+      "phase": "ride",
+      "board": false,
+      "station": "m02.reuse.hillside-v1.far",
+      "ground": true,
+      "collider": false,
+      "target": null,
+      "queries": 9600,
+      "revision": 1,
+      "actualFixedMotion": [
+        650,
+        0.05166667
+      ],
+      "seam": [
+        606,
+        0.0006135
+      ],
+      "blocker": null,
+      "protectedWater": "2907/991",
+      "buildWaterBridge": "0",
+      "label": "0.00 m/s · 坡下试验站 · 已到站"
+    },
+    {
+      "name": "existing map draws World-coordinate actual rail",
+      "counts": "2/2/1"
+    },
+    {
+      "name": "east actual platform regained ordinary walking",
+      "x": 274.00628,
+      "s": 21.38818,
+      "v": 0,
+      "p": [
+        273.5438,
+        26.25068,
+        114.59628
+      ],
+      "cart": [
+        274.00628,
+        25.73568,
+        116.56263
+      ],
+      "phase": "walk",
+      "board": true,
+      "station": "m02.reuse.hillside-v1.far",
+      "ground": true,
+      "collider": true,
+      "target": null,
+      "queries": 9600,
+      "revision": 2,
+      "actualFixedMotion": [
+        650,
+        0.05166667
+      ],
+      "seam": [
+        606,
+        0.0006135
+      ],
+      "blocker": null,
+      "protectedWater": "2907/991",
+      "buildWaterBridge": "0",
+      "label": "坡下试验站 · 矿车已停稳"
+    },
+    {
+      "name": "local bounded westbound",
+      "x": 273.91292,
+      "s": 21.2912,
+      "v": -0.37322,
+      "p": [
+        273.88351,
+        26.76467,
+        116.59153
+      ],
+      "cart": [
+        273.91292,
+        25.75003,
+        116.5846
+      ],
+      "phase": "ride",
+      "board": false,
+      "station": "",
+      "ground": true,
+      "collider": false,
+      "target": "m02.reuse.hillside-v1.near",
+      "queries": 9837,
+      "revision": 3,
+      "actualFixedMotion": [
+        682,
+        0.05166667
+      ],
+      "seam": [
+        606,
+        0.0006135
+      ],
+      "blocker": null,
+      "protectedWater": "2907/991",
+      "buildWaterBridge": "0",
+      "label": "0.37 m/s · 自动前往 坡上试验站"
+    },
+    {
+      "name": "home platform",
+      "x": 256.09424,
+      "s": 3.12156,
+      "v": 0,
+      "p": [
+        255.95276,
+        28.73188,
+        120.15826
+      ],
+      "cart": [
+        256.09424,
+        28.21488,
+        118.14311
+      ],
+      "phase": "walk",
+      "board": true,
+      "station": "m02.reuse.hillside-v1.near",
+      "ground": true,
+      "collider": true,
+      "target": null,
+      "queries": 18437,
+      "revision": 4,
+      "actualFixedMotion": [
+        1666,
+        0.05166667
+      ],
+      "seam": [
+        1332,
+        0.0006135
+      ],
+      "blocker": null,
+      "protectedWater": "2907/991",
+      "buildWaterBridge": "0",
+      "label": "坡上试验站 · 矿车已停稳"
+    }
+  ],
+  "snapshots": {
+    "01-west-on-foot": "ef9f59367c760b2dfbbff671fec437234f35a9515b61a570253f84bed8b8f19d",
+    "02-west-seated": "cd1dbaacb0ea1e3c858f2016011f3cf9ab15d05005842cc663cc65f7655e6a9b",
+    "03-crossing-east": "47b9a088d1c9abf74d280d34ae713f43791d1a2e941a67c5bfd9e8e0ff4529d5",
+    "04-world-map": "e9031f3706b9f7d66934f63c00d59a6f31b05d6a3fa08fde01f7608e886849b2",
+    "05-east-on-foot": "cd8870e9a69a9f10c8cc27ff8218432927abaa3c13ba3b94b01aae78f43041d9"
+  },
+  "faults": [],
+  "stage": "hillside",
+  "negative": false,
+  "template": {
+    "portLinks": 0,
+    "access": [
+      [
+        "m02.reuse.hillside-v1.near",
+        "DOCK_ONLY"
+      ],
+      [
+        "m02.reuse.hillside-v1.far",
+        "DOCK_ONLY"
+      ]
+    ],
+    "protected": {
+      "bridge": "a3cb027a1c11cb71f82255cf10db471faa9fb06b171458c72c2b50ea5fe7a6b6",
+      "stableTimberPolyline": "a01b471de771dd8666889d9a9a3b14064082195b628c6751e1528f8422242af4",
+      "hours": 3.14,
+      "grid": [
+        332,
+        357,
+        56,
+        84,
+        0.5
+      ],
+      "wetSamples": 991,
+      "totalSamples": 2907,
+      "waterAndBedSha256": "217edb77ffe045a7d13b3fc17752d585d5c1b1d9e3bb2f56362f569e05b0bdcb"
+    }
+  },
+  "restraints": "Natural access beyond the trial dock remains HOLD",
+  "walkTouchSamples": 27,
+  "forwardSamples": 155,
+  "reverseSamples": 475,
+  "pinnedBuild": {
+    "scope": "ISOLATED WEB ONLY",
+    "source": {
+      "world": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+      "earlierWeb": "7018579ea37abc4e4d3e8cd30276fe41e3ceaf8f12e7c5b17925ddaa158d92d7",
+      "route": "5f40195c599da3bdb993248c944141f831619f76d9b8b018733a18dc7825ce7b",
+      "surveyedWorks": "a9c422432083f56aaad05d8f940f97d4faada87f73a6ec6654b6a2eb38568809",
+      "template": "hillside",
+      "obstruction": false
+    },
+    "result": {
+      "files": 77,
+      "bytes": 20750961,
+      "sha256": "890637938b92a0ad04c5f7fbacb0e35d2890982dad7592f9b5f8ec78d2d1dee5"
+    },
+    "android": "NOT RUN",
+    "signing": "NOT RUN"
+  },
+  "sourceBranchBase": "4c0353758b948edb98e2626a6760630800d4077d",
+  "sourceForgeMeasuredTemplates": "fc02e59",
+  "host": "production AppAssets desktop Chromium/WebGL and real touch events, not Android device",
+  "scope": "isolated engineering sample, no link to first line or official map; no B25, package or signing change"
+}

@@ -1,0 +1,197 @@
+{
+  "schema": "windstars.forge.rail-terrain-reuse.v1",
+  "stage": "ISOLATED_GEOMETRY_NOT_DRIVABLE",
+  "world": "windstars",
+  "north": "-Z",
+  "layer": "L0",
+  "units": "m",
+  "originalEarthworkSha": "7b111e89b06a43b1abf7245f3c68919547d8ef1f",
+  "inputs": {
+    "terrain": {
+      "source": "6965ad94cb706f301705201e1b56b5284c541cb5",
+      "districtsSha256": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+      "initialClip": "L0"
+    },
+    "compiler": {
+      "source": "5ba4fdffc9c5510cefe564d538ff3281af0eb0a2",
+      "compilerSha256": "05d0301bf6f1ea6cabf6b0d8cf5db773172a7897fc60892552c9ea7a9a219e38",
+      "datumToRailHeadM": 0.206,
+      "loadedSweep": {
+        "lengthM": 3.4,
+        "widthM": 2.05,
+        "heightM": 2.29,
+        "centerHeightM": 1.23,
+        "marginM": 0.022
+      },
+      "speedMps": 3.1,
+      "reverseMps": 1.25
+    }
+  },
+  "designs": [
+    {
+      "kind": "SIDE_SLOPE",
+      "id": "m02.reuse.hillside-v1",
+      "maxGrade": 0.16,
+      "minRadiusM": 6,
+      "gaugeM": 1.06,
+      "edges": [
+        {
+          "id": "m02.reuse.hillside-v1.1",
+          "points": [
+            [
+              253,
+              28.6,
+              118
+            ],
+            [
+              256.92,
+              28.103466666666666,
+              118.098
+            ],
+            [
+              261.09370048072947,
+              27.62037143349909,
+              118.64180120793617
+            ],
+            [
+              265,
+              27.08,
+              118.3
+            ]
+          ]
+        },
+        {
+          "id": "m02.reuse.hillside-v1.2",
+          "points": [
+            [
+              265,
+              27.08,
+              118.3
+            ],
+            [
+              268.9824151845877,
+              26.529099232798703,
+              117.95153867134857
+            ],
+            [
+              273.08,
+              25.868,
+              116.684
+            ],
+            [
+              277,
+              25.28,
+              115.9
+            ]
+          ]
+        }
+      ],
+      "layout": {
+        "id": "m02.reuse.hillside-v1",
+        "kind": "SIDE_SLOPE",
+        "halfWidthM": 1.26,
+        "topOffsetM": -0.04,
+        "stepM": 0.19,
+        "cutLimitM": 0.39,
+        "fillLimitM": 1.55,
+        "featherM": 0.32,
+        "cutClearanceM": 0.028
+      }
+    },
+    {
+      "kind": "WATER_SPAN",
+      "id": "m02.reuse.drystone-span-v1",
+      "maxGrade": 0.16,
+      "minRadiusM": 6,
+      "gaugeM": 1.06,
+      "edges": [
+        {
+          "id": "m02.reuse.drystone-span-v1.1",
+          "points": [
+            [
+              337.0813452251586,
+              19.133855512853334,
+              80.00689850866205
+            ],
+            [
+              340.25610578494013,
+              18.79286271198791,
+              72.68731166249911
+            ],
+            [
+              343.6252394402185,
+              18.430992800865422,
+              64.91958684616294
+            ],
+            [
+              346.8,
+              18.09,
+              57.6
+            ]
+          ]
+        }
+      ],
+      "rejectedPrototype": {
+        "edges": [
+          {
+            "id": "cw.span.1",
+            "points": [
+              [
+                336,
+                19.25,
+                82.5
+              ],
+              [
+                339.528,
+                18.871066666666668,
+                74.366
+              ],
+              [
+                343.272,
+                18.468933333333332,
+                65.73400000000001
+              ],
+              [
+                346.8,
+                18.09,
+                57.6
+              ]
+            ]
+          }
+        ],
+        "rejection": "existing cw-ring protected dry verge before shortening",
+        "trimM": 2.72
+      },
+      "layout": {
+        "id": "m02.reuse.drystone-span-v1",
+        "kind": "WATER_SPAN",
+        "halfWidthM": 1.38,
+        "topOffsetM": -0.04,
+        "stepM": 0.19,
+        "span": [
+          5.699999999999999,
+          20.11
+        ],
+        "beamDepthM": 0.38,
+        "minFreeboardM": 1.2,
+        "minBedGapM": 1.4,
+        "shoreBufferM": 1.25,
+        "heightLimitM": 2.85,
+        "footings": [
+          {
+            "id": "m02.reuse.drystone-span-v1.south-footing",
+            "sM": 5.699999999999999,
+            "halfLengthM": 0.62,
+            "halfWidthM": 1.42
+          },
+          {
+            "id": "m02.reuse.drystone-span-v1.north-footing",
+            "sM": 20.11,
+            "halfLengthM": 0.62,
+            "halfWidthM": 1.42
+          }
+        ]
+      }
+    }
+  ]
+}
