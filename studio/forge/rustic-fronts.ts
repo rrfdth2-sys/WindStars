@@ -19,6 +19,7 @@ import layout from "../../checks/v01-f/e/layout.json";
 import spec from "../examples/creekwind-layout.json";
 import { localXZ, roadNear } from "./exterior-siting";
 import catalog from "./rustic-fronts.json";
+import medievalAssembly from "./medieval-ridge-assembly.json";
 import { waters } from "../../src/cartography/water/map";
 
 type XYZ = [number, number, number];
@@ -72,7 +73,11 @@ export async function mountDecorativeFronts(
   };
   const prior = new V().copy(phys.body.translation());
   try {
-    for (const row of catalog.rows) {
+    for (const legacy of catalog.rows) {
+      const medieval = __WS_PRIVATE_MEDIEVAL__ && legacy.plot === "cw-inn";
+      const row = medieval
+        ? { ...legacy, ...medievalAssembly.row }
+        : legacy;
       const surveyed = layout.plots.find(
         (p) => p.id === row.plot && p.model === row.model,
       );
@@ -229,15 +234,6 @@ export async function mountDecorativeFronts(
           tread,
         ),
       );
-      const dark = mats.get("mat_wood_dark"),
-        timber = mats.get(row.grammar === "bench-farm-v1" ? "mat_wood_dark" : "mat_wood_timber"),
-        glass = mats.get("mat_glass_window");
-      check(dark && timber && glass, "missing stock exterior material for " + row.grammar);
-      glass.color.setHex(0x3f5662);
-      glass.metalness = 0;
-      glass.roughness = 0.8;
-      glass.opacity = 1;
-
       const roofVerts: number[] = [],
         roofIndices: number[] = [];
       const pt = new V();
@@ -281,7 +277,9 @@ export async function mountDecorativeFronts(
             for (const n of ids) leanRoof.expandByPoint(pt.fromBufferAttribute(attr, n));
             leanRoofFaces++;
           }
-          if (!annexFace && !ids.every((n) => attr.getY(n) >= row.eaveY - 0.36)) continue;
+          if (medieval
+            ? !o.material.name.endsWith(":roof")
+            : !annexFace && !ids.every((n) => attr.getY(n) >= row.eaveY - 0.36)) continue;
           const offset = roofVerts.length / 3;
           for (const n of ids) {
             pt.fromBufferAttribute(attr, n);
@@ -291,7 +289,7 @@ export async function mountDecorativeFronts(
         }
       });
       check(
-        sunk === (row.bottomVertices ?? 24) &&
+        sunk === (medieval ? medievalAssembly.row.seatVertices : row.bottomVertices ?? 24) &&
           sourceTriangles === row.visual.triangles &&
           roofIndices.length === row.roofTriangles * 3,
         `unexpected S101 plinth/roof geometry for ${row.plot}: ${sunk}/${sourceTriangles}/${roofIndices.length / 3}`,
@@ -302,134 +300,146 @@ export async function mountDecorativeFronts(
         leanRoof.max.distanceTo(new V().fromArray(row.annexRoof.limits.max)) < .0001,
         "disconnected annex roof source geometry",
       );
-      // The doors are permanently closed. Retain the ridge finish; upper
-      // trims follow the same grammar without adding retail/stable canopies.
-      const trims = new Map<T.Material, T.BufferGeometry[]>();
-      const accent = new T.MeshStandardMaterial({
-        color:
-          row.grammar === "bench-farm-v1"
-            ? 0x90674a
-            : row.grammar === "ridge-stone-v1"
-              ? 0x867763
-              : 0x997550,
-        roughness: 0.92,
-      });
-      owned.add(accent);
-      const panel = (
-        mat: T.Material,
-        x: number,
-        y: number,
-        z: number,
-        w: number,
-        h: number,
-        t: number,
-        angle = 0,
-        rake = 0,
-      ) => {
-        const g = new T.BoxGeometry(w, h, t)
-          .rotateZ(angle)
-          .rotateX(rake)
-          .translate(x, y, z);
-        const list = trims.get(mat) ?? [];
-        list.push(g);
-        trims.set(mat, list);
-      };
-      const [halfW, halfD] = row.wallHalf,
-        eave = row.eaveY,
-        sill = base.max[1];
-      for (const n of [-1, 1]) {
-        const z = n * (halfD + 0.022);
-        panel(accent, 0, eave - 0.106, z, halfW * 2, 0.155, 0.09);
-        for (const side of [-1, 1]) {
-          // Posts bear onto the real stone plinth and meet the rim beam.
-          panel(
-            accent,
-            side * (halfW - 0.14),
-            (sill + eave - 0.14) / 2,
-            z,
-            0.25,
-            eave - sill - 0.14,
-            0.095,
-          );
-        }
-      }
-      // Permanently boarded openings, no movable leaf, interior or prompt.
-      for (const p of row.shutters.map(volume)) {
-        const sign = Math.sign(p.min[2] + p.max[2]);
-        const lx = (p.min[0] + p.max[0]) / 2;
-        const face = (sign > 0 ? p.max[2] : p.min[2]) + sign * 0.003;
-        const w = p.max[0] - p.min[0],
-          h = p.max[1] - p.min[1];
-        panel(
-          timber,
-          lx,
-          p.min[1] + h / 2,
-          face - sign * 0.021,
-          w + 0.024,
-          h + 0.03,
-          0.055,
-        );
-        for (const dx of [-0.31, -0.1, 0.1, 0.31])
-          panel(
-            dark,
-            lx + w * dx,
-            p.min[1] + h / 2,
-            face + sign * 0.011,
-            0.029,
-            h,
-            0.025,
-          );
-        for (const dy of [0.39, 0.72])
-          panel(
-            accent,
-            lx,
-            p.min[1] + h * dy,
-            face + sign * 0.027,
-            w + 0.035,
-            0.13,
-            0.05,
-          );
-      }
-      // Restore the near-view muntin missing from the lightweight S101 LOD.
-      // Derive from the original opaque pane coordinates (12 triangles each).
-      root.traverse((o) => {
-        if (!(o instanceof T.Mesh) || o.material !== glass) return;
-        const g = o.geometry,
-          ids = g.index!;
-        check(ids.count % 36 === 0, "unrecognized S101 pane");
-        for (let i = 0; i < ids.count; i += 36) {
-          const b = new T.Box3();
-          for (let j = 0; j < 36; j++)
-            b.expandByPoint(
-              pt.fromBufferAttribute(
-                g.getAttribute("position"),
-                ids.getX(i + j),
-              ),
+      if (!medieval) {
+        const dark = mats.get("mat_wood_dark"),
+          timber = mats.get(row.grammar === "bench-farm-v1" ? "mat_wood_dark" : "mat_wood_timber"),
+          glass = mats.get("mat_glass_window");
+        check(dark && timber && glass, "missing stock exterior material for " + row.grammar);
+        glass.color.setHex(0x3f5662);
+        glass.metalness = 0;
+        glass.roughness = 0.8;
+        glass.opacity = 1;
+
+        // The doors are permanently closed. Retain the ridge finish; upper
+        // trims follow the same grammar without adding retail/stable canopies.
+        const trims = new Map<T.Material, T.BufferGeometry[]>();
+        const accent = new T.MeshStandardMaterial({
+          color:
+            row.grammar === "bench-farm-v1"
+              ? 0x90674a
+              : row.grammar === "ridge-stone-v1"
+                ? 0x867763
+                : 0x997550,
+          roughness: 0.92,
+        });
+        owned.add(accent);
+        const panel = (
+          mat: T.Material,
+          x: number,
+          y: number,
+          z: number,
+          w: number,
+          h: number,
+          t: number,
+          angle = 0,
+          rake = 0,
+        ) => {
+          const g = new T.BoxGeometry(w, h, t)
+            .rotateZ(angle)
+            .rotateX(rake)
+            .translate(x, y, z);
+          const list = trims.get(mat) ?? [];
+          list.push(g);
+          trims.set(mat, list);
+        };
+        const [halfW, halfD] = row.wallHalf,
+          eave = row.eaveY,
+          sill = base.max[1];
+        for (const n of [-1, 1]) {
+          const z = n * (halfD + 0.022);
+          panel(accent, 0, eave - 0.106, z, halfW * 2, 0.155, 0.09);
+          for (const side of [-1, 1]) {
+            // Posts bear onto the real stone plinth and meet the rim beam.
+            panel(
+              accent,
+              side * (halfW - 0.14),
+              (sill + eave - 0.14) / 2,
+              z,
+              0.25,
+              eave - sill - 0.14,
+              0.095,
             );
-          const size = b.getSize(new V()),
-            mid = b.getCenter(new V());
-          if (size.z < size.x) {
-            const depth = mid.z >= 0 ? b.max.z + 0.012 : b.min.z - 0.012;
-            panel(accent, mid.x, mid.y, depth, 0.042, size.y + 0.02, 0.04);
-            panel(accent, mid.x, mid.y, depth, size.x + 0.02, 0.038, 0.04);
-          } else {
-            const edge = mid.x >= 0 ? b.max.x + 0.012 : b.min.x - 0.012;
-            panel(accent, edge, mid.y, mid.z, 0.04, size.y + 0.02, 0.042);
-            panel(accent, edge, mid.y, mid.z, 0.04, 0.038, size.z + 0.02);
           }
         }
-      });
-      const trimCount = [...trims.values()].reduce(
-        (n, rows) => n + rows.length,
-        0,
-      );
-      check(trimCount <= 34, "decorative detail budget exceeded");
-      for (const [m, parts] of trims) {
-        const g = mergeGeometries(parts);
-        for (const part of parts) part.dispose();
-        check(g, "facade trim mismatch");
-        mesh(root, g, m);
-        owned.add(g);
+        // Permanently boarded openings, no movable leaf, interior or prompt.
+        for (const p of row.shutters.map(volume)) {
+          const sign = Math.sign(p.min[2] + p.max[2]);
+          const lx = (p.min[0] + p.max[0]) / 2;
+          const face = (sign > 0 ? p.max[2] : p.min[2]) + sign * 0.003;
+          const w = p.max[0] - p.min[0],
+            h = p.max[1] - p.min[1];
+          panel(
+            timber,
+            lx,
+            p.min[1] + h / 2,
+            face - sign * 0.021,
+            w + 0.024,
+            h + 0.03,
+            0.055,
+          );
+          for (const dx of [-0.31, -0.1, 0.1, 0.31])
+            panel(
+              dark,
+              lx + w * dx,
+              p.min[1] + h / 2,
+              face + sign * 0.011,
+              0.029,
+              h,
+              0.025,
+            );
+          for (const dy of [0.39, 0.72])
+            panel(
+              accent,
+              lx,
+              p.min[1] + h * dy,
+              face + sign * 0.027,
+              w + 0.035,
+              0.13,
+              0.05,
+            );
+        }
+        // Restore the near-view muntin missing from the lightweight S101 LOD.
+        // Derive from the original opaque pane coordinates (12 triangles each).
+        root.traverse((o) => {
+          if (!(o instanceof T.Mesh) || o.material !== glass) return;
+          const g = o.geometry,
+            ids = g.index!;
+          check(ids.count % 36 === 0, "unrecognized S101 pane");
+          for (let i = 0; i < ids.count; i += 36) {
+            const b = new T.Box3();
+            for (let j = 0; j < 36; j++)
+              b.expandByPoint(
+                pt.fromBufferAttribute(
+                  g.getAttribute("position"),
+                  ids.getX(i + j),
+                ),
+              );
+            const size = b.getSize(new V()),
+              mid = b.getCenter(new V());
+            if (size.z < size.x) {
+              const depth = mid.z >= 0 ? b.max.z + 0.012 : b.min.z - 0.012;
+              panel(accent, mid.x, mid.y, depth, 0.042, size.y + 0.02, 0.04);
+              panel(accent, mid.x, mid.y, depth, size.x + 0.02, 0.038, 0.04);
+            } else {
+              const edge = mid.x >= 0 ? b.max.x + 0.012 : b.min.x - 0.012;
+              panel(accent, edge, mid.y, mid.z, 0.04, size.y + 0.02, 0.042);
+              panel(accent, edge, mid.y, mid.z, 0.04, 0.038, size.z + 0.02);
+            }
+          }
+        });
+        const trimCount = [...trims.values()].reduce(
+          (n, rows) => n + rows.length,
+          0,
+        );
+        check(trimCount <= 34, "decorative detail budget exceeded");
+        for (const [m, parts] of trims) {
+          const g = mergeGeometries(parts);
+          for (const part of parts) part.dispose();
+          check(g, "facade trim mismatch");
+          mesh(root, g, m);
+          owned.add(g);
+        }
+
       }
 
       root.name = "facade:" + row.plot;

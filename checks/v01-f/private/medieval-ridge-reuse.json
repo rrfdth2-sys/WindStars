@@ -1,0 +1,186 @@
+{
+  "schema": "windstars.v01-f.medieval-ridge.receipt/1",
+  "base": "c98da85168ed543c4e700b64fe7124478e97cb35",
+  "scope": "Independent first external kit-assembled cottage at cw-inn. Keep the tested stone plinth/step, shared court, existing road/water and two enterable homes. Other two generated shells remain unchanged.",
+  "catalog": {
+    "E10BStaged": 531,
+    "CC0MedievalModuleFiles": 176,
+    "fullFinishedHouseFound": false,
+    "CRC": "PASS",
+    "standardArchiveSha256": "e60dea67c10f30dccccfbff92a7933f5ea5cfe99be0e2a0fa5118cceabeec5c4",
+    "gltfSubsetSha256": "1ba882b4db12cad92d6f56fa8e56378b89b02a3f69631ffefe5370b21dde1f60",
+    "gltfSubsetBytes": 55889551,
+    "license": "CC0-1.0",
+    "licenseSha256": "ec6fd5004514cb0515a7dc1065f474644d31698861597b32e1745945ffec71de",
+    "existingForgeQuery": {
+      "id": "qtn:village:Roof_RoundTiles_4x4",
+      "name": "Roof_RoundTiles_4x4",
+      "title": "屋顶 4",
+      "category": "建筑",
+      "sourcePack": "village",
+      "tags": [
+        "屋顶",
+        "屋瓦",
+        "建筑",
+        "风格化",
+        "手绘",
+        "低多边形",
+        "幻想",
+        "Quaternius",
+        "中世纪",
+        "村庄",
+        "古镇",
+        "建筑群",
+        "地表"
+      ],
+      "approved": false,
+      "triangles": 1996,
+      "collision": "box",
+      "license": "CC0-1.0",
+      "sha256": "c6a7ce0649b897a7746929b44c448f4343f55ccd969ca1e4462f2f18b61676e4"
+    },
+    "existingE10BQuery": {
+      "id": "qtn:village:Roof_RoundTiles_4x4",
+      "title": "建筑构件 · Roof_RoundTiles_4x4",
+      "category": "建筑",
+      "license": "CC0-1.0",
+      "tags": [
+        "村落",
+        "建筑轮廓",
+        "建筑",
+        "手绘风格源包"
+      ],
+      "bounds": [
+        5.51308,
+        4.24939,
+        5.56147
+      ],
+      "triangles": 1996,
+      "preview": {
+        "path": "models/0e8892dc045974e83341e6c8.gltf",
+        "sha256": "0f87f0244e965d250bb3ef5617e4506d3fd3e21aa7d8acf3c85d98ab61198071"
+      },
+      "sourceSha256": "c6a7ce0649b897a7746929b44c448f4343f55ccd969ca1e4462f2f18b61676e4",
+      "geometrySha256": "c2c8db8c36717de542fc6b756e80931132cf67c17bee7cd751551ba0910f490e",
+      "actualRuntimeApproved": false
+    }
+  },
+  "assembly": {
+    "recipe": "65c13c0dc620ddb3fdd33d4aa0210ad6cf58aebd64211f4103ebfbe271874239",
+    "placedModules": 17,
+    "distinctSourceModels": 12,
+    "originalStoneSeatHash": "9822eb27aa857223794c460a38d364d3e40d99cd6933ad5acba9b4a224bf4fc3",
+    "footprintM2": 16,
+    "door": "Native-size closed Door_1_Flat; no interiors, moving leaves or hints.",
+    "textureEdgeLimits": {
+      "colorPx": 640,
+      "normalOrmPx": 320
+    },
+    "originalTextureSource": "Pinned normalized E10-B meshes and shared CC0 atlas pixels. No AI texture or source license changes.",
+    "visual": {
+      "file": "ws_v01b_medieval_ridge_v1_s121_lod1.glb",
+      "sha256": "2d2d1bc076fe00ae6bd04523d56aab4e889f71238bb5de722532af55e53cc4f0",
+      "bytes": 2932652,
+      "triangles": 4592,
+      "primitives": 10,
+      "inlinePng": 16
+    },
+    "roofContactSourceTriangles": 2126,
+    "numpy": "2.3.5",
+    "Pillow": "13.0.0",
+    "admission": "Isolated candidate; previous usage-specific source approvals do not certify this combined building or its resized texture variants."
+  },
+  "production": {
+    "old": {
+      "files": 76,
+      "bytes": 20624198,
+      "sha256": "f2c9b7d1cbe4eb36712b0ec107992232997f500066c9c185ca84c610dd7f2939"
+    },
+    "new": {
+      "files": 76,
+      "bytes": 23308783,
+      "sha256": "f689b6dc8fad3fb51455efac5d7b57770dba58d316b8917cfb4a834db940af2c"
+    },
+    "deltaBytes": 2684585,
+    "sameDistrictBytes": true,
+    "lockedBAndGResources": 38,
+    "decorativeCottages": 3,
+    "testMode": "Unsigned isolated production Web, Chromium SwiftShader"
+  },
+  "sameCamera": {
+    "seedPose": {
+      "region": "windstars.base.network.creekwind",
+      "layer": "L0",
+      "xyz": [
+        331.6748561071845,
+        17.051671024465403,
+        114.79539934930573
+      ],
+      "yaw": -3.033251499463461
+    },
+    "observedColdStartDifferenceM": 0.00018598360814283608,
+    "control": {
+      "calls-triangles-colliders": [
+        60,
+        270722,
+        910
+      ],
+      "image": {
+        "cw-inn-same-seed.png": "75c6d347b33af8aa1846793f0d4717936e4a78433e80a4d024a5a49b5743c73f"
+      }
+    },
+    "kit": {
+      "calls-triangles-colliders": [
+        62,
+        272590,
+        910
+      ],
+      "image": {
+        "cw-inn-same-seed.png": "2578b0844a9f41c5679c1f161213b6a31623e4e5e65c5c5ace2e5a79c0f90fbb"
+      }
+    },
+    "photoNote": "Original viewport with human-scale avatar; a little of the new ridge tip is clipped at the top."
+  },
+  "touch": {
+    "status": "PASS scoped WebGL only",
+    "route": [
+      {
+        "p": {
+          "region": "windstars.base.network.creekwind",
+          "layer": "L0",
+          "xyz": [
+            330.4598388671875,
+            16.950535430908204,
+            118.00975036621094
+          ],
+          "yaw": 3.0183018658069503
+        },
+        "along": 3.994277170579075,
+        "cross": 0.0019573765723088776
+      }
+    ],
+    "localTreadXZ": [
+      -0.6193385475686437,
+      2.974859103432038
+    ],
+    "images": {
+      "cw-inn-same-seed.png": "2dc3cddf16045c3d700b7ca3b77c585909c8bfef7f29ef3c9415fbc772fc234f",
+      "cw-inn-full-dry-approach.png": "7ef3846afa76ed88ba1fa1fe0d314722f1e6f81089ec7dfac05d4cb53cd085d8"
+    },
+    "asserted": "Real touch from existing ring to old grade-aligned tread, dry and Creekwind/L0 throughout with no door hint."
+  },
+  "notRun": [
+    "Android device",
+    "joined B25 candidate",
+    "new roof landing / independent hard wall negative",
+    "second and third kit cottages",
+    "signing"
+  ],
+  "reproduce": {
+    "assembly": "python3 -B tools/creekwind-medieval-assembly.py <locked E10-B cache> <pinned CC0 ZIP> <original ridge GLB> <fresh .studio-build/medieval-ridge-stage> <E10-B approval file>",
+    "build": "WS_B_PROOF=<pinned B> WS_G_PROOF=<pinned G> node tools/creekwind-build.mjs --unsigned-private-medieval-test <new ID>",
+    "walk": "WS_FACADE_PLOT=cw-inn WS_FACADE_CAMERA=walk node tests/v01-f-production.mjs <new build> facades <run>",
+    "match": "WS_FACADE_PLOT=cw-inn WS_FACADE_CAMERA=yard node tests/v01-f-production.mjs <control or kit build> facades <run>",
+    "rollback": "Use the standard private facade test without the medieval flag; no map or save changes."
+  }
+}

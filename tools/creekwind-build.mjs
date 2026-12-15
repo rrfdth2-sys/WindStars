@@ -22,12 +22,13 @@ const write = (p, data) =>
     flag: "wx",
   });
 const [gate, runId] = process.argv.slice(2);
-const facades = gate === "--unsigned-private-facades-test";
+const medieval = gate === "--unsigned-private-medieval-test";
+const facades = gate === "--unsigned-private-facades-test" || medieval;
 assert(
   process.argv.length === 4 &&
     (gate === "--unsigned-private-test" || facades) &&
     /^[a-z0-9][a-z0-9_-]{1,48}$/.test(runId),
-  "Expected --unsigned-private-test or --unsigned-private-facades-test and a unique run ID",
+  "Expected a private Creekwind test gate and a unique run ID",
 );
 assert.equal(process.env.NODE_ENV ?? "production", "production");
 // Forge opens a Vite SSR resolver before build(); never inherit its default DEV mode.
@@ -40,6 +41,7 @@ const dir = path.join(folder, runId),
 assert(!fs.existsSync(dir), "Use a fresh run ID; never overwrite artifacts");
 const { blobs } = loadSet(process.env.WS_B_PROOF, process.env.WS_G_PROOF);
 const fronts = facades ? (await import("./creekwind-facades.mjs")).inspectFacades() : new Map();
+if (medieval) (await import("./creekwind-facades.mjs")).replaceWithMedievalRidge(fronts);
 const b24 = read(".studio-build/production-probe/districts.json");
 const wet = read(".studio-build/f/roads/project.json");
 const my = read("studio/examples/creekwind-bridge.json");
@@ -130,7 +132,7 @@ await build({
   mode: "production",
   base: "./",
   logLevel: "error",
-  define: { __WS_PRIVATE_CREEK__: "true", __WS_PRIVATE_FACADES__: String(facades) },
+  define: { __WS_PRIVATE_CREEK__: "true", __WS_PRIVATE_FACADES__: String(facades), __WS_PRIVATE_MEDIEVAL__: String(medieval) },
   build: { outDir: web, emptyOutDir: false, sourcemap: false },
   plugins: [
     approvedVite(closure),
@@ -148,6 +150,7 @@ await build({
         flag = c.define?.__WS_PRIVATE_CREEK__;
         assert.equal(flag, "true");
         assert.equal(c.define?.__WS_PRIVATE_FACADES__, String(facades));
+        assert.equal(c.define?.__WS_PRIVATE_MEDIEVAL__, String(medieval));
         assert(!c.define?.["import.meta.env.DEV"]);
       },
       load(id) {
@@ -189,6 +192,7 @@ for (const s of [
   "?studio=2",
   "__WS_PRIVATE_CREEK__",
   "__WS_PRIVATE_FACADES__",
+  "__WS_PRIVATE_MEDIEVAL__",
   "window.debug",
   "v01b-private",
   "f04-private",
@@ -239,6 +243,7 @@ const index = {
   tracked: sourceBefore,
   contract,
   ...(facades ? { frontFiles: fronts.size } : {}),
+  ...(medieval ? { medievalSample: true } : {}),
   e10b: closure.objects.length,
   web: {
     files: files.length,

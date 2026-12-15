@@ -75,3 +75,32 @@ export function inspectFacades(root = ".studio-build/v01b-courts-fronts") {
   );
   return blobs;
 }
+
+// Explicit private substitution. Keeping the broader shared texture set out of
+// the ordinary package also leaves the current court/cottage build unchanged.
+export function replaceWithMedievalRidge(blobs) {
+  const source = JSON.parse(fs.readFileSync(new URL("../studio/forge/medieval-ridge-assembly.json",import.meta.url)));
+  const recipe = fs.readFileSync(new URL("../studio/forge/medieval-ridge-kit.json",import.meta.url));
+  const sha = (value) => createHash("sha256").update(value).digest("hex");
+  assert.equal(source.recipe,sha(recipe));
+  assert.equal(source.license,"CC0-1.0");
+  assert.equal(source.licenseSha256,"ec6fd5004514cb0515a7dc1065f474644d31698861597b32e1745945ffec71de");
+  assert.equal(source.row.plot,"cw-inn");
+  const v=source.row.visual;
+  assert(v.file==="ws_v01b_medieval_ridge_v1_s121_lod1.glb"&&v.bytes<=3_500_000);
+  const file=path.resolve(".studio-build/medieval-ridge-stage",v.file);
+  assert(fs.realpathSync(file)===file && fs.lstatSync(file).isFile());
+  const b=fs.readFileSync(file);
+  assert.equal(b.length,v.bytes);
+  assert.equal(sha(b),v.sha256);
+  assert(b.toString("ascii",0,4)==="glTF" && b.readUInt32LE(4)===2 && b.readUInt32LE(8)===b.length);
+  const g=JSON.parse(b.subarray(20,20+b.readUInt32LE(12)));
+  assert(g.images.every(q=>!q.uri&&q.mimeType==="image/png"&&Number.isInteger(q.bufferView)));
+  assert.equal(g.images.length,v.inlinePng);
+  assert.equal(g.meshes[0].primitives.length,v.primitives);
+  assert(g.nodes.length===1&&g.nodes[0].mesh===0&&!g.animations?.length&&!g.skins?.length);
+  assert.equal(g.meshes[0].primitives.reduce((n,p)=>n+g.accessors[p.indices].count/3,0),v.triangles);
+  assert(blobs.delete("v01f/facades/"+manifest.rows[0].visual.file));
+  blobs.set("v01f/facades/"+v.file,b);
+  assert.equal(blobs.size,3);
+}

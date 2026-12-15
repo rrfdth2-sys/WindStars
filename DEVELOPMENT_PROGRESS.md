@@ -524,3 +524,7 @@ or an Android benchmark. Old-map B24 geometry and storage untouched.
 ### V01-F · 环路共用小院（独立候选）
 - 三栋装饰小屋和两栋原民居不变。利用现有环路内侧旱地布置一个村民小院、两块小花草畦、低于 28 cm 的石边、木箱和有落地石脚的长凳。不挖地形，不改道路河流，不添加互动。
 - [同机位与实走回执](checks/v01-f/private/rural-court.json)：触屏走入 3.129m、走回原环路中心线 0.170m 范围；原资源不变，新几何只增三件长凳碰撞。Web 私有候选，Android/联合 B25 NOT RUN。
+
+### V01-F · 坡南小屋，第一栋改用真实中世纪构件
+- 核对已有 531 项规范化库及 176 项 Quaternius CC0 构件。瓦顶、木格灰泥墙、木百叶、砖烟囱由 12 款来源模块组合，沿用旧石基、台阶、道路及庭院；无室内或新交互。
+- [同机位及触屏回执](checks/v01-f/private/medieval-ridge-reuse.json)：原环路到踏步走过 3.994m。仅独立无签名 Web 候选，未自动替换其余两栋或修改正式准入；Android 和联合 B25 NOT RUN。

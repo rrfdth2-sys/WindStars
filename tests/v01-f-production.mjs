@@ -9,6 +9,7 @@ import { chromium } from "playwright";
 import { sample } from "../src/cartography/region.ts";
 import { onSpan } from "../src/cartography/paths.ts";
 import fronts from "../studio/forge/rustic-fronts.json" with { type: "json" };
+import medievalAssembly from "../studio/forge/medieval-ridge-assembly.json" with { type: "json" };
 import sharedCourt from "../studio/forge/rural-court.json" with { type: "json" };
 const [id, lane, run] = process.argv.slice(2);
 assert(
@@ -772,14 +773,15 @@ async function facades() {
       assert(d(log.start.xyz,log.end.xyz)<.05, "photo displaced the avatar");
     });
   }
-  for (const shape of targets) {
+  for (const old of targets) {
+    const shape = summary.medievalSample && old.plot==="cw-inn" ? { ...old, ...medievalAssembly.row } : old;
     const lot = layout.plots.find((p) => p.id === shape.plot);
     const yaw = (lot.yaw * Math.PI) / 180,
       c = Math.cos(yaw), s = Math.sin(yaw);
     const [w, depth] = shape.wallHalf;
     // First stand along the surveyed public front at the same orientation in
     // the control and candidate. Offset toward the open shoulder, never inside.
-    const lx = angle ? -2.95 : -w + 1.23, lz = depth + (angle ? 3.25 : 1.9);
+    const lx = angle ? -2.95 : -w + 1.23, lz = angle === "yard" ? old.wallHalf[1]+3.25 : depth + (angle ? 3.25 : 1.9);
     const worldXZ = (x,z) => [lot.x + c*x + s*z, lot.z - s*x + c*z];
     let [x, z] = worldXZ(lx,lz), facing = angle ? Math.atan2(lot.x-x,z-lot.z) : -yaw;
     const porch = worldXZ((shape.step.min[0]+shape.step.max[0])/2,shape.step.max[2]+.025);
