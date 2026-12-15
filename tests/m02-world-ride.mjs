@@ -84,7 +84,7 @@ const saveKey="windstars.save.2",hold=ms=>new Promise(r=>setTimeout(r,ms));
 const state=()=>page.locator("#world").evaluate(c=>{
  const d=c.dataset, ary=k=>d[k]?.split(",").map(Number)??[];
  return {x:ary("m02Cart")[0],s:+d.m02RailS,v:+d.m02Speed,p:ary("m02Player"),cart:ary("m02Cart"),
-  phase:d.m02RidePhase,board:d.m02CanBoard==="true",station:d.m02Station,ground:d.m02Feet==="true",
+  phase:d.m02RidePhase,cruise:d.m02Cruise??null,board:d.m02CanBoard==="true",station:d.m02Station,ground:d.m02Feet==="true",
   collider:d.m02AvatarCollider==="true",target:d.m02Target??null,queries:+d.m02Queries,revision:+d.m02RideRevision,
   actualFixedMotion:ary("m02RailMotion"),seam:ary("m02SeamWitness"),blocker:d.m02Blocker??null,
   protectedWater:d.m02ProtectedWater??null,buildWaterBridge:d.m02WaterBridge??null,label:document.querySelector("#m02-rail-controls output")?.textContent};
@@ -149,7 +149,7 @@ async function throughJourney(){
   await waitState(q=>q.board,8000,"real first platform boarding");
   await by("board").tap();
   await waitState(q=>q.phase==="ride",12000,"seat attached at old stop");
-  if(process.env.WS_M02_CRUISE_TEST==="1"){
+  if(["1","takeover"].includes(process.env.WS_M02_CRUISE_TEST)){
     const btn=text=>page.getByRole("button",{name:text,exact:true});
     const itinerary=page.locator('[data-m02-cruise]');
     await by("auto").tap();
@@ -160,6 +160,21 @@ async function throughJourney(){
     await btn("往返").tap();
     await btn("确认巡航").tap();
     await waitState(q=>q.v>.4,19000,"first cruise motion");
+    if(process.env.WS_M02_CRUISE_TEST==="takeover"){
+      const heading=await waitState(q=>q.v>.85&&q.s>vWest.sM+1.6,22000,"moving before opposite manual takeover");
+      const rect=await by("back").boundingBox();assert(rect);
+      const observations=[];
+      await event("touchStart",rect.x+rect.width/2,rect.y+rect.height/2);
+      try{
+        const reversed=await waitState(q=>q.v<-.12&&q.cruise==="off",20000,"opposite input cancels trip and brakes before reverse",observations);
+        assert(reversed.target===null&&observations.some(q=>q.v===0)&&reversed.actualFixedMotion[1]<=.052);
+        assert(reversed.s>heading.s && reversed.v>=-1.251);
+        log("actual ordinary opposite touch takes over after zero velocity",{heading,reversed});
+      }finally{await event("touchEnd");}
+      assert.deepEqual(report.faults,[]);
+      report.result="PASS manual takeover under established physical controls";
+      await capture("manual-takeover");flush();return;
+    }
     await itinerary.getByRole("button",{name:"暂停巡航",exact:true}).tap();
     const paused=await waitState(q=>q.v===0&&q.label.includes("巡航暂停"),16000,"actual controlled pause");
     await hold(900);

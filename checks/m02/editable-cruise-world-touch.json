@@ -1,0 +1,442 @@
+{
+  "schema": "windstars.m02.editable-cruise.evidence.v1",
+  "L2": "PASS",
+  "scope": "3 real stations and 2 registered runs. Test through one ordered via stop, endpoint, same-origin return, pause/reconfirm, denied open loop and opposite manual takeover. Physical reverse, not a directed geographic loop.",
+  "production": {
+    "scope": "ISOLATED WEB ONLY",
+    "source": {
+      "world": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+      "earlierWeb": "7018579ea37abc4e4d3e8cd30276fe41e3ceaf8f12e7c5b17925ddaa158d92d7",
+      "route": "38688031419c1266e03eb84ab7a70798e562a23efe082bebdae180f27cfdde1e",
+      "surveyedWorks": "71a327b36555d3aeaa1c454c524d175e66b63a0b9398a961216e738c8d71f1b2",
+      "isolatedThrough": true,
+      "originalRoute": "01af9ed62078c029e11bfd8a07ad72c369e1d1c43675b3fe5d9fff90faa91c0f",
+      "originalWorks": "608833946ec505734f42bc4bec630bf36076318c0095e8411c67459154be0c6f"
+    },
+    "result": {
+      "files": 77,
+      "bytes": 20810385,
+      "sha256": "830e2e051fcbf8d304669521e0bacc1f06302bca4d9bb96115faf4f3c8122028"
+    },
+    "android": "NOT RUN",
+    "signing": "NOT RUN"
+  },
+  "implementationSourceTree": "5cc5cd108e7874f75b8a4f7eccf53464db89e921",
+  "results": {
+    "schema": "windstars.m02.world-touch.v1",
+    "result": "PASS actual stop and return cruise",
+    "android": "NOT RUN",
+    "saveIsolation": "NOT RUN",
+    "source": {
+      "terrain": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+      "route": "38688031419c1266e03eb84ab7a70798e562a23efe082bebdae180f27cfdde1e",
+      "earthwork": "71a327b36555d3aeaa1c454c524d175e66b63a0b9398a961216e738c8d71f1b2",
+      "web": "3abb3a51413406d4e94673313fe93207f6822091f52881bbd8e1c8256f95ba81",
+      "files": 77,
+      "bytes": 20810385,
+      "firstLineRoute": "01af9ed62078c029e11bfd8a07ad72c369e1d1c43675b3fe5d9fff90faa91c0f",
+      "firstLineWorks": "608833946ec505734f42bc4bec630bf36076318c0095e8411c67459154be0c6f"
+    },
+    "events": [
+      {
+        "name": "restored an ordinary v2 save outside boarding radius on original dock",
+        "x": 240.85101,
+        "s": 3.6,
+        "v": 0,
+        "p": [
+          243.33916,
+          24.2521,
+          138.97768
+        ],
+        "cart": [
+          240.85101,
+          23.74,
+          137.78442
+        ],
+        "phase": "walk",
+        "board": false,
+        "station": "m02.east-meadow",
+        "ground": true,
+        "collider": true,
+        "target": null,
+        "queries": 0,
+        "revision": 0,
+        "actualFixedMotion": [
+          0,
+          0
+        ],
+        "seam": [
+          6,
+          0.0001097
+        ],
+        "blocker": null,
+        "protectedWater": null,
+        "buildWaterBridge": null,
+        "label": ""
+      },
+      {
+        "name": "stopped and held pending reconfirmation",
+        "x": 241.48048,
+        "s": 4.27625,
+        "v": 0,
+        "p": [
+          241.31293,
+          24.739,
+          137.60307
+        ],
+        "cart": [
+          241.48048,
+          23.74,
+          137.53729
+        ],
+        "phase": "ride",
+        "board": false,
+        "station": "",
+        "ground": true,
+        "collider": false,
+        "target": null,
+        "queries": 1365,
+        "revision": 1,
+        "actualFixedMotion": [
+          82,
+          0.01611056
+        ],
+        "seam": [
+          6,
+          0.0001097
+        ],
+        "blocker": null,
+        "protectedWater": null,
+        "buildWaterBridge": null,
+        "label": "0.00 m/s · 巡航暂停 · 停稳后重新确认"
+      },
+      {
+        "name": "outbound scheduled intermediate",
+        "x": 302.07056,
+        "s": 68.73604,
+        "v": 0,
+        "p": [
+          301.92409,
+          21.419,
+          123.34708
+        ],
+        "cart": [
+          302.07056,
+          20.42,
+          123.24246
+        ],
+        "phase": "ride",
+        "board": false,
+        "station": "m02.creekwind-sw",
+        "ground": true,
+        "collider": false,
+        "target": null,
+        "queries": 36236,
+        "revision": 1,
+        "actualFixedMotion": [
+          1552,
+          0.05166667
+        ],
+        "seam": [
+          6,
+          0.0001097
+        ],
+        "blocker": null,
+        "protectedWater": null,
+        "buildWaterBridge": null,
+        "label": "0.00 m/s · 溪风村西南站 · 已到站"
+      },
+      {
+        "name": "far scheduled stop before safe reverse",
+        "x": 318.82453,
+        "s": 87.78093,
+        "v": 0,
+        "p": [
+          318.67014,
+          20.379,
+          125.00072
+        ],
+        "cart": [
+          318.82453,
+          19.38,
+          125.09327
+        ],
+        "phase": "ride",
+        "board": false,
+        "station": "m02.village-south",
+        "ground": true,
+        "collider": false,
+        "target": null,
+        "queries": 45706,
+        "revision": 1,
+        "actualFixedMotion": [
+          2141,
+          0.05166667
+        ],
+        "seam": [
+          1380,
+          0.0001097
+        ],
+        "blocker": null,
+        "protectedWater": null,
+        "buildWaterBridge": null,
+        "label": "0.00 m/s · 南田站 · 已到站"
+      },
+      {
+        "name": "return scheduled intermediate",
+        "x": 302.08889,
+        "s": 68.75856,
+        "v": 0,
+        "p": [
+          301.94242,
+          21.419,
+          123.33399
+        ],
+        "cart": [
+          302.08889,
+          20.42,
+          123.22936
+        ],
+        "phase": "ride",
+        "board": false,
+        "station": "m02.creekwind-sw",
+        "ground": true,
+        "collider": false,
+        "target": null,
+        "queries": 54799,
+        "revision": 1,
+        "actualFixedMotion": [
+          3446,
+          0.05166667
+        ],
+        "seam": [
+          7338,
+          0.0001097
+        ],
+        "blocker": null,
+        "protectedWater": null,
+        "buildWaterBridge": null,
+        "label": "0.00 m/s · 溪风村西南站 · 已到站"
+      },
+      {
+        "name": "same named origin reached without teleport",
+        "x": 240.8717,
+        "s": 3.62223,
+        "v": 0,
+        "p": [
+          240.70415,
+          24.739,
+          137.84208
+        ],
+        "cart": [
+          240.8717,
+          23.74,
+          137.7763
+        ],
+        "phase": "ride",
+        "board": false,
+        "station": "m02.east-meadow",
+        "ground": true,
+        "collider": false,
+        "target": null,
+        "queries": 86395,
+        "revision": 1,
+        "actualFixedMotion": [
+          6692,
+          0.05166667
+        ],
+        "seam": [
+          7338,
+          0.0001097
+        ],
+        "blocker": null,
+        "protectedWater": null,
+        "buildWaterBridge": null,
+        "label": "0.00 m/s · 东草甸站 · 巡航完成"
+      }
+    ],
+    "snapshots": {
+      "cruise-return-origin": "9f3a300332560489af2fb5f509f0214587642e5784a0fe2027035b22012ec4d7"
+    },
+    "faults": [],
+    "stage": "open-world-village-south-through",
+    "negative": false,
+    "forwardSamples": 2293
+  },
+  "takeover": {
+    "schema": "windstars.m02.world-touch.v1",
+    "result": "PASS manual takeover under established physical controls",
+    "android": "NOT RUN",
+    "saveIsolation": "NOT RUN",
+    "source": {
+      "terrain": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+      "route": "38688031419c1266e03eb84ab7a70798e562a23efe082bebdae180f27cfdde1e",
+      "earthwork": "71a327b36555d3aeaa1c454c524d175e66b63a0b9398a961216e738c8d71f1b2",
+      "web": "3abb3a51413406d4e94673313fe93207f6822091f52881bbd8e1c8256f95ba81",
+      "files": 77,
+      "bytes": 20810385,
+      "firstLineRoute": "01af9ed62078c029e11bfd8a07ad72c369e1d1c43675b3fe5d9fff90faa91c0f",
+      "firstLineWorks": "608833946ec505734f42bc4bec630bf36076318c0095e8411c67459154be0c6f"
+    },
+    "events": [
+      {
+        "name": "restored an ordinary v2 save outside boarding radius on original dock",
+        "x": 240.85101,
+        "s": 3.6,
+        "v": 0,
+        "p": [
+          243.33916,
+          24.2521,
+          138.97768
+        ],
+        "cart": [
+          240.85101,
+          23.74,
+          137.78442
+        ],
+        "phase": "walk",
+        "cruise": "off",
+        "board": false,
+        "station": "m02.east-meadow",
+        "ground": true,
+        "collider": true,
+        "target": null,
+        "queries": 0,
+        "revision": 0,
+        "actualFixedMotion": [
+          0,
+          0
+        ],
+        "seam": [
+          6,
+          0.0001097
+        ],
+        "blocker": null,
+        "protectedWater": null,
+        "buildWaterBridge": null,
+        "label": ""
+      },
+      {
+        "name": "actual ordinary opposite touch takes over after zero velocity",
+        "heading": {
+          "x": 242.5007,
+          "s": 5.37228,
+          "v": 1.96109,
+          "p": [
+            242.33315,
+            24.739,
+            137.20254
+          ],
+          "cart": [
+            242.5007,
+            23.74,
+            137.13676
+          ],
+          "phase": "ride",
+          "cruise": "run",
+          "board": false,
+          "station": "",
+          "ground": true,
+          "collider": false,
+          "target": "m02.creekwind-sw",
+          "queries": 1801,
+          "revision": 1,
+          "actualFixedMotion": [
+            109,
+            0.03268479
+          ],
+          "seam": [
+            6,
+            0.0001097
+          ],
+          "blocker": null,
+          "protectedWater": null,
+          "buildWaterBridge": null,
+          "label": "1.96 m/s · 自动前往 溪风村西南站"
+        },
+        "reversed": {
+          "x": 243.72271,
+          "s": 6.68508,
+          "v": -0.1814,
+          "p": [
+            243.55516,
+            24.739,
+            136.72279
+          ],
+          "cart": [
+            243.72271,
+            23.74,
+            136.65701
+          ],
+          "phase": "ride",
+          "cruise": "off",
+          "board": false,
+          "station": "",
+          "ground": true,
+          "collider": false,
+          "target": null,
+          "queries": 2663,
+          "revision": 1,
+          "actualFixedMotion": [
+            185,
+            0.03529425
+          ],
+          "seam": [
+            6,
+            0.0001097
+          ],
+          "blocker": null,
+          "protectedWater": null,
+          "buildWaterBridge": null,
+          "label": "0.18 m/s · 后退"
+        }
+      }
+    ],
+    "snapshots": {
+      "manual-takeover": "74f37d5eca809983f7539cdf4b9ace24692e980a6f6b57424ea9932d16bb64ca"
+    },
+    "faults": [],
+    "stage": "open-world-village-south-through",
+    "negative": false
+  },
+  "stops": [
+    [
+      "restored an ordinary v2 save outside boarding radius on original dock",
+      "m02.east-meadow",
+      3.6,
+      0
+    ],
+    [
+      "stopped and held pending reconfirmation",
+      "",
+      4.27625,
+      0
+    ],
+    [
+      "outbound scheduled intermediate",
+      "m02.creekwind-sw",
+      68.73604,
+      0
+    ],
+    [
+      "far scheduled stop before safe reverse",
+      "m02.village-south",
+      87.78093,
+      0
+    ],
+    [
+      "return scheduled intermediate",
+      "m02.creekwind-sw",
+      68.75856,
+      0
+    ],
+    [
+      "same named origin reached without teleport",
+      "m02.east-meadow",
+      3.62223,
+      0
+    ]
+  ],
+  "android": "NOT RUN",
+  "APK": "NOT BUILT"
+}
