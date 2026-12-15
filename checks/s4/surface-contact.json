@@ -1,0 +1,366 @@
+{
+  "schema": "windstars.s4.surface-contact/1",
+  "checkedUtc": "2026-12-15T12:46:55+00:00",
+  "scope": "Isolated presentation trial. Original S4 column after collision + C03 catch; no new input, forces, save, geometry, water field, mechanics or APK.",
+  "status": {
+    "L0": "PASS typecheck and unsigned build",
+    "L1": "PASS contact component",
+    "L2": "PASS mirror lake production Web touch slice and separate DEV host/editor",
+    "L3": "NOT RUN",
+    "Android": "NOT RUN",
+    "signing": "NOT RUN",
+    "release": "HOLD"
+  },
+  "source": {
+    "base": "49de70ae96217fb7c356bb05e28964af78568383",
+    "driverAndRecovery": "13343b8bf60abd736941c5403949f84e5d3b3e4a",
+    "driver": "tests/b25-production-replay.mjs",
+    "driverSHA256": "f6d49f6440f311ce62d58ce4748ecb1d369ff4f233d37d6cb3f8131100e7164e",
+    "sha256": {
+      "src/water/contact-profile.ts": "e83b4dd848e8d091c4dc22fb033c53d78af7f89445d213dfc1cbce5b6abdbeba",
+      "src/water/interaction.ts": "c6d52917276fcb490c30c94d24f43310873e30ea60013f609bcf5f3c940834b7",
+      "studio/forge/water-review.ts": "1cced1c8efd0f6d3ce3b36c5c0aa1ee62aed3f729de7c92dde1f98b955477463",
+      "tests/s4-contact.mjs": "23600b9150568cf8dc73c6464e2bb594953231e74cf03e74197526ebfda298c8",
+      "tests/s4-contact-production.mjs": "d3a8123e2fffc153e93f305175ebf946c794806e72732e3b9f6352ac01f9c0ac",
+      "src/cartography/water/map.ts": "f9006599c94bd75b231550e89f16b60aea4af1c2c1f8197a70fa8d902d300dcc",
+      "src/cartography/water/field.ts": "44c0c7976d89ecf0280cdb97627d02be49ade826a25b3df7ed816f2d5cb1bdd1",
+      "src/game.ts": "644a5034be9807a8a53a401d16c50042ced94bf7be5d186af9f1a003066fdb9c",
+      "tests/v040-water.mjs": "5e28fd2a1f494571cf91fa9c83e6479914276f35ea715371f3bab35e2bdab8ee",
+      "tests/v040-studio-water.mjs": "65e72e6e1fe69ee044a454055be17fde6aa55bd9d5cee12ad19c6eae7f55c99c",
+      "package-lock.json": "42709e94cc046b50e3cc48bd459e8b8b19d0668e77df05e8fe71bee9c64de30f"
+    }
+  },
+  "replay": [
+    "Use Node 24.24.0, Vite 6.4.6, TypeScript 5.9.3, locked dependencies and the existing runtime assets. Set CHROMIUM. Run node tests/s4-contact.mjs, node tests/v040-water.mjs, node tests/v040-studio-water.mjs.",
+    "Follow the pinned RC docs/B25_RECOVERY.md through step 6 including verified archives. Use the frozen control web assets as STOCK. Work only on a disposable copy of candidate-control (F05 plus installed version overlay); copy the two src/water files and studio/forge/water-review.ts from this branch.",
+    "With WS_B_PROOF and WS_G_PROOF exported in that copy: node_modules/.bin/tsc --noEmit && NODE_ENV=production node tools/creekwind-build.mjs --unsigned-private-test wake02.",
+    "Back on this branch: WS_B25_QA_DRIVER=$RC/tests/b25-production-replay.mjs node tests/s4-contact-production.mjs \"$STOCK\" \"$COPY/.studio-build/f/production/wake02\" \"$NEW_OUTPUT\". A fresh synthetic v2 fixture in the test; never a real player profile.",
+    "Undo only the three source changes in the disposable copy or discard it. Do not overwrite the installed app or copy candidate assets into the public tree."
+  ],
+  "visualContract": {
+    "mps": [
+      0.59,
+      3.54
+    ],
+    "lifetimeS": 1.38,
+    "rationale": "Preserve old wading cutoff, lifetime, single draw, 12 slots, 1.02 m C03 splash depth. 3.54 m/s crawl sets saturation. Width/wave taken from existing API-1; other coefficients are appearance calibration, not measured hydrodynamics.",
+    "probes": "At emission only, up to four times along estimated advection, each sampled at 9 footprint points, requiring the same S4 body/layer, depth >=45 mm and water level within 25 mm. Conservative shortening, not exact per-pixel bank clipping."
+  },
+  "component": {
+    "status": "PASS L1",
+    "schema": "windstars.s4.surface-contact/1",
+    "forgePaths": 10,
+    "low": {
+      "shape": 0.24011299014091492,
+      "x": 5.772676467895508,
+      "z": 43,
+      "span": 0.5776494145393372,
+      "length": 0.5828813314437866,
+      "fx": 0.5828813314437866,
+      "fz": -1.2942565495861183e-16
+    },
+    "high": {
+      "shape": 1,
+      "x": 5.559299945831299,
+      "z": 43,
+      "span": 0.9012640118598938,
+      "length": 1.1299999952316284,
+      "fx": 1.1299999952316284,
+      "fz": -2.509104025064942e-16
+    },
+    "reverse": {
+      "shape": 1,
+      "x": 6.440700054168701,
+      "z": 43,
+      "span": 0.9012640118598938,
+      "length": 1.1299999952316284,
+      "fx": -1.1299999952316284,
+      "fz": -2.509104025064942e-16
+    },
+    "entry": {
+      "shape": -0.7875000238418579,
+      "x": 176,
+      "z": -7.682000160217285,
+      "span": 0.17408472299575806,
+      "length": 0.17408472299575806,
+      "fx": 0,
+      "fz": -0.17408472299575806
+    },
+    "xDriftAt400ms": -0.423553466796875,
+    "probesPerFullStroke": 36,
+    "pool": 12,
+    "trianglesPerInstance": 2,
+    "gpuExtraBytes": 48
+  },
+  "dev": [
+    "PASS C03 + S4 single-owner steps, shared drift, stroke event, jump/ascend, dive/warp {\"ticks\":338,\"submerged\":309,\"checks\":315,\"catches\":4,\"wakes\":1,\"counts\":{\"entry\":0,\"exit\":1,\"stroke\":4,\"dive\":1,\"surface\":1,\"wade\":0},\"position\":[-0.00007498736522393301,18.298273696899415,114.9996109008789]}",
+    "PASS canonical S4: sky-creek → star-fall → moon-lake {\"id\":\"star-fall\",\"upstream\":\"sky-creek\",\"target\":\"moon-lake\",\"actual\":\"moon-lake\",\"seconds\":2.7147800244291904,\"velocity\":{\"x\":-0.4420247641435741,\"y\":-26.63199203965036,\"z\":1.720213040458744},\"impact\":1} habitats 13",
+    "PASS invalid habitat, budget, slope, duplicate ID, script refused; bad impact warned; draft does not enter payload",
+    "PASS editor.apply → review JSON == CLI SHA256 9c95726c655787cbdeece1ff9166307cecdf851cfa0221a55de3f0f322502469 → undo → redo → save"
+  ],
+  "production": {
+    "entry": "https://appassets.androidplatform.net/index.html",
+    "scope": "Chromium SwiftShader, production Web, synthetic save, native RAF and CDP touch; observations after render, no DEV",
+    "stock": "ad6dddd474e6c7fcc9b96c6bbfa19121eceb178d22dc265bb9a702d8ceab71e4",
+    "candidate": {
+      "files": 71,
+      "bytes": 19787633,
+      "sha256": "3e8894ba96d8cb47f2f0cd75590ef61599e411e55b056c7f7f149910138de5c7"
+    },
+    "extraBytes": 2495,
+    "stableFiles": 67,
+    "comparison": {
+      "entry": {
+        "cameraDistanceM": 0.1126468042084592,
+        "quaternionDelta": 1.6653345369377348e-16,
+        "playerDistanceM": 0.11264700295595002,
+        "callsDelta": -1,
+        "trisDelta": -44,
+        "texturesDelta": 0,
+        "geometriesDelta": 0
+      },
+      "stroke": {
+        "cameraDistanceM": 0.06237865690518347,
+        "quaternionDelta": 1.6653345369377348e-16,
+        "playerDistanceM": 0.06237865690518347,
+        "callsDelta": 0,
+        "trisDelta": 36,
+        "texturesDelta": 0,
+        "geometriesDelta": 0
+      }
+    },
+    "controlBytes": 19785138,
+    "controlFiles": 71,
+    "embedded": "8c3a97a351ec219d93c62e3eb485aaba898cdd961a7a9e9edf0a4ec2f1422c06",
+    "rebuild": "Identical full 71-file production inventory after removing one trailing empty line in the profile and test scripts. Web replay reused on identical bytes.",
+    "firstAttempt": {
+      "status": "HOLD (harness)",
+      "hash": "014910a72abc0a7feafa6b8d513e7ac7e38882daeef0441ffaffad50b96a67e1",
+      "observedXYZ": [
+        5.886298389434814,
+        -0.5993105351924899,
+        40.049172393798806
+      ],
+      "correction": "24 native frames ended drive before the original z < 37.5 target. Keep the target, use position-based capture with timeout; no runtime change."
+    },
+    "reportSHA256": "7db80c2908014de6f78a941e4aed6ff6216c70e69f8e8db3f6b71fdc941e3e6d",
+    "runs": [
+      {
+        "chrome": "158.0.8127.0",
+        "name": "stock",
+        "frames": 141,
+        "inputs": [
+          [
+            "world",
+            "touch",
+            true
+          ],
+          [
+            "jump",
+            "touch",
+            true
+          ],
+          [
+            "",
+            "touch",
+            true
+          ],
+          [
+            "run",
+            "touch",
+            true
+          ]
+        ],
+        "peakInstances": 3,
+        "events": {
+          "entry": {
+            "t": 37514.5,
+            "p": [
+              5.978267483711242,
+              -1.2499624720215876,
+              42.996704193115235
+            ],
+            "camera": [
+              5.978267483711242,
+              4.665472590394317,
+              46.84740103874845
+            ],
+            "look": [
+              -0.4381144283738468,
+              0,
+              0,
+              0.8989192108586053
+            ],
+            "n": 1,
+            "pool": 12,
+            "shapes": null,
+            "calls": 64,
+            "tris": 452299,
+            "textures": 14,
+            "geometries": 432,
+            "heap": 119341067,
+            "at": 41,
+            "file": "stock-entry.png",
+            "sha256": "95dce131fd781718ec6c1241694146f0ccdaa5c14426d38ceabb048bb1f4d4bf"
+          },
+          "stroke": {
+            "t": 55176.299999999814,
+            "p": [
+              5.839023523330688,
+              -0.6293532553911213,
+              37.372027023315404
+            ],
+            "camera": [
+              5.839023523330688,
+              5.193515197353723,
+              41.22272386894862
+            ],
+            "look": [
+              -0.4381144283738468,
+              0,
+              0,
+              0.8989192108586053
+            ],
+            "n": 3,
+            "pool": 12,
+            "shapes": null,
+            "calls": 61,
+            "tris": 452510,
+            "textures": 14,
+            "geometries": 433,
+            "heap": 120927854,
+            "at": 95,
+            "file": "stock-stroke.png",
+            "sha256": "1e4117def05c2bc542d2c04347f3260bbbba3a484ecec4b1794261b9afe6a909"
+          }
+        },
+        "traceHash": "12adbce98dbfb2935113521aa129de98e7b45f65e939ed4b77c1f9c9a7b908a8",
+        "faults": [],
+        "issues": [],
+        "restCount": 1,
+        "deepY": -2.7356786785125733,
+        "deepCount": 0,
+        "pixels": [
+          725,
+          335
+        ]
+      },
+      {
+        "chrome": "158.0.8127.0",
+        "name": "candidate",
+        "frames": 143,
+        "inputs": [
+          [
+            "world",
+            "touch",
+            true
+          ],
+          [
+            "jump",
+            "touch",
+            true
+          ],
+          [
+            "",
+            "touch",
+            true
+          ],
+          [
+            "run",
+            "touch",
+            true
+          ]
+        ],
+        "peakInstances": 4,
+        "events": {
+          "entry": {
+            "t": 42408,
+            "p": [
+              5.981157592773437,
+              -1.362570569753651,
+              42.99734518432617
+            ],
+            "camera": [
+              5.981157592773437,
+              4.55286469147841,
+              46.84804202995939
+            ],
+            "look": [
+              -0.43811442837384695,
+              0,
+              0,
+              0.8989192108586053
+            ],
+            "n": 1,
+            "pool": 12,
+            "shapes": [
+              -0.7211874723434448,
+              0.18115942180156708
+            ],
+            "calls": 63,
+            "tris": 452255,
+            "textures": 14,
+            "geometries": 432,
+            "heap": 120570914,
+            "at": 40,
+            "file": "candidate-entry.png",
+            "sha256": "66280ca3ecc873ef68568d644c0bf66dee8c37b8f74e53afa280e39619f3d242"
+          },
+          "stroke": {
+            "t": 58825.5,
+            "p": [
+              5.829792103767395,
+              -0.6293857836723327,
+              37.31033523559571
+            ],
+            "camera": [
+              5.829792103767395,
+              5.193482669072514,
+              41.161032081228925
+            ],
+            "look": [
+              -0.43811442837384695,
+              0,
+              0,
+              0.8989192108586053
+            ],
+            "n": 3,
+            "pool": 12,
+            "shapes": [
+              0.8026226758956909,
+              0.8816425204277039,
+              0.9204332828521729,
+              0.5314009785652161,
+              0.9666309952735901,
+              0.18115942180156708
+            ],
+            "calls": 61,
+            "tris": 452546,
+            "textures": 14,
+            "geometries": 433,
+            "heap": 121051289,
+            "at": 96,
+            "file": "candidate-stroke.png",
+            "sha256": "0f569495a69a1b710c13602027e2bc5cc9f5afe6ba9288ff4579579165f97780"
+          }
+        },
+        "traceHash": "6459762b65108ccd5423277c9c47d052fc338e8f6fd4b3537d87b5934f55aec8",
+        "faults": [],
+        "issues": [],
+        "restCount": 0,
+        "deepY": -2.5186523873806,
+        "deepCount": 0,
+        "pixels": [
+          725,
+          335
+        ]
+      }
+    ],
+    "interpretation": "Same trusted pointer route, angle and spatial target; native frame timing, not pixel-aligned. Four world-canvas PNGs omit DOM controls. Full-frame counts vary with position/particles and cannot isolate GPU cost. Pool maximum 24 triangles, one single-pass mesh; no phone speed claim."
+  },
+  "limits": [
+    "Not combined with new village terrain/bridge variants.",
+    "No new waterfall, underwater lighting or ecosystem behavior claimed.",
+    "New bank-probe negative tests use fixtures. Real river current tested at component level only. More shoreline/cave/mobile visual review required before admission."
+  ]
+}

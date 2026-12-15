@@ -1,3 +1,4 @@
+import { contactProfile } from "../../src/water/contact-profile";
 // Read-only survey shared by Studio and the CLI. No second flow, asset or physics runtime.
 import { basin, readWater, type XYZ } from "./water-api1";
 import { createField, dropAt } from "../../src/cartography/water/field";
@@ -61,6 +62,7 @@ export function waterReview(
       kind: b.kind,
       points,
       probes,
+      surfaceContact: contactProfile(b),
     };
   });
   const falls = field.falls.map((b) => {
