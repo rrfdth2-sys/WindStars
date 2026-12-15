@@ -15,11 +15,13 @@
 ```sh
 npm run forge -- rail studio/examples/m02-rail-regional-batch.json
 node tests/m02-rail-region.mjs
+CHROMIUM=/path/to/chromium node tests/m02-rail-region-browser.mjs
 ```
 
 批次按依赖顺序登记。发布前可用 `railRegistry` 预检候选并原子替换内存快照：缺失、过期、错误或并发抢占时不改变旧快照；仅编译新地区，复用既有地区和 Atlas 对象。撤回独立区域后恢复旧内容散列；如另一已挂载地区仍引用它，拒绝撤回，先处理依赖。不改存档协议、内容包协议、资源文件或任何签名。
 
 - [合成区域 Forge 回执](../checks/m02-rail-region/fixture.json)：两地区，0 mm 几何接缝，1.06 m 轨距；未挂载、未开权限。
 - [L1 回执](../checks/m02-rail-region/contract.json)：新旧连接、版本/指纹/几何/并发/授权负例、回退、原 QA9 路网、V01 编译产物和两种合成旧存档字节不变。
+- [浏览器合同回执](../checks/m02-rail-region/browser-contract.json)：Node Forge 与 Chromium WebCrypto 的区域和端口指纹逐项一致。哈希绑定原始几何而非解析器浮点截面；实际接缝仍以采样验证。不是 Android 或游戏运行测试。
 - 基座：`5ba4fdffc9c5510cefe564d538ff3281af0eb0a2`。QA10 `59e3267` 的空转盘呼叫未改变该几何合同；本分支不接管它。
 - 下一步由首段实景候选提供真实可建端口及加载生命周期，再由既有运行时正向验证跨区进入、倒车/折返、阻挡与卸载后的旧权限。实际跨区游戏、碰撞、Android、安装包：NOT RUN。

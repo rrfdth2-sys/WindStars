@@ -295,12 +295,12 @@ async function compileRegion(
         revision: q.revision,
         runId,
         end,
+        // Bind exact authoring geometry, not platform-specific arc/tangent
+        // floats. Node Forge and WebView can verify the same pin; geometric
+        // continuity below still uses the actual sampled physical frames.
         geometry: spec.edges,
-        lengthM: lane.lengthM,
         gaugeM: spec.gaugeM,
         layer: spec.layer,
-        position,
-        forward,
       };
       const fingerprint = await hash(serial(contract));
       return Object.freeze({
