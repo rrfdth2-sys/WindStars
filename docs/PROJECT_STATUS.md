@@ -2,6 +2,9 @@
 
 ## 最新跨会话交接 · 2026-12-13（优先于下文历史）
 
+### M02 同一大世界双线五站 · 2026-12-16 UTC+8
+[联合源码及实测 7a10d4b](https://github.com/rrfdth2-sys/WindStars/commit/7a10d4b1704a085a4f12cbe733dbd2eb080f2232)。保留 91.381m 溪风村三站自选经停，增 [玉谷南数据 90b4782](https://github.com/rrfdth2-sys/WindStars/commit/90b4782b37d6bcd1b4d1f48fd3e4e0e2e26495a79f0262) 与 [31.5m 两站单线实驾 e40242d](https://github.com/rrfdth2-sys/WindStars/commit/e40242dd9f1918c031c282b5b0f74db9c8473ff6)。同一 77 文件 Web 构建 SHA `723648a28903c94410a15db8407e0b274967083a78010213d8d3575bcf7283ca`，各自以旧档实际走进站、触控上车与短程运行；另一车零速、无授权；全域 5 站/11 段/2 车金线仅本线，地图暂停／关闭制动，原槽字节不变。[双线地图合同 4a8f4e5](https://github.com/rrfdth2-sys/WindStars/commit/4a8f4e584735818ee41fabcf7cb37202d984eee5) 保留稳定ID与隔离，未虚构连通/传送。两个各自全程实测见已有回执，未声称同会话跨区步行；正在只沿原有路径勘测两线间步行换乘。B25/正式地图未变，无APK/签发，Android NOT RUN。
+
 ### M02 矿口独立接驳的边界 · 2026-12-16 UTC+8
 [站位测绘 d3b4d9a](https://github.com/rrfdth2-sys/WindStars/commit/d3b4d9a287dc46cb9c0e9302176b7134e9039bc4)、[上端往返 055ea17](https://github.com/rrfdth2-sys/WindStars/commit/055ea178221b5b5c63205d8db7c61175ce4c44b2)、[下端绕原固定巨石 9d191f2](https://github.com/rrfdth2-sys/WindStars/commit/9d191f238543808c9f511949138dd46c6394672c) 各自独立验证。并未垂直接通，两端其实同属 L0；无地下/载车验证。[宿主审计 9234b70](https://github.com/rrfdth2-sys/WindStars/commit/9234b701b1094e6e601ecfdbdc2d04d3849444eb) 显示原生 5×4m 台在下端候选穿地最高1.822m、闭锁确认不足；QA8 原升降合同最高8m且只许空台下降，不能复用于该20m行程。此处 HOLD，不安装、不造连线、不动原矿梯/签包。保留91.381m三站及可选经停的实测基线。并行转向真实旧道路和缓坡筛选另一条可双端步行接入的区域样板，仍明确不与主线假连。
 
