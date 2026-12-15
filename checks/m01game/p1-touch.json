@@ -1,0 +1,193 @@
+{
+  "schema": "windstars.rail.touch-candidate.v1",
+  "entry": "/?lab=m01-transit-v1",
+  "browser": "158.0.8127.0",
+  "node": "v24.24.0",
+  "mode": "mobile Chromium pointer/touch, actual WindStars Character, Vite DEV, software WebGL, Rapier cast/overlap only",
+  "rapier": "0.17.3",
+  "renderChecks": {
+    "maxCameraJumpM": 0.0148498413740729,
+    "maxSeatErrorM": 0,
+    "last": {
+      "cart": [
+        42.87615361099864,
+        142,
+        4
+      ],
+      "seat": null,
+      "camera": [
+        41.214504442797846,
+        146.05076566820802,
+        10.618323082669857
+      ],
+      "seatError": null,
+      "signal": 8502005,
+      "calls": 30,
+      "triangles": 162408
+    }
+  },
+  "route": {
+    "schema": "windstars.rail.gameplay.v1",
+    "id": "trial.rail.copper-loop",
+    "gaugeM": 1.06,
+    "switchM": 22.93314328319594,
+    "homeM": 3,
+    "routes": {
+      "main": {
+        "lengthM": 57.8481390599309,
+        "berthM": 55.7481390599309,
+        "edges": [
+          {
+            "id": "copper.entry",
+            "lengthM": 8,
+            "grade": 0,
+            "radiusM": null
+          },
+          {
+            "id": "copper.turn",
+            "lengthM": 10.69050259607664,
+            "grade": 0,
+            "radiusM": 7.455591195428521
+          },
+          {
+            "id": "copper.junction",
+            "lengthM": 4.242640687119298,
+            "grade": 0,
+            "radiusM": null
+          },
+          {
+            "id": "copper.uphill",
+            "lengthM": 14.214612752369451,
+            "grade": 0.1414213562373169,
+            "radiusM": 28.35422733234635
+          },
+          {
+            "id": "copper.downhill",
+            "lengthM": 15.700383024365506,
+            "grade": 0.12623257941641386,
+            "radiusM": 15.745193726616924
+          },
+          {
+            "id": "copper.lower-stop",
+            "lengthM": 5,
+            "grade": 0,
+            "radiusM": null
+          }
+        ]
+      },
+      "siding": {
+        "lengthM": 49.571226262706304,
+        "berthM": 47.4712262627063,
+        "edges": [
+          {
+            "id": "copper.entry",
+            "lengthM": 8,
+            "grade": 0,
+            "radiusM": null
+          },
+          {
+            "id": "copper.turn",
+            "lengthM": 10.69050259607664,
+            "grade": 0,
+            "radiusM": 7.455591195428521
+          },
+          {
+            "id": "copper.junction",
+            "lengthM": 4.242640687119298,
+            "grade": 0,
+            "radiusM": null
+          },
+          {
+            "id": "copper.siding-bend",
+            "lengthM": 19.63808297951036,
+            "grade": 0,
+            "radiusM": 3.819766758360314
+          },
+          {
+            "id": "copper.siding-stop",
+            "lengthM": 7,
+            "grade": 0,
+            "radiusM": null
+          }
+        ]
+      }
+    }
+  },
+  "boardings": 2,
+  "dismounts": 2,
+  "stepSeconds": 0.016666666666666666,
+  "stopsM": {
+    "service": 4.126864051095547,
+    "main": 55.72593664858157,
+    "home": 3.022904466782297,
+    "siding": 47.447387321057356
+  },
+  "maxPerTickPositionDeltaM": 0.052027669578563175,
+  "traversed": {
+    "forward": [
+      "copper.entry",
+      "copper.turn",
+      "copper.junction",
+      "copper.uphill",
+      "copper.downhill",
+      "copper.lower-stop"
+    ],
+    "reverse": [
+      "copper.lower-stop",
+      "copper.downhill",
+      "copper.uphill",
+      "copper.junction",
+      "copper.turn",
+      "copper.entry"
+    ],
+    "siding": [
+      "copper.entry",
+      "copper.turn",
+      "copper.junction",
+      "copper.siding-bend",
+      "copper.siding-stop"
+    ]
+  },
+  "switch": {
+    "wrongDirection": "BRAKE_BEFORE_REVERSE",
+    "occupiedReject": "SWITCH_OCCUPIED",
+    "change": "main -> siding before split"
+  },
+  "obstacle": {
+    "id": "trial.rail.fallen-timber",
+    "s": 26.433415032789014,
+    "hits": 266,
+    "casts": 12317,
+    "noAutoResume": true
+  },
+  "noSaveMutation": {
+    "unchanged": true,
+    "syntheticThisRun": true,
+    "beforeSHA256": "06bfa6212e8f0aaefc100a49ca0cc23c62ee46404793eab3c0db5dfdedc5a4af"
+  },
+  "checks": "PASS: geometry, touch boarding/driving, stop/reverse, occupancy and camera. Android and release not run.",
+  "inputs": {
+    "src/cartography/rail-line.ts": "631e310edff6ed5abae7c2649568eda760eded0f49e1ee89b298d3e23002d2ab",
+    "src/cartography/rail-cart.ts": "3f9409ed747d88ddb62a8a83d6142ec54974caf53b4e3661b70f9b41de51d6c6",
+    "src/main.ts": "fad43588e97fe0ce7038fa6442064e15f274b851b5fe7b764a312bd17641a86d",
+    "tests/m01-game-host.ts": "d64a3fb4437e7ab397af7d8f88aacac4042d219d0abe399910b0b0fea0fc0211",
+    "studio/examples/m01-gameplay-line.json": "2e7a36711c97ce9e7e8b66b2576bac9e4ae9799337647c30b78a0f9cbf5db361",
+    "package-lock.json": "42709e94cc046b50e3cc48bd459e8b8b19d0668e77df05e8fe71bee9c64de30f",
+    "tests/m01-game-contract.mjs": "16ecdeb88ad10cdc10f0bd8b3222c98fdd50d5aa681bba45c624432d3f7a6b70",
+    "tests/m01-game-touch.mjs": "3127f50615339adca3470feabb3056f10a2b81bc9141e84e6d9cd83b3625c4a3",
+    "tools/forge.mjs": "5926db969fb92229eb6da09193cc82118a54d6b9797597ef5f92913ea8c253b6"
+  },
+  "screenshots": {
+    "01-seated.png": "7b16a4312e1ce7b4ad543a68c2267b86112961be2b861c384d2632a4ae77cb98",
+    "02-turnout-lock.png": "d98299ba1d30ee0b795c1747aca414c947db672d0261524f3e4a53e24e8745cc",
+    "03-main-stop.png": "5c92ec9450f23ceafc755a44d118564db1376ee97845275ce92b383f3d20229d",
+    "04-obstacle.png": "42d85631d06be9447c5c296eddf8aab040ce974b46fd48d6a40480fa8f170bb6",
+    "05-siding-stop.png": "6d6a79826d7c340324d97b1487d46a94f9782690579ccea9844b230d020a26a1"
+  },
+  "staticChecks": {
+    "tscBeforeVisualCSSChange": "PASS",
+    "invalidRecipeRejections": 11,
+    "forgeRail": "PASS",
+    "independentCartRun": "PASS"
+  }
+}

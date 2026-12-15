@@ -83,7 +83,9 @@ async function boot() {
   // Don't construct a rider store or probe a lab URL in any release build.
   const riderModule = import.meta.env.DEV && !preview &&
     location.search === "?lab=m01c-rider-v1"
-    ? await import("../tests/m01c-host.mjs") : undefined;
+    ? await import("../tests/m01c-host.mjs")
+    : import.meta.env.DEV && !preview && location.search === "?lab=m01-transit-v1"
+      ? await import("../tests/m01-game-host") : undefined;
   const volumeModule = import.meta.env.DEV && volumeWorldLab
     ? await (await import("../studio/forge/volume-world-lab")).prepareVolumeWorldLab(sessionStorage)
     : undefined;

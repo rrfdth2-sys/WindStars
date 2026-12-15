@@ -12,6 +12,7 @@ const output = (file, data) => writeFileSync(file, fmt(data), { flag: "wx" });
 const help = `npm run forge -- <command>
   inspect                           current immutable base survey
   cave                                     show reusable cave presets\n  cave base-project.json study.json output.json  append isolated cave overlay\n  water [water-plan.json|project.json]   S4 survey; editor preview only
+  rail [line.json]                        isolated rail geometry survey; NOT runtime acceptance
   assets [query.json]               Chinese / structured asset filter
   select query.json                 deterministic approved selection
   new area.json output.json         create region from {id,title,bounds,start}
@@ -61,6 +62,12 @@ export async function run([command, ...args]) {
   if (command === "trial") {
     const { runTrial } = await import("../tests/forge-trial.mjs");
     await runTrial(...args);
+    return;
+  }
+  if (command === "rail") {
+    if (args.length > 1) throw Error("rail only accepts a line recipe");
+    const { compileRailLine, railLineReceipt } = await loadForge("/src/cartography/rail-line.ts");
+    print(railLineReceipt(compileRailLine(read(args[0] ?? "studio/examples/m01-gameplay-line.json"))));
     return;
   }
   const forge = await loadForge();
