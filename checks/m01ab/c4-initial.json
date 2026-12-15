@@ -1,0 +1,135 @@
+{
+  "environment": {
+    "host": "c86248181a9e5606a70abc773c248510cc7d8dd09fe6c55a0fc7f098693e9203",
+    "tag": "WindStars C4 DEV / fixed game simulation / software WebGL",
+    "entry": "/?lab=m01c-rider-v1",
+    "browser": "158.0.8127.0",
+    "node": "v24.24.0",
+    "captureSHA": "662f6949a96d8917c5f7fea0622b7d6023d05e61520561c6d1e5f7789c6e7ae4",
+    "rapier": "0.17.3",
+    "lockSHA": "42709e94cc046b50e3cc48bd459e8b8b19d0668e77df05e8fe71bee9c64de30f"
+  },
+  "runs": {
+    "drive": {
+      "traceSHA": "201d386d014a25704e932f076a2a34148485506bd0d25fe1c236b241c6bba042",
+      "rows": 1416,
+      "worldAndStorageUnchanged": true,
+      "denied": "UNSAFE_REVERSE",
+      "exitDenied": "UNSAFE_EXIT",
+      "farM": 7.465208053588867,
+      "homeM": 2.583730697631836,
+      "serviceM": 5.063388824462891,
+      "minPerWheelImpulseNs": [
+        10.520897150039673,
+        8.21132630854845,
+        11.524145126342773,
+        12.334257364273071
+      ],
+      "oneRapierStepEach": true
+    },
+    "emergency": {
+      "traceSHA": "f504052fb74d7a9dbcf2cf5fc588d7925a294692bd0fc6e8131033ace81dedbf",
+      "rows": 417,
+      "worldAndStorageUnchanged": true,
+      "noExit": "UNSAFE_EXIT",
+      "speedMps": 1.475002408027649,
+      "brakingM": 0.3369712829589844,
+      "minPerWheelImpulseNs": [
+        10.520897150039673,
+        8.21132630854845,
+        11.524145126342773,
+        12.334257364273071
+      ],
+      "oneRapierStepEach": true
+    },
+    "rail-loss": {
+      "traceSHA": "129d04d13c2aa8613750d7ca5510d3f86acacf09decd7ad1991d29c2bc83d224",
+      "rows": 459,
+      "worldAndStorageUnchanged": true,
+      "missing": {
+        "at": {
+          "x": -18,
+          "y": 142.12399291992188,
+          "z": 30.469999313354492
+        },
+        "tick": 369
+      },
+      "finalEmergency": true,
+      "finalSupport": 2,
+      "minPerWheelImpulseNs": [
+        0,
+        8.21132630854845,
+        0,
+        12.334257364273071
+      ],
+      "oneRapierStepEach": true,
+      "faultWindow": [
+        {
+          "tick": 368,
+          "preImpulse": [
+            14.476310014724731,
+            15.219533205032349,
+            14.951040267944336,
+            14.755566835403442
+          ],
+          "impulse": [
+            14.376755714416504,
+            15.073087215423584,
+            14.975694417953491,
+            14.770364046096802
+          ],
+          "s": 3.137969970703125,
+          "v": 1.325001835823059,
+          "forceX": 420,
+          "mode": "signed-measured-power",
+          "support": 4,
+          "emergency": false
+        },
+        {
+          "tick": 369,
+          "preImpulse": [
+            14.376755714416504,
+            15.073087215423584,
+            14.975694417953491,
+            14.770364046096802
+          ],
+          "impulse": [
+            0,
+            17.15987753868103,
+            0,
+            14.76559567451477
+          ],
+          "s": 3.1603126525878906,
+          "v": 1.3500019311904907,
+          "forceX": 420,
+          "mode": "signed-measured-power",
+          "support": 2,
+          "emergency": false
+        },
+        {
+          "tick": 370,
+          "preImpulse": [
+            0,
+            17.15987753868103,
+            0,
+            14.76559567451477
+          ],
+          "impulse": [
+            0,
+            22.000426769256592,
+            0,
+            14.789900064468384
+          ],
+          "s": 3.183073043823242,
+          "v": 1.3750020265579224,
+          "forceX": -896,
+          "mode": "bypass-emergency",
+          "support": 2,
+          "emergency": true
+        }
+      ]
+    }
+  },
+  "source": "52602187a8b85ab29476321dade517784a1d471f",
+  "status": "C4 real DEV touch ride and emergency observed; stale positive support on rail removal HOLD. A2/B2 not loaded by this process. Android NOT RUN."
+}
