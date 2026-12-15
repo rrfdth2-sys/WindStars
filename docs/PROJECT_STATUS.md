@@ -2,6 +2,9 @@
 
 ## 最新跨会话交接 · 2026-12-13（优先于下文历史）
 
+### 游戏级半物理铁路首段及 B25 恢复 · 2026-12-15 UTC+8
+按[长期交通标准](WINDSTARS_EVOLUTION_AND_HANDOFF.md#交通玩法标准--2026-12-15)，[首段 c4e4cd0](https://github.com/rrfdth2-sys/WindStars/blob/c4e4cd07b2ef71d02ee2210d516e9594f9373046/checks/m01game/p1-touch.json) 在真实 Chromium 手机触控跑通 57.848m 直弯坡主线、正反向及道岔支线、两次上下车、占用与行进换向拒绝、实际障碍扫掠停车。路径唯一积分，保留实验物理原样，不入 B25；移动真机及联运未测。B25 71 件候选产物已按哈希恢复，私有备份已回读，双屋/农田通过；路点触控未完成木桥及回旧区的整段验收，封装仍拒绝、未签发。
+
 ### 恢复后实测：M01 影子模式与 Forge 兼容性 · 2026-12-15 UTC+8
 [M01 C4/R1](https://github.com/rrfdth2-sys/WindStars/commit/47da514d255e1f3f482ecfd5f6ba85381422663a)：完整包及 B2 子清单核验；真实 280kg 直轨触屏往返、急停及拆轨，2,298 步单向影子观测，每步只由宿主施力、Rapier 单次积分。渐进制动实停 1.140m，满制动力预测 A2/B2 0.602/0.687m，不能用于授权；拆轨当步识别失撑，原控制下步才停。其他风险仅复制输入，Android NOT RUN；实际控制禁用，矿车不进 B25。[Forge 窄对照](https://github.com/rrfdth2-sys/WindStars/commit/ce1974641cc0aba0df23d922977c317df5f584b2) 5 种植被/28 实例/16 来源、8 碰撞引用一致，5 负例拒绝；仅 L0、不新增准入。B25 恢复仍核对原 G6b 派生闭包哈希，不以相似产物替代。
 
