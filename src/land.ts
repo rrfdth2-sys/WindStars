@@ -119,8 +119,17 @@ export const priorSurvey = (x:number,z:number) =>
 const valleyDistrict=(import.meta.env.DEV || __WS_PRIVATE_CREEK__) &&
   exteriorDistricts.find(d=>d.id==="creekwind" && d.exterior?.tributary?.flowTo==="ravine" && d.ways.some(w=>w.id==="cw-main"));
 export const riverPass=valleyDistrict ? ravineTransition(valleyDistrict,river,priorSurvey) : undefined;
+const presentTerrain=(x:number,z:number)=>riverPass ? riverPass.height(x,z) : priorSurvey(x,z);
+let scopedTerrain=presentTerrain;
+/** Opt-in before both render mesh and physical terrain are sampled. The
+ * ordinary world has no caller, and legacy archaeology still bypasses it. */
+export function mountLocalGroundCandidate(apply:(base:typeof presentTerrain)=>typeof presentTerrain) {
+  if(import.meta.env.VITE_WS_M02_WORLD!=="1"||scopedTerrain!==presentTerrain)
+    throw Error("Local ground can be registered once, in an isolated candidate");
+  scopedTerrain=apply(presentTerrain);
+}
 export function height(x: number, z: number, legacy = false) {
-  return legacy ? baseline(x,z,true) : riverPass ? riverPass.height(x,z) : priorSurvey(x,z);
+  return legacy ? baseline(x,z,true) : scopedTerrain(x,z);
 }
 export const sites = [
   ["风语草原", 0, 115],

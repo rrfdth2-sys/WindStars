@@ -222,12 +222,7 @@ export class Physics {
       }
     }
   }
-  move(
-    p: T.Vector3,
-    vel: T.Vector3,
-    time: number,
-    traversalDelta?: { x: number; y: number; z: number },
-  ) {
+  private beforeStepping(p:T.Vector3,time:number) {
     this.stream(p);
     for (const { body, old, rot, mesh, kind } of this.props) {
       old.copy(body.translation());
@@ -248,6 +243,32 @@ export class Physics {
         body.applyImpulse(new V(wind * 0.012, 0, 0), true);
       }
     }
+  }
+  // The caller already owns the attached seat path. Advance the same world
+  // at the normal fixed cadence, with no player walking integrator underneath.
+  tickSeatedRail(p:T.Vector3,time:number) {
+    this.beforeStepping(p,time);
+    this.relative.setScalar(0);this.supportDelta.setScalar(0);this.support=undefined;
+    for(const c of this.carriers)c.advance(p,false);
+    this.body.setNextKinematicTranslation(new V(p.x,p.y+.86,p.z));
+    this.world.step();
+  }
+  finishSeatedRail(p:T.Vector3) {
+    this.stream(p);
+    this.body.setTranslation(new V(p.x,p.y+.86,p.z),false);
+    this.body.setNextKinematicTranslation(new V(p.x,p.y+.86,p.z));
+    this.capsule.setEnabled(true);
+    this.grounded=true;
+    this.world.propagateModifiedBodyPositionsToColliders();this.world.updateSceneQueries();
+    this.world.step();
+  }
+  move(
+    p: T.Vector3,
+    vel: T.Vector3,
+    time: number,
+    traversalDelta?: { x: number; y: number; z: number },
+  ) {
+    this.beforeStepping(p,time);
     const k = this.controller;
     // In flight/glide/swim do not let stair stepping or snap pull the capsule down.
     if (traversalDelta) {

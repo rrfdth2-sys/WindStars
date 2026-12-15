@@ -1,0 +1,42 @@
+// Borrow the already verified private world payload, not the signed B25
+// APK or official public assets. This only builds a candidate Web directory.
+import assert from "node:assert/strict";
+import {createHash} from "node:crypto";
+import {existsSync,lstatSync,readFileSync as read,readdirSync,writeFileSync as write,cpSync,mkdtempSync,mkdirSync,rmSync} from "node:fs";
+import {dirname,join,resolve,sep} from "node:path";
+import {build} from "vite";
+const sha=b=>createHash("sha256").update(b).digest("hex"),json=p=>JSON.parse(read(p));
+const enc=v=>JSON.stringify(v);
+const inventory=root=>readdirSync(root,{recursive:true}).sort().flatMap(name=>{
+  const f=join(root,name),s=lstatSync(f);
+  assert(!s.isSymbolicLink(),"candidate cannot borrow unverifiable symlinks");
+  return s.isFile()?[{name,bytes:s.size,sha256:sha(read(f))}]:[];
+});
+const [base,outDir]=process.argv.slice(2).map(x=>resolve(x));
+assert(base&&outDir&&!existsSync(outDir),"usage: node tools/m02-world-preview.mjs <verified field snapshot> <new Web directory>");
+assert(!(outDir===base||outDir.startsWith(base+sep)),"build must not modify the verified snapshot");
+const vetted=join(base,"web"),socket=join(base,"districts.json"),m=json(join(base,"summary.json"));
+const expectedField="5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4";
+const expectedWeb="7018579ea37abc4e4d3e8cd30276fe41e3ceaf8f12e7c5b17925ddaa158d92d7";
+assert.equal(sha(read(socket)),expectedField,"wrong sampled terrain");
+assert.equal(m.frontFiles,3,"wrong preflight facade context");
+assert.equal(m.web.sha256,expectedWeb,"wrong verified field build");
+const pinned=inventory(vetted);
+assert.equal(sha(enc(pinned)),expectedWeb,"changed authored resources or candidate folder");
+mkdirSync(dirname(outDir),{recursive:true});
+const pub=mkdtempSync(join(dirname(outDir),"m02-borrowed-"));
+const retained=r=>r.name!=="index.html"&&r.name!=="sw.js"&&!r.name.startsWith("assets/");
+try{
+ for(const {name} of pinned.filter(retained)){
+  const to=join(pub,name);mkdirSync(dirname(to),{recursive:true});cpSync(join(vetted,name),to,{errorOnExist:true});
+ }
+ Object.assign(process.env,{WS_M02_DISTRICTS:socket,WS_M02_DISTRICT_SHA256:expectedField,WS_M02_PUBLIC:pub});
+ await build({configFile:resolve("vite.m02-world.config.ts"),mode:"production",build:{outDir,emptyOutDir:false}});
+ const result=inventory(outDir);
+ assert.deepEqual(result.filter(retained),pinned.filter(retained),"an authored asset was changed by rail build");
+ const receipt={scope:"ISOLATED WEB ONLY",source:{world:expectedField,earlierWeb:expectedWeb,
+   route:sha(read("studio/examples/m02/creekwind-south.route.json")),
+   surveyedWorks:sha(read("studio/examples/m02/creekwind-south.earthwork.json"))},
+   result:{files:result.length,bytes:result.reduce((s,f)=>s+f.bytes,0),sha256:sha(enc(result))},android:"NOT RUN",signing:"NOT RUN"};
+ write(outDir+".receipt.json",JSON.stringify(receipt,null,2)+"\n",{mode:0o600});console.log(receipt);
+}finally{rmSync(pub,{force:true,recursive:true});}

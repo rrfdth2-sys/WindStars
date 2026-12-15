@@ -164,10 +164,10 @@ export class UpdateManager {
   get live() {
     return this.slots.map((s) => s.packId + "@" + s.version);
   }
-  async start(isolated = false) {
+  async start(isolated: boolean | "m02-candidate" = false) {
     try {
       const store = (this.store = await AssetStore.open(
-        isolated ? folder + ".studio" : folder,
+        isolated === "m02-candidate" ? folder + ".m02-candidate" : isolated ? folder + ".studio" : folder,
       ));
       this.head = await store.head();
       if (this.head.trial?.phase === "mounting")

@@ -1,0 +1,414 @@
+{
+  "schema": "windstars.forge.rail-earthwork.v1",
+  "license": "WindStars Internal; no new external asset",
+  "scope": "INDEPENDENT_CANDIDATE",
+  "map": {
+    "schema": "windstars.rail.region.v1",
+    "id": "m02.creekwind-south",
+    "revision": 2,
+    "world": "windstars",
+    "units": "m",
+    "north": "-Z",
+    "runs": [
+      {
+        "id": "m02.east-meadow.creekwind-sw",
+        "layer": "L0",
+        "gaugeM": 1.06,
+        "maxGrade": 0.16,
+        "minRadiusM": 6,
+        "edges": [
+          {
+            "id": "m02.east-meadow.creekwind-sw.1",
+            "points": [
+              [
+                237.5,
+                23.74,
+                139.1
+              ],
+              [
+                239.705,
+                23.74,
+                138.23433333333332
+              ],
+              [
+                242.045,
+                23.74,
+                137.31566666666666
+              ],
+              [
+                244.25,
+                23.74,
+                136.45
+              ]
+            ]
+          },
+          {
+            "id": "m02.east-meadow.creekwind-sw.2",
+            "points": [
+              [
+                244.25,
+                23.74,
+                136.45
+              ],
+              [
+                247.47675605672552,
+                23.74,
+                135.18319947402625
+              ],
+              [
+                251.38370779863786,
+                24.721964008057952,
+                135.98945373237322
+              ],
+              [
+                254.85,
+                24.74,
+                135.95
+              ]
+            ]
+          },
+          {
+            "id": "m02.east-meadow.creekwind-sw.3",
+            "points": [
+              [
+                254.85,
+                24.74,
+                135.95
+              ],
+              [
+                261.4320893636333,
+                24.774248269859555,
+                135.87508190968222
+              ],
+              [
+                268.47343537159145,
+                24.42566900627001,
+                136.9564270326871
+              ],
+              [
+                275,
+                23.9,
+                136.1
+              ]
+            ]
+          },
+          {
+            "id": "m02.east-meadow.creekwind-sw.4",
+            "points": [
+              [
+                275,
+                23.9,
+                136.1
+              ],
+              [
+                279.45569549780464,
+                23.541124978004873,
+                135.5153159754012
+              ],
+              [
+                283.7584011736362,
+                22.648506951040176,
+                133.08455958922733
+              ],
+              [
+                288,
+                22.07,
+                131.6
+              ]
+            ]
+          },
+          {
+            "id": "m02.east-meadow.creekwind-sw.5",
+            "points": [
+              [
+                288,
+                22.07,
+                131.6
+              ],
+              [
+                289.63849074389884,
+                21.84652806798491,
+                131.0265282396354
+              ],
+              [
+                291.4946911289114,
+                21.650269391512076,
+                130.66461955818724
+              ],
+              [
+                293,
+                21.445,
+                129.8
+              ]
+            ]
+          },
+          {
+            "id": "m02.east-meadow.creekwind-sw.6",
+            "points": [
+              [
+                293,
+                21.445,
+                129.8
+              ],
+              [
+                295.48455261168186,
+                21.106197371134293,
+                128.37292226023234
+              ],
+              [
+                297.768465082704,
+                20.42,
+                126.3153820837829
+              ],
+              [
+                300.1,
+                20.42,
+                124.65
+              ]
+            ]
+          },
+          {
+            "id": "m02.east-meadow.creekwind-sw.7",
+            "points": [
+              [
+                300.1,
+                20.42,
+                124.65
+              ],
+              [
+                301.7006666666667,
+                20.42,
+                123.50666666666667
+              ],
+              [
+                303.39933333333335,
+                20.42,
+                122.29333333333334
+              ],
+              [
+                305,
+                20.42,
+                121.15
+              ]
+            ]
+          }
+        ]
+      }
+    ],
+    "stops": [
+      {
+        "id": "m02.east-meadow",
+        "title": "东草甸站",
+        "runId": "m02.east-meadow.creekwind-sw",
+        "sM": 3.6
+      },
+      {
+        "id": "m02.creekwind-sw",
+        "title": "溪风村西南站",
+        "runId": "m02.east-meadow.creekwind-sw",
+        "sM": 68.73603589196898
+      }
+    ],
+    "ports": [
+      {
+        "id": "m02.east-meadow.creekwind-sw.west",
+        "runId": "m02.east-meadow.creekwind-sw",
+        "end": "start"
+      },
+      {
+        "id": "m02.east-meadow.creekwind-sw.east",
+        "runId": "m02.east-meadow.creekwind-sw",
+        "end": "end"
+      }
+    ],
+    "links": []
+  },
+  "construction": {
+    "landscape": {
+      "source": "6965ad94cb706f301705201e1b56b5284c541cb5",
+      "districtsSha256": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+      "initialClip": "L0"
+    },
+    "railHost": {
+      "source": "5ba4fdffc9c5510cefe564d538ff3281af0eb0a2",
+      "compilerSha256": "05d0301bf6f1ea6cabf6b0d8cf5db773172a7897fc60892552c9ea7a9a219e38",
+      "datumToRailHeadM": 0.206,
+      "loadedSweep": {
+        "lengthM": 3.4,
+        "widthM": 2.05,
+        "heightM": 2.29,
+        "centerHeightM": 1.23,
+        "marginM": 0.022
+      },
+      "speedMps": 3.1,
+      "reverseMps": 1.25
+    },
+    "protected": {
+      "wetBankClearanceM": 10.5,
+      "unchangedReferences": [
+        "ravine-port legacy edge [256,0,15.301]",
+        "cw-brook-span",
+        "legacy stone bridge",
+        "58-station same-bank boardwalk",
+        "cw-main",
+        "cw-ring",
+        "two enterable homes",
+        "farm",
+        "courtyard"
+      ],
+      "farm": {
+        "reserveId": "cw-crop",
+        "footingMarginM": 0.2,
+        "packetSha256": "05f3667fc89c521396fcf5c731682adc222ecb340199fa4df7a42a099123bf58"
+      }
+    },
+    "corridor": {
+      "formationHalfWidthM": 1.38,
+      "formationTopOffsetM": -0.04,
+      "supportMaxRiseM": 1.55,
+      "plannedGroundEdits": 0
+    },
+    "walkingGradeMax": 0.22,
+    "stops": [
+      {
+        "id": "m02.east-meadow",
+        "title": "东草甸站",
+        "runId": "m02.east-meadow.creekwind-sw",
+        "sM": 3.6,
+        "region": "windstars.base.site.meadow",
+        "platform": {
+          "side": 1,
+          "datumOffsetM": 0.5,
+          "centerOffsetM": 2.02,
+          "widthM": 1.26,
+          "lengthM": 5.9,
+          "center": [
+            241.589193831249,
+            24.24,
+            139.664706739938
+          ],
+          "tangent": [
+            0.930835276548,
+            0,
+            -0.365439034497
+          ]
+        }
+      },
+      {
+        "id": "m02.creekwind-sw",
+        "title": "溪风村西南站",
+        "runId": "m02.east-meadow.creekwind-sw",
+        "sM": 68.73603589196898,
+        "region": "windstars.base.network.creekwind",
+        "platform": {
+          "side": -1,
+          "datumOffsetM": 0.5,
+          "centerOffsetM": 2.02,
+          "widthM": 1.26,
+          "lengthM": 5.9,
+          "center": [
+            300.896457985063,
+            20.92,
+            121.598716147894
+          ],
+          "tangent": [
+            0.813733471207,
+            0,
+            -0.581238193719
+          ]
+        }
+      }
+    ]
+  },
+  "researchOnly": [
+    {
+      "id": "m02.hillside-bench",
+      "kind": "SIDE_SLOPE",
+      "state": "HOLD_SURVEY_NO_CONSTRUCTION",
+      "edges": [
+        {
+          "id": "cw.slope.1",
+          "points": [
+            [
+              253,
+              28.3,
+              118
+            ],
+            [
+              256.92,
+              27.875333333333334,
+              118.098
+            ],
+            [
+              261.09370048072947,
+              27.406906199924016,
+              118.64180120793617
+            ],
+            [
+              265,
+              27,
+              118.3
+            ]
+          ]
+        },
+        {
+          "id": "cw.slope.2",
+          "points": [
+            [
+              265,
+              27,
+              118.3
+            ],
+            [
+              268.9824151845877,
+              26.585165084938783,
+              117.95153867134857
+            ],
+            [
+              273.08,
+              26.192,
+              116.684
+            ],
+            [
+              277,
+              25.8,
+              115.9
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m02.brook-crossing",
+      "kind": "WATER_SPAN",
+      "state": "HOLD_SURVEY_NO_CONSTRUCTION",
+      "edges": [
+        {
+          "id": "cw.span.1",
+          "points": [
+            [
+              336,
+              19.25,
+              82.5
+            ],
+            [
+              339.528,
+              18.871066666666668,
+              74.366
+            ],
+            [
+              343.272,
+              18.468933333333332,
+              65.73400000000001
+            ],
+            [
+              346.8,
+              18.09,
+              57.6
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

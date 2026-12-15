@@ -1,4 +1,4 @@
-import { atlasCatalog, resolveAtlasTravel, type AtlasCatalog, type AtlasItem } from "./cartography/atlas-host";
+import { atlasCatalog, resolveAtlasTravel, type AtlasCatalog, type AtlasItem, type AtlasStop } from "./cartography/atlas-host";
 import { legend, type PointOfInterest } from "./cartography/atlas-ink";
 import { notes, tracking, type Directory } from "./cartography/atlas-directory";
 import { bindChartInput } from "./cartography/chart-input";
@@ -99,9 +99,9 @@ const active = (layer: Layer, w: WorldCore) =>
 // location. The live radar reuses it without sampling S4 on every frame.
 let snapshot: {world:WorldCore;revision:string;catalog:AtlasCatalog}|undefined;
 export function atlasData(world:WorldCore,open:number[],refresh=false){
-  const revision=open.length+":"+world.save.visits.length+":"+world.save.unlocked.length+":"+world.points.length+":"+world.markers.length;
+  const revision=open.length+":"+world.save.visits.length+":"+world.save.unlocked.length+":"+world.points.length+":"+world.markers.length+":"+railWorldStops.length;
   if(refresh||!snapshot||snapshot.world!==world||snapshot.revision!==revision)
-    snapshot={world,revision,catalog:atlasCatalog(world,open,siteLayers)};
+    snapshot={world,revision,catalog:atlasCatalog(world,open,siteLayers,railWorldStops)};
   return snapshot.catalog;
 }
 export function inspectTravel(world:WorldCore,open:number[],layer:Layer,item:AtlasItem){
@@ -346,6 +346,13 @@ function setRadar(frame?:Frame) {
 const cancelRadar=bindChartInput(mapButton,radarCanvas,280,()=>browse??follow,
   ()=>({bounds:radarBounds,min:follow.zoom*.45,max:follow.zoom*4}),setRadar);
 recenter.onclick=()=>{cancelRadar();setRadar()};
+export type RailWorldPainter=(context:CanvasRenderingContext2D,layer:Layer,width:number,
+ height:number,project:(x:number,z:number)=>readonly [number,number],full:boolean)=>void;
+let railWorldPainter:RailWorldPainter|undefined;
+let railWorldStops:readonly AtlasStop[]=[];
+export function mountRailWorldPainter(paint:RailWorldPainter,stops:readonly AtlasStop[]){
+  railWorldPainter=paint;railWorldStops=[...stops];snapshot=undefined;
+}
 export function radar(
   x: number,
   z: number,
@@ -386,6 +393,7 @@ function paintRadarFrame(
   r.restore();
   r.save();
   r.translate(140, 140);
+  railWorldPainter?.(r,layer,280,280,(x,z)=>project(f,x,z),false);
   function icon(a: number, b: number, c: string, s: number) {
     let [u,v]=project(browse??follow,a,b);
     let f = Math.max(1, Math.hypot(u, v) / 124);
@@ -529,6 +537,7 @@ function drawAtlas(
     c.stroke();
     surfaceScale(c,zoom);
   }
+  railWorldPainter?.(c,layer,510,510,(x,z)=>project(frame,x,z),true);
   const hit: { a: number; b: number; id: string }[] = [];
   function dot(u: number, v: number, r: number, color: string, id?: string) {
     const a = (u - ox) * zoom,

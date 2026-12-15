@@ -1,0 +1,28 @@
+// Private Web-only candidate. This never signs or decides a release surface.
+import {createHash} from "node:crypto";
+import {readFileSync,realpathSync} from "node:fs";
+import path from "node:path";
+import {defineConfig} from "vite";
+import main from "./vite.config";
+const pin=process.env.WS_M02_DISTRICT_SHA256;
+const source=process.env.WS_M02_DISTRICTS;
+const verifiedPublic=process.env.WS_M02_PUBLIC;
+if(!pin||!/^[a-f0-9]{64}$/.test(pin)||!source||!verifiedPublic)throw Error("M02 pinned field input and approved public assets required");
+const f=realpathSync(source),bytes=readFileSync(f);
+if(createHash("sha256").update(bytes).digest("hex")!==pin)throw Error("M02 tested terrain fingerprint mismatch");
+const values=JSON.parse(bytes.toString("utf8"));
+if(!Array.isArray(values)||values.filter(d=>d.exterior).length!==1||!values.some(d=>d.id==="creekwind"&&d.exterior?.tributary))
+  throw Error("M02 requires the actual sampled Creekwind district");
+process.env.VITE_WS_M02_WORLD="1";
+export default defineConfig({
+  ...main,publicDir:realpathSync(verifiedPublic),
+  define:{...main.define,__WS_PRIVATE_CREEK__:"true",__WS_PRIVATE_FACADES__:"true",'import.meta.env.VITE_WS_M02_WORLD':'"1"'},
+  plugins:[{
+    name:"witness-pinned-m02-field",
+    enforce:"pre",
+    resolveId(name,importer){
+      if(name!=="./districts.json"||!importer?.endsWith(path.sep+"cartography"+path.sep+"active.ts"))return null;
+      return f;
+    }
+  },...(main.plugins??[])]
+});

@@ -1,0 +1,361 @@
+import * as T from "three";
+import R from "@dimforge/rapier3d-compat";
+import type {Adventure} from "../game";
+import type {Physics} from "../physics";
+import type {Character} from "../character";
+import {createRailCart,railCartPreset} from "./rail-cart";
+import {createHoldDriver,holdIntent} from "./rail-hold";
+import {compileFixedRailLane,type RailLine,type RailVec} from "./rail-line";
+import {railFrame,wheelCenterM,bogieOffsets} from "./rail-volume";
+import {mountRailTrack,type RailPart} from "./rail-fixed-track";
+import {emptyRailRegions,railRegistry,type RailRegionSpec} from "./rail-region";
+import type {RailAtlasLive} from "./rail-atlas";
+import {withinWorld} from "./active";
+
+const V=T.Vector3,Q=T.Quaternion,up=new V(0,1,0),down=new V(0,-1,0),upright=new Q();
+const transferS=.52,stationToleranceM=.04,reverseCapMps=1.25;
+type Phase="walk"|"board"|"ride"|"exit";
+export type WorldRailPlatform={id:string;title:string;sM:number;side:1|-1;center:RailVec};
+export type WorldRailInfrastructure={
+  /** The surveyed platform and route installer supplies the visible-matching
+   * colliders. Boarding is forbidden until a station has owned support. */
+  platforms:readonly WorldRailPlatform[];
+  floors:ReadonlyMap<string,ReadonlySet<R.Collider>>;
+  supports?:ReadonlySet<R.Collider>;
+};
+type Props={scene:T.Scene;phys:Physics;game:Adventure;hero:Character;spec:RailRegionSpec;
+  infrastructure:WorldRailInfrastructure;save:()=>void;uiAvailable:()=>boolean;toast:(text:string)=>void;
+  canvas:HTMLCanvasElement;clearFootInput:()=>void;seatedPhysics:(p:T.Vector3,t:number)=>void;releasePhysics:(p:T.Vector3)=>void};
+type PartCal=ReturnType<typeof railFrame>;
+
+/** This adapter never selects an origin, changes region identity, steps a
+ * second Rapier world, or installs its own terrain. Its cart's authoritative
+ * arc length comes from the same QA10 directed-integration/cart controls. */
+export async function mountWorldRail(o:Props){
+  const {scene,phys,game,hero,canvas,spec,infrastructure:i}=o,world=phys.world;
+  const registry=railRegistry(await emptyRailRegions("world"));
+  const idx=await registry.register(spec,registry.read().fingerprint);
+  const region=idx.regions.find(r=>r.id===spec.id),run=spec.runs[0],compiled=region?.runs[0];
+  if(!region||!compiled||spec.runs.length!==1||i.platforms.length!==2||spec.stops.length!==2||
+    spec.devices.length||!i.platforms.every(p=>i.floors.get(p.id)?.size))
+    throw Error("M02 actual route, two supported stops and matching world index required");
+  const liveRegion=region;
+  for(let s=0;s<=compiled.lengthM;s+=.25){
+    const a=compiled.at(s);if(!withinWorld(a.position[0],a.position[2]))throw Error("M02 rail leaves the registered world");
+  }
+  const platforms=[...i.platforms].sort((a,b)=>a.sM-b.sM);
+  const [west,east]=platforms;
+  if(west.sM<railCartPreset.occupiedHalfM||east.sM>compiled.lengthM-railCartPreset.occupiedHalfM||
+     east.sM-west.sM<8||platforms.some(p=>!spec.stops.some(m=>m.runId===run.id&&m.id===p.id&&m.sM===p.sM)))
+    throw Error("M02 livery cannot safely berth at the surveyed stations");
+  const lane=compileFixedRailLane("main",run.edges,run.maxGrade,run.minRadiusM,compiled.lengthM-east.sM,run.maxBankDeg??9.8);
+  const line:RailLine={schema:"windstars.rail.gameplay.v1",id:run.id,gaugeM:run.gaugeM,maxGrade:run.maxGrade,
+    routes:{main:lane,siding:lane},switchM:lane.lengthM,homeM:west.sM};
+  // Bounded before any rails are visible: an incorrect station index cannot
+  // silently register an unlandable passenger stop or adjust a ground datum.
+  for(const p of platforms){
+    const f=railFrame(lane.at(p.sM)),pad=new V(...p.center),offset=pad.clone().sub(f.p);
+    if(Math.abs(offset.dot(f.right)-p.side*2.02)>.21||
+      Math.abs(offset.dot(f.u)-.50)>.17||Math.abs(offset.dot(f.f))>.25)throw Error("M02 station/platform pose diverges");
+  }
+  const root=new T.Group();root.name=spec.id;scene.add(root);
+  const parts=new Map<number,RailPart[]>();
+  mountRailTrack(line,[],()=>false,true,null,part=>{
+    // The trial's single-datum pillar generator is not safe for real terrain.
+    // Keep exact QA10 rails/sleepers; only the survey constructs the support.
+    if(part.kind==="support")return;
+    const q=parts.get(part.color)??[];q.push(part);parts.set(part.color,q);
+  },root);
+  const geom=new T.BoxGeometry(1,1,1);
+  for(const [tone,list] of parts){
+    const mesh=new T.InstancedMesh(geom,new T.MeshLambertMaterial({color:tone}),list.length);
+    const m=new T.Matrix4();
+    for(const [n,p] of list.entries())mesh.setMatrixAt(n,m.compose(p.position,p.rotation,new V(...p.size)));
+    mesh.computeBoundingSphere();root.add(mesh);
+  }
+  const model=new T.Group(),shellMaterial=new Map<number,T.MeshLambertMaterial>();root.add(model);
+  const material=(color:number)=>{if(!shellMaterial.has(color))shellMaterial.set(color,new T.MeshLambertMaterial({color}));return shellMaterial.get(color)!;};
+  function box(parent:T.Group,color:number,size:RailVec,at:RailVec){
+    const m=new T.Mesh(geom,material(color));m.position.set(...at);m.scale.set(...size);parent.add(m);return m;
+  }
+  box(model,0x354855,[2.4,.14,1.15],[0,.44,0]);
+  box(model,0x986144,[2.24,.19,1.19],[0,.57,0]);
+  box(model,0x70543a,[2.0,.038,.93],[0,.686,0]);
+  box(model,0x775539,[.39,.10,1.01],[-.18,.83,0]);
+  for(const d of [-1,1]){
+    box(model,0x76554a,[.09,.38,1.14],[d*1.13,.76,0]);
+    box(model,0x91633e,[2.29,.37,.08],[0,.80,d*.58]);
+    box(model,0xcd9b59,[2.36,.064,.10],[0,1.01,d*.58]);
+    box(model,0x394c55,[.20,.16,1.22],[d*1.10,.46,0]);
+  }
+  for(const p of platforms){
+    // A real surface station remains legible before boarding. The sign and
+    // its short post sit entirely on the far edge of the verified deck.
+    const f=railFrame(lane.at(p.sM)),pad=new V(...p.center);
+    const at=pad.clone().addScaledVector(f.f,p===west?-1.53:1.53).addScaledVector(f.right,p.side*.49);
+    const sign=new T.Group();sign.name=p.id+".station-sign";
+    sign.position.copy(at);sign.quaternion.copy(f.q);root.add(sign);
+    box(sign,0x6e5036,[.12,1.20,.10],[0,.60,0]);
+    box(sign,0x715034,[1.16,.35,.07],[0,1.15,0]);
+    const ink=document.createElement("canvas");ink.width=256;ink.height=96;
+    const c=ink.getContext("2d")!;
+    c.fillStyle="#2b3532";c.fillRect(0,0,256,96);
+    c.strokeStyle="#dcb979";c.lineWidth=4;c.strokeRect(7,7,242,82);
+    c.fillStyle="#fff0ca";c.font="bold 28px system-ui,sans-serif";c.textAlign="center";
+    c.textBaseline="middle";c.fillText(p.title,128,49,228);
+    const texture=new T.CanvasTexture(ink);texture.colorSpace=T.SRGBColorSpace;
+    const pane=new T.Mesh(new T.PlaneGeometry(1.13,.33),new T.MeshBasicMaterial({map:texture,side:T.DoubleSide}));
+    pane.position.set(0,1.15,-p.side*.036);
+    if(p.side>0)pane.rotation.y=Math.PI;
+    sign.add(pane);
+    phys.box(at.x,at.y+.60,at.z,.14,1.20,.14);
+  }
+  const wheelAxle=new V(0,0,1),wheelUpright=new Q().setFromAxisAngle(new V(1,0,0),Math.PI/2);
+  const wheelParts=bogieOffsets.map(x=>{
+    const bogie=new T.Group(),spins:T.Mesh[]=[];model.add(bogie);
+    for(const z of [-line.gaugeM/2,line.gaugeM/2]){
+      const drum=new T.Mesh(new T.CylinderGeometry(.16,.16,.131,16),material(0x526674));
+      drum.position.set(0,wheelCenterM,z);bogie.add(drum);spins.push(drum);
+    }
+    return {x,bogie,spins};
+  });
+  const lamp=new T.Mesh(new T.SphereGeometry(.108,10,7),new T.MeshBasicMaterial({color:0xffe0ad}));
+  lamp.position.set(1.216,.9,0);model.add(lamp);
+  for(const z of [-.32,.32]){
+    const tail=new T.Mesh(new T.SphereGeometry(.047,8,6),new T.MeshBasicMaterial({color:0xa13d39}));
+    tail.position.set(-1.194,.79,z);model.add(tail);
+  }
+  const obstacle=phys.box(0,-999,0,2.4,.72,1.30);
+  const shape=new R.Cuboid(1.70,1.025,1.145),probeCenter=new V(0,1.23,0);
+  const cargo=new R.Capsule(.545,.287);
+  // Track steel lies below the vehicle query shape. Boarding infrastructure
+  // is never ignored unless it is the designated load-bearing foot surface;
+  // the surveyed gate/surface must be outside the frame's swept volume.
+  const solid=(c:R.Collider)=>c.handle!==obstacle.handle&&c.handle!==phys.capsule.handle&&!c.isSensor()&&c.isEnabled();
+  const pos=(f:PartCal)=>probeCenter.clone().applyQuaternion(f.q).add(f.p);
+  let shapeQueries=0,lastObstacleS=NaN;
+  function query(a:number,b:number){
+    const length=Math.abs(b-a),count=Math.max(1,Math.ceil(length/.26));
+    // Stream the actual area using the same neighboring chunk policy even
+    // before a seated player reaches the new district.
+    const at=railFrame(lane.at(a));
+    phys.stream(at.p);
+    let prev=at;
+    for(let j=1;j<=count;j++){
+      const f=railFrame(lane.at(a+(b-a)*j/count)),start=pos(prev),to=pos(f);
+      const hit=world.castShape(start,prev.q,to.clone().sub(start),shape,.022,1,true,
+       undefined,undefined,undefined,undefined,solid);
+      shapeQueries++;
+      if(hit)return {freeM:length*(j-1+T.MathUtils.clamp(hit.time_of_impact,0,1))/count,blockerId:"m02.visible.obstruction"};
+      const overlap=world.intersectionWithShape(to,f.q,shape,undefined,undefined,undefined,undefined,solid);
+      if(overlap)return {freeM:length*(j-1)/count,blockerId:"m02.visible.obstruction"};
+      prev=f;
+    }
+    return {freeM:length,blockerId:null};
+  }
+  const vehicle=createRailCart(line,query,{fixedLane:"main",startM:west.sM,
+    localReverse:{minimum:()=>west.sM,maxMps:reverseCapMps},endContinuous:true});
+  const driver=createHoldDriver(vehicle),intent=holdIntent();
+  let phase:Phase="walk",target:WorldRailPlatform|null=null,note="",elapsed=0,serial=0;
+  let from=new V(),to=new V(),anchor:WorldRailPlatform|null=null,renderWeight=0;
+  let maxObservedStepM=0,motionSteps=0;
+  const mounted=()=>phase==="ride";
+  const busy=()=>phase!=="walk";
+  const controls=document.createElement("section");controls.id="m02-rail-controls";
+  controls.innerHTML='<output aria-live="off"></output><div><button data-m02="board" type="button">上车</button><button data-m02="forward" type="button">前进</button><button data-m02="back" type="button">后退</button><button data-m02="auto" type="button">自动前往</button><button data-m02="exit" type="button">下车</button></div>';
+  document.body.append(controls);
+  const output=controls.querySelector("output")!,key=(s:string)=>controls.querySelector<HTMLButtonElement>(`[data-m02="${s}"]`)!;
+  for(const [id,sign] of [["forward",1],["back",-1]] as const){
+    const b=key(id);b.onpointerdown=e=>{if(!mounted()||e.button!==0||!o.uiAvailable())return;
+      e.preventDefault();b.setPointerCapture(e.pointerId);target=null;note="";intent.press("p:"+e.pointerId,sign);};
+    const release=(e:PointerEvent)=>intent.release("p:"+e.pointerId);
+    b.onpointerup=b.onpointercancel=b.onlostpointercapture=release;
+  }
+  const floorHandles=new Map([...i.floors].map(([id,s])=>[id,new Set([...s].map(c=>c.handle))]));
+  function stationAt(){
+    const v=vehicle.view();
+    return v.v===0?platforms.find(p=>Math.abs(v.s-p.sM)<=stationToleranceM)??null:null;
+  }
+  function stationFoot(p:WorldRailPlatform){
+    const point=new V(...p.center),start=point.clone().addScaledVector(up,.35),owned=floorHandles.get(p.id);
+    const floor=world.castRayAndGetNormal(new R.Ray(start,down),.72,true,undefined,undefined,undefined,undefined,c=>!!owned?.has(c.handle));
+    if(!floor||floor.normal.y<.84)return null;
+    point.y=start.y-floor.timeOfImpact+.015;
+    if(world.intersectionWithShape(point.clone().addScaledVector(up,.907),upright,cargo,undefined,undefined,undefined,undefined,solid))return null;
+    return point;
+  }
+  function seat(alpha=1){
+    const f=railFrame(vehicle.at(alpha));
+    return new V(-.18,.999,0).applyQuaternion(f.q).add(f.p);
+  }
+  const available=()=>{
+    if(phase!=="walk"||!o.uiAvailable()||!phys.grounded||game.fly||game.climb||game.swim||game.air)return null;
+    const p=stationAt();
+    if(!p||game.p.distanceTo(new V(...p.center))>1.36)return null;
+    // Accept useful room along the platform, not a tiny pixel hunt, but a
+    // player outside it or standing on an overlapping surface cannot board.
+    const origin=game.p.clone().addScaledVector(up,.30),owned=floorHandles.get(p.id);
+    const contact=world.castRayAndGetNormal(new R.Ray(origin,down),.48,true,
+      undefined,undefined,undefined,undefined,c=>!!owned?.has(c.handle));
+    if(!contact||contact.normal.y<.84||Math.abs(contact.timeOfImpact-.30)>.09)return null;
+    const foot=stationFoot(p);
+    if(!foot||game.p.distanceTo(foot)>1.36)return null;
+    return {p,foot};
+  };
+  function transferClear(a:T.Vector3,b:T.Vector3,p:WorldRailPlatform){
+    const filter=(c:R.Collider)=>solid(c)&&!floorHandles.get(p.id)?.has(c.handle);
+    let old=a.clone().addScaledVector(up,.897);
+    // Game-grade single-step climb. Sweep physically between neighboring
+    // samples; never warp across a collider or accept a horizontal void.
+    for(let j=1;j<=8;j++){
+      const f=j/8,next=a.clone().lerp(b,f).addScaledVector(up,.897+.20*Math.sin(Math.PI*f));
+      if(world.castShape(old,upright,next.clone().sub(old),cargo,.01,1,true,undefined,undefined,undefined,undefined,filter))return false;
+      old=next;
+    }
+    return true;
+  }
+  function board(){
+    const k=available();if(!k)return false;
+    const s=seat();
+    if(!transferClear(game.p,s,k.p)){o.toast("站台与矿车之间有障碍");return false;}
+    o.clearFootInput();o.save();phase="board";serial++;elapsed=0;anchor=k.p;target=null;
+    from=game.p.clone();to=s;
+    intent.clear();driver.park();phys.capsule.setEnabled(false);
+    game.queue.length=0;game.hold=-1;game.action="idle";game.anim="idle";game.strike=0;game.v.setScalar(0);
+    return true;
+  }
+  key("board").onclick=board;
+  key("exit").onclick=()=>{
+    if(!mounted()||!o.uiAvailable())return;
+    const p=stationAt();
+    if(!p){note="请先在任一站台停稳再下车";target=null;intent.clear();driver.park();return;}
+    const foot=stationFoot(p),s=seat();
+    if(!foot||!transferClear(s,foot,p)){note="站台落点暂不安全";return;}
+    phase="exit";serial++;elapsed=0;anchor=p;from=s;to=foot;
+    target=null;intent.clear();driver.park();
+  };
+  key("auto").onclick=()=>{
+    if(!mounted()||!o.uiAvailable())return;
+    if(target){target=null;intent.clear();driver.park();note="已切回手动";return;}
+    const v=vehicle.view();
+    target=v.s>(west.sM+east.sM)/2?west:east;
+    note="";intent.clear();driver.park();
+  };
+  function clear(){intent.clear();driver.park();if(target){target=null;note="已停用自动";}}
+  window.addEventListener("blur",clear);
+  document.addEventListener("visibilitychange",()=>{if(document.hidden)clear();});
+  function keyEvent(e:KeyboardEvent,down:boolean){
+    if(!busy()||!o.uiAvailable())return false;
+    // Only the selected riding locomotion commands are owned here.
+    const sign=e.code==="ArrowUp"||e.code==="KeyW"?1:e.code==="ArrowDown"||e.code==="KeyS"?-1:0;
+    if(sign&&mounted()){
+      if(down&&!e.repeat){target=null;intent.press("k:"+e.code,sign);note="";}
+      else if(!down)intent.release("k:"+e.code);
+      return true;
+    }
+    if(e.code==="KeyF"&&down&&mounted()){key("exit").click();return true;}
+    return /^(Key[WASDZF]|Space|ShiftLeft|ShiftRight|KeyE|KeyQ|KeyR)$/.test(e.code);
+  }
+  function tick(dt:number){
+    if(!busy())return false;
+    game.prev.copy(game.p);game.v.setScalar(0);game.anim="idle";game.traversalAnim=undefined;
+    game.fly=game.glide=game.swim=game.climb=game.air=false;
+    game.time+=dt;
+    if(phase==="ride"){
+      const sign=target?(target===east?1:-1):intent.sign();
+      const before=vehicle.view().s;
+      driver.apply(sign,dt);vehicle.step(dt);
+      const v=vehicle.view();
+      const d=Math.abs(v.s-before);
+      if(d){motionSteps++;maxObservedStepM=Math.max(maxObservedStepM,d);}
+      if(target&&Math.abs(v.s-target.sM)<=stationToleranceM&&v.v===0){note=target.title+" · 已到站";target=null;driver.park();}
+      game.p.copy(seat());
+    }else{
+      elapsed=Math.min(transferS,elapsed+dt);
+      const u=T.MathUtils.smoothstep(elapsed,0,transferS);
+      game.p.copy(from).lerp(to,u).addScaledVector(up,.20*Math.sin(Math.PI*u));
+      if(elapsed>=transferS){
+        if(phase==="board"){phase="ride";note="";renderWeight=1;}
+        else{
+          // Recheck footing at the real final phase, rather than retaining a
+          // successful result from a previous frame/world chunk.
+          const foot=anchor&&stationFoot(anchor);
+          if(!foot||foot.distanceTo(to)>.045){phase="ride";game.p.copy(seat());note="站台暂被占用，仍在车上";}
+          else{
+            game.p.copy(foot);game.prev.copy(foot);phase="walk";renderWeight=0;
+            o.clearFootInput();o.releasePhysics(foot);o.save();return true;
+          }
+        }
+      }
+    }
+    o.seatedPhysics(game.p,game.time);
+    return true;
+  }
+  const saved:[T.Object3D,T.Quaternion,T.Vector3][]=[];
+  const stylize=(n:string,x:number,y=0,z=0,s=1)=>{
+    const b=hero.bone(n);saved.push([b,b.quaternion.clone(),b.scale.clone()]);
+    b.rotation.set(x,y,z);b.scale.y*=s;
+  };
+  function restoreHero(){
+    for(const [b,q,s] of saved){b.quaternion.copy(q);b.scale.copy(s);}saved.length=0;
+  }
+  function draw(alpha:number){
+    const p=railFrame(vehicle.at(alpha)),inverted=p.q.clone().invert(),v=vehicle.view();
+    model.position.copy(p.p);model.quaternion.copy(p.q);
+    for(const {x,bogie,spins} of wheelParts){
+      const f=railFrame(vehicle.at(alpha,x));
+      bogie.position.copy(f.p).sub(p.p).applyQuaternion(inverted);bogie.quaternion.copy(inverted).multiply(f.q);
+      for(const w of spins)w.quaternion.setFromAxisAngle(wheelAxle,-(v.travelM-(1-alpha)*(v.s-v.prev))/railCartPreset.wheelRadiusM).multiply(wheelUpright);
+    }
+    // Use the same world, never an extra stepping body for the cart. The
+    // avatar sees its real stationary shell as an obstacle once off-board.
+    const renderedS=v.prev+(v.s-v.prev)*alpha;
+    if(renderedS!==lastObstacleS){
+      const c=p.p.clone().addScaledVector(p.u,.63);
+      obstacle.setTranslation(c);obstacle.setRotation(p.q);world.updateSceneQueries();
+      lastObstacleS=renderedS;
+    }
+    if(!busy())return;
+    renderWeight=phase==="ride"?1:phase==="board"?elapsed/transferS:1-elapsed/transferS;
+    if(renderWeight>0){
+      const q=new Q().setFromAxisAngle(up,-Math.PI/2);
+      q.premultiply(p.q);hero.root.quaternion.slerp(q,renderWeight);
+      stylize("chest",-.14);stylize("tail",-1.02,-.21);stylize("tips",-.65,.08);stylize("hem",.055,0,0,.34);
+      for(const s of [-1,1]){stylize("thigh"+s,1.52,0,s*.055);stylize("calf"+s,-1.43);stylize("foot"+s,-.09);
+        stylize("ribbon"+s,-1.03,0,s*.06);stylize("arm"+s,.63,0,s*.13);stylize("fore"+s,.83);}
+      for(const [b,r,scale] of saved){b.quaternion.slerp(r,1-renderWeight);b.scale.lerp(scale,1-renderWeight);}
+      const pelvis=hero.bone("pelvis").getWorldPosition(new V());
+      hero.root.position.addScaledVector(seat(alpha).sub(pelvis),renderWeight);
+    }
+  }
+  function updateUI(){
+    const berth=available(),v=vehicle.view();
+    const visible=o.uiAvailable()&&(busy()||!!berth);
+    controls.hidden=!visible;
+    document.body.classList.toggle("m02-riding",busy()&&visible);
+    key("board").hidden=!berth;
+    for(const id of ["forward","back","auto","exit"])key(id).hidden=!mounted();
+    key("auto").textContent=target?"退出自动":`自动到${v.s>(west.sM+east.sM)/2?west.title:east.title}`;
+    output.textContent=busy()?(phase==="ride"?Math.abs(v.v).toFixed(2)+" m/s · "+(note||(target?"自动前往 "+target.title:
+      v.blockedBy?"路线上有实体障碍 · 已制动":v.direction<0?"后退":"前进")):phase==="board"?"正在上车":"正在下车"):
+      berth?berth.p.title+" · 矿车已停稳":"";
+    const sample=vehicle.at(1),d=canvas.dataset;
+    d.m02RidePhase=phase;d.m02Cart=sample.position.map(x=>x.toFixed(5)).join(",");
+    d.m02RailS=v.s.toFixed(5);d.m02Speed=v.v.toFixed(5);
+    d.m02RailMotion=[motionSteps,maxObservedStepM.toFixed(8)].join(",");d.m02Station=stationAt()?.id??"";
+    d.m02Player=game.p.toArray().map(x=>x.toFixed(5)).join(",");
+    d.m02Feet=String(phys.grounded);d.m02AvatarCollider=String(phys.capsule.isEnabled());
+    d.m02CanBoard=String(!!berth);d.m02Queries=String(shapeQueries);d.m02RideRevision=String(serial);
+    if(target)d.m02Target=target.id;else delete d.m02Target;
+  }
+  function map():{index:typeof idx;atlas:typeof liveRegion.atlas;dynamic:RailAtlasLive}{
+    const v=vehicle.view(),a=vehicle.at(1);
+    return {index:idx,atlas:liveRegion.atlas,dynamic:{id:liveRegion.id,revision:liveRegion.atlas.revision,scope:"world",
+      vehicles:[{id:spec.id+".cart",layer:run.layer,position:a.position,forwardXZ:[a.tangent[0],a.tangent[2]]}],
+      selected:target&&Math.abs(target.sM-v.s)>.001?[{runId:run.id,fromM:v.s,toM:target.sM}]:[]}};
+  }
+  // The native map pauses simulation. Keep any accepted destination but
+  // never carry a manual contact across the pause/open overlay.
+  const pauseManual=()=>{intent.clear();if(!target)driver.park();};
+  return {board,tick,draw,updateUI,keyEvent,mounted,busy,restoreHero,map,clear,pauseManual};
+}

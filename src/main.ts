@@ -58,12 +58,14 @@ import { falls } from "./water/falls";
 import { atmosphere, day } from "./sky";
 import { monuments, mesh, group, V, glow, gold, blur } from "./art";
 import { LAYERS, type Layer } from "./core/protocol";
+import type { mountWorldRail } from "./cartography/m02-world-ride";
 import { el, radar, atlas, siteLayers, layerNames, closeChart, forgetChartFrame, atlasData, centerItem, repaintChart, inspectTravel } from "./map";
 import {bearing,makeDirectory,stopTracking} from "./cartography/atlas-directory";
 import type {AtlasItem} from "./cartography/atlas-host";
 import { surface } from "./sound/valley";
 import { start, sound, chime } from "./audio";
 const packs = new UpdateManager();
+const m02Candidate=import.meta.env.VITE_WS_M02_WORLD==="1";
 let recovering = false;
 async function fail(err: unknown) {
   if (recovering) return;
@@ -86,9 +88,11 @@ async function fail(err: unknown) {
   if (msg) msg.textContent = "加载失败 · " + String(err);
 }
 async function boot() {
-  const book = new SaveBook(preview ? sessionStorage : localStorage),
+  const book = new SaveBook(preview||m02Candidate ? sessionStorage : localStorage),
     prefs = book.data.prefs;
-  const loadingPacks = packs.start(preview);
+  const loadingPacks = packs.start(m02Candidate?"m02-candidate":preview);
+  const railEntry=m02Candidate?await import("./cartography/m02-world-entry"):undefined;
+  railEntry?.mountM02Landscape();
   if (trialSettings && !book.data.position) {
     if (trialSettings.hour !== undefined)
       book.data.clock.hour = trialSettings.hour;
@@ -192,7 +196,10 @@ async function boot() {
   hapticsToggle.disabled = !android && typeof navigator.vibrate !== "function";
   const game = new Adventure(scene, phys, zone, toast,
     actionHaptics(() => hapticsToggle.checked && !hapticsToggle.disabled));
+  let rail:Awaited<ReturnType<typeof mountWorldRail>>|undefined;
   game.localUse = () => {
+    if(rail?.busy())return true;
+    if(rail?.board())return true;
     const use = world.interact(game.p);
     if (!use) return false;
     use.action();
@@ -200,6 +207,14 @@ async function boot() {
   };
   const hero = new Character(scene, assets.hero, sky.sun),
     p = game.p;
+  if(railEntry){
+    rail=await railEntry.openM02WorldRail({
+      scene,phys,game,hero,canvas,save,toast,uiAvailable:()=>!dialog.open&&!lens,
+      clearFootInput:()=>{keys.clear();stickX=stickY=0;up=down=false;game.queue.length=0;},
+      seatedPhysics:(q,time)=>phys.tickSeatedRail(q,time),
+      releasePhysics:q=>phys.finishSeatedRail(q)
+    });
+  }
   const route = pilgrimage(world, book.data, p);
   const contact = mesh(
     scene,
@@ -247,6 +262,7 @@ async function boot() {
       blur: input("blur").checked,
     });
     if (
+      !rail?.busy()&&
       (!game.air || phys.carriers.some((c) => c.supported(p))) &&
       (!game.swim || pool(p)) &&
       !game.fly &&
@@ -431,6 +447,7 @@ async function boot() {
     last = performance.now();
   });
   function showMap(mode:"navigate"|"travel"|"index" = "navigate", initial?:Layer, inspectId?:string, travelItem?:AtlasItem) {
+    if(rail?.busy())rail.pauseManual();
     game.press("attackCancel");
     keys.clear();
     stickX=stickY=0;
@@ -532,6 +549,7 @@ async function boot() {
           Math.round(hypot(p.x - x, p.z - z)) +
           " m</span>";
         b.onclick = () => {
+          if(rail?.busy()){toast("请先在站台下车，再传送");return;}
           yaw = i === 2 || i === 5 ? 0 : i ? Math.atan2(-x, z) : 0;
           pitch = i === 3 ? 0.43 : i === 2 ? -0.08 : i ? 0.26 : 0.115;
           game.warp(x, i === 2 ? 36 : ground(x, z), z, -yaw);
@@ -564,6 +582,7 @@ async function boot() {
           " · " + (site?"水深 "+site.depth.toFixed(1):Math.round(marker.at.y)) + " m";
         b.append(name, status);
         b.onclick = () => {
+          if(rail?.busy()){toast("请先在站台下车，再传送");return;}
           const a = marker.at;
           const dest = world.restore(world.locate(a, 0));
           if (!dest) {
@@ -591,7 +610,7 @@ async function boot() {
         const b = document.createElement("button");
         b.id = point.id;
         b.textContent = "✦　" + point.title + "　" + point.layer;
-        b.onclick = () => travel(point);
+        b.onclick = () => rail?.busy()?toast("请先在站台下车，再前往解谜点"):travel(point);
         list.append(b);
       }
       const card = document.createElement("section");
@@ -627,6 +646,7 @@ async function boot() {
         b.id = "toCourt";
         b.textContent = "传送至天弦星庭　L+2";
         b.onclick = () => {
+          if(rail?.busy()){toast("请先在站台下车，再传送");return;}
           yaw = 0;
           pitch = 0.065;
           game.warp(arrival.x, arrival.y, arrival.z + 3, 0);
@@ -733,6 +753,7 @@ async function boot() {
   for (let code of ["E", "Q", "R", "F", "dodge", "attack"]) {
     const b = el(code);
     b.onpointerdown = (e) => {
+      if(rail?.busy())return;
       b.setPointerCapture(e.pointerId);
       game.press(code === "attack" ? "down" : code);
     };
@@ -747,6 +768,7 @@ async function boot() {
   }
   onkeydown = (e) => {
     start();
+    if(rail?.keyEvent(e,true)){e.preventDefault();return;}
     if (e.repeat || dialog.open) return;
     if (
       e.code === "KeyH" ||
@@ -765,6 +787,7 @@ async function boot() {
     keys.add(e.code);
   };
   onkeyup = (e) => {
+    if(rail?.keyEvent(e,false)){e.preventDefault();keys.delete(e.code);return;}
     if (e.code === "KeyZ") game.press(!lens && !dialog.open ? "up" : "attackCancel");
     keys.delete(e.code);
   };
@@ -783,7 +806,7 @@ async function boot() {
   canvas.onpointerdown = (e) => {
     canvas.setPointerCapture(e.pointerId);
     pointers.set(e.pointerId, [e.clientX, e.clientY]);
-    if (!lens && e.pointerType === "mouse" && e.button === 0)
+    if (!lens&&!rail?.busy() && e.pointerType === "mouse" && e.button === 0)
       game.press("down");
     moved = false;
   };
@@ -812,7 +835,7 @@ async function boot() {
     a[1] = e.clientY;
   };
   canvas.onpointerup = canvas.onpointercancel = (e) => {
-    if (e.pointerType === "mouse" && (e.button === 0 || e.type === "pointercancel"))
+    if (!rail?.busy()&&e.pointerType === "mouse" && (e.button === 0 || e.type === "pointercancel"))
       game.press(!lens && !moved && e.type === "pointerup" ? "up" : "attackCancel");
     pointers.delete(e.pointerId);
     if (!moved && document.body.classList.contains("hidden")) hide();
@@ -876,10 +899,12 @@ async function boot() {
       );
       return;
     }
-    game.tick(dir, run, up || !!key("Space"), yaw);
+    const transported=rail?.tick(dt);
+    if(!transported)game.tick(dir, run, up || !!key("Space"), yaw);
     world.tick(p);
     school.tick(dt,p,quality);
     if (zone.opened && record(book.data.visits, gateId)) save();
+    if(transported)return;
     const stop = route.visit(p);
     if (stop) {
       game.wing = 1;
@@ -1043,7 +1068,7 @@ async function boot() {
     follow(dt);
     const y = phys.surface(p.x, p.y, p.z);
     contact.position.set(p.x, y + 0.049, p.z);
-    contact.visible = !game.swim && Math.abs(y - p.y) < 0.32;
+    contact.visible = !rail?.busy()&&!game.swim && Math.abs(y - p.y) < 0.32;
     if (contact.visible) {
       const dx =
         phys.surface(p.x + 0.23, p.y, p.z) - phys.surface(p.x - 0.23, p.y, p.z);
@@ -1069,6 +1094,7 @@ async function boot() {
       (m, i) => (m.visible = !underground && (i === 0 || quality >= i)),
     );
     lod(camera, quality, underground);
+    rail?.restoreHero();
     hero.update(
       dialog.open ? 0 : dt,
       t,
@@ -1084,6 +1110,8 @@ async function boot() {
     if (swordButton.classList.contains("sword-ready") !== chargeReady)
       swordButton.classList.toggle("sword-ready", chargeReady);
     game.fx.traceBlade(hero.bone("blade"),game.anim,game.motion.age,dialog.open?0:dt);
+    rail?.draw(acc/step);
+    rail?.updateUI();
     game.fx.draw(dialog.open ? 0 : dt, p, game.anim === "frost");
     zone.tick(t, dt);
     court(t);
@@ -1144,7 +1172,7 @@ async function boot() {
         relativeDistance: game.motion.speed * dt,
         grounded: phys.grounded,
         suppressSteps:
-          air ||
+          !!rail?.busy()||air ||
           game.fly ||
           game.glide ||
           game.swim ||
