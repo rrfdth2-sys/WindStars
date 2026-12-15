@@ -2,6 +2,9 @@
 
 ## 最新跨会话交接 · 2026-12-13（优先于下文历史）
 
+### 铁路 V1（QA7）合包已私发 · 2026-12-15 UTC+8
+精确源码 `ba528e08`，[最终签名包生产触屏回执](https://github.com/rrfdth2-sys/WindStars/blob/adeac3e99e56e502ef22b16894b06349f6f38fec/checks/m01game/rail-qa7-combined.json)。四站地图、双单向线、高低两环、四向实体转盘、2.8m 升降、手动及自动改目的地/取消/接管均有对应回执；重新启动为停稳重置，不持久化转盘中途。精确 QA7 与 QA6 同专用证书，vCode7；SHA256 `d5c8dd85cc930033e6a292b9125d3b84147c71fa6699f5fcb6df32cdaa8a2165`。仅私发，原生 Android 安装/性能待测，冻结 B25 不变；外部 R01 R2 和 R02 部件未接进该包。
+
 ### 22:40 巡检与阶段断点 · 2026-12-15 UTC+8
 [铁路 QA6](https://github.com/rrfdth2-sys/WindStars/commit/807d8a858b4c7b7885bdf0707d80ae79b8d6851f) 已同 QA5 专用证书私发，已验两路实体箭头、占用拒绝和签名包生产触屏，Android 安装未测。QA7 独立做去回双线与末端转盘；用户要求驾驶键底部居中，保留步行摇杆。B25 不动。
 [场景四路 Web 组合](https://github.com/rrfdth2-sys/WindStars/commit/36badbb09e8de6ab6222442a4f39cdf202f404ab)已通过生产预检；[加高岸植被](https://github.com/rrfdth2-sys/WindStars/commit/6965ad94cb706f301705201e1b56b5284c541cb5)只做编译和窄复核，未整线、未签发。岩壁材质 [6b7f462](https://github.com/rrfdth2-sys/WindStars/commit/6b7f462d3ae219b80f43902dfea62cd22fecee80)已验，稀疏短草仍独立。中世纪首栋 [5a61a05](https://github.com/rrfdth2-sys/WindStars/commit/5a61a05b0e809216e6880b4b2cc5349f553defeb)实景对照已发。G15 四个原件找到，验证中；雪山仅储备。W14+R2 独立镜月湖实测归档中，不阻塞既有候选。全部运行中的子 Agent 保持原 6.3 Astra 持续配置，不重启。
