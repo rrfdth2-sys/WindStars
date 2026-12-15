@@ -116,6 +116,8 @@ try {
   assert.throws(()=>buildM02Earthwork(lane,spec.stops,paths,height,(x,z)=>protectedAt(x,z)||(x>248&&x<250&&z>135&&z<142),policy),/protected ground/);
   assert.throws(()=>buildM02Earthwork(lane,spec.stops,paths,height,(x,z)=>protectedAt(x,z)||x>239&&x<240&&z>141&&z<142,policy),/bench would modify protected ground|protected ground/);
   assert.throws(()=>buildM02Earthwork(lane,spec.stops,paths,(x,z)=>height(x,z)+(x>239&&x<241&&z>140&&z<142?.40:0),protectedAt,policy),/deep grading/);
+  const folded=paths.map(q=>q.stopId==='m02.creekwind-sw'?{...q,leadM:.45}:q);
+  assert.throws(()=>buildM02Earthwork(lane,spec.stops,folded,height,protectedAt,policy),/folded strip cross-section/);
   const broken=structuredClone(run.edges);broken[1].points[0][0]+=.020;
   assert.throws(()=>build(broken),/discontinuous fixed lane/);
   assert.equal(earth.benches.length,1);assert(earth.measurements.maxBenchCutM<=.16);
@@ -128,7 +130,7 @@ try {
     routeMetrics, research, dryGroundLinks, runtime:'NOT RUN', android:'NOT RUN', signature:'NOT RUN',...earth};
   // The immutable strip geometry is used by the visual/collider installer; no opaque binary.
   fs.writeFileSync(output,JSON.stringify(data)+'\n');
-  console.log(JSON.stringify({routeMetrics,research,dryGroundLinks,measurements:earth.measurements,approaches:earth.approaches,negative:4},null,2));
+  console.log(JSON.stringify({routeMetrics,research,dryGroundLinks,measurements:earth.measurements,approaches:earth.approaches,negative:5},null,2));
 } finally {
   await server.close();
 }
