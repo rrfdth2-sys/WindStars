@@ -1,0 +1,891 @@
+{
+  "schema": "windstars.ravine.short-grass-receipt.1",
+  "sourced": "23c7965edce595eba26f7b9545bfcb887c425ac7",
+  "base": "6b7f462d3ae219b80f43902dfea62cd22fecee80",
+  "grade": "PASS scoped production WebGL and real terrain roots",
+  "phone": "NOT RUN",
+  "admission": "HOLD",
+  "signedAPK": "NOT RUN",
+  "instruction": "Small dispersed rooted grass only. Keep cliff strata visible and leave sheer surfaces bare. Existing meadow shader and LOD, no additional map terrain/texture/collider.",
+  "measurements": [
+    {
+      "view": "opposite",
+      "poseDeltaMetres": 0.00018785205463020524,
+      "countsBefore": {
+        "draws": 221,
+        "triangles": 547633,
+        "colliders": 860
+      },
+      "countsAfter": {
+        "draws": 222,
+        "triangles": 547864,
+        "colliders": 860
+      }
+    },
+    {
+      "view": "upward",
+      "poseDeltaMetres": 0.0,
+      "countsBefore": {
+        "draws": 99,
+        "triangles": 455420,
+        "colliders": 871
+      },
+      "countsAfter": {
+        "draws": 100,
+        "triangles": 455687,
+        "colliders": 871
+      }
+    },
+    {
+      "view": "grassclose",
+      "poseDeltaMetres": 0.0001413498482791817,
+      "countsBefore": {
+        "draws": 147,
+        "triangles": 462101,
+        "colliders": 864
+      },
+      "countsAfter": {
+        "draws": 148,
+        "triangles": 462246,
+        "colliders": 864
+      }
+    }
+  ],
+  "assets": {
+    "webPrevious": {
+      "files": 71,
+      "bytes": 19804852,
+      "sha256": "90c6b74bb8f25ba83a32f2f5b34758d1c5aa1a67d2ef3c07d8af080210e8cb91"
+    },
+    "webNow": {
+      "files": 71,
+      "bytes": 19808573,
+      "sha256": "a3f306cf44f67b2425a58cb46e7d75acd79ba8ddd064fd6ef3cdd963360be811"
+    },
+    "delta": 3721,
+    "same67": 67
+  },
+  "priorRejected": "Root selection requiring the exact same y for both visual terrain LODs left only 12 tufts in 10 patches. Final chooses real close footholds and roots the far version to the actual coarse face or suppresses it if no suitable ledge.",
+  "roots": {
+    "schema": "windstars.ravine.short-wall-grass.1",
+    "districtSHA": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+    "platform": "Existing terrain mesh and real Rapier high-terrain ray tests. Actual WebGL separately.",
+    "stage": "PASS scoped root, LOD, budget and spatial checks",
+    "admission": "HOLD",
+    "android": "NOT RUN",
+    "patches": 47,
+    "rootCount": 82,
+    "xSpanMetres": 133.2892818370175,
+    "sides": [
+      45,
+      37
+    ],
+    "countsBy18m": [
+      13,
+      10,
+      8,
+      12,
+      9,
+      12,
+      7,
+      11
+    ],
+    "maximumFootGrade": 0.9055464481560003,
+    "rootRayGap": 1.0848045349121094e-05,
+    "geometryBytes": 44280,
+    "newTextures": 0,
+    "newDrawsMaximum": 1,
+    "newColliders": 0,
+    "profiles": [
+      {
+        "camera": [
+          144,
+          17,
+          -8
+        ],
+        "quality": 0,
+        "triangles": 267,
+        "farTriangles": 39,
+        "maxRootEmbed": 0.02601198251545611
+      },
+      {
+        "camera": [
+          161.29,
+          11,
+          10.43
+        ],
+        "quality": 0,
+        "triangles": 267,
+        "farTriangles": 39,
+        "maxRootEmbed": 0.02601198251545611
+      },
+      {
+        "camera": [
+          251,
+          57,
+          45
+        ],
+        "quality": 0,
+        "triangles": 164,
+        "farTriangles": 120,
+        "maxRootEmbed": 0.026012360813183477
+      },
+      {
+        "camera": [
+          107,
+          5,
+          34
+        ],
+        "quality": 0,
+        "triangles": 173,
+        "farTriangles": 93,
+        "maxRootEmbed": 0.026012360813183477
+      },
+      {
+        "camera": [
+          144,
+          17,
+          -8
+        ],
+        "quality": 1,
+        "triangles": 492,
+        "farTriangles": 0,
+        "maxRootEmbed": 0.026010001049264986
+      }
+    ],
+    "negativeControls": [
+      "sheer surface",
+      "wet surface",
+      "protected mask",
+      "offscreen batch"
+    ]
+  },
+  "control": {
+    "crag3/crag-final": {
+      "schema": "windstars.v01-f.private-blackbox.1",
+      "lane": "crag",
+      "browser": "158.0.8127.0",
+      "status": "HOLD",
+      "platform": "Chromium / SwiftShader mobile touch emulation, native RAF, not Android",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "entry": "https://appassets.androidplatform.net/index.html",
+      "payload": {
+        "files": 71,
+        "bytes": 19804852,
+        "sha256": "90c6b74bb8f25ba83a32f2f5b34758d1c5aa1a67d2ef3c07d8af080210e8cb91"
+      },
+      "fixture": "Isolated synthetic save v2, never session storage; no gameplay hooks",
+      "admission": "HOLD",
+      "signing": "NOT RUN",
+      "android": "NOT RUN",
+      "runs": [
+        {
+          "key": "opposite",
+          "position": {
+            "region": "windstars.base.site.jade",
+            "layer": "L0",
+            "xyz": [
+              37,
+              11.560021708771552,
+              -42.97366230699256
+            ],
+            "yaw": 2.2363237705203995
+          },
+          "files": 63,
+          "privateFiles": 38,
+          "bytes": 19786156,
+          "errors": [],
+          "images": {
+            "opposite-habitat.png": "9735a1e3bf8a2f3f3844f96fb2fd3a5d2bc1b10eaec2b4f79d630fa505ba8925"
+          },
+          "samples": [
+            {
+              "label": "ready",
+              "place": "碧峡栈道",
+              "layer": "L0  ·  16 m",
+              "context": "",
+              "perf": "3.1 FPS  318.5 ms\n221 次绘制  547705 三角面\n25 刚体  860 碰撞体\n100% 分辨率  192.1 MB JS",
+              "canvas": [
+                725,
+                335
+              ],
+              "memory": 204226458,
+              "t": 15581
+            },
+            {
+              "label": "habitat",
+              "place": "碧峡栈道",
+              "layer": "L0  ·  16 m",
+              "context": "",
+              "perf": "4.7 FPS  211.1 ms\n221 次绘制  547633 三角面\n25 刚体  860 碰撞体\n100% 分辨率  189.4 MB JS",
+              "canvas": [
+                725,
+                335
+              ],
+              "memory": 199914725,
+              "t": 23595
+            }
+          ],
+          "boot": {
+            "ready": true,
+            "time": 15051,
+            "active": "https://appassets.androidplatform.net/index.html",
+            "noDebug": true,
+            "trialFree": true,
+            "webgl": true
+          },
+          "world": [
+            144,
+            15.675736083984376,
+            -8.001434326171868
+          ],
+          "final": {
+            "region": "windstars.base.site.jade",
+            "layer": "L0",
+            "xyz": [
+              37,
+              11.574481048583985,
+              -42.978608061997434
+            ],
+            "yaw": 2.2363237705203995
+          }
+        },
+        {
+          "key": "upward",
+          "position": {
+            "region": "windstars.base.site.jade",
+            "layer": "L0",
+            "xyz": [
+              54.28999999999999,
+              5.571,
+              -24.54529115526963
+            ],
+            "yaw": 1.78
+          },
+          "files": 63,
+          "privateFiles": 38,
+          "bytes": 19786156,
+          "errors": [],
+          "images": {
+            "upward-habitat.png": "c30677fc08d9a89d068e2b5c601b90bab8e96a47549954b7be44be74769ff5b9"
+          },
+          "samples": [
+            {
+              "label": "ready",
+              "place": "碧峡栈道",
+              "layer": "L0  ·  10 m",
+              "context": "",
+              "perf": "4.7 FPS  211.0 ms\n134 次绘制  455942 三角面\n25 刚体  871 碰撞体\n100% 分辨率  194.6 MB JS",
+              "canvas": [
+                725,
+                335
+              ],
+              "memory": 206329906,
+              "t": 10398
+            },
+            {
+              "label": "habitat",
+              "place": "碧峡栈道",
+              "layer": "L0  ·  10 m",
+              "context": "",
+              "perf": "4.0 FPS  247.2 ms\n99 次绘制  455456 三角面\n25 刚体  871 碰撞体\n100% 分辨率  197.8 MB JS",
+              "canvas": [
+                725,
+                335
+              ],
+              "memory": 209118010,
+              "t": 18584
+            }
+          ],
+          "boot": {
+            "ready": true,
+            "time": 10103,
+            "active": "https://appassets.androidplatform.net/index.html",
+            "noDebug": true,
+            "trialFree": true,
+            "webgl": true
+          },
+          "world": [
+            161.28955078125,
+            9.674520149230958,
+            10.428622245788581
+          ],
+          "swipe": {
+            "start": [
+              506,
+              312
+            ],
+            "end": [
+              506,
+              132
+            ],
+            "read": [
+              132
+            ]
+          }
+        }
+      ],
+      "scope": "Habitat only, same station and touch input. No full village or Android test.",
+      "views": [
+        "opposite",
+        "upward"
+      ],
+      "failed": "AssertionError [ERR_ASSERTION]: prefs\n+ actual - expected\n\n  {\n    adaptive: false,\n    blur: false,\n    flash: false,\n    fps: 0,\n+   quality: 1,\n-   quality: 0,\n    shake: false,\n    volume: 0.27\n  }\n"
+    },
+    "crag3/crag-q3": {
+      "schema": "windstars.v01-f.private-blackbox.1",
+      "lane": "crag",
+      "browser": "158.0.8127.0",
+      "status": "PASS scoped WebGL only",
+      "platform": "Chromium / SwiftShader mobile touch emulation, native RAF, not Android",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "entry": "https://appassets.androidplatform.net/index.html",
+      "payload": {
+        "files": 71,
+        "bytes": 19804852,
+        "sha256": "90c6b74bb8f25ba83a32f2f5b34758d1c5aa1a67d2ef3c07d8af080210e8cb91"
+      },
+      "fixture": "Isolated synthetic save v2, never session storage; no gameplay hooks",
+      "admission": "HOLD",
+      "signing": "NOT RUN",
+      "android": "NOT RUN",
+      "runs": [
+        {
+          "key": "upward",
+          "position": {
+            "region": "windstars.base.site.jade",
+            "layer": "L0",
+            "xyz": [
+              54.28999999999999,
+              5.571,
+              -24.54529115526963
+            ],
+            "yaw": 1.78
+          },
+          "files": 63,
+          "privateFiles": 38,
+          "bytes": 19786156,
+          "errors": [],
+          "images": {
+            "upward-habitat.png": "9425ba970e618c6d60d2c775a1291ed6db92e4513e11b6e6bd827042fcad1f55",
+            "upward-medium.png": "1a1d83720e7eb3bac98f2a8148aaa1ce9ae5a9ccf537ded30e04f791698e3f03"
+          },
+          "samples": [
+            {
+              "label": "ready",
+              "place": "碧峡栈道",
+              "layer": "L0  ·  10 m",
+              "context": "",
+              "perf": "4.4 FPS  228.0 ms\n134 次绘制  455942 三角面\n25 刚体  871 碰撞体\n100% 分辨率  183.1 MB JS",
+              "canvas": [
+                725,
+                335
+              ],
+              "memory": 194807193,
+              "t": 13804
+            },
+            {
+              "label": "habitat",
+              "place": "碧峡栈道",
+              "layer": "L0  ·  10 m",
+              "context": "",
+              "perf": "4.4 FPS  225.0 ms\n99 次绘制  455420 三角面\n25 刚体  871 碰撞体\n100% 分辨率  196.0 MB JS",
+              "canvas": [
+                725,
+                335
+              ],
+              "memory": 207929539,
+              "t": 22809
+            },
+            {
+              "label": "medium",
+              "place": "碧峡栈道",
+              "layer": "L0  ·  10 m",
+              "context": "",
+              "perf": "2.7 FPS  366.7 ms\n157 次绘制  851563 三角面\n25 刚体  871 碰撞体\n100% 分辨率  181.6 MB JS",
+              "canvas": [
+                844,
+                390
+              ],
+              "memory": 191693198,
+              "t": 37050
+            },
+            {
+              "label": "low-restored",
+              "place": "碧峡栈道",
+              "layer": "L0  ·  10 m",
+              "context": "",
+              "perf": "2.3 FPS  441.7 ms\n99 次绘制  455456 三角面\n25 刚体  871 碰撞体\n100% 分辨率  118.6 MB JS",
+              "canvas": [
+                725,
+                335
+              ],
+              "memory": 125234800,
+              "t": 45293
+            }
+          ],
+          "boot": {
+            "ready": true,
+            "time": 13453,
+            "active": "https://appassets.androidplatform.net/index.html",
+            "noDebug": true,
+            "trialFree": true,
+            "webgl": true
+          },
+          "world": [
+            161.28941345214844,
+            9.674390449523926,
+            10.42869949340821
+          ],
+          "swipe": {
+            "start": [
+              506,
+              312
+            ],
+            "end": [
+              506,
+              132
+            ],
+            "read": [
+              132
+            ]
+          },
+          "mediumFootingDelta": [
+            -0.00054931640625,
+            -0.0001983642578125,
+            0.00030994415283203125
+          ],
+          "mediumFootingDrift": 0.0006611824792201353,
+          "returnFootingDrift": 0.004770517247960844,
+          "final": {
+            "region": "windstars.base.site.jade",
+            "layer": "L0",
+            "xyz": [
+              54.28172302246094,
+              5.573247947692872,
+              -24.540605475632688
+            ],
+            "yaw": 1.78
+          }
+        }
+      ],
+      "scope": "Habitat only, same station and touch input. No full village or Android test.",
+      "views": [
+        "upward"
+      ]
+    },
+    "crag3/habitat-grassclose": {
+      "schema": "windstars.v01-f.private-blackbox.1",
+      "lane": "habitat",
+      "browser": "158.0.8127.0",
+      "status": "PASS scoped WebGL only",
+      "platform": "Chromium / SwiftShader mobile touch emulation, native RAF, not Android",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "entry": "https://appassets.androidplatform.net/index.html",
+      "payload": {
+        "files": 71,
+        "bytes": 19804852,
+        "sha256": "90c6b74bb8f25ba83a32f2f5b34758d1c5aa1a67d2ef3c07d8af080210e8cb91"
+      },
+      "fixture": "Isolated synthetic save v2, never session storage; no gameplay hooks",
+      "admission": "HOLD",
+      "signing": "NOT RUN",
+      "android": "NOT RUN",
+      "runs": [
+        {
+          "key": "grassclose",
+          "position": {
+            "region": "windstars.base.site.jade",
+            "layer": "L0",
+            "xyz": [
+              56.03700600169793,
+              17.79069443396159,
+              -57.26240312956057
+            ],
+            "yaw": 1.929203673205104
+          },
+          "files": 63,
+          "privateFiles": 38,
+          "bytes": 19786156,
+          "errors": [],
+          "images": {
+            "grassclose-habitat.png": "16c7a5fc82c4a27c14a011f9d6de25957510fc0c88cde20000b5f3a869a3488b"
+          },
+          "samples": [
+            {
+              "label": "ready",
+              "place": "碧峡栈道",
+              "layer": "L0  ·  22 m",
+              "context": "",
+              "perf": "3.7 FPS  273.1 ms\n153 次绘制  478500 三角面\n25 刚体  864 碰撞体\n100% 分辨率  184.2 MB JS",
+              "canvas": [
+                725,
+                335
+              ],
+              "memory": 196087608,
+              "t": 13782
+            },
+            {
+              "label": "habitat",
+              "place": "碧峡栈道",
+              "layer": "L0  ·  22 m",
+              "context": "",
+              "perf": "2.2 FPS  461.1 ms\n147 次绘制  462101 三角面\n25 刚体  864 碰撞体\n100% 分辨率  159.2 MB JS",
+              "canvas": [
+                725,
+                335
+              ],
+              "memory": 168282071,
+              "t": 24356
+            }
+          ],
+          "boot": {
+            "ready": true,
+            "time": 13130,
+            "active": "https://appassets.androidplatform.net/index.html",
+            "noDebug": true,
+            "trialFree": true,
+            "webgl": true
+          },
+          "world": [
+            163.03541564941406,
+            21.93037857055664,
+            -22.286657333374016
+          ],
+          "swipe": {
+            "start": [
+              506,
+              312
+            ],
+            "end": [
+              506,
+              349
+            ],
+            "read": [
+              349
+            ]
+          },
+          "final": {
+            "region": "windstars.base.site.jade",
+            "layer": "L0",
+            "xyz": [
+              56.02989196777344,
+              17.825541534423827,
+              -57.253069808213255
+            ],
+            "yaw": 1.929203673205104
+          }
+        }
+      ],
+      "scope": "Habitat only, same station and touch input. No full village or Android test.",
+      "views": [
+        "grassclose"
+      ]
+    }
+  },
+  "production": {
+    "shortgrass1/habitat-grassclose": {
+      "schema": "windstars.v01-f.private-blackbox.1",
+      "lane": "habitat",
+      "browser": "158.0.8127.0",
+      "status": "PASS scoped WebGL only",
+      "platform": "Chromium / SwiftShader mobile touch emulation, native RAF, not Android",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "entry": "https://appassets.androidplatform.net/index.html",
+      "payload": {
+        "files": 71,
+        "bytes": 19808573,
+        "sha256": "a3f306cf44f67b2425a58cb46e7d75acd79ba8ddd064fd6ef3cdd963360be811"
+      },
+      "fixture": "Isolated synthetic save v2, never session storage; no gameplay hooks",
+      "admission": "HOLD",
+      "signing": "NOT RUN",
+      "android": "NOT RUN",
+      "runs": [
+        {
+          "key": "grassclose",
+          "position": {
+            "region": "windstars.base.site.jade",
+            "layer": "L0",
+            "xyz": [
+              56.03700600169793,
+              17.79069443396159,
+              -57.26240312956057
+            ],
+            "yaw": 1.929203673205104
+          },
+          "files": 63,
+          "privateFiles": 38,
+          "bytes": 19789877,
+          "errors": [],
+          "images": {
+            "grassclose-habitat.png": "5c1a8967d450cd8367970bc61d2c02c0b3b71da7f72adbd9378ace83ba5b1363"
+          },
+          "samples": [
+            {
+              "label": "ready",
+              "place": "碧峡栈道",
+              "layer": "L0  ·  22 m",
+              "context": "",
+              "perf": "4.3 FPS  232.2 ms\n154 次绘制  478717 三角面\n25 刚体  864 碰撞体\n100% 分辨率  155.8 MB JS",
+              "canvas": [
+                725,
+                335
+              ],
+              "memory": 166391451,
+              "t": 11912
+            },
+            {
+              "label": "habitat",
+              "place": "碧峡栈道",
+              "layer": "L0  ·  22 m",
+              "context": "",
+              "perf": "2.9 FPS  341.6 ms\n148 次绘制  462246 三角面\n25 刚体  864 碰撞体\n100% 分辨率  160.1 MB JS",
+              "canvas": [
+                725,
+                335
+              ],
+              "memory": 168314266,
+              "t": 22686
+            }
+          ],
+          "boot": {
+            "ready": true,
+            "time": 11302,
+            "active": "https://appassets.androidplatform.net/index.html",
+            "noDebug": true,
+            "trialFree": true,
+            "webgl": true
+          },
+          "world": [
+            163.0353546142578,
+            21.930279388427735,
+            -22.286577224731438
+          ],
+          "swipe": {
+            "start": [
+              506,
+              312
+            ],
+            "end": [
+              506,
+              349
+            ],
+            "read": [
+              349
+            ]
+          },
+          "final": {
+            "region": "windstars.base.site.jade",
+            "layer": "L0",
+            "xyz": [
+              56.02915954589844,
+              17.824942626953124,
+              -57.25210850450232
+            ],
+            "yaw": 1.929203673205104
+          }
+        }
+      ],
+      "scope": "Habitat only, same station and touch input. No full village or Android test.",
+      "views": [
+        "grassclose"
+      ]
+    },
+    "shortgrass1/habitat-live": {
+      "schema": "windstars.v01-f.private-blackbox.1",
+      "lane": "habitat",
+      "browser": "158.0.8127.0",
+      "status": "PASS scoped WebGL only",
+      "platform": "Chromium / SwiftShader mobile touch emulation, native RAF, not Android",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "entry": "https://appassets.androidplatform.net/index.html",
+      "payload": {
+        "files": 71,
+        "bytes": 19808573,
+        "sha256": "a3f306cf44f67b2425a58cb46e7d75acd79ba8ddd064fd6ef3cdd963360be811"
+      },
+      "fixture": "Isolated synthetic save v2, never session storage; no gameplay hooks",
+      "admission": "HOLD",
+      "signing": "NOT RUN",
+      "android": "NOT RUN",
+      "runs": [
+        {
+          "key": "opposite",
+          "position": {
+            "region": "windstars.base.site.jade",
+            "layer": "L0",
+            "xyz": [
+              37,
+              11.560021708771552,
+              -42.97366230699256
+            ],
+            "yaw": 2.2363237705203995
+          },
+          "files": 63,
+          "privateFiles": 38,
+          "bytes": 19789877,
+          "errors": [],
+          "images": {
+            "opposite-habitat.png": "59e92c05be26f5e51827fe952f54ebf81d6d24a47f33b31d98b757ea59dd2aff"
+          },
+          "samples": [
+            {
+              "label": "ready",
+              "place": "碧峡栈道",
+              "layer": "L0  ·  16 m",
+              "context": "",
+              "perf": "1.2 FPS  832.5 ms\n222 次绘制  547936 三角面\n25 刚体  860 碰撞体\n100% 分辨率  153.3 MB JS",
+              "canvas": [
+                725,
+                335
+              ],
+              "memory": 163522347,
+              "t": 19431
+            },
+            {
+              "label": "habitat",
+              "place": "碧峡栈道",
+              "layer": "L0  ·  16 m",
+              "context": "",
+              "perf": "2.4 FPS  408.3 ms\n222 次绘制  547864 三角面\n25 刚体  860 碰撞体\n100% 分辨率  146.9 MB JS",
+              "canvas": [
+                725,
+                335
+              ],
+              "memory": 156338112,
+              "t": 34860
+            }
+          ],
+          "boot": {
+            "ready": true,
+            "time": 18905,
+            "active": "https://appassets.androidplatform.net/index.html",
+            "noDebug": true,
+            "trialFree": true,
+            "webgl": true
+          },
+          "world": [
+            144,
+            15.675778045654297,
+            -8.001251220703118
+          ],
+          "final": {
+            "region": "windstars.base.site.jade",
+            "layer": "L0",
+            "xyz": [
+              37,
+              11.574383773803712,
+              -42.97888272020056
+            ],
+            "yaw": 2.2363237705203995
+          }
+        },
+        {
+          "key": "upward",
+          "position": {
+            "region": "windstars.base.site.jade",
+            "layer": "L0",
+            "xyz": [
+              54.28999999999999,
+              5.571,
+              -24.54529115526963
+            ],
+            "yaw": 1.78
+          },
+          "files": 63,
+          "privateFiles": 38,
+          "bytes": 19789877,
+          "errors": [],
+          "images": {
+            "upward-habitat.png": "0ba3a3cbdca42ac0acbfdc28a00e105ec40ed0e57031f51f8893760bfb6f3e46"
+          },
+          "samples": [
+            {
+              "label": "ready",
+              "place": "碧峡栈道",
+              "layer": "L0  ·  10 m",
+              "context": "",
+              "perf": "4.5 FPS  224.5 ms\n135 次绘制  456209 三角面\n25 刚体  871 碰撞体\n100% 分辨率  180.3 MB JS",
+              "canvas": [
+                725,
+                335
+              ],
+              "memory": 191866432,
+              "t": 13580
+            },
+            {
+              "label": "habitat",
+              "place": "碧峡栈道",
+              "layer": "L0  ·  10 m",
+              "context": "",
+              "perf": "4.0 FPS  250.0 ms\n100 次绘制  455687 三角面\n25 刚体  871 碰撞体\n100% 分辨率  194.6 MB JS",
+              "canvas": [
+                725,
+                335
+              ],
+              "memory": 204072389,
+              "t": 21892
+            }
+          ],
+          "boot": {
+            "ready": true,
+            "time": 13228,
+            "active": "https://appassets.androidplatform.net/index.html",
+            "noDebug": true,
+            "trialFree": true,
+            "webgl": true
+          },
+          "world": [
+            161.28941345214844,
+            9.674390449523926,
+            10.42869949340821
+          ],
+          "swipe": {
+            "start": [
+              506,
+              312
+            ],
+            "end": [
+              506,
+              132
+            ],
+            "read": [
+              132
+            ]
+          },
+          "final": {
+            "region": "windstars.base.site.jade",
+            "layer": "L0",
+            "xyz": [
+              54.286346435546875,
+              5.5740919494628915,
+              -24.543225218979856
+            ],
+            "yaw": 1.78
+          }
+        }
+      ],
+      "scope": "Habitat only, same station and touch input. No full village or Android test.",
+      "views": [
+        "opposite",
+        "upward"
+      ]
+    }
+  }
+}
