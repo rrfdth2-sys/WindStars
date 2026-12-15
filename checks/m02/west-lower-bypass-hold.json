@@ -1,0 +1,184 @@
+{
+  "schema": "windstars.m02.world-touch.v1",
+  "result": "HOLD",
+  "android": "NOT RUN",
+  "saveIsolation": "NOT RUN",
+  "source": {
+    "terrain": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+    "route": "1f2a175020adacd175be909d71db90c20d90b584addbfad1e3d0831aa5e12feb",
+    "earthwork": "a9c422432083f56aaad05d8f940f97d4faada87f73a6ec6654b6a2eb38568809",
+    "web": "8a44572cd59dc063de7104f67c489146b7280a757cada2bf7978f228b044ed58",
+    "files": 78,
+    "bytes": 20747703,
+    "exactBuilderCase": "shore-span"
+  },
+  "events": [
+    {
+      "name": "ordinary old-region save boot",
+      "p": [
+        215.60000610351562,
+        8.032738342285157,
+        179
+      ],
+      "ground": true,
+      "wall": false,
+      "loc": {
+        "region": "windstars.base.network.jade-valley",
+        "layer": "L0",
+        "xyz": [
+          215.60000610351562,
+          8.032738342285157,
+          179
+        ],
+        "yaw": 0
+      }
+    },
+    {
+      "name": "touch endpoint",
+      "p": [
+        212.8231658935547,
+        8.012096061706544,
+        174.8043670654297
+      ],
+      "ground": true,
+      "wall": false,
+      "loc": {
+        "region": "windstars.base.network.jade-valley",
+        "layer": "L0",
+        "xyz": [
+          212.8231658935547,
+          8.012096061706544,
+          174.8043670654297
+        ],
+        "yaw": 0
+      }
+    },
+    {
+      "name": "touch endpoint",
+      "p": [
+        211.69476318359375,
+        8.012027397155762,
+        170.29107666015625
+      ],
+      "ground": true,
+      "wall": false,
+      "loc": {
+        "region": "windstars.base.network.jade-valley",
+        "layer": "L0",
+        "xyz": [
+          211.69476318359375,
+          8.012027397155762,
+          170.29107666015625
+        ],
+        "yaw": 0
+      }
+    }
+  ],
+  "snapshots": {},
+  "faults": [],
+  "stage": "shore-span",
+  "negative": false,
+  "template": {
+    "portLinks": 0,
+    "access": [
+      [
+        "m02.reuse.drystone-span-v1.near",
+        "MEASURED_STAIRS"
+      ],
+      [
+        "m02.reuse.drystone-span-v1.far",
+        "MEASURED_STAIRS"
+      ]
+    ],
+    "protected": {
+      "bridge": "a3cb027a1c11cb71f82255cf10db471faa9fb06b171458c72c2b50ea5fe7a6b6",
+      "stableTimberPolyline": "a01b471de771dd8666889d9a9a3b14064082195b628c6751e1528f8422242af4",
+      "hours": 3.14,
+      "grid": [
+        332,
+        357,
+        56,
+        84,
+        0.5
+      ],
+      "wetSamples": 991,
+      "totalSamples": 2907,
+      "waterAndBedSha256": "217edb77ffe045a7d13b3fc17752d585d5c1b1d9e3bb2f56362f569e05b0bdcb"
+    }
+  },
+  "error": "Error: touch could not reach 211,167.5; actual {\"p\":[211.36891174316406,8.01402629852295,167.3575439453125],\"ground\":true,\"wall\":true,\"loc\":{\"region\":\"windstars.base.network.jade-valley\",\"layer\":\"L0\",\"xyz\":[211.36891174316406,8.01402629852295,167.3575439453125],\"yaw\":0}}\n    at walk (file:///workspace/scratch/c753729e0362/m02-west-access-endpoints/tests/m02-west-end-access.mjs:93:8)\n    at async file:///workspace/scratch/c753729e0362/m02-west-access-endpoints/tests/m02-west-end-access.mjs:138:34",
+  "walkTail": [
+    [
+      [
+        211.36888122558594,
+        8.014028205871583,
+        167.35748291015625
+      ],
+      true,
+      null
+    ],
+    [
+      [
+        211.36880493164062,
+        8.014094009399415,
+        167.3572998046875
+      ],
+      true,
+      null
+    ],
+    [
+      [
+        211.36886596679688,
+        8.014029159545899,
+        167.357421875
+      ],
+      true,
+      null
+    ],
+    [
+      [
+        211.36886596679688,
+        8.014029159545899,
+        167.357421875
+      ],
+      true,
+      null
+    ],
+    [
+      [
+        211.36886596679688,
+        8.014029159545899,
+        167.357421875
+      ],
+      true,
+      null
+    ],
+    [
+      [
+        211.36888122558594,
+        8.013927116394044,
+        167.35745239257812
+      ],
+      true,
+      null
+    ],
+    [
+      [
+        211.36875915527344,
+        8.014080657958985,
+        167.35751342773438
+      ],
+      true,
+      null
+    ],
+    [
+      [
+        211.36891174316406,
+        8.01402629852295,
+        167.3575439453125
+      ],
+      true,
+      null
+    ]
+  ]
+}
