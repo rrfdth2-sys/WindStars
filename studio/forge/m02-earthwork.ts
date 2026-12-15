@@ -10,14 +10,14 @@ type PlatformSpec = { id: string; sM: number; platform: {
 export type GroundProbe = (x:number,z:number)=>number;
 export type TerrainGuard = (x:number,z:number)=>boolean;
 export type Waypoint = readonly [number,number];
-export type FootpathSpec = { stopId:string; nose:'west'|'east'; waypoints:readonly Waypoint[]; leadM?:number;
+export type FootpathSpec = { stopId:string; nose:'west'|'east'; waypoints:readonly Waypoint[]; leadM?:number; landingFeatherM?:number;
   /** Stable published old-region anchor, not a teleport or entrance radius. */
   anchorId:string; };
 const stationStrip='PLATFORM';
 const projectArea=(p:WorldPoint,q:WorldPoint,r:WorldPoint)=>(q[0]-p[0])*(r[2]-p[2])-(q[2]-p[2])*(r[0]-p[0]);
 const bevelM=.28, lowerM=.024, maxWestBenchCutM=.16;
 const float=(n:number)=>Number(n.toFixed(4));
-const offset=(p:WorldPoint,t:WorldPoint,u:number,v:number,y=p[1]):WorldPoint=>{
+export const offset=(p:WorldPoint,t:WorldPoint,u:number,v:number,y=p[1]):WorldPoint=>{
   const n=Math.hypot(t[0],t[2]);
   if(!Number.isFinite(n)||n<1e-9) throw Error('M02: invalid horizontal frame');
   const x=t[0]/n,z=t[2]/n;
@@ -25,7 +25,7 @@ const offset=(p:WorldPoint,t:WorldPoint,u:number,v:number,y=p[1]):WorldPoint=>{
 };
 const check=(ok:unknown,msg:string)=>{if(!ok)throw Error('M02: '+msg)};
 const smooth=(x:number)=>{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x);};
-type Row = {left:WorldPoint; right:WorldPoint; leftGroundY:number; rightGroundY:number};
+export type Row = {left:WorldPoint; right:WorldPoint; leftGroundY:number; rightGroundY:number};
 type Strip = {id:string;stopId?:string;kind:'formation'|'platform'|'approach';rows:Row[]};
 export type Bench = {stopId:string;center:WorldPoint;tangent:WorldPoint;halfLengthM:number;halfWidthM:number;bevelM:number;floorYM:number;maxCutM:number};
 const writePoint=(p:WorldPoint):WorldPoint=>[float(p[0]),float(p[1]),float(p[2])];
@@ -43,6 +43,15 @@ export function applyBenchHeight(base:GroundProbe, benches:readonly Bench[]):Gro
     }
     return lower;
   };
+}
+
+export function assertStripWinding(id:string, rows:readonly Row[]):number {
+  for(let i=1;i<rows.length;i++){
+    const a=rows[i-1],b=rows[i];
+    check(projectArea(a.left,a.right,b.left)<-.008&&projectArea(b.left,a.right,b.right)<-.008,
+      'folded strip cross-section '+id+' at row '+i);
+  }
+  return 2*(rows.length-1);
 }
 
 export function buildM02Earthwork(lane:RailSurveyLane, stops:readonly PlatformSpec[], paths:readonly FootpathSpec[],
@@ -113,7 +122,7 @@ export function buildM02Earthwork(lane:RailSurveyLane, stops:readonly PlatformSp
     const {stop,center,tangent,halfLengthM,halfWidthM}=site;
     const detail=paths.find(a=>a.stopId===stop.id);
     check(detail&&detail!.waypoints.length===2,'missing apron control and dry landing '+stop.id);
-    const {nose,waypoints,anchorId,leadM=1.15}=detail!, sign=nose==='west'?-1:1;
+    const {nose,waypoints,anchorId,leadM=1.15,landingFeatherM=.95}=detail!, sign=nose==='west'?-1:1;
     const deck:Row[]=[], n=Math.ceil(2*halfLengthM/stats.gridStepM);
     for(let i=0;i<=n;i++){
       const u=halfLengthM*(2*i/n-1);
@@ -139,6 +148,7 @@ export function buildM02Earthwork(lane:RailSurveyLane, stops:readonly PlatformSp
       const q=curve(i/128).p;
       arc[i]=arc[i-1]+Math.hypot(q[0]-p[0],q[2]-p[2]); p=q;
     }
+    check(Number.isFinite(landingFeatherM)&&landingFeatherM>=.50&&landingFeatherM<=arc[128]*.60,'invalid dry landing damping length '+stop.id);
     const length=arc[128], grade=(endY-join[1])/length;stats.slopeCheckCount++;
     check(length>=2&&Math.abs(grade)<=policy.maxWalkGrade,'approach grade to real dry ground '+stop.id);
     stats.maxApproachGrade=Math.max(stats.maxApproachGrade,Math.abs(grade));
@@ -153,7 +163,7 @@ export function buildM02Earthwork(lane:RailSurveyLane, stops:readonly PlatformSp
       const seatFoot=(v:number):WorldPoint=>{
         const q=offset(position,section,0,v),h=ground(q[0],q[2]);
         const weathered=q[1]+Math.max(0,h+.009-q[1])*smooth(distance/.60);
-        const feather=smooth((distance-length+.95)/.95);
+        const feather=smooth((distance-length+landingFeatherM)/landingFeatherM);
         return [q[0],weathered*(1-feather)+(h+.024)*feather,q[2]];
       };
       // Approaches at a platform's western nose travel reversed. Flip the
@@ -173,11 +183,6 @@ export function buildM02Earthwork(lane:RailSurveyLane, stops:readonly PlatformSp
     approaches.push({stopId:stop.id,anchorId,laneDistanceM:float(stop.sM),lengthM:float(length),grade:float(grade),maxEdgeGrade:float(maxLocalWalkGrade),maxCrossSlope:float(maxLocalCrossSlope),
       platformNose:writePoint(join),landAt:writePoint([knots[last][0],endY,knots[last][2]])});
   }
-  for(const strip of strips)for(let i=1;i<strip.rows.length;i++){
-    const a=strip.rows[i-1],b=strip.rows[i];
-    check(projectArea(a.left,a.right,b.left)<-.008&&projectArea(b.left,a.right,b.right)<-.008,
-      'folded strip cross-section '+strip.id+' at row '+i);
-    stats.stripTriangles+=2;
-  }
+  stats.stripTriangles=strips.reduce((n,strip)=>n+assertStripWinding(strip.id,strip.rows),0);
   return {strips,benches,approaches,measurements:stats};
 }
