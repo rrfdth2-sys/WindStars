@@ -2,6 +2,9 @@
 
 ## 最新跨会话交接 · 2026-12-13（优先于下文历史）
 
+### 备用机反馈处理断点 · 2026-12-15 UTC+8
+[西接缝 d74d485](https://github.com/rrfdth2-sys/WindStars/commit/d74d485bb8d9ec1492ca80c8ffd6c1a965f24df4) 旧石桥→新木栈道→溪风村主路往返 510.05m 实触屏、三处旧档冷启；贴面土路局部仍独立优化；[桥水联合 7efde5b](https://github.com/rrfdth2-sys/WindStars/commit/7efde5bc4bcfd0877ca46f65df9ee9de71e82f54) 一处 S4 端口、约 7.4 万旧水/湿带采样不变、汇流口实际触控游过 5.522m；[水面反馈 588a04d](https://github.com/rrfdth2-sys/WindStars/commit/588a04de8e4e3eb036875d8d7c317fb4d983b8e7) 镜月湖真实双尾浪与入水对照，保持单一水域所有权，未与新水道合并。房屋旧候选 dcfe66d 体量美术 HOLD，按单层石木小屋、短支路与院外细节制作基于 Forge 的不同预设，原双可入民居保留。轨道 QA2 改双向长按、松手滑行、相反方向先刹停，岔前缓停车提示、任意路段停稳上下车；独立试玩不得覆盖正式包。上述修复均未签发，Android 真机另验。
+
 ### 铜脉线安卓独立试玩已私发 · 2026-12-15 UTC+8
 从 `feature/m01-transit-gameplay` 的验证线路派生独立安卓 QA1，应用 `art.windstars.realm.railpreview` / 矿车试玩，不覆盖 B25/B24 或共用存档。独立 QA 证书，v2/v3、16KiB、零权限，1,504,705B SHA-256 `1fd9da2f74f27f0311bb5eb18ad28b9708b8856ccb56e0e73330b071dee5dda5`。从确切最终 APK 的 appassets 生产载荷实测触屏上车、牵引、制动；Android 安装/手机性能尚待本人实测，不是正式发行。
 
