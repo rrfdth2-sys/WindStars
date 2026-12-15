@@ -106,11 +106,12 @@ async function measure(p) {
 }
 
 // Use the same host transport for ordinary upgrade and boundary import tests.
-export async function nativeSession(profile,dir,metadata) {
+export async function nativeSession(profile,dir,metadata,{deviceScaleFactor=1}={}) {
+  assert(deviceScaleFactor===1 || deviceScaleFactor===0.5, "unsupported test framebuffer scale");
   const old=!metadata;
   const ctx=await chromium.launchPersistentContext(profile,{
     executablePath:process.env.CHROMIUM,viewport:{width:844,height:390},
-    isMobile:true,hasTouch:true,deviceScaleFactor:1,
+    isMobile:true,hasTouch:true,deviceScaleFactor,
     args:["--no-sandbox","--use-angle=swiftshader","--enable-unsafe-swiftshader","--enable-precise-memory-info"]
   });
   try {

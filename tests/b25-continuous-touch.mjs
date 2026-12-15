@@ -16,8 +16,9 @@ import {
   directExport,
 } from "./b25-production-replay.mjs";
 
-const [id, take] = process.argv.slice(2);
-assert(process.argv.length === 4 && /^[a-z][a-z0-9-]{1,31}$/.test(take ?? ""));
+const [id, take, render] = process.argv.slice(2);
+assert((process.argv.length === 4 || (process.argv.length === 5 && render === "--half-dpr")) && /^[a-z][a-z0-9-]{1,31}$/.test(take ?? ""));
+const dpr = render === "--half-dpr" ? 0.5 : 1;
 assert(process.env.CHROMIUM, "pinned Chromium path");
 const { root, build, summary, newRoot, versionName, versionCode } =
   verifyReview(id);
@@ -72,6 +73,7 @@ const phase = {
   privateScope: "LOCAL UNSIGNED ONLY",
   terrain: summary.extension,
   stageStyle: "F05 exact; no proximity experiment",
+  testHost: { viewportCSS: [844, 390], deviceScaleFactor: dpr, engine: "Chromium SwiftShader; not Android performance evidence" },
   method:
     "native CDP touch and read-only public radar transform; one world and no pause/warp after importing one synthetic v2 old-world slot",
   legs: [],
@@ -99,7 +101,7 @@ const ready = (p) =>
     timeout: 180000,
   });
 try {
-  const n = await nativeSession(profile, newRoot, { versionName, versionCode });
+  const n = await nativeSession(profile, newRoot, { versionName, versionCode }, { deviceScaleFactor: dpr });
   ctx = n.ctx;
   page = n.p;
   const p = page;
@@ -152,6 +154,10 @@ try {
       !document.getElementById("world").getContext("webgl2").isContextLost(),
   );
   assert(validHost);
+  phase.testHost.initialFrame = await p.evaluate(() => { const c = document.getElementById("world"); return { dpr: devicePixelRatio, canvas: [c.width,c.height], css: [innerWidth,innerHeight] }; });
+  assert.equal(phase.testHost.initialFrame.dpr, dpr);
+  assert.deepEqual(phase.testHost.initialFrame.css, phase.testHost.viewportCSS);
+  flush();
   const backup = await p.evaluate(() =>
     localStorage.getItem("windstars.backup.import"),
   );

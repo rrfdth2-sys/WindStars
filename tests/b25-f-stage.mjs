@@ -14,8 +14,8 @@ const read=f=>readFileSync(f);
 const json=f=>JSON.parse(read(f));
 const shell=(cmd,args,opts={})=>execFileSync(cmd,args,{maxBuffer:64*1024*1024,...opts});
 const git=(...args)=>shell("git",args);
-const run=process.argv[2];
-assert(process.argv.length===3&&/^[a-z][a-z0-9-]{1,31}$/.test(run),"unique local QA run ID required");
+const [run, stageMode] = process.argv.slice(2);
+assert((process.argv.length === 3 || (process.argv.length === 4 && stageMode === "--build-only")) && /^[a-z][a-z0-9-]{1,31}$/.test(run), "unique local QA run ID required; optional --build-only skips the already archived touch replay");
 assert(process.env.WS_B24_SIGNED && process.env.WS_V01_F);
 const upstream="49de70ae96217fb7c356bb05e28964af78568383";
 const control="68d391d4a4cf95286cb4b298fdbf66c57d35bd23";
@@ -136,11 +136,13 @@ const snapshot={schema:"windstars.b25.joint-web/1",upstream,control,original,roa
 emit("build.json",snapshot);
 console.log(JSON.stringify(snapshot));
 
-const {replay}=await import("./b25-production-replay.mjs");
-const {versionName,versionCode}=calibration.probe;
-const trace=await replay(join(stage,".studio-build/b24/assets"),web,{versionCode,versionName},
-  {variant:"F05a-version",expectedLocal:requested.map(q=>q.name).sort()});
-const report={...trace,upstream,control,payload:summary.web,metadataSource:calibration.probe.sha256,
-  admission:"HOLD",scope:"B24 meadow save + version reader + whole chart; not an Android or village acceptance"};
-emit("touch.json",report);
-console.log(JSON.stringify(report));
+if (stageMode !== "--build-only") {
+  const {replay}=await import("./b25-production-replay.mjs");
+  const {versionName,versionCode}=calibration.probe;
+  const trace=await replay(join(stage,".studio-build/b24/assets"),web,{versionCode,versionName},
+    {variant:"F05a-version",expectedLocal:requested.map(q=>q.name).sort()});
+  const report={...trace,upstream,control,payload:summary.web,metadataSource:calibration.probe.sha256,
+    admission:"HOLD",scope:"B24 meadow save + version reader + whole chart; not an Android or village acceptance"};
+  emit("touch.json",report);
+  console.log(JSON.stringify(report));
+}
