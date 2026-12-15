@@ -1,0 +1,2377 @@
+{
+  "schema": "windstars.ravine.contour.1",
+  "source": "e7a520b4154dca07d9c08b79312e82e85c96860f",
+  "tree": "44950bad7d2cbc935e6512922ce4fc081b4c2303",
+  "scope": "Unsigned private offline desktop WebGL touch and isolated native Rapier. Endpoint x292 z60 -> cw-west. No change to B25 files, S4, housing or archive.",
+  "admission": "HOLD",
+  "android": "NOT RUN",
+  "signing": "NOT RUN",
+  "combinedS4": "NOT RUN on this branch; separate integration lane",
+  "priorHolds": [
+    "49193d0 bypassed: excludes 12.85 m saddle cut, retains its archive at a5e1af6.",
+    "Draft broad shoulder pass worsened p95; limit cuts to convex caps instead. Draft #78 side-push rose about 65 mm; eastern contour refined. See final side-push array and preserved deleted-support cases below."
+  ],
+  "repro": {
+    "geometry": "node tests/v01-ravine.mjs <unsigned-private-build-id> --contacts",
+    "geometryInput": "Reused only bank2/districts.json in SSR with source e7a520b, byte-identical to contour1/districts.json. The rejected bank2 runtime was not reused.",
+    "game": "CHROMIUM=<path> node tests/v01-f-production.mjs <unsigned-private-build-id> <lane> <new-run-id>",
+    "lanes": [
+      "bank",
+      "footing",
+      "bankview"
+    ],
+    "controls": [
+      "footcontrol",
+      "oldbankview"
+    ],
+    "baselineNotes": "Reused exact B25 host controls by SHA and seed, including selected cave target. Five old dry synthetic saves plus one new-span seed; a blocked pose may migrate inward. No personal data or device."
+  },
+  "baselineRefs": [
+    "1038899835605282cb84f8be14062d4f031a327e:checks/v01-f/ravine/b25-host-control.json",
+    "a5e1af61b30866166b5a28b3ebec905c6fc0a6d6:checks/v01-f/ravine/bank-rejected.json#controls"
+  ],
+  "baselineToe": {
+    "schema": "windstars.v01-f.private-blackbox.1",
+    "lane": "footcontrol",
+    "browser": "158.0.8127.0",
+    "status": "PASS scoped WebGL only",
+    "platform": "Chromium / SwiftShader mobile touch emulation, native RAF, not Android",
+    "viewport": {
+      "width": 844,
+      "height": 390
+    },
+    "entry": "https://appassets.androidplatform.net/index.html",
+    "payload": {
+      "files": 71,
+      "bytes": 19785138,
+      "sha256": "ad6dddd474e6c7fcc9b96c6bbfa19121eceb178d22dc265bb9a702d8ceab71e4"
+    },
+    "fixture": "Isolated synthetic save v2, never session storage; no gameplay hooks",
+    "admission": "HOLD",
+    "signing": "NOT RUN",
+    "android": "NOT RUN",
+    "runs": [
+      {
+        "key": "toe",
+        "position": {
+          "region": "windstars.base.network.creekwind",
+          "layer": "L0",
+          "yaw": -0.52,
+          "xyz": [
+            296,
+            20.008,
+            66
+          ]
+        },
+        "files": 63,
+        "privateFiles": 38,
+        "bytes": 19766442,
+        "errors": [],
+        "images": {
+          "toe-cold.png": "c46560f50715a13b279061cb8e3ce34f28af96fc8bde22bce7e9ca5bab193212"
+        },
+        "samples": [
+          {
+            "label": "ready",
+            "place": "溪风村",
+            "layer": "L0  ·  20 m",
+            "context": "",
+            "perf": "0.3 FPS  3382.9 ms\n933 次绘制  1100509 三角面\n25 刚体  893 碰撞体\n100% 分辨率  124.2 MB JS",
+            "canvas": [
+              725,
+              335
+            ],
+            "memory": 129608256,
+            "t": 46577
+          }
+        ],
+        "boot": {
+          "ready": true,
+          "time": 46119,
+          "active": "https://appassets.androidplatform.net/index.html",
+          "noDebug": true,
+          "trialFree": true,
+          "webgl": true
+        },
+        "simulatedOldMetadataReads": 1,
+        "restored": {
+          "region": "windstars.base.network.creekwind",
+          "layer": "L0",
+          "xyz": [
+            296.001220703125,
+            20.013382568359376,
+            66.00030517578125
+          ],
+          "yaw": -0.52
+        },
+        "fixture": [
+          296.001220703125,
+          20.013382568359376,
+          66.00030517578125
+        ],
+        "guide": {
+          "hidden": false,
+          "target": "windstars.base.network.fern-mouth"
+        },
+        "expectedReproduction": "A selected cave target showing an irrelevant HUD warning on the surface, before repair",
+        "preexistingDelta": [
+          0.001220703125,
+          0.0053825683593764495,
+          0.00030517578125
+        ],
+        "final": {
+          "region": "windstars.base.network.creekwind",
+          "layer": "L0",
+          "xyz": [
+            296.00439453125,
+            20.01276077270508,
+            66.0010986328125
+          ],
+          "yaw": -0.52
+        }
+      }
+    ],
+    "scope": "Pre-repair control (not an approval); same synthetic inputs, not fixed camera altitude."
+  },
+  "bankView": {
+    "deltaMetres": 9.650505554713072e-05,
+    "before": {
+      "schema": "windstars.v01-f.private-blackbox.1",
+      "lane": "oldbankview",
+      "browser": "158.0.8127.0",
+      "status": "PASS scoped WebGL only",
+      "platform": "Chromium / SwiftShader mobile touch emulation, native RAF, not Android",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "entry": "https://appassets.androidplatform.net/index.html",
+      "payload": {
+        "files": 71,
+        "bytes": 19785138,
+        "sha256": "ad6dddd474e6c7fcc9b96c6bbfa19121eceb178d22dc265bb9a702d8ceab71e4"
+      },
+      "fixture": "Isolated synthetic save v2, never session storage; no gameplay hooks",
+      "admission": "HOLD",
+      "signing": "NOT RUN",
+      "android": "NOT RUN",
+      "runs": [
+        {
+          "key": "profile",
+          "position": {
+            "region": "windstars.base.site.jade",
+            "layer": "L0",
+            "yaw": 2.2363237705203995,
+            "xyz": [
+              37,
+              11.560021708771552,
+              -42.97366230699256
+            ]
+          },
+          "files": 63,
+          "privateFiles": 38,
+          "bytes": 19766442,
+          "errors": [],
+          "images": {
+            "profile-cold.png": "2d6b3d9ad36a712e4bf799fd43de808abe0e9bea1617bf1a334f720be0acf9ac"
+          },
+          "samples": [
+            {
+              "label": "ready",
+              "place": "碧峡栈道",
+              "layer": "L0  ·  16 m",
+              "context": "",
+              "perf": "0.7 FPS  1527.9 ms\n225 次绘制  513491 三角面\n25 刚体  914 碰撞体\n100% 分辨率  184.7 MB JS",
+              "canvas": [
+                725,
+                335
+              ],
+              "memory": 196617854,
+              "t": 33543
+            }
+          ],
+          "boot": {
+            "ready": true,
+            "time": 32372,
+            "active": "https://appassets.androidplatform.net/index.html",
+            "noDebug": true,
+            "trialFree": true,
+            "webgl": true
+          },
+          "simulatedOldMetadataReads": 1,
+          "restored": {
+            "region": "windstars.base.site.jade",
+            "layer": "L0",
+            "xyz": [
+              37,
+              11.575531997680665,
+              -42.975645949570676
+            ],
+            "yaw": 2.2363237705203995
+          },
+          "fixture": [
+            144,
+            15.675531997680665,
+            -8.001983642578118
+          ],
+          "guide": {
+            "hidden": false,
+            "target": "windstars.base.network.fern-mouth"
+          },
+          "expectedReproduction": "A selected cave target showing an irrelevant HUD warning on the surface, before repair",
+          "preexistingDelta": [
+            0,
+            0.015510288909112546,
+            -0.0019836425781178946
+          ],
+          "final": {
+            "region": "windstars.base.site.jade",
+            "layer": "L0",
+            "xyz": [
+              37,
+              11.574406661987306,
+              -42.97924893113806
+            ],
+            "yaw": 2.2363237705203995
+          }
+        }
+      ],
+      "scope": "Frozen control; unmodified lip, fixed pose facing the bank. Visual cross-section only."
+    },
+    "after": {
+      "schema": "windstars.v01-f.private-blackbox.1",
+      "lane": "bankview",
+      "browser": "158.0.8127.0",
+      "status": "PASS scoped WebGL only",
+      "platform": "Chromium / SwiftShader mobile touch emulation, native RAF, not Android",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "entry": "https://appassets.androidplatform.net/index.html",
+      "payload": {
+        "files": 71,
+        "bytes": 19794733,
+        "sha256": "4c9190701094f697b48e0b0c49a199c73e0738fc3e65fab70335c7c55054d726"
+      },
+      "fixture": "Isolated synthetic save v2, never session storage; no gameplay hooks",
+      "admission": "HOLD",
+      "signing": "NOT RUN",
+      "android": "NOT RUN",
+      "runs": [
+        {
+          "key": "profile",
+          "position": {
+            "region": "windstars.base.site.jade",
+            "layer": "L0",
+            "yaw": 2.2363237705203995,
+            "xyz": [
+              37,
+              11.560021708771552,
+              -42.97366230699256
+            ]
+          },
+          "files": 63,
+          "privateFiles": 38,
+          "bytes": 19776037,
+          "errors": [],
+          "images": {
+            "profile-cold.png": "2e39d62298cd45617f673c23e98514c2fc3f07c031f5a7fd828d2a4add035acd"
+          },
+          "samples": [
+            {
+              "label": "ready",
+              "place": "碧峡栈道",
+              "layer": "L0  ·  16 m",
+              "context": "",
+              "perf": "0.4 FPS  2429.0 ms\n219 次绘制  511845 三角面\n25 刚体  857 碰撞体\n100% 分辨率  119.0 MB JS",
+              "canvas": [
+                725,
+                335
+              ],
+              "memory": 123236790,
+              "t": 48594
+            }
+          ],
+          "boot": {
+            "ready": true,
+            "time": 47270,
+            "active": "https://appassets.androidplatform.net/index.html",
+            "noDebug": true,
+            "trialFree": true,
+            "webgl": true
+          },
+          "restored": {
+            "region": "windstars.base.site.jade",
+            "layer": "L0",
+            "xyz": [
+              37,
+              11.57544044494629,
+              -42.97561543199255
+            ],
+            "yaw": 2.2363237705203995
+          },
+          "fixture": [
+            144,
+            15.67544044494629,
+            -8.001953124999993
+          ],
+          "guide": {
+            "hidden": true,
+            "target": "windstars.base.network.fern-mouth"
+          },
+          "final": {
+            "region": "windstars.base.site.jade",
+            "layer": "L0",
+            "xyz": [
+              37,
+              11.57432846069336,
+              -42.97930996629431
+            ],
+            "yaw": 2.2363237705203995
+          }
+        }
+      ],
+      "scope": "Unmodified lip, fixed pose facing the bank. Visual cross-section only."
+    }
+  },
+  "touch": {
+    "schema": "windstars.v01-f.private-blackbox.1",
+    "lane": "bank",
+    "browser": "158.0.8127.0",
+    "status": "PASS scoped WebGL only",
+    "platform": "Chromium / SwiftShader mobile touch emulation, native RAF, not Android",
+    "viewport": {
+      "width": 844,
+      "height": 390
+    },
+    "entry": "https://appassets.androidplatform.net/index.html",
+    "payload": {
+      "files": 71,
+      "bytes": 19794733,
+      "sha256": "4c9190701094f697b48e0b0c49a199c73e0738fc3e65fab70335c7c55054d726"
+    },
+    "fixture": "Isolated synthetic save v2, never session storage; no gameplay hooks",
+    "admission": "HOLD",
+    "signing": "NOT RUN",
+    "android": "NOT RUN",
+    "runs": [
+      {
+        "key": "across",
+        "position": {
+          "region": "windstars.base.site.jade",
+          "layer": "L0",
+          "xyz": [
+            0,
+            0,
+            -0.17366230699255425
+          ],
+          "yaw": 1.5707963267948966
+        },
+        "files": 63,
+        "privateFiles": 38,
+        "bytes": 19776037,
+        "errors": [],
+        "images": {
+          "across-west.png": "4bb0d88cea628c47e4b6c1949db0eb551c1f4e42f6833ff17ba0fafb802e18d7",
+          "across-planks.png": "ba8faf310daa849e05e0f6a301b7674284a71188737ee0e030991679544fe371",
+          "across-old-end.png": "d43019c760601ab5879ecd08adc5bea9512331038d017904afe3b2b4cd318a7b",
+          "across-landing.png": "c83cb3f91ea41c6377d811465d3c5337137aea8a637cb0be8bee43ced9d5cf73",
+          "across-creekwind.png": "27c4d405af0b2205c64c87c8b08dd96ab09d550c4ee31da45ed2f2cbe4e5f516",
+          "across-back-landing.png": "f07c85de42e87fd31a85bc72b4f014614a0d37bb7d2f24d13cdef265bccdfbfb"
+        },
+        "samples": [
+          {
+            "label": "ready",
+            "place": "碧峡栈道",
+            "layer": "L0  ·  4 m",
+            "context": "点按 ◇  推动物件",
+            "perf": "0.7 FPS  1392.5 ms\n193 次绘制  546230 三角面\n25 刚体  863 碰撞体\n100% 分辨率  172.4 MB JS",
+            "canvas": [
+              590,
+              272
+            ],
+            "memory": 156757130,
+            "t": 32224
+          },
+          {
+            "label": "west",
+            "place": "碧峡栈道",
+            "layer": "L0  ·  4 m",
+            "context": "",
+            "perf": "2.6 FPS  386.1 ms\n155 次绘制  452829 三角面\n25 刚体  853 碰撞体\n100% 分辨率  121.5 MB JS",
+            "canvas": [
+              590,
+              272
+            ],
+            "memory": 127408102,
+            "t": 72525
+          },
+          {
+            "label": "planks",
+            "place": "碧峡栈道",
+            "layer": "L0  ·  9 m",
+            "context": "",
+            "perf": "2.2 FPS  447.2 ms\n132 次绘制  398999 三角面\n25 刚体  859 碰撞体\n100% 分辨率  120.9 MB JS",
+            "canvas": [
+              590,
+              272
+            ],
+            "memory": 126852147,
+            "t": 132169
+          },
+          {
+            "label": "old-end",
+            "place": "碧峡栈道",
+            "layer": "L0  ·  18 m",
+            "context": "",
+            "perf": "3.8 FPS  266.6 ms\n106 次绘制  360584 三角面\n25 刚体  865 碰撞体\n100% 分辨率  125.2 MB JS",
+            "canvas": [
+              590,
+              272
+            ],
+            "memory": 130699386,
+            "t": 203341
+          },
+          {
+            "label": "landing",
+            "place": "溪风村",
+            "layer": "L0  ·  21 m",
+            "context": "",
+            "perf": "3.0 FPS  333.3 ms\n50 次绘制  313829 三角面\n25 刚体  837 碰撞体\n100% 分辨率  131.2 MB JS",
+            "canvas": [
+              590,
+              272
+            ],
+            "memory": 137913018,
+            "t": 289138
+          },
+          {
+            "label": "creekwind",
+            "place": "溪风村",
+            "layer": "L0  ·  19 m",
+            "context": "",
+            "perf": "2.7 FPS  366.6 ms\n53 次绘制  290459 三角面\n25 刚体  837 碰撞体\n100% 分辨率  128.1 MB JS",
+            "canvas": [
+              590,
+              272
+            ],
+            "memory": 135825089,
+            "t": 319057
+          },
+          {
+            "label": "back-creekwind",
+            "place": "溪风村",
+            "layer": "L0  ·  21 m",
+            "context": "",
+            "perf": "2.4 FPS  425.0 ms\n50 次绘制  313415 三角面\n25 刚体  837 碰撞体\n100% 分辨率  124.8 MB JS",
+            "canvas": [
+              590,
+              272
+            ],
+            "memory": 130836881,
+            "t": 366821
+          },
+          {
+            "label": "back-landing",
+            "place": "碧峡栈道",
+            "layer": "L0  ·  18 m",
+            "context": "",
+            "perf": "2.4 FPS  408.3 ms\n106 次绘制  360692 三角面\n25 刚体  865 碰撞体\n100% 分辨率  128.4 MB JS",
+            "canvas": [
+              590,
+              272
+            ],
+            "memory": 134894311,
+            "t": 457203
+          },
+          {
+            "label": "back-old-end",
+            "place": "碧峡栈道",
+            "layer": "L0  ·  9 m",
+            "context": "",
+            "perf": "2.2 FPS  452.8 ms\n130 次绘制  398995 三角面\n25 刚体  859 碰撞体\n100% 分辨率  119.8 MB JS",
+            "canvas": [
+              590,
+              272
+            ],
+            "memory": 124903370,
+            "t": 538854
+          },
+          {
+            "label": "back-planks",
+            "place": "碧峡栈道",
+            "layer": "L0  ·  4 m",
+            "context": "",
+            "perf": "1.8 FPS  563.9 ms\n154 次绘制  452755 三角面\n25 刚体  853 碰撞体\n100% 分辨率  120.2 MB JS",
+            "canvas": [
+              590,
+              272
+            ],
+            "memory": 125453475,
+            "t": 582784
+          },
+          {
+            "label": "back-west",
+            "place": "碧峡栈道",
+            "layer": "L0  ·  4 m",
+            "context": "点按 ◇  推动物件",
+            "perf": "1.2 FPS  825.0 ms\n189 次绘制  522730 三角面\n25 刚体  863 碰撞体\n100% 分辨率  120.7 MB JS",
+            "canvas": [
+              590,
+              272
+            ],
+            "memory": 125947689,
+            "t": 633426
+          }
+        ],
+        "boot": {
+          "ready": true,
+          "time": 30998,
+          "active": "https://appassets.androidplatform.net/index.html",
+          "noDebug": true,
+          "trialFree": true,
+          "webgl": true
+        },
+        "start": {
+          "region": "windstars.base.site.jade",
+          "layer": "L0",
+          "xyz": [
+            0,
+            0.012100257873535192,
+            -0.17366306993200453
+          ],
+          "yaw": 1.5707963267948966
+        },
+        "legs": [
+          {
+            "name": "west",
+            "from": 1,
+            "points": 9,
+            "progress": [
+              8,
+              126.05828094482422,
+              23.99103546142578
+            ],
+            "error": 0.14854637611063376,
+            "to": 80,
+            "end": [
+              126.86773681640625,
+              23.767620086669922
+            ]
+          },
+          {
+            "name": "planks",
+            "from": 80,
+            "points": 14,
+            "progress": [
+              13,
+              157.0849609375,
+              13.421854972839355
+            ],
+            "error": 0.16872016129843748,
+            "to": 208,
+            "end": [
+              157.46145629882812,
+              13.159852981567383
+            ]
+          },
+          {
+            "name": "old-end",
+            "from": 208,
+            "points": 20,
+            "progress": [
+              19,
+              202.7955322265625,
+              12.441425323486328
+            ],
+            "error": 0.153580875949516,
+            "to": 383,
+            "end": [
+              202.99603271484375,
+              12.627510070800781
+            ]
+          },
+          {
+            "name": "landing",
+            "from": 383,
+            "points": 45,
+            "progress": [
+              44,
+              291.8883361816406,
+              59.48015213012695
+            ],
+            "error": 0.11362930542342653,
+            "to": 687,
+            "end": [
+              291.970458984375,
+              59.89027786254883
+            ]
+          },
+          {
+            "name": "creekwind",
+            "from": 687,
+            "points": 9,
+            "progress": [
+              8,
+              301.4346923828125,
+              74.18619537353516
+            ],
+            "error": 0.12611740474677458,
+            "to": 775,
+            "end": [
+              301.2757263183594,
+              74.57996368408203
+            ],
+            "saved": {
+              "region": "windstars.base.network.creekwind",
+              "layer": "L0",
+              "xyz": [
+                301.2560729980469,
+                19.21259750366211,
+                74.59941101074219
+              ],
+              "yaw": 1.5707963267948966
+            }
+          },
+          {
+            "name": "back-creekwind",
+            "from": 775,
+            "points": 9,
+            "progress": [
+              8,
+              292.0472412109375,
+              60.175907135009766
+            ],
+            "error": 0.14130206910276946,
+            "to": 882,
+            "end": [
+              292.03790283203125,
+              60.13612365722656
+            ]
+          },
+          {
+            "name": "back-landing",
+            "from": 882,
+            "points": 45,
+            "progress": [
+              44,
+              204.10736083984375,
+              13.468185424804688
+            ],
+            "error": 0.11959267607739926,
+            "to": 1155,
+            "end": [
+              203.2072296142578,
+              12.800092697143555
+            ]
+          },
+          {
+            "name": "back-old-end",
+            "from": 1155,
+            "points": 20,
+            "progress": [
+              19,
+              158.8943328857422,
+              12.170087814331055
+            ],
+            "error": 0.09184768749623351,
+            "to": 1319,
+            "end": [
+              157.67738342285156,
+              13.01408576965332
+            ]
+          },
+          {
+            "name": "back-planks",
+            "from": 1319,
+            "points": 14,
+            "progress": [
+              13,
+              127.3469467163086,
+              23.460487365722656
+            ],
+            "error": 0.14753254417797554,
+            "to": 1419,
+            "end": [
+              127.1217041015625,
+              23.616609573364258
+            ]
+          },
+          {
+            "name": "back-west",
+            "from": 1419,
+            "points": 9,
+            "progress": [
+              8,
+              107.55181884765625,
+              35.182010650634766
+            ],
+            "error": 0.13953024865472965,
+            "to": 1497,
+            "end": [
+              107.09581756591797,
+              34.90142822265625
+            ],
+            "saved": {
+              "region": "windstars.base.site.jade",
+              "layer": "L0",
+              "xyz": [
+                0.09581756591796875,
+                0.012108840942382848,
+                -0.07223408433630141
+              ],
+              "yaw": 1.5707963267948966
+            }
+          }
+        ],
+        "trace": {
+          "sha256": "0600db063eb2b9a86983e4eaa0c48e8557b609c86e2868c2920c0f2d38d10797",
+          "expectedMetres": 478.08199605989955,
+          "samples": 1507,
+          "events": 20,
+          "metres": 480.1869292095565,
+          "maxStep": 0.46217792699649335,
+          "lostControl": 0,
+          "wetOrAir": 0
+        },
+        "final": {
+          "region": "windstars.base.site.jade",
+          "layer": "L0",
+          "xyz": [
+            0.0957489013671875,
+            0.01209548950195316,
+            -0.07229893418981703
+          ],
+          "yaw": 1.5707963267948966
+        }
+      }
+    ],
+    "scope": "Old stone bridge, exposed same-bank contour, dry path to village cw-west, then reverse. Not a full village test."
+  },
+  "cold": {
+    "schema": "windstars.v01-f.private-blackbox.1",
+    "lane": "footing",
+    "browser": "158.0.8127.0",
+    "status": "PASS scoped WebGL only",
+    "platform": "Chromium / SwiftShader mobile touch emulation, native RAF, not Android",
+    "viewport": {
+      "width": 844,
+      "height": 390
+    },
+    "entry": "https://appassets.androidplatform.net/index.html",
+    "payload": {
+      "files": 71,
+      "bytes": 19794733,
+      "sha256": "4c9190701094f697b48e0b0c49a199c73e0738fc3e65fab70335c7c55054d726"
+    },
+    "fixture": "Isolated synthetic save v2, never session storage; no gameplay hooks",
+    "admission": "HOLD",
+    "signing": "NOT RUN",
+    "android": "NOT RUN",
+    "runs": [
+      {
+        "key": "edge",
+        "position": {
+          "region": "windstars.base.site.jade",
+          "layer": "L0",
+          "yaw": 2.06,
+          "xyz": [
+            88.13999999999999,
+            12.095,
+            -26.953656614851788
+          ]
+        },
+        "files": 63,
+        "privateFiles": 38,
+        "bytes": 19776037,
+        "errors": [],
+        "images": {
+          "edge-cold.png": "11455ea6659c5c60c8c32051f4e5831b02c7cfb4e4bd227476f56268fbde9534",
+          "edge-atlas.png": "1051f8d095aba3ee2fc4f5d0cf8b3f5826dcfb295cff3dca248dbf92641715ab"
+        },
+        "samples": [
+          {
+            "label": "ready",
+            "place": "碧峡栈道",
+            "layer": "L0  ·  16 m",
+            "context": "",
+            "perf": "0.4 FPS  2511.1 ms\n124 次绘制  413068 三角面\n25 刚体  865 碰撞体\n100% 分辨率  115.1 MB JS",
+            "canvas": [
+              725,
+              335
+            ],
+            "memory": 121392222,
+            "t": 46284
+          }
+        ],
+        "boot": {
+          "ready": true,
+          "time": 44841,
+          "active": "https://appassets.androidplatform.net/index.html",
+          "noDebug": true,
+          "trialFree": true,
+          "webgl": true
+        },
+        "restored": {
+          "region": "windstars.base.site.jade",
+          "layer": "L0",
+          "xyz": [
+            88.13897705078125,
+            12.069674530029298,
+            -28.234627177445432
+          ],
+          "yaw": 2.06
+        },
+        "fixture": [
+          195.13897705078125,
+          16.169674530029297,
+          6.739035129547126
+        ],
+        "guide": {
+          "hidden": true,
+          "target": "windstars.base.network.fern-mouth"
+        },
+        "radarTimber": 1437,
+        "atlasTimber": 1337,
+        "final": {
+          "region": "windstars.base.site.jade",
+          "layer": "L0",
+          "xyz": [
+            88.13690185546875,
+            12.069220581054688,
+            -28.23592035981848
+          ],
+          "yaw": 2.06
+        }
+      },
+      {
+        "key": "lip",
+        "position": {
+          "region": "windstars.base.site.jade",
+          "layer": "L0",
+          "yaw": 2.78,
+          "xyz": [
+            89,
+            19.197912634830672,
+            -57.97366230699256
+          ]
+        },
+        "files": 63,
+        "privateFiles": 38,
+        "bytes": 19776037,
+        "errors": [],
+        "images": {
+          "lip-cold.png": "be018f63f463817df8a10ac92ed223d06fd9dd0e1334940d7ec3c6d34ee99008"
+        },
+        "samples": [
+          {
+            "label": "ready",
+            "place": "碧峡栈道",
+            "layer": "L0  ·  24 m",
+            "context": "",
+            "perf": "0.8 FPS  1203.0 ms\n409 次绘制  593951 三角面\n25 刚体  857 碰撞体\n100% 分辨率  182.8 MB JS",
+            "canvas": [
+              725,
+              335
+            ],
+            "memory": 195159107,
+            "t": 33011
+          }
+        ],
+        "boot": {
+          "ready": true,
+          "time": 32411,
+          "active": "https://appassets.androidplatform.net/index.html",
+          "noDebug": true,
+          "trialFree": true,
+          "webgl": true
+        },
+        "restored": {
+          "region": "windstars.base.site.jade",
+          "layer": "L0",
+          "xyz": [
+            89.77828979492188,
+            19.512225189208984,
+            -57.9715260765238
+          ],
+          "yaw": 2.78
+        },
+        "fixture": [
+          196.77828979492188,
+          23.612225189208985,
+          -22.997863769531243
+        ],
+        "guide": {
+          "hidden": true,
+          "target": "windstars.base.network.fern-mouth"
+        },
+        "final": {
+          "region": "windstars.base.site.jade",
+          "layer": "L0",
+          "xyz": [
+            89.77529907226562,
+            19.509657897949218,
+            -57.96778767320349
+          ],
+          "yaw": 2.78
+        }
+      },
+      {
+        "key": "east",
+        "position": {
+          "region": "windstars.base.network.creekwind",
+          "layer": "L0",
+          "yaw": -1.03,
+          "xyz": [
+            251,
+            56.781,
+            45
+          ]
+        },
+        "files": 63,
+        "privateFiles": 38,
+        "bytes": 19776037,
+        "errors": [],
+        "images": {
+          "east-cold.png": "10961c7a3f5f00bbbc4fa3f05bb74a5f4c139c21bd0aa3f667a08e29843e3255"
+        },
+        "samples": [
+          {
+            "label": "ready",
+            "place": "溪风村",
+            "layer": "L0  ·  56 m",
+            "context": "",
+            "perf": "0.5 FPS  1871.1 ms\n1563 次绘制  1604295 三角面\n25 刚体  854 碰撞体\n100% 分辨率  189.3 MB JS",
+            "canvas": [
+              725,
+              335
+            ],
+            "memory": 203698981,
+            "t": 27887
+          }
+        ],
+        "boot": {
+          "ready": true,
+          "time": 27547,
+          "active": "https://appassets.androidplatform.net/index.html",
+          "noDebug": true,
+          "trialFree": true,
+          "webgl": true
+        },
+        "restored": {
+          "region": "windstars.base.network.creekwind",
+          "layer": "L0",
+          "xyz": [
+            250.9993896484375,
+            56.16987289428711,
+            45
+          ],
+          "yaw": -1.03
+        },
+        "fixture": [
+          250.9993896484375,
+          56.16987289428711,
+          45
+        ],
+        "guide": {
+          "hidden": true,
+          "target": "windstars.base.network.fern-mouth"
+        },
+        "final": {
+          "region": "windstars.base.network.creekwind",
+          "layer": "L0",
+          "xyz": [
+            250.99818420410156,
+            56.16974319458008,
+            45
+          ],
+          "yaw": -1.03
+        }
+      },
+      {
+        "key": "trunk",
+        "position": {
+          "region": "windstars.base.site.jade",
+          "layer": "L0",
+          "yaw": 1.17,
+          "xyz": [
+            38.43000000000001,
+            8.75919907301688,
+            -5.023662306992559
+          ]
+        },
+        "files": 63,
+        "privateFiles": 38,
+        "bytes": 19776037,
+        "errors": [],
+        "images": {
+          "trunk-cold.png": "9bec6e7b193817c2751d459e181c26053f7610d442e7628c4fd66c2235ede937"
+        },
+        "samples": [
+          {
+            "label": "ready",
+            "place": "碧峡栈道",
+            "layer": "L0  ·  12 m",
+            "context": "",
+            "perf": "0.8 FPS  1185.8 ms\n138 次绘制  438383 三角面\n25 刚体  859 碰撞体\n100% 分辨率  204.0 MB JS",
+            "canvas": [
+              725,
+              335
+            ],
+            "memory": 216674352,
+            "t": 29402
+          }
+        ],
+        "boot": {
+          "ready": true,
+          "time": 28767,
+          "active": "https://appassets.androidplatform.net/index.html",
+          "noDebug": true,
+          "trialFree": true,
+          "webgl": true
+        },
+        "restored": {
+          "region": "windstars.base.site.jade",
+          "layer": "L0",
+          "xyz": [
+            38.42999267578125,
+            8.395624198913575,
+            -5.024138381211301
+          ],
+          "yaw": 1.17
+        },
+        "fixture": [
+          145.42999267578125,
+          12.495624198913575,
+          29.949523925781257
+        ],
+        "guide": {
+          "hidden": true,
+          "target": "windstars.base.network.fern-mouth"
+        },
+        "final": {
+          "region": "windstars.base.site.jade",
+          "layer": "L0",
+          "xyz": [
+            38.42999267578125,
+            8.395557441711427,
+            -5.025435378281614
+          ],
+          "yaw": 1.17
+        }
+      },
+      {
+        "key": "toe",
+        "position": {
+          "region": "windstars.base.network.creekwind",
+          "layer": "L0",
+          "yaw": -0.52,
+          "xyz": [
+            296,
+            20.008,
+            66
+          ]
+        },
+        "files": 63,
+        "privateFiles": 38,
+        "bytes": 19776037,
+        "errors": [],
+        "images": {
+          "toe-cold.png": "063cb251a452b8a1d5d3045da22fd4b734e93172e5dc25f81687ceaee174c888"
+        },
+        "samples": [
+          {
+            "label": "ready",
+            "place": "溪风村",
+            "layer": "L0  ·  20 m",
+            "context": "",
+            "perf": "0.6 FPS  1603.9 ms\n925 次绘制  1086792 三角面\n25 刚体  837 碰撞体\n100% 分辨率  160.9 MB JS",
+            "canvas": [
+              725,
+              335
+            ],
+            "memory": 172405568,
+            "t": 33606
+          }
+        ],
+        "boot": {
+          "ready": true,
+          "time": 33073,
+          "active": "https://appassets.androidplatform.net/index.html",
+          "noDebug": true,
+          "trialFree": true,
+          "webgl": true
+        },
+        "restored": {
+          "region": "windstars.base.network.creekwind",
+          "layer": "L0",
+          "xyz": [
+            296,
+            20.238392486572266,
+            66.00076293945312
+          ],
+          "yaw": -0.52
+        },
+        "fixture": [
+          296,
+          20.238392486572266,
+          66.00076293945312
+        ],
+        "guide": {
+          "hidden": true,
+          "target": "windstars.base.network.fern-mouth"
+        },
+        "final": {
+          "region": "windstars.base.network.creekwind",
+          "layer": "L0",
+          "xyz": [
+            296,
+            20.23830665588379,
+            66.00259399414062
+          ],
+          "yaw": -0.52
+        }
+      },
+      {
+        "key": "bend",
+        "position": {
+          "region": "windstars.base.network.creekwind",
+          "layer": "L0",
+          "yaw": 2.31,
+          "xyz": [
+            264.984,
+            21.699,
+            28.619
+          ]
+        },
+        "files": 63,
+        "privateFiles": 38,
+        "bytes": 19776037,
+        "errors": [],
+        "images": {
+          "bend-cold.png": "b11b6e84c4050ae063b21bbd50b0797c820464db077162f3660d5ca0bf74ec50"
+        },
+        "samples": [
+          {
+            "label": "ready",
+            "place": "溪风村",
+            "layer": "L0  ·  22 m",
+            "context": "",
+            "perf": "0.4 FPS  2418.9 ms\n93 次绘制  334050 三角面\n25 刚体  843 碰撞体\n100% 分辨率  115.3 MB JS",
+            "canvas": [
+              725,
+              335
+            ],
+            "memory": 121242123,
+            "t": 41225
+          }
+        ],
+        "boot": {
+          "ready": true,
+          "time": 40128,
+          "active": "https://appassets.androidplatform.net/index.html",
+          "noDebug": true,
+          "trialFree": true,
+          "webgl": true
+        },
+        "restored": {
+          "region": "windstars.base.network.creekwind",
+          "layer": "L0",
+          "xyz": [
+            264.9840087890625,
+            21.699137344360352,
+            28.618999481201172
+          ],
+          "yaw": 2.31
+        },
+        "fixture": [
+          264.9840087890625,
+          21.699137344360352,
+          28.618999481201172
+        ],
+        "guide": {
+          "hidden": true,
+          "target": "windstars.base.network.fern-mouth"
+        },
+        "final": {
+          "region": "windstars.base.network.creekwind",
+          "layer": "L0",
+          "xyz": [
+            264.9840087890625,
+            21.699137344360352,
+            28.618999481201172
+          ],
+          "yaw": 2.31
+        }
+      }
+    ]
+  },
+  "contact": {
+    "schema": "windstars.valley-touch.3",
+    "districtSHA": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+    "source": "WindStars Physics + streamed metre grid, Vite SSR isolated terrain; not a WebGL or APK test",
+    "android": "NOT RUN",
+    "release": "HOLD",
+    "bank": {
+      "measurement": "B25 pre-cut points at both deck edges on +z side of river. Drop to higher of river level and ground, metres. Grade is rise/run.",
+      "sections": [
+        {
+          "i": 3,
+          "x": 130,
+          "z": 21.859,
+          "y": 4.3,
+          "grade": 0.9787814711175171,
+          "drop": 3.2472198482032195,
+          "upperSocket": 2.299999999999999,
+          "lowerSocket": 0.26
+        },
+        {
+          "i": 6,
+          "x": 133,
+          "z": 20.754709811240403,
+          "y": 4.3,
+          "grade": 1.1133937523424355,
+          "drop": 4.3,
+          "upperSocket": 2.599999999999998,
+          "lowerSocket": 0.8600000000000003
+        },
+        {
+          "i": 9,
+          "x": 136.69,
+          "z": 20.63555844872117,
+          "y": 4.999,
+          "grade": 1.1709541512232278,
+          "drop": 4.999,
+          "upperSocket": 2.899999999999997,
+          "lowerSocket": 1.2100000000000006
+        },
+        {
+          "i": 12,
+          "x": 140.38,
+          "z": 20.294076376128363,
+          "y": 5.698,
+          "grade": 1.2006149768511871,
+          "drop": 5.698,
+          "upperSocket": 3.2999999999999954,
+          "lowerSocket": 1.610000000000001
+        },
+        {
+          "i": 15,
+          "x": 144.07,
+          "z": 19.59322315380671,
+          "y": 6.397,
+          "grade": 1.157839543330261,
+          "drop": 6.397,
+          "upperSocket": 3.8499999999999934,
+          "lowerSocket": 2.060000000000001
+        },
+        {
+          "i": 18,
+          "x": 147.76,
+          "z": 18.43793443438336,
+          "y": 7.096,
+          "grade": 1.0985233327124628,
+          "drop": 7.096,
+          "upperSocket": 4.499999999999991,
+          "lowerSocket": 2.5099999999999993
+        },
+        {
+          "i": 21,
+          "x": 151.45,
+          "z": 16.790930732287,
+          "y": 7.795,
+          "grade": 1.204777129610014,
+          "drop": 7.795,
+          "upperSocket": 4.299999999999992,
+          "lowerSocket": 2.659999999999999
+        },
+        {
+          "i": 23,
+          "x": 153.91,
+          "z": 15.431422623912837,
+          "y": 8.261,
+          "grade": 1.4370881257220047,
+          "drop": 8.261,
+          "upperSocket": 3.749999999999994,
+          "lowerSocket": 2.5099999999999993
+        },
+        {
+          "i": 25,
+          "x": 156.37,
+          "z": 13.890545456193252,
+          "y": 8.727,
+          "grade": 1.770731281951711,
+          "drop": 8.727,
+          "upperSocket": 3.2999999999999954,
+          "lowerSocket": 2.36
+        },
+        {
+          "i": 27,
+          "x": 158.82999999999998,
+          "z": 12.206452172704239,
+          "y": 9.193000000000001,
+          "grade": 2.112590801124782,
+          "drop": 9.193000000000001,
+          "upperSocket": 2.9499999999999966,
+          "lowerSocket": 2.2100000000000004
+        },
+        {
+          "i": 29,
+          "x": 161.29,
+          "z": 10.428371151722928,
+          "y": 9.658999999999999,
+          "grade": 2.3486513244201888,
+          "drop": 9.658999999999999,
+          "upperSocket": 2.849999999999997,
+          "lowerSocket": 2.1600000000000006
+        },
+        {
+          "i": 31,
+          "x": 163.75,
+          "z": 8.614437463837737,
+          "y": 10.125,
+          "grade": 2.4056329452531693,
+          "drop": 10.125,
+          "upperSocket": 2.899999999999997,
+          "lowerSocket": 2.2100000000000004
+        },
+        {
+          "i": 33,
+          "x": 166.21,
+          "z": 6.829006354526914,
+          "y": 10.591000000000001,
+          "grade": 2.295334089191356,
+          "drop": 10.591000000000001,
+          "upperSocket": 3.149999999999996,
+          "lowerSocket": 2.4099999999999997
+        },
+        {
+          "i": 35,
+          "x": 168.67000000000002,
+          "z": 5.139587402198428,
+          "y": 11.057,
+          "grade": 2.110327115434926,
+          "drop": 11.057,
+          "upperSocket": 3.4999999999999947,
+          "lowerSocket": 2.659999999999999
+        },
+        {
+          "i": 37,
+          "x": 171.13,
+          "z": 3.6135585339987237,
+          "y": 11.523,
+          "grade": 1.9726345524250792,
+          "drop": 11.523,
+          "upperSocket": 3.7999999999999936,
+          "lowerSocket": 2.859999999999998
+        },
+        {
+          "i": 39,
+          "x": 173.59,
+          "z": 2.314831384582546,
+          "y": 11.989,
+          "grade": 1.9706403105129415,
+          "drop": 11.989,
+          "upperSocket": 3.8499999999999934,
+          "lowerSocket": 2.9599999999999977
+        },
+        {
+          "i": 42,
+          "x": 177.28,
+          "z": 0.9155859097028838,
+          "y": 12.687999999999999,
+          "grade": 2.251902010644532,
+          "drop": 12.687999999999999,
+          "upperSocket": 3.5499999999999945,
+          "lowerSocket": 2.8099999999999983
+        },
+        {
+          "i": 45,
+          "x": 180.97,
+          "z": 0.30441800595973234,
+          "y": 13.387,
+          "grade": 2.7379038564092113,
+          "drop": 13.387,
+          "upperSocket": 3.149999999999996,
+          "lowerSocket": 2.4599999999999995
+        },
+        {
+          "i": 48,
+          "x": 184.66,
+          "z": 0.56591174500074,
+          "y": 14.086000000000002,
+          "grade": 3.2181977015063237,
+          "drop": 14.086000000000002,
+          "upperSocket": 2.799999999999997,
+          "lowerSocket": 2.2100000000000004
+        },
+        {
+          "i": 51,
+          "x": 188.35,
+          "z": 1.7087446989367026,
+          "y": 14.785,
+          "grade": 3.3653488362064143,
+          "drop": 14.785,
+          "upperSocket": 2.849999999999997,
+          "lowerSocket": 2.31
+        },
+        {
+          "i": 53,
+          "x": 190.81,
+          "z": 2.9291270859686307,
+          "y": 15.251000000000001,
+          "grade": 3.257061056776981,
+          "drop": 15.251000000000001,
+          "upperSocket": 2.9999999999999964,
+          "lowerSocket": 2.4599999999999995
+        },
+        {
+          "i": 55,
+          "x": 193.26999999999998,
+          "z": 4.473260679631724,
+          "y": 15.716999999999999,
+          "grade": 3.056325580155499,
+          "drop": 15.716999999999999,
+          "upperSocket": 3.2499999999999956,
+          "lowerSocket": 2.659999999999999
+        },
+        {
+          "i": 57,
+          "x": 195.73,
+          "z": 6.290005692140769,
+          "y": 16.183,
+          "grade": 2.9104031012442086,
+          "drop": 16.183,
+          "upperSocket": 3.449999999999995,
+          "lowerSocket": 2.859999999999998
+        },
+        {
+          "i": 59,
+          "x": 198.19,
+          "z": 8.318117294627864,
+          "y": 16.649,
+          "grade": 2.972847006864484,
+          "drop": 16.649,
+          "upperSocket": 3.5499999999999945,
+          "lowerSocket": 2.909999999999998
+        },
+        {
+          "i": 61,
+          "x": 200.65,
+          "z": 10.489109434592896,
+          "y": 17.115000000000002,
+          "grade": 3.2664516565065087,
+          "drop": 17.115000000000002,
+          "upperSocket": 3.399999999999995,
+          "lowerSocket": 2.7599999999999985
+        },
+        {
+          "i": 63,
+          "x": 203.11,
+          "z": 12.73045929795442,
+          "y": 17.581,
+          "grade": 3.6518649322665966,
+          "drop": 17.581,
+          "upperSocket": 3.149999999999996,
+          "lowerSocket": 2.559999999999999
+        },
+        {
+          "i": 66,
+          "x": 206.364,
+          "z": 15.217,
+          "y": 18.181,
+          "grade": 3.459333610749964,
+          "drop": 18.181,
+          "upperSocket": 3.2999999999999954,
+          "lowerSocket": 2.7599999999999985
+        },
+        {
+          "i": 69,
+          "x": 209.276,
+          "z": 17.728,
+          "y": 18.72,
+          "grade": 3.385737602184213,
+          "drop": 18.72,
+          "upperSocket": 3.349999999999995,
+          "lowerSocket": 2.859999999999998
+        },
+        {
+          "i": 72,
+          "x": 212.192,
+          "z": 20.425,
+          "y": 19.257,
+          "grade": 3.416446280098998,
+          "drop": 19.257,
+          "upperSocket": 3.349999999999995,
+          "lowerSocket": 2.859999999999998
+        },
+        {
+          "i": 74,
+          "x": 214.089,
+          "z": 22.23,
+          "y": 19.586,
+          "grade": 3.438507299514058,
+          "drop": 19.586,
+          "upperSocket": 3.349999999999995,
+          "lowerSocket": 2.8099999999999983
+        },
+        {
+          "i": 77,
+          "x": 217,
+          "z": 25.02,
+          "y": 20.03,
+          "grade": 3.428483403945484,
+          "drop": 18.566287052022606,
+          "upperSocket": 3.2999999999999954,
+          "lowerSocket": 2.7099999999999986
+        },
+        {
+          "i": 80,
+          "x": 220,
+          "z": 26.92,
+          "y": 20.26,
+          "grade": 3.3780928703536626,
+          "drop": 17.5980775219631,
+          "upperSocket": 3.349999999999995,
+          "lowerSocket": 2.609999999999999
+        },
+        {
+          "i": 84,
+          "x": 223.941,
+          "z": 27.339,
+          "y": 20.534,
+          "grade": 3.6056793159136564,
+          "drop": 18.826822093610588,
+          "upperSocket": 3.1999999999999957,
+          "lowerSocket": 2.559999999999999
+        },
+        {
+          "i": 87,
+          "x": 227.943,
+          "z": 27.07,
+          "y": 20.912,
+          "grade": 3.8177170590727623,
+          "drop": 20.33268548328934,
+          "upperSocket": 3.1999999999999957,
+          "lowerSocket": 2.659999999999999
+        },
+        {
+          "i": 90,
+          "x": 232,
+          "z": 26.82,
+          "y": 21.3,
+          "grade": 3.8142110386936654,
+          "drop": 20.55497083341721,
+          "upperSocket": 3.2499999999999956,
+          "lowerSocket": 2.659999999999999
+        },
+        {
+          "i": 92,
+          "x": 234.79,
+          "z": 26.809,
+          "y": 21.581,
+          "grade": 3.808426420162698,
+          "drop": 20.144547954225573,
+          "upperSocket": 3.2499999999999956,
+          "lowerSocket": 2.659999999999999
+        },
+        {
+          "i": 94,
+          "x": 237.619,
+          "z": 26.849,
+          "y": 21.867,
+          "grade": 3.6296326806470813,
+          "drop": 19.20361040559667,
+          "upperSocket": 3.2499999999999956,
+          "lowerSocket": 2.609999999999999
+        },
+        {
+          "i": 97,
+          "x": 241.407,
+          "z": 26.577,
+          "y": 22.109,
+          "grade": 3.4837871034752252,
+          "drop": 18.68212736531244,
+          "upperSocket": 3.399999999999995,
+          "lowerSocket": 2.659999999999999
+        },
+        {
+          "i": 100,
+          "x": 245,
+          "z": 25.66,
+          "y": 22.05,
+          "grade": 3.614723518099474,
+          "drop": 19.480187356840954,
+          "upperSocket": 3.349999999999995,
+          "lowerSocket": 2.7099999999999986
+        },
+        {
+          "i": 103,
+          "x": 248.788,
+          "z": 24.788,
+          "y": 21.984,
+          "grade": 3.815151148355204,
+          "drop": 20.61223393891654,
+          "upperSocket": 3.2999999999999954,
+          "lowerSocket": 2.7099999999999986
+        },
+        {
+          "i": 106,
+          "x": 252.558,
+          "z": 24.404,
+          "y": 21.914,
+          "grade": 3.7301324424951012,
+          "drop": 20.960872983486492,
+          "upperSocket": 3.349999999999995,
+          "lowerSocket": 2.7599999999999985
+        },
+        {
+          "i": 109,
+          "x": 256.378,
+          "z": 24.68,
+          "y": 21.846,
+          "grade": 3.624568824388628,
+          "drop": 20.63667582929687,
+          "upperSocket": 3.449999999999995,
+          "lowerSocket": 2.859999999999998
+        },
+        {
+          "i": 112,
+          "x": 259.992,
+          "z": 25.98,
+          "y": 21.781,
+          "grade": 3.2139724886801,
+          "drop": 19.274537210098845,
+          "upperSocket": 3.449999999999995,
+          "lowerSocket": 2.909999999999998
+        },
+        {
+          "i": 115,
+          "x": 263,
+          "z": 27.73,
+          "y": 21.72,
+          "grade": 3.228705239438066,
+          "drop": 19.16427913164606,
+          "upperSocket": 3.399999999999995,
+          "lowerSocket": 2.8099999999999983
+        },
+        {
+          "i": 118,
+          "x": 266,
+          "z": 29.2,
+          "y": 21.67,
+          "grade": 3.272018861946498,
+          "drop": 17.860109957664026,
+          "upperSocket": 3.2999999999999954,
+          "lowerSocket": 2.7099999999999986
+        },
+        {
+          "i": 121,
+          "x": 268.944,
+          "z": 31.493,
+          "y": 21.619,
+          "grade": 3.056606078336545,
+          "drop": 15.651152501507053,
+          "upperSocket": 3.399999999999995,
+          "lowerSocket": 2.5099999999999993
+        },
+        {
+          "i": 124,
+          "x": 271.535,
+          "z": 34.344,
+          "y": 21.573,
+          "grade": 2.7163147211944785,
+          "drop": 14.042511566092847,
+          "upperSocket": 3.399999999999995,
+          "lowerSocket": 2.4599999999999995
+        },
+        {
+          "i": 126,
+          "x": 273.261,
+          "z": 36.565,
+          "y": 21.542,
+          "grade": 2.640934002260653,
+          "drop": 12.981444847426825,
+          "upperSocket": 3.2499999999999956,
+          "lowerSocket": 2.2600000000000002
+        },
+        {
+          "i": 129,
+          "x": 275.913,
+          "z": 39.638,
+          "y": 21.493,
+          "grade": 2.4538048996637487,
+          "drop": 12.095586935842388,
+          "upperSocket": 3.2499999999999956,
+          "lowerSocket": 2.2100000000000004
+        },
+        {
+          "i": 131,
+          "x": 278,
+          "z": 41.752,
+          "y": 21.455,
+          "grade": 2.2280970526818864,
+          "drop": 11.821384449473243,
+          "upperSocket": 3.5499999999999945,
+          "lowerSocket": 2.36
+        },
+        {
+          "i": 133,
+          "x": 280.087,
+          "z": 43.775,
+          "y": 21.417,
+          "grade": 2.1604182751636514,
+          "drop": 10.94353164711286,
+          "upperSocket": 3.399999999999995,
+          "lowerSocket": 2.2100000000000004
+        },
+        {
+          "i": 136,
+          "x": 283.135,
+          "z": 46.5,
+          "y": 21.363,
+          "grade": 2.034353708359858,
+          "drop": 9.886780707293322,
+          "upperSocket": 3.2499999999999956,
+          "lowerSocket": 2.010000000000001
+        },
+        {
+          "i": 139,
+          "x": 286,
+          "z": 49.01,
+          "y": 21.31,
+          "grade": 1.8050948121474242,
+          "drop": 8.945460191170266,
+          "upperSocket": 3.349999999999995,
+          "lowerSocket": 1.9100000000000013
+        },
+        {
+          "i": 142,
+          "x": 288.393,
+          "z": 52.005,
+          "y": 21.242,
+          "grade": 1.6099458044723913,
+          "drop": 7.193775558300288,
+          "upperSocket": 2.9499999999999966,
+          "lowerSocket": 1.510000000000001
+        },
+        {
+          "i": 145,
+          "x": 290.292,
+          "z": 54.786,
+          "y": 21.16,
+          "grade": 1.3851985962179352,
+          "drop": 5.502096137196656,
+          "upperSocket": 2.4999999999999982,
+          "lowerSocket": 1.0100000000000005
+        },
+        {
+          "i": 148,
+          "x": 291.434,
+          "z": 57.827,
+          "y": 21.081,
+          "grade": 1.0564488796236027,
+          "drop": 3.1113101084622876,
+          "upperSocket": 2.1999999999999993,
+          "lowerSocket": 0.26
+        }
+      ],
+      "sills": 4,
+      "lostUphillRock": "REJECTED with opposite bank unchanged"
+    },
+    "terrain": {
+      "scope": "1 m grid x125..271 z-64..85. Walls: 9.5 < |z-river| <=16 m, steep >100%. Lips: >16 m and within surveyed 8.5 m shelter pockets excluding earth cuts. Gentle gradient <58%; not an automatic planting permit.",
+      "walls": {
+        "examined": 1911,
+        "unchanged": 1862,
+        "steepBefore": 1829,
+        "stillSteep": 1812
+      },
+      "lip": {
+        "examined": 2544,
+        "gentleBefore": 465,
+        "gentleNow": 623,
+        "maxTrim": 2.200000000000003
+      }
+    },
+    "ways": {
+      "spans": [
+        {
+          "length": 24.09086305498449,
+          "peakStationGrade": 0.17340922771180198
+        },
+        {
+          "length": 14.692965770131229,
+          "peakStationGrade": 0.1648747512973346
+        },
+        {
+          "length": 196.56790410239736,
+          "peakStationGrade": 0.1894221114336914
+        }
+      ],
+      "stations": 151,
+      "oldStations": 58,
+      "footings": 116,
+      "footTests": 2900,
+      "triangles": 18844
+    },
+    "clusterBudgetProbe": {
+      "trees": 13,
+      "bushes": 22,
+      "scope": "Before existing scenery exclusions"
+    },
+    "protected": {
+      "wet": 39977,
+      "protectedInlet": 2799,
+      "protectedBranch": 21703,
+      "maxDifference": 0
+    },
+    "dryRelief": {
+      "scope": "x125..269 z-72..87 touched metre grid samples, not a walking grade",
+      "count": 1610,
+      "median": [
+        1.0483418446793262,
+        0.922834116747973
+      ],
+      "p95": [
+        2.4448959589315873,
+        2.381009483474712
+      ],
+      "profilesAt45": [
+        [
+          245,
+          44.677884871613585,
+          44.677884871613585
+        ],
+        [
+          248,
+          51.429161632845535,
+          51.429161632845535
+        ],
+        [
+          251,
+          56.769,
+          56.15625269398553
+        ],
+        [
+          255,
+          57.372,
+          56.465651660047236
+        ]
+      ]
+    },
+    "contour": {
+      "limits": {
+        "cut": 2.7965393354193457,
+        "fill": 2.747325389872927,
+        "cells": 1563,
+        "oldPass": [
+          215,
+          43,
+          37.947635645248994,
+          37.947635645248994
+        ],
+        "saddleGridChanges": 0
+      },
+      "ledgeAt": {
+        "x": 292,
+        "z": 60,
+        "y": 21.03,
+        "pre": 20.874,
+        "post": 21.012000686645507
+      },
+      "eastDeviation": 0.19912612379455297
+    },
+    "road": {
+      "width": 2.2,
+      "extent": "Old stone bridge and new ground link into the pre-existing cw-west only.",
+      "local": [
+        {
+          "samples": 40,
+          "cross": 0.006681464883552963,
+          "warp": 0.013414697076660431
+        },
+        {
+          "samples": 26,
+          "cross": 0.04582417101876275,
+          "warp": 0.02014770666616883
+        }
+      ]
+    },
+    "oldPlankQueries": {
+      "unchanged": 846,
+      "migrated": 720,
+      "maxShift": 1.370195279957833,
+      "blocked": 0
+    },
+    "controller": [
+      {
+        "outbound": true,
+        "p": [
+          299.2192687988281,
+          19.463310852050782,
+          92.31192779541016
+        ],
+        "cumulativeSteps": 3394,
+        "jumps": 0,
+        "wall": 0,
+        "dist": 257.2878150826211,
+        "error": 0.03670901536941429,
+        "peak": 0.027889957651495934,
+        "stand": true
+      },
+      {
+        "outbound": false,
+        "p": [
+          107.11711120605469,
+          4.112000122070312,
+          34.80821990966797
+        ],
+        "cumulativeSteps": 6746,
+        "jumps": 0,
+        "wall": 0,
+        "dist": 257.16497404910467,
+        "error": 0.03514999628066917,
+        "peak": 0.02601013332605362,
+        "stand": true
+      }
+    ],
+    "contacts": {
+      "unchanged": {
+        "wayCount": 5,
+        "stations": 472
+      },
+      "coppices": {
+        "trees": 13,
+        "bushes": 22,
+        "rootEmbedMetres": [
+          0.06499999999999773,
+          0.17999999999999972
+        ]
+      },
+      "solid": {
+        "maxGap": 0.013045985698699969,
+        "holes": 0,
+        "count": 3000,
+        "railWorst": 0.0015914547443389715,
+        "signedGaps": []
+      },
+      "deletedFace": {
+        "maxGap": 0.13117142438888552,
+        "holes": 12,
+        "count": 3000,
+        "railWorst": 0.0015914547443389715,
+        "signedGaps": [
+          [
+            44,
+            0,
+            -1.02,
+            0.121
+          ],
+          [
+            44,
+            0,
+            0,
+            0.123
+          ],
+          [
+            44,
+            0,
+            1.02,
+            0.125
+          ],
+          [
+            44,
+            1,
+            -1.02,
+            0.124
+          ],
+          [
+            44,
+            1,
+            0,
+            0.129
+          ],
+          [
+            44,
+            1,
+            1.02,
+            0.128
+          ]
+        ]
+      },
+      "sidePush": {
+        "steps": 72,
+        "step": 0.016666666666666666,
+        "metresPerSecond": 4.62,
+        "held": [
+          {
+            "ix": 20,
+            "side": 0,
+            "off": 1.225859526091915,
+            "free": 0,
+            "rise": 0.01919834899902373,
+            "firstBank": null,
+            "touches": 0
+          },
+          {
+            "ix": 20,
+            "side": 1,
+            "off": 1.2215802630030548,
+            "free": 0,
+            "rise": 0.034165313720703416,
+            "firstBank": null,
+            "touches": 0
+          },
+          {
+            "ix": 44,
+            "side": 0,
+            "off": 1.2226546776269662,
+            "free": 0,
+            "rise": 0.020164428710938154,
+            "firstBank": null,
+            "touches": 0
+          },
+          {
+            "ix": 44,
+            "side": 1,
+            "off": 1.2275728490754838,
+            "free": 0,
+            "rise": 0.0385884628295905,
+            "firstBank": null,
+            "touches": 0
+          },
+          {
+            "ix": 64,
+            "side": 0,
+            "off": 1.223202414845503,
+            "free": 0,
+            "rise": 0.033177749633789944,
+            "firstBank": null,
+            "touches": 0
+          },
+          {
+            "ix": 64,
+            "side": 1,
+            "off": 1.222390614459111,
+            "free": 0,
+            "rise": 0.016431228637696194,
+            "firstBank": null,
+            "touches": 0
+          },
+          {
+            "ix": 78,
+            "side": 0,
+            "off": 1.2344348767807425,
+            "free": 0,
+            "rise": 0.030700164794922102,
+            "firstBank": null,
+            "touches": 0
+          },
+          {
+            "ix": 78,
+            "side": 1,
+            "off": 1.218662931856394,
+            "free": 0,
+            "rise": 0.012946563720703352,
+            "firstBank": null,
+            "touches": 0
+          },
+          {
+            "ix": 100,
+            "side": 0,
+            "off": 1.22269416651966,
+            "free": 0,
+            "rise": 0.013122406005859233,
+            "firstBank": null,
+            "touches": 0
+          },
+          {
+            "ix": 100,
+            "side": 1,
+            "off": 1.2235353434245304,
+            "free": 0,
+            "rise": 0.013686981201171733,
+            "firstBank": null,
+            "touches": 0
+          },
+          {
+            "ix": 112,
+            "side": 0,
+            "off": 1.22017136280288,
+            "free": 0,
+            "rise": 0.015814575195314262,
+            "firstBank": null,
+            "touches": 0
+          },
+          {
+            "ix": 112,
+            "side": 1,
+            "off": 1.2305331023653505,
+            "free": 0,
+            "rise": 0.016836914062501762,
+            "firstBank": null,
+            "touches": 0
+          },
+          {
+            "ix": 124,
+            "side": 0,
+            "off": 1.2218771009049076,
+            "free": 0,
+            "rise": 0.01835498046875017,
+            "firstBank": null,
+            "touches": 0
+          },
+          {
+            "ix": 124,
+            "side": 1,
+            "off": 1.2241127409282266,
+            "free": 0,
+            "rise": 0.016405670166015796,
+            "firstBank": null,
+            "touches": 0
+          },
+          {
+            "ix": 139,
+            "side": 0,
+            "off": 1.2226081100072865,
+            "free": 0,
+            "rise": 0.017515258789064347,
+            "firstBank": null,
+            "touches": 0
+          },
+          {
+            "ix": 139,
+            "side": 1,
+            "off": 1.2226454179024162,
+            "free": 0,
+            "rise": 0.013311462402345597,
+            "firstBank": null,
+            "touches": 0
+          }
+        ],
+        "railsRemoved": [
+          {
+            "ix": 20,
+            "side": 0,
+            "off": 5.5437758177939775,
+            "free": 45,
+            "rise": 0.01919834899902373,
+            "firstBank": null,
+            "touches": 0
+          },
+          {
+            "ix": 20,
+            "side": 1,
+            "off": 3.63074905083117,
+            "free": 18,
+            "rise": 0.017400672912597948,
+            "firstBank": 3.5941703044695728,
+            "touches": 27
+          },
+          {
+            "ix": 44,
+            "side": 0,
+            "off": 5.543638083726142,
+            "free": 45,
+            "rise": 0.019389091491699872,
+            "firstBank": null,
+            "touches": 0
+          },
+          {
+            "ix": 44,
+            "side": 1,
+            "off": 2.6780779319643084,
+            "free": 5,
+            "rise": 0.018269477844238935,
+            "firstBank": 2.5657146428409354,
+            "touches": 39
+          },
+          {
+            "ix": 64,
+            "side": 0,
+            "off": 5.542723805260396,
+            "free": 45,
+            "rise": 0.023589508056641506,
+            "firstBank": null,
+            "touches": 0
+          },
+          {
+            "ix": 64,
+            "side": 1,
+            "off": 2.399868552466726,
+            "free": 3,
+            "rise": 0.016431228637696194,
+            "firstBank": 2.3926701208430488,
+            "touches": 41
+          },
+          {
+            "ix": 78,
+            "side": 0,
+            "off": 5.543135552839816,
+            "free": 45,
+            "rise": 0.018321472167968977,
+            "firstBank": null,
+            "touches": 0
+          },
+          {
+            "ix": 78,
+            "side": 1,
+            "off": 2.700347659965999,
+            "free": 6,
+            "rise": 0.015895324707031477,
+            "firstBank": 2.6247711386074353,
+            "touches": 49
+          },
+          {
+            "ix": 100,
+            "side": 0,
+            "off": 5.544042461062085,
+            "free": 45,
+            "rise": 0.012431945800781108,
+            "firstBank": null,
+            "touches": 0
+          },
+          {
+            "ix": 100,
+            "side": 1,
+            "off": 2.6520607203167583,
+            "free": 6,
+            "rise": 0.014217224121093608,
+            "firstBank": 2.6394349512031114,
+            "touches": 38
+          },
+          {
+            "ix": 112,
+            "side": 0,
+            "off": 5.543931579246987,
+            "free": 45,
+            "rise": 0.015814575195314262,
+            "firstBank": null,
+            "touches": 0
+          },
+          {
+            "ix": 112,
+            "side": 1,
+            "off": 2.688869133895201,
+            "free": 7,
+            "rise": 0.015473159790040825,
+            "firstBank": 2.6829985609509697,
+            "touches": 38
+          },
+          {
+            "ix": 124,
+            "side": 0,
+            "off": 5.542759993176852,
+            "free": 45,
+            "rise": 0.01835498046875017,
+            "firstBank": null,
+            "touches": 0
+          },
+          {
+            "ix": 124,
+            "side": 1,
+            "off": 2.6815006819954155,
+            "free": 6,
+            "rise": 0.016405670166015796,
+            "firstBank": 2.6664038778109855,
+            "touches": 38
+          },
+          {
+            "ix": 139,
+            "side": 0,
+            "off": 5.54409491875073,
+            "free": 45,
+            "rise": 0.017515258789064347,
+            "firstBank": null,
+            "touches": 0
+          },
+          {
+            "ix": 139,
+            "side": 1,
+            "off": 2.648204872896578,
+            "free": 6,
+            "rise": 0.013311462402345597,
+            "firstBank": 2.6476140194004314,
+            "touches": 38
+          }
+        ],
+        "isolatedNoRailOrBank": [
+          {
+            "ix": 20,
+            "side": 1,
+            "off": 5.544092024832947,
+            "free": 45,
+            "rise": 0.017400672912597948,
+            "firstBank": null,
+            "touches": 0
+          },
+          {
+            "ix": 44,
+            "side": 1,
+            "off": 5.543849026827503,
+            "free": 45,
+            "rise": 0.018269477844238935,
+            "firstBank": null,
+            "touches": 0
+          },
+          {
+            "ix": 64,
+            "side": 1,
+            "off": 5.543977591076577,
+            "free": 45,
+            "rise": 0.016431228637696194,
+            "firstBank": null,
+            "touches": 0
+          },
+          {
+            "ix": 78,
+            "side": 1,
+            "off": 5.543706471850008,
+            "free": 45,
+            "rise": 0.015895324707031477,
+            "firstBank": null,
+            "touches": 0
+          },
+          {
+            "ix": 100,
+            "side": 1,
+            "off": 5.543825037696793,
+            "free": 45,
+            "rise": 0.014217224121093608,
+            "firstBank": null,
+            "touches": 0
+          },
+          {
+            "ix": 112,
+            "side": 1,
+            "off": 5.543689271648654,
+            "free": 45,
+            "rise": 0.015473159790040825,
+            "firstBank": null,
+            "touches": 0
+          },
+          {
+            "ix": 124,
+            "side": 1,
+            "off": 5.542607276955478,
+            "free": 45,
+            "rise": 0.016405670166015796,
+            "firstBank": null,
+            "touches": 0
+          },
+          {
+            "ix": 139,
+            "side": 1,
+            "off": 5.544499332731384,
+            "free": 45,
+            "rise": 0.013311462402345597,
+            "firstBank": null,
+            "touches": 0
+          }
+        ]
+      }
+    }
+  }
+}

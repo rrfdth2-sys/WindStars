@@ -9,7 +9,7 @@ import { chromium } from "playwright";
 const [id, lane, run] = process.argv.slice(2);
 assert(
   /^[a-z0-9][a-z0-9_-]{1,48}$/.test(id) &&
-    ["edge", "rooms", "map", "field", "profile", "broken", "ravine", "footing", "footcontrol", "bank"].includes(lane) &&
+    ["edge", "rooms", "map", "field", "profile", "broken", "ravine", "footing", "footcontrol", "bank", "bankview", "oldbankview"].includes(lane) &&
     /^[a-z0-9_-]{1,36}$/.test(run),
 );
 const root = path.resolve(".studio-build/f/production", id),
@@ -211,7 +211,7 @@ async function runAt(key, position, fn, opts = {}) {
       n = u.pathname.slice(1);
     // Frozen B25's settings sheet calls the wrapper, not a Web asset. This
     // fixture is pinned to the old control SHA and never served in new builds.
-    if (lane==="footcontrol" && u.href===native+"/__windstars_installed_build.json" &&
+    if ((lane==="footcontrol" || lane==="oldbankview") && u.href===native+"/__windstars_installed_build.json" &&
       route.request().method()==="GET") {
       log.simulatedOldMetadataReads=(log.simulatedOldMetadataReads??0)+1;
       return route.fulfill({json:{versionName:"0.4.0",versionCode:25},headers:{"Cache-Control":"no-store"}});
@@ -742,17 +742,19 @@ async function ravine() {
 }
 async function footing() {
   const { oldRavineSaves } = await import("./v01-ravine-touch.mjs");
-  await oldRavineSaves({runAt, unchanged, district});
+  if(lane==="bankview") report.scope="Unmodified lip, fixed pose facing the bank. Visual cross-section only.";
+  await oldRavineSaves({runAt, unchanged, district, view:lane==="bankview"});
 }
 async function footcontrol() {
   // Only the exact pre-repair Web release can provide the old reproduction.
   assert.equal(summary.web.sha256, "ad6dddd474e6c7fcc9b96c6bbfa19121eceb178d22dc265bb9a702d8ceab71e4");
   report.scope = "Pre-repair control (not an approval); same synthetic inputs, not fixed camera altitude.";
   const { oldRavineSaves } = await import("./v01-ravine-touch.mjs");
-  await oldRavineSaves({runAt, unchanged, district, control:true});
+  if(lane==="oldbankview") report.scope="Frozen control; unmodified lip, fixed pose facing the bank. Visual cross-section only.";
+  await oldRavineSaves({runAt, unchanged, district, control:true, view:lane==="oldbankview"});
 }
 try {
-  await { edge, rooms, broken, map, field, profile, ravine, bank:ravine, footing, footcontrol }[lane]();
+  await { edge, rooms, broken, map, field, profile, ravine, bank:ravine, footing, footcontrol, bankview:footing, oldbankview:footcontrol }[lane]();
   report.status = "PASS scoped WebGL only";
 } catch (e) {
   report.failed = String(e).slice(0, 320);

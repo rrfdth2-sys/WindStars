@@ -281,11 +281,16 @@ export async function oldRavineSaves({
   unchanged,
   district,
   control = false,
+  view = false,
 }) {
   const jade = "windstars.base.site.jade";
   unchanged.unlocked.push(jade);
   const origin = [107, 4.1, 34.973662306992555];
-  const samples = [
+  // Uncut opposite lip. Identical x/z, original height, sun and bearing.
+  // Read this alongside the traversals: a screenshot cannot prove support.
+  const samples = view ? [
+    ["profile", [144, 15.648021708771552 + 0.012, -8], jade, "L0", 2.2363237705203995, -8, 15.648021708771552],
+  ] : [
     // Original B25 slab j=51 at its eastern downstream edge; after adding a
     // physical handrail the original capsule would overlap the post.
     [
@@ -338,7 +343,7 @@ export async function oldRavineSaves({
     ],
   ];
   for (const [key, old, region, layer, yaw, expectZ, expectY] of samples) {
-    if (control && key !== "toe") continue; // Prior controls: 1038899, a5e1af6. New deck did not exist on B25.
+    if (control && !view && key !== "toe") continue; // Prior controls: 1038899, a5e1af6. New deck did not exist on B25.
     const local = region === jade ? origin : [0, 0, 0];
     const seed = { region, layer, yaw, xyz: old.map((v, i) => v - local[i]) };
     await runAt(
@@ -356,6 +361,10 @@ export async function oldRavineSaves({
         log.fixture = [x, y, z];
         log.guide = guide;
         await snap("cold");
+        if (view) {
+          assert(Math.hypot(x-old[0], y-old[1], z-old[2]) < 0.05);
+          assert.equal(restored.yaw, yaw);
+        }
         if (control) {
           log.expectedReproduction =
             "A selected cave target showing an irrelevant HUD warning on the surface, before repair";
