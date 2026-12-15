@@ -1,0 +1,187 @@
+{
+  "schema": "windstars.m01.qa9.acceptance.v1",
+  "sourceCommit": "5ba4fdffc9c5510cefe564d538ff3281af0eb0a2",
+  "product": "isolated same-signer rail preview; no B25 edits or official signing",
+  "package": {
+    "id": "art.windstars.realm.railpreview2",
+    "name": "矿车试玩 2",
+    "versionCode": 9,
+    "versionName": "0.4.0-m01-qa9",
+    "sizeBytes": 1549761,
+    "sha256": "25cac68621be2786d8619dcca75d05a5bd9856e5f21ab822c83f9ea3c35ea600",
+    "signerSHA256": "e6365abcb1734e60380b429b814d5390ace21dbc3a5fddc77d02bdc0893b3aea",
+    "permissions": 0,
+    "alignmentKiB": 16,
+    "signatureSchemes": [
+      2,
+      3
+    ],
+    "payloadFilesVerifiedByteIdentical": 13
+  },
+  "acceptance": {
+    "fullSignedWebGLManualLowAndExactReturn": "PASS",
+    "fullSignedWebGLAutomaticHigh": "PASS",
+    "fixedRenderAndRapierClearance": "PASS",
+    "mountedRotaryAndLiftClearance": "PASS",
+    "directedForgeAndReverseNegative": "PASS",
+    "nativeAndroidInstall": "NOT RUN",
+    "nativePerformance": "NOT RUN",
+    "officialSave": "NOT MODIFIED"
+  },
+  "reportedQA8World": {
+    "approxXYZ": [
+      56.673365,
+      142.0,
+      15.4
+    ],
+    "visibleQA8ReportS": 41.1,
+    "twoAuthoredTracksSameXZ": true,
+    "nearestHeightDifferenceM": 0.005817
+  },
+  "geometry": {
+    "fixedPoses": 1906,
+    "physicalEdges": 23,
+    "bodyInterferences": 0,
+    "wheelSamples": 7484,
+    "unsupported": 0,
+    "maximumRailHeadDifferencesM": 0.0015498083829879883,
+    "photoZone": {
+      "s": 41.1,
+      "physicalEdge": "ring.common.rejoin",
+      "hit": [],
+      "x": 56.65584565416421,
+      "sharedPainted": 1,
+      "sharedBoth": true,
+      "samples": 97,
+      "affected": 0
+    },
+    "fixedSafeDismountProbeExceptions": [
+      {
+        "leg": "return",
+        "edge": "west.back.fan",
+        "s": 6.6
+      },
+      {
+        "leg": "fanout",
+        "edge": "east.approach",
+        "s": 6.6
+      },
+      {
+        "leg": "bypass",
+        "edge": "ring.north.throat",
+        "s": 59.5286
+      },
+      {
+        "leg": "toLift",
+        "edge": "ring.lift.approach",
+        "s": 17.2719
+      },
+      {
+        "leg": "ridge",
+        "edge": "ring.high.departure",
+        "s": 3.7
+      },
+      {
+        "leg": "ridge",
+        "edge": "ring.north.throat",
+        "s": 116.6339
+      }
+    ],
+    "negativeInsertedDeckDetected": true,
+    "mechanicalPoseCounts": {
+      "rotor-west-in": 1,
+      "rotary-turn": 95,
+      "rotor-east-loop": 2,
+      "rotor-exit-east-loop": 128,
+      "rotor-north-in": 1,
+      "rotor-west-return": 1,
+      "rotor-exit-west-return": 64,
+      "lift-low-entry": 38,
+      "lift-occupied": 50,
+      "lift-high-exit": 59
+    },
+    "visibleGateColliderToleranceM": 5.662144531015656e-08
+  },
+  "manualExactPayload": {
+    "brakeForwardMps": 2.89128,
+    "dwellMps": 0,
+    "reverseMps": -0.43457,
+    "reverseCapMps": 1.25,
+    "rearGuardPositionM": 37.72,
+    "rearGuardSpeedMps": 0,
+    "photoStopArcM": 41.13,
+    "photoStopXYZ": [
+      56.621558,
+      142,
+      15.4
+    ],
+    "sameDepartureErrorM": 0,
+    "departureXYZ": [
+      3,
+      142,
+      0
+    ],
+    "returnSameXYZ": [
+      3,
+      142,
+      0
+    ],
+    "crossoverTurnBankDeg": 8.4,
+    "groundedAtEnd": true,
+    "westGuardText": "试玩 QA 9 · 矿山环线 · 驾驶　0.00 m/s\n双环 · 岔口驿站 · 前进 · 7.66 m\n后方是道岔或机械平台 · 不能倒车",
+    "lowLoopCycles": "1,0"
+  },
+  "autoExactPayload": {
+    "mechanicalTakeoverLatches": true,
+    "mapSelectedAfterCancel": 0,
+    "liftRiseM": 2.8,
+    "highLoopCycles": "0,1",
+    "liftReadback": [
+      0.0125,
+      0.0035,
+      0
+    ],
+    "measured": {
+      "maxSpeed": 3.1,
+      "maxLiftStep": 0.142154000000005,
+      "maxRotorStep": 0.0016979246155254411,
+      "liftRenderSamples": 47,
+      "rotaryRenderSamples": 50
+    }
+  },
+  "fixtureSHA256": {
+    "checks/high-exact-touch.json": "10c6e86e97bd2622ad969d840fa4bbcf1e0616a79511a6e0ccf2f387db94e3ff",
+    "checks/low-exact-touch.json": "495cc79c2df057e857587438e80281fbb5068be6775fc6df073937f7589c7666",
+    "checks/reverse-fixture.json": "d48e5be4ffc086b689e8478328110a24396bcbb8242b7c1c740bc657888e4da7",
+    "checks/fixed-render-rapier-clearance.json": "7b5dbfad05344a6d230d2a9547a21f774794aba1f4b4329807e393717ee539b1",
+    "checks/mechanical-render-rapier-clearance.json": "b27f6d055631372b67328f13bbd6ace44cedc62a922beeb7bd9d9b4266c23fad",
+    "checks/forge-contract.json": "26cb582492fa0ffe98ad575a83046cb11190c7406f5089a2fc66b5654480eb94",
+    "checks/qa8-photographed-site-reproduction.json": "9dc1c76ec557019b9eb2cd059dc9ef23ee874cf4f683de02cf79552c27cfe3d8"
+  },
+  "screenshotsSHA256": {
+    "shots/qa9-network-atlas.png": "8acc5c515a093e7dc8fd444394bf5864ba538e6f8274dd930c751067ffeb8a3f",
+    "shots/qa9-network-rotating.png": "35404a1eab0e9f50c6d01504447d2c30f08006adfd048325618618ba1f5b11f6",
+    "shots/qa9-fork-high-straight.png": "84b125ebb38d4888dea20c73e0652ce7abb21e046e8c2e3308630e15af6fe1b3",
+    "shots/qa9-network-lift.png": "534d2e3a035162bb5451afb53508cb9504acd9331478b452d4a4ea6a245d8aea",
+    "shots/qa9-network-ridge.png": "bab9241881a08427b5c8cb1f879c4b05d456e919d41bbb4b9f2a35600292857a",
+    "shots/qa9-network-arrival.png": "544c21f9a4ef4f0ffbb2dcdd86d0d56d0759d17f7a75c2bfd131c51715a4667a",
+    "shots/qa9-west-wait.png": "90a65e6b268f5bea077f14248d7119d4d03b5a844b5295a854731657c987925b",
+    "shots/qa9-east-aligned.png": "5b70eb24fad08eb3ff3b94be72822d9c3f0972a5fd4449822565dea48095e229",
+    "shots/qa9-north-no-depart.png": "a768e3e447163b80bf0171e817914ed9b4ebd8bcac18a44064dd09cb3067a836",
+    "shots/qa9-fork-wait.png": "380a64a4d718bb25b678f8adc90b84a69567b9b56f291e27788e7ceebd14cc17",
+    "shots/qa9-fork-low-right.png": "4d236a0f1c97d29a725710c54274efcd660466aebf6680592f7ab3ebadb8422c",
+    "shots/qa9-low-bank.png": "5379498193c32e50eacffb3f00ac0afef292e7981b424f492cae39a02abdf930",
+    "shots/qa9-shared-rejoin-stop.png": "bc8fb6c348f7f8bb8b69607c17d1d9d51829535a44fdb69806f48245f4e59698",
+    "shots/qa9-protected-reverse-limit.png": "11ea166ec6e7b173675c17dc1139e8390c9b696ade27b41cac27ab9872b68a13",
+    "shots/qa9-low-north-hub.png": "a22650881be1779913aa1b1925e0462a9a284dba49e3de3655e27e5713d7bdf1",
+    "shots/qa9-low-return-aligned.png": "f62210a574b926d77b1114c29a9bc877e7b3e262a52dff82dd4da2f91f7e42b4",
+    "shots/qa9-west-closure-curve.png": "d067d54e4af5ee42544d37fcda157e711404f657623784a4f38858e4f4b9425b",
+    "shots/qa9-same-departure-station.png": "cb69db265720d850b0c2bfffb3f74d3b9926a5e9e5054fedb36557321942b875",
+    "shots/qa9-low-arrival-exit.png": "80912dcf143de7640dffb75f9bd3015b5de09fb9fc5c23df2d58ad1a73c9ad38"
+  },
+  "notes": [
+    "Scrutinized the uploaded screenshot without storing or reproducing its unrelated overlay; all archived screenshots were generated by the signed game.",
+    "The manual passenger can choose the physical west crossover after the intermediate station stop. Ordered itineraries and one-shot automatic laps were not added.",
+    "No broader proof of all Android frame rates, long-term native installation or old-save upgrades. Camera/public interface unchanged outside the isolated preview."
+  ]
+}
