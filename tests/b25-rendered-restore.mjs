@@ -10,9 +10,11 @@ import {
   saveViaUI,
 } from "./b25-production-replay.mjs";
 
-const [stage, attempt] = process.argv.slice(2);
+const [stage, attempt, only] = process.argv.slice(2);
+const originalHoldOnly = only === "--original-loft-hold-only";
 assert(
-  process.argv.length === 4 && /^[a-z][a-z0-9-]{1,31}$/.test(attempt ?? ""),
+  (process.argv.length === 4 || (process.argv.length === 5 && originalHoldOnly)) &&
+    /^[a-z][a-z0-9-]{1,31}$/.test(attempt ?? ""),
 );
 assert(process.env.CHROMIUM, "pinned Chromium executable required");
 const { root, oldRoot, newRoot, build, identity, versionName, versionCode } =
@@ -89,12 +91,36 @@ function fixture(id, label) {
     priorNativeRestoreMm: w.centerRayErrorMm,
   };
 }
-const cases = [
+function sourceOriginalHold() {
+  const path = "checks/v01b/joint-step-hold.json";
+  const failure = proof(b11, path);
+  const row = JSON.parse(failure.error);
+  assert.deepEqual(row.xyz, [322.5572, 17.9919, 106.4064]);
+  assert(row.tag === "cw-loft approach" && row.step === 3315 &&
+    row.region === creek && row.layer === "L0" && row.grounded &&
+    row.phase === 0 && row.prompt === "开门" && !row.inside);
+  assert.equal(row.restoreMm, prior.priorIssue.centerRayErrorMm);
+  assert.equal(row.restoreMm, 60.003);
+  // The DEV receipt was an internal restore of world.locate(p, 0), not a
+  // cold render. The tested slot yaw is therefore known even though camera
+  // orientation is not stored in the witness.
+  assert.match(show(b11, "tests/v01b-joint.mjs").toString(), /pose = world\.locate\(p, 0\),\s*restored = world\.restore\(pose\)/);
+  return {
+    id: "original-loft-hold", location: {region:creek,layer:"L0",xyz:row.xyz,yaw:0},
+    worldXYZ:row.xyz, witness: path+" @ "+b11+" step 3315",
+    priorNativeRestoreMm:row.restoreMm,
+    priorMode:"B05 DEV in-process restore; no covered or exposed framebuffer evidence",
+    recordedCoordinateQuantumMm:0.1,
+    thresholdStandingOutsideClosedDoorM:row.rel[2],
+    slotYawSource:"previous measurement called world.locate(p, 0)"
+  };
+}
+const cases = originalHoldOnly ? [sourceOriginalHold()] : [
   common,
   fixture("loft-path-flat", "from path before edge"),
   fixture("loft-tread-edge", "nearest recorded HOLD"),
 ];
-assert(
+if (!originalHoldOnly) assert(
   cases[1].priorNativeRestoreMm < 50 && cases[2].priorNativeRestoreMm > 50,
 );
 
@@ -251,7 +277,9 @@ const report = {
     admission: "HOLD",
   },
   fixture:
-    "three matched synthetic v2 files imported by UI; same bytes in both variants; witness XYZ rounded to 1 mm at loft; unmodified in-game saves",
+    originalHoldOnly
+      ? "one original B05 witness XYZ rounded to 0.1 mm; original slot yaw=0 verified; public settings v2 import; no prior controls repeated"
+      : "three matched synthetic v2 files imported by UI; same bytes in both variants; witness XYZ rounded to 1 mm at loft; unmodified in-game saves",
   observation:
     "actual Three root transform on default-framebuffer submit; original timestamp, render, and physics continue. Inspect first submit, buffer exposed at loader removal, next uncovered submit, final 3-sample natural settle, then separately save UI position. Not compositor scanout or physics-ray sample.",
   gateMm: 50,
@@ -270,7 +298,8 @@ flush(true);
 const fixtureFiles = [];
 const rejected = [];
 let base;
-for (const variant of ["B24", "B25-F05a-version"]) {
+const variants = originalHoldOnly ? ["B25-F05a-version"] : ["B24", "B25-F05a-version"];
+for (const variant of variants) {
   const old = variant === "B24",
     dir = old ? oldRoot : newRoot;
   const profile = mkdtempSync(".studio-build/.b25-frame-profile-");
@@ -292,7 +321,7 @@ for (const variant of ["B24", "B25-F05a-version"]) {
     await p.addInitScript(renderObserver, lens(dir));
     await p.goto(build.activation, { waitUntil: "domcontentloaded" });
     await ready(p);
-    if (old) {
+    if (old || originalHoldOnly) {
       const nativeSave = await slot(p);
       assert(
         nativeSave.saveSchemaVersion === 2 &&
@@ -365,6 +394,7 @@ for (const variant of ["B24", "B25-F05a-version"]) {
         (k) => ({
           o: window[k],
           toast: document.getElementById("toast").textContent,
+          interaction: document.getElementById("context").textContent,
           backup: JSON.parse(localStorage.getItem("windstars.backup.import")),
           debug: typeof window.debug,
           trial: sessionStorage.getItem("windstars.studio.trial.2"),
@@ -460,6 +490,7 @@ for (const variant of ["B24", "B25-F05a-version"]) {
         preImportBackupSHA256: hash(JSON.stringify(loaded.backup)),
         emptySessionTrial: true,
         mode: old ? "old baseline" : "frozen combined production",
+        ...(originalHoldOnly ? { visibleInteraction: loaded.interaction } : {}),
       });
       if (known) {
         const m = (q) => 1000 * delta(q.worldXYZ, f.worldXYZ);
@@ -473,7 +504,7 @@ for (const variant of ["B24", "B25-F05a-version"]) {
         row.publicSignedYmm = round(
           1e3 * (publicF.worldXYZ[1] - f.worldXYZ[1]),
         );
-        row.witnessQuantumMm = f.id === "old-meadow" ? 0.05 : Math.sqrt(3) / 2;
+        row.witnessQuantumMm = originalHoldOnly ? Math.sqrt(3) * 0.05 : f.id === "old-meadow" ? 0.05 : Math.sqrt(3) / 2;
         row.gateViolations = Object.entries(row.gateValuesMm)
           .filter(
             ([k, x]) =>
@@ -515,11 +546,11 @@ for (const variant of ["B24", "B25-F05a-version"]) {
     rmSync(profile, { recursive: true, force: true });
   }
 }
-assert(report.runs.length === 6 && report.runs.every((r) => !r.incomplete));
+assert(report.runs.length === cases.length * variants.length && report.runs.every((r) => !r.incomplete));
 for (const f of report.cases)
   assert.deepEqual(
     report.runs.filter((r) => r.id === f.id).map((r) => r.inputSHA256),
-    Array(2).fill(f.payloadSHA256),
+    Array(variants.length).fill(f.payloadSHA256),
   );
 report.breach = rejected;
 report.status = rejected.length
