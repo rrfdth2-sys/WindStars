@@ -31,6 +31,7 @@ export type M02MapGate={
 type Props={scene:T.Scene;phys:Physics;game:Adventure;hero:Character;spec:RailRegionSpec;
   through?:{service:M02ThroughService;atlas:RailAtlas;selected:(fromM:number,toM:number,gate:M02MapGate)=>NonNullable<RailAtlasLive["selected"]>};
   infrastructure:WorldRailInfrastructure;save:()=>void;uiAvailable:()=>boolean;toast:(text:string)=>void;
+  combined?:boolean;claimBlocked?:()=>boolean;
   canvas:HTMLCanvasElement;clearFootInput:()=>void;seatedPhysics:(p:T.Vector3,t:number)=>void;releasePhysics:(p:T.Vector3)=>void};
 type PartCal=ReturnType<typeof railFrame>;
 
@@ -216,7 +217,7 @@ export async function mountWorldRail(o:Props){
   let maxObservedStepM=0,motionSteps=0;
   const mounted=()=>phase==="ride";
   const busy=()=>phase!=="walk";
-  const controls=document.createElement("section");controls.id="m02-rail-controls";
+  const controls=document.createElement("section");if(o.combined)controls.hidden=true;else controls.id="m02-rail-controls";
   controls.innerHTML='<output aria-live="off"></output><div><button data-m02="board" type="button">上车</button><button data-m02="forward" type="button">前进</button><button data-m02="back" type="button">后退</button><button data-m02="auto" type="button">自动前往</button><button data-m02="exit" type="button">下车</button></div>';
   document.body.append(controls);
   const output=controls.querySelector("output")!,key=(s:string)=>controls.querySelector<HTMLButtonElement>(`[data-m02="${s}"]`)!;
@@ -290,7 +291,7 @@ export async function mountWorldRail(o:Props){
     return new V(-.18,.999,0).applyQuaternion(f.q).add(f.p);
   }
   const available=()=>{
-    if(phase!=="walk"||!o.uiAvailable()||!phys.grounded||game.fly||game.climb||game.swim||game.air)return null;
+    if(phase!=="walk"||o.claimBlocked?.()||!o.uiAvailable()||!phys.grounded||game.fly||game.climb||game.swim||game.air)return null;
     const p=stationAt();
     if(!p||game.p.distanceTo(new V(...p.center))>1.36)return null;
     // Accept useful room along the platform, not a tiny pixel hunt, but a
@@ -455,8 +456,12 @@ export async function mountWorldRail(o:Props){
       hero.root.position.addScaledVector(seat(alpha).sub(pelvis),renderWeight);
     }
   }
-  function updateUI(){
-    const berth=available(),v=vehicle.view();
+  function updateUI(active=true,suppress=false){
+    if(o.combined){
+      if(!active){controls.hidden=true;controls.removeAttribute("id");return;}
+      controls.id="m02-rail-controls";
+    }
+    const berth=suppress?null:available(),v=vehicle.view();
     const visible=o.uiAvailable()&&(busy()||!!berth);
     controls.hidden=!visible;
     document.body.classList.toggle("m02-riding",busy()&&visible);
@@ -506,5 +511,5 @@ export async function mountWorldRail(o:Props){
   // The native map pauses simulation. Keep any accepted destination but
   // never carry a manual contact across the pause/open overlay.
   const pauseManual=()=>{intent.clear();chooseOpen=false;if(stopControl.view()?.mode!=="AUTO")driver.park();};
-  return {board,tick,draw,updateUI,keyEvent,mounted,busy,restoreHero,map,clear,pauseManual};
+  return {board,tick,draw,updateUI,keyEvent,mounted,busy,restoreHero,map,clear,pauseManual,canBoard:()=>!!available(),state:()=>vehicle.view()};
 }

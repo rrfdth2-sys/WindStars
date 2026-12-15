@@ -41,10 +41,17 @@ try{
   assert.equal(sha(read("studio/examples/m02/"+route)),"38688031419c1266e03eb84ab7a70798e562a23efe082bebdae180f27cfdde1e");
   assert.equal(sha(read("studio/examples/m02/"+works)),"71a327b36555d3aeaa1c454c524d175e66b63a0b9398a961216e738c8d71f1b2");
  }
+ const dual=process.env.WS_M02_DUAL==="1";
+ const jadeRoute="237d6e3c65f05d909bd05c1368dfd6e29682e9cdbc2180e6f21c576946f86f9a",jadeWorks="43150d9fe463c9d71f8a05d5b0ef62fc655a1ddd002aa56d54c7ecd50b81b4d3";
+ if(dual){
+   assert(through&&!mode);
+   assert.equal(sha(read("studio/examples/m02/jade-south.route.json")),jadeRoute);
+   assert.equal(sha(read("studio/examples/m02/jade-south.earthwork.json")),jadeWorks);
+ }
  const receipt={scope:"ISOLATED WEB ONLY",source:{world:expectedField,earlierWeb:expectedWeb,
    route:sha(read("studio/examples/m02/"+route)),surveyedWorks:sha(read("studio/examples/m02/"+works)),
    ...(mode?{template:mode,obstruction:process.env.WS_M02_TEMPLATE_OBSTRUCTION==="1"}:through?{
-    isolatedThrough:true,originalRoute:sha(read("studio/examples/m02/creekwind-south.route.json")),
+    isolatedThrough:true,...(dual?{dual:true,jadeRoute,jadeWorks}:{}),originalRoute:sha(read("studio/examples/m02/creekwind-south.route.json")),
     originalWorks:sha(read("studio/examples/m02/creekwind-south.earthwork.json"))}:{})},
    result:{files:result.length,bytes:result.reduce((s,f)=>s+f.bytes,0),sha256:sha(enc(result))},android:"NOT RUN",signing:"NOT RUN"};
  write(outDir+".receipt.json",JSON.stringify(receipt,null,2)+"\n",{mode:0o600});console.log(receipt);

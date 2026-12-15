@@ -1,0 +1,18 @@
+{
+  "schema":"windstars.forge.rail-earthwork.v1",
+  "scope":"ISOLATED_REGIONAL_CANDIDATE",
+  "surveySource":"82c9695218cf045d18658c4565f3ebf539fb35cc",
+  "map":{
+    "schema":"windstars.rail.region.v1","id":"m02.jade-south","revision":1,"world":"windstars","units":"m","north":"-Z",
+    "runs":[{"id":"m02.jade-south.level","layer":"L0","direction":"both","gaugeM":1.06,"maxGrade":0.16,"minRadiusM":6,"edges":[{"id":"m02.jade-south.level.1","points":[[167,8.12,204.4],[177.5,8.12,204.4],[188,8.12,204.4],[198.5,8.12,204.4]]}]}],
+    "stops":[{"id":"m02.jade-south.west","title":"玉谷南西站","runId":"m02.jade-south.level","sM":3.6},{"id":"m02.jade-south.east","title":"玉谷南东站","runId":"m02.jade-south.level","sM":27.9}],
+    "lines":[{"id":"m02.jade-south.service","title":"玉谷南线","runs":["m02.jade-south.level"]}],
+    "devices":[],"ports":[{"id":"m02.jade-south.level.west","runId":"m02.jade-south.level","end":"start"},{"id":"m02.jade-south.level.east","runId":"m02.jade-south.level","end":"end"}],"links":[],"resources":[]
+  },
+  "construction":{
+    "protectedRegion":"windstars.base.network.jade-valley","noGroundEdits":true,"bothUnlinkedPortsClosed":true,
+    "stops":[{"id":"m02.jade-south.west","sM":3.6,"platform":{"side":-1,"centerOffsetM":2.02,"widthM":1.26,"lengthM":5.9,"datumOffsetM":0.5,"center":[170.6,8.62,202.38],"tangent":[1,0,0]}},{"id":"m02.jade-south.east","sM":27.9,"platform":{"side":-1,"centerOffsetM":2.02,"widthM":1.26,"lengthM":5.9,"datumOffsetM":0.5,"center":[194.9,8.62,202.38],"tangent":[1,0,0]}}],
+    "paths":[{"stopId":"m02.jade-south.west","nose":"west","leadM":1.5,"landingFeatherM":0.5,"waypoints":[[164.65,202.38],[163.15,202.38]],"anchorId":"jade-trail"},{"stopId":"m02.jade-south.east","nose":"east","leadM":1.5,"landingFeatherM":0.5,"waypoints":[[200.85,202.38],[202.35,202.38]],"anchorId":"jade-trail"}],
+    "naturalRoadEnds":[[165.38,8.055,196,"L0"],[198,8.055,196,"L0"]]
+  }
+}

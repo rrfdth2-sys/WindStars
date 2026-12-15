@@ -67,6 +67,7 @@ import { surface } from "./sound/valley";
 import { start, sound, chime } from "./audio";
 const packs = new UpdateManager();
 const m02Candidate=import.meta.env.VITE_WS_M02_WORLD==="1";
+const m02Dual=m02Candidate&&import.meta.env.VITE_WS_M02_DUAL==="1";
 const m02Through=m02Candidate&&import.meta.env.VITE_WS_M02_THROUGH==="1";
 let recovering = false;
 async function fail(err: unknown) {
@@ -90,10 +91,10 @@ async function fail(err: unknown) {
   if (msg) msg.textContent = "加载失败 · " + String(err);
 }
 async function boot() {
-  const book = new SaveBook(m02Through?localRailCandidateStorage(sessionStorage):preview||m02Candidate?sessionStorage:localStorage),
+  const book = new SaveBook(m02Dual?localRailCandidateStorage(sessionStorage,"windstars.m02-dual."):m02Through?localRailCandidateStorage(sessionStorage):preview||m02Candidate?sessionStorage:localStorage),
     prefs = book.data.prefs;
-  const loadingPacks = packs.start(m02Through?"m02-through-candidate":m02Candidate?"m02-candidate":preview);
-  const railEntry=m02Candidate?(m02Through?await import("./cartography/m02-world-through-entry"):import.meta.env.VITE_WS_M02_TEMPLATE
+  const loadingPacks = packs.start(m02Dual?"m02-dual-candidate":m02Through?"m02-through-candidate":m02Candidate?"m02-candidate":preview);
+  const railEntry=m02Candidate?(m02Dual?await import("./cartography/m02-dual-entry"):m02Through?await import("./cartography/m02-world-through-entry"):import.meta.env.VITE_WS_M02_TEMPLATE
     ?await import("./cartography/m02-template-entry"):await import("./cartography/m02-world-entry")):undefined;
   railEntry?.mountM02Landscape();
   if (trialSettings && !book.data.position) {
@@ -199,7 +200,7 @@ async function boot() {
   hapticsToggle.disabled = !android && typeof navigator.vibrate !== "function";
   const game = new Adventure(scene, phys, zone, toast,
     actionHaptics(() => hapticsToggle.checked && !hapticsToggle.disabled));
-  let rail:Awaited<ReturnType<typeof mountWorldRail>>|undefined;
+  let rail:Pick<Awaited<ReturnType<typeof mountWorldRail>>,"board"|"busy"|"tick"|"draw"|"restoreHero"|"updateUI"|"keyEvent"|"pauseManual">|undefined;
   game.localUse = () => {
     if(rail?.busy())return true;
     if(rail?.board())return true;

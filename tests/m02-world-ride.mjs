@@ -15,12 +15,15 @@ const stage=process.env.WS_M02_TEMPLATE??"", negative=process.env.WS_M02_TEMPLAT
 assert(!through||!stage&&!negative);
 const throughRoute=through?JSON.parse(read("studio/examples/m02/village-south-extension.route.json")):null;
 const throughEarth=through?JSON.parse(read("studio/examples/m02/village-south-extension.earthwork.json")):null;
-const candidateSlot=through?"windstars.m02-through.windstars.save.2":"windstars.save.2";
+const dual=process.env.WS_M02_DUAL_TEST??"";
+assert(["","jade","creekwind"].includes(dual)&&(!dual||through));
+const jade=dual==="jade";
+const candidateSlot=dual?"windstars.m02-dual.windstars.save.2":through?"windstars.m02-through.windstars.save.2":"windstars.save.2";
 assert(["","hillside","shore-span"].includes(stage)&&(!negative||stage));
 const template=stage?JSON.parse(read("studio/examples/m02/"+stage+".ride.json")):undefined;
-const earth=template??JSON.parse(read("studio/examples/m02/creekwind-south.earthwork.json"));
-const route=template??JSON.parse(read("studio/examples/m02/creekwind-south.route.json"));
-const baseRegion=stage?"windstars.base.network.creekwind":"windstars.base.site.meadow";
+const earth=jade?JSON.parse(read("studio/examples/m02/jade-south.earthwork.json")):template??JSON.parse(read("studio/examples/m02/creekwind-south.earthwork.json"));
+const route=jade?JSON.parse(read("studio/examples/m02/jade-south.route.json")):template??JSON.parse(read("studio/examples/m02/creekwind-south.route.json"));
+const baseRegion=jade?"windstars.base.network.jade-valley":stage?"windstars.base.network.creekwind":"windstars.base.site.meadow";
 const snapshot=JSON.parse(read(geo));
 mkdirSync(out,{recursive:true,mode:0o700});
 const files=readdirSync(web,{recursive:true}).sort().flatMap(name=>{const p=join(web,name);return statSync(p).isFile()?[{name,sha256:hash(read(p)),bytes:statSync(p).size}]:[]});
@@ -38,6 +41,10 @@ if(template){report.source.route=hash(read("studio/examples/m02/"+stage+".ride.j
   report.source.earthwork=hash(read("studio/examples/m02/terrain-reuse-results.json"));
   report.source.exactBuilderCase=stage;
 }
+if(dual){
+ report.source.jadeRoute=hash(read("studio/examples/m02/jade-south.route.json"));
+ report.source.jadeWorks=hash(read("studio/examples/m02/jade-south.earthwork.json"));
+}
 const flush=()=>{write(join(out,"receipt.json"),JSON.stringify(report,null,2)+"\n",{mode:0o600});};
 const log=(name,q)=>{report.events.push({name,...q});flush();console.log(name,q);};
 flush();
@@ -53,13 +60,13 @@ try{
  const {ground}=await vite.ssrLoadModule("/src/land.ts");
  const {migrate}=await vite.ssrLoadModule("/src/core/save.ts");
  const first=route.construction.stops[0].platform;
- const west=through?first.center.map((v,i)=>i===1?v+.015:v+1.88*first.tangent[i]):
+ const west=jade?earth.dryGroundLinks[0].to.slice(0,3):dual?earth.dryGroundLinks[0].endXYZ:through?first.center.map((v,i)=>i===1?v+.015:v+1.88*first.tangent[i]):
    template?template.accessWitness[0].start:earth.dryGroundLinks[0].endXYZ;
  fixture=migrate({open:[0,1],found:[5,20]});
  fixture.clock.hour=10.35;fixture.clock.flow=false;
  Object.assign(fixture.prefs,{quality:0,adaptive:false,volume:0,blur:false,shake:false});
- fixture.position={region:baseRegion,layer:"L0",xyz:stage?[...west]:[west[0],west[1]-ground(0,115),west[2]-115],yaw:0};
- report.stage=through?"open-world-village-south-through":stage||"open-world-first-line";report.negative=negative;
+ fixture.position={region:baseRegion,layer:"L0",xyz:stage||jade?[...west]:[west[0],west[1]-ground(0,115),west[2]-115],yaw:0};
+ report.stage=dual?"dual-"+dual:through?"open-world-village-south-through":stage||"open-world-first-line";report.negative=negative;
  if(template)report.template={portLinks:template.map.links.length,access:template.accessWitness.map(a=>[a.stopId,a.kind]),protected:template.protectedOld};
 }catch(e){report.error=String(e.stack??e);flush();throw e;}
 finally{delete globalThis.location;delete globalThis.sessionStorage;await vite.close();}
@@ -84,7 +91,7 @@ const saveKey="windstars.save.2",hold=ms=>new Promise(r=>setTimeout(r,ms));
 const state=()=>page.locator("#world").evaluate(c=>{
  const d=c.dataset, ary=k=>d[k]?.split(",").map(Number)??[];
  return {x:ary("m02Cart")[0],s:+d.m02RailS,v:+d.m02Speed,p:ary("m02Player"),cart:ary("m02Cart"),
-  phase:d.m02RidePhase,cruise:d.m02Cruise??null,board:d.m02CanBoard==="true",station:d.m02Station,ground:d.m02Feet==="true",
+  sceneOwners:JSON.parse(d.m02DualTrains??"[]"),active:d.m02DualActive??null,phase:d.m02RidePhase,cruise:d.m02Cruise??null,board:d.m02CanBoard==="true",station:d.m02Station,ground:d.m02Feet==="true",
   collider:d.m02AvatarCollider==="true",target:d.m02Target??null,queries:+d.m02Queries,revision:+d.m02RideRevision,
   actualFixedMotion:ary("m02RailMotion"),seam:ary("m02SeamWitness"),blocker:d.m02Blocker??null,
   protectedWater:d.m02ProtectedWater??null,buildWaterBridge:d.m02WaterBridge??null,label:document.querySelector("#m02-rail-controls output")?.textContent};
@@ -123,7 +130,7 @@ async function waitState(pred,timeout,label,observations=[]){
 const center=r=>[(r.left[0]+r.right[0])/2,(r.left[2]+r.right[2])/2];
 const [vWest,vEast]=route.construction.stops;
 const west={stopId:vWest.id,...earth.approaches.find(a=>a.stopId===vWest.id)},east={stopId:vEast.id,...earth.approaches.find(a=>a.stopId===vEast.id)};
-const firstFoot=template?template.accessWitness[0].start:earth.dryGroundLinks[0].endXYZ;
+const firstFoot=jade?earth.dryGroundLinks[0].to:template?template.accessWitness[0].start:earth.dryGroundLinks[0].endXYZ;
 const fromNose=(id)=>{
  const s=template?.stairways.find(a=>a.stopId===id);
  if(template)return s?s.path.map(pos):[];
@@ -132,7 +139,7 @@ const fromNose=(id)=>{
 };
 const outboundRamp=(stop)=>stop.platformNose?[pos(stop.platformNose),...fromNose(stop.stopId),pos(stop.landAt)]:[];
 const midM=template?template.seamsM.reduce((a,b)=>a+b,0)/template.seamsM.length:0;
-const westGoals=[...outboundRamp(west).reverse(),pos(vWest.platform.center)];
+const westGoals=[...(jade?[pos(west.landAt)]:[]),...outboundRamp(west).reverse(),pos(vWest.platform.center)];
 const eastGoals=outboundRamp(east);
 const isAt=(id)=>q=>q.station===id&&Math.abs(q.v)<1e-5;
 async function boot(){
@@ -140,6 +147,67 @@ async function boot(){
  await page.waitForFunction(()=>document.body?.dataset.ready==="1"||document.querySelector("#loading")?.textContent?.includes("加载失败"),null,{timeout:135000});
  const observed=await page.evaluate(()=>[document.body.dataset.ready,document.querySelector("#loading")?.textContent]);
  assert.equal(observed[0],"1",String(observed[1]));
+}
+async function dualJourney(){
+ const first=await state();assert(first.ground&&first.collider&&!first.board&&first.active==="");
+ assert(dist(pos(first.p),pos(firstFoot))<.20);
+ assert(first.sceneOwners.length===2&&first.sceneOwners.every(([,s,v,selected])=>s===3.6&&v===0&&selected===0));
+ log("two independent idle services from actual old-world entrance",first);
+ for(const goal of westGoals)await walk(goal,.39);
+ const near=await waitState(q=>q.board&&q.active,8500,"only current platform advertises boarding");
+ assert(near.station===vWest.id);
+ const owner=near.active, other=first.sceneOwners.find(q=>q[0]!==owner);
+ assert(other);
+ await by("board").tap();await waitState(q=>q.phase==="ride"&&q.active===owner,12000,"sole supported carriage");
+ if(jade){
+   assert((await by("auto").textContent()).includes("玉谷南东站"));
+   assert((await page.locator('[data-m02-destination="m02.village-south"]:visible').count())===0);
+   await by("auto").tap();
+ }else{
+   await by("auto").tap();
+   await page.getByRole("button",{name:"编辑巡航",exact:true}).waitFor({state:"visible",timeout:12000});
+   await page.getByRole("button",{name:"编辑巡航",exact:true}).tap();
+   assert(await page.getByRole("button",{name:"环线（当前未闭合）"}).isDisabled());
+   await page.getByRole("button",{name:"途经 溪风村西南站"}).tap();
+   await page.getByRole("button",{name:"终点 南田站"}).tap();
+   assert((await page.getByRole("button",{name:/玉谷/}).count())===0);
+   await page.getByRole("button",{name:"确认巡航",exact:true}).tap();
+ }
+ const target=jade?vEast.id:"m02.creekwind-sw", movement=[];
+ const moving=await waitState(q=>q.s>4.7&&q.v>.3&&q.target===target,23000,"actual selected service moves",movement);
+ assert(moving.active===owner&&movement.every(q=>JSON.stringify(q.sceneOwners.find(r=>r[0]===other[0]))===JSON.stringify(other)));
+ log("one physical local ride with inactive service unchanged",moving);
+ await capture("dual-"+dual+"-active");
+ await page.locator("#map").tap();await page.locator("#chartIndex").tap();
+ const scope=page.getByRole("button",{name:"全域",exact:true});if(await scope.isVisible())await scope.tap();
+ const atlas=page.locator("canvas[data-m02-rail]");await atlas.waitFor({state:"visible",timeout:14000});
+ const actual=await atlas.getAttribute("data-m02-rail");
+ const owners=JSON.parse(await atlas.getAttribute("data-m02-selected-atlases"));
+ assert.equal(actual,"5/11/2");
+ assert.deepEqual(owners,[owner]);
+ const paused=await state();await hold(600);
+ const stay=await state();assert.equal(paused.s,stay.s);
+ assert.deepEqual(paused.sceneOwners.find(r=>r[0]===other[0]),other);
+ log("both services drawn on existing Atlas; gold path belongs only to occupied service",{actual,owners,other});
+ await capture("dual-"+dual+"-atlas");
+ await page.locator("#close").tap();
+ await by("auto").tap();
+ const stopped=await waitState(q=>q.v===0&&q.active===owner,18000,"stop and keep rider on physical line");
+ assert.deepEqual(stopped.sceneOwners.find(r=>r[0]===other[0]),other);
+ const saved=await page.evaluate(({candidateSlot,saveKey})=>({
+    official:localStorage.getItem(saveKey),first:sessionStorage.getItem(saveKey),
+    originalThrough:sessionStorage.getItem("windstars.m02-through."+saveKey),
+    originalJade:sessionStorage.getItem("windstars.m02-jade."+saveKey),
+    own:JSON.parse(sessionStorage.getItem(candidateSlot)),hook:typeof window.debug,
+ }),{candidateSlot,saveKey});
+ for(const [k,value] of [["official","unmodified"],["first","frozen-preview"],["originalThrough","prior-through"],["originalJade","prior-jade"]]){
+   assert.equal(saved[k],JSON.stringify({...fixture,visits:["windstars.test."+value]}));
+ }
+ assert.equal(saved.hook,"undefined");assert.equal(saved.own.position.region,baseRegion);assert.equal(saved.own.position.layer,"L0");
+ assert.deepEqual(report.faults,[]);
+ report.result="PASS joint production touch "+dual;
+ report.saveIsolation="PASS original v2 slots unchanged; current same native region and L0";
+ report.walkTouchSamples=walkHistory.length;report.motionSamples=movement.length;flush();
 }
 async function throughJourney(){
   const p=throughRoute.construction.stop, far=p.id, middle=vEast.id;
@@ -276,14 +344,21 @@ async function throughJourney(){
   report.forwardSamples=noStop.length;report.reverseSamples=reverse.length;report.walkTouchSamples=walkHistory.length;flush();
 }
 try{
- await page.addInitScript(({saveKey,candidateSlot,through,fixture})=>{
+ await page.addInitScript(({saveKey,candidateSlot,through,dual,fixture})=>{
    if(location.origin!=="https://appassets.androidplatform.net")return;
    if(!sessionStorage.getItem(candidateSlot))sessionStorage.setItem(candidateSlot,JSON.stringify(fixture));
    if(through&&!sessionStorage.getItem(saveKey))sessionStorage.setItem(saveKey,JSON.stringify({...fixture,visits:["windstars.test.frozen-preview"]}));
+   if(dual){
+     for(const name of ["jade","through"]){
+       const k="windstars.m02-"+name+"."+saveKey;
+       if(!sessionStorage.getItem(k))sessionStorage.setItem(k,JSON.stringify({...fixture,visits:["windstars.test.prior-"+name]}));
+     }
+   }
    if(!localStorage.getItem(saveKey))localStorage.setItem(saveKey,JSON.stringify({...fixture,visits:["windstars.test.unmodified"]}));
- },{saveKey,candidateSlot,through,fixture});
+ },{saveKey,candidateSlot,through,dual,fixture});
  await boot();
- if(through)await throughJourney();
+ if(dual)await dualJourney();
+ else if(through)await throughJourney();
  else {
  const initial=await state();
  log("ordinary old-region save boot",initial);

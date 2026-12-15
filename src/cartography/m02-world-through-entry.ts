@@ -15,7 +15,7 @@ import type {RailVec} from "./rail-line";
 // Old map clipping, road, scenery, apps and river retain the original path.
 export {mountM02Landscape};
 type Host=Omit<Parameters<typeof mountWorldRail>[0],"spec"|"infrastructure"|"through">;
-export async function openM02WorldRail(host:Host){
+export async function openM02WorldRail(host:Host, bind=true){
   const old=firstWorldRailInput(), more=raw.map as unknown as RailRegionSpec;
   const stop=raw.construction.stop;
   if(import.meta.env.VITE_WS_M02_THROUGH!=="1"||
@@ -36,6 +36,6 @@ export async function openM02WorldRail(host:Host){
   const chart=composeRailServiceAtlas(service.index,service.order);
   const runtime=await mountWorldRail({...host,spec:old.spec,infrastructure,through:{service,atlas:chart.atlas,
     selected:(a,b,gate)=>railServicePlan(chart,a,b,gate)}});
-  bindM02Map(runtime);
+  if(bind)bindM02Map(runtime);
   return runtime;
 }
