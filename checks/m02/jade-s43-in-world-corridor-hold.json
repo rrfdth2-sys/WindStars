@@ -1,0 +1,213 @@
+{
+  "schema": "windstars.m02.return.jade-to-s43-corridor.v1",
+  "status": "HOLD",
+  "source": {
+    "fieldSha": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+    "westBridgeSha": "2245bee6f908f51fa99b16ec0e435e4ae42f91894bdec0753332222953e984e1",
+    "candidate": "5f5974e08638741a7b9c1f745c054587e8486c4185f60a56ebbd93663ac800af",
+    "physicalClosedTest": "76e0cf9"
+  },
+  "geometry": {
+    "westPort": [
+      136,
+      8.62,
+      203.62
+    ],
+    "s43SafetyGate": {
+      "sM": 8.18,
+      "p": [
+        287.5916739777244,
+        22.36310557410733,
+        133.4692294286323
+      ]
+    },
+    "s43Buffer": {
+      "sM": 9.45,
+      "p": [
+        288.84359646393506,
+        22.213968688259875,
+        133.31644829994323
+      ],
+      "inbound": [
+        -0.9850210932462841,
+        0.11801646580416282,
+        0.1257201640906901
+      ]
+    },
+    "notes": "Both source ends remain closed. For a future aperture, buffer removal requires an explicit new assembly/access design, not authorized by this measurement. Radius and grade are survey profiles, not Forge/game collision."
+  },
+  "options": [
+    {
+      "id": "in-world-northern-inner-turn",
+      "lengthM": 331.295,
+      "radiusM": 6,
+      "endpointRiseM": 13.594,
+      "signedGradeEndpoint": 0.11884701170895845,
+      "realStructureWitness": "fitted candidate only, not optimized",
+      "soloStructureSpans": [
+        {
+          "type": "tunnelBand",
+          "endIndex": 119,
+          "from": 22.252,
+          "to": 29.279,
+          "begin": [
+            122.856,
+            9.301,
+            217.277
+          ],
+          "end": [
+            116.065,
+            9.596,
+            217.293
+          ]
+        },
+        {
+          "type": "viaductBand",
+          "endIndex": 415,
+          "from": 29.524,
+          "to": 103.026,
+          "begin": [
+            115.851,
+            9.606,
+            217.174
+          ],
+          "end": [
+            130.784,
+            12.687,
+            156.369
+          ]
+        },
+        {
+          "type": "viaductBand",
+          "endIndex": 470,
+          "from": 109.487,
+          "to": 116.669,
+          "begin": [
+            136.771,
+            12.958,
+            153.937
+          ],
+          "end": [
+            143.439,
+            13.259,
+            151.275
+          ]
+        },
+        {
+          "type": "viaductBand",
+          "endIndex": 528,
+          "from": 119.085,
+          "to": 131.007,
+          "begin": [
+            145.835,
+            13.36,
+            151.099
+          ],
+          "end": [
+            157.74,
+            13.86,
+            151.743
+          ]
+        },
+        {
+          "type": "viaductBand",
+          "endIndex": 700,
+          "from": 134.485,
+          "to": 173.6,
+          "begin": [
+            161.212,
+            14.006,
+            151.93
+          ],
+          "end": [
+            200.217,
+            15.645,
+            151.198
+          ]
+        },
+        {
+          "type": "tunnelBand",
+          "endIndex": 1083,
+          "from": 174.345,
+          "to": 268.811,
+          "begin": [
+            200.958,
+            15.677,
+            151.129
+          ],
+          "end": [
+            286.882,
+            19.636,
+            116.3
+          ]
+        },
+        {
+          "type": "viaductBand",
+          "endIndex": 1311,
+          "from": 290.173,
+          "to": 324.797,
+          "begin": [
+            307.988,
+            20.532,
+            114.082
+          ],
+          "end": [
+            295.289,
+            21.651,
+            132.494
+          ]
+        }
+      ],
+      "fittedMaxGrade": 0.11884701170895845,
+      "maxCut": 9.681,
+      "maxFill": 7.045,
+      "wc": [
+        210.098,
+        16.061,
+        150.272,
+        25.742
+      ],
+      "wf": [
+        186.876,
+        15.084,
+        152.449,
+        8.039
+      ],
+      "gradeBasedLowerBound": {
+        "cut": 2.936,
+        "fill": 0.742,
+        "fc": [
+          120,
+          12.657,
+          218,
+          15.592
+        ],
+        "ff": [
+          294.297,
+          21.334,
+          132.62,
+          20.592
+        ]
+      },
+      "wetRuns": [],
+      "roadM": 0,
+      "reserveM": 63.642,
+      "outsideM": 0,
+      "maxStepM": 0.25,
+      "issues": []
+    }
+  ],
+  "decision": {
+    "selected": "Hold, no build or border expansion",
+    "distanceBands": {
+      "tunnelBand": 101.493,
+      "viaductBand": 166.345
+    },
+    "notes": [
+      "Full 331.295m plan stays within the current play boundary at all sampled formation points, no overlapping R6 horizontal fillets. Existing lake and routes not altered; zero sampled wet and legacy path() hits do not certify all district paths or tree/props.",
+      "Structure bands use the demonstrated bounded grade profile and thresholds above-ground greater than 1.2m or terrain penetration above 2.7m; these are indicative route burden, not inevitable structure lengths or verified tunnel cover.",
+      "At least 2.936m terrain bite in this exact plan even at the most favorable rail datum permitted by the endpoint and 16% slope, near [120,218]; this is a pointwise bound, not a verified tunnel portal.",
+      "If limiting to localized works rather than approximately 100m-class bore/long bridging, do not choose this corridor. Prior more direct option is 310.067m with 61.028m outside and at least 8.770m hard depth: expansion alone does not make it ready. No justification for unconditional boundary changes. Gates remain closed and no route approved."
+    ]
+  }
+}
