@@ -11,7 +11,7 @@ const [paths,districtFile,reportPath,dockFile]=process.argv.slice(2);
 assert(paths&&districtFile&&reportPath&&dockFile,"WEB DISTRICTS EVIDENCE_DIR required");
 const web=resolve(paths),out=resolve(reportPath),geo=resolve(districtFile),origin="https://appassets.androidplatform.net";
 const hash=b=>createHash("sha256").update(b).digest("hex");
-const inspection=process.env.WS_RETURN_EXPECT_NORTH_BORE==="1",onlyRoad=inspection&&process.env.WS_RETURN_NORTH_ROAD==="1";
+const relief=process.env.WS_RETURN_EXPECT_RELIEF==="1",inspection=process.env.WS_RETURN_EXPECT_NORTH_BORE==="1",onlyRoad=inspection&&process.env.WS_RETURN_NORTH_ROAD==="1";
 const points=inspection?JSON.parse(read(dockFile)):null;
 const dig=inspection?JSON.parse(read("studio/examples/m02/jade-s43-return-north-cw-main-inspection.candidate.json")):null;
 const dock=inspection?{...dig.geometry.berth,spawn:onlyRoad?[251.633,23.949,132.006]:points.entry,region:"windstars.base.network.creekwind"}:JSON.parse(read(dockFile)),negative=process.env.WS_RETURN_EXPECT_UNCUT==="1",valley=process.env.WS_RETURN_EXPECT_VALLEY==="1",western=valley||process.env.WS_RETURN_EXPECT_WEST==="1";
@@ -69,7 +69,7 @@ page.on("console",msg=>{if(msg.type()==="error"&&!msg.text().includes("Failed to
 const saveKey="windstars.save.2",hold=ms=>new Promise(r=>setTimeout(r,ms));
 const state=()=>page.locator("#world").evaluate(c=>{
  const d=c.dataset, ary=k=>d[k]?.split(",").map(Number)??[];
- return {exitRefused:d.m02SampleExitRefused??null,sample:JSON.parse(d.m02NorthBore??d.m02ReturnSample??"null"),
+ return {exitRefused:d.m02SampleExitRefused??null,sample:JSON.parse(d.m02NorthBore??d.m02ReturnSample??"null"),clearance:JSON.parse(d.m02NorthBoreClearance??"null"),
   read:JSON.parse(d.m02ReturnPhysical??"null"),hit:JSON.parse(d.m02ReturnBlocker??"null"),join:JSON.parse(d.m02ReturnJoin??"null"),joins:JSON.parse(d.m02ReturnJoins??"null"),camera:JSON.parse(d.m02ReturnCamera??"null"),s:+d.m02RailS,v:+d.m02Speed,p:ary("m02Player"),cart:ary("m02Cart"),
   phase:d.m02RidePhase,board:d.m02CanBoard==="true",station:d.m02Station,ground:d.m02Feet==="true",
   collider:d.m02AvatarCollider==="true",queries:+d.m02Queries,revision:+d.m02RideRevision,
@@ -188,6 +188,13 @@ try{
    const off=await waitState(q=>q.phase==="walk"&&q.collider&&q.ground,50000,"native safe berth dismount");
    assert(Math.abs(off.p[1]-dock.center[1])<.14);
    if(process.env.WS_RETURN_SCREENSHOT==="1")try{await capture("native-inspection-berth");}catch(e){report.screenshotError=String(e);}
+   if(relief){
+     assert.equal(home.sample.wallRelief.length,4);
+     const c=home.clearance;assert(c.passageForward>0&&c.passageReverse>0&&c.bayForward>0&&c.bayReverse>0&&c.expectedStops>0);
+     log("full native directional clearance readout and bay ownership",{clearance:c,off});
+     assert(c.unexpected===0&&c.unprovedSteel===0,"unexpected real production clearance readout "+JSON.stringify(c));
+     report.result="PASS relief; native two-way bore and bay have no unexpected blocking shapes";
+   } else {
    const up=points.dockToSurface.slice(1);
    for(const [j,p] of up.entries()){
      const landed=await walk([p[0],p[2],p[1]],.125,23000);
@@ -197,6 +204,7 @@ try{
    assert(Math.hypot(finish.p[0]-dock.spawn[0],finish.p[2]-dock.spawn[2])<.28);
    log("original outdoor approach recaptured on foot",{off,finish});
    report.result="PASS isolated North engineering bore from real surface via service stairs, physical stops both ways, returned on foot";
+   }
  }else if(western){
    assert(seated.sample.joinM>(valley?21.51:6.75)&&seated.sample.joinM<(valley?21.55:6.77)&&seated.s>seated.sample.joinM);
    if(valley)assert(seated.sample.valleyJoinM>14.75&&seated.sample.valleyJoinM<14.79);

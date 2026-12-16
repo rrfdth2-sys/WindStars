@@ -47,7 +47,8 @@ type Props={scene:T.Scene;phys:Physics;game:Adventure;hero:Character;spec:RailRe
   through?:{service:M02ThroughService;atlas:RailAtlas;selected:(fromM:number,toM:number,gate:M02MapGate)=>NonNullable<RailAtlasLive["selected"]>};
   infrastructure:WorldRailInfrastructure;save:()=>void;uiAvailable:()=>boolean;toast:(text:string)=>void;
   closedSample?:{endM:number;buffer:R.Collider;track:ReadonlySet<R.Collider>;
-    west?:{endM:number;buffer:R.Collider};expectedHeads:number;seams:readonly {id:string;atM:number;proof:()=>{proved:boolean;checks:number;errorM:number;reason:string}}[]};
+    west?:{endM:number;buffer:R.Collider};expectedHeads:number;
+    observe?:(a:number,b:number,kind:string,c?:R.Collider)=>void;audit?:()=>unknown;seams:readonly {id:string;atM:number;proof:()=>{proved:boolean;checks:number;errorM:number;reason:string}}[]};
   installJadeBank?:(old:RailLine["routes"]["main"],parts:readonly RailPart[])=>MountedJadeBank;
   turnout?:InstalledS43;liftRide?:LiftRide; combined?:boolean;claimBlocked?:()=>boolean;vehicleId?:string;
   canvas:HTMLCanvasElement;clearFootInput:()=>void;seatedPhysics:(p:T.Vector3,t:number)=>void;releasePhysics:(p:T.Vector3)=>void};
@@ -303,8 +304,10 @@ export async function mountWorldRail(o:Props){
         const hit=world.castRayAndGetNormal(new R.Ray(origin,down),.29,true,
           undefined,undefined,undefined,undefined,c=>[...sample.track].some(x=>x.handle===c.handle));
         sampleRailChecks++;
-        if(!hit||hit.normal.y<.92||Math.abs(hit.timeOfImpact-.174)>.024)
+        if(!hit||hit.normal.y<.92||Math.abs(hit.timeOfImpact-.174)>.024){
+          sample.observe?.(a,b,"steel",hit?.collider);
           return {freeM:0,blockerId:"m02.sample.unsupported-running-head"};
+        }
         sampleRailMaxError=Math.max(sampleRailMaxError,Math.abs(hit.timeOfImpact-.174));
       }
     }
@@ -331,11 +334,12 @@ export async function mountWorldRail(o:Props){
       const hit=world.castShape(start,prev.q,to.clone().sub(start),bodyShape,.022,1,true,
        undefined,undefined,undefined,undefined,solid);
       shapeQueries++;
-      if(hit){encounter(hit.collider);recordBankContact(hit.collider,a,b,bankSweep);return {freeM:length*(j-1+T.MathUtils.clamp(hit.time_of_impact,0,1))/count,blockerId:(hit.collider.handle===bank?.stop.handle?"m02.jade-bank.physical-buffer":null)??sampleBlocker(hit.collider)??(hit.collider.handle===turnout?.endBuffer?"s43.physical-end-buffer":"m02.visible.obstruction")};}
+      if(hit){sample?.observe?.(a,b,"shape-cast",hit.collider);encounter(hit.collider);recordBankContact(hit.collider,a,b,bankSweep);return {freeM:length*(j-1+T.MathUtils.clamp(hit.time_of_impact,0,1))/count,blockerId:(hit.collider.handle===bank?.stop.handle?"m02.jade-bank.physical-buffer":null)??sampleBlocker(hit.collider)??(hit.collider.handle===turnout?.endBuffer?"s43.physical-end-buffer":"m02.visible.obstruction")};}
       const overlap=world.intersectionWithShape(to,f.q,bodyShape,undefined,undefined,undefined,undefined,solid);
-      if(overlap){encounter(overlap);recordBankContact(overlap,a,b,bankSweep);return {freeM:length*(j-1)/count,blockerId:(overlap.handle===bank?.stop.handle?"m02.jade-bank.physical-buffer":null)??sampleBlocker(overlap)??(overlap.handle===turnout?.endBuffer?"s43.physical-end-buffer":"m02.visible.obstruction")};}
+      if(overlap){sample?.observe?.(a,b,"intersection",overlap);encounter(overlap);recordBankContact(overlap,a,b,bankSweep);return {freeM:length*(j-1)/count,blockerId:(overlap.handle===bank?.stop.handle?"m02.jade-bank.physical-buffer":null)??sampleBlocker(overlap)??(overlap.handle===turnout?.endBuffer?"s43.physical-end-buffer":"m02.visible.obstruction")};}
       prev=f;
     }
+    sample?.observe?.(a,b,"clear");
     return {freeM:length,blockerId:null};
   }
   if(turnout)turnout.bind(query);
@@ -688,6 +692,7 @@ export async function mountWorldRail(o:Props){
     const currentFrame=vehicle.at(1),d=canvas.dataset;
     d.m02RidePhase=phase;d.m02Cart=currentFrame.position.map(x=>x.toFixed(5)).join(",");
     d.m02RailS=v.s.toFixed(5);d.m02Speed=v.v.toFixed(5);
+    if(sample?.audit)d.m02NorthBoreClearance=JSON.stringify(sample.audit());
     if(sample)d.m02ReturnPhysical=JSON.stringify({railChecks:sampleRailChecks,maxHeadError:sampleRailMaxError});
     d.m02RailMotion=[motionSteps,maxObservedStepM.toFixed(8)].join(",");d.m02Station=stationAt()?.id??"";
     d.m02Player=game.p.toArray().map(x=>x.toFixed(5)).join(",");

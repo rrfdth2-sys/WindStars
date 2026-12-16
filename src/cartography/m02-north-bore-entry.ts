@@ -2,6 +2,7 @@ import * as T from "three";
 import R from "@dimforge/rapier3d-compat";
 import base from "../../studio/examples/m02/jade-s43-return-north-cw-main-underpass.candidate.json";
 import shaft from "../../studio/examples/m02/jade-s43-return-north-cw-main-inspection.candidate.json";
+import relief from "../../studio/examples/m02/jade-s43-return-north-cw-main-wall-relief.candidate.json";
 import {height,mountLocalTerrainOpenings} from "../land";
 import {compileFixedRailLane,type RailEdge,type RailVec} from "./rail-line";
 import {railFrame} from "./rail-volume";
@@ -13,7 +14,13 @@ type Host=Omit<Parameters<typeof mountWorldRail>[0],"spec"|"infrastructure">;
 const g=base.geometry,i=shaft.geometry,bay=i.berth;
 const northSample=import.meta.env.VITE_WS_M02_NORTH_BORE==="1";
 const cleanIds=new Set(i.removePartIds);
-const raw=[...g.parts.filter(p=>!cleanIds.has(p.id)),...i.parts];
+const walls=import.meta.env.VITE_WS_M02_NORTH_WALL_RELIEF==="1";
+const replace=new Map(relief.geometry.replacements.map(p=>[p.id,p]));
+const wallIds=[4,5,6,7].map(j=>"m02.north.cw-main.underpass.right."+j);
+if(walls&&(replace.size!==4||wallIds.some(id=>!replace.has(id)||!g.parts.some(p=>p.id===id&&p.role===replace.get(id)!.role))||
+ relief.geometry.terrainDiff.length||relief.geometry.removeRailParts.length||relief.geometry.connectedWater!==false||relief.geometry.authority!==false))
+ throw Error("North relief must only replace the four existing native right-wall panels");
+const raw=[...g.parts.filter(p=>!cleanIds.has(p.id)).map(p=>walls?replace.get(p.id)??p:p),...i.parts];
 const openings=i.terrainDiff.map(r=>[...r.cell,r.triangleIndex] as [number,number,0|1]);
 const exactOpenings=new Set(openings.map(p=>p.join(",")));
 const stopIds=g.parts.filter(p=>p.role==="visible-and-collidable-sealed-bore-stop").map(p=>p.id);
@@ -85,8 +92,26 @@ export async function openM02WorldRail(host:Host){
  host.phys.stream(beforePosition);world.updateSceneQueries();
  host.canvas.dataset.m02NorthBore=JSON.stringify({geometryM:lane.lengthM,meshCount:owned.size,
   closedNative:physicalStops,roadRays:roadAfter.length,oldRoadMaxDifferenceM:Math.max(...roadAfter.map((v,j)=>Math.abs(v!-roadBefore[j]!))),
-  openings:openings.length,links:0,publicStation:false,engineeringBerth:bay.id});
+  openings:openings.length,links:0,publicStation:false,engineeringBerth:bay.id,wallRelief:walls?wallIds:[]});
+ const names=new Map([...owned].map(([id,c])=>[c.handle,id]));
+ const clearance={forward:0,reverse:0,bayForward:0,bayReverse:0,passageForward:0,passageReverse:0,
+   expectedStops:0,unexpected:0,unprovedSteel:0,events:new Map<string,{count:number;a:number;b:number;kind:string}>()};
+ const observe=(a:number,b:number,kind:string,c?:R.Collider)=>{
+   const dir=b>=a;
+   if(kind==="clear"){
+     clearance[dir?"forward":"reverse"]++;
+     if(Math.max(a,b)>=5.30&&Math.min(a,b)<=5.99)clearance[dir?"passageForward":"passageReverse"]++;
+     if(Math.max(a,b)>=bay.sM-1.70&&Math.min(a,b)<=bay.sM+1.70)clearance[dir?"bayForward":"bayReverse"]++;
+     return;
+   }
+   if(c&&(c.handle===south.handle||c.handle===north.handle)){clearance.expectedStops++;return;}
+   if(kind==="steel")clearance.unprovedSteel++;
+   clearance.unexpected++;
+   const name=(c?names.get(c.handle):null)??(c?"native-shape-"+c.shapeType():kind);
+   const entry=clearance.events.get(name);if(entry)entry.count++;else clearance.events.set(name,{count:1,a,b,kind});
+ };
+ const audit=()=>({...clearance,events:[...clearance.events.entries()]});
  return mountWorldRail({...host,spec,infrastructure:{platforms:[platform],floors:new Map([[bay.id,new Set([bottom])]])},
    closedSample:{endM:lane.lengthM-1.72,buffer:north,track,expectedHeads:64,
-     west:{endM:1.72,buffer:south},seams:[]}});
+     west:{endM:1.72,buffer:south},seams:[],...(walls?{observe,audit}:{})}});
 }

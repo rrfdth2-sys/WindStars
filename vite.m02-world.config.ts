@@ -87,6 +87,10 @@ if(!["","hillside","shore-span"].includes(layout) || !["","1"].includes(obstruct
   throw Error("Invalid M02 isolated template build selector");
 const returning=process.env.WS_M02_RETURN_SAMPLE??"";
 const northBore=process.env.WS_M02_NORTH_BORE??"";
+const wallRelief=process.env.WS_M02_NORTH_WALL_RELIEF??"";
+if(!["","1"].includes(wallRelief)||wallRelief&&(northBore!=="1"||
+ createHash("sha256").update(readFileSync("studio/examples/m02/jade-s43-return-north-cw-main-wall-relief.candidate.json")).digest("hex")!=="0e8bac45b75eca3d2decdfae2b43e5f86ceaf7e69ab4888fa8b8a81f5b2147ae"))
+  throw Error("North wall relief requires its exact four-panel candidate in isolated North mode");
 if(!["","1"].includes(northBore)||northBore&&(layout||through||dual||joint||returning||
    createHash("sha256").update(readFileSync("studio/examples/m02/jade-s43-return-north-cw-main-underpass.candidate.json")).digest("hex")!=="67bce9df85788f83d8b9683dc9ccfe59c17e25ef262c529c6c387c96fcd55795"||
    createHash("sha256").update(readFileSync("studio/examples/m02/jade-s43-return-north-cw-main-inspection.candidate.json")).digest("hex")!=="b047b513f3d077bcfe599e070b984d323dd9af43545631cd6f8f467b4e2e4fe7"))
@@ -133,6 +137,7 @@ export default defineConfig({
   define:{...main.define,__WS_PRIVATE_CREEK__:"true",__WS_PRIVATE_FACADES__:"true",'import.meta.env.VITE_WS_M02_WORLD':'"1"',
     'import.meta.env.VITE_WS_M02_RETURN_SAMPLE':JSON.stringify(returning),
     'import.meta.env.VITE_WS_M02_NORTH_BORE':JSON.stringify(northBore),
+    'import.meta.env.VITE_WS_M02_NORTH_WALL_RELIEF':JSON.stringify(wallRelief),
     'import.meta.env.VITE_WS_M02_RETURN_RAW':JSON.stringify(rawReturning),
     'import.meta.env.VITE_WS_M02_RETURN_WEST':JSON.stringify(westReturning),
     'import.meta.env.VITE_WS_M02_RETURN_VALLEY':JSON.stringify(valleyReturning),
