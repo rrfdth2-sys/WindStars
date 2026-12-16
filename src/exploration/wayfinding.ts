@@ -19,7 +19,10 @@ import type { Layer } from "../core/protocol";
 import type { Physics } from "../physics";
 import type { WorldCore } from "../world/world";
 import "./wayfinding.css";
-const key = "windstars.wayfinding.1";
+// This preference has a separate lifetime from SaveBook. In a disposable
+// v2 copy, changing a route or sign must not update the original guide.
+const key = import.meta.env.VITE_WS_U01_V2_COPY === "1"
+  ? "windstars.u01-copy-v2.wayfinding.1" : "windstars.wayfinding.1";
 const v = (x: number, y: number, z: number) => new T.Vector3(x, y, z);
 
 // Fixed limestone/bronze markers belong to the mine, not the camera.
