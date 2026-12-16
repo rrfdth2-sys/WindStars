@@ -43,8 +43,14 @@ export function loadedThroughRail(o:{
    const collider=q.body.translation(),sameBody=Math.hypot(collider.x-c[0],collider.z-c[2])<.025;
    const deckFit=half-1.2>=.44&&error<.019&&sameBody;
    const physical=o.installed();
+   // A nose can reach the deck before its center enters the custody pocket.
+   // Notify the lift of the one known participant so the load-envelope scan
+   // does not report that very wagon as an external obstruction. The cart is
+   // not captured early: the separate fullyOnDeck check still requires the
+   // complete centered footprint, stable rider and exact actual brake.
+   const participant=Math.abs(q.s-seam)<=half+1.20&&Math.abs(q.position.y-c[1])<.10;
    const observation={tick:++tick,power:true,authority:physical.every(Boolean),
-     physicalPortReady:physical,cart:on?{id,fullyOnDeck:deckFit,riderOnCart:q.seated&&rider,
+     physicalPortReady:physical,cart:participant?{id,fullyOnDeck:on&&deckFit,riderOnCart:q.seated&&rider,
        brakeHeld:q.arm==="brake"&&q.v===0,vx:q.v,colliders:[q.body]}:null};
    const next=o.lift.step(dt,observation);
    o.world.updateSceneQueries();

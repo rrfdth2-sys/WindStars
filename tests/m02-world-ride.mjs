@@ -172,6 +172,9 @@ async function loadedLiftJourney(){
    assert.equal(v.lift.owner,v.lift.id);assert.deepEqual(v.lift.gate,[false,false]);
    assert.deepEqual(v.lift.pins,[false,false]);
    await by("forward").tap(); // no queued input survives moving custody
+   await by("exit").tap(); // a mid-air exit must not reactivate the player capsule
+   const refused=await state();
+   assert.equal(refused.phase,"ride");assert.equal(refused.s,v.s);assert.equal(refused.collider,false);
    assert.equal(await by("lift").isVisible(),false);
    const end=await waitState(q=>q.lift?.side===goal&&q.lift?.phase==="dock"&&q.lift?.permit,540000,"arrive with correct port mechanically locked",orders);
    assert.equal(end.lift.id,v.lift.id);assert.equal(end.lift.owner,v.lift.id);
