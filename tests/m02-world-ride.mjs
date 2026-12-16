@@ -18,7 +18,9 @@ const throughEarth=through?JSON.parse(read("studio/examples/m02/village-south-ex
 const dual=process.env.WS_M02_DUAL_TEST??"";
 assert(["","jade","creekwind"].includes(dual)&&(!dual||through));
 const jade=dual==="jade";
-const candidateSlot=dual?"windstars.m02-dual.windstars.save.2":through?"windstars.m02-through.windstars.save.2":"windstars.save.2";
+const joint=process.env.WS_U01_JOINT==="1";
+assert(!joint||dual,"U01 regression must exercise the dual scoped build");
+const candidateSlot=joint?"windstars.u01.windstars.save.2":dual?"windstars.m02-dual.windstars.save.2":through?"windstars.m02-through.windstars.save.2":"windstars.save.2";
 assert(["","hillside","shore-span"].includes(stage)&&(!negative||stage));
 const template=stage?JSON.parse(read("studio/examples/m02/"+stage+".ride.json")):undefined;
 const earth=jade?JSON.parse(read("studio/examples/m02/jade-south.earthwork.json")):template??JSON.parse(read("studio/examples/m02/creekwind-south.earthwork.json"));
@@ -204,9 +206,11 @@ async function dualJourney(){
  const saved=await page.evaluate(({candidateSlot,saveKey})=>({
     official:localStorage.getItem(saveKey),first:sessionStorage.getItem(saveKey),
     originalThrough:sessionStorage.getItem("windstars.m02-through."+saveKey),
+    originalDual:sessionStorage.getItem("windstars.m02-dual."+saveKey),
     originalJade:sessionStorage.getItem("windstars.m02-jade."+saveKey),
     own:JSON.parse(sessionStorage.getItem(candidateSlot)),hook:typeof window.debug,
  }),{candidateSlot,saveKey});
+ if(joint)assert.equal(saved.originalDual,JSON.stringify({...fixture,visits:["windstars.test.prior-dual"]}));
  for(const [k,value] of [["official","unmodified"],["first","frozen-preview"],["originalThrough","prior-through"],["originalJade","prior-jade"]]){
    assert.equal(saved[k],JSON.stringify({...fixture,visits:["windstars.test."+value]}));
  }
@@ -351,18 +355,18 @@ async function throughJourney(){
   report.forwardSamples=noStop.length;report.reverseSamples=reverse.length;report.walkTouchSamples=walkHistory.length;flush();
 }
 try{
- await page.addInitScript(({saveKey,candidateSlot,through,dual,fixture})=>{
+ await page.addInitScript(({saveKey,candidateSlot,through,dual,fixture,joint})=>{
    if(location.origin!=="https://appassets.androidplatform.net")return;
    if(!sessionStorage.getItem(candidateSlot))sessionStorage.setItem(candidateSlot,JSON.stringify(fixture));
    if(through&&!sessionStorage.getItem(saveKey))sessionStorage.setItem(saveKey,JSON.stringify({...fixture,visits:["windstars.test.frozen-preview"]}));
    if(dual){
-     for(const name of ["jade","through"]){
+     for(const name of (joint?["jade","through","dual"]:["jade","through"])){
        const k="windstars.m02-"+name+"."+saveKey;
        if(!sessionStorage.getItem(k))sessionStorage.setItem(k,JSON.stringify({...fixture,visits:["windstars.test.prior-"+name]}));
      }
    }
    if(!localStorage.getItem(saveKey))localStorage.setItem(saveKey,JSON.stringify({...fixture,visits:["windstars.test.unmodified"]}));
- },{saveKey,candidateSlot,through,dual,fixture});
+ },{saveKey,candidateSlot,through,dual,fixture,joint});
  await boot();
  if(dual)await dualJourney();
  else if(through)await throughJourney();
