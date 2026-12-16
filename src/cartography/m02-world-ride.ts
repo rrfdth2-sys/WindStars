@@ -31,7 +31,7 @@ export type M02MapGate={
 type Props={scene:T.Scene;phys:Physics;game:Adventure;hero:Character;spec:RailRegionSpec;
   through?:{service:M02ThroughService;atlas:RailAtlas;selected:(fromM:number,toM:number,gate:M02MapGate)=>NonNullable<RailAtlasLive["selected"]>};
   infrastructure:WorldRailInfrastructure;save:()=>void;uiAvailable:()=>boolean;toast:(text:string)=>void;
-  combined?:boolean;claimBlocked?:()=>boolean;vehicleId?:string;
+  combined?:boolean;claimBlocked?:()=>boolean;vehicleId?:string; collisionOwner?:(c:R.Collider)=>string;
   canvas:HTMLCanvasElement;clearFootInput:()=>void;seatedPhysics:(p:T.Vector3,t:number)=>void;releasePhysics:(p:T.Vector3)=>void};
 type PartCal=ReturnType<typeof railFrame>;
 
@@ -173,6 +173,18 @@ export async function mountWorldRail(o:Props){
     // tests physics or authorizes a new region during a map redraw.
     permitsBoundary:(link,direction)=>(direction===1||direction===-1)&&physicalSeams.get(link)===true
   });
+  function traceBridgeObstruction(c:R.Collider,a:number,b:number,s:number,f:PartCal,hit?:R.ColliderShapeCastHit){
+    if(import.meta.env.VITE_WS_M02_JADE_RETURN_AUDIT!=="1"||!o.collisionOwner)return;
+    let owner=o.collisionOwner(c);
+    for(const [key,pieces] of phys.chunks)if(pieces.some(p=>p.handle===c.handle)){
+      owner=pieces[0].handle===c.handle?"physics-terrain:"+key:"physics-stream-blocker:"+key;break;
+    }
+    const type=c.shapeType();
+    const dims=type===R.ShapeType.Cuboid?c.halfExtents():type===R.ShapeType.Cylinder?{radius:c.radius(),halfHeight:c.halfHeight()}:undefined;
+    const data={owner,handle:c.handle,type,dims,at:c.translation(),angle:c.rotation(),a,b,s,position:f.p.toArray(),
+      v:vehicle.view().v,step:motionSteps,toi:hit?.time_of_impact,witness1:hit?.witness1,witness2:hit?.witness2};
+    canvas.dataset.m02BridgeObstruction=JSON.stringify(data);
+  }
   function query(a:number,b:number){
     const length=Math.abs(b-a),count=Math.max(1,Math.ceil(length/.26));
     // Stream the actual area using the same neighboring chunk policy even
@@ -200,9 +212,9 @@ export async function mountWorldRail(o:Props){
       const hit=world.castShape(start,prev.q,to.clone().sub(start),shape,.022,1,true,
        undefined,undefined,undefined,undefined,solid);
       shapeQueries++;
-      if(hit)return {freeM:length*(j-1+T.MathUtils.clamp(hit.time_of_impact,0,1))/count,blockerId:"m02.visible.obstruction"};
+      if(hit){traceBridgeObstruction(hit.collider,a,b,a+(b-a)*j/count,f,hit);return {freeM:length*(j-1+T.MathUtils.clamp(hit.time_of_impact,0,1))/count,blockerId:"m02.visible.obstruction"};}
       const overlap=world.intersectionWithShape(to,f.q,shape,undefined,undefined,undefined,undefined,solid);
-      if(overlap)return {freeM:length*(j-1)/count,blockerId:"m02.visible.obstruction"};
+      if(overlap){traceBridgeObstruction(overlap,a,b,a+(b-a)*j/count,f);return {freeM:length*(j-1)/count,blockerId:"m02.visible.obstruction"};}
       prev=f;
     }
     return {freeM:length,blockerId:null};
