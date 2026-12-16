@@ -1,0 +1,76 @@
+import * as T from "three";
+import R from "@dimforge/rapier3d-compat";
+import {mountRailLift} from "./rail-lift-view";
+import {mountM02LoadedLiftMechanics} from "./m02-loaded-lift-mechanics";
+import {checkLoadedLiftPortPair,createLoadedRailLift,type LoadedLiftConfig,type LoadedLiftLanding,type LoadedLiftObservation,type LiftPort,type RailLiftSpec,type RailLiftView} from "./rail-lift";
+import type {RailVec} from "./rail-line";
+
+type Vehicle=NonNullable<LoadedLiftObservation["cart"]>;
+type HostInput=Readonly<{
+  tick:number;power:boolean;
+  // A fresh keyed positive result from the current route, registration and
+  // containment owner. These are never inferred from the requested command.
+  authority:boolean;
+  cart:(Omit<Vehicle,"chockLocked"|"chockClear">&Readonly<{colliders:readonly R.Collider[]}>)|null;
+}>;
+type Geometry=Readonly<{center:RailVec;forward:RailVec;low:LiftPort;high:LiftPort}>;
+const Y=new T.Vector3(0,1,0);
+const YAW=(f:RailVec)=>-Math.atan2(f[2],f[0]);
+
+/** Installation adapter: same game scene/world and previous QA8 geometry.
+ * Caller owns the sole game fixed step, cart and actor; this only updates
+ * platform fixtures. It never creates a traffic edge or attaches a player. */
+export function mountM02LoadedLiftDevice(scene:T.Group, world:R.World, c:LoadedLiftConfig, g:Geometry){
+ const [p0,p1]=checkLoadedLiftPortPair(c,g.center,g.forward,g.low,g.high);
+ const ctl=createLoadedRailLift(c), owned=new Set<number>();
+ const q=new T.Quaternion().setFromAxisAngle(Y,YAW(g.forward));
+ const spec:RailLiftSpec={id:c.id,center:[...g.center],forward:[...g.forward],
+   riseM:c.measuredRiseM,deckLengthM:c.deckLengthM,widthM:c.deckWidthM,gaugeM:1.06,
+   cartHalfM:1.2,travelS:c.measuredRiseM/c.maxSpeedMps,
+   lowPort:{position:p0,tangent:[...g.forward],gaugeM:1.06},highPort:{position:p1,tangent:[...g.forward],gaugeM:1.06}};
+ const floor:{c:R.Collider|null}={c:null};
+ const platform=mountRailLift(scene,spec,(p,size,yaw,kind)=>{
+   const col=world.createCollider(R.ColliderDesc.cuboid(size[0]/2,size[1]/2,size[2]/2)
+      .setTranslation(p.x,p.y,p.z).setRotation(new T.Quaternion().setFromAxisAngle(Y,yaw)));
+   owned.add(col.handle);
+   if(kind==="deck"&&Math.abs(size[0]-(c.deckLengthM-.024))<.001&&Math.abs(size[1]-.163)<.001)floor.c=col;
+   return col;
+ });
+ const datum=():RailVec=>{
+   if(!floor.c)throw Error("M02 elevator has no mounted floor collider");
+   const p=floor.c.translation();return [p.x,p.y+.085,p.z];
+ };
+ const mechanics=mountM02LoadedLiftMechanics(scene,world,{center:g.center,forward:g.forward,riseM:c.measuredRiseM,
+   deckLengthM:c.deckLengthM,deckWidthM:c.deckWidthM,gaugeM:1.06},datum);
+ // Owned fixture handles are exclusions from the loaded external-volume
+ // sweep, not collision disable switches; the draw and Rapier still share them.
+ const hull=new R.Cuboid(1.20,1.195,.62);
+ function step(dt:number,input:HostInput){
+   const m=mechanics.read(),v=ctl.view(),p=datum(),car=input.cart;
+   const external=(col:R.Collider)=>!owned.has(col.handle)&&!mechanics.owns(col)&&
+      !car?.colliders.some(c=>c.handle===col.handle)&&col.isEnabled()&&!col.isSensor();
+   const start=new T.Vector3(...p).addScaledVector(Y,1.205);
+   const going=v.goal==="high"?1:-1,remain=going>0?c.measuredRiseM-v.y:v.y;
+   const ahead=v.phase==="transfer"||v.phase==="emergencyBrake"?Math.min(remain,Math.abs(v.v)*.10+v.v*v.v/(2*c.emergencyDecelMps2)+.04):0;
+   const blocked=!!world.intersectionWithShape(start,q,hull,undefined,undefined,undefined,undefined,external)||
+      ahead>0&&!!world.castShape(start,q,new T.Vector3(0,going*ahead,0),hull,0,1,true,
+        undefined,undefined,undefined,undefined,external);
+   const supported=!!floor.c&&[-.78,.78].every(x=>[-.53,.53].every(z=>{
+     const origin=new T.Vector3(x,.06,z).applyQuaternion(q).add(new T.Vector3(...p));
+     return !!world.castRay(new R.Ray(origin,new T.Vector3(0,-1,0)),.24,true,
+       undefined,undefined,undefined,undefined,c=>c.handle===floor.c!.handle);
+   }));
+   ctl.step(dt,{tick:input.tick,power:input.power,authority:input.authority,clear:!blocked&&supported,
+     gateClosed:m.gateClosed,gateOpen:m.gateOpen,berthLock:m.berthLock,boltsClear:m.allBoltsClear,aligned:m.aligned,
+     cart:car?{id:car.id,fullyOnDeck:car.fullyOnDeck,riderOnCart:car.riderOnCart,brakeHeld:car.brakeHeld,
+       chockLocked:m.chockLocked,chockClear:m.chockClear,vx:car.vx}:null});
+   const state=ctl.view();
+   mechanics.step(dt,state);
+   const positive=mechanics.read();
+   platform.draw({heightM:state.y,gate:{rear:positive.gateOpen[0]?0:1,front:positive.gateOpen[1]?0:1},
+     boardOpen:state.traction?.landing==="low",releaseOpen:state.traction?.landing==="high"} as RailLiftView);
+   return state;
+ }
+ return {step,request:(to:LoadedLiftLanding,cartId:string,tick:number)=>ctl.request(to,cartId,tick),
+   permitted:ctl.permitted,view:ctl.view,datum,assembly:platform.assembly,fixtures:mechanics.read};
+}

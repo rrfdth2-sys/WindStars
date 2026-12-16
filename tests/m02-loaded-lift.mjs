@@ -48,8 +48,8 @@ function harness(){
   const nearBlocked=!!w.intersectionWithShape({x:0,y:hy+1.3,z:0},{x:0,y:0,z:0,w:1},new R.Cuboid(1.2,1.15,.62),undefined,undefined,undefined,undefined,
     c=>c.handle===shaftWall.handle);
   lift.step(dt,{tick:skipSample?++tick+1:++tick,power,authority:permit,clear:!blocked&&!nearBlocked,
-   gateClosed:closed,gateOpen:open,berthLock,aligned,cart:{id:'cart-and-rider',fullyOnDeck:!!contact&&Math.abs(x)<.05,riderOnCart:true,
-    brakeHeld:true,chockLocked:!unlocked&&a.chockCommand,vx:0}});
+   gateClosed:closed,gateOpen:open,berthLock,boltsClear:!berthLock.some(Boolean),aligned,cart:{id:'cart-and-rider',fullyOnDeck:!!contact&&Math.abs(x)<.05,riderOnCart:true,
+    brakeHeld:true,chockLocked:!unlocked&&a.chockCommand,chockClear:!a.chockCommand,vx:0}});
   const after=lift.view();
   gates.forEach(({b,x},i)=>b.setNextKinematicTranslation({x,y:after.y+.65+1.5*(1-z[i]),z:0}));
   bed.setNextKinematicTranslation({x:0,y:after.y,z:0});

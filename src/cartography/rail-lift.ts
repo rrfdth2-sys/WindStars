@@ -130,8 +130,8 @@ export type LoadedLiftLanding = "low" | "high";
 export type LoadedLiftObservation = Readonly<{
  tick:number; power:boolean; authority:boolean; clear:boolean;
  gateClosed:readonly [boolean,boolean]; gateOpen:readonly [boolean,boolean];
- berthLock:readonly [boolean,boolean]; aligned:readonly [boolean,boolean];
- cart:null|Readonly<{id:string; fullyOnDeck:boolean; riderOnCart:boolean; brakeHeld:boolean; chockLocked:boolean; vx:number}>;
+ berthLock:readonly [boolean,boolean]; boltsClear:boolean; aligned:readonly [boolean,boolean];
+ cart:null|Readonly<{id:string; fullyOnDeck:boolean; riderOnCart:boolean; brakeHeld:boolean; chockLocked:boolean; chockClear:boolean; vx:number}>;
 }>;
 export type LoadedLiftConfig = Readonly<{
  id:string; measuredRiseM:number; deckLengthM:number; deckWidthM:number;
@@ -163,7 +163,7 @@ export function createLoadedRailLift(c:LoadedLiftConfig,start:LoadedLiftLanding=
  function permitted(s:LoadedLiftLanding,tick:number){
    return phase==="dock"&&!pending&&old&&lastTick===tick&&s===side&&current(old)&&aligned(old,s)&&
      old.berthLock[idx(s)]===true&&old.gateOpen[idx(s)]===true&&old.gateClosed[1-idx(s)]===true&&
-     old.gateOpen[1-idx(s)]===false&&(!owner||old.cart?.id===owner&&old.cart.chockLocked===false)&&v===0
+     old.gateOpen[1-idx(s)]===false&&(!owner||old.cart?.id===owner&&old.cart.chockLocked===false&&old.cart.chockClear===true)&&v===0
      ? {landing:s,tick,liftId:c.id}:null;
  }
  function request(to:LoadedLiftLanding,cartId:string,tick:number){
@@ -185,21 +185,21 @@ export function createLoadedRailLift(c:LoadedLiftConfig,start:LoadedLiftLanding=
    if(o.cart?.id!==owner||!stable(o)){shutdown();return;}
    if(phase==="securing"){
      if(!current(o)){shutdown();return;}
-     if(bothClosed(o)&&o.cart.chockLocked===true&&o.berthLock[idx(side)]===false&&aligned(o,side))phase="transfer";
+     if(bothClosed(o)&&o.cart.chockLocked===true&&o.boltsClear===true&&o.berthLock[idx(side)]===false&&aligned(o,side))phase="transfer";
      return;
    }
    if(phase==="landing"){
      if(!current(o)||!aligned(o,goal)){shutdown();return;}
      if(o.berthLock[idx(goal)]!==true){
        if(!bothClosed(o)||o.cart.chockLocked!==true)shutdown();
-     }else if(o.gateOpen[idx(goal)]===true&&o.gateClosed[1-idx(goal)]===true&&o.cart.chockLocked===false){
+     }else if(o.gateOpen[idx(goal)]===true&&o.gateClosed[1-idx(goal)]===true&&o.cart.chockLocked===false&&o.cart.chockClear===true){
        side=goal;phase="dock";pending=false;
      }
      return;
    }
    // Loss of physical containment is a hard safety arrest. Loss of drive
    // permission/power with mechanical retention intact brakes continuously.
-   if(!bothClosed(o)||o.cart.chockLocked!==true||
+   if(!bothClosed(o)||o.cart.chockLocked!==true||o.boltsClear!==true||
       o.berthLock[idx(side)]===true||o.berthLock[idx(goal)]===true||o.clear!==true){shutdown();return;}
    const target=datum(goal),remaining=Math.abs(target-y),sign=goal==="high"?1:-1;
    if(!current(o))phase="emergencyBrake";
@@ -216,7 +216,7 @@ export function createLoadedRailLift(c:LoadedLiftConfig,start:LoadedLiftLanding=
    return {phase,side,goal,y,v,dy,owner,
      berthLockCommand:phase==="dock"?side:phase==="landing"?goal:
        phase==="fault"&&old?.berthLock[idx(side)]===true&&aligned(old,side)?side:null,
-     gateCommand: phase==="dock"?side:phase==="landing"&&physicalLock?goal:"closed",
+     gateCommand: phase==="dock"?side:phase==="landing"&&physicalLock?goal:("closed" as const),
      chockCommand:phase==="securing"||phase==="transfer"||phase==="emergencyBrake"||phase==="fault"||
        phase==="landing"&&!(physicalLock&&old?.gateOpen[idx(goal)]===true),
      traction:permitted(side,lastTick)};
