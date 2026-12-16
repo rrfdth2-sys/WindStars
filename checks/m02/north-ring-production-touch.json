@@ -1,0 +1,760 @@
+{
+  "schema": "windstars.m02.north-ring-L2.v1",
+  "scope": "Production Web candidate in an isolated world copy. Ride on the new feeder across the physical join to the original first shore berth and back. Both old ring footpath connections.",
+  "implementation": {
+    "commit": "81d52fe8787dc4624c87c2ca4804eb0d0d7e5998",
+    "tree": "6090949cf51892c2ffcae2473f16be02d9cf878e",
+    "tools": {
+      "node": "v24.24.0",
+      "typescript": "5.9.3",
+      "typecheck": "tsc --noEmit PASS"
+    },
+    "geometryPin": "c11ae2799cad15c4a6726ff7238a3f3241282f90cdb9e31047bba9042301c620",
+    "testPin": "7ed01b0973ad068c0c9fe3b37ab5790431a5ee98277158ad0609536d1d67174a",
+    "supplementalControlProbePin": "3a2b65666b7fb8dff221b09701ff1ddc02d98c0272b5f6f4b775fb9ea60f8da0",
+    "rerun": [
+      "node tools/m02-mirror-lake.mjs \"$FIELD/districts.json\" --north-ring",
+      "node tests/m02-through-service.mjs \"$FRESH_L1_RECEIPT\"",
+      "node tests/m02-through-service.mjs \"$NORTH_L1_RECEIPT\" --north-ring",
+      "WS_M02_NORTH_RING=1 WS_M02_LAKE=1 node tools/m02-world-preview.mjs \"$FIELD\" \"$NEW_WEB\"",
+      "WS_M02_NORTH_RING=1 WS_M02_LAKE=1 CHROMIUM_BIN=\"$CHROME\" node tests/m02-world-ride.mjs \"$NEW_WEB\" \"$FIELD/districts.json\" \"$FRESH_EVIDENCE\""
+    ]
+  },
+  "rollback": "Disable WS_M02_NORTH_RING or use the original lake-only evidence commit 7ffaecaf86f0cff06541a37bc527c0e191133fa2. Reverse registration owner removed in L1 with old bytes intact. B25 not targeted.",
+  "build": {
+    "scope": "ISOLATED WEB ONLY",
+    "source": {
+      "world": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+      "earlierWeb": "7018579ea37abc4e4d3e8cd30276fe41e3ceaf8f12e7c5b17925ddaa158d92d7",
+      "route": "04539160a7ba680648ff5739af9801cdfe24e62e8e6c7c9f17ac0439ced94819",
+      "surveyedWorks": "7998abd951289231f86cd5310e8d29a09c944b45cfa069e0f65e66529d965e3c",
+      "lake": true,
+      "northRoute": "5e08e8a45c119bc504e4bc6337ba77643cb8bb231f7d53931d77a137e4874095",
+      "northEarth": "1fe7875e4e06bc079d462e249deab4c7f5930d7054482410c1b1270bb2f2c42b"
+    },
+    "result": {
+      "files": 77,
+      "bytes": 20805513,
+      "sha256": "d07cf0d4c5e399abc083a07ebbfbd138d5bed011b07f6fb581a23081da8dda73"
+    },
+    "android": "NOT RUN",
+    "signing": "NOT RUN"
+  },
+  "increment": {
+    "scope": "Exact Web directory delta only; no inference about GPU speeds or handset memory.",
+    "beforeBytes": 20765541,
+    "afterBytes": 20805513,
+    "deltaBytes": 39972,
+    "unchangedFiles": 72,
+    "changed": [
+      {
+        "name": "assets/index-vtD_ck6R.js",
+        "bytes": 953644,
+        "sha256": "f631a1ee10c65887990ef3fb0093a60ca4e1648c787b719308cda116302f571b"
+      },
+      {
+        "name": "assets/m02-north-ring-entry-DdFH9Wzf.js",
+        "bytes": 133127,
+        "sha256": "ff318985a2afc25ac2da74b05dddf21abee196837925493443589a510c924d50"
+      },
+      {
+        "name": "assets/rustic-fronts-B3C_6kEZ.js",
+        "bytes": 20986,
+        "sha256": "980ce6172566f7044749ea6eb8795ee9f32e7b692683429c17463febd01462d9"
+      },
+      {
+        "name": "assets/settlement-trial-Bs-XmcCX.js",
+        "bytes": 42460,
+        "sha256": "5ce98b1627414b1bd24749d8c635796a585acbb3312168b828d7b6174f2bb6b5"
+      },
+      {
+        "name": "index.html",
+        "bytes": 9207,
+        "sha256": "9bb588c9423afcee0fe0d0bbfac6bc10cfc2fb237aede0adff6f6fb40a9e366a"
+      }
+    ],
+    "removed": [
+      {
+        "name": "assets/index-DSWrgOkr.js",
+        "bytes": 953646,
+        "sha256": "288b723496ffe4a6581d26ff515064c79729420dd3da150cdc138f2f414d520d"
+      },
+      {
+        "name": "assets/m02-mirror-lake-entry-Bez5Ff-M.js",
+        "bytes": 93153,
+        "sha256": "90e84e1eb17a0c477ca17cb83277ec5228b217fda1ffe27e4af25bbfad0514f7"
+      },
+      {
+        "name": "assets/rustic-fronts-BkEmJtAi.js",
+        "bytes": 20986,
+        "sha256": "3dde249dae024b513ac573b6448341c8d35ac82353756d01c6f55844291ee75e"
+      },
+      {
+        "name": "assets/settlement-trial-BPCsBlcw.js",
+        "bytes": 42460,
+        "sha256": "1d6be206065df9b1fc465b9e93c10c4e648e7b5b9d157e1bd0dc1587ab7d9d3b"
+      },
+      {
+        "name": "index.html",
+        "bytes": 9207,
+        "sha256": "b86d55a6d48e842ab37e67c03554b125922ee6e8fdfe73b72afe2760f7e43099"
+      }
+    ],
+    "earthworkOnlyTriangles": 1716,
+    "earthworkOnlyAdditionalStaticMeshes": 6
+  },
+  "inventoryNote": "Build and test serialize the inventory in different key orders (name/bytes/sha256 vs name/sha256/bytes).",
+  "previousIndependentLake": {
+    "receipt": "43d400cfb6925269ebfefc2901e5b84b08d80453e26b264340a1fab0370f23f9",
+    "sha256": "a8c2d1e4a4e2968d29c4f07ce267d574f927c0905b02313ac0f56db91bd1c93b",
+    "qualifies": "Earlier two-stop candidate north shore to east bank and back. Do not count the shore twice."
+  },
+  "progress": {
+    "phase": "L2 north ring physical join",
+    "next": "Multi-route host integration and on-device validation are separate."
+  },
+  "summary": {
+    "oldColliders": 751,
+    "originalRegion": "windstars.base.site.meadow",
+    "berthRegion": "windstars.base.site.mirror",
+    "stationIntervalM": 41.68053194184009,
+    "builtExtensionM": 41.68053194184009,
+    "wholeAlignmentM": 84.69300564980149,
+    "berths": [
+      "北环望湖站",
+      "镜月北岸站",
+      "浮岛湾站"
+    ],
+    "link": "m02.north-ring.join",
+    "gapM": 0,
+    "tangentDot": 1,
+    "stoppedEastOffsetM": 0.0000019418400896142884,
+    "returnBerthOffsetM": 0.021339999999999915,
+    "pathReturnXZErrorM": 0.11431826538221959,
+    "reloadDistanceM": 0.0029000000000003467,
+    "eastAtM": 45.28053,
+    "homeAtM": 3.62134,
+    "physicsQueries": 42716,
+    "motionSteps": 3139,
+    "maxStepM": 0.05166667,
+    "seamRays": 8868,
+    "maxSupportErrorM": 0.0003047,
+    "counts": "3/7/1"
+  },
+  "alternatives": [
+    {
+      "proposal": "continue old straight tangent",
+      "rejectedAt": [
+        {
+          "sM": 25,
+          "x": 15.7616660972149,
+          "y": 3.188772823873081,
+          "z": -78.13956283912472,
+          "h": 2.066156186186542,
+          "a": 1.122616637686539,
+          "d": 5.872762536987125,
+          "reason": "EXISTING_OBJECT"
+        },
+        {
+          "sM": 11.600000000000001,
+          "x": 77.74190946142161,
+          "y": 1.5275579225375273,
+          "z": -28.25841996289279,
+          "h": -0.006646390939886126,
+          "a": 1.5342043134774135,
+          "d": 10.849408891986911,
+          "reason": "S4_WATER"
+        }
+      ],
+      "decision": "No mileage credited. Approach from the west via a real curve. Keep eastern water intact."
+    },
+    {
+      "proposal": "south-offset formation",
+      "hold": "M02: formation crosses protected ground",
+      "receipt": "a7b9e25fb60f8c7bee609a781a0d6c929bd8d4310d1d89f3dbd0d8287d6c67a2"
+    },
+    {
+      "proposal": "shorter west platform landing",
+      "hold": "Measured ramp edge grade 0.226 exceeds 0.22",
+      "receipt": "759eda62a736ee6427079717f507181f5ead810e93ebc88253583c5590536956"
+    },
+    {
+      "proposal": "westward start and extended apron",
+      "result": "8.9752 m physical approach to dry ground and 2.4 m to the ring path",
+      "maxEdgeGrade": 0.1857,
+      "receipt": "5856898b041efedf40d8ee4b5d4075a75efe978ab1ce2c98972e7a344cba4472"
+    }
+  ],
+  "oldThroughRegression": {
+    "schema": "windstars.m02.through-service.L1.v1",
+    "scope": "actual final surveyed port bytes; synthetic clearance and no game host, Android NOT RUN",
+    "rails": 91.3809343795015,
+    "stops": [
+      {
+        "id": "m02.east-meadow",
+        "title": "东草甸站",
+        "runId": "m02.east-meadow.creekwind-sw",
+        "sM": 3.6,
+        "localM": 3.6
+      },
+      {
+        "id": "m02.creekwind-sw",
+        "title": "溪风村西南站",
+        "runId": "m02.east-meadow.creekwind-sw",
+        "sM": 68.73603589196898,
+        "localM": 68.73603589196898
+      },
+      {
+        "id": "m02.village-south",
+        "title": "南田站",
+        "runId": "m02.creekwind-sw.village-south",
+        "sM": 87.7809343795015,
+        "localM": 15.444898487532521
+      }
+    ],
+    "join": {
+      "sM": 72.33603589196898,
+      "gapM": 0,
+      "dot": 1
+    },
+    "operations": [
+      [
+        "old stop now a selectable intermediate",
+        {
+          "id": "m02.creekwind-sw",
+          "s": 68.73603589196898,
+          "v": 0,
+          "passes": 1,
+          "maxNearMid": 1.3862019651259438,
+          "turns": 0,
+          "ticks": 1490
+        }
+      ],
+      [
+        "actual new stop selected",
+        {
+          "id": "m02.village-south",
+          "s": 87.7809343795015,
+          "v": 0,
+          "passes": 0,
+          "maxNearMid": 1.4776532998242804,
+          "turns": 0,
+          "ticks": 586
+        }
+      ],
+      [
+        "same intermediate from reverse",
+        {
+          "id": "m02.creekwind-sw",
+          "s": 68.75993681850628,
+          "v": 0,
+          "passes": 0,
+          "maxNearMid": 1.25,
+          "turns": 0,
+          "ticks": 1037
+        }
+      ],
+      [
+        "skip unselected old intermediate",
+        {
+          "id": "m02.village-south",
+          "s": 87.7809343795015,
+          "v": 0,
+          "passes": 1,
+          "maxNearMid": 3.1,
+          "turns": 0,
+          "ticks": 1857
+        }
+      ],
+      [
+        "manual selected stop needs held drive",
+        {
+          "id": "m02.creekwind-sw",
+          "s": 68.73603589196898,
+          "v": 0,
+          "passes": 1,
+          "maxNearMid": 1.3862019651259438,
+          "turns": 0,
+          "ticks": 1489
+        }
+      ],
+      [
+        "moving retarget brakes to rest before reverse",
+        {
+          "id": "m02.east-meadow",
+          "s": 3.6239622097026816,
+          "v": 0,
+          "passes": 0,
+          "maxNearMid": 0,
+          "turns": 0,
+          "ticks": 486
+        }
+      ],
+      [
+        "simulated unavailable seam never crossed",
+        70.52443013131557
+      ]
+    ],
+    "rejected": [
+      "no gate",
+      "unmounted neighbor",
+      "stale first pin",
+      "real geometric port gap even with fresh pin"
+    ],
+    "result": "PASS gated service L1 only; actual Rapier and touch NOT RUN here"
+  },
+  "oldControlBytesUnchanged": "565e0fdff3456683949454c2d34f4192aa9c2becdeeaa3d080593afda5e0deec",
+  "supplementalNorthControlOnly": {
+    "schema": "windstars.m02.through-service.L1.v1",
+    "scope": "actual final surveyed port bytes; synthetic clearance and no game host, Android NOT RUN",
+    "rails": 84.69300564980149,
+    "stops": [
+      {
+        "id": "m02.north-ring.pine",
+        "title": "北环望湖站",
+        "runId": "m02.north-ring.feeder",
+        "sM": 3.6,
+        "localM": 3.6
+      },
+      {
+        "id": "m02.mirror-lake.north-bank",
+        "title": "镜月北岸站",
+        "runId": "m02.mirror-lake.shore",
+        "sM": 45.28053194184009,
+        "localM": 3.6
+      },
+      {
+        "id": "m02.mirror-lake.east-bank",
+        "title": "浮岛湾站",
+        "runId": "m02.mirror-lake.shore",
+        "sM": 81.0930056498015,
+        "localM": 39.41247370796141
+      }
+    ],
+    "join": {
+      "sM": 41.68053194184009,
+      "gapM": 0,
+      "dot": 1
+    },
+    "operations": [
+      [
+        "old stop now a selectable intermediate",
+        {
+          "id": "m02.mirror-lake.north-bank",
+          "s": 45.28053194184009,
+          "v": 0,
+          "passes": 1,
+          "maxNearMid": 1.3395945177342894,
+          "turns": 0,
+          "ticks": 1033
+        }
+      ],
+      [
+        "named Floating Bay terminus selected",
+        {
+          "id": "m02.mirror-lake.east-bank",
+          "s": 81.09300564980148,
+          "v": 0,
+          "passes": 0,
+          "maxNearMid": 1.4776532998242804,
+          "turns": 0,
+          "ticks": 910
+        }
+      ],
+      [
+        "same intermediate from reverse",
+        {
+          "id": "m02.mirror-lake.north-bank",
+          "s": 45.30382451255547,
+          "v": 0,
+          "passes": 0,
+          "maxNearMid": 1.25,
+          "turns": 0,
+          "ticks": 1844
+        }
+      ],
+      [
+        "skip unselected old intermediate",
+        {
+          "id": "m02.mirror-lake.east-bank",
+          "s": 81.09300564980148,
+          "v": 0,
+          "passes": 1,
+          "maxNearMid": 3.1,
+          "turns": 0,
+          "ticks": 1730
+        }
+      ],
+      [
+        "reverse across both regions without stopping at the intermediate berth",
+        {
+          "id": "m02.north-ring.pine",
+          "s": 3.623333746737533,
+          "v": 0,
+          "passes": 1,
+          "maxNearMid": 1.25,
+          "turns": 0,
+          "ticks": 3847
+        }
+      ],
+      [
+        "manual selected stop needs held drive",
+        {
+          "id": "m02.mirror-lake.north-bank",
+          "s": 45.28053194184009,
+          "v": 0,
+          "passes": 1,
+          "maxNearMid": 1.3395945177342894,
+          "turns": 0,
+          "ticks": 1032
+        }
+      ],
+      [
+        "moving retarget brakes to rest before reverse",
+        {
+          "id": "m02.north-ring.pine",
+          "s": 3.6213858720620755,
+          "v": 0,
+          "passes": 0,
+          "maxNearMid": 0,
+          "turns": 0,
+          "ticks": 507
+        }
+      ],
+      [
+        "simulated unavailable seam never crossed",
+        39.86680813912034
+      ]
+    ],
+    "rejected": [
+      "no gate",
+      "unmounted neighbor",
+      "stale first pin",
+      "real geometric port gap even with fresh pin"
+    ],
+    "result": "PASS gated service L1 only; actual Rapier and touch NOT RUN here"
+  },
+  "receiptHash": "8a51b6a67f94e6f3503dca4824846ccaea6c4532aa88ed21b44430872b0d8dd2",
+  "context": {
+    "schema": "windstars.m02.world-touch.v1",
+    "result": "PASS L2 north-ring feeder to registered first shore stop, both old trails, both directions and cold reload",
+    "android": "NOT RUN",
+    "saveIsolation": "PASS disposable v2 session only; original bytes retained",
+    "source": {
+      "terrain": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+      "route": "04539160a7ba680648ff5739af9801cdfe24e62e8e6c7c9f17ac0439ced94819",
+      "earthwork": "7998abd951289231f86cd5310e8d29a09c944b45cfa069e0f65e66529d965e3c",
+      "web": "08f39de2c0f7a6cfcbfa1e80ef4416e11e983c6e4706bbf4fbe9610d05060f6e",
+      "files": 77,
+      "bytes": 20805513,
+      "northRoute": "5e08e8a45c119bc504e4bc6337ba77643cb8bb231f7d53931d77a137e4874095",
+      "northEarth": "1fe7875e4e06bc079d462e249deab4c7f5930d7054482410c1b1270bb2f2c42b",
+      "exactBuilderCase": "north-ring"
+    },
+    "events": [
+      {
+        "name": "north-ring old trail start; original world and one admitted seam",
+        "p": [
+          11.55002,
+          1.57805,
+          -84.35
+        ],
+        "old": 751,
+        "link": "m02.north-ring.join",
+        "shore": "222af4fc92f76118035f803101399f753f8027de23ed5b6ad792698829648d30",
+        "addition": "92c9043d61ef9141adb4564663e950c76df0d808a924a0c698ba2b64161b4e44"
+      },
+      {
+        "name": "native walk to 北环望湖站",
+        "p": [
+          1.55077,
+          2.55209,
+          -77.47987
+        ],
+        "s": 3.6,
+        "station": "m02.north-ring.pine",
+        "collider": true,
+        "ground": true
+      },
+      {
+        "name": "travelling through native northern arc",
+        "x": 4.02542,
+        "s": 6.12542,
+        "v": 2.3238,
+        "p": [
+          3.84542,
+          3.039,
+          -75.46
+        ],
+        "cart": [
+          4.02542,
+          2.04,
+          -75.46
+        ],
+        "sceneOwners": [],
+        "active": null,
+        "phase": "ride",
+        "cruise": "off",
+        "board": false,
+        "station": "",
+        "ground": true,
+        "collider": false,
+        "target": "m02.mirror-lake.north-bank",
+        "queries": 1721,
+        "revision": 1,
+        "actualFixedMotion": [
+          130,
+          0.03872994
+        ],
+        "seam": [
+          90,
+          0.0002806
+        ],
+        "blocker": null,
+        "protectedWater": "222af4fc92f76118035f803101399f753f8027de23ed5b6ad792698829648d30",
+        "buildWaterBridge": null,
+        "label": "2.32 m/s · 自动前往 镜月北岸站"
+      },
+      {
+        "name": "native registered three-station service; pause on map",
+        "counts": "3/7/1",
+        "selected": [
+          "m02.north-ring"
+        ],
+        "s": 7.13938
+      },
+      {
+        "name": "real old shore boundary entered",
+        "x": 35.9043,
+        "s": 41.86633,
+        "v": 2.82855,
+        "p": [
+          35.76296,
+          4.22777,
+          -63.11998
+        ],
+        "cart": [
+          35.9043,
+          3.22877,
+          -63.00852
+        ],
+        "sceneOwners": [],
+        "active": null,
+        "phase": "ride",
+        "cruise": "off",
+        "board": false,
+        "station": "",
+        "ground": true,
+        "collider": false,
+        "target": "m02.mirror-lake.north-bank",
+        "queries": 21242,
+        "revision": 1,
+        "actualFixedMotion": [
+          829,
+          0.05166667
+        ],
+        "seam": [
+          3654,
+          0.0003047
+        ],
+        "blocker": null,
+        "protectedWater": "222af4fc92f76118035f803101399f753f8027de23ed5b6ad792698829648d30",
+        "buildWaterBridge": null,
+        "label": "2.83 m/s · 自动前往 镜月北岸站"
+      },
+      {
+        "name": "station across admitted port",
+        "x": 38.58521,
+        "s": 45.28053,
+        "v": 0,
+        "p": [
+          38.44387,
+          4.22777,
+          -61.00585
+        ],
+        "cart": [
+          38.58521,
+          3.22877,
+          -60.89439
+        ],
+        "sceneOwners": [],
+        "active": null,
+        "phase": "ride",
+        "cruise": "off",
+        "board": false,
+        "station": "m02.mirror-lake.north-bank",
+        "ground": true,
+        "collider": false,
+        "target": null,
+        "queries": 22249,
+        "revision": 1,
+        "actualFixedMotion": [
+          1026,
+          0.05166667
+        ],
+        "seam": [
+          4146,
+          0.0003047
+        ],
+        "blocker": null,
+        "protectedWater": "222af4fc92f76118035f803101399f753f8027de23ed5b6ad792698829648d30",
+        "buildWaterBridge": null,
+        "label": "0.00 m/s · 镜月北岸站 · 已到站"
+      },
+      {
+        "name": "landed on actual platform 镜月北岸站",
+        "p": [
+          39.83602,
+          3.74097,
+          -62.48054
+        ],
+        "s": 45.28053,
+        "station": "m02.mirror-lake.north-bank"
+      },
+      {
+        "name": "original north shore path retained",
+        "p": [
+          32.87689,
+          4.05084,
+          -80.6787
+        ],
+        "ground": true,
+        "path": [
+          32.90700949612773,
+          -80.81498408917976
+        ]
+      },
+      {
+        "name": "native walk to 镜月北岸站",
+        "p": [
+          39.84774,
+          3.7408,
+          -62.47137
+        ],
+        "s": 45.28053,
+        "station": "m02.mirror-lake.north-bank",
+        "collider": true,
+        "ground": true
+      },
+      {
+        "name": "reversed across old shore boundary",
+        "x": 35.63849,
+        "s": 41.52781,
+        "v": -1.25,
+        "p": [
+          35.49715,
+          4.22777,
+          -63.3296
+        ],
+        "cart": [
+          35.63849,
+          3.22877,
+          -63.21814
+        ],
+        "sceneOwners": [],
+        "active": null,
+        "phase": "ride",
+        "cruise": "off",
+        "board": false,
+        "station": "",
+        "ground": true,
+        "collider": false,
+        "target": "m02.north-ring.pine",
+        "queries": 24757,
+        "revision": 3,
+        "actualFixedMotion": [
+          1242,
+          0.05166667
+        ],
+        "seam": [
+          5736,
+          0.0003047
+        ],
+        "blocker": null,
+        "protectedWater": "222af4fc92f76118035f803101399f753f8027de23ed5b6ad792698829648d30",
+        "buildWaterBridge": null,
+        "label": "1.25 m/s · 自动前往 北环望湖站"
+      },
+      {
+        "name": "complete return to north ring",
+        "x": 1.52134,
+        "s": 3.62134,
+        "v": 0,
+        "p": [
+          1.34134,
+          3.039,
+          -75.46
+        ],
+        "cart": [
+          1.52134,
+          2.04,
+          -75.46
+        ],
+        "sceneOwners": [],
+        "active": null,
+        "phase": "ride",
+        "cruise": "off",
+        "board": false,
+        "station": "m02.north-ring.pine",
+        "ground": true,
+        "collider": false,
+        "target": null,
+        "queries": 42716,
+        "revision": 3,
+        "actualFixedMotion": [
+          3139,
+          0.05166667
+        ],
+        "seam": [
+          8868,
+          0.0003047
+        ],
+        "blocker": null,
+        "protectedWater": "222af4fc92f76118035f803101399f753f8027de23ed5b6ad792698829648d30",
+        "buildWaterBridge": null,
+        "label": "0.00 m/s · 北环望湖站 · 已到站"
+      },
+      {
+        "name": "landed on actual platform 北环望湖站",
+        "p": [
+          1.5,
+          2.555,
+          -77.48
+        ],
+        "s": 3.62134,
+        "station": "m02.north-ring.pine"
+      },
+      {
+        "name": "second old-world entrance and real save recovered",
+        "reloadM": 0.0029000000000003467,
+        "start": [
+          11.55002,
+          1.57805,
+          -84.35
+        ],
+        "end": [
+          11.55755,
+          1.57587,
+          -84.23593
+        ],
+        "errorXZ": 0.11431826538221959
+      }
+    ],
+    "snapshots": {
+      "01-north-shore-single-route-atlas": "2e8327f704fff67b91ad4580e80ec4fa733d91379c4e72526d1e18fdbd8464d7",
+      "02-north-ring-return": "47b8945ea3680efd9b3d3db5addd9479a06164d4a18f245aedddb1480b3e733d"
+    },
+    "faults": [],
+    "stage": "north-ring-feeder",
+    "negative": false,
+    "renderer": "Chromium WebGL, ANGLE SwiftShader",
+    "client": "158.0.8127.0",
+    "forwardSamples": 591,
+    "reverseSamples": 1330,
+    "walkTouchSamples": 217
+  },
+  "limits": [
+    "Floating Bay end on this exact build was exercised only in L1; prior standalone L2 covered both shore berths. No claim of a three-stop express in this L2 receipt.",
+    "Not a joint admission of other railway regions or the vehicle lift. Android, native GPU, signing, overlay and public release NOT RUN."
+  ]
+}
