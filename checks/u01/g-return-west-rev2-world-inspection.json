@@ -1,0 +1,579 @@
+{
+  "result": "PASS temporary production assembly/rollback; west transport HOLD",
+  "build": {
+    "scope": "ISOLATED WEB ONLY",
+    "source": {
+      "world": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+      "earlierWeb": "7018579ea37abc4e4d3e8cd30276fe41e3ceaf8f12e7c5b17925ddaa158d92d7",
+      "westProbe": {
+        "scope": "MOUNT_AND_REMOVE_BEFORE_PLAY",
+        "cuts": false,
+        "traffic": false,
+        "recipe": "26b37904928c917a34abc56e33e7cf955f89f0292a384b6726cdbdbd1f21a24f",
+        "sources": [
+          {
+            "id": "return-west-valley",
+            "sha256": "5facea3abb9ea64946a540da6fd9d4b7fe66306dc7f3f2965092069c7c8c50d7",
+            "reverse": true
+          },
+          {
+            "id": "middle-jade-rock-span-rev2",
+            "sha256": "5499301be09f8ab80419e9bd742ad25a73b58596dd817805c3c600ca2a50ea8e",
+            "reverse": false
+          },
+          {
+            "id": "jade-fold-approach",
+            "sha256": "3d6bcd6d1a586b0c0892aa45b0259549151b4500e6b7c15e535a0e0c0eec0723",
+            "reverse": false
+          },
+          {
+            "id": "jade-fold-bend",
+            "sha256": "c895efb3ba51def42318c00c0075527e114dc427a64844cbb873948174283792",
+            "reverse": false
+          },
+          {
+            "id": "jade-fold-hollow",
+            "sha256": "5d2ac9750353252394c6491db01612e0c9365bcd70340aada1b689078edb9443",
+            "reverse": false
+          },
+          {
+            "id": "jade-final-west-closure",
+            "sha256": "456293af3d12746b853a1378138a65ad88675e7023f0e8acdf53ef32b805c8fd",
+            "reverse": false
+          },
+          {
+            "id": "jade-protected-short-bore-rev2",
+            "sha256": "f6eac3322525cb91828cd0abdabd5f82b02e2113177e1d1d63d555808a649b02",
+            "reverse": true
+          },
+          {
+            "id": "jade-bank-pine-gap",
+            "sha256": "d9a93d69e02f5e4486f609c398f7a63462aa12e8495cd06d00dd0f514d1d8de3",
+            "reverse": true
+          }
+        ]
+      },
+      "surfaceFlora": "6dfcb5e33583a30bc7e730e3010c4a9a2188f3e94e620caf76ce272f26685b5c",
+      "regional": [
+        {
+          "name": "silver-ridge",
+          "route": "4575829d42b1f5e907e7481d341862c3d6d603ab59cb23cff1e381ff77c0d8bd",
+          "works": "6f4f2e822186d2f44fc1de758a146deac5218f05c7d29280ccdf6d619ab469f8"
+        },
+        {
+          "name": "tide-ledge",
+          "route": "53a7fa6607fdf330342622121c2a575f4d151f1fd4c7330f3473d2365d24e03a",
+          "works": "6e5efc8b96ac8943ec52e14968069367bb878d0ecfd60e190cab05b3f8d0413f"
+        },
+        {
+          "name": "mirror-lake",
+          "route": "04539160a7ba680648ff5739af9801cdfe24e62e8e6c7c9f17ac0439ced94819",
+          "works": "7998abd951289231f86cd5310e8d29a09c944b45cfa069e0f65e66529d965e3c"
+        },
+        {
+          "name": "north-ring",
+          "route": "5e08e8a45c119bc504e4bc6337ba77643cb8bb231f7d53931d77a137e4874095",
+          "works": "1fe7875e4e06bc079d462e249deab4c7f5930d7054482410c1b1270bb2f2c42b",
+          "alignment": "e0faaec08b8e53439fb3c2e575391f8aef0e030e57b03bb22d889423c609d706"
+        },
+        {
+          "name": "silver-foothills",
+          "route": "047e651407c8af895b4e5455e420009c4fd4ec476e25c18e95bf0c8e588fccc7",
+          "works": "b23da4199b00a1949c24685118af967e798a46451520481de229307a335fa4c5",
+          "alignment": "b3d1f880e92d988d70fad0681dd83f70c8a9d4d3c3e07ff6506ec3e2ffc1254c",
+          "closed": "m02.silver-foothills.west"
+        },
+        {
+          "name": "jade-west-return",
+          "geometry": "2245bee6f908f51fa99b16ec0e435e4ae42f91894bdec0753332222953e984e1",
+          "closed": "m02.jade-west-return.future-west"
+        }
+      ],
+      "saveScope": "read-only-v2-to-u01-g-v1",
+      "sceneryDerivative": "b5de759d07ade14caf8d92b6ad65337afbaf355716fd659b2b14836ff75a6ed7",
+      "jadeBankConstruction": {
+        "externalClosed": true,
+        "withheld": false,
+        "south": "973125e0921918c828f572253148304c1bcbcc791b6598ca8748b0334278057b",
+        "outer": "8ddd77b2f59972033a7395616715042383df590a420a33aa88e92ee919df613b",
+        "pines": "d9a93d69e02f5e4486f609c398f7a63462aa12e8495cd06d00dd0f514d1d8de3"
+      },
+      "riderSight": "seat-geometry-v1",
+      "route": "38688031419c1266e03eb84ab7a70798e562a23efe082bebdae180f27cfdde1e",
+      "surveyedWorks": "71a327b36555d3aeaa1c454c524d175e66b63a0b9398a961216e738c8d71f1b2",
+      "isolatedThrough": true,
+      "dual": true,
+      "jadeRoute": "237d6e3c65f05d909bd05c1368dfd6e29682e9cdbc2180e6f21c576946f86f9a",
+      "jadeWorks": "43150d9fe463c9d71f8a05d5b0ef62fc655a1ddd002aa56d54c7ecd50b81b4d3",
+      "originalRoute": "01af9ed62078c029e11bfd8a07ad72c369e1d1c43675b3fe5d9fff90faa91c0f",
+      "originalWorks": "608833946ec505734f42bc4bec630bf36076318c0095e8411c67459154be0c6f"
+    },
+    "result": {
+      "files": 91,
+      "bytes": 22862834,
+      "sha256": "853fc57a993009e7d4110f6f01c5312420ae9d2d8feb695907edd02a79869800"
+    },
+    "android": "NOT RUN",
+    "signing": "NOT RUN"
+  },
+  "production": {
+    "result": "PASS scoped mount and rollback; traffic HOLD",
+    "positive": {
+      "partsValidated": 2361,
+      "mountedTransient": 2315,
+      "total": 20,
+      "blocked": [
+        {
+          "section": "jade-protected-short-bore-rev2",
+          "m": 9.061784032067342,
+          "xyz": [
+            125.63646967985149,
+            10.2503372051389,
+            218.84174267217108
+          ],
+          "owner": "nature.3,6",
+          "center": [
+            124.8978500366211,
+            11.655253410339355,
+            216.80825805664062
+          ],
+          "kind": 10
+        },
+        {
+          "section": "jade-bank-pine-gap",
+          "m": 0.08,
+          "xyz": [
+            125.83500663668443,
+            10.071180948321224,
+            217.54089350073042
+          ],
+          "owner": "nature.3,6",
+          "center": [
+            124.8978500366211,
+            11.655253410339355,
+            216.80825805664062
+          ],
+          "kind": 10
+        },
+        {
+          "section": "jade-bank-pine-gap",
+          "m": 1.25,
+          "xyz": [
+            125.85123589351939,
+            9.917850142370623,
+            216.3813229570087
+          ],
+          "owner": "nature.3,6",
+          "center": [
+            124.8978500366211,
+            11.655253410339355,
+            216.80825805664062
+          ],
+          "kind": 10
+        },
+        {
+          "section": "jade-bank-pine-gap",
+          "m": 3.3,
+          "xyz": [
+            125.81297380466141,
+            9.67473643270499,
+            214.3462518197386
+          ],
+          "owner": "m02.jade-bank.true-outer-stop",
+          "center": [
+            125.84867858886719,
+            10.504799842834473,
+            215.8357696533203
+          ],
+          "kind": 1
+        },
+        {
+          "section": "jade-bank-pine-gap",
+          "m": 2.4928483499952616,
+          "xyz": [
+            125.8336328154455,
+            9.76751096606094,
+            215.147783745741
+          ],
+          "owner": "nature.3,6",
+          "center": [
+            124.8978500366211,
+            11.655253410339355,
+            216.80825805664062
+          ],
+          "kind": 10
+        }
+      ],
+      "groundRays": [
+        {
+          "section": "middle-jade-rock-span-rev2",
+          "m": 0.08,
+          "oldTerrainY": 12.634288819350147,
+          "terrainAboveRailM": -1.6203861236572301,
+          "aboveActualChassisLowerM": -1.97238612365723,
+          "track": [
+            167.13918345108337,
+            14.254674943007377,
+            152.2507666730315
+          ]
+        },
+        {
+          "section": "middle-jade-rock-span-rev2",
+          "m": 1.25,
+          "oldTerrainY": 12.987271762288614,
+          "terrainAboveRailM": -1.2638511657714826,
+          "aboveActualChassisLowerM": -1.6158511657714825,
+          "track": [
+            165.9711222036722,
+            14.251122928060097,
+            152.18762822722496
+          ]
+        },
+        {
+          "section": "middle-jade-rock-span-rev2",
+          "m": 3.3,
+          "oldTerrainY": 13.467160105504462,
+          "terrainAboveRailM": -0.9692993164062518,
+          "aboveActualChassisLowerM": -1.3212993164062516,
+          "track": [
+            163.9336919331307,
+            14.436459421910714,
+            152.0774968612488
+          ]
+        },
+        {
+          "section": "middle-jade-rock-span-rev2",
+          "m": 8.316327837671956,
+          "oldTerrainY": 13.784265243000917,
+          "terrainAboveRailM": -1.4156055450439489,
+          "aboveActualChassisLowerM": -1.7676055450439487,
+          "track": [
+            158.98302143588293,
+            15.199870788044866,
+            151.80989305058444
+          ]
+        },
+        {
+          "section": "middle-jade-rock-span-rev2",
+          "m": 15.382655675343912,
+          "oldTerrainY": 12.167416779456616,
+          "terrainAboveRailM": -3.9558906555175817,
+          "aboveActualChassisLowerM": -4.307890655517582,
+          "track": [
+            151.9897287404856,
+            16.123307434974198,
+            151.43187722920842
+          ]
+        },
+        {
+          "section": "jade-final-west-closure",
+          "m": 0.08,
+          "oldTerrainY": 7.999668261469061,
+          "terrainAboveRailM": -3.295919418334961,
+          "aboveActualChassisLowerM": -3.647919418334961,
+          "track": [
+            95.25326242465978,
+            11.295587679804022,
+            188.41517695884588
+          ]
+        },
+        {
+          "section": "jade-final-west-closure",
+          "m": 1.25,
+          "oldTerrainY": 7.999999976494593,
+          "terrainAboveRailM": -3.2046356201171875,
+          "aboveActualChassisLowerM": -3.5566356201171874,
+          "track": [
+            95.2084319934246,
+            11.20463559661178,
+            189.58076817096045
+          ]
+        },
+        {
+          "section": "jade-final-west-closure",
+          "m": 3.3,
+          "oldTerrainY": 7.999999578529469,
+          "terrainAboveRailM": -3.0773086547851527,
+          "aboveActualChassisLowerM": -3.4293086547851526,
+          "track": [
+            95.1297974988784,
+            11.077308233314621,
+            191.6252650291613
+          ]
+        },
+        {
+          "section": "jade-final-west-closure",
+          "m": 27.254224017536224,
+          "oldTerrainY": 21.47982130332658,
+          "terrainAboveRailM": 9.68072986602783,
+          "aboveActualChassisLowerM": 9.32872986602783,
+          "track": [
+            95.82116223648103,
+            11.79909143729875,
+            215.5290559120251
+          ]
+        },
+        {
+          "section": "jade-final-west-closure",
+          "m": 53.25844803507245,
+          "oldTerrainY": 22.408539521849,
+          "terrainAboveRailM": 10.911042213439943,
+          "aboveActualChassisLowerM": 10.559042213439943,
+          "track": [
+            117.84158918042306,
+            11.497497308409057,
+            224.0741062142112
+          ]
+        },
+        {
+          "section": "jade-protected-short-bore-rev2",
+          "m": 0.08,
+          "oldTerrainY": 22.10110725664768,
+          "terrainAboveRailM": 10.748022079467777,
+          "aboveActualChassisLowerM": 10.396022079467777,
+          "track": [
+            119.16346013221477,
+            11.353085177179903,
+            224.04721460246157
+          ]
+        },
+        {
+          "section": "jade-protected-short-bore-rev2",
+          "m": 1.25,
+          "oldTerrainY": 21.84896279437782,
+          "terrainAboveRailM": 10.628243446350096,
+          "aboveActualChassisLowerM": 10.276243446350096,
+          "track": [
+            120.31691450948352,
+            11.220719348027723,
+            223.91399580488576
+          ]
+        },
+        {
+          "section": "jade-protected-short-bore-rev2",
+          "m": 3.3,
+          "oldTerrainY": 21.503920915224064,
+          "terrainAboveRailM": 10.523332595825194,
+          "aboveActualChassisLowerM": 10.171332595825193,
+          "track": [
+            122.22410088064622,
+            10.980588319398871,
+            223.22322749726922
+          ]
+        },
+        {
+          "section": "jade-protected-short-bore-rev2",
+          "m": 5.155892016033671,
+          "oldTerrainY": 21.320884172135862,
+          "terrainAboveRailM": 10.566298484802243,
+          "aboveActualChassisLowerM": 10.214298484802242,
+          "track": [
+            123.70928670187145,
+            10.75458568733362,
+            222.14272224617122
+          ]
+        },
+        {
+          "section": "jade-protected-short-bore-rev2",
+          "m": 9.061784032067342,
+          "oldTerrainY": 13.15858229180882,
+          "terrainAboveRailM": 2.90824508666992,
+          "aboveActualChassisLowerM": 2.5562450866699202,
+          "track": [
+            125.63646967985149,
+            10.2503372051389,
+            218.84174267217108
+          ]
+        },
+        {
+          "section": "jade-bank-pine-gap",
+          "m": 0.08,
+          "oldTerrainY": 9.40549910933197,
+          "terrainAboveRailM": -0.6656818389892543,
+          "aboveActualChassisLowerM": -1.0176818389892541,
+          "track": [
+            125.83500663668443,
+            10.071180948321224,
+            217.54089350073042
+          ]
+        },
+        {
+          "section": "jade-bank-pine-gap",
+          "m": 1.25,
+          "oldTerrainY": 8.103931074987813,
+          "terrainAboveRailM": -1.8139190673828107,
+          "aboveActualChassisLowerM": -2.1659190673828106,
+          "track": [
+            125.85123589351939,
+            9.917850142370623,
+            216.3813229570087
+          ]
+        },
+        {
+          "section": "jade-bank-pine-gap",
+          "m": 3.3,
+          "oldTerrainY": 8.00000040975577,
+          "terrainAboveRailM": -1.6747360229492188,
+          "aboveActualChassisLowerM": -2.0267360229492186,
+          "track": [
+            125.81297380466141,
+            9.67473643270499,
+            214.3462518197386
+          ]
+        },
+        {
+          "section": "jade-bank-pine-gap",
+          "m": 2.4928483499952616,
+          "oldTerrainY": 7.999999598263088,
+          "terrainAboveRailM": -1.7675113677978516,
+          "aboveActualChassisLowerM": -2.1195113677978514,
+          "track": [
+            125.8336328154455,
+            9.76751096606094,
+            215.147783745741
+          ]
+        },
+        {
+          "section": "jade-bank-pine-gap",
+          "m": 3.7356966999905232,
+          "oldTerrainY": 7.9999996614697295,
+          "terrainAboveRailM": -1.6256637573242188,
+          "aboveActualChassisLowerM": -1.9776637573242186,
+          "track": [
+            125.80867478591422,
+            9.625663418793948,
+            213.91335501206427
+          ]
+        }
+      ],
+      "pine": {
+        "center": [
+          124.8978500366211,
+          11.655253410339355,
+          216.80825805664062
+        ],
+        "chunk": "3,6"
+      },
+      "physicalOldBumper": [
+        125.84867858886719,
+        10.504799842834473,
+        215.8357696533203
+      ],
+      "branchStillClosed": true,
+      "ownerReassigned": false,
+      "cutApplied": false,
+      "data": {
+        "sources": [
+          {
+            "id": "return-west-valley",
+            "sha256": "5facea3abb9ea64946a540da6fd9d4b7fe66306dc7f3f2965092069c7c8c50d7",
+            "reverse": true
+          },
+          {
+            "id": "middle-jade-rock-span-rev2",
+            "sha256": "5499301be09f8ab80419e9bd742ad25a73b58596dd817805c3c600ca2a50ea8e",
+            "reverse": false
+          },
+          {
+            "id": "jade-fold-approach",
+            "sha256": "3d6bcd6d1a586b0c0892aa45b0259549151b4500e6b7c15e535a0e0c0eec0723",
+            "reverse": false
+          },
+          {
+            "id": "jade-fold-bend",
+            "sha256": "c895efb3ba51def42318c00c0075527e114dc427a64844cbb873948174283792",
+            "reverse": false
+          },
+          {
+            "id": "jade-fold-hollow",
+            "sha256": "5d2ac9750353252394c6491db01612e0c9365bcd70340aada1b689078edb9443",
+            "reverse": false
+          },
+          {
+            "id": "jade-final-west-closure",
+            "sha256": "456293af3d12746b853a1378138a65ad88675e7023f0e8acdf53ef32b805c8fd",
+            "reverse": false
+          },
+          {
+            "id": "jade-protected-short-bore-rev2",
+            "sha256": "f6eac3322525cb91828cd0abdabd5f82b02e2113177e1d1d63d555808a649b02",
+            "reverse": true
+          },
+          {
+            "id": "jade-bank-pine-gap",
+            "sha256": "d9a93d69e02f5e4486f609c398f7a63462aa12e8495cd06d00dd0f514d1d8de3",
+            "reverse": true
+          }
+        ],
+        "cutTrianglesReviewedButNotApplied": [
+          [
+            "return-west-valley",
+            0
+          ],
+          [
+            "middle-jade-rock-span-rev2",
+            0
+          ],
+          [
+            "jade-fold-approach",
+            0
+          ],
+          [
+            "jade-fold-bend",
+            0
+          ],
+          [
+            "jade-fold-hollow",
+            0
+          ],
+          [
+            "jade-final-west-closure",
+            44
+          ],
+          [
+            "jade-protected-short-bore-rev2",
+            29
+          ],
+          [
+            "jade-bank-pine-gap",
+            0
+          ]
+        ]
+      }
+    },
+    "withdrawn": 2315,
+    "rollback": {
+      "replacementHandles": 42,
+      "originalTemporaryColliders": 0,
+      "renderGroups": 0,
+      "riderDistance": 0,
+      "originalStopRetained": true,
+      "changedTerrain": 0
+    },
+    "originalTerrainUnchanged": true,
+    "riderPoseUnchanged": true,
+    "trafficAuthorized": false
+  },
+  "faults": [],
+  "protectedSaves": "Exact synthetic legacy and prior G and Jade-specific slots unchanged; only isolated inspection copy initialized",
+  "priorNegatives": [
+    {
+      "builder": {
+        "files": 91,
+        "bytes": 22861974,
+        "sha256": "347d80087c7195546273a1763330d38b11af73b40e3e7c620607e96692519b59"
+      },
+      "why": "AssertionError [ERR_ASSERTION]: 加载失败 · Error: West Rev2 inspection: temporary objects did not fully withdraw or stock state changed\n\nundefined !== '1'\n\n    at file:///workspace/scratch/c753729e0362/u01-g-return-heavy-sample/tests/u01-g-jade-bank-next-touch.mjs:95:9"
+    },
+    {
+      "builder": {
+        "files": 91,
+        "bytes": 22862321,
+        "sha256": "300d4cdb09fc53e5093045ca4137b55506410fb5eb22b50b8db9b61a4235ad50"
+      },
+      "why": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert(read.positive.blocked.some(b=>b.owner.startsWith(\"terrain.\")&&b.section===\"jade-protected-short-bore-rev2\"))\n\n    at file:///workspace/scratch/c753729e0362/u01-g-return-heavy-sample/tests/u01-g-jade-bank-next-touch.mjs:104:5"
+    }
+  ],
+  "railAndDrainage": "HOLD: no cuts applied, real buried track and original tree interaction not released; mobile/cold actual installation NOT RUN",
+  "android": "NOT RUN"
+}

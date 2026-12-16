@@ -10,6 +10,7 @@ assert(web&&out);
 const json=f=>JSON.parse(read(f)),sha=b=>createHash("sha256").update(b).digest("hex");
 const manifest=json(web+".receipt.json"),files=new Map(),west=json("studio/examples/m02/jade-west-return.geometry.json"),
  dock=west.construction.stops[0],bank=manifest.source.jadeBankConstruction;
+const inspect=manifest.source.westProbe;
 assert(bank&&bank.externalClosed);
 const inventory=readdirSync(web,{recursive:true}).sort().flatMap(name=>{
  const p=join(web,name),st=lstatSync(p);assert(!st.isSymbolicLink());
@@ -18,7 +19,8 @@ const inventory=readdirSync(web,{recursive:true}).sort().flatMap(name=>{
 });
 assert.deepEqual(manifest.result,{files:inventory.length,bytes:inventory.reduce((a,f)=>a+f.bytes,0),sha256:sha(JSON.stringify(inventory))});
 const ORIGIN="https://appassets.androidplatform.net",old="windstars.save.2",ordinary="windstars.u01-g-copy-v2."+old,
- copy="windstars.u01-g-jade-bank-next-copy-v2."+old;
+ previousBank="windstars.u01-g-jade-bank-next-copy-v2."+old,
+ copy=inspect?"windstars.u01-west-rev2-inspect-copy-v2."+old:previousBank;
 const MIME={".html":"text/html",".js":"application/javascript",".css":"text/css",".json":"application/json",".glb":"model/gltf-binary",".png":"image/png",".wasm":"application/wasm",".ktx2":"image/ktx2"};
 const spawn=[138.8344268798828,8.00416,200.28009],fixture={worldId:"windstars",saveSchemaVersion:2,
  unlocked:["windstars.base.site.meadow","windstars.base.site.mirror","windstars.base.site.jade"],
@@ -86,7 +88,7 @@ async function drive(key,match,name,others){
 }
 try{
  await audit.goto(ORIGIN+"/fixture.html");
- await audit.evaluate(({old,ordinary,source,legacy})=>{localStorage.setItem(old,source);localStorage.setItem(ordinary,legacy);},{old,ordinary,source,legacy});
+ await audit.evaluate(({old,ordinary,source,legacy,previousBank,inspect})=>{localStorage.setItem(old,source);localStorage.setItem(ordinary,legacy);if(inspect)localStorage.setItem(previousBank,legacy);},{old,ordinary,source,legacy,previousBank,inspect});
  p.on("pageerror",e=>witness.faults.push(e.message));
  await p.goto(ORIGIN+"/index.html",{waitUntil:"domcontentloaded"});
  await p.waitForFunction(()=>document.body.dataset.ready==="1"||document.querySelector("#loading")?.textContent?.includes("加载失败"),null,{timeout:150000});
@@ -95,6 +97,20 @@ try{
  log("existing West bank walking landing",init);
  assert(Math.hypot(...init.p.map((v,i)=>v-spawn[i]))<.05);
  assert.equal(init.water,"8b1d6f210044e50b3dde0d760ab8f803b54a84dc8e8ab0c0c712d799d07d1645");
+ if(inspect){
+    const read=await p.locator("#world").evaluate(w=>JSON.parse(w.dataset.m02WestRev2Inspection??"null"));
+    log("inspection raw native read before test gates",read);
+    assert(read?.result.startsWith("PASS scoped mount")&&read.withdrawn===read.positive.mountedTransient);
+    assert(read.trafficAuthorized===false&&read.originalTerrainUnchanged&&read.riderPoseUnchanged);
+    assert(read.positive.groundRays.some(q=>q.section==="jade-protected-short-bore-rev2"&&q.aboveActualChassisLowerM>.10));
+    assert(read.positive.cutApplied===false&&read.positive.branchStillClosed&&read.positive.partsValidated>2300);
+    assert(init.owners.length===5&&init.v===0&&init.phase==="walk"&&init.body);
+    const keys=await p.evaluate(keys=>keys.map(k=>localStorage.getItem(k)),[old,ordinary,previousBank,copy]);
+    assert.equal(keys[0],source);assert.equal(keys[1],legacy);assert.equal(keys[2],legacy);assert(keys[3]);
+    assert.deepEqual(witness.faults,[]);
+    log("exact production native world assembled, old terrain/pine/bumper observed, withdrawn before play",read);
+    witness.result="PASS temporary production assembly/rollback; west transport HOLD";flush();
+ }else{
  const top=await walk([142.52999,200.30002],.24);assert(top.p[1]>9);
  await walk([142.5299,201.58]);
  await walk([dock.platform.center[0],dock.platform.center[2]],.32);
@@ -134,5 +150,6 @@ try{
  assert.deepEqual(witness.faults,[]);
  witness.result=bank.withheld?"EXPECTED OLD LIMIT":"PASS guarded Jade West three internal seams only";
  witness.saveIsolation="original v2 and original G copies unchanged";
+ }
 }catch(e){witness.error=String(e.stack??e);process.exitCode=1;}
 finally{flush();await browser.close();}

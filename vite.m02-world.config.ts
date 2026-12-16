@@ -59,6 +59,9 @@ if(!["","1"].includes(jadeBank)||!["","1"].includes(jadeWithhold)||jadeWithhold&
     createHash("sha256").update(readFileSync("studio/examples/m02/jade-s43-return-jade-bank-south-outer.candidate.json")).digest("hex")!=="8ddd77b2f59972033a7395616715042383df590a420a33aa88e92ee919df613b"||
     createHash("sha256").update(readFileSync("studio/examples/m02/jade-s43-return-jade-pine-bypass.candidate.json")).digest("hex")!=="d9a93d69e02f5e4486f609c398f7a63462aa12e8495cd06d00dd0f514d1d8de3"))
  throw Error("Jade bank must be an isolated verified geometry pair without other mechanical owner");
+const westInspect=process.env.WS_U01_WEST_REV2_INSPECT??"";
+if(!["","1"].includes(westInspect)||westInspect&&(jadeBank!=="1"||jadeWithhold||!joint||!dual||manualGLift||labS43))
+ throw Error("West Rev2 inspection requires the original real Jade pine construction stop in a private G build");
 const layout=process.env.WS_M02_TEMPLATE??"", obstruction=process.env.WS_M02_TEMPLATE_OBSTRUCTION??"";
 const through=process.env.WS_M02_THROUGH??"";
 if(!["","1"].includes(through)||through&&(layout||obstruction))throw Error("Invalid M02 through preview selector");
@@ -113,6 +116,7 @@ export default defineConfig({
     'import.meta.env.VITE_WS_U01_G_S43':JSON.stringify(labS43),
     'import.meta.env.VITE_WS_U01_S43_FRONT':JSON.stringify(s43front),
     'import.meta.env.VITE_WS_U01_S43_NEXT':JSON.stringify(s43next),
+    'import.meta.env.VITE_WS_U01_WEST_REV2_INSPECT':JSON.stringify(westInspect),
     'import.meta.env.VITE_WS_U01_JADE_BANK_NEXT':JSON.stringify(jadeBank),
     'import.meta.env.VITE_WS_U01_JADE_BANK_WITHHOLD':JSON.stringify(jadeWithhold),
     'import.meta.env.VITE_WS_U01_S43_NEXT_WITHHOLD':JSON.stringify(s43withhold),

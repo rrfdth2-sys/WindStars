@@ -42,6 +42,20 @@ try{
    assert.equal(sha(clean),cleanSeal);write(to,clean,{flag:"wx",mode:0o600});
   }else cpSync(join(vetted,name),to,{errorOnExist:true});
  }
+ let westProbe;
+ if(process.env.WS_U01_WEST_REV2_INSPECT==="1"){
+   const raw=process.env.WS_U01_WEST_REV2_DATA;
+   assert(raw&&g&&process.env.WS_U01_JADE_BANK_NEXT==="1","native inspection requires verified sealed G and explicit Forge input directory");
+   const spec=json("src/cartography/m02-west-rev2-inspection.json");
+   westProbe={scope:"MOUNT_AND_REMOVE_BEFORE_PLAY",cuts:false,traffic:false,recipe:sha(read("src/cartography/m02-west-rev2-inspection.json")),sources:spec};
+   for(const {id,sha256} of spec){
+      const from=join(raw,"m02-"+id+".json"),name="v01f/west-inspect/"+id+".json",to=join(pub,name);
+      const content=read(from);assert.equal(sha(content),sha256,"wrong exact western Forge payload: "+id);
+      mkdirSync(dirname(to),{recursive:true});write(to,content,{flag:"wx",mode:0o600});
+      approved.push({name,bytes:content.length,sha256});
+   }
+   approved.sort((a,b)=>a.name<b.name?-1:a.name>b.name?1:0);
+ }
  let variant;
  if(flora) {
    assert.equal(process.env.WS_M02_DUAL,"1","U01 only dresses the sealed dual private candidate");
@@ -77,6 +91,7 @@ try{
  }
  const gManual=process.env.WS_U01_G_MANUAL_LIFT==="1";
  const receipt={scope:"ISOLATED WEB ONLY",source:{world:expectedField,earlierWeb:expectedWeb,
+   ...(westProbe?{westProbe}:{}),
    ...(variant?{surfaceFlora:variant.fingerprint}:{}),
    ...(regional?{regional}:{}),
    ...(g?{saveScope:gManual?"read-only-v2-to-u01-g-lift-optin":"read-only-v2-to-u01-g-v1",sceneryDerivative:cleanSeal}:process.env.WS_U01_V2_COPY==="1"?{saveScope:"read-only-v2-to-sandbox-v1"}:{}),
