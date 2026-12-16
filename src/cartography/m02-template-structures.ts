@@ -13,7 +13,7 @@ type Shore={rows:readonly EarthRow[];span:readonly [number,number];beamDepthM:nu
 const spanMeshes=new Set<string>();
 export const mountedTemplateBridges=()=>spanMeshes.size;
 
-function sharedMesh(scene:T.Scene,phys:Physics,id:string,v:number[],f:number[],color:number){
+function sharedMesh(scene:T.Scene|T.Group,phys:Physics,id:string,v:number[],f:number[],color:number){
  if(!v.length||!f.length)throw Error("M02 missing visible and physical structure "+id);
  const geometry=new T.BufferGeometry();geometry.setAttribute("position",new T.Float32BufferAttribute(v,3));geometry.setIndex(f);geometry.computeVertexNormals();
  const m=new T.Mesh(geometry,new T.MeshLambertMaterial({color,side:T.DoubleSide}));m.name=id;scene.add(m);
@@ -31,7 +31,7 @@ function slice(rows:readonly EarthRow[],length:number,start:number,end:number){
  return [section(start),...rows.slice(a,b),section(end)];
 }
 
-function mountClosedBeam(scene:T.Scene,phys:Physics,id:string,rows:readonly EarthRow[],depth:number){
+export function mountClosedBeam(scene:T.Scene|T.Group,phys:Physics,id:string,rows:readonly EarthRow[],depth:number){
  const vertices:number[]=[],faces:number[]=[];
  if(!Number.isFinite(depth)||depth<.18||depth>.75)throw Error("M02 invalid supported beam depth");
  for(const [i,{left,right}] of rows.entries()){

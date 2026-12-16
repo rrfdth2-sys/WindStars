@@ -8,8 +8,8 @@ export type EarthStrip={id:string;stopId?:string;kind:"formation"|"platform"|"ap
 const palette={formation:0x655e51,platform:0x775e45,approach:0x8a775b};
 const V=T.Vector3;
 export function mountM02Earthwork(scene:T.Scene,phys:Physics,strips:readonly EarthStrip[],
- platforms:readonly WorldRailPlatform[]):WorldRailInfrastructure{
- if(!strips.some(s=>s.kind==="formation")||!strips.length||strips.length>18||platforms.length<2||platforms.length>12)
+ platforms:readonly WorldRailPlatform[],closedApproachOnly=false):WorldRailInfrastructure{
+ if(!strips.some(s=>s.kind==="formation")||!strips.length||strips.length>18||(closedApproachOnly?platforms.length!==0||strips.some(s=>s.kind!=="formation"):platforms.length<2||platforms.length>12))
    throw Error("M02 requires actually surveyed formation and both platforms");
  const root=new T.Group();root.name="m02.workshop.surveyed-earthwork";
  const floors=new Map<string,Set<R.Collider>>(),all=new Set<R.Collider>(),seen=new Set<string>();

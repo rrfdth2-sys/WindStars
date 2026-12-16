@@ -14,9 +14,9 @@ export type RailStop="RUN"|"BERTH"|"BRAKE"|"EMERGENCY"|"OBSTACLE"|"QUERY_FAULT"|
 const clamp=(x:number,lo:number,hi:number)=>Math.max(lo,Math.min(hi,x));
 const approach=(x:number,y:number,max:number)=>x+clamp(y-x,-max,max);
 export function createRailCart(line:RailLine,query:RailProbe,{explicitChoice=false,fixedLane=null,startM=line.homeM,
-  speedLimitMps=railCartPreset.maxForwardMps,scopedStop,localReverse,endContinuous=false}:{
+  speedLimitMps=railCartPreset.maxForwardMps,scopedStop,localReverse,endContinuous=false,reverseContinuous=false}:{
   explicitChoice?:boolean;fixedLane?:RailBranch|null;startM?:number;speedLimitMps?:number;scopedStop?:()=>number|null;
-  endContinuous?:boolean;localReverse?:{minimum:(s:number)=>number|null;maxMps:number};
+  endContinuous?:boolean;reverseContinuous?:boolean;localReverse?:{minimum:(s:number)=>number|null;maxMps:number};
 }={}) {
   const cfg=railCartPreset;
   let branch:RailBranch=fixedLane??"main", arm:RailOrder="brake", direction:1|-1=1;
@@ -24,7 +24,7 @@ export function createRailCart(line:RailLine,query:RailProbe,{explicitChoice=fal
   let s=startM,prev=s,v=0,travelM=0,tick=0,brake=1,reason:RailStop="BRAKE",blockedBy:string|null=null;
   let denied="",safetyInterventions=0;
   const route=()=>line.routes[branch];
-  const berth=()=>{const n=scopedStop?.();return typeof n==="number"&&Number.isFinite(n)&&n>=startM&&n<=route().berthM?n:route().berthM;};
+  const berth=()=>{const n=scopedStop?.();return typeof n==="number"&&Number.isFinite(n)&&n>=(reverseContinuous?0:startM)&&n<=route().berthM?n:route().berthM;};
   const footprint=cfg.occupiedHalfM+1.2;
   const switchStopM=line.switchM-footprint-.65;
   if(explicitChoice&&switchStopM<line.homeM+1)throw Error("rail: no stopping berth before the turnout");
@@ -89,7 +89,7 @@ export function createRailCart(line:RailLine,query:RailProbe,{explicitChoice=fal
     const target=Math.min(max, Math.sqrt(2*1.12*gap), Math.max(.15,gap*1.30));
     const speed=Math.abs(v);
     const grade=-r.at(s).tangent[1]*cfg.gravityFeel;
-    const stopClose=gap<=(endContinuous&&sign===1&&!blocker?1e-7:.024);
+    const stopClose=gap<=((endContinuous&&sign===1||reverseContinuous&&sign===-1)&&!blocker?1e-7:.024);
     // Grip takes time to build on manual brake; an immediate bounded safety
     // brake has no ramp on an obstruction, limit, or emergency.
     brake=approach(brake,arm==="brake"?1:0,dt/cfg.brakeRampS);
@@ -113,7 +113,7 @@ export function createRailCart(line:RailLine,query:RailProbe,{explicitChoice=fal
         if(actual.blockerId){safetyInterventions++;freeze("OBSTACLE",actual.blockerId);return;}
       }catch{freeze("QUERY_FAULT",null);return;}
       s+=delta;travelM+=delta;
-      if(endContinuous&&sign===1&&delta>0&&Math.abs(s-end)<1e-7)next=0;
+      if((endContinuous&&delta>0||reverseContinuous&&delta<0)&&Math.abs(s-end)<1e-7)next=0;
     }
     if(blocker&&next===0&&arm!=="emergency")arm="brake";
     v=next;blockedBy=blocker;

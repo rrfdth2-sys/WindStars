@@ -3,7 +3,7 @@ import {mountRailWorldPainter} from "../map";
 import type {mountWorldRail} from "./m02-world-ride";
 type RailService=Awaited<ReturnType<typeof mountWorldRail>>;
 export function bindM02Map(service:RailService){return bindM02Maps([service]);}
-export function bindM02Maps(services:readonly RailService[]){
+export function bindM02Maps(services:readonly Pick<RailService,"map">[]){
   mountRailWorldPainter((context,layer,w,h,project,full)=>{
     const view:RailAtlasView={scope:"world",layer,w,h,project,circle:!full}, sums=[0,0,0];
     const routeOwners:string[]=[];
