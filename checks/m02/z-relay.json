@@ -1,0 +1,715 @@
+{
+  "schema": "windstars.m02.z-relay.proof.v1",
+  "verifiedAtUtc": "2026-12-16T02:41:29.665Z",
+  "status": "PASS isolated, HOLD route admission",
+  "source": "9f2c9d29dd804496be16747c779feb3adfe70358",
+  "sourceTree": "e40256ffcc4c55b5f98facbd26875e09dd4fb45c",
+  "base": "13dd7e8c691882fd68c61612c457d6f26f8643f9",
+  "scope": "Separate B rig. No surveyed placement, world edges, B25 write or release. Production Vite build of the isolated test entry only.",
+  "geometry": {
+    "schema": "windstars.forge.rail.z-relay.v1",
+    "id": "m02.z.reserve",
+    "revision": 1,
+    "risesM": [
+      8,
+      8,
+      3.73
+    ],
+    "deckLengthM": 5.55,
+    "deckWidthM": 2.5,
+    "spanM": 6.45,
+    "leadM": 7.5,
+    "gaugeM": 1.06
+  },
+  "surveySha256": "6a422c5a03c6497bc89316dc9ade854be0a35dac4ce7f9464da6578f5612c838",
+  "convention": "Local metres, x right and y up. Stage indices are zero-based. 2nd shaft at x=-12m, 3rd over 1st at x=0. Middle shaft exits at the entry end after a braked reversal. Both intermediate runs have aligned rail heads and real supported decks.",
+  "limits": [
+    "1.06m loaded lift only. 2–12 stages, end rises 1.6–8m, middle 4.5–8m for stacked gate clearance. Only the 3-stage sample made a powered round trip.",
+    "Checks steel coverage across a ±9mm footprint, not forces. Host traction on fixed runs, mounted lift Y in vertical custody, one Rapier step. Seat initially occupied. No boarding validation or save restoration.",
+    "This isolated flat pad does not verify terrain, approach clearances or actual system-level U01 travel, Android, thermal or performance. World connection remains HOLD. No changes to B25."
+  ],
+  "replay": {
+    "commands": [
+      "node_modules/.bin/tsc --noEmit --pretty false",
+      "node_modules/.bin/tsc --target ES2022 --module ESNext --moduleResolution Bundler --strict --skipLibCheck --resolveJsonModule --noEmit src/vite-env.d.ts tests/m02-z-web.ts",
+      "node tools/forge.mjs z-relay",
+      "node tests/m02-z-relay.mjs",
+      "node tests/m02-loaded-lift.mjs",
+      "node tests/m02-lift-dock-window.mjs",
+      "M02_LIORA=<approved-local-liora.glb> CHROMIUM_BIN=<local-chromium> node tests/m02-z-web.mjs",
+      "M02_LIFT_PROFILE=wide CHROMIUM_BIN=<local-chromium> node tests/m02-loaded-lift-browser.mjs"
+    ],
+    "observedExitCodes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "environment": {
+      "node": "v24.24.0",
+      "versions": {
+        "typescript": "5.9.3",
+        "vite": "6.4.6",
+        "three": "0.180.0",
+        "playwright": "1.66.0",
+        "@dimforge/rapier3d-compat": "0.17.3"
+      }
+    },
+    "assets": {
+      "tests/m02-z-web.html": "8cf8366ca160587685f54cdf0fa39d075cdf0719f508594de9c527fbbd60e822",
+      "assets/m02-z-web-Bs1sgkky.js": "85de2267ebaebede11ef8d9f824281c8ba8addfd85cc1d219784a9cc580915e3"
+    },
+    "observedGui": "1/60 s physical step, 32 fixed steps/render in test mode, 880×510 viewport except stage-two 1540×944. Touch timing affects idle samples, intervention positions and frame hashes. Not a real-time FPS benchmark.",
+    "privateFrame": "WindStars-M02B-Z-Relay-WebGL.png = captures.stage-two (raw WebGL page, no editing). Not committed; original Liora model already in approved local cache only."
+  },
+  "failureHistory": [
+    "Endpoint assembled from nominal width exceeded compiled rail arc length by floating-point rounding. Anchor at actual compiled length.",
+    "Full-flush deck beams obstructed external stroke sweeps (7,4,1). Recessed structural beam ends 50mm, did not filter hits or move the rails.",
+    "First unsuppressed last-step pin: 3 of 1278 upward moving steps lost full retraction. A stopped speed was still accompanied by a residual upstroke of 2.4653mm within the 12mm alignment zone.",
+    "A and B now share exactly the same dy===0 && v===0 mechanical send gate and the same independent boltExtensionM readback. Terminal motion then positive extension, full lock, gate, wheel clear and traction verified on each trip."
+  ],
+  "commonGuardSha256": "9cf876df7514868f8e2a0c572c2e6c2d006fb9f187d337eec5bd71d18890e101",
+  "negativeAndAlternateGeometry": {
+    "scope": "Node + Rapier isolated negative/preflight only",
+    "fingerprint": "73a6252a1da216ad1ee4232956b5eca0cfeae8ba22c71281bf9040f523dd546b",
+    "variants": [
+      {
+        "risesM": [
+          6,
+          7
+        ],
+        "fixedSolids": 140,
+        "strokes": 104,
+        "scope": "static preflight only"
+      },
+      {
+        "risesM": [
+          6,
+          7,
+          5,
+          4
+        ],
+        "fixedSolids": 230,
+        "strokes": 208,
+        "scope": "static preflight only"
+      }
+    ],
+    "refusals": [
+      "over8",
+      "shortUpperClearance",
+      "zeroStage",
+      "missing",
+      "badGauge",
+      "narrow",
+      "shortSpan",
+      "notFinite",
+      "opposite",
+      "elevation",
+      "no-grant",
+      "stale",
+      "foreign",
+      "occupied",
+      "changed-profile",
+      "missing-pier",
+      "displaced-head",
+      "missing-deck",
+      "rider-lost",
+      "occupied-midflight"
+    ],
+    "custodyRevocation": {
+      "fromM": 0.9027777528762817,
+      "stopM": 1.4616528367996215,
+      "locked": true,
+      "level": 0,
+      "railGrant": null
+    }
+  },
+  "legacyStraightThrough": {
+    "controller": {
+      "scope": "L1 isolated real Rapier geometry/support witness; core has no production host integration and routes NOT REGISTERED",
+      "riseM": 20.58,
+      "summary": {
+        "bodyPoseErrorM": 0.0000015258789063388178,
+        "maxStepM": 0.02,
+        "steps": 2341,
+        "unsupported": 0
+      },
+      "negative": 10,
+      "webTouch": "NOT RUN",
+      "Android": "NOT RUN"
+    },
+    "portWindow": {
+      "scope": "L1 rule reproduction only",
+      "unscoped": {
+        "phase": "fault",
+        "y": 0.014638888888888887,
+        "traction": null
+      },
+      "stationaryOnly": {
+        "phase": "dock",
+        "y": 19.73,
+        "traction": "high"
+      }
+    },
+    "wideWeb": {
+      "scope": "isolated real Chromium/WebGL + native Physics/Rapier actuator and rider mock, NOT production game or certified landings",
+      "up": [
+        19.730000457763673,
+        1320
+      ],
+      "down": [
+        -8.940696655246327e-10,
+        2552
+      ],
+      "loadedCycles": [
+        [
+          19.730000457763673,
+          -8.940696655246327e-10
+        ]
+      ],
+      "upperRailGapM": [
+        0.010500095367431683,
+        0.010500095367431683
+      ],
+      "lowerRailGapM": [
+        0.010500095367431683,
+        0.010500095367431683
+      ],
+      "maxDeltaM": 0.02,
+      "maxFollowM": 7.629394522812305e-7,
+      "powerLossStopM": 1.9980417108535766
+    }
+  },
+  "productionWeb": {
+    "scope": "Isolated production Vite fixture: existing Three Character, native Physics/Rapier, cart envelope + test shell. No game-world rail connection.",
+    "browser": "158.0.8127.0",
+    "softwareRenderer": "SwiftShader",
+    "screen": {
+      "width": 880,
+      "height": 510
+    },
+    "actor": "1fe99a8d6badd1eeaeeadf9f8bfe9e60318dccf594b793dfaaf34397f5ef7e9e",
+    "webgl2": true,
+    "fingerprint": "73a6252a1da216ad1ee4232956b5eca0cfeae8ba22c71281bf9040f523dd546b",
+    "registeredPreviewRuns": 4,
+    "ports": 8,
+    "worldEdges": 0,
+    "preflight": [
+      [
+        52,
+        0
+      ],
+      [
+        52,
+        0
+      ],
+      [
+        52,
+        0
+      ]
+    ],
+    "plinthContacts": [
+      4,
+      4,
+      4
+    ],
+    "roundTrip": {
+      "events": [
+        {
+          "tick": 964,
+          "kind": "capture",
+          "stage": 0,
+          "level": 0,
+          "x": 0,
+          "y": -8.940696655246327e-10,
+          "gaps": [
+            0.010500020861625714,
+            0.010500020861625714
+          ]
+        },
+        {
+          "tick": 1570,
+          "kind": "release",
+          "stage": 0,
+          "level": 1,
+          "x": 0,
+          "y": 8,
+          "gaps": [
+            0.010500110268592877,
+            0.010500110268592877
+          ]
+        },
+        {
+          "tick": 2266,
+          "kind": "capture",
+          "stage": 1,
+          "level": 1,
+          "x": -12,
+          "y": 7.999999961853027,
+          "gaps": [
+            0.010499871850013776,
+            0.010499871850013776
+          ]
+        },
+        {
+          "tick": 2872,
+          "kind": "release",
+          "stage": 1,
+          "level": 2,
+          "x": -12,
+          "y": 16,
+          "gaps": [
+            0.010499871850013776,
+            0.010499871850013776
+          ]
+        },
+        {
+          "tick": 3581,
+          "kind": "capture",
+          "stage": 2,
+          "level": 2,
+          "x": 0,
+          "y": 15.999999961853028,
+          "gaps": [
+            0.010500110268592877,
+            0.010500110268592877
+          ]
+        },
+        {
+          "tick": 3974,
+          "kind": "release",
+          "stage": 2,
+          "level": 3,
+          "x": 0,
+          "y": 19.73,
+          "gaps": [
+            0.010500020861625714,
+            0.010500020861625714
+          ]
+        },
+        {
+          "tick": 4504,
+          "kind": "arrive",
+          "stage": -1,
+          "level": 3,
+          "x": 8.575000000000003,
+          "y": 19.73,
+          "gaps": []
+        },
+        {
+          "tick": 5760,
+          "kind": "capture",
+          "stage": 2,
+          "level": 3,
+          "x": 0,
+          "y": 19.730000457763673,
+          "gaps": [
+            0.010500020861625714,
+            0.010500020861625714
+          ]
+        },
+        {
+          "tick": 6153,
+          "kind": "release",
+          "stage": 2,
+          "level": 2,
+          "x": 0,
+          "y": 16,
+          "gaps": [
+            0.010500110268592877,
+            0.010500110268592877
+          ]
+        },
+        {
+          "tick": 6849,
+          "kind": "capture",
+          "stage": 1,
+          "level": 2,
+          "x": -12,
+          "y": 15.999999961853028,
+          "gaps": [
+            0.010499871850013776,
+            0.010499871850013776
+          ]
+        },
+        {
+          "tick": 7455,
+          "kind": "release",
+          "stage": 1,
+          "level": 1,
+          "x": -12,
+          "y": 8,
+          "gaps": [
+            0.010499871850013776,
+            0.010499871850013776
+          ]
+        },
+        {
+          "tick": 8164,
+          "kind": "capture",
+          "stage": 0,
+          "level": 1,
+          "x": 0,
+          "y": 7.999999961853027,
+          "gaps": [
+            0.010500110268592877,
+            0.010500110268592877
+          ]
+        },
+        {
+          "tick": 8770,
+          "kind": "release",
+          "stage": 0,
+          "level": 0,
+          "x": 0,
+          "y": 0,
+          "gaps": [
+            0.010500020861625714,
+            0.010500020861625714
+          ]
+        },
+        {
+          "tick": 9300,
+          "kind": "arrive",
+          "stage": -1,
+          "level": 0,
+          "x": 8.575000000000003,
+          "y": 0,
+          "gaps": []
+        }
+      ],
+      "homeAfterReturn": [
+        {
+          "side": "low",
+          "free": true,
+          "home": true
+        },
+        {
+          "side": "low",
+          "free": true,
+          "home": true
+        },
+        {
+          "side": "low",
+          "free": true,
+          "home": true
+        }
+      ],
+      "minGapM": 0.010499871850013776,
+      "maxGapM": 0.010500110268592877,
+      "dockReads": [
+        {
+          "tick": 964,
+          "stage": 0,
+          "kind": "capture",
+          "side": 0,
+          "owner": "m02.z.reserve.cart",
+          "aligned": true,
+          "pinned": true,
+          "pinM": 0.20000005722045922,
+          "gateOpen": true,
+          "oppositeClosed": true,
+          "chockClear": true,
+          "stationary": true,
+          "traction": null
+        },
+        {
+          "tick": 1570,
+          "stage": 0,
+          "kind": "release",
+          "side": 1,
+          "owner": "m02.z.reserve.cart",
+          "aligned": true,
+          "pinned": true,
+          "pinM": 0.20000005722045877,
+          "gateOpen": true,
+          "oppositeClosed": true,
+          "chockClear": true,
+          "stationary": true,
+          "traction": "high"
+        },
+        {
+          "tick": 2266,
+          "stage": 1,
+          "kind": "capture",
+          "side": 0,
+          "owner": "m02.z.reserve.cart",
+          "aligned": true,
+          "pinned": true,
+          "pinM": 0.20000005722045922,
+          "gateOpen": true,
+          "oppositeClosed": true,
+          "chockClear": true,
+          "stationary": true,
+          "traction": null
+        },
+        {
+          "tick": 2872,
+          "stage": 1,
+          "kind": "release",
+          "side": 1,
+          "owner": "m02.z.reserve.cart",
+          "aligned": true,
+          "pinned": true,
+          "pinM": 0.20000005722045922,
+          "gateOpen": true,
+          "oppositeClosed": true,
+          "chockClear": true,
+          "stationary": true,
+          "traction": "high"
+        },
+        {
+          "tick": 3581,
+          "stage": 2,
+          "kind": "capture",
+          "side": 0,
+          "owner": "m02.z.reserve.cart",
+          "aligned": true,
+          "pinned": true,
+          "pinM": 0.200000057220459,
+          "gateOpen": true,
+          "oppositeClosed": true,
+          "chockClear": true,
+          "stationary": true,
+          "traction": null
+        },
+        {
+          "tick": 3974,
+          "stage": 2,
+          "kind": "release",
+          "side": 1,
+          "owner": "m02.z.reserve.cart",
+          "aligned": true,
+          "pinned": true,
+          "pinM": 0.200000057220459,
+          "gateOpen": true,
+          "oppositeClosed": true,
+          "chockClear": true,
+          "stationary": true,
+          "traction": "high"
+        },
+        {
+          "tick": 5760,
+          "stage": 2,
+          "kind": "capture",
+          "side": 1,
+          "owner": "m02.z.reserve.cart",
+          "aligned": true,
+          "pinned": true,
+          "pinM": 0.200000057220459,
+          "gateOpen": true,
+          "oppositeClosed": true,
+          "chockClear": true,
+          "stationary": true,
+          "traction": null
+        },
+        {
+          "tick": 6153,
+          "stage": 2,
+          "kind": "release",
+          "side": 0,
+          "owner": "m02.z.reserve.cart",
+          "aligned": true,
+          "pinned": true,
+          "pinM": 0.200000057220459,
+          "gateOpen": true,
+          "oppositeClosed": true,
+          "chockClear": true,
+          "stationary": true,
+          "traction": "low"
+        },
+        {
+          "tick": 6849,
+          "stage": 1,
+          "kind": "capture",
+          "side": 1,
+          "owner": "m02.z.reserve.cart",
+          "aligned": true,
+          "pinned": true,
+          "pinM": 0.20000005722045922,
+          "gateOpen": true,
+          "oppositeClosed": true,
+          "chockClear": true,
+          "stationary": true,
+          "traction": null
+        },
+        {
+          "tick": 7455,
+          "stage": 1,
+          "kind": "release",
+          "side": 0,
+          "owner": "m02.z.reserve.cart",
+          "aligned": true,
+          "pinned": true,
+          "pinM": 0.20000005722045922,
+          "gateOpen": true,
+          "oppositeClosed": true,
+          "chockClear": true,
+          "stationary": true,
+          "traction": "low"
+        },
+        {
+          "tick": 8164,
+          "stage": 0,
+          "kind": "capture",
+          "side": 1,
+          "owner": "m02.z.reserve.cart",
+          "aligned": true,
+          "pinned": true,
+          "pinM": 0.20000005722045877,
+          "gateOpen": true,
+          "oppositeClosed": true,
+          "chockClear": true,
+          "stationary": true,
+          "traction": null
+        },
+        {
+          "tick": 8770,
+          "stage": 0,
+          "kind": "release",
+          "side": 0,
+          "owner": "m02.z.reserve.cart",
+          "aligned": true,
+          "pinned": true,
+          "pinM": 0.20000005722045922,
+          "gateOpen": true,
+          "oppositeClosed": true,
+          "chockClear": true,
+          "stationary": true,
+          "traction": "low"
+        }
+      ],
+      "order": [
+        {
+          "stage": 0,
+          "terminal": 1508,
+          "lastDyM": 0.0024652777778335633,
+          "movingPinM": 9.536743394988889e-9,
+          "extend": 1509,
+          "pinM": 0.01190472602844217,
+          "pinned": 1525,
+          "opened": 1554,
+          "clear": 1569,
+          "grant": 1570
+        },
+        {
+          "stage": 1,
+          "terminal": 2810,
+          "lastDyM": 0.0024652777778335633,
+          "movingPinM": 9.536743394988889e-9,
+          "extend": 2811,
+          "pinM": 0.011904726028442614,
+          "pinned": 2827,
+          "opened": 2856,
+          "clear": 2871,
+          "grant": 2872
+        },
+        {
+          "stage": 2,
+          "terminal": 3912,
+          "lastDyM": 0.0010924729040393544,
+          "movingPinM": 9.536743172944284e-9,
+          "extend": 3913,
+          "pinM": 0.011904726028442392,
+          "pinned": 3929,
+          "opened": 3958,
+          "clear": 3973,
+          "grant": 3974
+        },
+        {
+          "stage": 2,
+          "terminal": 6091,
+          "lastDyM": -0.0010924729040388296,
+          "movingPinM": 9.536743172944284e-9,
+          "extend": 6092,
+          "pinM": 0.011904726028442392,
+          "pinned": 6108,
+          "opened": 6137,
+          "clear": 6152,
+          "grant": 6153
+        },
+        {
+          "stage": 1,
+          "terminal": 7393,
+          "lastDyM": -0.0024652777778345074,
+          "movingPinM": 9.536743394988889e-9,
+          "extend": 7394,
+          "pinM": 0.011904726028442614,
+          "pinned": 7410,
+          "opened": 7439,
+          "clear": 7454,
+          "grant": 7455
+        },
+        {
+          "stage": 0,
+          "terminal": 8708,
+          "lastDyM": -0.0024652777778345074,
+          "movingPinM": 9.536743394988889e-9,
+          "extend": 8709,
+          "pinM": 0.011904726028442614,
+          "pinned": 8725,
+          "opened": 8754,
+          "clear": 8769,
+          "grant": 8770
+        }
+      ],
+      "maxMovingPinM": 9.536743394988889e-9,
+      "fixedSteps": 9344,
+      "cartHandleStable": true,
+      "seatHandleStable": true,
+      "maxStepM": 0.020833969116210938,
+      "maxDxM": 0.020833969116210938,
+      "maxDyM": 0.020000457763671875,
+      "maxCabErrorM": 8.996035364007274e-7,
+      "maxSeatErrorM": 0.0000015880324016715925,
+      "totalHorizontalM": 82.29999923706055,
+      "totalVerticalM": 39.46000146865845,
+      "overlapAxes": 0,
+      "railTicksOnDeck": 0,
+      "lockedSteps": 2556,
+      "lockLoss": 0,
+      "wheelSamples": 37376,
+      "unsupported": 0,
+      "nearestSideM": 1.1449999809265137,
+      "nearestRoofM": 2.7774991512298586,
+      "headClearanceM": 0.23749915122985854,
+      "widthClearanceM": 0.48499998092651364,
+      "overlaps": 0,
+      "cartSweeps": 9808,
+      "pelvisErrorM": 3.552713678800501e-15,
+      "renderFrames": 292,
+      "drawsAtHome": 482,
+      "trianglesAtHome": 169552
+    },
+    "controls": {
+      "realTouches": 10,
+      "accepted": 10,
+      "brakedAtX": 5.130619104845053,
+      "singleStageM": 8,
+      "takeoverAtLockM": 16,
+      "cutStopM": 12.261958084106446,
+      "release": null,
+      "closed": [
+        true,
+        true
+      ],
+      "chocked": true
+    },
+    "saveScope": [
+      "windstars.m02-z-reserve.last-stop"
+    ],
+    "captures": {
+      "bridge": "a1dd1fc662daf8cc4f3a10f8408b0c082c7b07e0ff95573ac9afa4d59f53a651",
+      "stage-two": "3706b7b238b16480a6deb0a7ff844d6f068b093c3cec22bd808cbf2c81f7de03",
+      "summit": "350fac943fa32b8e46701a1b5b3de2e9b8f3b7be9abae5eda3f8e082d77e37cb",
+      "seated": "a8290f651eb44e7c7c6119c323aaa8831c1dfed68fd3adba1ec66231cb32371a"
+    },
+    "worldPlacement": "HOLD",
+    "worldSaveRestore": "NOT RUN",
+    "Android": "NOT RUN"
+  }
+}
