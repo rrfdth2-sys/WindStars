@@ -515,3 +515,8 @@ or an Android benchmark. Old-map B24 geometry and storage untouched.
 - 依次采用 3bd388c、91ec179。原 FIELD、CONTROL、三个构建开关和 chromium 路径同上。C 构建追加第三参 studio/examples/creekwind-dry-verges.json，输出 "$OUT/web-c"；D 另加 WS_U01_REGIONAL=1，仍带同一第三参，输出 "$OUT/web-d"。原 5f8dda3f 地形、水系、住宅、农田输入不换，C、D 无新增模型库条目、没有 33 个新模型。精确绑定见 checks/u01/scope-d.json，溪风村东岸装饰与既有 28 项按模型列出。
 - C 复现：WS_U01_JOINT=1 node tests/u01-surface-flora-web.mjs "$OUT/web" "$OUT/web-c" "$OUT/verge-c" "$FIELD/districts.json"。checks/u01/batches.json 保存有无 33 株的 U01 低画质实机位、图像指纹、完整接地轨迹、编译输入。不是手机帧率结论。
 - D 先 node tests/u01-rail-gates.mjs，再带全开关运行 node tests/u01-world-scope.mjs "$CONTROL" "$OUT/web-d" "$FIELD/districts.json"。实跑沿用原版 tests/m02-world-ride.mjs，选 WS_U01_REGIONAL_TEST=tide-ledge、mirror-lake、silver-ridge、creekwind、jade-south 之一，每次使用一个新的回执目录。检查非当班车辆、分层地图、原有现场位置、触屏摇杆、取消及保存；不把跨服务接通、终点往返或安卓验收算进抽测。
+
+### U01 D 五线生产触屏抽测
+- 同一实际离线候选 5a100c8f…，五个相互独立的旧 v2 格式存档，按原普通入口就近走到站台，触屏上车→巡航→打开本层地图→关闭后取消至静止。每次仅一车取得路权，其他四车未变；地表 9 站 / 17 边 / 4 车，地下 L−2 为 2 / 1 / 1。溪风走经停编辑器。旧槽原样。不是五线互通、全程往返或安卓验收。
+- 用 node tools/u01-regional-receipt.mjs checks/u01/scope-d.json NEW.json "$OUT"/d1-{tide-ledge,mirror-lake,silver-ridge,creekwind,jade-south} 复核并汇总。见 checks/u01/service-touch.json 与 batches.json。
+- 实图复审保留 HOLD：玉谷南西站启车时，第三人称前景树干与树冠遮住车上的角色。取首个运行采样后异步截图，画面速度 1.82 m/s，并非采样帧本身。只通过单一驾驶权与运行点测，未断言全程无遮挡。B25、正式准入、签发均未改动。

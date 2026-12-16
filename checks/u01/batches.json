@@ -664,7 +664,19 @@
       ]
     },
     "field": "C and D have byte-identical E09 instance lists and the original 68 non-bundled public files. Only one existing through-service link; ten other endpoints sealed.",
-    "status": "Build and scope gates only. See separate service and player replays for runtime claims."
+    "status": "Build and scope gates only. See separate service and player replays for runtime claims.",
+    "touch": {
+      "scope": "service-touch.json",
+      "harness": "7ca8b2d62b7cd346f24084db1874fe99d1aa7905",
+      "aggregator": "c2afc21745bcb98fb0fb612076a3814148cf3c5b",
+      "visualException": {
+        "status": "HOLD, third-person sightline only",
+        "service": "m02.jade-south",
+        "evidence": "jade-south-active.png",
+        "sha256": "4d7c8bcdfa49ca62d0492465b92b38d216a767b8fc3f412dfbc1816f35efe6b1",
+        "repro": "D Web, jade-south, yaw=0, new historic v2 launch fixture, walk to west station, board, auto to east. First motion sample s=4.80148 m; screenshot follows asynchronously, HUD 1.82 m/s. Close foreground tree blocks the rider. No vehicle collision or route failure observed in this sample. Do not treat service checks as camera clearance."
+      }
+    }
   },
   "rollback": "Remove WS_U01_REGIONAL and build the dual selector; omit the third builder argument to disable just the 33 instances. Prior exact Web inventories remain independent. No persistence migration.",
   "Android": "NOT RUN",

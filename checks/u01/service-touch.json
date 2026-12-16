@@ -1,0 +1,614 @@
+{
+  "schema": "windstars.u01.regional-touch/1",
+  "scopeSHA": "545f8964307f5629b123513bcc605ed37aab50e95f2cc66c3c393ab89f2dc906",
+  "web": {
+    "files": 81,
+    "bytes": 20967124,
+    "sha256": "5a100c8f91994579b19625a8838dcc858f847e8a76864bc25048dbc540826ca5"
+  },
+  "method": "Per service: one synthetic, historic v2 approach in a fresh browser context, production WebGL, regular joystick, touch boarding, selected cruise in motion, native layer Atlas pause and confirmed cancellation. Four other services idle. Separate origins, no transfer or full-length claim.",
+  "status": "PASS per-service touch / one build",
+  "traces": [
+    {
+      "service": "m02.tide-ledge",
+      "raw": "a5424e4fab707833f067b489832c5f4db91a1391c523a6895825575737dbba54",
+      "client": "158.0.8127.0",
+      "renderer": "Chromium ANGLE SwiftShader",
+      "harness": "b592f85d2bab2077effd268d083e4c8a391b405c0d6041a20f46a9c662208d2f",
+      "routeSHA": "53a7fa6607fdf330342622121c2a575f4d151f1fd4c7330f3473d2365d24e03a",
+      "workSHA": "6e5efc8b96ac8943ec52e14968069367bb878d0ecfd60e190cab05b3f8d0413f",
+      "result": "PASS joint production touch tide-ledge",
+      "faults": [],
+      "snapshots": {
+        "tide-ledge-active": "019c5f21d7563f9b71cbc387fe842b28a80727181f580cecbaafd2d61621f9c1",
+        "tide-ledge-atlas": "571093d7b6f41bd8460b717fef0b7a8182ba32e1e2fdd6bb4eec3cbb4df0de9a"
+      },
+      "walkTouchSamples": 52,
+      "motionSamples": 20,
+      "protectedMount": {
+        "jade": "86fd3ed444e27c5d9d36268a3f5f31801be7600c9569ed321f056aeb6d4a1e6f",
+        "lake": "222af4fc92f76118035f803101399f753f8027de23ed5b6ad792698829648d30",
+        "contacts": {
+          "m02.silver-ridge": {
+            "layer": "L0",
+            "oldCollidersUnchanged": 784,
+            "contacts": 642,
+            "maxGroundErrorM": 0.00006407188930168672,
+            "newFloorAndSupportBodies": 10
+          },
+          "m02.tide-ledge": {
+            "layer": "L-2",
+            "oldCollidersUnchanged": 797,
+            "contacts": 286,
+            "maxGroundErrorM": 0,
+            "newFloorAndSupportBodies": 10
+          }
+        },
+        "oldColliders": 810,
+        "shore": "m02.mirror-lake.shore"
+      },
+      "originalSlots": "PASS original v2 slots unchanged; current native berth region and L-2",
+      "saveIdentity": {
+        "region": "windstars.base.network.tide-hall",
+        "layer": "L-2",
+        "xyz": [
+          5.648460388183594,
+          0.4261347198486334,
+          0.7600250244140625
+        ],
+        "yaw": 0
+      },
+      "initialPlayer": [
+        -101,
+        -25.9879,
+        -200
+      ],
+      "moveSample": {
+        "s": 3.05654,
+        "v": 1.66069,
+        "player": [
+          -99.34346,
+          -24.937,
+          -196.22
+        ],
+        "cart": [
+          -99.16346,
+          -25.936,
+          -196.22
+        ],
+        "target": "m02.tide-ledge.b",
+        "owners": [
+          [
+            "m02.creekwind-south",
+            3.6,
+            0,
+            0
+          ],
+          [
+            "m02.jade-south",
+            3.6,
+            0,
+            0
+          ],
+          [
+            "m02.silver-ridge",
+            3.6,
+            0,
+            0
+          ],
+          [
+            "m02.tide-ledge",
+            3.0565429232157793,
+            1.660693238999802,
+            1
+          ],
+          [
+            "m02.mirror-lake",
+            3.6,
+            0,
+            0
+          ]
+        ],
+        "mode": "1.66 m/s · 自动前往 潮汐廊站"
+      },
+      "map": {
+        "layer": "L-2",
+        "actual": "2/1/1",
+        "selected": [
+          "m02.tide-ledge"
+        ]
+      },
+      "afterCancel": {
+        "s": 10.93783,
+        "v": 0,
+        "target": null,
+        "queries": 4225,
+        "continuousSteps": 303,
+        "maxStepM": 0.05166667,
+        "idleUntouched": 4
+      }
+    },
+    {
+      "service": "m02.mirror-lake",
+      "raw": "5b8d979539f41dcce61c024f7c313f6c8227be39c4f34d6068bad67cfa3a2359",
+      "client": "158.0.8127.0",
+      "renderer": "Chromium ANGLE SwiftShader",
+      "harness": "b592f85d2bab2077effd268d083e4c8a391b405c0d6041a20f46a9c662208d2f",
+      "routeSHA": "04539160a7ba680648ff5739af9801cdfe24e62e8e6c7c9f17ac0439ced94819",
+      "workSHA": "7998abd951289231f86cd5310e8d29a09c944b45cfa069e0f65e66529d965e3c",
+      "result": "PASS joint production touch mirror-lake",
+      "faults": [],
+      "snapshots": {
+        "mirror-lake-active": "08ec4228c70ded37c31edb037cd5b49d213b9d98a1fe84e9430d69b6d804d756",
+        "mirror-lake-atlas": "3f6914e031b98357e57d11235309c6325070a991c2c6262a6d42109f73274004"
+      },
+      "walkTouchSamples": 53,
+      "motionSamples": 40,
+      "protectedMount": {
+        "jade": "86fd3ed444e27c5d9d36268a3f5f31801be7600c9569ed321f056aeb6d4a1e6f",
+        "lake": "222af4fc92f76118035f803101399f753f8027de23ed5b6ad792698829648d30",
+        "contacts": {
+          "m02.silver-ridge": {
+            "layer": "L0",
+            "oldCollidersUnchanged": 784,
+            "contacts": 642,
+            "maxGroundErrorM": 0.00006407188930168672,
+            "newFloorAndSupportBodies": 10
+          },
+          "m02.tide-ledge": {
+            "layer": "L-2",
+            "oldCollidersUnchanged": 797,
+            "contacts": 286,
+            "maxGroundErrorM": 0,
+            "newFloorAndSupportBodies": 10
+          }
+        },
+        "oldColliders": 810,
+        "shore": "m02.mirror-lake.shore"
+      },
+      "originalSlots": "PASS original v2 slots unchanged; current native berth region and L0",
+      "saveIdentity": {
+        "region": "windstars.base.site.mirror",
+        "layer": "L0",
+        "xyz": [
+          54.762447357177734,
+          3.267730594040906,
+          -134.53859329223633
+        ],
+        "yaw": 0
+      },
+      "initialPlayer": [
+        32.90701,
+        4.06456,
+        -80.81495
+      ],
+      "moveSample": {
+        "s": 4.80148,
+        "v": 1.62495,
+        "player": [
+          39.3873,
+          4.22777,
+          -60.26187
+        ],
+        "cart": [
+          39.52864,
+          3.22877,
+          -60.15042
+        ],
+        "target": "m02.mirror-lake.east-bank",
+        "owners": [
+          [
+            "m02.creekwind-south",
+            3.6,
+            0,
+            0
+          ],
+          [
+            "m02.jade-south",
+            3.6,
+            0,
+            0
+          ],
+          [
+            "m02.silver-ridge",
+            3.6,
+            0,
+            0
+          ],
+          [
+            "m02.tide-ledge",
+            1.8,
+            0,
+            0
+          ],
+          [
+            "m02.mirror-lake",
+            4.801484180845278,
+            1.6249479073858748,
+            1
+          ]
+        ],
+        "mode": "1.62 m/s · 自动前往 浮岛湾站"
+      },
+      "map": {
+        "layer": "L0",
+        "actual": "9/17/4",
+        "selected": [
+          "m02.mirror-lake"
+        ]
+      },
+      "afterCancel": {
+        "s": 14.09047,
+        "v": 0,
+        "target": null,
+        "queries": 5933,
+        "continuousSteps": 328,
+        "maxStepM": 0.05166667,
+        "idleUntouched": 4
+      }
+    },
+    {
+      "service": "m02.silver-ridge",
+      "raw": "688fd97438a5ad65a188e1d5b485a892334a394b168089cee09d89d3249f4dd7",
+      "client": "158.0.8127.0",
+      "renderer": "Chromium ANGLE SwiftShader",
+      "harness": "b592f85d2bab2077effd268d083e4c8a391b405c0d6041a20f46a9c662208d2f",
+      "routeSHA": "4575829d42b1f5e907e7481d341862c3d6d603ab59cb23cff1e381ff77c0d8bd",
+      "workSHA": "6f4f2e822186d2f44fc1de758a146deac5218f05c7d29280ccdf6d619ab469f8",
+      "result": "PASS joint production touch silver-ridge",
+      "faults": [],
+      "snapshots": {
+        "silver-ridge-active": "4d900fbdb9e848701a44bd252766fa8939b72542e0a18ba0bb0acb33cc3edc58",
+        "silver-ridge-atlas": "a794614a064910c2235ebe1b021878fcad8ad36a5342d2eed278570abc0f2f5b"
+      },
+      "walkTouchSamples": 37,
+      "motionSamples": 35,
+      "protectedMount": {
+        "jade": "86fd3ed444e27c5d9d36268a3f5f31801be7600c9569ed321f056aeb6d4a1e6f",
+        "lake": "222af4fc92f76118035f803101399f753f8027de23ed5b6ad792698829648d30",
+        "contacts": {
+          "m02.silver-ridge": {
+            "layer": "L0",
+            "oldCollidersUnchanged": 784,
+            "contacts": 642,
+            "maxGroundErrorM": 0.00006407188930168672,
+            "newFloorAndSupportBodies": 10
+          },
+          "m02.tide-ledge": {
+            "layer": "L-2",
+            "oldCollidersUnchanged": 797,
+            "contacts": 286,
+            "maxGroundErrorM": 0,
+            "newFloorAndSupportBodies": 10
+          }
+        },
+        "oldColliders": 810,
+        "shore": "m02.mirror-lake.shore"
+      },
+      "originalSlots": "PASS original v2 slots unchanged; current native berth region and L0",
+      "saveIdentity": {
+        "region": "windstars.base.site.silver",
+        "layer": "L0",
+        "xyz": [
+          49.56218719482422,
+          19.589366860620636,
+          -181.98458862304688
+        ],
+        "yaw": 0
+      },
+      "initialPlayer": [
+        -84.54549,
+        29.70271,
+        -182.35519
+      ],
+      "moveSample": {
+        "s": 4.80148,
+        "v": 1.62495,
+        "player": [
+          -96.75647,
+          29.5558,
+          -193.59276
+        ],
+        "cart": [
+          -96.8731,
+          28.5568,
+          -193.72987
+        ],
+        "target": "m02.silver-ridge.b",
+        "owners": [
+          [
+            "m02.creekwind-south",
+            3.6,
+            0,
+            0
+          ],
+          [
+            "m02.jade-south",
+            3.6,
+            0,
+            0
+          ],
+          [
+            "m02.silver-ridge",
+            4.801484180845278,
+            1.6249479073858748,
+            1
+          ],
+          [
+            "m02.tide-ledge",
+            1.8,
+            0,
+            0
+          ],
+          [
+            "m02.mirror-lake",
+            3.6,
+            0,
+            0
+          ]
+        ],
+        "mode": "1.62 m/s · 自动前往 岩台北站"
+      },
+      "map": {
+        "layer": "L0",
+        "actual": "9/17/4",
+        "selected": [
+          "m02.silver-ridge"
+        ]
+      },
+      "afterCancel": {
+        "s": 13.80552,
+        "v": 0,
+        "target": null,
+        "queries": 5765,
+        "continuousSteps": 320,
+        "maxStepM": 0.05166667,
+        "idleUntouched": 4
+      }
+    },
+    {
+      "service": "m02.creekwind-south",
+      "raw": "2c3bedfe5fd2c014702ecfcffd3fd7cedfa6fdd9a6ccc9247adc31fe5e283655",
+      "client": "158.0.8127.0",
+      "renderer": "Chromium ANGLE SwiftShader",
+      "harness": "b592f85d2bab2077effd268d083e4c8a391b405c0d6041a20f46a9c662208d2f",
+      "routeSHA": "01af9ed62078c029e11bfd8a07ad72c369e1d1c43675b3fe5d9fff90faa91c0f",
+      "workSHA": "608833946ec505734f42bc4bec630bf36076318c0095e8411c67459154be0c6f",
+      "result": "PASS joint production touch creekwind",
+      "faults": [],
+      "snapshots": {
+        "creekwind-active": "ba3c47fe279d91b698688da480e80ef6f1ca0b39d8434b7e653f74d3e2121eb5",
+        "creekwind-atlas": "413ff8565f849ebc98e39d259c4eddbdf5a2e6e2cc9b486b6eb95c7f477b244d"
+      },
+      "walkTouchSamples": 29,
+      "motionSamples": 43,
+      "protectedMount": {
+        "jade": "86fd3ed444e27c5d9d36268a3f5f31801be7600c9569ed321f056aeb6d4a1e6f",
+        "lake": "222af4fc92f76118035f803101399f753f8027de23ed5b6ad792698829648d30",
+        "contacts": {
+          "m02.silver-ridge": {
+            "layer": "L0",
+            "oldCollidersUnchanged": 784,
+            "contacts": 642,
+            "maxGroundErrorM": 0.00006407188930168672,
+            "newFloorAndSupportBodies": 10
+          },
+          "m02.tide-ledge": {
+            "layer": "L-2",
+            "oldCollidersUnchanged": 797,
+            "contacts": 286,
+            "maxGroundErrorM": 0,
+            "newFloorAndSupportBodies": 10
+          }
+        },
+        "oldColliders": 810,
+        "shore": "m02.mirror-lake.shore"
+      },
+      "originalSlots": "PASS original v2 slots unchanged; current native berth region and L0",
+      "saveIdentity": {
+        "region": "windstars.base.site.meadow",
+        "layer": "L0",
+        "xyz": [
+          241.5355987548828,
+          5.972456173106799,
+          24.683914184570312
+        ],
+        "yaw": 0
+      },
+      "initialPlayer": [
+        242.49992,
+        24.88674,
+        141.19977
+      ],
+      "moveSample": {
+        "s": 4.85654,
+        "v": 1.66069,
+        "player": [
+          241.85309,
+          24.739,
+          137.39101
+        ],
+        "cart": [
+          242.02064,
+          23.74,
+          137.32523
+        ],
+        "target": "m02.creekwind-sw",
+        "owners": [
+          [
+            "m02.creekwind-south",
+            4.85654292321578,
+            1.660693238999802,
+            1
+          ],
+          [
+            "m02.jade-south",
+            3.6,
+            0,
+            0
+          ],
+          [
+            "m02.silver-ridge",
+            3.6,
+            0,
+            0
+          ],
+          [
+            "m02.tide-ledge",
+            1.8,
+            0,
+            0
+          ],
+          [
+            "m02.mirror-lake",
+            3.6,
+            0,
+            0
+          ]
+        ],
+        "mode": "1.66 m/s · 自动前往 溪风村西南站"
+      },
+      "map": {
+        "layer": "L0",
+        "actual": "9/17/4",
+        "selected": [
+          "m02.creekwind-south"
+        ]
+      },
+      "afterCancel": {
+        "s": 14.04285,
+        "v": 0,
+        "target": null,
+        "queries": 6430,
+        "continuousSteps": 320,
+        "maxStepM": 0.05166667,
+        "idleUntouched": 4
+      }
+    },
+    {
+      "service": "m02.jade-south",
+      "raw": "652b276464902318c81be39649147da89b8f13a688e2cd733e0180a33828fcc1",
+      "client": "158.0.8127.0",
+      "renderer": "Chromium ANGLE SwiftShader",
+      "harness": "b592f85d2bab2077effd268d083e4c8a391b405c0d6041a20f46a9c662208d2f",
+      "routeSHA": "237d6e3c65f05d909bd05c1368dfd6e29682e9cdbc2180e6f21c576946f86f9a",
+      "workSHA": "43150d9fe463c9d71f8a05d5b0ef62fc655a1ddd002aa56d54c7ecd50b81b4d3",
+      "result": "PASS joint production touch jade-south",
+      "faults": [],
+      "snapshots": {
+        "jade-south-active": "4d7c8bcdfa49ca62d0492465b92b38d216a767b8fc3f412dfbc1816f35efe6b1",
+        "jade-south-atlas": "689e73ea6f1b7e61c4745c3f78b4b2e6f019f84123f9ee112fa3041f1212a3f1"
+      },
+      "walkTouchSamples": 43,
+      "motionSamples": 89,
+      "protectedMount": {
+        "jade": "86fd3ed444e27c5d9d36268a3f5f31801be7600c9569ed321f056aeb6d4a1e6f",
+        "lake": "222af4fc92f76118035f803101399f753f8027de23ed5b6ad792698829648d30",
+        "contacts": {
+          "m02.silver-ridge": {
+            "layer": "L0",
+            "oldCollidersUnchanged": 784,
+            "contacts": 642,
+            "maxGroundErrorM": 0.00006407188930168672,
+            "newFloorAndSupportBodies": 10
+          },
+          "m02.tide-ledge": {
+            "layer": "L-2",
+            "oldCollidersUnchanged": 797,
+            "contacts": 286,
+            "maxGroundErrorM": 0,
+            "newFloorAndSupportBodies": 10
+          }
+        },
+        "oldColliders": 810,
+        "shore": "m02.mirror-lake.shore"
+      },
+      "originalSlots": "PASS original v2 slots unchanged; current native berth region and L0",
+      "saveIdentity": {
+        "region": "windstars.base.network.jade-valley",
+        "layer": "L0",
+        "xyz": [
+          170.47842407226562,
+          8.632097854614258,
+          202.38015747070312
+        ],
+        "yaw": 0
+      },
+      "initialPlayer": [
+        165.38,
+        8.0671,
+        196
+      ],
+      "moveSample": {
+        "s": 4.80148,
+        "v": 1.62495,
+        "player": [
+          171.62148,
+          9.119,
+          204.4
+        ],
+        "cart": [
+          171.80148,
+          8.12,
+          204.4
+        ],
+        "target": "m02.jade-south.east",
+        "owners": [
+          [
+            "m02.creekwind-south",
+            3.6,
+            0,
+            0
+          ],
+          [
+            "m02.jade-south",
+            4.801484180845278,
+            1.6249479073858748,
+            1
+          ],
+          [
+            "m02.silver-ridge",
+            3.6,
+            0,
+            0
+          ],
+          [
+            "m02.tide-ledge",
+            1.8,
+            0,
+            0
+          ],
+          [
+            "m02.mirror-lake",
+            3.6,
+            0,
+            0
+          ]
+        ],
+        "mode": "1.62 m/s · 自动前往 玉谷南东站"
+      },
+      "map": {
+        "layer": "L0",
+        "actual": "9/17/4",
+        "selected": [
+          "m02.jade-south"
+        ]
+      },
+      "afterCancel": {
+        "s": 11.53471,
+        "v": 0,
+        "target": null,
+        "queries": 4494,
+        "continuousSteps": 276,
+        "maxStepM": 0.05166667,
+        "idleUntouched": 4
+      }
+    }
+  ],
+  "android": "NOT RUN",
+  "interservice": "NOT RUN, closed ports",
+  "fullThroughRides": "NOT RUN in joint build",
+  "signing": "NOT RUN",
+  "release": "HOLD",
+  "unfulfilled": []
+}
