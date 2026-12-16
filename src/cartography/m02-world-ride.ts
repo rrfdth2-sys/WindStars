@@ -232,6 +232,10 @@ export async function mountWorldRail(o:Props){
     const at=railFrame(lane.at(a));
     phys.stream(at.p);
     for(const s of fixedSeams){
+      // The extension samples use their own real, independently queried
+      // seam IDs. A stock seam with the same accumulated s is not on this
+      // selected geometry. Stock seams prior to the switch still apply.
+      if(turnout?.extended&&s.railM>turnout.joinM&&turnout.choice.view().selected==="west")continue;
       const margin=railCartPreset.occupiedHalfM+.12;
       if(s.railM>=Math.min(a,b)-margin&&s.railM<=Math.max(a,b)+margin){
         const signed:1|-1=b>=a?1:-1;
