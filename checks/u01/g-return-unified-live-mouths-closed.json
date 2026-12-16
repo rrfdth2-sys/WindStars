@@ -1,0 +1,93 @@
+{
+  "stage": "PASS real production world; both valves intentionally still closed",
+  "payload": {
+    "closed": "ece9a83632874055b21f231c16c3babc636973ab26e451ef5a2c4ce927c5c70c",
+    "terrain": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+    "route": "01af9ed62078c029e11bfd8a07ad72c369e1d1c43675b3fe5d9fff90faa91c0f",
+    "earthwork": "608833946ec505734f42bc4bec630bf36076318c0095e8411c67459154be0c6f",
+    "web": "5e9571583445d8ec41bb62dfd41d89550654cf4600487632f6d2e2726553e042",
+    "files": 87,
+    "bytes": 25605851
+  },
+  "mouths": {
+    "jade": {
+      "side": "jade",
+      "xyz": [
+        136,
+        8.62,
+        203.62
+      ],
+      "gapM": 0,
+      "tangentDot": 1,
+      "rollDot": 1,
+      "native": {
+        "proved": true,
+        "checks": 16,
+        "missing": 0,
+        "errorM": 0.00012569630146025412,
+        "filledFlange": 0,
+        "reason": "OK"
+      },
+      "missingOld": true,
+      "missingNew": true,
+      "nearCap": true,
+      "held": true,
+      "authority": false
+    },
+    "s43": {
+      "side": "s43",
+      "xyz": [
+        288.40019431749704,
+        22.266965608559214,
+        133.37198457276608
+      ],
+      "gapM": 0,
+      "tangentDot": 1,
+      "rollDot": 0.9999999999999997,
+      "native": {
+        "proved": true,
+        "checks": 16,
+        "missing": 0,
+        "errorM": 0.0014500370025634646,
+        "filledFlange": 0,
+        "reason": "OK"
+      },
+      "missingOld": true,
+      "missingNew": true,
+      "nearCap": true,
+      "held": true,
+      "authority": false
+    },
+    "mechanical": {
+      "tick": 0,
+      "vehicleId": "m02.meadow-jade.loaded.cart",
+      "cartM": 0,
+      "speedMps": 0,
+      "brakeHeld": false,
+      "occupied": false,
+      "seated": "main",
+      "locked": "main",
+      "moving": false,
+      "railProved": true
+    }
+  },
+  "legacy": "PASS original and older candidate slots byte-identical",
+  "boreCutHalves": 445,
+  "realLift": {
+    "status": "ISOLATED_TOUCH_TRIAL",
+    "physicalSweep": 52,
+    "hits": [],
+    "physicalPorts": [
+      true,
+      true
+    ],
+    "activeRailEdges": 0,
+    "cartId": "m02.meadow-jade.loaded.cart",
+    "commissionedHigh": "full-existing-three-stations",
+    "nativeLowHomeM": 59.00903610252798,
+    "outerPorts": "closed"
+  },
+  "noCarPass": true,
+  "weather": "NOT RUN",
+  "next": "Same-continuity rider and physically exchanged approved stops in a separate dry-only explicit commissioning candidate."
+}

@@ -81,6 +81,8 @@ try{
  log("actual sealed combined civil host",q);
  assert.equal(q.civil.terrainApplied,true);assert.equal(q.civil.cutHalves,445);
  assert(q.civil.jadeHold&&q.civil.oldS43Hold&&q.civil.movementGranted===false&&q.civil.authorized===false&&q.civil.railsMapped===false);
+ assert([q.civil.mouths.jade,q.civil.mouths.s43].every(m=>m.native.proved&&m.missingOld&&m.missingNew&&m.nearCap&&m.authority===false));
+ assert.equal(q.civil.mouths.mechanical.locked,"main");assert.equal(q.civil.mouths.mechanical.railProved,true);
  assert.equal(q.civil.physicalObjects,6441);assert.equal(q.civil.heldFixtures.length,22);
  assert.equal(q.civil.seams.length,29);assert(q.civil.seams.every(s=>s.proved&&s.negativeWhenMissingMate));
  assert.equal(q.civil.oldRoadRays,13);assert(q.civil.oldRoadMaxM<=.00005);

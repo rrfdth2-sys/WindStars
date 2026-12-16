@@ -153,7 +153,8 @@ export function mountS43InG(o:{world:R.World;scene:T.Scene;stock:Lane;old:Lane;o
      cuts:receiver?.cuts,trimRatio:receiver?.maxTrimRatio,oldStopRetained:!admitted,externalPort:"CLOSED"});
    o.canvas.dataset.m02S43=JSON.stringify({s:q.s,v:q.v,joinM,testEndM,stage,read,armed,selector:choice.view(),steel:rows.length,closed:true});
  }
- return {cutEdge:stockEdge.id,choice,update,joinM,testEndM,endBuffer,extended:admitted,front,obstacleName:(c:R.Collider)=>names.get(c.handle)??receiver?.owners.get(c.handle),
+ return {cutEdge:stockEdge.id,choice,update,joinM,
+   observeClosedWestMouth:()=>({lane:west,positionM:9,heads:stockHeads as readonly R.Collider[],reading:observe(),cap:oldStop.c}),testEndM,endBuffer,extended:admitted,front,obstacleName:(c:R.Collider)=>names.get(c.handle)??receiver?.owners.get(c.handle),
    canRetreat:(atM:number)=>admitted&&atM>=testEndM-.90&&atM<=testEndM&&choice.view().selected==="west"&&
      choice.view().authorized&&probe(atM,atM-.40,"main").blockerId===null,
    select(side:S43Side){const ok=choice.command(side);if(ok)armed=true;return ok;},

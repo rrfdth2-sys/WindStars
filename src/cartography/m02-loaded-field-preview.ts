@@ -74,7 +74,7 @@ export async function openManualLiftWorldRail(host:Host){
  solids.set(topBridge.handle,top.id);
  const base=mountM02Earthwork(host.scene,host.phys,[bottom] as unknown as readonly EarthStrip[],[],true);
  for(const c of base.supports??[])solids.set(c.handle,bottom.id);
- const approachSteel=new Map<string,Set<number>>();
+ const approachSteel=new Map<string,Set<number>>(),oldJadeHeads:R.Collider[]=[];
  function fixed(edges:readonly RailEdge[],id:string,steelOwnedByReplacement?:string){
   const running=new Set<number>();approachSteel.set(id,running);
   const lane=compileFixedRailLane("main",edges,.16,6,0);
@@ -84,8 +84,12 @@ export async function openManualLiftWorldRail(host:Host){
   mountRailTrack(route,[],()=>false,true,null,p=>{
     if(p.kind==="support"||p.kind==="bed"||p.kind==="steel"&&p.id===steelOwnedByReplacement)return;
     const q=list.get(p.color)??[];q.push(p);list.set(p.color,q);
-    if(p.kind==="steel"&&Math.abs(p.size[1]-.032)<.001)
+    if(p.kind==="steel"&&Math.abs(p.size[1]-.032)<.001){
      if(id.includes("scope.geometry"))running.add(solid(p.id+".running-head",p.position,p.rotation,p.size,p.color,false).handle);
+     if(returnCold&&id==="m02.jade.running"&&closedAsset&&
+       p.position.distanceTo(new T.Vector3(...closedAsset.endpoints.west))<.96)
+       oldJadeHeads.push(solid(p.id+".cold-native-head-mate",p.position,p.rotation,p.size,p.color,false));
+    }
   },geometry);
   for(const [color,parts] of list){
     const i=new T.InstancedMesh(box,material(color),parts.length),m=new T.Matrix4();
@@ -206,7 +210,14 @@ export async function openManualLiftWorldRail(host:Host){
    if(f.p.distanceTo(new T.Vector3(...closedAsset.endpoints.west))>.22)throw Error("Closed return must use original Jade terminal");
    const jadeHold=solid("m02.jade-bank.old-closed-receiver",point,f.q,[.18,.95,1.58],0xaf613b);
    if(!jadeHold.isEnabled()||jadeHold.isSensor())throw Error("Actual Jade closing collider missing");
-   host.canvas.dataset.m02ReturnClosed=JSON.stringify({...resident,jadeHold:jadeHold.isValid(),
+   world.updateSceneQueries();
+   const west=turnout.observeClosedWestMouth();
+   const jadeMouth=resident.inspectOldMouth("jade",{lane:low,positionM:0,oldDirection:-1,heads:oldJadeHeads,cap:jadeHold});
+   const s43Mouth=resident.inspectOldMouth("s43",{...west,oldDirection:1});
+   if([jadeMouth,s43Mouth].some(q=>!q.native.proved||!q.missingOld||!q.missingNew||!q.nearCap)||
+       west.reading.locked!=="main"||!west.reading.railProved)throw Error("Actual old railway mouth or cap is still HOLD "+JSON.stringify([jadeMouth,s43Mouth,west.reading]));
+   const {inspectOldMouth,...evidence}=resident;
+   host.canvas.dataset.m02ReturnClosed=JSON.stringify({...evidence,mouths:{jade:jadeMouth,s43:s43Mouth,mechanical:west.reading},jadeHold:jadeHold.isValid(),
      oldS43Hold:world.getCollider(turnout.endBuffer)?.isValid()===true,railsMapped:false,movementGranted:false});
   }
   const runtime=await mountWorldRail({...host,spec:west.extension,infrastructure:infra,turnout,liftRide:{...ride,stops:floors,

@@ -1,6 +1,7 @@
 import type * as T from "three";
-import type R from "@dimforge/rapier3d-compat";
-import {compileFixedRailLane,type RailEdge,type RailVec} from "./rail-line";
+import R from "@dimforge/rapier3d-compat";
+import {compileFixedRailLane,type RailEdge,type RailVec,type RailLine} from "./rail-line";
+import {railFrame} from "./rail-volume";
 import {auditReturnRunningHeads,compileReturnFit,type BuiltReturnRun} from "./m02-return-seam";
 import {prepareReturnMeshes,mountReturnMeshes,type ReturnMesh} from "./m02-return-shared-mesh";
 import {prepareReturnTerrainParts} from "./m02-return-cut-contract";
@@ -10,6 +11,15 @@ type Section={id:string;root:string;edges:readonly RailEdge[];partGroups:readonl
 type Source={schema:string;topologySHA:string;mode:string;geoLengthM:number;endpoints:{west:RailVec;east:RailVec};
  routeGrant:boolean;linkIds:string[];physicalCaps:string[];cuts:Parameters<typeof prepareReturnTerrainParts>[0];
  sharedOrigins:{origin:RailVec;partIds:string[]};sections:Section[]};
+type Lane=RailLine["routes"]["main"];
+type OldMouth={lane:Lane;positionM:number;oldDirection:1|-1;heads:readonly R.Collider[];cap:R.Collider};
+function approach(port:OldMouth):Lane{
+ const {lane,positionM,oldDirection}=port,len=.78;
+ return {...lane,lengthM:len,at:s=>{
+   const q=lane.at(positionM+oldDirection*(s-len));
+   return oldDirection===1?q:{...q,tangent:[-q.tangent[0],-q.tangent[1],-q.tangent[2]],bankRad:-q.bankRad};
+ }};
+}
 export const closedReturnSourceSHA="ece9a83632874055b21f231c16c3babc636973ab26e451ef5a2c4ce927c5c70c";
 const block=(s:string):never=>{throw Error("M02 return closed geometry: "+s);};
 const head=new Set(["rail-head","running-head","run-head"]);
@@ -82,6 +92,28 @@ export function mountUnifiedReturnClosed(scene:T.Scene,world:R.World,p:Awaited<R
    const q=auditReturnRunningHeads(world,f,{before,after});
    return {from:a.owner,to:b.owner,...q,negativeWhenMissingMate:!auditReturnRunningHeads(world,f,{before,after:[]}).proved};
  });
- return {sha:p.sha,metres:p.metres,physicalObjects:objects.size,heldFixtures:closed,seams:readbacks,
+ function inspectOldMouth(side:"jade"|"s43",port:OldMouth){
+   if(!port.cap.isValid()||port.cap.isSensor()||!port.cap.isEnabled()||world.getCollider(port.cap.handle)!==port.cap)
+      return block("the old working port must remain physically closed");
+   const first=side==="jade",source=first?p.compiled[0]:p.compiled.at(-1)!;
+   const raw=first?p.fits[0].before:p.fits.at(-1)!.after;
+   const after:Lane=first?raw:{...raw,at:s=>{
+      const q=raw.at(raw.lengthM-s);
+      return {...q,tangent:[-q.tangent[0],-q.tangent[1],-q.tangent[2]],bankRad:-q.bankRad};
+   }};
+   const before=approach(port),a=railFrame(before.at(before.lengthM)),b=railFrame(after.at(0));
+   const fit={before,after,gapM:a.p.distanceTo(b.p),tangentDot:a.f.dot(b.f),rollDot:a.u.dot(b.u)};
+   if(fit.gapM>.001||fit.tangentDot<.99985||fit.rollDot<.99985)return block("old physical port frame no longer mates with same pin "+side);
+   const afterHeads=source.heads.map(id=>objects.get(id)!);
+   const native=auditReturnRunningHeads(world,fit,{before:port.heads,after:afterHeads});
+   const missingOld=!auditReturnRunningHeads(world,fit,{before:[],after:afterHeads}).proved;
+   const missingNew=!auditReturnRunningHeads(world,fit,{before:port.heads,after:[]}).proved;
+   const probe=railFrame(before.at(before.lengthM-.60)),direction=probe.f;
+   const capRay=world.castRay(new R.Ray(probe.p.clone().addScaledVector(probe.u,side==="jade"?.65:.51),
+     direction),1.6,true,undefined,undefined,undefined,undefined,c=>c.handle===port.cap.handle);
+   return {side,xyz:b.p.toArray(),gapM:fit.gapM,tangentDot:fit.tangentDot,rollDot:fit.rollDot,native,missingOld,missingNew,
+     nearCap:capRay?.collider.handle===port.cap.handle,held:true as const,authority:false as const};
+ }
+ return {sha:p.sha,metres:p.metres,physicalObjects:objects.size,heldFixtures:closed,seams:readbacks,inspectOldMouth,
    terrainApplied:false,installed:false,authorized:false,realWorldDriver:false};
 }
