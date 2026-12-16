@@ -1,0 +1,150 @@
+{
+  "schema": "windstars.u01.g-field-scenery-composed/1",
+  "stage": "PASS production build and L0 composition only",
+  "selector": "WS_U01_G_FIELD_SCENERY=1 with exact private G field and previously reviewed local prop; unset selector and prop-path request to recover exact G field",
+  "source": {
+    "world": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+    "earlierWeb": "7018579ea37abc4e4d3e8cd30276fe41e3ceaf8f12e7c5b17925ddaa158d92d7",
+    "surfaceFlora": "05ed1640f07ff2b53d984402b32820d9be3aca64f696ddf76f58f08931abfd53",
+    "fieldMargin": {
+      "recipe": "cab6b30cad3bbcca70e66b5f161415ea5e4cfbdb6e89e03ffb6e9a9d97f06e2c",
+      "prior": "6dfcb5e33583a30bc7e730e3010c4a9a2188f3e94e620caf76ce272f26685b5c",
+      "additional": 18
+    },
+    "regional": [
+      {
+        "name": "silver-ridge",
+        "route": "4575829d42b1f5e907e7481d341862c3d6d603ab59cb23cff1e381ff77c0d8bd",
+        "works": "6f4f2e822186d2f44fc1de758a146deac5218f05c7d29280ccdf6d619ab469f8"
+      },
+      {
+        "name": "tide-ledge",
+        "route": "53a7fa6607fdf330342622121c2a575f4d151f1fd4c7330f3473d2365d24e03a",
+        "works": "6e5efc8b96ac8943ec52e14968069367bb878d0ecfd60e190cab05b3f8d0413f"
+      },
+      {
+        "name": "mirror-lake",
+        "route": "04539160a7ba680648ff5739af9801cdfe24e62e8e6c7c9f17ac0439ced94819",
+        "works": "7998abd951289231f86cd5310e8d29a09c944b45cfa069e0f65e66529d965e3c"
+      },
+      {
+        "name": "north-ring",
+        "route": "5e08e8a45c119bc504e4bc6337ba77643cb8bb231f7d53931d77a137e4874095",
+        "works": "1fe7875e4e06bc079d462e249deab4c7f5930d7054482410c1b1270bb2f2c42b",
+        "alignment": "e0faaec08b8e53439fb3c2e575391f8aef0e030e57b03bb22d889423c609d706"
+      },
+      {
+        "name": "silver-foothills",
+        "route": "047e651407c8af895b4e5455e420009c4fd4ec476e25c18e95bf0c8e588fccc7",
+        "works": "b23da4199b00a1949c24685118af967e798a46451520481de229307a335fa4c5",
+        "alignment": "b3d1f880e92d988d70fad0681dd83f70c8a9d4d3c3e07ff6506ec3e2ffc1254c",
+        "closed": "m02.silver-foothills.west"
+      },
+      {
+        "name": "jade-west-return",
+        "geometry": "2245bee6f908f51fa99b16ec0e435e4ae42f91894bdec0753332222953e984e1",
+        "closed": "m02.jade-west-return.future-west"
+      }
+    ],
+    "saveScope": "read-only-v2-to-u01-g-v1",
+    "sceneryDerivative": "b5de759d07ade14caf8d92b6ad65337afbaf355716fd659b2b14836ff75a6ed7",
+    "riderSight": "seat-geometry-v1",
+    "route": "38688031419c1266e03eb84ab7a70798e562a23efe082bebdae180f27cfdde1e",
+    "surveyedWorks": "71a327b36555d3aeaa1c454c524d175e66b63a0b9398a961216e738c8d71f1b2",
+    "isolatedThrough": true,
+    "dual": true,
+    "jadeRoute": "237d6e3c65f05d909bd05c1368dfd6e29682e9cdbc2180e6f21c576946f86f9a",
+    "jadeWorks": "43150d9fe463c9d71f8a05d5b0ef62fc655a1ddd002aa56d54c7ecd50b81b4d3",
+    "originalRoute": "01af9ed62078c029e11bfd8a07ad72c369e1d1c43675b3fe5d9fff90faa91c0f",
+    "originalWorks": "608833946ec505734f42bc4bec630bf36076318c0095e8411c67459154be0c6f"
+  },
+  "control": {
+    "files": 82,
+    "bytes": 21095871,
+    "sha256": "b8249c2625036fd366bb33241dda41b87d36fc63b684a96189aea654ac1f46f0"
+  },
+  "variant": {
+    "files": 85,
+    "bytes": 21113535,
+    "sha256": "680e5caf6e464a9db0465d2fe4e4403edb603bcd8ac413c1615941b349b891f6"
+  },
+  "additiveBytes": 17664,
+  "scene": {
+    "originalCreekwindPlants": 28,
+    "previousEastPlants": 33,
+    "mergedFieldPlants": 18,
+    "totalPlantBindings": 79,
+    "existingPlantModelIDs": [
+      "Bush_Common_Flowers",
+      "CommonTree_1",
+      "Fern_1",
+      "Flower_3_Group",
+      "Pine_2"
+    ],
+    "addedPrivateProp": {
+      "instance": "cw-ring-shared-court/g15-firewood",
+      "catalog": "SM_Prop_FirewoodStack",
+      "resource": "v01f/facades/g15-sm-prop-firewoodstack-near.glb",
+      "sha256": "9f3e9468ece4762f2ad19e9d672abbb32650cda4a73423d25162a63d9043c9a3",
+      "sourceArchiveSha256": "4d00bdf6012c825f5710acbe0d5d751c7d6a7fe6f67682e6f50ea83d6cf7dc57",
+      "triangles": 108,
+      "collision": false,
+      "scope": "private scenery only, official admission HOLD"
+    },
+    "unchangedStockFiles": 68,
+    "resourceDuplicatesAdded": 0,
+    "railGeometryChanged": false,
+    "saveSchemaChanged": false
+  },
+  "evidenceReuse": {
+    "fieldRecord": "c6fb304a544ef73442e6d95dd925d202c8ae71150fb327b948b8f6c5241a490c",
+    "dwellingRecord": "7434e6e07cbb3a3b66593a063faaf1c2735a06eef39a52dd770313f2093e05dd",
+    "courtRecord": "c5e2b271cc2ae3cd1d5db755644c43651b2a14cf4a2a7e1808ea3105b960a2aa",
+    "limits": "These prior single-feature receipts do not claim joint WebGL or phone performance."
+  },
+  "verifiedSaveKeyStrings": [
+    "windstars.save.2",
+    "wind-stars-v1",
+    "windstars.backup.pre2",
+    "windstars.backup.import",
+    "windstars.u01-g-copy-v2.",
+    "windstars.u01-g-copy-v2.wayfinding.1"
+  ],
+  "l1SyntheticSave": {
+    "prefix": "windstars.u01-g-copy-v2.",
+    "cases": 30,
+    "inputs": {
+      "src/core/u01-v2-copy.ts": "f1b9c92242de2725e9e5c28fd87142c46f11912a6bcdd52a155bb7678c4f6445",
+      "src/core/save.ts": "f4d499313a275ac851865afacda5a8de9ecf3c6b2a7dbd5d23c464c7a227d371",
+      "src/core/m02-save-scope.ts": "4a56a093bff470525b0577de36cd799d0e1598c1d78fc8bb05d04d6cb5cfffc9",
+      "src/core/protocol.ts": "a0fa8b871d5b126f9ba74f17e2afb7b1d3e5a5b26b5045c12899f1f9f9663fad",
+      "tests/u01-v2-scope.mjs": "d40fe254353825e2f67ffd20bdb5dc835253378d6f90e2f26384a878473137db"
+    }
+  },
+  "fieldStageSha256": "e640c5e554bae846b6c91ac33648fff01ae38979404cdd0a9a979d2f8947e537",
+  "compositionBuild": "015e58fce16f623f98bca7266ca5ff82098d0e8c3c2a1add57c09a9e72113870",
+  "gateMatrix": "PASS",
+  "negativeBuildCases": [
+    {
+      "name": "no-field",
+      "expected": "exact field batch"
+    },
+    {
+      "name": "no-asset",
+      "expected": "explicit local asset"
+    },
+    {
+      "name": "mixed-recipes",
+      "expected": "dedicated composed recipe"
+    },
+    {
+      "name": "wrong-asset",
+      "expected": "wrong private G15 prop"
+    }
+  ],
+  "jointWebTouch": "NOT RUN",
+  "android": "NOT RUN",
+  "release": "HOLD",
+  "package": "NOT BUILT",
+  "signing": "NOT RUN"
+}

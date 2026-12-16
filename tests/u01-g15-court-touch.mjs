@@ -1,12 +1,17 @@
 // Only this G court and one admitted-for-local-testing object. Both runs use
 // the real offline production app entry; neither uses private saves or the APK.
-// CHROMIUM=... node tests/u01-g15-court-touch.mjs OFF ON NEW_OUT
+// CHROMIUM=... node tests/u01-g15-court-touch.mjs OFF ON NEW_OUT [--field-composed]
+// The composed mode checks the exact joint build in a single real touch run;
+// it does not rerun the previous one-prop control or the F08 standalone route.
 import assert from 'node:assert/strict';
 import {readFileSync as read,lstatSync,readdirSync,mkdirSync,writeFileSync as write} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {join} from 'node:path';
 import {chromium} from 'playwright';
-const [off,on,out]=process.argv.slice(2);
+import {observePixels,samplePixels} from './v01-f-pixel-observer.mjs';
+const [off,on,out,mode]=process.argv.slice(2);
+assert(mode===undefined||mode==='--field-composed');
+const composed=mode==='--field-composed';
 const sha=b=>createHash('sha256').update(b).digest('hex'),json=p=>JSON.parse(read(p));
 const base=json('checks/u01/g-field-margin.json');
 const pack=p=>{
@@ -19,8 +24,11 @@ const pack=p=>{
  return {source,result,files,spec};
 };
 const a=pack(off),b=pack(on);
-const {courtG15:prop,...source}=b.source;
+const {courtG15:prop,dwellingPixels,fieldSceneryComposition,...source}=b.source;
+assert.equal(dwellingPixels,composed?'F08-shared-dwelling-PNG-v1':undefined);
+assert.equal(fieldSceneryComposition,composed?'G-field-margin+F08-dwellings+G15-one-court-v1':undefined);
 assert.deepEqual(source,a.source);
+if(composed)assert.equal(source.surfaceFlora,base.plantBindings.combinedPayload);
 assert.deepEqual(a.result,base.runtime.candidate);
 const media=pk=>pk.spec.filter(x=>x.name!=='index.html'&&!x.name.startsWith('assets/'));
 assert.deepEqual(media(b).filter(m=>m.name!==prop.resource),media(a));
@@ -35,7 +43,8 @@ const save=JSON.stringify({worldId:'windstars',saveSchemaVersion:2,
  position:{region:'windstars.base.network.creekwind',layer:'L0',xyz:pose,yaw}});
 const savedKeys={[slot]:save,'windstars.backup.pre2':'keep-pre2','windstars.backup.import':'keep-import','windstars.u01-copy-v2.windstars.save.2':'keep-other-copy',
 'windstars.wayfinding.1':'keep-guide'};
-const report={schema:'windstars.u01.g15-court-web/1',status:'HOLD',
+const report={schema:composed?'windstars.u01.g-field-scenery-touch/1':'windstars.u01.g15-court-web/1',status:'HOLD',
+ ...(composed?{context:'One exact combined candidate; real courtyard walk, two dwelling PNG caches, field recipe fingerprint (separate field path not rerun)'}:{}),
  proposal:prop,control:a.result,trial:b.result,origin:origin+'/index.html',fixture:sha(save),entryPose:pose,yaw,terrain:source.world,
  browser:'',viewport:{width:844,height:390},pixelRatio:.72,scope:'Actual Chromium WebGL / SwiftShader, one private prop, not Android',
  approval:'HOLD',android:'NOT RUN',signing:'NOT RUN',runs:[]};
@@ -76,6 +85,7 @@ async function run(name,build,expected){
   },{before:savedKeys,key:prefix+slot});
   page.on('pageerror',e=>errors.push(e.message.slice(0,190)));
   page.on('console',m=>{if(m.type()==='error')errors.push(m.text().slice(0,190));});
+  if(composed)row.pixelAudit={expected:await observePixels(page,build.files),shared:true,samples:[]};
   await page.goto(report.origin,{waitUntil:'domcontentloaded'});
   await page.waitForFunction(()=>document.body.dataset.ready==='1'||document.getElementById('loading')?.textContent.includes('加载失败'),null,{timeout:145000});
   const ready=await page.evaluate(()=>[document.body.dataset.ready,document.getElementById('loading')?.textContent]);assert.equal(ready[0],'1',ready[1]);
@@ -89,6 +99,7 @@ async function run(name,build,expected){
   const perf=(await page.locator('#perf').innerText()).match(/(\d+) 次绘制\s+(\d+) 三角面\s+(\d+) 刚体\s+(\d+) 碰撞体/);
   assert(perf);
   row.seed=s;row.draws={calls:+perf[1],faces:+perf[2],bodies:+perf[3],colliders:+perf[4]};
+  if(composed)await samplePixels(page,row,'cold two cottages with the court prop',true,1);
   await snap('ring');flush();
   const c=await context.newCDPSession(page),k=await page.locator('#stick').boundingBox();assert(k);
   const x0=k.x+k.width*.5,y0=k.y+k.height*.5,cos=Math.cos(yaw),sin=Math.sin(yaw);
@@ -109,6 +120,7 @@ async function run(name,build,expected){
   const travelled=samples.slice(1).reduce((v,p,i)=>v+Math.hypot(p[0]-samples[i][0],p[2]-samples[i][2]),0);
   assert(travelled>6&&travelled<10);
   row.walk={travelledM:travelled,samples:samples.length,final:samples.at(-1),groundEverySample:true};
+  if(composed)await samplePixels(page,row,'return to the shared courtyard',true,1);
   const legacy=await audit.evaluate(({saved,key,prefix})=>({
    changed:Object.keys(saved).filter(k=>localStorage.getItem(k)!==saved[k]),copy:JSON.parse(localStorage.getItem(key)),
    localWrites:window.writes.filter(k=>k?.startsWith(prefix)).length,writes:window.writes.length
@@ -123,17 +135,27 @@ async function run(name,build,expected){
  finally{await context.close();}
 }
 try{
- await run('control',a,0);await run('court-prop',b,1);
- const [c,t]=report.runs,{p:oldPose,...oldState}=c.seed,{p:newPose,...newState}=t.seed;
- assert.deepEqual(oldState,newState);
- // The stationary pose is sampled on independently scheduled physics frames.
- // Preserve the byte-level test as a diagnostic, under the existing G A/B
- // same-camera 2 mm compare bound rather than treating it as a motion gate.
- const poseDeltaM=Math.hypot(...oldPose.map((x,i)=>x-newPose[i]));
- assert(poseDeltaM<.002);
- report.cameraCompare={poseDeltaM,bitwiseEqual:poseDeltaM===0,sceneBoundM:.002};
- assert.equal(c.draws.bodies,t.draws.bodies);assert.equal(c.draws.colliders,t.draws.colliders);
- assert.notEqual(c.shots.ring,t.shots.ring);
- report.renderDelta={calls:t.draws.calls-c.draws.calls,faces:t.draws.faces-c.draws.faces,bodies:0,colliders:0};
- report.status='PASS one local prop in same cold G world and short physical touch return';flush();
+ if(composed){
+  await run('field-composed',b,1);
+  const [t]=report.runs;
+  const previous=json('checks/u01/g15-court-prop-verified.json').production.comparison.find(r=>r.name==='court-prop').render;
+  assert.equal(t.draws.bodies,previous.bodies);
+  assert.equal(t.draws.colliders,previous.colliders);
+  report.status='PASS combined cold host: F08 pixels and one court prop during touch; original slots protected';
+  flush();
+ }else{
+   await run('control',a,0);await run('court-prop',b,1);
+   const [c,t]=report.runs,{p:oldPose,...oldState}=c.seed,{p:newPose,...newState}=t.seed;
+   assert.deepEqual(oldState,newState);
+   // The stationary pose is sampled on independently scheduled physics frames.
+   // Preserve the byte-level test as a diagnostic, under the existing G A/B
+   // same-camera 2 mm compare bound rather than treating it as a motion gate.
+   const poseDeltaM=Math.hypot(...oldPose.map((x,i)=>x-newPose[i]));
+   assert(poseDeltaM<.002);
+   report.cameraCompare={poseDeltaM,bitwiseEqual:poseDeltaM===0,sceneBoundM:.002};
+   assert.equal(c.draws.bodies,t.draws.bodies);assert.equal(c.draws.colliders,t.draws.colliders);
+   assert.notEqual(c.shots.ring,t.shots.ring);
+   report.renderDelta={calls:t.draws.calls-c.draws.calls,faces:t.draws.faces-c.draws.faces,bodies:0,colliders:0};
+   report.status='PASS one local prop in same cold G world and short physical touch return';flush();
+ }
 }finally{await browser.close();}

@@ -4,8 +4,11 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 
-const bundle = await build({ entryPoints:["src/core/u01-v2-copy.ts"], bundle:true, write:false, platform:"node", format:"esm" });
+const mode=process.argv[2]??"";
+assert(["","--g"].includes(mode)&&process.argv.length<=3);
+const bundle = await build({ ...(mode?{define:{"import.meta.env.VITE_WS_U01_G":'"1"'}}:{}), entryPoints:["src/core/u01-v2-copy.ts"], bundle:true, write:false, platform:"node", format:"esm" });
 const {prepareV2Copy:prepare,copyPrefix:prefix} = await import("data:text/javascript;base64,"+Buffer.from(bundle.outputFiles[0].contents).toString("base64"));
+assert.equal(prefix,mode?"windstars.u01-g-copy-v2.":"windstars.u01-copy-v2.");
 const url = "https://appassets.androidplatform.net/index.html";
 const slot="windstars.save.2", old="wind-stars-v1", dest=prefix+slot;
 const fixture = {
@@ -82,4 +85,4 @@ for(const [name,edit] of Object.entries({
  s.data.set(dest,"other writer");assert.equal(resume.book.persist(),false);assert.equal(s.data.get(dest),"other writer");
  cases.push("exactCopyAfterRestore","privateProgressWins","newerWriterWins");
 }
-console.log(JSON.stringify({scope:"L1 in-memory only",schema:1,status:"PASS",cases,inputs:Object.fromEntries(["src/core/u01-v2-copy.ts","src/core/save.ts","src/core/m02-save-scope.ts","src/core/protocol.ts","tests/u01-v2-scope.mjs"].map(path=>[path,sha(readFileSync(path))]))},null,2));
+console.log(JSON.stringify({scope:"L1 in-memory only",schema:1,status:"PASS",...(mode?{candidatePrefix:prefix}:{}),cases,inputs:Object.fromEntries(["src/core/u01-v2-copy.ts","src/core/save.ts","src/core/m02-save-scope.ts","src/core/protocol.ts","tests/u01-v2-scope.mjs"].map(path=>[path,sha(readFileSync(path))]))},null,2));

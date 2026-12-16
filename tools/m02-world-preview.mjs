@@ -6,6 +6,7 @@ import {existsSync,lstatSync,readFileSync as read,readdirSync,writeFileSync as w
 import {dirname,join,resolve,sep} from "node:path";
 import {build} from "vite";
 import {railRecipe} from "./u01-rail-mount.mjs";
+import {u01FieldSceneryMode} from "./u01-field-scenery-mode.mjs";
 import prop from "../studio/forge/g15-court-prop.json" with {type:"json"};
 const sha=b=>createHash("sha256").update(b).digest("hex"),json=p=>JSON.parse(read(p));
 const enc=v=>JSON.stringify(v);
@@ -26,12 +27,12 @@ assert.equal(sha(read(socket)),expectedField,"wrong sampled terrain");
 assert.equal(m.frontFiles,3,"wrong preflight facade context");
 assert.equal(m.web.sha256,expectedWeb,"wrong verified field build");
 const regional=railRecipe(expectedField);
-const g=process.env.WS_U01_G==="1",pixels=process.env.WS_U01_DWELLING_PIXELS??"";
-assert(["","1"].includes(pixels)&&(!pixels||g&&append&&prior),
-  "Dwelling pixels require private G and its exact field batch");
-const g15=process.env.WS_U01_G15_COURT??"",source=process.env.WS_U01_G15_COURT_FILE;
-assert(["","1"].includes(g15)&&Boolean(g15)===Boolean(source)&&(!g15||g&&append&&prior&&!pixels),
-  "One G15 prop requires exact G field plus explicit local asset; no other experiment");
+const g=process.env.WS_U01_G==="1";
+const {composed,pixels,g15}=u01FieldSceneryMode(process.env);
+assert(!pixels||g&&append&&prior,"Dwelling pixels require private G and its exact field batch");
+const source=process.env.WS_U01_G15_COURT_FILE;
+assert(g15===Boolean(source)&&(!g15||g&&append&&prior),
+  "The private court prop requires exact G field plus its explicit local asset");
 const propPath="v01f/facades/"+prop.file;
 let propBytes;
 if(g15){
@@ -110,6 +111,7 @@ try{
      resource:propPath,sha256:prop.sha256,sourceArchiveSha256:prop.sourceArchiveSha256,
      triangles:prop.triangles,collision:false,scope:"private scenery only, official admission HOLD"}}:{}),
    ...(pixels?{dwellingPixels:"F08-shared-dwelling-PNG-v1"}:{}),
+   ...(composed?{fieldSceneryComposition:"G-field-margin+F08-dwellings+G15-one-court-v1"}:{}),
    ...(append?{fieldMargin:{recipe:sha(read(append)),prior:sha(read(prior)),additional:18}}:{}),
    ...(regional?{regional}:{}),
    ...(g?{saveScope:"read-only-v2-to-u01-g-v1",sceneryDerivative:cleanSeal}:process.env.WS_U01_V2_COPY==="1"?{saveScope:"read-only-v2-to-sandbox-v1"}:{}),
