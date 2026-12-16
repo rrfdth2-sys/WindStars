@@ -5,7 +5,7 @@ import {createHash} from "node:crypto";
 import {resolve,dirname,join} from "node:path";
 import {createRequire} from "node:module";
 import {createServer} from "vite";
-import {Scene} from "three";
+import {Scene,Vector3} from "three";
 const sha=b=>createHash("sha256").update(b).digest("hex");
 const source=read(resolve(process.argv[2]??"studio/examples/m02/jade-s43-return-north-first-batches.candidate.json"));
 const pin="d2ccd83c79ebecd6df6f59ccd29c0961bd2102e0391c7f603a66bf2f463ea495";
@@ -74,6 +74,21 @@ try{
    assert(native.evidence.every(q=>q.proved&&q.checks===16));
    console.log(JSON.stringify({result:"PASS host native cap withdrawal and five steel-only head reads. Production terrain and vehicle NOT RUN here.",
       exactLengthM:assembly.total,caps:native.outer,withdrawnQaStops:native.withdrawnQaStops,evidence:native.evidence},null,2));
+   if(process.env.WS_M02_NORTH_RAY_DIAG_B){
+     const {railFrame,bogieOffsets}=await vite.ssrLoadModule("/src/cartography/rail-volume.ts");
+     const exact=Number(process.env.WS_M02_NORTH_RAY_DIAG_B);assert(Number.isFinite(exact));
+     const names=new Map([...native.objects].map(([name,c])=>[c.handle,name])),steel=new Set([...native.track].map(c=>c.handle));
+     const d=new Vector3(0,-1,0),u=new Vector3(0,1,0), hits=[];
+     for(const delta of [-.05,-.02,-.01,-.005,-.002,-.001,0,.001,.002,.005,.01,.02,.05])for(const axle of bogieOffsets)for(const side of [-.53,.53]){
+       const railM=exact+delta+axle,node=assembly.lane.at(railM),f=railFrame(node);
+       const origin=f.p.clone().addScaledVector(f.right,side).addScaledVector(u,.38);
+       const q=bWorld.castRayAndGetNormal(new R.Ray(origin,d),.29,true,
+          undefined,undefined,undefined,undefined,c=>steel.has(c.handle));
+       hits.push({delta,axle,side,railM,edge:node.edgeId,origin:origin.toArray(),head:q?names.get(q.collider.handle):null,
+         gap:q?.timeOfImpact??null,normalY:q?.normal.y??null,accepted:!!q&&q.normal.y>=.92&&Math.abs(q.timeOfImpact-.174)<=.024});
+     }
+     console.log(JSON.stringify({exactForwardProbeM:exact,source:"detached replay of the exact failed production axle ray; no motion authority",hits}));
+   }
    bWorld.free();
  }
  world.free();

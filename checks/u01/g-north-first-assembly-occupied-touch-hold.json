@@ -1,0 +1,213 @@
+{
+  "scope": "EXACT PRODUCTION OCCUPIED CLOSED ENGINEERING REPLAY / HOLD",
+  "repairBaseline": "e7da8f751d7f69632132297b6e0105717c43c0d5",
+  "sources": {
+    "scope": "isolated closed engineering sample",
+    "sceneryDerivative": "b5de759d07ade14caf8d92b6ad65337afbaf355716fd659b2b14836ff75a6ed7",
+    "bore": "67bce9df85788f83d8b9683dc9ccfe59c17e25ef262c529c6c387c96fcd55795",
+    "inspection": "b047b513f3d077bcfe599e070b984d323dd9af43545631cd6f8f467b4e2e4fe7",
+    "wallRelief": "0e8bac45b75eca3d2decdfae2b43e5f86ceaf7e69ab4888fa8b8a81f5b2147ae",
+    "bayRelief": "ac7b0af6be48a6a16913deea1ebf85c5421b3226b877eef6e10235ed06259974",
+    "stagedBatch": "d2ccd83c79ebecd6df6f59ccd29c0961bd2102e0391c7f603a66bf2f463ea495",
+    "splice": "5e70841957b272c2a191ffabfc5bca8f6ae98b054458065c30365a70b8138a93",
+    "predecessor": "6bddb54e1feefca8ebd6c7bc1d77f8cdcf2c82f8d8491fee76c01a95077cdc45",
+    "scopeOfAssembly": "two exterior caps remain; exact isolated inner fixture withdrawals only",
+    "routeGrant": false
+  },
+  "production": {
+    "files": 77,
+    "bytes": 21726025,
+    "sha256": "152bf0700e8a8647d8fc49377118750b7e91ec27e0013e394f587bc23a1b2285",
+    "browserAlternateInventoryKeyOrderSHA256": "cdb16d1c895c28b83678ac00660bd273faa18f32b3ba0af7fee9213ff31a3b5f",
+    "stoppedTouchTraceSHA256": "78c76720aeb9a57d61a67258c0bd101b96eff53a434ee017b6fe5bde868b867e",
+    "diagnosticTraceSHA256": "57718ba68898374518c454379bd068642adf6a6dee5e24b9b52700ff97a9d505"
+  },
+  "actual": {
+    "boardedOnLowerInspectionStair": true,
+    "north": {
+      "s": 69.38116,
+      "p": [
+        264.31882,
+        20.14067,
+        105.35231
+      ],
+      "v": 0,
+      "actualPhysicalCap": {
+        "name": "sample.physical-end-buffer",
+        "at": [
+          265.5168762207031,
+          21.63312530517578,
+          103.78561401367188
+        ],
+        "type": 6
+      }
+    },
+    "hold": {
+      "s": 20.38802,
+      "pose": [
+        243.61763,
+        17.73049,
+        146.4517
+      ],
+      "seatedPlayer": [
+        243.33003,
+        18.6996,
+        146.54394
+      ],
+      "afterStopV": 0,
+      "rawGateQuery": [
+        [
+          "steel",
+          {
+            "count": 1,
+            "a": 20.38801995047111,
+            "b": 20.368853283804444,
+            "kind": "steel"
+          }
+        ]
+      ],
+      "actualAxleCheck": 20.368853283804444,
+      "matchingStoppedObservations": 10
+    },
+    "verifiedJoinsBeforeHold": {
+      "m02.north.assembled.join.3": {
+        "railM": 49.53607173595476,
+        "forward": 451,
+        "reverse": 460,
+        "native": {
+          "proved": true,
+          "checks": 16,
+          "missing": 0,
+          "errorM": 0.00008839869499205344,
+          "filledFlange": 0,
+          "reason": "OK"
+        }
+      },
+      "m02.north.assembled.join.4": {
+        "railM": 60.53848120138316,
+        "forward": 460,
+        "reverse": 459,
+        "native": {
+          "proved": true,
+          "checks": 16,
+          "missing": 0,
+          "errorM": 0.000057463884353625705,
+          "filledFlange": 0,
+          "reason": "OK"
+        }
+      },
+      "m02.north.assembled.join.2": {
+        "railM": 29.00470417368463,
+        "forward": 0,
+        "reverse": 460,
+        "native": {
+          "proved": true,
+          "checks": 16,
+          "missing": 0,
+          "errorM": 0.000395143985748303,
+          "filledFlange": 0,
+          "reason": "OK"
+        }
+      },
+      "m02.north.assembled.join.1": {
+        "railM": 21.93328299636184,
+        "forward": 0,
+        "reverse": 511,
+        "native": {
+          "proved": true,
+          "checks": 16,
+          "missing": 0,
+          "errorM": 0.0007728686332702517,
+          "filledFlange": 0,
+          "reason": "OK"
+        }
+      }
+    },
+    "closedAtBothExternalPorts": [
+      {
+        "id": "m02.north.assembled.south-physical-guard",
+        "clearM": 0.599994957447052,
+        "live": true
+      },
+      {
+        "id": "m02.north.return.north-dry-ridge-bore.closed-east",
+        "clearM": 0.5926592350006104,
+        "live": true
+      }
+    ]
+  },
+  "steelAtHold": {
+    "ray": {
+      "delta": 0,
+      "axle": -0.78,
+      "side": -0.53,
+      "railM": 19.588853283804443,
+      "edge": "m02.north.return.ridge-prefix.e2",
+      "origin": [
+        242.72442822881445,
+        18.01490174822941,
+        146.14175437780492
+      ],
+      "head": null,
+      "gap": null,
+      "normalY": null,
+      "accepted": false
+    },
+    "neighborsAtOneMillimeter": [
+      {
+        "delta": -0.001,
+        "axle": -0.78,
+        "side": -0.53,
+        "railM": 19.587853283804442,
+        "edge": "m02.north.return.ridge-prefix.e2",
+        "origin": [
+          242.72346378114494,
+          18.01478628529684,
+          146.14199207934695
+        ],
+        "head": "m02.north.return.ridge-prefix.head.7.-0.53",
+        "gap": 0.17399528622627258,
+        "normalY": 0.993690013885498,
+        "accepted": true
+      },
+      {
+        "delta": 0.001,
+        "axle": -0.78,
+        "side": -0.53,
+        "railM": 19.589853283804445,
+        "edge": "m02.north.return.ridge-prefix.e2",
+        "origin": [
+          242.72539267648395,
+          18.01501722219851,
+          146.14151667626288
+        ],
+        "head": "m02.north.return.ridge-prefix.head.8.-0.53",
+        "gap": 0.17399261891841888,
+        "normalY": 0.9924266934394836,
+        "accepted": true
+      }
+    ],
+    "byteEqualSharedEndFaceBeforePhysics": true,
+    "worldFloat32RebaseDeltaMicrometers": [
+      11.444091796875,
+      0,
+      3.814697265625
+    ],
+    "alongRailGapApproxMicrometers": 10.199261924433364,
+    "signedFromEnd7Micrometers": 2.760547538527731,
+    "signedFromStart8Micrometers": -7.438714385905633,
+    "reason": "Independent part-local Float32 rebases split the shared end of physically adjacent rail-head chunks. Identical detached native rail-head query reproduces the exact blind spot. The coarse section junction remains valid; the physical moving axle guard did its job."
+  },
+  "action": "Retain the closed eastern/ northern engineering boundaries. Forge to weld the actual running head/mesh in the same constructor and density-check the other similar seams. Keep original axle positions, tolerances, collision and route permissions. No identical full replay.",
+  "testedScope": {
+    "sameCartBoarding": true,
+    "trueNorthStop": true,
+    "trueSouthStop": false,
+    "returnRunEndedAtOriginalBerth": false,
+    "existingB25OrGChanged": false,
+    "occupiedRain": "NOT RUN",
+    "closedLoop": false,
+    "android": "NOT RUN",
+    "signing": "NOT RUN"
+  }
+}

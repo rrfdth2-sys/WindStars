@@ -117,6 +117,13 @@ const drive=async(key,pred,label,wait=480000)=>{
  const obs=[];
  try{
    const q=await waitState(q=>{
+     // A physics stop can clear the immediate text on the next zero-speed
+     // step while the held-control interlock remains latched. Preserve the
+     // first real missing axle witness rather than waiting for a timeout.
+     if(assembly&&q.clearance?.unprovedSteel>0){
+       log(label+" held by native axle steel proof",{q});
+       throw Error("actual assembled native axle proof rejected "+JSON.stringify(q.clearance.events));
+     }
      if(obs.length%60===0)log(label+" progress",{q});
      if(q.blocker&&q.v===0&&q.blocker!=="m02.sample.physical-end-buffer"&&q.blocker!=="m02.sample.physical-west-buffer"&&
        !(negative&&q.blocker==="m02.visible.obstruction")&&
