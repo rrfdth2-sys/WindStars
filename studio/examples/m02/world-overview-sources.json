@@ -1,0 +1,83 @@
+[
+  {
+    "label": "镜月湖岸线",
+    "status": "DRIVEN",
+    "files": [
+      {
+        "path": "studio/examples/m02/mirror-lake.route.json",
+        "logicalPath": "studio/examples/m02/mirror-lake.route.json",
+        "sha256": "04539160a7ba680648ff5739af9801cdfe24e62e8e6c7c9f17ac0439ced94819",
+        "source": "f62ed83f1c282903d15d88ccc867bc1f0a7063d3"
+      }
+    ],
+    "proof": [
+      {
+        "path": "checks/m02/mirror-lake-forge.json",
+        "logicalPath": "checks/m02/mirror-lake-forge.json",
+        "sha256": "4aa9a17828a1948b018a1ee22f9af9d8d5ad501d7f58d5c31d39b2a176c1fda5",
+        "source": "f62ed83f1c282903d15d88ccc867bc1f0a7063d3"
+      }
+    ],
+    "note": "镜月湖独立隔离 Web 构建真实往返、上下车、冷读旧 v2 并步行回原环湖路均通过；未并入四线共同构建、两端未来接口未放行。",
+    "rideProof": {
+      "path": "checks/m02/mirror-lake-production-touch.json",
+      "logicalPath": "checks/m02/mirror-lake-production-touch.json",
+      "sha256": "43d400cfb6925269ebfefc2901e5b84b08d80453e26b264340a1fab0370f23f9",
+      "source": "7ffaecaf86f0cff06541a37bc527c0e191133fa2"
+    }
+  },
+  {
+    "label": "银月北岭线 · L0",
+    "status": "DRIVEN",
+    "files": [
+      {
+        "path": "studio/examples/m02/silver-ridge.route.json",
+        "logicalPath": "studio/examples/m02/silver-ridge.route.json",
+        "sha256": "4575829d42b1f5e907e7481d341862c3d6d603ab59cb23cff1e381ff77c0d8bd",
+        "source": "7aed81b8f1151a03c10f33319946b54e29d0eed9"
+      }
+    ],
+    "proof": [
+      {
+        "path": "studio/examples/m02/ridge-tide.manifest.json",
+        "logicalPath": "studio/examples/m02/ridge-tide.manifest.json",
+        "sha256": "988af1aa2ce1371c53cd8e2d1c43309293799d549943df059a4e401b6c16af18",
+        "source": "7aed81b8f1151a03c10f33319946b54e29d0eed9"
+      }
+    ],
+    "note": "同一隔离原生 Web 宿主双向实驾、上下车、旧 v2 存档回读及返回旧入口均通过；端口未开联。",
+    "rideProof": {
+      "path": "checks/m02/silver-ridge-touch.json",
+      "logicalPath": "checks/m02/silver-ridge-touch.json",
+      "sha256": "a4e2c10cedca31bdeaf15f2eba6496230ca426ec8ba200d19a32afdf378802e6",
+      "source": "c564bb141a0e1708a35d1e9ea0610a753159f607"
+    }
+  },
+  {
+    "label": "潮汐南廊线 · L−2",
+    "status": "DRIVEN",
+    "files": [
+      {
+        "path": "studio/examples/m02/tide-ledge.route.json",
+        "logicalPath": "studio/examples/m02/tide-ledge.route.json",
+        "sha256": "53a7fa6607fdf330342622121c2a575f4d151f1fd4c7330f3473d2365d24e03a",
+        "source": "7aed81b8f1151a03c10f33319946b54e29d0eed9"
+      }
+    ],
+    "proof": [
+      {
+        "path": "studio/examples/m02/ridge-tide.manifest.json",
+        "logicalPath": "studio/examples/m02/ridge-tide.manifest.json",
+        "sha256": "988af1aa2ce1371c53cd8e2d1c43309293799d549943df059a4e401b6c16af18",
+        "source": "7aed81b8f1151a03c10f33319946b54e29d0eed9"
+      }
+    ],
+    "note": "同一隔离原生 Web 宿主双向实驾、上下车、旧 v2 存档回读及返回旧入口均通过；端口未开联。",
+    "rideProof": {
+      "path": "checks/m02/tide-ledge-touch.json",
+      "logicalPath": "checks/m02/tide-ledge-touch.json",
+      "sha256": "77ae2c4420a08afd5005ced3fde4d5383231c46d9b7d783587f48fc6d96e74d4",
+      "source": "c564bb141a0e1708a35d1e9ea0610a753159f607"
+    }
+  }
+]

@@ -11,14 +11,17 @@ Run from the M02 dual-world production baseline
 
 ```sh
 npm ci
-node tools/m02-rail-overview.mjs /path/to/pinned/districts.json /path/to/overview /path/to/additions.json /path/to/meadow-jade-lift.geometry.json
+node tools/m02-rail-overview.mjs /path/to/pinned/districts.json /path/to/overview studio/examples/m02/world-overview-sources.json /path/to/meadow-jade-lift.geometry.json
 ```
 
-An empty additions file is `[]`. Include the lift file only if it matches the
+Fetch the candidate refs named in the source manifest so the tool can load their
+Git objects; it checks all bytes against SHA-256. An empty additions file is
+`[]` to omit worksite candidates. Include the lift file only if it matches the
 published survey (`3b64e773737e9a921d35b6c9a8f1cc0547e029fc`); its approaches
 are compiled as **disconnected**, never linked to the two existing services,
 and its 19.73 m vertical stroke is listed separately. Outputs are deterministic
-SVG and JSON: no timestamp, no stored player state.
+SVG and JSON: no timestamp, no stored player state. Local staging paths are
+not included in the JSON. Existing World and QA2 sample counters remain separate.
 
 The review inventory separates a route drive on isolated native Web, a
 driven engineering sample, a surveyed or constructed isolated candidate, and

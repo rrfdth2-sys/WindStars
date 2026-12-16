@@ -1,0 +1,527 @@
+{
+  "schema": "windstars.m02.rail-overview.v1",
+  "productionReceiptSHA256": "9d7905465f396890b167081b3029cf0f3784413e192ed6967eabbe76f01b1b97",
+  "scope": "private surveyed routes and Web touch evidence; not APK/Android; schematic outline not game screenshot",
+  "totals": {
+    "DRIVEN": {
+      "lines": 5,
+      "lengthM": 209.89340542567538,
+      "stops": 11
+    },
+    "BUILT_ONLY": {
+      "lines": 1,
+      "lengthM": 92.34866558381798,
+      "stops": 0
+    },
+    "SAMPLE": {
+      "lines": 2,
+      "lengthM": 48.934260118645014,
+      "stops": 4
+    },
+    "PLANNED": {
+      "lines": 0,
+      "lengthM": 0,
+      "stops": 0
+    }
+  },
+  "records": [
+    {
+      "label": "东草甸—溪风村—村南",
+      "status": "DRIVEN",
+      "files": [
+        {
+          "sha256": "01af9ed62078c029e11bfd8a07ad72c369e1d1c43675b3fe5d9fff90faa91c0f",
+          "path": "studio/examples/m02/creekwind-south.route.json"
+        },
+        {
+          "sha256": "38688031419c1266e03eb84ab7a70798e562a23efe082bebdae180f27cfdde1e",
+          "path": "studio/examples/m02/village-south-extension.route.json"
+        }
+      ],
+      "lengthM": 91.3809343795015,
+      "stops": [
+        {
+          "id": "m02.east-meadow",
+          "title": "东草甸站",
+          "layer": "L0",
+          "x": 240.85100698156552,
+          "z": 137.7844194813113
+        },
+        {
+          "id": "m02.creekwind-sw",
+          "title": "溪风村西南站",
+          "layer": "L0",
+          "x": 302.070559136376,
+          "z": 123.24245775973145
+        },
+        {
+          "id": "m02.village-south",
+          "title": "南田站",
+          "layer": "L0",
+          "x": 318.8245311364911,
+          "z": 125.09326882858157
+        }
+      ],
+      "pending": [
+        {
+          "regionId": "m02.creekwind-south",
+          "portId": "m02.east-meadow.creekwind-sw.west",
+          "revision": 2,
+          "fingerprint": "5182df89b5b2cac560ef4166c5dc3527545799aeb4a28ca5c4b70a6be7291112",
+          "layer": "L0",
+          "xyz": [
+            237.5,
+            23.74,
+            139.1
+          ],
+          "state": "CLOSED_UNLINKED"
+        },
+        {
+          "regionId": "m02.village-south",
+          "portId": "m02.creekwind-sw.village-south.east",
+          "revision": 2,
+          "fingerprint": "668ede8bbc98bc7cb97d134ead8b288e83f0bf5b60dcb290810f3f64edc5e407",
+          "layer": "L0",
+          "xyz": [
+            321.91228238940084,
+            19.38,
+            126.94415839853278
+          ],
+          "state": "CLOSED_UNLINKED"
+        }
+      ]
+    },
+    {
+      "label": "玉谷南线",
+      "status": "DRIVEN",
+      "files": [
+        {
+          "sha256": "237d6e3c65f05d909bd05c1368dfd6e29682e9cdbc2180e6f21c576946f86f9a",
+          "path": "studio/examples/m02/jade-south.route.json"
+        }
+      ],
+      "lengthM": 31.5,
+      "stops": [
+        {
+          "id": "m02.jade-south.west",
+          "title": "玉谷南西站",
+          "layer": "L0",
+          "x": 170.59999999999997,
+          "z": 204.4
+        },
+        {
+          "id": "m02.jade-south.east",
+          "title": "玉谷南东站",
+          "layer": "L0",
+          "x": 194.90000000000003,
+          "z": 204.4
+        }
+      ],
+      "pending": [
+        {
+          "regionId": "m02.jade-south",
+          "portId": "m02.jade-south.level.west",
+          "revision": 1,
+          "fingerprint": "7510da5f22b25ec14ca428836e20a806e9611dafb3a2dc55c7c8613b5a259c28",
+          "layer": "L0",
+          "xyz": [
+            167,
+            8.12,
+            204.4
+          ],
+          "state": "CLOSED_UNLINKED"
+        },
+        {
+          "regionId": "m02.jade-south",
+          "portId": "m02.jade-south.level.east",
+          "revision": 1,
+          "fingerprint": "1b010925497e87c53f9d8aa9ab803fd5b07555b9297ddc8a69b7b613b9e88742",
+          "layer": "L0",
+          "xyz": [
+            198.5,
+            8.12,
+            204.4
+          ],
+          "state": "CLOSED_UNLINKED"
+        }
+      ]
+    },
+    {
+      "label": "贴坡工坊样段",
+      "status": "SAMPLE",
+      "files": [
+        {
+          "sha256": "5f40195c599da3bdb993248c944141f831619f76d9b8b018733a18dc7825ce7b",
+          "path": "studio/examples/m02/hillside.ride.json"
+        }
+      ],
+      "lengthM": 24.488176879366303,
+      "stops": [
+        {
+          "id": "m02.reuse.hillside-v1.near",
+          "title": "坡上试验站",
+          "layer": "L0",
+          "x": 256.0728810223817,
+          "z": 118.1418365014216
+        },
+        {
+          "id": "m02.reuse.hillside-v1.far",
+          "title": "坡下试验站",
+          "layer": "L0",
+          "x": 274.0062801297751,
+          "z": 116.56262545313051
+        }
+      ],
+      "pending": []
+    },
+    {
+      "label": "双岸跨溪工坊样段",
+      "status": "SAMPLE",
+      "files": [
+        {
+          "sha256": "1f2a175020adacd175be909d71db90c20d90b584addbfad1e3d0831aa5e12feb",
+          "path": "studio/examples/m02/shore-span.ride.json"
+        }
+      ],
+      "lengthM": 24.446083239278707,
+      "stops": [
+        {
+          "id": "m02.reuse.drystone-span-v1.near",
+          "title": "南岸试验站",
+          "layer": "L0",
+          "x": 338.3137621148984,
+          "z": 77.16549290176192
+        },
+        {
+          "id": "m02.reuse.drystone-span-v1.far",
+          "title": "北岸试验站",
+          "layer": "L0",
+          "x": 345.5675831102602,
+          "z": 60.44140560690012
+        }
+      ],
+      "pending": []
+    },
+    {
+      "label": "镜月湖岸线",
+      "status": "DRIVEN",
+      "files": [
+        {
+          "sha256": "04539160a7ba680648ff5739af9801cdfe24e62e8e6c7c9f17ac0439ced94819",
+          "source": "f62ed83f1c282903d15d88ccc867bc1f0a7063d3",
+          "path": "studio/examples/m02/mirror-lake.route.json"
+        }
+      ],
+      "proof": [
+        {
+          "sha256": "4aa9a17828a1948b018a1ee22f9af9d8d5ad501d7f58d5c31d39b2a176c1fda5",
+          "source": "f62ed83f1c282903d15d88ccc867bc1f0a7063d3",
+          "path": "checks/m02/mirror-lake-forge.json"
+        }
+      ],
+      "note": "镜月湖独立隔离 Web 构建真实往返、上下车、冷读旧 v2 并步行回原环湖路均通过；未并入四线共同构建、两端未来接口未放行。",
+      "rideProof": {
+        "sha256": "43d400cfb6925269ebfefc2901e5b84b08d80453e26b264340a1fab0370f23f9",
+        "source": "7ffaecaf86f0cff06541a37bc527c0e191133fa2",
+        "path": "checks/m02/mirror-lake-production-touch.json"
+      },
+      "lengthM": 43.01247370796141,
+      "stops": [
+        {
+          "id": "m02.mirror-lake.north-bank",
+          "title": "镜月北岸站",
+          "layer": "L0",
+          "x": 38.585205300633206,
+          "z": -60.89439406682416
+        },
+        {
+          "id": "m02.mirror-lake.east-bank",
+          "title": "浮岛湾站",
+          "layer": "L0",
+          "x": 66.6610697642556,
+          "z": -38.75410439058543
+        }
+      ],
+      "pending": [
+        {
+          "regionId": "m02.mirror-lake",
+          "portId": "m02.mirror-lake.north",
+          "revision": 1,
+          "fingerprint": "72da1654678c78d792347acb099be766e3ae59a5427f367dd4203f09db67a954",
+          "layer": "L0",
+          "xyz": [
+            35.75841011489059,
+            3.228772823873081,
+            -63.12357081573
+          ],
+          "state": "CLOSED_UNLINKED"
+        },
+        {
+          "regionId": "m02.mirror-lake",
+          "portId": "m02.mirror-lake.east",
+          "revision": 1,
+          "fingerprint": "a65e4321207aafeab07b128ef362caa03c8469e687399a4194ca5bcb7b0808d0",
+          "layer": "L0",
+          "xyz": [
+            69.4878649499982,
+            1.5675579225375273,
+            -36.5249276416796
+          ],
+          "state": "CLOSED_UNLINKED"
+        }
+      ]
+    },
+    {
+      "label": "银月北岭线 · L0",
+      "status": "DRIVEN",
+      "files": [
+        {
+          "sha256": "4575829d42b1f5e907e7481d341862c3d6d603ab59cb23cff1e381ff77c0d8bd",
+          "source": "7aed81b8f1151a03c10f33319946b54e29d0eed9",
+          "path": "studio/examples/m02/silver-ridge.route.json"
+        }
+      ],
+      "proof": [
+        {
+          "sha256": "988af1aa2ce1371c53cd8e2d1c43309293799d549943df059a4e401b6c16af18",
+          "source": "7aed81b8f1151a03c10f33319946b54e29d0eed9",
+          "path": "studio/examples/m02/ridge-tide.manifest.json"
+        }
+      ],
+      "note": "同一隔离原生 Web 宿主双向实驾、上下车、旧 v2 存档回读及返回旧入口均通过；端口未开联。",
+      "rideProof": {
+        "sha256": "a4e2c10cedca31bdeaf15f2eba6496230ca426ec8ba200d19a32afdf378802e6",
+        "source": "c564bb141a0e1708a35d1e9ea0610a753159f607",
+        "path": "checks/m02/silver-ridge-touch.json"
+      },
+      "lengthM": 29.999997338212452,
+      "stops": [
+        {
+          "id": "m02.silver-ridge.a",
+          "title": "松岭南站",
+          "layer": "L0",
+          "x": -96.09462732367415,
+          "z": -192.81469781769803
+        },
+        {
+          "id": "m02.silver-ridge.b",
+          "title": "岩台北站",
+          "layer": "L0",
+          "x": -113.58610465431218,
+          "z": -207.13194072893793
+        }
+      ],
+      "pending": [
+        {
+          "regionId": "m02.silver-ridge",
+          "portId": "m02.silver-ridge.run.start",
+          "revision": 1,
+          "fingerprint": "d65014a84c71af9ca18e41b9cfc01666f9298d512c3365662c2cbd4ea82b6171",
+          "layer": "L0",
+          "xyz": [
+            -93.762089,
+            28.5568,
+            -190.07257
+          ],
+          "state": "CLOSED_UNLINKED"
+        },
+        {
+          "regionId": "m02.silver-ridge",
+          "portId": "m02.silver-ridge.run.end",
+          "revision": 1,
+          "fingerprint": "8328e2deaa4ef3ec193c4d695c08ad30694596707a97e5c759d17ce206dad9d8",
+          "layer": "L0",
+          "xyz": [
+            -116.735101,
+            28.5568,
+            -208.876596
+          ],
+          "state": "CLOSED_UNLINKED"
+        }
+      ]
+    },
+    {
+      "label": "潮汐南廊线 · L−2",
+      "status": "DRIVEN",
+      "files": [
+        {
+          "sha256": "53a7fa6607fdf330342622121c2a575f4d151f1fd4c7330f3473d2365d24e03a",
+          "source": "7aed81b8f1151a03c10f33319946b54e29d0eed9",
+          "path": "studio/examples/m02/tide-ledge.route.json"
+        }
+      ],
+      "proof": [
+        {
+          "sha256": "988af1aa2ce1371c53cd8e2d1c43309293799d549943df059a4e401b6c16af18",
+          "source": "7aed81b8f1151a03c10f33319946b54e29d0eed9",
+          "path": "studio/examples/m02/ridge-tide.manifest.json"
+        }
+      ],
+      "note": "同一隔离原生 Web 宿主双向实驾、上下车、旧 v2 存档回读及返回旧入口均通过；端口未开联。",
+      "rideProof": {
+        "sha256": "77ae2c4420a08afd5005ced3fde4d5383231c46d9b7d783587f48fc6d96e74d4",
+        "source": "c564bb141a0e1708a35d1e9ea0610a753159f607",
+        "path": "checks/m02/tide-ledge-touch.json"
+      },
+      "lengthM": 14,
+      "stops": [
+        {
+          "id": "m02.tide-ledge.a",
+          "title": "沉星廊站",
+          "layer": "L-2",
+          "x": -100.41999999998694,
+          "z": -196.22
+        },
+        {
+          "id": "m02.tide-ledge.b",
+          "title": "潮汐廊站",
+          "layer": "L-2",
+          "x": -90.02000000001307,
+          "z": -196.22
+        }
+      ],
+      "pending": [
+        {
+          "regionId": "m02.tide-ledge",
+          "portId": "m02.tide-ledge.run.start",
+          "revision": 1,
+          "fingerprint": "f50edcb5f49217fea39e5a7220274b047d8cc40723fe02cde387f8de3675807e",
+          "layer": "L-2",
+          "xyz": [
+            -102.22,
+            -25.936,
+            -196.22
+          ],
+          "state": "CLOSED_UNLINKED"
+        },
+        {
+          "regionId": "m02.tide-ledge",
+          "portId": "m02.tide-ledge.run.end",
+          "revision": 1,
+          "fingerprint": "a4e39049f89136f119f62a0f7876758538c8a7eff208f0e8b9aee4992630e534",
+          "layer": "L-2",
+          "xyz": [
+            -88.22,
+            -25.936,
+            -196.22
+          ],
+          "state": "CLOSED_UNLINKED"
+        }
+      ]
+    },
+    {
+      "label": "东草甸—玉谷升降两端引轨",
+      "status": "BUILT_ONLY",
+      "files": [
+        {
+          "source": "3b64e773737e9a921d35b6c9a8f1cc0547e029fc",
+          "sha256": "855bdc1f1ab92851ec12696c6cce466111e628f85b4bc2c8eb363c727dc0881d",
+          "path": "studio/examples/m02/meadow-jade-lift.geometry.json"
+        }
+      ],
+      "note": "L1 静态碰撞；实际宿主未装载。19.73 m 升程独立记，不算路轨或站。",
+      "lengthM": 92.34866558381798,
+      "stops": [],
+      "pending": [
+        {
+          "regionId": "m02.meadow-jade.atlas.upper",
+          "portId": "m02.meadow-jade.atlas.upper.from-meadow",
+          "revision": 1,
+          "fingerprint": "cc98462d26a27121eefe0bc4891a6e44f8d73ff65309899217eb3a7cc7448d42",
+          "layer": "L0",
+          "xyz": [
+            237.5,
+            23.74,
+            139.1
+          ],
+          "state": "ATLAS_ONLY_NO_AUTHORITY"
+        },
+        {
+          "regionId": "m02.meadow-jade.atlas.upper",
+          "portId": "m02.lift.meadow-jade.upper-east",
+          "revision": 1,
+          "fingerprint": "c2c9aa1675df092cc1429b0becf5dae7016e5c770b52d01425ce1a0b3ade92d1",
+          "layer": "L0",
+          "xyz": [
+            218.075,
+            28.150000000000002,
+            204.4
+          ],
+          "state": "ATLAS_ONLY_NO_AUTHORITY"
+        },
+        {
+          "regionId": "m02.meadow-jade.atlas.lower",
+          "portId": "m02.meadow-jade.atlas.lower.from-jade",
+          "revision": 1,
+          "fingerprint": "750ed68fbdb93808d8747f073f0b0ed6ae21292a5fdaeb7c4703b8ac03dcdf30",
+          "layer": "L0",
+          "xyz": [
+            198.5,
+            8.12,
+            204.4
+          ],
+          "state": "ATLAS_ONLY_NO_AUTHORITY"
+        },
+        {
+          "regionId": "m02.meadow-jade.atlas.lower",
+          "portId": "m02.lift.meadow-jade.lower-west",
+          "revision": 1,
+          "fingerprint": "1b2b74de2baaa5da193151c53311d96102445e13a7adc6ccd7f3acfea15a933c",
+          "layer": "L0",
+          "xyz": [
+            212.525,
+            8.42,
+            204.4
+          ],
+          "state": "ATLAS_ONLY_NO_AUTHORITY"
+        }
+      ]
+    }
+  ],
+  "backlog": [
+    [
+      "地表干线跨区接续",
+      "镜月湖岸候选已单列；相邻地表路线未接"
+    ],
+    [
+      "山地接地下矿区",
+      "银月北岭与潮汐南廊已单列，尚无跨层通道"
+    ],
+    [
+      "分段载车升降",
+      "三段约 8 m 方案，折形布局待实地核验"
+    ],
+    [
+      "区域环线与 DLC",
+      "待定接点；继续复用版本化端口"
+    ]
+  ],
+  "lift": {
+    "shaftTravelM": 19.73,
+    "upperLengthM": 78.31981615812424,
+    "lowerLengthM": 14.028849425693739,
+    "siteStage": "RAPIER_STATIC_SITE_GEOMETRY",
+    "routeAuthority": "NONE",
+    "stablePorts": [
+      "m02.lift.meadow-jade.upper-east",
+      "m02.lift.meadow-jade.lower-west"
+    ]
+  },
+  "links": [
+    {
+      "id": "m02.link.creekwind-southfield",
+      "from": {
+        "regionId": "m02.creekwind-south",
+        "portId": "m02.east-meadow.creekwind-sw.east",
+        "revision": 2,
+        "fingerprint": "0dfc9715ae9c57d51cc5738f9bf8efb9506064af7cb2cfd2e96a60863bfca546"
+      },
+      "to": {
+        "regionId": "m02.village-south",
+        "portId": "m02.creekwind-sw.village-south.west",
+        "revision": 2,
+        "fingerprint": "1ecd600f52bd0f945b49a389956d0fea54726114edadee35ea5b1322d4c856e7"
+      }
+    }
+  ]
+}
