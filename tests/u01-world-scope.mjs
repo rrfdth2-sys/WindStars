@@ -25,7 +25,16 @@ assert.equal(release.source.world,sha(read(world)));
 assert.equal(release.source.world,'5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4');
 assert(release.source.dual&&release.source.isolatedThrough&&release.signing==='NOT RUN');
 const stock=inv=>inv.files.filter(f=>!f.name.startsWith('assets/')&&f.name!=='index.html');
-assert.deepEqual(stock(current),stock(old));
+const jointG=process.env.WS_U01_G==='1';
+const expected=stock(old);
+if(jointG){
+  assert.equal(release.source.saveScope,'read-only-v2-to-u01-g-v1');
+  const model=expected.find(f=>f.name==='scenery.glb');
+  assert.equal(model.sha256,'1ae7b576bf0bad72e76cbbf9d21495ce4d9c44ecb9ace35147c08908e61c63ed');
+  assert.equal(release.source.sceneryDerivative,'b5de759d07ade14caf8d92b6ad65337afbaf355716fd659b2b14836ff75a6ed7');
+  model.sha256=release.source.sceneryDerivative;
+}
+assert.deepEqual(stock(current),expected);
 const files=new Map(stock(current).map(f=>[f.name,f])),checked=new Set();
 function verify(key,digest,size){
   const f=files.get(key);assert(f,'not in tested inventory: '+key);
@@ -138,24 +147,35 @@ assert.equal(checked.size-privateRows,12);
 const src=release.source,regional=src.regional;
 if(regional)assert.deepEqual(regional,railRecipe(src.world));
 const branches=['creekwind-south','village-south-extension','jade-south',...(regional??[]).map(q=>q.name)];
-const linked=branches.flatMap(n=>parse('studio/examples/m02/'+n+'.route.json').map.links).flatMap(l=>[l.from.portId,l.to.portId]);
-const north=regional?.at(-1)?.name==='north-ring';
-assert.equal(linked.length,north?4:2);unique(linked);
+const north=regional?.some(r=>r.name==='north-ring');
+const westId='jade-west-return',southId='silver-foothills',table='studio/examples/m02/';
+const raw=n=>parse(table+n+(n===westId?'.geometry':'.route')+'.json');
+const links=branches.flatMap(n=>raw(n).map.links);
+const linked=links.flatMap(l=>[l.from.portId,l.to.portId]);
+if(jointG){
+  const seam=raw(westId).seam;
+  linked.push(seam.newPortId,seam.oldPortId);
+}
+assert.equal(linked.length,jointG?8:north?4:2);unique(linked);
 const protectedSpaces=[],tracks=[],seenPorts=[],decks=[];
 let totalM=0;
 const layers=Object.create(null);
 const rail=branches.map((id,i)=>{
  const base='studio/examples/m02/'+id;
- const route=sha(read(base+'.route.json')),works=sha(read(base+'.earthwork.json'));
- assert.equal(route,i<3?[src.originalRoute,src.route,src.jadeRoute][i]:regional[i-3].route);
- assert.equal(works,i<3?[src.originalWorks,src.surveyedWorks,src.jadeWorks][i]:regional[i-3].works);
- const {map}=parse(base+'.route.json'),earth=parse(base+'.earthwork.json');
- assert(map.runs.length===1&&map.runs[0].gaugeM===1.06&&map.links.length===(i===1||id==='north-ring'?1:0)&&!map.devices?.length);
+ const west=id===westId,foot=id===southId;
+ if(west)assert.equal(sha(read(base+'.geometry.json')),regional[i-3].geometry);
+ else{
+   const route=sha(read(base+'.route.json')),works=sha(read(base+'.earthwork.json'));
+   assert.equal(route,i<3?[src.originalRoute,src.route,src.jadeRoute][i]:regional[i-3].route);
+   assert.equal(works,i<3?[src.originalWorks,src.surveyedWorks,src.jadeWorks][i]:regional[i-3].works);
+ }
+ const entry=raw(id),map=entry.map,earth=west?entry.construction:parse(base+'.earthwork.json');
+ assert(map.runs.length===1&&map.runs[0].gaugeM===1.06&&map.links.length===(i===1||id==='north-ring'||foot?1:0)&&!map.devices?.length);
  const run=map.runs[0],lane=compileFixedRailLane('main',run.edges,run.maxGrade,run.minRadiusM,0);
  for(const q of map.ports)seenPorts.push(q.id);
  tracks.push(run.id);totalM+=lane.lengthM;
  const stat=layers[run.layer]??={stops:0,spans:0,vehicles:0,lengthM:0};
- stat.stops+=map.stops.length;stat.spans+=run.edges.length;stat.vehicles+=Number(i!==1&&id!=='north-ring');stat.lengthM+=lane.lengthM;
+ stat.stops+=map.stops.length;stat.spans+=run.edges.length;stat.vehicles+=Number(i!==1&&id!=='north-ring'&&!west&&!foot);stat.lengthM+=lane.lengthM;
  const stations=map.stops.map(q=>{
    assert(q.sM>0&&q.sM<lane.lengthM&&q.runId===run.id);
    const xyz=lane.at(q.sM).position;
@@ -164,22 +184,38 @@ const rail=branches.map((id,i)=>{
    protectedSpaces.push(xyz);return [q.id,q.title,xyz];
  });
  const strips=earth.strips.flatMap(s=>s.rows.flatMap(r=>[r.left,r.right]));
+ if(west){
+   strips.push(...earth.stops[0].approach.rows.flatMap(r=>[r.left,r.right]));
+   for(const p of earth.parts){
+     const margin=Math.hypot(p.widthM,p.depthM)/2;
+     for(const at of [p.from,p.to])strips.push(at.map(x=>x-margin),at.map(x=>x+margin));
+   }
+ }
  if(i>=3){
    // Full authored deck + approach footprints, not centre lines. Tide runs
    // below Silver Ridge; in stacked areas compare real floor elevations,
    // not 2D marker overlap. This is not a clearance or motion sweep.
    const bounds=[0,2,1].map(k=>[Math.min(...strips.map(r=>r[k])),Math.max(...strips.map(r=>r[k]))]);
    for(const [prior,d] of decks.entries()){
-     if(id==='north-ring'&&branches[prior]==='mirror-lake'){
+     const previous=branches[prior];
+     if(id==='north-ring'&&previous==='mirror-lake'||foot&&previous==='north-ring'||west&&previous==='jade-south'){
        // These two neighboring envelopes must overlap at the proven seam.
        // Only the explicitly registered physical pair is exempt from simple
        // disjoint boxes. All other districts keep the original separation.
-       const j=map.links[0],entry=parse('studio/examples/m02/mirror-lake.route.json').map;
-       const old=entry.runs[0],shore=compileFixedRailLane('main',old.edges,old.maxGrade,old.minRadiusM,0);
-       assert(j.from.regionId===map.id&&j.to.regionId===entry.id&&j.id==='m02.north-ring.join');
-       const a=lane.at(lane.lengthM),b=shore.at(0);
+       const oldMap=raw(previous).map,old=oldMap.runs[0];
+       const earlier=compileFixedRailLane('main',old.edges,old.maxGrade,old.minRadiusM,0);
+       if(west){
+         assert.equal(entry.seam.oldRegionId,oldMap.id);
+         assert.equal(map.ports.find(p=>p.id===entry.seam.newPortId)?.end,'start');
+         assert.equal(oldMap.ports.find(p=>p.id===entry.seam.oldPortId)?.end,'start');
+       }else{
+         const j=map.links[0];
+         assert(j.from.regionId===map.id&&j.to.regionId===oldMap.id&&j.id===map.id+'.join');
+       }
+       // Only the new west run, authored outwards, is reversed by the host.
+       const a=lane.at(west?0:lane.lengthM),b=earlier.at(0);
        assert(Math.hypot(...a.position.map((q,k)=>q-b.position[k]))<.001);
-       assert(a.tangent.reduce((sum,q,k)=>sum+q*b.tangent[k],0)>.99985);
+       assert((west?-1:1)*a.tangent.reduce((sum,q,k)=>sum+q*b.tangent[k],0)>.99985);
        continue;
      }
      assert(d.some(([min,max],k)=>{
@@ -197,9 +233,15 @@ const rail=branches.map((id,i)=>{
    closedEndpoints:map.ports.map(q=>q.id).filter(id=>id&&!linked.includes(id))};
 });
 unique(tracks);unique(seenPorts);
-assert.equal(rail.flatMap(r=>r.stops).length,north?12:regional?11:5);unique(rail.flatMap(r=>r.stops.map(s=>s[0])));
-assert.equal(rail.reduce((n,r)=>n+r.spans,0),north?22:regional?18:11);
-if(regional)assert(Math.abs(totalM-(north?251.57393736751547:209.89340542567538))<1e-6);
+assert.equal(rail.flatMap(r=>r.stops).length,jointG?14:north?12:regional?11:5);unique(rail.flatMap(r=>r.stops.map(s=>s[0])));
+assert.equal(rail.reduce((n,r)=>n+r.spans,0),jointG?33:north?22:regional?18:11);
+if(jointG){
+ assert(linked.every(p=>seenPorts.includes(p)));
+ assert.equal(rail.flatMap(q=>q.closedEndpoints).length,10);
+ assert.deepEqual([layers.L0.stops,layers.L0.spans,layers.L0.vehicles],[12,32,4]);
+ assert.deepEqual([layers['L-2'].stops,layers['L-2'].spans,layers['L-2'].vehicles],[2,1,1]);
+}
+if(regional)assert(Math.abs(totalM-(jointG?323.766319423751:north?251.57393736751547:209.89340542567538))<1e-6);
 const village={
  E09:{models:Object.keys(vegetation).length,placements:Object.values(vegetation).flat().length,byModel:vegetation,trunks,
    ...(release.source.surfaceFlora?{newPlacementIDs:extras,overlay:release.source.surfaceFlora}:{})},
@@ -212,10 +254,11 @@ const village={
 console.log(JSON.stringify({
  schema:'windstars.u01.scope/1',
  scope:'Fixture and inventory bindings. No claim of simultaneous visibility or device performance. IDs are existing unless specified.',
- control:old.stats,web:current.stats,deltaBytes:current.stats.bytes-old.stats.bytes,unmodifiedPublicFiles:stock(old).length,
+ control:old.stats,web:current.stats,deltaBytes:current.stats.bytes-old.stats.bytes,unmodifiedPublicFiles:stock(old).length-Number(jointG),
  railHarnessOrderedSHA:sha(JSON.stringify(current.files.map(({name,sha256,bytes})=>({name,sha256,bytes})))),
  district:release.source.world,sceneryGLB:sha(glb),village,
  S6B:{root:'windstars-underground-review/caveStudy',mounted,uniqueIDs:5,files:checked.size-privateRows,scope:'Isolated dry wall/floor placements, no new authorizations'},
- railway:{regions:rail,layers,totalM,services:regional?5:2,operator:'one rider',interlineConnection:false,...(north?{sameVehicleSeams:['m02.north-ring.join'],replacesService:'m02.mirror-lake'}:{})},
+ railway:{regions:rail,layers,totalM,services:regional?5:2,operator:'one rider',interlineConnection:false,...(jointG?{sameVehicleSeams:[...links.map(q=>q.id),'m02.jade-west-return.jade-pin'],
+   replacesServices:['m02.jade-south','m02.north-ring'],closedLoops:0,lift:false}:north?{sameVehicleSeams:['m02.north-ring.join'],replacesService:'m02.mirror-lake'}:{})},
  newLogicalAssets:0,formalAdmission:'HOLD',android:'NOT RUN',signing:'NOT RUN',
 },null,2));
