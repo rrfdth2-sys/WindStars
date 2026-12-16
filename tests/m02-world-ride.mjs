@@ -15,17 +15,22 @@ const stage=process.env.WS_M02_TEMPLATE??"", negative=process.env.WS_M02_TEMPLAT
 assert(!through||!stage&&!negative);
 const throughRoute=through?JSON.parse(read("studio/examples/m02/village-south-extension.route.json")):null;
 const throughEarth=through?JSON.parse(read("studio/examples/m02/village-south-extension.earthwork.json")):null;
-const dual=process.env.WS_M02_DUAL_TEST??"";
+const regional=process.env.WS_U01_REGIONAL_TEST??"";
+assert(["","creekwind","jade-south","silver-ridge","tide-ledge","mirror-lake"].includes(regional));
+const dual=regional?(regional==="creekwind"?"creekwind":"jade"):(process.env.WS_M02_DUAL_TEST??"");
+const mine=regional==="tide-ledge",upland=mine||regional==="silver-ridge",lake=regional==="mirror-lake";
+const crew=regional||"jade-south";
 assert(["","jade","creekwind"].includes(dual)&&(!dual||through));
 const jade=dual==="jade";
 const joint=process.env.WS_U01_JOINT==="1";
+assert(!regional||joint,"Regional touch requires the U01 save scope");
 assert(!joint||dual,"U01 regression must exercise the dual scoped build");
 const candidateSlot=joint?"windstars.u01.windstars.save.2":dual?"windstars.m02-dual.windstars.save.2":through?"windstars.m02-through.windstars.save.2":"windstars.save.2";
 assert(["","hillside","shore-span"].includes(stage)&&(!negative||stage));
 const template=stage?JSON.parse(read("studio/examples/m02/"+stage+".ride.json")):undefined;
-const earth=jade?JSON.parse(read("studio/examples/m02/jade-south.earthwork.json")):template??JSON.parse(read("studio/examples/m02/creekwind-south.earthwork.json"));
-const route=jade?JSON.parse(read("studio/examples/m02/jade-south.route.json")):template??JSON.parse(read("studio/examples/m02/creekwind-south.route.json"));
-const baseRegion=jade?"windstars.base.network.jade-valley":stage?"windstars.base.network.creekwind":"windstars.base.site.meadow";
+const earth=jade?JSON.parse(read("studio/examples/m02/"+crew+".earthwork.json")):template??JSON.parse(read("studio/examples/m02/creekwind-south.earthwork.json"));
+const route=jade?JSON.parse(read("studio/examples/m02/"+crew+".route.json")):template??JSON.parse(read("studio/examples/m02/creekwind-south.route.json"));
+const baseRegion=mine?"windstars.base.network.tide-hall":(upland||lake)?"windstars.base.site.meadow":jade?"windstars.base.network.jade-valley":stage?"windstars.base.network.creekwind":"windstars.base.site.meadow";
 const snapshot=JSON.parse(read(geo));
 mkdirSync(out,{recursive:true,mode:0o700});
 const files=readdirSync(web,{recursive:true}).sort().flatMap(name=>{const p=join(web,name);return statSync(p).isFile()?[{name,sha256:hash(read(p)),bytes:statSync(p).size}]:[]});
@@ -62,13 +67,34 @@ try{
  const {ground}=await vite.ssrLoadModule("/src/land.ts");
  const {migrate}=await vite.ssrLoadModule("/src/core/save.ts");
  const first=route.construction.stops[0].platform;
- const west=jade?earth.dryGroundLinks[0].to.slice(0,3):dual?earth.dryGroundLinks[0].endXYZ:through?first.center.map((v,i)=>i===1?v+.015:v+1.88*first.tangent[i]):
+ const west=(upland||lake)?earth.dryGroundLinks[0].endXYZ:jade?earth.dryGroundLinks[0].to.slice(0,3):dual?earth.dryGroundLinks[0].endXYZ:through?first.center.map((v,i)=>i===1?v+.015:v+1.88*first.tangent[i]):
    template?template.accessWitness[0].start:earth.dryGroundLinks[0].endXYZ;
- fixture=migrate({open:[0,1],found:[5,20]});
+ fixture=migrate({open:[0,1],found:lake?[5,13,20]:[5,20]});
  fixture.clock.hour=10.35;fixture.clock.flow=false;
  Object.assign(fixture.prefs,{quality:0,adaptive:false,volume:0,blur:false,shake:false});
  fixture.position={region:baseRegion,layer:"L0",xyz:stage||jade?[...west]:[west[0],west[1]-ground(0,115),west[2]-115],yaw:0};
- report.stage=dual?"dual-"+dual:through?"open-world-village-south-through":stage||"open-world-first-line";report.negative=negative;
+ if(regional){
+   if(upland||lake){
+     const anchor=mine?[-106,-26,-199]:[0,ground(0,115),115];
+     fixture.position={region:baseRegion,layer:mine?"L-2":"L0",xyz:west.map((q,i)=>q-anchor[i]),yaw:0};
+   }
+   const receipt=JSON.parse(read(web+".receipt.json"));
+   assert.equal(report.source.terrain,receipt.source.world);
+   assert(receipt.source.regional?.length===3&&receipt.source.surfaceFlora);
+   const ordered=hash(JSON.stringify(files.map(({name,bytes,sha256})=>({name,bytes,sha256}))));
+   assert.equal(ordered,receipt.result.sha256);
+   report.source.canonicalSHA256=ordered;
+   report.source.localService=route.map.id;
+   report.source.scenery=receipt.source.surfaceFlora;
+   report.source.harness=hash(read(new URL(import.meta.url)));
+   report.source.localRegion=hash(read("studio/examples/m02/"+route.map.id.slice(4)+".route.json"));
+   report.source.localEarthwork=hash(read("studio/examples/m02/"+route.map.id.slice(4)+".earthwork.json"));
+   if(upland||lake){
+     const r=receipt.source.regional.find(q=>q.name===regional);
+     assert(r.route===report.source.localRegion&&r.works===report.source.localEarthwork);
+   }
+ }
+ report.stage=regional?"u01-five-"+regional:dual?"dual-"+dual:through?"open-world-village-south-through":stage||"open-world-first-line";report.negative=negative;
  if(template)report.template={portLinks:template.map.links.length,access:template.accessWitness.map(a=>[a.stopId,a.kind]),protected:template.protectedOld};
 }catch(e){report.error=String(e.stack??e);flush();throw e;}
 finally{delete globalThis.location;delete globalThis.sessionStorage;await vite.close();}
@@ -78,6 +104,7 @@ const browser=await chromium.launch({
    "--disable-background-timer-throttling","--disable-backgrounding-occluded-windows","--disable-renderer-backgrounding"]});
 const ctx=await browser.newContext({viewport:{width:720,height:405},deviceScaleFactor:.65,hasTouch:true,isMobile:true,serviceWorkers:"block"});
 const page=await ctx.newPage(),cdp=await ctx.newCDPSession(page);
+if(regional){page.setDefaultTimeout(110000);report.renderer="Chromium ANGLE SwiftShader";report.client=browser.version();}
 const types={".html":"text/html",".js":"text/javascript",".css":"text/css",".json":"application/json",".wasm":"application/wasm",
   ".png":"image/png",".gltf":"model/gltf+json",".glb":"model/gltf-binary",".jpg":"image/jpeg",".txt":"text/plain"};
 await ctx.route(origin+"/**",async r=>{
@@ -101,9 +128,9 @@ const state=()=>page.locator("#world").evaluate(c=>{
 const where=q=>q.p.length?q.p:[0,0,0],pos=a=>[a[0],a[2]],dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
 const by=k=>page.locator('#m02-rail-controls [data-m02="'+k+'"]');
 const event=(type,x,y,id=17)=>cdp.send("Input.dispatchTouchEvent",{type,touchPoints:x===undefined?[]:[{x,y,id,radiusX:6,radiusY:6,force:1}]});
-const capture=async(name)=>{const p=join(out,name+".png");report.snapshots[name]=hash(await page.screenshot({path:p,timeout:22500}));flush();};
+const capture=async(name)=>{const p=join(out,name+".png");report.snapshots[name]=hash(await page.screenshot({path:p,timeout:regional?110000:22500}));flush();};
 const walkHistory=[];
-async function walk(goal,tol=.40,ms=25000){
+async function walk(goal,tol=.40,ms=regional?100000:25000){
  const b=await page.locator("#stick").boundingBox();assert(b,"ordinary walking joystick missing");
  const x=b.x+55,y=b.y+55,start=Date.now();let down=false,q;
  try{
@@ -121,7 +148,7 @@ async function walk(goal,tol=.40,ms=25000){
  throw Error("touch could not reach "+goal+"; actual "+JSON.stringify(q));
 }
 async function waitState(pred,timeout,label,observations=[]){
- const time=Date.now()+timeout;
+ const time=Date.now()+timeout*(regional?4:1);
  for(;;){
   const q=await state();observations.push(q);
   if(pred(q))return q;
@@ -132,7 +159,7 @@ async function waitState(pred,timeout,label,observations=[]){
 const center=r=>[(r.left[0]+r.right[0])/2,(r.left[2]+r.right[2])/2];
 const [vWest,vEast]=route.construction.stops;
 const west={stopId:vWest.id,...earth.approaches.find(a=>a.stopId===vWest.id)},east={stopId:vEast.id,...earth.approaches.find(a=>a.stopId===vEast.id)};
-const firstFoot=jade?earth.dryGroundLinks[0].to:template?template.accessWitness[0].start:earth.dryGroundLinks[0].endXYZ;
+const firstFoot=jade&&!upland&&!lake?earth.dryGroundLinks[0].to:template?template.accessWitness[0].start:earth.dryGroundLinks[0].endXYZ;
 const fromNose=(id)=>{
  const s=template?.stairways.find(a=>a.stopId===id);
  if(template)return s?s.path.map(pos):[];
@@ -141,28 +168,44 @@ const fromNose=(id)=>{
 };
 const outboundRamp=(stop)=>stop.platformNose?[pos(stop.platformNose),...fromNose(stop.stopId),pos(stop.landAt)]:[];
 const midM=template?template.seamsM.reduce((a,b)=>a+b,0)/template.seamsM.length:0;
-const westGoals=[...(jade?[pos(west.landAt)]:[]),...outboundRamp(west).reverse(),pos(vWest.platform.center)];
+const approach=upland?[...earth.dryGroundLinks[0].walk.map(pos)]:jade&&!lake?[pos(west.landAt)]:[];
+const westGoals=[...approach,...outboundRamp(west).reverse(),pos(vWest.platform.center)];
 const eastGoals=outboundRamp(east);
 const isAt=(id)=>q=>q.station===id&&Math.abs(q.v)<1e-5;
 async function boot(){
  await page.goto(origin+"/index.html",{waitUntil:"domcontentloaded"});
- await page.waitForFunction(()=>document.body?.dataset.ready==="1"||document.querySelector("#loading")?.textContent?.includes("加载失败"),null,{timeout:135000});
+ await page.waitForFunction(()=>document.body?.dataset.ready==="1"||document.querySelector("#loading")?.textContent?.includes("加载失败"),null,{timeout:regional?280000:135000});
  const observed=await page.evaluate(()=>[document.body.dataset.ready,document.querySelector("#loading")?.textContent]);
  assert.equal(observed[0],"1",String(observed[1]));
 }
 async function dualJourney(){
  const first=await state();assert(first.ground&&first.collider&&!first.board&&first.active==="");
  assert(dist(pos(first.p),pos(firstFoot))<.20);
- assert(first.sceneOwners.length===2&&first.sceneOwners.every(([,s,v,selected])=>s===3.6&&v===0&&selected===0));
- log("two independent idle services from actual old-world entrance",first);
+ assert(first.sceneOwners.length===(regional?5:2)&&first.sceneOwners.every(([id,s,v,selected])=>s===(id==="m02.tide-ledge"?1.8:3.6)&&v===0&&selected===0));
+ if(regional){
+   assert.deepEqual(first.sceneOwners.map(q=>q[0]),["m02.creekwind-south","m02.jade-south","m02.silver-ridge","m02.tide-ledge","m02.mirror-lake"]);
+   const survey=await page.locator("#world").evaluate(c=>({jade:c.dataset.m02ProtectedWater,lake:c.dataset.m02LakeProtectedWater,
+     contacts:JSON.parse(c.dataset.m02Branches),oldColliders:+c.dataset.m02LakeOldColliders,shore:c.dataset.m02LakeLine}));
+   const shore=JSON.parse(read("studio/examples/m02/mirror-lake.earthwork.json"));
+   assert.equal(survey.lake,shore.protectedOld.terrainWaterRoadSha256);
+   assert.equal(survey.jade,"86fd3ed444e27c5d9d36268a3f5f31801be7600c9569ed321f056aeb6d4a1e6f");
+   assert(survey.oldColliders>100&&survey.shore==="m02.mirror-lake.shore");
+   for(const [id,layer]of [["m02.silver-ridge","L0"],["m02.tide-ledge","L-2"]]){
+     const q=survey.contacts[id];
+     assert(q.layer===layer&&q.oldCollidersUnchanged>100&&q.contacts>0&&q.maxGroundErrorM<=.013&&q.newFloorAndSupportBodies===10);
+   }
+   report.mount=survey;
+ }
+ log((regional?"five":"two")+" independent idle services from actual old-world entrance",first);
  for(const goal of westGoals)await walk(goal,.39);
  const near=await waitState(q=>q.board&&q.active,8500,"only current platform advertises boarding");
  assert(near.station===vWest.id);
- const owner=near.active, other=first.sceneOwners.find(q=>q[0]!==owner);
- assert(other);
+ const owner=near.active, rest=q=>q.sceneOwners.filter(r=>r[0]!==owner), idle=rest(first);
+ const other=idle[0];assert(other);assert.equal(owner,route.map.id);
+ assert.equal(idle.length,regional?4:1);
  await by("board").tap();await waitState(q=>q.phase==="ride"&&q.active===owner,12000,"sole supported carriage");
  if(jade){
-   assert((await by("auto").textContent()).includes("玉谷南东站"));
+   assert((await by("auto").textContent()).includes(route.map.stops[1].title));
    assert((await page.locator('[data-m02-destination="m02.village-south"]:visible').count())===0);
    await by("auto").tap();
  }else{
@@ -176,30 +219,39 @@ async function dualJourney(){
    await page.getByRole("button",{name:"确认巡航",exact:true}).tap();
  }
  const target=jade?vEast.id:"m02.creekwind-sw", movement=[];
- const moving=await waitState(q=>q.s>4.7&&q.v>.3&&q.target===target,23000,"actual selected service moves",movement);
- assert(moving.active===owner&&movement.every(q=>JSON.stringify(q.sceneOwners.find(r=>r[0]===other[0]))===JSON.stringify(other)));
+ const moving=await waitState(q=>q.s>vWest.sM+1.10&&q.v>.3&&q.target===target,23000,"actual selected service moves",movement);
+ assert(moving.active===owner&&movement.every(q=>JSON.stringify(rest(q))===JSON.stringify(idle)));
+ if(regional){
+   assert(moving.actualFixedMotion[0]>0&&moving.actualFixedMotion[1]<=.052&&moving.queries>0&&!moving.collider);
+   assert(movement.every(q=>!q.blocker&&q.phase==="ride"&&q.active===owner));
+ }
  log("one physical local ride with inactive service unchanged",moving);
- if(!jade)await capture("dual-"+dual+"-active");
+ if(regional)await capture(regional+"-active");else if(!jade)await capture("dual-"+dual+"-active");
  await page.locator("#map").tap();await page.locator("#chartIndex").tap();
- const scope=page.locator("#chartAll");await scope.waitFor({state:"visible",timeout:12000});
+ const selector=mine?"#chartBase":"#chartAll";
+ const scope=page.locator(selector);await scope.waitFor({state:"visible",timeout:regional?55000:12000});
  await scope.tap();
- await page.waitForFunction(()=>document.querySelector("#chartAll")?.getAttribute("aria-pressed")==="true",null,{timeout:12000});
+ await page.waitForFunction(sel=>document.querySelector(sel)?.getAttribute("aria-pressed")==="true",selector,{timeout:regional?55000:12000});
  const atlas=page.locator("canvas[data-m02-rail]");await atlas.waitFor({state:"visible",timeout:14000});
  const actual=await atlas.getAttribute("data-m02-rail");
  const owners=JSON.parse(await atlas.getAttribute("data-m02-selected-atlases"));
- assert.equal(actual,"5/11/2");
+ assert.equal(actual,mine?"2/1/1":regional?"9/17/4":"5/11/2");
  assert.deepEqual(owners,[owner]);
  const paused=await state();await hold(600);
  const stay=await state();assert.equal(paused.s,stay.s);
- assert.deepEqual(paused.sceneOwners.find(r=>r[0]===other[0]),other);
- log("both services drawn on existing Atlas; gold path belongs only to occupied service",{actual,owners,other});
- try{await capture("dual-"+dual+"-atlas");}
+ assert.deepEqual(rest(paused),idle);assert.deepEqual(rest(stay),idle);
+ log("current layer drawn on existing Atlas; gold path belongs only to occupied service",{actual,owners,other,...(regional?{idle}:{})});
+ try{await capture((regional||"dual-"+dual)+"-atlas");}
  catch(e){report.captureNote="map screenshot timed out after control/ownership assertions";console.warn(String(e).split("\n")[0]);}
  await page.locator("#close").tap();
  await by("auto").tap();
  const stopped=await waitState(q=>q.v===0&&q.active===owner,18000,"stop and keep rider on physical line");
- assert.deepEqual(stopped.sceneOwners.find(r=>r[0]===other[0]),other);
- if(jade){
+ assert.deepEqual(rest(stopped),idle);
+ if(regional){
+   assert(!stopped.blocker&&!stopped.target&&stopped.phase==="ride");
+   assert(stopped.sceneOwners.every(([,,v,n])=>v===0&&n===0));
+   log("navigation cancel; confirmed stationary, other vehicles untouched",stopped);
+ }else if(jade){
    try{await capture("dual-jade-stopped");}
    catch(e){report.captureNote="stationary scene screenshot timed out; independent live movement and chart assertions retained";console.warn(String(e).split("\n")[0]);}
  }
@@ -214,10 +266,12 @@ async function dualJourney(){
  for(const [k,value] of [["official","unmodified"],["first","frozen-preview"],["originalThrough","prior-through"],["originalJade","prior-jade"]]){
    assert.equal(saved[k],JSON.stringify({...fixture,visits:["windstars.test."+value]}));
  }
- assert.equal(saved.hook,"undefined");assert.equal(saved.own.position.region,baseRegion);assert.equal(saved.own.position.layer,"L0");
+ assert.equal(saved.hook,"undefined");assert.equal(saved.own.position.region,upland?route.construction.paths[0].anchorId:lake?"windstars.base.site.mirror":baseRegion);
+ assert.equal(saved.own.position.layer,mine?"L-2":"L0");
+ if(regional)report.saveIdentity=saved.own.position;
  assert.deepEqual(report.faults,[]);
- report.result="PASS joint production touch "+dual;
- report.saveIsolation="PASS original v2 slots unchanged; current same native region and L0";
+ report.result="PASS joint production touch "+(regional||dual);
+ report.saveIsolation="PASS original v2 slots unchanged; current native berth region and "+(mine?"L-2":"L0");
  report.walkTouchSamples=walkHistory.length;report.motionSamples=movement.length;flush();
 }
 async function throughJourney(){
