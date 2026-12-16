@@ -1,3 +1,4 @@
+import {originalJadeWater} from "./m02-jade-south-entry";
 import R from "@dimforge/rapier3d-compat";
 import * as T from "three";
 import oldRaw from "../../studio/examples/m02/jade-south.route.json";
@@ -41,7 +42,8 @@ export async function compileJadeReturn() {
   throw Error("Jade West physical pins are not aligned");
  return {original,extension,service:{...service,line:{...service.line,homeM:oldHome.sM}}};
 }
-export async function openM02WorldRail(o:Host){
+export async function openM02WorldRail(o:Host,bind=true){
+ if(!bind&&(import.meta.env.VITE_WS_U01_G!=="1"||o.combined!==true||!o.claimBlocked))throw Error("Missing U01 combined rider guard");
  if(import.meta.env.VITE_WS_M02_JADE_RETURN!=="1")throw Error("Jade West requires isolated candidate flag");
  const {original,extension,service}=await compileJadeReturn(),chart=composeRailServiceAtlas(service.index,service.order);
  const dockRaw=candidate.construction.stops[0], berth=service.berths.find(b=>b.id===dockRaw.id)!;
@@ -53,7 +55,10 @@ export async function openM02WorldRail(o:Host){
  const protect=()=>JSON.stringify(Array.from({length:69},(_,i)=>Array.from({length:31},(_,j)=>{
   const x=135+i*.5,z=194+j*.5,w=waters.surface(x,z,10.35);return [height(x,z),w?.body.id,w?.surfaceY,w?.bedY,w?.depth];
  })));
- const before=protect(),legacy=mountM02Earthwork(o.scene,o.phys,oldWorks.strips as unknown as EarthStrip[],floors0);
+ if(oldWorks.fixtureSha256!=="237d6e3c65f05d909bd05c1368dfd6e29682e9cdbc2180e6f21c576946f86f9a"||
+    oldWorks.benches.length||oldWorks.strips.length!==5||original.links.length||original.devices.length||
+    Math.abs(service.order[1].s1-service.order[1].s0-31.5)>1e-7)throw Error("Changed original Jade geography");
+ const originalBefore=originalJadeWater(),before=protect(),legacy=mountM02Earthwork(o.scene,o.phys,oldWorks.strips as unknown as EarthStrip[],floors0);
  const floor=new Set<R.Collider>(),supports=new Set<R.Collider>(legacy.supports),root=new T.Group();root.name="m02.jade-west-return.forge";
  const materials={rail:new T.MeshLambertMaterial({color:0x706351,side:T.DoubleSide}),walk:new T.MeshLambertMaterial({color:0x7c6753,side:T.DoubleSide}),steel:new T.MeshLambertMaterial({color:0x424a48}),wood:new T.MeshLambertMaterial({color:0x735d43}),stone:new T.MeshLambertMaterial({color:0x7e7567})};
  const strip=(name:string,rows:readonly {left:readonly number[];right:readonly number[]}[],mat:T.Material)=>{
@@ -78,11 +83,15 @@ export async function openM02WorldRail(o:Host){
  }
  if(floor.size!==1)throw Error("Jade West missing surveyed boarding surface");
  o.scene.add(root);o.phys.world.updateSceneQueries();
- for(const [handle,value] of old){const c=o.phys.world.getCollider(handle);if(!c||finger(c)!==value)throw Error("Jade West changed original collider");}
- if(protect()!==before)throw Error("Jade West changed original hydrology");
  const runtime=await mountWorldRail({...o,spec:extension,vehicleId:original.id+".cart",infrastructure:{platforms:[platform,...legacy.platforms],
   floors:new Map([...legacy.floors,[platform.id,floor]]),supports},through:{service,atlas:chart.atlas,selected:(a,b,g)=>railServicePlan(chart,a,b,g)}});
- o.canvas.dataset.m02JadeReturn="isolated";o.canvas.dataset.m02ProtectedWater=await hash(before);
+ for(const [handle,value] of old){const c=o.phys.world.getCollider(handle);if(!c||finger(c)!==value)throw Error("Jade West changed original collider");}
+ if(protect()!==before||originalJadeWater()!==originalBefore)throw Error("Jade West changed original hydrology");
+ const d=o.canvas.dataset;
+ d.m02JadeReturn=bind?"isolated":"combined";
+ d.m02JadeReturnProtectedWater=await hash(before);
+ d.m02ProtectedWater=bind?d.m02JadeReturnProtectedWater:await hash(originalBefore);
+ d.m02JadeLine=original.runs[0].id;d.m02JadeOldColliders=String(old.size);
  o.canvas.dataset.m02ClosedOuterPort="m02.jade-west-return.future-west";o.canvas.dataset.m02JadeReturnOldColliders=String(old.size);
- bindM02Map(runtime);return runtime;
+ if(bind)bindM02Map(runtime);return runtime;
 }

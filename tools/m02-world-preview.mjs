@@ -23,6 +23,8 @@ assert.equal(sha(read(socket)),expectedField,"wrong sampled terrain");
 assert.equal(m.frontFiles,3,"wrong preflight facade context");
 assert.equal(m.web.sha256,expectedWeb,"wrong verified field build");
 const regional=railRecipe(expectedField);
+const g=process.env.WS_U01_G==="1";
+const cleanSeal="b5de759d07ade14caf8d92b6ad65337afbaf355716fd659b2b14836ff75a6ed7";
 const pinned=inventory(vetted);
 assert.equal(sha(enc(pinned)),expectedWeb,"changed authored resources or candidate folder");
 mkdirSync(dirname(outDir),{recursive:true});
@@ -30,8 +32,15 @@ const pub=mkdtempSync(join(dirname(outDir),"m02-borrowed-"));
 const initialNodeEnv=process.env.NODE_ENV;
 const retained=r=>r.name!=="index.html"&&r.name!=="sw.js"&&!r.name.startsWith("assets/");
 try{
- for(const {name} of pinned.filter(retained)){
-  const to=join(pub,name);mkdirSync(dirname(to),{recursive:true});cpSync(join(vetted,name),to,{errorOnExist:true});
+ const approved=pinned.filter(retained).map(asset=>g&&asset.name==="scenery.glb"?{...asset,sha256:cleanSeal}:asset);
+ if(g)assert.equal(approved.filter(a=>a.name==="scenery.glb").length,1);
+ for(const {name} of approved){
+  const to=join(pub,name);mkdirSync(dirname(to),{recursive:true});
+  if(g&&name==="scenery.glb"){
+   const {localPrivacyCopy}=await import("./u01-mask-offline-source.mjs");
+   const {clean}=localPrivacyCopy(read(join(vetted,name)));
+   assert.equal(sha(clean),cleanSeal);write(to,clean,{flag:"wx",mode:0o600});
+  }else cpSync(join(vetted,name),to,{errorOnExist:true});
  }
  let variant;
  if(flora) {
@@ -50,7 +59,7 @@ try{
  process.env.NODE_ENV="production";
  await build({configFile:resolve("vite.m02-world.config.ts"),mode:"production",build:{outDir,emptyOutDir:false}});
  const result=inventory(outDir);
- assert.deepEqual(result.filter(retained),pinned.filter(retained),"an authored asset was changed by rail build");
+ assert.deepEqual(result.filter(retained),approved,"an authored asset was changed by rail build");
  const mode=process.env.WS_M02_TEMPLATE??"",through=process.env.WS_M02_THROUGH==="1";
  const route=through?"village-south-extension.route.json":mode?mode+".ride.json":"creekwind-south.route.json";
  const works=through?"village-south-extension.earthwork.json":mode?"terrain-reuse-results.json":"creekwind-south.earthwork.json";
@@ -68,7 +77,7 @@ try{
  const receipt={scope:"ISOLATED WEB ONLY",source:{world:expectedField,earlierWeb:expectedWeb,
    ...(variant?{surfaceFlora:variant.fingerprint}:{}),
    ...(regional?{regional}:{}),
-   ...(process.env.WS_U01_V2_COPY==="1"?{saveScope:"read-only-v2-to-sandbox-v1"}:{}),
+   ...(g?{saveScope:"read-only-v2-to-u01-g-v1",sceneryDerivative:cleanSeal}:process.env.WS_U01_V2_COPY==="1"?{saveScope:"read-only-v2-to-sandbox-v1"}:{}),
    ...(process.env.WS_U01_SIGHT==="1"?{riderSight:"seat-geometry-v1"}:{}),
    route:sha(read("studio/examples/m02/"+route)),surveyedWorks:sha(read("studio/examples/m02/"+works)),
    ...(mode?{template:mode,obstruction:process.env.WS_M02_TEMPLATE_OBSTRUCTION==="1"}:through?{

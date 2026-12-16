@@ -32,10 +32,12 @@ export async function openM02WorldRail(host:Parameters<typeof openShore>[0],bind
    id:z.id,title:z.title,sM:z.sM+(i?n:0),side:z.platform.side as 1|-1,center:z.platform.center as unknown as RailVec
  }));
  const atlas=composeRailServiceAtlas(service.index,service.order);
- const runtime=await openShore(host,bind,{spec,floors:advertised,
+ // Extend the existing service without introducing a second vehicle on either old run.
+ const runtime=await openShore(bind?host:{...host,vehicleId:a.id+".cart"},bind,{spec,floors:advertised,
    strips:[...fEarth.strips,...nEarth.strips] as unknown as EarthStrip[],
    protections:[fEarth.protectedOld,nEarth.protectedOld],
    through:{service,atlas:atlas.atlas,selected:(a,b,g)=>railServicePlan(atlas,a,b,g)}});
+ host.canvas.dataset.m02NorthProtected=nEarth.protectedOld.terrainWaterRoadSha256;
  host.canvas.dataset.m02NorthLink=service.seams[1].link.id;
  host.canvas.dataset.m02FoothillsLink=service.seams[0].link.id;
  host.canvas.dataset.m02FoothillsProtected=fEarth.protectedOld.terrainWaterRoadSha256;

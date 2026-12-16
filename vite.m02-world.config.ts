@@ -42,6 +42,8 @@ if(sealedNativeFlora){
 export default defineConfig({
   ...main,publicDir:realpathSync(verifiedPublic),
   define:{...main.define,__WS_PRIVATE_CREEK__:"true",__WS_PRIVATE_FACADES__:"true",'import.meta.env.VITE_WS_M02_WORLD':'"1"',
+    'import.meta.env.VITE_WS_U01_G':JSON.stringify(process.env.WS_U01_G??""),
+    'import.meta.env.VITE_WS_M02_JADE_RETURN':JSON.stringify(process.env.WS_U01_G??""),
     'import.meta.env.VITE_WS_U01_JOINT':JSON.stringify(joint),
     'import.meta.env.VITE_WS_U01_V2_COPY':JSON.stringify(v2copy),
     'import.meta.env.VITE_WS_U01_REGIONAL':JSON.stringify(regional),

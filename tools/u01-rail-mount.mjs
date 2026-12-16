@@ -9,6 +9,10 @@ export function railRecipe(world,root='studio/examples/m02',mode=process.env.WS_
   const north=process.env.WS_U01_NORTH??'',sight=process.env.WS_U01_SIGHT??'';
   assert(sight===''||sight==='1'&&north==='1','Rider sight requires a verified private extension');
   assert(north===''||north==='1'&&mode==='1','North Ring requires the private regional host');
+  const extension=process.env.WS_U01_G??'';
+  assert(extension===''||extension==='1'&&sight==='1'&&north==='1'&&mode==='1'&&
+    process.env.WS_U01_V2_COPY==='1'&&!process.env.WS_U01_MANUAL_LIFT&&!process.env.WS_U01_MANUAL_LIFT_UPPER,
+    'U01 G requires isolated v2 storage and no lift aliases');
   if(!mode)return;
   assert(mode==='1'&&process.env.WS_U01_JOINT==='1'&&process.env.WS_M02_DUAL==='1'&&
          process.env.WS_M02_THROUGH==='1'&&!process.env.WS_M02_TEMPLATE&&!process.env.WS_M02_TEMPLATE_OBSTRUCTION,
@@ -47,6 +51,33 @@ export function railRecipe(world,root='studio/examples/m02',mode=process.env.WS_
            j.from.portId==='m02.north-ring.shore'&&j.to.portId==='m02.mirror-lake.north');
     assert(m.runs.length===1&&m.runs[0].gaugeM===1.06&&m.runs[0].layer==='L0');
     pins.push({name:'north-ring',route:digest(route),works:digest(works),alignment});
+  }
+  if(extension){
+    const check=(path,expected)=>{
+      const bytes=raw(path);
+      assert.equal(digest(bytes),expected,path+' fingerprint');
+      return JSON.parse(bytes);
+    };
+    const alignment='b3d1f880e92d988d70fad0681dd83f70c8a9d4d3c3e07ff6506ec3e2ffc1254c';
+    const route='047e651407c8af895b4e5455e420009c4fd4ec476e25c18e95bf0c8e588fccc7';
+    const works='b23da4199b00a1949c24685118af967e798a46451520481de229307a335fa4c5';
+    const geometry='2245bee6f908f51fa99b16ec0e435e4ae42f91894bdec0753332222953e984e1';
+    check('silver-foothills.alignment',alignment);
+    const foot=check('silver-foothills.route',route), earth=check('silver-foothills.earthwork',works);
+    const west=check('jade-west-return.geometry',geometry);
+    for(const [m,id,count] of [[foot.map,'m02.silver-foothills',7],[west.map,'m02.jade-west-return',4]]){
+      assert(m.id===id&&m.ports.length===2&&!m.devices?.length&&m.stops.length===1&&m.runs.length===1);
+      assert(m.runs[0].gaugeM===1.06&&m.runs[0].layer==='L0'&&m.runs[0].edges.length===count);
+    }
+    const j=foot.map.links[0];
+    assert(foot.map.links.length===1&&j.id==='m02.silver-foothills.join'&&
+      j.from.portId==='m02.silver-foothills.ring'&&j.to.portId==='m02.north-ring.west');
+    assert(earth.benches.length===0&&earth.strips.length===3&&earth.measuredLengthM>41);
+    assert(west.map.links.length===0&&west.seam.oldPortId==='m02.jade-south.level.west'&&
+      west.seam.newPortId==='m02.jade-west-return.to-jade'&&west.seam.gapM===0&&west.seam.travelDot===1&&
+      west.construction.terrainChanges===false&&west.construction.submergedPiers===false);
+    pins.push({name:'silver-foothills',route,works,alignment,closed:'m02.silver-foothills.west'},
+      {name:'jade-west-return',geometry,closed:'m02.jade-west-return.future-west'});
   }
   return pins;
 }

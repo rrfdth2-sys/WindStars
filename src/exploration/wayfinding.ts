@@ -21,7 +21,8 @@ import type { WorldCore } from "../world/world";
 import "./wayfinding.css";
 // This preference has a separate lifetime from SaveBook. In a disposable
 // v2 copy, changing a route or sign must not update the original guide.
-const key = import.meta.env.VITE_WS_U01_V2_COPY === "1"
+const key = import.meta.env.VITE_WS_U01_G === "1" ? "windstars.u01-g-copy-v2.wayfinding.1"
+  : import.meta.env.VITE_WS_U01_V2_COPY === "1"
   ? "windstars.u01-copy-v2.wayfinding.1" : "windstars.wayfinding.1";
 const v = (x: number, y: number, z: number) => new T.Vector3(x, y, z);
 

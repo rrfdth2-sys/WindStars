@@ -9,6 +9,13 @@ import {height} from "../land";
 import {waters} from "./water/map";
 import {hash} from "../core/protocol";
 export function mountM02Landscape(){} // no ground patch
+export function originalJadeWater(){
+   const rows:unknown[]=[];
+   for(let x=162;x<=204;x+=.5)for(let z=194;z<=207;z+=.5){
+     const y=height(x,z),w=waters.surface(x,z,10.35);rows.push([y,w?.body.id,w?.depth,w?.bedY,w?.surfaceY]);
+   }
+   return JSON.stringify(rows);
+ }
 type Host=Omit<Parameters<typeof mountWorldRail>[0],"spec"|"infrastructure">;
 export async function openM02WorldRail(o:Host, bind=true){
  const spec=r.map as unknown as RailRegionSpec,run=spec.runs[0];
@@ -20,13 +27,7 @@ export async function openM02WorldRail(o:Host, bind=true){
    throw Error("Incorrect Jade geometry");
  const floors=r.construction.stops.map(p=>({id:p.id,title:spec.stops.find(s=>s.id===p.id)!.title,
     sM:p.sM,side:p.platform.side,center:p.platform.center})) as unknown as WorldRailPlatform[];
- const protect=()=>{
-   const rows:unknown[]=[];
-   for(let x=162;x<=204;x+=.5)for(let z=194;z<=207;z+=.5){
-     const y=height(x,z),w=waters.surface(x,z,10.35);rows.push([y,w?.body.id,w?.depth,w?.bedY,w?.surfaceY]);
-   }
-   return JSON.stringify(rows);
- };
+ const protect=originalJadeWater;
  const old=new Map<number,string>(),finger=(c:Parameters<Parameters<typeof o.phys.world.forEachCollider>[0]>[0])=>
    JSON.stringify([c.translation(),c.rotation(),c.isEnabled(),c.isSensor()]);
  o.phys.world.forEachCollider(c=>old.set(c.handle,finger(c)));
