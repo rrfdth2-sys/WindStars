@@ -24,6 +24,8 @@ const manualLift=process.env.WS_U01_MANUAL_LIFT??"";
 if(!["","1"].includes(manualLift)||manualLift&&(!joint||!dual||process.env.WS_M02_THROUGH!=="1"||
   createHash("sha256").update(readFileSync("studio/examples/m02/meadow-jade-lift.geometry.json")).digest("hex")!=="855bdc1f1ab92851ec12696c6cce466111e628f85b4bc2c8eb363c727dc0881d"))
   throw Error("Manual elevator requires pinned private joint terrain, paired real approaches and closed ownership defaults");
+const liftUpper=process.env.WS_U01_MANUAL_LIFT_UPPER??"";
+if(!["","1"].includes(liftUpper)||liftUpper&&!manualLift)throw Error("Restore original upper service only inside explicit manual session");
 const layout=process.env.WS_M02_TEMPLATE??"", obstruction=process.env.WS_M02_TEMPLATE_OBSTRUCTION??"";
 const through=process.env.WS_M02_THROUGH??"";
 if(!["","1"].includes(through)||through&&(layout||obstruction))throw Error("Invalid M02 through preview selector");
@@ -42,6 +44,7 @@ export default defineConfig({
   ...main,publicDir:realpathSync(verifiedPublic),
   define:{...main.define,__WS_PRIVATE_CREEK__:"true",__WS_PRIVATE_FACADES__:"true",'import.meta.env.VITE_WS_M02_WORLD':'"1"',
     'import.meta.env.VITE_WS_U01_MANUAL_LIFT':JSON.stringify(manualLift),
+    'import.meta.env.VITE_WS_U01_MANUAL_LIFT_UPPER':JSON.stringify(liftUpper),
     'import.meta.env.VITE_WS_U01_JOINT':JSON.stringify(joint),
     'import.meta.env.VITE_WS_U01_REGIONAL':JSON.stringify(regional),
     'import.meta.env.VITE_WS_U01_SIGHT':JSON.stringify(process.env.WS_U01_SIGHT??""),

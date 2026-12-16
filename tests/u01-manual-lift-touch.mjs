@@ -21,10 +21,11 @@ const jade=dual==="jade";
 const fieldLift=process.env.WS_M02_LIFT_FIELD_SMOKE==="1";
 const liftRide=process.env.WS_M02_LIFT_RIDE_SMOKE==="1";
 const liftPinOnly=liftRide&&process.env.WS_M02_LIFT_PIN_FOCUSED==="1";
-const liftMeadow=liftRide&&process.env.WS_M02_LIFT_MEADOW_SMOKE==="1";
+const fullUpper=process.env.WS_U01_MANUAL_LIFT_UPPER==="1";
+const liftMeadow=liftRide&&(fullUpper||process.env.WS_M02_LIFT_MEADOW_SMOKE==="1");
 const liftNear=liftRide&&process.env.WS_M02_LIFT_RIDE_NEAR_STATION==="1";
 const jointLift=process.env.WS_U01_MANUAL_LIFT==="1";
-assert(jointLift&&jade&&liftRide&&liftPinOnly&&liftNear&&!liftMeadow,"joint focused same-cart Web only");
+assert(jointLift&&jade&&liftRide&&liftPinOnly&&liftNear&&(!liftMeadow||fullUpper),"joint focused same-cart Web only");
 const candidateSlot=jointLift?"windstars.u01-lift-manual.windstars.save.2":liftRide?"windstars.m02-lift-ride.windstars.save.2":fieldLift?"windstars.m02-lift-field.windstars.save.2":dual?"windstars.m02-dual.windstars.save.2":through?"windstars.m02-through.windstars.save.2":"windstars.save.2";
 assert(["","hillside","shore-span"].includes(stage)&&(!negative||stage));
 const template=stage?JSON.parse(read("studio/examples/m02/"+stage+".ride.json")):undefined;
@@ -174,7 +175,7 @@ async function loadedLiftJourney(){
  await by("board").tap();log("native seated",await waitState(q=>q.phase==="ride"&&q.lift,65000,"native seated"));
  const stationMenu=async(wanted)=>{
    await by("auto").tap();
-   await page.locator('[data-m02-picker="true"]').waitFor({state:"visible",timeout:45000});
+   await page.locator('#m02-rail-controls [data-m02-picker="true"]').waitFor({state:"visible",timeout:45000});
    const selector="#m02-rail-controls [data-m02-destination]:visible";
    const offered=await page.locator(selector).evaluateAll(bs=>bs.map(b=>b.getAttribute("data-m02-destination")));
    assert.deepEqual(offered.sort(),[...wanted].sort(),"only stations on the physically same current side");
@@ -229,37 +230,38 @@ async function loadedLiftJourney(){
  await drive("forward",q=>q.lift&&Math.abs(q.s-q.lift.seam)<.00007&&q.v===0,"actual low approach drives onto deck");
  const high=await travel("high",19.73);
  await drive("forward",q=>q.s>high.lift.joint[1]+2&&q.v>.2,"same cart physically exits high side");
- if(liftMeadow){
-   const meadow="m02.east-meadow";
-   const offered=await stationMenu([meadow]);
-   log("high side cannot plan an uncommissioned or low side station",{offered});
-   await page.locator('[data-m02-destination="'+meadow+'"]').tap();
-   await waitState(q=>q.v===0&&q.target===meadow,85000,"accepted manual Meadow station bound");
-   const stop=await drive("forward",isAt(meadow),"same cart reaches East Meadow native platform");
-   assert(stop.s-high.lift.joint[1]>70,"must traverse the high viaduct, not just the port");
-   assert.equal(stop.lift.id,high.lift.id);
+ if(fullUpper){
+   const meadow="m02.east-meadow", mid="m02.creekwind-sw", far=throughRoute.construction.stop.id;
+   const offered=await stationMenu([meadow,mid,far]);
+   assert.equal(field.commissionedHigh,"full-existing-three-stations");
+   const select=async id=>{
+     await page.locator('[data-m02-destination="'+id+'"]').tap();
+     await waitState(q=>q.v===0&&q.target===id,85000,"accepted manual original station");
+   };
+   await select(far);
+   const at=await drive("forward",isAt(far),"same cart reaches original South Field by real entire Creekwind track");
+   assert(at.s-high.lift.joint[1]>160&&at.lift.id===high.lift.id);
+   assert(at.seam[0]>100&&at.seam[1]<.023,"original six-point physical seam remained authorized");
+   assert.deepEqual(at.sceneOwners.slice(1),JSON.parse(JSON.stringify(report.events[0].owners.slice(1))));
+   const legSeam=at.seam[0];
    await by("exit").tap();
-   const foot=await waitState(q=>q.phase==="walk"&&q.collider&&q.ground,85000,"safe footing at the real East Meadow native platform");
-   const expected=read("studio/examples/m02/creekwind-south.earthwork.json","utf8");
-   const p=JSON.parse(expected).strips.find(s=>s.stopId===meadow&&s.kind==="platform");
-   assert(p&&p.rows.some(r=>dist(pos(r.left),pos(foot.p))<1.10&&Math.abs(r.left[1]-foot.p[1])<.075),"actual Meadow platform support");
-   log("native East Meadow grounded dismount",{foot});
-   try{await capture("meadow-station-through-arrival");}catch{report.captureNote="optional real still timed out";}
-   await waitState(q=>q.board&&q.station===meadow,85000,"same original Meadow platform can reboard");
+   const foot=await waitState(q=>q.phase==="walk"&&q.collider&&q.ground,85000,"South Field grounded dismount");
+   assert(dist(pos(foot.p),pos(throughRoute.construction.stop.platform.center))<.16);
+   await waitState(q=>q.board&&q.station===far,85000,"South Field can reboard same train");
    await by("board").tap();
-   await waitState(q=>q.phase==="ride",85000,"same carriage from Meadow");
-   const returned=await drive("back",q=>q.lift&&Math.abs(q.s-q.lift.seam)<.00007&&q.v===0,"Meadow to high deck full reversed viaduct");
-   assert(returned.lift.id===high.lift.id&&returned.lift.side==="high"&&returned.lift.permit,
-     "no target side substitution or premature direction handoff");
-   assert.equal(returned.revision,stop.revision+2);
-   const ready=await waitState(q=>q.lift?.ready&&q.lift?.pins?.[1]===true,65000,"still exactly on the high pinned deck");
-   const saved=await page.evaluate(({candidateSlot,saveKey})=>({official:localStorage.getItem(saveKey),own:JSON.parse(sessionStorage.getItem(candidateSlot)),debug:typeof window.debug}),{candidateSlot,saveKey});
-   assert.equal(saved.official,JSON.stringify({...fixture,visits:["windstars.test.unmodified"]}));
-   assert.equal(saved.own.position.region,"windstars.base.site.meadow");assert.equal(saved.own.position.layer,"L0");assert.equal(saved.debug,"undefined");
+   await waitState(q=>q.phase==="ride",85000,"same South Field carriage");
+   await stationMenu([meadow,mid,far]);await select(mid);
+   const back=await drive("back",isAt(mid),"same train physically reverses the seam to Creekwind southwest platform");
+   assert(back.s<at.s-18&&back.lift.id===high.lift.id&&back.seam[0]>legSeam+80&&back.seam[1]<.023);
+   await by("exit").tap();
+   const midFoot=await waitState(q=>q.phase==="walk"&&q.collider&&q.ground,85000,"Creekwind southwest grounded dismount");
    assert.deepEqual(report.faults,[]);
-   log("Meadow original station identity and exact high-deck handback",{savedRegion:saved.own.position.region,savedLayer:saved.own.position.layer,ready});
-   report.result="PASS exact production full upper viaduct East Meadow arrival/footing/reboard and reverse same cart";
-   report.saveIsolation="PASS ordinary old save untouched; actual East Meadow L0 identity";
+   const saved=await page.evaluate(({candidateSlot,saveKey})=>({official:localStorage.getItem(saveKey),own:sessionStorage.getItem(candidateSlot),ordinary:sessionStorage.getItem("windstars.u01."+saveKey)}),{candidateSlot,saveKey});
+   assert.equal(saved.official,JSON.stringify({...fixture,visits:["windstars.test.unmodified"]}));
+   assert(saved.own);assert.equal(saved.ordinary,JSON.stringify({...fixture,visits:["windstars.test.prior-u01"]}));
+   log("published original three stations, shared cart and one-way physical branch refusal",{offered,forwardSeam:at.seam,reverseSeam:back.seam,foot,midFoot});
+   report.result="PASS exact U01 optional full original high-side service, same cart into South Field and through seam again";
+   report.saveIsolation="PASS ordinary save untouched; dedicated optional session";
    flush();return;
  }
  // Controlled reversal after the full cart clears the high rail joint.
@@ -276,7 +278,7 @@ async function loadedLiftJourney(){
    if(jointLift){
      const saved=await page.evaluate(({candidateSlot,saveKey})=>({official:localStorage.getItem(saveKey),own:sessionStorage.getItem(candidateSlot),ordinary:sessionStorage.getItem("windstars.u01."+saveKey)}),{candidateSlot,saveKey});
      assert.equal(saved.official,JSON.stringify({...fixture,visits:["windstars.test.unmodified"]}));
-     assert(saved.own);assert.equal(saved.ordinary,null);
+     assert(saved.own);assert.equal(saved.ordinary,JSON.stringify({...fixture,visits:["windstars.test.prior-u01"]}));
      report.saveIsolation="PASS original save untouched, separate manual-transfer session";
    }
    flush();return;
@@ -303,6 +305,7 @@ try{
        if(!sessionStorage.getItem(k))sessionStorage.setItem(k,JSON.stringify({...fixture,visits:["windstars.test.prior-"+name]}));
      }
    }
+   if(!sessionStorage.getItem("windstars.u01."+saveKey))sessionStorage.setItem("windstars.u01."+saveKey,JSON.stringify({...fixture,visits:["windstars.test.prior-u01"]}));
    if(!localStorage.getItem(saveKey))localStorage.setItem(saveKey,JSON.stringify({...fixture,visits:["windstars.test.unmodified"]}));
  },{saveKey,candidateSlot,through,dual,fixture});
  await boot();

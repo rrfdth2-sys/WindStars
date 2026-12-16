@@ -34,6 +34,7 @@ type LiftRide = {
  limits:(lower:number,upper:number,s:number)=>[number,number];
  step:(dt:number,input:{s:number;v:number;arm:string;position:T.Vector3;actor:T.Vector3;seat:T.Vector3;seated:boolean;body:R.Collider})=>boolean;
  canStop:(fromM:number,toM:number)=>boolean;
+ fixedUpper?:{service:M02ThroughService;offsetM:number};
  auditScope?:readonly [number,number];
  obstacleName?:(c:R.Collider)=>string|undefined;
  request:()=>boolean;
@@ -184,12 +185,17 @@ export async function mountWorldRail(o:Props){
     }
     return true;
   };
-  const ready=new Set(through?.service.order.map(o=>o.regionId)??[]);
+  const upper=lift?.fixedUpper, actualService=upper?.service??through?.service;
+  const boundaryIndex=actualService?.index??idx;
+  const fixedSeams=(actualService?.seams??[]).map(s=>({link:s.link,railM:s.railM+(upper?.offsetM??0)}));
+  if(upper&&(!i.supports?.size||!fixedSeams.length||fixedSeams.some(s=>s.railM<=upper.offsetM||s.railM>=length)))
+    throw Error("The elevator cannot register an unsupported original upper section");
+  const ready=new Set(actualService?.order.map(o=>o.regionId)??[]);
   const physicalSeams=new Map<RegionalRailIndex["links"][number],boolean>();
   world.updateSceneQueries();
-  for(const s of through?.service.seams??[])physicalSeams.set(s.link,seamSupport(s.railM));
+  for(const s of fixedSeams)physicalSeams.set(s.link,seamSupport(s.railM));
   const mapGate=():M02MapGate=>({
-    indexFingerprint:idx.fingerprint,indexGeneration:idx.generation,
+    indexFingerprint:boundaryIndex.fingerprint,indexGeneration:boundaryIndex.generation,
     regionReady:id=>ready.has(id)&&floorOwners.size>0,
     // The painter only reads the most recent real support witness. It never
     // tests physics or authorizes a new region during a map redraw.
@@ -213,12 +219,12 @@ export async function mountWorldRail(o:Props){
     // before a seated player reaches the new district.
     const at=railFrame(lane.at(a));
     phys.stream(at.p);
-    for(const s of through?.service.seams??[]){
+    for(const s of fixedSeams){
       const margin=railCartPreset.occupiedHalfM+.12;
       if(s.railM>=Math.min(a,b)-margin&&s.railM<=Math.max(a,b)+margin){
         const signed:1|-1=b>=a?1:-1;
         physicalSeams.set(s.link,seamSupport(s.railM));
-        const gate=mapGate(), allowed=railBoundarySuccessors(idx,s.link.from.regionId,s.link.from.runId,{
+        const gate=mapGate(), allowed=railBoundarySuccessors(boundaryIndex,s.link.from.regionId,s.link.from.runId,{
           ...gate,permitsBoundary:link=>link===s.link&&gate.permitsBoundary(link,signed)
         }).includes(s.link);
         if(!allowed)return {freeM:T.MathUtils.clamp(Math.abs(s.railM-a)-margin,0,length),blockerId:"m02.track.unsupported-seam"};
@@ -565,7 +571,7 @@ export async function mountWorldRail(o:Props){
     d.m02Player=game.p.toArray().map(x=>x.toFixed(5)).join(",");
     d.m02Feet=String(phys.grounded);d.m02AvatarCollider=String(phys.capsule.isEnabled());
     d.m02CanBoard=String(!!berth);d.m02Queries=String(shapeQueries);d.m02RideRevision=String(serial);
-    if(i.templateRailSeams||through)d.m02SeamWitness=[seamMeasurements,maxSeamErrorM.toFixed(7)].join(",");
+    if(i.templateRailSeams||fixedSeams.length)d.m02SeamWitness=[seamMeasurements,maxSeamErrorM.toFixed(7)].join(",");
     if(request)d.m02StopMode=request.mode;else delete d.m02StopMode;
     if(v.blockedBy)d.m02Blocker=v.blockedBy;else delete d.m02Blocker;
     if(target)d.m02Target=target.id;else delete d.m02Target;

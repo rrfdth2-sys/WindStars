@@ -68,7 +68,7 @@ try{
  const receipt={scope:"ISOLATED WEB ONLY",source:{world:expectedField,earlierWeb:expectedWeb,
    ...(variant?{surfaceFlora:variant.fingerprint}:{}),
    ...(regional?{regional}:{}),
-   ...(process.env.WS_U01_MANUAL_LIFT==="1"?{manualLoadedLift:{geometry:sha(read("studio/examples/m02/meadow-jade-lift.geometry.json")),mode:"manual-only",globalRouting:false}}:{}),
+   ...(process.env.WS_U01_MANUAL_LIFT==="1"?{manualLoadedLift:{geometry:sha(read("studio/examples/m02/meadow-jade-lift.geometry.json")),mode:"manual-only",globalRouting:false,originalUpper:process.env.WS_U01_MANUAL_LIFT_UPPER==="1"}}:{}),
    ...(process.env.WS_U01_SIGHT==="1"?{riderSight:"seat-geometry-v1"}:{}),
    route:sha(read("studio/examples/m02/"+route)),surveyedWorks:sha(read("studio/examples/m02/"+works)),
    ...(mode?{template:mode,obstruction:process.env.WS_M02_TEMPLATE_OBSTRUCTION==="1"}:through?{

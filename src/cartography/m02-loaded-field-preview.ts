@@ -125,6 +125,7 @@ export async function openManualLiftWorldRail(host:Host){
      side:a.platform.side,center:a.platform.center})) as unknown as WorldRailPlatform[];
   const oldShift=low.lengthM+g.alternativeMovingDeck.lengthM+upperDistance;
   const f=chart.berths.at(-1)!;
+  const openUpper=import.meta.env.VITE_WS_U01_MANUAL_LIFT_UPPER==="1";
   const floors=[...jF,...old.floors.map(x=>({...x,sM:x.sM+oldShift})),
     {id:f.id,title:f.title,sM:f.sM+oldShift,side:farmRoute.construction.stop.platform.side as 1|-1,
       center:farmRoute.construction.stop.platform.center as unknown as RailVec}];
@@ -160,8 +161,9 @@ export async function openManualLiftWorldRail(host:Host){
   }
   const ride=loadedThroughRail({low,high,lift,world,installed,canvas:host.canvas,
     center:[g.axisXZ[0],g.lowerOutsidePort[1],g.axisXZ[1]],deckLength:g.alternativeMovingDeck.lengthM,
-    startM:jF[1].sM,finishM:upperDistance+f.sM,commissionedUpperM:upperDistance+old.floors[0].sM});
+    startM:jF[1].sM,finishM:upperDistance+f.sM,commissionedUpperM:upperDistance+(openUpper?f.sM:old.floors[0].sM)});
   const runtime=await mountWorldRail({...host,spec:j,infrastructure:infra,liftRide:{...ride,stops:floors,
+    fixedUpper:openUpper?{service:chart,offsetM:oldShift}:undefined,
     auditScope:import.meta.env.VITE_WS_M02_LIFT_APPROACH_AUDIT==="1"?[ride.out+2.2,oldShift+old.floors[0].sM]:undefined,
     obstacleName:c=>solids.get(c.handle)}});
   // Keep old registered maps readable. No fabricated centerline or link is
@@ -174,7 +176,7 @@ export async function openManualLiftWorldRail(host:Host){
   if(protect()!==beforeJade)throw Error("Jade terrain/water changed on elevator mount");
   host.canvas.dataset.m02ProtectedWater=await hash(beforeJade);
   host.canvas.dataset.m02LiftField=JSON.stringify({status:"ISOLATED_TOUCH_TRIAL",physicalSweep:check.physicallySwept,hits:check.hits,
-    physicalPorts:installed(),activeRailEdges:0,cartId:ride.line.id});
+    physicalPorts:installed(),activeRailEdges:0,cartId:ride.line.id,commissionedHigh:openUpper?"full-existing-three-stations":"east-meadow"});
   return {...runtime,maps};
  }
 }
