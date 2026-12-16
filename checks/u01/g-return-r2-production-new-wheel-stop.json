@@ -1,0 +1,72 @@
+{
+  "schema": "windstars.m02.return-r2-wheel-stop.v1",
+  "result": "HOLD",
+  "platform": "production Chromium touch (isolated dry candidate)",
+  "package": {
+    "next": "f6bfd3818f3ea17cdb99d99add4af143acc83b577d5aa2bbc4c17303423c93ee",
+    "inner": "a7154a9c5c9b8e0075c942a1aebbf56350ce9782d5d38b03fcf6865e3292f6af",
+    "terrain": "6644c4fca4abf56598e3be3bc54091fb0999768163c0af5066cb312a33710204",
+    "route": "01af9ed62078c029e11bfd8a07ad72c369e1d1c43675b3fe5d9fff90faa91c0f",
+    "earthwork": "608833946ec505734f42bc4bec630bf36076318c0095e8411c67459154be0c6f",
+    "web": "20ea29a33d370d695c7d58c94fbe80e25af8bf168fa6935efcc078ddf5a0ec07",
+    "files": 87,
+    "bytes": 25635018
+  },
+  "sourceCommit": "a69aae70542106a7a8ec3c1707ca6f9bf178fa3d",
+  "rawReceipt": {
+    "sha256": "46ca25c10218336647ace24076e73f6fe15d896baf44b88608328dea2b15b74b",
+    "bytes": 385387
+  },
+  "manual": {
+    "homeStation": "m02.jade-west-return.bank",
+    "startM": 5.03,
+    "vehicleId": "m02.meadow-jade.loaded.cart",
+    "occupancyRevision": 1,
+    "liftMotionSteps": 1084,
+    "liftFramesMovingWithPin": 0,
+    "oldObstructionM": 223.1252285756,
+    "oldObstructionCleared": true,
+    "movingSamplesBeyondOldObstructionM": [
+      223.17937,
+      230.51994,
+      237.86168,
+      245.44184,
+      255.20037
+    ],
+    "stoppedAtM": 259.45746,
+    "speedMps": 0,
+    "continuousDistanceM": 254.42746,
+    "wheelRead": {
+      "ready": false,
+      "samples": 4,
+      "maxM": 0.00006910657882691629,
+      "atM": 49.70180052417393,
+      "side": 0.53,
+      "xyz": [
+        320.5765414346803,
+        22.090770622276597,
+        105.27823416256918
+      ],
+      "owner": null,
+      "missing": true
+    },
+    "repeatedSameWheelStop": 6,
+    "sameSeat": true,
+    "guard": {
+      "queries": 131294,
+      "genericBlocker": null,
+      "visualSourceBlocker": null
+    },
+    "position": [
+      319.91119,
+      21.43693,
+      108.03901
+    ],
+    "homeReturn": false
+  },
+  "automatic": "NOT RUN",
+  "android": "NOT RUN",
+  "saveIsolationFinal": "NOT RUN",
+  "closedLoopAdmission": false,
+  "next": "Reproduce missing native rail-head support at the actual phase. Preserve the guard; no route opening, no final circuit result."
+}
