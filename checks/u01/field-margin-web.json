@@ -1,0 +1,175 @@
+{
+  "schema": "windstars.u01.field-margin-production-web/1",
+  "baseCommit": "1b49c75c7992c2616f25cbfef6fa22e4b5e25571",
+  "terrainSha256": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+  "overall": "PASS",
+  "renderer": "Chromium WebGL / SwiftShader; NOT a phone FPS result.",
+  "browser": "158.0.8127.0",
+  "scenario": "sealed U01 F, village northwest road, synthetic scoped v2 fixture",
+  "camera": {
+    "region": "windstars.base.network.creekwind",
+    "layer": "L0",
+    "xyz": [
+      303.386,
+      19.552,
+      105.656
+    ],
+    "yaw": 2.09
+  },
+  "deviceViewportCss": [
+    844,
+    450
+  ],
+  "deviceScaleFactor": 0.72,
+  "verification": "Actual sealed production packages with route from a scoped v2 save; normal virtual touch joystick along six waypoints; unchanged ordinary save slot; no runtime actor or physics hooks.",
+  "controlAndCandidateInventories": [
+    {
+      "files": 81,
+      "bytes": 21004307,
+      "sha256": "e100ddf918718ae1a11a2b06ad61d23a953f39cbe2b0480f9bcd6ef553729a05"
+    },
+    {
+      "files": 81,
+      "bytes": 21007224,
+      "sha256": "d10d038fc6aec35e24064add952839c7eb771e642908ce52bca9b0fe14c3f950"
+    }
+  ],
+  "renderDifference": {
+    "draws": 5,
+    "triangles": 25519,
+    "worldArchiveBytes": 2917,
+    "textureBytes": 0,
+    "colliders": 0
+  },
+  "nonBundleResourcesIdentical": 68,
+  "runs": [
+    {
+      "name": "before",
+      "result": "PASS",
+      "spawn": [
+        303.38599,
+        19.5663,
+        105.656
+      ],
+      "fiveServicesIdle": [
+        [
+          "m02.creekwind-south",
+          3.6,
+          0,
+          0
+        ],
+        [
+          "m02.jade-south",
+          3.6,
+          0,
+          0
+        ],
+        [
+          "m02.silver-ridge",
+          3.6,
+          0,
+          0
+        ],
+        [
+          "m02.tide-ledge",
+          1.8,
+          0,
+          0
+        ],
+        [
+          "m02.north-ring",
+          3.6,
+          0,
+          0
+        ]
+      ],
+      "samePoseRender": {
+        "draws": 137,
+        "triangles": 304286,
+        "bodies": 25,
+        "colliders": 932
+      },
+      "routeM": 14.409640717729024,
+      "maxLateralM": 0.10829621092172458,
+      "returnM": 0.21561369993578486,
+      "playerSamples": 34,
+      "groundedFraction": 1,
+      "colliderThroughout": true,
+      "noSwimmingOrBoarding": true,
+      "fiveRailStatesUnchanged": true,
+      "requestCounts": {
+        "files": 73,
+        "bytes": 20985611
+      },
+      "ordinarySaveUnchanged": true,
+      "consoleErrors": 0,
+      "frameSha256": "e15d21324e9e5a0207d5ec77050c90a57da768f1719efe06003a79dd38b2c4fd"
+    },
+    {
+      "name": "after",
+      "result": "PASS",
+      "spawn": [
+        303.38599,
+        19.5663,
+        105.656
+      ],
+      "fiveServicesIdle": [
+        [
+          "m02.creekwind-south",
+          3.6,
+          0,
+          0
+        ],
+        [
+          "m02.jade-south",
+          3.6,
+          0,
+          0
+        ],
+        [
+          "m02.silver-ridge",
+          3.6,
+          0,
+          0
+        ],
+        [
+          "m02.tide-ledge",
+          1.8,
+          0,
+          0
+        ],
+        [
+          "m02.north-ring",
+          3.6,
+          0,
+          0
+        ]
+      ],
+      "samePoseRender": {
+        "draws": 142,
+        "triangles": 329805,
+        "bodies": 25,
+        "colliders": 932
+      },
+      "routeM": 14.322352272929145,
+      "maxLateralM": 0.01625732917200368,
+      "returnM": 0.03581830956367426,
+      "playerSamples": 34,
+      "groundedFraction": 1,
+      "colliderThroughout": true,
+      "noSwimmingOrBoarding": true,
+      "fiveRailStatesUnchanged": true,
+      "requestCounts": {
+        "files": 73,
+        "bytes": 20988528
+      },
+      "ordinarySaveUnchanged": true,
+      "consoleErrors": 0,
+      "frameSha256": "52a1fdd49fb451d52824059f3432058276bbafc2075bd2d9ff422cae88323f76"
+    }
+  ],
+  "rawReceiptSha256": "15c651ba4ba7e6b7e3853a1b5bc0564a225e4c67f21e5dc79a50597c43ce2e04",
+  "initialFixtureAttempt": "Reference only: isolated U01 save was written to the older dual candidate namespace; the native game correctly fell back to its default spawn. Corrected the test, not the game; no candidate property inferred from that attempt.",
+  "android": "NOT RUN",
+  "productionRelease": "NOT RUN"
+}

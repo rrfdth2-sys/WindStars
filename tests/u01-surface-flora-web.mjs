@@ -24,9 +24,9 @@ const profile={worldId:"windstars",saveSchemaVersion:2,
   prefs:{quality:0,volume:0,fps:0,adaptive:false,shake:false,blur:false,flash:false},
   position:{region:"windstars.base.network.creekwind",layer:"L0",xyz:at.slice(0,3),yaw}};
 const slot="windstars.save.2";
-const joint=process.env.WS_U01_JOINT==="1";
+const joint=fieldMargin||process.env.WS_U01_JOINT==="1";
 const candidateSlot=(joint?"windstars.u01.":"windstars.m02-dual.")+slot;
-const rule={candidateSlot,scenario:"sealed dual M02, first bridge footpath, synthetic v2 fixture",source:hash(read(terrain)),
+const rule={candidateSlot,scenario:fieldMargin?"sealed U01 F, village northwest road, synthetic scoped v2 fixture":"sealed dual M02, first bridge footpath, synthetic v2 fixture",source:hash(read(terrain)),
   camera:profile.position,truth:"Chromium WebGL / SwiftShader; NOT a phone FPS result.",
   overall:"HOLD",android:"NOT RUN",productionRelease:"NOT RUN",runs:[]};
 const options={mode:0o700};
