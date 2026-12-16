@@ -20,7 +20,7 @@ const inventory=readdirSync(web,{recursive:true}).sort().flatMap(name=>{
 assert.deepEqual(manifest.result,{files:inventory.length,bytes:inventory.reduce((a,f)=>a+f.bytes,0),sha256:sha(JSON.stringify(inventory))});
 const ORIGIN="https://appassets.androidplatform.net",old="windstars.save.2",ordinary="windstars.u01-g-copy-v2."+old,
  previousBank="windstars.u01-g-jade-bank-next-copy-v2."+old,
- copy=inspect?.chain?.runoff?"windstars.u01-west-runoff-build-copy-v2."+old:inspect?.chain?.mode==="cut"?"windstars.u01-west-chain-build-copy-v2."+old:inspect?.pineTransplant?"windstars.u01-west-pine-inspect-copy-v2."+old:inspect?"windstars.u01-west-rev2-inspect-copy-v2."+old:previousBank;
+ copy=inspect?.chain?.saddles?"windstars.u01-west-runoff-saddle-copy-v2."+old:inspect?.chain?.runoff?"windstars.u01-west-runoff-build-copy-v2."+old:inspect?.chain?.mode==="cut"?"windstars.u01-west-chain-build-copy-v2."+old:inspect?.pineTransplant?"windstars.u01-west-pine-inspect-copy-v2."+old:inspect?"windstars.u01-west-rev2-inspect-copy-v2."+old:previousBank;
 const MIME={".html":"text/html",".js":"application/javascript",".css":"text/css",".json":"application/json",".glb":"model/gltf-binary",".png":"image/png",".wasm":"application/wasm",".ktx2":"image/ktx2"};
 const spawn=[138.8344268798828,8.00416,200.28009],fixture={worldId:"windstars",saveSchemaVersion:2,
  unlocked:["windstars.base.site.meadow","windstars.base.site.mirror","windstars.base.site.jade"],
@@ -112,6 +112,12 @@ try{
        log("real dry west drainage and original road, trees, S4, physical stops",water);
        assert(water?.count===333&&water.basins.length===2&&water.roleCounts["continuous-gravity-sleeve"]===2);
        assert(water.protectedStockWayAndS4Unchanged&&water.oldTreeAndStopsStillExact&&water.connectedS4===false&&water.routeGranted===false);
+       if(inspect.chain.saddles){
+         assert.equal(water.saddleRevision,2);assert.equal(water.unchangedInputs,327);
+         assert.equal(water.support.length,6);
+         assert(water.support.every(s=>s.outerInterfaceRays===6&&s.maxPhysicalGapM<.0008));
+         assert(water.bore.every(q=>q.probes===85&&q.overlaps.length===0));
+       }
        assert(water.rainfallInput.startsWith("NOT RUN")&&water.continuousRain==="NOT RUN");
     }
     const keys=await p.evaluate(keys=>keys.map(k=>localStorage.getItem(k)),[old,ordinary,previousBank,copy]);

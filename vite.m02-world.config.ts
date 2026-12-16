@@ -75,9 +75,11 @@ if(!["","baseline","cut"].includes(westChain)||westChain&&(!westInspect||
     createHash("sha256").update(readFileSync("studio/examples/m02/jade-s43-return-west-chain-rev2-batch.hold.json")).digest("hex")!=="4f22e0e18c834ae6310428eab8f1c9173142f74315f8f9f29938c0ff02dc4e8d"))
  throw Error("West chain must be an explicitly closed baseline or pinned isolated overlay");
 const westRunoff=process.env.WS_U01_WEST_RUNOFF??"";
-if(!["","1"].includes(westRunoff)||westRunoff&&(westChain!=="cut"||
+if(!["","1","2"].includes(westRunoff)||westRunoff&&(westChain!=="cut"||
  createHash("sha256").update(readFileSync("studio/examples/m02/jade-s43-return-west-runoff.candidate.json")).digest("hex")!=="5be6f4de3936bf80bcde938f60964fd7723f57e8c402b53473caaea4227d530d"))
  throw Error("Exact west runoff hardware requires a closed isolated west construction scene");
+if(westRunoff==="2"&&createHash("sha256").update(readFileSync("studio/examples/m02/jade-s43-return-west-runoff-saddle-rev2.candidate.json")).digest("hex")!=="2d9ddb653ec765f8356e3945375b413594d698a19b58bf9c1b823ec350c13b90")
+ throw Error("Wrong exact revised west drainage saddles");
 const layout=process.env.WS_M02_TEMPLATE??"", obstruction=process.env.WS_M02_TEMPLATE_OBSTRUCTION??"";
 const through=process.env.WS_M02_THROUGH??"";
 if(!["","1"].includes(through)||through&&(layout||obstruction))throw Error("Invalid M02 through preview selector");

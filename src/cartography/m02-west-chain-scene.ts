@@ -225,7 +225,7 @@ export async function mountClosedWestChain(phys:Physics,scene:T.Scene,canvas:HTM
    }
    world.updateSceneQueries();
  }
- if(armed&&import.meta.env.VITE_WS_U01_WEST_RUNOFF==="1"){
+ if(armed&&["1","2"].includes(import.meta.env.VITE_WS_U01_WEST_RUNOFF??"")){
    const {mountClosedWestRunoff}=await import("./m02-west-runoff-scene");
    await mountClosedWestRunoff(phys,scene,canvas,stopReads);
  }
