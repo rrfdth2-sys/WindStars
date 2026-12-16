@@ -1,0 +1,175 @@
+{
+  "scope": "existing pine-side mouth itself contacts old seeded tree: exact two-mouth retention is impossible for a pass through this pose; alternatives retain outer pair only.",
+  "sources": {
+    "terrain": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+    "pine": "d9a93d69e02f5e4486f609c398f7a63462aa12e8495cd06d00dd0f514d1d8de3",
+    "shortBore": "f6eac3322525cb91828cd0abdabd5f82b02e2113177e1d1d63d555808a649b02"
+  },
+  "existingMouth": {
+    "xyz": [
+      125.83,
+      10.082,
+      217.62
+    ],
+    "tree": "plots.plants[490]",
+    "oldTreeIntersection": true
+  },
+  "original": {
+    "lengthM": 15.297480732057858,
+    "minRadiusM": 6.949375711891112,
+    "sweeps": 154,
+    "hits": {
+      "plots.plants[490]": {
+        "frames": 52,
+        "first": {
+          "a": 7.152068913689388,
+          "sign": -1
+        },
+        "last": {
+          "a": 6.9534003327535725,
+          "sign": 1
+        }
+      }
+    }
+  },
+  "alternatives": [
+    {
+      "id": "east-skim",
+      "result": "HOLD radius or grade",
+      "detail": "rail: grade or curvature out of bounds: m02.return.pine-alt.east-skim.second"
+    },
+    {
+      "id": "east-arc",
+      "result": "HOLD radius or grade",
+      "detail": "rail: grade or curvature out of bounds: m02.return.pine-alt.east-arc.first"
+    },
+    {
+      "id": "east-long",
+      "result": "HOLD radius or grade",
+      "detail": "rail: grade or curvature out of bounds: m02.return.pine-alt.east-long.first"
+    },
+    {
+      "id": "east-late-west",
+      "result": "HOLD radius or grade",
+      "detail": "rail: grade or curvature out of bounds: m02.return.pine-alt.east-late-west.second"
+    },
+    {
+      "id": "west-skim",
+      "result": "HOLD radius or grade",
+      "detail": "rail: grade or curvature out of bounds: m02.return.pine-alt.west-skim.first"
+    }
+  ],
+  "curvatureFamilies": [
+    {
+      "r": 6.15,
+      "kind": "LSL",
+      "length": 14.816419927640013,
+      "result": "HOLD sub-metre inner component"
+    },
+    {
+      "r": 6.15,
+      "kind": "RSR",
+      "length": 89.5596448926994,
+      "result": "HOLD route leaves confined redevelopment scale"
+    },
+    {
+      "r": 6.15,
+      "kind": "LSR",
+      "length": 51.352751968391374,
+      "result": "HOLD route leaves confined redevelopment scale"
+    },
+    {
+      "r": 6.15,
+      "kind": "RSL",
+      "length": 53.45795811995022,
+      "result": "HOLD route leaves confined redevelopment scale"
+    },
+    {
+      "r": 6.15,
+      "kind": "RLR",
+      "length": 42.8770155408168,
+      "result": "HOLD route leaves confined redevelopment scale"
+    },
+    {
+      "r": 6.15,
+      "kind": "LRL",
+      "length": 80.20706785300901,
+      "result": "HOLD route leaves confined redevelopment scale"
+    },
+    {
+      "r": 6.55,
+      "kind": "LSL",
+      "length": 56.15332433726995,
+      "result": "HOLD route leaves confined redevelopment scale"
+    },
+    {
+      "r": 6.55,
+      "kind": "RSR",
+      "length": 94.5286791715788,
+      "result": "HOLD route leaves confined redevelopment scale"
+    },
+    {
+      "r": 6.55,
+      "kind": "LSR",
+      "length": 53.856732215014155,
+      "result": "HOLD route leaves confined redevelopment scale"
+    },
+    {
+      "r": 6.55,
+      "kind": "RSL",
+      "length": 14.998534194880918,
+      "result": "HOLD sub-metre inner component"
+    },
+    {
+      "r": 6.55,
+      "kind": "RLR",
+      "length": 47.266057226553315,
+      "result": "HOLD route leaves confined redevelopment scale"
+    },
+    {
+      "r": 6.55,
+      "kind": "LRL",
+      "length": 86.22613868837527,
+      "result": "HOLD route leaves confined redevelopment scale"
+    },
+    {
+      "r": 7,
+      "kind": "LSL",
+      "length": 59.21446416036039,
+      "result": "HOLD route leaves confined redevelopment scale"
+    },
+    {
+      "r": 7,
+      "kind": "RSR",
+      "length": 100.11931158656031,
+      "result": "HOLD route leaves confined redevelopment scale"
+    },
+    {
+      "r": 7,
+      "kind": "LSR",
+      "length": 56.67736389435168,
+      "result": "HOLD route leaves confined redevelopment scale"
+    },
+    {
+      "r": 7,
+      "kind": "RSL",
+      "length": 15.236541959090427,
+      "result": "HOLD sub-metre inner component"
+    },
+    {
+      "r": 7,
+      "kind": "RLR",
+      "length": 52.06304115358435,
+      "result": "HOLD route leaves confined redevelopment scale"
+    },
+    {
+      "r": 7,
+      "kind": "LRL",
+      "length": 92.96266237829626,
+      "result": "HOLD route leaves confined redevelopment scale"
+    }
+  ],
+  "otherGuards": {
+    "roofAndTerrain": "NOT RUN; this fixture only tests immutable trees/stone and occupied carrier shell, not a complete civil pass"
+  }
+}
