@@ -1,7 +1,8 @@
 import {edgeDistance,insideRing,insideWorld,oldWorld,LEGACY_EDGE,RENDER_EDGE} from "./exterior";
 import embedded from "./districts.json";
+import sceneFlora from "./surface-flora-compiled.json";
 import { indexOf, sample, within, type District } from "./region";
-import type { Point } from "./layout";
+import type { Feature, Point } from "./layout";
 // Development only: opening a trial receives a tab-local snapshot. Production
 // data is a static import selected at build time, never a package field/URL.
 export const trialKey = "windstars.studio.trial.2";
@@ -59,9 +60,17 @@ export const trialSettings: Snapshot | undefined =
     : undefined);
 export const trial = !!trialSettings;
 export const trialStart = trialSettings?.start;
-export const instanceFeatures = districts.flatMap((d) =>
-  d.features.filter((f) => f.kind === "model"),
-);
+// Only existing native E09 batches consume these proved decoration rows.
+// The normal district, lots, water, navigation, reserves and save identities
+// are byte-for-byte preserved (some hosts pin the whole district list).
+const flora = sceneFlora as Feature[];
+if(flora.length&&(!__WS_PRIVATE_CREEK__ || !androidEntry ||
+  import.meta.env.VITE_WS_M02_DUAL!=="1" || flora.some(f=>f.kind!=="model"||f.solid)))
+  throw Error("invalid isolated scenic decoration");
+export const instanceFeatures = [
+  ...districts.flatMap(d=>d.features.filter(f=>f.kind==="model")),
+  ...flora,
+];
 export const instanced = new Set(instanceFeatures.map((f) => f.id));
 export const exteriorDistricts = districts.filter((d) => !!d.exterior);
 export const exteriors = exteriorDistricts.map(d=>d.exterior!);

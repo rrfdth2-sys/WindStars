@@ -12,8 +12,8 @@ const inventory=root=>readdirSync(root,{recursive:true}).sort().flatMap(name=>{
   assert(!s.isSymbolicLink(),"candidate cannot borrow unverifiable symlinks");
   return s.isFile()?[{name,bytes:s.size,sha256:sha(read(f))}]:[];
 });
-const [base,outDir]=process.argv.slice(2).map(x=>resolve(x));
-assert(base&&outDir&&!existsSync(outDir),"usage: node tools/m02-world-preview.mjs <verified field snapshot> <new Web directory>");
+const [base,outDir,flora]=process.argv.slice(2).map(x=>resolve(x));
+assert(base&&outDir&&!existsSync(outDir),"usage: node tools/m02-world-preview.mjs <verified field snapshot> <new Web directory> [private scenery-batch recipe.json]");
 assert(!(outDir===base||outDir.startsWith(base+sep)),"build must not modify the verified snapshot");
 const vetted=join(base,"web"),socket=join(base,"districts.json"),m=json(join(base,"summary.json"));
 const expectedField="5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4";
@@ -25,12 +25,27 @@ const pinned=inventory(vetted);
 assert.equal(sha(enc(pinned)),expectedWeb,"changed authored resources or candidate folder");
 mkdirSync(dirname(outDir),{recursive:true});
 const pub=mkdtempSync(join(dirname(outDir),"m02-borrowed-"));
+const initialNodeEnv=process.env.NODE_ENV;
 const retained=r=>r.name!=="index.html"&&r.name!=="sw.js"&&!r.name.startsWith("assets/");
 try{
  for(const {name} of pinned.filter(retained)){
   const to=join(pub,name);mkdirSync(dirname(to),{recursive:true});cpSync(join(vetted,name),to,{errorOnExist:true});
  }
- Object.assign(process.env,{WS_M02_DISTRICTS:socket,WS_M02_DISTRICT_SHA256:expectedField,WS_M02_PUBLIC:pub});
+ let variant;
+ if(flora) {
+   assert.equal(process.env.WS_M02_DUAL,"1","U01 only dresses the sealed dual private candidate");
+   const {makeSurfaceFlora}=await import("./u01-surface-flora.mjs");
+   variant=await makeSurfaceFlora(base,flora,outDir);
+ }
+ // Never change the district import/hash: dwelling and bank-span
+ // receipts bind to the entire original district. Decorative rows are a
+ // separate read-only scene instance stream, not a new layout or save input.
+ Object.assign(process.env,{WS_M02_DISTRICTS:socket,WS_M02_DISTRICT_SHA256:expectedField,WS_M02_PUBLIC:pub,
+   WS_U01_FLORA_INSTANCES:variant?.path??"",WS_U01_FLORA_SHA256:variant?.fingerprint??""});
+ // Vite's earlier Forge SSR server can leave NODE_ENV="development".
+ // Its compiler ignores a mere build mode for import.meta.env.PROD.
+ // Keep the genuine production native entry, not a development preview.
+ process.env.NODE_ENV="production";
  await build({configFile:resolve("vite.m02-world.config.ts"),mode:"production",build:{outDir,emptyOutDir:false}});
  const result=inventory(outDir);
  assert.deepEqual(result.filter(retained),pinned.filter(retained),"an authored asset was changed by rail build");
@@ -49,10 +64,15 @@ try{
    assert.equal(sha(read("studio/examples/m02/jade-south.earthwork.json")),jadeWorks);
  }
  const receipt={scope:"ISOLATED WEB ONLY",source:{world:expectedField,earlierWeb:expectedWeb,
+   ...(variant?{surfaceFlora:variant.fingerprint}:{}),
    route:sha(read("studio/examples/m02/"+route)),surveyedWorks:sha(read("studio/examples/m02/"+works)),
    ...(mode?{template:mode,obstruction:process.env.WS_M02_TEMPLATE_OBSTRUCTION==="1"}:through?{
     isolatedThrough:true,...(dual?{dual:true,jadeRoute,jadeWorks}:{}),originalRoute:sha(read("studio/examples/m02/creekwind-south.route.json")),
     originalWorks:sha(read("studio/examples/m02/creekwind-south.earthwork.json"))}:{})},
    result:{files:result.length,bytes:result.reduce((s,f)=>s+f.bytes,0),sha256:sha(enc(result))},android:"NOT RUN",signing:"NOT RUN"};
  write(outDir+".receipt.json",JSON.stringify(receipt,null,2)+"\n",{mode:0o600});console.log(receipt);
-}finally{rmSync(pub,{force:true,recursive:true});}
+}finally{
+ if(initialNodeEnv===undefined)delete process.env.NODE_ENV;
+ else process.env.NODE_ENV=initialNodeEnv;
+ rmSync(pub,{force:true,recursive:true});
+}

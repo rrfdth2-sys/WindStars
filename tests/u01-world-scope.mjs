@@ -46,6 +46,35 @@ for(const f of cw.features){
 }
 unique(Object.values(vegetation).flat());assert.equal(cw.features.length,28);
 assert.equal(Object.keys(vegetation).length,5);assert.equal(trunks.length,8);
+// U01-C adds only independently hashed E09 instances. Inventory ownership,
+// every existing instance ID and native terrain hash must survive together.
+const extras=Object.create(null);
+if(release.source.surfaceFlora){
+  const overlay=web+'.instances.json',batch=parse(web+'.scenery.json');
+  assert.equal(release.source.surfaceFlora,'6dfcb5e33583a30bc7e730e3010c4a9a2188f3e94e620caf76ce272f26685b5c');
+  assert.equal(sha(read(overlay)),release.source.surfaceFlora);
+  assert.equal(batch.sourceWorld,release.source.world);
+  assert.equal(batch.recipeSha256,sha(read('studio/examples/creekwind-dry-verges.json')));
+  assert.equal(batch.instancePayloadSha256,release.source.surfaceFlora);
+  assert(batch.sameInputRepeat);
+  const rows=parse(overlay);
+  assert.deepEqual(rows,batch.changes);
+  // The Forge comparison district is a counterfactual, never a game input.
+  const applied=parse(web+'.districts.json');
+  const projected=applied.find(d=>d.id===cw.id);
+  assert.deepEqual(projected.features.splice(cw.features.length),rows);
+  assert.deepEqual(applied,worldRows);
+  const keys=worldRows.flatMap(d=>d.features.map(f=>f.id));
+  for(const f of rows){
+    assert(f.kind==='model'&&vegetation[f.model]&&modelNames.has(f.model)&&!f.solid);
+    assert(!keys.includes(f.id));keys.push(f.id);
+    (extras[f.model]??=[]).push(f.id);
+    vegetation[f.model].push(f.id);
+  }
+  unique(Object.values(vegetation).flat());assert.equal(rows.length,33);
+  assert.deepEqual(Object.fromEntries(Object.entries(extras).map(([k,v])=>[k,v.length])),
+      {Fern_1:21,Flower_3_Group:8,Bush_Common_Flowers:4});
+}
 const layout=parse('studio/examples/creekwind-layout.json');
 const houses=parse('studio/forge/rustic-probe.json'),fronts=parse('studio/forge/rustic-fronts.json');
 const court=parse('studio/forge/rural-court.json');
@@ -114,7 +143,8 @@ const rail=['creekwind-south','village-south-extension','jade-south'].map((id,i)
 assert.equal(rail.flatMap(r=>r.stops).length,5);unique(rail.flatMap(r=>r.stops.map(s=>s[0])));
 assert.equal(rail.reduce((n,r)=>n+r.spans,0),11);
 const village={
- E09:{models:Object.keys(vegetation).length,placements:cw.features.length,byModel:vegetation,trunks},
+ E09:{models:Object.keys(vegetation).length,placements:Object.values(vegetation).flat().length,byModel:vegetation,trunks,
+   ...(release.source.surfaceFlora?{newPlacementIDs:extras,overlay:release.source.surfaceFlora}:{})},
  V01B:{archive:houses.zipSha256,plots:occupied},
  courtyard:{id:court.id,beds:court.beds.length},
  V01G:{manifest:packets[0],assets: farm,instanceCount:g.instances.length,irrigation:'Trough object only, no working water supply'},

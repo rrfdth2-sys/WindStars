@@ -23,6 +23,15 @@ const through=process.env.WS_M02_THROUGH??"";
 if(!["","1"].includes(through)||through&&(layout||obstruction))throw Error("Invalid M02 through preview selector");
 if(!["","hillside","shore-span"].includes(layout) || !["","1"].includes(obstruction) || obstruction&&!layout)
   throw Error("Invalid M02 isolated template build selector");
+const privateFlora=process.env.WS_U01_FLORA_INSTANCES;
+const floraPin=process.env.WS_U01_FLORA_SHA256;
+const sealedNativeFlora=privateFlora?realpathSync(privateFlora):null;
+if(sealedNativeFlora){
+  const flora=readFileSync(sealedNativeFlora);
+  if(!dual||pin!=="5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4"||
+    createHash("sha256").update(flora).digest("hex")!==floraPin)
+    throw Error("reviewed dry flora only on exact private dual world");
+}
 export default defineConfig({
   ...main,publicDir:realpathSync(verifiedPublic),
   define:{...main.define,__WS_PRIVATE_CREEK__:"true",__WS_PRIVATE_FACADES__:"true",'import.meta.env.VITE_WS_M02_WORLD':'"1"',
@@ -34,8 +43,9 @@ export default defineConfig({
     name:"witness-pinned-m02-field",
     enforce:"pre",
     resolveId(name,importer){
-      if(name!=="./districts.json"||!importer?.endsWith(path.sep+"cartography"+path.sep+"active.ts"))return null;
-      return f;
+      if(!importer?.endsWith(path.sep+"cartography"+path.sep+"active.ts"))return null;
+      if(name==="./surface-flora-compiled.json")return sealedNativeFlora;
+      return name==="./districts.json"?f:null;
     }
   },...(main.plugins??[])]
 });
