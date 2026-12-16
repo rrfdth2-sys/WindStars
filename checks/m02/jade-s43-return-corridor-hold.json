@@ -1,0 +1,134 @@
+{
+  "schema": "windstars.m02.return.jade-to-s43-corridor.v1",
+  "status": "HOLD",
+  "source": {
+    "fieldSha": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+    "westBridgeSha": "2245bee6f908f51fa99b16ec0e435e4ae42f91894bdec0753332222953e984e1",
+    "candidate": "5f5974e08638741a7b9c1f745c054587e8486c4185f60a56ebbd93663ac800af",
+    "physicalClosedTest": "76e0cf9"
+  },
+  "geometry": {
+    "westPort": [
+      136,
+      8.62,
+      203.62
+    ],
+    "s43SafetyGate": {
+      "sM": 8.18,
+      "p": [
+        287.5916739777244,
+        22.36310557410733,
+        133.4692294286323
+      ]
+    },
+    "s43Buffer": {
+      "sM": 9.45,
+      "p": [
+        288.84359646393506,
+        22.213968688259875,
+        133.31644829994323
+      ],
+      "inbound": [
+        -0.9850210932462841,
+        0.11801646580416282,
+        0.1257201640906901
+      ]
+    },
+    "notes": "Both source ends remain closed. For a future aperture, buffer removal requires an explicit new assembly/access design, not authorized by this measurement. Radius and grade are survey profiles, not Forge/game collision."
+  },
+  "options": [
+    {
+      "id": "northern-bank-valley",
+      "lengthM": 310.067,
+      "radiusM": 6,
+      "endpointRiseM": 13.594,
+      "signedGradeEndpoint": 0.11884701170895845,
+      "fittedMaxGrade": 0.11884701170895845,
+      "maxCut": 15.267,
+      "maxFill": 7.524,
+      "wc": [
+        304.219,
+        20.863,
+        149.905,
+        36.13
+      ],
+      "wf": [
+        186.886,
+        15.564,
+        152.448,
+        8.039
+      ],
+      "gradeBasedLowerBound": {
+        "cut": 8.77,
+        "fill": 0.742,
+        "fc": [
+          304.219,
+          27.361,
+          149.905,
+          36.13
+        ],
+        "ff": [
+          294.162,
+          21.356,
+          132.638,
+          20.614
+        ]
+      },
+      "wetRuns": [],
+      "roadM": 0,
+      "reserveM": 112.904,
+      "outsideM": 61.028,
+      "maxStepM": 0.25,
+      "issues": []
+    },
+    {
+      "id": "southern-ridge-viaduct",
+      "lengthM": 253.5,
+      "radiusM": 6,
+      "endpointRiseM": 13.594,
+      "signedGradeEndpoint": 0.11884701170895845,
+      "fittedMaxGrade": 0.11884701170895845,
+      "maxCut": 18.747,
+      "maxFill": 9.917,
+      "wc": [
+        303.813,
+        20.417,
+        156.771,
+        39.164
+      ],
+      "wf": [
+        154.098,
+        10.956,
+        218.512,
+        1.039
+      ],
+      "gradeBasedLowerBound": {
+        "cut": 11.137,
+        "fill": 0.742,
+        "fc": [
+          304.695,
+          27.947,
+          155.596,
+          39.085
+        ],
+        "ff": [
+          294.158,
+          21.357,
+          132.638,
+          20.615
+        ]
+      },
+      "wetRuns": [],
+      "roadM": 0,
+      "reserveM": 87.263,
+      "outsideM": 74.595,
+      "maxStepM": 0.25,
+      "issues": []
+    }
+  ],
+  "conclusion": [
+    "Neither bounded surveyed alignment is eligible for in-map construction. Being outside the active world is hard, not dried soil and not a protected-road claim; zero S4 wet hits do not grant authority across the off-map section. Protected mask footage combines mechanisms and does not identify each one.",
+    "North is the lower-cut of these two but still has 61.028 m outside and at least 8.770 m terrain intrusion at the measured center/edges even if grade is optimized to the most favorable ±16% feasible height for those fixed endpoints.",
+    "South saves 56.567 m alignment length but has 74.595 m outside and a worse fixed-footprint floor (at least 11.137 m local intrusion). The next useful design is a new in-world corner or an authorized land extension/true structural tunnel; no stale 12m upper.14 work and no phantom network edge."
+  ]
+}
