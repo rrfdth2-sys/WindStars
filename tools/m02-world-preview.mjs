@@ -23,7 +23,7 @@ assert.equal(sha(read(socket)),expectedField,"wrong sampled terrain");
 assert.equal(m.frontFiles,3,"wrong preflight facade context");
 assert.equal(m.web.sha256,expectedWeb,"wrong verified field build");
 const regional=railRecipe(expectedField);
-const g=process.env.WS_U01_G==="1";
+const g=process.env.WS_U01_G==="1",northBore=process.env.WS_M02_NORTH_BORE==="1",cleanScene=g||northBore;
 const cleanSeal="b5de759d07ade14caf8d92b6ad65337afbaf355716fd659b2b14836ff75a6ed7";
 const pinned=inventory(vetted);
 assert.equal(sha(enc(pinned)),expectedWeb,"changed authored resources or candidate folder");
@@ -32,11 +32,11 @@ const pub=mkdtempSync(join(dirname(outDir),"m02-borrowed-"));
 const initialNodeEnv=process.env.NODE_ENV;
 const retained=r=>r.name!=="index.html"&&r.name!=="sw.js"&&!r.name.startsWith("assets/");
 try{
- const approved=pinned.filter(retained).map(asset=>g&&asset.name==="scenery.glb"?{...asset,sha256:cleanSeal}:asset);
- if(g)assert.equal(approved.filter(a=>a.name==="scenery.glb").length,1);
+ const approved=pinned.filter(retained).map(asset=>cleanScene&&asset.name==="scenery.glb"?{...asset,sha256:cleanSeal}:asset);
+ if(cleanScene)assert.equal(approved.filter(a=>a.name==="scenery.glb").length,1);
  for(const {name} of approved){
   const to=join(pub,name);mkdirSync(dirname(to),{recursive:true});
-  if(g&&name==="scenery.glb"){
+  if(cleanScene&&name==="scenery.glb"){
    const {localPrivacyCopy}=await import("./u01-mask-offline-source.mjs");
    const {clean}=localPrivacyCopy(read(join(vetted,name)));
    assert.equal(sha(clean),cleanSeal);write(to,clean,{flag:"wx",mode:0o600});
@@ -115,6 +115,9 @@ try{
    ...(gManual?{manualLoadedLift:{geometry:sha(read("studio/examples/m02/meadow-jade-lift.geometry.json")),globalRouting:false}}:{}),
    ...(process.env.WS_U01_SIGHT==="1"?{riderSight:"seat-geometry-v1"}:{}),
    route:sha(read("studio/examples/m02/"+route)),surveyedWorks:sha(read("studio/examples/m02/"+works)),
+   ...(northBore?{northBore:{scope:"isolated closed engineering sample",sceneryDerivative:cleanSeal,
+      bore:sha(read("studio/examples/m02/jade-s43-return-north-cw-main-underpass.candidate.json")),
+      inspection:sha(read("studio/examples/m02/jade-s43-return-north-cw-main-inspection.candidate.json")),routeGrant:false}}:{}),
    ...(returning?{returnSample:{closed:true,terrainCut:process.env.WS_M02_RETURN_RAW!=="1",geometry:sha(read("studio/examples/m02/jade-s43-return-bridge-portal.candidate.json")),
     ...(process.env.WS_M02_RETURN_WEST==="1"?{westApproach:sha(read("studio/examples/m02/jade-s43-return-batch-west.json"))}:{}),
     ...(process.env.WS_M02_RETURN_VALLEY==="1"?{valleyApproach:sha(read("studio/examples/m02/jade-s43-return-west-valley.candidate.json"))}:{}),dock:sha(read(process.env.WS_M02_RETURN_DOCK))}}:{}),

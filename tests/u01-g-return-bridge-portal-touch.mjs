@@ -11,12 +11,16 @@ const [paths,districtFile,reportPath,dockFile]=process.argv.slice(2);
 assert(paths&&districtFile&&reportPath&&dockFile,"WEB DISTRICTS EVIDENCE_DIR required");
 const web=resolve(paths),out=resolve(reportPath),geo=resolve(districtFile),origin="https://appassets.androidplatform.net";
 const hash=b=>createHash("sha256").update(b).digest("hex");
-const dock=JSON.parse(read(dockFile)),negative=process.env.WS_RETURN_EXPECT_UNCUT==="1",valley=process.env.WS_RETURN_EXPECT_VALLEY==="1",western=valley||process.env.WS_RETURN_EXPECT_WEST==="1";
+const inspection=process.env.WS_RETURN_EXPECT_NORTH_BORE==="1",onlyRoad=inspection&&process.env.WS_RETURN_NORTH_ROAD==="1";
+const points=inspection?JSON.parse(read(dockFile)):null;
+const dig=inspection?JSON.parse(read("studio/examples/m02/jade-s43-return-north-cw-main-inspection.candidate.json")):null;
+const dock=inspection?{...dig.geometry.berth,spawn:onlyRoad?[251.633,23.949,132.006]:points.entry,region:"windstars.base.network.creekwind"}:JSON.parse(read(dockFile)),negative=process.env.WS_RETURN_EXPECT_UNCUT==="1",valley=process.env.WS_RETURN_EXPECT_VALLEY==="1",western=valley||process.env.WS_RETURN_EXPECT_WEST==="1";
 const snapshot=JSON.parse(read(geo)),liftRide=true;
 mkdirSync(out,{recursive:true,mode:0o700});
 const files=readdirSync(web,{recursive:true}).sort().flatMap(name=>{const p=join(web,name);return statSync(p).isFile()?[{name,sha256:hash(read(p)),bytes:statSync(p).size}]:[]});
 const report={schema:"windstars.m02.world-touch.v1",result:"HOLD",android:"NOT RUN",saveIsolation:"NOT RUN",
-  source:{terrain:hash(read(geo)),route:hash(read("studio/examples/m02/jade-s43-return-bridge-portal.candidate.json")),
+  source:{terrain:hash(read(geo)),route:hash(read(inspection?"studio/examples/m02/jade-s43-return-north-cw-main-underpass.candidate.json":"studio/examples/m02/jade-s43-return-bridge-portal.candidate.json")),
+    ...(inspection?{inspection:hash(read("studio/examples/m02/jade-s43-return-north-cw-main-inspection.candidate.json")),onlyRoad}:{}),
     dock:hash(read(dockFile)),web:hash(JSON.stringify(files)),files:files.length,
     bytes:files.reduce((n,f)=>n+f.bytes,0)},events:[],snapshots:{},faults:[]};
 const flush=()=>{write(join(out,"receipt.json"),JSON.stringify(report,null,2)+"\n",{mode:0o600});};
@@ -65,7 +69,7 @@ page.on("console",msg=>{if(msg.type()==="error"&&!msg.text().includes("Failed to
 const saveKey="windstars.save.2",hold=ms=>new Promise(r=>setTimeout(r,ms));
 const state=()=>page.locator("#world").evaluate(c=>{
  const d=c.dataset, ary=k=>d[k]?.split(",").map(Number)??[];
- return {exitRefused:d.m02SampleExitRefused??null,sample:JSON.parse(d.m02ReturnSample??"null"),
+ return {exitRefused:d.m02SampleExitRefused??null,sample:JSON.parse(d.m02NorthBore??d.m02ReturnSample??"null"),
   read:JSON.parse(d.m02ReturnPhysical??"null"),hit:JSON.parse(d.m02ReturnBlocker??"null"),join:JSON.parse(d.m02ReturnJoin??"null"),joins:JSON.parse(d.m02ReturnJoins??"null"),camera:JSON.parse(d.m02ReturnCamera??"null"),s:+d.m02RailS,v:+d.m02Speed,p:ary("m02Player"),cart:ary("m02Cart"),
   phase:d.m02RidePhase,board:d.m02CanBoard==="true",station:d.m02Station,ground:d.m02Feet==="true",
   collider:d.m02AvatarCollider==="true",queries:+d.m02Queries,revision:+d.m02RideRevision,
@@ -83,10 +87,10 @@ async function walk(goal,tol=.40,ms=25000){
   for(;Date.now()-start<ms;){
    q=await state();const dx=goal[0]-q.p[0],dz=goal[1]-q.p[2],g=Math.hypot(dx,dz);
    walkHistory.push([q.p,q.ground,q.collider]);
-   if(g<=tol)return q;
+   if(g<=tol&&(goal.length<3||Math.abs(goal[2]-q.p[1])<.19))return q;
    // Actual world camera yaw is zero from the normal save and is not changed
    // by riding. The existing touch stick maps screen-up to world -Z.
-   const r=g<.90?9:g<2.10?16:27, u=x+r*dx/g,v=y+r*dz/g;
+   const r=g<.90?9:g<2.10?16:27, u=x+r*dx/Math.max(.005,g),v=y+r*dz/Math.max(.005,g);
    if(!down){await event("touchStart",u,v);down=true;}else await event("touchMove",u,v);
    await hold(g<2.1?110:160);
   }
@@ -136,16 +140,64 @@ try{
    await hold(175);
  }
  const ready=await waitState(q=>q.sample&&q.phase==="walk"&&Number.isFinite(q.s),30000,"normal world boot");
- assert.equal(ready.sample.cut,!negative);assert.equal(ready.sample.triangles,negative?0:61);
+ if(inspection){
+   assert.equal(ready.sample.openings,44);assert.equal(ready.sample.links,0);assert.equal(ready.sample.publicStation,false);
+   assert.equal(ready.sample.closedNative.length,2);
+ } else {assert.equal(ready.sample.cut,!negative);assert.equal(ready.sample.triangles,negative?0:61);}
  log("ordinary-synthetic-v2-load",{q:ready,region:fixture.position.region});
  assert(Math.hypot(...ready.p.map((a,i)=>a-dock.spawn[i]))<.25,"normal save restore must land on measured approach: "+JSON.stringify(ready.p));
- if(!ready.board) await walk([dock.center[0],dock.center[2]],.45,45000);
+ if(inspection&&onlyRoad){
+   assert.equal(ready.board,false,"no public access or rail control on the original old road");
+   await walk([254.122,132.12],.24,60000);
+   await walk([256.579,132.297],.24,60000);
+   const end=await walk([260.324,132.444],.24,60000);
+   const back=await walk([dock.spawn[0],dock.spawn[2]],.31,90000);
+   assert(walkHistory.every(([p,,collider])=>collider&&p[1]>23&&Math.abs(p[2]-132.2)<1.2));
+   assert.equal(await page.evaluate(k=>localStorage.getItem(k),saveKey),JSON.stringify(fixture));
+   assert.deepEqual(report.faults,[]);
+   log("old cw-main on foot both ways above the intact tunnel roof",{actualGroundedEnd:end.ground,p:end.p,back:back.p,samples:walkHistory});
+   report.result="PASS original cw-main surface traversal retained over isolated bore";
+   report.saveIsolation="original v2 untouched";
+ } else {
+ if(inspection){
+   const descend=points.surfaceToDock.slice(1);
+   for(const [j,p] of descend.entries()){
+     const landed=await walk([p[0],p[2],p[1]],.125,22000);
+     if(j%5===0||j===descend.length-1)log("shaft real touch descent step",{j,target:p,ground:landed.ground,p:landed.p});
+   }
+ }
+ if(!ready.board) await walk([dock.center[0],dock.center[2]],.27,45000);
  await waitState(q=>q.board&&q.collider&&q.ground,30000,"ready at dry boarding pad");
  await by("board").tap();
  const seated=await waitState(q=>q.phase==="ride"&&!q.collider&&q.station===dock.id,50000,"actual cartridge rider transfer");
  log("same-native-cart-boarded",seated);
- if(!western)assert(!await by("auto").isVisible(),"closed sample must not expose auto or new route");
- if(western){
+ if(!western&&!inspection)assert(!await by("auto").isVisible(),"closed sample must not expose auto or new route");
+ if(inspection){
+   const north=await drive("forward",q=>q.blocker==="m02.sample.physical-end-buffer"&&q.v===0,"actual sealed north bulkhead",180000);
+   assert.equal(north.hit.name,"sample.physical-end-buffer");
+   await by("exit").tap();await waitState(q=>q.exitRefused==="closed"&&q.phase==="ride"&&!q.collider,16000,"north face refused alighting");
+   const south=await drive("back",q=>q.blocker==="m02.sample.physical-west-buffer"&&q.v===0,"actual entire closed bore to south bulkhead",340000);
+   assert.equal(south.hit.name,"sample.physical-west-buffer");
+   assert(north.s-south.s>15.5&&south.read.railChecks>200&&south.read.maxHeadError<.024);
+   assert.equal(south.revision,seated.revision);
+   await by("exit").tap();await waitState(q=>q.exitRefused==="closed"&&q.phase==="ride"&&!q.collider,16000,"south face refused alighting");
+   await by("auto").tap();
+   const home=await drive("forward",q=>q.station===dock.id&&q.v===0,"same native cart returned to engineering berth",310000);
+   assert(Math.abs(home.s-seated.s)<.04&&home.revision===seated.revision);
+   await by("exit").tap();
+   const off=await waitState(q=>q.phase==="walk"&&q.collider&&q.ground,50000,"native safe berth dismount");
+   assert(Math.abs(off.p[1]-dock.center[1])<.14);
+   if(process.env.WS_RETURN_SCREENSHOT==="1")try{await capture("native-inspection-berth");}catch(e){report.screenshotError=String(e);}
+   const up=points.dockToSurface.slice(1);
+   for(const [j,p] of up.entries()){
+     const landed=await walk([p[0],p[2],p[1]],.125,23000);
+     if(j%5===0||j===up.length-1)log("shaft real touch ascent step",{j,target:p,ground:landed.ground,p:landed.p});
+   }
+   const finish=await waitState(q=>q.ground&&q.collider&&q.phase==="walk"&&Math.abs(q.p[1]-dock.spawn[1])<.20,35000,"back on existing ground");
+   assert(Math.hypot(finish.p[0]-dock.spawn[0],finish.p[2]-dock.spawn[2])<.28);
+   log("original outdoor approach recaptured on foot",{off,finish});
+   report.result="PASS isolated North engineering bore from real surface via service stairs, physical stops both ways, returned on foot";
+ }else if(western){
    assert(seated.sample.joinM>(valley?21.51:6.75)&&seated.sample.joinM<(valley?21.55:6.77)&&seated.s>seated.sample.joinM);
    if(valley)assert(seated.sample.valleyJoinM>14.75&&seated.sample.valleyJoinM<14.79);
    const stopped=await drive("back",q=>q.blocker==="m02.sample.physical-west-buffer"&&q.v===0,"west-approach-real-seam-to-physical-closure",260000);
@@ -188,6 +240,7 @@ try{
    assert(Math.hypot(left.p[0]-dock.center[0],left.p[2]-dock.center[2])<.35);
    log("only-dry-dock-safe-dismount",left);
    report.result="PASS";
+ }
  }
  assert.equal(await page.evaluate(k=>localStorage.getItem(k),saveKey),JSON.stringify(fixture));
  assert.deepEqual(report.faults,[]);

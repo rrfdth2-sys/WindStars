@@ -155,7 +155,7 @@ function registerTerrainCut(patches:readonly (readonly HalfCell[])[]){
   cutMinZ=Math.min(...rows.map(r=>r[1]));cutMaxZ=Math.max(...rows.map(r=>r[1]+1));cutCells=keys;cutRows=rows;
 }
 export function mountLocalTerrainOpenings(cells:readonly HalfCell[]){
-  if(import.meta.env.VITE_WS_M02_RETURN_SAMPLE!=="1")throw Error("isolated sample required");
+  if(import.meta.env.VITE_WS_M02_RETURN_SAMPLE!=="1"&&(import.meta.env.VITE_WS_M02_NORTH_BORE!=="1"||cells.length!==44))throw Error("isolated sample required");
   registerTerrainCut([cells]);
 }
 export function mountWestChainTerrainOpenings(patches:readonly (readonly HalfCell[])[]){

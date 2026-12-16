@@ -86,6 +86,11 @@ if(!["","1"].includes(through)||through&&(layout||obstruction))throw Error("Inva
 if(!["","hillside","shore-span"].includes(layout) || !["","1"].includes(obstruction) || obstruction&&!layout)
   throw Error("Invalid M02 isolated template build selector");
 const returning=process.env.WS_M02_RETURN_SAMPLE??"";
+const northBore=process.env.WS_M02_NORTH_BORE??"";
+if(!["","1"].includes(northBore)||northBore&&(layout||through||dual||joint||returning||
+   createHash("sha256").update(readFileSync("studio/examples/m02/jade-s43-return-north-cw-main-underpass.candidate.json")).digest("hex")!=="67bce9df85788f83d8b9683dc9ccfe59c17e25ef262c529c6c387c96fcd55795"||
+   createHash("sha256").update(readFileSync("studio/examples/m02/jade-s43-return-north-cw-main-inspection.candidate.json")).digest("hex")!=="b047b513f3d077bcfe599e070b984d323dd9af43545631cd6f8f467b4e2e4fe7"))
+  throw Error("North bore requires isolated mode and exact base/inspection artifacts");
 const rawReturning=process.env.WS_M02_RETURN_RAW??"";
 const westReturning=process.env.WS_M02_RETURN_WEST??"";
 if(!["","1"].includes(westReturning)||westReturning&&(!returning||rawReturning||
@@ -127,6 +132,7 @@ export default defineConfig({
   ...main,publicDir:realpathSync(verifiedPublic),
   define:{...main.define,__WS_PRIVATE_CREEK__:"true",__WS_PRIVATE_FACADES__:"true",'import.meta.env.VITE_WS_M02_WORLD':'"1"',
     'import.meta.env.VITE_WS_M02_RETURN_SAMPLE':JSON.stringify(returning),
+    'import.meta.env.VITE_WS_M02_NORTH_BORE':JSON.stringify(northBore),
     'import.meta.env.VITE_WS_M02_RETURN_RAW':JSON.stringify(rawReturning),
     'import.meta.env.VITE_WS_M02_RETURN_WEST':JSON.stringify(westReturning),
     'import.meta.env.VITE_WS_M02_RETURN_VALLEY':JSON.stringify(valleyReturning),

@@ -62,16 +62,20 @@ export async function mountWorldRail(o:Props){
   const registry=railRegistry(await emptyRailRegions("world"));
   const idx=through?.service.index??await registry.register(spec,registry.read().fingerprint);
   const region=idx.regions.find(r=>r.id===spec.id),run=spec.runs[0],compiled=region?.runs[0];
+  const northBore=import.meta.env.VITE_WS_M02_NORTH_BORE==="1"&&spec.id==="m02.north.cw-main.underpass.sample";
   const sample=o.closedSample,lift=o.liftRide,berths=lift?.stops??through?.service.berths??spec.stops;
   if(!region||!compiled||spec.runs.length!==1||i.platforms.length<(sample?1:2)||i.platforms.length>12||
     i.platforms.length!==berths.length||new Set(i.platforms.map(p=>p.id)).size!==i.platforms.length||
-    spec.devices.length||sample&&(o.combined||lift||through||o.turnout||spec.links.length||i.platforms.length!==1||sample.track.size!==sample.expectedHeads||sample.expectedHeads<2||sample.track.size>36||sample.seams.length>2)||!i.platforms.every(p=>i.floors.get(p.id)?.size))
+    spec.devices.length||sample&&(o.combined||lift||through||o.turnout||spec.links.length||i.platforms.length!==1||sample.track.size!==sample.expectedHeads||sample.expectedHeads<2||sample.track.size>(northBore?64:36)||sample.seams.length>2)||!i.platforms.every(p=>i.floors.get(p.id)?.size))
     throw Error("M02 actual route, supported stops and matching world index required");
   const liveRegion=region;
   let platforms=[...i.platforms].sort((a,b)=>a.sM-b.sM),west=platforms[0],east=platforms.at(-1)!;
   const length=lift?.line.routes.main.lengthM??through?.service.line.routes.main.lengthM??compiled.lengthM;
   if(west.sM<railCartPreset.occupiedHalfM||(sample?.endM??east.sM)>length-railCartPreset.occupiedHalfM||
-     (sample?.endM??east.sM)-west.sM<8||platforms.some(p=>!berths.some(m=>m.id===p.id&&Math.abs(m.sM-p.sM)<=1e-7))||
+     // The closed engineering pocket needs clearance beyond the stopped
+     // vehicle, not a through passenger stop with an 8m departure.
+     (northBore?!(sample?.west?.buffer.isValid()&&sample.buffer.isValid()&&
+       sample.endM-west.sM>=2.20&&west.sM-sample.west.endM>=8):(sample?.endM??east.sM)-west.sM<8)||platforms.some(p=>!berths.some(m=>m.id===p.id&&Math.abs(m.sM-p.sM)<=1e-7))||
      through&&(through.service.order[0]?.regionId!==spec.id||!i.supports?.size||!through.service.seams.length||
        Math.abs(through.service.line.routes.main.berthM-east.sM)>1e-7))
     throw Error("M02 livery cannot safely berth at the surveyed stations");
