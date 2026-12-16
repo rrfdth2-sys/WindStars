@@ -15,6 +15,8 @@ if(!Array.isArray(values)||values.filter(d=>d.exterior).length!==1||!values.some
   throw Error("M02 requires the actual sampled Creekwind district");
 process.env.VITE_WS_M02_WORLD="1";
 const jadeReturn=process.env.WS_M02_JADE_RETURN==="1";
+const audit=process.env.WS_M02_JADE_RETURN_AUDIT==="1";
+if(audit&&!jadeReturn)throw Error("Jade audit needs isolated return candidate");
 const dual=process.env.WS_M02_DUAL==="1";
 if(dual&&process.env.WS_M02_THROUGH!=="1")throw Error("Dual candidate requires sealed through source");
 const layout=process.env.WS_M02_TEMPLATE??"", obstruction=process.env.WS_M02_TEMPLATE_OBSTRUCTION??"";
@@ -29,6 +31,7 @@ export default defineConfig({
     'import.meta.env.VITE_WS_M02_TEMPLATE':JSON.stringify(layout),'import.meta.env.VITE_WS_M02_DUAL':JSON.stringify(dual?'1':''),
     'import.meta.env.VITE_WS_M02_THROUGH':JSON.stringify(through),
     'import.meta.env.VITE_WS_M02_JADE_RETURN':JSON.stringify(jadeReturn?'1':''),
+    'import.meta.env.VITE_WS_M02_JADE_RETURN_AUDIT':JSON.stringify(audit?'1':''),
     'import.meta.env.VITE_WS_M02_TEMPLATE_OBSTRUCTION':JSON.stringify(obstruction)},
   plugins:[{
     name:"witness-pinned-m02-field",
