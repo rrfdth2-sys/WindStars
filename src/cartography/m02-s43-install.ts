@@ -72,7 +72,7 @@ export function mountS43InG(o:{world:R.World;scene:T.Scene;stock:Lane;old:Lane;o
    put({p:f.p.clone().addScaledVector(f.u,.053),q:f.q,span:.26},.09,1.7,0x745640);
  }
  const stop=railFrame(west.at(9.45));
- put({p:stop.p.clone().addScaledVector(stop.u,.51),q:stop.q,span:.14},.78,1.72,0xa96635);
+ const endBuffer=put({p:stop.p.clone().addScaledVector(stop.u,.51),q:stop.q,span:.14},.78,1.72,0xa96635).c.handle;
  const pinAt=(t:number)=>at(0,windowM-.03,.14,0).lerp(at(1,windowM-.03,.14,0),t);
  const pin=world.createRigidBody(R.RigidBodyDesc.kinematicPositionBased().setTranslation(...pinAt(0).toArray()));
  const pinMesh=put({p:pinAt(0),q:new Q(),span:.028},.044,.028,0xdc985c,pin);
@@ -118,7 +118,7 @@ export function mountS43InG(o:{world:R.World;scene:T.Scene;stock:Lane;old:Lane;o
    const read=choice.refresh();
    o.canvas.dataset.m02S43=JSON.stringify({s:q.s,v:q.v,joinM,testEndM,stage,read,armed,selector:choice.view(),steel:rows.length,closed:true});
  }
- return {cutEdge:stockEdge.id,choice,update,joinM,testEndM,
+ return {cutEdge:stockEdge.id,choice,update,joinM,testEndM,endBuffer,
    select(side:S43Side){const ok=choice.command(side);if(ok)armed=true;return ok;},
    bind(p:RailProbe){probe=p;},
    ask(a:number,b:number,k:"main"|"siding"){

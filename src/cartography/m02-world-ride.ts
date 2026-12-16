@@ -244,9 +244,9 @@ export async function mountWorldRail(o:Props){
       const hit=world.castShape(start,prev.q,to.clone().sub(start),shape,.022,1,true,
        undefined,undefined,undefined,undefined,solid);
       shapeQueries++;
-      if(hit){encounter(hit.collider);return {freeM:length*(j-1+T.MathUtils.clamp(hit.time_of_impact,0,1))/count,blockerId:"m02.visible.obstruction"};}
+      if(hit){encounter(hit.collider);return {freeM:length*(j-1+T.MathUtils.clamp(hit.time_of_impact,0,1))/count,blockerId:hit.collider.handle===turnout?.endBuffer?"s43.physical-end-buffer":"m02.visible.obstruction"};}
       const overlap=world.intersectionWithShape(to,f.q,shape,undefined,undefined,undefined,undefined,solid);
-      if(overlap){encounter(overlap);return {freeM:length*(j-1)/count,blockerId:"m02.visible.obstruction"};}
+      if(overlap){encounter(overlap);return {freeM:length*(j-1)/count,blockerId:overlap.handle===turnout?.endBuffer?"s43.physical-end-buffer":"m02.visible.obstruction"};}
       prev=f;
     }
     return {freeM:length,blockerId:null};
@@ -404,7 +404,7 @@ export async function mountWorldRail(o:Props){
   key("exit").onclick=()=>{
     if(!mounted()||!o.uiAvailable())return;
     halt(false);
-    if(turnout&&!turnout.choice.mayExit(vehicle.view().s)){note="封闭试验段 · 禁止下车";return;}
+    if(turnout&&!turnout.choice.mayExit(vehicle.view().s)){note="封闭试验段 · 禁止下车";canvas.dataset.s43ExitRefused="closed-test";return;}
     const p=stationAt();
     if(!p){note="请先在任一站台停稳再下车";stopControl.cancel();chooseOpen=false;intent.clear();driver.park();return;}
     const foot=stationFoot(p),s=seat();
@@ -578,7 +578,7 @@ export async function mountWorldRail(o:Props){
     key("auto").textContent=trip==="run"?"暂停巡航":trip==="pause"?"查看巡航":request?(request.mode==="AUTO"?"退出自动":"取消手动停靠"):
       lift?"手动停靠":platforms.length>2?"选择站点":"自动到"+(v.s>(west.sM+east.sM)/2?west.title:east.title);
     output.textContent=busy()?(phase==="ride"?Math.abs(v.v).toFixed(2)+" m/s · "+(v.blockedBy
-      ?v.blockedBy==="m02.track.unsupported-seam"?"接缝承托异常 · 已制动":"路线上有实体障碍 · 已制动"
+      ?v.blockedBy==="s43.physical-end-buffer"?"已到实体试验限位 · 禁止下车":v.blockedBy==="m02.track.unsupported-seam"?"接缝承托异常 · 已制动":"路线上有实体障碍 · 已制动"
       :request?.phase==="settle"?"正在制动 · 停稳后前往 "+request.station.title:
         (lift?.text()||note||(turnout&&turnout.choice.view().selected==="west"&&v.s>turnout.testEndM-.85?"封闭试验限位 · 禁止下车":""))||(target?(request?.mode==="MANUAL"?"手动停靠 ":"自动前往 ")+target.title:v.direction<0?"后退":"前进")):phase==="board"?"正在上车":"正在下车"):
       berth?berth.p.title+" · 矿车已停稳":"";

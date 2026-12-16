@@ -61,7 +61,7 @@ page.on("console",msg=>{if(msg.type()==="error"&&!msg.text().includes("Failed to
 const saveKey="windstars.save.2",hold=ms=>new Promise(r=>setTimeout(r,ms));
 const state=()=>page.locator("#world").evaluate(c=>{
  const d=c.dataset, ary=k=>d[k]?.split(",").map(Number)??[];
- return {switch:JSON.parse(d.m02S43??"null"),lift:JSON.parse(d.m02LiftRide??"null"),x:ary("m02Cart")[0],s:+d.m02RailS,v:+d.m02Speed,p:ary("m02Player"),cart:ary("m02Cart"),
+ return {exitRefused:d.s43ExitRefused??null,switch:JSON.parse(d.m02S43??"null"),lift:JSON.parse(d.m02LiftRide??"null"),x:ary("m02Cart")[0],s:+d.m02RailS,v:+d.m02Speed,p:ary("m02Player"),cart:ary("m02Cart"),
   sceneOwners:JSON.parse(d.m02DualTrains??"[]"),active:d.m02DualActive??null,phase:d.m02RidePhase,cruise:d.m02Cruise??null,board:d.m02CanBoard==="true",station:d.m02Station,ground:d.m02Feet==="true",
   collider:d.m02AvatarCollider==="true",target:d.m02Target??null,queries:+d.m02Queries,revision:+d.m02RideRevision,
   actualFixedMotion:ary("m02RailMotion"),seam:ary("m02SeamWitness"),blocker:d.m02Blocker??null,
@@ -106,7 +106,7 @@ const drive=async(key,pred,label,wait=480000)=>{
  try{
    const q=await waitState(q=>{
      if(obs.length%60===0)log(label+" progress",{q});
-     if(q.blocker&&q.blocker!=="s43.stop-select"&&q.blocker!=="s43.native-pin-or-support"&&q.v===0)
+     if(q.blocker&&q.blocker!=="s43.stop-select"&&q.blocker!=="s43.native-pin-or-support"&&q.blocker!=="s43.physical-end-buffer"&&q.v===0)
        throw Error("actual host obstruction "+JSON.stringify(q));
      return pred(q);
    },wait,label,obs);
@@ -133,16 +133,17 @@ try{
  const armed=await waitState(q=>q.switch?.selector.selected==="west"&&q.switch.selector.authorized,90000,"native West path and independent lock");
  assert.equal(armed.switch.read.locked,"west");assert.equal(armed.switch.read.seated,"west");
  log("measured physical turnout lock while stationary",{armed});
- const q=await drive("forward",q=>q.switch&&q.s>=q.switch.testEndM-.10&&q.v===0,"same car crossed the physical switch into closed West test pocket");
+ const q=await drive("forward",q=>q.switch&&q.blocker==="s43.physical-end-buffer"&&q.s>=q.switch.testEndM-.35&&q.s<=q.switch.testEndM&&q.v===0,"same car crossed the physical switch into closed West test pocket");
  assert(!await page.locator("#m02-rail-controls [data-s43=main]").isVisible());
  await by("exit").tap();
- const refused=await waitState(q=>q.phase==="ride"&&q.collider===false&&q.label?.includes("禁止下车"),12000,"no exit from closed non-station");
+ const refused=await waitState(q=>q.phase==="ride"&&q.collider===false&&q.exitRefused==="closed-test"&&q.label?.includes("禁止下车"),12000,"no exit from closed non-station");
  assert.equal(refused.station,"");assert.equal(refused.s,q.s);
  const saved=await page.evaluate(({saveKey,candidateSlot})=>({old:localStorage.getItem(saveKey),
    ordinary:localStorage.getItem("windstars.u01-g-copy-v2."+saveKey),copy:localStorage.getItem(candidateSlot)}),{saveKey,candidateSlot});
  assert.equal(saved.old,JSON.stringify(fixture));assert.equal(saved.ordinary,JSON.stringify({...fixture,visits:["stock-G"]}));assert(saved.copy);
  assert.deepEqual(report.faults,[]);
  log("unregistered gated destination refused alighting; old saves unaffected",{at:refused});
+ try{await capture("s43-sealed-end-native");}catch(e){report.captureHold=String(e);}
  report.result="PASS actual G production touch from real Meadow to s43 closed trial; no navigation or release";
  report.saveIsolation="PASS independent copy; original and normal G unchanged";
  flush();
