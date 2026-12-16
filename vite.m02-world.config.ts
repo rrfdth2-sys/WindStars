@@ -29,6 +29,11 @@ const labS43=process.env.WS_U01_G_S43??"";
 if(!["","1"].includes(labS43)||labS43&&(!manualGLift||
    createHash("sha256").update(readFileSync("studio/examples/m02/creekwind-return-foothill-s43.candidate.json")).digest("hex")!=="5f5974e08638741a7b9c1f745c054587e8486c4185f60a56ebbd93663ac800af"))
   throw Error("s43 lab requires the independent pinned G manual branch");
+const s43next=process.env.WS_U01_S43_NEXT??"",s43withhold=process.env.WS_U01_S43_NEXT_WITHHOLD??"";
+if(!["","1"].includes(s43next)||!["","1"].includes(s43withhold)||s43withhold&&!s43next||
+  s43next&&(!labS43||createHash("sha256").update(readFileSync("studio/examples/m02/jade-s43-return-foothill-next.candidate.json")).digest("hex")!=="f6bfd3818f3ea17cdb99d99add4af143acc83b577d5aa2bbc4c17303423c93ee"||
+    createHash("sha256").update(readFileSync("studio/examples/m02/jade-s43-return-inner-turn.candidate.json")).digest("hex")!=="a7154a9c5c9b8e0075c942a1aebbf56350ce9782d5d38b03fcf6865e3292f6af"))
+ throw Error("s43 native extension requires its original isolated pin and exact next dry formation");
 const layout=process.env.WS_M02_TEMPLATE??"", obstruction=process.env.WS_M02_TEMPLATE_OBSTRUCTION??"";
 const through=process.env.WS_M02_THROUGH??"";
 if(!["","1"].includes(through)||through&&(layout||obstruction))throw Error("Invalid M02 through preview selector");
@@ -81,6 +86,8 @@ export default defineConfig({
     'import.meta.env.VITE_WS_M02_RETURN_VALLEY':JSON.stringify(valleyReturning),
     'import.meta.env.VITE_WS_M02_RETURN_DOCK':JSON.stringify(returnDock),
     'import.meta.env.VITE_WS_U01_G_S43':JSON.stringify(labS43),
+    'import.meta.env.VITE_WS_U01_S43_NEXT':JSON.stringify(s43next),
+    'import.meta.env.VITE_WS_U01_S43_NEXT_WITHHOLD':JSON.stringify(s43withhold),
     'import.meta.env.VITE_WS_U01_G_MANUAL_LIFT':JSON.stringify(manualGLift),
     'import.meta.env.VITE_WS_U01_G':JSON.stringify(process.env.WS_U01_G??""),
     'import.meta.env.VITE_WS_M02_JADE_RETURN':JSON.stringify(process.env.WS_U01_G??""),

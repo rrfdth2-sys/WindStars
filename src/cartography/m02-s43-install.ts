@@ -7,6 +7,7 @@ import {compileFixedRailLane,type RailEdge,type RailLine} from "./rail-line";
 import {railFrame,railSteels} from "./rail-volume";
 import {height} from "../land";
 import {makeS43ScopedRoute,type S43Side,type S43Observation} from "./m02-s43-scoped-route";
+import {mountS43Next} from "./m02-s43-next";
 import type {RailProbe} from "./rail-cart";
 
 type Lane=RailLine["routes"]["main"];
@@ -14,12 +15,13 @@ const V=T.Vector3,Q=T.Quaternion,up=new V(0,1,0),down=new V(0,-1,0),windowM=5;
 type Driver={s:number;v:number;arm:string;body:R.Collider};
 export const s43Requested=import.meta.env.VITE_WS_U01_G_S43==="1";
 export function mountS43InG(o:{world:R.World;scene:T.Scene;stock:Lane;old:Lane;offsetM:number;vehicleId:string;canvas:HTMLCanvasElement}){
- const {world}=o,joinM=o.offsetM+raw.candidate.start,testEndM=joinM+8.18;
+ const {world}=o,joinM=o.offsetM+raw.candidate.start;
+ const extend=import.meta.env.VITE_WS_U01_S43_NEXT==="1",withhold=import.meta.env.VITE_WS_U01_S43_NEXT_WITHHOLD==="1";
  if(!s43Requested||raw.gaugeM!==1.06||raw.authority.authorityGrant||raw.authority.routeConnections.length)throw Error("s43 isolated geometry only");
  const stockEdge=o.old.edges.find(e=>e.id===raw.candidate.oldEdge);
  if(!stockEdge||stockEdge.s0>raw.candidate.start-1.4||stockEdge.s1<raw.candidate.start+windowM+1.4)throw Error("s43 crop not entirely inside one rail edge");
  const west=compileFixedRailLane("main",[{id:raw.stableDeviceCandidateId+".closed-test",points:raw.candidate.controls} as unknown as RailEdge],.16,6,0);
- const paths=[o.old,west],starts=[raw.candidate.start,0],fixed=new Map<number,string>();
+ const paths=[o.old,west],starts=[raw.candidate.start,0],stockHeads:R.Collider[]=[];
  const sleeve=new T.Group();o.scene.add(sleeve);sleeve.name=raw.stableDeviceCandidateId;
  const box=new T.BoxGeometry(1,1,1),mats=new Map<number,T.MeshLambertMaterial>();
  const mat=(c:number)=>{if(!mats.has(c))mats.set(c,new T.MeshLambertMaterial({color:c}));return mats.get(c)!;};
@@ -43,7 +45,8 @@ export function mountS43InG(o:{world:R.World;scene:T.Scene;stock:Lane;old:Lane;o
    const n=Math.ceil((b-a)/.10);
    for(const side of [-1,1])for(const p of railSteels)for(let j=0;j<n;j++){
      const q=beam(at(r,a+(b-a)*j/n,p.y,side),at(r,a+(b-a)*(j+1)/n,p.y,side));
-     fixed.set(put(q,p.height,p.width,p.color).c.handle,name);
+     const own=put(q,p.height,p.width,p.color).c;
+     if(name==="west"&&p.y>.16&&a+(b-a)*(j+1)/n>=8.5)stockHeads.push(own);
    }
  }
  const rows:{body:R.RigidBody;active:(t:number)=>Steel;mesh:T.Mesh;c:R.Collider}[]=[];
@@ -72,7 +75,23 @@ export function mountS43InG(o:{world:R.World;scene:T.Scene;stock:Lane;old:Lane;o
    put({p:f.p.clone().addScaledVector(f.u,.053),q:f.q,span:.26},.09,1.7,0x745640);
  }
  const stop=railFrame(west.at(9.45));
- const endBuffer=put({p:stop.p.clone().addScaledVector(stop.u,.51),q:stop.q,span:.14},.78,1.72,0xa96635).c.handle;
+ const oldStop=put({p:stop.p.clone().addScaledVector(stop.u,.51),q:stop.q,span:.14},.78,1.72,0xa96635);
+ const receiver=extend?mountS43Next(world,o.scene,west,stockHeads):null;
+ const initial=receiver?.seams.map((_,i)=>receiver.proof(i));
+ const admitted=!!(receiver&&initial?.every(p=>p.proved)&&!withhold);
+ if(receiver&&!initial?.every(p=>p.proved)&&!withhold){
+  o.canvas.dataset.m02S43NextHold=JSON.stringify(initial);
+ }
+ const route=admitted?receiver!.combined:west,testEndM=joinM+(admitted?route.lengthM-1.12:8.18);
+ let endBuffer=oldStop.c.handle,proofWindows=[{forward:0,reverse:0},{forward:0,reverse:0}],lastProof=initial;
+ if(admitted){
+   const dst=railFrame(route.at(route.lengthM-.17));
+   endBuffer=put({p:dst.p.clone().addScaledVector(dst.u,.51),q:dst.q,span:.14},.78,1.72,0xa96635).c.handle;
+   // Lift precisely the old removable construction stop only after new
+   // native receiver and outer buffer both exist. A withheld/malformed
+   // receiver leaves the original solid piece exactly where it was.
+   world.removeCollider(oldStop.c,false);oldStop.mesh.removeFromParent();world.updateSceneQueries();
+ }
  const pinAt=(t:number)=>at(0,windowM-.03,.14,0).lerp(at(1,windowM-.03,.14,0),t);
  const pin=world.createRigidBody(R.RigidBodyDesc.kinematicPositionBased().setTranslation(...pinAt(0).toArray()));
  const pinMesh=put({p:pinAt(0),q:new Q(),span:.028},.044,.028,0xdc985c,pin);
@@ -98,9 +117,20 @@ export function mountS43InG(o:{world:R.World;scene:T.Scene;stock:Lane;old:Lane;o
      occupied:!!q&&occup(q.body),seated:settled?target:null,locked:locked?target:null,moving:stage!=="dock",railProved};
  }
  let probe:RailProbe=()=>({freeM:0,blockerId:"s43.unbound"});
- const choice=makeS43ScopedRoute({vehicleId:o.vehicleId,stock:o.stock,west,joinM,testEndM,carrierEndM:windowM,observer:observe,
+ const choice=makeS43ScopedRoute({vehicleId:o.vehicleId,stock:o.stock,west:route,joinM,testEndM,carrierEndM:windowM,observer:observe,reseatReverse:admitted,
    nativeThrow:side=>{if(stage!=="dock"||!q||occup(q.body))return false;goal=side==="west"?1:0;stage="unlock";return true;},
-   stockProbe:(a,b,k)=>probe(a,b,k),westProbe:(a,b,k)=>probe(a,b,k)});
+   stockProbe:(a,b,k)=>probe(a,b,k),westProbe:(a,b,k)=>{
+     const sign=b>=a?1:-1;
+     if(admitted)for(const [i,local] of receiver!.seams.entries()){
+       const seam=joinM+local;
+       if(Math.max(a,b)<seam-1.7||Math.min(a,b)>seam+1.7)continue;
+       const observed=receiver!.proof(i);
+       lastProof![i]=observed;
+       if(sign===1)proofWindows[i].forward++;else proofWindows[i].reverse++;
+       if(!observed.proved)return {freeM:Math.max(0,Math.min(Math.abs(b-a),(seam-sign*1.7-a)*sign)),blockerId:"s43.new-seam-unsafe"};
+     }
+     return probe(a,b,k);
+   }});
  function update(dt:number,next:Driver){
    q=next;tick++;
    if(stage==="unlock"&&new V().copy(pinMesh.c.translation()).distanceTo(pinAt(t).addScaledVector(up,.09))<.002)stage="move";
@@ -116,9 +146,14 @@ export function mountS43InG(o:{world:R.World;scene:T.Scene;stock:Lane;old:Lane;o
    pinMesh.mesh.position.copy(pinMesh.c.translation());
    if(stage==="lock"&&new V().copy(pinMesh.c.translation()).distanceTo(pinAt(t))<.002)stage="dock";
    const read=choice.refresh();
+   if(extend)o.canvas.dataset.m02S43Next=JSON.stringify({admitted,withhold,proof:lastProof,windows:proofWindows,
+     lengthM:receiver?.combined.lengthM,constructionEndM:testEndM,joinsLocalM:receiver?.seams,fit:receiver?.fit,steel:receiver?.steel,
+     cuts:receiver?.cuts,trimRatio:receiver?.maxTrimRatio,oldStopRetained:!admitted,externalPort:"CLOSED"});
    o.canvas.dataset.m02S43=JSON.stringify({s:q.s,v:q.v,joinM,testEndM,stage,read,armed,selector:choice.view(),steel:rows.length,closed:true});
  }
- return {cutEdge:stockEdge.id,choice,update,joinM,testEndM,endBuffer,
+ return {cutEdge:stockEdge.id,choice,update,joinM,testEndM,endBuffer,extended:admitted,
+   canRetreat:(atM:number)=>admitted&&atM>=testEndM-.90&&atM<=testEndM&&choice.view().selected==="west"&&
+     choice.view().authorized&&probe(atM,atM-.40,"main").blockerId===null,
    select(side:S43Side){const ok=choice.command(side);if(ok)armed=true;return ok;},
    bind(p:RailProbe){probe=p;},
    ask(a:number,b:number,k:"main"|"siding"){

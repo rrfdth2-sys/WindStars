@@ -317,7 +317,7 @@ export async function mountWorldRail(o:Props){
       sign===1&&v.direction===-1&&v.blockedBy==="m02.sample.physical-west-buffer"&&lower!==undefined&&
         v.s>=lower&&v.s<=lower+.85;
     return armed&&query(v.s,v.s+sign*.40).blockerId===null;
-  }:undefined),intent=holdIntent();
+  }:turnout?.extended?(v,sign)=>sign===-1&&v.blockedBy==="s43.physical-end-buffer"&&turnout.canRetreat(v.s):undefined),intent=holdIntent();
   let phase:Phase="walk",note="",elapsed=0,serial=0,mode:StopMode=lift?"MANUAL":"AUTO",chooseOpen=false;
   let from=new V(),to=new V(),anchor:WorldRailPlatform|null=null,renderWeight=0;
   let maxObservedStepM=0,motionSteps=0;

@@ -23,7 +23,7 @@ type Scope={
   vehicleId:string;stock:Lane;west:Lane;joinM:number;testEndM:number;
   /** Last carrier steel in local metres, not the open-world end. */
   carrierEndM:number;observer:()=>S43Observation;nativeThrow:(side:S43Side)=>boolean;
-  stockProbe:RailProbe;westProbe:RailProbe;
+  stockProbe:RailProbe;westProbe:RailProbe;reseatReverse?:boolean;
 };
 const finite=(n:number)=>typeof n==="number"&&Number.isFinite(n);
 const sides=["main","west"] as const;
@@ -35,7 +35,7 @@ export function makeS43ScopedRoute(s:Scope){
   const base=s.stock.at(s.joinM),branch=s.west.at(0),dx=Math.hypot(...base.position.map((x,i)=>x-branch.position[i]));
   if(!(dx<=.001&&base.tangent.reduce((a,v,i)=>a+v*branch.tangent[i],0)>=.99985))
     throw Error("S43 cannot arm on mismatched rail endpoints");
-  let selected:S43Side="main",pending:S43Side|null=null,owned=false,lastTick=-1,poisonedTick=-1,view:S43Observation|null=null;
+  let selected:S43Side="main",pending:S43Side|null=null,owned=false,reverseApproach=false,lastTick=-1,poisonedTick=-1,view:S43Observation|null=null;
   function refresh(){
     let q:S43Observation|null=null;
     try{q=s.observer();}catch{}
@@ -53,6 +53,11 @@ export function makeS43ScopedRoute(s:Scope){
     if(pending&&q.seated===pending&&q.locked===pending&&!q.moving&&q.railProved&&!q.occupied&&
        q.speedMps===0&&q.brakeHeld&&q.cartM<=lead){selected=pending;pending=null;}
     if(owned&&!q.occupied&&(q.cartM<lead||q.cartM>far))owned=false;
+    if(!s.reseatReverse||selected!=="west"||q.occupied||q.moving||q.locked!=="west"||!q.railProved||q.speedMps>0||q.cartM<=far)
+      reverseApproach=false;
+    if(s.reseatReverse&&selected==="west"&&q.cartM>far&&q.speedMps===0&&q.brakeHeld&&!q.occupied&&
+       q.seated==="west"&&q.locked==="west"&&q.railProved&&!q.moving)
+      reverseApproach=true;
     return view;
   }
   function command(side:S43Side){
@@ -77,7 +82,7 @@ export function makeS43ScopedRoute(s:Scope){
     const touches=Math.max(a,b)>=lead&&Math.min(a,b)<=far;
     if(touches){
       if(!proven(q))return deny(a,b,b>=a?lead:far,"s43.native-pin-or-support");
-      if(b<a&&selected==="west"&&!owned&&q.cartM>far&&!q.brakeHeld)
+      if(b<a&&selected==="west"&&!owned&&q.cartM>far&&!q.brakeHeld&&!reverseApproach)
         return {freeM:0,blockerId:"s43.test-reverse-needs-brake"};
       if(q.occupied&&!owned)return {freeM:0,blockerId:"s43.unowned-occupancy"};
       // Retain the path while occupied. Merely asking for a stopping probe

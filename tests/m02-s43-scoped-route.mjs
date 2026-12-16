@@ -56,6 +56,19 @@ try {
  const second=makeS43ScopedRoute(props);
  tick({cartM:10,occupied:true});assert.equal(second.safeProbe(10,11,"main").blockerId,"s43.unowned-occupancy");
  assert.equal(second.view().selected,"main","fresh candidate never restores a previous rail selector");
+ const extended=makeS43ScopedRoute({...props,reseatReverse:true});
+ tick({cartM:8.2,occupied:false,brakeHeld:true,speedMps:0,locked:"main",seated:"main"});
+ assert.equal(extended.command("west"),true);
+ tick({locked:"west",seated:"west"});extended.refresh();
+ tick({cartM:16.9,brakeHeld:false,speedMps:-.1});
+ assert.equal(extended.safeProbe(16.9,16.4,"main").blockerId,"s43.test-reverse-needs-brake");
+ tick({brakeHeld:true,speedMps:0});extended.refresh();
+ tick({brakeHeld:false,speedMps:-.1});
+ assert.equal(extended.safeProbe(16.9,16.4,"main").blockerId,null);
+ tick({locked:null});
+ assert.equal(extended.safeProbe(16.9,16.4,"main").blockerId,"s43.native-pin-or-support");
+ tick({locked:"west"});
+ assert.equal(extended.safeProbe(16.9,16.4,"main").blockerId,"s43.test-reverse-needs-brake","loss/reacquisition must not reuse the old approach lease");
  console.log(JSON.stringify({status:"PASS bounded route contract",nativeThrows,mainCalls,westCalls,
   fixtureOnly:"mocks for observer authority; native physical evidence is a separate prior receipt",
   runtimeImport:false,productionWeb:"NOT RUN",registeredEdges:[],signing:"NOT RUN"}));
