@@ -20,7 +20,7 @@ export type S43Observation=Readonly<{
   railProved:boolean;
 }>;
 type Scope={
-  vehicleId:string;stock:Lane;west:Lane;joinM:number;testEndM:number;
+  vehicleId:string;stock:Lane;west:Lane;joinM:number;testEndM:number;nativeReceiverOnly?:boolean;
   /** Last carrier steel in local metres, not the open-world end. */
   carrierEndM:number;observer:()=>S43Observation;nativeThrow:(side:S43Side)=>boolean;
   stockProbe:RailProbe;westProbe:RailProbe;reseatReverse?:boolean;
@@ -30,7 +30,7 @@ const sides=["main","west"] as const;
 export function makeS43ScopedRoute(s:Scope){
   if(!s.vehicleId||![s.joinM,s.testEndM,s.carrierEndM].every(finite)||s.joinM<2*s43GuardM||
     s.carrierEndM<=0||s.west.lengthM<s.testEndM-s.joinM||s.testEndM<=s.joinM+s.carrierEndM+s43GuardM||
-    s.testEndM>s.stock.lengthM)throw Error("S43 requires a commissioned approach and a separate closed test limit");
+    s.testEndM>s.stock.lengthM&&!s.nativeReceiverOnly)throw Error("S43 requires a commissioned approach and a separate closed test limit");
   const lead=s.joinM-s43GuardM,far=s.joinM+s.carrierEndM+s43GuardM;
   const base=s.stock.at(s.joinM),branch=s.west.at(0),dx=Math.hypot(...base.position.map((x,i)=>x-branch.position[i]));
   if(!(dx<=.001&&base.tangent.reduce((a,v,i)=>a+v*branch.tangent[i],0)>=.99985))
@@ -91,9 +91,10 @@ export function makeS43ScopedRoute(s:Scope){
     }
     return (selected==="west"&&Math.max(a,b)>s.joinM?s.westProbe:s.stockProbe)(a,b,key);
   };
+  const branchOwns=(m:number)=>selected==="west"&&m>s.joinM;
   return {
-    command,routeAt,safeProbe,refresh,
-    mayExit:(m:number)=>selected==="main"||m<=s.joinM,
+    command,routeAt,safeProbe,refresh,branchOwns,
+    mayExit:(m:number)=>!branchOwns(m),
     limitFor:(m:number,ordinary:number)=>selected==="west"?Math.min(ordinary,s.testEndM):ordinary,
     speedCapFor:(ordinary:number)=>selected==="west"?Math.min(ordinary,s43ClosedTestCapMps):ordinary,
     view:()=>({selected,pending,owned,authorized:proven(view),closedTestOnly:true,

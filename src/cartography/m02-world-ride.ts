@@ -97,7 +97,11 @@ export async function mountWorldRail(o:Props){
   }
   const original=bank?{...physical,homeM:west.sM,switchM:physical.switchM+bankShift,routes:{main:bank.lane,siding:bank.lane}}:lift?.line??physical;
   const turnout=o.turnout;
-  const routeLane=turnout?{...original.routes.main,at:turnout.choice.routeAt}:original.routes.main;
+  const routeLane=turnout?{...original.routes.main,
+    // The selected test pocket has its own physical end. Its numerical
+    // coordinate can exceed the old main terminal without expanding it.
+    berthM:turnout.front?Math.max(original.routes.main.berthM,turnout.testEndM):original.routes.main.berthM,
+    at:turnout.choice.routeAt}:original.routes.main;
   const line=turnout?{...original,routes:{main:routeLane,siding:routeLane}}:original,lane=line.routes.main;
   for(let s=0;s<=lane.lengthM;s+=.25){
     const a=lane.at(s);if(!withinWorld(a.position[0],a.position[2]))throw Error("M02 rail leaves the registered world");
@@ -263,7 +267,7 @@ export async function mountWorldRail(o:Props){
       // The extension samples use their own real, independently queried
       // seam IDs. A stock seam with the same accumulated s is not on this
       // selected geometry. Stock seams prior to the switch still apply.
-      if(turnout?.extended&&s.railM>turnout.joinM&&turnout.choice.view().selected==="west")continue;
+      if(turnout?.extended&&turnout.choice.branchOwns(s.railM))continue;
       const margin=railCartPreset.occupiedHalfM+.12;
       if(s.railM>=Math.min(a,b)-margin&&s.railM<=Math.max(a,b)+margin){
         const signed:1|-1=b>=a?1:-1;
@@ -352,6 +356,8 @@ export async function mountWorldRail(o:Props){
   let railS=bankTrial?west.sM:lift?.line.homeM??(o.vehicleId?line.homeM:west.sM);
   const limit=()=>{const b=stopControl.bounds(),lo=b.lower??sample?.west?.endM??bank?.cap??west.sM,hi=b.upper??sample?.endM??east.sM;
     const b0=lift?lift.limits(lo,hi,railS):[lo,hi];
+    if(turnout?.front&&turnout.choice.view().selected==="west"&&railS>=turnout.joinM-2.7)
+      return [b0[0],turnout.testEndM];
     return turnout?[b0[0],turnout.choice.limitFor(railS,b0[1])]:b0;};
   const vehicle=createRailCart(line,turnout?turnout.ask:query,{fixedLane:"main",startM:railS,speedLimitMps:turnout||sample||bank?1.15:undefined,
     scopedStop:()=>lift||sample?limit()[1]:stopControl.bounds().upper,
@@ -388,7 +394,7 @@ export async function mountWorldRail(o:Props){
   const autoMode=button("自动驾驶",()=>mode="AUTO"),manualMode=button("手动停靠",()=>mode="MANUAL");
   const destinations=platforms.map(p=>{
     const b=button(p.title,()=>{
-      if(!mounted()||!o.uiAvailable()||lift&&!lift.canStop(vehicle.view().s,p.sM))return;
+      if(!mounted()||!o.uiAvailable()||turnout?.choice.branchOwns(vehicle.view().s)||lift&&!lift.canStop(vehicle.view().s,p.sM))return;
       const result=stopControl.choose(p.id,lift||bank&&vehicle.view().s<bankShift?"MANUAL":mode,vehicle.view());
       if(result==="REJECTED")return;
       note=result==="HERE"?"已在"+p.title:mode==="MANUAL"?"手动停靠已设定 · "+p.title:"";
@@ -436,7 +442,7 @@ export async function mountWorldRail(o:Props){
   const floorHandles=new Map([...i.floors].map(([id,s])=>[id,new Set([...s].map(c=>c.handle))]));
   function stationAt(){
     const v=vehicle.view();
-    return v.v===0?platforms.find(p=>Math.abs(v.s-p.sM)<=stationToleranceM)??null:null;
+    return v.v===0&&(!turnout||turnout.choice.mayExit(v.s))?platforms.find(p=>Math.abs(v.s-p.sM)<=stationToleranceM)??null:null;
   }
   function stationFoot(p:WorldRailPlatform){
     const point=new V(...p.center),start=point.clone().addScaledVector(up,.35),owned=floorHandles.get(p.id);

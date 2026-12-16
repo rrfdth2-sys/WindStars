@@ -1,0 +1,233 @@
+{
+  "result": "HOLD original main-line station numerically clamps the isolated branch",
+  "sourceCommit": "01726d33ae0321000ded86ed4f3f413be0f6b37a",
+  "builder": {
+    "files": 84,
+    "bytes": 21404835,
+    "sha256": "3ce1876e964d81a23bb9f9d6a5b3e953253a01cf2cfeb867af16b4203096c74a"
+  },
+  "physicalStopReached": false,
+  "observed": {
+    "exitRefused": null,
+    "next": {
+      "admitted": true,
+      "withhold": false,
+      "proof": [
+        {
+          "proved": true,
+          "checks": 16,
+          "missing": 0,
+          "errorM": 0.0014500370025634646,
+          "filledFlange": 0,
+          "reason": "OK"
+        },
+        {
+          "proved": true,
+          "checks": 16,
+          "missing": 0,
+          "errorM": 0.0020445486307144045,
+          "filledFlange": 0,
+          "reason": "OK"
+        },
+        {
+          "proved": true,
+          "checks": 16,
+          "missing": 0,
+          "errorM": 0.0004764149188995481,
+          "filledFlange": 0,
+          "reason": "OK"
+        },
+        {
+          "proved": true,
+          "checks": 16,
+          "missing": 0,
+          "errorM": 0.000140478253364551,
+          "filledFlange": 0,
+          "reason": "OK"
+        }
+      ],
+      "windows": [
+        {
+          "forward": 459,
+          "reverse": 0
+        },
+        {
+          "forward": 460,
+          "reverse": 0
+        },
+        {
+          "forward": 460,
+          "reverse": 0
+        },
+        {
+          "forward": 459,
+          "reverse": 0
+        }
+      ],
+      "lengthM": 48.99131142018804,
+      "constructionEndM": 251.37901310653396,
+      "joinsLocalM": [
+        9,
+        19.70001082070317,
+        33.48735461750098,
+        39.487355046662515
+      ],
+      "fit": [
+        {
+          "gapM": 0,
+          "dot": 1
+        },
+        {
+          "gapM": 0,
+          "dot": 0.9999996599673585
+        },
+        {
+          "gapM": 0,
+          "dot": 1
+        },
+        {
+          "gapM": 0,
+          "dot": 1
+        }
+      ],
+      "steel": 162,
+      "cuts": 6,
+      "trimRatio": 0.3403216932478751,
+      "oldStopRetained": false,
+      "externalPort": "CLOSED"
+    },
+    "switch": {
+      "s": 248.2886360658474,
+      "v": 0,
+      "joinM": 203.5077016863459,
+      "testEndM": 251.37901310653396,
+      "stage": "dock",
+      "read": {
+        "tick": 6177,
+        "vehicleId": "m02.meadow-jade.loaded.cart",
+        "cartM": 248.2886360658474,
+        "speedMps": 0,
+        "brakeHeld": false,
+        "occupied": false,
+        "seated": "west",
+        "locked": "west",
+        "moving": false,
+        "railProved": true
+      },
+      "armed": true,
+      "selector": {
+        "selected": "west",
+        "pending": null,
+        "owned": false,
+        "authorized": true,
+        "closedTestOnly": true,
+        "canPublishNavigation": false,
+        "canPersist": false
+      },
+      "steel": 192,
+      "closed": true
+    },
+    "lift": {
+      "id": "m02.meadow-jade.loaded.cart",
+      "phase": "dock",
+      "side": "low",
+      "owner": null,
+      "y": 0,
+      "v": 0,
+      "dy": 0,
+      "brake": "power",
+      "custody": "rail",
+      "ready": false,
+      "permit": true,
+      "align": [
+        true,
+        false
+      ],
+      "gate": [
+        true,
+        false
+      ],
+      "pins": [
+        true,
+        false
+      ],
+      "movingSteps": 0,
+      "movingWithPin": 0,
+      "seam": 79.41288552822172,
+      "ports": [
+        true,
+        true
+      ],
+      "joint": [
+        76.63788552822172,
+        82.18788552822173
+      ],
+      "deckFit": false,
+      "rider": true,
+      "station": 248.2886360658474,
+      "delta": -12.665190220041815
+    },
+    "x": 316.02461,
+    "s": 248.28864,
+    "v": 0,
+    "p": [
+      315.94508,
+      22.08884,
+      118.34126
+    ],
+    "cart": [
+      316.02461,
+      21.08519,
+      118.21176
+    ],
+    "sceneOwners": [
+      [
+        "m02.jade-west-return",
+        248.2886360658474,
+        0,
+        0
+      ],
+      [
+        "m02.silver-ridge",
+        3.6,
+        0,
+        0
+      ],
+      [
+        "m02.tide-ledge",
+        1.8,
+        0,
+        0
+      ],
+      [
+        "m02.silver-foothills",
+        3.6,
+        0,
+        0
+      ]
+    ],
+    "active": "m02.jade-west-return",
+    "phase": "ride",
+    "cruise": null,
+    "board": false,
+    "station": "m02.village-south",
+    "ground": true,
+    "collider": false,
+    "target": null,
+    "queries": 39158,
+    "revision": 1,
+    "actualFixedMotion": [
+      4603,
+      0.01916667
+    ],
+    "seam": [
+      12,
+      0.0001097
+    ],
+    "blocker": null,
+    "protectedWater": "86fd3ed444e27c5d9d36268a3f5f31801be7600c9569ed321f056aeb6d4a1e6f",
+    "buildWaterBridge": null,
+    "label": "0.00 m/s · 前进"
+  },
+  "note": "Same actual cart reached both new seams and positive native west lock. It stopped at main-line village-south s248.288636 on different physical geometry and never touched isolated physical stop s251.3790. No modeled obstacle was returned. Browser stopped deliberately with exact evidence before rerun. This shall not be counted as fully accepted."
+}

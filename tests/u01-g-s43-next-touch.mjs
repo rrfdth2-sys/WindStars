@@ -13,7 +13,7 @@ const web=resolve(paths),out=resolve(reportPath),geo=resolve(districtFile),origi
 const hash=b=>createHash("sha256").update(b).digest("hex");
 const candidateSlot="windstars.u01-g-s43-next-copy-v2.windstars.save.2",withheld=process.env.WS_S43_EXPECT_WITHHELD==="1";
 const snapshot=JSON.parse(read(geo)),liftRide=true;
-const front=process.env.WS_S43_FRONT_CHECK??"",footpath=process.env.WS_S43_FOOTPATH==="1";
+const front=process.env.WS_S43_FRONT_CHECK??"",footpath=process.env.WS_S43_FOOTPATH==="1",stockMain=process.env.WS_S43_MAIN_PROOF==="1";
 assert(!footpath||front==="bridge","old footpath witness requires exact bridge payload");
 const pathStart=[322.8,111.4857142857],pathEnd=[319.2,107.3714285714];
 mkdirSync(out,{recursive:true,mode:0o700});
@@ -141,6 +141,19 @@ try{
  const stopped=await drive("forward",q=>q.switch&&q.blocker==="s43.stop-select"&&q.v===0,"real cart stopped before positive lock");
  assert(stopped.s<stopped.switch.joinM-1.7);
  assert.equal(stopped.switch.steel,192);
+ if(stockMain){
+   await page.locator("#m02-rail-controls [data-s43=main]").tap();
+   const real=await drive("forward",q=>q.v===0&&q.station==="m02.village-south",
+     "positive original South Field main-line station reached with extension installed");
+   assert.equal(real.switch.read.locked,"main");
+   assert(Math.hypot(real.cart[0]-318.82453,real.cart[2]-125.09327)<.08);
+   assert(real.next.windows.every(w=>w.forward===0&&w.reverse===0));
+   await by("exit").tap();
+   const off=await waitState(q=>q.phase==="walk"&&q.ground&&q.collider,20000,"original station actual exit");
+   assert(Math.hypot(off.p[0]-319.86309,off.p[2]-123.36070)<.85);
+   assert.deepEqual(report.faults,[]);log("original main physical station and old foot anchor retained",{real,off});
+   report.result="PASS main line same old station still caps and supports ordinary alighting";flush();
+ }else{
  const select=page.locator("#m02-rail-controls [data-s43=west]");
  await select.tap();
  const armed=await waitState(q=>q.switch?.selector.selected==="west"&&q.switch.selector.authorized,90000,"native West path and independent lock");
@@ -178,6 +191,7 @@ try{
  report.result=withheld?"EXPECTED OLD PHYSICAL STOP WITH ADMISSION WITHHELD":"PASS same Meadow cart on guarded S43 plus both real receiver batches; external port CLOSED";
  report.saveIsolation="PASS independent copy; original and normal G unchanged";
  flush();
+ }
  }
 }catch(e){report.error=String(e.stack??e);flush();throw e;}
 finally{await browser.close();}

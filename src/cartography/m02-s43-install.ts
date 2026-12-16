@@ -82,6 +82,7 @@ export function mountS43InG(o:{world:R.World;scene:T.Scene;stock:Lane;old:Lane;o
  if(receiver&&!initial?.every(p=>p.proved)&&!withhold){
   o.canvas.dataset.m02S43NextHold=JSON.stringify(initial);
  }
+ const front=admitted&&!!import.meta.env.VITE_WS_U01_S43_FRONT;
  const route=admitted?receiver!.combined:west,testEndM=joinM+(admitted?route.lengthM-1.12:8.18);
  let endBuffer=oldStop.c.handle,proofWindows=(receiver?.seams??[]).map(()=>({forward:0,reverse:0})),lastProof=initial;
  if(admitted){
@@ -117,7 +118,7 @@ export function mountS43InG(o:{world:R.World;scene:T.Scene;stock:Lane;old:Lane;o
      occupied:!!q&&occup(q.body),seated:settled?target:null,locked:locked?target:null,moving:stage!=="dock",railProved};
  }
  let probe:RailProbe=()=>({freeM:0,blockerId:"s43.unbound"});
- const choice=makeS43ScopedRoute({vehicleId:o.vehicleId,stock:o.stock,west:route,joinM,testEndM,carrierEndM:windowM,observer:observe,reseatReverse:admitted,
+ const choice=makeS43ScopedRoute({vehicleId:o.vehicleId,stock:o.stock,west:route,joinM,testEndM,carrierEndM:windowM,observer:observe,reseatReverse:admitted,nativeReceiverOnly:front,
    nativeThrow:side=>{if(stage!=="dock"||!q||occup(q.body))return false;goal=side==="west"?1:0;stage="unlock";return true;},
    stockProbe:(a,b,k)=>probe(a,b,k),westProbe:(a,b,k)=>{
      const sign=b>=a?1:-1;
@@ -151,7 +152,7 @@ export function mountS43InG(o:{world:R.World;scene:T.Scene;stock:Lane;old:Lane;o
      cuts:receiver?.cuts,trimRatio:receiver?.maxTrimRatio,oldStopRetained:!admitted,externalPort:"CLOSED"});
    o.canvas.dataset.m02S43=JSON.stringify({s:q.s,v:q.v,joinM,testEndM,stage,read,armed,selector:choice.view(),steel:rows.length,closed:true});
  }
- return {cutEdge:stockEdge.id,choice,update,joinM,testEndM,endBuffer,extended:admitted,
+ return {cutEdge:stockEdge.id,choice,update,joinM,testEndM,endBuffer,extended:admitted,front,
    canRetreat:(atM:number)=>admitted&&atM>=testEndM-.90&&atM<=testEndM&&choice.view().selected==="west"&&
      choice.view().authorized&&probe(atM,atM-.40,"main").blockerId===null,
    select(side:S43Side){const ok=choice.command(side);if(ok)armed=true;return ok;},
