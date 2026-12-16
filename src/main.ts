@@ -1137,7 +1137,7 @@ async function boot() {
     sky.setImmersion(optics.stats.submerged);
     school.draw(camera.position,quality);
     eco(camera.position.x, camera.position.z, quality);
-    grass(camera.position.x, camera.position.z, quality);
+    grass(camera.position.x, camera.position.z, quality, camera.position.y, camera.zoom);
     stars.forEach((m, i) => {
       m.rotation.y = t + i;
       m.visible =

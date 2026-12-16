@@ -2,7 +2,8 @@ import {trialScatter} from "./scatter-trial";
 export {reserveMeadow,type MeadowMask} from "./scatter-trial";
 import { reserved, riverPass } from "./land";
 import * as T from "three";
-import { height, path, cos, sin, hypot, clamp, PI } from "./land";
+import { height, path, cos, sin, hypot, clamp, PI, river } from "./land";
+import { wallGrass } from "./world/cliff-tufts";
 import { time, day } from "./sky";
 export const blockers: number[][] = [];
 export const gust = { value: new T.Vector4(0, 0, 0, 0) },
@@ -117,7 +118,11 @@ varying vec3 v;uniform float day;void main(){gl_FragColor=vec4(v*mix(vec3(.21,.2
     scene.add(mesh);
     return mesh;
   }
-  return (x: number, z: number, q: number) => {
+  const crag = riverPass && wallGrass(scene, material, {
+    high:riverPass.habitatGround,river,dry:riverPass.dry,reserved,
+  });
+  return (x: number, z: number, q: number, y=0, zoom=1) => {
+    crag?.(x,z,q,y,zoom);
     let radius = Math.min(4, q + 1),
       keys = new Set<string>();
     for (let i = -radius; i <= radius; i++)
