@@ -25,7 +25,9 @@ assert.equal(sha(read(socket)),expectedField,"wrong sampled terrain");
 assert.equal(m.frontFiles,3,"wrong preflight facade context");
 assert.equal(m.web.sha256,expectedWeb,"wrong verified field build");
 const regional=railRecipe(expectedField);
-const g=process.env.WS_U01_G==="1";
+const g=process.env.WS_U01_G==="1",pixels=process.env.WS_U01_DWELLING_PIXELS??"";
+assert(["","1"].includes(pixels)&&(!pixels||g&&append&&prior),
+  "Dwelling pixels require private G and its exact field batch");
 if(append){
   assert(g&&regional?.length===6,"field margin is scoped to the complete G host");
   assert.equal(sha(read(flora)),"5b97916c85ab9252322494d1a7e5da17661bc00ef90ec2333dd8826f6fb6e843","changed original east recipe");
@@ -85,6 +87,7 @@ try{
  }
  const receipt={scope:"ISOLATED WEB ONLY",source:{world:expectedField,earlierWeb:expectedWeb,
    ...(variant?{surfaceFlora:variant.fingerprint}:{}),
+   ...(pixels?{dwellingPixels:"F08-shared-dwelling-PNG-v1"}:{}),
    ...(append?{fieldMargin:{recipe:sha(read(append)),prior:sha(read(prior)),additional:18}}:{}),
    ...(regional?{regional}:{}),
    ...(g?{saveScope:"read-only-v2-to-u01-g-v1",sceneryDerivative:cleanSeal}:process.env.WS_U01_V2_COPY==="1"?{saveScope:"read-only-v2-to-sandbox-v1"}:{}),

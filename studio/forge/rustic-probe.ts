@@ -73,6 +73,8 @@ export async function mountDwelling(
   check(row && !row.approved && await hash(lod)===row.lod0Sha && await hash(col)===row.colSha,
     "unreviewed V01-B asset");
   const resources=new Resources();
+  const pixels=__WS_U01_DWELLING_PIXELS__
+    ? (await import("./rustic-pixels")).leaseRusticPixels(scene,resources.gltf) : undefined;
   // Private inline PNGs and fresh GLTF parses only (see provenance.json).
   // Capture only our own parts, not whatever a caller parents to the house later.
   const owned=new Set<T.BufferGeometry|T.Material|T.Texture>();
@@ -103,7 +105,8 @@ export async function mountDwelling(
     }
     if(colliders.length)phys.world.updateSceneQueries();
     for(const item of owned)item.dispose();
-    for(const image of images)image.close();
+    for(const image of images)if(!__WS_U01_DWELLING_PIXELS__ || !pixels!.owns(image))image.close();
+    if(__WS_U01_DWELLING_PIXELS__)pixels!.release();
     owned.clear();images.clear();
   }
   try {
