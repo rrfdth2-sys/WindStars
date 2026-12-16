@@ -86,6 +86,7 @@ export function mountM02LoadedLiftMechanics(scene: T.Group, world: R.World, spec
       gateClosed:pair(i=>allBars(i,false)),
       gateOpen:pair(i=>allBars(i,true)),
       berthLock:pair(i=>aligned[i]&&Math.abs(bolts[i].actualAt().z-engaged)<eps),
+      boltExtensionM:bolts.map(f=>Math.max(0,retracted-f.actualAt().z)),
       allBoltsClear:bolts.every(f=>Math.abs(f.actualAt().z-retracted)<eps),
       chockLocked:chocks.every(f=>Math.abs(f.actualAt().y-(deck.y+shoeY))<eps),
       chockClear:chocks.every(f=>Math.abs(f.actualAt().y-(deck.y+shoeDown))<eps)

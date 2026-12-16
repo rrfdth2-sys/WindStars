@@ -15,7 +15,7 @@ export function loadedThroughRail(o:{
 }){
  const half=o.deckLength/2, seam=o.low.lengthM+half, out=seam+half,total=out+o.high.lengthM;
  let tick=0,active=false,eligible=false,request=false,hold=true;
- let lastSide:LoadedLiftLanding="low";
+ let lastSide:LoadedLiftLanding="low",movingSteps=0,movingWithPin=0;
  const permittedUpper=out+o.commissionedUpperM;
  const intake:readonly [number,number]=[o.low.lengthM-1.55,out+1.55];
  const part=(s:number)=>{
@@ -55,6 +55,8 @@ export function loadedThroughRail(o:{
        brakeHeld:q.arm==="brake"&&q.v===0,vx:q.v,colliders:[q.body]}:null};
    const next=o.lift.step(dt,observation);
    o.world.updateSceneQueries();
+   const mechanics=o.lift.fixtures();
+   if(Math.abs(next.dy)>1e-9){movingSteps++;if(!mechanics.allBoltsClear)movingWithPin++;}
    if(request){
      request=false;
      active=o.lift.request(next.side==="low"?"high":"low",id,tick)||active;
@@ -65,7 +67,8 @@ export function loadedThroughRail(o:{
    const blocked=active||on&&(next.phase!=="dock"||!permit);
    o.canvas.dataset.m02LiftRide=JSON.stringify({id,phase:next.phase,side:next.side,owner:next.owner,
      y:next.y,v:next.v,dy:next.dy,brake:q.arm,custody:blocked?"deck":"rail",ready:eligible,permit,
-     align:o.lift.fixtures().aligned,gate:o.lift.fixtures().gateOpen,pins:o.lift.fixtures().berthLock,
+     align:mechanics.aligned,gate:mechanics.gateOpen,pins:mechanics.berthLock,
+     movingSteps,movingWithPin,
      seam,ports:physical,joint:[o.low.lengthM,out],deckFit,rider,station:q.s,delta:o.lift.datum()[1]-q.position.y});
    const stationary=blocked||hold&&on;hold=false;
    return stationary;

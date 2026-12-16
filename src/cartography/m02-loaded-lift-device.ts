@@ -72,7 +72,10 @@ export function mountM02LoadedLiftDevice(scene:T.Group, world:R.World, c:LoadedL
      cart:car?{id:car.id,fullyOnDeck:car.fullyOnDeck,riderOnCart:car.riderOnCart,brakeHeld:car.brakeHeld,
        chockLocked:m.chockLocked,chockClear:m.chockClear,vx:car.vx}:null});
    const state=ctl.view();
-   mechanics.step(dt,state);
+   // The controller can enter landing on the terminal integration step.
+   // Its remaining dy is real deck movement, even with v already zero;
+   // proximity alone must not extend the berth pin during that frame.
+   mechanics.step(dt,state.dy===0&&state.v===0?state:{...state,berthLockCommand:null});
    const positive=mechanics.read();
    platform.draw({heightM:state.y,gate:{rear:positive.gateOpen[0]?0:1,front:positive.gateOpen[1]?0:1},
      boardOpen:state.traction?.landing==="low",releaseOpen:state.traction?.landing==="high"} as RailLiftView);

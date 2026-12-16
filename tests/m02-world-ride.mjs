@@ -20,6 +20,7 @@ assert(["","jade","creekwind"].includes(dual)&&(!dual||through));
 const jade=dual==="jade";
 const fieldLift=process.env.WS_M02_LIFT_FIELD_SMOKE==="1";
 const liftRide=process.env.WS_M02_LIFT_RIDE_SMOKE==="1";
+const liftPinOnly=liftRide&&process.env.WS_M02_LIFT_PIN_FOCUSED==="1";
 const liftMeadow=liftRide&&process.env.WS_M02_LIFT_MEADOW_SMOKE==="1";
 const liftNear=liftRide&&process.env.WS_M02_LIFT_RIDE_NEAR_STATION==="1";
 const candidateSlot=liftRide?"windstars.m02-lift-ride.windstars.save.2":fieldLift?"windstars.m02-lift-field.windstars.save.2":dual?"windstars.m02-dual.windstars.save.2":through?"windstars.m02-through.windstars.save.2":"windstars.save.2";
@@ -204,6 +205,7 @@ async function loadedLiftJourney(){
      return q.lift?.side===goal&&q.lift?.phase==="dock"&&q.lift?.permit;
    },600000,"arrive with correct port mechanically locked",orders);
    assert.equal(end.lift.id,v.lift.id);assert.equal(end.lift.owner,v.lift.id);
+   if(liftPinOnly)assert.equal(end.lift.movingWithPin,0,"continuous native moving-frame pin count");
    assert.equal(end.s,v.s); assert.equal(end.v,0);assert.equal(end.phase,"ride");
    assert(Math.abs(end.lift.y-heightM)<.00001);
    assert(orders.every(q=>q.s===v.s&&q.phase==="ride"&&q.collider===false&&q.lift.id===v.lift.id));
@@ -252,7 +254,16 @@ async function loadedLiftJourney(){
  // Controlled reversal after the full cart clears the high rail joint.
  await drive("back",q=>q.lift&&Math.abs(q.s-q.lift.seam)<.00007&&q.v===0,"same cart reverses and boards from high side");
  const low=await travel("low",0);
- await drive("back",q=>q.s<low.lift.joint[0]-2&&q.v<-.2,"same cart physically exits low side");
+ const exitLow=await drive("back",q=>q.s<low.lift.joint[0]-2&&q.v<-.2,"same cart physically exits low side");
+ if(liftPinOnly){
+   assert.equal(exitLow.lift.movingWithPin,0);assert(exitLow.lift.movingSteps>2000);
+   log("native full shaft pins remained retracted on all moving ticks",{
+     checked:exitLow.lift.movingSteps,earlyPins:exitLow.lift.movingWithPin});
+   assert.deepEqual(report.faults,[]);
+   report.result="PASS focused production shaft both ways and actual pin/lock/no-motion ordering";
+   report.saveIsolation="prior actual dismount and save tests reused; not repeated here";
+   flush();return;
+ }
  await drive("back",isAt(vWest.id),"park at original Jade west station");
  await by("exit").tap();await waitState(q=>q.phase==="walk"&&q.collider&&q.ground,65000,"safe native dismount");
  try{await capture("real-jade-loaded-return");}catch{}
