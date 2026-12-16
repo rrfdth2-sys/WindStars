@@ -2,6 +2,8 @@ import * as T from "three";
 import R from "@dimforge/rapier3d-compat";
 import type {Physics} from "../physics";
 import {height} from "../land";
+import {readPineInspection} from "../world/scenery";
+import pineTrial from "../../studio/examples/m02/jade-s43-return-pine-490-transplant.candidate.json";
 import spec from "./m02-west-rev2-inspection.json";
 import {compileFixedRailLane,type RailEdge} from "./rail-line";
 import {railFrame} from "./rail-volume";
@@ -14,6 +16,7 @@ const V=T.Vector3;
 const limited=512;
 const pos=(c:R.Collider)=>new V().copy(c.translation());
 const oldPine=new V(124.8978500366,11.6552534103,216.8082580566);
+const movedPine=new V(...pineTrial.selected.collider as XYZ);
 const oldBumper=new V(125.8486786,10.5047998,215.8357697);
 const hash=(b:ArrayBuffer)=>crypto.subtle.digest("SHA-256",b).then(x=>Array.from(new Uint8Array(x),v=>v.toString(16).padStart(2,"0")).join(""));
 const fail=(why:string):never=>{throw Error("West Rev2 inspection: "+why);};
@@ -93,10 +96,16 @@ export async function inspectM02WestRev2(phys:Physics,scene:T.Scene,canvas:HTMLC
      }
    }
    phys.stream(oldPine);world.updateSceneQueries();
-   const trees=get(world,oldPine,R.ShapeType.Cylinder);
-   if(trees.length!==1||never()[0]?.handle!==oldGuard[0].handle)fail("protected pine or physical bumper lost");
+   const moved=import.meta.env.VITE_WS_U01_WEST_PINE_TRANSPLANT==="1",trees=get(world,moved?movedPine:oldPine,R.ShapeType.Cylinder),
+      rejected=get(world,moved?oldPine:movedPine,R.ShapeType.Cylinder),render=readPineInspection();
+   if(trees.length!==1||rejected.length||never()[0]?.handle!==oldGuard[0].handle)fail("pinned single native tree or prior physical bumper lost");
+   if(!render||render.model!==pineTrial.sameAsset.model||render.duplicatesAtOldRoot!==(moved?0:1)||
+      !render.parts.some(q=>q.model==="CommonTree_1")||render.parts.some(q=>new V(...q.matrixRoot as XYZ).distanceTo(new V(...render.matrixRoot as XYZ))>.001)||
+      Math.abs(trees[0].halfHeight()-pineTrial.sameAsset.colliderHalfHeightM)>.001||
+      Math.abs(trees[0].radius()-pineTrial.sameAsset.colliderRadiusM)>.001)
+      fail("actual rendered instance and native collider do not agree");
    positive={partsValidated:ids.size,mountedTransient:transient.size,total,blocked,groundRays,terrainSources:priorTerrain,
-    pine:{center:pos(trees[0]).toArray(),chunk:"3,6"},physicalOldBumper:pos(oldGuard[0]).toArray(),
+    pine:{center:pos(trees[0]).toArray(),chunk:"3,6",moved,duplicatesAtOtherSite:rejected.length,render},physicalOldBumper:pos(oldGuard[0]).toArray(),
     branchStillClosed:true,ownerReassigned:false,cutApplied:false,data:{sources:spec,cutTrianglesReviewedButNotApplied:sections.map(s=>[s.item.id,s.cuts])}};
  }finally{
    for(const g of mounted.reverse()){

@@ -62,6 +62,11 @@ if(!["","1"].includes(jadeBank)||!["","1"].includes(jadeWithhold)||jadeWithhold&
 const westInspect=process.env.WS_U01_WEST_REV2_INSPECT??"";
 if(!["","1"].includes(westInspect)||westInspect&&(jadeBank!=="1"||jadeWithhold||!joint||!dual||manualGLift||labS43))
  throw Error("West Rev2 inspection requires the original real Jade pine construction stop in a private G build");
+const pineTransplant=process.env.WS_U01_WEST_PINE_TRANSPLANT??"";
+if(!["","1"].includes(pineTransplant)||pineTransplant&&(!westInspect||
+ createHash("sha256").update(readFileSync("studio/examples/m02/jade-s43-return-pine-490-transplant.candidate.json")).digest("hex")!=="0425681f2604d0ab80f721f551bf8891db3e5be9ffb96c09406677d2088fdda2"||
+ createHash("sha256").update(readFileSync("src/world/plots.json")).digest("hex")!=="668bf91d20cbac07bb8be8f83ac0a1e66d007adf24ed2c02a142b152d8b793fe"))
+ throw Error("Tree relocation requires exact Forge proposal and original legacy vegetation source");
 const layout=process.env.WS_M02_TEMPLATE??"", obstruction=process.env.WS_M02_TEMPLATE_OBSTRUCTION??"";
 const through=process.env.WS_M02_THROUGH??"";
 if(!["","1"].includes(through)||through&&(layout||obstruction))throw Error("Invalid M02 through preview selector");
@@ -116,6 +121,7 @@ export default defineConfig({
     'import.meta.env.VITE_WS_U01_G_S43':JSON.stringify(labS43),
     'import.meta.env.VITE_WS_U01_S43_FRONT':JSON.stringify(s43front),
     'import.meta.env.VITE_WS_U01_S43_NEXT':JSON.stringify(s43next),
+    'import.meta.env.VITE_WS_U01_WEST_PINE_TRANSPLANT':JSON.stringify(pineTransplant),
     'import.meta.env.VITE_WS_U01_WEST_REV2_INSPECT':JSON.stringify(westInspect),
     'import.meta.env.VITE_WS_U01_JADE_BANK_NEXT':JSON.stringify(jadeBank),
     'import.meta.env.VITE_WS_U01_JADE_BANK_WITHHOLD':JSON.stringify(jadeWithhold),

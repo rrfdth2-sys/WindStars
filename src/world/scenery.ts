@@ -8,6 +8,7 @@ import { riverPass, height, islands, path, reserved, trail } from "../land";
 import { blockers } from "../nature";
 import { plotsClear } from "./strata";
 import survey from "./plots.json";
+import pineTrial from "../../studio/examples/m02/jade-s43-return-pine-490-transplant.candidate.json";
 import { RiderSight } from "./rider-sight";
 import { time } from "../sky";
 import type { Physics } from "../physics";
@@ -53,6 +54,10 @@ export function mountSampleStoneRelocation(spec:StoneRelocation){
   stoneRelocation=spec;
 }
 
+type PineRead={instance:string;model:string;before:number[];matrixRoot:number[];proxy:number[];
+  duplicatesAtOldRoot:number;parts:{model:string;matrixRoot:number[];material:string}[]};
+let pineRead:PineRead|undefined;
+export const readPineInspection=()=>pineRead;
 // Display-only prefab registry. Coordinates and navigation remain owned by WorldCore.
 export function scenery(scene: T.Scene, phys: Physics, collection: T.Object3D) {
   const batches = new Map<
@@ -64,6 +69,10 @@ export function scenery(scene: T.Scene, phys: Physics, collection: T.Object3D) {
   const riderSight=import.meta.env.VITE_WS_U01_SIGHT==="1"&&import.meta.env.VITE_WS_U01_NORTH==="1"&&
     import.meta.env.VITE_WS_U01_JOINT==="1"&&import.meta.env.VITE_WS_M02_WORLD==="1"?new RiderSight():undefined;
   const item = new T.Object3D();
+  const pineObserve=import.meta.env.VITE_WS_U01_WEST_REV2_INSPECT==="1";
+  const pineMove=import.meta.env.VITE_WS_U01_WEST_PINE_TRANSPLANT==="1";
+  let pineSlot:{key:string;index:number}|undefined;
+  pineRead=undefined;
   const place = (
     name: string,
     x: number,
@@ -73,6 +82,7 @@ export function scenery(scene: T.Scene, phys: Physics, collection: T.Object3D) {
     y = height(x, z),
     slope = false,
     tint = 0xffffff,
+    pineSource = false,
   ) => {
     const key = [
       name,
@@ -97,24 +107,27 @@ export function scenery(scene: T.Scene, phys: Physics, collection: T.Object3D) {
     }
     batches.get(key)!.tints.push(tint);
     item.updateMatrix();
+    if(pineSource)pineSlot={key,index:batches.get(key)!.transforms.length};
     batches.get(key)!.transforms.push(item.matrix.clone());
   };
   // The original seeded layout is frozen in plots.json. It is independent
   // of the number of mesh primitives used for each tree or stone.
-  for (const [x, z, s, angle, pink] of survey.plants) {
+  for (const [idx, row] of survey.plants.entries()) {
+    const [x,z,s,angle,pink]=row, tracked=pineObserve&&idx===490, moved=pineMove&&tracked;
     if (plotsClear(x, z) || riverPass?.clear(x,z,2.4*s) || riverPass?.cliff(x,z)) continue;
     const y = x === 41 && z === -14 ? 36 : height(x, z);
     const high = y > 23 && !pink;
     const name = high ? "Pine_2" : "CommonTree_1";
-    const tint = pink
-      ? 0xff98bf
-      : x < -87 && z < 87
-        ? 0x50c5a9
-        : high
-          ? 0x5eac84
-          : 0xa8d763;
-    place(name, x, z, 1.24 * s, angle, y - 0.1, false, tint);
-    blockers.push([x, z, 0.34 * s, y, y + 5 * s]);
+    const tint = pink ? 0xff98bf : x < -87 && z < 87 ? 0x50c5a9 : high ? 0x5eac84 : 0xa8d763;
+    const X=moved?pineTrial.selected.x:x,Z=moved?pineTrial.selected.z:z,Y=moved?height(X,Z):y;
+    if(moved&&(row.length!==5||row.some((v,i)=>v!==pineTrial.sameAsset.legacyRecord[i])||name!==pineTrial.sameAsset.model||
+        Math.abs(Y-pineTrial.selected.root[1])>.001||Math.hypot(X-x,Z-z)>pineTrial.reservePolicy.maxShiftM||plotsClear(X,Z)))
+      throw Error("Original tree and its verified transplant root do not match");
+    const proxy=[X,Z,.34*s,Y,Y+5*s];
+    place(name,X,Z,1.24*s,angle,Y-.1,false,tint,tracked);
+    blockers.push(proxy);
+    if(tracked)pineRead={instance:"plots.plants[490]",model:name,before:[x,z],matrixRoot:item.position.toArray(),proxy,
+      duplicatesAtOldRoot:-1,parts:[]};
     if (s > 1.1 && y < 36 && !riverPass?.cliff(x+1.2,z) && !reserved(x + 1.2, z) && path(x + 1.2, z) > 2.1) {
       place(
         x < -86 ? "Fern_1" : "Bush_Common_Flowers",
@@ -536,6 +549,12 @@ export function scenery(scene: T.Scene, phys: Physics, collection: T.Object3D) {
         yaw,
       );
   }
+  if(pineRead){
+    const proof=pineRead;
+    proof.duplicatesAtOldRoot=[...batches.values()].filter(x=>x.name===proof.model).flatMap(b=>b.transforms)
+      .filter(m=>Math.hypot(m.elements[12]-proof.before[0],m.elements[14]-proof.before[1])<.001).length;
+    if(proof.duplicatesAtOldRoot!==(pineMove?0:1))throw Error("Unexpected duplicate of original tree render row");
+  }
   const swaying = new Set<T.Material>();
   const cells: {
     mesh: T.InstancedMesh;
@@ -625,6 +644,10 @@ export function scenery(scene: T.Scene, phys: Physics, collection: T.Object3D) {
               ),
             );
         });
+        if(pineSlot?.key===key&&pineRead){
+          const actual=new T.Matrix4();cluster.getMatrixAt(pineSlot.index,actual);
+          pineRead.parts.push({model:variant,matrixRoot:new T.Vector3().setFromMatrixPosition(actual).toArray(),material:mat.name});
+        }
         cluster.castShadow = variant === name;
         cluster.receiveShadow = true;
         cluster.computeBoundingSphere();

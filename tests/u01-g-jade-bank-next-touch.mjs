@@ -20,7 +20,7 @@ const inventory=readdirSync(web,{recursive:true}).sort().flatMap(name=>{
 assert.deepEqual(manifest.result,{files:inventory.length,bytes:inventory.reduce((a,f)=>a+f.bytes,0),sha256:sha(JSON.stringify(inventory))});
 const ORIGIN="https://appassets.androidplatform.net",old="windstars.save.2",ordinary="windstars.u01-g-copy-v2."+old,
  previousBank="windstars.u01-g-jade-bank-next-copy-v2."+old,
- copy=inspect?"windstars.u01-west-rev2-inspect-copy-v2."+old:previousBank;
+ copy=inspect?.pineTransplant?"windstars.u01-west-pine-inspect-copy-v2."+old:inspect?"windstars.u01-west-rev2-inspect-copy-v2."+old:previousBank;
 const MIME={".html":"text/html",".js":"application/javascript",".css":"text/css",".json":"application/json",".glb":"model/gltf-binary",".png":"image/png",".wasm":"application/wasm",".ktx2":"image/ktx2"};
 const spawn=[138.8344268798828,8.00416,200.28009],fixture={worldId:"windstars",saveSchemaVersion:2,
  unlocked:["windstars.base.site.meadow","windstars.base.site.mirror","windstars.base.site.jade"],
@@ -104,6 +104,16 @@ try{
     assert(read.trafficAuthorized===false&&read.originalTerrainUnchanged&&read.riderPoseUnchanged);
     assert(read.positive.groundRays.some(q=>q.section==="jade-protected-short-bore-rev2"&&q.aboveActualChassisLowerM>.10));
     assert(read.positive.cutApplied===false&&read.positive.branchStillClosed&&read.positive.partsValidated>2300);
+    if(read.positive.pine.render){
+       const pine=read.positive.pine;
+       assert.equal(pine.moved,!!inspect.pineTransplant);
+       assert.equal(pine.render.instance,"plots.plants[490]");
+       assert(pine.render.parts.some(p=>p.model==="CommonTree_1")&&pine.render.parts.some(p=>p.model==="CommonTree_5"));
+       assert.equal(pine.render.duplicatesAtOldRoot,pine.moved?0:1);
+       assert.equal(pine.duplicatesAtOtherSite,0);
+       const anchor=pine.moved?[122.49785,11.54862084,216.40826]:[124.89785,11.65525295,216.80826];
+       assert(Math.hypot(...anchor.map((a,i)=>a-pine.center[i]))<.001);
+    }
     assert(init.owners.length===5&&init.v===0&&init.phase==="walk"&&init.body);
     const keys=await p.evaluate(keys=>keys.map(k=>localStorage.getItem(k)),[old,ordinary,previousBank,copy]);
     assert.equal(keys[0],source);assert.equal(keys[1],legacy);assert.equal(keys[2],legacy);assert(keys[3]);
