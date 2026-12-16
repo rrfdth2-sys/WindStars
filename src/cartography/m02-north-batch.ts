@@ -59,11 +59,19 @@ export function compileNorthBatchCuts(input:readonly Cut[]){
   indices:Array.from({length:vertices.length/3},(_,j)=>j),color:0x746451}]):[];
  return {cells:[...cells.values()].map(t=>[...t.cell,t.triangleIndex] as [number,number,0|1]),mesh};
 }
-export function compileNorthClosedBatch(input:unknown,sha:string,expected:readonly Expected[]=firstNorthBatch){
+const pineNorthBatch:readonly Expected[]=[
+ {id:"m02.north.return.old-pine-lined-underpass",revision:1,horizontalRange:[56.5,63]},
+ {id:"m02.north.return.old-pine-north-exit-bore",revision:1,horizontalRange:[63,68]},
+];
+export function compileNorthPineBatch(input:unknown,sha:string){
+ if(sha!=="de59faea7ca3807e446881b45f65275c492ad406cc42148949ea82394454fae2")bad("wrong protected-pine source");
+ return compileNorthClosedBatch(input,sha,pineNorthBatch,"windstars.m02.north.bore-pine-phase.candidate.v1");
+}
+export function compileNorthClosedBatch(input:unknown,sha:string,expected:readonly Expected[]=firstNorthBatch,schema="windstars.m02.north.bore-phase1.candidate.v1"){
  const j=input as {schema?:unknown;sources?:Record<string,unknown>;geometry?:{segments?:RawSegment[];terrainDiff?:Cut[];networkLinks?:unknown[];
    heldUntilActualAssemblyAndDrainage?:unknown;physicalNewGeometryM?:number}};
  const g=j?.geometry;
- if(!hash(sha)||j?.schema!=="windstars.m02.north.bore-phase1.candidate.v1"||!j.sources||
+ if(!hash(sha)||j?.schema!==schema||!j.sources||
     Object.entries(fields).some(([k,v])=>j.sources?.[k]!==v)||!g||g.heldUntilActualAssemblyAndDrainage!==true||
     !Array.isArray(g.networkLinks)||g.networkLinks.length||!Array.isArray(g.segments)||!Array.isArray(g.terrainDiff)||
     expected.length<1||expected.length>8||g.segments.length!==expected.length)

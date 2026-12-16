@@ -87,18 +87,35 @@ export function compileNorthSplice(oldInput:unknown,input:unknown,batch:Batch,ce
  if(Math.abs(last-lane.lengthM)>.015||Math.abs(lane.lengthM-p.proof.lengthWithExistingCoreAndRetainedRidgeM)>.016)
    bad("assembled lane length drift");
  return {old,oldMeshes:[...oldMeshes,...cuts.mesh],cuts:cuts.cells,oldSteel,oldId:old.id,oldLength:fits[0].fit.before.lengthM,
-   centerId:center.id,shift:joins[2].atM,joins,steel,edges,lane,inner,outer,total:lane.lengthM};
+   exitPiece:d,centerId:center.id,shift:joins[2].atM,joins,steel,edges,lane,inner,outer,total:lane.lengthM};
+}
+
+export function extendNorthOccupied(base:ReturnType<typeof compileNorthSplice>,pine:Batch){
+ if(pine.cuts.cells.length||pine.pieces.length!==2||pine.joins.length!==1)bad("pine phases must remain exactly two dry segments");
+ const [a,b]=pine.pieces,tail=base.exitPiece;
+ const oldPort=tail.raw.ports[1],newPort=a.raw.ports[0];
+ if(oldPort.id!==newPort.id||oldPort.cap!==base.outer[1])bad("pine stage must begin at the actual old north end");
+ const fit=compileReturnFit(tail.run,a.run,[
+  {id:tail.run.ends.end,revision:tail.run.revision,geometrySha256:tail.run.geometrySha256},
+  {id:a.run.ends.start,revision:a.run.revision,geometrySha256:a.run.geometrySha256}]);
+ const joins=[...base.joins,{id:newPort.id,from:tail.run.id,to:a.run.id,fit,atM:base.total,j:base.joins.length},
+  {id:pine.joins[0].id,from:a.run.id,to:b.run.id,fit:pine.joins[0].fit,atM:base.total+a.lane.lengthM,j:base.joins.length+1}];
+ const edges=[...base.edges,...a.run.edges,...b.run.edges],lane=compileFixedRailLane("main",edges,.16,6,0);
+ if(Math.abs(lane.lengthM-base.total-pine.metres)>.015)bad("extended length drift");
+ return {...base,edges,lane,total:lane.lengthM,joins,steel:[...base.steel,a.steel,b.steel],exitPiece:b,
+   inner:[...base.inner,oldPort.cap,a.raw.ports[0].cap,a.raw.ports[1].cap,b.raw.ports[0].cap],
+   outer:[base.outer[0],b.raw.ports[1].cap] as const};
 }
 
 /** Mount everything sealed first. The caller installs the original prototype
  * and physical batch caps, and only removes nine QA stops after all native
  * steel/cap readbacks are positive. Never filter a cap from a motion query. */
 export function mountNorthOccupiedTest(scene:T.Scene,world:R.World,compiled:ReturnType<typeof compileNorthSplice>,
- batch:ReturnType<typeof mountNorthClosedBatch>,center:Mounted,shared?:ReturnSharedOrigins){
+ batch:ReturnType<typeof mountNorthClosedBatch>,center:Mounted,shared?:ReturnSharedOrigins,pine?:ReturnType<typeof mountNorthClosedBatch>){
  const old=mountReturnMeshes(scene,world,compiled.oldMeshes,true,shared);
  if(shared&&[...shared.keys()].filter(k=>k.startsWith(compiled.oldId+".")).some(k=>!old.colliders.get(k)))
    bad("shared reference does not own its two real retained old rails");
- const fixtures=new Map([[compiled.oldId,old],[compiled.centerId,center],...batch.mounts]);
+ const fixtures=new Map([[compiled.oldId,old],[compiled.centerId,center],...batch.mounts,...(pine?.mounts??[])]);
  const guardFrame=railFrame(compiled.lane.at(.19));
  const guardCenter=guardFrame.p.clone().addScaledVector(guardFrame.u,.85);
  const capMesh=new T.Mesh(new T.BoxGeometry(.22,1.20,1.44),new T.MeshLambertMaterial({color:0xb56f47}));
@@ -132,7 +149,7 @@ export function mountNorthOccupiedTest(scene:T.Scene,world:R.World,compiled:Retu
  });
  const evidence=seams.map(s=>({id:s.id,atM:s.atM,...s.proof()})),ends=exterior();
  if(evidence.some(q=>!q.proved)||ends.some(e=>!e.live))
-    return bad("five live twin-head fits and both actual outer stops must pass before withdrawing inner test caps");
+    return bad("all live twin-head fits and both actual outer stops must pass before withdrawing inner test caps");
  // Each fixture was positively found with its visible mesh and native handle.
  // No default source is altered; these are disposable engineering stop fixtures.
  for(const id of compiled.inner){

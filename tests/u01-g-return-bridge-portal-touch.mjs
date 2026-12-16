@@ -11,7 +11,7 @@ const [paths,districtFile,reportPath,dockFile]=process.argv.slice(2);
 assert(paths&&districtFile&&reportPath&&dockFile,"WEB DISTRICTS EVIDENCE_DIR required");
 const web=resolve(paths),out=resolve(reportPath),geo=resolve(districtFile),origin="https://appassets.androidplatform.net";
 const hash=b=>createHash("sha256").update(b).digest("hex");
-const welded=process.env.WS_RETURN_EXPECT_NORTH_WELD==="1",assembly=process.env.WS_RETURN_EXPECT_NORTH_ASSEMBLY==="1",bayRelief=process.env.WS_RETURN_EXPECT_BAY_RELIEF==="1",relief=process.env.WS_RETURN_EXPECT_RELIEF==="1",inspection=process.env.WS_RETURN_EXPECT_NORTH_BORE==="1",onlyRoad=inspection&&process.env.WS_RETURN_NORTH_ROAD==="1";
+const pine=process.env.WS_RETURN_EXPECT_NORTH_PINE==="1",pineBerthOnly=pine&&process.env.WS_RETURN_NORTH_PINE_BERTH_ONLY==="1",welded=process.env.WS_RETURN_EXPECT_NORTH_WELD==="1",assembly=process.env.WS_RETURN_EXPECT_NORTH_ASSEMBLY==="1",bayRelief=process.env.WS_RETURN_EXPECT_BAY_RELIEF==="1",relief=process.env.WS_RETURN_EXPECT_RELIEF==="1",inspection=process.env.WS_RETURN_EXPECT_NORTH_BORE==="1",onlyRoad=inspection&&process.env.WS_RETURN_NORTH_ROAD==="1";
 const points=inspection?JSON.parse(read(dockFile)):null;
 const dig=inspection?JSON.parse(read("studio/examples/m02/jade-s43-return-north-cw-main-inspection.candidate.json")):null;
 // Previously measured grounded descent step 35 (not a forced in-process position).
@@ -155,8 +155,10 @@ try{
    assert.equal(ready.sample.openings,44);assert.equal(ready.sample.links,0);assert.equal(ready.sample.publicStation,false);
    assert.equal(ready.sample.closedNative.length,2);
    if(assembly){assert.equal(ready.assembled.externalLinks,0);assert.equal(ready.assembled.public,false);
-      assert.equal(ready.assembled.joins.length,5);assert.equal(ready.assembled.withdrawnQaStops.length,9);
-      assert(Math.abs(ready.assembled.metres-71.5425584)<.015);
+      assert.equal(ready.assembled.joins.length,pine?7:5);assert.equal(ready.assembled.withdrawnQaStops.length,pine?13:9);
+      if(pine){assert.equal(ready.assembled.pine.sha,"de59faea7ca3807e446881b45f65275c492ad406cc42148949ea82394454fae2");
+         assert.match(ready.assembled.ext[1].id,/old-pine-north-exit-bore.closed-east$/);}
+      assert(Math.abs(ready.assembled.metres-(pine?83.0550548:71.5425584))<.015);
       if(welded){const w=ready.assembled.weld;assert.equal(w.sha,"97497b3e65de73a3797a95454e6a8037ae0c842bdd87454da9b9ae785a50e0dd");
         assert.deepEqual(w.sharedOrigin,[238,17,147]);assert.equal(w.owners.length,4);assert.equal(w.replacedHeads,24);}}
 
@@ -189,20 +191,32 @@ try{
  const seated=await waitState(q=>q.phase==="ride"&&!q.collider&&q.station===dock.id,50000,"actual cartridge rider transfer");
  log("same-native-cart-boarded",seated);
  if(!western&&!inspection)assert(!await by("auto").isVisible(),"closed sample must not expose auto or new route");
- if(inspection){
+ if(pineBerthOnly){
+   await by("exit").tap();
+   const off=await waitState(q=>q.phase==="walk"&&q.collider&&q.ground,50000,"same physical berth safe dismount");
+   assert(Math.abs(off.p[1]-dock.center[1])<.14);
+   assert.equal(await page.evaluate(k=>localStorage.getItem(k),saveKey),JSON.stringify(fixture));
+   assert.deepEqual(report.faults,[]);
+   log("physical berth dismount foothold",{off});
+   report.result="PASS focused same-payload physical berth dismount";
+   report.saveIsolation="original v2 untouched";
+ } else if(inspection){
    const north=await drive("forward",q=>q.blocker==="m02.sample.physical-end-buffer"&&q.v===0,"actual sealed north bulkhead",180000);
    assert.equal(north.hit.name,"sample.physical-end-buffer");
    await by("exit").tap();await waitState(q=>q.exitRefused==="closed"&&q.phase==="ride"&&!q.collider,16000,"north face refused alighting");
-   const south=await drive("back",q=>q.blocker==="m02.sample.physical-west-buffer"&&q.v===0,"actual entire closed bore to south bulkhead",340000);
-   assert.equal(south.hit.name,"sample.physical-west-buffer");
-   assert(north.s-south.s>(assembly?66:15.5)&&south.read.railChecks>200&&south.read.maxHeadError<.024);
+   if(pine)await by("auto").tap();
+   const south=await drive("back",q=>pine?q.station===dock.id&&q.v===0:q.blocker==="m02.sample.physical-west-buffer"&&q.v===0,"actual entire closed bore to south bulkhead",340000);
+   if(!pine)assert.equal(south.hit.name,"sample.physical-west-buffer");
+   assert(north.s-south.s>(pine?34:assembly?66:15.5)&&south.read.railChecks>200&&south.read.maxHeadError<.024);
    assert.equal(south.revision,seated.revision);
+   if(!pine){
    await by("exit").tap();await waitState(q=>q.exitRefused==="closed"&&q.phase==="ride"&&!q.collider,16000,"south face refused alighting");
    await by("auto").tap();
-   const home=await drive("forward",q=>q.station===dock.id&&q.v===0,"same native cart returned to engineering berth",310000);
+   }
+   const home=pine?south:await drive("forward",q=>q.station===dock.id&&q.v===0,"same native cart returned to engineering berth",310000);
    assert(Math.abs(home.s-seated.s)<.04&&home.revision===seated.revision);
    if(assembly){
-     const j=Object.values(home.joins??{});assert.equal(j.length,5);
+     const j=Object.values(home.joins??{});assert.equal(j.length,pine?4:5);
      assert(j.every(x=>x.forward>0&&x.reverse>0&&x.native.proved),JSON.stringify(j));
    }
    await by("exit").tap();
@@ -220,10 +234,10 @@ try{
        assert(walked.collider&&walked.ground);
        log("preserved physical bay foot access after real dismount",{fixedFoot:off.p,walked:walked.p});
      }
-     const c=home.clearance;assert(c.passageForward>0&&c.passageReverse>0&&c.bayForward>0&&c.bayReverse>0&&c.expectedStops>0);
+     const c=home.clearance;assert((pine||c.passageForward>0&&c.passageReverse>0)&&c.bayForward>0&&c.bayReverse>0&&c.expectedStops>0);
      log("full native directional clearance readout and bay ownership",{clearance:c,off});
      assert(c.unexpected===0&&c.unprovedSteel===0,"unexpected real production clearance readout "+JSON.stringify(c));
-     report.result=assembly?"PASS exact dry occupied North assembly, five real seams both ways; outer stops CLOSED":"PASS relief; native two-way bore and bay have no unexpected blocking shapes";
+     report.result=pine?"PASS exact same-cart protected pine engineering continuation, both added joins bidirectional, new outer cap CLOSED, returned to existing berth":assembly?"PASS exact dry occupied North assembly, five real seams both ways; outer stops CLOSED":"PASS relief; native two-way bore and bay have no unexpected blocking shapes";
    } else {
    const up=points.dockToSurface.slice(1);
    for(const [j,p] of up.entries()){

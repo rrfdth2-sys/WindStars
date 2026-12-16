@@ -5,8 +5,8 @@ import shaft from "../../studio/examples/m02/jade-s43-return-north-cw-main-inspe
 import relief from "../../studio/examples/m02/jade-s43-return-north-cw-main-wall-relief.candidate.json";
 import clearanceBay from "../../studio/examples/m02/jade-s43-return-north-cw-main-platform-clearance.candidate.json";
 import {height,mountLocalTerrainOpenings,mountNorthAssemblyOpenings} from "../land";
-import {applyNorthRidgeWeld,auditNorthExistingBoundary,compileNorthClosedBatch,mountNorthClosedBatch} from "./m02-north-batch";
-import {compileNorthSplice,mountNorthOccupiedTest} from "./m02-north-assembled";
+import {applyNorthRidgeWeld,auditNorthExistingBoundary,compileNorthClosedBatch,compileNorthPineBatch,mountNorthClosedBatch} from "./m02-north-batch";
+import {compileNorthSplice,extendNorthOccupied,mountNorthOccupiedTest} from "./m02-north-assembled";
 import {compileFixedRailLane,type RailEdge,type RailVec} from "./rail-line";
 import {railFrame} from "./rail-volume";
 import type {RailRegionSpec} from "./rail-region";
@@ -64,9 +64,13 @@ const oldPorts=g.sockets.map((v,j)=>({...v,position:v.position as unknown as Rai
 const prototypeConnection=staging?auditNorthExistingBoundary(staging,oldPorts):null;
 const spliceInput=import.meta.env.VITE_WS_M02_NORTH_SPLICE_DATA;
 if(spliceInput&&(!staging||!walls||!bayRelief))throw Error("An occupied North assembly requires the proven dry center, four stages and exact splice");
-const assembly=spliceInput&&staging?compileNorthSplice(JSON.parse(import.meta.env.VITE_WS_M02_NORTH_OLD_RIDGE),JSON.parse(spliceInput),staging,
+const baseAssembly=spliceInput&&staging?compileNorthSplice(JSON.parse(import.meta.env.VITE_WS_M02_NORTH_OLD_RIDGE),JSON.parse(spliceInput),staging,
  {id:g.id,edges:rail,steel:raw.filter(p=>p.role==="running-head").map(p=>p.id),caps:stopIds,
  sha:"67bce9df85788f83d8b9683dc9ccfe59c17e25ef262c529c6c387c96fcd55795"}):null;
+const pineInput=import.meta.env.VITE_WS_M02_NORTH_PINE_DATA;
+if(pineInput&&(!baseAssembly||!weld))throw Error("Pine continuation requires original sealed and welded assembly");
+const pine=baseAssembly&&pineInput?compileNorthPineBatch(JSON.parse(pineInput),import.meta.env.VITE_WS_M02_NORTH_PINE_SHA):null;
+const assembly=baseAssembly&&pine?extendNorthOccupied(baseAssembly,pine):baseAssembly;
 const platform:WorldRailPlatform={id:bay.id,title:"工程检修泊位 · 非公共站",sM:bay.sM+(assembly?.shift??0),
  side:bay.side as -1,center:bay.center as unknown as RailVec};
 const id=g.id+".sample";
@@ -118,14 +122,15 @@ export async function openM02WorldRail(host:Host){
  if(stage){const {mounts,...report}=stage;
    host.canvas.dataset.m02NorthClosedBatch=JSON.stringify({...report,prototypeConnection});
  }
- const occupied=assembly&&stage?mountNorthOccupiedTest(host.scene,world,assembly,stage,installed,weld?.shared):null;
+ const mountedPine=pine?mountNorthClosedBatch(host.scene,world,pine):null;
+ const occupied=assembly&&stage?mountNorthOccupiedTest(host.scene,world,assembly,stage,installed,weld?.shared,mountedPine??undefined):null;
  const finalRoad=probeRoad();
  if(finalRoad.some((v,j)=>v===null||roadBefore[j]===null||Math.abs(v-roadBefore[j]!)>.00005))
    throw Error("North assembled closed test must preserve the actual original road surface");
  if(occupied)host.canvas.dataset.m02NorthAssembled=JSON.stringify({sha:import.meta.env.VITE_WS_M02_NORTH_SPLICE_SHA,
   metres:occupied.lane.lengthM,exactNewSteelM:staging!.metres,joins:occupied.evidence,ext:occupied.outer,
   withdrawnQaStops:occupied.withdrawnQaStops,oldRetainedM:assembly!.oldLength,oldCutHalves:assembly!.cuts.length,
-  actualBerthM:platform.sM,externalLinks:0,public:false,
+  actualBerthM:platform.sM,pine:pine?{sha:pine.sha,metres:pine.metres,parts:mountedPine!.parts}:null,externalLinks:0,public:false,
   weld:weld?{sha:import.meta.env.VITE_WS_M02_NORTH_WELD_SHA,sharedOrigin:weld.origin,owners:[...weld.shared.keys()],
     replacedHeads:weld.removed.length,realNewSteel:weld.newSteel}:null});
  host.phys.stream(beforePosition);world.updateSceneQueries();

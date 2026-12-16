@@ -123,6 +123,7 @@ try{
       ...(process.env.WS_M02_NORTH_BATCH_DATA?{stagedBatch:sha(read(process.env.WS_M02_NORTH_BATCH_DATA))}:{}),
       ...(process.env.WS_M02_NORTH_SPLICE_DATA?{splice:sha(read(process.env.WS_M02_NORTH_SPLICE_DATA)),predecessor:sha(read(process.env.WS_M02_NORTH_OLD_RIDGE)),
        scopeOfAssembly:"two exterior caps remain; exact isolated inner fixture withdrawals only"}:{}),
+      ...(process.env.WS_M02_NORTH_PINE_DATA?{pine:sha(read(process.env.WS_M02_NORTH_PINE_DATA))}:{}),
       ...(process.env.WS_M02_NORTH_WELD_DATA?{ridgeHeadWeld:sha(read(process.env.WS_M02_NORTH_WELD_DATA))}:{}),routeGrant:false}}:{}),
    ...(returning?{returnSample:{closed:true,terrainCut:process.env.WS_M02_RETURN_RAW!=="1",geometry:sha(read("studio/examples/m02/jade-s43-return-bridge-portal.candidate.json")),
     ...(process.env.WS_M02_RETURN_WEST==="1"?{westApproach:sha(read("studio/examples/m02/jade-s43-return-batch-west.json"))}:{}),

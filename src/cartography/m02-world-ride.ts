@@ -65,10 +65,11 @@ export async function mountWorldRail(o:Props){
   const region=idx.regions.find(r=>r.id===spec.id),run=spec.runs[0],compiled=region?.runs[0];
   const northBore=import.meta.env.VITE_WS_M02_NORTH_BORE==="1"&&spec.id==="m02.north.cw-main.underpass.sample";
   const northAssembly=northBore&&import.meta.env.VITE_WS_M02_NORTH_SPLICE_SHA==="5e70841957b272c2a191ffabfc5bca8f6ae98b054458065c30365a70b8138a93";
+  const northPine=northAssembly&&import.meta.env.VITE_WS_M02_NORTH_PINE_SHA==="de59faea7ca3807e446881b45f65275c492ad406cc42148949ea82394454fae2";
   const sample=o.closedSample,lift=o.liftRide,berths=lift?.stops??through?.service.berths??spec.stops;
   if(!region||!compiled||spec.runs.length!==1||i.platforms.length<(sample?1:2)||i.platforms.length>12||
     i.platforms.length!==berths.length||new Set(i.platforms.map(p=>p.id)).size!==i.platforms.length||
-    spec.devices.length||sample&&(o.combined||lift||through||o.turnout||spec.links.length||i.platforms.length!==1||sample.track.size!==sample.expectedHeads||sample.expectedHeads<2||sample.track.size>(northAssembly?256:northBore?64:36)||(northAssembly?sample.seams.length!==5:sample.seams.length>2))||!i.platforms.every(p=>i.floors.get(p.id)?.size))
+    spec.devices.length||sample&&(o.combined||lift||through||o.turnout||spec.links.length||i.platforms.length!==1||sample.track.size!==sample.expectedHeads||sample.expectedHeads<2||sample.track.size>(northPine?320:northAssembly?256:northBore?64:36)||(northAssembly?sample.seams.length!==(northPine?7:5):sample.seams.length>2))||!i.platforms.every(p=>i.floors.get(p.id)?.size))
     throw Error("M02 actual route, supported stops and matching world index required");
   const liveRegion=region;
   let platforms=[...i.platforms].sort((a,b)=>a.sM-b.sM),west=platforms[0],east=platforms.at(-1)!;
