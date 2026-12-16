@@ -9,7 +9,7 @@ import {prepareReturnTerrainParts} from "./m02-return-cut-contract";
 type Group=readonly (ReturnMesh&{role:string})[];
 type Section={id:string;root:string;edges:readonly RailEdge[];partGroups:readonly Group[]};
 type SharedOrigin={origin:RailVec;partIds:string[]};
-type Source={schema:string;topologySHA:string;mode:string;geoLengthM:number;endpoints:{west:RailVec;east:RailVec};
+type Source={pineWeldSHA?:string;schema:string;topologySHA:string;mode:string;geoLengthM:number;endpoints:{west:RailVec;east:RailVec};
  routeGrant:boolean;linkIds:string[];physicalCaps:string[];cuts:Parameters<typeof prepareReturnTerrainParts>[0];
  sharedOrigins:SharedOrigin;eastProfileSharedOrigin?:SharedOrigin;sections:Section[]};
 type Lane=RailLine["routes"]["main"];
@@ -23,6 +23,8 @@ function approach(port:OldMouth):Lane{
 }
 export const closedReturnSourceSHA="ece9a83632874055b21f231c16c3babc636973ab26e451ef5a2c4ce927c5c70c";
 export const closedReturnR2SourceSHA="ce333baa5fb565369404baa2b4c8e422e024e1c2f29bb7b5abdf04a68b5e820f";
+export const closedReturnWeldSHA="33c3546382de0fc80de75d4b37e500555c8a88d14a4898dff21b6969fe6b0868";
+const coherentFrame:RailVec=[192,16,192];
 const eastProfileIDs=[
  "m02.return.s43-next.head.11.-0.53","m02.return.s43-next.head.11.0.53",
  "m02.return.s43.outer.head-0.-0.53","m02.return.s43.outer.head-0.0.53"
@@ -35,7 +37,7 @@ const cap=new Set(["closed-physical-engineering-stop","visible-and-collidable-se
 export async function prepareUnifiedReturn(bytes:ArrayBuffer,height:(x:number,z:number)=>number){
  if(bytes.byteLength<800000||bytes.byteLength>6_000_000)block("unexpected archive byte count");
  const sha=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",bytes)),x=>x.toString(16).padStart(2,"0")).join("");
- const profileR2=sha===closedReturnR2SourceSHA;
+ const welded=sha===closedReturnWeldSHA,profileR2=welded||sha===closedReturnR2SourceSHA;
  if(!profileR2&&sha!==closedReturnSourceSHA)block("wrong isolated containment geometry");
  const j=JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(bytes)) as Source;
  if(j.schema!=="windstars.m02.return.closed-geometry.v1"||j.mode!=="CLOSED_NO_VEHICLE"||
@@ -62,13 +64,22 @@ export async function prepareUnifiedReturn(bytes:ArrayBuffer,height:(x:number,z:
  for(const group of [j.sharedOrigins,...(east?[east,rev3Reference]:[])])
    for(const id of group.partIds){if(refs.has(id))block("duplicate steel origin owner "+id);refs.set(id,group.origin);}
 
+ if(welded?j.pineWeldSHA!=="a7b98b4cf5be5c669e669e410c620f9c66cfe47f2616acf56c937dd97230c82a":!!j.pineWeldSHA)
+   block("incorrect pine steel witness identity");
  const physical=new Set<string>(),foundCaps=new Set<string>(),seenEdges=new Set<string>();
  const compiled=j.sections.map(s=>{
    const owner=s.id,heads:string[]=[];
    const groups=s.partGroups.map(parts=>{
      for(const p of parts){
        if(physical.has(p.id))block("duplicate physical component "+p.id);
-       physical.add(p.id);if(cap.has(p.role))foundCaps.add(p.id);if(head.has(p.role))heads.push(p.id);
+       physical.add(p.id);if(cap.has(p.role))foundCaps.add(p.id);if(head.has(p.role)){
+         heads.push(p.id);
+         if(welded){
+           if(p.positions.some((x,i)=>Math.fround(Math.fround(x)-coherentFrame[i%3])+coherentFrame[i%3]!==Math.fround(x)))
+             block("precision frame would change a verified world vertex "+p.id);
+           refs.set(p.id,coherentFrame);
+         }
+       }
      }
      return prepareReturnMeshes(parts);
    });
@@ -79,7 +90,7 @@ export async function prepareUnifiedReturn(bytes:ArrayBuffer,height:(x:number,z:
     edges:s.edges,limits:{grade:.16,radiusM:6,bankDeg:0}};
    return {owner,groups,heads,run};
  });
- if(physical.size!==6441||foundCaps.size!==22||new Set(j.physicalCaps).size!==22||
+ if(physical.size!==(welded?6439:6441)||foundCaps.size!==22||new Set(j.physicalCaps).size!==22||
    j.physicalCaps.some(id=>!foundCaps.has(id))||[...refs.keys()].some(id=>!physical.has(id)))
    block("incomplete stable components or held barriers");
  const cuts=prepareReturnTerrainParts(j.cuts,height);
@@ -93,7 +104,7 @@ export async function prepareUnifiedReturn(bytes:ArrayBuffer,height:(x:number,z:
     {id:b.run.ends.start,revision:b.run.revision,geometrySha256:b.run.geometrySha256}]);
  });
  return {sha,metres:m.lengthM,compiled,fits,caps:j.physicalCaps,cuts,endpoints:j.endpoints,
-   refs,traffic:false as const};
+   refs,welded,traffic:false as const};
 }
 function assertPoint(a:RailVec,b:RailVec){return Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2])<.001;}
 
@@ -103,7 +114,7 @@ function assertPoint(a:RailVec,b:RailVec){return Math.hypot(a[0]-b[0],a[1]-b[1],
 export function mountUnifiedReturnClosed(scene:T.Scene,world:R.World,p:Awaited<ReturnType<typeof prepareUnifiedReturn>>){
  const objects=new Map<string,R.Collider>(),authoredVisualCaps=new Map<string,T.Object3D>(),byHandle=new Map<number,string>();
  for(const s of p.compiled)for(const group of s.groups){
-   const m=mountReturnMeshes(scene,world,group,true,p.refs);
+   const m=mountReturnMeshes(scene,world,group,true,p.refs,p.welded);
    for(const pair of m.colliders){objects.set(...pair);byHandle.set(pair[1].handle,pair[0]);}
    for(const mesh of m.root.children)if(p.caps.includes(mesh.name))authoredVisualCaps.set(mesh.name,mesh);
  }
@@ -124,6 +135,29 @@ export function mountUnifiedReturnClosed(scene:T.Scene,world:R.World,p:Awaited<R
  for(const f of p.fits){acc+=f.before.lengthM;jointOffsets.push(p.metres-acc);}
  const routeTrack=new Set(p.compiled.flatMap(s=>s.heads).map(id=>objects.get(id)!));
  const measured=compileFixedRailLane("main",p.compiled.flatMap(s=>s.run.edges),.16,6,0);
+ const jointProofs=p.welded?[
+   ...[-.53,.53].map(side=>({m:19.22564735864496,side,owners:Array(2).fill("m02.return.jade-bank-pine-gap.steel.continuous-10-11."+side) as [string,string]})),
+   {m:77.81783657446256,side:-.53,owners:["m02.return.fold-final.head.16.0.53","m02.return.fold-final.head.17.0.53"] as [string,string]},
+   {m:227.8408947830677,side:-.53,owners:["left-rail","m02.mid-east-outlet.head.0.-0.53"] as [string,string]},
+   {m:227.8408947830677,side:.53,owners:["right-rail","m02.mid-east-outlet.head.0.0.53"] as [string,string]},
+ ]:[];
+ const wheelProof=new R.Cylinder(.0655,.16),wheelAxle=new T.Quaternion().setFromAxisAngle(new T.Vector3(1,0,0),Math.PI/2);
+ function localWitness(at:number,side:number){
+   const setup=jointProofs.find(q=>q.side===side&&Math.abs(q.m-at)<=.00007);if(!setup)return false;
+   const w=(s:number)=>{const f=railFrame(measured.at(s));return {f,p:f.p.clone().addScaledVector(f.right,side)};};
+   const y=new T.Vector3(0,1,0),d=y.clone().negate(),{f,p}=w(at);
+   for(const [i,id] of setup.owners.entries()){
+     const c=objects.get(id);
+     if(!c||!routeTrack.has(c)||!c.isValid()||!c.isEnabled()||c.isSensor()||world.getCollider(c.handle)!==c)return false;
+     const owns=(x:R.Collider)=>x.handle===c.handle;
+     const origin=w(at+(i===0?-.002:.002)).p.addScaledVector(y,.38);
+     const face=world.castRayAndGetNormal(new R.Ray(origin,d),.29,true,undefined,undefined,undefined,undefined,owns);
+     if(!face||face.normal.y<.92||Math.abs(face.timeOfImpact-.174)>.024)return false;
+     const hit=world.castShape(p.clone().addScaledVector(f.u,.54),f.q.clone().multiply(wheelAxle),d,wheelProof,0,.29,true,undefined,undefined,undefined,undefined,owns);
+     if(!hit||hit.normal1.y<.92||Math.abs(hit.time_of_impact-.174)>.024)return false;
+   }
+   return true;
+ }
  function witnessReturningWheels(m:number){
    let samples=0,maxM=0;
    const y=new T.Vector3(0,1,0),down=y.clone().negate();
@@ -136,9 +170,9 @@ export function mountUnifiedReturnClosed(scene:T.Scene,world:R.World,p:Awaited<R
       const hit=world.castRayAndGetNormal(new R.Ray(origin,down),.29,true,undefined,undefined,undefined,undefined,c=>routeTrack.has(c));
       samples++;
       const error=hit?Math.abs(hit.timeOfImpact-.174):Infinity;
-      if(!hit||hit.normal.y<.92||error>.024)return {ready:false,samples,maxM,atM:q,side,xyz:origin.toArray(),
+      if(hit?(hit.normal.y<.92||error>.024):!localWitness(p.metres-q,side))return {ready:false,samples,maxM,atM:q,side,xyz:origin.toArray(),
         owner:hit?byHandle.get(hit.collider.handle):null,missing:!hit};
-      maxM=Math.max(maxM,error);
+      if(Number.isFinite(error))maxM=Math.max(maxM,error);
    }
    return {ready:true,samples,maxM};
  }

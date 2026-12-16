@@ -32,7 +32,7 @@ if(!["","1"].includes(labS43)||labS43&&(!manualGLift||
 const returnCold=process.env.WS_U01_RETURN_COLD??"";
 const returnPilot=process.env.WS_U01_RETURN_MOUTH_PILOT??"";
 if(returnCold&&(!labS43||process.env.WS_U01_S43_NEXT||process.env.WS_U01_WEST_CHAIN||
-  process.env.WS_U01_JADE_BANK_NEXT||returnCold!==(returnPilot==="lap"?"ce333baa5fb565369404baa2b4c8e422e024e1c2f29bb7b5abdf04a68b5e820f":"ece9a83632874055b21f231c16c3babc636973ab26e451ef5a2c4ce927c5c70c")))
+  process.env.WS_U01_JADE_BANK_NEXT||returnCold!==(returnPilot==="lap"?"33c3546382de0fc80de75d4b37e500555c8a88d14a4898dff21b6969fe6b0868":"ece9a83632874055b21f231c16c3babc636973ab26e451ef5a2c4ce927c5c70c")))
  throw Error("Unified return verification must be explicit, closed, exact, and not duplicate either existing segment");
 if(returnPilot&&(!["s43","both","lap"].includes(returnPilot)||!returnCold))throw Error("Dry engineering receiver requires the exact complete built closure");
 const s43next=process.env.WS_U01_S43_NEXT??"",s43withhold=process.env.WS_U01_S43_NEXT_WITHHOLD??"";

@@ -46,7 +46,7 @@ try{
  if(coldInput){
    const data=read(coldInput),name="v01f/return-closed.json",to=join(pub,name),fingerprint=sha(data);
    if(process.env.WS_U01_RETURN_MOUTH_PILOT==="lap")
-     assert.equal(fingerprint,"ce333baa5fb565369404baa2b4c8e422e024e1c2f29bb7b5abdf04a68b5e820f","latest isolated operating trial requires the validated east profile");
+     assert.equal(fingerprint,"33c3546382de0fc80de75d4b37e500555c8a88d14a4898dff21b6969fe6b0868","latest isolated operating trial requires the validated east profile");
    else assert.equal(fingerprint,"ece9a83632874055b21f231c16c3babc636973ab26e451ef5a2c4ce927c5c70c");
    assert(g&&process.env.WS_U01_G_MANUAL_LIFT==="1"&&process.env.WS_U01_G_S43==="1");
    mkdirSync(dirname(to),{recursive:true});write(to,data,{flag:"wx",mode:0o600});

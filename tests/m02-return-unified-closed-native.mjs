@@ -23,7 +23,7 @@ try {
  const source=await prepareUnifiedReturn(bytes,height),world=new R.World({x:0,y:-9.81,z:0}),scene=new Scene();
  const receipt=mountUnifiedReturnClosed(scene,world,source);
  console.log(JSON.stringify({...receipt,cuts:{geometryBoundToWorld:source.cuts.cells,maxY:source.cuts.maxY,applied:false}},null,2));
- assert.equal(receipt.physicalObjects,6441);assert.equal(receipt.heldFixtures.length,22);assert.equal(receipt.seams.length,29);
+ assert.equal(receipt.physicalObjects,source.welded?6439:6441);assert.equal(receipt.heldFixtures.length,22);assert.equal(receipt.seams.length,29);
  assert(receipt.seams.every(q=>q.proved&&q.negativeWhenMissingMate),"physically distinct closed seams must have both native owners");
  assert.equal(receipt.authorized,false);
  if(process.env.WS_RETURN_DENSE==="1"){
@@ -36,6 +36,16 @@ try {
    }
    console.log(JSON.stringify({phase:"first native complete running-head survey; no motion and no cap changes",steps,samples,maxM,holds},null,2));
    assert.equal(holds.length,0,"preserve first unsupported native axle");
+ }
+ if(source.welded){
+   const centers=[19.22564735864496,77.81783657446256,227.8408947830677],misses=[];
+   let cases=0;
+   for(const m of centers)for(const axle of [-.78,.78])for(let i=-500;i<=500;i++){
+      const q=receipt.witnessReturningWheels(receipt.metres-(m+i*1e-7)-axle);cases++;
+      if(!q.ready)misses.push(q);
+   }
+   console.log(JSON.stringify({phase:"production native strict welded and nominal two-owner actual axle phases",cases,count:misses.length,first:misses.slice(0,4)},null,2));
+   assert.equal(misses.length,0);
  }
  if(process.env.WS_RETURN_SHELL==="1"){
    const {compileFixedRailLane}=await vite.ssrLoadModule("/src/cartography/rail-line.ts");
