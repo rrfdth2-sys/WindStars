@@ -1,0 +1,138 @@
+{
+  "schema": "windstars.m02.jade-west-return.rev2.handoff.v1",
+  "status": "HOLD awaiting unchanged-physics actual Web round trip; no admission or loop",
+  "productionCandidate": {
+    "scope": "ISOLATED WEB ONLY",
+    "source": {
+      "world": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+      "earlierWeb": "7018579ea37abc4e4d3e8cd30276fe41e3ceaf8f12e7c5b17925ddaa158d92d7",
+      "jadeReturn": true,
+      "jadeGeometry": "2245bee6f908f51fa99b16ec0e435e4ae42f91894bdec0753332222953e984e1",
+      "route": "01af9ed62078c029e11bfd8a07ad72c369e1d1c43675b3fe5d9fff90faa91c0f",
+      "surveyedWorks": "608833946ec505734f42bc4bec630bf36076318c0095e8411c67459154be0c6f"
+    },
+    "result": {
+      "files": 77,
+      "bytes": 20801516,
+      "sha256": "29ca5ac1318b815f2db24bddc654d877c8a6a243ebe5854aabe293216a035491"
+    },
+    "android": "NOT RUN",
+    "signing": "NOT RUN"
+  },
+  "source": "92a793db99d9084f38116ad8b87c5e31ccc1e13c",
+  "observedExactBaselineCollision": "309c5666e2750d09f00f5647d62c48bbb4544a42",
+  "nativeColliderBidir": {
+    "observedBody": {
+      "kind": "Rapier cylinder",
+      "at": [
+        164.01260375976562,
+        8.162016868591309,
+        206.6937255859375
+      ],
+      "radius": 1.357983946800232,
+      "halfHeight": 1.1620172262191772
+    },
+    "exactWebDiagnosis": "495d7236b5ba5ad2db9eafd7c4e7a803243982d6ca8998760c2e8cb55367c71a",
+    "before": {
+      "n": 150,
+      "queries": 7782,
+      "first": {
+        "dir": -1,
+        "s": 30.025473901917103,
+        "vehicleS": 30.264980074756608,
+        "x": 165.94401548927573,
+        "toi": 0.8036505579948425
+      },
+      "last": {
+        "dir": -1,
+        "s": 30.344424519201052,
+        "vehicleS": 32.49998007475661,
+        "x": 166.26076645848775,
+        "toi": 0.9923302531242371
+      },
+      "direct": [
+        [
+          30.315492255979247,
+          0.9267727136611938,
+          {
+            "x": 164.5001220703125,
+            "y": 8.413833618164062,
+            "z": 205.42626953125
+          },
+          {
+            "x": -1.7000000476837158,
+            "y": -1.024999976158142,
+            "z": 1.1449999809265137
+          }
+        ]
+      ],
+      "seam": 31.084980074756597,
+      "r": 6.509967921915406,
+      "g": 0.12268913551497168
+    },
+    "after": {
+      "n": 0,
+      "queries": 8406,
+      "direct": [],
+      "seam": 31.10903610252798,
+      "r": 13.558652544285055,
+      "g": 0.125
+    },
+    "castMarginM": 0.022,
+    "spanLookaheadM": 2.1555555555555554,
+    "vehicleHalf": [
+      1.7,
+      1.025,
+      1.145
+    ],
+    "updatedApproachLip": {
+      "northTrimM": 0.22,
+      "fullMinWidthM": 2.14,
+      "wheelAndEnvelopeUnchanged": true
+    }
+  },
+  "geometry": {
+    "oldIdsPreserved": true,
+    "metres": 31.109036102527988,
+    "minTurnRadiusM": 6.153755065351987,
+    "maxGrade": 0.125,
+    "deepestWaterClearanceM": 6.767621903307369,
+    "westEndpoint": [
+      136,
+      8.62,
+      203.62
+    ],
+    "westEndpointClosed": true,
+    "changes": "first 6m axis shift via 0.86m local envelope, 3m ease returns to original bridge alignment, narrow only dry north deck lip by 220mm (width remains 2.14m); no old objects, terrain or water moved"
+  },
+  "protectedPedestrian": {
+    "oldBank": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "westBank": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "runtimeScope": "isolated native Rapier only"
+  },
+  "typecheck": "PASS tsc --noEmit",
+  "nextTest": {
+    "environment": {
+      "WS_M02_RETURN_START": "old-platform-save",
+      "WS_M02_RETURN_WALL_SCALE": "8",
+      "CHROMIUM_BIN": "<headless executable>"
+    },
+    "command": "node tests/m02-jade-west-return-touch.mjs <exact production web> <pinned districts.json> <new evidence folder>",
+    "queue": "Wait for U01 full 512m Web regression to relinquish sole Chromium; do not compete.",
+    "gates": "actual new seam traversal in both directions, entire stop and west access, closed-end control, reversal and legacy v2 custody"
+  },
+  "android": "NOT RUN",
+  "signing": "NOT RUN"
+}
