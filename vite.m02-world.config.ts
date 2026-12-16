@@ -29,10 +29,12 @@ const privateFlora=process.env.WS_U01_FLORA_INSTANCES;
 const floraPin=process.env.WS_U01_FLORA_SHA256;
 const sealedNativeFlora=privateFlora?realpathSync(privateFlora):null;
 const v2copy=process.env.WS_U01_V2_COPY??"";
+const fieldMargin=floraPin==="05ed1640f07ff2b53d984402b32820d9be3aca64f696ddf76f58f08931abfd53";
+if(fieldMargin&&(process.env.WS_U01_G!=="1"||v2copy!=="1"))throw Error("Field margin requires the pinned private G copy");
 if(!["","1"].includes(v2copy)||v2copy&&(!joint||!regional||!sealedNativeFlora||
   process.env.WS_U01_SIGHT!=="1"||process.env.WS_U01_NORTH!=="1"||
-  floraPin!=="6dfcb5e33583a30bc7e730e3010c4a9a2188f3e94e620caf76ce272f26685b5c"))
-  throw Error("U01 v2 copy trial requires exact F configuration");
+  (!fieldMargin&&floraPin!=="6dfcb5e33583a30bc7e730e3010c4a9a2188f3e94e620caf76ce272f26685b5c")))
+  throw Error("U01 v2 copy trial requires exact F or G field configuration");
 if(sealedNativeFlora){
   const flora=readFileSync(sealedNativeFlora);
   if(!dual||pin!=="5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4"||

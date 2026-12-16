@@ -6,6 +6,7 @@ import {createServer} from "vite";
 const sha=b=>createHash("sha256").update(b).digest("hex");
 const json=p=>JSON.parse(read(p));
 export const sourceWorld="5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4";
+export const preservedEast="6dfcb5e33583a30bc7e730e3010c4a9a2188f3e94e620caf76ce272f26685b5c";
 const trackRoots={
  "creekwind-south":"608833946ec505734f42bc4bec630bf36076318c0095e8411c67459154be0c6f",
  "village-south-extension":"71a327b36555d3aeaa1c454c524d175e66b63a0b9398a961216e738c8d71f1b2",
@@ -14,8 +15,21 @@ const trackRoots={
 export async function makeSurfaceFlora(fieldRoot,recipePath,prefix,config={verify:true}) {
   const sourceBytes=read(join(fieldRoot,"districts.json"));
   assert.equal(sha(sourceBytes),sourceWorld,"not the reviewed simultaneous dual-service field");
-  const base=JSON.parse(sourceBytes), d=base.find(d=>d.id==="creekwind");
-  assert(d?.exterior?.tributary);
+  const frozen=JSON.parse(sourceBytes), original=frozen.find(d=>d.id==="creekwind");
+  assert(original?.exterior?.tributary);
+  const previous=config.previous?read(config.previous):null;
+  const preserved=previous?JSON.parse(previous):[];
+  if(previous) {
+    assert.equal(sha(previous),preservedEast,"wrong original east scene stage");
+    assert.equal(preserved.length,33);
+    assert.deepEqual(config.regional?.map(x=>x.name),
+      ["silver-ridge","tide-ledge","mirror-lake","north-ring","silver-foothills","jade-west-return"],
+      "additional batches must know every active G worksite");
+  }
+  // Candidate records are included only in authoring occupancy and culling.
+  // The district sent to the browser has never been modified.
+  const base=frozen.map(a=>a===original?{...a,features:[...a.features,...preserved]}:a);
+  const d=base.find(d=>d.id==="creekwind");
   const draft=json(recipePath), plots=json("studio/examples/creekwind-layout.json");
   const sites=[
     ...plots.plots.map(p=>({id:p.id,center:p.center,
@@ -23,10 +37,24 @@ export async function makeSurfaceFlora(fieldRoot,recipePath,prefix,config={verif
     ...plots.reserves
   ];
   const rail=[];
-  for(const [key,pin] of Object.entries(trackRoots)){
-    const b=read("studio/examples/m02/"+key+".earthwork.json");
+  // Reuse the actual sealed stripping and bridge parts as geographic
+  // exclusions. Geometry-only sites (Jade West) do not have earthwork files.
+  const guarded=config.regional??[];
+  const guards={...trackRoots,...Object.fromEntries(guarded.map(p=>[p.name,p.works??p.geometry]))};
+  for(const [key,pin] of Object.entries(guards)){
+    const geometry=guarded.find(p=>p.name===key)?.geometry;
+    const b=read("studio/examples/m02/"+key+(geometry?".geometry.json":".earthwork.json"));
     assert.equal(sha(b),pin,"movable work must supply current rail guard");
-    for(const s of JSON.parse(b).strips)rail.push(s.rows);
+    const data=JSON.parse(b),earth=geometry?data.construction:data;
+    for(const s of earth.strips)rail.push(s.rows);
+    if(geometry){
+      assert.equal(key,"jade-west-return");
+      for(const stop of earth.stops)rail.push(stop.approach.rows);
+      for(const part of earth.parts){
+        const r=Math.hypot(part.widthM,part.depthM)*.5;
+        rail.push([part.from,part.to].map(([x,y,z])=>({left:[x-r,y,z],right:[x+r,y,z]})));
+      }
+    }
   }
   const glb=read(join(fieldRoot,"web/scenery.glb"));
   assert.equal(glb.toString("ascii",0,4),"glTF");
@@ -65,6 +93,12 @@ export async function makeSurfaceFlora(fieldRoot,recipePath,prefix,config={verif
     assert.equal(JSON.stringify(base),before,"base must remain read-only");
     const stripped=res.districts.map(a=>a.id===d.id?{...a,features:a.features.slice(0,d.features.length)}:a);
     assert.deepEqual(stripped,base,"old terrain, roads, water, regions and structures are immutable");
+    assert.deepEqual(res.districts.map(a=>a.id===d.id?{...a,features:a.features.slice(0,original.features.length)}:a),
+      frozen,"original world and first batch must not move");
+    if(previous) {
+      const before=JSON.stringify(res.districts.find(a=>a.id===d.id).features.slice(original.features.length,d.features.length))+"\n";
+      assert.equal(sha(before),preservedEast,"existing 33 locations or material keys changed");
+    }
     const issued=JSON.stringify(res.districts)+"\n";
     const deterministic=JSON.stringify(deploySurfaceFlora(base,draft,sites,rail).districts)+"\n";
     assert.equal(issued,deterministic);
@@ -86,15 +120,17 @@ export async function makeSurfaceFlora(fieldRoot,recipePath,prefix,config={verif
         assert.throws(()=>deploySurfaceFlora(base,bad,sites,rail),want,name);negatives.push(name);
       }
     }
-    const instances=JSON.stringify(res.features)+"\n";
+    const instances=JSON.stringify([...preserved,...res.features])+"\n";
     const report={schema:"windstars.u01.surface-flora.receipt/1",sourceWorld,recipeSha256:sha(read(recipePath)),
-      worldOverlaySha256:sha(issued),instancePayloadSha256:sha(instances),sameInputRepeat:true,protectedFieldsByteSemantics:"unchanged after removing exactly the additions",
+      worldOverlaySha256:sha(issued),instancePayloadSha256:sha(instances),sameInputRepeat:true,
+      ...(previous?{preservedPayload:{sha256:preservedEast,count:33},combinedInstances:33+res.features.length}:{}),
+      protectedFieldsByteSemantics:"unchanged after removing exactly the additions",
       scenes:{stockSceneryGlbSha256:sha(glb),textureObjectsAdded:0,actualNewInstanceTriangles:measured,
         sourceUnits:budgetRecords,
         maximumAffectedBatchDraws:res.report.nativeCells.reduce((n,s)=>n+observed[s.split("/")[0]].geometryMaterialPrimitives,0),
         existingImageUnique:[...new Set(budgetRecords.flatMap(v=>v.imageIds))].sort((a,b)=>a-b),
         book:"Asset totals are instance costs, not new package binaries. Actual before/after render counts in touch receipt."},
-      activeRailGeometry:trackRoots,negativeCases:negatives,...res.report,
+      activeRailGeometry:guards,negativeCases:negatives,...res.report,
       changes:res.features,release:"NOT RUN; no automatic admission",android:"NOT RUN"};
     write(prefix+".districts.json",issued,{flag:"wx",mode:0o600}); // audited counterfactual, never the runtime field
     write(prefix+".instances.json",instances,{flag:"wx",mode:0o600});

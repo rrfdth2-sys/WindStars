@@ -1,0 +1,87 @@
+{
+  "schema": "windstars.forge.surface-flora-batch/1",
+  "id": "u01-field-west-margin",
+  "units": "metres",
+  "district": "creekwind",
+  "seed": 304962,
+  "minimumOnGround": 16,
+  "budget": {
+    "triangles": 18000,
+    "maxSourceDeltaBytes": 0
+  },
+  "clearance": {
+    "waterBankM": 2.3,
+    "roadM": 0.78,
+    "railM": 3.2,
+    "worldEdgeM": 1.8,
+    "gradeMax": 0.23
+  },
+  "groups": [
+    {
+      "id": "u01-field-shelter",
+      "kind": "grassland",
+      "center": [
+        308.5,
+        107.85
+      ],
+      "radius": 2.6,
+      "count": 9,
+      "spacing": 1.06,
+      "scale": [
+        0.31,
+        0.57
+      ],
+      "pattern": "ridge",
+      "margin": 0.75,
+      "models": [
+        "Fern_1",
+        "Fern_1",
+        "Bush_Common_Flowers"
+      ]
+    },
+    {
+      "id": "u01-field-hollow",
+      "kind": "grassland",
+      "center": [
+        310.65,
+        105.2
+      ],
+      "radius": 3.15,
+      "count": 8,
+      "spacing": 1.02,
+      "scale": [
+        0.21,
+        0.44
+      ],
+      "pattern": "ridge",
+      "margin": 0.75,
+      "models": [
+        "Fern_1",
+        "Fern_1",
+        "Flower_3_Group"
+      ]
+    },
+    {
+      "id": "u01-field-sunbreak",
+      "kind": "flowers",
+      "center": [
+        312.25,
+        102.4
+      ],
+      "radius": 2.45,
+      "count": 7,
+      "spacing": 1.13,
+      "scale": [
+        0.24,
+        0.48
+      ],
+      "pattern": "ridge",
+      "margin": 0.75,
+      "models": [
+        "Flower_3_Group",
+        "Fern_1",
+        "Bush_Common_Flowers"
+      ]
+    }
+  ]
+}
