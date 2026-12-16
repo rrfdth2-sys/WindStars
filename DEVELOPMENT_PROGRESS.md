@@ -534,3 +534,9 @@ or an Android benchmark. Old-map B24 geometry and storage untouched.
 - 保存 D 行进遮挡原始负例。E 和 F 的相同静止座位 s=3.600m 对比：F 命中 4 个真实树叶面，视距由 6.25m 缩至 3.541m；过树后 s=11.460m 实际恢复 6.25m。未动树、未改碰撞、未让树永久透明。原走路相机未介入；当班车辆巡航、开关地图并取消至停止，其他四车未动。非全线、非全气候验证。
 - F 同一生产 Web（81 份 21,004,307B）三组独立 v2 旧档：桥下触屏潜游 4.151m；L−1 走 1.156m 后重载；碧峡换档位最大偏移 5.49mm、重载误差 1.43mm，实测蓄力松手及飞行攻击下落 13.113m。非乘坐观察未触发树遮挡修正。原槽不改。Web 原生版本接口返回 404，正确显示不可用，不能据此宣称 Android 兼容。
 - 见 checks/u01/{scope-f,rider-sight,player-f}.json。沿用 D/E 的 m02-world-ride，WS_U01_REGIONAL_TEST=jade-south 加 WS_U01_SIGHT_TEST=base（E）或 fixed（F）。node tools/u01-sight-receipt.mjs "$OUT" NEW.json "$OUT"/f1-control "$OUT"/f2-fixed。原双线、D 观察结果哈希逐份重放一致，D 原始数据冒充 F 已被拒绝。手机/持久存档迁移/签发未执行。
+
+### U01 F Android 原生版本与私有未签输入
+- 固定 Web 1b49c75c，原生桥 45959a05（B25 Game.java 逐字节回接，编译 DEX 与已签 B25 完全一致），测试入口 cacaa540。见 checks/u01/android-f-probe.json、continuous-f.json、android-f-local.json。B25 的 e14fedac… 是原未签输入，e391b257… 才是已签参考。仅只读验签，不调用签发，不访问密钥。
+- 真实生产 Web 单次连续触摸：草原→溪风村→两房→农田→同一木桥双向→原草原，31 段/6 次交互/2586 个雷达位置，512.323m，最大采样间位移 0.462m，首末存档三维点差 0.056m。41 份私有资产逐件匹配。两份正式槽哨兵不变。纯触屏，合成 v2，版本接口使用与 aapt2 身份匹配的替身；不是 Android 实测。
+- 仅本机未签检查件，art.windstars.realm.release 0.4.0 B26 (min 26 / target 35)。AAPT2 清单只变 versionCode，原无联网权限；14479172 字节，SHA-256 42094b6a7768b0695432d5052282929f95cf4730d9731c6f4e93116970ccd9ea，解包 81/81 与 F 全部等字节，16KiB 对齐、验签拒绝。未签名，不可安装、不可分发。未交付到设备。安装、存储迁移与进程重启、帧时、内存、发热、实体振动均 NOT RUN。sessionStorage 隔离不是正式持久化，三外壳与原 38 件仍须按用途正式准入，发行 HOLD。
+- 复现：沿用 F 编译环境。将通过身份校验的 B25 工程 b5f3f4df 指为 RC，旧已签 APK 指为 WS_B25_SIGNED，准备 SDK 35.0.0 的 BUILD_TOOLS_DIR、ANDROID_JAR 和 ECJ_JAR，DEST 为仓库外空私有目录 (0700)。先 node tests/u01-f-unsigned-qa.mjs probe "$DEST" "$OUT" "$RC"；CHROMIUM 指向既有浏览器，node tests/u01-village-touch.mjs "$OUT" "$FIELD/districts.json" u1；仅完整通过后 node tests/u01-f-unsigned-qa.mjs unsigned "$DEST" "$OUT" "$RC" u1。缺失原始轨迹或行程 HOLD 时未签流程拒绝。回滚只需停用隔离候选，签名 B25 未改动。
