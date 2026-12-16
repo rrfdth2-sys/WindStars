@@ -1,0 +1,95 @@
+{
+  "schema": "windstars.m02.g.return-throat.clearance.v1",
+  "disposition": "HOLD",
+  "gameplay": "NOT RUN",
+  "authorizedEdges": [],
+  "source": {
+    "stockG": "46f499a44cf0d5c1e351146d0208be9ed35df60b",
+    "geometricCandidate": "a33421e56a50813be62f84c04d75abdb43a647a4",
+    "originalSurveyHarness": "a94cebf867cdc849909b0eb49bdea66bca8225bd"
+  },
+  "actualRapier": {
+    "result": "PASS native static negative; live switch and construction HOLD",
+    "candidateSha256": "bddd378b4ddd62de191cc414cf437ba4365a70de8b13ebe3185833625f977102",
+    "oldRailSha256": "855bdc1f1ab92851ec12696c6cce466111e628f85b4bc2c8eb363c727dc0881d",
+    "stockSegments": 464,
+    "branchSegments": 68,
+    "sharedDuplicatedSegments": 6,
+    "wingFrogCollisions": [
+      {
+        "existing": "m02.meadow-jade.upper.17",
+        "branch": "m02.return.upper.14.west.branch",
+        "candidateRailHead": [
+          227.35972150417513,
+          29.88361813891121,
+          174.94728627040956
+        ],
+        "existingRailHead": [
+          227.29207011321813,
+          29.892587476535496,
+          175.0876285455003
+        ]
+      },
+      {
+        "existing": "m02.meadow-jade.upper.17",
+        "branch": "m02.return.upper.14.west.branch",
+        "candidateRailHead": [
+          227.2427641422575,
+          29.891877624024033,
+          175.29732302059875
+        ],
+        "existingRailHead": [
+          227.29207011321813,
+          29.89575540337395,
+          175.4179119863591
+        ]
+      },
+      {
+        "existing": "m02.meadow-jade.upper.17",
+        "branch": "m02.return.upper.14.west.branch",
+        "candidateRailHead": [
+          227.2427641422575,
+          29.891877624024033,
+          175.29732302059875
+        ],
+        "existingRailHead": [
+          227.29207011321813,
+          29.892587476535496,
+          175.0876285455003
+        ]
+      }
+    ],
+    "collisionPairs": 18,
+    "separatedControlSegments": 19,
+    "shiftControlM": 0.3,
+    "host": "NOT RUN"
+  },
+  "allowedTradeoff": "Neither add a second running surface nor remove stock support. Sign/indicator is not mechanical proof.",
+  "smallestReplaceableInterface": {
+    "sharedExistingThroat": "m02.meadow-jade.upper.14",
+    "observedFrogSpan": "m02.meadow-jade.upper.17",
+    "inputs": [
+      "pinned old gauge/head/formation and audited crop interval",
+      "single replacement frog, complete sleepers/support and dry bearing survey",
+      "two independently measured seated blade positions from Rapier bodies",
+      "independent lock-pin penetration readback",
+      "actual full occupancy and directional route ID"
+    ],
+    "output": "allow movement only if demanded rail/approach direction equals settled blade, physical positive pin, all incoming rail endpoints measured and known; while occupied prohibit change",
+    "neverAdmit": [
+      "duplicate running surface",
+      "unknown blade feedback",
+      "missing pin or support",
+      "moving/occupied selector",
+      "wrong approach direction",
+      "unconnected external arm"
+    ],
+    "rollback": "restore exact old rail pieces from pinned stock source; topology, outer ports and all incumbent assets stay unchanged"
+  },
+  "blockingReason": "Existing G only has immutable native rails here. M01 junctionActuation is animated pointer position, not independently locked physical blades/frog. No verified 1.06m replacement cassette or supported stock/branch roadbed currently exists at this site; installing the candidate directly collides.",
+  "run": "node tests/m02-upper-throat-stock-clearance.mjs",
+  "gameFilesChanged": false,
+  "defaultGChanged": false,
+  "android": "NOT RUN",
+  "signing": "NOT RUN"
+}
