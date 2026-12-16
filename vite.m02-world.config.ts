@@ -43,6 +43,15 @@ const s43frontFiles=[
 if(!["","farm","bridge"].includes(s43front)||s43front&&(!s43next||s43frontFiles.some(([id,sha],i)=>
    (i<2||s43front==="bridge")&&createHash("sha256").update(readFileSync(`studio/examples/m02/jade-s43-return-${id}.candidate.json`)).digest("hex")!==sha)))
  throw Error("S43 front requires exact sealed dry sections");
+// Structural source is part of the strict production build contract, not
+// merely a consequence of a later Rapier query. Refuse bad Forge bytes before
+// allocating a production browser or writing any candidate profile.
+if(s43front==="bridge"){
+ const {geometry}=JSON.parse(readFileSync("studio/examples/m02/jade-s43-return-s43-cw-ring-span.candidate.json","utf8"));
+ const invalid=geometry.parts.filter((p:{id:string;role:unknown;vertices:unknown[][]})=>
+  typeof p.role!=="string"||p.vertices.some(row=>row.length!==3||row.some(v=>!Number.isFinite(v))));
+ if(invalid.length)throw Error("S43 bridge refuses "+invalid.length+" malformed numeric Forge meshes; first "+invalid[0].id);
+}
 const jadeBank=process.env.WS_U01_JADE_BANK_NEXT??"",jadeWithhold=process.env.WS_U01_JADE_BANK_WITHHOLD??"";
 if(!["","1"].includes(jadeBank)||!["","1"].includes(jadeWithhold)||jadeWithhold&&!jadeBank||
   jadeBank&&(!joint||!dual||manualGLift||labS43||process.env.WS_U01_G!=="1"||
