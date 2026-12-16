@@ -1,0 +1,70 @@
+{
+  "schema": "windstars.m02.loaded-lift-east-meadow-through.v1",
+  "status": "PASS physical candidate full high viaduct both ways",
+  "scope": "real existing game production WebGL with actual landscape mobile touch; no registered rail transfer or automatic permission",
+  "sourceCommit": "015c59ec7b50ad5bce2dc81121a753a7e6d8f6c0",
+  "productionByteRebuild": {
+    "files": 77,
+    "bytes": 20934329,
+    "sha256": "912f784beaf5345892dd73829c78691b70c2f45f2f706e14615b2d41c6bb579f"
+  },
+  "selectedBrowserInventory": "28aa4ee568deed6f07aa4d80d6e6335154b60f48df0526f6f0c5bef8d5373a05",
+  "rawTest": {
+    "sha256": "0049f8c50f8c616c78abf3d5473ff2179067edd208081f94c9943f3f830ab153",
+    "events": 82,
+    "errors": []
+  },
+  "upperApproach": {
+    "forwardM": 81.91982057430627,
+    "reverseFromStationToDeckM": 84.69482,
+    "oldFalseStoppedM": 64.60182,
+    "actualStopM": 132.99867,
+    "actualStop": "m02.east-meadow",
+    "actualStopSpeedMps": 0,
+    "cartWorldStop": [
+      240.85101,
+      23.74,
+      137.78442
+    ],
+    "avatarRealPlatformFooting": [
+      241.58919,
+      24.25202,
+      139.6647
+    ],
+    "avatarCapsuleRestored": true,
+    "avatarGrounded": true,
+    "passedSameCartReboard": true,
+    "sameCartId": "m02.meadow-jade.loaded.cart",
+    "actualPinnedHighDeck": [
+      215.3,
+      28.15,
+      204.4
+    ],
+    "deckLogicalM": 48.30385,
+    "deckStopSpeedMps": 0,
+    "physicalPinsAtHandback": [
+      false,
+      true
+    ]
+  },
+  "rejects": {
+    "lowOfferedOnly": [
+      "m02.jade-south.east",
+      "m02.jade-south.west"
+    ],
+    "highOfferedOnly": [
+      "m02.east-meadow"
+    ],
+    "closedPhysicalHighGate": "PASS see loaded-lift-upper-approach-audit.json",
+    "noCrewTransferInMotion": "PASS tested direction and exit controls while moving did not release rail or avatar"
+  },
+  "originalSave": "PASS ordinary old save untouched; actual East Meadow L0 identity",
+  "saveRegion": "windstars.base.site.meadow",
+  "saveLayer": "L0",
+  "arrivalImageSha256": "2c9dee1e0cf6c673731fd53ad50ffed258b9e9407a19028443b85b2cd803d430",
+  "transferEvidence": "Combines this exact upper full route with the previous true two-way shaft + Jade descent proof 13dd7e8; this upper-focused test ends on the high deck rather than duplicating the descent.",
+  "Android": "NOT RUN",
+  "automatic": "CLOSED",
+  "signed": "NO",
+  "B25": "UNCHANGED"
+}
