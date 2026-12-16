@@ -1,0 +1,130 @@
+{
+  "schema": "windstars.m02.g.s43.native-dry-preflight.v1",
+  "sourceCommit": "3c176abd07f479e96cfe438c4cf66a4df63c0017",
+  "surveyToolCommit": "98f3e1710c5efcb0b5354d5ff60775f611ca9277",
+  "bridgeNotRetested": "1f6e8fe207c4413352b8f062a53c694908b760e7",
+  "result": "HOLD awaiting supported, actual running tongue and common-rail handoff",
+  "run": "node tests/m02-foothill-s43-dry-module.mjs <pinned G districts.json>",
+  "nextGate": {
+    "hardBlock": "The first 1.28 m shares and contacts stock running faces; later wheel samples clear, but this is not an installed branch or proof of moving tongue/guard support.",
+    "required": [
+      "one actual 1.06 m running tongue and common-to-branch transition with no duplicate stock rail",
+      "continuous supported wheel and flange path through both directions of the shared throat",
+      "independently lock the actual loaded tongue (fixture pin has not been coupled to running steel)",
+      "no new registry edge until forward and reverse real cart gameplay pass"
+    ],
+    "excluded": "No isolated orphan track, no outer route opening, no terrain dig or changes to G/B25."
+  },
+  "native": {
+    "result": "HOLD_NO_RUNNING_FROG",
+    "source": {
+      "terrain": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+      "candidate": "5f5974e08638741a7b9c1f745c054587e8486c4185f60a56ebbd93663ac800af",
+      "route": "01af9ed62078c029e11bfd8a07ad72c369e1d1c43675b3fe5d9fff90faa91c0f"
+    },
+    "gaugeM": 1.06,
+    "sharedCutWindowM": [
+      39.45,
+      64.55
+    ],
+    "branchSurveyM": 19.090119488982637,
+    "pads": [
+      {
+        "stationM": 6.363373162994212,
+        "datum": [
+          285.9886569225556,
+          22.520605956320484,
+          135.22021993390845
+        ],
+        "widthM": 1.1,
+        "heightM": 0.5674552986666761,
+        "footingRays": 9,
+        "minimumEmbedM": 0.021000000000000796,
+        "maxTopErrorM": 8.690402104605255e-7
+      },
+      {
+        "stationM": 9.545059744491319,
+        "datum": [
+          289.13517338174694,
+          22.147744469925826,
+          134.84175405720788
+        ],
+        "widthM": 1.1,
+        "heightM": 0.7410873425454554,
+        "footingRays": 9,
+        "minimumEmbedM": 0.021000000000000796,
+        "maxTopErrorM": 2.9115385302702634e-7
+      },
+      {
+        "stationM": 12.726746325988424,
+        "datum": [
+          292.36586434040015,
+          21.76231202738264,
+          134.32376832078626
+        ],
+        "widthM": 1.1,
+        "heightM": 0.9284383701560799,
+        "footingRays": 9,
+        "minimumEmbedM": 0.021000000000000796,
+        "maxTopErrorM": 8.617164795055032e-7
+      },
+      {
+        "stationM": 15.908432907485532,
+        "datum": [
+          295.640283952544,
+          21.344899984933686,
+          133.39976154452307
+        ],
+        "widthM": 1.1,
+        "heightM": 1.0240830827730427,
+        "footingRays": 9,
+        "minimumEmbedM": 0.021000000000000796,
+        "maxTopErrorM": 1.4629189948323074e-7
+      },
+      {
+        "stationM": 19.090119488982637,
+        "datum": [
+          298.77958923818875,
+          20.883449395402025,
+          131.70650291198888
+        ],
+        "widthM": 1.1,
+        "heightM": 1.0249118130045645,
+        "footingRays": 9,
+        "minimumEmbedM": 0.021000000000000796,
+        "maxTopErrorM": 7.946329816377329e-7
+      }
+    ],
+    "ownedStockSegments": 398,
+    "probeArmsUninstalled": true,
+    "overlapPairs": 15,
+    "beyondInitialSharedPairs": 0,
+    "beyondInitialRefs": [],
+    "commonOverlap": {
+      "count": 15,
+      "lastBranchM": 1.2800000000000007
+    },
+    "wheelEnvelopeBeyondCommon": {
+      "checks": 1208,
+      "hits": 0,
+      "first": null,
+      "last": null
+    },
+    "pinFixture": {
+      "dryPad": 0,
+      "physicalReadback": true,
+      "positivePositions": 2,
+      "negative": [
+        "not engaged",
+        "wrong route",
+        "wrong approach",
+        "actual occupancy"
+      ],
+      "runningAuthority": false
+    },
+    "routeConnections": [],
+    "productionWeb": "NOT RUN",
+    "android": "NOT RUN",
+    "signing": "NOT RUN"
+  }
+}
