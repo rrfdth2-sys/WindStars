@@ -1,0 +1,56 @@
+{
+  "schema": "windstars.u01.privacy-review/1",
+  "status": "PASS scoped Web launch, settings and original 50 mm location gate",
+  "source": "13f81b5b2d806a3ebfcde52e333844444477b1348708f020de06a832b87501bb",
+  "control": "27d3556589ae265228fb586fe81ade130aca8d2b9ae099fc56875a3d41978e23",
+  "trial": "4208da111f6f9a25f066cc4d2fb901157406667555b2e7b9790ca338e0a83643",
+  "rawUnalteredSHA": "0380759a57a7484722246099b2c256717730416d84e29c4a559e6b337ca796fa",
+  "originalColdLaunchComparison": "Raw HOLD preserved: two cold starts each passed but strict final-float equality did not. No common frame or elapsed-step count was imposed.",
+  "diagnosticExitBitEquality": {
+    "status": "HOLD",
+    "releaseGate": false,
+    "actualEqual": false,
+    "deltaM": 0.00008979743886057542
+  },
+  "distance": {
+    "criterionM": 0.05,
+    "firstM": 0.04600003051757763,
+    "fromFixtureAfterExitM": [
+      0.005269107019083509,
+      0.0053077401300702645
+    ]
+  },
+  "initialObservationExactlyEqual": true,
+  "originalUnchanged": true,
+  "originalPrivateDataUsed": false,
+  "initialCartCount": 5,
+  "viewportReadback": {
+    "viewport": [
+      844,
+      390
+    ],
+    "fullRGBMAE": [
+      1.6400291651476486,
+      1.4843328472475392,
+      1.4992799854174261
+    ],
+    "vineRegionXYXY": [
+      452,
+      135,
+      502,
+      216
+    ],
+    "vineRegionRGBMAE": [
+      0.044938271604938275,
+      0.07827160493827161,
+      0.0728395061728395
+    ],
+    "identicalScreenshot": false
+  },
+  "visualScope": "Same Silver Forest gate and camera from the same synthetic save. Weather/idle motion left active; RGB difference statistics descriptive only, not identity. All 15 source texture RGBA arrays equal in independent model review.",
+  "referenceWalkOnly": "PASS on original V2 reference only, NOT RUN on derivative",
+  "android": "NOT RUN",
+  "signing": "NOT RUN",
+  "rollback": "NOT RUN",
+  "release": "HOLD"
+}
