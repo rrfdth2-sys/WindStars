@@ -18,7 +18,10 @@ const throughEarth=through?JSON.parse(read("studio/examples/m02/village-south-ex
 const dual=process.env.WS_M02_DUAL_TEST??"";
 assert(["","jade","creekwind"].includes(dual)&&(!dual||through));
 const jade=dual==="jade";
-const lake=process.env.WS_M02_LAKE==="1";
+const lake=process.env.WS_M02_LAKE==="1",north=process.env.WS_M02_NORTH_RING==="1";
+assert(!north||lake);
+const northInput=north?JSON.parse(read("studio/examples/m02/north-ring.route.json")):null;
+const northGround=north?JSON.parse(read("studio/examples/m02/north-ring.earthwork.json")):null;
 assert(!lake||!dual&&!through&&!stage&&!negative);
 const candidateSlot=dual?"windstars.m02-dual.windstars.save.2":through?"windstars.m02-through.windstars.save.2":"windstars.save.2";
 assert(["","hillside","shore-span"].includes(stage)&&(!negative||stage));
@@ -40,9 +43,13 @@ if(through){
  report.source.firstLineRoute=hash(read("studio/examples/m02/creekwind-south.route.json"));
  report.source.firstLineWorks=hash(read("studio/examples/m02/creekwind-south.earthwork.json"));
 }
+if(north){
+ report.source.northRoute=hash(read("studio/examples/m02/north-ring.route.json"));
+ report.source.northEarth=hash(read("studio/examples/m02/north-ring.earthwork.json"));
+}
 if(lake){report.source.route=hash(read("studio/examples/m02/mirror-lake.route.json"));
  report.source.earthwork=hash(read("studio/examples/m02/mirror-lake.earthwork.json"));
- report.source.exactBuilderCase="mirror-lake";assert.equal(report.source.terrain,"5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4");
+ report.source.exactBuilderCase=north?"north-ring":"mirror-lake";assert.equal(report.source.terrain,"5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4");
 }
 if(template){report.source.route=hash(read("studio/examples/m02/"+stage+".ride.json"));
   report.source.earthwork=hash(read("studio/examples/m02/terrain-reuse-results.json"));
@@ -67,13 +74,13 @@ try{
  const {ground}=await vite.ssrLoadModule("/src/land.ts");
  const {migrate}=await vite.ssrLoadModule("/src/core/save.ts");
  const first=route.construction.stops[0].platform;
- const west=jade?earth.dryGroundLinks[0].to.slice(0,3):dual?earth.dryGroundLinks[0].endXYZ:through?first.center.map((v,i)=>i===1?v+.015:v+1.88*first.tangent[i]):
+ const west=north?northGround.dryGroundLinks[0].endXYZ:jade?earth.dryGroundLinks[0].to.slice(0,3):dual?earth.dryGroundLinks[0].endXYZ:through?first.center.map((v,i)=>i===1?v+.015:v+1.88*first.tangent[i]):
    template?template.accessWitness[0].start:earth.dryGroundLinks[0].endXYZ;
  fixture=migrate({open:[0,1],found:lake?[5,13,20]:[5,20]});
  fixture.clock.hour=10.35;fixture.clock.flow=false;
  Object.assign(fixture.prefs,{quality:0,adaptive:false,volume:0,blur:false,shake:false});
  fixture.position={region:baseRegion,layer:"L0",xyz:stage||jade?[...west]:[west[0],west[1]-ground(0,115),west[2]-115],yaw:0};
- report.stage=lake?"mirror-lake-shore":dual?"dual-"+dual:through?"open-world-village-south-through":stage||"open-world-first-line";report.negative=negative;
+ report.stage=north?"north-ring-feeder":lake?"mirror-lake-shore":dual?"dual-"+dual:through?"open-world-village-south-through":stage||"open-world-first-line";report.negative=negative;
  if(template)report.template={portLinks:template.map.links.length,access:template.accessWitness.map(a=>[a.stopId,a.kind]),protected:template.protectedOld};
 }catch(e){report.error=String(e.stack??e);flush();throw e;}
 finally{delete globalThis.location;delete globalThis.sessionStorage;await vite.close();}
@@ -140,7 +147,7 @@ async function waitState(pred,timeout,label,observations=[]){
 const center=r=>[(r.left[0]+r.right[0])/2,(r.left[2]+r.right[2])/2];
 const [vWest,vEast]=route.construction.stops;
 const west={stopId:vWest.id,...earth.approaches.find(a=>a.stopId===vWest.id)},east={stopId:vEast.id,...earth.approaches.find(a=>a.stopId===vEast.id)};
-const firstFoot=jade?earth.dryGroundLinks[0].to:template?template.accessWitness[0].start:earth.dryGroundLinks[0].endXYZ;
+const firstFoot=north?northGround.dryGroundLinks[0].endXYZ:jade?earth.dryGroundLinks[0].to:template?template.accessWitness[0].start:earth.dryGroundLinks[0].endXYZ;
 const fromNose=(id)=>{
  const s=template?.stairways.find(a=>a.stopId===id);
  if(template)return s?s.path.map(pos):[];
@@ -157,6 +164,101 @@ async function boot(){
  await page.waitForFunction(()=>document.body?.dataset.ready==="1"||document.querySelector("#loading")?.textContent?.includes("加载失败"),null,{timeout:135000});
  const observed=await page.evaluate(()=>[document.body.dataset.ready,document.querySelector("#loading")?.textContent]);
  assert.equal(observed[0],"1",String(observed[1]));
+}
+async function northJourney(){
+ const spec=northInput.map,west=northInput.construction.stop,middle=vWest,omega=northGround.measuredLengthM;
+ const head=await state();
+ assert(head.collider&&head.ground&&!head.board&&Math.abs(head.s-west.sM)<.001);
+ assert(dist(pos(head.p),pos(firstFoot))<.18);
+ const pinned=await page.locator("#world").evaluate(c=>({old:+c.dataset.m02LakeOldColliders,link:c.dataset.m02NorthLink,
+   shore:c.dataset.m02ProtectedWater,addition:c.dataset.m02NorthProtected}));
+ assert(pinned.old>0&&pinned.link===spec.links[0].id);
+ assert.equal(pinned.shore,earth.protectedOld.terrainWaterRoadSha256);
+ assert.equal(pinned.addition,northGround.protectedOld.terrainWaterRoadSha256);
+ log("north-ring old trail start; original world and one admitted seam", {p:head.p,...pinned});
+ const ramp=(terrain,id)=>{
+   const a=terrain.approaches.find(v=>v.stopId===id);
+   const rows=terrain.strips.find(t=>t.kind==="approach"&&t.stopId===id).rows;
+   return [pos(a.platformNose),...[.20,.40,.60,.80].map(u=>center(rows[Math.round((rows.length-1)*u)])),pos(a.landAt)];
+ };
+ const journey=async(goals)=>{for(const g of goals)await walk(g,.355);};
+ const sit=async stop=>{
+   const a=await waitState(q=>q.board&&q.station===stop.id&&q.collider&&q.ground,13500,"actual terminal boarding "+stop.id);
+   log("native walk to "+stop.title,{p:a.p,s:a.s,station:a.station,collider:a.collider,ground:a.ground});
+   await by("board").tap();
+   const b=await waitState(q=>q.phase==="ride"&&!q.collider,16000,"real seat attachment "+stop.id);
+   assert(b.station===stop.id);
+ };
+ const select=async id=>{
+   await by("auto").tap();
+   await page.locator('[data-m02-mode="AUTO"]').tap();
+   await page.locator('[data-m02-destination="'+id+'"]').tap();
+ };
+ const leave=async stop=>{
+   await by("exit").tap();
+   const a=await waitState(q=>q.phase==="walk"&&q.station===stop.id&&q.ground&&q.collider,18000,"platform after alighting "+stop.id);
+   assert(dist(pos(a.p),pos(stop.platform.center))<.15);
+   assert(await page.locator("#stick").isVisible());
+   log("landed on actual platform "+stop.title,{p:a.p,s:a.s,station:a.station});
+   return a;
+ };
+ const onRamp=ramp(northGround,west.id),shoreRamp=ramp(earth,middle.id),trail=pos(earth.dryGroundLinks[0].endXYZ);
+ await journey([...onRamp].reverse().concat([pos(west.platform.center)]));
+ await sit(west);
+ const outbound=[],back=[];
+ await select(middle.id);
+ const rolling=await waitState(q=>q.v>.45&&q.s>6&&q.target===middle.id,40000,"north service departure",outbound);
+ log("travelling through native northern arc",rolling);
+ await page.locator("#map").tap();await page.locator("#chartIndex").tap();
+ const scope=page.locator("#chartAll");await scope.waitFor({state:"visible",timeout:45000});
+ if(await scope.getAttribute("aria-pressed")!=="true")await scope.tap();
+ await page.waitForFunction(()=>document.querySelector("#chartAll")?.getAttribute("aria-pressed")==="true",null,{timeout:45000});
+ const c=page.locator("canvas[data-m02-rail]");await c.waitFor({state:"visible",timeout:45000});
+ const counts=await c.getAttribute("data-m02-rail"),selected=JSON.parse(await c.getAttribute("data-m02-selected-atlases"));
+ assert.equal(counts,"3/7/1");assert.equal(selected.length,1);
+ const paused=await state();await capture("01-north-shore-single-route-atlas");
+ assert.equal((await state()).s,paused.s);log("native registered three-station service; pause on map",{counts,selected,s:paused.s});
+ await page.locator("#close").tap();
+ const join=await waitState(q=>q.s>omega+.1,265000,"physical crossing of old lake start port",outbound);
+ assert(join.seam[0]>=6&&join.seam[1]<=.023&&!join.blocker);
+ log("real old shore boundary entered",join);
+ const berth=await waitState(isAt(middle.id),90000,"old stop reached",outbound);
+ assert(Math.abs(berth.s-(omega+middle.sM))<=.04);
+ assert(berth.queries>100&&berth.actualFixedMotion[1]<=.052);
+ assert(outbound.every((q,i,a)=>!q.blocker&&(i===0||q.s>=a[i-1].s-.015)));
+ log("station across admitted port",berth);
+ await leave(middle);
+ await journey([...shoreRamp,trail]);
+ const oldTrail=await state();assert(oldTrail.collider&&dist(pos(oldTrail.p),trail)<.58);
+ log("original north shore path retained",{p:oldTrail.p,ground:oldTrail.ground,path:trail});
+ await journey([...shoreRamp].reverse().concat([pos(middle.platform.center)]));
+ await sit(middle);await select(west.id);
+ const inbound=await waitState(q=>q.s<omega-.1&&q.v<-.25,100000,"reverse physical crossing of north seam",back);
+ assert(inbound.seam[0]>berth.seam[0]&&inbound.seam[1]<=.023&&!inbound.blocker);
+ log("reversed across old shore boundary",inbound);
+ const arrived=await waitState(isAt(west.id),290000,"return to north-ring terminal",back);
+ assert(arrived.queries>berth.queries&&arrived.actualFixedMotion[1]<=.052&&Math.abs(arrived.s-west.sM)<=.04);
+ assert(back.every((q,i,a)=>!q.blocker&&q.v>=-1.251&&(i===0||q.s<=a[i-1].s+.015)));
+ log("complete return to north ring",arrived);
+ await capture("02-north-ring-return");
+ const foot=await leave(west);
+ const save=await page.evaluate(k=>({base:localStorage.getItem(k),trial:JSON.parse(sessionStorage.getItem(k)),debug:typeof window.debug}),saveKey);
+ assert.equal(save.base,JSON.stringify({...fixture,visits:["windstars.test.unmodified"]}));
+ assert.deepEqual(save.trial.stars,fixture.stars);
+ assert.equal(save.trial.position.region,berthRegion);assert.equal(save.trial.position.layer,"L0");
+ assert.equal(save.debug,"undefined");
+ await boot();
+ const restored=await waitState(q=>q.phase==="walk"&&q.ground&&q.collider,24000,"reload on north ring");
+ const errorM=Math.hypot(...restored.p.map((x,i)=>foot.p[i]-x));assert(errorM<.05);
+ await journey([...onRamp,pos(firstFoot)]);
+ const pathAgain=await state();
+ assert(pathAgain.collider&&dist(pos(pathAgain.p),pos(firstFoot))<.58);
+ log("second old-world entrance and real save recovered",{reloadM:errorM,start:head.p,end:pathAgain.p,errorXZ:dist(pos(pathAgain.p),pos(head.p))});
+ assert.deepEqual(report.faults,[]);
+ report.forwardSamples=outbound.length;report.reverseSamples=back.length;report.walkTouchSamples=walkHistory.length;
+ report.result="PASS L2 north-ring feeder to registered first shore stop, both old trails, both directions and cold reload";
+ report.saveIsolation="PASS disposable v2 session only; original bytes retained";
+ flush();
 }
 async function dualJourney(){
  const first=await state();assert(first.ground&&first.collider&&!first.board&&first.active==="");
@@ -374,7 +476,8 @@ try{
    if(!localStorage.getItem(saveKey))localStorage.setItem(saveKey,JSON.stringify({...fixture,visits:["windstars.test.unmodified"]}));
  },{saveKey,candidateSlot,through,dual,fixture});
  await boot();
- if(dual)await dualJourney();
+ if(north)await northJourney();
+ else if(dual)await dualJourney();
  else if(through)await throughJourney();
  else {
  const initial=await state();

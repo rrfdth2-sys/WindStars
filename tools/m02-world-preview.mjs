@@ -12,7 +12,13 @@ const inventory=root=>readdirSync(root,{recursive:true}).sort().flatMap(name=>{
   assert(!s.isSymbolicLink(),"candidate cannot borrow unverifiable symlinks");
   return s.isFile()?[{name,bytes:s.size,sha256:sha(read(f))}]:[];
 });
-const lake=process.env.WS_M02_LAKE==="1";
+const lake=process.env.WS_M02_LAKE==="1",north=process.env.WS_M02_NORTH_RING==="1";
+const ext=north?{northRoute:sha(read("studio/examples/m02/north-ring.route.json")),
+ northEarth:sha(read("studio/examples/m02/north-ring.earthwork.json"))}:{};
+if(north){
+ assert(lake);assert.equal(ext.northRoute,"5e08e8a45c119bc504e4bc6337ba77643cb8bb231f7d53931d77a137e4874095");
+ assert.equal(ext.northEarth,"1fe7875e4e06bc079d462e249deab4c7f5930d7054482410c1b1270bb2f2c42b");
+}
 const [base,outDir]=process.argv.slice(2).map(x=>resolve(x));
 assert(base&&outDir&&!existsSync(outDir),"usage: node tools/m02-world-preview.mjs <verified field snapshot> <new Web directory>");
 assert(!(outDir===base||outDir.startsWith(base+sep)),"build must not modify the verified snapshot");
@@ -55,7 +61,7 @@ try{
  }
  const receipt={scope:"ISOLATED WEB ONLY",source:{world:expectedField,earlierWeb:expectedWeb,
    route:sha(read("studio/examples/m02/"+route)),surveyedWorks:sha(read("studio/examples/m02/"+works)),
-   ...(lake?{lake:true}:mode?{template:mode,obstruction:process.env.WS_M02_TEMPLATE_OBSTRUCTION==="1"}:through?{
+   ...(lake?{lake:true,...ext}:mode?{template:mode,obstruction:process.env.WS_M02_TEMPLATE_OBSTRUCTION==="1"}:through?{
     isolatedThrough:true,...(dual?{dual:true,jadeRoute,jadeWorks}:{}),originalRoute:sha(read("studio/examples/m02/creekwind-south.route.json")),
     originalWorks:sha(read("studio/examples/m02/creekwind-south.earthwork.json"))}:{})},
    result:{files:result.length,bytes:result.reduce((s,f)=>s+f.bytes,0),sha256:sha(enc(result))},android:"NOT RUN",signing:"NOT RUN"};

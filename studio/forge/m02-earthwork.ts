@@ -1,6 +1,7 @@
 // Geometry only: all XYZ and arc lengths are metres in the existing L0 world.
 // The runtime owns the shared mesh/collider and must consume the same rows.
 // No edit is applied to the production terrain or save system by importing this.
+import type {RegionalRailIndex} from "../../src/cartography/rail-region";
 export type WorldPoint = readonly [number, number, number];
 type Pose = {readonly position: WorldPoint; readonly tangent: WorldPoint};
 export type RailSurveyLane = {readonly lengthM: number; at(sM: number): Pose};
@@ -55,9 +56,27 @@ export function assertStripWinding(id:string, rows:readonly Row[]):number {
 }
 
 export function buildM02Earthwork(lane:RailSurveyLane, stops:readonly PlatformSpec[], paths:readonly FootpathSpec[],
-  base:GroundProbe, protectedAt:TerrainGuard, policy:{maxWalkGrade:number;maxRiseM:number;terrainMarginM?:number}) {
+  base:GroundProbe, protectedAt:TerrainGuard, policy:{maxWalkGrade:number;maxRiseM:number;terrainMarginM?:number;extension?:{regionId:string;index:RegionalRailIndex}}) {
   check(Number.isFinite(lane.lengthM)&&lane.lengthM>=8,'incomplete lane');
-  check(stops.length===paths.length&&stops.length===2&&new Set(stops.map(s=>s.id)).size===stops.length,'expected distinct paired stops and approach specifications');
+  const e=policy.extension;
+  check(stops.length===paths.length&&stops.length===(e?1:2)&&new Set(stops.map(s=>s.id)).size===stops.length,
+    'expected complete and distinct stops and approach specifications');
+  const addition=e?.index.regions.find(r=>r.id===e.regionId);
+  if(e){
+    // Fail closed for a single terminal. Only the new owner of a real
+    // admitted physical seam may supply one deck, never an orphaned lane.
+    const joins=e.index.links.filter(l=>l.owner===e.regionId),r=addition?.runs[0],s=addition?.stopAnchors[0];
+    const j=joins[0],port=j&&(j.from.regionId===e.regionId?j.from:j.to);
+    check(e.index.scope==='world'&&addition?.runs.length===1&&addition.stopAnchors.length===1&&
+      joins.length===1&&port.regionId===e.regionId&&j.gapM<.001&&j.tangentDot>.99985&&r&&r.id===port.runId&&
+      Math.abs(r.lengthM-lane.lengthM)<1e-6&&s?.id===stops[0].id&&Math.abs(s.sM-stops[0].sM)<1e-6,
+      'single-stop extension requires a registered boundary and matching berth');
+    for(let i=0,n=Math.ceil(lane.lengthM/.20);i<=n;i++){
+      const d=i*lane.lengthM/n,a=lane.at(d),b=r!.at(d);
+      check(a.position.every((v,k)=>Math.abs(v-b.position[k])<.001)&&
+        a.tangent.every((v,k)=>Math.abs(v-b.tangent[k])<.001),'earthwork differs from admitted extension');
+    }
+  }
   const strips:Strip[]=[], benches:Bench[]=[];
   const stats={gridStepM:.20,supportCheckCount:0,slopeCheckCount:0,benchProbeCount:0,maxBenchCutM:0,stripTriangles:0,
     minFormationGapM:Infinity,maxFormationGapM:0,maxApproachGrade:0,maxSupportRiseM:0};
@@ -113,10 +132,10 @@ export function buildM02Earthwork(lane:RailSurveyLane, stops:readonly PlatformSp
   for(let i=0;i<=sc;i++){
     const s=lane.lengthM*i/sc, {position:p,tangent:t}=lane.at(s);
     const tapered=smooth((s-10.5)/1.2)*smooth((18-s)/1.2);
-    const left=1.38-(1.38-1.24)*tapered;
+    const left=e?1.38:1.38-(1.38-1.24)*tapered;
     rows.push(row(offset(p,t,0,-left,p[1]-.04),offset(p,t,0,1.38,p[1]-.04),'formation'));
   }
-  strips.push({id:'m02.east-meadow.creekwind-sw.formation',kind:'formation',rows});
+  strips.push({id:addition?addition.runs[0].id+'.formation':'m02.east-meadow.creekwind-sw.formation',kind:'formation',rows});
   const approaches=[];
   for(const site of planned){
     const {stop,center,tangent,halfLengthM,halfWidthM}=site;

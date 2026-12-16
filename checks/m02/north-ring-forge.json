@@ -1,0 +1,270 @@
+{
+  "schema": "windstars.m02.north-ring.v1",
+  "status": "L1_GEOMETRY_ONLY",
+  "source": "7ffaecaf86f0cff06541a37bc527c0e191133fa2",
+  "ports": [
+    {
+      "id": "m02.north-ring.west",
+      "runId": "m02.north-ring.feeder",
+      "end": "start",
+      "regionId": "m02.north-ring",
+      "portId": "m02.north-ring.west",
+      "revision": 1,
+      "gaugeM": 1.06,
+      "layer": "L0",
+      "position": [
+        -2.1,
+        2.04,
+        -75.46
+      ],
+      "forward": [
+        1,
+        0,
+        0
+      ],
+      "fingerprint": "9cf284bcf0b75876b4319614f124c26154d6007518525a9720f8f1438ee40e84"
+    },
+    {
+      "id": "m02.north-ring.shore",
+      "runId": "m02.north-ring.feeder",
+      "end": "end",
+      "regionId": "m02.north-ring",
+      "portId": "m02.north-ring.shore",
+      "revision": 1,
+      "gaugeM": 1.06,
+      "layer": "L0",
+      "position": [
+        35.75841011489059,
+        3.228772823873081,
+        -63.12357081573
+      ],
+      "forward": [
+        0.7852208849285025,
+        0,
+        0.6192157635849557
+      ],
+      "fingerprint": "8c4ce56305599a821e280c5306427b37c9227d48f411a1463a7ffc18d33e1822"
+    }
+  ],
+  "link": {
+    "owner": "m02.north-ring",
+    "id": "m02.north-ring.join",
+    "from": {
+      "id": "m02.north-ring.shore",
+      "runId": "m02.north-ring.feeder",
+      "end": "end",
+      "regionId": "m02.north-ring",
+      "portId": "m02.north-ring.shore",
+      "revision": 1,
+      "gaugeM": 1.06,
+      "layer": "L0",
+      "position": [
+        35.75841011489059,
+        3.228772823873081,
+        -63.12357081573
+      ],
+      "forward": [
+        0.7852208849285025,
+        0,
+        0.6192157635849557
+      ],
+      "fingerprint": "8c4ce56305599a821e280c5306427b37c9227d48f411a1463a7ffc18d33e1822"
+    },
+    "to": {
+      "id": "m02.mirror-lake.north",
+      "runId": "m02.mirror-lake.shore",
+      "end": "start",
+      "regionId": "m02.mirror-lake",
+      "portId": "m02.mirror-lake.north",
+      "revision": 1,
+      "gaugeM": 1.06,
+      "layer": "L0",
+      "position": [
+        35.75841011489059,
+        3.228772823873081,
+        -63.12357081573
+      ],
+      "forward": [
+        0.7852208849285033,
+        0,
+        0.6192157635849542
+      ],
+      "fingerprint": "72da1654678c78d792347acb099be766e3ae59a5427f367dd4203f09db67a954"
+    },
+    "gapM": 0,
+    "tangentDot": 1
+  },
+  "seam": {
+    "actualM": 41.68053194184009,
+    "sameFoundedRow": {
+      "left": [
+        36.6129,
+        3.1888,
+        -64.2072
+      ],
+      "right": [
+        34.9039,
+        3.1888,
+        -62.04
+      ],
+      "leftGroundY": 3.0526,
+      "rightGroundY": 2.308
+    }
+  },
+  "berths": [
+    {
+      "id": "m02.north-ring.pine",
+      "title": "北环望湖站",
+      "runId": "m02.north-ring.feeder",
+      "sM": 3.6,
+      "localM": 3.6
+    },
+    {
+      "id": "m02.mirror-lake.north-bank",
+      "title": "镜月北岸站",
+      "runId": "m02.mirror-lake.shore",
+      "sM": 45.28053194184009,
+      "localM": 3.6
+    },
+    {
+      "id": "m02.mirror-lake.east-bank",
+      "title": "浮岛湾站",
+      "runId": "m02.mirror-lake.shore",
+      "sM": 81.0930056498015,
+      "localM": 39.41247370796141
+    }
+  ],
+  "additionalM": 41.68053194184009,
+  "totalM": 84.69300564980149,
+  "terrain": {
+    "samples": 4305,
+    "wet": 0,
+    "minRoadMarginM": 2.8978680952620692,
+    "maxRiseM": 1.0670384377729856,
+    "minClearanceM": 0.0239729122298169
+  },
+  "protectedOld": {
+    "grid": [
+      -4,
+      41,
+      -89,
+      -59,
+      1
+    ],
+    "hour": 10.35,
+    "totalSamples": 1426,
+    "wetSamples": 131,
+    "terrainWaterRoadSha256": "92c9043d61ef9141adb4564663e950c76df0d808a924a0c698ba2b64161b4e44"
+  },
+  "dryGroundLinks": [
+    {
+      "stopId": "m02.north-ring.pine",
+      "endXYZ": [
+        11.55,
+        1.6153437695892894,
+        -84.35000000000001
+      ],
+      "maxGrade": 0.021820562612209216,
+      "cross": 0.06085301858428086,
+      "lengthM": 2.4,
+      "connectsTo": "OLD_RING_FOOTPATH",
+      "region": 0,
+      "nativePathDistanceM": 0.046108300709008176
+    }
+  ],
+  "oldEntranceDistanceM": 21.647590907707077,
+  "grade": 0.11494252873563214,
+  "minRadiusM": 13.945184249715224,
+  "apron": {
+    "stopId": "m02.north-ring.pine",
+    "anchorId": "north.ring-west.walk",
+    "laneDistanceM": 3.6,
+    "lengthM": 8.9752,
+    "grade": -0.1072,
+    "maxEdgeGrade": 0.1857,
+    "maxCrossSlope": 0.0224,
+    "platformNose": [
+      4.45,
+      2.54,
+      -77.48
+    ],
+    "landAt": [
+      11.55,
+      1.5783,
+      -81.95
+    ]
+  },
+  "straightTangentSurveyOnly": [
+    {
+      "portId": "m02.mirror-lake.north",
+      "portFingerprint": "72da1654678c78d792347acb099be766e3ae59a5427f367dd4203f09db67a954",
+      "from": [
+        35.75841011489059,
+        3.228772823873081,
+        -63.12357081573
+      ],
+      "to": [
+        16.2849321686637,
+        3.228772823873081,
+        -78.48012175263686
+      ],
+      "lengthM": 24.8,
+      "samples": 1860,
+      "maxRiseM": 1.127005234547243,
+      "minRiseM": 0.11696064658184291,
+      "minPathMargin": 3.9953236014541176,
+      "firstBlocked": {
+        "sM": 25,
+        "x": 15.7616660972149,
+        "y": 3.188772823873081,
+        "z": -78.13956283912472,
+        "h": 2.066156186186542,
+        "a": 1.122616637686539,
+        "d": 5.872762536987125,
+        "reason": "EXISTING_OBJECT"
+      }
+    },
+    {
+      "portId": "m02.mirror-lake.east",
+      "portFingerprint": "a65e4321207aafeab07b128ef362caa03c8469e687399a4194ca5bcb7b0808d0",
+      "from": [
+        69.4878649499982,
+        1.5675579225375273,
+        -36.5249276416796
+      ],
+      "to": [
+        78.43938303818314,
+        1.5675579225375273,
+        -29.465867936811115
+      ],
+      "lengthM": 11.4,
+      "samples": 855,
+      "maxRiseM": 1.517977412632121,
+      "minRiseM": 0.29302784050453945,
+      "minPathMargin": 7.704496826687759,
+      "firstBlocked": {
+        "sM": 11.600000000000001,
+        "x": 77.74190946142161,
+        "y": 1.5275579225375273,
+        "z": -28.25841996289279,
+        "h": -0.006646390939886126,
+        "a": 1.5342043134774135,
+        "d": 10.849408891986911,
+        "reason": "S4_WATER"
+      }
+    }
+  ],
+  "negatives": [
+    "duplicate travel entry",
+    "missing order",
+    "stale revision",
+    "unready region",
+    "unsupported physical port",
+    "orphan berth",
+    "wrong survey",
+    "no owner"
+  ],
+  "rollback": "Removed owner of incoming link; base rail fingerprint and rows unchanged",
+  "android": "NOT RUN",
+  "L2": "NOT RUN by static check"
+}
