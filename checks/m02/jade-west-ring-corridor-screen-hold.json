@@ -1,0 +1,147 @@
+{
+  "schema": "windstars.m02.return-corridor-survey.v1",
+  "scope": "READ_ONLY candidate-pruning measurements; do not authorize M02 West port or write a Forge edge.",
+  "source": {
+    "terrain": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+    "bridgeGeometry": "2245bee6f908f51fa99b16ec0e435e4ae42f91894bdec0753332222953e984e1",
+    "liftGeometry": "855bdc1f1ab92851ec12696c6cce466111e628f85b4bc2c8eb363c727dc0881d",
+    "bridgeWebReceipt": "fcaee8b2e7f233c386c7947c6ce4985de8766394"
+  },
+  "status": "HOLD",
+  "host": "NOT RUN",
+  "westPort": [
+    136,
+    8.62,
+    203.62
+  ],
+  "oldPathWitness": {
+    "id": "jade-lane",
+    "position": [
+      139.46227,
+      8.067,
+      196.06686
+    ],
+    "note": "Actual touch from West Bank stop in exact original bridge Web; does not demonstrate a walk to a return alignment."
+  },
+  "profile": "Exact legacy 1 m triangle Y, pinned production terrain/districts and fixed weather water sample; sample interval no more than .25 m across center and ±1.38 m formation, fitted vertical grade is one Hermite witness only not optimizer. Protected path is terrain path mask plus separate reserved map mask and plot marks; this does not replace real swept geometry and design of old grade-separated traffic. Plan radii only, not built 3D rail.",
+  "cap": {
+    "minimumRadiusM": 6,
+    "maximumGrade": 0.16,
+    "localCutPrecedentM": 0.8,
+    "localOwnedWebSpanM": 19.7
+  },
+  "options": [
+    {
+      "id": "north-rim",
+      "lengthM": 174.533,
+      "radiusM": 8,
+      "maxGrade": 0.192,
+      "maxTerrainAboveRailM": 0.619,
+      "worstCut": [
+        229.202,
+        26.521,
+        153.011,
+        27.14
+      ],
+      "maxRailAboveTerrainM": 19.532,
+      "worstAir": [
+        204.879,
+        27.532,
+        162.38,
+        8
+      ],
+      "familiesAffectedM": {
+        "reserved": 45.001,
+        "stone": 39.181,
+        "tree": 0.493
+      },
+      "endRail": [
+        227.82207011321813,
+        25.736857008881103,
+        147.2965217407154
+      ],
+      "terminalEdge": "m02.meadow-jade.upper.05",
+      "proposedSharedAlignmentLengthM": 5.703,
+      "touchTangent": "northbound along same approach, switch not built",
+      "filletIssues": [],
+      "firstProtected": {
+        "s": 0.75,
+        "p": [
+          135.25,
+          8.621,
+          203.62
+        ],
+        "flags": [
+          "reserved"
+        ]
+      },
+      "lastProtected": {
+        "s": 159.96,
+        "p": [
+          223.388,
+          27.321,
+          160.161
+        ],
+        "flags": [
+          "tree"
+        ]
+      }
+    },
+    {
+      "id": "south-shelf",
+      "lengthM": 159.378,
+      "radiusM": 9,
+      "maxGrade": 0.175,
+      "maxTerrainAboveRailM": 14.203,
+      "worstCut": [
+        184.998,
+        19.837,
+        228.38,
+        34.04
+      ],
+      "maxRailAboveTerrainM": 9.758,
+      "worstAir": [
+        226.442,
+        28.19,
+        195.648,
+        18.432
+      ],
+      "familiesAffectedM": {
+        "reserved": 11.147,
+        "stone": 22.584,
+        "tree": 9.343
+      },
+      "endRail": [
+        227.82207011321813,
+        28.189976923204064,
+        195.6475691700325
+      ],
+      "terminalEdge": "m02.meadow-jade.upper.26",
+      "proposedSharedAlignmentLengthM": 15.894,
+      "touchTangent": "northbound along same approach, switch not built",
+      "filletIssues": [],
+      "firstProtected": {
+        "s": 0.75,
+        "p": [
+          135.25,
+          8.621,
+          203.62
+        ],
+        "flags": [
+          "reserved"
+        ]
+      },
+      "lastProtected": {
+        "s": 150.935,
+        "p": [
+          227.822,
+          27.717,
+          204.091
+        ],
+        "flags": [
+          "stone"
+        ]
+      }
+    }
+  ]
+}
