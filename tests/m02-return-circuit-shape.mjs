@@ -43,14 +43,21 @@ try {
  const x={loaded:carriage.line.routes.main,footing:low,westThroat:make([{id:branch.stableDeviceCandidateId+".stock",points:branch.candidate.controls}]),
   returning:make(asset.compiled.flatMap(q=>q.run.edges)),homeM,westNativeM:9,
   switchM:carriage.out+make(flip(raw.upper.edges)).lengthM+branch.candidate.start,liftDockM:carriage.seam};
+ const {withinWorld}=await vite.ssrLoadModule("/src/cartography/active.ts");
  const c=compileMeasuredReturnCircuit(x);assert.equal(c.authorization,false);assert.deepEqual(c.at(0).position,c.at(c.metres).position);
  assert.equal(c.fits.length,4);
  assert.throws(()=>compileMeasuredReturnCircuit({...x,returning:{...x.returning,at:s=>x.returning.at(x.returning.lengthM-s)}}),/incompatible/);
  assert.throws(()=>compileMeasuredReturnCircuit({...x,homeM:x.liftDockM+.01}),/requires real/);
  assert.throws(()=>c.at(c.metres+.001),/non-wrapping/);
+ const count=Math.ceil(c.metres/.25),badOutline=[];
+ for(let j=0;j<=count;j++){
+   const m=j*c.metres/count,xyz=c.at(m).position;
+   if(!withinWorld(xyz[0],xyz[2]))badOutline.push({m,xyz});
+ }
+ assert.deepEqual(badOutline,[],"same real world outline must contain the whole first-circuit path");
  assert.equal(lift.permitted("low"),null);
  console.log(JSON.stringify({result:"Read-only measured single lap fits; movement still NOT RUN and no authority",
   metres:c.metres,verticalM:g.verticalTravelM,parkXYZ:c.beginning,returnXYZ:c.ending,fits:c.fits,
-  oldLiftStopM:c.liftStopM,routeGrant:c.authorization},null,2));
+  oldLiftStopM:c.liftStopM,registeredOutlineWitnesses:count+1,routeGrant:c.authorization},null,2));
  world.free();
 }finally{await vite.close();}

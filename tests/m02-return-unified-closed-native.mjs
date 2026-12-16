@@ -58,5 +58,44 @@ try {
    console.log(JSON.stringify({phase:"isolated native full-shell overlap classification, no cap removal",steps,
     exactCaps:[...stops.values()],firstUnexpected:[...obstacles.values()].slice(0,12),unexpectedCount:obstacles.size},null,2));
  }
+ if(process.env.WS_RETURN_SWEEP==="1"){
+   const {compileFixedRailLane}=await vite.ssrLoadModule("/src/cartography/rail-line.ts");
+   const {railFrame}=await vite.ssrLoadModule("/src/cartography/rail-volume.ts");
+   const lane=compileFixedRailLane("main",source.compiled.flatMap(q=>q.run.edges),.16,6,0);
+   const top=2.56,bottom=.352,shape=new R.Cuboid(1.70,(top-bottom)/2,1.145);
+   const pos=f=>new Vector3(0,(top+bottom)/2,0).applyQuaternion(f.q).add(f.p);
+   const frame=(m,dir)=>{const q=lane.at(m);return railFrame(dir>0?q:{...q,tangent:q.tangent.map(x=>-x),bankRad:-q.bankRad});};
+   const caps=new Set(receipt.heldFixtures),authoring=new Set(),hits=new Map();
+   // No colliders are removed. A second detached diagnostic read only
+   // attributes underlying hits masked by the exact authored fixtures.
+   const under=c=>!caps.has(receipt.name(c));
+   const stepCount=Math.ceil(lane.lengthM/.145),lookahead=1.25,margin=.022;
+   let casts=0,capCasts=0,overlapReads=0;
+   for(const dir of [-1,1])for(let i=0;i<=stepCount;i++){
+      const a=i*lane.lengthM/stepCount,b=Math.min(lane.lengthM,Math.max(0,a+dir*lookahead));
+      const count=Math.max(1,Math.ceil(Math.abs(b-a)/.26));
+      let at=frame(a,dir);
+      for(let k=1;k<=count;k++){
+        const m=a+(b-a)*(k-1)/count,n=a+(b-a)*k/count,end=frame(n,dir);
+        const u=pos(at),v=pos(end),delta=v.clone().sub(u);
+        casts++;
+        let hit=world.castShape(u,at.q,delta,shape,margin,1,true);
+        if(hit&&caps.has(receipt.name(hit.collider))){
+          authoring.add(receipt.name(hit.collider));capCasts++;
+          hit=world.castShape(u,at.q,delta,shape,margin,1,true,undefined,undefined,undefined,undefined,under);
+        }
+        const overlap=hit?null:world.intersectionWithShape(v,end.q,shape,undefined,undefined,undefined,undefined,under);
+        if(!hit)overlapReads++;
+        if(hit||overlap){
+          const id=receipt.name(hit?.collider??overlap)??"UNOWNED",key=JSON.stringify([dir,id]);
+          const f=hits.get(key)??{dir,id,count:0,fromMinM:m,fromMaxM:m,first:{m,n,xyz:at.p.toArray(),toi:hit?.time_of_impact??null}};
+          f.count++;f.fromMinM=Math.min(f.fromMinM,m);f.fromMaxM=Math.max(f.fromMaxM,m);hits.set(key,f);
+        }
+        at=end;
+      }
+   }
+   console.log(JSON.stringify({phase:"detached repeated live lookahead geometry, no public grant, terrain/scenery not loaded",laneM:lane.lengthM,lookahead,margin,stepCount,casts,capCasts,overlapReads,
+    authoring:[...authoring],physicalWithoutAuthoringMask:[...hits.values()]},null,2));
+ }
  world.free();
 } finally {await vite.close();}
