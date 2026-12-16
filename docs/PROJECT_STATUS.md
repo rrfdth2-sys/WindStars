@@ -2,6 +2,10 @@
 
 ## 最新跨会话交接 · 2026-12-13（优先于下文历史）
 
+### M02 两段实驾增量与 U01 旧档门禁 · 2026-12-16 UTC+8
+[手机分层图及台账 ebf24c3](https://github.com/rrfdth2-sys/WindStars/commit/ebf24c350bbf1b97292ae1b92a8a85211d90cc76)：F 默认仍 251.573937m/12站；另 [银月南麓 d3c93fd](https://github.com/rrfdth2-sys/WindStars/commit/d3c93fd79edf8e639aad66dd4c0240b420d6e871) 41.083346m/1站与 [栖月西岸 fcaee8b](https://github.com/rrfdth2-sys/WindStars/commit/fcaee8b2e7f233c386c7947c6ce4985de8766394) 31.109036m/1站各自完成真实双向、接旧步路与存档保护，跨候选实驾累计 323.77m/14站，默认同包没有两段。西跨桥保留原石，19.7m河床不加墩，西端实按后退仍闭锁；两新区端口均未成环。[东岸备选回程 25c72b9] 北案约174.5m、已有坡度超限及高架轨面离地约19.5m，南案159.4m深切，均 HOLD、未铺。[U01 可选升井 953d460](https://github.com/rrfdth2-sys/WindStars/commit/953d4601a4c445d8e16dc8d6c7828a7e26b2a3f9) 同一车玉谷载人19.73m上行并至南田、反行现有接缝至西南。非默认F，自动跨井不开放；引轨与升程单列。
+[存档型 B26-V2 全程 f68c0cb](https://github.com/rrfdth2-sys/WindStars/commit/f68c0cbcf681c0c08f59213eda9d19f22946a092) 按实际未签 APK 27d35565…中81项网页资源，在 B25 合成 v2 真冷启动迁入私有副本，511.185m、31段、6次门闸、旧图→两屋→农田→旧桥→返回，5个旧键未改，72次写入均为副本；不代表 Android 覆盖、用户真实档、低版本回装或设备性能。沿用资产附带私有文本已发现，原包只本机；净化独立候选4208da11…只移元文本，解码像素和网格等价待最后真回执。未签、不发、38+3只在授权用途待审。两段新轨排下一综合批，与迁移补丁不在同一次验证混合。B25冻结。
+
 ### U01 B26 未签预检与存档阻塞 · 2026-12-16 UTC+8
 [未签 B26 私有候选回执 c385af9](https://github.com/rrfdth2-sys/WindStars/commit/c385af9c83ae344c034a9b3f740d0c64f7fd3ec9)：14,479,172B SHA `42094b6a7768b0695432d5052282929f95cf4730d9731c6f4e93116970ccd9ea`，81份Web与F一致、原生dex和资源表同B25、清单仅 versionCode 25→26，校验确未签。真实生产触屏单次512.323m/31段、6次门闸、两栋居民房/农田/木桥往返，原槽不改。F原生候选默认读取试验 sessionStorage，不会在同包覆盖后自动显示 B25 的持久进度；因此**正式覆盖签发 HOLD**。独立默认关闭的合成 v2 只读迁移、浏览器重启/损坏档拒绝/旧槽保护验证正在做；Android、跨进程及同签覆盖未跑。候选未发，冻结 B25 和真实用户档不动。
 [20/50/100m单井 004ee78](https://github.com/rrfdth2-sys/WindStars/commit/004ee78d3b440c59f3dbebbaff0051c792e960c6)：独立原生 Rapier＋生产WebGL触控两端，同车双向/分段实体/闭锁/断电与卸载、100m实体障碍拒绝已验；默认24m门禁不变，中停/正式地质/Android未验、不计路网。玉谷西回程 [0307d9e](https://github.com/rrfdth2-sys/WindStars/commit/0307d9e3b7caaf632a711d44883c626e76917898)：Forge 31.085m，19.7m干岸单跨、双侧旧路落脚碰撞通过，实际生产车往返正在验；外口仍关闭、不计闭环。
