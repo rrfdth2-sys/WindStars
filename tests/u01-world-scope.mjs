@@ -1,0 +1,133 @@
+// Verify the actual offline files and their existing manifests rather than
+// infer deployed model counts from ZIP/GLB counts. No builds or state changes.
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {readFileSync as read,readdirSync,lstatSync} from 'node:fs';
+import {join} from 'node:path';
+const [control,web,world]=process.argv.slice(2);
+assert(world,'node tests/u01-world-scope.mjs OLD_DUAL_WEB U01_WEB FIELD_JSON');
+const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
+const parse=file=>JSON.parse(read(file));
+function inventory(root){
+ const files=readdirSync(root,{recursive:true}).sort().flatMap(key=>{
+   const p=join(root,key),s=lstatSync(p);assert(!s.isSymbolicLink());
+   const name=key.replaceAll('\\','/');
+   return s.isFile()?[{name,bytes:s.size,sha256:sha(read(p))}]:[];
+ });
+ return {files,stats:{files:files.length,bytes:files.reduce((n,x)=>n+x.bytes,0),sha256:sha(JSON.stringify(files))}};
+}
+const old=inventory(control),current=inventory(web),release=parse(web+'.receipt.json');
+assert.equal(old.stats.sha256,'723648a28903c94410a15db8407e0b274967083a78010213d8d3575bcf7283ca');
+assert.deepEqual(current.stats,release.result);
+assert.equal(release.source.world,sha(read(world)));
+assert.equal(release.source.world,'5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4');
+assert(release.source.dual&&release.source.isolatedThrough&&release.signing==='NOT RUN');
+const stock=inv=>inv.files.filter(f=>!f.name.startsWith('assets/')&&f.name!=='index.html');
+assert.deepEqual(stock(current),stock(old));
+const files=new Map(stock(current).map(f=>[f.name,f])),checked=new Set();
+function verify(key,digest,size){
+  const f=files.get(key);assert(f,'not in tested inventory: '+key);
+  assert.equal(f.sha256,digest,key);
+  if(size!==undefined)assert.equal(f.bytes,size,key);
+  checked.add(key);
+}
+function unique(a){assert.equal(new Set(a).size,a.length);}
+const worldRows=parse(world),district=id=>worldRows.find(q=>q.id===id);
+const cw=district('creekwind'),caves=district('windstars-underground-review').caveStudy;
+const glb=read(join(web,'scenery.glb'));
+assert.equal(glb.toString('ascii',0,4),'glTF');
+const scenery=JSON.parse(glb.subarray(20,20+glb.readUInt32LE(12)));
+const modelNames=new Set(scenery.nodes.map(n=>n.name));
+const vegetation=Object.create(null),trunks=[];
+for(const f of cw.features){
+  assert(f.kind==='model'&&modelNames.has(f.model),f.id);
+  (vegetation[f.model]??=[]).push(f.id);
+  if(f.solid)trunks.push(f.id);
+}
+unique(Object.values(vegetation).flat());assert.equal(cw.features.length,28);
+assert.equal(Object.keys(vegetation).length,5);assert.equal(trunks.length,8);
+const layout=parse('studio/examples/creekwind-layout.json');
+const houses=parse('studio/forge/rustic-probe.json'),fronts=parse('studio/forge/rustic-fronts.json');
+const court=parse('studio/forge/rural-court.json');
+assert.equal(houses.zipSha256,fronts.archive.sha256);
+assert(fronts.admission==='HOLD'&&fronts.rows.length===3&&houses.rows.length===2);
+const occupied=layout.plots.map(({id,model})=>{
+ const live=houses.rows.find(q=>q.template===model),exterior=fronts.rows.find(q=>q.plot===id);
+ assert(!!live!==!!exterior);
+ if(live){
+   assert(live.approved===false);
+   for(const part of ['lod0','col'])verify('v01f/b/'+live.id+'_'+part+'.glb',live[part+'Sha']);
+   return [id,live.id,'playable'];
+ }
+ assert.equal(exterior.model,model);
+ verify('v01f/facades/'+exterior.visual.file,exterior.visual.sha256,exterior.visual.bytes);
+ return [id,exterior.asset,'exterior'];
+});
+unique(occupied.map(a=>a[0]));assert.equal(occupied.length,5);
+const farmFiles=[...files.keys()].filter(name=>name.startsWith('v01f/g/'));
+const packets=farmFiles.filter(name=>name.endsWith('.json'));assert.equal(packets.length,1);
+for(const key of farmFiles){
+ const name=key.split('/').at(-1);assert(/^[a-f0-9]{64}\.(glb|png|json)$/.test(name));
+ verify(key,name.slice(0,64));
+}
+const g=parse(join(web,packets[0]));assert.equal(g.district,cw.id);
+const referenced=new Set([packets[0]]);
+const farm=Object.values(g.models).map(model=>{
+  assert(model.approved===false);
+  // Mirror fieldInputs() exactly: the runtime uses an LOD pair on crops
+  // only. Optional accessory LOD1 previews are not deployed assets.
+  for(const key of ['lod0','col','lod1']){
+    if(key==='lod1'&&!model.local.asset_type.startsWith('crop_'))continue;
+    const lod=model.lods[key];
+    if(!lod.bytes){assert(key==='col'&&model.local.asset_type.startsWith('crop_'));assert.equal(lod.mode,'none');continue;}
+    const path='v01f/g/'+lod.sha256+'.glb';
+    verify(path,lod.sha256,lod.bytes);referenced.add(path);
+    for(const image of lod.textures??[])referenced.add('v01f/g/'+image+'.png');
+  }
+  const ids=g.instances.filter(i=>i.modelId===model.id).map(i=>i.instanceId);assert(ids.length>0);
+  return [model.local.asset_id,ids];
+});
+assert.equal(g.instances.length,14);assert.equal(farm.length,12);
+unique(farm.flatMap(a=>a[1]));assert.equal(farm.flatMap(a=>a[1]).length,g.instances.length);
+assert.deepEqual([...referenced].sort(),farmFiles.sort());
+const privateRows=checked.size;assert.equal(privateRows,41);
+const quarry=parse('src/resources/e10b-approved.json').rows;
+const mounted=[
+ ['westDress',caves.westDress.asset],
+ ...caves.extraWestLamps.map((lamp,i)=>['extraWestLamps/'+i,lamp.asset]),
+ ...caves.dryNooks.map(n=>[n.id,n.asset])
+];
+unique(mounted.map(a=>a[0]));
+assert.equal(mounted.length,6);assert.equal(new Set(mounted.map(a=>a[1])).size,5);
+for(const [,key] of mounted){
+ const row=quarry.find(x=>x.id===key);assert.equal(row.source.license,'CC0-1.0');
+ for(const f of row.dependencies)verify('e10b-assets/objects/'+f.path,f.path.slice(0,64),f.bytes);
+}
+assert.equal(checked.size-privateRows,12);
+const rail=['creekwind-south','village-south-extension','jade-south'].map((id,i)=>{
+ const source=release.source,base='studio/examples/m02/'+id;
+ assert.equal(sha(read(base+'.route.json')),[source.originalRoute,source.route,source.jadeRoute][i]);
+ assert.equal(sha(read(base+'.earthwork.json')),[source.originalWorks,source.surveyedWorks,source.jadeWorks][i]);
+ const {map}=parse(base+'.route.json');assert(map.runs.every(r=>r.gaugeM===1.06));
+ return {region:map.id,stops:map.stops.map(s=>[s.id,s.title]),spans:map.runs.reduce((n,r)=>n+r.edges.length,0)};
+});
+assert.equal(rail.flatMap(r=>r.stops).length,5);unique(rail.flatMap(r=>r.stops.map(s=>s[0])));
+assert.equal(rail.reduce((n,r)=>n+r.spans,0),11);
+const village={
+ E09:{models:Object.keys(vegetation).length,placements:cw.features.length,byModel:vegetation,trunks},
+ V01B:{archive:houses.zipSha256,plots:occupied},
+ courtyard:{id:court.id,beds:court.beds.length},
+ V01G:{manifest:packets[0],assets: farm,instanceCount:g.instances.length,irrigation:'Trough object only, no working water supply'},
+ privateFiles:{houses:4,facades:3,farm:farmFiles.length,total:privateRows,formalAdmission:'HOLD'},
+ paths:cw.ways.map(w=>w.id),water:[cw.exterior.tributary.id,cw.exterior.tributary.flowTo]
+};
+console.log(JSON.stringify({
+ schema:'windstars.u01.scope/1',
+ scope:'Fixture and inventory bindings. No claim of simultaneous visibility or device performance. IDs are existing unless specified.',
+ control:old.stats,web:current.stats,deltaBytes:current.stats.bytes-old.stats.bytes,unmodifiedPublicFiles:stock(old).length,
+ railHarnessOrderedSHA:sha(JSON.stringify(current.files.map(({name,sha256,bytes})=>({name,sha256,bytes})))),
+ district:release.source.world,sceneryGLB:sha(glb),village,
+ S6B:{root:'windstars-underground-review/caveStudy',mounted,uniqueIDs:5,files:checked.size-privateRows,scope:'Isolated dry wall/floor placements, no new authorizations'},
+ railway:{regions:rail,services:2,operator:'one rider',interlineConnection:false},
+ newLogicalAssets:0,formalAdmission:'HOLD',android:'NOT RUN',signing:'NOT RUN',
+},null,2));

@@ -1,0 +1,146 @@
+{
+  "schema": "windstars.m02.world-touch.v1",
+  "result": "PASS joint production touch creekwind",
+  "android": "NOT RUN",
+  "saveIsolation": "PASS original v2 slots unchanged; current same native region and L0",
+  "source": {
+    "terrain": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+    "route": "38688031419c1266e03eb84ab7a70798e562a23efe082bebdae180f27cfdde1e",
+    "earthwork": "71a327b36555d3aeaa1c454c524d175e66b63a0b9398a961216e738c8d71f1b2",
+    "web": "dc30c25c1f9e10d0cf4a95a53f045aaa21937d9f41842a2ce62ee42074ec42b6",
+    "files": 77,
+    "bytes": 20850933,
+    "firstLineRoute": "01af9ed62078c029e11bfd8a07ad72c369e1d1c43675b3fe5d9fff90faa91c0f",
+    "firstLineWorks": "608833946ec505734f42bc4bec630bf36076318c0095e8411c67459154be0c6f",
+    "jadeRoute": "237d6e3c65f05d909bd05c1368dfd6e29682e9cdbc2180e6f21c576946f86f9a",
+    "jadeWorks": "43150d9fe463c9d71f8a05d5b0ef62fc655a1ddd002aa56d54c7ecd50b81b4d3"
+  },
+  "events": [
+    {
+      "name": "two independent idle services from actual old-world entrance",
+      "x": 240.85101,
+      "s": 3.6,
+      "v": 0,
+      "p": [
+        242.49991,
+        24.88673,
+        141.19972
+      ],
+      "cart": [
+        240.85101,
+        23.74,
+        137.78442
+      ],
+      "sceneOwners": [
+        [
+          "m02.creekwind-south",
+          3.6,
+          0,
+          0
+        ],
+        [
+          "m02.jade-south",
+          3.6,
+          0,
+          0
+        ]
+      ],
+      "active": "",
+      "phase": "walk",
+      "cruise": "off",
+      "board": false,
+      "station": "m02.east-meadow",
+      "ground": true,
+      "collider": true,
+      "target": null,
+      "queries": 0,
+      "revision": 0,
+      "actualFixedMotion": [
+        0,
+        0
+      ],
+      "seam": [
+        6,
+        0.0001097
+      ],
+      "blocker": null,
+      "protectedWater": "86fd3ed444e27c5d9d36268a3f5f31801be7600c9569ed321f056aeb6d4a1e6f",
+      "buildWaterBridge": null,
+      "label": ""
+    },
+    {
+      "name": "one physical local ride with inactive service unchanged",
+      "x": 241.94418,
+      "s": 4.7744,
+      "v": 1.60704,
+      "p": [
+        241.77663,
+        24.739,
+        137.42103
+      ],
+      "cart": [
+        241.94418,
+        23.74,
+        137.35525
+      ],
+      "sceneOwners": [
+        [
+          "m02.creekwind-south",
+          4.774401715722179,
+          1.6070430256833617,
+          1
+        ],
+        [
+          "m02.jade-south",
+          3.6,
+          0,
+          0
+        ]
+      ],
+      "active": "m02.creekwind-south",
+      "phase": "ride",
+      "cruise": "run",
+      "board": false,
+      "station": "",
+      "ground": true,
+      "collider": false,
+      "target": "m02.creekwind-sw",
+      "queries": 1443,
+      "revision": 1,
+      "actualFixedMotion": [
+        89,
+        0.02678405
+      ],
+      "seam": [
+        6,
+        0.0001097
+      ],
+      "blocker": null,
+      "protectedWater": "86fd3ed444e27c5d9d36268a3f5f31801be7600c9569ed321f056aeb6d4a1e6f",
+      "buildWaterBridge": null,
+      "label": "1.61 m/s · 自动前往 溪风村西南站"
+    },
+    {
+      "name": "both services drawn on existing Atlas; gold path belongs only to occupied service",
+      "actual": "5/11/2",
+      "owners": [
+        "m02.creekwind-south"
+      ],
+      "other": [
+        "m02.jade-south",
+        3.6,
+        0,
+        0
+      ]
+    }
+  ],
+  "snapshots": {
+    "dual-creekwind-active": "c12aa131cc8a339d00d7faa112ce551932ac9f28155580e91690e3a1aee9003b",
+    "dual-creekwind-atlas": "3298533a1700746174a66b20412fb8fd8bf9cad218e3e3311025f97fdb88b693"
+  },
+  "faults": [],
+  "stage": "dual-creekwind",
+  "negative": false,
+  "walkTouchSamples": 34,
+  "motionSamples": 86
+}
