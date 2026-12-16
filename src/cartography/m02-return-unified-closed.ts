@@ -8,9 +8,10 @@ import {prepareReturnTerrainParts} from "./m02-return-cut-contract";
 
 type Group=readonly (ReturnMesh&{role:string})[];
 type Section={id:string;root:string;edges:readonly RailEdge[];partGroups:readonly Group[]};
+type SharedOrigin={origin:RailVec;partIds:string[]};
 type Source={schema:string;topologySHA:string;mode:string;geoLengthM:number;endpoints:{west:RailVec;east:RailVec};
  routeGrant:boolean;linkIds:string[];physicalCaps:string[];cuts:Parameters<typeof prepareReturnTerrainParts>[0];
- sharedOrigins:{origin:RailVec;partIds:string[]};sections:Section[]};
+ sharedOrigins:SharedOrigin;eastProfileSharedOrigin?:SharedOrigin;sections:Section[]};
 type Lane=RailLine["routes"]["main"];
 type OldMouth={lane:Lane;positionM:number;oldDirection:1|-1;heads:readonly R.Collider[];cap:R.Collider};
 function approach(port:OldMouth):Lane{
@@ -21,6 +22,11 @@ function approach(port:OldMouth):Lane{
  }};
 }
 export const closedReturnSourceSHA="ece9a83632874055b21f231c16c3babc636973ab26e451ef5a2c4ce927c5c70c";
+export const closedReturnR2SourceSHA="ce333baa5fb565369404baa2b4c8e422e024e1c2f29bb7b5abdf04a68b5e820f";
+const eastProfileIDs=[
+ "m02.return.s43-next.head.11.-0.53","m02.return.s43-next.head.11.0.53",
+ "m02.return.s43.outer.head-0.-0.53","m02.return.s43.outer.head-0.0.53"
+];
 const block=(s:string):never=>{throw Error("M02 return closed geometry: "+s);};
 const head=new Set(["rail-head","running-head","run-head"]);
 const cap=new Set(["closed-physical-engineering-stop","visible-and-collidable-sealed-bore-stop","real-closed-physical-stop"]);
@@ -29,13 +35,23 @@ const cap=new Set(["closed-physical-engineering-stop","visible-and-collidable-se
 export async function prepareUnifiedReturn(bytes:ArrayBuffer,height:(x:number,z:number)=>number){
  if(bytes.byteLength<800000||bytes.byteLength>6_000_000)block("unexpected archive byte count");
  const sha=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",bytes)),x=>x.toString(16).padStart(2,"0")).join("");
- if(sha!==closedReturnSourceSHA)block("wrong isolated containment geometry");
+ const profileR2=sha===closedReturnR2SourceSHA;
+ if(!profileR2&&sha!==closedReturnSourceSHA)block("wrong isolated containment geometry");
  const j=JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(bytes)) as Source;
  if(j.schema!=="windstars.m02.return.closed-geometry.v1"||j.mode!=="CLOSED_NO_VEHICLE"||
    j.topologySHA!=="9a028c43ff9e5bbb08255b1dd4fb92ec993ae460af4f61c3a0695b6c4822c550"||
    j.routeGrant!==false||j.linkIds.length||j.sections.length!==30||j.cuts.length!==7||
    j.sharedOrigins.origin.join(",")!=="238,17,147"||j.sharedOrigins.partIds.length!==4)
    block("uncommissioned source identity, not an operating line");
+ const east=j.eastProfileSharedOrigin;
+ if(profileR2?(!east||east.origin.join(",")!=="299,21,132"||
+   east.partIds.join(",")!==eastProfileIDs.join(",")||
+   j.sections.find(s=>s.id==="east-inner-turn")?.root!=="9ef43d0c647a043beec5403c04afa7cd696ada00bffcf49d37ac841fe1fed88a"):!!east)
+   block("invalid independent steel origin or east physical identity");
+ const refs=new Map<string,RailVec>();
+ for(const group of [j.sharedOrigins,...(east?[east]:[])])
+   for(const id of group.partIds){if(refs.has(id))block("duplicate steel origin owner "+id);refs.set(id,group.origin);}
+
  const physical=new Set<string>(),foundCaps=new Set<string>(),seenEdges=new Set<string>();
  const compiled=j.sections.map(s=>{
    const owner=s.id,heads:string[]=[];
@@ -54,12 +70,12 @@ export async function prepareUnifiedReturn(bytes:ArrayBuffer,height:(x:number,z:
    return {owner,groups,heads,run};
  });
  if(physical.size!==6441||foundCaps.size!==22||new Set(j.physicalCaps).size!==22||
-   j.physicalCaps.some(id=>!foundCaps.has(id))||j.sharedOrigins.partIds.some(id=>!physical.has(id)))
+   j.physicalCaps.some(id=>!foundCaps.has(id))||[...refs.keys()].some(id=>!physical.has(id)))
    block("incomplete stable components or held barriers");
  const cuts=prepareReturnTerrainParts(j.cuts,height);
  if(cuts.cells!==445)block("the known seven terrain owners did not cover exactly 445 unique half-cells");
  const m=compileFixedRailLane("main",compiled.flatMap(s=>s.run.edges),.16,6,0);
- if(Math.abs(m.lengthM-j.geoLengthM)>.001||Math.abs(m.lengthM-482.17938632932186)>.001||
+ if(Math.abs(m.lengthM-j.geoLengthM)>.001||Math.abs(m.lengthM-(profileR2?482.18048337040034:482.17938632932186))>.000001||
    !assertPoint(m.at(0).position,j.endpoints.west)||!assertPoint(m.at(m.lengthM).position,j.endpoints.east))
    block("old entrances not aligned with the actual track limits");
  const fits=compiled.slice(1).map((b,i)=>{
@@ -67,7 +83,7 @@ export async function prepareUnifiedReturn(bytes:ArrayBuffer,height:(x:number,z:
     {id:b.run.ends.start,revision:b.run.revision,geometrySha256:b.run.geometrySha256}]);
  });
  return {sha,metres:m.lengthM,compiled,fits,caps:j.physicalCaps,cuts,endpoints:j.endpoints,
-   refs:new Map(j.sharedOrigins.partIds.map(id=>[id,j.sharedOrigins.origin])),traffic:false as const};
+   refs,traffic:false as const};
 }
 function assertPoint(a:RailVec,b:RailVec){return Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2])<.001;}
 

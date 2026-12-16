@@ -36,9 +36,9 @@ export async function mountM02Landscape(){
    raw.benches.length!==1||raw.benches[0].stopId!=="m02.meadow-jade.upper-cut"||raw.benches[0].maxCutM>.8)
    throw Error("M02 loaded field preflight requires sealed isolated geography");
  if(returnCold){
-   const {prepareUnifiedReturn,closedReturnSourceSHA}=await import("./m02-return-unified-closed");
+   const {prepareUnifiedReturn,closedReturnSourceSHA,closedReturnR2SourceSHA}=await import("./m02-return-unified-closed");
    const {height,mountUnifiedReturnOpenings}=await import("../land");
-   if(returnCold!==closedReturnSourceSHA)throw Error("Invalid closed commissioned source");
+   if(returnCold!==(lapMode?closedReturnR2SourceSHA:closedReturnSourceSHA))throw Error("Invalid closed commissioned source");
    const response=await fetch("./v01f/return-closed.json",{redirect:"error",mode:"same-origin"});
    if(!response.ok)throw Error("Missing exact compiled return construction");
    closedAsset=await prepareUnifiedReturn(await response.arrayBuffer(),height);

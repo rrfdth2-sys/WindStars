@@ -69,7 +69,8 @@ try {
    // No colliders are removed. A second detached diagnostic read only
    // attributes underlying hits masked by the exact authored fixtures.
    const under=c=>!caps.has(receipt.name(c));
-   const stepCount=Math.ceil(lane.lengthM/.145),lookahead=1.25,margin=.022;
+   const stepCount=Math.ceil(lane.lengthM/.145),lookahead=Number(process.env.WS_RETURN_SWEEP_M??1.25),margin=.022;
+   assert(Number.isFinite(lookahead)&&lookahead>=1.25&&lookahead<=5);
    let casts=0,capCasts=0,overlapReads=0;
    for(const dir of [-1,1])for(let i=0;i<=stepCount;i++){
       const a=i*lane.lengthM/stepCount,b=Math.min(lane.lengthM,Math.max(0,a+dir*lookahead));

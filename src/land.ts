@@ -169,7 +169,9 @@ export function mountWestChainTerrainOpenings(patches:readonly (readonly HalfCel
   registerTerrainCut(patches);
 }
 export function mountUnifiedReturnOpenings(patches:readonly (readonly HalfCell[])[]){
-  if(import.meta.env.VITE_WS_U01_RETURN_COLD!=="ece9a83632874055b21f231c16c3babc636973ab26e451ef5a2c4ce927c5c70c"||
+  if(import.meta.env.VITE_WS_U01_RETURN_COLD!==(import.meta.env.VITE_WS_U01_RETURN_MOUTH_PILOT==="lap"?
+    "ce333baa5fb565369404baa2b4c8e422e024e1c2f29bb7b5abdf04a68b5e820f":
+    "ece9a83632874055b21f231c16c3babc636973ab26e451ef5a2c4ce927c5c70c")||
      patches.length!==7||patches.reduce((n,p)=>n+p.length,0)!==445)
     throw Error("Closed return requires all exact original half-cell owners before changing a candidate");
   registerTerrainCut(patches,7);
