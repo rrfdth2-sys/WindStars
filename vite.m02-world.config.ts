@@ -39,6 +39,7 @@ export default defineConfig({
   define:{...main.define,__WS_PRIVATE_CREEK__:"true",__WS_PRIVATE_FACADES__:"true",'import.meta.env.VITE_WS_M02_WORLD':'"1"',
     'import.meta.env.VITE_WS_U01_JOINT':JSON.stringify(joint),
     'import.meta.env.VITE_WS_U01_REGIONAL':JSON.stringify(regional),
+    'import.meta.env.VITE_WS_U01_NORTH':JSON.stringify(process.env.WS_U01_NORTH??""),
     'import.meta.env.VITE_WS_M02_UPLAND':JSON.stringify(regional),
     'import.meta.env.VITE_WS_M02_TEMPLATE':JSON.stringify(layout),'import.meta.env.VITE_WS_M02_DUAL':JSON.stringify(dual?'1':''),
     'import.meta.env.VITE_WS_M02_THROUGH':JSON.stringify(through),

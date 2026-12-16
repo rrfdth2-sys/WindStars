@@ -1,0 +1,217 @@
+{
+  "schema": "windstars.forge.rail-extension.v1",
+  "stage": "ADDITIVE_L0_REGIONAL_CANDIDATE",
+  "alignmentSha256": "e0faaec08b8e53439fb3c2e575391f8aef0e030e57b03bb22d889423c609d706",
+  "baseline": "7ffaecaf86f0cff06541a37bc527c0e191133fa2",
+  "map": {
+    "schema": "windstars.rail.region.v1",
+    "id": "m02.north-ring",
+    "revision": 1,
+    "world": "windstars",
+    "units": "m",
+    "north": "-Z",
+    "runs": [
+      {
+        "id": "m02.north-ring.feeder",
+        "layer": "L0",
+        "direction": "both",
+        "gaugeM": 1.06,
+        "maxGrade": 0.16,
+        "minRadiusM": 6,
+        "edges": [
+          {
+            "id": "m02.north-ring.feeder.1",
+            "points": [
+              [
+                -2.1,
+                2.04,
+                -75.46
+              ],
+              [
+                1.1,
+                2.04,
+                -75.46
+              ],
+              [
+                4.3,
+                2.04,
+                -75.46
+              ],
+              [
+                7.5,
+                2.04,
+                -75.46
+              ]
+            ]
+          },
+          {
+            "id": "m02.north-ring.feeder.2",
+            "points": [
+              [
+                7.5,
+                2.04,
+                -75.46
+              ],
+              [
+                9.65,
+                2.04,
+                -75.46
+              ],
+              [
+                11.85,
+                2.54,
+                -75.46
+              ],
+              [
+                14,
+                2.54,
+                -75.46
+              ]
+            ]
+          },
+          {
+            "id": "m02.north-ring.feeder.3",
+            "points": [
+              [
+                14,
+                2.54,
+                -75.46
+              ],
+              [
+                18.75,
+                2.54,
+                -75.46
+              ],
+              [
+                22.802265513570283,
+                3.228772823873081,
+                -73.34063091488174
+              ],
+              [
+                26.335759495748547,
+                3.228772823873081,
+                -70.55415997874945
+              ]
+            ]
+          },
+          {
+            "id": "m02.north-ring.feeder.4",
+            "points": [
+              [
+                26.335759495748547,
+                3.228772823873081,
+                -70.55415997874945
+              ],
+              [
+                29.476643035462562,
+                3.228772823873081,
+                -68.07729692440964
+              ],
+              [
+                32.617526575176576,
+                3.228772823873081,
+                -65.60043387006982
+              ],
+              [
+                35.75841011489059,
+                3.228772823873081,
+                -63.12357081573
+              ]
+            ]
+          }
+        ]
+      }
+    ],
+    "stops": [
+      {
+        "id": "m02.north-ring.pine",
+        "title": "北环望湖站",
+        "runId": "m02.north-ring.feeder",
+        "sM": 3.6
+      }
+    ],
+    "lines": [
+      {
+        "id": "m02.north-ring.service",
+        "title": "北环地表接入线",
+        "runs": [
+          "m02.north-ring.feeder"
+        ]
+      }
+    ],
+    "devices": [],
+    "ports": [
+      {
+        "id": "m02.north-ring.west",
+        "runId": "m02.north-ring.feeder",
+        "end": "start"
+      },
+      {
+        "id": "m02.north-ring.shore",
+        "runId": "m02.north-ring.feeder",
+        "end": "end"
+      }
+    ],
+    "links": [
+      {
+        "id": "m02.north-ring.join",
+        "from": {
+          "regionId": "m02.north-ring",
+          "portId": "m02.north-ring.shore",
+          "revision": 1,
+          "fingerprint": "8c4ce56305599a821e280c5306427b37c9227d48f411a1463a7ffc18d33e1822"
+        },
+        "to": {
+          "regionId": "m02.mirror-lake",
+          "portId": "m02.mirror-lake.north",
+          "revision": 1,
+          "fingerprint": "72da1654678c78d792347acb099be766e3ae59a5427f367dd4203f09db67a954"
+        }
+      }
+    ],
+    "resources": []
+  },
+  "construction": {
+    "stop": {
+      "id": "m02.north-ring.pine",
+      "title": "北环望湖站",
+      "sM": 3.6,
+      "platform": {
+        "side": -1,
+        "centerOffsetM": 2.02,
+        "widthM": 1.26,
+        "lengthM": 5.9,
+        "datumOffsetM": 0.5,
+        "center": [
+          1.5000000000000002,
+          2.54,
+          -77.47999999999999
+        ],
+        "tangent": [
+          1,
+          0,
+          0
+        ]
+      }
+    },
+    "path": {
+      "stopId": "m02.north-ring.pine",
+      "nose": "east",
+      "waypoints": [
+        [
+          10.85,
+          -78.7
+        ],
+        [
+          11.55,
+          -81.95
+        ]
+      ],
+      "leadM": 2,
+      "landingFeatherM": 2,
+      "anchorId": "north.ring-west.walk"
+    },
+    "noGroundEdits": true,
+    "originalEntranceDistanceM": 21.647590907707077
+  }
+}

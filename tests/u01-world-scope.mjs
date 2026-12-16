@@ -139,7 +139,8 @@ const src=release.source,regional=src.regional;
 if(regional)assert.deepEqual(regional,railRecipe(src.world));
 const branches=['creekwind-south','village-south-extension','jade-south',...(regional??[]).map(q=>q.name)];
 const linked=branches.flatMap(n=>parse('studio/examples/m02/'+n+'.route.json').map.links).flatMap(l=>[l.from.portId,l.to.portId]);
-assert.equal(linked.length,2);
+const north=regional?.at(-1)?.name==='north-ring';
+assert.equal(linked.length,north?4:2);unique(linked);
 const protectedSpaces=[],tracks=[],seenPorts=[],decks=[];
 let totalM=0;
 const layers=Object.create(null);
@@ -149,12 +150,12 @@ const rail=branches.map((id,i)=>{
  assert.equal(route,i<3?[src.originalRoute,src.route,src.jadeRoute][i]:regional[i-3].route);
  assert.equal(works,i<3?[src.originalWorks,src.surveyedWorks,src.jadeWorks][i]:regional[i-3].works);
  const {map}=parse(base+'.route.json'),earth=parse(base+'.earthwork.json');
- assert(map.runs.length===1&&map.runs[0].gaugeM===1.06&&map.links.length===(i===1?1:0)&&!map.devices?.length);
+ assert(map.runs.length===1&&map.runs[0].gaugeM===1.06&&map.links.length===(i===1||id==='north-ring'?1:0)&&!map.devices?.length);
  const run=map.runs[0],lane=compileFixedRailLane('main',run.edges,run.maxGrade,run.minRadiusM,0);
  for(const q of map.ports)seenPorts.push(q.id);
  tracks.push(run.id);totalM+=lane.lengthM;
  const stat=layers[run.layer]??={stops:0,spans:0,vehicles:0,lengthM:0};
- stat.stops+=map.stops.length;stat.spans+=run.edges.length;stat.vehicles+=Number(i!==1);stat.lengthM+=lane.lengthM;
+ stat.stops+=map.stops.length;stat.spans+=run.edges.length;stat.vehicles+=Number(i!==1&&id!=='north-ring');stat.lengthM+=lane.lengthM;
  const stations=map.stops.map(q=>{
    assert(q.sM>0&&q.sM<lane.lengthM&&q.runId===run.id);
    const xyz=lane.at(q.sM).position;
@@ -168,10 +169,24 @@ const rail=branches.map((id,i)=>{
    // below Silver Ridge; in stacked areas compare real floor elevations,
    // not 2D marker overlap. This is not a clearance or motion sweep.
    const bounds=[0,2,1].map(k=>[Math.min(...strips.map(r=>r[k])),Math.max(...strips.map(r=>r[k]))]);
-   for(const d of decks)assert(d.some(([min,max],k)=>{
+   for(const [prior,d] of decks.entries()){
+     if(id==='north-ring'&&branches[prior]==='mirror-lake'){
+       // These two neighboring envelopes must overlap at the proven seam.
+       // Only the explicitly registered physical pair is exempt from simple
+       // disjoint boxes. All other districts keep the original separation.
+       const j=map.links[0],entry=parse('studio/examples/m02/mirror-lake.route.json').map;
+       const old=entry.runs[0],shore=compileFixedRailLane('main',old.edges,old.maxGrade,old.minRadiusM,0);
+       assert(j.from.regionId===map.id&&j.to.regionId===entry.id&&j.id==='m02.north-ring.join');
+       const a=lane.at(lane.lengthM),b=shore.at(0);
+       assert(Math.hypot(...a.position.map((q,k)=>q-b.position[k]))<.001);
+       assert(a.tangent.reduce((sum,q,k)=>sum+q*b.tangent[k],0)>.99985);
+       continue;
+     }
+     assert(d.some(([min,max],k)=>{
      const clearance=k===2?8:2.4;
      return bounds[k][1]+clearance<min||max+clearance<bounds[k][0];
    }),'overlapping deck envelopes');
+   }
    if(src.surfaceFlora)for(const f of parse(web+'.instances.json')){
      const [x,,z]=f.points[0];
      assert(bounds.slice(0,2).some(([min,max],k)=>[x,z][k]+2.4<min||[x,z][k]>max+2.4),'outside protected decoration clearance');
@@ -182,9 +197,9 @@ const rail=branches.map((id,i)=>{
    closedEndpoints:map.ports.map(q=>q.id).filter(id=>id&&!linked.includes(id))};
 });
 unique(tracks);unique(seenPorts);
-assert.equal(rail.flatMap(r=>r.stops).length,regional?11:5);unique(rail.flatMap(r=>r.stops.map(s=>s[0])));
-assert.equal(rail.reduce((n,r)=>n+r.spans,0),regional?18:11);
-if(regional)assert(Math.abs(totalM-209.89340542567538)<1e-6);
+assert.equal(rail.flatMap(r=>r.stops).length,north?12:regional?11:5);unique(rail.flatMap(r=>r.stops.map(s=>s[0])));
+assert.equal(rail.reduce((n,r)=>n+r.spans,0),north?22:regional?18:11);
+if(regional)assert(Math.abs(totalM-(north?251.57393736751547:209.89340542567538))<1e-6);
 const village={
  E09:{models:Object.keys(vegetation).length,placements:Object.values(vegetation).flat().length,byModel:vegetation,trunks,
    ...(release.source.surfaceFlora?{newPlacementIDs:extras,overlay:release.source.surfaceFlora}:{})},
@@ -201,6 +216,6 @@ console.log(JSON.stringify({
  railHarnessOrderedSHA:sha(JSON.stringify(current.files.map(({name,sha256,bytes})=>({name,sha256,bytes})))),
  district:release.source.world,sceneryGLB:sha(glb),village,
  S6B:{root:'windstars-underground-review/caveStudy',mounted,uniqueIDs:5,files:checked.size-privateRows,scope:'Isolated dry wall/floor placements, no new authorizations'},
- railway:{regions:rail,layers,totalM,services:regional?5:2,operator:'one rider',interlineConnection:false},
+ railway:{regions:rail,layers,totalM,services:regional?5:2,operator:'one rider',interlineConnection:false,...(north?{sameVehicleSeams:['m02.north-ring.join'],replacesService:'m02.mirror-lake'}:{})},
  newLogicalAssets:0,formalAdmission:'HOLD',android:'NOT RUN',signing:'NOT RUN',
 },null,2));

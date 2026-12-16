@@ -6,6 +6,8 @@ import {createHash} from 'node:crypto';
 import {join} from 'node:path';
 const digest=b=>createHash('sha256').update(b).digest('hex');
 export function railRecipe(world,root='studio/examples/m02',mode=process.env.WS_U01_REGIONAL??''){
+  const north=process.env.WS_U01_NORTH??'';
+  assert(north===''||north==='1'&&mode==='1','North Ring requires the private regional host');
   if(!mode)return;
   assert(mode==='1'&&process.env.WS_U01_JOINT==='1'&&process.env.WS_M02_DUAL==='1'&&
          process.env.WS_M02_THROUGH==='1'&&!process.env.WS_M02_TEMPLATE&&!process.env.WS_M02_TEMPLATE_OBSTRUCTION,
@@ -28,6 +30,22 @@ export function railRecipe(world,root='studio/examples/m02',mode=process.env.WS_
     const {map:m}=JSON.parse(route);
     assert(m.id==='m02.'+p.name&&!m.links.length&&!m.devices.length&&m.ports.length===2);
     assert(m.runs.length===1&&m.runs[0].gaugeM===1.06&&m.runs[0].layer===layers[i]);
+  }
+  if(north){
+    // This is an extension of the same vehicle, not a new service. Both
+    // source records stay addressable without rebasing the historical shore.
+    const route=raw('north-ring.route'),works=raw('north-ring.earthwork');
+    const alignment=digest(raw('north-ring.alignment'));
+    assert.equal(alignment,'e0faaec08b8e53439fb3c2e575391f8aef0e030e57b03bb22d889423c609d706');
+    assert.equal(digest(route),'5e08e8a45c119bc504e4bc6337ba77643cb8bb231f7d53931d77a137e4874095');
+    assert.equal(digest(works),'1fe7875e4e06bc079d462e249deab4c7f5930d7054482410c1b1270bb2f2c42b');
+    const m=JSON.parse(route).map;
+    assert(m.id==='m02.north-ring'&&m.links.length===1&&m.ports.length===2&&m.devices.length===0&&m.stops.length===1);
+    const j=m.links[0];
+    assert(j.id==='m02.north-ring.join'&&j.from.regionId===m.id&&j.to.regionId==='m02.mirror-lake'&&
+           j.from.portId==='m02.north-ring.shore'&&j.to.portId==='m02.mirror-lake.north');
+    assert(m.runs.length===1&&m.runs[0].gaugeM===1.06&&m.runs[0].layer==='L0');
+    pins.push({name:'north-ring',route:digest(route),works:digest(works),alignment});
   }
   return pins;
 }

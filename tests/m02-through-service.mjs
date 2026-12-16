@@ -5,12 +5,13 @@ import {createHash} from "node:crypto";
 import {readFileSync as read,writeFileSync as write} from "node:fs";
 import {createServer} from "vite";
 const output=process.argv[2];assert(output,"call with new receipt path");
-const root="studio/examples/m02/",old="creekwind-south.route.json",add="village-south-extension.route.json";
+const north=process.argv.includes("--north-ring");
+const root="studio/examples/m02/",old=north?"mirror-lake.route.json":"creekwind-south.route.json",add=north?"north-ring.route.json":"village-south-extension.route.json";
 const sha=b=>createHash("sha256").update(b).digest("hex");
-assert.equal(sha(read(root+old)),"01af9ed62078c029e11bfd8a07ad72c369e1d1c43675b3fe5d9fff90faa91c0f");
-assert.equal(sha(read(root+add)),"38688031419c1266e03eb84ab7a70798e562a23efe082bebdae180f27cfdde1e");
+assert.equal(sha(read(root+old)),north?"04539160a7ba680648ff5739af9801cdfe24e62e8e6c7c9f17ac0439ced94819":"01af9ed62078c029e11bfd8a07ad72c369e1d1c43675b3fe5d9fff90faa91c0f");
+assert.equal(sha(read(root+add)),north?"5e08e8a45c119bc504e4bc6337ba77643cb8bb231f7d53931d77a137e4874095":"38688031419c1266e03eb84ab7a70798e562a23efe082bebdae180f27cfdde1e");
 const firstRaw=JSON.parse(read(root+old)), secondRaw=JSON.parse(read(root+add));
-const first={...firstRaw.map,runs:firstRaw.map.runs.map(r=>({...r,direction:"both"})),
+const first=north?firstRaw.map:{...firstRaw.map,runs:firstRaw.map.runs.map(r=>({...r,direction:"both"})),
  lines:[{id:firstRaw.map.runs[0].id,title:"东草甸—溪风村",runs:[firstRaw.map.runs[0].id]}],devices:[],resources:[]};
 const second=secondRaw.map, originals=JSON.stringify([first,second]);
 const vite=await createServer({configFile:false,appType:"custom",logLevel:"error",server:{middlewareMode:true,hmr:false,watch:null},optimizeDeps:{noDiscovery:true,include:[]}});
@@ -19,26 +20,29 @@ try{
  const {createRailCart}=await vite.ssrLoadModule("/src/cartography/rail-cart.ts");
  const {createHoldDriver}=await vite.ssrLoadModule("/src/cartography/rail-hold.ts");
  const {surveyRailRegion,railPortPin,railBoundarySuccessors}=await vite.ssrLoadModule("/src/cartography/rail-region.ts");
- const service=await compileM02ThroughService([first,second]);
+ // A feeder installed later can precede the old line physically.
+ const order=north?[second.id,first.id]:undefined,entry=north?second:first;
+ const service=await compileM02ThroughService([first,second],order);
  assert.equal(JSON.stringify([first,second]),originals);
  assert.equal(service.index.regions.length,2);
- assert.deepEqual(service.berths.map(p=>p.id),["m02.east-meadow","m02.creekwind-sw","m02.village-south"]);
+ assert.deepEqual(service.berths.map(p=>p.id),north?["m02.north-ring.pine","m02.mirror-lake.north-bank","m02.mirror-lake.east-bank"]:["m02.east-meadow","m02.creekwind-sw","m02.village-south"]);
  const [home,center,far]=service.berths,joint=service.seams[0];
- assert.equal(center.sM,first.stops[1].sM);assert(Math.abs(joint.railM-72.336035891969)<1e-9);
+ assert.equal(center.sM,north?joint.railM+first.stops[0].sM:first.stops[1].sM);
+ assert(Math.abs(joint.railM-(north?41.68053194184009:72.336035891969))<1e-9);
  assert(joint.link.gapM<1e-8&&joint.link.tangentDot>.99999999);
- assert(Math.abs(service.line.routes.main.lengthM-91.380934379502)<1e-8);
- assert.deepEqual(service.line.routes.main.at(joint.railM).position,[305,20.42,121.15]);
- assert.deepEqual(railBoundarySuccessors(service.index,first.id,first.runs[0].id),[]);
+ assert(Math.abs(service.line.routes.main.lengthM-(north?84.69300564980149:91.380934379502))<1e-8);
+ assert.deepEqual(service.line.routes.main.at(joint.railM).position,north?first.runs[0].edges[0].points[0]:[305,20.42,121.15]);
+ assert.deepEqual(railBoundarySuccessors(service.index,entry.id,entry.runs[0].id),[]);
  const gate={indexFingerprint:service.index.fingerprint,indexGeneration:service.index.generation,
-   regionReady:id=>id===first.id, permitsBoundary:()=>true};
- assert.deepEqual(railBoundarySuccessors(service.index,first.id,first.runs[0].id,gate),[]);
- const wrong=structuredClone(second);wrong.links[0].from.fingerprint="00".repeat(32);
- await assert.rejects(compileM02ThroughService([first,wrong]),/版本不匹配/);
+   regionReady:id=>id===entry.id, permitsBoundary:()=>true};
+ assert.deepEqual(railBoundarySuccessors(service.index,entry.id,entry.runs[0].id,gate),[]);
+ const wrong=structuredClone(second);wrong.links[0][north?"to":"from"].fingerprint="00".repeat(32);
+ await assert.rejects(compileM02ThroughService([first,wrong],order),/版本不匹配/);
  const gap=structuredClone(second);
  for(const p of gap.runs[0].edges)for(const xyz of p.points)xyz[1]+=.012;
  const checked=await surveyRailRegion({...gap,links:[]},"world");
- gap.links[0].to=railPortPin(checked.ports.find(p=>p.end==="start"));
- await assert.rejects(compileM02ThroughService([first,gap]),/位置或切向不连续/);
+ gap.links[0][north?"from":"to"]=railPortPin(checked.ports.find(p=>p.end===(north?"end":"start")));
+ await assert.rejects(compileM02ThroughService([first,gap],order),/位置或切向不连续/);
 
  const results={schema:"windstars.m02.through-service.L1.v1",scope:"actual final surveyed port bytes; synthetic clearance and no game host, Android NOT RUN",
   rails:service.line.routes.main.lengthM,stops:service.berths,join:{sM:joint.railM,gapM:joint.link.gapM,dot:joint.link.tangentDot},
@@ -78,11 +82,19 @@ try{
  const a=run();assert.equal(a.choose(home),"HERE");
  a.choose(center);
  const s=a.expect(center.id);assert(Math.abs(s.s-center.sM)<=.04);results.operations.push(["old stop now a selectable intermediate",s]);
- a.choose(far);results.operations.push(["actual new stop selected",a.expect(far.id)]);
+ a.choose(far);results.operations.push([north?"named Floating Bay terminus selected":"actual new stop selected",a.expect(far.id)]);
  a.choose(center);const back=a.expect(center.id);assert(Math.abs(back.s-center.sM)<=.04);results.operations.push(["same intermediate from reverse",back]);
  const b=run();b.choose(far);
  const direct=b.expect(far.id);assert(direct.passes===1&&direct.maxNearMid>1.0);
  results.operations.push(["skip unselected old intermediate",direct]);
+ if(north){
+   assert(Math.abs(direct.s-far.sM)<.04);
+   b.choose(home);
+   const returning=b.expect(home.id);
+   assert(returning.passes===1&&returning.maxNearMid>1&&returning.maxNearMid<=1.251&&
+     Math.abs(returning.s-home.sM)<.04&&!returning.turns);
+   results.operations.push(["reverse across both regions without stopping at the intermediate berth",returning]);
+ }
  const c=run();c.choose(center,"MANUAL");
  for(let j=0;j<20;j++)c.move();assert.equal(c.c.view().s,home.sM);
  results.operations.push(["manual selected stop needs held drive",c.expect(center.id,1)]);

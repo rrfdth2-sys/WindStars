@@ -14,12 +14,12 @@ export type M02ThroughService=Readonly<{index:RegionalRailIndex;line:RailLine;or
  * revision, automatic splicing, zero-geometry links or third turnout.
  * Geometry admission is not runtime movement authority.
  */
-export async function compileM02ThroughService(input:readonly RailRegionSpec[]):Promise<M02ThroughService>{
+export async function compileM02ThroughService(input:readonly RailRegionSpec[],travelOrder?:readonly string[]):Promise<M02ThroughService>{
  const check=(v:unknown,note:string)=>{if(!v)throw Error("M02 through service: "+note);};
  check(input.length>=2&&input.length<=8,"bounded chronological regions required");
  const registry=railRegistry(await emptyRailRegions("world")),seenEdges=new Set<string>(),
    seenStops=new Set<string>(),seenRuns=new Set<string>();
- const specs=structuredClone(input);
+ let specs=structuredClone(input);
  for(const spec of specs){
   check(spec.runs.length===1&&spec.devices.length===0,"one fixed measured run per stage");
   check(spec.lines.length===1&&spec.lines[0].runs.length===1&&spec.lines[0].runs[0]===spec.runs[0].id,"no alternate route accepted by this fixed service");
@@ -28,6 +28,15 @@ export async function compileM02ThroughService(input:readonly RailRegionSpec[]):
   for(const e of spec.runs[0].edges){check(!seenEdges.has(e.id),"duplicate surveyed steel identity");seenEdges.add(e.id);}
   for(const s of spec.stops){check(!seenStops.has(s.id),"duplicate station identity");seenStops.add(s.id);}
   await registry.register(spec,registry.read().fingerprint);
+ }
+ // Keep registration chronological. A new extension may terminate at an
+ // existing *start* port. Only the physical traversal may be ordered
+ // differently; the exact admitted boundaries are still required below.
+ if(travelOrder!==undefined){
+   const physical=new Map(specs.map(s=>[s.id,s]));
+   check(travelOrder.length===specs.length&&new Set(travelOrder).size===specs.length&&
+     travelOrder.every(id=>physical.has(id)),"travel order must be a permutation of registered regions");
+   specs=travelOrder.map(id=>physical.get(id)!);
  }
  const index=registry.read(), legs:M02ServiceLeg[]=[], berths:M02NamedBerth[]=[], seams:M02ServiceSeam[]=[];
  let s0=0;
