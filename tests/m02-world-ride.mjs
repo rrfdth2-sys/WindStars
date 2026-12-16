@@ -221,8 +221,15 @@ async function northJourney(){
  };
  const select=async id=>{
    await by("auto").tap();
-   await page.locator('[data-m02-mode="AUTO"]').tap();
-   await page.locator('[data-m02-destination="'+id+'"]').tap();
+   // Ordinary mounted controls are the sole visible picker. Other
+   // stationary services keep detached or hidden controls of their own.
+   const auto=page.locator('#m02-rail-controls [data-m02-mode="AUTO"]:visible');
+   await auto.waitFor({state:'visible'});assert.equal(await page.locator('[data-m02-mode="AUTO"]:visible').count(),1);
+   await auto.tap();
+   const dest=page.locator('#m02-rail-controls [data-m02-destination="'+id+'"]:visible');
+   await dest.waitFor({state:'visible'});
+   assert.equal(await page.locator('[data-m02-destination]:visible').count(),3);
+   await dest.tap();
  };
  const leave=async stop=>{
    await by("exit").tap();
