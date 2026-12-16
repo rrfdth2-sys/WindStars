@@ -1,0 +1,32 @@
+{
+  "schema": "windstars.forge.underground-transfer.v1",
+  "scope": "isolated-world-candidate",
+  "id": "m02.tide-west.foot-transfer",
+  "layer": "L-2",
+  "kind": "legacy-dry-walk",
+  "source": {
+    "regionId": "m02.tide-ledge",
+    "runId": "m02.tide-ledge.run",
+    "portId": "m02.tide-ledge.run.start",
+    "revision": 1,
+    "gaugeM": 1.06,
+    "fingerprint": "f50edcb5f49217fea39e5a7220274b047d8cc40723fe02cde387f8de3675807e",
+    "stationId": "m02.tide-ledge.a"
+  },
+  "walkNodes": ["tide-in", "dry-bend", "vault-seam", "vault-turn", "vault"],
+  "destination": {
+    "anchorId": "windstars.base.strata.vault",
+    "nodeId": "vault"
+  },
+  "limits": {
+    "maximumWalkGrade": 0.22,
+    "minimumRockCoverM": 6.5,
+    "maximumContactErrorM": 0.05
+  },
+  "rail": {
+    "state": "SEALED",
+    "authorized": false,
+    "targetPort": null,
+    "newEdges": []
+  }
+}

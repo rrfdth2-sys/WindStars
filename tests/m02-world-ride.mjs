@@ -17,6 +17,8 @@ const throughRoute=through?JSON.parse(read("studio/examples/m02/village-south-ex
 const throughEarth=through?JSON.parse(read("studio/examples/m02/village-south-extension.earthwork.json")):null;
 const dual=process.env.WS_M02_DUAL_TEST??"";
 const choice=process.env.WS_M02_UPLAND_TEST??"";
+const foot=process.env.WS_M02_TIDE_FOOT_LINK==="1";
+assert(!foot||choice==="tide-ledge","Tide walking evidence requires the underworld branch");
 assert(["","tide-ledge","silver-ridge"].includes(choice)&&(!choice||dual==="jade"));
 assert(["","jade","creekwind"].includes(dual)&&(!dual||through));
 const jade=dual==="jade";
@@ -77,6 +79,7 @@ try{
    report.source.localRoute=hash(read("studio/examples/m02/"+stem+".route.json"));
    report.source.localWorks=hash(read("studio/examples/m02/"+stem+".earthwork.json"));
    report.source.localAtlas=hash(read("studio/examples/m02/ridge-tide.manifest.json"));
+   if(foot)report.source.walkContract=hash(read("studio/examples/m02/tide-west-transfer.json"));
    assert.equal(earth.terrain,report.source.terrain);assert.equal(earth.fixtureSha256,report.source.localRoute);
  }
  if(template)report.template={portLinks:template.map.links.length,access:template.accessWitness.map(a=>[a.stopId,a.kind]),protected:template.protectedOld};
@@ -376,7 +379,9 @@ try{
    if(!localStorage.getItem(saveKey))localStorage.setItem(saveKey,JSON.stringify({...fixture,visits:["windstars.test.unmodified"]}));
  },{saveKey,candidateSlot,through,dual,fixture});
  await boot();
- if(choice)await (await import("./m02-upland-touch.mjs")).exerciseBranch({state,waitState,walk,page,capture,by,log,hold,report,flush,route,earth,
+ if(foot)await (await import("./m02-tide-transfer-touch.mjs")).walkTideTransfer({state,walk,page,capture,log,report,flush,boot,hold,
+     pos,dist,candidateSlot,saveKey,fixture,walkHistory,vWest,west,outboundRamp,waitState,by,earth});
+ else if(choice)await (await import("./m02-upland-touch.mjs")).exerciseBranch({state,waitState,walk,page,capture,by,log,hold,report,flush,route,earth,
     vWest,vEast,outboundRamp,west,east,dist,pos,candidateSlot,saveKey,fixture,boot,walkHistory,choice});
  else if(dual)await dualJourney();
  else if(through)await throughJourney();
