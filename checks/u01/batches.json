@@ -676,6 +676,12 @@
         "sha256": "4d7c8bcdfa49ca62d0492465b92b38d216a767b8fc3f412dfbc1816f35efe6b1",
         "repro": "D Web, jade-south, yaw=0, new historic v2 launch fixture, walk to west station, board, auto to east. First motion sample s=4.80148 m; screenshot follows asynchronously, HUD 1.82 m/s. Close foreground tree blocks the rider. No vehicle collision or route failure observed in this sample. Do not treat service checks as camera clearance."
       }
+    },
+    "player": {
+      "scope": "player-d.json",
+      "harness": "c2afc21745bcb98fb0fb612076a3814148cf3c5b",
+      "withRailIdle": 5,
+      "coverage": "Separate origins: swim under bridge; miners-loop stride and reload; ravine low / medium / low, reload, held charge, flight and touch descent. Scope only, not an unbroken route."
     }
   },
   "rollback": "Remove WS_U01_REGIONAL and build the dual selector; omit the third builder argument to disable just the 33 instances. Prior exact Web inventories remain independent. No persistence migration.",

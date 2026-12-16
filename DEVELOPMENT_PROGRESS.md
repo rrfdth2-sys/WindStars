@@ -520,3 +520,5 @@ or an Android benchmark. Old-map B24 geometry and storage untouched.
 - 同一实际离线候选 5a100c8f…，五个相互独立的旧 v2 格式存档，按原普通入口就近走到站台，触屏上车→巡航→打开本层地图→关闭后取消至静止。每次仅一车取得路权，其他四车未变；地表 9 站 / 17 边 / 4 车，地下 L−2 为 2 / 1 / 1。溪风走经停编辑器。旧槽原样。不是五线互通、全程往返或安卓验收。
 - 用 node tools/u01-regional-receipt.mjs checks/u01/scope-d.json NEW.json "$OUT"/d1-{tide-ledge,mirror-lake,silver-ridge,creekwind,jade-south} 复核并汇总。见 checks/u01/service-touch.json 与 batches.json。
 - 实图复审保留 HOLD：玉谷南西站启车时，第三人称前景树干与树冠遮住车上的角色。取首个运行采样后异步截图，画面速度 1.82 m/s，并非采样帧本身。只通过单一驾驶权与运行点测，未断言全程无遮挡。B25、正式准入、签发均未改动。
+- 同一五车候选追加三个独立开局，原生触屏：溪风桥下水域游动 4.874m；L−1 巡矿环线步行 1.201m，旧点重载偏差 0.82mm；碧峡低→中→低画质位置漂移最大 5.34mm，重载偏差 1.19mm，蓄力释放与飞行下落 11.81m 有中间下降帧并接地。每次五车均保持原位，旧槽未变，无 JS 错误。不是连贯全图或 Android 性能结论。
+- 复现：node tests/u01-world-production.mjs "$CONTROL" "$OUT/web-d" "$FIELD/districts.json" "$OUT/game-d" river,mine,ravine；node tools/u01-world-receipt.mjs checks/u01/scope-d.json NEW.json "$OUT/game-d"。回执 checks/u01/player-d.json。
