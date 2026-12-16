@@ -88,7 +88,12 @@ export function mountS43Next(world:R.World,scene:T.Scene,stockWest:Lane,stockHea
    extra.push(section(p.edges,kept,p.retainedArcM),section(f.edges,f.parts,f.lengthM));
    if(hasBridge)extra.push(section(r.edges,r.parts.map(x=>{if(typeof x.role!=="string"||!x.vertices.every(row=>row.every(v=>typeof v==="number")))throw Error("S43 bridge malformed world mesh");return {...x,role:x.role,vertices:x.vertices.map(row=>row.map(Number))};}),r.lengthM));
  }
- const parts=prepareReturnMeshes([...cropped.data,...turn.parts.map(adapt),...extra.flatMap(x=>x.parts.map(adapt))]);
+ const data=[...cropped.data,...turn.parts.map(adapt),...extra.flatMap(x=>x.parts.map(adapt))];
+ if(data.length>(mode==="bridge3"?680:512)||new Set(data.map(p=>p.id)).size!==data.length)
+   throw Error("S43 closed native parts exceed the bounded candidate contract");
+ const batches=[];
+ for(let i=0;i<data.length;i+=400)batches.push(prepareReturnMeshes(data.slice(i,i+400)));
+
  const fit=(a:Lane,b:Lane)=>{
    const u=railFrame(a.at(a.lengthM)),v=railFrame(b.at(0));
    const gapM=u.p.distanceTo(v.p),tangentDot=u.f.dot(v.f),rollDot=u.u.dot(v.u);
@@ -100,8 +105,9 @@ export function mountS43Next(world:R.World,scene:T.Scene,stockWest:Lane,stockHea
  const fits=lanes.slice(1).map((x,i)=>fit(lanes[i],x));
  for(const [actual,expected] of [[next.lengthM,g.lengthM],[innerLane.lengthM,turn.lengthM],...extra.map(x=>[x.lane.lengthM,x.length])])
    if(Math.abs(actual-expected)>.001)throw Error("S43 native section measured length differs from pinned geography");
- const native=mountReturnMeshes(scene,world,parts,!!mode);
- const heads=(parts:readonly {id:string;role:string}[])=>parts.filter(p=>p.role==="running-head").map(p=>native.colliders.get(p.id)!);
+ const colliders=new Map<string,R.Collider>();
+ for(const batch of batches)for(const [id,collider] of mountReturnMeshes(scene,world,batch,!!mode).colliders)colliders.set(id,collider);
+ const heads=(parts:readonly {id:string;role:string}[])=>parts.filter(p=>p.role==="running-head").map(p=>colliders.get(p.id)!);
  const groups=[stockHeads,heads(g.parts),heads(turn.parts),...extra.map(x=>heads(x.parts))];
  const ends=lanes.map((_,i)=>lanes.slice(0,i+1).reduce((s,x)=>s+x.lengthM,0));
  const seams=ends.slice(0,-1),lengthM=ends.at(-1)!;
@@ -110,6 +116,6 @@ export function mountS43Next(world:R.World,scene:T.Scene,stockWest:Lane,stockHea
    const q=ends.findIndex(e=>m<=e),i=q<0?ends.length-1:q;
    return lanes[i].at(m-(ends[i-1]??0));
  }};
- return {combined,proof,seams,fit:fits.map(q=>({gapM:q.gapM,dot:q.tangentDot})),steel:groups.slice(1).flat().length,mounted:parts.length,
-   cuts:cropped.cuts,maxTrimRatio:cropped.maxTrimRatio,owners:new Map([...native.colliders].map(([n,c])=>[c.handle,n]))};
+ return {combined,proof,seams,fit:fits.map(q=>({gapM:q.gapM,dot:q.tangentDot})),steel:groups.slice(1).flat().length,mounted:data.length,
+   cuts:cropped.cuts,maxTrimRatio:cropped.maxTrimRatio,owners:new Map([...colliders].map(([n,c])=>[c.handle,n]))};
 }
