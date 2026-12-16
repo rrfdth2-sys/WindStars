@@ -20,7 +20,7 @@ const inventory=readdirSync(web,{recursive:true}).sort().flatMap(name=>{
 assert.deepEqual(manifest.result,{files:inventory.length,bytes:inventory.reduce((a,f)=>a+f.bytes,0),sha256:sha(JSON.stringify(inventory))});
 const ORIGIN="https://appassets.androidplatform.net",old="windstars.save.2",ordinary="windstars.u01-g-copy-v2."+old,
  previousBank="windstars.u01-g-jade-bank-next-copy-v2."+old,
- copy=inspect?.chain?.mode==="cut"?"windstars.u01-west-chain-build-copy-v2."+old:inspect?.pineTransplant?"windstars.u01-west-pine-inspect-copy-v2."+old:inspect?"windstars.u01-west-rev2-inspect-copy-v2."+old:previousBank;
+ copy=inspect?.chain?.runoff?"windstars.u01-west-runoff-build-copy-v2."+old:inspect?.chain?.mode==="cut"?"windstars.u01-west-chain-build-copy-v2."+old:inspect?.pineTransplant?"windstars.u01-west-pine-inspect-copy-v2."+old:inspect?"windstars.u01-west-rev2-inspect-copy-v2."+old:previousBank;
 const MIME={".html":"text/html",".js":"application/javascript",".css":"text/css",".json":"application/json",".glb":"model/gltf-binary",".png":"image/png",".wasm":"application/wasm",".ktx2":"image/ktx2"};
 const spawn=[138.8344268798828,8.00416,200.28009],fixture={worldId:"windstars",saveSchemaVersion:2,
  unlocked:["windstars.base.site.meadow","windstars.base.site.mirror","windstars.base.site.jade"],
@@ -107,10 +107,17 @@ try{
     assert.equal(native.baselineNativeRays,cut?0:134);
     assert.equal(native.partsMounted>2000,cut);assert.equal(native.matchingTriangles,cut?390:0);
     assert(native.pine.parts.length>=3&&native.pine.duplicatesAtOldRoot===(cut?0:1));
+    if(inspect.chain.runoff){
+       const water=await p.locator("#world").evaluate(w=>JSON.parse(w.dataset.m02WestRunoff??"null"));
+       log("real dry west drainage and original road, trees, S4, physical stops",water);
+       assert(water?.count===333&&water.basins.length===2&&water.roleCounts["continuous-gravity-sleeve"]===2);
+       assert(water.protectedStockWayAndS4Unchanged&&water.oldTreeAndStopsStillExact&&water.connectedS4===false&&water.routeGranted===false);
+       assert(water.rainfallInput.startsWith("NOT RUN")&&water.continuousRain==="NOT RUN");
+    }
     const keys=await p.evaluate(keys=>keys.map(k=>localStorage.getItem(k)),[old,ordinary,previousBank,copy]);
     assert.equal(keys[0],source);assert.equal(keys[1],legacy);assert.equal(keys[2],legacy);assert(keys[3]);
     assert.deepEqual(witness.faults,[]);
-    witness.result=cut?"PASS isolated sealed whole-chain physical and visual construction; no traffic":"PASS unchanged stock terrain, objects and original stopper cold control";flush();
+    witness.result=inspect.chain.runoff?"PASS sealed dry drainage physical/visual production mount; rainfall and access NOT RUN":cut?"PASS isolated sealed whole-chain physical and visual construction; no traffic":"PASS unchanged stock terrain, objects and original stopper cold control";flush();
  }else if(inspect){
     const read=await p.locator("#world").evaluate(w=>JSON.parse(w.dataset.m02WestRev2Inspection??"null"));
     log("inspection raw native read before test gates",read);

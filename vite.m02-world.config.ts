@@ -74,6 +74,10 @@ if(!["","baseline","cut"].includes(westChain)||westChain&&(!westInspect||
     (westChain==="cut"?pineTransplant!=="1":!!pineTransplant)||
     createHash("sha256").update(readFileSync("studio/examples/m02/jade-s43-return-west-chain-rev2-batch.hold.json")).digest("hex")!=="4f22e0e18c834ae6310428eab8f1c9173142f74315f8f9f29938c0ff02dc4e8d"))
  throw Error("West chain must be an explicitly closed baseline or pinned isolated overlay");
+const westRunoff=process.env.WS_U01_WEST_RUNOFF??"";
+if(!["","1"].includes(westRunoff)||westRunoff&&(westChain!=="cut"||
+ createHash("sha256").update(readFileSync("studio/examples/m02/jade-s43-return-west-runoff.candidate.json")).digest("hex")!=="5be6f4de3936bf80bcde938f60964fd7723f57e8c402b53473caaea4227d530d"))
+ throw Error("Exact west runoff hardware requires a closed isolated west construction scene");
 const layout=process.env.WS_M02_TEMPLATE??"", obstruction=process.env.WS_M02_TEMPLATE_OBSTRUCTION??"";
 const through=process.env.WS_M02_THROUGH??"";
 if(!["","1"].includes(through)||through&&(layout||obstruction))throw Error("Invalid M02 through preview selector");
@@ -129,6 +133,7 @@ export default defineConfig({
     'import.meta.env.VITE_WS_U01_S43_FRONT':JSON.stringify(s43front),
     'import.meta.env.VITE_WS_U01_S43_NEXT':JSON.stringify(s43next),
     'import.meta.env.VITE_WS_U01_WEST_PINE_TRANSPLANT':JSON.stringify(pineTransplant),
+    'import.meta.env.VITE_WS_U01_WEST_RUNOFF':JSON.stringify(westRunoff),
     'import.meta.env.VITE_WS_U01_WEST_CHAIN':JSON.stringify(westChain),
     'import.meta.env.VITE_WS_U01_WEST_REV2_INSPECT':JSON.stringify(westInspect),
     'import.meta.env.VITE_WS_U01_JADE_BANK_NEXT':JSON.stringify(jadeBank),

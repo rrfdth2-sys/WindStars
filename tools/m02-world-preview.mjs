@@ -56,7 +56,8 @@ try{
    }
    const chain=process.env.WS_U01_WEST_CHAIN;
    if(chain)westProbe.chain={mode:chain,ambientRain:"NOT RUN",traffic:false,
-     manifest:sha(read("studio/examples/m02/jade-s43-return-west-chain-rev2-batch.hold.json"))};
+     manifest:sha(read("studio/examples/m02/jade-s43-return-west-chain-rev2-batch.hold.json")),
+     ...(process.env.WS_U01_WEST_RUNOFF==="1"?{runoff:sha(read("studio/examples/m02/jade-s43-return-west-runoff.candidate.json"))}:{})};
    approved.sort((a,b)=>a.name<b.name?-1:a.name>b.name?1:0);
  }
  let variant;

@@ -225,6 +225,10 @@ export async function mountClosedWestChain(phys:Physics,scene:T.Scene,canvas:HTM
    }
    world.updateSceneQueries();
  }
+ if(armed&&import.meta.env.VITE_WS_U01_WEST_RUNOFF==="1"){
+   const {mountClosedWestRunoff}=await import("./m02-west-runoff-scene");
+   await mountClosedWestRunoff(phys,scene,canvas,stopReads);
+ }
  const pine=readPineInspection();
  if(!pine||pine.instance!=="plots.plants[490]"||pine.model!=="CommonTree_1"||
     pine.duplicatesAtOldRoot!==(armed?0:1)||!pine.parts.length)fa("single surveyed tree render missing");
