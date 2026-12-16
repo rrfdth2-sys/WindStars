@@ -164,9 +164,10 @@ export class UpdateManager {
   get live() {
     return this.slots.map((s) => s.packId + "@" + s.version);
   }
-  async start(isolated: boolean | "m02-candidate" | "m02-through-candidate" | "m02-dual-candidate" | "u01-candidate" | "u01-g-candidate" | "u01-g-manual-lift" = false) {
+  async start(isolated: boolean | "m02-candidate" | "m02-through-candidate" | "m02-dual-candidate" | "u01-candidate" | "u01-g-candidate" | "u01-g-manual-lift" | "u01-g-s43-test" = false) {
     try {
       const store = (this.store = await AssetStore.open(
+        isolated === "u01-g-s43-test" ? folder + ".u01-g-s43-test" :
         isolated === "u01-g-manual-lift" ? folder + ".u01-g-manual-lift" :
         isolated === "u01-g-candidate" ? folder + ".u01-g-candidate" :
         isolated === "u01-candidate" ? folder + ".u01-candidate" :

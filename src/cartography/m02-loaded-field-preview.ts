@@ -18,6 +18,7 @@ import {composeRailServiceAtlas} from "./rail-service-atlas";
 import {mountJadeReturnInfrastructure} from "./m02-jade-west-return-entry";
 import farmRoute from "../../studio/examples/m02/village-south-extension.route.json";
 import farmGround from "../../studio/examples/m02/village-south-extension.earthwork.json";
+import {s43Requested,mountS43InG} from "./m02-s43-install";
 import type {Bench} from "../../studio/forge/m02-earthwork";
 
 const g=raw.lift,Y=new T.Vector3(0,1,0);
@@ -62,14 +63,14 @@ export async function openManualLiftWorldRail(host:Host){
  const base=mountM02Earthwork(host.scene,host.phys,[bottom] as unknown as readonly EarthStrip[],[],true);
  for(const c of base.supports??[])solids.set(c.handle,bottom.id);
  const approachSteel=new Map<string,Set<number>>();
- function fixed(edges:readonly RailEdge[],id:string){
+ function fixed(edges:readonly RailEdge[],id:string,steelOwnedByReplacement?:string){
   const running=new Set<number>();approachSteel.set(id,running);
   const lane=compileFixedRailLane("main",edges,.16,6,0);
   const route:RailLine={schema:"windstars.rail.gameplay.v1",id,gaugeM:1.06,maxGrade:.16,
    routes:{main:lane,siding:lane},switchM:lane.lengthM,homeM:0};
   const list=new Map<number,RailPart[]>();
   mountRailTrack(route,[],()=>false,true,null,p=>{
-    if(p.kind==="support"||p.kind==="bed")return;
+    if(p.kind==="support"||p.kind==="bed"||p.kind==="steel"&&p.id===steelOwnedByReplacement)return;
     const q=list.get(p.color)??[];q.push(p);list.set(p.color,q);
     if(p.kind==="steel"&&Math.abs(p.size[1]-.032)<.001)
      if(id.includes("scope.geometry"))running.add(solid(p.id+".running-head",p.position,p.rotation,p.size,p.color,false).handle);
@@ -127,7 +128,7 @@ export async function openManualLiftWorldRail(host:Host){
   const infra={platforms:floors,floors:new Map([...west.infrastructure.floors,...upperInfrastructure.floors]),
     supports:new Set([...west.infrastructure.supports,...upperInfrastructure.supports??[]])};
   fixed(jade,"m02.jade.running");
-  fixed(old.spec.runs[0].edges,"m02.meadow.running");
+
   fixed(farm.runs[0].edges,"m02.farm.running");
   // The gauged fixed running surfaces are independent positive inputs.
   // Deck alignment/live bolts/gates are separately sampled on every tick.
@@ -156,8 +157,11 @@ export async function openManualLiftWorldRail(host:Host){
   }
   const ride=loadedThroughRail({low,high,lift,world,installed,canvas:host.canvas,
     center:[g.axisXZ[0],g.lowerOutsidePort[1],g.axisXZ[1]],deckLength:g.alternativeMovingDeck.lengthM,
-    startM:start.sM,finishM:upperDistance+f.sM,commissionedUpperM:upperDistance+f.sM});
-  const runtime=await mountWorldRail({...host,spec:west.extension,infrastructure:infra,liftRide:{...ride,stops:floors,
+    startM:s43Requested?oldShift+old.floors[0].sM:start.sM,finishM:upperDistance+f.sM,commissionedUpperM:upperDistance+f.sM});
+  const turnout=s43Requested?mountS43InG({world,scene:host.scene,stock:ride.line.routes.main,
+    old:compileFixedRailLane("main",old.spec.runs[0].edges,.16,6,0),offsetM:oldShift,vehicleId:ride.line.id,canvas:host.canvas}):undefined;
+  fixed(old.spec.runs[0].edges,"m02.meadow.running",turnout?.cutEdge);
+  const runtime=await mountWorldRail({...host,spec:west.extension,infrastructure:infra,turnout,liftRide:{...ride,stops:floors,
     fixedSurfaces:[{service:west.service,offsetM:0},{service:chart,offsetM:oldShift}],
     auditScope:import.meta.env.VITE_WS_M02_LIFT_APPROACH_AUDIT==="1"?[ride.out+2.2,oldShift+old.floors[0].sM]:undefined,
     obstacleName:c=>solids.get(c.handle)}});

@@ -25,6 +25,10 @@ if(!["","1"].includes(manualGLift)||manualGLift&&(!joint||!dual||process.env.WS_
   process.env.WS_M02_THROUGH!=="1"||
   createHash("sha256").update(readFileSync("studio/examples/m02/meadow-jade-lift.geometry.json")).digest("hex")!=="855bdc1f1ab92851ec12696c6cce466111e628f85b4bc2c8eb363c727dc0881d"))
   throw Error("Private opt-in lift requires pinned complete G and lift geometry");
+const labS43=process.env.WS_U01_G_S43??"";
+if(!["","1"].includes(labS43)||labS43&&(!manualGLift||
+   createHash("sha256").update(readFileSync("studio/examples/m02/creekwind-return-foothill-s43.candidate.json")).digest("hex")!=="5f5974e08638741a7b9c1f745c054587e8486c4185f60a56ebbd93663ac800af"))
+  throw Error("s43 lab requires the independent pinned G manual branch");
 const layout=process.env.WS_M02_TEMPLATE??"", obstruction=process.env.WS_M02_TEMPLATE_OBSTRUCTION??"";
 const through=process.env.WS_M02_THROUGH??"";
 if(!["","1"].includes(through)||through&&(layout||obstruction))throw Error("Invalid M02 through preview selector");
@@ -47,6 +51,7 @@ if(sealedNativeFlora){
 export default defineConfig({
   ...main,publicDir:realpathSync(verifiedPublic),
   define:{...main.define,__WS_PRIVATE_CREEK__:"true",__WS_PRIVATE_FACADES__:"true",'import.meta.env.VITE_WS_M02_WORLD':'"1"',
+    'import.meta.env.VITE_WS_U01_G_S43':JSON.stringify(labS43),
     'import.meta.env.VITE_WS_U01_G_MANUAL_LIFT':JSON.stringify(manualGLift),
     'import.meta.env.VITE_WS_U01_G':JSON.stringify(process.env.WS_U01_G??""),
     'import.meta.env.VITE_WS_M02_JADE_RETURN':JSON.stringify(process.env.WS_U01_G??""),

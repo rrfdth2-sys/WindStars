@@ -15,6 +15,7 @@ import {withinWorld} from "./active";
 
 const V=T.Vector3,Q=T.Quaternion,up=new V(0,1,0),down=new V(0,-1,0),upright=new Q();
 const transferS=.52,stationToleranceM=.04,reverseCapMps=1.25;
+import type {InstalledS43} from "./m02-s43-install";
 type Phase="walk"|"board"|"ride"|"exit";
 export type WorldRailPlatform={id:string;title:string;sM:number;side:1|-1;center:RailVec};
 export type WorldRailInfrastructure={
@@ -44,7 +45,7 @@ type LiftRide = {
 type Props={scene:T.Scene;phys:Physics;game:Adventure;hero:Character;spec:RailRegionSpec;
   through?:{service:M02ThroughService;atlas:RailAtlas;selected:(fromM:number,toM:number,gate:M02MapGate)=>NonNullable<RailAtlasLive["selected"]>};
   infrastructure:WorldRailInfrastructure;save:()=>void;uiAvailable:()=>boolean;toast:(text:string)=>void;
-  liftRide?:LiftRide; combined?:boolean;claimBlocked?:()=>boolean;vehicleId?:string;
+  turnout?:InstalledS43;liftRide?:LiftRide; combined?:boolean;claimBlocked?:()=>boolean;vehicleId?:string;
   canvas:HTMLCanvasElement;clearFootInput:()=>void;seatedPhysics:(p:T.Vector3,t:number)=>void;releasePhysics:(p:T.Vector3)=>void};
 type PartCal=ReturnType<typeof railFrame>;
 
@@ -74,7 +75,9 @@ export async function mountWorldRail(o:Props){
     compileFixedRailLane("main",run.edges,run.maxGrade,run.minRadiusM,compiled.lengthM-(lift?Math.max(...spec.stops.map(x=>x.sM)):east.sM),run.maxBankDeg??9.8);
   const physical:RailLine=through?.service.line??{schema:"windstars.rail.gameplay.v1",id:run.id,gaugeM:run.gaugeM,maxGrade:run.maxGrade,
     routes:{main:realLane,siding:realLane},switchM:realLane.lengthM,homeM:west.sM};
-  const line=lift?.line??physical,lane=line.routes.main;
+  const original=lift?.line??physical,turnout=o.turnout;
+  const routeLane=turnout?{...original.routes.main,at:turnout.choice.routeAt}:original.routes.main;
+  const line=turnout?{...original,routes:{main:routeLane,siding:routeLane}}:original,lane=line.routes.main;
   for(let s=0;s<=lane.lengthM;s+=.25){
     const a=lane.at(s);if(!withinWorld(a.position[0],a.position[2]))throw Error("M02 rail leaves the registered world");
   }
@@ -248,6 +251,7 @@ export async function mountWorldRail(o:Props){
     }
     return {freeM:length,blockerId:null};
   }
+  if(turnout)turnout.bind(query);
   if(lift?.auditScope){
     const [from,to]=lift.auditScope;
     const steps=Math.ceil((to-from)/.17),hits:Record<string,{hit:AuditCollider|null;count:number;examples:unknown[]}>={};
@@ -268,8 +272,9 @@ export async function mountWorldRail(o:Props){
   const stopControl=createM02NamedStopControl(platforms,stationToleranceM);
   let railS=lift?.line.homeM??(o.vehicleId?line.homeM:west.sM);
   const limit=()=>{const b=stopControl.bounds(),lo=b.lower??west.sM,hi=b.upper??east.sM;
-    return lift?lift.limits(lo,hi,railS):[lo,hi];};
-  const vehicle=createRailCart(line,query,{fixedLane:"main",startM:railS,
+    const b0=lift?lift.limits(lo,hi,railS):[lo,hi];
+    return turnout?[b0[0],turnout.choice.limitFor(railS,b0[1])]:b0;};
+  const vehicle=createRailCart(line,turnout?turnout.ask:query,{fixedLane:"main",startM:railS,speedLimitMps:turnout?1.15:undefined,
     scopedStop:()=>lift?limit()[1]:stopControl.bounds().upper,
     localReverse:{minimum:()=>limit()[0],maxMps:reverseCapMps},endContinuous:true,reverseContinuous:!!lift});
   const driver=createHoldDriver(vehicle),intent=holdIntent();
@@ -288,6 +293,11 @@ export async function mountWorldRail(o:Props){
   };
   const liftKey=document.createElement("button");liftKey.type="button";liftKey.dataset.m02="lift";liftKey.textContent="启动升降机";liftKey.hidden=true;
   if(lift)key("exit").before(liftKey);
+  const turnoutKeys=turnout?(["main","west"] as const).map(side=>{
+    const b=document.createElement("button");b.type="button";b.dataset.s43=side;b.textContent=side==="main"?"直行":"试验支线";b.hidden=true;
+    b.onclick=()=>{if(!mounted()||!o.uiAvailable())return;if(turnout.select(side)){intent.clear();driver.park();stopControl.cancel();chooseOpen=false;}};
+    key("exit").before(b);return b;
+  }):[];
   liftKey.onclick=()=>{if(mounted()&&o.uiAvailable()&&lift?.request()){intent.clear();driver.park();note="";}};
   const autoMode=button("自动驾驶",()=>mode="AUTO"),manualMode=button("手动停靠",()=>mode="MANUAL");
   const destinations=platforms.map(p=>{
@@ -394,6 +404,7 @@ export async function mountWorldRail(o:Props){
   key("exit").onclick=()=>{
     if(!mounted()||!o.uiAvailable())return;
     halt(false);
+    if(turnout&&!turnout.choice.mayExit(vehicle.view().s)){note="封闭试验段 · 禁止下车";return;}
     const p=stationAt();
     if(!p){note="请先在任一站台停稳再下车";stopControl.cancel();chooseOpen=false;intent.clear();driver.park();return;}
     const foot=stationFoot(p),s=seat();
@@ -452,6 +463,7 @@ export async function mountWorldRail(o:Props){
       }
       const sign=stopControl.desired(moving,intent.sign());
       const before=moving.s;
+      turnout?.update(dt,{s:before,v:moving.v,arm:moving.arm,body:obstacle});
       railS=before;
       const frame=railFrame(vehicle.at(1));
       const vertical=lift?.step(dt,{s:before,v:moving.v,arm:moving.arm,position:frame.p,actor:game.p,seat:seat(),seated:true,body:obstacle});
@@ -536,10 +548,15 @@ export async function mountWorldRail(o:Props){
     document.body.classList.toggle("m02-riding",busy()&&visible);
     key("board").hidden=!berth;
     for(const id of ["forward","back","auto","exit"])key(id).hidden=!mounted();
+    for(const b of turnoutKeys){
+      b.hidden=!mounted()||v.s<turnout!.joinM-2.7||v.s>turnout!.joinM-1.7;
+      b.disabled=v.v!==0;
+    }
     if(lift){
       key("auto").hidden=!mounted()||!platforms.some(p=>lift.canStop(v.s,p.sM));
       liftKey.hidden=!mounted()||!lift.available();
       autoMode.hidden=manualMode.hidden=true;
+      if(turnout&&turnout.choice.view().selected==="west")key("auto").hidden=true;
     }
     const request=stopControl.view(),target=request?.station;
     chooser.hidden=!mounted()||!chooseOpen||trip!=="off";
@@ -563,7 +580,7 @@ export async function mountWorldRail(o:Props){
     output.textContent=busy()?(phase==="ride"?Math.abs(v.v).toFixed(2)+" m/s · "+(v.blockedBy
       ?v.blockedBy==="m02.track.unsupported-seam"?"接缝承托异常 · 已制动":"路线上有实体障碍 · 已制动"
       :request?.phase==="settle"?"正在制动 · 停稳后前往 "+request.station.title:
-        (lift?.text()||note)||(target?(request?.mode==="MANUAL"?"手动停靠 ":"自动前往 ")+target.title:v.direction<0?"后退":"前进")):phase==="board"?"正在上车":"正在下车"):
+        (lift?.text()||note||(turnout&&turnout.choice.view().selected==="west"&&v.s>turnout.testEndM-.85?"封闭试验限位 · 禁止下车":""))||(target?(request?.mode==="MANUAL"?"手动停靠 ":"自动前往 ")+target.title:v.direction<0?"后退":"前进")):phase==="board"?"正在上车":"正在下车"):
       berth?berth.p.title+" · 矿车已停稳":"";
     const sample=vehicle.at(1),d=canvas.dataset;
     d.m02RidePhase=phase;d.m02Cart=sample.position.map(x=>x.toFixed(5)).join(",");
