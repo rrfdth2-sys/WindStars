@@ -6,6 +6,7 @@ import {existsSync,lstatSync,readFileSync as read,readdirSync,writeFileSync as w
 import {dirname,join,resolve,sep} from "node:path";
 import {build} from "vite";
 import {railRecipe} from "./u01-rail-mount.mjs";
+import prop from "../studio/forge/g15-court-prop.json" with {type:"json"};
 const sha=b=>createHash("sha256").update(b).digest("hex"),json=p=>JSON.parse(read(p));
 const enc=v=>JSON.stringify(v);
 const inventory=root=>readdirSync(root,{recursive:true}).sort().flatMap(name=>{
@@ -28,6 +29,17 @@ const regional=railRecipe(expectedField);
 const g=process.env.WS_U01_G==="1",pixels=process.env.WS_U01_DWELLING_PIXELS??"";
 assert(["","1"].includes(pixels)&&(!pixels||g&&append&&prior),
   "Dwelling pixels require private G and its exact field batch");
+const g15=process.env.WS_U01_G15_COURT??"",source=process.env.WS_U01_G15_COURT_FILE;
+assert(["","1"].includes(g15)&&Boolean(g15)===Boolean(source)&&(!g15||g&&append&&prior&&!pixels),
+  "One G15 prop requires exact G field plus explicit local asset; no other experiment");
+const propPath="v01f/facades/"+prop.file;
+let propBytes;
+if(g15){
+  assert(lstatSync(source).isFile(),"private G15 must be a regular file");
+  assert.equal(sha(read("studio/forge/rural-court.json")),"c3c110046f1bf67846451591f61d571de199e64a04b851e6d2039d1e7b7724cc");
+  propBytes=read(source);
+  assert(propBytes.length===prop.bytes&&sha(propBytes)===prop.sha256,"wrong private G15 prop");
+}
 if(append){
   assert(g&&regional?.length===6,"field margin is scoped to the complete G host");
   assert.equal(sha(read(flora)),"5b97916c85ab9252322494d1a7e5da17661bc00ef90ec2333dd8826f6fb6e843","changed original east recipe");
@@ -50,6 +62,13 @@ try{
    const {clean}=localPrivacyCopy(read(join(vetted,name)));
    assert.equal(sha(clean),cleanSeal);write(to,clean,{flag:"wx",mode:0o600});
   }else cpSync(join(vetted,name),to,{errorOnExist:true});
+ }
+ if(propBytes){
+  assert(!approved.some(r=>r.name===propPath),"G15 cannot overwrite an existing resource");
+  const f=join(pub,propPath);mkdirSync(dirname(f),{recursive:true});
+  write(f,propBytes,{flag:"wx",mode:0o600});
+  approved.push({name:propPath,bytes:prop.bytes,sha256:prop.sha256});
+  approved.sort((a,b)=>a.name<b.name?-1:1);
  }
  let variant;
  if(flora) {
@@ -87,6 +106,9 @@ try{
  }
  const receipt={scope:"ISOLATED WEB ONLY",source:{world:expectedField,earlierWeb:expectedWeb,
    ...(variant?{surfaceFlora:variant.fingerprint}:{}),
+   ...(propBytes?{courtG15:{instance:"cw-ring-shared-court/g15-firewood",catalog:"SM_Prop_FirewoodStack",
+     resource:propPath,sha256:prop.sha256,sourceArchiveSha256:prop.sourceArchiveSha256,
+     triangles:prop.triangles,collision:false,scope:"private scenery only, official admission HOLD"}}:{}),
    ...(pixels?{dwellingPixels:"F08-shared-dwelling-PNG-v1"}:{}),
    ...(append?{fieldMargin:{recipe:sha(read(append)),prior:sha(read(prior)),additional:18}}:{}),
    ...(regional?{regional}:{}),

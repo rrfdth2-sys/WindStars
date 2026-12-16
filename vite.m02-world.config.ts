@@ -5,6 +5,7 @@ import path from "node:path";
 import {defineConfig} from "vite";
 import main from "./vite.config";
 import {railRecipe} from "./tools/u01-rail-mount.mjs";
+import prop from "./studio/forge/g15-court-prop.json";
 const pin=process.env.WS_M02_DISTRICT_SHA256;
 const source=process.env.WS_M02_DISTRICTS;
 const verifiedPublic=process.env.WS_M02_PUBLIC;
@@ -29,7 +30,7 @@ const privateFlora=process.env.WS_U01_FLORA_INSTANCES;
 const floraPin=process.env.WS_U01_FLORA_SHA256;
 const sealedNativeFlora=privateFlora?realpathSync(privateFlora):null;
 const v2copy=process.env.WS_U01_V2_COPY??"";
-const pixels=process.env.WS_U01_DWELLING_PIXELS??"";
+const pixels=process.env.WS_U01_DWELLING_PIXELS??"",g15=process.env.WS_U01_G15_COURT??"";
 const fieldMargin=floraPin==="05ed1640f07ff2b53d984402b32820d9be3aca64f696ddf76f58f08931abfd53";
 if(fieldMargin&&(process.env.WS_U01_G!=="1"||v2copy!=="1"))throw Error("Field margin requires the pinned private G copy");
 if(!["","1"].includes(v2copy)||v2copy&&(!joint||!regional||!sealedNativeFlora||
@@ -39,6 +40,14 @@ if(!["","1"].includes(v2copy)||v2copy&&(!joint||!regional||!sealedNativeFlora||
 if(!["","1"].includes(pixels)||pixels&&(!fieldMargin||
   process.env.WS_U01_G!=="1"||v2copy!=="1"||!sealedNativeFlora))
   throw Error("Dwelling pixels require the exact private G field trial");
+if(!["","1"].includes(g15)||g15&&(!fieldMargin||pixels||
+  process.env.WS_U01_G!=="1"||v2copy!=="1"||!sealedNativeFlora))
+  throw Error("One court prop requires the exact private G field; do not combine experiments");
+if(g15){
+  const b=readFileSync(path.join(verifiedPublic,"v01f","facades",prop.file));
+  if(b.length!==prop.bytes||createHash("sha256").update(b).digest("hex")!==prop.sha256)
+    throw Error("The pinned G15 candidate asset is missing or changed");
+}
 if(sealedNativeFlora){
   const flora=readFileSync(sealedNativeFlora);
   if(!dual||pin!=="5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4"||
@@ -49,6 +58,7 @@ export default defineConfig({
   ...main,publicDir:realpathSync(verifiedPublic),
   define:{...main.define,__WS_PRIVATE_CREEK__:"true",__WS_PRIVATE_FACADES__:"true",'import.meta.env.VITE_WS_M02_WORLD':'"1"',
     __WS_U01_DWELLING_PIXELS__:pixels==="1"?"true":"false",
+    __WS_U01_G15_COURT__:g15==="1"?"true":"false",
     'import.meta.env.VITE_WS_U01_G':JSON.stringify(process.env.WS_U01_G??""),
     'import.meta.env.VITE_WS_M02_JADE_RETURN':JSON.stringify(process.env.WS_U01_G??""),
     'import.meta.env.VITE_WS_U01_JOINT':JSON.stringify(joint),

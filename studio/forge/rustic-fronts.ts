@@ -527,6 +527,10 @@ export async function mountDecorativeFronts(
       );
     }
     remove.push(mountRuralCourt(scene, phys, collection, area));
+    // Exactly one previously reviewed private prop; reuse the court's already
+    // streamed footing and return the old avatar chunk in the existing finally.
+    if (__WS_U01_G15_COURT__)
+      remove.push(await (await import("./g15-court-prop")).mountG15CourtProp(scene, phys, area));
     return release;
   } catch (e) {
     release();
