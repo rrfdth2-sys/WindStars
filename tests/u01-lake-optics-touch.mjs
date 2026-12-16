@@ -27,7 +27,7 @@ const fixture=JSON.stringify({worldId:'windstars',saveSchemaVersion:2,
  unlocked:['windstars.base.site.meadow','windstars.base.site.mirror'],stars:['windstars.base.star.006','windstars.base.star.021'],
  quests:[],items:[],visits:[],enabled:[],clock:{hour:10,elapsed:109,seed:73491,mode:0,wet:0,snow:0,flow:false},
  prefs:{quality:0,volume:0,fps:0,adaptive:false,shake:false,blur:false,flash:false},
- position:{region:'windstars.base.site.mirror',layer:'L0',xyz:[21,-1.1132153555135375,-29],yaw:0}});
+ position:{region:'windstars.base.site.mirror',layer:'L0',xyz:[20.69622,-.20,-6.25033],yaw:0}});
 const old={[slot]:fixture,'wind-stars-v1':'keep-old','windstars.backup.pre2':'keep-original',
  'windstars.backup.import':'keep-backup','windstars.wayfinding.1':'keep-wayfinding'};
 const viewport={width:844,height:390},mime={html:'text/html',js:'application/javascript',wasm:'application/wasm',
@@ -90,8 +90,8 @@ try{
  assert.equal(await page.evaluate(()=>document.body.dataset.ready),'1');
  const wait=(fn,arg,ms=35000)=>page.waitForFunction(fn,arg,{timeout:ms});
  const sample=()=>page.evaluate(()=>u01Lake.last);
- await wait(()=>window.u01Lake?.last&&document.getElementById('run').textContent.trim()==='潜水');
- const start=await sample();assert(Math.hypot(start.p[0]-21,start.p[2]+29)<.5);
+ await wait(()=>window.u01Lake?.last&&document.getElementById('run').textContent.trim()==='奔跑');
+ const start=await sample();assert(Math.hypot(start.p[0]-5.69622,start.p[2]-65.74967)<.5 && start.p[1]>.1&&!start.dust);
  const copied=await audit.evaluate(raw=>window.first===raw,fixture);assert(copied);
  const cdp=await context.newCDPSession(page);
  const hold=async(id,end)=>{
@@ -99,17 +99,35 @@ try{
   await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:z.x+z.width*.5,y:z.y+z.height*.5,id:15,radiusX:5,radiusY:5,force:1}]});
   try{await end();}finally{await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});}
  };
+ const stick=await page.locator('#stick').boundingBox();assert(stick);
+ const push=async(dir,end)=>{
+  const x=stick.x+stick.width*.5,y=stick.y+stick.height*.5;
+  const send=(type,y)=>cdp.send('Input.dispatchTouchEvent',{
+   type,touchPoints:y===undefined?[]:[{x,y,id:16,radiusX:5,radiusY:5,force:1}]
+  });
+  await send('touchStart',y);
+  try{await send('touchMove',y+dir*stick.height*.41);await end();}
+  finally{await send('touchEnd');}
+ };
  const picture=async n=>{const p=n+'.png';report.pictures[n]=sha(await page.screenshot({path:join(out,p),timeout:40000}));};
  report.start=start;flush();
+ await push(-1,()=>wait(()=>u01Lake.last&&u01Lake.last.p[2]<49 &&
+   u01Lake.last.p[1]<-.25&&document.getElementById('run').textContent.trim()==='潜水'));
+ const wet=await sample();
+ assert(wet.p[2]<start.p[2]-12);report.entered=wet;flush();
  await hold('#run',()=>wait(y=>u01Lake.last && u01Lake.last.p[1]<Math.min(-2.9,y-1.3) &&
-   u01Lake.last.eye[1]<-.26 && u01Lake.last.dust===36,start.p[1]));
+   u01Lake.last.eye[1]<-.26 && u01Lake.last.dust===36,wet.p[1]));
  const deep=await sample();assert(deep.dust===36&&deep.shafts===0);
  report.deep=deep;await picture('lake-underwater');flush();
  const idle0=await sample();
  await wait(t=>u01Lake.frames.filter(f=>f.tick>t).length>=5,idle0.tick);
  const idle=await sample();assert(Math.abs(idle.p[1]-idle0.p[1])<.11,"neutral dive unexpectedly changes depth");
- await hold('#jump',()=>wait(y=>u01Lake.last&&u01Lake.last.p[1]>y+.75,idle.p[1]));
+ await hold('#jump',()=>wait(()=>u01Lake.last&&u01Lake.last.p[1]>-1.45&&!u01Lake.last.dust));
  const rise=await sample();assert(rise.p[1]>idle.p[1]+.70);
+ report.rise=rise;flush();
+ await push(1,()=>wait(()=>u01Lake.last&&u01Lake.last.p[2]>65.5&&u01Lake.last.p[1]>.16&&!u01Lake.last.dust &&
+   document.getElementById('run').textContent.trim()==='奔跑'));
+ report.bank=await sample();await picture('lake-returned-to-bank');
  const oldStatus=await audit.evaluate(({old,key,isolated})=>({
   changed:Object.keys(old).filter(k=>localStorage.getItem(k)!==old[k]),target:JSON.parse(localStorage.getItem(key)),
   writes:window.changes.length,external:window.changes.filter(k=>!k?.startsWith(isolated))}),{old,key:isolated+slot,isolated});
@@ -125,7 +143,7 @@ try{
  assert(!data.bits.errors.length&&!report.errors.length);
  assert(data.bits.touches.some(x=>x.id==='run')&&data.bits.touches.some(x=>x.id==='jump')&&data.bits.touches.every(x=>x.type==='touch'&&x.trusted));
  assert(data.bits.frames.some(x=>x.dust===36)&&data.bits.frames.every(x=>[0,36,52].includes(x.dust)&&x.shafts===0));
- report.state='PASS scoped Mirror Lake touch (dive, neutral hold, climb)';
+ report.state='PASS scoped Mirror Lake touch (enter water, dive, neutral hold, climb, return to bank)';
  report.neutral={samples:5,dy:idle.p[1]-idle0.p[1],depthBeforeY:idle0.p[1],depthAfterY:idle.p[1]};
  report.rise=rise;report.originalSlots=Object.keys(old).length;report.privateSlotWrites=oldStatus.writes;
  report.owners=data.through.length;report.stations=data.stations;report.touches=data.bits.touches;

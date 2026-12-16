@@ -1,0 +1,159 @@
+{
+  "schema": "windstars.u01.g-lake-optics-joint-touch/1",
+  "code": "54a9b621ee3df0c708b3fc58ca5e142e304b4c92",
+  "base": "743f2994f92d71b2bc7bfa5bef8a5a44c6ae5428",
+  "stage": "PASS isolated exact production Web / Mirror Lake bank-to-bank touch",
+  "tested": {
+    "files": 85,
+    "bytes": 21113655,
+    "sha256": "1406b72ef053714a7eb1d6ea58c8b24ca4678bd45fdab80396b5470b6ec18517"
+  },
+  "offRollback": {
+    "files": 85,
+    "bytes": 21113535,
+    "sha256": "680e5caf6e464a9db0465d2fe4e4403edb603bcd8ac413c1615941b349b891f6"
+  },
+  "labSHA256": "c5ff55cb43c5380fef069a5f6f0b29334db40c47c95aff49a2260e645becbc27",
+  "rawSHA256": "06c38d56eb3b6951231c68e094e3a19f1cf5b5a8a254595e49d934da96ff7bbf",
+  "browser": "158.0.8127.0",
+  "viewport": {
+    "width": 844,
+    "height": 390
+  },
+  "pixelRatio": 0.72,
+  "renderer": "Software WebGL2 via Chromium; native/Android/FPS claims excluded.",
+  "route": {
+    "onDryBank": {
+      "tick": 17365.69999998808,
+      "p": [
+        5.696191310882568,
+        0.26854313850402833,
+        65.7496109008789
+      ],
+      "eye": [
+        5.696191310882568,
+        2.4457099409644276,
+        71.95832830284276
+      ],
+      "dust": 0,
+      "shafts": 0,
+      "wake": 0
+    },
+    "enteredSwimming": {
+      "tick": 34429.89999999106,
+      "p": [
+        5.563690317153931,
+        -0.6294674891233442,
+        48.17859982299801
+      ],
+      "eye": [
+        5.563690317153931,
+        0.9876993133370551,
+        54.38731722496186
+      ],
+      "dust": 0,
+      "shafts": 0,
+      "wake": 3
+    },
+    "dived": {
+      "tick": 40201.29999999702,
+      "p": [
+        5.604420824050904,
+        -3.487764811515826,
+        46.32384651184082
+      ],
+      "eye": [
+        5.604420824050904,
+        -1.8705980090554268,
+        52.53256391380467
+      ],
+      "dust": 36,
+      "shafts": 0,
+      "wake": 2
+    },
+    "neutral": {
+      "samples": 5,
+      "dy": 0.000039207458496282044,
+      "depthBeforeY": -3.4884686164855956,
+      "depthAfterY": -3.4884294090270993
+    },
+    "activeAscent": {
+      "tick": 52802,
+      "p": [
+        5.718585222244262,
+        -0.8479869727678538,
+        46.18152799224853
+      ],
+      "eye": [
+        5.718585222244262,
+        0.7691798296925452,
+        52.390245394212386
+      ],
+      "dust": 0,
+      "shafts": 0,
+      "wake": 1
+    },
+    "returnedDryBank": {
+      "tick": 75201.59999999404,
+      "p": [
+        5.286974716186518,
+        0.49573439097408,
+        66.75814788818373
+      ],
+      "eye": [
+        5.286974716186518,
+        2.6728079333625447,
+        72.96686529014758
+      ],
+      "dust": 0,
+      "shafts": 0,
+      "wake": 1
+    },
+    "touchedMotion": [
+      {
+        "id": "",
+        "type": "touch",
+        "trusted": true
+      },
+      {
+        "id": "run",
+        "type": "touch",
+        "trusted": true
+      },
+      {
+        "id": "jump",
+        "type": "touch",
+        "trusted": true
+      },
+      {
+        "id": "",
+        "type": "touch",
+        "trusted": true
+      }
+    ],
+    "renderSampleCounts": {
+      "total": 204,
+      "dust36": 42
+    }
+  },
+  "saves": {
+    "originalSyntheticKeysPreserved": 5,
+    "privateCopyWrites": 7,
+    "railOwnersRetained": 5,
+    "stationsRetained": 14
+  },
+  "unsafeFixture": {
+    "priorReceiptSHA256": "126053f63d2e56e907bdfb5b5464e5b949694090efce6e7ac238231cf2bf3cfa",
+    "observation": "Whole host refused a wrongly encoded synthetic fixture predecessor before entering the game. Corrected only site-local/world coordinate conversion in the test input. No production source changed between attempts."
+  },
+  "screenshots": {
+    "lake-underwater": "595442221a336bc3849e0f952a7ba3ae42e6ff9202b31d2c1f1e6a58239fe96e",
+    "lake-returned-to-bank": "51a3084f32f0b54722464f11349696fe53c91bf714cc17f0ec072bcfbcc86017"
+  },
+  "change": "Existing S4 particle and shaft draw caps only; no water, terrain, storage, shaders, mesh, ecology, imported preset or texture changes.",
+  "scope": "Particle tiers and old non-lake draws checked in native kernel. Only low tier and one bank route in this actual touch. Prior approved image/prop/plant receipt reused, not repeated. No new geographic content or redistribution.",
+  "android": "NOT RUN",
+  "package": "NOT BUILT",
+  "signing": "NOT RUN",
+  "release": "HOLD"
+}
