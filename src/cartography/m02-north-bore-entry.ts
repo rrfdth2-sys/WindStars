@@ -4,7 +4,9 @@ import base from "../../studio/examples/m02/jade-s43-return-north-cw-main-underp
 import shaft from "../../studio/examples/m02/jade-s43-return-north-cw-main-inspection.candidate.json";
 import relief from "../../studio/examples/m02/jade-s43-return-north-cw-main-wall-relief.candidate.json";
 import clearanceBay from "../../studio/examples/m02/jade-s43-return-north-cw-main-platform-clearance.candidate.json";
-import {height,mountLocalTerrainOpenings} from "../land";
+import {height,mountLocalTerrainOpenings,mountNorthAssemblyOpenings} from "../land";
+import {auditNorthExistingBoundary,compileNorthClosedBatch,mountNorthClosedBatch} from "./m02-north-batch";
+import {compileNorthSplice,mountNorthOccupiedTest} from "./m02-north-assembled";
 import {compileFixedRailLane,type RailEdge,type RailVec} from "./rail-line";
 import {railFrame} from "./rail-volume";
 import type {RailRegionSpec} from "./rail-region";
@@ -52,16 +54,27 @@ if(Math.abs(lane.lengthM-g.lengthM)>.001||g.sockets.some((p,j)=>{
  return Math.hypot(...p.position.map((v,k)=>v-a.position[k]))>.001||
     p.tangent.reduce((sum,v,k)=>sum+sign*v*a.tangent[k],0)<.99995;
 }))throw Error("North sealed physical ports do not match the canonical one-line geometry");
-const platform:WorldRailPlatform={id:bay.id,title:"工程检修泊位 · 非公共站",sM:bay.sM,
+const batchInput=import.meta.env.VITE_WS_M02_NORTH_BATCH_DATA;
+const staging=batchInput?compileNorthClosedBatch(JSON.parse(batchInput),import.meta.env.VITE_WS_M02_NORTH_BATCH_SHA):null;
+const oldPorts=g.sockets.map((v,j)=>({...v,position:v.position as unknown as RailVec,tangent:v.tangent as unknown as RailVec,
+ lockedClosed:v.lockedClosed as true,cap:stopIds[j]})) as unknown as Parameters<typeof auditNorthExistingBoundary>[1];
+const prototypeConnection=staging?auditNorthExistingBoundary(staging,oldPorts):null;
+const spliceInput=import.meta.env.VITE_WS_M02_NORTH_SPLICE_DATA;
+if(spliceInput&&(!staging||!walls||!bayRelief))throw Error("An occupied North assembly requires the proven dry center, four stages and exact splice");
+const assembly=spliceInput&&staging?compileNorthSplice(JSON.parse(import.meta.env.VITE_WS_M02_NORTH_OLD_RIDGE),JSON.parse(spliceInput),staging,
+ {id:g.id,edges:rail,steel:raw.filter(p=>p.role==="running-head").map(p=>p.id),caps:stopIds,
+ sha:"67bce9df85788f83d8b9683dc9ccfe59c17e25ef262c529c6c387c96fcd55795"}):null;
+const platform:WorldRailPlatform={id:bay.id,title:"工程检修泊位 · 非公共站",sM:bay.sM+(assembly?.shift??0),
  side:bay.side as -1,center:bay.center as unknown as RailVec};
 const id=g.id+".sample";
 const spec:RailRegionSpec={schema:"windstars.rail.region.v1",id,revision:1,world:"windstars",units:"m",north:"-Z",
- runs:[{id:g.id,layer:"L0",gaugeM:1.06,direction:"both",maxGrade:.16,minRadiusM:6,edges:rail}],
- stops:[{id:bay.id,title:platform.title,runId:g.id,sM:bay.sM}],
+ runs:[{id:g.id,layer:"L0",gaugeM:1.06,direction:"both",maxGrade:.16,minRadiusM:6,edges:assembly?.edges??rail}],
+ stops:[{id:bay.id,title:platform.title,runId:g.id,sM:platform.sM}],
  lines:[{id:id+".lab",title:"封闭北绕工程试车",runs:[g.id]}],ports:[],links:[],devices:[],resources:[]};
 
 export function mountM02Landscape(){
-  mountLocalTerrainOpenings(openings);
+  if(assembly)mountNorthAssemblyOpenings(openings,assembly.cuts);
+  else mountLocalTerrainOpenings(openings);
 }
 export async function openM02WorldRail(host:Host){
  const {world}=host.phys;
@@ -85,6 +98,7 @@ export async function openM02WorldRail(host:Host){
  const south=owned.get(stopIds[0]),north=owned.get(stopIds[1]),bottom=owned.get(bay.floorIds[0]);
  if(!south||!north||!bottom||track.size!==64||[...track].some(c=>!c?.isValid()||c.isSensor()||!c.isEnabled())||owned.size!==461)
    throw Error("Missing actual construction support, closed bulkhead or steel");
+ const stage=staging?mountNorthClosedBatch(host.scene,world,staging):null;
  const roadAfter=probeRoad();
  if(roadAfter.some((v,j)=>v===null||roadBefore[j]===null||Math.abs(v-roadBefore[j]!)>.00005))
    throw Error("Original cw-main ground was changed or obstructed by the inspection works");
@@ -98,22 +112,33 @@ export async function openM02WorldRail(host:Host){
    if(!h||h.collider.handle!==c.handle)throw Error("Northern bore physical blocker missing");
    return {id:stopIds[j],clearM:h.timeOfImpact};
  });
+ if(stage){const {mounts,...report}=stage;
+   host.canvas.dataset.m02NorthClosedBatch=JSON.stringify({...report,prototypeConnection});
+ }
+ const occupied=assembly&&stage?mountNorthOccupiedTest(host.scene,world,assembly,stage,installed):null;
+ const finalRoad=probeRoad();
+ if(finalRoad.some((v,j)=>v===null||roadBefore[j]===null||Math.abs(v-roadBefore[j]!)>.00005))
+   throw Error("North assembled closed test must preserve the actual original road surface");
+ if(occupied)host.canvas.dataset.m02NorthAssembled=JSON.stringify({sha:import.meta.env.VITE_WS_M02_NORTH_SPLICE_SHA,
+  metres:occupied.lane.lengthM,exactNewSteelM:staging!.metres,joins:occupied.evidence,ext:occupied.outer,
+  withdrawnQaStops:occupied.withdrawnQaStops,oldRetainedM:assembly!.oldLength,oldCutHalves:assembly!.cuts.length,
+  actualBerthM:platform.sM,externalLinks:0,public:false});
  host.phys.stream(beforePosition);world.updateSceneQueries();
- host.canvas.dataset.m02NorthBore=JSON.stringify({geometryM:lane.lengthM,meshCount:owned.size,
-  closedNative:physicalStops,roadRays:roadAfter.length,oldRoadMaxDifferenceM:Math.max(...roadAfter.map((v,j)=>Math.abs(v!-roadBefore[j]!))),
+ host.canvas.dataset.m02NorthBore=JSON.stringify({geometryM:occupied?.lane.lengthM??lane.lengthM,meshCount:occupied?.objects.size??owned.size,
+  closedNative:occupied?.outer??physicalStops,roadRays:roadAfter.length,oldRoadMaxDifferenceM:Math.max(...roadAfter.map((v,j)=>Math.abs(v!-roadBefore[j]!))),
   openings:openings.length,links:0,publicStation:false,engineeringBerth:bay.id,wallRelief:walls?wallIds:[],bayRelief:bayRelief?plate.id:null});
- const names=new Map([...owned].map(([id,c])=>[c.handle,id]));
+ const names=new Map([...(occupied?.objects??owned)].map(([id,c])=>[c.handle,id]));
  const clearance={forward:0,reverse:0,bayForward:0,bayReverse:0,passageForward:0,passageReverse:0,
    expectedStops:0,unexpected:0,unprovedSteel:0,events:new Map<string,{count:number;a:number;b:number;kind:string}>()};
  const observe=(a:number,b:number,kind:string,c?:R.Collider)=>{
    const dir=b>=a;
    if(kind==="clear"){
      clearance[dir?"forward":"reverse"]++;
-     if(Math.max(a,b)>=5.30&&Math.min(a,b)<=5.99)clearance[dir?"passageForward":"passageReverse"]++;
-     if(Math.max(a,b)>=bay.sM-1.70&&Math.min(a,b)<=bay.sM+1.70)clearance[dir?"bayForward":"bayReverse"]++;
+     if(Math.max(a,b)>=5.30+(assembly?.shift??0)&&Math.min(a,b)<=5.99+(assembly?.shift??0))clearance[dir?"passageForward":"passageReverse"]++;
+     if(Math.max(a,b)>=platform.sM-1.70&&Math.min(a,b)<=platform.sM+1.70)clearance[dir?"bayForward":"bayReverse"]++;
      return;
    }
-   if(c&&(c.handle===south.handle||c.handle===north.handle)){clearance.expectedStops++;return;}
+   if(c&&(c.handle===(occupied?.south??south).handle||c.handle===(occupied?.north??north).handle)){clearance.expectedStops++;return;}
    if(kind==="steel")clearance.unprovedSteel++;
    clearance.unexpected++;
    const name=(c?names.get(c.handle):null)??(c?"native-shape-"+c.shapeType():kind);
@@ -121,6 +146,7 @@ export async function openM02WorldRail(host:Host){
  };
  const audit=()=>({...clearance,events:[...clearance.events.entries()]});
  return mountWorldRail({...host,spec,infrastructure:{platforms:[platform],floors:new Map([[bay.id,new Set([bottom])]])},
-   closedSample:{endM:lane.lengthM-1.72,buffer:north,track,expectedHeads:64,
-     west:{endM:1.72,buffer:south},seams:[],...(walls?{observe,audit}:{})}});
+   closedSample:{endM:(occupied?.lane.lengthM??lane.lengthM)-1.72,buffer:occupied?.north??north,
+     track:occupied?.track??track,expectedHeads:occupied?.track.size??64,
+     west:{endM:1.72,buffer:occupied?.south??south},seams:occupied?.seams??[],...(walls?{observe,audit}:{})}});
 }

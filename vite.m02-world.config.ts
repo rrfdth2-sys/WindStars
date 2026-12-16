@@ -89,6 +89,20 @@ const returning=process.env.WS_M02_RETURN_SAMPLE??"";
 const northBore=process.env.WS_M02_NORTH_BORE??"";
 const wallRelief=process.env.WS_M02_NORTH_WALL_RELIEF??"";
 const bayRelief=process.env.WS_M02_NORTH_BAY_RELIEF??"";
+const batchFile=process.env.WS_M02_NORTH_BATCH_DATA??"",spliceFile=process.env.WS_M02_NORTH_SPLICE_DATA??"",
+ oldRidgeFile=process.env.WS_M02_NORTH_OLD_RIDGE??"";
+const batchSHA="d2ccd83c79ebecd6df6f59ccd29c0961bd2102e0391c7f603a66bf2f463ea495",
+ spliceSHA="5e70841957b272c2a191ffabfc5bca8f6ae98b054458065c30365a70b8138a93",
+ oldRidgeSHA="6bddb54e1feefca8ebd6c7bc1d77f8cdcf2c82f8d8491fee76c01a95077cdc45";
+const pinnedNorth=(path:string,digest:string)=>{if(!path)return "";
+ const bytes=readFileSync(path);
+ if(createHash("sha256").update(bytes).digest("hex")!==digest)throw Error("Unpinned North assembly geometry "+digest);
+ return bytes.toString("utf8");
+};
+if(batchFile&&![northBore,wallRelief,bayRelief].every(x=>x==="1")||
+  (spliceFile||oldRidgeFile)&&!(batchFile&&spliceFile&&oldRidgeFile))
+ throw Error("North trial requires the tested prototype and complete pinned dry assembly");
+const batchData=pinnedNorth(batchFile,batchSHA),spliceData=pinnedNorth(spliceFile,spliceSHA),oldRidgeData=pinnedNorth(oldRidgeFile,oldRidgeSHA);
 if(!["","1"].includes(bayRelief)||bayRelief&&(wallRelief!=="1"||
  createHash("sha256").update(readFileSync("studio/examples/m02/jade-s43-return-north-cw-main-platform-clearance.candidate.json")).digest("hex")!=="ac7b0af6be48a6a16913deea1ebf85c5421b3226b877eef6e10235ed06259974"))
   throw Error("North bay clearance requires its exact inspection footprint with the four surveyed right plates");
@@ -143,6 +157,11 @@ export default defineConfig({
     'import.meta.env.VITE_WS_M02_NORTH_BORE':JSON.stringify(northBore),
     'import.meta.env.VITE_WS_M02_NORTH_WALL_RELIEF':JSON.stringify(wallRelief),
     'import.meta.env.VITE_WS_M02_NORTH_BAY_RELIEF':JSON.stringify(bayRelief),
+    'import.meta.env.VITE_WS_M02_NORTH_BATCH_DATA':JSON.stringify(batchData),
+    'import.meta.env.VITE_WS_M02_NORTH_BATCH_SHA':JSON.stringify(batchData?batchSHA:''),
+    'import.meta.env.VITE_WS_M02_NORTH_SPLICE_DATA':JSON.stringify(spliceData),
+    'import.meta.env.VITE_WS_M02_NORTH_SPLICE_SHA':JSON.stringify(spliceData?spliceSHA:''),
+    'import.meta.env.VITE_WS_M02_NORTH_OLD_RIDGE':JSON.stringify(oldRidgeData),
     'import.meta.env.VITE_WS_M02_RETURN_RAW':JSON.stringify(rawReturning),
     'import.meta.env.VITE_WS_M02_RETURN_WEST':JSON.stringify(westReturning),
     'import.meta.env.VITE_WS_M02_RETURN_VALLEY':JSON.stringify(valleyReturning),

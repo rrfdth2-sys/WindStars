@@ -158,6 +158,12 @@ export function mountLocalTerrainOpenings(cells:readonly HalfCell[]){
   if(import.meta.env.VITE_WS_M02_RETURN_SAMPLE!=="1"&&(import.meta.env.VITE_WS_M02_NORTH_BORE!=="1"||cells.length!==44))throw Error("isolated sample required");
   registerTerrainCut([cells]);
 }
+export function mountNorthAssemblyOpenings(core:readonly HalfCell[],predecessor:readonly HalfCell[]){
+  if(import.meta.env.VITE_WS_M02_NORTH_SPLICE_SHA!=="5e70841957b272c2a191ffabfc5bca8f6ae98b054458065c30365a70b8138a93"||
+     core.length!==44||predecessor.length!==22)
+     throw Error("North assembly may only mount the exact scoped existing surface cuts");
+  registerTerrainCut([core,predecessor]);
+}
 export function mountWestChainTerrainOpenings(patches:readonly (readonly HalfCell[])[]){
   if(import.meta.env.VITE_WS_U01_WEST_CHAIN!=="cut"||patches.length!==3)throw Error("isolated western construction required");
   registerTerrainCut(patches);

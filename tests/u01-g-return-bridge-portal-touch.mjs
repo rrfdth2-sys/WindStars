@@ -11,7 +11,7 @@ const [paths,districtFile,reportPath,dockFile]=process.argv.slice(2);
 assert(paths&&districtFile&&reportPath&&dockFile,"WEB DISTRICTS EVIDENCE_DIR required");
 const web=resolve(paths),out=resolve(reportPath),geo=resolve(districtFile),origin="https://appassets.androidplatform.net";
 const hash=b=>createHash("sha256").update(b).digest("hex");
-const bayRelief=process.env.WS_RETURN_EXPECT_BAY_RELIEF==="1",relief=process.env.WS_RETURN_EXPECT_RELIEF==="1",inspection=process.env.WS_RETURN_EXPECT_NORTH_BORE==="1",onlyRoad=inspection&&process.env.WS_RETURN_NORTH_ROAD==="1";
+const assembly=process.env.WS_RETURN_EXPECT_NORTH_ASSEMBLY==="1",bayRelief=process.env.WS_RETURN_EXPECT_BAY_RELIEF==="1",relief=process.env.WS_RETURN_EXPECT_RELIEF==="1",inspection=process.env.WS_RETURN_EXPECT_NORTH_BORE==="1",onlyRoad=inspection&&process.env.WS_RETURN_NORTH_ROAD==="1";
 const points=inspection?JSON.parse(read(dockFile)):null;
 const dig=inspection?JSON.parse(read("studio/examples/m02/jade-s43-return-north-cw-main-inspection.candidate.json")):null;
 // Previously measured grounded descent step 35 (not a forced in-process position).
@@ -73,7 +73,7 @@ page.on("console",msg=>{if(msg.type()==="error"&&!msg.text().includes("Failed to
 const saveKey="windstars.save.2",hold=ms=>new Promise(r=>setTimeout(r,ms));
 const state=()=>page.locator("#world").evaluate(c=>{
  const d=c.dataset, ary=k=>d[k]?.split(",").map(Number)??[];
- return {exitRefused:d.m02SampleExitRefused??null,sample:JSON.parse(d.m02NorthBore??d.m02ReturnSample??"null"),clearance:JSON.parse(d.m02NorthBoreClearance??"null"),
+ return {exitRefused:d.m02SampleExitRefused??null,assembled:JSON.parse(d.m02NorthAssembled??"null"),sample:JSON.parse(d.m02NorthBore??d.m02ReturnSample??"null"),clearance:JSON.parse(d.m02NorthBoreClearance??"null"),
   read:JSON.parse(d.m02ReturnPhysical??"null"),hit:JSON.parse(d.m02ReturnBlocker??"null"),join:JSON.parse(d.m02ReturnJoin??"null"),joins:JSON.parse(d.m02ReturnJoins??"null"),camera:JSON.parse(d.m02ReturnCamera??"null"),s:+d.m02RailS,v:+d.m02Speed,p:ary("m02Player"),cart:ary("m02Cart"),
   phase:d.m02RidePhase,board:d.m02CanBoard==="true",station:d.m02Station,ground:d.m02Feet==="true",
   collider:d.m02AvatarCollider==="true",queries:+d.m02Queries,revision:+d.m02RideRevision,
@@ -147,6 +147,10 @@ try{
  if(inspection){
    assert.equal(ready.sample.openings,44);assert.equal(ready.sample.links,0);assert.equal(ready.sample.publicStation,false);
    assert.equal(ready.sample.closedNative.length,2);
+   if(assembly){assert.equal(ready.assembled.externalLinks,0);assert.equal(ready.assembled.public,false);
+      assert.equal(ready.assembled.joins.length,5);assert.equal(ready.assembled.withdrawnQaStops.length,9);
+      assert(Math.abs(ready.assembled.metres-71.5425584)<.015);}
+
  } else {assert.equal(ready.sample.cut,!negative);assert.equal(ready.sample.triangles,negative?0:61);}
  log("ordinary-synthetic-v2-load",{q:ready,region:fixture.position.region});
  assert(Math.hypot(...ready.p.map((a,i)=>a-dock.spawn[i]))<.25,"normal save restore must land on measured approach: "+JSON.stringify(ready.p));
@@ -182,12 +186,16 @@ try{
    await by("exit").tap();await waitState(q=>q.exitRefused==="closed"&&q.phase==="ride"&&!q.collider,16000,"north face refused alighting");
    const south=await drive("back",q=>q.blocker==="m02.sample.physical-west-buffer"&&q.v===0,"actual entire closed bore to south bulkhead",340000);
    assert.equal(south.hit.name,"sample.physical-west-buffer");
-   assert(north.s-south.s>15.5&&south.read.railChecks>200&&south.read.maxHeadError<.024);
+   assert(north.s-south.s>(assembly?66:15.5)&&south.read.railChecks>200&&south.read.maxHeadError<.024);
    assert.equal(south.revision,seated.revision);
    await by("exit").tap();await waitState(q=>q.exitRefused==="closed"&&q.phase==="ride"&&!q.collider,16000,"south face refused alighting");
    await by("auto").tap();
    const home=await drive("forward",q=>q.station===dock.id&&q.v===0,"same native cart returned to engineering berth",310000);
    assert(Math.abs(home.s-seated.s)<.04&&home.revision===seated.revision);
+   if(assembly){
+     const j=Object.values(home.joins??{});assert.equal(j.length,5);
+     assert(j.every(x=>x.forward>0&&x.reverse>0&&x.native.proved),JSON.stringify(j));
+   }
    await by("exit").tap();
    const off=await waitState(q=>q.phase==="walk"&&q.collider&&q.ground,50000,"native safe berth dismount");
    assert(Math.abs(off.p[1]-dock.center[1])<.14);
@@ -206,7 +214,7 @@ try{
      const c=home.clearance;assert(c.passageForward>0&&c.passageReverse>0&&c.bayForward>0&&c.bayReverse>0&&c.expectedStops>0);
      log("full native directional clearance readout and bay ownership",{clearance:c,off});
      assert(c.unexpected===0&&c.unprovedSteel===0,"unexpected real production clearance readout "+JSON.stringify(c));
-     report.result="PASS relief; native two-way bore and bay have no unexpected blocking shapes";
+     report.result=assembly?"PASS exact dry occupied North assembly, five real seams both ways; outer stops CLOSED":"PASS relief; native two-way bore and bay have no unexpected blocking shapes";
    } else {
    const up=points.dockToSurface.slice(1);
    for(const [j,p] of up.entries()){

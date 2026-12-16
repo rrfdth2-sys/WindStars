@@ -1,0 +1,222 @@
+{
+  "scope": "EXACT CLOSED CONSTRUCTION / HOST NATIVE PREFLIGHT; production driving requires separate evidence",
+  "protectedOriginalVerifiedBore": "40884763cdd06ae11eac9314f342d4fd1894f167",
+  "forgeInputs": {
+    "firstParts": {
+      "commit": "30b412d87414d0c04d844b188680ab6d8cf39193",
+      "path": "studio/examples/m02/jade-s43-return-north-first-batches.candidate.json",
+      "sha256": "d2ccd83c79ebecd6df6f59ccd29c0961bd2102e0391c7f603a66bf2f463ea495"
+    },
+    "originalEastRidge": {
+      "path": "studio/examples/m02/jade-s43-return-mid-east-ridge.candidate.json",
+      "sha256": "6bddb54e1feefca8ebd6c7bc1d77f8cdcf2c82f8d8491fee76c01a95077cdc45"
+    },
+    "exactSplice": {
+      "commit": "91ec178de71927f8461a980b7969eeeab8ce3490",
+      "path": "studio/examples/m02/jade-s43-return-north-first-batch-splice.candidate.json",
+      "sha256": "5e70841957b272c2a191ffabfc5bca8f6ae98b054458065c30365a70b8138a93"
+    }
+  },
+  "independentClosedMount": {
+    "result": "PASS attached exact 4 capped terrain-only batches in the isolated native scene; running authority HOLD",
+    "native": {
+      "source": "d2ccd83c79ebecd6df6f59ccd29c0961bd2102e0391c7f603a66bf2f463ea495",
+      "metres": 36.111190842342786,
+      "mounted": 4,
+      "parts": 690,
+      "caps": [
+        {
+          "port": "m02.north.return.port.000000",
+          "cap": "m02.north.return.ridge-prefix.closed-west",
+          "freeM": 0.5127081274986267,
+          "clearToEnter": false
+        },
+        {
+          "port": "m02.north.return.port.007000",
+          "cap": "m02.north.return.ridge-prefix.closed-east",
+          "freeM": 0.6653604507446289,
+          "clearToEnter": false
+        },
+        {
+          "port": "m02.north.return.port.007000",
+          "cap": "m02.north.return.south-bore-approach.closed-west",
+          "freeM": 0.44715985655784607,
+          "clearToEnter": false
+        },
+        {
+          "port": "m02.north.return.port.014000",
+          "cap": "m02.north.return.south-bore-approach.closed-east",
+          "freeM": 0.6711790561676025,
+          "clearToEnter": false
+        },
+        {
+          "port": "m02.north.return.port.034500",
+          "cap": "m02.north.return.north-road-exit-bore.closed-west",
+          "freeM": 0.5497574806213379,
+          "clearToEnter": false
+        },
+        {
+          "port": "m02.north.return.port.045500",
+          "cap": "m02.north.return.north-road-exit-bore.closed-east",
+          "freeM": 0.581932544708252,
+          "clearToEnter": false
+        },
+        {
+          "port": "m02.north.return.port.045500",
+          "cap": "m02.north.return.north-dry-ridge-bore.closed-west",
+          "freeM": 0.5368067026138306,
+          "clearToEnter": false
+        },
+        {
+          "port": "m02.north.return.port.056500",
+          "cap": "m02.north.return.north-dry-ridge-bore.closed-east",
+          "freeM": 0.5926592350006104,
+          "clearToEnter": false
+        }
+      ],
+      "joins": [
+        {
+          "id": "m02.north.return.port.007000",
+          "read": {
+            "proved": true,
+            "checks": 16,
+            "missing": 0,
+            "errorM": 0.0007728686332702517,
+            "filledFlange": 0,
+            "reason": "OK"
+          },
+          "clearToEnter": false
+        },
+        {
+          "id": "m02.north.return.port.045500",
+          "read": {
+            "proved": true,
+            "checks": 16,
+            "missing": 0,
+            "errorM": 5.7463884353625705e-05,
+            "filledFlange": 0,
+            "reason": "OK"
+          },
+          "clearToEnter": false
+        }
+      ],
+      "routeLinks": 0,
+      "traffic": "HOLD",
+      "entered": false
+    },
+    "protectedPrototypeSocketPins": [
+      {
+        "staged": "m02.north.return.port.014000",
+        "original": "m02.north.cw-main.bore.south",
+        "coincidentM": 0,
+        "originalCap": "m02.north.cw-main.underpass.sealed.0",
+        "stagedCap": "m02.north.return.south-bore-approach.closed-east",
+        "clearToEnter": false
+      },
+      {
+        "staged": "m02.north.return.port.034500",
+        "original": "m02.north.cw-main.bore.north",
+        "coincidentM": 0,
+        "originalCap": "m02.north.cw-main.underpass.sealed.1",
+        "stagedCap": "m02.north.return.north-road-exit-bore.closed-west",
+        "clearToEnter": false
+      }
+    ],
+    "browser": "NOT RUN",
+    "trafficOpened": false
+  },
+  "isolatedAssembledNativeMount": {
+    "result": "PASS host native cap withdrawal and five steel-only head reads. Production terrain and vehicle NOT RUN here.",
+    "exactLengthM": 71.54255840461298,
+    "caps": [
+      {
+        "id": "m02.north.assembled.south-physical-guard",
+        "clearM": 0.599994957447052,
+        "live": true
+      },
+      {
+        "id": "m02.north.return.north-dry-ridge-bore.closed-east",
+        "clearM": 0.5926592350006104,
+        "live": true
+      }
+    ],
+    "withdrawnQaStops": [
+      "m02.north.return.ridge-prefix.closed-west",
+      "m02.north.return.ridge-prefix.closed-east",
+      "m02.north.return.south-bore-approach.closed-west",
+      "m02.north.return.south-bore-approach.closed-east",
+      "m02.north.cw-main.underpass.sealed.0",
+      "m02.north.cw-main.underpass.sealed.1",
+      "m02.north.return.north-road-exit-bore.closed-west",
+      "m02.north.return.north-road-exit-bore.closed-east",
+      "m02.north.return.north-dry-ridge-bore.closed-west"
+    ],
+    "evidence": [
+      {
+        "id": "m02.north.assembled.join.0",
+        "atM": 14.900000000000045,
+        "proved": true,
+        "checks": 16,
+        "missing": 0,
+        "errorM": 0.0009250988960265993,
+        "filledFlange": 0,
+        "reason": "OK"
+      },
+      {
+        "id": "m02.north.assembled.join.1",
+        "atM": 21.93328299636184,
+        "proved": true,
+        "checks": 16,
+        "missing": 0,
+        "errorM": 0.0007728686332702517,
+        "filledFlange": 0,
+        "reason": "OK"
+      },
+      {
+        "id": "m02.north.assembled.join.2",
+        "atM": 29.00470417368463,
+        "proved": true,
+        "checks": 16,
+        "missing": 0,
+        "errorM": 0.000395143985748303,
+        "filledFlange": 0,
+        "reason": "OK"
+      },
+      {
+        "id": "m02.north.assembled.join.3",
+        "atM": 49.53607173595476,
+        "proved": true,
+        "checks": 16,
+        "missing": 0,
+        "errorM": 8.839869499205344e-05,
+        "filledFlange": 0,
+        "reason": "OK"
+      },
+      {
+        "id": "m02.north.assembled.join.4",
+        "atM": 60.53848120138316,
+        "proved": true,
+        "checks": 16,
+        "missing": 0,
+        "errorM": 5.7463884353625705e-05,
+        "filledFlange": 0,
+        "reason": "OK"
+      }
+    ]
+  },
+  "notes": [
+    "The predecessor keeps the original 22 scoped cut halves and 157 unmodified assets; eight native same-ID members are trimmed, the old 88 suffix members are isolated; the prior 44 halves and working inspection bay are retained.",
+    "Two native exterior barriers remain. The tracked nine temporary inner caps are withdrawn only in exact engineering mode after both ends and all five native rail-head fits. Asserting the external cap as an inner withdrawal fails.",
+    "One shared train and no network links. Native positive here is not an observed player's journey. Old route data, official G/B25 and save keys remain unchanged."
+  ],
+  "clearanceNativeSourceSHA256": "2a857a9b407aa001c903d18621efaf58117134ed43eafc458a1f3fb80e66fd6c",
+  "tests": "strict tsc and pinned input/native montage/authorization negatives passed",
+  "limits": {
+    "dry": "design only; actual Web ride separate",
+    "rain": "NOT RUN",
+    "release": "HOLD",
+    "worldLinks": 0,
+    "android": "NOT RUN",
+    "signing": "NOT RUN"
+  }
+}
