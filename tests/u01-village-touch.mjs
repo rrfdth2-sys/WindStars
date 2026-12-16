@@ -16,9 +16,10 @@ const endpoint = "/__windstars_installed_build.json";
 // Optional B25_SIGNED and B26_V2_UNSIGNED after WORK FIELD TAKE.
 // The archive path never uses the original settings-import test route.
 import {readJourneyArchives,savedOnB25,watchCopy,observerPath,persistentSlot} from './u01-v2-journey-start.mjs';
-assert([5,7].includes(process.argv.length));
-const archives=process.argv.length===7?readJourneyArchives(process.argv[5],process.argv[6]):null;
-const slot=archives?persistentSlot:"windstars.u01.windstars.save.2";
+const lakeShort=process.argv[7]==="--lake-short";
+assert([5,7].includes(process.argv.length)||(process.argv.length===8&&lakeShort));
+const archives=process.argv.length>=7?readJourneyArchives(process.argv[5],process.argv[6],{lakeShort}):null;
+const slot=archives?.persistentSlot??"windstars.u01.windstars.save.2";
 const hash = bytes => createHash("sha256").update(bytes).digest("hex");
 const mime={html:"text/html",js:"application/javascript",css:"text/css",json:"application/json",
   glb:"model/gltf-binary",wasm:"application/wasm",ktx2:"image/ktx2"};
@@ -125,14 +126,15 @@ const versionName="0.4.0",versionCode=26;
 const json=f=>JSON.parse(readFileSync(f));
 const scope=json('checks/u01/scope-f.json');
 assert.equal(hash(readFileSync('checks/u01/scope-f.json')),'9c40149e9b6ec6454625dba9de40face7c5cff94508ed3c331417186de037dea');
-const build={web:archives?.to.web??scope.web,activation:origin+"/index.html",upstream:archives?"edab8636b52ca7d9e024aae40f2772168fdb49bb":"234b9dc59b88befce09c1df23ac5657ecd13f4ed"};
+const build={web:archives?.to.web??scope.web,activation:origin+"/index.html",upstream:lakeShort?"12e1d480e206f2ce0fa5263b5fd696dbd326aeb9":archives?"edab8636b52ca7d9e024aae40f2772168fdb49bb":"234b9dc59b88befce09c1df23ac5657ecd13f4ed"};
 const inventory=archives?.to.inventory??readdirSync(newRoot,{recursive:true}).sort().flatMap(name=>{
  const file=join(newRoot,name),s=lstatSync(file);
  assert(s.isFile()||s.isDirectory());
  return s.isFile()?[{name,bytes:s.size,sha256:hash(readFileSync(file))}]:[];
 });
 assert.equal(hash(JSON.stringify(inventory)),build.web.sha256);
-assert.equal(inventory.filter(q=>q.name.startsWith("v01f/")).length,41);
+const privateCount=lakeShort?42:41;
+assert.equal(inventory.filter(q=>q.name.startsWith("v01f/")).length,privateCount);
 assert.equal(hash(readFileSync(districtFile)),scope.district);
 const land=json(districtFile).find(q=>q.id==='creekwind');
 const summary={extension:hash(JSON.stringify([land]))};
@@ -201,14 +203,14 @@ const closeStance = gateWorld([0.15, 0.86]);
 
 
 const phase = {
-  schema: archives?"windstars.u01.village-touch-archive/1":"windstars.u01.village-touch/1",
+  schema: lakeShort?"windstars.u01.g-lake-village-seam/1":archives?"windstars.u01.village-touch-archive/1":"windstars.u01.village-touch/1",
   ...(archives?{archive:archives.proof}:{}),
   entry: build.activation,
   web: build.web,
   upstream: build.upstream,
   privateScope: "LOCAL UNSIGNED ONLY",
   terrain: summary.extension,
-  stageStyle: archives?"U01-V2 unsigned archive; same 38 B25 assets and three private local shells":"U01-F private candidate; 38 B25 assets plus 3 local exterior shells",
+  stageStyle: lakeShort?"U01 G + Mirror Lake from exact unsigned archive: old map to surveyed village border and back only":archives?"U01-V2 unsigned archive; same 38 B25 assets and three private local shells":"U01-F private candidate; 38 B25 assets plus 3 local exterior shells",
   observer: hash(readFileSync(new URL(import.meta.url))),
   endpoint: { kind:"stand-in; check against unsigned badging",versionName,versionCode },
   testHost: { viewportCSS: [844, 390], deviceScaleFactor: dpr, engine: "Chromium SwiftShader; not Android performance evidence" },
@@ -247,7 +249,7 @@ try {
   const p = page;
   let data,prior;
   if(archives){
-    finishAudit=await watchCopy(n,previous,phase);
+    finishAudit=await watchCopy(n,previous,phase,archives.copyPrefix);
     data=previous.slot;prior=[previous.state["windstars.save.2"],previous.state["windstars.backup.import"]];
     phase.seedPayload=hash(prior[0]);
   }
@@ -597,6 +599,10 @@ try {
   phase.seam = await saved("seam", ext, "new shore");
   assert(y(phase.seam) > 22);
   flush();
+  if(lakeShort){
+    const image=await p.screenshot({path:join(root,"village-seam.png"),timeout:60000});
+    phase.seamImageSha256=hash(image);flush();
+  }else{
   await walk("shore to western junction", thin(main.slice(1, a + 1)));
   await walk("west road to cottage", thin(wline.slice(1)));
   async function visit(h) {
@@ -677,6 +683,7 @@ try {
     thin([...rev(east), ...rev(ring.slice(0, b + 1))]),
   );
   await walk("loop to new shore", thin(rev(main)));
+  }
   await walk("return original site", [[246, 132], at("old B24 start")]);
   const end = await saved("return", legacy, "old B24 start");
   const out = await directExport(p);
@@ -690,7 +697,7 @@ try {
     await p.evaluate(() => sessionStorage.getItem("windstars.u01.windstars.backup.import")),
     backup,
   );
-  assert.equal([...n.names].filter((x) => x.startsWith("v01f/")).length, 41);
+  assert.equal([...n.names].filter((x) => x.startsWith("v01f/")).length, privateCount);
   assert.deepEqual(n.faults, []);
   const used=[...n.names].filter(x=>x.startsWith("v01f/")).sort();
   assert.deepEqual(used,inventory.map(r=>r.name).filter(x=>x.startsWith("v01f/")).sort());
@@ -741,10 +748,10 @@ try {
           ["溪风村", "风语草原"],
         );
         assert(
-          t.trustedPressAndRelease && t.maxGapM < 0.85 && t.actualPathM > 235,
+          t.trustedPressAndRelease && t.maxGapM < 0.85 && t.actualPathM > (lakeShort?12:235),
         );
         assert(
-          phase.house.length === 2 && phase.garden && phase.bridge && phase.end,
+          lakeShort?phase.legs.length===2&&phase.seam&&phase.end:phase.house.length === 2 && phase.garden && phase.bridge && phase.end,
         );
         if(archives){
           await cdp.detach();cdp=null;
@@ -752,7 +759,7 @@ try {
           assert.deepEqual(phase.observed.originalSlotHashes,phase.originWitness);
           phase.formalSlotsUnchanged=true;
         }
-        phase.status = "PASS one continuous production Web journey";console.log(phase.status);
+        phase.status = lakeShort?"PASS exact APK assets: old map to village border and back with copy-only saves":"PASS one continuous production Web journey";console.log(phase.status);
       }
     }
   } catch (e) {
