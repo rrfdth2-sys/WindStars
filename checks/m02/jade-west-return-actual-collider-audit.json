@@ -1,0 +1,186 @@
+{
+  "schema": "windstars.m02.world-touch.v1",
+  "result": "DIAGNOSTIC_ONLY first native obstruction; no physical gates changed or route admitted",
+  "android": "NOT RUN",
+  "saveIsolation": "NOT RUN",
+  "source": {
+    "terrain": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+    "route": "237d6e3c65f05d909bd05c1368dfd6e29682e9cdbc2180e6f21c576946f86f9a",
+    "earthwork": "43150d9fe463c9d71f8a05d5b0ef62fc655a1ddd002aa56d54c7ecd50b81b4d3",
+    "web": "8dc61b19ebb2be9cdb02719d83ce45b6c6d41dc71ac1dd939c67d408f0ec6e62",
+    "files": 77,
+    "bytes": 20801469,
+    "addition": "eaf0f42e487020db147b57a55323ddda6f3909fe6bb9bebd9120bd437d64b300"
+  },
+  "events": [
+    {
+      "name": "ordinary old Jade save, outside boarding contact; one source cart and mounted seam",
+      "x": 170.6,
+      "s": 34.68498,
+      "v": 0,
+      "p": [
+        169.08,
+        8.6321,
+        202.38
+      ],
+      "cart": [
+        170.6,
+        8.12,
+        204.4
+      ],
+      "sceneOwners": [],
+      "active": null,
+      "phase": "walk",
+      "cruise": "off",
+      "board": false,
+      "station": "m02.jade-south.west",
+      "ground": true,
+      "collider": true,
+      "target": null,
+      "queries": 0,
+      "revision": 0,
+      "rawObstruction": null,
+      "actualFixedMotion": [
+        0,
+        0
+      ],
+      "seam": [
+        6,
+        0.000227
+      ],
+      "blocker": null,
+      "protectedWater": "8b1d6f210044e50b3dde0d760ab8f803b54a84dc8e8ab0c0c712d799d07d1645",
+      "buildWaterBridge": null,
+      "label": ""
+    },
+    {
+      "name": "old Jade West real boarding",
+      "x": 170.6,
+      "s": 34.68498,
+      "v": 0,
+      "p": [
+        170.42,
+        9.119,
+        204.4
+      ],
+      "cart": [
+        170.6,
+        8.12,
+        204.4
+      ],
+      "sceneOwners": [],
+      "active": null,
+      "phase": "ride",
+      "cruise": "off",
+      "board": false,
+      "station": "m02.jade-south.west",
+      "ground": true,
+      "collider": false,
+      "target": null,
+      "queries": 5,
+      "revision": 1,
+      "rawObstruction": null,
+      "actualFixedMotion": [
+        0,
+        0
+      ],
+      "seam": [
+        6,
+        0.000227
+      ],
+      "blocker": null,
+      "protectedWater": "8b1d6f210044e50b3dde0d760ab8f803b54a84dc8e8ab0c0c712d799d07d1645",
+      "buildWaterBridge": null,
+      "label": "0.00 m/s · 前进"
+    },
+    {
+      "name": "native unchanged shape cast recorded first obstruction",
+      "x": 168.36531,
+      "s": 32.45029,
+      "v": -1.24533,
+      "p": [
+        168.18531,
+        9.119,
+        204.4
+      ],
+      "cart": [
+        168.36531,
+        8.12,
+        204.4
+      ],
+      "sceneOwners": [],
+      "active": null,
+      "phase": "ride",
+      "cruise": "off",
+      "board": false,
+      "station": "",
+      "ground": true,
+      "collider": false,
+      "target": "m02.jade-west-return.bank",
+      "queries": 1633,
+      "revision": 1,
+      "rawObstruction": {
+        "owner": "physics-stream-blocker:5,6",
+        "handle": 3.54373297613e-312,
+        "type": 10,
+        "dims": {
+          "radius": 1.357983946800232,
+          "halfHeight": 1.1620172262191772
+        },
+        "at": {
+          "x": 164.01260375976562,
+          "y": 8.162016868591309,
+          "z": 206.6937255859375
+        },
+        "angle": {
+          "x": 0,
+          "y": 0,
+          "z": 0,
+          "w": 1
+        },
+        "a": 32.47104781153481,
+        "b": 30.315492255979255,
+        "s": 30.315492255979255,
+        "position": [
+          166.23198295071262,
+          8.142479799495641,
+          204.3649315127868
+        ],
+        "v": -1.25,
+        "step": 142,
+        "toi": 0.9267727136611938,
+        "witness1": {
+          "x": 164.5001220703125,
+          "y": 8.413833618164062,
+          "z": 205.42626953125
+        },
+        "witness2": {
+          "x": -1.7000000476837158,
+          "y": -1.024999976158142,
+          "z": 1.1449999809265137
+        }
+      },
+      "actualFixedMotion": [
+        143,
+        0.02083333
+      ],
+      "seam": [
+        720,
+        0.000227
+      ],
+      "blocker": "m02.visible.obstruction",
+      "protectedWater": "8b1d6f210044e50b3dde0d760ab8f803b54a84dc8e8ab0c0c712d799d07d1645",
+      "buildWaterBridge": null,
+      "label": "1.25 m/s · 路线上有实体障碍 · 已制动"
+    }
+  ],
+  "snapshots": {},
+  "faults": [],
+  "stage": "jade-west-return-isolated",
+  "negative": false,
+  "clockBudgetScale": 8,
+  "startMode": "old-platform-save",
+  "diagnosticSource": "9ad12406dbb79a0b970e7f9adead65f5af253817",
+  "buildSha256": "495d7236b5ba5ad2db9eafd7c4e7a803243982d6ca8998760c2e8cb55367c71a",
+  "finding": "Known preserved `plots.stones` cylinder. Not a running-head, track mesh, or terrain query false-positive. No body ignored or changed. Released Chromium immediately after the first live hit."
+}
