@@ -2,6 +2,11 @@
 
 ## 最新跨会话交接 · 2026-12-13（优先于下文历史）
 
+### M02 回程482.179m整包冷载，实体两端接续在验 · 2026-12-17 UTC+8
+首批长段[71.542558m双向生产实车22ece8d](https://github.com/rrfdth2-sys/WindStars/commit/22ece8d134514f94e07156918f13fbb41834e7f5)已修原微缝：同车双向五实接缝、两挡间车心67.24581m；59,608运行钢头读回，不再缺钢。后续[北83.055m独立同机7c046db](https://github.com/rrfdth2-sys/WindStars/commit/7c046dbb5b88148eb6f2609c06b42bf944e45393)增加绕原松11.5125m、两缝实车双向。手机图914da3a为71m已验当时冻结，原G原5线14站323.77m，候选不得混计正式运营。
+北绕最后[s68→s100实体接齐8eb1fbc](https://github.com/rrfdth2-sys/WindStars/commit/8eb1fbcd59545f8e6f9a797d0669e02239626245)32.045m，保原松/旧田/屋路与S4；东侧原Rev3连3批至s100实构75.188m，未冒充各段已独立实驶。[全回程工程账def220ee](https://github.com/rrfdth2-sys/WindStars/commit/def220ee1a15f3cfee5ef21a7f21c6e4aa9542bb)482.179386m，30真实区、29同址接头，原保旧脊14.900m只计一次。已批准的绕线后更长，不再声称初测331m是实际精确施工长度。[最终封闭完整生产冷载0814c6b](https://github.com/rrfdth2-sys/WindStars/commit/0814c6b3ee584df7be08011b820782f9b06f97ad)：6,441实体、445同源切片、29活缝及22施工挡、19.73m两端状态、旧cw-main 13原生探针无漂移、三原档键逐字未写。
+[真实两外口缺件拒绝正负回执8db3e5e](https://github.com/rrfdth2-sys/WindStars/commit/8db3e5e868d8798207ef032d85756cbd22215d59)：玉谷/S43均零对位缝和两边真实独立钢头，原键与硬挡不自动开。当前在同一次干态生产候选用唯一原车实际短距双向越两端、实际载人经原井（独立旧19.73自动往返证据7bb1b8c）。不以两只车、里程归零、简化路线或分别试两端冒充同车完整一圈。通过后才分别真实手动/自动循环，若天气/原锁/支撑拒绝即保挡，不签发。雨水物理[原低端入口承重硬阻f051171](https://github.com/rrfdth2-sys/WindStars/commit/f0511710)仍HOLD：42m只建末端3.24m和301.84L有限干池；现有s68沟至北绕管线10.282m/落差.575m却穿原洞壁、承重底板及挡墙，不能省去或假造S4出水。干态工程与雨天公共准入必须分开。B25和默认G不动、Android未测、实体运营环0。
+
 ### M02 北样实测过、四段开始铺设，长段实驾查出微缝 · 2026-12-17 01:40 UTC+8
 [北绕20.531m样段及实体检修阶井最终生产触屏4088476](https://github.com/rrfdth2-sys/WindStars/commit/40884763cdd06ae11eac9314f342d4fd1894f167)：地表原路与实体阶井，原车行驶两真挡之间约16.058m，修四片内围护55mm及原检修底台70mm后，最终真实正2015/倒1726次安全扫，非端挡/缺轨均0，旧档不写。不是公共站，实雨/Android未运行。已依用户批准立即交 Forge 分段；[更新手机图5c5c3e9](https://github.com/rrfdth2-sys/WindStars/commit/5c5c3e9c8fe5fde7c28c5e79ae82989133d5532e)为北样通过、36m待铺时刻，保旧图。
 [四段36.111m实构30b412d](https://github.com/rrfdth2-sys/WindStars/commit/30b412d87414d0c04d844b188680ab6d8cf39193)与原样段/经真裁保旧脊14.900m合[71.543m工程链91ec178](https://github.com/rrfdth2-sys/WindStars/commit/91ec178de71927f8461a980b7969eeeab8ce3490)；隔离只有九内QA挡暂拆，外真挡保。实际生产北端可达真停，倒向于s20.388安全停在低微缝，[真实轨头负例 2b60a76](https://github.com/rrfdth2-sys/WindStars/commit/2b60a767b3903bbf2bbdd972880cd8656b51c67e)确定位独立碰撞原点单精度导致两轨头端纵向微缝约10µm，不扩大射线/动力阈值，复用同轨实体焊与共享原点保接头两原归属，待精确新包实驾。
