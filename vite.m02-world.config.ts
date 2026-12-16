@@ -14,10 +14,12 @@ const values=JSON.parse(bytes.toString("utf8"));
 if(!Array.isArray(values)||values.filter(d=>d.exterior).length!==1||!values.some(d=>d.id==="creekwind"&&d.exterior?.tributary))
   throw Error("M02 requires the actual sampled Creekwind district");
 process.env.VITE_WS_M02_WORLD="1";
+const jadeReturn=process.env.WS_M02_JADE_RETURN==="1";
 const dual=process.env.WS_M02_DUAL==="1";
 if(dual&&process.env.WS_M02_THROUGH!=="1")throw Error("Dual candidate requires sealed through source");
 const layout=process.env.WS_M02_TEMPLATE??"", obstruction=process.env.WS_M02_TEMPLATE_OBSTRUCTION??"";
 const through=process.env.WS_M02_THROUGH??"";
+if(jadeReturn&&(dual||through||layout||obstruction))throw Error("Exclusive Jade West preview selector");
 if(!["","1"].includes(through)||through&&(layout||obstruction))throw Error("Invalid M02 through preview selector");
 if(!["","hillside","shore-span"].includes(layout) || !["","1"].includes(obstruction) || obstruction&&!layout)
   throw Error("Invalid M02 isolated template build selector");
@@ -26,6 +28,7 @@ export default defineConfig({
   define:{...main.define,__WS_PRIVATE_CREEK__:"true",__WS_PRIVATE_FACADES__:"true",'import.meta.env.VITE_WS_M02_WORLD':'"1"',
     'import.meta.env.VITE_WS_M02_TEMPLATE':JSON.stringify(layout),'import.meta.env.VITE_WS_M02_DUAL':JSON.stringify(dual?'1':''),
     'import.meta.env.VITE_WS_M02_THROUGH':JSON.stringify(through),
+    'import.meta.env.VITE_WS_M02_JADE_RETURN':JSON.stringify(jadeReturn?'1':''),
     'import.meta.env.VITE_WS_M02_TEMPLATE_OBSTRUCTION':JSON.stringify(obstruction)},
   plugins:[{
     name:"witness-pinned-m02-field",
