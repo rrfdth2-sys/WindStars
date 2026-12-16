@@ -1,0 +1,13 @@
+import assert from "node:assert/strict";
+import {readFileSync as read} from "node:fs";
+import {createHash} from "node:crypto";
+const sha=b=>createHash("sha256").update(b).digest("hex");
+const A=read(process.argv[2],"utf8");
+assert.equal(sha(A),"9c334a7645dc339ec3347f30a04da10c02e5f638afd02d239a937b760269011f");
+let changes=0;const B=A.replace(/"(m02\.north\.cw-main\.underpass\.(?:left|back-left)\.\d+\.full)([AB])"/g,(_,prefix,c)=>{changes++;return '"'+prefix+c.toLowerCase()+'"';});
+assert(changes===4&&A.length===B.length&&[...A].filter((c,i)=>c!==B[i]).length===4);
+const src=JSON.parse(A),dst=JSON.parse(B),source=src.geometry.parts.map(g=>g.id),candidates=dst.geometry.parts.map(g=>g.id);
+assert(new Set(candidates).size===candidates.length&&candidates.every((id,i)=>id===source[i].toLowerCase()&&/^[a-z0-9_.-]{1,96}$/.test(id)));
+assert.deepEqual({...src,geometry:{...src.geometry,parts:src.geometry.parts.map(({id,...g})=>g)}},{...dst,geometry:{...dst.geometry,parts:dst.geometry.parts.map(({id,...g})=>g)}});
+assert.equal(sha(B),"b047b513f3d077bcfe599e070b984d323dd9af43545631cd6f8f467b4e2e4fe7");
+process.stdout.write(B);
