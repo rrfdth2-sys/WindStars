@@ -12,12 +12,19 @@ const inventory=root=>readdirSync(root,{recursive:true}).sort().flatMap(name=>{
   assert(!s.isSymbolicLink(),"candidate cannot borrow unverifiable symlinks");
   return s.isFile()?[{name,bytes:s.size,sha256:sha(read(f))}]:[];
 });
-const lake=process.env.WS_M02_LAKE==="1",north=process.env.WS_M02_NORTH_RING==="1";
+const lake=process.env.WS_M02_LAKE==="1",north=process.env.WS_M02_NORTH_RING==="1",foothill=process.env.WS_M02_FOOTHILLS==="1";
+assert(!foothill||north);
 const ext=north?{northRoute:sha(read("studio/examples/m02/north-ring.route.json")),
  northEarth:sha(read("studio/examples/m02/north-ring.earthwork.json"))}:{};
 if(north){
  assert(lake);assert.equal(ext.northRoute,"5e08e8a45c119bc504e4bc6337ba77643cb8bb231f7d53931d77a137e4874095");
  assert.equal(ext.northEarth,"1fe7875e4e06bc079d462e249deab4c7f5930d7054482410c1b1270bb2f2c42b");
+}
+if(foothill){
+ ext.foothillRoute=sha(read("studio/examples/m02/silver-foothills.route.json"));
+ ext.foothillEarth=sha(read("studio/examples/m02/silver-foothills.earthwork.json"));
+ assert.equal(ext.foothillRoute,"047e651407c8af895b4e5455e420009c4fd4ec476e25c18e95bf0c8e588fccc7");
+ assert.equal(ext.foothillEarth,"b23da4199b00a1949c24685118af967e798a46451520481de229307a335fa4c5");
 }
 const [base,outDir]=process.argv.slice(2).map(x=>resolve(x));
 assert(base&&outDir&&!existsSync(outDir),"usage: node tools/m02-world-preview.mjs <verified field snapshot> <new Web directory>");

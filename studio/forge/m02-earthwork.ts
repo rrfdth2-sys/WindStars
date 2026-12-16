@@ -12,6 +12,7 @@ export type GroundProbe = (x:number,z:number)=>number;
 export type TerrainGuard = (x:number,z:number)=>boolean;
 export type Waypoint = readonly [number,number];
 export type FootpathSpec = { stopId:string; nose:'west'|'east'; waypoints:readonly Waypoint[]; leadM?:number; landingFeatherM?:number;
+  landingStyle?:'feathered'|'level-step';
   /** Stable published old-region anchor, not a teleport or entrance radius. */
   anchorId:string; };
 const stationStrip='PLATFORM';
@@ -141,7 +142,8 @@ export function buildM02Earthwork(lane:RailSurveyLane, stops:readonly PlatformSp
     const {stop,center,tangent,halfLengthM,halfWidthM}=site;
     const detail=paths.find(a=>a.stopId===stop.id);
     check(detail&&detail!.waypoints.length===2,'missing apron control and dry landing '+stop.id);
-    const {nose,waypoints,anchorId,leadM=1.15,landingFeatherM=.95}=detail!, sign=nose==='west'?-1:1;
+    const {nose,waypoints,anchorId,leadM=1.15,landingFeatherM=.95,landingStyle='feathered'}=detail!, sign=nose==='west'?-1:1;
+    check(landingStyle==='feathered'||(e&&landingStyle==='level-step'),'only registered extension can have a level landing step');
     const deck:Row[]=[], n=Math.ceil(2*halfLengthM/stats.gridStepM);
     for(let i=0;i<=n;i++){
       const u=halfLengthM*(2*i/n-1);
@@ -152,7 +154,27 @@ export function buildM02Earthwork(lane:RailSurveyLane, stops:readonly PlatformSp
     const direction:WorldPoint=[tangent[0]*sign,0,tangent[2]*sign];
     check(Number.isFinite(leadM)&&leadM>=.30&&leadM<=2.0,'invalid approach tangent lead '+stop.id);
     const knots=[join, offset(join,direction,leadM,0),...waypoints.map(([x,z])=>[x,0,z] as WorldPoint)];
-    const last=knots.length-1, endY=base(knots[last][0],knots[last][2])+.024;
+    const last=knots.length-1, end=knots[last], toeWidth=halfWidthM*.76;
+    let endY=base(end[0],end[2])+.024;
+    let toe:undefined|{kind:'LEVEL_STEP';maxCentreRiseM:number;maxEdgeRiseM:number;clearWidthM:number;nativeGroundM:number};
+    if(landingStyle==='level-step'){
+      // Do not flatten the existing crossfall. A short, level, founded nose
+      // ends in one low step sized to an ordinary player capsule. Both the
+      // daily route and the original terrain remain exactly as surveyed.
+      const before=knots[last-1],t=[end[0]-before[0],0,end[2]-before[2]] as const;
+      const native=(along:number,across:number)=>{
+        const a=offset(end,t,along,across);
+        return base(a[0],a[2]);
+      };
+      endY=Math.max(...Array.from({length:17},(_,j)=>native(0,toeWidth*(j/8-1))))+.018;
+      let mid=0,edge=0;
+      for(let j=0;j<=16;j++)for(const u of [0,.10,.20]){
+        const v=toeWidth*(j/8-1),d=endY-native(u,v);
+        edge=Math.max(edge,Math.abs(d));if(Math.abs(v)<=.23){mid=Math.max(mid,Math.abs(d));}
+      }
+      check(mid<=.175&&edge<=.31,'unsupported low landing step '+stop.id);
+      toe={kind:'LEVEL_STEP',maxCentreRiseM:float(mid),maxEdgeRiseM:float(edge),clearWidthM:2*toeWidth,nativeGroundM:float(native(0,0))};
+    }
     // Cubic, rather than separate straight quads, to preserve cross-section
     // ordering around the two inside turns. Exact tangent at the deck interface.
     const curve=(t:number)=>{
@@ -182,7 +204,7 @@ export function buildM02Earthwork(lane:RailSurveyLane, stops:readonly PlatformSp
       const seatFoot=(v:number):WorldPoint=>{
         const q=offset(position,section,0,v),h=ground(q[0],q[2]);
         const weathered=q[1]+Math.max(0,h+.009-q[1])*smooth(distance/.60);
-        const feather=smooth((distance-length+landingFeatherM)/landingFeatherM);
+        const feather=toe?0:smooth((distance-length+landingFeatherM)/landingFeatherM);
         return [q[0],weathered*(1-feather)+(h+.024)*feather,q[2]];
       };
       // Approaches at a platform's western nose travel reversed. Flip the
@@ -200,7 +222,7 @@ export function buildM02Earthwork(lane:RailSurveyLane, stops:readonly PlatformSp
     stats.maxApproachGrade=Math.max(stats.maxApproachGrade,maxLocalWalkGrade);
     strips.push({id:stop.id+'.apron',stopId:stop.id,kind:'approach',rows:stripsAccess});
     approaches.push({stopId:stop.id,anchorId,laneDistanceM:float(stop.sM),lengthM:float(length),grade:float(grade),maxEdgeGrade:float(maxLocalWalkGrade),maxCrossSlope:float(maxLocalCrossSlope),
-      platformNose:writePoint(join),landAt:writePoint([knots[last][0],endY,knots[last][2]])});
+      platformNose:writePoint(join),landAt:writePoint([knots[last][0],endY,knots[last][2]]),...(toe?{toe}:{})});
   }
   stats.stripTriangles=strips.reduce((n,strip)=>n+assertStripWinding(strip.id,strip.rows),0);
   return {strips,benches,approaches,measurements:stats};

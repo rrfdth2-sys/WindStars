@@ -15,7 +15,8 @@ if(!Array.isArray(values)||values.filter(d=>d.exterior).length!==1||!values.some
   throw Error("M02 requires the actual sampled Creekwind district");
 process.env.VITE_WS_M02_WORLD="1";
 const dual=process.env.WS_M02_DUAL==="1";
-const lake=process.env.WS_M02_LAKE==="1",northRing=process.env.WS_M02_NORTH_RING==="1";
+const lake=process.env.WS_M02_LAKE==="1",northRing=process.env.WS_M02_NORTH_RING==="1",foothills=process.env.WS_M02_FOOTHILLS==="1";
+if(foothills&&!northRing)throw Error("Foothills require the pinned north ring and lake");
 if(northRing&&!lake)throw Error("North ring requires sealed lake base");
 if(lake&&(dual||process.env.WS_M02_TEMPLATE||process.env.WS_M02_THROUGH||process.env.WS_M02_TEMPLATE_OBSTRUCTION))
   throw Error("Mirror Lake is a separate sealed candidate");
@@ -36,7 +37,7 @@ export default defineConfig({
     enforce:"pre",
     resolveId(name,importer){
       if(lake&&name==="./cartography/m02-world-entry"&&importer?.endsWith(path.sep+"src"+path.sep+"main.ts"))
-        return path.resolve(northRing?"src/cartography/m02-north-ring-entry.ts":"src/cartography/m02-mirror-lake-entry.ts");
+        return path.resolve(foothills?"src/cartography/m02-silver-foothills-entry.ts":northRing?"src/cartography/m02-north-ring-entry.ts":"src/cartography/m02-mirror-lake-entry.ts");
       if(name!=="./districts.json"||!importer?.endsWith(path.sep+"cartography"+path.sep+"active.ts"))return null;
       return f;
     }
