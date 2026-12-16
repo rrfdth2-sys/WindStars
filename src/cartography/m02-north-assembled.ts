@@ -6,7 +6,7 @@ import {compileFixedRailLane,type RailEdge,type RailVec} from "./rail-line";
 import {railFrame} from "./rail-volume";
 import {auditReturnRunningHeads,compileReturnFit,type BuiltReturnRun} from "./m02-return-seam";
 import {compileNorthBatchCuts,type compileNorthClosedBatch,type mountNorthClosedBatch} from "./m02-north-batch";
-import {mountReturnMeshes,prepareReturnMeshes,type ReturnMesh} from "./m02-return-shared-mesh";
+import {mountReturnMeshes,prepareReturnMeshes,type ReturnMesh,type ReturnSharedOrigins} from "./m02-return-shared-mesh";
 
 type Batch=ReturnType<typeof compileNorthClosedBatch>;
 type Mounted=ReturnType<typeof mountReturnMeshes>;
@@ -94,8 +94,10 @@ export function compileNorthSplice(oldInput:unknown,input:unknown,batch:Batch,ce
  * and physical batch caps, and only removes nine QA stops after all native
  * steel/cap readbacks are positive. Never filter a cap from a motion query. */
 export function mountNorthOccupiedTest(scene:T.Scene,world:R.World,compiled:ReturnType<typeof compileNorthSplice>,
- batch:ReturnType<typeof mountNorthClosedBatch>,center:Mounted){
- const old=mountReturnMeshes(scene,world,compiled.oldMeshes,true);
+ batch:ReturnType<typeof mountNorthClosedBatch>,center:Mounted,shared?:ReturnSharedOrigins){
+ const old=mountReturnMeshes(scene,world,compiled.oldMeshes,true,shared);
+ if(shared&&[...shared.keys()].filter(k=>k.startsWith(compiled.oldId+".")).some(k=>!old.colliders.get(k)))
+   bad("shared reference does not own its two real retained old rails");
  const fixtures=new Map([[compiled.oldId,old],[compiled.centerId,center],...batch.mounts]);
  const guardFrame=railFrame(compiled.lane.at(.19));
  const guardCenter=guardFrame.p.clone().addScaledVector(guardFrame.u,.85);

@@ -14,7 +14,7 @@ const raw=JSON.parse(source),prototype=JSON.parse(read("studio/examples/m02/jade
 const rapier=join(dirname(createRequire(import.meta.url).resolve("@dimforge/rapier3d-compat")),"rapier.es.js");
 const vite=await createServer({configFile:false,resolve:{alias:{"@dimforge/rapier3d-compat":rapier}},server:{middlewareMode:true,hmr:false},optimizeDeps:{noDiscovery:true,include:[]}});
 try{
- const {auditNorthExistingBoundary,compileNorthClosedBatch,compileNorthBatchCuts,mountNorthClosedBatch}
+ const {applyNorthRidgeWeld,auditNorthExistingBoundary,compileNorthClosedBatch,compileNorthBatchCuts,mountNorthClosedBatch}
   =await vite.ssrLoadModule("/src/cartography/m02-north-batch.ts");
  const p=compileNorthClosedBatch(raw,pin);
  assert.equal(p.pieces.length,4);assert.equal(p.joins.length,2);assert.equal(p.entered,false);
@@ -62,14 +62,25 @@ try{
     ...shaft.parts.map(x=>x.id===bay.id?bay:x)];
    const pads=prototype.parts.filter(x=>x.role==="visible-and-collidable-sealed-bore-stop").map(x=>x.id),center={
      id:prototype.id,edges:prototype.edges,caps:pads,steel:parts.filter(x=>x.role==="running-head").map(x=>x.id),sha:raw.sources.sample};
-   const source=JSON.parse(splice),predecessor=JSON.parse(ridge),assembly=compileNorthSplice(predecessor,source,p,center);
+   const source=JSON.parse(splice),predecessor=JSON.parse(ridge);
+   const weldBytes=process.argv[5]?read(process.argv[5]):null;
+   if(weldBytes)assert.equal(sha(weldBytes),"97497b3e65de73a3797a95454e6a8037ae0c842bdd87454da9b9ae785a50e0dd");
+   const weld=weldBytes?applyNorthRidgeWeld(p,JSON.parse(weldBytes)):null;
+   const active=weld?.batch??p,assembly=compileNorthSplice(predecessor,source,active,center);
    assert.equal(assembly.joins.length,5);assert.equal(assembly.inner.length,9);assert.equal(assembly.cuts.length,22);
    const mutated=structuredClone(source);mutated.geometry.interiorFixtureCapOmissionsOnly[0]=assembly.outer[1];
    assert.throws(()=>compileNorthSplice(predecessor,mutated,p,center),/internal cap list/);
    const bWorld=new R.World({x:0,y:-9.81,z:0}),bScene=new Scene();
-   const _s=mountNorthClosedBatch(bScene,bWorld,p);
+   const _s=mountNorthClosedBatch(bScene,bWorld,active,weld?.shared);
    const c=mountReturnMeshes(bScene,bWorld,prepareReturnMeshes(parts.map(p=>({id:p.id,positions:p.vertices.flat(),indices:p.indices.flat(),color:0x686157}))),true);
-   const native=mountNorthOccupiedTest(bScene,bWorld,assembly,_s,c);
+   const native=mountNorthOccupiedTest(bScene,bWorld,assembly,_s,c,weld?.shared);
+   if(weld){
+      for(const [id,origin] of weld.shared){
+        const col=native.objects.get(id);assert(col?.isValid());
+        const p=col.translation();assert.deepEqual([p.x,p.y,p.z],origin);
+      }
+      assert(weld.removed.every(x=>!native.objects.has(x)));
+   }
    assert(native.outer.every(x=>x.live));assert.equal(native.withdrawnQaStops.length,9);
    assert(native.evidence.every(q=>q.proved&&q.checks===16));
    console.log(JSON.stringify({result:"PASS host native cap withdrawal and five steel-only head reads. Production terrain and vehicle NOT RUN here.",
@@ -87,7 +98,9 @@ try{
        hits.push({delta,axle,side,railM,edge:node.edgeId,origin:origin.toArray(),head:q?names.get(q.collider.handle):null,
          gap:q?.timeOfImpact??null,normalY:q?.normal.y??null,accepted:!!q&&q.normal.y>=.92&&Math.abs(q.timeOfImpact-.174)<=.024});
      }
-     console.log(JSON.stringify({exactForwardProbeM:exact,source:"detached replay of the exact failed production axle ray; no motion authority",hits}));
+     if(weld)assert(hits.every(x=>x.accepted),JSON.stringify(hits.filter(x=>!x.accepted)));
+     console.log(JSON.stringify({exactForwardProbeM:exact,source:"detached replay of the exact failed production axle ray; no motion authority",
+       weldedNativeOwners:weld?[...weld.shared.keys()]:[],hits}));
    }
    bWorld.free();
  }

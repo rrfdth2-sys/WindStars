@@ -32,7 +32,18 @@ export function prepareReturnMeshes(data:readonly ReturnMesh[]){
   });
 }
 
-export function mountReturnMeshes(scene:T.Scene,world:R.World,batch:ReturnType<typeof prepareReturnMeshes>,rebase=false){
+export type ReturnSharedOrigins=ReadonlyMap<string,readonly [number,number,number]>;
+export function mountReturnMeshes(scene:T.Scene,world:R.World,batch:ReturnType<typeof prepareReturnMeshes>,
+ rebase=false,sharedOrigins?:ReturnSharedOrigins){
+  // The upstream Forge contract may name the same integer reference for
+  // different owned steel bodies meeting at a face. Do not move either world
+  // mesh; only perform its native Float32 subtraction in the shared frame.
+  // Reject before creating anything, not after a partial installation.
+  for(const {id,positions} of batch){
+    const ref=sharedOrigins?.get(id);
+    if(ref&&(ref.length!==3||ref.some(x=>!Number.isSafeInteger(x)||Math.abs(x)>1600)||
+      positions.some((x,n)=>Math.abs(x-ref[n%3])>64)))throw Error("M02 invalid prescribed native reference "+id);
+  }
   const root=new T.Group();
   root.name="m02.return-heavy-sample";
   const colliders=new Map<string,R.Collider>();
@@ -44,9 +55,9 @@ export function mountReturnMeshes(scene:T.Scene,world:R.World,batch:ReturnType<t
     geom.setIndex(new T.BufferAttribute(indices,1));
     geom.computeVertexNormals();
     const mesh=new T.Mesh(geom,mats.get(color));mesh.name=id;mesh.receiveShadow=true;root.add(mesh);
-    const o=[0,0,0];
-    if(rebase)for(let n=0;n<positions.length;n++)o[n%3]+=positions[n]/(positions.length/3);
-    const local=rebase?positions.map((x,n)=>x-o[n%3]):positions;
+    const prescribed=sharedOrigins?.get(id),o=prescribed?[...prescribed]:[0,0,0];
+    if(!prescribed&&rebase)for(let n=0;n<positions.length;n++)o[n%3]+=positions[n]/(positions.length/3);
+    const local=rebase||prescribed?positions.map((x,n)=>x-o[n%3]):positions;
     const c=world.createCollider(R.ColliderDesc.trimesh(local,indices,R.TriMeshFlags.FIX_INTERNAL_EDGES).setTranslation(o[0],o[1],o[2]));
     colliders.set(id,c);
   }

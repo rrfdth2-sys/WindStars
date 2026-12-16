@@ -11,7 +11,7 @@ const [paths,districtFile,reportPath,dockFile]=process.argv.slice(2);
 assert(paths&&districtFile&&reportPath&&dockFile,"WEB DISTRICTS EVIDENCE_DIR required");
 const web=resolve(paths),out=resolve(reportPath),geo=resolve(districtFile),origin="https://appassets.androidplatform.net";
 const hash=b=>createHash("sha256").update(b).digest("hex");
-const assembly=process.env.WS_RETURN_EXPECT_NORTH_ASSEMBLY==="1",bayRelief=process.env.WS_RETURN_EXPECT_BAY_RELIEF==="1",relief=process.env.WS_RETURN_EXPECT_RELIEF==="1",inspection=process.env.WS_RETURN_EXPECT_NORTH_BORE==="1",onlyRoad=inspection&&process.env.WS_RETURN_NORTH_ROAD==="1";
+const welded=process.env.WS_RETURN_EXPECT_NORTH_WELD==="1",assembly=process.env.WS_RETURN_EXPECT_NORTH_ASSEMBLY==="1",bayRelief=process.env.WS_RETURN_EXPECT_BAY_RELIEF==="1",relief=process.env.WS_RETURN_EXPECT_RELIEF==="1",inspection=process.env.WS_RETURN_EXPECT_NORTH_BORE==="1",onlyRoad=inspection&&process.env.WS_RETURN_NORTH_ROAD==="1";
 const points=inspection?JSON.parse(read(dockFile)):null;
 const dig=inspection?JSON.parse(read("studio/examples/m02/jade-s43-return-north-cw-main-inspection.candidate.json")):null;
 // Previously measured grounded descent step 35 (not a forced in-process position).
@@ -156,7 +156,9 @@ try{
    assert.equal(ready.sample.closedNative.length,2);
    if(assembly){assert.equal(ready.assembled.externalLinks,0);assert.equal(ready.assembled.public,false);
       assert.equal(ready.assembled.joins.length,5);assert.equal(ready.assembled.withdrawnQaStops.length,9);
-      assert(Math.abs(ready.assembled.metres-71.5425584)<.015);}
+      assert(Math.abs(ready.assembled.metres-71.5425584)<.015);
+      if(welded){const w=ready.assembled.weld;assert.equal(w.sha,"97497b3e65de73a3797a95454e6a8037ae0c842bdd87454da9b9ae785a50e0dd");
+        assert.deepEqual(w.sharedOrigin,[238,17,147]);assert.equal(w.owners.length,4);assert.equal(w.replacedHeads,24);}}
 
  } else {assert.equal(ready.sample.cut,!negative);assert.equal(ready.sample.triangles,negative?0:61);}
  log("ordinary-synthetic-v2-load",{q:ready,region:fixture.position.region});

@@ -5,7 +5,7 @@ import shaft from "../../studio/examples/m02/jade-s43-return-north-cw-main-inspe
 import relief from "../../studio/examples/m02/jade-s43-return-north-cw-main-wall-relief.candidate.json";
 import clearanceBay from "../../studio/examples/m02/jade-s43-return-north-cw-main-platform-clearance.candidate.json";
 import {height,mountLocalTerrainOpenings,mountNorthAssemblyOpenings} from "../land";
-import {auditNorthExistingBoundary,compileNorthClosedBatch,mountNorthClosedBatch} from "./m02-north-batch";
+import {applyNorthRidgeWeld,auditNorthExistingBoundary,compileNorthClosedBatch,mountNorthClosedBatch} from "./m02-north-batch";
 import {compileNorthSplice,mountNorthOccupiedTest} from "./m02-north-assembled";
 import {compileFixedRailLane,type RailEdge,type RailVec} from "./rail-line";
 import {railFrame} from "./rail-volume";
@@ -55,7 +55,10 @@ if(Math.abs(lane.lengthM-g.lengthM)>.001||g.sockets.some((p,j)=>{
     p.tangent.reduce((sum,v,k)=>sum+sign*v*a.tangent[k],0)<.99995;
 }))throw Error("North sealed physical ports do not match the canonical one-line geometry");
 const batchInput=import.meta.env.VITE_WS_M02_NORTH_BATCH_DATA;
-const staging=batchInput?compileNorthClosedBatch(JSON.parse(batchInput),import.meta.env.VITE_WS_M02_NORTH_BATCH_SHA):null;
+const rawStaging=batchInput?compileNorthClosedBatch(JSON.parse(batchInput),import.meta.env.VITE_WS_M02_NORTH_BATCH_SHA):null;
+const weldInput=import.meta.env.VITE_WS_M02_NORTH_WELD_DATA;
+const weld=rawStaging&&weldInput?applyNorthRidgeWeld(rawStaging,JSON.parse(weldInput)):null;
+const staging=weld?.batch??rawStaging;
 const oldPorts=g.sockets.map((v,j)=>({...v,position:v.position as unknown as RailVec,tangent:v.tangent as unknown as RailVec,
  lockedClosed:v.lockedClosed as true,cap:stopIds[j]})) as unknown as Parameters<typeof auditNorthExistingBoundary>[1];
 const prototypeConnection=staging?auditNorthExistingBoundary(staging,oldPorts):null;
@@ -98,7 +101,7 @@ export async function openM02WorldRail(host:Host){
  const south=owned.get(stopIds[0]),north=owned.get(stopIds[1]),bottom=owned.get(bay.floorIds[0]);
  if(!south||!north||!bottom||track.size!==64||[...track].some(c=>!c?.isValid()||c.isSensor()||!c.isEnabled())||owned.size!==461)
    throw Error("Missing actual construction support, closed bulkhead or steel");
- const stage=staging?mountNorthClosedBatch(host.scene,world,staging):null;
+ const stage=staging?mountNorthClosedBatch(host.scene,world,staging,weld?.shared):null;
  const roadAfter=probeRoad();
  if(roadAfter.some((v,j)=>v===null||roadBefore[j]===null||Math.abs(v-roadBefore[j]!)>.00005))
    throw Error("Original cw-main ground was changed or obstructed by the inspection works");
@@ -115,14 +118,16 @@ export async function openM02WorldRail(host:Host){
  if(stage){const {mounts,...report}=stage;
    host.canvas.dataset.m02NorthClosedBatch=JSON.stringify({...report,prototypeConnection});
  }
- const occupied=assembly&&stage?mountNorthOccupiedTest(host.scene,world,assembly,stage,installed):null;
+ const occupied=assembly&&stage?mountNorthOccupiedTest(host.scene,world,assembly,stage,installed,weld?.shared):null;
  const finalRoad=probeRoad();
  if(finalRoad.some((v,j)=>v===null||roadBefore[j]===null||Math.abs(v-roadBefore[j]!)>.00005))
    throw Error("North assembled closed test must preserve the actual original road surface");
  if(occupied)host.canvas.dataset.m02NorthAssembled=JSON.stringify({sha:import.meta.env.VITE_WS_M02_NORTH_SPLICE_SHA,
   metres:occupied.lane.lengthM,exactNewSteelM:staging!.metres,joins:occupied.evidence,ext:occupied.outer,
   withdrawnQaStops:occupied.withdrawnQaStops,oldRetainedM:assembly!.oldLength,oldCutHalves:assembly!.cuts.length,
-  actualBerthM:platform.sM,externalLinks:0,public:false});
+  actualBerthM:platform.sM,externalLinks:0,public:false,
+  weld:weld?{sha:import.meta.env.VITE_WS_M02_NORTH_WELD_SHA,sharedOrigin:weld.origin,owners:[...weld.shared.keys()],
+    replacedHeads:weld.removed.length,realNewSteel:weld.newSteel}:null});
  host.phys.stream(beforePosition);world.updateSceneQueries();
  host.canvas.dataset.m02NorthBore=JSON.stringify({geometryM:occupied?.lane.lengthM??lane.lengthM,meshCount:occupied?.objects.size??owned.size,
   closedNative:occupied?.outer??physicalStops,roadRays:roadAfter.length,oldRoadMaxDifferenceM:Math.max(...roadAfter.map((v,j)=>Math.abs(v!-roadBefore[j]!))),

@@ -103,6 +103,9 @@ if(batchFile&&![northBore,wallRelief,bayRelief].every(x=>x==="1")||
   (spliceFile||oldRidgeFile)&&!(batchFile&&spliceFile&&oldRidgeFile))
  throw Error("North trial requires the tested prototype and complete pinned dry assembly");
 const batchData=pinnedNorth(batchFile,batchSHA),spliceData=pinnedNorth(spliceFile,spliceSHA),oldRidgeData=pinnedNorth(oldRidgeFile,oldRidgeSHA);
+const weldFile=process.env.WS_M02_NORTH_WELD_DATA??"",weldSHA="97497b3e65de73a3797a95454e6a8037ae0c842bdd87454da9b9ae785a50e0dd";
+if(weldFile&&!spliceData)throw Error("North shared rail reference applies to the full exact occupied engineering chain only");
+const weldData=pinnedNorth(weldFile,weldSHA);
 if(!["","1"].includes(bayRelief)||bayRelief&&(wallRelief!=="1"||
  createHash("sha256").update(readFileSync("studio/examples/m02/jade-s43-return-north-cw-main-platform-clearance.candidate.json")).digest("hex")!=="ac7b0af6be48a6a16913deea1ebf85c5421b3226b877eef6e10235ed06259974"))
   throw Error("North bay clearance requires its exact inspection footprint with the four surveyed right plates");
@@ -162,6 +165,8 @@ export default defineConfig({
     'import.meta.env.VITE_WS_M02_NORTH_SPLICE_DATA':JSON.stringify(spliceData),
     'import.meta.env.VITE_WS_M02_NORTH_SPLICE_SHA':JSON.stringify(spliceData?spliceSHA:''),
     'import.meta.env.VITE_WS_M02_NORTH_OLD_RIDGE':JSON.stringify(oldRidgeData),
+    'import.meta.env.VITE_WS_M02_NORTH_WELD_DATA':JSON.stringify(weldData),
+    'import.meta.env.VITE_WS_M02_NORTH_WELD_SHA':JSON.stringify(weldData?weldSHA:''),
     'import.meta.env.VITE_WS_M02_RETURN_RAW':JSON.stringify(rawReturning),
     'import.meta.env.VITE_WS_M02_RETURN_WEST':JSON.stringify(westReturning),
     'import.meta.env.VITE_WS_M02_RETURN_VALLEY':JSON.stringify(valleyReturning),

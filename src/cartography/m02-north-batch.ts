@@ -6,7 +6,7 @@ import type {RailEdge,RailVec} from "./rail-line";
 import {compileFixedRailLane} from "./rail-line";
 import {railFrame} from "./rail-volume";
 import {auditReturnRunningHeads,compileReturnFit,type BuiltReturnRun,type ReturnFit} from "./m02-return-seam";
-import {mountReturnMeshes,prepareReturnMeshes,type ReturnMesh} from "./m02-return-shared-mesh";
+import {mountReturnMeshes,prepareReturnMeshes,type ReturnMesh,type ReturnSharedOrigins} from "./m02-return-shared-mesh";
 
 type Port={id:string;position:RailVec;tangent:RailVec;lockedClosed:true;cap:string};
 type Cut={cell:[number,number];triangleIndex:0|1;replaceWith:RailVec[][]};
@@ -142,11 +142,36 @@ export function auditNorthExistingBoundary(plan:ReturnType<typeof compileNorthCl
  return [left,right].map((p,j)=>({staged:p.id,original:ends[j].id,coincidentM:gap(p.position,ends[j].position),
   originalCap:ends[j].cap,stagedCap:p.cap,clearToEnter:false as const}));
 }
-export function mountNorthClosedBatch(scene:T.Scene,world:R.World,plan:ReturnType<typeof compileNorthClosedBatch>){
+export const ridgeWeldSHA="97497b3e65de73a3797a95454e6a8037ae0c842bdd87454da9b9ae785a50e0dd";
+export function applyNorthRidgeWeld(plan:ReturnType<typeof compileNorthClosedBatch>,input:unknown){
+ const w=input as {schema:string;sources:Record<string,string>;geometry:{
+  segmentId:string;omitSourcePartIds:string[];addParts:Part[];terrainDiff:unknown[];gaugeM:number;
+  unchangedRailLane:string[];closedStopsRemain:boolean;outerMaterialIndicesAndTopProfilesRetained:boolean;
+  sharedRebase:{origin:readonly [number,number,number];partIds:string[]}}};
+ const g=w?.geometry,s=plan.pieces[0],omit=new Set(g?.omitSourcePartIds);
+ const added=["m02.north.return.ridge-prefix.head.welded.left","m02.north.return.ridge-prefix.head.welded.right"];
+ const rebaseIds=["m02.mid-ridge-east.head.20.-0.53","m02.mid-ridge-east.head.20.0.53",...added];
+ if(!g||w.schema!=="windstars.m02.north.ridge-prefix-head-weld.v1"||w.sources.base!==plan.sha||
+   w.sources.splice!=="5e70841957b272c2a191ffabfc5bca8f6ae98b054458065c30365a70b8138a93"||
+   w.sources.predecessor!=="6bddb54e1feefca8ebd6c7bc1d77f8cdcf2c82f8d8491fee76c01a95077cdc45"||
+   g.segmentId!==s.raw.id||g.terrainDiff.length||g.gaugeM!==s.raw.gaugeM||!g.closedStopsRemain||!g.outerMaterialIndicesAndTopProfilesRetained||
+   g.unchangedRailLane.join(",")!==s.raw.edges.map(e=>e.id).join(",")||
+   omit.size!==24||s.steel.length!==24||s.steel.some(x=>!omit.has(x))||
+   g.addParts.length!==2||g.addParts.some((p,j)=>p.id!==added[j]||p.role!=="running-head")||
+   g.sharedRebase.origin.join(",")!=="238,17,147"||g.sharedRebase.partIds.join(",")!==rebaseIds.join(","))
+   return bad("weld must replace only the exact in-segment steel with independent shared-frame boundary owners");
+ const parts=[...s.raw.parts.filter(a=>!omit.has(a.id)),...g.addParts];
+ const first:Compiled={...s,raw:{...s.raw,parts},mesh:prepareReturnMeshes(parts.map(style)),steel:added};
+ const updated={...plan,pieces:[first,...plan.pieces.slice(1)],joins:plan.joins.map(j=>({...j,
+   before:j.before===s?first:j.before,after:j.after===s?first:j.after}))};
+ const shared:ReturnSharedOrigins=new Map(rebaseIds.map(k=>[k,g.sharedRebase.origin]));
+ return {batch:updated,shared,removed:[...omit],newSteel:added,origin:g.sharedRebase.origin};
+}
+export function mountNorthClosedBatch(scene:T.Scene,world:R.World,plan:ReturnType<typeof compileNorthClosedBatch>,shared?:ReturnSharedOrigins){
  // No new cuts are authorized for this dry four-segment intake. Future
  // exact cut authorization must precede terrain construction, not be inferred.
  if(plan.cuts.cells.length)bad("new ground opening requires a separately pinned host authorization");
- const mounts=plan.pieces.map(p=>[p.raw.id,mountReturnMeshes(scene,world,p.mesh,true)] as const);
+ const mounts=plan.pieces.map(p=>[p.raw.id,mountReturnMeshes(scene,world,p.mesh,true,shared)] as const);
  const sets=new Map(mounts.map(([id,m])=>[id,m.colliders]));
  const down=new T.Vector3(0,-1,0);
  const caps=plan.pieces.flatMap(p=>p.raw.ports.map((port,i)=>{
