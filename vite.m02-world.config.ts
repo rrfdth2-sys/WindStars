@@ -38,7 +38,7 @@ const s43front=process.env.WS_U01_S43_FRONT??"";
 const s43frontFiles=[
  ["north-elbow","b6ac5cf2f9cc8671ade061d9fee9a9c0fc7eed93b512884e871be3857e70854a"],
  ["s43-farm-bypass","6db213e41fac57d7c1597ab0b6c0f91e8495435cec546f80acd4a19509d9cb13"],
- ["s43-cw-ring-span","421da8a3a4526b1f79ec03d13e358dc99b7295e5e4ea015f3f230a74824fa5c7"]
+ ["cw-ring-span-rev2","638c4bfc9af606959e8a0ebf47825432d480578d98e7897661ff18543780b2ee"]
 ];
 if(!["","farm","bridge"].includes(s43front)||s43front&&(!s43next||s43frontFiles.some(([id,sha],i)=>
    (i<2||s43front==="bridge")&&createHash("sha256").update(readFileSync(`studio/examples/m02/jade-s43-return-${id}.candidate.json`)).digest("hex")!==sha)))
@@ -47,7 +47,7 @@ if(!["","farm","bridge"].includes(s43front)||s43front&&(!s43next||s43frontFiles.
 // merely a consequence of a later Rapier query. Refuse bad Forge bytes before
 // allocating a production browser or writing any candidate profile.
 if(s43front==="bridge"){
- const {geometry}=JSON.parse(readFileSync("studio/examples/m02/jade-s43-return-s43-cw-ring-span.candidate.json","utf8"));
+ const {geometry}=JSON.parse(readFileSync("studio/examples/m02/jade-s43-return-cw-ring-span-rev2.candidate.json","utf8"));
  const invalid=geometry.parts.filter((p:{id:string;role:unknown;vertices:unknown[][]})=>
   typeof p.role!=="string"||p.vertices.some(row=>row.length!==3||row.some(v=>!Number.isFinite(v))));
  if(invalid.length)throw Error("S43 bridge refuses "+invalid.length+" malformed numeric Forge meshes; first "+invalid[0].id);

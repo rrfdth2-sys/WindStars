@@ -4,7 +4,7 @@ import inner from "../../studio/examples/m02/jade-s43-return-inner-turn.candidat
 import raw from "../../studio/examples/m02/jade-s43-return-foothill-next.candidate.json";
 import elbow from "../../studio/examples/m02/jade-s43-return-north-elbow.candidate.json";
 import farm from "../../studio/examples/m02/jade-s43-return-s43-farm-bypass.candidate.json";
-import bridge from "../../studio/examples/m02/jade-s43-return-s43-cw-ring-span.candidate.json";
+import bridge from "../../studio/examples/m02/jade-s43-return-cw-ring-span-rev2.candidate.json";
 import legacy from "../../studio/examples/m02/creekwind-south.earthwork.json";
 import {compileFixedRailLane,type RailEdge,type RailLine} from "./rail-line";
 import {railFrame} from "./rail-volume";
@@ -110,5 +110,5 @@ export function mountS43Next(world:R.World,scene:T.Scene,stockWest:Lane,stockHea
    return lanes[i].at(m-(ends[i-1]??0));
  }};
  return {combined,proof,seams,fit:fits.map(q=>({gapM:q.gapM,dot:q.tangentDot})),steel:groups.slice(1).flat().length,mounted:parts.length,
-   cuts:cropped.cuts,maxTrimRatio:cropped.maxTrimRatio};
+   cuts:cropped.cuts,maxTrimRatio:cropped.maxTrimRatio,owners:new Map([...native.colliders].map(([n,c])=>[c.handle,n]))};
 }

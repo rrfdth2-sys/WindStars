@@ -23,6 +23,7 @@ export function mountS43InG(o:{world:R.World;scene:T.Scene;stock:Lane;old:Lane;o
  const west=compileFixedRailLane("main",[{id:raw.stableDeviceCandidateId+".closed-test",points:raw.candidate.controls} as unknown as RailEdge],.16,6,0);
  const paths=[o.old,west],starts=[raw.candidate.start,0],stockHeads:R.Collider[]=[];
  const sleeve=new T.Group();o.scene.add(sleeve);sleeve.name=raw.stableDeviceCandidateId;
+ const names=new Map<number,string>();
  const box=new T.BoxGeometry(1,1,1),mats=new Map<number,T.MeshLambertMaterial>();
  const mat=(c:number)=>{if(!mats.has(c))mats.set(c,new T.MeshLambertMaterial({color:c}));return mats.get(c)!;};
  type Steel={p:T.Vector3;q:T.Quaternion;span:number};
@@ -33,19 +34,19 @@ export function mountS43InG(o:{world:R.World;scene:T.Scene;stock:Lane;old:Lane;o
  }
  const at=(r:number,s:number,h:number,hand:number)=>{const f=railFrame(paths[r].at(starts[r]+s));
    return f.p.clone().addScaledVector(f.u,h).addScaledVector(f.right,.53*hand);};
- function put(z:Steel,h:number,w:number,color:number,body?:R.RigidBody,span=z.span){
+ function put(z:Steel,h:number,w:number,color:number,body?:R.RigidBody,span=z.span,label="tool"){
    const mesh=new T.Mesh(box,mat(color));mesh.position.copy(z.p);mesh.quaternion.copy(z.q);mesh.scale.set(span,h,w);sleeve.add(mesh);
    const d=R.ColliderDesc.cuboid(span/2,h/2,w/2);
    if(!body)d.setTranslation(z.p.x,z.p.y,z.p.z).setRotation(z.q);
    const c=world.createCollider(d,body);
-   return {mesh,c};
+   names.set(c.handle,"m02.s43."+label);return {mesh,c};
  }
  for(const [name,r,a,b] of [["stock",0,stockEdge.s0-raw.candidate.start,-.004],
    ["main",0,windowM+.004,stockEdge.s1-raw.candidate.start],["west",1,windowM+.004,9.0]] as const){
    const n=Math.ceil((b-a)/.10);
    for(const side of [-1,1])for(const p of railSteels)for(let j=0;j<n;j++){
      const q=beam(at(r,a+(b-a)*j/n,p.y,side),at(r,a+(b-a)*(j+1)/n,p.y,side));
-     const own=put(q,p.height,p.width,p.color).c;
+     const own=put(q,p.height,p.width,p.color,undefined,q.span,name+"."+side+"."+p.y+"."+j).c;
      if(name==="west"&&p.y>.16&&a+(b-a)*(j+1)/n>=8.5)stockHeads.push(own);
    }
  }
@@ -54,14 +55,14 @@ export function mountS43InG(o:{world:R.World;scene:T.Scene;stock:Lane;old:Lane;o
    const a=.004+j*(windowM-.008)/32,b=.004+(j+1)*(windowM-.008)/32;
    const active=(t:number)=>beam(at(0,a,p.y,hand).lerp(at(1,a,p.y,hand),t),at(0,b,p.y,hand).lerp(at(1,b,p.y,hand),t));
    const z=active(0),body=world.createRigidBody(R.RigidBodyDesc.kinematicPositionBased().setTranslation(...z.p.toArray()).setRotation(z.q));
-   const assembly=put(z,p.height,p.width,p.color,body,Math.min(z.span,active(1).span));
+   const assembly=put(z,p.height,p.width,p.color,body,Math.min(z.span,active(1).span),"carrier."+hand+"."+p.y+"."+j);
    rows.push({body,active,...assembly});
  }
  // These five same measured dry sites are visible in the lab. They only
  // seat equipment and do not provide a hidden player/rail collision floor.
  const anchors=[[285.9886569,22.520606,135.2202199,.5674553],[289.1351734,22.1477445,134.8417541,.7410873],
  [292.3658643,21.762312,134.3237683,.9284384],[295.640284,21.3449,133.3997615,1.0240831],[298.7795892,20.8834494,131.7065029,1.0249118]];
- for(const [x,y,z,h] of anchors)put({p:new V(x,y-h/2,z),q:new Q(),span:1.1},h,1.1,0x746753);
+ for(const [x,y,z,h] of anchors)put({p:new V(x,y-h/2,z),q:new Q(),span:1.1},h,1.1,0x746753,undefined,1.1,"dry-anchor."+x);
  // Unregistered, isolated running bay: ties are real steel/wood geometry.
  // Keep the old shared sleepers; only add supports on the branch outside
  // the existing roadbed. Low parts are founded on unchanged terrain.
@@ -71,11 +72,11 @@ export function mountS43InG(o:{world:R.World;scene:T.Scene;stock:Lane;old:Lane;o
    if(oldDepth<1.35)continue;
    const outside=f.p.clone().addScaledVector(f.right,-1.04),bottom=height(outside.x,outside.z)-.025;
    const top=f.p.y+.015,h=top-bottom;
-   if(h>.06)put({p:outside.clone().setY((top+bottom)/2),q:new Q(),span:.36},h,.34,0x726458);
-   put({p:f.p.clone().addScaledVector(f.u,.053),q:f.q,span:.26},.09,1.7,0x745640);
+   if(h>.06)put({p:outside.clone().setY((top+bottom)/2),q:new Q(),span:.36},h,.34,0x726458,undefined,.36,"west-foot."+d);
+   put({p:f.p.clone().addScaledVector(f.u,.053),q:f.q,span:.26},.09,1.7,0x745640,undefined,.26,"west-sleeper."+d);
  }
  const stop=railFrame(west.at(9.45));
- const oldStop=put({p:stop.p.clone().addScaledVector(stop.u,.51),q:stop.q,span:.14},.78,1.72,0xa96635);
+ const oldStop=put({p:stop.p.clone().addScaledVector(stop.u,.51),q:stop.q,span:.14},.78,1.72,0xa96635,undefined,.14,"old-closed-stop");
  const receiver=extend?mountS43Next(world,o.scene,west,stockHeads):null;
  const initial=receiver?.seams.map((_,i)=>receiver.proof(i));
  const admitted=!!(receiver&&initial?.every(p=>p.proved)&&!withhold);
@@ -87,7 +88,7 @@ export function mountS43InG(o:{world:R.World;scene:T.Scene;stock:Lane;old:Lane;o
  let endBuffer=oldStop.c.handle,proofWindows=(receiver?.seams??[]).map(()=>({forward:0,reverse:0})),lastProof=initial;
  if(admitted){
    const dst=railFrame(route.at(route.lengthM-.17));
-   endBuffer=put({p:dst.p.clone().addScaledVector(dst.u,.51),q:dst.q,span:.14},.78,1.72,0xa96635).c.handle;
+   endBuffer=put({p:dst.p.clone().addScaledVector(dst.u,.51),q:dst.q,span:.14},.78,1.72,0xa96635,undefined,.14,"new-closed-stop").c.handle;
    // Lift precisely the old removable construction stop only after new
    // native receiver and outer buffer both exist. A withheld/malformed
    // receiver leaves the original solid piece exactly where it was.
@@ -95,7 +96,7 @@ export function mountS43InG(o:{world:R.World;scene:T.Scene;stock:Lane;old:Lane;o
  }
  const pinAt=(t:number)=>at(0,windowM-.03,.14,0).lerp(at(1,windowM-.03,.14,0),t);
  const pin=world.createRigidBody(R.RigidBodyDesc.kinematicPositionBased().setTranslation(...pinAt(0).toArray()));
- const pinMesh=put({p:pinAt(0),q:new Q(),span:.028},.044,.028,0xdc985c,pin);
+ const pinMesh=put({p:pinAt(0),q:new Q(),span:.028},.044,.028,0xdc985c,pin,.028,"real-locking-pin");
  let t=0,goal=0,stage:"dock"|"unlock"|"move"|"lock"="dock",tick=0,q:Driver|null=null,armed=false;
  const occup=(body:R.Collider)=>{
    const h=body.handle;return Array.from({length:16},(_,j)=>{
@@ -152,7 +153,7 @@ export function mountS43InG(o:{world:R.World;scene:T.Scene;stock:Lane;old:Lane;o
      cuts:receiver?.cuts,trimRatio:receiver?.maxTrimRatio,oldStopRetained:!admitted,externalPort:"CLOSED"});
    o.canvas.dataset.m02S43=JSON.stringify({s:q.s,v:q.v,joinM,testEndM,stage,read,armed,selector:choice.view(),steel:rows.length,closed:true});
  }
- return {cutEdge:stockEdge.id,choice,update,joinM,testEndM,endBuffer,extended:admitted,front,
+ return {cutEdge:stockEdge.id,choice,update,joinM,testEndM,endBuffer,extended:admitted,front,obstacleName:(c:R.Collider)=>names.get(c.handle)??receiver?.owners.get(c.handle),
    canRetreat:(atM:number)=>admitted&&atM>=testEndM-.90&&atM<=testEndM&&choice.view().selected==="west"&&
      choice.view().authorized&&probe(atM,atM-.40,"main").blockerId===null,
    select(side:S43Side){const ok=choice.command(side);if(ok)armed=true;return ok;},

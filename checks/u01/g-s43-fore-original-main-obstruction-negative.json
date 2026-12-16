@@ -1,0 +1,233 @@
+{
+  "result": "HOLD original S43 main route positively locked but actual collider blocks production before South Field",
+  "build": {
+    "files": 84,
+    "bytes": 21405134,
+    "sha256": "02d3727ca095b12a5e9901e43e491641a1486afb2c93805d8caf2ff03f12921f"
+  },
+  "observed": {
+    "exitRefused": null,
+    "next": {
+      "admitted": true,
+      "withhold": false,
+      "proof": [
+        {
+          "proved": true,
+          "checks": 16,
+          "missing": 0,
+          "errorM": 0.0014500370025634646,
+          "filledFlange": 0,
+          "reason": "OK"
+        },
+        {
+          "proved": true,
+          "checks": 16,
+          "missing": 0,
+          "errorM": 0.0020445486307144045,
+          "filledFlange": 0,
+          "reason": "OK"
+        },
+        {
+          "proved": true,
+          "checks": 16,
+          "missing": 0,
+          "errorM": 0.0004764149188995481,
+          "filledFlange": 0,
+          "reason": "OK"
+        },
+        {
+          "proved": true,
+          "checks": 16,
+          "missing": 0,
+          "errorM": 0.000140478253364551,
+          "filledFlange": 0,
+          "reason": "OK"
+        }
+      ],
+      "windows": [
+        {
+          "forward": 0,
+          "reverse": 0
+        },
+        {
+          "forward": 0,
+          "reverse": 0
+        },
+        {
+          "forward": 0,
+          "reverse": 0
+        },
+        {
+          "forward": 0,
+          "reverse": 0
+        }
+      ],
+      "lengthM": 48.99131142018804,
+      "constructionEndM": 251.37901310653396,
+      "joinsLocalM": [
+        9,
+        19.70001082070317,
+        33.48735461750098,
+        39.487355046662515
+      ],
+      "fit": [
+        {
+          "gapM": 0,
+          "dot": 1
+        },
+        {
+          "gapM": 0,
+          "dot": 0.9999996599673585
+        },
+        {
+          "gapM": 0,
+          "dot": 1
+        },
+        {
+          "gapM": 0,
+          "dot": 1
+        }
+      ],
+      "steel": 162,
+      "cuts": 6,
+      "trimRatio": 0.3403216932478751,
+      "oldStopRetained": false,
+      "externalPort": "CLOSED"
+    },
+    "switch": {
+      "s": 208.07568124895468,
+      "v": 0,
+      "joinM": 203.5077016863459,
+      "testEndM": 251.37901310653396,
+      "stage": "dock",
+      "read": {
+        "tick": 2573,
+        "vehicleId": "m02.meadow-jade.loaded.cart",
+        "cartM": 208.07568124895468,
+        "speedMps": 0,
+        "brakeHeld": true,
+        "occupied": true,
+        "seated": "main",
+        "locked": "main",
+        "moving": false,
+        "railProved": true
+      },
+      "armed": true,
+      "selector": {
+        "selected": "main",
+        "pending": null,
+        "owned": true,
+        "authorized": true,
+        "closedTestOnly": true,
+        "canPublishNavigation": false,
+        "canPersist": false
+      },
+      "steel": 192,
+      "closed": true
+    },
+    "lift": {
+      "id": "m02.meadow-jade.loaded.cart",
+      "phase": "dock",
+      "side": "low",
+      "owner": null,
+      "y": 0,
+      "v": 0,
+      "dy": 0,
+      "brake": "brake",
+      "custody": "rail",
+      "ready": false,
+      "permit": true,
+      "align": [
+        true,
+        false
+      ],
+      "gate": [
+        true,
+        false
+      ],
+      "pins": [
+        true,
+        false
+      ],
+      "movingSteps": 0,
+      "movingWithPin": 0,
+      "seam": 79.41288552822172,
+      "ports": [
+        true,
+        true
+      ],
+      "joint": [
+        76.63788552822172,
+        82.18788552822173
+      ],
+      "deckFit": false,
+      "rider": true,
+      "station": 208.07568124895468,
+      "delta": -14.28752302732665
+    },
+    "x": 283.82304,
+    "s": 208.07568,
+    "v": 0,
+    "p": [
+      283.79456,
+      23.72214,
+      133.27134
+    ],
+    "cart": [
+      283.82304,
+      22.70752,
+      133.25936
+    ],
+    "sceneOwners": [
+      [
+        "m02.jade-west-return",
+        208.07568124895468,
+        0,
+        0
+      ],
+      [
+        "m02.silver-ridge",
+        3.6,
+        0,
+        0
+      ],
+      [
+        "m02.tide-ledge",
+        1.8,
+        0,
+        0
+      ],
+      [
+        "m02.silver-foothills",
+        3.6,
+        0,
+        0
+      ]
+    ],
+    "active": "m02.jade-west-return",
+    "phase": "ride",
+    "cruise": null,
+    "board": false,
+    "station": "",
+    "ground": true,
+    "collider": false,
+    "target": null,
+    "queries": 20300,
+    "revision": 1,
+    "actualFixedMotion": [
+      2488,
+      0.01916667
+    ],
+    "seam": [
+      12,
+      0.0001097
+    ],
+    "blocker": "m02.visible.obstruction",
+    "protectedWater": "86fd3ed444e27c5d9d36268a3f5f31801be7600c9569ed321f056aeb6d4a1e6f",
+    "buildWaterBridge": null,
+    "label": "0.00 m/s · 路线上有实体障碍 · 已制动"
+  },
+  "identity": "pending independent baseline and native collider handle name",
+  "note": "No scope counted as traversed. Preserve original guard and compare with no expansion:",
+  "oldPositionRead": false
+}

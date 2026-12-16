@@ -13,7 +13,7 @@ const web=resolve(paths),out=resolve(reportPath),geo=resolve(districtFile),origi
 const hash=b=>createHash("sha256").update(b).digest("hex");
 const candidateSlot="windstars.u01-g-s43-next-copy-v2.windstars.save.2",withheld=process.env.WS_S43_EXPECT_WITHHELD==="1";
 const snapshot=JSON.parse(read(geo)),liftRide=true;
-const front=process.env.WS_S43_FRONT_CHECK??"",footpath=process.env.WS_S43_FOOTPATH==="1",stockMain=process.env.WS_S43_MAIN_PROOF==="1";
+const front=process.env.WS_S43_FRONT_CHECK??"",footpath=process.env.WS_S43_FOOTPATH==="1",stockMain=process.env.WS_S43_MAIN_PROOF==="1",stockCompare=process.env.WS_S43_MAIN_COMPARE==="1";
 assert(!footpath||front==="bridge","old footpath witness requires exact bridge payload");
 const pathStart=[322.8,111.4857142857],pathEnd=[319.2,107.3714285714];
 mkdirSync(out,{recursive:true,mode:0o700});
@@ -40,7 +40,7 @@ try{
  fixture=migrate({open:[0,1],found:[5,20]});
  fixture.clock.hour=10.35;fixture.clock.flow=false;
  Object.assign(fixture.prefs,{quality:0,adaptive:false,volume:0,blur:false,shake:false});
- fixture.position={region:footpath?"windstars.base.network.creekwind":"windstars.base.site.meadow",layer:"L0",xyz:[foot[0],foot[1]-ground(0,115),foot[2]-115],yaw:0};
+ fixture.position={region:footpath?"windstars.base.network.creekwind":"windstars.base.site.meadow",layer:"L0",xyz:footpath?foot:[foot[0],foot[1]-ground(0,115),foot[2]-115],yaw:0};
  report.stage="production s43 closed test";
 }catch(e){report.error=String(e.stack??e);flush();throw e;}
 finally{delete globalThis.location;delete globalThis.sessionStorage;await vite.close();}
@@ -67,7 +67,7 @@ const state=()=>page.locator("#world").evaluate(c=>{
  return {exitRefused:d.s43ExitRefused??null,next:JSON.parse(d.m02S43Next??"null"),switch:JSON.parse(d.m02S43??"null"),lift:JSON.parse(d.m02LiftRide??"null"),x:ary("m02Cart")[0],s:+d.m02RailS,v:+d.m02Speed,p:ary("m02Player"),cart:ary("m02Cart"),
   sceneOwners:JSON.parse(d.m02DualTrains??"[]"),active:d.m02DualActive??null,phase:d.m02RidePhase,cruise:d.m02Cruise??null,board:d.m02CanBoard==="true",station:d.m02Station,ground:d.m02Feet==="true",
   collider:d.m02AvatarCollider==="true",target:d.m02Target??null,queries:+d.m02Queries,revision:+d.m02RideRevision,
-  actualFixedMotion:ary("m02RailMotion"),seam:ary("m02SeamWitness"),blocker:d.m02Blocker??null,
+  actualFixedMotion:ary("m02RailMotion"),seam:ary("m02SeamWitness"),blocker:d.m02Blocker??null,sourceBlocker:JSON.parse(d.m02S43Obstacle??"null"),
   protectedWater:d.m02ProtectedWater??null,buildWaterBridge:d.m02WaterBridge??null,label:document.querySelector("#m02-rail-controls output")?.textContent};
 });
 const where=q=>q.p.length?q.p:[0,0,0],pos=a=>[a[0],a[2]],dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
@@ -109,6 +109,7 @@ const drive=async(key,pred,label,wait=480000)=>{
  try{
    const q=await waitState(q=>{
      if(obs.length%60===0)log(label+" progress",{q});
+     if(pred(q))return true;
      if(q.blocker&&q.blocker!=="s43.test-reverse-needs-brake"&&q.blocker!=="s43.stop-select"&&q.blocker!=="s43.native-pin-or-support"&&q.blocker!=="s43.physical-end-buffer"&&q.v===0)
        throw Error("actual host obstruction "+JSON.stringify(q));
      return pred(q);
@@ -141,7 +142,13 @@ try{
  const stopped=await drive("forward",q=>q.switch&&q.blocker==="s43.stop-select"&&q.v===0,"real cart stopped before positive lock");
  assert(stopped.s<stopped.switch.joinM-1.7);
  assert.equal(stopped.switch.steel,192);
- if(stockMain){
+ if(stockCompare){
+   await page.locator("#m02-rail-controls [data-s43=main]").tap();
+   const base=await drive("forward",q=>q.s>209.2||q.s>207.9&&q.s<208.2&&q.v===0&&q.blocker==="m02.visible.obstruction","exact physical main-S43 comparison at known point");
+   assert.equal(base.switch.read.locked,"main"); assert.deepEqual(report.faults,[]);
+   report.result=base.s>209.2?"PASS baseline physically crosses known issue":"EXPECTED main S43 real obstruction at previously observed exact point";
+   log("same point, controlled input, normally locked pin and actual collider source",{base});flush();
+ }else if(stockMain){
    await page.locator("#m02-rail-controls [data-s43=main]").tap();
    const real=await drive("forward",q=>q.v===0&&q.station==="m02.village-south",
      "positive original South Field main-line station reached with extension installed");

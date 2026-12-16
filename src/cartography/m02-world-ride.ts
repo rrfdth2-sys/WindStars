@@ -231,14 +231,15 @@ export async function mountWorldRail(o:Props){
   type AuditCollider={name:string;at:number[];type:number};
   let auditHit:AuditCollider|null=null;
   function encounter(c:R.Collider){
-    if(!lift?.auditScope&&!sample&&!bankTrial)return;
-    let name=bankTrial?.name(c)??lift?.obstacleName?.(c);
+    if(!lift?.auditScope&&!sample&&!bankTrial&&!turnout)return;
+    let name=bankTrial?.name(c)??turnout?.obstacleName(c)??lift?.obstacleName?.(c);
     if(!name)for(const [id,chunk] of phys.chunks){
       const n=chunk.findIndex(k=>k.handle===c.handle);
       if(n>=0){name=n===0?"terrain."+id:"legacy.nature."+id;break;}
     }
     const pt=c.translation();
     auditHit={name:name??"legacy static collider",at:[pt.x,pt.y,pt.z],type:c.shapeType()};
+    if(turnout)canvas.dataset.m02S43Obstacle=JSON.stringify(auditHit);
     if(sample)canvas.dataset.m02ReturnBlocker=JSON.stringify({name:sampleBlocker(c)?.replace(/^m02\./,"")??auditHit.name,at:auditHit.at,type:auditHit.type});
   }
   const sampleWitness=new Map<string,{railM:number;forward:number;reverse:number;native:{proved:boolean;checks:number;errorM:number;reason:string}}>();
