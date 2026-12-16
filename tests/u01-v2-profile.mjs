@@ -4,7 +4,9 @@
  * game hooks, virtual clock, replaced world or real saves are used here.
  *
  * CHROMIUM=... node tests/u01-v2-profile.mjs B25_SIGNED F_UNSIGNED TRIAL_DIR
- *              ROLLBACK_DIR NEW_EVIDENCE_DIR
+ *              ROLLBACK_DIR NEW_EVIDENCE_DIR [TRIAL_APK TRIAL_PACKAGE_RECEIPT]
+ * The optional pair switches all pilot page loads to archive bytes, not
+ * the loose Web directory. BUILD_TOOLS_DIR supplies the pinned aapt2.
  */
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
@@ -12,7 +14,9 @@ import {execFileSync} from 'node:child_process';
 import {readFileSync as read, writeFileSync, readdirSync, lstatSync, mkdirSync, mkdtempSync, rmSync} from 'node:fs';
 import {resolve,join} from 'node:path';
 import {chromium} from 'playwright';
-const [oldFile,unFile,trialDir,rebuildDir,evidence]=process.argv.slice(2);
+import {readBadging} from '../android/r01/policy.mjs';
+const [oldFile,unFile,trialDir,rebuildDir,evidence,postFile,postReceipt]=process.argv.slice(2);
+assert([7,9].includes(process.argv.length));assert.equal(!!postFile,!!postReceipt);
 assert(process.env.CHROMIUM&&oldFile&&unFile&&trialDir&&rebuildDir&&evidence,'5 inputs and CHROMIUM required');
 const sha=b=>createHash('sha256').update(b).digest('hex');
 const pinned=(f,h)=>{const b=read(f);assert.equal(sha(b),h);return JSON.parse(b);};
@@ -48,7 +52,52 @@ function directory(dir){
  }
  assert.deepEqual(describe(assets),JSON.parse(read(dir+'.receipt.json')).result);return assets;
 }
-const b25=apk(oldFile,app.reference.signed,app.reference.web),f26=apk(unFile,app.package.sha256,app.web),pilot=directory(trialDir);
+const b25=apk(oldFile,app.reference.signed,app.reference.web),f26=apk(unFile,app.package.sha256,app.web);
+const post=postFile?pinned(postReceipt,'af6593eadebfce133d6624b0bd312212374d35e04dd0fdb895b6405c72a8d488'):null;
+const pilot=post?apk(postFile,post.package.sha256,post.web):directory(trialDir);
+const badging=new Map();
+function inspectPackage(){
+ assert(post.schema==='windstars.u01.android-v2-inspection/1'&&post.apkbuilt&&!post.readyForUser);
+ assert(post.transfer.previous===app.package.sha256&&post.signing==='NOT RUN'&&post.release==='HOLD');
+ assert.equal(post.package.signature,'ABSENT, negative verification confirmed');
+ const proof=pinned('checks/u01/v2-isolated-profile.json',post.transfer.proofSHA);
+ assert.deepEqual(proof.productionWeb.web.trial,describe(pilot));
+ assert.deepEqual(describe(directory(trialDir)),describe(pilot));
+ const aapt=join(process.env.BUILD_TOOLS_DIR,'aapt2');assert.equal(sha(read(aapt)),post.sdk.tools.aapt2);
+ for(const [binary,assets,versionCode] of [[oldFile,b25,25],[unFile,f26,26],[postFile,pilot,26]]){
+   const badge=readBadging(execFileSync(aapt,['dump','badging',binary],{encoding:'utf8'}));
+   assert.deepEqual(badge,{...app.manifest,versionCode});
+   badging.set(assets,{versionName:badge.versionName,versionCode:badge.versionCode});
+ }
+ for(const [k,v] of Object.entries(post.unchangedNative)){
+  for(const binary of [postFile,unFile])assert.equal(sha(execFileSync('unzip',['-p',binary,k],{maxBuffer:16*1024*1024})),v);
+ }
+ // Vite content hashes also rename import references. Compare all three
+ // terrain entry points + every module, substituting only exact emitted
+ // JS filenames, not arbitrary text, API names or numbers.
+ function behavior(a){
+   const names=Array.from(a.keys()).filter(n=>n.startsWith('assets/')&&n.endsWith('.js'));
+   const lookup=names.map(name=>[name.slice(7),name.slice(7).replace(/-[A-Za-z0-9_-]{8}\.js$/,'.js')]);
+   const result=new Map();
+   for(const n of [...names,'index.html']){
+     let b=a.get(n).toString('utf8');
+     for(const [name,stable] of lookup)b=b.replaceAll(name,stable);
+     const id=n.replace(/-[A-Za-z0-9_-]{8}\.js$/,'.js');assert(!result.has(id));
+     result.set(id,sha(b));
+   }
+   return result;
+ }
+ const stable=behavior(f26),current=behavior(pilot);
+ assert.equal(stable.size,current.size);
+ const modified=Array.from(current.keys()).filter(k=>current.get(k)!==stable.get(k));
+ assert.deepEqual(modified,['assets/index.js']);
+ const changes=Array.from(pilot.keys()).filter(k=>!pilot.get(k).equals(f26.get(k)??Buffer.alloc(0)));
+ assert.deepEqual(changes,post.transfer.changed.map(e=>e.name));
+ return {receiptSha256:sha(read(postReceipt)),archive:post.package,unchangedNative:post.unchangedNative,
+   unchangedFiles:pilot.size-changes.length,changedFiles:changes.length,modifiedAfterExactJSLinkNormalization:modified,
+   scope:'Unsigned, Web pages served from three hash-pinned archives. Descriptor JSON mirrors real aapt2 badging. Java, Android WebView, installation and upgrade NOT RUN.'};
+}
+const packaged=post?inspectPackage():null;
 assert.deepEqual(describe(directory(rebuildDir)),app.web);
 const pred=JSON.parse(read(trialDir+'.receipt.json')), prior=JSON.parse(read(rebuildDir+'.receipt.json'));
 const {saveScope,...rest}=pred.source;
@@ -71,6 +120,11 @@ const report={schema:'windstars.u01.v2-profile/1',scope:'Production Web, one eph
  source:sha(read(new URL(import.meta.url))), packages:[app.reference.signed,app.package.sha256],web:{b25:describe(b25),F:describe(f26),trial:describe(pilot)},
  frozenRollbackExact:true, unchangedStock:stock(f26).length,settings: {entry:url,metadata:'simulated package version JSON only; not Android',viewport:[844,390],scale:0.5},
  legacyRoot:keys,trialPrefix:prefix,steps:[],release:'HOLD',signing:'NOT RUN',android:'NOT RUN',status:'INCOMPLETE'};
+if(post){
+ report.postPackage=packaged;report.packages.push(post.package.sha256);
+ report.settings.metadata='aapt2 versionName and versionCode via simulated bridge response; not OS';
+ report.settings.scale=1;
+}
 const flush=()=>writeFileSync(join(path,'profile.json'),JSON.stringify(report,null,2)+'\n',{mode:0o600});
 const profile=mkdtempSync(join(path,"throwaway-"));
 const initOld={[guide]:JSON.stringify({target:null,signs:true}),[slot]:JSON.stringify(synthetic),[legacy]:JSON.stringify({open:[0,1,6],found:[5,20]}),
@@ -87,9 +141,18 @@ const compare=(a,b)=>{
 const frames=(p,n)=>p.evaluate(n=>new Promise(r=>{const tick=()=>--n<=0?r():requestAnimationFrame(tick);requestAnimationFrame(tick);}),n);
 const waitReady=p=>p.waitForFunction(()=>document.body.dataset.ready==='1'||document.querySelector('#loading')?.textContent.includes('加载失败'),null,{timeout:180000});
 const observe=p=>p.evaluate(()=>Object.fromEntries(Object.entries(localStorage)));
-const saveSettings=async(p,version,toggle=false)=>{
+const saveSettings=async(p,version,toggle=false,step=null)=>{
+
  await p.tap('#settings');
  await p.waitForFunction(v=>document.querySelector('#installed-build')?.textContent===v,'版本 0.4.0 · B'+version);
+ if(step&&post){
+   const visible=await p.locator('#installed-build').innerText();assert.equal(visible,'版本 0.4.0 · B'+version);
+   step.settingsVersion=visible;
+   if(step.name==='first-copy'){
+     const img=await p.screenshot({path:join(path,'settings.png')});
+     step.settingsScreen=sha(img);
+   }
+ }
  if(toggle){assert.equal(await p.locator('#shake').isChecked(),false);await p.tap('#shake');assert(await p.locator('#shake').isChecked());}
  await p.tap('#close');await p.waitForFunction(()=>!document.querySelector('dialog').open);await frames(p,2);
 };
@@ -113,7 +176,7 @@ async function run(name,assets,{init,expectedFailure=false,action}={}){
  const ver=assets===b25?25:26, step={name,version:ver,requested:0,status:'STARTED'};
  report.steps.push(step);flush();console.log('Launching',name);
  const ctx=await chromium.launchPersistentContext(profile,{
-   executablePath:process.env.CHROMIUM,viewport:{width:844,height:390},isMobile:true,hasTouch:true,deviceScaleFactor:.5,
+   executablePath:process.env.CHROMIUM,viewport:{width:844,height:390},isMobile:true,hasTouch:true,deviceScaleFactor:report.settings.scale,
    args:['--no-sandbox','--disable-dev-shm-usage','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']
  });
  try{
@@ -125,7 +188,7 @@ async function run(name,assets,{init,expectedFailure=false,action}={}){
     const req=route.request(),u=new URL(req.url()),f=u.pathname.slice(1);
     if(u.origin!==entry||req.method()!=="GET"||u.search||f.includes('..')){failures.push('outside origin');return route.abort();}
     if(f==='fixture-audit.html')return route.fulfill({contentType:'text/html',body:'<!doctype html><title>Observer</title>'});
-    if(f==='__windstars_installed_build.json'){meta++;return route.fulfill({json:{versionName:'0.4.0',versionCode:ver}});}
+    if(f==='__windstars_installed_build.json'){meta++;return route.fulfill({json:post?badging.get(assets):{versionName:'0.4.0',versionCode:ver}});}
     if(!assets.has(f)){failures.push('unknown '+f);return route.abort();}
     loaded.add(f);
     return route.fulfill({body:assets.get(f),headers:{'Cache-Control':'no-store'},contentType:mime[f.split('.').at(-1)]??'application/octet-stream'});
@@ -157,6 +220,17 @@ async function run(name,assets,{init,expectedFailure=false,action}={}){
     assert(state.loaded&&state.real, state.message??'no WebGL2');
     if(ver===26)assert.equal(state.trains,5);
     step.trains=state.trains;
+    if(post&&name==='first-copy'){
+      const expected='已从旧进度创建体验副本，后续只保存到副本';
+      await p.waitForFunction(t=>{
+        const e=document.getElementById('toast');
+        return e?.textContent===t&&parseFloat(getComputedStyle(e).opacity)>.75;
+      },expected,{timeout:10000});
+      const box=await p.locator('#toast').boundingBox();
+      assert(box&&box.width>0&&box.height>0&&box.x>=0&&box.y>=0&&box.x+box.width<=844&&box.y+box.height<=390);
+      const intro=await p.screenshot({path:join(path,'copy-intro.png')});
+      step.firstRunNotice={text:expected,box,screen:sha(intro)};
+    }
   }
   if(action)await action({audit,ctx,p,before,step,state});
   await p.close();
@@ -179,7 +253,7 @@ async function run(name,assets,{init,expectedFailure=false,action}={}){
 try{
  oldState=await run("old-package",b25,{
   init:async p=>{assert.deepEqual(await observe(p),{});await p.evaluate(s=>{for(const [k,v] of Object.entries(s))localStorage.setItem(k,v);},initOld);},
-  action:async({p,step})=>{await saveSettings(p,25,true);const data=JSON.parse((await observe(p))[slot]);
+  action:async({p,step})=>{await saveSettings(p,25,true,step);const data=JSON.parse((await observe(p))[slot]);
     assert(data.prefs.shake);assert.equal(data.stars.length,2);assert.equal(data.position.region,seed.region);
     step.restoreErrorM=distance(data.position.xyz,seed.xyz);assert(step.restoreErrorM<.05);
   }
@@ -187,7 +261,7 @@ try{
  assert.notEqual(oldState[slot],initOld[slot]);assert(!oldState[copy]);
  await run("frozen-F-session-control",f26,{
   action:async({p,before,step})=>{
-    assert.deepEqual(before,oldState);await saveSettings(p,26);
+    assert.deepEqual(before,oldState);await saveSettings(p,26,false,step);
     const local=await p.evaluate(k=>JSON.parse(sessionStorage.getItem(k)),ephemeral);
     assert(local);assert.equal(local.stars.length,0);assert.equal(local.prefs.shake,true);
     step.stars=local.stars.length;step.oldStars=JSON.parse(before[slot]).stars.length;
@@ -201,7 +275,7 @@ try{
    const old=JSON.parse(before[slot]),opened=JSON.parse((await observe(p))[copy]);
    assert(opened);step.restoreErrorM=compare(old,opened);step.stars=opened.stars.length;
    assert.equal(await p.evaluate(k=>sessionStorage.getItem(k),ephemeral),null);
-   await touchWalk(ctx,p);await saveSettings(p,26);
+   await touchWalk(ctx,p);await saveSettings(p,26,false,step);
    await p.tap('#map');await p.waitForSelector('#waySigns');
    assert.equal(await p.getAttribute('#waySigns','aria-pressed'),'true');await p.tap('#waySigns');
    assert.equal(await p.getAttribute('#waySigns','aria-pressed'),'false');await p.tap('#close');
@@ -218,7 +292,7 @@ try{
     await p.tap('#map');await p.waitForSelector('#waySigns');
     assert.equal(await p.getAttribute('#waySigns','aria-pressed'),'false');await p.tap('#close');
     step.guide='restored privately';
-    await saveSettings(p,26);const data=JSON.parse((await observe(p))[copy]);
+    await saveSettings(p,26,false,step);const data=JSON.parse((await observe(p))[copy]);
     step.restoreErrorM=compare(JSON.parse(before[copy]),data);
     step.distanceFromOldM=distance(data.position.xyz,JSON.parse(before[slot]).position.xyz);
     assert(step.distanceFromOldM>.2);step.stars=data.stars.length;
@@ -240,7 +314,7 @@ try{
   init:async p=>p.evaluate(({k,raw})=>localStorage.setItem(k,raw),{k:slot,raw:oldState[slot]}),expectedFailure:true,
   action:async({before})=>assert(!Object.hasOwn(before,copy))
  });
- report.status="PASS scoped copy; frozen F confirmed private/session-only HOLD";
+ report.status=post?"PASS unsigned archive scoped Web copy and restart; Android NOT RUN":"PASS scoped copy; frozen F confirmed private/session-only HOLD";
 }finally{
  flush();rmSync(profile,{force:true,recursive:true});
 }

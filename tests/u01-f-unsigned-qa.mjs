@@ -13,8 +13,12 @@ import {join,resolve,sep} from 'node:path';
 import {readBadging,readSignedCert} from '../android/r01/policy.mjs';
 
 const [kind,target,webRoot,basis,take]=process.argv.slice(2);
-assert(kind==='probe'||kind==='unsigned');
-const inspecting=kind==='probe', output=real(target), app=real('.'), root=real(webRoot),rc=real(basis);
+// The two additional modes are explicit and scoped to an independently
+// verified Web payload. No signing, auto-selecting an input, or overwrites.
+// v2-probe / v2-unsigned also require WS_U01_V2_WEB and WS_U01_F_UNSIGNED.
+const isolated=kind==='v2-probe'||kind==='v2-unsigned';
+assert(isolated||kind==='probe'||kind==='unsigned');
+const inspecting=kind==='probe'||kind==='v2-probe', output=real(target), app=real('.'), root=real(webRoot),rc=real(basis);
 assert(output!==app&&!output.startsWith(app+sep)&&output===resolve(target));
 assert((lstatSync(output).mode&0o077)===0,'choose a new, private directory outside the game');
 process.umask(0o077);
@@ -75,14 +79,52 @@ const game=pinned('checks/u01/player-f.json','e4fd690760496a868dcc44bea996800520
 const sight=pinned('checks/u01/rider-sight.json','e3cf94d98e6acb498bdafae2c750c7d0cc5caeb197eb7bd22a52172adf3aeff5');
 assert.deepEqual(game.web,accepted.web);assert.deepEqual(sight.builder.result,game.web);
 assert(game.status.startsWith('PASS')&&sight.status.startsWith('PASS')&&!game.unfulfilled.length);
-const web=join(root,'web-f');assert.equal(real(web),web);
-const live=readdirSync(web,{recursive:true}).sort().flatMap(name=>{
+const frozenWeb=join(root,'web-f');assert.equal(real(frozenWeb),frozenWeb);
+const scan=web=>readdirSync(web,{recursive:true}).sort().flatMap(name=>{
  const p=join(web,name),s=lstatSync(p);
  if(s.isDirectory())return [];
  assert(s.isFile()&&/^[a-zA-Z0-9._/-]+$/.test(name)&&!name.split('/').includes('..'));
  return [{name,bytes:s.size,sha256:digest(p)}];
 });
-assert.deepEqual(stats(live),accepted.web);
+const frozenFiles=scan(frozenWeb);
+assert.deepEqual(stats(frozenFiles),accepted.web);
+const web=isolated?cfg('WS_U01_V2_WEB'):frozenWeb;
+const live=isolated?scan(web):frozenFiles;
+const control=isolated?cfg('WS_U01_F_UNSIGNED'):null;
+let transfer;
+if(isolated){
+ const proofSHA='78f5972c653f3847cc94a2097a200378ec6df5bf446f277aeff3f142e4327d92';
+ const proof=pinned('checks/u01/v2-isolated-profile.json',proofSHA);
+ const f=pinned('checks/u01/android-f-local.json',proof.prerequisites['checks/u01/android-f-local.json']);
+ assert(proof.release==='HOLD'&&proof.signing==='NOT RUN'&&proof.android==='NOT RUN');
+ assert(f.package.signature==='ABSENT, negative verification confirmed'&&!f.readyForUser&&f.release==='HOLD');
+ pin(control,f.package.sha256);assert.equal(badges(control,26),oldXML.replace(':versionCode(0x0101021b)=25',':versionCode(0x0101021b)=26'));
+ for(const [name,h] of Object.entries({...proof.sourceHashes,...proof.l1.inputs}))pin(name,h);
+ pin('vite.m02-world.config.ts',proof.build.selector.config);
+ assert(proof.l1.status==='PASS'&&proof.l1.cases.length===30);
+ const p=proof.productionWeb, steps=p.steps, fresh=steps.find(s=>s.name==='first-copy');
+ assert.equal(steps.length,7);assert(steps.every(s=>s.status==='PASS'));
+ assert(fresh.exactInitialCopy&&fresh.stars===2&&fresh.restoreErrorM<.05&&fresh.walkedM>.2);
+ assert(steps.find(s=>s.name==='private-restart').restoreErrorM<.05);
+ assert(steps.slice(-3).every(s=>s.denied&&s.writes.length===0));
+ assert.deepEqual(accepted.web,p.web.F);assert.deepEqual(android.web,p.web.b25);
+ assert.deepEqual(stats(live),p.web.trial);
+ const stamp=json(web+'.receipt.json');
+ assert.equal(stamp.source.saveScope,'read-only-v2-to-sandbox-v1');
+ assert.deepEqual(stamp.source,proof.build.profile);assert.deepEqual(stamp.result,p.web.trial);
+ assert.equal(stamp.source.world,accepted.district);
+ const unchanged=rows=>rows.filter(e=>e.name!=='index.html'&&!e.name.startsWith('assets/'));
+ assert.deepEqual(unchanged(live),unchanged(frozenFiles));
+ const previous=new Map(frozenFiles.map(f=>[f.name,f]));
+ const changed=live.filter(r=>r.sha256!==previous.get(r.name)?.sha256);
+ assert(changed.every(r=>r.name==='index.html'||/^assets\/[\w.-]+\.js$/.test(r.name)));
+ const entry=changed.find(r=>r.name.startsWith('assets/index-')&&r.name.endsWith('.js'));
+ assert(entry);
+ const main=read(join(web,entry.name));
+ for(const token of ['windstars.u01-copy-v2.', 'windstars.u01-copy-v2.wayfinding.1','已从旧进度创建体验副本'])assert(main.includes(token),token);
+ transfer={proofSHA,source:proof.source,previous:f.package.sha256,changed,unchanged:live.length-changed.length,
+   policy:stamp.source.saveScope,completed:'Web transfer only, prior to packaging',postPackage:'NOT RUN'};
+}
 assert(!live.some(f=>f.name==='__windstars_installed_build.json'));
 const files=live.filter(q=>q.name.startsWith('v01f/'));
 assert.equal(files.length,41);assert.equal(review.items.length,38);
@@ -119,6 +161,11 @@ const note={schema:'windstars.u01.android-inspection/1',scope:'OFFLINE PRIVATE I
  android:{installation:'NOT RUN',versionOnDevice:'NOT RUN',overlay:'NOT RUN',restore:'NOT RUN',performance:'NOT RUN',haptics:'NOT RUN'},
  release:'HOLD',signing:'NOT RUN',readyForUser:false};
 
+if(isolated){
+ note.schema='windstars.u01.android-v2-inspection/1';
+ note.web=stats(live);note.transfer=transfer;
+ note.save='Eligible v2 is read once into the private persistent copy on first successful restore. No writes to B25 slots; Android NOT RUN.';
+}
 function journey(){
  assert(/^[a-z][a-z0-9-]{1,31}$/.test(take??''));
  const stem=join(root,'village-'+take,'continuous-'+take);
@@ -163,13 +210,16 @@ function journey(){
 }
 
 const outFile=join(output,inspecting?'probe.json':'local-unsigned.json');
-const apk=join(output,'WindStars-0.4.0-U01F-B26-LOCAL-UNSIGNED.apk');
+const apk=join(output,isolated?'WindStars-0.4.0-U01V2-B26-LOCAL-UNSIGNED.apk':'WindStars-0.4.0-U01F-B26-LOCAL-UNSIGNED.apk');
 assert(!existsSync(outFile)&&!existsSync(apk),'refusing to overwrite another study');
 if(!inspecting){
  const probe=json(join(output,'probe.json'));
  for(const [k,v] of Object.entries(note))assert.deepEqual(probe[k],v);
  assert.equal(probe.result,'PASS static host, DEX, version and payload inputs only');
- note.journey=journey();
+ // Retain *all* previous controls. Do not claim the F continuous route
+ // was re-run on a build with a different save policy.
+ if(isolated){note.frozenFJourney=journey();note.currentFullJourney='NOT RUN';}
+ else note.journey=journey();
 }
 const stage=mkdtempSync(join(output,'.android-compile-'));
 try{
@@ -210,6 +260,13 @@ try{
   assert.deepEqual(list(aligned).sort(),['AndroidManifest.xml','res/drawable/star.xml','resources.arsc','classes.dex',
    ...live.map(r=>'assets/'+r.name)].sort());
   assert(unpack(aligned,'classes.dex').equals(compiled));
+  if(isolated){
+   note.unchangedNative={};
+   for(const path of ['AndroidManifest.xml','res/drawable/star.xml','resources.arsc','classes.dex']){
+    const b=unpack(aligned,path);assert(b.equals(unpack(control,path)),path);note.unchangedNative[path]=sha(b);
+   }
+   pin(control,transfer.previous);
+  }
   for(const f of live){
    const b=unpack(aligned,'assets/'+f.name);
    assert.equal(b.length,f.bytes);assert.equal(sha(b),f.sha256,f.name);
