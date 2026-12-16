@@ -192,6 +192,14 @@ try{
  assert(!arrived.blocker&&arrived.actualFixedMotion[1]<=.052);
  assert(Math.abs(arrived.s-(nSeam-add.map.stops[0].sM))<.045);
  log("west bank secured, no claim beyond closed western track",arrived);
+ const back=await by("back").boundingBox();assert(back,"visible reverse at terminal");
+ const clickPoint=[back.x+back.width/2,back.y+back.height/2];
+ assert.equal(await page.locator('[data-m02-destination="m02.jade-west-return.future-west"]').count(),0);
+ await event("touchStart",...clickPoint);await hold(1600);
+ const denied=await state();await event("touchEnd");
+ assert.equal(denied.station,newWest);assert.equal(denied.v,0);
+ assert(Math.abs(denied.s-arrived.s)<.005);
+ log("negative: pressed real reverse at closed west terminal; same cart held on surveyed berth",denied);
  await by("exit").tap();
  const dock=await waitState(q=>q.phase==="walk"&&q.ground&&q.collider,10000,"west safe landing");
  assert(dist(pos(dock.p),[141.03,201.60])<.17);log("west dismount onto audited deck",dock);
