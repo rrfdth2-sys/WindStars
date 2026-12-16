@@ -28,6 +28,11 @@ if(!["","hillside","shore-span"].includes(layout) || !["","1"].includes(obstruct
 const privateFlora=process.env.WS_U01_FLORA_INSTANCES;
 const floraPin=process.env.WS_U01_FLORA_SHA256;
 const sealedNativeFlora=privateFlora?realpathSync(privateFlora):null;
+const v2copy=process.env.WS_U01_V2_COPY??"";
+if(!["","1"].includes(v2copy)||v2copy&&(!joint||!regional||!sealedNativeFlora||
+  process.env.WS_U01_SIGHT!=="1"||process.env.WS_U01_NORTH!=="1"||
+  floraPin!=="6dfcb5e33583a30bc7e730e3010c4a9a2188f3e94e620caf76ce272f26685b5c"))
+  throw Error("U01 v2 copy trial requires exact F configuration");
 if(sealedNativeFlora){
   const flora=readFileSync(sealedNativeFlora);
   if(!dual||pin!=="5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4"||
@@ -38,6 +43,7 @@ export default defineConfig({
   ...main,publicDir:realpathSync(verifiedPublic),
   define:{...main.define,__WS_PRIVATE_CREEK__:"true",__WS_PRIVATE_FACADES__:"true",'import.meta.env.VITE_WS_M02_WORLD':'"1"',
     'import.meta.env.VITE_WS_U01_JOINT':JSON.stringify(joint),
+    'import.meta.env.VITE_WS_U01_V2_COPY':JSON.stringify(v2copy),
     'import.meta.env.VITE_WS_U01_REGIONAL':JSON.stringify(regional),
     'import.meta.env.VITE_WS_U01_SIGHT':JSON.stringify(process.env.WS_U01_SIGHT??""),
     'import.meta.env.VITE_WS_U01_NORTH':JSON.stringify(process.env.WS_U01_NORTH??""),

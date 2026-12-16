@@ -58,6 +58,7 @@ import { falls } from "./water/falls";
 import { atmosphere, day } from "./sky";
 import { monuments, mesh, group, V, glow, gold, blur } from "./art";
 import { LAYERS, type Layer } from "./core/protocol";
+import {prepareV2Copy} from "./core/u01-v2-copy";
 import {localRailCandidateStorage} from "./core/m02-save-scope";
 import type { mountWorldRail } from "./cartography/m02-world-ride";
 import { el, radar, atlas, siteLayers, layerNames, closeChart, forgetChartFrame, atlasData, centerItem, repaintChart, inspectTravel } from "./map";
@@ -92,7 +93,9 @@ async function fail(err: unknown) {
   if (msg) msg.textContent = "加载失败 · " + String(err);
 }
 async function boot() {
-  const book = new SaveBook(jointCandidate?localRailCandidateStorage(sessionStorage,"windstars.u01."):m02Dual?localRailCandidateStorage(sessionStorage,"windstars.m02-dual."):m02Through?localRailCandidateStorage(sessionStorage):preview||m02Candidate?sessionStorage:localStorage),
+  const copy = jointCandidate && import.meta.env.VITE_WS_U01_V2_COPY==="1"
+    ? prepareV2Copy(localStorage,location.href) : null;
+  const book = copy?.book ?? new SaveBook(jointCandidate?localRailCandidateStorage(sessionStorage,"windstars.u01."):m02Dual?localRailCandidateStorage(sessionStorage,"windstars.m02-dual."):m02Through?localRailCandidateStorage(sessionStorage):preview||m02Candidate?sessionStorage:localStorage),
     prefs = book.data.prefs;
   const loadingPacks = packs.start(jointCandidate?"u01-candidate":m02Dual?"m02-dual-candidate":m02Through?"m02-through-candidate":m02Candidate?"m02-candidate":preview);
   const railEntry=m02Candidate?(m02Dual?await import("./cartography/m02-dual-entry"):m02Through?await import("./cartography/m02-world-through-entry"):import.meta.env.VITE_WS_M02_TEMPLATE
@@ -400,6 +403,7 @@ async function boot() {
       yaw = book.data.position.yaw;
       game.warp(pos.x, pos.y - (pool(pos) ? 0.058 : 0), pos.z, -yaw);
     } else {
+      if (copy) throw Error("存档保护 · 无法还原原位置，未改写进度");
       startNotice = "存档位置不可用，已返回风语草原 · 探索进度保留";
       game.warp(0, ground(0, 115), 115, 0);
     }
@@ -1033,6 +1037,7 @@ async function boot() {
   let starting = true;
   async function finish() {
     await packs.confirm();
+    copy?.confirm(packs.writable,packs.live,world.locate(p,yaw));
     canWrite = packs.writable;
     save();
     el("loading")?.remove();
