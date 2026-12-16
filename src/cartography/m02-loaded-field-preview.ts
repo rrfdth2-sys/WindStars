@@ -130,14 +130,20 @@ export async function openM02WorldRail(host:Parameters<typeof oldRail>[0]){
   const ports=[g.lowerOutsidePort,g.upperOutsidePort];
   const portOwner=[approachSteel.get("m02.scope.geometry.lower")!,approachSteel.get("m02.scope.geometry.upper")!];
   function installed(){
-    const fixtures=lift.fixtures();
+    const fixtures=lift.fixtures(),state=lift.view();
+    // A 9 mm rail-head match only makes sense at a stationary dock.
+    // The separate mechanism still checks closure, locks, chocks, whole
+    // cart custody and real clear sweep throughout travel. The fixed rails
+    // stay verified but do not impersonate an open moving landing.
+    const docking=state.phase==="dock"?state.side:state.phase==="landing"?state.goal:null;
     return ports.map((p,i)=>{
       const actual=lift.railEnds(i===0?"low":"high");
       return [-.53,.53].every(z=>{
         const at=new T.Vector3(p[0]+(i===0?-.08:.08),p[1]+.32,p[2]+z);
         const hit=world.castRay(new R.Ray(at,new T.Vector3(0,-1,0)),.16,true,undefined,undefined,undefined,undefined,c=>portOwner[i].has(c.handle));
         if(!hit||Math.abs(hit.timeOfImpact-.114)>=.025)return false;
-        if(!fixtures.aligned[i])return true; // only fixed geometry at inactive stop
+        if(docking!==(i===0?"low":"high"))return true;
+        if(!fixtures.aligned[i])return false;
         const end=actual.find(e=>Math.abs(e[2]-at.z)<.003);
         return !!end&&Math.abs(end[1]-(at.y-hit.timeOfImpact))<.009&&
           Math.abs(end[0]-p[0])<.016;

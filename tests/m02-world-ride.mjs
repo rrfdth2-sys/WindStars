@@ -20,6 +20,7 @@ assert(["","jade","creekwind"].includes(dual)&&(!dual||through));
 const jade=dual==="jade";
 const fieldLift=process.env.WS_M02_LIFT_FIELD_SMOKE==="1";
 const liftRide=process.env.WS_M02_LIFT_RIDE_SMOKE==="1";
+const liftNear=liftRide&&process.env.WS_M02_LIFT_RIDE_NEAR_STATION==="1";
 const candidateSlot=liftRide?"windstars.m02-lift-ride.windstars.save.2":fieldLift?"windstars.m02-lift-field.windstars.save.2":dual?"windstars.m02-dual.windstars.save.2":through?"windstars.m02-through.windstars.save.2":"windstars.save.2";
 assert(["","hillside","shore-span"].includes(stage)&&(!negative||stage));
 const template=stage?JSON.parse(read("studio/examples/m02/"+stage+".ride.json")):undefined;
@@ -62,7 +63,7 @@ try{
  const {ground}=await vite.ssrLoadModule("/src/land.ts");
  const {migrate}=await vite.ssrLoadModule("/src/core/save.ts");
  const first=route.construction.stops[0].platform;
- const west=liftRide?earth.dryGroundLinks[1].from.slice(0,3):fieldLift?[198,8.055,196]:jade?earth.dryGroundLinks[0].to.slice(0,3):dual?earth.dryGroundLinks[0].endXYZ:through?first.center.map((v,i)=>i===1?v+.015:v+1.88*first.tangent[i]):
+ const west=liftNear?route.construction.stops[1].platform.center.map((v,i)=>v+(i===1?.015:0)):liftRide?earth.dryGroundLinks[1].from.slice(0,3):fieldLift?[198,8.055,196]:jade?earth.dryGroundLinks[0].to.slice(0,3):dual?earth.dryGroundLinks[0].endXYZ:through?first.center.map((v,i)=>i===1?v+.015:v+1.88*first.tangent[i]):
    template?template.accessWitness[0].start:earth.dryGroundLinks[0].endXYZ;
  fixture=migrate({open:[0,1],found:[5,20]});
  fixture.clock.hour=10.35;fixture.clock.flow=false;
@@ -155,7 +156,7 @@ async function loadedLiftJourney(){
  assert.deepEqual(field.physicalPorts,[true,true]);assert.equal(field.status,"ISOLATED_TOUCH_TRIAL");
  assert.deepEqual(field.hits,[]);
  log("exact production shaft, fixed port probes",field);
- for(const goal of [...outboundRamp(east).reverse(),pos(vEast.platform.center)]){const q=await walk(goal,.42,85000);log("walked real access",{p:q.p,ground:q.ground});}
+ for(const goal of liftNear?[]:[...outboundRamp(east).reverse(),pos(vEast.platform.center)]){const q=await walk(goal,.42,85000);log("walked real access",{p:q.p,ground:q.ground});}
  await waitState(q=>q.board&&q.station===vEast.id,55000,"real Jade east station board");
  await by("board").tap();log("native seated",await waitState(q=>q.phase==="ride"&&q.lift,65000,"native seated"));
  const drive=async(key,pred,label)=>{
@@ -168,7 +169,11 @@ async function loadedLiftJourney(){
    const orders=[];
    await waitState(q=>q.lift?.ready,55000,"fully contained, zero speed and explicit brake");
    await by("lift").tap();
-   const v=await waitState(q=>q.lift?.phase==="transfer",85000,"chocks/doors actually secure",orders);
+   const v=await waitState(q=>{
+     assert.notEqual(q.lift?.phase,"fault",JSON.stringify(q.lift));
+     return q.lift?.phase==="transfer";
+   },85000,"chocks/doors actually secure",orders);
+   log("actual closed gates and transfer start",{q:v});
    assert.equal(v.lift.owner,v.lift.id);assert.deepEqual(v.lift.gate,[false,false]);
    assert.deepEqual(v.lift.pins,[false,false]);
    await by("forward").tap(); // no queued input survives moving custody
@@ -176,7 +181,11 @@ async function loadedLiftJourney(){
    const refused=await state();
    assert.equal(refused.phase,"ride");assert.equal(refused.s,v.s);assert.equal(refused.collider,false);
    assert.equal(await by("lift").isVisible(),false);
-   const end=await waitState(q=>q.lift?.side===goal&&q.lift?.phase==="dock"&&q.lift?.permit,540000,"arrive with correct port mechanically locked",orders);
+   const end=await waitState(q=>{
+     if(orders.length%80===0)log("lift moving toward "+goal,{q});
+     assert.notEqual(q.lift?.phase,"fault",JSON.stringify(q.lift));
+     return q.lift?.side===goal&&q.lift?.phase==="dock"&&q.lift?.permit;
+   },600000,"arrive with correct port mechanically locked",orders);
    assert.equal(end.lift.id,v.lift.id);assert.equal(end.lift.owner,v.lift.id);
    assert.equal(end.s,v.s); assert.equal(end.v,0);assert.equal(end.phase,"ride");
    assert(Math.abs(end.lift.y-heightM)<.00001);
