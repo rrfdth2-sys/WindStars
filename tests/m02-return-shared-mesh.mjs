@@ -46,6 +46,16 @@ try {
  assert(maxError<.024);
  native.free();
  console.log("Pinned 61 half-cells, "+actual.colliders.size+" real structural colliders, "+checks+" running heads, max error "+maxError+"m; not production traversal.");
+ const {createHoldDriver}=await v.ssrLoadModule("/src/cartography/rail-hold.ts");
+ for(const [probe,sign,expected] of [
+  [undefined,-1,false],[()=>false,-1,false],[()=>true,1,false],[()=>true,-1,true]
+ ]){
+  let dir=1,reversed=0;
+  const driver=createHoldDriver({view:()=>({direction:dir,v:0,blockedBy:"fixture",reason:"OBSTACLE"}),
+    input(cmd){if(cmd==="reverse"){dir=-1;reversed++;}return true;}},probe);
+  for(let i=0;i<15;i++)driver.apply(sign,1/60);
+  assert.equal(reversed===1,expected);
+ }
  world.free();
  console.log("PASS: shared structural mesh vertex/index identity, Rapier contact, 5 invalid batches; dummy geometry only.");
 } finally { await v.close(); }

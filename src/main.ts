@@ -962,6 +962,22 @@ async function boot() {
       camera.position.copy(free);
       return;
     }
+    if(import.meta.env.VITE_WS_M02_RETURN_SAMPLE==="1"&&rail?.mounted()){
+      // The avatar root's standing offset is not the seated eye. Keep the
+      // original touch look inputs, but use the real rider position and a
+      // swept near-plane radius before placing the camera in the small bore.
+      const eye=p.clone().add(new V(0,.59,0));
+      const back=camera.getWorldDirection(new V()).negate();
+      const desired=Math.min(2.65,distance),clear=phys.railCameraRoom(eye,back,desired);
+      const range=Math.max(0,clear-.10);
+      camera.position.copy(eye).addScaledVector(back,range);
+      if(range<1.18)camera.layers.disable(1);else camera.layers.enable(1);
+      camera.fov=T.MathUtils.damp(camera.fov,53,6,dt);camera.updateProjectionMatrix();
+      canvas.dataset.m02ReturnCamera=JSON.stringify({eye:eye.toArray(),position:camera.position.toArray(),
+        view:back.clone().negate().toArray(),range,room:clear,clearAtEye:clear>0});
+      return;
+    }
+    if(canvas.dataset.m02ReturnCamera)delete canvas.dataset.m02ReturnCamera;
     const target = hero.root.position.clone();
     swimDrop = T.MathUtils.damp(swimDrop, game.swim ? 0.56 : 0, 9, dt);
     target.y += 1.46-swimDrop;

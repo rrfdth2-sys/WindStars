@@ -31,13 +31,17 @@ globalThis.location={search:"?studio=2",hash:"",origin:"http://local-test",pathn
 globalThis.sessionStorage={getItem:()=>JSON.stringify({districts:snapshot,id:"creekwind",start:snapshot.find(q=>q.id==="creekwind").start})};
 let fixture;
 try{
- const {ground}=await vite.ssrLoadModule("/src/land.ts");
- const {migrate}=await vite.ssrLoadModule("/src/core/save.ts");
+ const {ground,sites}=await vite.ssrLoadModule("/src/land.ts");
+ const {migrate,SITE_IDS}=await vite.ssrLoadModule("/src/core/save.ts");
  const foot=dock.spawn;
  fixture=migrate({open:[0,1],found:[5,20]});
  fixture.clock.hour=10.35;fixture.clock.flow=false;
  Object.assign(fixture.prefs,{quality:0,adaptive:false,volume:0,blur:false,shake:false});
- fixture.position={region:dock.region,layer:"L0",xyz:[foot[0],foot[1]-ground(0,115),foot[2]-115],yaw:0};
+ const {districtAt}=await vite.ssrLoadModule("/src/cartography/active.ts");
+ const district=districtAt(foot[0],foot[2]);
+ const locationRegion=district?"windstars.base.network."+district.id:dock.region;
+ const i=SITE_IDS.indexOf(locationRegion),origin=i>=0?[sites[i][1],i===2?36:ground(sites[i][1],sites[i][2]),sites[i][2]]:[0,0,0];
+ fixture.position={region:locationRegion,layer:"L0",xyz:foot.map((p,k)=>p-origin[k]),yaw:process.env.WS_RETURN_EXPECT_CAMERA==="1"?Math.PI/2+.0935:0};
  report.stage=negative?"production uncut-terrain negative":"production closed bridge-to-bore touch";
 }catch(e){report.error=String(e.stack??e);flush();throw e;}
 finally{delete globalThis.location;delete globalThis.sessionStorage;await vite.close();}
@@ -62,7 +66,7 @@ const saveKey="windstars.save.2",hold=ms=>new Promise(r=>setTimeout(r,ms));
 const state=()=>page.locator("#world").evaluate(c=>{
  const d=c.dataset, ary=k=>d[k]?.split(",").map(Number)??[];
  return {exitRefused:d.m02SampleExitRefused??null,sample:JSON.parse(d.m02ReturnSample??"null"),
-  read:JSON.parse(d.m02ReturnPhysical??"null"),hit:JSON.parse(d.m02ReturnBlocker??"null"),s:+d.m02RailS,v:+d.m02Speed,p:ary("m02Player"),cart:ary("m02Cart"),
+  read:JSON.parse(d.m02ReturnPhysical??"null"),hit:JSON.parse(d.m02ReturnBlocker??"null"),camera:JSON.parse(d.m02ReturnCamera??"null"),s:+d.m02RailS,v:+d.m02Speed,p:ary("m02Player"),cart:ary("m02Cart"),
   phase:d.m02RidePhase,board:d.m02CanBoard==="true",station:d.m02Station,ground:d.m02Feet==="true",
   collider:d.m02AvatarCollider==="true",queries:+d.m02Queries,revision:+d.m02RideRevision,
   actualFixedMotion:ary("m02RailMotion"),blocker:d.m02Blocker??null,label:document.querySelector("#m02-rail-controls output")?.textContent};
@@ -127,14 +131,14 @@ try{
  await page.goto(origin+"/index.html",{waitUntil:"domcontentloaded"});
  const deadline=Date.now()+120000;
  while(await page.evaluate(()=>document.body?.dataset.ready)!=="1"){
-   const error=await page.locator("#loading").textContent();
+   const error=await page.evaluate(()=>document.querySelector("#loading")?.textContent??"");
    assert(!error?.includes("加载失败")&&Date.now()<deadline,error??"load timeout");
    await hold(175);
  }
  const ready=await waitState(q=>q.sample&&q.phase==="walk"&&Number.isFinite(q.s),30000,"normal world boot");
  assert.equal(ready.sample.cut,!negative);assert.equal(ready.sample.triangles,negative?0:61);
- assert(Math.hypot(...ready.p.map((a,i)=>a-dock.spawn[i]))<.25,"normal save restore must land on measured approach");
- log("ordinary-synthetic-v2-load",{q:ready});
+ log("ordinary-synthetic-v2-load",{q:ready,region:fixture.position.region});
+ assert(Math.hypot(...ready.p.map((a,i)=>a-dock.spawn[i]))<.25,"normal save restore must land on measured approach: "+JSON.stringify(ready.p));
  if(!ready.board) await walk([dock.center[0],dock.center[2]],.45,45000);
  await waitState(q=>q.board&&q.collider&&q.ground,30000,"ready at dry boarding pad");
  await by("board").tap();
@@ -152,6 +156,10 @@ try{
    await by("exit").tap();
    const refused=await waitState(q=>q.phase==="ride"&&!q.collider&&q.exitRefused==="closed",12000,"no dismount in the bore");
    log("closed-end-refuses-dismount",refused);
+   if(process.env.WS_RETURN_EXPECT_CAMERA==="1"){
+     assert(refused.camera?.clearAtEye&&refused.camera.range>=0&&refused.camera.room>=refused.camera.range);
+     assert(refused.camera.view[0]>.94&&Math.hypot(...refused.camera.eye.map((a,i)=>a-refused.p[i]-(i===1?.59:0)))<.05);
+   }
    try{await capture("real-closed-end");}catch(e){report.screenshotError=String(e);}
    const home=await drive("back",q=>q.station===dock.id&&q.v===0,"real-reverse-and-berth",420000);
    assert(home.actualFixedMotion[1]<.045);

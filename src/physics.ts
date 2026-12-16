@@ -363,6 +363,14 @@ export class Physics {
         .slerp(new T.Quaternion().copy(body.rotation()), alpha);
     }
   }
+  private railCameraBall = new R.Ball(.14);
+  /** Camera probe only: no new bodies, filters, or movement integration. */
+  railCameraRoom(origin:T.Vector3,dir:T.Vector3,max:number){
+    const delta=dir.clone().multiplyScalar(max);
+    const hit=this.world.castShape(origin,this.fixedRotation,delta,this.railCameraBall,.014,1,true,
+      undefined,undefined,this.capsule);
+    return hit?max*Math.max(0,hit.time_of_impact):max;
+  }
   ray(p: T.Vector3, d: T.Vector3, length: number) {
     return (
       this.world.castRay(

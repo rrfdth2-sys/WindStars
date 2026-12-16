@@ -293,7 +293,10 @@ export async function mountWorldRail(o:Props){
   const vehicle=createRailCart(line,turnout?turnout.ask:query,{fixedLane:"main",startM:railS,speedLimitMps:turnout||sample?1.15:undefined,
     scopedStop:()=>lift||sample?limit()[1]:stopControl.bounds().upper,
     localReverse:{minimum:()=>limit()[0],maxMps:reverseCapMps},endContinuous:true,reverseContinuous:!!lift||!!sample});
-  const driver=createHoldDriver(vehicle),intent=holdIntent();
+  const driver=createHoldDriver(vehicle,sample?(v,sign)=>
+    sign===-1&&v.direction===1&&v.blockedBy==="m02.sample.physical-end-buffer"&&
+    v.s>=sample.endM-.85&&v.s<=sample.endM&&
+    query(v.s,v.s-.40).blockerId===null:undefined),intent=holdIntent();
   let phase:Phase="walk",note="",elapsed=0,serial=0,mode:StopMode=lift?"MANUAL":"AUTO",chooseOpen=false;
   let from=new V(),to=new V(),anchor:WorldRailPlatform|null=null,renderWeight=0;
   let maxObservedStepM=0,motionSteps=0;
