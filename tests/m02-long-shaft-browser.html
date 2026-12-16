@@ -1,0 +1,19 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>WindStars · M02 长井工程样件</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#182839;font:600 15px system-ui,sans-serif;color:#fbf6e9}
+canvas{display:block;width:100vw;height:100vh}
+header,footer{position:fixed;left:0;right:0;padding:12px;display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;pointer-events:none}
+header{top:0;background:linear-gradient(#111d29dd,transparent);justify-content:space-between;text-align:left}
+footer{bottom:0;background:linear-gradient(transparent,#111d29e5);padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+small{display:block;margin:.35rem 0;opacity:.8}
+button{min-height:42px;border:1px solid #8faab6;border-radius:8px;color:#fff7e5;background:#193a4d;padding:0 .9rem;pointer-events:auto;font:inherit;touch-action:manipulation}
+button:active{background:#805b39}
+output{font-variant-numeric:tabular-nums}
+</style></head>
+<body><header><div><strong id="title">M02 长井工程样件</strong><small>隔离生产 Web 样件 · 双停靠单井 · 非正式地图</small></div>
+<button id="view">全井视角</button></header>
+<footer><output id="status">加载实际碰撞…</output><button id="up">升至上层</button><button id="down">降至下层</button>
+<button id="port">远端断载</button><button id="cut">切断电源</button><button id="save">记住安全落脚点</button></footer>
+<script type="module" src="./m02-long-shaft-browser.ts"></script></body></html>

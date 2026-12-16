@@ -1,16 +1,19 @@
 import * as T from "three";
 import type {RailLiftSpec,RailLiftView} from "./rail-lift";
 import {railSteels} from "./rail-volume";
+import type {LongShaftPlan} from "../../studio/forge/m02-long-shaft";
 
 type V3=[number,number,number];
 type Kind="tower"|"deck"|"rail"|"gate"|"counterweight";
-type ColliderFactory=(world:T.Vector3,size:V3,yaw:number,kind:Kind)=>{
+type Segment=Readonly<{bay:number;role:"upright"|"guide"}>;
+type ColliderFactory=(world:T.Vector3,size:V3,yaw:number,kind:Kind,segment?:Segment)=>{
  setTranslation(p:{x:number;y:number;z:number}):void;
 };
 const V=T.Vector3,geo=new T.BoxGeometry(1,1,1);
 /** Local X follows the existing rail frame. The callback creates actual
  * same-sized obstacles/supports and can register each kind with host filters. */
-export function mountRailLift(scene:T.Group,spec:RailLiftSpec,colliderFactory:ColliderFactory,gateLiftM=2.18){
+export function mountRailLift(scene:T.Group,spec:RailLiftSpec,colliderFactory:ColliderFactory,gateLiftM=2.18,
+    labBays?:LongShaftPlan["sections"]){
   if(!Number.isFinite(gateLiftM)||gateLiftM<2.18||gateLiftM>2.70)throw Error("Lift cabin gate travel outside preview bounds");
   const structure=new T.Group();scene.add(structure);
   structure.position.set(...spec.center);
@@ -24,10 +27,10 @@ export function mountRailLift(scene:T.Group,spec:RailLiftSpec,colliderFactory:Co
     return materials.get(color)!;
   };
   const tracked:{mesh:T.Mesh;collider:ReturnType<ColliderFactory>;last:T.Vector3}[]=[];
-  function box(root:T.Group,pos:V3,size:V3,color:number,kind?:Kind){
+  function box(root:T.Group,pos:V3,size:V3,color:number,kind?:Kind,segment?:Segment){
     const m=new T.Mesh(geo,material(color));m.position.set(...pos);m.scale.set(...size);root.add(m);
     if(kind){
-      const world=m.getWorldPosition(new V()),collider=colliderFactory(world,size,yaw,kind);
+      const world=m.getWorldPosition(new V()),collider=colliderFactory(world,size,yaw,kind,segment);
       if(root!==structure)tracked.push({mesh:m,collider,last:world.clone()});
     }
     return m;
@@ -38,19 +41,47 @@ export function mountRailLift(scene:T.Group,spec:RailLiftSpec,colliderFactory:Co
   const tie=(id:string,a:T.Mesh,b:T.Mesh)=>overlaps.push({id,a,b});
   // Load path: anchored base → plinth/upright → brackets/guide →
   // movable shoe and gusset → continuous deck sill.
-  const shoes:{side:number;knee:T.Mesh;shoe:T.Mesh;jaw:T.Mesh;guide:T.Mesh}[]=[];
+  const shoes:{side:number;knee:T.Mesh;shoe:T.Mesh;jaw:T.Mesh;guides:T.Mesh[]}[]=[];
+  const bracing:{side:number;bay:number;mesh:T.Mesh}[]=[];
   for(const x of [-r+.37,r-.37]){
     for(const side of [-1,1]){
       const pad=box(structure,[x,-.43,side*z],[.74,.22,.72],base,"tower");
       const plinth=box(structure,[x,-.16,side*z],[.49,.37,.49],base,"tower");
-      const post=box(structure,[x,beam*.5-.055,side*z],[.19,beam+.11,.22],tower,"tower");
       const guideZ=side*(w+.155),guideH=h+2.55;
-      const guide=box(structure,[x,guideH*.5-.055,guideZ],[.082,guideH+.11,.095],metal,"tower");
-      tie("foundation/plinth",pad,plinth);tie("plinth/upright",plinth,post);
-      for(const yy of [.26,h*.45+.52,h+.59,h+1.88]){
+      function sections(role:Segment["role"],zz:number,ht:number,dx:number,dz:number,color:number){
+        if(!labBays)return [box(structure,[x,ht*.5-.055,zz],[dx,ht+.11,dz],color,"tower")];
+        return labBays.map(({index,lowM,highM})=>{
+          // Fish-plated 120mm lap; load transfer surfaces are physical steel,
+          // not a gap disguised by a continuous rendered vertical line.
+          const lo=index===0?-.11:lowM-.06,hi=index===labBays.length-1?ht:highM+.06;
+          return box(structure,[x,(lo+hi)/2,zz],[dx,hi-lo,dz],color,"tower",{bay:index,role});
+        });
+      }
+      const posts=sections("upright",side*z,beam,.19,.22,tower);
+      const guides=sections("guide",guideZ,guideH,.082,.095,metal);
+      tie("foundation/plinth",pad,plinth);tie("plinth/upright",plinth,posts[0]);
+      if(labBays)for(let i=1;i<posts.length;i++){
+        const joint=labBays[i].lowM;
+        const jacket=box(structure,[x,joint,side*z],[.238,.24,.28],0x48565c,"tower");
+        tie("segmented-upright/lower-jacket",posts[i-1],jacket);
+        tie("segmented-upright/upper-jacket",posts[i],jacket);
+        tie("segmented-guide/lap",guides[i-1],guides[i]);
+        let strut=bracing.find(x=>x.side===side&&x.bay===i)?.mesh;
+        if(!strut){
+          strut=box(structure,[0,joint,side*z],[2*(r-.37)+.02,.16,.17],tower,"tower");
+          bracing.push({side,bay:i,mesh:strut});
+        }
+        tie("segmented-side-brace/upright",strut,posts[i]);
+      }
+      const feeds=labBays?
+        [...labBays.flatMap(({lowM,highM,index})=>[
+          {yy:lowM+.26,index},{yy:highM-.31,index}]),
+         {yy:h+.59,index:posts.length-1},{yy:h+1.88,index:posts.length-1}]:
+        [.26,h*.45+.52,h+.59,h+1.88].map(yy=>({yy,index:0}));
+      for(const {yy,index} of feeds){
         const bracket=box(structure,[x,yy,side*(w+.322)],[.175,.13,.166],0x789092,"tower");
         const tab=box(structure,[x,yy,side*(w+.225)],[.050,.11,.070],0x789092,"tower");
-        tie("upright/bracket",post,bracket);tie("bracket/tab",bracket,tab);tie("tab/guide",tab,guide);
+        tie("upright/bracket",posts[index],bracket);tie("bracket/tab",bracket,tab);tie("tab/guide",tab,guides[index]);
       }
       const knee=box(deck,[x,.022,side*(w+.015)],[.34,.44,.38],0x536b6b,"deck");
       const shoe=box(deck,[x,.21,side*(w+.105)],[.31,.38,.113],0x98a59c,"deck");
@@ -59,7 +90,7 @@ export function mountRailLift(scene:T.Group,spec:RailLiftSpec,colliderFactory:Co
       let jaw:T.Mesh|undefined;
       for(const sign of [-1,1])jaw=box(deck,[x+sign*.054,.21,guideZ],[.033,.28,.142],0xb18c55,"deck");
       tie("knee/shoe",knee,shoe);tie("shoe/jaw",shoe,jaw!);
-      shoes.push({side,knee,shoe,jaw:jaw!,guide});
+      shoes.push({side,knee,shoe,jaw:jaw!,guides});
     }
     box(structure,[x,beam,0],[.22,.24,2*z+.27],tower,"tower");
   }
@@ -150,7 +181,7 @@ export function mountRailLift(scene:T.Group,spec:RailLiftSpec,colliderFactory:Co
   // rendered curve; it is not used to advance or authorize the mechanism.
   function assembly(){
     return {contacts:overlaps.map(e=>({id:e.id,overlapM:contact(e.a,e.b)})),
-      sliding:shoes.map(s=>contact(s.guide,s.jaw)),
+      sliding:shoes.map(s=>Math.max(...s.guides.map(g=>contact(g,s.jaw)))),
       ropes:ropes.map(r=>{
         const path=(r.arc.geometry as T.TubeGeometry).parameters.path;
         const end=(m:T.Mesh,dy:number)=>m.position.clone().addScaledVector(new V(0,1,0),dy*m.scale.y*.5);

@@ -1,0 +1,16 @@
+{
+  "schema": "windstars.forge.m02-long-shaft-lab-catalog.v1",
+  "base": {
+    "schema": "windstars.forge.m02-long-shaft.v1",
+    "scope": "isolated-lab-only",
+    "gaugeM": 1.06,
+    "deckLengthM": 5.55,
+    "deckWidthM": 2.5,
+    "maxBayM": 8
+  },
+  "profiles": [
+    {"id":"m02.long-lab.s20","riseM":20,"lowerY":-12,"landingYs":[-12,8]},
+    {"id":"m02.long-lab.s50","riseM":50,"lowerY":-36,"landingYs":[-36,14]},
+    {"id":"m02.long-lab.s100","riseM":100,"lowerY":-68,"landingYs":[-68,32]}
+  ]
+}
