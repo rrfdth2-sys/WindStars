@@ -1,0 +1,252 @@
+{
+  "result": "HOLD real Rev2 wagon enters bridge via all measured native seams but stopped by unclassified physical obstruction before far test buffer",
+  "build": {
+    "files": 84,
+    "bytes": 21512260,
+    "sha256": "99205477c7f36e858df51b250693fdff3fe57a1d89e4f4f6085f60197a69ba7a"
+  },
+  "source": "638c4bfc9af606959e8a0ebf47825432d480578d98e7897661ff18543780b2ee",
+  "pose": {
+    "exitRefused": null,
+    "next": {
+      "admitted": true,
+      "withhold": false,
+      "proof": [
+        {
+          "proved": true,
+          "checks": 16,
+          "missing": 0,
+          "errorM": 0.0014500370025634646,
+          "filledFlange": 0,
+          "reason": "OK"
+        },
+        {
+          "proved": true,
+          "checks": 16,
+          "missing": 0,
+          "errorM": 0.0020445486307144045,
+          "filledFlange": 0,
+          "reason": "OK"
+        },
+        {
+          "proved": true,
+          "checks": 16,
+          "missing": 0,
+          "errorM": 0.0004764149188995481,
+          "filledFlange": 0,
+          "reason": "OK"
+        },
+        {
+          "proved": true,
+          "checks": 16,
+          "missing": 0,
+          "errorM": 0.000140478253364551,
+          "filledFlange": 0,
+          "reason": "OK"
+        },
+        {
+          "proved": true,
+          "checks": 16,
+          "missing": 0,
+          "errorM": 0.001689826488494861,
+          "filledFlange": 0,
+          "reason": "OK"
+        }
+      ],
+      "windows": [
+        {
+          "forward": 459,
+          "reverse": 0
+        },
+        {
+          "forward": 460,
+          "reverse": 0
+        },
+        {
+          "forward": 460,
+          "reverse": 0
+        },
+        {
+          "forward": 459,
+          "reverse": 0
+        },
+        {
+          "forward": 460,
+          "reverse": 0
+        }
+      ],
+      "lengthM": 59.53087480034498,
+      "constructionEndM": 261.9185764866909,
+      "joinsLocalM": [
+        9,
+        19.70001082070317,
+        33.48735461750098,
+        39.487355046662515,
+        48.99131142018804
+      ],
+      "fit": [
+        {
+          "gapM": 0,
+          "dot": 1
+        },
+        {
+          "gapM": 0,
+          "dot": 0.9999996599673585
+        },
+        {
+          "gapM": 0,
+          "dot": 1
+        },
+        {
+          "gapM": 0,
+          "dot": 1
+        },
+        {
+          "gapM": 0,
+          "dot": 1
+        }
+      ],
+      "steel": 196,
+      "cuts": 6,
+      "trimRatio": 0.3403216932478751,
+      "oldStopRetained": false,
+      "externalPort": "CLOSED"
+    },
+    "switch": {
+      "s": 260.06825963549284,
+      "v": 0,
+      "joinM": 203.5077016863459,
+      "testEndM": 261.9185764866909,
+      "stage": "dock",
+      "read": {
+        "tick": 5352,
+        "vehicleId": "m02.meadow-jade.loaded.cart",
+        "cartM": 260.06825963549284,
+        "speedMps": 0,
+        "brakeHeld": true,
+        "occupied": false,
+        "seated": "west",
+        "locked": "west",
+        "moving": false,
+        "railProved": true
+      },
+      "armed": true,
+      "selector": {
+        "selected": "west",
+        "pending": null,
+        "owned": false,
+        "authorized": true,
+        "closedTestOnly": true,
+        "canPublishNavigation": false,
+        "canPersist": false
+      },
+      "steel": 192,
+      "closed": true
+    },
+    "lift": {
+      "id": "m02.meadow-jade.loaded.cart",
+      "phase": "dock",
+      "side": "low",
+      "owner": null,
+      "y": 0,
+      "v": 0,
+      "dy": 0,
+      "brake": "brake",
+      "custody": "rail",
+      "ready": false,
+      "permit": true,
+      "align": [
+        true,
+        false
+      ],
+      "gate": [
+        true,
+        false
+      ],
+      "pins": [
+        true,
+        false
+      ],
+      "movingSteps": 0,
+      "movingWithPin": 0,
+      "seam": 79.41288552822172,
+      "ports": [
+        true,
+        true
+      ],
+      "joint": [
+        76.63788552822172,
+        82.18788552822173
+      ],
+      "deckFit": false,
+      "rider": true,
+      "station": 260.06825963549284,
+      "delta": -13.077788275480469
+    },
+    "x": 322.17564,
+    "s": 260.06826,
+    "v": 0,
+    "p": [
+      322.02988,
+      22.47392,
+      108.43403
+    ],
+    "cart": [
+      322.17564,
+      21.49779,
+      108.1967
+    ],
+    "sceneOwners": [
+      [
+        "m02.jade-west-return",
+        260.06825963549284,
+        0,
+        0
+      ],
+      [
+        "m02.silver-ridge",
+        3.6,
+        0,
+        0
+      ],
+      [
+        "m02.tide-ledge",
+        1.8,
+        0,
+        0
+      ],
+      [
+        "m02.silver-foothills",
+        3.6,
+        0,
+        0
+      ]
+    ],
+    "active": "m02.jade-west-return",
+    "phase": "ride",
+    "cruise": null,
+    "board": false,
+    "station": "",
+    "ground": true,
+    "collider": false,
+    "target": null,
+    "queries": 44795,
+    "revision": 1,
+    "actualFixedMotion": [
+      5220,
+      0.01916667
+    ],
+    "seam": [
+      12,
+      0.0001097
+    ],
+    "blocker": "m02.visible.obstruction",
+    "protectedWater": "86fd3ed444e27c5d9d36268a3f5f31801be7600c9569ed321f056aeb6d4a1e6f",
+    "buildWaterBridge": null,
+    "label": "0.00 m/s · 路线上有实体障碍 · 已制动"
+  },
+  "geometryUnchanged": true,
+  "reverse": "NOT RUN",
+  "outerClosed": true,
+  "android": "NOT RUN"
+}
