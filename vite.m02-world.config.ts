@@ -67,6 +67,11 @@ if(!["","1"].includes(pineTransplant)||pineTransplant&&(!westInspect||
  createHash("sha256").update(readFileSync("studio/examples/m02/jade-s43-return-pine-490-transplant.candidate.json")).digest("hex")!=="0425681f2604d0ab80f721f551bf8891db3e5be9ffb96c09406677d2088fdda2"||
  createHash("sha256").update(readFileSync("src/world/plots.json")).digest("hex")!=="668bf91d20cbac07bb8be8f83ac0a1e66d007adf24ed2c02a142b152d8b793fe"))
  throw Error("Tree relocation requires exact Forge proposal and original legacy vegetation source");
+const westChain=process.env.WS_U01_WEST_CHAIN??"";
+if(!["","baseline","cut"].includes(westChain)||westChain&&(!westInspect||
+    (westChain==="cut"?pineTransplant!=="1":!!pineTransplant)||
+    createHash("sha256").update(readFileSync("studio/examples/m02/jade-s43-return-west-chain-rev2-batch.hold.json")).digest("hex")!=="4f22e0e18c834ae6310428eab8f1c9173142f74315f8f9f29938c0ff02dc4e8d"))
+ throw Error("West chain must be an explicitly closed baseline or pinned isolated overlay");
 const layout=process.env.WS_M02_TEMPLATE??"", obstruction=process.env.WS_M02_TEMPLATE_OBSTRUCTION??"";
 const through=process.env.WS_M02_THROUGH??"";
 if(!["","1"].includes(through)||through&&(layout||obstruction))throw Error("Invalid M02 through preview selector");
@@ -122,6 +127,7 @@ export default defineConfig({
     'import.meta.env.VITE_WS_U01_S43_FRONT':JSON.stringify(s43front),
     'import.meta.env.VITE_WS_U01_S43_NEXT':JSON.stringify(s43next),
     'import.meta.env.VITE_WS_U01_WEST_PINE_TRANSPLANT':JSON.stringify(pineTransplant),
+    'import.meta.env.VITE_WS_U01_WEST_CHAIN':JSON.stringify(westChain),
     'import.meta.env.VITE_WS_U01_WEST_REV2_INSPECT':JSON.stringify(westInspect),
     'import.meta.env.VITE_WS_U01_JADE_BANK_NEXT':JSON.stringify(jadeBank),
     'import.meta.env.VITE_WS_U01_JADE_BANK_WITHHOLD':JSON.stringify(jadeWithhold),

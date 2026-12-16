@@ -46,7 +46,7 @@ export const sampleStoneObservation=()=>sampleStoneRead;
  * original streamed collider use this translation, without deleting either. */
 export function mountSampleStoneRelocation(spec:StoneRelocation){
   const row=survey.stones[495];
-  if(import.meta.env.VITE_WS_M02_RETURN_SAMPLE!=="1"||stoneRelocation||spec.id!=="stone.495"||
+  if((import.meta.env.VITE_WS_M02_RETURN_SAMPLE!=="1"&&import.meta.env.VITE_WS_U01_WEST_CHAIN!=="cut")||stoneRelocation||spec.id!=="stone.495"||
     !row||Math.hypot(row[0]-spec.old[0],row[1]-spec.old[2])>1e-7||
     spec.old.length!==3||spec.next.length!==3||[...spec.old,...spec.next].some(x=>!Number.isFinite(x))||
     Math.hypot(spec.next[0]-spec.old[0],spec.next[2]-spec.old[2])>7.51)
@@ -173,7 +173,7 @@ export function scenery(scene: T.Scene, phys: Physics, collection: T.Object3D) {
     if (s > 0.9) {
       const proxy:[number,number,number,number,number]=[x,z,s*.8,y-1,y+s*.78];
       blockers.push(proxy);
-      if(i===495&&import.meta.env.VITE_WS_M02_RETURN_SAMPLE==="1")sampleStoneRead={visual:item.position.toArray(),proxy};
+      if(i===495&&(import.meta.env.VITE_WS_M02_RETURN_SAMPLE==="1"||!!import.meta.env.VITE_WS_U01_WEST_CHAIN))sampleStoneRead={visual:item.position.toArray(),proxy};
     }
     if (s > 1.7 && y < 37 && !riverPass?.cliff(x,z+s*.85) && path(x, z) > 4)
       place("Flower_3_Group", x, z + s * 0.85, 0.36, angle);

@@ -51,7 +51,10 @@ export async function openM02WorldRail(o:Host,bind=true){
  const runtime=await mountWorldRail({...o,spec:extension,installJadeBank:jadeBankRequested?(lane,parts)=>mountJadeBankExtension(o.phys.world,o.scene,lane,parts):undefined,vehicleId:original.id+".cart",infrastructure,
    through:{service,atlas:chart.atlas,selected:(a,b,g)=>railServicePlan(chart,a,b,g)}});
  await attest();
- if(import.meta.env.VITE_WS_U01_WEST_REV2_INSPECT==="1"){
+ if(import.meta.env.VITE_WS_U01_WEST_CHAIN){
+   const {mountClosedWestChain}=await import("./m02-west-chain-scene");
+   await mountClosedWestChain(o.phys,o.scene,o.canvas);
+ }else if(import.meta.env.VITE_WS_U01_WEST_REV2_INSPECT==="1"){
    const {inspectM02WestRev2}=await import("./m02-west-rev2-inspection");
    await inspectM02WestRev2(o.phys,o.scene,o.canvas);
  }

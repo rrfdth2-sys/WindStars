@@ -132,27 +132,39 @@ export function mountLocalGroundCandidate(apply:(base:typeof presentTerrain)=>ty
 // Exact 1m cells share canonical x/z coordinates across base/exterior render
 // tiles and 32m streaming Rapier chunks. Only an isolated build may install
 // them, before the first terrain mesh/collider exists.
+type HalfCell=readonly [number,number,0|1];
 let cutCells: ReadonlySet<string> | undefined;
+let cutRows:readonly HalfCell[]=[];
 let cutMinX=0,cutMaxX=0,cutMinZ=0,cutMaxZ=0;
-export function mountLocalTerrainOpenings(cells: readonly (readonly [number,number,0|1])[]) {
-  if(import.meta.env.VITE_WS_M02_RETURN_SAMPLE!=="1"||cutCells||
-    !Array.isArray(cells)||cells.length<1||cells.length>1024)
-    throw Error("isolated bounded M02 terrain openings required");
-  const keys=new Set<string>();
-  let loX=Infinity,loZ=Infinity,hiX=-Infinity,hiZ=-Infinity;
-  for(const [x,z,k] of cells){
-    if(!Number.isSafeInteger(x)||!Number.isSafeInteger(z)||!withinWorld(x+.5,z+.5)||
-       mouth(x+.5,z+.5)||(k!==0&&k!==1)||keys.has(x+","+z+","+k))
-      throw Error("M02 opening is outside its unique eligible world cell");
-    keys.add(x+","+z+","+k);loX=Math.min(loX,x);hiX=Math.max(hiX,x+1);
-    loZ=Math.min(loZ,z);hiZ=Math.max(hiZ,z+1);
+function registerTerrainCut(patches:readonly (readonly HalfCell[])[]){
+  if(cutCells||!patches.length||patches.length>3)throw Error("isolated bounded M02 terrain openings required");
+  const keys=new Set<string>(),rows:HalfCell[]=[];
+  for(const cells of patches){
+    if(!Array.isArray(cells)||cells.length<1||cells.length>1024)throw Error("invalid controlled patch size");
+    let loX=Infinity,loZ=Infinity,hiX=-Infinity,hiZ=-Infinity;
+    for(const [x,z,k] of cells){
+      if(!Number.isSafeInteger(x)||!Number.isSafeInteger(z)||!withinWorld(x+.5,z+.5)||
+         mouth(x+.5,z+.5)||(k!==0&&k!==1)||keys.has(x+","+z+","+k))
+        throw Error("M02 opening is outside its unique eligible world cell");
+      keys.add(x+","+z+","+k);rows.push([x,z,k]);
+      loX=Math.min(loX,x);hiX=Math.max(hiX,x+1);loZ=Math.min(loZ,z);hiZ=Math.max(hiZ,z+1);
+    }
+    if(hiX-loX>64||hiZ-loZ>64)throw Error("M02 opening exceeds the sample footprint");
   }
-  if(hiX-loX>64||hiZ-loZ>64)throw Error("M02 opening exceeds the sample footprint");
-  cutMinX=loX;cutMaxX=hiX;cutMinZ=loZ;cutMaxZ=hiZ;cutCells=keys;
+  cutMinX=Math.min(...rows.map(r=>r[0]));cutMaxX=Math.max(...rows.map(r=>r[0]+1));
+  cutMinZ=Math.min(...rows.map(r=>r[1]));cutMaxZ=Math.max(...rows.map(r=>r[1]+1));cutCells=keys;cutRows=rows;
+}
+export function mountLocalTerrainOpenings(cells:readonly HalfCell[]){
+  if(import.meta.env.VITE_WS_M02_RETURN_SAMPLE!=="1")throw Error("isolated sample required");
+  registerTerrainCut([cells]);
+}
+export function mountWestChainTerrainOpenings(patches:readonly (readonly HalfCell[])[]){
+  if(import.meta.env.VITE_WS_U01_WEST_CHAIN!=="cut"||patches.length!==3)throw Error("isolated western construction required");
+  registerTerrainCut(patches);
 }
 export const localOpenTriangle=(x:number,z:number,k:number)=>!!cutCells?.has(x+","+z+","+k);
 export const localOpenIntersects=(x:number,z:number,size:number)=>
-  !!cutCells&&x<cutMaxX&&z<cutMaxZ&&x+size>cutMinX&&z+size>cutMinZ;
+  !!cutCells&&x<cutMaxX&&x+size>cutMinX&&z<cutMaxZ&&z+size>cutMinZ&&cutRows.some(([a,b])=>a>=x&&a<x+size&&b>=z&&b<z+size);
 export function height(x: number, z: number, legacy = false) {
   return legacy ? baseline(x,z,true) : scopedTerrain(x,z);
 }

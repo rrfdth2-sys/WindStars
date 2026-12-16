@@ -47,13 +47,16 @@ try{
    const raw=process.env.WS_U01_WEST_REV2_DATA;
    assert(raw&&g&&process.env.WS_U01_JADE_BANK_NEXT==="1","native inspection requires verified sealed G and explicit Forge input directory");
    const spec=json("src/cartography/m02-west-rev2-inspection.json");
-   westProbe={scope:"MOUNT_AND_REMOVE_BEFORE_PLAY",cuts:false,traffic:false,recipe:sha(read("src/cartography/m02-west-rev2-inspection.json")),sources:spec};
+   westProbe={scope:process.env.WS_U01_WEST_CHAIN==="cut"?"COLD_CLOSED_CONSTRUCTION":"MOUNT_AND_REMOVE_BEFORE_PLAY",cuts:false,traffic:false,recipe:sha(read("src/cartography/m02-west-rev2-inspection.json")),sources:spec};
    for(const {id,sha256} of spec){
       const from=join(raw,"m02-"+id+".json"),name="v01f/west-inspect/"+id+".json",to=join(pub,name);
       const content=read(from);assert.equal(sha(content),sha256,"wrong exact western Forge payload: "+id);
       mkdirSync(dirname(to),{recursive:true});write(to,content,{flag:"wx",mode:0o600});
       approved.push({name,bytes:content.length,sha256});
    }
+   const chain=process.env.WS_U01_WEST_CHAIN;
+   if(chain)westProbe.chain={mode:chain,ambientRain:"NOT RUN",traffic:false,
+     manifest:sha(read("studio/examples/m02/jade-s43-return-west-chain-rev2-batch.hold.json"))};
    approved.sort((a,b)=>a.name<b.name?-1:a.name>b.name?1:0);
  }
  let variant;

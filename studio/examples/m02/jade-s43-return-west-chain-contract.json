@@ -1,0 +1,1097 @@
+{
+  "schema": "windstars.m02.return.west-chain-batch.v1",
+  "admission": "HOLD",
+  "world": "windstars",
+  "layer": "L0",
+  "units": "m",
+  "gaugeM": 1.06,
+  "readOrder": [
+    {
+      "id": "jade-bank-south",
+      "sourcePath": "studio/examples/m02/jade-s43-return-jade-bank-south.candidate.json",
+      "sha256": "973125e0921918c828f572253148304c1bcbcc791b6598ca8748b0334278057b",
+      "reverse": false,
+      "from": 0,
+      "to": 8.808345032376161,
+      "lengthM": 8.808345032376161,
+      "meshCount": 76,
+      "padsCount": 4,
+      "open": false
+    },
+    {
+      "id": "jade-bank-south-outer",
+      "sourcePath": "studio/examples/m02/jade-s43-return-jade-bank-south-outer.candidate.json",
+      "sha256": "8ddd77b2f59972033a7395616715042383df590a420a33aa88e92ee919df613b",
+      "reverse": false,
+      "from": 8.808345032376161,
+      "to": 15.308314237223861,
+      "lengthM": 6.4999692048477,
+      "meshCount": 57,
+      "padsCount": 3,
+      "open": false
+    },
+    {
+      "id": "jade-bank-pine-gap",
+      "sourcePath": "studio/examples/m02/jade-s43-return-jade-pine-bypass.candidate.json",
+      "sha256": "d9a93d69e02f5e4486f609c398f7a63462aa12e8495cd06d00dd0f514d1d8de3",
+      "reverse": false,
+      "from": 15.308314237223861,
+      "to": 20.294010937214384,
+      "lengthM": 4.985696699990523,
+      "meshCount": 46,
+      "padsCount": 2,
+      "open": false
+    },
+    {
+      "id": "jade-buffer-bore",
+      "sourcePath": "studio/examples/m02/jade-s43-return-jade-short-bore.candidate.json",
+      "sha256": "82a1fbc7ffe12dbac6ab65f58ede948b8db5f6bef88d7b7cbc6ebd97f1e24c3e",
+      "reverse": false,
+      "from": 20.294010937214384,
+      "to": 30.605794969281717,
+      "lengthM": 10.311784032067335,
+      "meshCount": 150,
+      "padsCount": 7,
+      "open": false
+    },
+    {
+      "id": "subgap-closure",
+      "sourcePath": "studio/examples/m02/jade-s43-return-final-west-closure.candidate.json",
+      "sha256": "456293af3d12746b853a1378138a65ad88675e7023f0e8acdf53ef32b805c8fd",
+      "reverse": true,
+      "from": 30.605794969281717,
+      "to": 85.11424300435417,
+      "lengthM": 54.508448035072455,
+      "meshCount": 748,
+      "padsCount": 5,
+      "open": false
+    },
+    {
+      "id": "deep-hollow",
+      "sourcePath": "studio/examples/m02/jade-s43-return-jade-fold-hollow.candidate.json",
+      "sha256": "5d2ac9750353252394c6491db01612e0c9365bcd70340aada1b689078edb9443",
+      "reverse": true,
+      "from": 85.11424300435417,
+      "to": 106.18967639608975,
+      "lengthM": 21.07543339173559,
+      "meshCount": 283,
+      "padsCount": 4,
+      "open": false
+    },
+    {
+      "id": "supported-fold",
+      "sourcePath": "studio/examples/m02/jade-s43-return-jade-fold-bend.candidate.json",
+      "sha256": "c895efb3ba51def42318c00c0075527e114dc427a64844cbb873948174283792",
+      "reverse": true,
+      "from": 106.18967639608975,
+      "to": 133.34295597406242,
+      "lengthM": 27.15327957797267,
+      "meshCount": 361,
+      "padsCount": 6,
+      "open": false
+    },
+    {
+      "id": "dry-approach",
+      "sourcePath": "studio/examples/m02/jade-s43-return-jade-fold-approach.candidate.json",
+      "sha256": "3d6bcd6d1a586b0c0892aa45b0259549151b4500e6b7c15e535a0e0c0eec0723",
+      "reverse": true,
+      "from": 133.34295597406242,
+      "to": 167.36587931175256,
+      "lengthM": 34.02292333769016,
+      "meshCount": 426,
+      "padsCount": 8,
+      "open": false
+    },
+    {
+      "id": "stone.311-span",
+      "sourcePath": "studio/examples/m02/jade-s43-return-middle-jade-rock-span.candidate.json",
+      "sha256": "eb53da9035a92ea20357b8306f8127861d825401b514560c0adb9e018a0d8a93",
+      "reverse": true,
+      "from": 167.36587931175256,
+      "to": 183.99446650108942,
+      "lengthM": 16.62858718933685,
+      "meshCount": 288,
+      "padsCount": 4,
+      "open": false
+    },
+    {
+      "id": "west-valley",
+      "sourcePath": "studio/examples/m02/jade-s43-return-west-valley.candidate.json",
+      "sha256": "5facea3abb9ea64946a540da6fd9d4b7fe66306dc7f3f2965092069c7c8c50d7",
+      "reverse": false,
+      "from": 183.99446650108942,
+      "to": 198.7613165446815,
+      "lengthM": 14.766850043592093,
+      "meshCount": 59,
+      "padsCount": 4,
+      "open": false
+    },
+    {
+      "id": "west-bridge",
+      "sourcePath": "studio/examples/m02/jade-s43-return-west-bridge-and-runoff.candidate.json",
+      "sha256": "3eae08026808b9051e1f5ad8a617ed39e56a3f3ac4c806d2cc7f747117fd05dd",
+      "reverse": false,
+      "from": 198.7613165446815,
+      "to": 205.51724393981257,
+      "lengthM": 6.7559273951310805,
+      "meshCount": 7,
+      "padsCount": 2,
+      "open": false
+    },
+    {
+      "id": "original-dock-portal",
+      "sourcePath": "studio/examples/m02/jade-s43-return-bridge-portal.candidate.json",
+      "sha256": "4b0e43ec6f89c0cf0a7637ae661b09fb0becfd253231770b3aca33bf2a5341da",
+      "reverse": false,
+      "from": 205.51724393981257,
+      "to": 227.83682629706038,
+      "lengthM": 22.319582357247818,
+      "meshCount": 14,
+      "padsCount": 2,
+      "open": false
+    }
+  ],
+  "lengthM": 227.83682629706038,
+  "structuralJoins": 11,
+  "support": {
+    "seams": [
+      {
+        "before": "jade-bank-south",
+        "after": "jade-bank-south-outer",
+        "oldPort": "m02.return.jade-bank-west.new-post",
+        "nextPort": "m02.return.jade-bank-south-outer.old-post",
+        "stationArcM": 8.808345032376161,
+        "xyz": [
+          128.3257591243933,
+          8.95,
+          206.7520523876488
+        ],
+        "seamGapM": 0,
+        "tangentDot": 0.9999999999999999,
+        "operatingState": "LOCKED_PENDING_PHYSICAL_RELEASE",
+        "nativeSteel": {
+          "checks": 16,
+          "missing": 0,
+          "maxErrorM": 0.00007980072498320334,
+          "passed": true
+        }
+      },
+      {
+        "before": "jade-bank-south-outer",
+        "after": "jade-bank-pine-gap",
+        "oldPort": "m02.return.jade-bank-south-outer.new-post",
+        "nextPort": "m02.return.jade-bank-pine-gap.old-post",
+        "stationArcM": 15.308314237223861,
+        "xyz": [
+          125.86519099839502,
+          9.4869312874841,
+          212.67292699900565
+        ],
+        "seamGapM": 0,
+        "tangentDot": 0.9999999999999999,
+        "operatingState": "LOCKED_PENDING_PHYSICAL_RELEASE",
+        "nativeSteel": {
+          "checks": 16,
+          "missing": 0,
+          "maxErrorM": 0.00010820233821867697,
+          "passed": true
+        }
+      },
+      {
+        "before": "jade-bank-pine-gap",
+        "after": "jade-buffer-bore",
+        "oldPort": "m02.return.jade-bank-pine-gap.new-post",
+        "nextPort": "m02.return.short-bore.pine-side",
+        "stationArcM": 20.294010937214384,
+        "xyz": [
+          125.83,
+          10.082,
+          217.62
+        ],
+        "seamGapM": 0,
+        "tangentDot": 1,
+        "operatingState": "LOCKED_PENDING_PHYSICAL_RELEASE",
+        "nativeSteel": {
+          "checks": 16,
+          "missing": 0,
+          "maxErrorM": 0.00007322931289671653,
+          "passed": true
+        }
+      },
+      {
+        "before": "jade-buffer-bore",
+        "after": "subgap-closure",
+        "oldPort": "m02.return.short-bore.west-sealed",
+        "nextPort": "m02.return.jade-fold-final.prior-short-bore",
+        "stationArcM": 30.605794969281717,
+        "xyz": [
+          119.08397332068135,
+          11.362,
+          224.0492552178515
+        ],
+        "seamGapM": 1.4210854715202004e-14,
+        "tangentDot": 1,
+        "operatingState": "LOCKED_PENDING_PHYSICAL_RELEASE",
+        "nativeSteel": {
+          "checks": 16,
+          "missing": 0,
+          "maxErrorM": 0.00006605184078217752,
+          "passed": true
+        }
+      },
+      {
+        "before": "subgap-closure",
+        "after": "deep-hollow",
+        "oldPort": "m02.return.jade-fold-final.hollow",
+        "nextPort": "m02.return.jade-fold-hollow.fold-toward-jade",
+        "stationArcM": 85.11424300435417,
+        "xyz": [
+          95.25632624068707,
+          11.302297760449719,
+          188.335517742136
+        ],
+        "seamGapM": 0,
+        "tangentDot": 1.0000000000000002,
+        "operatingState": "LOCKED_PENDING_PHYSICAL_RELEASE",
+        "nativeSteel": {
+          "checks": 16,
+          "missing": 0,
+          "maxErrorM": 0.00008696818351744406,
+          "passed": true
+        }
+      },
+      {
+        "before": "deep-hollow",
+        "after": "supported-fold",
+        "oldPort": "m02.return.jade-fold-hollow.middle",
+        "nextPort": "m02.return.jade-fold-bend.fold-toward-jade",
+        "stationArcM": 106.18967639608975,
+        "xyz": [
+          96.84927948722265,
+          12.822877521463951,
+          167.51376089736036
+        ],
+        "seamGapM": 0,
+        "tangentDot": 0.9999999999999998,
+        "operatingState": "LOCKED_PENDING_PHYSICAL_RELEASE",
+        "nativeSteel": {
+          "checks": 16,
+          "missing": 0,
+          "maxErrorM": 0.00022355711460114724,
+          "passed": true
+        }
+      },
+      {
+        "before": "supported-fold",
+        "after": "dry-approach",
+        "oldPort": "m02.return.jade-fold-bend.middle",
+        "nextPort": "m02.return.jade-fold-approach.fold-toward-jade",
+        "stationArcM": 133.34295597406242,
+        "xyz": [
+          116.9009782257982,
+          15.10972525846495,
+          153.15700311060024
+        ],
+        "seamGapM": 0,
+        "tangentDot": 1,
+        "operatingState": "LOCKED_PENDING_PHYSICAL_RELEASE",
+        "nativeSteel": {
+          "checks": 16,
+          "missing": 0,
+          "maxErrorM": 0.0001596013307571531,
+          "passed": true
+        }
+      },
+      {
+        "before": "dry-approach",
+        "after": "stone.311-span",
+        "oldPort": "m02.return.jade-fold-approach.middle",
+        "nextPort": "m02.return.middle-jade-rock-span.west",
+        "stationArcM": 167.36587931175256,
+        "xyz": [
+          150.74305683858617,
+          16.18265106642648,
+          151.36448955883492
+        ],
+        "seamGapM": 0,
+        "tangentDot": 1.0000000000000002,
+        "operatingState": "LOCKED_PENDING_PHYSICAL_RELEASE",
+        "nativeSteel": {
+          "checks": 16,
+          "missing": 0,
+          "maxErrorM": 0.00012455379962922342,
+          "passed": true
+        }
+      },
+      {
+        "before": "stone.311-span",
+        "after": "west-valley",
+        "oldPort": "m02.return.middle-jade-rock-span.east",
+        "nextPort": "m02.jade-s43.return.west-valley.west",
+        "stationArcM": 183.99446650108942,
+        "xyz": [
+          167.21900434766465,
+          14.257838829415986,
+          152.25508131608996
+        ],
+        "seamGapM": 0,
+        "tangentDot": 0.9999999999999998,
+        "operatingState": "LOCKED_PENDING_PHYSICAL_RELEASE",
+        "nativeSteel": {
+          "checks": 16,
+          "missing": 0,
+          "maxErrorM": 0.000724126935005176,
+          "passed": true
+        }
+      },
+      {
+        "before": "west-valley",
+        "after": "west-bridge",
+        "oldPort": "m02.jade-s43.return.west-valley.east",
+        "nextPort": "m02.jade-s43.return.bridge-west.01.west",
+        "stationArcM": 198.7613165446815,
+        "xyz": [
+          181.9463936660769,
+          14.876114834872386,
+          152.9112755938053
+        ],
+        "seamGapM": 0,
+        "tangentDot": 1.0000000000000002,
+        "operatingState": "LOCKED_PENDING_PHYSICAL_RELEASE",
+        "nativeSteel": {
+          "checks": 16,
+          "missing": 0,
+          "maxErrorM": 0.000007445573806774686,
+          "passed": true
+        }
+      },
+      {
+        "before": "west-bridge",
+        "after": "original-dock-portal",
+        "oldPort": "m02.jade-s43.return.bridge-west.01.east",
+        "nextPort": null,
+        "stationArcM": 205.51724393981257,
+        "xyz": [
+          188.66692469197702,
+          15.159054701776162,
+          152.28122581012715
+        ],
+        "seamGapM": 0,
+        "tangentDot": 0.9999999999999999,
+        "operatingState": "LOCKED_PENDING_PHYSICAL_RELEASE",
+        "nativeSteel": {
+          "checks": 16,
+          "missing": 0,
+          "maxErrorM": 0.0000011374950408815643,
+          "passed": true
+        }
+      }
+    ],
+    "failed": 0,
+    "meshUnique": 2515
+  },
+  "cut": {
+    "uniqueIndexCount": 133,
+    "identicalDeduplicated": 0,
+    "keyPolicy": "tileX,tileZ,triangle index; conflicting byte-distinct patches refuse build",
+    "manifest": [
+      [
+        "123,217:1",
+        "jade-buffer-bore"
+      ],
+      [
+        "123,218:0",
+        "jade-buffer-bore"
+      ],
+      [
+        "123,218:1",
+        "jade-buffer-bore"
+      ],
+      [
+        "123,219:0",
+        "jade-buffer-bore"
+      ],
+      [
+        "123,219:1",
+        "jade-buffer-bore"
+      ],
+      [
+        "124,217:0",
+        "jade-buffer-bore"
+      ],
+      [
+        "124,217:1",
+        "jade-buffer-bore"
+      ],
+      [
+        "124,218:0",
+        "jade-buffer-bore"
+      ],
+      [
+        "124,218:1",
+        "jade-buffer-bore"
+      ],
+      [
+        "124,219:0",
+        "jade-buffer-bore"
+      ],
+      [
+        "124,219:1",
+        "jade-buffer-bore"
+      ],
+      [
+        "125,217:0",
+        "jade-buffer-bore"
+      ],
+      [
+        "125,217:1",
+        "jade-buffer-bore"
+      ],
+      [
+        "125,218:0",
+        "jade-buffer-bore"
+      ],
+      [
+        "125,218:1",
+        "jade-buffer-bore"
+      ],
+      [
+        "125,219:0",
+        "jade-buffer-bore"
+      ],
+      [
+        "125,219:1",
+        "jade-buffer-bore"
+      ],
+      [
+        "126,217:0",
+        "jade-buffer-bore"
+      ],
+      [
+        "126,217:1",
+        "jade-buffer-bore"
+      ],
+      [
+        "126,218:0",
+        "jade-buffer-bore"
+      ],
+      [
+        "126,218:1",
+        "jade-buffer-bore"
+      ],
+      [
+        "126,219:0",
+        "jade-buffer-bore"
+      ],
+      [
+        "126,219:1",
+        "jade-buffer-bore"
+      ],
+      [
+        "127,217:0",
+        "jade-buffer-bore"
+      ],
+      [
+        "127,217:1",
+        "jade-buffer-bore"
+      ],
+      [
+        "127,218:0",
+        "jade-buffer-bore"
+      ],
+      [
+        "127,218:1",
+        "jade-buffer-bore"
+      ],
+      [
+        "127,219:0",
+        "jade-buffer-bore"
+      ],
+      [
+        "93,205:0",
+        "subgap-closure"
+      ],
+      [
+        "93,205:1",
+        "subgap-closure"
+      ],
+      [
+        "93,206:0",
+        "subgap-closure"
+      ],
+      [
+        "93,206:1",
+        "subgap-closure"
+      ],
+      [
+        "93,207:0",
+        "subgap-closure"
+      ],
+      [
+        "93,207:1",
+        "subgap-closure"
+      ],
+      [
+        "93,208:0",
+        "subgap-closure"
+      ],
+      [
+        "93,208:1",
+        "subgap-closure"
+      ],
+      [
+        "94,205:0",
+        "subgap-closure"
+      ],
+      [
+        "94,205:1",
+        "subgap-closure"
+      ],
+      [
+        "94,206:0",
+        "subgap-closure"
+      ],
+      [
+        "94,206:1",
+        "subgap-closure"
+      ],
+      [
+        "94,207:0",
+        "subgap-closure"
+      ],
+      [
+        "94,207:1",
+        "subgap-closure"
+      ],
+      [
+        "94,208:0",
+        "subgap-closure"
+      ],
+      [
+        "94,208:1",
+        "subgap-closure"
+      ],
+      [
+        "94,209:0",
+        "subgap-closure"
+      ],
+      [
+        "94,209:1",
+        "subgap-closure"
+      ],
+      [
+        "95,207:0",
+        "subgap-closure"
+      ],
+      [
+        "95,207:1",
+        "subgap-closure"
+      ],
+      [
+        "95,208:0",
+        "subgap-closure"
+      ],
+      [
+        "95,208:1",
+        "subgap-closure"
+      ],
+      [
+        "95,209:0",
+        "subgap-closure"
+      ],
+      [
+        "95,209:1",
+        "subgap-closure"
+      ],
+      [
+        "95,210:0",
+        "subgap-closure"
+      ],
+      [
+        "95,210:1",
+        "subgap-closure"
+      ],
+      [
+        "95,211:0",
+        "subgap-closure"
+      ],
+      [
+        "95,211:1",
+        "subgap-closure"
+      ],
+      [
+        "96,208:0",
+        "subgap-closure"
+      ],
+      [
+        "96,208:1",
+        "subgap-closure"
+      ],
+      [
+        "96,209:0",
+        "subgap-closure"
+      ],
+      [
+        "96,209:1",
+        "subgap-closure"
+      ],
+      [
+        "96,210:0",
+        "subgap-closure"
+      ],
+      [
+        "96,210:1",
+        "subgap-closure"
+      ],
+      [
+        "96,211:0",
+        "subgap-closure"
+      ],
+      [
+        "96,211:1",
+        "subgap-closure"
+      ],
+      [
+        "96,212:0",
+        "subgap-closure"
+      ],
+      [
+        "96,212:1",
+        "subgap-closure"
+      ],
+      [
+        "97,210:0",
+        "subgap-closure"
+      ],
+      [
+        "97,210:1",
+        "subgap-closure"
+      ],
+      [
+        "97,211:0",
+        "subgap-closure"
+      ],
+      [
+        "97,211:1",
+        "subgap-closure"
+      ],
+      [
+        "97,212:0",
+        "subgap-closure"
+      ],
+      [
+        "97,212:1",
+        "subgap-closure"
+      ],
+      [
+        "197,149:1",
+        "original-dock-portal"
+      ],
+      [
+        "197,150:0",
+        "original-dock-portal"
+      ],
+      [
+        "197,150:1",
+        "original-dock-portal"
+      ],
+      [
+        "198,149:0",
+        "original-dock-portal"
+      ],
+      [
+        "198,149:1",
+        "original-dock-portal"
+      ],
+      [
+        "198,150:0",
+        "original-dock-portal"
+      ],
+      [
+        "198,150:1",
+        "original-dock-portal"
+      ],
+      [
+        "199,149:0",
+        "original-dock-portal"
+      ],
+      [
+        "199,149:1",
+        "original-dock-portal"
+      ],
+      [
+        "199,150:0",
+        "original-dock-portal"
+      ],
+      [
+        "199,150:1",
+        "original-dock-portal"
+      ],
+      [
+        "199,151:0",
+        "original-dock-portal"
+      ],
+      [
+        "199,151:1",
+        "original-dock-portal"
+      ],
+      [
+        "200,149:0",
+        "original-dock-portal"
+      ],
+      [
+        "200,149:1",
+        "original-dock-portal"
+      ],
+      [
+        "200,150:0",
+        "original-dock-portal"
+      ],
+      [
+        "200,150:1",
+        "original-dock-portal"
+      ],
+      [
+        "200,151:0",
+        "original-dock-portal"
+      ],
+      [
+        "200,151:1",
+        "original-dock-portal"
+      ],
+      [
+        "200,152:0",
+        "original-dock-portal"
+      ],
+      [
+        "200,152:1",
+        "original-dock-portal"
+      ],
+      [
+        "201,149:0",
+        "original-dock-portal"
+      ],
+      [
+        "201,149:1",
+        "original-dock-portal"
+      ],
+      [
+        "201,150:0",
+        "original-dock-portal"
+      ],
+      [
+        "201,150:1",
+        "original-dock-portal"
+      ],
+      [
+        "201,151:0",
+        "original-dock-portal"
+      ],
+      [
+        "201,151:1",
+        "original-dock-portal"
+      ],
+      [
+        "201,152:0",
+        "original-dock-portal"
+      ],
+      [
+        "201,152:1",
+        "original-dock-portal"
+      ],
+      [
+        "202,150:0",
+        "original-dock-portal"
+      ],
+      [
+        "202,150:1",
+        "original-dock-portal"
+      ],
+      [
+        "202,151:0",
+        "original-dock-portal"
+      ],
+      [
+        "202,151:1",
+        "original-dock-portal"
+      ],
+      [
+        "202,152:0",
+        "original-dock-portal"
+      ],
+      [
+        "202,152:1",
+        "original-dock-portal"
+      ],
+      [
+        "203,151:0",
+        "original-dock-portal"
+      ],
+      [
+        "203,151:1",
+        "original-dock-portal"
+      ],
+      [
+        "203,152:0",
+        "original-dock-portal"
+      ],
+      [
+        "203,152:1",
+        "original-dock-portal"
+      ],
+      [
+        "204,151:0",
+        "original-dock-portal"
+      ],
+      [
+        "204,151:1",
+        "original-dock-portal"
+      ],
+      [
+        "204,152:0",
+        "original-dock-portal"
+      ],
+      [
+        "204,152:1",
+        "original-dock-portal"
+      ],
+      [
+        "205,151:1",
+        "original-dock-portal"
+      ],
+      [
+        "205,152:0",
+        "original-dock-portal"
+      ],
+      [
+        "205,152:1",
+        "original-dock-portal"
+      ],
+      [
+        "206,151:0",
+        "original-dock-portal"
+      ],
+      [
+        "206,151:1",
+        "original-dock-portal"
+      ],
+      [
+        "206,152:0",
+        "original-dock-portal"
+      ],
+      [
+        "206,152:1",
+        "original-dock-portal"
+      ],
+      [
+        "207,151:0",
+        "original-dock-portal"
+      ],
+      [
+        "207,151:1",
+        "original-dock-portal"
+      ],
+      [
+        "207,152:0",
+        "original-dock-portal"
+      ],
+      [
+        "207,152:1",
+        "original-dock-portal"
+      ],
+      [
+        "208,151:0",
+        "original-dock-portal"
+      ],
+      [
+        "208,151:1",
+        "original-dock-portal"
+      ],
+      [
+        "208,152:0",
+        "original-dock-portal"
+      ],
+      [
+        "208,152:1",
+        "original-dock-portal"
+      ],
+      [
+        "209,151:0",
+        "original-dock-portal"
+      ],
+      [
+        "209,151:1",
+        "original-dock-portal"
+      ],
+      [
+        "209,152:0",
+        "original-dock-portal"
+      ]
+    ]
+  },
+  "baseline": {
+    "terrainSha256": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+    "stockPlotSha256": "668bf91d20cbac07bb8be8f83ac0a1e66d007adf24ed2c02a142b152d8b793fe",
+    "districtSurfaceInProduction": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+    "originalWaterWitnessInReceipt": "8b1d6f210044e50b3dde0d760ab8f803b54a84dc8e8ab0c0c712d799d07d1645",
+    "routeSamplesWaterDigest": "41d248a6cf33921c336b5d4e79a7aa83e04ea51e7836206b73aec9fd04843acd",
+    "frozenStockTree": true,
+    "isolatedPriorSceneryMoves": [
+      {
+        "id": "stone.495",
+        "old": [
+          207.10655,
+          14.972709389999988,
+          154.55286
+        ],
+        "next": [
+          208.56972741512095,
+          8.83183834893204,
+          161.90874960302423
+        ],
+        "distanceM": 7.499999999999994,
+        "native": {
+          "radiusM": 3.372104,
+          "fromY": [
+            13.972709389999988,
+            18.260510789999987
+          ],
+          "toY": [
+            7.83183834893204,
+            12.11963974893204
+          ]
+        },
+        "note": "Pinned ordinary plot stone, not an old station/interaction. Preserve asset identity; only in isolated mount must both scenery instance and its streamed native collider move. Default terrain unchanged."
+      }
+    ],
+    "originalProductionMapsNotWritten": true
+  },
+  "stops": {
+    "keepInstalledJadeFront": {
+      "sourceReceiptSha256": "62a47ef26285af698672701f9769e11393c0055d0a75ab5c20aebf82d3218dde",
+      "currentProductionChainArcM": 3.658004,
+      "preservedBox": {
+        "xyz": [
+          125.84867753614482,
+          10.504799891076235,
+          215.83577614803022
+        ],
+        "sizeM": [
+          0.18,
+          0.95,
+          1.58
+        ],
+        "localFrame": "jade old sampler reverse tip at s1.72, rail up offset+.65"
+      },
+      "closedOriginalFallback": {
+        "immutableFormerTail": [
+          136,
+          8.62,
+          203.62
+        ],
+        "chooser": "stock old.at(.19) plus rail-up 0.65m when bank mount withheld",
+        "notRemovedFromOldPackage": true
+      },
+      "colliderPolicy": "DO NOT REMOVE; original port green only in later isolated proven mount",
+      "retainsNativeTree": true
+    },
+    "middleExperiment": {
+      "dockProof": "e563c7d195879f977c90d0d01a6acf793589ca77",
+      "eastOperationalStop": "existing physical portal end, unchanged",
+      "westExistingGateNeverRemoved": true
+    },
+    "eastExterior": {
+      "xyz": [
+        210.86956793309892,
+        16.0938041879916,
+        150.19972800627198
+      ],
+      "proposalOnly": true,
+      "doNotInventPermission": true
+    }
+  },
+  "blockedClearance": {
+    "ordinaryRecordId": "world.plots.plants[490]",
+    "productionCollider": "legacy.nature.3,6",
+    "center": [
+      124.89785,
+      11.655252949999998,
+      216.80826
+    ],
+    "expectedCenter": [
+      124.8978500366211,
+      11.655253410339355,
+      216.80825805664062
+    ],
+    "halfHeightM": 3.432675,
+    "radiusM": 0.46684380000000003,
+    "prodSavedStopArcM": 3.107100428387742,
+    "prodLookaheadM": [
+      3.107100428387742,
+      1.8571004283877421
+    ],
+    "nativeFirstInSameLookahead": {
+      "s": 2.995735743388753,
+      "toi": 0.4454587399959564
+    },
+    "pineGeometryArcAtFirstHitM": 1.9899609566017702,
+    "fullHostShell": {
+      "halfLengthM": 1.7,
+      "halfWidthM": 1.145,
+      "bottomM": 0.352,
+      "topM": 2.56,
+      "marginM": 0.022
+    },
+    "sourceReceiptSha256": "c556a63df0722da83b6d3eebec13646df17f6340978cb765089636efd27289bb",
+    "state": "HOLD. Do not remove stock trunk or safety stop."
+  },
+  "externalProtectedObject": {
+    "id": "cw-loft",
+    "asset": "ws_v01b_cottage_loft_s101_col.glb",
+    "boxPart0Based": 36,
+    "nativeXYZ": [
+      326.16723633,
+      22.82746696,
+      108.5912323
+    ],
+    "extentM": [
+      3.9554,
+      0.14,
+      5.4
+    ],
+    "yawDeg": -84,
+    "stopS": 260.06826,
+    "move": false,
+    "productScope": "EAST SEPARATE; record only, no geometry written"
+  },
+  "crossHostAdditionalHolds": [
+    {
+      "id": "vertical-rock-span-seam",
+      "obstacles": [
+        "m02.mid-jade.rock-span.head.4.0.53",
+        "m02.return.second-west.head.0"
+      ],
+      "scope": "independent actual host shell aggregation; vertical curve clearance not yet remediated"
+    },
+    {
+      "id": "jade-short-bore-sidewall",
+      "obstacles": [
+        "m02.jade.short-bore.wall-l"
+      ],
+      "scope": "independent actual host shell aggregation; true covered bore clearance not yet remediated"
+    },
+    {
+      "id": "stormwater-discharge",
+      "scope": "outfall and full route rain vs old S4 not admitted"
+    }
+  ],
+  "authorization": {
+    "closedSockets": true,
+    "enableDispatch": false,
+    "links": [],
+    "loopCount": 0,
+    "defaultMutation": false,
+    "android": "NOT RUN",
+    "browserAggregate": "NOT RUN"
+  }
+}

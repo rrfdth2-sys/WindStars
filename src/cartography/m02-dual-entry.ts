@@ -6,7 +6,10 @@ import {bindM02Maps} from "./m02-atlas-mount";
 const manual=import.meta.env.VITE_WS_U01_G_MANUAL_LIFT==="1";
 export async function mountM02Landscape(){
  if(manual)(await import("./m02-loaded-field-preview")).mountM02Landscape();
- else baseLandscape();
+ else{
+   baseLandscape();
+   if(import.meta.env.VITE_WS_U01_WEST_CHAIN)await (await import("./m02-west-chain-scene")).prepareWestChain();
+ }
 }
 export async function openM02WorldRail(host:Parameters<typeof creekwind>[0]){
   const g=import.meta.env.VITE_WS_U01_G==="1";
