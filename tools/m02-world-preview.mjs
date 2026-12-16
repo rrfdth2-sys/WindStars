@@ -42,6 +42,12 @@ try{
   assert.equal(sha(read("studio/examples/m02/"+works)),"71a327b36555d3aeaa1c454c524d175e66b63a0b9398a961216e738c8d71f1b2");
  }
  const dual=process.env.WS_M02_DUAL==="1";
+ const jadeReturn=process.env.WS_M02_JADE_RETURN==="1";
+ if(jadeReturn){
+   assert.equal(sha(read("studio/examples/m02/jade-west-return.geometry.json")),"eaf0f42e487020db147b57a55323ddda6f3909fe6bb9bebd9120bd437d64b300");
+   assert.equal(sha(read("studio/examples/m02/jade-south.route.json")),"237d6e3c65f05d909bd05c1368dfd6e29682e9cdbc2180e6f21c576946f86f9a");
+   assert.equal(sha(read("studio/examples/m02/jade-south.earthwork.json")),"43150d9fe463c9d71f8a05d5b0ef62fc655a1ddd002aa56d54c7ecd50b81b4d3");
+ }
  const jadeRoute="237d6e3c65f05d909bd05c1368dfd6e29682e9cdbc2180e6f21c576946f86f9a",jadeWorks="43150d9fe463c9d71f8a05d5b0ef62fc655a1ddd002aa56d54c7ecd50b81b4d3";
  if(dual){
    assert(through&&!mode);
@@ -49,6 +55,7 @@ try{
    assert.equal(sha(read("studio/examples/m02/jade-south.earthwork.json")),jadeWorks);
  }
  const receipt={scope:"ISOLATED WEB ONLY",source:{world:expectedField,earlierWeb:expectedWeb,
+   jadeReturn, ...(jadeReturn?{jadeGeometry:sha(read("studio/examples/m02/jade-west-return.geometry.json"))}:{}),
    route:sha(read("studio/examples/m02/"+route)),surveyedWorks:sha(read("studio/examples/m02/"+works)),
    ...(mode?{template:mode,obstruction:process.env.WS_M02_TEMPLATE_OBSTRUCTION==="1"}:through?{
     isolatedThrough:true,...(dual?{dual:true,jadeRoute,jadeWorks}:{}),originalRoute:sha(read("studio/examples/m02/creekwind-south.route.json")),
