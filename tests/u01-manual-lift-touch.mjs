@@ -259,7 +259,10 @@ async function loadedLiftJourney(){
    const saved=await page.evaluate(({candidateSlot,saveKey})=>({official:localStorage.getItem(saveKey),own:sessionStorage.getItem(candidateSlot),ordinary:sessionStorage.getItem("windstars.u01."+saveKey)}),{candidateSlot,saveKey});
    assert.equal(saved.official,JSON.stringify({...fixture,visits:["windstars.test.unmodified"]}));
    assert(saved.own);assert.equal(saved.ordinary,JSON.stringify({...fixture,visits:["windstars.test.prior-u01"]}));
-   log("published original three stations, shared cart and one-way physical branch refusal",{offered,forwardSeam:at.seam,reverseSeam:back.seam,foot,midFoot});
+   const own=JSON.parse(saved.own);
+   assert.equal(own.position.region,"windstars.base.network.creekwind");
+   assert.equal(own.position.layer,"L0");
+   log("published original three stations, shared cart, fixed seam and preserved existing Creekwind ID",{offered,forwardSeam:at.seam,reverseSeam:back.seam,foot,midFoot,savedRegion:own.position.region});
    report.result="PASS exact U01 optional full original high-side service, same cart into South Field and through seam again";
    report.saveIsolation="PASS ordinary save untouched; dedicated optional session";
    flush();return;
