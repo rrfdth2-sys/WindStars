@@ -1,0 +1,206 @@
+{
+  "schema": "windstars.m02.return.upper-throat-candidate.v1",
+  "status": "HOLD",
+  "host": "NOT RUN",
+  "sources": {
+    "terrain": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+    "lift": "855bdc1f1ab92851ec12696c6cce466111e628f85b4bc2c8eb363c727dc0881d"
+  },
+  "scope": "Unregistered Forge geometric candidate, not a new transport edge in production.",
+  "turn": {
+    "stableId": "m02.return.upper.14.turnout",
+    "existingEdgeKept": "m02.meadow-jade.upper.14",
+    "branchId": "m02.return.upper.14.west.branch",
+    "gaugeM": 1.06,
+    "branchPoints": [
+      [
+        227.82207011321813,
+        29.299080663837678,
+        170
+      ],
+      [
+        227.82207011321813,
+        29.879089088192288,
+        174
+      ],
+      [
+        225.06207011321814,
+        29.760365572966606,
+        178
+      ],
+      [
+        225.06207011321814,
+        29.484693336333848,
+        182
+      ]
+    ],
+    "lengthM": 12.397188450712004,
+    "grade": 0.14500210608865238,
+    "minRadiusM": 8.652603349902778,
+    "tangentDot": 0.999999999958161,
+    "positionFitM": 0.00045315993910922226,
+    "sharedThroat": {
+      "owner": "existing upper track; leave existing geometry unchanged in this stage",
+      "noParallelRailMountBeforePhysicalFork": true,
+      "requireSinglePhysicalTurnoutAndAbsoluteRouteLock": true
+    },
+    "support": {
+      "newPadCandidates": [
+        {
+          "id": "m02.return.upper.14.pier.176",
+          "centre": [
+            225.39207011321813,
+            176
+          ],
+          "padPlanM": [
+            1.1,
+            1.1
+          ],
+          "heightBandM": [
+            28.10253186997653,
+            29.592767247956022
+          ],
+          "highestActualRockM": 28.760498746126128,
+          "footingProbeCount": 9,
+          "minStockOldPadSurfaceGapM": 1.5638360459266125,
+          "status": "measured pad candidate, not a mounted foundation"
+        },
+        {
+          "id": "m02.return.upper.14.pier.182",
+          "centre": [
+            224.01207011321813,
+            182
+          ],
+          "padPlanM": [
+            1.1,
+            1.1
+          ],
+          "heightBandM": [
+            23.164359518756992,
+            29.364693336333847
+          ],
+          "highestActualRockM": 27.15496713761823,
+          "footingProbeCount": 9,
+          "minStockOldPadSurfaceGapM": 2.8557976535055807,
+          "status": "measured pad candidate, not a mounted foundation"
+        }
+      ],
+      "commonSupportCandidateOldPierS": 38,
+      "minimumScreenSlope": 0,
+      "maxGroundAboveDatumM": 0,
+      "maxDatumAboveGroundM": 4.491,
+      "buildAndLoadTest": "NOT RUN"
+    },
+    "authority": {
+      "routeConnections": [],
+      "allowNewRoute": false,
+      "protectedStandingStopOffsetM": 3.55,
+      "existingApproachSampleOldSM": 34.84550925220093,
+      "require": [
+        "Two physically measured seated positions",
+        "Lock and pose independent",
+        "Occupied throat prohibits motion",
+        "Unknown feedback or mismatched route => no movement grant"
+      ],
+      "explicitlyUnverified": [
+        "physical frog fit",
+        "existing high-deck capacity",
+        "movable tongue and lock aligned",
+        "bidirectional gameplay"
+      ]
+    }
+  },
+  "negatives": [
+    {
+      "z0": 162,
+      "side": -1,
+      "invalid": "Error: rail: grade or curvature out of bounds: m02.north-return.upper-approach.survey"
+    },
+    {
+      "z0": 162,
+      "side": 1,
+      "invalid": "Error: rail: grade or curvature out of bounds: m02.north-return.upper-approach.survey"
+    }
+  ],
+  "screenedSite": {
+    "z0": 170,
+    "side": "west",
+    "dY": 0.186,
+    "joinPoint": [
+      227.82207011321813,
+      29.299080663837678,
+      170
+    ],
+    "existingEdge": "m02.meadow-jade.upper.14",
+    "fitM": 12.397188450712004,
+    "branchPoints": [
+      [
+        227.82207011321813,
+        29.299080663837678,
+        170
+      ],
+      [
+        227.82207011321813,
+        29.879089088192288,
+        174
+      ],
+      [
+        225.06207011321814,
+        29.760365572966606,
+        178
+      ],
+      [
+        225.06207011321814,
+        29.484693336333848,
+        182
+      ]
+    ],
+    "maxDatumAboveGroundM": 4.491,
+    "cutM": 0,
+    "protectedProbe": 0,
+    "wet": 0,
+    "blockersInSweep": [],
+    "padSections": [
+      {
+        "z": 170,
+        "suitable": [
+          -1.05,
+          0
+        ]
+      },
+      {
+        "z": 173,
+        "suitable": [
+          -1.05,
+          0,
+          1.05
+        ]
+      },
+      {
+        "z": 176,
+        "suitable": [
+          -1.05,
+          0,
+          1.05
+        ]
+      },
+      {
+        "z": 179,
+        "suitable": [
+          -1.05,
+          0,
+          1.05
+        ]
+      },
+      {
+        "z": 182,
+        "suitable": [
+          -1.05,
+          0,
+          1.05
+        ]
+      }
+    ],
+    "policy": "only a geometric approach to an internal rail; no route authorization"
+  }
+}
