@@ -1,0 +1,231 @@
+{
+  "schema": "windstars.m02.jade-west-return.production-touch.v1",
+  "status": "HOLD timed out in software WebGL before crossing; no collision stop observed",
+  "candidateSource": "e23db6fa25ccd4c80a834c8d0b36db700527583f",
+  "build": {
+    "scope": "ISOLATED WEB ONLY",
+    "source": {
+      "world": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+      "earlierWeb": "7018579ea37abc4e4d3e8cd30276fe41e3ceaf8f12e7c5b17925ddaa158d92d7",
+      "jadeReturn": true,
+      "jadeGeometry": "eaf0f42e487020db147b57a55323ddda6f3909fe6bb9bebd9120bd437d64b300",
+      "route": "01af9ed62078c029e11bfd8a07ad72c369e1d1c43675b3fe5d9fff90faa91c0f",
+      "surveyedWorks": "608833946ec505734f42bc4bec630bf36076318c0095e8411c67459154be0c6f"
+    },
+    "result": {
+      "files": 77,
+      "bytes": 20800576,
+      "sha256": "ea40815991067fc29aad77ddbcea16f27e2a02afa48e7768f2e9eb63f680b5e9"
+    },
+    "android": "NOT RUN",
+    "signing": "NOT RUN"
+  },
+  "failedBootAndControls": [
+    {
+      "web": "7c2a7ff66d0a249e81b1b53c90045b9ba909cd694bc4f17313f0b36e9f696ec9",
+      "error": "AssertionError [ERR_ASSERTION]: 加载失败 · Error: 未注册、已失效或版本不匹配的轨口：m02.jade-south:m02.jade-south.level.west\n\nundefined !== '1'\n\n    at boot (tests/m02-jade-west-return-touch.mjs:149:9)\n    at async tests/m02-jade-west-return-touch.mjs:165:2",
+      "lastState": {
+        "s": null,
+        "v": null,
+        "p": [],
+        "cart": [],
+        "sceneOwners": [],
+        "active": null,
+        "cruise": null,
+        "board": false,
+        "ground": false,
+        "collider": false,
+        "target": null,
+        "queries": null,
+        "revision": null,
+        "actualFixedMotion": [],
+        "seam": [],
+        "blocker": null,
+        "protectedWater": null,
+        "buildWaterBridge": null
+      }
+    },
+    {
+      "web": "e334997daf9e8b53a930db08e32e961e8cfecc7f7cfc66e01f0bfc745deb3b66",
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ 'm02.jade-west-return.bank'\n- 'm02.jade-south.west'\n            ^\n\n    at tests/m02-jade-west-return-touch.mjs:168:9",
+      "lastState": {
+        "x": 141.03,
+        "s": 5.03,
+        "v": 0,
+        "p": [
+          165.38,
+          8.0671,
+          196
+        ],
+        "cart": [
+          141.03,
+          8.62,
+          203.62
+        ],
+        "sceneOwners": [],
+        "active": null,
+        "phase": "walk",
+        "cruise": "off",
+        "board": false,
+        "station": "m02.jade-west-return.bank",
+        "ground": true,
+        "collider": true,
+        "target": null,
+        "queries": 0,
+        "revision": 0,
+        "actualFixedMotion": [
+          0,
+          0
+        ],
+        "seam": [
+          6,
+          0.000227
+        ],
+        "blocker": null,
+        "protectedWater": "8b1d6f210044e50b3dde0d760ab8f803b54a84dc8e8ab0c0c712d799d07d1645",
+        "buildWaterBridge": null,
+        "label": ""
+      }
+    }
+  ],
+  "attempt": {
+    "events": [
+      {
+        "name": "no boarding from old jade-trail; one source cart, physically mounted seam",
+        "x": 170.6,
+        "s": 34.68498,
+        "v": 0,
+        "p": [
+          165.38,
+          8.0671,
+          196
+        ],
+        "cart": [
+          170.6,
+          8.12,
+          204.4
+        ],
+        "sceneOwners": [],
+        "active": null,
+        "phase": "walk",
+        "cruise": "off",
+        "board": false,
+        "station": "m02.jade-south.west",
+        "ground": true,
+        "collider": true,
+        "target": null,
+        "queries": 0,
+        "revision": 0,
+        "actualFixedMotion": [
+          0,
+          0
+        ],
+        "seam": [
+          6,
+          0.000227
+        ],
+        "blocker": null,
+        "protectedWater": "8b1d6f210044e50b3dde0d760ab8f803b54a84dc8e8ab0c0c712d799d07d1645",
+        "buildWaterBridge": null,
+        "label": ""
+      },
+      {
+        "name": "old Jade West real boarding",
+        "x": 170.6,
+        "s": 34.68498,
+        "v": 0,
+        "p": [
+          170.42,
+          9.119,
+          204.4
+        ],
+        "cart": [
+          170.6,
+          8.12,
+          204.4
+        ],
+        "sceneOwners": [],
+        "active": null,
+        "phase": "ride",
+        "cruise": "off",
+        "board": false,
+        "station": "m02.jade-south.west",
+        "ground": true,
+        "collider": false,
+        "target": null,
+        "queries": 20,
+        "revision": 1,
+        "actualFixedMotion": [
+          0,
+          0
+        ],
+        "seam": [
+          6,
+          0.000227
+        ],
+        "blocker": null,
+        "protectedWater": "8b1d6f210044e50b3dde0d760ab8f803b54a84dc8e8ab0c0c712d799d07d1645",
+        "buildWaterBridge": null,
+        "label": "0.00 m/s · 前进"
+      }
+    ],
+    "lastState": {
+      "x": 168.49008,
+      "s": 32.57506,
+      "v": -1.24533,
+      "p": [
+        168.31008,
+        9.119,
+        204.4
+      ],
+      "cart": [
+        168.49008,
+        8.12,
+        204.4
+      ],
+      "sceneOwners": [],
+      "active": null,
+      "phase": "ride",
+      "cruise": "off",
+      "board": false,
+      "station": "",
+      "ground": true,
+      "collider": false,
+      "target": "m02.jade-west-return.bank",
+      "queries": 1593,
+      "revision": 1,
+      "actualFixedMotion": [
+        137,
+        0.02083333
+      ],
+      "seam": [
+        648,
+        0.000227
+      ],
+      "blocker": null,
+      "protectedWater": "8b1d6f210044e50b3dde0d760ab8f803b54a84dc8e8ab0c0c712d799d07d1645",
+      "buildWaterBridge": null,
+      "label": "1.25 m/s · 自动前往 栖月西岸"
+    },
+    "uncompleted": "AssertionError [ERR_ASSERTION]: cross old to new geometry beyond seam: {\"x\":168.49008,\"s\":32.57506,\"v\":-1.24533,\"p\":[168.31008,9.119,204.4],\"cart\":[168.49008,8.12,204.4],\"sceneOwners\":[],\"active\":null,\"phase\":\"ride\",\"cruise\":\"off\",\"board\":false,\"station\":\"\",\"ground\":true,\"collider\":false,\"target\":\"m02.jade-west-return.bank\",\"queries\":1593,\"revision\":1,\"actualFixedMotion\":[137,0.02083333],\"seam\":[648,0.000227],\"blocker\":null,\"protectedWater\":\"8b1d6f210044e50b3dde0d760ab8f803b54a84dc8e8ab0c0c712d799d07d1645\",\"buildWaterBridge\":null,\"label\":\"1.25 m/s · 自动前往 栖月西岸\"}\n    at waitState (tests/m02-jade-west-return-touch.mjs:126:3)\n    at async tests/m02-jade-west-return-touch.mjs:180:2",
+    "browserFaults": [],
+    "oldRoadTouch": true,
+    "wallBudgetRealS": 28,
+    "observedFixedSteps": 137,
+    "nominalFixedHz": 60
+  },
+  "nextReplay": {
+    "mode": "normal isolated saved platform-side position only before boot",
+    "env": {
+      "WS_M02_RETURN_START": "old-platform-save",
+      "WS_M02_RETURN_WALL_SCALE": 8,
+      "CHROMIUM_BIN": "/path/to/chromium"
+    },
+    "test": "node tests/m02-jade-west-return-touch.mjs <pinned-holder-web> <pinned-districts.json> <new evidence directory>",
+    "preserve": "Do not change simulation, route geometry, gate, saved province or frozen content to fix test wall timeout."
+  },
+  "android": "NOT RUN",
+  "fullGameRoundTrip": "NOT RUN past outbound seam",
+  "signing": "NOT RUN",
+  "futureWest": "CLOSED, no network loop claim"
+}
