@@ -173,7 +173,14 @@ function journey(){
  assert.equal(q.schema,'windstars.u01.village-touch/1');
  assert.equal(q.status,'PASS one continuous production Web journey');
  assert(!q.failure&&!q.pending&&q.release==='HOLD'&&q.android==='NOT RUN');
- assert.equal(q.observer,digest('tests/u01-village-touch.mjs'));
+ // The new optional B26 replay adapts only startup and storage. Previously
+ // frozen F evidence must match the *entire* original receipt and original
+ // observer, not a changed replay script or a similar-looking result.
+ const lockedF='d4865ca0f032a103401bc6422f8b3fac722b19bf184e45e67ac6cb4238634b97';
+ if(digest(stem+'.json')===lockedF){
+  assert.deepEqual(q,pinned('checks/u01/continuous-f.json',lockedF));
+  assert.equal(q.observer,'8ccb8856e04191ee663c856a08711108cfb972d1c42e9474fedf318f52a587ab');
+ }else assert.equal(q.observer,digest('tests/u01-village-touch.mjs'));
  const raw=read(stem+'-trace.json');
  assert.equal(q.upstream,sight.source);
  assert.equal(q.entry,'https://appassets.androidplatform.net/index.html');

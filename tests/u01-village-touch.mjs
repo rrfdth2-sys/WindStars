@@ -13,11 +13,16 @@ import { chromium } from "playwright";
 
 const origin = "https://appassets.androidplatform.net";
 const endpoint = "/__windstars_installed_build.json";
-const slot = "windstars.u01.windstars.save.2";
+// Optional B25_SIGNED and B26_V2_UNSIGNED after WORK FIELD TAKE.
+// The archive path never uses the original settings-import test route.
+import {readJourneyArchives,savedOnB25,watchCopy,observerPath,persistentSlot} from './u01-v2-journey-start.mjs';
+assert([5,7].includes(process.argv.length));
+const archives=process.argv.length===7?readJourneyArchives(process.argv[5],process.argv[6]):null;
+const slot=archives?persistentSlot:"windstars.u01.windstars.save.2";
 const hash = bytes => createHash("sha256").update(bytes).digest("hex");
 const mime={html:"text/html",js:"application/javascript",css:"text/css",json:"application/json",
   glb:"model/gltf-binary",wasm:"application/wasm",ktx2:"image/ktx2"};
-const read = p=>p.evaluate(k=>JSON.parse(sessionStorage.getItem(k)),slot);
+const read = p=>p.evaluate(({k,durable})=>JSON.parse((durable?localStorage:sessionStorage).getItem(k)),{k:slot,durable:!!archives});
 const frames = (p,n)=>p.evaluate(k=>new Promise(resolve=>{
   const times=[];
   function next(t) {times.push(t); if(times.length<=k)requestAnimationFrame(next);
@@ -91,7 +96,9 @@ export async function nativeSession(profile,dir,metadata,{deviceScaleFactor=1}={
       }
       const name=url.pathname.slice(1);
       try {
-        const bytes=readFileSync(join(dir,name));
+        if(dir instanceof Map&&name===observerPath)return route.fulfill({contentType:'text/html',body:'<!doctype html><title>Storage witness</title>'});
+        const bytes=dir instanceof Map?dir.get(name):readFileSync(join(dir,name));
+        assert(bytes,'missing asset '+name);
         names.add(name);
         return await route.fulfill({body:bytes,headers:{"Cache-Control":"no-store"},
           contentType:mime[name.split(".").at(-1)]??"application/octet-stream"});
@@ -113,13 +120,13 @@ export async function nativeSession(profile,dir,metadata,{deviceScaleFactor=1}={
 // Exact frozen input and the B25 survey. No relay to a DEV server.
 const [work,districtFile,take] = process.argv.slice(2);
 assert(/^[a-z][a-z0-9-]{1,31}$/.test(take??'')&&process.env.CHROMIUM);
-const dpr=.5,root=join(work,"village-"+take),newRoot=join(work,"web-f");
+const dpr=.5,root=join(work,"village-"+take),newRoot=archives?.to.files??join(work,"web-f");
 const versionName="0.4.0",versionCode=26;
 const json=f=>JSON.parse(readFileSync(f));
 const scope=json('checks/u01/scope-f.json');
 assert.equal(hash(readFileSync('checks/u01/scope-f.json')),'9c40149e9b6ec6454625dba9de40face7c5cff94508ed3c331417186de037dea');
-const build={web:scope.web,activation:origin+"/index.html",upstream:"234b9dc59b88befce09c1df23ac5657ecd13f4ed"};
-const inventory=readdirSync(newRoot,{recursive:true}).sort().flatMap(name=>{
+const build={web:archives?.to.web??scope.web,activation:origin+"/index.html",upstream:archives?"edab8636b52ca7d9e024aae40f2772168fdb49bb":"234b9dc59b88befce09c1df23ac5657ecd13f4ed"};
+const inventory=archives?.to.inventory??readdirSync(newRoot,{recursive:true}).sort().flatMap(name=>{
  const file=join(newRoot,name),s=lstatSync(file);
  assert(s.isFile()||s.isDirectory());
  return s.isFile()?[{name,bytes:s.size,sha256:hash(readFileSync(file))}]:[];
@@ -175,7 +182,7 @@ assert.equal(seed.region, legacy);
 // weakening the existing swept capsule or moving the character via test code.
 const fieldManifest = inventory.filter((r) => /^v01f\/g\/[a-f0-9]{64}\.json$/.test(r.name));
 assert.equal(fieldManifest.length, 1);
-const fieldBatch = json(join(newRoot, fieldManifest[0].name));
+const fieldBatch = archives?JSON.parse(newRoot.get(fieldManifest[0].name)):json(join(newRoot, fieldManifest[0].name));
 const gate = fieldBatch.instances.find((r) => r.instanceId === "creekwind/cw-crop-gate");
 const gateModel = fieldBatch.models[gate.modelId];
 assert.equal(gateModel.local.asset_type, "fence_gate");
@@ -194,17 +201,18 @@ const closeStance = gateWorld([0.15, 0.86]);
 
 
 const phase = {
-  schema: "windstars.u01.village-touch/1",
+  schema: archives?"windstars.u01.village-touch-archive/1":"windstars.u01.village-touch/1",
+  ...(archives?{archive:archives.proof}:{}),
   entry: build.activation,
   web: build.web,
   upstream: build.upstream,
   privateScope: "LOCAL UNSIGNED ONLY",
   terrain: summary.extension,
-  stageStyle: "U01-F private candidate; 38 B25 assets plus 3 local exterior shells",
+  stageStyle: archives?"U01-V2 unsigned archive; same 38 B25 assets and three private local shells":"U01-F private candidate; 38 B25 assets plus 3 local exterior shells",
   observer: hash(readFileSync(new URL(import.meta.url))),
   endpoint: { kind:"stand-in; check against unsigned badging",versionName,versionCode },
   testHost: { viewportCSS: [844, 390], deviceScaleFactor: dpr, engine: "Chromium SwiftShader; not Android performance evidence" },
-  method:
+  method:archives?"Direct Web entry from archive; automatic v2 copy, one uninterrupted map, native CDP touch and read-only public radar transforms":
     "native CDP touch and read-only public radar transform; one world and no pause/warp after importing one synthetic v2 old-world slot",
   legs: [],
   house: [],
@@ -222,6 +230,7 @@ const flush = (fresh = false) =>
   });
 flush(true);
 const profile = mkdtempSync(".studio-build/.u01-continuous-profile-");
+let finishAudit;
 let ctx,
   page,
   cdp,
@@ -231,58 +240,73 @@ const ready = (p) =>
     timeout: 180000,
   });
 try {
-  const n = await nativeSession(profile, newRoot, { versionName, versionCode }, { deviceScaleFactor: dpr });
+  const previous=archives?await savedOnB25(archives,profile,seed,nativeSession,dpr,ready):null;
+  const n = await nativeSession(profile, newRoot, archives?.to.metadata??{ versionName, versionCode }, { deviceScaleFactor: dpr });
   ctx = n.ctx;
   page = n.p;
   const p = page;
+  let data,prior;
+  if(archives){
+    finishAudit=await watchCopy(n,previous,phase);
+    data=previous.slot;prior=[previous.state["windstars.save.2"],previous.state["windstars.backup.import"]];
+    phase.seedPayload=hash(prior[0]);
+  }
   await p.goto(build.activation, { waitUntil: "domcontentloaded" });
   await ready(p);
-  const boot = await saveViaUI(p);
-  const data = {
-    ...boot,
-    position: seed,
-    prefs: {
-      ...boot.prefs,
-      quality: 0,
-      adaptive: false,
-      shake: false,
-      blur: false,
-    },
-    clock: { ...boot.clock, flow: false, hour: 10.5 },
-  };
-  assert.equal(data.saveSchemaVersion, 2);
-  const payload = JSON.stringify(data);
-  phase.seedPayload = hash(payload);
-  const prior = await p.evaluate(synthetic=>{
-    const check=["windstars.save.2","windstars.backup.import"];
-    for(const k of check){
-      if(localStorage.getItem(k)!==null)throw Error('Expected an unused private profile');
-      localStorage.setItem(k,synthetic);
-    }
-    return check.map(k=>localStorage.getItem(k));
-  },JSON.stringify({...data,visits:["u01.legacy-do-not-modify"]}));
-  await p.tap("#settings");
-  if (!(await p.locator("#content").evaluate((v) => v.open)))
-    await p.tap("#content>summary");
-  const [pick] = await Promise.all([
-    p.waitForEvent("filechooser"),
-    p.tap("#importSave"),
-  ]);
-  await pick.setFiles({
-    name: "b25-synthetic-shore.json",
-    mimeType: "application/json",
-    buffer: Buffer.from(
-      JSON.stringify({
-        kind: "windstars-save",
-        payload,
-        sha256: phase.seedPayload,
-      }),
-    ),
-  });
-  const apply = p.locator('#previewPack button[data-action="confirm"]');
-  assert.equal(await apply.innerText(), "恢复并重启");
-  await Promise.all([p.waitForEvent("domcontentloaded"), apply.tap()]);
-  await ready(p);
+  if(archives){
+    const first=await read(p);
+    assertProgress(data,first);
+    phase.copyLandingM=Math.hypot(...first.position.xyz.map((n,i)=>n-data.position.xyz[i]));
+    assert(phase.copyLandingM<.05);
+    assert.equal(await p.evaluate(()=>sessionStorage.getItem("windstars.u01.windstars.save.2")),null);
+  }else{
+    const boot = await saveViaUI(p);
+    data = {
+      ...boot,
+      position: seed,
+      prefs: {
+        ...boot.prefs,
+        quality: 0,
+        adaptive: false,
+        shake: false,
+        blur: false,
+      },
+      clock: { ...boot.clock, flow: false, hour: 10.5 },
+    };
+    assert.equal(data.saveSchemaVersion, 2);
+    const payload = JSON.stringify(data);
+    phase.seedPayload = hash(payload);
+    prior = await p.evaluate(synthetic=>{
+      const check=["windstars.save.2","windstars.backup.import"];
+      for(const k of check){
+        if(localStorage.getItem(k)!==null)throw Error('Expected an unused private profile');
+        localStorage.setItem(k,synthetic);
+      }
+      return check.map(k=>localStorage.getItem(k));
+    },JSON.stringify({...data,visits:["u01.legacy-do-not-modify"]}));
+    await p.tap("#settings");
+    if (!(await p.locator("#content").evaluate((v) => v.open)))
+      await p.tap("#content>summary");
+    const [pick] = await Promise.all([
+      p.waitForEvent("filechooser"),
+      p.tap("#importSave"),
+    ]);
+    await pick.setFiles({
+      name: "b25-synthetic-shore.json",
+      mimeType: "application/json",
+      buffer: Buffer.from(
+        JSON.stringify({
+          kind: "windstars-save",
+          payload,
+          sha256: phase.seedPayload,
+        }),
+      ),
+    });
+    const apply = p.locator('#previewPack button[data-action="confirm"]');
+    assert.equal(await apply.innerText(), "恢复并重启");
+    await Promise.all([p.waitForEvent("domcontentloaded"), apply.tap()]);
+    await ready(p);
+  }
   assert.equal(p.url(), build.activation);
   const validHost = await p.evaluate(
     () =>
@@ -296,7 +320,7 @@ try {
   assert.equal(phase.testHost.initialFrame.dpr, dpr);
   assert.deepEqual(phase.testHost.initialFrame.css, phase.testHost.viewportCSS);
   flush();
-  const backup = await p.evaluate(() =>
+  const backup = archives?prior[1]:await p.evaluate(() =>
     sessionStorage.getItem("windstars.u01.windstars.backup.import"),
   );
   assert(backup && JSON.parse(backup).saveSchemaVersion === 2);
@@ -662,6 +686,7 @@ try {
   phase.end = out.saved.position;
   phase.exportDigest = out.payloadSha256;
   assert.equal(
+    archives ? await p.evaluate(()=>localStorage.getItem("windstars.backup.import")) :
     await p.evaluate(() => sessionStorage.getItem("windstars.u01.windstars.backup.import")),
     backup,
   );
@@ -674,7 +699,7 @@ try {
   phase.consumedSHA=hash(JSON.stringify(used));
   phase.versionRequests=n.metadataReads();
   assert.deepEqual(await p.evaluate(()=>["windstars.save.2","windstars.backup.import"].map(k=>localStorage.getItem(k))),prior);
-  phase.formalSlotsUnchanged=true;
+  if(!archives)phase.formalSlotsUnchanged=true;
   phase.pending = null;
   flush();
 } catch (error) {
@@ -721,6 +746,12 @@ try {
         assert(
           phase.house.length === 2 && phase.garden && phase.bridge && phase.end,
         );
+        if(archives){
+          await cdp.detach();cdp=null;
+          phase.observed=await finishAudit();
+          assert.deepEqual(phase.observed.originalSlotHashes,phase.originWitness);
+          phase.formalSlotsUnchanged=true;
+        }
         phase.status = "PASS one continuous production Web journey";console.log(phase.status);
       }
     }
