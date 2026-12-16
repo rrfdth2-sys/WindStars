@@ -162,6 +162,7 @@ async function loadedLiftJourney(){
  await by("board").tap();log("native seated",await waitState(q=>q.phase==="ride"&&q.lift,65000,"native seated"));
  const stationMenu=async(wanted)=>{
    await by("auto").tap();
+   await page.locator('[data-m02-picker="true"]').waitFor({state:"visible",timeout:45000});
    const selector="#m02-rail-controls [data-m02-destination]:visible";
    const offered=await page.locator(selector).evaluateAll(bs=>bs.map(b=>b.getAttribute("data-m02-destination")));
    assert.deepEqual(offered.sort(),[...wanted].sort(),"only stations on the physically same current side");
@@ -176,7 +177,9 @@ async function loadedLiftJourney(){
  const drive=async(key,pred,label)=>{
    const b=await by(key).boundingBox();assert(b);
    const samples=[];await event("touchStart",b.x+b.width/2,b.y+b.height/2);
-   try{const q=await waitState(q=>{if(samples.length%50===0)log(label+" progress",{q});return pred(q);},liftMeadow?800000:420000,label,samples);log(label,{q,n:samples.length});return q;}
+   try{const q=await waitState(q=>{if(samples.length%50===0)log(label+" progress",{q});
+     if(liftMeadow&&q.v===0&&q.blocker){log(label+" guarded stop",{q});throw Error("physical blockage: "+JSON.stringify(q));}
+     return pred(q);},liftMeadow?800000:420000,label,samples);log(label,{q,n:samples.length});return q;}
    finally{await event("touchEnd");}
  };
  const travel=async(goal,heightM)=>{
@@ -224,7 +227,7 @@ async function loadedLiftJourney(){
    assert.equal(stop.lift.id,high.lift.id);
    await by("exit").tap();
    const foot=await waitState(q=>q.phase==="walk"&&q.collider&&q.ground,85000,"safe footing at the real East Meadow native platform");
-   const expected=(await import("node:fs")).readFileSync("studio/examples/m02/creekwind-south.earthwork.json","utf8");
+   const expected=read("studio/examples/m02/creekwind-south.earthwork.json","utf8");
    const p=JSON.parse(expected).strips.find(s=>s.stopId===meadow&&s.kind==="platform");
    assert(p&&p.rows.some(r=>dist(pos(r.left),pos(foot.p))<1.10&&Math.abs(r.left[1]-foot.p[1])<.075),"actual Meadow platform support");
    log("native East Meadow grounded dismount",{foot});
@@ -498,7 +501,15 @@ try{
    if(!localStorage.getItem(saveKey))localStorage.setItem(saveKey,JSON.stringify({...fixture,visits:["windstars.test.unmodified"]}));
  },{saveKey,candidateSlot,through,dual,fixture});
  await boot();
- if(fieldLift)(liftRide?await loadedLiftJourney():await liftFieldJourney());
+ if(process.env.WS_M02_LIFT_APPROACH_AUDIT==="1"){
+   const q=await page.locator("#world").evaluate(c=>JSON.parse(c.dataset.m02LiftApproachAudit));
+   log("native occupied swept upper route collider audit",q);
+   report.result=q.hits.length?"HOLD physical upper obstructions identified":"PASS sweep only, not driven";flush();
+   if(process.env.WS_M02_LIFT_APPROACH_GATE_CHECK==="1"){
+     assert.equal(q.closedReceivingGate.blockerId,"m02.visible.obstruction","closed high gate must physically stop the real shell probe");
+   }
+ }
+ else if(fieldLift)(liftRide?await loadedLiftJourney():await liftFieldJourney());
  else if(dual)await dualJourney();
  else if(through)await throughJourney();
  else {

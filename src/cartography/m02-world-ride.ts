@@ -32,8 +32,10 @@ type LiftRide = {
  line:RailLine;
  stops:readonly {id:string;sM:number}[];
  limits:(lower:number,upper:number,s:number)=>[number,number];
- step:(dt:number,input:{s:number;v:number;arm:string;position:T.Vector3;actor:T.Vector3;seated:boolean;body:R.Collider})=>boolean;
+ step:(dt:number,input:{s:number;v:number;arm:string;position:T.Vector3;actor:T.Vector3;seat:T.Vector3;seated:boolean;body:R.Collider})=>boolean;
  canStop:(fromM:number,toM:number)=>boolean;
+ auditScope?:readonly [number,number];
+ obstacleName?:(c:R.Collider)=>string|undefined;
  request:()=>boolean;
  text:()=>string;
  available:()=>boolean;
@@ -102,7 +104,8 @@ export async function mountWorldRail(o:Props){
   function box(parent:T.Group,color:number,size:RailVec,at:RailVec){
     const m=new T.Mesh(geom,material(color));m.position.set(...at);m.scale.set(...size);parent.add(m);return m;
   }
-  box(model,0x354855,[2.4,.14,1.15],[0,.44,0]);
+  const chassisThicknessM=.14,chassisCenterM=.44;
+  box(model,0x354855,[2.4,chassisThicknessM,1.15],[0,chassisCenterM,0]);
   box(model,0x986144,[2.24,.19,1.19],[0,.57,0]);
   box(model,0x70543a,[2.0,.038,.93],[0,.686,0]);
   box(model,0x775539,[.39,.10,1.01],[-.18,.83,0]);
@@ -150,7 +153,15 @@ export async function mountWorldRail(o:Props){
     tail.position.set(-1.194,.79,z);model.add(tail);
   }
   const obstacle=phys.box(0,-999,0,2.4,.72,1.30);
-  const shape=lift?new R.Cuboid(1.22,1.15,.66):new R.Cuboid(1.70,1.025,1.145),probeCenter=new V(0,lift?1.39:1.23,0);
+  // The 0.24m prototype bottom filled the wheel-only space with a solid
+  // longitudinal box. On concave grades that nonexistent shell hit the
+  // front running surface. Keep the full previous width and headroom; base
+  // the lower face on the actual visible chassis plus an 18mm shell margin.
+  // Normal clearance and every Rapier collider (including all rail heads,
+  // gates, terrain and fixed scenery) remain in the same collision query.
+  const occupiedEnvelopeBottom=chassisCenterM-chassisThicknessM/2-.018,occupiedEnvelopeTop=2.54;
+  const shape=lift?new R.Cuboid(1.22,(occupiedEnvelopeTop-occupiedEnvelopeBottom)/2,.66):new R.Cuboid(1.70,1.025,1.145),
+    probeCenter=new V(0,lift?(occupiedEnvelopeTop+occupiedEnvelopeBottom)/2:1.23,0);
   const cargo=new R.Capsule(.545,.287);
   // Track steel lies below the vehicle query shape. Boarding infrastructure
   // is never ignored unless it is the designated load-bearing foot surface;
@@ -184,6 +195,18 @@ export async function mountWorldRail(o:Props){
     // tests physics or authorizes a new region during a map redraw.
     permitsBoundary:(link,direction)=>(direction===1||direction===-1)&&physicalSeams.get(link)===true
   });
+  type AuditCollider={name:string;at:number[];type:number};
+  let auditHit:AuditCollider|null=null;
+  function encounter(c:R.Collider){
+    if(!lift?.auditScope)return;
+    let name=lift.obstacleName?.(c);
+    if(!name)for(const [id,chunk] of phys.chunks){
+      const n=chunk.findIndex(k=>k.handle===c.handle);
+      if(n>=0){name=n===0?"terrain."+id:"legacy.nature."+id;break;}
+    }
+    const pt=c.translation();
+    auditHit={name:name??"legacy static collider",at:[pt.x,pt.y,pt.z],type:c.shapeType()};
+  }
   function query(a:number,b:number){
     const length=Math.abs(b-a),count=Math.max(1,Math.ceil(length/.26));
     // Stream the actual area using the same neighboring chunk policy even
@@ -211,12 +234,29 @@ export async function mountWorldRail(o:Props){
       const hit=world.castShape(start,prev.q,to.clone().sub(start),shape,.022,1,true,
        undefined,undefined,undefined,undefined,solid);
       shapeQueries++;
-      if(hit)return {freeM:length*(j-1+T.MathUtils.clamp(hit.time_of_impact,0,1))/count,blockerId:"m02.visible.obstruction"};
+      if(hit){encounter(hit.collider);return {freeM:length*(j-1+T.MathUtils.clamp(hit.time_of_impact,0,1))/count,blockerId:"m02.visible.obstruction"};}
       const overlap=world.intersectionWithShape(to,f.q,shape,undefined,undefined,undefined,undefined,solid);
-      if(overlap)return {freeM:length*(j-1)/count,blockerId:"m02.visible.obstruction"};
+      if(overlap){encounter(overlap);return {freeM:length*(j-1)/count,blockerId:"m02.visible.obstruction"};}
       prev=f;
     }
     return {freeM:length,blockerId:null};
+  }
+  if(lift?.auditScope){
+    const [from,to]=lift.auditScope;
+    const steps=Math.ceil((to-from)/.17),hits:Record<string,{hit:AuditCollider|null;count:number;examples:unknown[]}>={};
+    for(const sign of [1,-1])for(let i=0;i<steps;i++){
+      const a=from+((sign>0?i:steps-i)/steps)*(to-from),b=a+sign*(to-from)/steps;
+      auditHit=null;
+      const result=query(a,b),hit=auditHit as AuditCollider|null;
+      if(!result.blockerId)continue;
+      const id=JSON.stringify(hit??result.blockerId),r=hits[id]??={hit,count:0,examples:[]};
+      if(r.examples.length<5)r.examples.push({s:a,sign,edge:lane.at(a).edgeId,pose:lane.at(a).position,freeM:result.freeM});
+      r.count++;
+    }
+    auditHit=null;
+    const closedReceivingGate=query(from,from-2.15),gateDetails=auditHit;
+    canvas.dataset.m02LiftApproachAudit=JSON.stringify({from,to,calls:2*steps,
+      occupiedEnvelopeBottom,occupiedEnvelopeTop,hits:Object.values(hits),closedReceivingGate,gateDetails});
   }
   const stopControl=createM02NamedStopControl(platforms,stationToleranceM);
   let railS=lift?.line.homeM??west.sM;
@@ -407,7 +447,7 @@ export async function mountWorldRail(o:Props){
       const before=moving.s;
       railS=before;
       const frame=railFrame(vehicle.at(1));
-      const vertical=lift?.step(dt,{s:before,v:moving.v,arm:moving.arm,position:frame.p,actor:game.p,seated:true,body:obstacle});
+      const vertical=lift?.step(dt,{s:before,v:moving.v,arm:moving.arm,position:frame.p,actor:game.p,seat:seat(),seated:true,body:obstacle});
       if(vertical){intent.clear();driver.park();}
       else {driver.apply(sign,dt);vehicle.step(dt);}
       railS=vehicle.view().s;

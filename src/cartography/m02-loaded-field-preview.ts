@@ -153,7 +153,9 @@ export async function openM02WorldRail(host:Parameters<typeof oldRail>[0]){
   const ride=loadedThroughRail({low,high,lift,world,installed,canvas:host.canvas,
     center:[g.axisXZ[0],g.lowerOutsidePort[1],g.axisXZ[1]],deckLength:g.alternativeMovingDeck.lengthM,
     startM:jF[1].sM,finishM:upperDistance+f.sM,commissionedUpperM:upperDistance+old.floors[0].sM});
-  const runtime=await mountWorldRail({...host,spec:j,infrastructure:infra,liftRide:{...ride,stops:floors}});
+  const runtime=await mountWorldRail({...host,spec:j,infrastructure:infra,liftRide:{...ride,stops:floors,
+    auditScope:import.meta.env.VITE_WS_M02_LIFT_APPROACH_AUDIT==="1"?[ride.out+2.2,oldShift+old.floors[0].sM]:undefined,
+    obstacleName:c=>solids.get(c.handle)}});
   // Keep old registered maps readable. No fabricated centerline or link is
   // authorized: the independent candidate can only move by live custody.
   const meadowMap={map:()=>{const m=runtime.map(),a=atlas.atlas;

@@ -29,6 +29,7 @@ export default defineConfig({
   ...main,publicDir:realpathSync(verifiedPublic),
   define:{...main.define,__WS_PRIVATE_CREEK__:"true",__WS_PRIVATE_FACADES__:"true",'import.meta.env.VITE_WS_M02_WORLD':'"1"',
     'import.meta.env.VITE_WS_M02_TEMPLATE':JSON.stringify(layout),'import.meta.env.VITE_WS_M02_DUAL':JSON.stringify(dual?'1':''),'import.meta.env.VITE_WS_M02_LIFT_FIELD':JSON.stringify(lift?'1':''),'import.meta.env.VITE_WS_M02_LIFT_RIDE':JSON.stringify(lift&&liftRide?'1':''),
+    'import.meta.env.VITE_WS_M02_LIFT_APPROACH_AUDIT':JSON.stringify(lift&&liftRide&&process.env.WS_M02_LIFT_APPROACH_AUDIT==='1'?'1':''),
     'import.meta.env.VITE_WS_M02_THROUGH':JSON.stringify(through),
     'import.meta.env.VITE_WS_M02_TEMPLATE_OBSTRUCTION':JSON.stringify(obstruction)},
   plugins:[{

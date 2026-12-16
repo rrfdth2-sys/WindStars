@@ -1,0 +1,119 @@
+{
+  "schema": "windstars.m02.upper-approach-rapier-audit.v1",
+  "scope": "exact isolated production browser, occupied-shell actual Rapier shape/clipping audit; not yet full game through clearance",
+  "observedRideStop": {
+    "world": [
+      227.82207,
+      28.15004,
+      197.85716
+    ],
+    "sM": 64.60182,
+    "velocityMps": 0,
+    "reason": "m02.visible.obstruction",
+    "oldBodyWeb": "98cbc05b1071bb59ab7f94a289b67acf81e6989318dd56f68d6140479afab9ca"
+  },
+  "A": {
+    "web": "bef2e8c7090b3b29cd01247ee78ccaf24551d77dc712f410f4b2010b74c42038",
+    "sweeps": 938,
+    "hits": 211,
+    "allActualColliderKeys": {
+      "m02.meadow-jade.upper.00.running-head": 44,
+      "m02.meadow-jade.upper.01.running-head": 2,
+      "m02.meadow-jade.upper.02.running-head": 27,
+      "m02.meadow-jade.upper.03.running-head": 37,
+      "m02.meadow-jade.upper.04.running-head": 36,
+      "m02.meadow-jade.upper.24.running-head": 6,
+      "m02.meadow-jade.upper.25.running-head": 39,
+      "m02.meadow-jade.upper.26.running-head": 20
+    },
+    "firstContacts": [
+      {
+        "hit": {
+          "name": "m02.meadow-jade.upper.26.running-head",
+          "at": [
+            227.2920684814453,
+            28.35447883605957,
+            196.47384643554688
+          ],
+          "type": 1
+        },
+        "count": 2,
+        "examples": [
+          {
+            "s": 64.4974163050886,
+            "sign": 1,
+            "edge": "m02.meadow-jade.upper.27",
+            "pose": [
+              227.82205997546106,
+              28.150000000000002,
+              197.96155964462065
+            ],
+            "freeM": 0.16097772899282004
+          },
+          {
+            "s": 64.83737287719148,
+            "sign": 1,
+            "edge": "m02.meadow-jade.upper.26",
+            "pose": [
+              227.82207011321813,
+              28.15054426626169,
+              197.621603210297
+            ],
+            "freeM": 0.0385962557803442
+          }
+        ]
+      },
+      {
+        "hit": {
+          "name": "m02.meadow-jade.upper.26.running-head",
+          "at": [
+            228.35206604003906,
+            28.35447883605957,
+            196.47384643554688
+          ],
+          "type": 1
+        },
+        "count": 1,
+        "examples": [
+          {
+            "s": 64.66739459114005,
+            "sign": 1,
+            "edge": "m02.meadow-jade.upper.26",
+            "pose": [
+              227.82207011321813,
+              28.150121266512528,
+              197.7915809443921
+            ],
+            "freeM": 0.08801383004486454
+          }
+        ]
+      }
+    ]
+  },
+  "B": {
+    "web": "28aa4ee568deed6f07aa4d80d6e6335154b60f48df0526f6f0c5bef8d5373a05",
+    "sweeps": 938,
+    "hits": [],
+    "shellBottomM": 0.352,
+    "shellTopM": 2.54,
+    "closedHighGateNegative": {
+      "freeM": 0.7529665634863902,
+      "blockerId": "m02.visible.obstruction"
+    },
+    "gateColliderPose": {
+      "name": "legacy static collider",
+      "at": [
+        218.22500610351562,
+        28.829999923706055,
+        204.39999389648438
+      ],
+      "type": 1
+    },
+    "fromM": 53.278849425693735,
+    "toM": 132.99866558381794
+  },
+  "guard": "No rail, gate, ground, static or old terrain collider removed/ignored; bottom models rendered chassis 0.370m minus 18mm instead of filling the wheel/rail contact region.",
+  "admission": "HOLD pending both physical station journeys; no railway region route registered",
+  "Android": "NOT RUN",
+  "signing": "NOT RUN"
+}

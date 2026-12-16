@@ -35,10 +35,10 @@ export function loadedThroughRail(o:{
      return [lo,Math.min(hi,permit&&v.side==="low"?seam:Math.max(s,intake[0]))];
    return [Math.max(lo,permit&&v.side==="high"?seam:Math.min(s,intake[1])),Math.min(hi,permittedUpper)];
  }
- function step(dt:number,q:{s:number;v:number;arm:string;position:T.Vector3;actor:T.Vector3;seated:boolean;body:R.Collider}){
+ function step(dt:number,q:{s:number;v:number;arm:string;position:T.Vector3;actor:T.Vector3;seat:T.Vector3;seated:boolean;body:R.Collider}){
    const before=o.lift.view(),on=Math.abs(q.s-seam)<1e-5;
    const c=o.lift.datum(),error=q.position.distanceTo(new T.Vector3(...c));
-   const rider=q.actor.distanceTo(q.position.clone().add(new T.Vector3(-.18,.999,0)))<.055;
+   const rider=q.actor.distanceTo(q.seat)<.055;
    // The host owns the existing collision proxy. Read it before initial
    // acquisition; render interpolation cannot revoke a moving custody lease.
    const collider=q.body.translation(),sameBody=Math.hypot(collider.x-c[0],collider.z-c[2])<.025;
