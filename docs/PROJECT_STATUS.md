@@ -2,6 +2,10 @@
 
 ## 最新跨会话交接 · 2026-12-13（优先于下文历史）
 
+### M02 三条区域线与 U01 首次联合增量 · 2026-12-16 UTC+8
+[M02 分层总图及账本 5811f6d](https://github.com/rrfdth2-sys/WindStars/commit/5811f6dba5e418d4acecec867aa66da90b7a580d)：跨独立候选真实五线累计 209.89m／11站。[镜月湖 7ffaeca](https://github.com/rrfdth2-sys/WindStars/commit/7ffaecaf86f0cff06541a37bc527c0e191133fa2) 43.012m／2站；[银月北岭、潮汐南廊 c564bb1](https://github.com/rrfdth2-sys/WindStars/commit/c564bb141a0e1708a35d1e9ea0610a753159f607) 30m L0 与14m L−2／共4站，实际往返、步行接入、读档。还不是五线同包或互联；区域环未通过所筛地形，旧样段48.93m／4试验站另计。升降 [3b64e77](https://github.com/rrfdth2-sys/WindStars/commit/3b64e773737e9a921d35b6c9a8f1cc0547e029fc) 引轨92.35m待接、井程19.73m；[85d3f8d 预检](https://github.com/rrfdth2-sys/WindStars/commit/85d3f8d43a518a066fc262c588c0e223a904fd6c) 现场扫掠及独立载车夹具通过，真实乘员同车已驶上台、完整两向接通未验，未加跨区通行权。
+U01 [首批组成 b6d2039](https://github.com/rrfdth2-sys/WindStars/commit/b6d2039c26cc3589a89d0a2ad702dec529ecc936)：岩土分层与岩隙草入综合候选，无新模型；实际双线分开点测、旧档未变；动作、水下、真实联合回执仍验。[溪风村补景 4871489](https://github.com/rrfdth2-sys/WindStars/commit/487148985a4cdb8c003bb5acdae422ba71a5b9c1) 复用3款CC0、33实例，无新增纹理碰撞，独立触屏通过，尚未合进联合包。B25不改，Android与签发NOT RUN。
+
 ### U01 大世界综合候选 · 2026-12-16 09:20 UTC+8
 用户转向统一整合和成规模世界建设。[已验证的双线五站大世界 7a10d4b](https://github.com/rrfdth2-sys/WindStars/commit/7a10d4b1704a085a4f12cbe733dbd2eb080f2232) 为首个综合继承候选，不重启旧工程。不覆盖更新后的功能，先确认 V01 地形/道路桥和村庄、S4/W14/W12/W13、V01-D 地图、C06、S6-B、F06/F08、M02 的实际继承和证据，再以可回滚批次加入已验部分。Forge 复用 531 库存及已授权资产批量实际部署，按唯一资源与实例分别计数。联合实游验证旧档、跨区步行/铁路/飞行/水域、碰撞、地图/导航和资源释放；移动性能只用真机证据，不虚报。灌溉/水磨坊/复杂机械未成保持独立，六元素与雪山不启动。M02 原分线继续，不挪抢。阶段交付应列已并功能、实际内容与资源数、未并原因、联运问题与签发准备；冻结 B25，安装包签发另获授权。
 
