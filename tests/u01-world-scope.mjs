@@ -4,6 +4,8 @@ import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {readFileSync as read,readdirSync,lstatSync} from 'node:fs';
 import {join} from 'node:path';
+import {compileFixedRailLane} from '../src/cartography/rail-line.ts';
+import {railRecipe} from '../tools/u01-rail-mount.mjs';
 const [control,web,world]=process.argv.slice(2);
 assert(world,'node tests/u01-world-scope.mjs OLD_DUAL_WEB U01_WEB FIELD_JSON');
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
@@ -133,15 +135,56 @@ for(const [,key] of mounted){
  for(const f of row.dependencies)verify('e10b-assets/objects/'+f.path,f.path.slice(0,64),f.bytes);
 }
 assert.equal(checked.size-privateRows,12);
-const rail=['creekwind-south','village-south-extension','jade-south'].map((id,i)=>{
- const source=release.source,base='studio/examples/m02/'+id;
- assert.equal(sha(read(base+'.route.json')),[source.originalRoute,source.route,source.jadeRoute][i]);
- assert.equal(sha(read(base+'.earthwork.json')),[source.originalWorks,source.surveyedWorks,source.jadeWorks][i]);
- const {map}=parse(base+'.route.json');assert(map.runs.every(r=>r.gaugeM===1.06));
- return {region:map.id,stops:map.stops.map(s=>[s.id,s.title]),spans:map.runs.reduce((n,r)=>n+r.edges.length,0)};
+const src=release.source,regional=src.regional;
+if(regional)assert.deepEqual(regional,railRecipe(src.world));
+const branches=['creekwind-south','village-south-extension','jade-south',...(regional??[]).map(q=>q.name)];
+const linked=branches.flatMap(n=>parse('studio/examples/m02/'+n+'.route.json').map.links).flatMap(l=>[l.from.portId,l.to.portId]);
+assert.equal(linked.length,2);
+const protectedSpaces=[],tracks=[],seenPorts=[],decks=[];
+let totalM=0;
+const layers=Object.create(null);
+const rail=branches.map((id,i)=>{
+ const base='studio/examples/m02/'+id;
+ const route=sha(read(base+'.route.json')),works=sha(read(base+'.earthwork.json'));
+ assert.equal(route,i<3?[src.originalRoute,src.route,src.jadeRoute][i]:regional[i-3].route);
+ assert.equal(works,i<3?[src.originalWorks,src.surveyedWorks,src.jadeWorks][i]:regional[i-3].works);
+ const {map}=parse(base+'.route.json'),earth=parse(base+'.earthwork.json');
+ assert(map.runs.length===1&&map.runs[0].gaugeM===1.06&&map.links.length===(i===1?1:0)&&!map.devices?.length);
+ const run=map.runs[0],lane=compileFixedRailLane('main',run.edges,run.maxGrade,run.minRadiusM,0);
+ for(const q of map.ports)seenPorts.push(q.id);
+ tracks.push(run.id);totalM+=lane.lengthM;
+ const stat=layers[run.layer]??={stops:0,spans:0,vehicles:0,lengthM:0};
+ stat.stops+=map.stops.length;stat.spans+=run.edges.length;stat.vehicles+=Number(i!==1);stat.lengthM+=lane.lengthM;
+ const stations=map.stops.map(q=>{
+   assert(q.sM>0&&q.sM<lane.lengthM&&q.runId===run.id);
+   const xyz=lane.at(q.sM).position;
+   // Shared host must not offer another service's vehicle at the same bay.
+   for(const point of protectedSpaces)assert(Math.hypot(...point.map((x,j)=>xyz[j]-x))>5,'overlapping berth');
+   protectedSpaces.push(xyz);return [q.id,q.title,xyz];
+ });
+ const strips=earth.strips.flatMap(s=>s.rows.flatMap(r=>[r.left,r.right]));
+ if(i>=3){
+   // Full authored deck + approach footprints, not centre lines. Tide runs
+   // below Silver Ridge; in stacked areas compare real floor elevations,
+   // not 2D marker overlap. This is not a clearance or motion sweep.
+   const bounds=[0,2,1].map(k=>[Math.min(...strips.map(r=>r[k])),Math.max(...strips.map(r=>r[k]))]);
+   for(const d of decks)assert(d.some(([min,max],k)=>{
+     const clearance=k===2?8:2.4;
+     return bounds[k][1]+clearance<min||max+clearance<bounds[k][0];
+   }),'overlapping deck envelopes');
+   if(src.surfaceFlora)for(const f of parse(web+'.instances.json')){
+     const [x,,z]=f.points[0];
+     assert(bounds.slice(0,2).some(([min,max],k)=>[x,z][k]+2.4<min||[x,z][k]>max+2.4),'outside protected decoration clearance');
+   }
+ }
+ decks.push([0,2,1].map(k=>[Math.min(...strips.map(r=>r[k])),Math.max(...strips.map(r=>r[k]))]));
+ return {region:map.id,runId:run.id,stops:stations,spans:run.edges.length,layer:run.layer,lengthM:lane.lengthM,
+   closedEndpoints:map.ports.map(q=>q.id).filter(id=>id&&!linked.includes(id))};
 });
-assert.equal(rail.flatMap(r=>r.stops).length,5);unique(rail.flatMap(r=>r.stops.map(s=>s[0])));
-assert.equal(rail.reduce((n,r)=>n+r.spans,0),11);
+unique(tracks);unique(seenPorts);
+assert.equal(rail.flatMap(r=>r.stops).length,regional?11:5);unique(rail.flatMap(r=>r.stops.map(s=>s[0])));
+assert.equal(rail.reduce((n,r)=>n+r.spans,0),regional?18:11);
+if(regional)assert(Math.abs(totalM-209.89340542567538)<1e-6);
 const village={
  E09:{models:Object.keys(vegetation).length,placements:Object.values(vegetation).flat().length,byModel:vegetation,trunks,
    ...(release.source.surfaceFlora?{newPlacementIDs:extras,overlay:release.source.surfaceFlora}:{})},
@@ -158,6 +201,6 @@ console.log(JSON.stringify({
  railHarnessOrderedSHA:sha(JSON.stringify(current.files.map(({name,sha256,bytes})=>({name,sha256,bytes})))),
  district:release.source.world,sceneryGLB:sha(glb),village,
  S6B:{root:'windstars-underground-review/caveStudy',mounted,uniqueIDs:5,files:checked.size-privateRows,scope:'Isolated dry wall/floor placements, no new authorizations'},
- railway:{regions:rail,services:2,operator:'one rider',interlineConnection:false},
+ railway:{regions:rail,layers,totalM,services:regional?5:2,operator:'one rider',interlineConnection:false},
  newLogicalAssets:0,formalAdmission:'HOLD',android:'NOT RUN',signing:'NOT RUN',
 },null,2));

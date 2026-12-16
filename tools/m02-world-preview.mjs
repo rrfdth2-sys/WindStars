@@ -5,6 +5,7 @@ import {createHash} from "node:crypto";
 import {existsSync,lstatSync,readFileSync as read,readdirSync,writeFileSync as write,cpSync,mkdtempSync,mkdirSync,rmSync} from "node:fs";
 import {dirname,join,resolve,sep} from "node:path";
 import {build} from "vite";
+import {railRecipe} from "./u01-rail-mount.mjs";
 const sha=b=>createHash("sha256").update(b).digest("hex"),json=p=>JSON.parse(read(p));
 const enc=v=>JSON.stringify(v);
 const inventory=root=>readdirSync(root,{recursive:true}).sort().flatMap(name=>{
@@ -21,6 +22,7 @@ const expectedWeb="7018579ea37abc4e4d3e8cd30276fe41e3ceaf8f12e7c5b17925ddaa158d9
 assert.equal(sha(read(socket)),expectedField,"wrong sampled terrain");
 assert.equal(m.frontFiles,3,"wrong preflight facade context");
 assert.equal(m.web.sha256,expectedWeb,"wrong verified field build");
+const regional=railRecipe(expectedField);
 const pinned=inventory(vetted);
 assert.equal(sha(enc(pinned)),expectedWeb,"changed authored resources or candidate folder");
 mkdirSync(dirname(outDir),{recursive:true});
@@ -65,6 +67,7 @@ try{
  }
  const receipt={scope:"ISOLATED WEB ONLY",source:{world:expectedField,earlierWeb:expectedWeb,
    ...(variant?{surfaceFlora:variant.fingerprint}:{}),
+   ...(regional?{regional}:{}),
    route:sha(read("studio/examples/m02/"+route)),surveyedWorks:sha(read("studio/examples/m02/"+works)),
    ...(mode?{template:mode,obstruction:process.env.WS_M02_TEMPLATE_OBSTRUCTION==="1"}:through?{
     isolatedThrough:true,...(dual?{dual:true,jadeRoute,jadeWorks}:{}),originalRoute:sha(read("studio/examples/m02/creekwind-south.route.json")),

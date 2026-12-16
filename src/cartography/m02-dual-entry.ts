@@ -1,21 +1,45 @@
-// One host/world/player and two independent services. Neither service lends
+// One host/player; two base and optional regional services. No service lends
 // another its region grants, destination state, controls or physical authority.
 import {mountM02Landscape,openM02WorldRail as creekwind} from "./m02-world-through-entry";
 import {openM02WorldRail as jade} from "./m02-jade-south-entry";
 import {bindM02Maps} from "./m02-atlas-mount";
 export {mountM02Landscape};
 export async function openM02WorldRail(host:Parameters<typeof creekwind>[0]){
-  const a=await creekwind({...host,combined:true,claimBlocked:()=>!!services[1]?.busy()},false);
-  const services=[a];
-  const b=await jade({...host,combined:true,claimBlocked:()=>a.busy()},false);
-  services.push(b);
-  const routes=new Set<string>();
-  for(const s of services)for(const r of s.map().index.regions)for(const line of r.runs){
-    if(routes.has(line.id))throw Error("Independent services must have disjoint native run IDs");
-    routes.add(line.id);
+  const services:Awaited<ReturnType<typeof creekwind>>[]=[];
+  const runs=new Set<string>(), stops=new Set<string>(), atlases=new Set<string>();
+  function register(ids:Set<string>,id:string){
+    if(ids.has(id))throw Error("M02 joint service identity conflict: "+id);
+    ids.add(id);
   }
-  if(a.map().index.links.length!==1||b.map().index.links.length!==0)
-    throw Error("Joint candidate may not create a rail link between Jade and Creekwind");
+  async function install(open:typeof creekwind){
+    const index=services.length;
+    // Mount once, bind once. Any later service can block any earlier one.
+    const s=await open({...host,combined:true,claimBlocked:()=>services.some((other,j)=>j!==index&&other.busy())},false);
+    const m=s.map();register(atlases,m.atlas.id);
+    if(m.index.links.length!==(index===0?1:0))throw Error("No new inter-service grant");
+    for(const r of m.index.regions){
+      for(const run of r.runs)register(runs,run.id);
+      for(const stop of r.stopAnchors)register(stops,stop.id);
+    }
+    services.push(s);return s;
+  }
+  const a=await install(creekwind);
+  await install(jade);
+  if(import.meta.env.VITE_WS_U01_REGIONAL==="1"){
+    if(import.meta.env.VITE_WS_U01_JOINT!=="1")throw Error("Private Web only");
+    const {openM02WorldRail:ridge}=await import("./m02-silver-ridge-entry");
+    const {openM02WorldRail:tide}=await import("./m02-tide-ledge-entry");
+    const {openM02WorldRail:lake}=await import("./m02-mirror-lake-entry");
+    await install(ridge);await install(tide);
+    // Jade and lake independently attest terrain/road/S4 stability. Keep
+    // both original receipts with no last-writer-wins on Jade's witness.
+    const d=host.canvas.dataset,jadeSeal=d.m02ProtectedWater;
+    if(!jadeSeal)throw Error("Missing Jade water seal");
+    await install(lake);
+    if(!d.m02ProtectedWater||d.m02ProtectedWater===jadeSeal)throw Error("Missing Mirror Lake seal");
+    d.m02LakeProtectedWater=d.m02ProtectedWater;d.m02ProtectedWater=jadeSeal;
+    if(services.length!==5||stops.size!==11||runs.size!==6)throw Error("Incomplete U01 operating district");
+  }
   bindM02Maps(services);
   function occupied(){
     const busy=services.filter(s=>s.busy());
@@ -39,7 +63,7 @@ export async function openM02WorldRail(host:Parameters<typeof creekwind>[0]){
       const chosen=occupied()??candidate();
       for(const s of services)if(s!==chosen)s.updateUI(false);
       // Away from rail still publish the stable legacy walk HUD metrics, but
-      // never expose another service's button. Both valid berth envelopes
+      // never expose another service's button. Valid berth envelopes
       // cannot intersect in this candidate by surveyed world positions.
       (chosen??a).updateUI(true,!chosen);
       host.canvas.dataset.m02DualActive=chosen?.map().atlas.id??"";
