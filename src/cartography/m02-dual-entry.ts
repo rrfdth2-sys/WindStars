@@ -1,26 +1,38 @@
 // One host/player; two base and optional regional services. No service lends
 // another its region grants, destination state, controls or physical authority.
-import {mountM02Landscape,openM02WorldRail as creekwind} from "./m02-world-through-entry";
+import {mountM02Landscape as baseLandscape,openM02WorldRail as creekwind} from "./m02-world-through-entry";
 import {openM02WorldRail as jade} from "./m02-jade-south-entry";
 import {bindM02Maps} from "./m02-atlas-mount";
-export {mountM02Landscape};
+const manual=import.meta.env.VITE_WS_U01_G_MANUAL_LIFT==="1";
+export async function mountM02Landscape(){
+ if(manual)(await import("./m02-loaded-field-preview")).mountM02Landscape();
+ else baseLandscape();
+}
 export async function openM02WorldRail(host:Parameters<typeof creekwind>[0]){
   const g=import.meta.env.VITE_WS_U01_G==="1";
   if(g&&(import.meta.env.VITE_WS_U01_NORTH!=="1"||import.meta.env.VITE_WS_U01_REGIONAL!=="1"||
      import.meta.env.VITE_WS_U01_V2_COPY!=="1"))throw Error("U01 G requires the complete private baseline");
-  const services:Awaited<ReturnType<typeof creekwind>>[]=[];
+  type Rail=Awaited<ReturnType<typeof creekwind>>;
+  const services:Rail[]=[],maps:Pick<Rail,"map">[]=[];
   const runs=new Set<string>(), stops=new Set<string>(), atlases=new Set<string>();
   function register(ids:Set<string>,id:string){
     if(ids.has(id))throw Error("M02 joint service identity conflict: "+id);
     ids.add(id);
   }
+  function registerMap(m:ReturnType<Rail["map"]>){
+    register(atlases,m.atlas.id);
+    for(const r of m.index.regions){
+      for(const run of r.runs)register(runs,run.id);
+      for(const stop of r.stopAnchors)register(stops,stop.id);
+    }
+  }
   async function install(open:typeof creekwind,north=false){
     const index=services.length;
     // Mount once, bind once. Any later service can block any earlier one.
     const s=await open({...host,combined:true,claimBlocked:()=>services.some((other,j)=>j!==index&&other.busy())},false);
-    const m=s.map();register(atlases,m.atlas.id);
-    const west=g&&index===1;
-    if(m.index.links.length!==(north?(g?2:1):index===0||west?1:0))throw Error("No new inter-service grant");
+    const m=s.map();registerMap(m);
+    const west=g&&!manual&&index===1;
+    if(m.index.links.length!==(north?(g?2:1):(!manual&&index===0)||west?1:0))throw Error("No new inter-service grant");
     // Seams are identified by directed, verified pins, not by import order.
     // No unverified outer arm or transfer is included in the registry.
     function requirePin(id:string,source:string,port:string,dest:string,inlet:string){
@@ -37,14 +49,21 @@ export async function openM02WorldRail(host:Parameters<typeof creekwind>[0]){
       if(m.atlas.id!=="m02.jade-west-return")throw Error("Wrong Jade service owner");
       requirePin("m02.jade-west-return.jade-pin","m02.jade-west-return","m02.jade-west-return.to-jade","m02.jade-south","m02.jade-south.level.west");
     }
-    for(const r of m.index.regions){
-      for(const run of r.runs)register(runs,run.id);
-      for(const stop of r.stopAnchors)register(stops,stop.id);
-    }
-    services.push(s);return s;
+    services.push(s);maps.push(s);return s;
   }
-  const a=await install(creekwind);
-  await install(g?(await import("./m02-jade-west-return-entry")).openM02WorldRail:jade);
+  const a=manual?await (async()=>{
+    if(!g)throw Error("Manual shaft requires verified G");
+    const {openManualLiftWorldRail}=await import("./m02-loaded-field-preview");
+    const lift=await openManualLiftWorldRail({...host,combined:true,claimBlocked:()=>services.some((o,j)=>j>0&&o.busy())});
+    const [low,high]=lift.maps.map(v=>v.map());
+    if(low.atlas.id!=="m02.jade-west-return"||high.atlas.id!=="m02.creekwind-south"||
+      low.index.links.length!==1||low.index.links[0].id!=="m02.jade-west-return.jade-pin"||
+      high.index.links.length!==1||(low.dynamic.vehicles??[]).length+(high.dynamic.vehicles??[]).length!==1)
+      throw Error("G shared cart lost an accepted seam or gained a duplicate");
+    lift.maps.forEach(v=>{registerMap(v.map());maps.push(v);});
+    services.push(lift);return lift;
+  })():await install(creekwind);
+  if(!manual)await install(g?(await import("./m02-jade-west-return-entry")).openM02WorldRail:jade);
   if(import.meta.env.VITE_WS_U01_REGIONAL==="1"){
     if(import.meta.env.VITE_WS_U01_JOINT!=="1")throw Error("Private Web only");
     const {openM02WorldRail:ridge}=await import("./m02-silver-ridge-entry");
@@ -62,9 +81,9 @@ export async function openM02WorldRail(host:Parameters<typeof creekwind>[0]){
       d.m02FoothillsLink!=="m02.silver-foothills.join"))throw Error("Missing G field seal");
     if(!d.m02ProtectedWater||d.m02ProtectedWater===jadeSeal)throw Error("Missing Mirror Lake seal");
     d.m02LakeProtectedWater=d.m02ProtectedWater;d.m02ProtectedWater=jadeSeal;
-    if(services.length!==5||stops.size!==(g?14:north?12:11)||runs.size!==(g?9:north?7:6))throw Error("Incomplete U01 operating district");
+    if(services.length!==(manual?4:5)||stops.size!==(g?14:north?12:11)||runs.size!==(g?9:north?7:6))throw Error("Incomplete U01 operating district");
   }
-  if(g){
+  if(g&&!manual){
     const lines=services.map(s=>{
       const m=s.map(),vehicles=m.dynamic.vehicles??[];
       if(vehicles.length!==1)throw Error("G requires exactly one cart per service");
@@ -76,7 +95,9 @@ export async function openM02WorldRail(host:Parameters<typeof creekwind>[0]){
     if(new Set(lines.map(l=>l.vehicle)).size!==services.length)throw Error("Duplicate cart identity");
     host.canvas.dataset.m02GRegions=JSON.stringify(lines);
   }
-  bindM02Maps(services);
+  bindM02Maps(maps);
+  host.canvas.dataset.u01RailVehicleOwners=String(services.length);
+  host.canvas.dataset.u01RailTransferMode=manual?"manual-same-vehicle":"off";
   function occupied(){
     const busy=services.filter(s=>s.busy());
     if(busy.length>1)throw Error("Multiple railway services claimed one rider");

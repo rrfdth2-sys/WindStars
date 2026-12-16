@@ -5,7 +5,8 @@
 import { localRailCandidateStorage } from "./m02-save-scope";
 import { MAX_SAVE, OLD, ORIGINAL, RESTORE, SLOT, SaveBook, type Location } from "./save";
 
-export const copyPrefix = import.meta.env?.VITE_WS_U01_G === "1"
+export const copyPrefix = import.meta.env?.VITE_WS_U01_G_MANUAL_LIFT === "1"
+  ? "windstars.u01-g-manual-lift-copy-v2." : import.meta.env?.VITE_WS_U01_G === "1"
   ? "windstars.u01-g-copy-v2." : "windstars.u01-copy-v2.";
 const guard = (valid: boolean, reason: string) => {
   if (!valid) throw Error("存档保护 · " + reason + "，未改写原进度");

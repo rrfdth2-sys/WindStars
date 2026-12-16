@@ -1,0 +1,176 @@
+// Exact surveyed field assembly. Defaults to the sealed preflight; the
+// separately compiled manual touch trial has no world routing edge.
+import * as T from "three";
+import R from "@dimforge/rapier3d-compat";
+import raw from "../../studio/examples/m02/meadow-jade-lift.geometry.json";
+import {mountM02Landscape as baseLandscape} from "./m02-world-entry";
+import {mountM02LoadedLiftDevice} from "./m02-loaded-lift-device";
+import {compileFixedRailLane,type RailEdge,type RailLine,type RailVec} from "./rail-line";
+import {mountRailTrack,type RailPart} from "./rail-fixed-track";
+import {mountClosedBeam} from "./m02-template-structures";
+import {mountM02Earthwork,type EarthStrip,type EarthRow} from "./m02-earthwork-mount";
+import {loadedThroughRail} from "./m02-lift-through";
+import {mountWorldRail,type WorldRailPlatform} from "./m02-world-ride";
+import type {RailRegionSpec} from "./rail-region";
+import {firstWorldRailInput} from "./m02-world-entry";
+import {compileM02ThroughService} from "./m02-through-service";
+import {composeRailServiceAtlas} from "./rail-service-atlas";
+import {mountJadeReturnInfrastructure} from "./m02-jade-west-return-entry";
+import farmRoute from "../../studio/examples/m02/village-south-extension.route.json";
+import farmGround from "../../studio/examples/m02/village-south-extension.earthwork.json";
+import type {Bench} from "../../studio/forge/m02-earthwork";
+
+const g=raw.lift,Y=new T.Vector3(0,1,0);
+const vec=(p:readonly number[])=>new T.Vector3(p[0],p[1],p[2]);
+export function mountM02Landscape(){
+ if(import.meta.env.VITE_WS_U01_G_MANUAL_LIFT!=="1"||raw.stage!=="RAPIER_STATIC_SITE_GEOMETRY"||
+   raw.benches.length!==1||raw.benches[0].stopId!=="m02.meadow-jade.upper-cut"||raw.benches[0].maxCutM>.8)
+   throw Error("M02 loaded field preflight requires sealed isolated geography");
+ baseLandscape(raw.benches as unknown as readonly Bench[]);
+}
+type Host=Omit<Parameters<typeof mountWorldRail>[0],"spec"|"infrastructure">;
+export async function openManualLiftWorldRail(host:Host){
+ if(import.meta.env.VITE_WS_U01_G_MANUAL_LIFT!=="1")throw Error("Unapproved manual elevator entry");
+ const geometry=new T.Group();geometry.name="m02.lift-field.manual";host.scene.add(geometry);
+ const world=host.phys.world,box=new T.BoxGeometry(1,1,1),tone=new Map<number,T.MeshLambertMaterial>();
+ const solids=new Map<number,string>();
+ function material(c:number){
+  if(!tone.has(c))tone.set(c,new T.MeshLambertMaterial({color:c}));
+  return tone.get(c)!;
+ }
+ function solid(id:string,pt:T.Vector3,q:T.Quaternion,size:readonly number[],color:number,draw=true){
+  if(draw){const m=new T.Mesh(box,material(color));m.position.copy(pt);m.quaternion.copy(q);m.scale.set(size[0],size[1],size[2]);m.name=id;geometry.add(m);}
+  const c=world.createCollider(R.ColliderDesc.cuboid(size[0]/2,size[1]/2,size[2]/2)
+    .setTranslation(pt.x,pt.y,pt.z).setRotation(q));solids.set(c.handle,id);return c;
+ }
+ const civil=new Map<number,{pt:T.Vector3;q:T.Quaternion;s:T.Vector3}[]>();
+ for(const p of raw.parts){
+   const a=vec(p.from),b=vec(p.to),length=a.distanceTo(b),q=new T.Quaternion().setFromUnitVectors(Y,b.clone().sub(a).normalize());
+   const pt=a.clone().lerp(b,.5),size:[number,number,number]=[p.widthM,length,p.zAxisDepthM],
+    color=p.role==="foundation"?0x555a57:0x625d56;
+   solid(p.id,pt,q,size,color,false);
+   const batch=civil.get(color)??[];batch.push({pt,q,s:vec(size)});civil.set(color,batch);
+ }
+ for(const [color,batch] of civil){
+   const mesh=new T.InstancedMesh(box,material(color),batch.length),m=new T.Matrix4();mesh.name="survey-civil";
+   for(const [i,p] of batch.entries())mesh.setMatrixAt(i,m.compose(p.pt,p.q,p.s));
+   mesh.computeBoundingSphere();geometry.add(mesh);
+ }
+ const top=raw.strips[0],bottom=raw.strips[1];
+ const topBridge=mountClosedBeam(geometry,host.phys,top.id,top.rows as unknown as readonly EarthRow[],.30);
+ solids.set(topBridge.handle,top.id);
+ const base=mountM02Earthwork(host.scene,host.phys,[bottom] as unknown as readonly EarthStrip[],[],true);
+ for(const c of base.supports??[])solids.set(c.handle,bottom.id);
+ const approachSteel=new Map<string,Set<number>>();
+ function fixed(edges:readonly RailEdge[],id:string){
+  const running=new Set<number>();approachSteel.set(id,running);
+  const lane=compileFixedRailLane("main",edges,.16,6,0);
+  const route:RailLine={schema:"windstars.rail.gameplay.v1",id,gaugeM:1.06,maxGrade:.16,
+   routes:{main:lane,siding:lane},switchM:lane.lengthM,homeM:0};
+  const list=new Map<number,RailPart[]>();
+  mountRailTrack(route,[],()=>false,true,null,p=>{
+    if(p.kind==="support"||p.kind==="bed")return;
+    const q=list.get(p.color)??[];q.push(p);list.set(p.color,q);
+    if(p.kind==="steel"&&Math.abs(p.size[1]-.032)<.001)
+     if(id.includes("scope.geometry"))running.add(solid(p.id+".running-head",p.position,p.rotation,p.size,p.color,false).handle);
+  },geometry);
+  for(const [color,parts] of list){
+    const i=new T.InstancedMesh(box,material(color),parts.length),m=new T.Matrix4();
+    for(const [n,p] of parts.entries())i.setMatrixAt(n,m.compose(p.position,p.rotation,vec(p.size)));
+    i.computeBoundingSphere();geometry.add(i);
+  }
+ }
+ const upper=raw.upper.edges as unknown as readonly RailEdge[],lower=raw.lower.edges as unknown as readonly RailEdge[];
+ fixed(upper,"m02.scope.geometry.upper");
+ fixed(lower,"m02.scope.geometry.lower");
+ const lift=mountM02LoadedLiftDevice(geometry,world,{
+   id:"m02.lift.meadow-jade.engineering",measuredRiseM:g.verticalTravelM,deckLengthM:g.alternativeMovingDeck.lengthM,
+   deckWidthM:g.alternativeMovingDeck.widthM,sweptHeadroomM:2.80,maxSpeedMps:1.2,accelerationMps2:.65,emergencyDecelMps2:1.05,
+ },{
+   center:[g.axisXZ[0],g.lowerOutsidePort[1],g.axisXZ[1]],forward:[1,0,0],
+   low:{position:g.lowerOutsidePort as unknown as RailVec,tangent:[1,0,0],gaugeM:g.gaugeM},
+   high:{position:g.upperOutsidePort as unknown as RailVec,tangent:[1,0,0],gaugeM:g.gaugeM},
+ });
+ // Force terrain tiles for an actual shaft sweep before the player arrives.
+ // Initial normal movement uses the unchanged game streaming rules.
+ host.phys.stream(new T.Vector3(g.axisXZ[0],0,g.axisXZ[1]));
+ world.updateSceneQueries();
+ const check=lift.auditExternalStroke(),names=check.hits.map(x=>{
+  const handle=Number(x[x.length-2]);return [...x,solids.get(handle)??"old world / terrain"];
+ });
+ host.canvas.dataset.m02LiftField=JSON.stringify({
+  status:"HOLD_NO_RAIL_CUSTODY",signedGeometry:"3b64e773737e9a921d35b6c9a8f1cc0547e029fc",
+  parts:raw.parts.length,gaugeM:g.gaugeM,riseM:g.verticalTravelM,physicalSweep:check.physicallySwept,hits:names,
+  pinState:lift.fixtures().berthLock,activeRailEdges:0
+ });
+ {
+  if(check.hits.length)throw Error("Loaded route has physical stroke obstructions");
+  const west=await mountJadeReturnInfrastructure(host),old=firstWorldRailInput(),farm=farmRoute.map as unknown as RailRegionSpec;
+  const chart=await compileM02ThroughService([old.spec,farm]),atlas=composeRailServiceAtlas(chart.index,chart.order);
+  const jade=[...west.extension.runs[0].edges,...west.original.runs[0].edges];
+  const lowAtlas=composeRailServiceAtlas(west.service.index,west.service.order).atlas;
+  const upperReversed=[...upper].reverse().map(e=>({...e,points:[...e.points].reverse() as unknown as RailEdge["points"]}));
+  const upperDistance=compileFixedRailLane("main",upperReversed,.16,6,0).lengthM;
+  const low=compileFixedRailLane("main",[...jade,...lower],.16,6,0);
+  const high=compileFixedRailLane("main",[...upperReversed,...old.spec.runs[0].edges,...farm.runs[0].edges],.16,6,0);
+  const jF=west.infrastructure.platforms;
+  const start=jF.find(p=>p.id==="m02.jade-south.east");
+  if(!start||west.infrastructure.supports.size<1||Math.abs(low.lengthM-(west.service.line.routes.main.lengthM+compileFixedRailLane("main",lower,.16,6,0).lengthM))>1e-7)
+    throw Error("G Jade extension changed native coordinate basis");
+  const oldShift=low.lengthM+g.alternativeMovingDeck.lengthM+upperDistance;
+  const f=chart.berths.at(-1)!;
+  const floors=[...jF,...old.floors.map(x=>({...x,sM:x.sM+oldShift})),
+    {id:f.id,title:f.title,sM:f.sM+oldShift,side:farmRoute.construction.stop.platform.side as 1|-1,
+      center:farmRoute.construction.stop.platform.center as unknown as RailVec}];
+  const upperInfrastructure=mountM02Earthwork(host.scene,host.phys,
+    [...old.strips,...farmGround.strips as unknown as EarthStrip[]],floors.slice(jF.length));
+  const infra={platforms:floors,floors:new Map([...west.infrastructure.floors,...upperInfrastructure.floors]),
+    supports:new Set([...west.infrastructure.supports,...upperInfrastructure.supports??[]])};
+  fixed(jade,"m02.jade.running");
+  fixed(old.spec.runs[0].edges,"m02.meadow.running");
+  fixed(farm.runs[0].edges,"m02.farm.running");
+  // The gauged fixed running surfaces are independent positive inputs.
+  // Deck alignment/live bolts/gates are separately sampled on every tick.
+  const ports=[g.lowerOutsidePort,g.upperOutsidePort];
+  const portOwner=[approachSteel.get("m02.scope.geometry.lower")!,approachSteel.get("m02.scope.geometry.upper")!];
+  function installed(){
+    const fixtures=lift.fixtures(),state=lift.view();
+    // A 9 mm rail-head match only makes sense at a stationary dock.
+    // The separate mechanism still checks closure, locks, chocks, whole
+    // cart custody and real clear sweep throughout travel. The fixed rails
+    // stay verified but do not impersonate an open moving landing.
+    const docking=state.phase==="dock"?state.side:state.phase==="landing"?state.goal:null;
+    return ports.map((p,i)=>{
+      const actual=lift.railEnds(i===0?"low":"high");
+      return [-.53,.53].every(z=>{
+        const at=new T.Vector3(p[0]+(i===0?-.08:.08),p[1]+.32,p[2]+z);
+        const hit=world.castRay(new R.Ray(at,new T.Vector3(0,-1,0)),.16,true,undefined,undefined,undefined,undefined,c=>portOwner[i].has(c.handle));
+        if(!hit||Math.abs(hit.timeOfImpact-.114)>=.025)return false;
+        if(docking!==(i===0?"low":"high"))return true;
+        if(!fixtures.aligned[i])return false;
+        const end=actual.find(e=>Math.abs(e[2]-at.z)<.003);
+        return !!end&&Math.abs(end[1]-(at.y-hit.timeOfImpact))<.009&&
+          Math.abs(end[0]-p[0])<.016;
+      });
+    }) as [boolean,boolean];
+  }
+  const ride=loadedThroughRail({low,high,lift,world,installed,canvas:host.canvas,
+    center:[g.axisXZ[0],g.lowerOutsidePort[1],g.axisXZ[1]],deckLength:g.alternativeMovingDeck.lengthM,
+    startM:start.sM,finishM:upperDistance+f.sM,commissionedUpperM:upperDistance+f.sM});
+  const runtime=await mountWorldRail({...host,spec:west.extension,infrastructure:infra,liftRide:{...ride,stops:floors,
+    fixedSurfaces:[{service:west.service,offsetM:0},{service:chart,offsetM:oldShift}],
+    auditScope:import.meta.env.VITE_WS_M02_LIFT_APPROACH_AUDIT==="1"?[ride.out+2.2,oldShift+old.floors[0].sM]:undefined,
+    obstacleName:c=>solids.get(c.handle)}});
+  // Keep old registered maps readable. No fabricated centerline or link is
+  // authorized: the independent candidate can only move by live custody.
+  const meadowMap={map:()=>{const m=runtime.map(),a=atlas.atlas;
+    return {index:chart.index,atlas:a,dynamic:{...m.dynamic,id:a.id,revision:a.revision,
+      vehicles:runtime.state().s>ride.seam?m.dynamic.vehicles:[]}};}};
+  await west.attest();
+  const maps=[{map:()=>{const m=runtime.map();return {index:west.service.index,atlas:lowAtlas,dynamic:{...m.dynamic,
+    id:lowAtlas.id,revision:lowAtlas.revision,vehicles:runtime.state().s<=ride.seam?m.dynamic.vehicles:[]}};}},meadowMap];
+  host.canvas.dataset.m02LiftField=JSON.stringify({status:"ISOLATED_TOUCH_TRIAL",physicalSweep:check.physicallySwept,hits:check.hits,
+    physicalPorts:installed(),activeRailEdges:0,cartId:ride.line.id,commissionedHigh:"full-existing-three-stations",nativeLowHomeM:start.sM,outerPorts:"closed"});
+  return {...runtime,maps};
+ }
+}

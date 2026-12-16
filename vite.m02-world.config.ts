@@ -20,6 +20,11 @@ const regional=railRecipe(pin)?"1":"";
 const joint=process.env.WS_U01_JOINT??"";
 if(!["","1"].includes(joint)||joint&&!dual)throw Error("U01 requires both verified regional services");
 if(dual&&process.env.WS_M02_THROUGH!=="1")throw Error("Dual candidate requires sealed through source");
+const manualGLift=process.env.WS_U01_G_MANUAL_LIFT??"";
+if(!["","1"].includes(manualGLift)||manualGLift&&(!joint||!dual||process.env.WS_U01_G!=="1"||
+  process.env.WS_M02_THROUGH!=="1"||
+  createHash("sha256").update(readFileSync("studio/examples/m02/meadow-jade-lift.geometry.json")).digest("hex")!=="855bdc1f1ab92851ec12696c6cce466111e628f85b4bc2c8eb363c727dc0881d"))
+  throw Error("Private opt-in lift requires pinned complete G and lift geometry");
 const layout=process.env.WS_M02_TEMPLATE??"", obstruction=process.env.WS_M02_TEMPLATE_OBSTRUCTION??"";
 const through=process.env.WS_M02_THROUGH??"";
 if(!["","1"].includes(through)||through&&(layout||obstruction))throw Error("Invalid M02 through preview selector");
@@ -42,6 +47,7 @@ if(sealedNativeFlora){
 export default defineConfig({
   ...main,publicDir:realpathSync(verifiedPublic),
   define:{...main.define,__WS_PRIVATE_CREEK__:"true",__WS_PRIVATE_FACADES__:"true",'import.meta.env.VITE_WS_M02_WORLD':'"1"',
+    'import.meta.env.VITE_WS_U01_G_MANUAL_LIFT':JSON.stringify(manualGLift),
     'import.meta.env.VITE_WS_U01_G':JSON.stringify(process.env.WS_U01_G??""),
     'import.meta.env.VITE_WS_M02_JADE_RETURN':JSON.stringify(process.env.WS_U01_G??""),
     'import.meta.env.VITE_WS_U01_JOINT':JSON.stringify(joint),
