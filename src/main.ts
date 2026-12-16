@@ -181,7 +181,7 @@ async function boot() {
   const school=reef(scene,phys,assets.scenery.scene);
   if(world.cavern.artsReady)await world.cavern.artsReady;
   batch(scene);
-  paintWorld(scene, assets.paint);
+  const rockQuality=paintWorld(scene, assets.paint, assets.scenery.scene, quality);
   // Cull local lights and decorative effects independently of landmark silhouettes.
   const details: { node: T.Object3D; pos: T.Vector3; range: number }[] = [];
   scene.updateMatrixWorld(true);
@@ -702,6 +702,7 @@ async function boot() {
     resolution = 1;
     sky.quality(quality);
     terrainQuality(quality);
+    rockQuality(quality);
     resizing = true;
   };
   input("adaptive").onchange = () => {
