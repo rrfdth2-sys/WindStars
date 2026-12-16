@@ -1,0 +1,91 @@
+{
+  "schema": "windstars.m02.return-north-grade.v1",
+  "scope": "READ_ONLY candidate-pruning measurements; do not authorize M02 West port or write a Forge edge.",
+  "source": {
+    "terrain": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+    "bridgeGeometry": "2245bee6f908f51fa99b16ec0e435e4ae42f91894bdec0753332222953e984e1",
+    "liftGeometry": "855bdc1f1ab92851ec12696c6cce466111e628f85b4bc2c8eb363c727dc0881d",
+    "bridgeWebReceipt": "fcaee8b2e7f233c386c7947c6ce4985de8766394"
+  },
+  "status": "HOLD",
+  "host": "NOT RUN",
+  "westPort": [
+    136,
+    8.62,
+    203.62
+  ],
+  "oldPathWitness": {
+    "id": "jade-lane",
+    "position": [
+      139.46227,
+      8.067,
+      196.06686
+    ],
+    "note": "Actual touch from West Bank stop in exact original bridge Web; does not demonstrate a walk to a return alignment."
+  },
+  "profile": "Exact legacy 1 m triangle Y, pinned production terrain/districts and fixed weather water sample; sample interval no more than .25 m across center and ±1.38 m formation, fixed signed terminal grades; zero, constant, and linearly ramped gradients integrated analytically. No lateral realignment undertaken. Protected path is terrain path mask plus separate reserved map mask and plot marks; this does not replace real swept geometry and design of old grade-separated traffic. Plan radii only, not built 3D rail.",
+  "cap": {
+    "minimumRadiusM": 6,
+    "maximumGrade": 0.16,
+    "localCutPrecedentM": 0.8,
+    "localOwnedWebSpanM": 19.7
+  },
+  "options": [
+    {
+      "id": "north-rim grade-bounded proof only",
+      "runM": 174.533,
+      "actualStartY": 8.62,
+      "actualEndY": 25.737,
+      "grades": {
+        "start": 0,
+        "sustained": 0.11996586696034299,
+        "end": -0.15699999999999886,
+        "max": 0.15699999999999886
+      },
+      "localCut": {
+        "x": 229.202,
+        "z": 153.011,
+        "s": 168.83,
+        "y": 26.42,
+        "ground": 27.14,
+        "delta": -0.721,
+        "reserved": false
+      },
+      "railDatumHeightNotBridgeClearance": {
+        "x": 224.003,
+        "z": 161.397,
+        "s": 159.96,
+        "y": 26.646,
+        "ground": 8.033,
+        "delta": 18.613,
+        "reserved": false
+      },
+      "firstReserved": {
+        "x": 135.25,
+        "z": 202.24,
+        "s": 0.75,
+        "y": 8.623,
+        "ground": 8,
+        "delta": 0.623,
+        "reserved": true
+      },
+      "lastEarlyReserved": {
+        "x": 130.25,
+        "z": 202.24,
+        "s": 5.75,
+        "y": 8.785,
+        "ground": 8,
+        "delta": 0.785,
+        "reserved": true
+      },
+      "overlappingExistingAlignmentM": 5.703,
+      "legalNewSwitch": false,
+      "independentLiftRequiredForGrade": false
+    }
+  ],
+  "findings": [
+    "No independent lift is needed for the measured end elevations if the 174.533 m directional alignment is available; slope itself is not the remaining blocker.",
+    "The first protected footprint contact occurs at s=0.75m, where the maximum achievable datum with the 16% limit is y=8.740m (0.740m above ground here). If a formal pedestrian path actually crosses at that point, a grade-separated overpass cannot be achieved from the existing port: even a bare 2.40m pedestrian envelope would require at least 11.125m of climbing, before deck depth or transitions. The reservation's physical owner must be identified before choosing a lateral bypass or lower alignment.",
+    "The paper northern merge runs along 5.703 m of an existing rail axis before its nominal upper tie-in; no legal switch or available physical port has been shown. Prefer surveying a tangent-offset turnout footprint and a protected western exit with undisturbed road/water before structural design. Alternative local lift would need an independent footprint/approach and does not solve the protected western footprint or upper merge. Neither option is approved or built."
+  ]
+}
