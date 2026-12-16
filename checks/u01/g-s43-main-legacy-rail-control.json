@@ -1,0 +1,62 @@
+{
+  "result": "HOLD baseline and extended S43 main route reach exactly the same original west running-head collision under real touch",
+  "observation": [
+    {
+      "scope": "old S43 only, no extended receivers",
+      "build": {
+        "files": 84,
+        "bytes": 21207128,
+        "sha256": "d160a281fc489c2fc0ebc2e505ac2c335e35e43ec24551f2635e65507c88d29b"
+      },
+      "position": [
+        283.82304,
+        22.70752,
+        133.25936
+      ],
+      "s": 208.07568,
+      "speed": 0,
+      "nativeLock": "main",
+      "nativeProof": true,
+      "collider": {
+        "name": "m02.s43.west.-1.0.19.8",
+        "at": [
+          285.2523498535156,
+          22.82423210144043,
+          133.2160186767578
+        ],
+        "type": 1
+      },
+      "errors": []
+    },
+    {
+      "scope": "with actual farm receiver",
+      "build": {
+        "files": 84,
+        "bytes": 21405616,
+        "sha256": "cc501c038cf99182fb25cf1eebf51bdad9eab8d2586eeae21f8d60875b70c7a5"
+      },
+      "position": [
+        283.82304,
+        22.70752,
+        133.25936
+      ],
+      "s": 208.07568,
+      "speed": 0,
+      "nativeLock": "main",
+      "nativeProof": true,
+      "collider": {
+        "name": "m02.s43.west.-1.0.19.8",
+        "at": [
+          285.2523498535156,
+          22.82423210144043,
+          133.2160186767578
+        ],
+        "type": 1
+      },
+      "errors": []
+    }
+  ],
+  "affected": "only separately mounted S43 main; default G unchanged and no different route authorized",
+  "action": "Retain existing material and stop. Do not shrink envelope or hide shapes. A true moving-metal/geometry fix can be scoped separately for a later world loop.",
+  "android": "NOT RUN"
+}
