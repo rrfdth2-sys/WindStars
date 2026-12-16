@@ -1,0 +1,148 @@
+{
+  "schema": "windstars.m02.firstLoop.map.v2",
+  "g": {
+    "services": 5,
+    "stations": 14,
+    "lengthM": 323.76631942375104
+  },
+  "physicalLoops": 0,
+  "admittedNewOperatingM": 0,
+  "west": {
+    "constructedM": 227.84089478306743,
+    "status": "COLD_MOUNT/UNMOUNT_ONLY",
+    "missingControlInputs": []
+  },
+  "jade": {
+    "constructedM": 20.294010937214384,
+    "cartReachM": 16.63600718119866,
+    "status": "SEALED_WEB_TWO_WAY"
+  },
+  "east": {
+    "constructedM": 11.397990392345577,
+    "riddenM": 9.802096893466043,
+    "status": "REV3_ONLY_SEALED_WEB_TWO_WAY"
+  },
+  "north": {
+    "measuredPlanM": 175.1212597452733,
+    "closedChainM": 71.54255840461298,
+    "oldBoreIncludedM": 20.531367562270137,
+    "closedTrialM": 67.24580999999999,
+    "fiveSeamsTrueTwoWay": true,
+    "otherBuiltUnridden": [
+      {
+        "name": "north-pine",
+        "m": 11.5125,
+        "ref": "5b62398"
+      },
+      {
+        "name": "east-first",
+        "m": 18.67023,
+        "ref": "18c6df3"
+      },
+      {
+        "name": "east-second",
+        "m": 20.50541,
+        "ref": "82da292"
+      }
+    ],
+    "throughLinks": 0,
+    "finalNorthIncluded": true
+  },
+  "lift": {
+    "verticalStrokeM": 19.73,
+    "status": "ISOLATED_WEB_AUTO_TWO_WAY",
+    "includedInG": false
+  },
+  "sources": {
+    "west2": {
+      "source": "603f92fd8e038d429553f6a44ce3fdfc2c6cdc57",
+      "path": "studio/examples/m02/jade-s43-return-west-chain-rev2-batch.hold.json",
+      "sha256": "4f22e0e18c834ae6310428eab8f1c9173142f74315f8f9f29938c0ff02dc4e8d"
+    },
+    "westProof2": {
+      "source": "62fb82b33fe7b08936ea1a609fe34b5d979c0b3b",
+      "path": "checks/u01/g-return-west-full-production-closed.json",
+      "sha256": "51b74b603d45a35d2e5eb75698816d450d5029dadf1eb6bb388c58802340b494"
+    },
+    "jade3": {
+      "source": "6dd1c88c882694747ac85888b932152fb07aca18",
+      "path": "checks/u01/g-jade-bank-three-spans.json",
+      "sha256": "0d6a66698b05479dbd2b8f975bd8129f86782820f8737ecc9753689155fe41df"
+    },
+    "east3": {
+      "source": "d7a5be20c140116eb1a2bf94c47dd609d9401b08",
+      "path": "checks/u01/g-s43-cw-ring-rev3-touch.json",
+      "sha256": "aa46daeacf6fcd4b12f8b9d38a20444ade897fc6750b2429c7f87c8b5727feff"
+    },
+    "liftAuto": {
+      "source": "7bb1b8cd9644d6178d38f18566e0181551fbb120",
+      "path": "checks/u01/g-loaded-lift-two-way-auto-touch.json",
+      "sha256": "2e3559cc2a4b62d865ba68d6f5949a849822bdf2cedd54717c776105017f6222"
+    },
+    "north": {
+      "source": "27198ce4ceb01b9dba56f39b9224235e513fafb7",
+      "path": "studio/examples/m02/jade-s43-return-east-rev3-north-outside-village.hold.json",
+      "sha256": "742e893a29cb9162ba8abe0b38ef93a7686f52366b40d0ae47bbf9f749538010"
+    },
+    "gBasebaseBaseA": {
+      "source": "e41db14098f6f21e0dfe8e408247e2d182e8855d",
+      "path": "studio/examples/m02/creekwind-south.route.json",
+      "sha256": "01af9ed62078c029e11bfd8a07ad72c369e1d1c43675b3fe5d9fff90faa91c0f"
+    },
+    "gBasebaseBaseB": {
+      "source": "e41db14098f6f21e0dfe8e408247e2d182e8855d",
+      "path": "studio/examples/m02/village-south-extension.route.json",
+      "sha256": "38688031419c1266e03eb84ab7a70798e562a23efe082bebdae180f27cfdde1e"
+    },
+    "gBasebaseBaseC": {
+      "source": "e41db14098f6f21e0dfe8e408247e2d182e8855d",
+      "path": "studio/examples/m02/jade-south.route.json",
+      "sha256": "237d6e3c65f05d909bd05c1368dfd6e29682e9cdbc2180e6f21c576946f86f9a"
+    },
+    "gBasebaseWest": {
+      "source": "3e30f1bd27161f1d65e7bc665013ff95d9b7fbad",
+      "path": "studio/examples/m02/jade-west-return.geometry.json",
+      "sha256": "2245bee6f908f51fa99b16ec0e435e4ae42f91894bdec0753332222953e984e1"
+    },
+    "crop": {
+      "source": "b01cbc0b97faf9a5b70f1177163d18dd77ae7a99",
+      "path": "checks/m02/jade-s43-north-elbow-crop-hold.json",
+      "sha256": "0e4ed112b97d0adcc1cbb883e5751c0488c15797a13ba7cf18a322f681efea3f"
+    },
+    "pine": {
+      "source": "c67b48cc4e38348ef5be9c83f4b94434022c5d6d",
+      "path": "checks/m02/jade-bank-pines-overpass-hold.json",
+      "sha256": "345e2e0849e33144e4391b3e875d5873aebc5b3e6b63a287811f73856a548184"
+    },
+    "eastGeo": {
+      "source": "4097583a851a2fcd8e3e013d8decf8201648137a",
+      "path": "studio/examples/m02/jade-s43-return-cw-ring-span-rev3.candidate.json",
+      "sha256": "6269ae0a1f6fe97f62c2e3fe63ca0c407310a2807d2cec982eb3832b1b46cc21"
+    },
+    "northBore": {
+      "source": "42659aa7c81d58bc20c4b75e1d10cb4008bbf3c0",
+      "path": "studio/examples/m02/jade-s43-return-north-cw-main-underpass.candidate.json",
+      "sha256": "67bce9df85788f83d8b9683dc9ccfe59c17e25ef262c529c6c387c96fcd55795"
+    },
+    "g": {
+      "source": "e41db14098f6f21e0dfe8e408247e2d182e8855d",
+      "path": "checks/u01/g-rail-players.json",
+      "sha256": "3322d47c81b2407c79237ebdcefef581e24dcb52fdba220be00c6ba7bdabcec6"
+    },
+    "finalNorth": {
+      "source": "40884763cdd06ae11eac9314f342d4fd1894f167",
+      "path": "checks/u01/g-north-bore-wall-and-bay-production-touch.json",
+      "sha256": "b488bc8e191ca02cde51897a9970471528c6a64db64f087417d757b216013ad3"
+    },
+    "westControls": {
+      "source": null,
+      "path": "studio/examples/m02/first-loop-west-controls.json",
+      "sha256": "9ac918b3486fd37775e11fe49080d3432b9a33ca269fd1ce1c3d52a8c797984e"
+    },
+    "northAssembly": {
+      "source": "22ece8d134514f94e07156918f13fbb41834e7f5",
+      "path": "checks/u01/g-north-first-assembly-occupied-production.json",
+      "sha256": "4cf20db5d320e8698812aa643318786011efb1364db4e29795416c66f308c1dd"
+    }
+  }
+}
