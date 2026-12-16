@@ -1,0 +1,1552 @@
+{
+  "sourceLab": "3d8dba52931ebe3482f67fde76aca368b27de136",
+  "schema": "windstars.m02.long-shaft-native.v1",
+  "sourceBase": "99f900d5fa2cd50c52c8c1b441a4b904dd865d1c",
+  "rapier": "0.17.3",
+  "scope": "real native Rapier fixture, same semi-physical single carriage/rider, no actual map placement",
+  "defaultDenials": [
+    {
+      "riseM": 50,
+      "defaultDenial": "Error: M02 loaded lift measured configuration outside test envelope"
+    },
+    {
+      "riseM": 64,
+      "defaultDenial": "Error: M02 loaded lift measured configuration outside test envelope"
+    },
+    {
+      "riseM": 100,
+      "defaultDenial": "Error: M02 loaded lift measured configuration outside test envelope"
+    }
+  ],
+  "extraStop": "Error: M02 isolated shaft: EXISTING_DRIVER_HAS_TWO_TERMINAL_LANDINGS",
+  "tooTall": "Error: M02 isolated shaft: PROFILE_DIMENSIONS",
+  "cloneDenial": "Error: M02 isolated shaft: UNVERIFIED_LAB_PLAN",
+  "dimensionDenial": "Error: M02 long shaft installed dimensions differ from its isolated Forge plan",
+  "remoteShaftObstruction": {
+    "aboveLowerM": 82.5,
+    "hits": [
+      [
+        "moving-fixture",
+        0.8235350251197815
+      ],
+      [
+        "moving-fixture",
+        0.8221699595451355
+      ],
+      [
+        "moving-fixture",
+        0.8214399814605713
+      ],
+      [
+        "moving-fixture",
+        0.8221699595451355
+      ],
+      [
+        "moving-fixture",
+        0.8214399814605713
+      ],
+      [
+        "loaded-envelope",
+        0.7994999885559082
+      ]
+    ],
+    "request": "DENIED"
+  },
+  "runs": [
+    {
+      "riseM": 20,
+      "bays": 3,
+      "structures": {
+        "positive": true,
+        "members": 8,
+        "pieces": 24,
+        "overlaps": 16,
+        "minimumLapM": 0.11999979654947968,
+        "maximumLapM": 0.1200002161661784
+      },
+      "movingSweeps": 52,
+      "retentionAtHigh": {
+        "slidingM": [
+          0.0035000000000001766,
+          0.0035000000000001766,
+          0.0035000000000001766,
+          0.0035000000000001766
+        ],
+        "ropes": [
+          {
+            "cabinEyeGapM": 3.552713678800501e-15,
+            "cabinTangentGapM": 0,
+            "counterTangentGapM": 0,
+            "counterEyeGapM": 9.992007221626409e-16,
+            "grooveGapM": -0.002999999999999281
+          },
+          {
+            "cabinEyeGapM": 3.552713678800501e-15,
+            "cabinTangentGapM": 0,
+            "counterTangentGapM": 0,
+            "counterEyeGapM": 9.992007221626409e-16,
+            "grooveGapM": -0.002999999999999281
+          }
+        ]
+      },
+      "fixedSteps": 2415,
+      "assembled": {
+        "minimumOverlapM": 0.012499999999999942,
+        "supportFooting": {
+          "topM": -12.524999923706055,
+          "plinthBearingOverlapM": 0.015000076293944176
+        }
+      },
+      "terminations": [
+        -12.000000038146972,
+        7.999999961853027
+      ],
+      "requestWhileRemoteUnloaded": "DENIED",
+      "finish": [
+        {
+          "tick": 1147,
+          "y": 7.999999961853027,
+          "physicalStepM": 0.0024652481079101562,
+          "modelStepM": 0.0024652777780929114,
+          "pinM": 9.536743172944284e-9
+        },
+        {
+          "tick": 2353,
+          "y": -12.000000038146972,
+          "physicalStepM": -0.0024652481079101562,
+          "modelStepM": -0.0024652777781089545,
+          "pinM": 9.536743172944284e-9
+        }
+      ],
+      "dock": [
+        {
+          "tick": 1,
+          "y": -12.000000038146972,
+          "side": "low",
+          "pin": true,
+          "gap": [
+            0.010500190734863413,
+            0.010500190734863413
+          ]
+        },
+        {
+          "tick": 3,
+          "y": -12.000000038146972,
+          "side": "low",
+          "pin": true,
+          "gap": [
+            0.010500190734863413,
+            0.010500190734863413
+          ]
+        },
+        {
+          "tick": 1209,
+          "y": 7.999999961853027,
+          "side": "high",
+          "pin": true,
+          "gap": [
+            0.010500190734863413,
+            0.010500190734863413
+          ]
+        },
+        {
+          "tick": 2415,
+          "y": -12.000000038146972,
+          "side": "low",
+          "pin": true,
+          "gap": [
+            0.010500190734863413,
+            0.010500190734863413
+          ]
+        }
+      ],
+      "pin": [
+        {
+          "tick": 1148,
+          "y": 7.999999961853027,
+          "physicalStepM": 0,
+          "pinM": 0.011904726028442392
+        },
+        {
+          "tick": 2354,
+          "y": -12.000000038146972,
+          "physicalStepM": 0,
+          "pinM": 0.011904726028442392
+        }
+      ],
+      "travelSteps": 2194,
+      "bayEvents": [
+        {
+          "tick": 0,
+          "bay": 0,
+          "selected": [
+            0,
+            1
+          ]
+        },
+        {
+          "tick": 439,
+          "bay": 1,
+          "selected": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "tick": 773,
+          "bay": 2,
+          "selected": [
+            1,
+            2
+          ]
+        },
+        {
+          "tick": 1645,
+          "bay": 1,
+          "selected": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "tick": 1979,
+          "bay": 0,
+          "selected": [
+            0,
+            1
+          ]
+        }
+      ],
+      "regionalLoads": 4,
+      "regionalUnloads": 2,
+      "maxBays": 3,
+      "peakPieces": 223,
+      "visionValid": true,
+      "actual": {
+        "tick": 2415,
+        "phase": "dock",
+        "y": -12.000000038146972,
+        "localM": 0,
+        "v": 0,
+        "side": "low",
+        "power": true,
+        "portRead": [
+          true,
+          true
+        ],
+        "traction": "low",
+        "pin": [
+          true,
+          false
+        ],
+        "closed": [
+          false,
+          true
+        ],
+        "open": [
+          true,
+          false
+        ],
+        "chock": false,
+        "parked": true,
+        "bay": 0,
+        "loadedBays": [
+          1,
+          0
+        ],
+        "physicalColliders": 220,
+        "owners": "m02.long-lab.s20.cart",
+        "maxFollowM": 3.051757813121725e-7,
+        "maxDeltaM": 0.020000457763671875,
+        "movingWithPin": 0,
+        "movingWithOpenGate": 0
+      }
+    },
+    {
+      "riseM": 50,
+      "bays": 7,
+      "structures": {
+        "positive": true,
+        "members": 8,
+        "pieces": 56,
+        "overlaps": 48,
+        "minimumLapM": 0.1199986376081199,
+        "maximumLapM": 0.12000092642647786
+      },
+      "movingSweeps": 52,
+      "retentionAtHigh": {
+        "slidingM": [
+          0.0035000000000001766,
+          0.0035000000000001766,
+          0.0035000000000001766,
+          0.0035000000000001766
+        ],
+        "ropes": [
+          {
+            "cabinEyeGapM": 0,
+            "cabinTangentGapM": 7.105427357601002e-15,
+            "counterTangentGapM": 0,
+            "counterEyeGapM": 2.55351295663786e-15,
+            "grooveGapM": -0.0030000000000028337
+          },
+          {
+            "cabinEyeGapM": 0,
+            "cabinTangentGapM": 7.105427357601002e-15,
+            "counterTangentGapM": 0,
+            "counterEyeGapM": 2.55351295663786e-15,
+            "grooveGapM": -0.0030000000000028337
+          }
+        ]
+      },
+      "fixedSteps": 5415,
+      "assembled": {
+        "minimumOverlapM": 0.012499999999999942,
+        "supportFooting": {
+          "topM": -36.52500183105469,
+          "plinthBearingOverlapM": 0.014998168945311363
+        }
+      },
+      "terminations": [
+        -35.999999084472655,
+        13.999999961853028
+      ],
+      "requestWhileRemoteUnloaded": "DENIED",
+      "finish": [
+        {
+          "tick": 2647,
+          "y": 13.999999961853028,
+          "physicalStepM": 0.0024652481079101562,
+          "modelStepM": 0.0024652777757196986,
+          "pinM": 9.536743172944284e-9
+        },
+        {
+          "tick": 5353,
+          "y": -35.999999084472655,
+          "physicalStepM": -0.00246429443359375,
+          "modelStepM": -0.0024652777757286364,
+          "pinM": 9.536743172944284e-9
+        }
+      ],
+      "dock": [
+        {
+          "tick": 1,
+          "y": -35.999999084472655,
+          "side": "low",
+          "pin": true,
+          "gap": [
+            0.010500190734863413,
+            0.010500190734863413
+          ]
+        },
+        {
+          "tick": 3,
+          "y": -35.999999084472655,
+          "side": "low",
+          "pin": true,
+          "gap": [
+            0.010500190734863413,
+            0.010500190734863413
+          ]
+        },
+        {
+          "tick": 2709,
+          "y": 13.999999961853028,
+          "side": "high",
+          "pin": true,
+          "gap": [
+            0.010500190734863413,
+            0.010500190734863413
+          ]
+        },
+        {
+          "tick": 5415,
+          "y": -35.999999084472655,
+          "side": "low",
+          "pin": true,
+          "gap": [
+            0.010500190734863413,
+            0.010500190734863413
+          ]
+        }
+      ],
+      "pin": [
+        {
+          "tick": 2648,
+          "y": 13.999999961853028,
+          "physicalStepM": 0,
+          "pinM": 0.011904726028442392
+        },
+        {
+          "tick": 5354,
+          "y": -35.999999084472655,
+          "physicalStepM": 0,
+          "pinM": 0.011904726028442392
+        }
+      ],
+      "travelSteps": 5194,
+      "bayEvents": [
+        {
+          "tick": 0,
+          "bay": 0,
+          "selected": [
+            0,
+            1
+          ]
+        },
+        {
+          "tick": 463,
+          "bay": 1,
+          "selected": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "tick": 820,
+          "bay": 2,
+          "selected": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "tick": 1177,
+          "bay": 3,
+          "selected": [
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "tick": 1534,
+          "bay": 4,
+          "selected": [
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "tick": 1892,
+          "bay": 5,
+          "selected": [
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "tick": 2249,
+          "bay": 6,
+          "selected": [
+            5,
+            6
+          ]
+        },
+        {
+          "tick": 3169,
+          "bay": 5,
+          "selected": [
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "tick": 3526,
+          "bay": 4,
+          "selected": [
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "tick": 3883,
+          "bay": 3,
+          "selected": [
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "tick": 4240,
+          "bay": 2,
+          "selected": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "tick": 4598,
+          "bay": 1,
+          "selected": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "tick": 4955,
+          "bay": 0,
+          "selected": [
+            0,
+            1
+          ]
+        }
+      ],
+      "regionalLoads": 12,
+      "regionalUnloads": 10,
+      "maxBays": 3,
+      "peakPieces": 343,
+      "visionValid": true,
+      "actual": {
+        "tick": 5415,
+        "phase": "dock",
+        "y": -35.999999084472655,
+        "localM": 0,
+        "v": 0,
+        "side": "low",
+        "power": true,
+        "portRead": [
+          true,
+          true
+        ],
+        "traction": "low",
+        "pin": [
+          true,
+          false
+        ],
+        "closed": [
+          false,
+          true
+        ],
+        "open": [
+          true,
+          false
+        ],
+        "chock": false,
+        "parked": true,
+        "bay": 0,
+        "loadedBays": [
+          1,
+          0
+        ],
+        "physicalColliders": 340,
+        "owners": "m02.long-lab.s50.cart",
+        "maxFollowM": 7.629394522812305e-7,
+        "maxDeltaM": 0.020000457763671875,
+        "movingWithPin": 0,
+        "movingWithOpenGate": 0
+      }
+    },
+    {
+      "riseM": 100,
+      "bays": 13,
+      "structures": {
+        "positive": true,
+        "members": 8,
+        "pieces": 104,
+        "overlaps": 96,
+        "minimumLapM": 0.11999735905573772,
+        "maximumLapM": 0.12000117375299624
+      },
+      "movingSweeps": 52,
+      "retentionAtHigh": {
+        "slidingM": [
+          0.0035000000000001766,
+          0.0035000000000001766,
+          0.0035000000000001766,
+          0.0035000000000001766
+        ],
+        "ropes": [
+          {
+            "cabinEyeGapM": 0,
+            "cabinTangentGapM": 0,
+            "counterTangentGapM": 0,
+            "counterEyeGapM": 4.551914400963142e-15,
+            "grooveGapM": -0.0030000000000028337
+          },
+          {
+            "cabinEyeGapM": 0,
+            "cabinTangentGapM": 0,
+            "counterTangentGapM": 0,
+            "counterEyeGapM": 4.551914400963142e-15,
+            "grooveGapM": -0.0030000000000028337
+          }
+        ]
+      },
+      "fixedSteps": 10415,
+      "assembled": {
+        "minimumOverlapM": 0.012499999999999942,
+        "supportFooting": {
+          "topM": -68.52500183105468,
+          "plinthBearingOverlapM": 0.014998168945325574
+        }
+      },
+      "terminations": [
+        -67.99999908447266,
+        32.000000915527345
+      ],
+      "requestWhileRemoteUnloaded": "DENIED",
+      "finish": [
+        {
+          "tick": 5147,
+          "y": 32.000000915527345,
+          "physicalStepM": 0.0024662017822265625,
+          "modelStepM": 0.0024652777803026993,
+          "pinM": 9.536743172944284e-9
+        },
+        {
+          "tick": 10353,
+          "y": -67.99999908447266,
+          "physicalStepM": -0.00246429443359375,
+          "modelStepM": -0.002465277780297426,
+          "pinM": 9.536743172944284e-9
+        }
+      ],
+      "dock": [
+        {
+          "tick": 1,
+          "y": -67.99999908447266,
+          "side": "low",
+          "pin": true,
+          "gap": [
+            0.010500190734863413,
+            0.010500190734863413
+          ]
+        },
+        {
+          "tick": 3,
+          "y": -67.99999908447266,
+          "side": "low",
+          "pin": true,
+          "gap": [
+            0.010500190734863413,
+            0.010500190734863413
+          ]
+        },
+        {
+          "tick": 5209,
+          "y": 32.000000915527345,
+          "side": "high",
+          "pin": true,
+          "gap": [
+            0.010500190734863413,
+            0.010500190734863413
+          ]
+        },
+        {
+          "tick": 10415,
+          "y": -67.99999908447266,
+          "side": "low",
+          "pin": true,
+          "gap": [
+            0.010500190734863413,
+            0.010500190734863413
+          ]
+        }
+      ],
+      "pin": [
+        {
+          "tick": 5148,
+          "y": 32.000000915527345,
+          "physicalStepM": 0,
+          "pinM": 0.011904726028442392
+        },
+        {
+          "tick": 10354,
+          "y": -67.99999908447266,
+          "physicalStepM": 0,
+          "pinM": 0.011904726028442392
+        }
+      ],
+      "travelSteps": 10194,
+      "bayEvents": [
+        {
+          "tick": 0,
+          "bay": 0,
+          "selected": [
+            0,
+            1
+          ]
+        },
+        {
+          "tick": 491,
+          "bay": 1,
+          "selected": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "tick": 875,
+          "bay": 2,
+          "selected": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "tick": 1260,
+          "bay": 3,
+          "selected": [
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "tick": 1644,
+          "bay": 4,
+          "selected": [
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "tick": 2029,
+          "bay": 5,
+          "selected": [
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "tick": 2414,
+          "bay": 6,
+          "selected": [
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "tick": 2798,
+          "bay": 7,
+          "selected": [
+            6,
+            7,
+            8
+          ]
+        },
+        {
+          "tick": 3183,
+          "bay": 8,
+          "selected": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "tick": 3567,
+          "bay": 9,
+          "selected": [
+            8,
+            9,
+            10
+          ]
+        },
+        {
+          "tick": 3952,
+          "bay": 10,
+          "selected": [
+            9,
+            10,
+            11
+          ]
+        },
+        {
+          "tick": 4337,
+          "bay": 11,
+          "selected": [
+            10,
+            11,
+            12
+          ]
+        },
+        {
+          "tick": 4721,
+          "bay": 12,
+          "selected": [
+            11,
+            12
+          ]
+        },
+        {
+          "tick": 5697,
+          "bay": 11,
+          "selected": [
+            10,
+            11,
+            12
+          ]
+        },
+        {
+          "tick": 6081,
+          "bay": 10,
+          "selected": [
+            9,
+            10,
+            11
+          ]
+        },
+        {
+          "tick": 6466,
+          "bay": 9,
+          "selected": [
+            8,
+            9,
+            10
+          ]
+        },
+        {
+          "tick": 6850,
+          "bay": 8,
+          "selected": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "tick": 7235,
+          "bay": 7,
+          "selected": [
+            6,
+            7,
+            8
+          ]
+        },
+        {
+          "tick": 7620,
+          "bay": 6,
+          "selected": [
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "tick": 8004,
+          "bay": 5,
+          "selected": [
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "tick": 8389,
+          "bay": 4,
+          "selected": [
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "tick": 8773,
+          "bay": 3,
+          "selected": [
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "tick": 9158,
+          "bay": 2,
+          "selected": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "tick": 9543,
+          "bay": 1,
+          "selected": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "tick": 9927,
+          "bay": 0,
+          "selected": [
+            0,
+            1
+          ]
+        }
+      ],
+      "regionalLoads": 24,
+      "regionalUnloads": 22,
+      "maxBays": 3,
+      "peakPieces": 523,
+      "visionValid": true,
+      "actual": {
+        "tick": 10415,
+        "phase": "dock",
+        "y": -67.99999908447266,
+        "localM": 0,
+        "v": 0,
+        "side": "low",
+        "power": true,
+        "portRead": [
+          true,
+          true
+        ],
+        "traction": "low",
+        "pin": [
+          true,
+          false
+        ],
+        "closed": [
+          false,
+          true
+        ],
+        "open": [
+          true,
+          false
+        ],
+        "chock": false,
+        "parked": true,
+        "bay": 0,
+        "loadedBays": [
+          1,
+          0
+        ],
+        "physicalColliders": 520,
+        "owners": "m02.long-lab.s100.cart",
+        "maxFollowM": 0.000003051757806238342,
+        "maxDeltaM": 0.0200042724609375,
+        "movingWithPin": 0,
+        "movingWithOpenGate": 0
+      }
+    }
+  ],
+  "interruptions": [
+    {
+      "riseM": 20,
+      "cause": "power",
+      "brakingM": 0.685749888420105,
+      "from": {
+        "tick": 584,
+        "phase": "transfer",
+        "y": -2.387708225250244,
+        "localM": 9.612291666666552,
+        "v": 1.2,
+        "side": "low",
+        "power": true,
+        "portRead": [
+          true,
+          true
+        ],
+        "traction": null,
+        "pin": [
+          false,
+          false
+        ],
+        "closed": [
+          true,
+          true
+        ],
+        "open": [
+          false,
+          false
+        ],
+        "chock": true,
+        "parked": false,
+        "bay": 1,
+        "loadedBays": [
+          0,
+          1,
+          2
+        ],
+        "physicalColliders": 223,
+        "owners": "m02.long-lab.s20.cart",
+        "maxFollowM": 3.0517578042399407e-7,
+        "maxDeltaM": 0.020000457763671875,
+        "movingWithPin": 0,
+        "movingWithOpenGate": 0
+      },
+      "end": {
+        "tick": 653,
+        "phase": "fault",
+        "y": -1.7019583368301392,
+        "localM": 10.29804166666655,
+        "v": 0,
+        "side": "low",
+        "power": false,
+        "portRead": [
+          true,
+          true
+        ],
+        "traction": null,
+        "pin": [
+          false,
+          false
+        ],
+        "closed": [
+          true,
+          true
+        ],
+        "open": [
+          false,
+          false
+        ],
+        "chock": true,
+        "parked": false,
+        "bay": 1,
+        "loadedBays": [
+          0,
+          1,
+          2
+        ],
+        "physicalColliders": 223,
+        "owners": "m02.long-lab.s20.cart",
+        "maxFollowM": 3.0517578042399407e-7,
+        "maxDeltaM": 0.020000457763671875,
+        "movingWithPin": 0,
+        "movingWithOpenGate": 0
+      },
+      "afterTwentyTicks": null
+    },
+    {
+      "riseM": 20,
+      "cause": "remote",
+      "brakingM": 0.685749888420105,
+      "from": {
+        "tick": 584,
+        "phase": "transfer",
+        "y": -2.387708225250244,
+        "localM": 9.612291666666552,
+        "v": 1.2,
+        "side": "low",
+        "power": true,
+        "portRead": [
+          true,
+          true
+        ],
+        "traction": null,
+        "pin": [
+          false,
+          false
+        ],
+        "closed": [
+          true,
+          true
+        ],
+        "open": [
+          false,
+          false
+        ],
+        "chock": true,
+        "parked": false,
+        "bay": 1,
+        "loadedBays": [
+          0,
+          1,
+          2
+        ],
+        "physicalColliders": 223,
+        "owners": "m02.long-lab.s20.cart",
+        "maxFollowM": 3.0517578042399407e-7,
+        "maxDeltaM": 0.020000457763671875,
+        "movingWithPin": 0,
+        "movingWithOpenGate": 0
+      },
+      "end": {
+        "tick": 653,
+        "phase": "fault",
+        "y": -1.7019583368301392,
+        "localM": 10.29804166666655,
+        "v": 0,
+        "side": "low",
+        "power": true,
+        "portRead": [
+          true,
+          false
+        ],
+        "traction": null,
+        "pin": [
+          false,
+          false
+        ],
+        "closed": [
+          true,
+          true
+        ],
+        "open": [
+          false,
+          false
+        ],
+        "chock": true,
+        "parked": false,
+        "bay": 1,
+        "loadedBays": [
+          0,
+          1,
+          2
+        ],
+        "physicalColliders": 214,
+        "owners": "m02.long-lab.s20.cart",
+        "maxFollowM": 3.0517578042399407e-7,
+        "maxDeltaM": 0.020000457763671875,
+        "movingWithPin": 0,
+        "movingWithOpenGate": 0
+      },
+      "afterTwentyTicks": null
+    },
+    {
+      "riseM": 50,
+      "cause": "power",
+      "brakingM": 0.6857500076293945,
+      "from": {
+        "tick": 1304,
+        "phase": "transfer",
+        "y": -11.987708129882812,
+        "localM": 24.012291666666247,
+        "v": 1.2,
+        "side": "low",
+        "power": true,
+        "portRead": [
+          true,
+          true
+        ],
+        "traction": null,
+        "pin": [
+          false,
+          false
+        ],
+        "closed": [
+          true,
+          true
+        ],
+        "open": [
+          false,
+          false
+        ],
+        "chock": true,
+        "parked": false,
+        "bay": 3,
+        "loadedBays": [
+          2,
+          3,
+          4
+        ],
+        "physicalColliders": 343,
+        "owners": "m02.long-lab.s50.cart",
+        "maxFollowM": 7.629394522812305e-7,
+        "maxDeltaM": 0.020000457763671875,
+        "movingWithPin": 0,
+        "movingWithOpenGate": 0
+      },
+      "end": {
+        "tick": 1373,
+        "phase": "fault",
+        "y": -11.301958122253417,
+        "localM": 24.698041666666242,
+        "v": 0,
+        "side": "low",
+        "power": false,
+        "portRead": [
+          true,
+          true
+        ],
+        "traction": null,
+        "pin": [
+          false,
+          false
+        ],
+        "closed": [
+          true,
+          true
+        ],
+        "open": [
+          false,
+          false
+        ],
+        "chock": true,
+        "parked": false,
+        "bay": 3,
+        "loadedBays": [
+          2,
+          3,
+          4
+        ],
+        "physicalColliders": 343,
+        "owners": "m02.long-lab.s50.cart",
+        "maxFollowM": 7.629394522812305e-7,
+        "maxDeltaM": 0.020000457763671875,
+        "movingWithPin": 0,
+        "movingWithOpenGate": 0
+      },
+      "afterTwentyTicks": null
+    },
+    {
+      "riseM": 50,
+      "cause": "remote",
+      "brakingM": 0.6857500076293945,
+      "from": {
+        "tick": 1304,
+        "phase": "transfer",
+        "y": -11.987708129882812,
+        "localM": 24.012291666666247,
+        "v": 1.2,
+        "side": "low",
+        "power": true,
+        "portRead": [
+          true,
+          true
+        ],
+        "traction": null,
+        "pin": [
+          false,
+          false
+        ],
+        "closed": [
+          true,
+          true
+        ],
+        "open": [
+          false,
+          false
+        ],
+        "chock": true,
+        "parked": false,
+        "bay": 3,
+        "loadedBays": [
+          2,
+          3,
+          4
+        ],
+        "physicalColliders": 343,
+        "owners": "m02.long-lab.s50.cart",
+        "maxFollowM": 7.629394522812305e-7,
+        "maxDeltaM": 0.020000457763671875,
+        "movingWithPin": 0,
+        "movingWithOpenGate": 0
+      },
+      "end": {
+        "tick": 1373,
+        "phase": "fault",
+        "y": -11.301958122253417,
+        "localM": 24.698041666666242,
+        "v": 0,
+        "side": "low",
+        "power": true,
+        "portRead": [
+          true,
+          false
+        ],
+        "traction": null,
+        "pin": [
+          false,
+          false
+        ],
+        "closed": [
+          true,
+          true
+        ],
+        "open": [
+          false,
+          false
+        ],
+        "chock": true,
+        "parked": false,
+        "bay": 3,
+        "loadedBays": [
+          2,
+          3,
+          4
+        ],
+        "physicalColliders": 334,
+        "owners": "m02.long-lab.s50.cart",
+        "maxFollowM": 7.629394522812305e-7,
+        "maxDeltaM": 0.020000457763671875,
+        "movingWithPin": 0,
+        "movingWithOpenGate": 0
+      },
+      "afterTwentyTicks": null
+    },
+    {
+      "riseM": 100,
+      "cause": "power",
+      "brakingM": 0.6857490539550781,
+      "from": {
+        "tick": 2504,
+        "phase": "transfer",
+        "y": -19.98770812988281,
+        "localM": 48.01229166666858,
+        "v": 1.2,
+        "side": "low",
+        "power": true,
+        "portRead": [
+          true,
+          true
+        ],
+        "traction": null,
+        "pin": [
+          false,
+          false
+        ],
+        "closed": [
+          true,
+          true
+        ],
+        "open": [
+          false,
+          false
+        ],
+        "chock": true,
+        "parked": false,
+        "bay": 6,
+        "loadedBays": [
+          5,
+          6,
+          7
+        ],
+        "physicalColliders": 523,
+        "owners": "m02.long-lab.s100.cart",
+        "maxFollowM": 0.000003051757806238342,
+        "maxDeltaM": 0.0200042724609375,
+        "movingWithPin": 0,
+        "movingWithOpenGate": 0
+      },
+      "end": {
+        "tick": 2573,
+        "phase": "fault",
+        "y": -19.301959075927734,
+        "localM": 48.698041666668594,
+        "v": 0,
+        "side": "low",
+        "power": false,
+        "portRead": [
+          true,
+          true
+        ],
+        "traction": null,
+        "pin": [
+          false,
+          false
+        ],
+        "closed": [
+          true,
+          true
+        ],
+        "open": [
+          false,
+          false
+        ],
+        "chock": true,
+        "parked": false,
+        "bay": 6,
+        "loadedBays": [
+          5,
+          6,
+          7
+        ],
+        "physicalColliders": 523,
+        "owners": "m02.long-lab.s100.cart",
+        "maxFollowM": 0.000003051757806238342,
+        "maxDeltaM": 0.0200042724609375,
+        "movingWithPin": 0,
+        "movingWithOpenGate": 0
+      },
+      "afterTwentyTicks": null
+    },
+    {
+      "riseM": 100,
+      "cause": "remote",
+      "brakingM": 0.6857490539550781,
+      "from": {
+        "tick": 2504,
+        "phase": "transfer",
+        "y": -19.98770812988281,
+        "localM": 48.01229166666858,
+        "v": 1.2,
+        "side": "low",
+        "power": true,
+        "portRead": [
+          true,
+          true
+        ],
+        "traction": null,
+        "pin": [
+          false,
+          false
+        ],
+        "closed": [
+          true,
+          true
+        ],
+        "open": [
+          false,
+          false
+        ],
+        "chock": true,
+        "parked": false,
+        "bay": 6,
+        "loadedBays": [
+          5,
+          6,
+          7
+        ],
+        "physicalColliders": 523,
+        "owners": "m02.long-lab.s100.cart",
+        "maxFollowM": 0.000003051757806238342,
+        "maxDeltaM": 0.0200042724609375,
+        "movingWithPin": 0,
+        "movingWithOpenGate": 0
+      },
+      "end": {
+        "tick": 2573,
+        "phase": "fault",
+        "y": -19.301959075927734,
+        "localM": 48.698041666668594,
+        "v": 0,
+        "side": "low",
+        "power": true,
+        "portRead": [
+          true,
+          false
+        ],
+        "traction": null,
+        "pin": [
+          false,
+          false
+        ],
+        "closed": [
+          true,
+          true
+        ],
+        "open": [
+          false,
+          false
+        ],
+        "chock": true,
+        "parked": false,
+        "bay": 6,
+        "loadedBays": [
+          5,
+          6,
+          7
+        ],
+        "physicalColliders": 514,
+        "owners": "m02.long-lab.s100.cart",
+        "maxFollowM": 0.000003051757806238342,
+        "maxDeltaM": 0.0200042724609375,
+        "movingWithPin": 0,
+        "movingWithOpenGate": 0
+      },
+      "afterTwentyTicks": null
+    },
+    {
+      "riseM": 100,
+      "cause": "guide",
+      "brakingM": 0,
+      "from": {
+        "tick": 2504,
+        "phase": "transfer",
+        "y": -19.98770812988281,
+        "localM": 48.01229166666858,
+        "v": 1.2,
+        "side": "low",
+        "power": true,
+        "portRead": [
+          true,
+          true
+        ],
+        "traction": null,
+        "pin": [
+          false,
+          false
+        ],
+        "closed": [
+          true,
+          true
+        ],
+        "open": [
+          false,
+          false
+        ],
+        "chock": true,
+        "parked": false,
+        "bay": 6,
+        "loadedBays": [
+          5,
+          6,
+          7
+        ],
+        "physicalColliders": 523,
+        "owners": "m02.long-lab.s100.cart",
+        "maxFollowM": 0.000003051757806238342,
+        "maxDeltaM": 0.0200042724609375,
+        "movingWithPin": 0,
+        "movingWithOpenGate": 0
+      },
+      "end": {
+        "tick": 2505,
+        "phase": "fault",
+        "y": -19.98770812988281,
+        "localM": 48.01229166666858,
+        "v": 0,
+        "side": "low",
+        "power": true,
+        "portRead": [
+          true,
+          true
+        ],
+        "traction": null,
+        "pin": [
+          false,
+          false
+        ],
+        "closed": [
+          true,
+          true
+        ],
+        "open": [
+          false,
+          false
+        ],
+        "chock": true,
+        "parked": false,
+        "bay": 6,
+        "loadedBays": [
+          5,
+          6,
+          7
+        ],
+        "physicalColliders": 522,
+        "owners": "m02.long-lab.s100.cart",
+        "maxFollowM": 0.000003051757806238342,
+        "maxDeltaM": 0.0200042724609375,
+        "movingWithPin": 0,
+        "movingWithOpenGate": 0
+      },
+      "afterTwentyTicks": null
+    }
+  ],
+  "notRun": [
+    "single-hoist intermediate halt",
+    "real geography",
+    "Android",
+    "APK"
+  ]
+}
