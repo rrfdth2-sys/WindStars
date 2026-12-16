@@ -1,0 +1,162 @@
+{
+  "schema": "windstars.m02.g.vertical-frog-cassette-trial.v1",
+  "candidate": "a33421e56a50813be62f84c04d75abdb43a647a4",
+  "bindingNegative": "ef783c9353484347c961fc5b5f5f4dfb4a64cb86",
+  "fixture": "Rapier stock production rail and load-bearing bridge geometry, with only selected cassette trial rail parts and mechanically separate sensor fixture",
+  "limits": "Static support rays are not wheel/flange travel, whole-deck structural qualification, or production movement authorization. Moving paths, field anchorage and terminal connections are not admitted.",
+  "nextCandidate": "A localized lateral/pivoting nose and separate wing rails that preserve the unchanged stock deck. No global turnout/controller changes. Make no authorization without real occupied clearance, pin/route feedback and approach validation.",
+  "baselineChanged": false,
+  "productionWeb": "NOT RUN",
+  "android": "NOT RUN",
+  "signing": "NOT RUN",
+  "result": "HOLD: vertical cassette cannot swap within unchanged stock deck",
+  "crop": [
+    169.8,
+    178.7
+  ],
+  "mainRailParts": 160,
+  "branchRailParts": 147,
+  "stockUpperDeckDepthM": 0.3,
+  "staticOverlap": {
+    "strokeM": [
+      0,
+      0
+    ],
+    "deckIntrusions": 0,
+    "crossSteelContacts": 31,
+    "sample": []
+  },
+  "mainSet": {
+    "strokeM": [
+      0,
+      0.11999999731779099
+    ],
+    "deckIntrusions": 0,
+    "crossSteelContacts": 0,
+    "sample": []
+  },
+  "branchSet": {
+    "strokeM": [
+      0.11999999731779099,
+      0
+    ],
+    "deckIntrusions": 0,
+    "crossSteelContacts": 0,
+    "sample": []
+  },
+  "bothLevel": {
+    "strokeM": [
+      0.11999999731779099,
+      0.11999999731779099
+    ],
+    "deckIntrusions": 0,
+    "crossSteelContacts": 31,
+    "sample": []
+  },
+  "staggered": {
+    "strokeM": [
+      0.11999999731779099,
+      0.23000000417232513
+    ],
+    "deckIntrusions": 53,
+    "crossSteelContacts": 0,
+    "sample": [
+      [
+        228.3486931949351,
+        29.28248221444635,
+        170.16488292961176
+      ],
+      [
+        227.28902582189482,
+        29.246829160548813,
+        170.14853895030214
+      ],
+      [
+        227.2891223651725,
+        29.28248221444635,
+        170.1435583835543
+      ]
+    ]
+  },
+  "staggeredReverse": {
+    "strokeM": [
+      0.23000000417232513,
+      0.11999999731779099
+    ],
+    "deckIntrusions": 52,
+    "crossSteelContacts": 0,
+    "sample": [
+      [
+        228.35207011321813,
+        29.279262619566715,
+        170.12947894332117
+      ],
+      [
+        227.29207011321813,
+        29.279262619566715,
+        170.12947894332117
+      ],
+      [
+        228.35207011321813,
+        29.324633963848036,
+        170.45971248529654
+      ]
+    ]
+  },
+  "equalDepthSamples": 24,
+  "feasible": [],
+  "staticSeatedRailSupport": [
+    {
+      "route": "main",
+      "direction": 1,
+      "railContacts": 308,
+      "misses": 0,
+      "maxRailTopOffsetM": 0.0003564143776893236
+    },
+    {
+      "route": "main",
+      "direction": -1,
+      "railContacts": 310,
+      "misses": 0,
+      "maxRailTopOffsetM": 0.0003557512760161974
+    },
+    {
+      "route": "west",
+      "direction": 1,
+      "railContacts": 320,
+      "misses": 0,
+      "maxRailTopOffsetM": 0.0004932666420936205
+    },
+    {
+      "route": "west",
+      "direction": -1,
+      "railContacts": 320,
+      "misses": 0,
+      "maxRailTopOffsetM": 0.0004926109910010912
+    }
+  ],
+  "resultMechanicalSensorFixture": [
+    {
+      "route": "main",
+      "positiveAtMechanicalFixtureOnly": true,
+      "rejected": [
+        "bolt out",
+        "occupied",
+        "wrong route",
+        "wrong direction"
+      ]
+    },
+    {
+      "route": "west",
+      "positiveAtMechanicalFixtureOnly": true,
+      "rejected": [
+        "bolt out",
+        "occupied",
+        "wrong route",
+        "wrong direction"
+      ]
+    }
+  ],
+  "authorizedEdges": [],
+  "runtime": "NOT RUN"
+}
