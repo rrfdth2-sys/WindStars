@@ -1,0 +1,59 @@
+{
+  "schema": "windstars.m02.return.gravity-joined-dry-model.v1",
+  "sources": {
+    "drain": "71a071d7b448b898e746559d3c0dd3ae80f85077e3258ec8e2a28c5fa948887b",
+    "apron": "2052cdda295e18271d11e08860da499214118b8d1e5972ff251d97c9b3cbef0e"
+  },
+  "conduit": {
+    "id": "m02.return.gravity.sleeve-joined",
+    "revision": 1,
+    "role": "replace isolated six sleeves only; do not duplicate",
+    "outlet": [
+      189.44476393108582,
+      8.379992040773592,
+      156.82847400195732
+    ],
+    "apronEntry": [
+      189.8747410529745,
+      7.764992040773593,
+      156.83290961378853
+    ],
+    "radialWallThicknessM": 0.03500000000000002,
+    "apertureProbeCount": 212,
+    "nativeBlockage": true,
+    "edgeManifold": 5184,
+    "segmentSeams": 0,
+    "apronPhysicalReceive": {
+      "verticalUnderLipM": 0.039811761379240806,
+      "inboundFallDirectionalY": -0.7993838559895337
+    }
+  },
+  "numerical": {
+    "dt": 0.025,
+    "seconds": 105,
+    "openSleeve": {
+      "inM3": 0.43206038840885874,
+      "outM3": 0.42158920670086886,
+      "spillM3": 0.0070352330955950615,
+      "maxNearInterceptionM3": 0.03654509732387717,
+      "firstOutletS": 8.475,
+      "peakOutletM3ps": 0.008872323218346906,
+      "heldM3": 0.00343594861239499,
+      "balanceM3": -1.6653345369377348e-16
+    },
+    "cloggedAtSegment": 2,
+    "cloggedSleeve": {
+      "inM3": 0.43206038840885874,
+      "outM3": 0,
+      "spillM3": 0.30898253683363364,
+      "maxNearInterceptionM3": 0.06140383494873422,
+      "firstOutletS": null,
+      "peakOutletM3ps": 0,
+      "heldM3": 0.12307785157523264,
+      "balanceM3": -7.53563877964325e-15
+    }
+  },
+  "limits": "No production hydration, rainfall, pipe seals under pressure, physical capture, or actual outlet flow run. Numeric conservative local water accounting only; do not modify S4 or open railway.",
+  "generatedExactMeshSha256": "9eddb93c5424cd6e5cac2753cae7f4037dcca1d121df4b37ba5850fae832591b",
+  "interpretation": "The open sleeve still spilled 7.04 L under this specific 105-second numeric pulse; the blocked case spilled 308.98 L and had zero outlet delivery. This is meaningful contrast but not rainfall/capacity acceptance. Do not combine dry mate tests with previously accepted railway gate."
+}
