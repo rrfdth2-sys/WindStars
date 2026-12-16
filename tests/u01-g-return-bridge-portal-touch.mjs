@@ -11,7 +11,7 @@ const [paths,districtFile,reportPath,dockFile]=process.argv.slice(2);
 assert(paths&&districtFile&&reportPath&&dockFile,"WEB DISTRICTS EVIDENCE_DIR required");
 const web=resolve(paths),out=resolve(reportPath),geo=resolve(districtFile),origin="https://appassets.androidplatform.net";
 const hash=b=>createHash("sha256").update(b).digest("hex");
-const dock=JSON.parse(read(dockFile)),negative=process.env.WS_RETURN_EXPECT_UNCUT==="1";
+const dock=JSON.parse(read(dockFile)),negative=process.env.WS_RETURN_EXPECT_UNCUT==="1",western=process.env.WS_RETURN_EXPECT_WEST==="1";
 const snapshot=JSON.parse(read(geo)),liftRide=true;
 mkdirSync(out,{recursive:true,mode:0o700});
 const files=readdirSync(web,{recursive:true}).sort().flatMap(name=>{const p=join(web,name);return statSync(p).isFile()?[{name,sha256:hash(read(p)),bytes:statSync(p).size}]:[]});
@@ -66,7 +66,7 @@ const saveKey="windstars.save.2",hold=ms=>new Promise(r=>setTimeout(r,ms));
 const state=()=>page.locator("#world").evaluate(c=>{
  const d=c.dataset, ary=k=>d[k]?.split(",").map(Number)??[];
  return {exitRefused:d.m02SampleExitRefused??null,sample:JSON.parse(d.m02ReturnSample??"null"),
-  read:JSON.parse(d.m02ReturnPhysical??"null"),hit:JSON.parse(d.m02ReturnBlocker??"null"),camera:JSON.parse(d.m02ReturnCamera??"null"),s:+d.m02RailS,v:+d.m02Speed,p:ary("m02Player"),cart:ary("m02Cart"),
+  read:JSON.parse(d.m02ReturnPhysical??"null"),hit:JSON.parse(d.m02ReturnBlocker??"null"),join:JSON.parse(d.m02ReturnJoin??"null"),camera:JSON.parse(d.m02ReturnCamera??"null"),s:+d.m02RailS,v:+d.m02Speed,p:ary("m02Player"),cart:ary("m02Cart"),
   phase:d.m02RidePhase,board:d.m02CanBoard==="true",station:d.m02Station,ground:d.m02Feet==="true",
   collider:d.m02AvatarCollider==="true",queries:+d.m02Queries,revision:+d.m02RideRevision,
   actualFixedMotion:ary("m02RailMotion"),blocker:d.m02Blocker??null,label:document.querySelector("#m02-rail-controls output")?.textContent};
@@ -110,7 +110,7 @@ const drive=async(key,pred,label,wait=480000)=>{
  try{
    const q=await waitState(q=>{
      if(obs.length%60===0)log(label+" progress",{q});
-     if(q.blocker&&q.v===0&&q.blocker!=="m02.sample.physical-end-buffer"&&
+     if(q.blocker&&q.v===0&&q.blocker!=="m02.sample.physical-end-buffer"&&q.blocker!=="m02.sample.physical-west-buffer"&&
        !(negative&&q.blocker==="m02.visible.obstruction")&&
        !(key==="back"&&q.s>19&&q.blocker==="m02.visible.obstruction"))
        throw Error("actual host obstruction "+JSON.stringify(q));
@@ -144,8 +144,23 @@ try{
  await by("board").tap();
  const seated=await waitState(q=>q.phase==="ride"&&!q.collider&&q.station===dock.id,50000,"actual cartridge rider transfer");
  log("same-native-cart-boarded",seated);
- assert(!await by("auto").isVisible(),"closed sample must not expose auto or new route");
- if(negative){
+ if(!western)assert(!await by("auto").isVisible(),"closed sample must not expose auto or new route");
+ if(western){
+   assert(seated.sample.joinM>6.75&&seated.sample.joinM<6.77&&seated.s>seated.sample.joinM);
+   const stopped=await drive("back",q=>q.blocker==="m02.sample.physical-west-buffer"&&q.v===0,"west-approach-real-seam-to-physical-closure",260000);
+   assert(stopped.s<3&&stopped.s>=stopped.sample.westCap&&stopped.sample.westCap+.85>=stopped.s);
+   assert.equal(stopped.hit.name,"sample.physical-west-buffer");assert(stopped.join?.proved&&stopped.join.checks===16);
+   await by("exit").tap();const refused=await waitState(q=>q.exitRefused==="closed"&&q.phase==="ride"&&!q.collider,16000,"west non-dock no dismount");
+   log("west-closure-refuses-exit",refused);
+   await by("auto").tap();
+   const home=await drive("forward",q=>q.station===dock.id&&q.v===0,"same-train-manual-return-to-dry-test-pad",260000);
+   assert(Math.abs(home.s-seated.s)<.05&&home.join.proved);
+   await by("exit").tap();
+   const left=await waitState(q=>q.phase==="walk"&&q.collider&&q.ground,50000,"native safe dismount after west return");
+   assert(Math.hypot(left.p[0]-dock.center[0],left.p[2]-dock.center[2])<.35);
+   log("only-dry-dock-safe-dismount",left);
+   report.result="PASS WEST INTERNAL JOIN; EXTERNAL ENDS CLOSED";
+ }else if(negative){
    const stopped=await drive("forward",q=>q.blocker==="m02.visible.obstruction"&&q.v===0,"uncut-native-hill-blocked",210000);
    assert(stopped.hit?.name.startsWith("terrain."),JSON.stringify(stopped.hit));assert(stopped.s>dock.sM+.3&&stopped.s<18);assert(stopped.read.railChecks>=4);
    report.result="EXPECTED REJECTION";

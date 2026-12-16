@@ -83,7 +83,8 @@ try{
    ...(gManual?{manualLoadedLift:{geometry:sha(read("studio/examples/m02/meadow-jade-lift.geometry.json")),globalRouting:false}}:{}),
    ...(process.env.WS_U01_SIGHT==="1"?{riderSight:"seat-geometry-v1"}:{}),
    route:sha(read("studio/examples/m02/"+route)),surveyedWorks:sha(read("studio/examples/m02/"+works)),
-   ...(returning?{returnSample:{closed:true,terrainCut:process.env.WS_M02_RETURN_RAW!=="1",geometry:sha(read("studio/examples/m02/jade-s43-return-bridge-portal.candidate.json")),dock:sha(read(process.env.WS_M02_RETURN_DOCK))}}:{}),
+   ...(returning?{returnSample:{closed:true,terrainCut:process.env.WS_M02_RETURN_RAW!=="1",geometry:sha(read("studio/examples/m02/jade-s43-return-bridge-portal.candidate.json")),
+    ...(process.env.WS_M02_RETURN_WEST==="1"?{westApproach:sha(read("studio/examples/m02/jade-s43-return-batch-west.json"))}:{}),dock:sha(read(process.env.WS_M02_RETURN_DOCK))}}:{}),
    ...(mode?{template:mode,obstruction:process.env.WS_M02_TEMPLATE_OBSTRUCTION==="1"}:through?{
     isolatedThrough:true,...(dual?{dual:true,jadeRoute,jadeWorks}:{}),originalRoute:sha(read("studio/examples/m02/creekwind-south.route.json")),
     originalWorks:sha(read("studio/examples/m02/creekwind-south.earthwork.json"))}:{})},

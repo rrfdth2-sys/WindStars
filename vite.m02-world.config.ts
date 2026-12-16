@@ -36,6 +36,10 @@ if(!["","hillside","shore-span"].includes(layout) || !["","1"].includes(obstruct
   throw Error("Invalid M02 isolated template build selector");
 const returning=process.env.WS_M02_RETURN_SAMPLE??"";
 const rawReturning=process.env.WS_M02_RETURN_RAW??"";
+const westReturning=process.env.WS_M02_RETURN_WEST??"";
+if(!["","1"].includes(westReturning)||westReturning&&(!returning||rawReturning||
+  createHash("sha256").update(readFileSync("studio/examples/m02/jade-s43-return-batch-west.json")).digest("hex")!=="3eae08026808b9051e1f5ad8a617ed39e56a3f3ac4c806d2cc7f747117fd05dd"))
+  throw Error("west sample requires pinned real braced rail geometry in the cut candidate");
 let returnDock="";
 if(!["","1"].includes(returning)||!["","1"].includes(rawReturning)||rawReturning&&!returning)
   throw Error("Invalid explicit sample build selector");
@@ -69,6 +73,7 @@ export default defineConfig({
   define:{...main.define,__WS_PRIVATE_CREEK__:"true",__WS_PRIVATE_FACADES__:"true",'import.meta.env.VITE_WS_M02_WORLD':'"1"',
     'import.meta.env.VITE_WS_M02_RETURN_SAMPLE':JSON.stringify(returning),
     'import.meta.env.VITE_WS_M02_RETURN_RAW':JSON.stringify(rawReturning),
+    'import.meta.env.VITE_WS_M02_RETURN_WEST':JSON.stringify(westReturning),
     'import.meta.env.VITE_WS_M02_RETURN_DOCK':JSON.stringify(returnDock),
     'import.meta.env.VITE_WS_U01_G_S43':JSON.stringify(labS43),
     'import.meta.env.VITE_WS_U01_G_MANUAL_LIFT':JSON.stringify(manualGLift),

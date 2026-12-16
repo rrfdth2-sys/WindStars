@@ -45,7 +45,8 @@ type LiftRide = {
 type Props={scene:T.Scene;phys:Physics;game:Adventure;hero:Character;spec:RailRegionSpec;
   through?:{service:M02ThroughService;atlas:RailAtlas;selected:(fromM:number,toM:number,gate:M02MapGate)=>NonNullable<RailAtlasLive["selected"]>};
   infrastructure:WorldRailInfrastructure;save:()=>void;uiAvailable:()=>boolean;toast:(text:string)=>void;
-  closedSample?:{endM:number;buffer:R.Collider;track:ReadonlySet<R.Collider>};
+  closedSample?:{endM:number;buffer:R.Collider;track:ReadonlySet<R.Collider>;
+    west?:{endM:number;buffer:R.Collider};seam?:{atM:number;proof:()=>{proved:boolean;checks:number;errorM:number;reason:string}}};
   turnout?:InstalledS43;liftRide?:LiftRide; combined?:boolean;claimBlocked?:()=>boolean;vehicleId?:string;
   canvas:HTMLCanvasElement;clearFootInput:()=>void;seatedPhysics:(p:T.Vector3,t:number)=>void;releasePhysics:(p:T.Vector3)=>void};
 type PartCal=ReturnType<typeof railFrame>;
@@ -62,7 +63,7 @@ export async function mountWorldRail(o:Props){
   const sample=o.closedSample,lift=o.liftRide,berths=lift?.stops??through?.service.berths??spec.stops;
   if(!region||!compiled||spec.runs.length!==1||i.platforms.length<(sample?1:2)||i.platforms.length>12||
     i.platforms.length!==berths.length||new Set(i.platforms.map(p=>p.id)).size!==i.platforms.length||
-    spec.devices.length||sample&&(o.combined||lift||through||o.turnout||spec.links.length||i.platforms.length!==1||sample.track.size!==2)||!i.platforms.every(p=>i.floors.get(p.id)?.size))
+    spec.devices.length||sample&&(o.combined||lift||through||o.turnout||spec.links.length||i.platforms.length!==1||sample.track.size!==(sample.west?4:2))||!i.platforms.every(p=>i.floors.get(p.id)?.size))
     throw Error("M02 actual route, supported stops and matching world index required");
   const liveRegion=region;
   const platforms=[...i.platforms].sort((a,b)=>a.sM-b.sM),west=platforms[0],east=platforms.at(-1)!;
@@ -174,6 +175,8 @@ export async function mountWorldRail(o:Props){
   // is never ignored unless it is the designated load-bearing foot surface;
   // the surveyed gate/surface must be outside the frame's swept volume.
   const solid=(c:R.Collider)=>c.handle!==obstacle.handle&&c.handle!==phys.capsule.handle&&!c.isSensor()&&c.isEnabled();
+  const sampleBlocker=(c:R.Collider)=>c.handle===sample?.buffer.handle?"m02.sample.physical-end-buffer":
+    c.handle===sample?.west?.buffer.handle?"m02.sample.physical-west-buffer":null;
   const pos=(f:PartCal)=>probeCenter.clone().applyQuaternion(f.q).add(f.p);
   let shapeQueries=0,lastObstacleS=NaN,lastObstacleY=NaN,seamMeasurements=0,maxSeamErrorM=0,sampleRailChecks=0,sampleRailMaxError=0;
   const floorOwners=new Set([...(i.supports??[])].map(c=>c.handle));
@@ -219,7 +222,7 @@ export async function mountWorldRail(o:Props){
     }
     const pt=c.translation();
     auditHit={name:name??"legacy static collider",at:[pt.x,pt.y,pt.z],type:c.shapeType()};
-    if(sample)canvas.dataset.m02ReturnBlocker=JSON.stringify({name:c.handle===sample.buffer.handle?"sample.physical-end-buffer":auditHit.name,at:auditHit.at,type:auditHit.type});
+    if(sample)canvas.dataset.m02ReturnBlocker=JSON.stringify({name:sampleBlocker(c)?.replace(/^m02\./,"")??auditHit.name,at:auditHit.at,type:auditHit.type});
   }
   function query(a:number,b:number){
     const length=Math.abs(b-a),count=Math.max(1,Math.ceil(length/.26));
@@ -239,6 +242,15 @@ export async function mountWorldRail(o:Props){
       }
     }
     if(sample){
+      const seam=sample.seam;
+      if(seam&&Math.max(a,b)>=seam.atM-1.7&&Math.min(a,b)<=seam.atM+1.7){
+        const q=seam.proof();
+        canvas.dataset.m02ReturnJoin=JSON.stringify(q);
+        if(!q.proved){
+          const front=seam.atM-(b>=a?1:-1)*1.7;
+          return {freeM:Math.max(0,Math.min(length,(front-a)*(b>=a?1:-1))),blockerId:"m02.return.uncommissioned-or-unlocked-seam"};
+        }
+      }
       for(const axle of bogieOffsets)for(const side of [-.53,.53]){
         const at=railFrame(lane.at(b+axle));
         const origin=at.p.clone().addScaledVector(at.right,side).addScaledVector(up,.38);
@@ -260,9 +272,9 @@ export async function mountWorldRail(o:Props){
       const hit=world.castShape(start,prev.q,to.clone().sub(start),shape,.022,1,true,
        undefined,undefined,undefined,undefined,solid);
       shapeQueries++;
-      if(hit){encounter(hit.collider);return {freeM:length*(j-1+T.MathUtils.clamp(hit.time_of_impact,0,1))/count,blockerId:hit.collider.handle===sample?.buffer.handle?"m02.sample.physical-end-buffer":hit.collider.handle===turnout?.endBuffer?"s43.physical-end-buffer":"m02.visible.obstruction"};}
+      if(hit){encounter(hit.collider);return {freeM:length*(j-1+T.MathUtils.clamp(hit.time_of_impact,0,1))/count,blockerId:sampleBlocker(hit.collider)??(hit.collider.handle===turnout?.endBuffer?"s43.physical-end-buffer":"m02.visible.obstruction")};}
       const overlap=world.intersectionWithShape(to,f.q,shape,undefined,undefined,undefined,undefined,solid);
-      if(overlap){encounter(overlap);return {freeM:length*(j-1)/count,blockerId:overlap.handle===sample?.buffer.handle?"m02.sample.physical-end-buffer":overlap.handle===turnout?.endBuffer?"s43.physical-end-buffer":"m02.visible.obstruction"};}
+      if(overlap){encounter(overlap);return {freeM:length*(j-1)/count,blockerId:sampleBlocker(overlap)??(overlap.handle===turnout?.endBuffer?"s43.physical-end-buffer":"m02.visible.obstruction")};}
       prev=f;
     }
     return {freeM:length,blockerId:null};
@@ -285,18 +297,22 @@ export async function mountWorldRail(o:Props){
     canvas.dataset.m02LiftApproachAudit=JSON.stringify({from,to,calls:2*steps,
       occupiedEnvelopeBottom,occupiedEnvelopeTop,hits:Object.values(hits),closedReceivingGate,gateDetails});
   }
-  const stopControl=createM02NamedStopControl(platforms,stationToleranceM,!!sample);
+  const stopControl=createM02NamedStopControl(platforms,stationToleranceM,!!sample,
+    sample?.west?[sample.west.endM,sample.endM]:undefined);
   let railS=lift?.line.homeM??(o.vehicleId?line.homeM:west.sM);
-  const limit=()=>{const b=stopControl.bounds(),lo=b.lower??west.sM,hi=b.upper??sample?.endM??east.sM;
+  const limit=()=>{const b=stopControl.bounds(),lo=b.lower??sample?.west?.endM??west.sM,hi=b.upper??sample?.endM??east.sM;
     const b0=lift?lift.limits(lo,hi,railS):[lo,hi];
     return turnout?[b0[0],turnout.choice.limitFor(railS,b0[1])]:b0;};
   const vehicle=createRailCart(line,turnout?turnout.ask:query,{fixedLane:"main",startM:railS,speedLimitMps:turnout||sample?1.15:undefined,
     scopedStop:()=>lift||sample?limit()[1]:stopControl.bounds().upper,
     localReverse:{minimum:()=>limit()[0],maxMps:reverseCapMps},endContinuous:true,reverseContinuous:!!lift||!!sample});
-  const driver=createHoldDriver(vehicle,sample?(v,sign)=>
-    sign===-1&&v.direction===1&&v.blockedBy==="m02.sample.physical-end-buffer"&&
-    v.s>=sample.endM-.85&&v.s<=sample.endM&&
-    query(v.s,v.s-.40).blockerId===null:undefined),intent=holdIntent();
+  const driver=createHoldDriver(vehicle,sample?(v,sign)=>{
+    const lower=sample.west?.endM,armed=sign===-1&&v.direction===1&&v.blockedBy==="m02.sample.physical-end-buffer"&&
+        v.s>=sample.endM-.85&&v.s<=sample.endM||
+      sign===1&&v.direction===-1&&v.blockedBy==="m02.sample.physical-west-buffer"&&lower!==undefined&&
+        v.s>=lower&&v.s<=lower+.85;
+    return armed&&query(v.s,v.s+sign*.40).blockerId===null;
+  }:undefined),intent=holdIntent();
   let phase:Phase="walk",note="",elapsed=0,serial=0,mode:StopMode=lift?"MANUAL":"AUTO",chooseOpen=false;
   let from=new V(),to=new V(),anchor:WorldRailPlatform|null=null,renderWeight=0;
   let maxObservedStepM=0,motionSteps=0;
@@ -432,7 +448,12 @@ export async function mountWorldRail(o:Props){
     stopControl.cancel();chooseOpen=false;intent.clear();driver.park();
   };
   key("auto").onclick=()=>{
-    if(sample||!mounted()||!o.uiAvailable())return;
+    if(!mounted()||!o.uiAvailable())return;
+    if(sample){
+      if(!sample.west)return;const v=vehicle.view();
+      if(v.v!==0||stationAt())return;intent.clear();driver.park();
+      stopControl.choose(west.id,"MANUAL",v);return;
+    }
     if(trip==="run"){halt(true);return;}
     if(trip==="pause"){chooseOpen=!chooseOpen;return;}
     const active=stopControl.view();
@@ -566,7 +587,7 @@ export async function mountWorldRail(o:Props){
     controls.hidden=!visible;
     document.body.classList.toggle("m02-riding",busy()&&visible);
     key("board").hidden=!berth;
-    for(const id of ["forward","back","auto","exit"])key(id).hidden=!mounted()||id==="auto"&&!!sample;
+    for(const id of ["forward","back","auto","exit"])key(id).hidden=!mounted()||id==="auto"&&!!sample&&!sample.west;
     for(const b of turnoutKeys){
       b.hidden=!mounted()||v.s<turnout!.joinM-2.7||v.s>turnout!.joinM-1.7;
       b.disabled=v.v!==0;
@@ -594,7 +615,7 @@ export async function mountWorldRail(o:Props){
       destinations[j].hidden=!!lift&&!lift.canStop(v.s,p.sM);
       destinations[j].disabled=v.v===0&&Math.abs(v.s-p.sM)<=stationToleranceM;
     }
-    key("auto").textContent=trip==="run"?"暂停巡航":trip==="pause"?"查看巡航":request?(request.mode==="AUTO"?"退出自动":"取消手动停靠"):
+    key("auto").textContent=sample?.west?"设试车台为停车点":trip==="run"?"暂停巡航":trip==="pause"?"查看巡航":request?(request.mode==="AUTO"?"退出自动":"取消手动停靠"):
       lift?"手动停靠":platforms.length>2?"选择站点":"自动到"+(v.s>(west.sM+east.sM)/2?west.title:east.title);
     output.textContent=busy()?(phase==="ride"?Math.abs(v.v).toFixed(2)+" m/s · "+(v.blockedBy
       ?v.blockedBy==="s43.physical-end-buffer"?"已到实体试验限位 · 禁止下车":v.blockedBy==="m02.track.unsupported-seam"?"接缝承托异常 · 已制动":"路线上有实体障碍 · 已制动"
