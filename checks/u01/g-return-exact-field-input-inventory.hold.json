@@ -1,0 +1,54 @@
+{
+  "status": "SOURCE_AND_PUBLIC_ASSETS_MATCH; PRIVATE_FIELD_BUILD_NOT_RUN",
+  "exactFieldSource": "6965ad94cb706f301705201e1b56b5284c541cb5",
+  "exactFourLaneParent": "36badbb09e8de6ab6222442a4f39cdf202f404ab",
+  "expectedFieldWeb": {
+    "sha256": "7018579ea37abc4e4d3e8cd30276fe41e3ceaf8f12e7c5b17925ddaa158d92d7",
+    "files": 76,
+    "bytes": 20668973
+  },
+  "toolchain": {
+    "node": "24.24.0",
+    "npm": "11.21.3",
+    "packageLockGitBlob": "dcacfba7610891accab126af80cb67638e0bb8ef",
+    "vite": "6.4.6",
+    "typescript": "5.9.3",
+    "three": "0.180.0",
+    "rapier": "0.17.3"
+  },
+  "available": {
+    "exactShallowSource": true,
+    "originalPublicPinnedAssets": "7/7",
+    "oldDistrictObjectHash": "928ce5750be753d9886bc13ffe125608511c950004550ea55b5514970ea1b080",
+    "oldDistrictFileHash": "830378f4d7ff096d1e0dbcbb27d7c6f1e8d9e109653b772ea89491f2efbd5a40",
+    "roadProjectFileHash": "0138ddd1fe07e0b91ddd4a6e38718069ef91973592fc5933d6be3126844ca81c",
+    "layoutNegativeCases": 15,
+    "provenanceB": "40eb835974d478f37a3bbf38cb25dc0fb125872f3119f076652626fe9dc3e9cd",
+    "provenanceG": "e100b836c4dd4f6c44aa5e0cda9716fce84f905442b688adca94f3c794345cf9"
+  },
+  "missing": {
+    "rawOrApprovedCaches": [
+      {
+        "name": "WindStars_V01B_RusticVillage.zip",
+        "sha256": "63432d37b06271fdc75ab0b853c33f352e9b4617a61e0e901729f32f82161a4e",
+        "recover": [
+          "four matching LOD0/collision objects",
+          "three pinned exterior LOD1 objects"
+        ]
+      },
+      {
+        "name": "WindStars_V01G_RuralLife.zip",
+        "sha256": "620f135b59fa9f922b4c76920ef5b67434751158947838cda4a83866a3bc5f8e",
+        "recover": [
+          "34 matching garden objects, textures and garden layout"
+        ]
+      }
+    ],
+    "ledgerExpectedSHA": "75ba009a823151f282af85f02a1ebdf29d5337dc874b6bdc53904e3e1164abc6",
+    "guardedPrivateMatch": "0/38 in restored workspace, 0/3 façade files; no exact readable B25 archived candidate found, no archive substituted."
+  },
+  "launchAfterRecovery": "NODE_ENV=production node tools/creekwind-build.mjs --unsigned-private-facades-test <fresh identifier>",
+  "browser": "NOT RUN",
+  "automaticLive": "NOT RUN",
+  "release": false
+}
