@@ -40,7 +40,8 @@ try{
  fixture=migrate({open:[0,1],found:[5,20]});
  fixture.clock.hour=10.35;fixture.clock.flow=false;fixture.clock.mode=0;
  Object.assign(fixture.prefs,{quality:0,adaptive:false,volume:0,blur:false,shake:false});
- fixture.position=both?{region:"windstars.base.network.jade-valley",layer:"L0",xyz:[194.9,8.635,202.38],yaw:0}:{region:footpath?"windstars.base.network.creekwind":"windstars.base.site.meadow",layer:"L0",xyz:footpath?foot:[foot[0],foot[1]-ground(0,115),foot[2]-115],yaw:0};
+ const bank=JSON.parse(read("studio/examples/m02/jade-west-return.geometry.json")).construction.stops[0];
+ fixture.position=both?{region:"windstars.base.network.jade-valley",layer:"L0",xyz:bank.platform.center.map((v,i)=>v+(i===1?.015:0)),yaw:0}:{region:footpath?"windstars.base.network.creekwind":"windstars.base.site.meadow",layer:"L0",xyz:footpath?foot:[foot[0],foot[1]-ground(0,115),foot[2]-115],yaw:0};
  report.stage="production s43 closed test";
 }catch(e){report.error=String(e.stack??e);flush();throw e;}
 finally{delete globalThis.location;delete globalThis.sessionStorage;await vite.close();}
@@ -136,11 +137,15 @@ try{
    log("continuous old cw-ring on original ground under true railway bridge and back",{first,far,back,walking:walkHistory});
    report.result="PASS actual landscape touch on unchanged under-bridge cw-ring out and back";flush();
  }else{
- const ready=await waitState(q=>q.ground&&q.collider&&q.board&&q.station===(both?"m02.jade-south.east":"m02.east-meadow"),60000,"native original starting platform can board");
+ const ready=await waitState(q=>q.ground&&q.collider&&q.board&&q.station===(both?"m02.jade-west-return.bank":"m02.east-meadow"),60000,"native original starting platform can board");
  assert.equal(ready.sceneOwners.length,4);log("board from actual old platform save",ready);
  await by("board").tap();
  const boarded=await waitState(q=>q.phase==="ride"&&q.switch,45000,"same native seated car");
  if(both){
+   const exchange=await drive("back",q=>q.jade?.released&&q.jade.newCap&&!q.jade.oldCap&&q.v===0&&q.s>q.jade.boundary,
+      "actual Jade old barrier clears only after real standstill, then touch is released",130000);
+   assert.equal(exchange.revision,boarded.revision);
+   await waitState(q=>q.v===0&&q.s===exchange.s&&q.jade?.released,25000,"no renewed traction while joystick released");
    const jade=await drive("back",q=>q.blocker==="m02.jade-mouth.physical-buffer"&&q.jade?.released&&q.s<q.jade.boundary-2&&q.v===0,
        "same cart enters actual Jade receiving steel and stops at its real inner cap",440000);
    assert.equal(jade.revision,boarded.revision);assert(jade.jade.moves.in>0&&jade.jade.newCap&&!jade.jade.oldCap);
@@ -162,7 +167,7 @@ try{
    },600000,"same carriage and rider rise to true locked east landing");
    assert(high.lift.movingWithPin===0&&Math.abs(high.lift.y-19.73)<1e-5&&carried.length>10);
    assert(Math.max(...carried.map(Math.abs))<.00004);
-   log("both old Jade mouth directions and true loaded high exit, still same car",{jade,centered,high});
+   log("both old Jade mouth directions and true loaded high exit, still same car",{exchange,jade,centered,high});
  }
  const stopped=await drive("forward",q=>q.switch&&q.blocker==="s43.stop-select"&&q.v===0,"real cart stopped before positive lock");
  assert(stopped.s<stopped.switch.joinM-1.7);

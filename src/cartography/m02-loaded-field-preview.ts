@@ -165,7 +165,7 @@ export async function openManualLiftWorldRail(host:Host){
   }}:stockLow;
   const high=compileFixedRailLane("main",[...upperReversed,...old.spec.runs[0].edges,...farm.runs[0].edges],.16,6,0);
   const jF=west.infrastructure.platforms.map(p=>({...p,sM:p.sM+jadeShift}));
-  const start=jF.find(p=>p.id==="m02.jade-south.east");
+  const start=jF.find(p=>p.id===(both?"m02.jade-west-return.bank":"m02.jade-south.east"));
   if(!start||west.infrastructure.supports.size<1||Math.abs(stockLow.lengthM-(west.service.line.routes.main.lengthM+compileFixedRailLane("main",lower,.16,6,0).lengthM))>1e-7)
     throw Error("G Jade extension changed native coordinate basis");
   const oldShift=low.lengthM+g.alternativeMovingDeck.lengthM+upperDistance;
