@@ -1,0 +1,182 @@
+{
+  "schema": "windstars.u01.g-field-seal/1",
+  "status": "PASS: isolated G field-margin touch and byte-identical rollback",
+  "source": "561f31234640debb836977d012fa82c090a97d6c",
+  "frozenG": "e41db14098f6f21e0dfe8e408247e2d182e8855d",
+  "donor": "ca0fc5b0aadefae1d3bd752c3bf6e8251bc46801",
+  "forgeRecipe": "cab6b30cad3bbcca70e66b5f161415ea5e4cfbdb6e89e03ffb6e9a9d97f06e2c",
+  "protectedTerrainAndWater": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+  "stockSceneryGLB": "b5de759d07ade14caf8d92b6ad65337afbaf355716fd659b2b14836ff75a6ed7",
+  "unchangedPublicFiles": 68,
+  "runtime": {
+    "control": {
+      "files": 82,
+      "bytes": 21092954,
+      "sha256": "7bca4d008c0df747db74e904cfb8912fde6782d773d4ffa38c54a15b35857598"
+    },
+    "candidate": {
+      "files": 82,
+      "bytes": 21095871,
+      "sha256": "b8249c2625036fd366bb33241dda41b87d36fc63b684a96189aea654ac1f46f0"
+    },
+    "rollback": {
+      "files": 82,
+      "bytes": 21092954,
+      "sha256": "7bca4d008c0df747db74e904cfb8912fde6782d773d4ffa38c54a15b35857598"
+    },
+    "privateSaveCopy": "read-only-v2-to-u01-g-v1",
+    "screenshotBrowser": "158.0.8127.0",
+    "viewportFixture": {
+      "region": "windstars.base.network.creekwind",
+      "layer": "L0",
+      "xyz": [
+        303.386,
+        19.552,
+        105.656
+      ],
+      "yaw": 2.09
+    }
+  },
+  "plantBindings": {
+    "original": 28,
+    "earlier": 33,
+    "new": 18,
+    "total": 79,
+    "existingModels": 5,
+    "newModels": 0,
+    "newTextureObjects": 0,
+    "extraIDs": {
+      "Bush_Common_Flowers": [
+        "u01-field-shelter-1",
+        "u01-field-shelter-2",
+        "u01-field-shelter-3",
+        "u01-field-shelter-4",
+        "u01-field-shelter-5",
+        "u01-field-sunbreak-1",
+        "u01-field-sunbreak-2"
+      ],
+      "Fern_1": [
+        "u01-field-shelter-6",
+        "u01-field-shelter-7",
+        "u01-field-shelter-8",
+        "u01-field-shelter-9",
+        "u01-field-hollow-1",
+        "u01-field-hollow-4",
+        "u01-field-hollow-5",
+        "u01-field-hollow-6",
+        "u01-field-hollow-7"
+      ],
+      "Flower_3_Group": [
+        "u01-field-hollow-2",
+        "u01-field-hollow-3"
+      ]
+    },
+    "instanceGeometryTriangles": 13678,
+    "combinedPayload": "05ed1640f07ff2b53d984402b32820d9be3aca64f696ddf76f58f08931abfd53",
+    "rollbackPayload": "6dfcb5e33583a30bc7e730e3010c4a9a2188f3e94e620caf76ce272f26685b5c",
+    "rootGapM": 0.0004884872436505816,
+    "gradeAndClearanceProbes": 18,
+    "grassMinClearanceM": {
+      "bankSetbackM": 35.1159,
+      "railSetbackM": 3.38269,
+      "roadSetbackM": 0.9065
+    },
+    "activeRailGeometry": {
+      "creekwind-south": "608833946ec505734f42bc4bec630bf36076318c0095e8411c67459154be0c6f",
+      "village-south-extension": "71a327b36555d3aeaa1c454c524d175e66b63a0b9398a961216e738c8d71f1b2",
+      "jade-south": "43150d9fe463c9d71f8a05d5b0ef62fc655a1ddd002aa56d54c7ecd50b81b4d3",
+      "silver-ridge": "6f4f2e822186d2f44fc1de758a146deac5218f05c7d29280ccdf6d619ab469f8",
+      "tide-ledge": "6e5efc8b96ac8943ec52e14968069367bb878d0ecfd60e190cab05b3f8d0413f",
+      "mirror-lake": "7998abd951289231f86cd5310e8d29a09c944b45cfa069e0f65e66529d965e3c",
+      "north-ring": "1fe7875e4e06bc079d462e249deab4c7f5930d7054482410c1b1270bb2f2c42b",
+      "silver-foothills": "b23da4199b00a1949c24685118af967e798a46451520481de229307a335fa4c5",
+      "jade-west-return": "2245bee6f908f51fa99b16ec0e435e4ae42f91894bdec0753332222953e984e1"
+    },
+    "observedRailGuardSections": 2788,
+    "L1RapierRoadM": 21.936597529696705,
+    "L1CapsuleMaxContactM": 0.0320984423160553
+  },
+  "rideStatus": {
+    "sameFiveIdle": true,
+    "M02Metres": 323.76631942375104,
+    "stops": 14,
+    "seams": 4,
+    "controlsChanged": false,
+    "repeatFullRides": "NOT RUN here; geometry and runtime unchanged, scoped cold-boot states/evidence only"
+  },
+  "actualTouch": {
+    "control": {
+      "cameraXYZ": [
+        303.38599,
+        19.5663,
+        105.656
+      ],
+      "touchSamples": 36,
+      "travelM": 14.637390136625937,
+      "returnM": 0.1010844577568406,
+      "groundedFraction": 1,
+      "restoreErrorM": 0.014300003496501738,
+      "oldSlotsByteIdentical": 5,
+      "render": {
+        "draws": 137,
+        "triangles": 304286,
+        "bodies": 25,
+        "colliders": 1078
+      },
+      "screenshotSHA256": "f939d9a114be965a2b359ff1ad9589dfb61ecfbf7af86f32a46ffd61455b7600",
+      "io": {
+        "files": 74,
+        "bytes": 21074258
+      }
+    },
+    "candidate": {
+      "cameraXYZ": [
+        303.38599,
+        19.5663,
+        105.656
+      ],
+      "touchSamples": 32,
+      "travelM": 15.08001162736567,
+      "returnM": 0.18495195592369895,
+      "groundedFraction": 1,
+      "restoreErrorM": 0.014300003496501738,
+      "oldSlotsByteIdentical": 5,
+      "render": {
+        "draws": 142,
+        "triangles": 329805,
+        "bodies": 25,
+        "colliders": 1078
+      },
+      "screenshotSHA256": "91463d17d716e8f529a4cfc1af99a1f23cc2158438fe2d9e7b26d3516984ec9c",
+      "io": {
+        "files": 74,
+        "bytes": 21077175
+      }
+    },
+    "delta": {
+      "draws": 5,
+      "triangles": 25519,
+      "worldArchiveBytes": 2917,
+      "textureBytes": 0,
+      "colliders": 0
+    },
+    "hydrologyFingerprints": [
+      "86fd3ed444e27c5d9d36268a3f5f31801be7600c9569ed321f056aeb6d4a1e6f",
+      "8b1d6f210044e50b3dde0d760ab8f803b54a84dc8e8ab0c0c712d799d07d1645",
+      "222af4fc92f76118035f803101399f753f8027de23ed5b6ad792698829648d30",
+      "92c9043d61ef9141adb4564663e950c76df0d808a924a0c698ba2b64161b4e44",
+      "7ceaf3d76d6ee5c38d43e3368118c01aaafb33904fef0b52d1196a3ca034b7bd"
+    ],
+    "notes": "Actual two mobile-size Chromium WebGL passes. Live total-frame triangle count includes other visible passes; not the authored plant geometry budget, and not mobile performance."
+  },
+  "localEvidence": {
+    "build": "c23a9c8f4bf4e3a3f901edf6b7fce68683c1da7c53a51bdffac04fa89332b535",
+    "scope": "927c496c1e121524409bf6820c91de85d466c0293817dcffe0d894dcef4746de",
+    "summary": "d6e2b9b1982a39f7fbc2f5546383fba6026660adcd1c4a7a45563ce7a1505b26"
+  },
+  "optOut": "Build standard G with only the prior east recipe; do not pass the field-margin recipe or the original G instance path.",
+  "runtimeAccess": "Independent candidate only. Original world, certified F/V2P and B25 not modified.",
+  "android": "NOT RUN",
+  "signing": "NOT RUN",
+  "release": "HOLD"
+}
