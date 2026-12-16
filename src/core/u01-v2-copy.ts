@@ -12,7 +12,8 @@ export const copyPrefix = import.meta.env?.VITE_WS_U01_WEST_RUNOFF === "2"
   ? "windstars.u01-west-pine-inspect-copy-v2." : import.meta.env?.VITE_WS_U01_WEST_REV2_INSPECT === "1"
   ? "windstars.u01-west-rev2-inspect-copy-v2." : import.meta.env?.VITE_WS_U01_JADE_BANK_NEXT === "1"
   ? "windstars.u01-g-jade-bank-next-copy-v2." : import.meta.env?.VITE_WS_U01_S43_NEXT === "1"
-  ? "windstars.u01-g-s43-next-copy-v2." : import.meta.env?.VITE_WS_U01_RETURN_MOUTH_PILOT
+  ? "windstars.u01-g-s43-next-copy-v2." : import.meta.env?.VITE_WS_U01_RETURN_MOUTH_PILOT === "lap"
+  ? "windstars.u01-g-return-first-lap-copy-v2." : import.meta.env?.VITE_WS_U01_RETURN_MOUTH_PILOT
   ? "windstars.u01-g-return-mouth-copy-v2." : import.meta.env?.VITE_WS_U01_RETURN_COLD
   ? "windstars.u01-g-return-cold-copy-v2." : import.meta.env?.VITE_WS_U01_G_S43 === "1"
   ? "windstars.u01-g-s43-test-copy-v2." : import.meta.env?.VITE_WS_U01_G_MANUAL_LIFT === "1"

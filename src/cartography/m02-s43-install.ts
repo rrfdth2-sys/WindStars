@@ -15,6 +15,8 @@ const V=T.Vector3,Q=T.Quaternion,up=new V(0,1,0),down=new V(0,-1,0),windowM=5;
 type Driver={s:number;v:number;arm:string;body:R.Collider};
 type Pilot={
  lane:Lane;isDry:()=>boolean;
+ lap?:{ready:(q:Driver,physical:S43Observation)=>boolean;authorize:(q:Driver,physical:S43Observation)=>boolean;
+       probe:(a:number,b:number)=>string|null;name:(c:R.Collider)=>string|undefined};
  read:(old:{lane:Lane;positionM:number;heads:readonly R.Collider[];cap:R.Collider},requireOldCap:boolean)
    =>{native:{proved:boolean;checks:number;errorM:number;reason:string};nearCap:boolean};
 };
@@ -83,8 +85,8 @@ export function mountS43InG(o:{world:R.World;scene:T.Scene;stock:Lane;old:Lane;o
  const stop=railFrame(west.at(9.45));
  const oldStop=put({p:stop.p.clone().addScaledVector(stop.u,.51),q:stop.q,span:.14},.78,1.72,0xa96635,undefined,.14,"old-closed-stop");
  const oldMouth={lane:west,positionM:9,heads:stockHeads,cap:oldStop.c};
- const pilotLength=5.20,boundary=joinM+9;
- let activePilot=false,storedStop=oldStop,mouthReads={forward:0,reverse:0};
+ const pilotLength=pilot?.lap?pilot.lane.lengthM:5.20,boundary=joinM+9;
+ let activePilot=false,pilotRevoked=false,storedStop=oldStop,mouthReads={forward:0,reverse:0};
  const readPilot=(closed:boolean)=>pilot?.read({...oldMouth,cap:storedStop.c},closed);
  if(pilot)world.updateSceneQueries();
  const pilotFit=pilot?readPilot(true):null;
@@ -100,9 +102,9 @@ export function mountS43InG(o:{world:R.World;scene:T.Scene;stock:Lane;old:Lane;o
   o.canvas.dataset.m02S43NextHold=JSON.stringify(initial);
  }
  const front=admitted&&(!!pilot||!!import.meta.env.VITE_WS_U01_S43_FRONT);
- const route=admitted?receiver!.combined:west,testEndM=joinM+(admitted?route.lengthM-1.12:8.18);
+ const route=admitted?receiver!.combined:west,testEndM=joinM+(admitted?route.lengthM-(pilot?.lap?0:1.12):8.18);
  let endBuffer=oldStop.c.handle,proofWindows=(receiver?.seams??[]).map(()=>({forward:0,reverse:0})),lastProof=initial;
- if(admitted){
+ if(admitted&&!pilot?.lap){
    const dst=railFrame(route.at(route.lengthM-.17));
    endBuffer=put({p:dst.p.clone().addScaledVector(dst.u,.51),q:dst.q,span:.14},.78,1.72,0xa96635,undefined,.14,"new-closed-stop").c.handle;
    // Lift precisely the old removable construction stop only after new
@@ -141,8 +143,10 @@ export function mountS43InG(o:{world:R.World;scene:T.Scene;stock:Lane;old:Lane;o
      const sign=b>=a?1:-1;
      if(pilot&&Math.max(a,b)>=boundary-1.7){
        const q=observe();
-       if(!pilot.isDry()||!activePilot||q.locked!=="west"||q.moving||!q.railProved)
+       if(pilotRevoked||!pilot.isDry()||!activePilot||q.locked!=="west"||q.moving||!q.railProved)
          return {freeM:0,blockerId:"s43.pilot-dry-lock-withheld"};
+       const have=pilot.lap?.probe(a,b);
+       if(have)return {freeM:0,blockerId:have};
        if(Math.max(a,b)>=boundary&&Math.min(a,b)<=boundary)
          mouthReads[sign===1?"forward":"reverse"]++;
      }
@@ -175,15 +179,20 @@ export function mountS43InG(o:{world:R.World;scene:T.Scene;stock:Lane;old:Lane;o
      if(!activePilot&&pilot.isDry()&&read?.locked==="west"&&read.seated==="west"&&read.railProved&&!read.moving&&
         !read.occupied&&read.speedMps===0&&read.brakeHeld&&q.s<=joinM-1.7&&choice.view().authorized){
        const check=readPilot(true);
-       if(check?.native.proved&&check.nearCap&&world.getCollider(endBuffer)?.isEnabled()){
+       const granted=!!check?.native.proved&&check.nearCap&&
+         (pilot.lap?pilot.lap.ready(q,read)&&pilot.lap.authorize(q,read):!!world.getCollider(endBuffer)?.isEnabled());
+       if(granted){
         world.removeCollider(storedStop.c,false);storedStop.mesh.removeFromParent();world.updateSceneQueries();activePilot=true;
        }
-     }else if(activePilot&&(!pilot.isDry()||read?.locked!=="west")&&q.s<boundary-2.0&&!(read?.occupied)){
+     }else if(activePilot&&(!pilot.isDry()||read?.locked!=="west")){
+       if(pilot.lap)pilotRevoked=true;
+       if(q.s<boundary-2.0&&!read?.occupied){
        storedStop=put({p:stop.p.clone().addScaledVector(stop.u,.51),q:stop.q,span:.14},.78,1.72,0xa96635,undefined,.14,"old-closed-stop");
        world.updateSceneQueries();activePilot=false;
+       }
      }
      o.canvas.dataset.m02S43Pilot=JSON.stringify({active:activePilot,dry:pilot.isDry(),boundary,counts:mouthReads,lock:read?.locked,
-       public:false,pose:route.at(Math.max(0,q.s-joinM)).position,oldCap:storedStop.c.isValid(),newCap:world.getCollider(endBuffer)?.isEnabled()===true});
+       public:false,pose:route.at(Math.max(0,q.s-joinM)).position,revoked:pilotRevoked,oldCap:storedStop.c.isValid(),newCap:world.getCollider(endBuffer)?.isEnabled()===true});
    }
    if(extend||pilot)o.canvas.dataset.m02S43Next=JSON.stringify({admitted,withhold,proof:lastProof,windows:proofWindows,
      lengthM:receiver?.combined.lengthM,constructionEndM:testEndM,joinsLocalM:receiver?.seams,fit:receiver?.fit,steel:receiver?.steel,
@@ -191,11 +200,12 @@ export function mountS43InG(o:{world:R.World;scene:T.Scene;stock:Lane;old:Lane;o
    o.canvas.dataset.m02S43=JSON.stringify({s:q.s,v:q.v,joinM,testEndM,stage,read,armed,selector:choice.view(),steel:rows.length,closed:true});
  }
  return {cutEdge:stockEdge.id,choice,update,joinM,
-   observeClosedWestMouth:()=>({lane:west,positionM:9,heads:stockHeads as readonly R.Collider[],reading:observe(),cap:oldStop.c}),testEndM,endBuffer,extended:admitted,front,obstacleName:(c:R.Collider)=>names.get(c.handle)??receiver?.owners.get(c.handle),
+   observeClosedWestMouth:()=>({lane:west,positionM:9,heads:stockHeads as readonly R.Collider[],reading:observe(),cap:oldStop.c}),testEndM,endBuffer,extended:admitted,front,obstacleName:(c:R.Collider)=>names.get(c.handle)??receiver?.owners.get(c.handle)??pilot?.lap?.name(c),
    canRetreat:(atM:number)=>admitted&&atM>=testEndM-.90&&atM<=testEndM&&choice.view().selected==="west"&&
      choice.view().authorized&&probe(atM,atM-.40,"main").blockerId===null,
-   select(side:S43Side){if(pilot&&side==="west"&&!pilot.isDry())return false;const ok=choice.command(side);if(ok)armed=true;return ok;},
+   select(side:S43Side){if(pilot&&side==="west"&&(!pilot.isDry()||pilotRevoked))return false;const ok=choice.command(side);if(ok)armed=true;return ok;},
    bind(p:RailProbe){probe=p;},
+   lap:!!pilot?.lap,
    ask(a:number,b:number,k:"main"|"siding"){
      const lead=joinM-1.7;
      if(!armed&&b>=lead&&a<=lead)

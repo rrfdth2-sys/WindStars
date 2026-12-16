@@ -55,7 +55,7 @@ type Props={scene:T.Scene;phys:Physics;game:Adventure;hero:Character;spec:RailRe
     west?:{endM:number;buffer:R.Collider};expectedHeads:number;
     observe?:(a:number,b:number,kind:string,c?:R.Collider)=>void;audit?:()=>unknown;seams:readonly {id:string;atM:number;proof:()=>{proved:boolean;checks:number;errorM:number;reason:string}}[]};
   installJadeBank?:(old:RailLine["routes"]["main"],parts:readonly RailPart[])=>MountedJadeBank;
-  dryRail?:()=>boolean;jadeMouth?:JadeMouthWitness;turnout?:InstalledS43;liftRide?:LiftRide; combined?:boolean;claimBlocked?:()=>boolean;vehicleId?:string;
+  dryRail?:()=>boolean;jadeMouth?:JadeMouthWitness;lap?:{homeId:string;endM:number};turnout?:InstalledS43;liftRide?:LiftRide; combined?:boolean;claimBlocked?:()=>boolean;vehicleId?:string;
   canvas:HTMLCanvasElement;clearFootInput:()=>void;seatedPhysics:(p:T.Vector3,t:number)=>void;releasePhysics:(p:T.Vector3)=>void};
 type PartCal=ReturnType<typeof railFrame>;
 
@@ -113,7 +113,7 @@ export async function mountWorldRail(o:Props){
     // The selected test pocket has its own physical end. Its numerical
     // coordinate can exceed the old main terminal without expanding it.
     berthM:turnout.front?Math.max(original.routes.main.berthM,turnout.testEndM):original.routes.main.berthM,
-    at:turnout.choice.routeAt}:original.routes.main;
+    lengthM:o.lap?.endM??original.routes.main.lengthM,at:turnout.choice.routeAt}:original.routes.main;
   const line=turnout?{...original,routes:{main:routeLane,siding:routeLane}}:original,lane=line.routes.main;
   for(let s=0;s<=lane.lengthM;s+=.25){
     const a=lane.at(s);if(!withinWorld(a.position[0],a.position[2]))throw Error("M02 rail leaves the registered world");
@@ -336,7 +336,8 @@ export async function mountWorldRail(o:Props){
     // it: headroom is larger, width unchanged, and the fictitious slab
     // below the visible chassis is not allowed to hit its own rail.
     const bankSweep=!!bank&&Math.min(a,b)<=west.sM+railCartPreset.occupiedHalfM||
-      !!o.jadeMouth&&Math.min(a,b)<=o.jadeMouth.boundary+railCartPreset.occupiedHalfM;
+      !!o.jadeMouth&&Math.min(a,b)<=o.jadeMouth.boundary+railCartPreset.occupiedHalfM||
+      !!o.lap&&!!turnout?.choice.branchOwns(Math.max(a,b));
     const bodyShape=bankSweep?bankBody:shape;
     let prev=at;
     for(let j=1;j<=count;j++){
@@ -463,6 +464,10 @@ export async function mountWorldRail(o:Props){
   const floorHandles=new Map([...i.floors].map(([id,s])=>[id,new Set([...s].map(c=>c.handle))]));
   function stationAt(){
     const v=vehicle.view();
+    if(v.v===0&&o.lap&&Math.abs(v.s-o.lap.endM)<=stationToleranceM){
+      const existing=platforms.find(p=>p.id===o.lap!.homeId);
+      return existing?{...existing,sM:o.lap.endM}:null;
+    }
     return v.v===0&&(!turnout||turnout.choice.mayExit(v.s))?platforms.find(p=>Math.abs(v.s-p.sM)<=stationToleranceM)??null:null;
   }
   function stationFoot(p:WorldRailPlatform){
@@ -517,7 +522,7 @@ export async function mountWorldRail(o:Props){
   key("exit").onclick=()=>{
     if(!mounted()||!o.uiAvailable())return;
     halt(false);
-    if(turnout&&!turnout.choice.mayExit(vehicle.view().s)){note="封闭试验段 · 禁止下车";canvas.dataset.s43ExitRefused="closed-test";return;}
+    if(turnout&&!turnout.choice.mayExit(vehicle.view().s)&&!(o.lap&&stationAt()?.id===o.lap.homeId)){note="封闭试验段 · 禁止下车";canvas.dataset.s43ExitRefused="closed-test";return;}
     const p=stationAt();
     if(!p){if(bank&&vehicle.view().s<bankShift)canvas.dataset.m02JadeBankExitRefused="closed";if(sample)canvas.dataset.m02SampleExitRefused="closed";note=sample?"封闭施工样段 · 请返航至试车乘降台":"请先在任一站台停稳再下车";stopControl.cancel();chooseOpen=false;intent.clear();driver.park();return;}
     const foot=stationFoot(p),s=seat();

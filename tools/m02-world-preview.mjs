@@ -111,7 +111,7 @@ try{
      ...(process.env.WS_U01_WEST_PINE_TRANSPLANT==="1"?{pineTransplant:sha(read("studio/examples/m02/jade-s43-return-pine-490-transplant.candidate.json"))}:{})}}:{}),
    ...(variant?{surfaceFlora:variant.fingerprint}:{}),
    ...(regional?{regional}:{}),
-   ...(g?{saveScope:coldInput?"read-only-v2-to-u01-g-return-cold":gManual?"read-only-v2-to-u01-g-lift-optin":"read-only-v2-to-u01-g-v1",sceneryDerivative:cleanSeal}:process.env.WS_U01_V2_COPY==="1"?{saveScope:"read-only-v2-to-sandbox-v1"}:{}),
+   ...(g?{saveScope:coldInput?(process.env.WS_U01_RETURN_MOUTH_PILOT==="lap"?"read-only-v2-to-u01-g-return-first-lap":"read-only-v2-to-u01-g-return-cold"):gManual?"read-only-v2-to-u01-g-lift-optin":"read-only-v2-to-u01-g-v1",sceneryDerivative:cleanSeal}:process.env.WS_U01_V2_COPY==="1"?{saveScope:"read-only-v2-to-sandbox-v1"}:{}),
    ...(process.env.WS_U01_JADE_BANK_NEXT==="1"?{jadeBankConstruction:{externalClosed:true,withheld:process.env.WS_U01_JADE_BANK_WITHHOLD==="1",
     south:sha(read("studio/examples/m02/jade-s43-return-jade-bank-south.candidate.json")),
     outer:sha(read("studio/examples/m02/jade-s43-return-jade-bank-south-outer.candidate.json")),

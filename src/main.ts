@@ -93,11 +93,12 @@ async function fail(err: unknown) {
   if (msg) msg.textContent = "加载失败 · " + String(err);
 }
 async function boot() {
+  let railWeatherReady=false;
   const copy = jointCandidate && import.meta.env.VITE_WS_U01_V2_COPY==="1"
     ? prepareV2Copy(localStorage,location.href) : null;
   const book = copy?.book ?? new SaveBook(jointCandidate?localRailCandidateStorage(sessionStorage,"windstars.u01."):m02Dual?localRailCandidateStorage(sessionStorage,"windstars.m02-dual."):m02Through?localRailCandidateStorage(sessionStorage):preview||m02Candidate?sessionStorage:localStorage),
     prefs = book.data.prefs;
-  const loadingPacks = packs.start(jointCandidate&&import.meta.env.VITE_WS_U01_RETURN_MOUTH_PILOT?"u01-g-return-mouth-test":jointCandidate&&import.meta.env.VITE_WS_U01_RETURN_COLD?"u01-g-return-cold-test":jointCandidate&&import.meta.env.VITE_WS_U01_JADE_BANK_NEXT==="1"?"u01-g-jade-bank-next-test":jointCandidate&&import.meta.env.VITE_WS_U01_S43_NEXT==="1"?"u01-g-s43-next-test":jointCandidate&&import.meta.env.VITE_WS_U01_G_S43==="1"?"u01-g-s43-test":jointCandidate&&import.meta.env.VITE_WS_U01_G_MANUAL_LIFT==="1"?"u01-g-manual-lift":jointCandidate&&import.meta.env.VITE_WS_U01_G==="1"?"u01-g-candidate":jointCandidate?"u01-candidate":m02Dual?"m02-dual-candidate":m02Through?"m02-through-candidate":m02Candidate?"m02-candidate":preview);
+  const loadingPacks = packs.start(jointCandidate&&import.meta.env.VITE_WS_U01_RETURN_MOUTH_PILOT==="lap"?"u01-g-return-first-lap-test":jointCandidate&&import.meta.env.VITE_WS_U01_RETURN_MOUTH_PILOT?"u01-g-return-mouth-test":jointCandidate&&import.meta.env.VITE_WS_U01_RETURN_COLD?"u01-g-return-cold-test":jointCandidate&&import.meta.env.VITE_WS_U01_JADE_BANK_NEXT==="1"?"u01-g-jade-bank-next-test":jointCandidate&&import.meta.env.VITE_WS_U01_S43_NEXT==="1"?"u01-g-s43-next-test":jointCandidate&&import.meta.env.VITE_WS_U01_G_S43==="1"?"u01-g-s43-test":jointCandidate&&import.meta.env.VITE_WS_U01_G_MANUAL_LIFT==="1"?"u01-g-manual-lift":jointCandidate&&import.meta.env.VITE_WS_U01_G==="1"?"u01-g-candidate":jointCandidate?"u01-candidate":m02Dual?"m02-dual-candidate":m02Through?"m02-through-candidate":m02Candidate?"m02-candidate":preview);
   const railEntry=m02Candidate?(import.meta.env.VITE_WS_M02_NORTH_BORE==="1"?await import("./cartography/m02-north-bore-entry"):import.meta.env.VITE_WS_M02_RETURN_SAMPLE==="1"?await import("./cartography/m02-return-sample-entry"):m02Dual?await import("./cartography/m02-dual-entry"):m02Through?await import("./cartography/m02-world-through-entry"):import.meta.env.VITE_WS_M02_TEMPLATE
     ?await import("./cartography/m02-template-entry"):await import("./cartography/m02-world-entry")):undefined;
   await railEntry?.mountM02Landscape();
@@ -218,7 +219,7 @@ async function boot() {
   if(railEntry){
     rail=await railEntry.openM02WorldRail({
       scene,phys,game,hero,canvas,save,toast,uiAvailable:()=>!dialog.open&&!lens,
-      dryRail:()=>el("weather")!==null&&[0,1].includes(select("weather").selectedIndex),
+      dryRail:()=>railWeatherReady&&[0,1].includes(select("weather").selectedIndex),
       clearFootInput:()=>{keys.clear();stickX=stickY=0;up=down=false;game.queue.length=0;},
       seatedPhysics:(q,time)=>phys.tickSeatedRail(q,time),
       releasePhysics:q=>phys.finishSeatedRail(q)
@@ -438,6 +439,7 @@ async function boot() {
     select("weather").options.length - 1,
     book.data.clock.mode,
   );
+  railWeatherReady=true;
   input("volume").value = String(prefs.volume);
   for (const key of ["adaptive", "shake", "blur"] as const)
     input(key).checked = prefs[key];

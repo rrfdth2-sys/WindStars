@@ -20,12 +20,16 @@ import {mountJadeReturnInfrastructure} from "./m02-jade-west-return-entry";
 import farmRoute from "../../studio/examples/m02/village-south-extension.route.json";
 import farmGround from "../../studio/examples/m02/village-south-extension.earthwork.json";
 import {s43Requested,mountS43InG} from "./m02-s43-install";
+import portal from "../../studio/examples/m02/jade-s43-return-bridge-portal.candidate.json";
+import originalS43 from "../../studio/examples/m02/creekwind-return-foothill-s43.candidate.json";
+import {compileMeasuredReturnCircuit} from "./m02-return-circuit-shape";
+import type {S43Observation} from "./m02-s43-scoped-route";
 import type {Bench} from "../../studio/forge/m02-earthwork";
 
 const g=raw.lift,Y=new T.Vector3(0,1,0);
 const vec=(p:readonly number[])=>new T.Vector3(p[0],p[1],p[2]);
 const returnCold=import.meta.env.VITE_WS_U01_RETURN_COLD,pilot=!!import.meta.env.VITE_WS_U01_RETURN_MOUTH_PILOT,
-  both=import.meta.env.VITE_WS_U01_RETURN_MOUTH_PILOT==="both";
+  both=import.meta.env.VITE_WS_U01_RETURN_MOUTH_PILOT==="both",lapMode=import.meta.env.VITE_WS_U01_RETURN_MOUTH_PILOT==="lap";
 let closedAsset:Awaited<ReturnType<typeof import("./m02-return-unified-closed").prepareUnifiedReturn>>|null=null;
 export async function mountM02Landscape(){
  if(import.meta.env.VITE_WS_U01_G_MANUAL_LIFT!=="1"||raw.stage!=="RAPIER_STATIC_SITE_GEOMETRY"||
@@ -39,6 +43,12 @@ export async function mountM02Landscape(){
    if(!response.ok)throw Error("Missing exact compiled return construction");
    closedAsset=await prepareUnifiedReturn(await response.arrayBuffer(),height);
    mountUnifiedReturnOpenings(closedAsset.cuts.groups.map(q=>q.cells));
+   if(lapMode){
+     // The exact two previous local scenery adjustments are candidate-only.
+     // The Pine_2 north reserve, existing world layout and old S4 stay source-owned.
+     const {mountSampleStoneRelocation}=await import("../world/scenery");
+     mountSampleStoneRelocation(portal.cut.sceneryMove[0]);
+   }
  }
  baseLandscape(raw.benches as unknown as readonly Bench[]);
 }
@@ -165,7 +175,7 @@ export async function openManualLiftWorldRail(host:Host){
   }}:stockLow;
   const high=compileFixedRailLane("main",[...upperReversed,...old.spec.runs[0].edges,...farm.runs[0].edges],.16,6,0);
   const jF=west.infrastructure.platforms.map(p=>({...p,sM:p.sM+jadeShift}));
-  const start=jF.find(p=>p.id===(both?"m02.jade-west-return.bank":"m02.jade-south.east"));
+  const start=jF.find(p=>p.id===(both||lapMode?"m02.jade-west-return.bank":"m02.jade-south.east"));
   if(!start||west.infrastructure.supports.size<1||Math.abs(stockLow.lengthM-(west.service.line.routes.main.lengthM+compileFixedRailLane("main",lower,.16,6,0).lengthM))>1e-7)
     throw Error("G Jade extension changed native coordinate basis");
   const oldShift=low.lengthM+g.alternativeMovingDeck.lengthM+upperDistance;
@@ -207,11 +217,26 @@ export async function openManualLiftWorldRail(host:Host){
   }
   const ride=loadedThroughRail({low,high,lift,world,installed,canvas:host.canvas,
     center:[g.axisXZ[0],g.lowerOutsidePort[1],g.axisXZ[1]],deckLength:g.alternativeMovingDeck.lengthM,
-    startM:s43Requested&&!both?oldShift+old.floors[0].sM:start.sM,finishM:upperDistance+f.sM,commissionedUpperM:upperDistance+f.sM});
+    startM:s43Requested&&!both&&!lapMode?oldShift+old.floors[0].sM:start.sM,finishM:upperDistance+f.sM,commissionedUpperM:upperDistance+f.sM});
+  type Driver={s:number;v:number;arm:string;body:R.Collider};
+  const circuit=lapMode&&resident&&closedAsset?compileMeasuredReturnCircuit({
+    loaded:ride.line.routes.main,footing:stockLow,homeM:start.sM,liftDockM:ride.seam,
+    westThroat:compileFixedRailLane("main",[{id:"m02.return.course.actual-s43",points:originalS43.candidate.controls} as unknown as RailEdge],.16,6,0),
+    returning:compileFixedRailLane("main",closedAsset.compiled.flatMap(s=>s.run.edges),.16,6,0),
+    switchM:oldShift+originalS43.candidate.start,westNativeM:9,
+  }):null;
+  const returnAt=oldShift+originalS43.candidate.start+9,homeEnd=circuit?start.sM+circuit.metres:-1;
+  const runout=circuit?{...stockLow,lengthM:homeEnd-returnAt,berthM:homeEnd-returnAt,at:(s:number)=>circuit.at(start.sM<=returnAt+s
+    ?Math.min(circuit.metres,returnAt+s-start.sM):0)}:null;
+  let authorizeLap:(q:Driver,n:S43Observation)=>boolean=()=>false,probeLap:(a:number,b:number)=>string|null=()=>"m02.return.awaiting-lap-permit";
+  const canIssue=(q:Driver,n:S43Observation)=>host.dryRail?.()===true&&q.body.isValid()&&q.body.isEnabled()&&!q.body.isSensor()&&
+    n.vehicleId===ride.line.id&&n.tick>0&&n.locked==="west"&&n.seated==="west"&&n.railProved&&!n.moving&&!n.occupied&&
+    q.s===n.cartM&&q.v===0&&n.speedMps===0&&q.arm==="brake"&&n.brakeHeld&&q.s<=returnAt-10.7;
   const turnout=s43Requested?mountS43InG({world,scene:host.scene,stock:ride.line.routes.main,
     old:compileFixedRailLane("main",old.spec.runs[0].edges,.16,6,0),offsetM:oldShift,vehicleId:ride.line.id,canvas:host.canvas,
-    ...(pilot&&resident?{pilot:{lane:resident.commissionedSpan("s43").after,isDry:()=>host.dryRail?.()===true,
-      read:(old:Omit<Parameters<typeof resident.inspectOldMouth>[1],"oldDirection">,closing:boolean)=>resident.inspectOldMouth("s43",{...old,oldDirection:1},closing)}}:{})}):undefined;
+    ...(pilot&&resident?{pilot:{lane:runout??resident.commissionedSpan("s43").after,isDry:()=>host.dryRail?.()===true,
+      read:(old:Omit<Parameters<typeof resident.inspectOldMouth>[1],"oldDirection">,closing:boolean)=>resident.inspectOldMouth("s43",{...old,oldDirection:1},closing),
+      ...(runout?{lap:{ready:canIssue,authorize:(q:Driver,n:S43Observation)=>authorizeLap(q,n),probe:(a:number,b:number)=>probeLap(a,b),name:resident.name}}:{})}}:{})}):undefined;
   fixed(old.spec.runs[0].edges,"m02.meadow.running",turnout?.cutEdge);
   let jadeMouthPilot:JadeMouthWitness|undefined;
   if(resident&&closedAsset){
@@ -227,6 +252,41 @@ export async function openManualLiftWorldRail(host:Host){
    const s43Mouth=resident.inspectOldMouth("s43",{...west,oldDirection:1});
    if([jadeMouth,s43Mouth].some(q=>!q.native.proved||!q.missingOld||!q.missingNew||!q.nearCap)||
        west.reading.locked!=="main"||!west.reading.railProved)throw Error("Actual old railway mouth or cap is still HOLD "+JSON.stringify([jadeMouth,s43Mouth,west.reading]));
+   if(circuit){
+     const checkJade=(held:boolean)=>resident.inspectOldMouth("jade",{lane:stockLow,positionM:0,oldDirection:-1,heads:oldJadeHeads,cap:jadeHold},held);
+     const westHold=geometry.getObjectByName("m02.jade-bank.old-closed-receiver")!;
+     let live:R.Collider|null=null,lastTick=0,retired:string[]=[];
+     const trace:{s:number;n:number;wheels:number;maxHeadM:number;passes:Record<string,number>}={s:0,n:0,wheels:0,maxHeadM:0,passes:{}};
+     const publish=()=>{host.canvas.dataset.m02ReturnLap=JSON.stringify({
+       scope:"isolated-dry",homeM:start.sM,homeEnd,identity:ride.line.id,mouthM:returnAt,firstLagValid:!!live?.isValid(),
+       interval:trace.s,nativeBatches:trace.n,nativeChecks:trace.passes,wheels:trace.wheels,maxHeadM:trace.maxHeadM,retired,served:false,
+       routeGranted:false,inspectOnly:false,weather:host.dryRail?.()===true?"dry":"HOLD"
+     });};
+     publish();
+     authorizeLap=(q,n)=>{
+       if(live||n.tick<=lastTick||!canIssue(q,n)||!checkJade(true).native.proved||!checkJade(true).nearCap||
+         !westHold.parent||!jadeHold.isValid()||!jadeHold.isEnabled()||jadeHold.isSensor())return false;
+       const x=resident.releaseIsolatedInterior(()=>canIssue(q,n));
+       if(x?.length!==22)return false;
+       world.removeCollider(jadeHold,false);westHold.removeFromParent();world.updateSceneQueries();
+       retired=x.concat(westHold.name);lastTick=n.tick;live=q.body;publish();
+       return true;
+     };
+     probeLap=(a,b)=>{
+       if(!live?.isValid()||!live.isEnabled()||!host.dryRail?.()||b<a)return "m02.return.dry-direction-or-custody-rejected";
+       for(const q of resident.watchReturning(a-returnAt,b-returnAt)){
+         if(!q.proved||!q.negativeWhenMissingMate)return "m02.return.unproved-work-joint:"+q.from;
+         const key=q.from+">"+q.to;
+         trace.passes[key]=(trace.passes[key]??0)+1;
+       }
+       const wheels=resident.witnessReturningWheels(b-returnAt);
+       if(!wheels.ready){host.canvas.dataset.m02ReturnFirstWheelHold=JSON.stringify(wheels);return "m02.return.physical-wheel-support";}
+       trace.wheels+=wheels.samples;trace.maxHeadM=Math.max(trace.maxHeadM,wheels.maxM);
+       const exits=returnAt+resident.metres;
+       if(a<=exits+1.7&&b>=exits-1.7&&!checkJade(false).native.proved)return "m02.return.jade-old-head-invalid";
+       trace.s=Math.max(trace.s,a);trace.n++;if(trace.n%40===0)publish();return null;
+     };
+   }
    if(front){
      const dst=railFrame(low.at(.19)),newP=dst.p.clone().addScaledVector(dst.u,.65);
      const relevant=(id:string,center:T.Vector3,orientation:T.Quaternion)=>{
@@ -268,11 +328,11 @@ export async function openManualLiftWorldRail(host:Host){
         return null;
        }};
    }
-   const {inspectOldMouth,commissionedSpan,...evidence}=resident;
+   const {inspectOldMouth,commissionedSpan,releaseIsolatedInterior,watchReturning,witnessReturningWheels,name,...evidence}=resident;
    host.canvas.dataset.m02ReturnClosed=JSON.stringify({...evidence,mouths:{jade:jadeMouth,s43:s43Mouth,mechanical:west.reading},jadeHold:jadeHold.isValid(),
      oldS43Hold:world.getCollider(turnout.endBuffer)?.isValid()===true,railsMapped:false,movementGranted:false});
   }
-  const runtime=await mountWorldRail({...host,spec:west.extension,infrastructure:infra,turnout,jadeMouth:jadeMouthPilot,liftRide:{...ride,stops:floors,
+  const runtime=await mountWorldRail({...host,spec:west.extension,infrastructure:infra,turnout,jadeMouth:jadeMouthPilot,lap:circuit?{homeId:start.id,endM:homeEnd}:undefined,liftRide:{...ride,stops:floors,
     fixedSurfaces:[{service:west.service,offsetM:jadeShift},{service:chart,offsetM:oldShift}],
     auditScope:import.meta.env.VITE_WS_M02_LIFT_APPROACH_AUDIT==="1"?[ride.out+2.2,oldShift+old.floors[0].sM]:undefined,
     obstacleName:c=>solids.get(c.handle)}});

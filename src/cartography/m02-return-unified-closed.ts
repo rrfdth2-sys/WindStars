@@ -1,4 +1,4 @@
-import type * as T from "three";
+import * as T from "three";
 import R from "@dimforge/rapier3d-compat";
 import {compileFixedRailLane,type RailEdge,type RailVec,type RailLine} from "./rail-line";
 import {railFrame} from "./rail-volume";
@@ -75,10 +75,11 @@ function assertPoint(a:RailVec,b:RailVec){return Math.hypot(a[0]-b[0],a[1]-b[1],
  * barriers), then observes. It neither applies old-world cuts nor yields
  * a driver, a path registry, a cleared cap or a custody lease. */
 export function mountUnifiedReturnClosed(scene:T.Scene,world:R.World,p:Awaited<ReturnType<typeof prepareUnifiedReturn>>){
- const objects=new Map<string,R.Collider>();
+ const objects=new Map<string,R.Collider>(),authoredVisualCaps=new Map<string,T.Object3D>(),byHandle=new Map<number,string>();
  for(const s of p.compiled)for(const group of s.groups){
    const m=mountReturnMeshes(scene,world,group,true,p.refs);
-   for(const pair of m.colliders)objects.set(...pair);
+   for(const pair of m.colliders){objects.set(...pair);byHandle.set(pair[1].handle,pair[0]);}
+   for(const mesh of m.root.children)if(p.caps.includes(mesh.name))authoredVisualCaps.set(mesh.name,mesh);
  }
  const closed=p.caps.map(id=>{
    const q=objects.get(id);
@@ -86,12 +87,51 @@ export function mountUnifiedReturnClosed(scene:T.Scene,world:R.World,p:Awaited<R
      return block("original closed trial fixture not present "+id);
    return id;
  });
- const readbacks=p.fits.map((f,i)=>{
-   const a=p.compiled[i],b=p.compiled[i+1];
+ const proveJoint=(i:number)=>{
+   const a=p.compiled[i],b=p.compiled[i+1],f=p.fits[i];
    const before=a.heads.map(id=>objects.get(id)!),after=b.heads.map(id=>objects.get(id)!);
    const q=auditReturnRunningHeads(world,f,{before,after});
    return {from:a.owner,to:b.owner,...q,negativeWhenMissingMate:!auditReturnRunningHeads(world,f,{before,after:[]}).proved};
- });
+ };
+ const readbacks=p.fits.map((_,i)=>proveJoint(i));
+ const jointOffsets:number[]=[];let acc=0;
+ for(const f of p.fits){acc+=f.before.lengthM;jointOffsets.push(p.metres-acc);}
+ const routeTrack=new Set(p.compiled.flatMap(s=>s.heads).map(id=>objects.get(id)!));
+ const measured=compileFixedRailLane("main",p.compiled.flatMap(s=>s.run.edges),.16,6,0);
+ function witnessReturningWheels(m:number){
+   let samples=0,maxM=0;
+   const y=new T.Vector3(0,1,0),down=y.clone().negate();
+   for(const axle of [-.78,.78])for(const side of [-.53,.53]){
+      const q=m+axle;
+      // The actual old mouths have distinct owners and their own live 16
+      // probes. Never ask a new owner to impersonate either old rail.
+      if(q<0||q>p.metres)continue;
+      const f=railFrame(measured.at(p.metres-q)),origin=f.p.clone().addScaledVector(f.right,side).addScaledVector(y,.38);
+      const hit=world.castRayAndGetNormal(new R.Ray(origin,down),.29,true,undefined,undefined,undefined,undefined,c=>routeTrack.has(c));
+      samples++;
+      const error=hit?Math.abs(hit.timeOfImpact-.174):Infinity;
+      if(!hit||hit.normal.y<.92||error>.024)return {ready:false,samples,maxM,atM:q,side,xyz:origin.toArray(),
+        owner:hit?byHandle.get(hit.collider.handle):null,missing:!hit};
+      maxM=Math.max(maxM,error);
+   }
+   return {ready:true,samples,maxM};
+ }
+ function watchReturning(a:number,b:number){
+   const near=jointOffsets.flatMap((m,i)=>Math.max(a,b)>=m-1.72&&Math.min(a,b)<=m+1.72?[i]:[]);
+   return near.map(i=>({...proveJoint(i),positionM:jointOffsets[i]}));
+ }
+ // The callback is sampled at the physical transaction, after old caps,
+ // all bodies, both mouths, source digest and every native seam were checked.
+ // No guessed collision handles and no sensors may stand in for a buffer.
+ function releaseIsolatedInterior(check:()=>boolean){
+   if(import.meta.env.VITE_WS_U01_RETURN_MOUTH_PILOT!=="lap"||!check())return null;
+   const selected=closed.map(id=>({id,col:objects.get(id),mesh:authoredVisualCaps.get(id)}));
+   if(selected.length!==22||selected.some(q=>!q.col||!q.col.isValid()||!q.col.isEnabled()||q.col.isSensor()||
+       !q.mesh?.parent||world.getCollider(q.col.handle)!==q.col)||p.fits.some((_,i)=>!proveJoint(i).proved)||!check())return null;
+   for(const q of selected){world.removeCollider(q.col!,false);q.mesh!.removeFromParent();}
+   world.updateSceneQueries();
+   return selected.map(q=>q.id);
+ }
  function commissionedSpan(side:"jade"|"s43"){
    const first=side==="jade",source=first?p.compiled[0]:p.compiled.at(-1)!;
    const raw=first?p.fits[0].before:p.fits.at(-1)!.after;
@@ -117,6 +157,6 @@ export function mountUnifiedReturnClosed(scene:T.Scene,world:R.World,p:Awaited<R
    return {side,xyz:b.p.toArray(),gapM:fit.gapM,tangentDot:fit.tangentDot,rollDot:fit.rollDot,native,missingOld,missingNew,
      nearCap:capRay?.collider.handle===port.cap.handle,held:capInstalled,authority:false as const};
  }
- return {sha:p.sha,metres:p.metres,physicalObjects:objects.size,heldFixtures:closed,seams:readbacks,inspectOldMouth,commissionedSpan,
+ return {sha:p.sha,metres:p.metres,physicalObjects:objects.size,heldFixtures:closed,seams:readbacks,inspectOldMouth,commissionedSpan,watchReturning,witnessReturningWheels,releaseIsolatedInterior,name:(c:R.Collider)=>byHandle.get(c.handle),
    terrainApplied:false,installed:false,authorized:false,realWorldDriver:false};
 }

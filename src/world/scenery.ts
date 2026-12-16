@@ -46,7 +46,7 @@ export const sampleStoneObservation=()=>sampleStoneRead;
  * original streamed collider use this translation, without deleting either. */
 export function mountSampleStoneRelocation(spec:StoneRelocation){
   const row=survey.stones[495];
-  if((import.meta.env.VITE_WS_M02_RETURN_SAMPLE!=="1"&&import.meta.env.VITE_WS_U01_WEST_CHAIN!=="cut")||stoneRelocation||spec.id!=="stone.495"||
+  if((import.meta.env.VITE_WS_M02_RETURN_SAMPLE!=="1"&&import.meta.env.VITE_WS_U01_WEST_CHAIN!=="cut"&&import.meta.env.VITE_WS_U01_RETURN_MOUTH_PILOT!=="lap")||stoneRelocation||spec.id!=="stone.495"||
     !row||Math.hypot(row[0]-spec.old[0],row[1]-spec.old[2])>1e-7||
     spec.old.length!==3||spec.next.length!==3||[...spec.old,...spec.next].some(x=>!Number.isFinite(x))||
     Math.hypot(spec.next[0]-spec.old[0],spec.next[2]-spec.old[2])>7.51)
@@ -69,8 +69,8 @@ export function scenery(scene: T.Scene, phys: Physics, collection: T.Object3D) {
   const riderSight=import.meta.env.VITE_WS_U01_SIGHT==="1"&&import.meta.env.VITE_WS_U01_NORTH==="1"&&
     import.meta.env.VITE_WS_U01_JOINT==="1"&&import.meta.env.VITE_WS_M02_WORLD==="1"?new RiderSight():undefined;
   const item = new T.Object3D();
-  const pineObserve=import.meta.env.VITE_WS_U01_WEST_REV2_INSPECT==="1";
-  const pineMove=import.meta.env.VITE_WS_U01_WEST_PINE_TRANSPLANT==="1";
+  const pineObserve=import.meta.env.VITE_WS_U01_WEST_REV2_INSPECT==="1"||import.meta.env.VITE_WS_U01_RETURN_MOUTH_PILOT==="lap";
+  const pineMove=import.meta.env.VITE_WS_U01_WEST_PINE_TRANSPLANT==="1"||import.meta.env.VITE_WS_U01_RETURN_MOUTH_PILOT==="lap";
   let pineSlot:{key:string;index:number}|undefined;
   pineRead=undefined;
   const place = (
