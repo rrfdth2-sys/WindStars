@@ -1,0 +1,423 @@
+{
+  "schema": "windstars.m02.world-touch.v1",
+  "result": "PASS isolated native Web touch both directions, west bank access and rejected midline exit; no full network loop",
+  "android": "NOT RUN",
+  "saveIsolation": "PASS old v2 slots byte-identical, no position injected after first boot",
+  "source": {
+    "terrain": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+    "route": "237d6e3c65f05d909bd05c1368dfd6e29682e9cdbc2180e6f21c576946f86f9a",
+    "earthwork": "43150d9fe463c9d71f8a05d5b0ef62fc655a1ddd002aa56d54c7ecd50b81b4d3",
+    "web": "ce215352e10ca79ed7e89f9604a1f184280cb41de72741febef307d04b3720c9",
+    "files": 77,
+    "bytes": 20801516,
+    "addition": "2245bee6f908f51fa99b16ec0e435e4ae42f91894bdec0753332222953e984e1"
+  },
+  "events": [
+    {
+      "name": "ordinary old Jade save, outside boarding contact; one source cart and mounted seam",
+      "x": 170.6,
+      "s": 34.70904,
+      "v": 0,
+      "p": [
+        169.08,
+        8.6321,
+        202.38
+      ],
+      "cart": [
+        170.6,
+        8.12,
+        204.4
+      ],
+      "sceneOwners": [],
+      "active": null,
+      "phase": "walk",
+      "cruise": "off",
+      "board": false,
+      "station": "m02.jade-south.west",
+      "ground": true,
+      "collider": true,
+      "target": null,
+      "queries": 0,
+      "revision": 0,
+      "actualFixedMotion": [
+        0,
+        0
+      ],
+      "seam": [
+        6,
+        0.0001001
+      ],
+      "blocker": null,
+      "protectedWater": "8b1d6f210044e50b3dde0d760ab8f803b54a84dc8e8ab0c0c712d799d07d1645",
+      "buildWaterBridge": null,
+      "label": ""
+    },
+    {
+      "name": "old Jade West real boarding",
+      "x": 170.6,
+      "s": 34.70904,
+      "v": 0,
+      "p": [
+        170.42,
+        9.119,
+        204.4
+      ],
+      "cart": [
+        170.6,
+        8.12,
+        204.4
+      ],
+      "sceneOwners": [],
+      "active": null,
+      "phase": "ride",
+      "cruise": "off",
+      "board": false,
+      "station": "m02.jade-south.west",
+      "ground": true,
+      "collider": false,
+      "target": null,
+      "queries": 10,
+      "revision": 1,
+      "actualFixedMotion": [
+        0,
+        0
+      ],
+      "seam": [
+        6,
+        0.0001001
+      ],
+      "blocker": null,
+      "protectedWater": "8b1d6f210044e50b3dde0d760ab8f803b54a84dc8e8ab0c0c712d799d07d1645",
+      "buildWaterBridge": null,
+      "label": "0.00 m/s · 前进"
+    },
+    {
+      "name": "outbound crossed physical Jade West track seam",
+      "x": 166.86812,
+      "s": 30.97715,
+      "v": -1.24513,
+      "p": [
+        166.69303,
+        9.12019,
+        204.39503
+      ],
+      "cart": [
+        166.86812,
+        8.12032,
+        204.39863
+      ],
+      "sceneOwners": [],
+      "active": null,
+      "phase": "ride",
+      "cruise": "off",
+      "board": false,
+      "station": "",
+      "ground": true,
+      "collider": false,
+      "target": "m02.jade-west-return.bank",
+      "queries": 2313,
+      "revision": 1,
+      "actualFixedMotion": [
+        215,
+        0.02083333
+      ],
+      "seam": [
+        1584,
+        0.0001001
+      ],
+      "blocker": null,
+      "protectedWater": "8b1d6f210044e50b3dde0d760ab8f803b54a84dc8e8ab0c0c712d799d07d1645",
+      "buildWaterBridge": null,
+      "label": "1.25 m/s · 自动前往 栖月西岸"
+    },
+    {
+      "name": "negative: an exit request away from stations did not teleport onto the bridge",
+      "x": 165.98689,
+      "s": 30.09223,
+      "v": 0,
+      "p": [
+        165.845,
+        9.14384,
+        204.30685
+      ],
+      "cart": [
+        165.98689,
+        8.1389,
+        204.32626
+      ],
+      "sceneOwners": [],
+      "active": null,
+      "phase": "ride",
+      "cruise": "off",
+      "board": false,
+      "station": "",
+      "ground": true,
+      "collider": false,
+      "target": null,
+      "queries": 2815,
+      "revision": 1,
+      "actualFixedMotion": [
+        272,
+        0.02083333
+      ],
+      "seam": [
+        2286,
+        0.0001001
+      ],
+      "blocker": null,
+      "protectedWater": "8b1d6f210044e50b3dde0d760ab8f803b54a84dc8e8ab0c0c712d799d07d1645",
+      "buildWaterBridge": null,
+      "label": "0.00 m/s · 请先在任一站台停稳再下车"
+    },
+    {
+      "name": "west bank secured, no claim beyond closed western track",
+      "x": 141.05317,
+      "s": 5.05317,
+      "v": 0,
+      "p": [
+        140.87317,
+        9.619,
+        203.62
+      ],
+      "cart": [
+        141.05317,
+        8.62,
+        203.62
+      ],
+      "sceneOwners": [],
+      "active": null,
+      "phase": "ride",
+      "cruise": "off",
+      "board": false,
+      "station": "m02.jade-west-return.bank",
+      "ground": true,
+      "collider": false,
+      "target": null,
+      "queries": 15134,
+      "revision": 1,
+      "actualFixedMotion": [
+        1590,
+        0.02083333
+      ],
+      "seam": [
+        3672,
+        0.0001001
+      ],
+      "blocker": null,
+      "protectedWater": "8b1d6f210044e50b3dde0d760ab8f803b54a84dc8e8ab0c0c712d799d07d1645",
+      "buildWaterBridge": null,
+      "label": "0.00 m/s · 栖月西岸 · 已到站"
+    },
+    {
+      "name": "negative: pressed real reverse at closed west terminal; same cart held on surveyed berth",
+      "x": 141.05317,
+      "s": 5.05317,
+      "v": 0,
+      "p": [
+        140.87317,
+        9.619,
+        203.62
+      ],
+      "cart": [
+        141.05317,
+        8.62,
+        203.62
+      ],
+      "sceneOwners": [],
+      "active": null,
+      "phase": "ride",
+      "cruise": "off",
+      "board": false,
+      "station": "m02.jade-west-return.bank",
+      "ground": true,
+      "collider": false,
+      "target": null,
+      "queries": 15171,
+      "revision": 1,
+      "actualFixedMotion": [
+        1590,
+        0.02083333
+      ],
+      "seam": [
+        3672,
+        0.0001001
+      ],
+      "blocker": null,
+      "protectedWater": "8b1d6f210044e50b3dde0d760ab8f803b54a84dc8e8ab0c0c712d799d07d1645",
+      "buildWaterBridge": null,
+      "label": "0.00 m/s · 后退"
+    },
+    {
+      "name": "west dismount onto audited deck",
+      "x": 141.05317,
+      "s": 5.05317,
+      "v": 0,
+      "p": [
+        141.03,
+        9.13163,
+        201.60001
+      ],
+      "cart": [
+        141.05317,
+        8.62,
+        203.62
+      ],
+      "sceneOwners": [],
+      "active": null,
+      "phase": "walk",
+      "cruise": "off",
+      "board": true,
+      "station": "m02.jade-west-return.bank",
+      "ground": true,
+      "collider": true,
+      "target": null,
+      "queries": 15207,
+      "revision": 2,
+      "actualFixedMotion": [
+        1590,
+        0.02083333
+      ],
+      "seam": [
+        3672,
+        0.0001001
+      ],
+      "blocker": null,
+      "protectedWater": "8b1d6f210044e50b3dde0d760ab8f803b54a84dc8e8ab0c0c712d799d07d1645",
+      "buildWaterBridge": null,
+      "label": "栖月西岸 · 矿车已停稳"
+    },
+    {
+      "name": "walked from west deck onto actual jade-lane",
+      "x": 141.05317,
+      "s": 5.05317,
+      "v": 0,
+      "p": [
+        139.46227,
+        8.067,
+        196.06686
+      ],
+      "cart": [
+        141.05317,
+        8.62,
+        203.62
+      ],
+      "sceneOwners": [],
+      "active": null,
+      "phase": "walk",
+      "cruise": "off",
+      "board": false,
+      "station": "m02.jade-west-return.bank",
+      "ground": true,
+      "collider": true,
+      "target": null,
+      "queries": 15207,
+      "revision": 2,
+      "actualFixedMotion": [
+        1590,
+        0.02083333
+      ],
+      "seam": [
+        3672,
+        0.0001001
+      ],
+      "blocker": null,
+      "protectedWater": "8b1d6f210044e50b3dde0d760ab8f803b54a84dc8e8ab0c0c712d799d07d1645",
+      "buildWaterBridge": null,
+      "label": ""
+    },
+    {
+      "name": "inbound crossed physical Jade West track seam",
+      "x": 167.33059,
+      "s": 31.43962,
+      "v": 2.7722,
+      "p": [
+        167.15059,
+        9.119,
+        204.4
+      ],
+      "cart": [
+        167.33059,
+        8.12,
+        204.4
+      ],
+      "sceneOwners": [],
+      "active": null,
+      "phase": "ride",
+      "cruise": "off",
+      "board": false,
+      "station": "",
+      "ground": true,
+      "collider": false,
+      "target": "m02.jade-south.west",
+      "queries": 29453,
+      "revision": 3,
+      "actualFixedMotion": [
+        2189,
+        0.05166667
+      ],
+      "seam": [
+        5028,
+        0.0001001
+      ],
+      "blocker": null,
+      "protectedWater": "8b1d6f210044e50b3dde0d760ab8f803b54a84dc8e8ab0c0c712d799d07d1645",
+      "buildWaterBridge": null,
+      "label": "2.77 m/s · 自动前往 玉谷南西站"
+    },
+    {
+      "name": "single original cart returned; original player save custody preserved",
+      "x": 170.6,
+      "s": 34.70904,
+      "v": 0,
+      "p": [
+        170.60001,
+        8.6321,
+        202.38
+      ],
+      "cart": [
+        170.6,
+        8.12,
+        204.4
+      ],
+      "sceneOwners": [],
+      "active": null,
+      "phase": "walk",
+      "cruise": "off",
+      "board": true,
+      "station": "m02.jade-south.west",
+      "ground": true,
+      "collider": true,
+      "target": null,
+      "queries": 30555,
+      "revision": 4,
+      "actualFixedMotion": [
+        2386,
+        0.05166667
+      ],
+      "seam": [
+        5484,
+        0.0001001
+      ],
+      "blocker": null,
+      "protectedWater": "8b1d6f210044e50b3dde0d760ab8f803b54a84dc8e8ab0c0c712d799d07d1645",
+      "buildWaterBridge": null,
+      "label": "玉谷南西站 · 矿车已停稳"
+    }
+  ],
+  "snapshots": {},
+  "faults": [],
+  "stage": "jade-west-return-isolated",
+  "negative": false,
+  "clockBudgetScale": 8,
+  "startMode": "old-platform-save",
+  "walkTouchSamples": 72,
+  "reverseSamples": 766,
+  "forwardSamples": 398,
+  "provenance": {
+    "sourceCommit": "3e30f1bd27161f1d65e7bc665013ff95d9b7fbad",
+    "buildInventorySha256": "29ca5ac1318b815f2db24bddc654d877c8a6a243ebe5854aabe293216a035491",
+    "testScriptSha256": "226fba781d151175fe3985e2d419b3644932f7a5c63f58bda862fb08328b1b27",
+    "digestEncoding": "Builder inserts name, bytes, sha256 keys whereas test inserts name, sha256, bytes; both hash the same 77 files sorted by relative path.",
+    "environment": "Private browser candidate, single Chromium. Ordinary v2 near-platform save seeded before initial boot; no write to release, native package, mainline or user save."
+  }
+}
