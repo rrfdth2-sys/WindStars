@@ -227,8 +227,8 @@ export async function mountWorldRail(o:Props){
   type AuditCollider={name:string;at:number[];type:number};
   let auditHit:AuditCollider|null=null;
   function encounter(c:R.Collider){
-    if(!lift?.auditScope&&!sample)return;
-    let name=lift?.obstacleName?.(c);
+    if(!lift?.auditScope&&!sample&&!bankTrial)return;
+    let name=bankTrial?.name(c)??lift?.obstacleName?.(c);
     if(!name)for(const [id,chunk] of phys.chunks){
       const n=chunk.findIndex(k=>k.handle===c.handle);
       if(n>=0){name=n===0?"terrain."+id:"legacy.nature."+id;break;}
@@ -240,13 +240,19 @@ export async function mountWorldRail(o:Props){
   const sampleWitness=new Map<string,{railM:number;forward:number;reverse:number;native:{proved:boolean;checks:number;errorM:number;reason:string}}>();
   const bankWindows=(bankTrial?.seams??[]).map(()=>({forward:0,reverse:0}));
   let bankLast=bankTrial?.reads.slice(),bankObstruction:string|undefined;
+  let bankContact:{name:string;at:number[];type:number;scope:string;lookahead:[number,number]}|null=null;
   function bankState(){
     if(!bankTrial)return;
     canvas.dataset.m02JadeBankNext=JSON.stringify({admitted:!!bank,oldTerminalRetained:bankTrial.oldTerminalRetained,
       native:bankLast,windows:bankWindows,internalSeams:bankTrial.seams,shift:bank?.shift??0,cap:bank?.cap??null,
-      nativeStop:bankTrial.center,nativeObstruction:bankObstruction,externalPort:"CLOSED"});
+      nativeStop:bankTrial.center,nativeObstruction:bankObstruction,contact:bankContact,externalPort:"CLOSED"});
   }
   bankState();
+  function recordBankContact(c:R.Collider,a:number,b:number,bankSweep:boolean){
+    if(!bankTrial||!auditHit)return;
+    bankContact={...auditHit,scope:bankSweep?"native-car-shell":"legacy-clearance-envelope",lookahead:[a,b]};
+    bankObstruction=c.handle===bankTrial.stop.handle?"m02.jade-bank.physical-buffer":"m02.jade-bank.other-solid";
+  }
   function query(a:number,b:number){
     const length=Math.abs(b-a),count=Math.max(1,Math.ceil(length/.26));
     // Stream the actual area using the same neighboring chunk policy even
@@ -304,7 +310,11 @@ export async function mountWorldRail(o:Props){
       if(!q.proved){const d=b>=a?1:-1;return {freeM:Math.max(0,Math.min(length,(seam-d*1.70-a)*d)),
         blockerId:"m02.jade-bank.unproved-seam"};}
     }
-    const bankSweep=!!bank&&Math.min(a,b)<bankShift+1.8;
+    // After the old West platform, the stock render steel also has its
+    // exact native head mate. Sweep the real loaded shell before reaching
+    // it: headroom is larger, width unchanged, and the fictitious slab
+    // below the visible chassis is not allowed to hit its own rail.
+    const bankSweep=!!bank&&Math.min(a,b)<=west.sM+railCartPreset.occupiedHalfM;
     const bodyShape=bankSweep?bankBody:shape;
     let prev=at;
     for(let j=1;j<=count;j++){
@@ -312,9 +322,9 @@ export async function mountWorldRail(o:Props){
       const hit=world.castShape(start,prev.q,to.clone().sub(start),bodyShape,.022,1,true,
        undefined,undefined,undefined,undefined,solid);
       shapeQueries++;
-      if(hit){encounter(hit.collider);if(bankSweep)bankObstruction=hit.collider.handle===bank?.stop.handle?"m02.jade-bank.physical-buffer":"m02.jade-bank.other-solid";return {freeM:length*(j-1+T.MathUtils.clamp(hit.time_of_impact,0,1))/count,blockerId:(hit.collider.handle===bank?.stop.handle?"m02.jade-bank.physical-buffer":null)??sampleBlocker(hit.collider)??(hit.collider.handle===turnout?.endBuffer?"s43.physical-end-buffer":"m02.visible.obstruction")};}
+      if(hit){encounter(hit.collider);recordBankContact(hit.collider,a,b,bankSweep);return {freeM:length*(j-1+T.MathUtils.clamp(hit.time_of_impact,0,1))/count,blockerId:(hit.collider.handle===bank?.stop.handle?"m02.jade-bank.physical-buffer":null)??sampleBlocker(hit.collider)??(hit.collider.handle===turnout?.endBuffer?"s43.physical-end-buffer":"m02.visible.obstruction")};}
       const overlap=world.intersectionWithShape(to,f.q,bodyShape,undefined,undefined,undefined,undefined,solid);
-      if(overlap){encounter(overlap);return {freeM:length*(j-1)/count,blockerId:(overlap.handle===bank?.stop.handle?"m02.jade-bank.physical-buffer":null)??sampleBlocker(overlap)??(overlap.handle===turnout?.endBuffer?"s43.physical-end-buffer":"m02.visible.obstruction")};}
+      if(overlap){encounter(overlap);recordBankContact(overlap,a,b,bankSweep);return {freeM:length*(j-1)/count,blockerId:(overlap.handle===bank?.stop.handle?"m02.jade-bank.physical-buffer":null)??sampleBlocker(overlap)??(overlap.handle===turnout?.endBuffer?"s43.physical-end-buffer":"m02.visible.obstruction")};}
       prev=f;
     }
     return {freeM:length,blockerId:null};

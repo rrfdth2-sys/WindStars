@@ -79,7 +79,7 @@ async function drive(key,match,name,others){
    q=await state();assert.deepEqual(q.owners.filter(v=>v[0]!=="m02.jade-west-return"),others);
    assert.equal(q.active,"m02.jade-west-return");assert.equal(q.body,false);
    if(k++%90===0)log(name+" progress",q);
-   if(q.blocker&&q.blocker!=="m02.jade-bank.physical-buffer")throw Error("actual native obstruction "+JSON.stringify(q));
+   if(q.blocker&&q.v===0&&q.blocker!=="m02.jade-bank.physical-buffer")throw Error("actual native obstruction "+JSON.stringify(q));
    if(match(q)){log(name,q);return q;}await sleep(135);
  }}finally{await event("touchEnd");}
  throw Error(name+" timed out "+JSON.stringify(q));

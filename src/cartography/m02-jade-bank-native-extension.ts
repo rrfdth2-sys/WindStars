@@ -62,6 +62,9 @@ export function mountJadeBankExtension(world:R.World,scene:T.Scene,old:Lane,part
  visible.position.copy(center);visible.quaternion.copy(closed.q);scene.add(visible);
  const stop=world.createCollider(R.ColliderDesc.cuboid(.09,.475,.79).setTranslation(center.x,center.y,center.z).setRotation(closed.q));
  world.updateSceneQueries();
- return {admitted,lane,shift,cap:1.75,stop,reads,seams:[shift,far.lengthM+tip.lengthM,tip.lengthM],proof,center:center.toArray(),oldTerminalRetained:!admitted};
+ const names=new Map([...mounted.colliders].map(([id,c])=>[c.handle,id]));
+ for(const c of heads0)names.set(c.handle,"original-rendered-railhead-mate");
+ names.set(stop.handle,visible.name);
+ return {admitted,lane,shift,cap:1.75,stop,reads,name:(c:R.Collider)=>names.get(c.handle),seams:[shift,far.lengthM+tip.lengthM,tip.lengthM],proof,center:center.toArray(),oldTerminalRetained:!admitted};
 }
 export type MountedJadeBank=ReturnType<typeof mountJadeBankExtension>;

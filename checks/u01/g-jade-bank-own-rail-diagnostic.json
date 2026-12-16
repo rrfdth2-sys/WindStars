@@ -1,0 +1,155 @@
+{
+  "schema": "windstars.m02.jade-bank-old-sweep.v1",
+  "originalResult": "HOLD",
+  "note": "First physical touch got a stock clearance interruption before seam. Read-only-channel diagnostic stopped after reproducible escape/probe shape mismatch, not a terrain refusal or a positive trial.",
+  "first": {
+    "manifest": {
+      "files": 82,
+      "bytes": 21226163,
+      "sha256": "64e58549c54fcf8f3daeb79279f8bf0d0384970d38c93df90cdf9977b7a045d4"
+    },
+    "error": "Error: actual native obstruction {\"next\":{\"admitted\":true,\"oldTerminalRetained\":false,\"native\":[{\"proved\":true,\"checks\":16,\"missing\":0,\"errorM\":0.000125219464302051,\"filledFlange\":0,\"reason\":\"OK\"},{\"proved\":true,\"checks\":16,\"missing\":0,\"errorM\":0.0001716216802596926,\"filledFlange\":0,\"reason\":\"OK\"},{\"proved\":true,\"checks\":16,\"missing\":0,\"errorM\":0.0002787759304046511,\"filledFlange\":0,\"reason\":\"OK\"}],\"windows\":[{\"forward\":0,\"reverse\":0},{\"forward\":0,\"reverse\":0},{\"forward\":0,\"reverse\":0}],\"internalSeams\":[20.294010937214384,11.485665904838223,4.985696699990523],\"shift\":20.294010937214384,\"cap\":1.75,\"nativeStop\":[125.84474059411242,10.70045403068887,217.34473711683944],\"externalPort\":\"CLOSED\"},\"refused\":null,\"phase\":\"ride\",\"active\":\"m02.jade-west-return\",\"owners\":[[\"m02.creekwind-south\",3.6,0,0],[\"m02.jade-west-return\",24.633180794421257,-1.1454533333333332,0],[\"m02.silver-ridge\",3.6,0,0],[\"m02.tide-ledge\",1.8,0,0],[\"m02.silver-foothills\",3.6,0,0]],\"s\":24.63318,\"v\":-1.14545,\"station\":\"\",\"p\":[140.15917,9.619,203.62],\"cart\":[140.33917,8.62,203.62],\"board\":false,\"ground\":true,\"body\":false,\"blocker\":\"m02.visible.obstruction\",\"seam\":[6,0.0001001],\"step\":[69,0.01916667],\"water\":\"8b1d6f210044e50b3dde0d760ab8f803b54a84dc8e8ab0c0c712d799d07d1645\"}\n    at drive (file:///workspace/scratch/c753729e0362/u01-g-return-heavy-sample/tests/u01-g-jade-bank-next-touch.mjs:82:68)\n    at async file:///workspace/scratch/c753729e0362/u01-g-return-heavy-sample/tests/u01-g-jade-bank-next-touch.mjs:115:14"
+  },
+  "observed": {
+    "manifest": {
+      "files": 82,
+      "bytes": 21226514,
+      "sha256": "b9e023bacfca7d2445d9b6c3e3312ac02d7b7ac9073c59f46cdc044e5eac7021"
+    },
+    "witness": {
+      "next": {
+        "admitted": true,
+        "oldTerminalRetained": false,
+        "native": [
+          {
+            "proved": true,
+            "checks": 16,
+            "missing": 0,
+            "errorM": 0.000125219464302051,
+            "filledFlange": 0,
+            "reason": "OK"
+          },
+          {
+            "proved": true,
+            "checks": 16,
+            "missing": 0,
+            "errorM": 0.0001716216802596926,
+            "filledFlange": 0,
+            "reason": "OK"
+          },
+          {
+            "proved": true,
+            "checks": 16,
+            "missing": 0,
+            "errorM": 0.0002787759304046511,
+            "filledFlange": 0,
+            "reason": "OK"
+          }
+        ],
+        "windows": [
+          {
+            "forward": 0,
+            "reverse": 418
+          },
+          {
+            "forward": 0,
+            "reverse": 0
+          },
+          {
+            "forward": 0,
+            "reverse": 0
+          }
+        ],
+        "internalSeams": [
+          20.294010937214384,
+          11.485665904838223,
+          4.985696699990523
+        ],
+        "shift": 20.294010937214384,
+        "cap": 1.75,
+        "nativeStop": [
+          125.84474059411242,
+          10.70045403068887,
+          217.34473711683944
+        ],
+        "nativeObstruction": "m02.jade-bank.other-solid",
+        "contact": {
+          "name": "original-rendered-railhead-mate",
+          "at": [
+            136.55262756347656,
+            8.8100004196167,
+            203.08999633789062
+          ],
+          "type": 1,
+          "scope": "legacy-clearance-envelope",
+          "lookahead": [
+            22.75856057219897,
+            22.739393905532303
+          ]
+        },
+        "externalPort": "CLOSED"
+      },
+      "refused": null,
+      "phase": "ride",
+      "active": "m02.jade-west-return",
+      "owners": [
+        [
+          "m02.creekwind-south",
+          3.6,
+          0,
+          0
+        ],
+        [
+          "m02.jade-west-return",
+          22.75856057219897,
+          0,
+          0
+        ],
+        [
+          "m02.silver-ridge",
+          3.6,
+          0,
+          0
+        ],
+        [
+          "m02.tide-ledge",
+          1.8,
+          0,
+          0
+        ],
+        [
+          "m02.silver-foothills",
+          3.6,
+          0,
+          0
+        ]
+      ],
+      "s": 22.75856,
+      "v": 0,
+      "station": "",
+      "p": [
+        138.28455,
+        9.619,
+        203.62
+      ],
+      "cart": [
+        138.46455,
+        8.62,
+        203.62
+      ],
+      "board": false,
+      "ground": true,
+      "body": false,
+      "seam": [
+        6,
+        0.0001001
+      ],
+      "step": [
+        167,
+        0.01916667
+      ],
+      "water": "8b1d6f210044e50b3dde0d760ab8f803b54a84dc8e8ab0c0c712d799d07d1645"
+    }
+  },
+  "corrected": "Use the visible chassis envelope throughout the isolated application from existing west bank dock to experimental end. It raises top and bottom; width is unchanged. Actual same mesh railheads and all old world collisions remain queried."
+}
