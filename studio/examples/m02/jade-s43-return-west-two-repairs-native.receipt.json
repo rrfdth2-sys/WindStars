@@ -1,0 +1,211 @@
+{
+  "result": "PASS detached complete west-chain native support; not authorized or drive-tested",
+  "physics": "same Rapier runtime, detached structure (old landscapes, cuts, rain and actual driver are not part of this preflight)",
+  "sha": [
+    [
+      "return-west-valley",
+      "5facea3abb9ea64946a540da6fd9d4b7fe66306dc7f3f2965092069c7c8c50d7",
+      true
+    ],
+    [
+      "middle-jade-rock-span",
+      "5499301be09f8ab80419e9bd742ad25a73b58596dd817805c3c600ca2a50ea8e"
+    ],
+    [
+      "jade-fold-approach",
+      "3d6bcd6d1a586b0c0892aa45b0259549151b4500e6b7c15e535a0e0c0eec0723"
+    ],
+    [
+      "jade-fold-bend",
+      "c895efb3ba51def42318c00c0075527e114dc427a64844cbb873948174283792"
+    ],
+    [
+      "jade-fold-hollow",
+      "5d2ac9750353252394c6491db01612e0c9365bcd70340aada1b689078edb9443"
+    ],
+    [
+      "jade-final-west-closure",
+      "456293af3d12746b853a1378138a65ad88675e7023f0e8acdf53ef32b805c8fd"
+    ],
+    [
+      "jade-protected-short-bore",
+      "f6eac3322525cb91828cd0abdabd5f82b02e2113177e1d1d63d555808a649b02",
+      true
+    ],
+    [
+      "jade-bank-pine-gap",
+      "d9a93d69e02f5e4486f609c398f7a63462aa12e8495cd06d00dd0f514d1d8de3",
+      true
+    ]
+  ],
+  "outerPorts": "SEALED; original pine-area stop stays",
+  "routeConnections": [],
+  "android": "NOT RUN",
+  "runs": [
+    {
+      "id": "return-west-valley",
+      "lengthM": 14.766850043592088,
+      "colliders": 59,
+      "heads": 22
+    },
+    {
+      "id": "middle-jade-rock-span",
+      "lengthM": 16.632655675343912,
+      "colliders": 288,
+      "heads": 112
+    },
+    {
+      "id": "jade-fold-approach",
+      "lengthM": 34.02292333769016,
+      "colliders": 426,
+      "heads": 164
+    },
+    {
+      "id": "jade-fold-bend",
+      "lengthM": 27.15327957797268,
+      "colliders": 361,
+      "heads": 130
+    },
+    {
+      "id": "jade-fold-hollow",
+      "lengthM": 21.075433391735597,
+      "colliders": 283,
+      "heads": 102
+    },
+    {
+      "id": "jade-final-west-closure",
+      "lengthM": 54.50844803507245,
+      "colliders": 748,
+      "heads": 254
+    },
+    {
+      "id": "jade-protected-short-bore",
+      "lengthM": 10.311784032067342,
+      "colliders": 150,
+      "heads": 50
+    },
+    {
+      "id": "jade-bank-pine-gap",
+      "lengthM": 4.985696699990523,
+      "colliders": 46,
+      "heads": 28
+    }
+  ],
+  "nativeMeshCount": 2361,
+  "lengthM": 183.45707079346477,
+  "seams": [
+    {
+      "from": "return-west-valley",
+      "to": "middle-jade-rock-span",
+      "gapM": 0,
+      "dot": 0.9999999999999999,
+      "forwards": {
+        "proved": true,
+        "checks": 16,
+        "missing": 0,
+        "errorM": 0.0006100287437438845,
+        "filledFlange": 0,
+        "reason": "OK"
+      }
+    },
+    {
+      "from": "middle-jade-rock-span",
+      "to": "jade-fold-approach",
+      "gapM": 0,
+      "dot": 1.0000000000000002,
+      "forwards": {
+        "proved": true,
+        "checks": 16,
+        "missing": 0,
+        "errorM": 0.0003883192539215208,
+        "filledFlange": 0,
+        "reason": "OK"
+      }
+    },
+    {
+      "from": "jade-fold-approach",
+      "to": "jade-fold-bend",
+      "gapM": 0,
+      "dot": 1,
+      "forwards": {
+        "proved": true,
+        "checks": 16,
+        "missing": 0,
+        "errorM": 0.0003988394737243772,
+        "filledFlange": 0,
+        "reason": "OK"
+      }
+    },
+    {
+      "from": "jade-fold-bend",
+      "to": "jade-fold-hollow",
+      "gapM": 0,
+      "dot": 0.9999999999999998,
+      "forwards": {
+        "proved": true,
+        "checks": 16,
+        "missing": 0,
+        "errorM": 0.0005325922966003538,
+        "filledFlange": 0,
+        "reason": "OK"
+      }
+    },
+    {
+      "from": "jade-fold-hollow",
+      "to": "jade-final-west-closure",
+      "gapM": 0,
+      "dot": 1.0000000000000002,
+      "forwards": {
+        "proved": true,
+        "checks": 16,
+        "missing": 0,
+        "errorM": 0.00022267305850981467,
+        "filledFlange": 0,
+        "reason": "OK"
+      }
+    },
+    {
+      "from": "jade-final-west-closure",
+      "to": "jade-protected-short-bore",
+      "gapM": 1.4210854715202004e-14,
+      "dot": 1,
+      "forwards": {
+        "proved": true,
+        "checks": 16,
+        "missing": 0,
+        "errorM": 0.00015770888328553445,
+        "filledFlange": 0,
+        "reason": "OK"
+      }
+    },
+    {
+      "from": "jade-protected-short-bore",
+      "to": "jade-bank-pine-gap",
+      "gapM": 0,
+      "dot": 1,
+      "forwards": {
+        "proved": true,
+        "checks": 16,
+        "missing": 0,
+        "errorM": 0.00017022097110747092,
+        "filledFlange": 0,
+        "reason": "OK"
+      }
+    }
+  ],
+  "sweptFrames": 1668,
+  "hitsByDirection": {
+    "1": 0,
+    "-1": 0
+  },
+  "hitsByPart": {},
+  "hits": [],
+  "first": [],
+  "withheldRailNegative": {
+    "proved": false,
+    "checks": 0,
+    "missing": 0,
+    "errorM": 0,
+    "reason": "STALE_OR_FOREIGN_STEEL"
+  }
+}
