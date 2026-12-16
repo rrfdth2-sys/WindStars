@@ -1,0 +1,138 @@
+{
+  "schema": "windstars.m02.upland-host.L2.v1",
+  "result": "PASS separate native touch round trips, no loop or through service between branches",
+  "build": {
+    "scope": "ISOLATED WEB ONLY",
+    "source": {
+      "world": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+      "earlierWeb": "7018579ea37abc4e4d3e8cd30276fe41e3ceaf8f12e7c5b17925ddaa158d92d7",
+      "route": "38688031419c1266e03eb84ab7a70798e562a23efe082bebdae180f27cfdde1e",
+      "surveyedWorks": "71a327b36555d3aeaa1c454c524d175e66b63a0b9398a961216e738c8d71f1b2",
+      "isolatedThrough": true,
+      "dual": true,
+      "jadeRoute": "237d6e3c65f05d909bd05c1368dfd6e29682e9cdbc2180e6f21c576946f86f9a",
+      "jadeWorks": "43150d9fe463c9d71f8a05d5b0ef62fc655a1ddd002aa56d54c7ecd50b81b4d3",
+      "originalRoute": "01af9ed62078c029e11bfd8a07ad72c369e1d1c43675b3fe5d9fff90faa91c0f",
+      "originalWorks": "608833946ec505734f42bc4bec630bf36076318c0095e8411c67459154be0c6f"
+    },
+    "result": {
+      "files": 77,
+      "bytes": 20901915,
+      "sha256": "19cf98e70a3aa501418889f8d7816f3e33976133eda3d7f5b3102ff416832b08"
+    },
+    "android": "NOT RUN",
+    "signing": "NOT RUN"
+  },
+  "host": {
+    "name": "assets/m02-dual-entry-QV88itkq.js",
+    "bytes": 229027,
+    "sha256": "dbc8b69a9667d6440a13f12855f19dba84fd1fc3c34d1118da32cf902d40de93"
+  },
+  "inventory": {
+    "builderOrder": "name,bytes,sha256",
+    "touchOrder": "name,sha256,bytes",
+    "touchHash": "1d1a3ccd005728cf8ba739ccb72f72573ab05ece5d344b5996593d63ab5d2165",
+    "priorDual": {
+      "files": 77,
+      "bytes": 20841159,
+      "sha256": "723648a28903c94410a15db8407e0b274967083a78010213d8d3575bcf7283ca"
+    },
+    "deltaBytes": 60756
+  },
+  "manifest": "988af1aa2ce1371c53cd8e2d1c43309293799d549943df059a4e401b6c16af18",
+  "contexts": [
+    {
+      "id": "m02.tide-ledge",
+      "layer": "L-2",
+      "raw": "checks/m02/tide-ledge-touch.json",
+      "sha256": "77ae2c4420a08afd5005ced3fde4d5383231c46d9b7d783587f48fc6d96e74d4",
+      "result": "PASS production Web branch touch out and back: m02.tide-ledge; no cross-branch operating grant",
+      "localRoute": "53a7fa6607fdf330342622121c2a575f4d151f1fd4c7330f3473d2365d24e03a",
+      "localWorks": "6e5efc8b96ac8943ec52e14968069367bb878d0ecfd60e190cab05b3f8d0413f",
+      "localAtlas": "988af1aa2ce1371c53cd8e2d1c43309293799d549943df059a4e401b6c16af18",
+      "chart": "2/1/1",
+      "stopPair": [
+        {
+          "station": "m02.tide-ledge.b",
+          "sM": 12.2,
+          "v": 0
+        },
+        {
+          "station": "m02.tide-ledge.a",
+          "sM": 1.82329,
+          "v": 0
+        }
+      ],
+      "motion": [
+        1030,
+        0.05166667
+      ],
+      "queries": 9441,
+      "reloadErrorM": 0,
+      "saveIsolation": "PASS dedicated Web session old v2 position survives reload, official and previous slots unchanged"
+    },
+    {
+      "id": "m02.silver-ridge",
+      "layer": "L0",
+      "raw": "checks/m02/silver-ridge-touch.json",
+      "sha256": "a4e2c10cedca31bdeaf15f2eba6496230ca426ec8ba200d19a32afdf378802e6",
+      "result": "PASS production Web branch touch out and back: m02.silver-ridge; no cross-branch operating grant",
+      "localRoute": "4575829d42b1f5e907e7481d341862c3d6d603ab59cb23cff1e381ff77c0d8bd",
+      "localWorks": "6f4f2e822186d2f44fc1de758a146deac5218f05c7d29280ccdf6d619ab469f8",
+      "localAtlas": "988af1aa2ce1371c53cd8e2d1c43309293799d549943df059a4e401b6c16af18",
+      "chart": "7/14/3",
+      "stopPair": [
+        {
+          "station": "m02.silver-ridge.b",
+          "sM": 26.4,
+          "v": 0
+        },
+        {
+          "station": "m02.silver-ridge.a",
+          "sM": 3.622,
+          "v": 0
+        }
+      ],
+      "motion": [
+        1868,
+        0.05166667
+      ],
+      "queries": 22329,
+      "reloadErrorM": 0.00010000000000331966,
+      "saveIsolation": "PASS dedicated Web session old v2 position survives reload, official and previous slots unchanged"
+    }
+  ],
+  "held": [
+    {
+      "id": "m02.tide-ledge",
+      "sha256": "e5512fc686b14adca2e33bab6e406b5e86fa7e37efa0a04288dce84b81b91941",
+      "status": "HOLD",
+      "error": "locator.waitFor: Timeout 16000ms exceeded.",
+      "arrived": [],
+      "snapshots": {
+        "HOLD": "ddb4373830487ca51557a3e2f5429369c3e936a6b816abca3eb5f969ab65e02c"
+      }
+    },
+    {
+      "id": "m02.silver-ridge",
+      "sha256": "85a1ade7c1659c01da0cc25c55335ce161c8474df9b2c8cc65eb345230a0ffec",
+      "status": "HOLD",
+      "error": "page.screenshot: Timeout 22500ms exceeded.",
+      "arrived": [
+        [
+          "m02.silver-ridge.b",
+          26.4,
+          0
+        ]
+      ],
+      "snapshots": {
+        "silver-ridge-atlas": "c61cd90868c240334464f990e40ce051d675712759710fcf9553bbf104f36805",
+        "HOLD": "b43934b60a73d34bf808793ec04e5b54368b74f7158b395adeb4658a8032bb8b"
+      }
+    }
+  ],
+  "signing": "NOT RUN",
+  "android": "NOT RUN",
+  "crossLayerLink": "HOLD",
+  "release": "HOLD"
+}

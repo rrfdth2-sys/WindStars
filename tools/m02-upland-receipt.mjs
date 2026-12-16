@@ -52,7 +52,11 @@ for(const dir of witnesses){
  assert(reload&&reload.reloadErrorM<.05);
  assert(events.filter(e=>e.name.startsWith("walkable exit")).length===2);
  assert.equal(events.at(-1).name,"walked back to first old entrance");
- contexts.push({id:branch.id,sha256:sha(read(raw)),...touch});
+ contexts.push({id:branch.id,layer:branch.layer,raw:"checks/m02/"+branch.id.slice(4)+"-touch.json",
+  sha256:sha(read(raw)),result:touch.result,localRoute:touch.source.localRoute,localWorks:touch.source.localWorks,
+  localAtlas:touch.source.localAtlas,chart:chart.actual,stopPair:arrivals.map(q=>({station:q.station,sM:q.s,v:q.v})),
+  motion:arrivals[1].actualFixedMotion,queries:events.filter(e=>e.name.startsWith("walkable exit")).at(-1).queries,
+  reloadErrorM:reload.reloadErrorM,saveIsolation:touch.saveIsolation});
 }
 const complete=manifest.regions.every(r=>seen.has(r.id));
 const previous=json("checks/m02/dual-world-production-touch.json").build.result;
