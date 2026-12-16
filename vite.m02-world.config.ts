@@ -31,7 +31,10 @@ const privateFlora=process.env.WS_U01_FLORA_INSTANCES;
 const floraPin=process.env.WS_U01_FLORA_SHA256;
 const sealedNativeFlora=privateFlora?realpathSync(privateFlora):null;
 const v2copy=process.env.WS_U01_V2_COPY??"";
-const {pixels,g15}=u01FieldSceneryMode(process.env);
+const {composed,pixels,g15}=u01FieldSceneryMode(process.env);
+const lake=process.env.WS_U01_G_LAKE_OPTICS??"";
+if(!["","1"].includes(lake)||lake&&!composed)
+  throw Error("Lake optics require the explicit composed private G field");
 const fieldMargin=floraPin==="05ed1640f07ff2b53d984402b32820d9be3aca64f696ddf76f58f08931abfd53";
 if(fieldMargin&&(process.env.WS_U01_G!=="1"||v2copy!=="1"))throw Error("Field margin requires the pinned private G copy");
 if(!["","1"].includes(v2copy)||v2copy&&(!joint||!regional||!sealedNativeFlora||
@@ -60,6 +63,7 @@ export default defineConfig({
   define:{...main.define,__WS_PRIVATE_CREEK__:"true",__WS_PRIVATE_FACADES__:"true",'import.meta.env.VITE_WS_M02_WORLD':'"1"',
     __WS_U01_DWELLING_PIXELS__:pixels?"true":"false",
     __WS_U01_G15_COURT__:g15?"true":"false",
+    __WS_U01_G_LAKE_OPTICS__:lake==="1"?"true":"false",
     'import.meta.env.VITE_WS_U01_G':JSON.stringify(process.env.WS_U01_G??""),
     'import.meta.env.VITE_WS_M02_JADE_RETURN':JSON.stringify(process.env.WS_U01_G??""),
     'import.meta.env.VITE_WS_U01_JOINT':JSON.stringify(joint),

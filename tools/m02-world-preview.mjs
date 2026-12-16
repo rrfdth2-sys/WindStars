@@ -29,6 +29,9 @@ assert.equal(m.web.sha256,expectedWeb,"wrong verified field build");
 const regional=railRecipe(expectedField);
 const g=process.env.WS_U01_G==="1";
 const {composed,pixels,g15}=u01FieldSceneryMode(process.env);
+const lake=process.env.WS_U01_G_LAKE_OPTICS??"";
+assert(["","1"].includes(lake)&&(!lake||composed),
+  "Lake optics require the explicit composed private G field");
 assert(!pixels||g&&append&&prior,"Dwelling pixels require private G and its exact field batch");
 const source=process.env.WS_U01_G15_COURT_FILE;
 assert(g15===Boolean(source)&&(!g15||g&&append&&prior),
@@ -112,6 +115,7 @@ try{
      triangles:prop.triangles,collision:false,scope:"private scenery only, official admission HOLD"}}:{}),
    ...(pixels?{dwellingPixels:"F08-shared-dwelling-PNG-v1"}:{}),
    ...(composed?{fieldSceneryComposition:"G-field-margin+F08-dwellings+G15-one-court-v1"}:{}),
+   ...(lake?{lakeOptics:"moon-lake-L0-existing-S4-render-budget-v1"}:{}),
    ...(append?{fieldMargin:{recipe:sha(read(append)),prior:sha(read(prior)),additional:18}}:{}),
    ...(regional?{regional}:{}),
    ...(g?{saveScope:"read-only-v2-to-u01-g-v1",sceneryDerivative:cleanSeal}:process.env.WS_U01_V2_COPY==="1"?{saveScope:"read-only-v2-to-sandbox-v1"}:{}),

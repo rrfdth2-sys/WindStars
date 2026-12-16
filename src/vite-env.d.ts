@@ -5,3 +5,4 @@ declare const __WS_PRIVATE_CREEK__: boolean;
 declare const __WS_PRIVATE_FACADES__: boolean;
 declare const __WS_U01_DWELLING_PIXELS__: boolean;
 declare const __WS_U01_G15_COURT__: boolean;
+declare const __WS_U01_G_LAKE_OPTICS__: boolean;

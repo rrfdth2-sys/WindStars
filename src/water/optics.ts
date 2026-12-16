@@ -148,11 +148,15 @@ export function diveOptics(
     sky.ambient.color.lerp(fill.set(mine ? 0x63bbda : 0xadf9f6), w * 0.78);
     sky.ambient.groundColor.lerp(fill.set(0x397b9d), w * 0.92);
     stats.density = fog.density;
-    stats.particles = [52, 100, 175, 256][quality];
+    // Carry only the W14 host's measured rendering budget, not vendor shaders
+    // or assets. The sampled physical S4 column still owns immersion.
+    const lake = __WS_U01_G_LAKE_OPTICS__ && depth > 0 &&
+      b.id === "moon-lake" && b.kind === "lake" && b.bed === "terrain" && b.layer === "L0";
+    stats.particles = lake ? [36, 76, 132, 192][quality] : [52, 100, 175, 256][quality];
     g.setDrawRange(0, stats.particles);
     dust.visible = true;
     if (quality > 0 && !mine && !insideVault(p)) {
-      const n = [0, 4, 8, 12][quality];
+      const n = lake ? [0, 3, 6, 8][quality] : [0, 4, 8, 12][quality];
       let count = 0;
       for (let i = 0; i < n; i++) {
         const x = Math.round(p.x / 17) * 17 + Math.sin(i * 2.41) * 12;
