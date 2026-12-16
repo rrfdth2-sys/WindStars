@@ -1,4 +1,4 @@
-// U01 D: exercise only the private composition boundary. No scene claim.
+// U01 D to G: exercise only the private composition boundary. No scene claim.
 import assert from 'node:assert/strict';
 import {readFileSync as read, mkdtempSync, writeFileSync as write,rmSync} from 'node:fs';
 import {join} from 'node:path';
@@ -8,7 +8,7 @@ const field='5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4';
 const home='studio/examples/m02',temp=mkdtempSync(join(tmpdir(),'u01-guards-')),negative=[];
 const reject=(name,fn,pattern)=>{assert.throws(fn,pattern);negative.push(name)};
 try {
-  Object.assign(process.env,{WS_U01_JOINT:'1',WS_M02_DUAL:'1',WS_M02_THROUGH:'1',
+  Object.assign(process.env,{WS_U01_G:'',WS_U01_MANUAL_LIFT:'',WS_U01_MANUAL_LIFT_UPPER:'',WS_U01_V2_COPY:'',WS_U01_JOINT:'1',WS_M02_DUAL:'1',WS_M02_THROUGH:'1',
     WS_M02_TEMPLATE:'',WS_M02_TEMPLATE_OBSTRUCTION:'',WS_U01_NORTH:'',WS_U01_SIGHT:''});
   assert.equal(railRecipe(field,home,''),undefined);
   const approved=railRecipe(field,home,'1');
@@ -44,6 +44,29 @@ try {
     write(f,b);
   }
   assert.deepEqual(railRecipe(field,temp,'1'),extended);
+  Object.assign(process.env,{WS_U01_G:'1',WS_U01_V2_COPY:'1',WS_U01_SIGHT:'1'});
+  reject('missing G donor',()=>railRecipe(field,temp,'1'),/ENOENT/);
+  const extensions=['silver-foothills.alignment','silver-foothills.route','silver-foothills.earthwork','jade-west-return.geometry'];
+  for(const n of extensions)write(join(temp,n+'.json'),read(join(home,n+'.json')),{flag:'wx'});
+  const candidate=()=>railRecipe(field,temp,'1'), expected=candidate();
+  assert.deepEqual(expected.slice(0,4),extended);
+  assert.deepEqual(expected.slice(4).map(p=>p.closed),['m02.silver-foothills.west','m02.jade-west-return.future-west']);
+  for(const [key,value] of Object.entries({WS_U01_G:'auto',WS_U01_MANUAL_LIFT:'1',WS_U01_MANUAL_LIFT_UPPER:'1',
+    WS_U01_V2_COPY:'',WS_U01_JOINT:'',WS_M02_THROUGH:'',WS_M02_DUAL:'',WS_U01_SIGHT:'',WS_U01_NORTH:'',
+    WS_M02_TEMPLATE:'hillside',WS_M02_TEMPLATE_OBSTRUCTION:'1'})){
+    const old=process.env[key];process.env[key]=value;reject('incompatible G '+key,candidate,assert.AssertionError);process.env[key]=old;
+  }
+  reject('G without regional assembly',()=>railRecipe(field,temp,''),assert.AssertionError);
+  for(const n of extensions){
+    const path=join(temp,n+'.json'),source=read(path),doc=JSON.parse(source);
+    if(n.endsWith('.geometry'))doc.seam.newPortId='m02.jade-west-return.future-west';
+    else if(n.endsWith('.route'))doc.map.links[0].from.portId='m02.silver-foothills.west';
+    else doc.unknownRevision=2;
+    write(path,JSON.stringify(doc));reject('refuse drift '+n,candidate,/fingerprint/);write(path,source);
+  }
+  assert.deepEqual(candidate(),expected);
+  Object.assign(process.env,{WS_U01_G:'',WS_U01_V2_COPY:'',WS_U01_SIGHT:''});
+  assert.deepEqual(candidate(),extended);
   process.env.WS_U01_NORTH='';
   assert.deepEqual(railRecipe(field,temp,'1'),approved);
   console.log(JSON.stringify({scope:'L0 opt-in, surveyed byte pins and reversible composition only',

@@ -1,0 +1,208 @@
+/** U01 G launch/drive proof; use a fresh Web build, never a live device or save.
+ * CHROMIUM=... node tests/u01-g-dual-touch.mjs <web> <new evidence dir> [jade] [foothill]
+ * Synthetic schema-2 position at old Jade platform or the west hillside footpath.
+ * Only the offline version endpoint is stubbed. The actual game sees no debug URL,
+ * scene hooks, motion injection, time acceleration, teleport or physics overrides.
+ */
+import {chromium} from 'playwright';
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {mkdirSync,readFileSync as read,readdirSync,lstatSync,writeFileSync as write} from 'node:fs';
+import {join} from 'node:path';
+const [web,out,...spec]=process.argv.slice(2);
+const cases=spec.length?spec:['jade','foothill'];
+assert(cases.length===new Set(cases).size&&cases.every(k=>['jade','foothill'].includes(k)));
+const json=f=>JSON.parse(read(f)),sha=b=>createHash('sha256').update(b).digest('hex');
+const build=json(web+'.receipt.json'),files=new Map();
+const inventory=readdirSync(web,{recursive:true}).sort().flatMap(name=>{
+  const fp=join(web,name),info=lstatSync(fp);assert(!info.isSymbolicLink());
+  if(!info.isFile())return [];
+  const bytes=read(fp);files.set(name,bytes);
+  return [{name,bytes:bytes.length,sha256:sha(bytes)}];
+});
+assert.equal(sha(JSON.stringify(inventory)),build.result.sha256);
+assert.equal(inventory.length,build.result.files);
+assert.equal(build.source.saveScope,'read-only-v2-to-u01-g-v1');
+assert.equal(build.source.surfaceFlora,'6dfcb5e33583a30bc7e730e3010c4a9a2188f3e94e620caf76ce272f26685b5c');
+assert.equal(sha(files.get('scenery.glb')),'b5de759d07ade14caf8d92b6ad65337afbaf355716fd659b2b14836ff75a6ed7');
+const input=n=>json('studio/examples/m02/'+n+'.json');
+const west=input('jade-west-return.geometry'),jade=input('jade-south.route').construction.stops[0],
+ foot=input('silver-foothills.route').construction.stop,footEarth=input('silver-foothills.earthwork'),
+ north=input('north-ring.route').construction.stop;
+const m=(a,b)=>Math.hypot(...a.map((v,i)=>v-b[i])),xz=([x,,z])=>[x,z];
+const origin='https://appassets.androidplatform.net';
+const types={html:'text/html',js:'application/javascript',css:'text/css',json:'application/json',glb:'model/gltf-binary',gltf:'model/gltf+json',png:'image/png',wasm:'application/wasm',ktx2:'image/ktx2'};
+const root='windstars.save.2',prefix='windstars.u01-g-copy-v2.',own=prefix+root;
+const ids=['m02.creekwind-south','m02.jade-west-return','m02.silver-ridge','m02.tide-ledge','m02.silver-foothills'];
+const report={schema:'windstars.u01.g-dual-touch.v1',status:'HOLD',
+ scope:'Same pinned production Web, sequential separate synthetic cold starts. Not a transfer between the two services. No lift, through inter-service transfer or loop claimed.',
+ web:build.result,scene:build.source.world,script:sha(read(new URL(import.meta.url))),viewport:{width:844,height:390},pixelRatio:.6,
+ version:'simulated appassets 0.4.0 / 26',renderer:'Chromium SwiftShader; not Android performance',
+ signing:'NOT RUN',android:'NOT RUN',release:'HOLD',cases:{}};
+mkdirSync(out,{mode:0o700});
+const flush=()=>write(join(out,'result.json'),JSON.stringify(report,null,2)+'\n',{mode:0o600});
+const browser=await chromium.launch({executablePath:process.env.CHROMIUM,args:[
+ '--no-sandbox','--disable-dev-shm-usage','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader',
+ '--disable-background-timer-throttling','--disable-backgrounding-occluded-windows','--disable-renderer-backgrounding']});
+report.browser=browser.version();flush();
+async function run(key){
+ const isJ=key==='jade',id=ids[isJ?1:4],dir=isJ?-1:1,first=isJ?jade:foot,
+   last=isJ?west.construction.stops[0]:north, seam=isJ?west.measurements.lengthM:footEarth.measuredLengthM,
+   goal=seam+dir*(isJ?west.map.stops[0].sM:north.sM),
+   start=isJ?jade.platform.center.map((v,i)=>v+[-1.52,.015,0][i]):footEarth.dryGroundLinks[0].endXYZ.slice(0,3),
+   offset=isJ?[0,0,0]:[0,18.279682575062147,115];
+ const fixture={worldId:'windstars',saveSchemaVersion:2,
+   unlocked:['windstars.base.site.meadow','windstars.base.site.mirror','windstars.base.site.jade'],
+   stars:['windstars.base.star.006','windstars.base.star.021'],quests:[],items:[],visits:[],enabled:[],
+   clock:{hour:10.35,elapsed:109,seed:73491,mode:0,wet:0,snow:0,flow:false},
+   prefs:{quality:0,volume:0,fps:0,adaptive:false,shake:false,blur:false,flash:false},
+   position:{region:isJ?'windstars.base.network.jade-valley':'windstars.base.site.meadow',layer:'L0',xyz:start.map((v,i)=>v-offset[i]),yaw:0}};
+ const original=JSON.stringify(fixture),legacy=Object.fromEntries([root,'windstars.u01-copy-v2.'+root,'windstars.u01-copy-v2.wayfinding.1','windstars.wayfinding.1'].map((k,i)=>[k,i?'preserve-'+i:original]));
+ const r=report.cases[key]={status:'HOLD',id,initialPosition:start,fixture:sha(original),startStop:first.id,goalStop:last.id,seamM:seam,goalM:goal,errors:[],shots:{}};
+ const ctx=await browser.newContext({viewport:report.viewport,deviceScaleFactor:report.pixelRatio,isMobile:true,hasTouch:true,serviceWorkers:'block'});
+ const record=(k,v)=>{r[k]=v;flush();console.log(key,k,JSON.stringify(v).slice(0,210));};
+ const loaded=new Set();let version=0;
+ const audit=await ctx.newPage(),p=await ctx.newPage();p.setDefaultTimeout(55000);
+ const trace=[];
+ const snap=async n=>{r.shots[n]=sha(await p.screenshot({path:join(out,key+'-'+n+'.png'),timeout:30000}));flush()};
+ const state=()=>p.locator('#world').evaluate(c=>{
+   const d=c.dataset,vec=k=>d[k]?.split(',').map(Number)??[];
+   return {active:d.m02DualActive,owners:JSON.parse(d.m02DualTrains??'[]'),phase:d.m02RidePhase,
+     station:d.m02Station,board:d.m02CanBoard==='true',p:vec('m02Player'),cart:vec('m02Cart'),s:+d.m02RailS,v:+d.m02Speed,
+     target:d.m02Target??null,blocker:d.m02Blocker??null,seam:vec('m02SeamWitness'),steps:vec('m02RailMotion'),
+     queries:+d.m02Queries,ground:d.m02Feet==='true',body:d.m02AvatarCollider==='true'};
+ });
+ let idle;
+ const others=q=>q.owners.filter(v=>v[0]!==id);
+ const observe=async()=>{
+   const q=await state();trace.push(q);
+   if(idle)assert.deepEqual(others(q),idle);
+   assert(!q.blocker,'unexpected blockage '+q.blocker);
+   if(q.active)assert.equal(q.active,id);
+   if(q.phase==='ride'){assert.equal(q.active,id);assert(!q.body);assert(q.steps[1]<=.052);assert(Math.abs(q.v)<=3.101);}
+   return q;
+ };
+ const wait=async (f,label,limit=55000)=>{
+   const until=Date.now()+limit;
+   for(;;){const q=await observe();if(f(q))return q;
+    if(Date.now()>until)throw Error(label+' '+JSON.stringify(q));
+    await new Promise(resolve=>setTimeout(resolve,125));}
+ };
+ try{
+  await ctx.route('**/*',route=>{
+   const req=route.request(),u=new URL(req.url()),path=u.pathname.slice(1);
+   if(u.origin!==origin||req.method()!=='GET'||u.search||path.includes('..')){r.errors.push('off contract');return route.abort();}
+   if(path==='fixture.html')return route.fulfill({contentType:'text/html',body:'<!doctype html><title>fixture</title>'});
+   if(path==='__windstars_installed_build.json'){version++;return route.fulfill({json:{versionName:'0.4.0',versionCode:26}});}
+   if(!files.has(path)){r.errors.push('missing '+path.slice(0,70));return route.abort();}
+   loaded.add(path);return route.fulfill({body:files.get(path),contentType:types[path.split('.').at(-1)]??'application/octet-stream'});
+  });
+  await audit.goto(origin+'/fixture.html');
+  await audit.evaluate(o=>{
+    for(const [k,v]of Object.entries(o))localStorage.setItem(k,v);
+    window.writes=[];window.addEventListener('storage',e=>{if(e.storageArea===localStorage)window.writes.push(e.key);});
+  },legacy);
+  p.on('pageerror',e=>r.errors.push(e.message.slice(0,200)));
+  p.on('console',msg=>{if(msg.type()==='error')r.errors.push(msg.text().slice(0,240))});
+  await p.goto(origin+'/index.html',{waitUntil:'domcontentloaded'});
+  await p.waitForFunction(()=>document.body.dataset.ready==='1'||document.querySelector('#loading')?.textContent.includes('加载失败'),null,{timeout:145000});
+  const boot=await p.evaluate(()=>{
+    const w=document.querySelector('#world'),d=w.dataset;
+    return {ready:document.body.dataset.ready,debug:typeof window.debug,webgl:!!w.getContext('webgl2'),
+     error:document.querySelector('#loading')?.textContent?.slice(0,110),lines:JSON.parse(d.m02GRegions??'[]'),
+     west:d.m02JadeReturnProtectedWater,oldJade:d.m02ProtectedWater,shore:d.m02LakeProtectedWater,
+     north:d.m02NorthProtected,foot:d.m02FoothillsProtected,closed:d.m02ClosedOuterPort};
+  });
+  record('boot',boot);
+  assert(boot.ready==='1'&&boot.debug==='undefined'&&boot.webgl&&loaded.has('scenery.glb'),boot.error);
+  assert.equal(boot.west,'8b1d6f210044e50b3dde0d760ab8f803b54a84dc8e8ab0c0c712d799d07d1645');
+  assert.equal(boot.oldJade,'86fd3ed444e27c5d9d36268a3f5f31801be7600c9569ed321f056aeb6d4a1e6f');
+  for(const [k,v] of [['shore','mirror-lake'],['north','north-ring'],['foot','silver-foothills']])
+    assert.equal(boot[k],input(v+'.earthwork').protectedOld.terrainWaterRoadSha256);
+  assert.equal(boot.closed,'m02.jade-west-return.future-west');
+  assert.deepEqual(boot.lines.map(q=>q.owner),ids);
+  assert.equal(boot.lines[1].vehicle,'m02.jade-south.cart');assert.equal(boot.lines[4].vehicle,'m02.north-ring.cart');
+  assert.equal(new Set(boot.lines.flatMap(q=>q.stations)).size,14);
+  assert.equal(boot.lines.flatMap(q=>q.seams).length,4);
+  const spans=boot.lines.flatMap(q=>q.runs);assert.equal(new Set(spans.map(q=>q[0])).size,9);
+  const total=spans.reduce((s,q)=>s+q[1],0);record('totalM',total);assert(Math.abs(total-323.76632)<.001);
+  const a=await wait(q=>q.ground&&q.body,'grounded cold entry');
+  idle=others(a);record('start',a);assert.equal(idle.length,4);assert(a.owners.every(z=>z[2]===0&&z[3]===0));
+  assert.equal(await p.locator('#m02-rail-controls').count(),1);
+  record('restoreM',m(a.p,start));assert(r.restoreM<=.05);
+  const cdp=await ctx.newCDPSession(p),box=await p.locator('#stick').boundingBox();assert(box);
+  const event=(type,x,y)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints:x===undefined?[]:[{x,y,id:17,radiusX:6,radiusY:6,force:1}]});
+  async function walk(goal,tolerance){
+    const x=box.x+55,y=box.y+55,until=Date.now()+60000;
+    let down=false;
+    try{for(;;){
+      const q=await observe(),dx=goal[0]-q.p[0],dz=goal[1]-q.p[2],d=Math.hypot(dx,dz);
+      if(d<=tolerance)return;assert(Date.now()<until,'walk timed out '+goal);
+      const f=(d<.9?9:d<2.1?16:27)/d;
+      await event(down?'touchMove':'touchStart',x+dx*f,y+dz*f);down=true;
+      await new Promise(resolve=>setTimeout(resolve,d<2.1?110:155));
+    }} finally{if(down)await event('touchEnd');}
+  }
+  if(!isJ){
+    const apron=footEarth.strips.find(s=>s.kind==='approach'),access=footEarth.approaches[0],
+      toe=xz(access.landAt),nose=xz(access.platformNose),old=xz(start);
+    for(const u of [.92,.75,.5,.25,.055])await walk(toe.map((x,i)=>x+(old[i]-x)*u),.26);
+    await walk(toe,.30);
+    for(const u of [.90,.70,.48,.26]){
+      const t=apron.rows[Math.round(u*(apron.rows.length-1))];await walk(xz(t.left.map((v,i)=>(v+t.right[i])/2)),.30);
+    }
+    await walk(nose,.30);
+  }
+  await walk(xz(first.platform.center),.30);
+  const near=await wait(q=>q.board&&q.station===first.id&&q.active===id,'near cart');
+  record('board',near);assert(near.body&&near.ground);
+  const button=k=>p.locator('#m02-rail-controls [data-m02="'+k+'"]');
+  await button('board').tap();
+  await wait(q=>q.phase==='ride'&&q.station===first.id,'properly seated');
+  await button('auto').tap();await p.locator('#m02-rail-controls [data-m02-mode="AUTO"]').tap();
+  const dest=await p.locator('#m02-rail-controls [data-m02-destination]').evaluateAll(btns=>btns.map(b=>b.dataset.m02Destination));
+  assert(!dest.some(k=>k.endsWith('.future-west')||k==='m02.silver-foothills.west'));record('destinations',dest);
+  await p.locator('#m02-rail-controls [data-m02-destination="'+last.id+'"]').tap();
+  const live=await wait(q=>q.target===last.id&&q.v*dir>.15,'automatic control took up route');
+  record('live',live);assert(live.owners.find(z=>z[0]===id)[3]>=1);
+  if(!isJ){
+    await p.locator('#map').tap();await p.locator('#chartIndex').tap();
+    const all=p.locator('#chartAll');await all.waitFor({state:'visible'});
+    if(await all.getAttribute('aria-pressed')!=='true')await all.tap();
+    await p.waitForFunction(()=>document.querySelector('#chartAll')?.getAttribute('aria-pressed')==='true');
+    const atlas=p.locator('canvas[data-m02-rail]');await atlas.waitFor({state:'visible'});
+    const count=await atlas.getAttribute('data-m02-rail'),owner=JSON.parse(await atlas.getAttribute('data-m02-selected-atlases'));
+    const paused=await observe();await snap('map');const still=await observe();
+    record('map',{count,owner,heldS:paused.s});assert.equal(count,'12/32/4');assert.deepEqual(owner,[id]);assert.equal(paused.s,still.s);
+    await p.locator('#close').tap();
+  }
+  const crossed=await wait(q=>(q.s-seam)*dir>.08,'physical crossing',440000);
+  record('crossing',crossed);assert(crossed.v*dir>.1&&crossed.seam[0]>=12&&crossed.seam[1]<=.023);
+  await snap('crossed');
+  const there=await wait(q=>q.v===0&&q.station===last.id,'destination parking',380000);
+  record('arrival',there);
+  assert(Math.abs(there.s-goal)<.045&&there.queries>live.queries&&there.seam[1]<=.023);
+  const passage=trace.slice(trace.indexOf(live));
+  assert(passage.every((q,i)=>q.active===id&&q.phase==='ride'&&q.v*dir>=-.001&&(!i||(q.s-passage[i-1].s)*dir>=-.015)));
+  if(isJ)assert(passage.every(q=>q.v>=-1.251));
+  await button('exit').tap();
+  const landed=await wait(q=>q.phase==='walk'&&q.ground&&q.body&&q.station===last.id,'supported exit');
+  record('landed',landed);assert(m(xz(landed.p),xz(last.platform.center))<.15);
+  await snap('exit');
+  const auditRecord=await audit.evaluate(({legacy,key})=>({changed:Object.keys(legacy).filter(k=>localStorage.getItem(k)!==legacy[k]),
+    writes:window.writes,copy:JSON.parse(localStorage.getItem(key))}),{legacy,key:own});
+  assert.deepEqual(auditRecord.changed,[]);assert(auditRecord.writes.length&&auditRecord.writes.every(k=>k?.startsWith(prefix)));
+  assert.deepEqual(auditRecord.copy.stars,fixture.stars);
+  record('oldSlots',{unchanged:Object.keys(legacy).length,privateWrites:auditRecord.writes.length,copyStars:auditRecord.copy.stars.length,versionRequests:version});
+  assert.deepEqual(r.errors,[]);r.status='PASS Web joint berth-to-berth, grounded exit, original unchanged';
+ }catch(e){
+  r.error=e.message.slice(0,360);r.last=trace.at(-1)??null;await snap('hold').catch(()=>{});
+  throw e;
+ }finally{
+   const data=JSON.stringify(trace)+'\n';write(join(out,key+'-trace.json'),data,{mode:0o600});
+   r.trace={samples:trace.length,sha256:sha(data),otherCartsHeld:idle?.length??0};
+   flush();await ctx.close();
+ }
+}
+try{for(const key of cases)await run(key);report.status=cases.length===2?'PASS Web G, two independent seams':'PASS Web G only listed seam';flush();}
+finally{await browser.close();}
