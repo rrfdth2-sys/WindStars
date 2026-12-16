@@ -60,6 +60,7 @@ try{
  await build({configFile:resolve("vite.m02-world.config.ts"),mode:"production",build:{outDir,emptyOutDir:false}});
  const result=inventory(outDir);
  assert.deepEqual(result.filter(retained),approved,"an authored asset was changed by rail build");
+ const returning=process.env.WS_M02_RETURN_SAMPLE==="1";
  const mode=process.env.WS_M02_TEMPLATE??"",through=process.env.WS_M02_THROUGH==="1";
  const route=through?"village-south-extension.route.json":mode?mode+".ride.json":"creekwind-south.route.json";
  const works=through?"village-south-extension.earthwork.json":mode?"terrain-reuse-results.json":"creekwind-south.earthwork.json";
@@ -82,6 +83,7 @@ try{
    ...(gManual?{manualLoadedLift:{geometry:sha(read("studio/examples/m02/meadow-jade-lift.geometry.json")),globalRouting:false}}:{}),
    ...(process.env.WS_U01_SIGHT==="1"?{riderSight:"seat-geometry-v1"}:{}),
    route:sha(read("studio/examples/m02/"+route)),surveyedWorks:sha(read("studio/examples/m02/"+works)),
+   ...(returning?{returnSample:{closed:true,terrainCut:process.env.WS_M02_RETURN_RAW!=="1",geometry:sha(read("studio/examples/m02/jade-s43-return-bridge-portal.candidate.json")),dock:sha(read(process.env.WS_M02_RETURN_DOCK))}}:{}),
    ...(mode?{template:mode,obstruction:process.env.WS_M02_TEMPLATE_OBSTRUCTION==="1"}:through?{
     isolatedThrough:true,...(dual?{dual:true,jadeRoute,jadeWorks}:{}),originalRoute:sha(read("studio/examples/m02/creekwind-south.route.json")),
     originalWorks:sha(read("studio/examples/m02/creekwind-south.earthwork.json"))}:{})},

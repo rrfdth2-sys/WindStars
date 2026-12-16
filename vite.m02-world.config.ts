@@ -34,6 +34,22 @@ const through=process.env.WS_M02_THROUGH??"";
 if(!["","1"].includes(through)||through&&(layout||obstruction))throw Error("Invalid M02 through preview selector");
 if(!["","hillside","shore-span"].includes(layout) || !["","1"].includes(obstruction) || obstruction&&!layout)
   throw Error("Invalid M02 isolated template build selector");
+const returning=process.env.WS_M02_RETURN_SAMPLE??"";
+const rawReturning=process.env.WS_M02_RETURN_RAW??"";
+let returnDock="";
+if(!["","1"].includes(returning)||!["","1"].includes(rawReturning)||rawReturning&&!returning)
+  throw Error("Invalid explicit sample build selector");
+if(returning){
+ const d=process.env.WS_M02_RETURN_DOCK;
+ const digest=process.env.WS_M02_RETURN_DOCK_SHA256;
+ if(dual||joint||layout||through||!d||!digest||
+   createHash("sha256").update(readFileSync("studio/examples/m02/jade-s43-return-bridge-portal.candidate.json")).digest("hex")!=="4b0e43ec6f89c0cf0a7637ae661b09fb0becfd253231770b3aca33bf2a5341da")
+  throw Error("Return sample is isolated and requires exact construction plus dry dock input");
+ const b=readFileSync(d);
+ if(createHash("sha256").update(b).digest("hex")!==digest)
+  throw Error("Return sample dock changed after survey");
+ returnDock=b.toString("utf8");
+}
 const privateFlora=process.env.WS_U01_FLORA_INSTANCES;
 const floraPin=process.env.WS_U01_FLORA_SHA256;
 const sealedNativeFlora=privateFlora?realpathSync(privateFlora):null;
@@ -51,6 +67,9 @@ if(sealedNativeFlora){
 export default defineConfig({
   ...main,publicDir:realpathSync(verifiedPublic),
   define:{...main.define,__WS_PRIVATE_CREEK__:"true",__WS_PRIVATE_FACADES__:"true",'import.meta.env.VITE_WS_M02_WORLD':'"1"',
+    'import.meta.env.VITE_WS_M02_RETURN_SAMPLE':JSON.stringify(returning),
+    'import.meta.env.VITE_WS_M02_RETURN_RAW':JSON.stringify(rawReturning),
+    'import.meta.env.VITE_WS_M02_RETURN_DOCK':JSON.stringify(returnDock),
     'import.meta.env.VITE_WS_U01_G_S43':JSON.stringify(labS43),
     'import.meta.env.VITE_WS_U01_G_MANUAL_LIFT':JSON.stringify(manualGLift),
     'import.meta.env.VITE_WS_U01_G':JSON.stringify(process.env.WS_U01_G??""),

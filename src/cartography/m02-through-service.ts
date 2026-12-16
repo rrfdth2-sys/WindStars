@@ -79,9 +79,9 @@ type CartState=Readonly<{s:number;v:number}>;
 /** Commands one established integrator, never edits arc length, gear, pose,
  * or a save. Requested changes while moving firm-brake under the previous
  * physical authority, then recompute direction from the actual rest state. */
-export function createM02NamedStopControl<T extends NamedStop>(source:readonly T[],tolerance=.04){
+export function createM02NamedStopControl<T extends NamedStop>(source:readonly T[],tolerance=.04,closedManualSample=false){
  const stops=[...source].sort((a,b)=>a.sM-b.sM);
- if(stops.length<2||new Set(stops.map(x=>x.id)).size!==stops.length||
+ if(stops.length<(closedManualSample?1:2)||new Set(stops.map(x=>x.id)).size!==stops.length||
    stops.some((p,i)=>!Number.isFinite(p.sM)||i>0&&p.sM-stops[i-1].sM<=2*tolerance))
   throw Error("M02 station stop contract invalid");
  let request:StopRequest<T>|null=null, held:StopRequest<T>|null=null;

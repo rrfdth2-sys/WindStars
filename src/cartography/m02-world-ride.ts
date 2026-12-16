@@ -45,6 +45,7 @@ type LiftRide = {
 type Props={scene:T.Scene;phys:Physics;game:Adventure;hero:Character;spec:RailRegionSpec;
   through?:{service:M02ThroughService;atlas:RailAtlas;selected:(fromM:number,toM:number,gate:M02MapGate)=>NonNullable<RailAtlasLive["selected"]>};
   infrastructure:WorldRailInfrastructure;save:()=>void;uiAvailable:()=>boolean;toast:(text:string)=>void;
+  closedSample?:{endM:number;buffer:R.Collider;track:ReadonlySet<R.Collider>};
   turnout?:InstalledS43;liftRide?:LiftRide; combined?:boolean;claimBlocked?:()=>boolean;vehicleId?:string;
   canvas:HTMLCanvasElement;clearFootInput:()=>void;seatedPhysics:(p:T.Vector3,t:number)=>void;releasePhysics:(p:T.Vector3)=>void};
 type PartCal=ReturnType<typeof railFrame>;
@@ -58,21 +59,21 @@ export async function mountWorldRail(o:Props){
   const registry=railRegistry(await emptyRailRegions("world"));
   const idx=through?.service.index??await registry.register(spec,registry.read().fingerprint);
   const region=idx.regions.find(r=>r.id===spec.id),run=spec.runs[0],compiled=region?.runs[0];
-  const lift=o.liftRide,berths=lift?.stops??through?.service.berths??spec.stops;
-  if(!region||!compiled||spec.runs.length!==1||i.platforms.length<2||i.platforms.length>12||
+  const sample=o.closedSample,lift=o.liftRide,berths=lift?.stops??through?.service.berths??spec.stops;
+  if(!region||!compiled||spec.runs.length!==1||i.platforms.length<(sample?1:2)||i.platforms.length>12||
     i.platforms.length!==berths.length||new Set(i.platforms.map(p=>p.id)).size!==i.platforms.length||
-    spec.devices.length||!i.platforms.every(p=>i.floors.get(p.id)?.size))
+    spec.devices.length||sample&&(o.combined||lift||through||o.turnout||spec.links.length||i.platforms.length!==1||sample.track.size!==2)||!i.platforms.every(p=>i.floors.get(p.id)?.size))
     throw Error("M02 actual route, supported stops and matching world index required");
   const liveRegion=region;
   const platforms=[...i.platforms].sort((a,b)=>a.sM-b.sM),west=platforms[0],east=platforms.at(-1)!;
   const length=lift?.line.routes.main.lengthM??through?.service.line.routes.main.lengthM??compiled.lengthM;
-  if(west.sM<railCartPreset.occupiedHalfM||east.sM>length-railCartPreset.occupiedHalfM||
-     east.sM-west.sM<8||platforms.some(p=>!berths.some(m=>m.id===p.id&&Math.abs(m.sM-p.sM)<=1e-7))||
+  if(west.sM<railCartPreset.occupiedHalfM||(sample?.endM??east.sM)>length-railCartPreset.occupiedHalfM||
+     (sample?.endM??east.sM)-west.sM<8||platforms.some(p=>!berths.some(m=>m.id===p.id&&Math.abs(m.sM-p.sM)<=1e-7))||
      through&&(through.service.order[0]?.regionId!==spec.id||!i.supports?.size||!through.service.seams.length||
        Math.abs(through.service.line.routes.main.berthM-east.sM)>1e-7))
     throw Error("M02 livery cannot safely berth at the surveyed stations");
   const realLane=through?.service.line.routes.main??
-    compileFixedRailLane("main",run.edges,run.maxGrade,run.minRadiusM,compiled.lengthM-(lift?Math.max(...spec.stops.map(x=>x.sM)):east.sM),run.maxBankDeg??9.8);
+    compileFixedRailLane("main",run.edges,run.maxGrade,run.minRadiusM,compiled.lengthM-(lift?Math.max(...spec.stops.map(x=>x.sM)):(sample?.endM??east.sM)),run.maxBankDeg??9.8);
   const physical:RailLine=through?.service.line??{schema:"windstars.rail.gameplay.v1",id:run.id,gaugeM:run.gaugeM,maxGrade:run.maxGrade,
     routes:{main:realLane,siding:realLane},switchM:realLane.lengthM,homeM:west.sM};
   const original=lift?.line??physical,turnout=o.turnout;
@@ -93,7 +94,7 @@ export async function mountWorldRail(o:Props){
   mountRailTrack(physical,[],()=>false,true,null,part=>{
     // The trial's single-datum pillar generator is not safe for real terrain.
     // Keep exact QA10 rails/sleepers; only the survey constructs the support.
-    if(lift||part.kind==="support")return;
+    if(lift||sample||part.kind==="support")return;
     const q=parts.get(part.color)??[];q.push(part);parts.set(part.color,q);
   },root);
   const geom=new T.BoxGeometry(1,1,1);
@@ -164,15 +165,17 @@ export async function mountWorldRail(o:Props){
   // Normal clearance and every Rapier collider (including all rail heads,
   // gates, terrain and fixed scenery) remain in the same collision query.
   const occupiedEnvelopeBottom=chassisCenterM-chassisThicknessM/2-.018,occupiedEnvelopeTop=2.54;
-  const shape=lift?new R.Cuboid(1.22,(occupiedEnvelopeTop-occupiedEnvelopeBottom)/2,.66):new R.Cuboid(1.70,1.025,1.145),
-    probeCenter=new V(0,lift?(occupiedEnvelopeTop+occupiedEnvelopeBottom)/2:1.23,0);
+  const sampleTop=2.775;
+  const shape=sample?new R.Cuboid(1.70,(sampleTop-occupiedEnvelopeBottom)/2,1.145):
+    lift?new R.Cuboid(1.22,(occupiedEnvelopeTop-occupiedEnvelopeBottom)/2,.66):new R.Cuboid(1.70,1.025,1.145),
+    probeCenter=new V(0,sample?(sampleTop+occupiedEnvelopeBottom)/2:lift?(occupiedEnvelopeTop+occupiedEnvelopeBottom)/2:1.23,0);
   const cargo=new R.Capsule(.545,.287);
   // Track steel lies below the vehicle query shape. Boarding infrastructure
   // is never ignored unless it is the designated load-bearing foot surface;
   // the surveyed gate/surface must be outside the frame's swept volume.
   const solid=(c:R.Collider)=>c.handle!==obstacle.handle&&c.handle!==phys.capsule.handle&&!c.isSensor()&&c.isEnabled();
   const pos=(f:PartCal)=>probeCenter.clone().applyQuaternion(f.q).add(f.p);
-  let shapeQueries=0,lastObstacleS=NaN,lastObstacleY=NaN,seamMeasurements=0,maxSeamErrorM=0;
+  let shapeQueries=0,lastObstacleS=NaN,lastObstacleY=NaN,seamMeasurements=0,maxSeamErrorM=0,sampleRailChecks=0,sampleRailMaxError=0;
   const floorOwners=new Set([...(i.supports??[])].map(c=>c.handle));
   const seamSupport=(s:number)=>{
     for(const offset of [-.04,0,.04])for(const side of [-.28,.28]){
@@ -208,14 +211,15 @@ export async function mountWorldRail(o:Props){
   type AuditCollider={name:string;at:number[];type:number};
   let auditHit:AuditCollider|null=null;
   function encounter(c:R.Collider){
-    if(!lift?.auditScope)return;
-    let name=lift.obstacleName?.(c);
+    if(!lift?.auditScope&&!sample)return;
+    let name=lift?.obstacleName?.(c);
     if(!name)for(const [id,chunk] of phys.chunks){
       const n=chunk.findIndex(k=>k.handle===c.handle);
       if(n>=0){name=n===0?"terrain."+id:"legacy.nature."+id;break;}
     }
     const pt=c.translation();
     auditHit={name:name??"legacy static collider",at:[pt.x,pt.y,pt.z],type:c.shapeType()};
+    if(sample)canvas.dataset.m02ReturnBlocker=JSON.stringify({name:c.handle===sample.buffer.handle?"sample.physical-end-buffer":auditHit.name,at:auditHit.at,type:auditHit.type});
   }
   function query(a:number,b:number){
     const length=Math.abs(b-a),count=Math.max(1,Math.ceil(length/.26));
@@ -234,6 +238,18 @@ export async function mountWorldRail(o:Props){
         if(!allowed)return {freeM:T.MathUtils.clamp(Math.abs(s.railM-a)-margin,0,length),blockerId:"m02.track.unsupported-seam"};
       }
     }
+    if(sample){
+      for(const axle of bogieOffsets)for(const side of [-.53,.53]){
+        const at=railFrame(lane.at(b+axle));
+        const origin=at.p.clone().addScaledVector(at.right,side).addScaledVector(up,.38);
+        const hit=world.castRayAndGetNormal(new R.Ray(origin,down),.29,true,
+          undefined,undefined,undefined,undefined,c=>[...sample.track].some(x=>x.handle===c.handle));
+        sampleRailChecks++;
+        if(!hit||hit.normal.y<.92||Math.abs(hit.timeOfImpact-.174)>.024)
+          return {freeM:0,blockerId:"m02.sample.unsupported-running-head"};
+        sampleRailMaxError=Math.max(sampleRailMaxError,Math.abs(hit.timeOfImpact-.174));
+      }
+    }
     for(const seam of i.templateRailSeams??[]){
       if(seam>=Math.min(a,b)-.08&&seam<=Math.max(a,b)+.08&&!seamSupport(seam))
         return {freeM:T.MathUtils.clamp(Math.abs(seam-a)-.12,0,length),blockerId:"m02.track.unsupported-seam"};
@@ -244,9 +260,9 @@ export async function mountWorldRail(o:Props){
       const hit=world.castShape(start,prev.q,to.clone().sub(start),shape,.022,1,true,
        undefined,undefined,undefined,undefined,solid);
       shapeQueries++;
-      if(hit){encounter(hit.collider);return {freeM:length*(j-1+T.MathUtils.clamp(hit.time_of_impact,0,1))/count,blockerId:hit.collider.handle===turnout?.endBuffer?"s43.physical-end-buffer":"m02.visible.obstruction"};}
+      if(hit){encounter(hit.collider);return {freeM:length*(j-1+T.MathUtils.clamp(hit.time_of_impact,0,1))/count,blockerId:hit.collider.handle===sample?.buffer.handle?"m02.sample.physical-end-buffer":hit.collider.handle===turnout?.endBuffer?"s43.physical-end-buffer":"m02.visible.obstruction"};}
       const overlap=world.intersectionWithShape(to,f.q,shape,undefined,undefined,undefined,undefined,solid);
-      if(overlap){encounter(overlap);return {freeM:length*(j-1)/count,blockerId:overlap.handle===turnout?.endBuffer?"s43.physical-end-buffer":"m02.visible.obstruction"};}
+      if(overlap){encounter(overlap);return {freeM:length*(j-1)/count,blockerId:overlap.handle===sample?.buffer.handle?"m02.sample.physical-end-buffer":overlap.handle===turnout?.endBuffer?"s43.physical-end-buffer":"m02.visible.obstruction"};}
       prev=f;
     }
     return {freeM:length,blockerId:null};
@@ -269,14 +285,14 @@ export async function mountWorldRail(o:Props){
     canvas.dataset.m02LiftApproachAudit=JSON.stringify({from,to,calls:2*steps,
       occupiedEnvelopeBottom,occupiedEnvelopeTop,hits:Object.values(hits),closedReceivingGate,gateDetails});
   }
-  const stopControl=createM02NamedStopControl(platforms,stationToleranceM);
+  const stopControl=createM02NamedStopControl(platforms,stationToleranceM,!!sample);
   let railS=lift?.line.homeM??(o.vehicleId?line.homeM:west.sM);
-  const limit=()=>{const b=stopControl.bounds(),lo=b.lower??west.sM,hi=b.upper??east.sM;
+  const limit=()=>{const b=stopControl.bounds(),lo=b.lower??west.sM,hi=b.upper??sample?.endM??east.sM;
     const b0=lift?lift.limits(lo,hi,railS):[lo,hi];
     return turnout?[b0[0],turnout.choice.limitFor(railS,b0[1])]:b0;};
-  const vehicle=createRailCart(line,turnout?turnout.ask:query,{fixedLane:"main",startM:railS,speedLimitMps:turnout?1.15:undefined,
-    scopedStop:()=>lift?limit()[1]:stopControl.bounds().upper,
-    localReverse:{minimum:()=>limit()[0],maxMps:reverseCapMps},endContinuous:true,reverseContinuous:!!lift});
+  const vehicle=createRailCart(line,turnout?turnout.ask:query,{fixedLane:"main",startM:railS,speedLimitMps:turnout||sample?1.15:undefined,
+    scopedStop:()=>lift||sample?limit()[1]:stopControl.bounds().upper,
+    localReverse:{minimum:()=>limit()[0],maxMps:reverseCapMps},endContinuous:true,reverseContinuous:!!lift||!!sample});
   const driver=createHoldDriver(vehicle),intent=holdIntent();
   let phase:Phase="walk",note="",elapsed=0,serial=0,mode:StopMode=lift?"MANUAL":"AUTO",chooseOpen=false;
   let from=new V(),to=new V(),anchor:WorldRailPlatform|null=null,renderWeight=0;
@@ -406,14 +422,14 @@ export async function mountWorldRail(o:Props){
     halt(false);
     if(turnout&&!turnout.choice.mayExit(vehicle.view().s)){note="封闭试验段 · 禁止下车";canvas.dataset.s43ExitRefused="closed-test";return;}
     const p=stationAt();
-    if(!p){note="请先在任一站台停稳再下车";stopControl.cancel();chooseOpen=false;intent.clear();driver.park();return;}
+    if(!p){if(sample)canvas.dataset.m02SampleExitRefused="closed";note=sample?"封闭施工样段 · 请返航至试车乘降台":"请先在任一站台停稳再下车";stopControl.cancel();chooseOpen=false;intent.clear();driver.park();return;}
     const foot=stationFoot(p),s=seat();
     if(!foot||!transferClear(s,foot,p)){note="站台落点暂不安全";return;}
     phase="exit";serial++;elapsed=0;anchor=p;from=s;to=foot;
     stopControl.cancel();chooseOpen=false;intent.clear();driver.park();
   };
   key("auto").onclick=()=>{
-    if(!mounted()||!o.uiAvailable())return;
+    if(sample||!mounted()||!o.uiAvailable())return;
     if(trip==="run"){halt(true);return;}
     if(trip==="pause"){chooseOpen=!chooseOpen;return;}
     const active=stopControl.view();
@@ -547,7 +563,7 @@ export async function mountWorldRail(o:Props){
     controls.hidden=!visible;
     document.body.classList.toggle("m02-riding",busy()&&visible);
     key("board").hidden=!berth;
-    for(const id of ["forward","back","auto","exit"])key(id).hidden=!mounted();
+    for(const id of ["forward","back","auto","exit"])key(id).hidden=!mounted()||id==="auto"&&!!sample;
     for(const b of turnoutKeys){
       b.hidden=!mounted()||v.s<turnout!.joinM-2.7||v.s>turnout!.joinM-1.7;
       b.disabled=v.v!==0;
@@ -582,9 +598,10 @@ export async function mountWorldRail(o:Props){
       :request?.phase==="settle"?"正在制动 · 停稳后前往 "+request.station.title:
         (lift?.text()||note||(turnout&&turnout.choice.view().selected==="west"&&v.s>turnout.testEndM-.85?"封闭试验限位 · 禁止下车":""))||(target?(request?.mode==="MANUAL"?"手动停靠 ":"自动前往 ")+target.title:v.direction<0?"后退":"前进")):phase==="board"?"正在上车":"正在下车"):
       berth?berth.p.title+" · 矿车已停稳":"";
-    const sample=vehicle.at(1),d=canvas.dataset;
-    d.m02RidePhase=phase;d.m02Cart=sample.position.map(x=>x.toFixed(5)).join(",");
+    const currentFrame=vehicle.at(1),d=canvas.dataset;
+    d.m02RidePhase=phase;d.m02Cart=currentFrame.position.map(x=>x.toFixed(5)).join(",");
     d.m02RailS=v.s.toFixed(5);d.m02Speed=v.v.toFixed(5);
+    if(sample)d.m02ReturnPhysical=JSON.stringify({railChecks:sampleRailChecks,maxHeadError:sampleRailMaxError});
     d.m02RailMotion=[motionSteps,maxObservedStepM.toFixed(8)].join(",");d.m02Station=stationAt()?.id??"";
     d.m02Player=game.p.toArray().map(x=>x.toFixed(5)).join(",");
     d.m02Feet=String(phys.grounded);d.m02AvatarCollider=String(phys.capsule.isEnabled());

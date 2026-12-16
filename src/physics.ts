@@ -5,7 +5,7 @@ import { perforated } from "./cartography/cells";
 import { mouth } from "./world/strata";
 import R from "@dimforge/rapier3d-compat";
 import * as T from "three";
-import { height, islands, clamp, hypot, sin, cos } from "./land";
+import { height, islands, clamp, hypot, sin, cos, localOpenTriangle, localOpenIntersects } from "./land";
 import { blockers } from "./nature";
 export const step = 1 / 60;
 const V = T.Vector3,
@@ -103,7 +103,7 @@ export class Physics {
         let terrain: R.ColliderDesc;
         const portal=perforated(x,z,32);
         const clipped=exteriors.length>0&&Math.max(-x,-z,x+32,z+32)>RENDER_EDGE;
-        if (portal||clipped) {
+        if (portal||clipped||localOpenIntersects(x,z,32)) {
           // Keep legacy cave openings and clip only the outermost 32m chunks.
           const vertices: number[] = [],
             indices: number[] = [];
@@ -112,8 +112,10 @@ export class Physics {
               const n = 33 * u + v;
               vertices.push(x + u, values[n], z + v);
               if (u < 32 && v < 32 && (!portal || !mouth(x + u + 0.5, z + v + 0.5)) &&
-                (!clipped || renderedCell(x+u,z+v)))
-                indices.push(n, n + 1, n + 33, n + 1, n + 34, n + 33);
+                (!clipped || renderedCell(x+u,z+v))) {
+                if(!localOpenTriangle(x+u,z+v,0))indices.push(n,n+1,n+33);
+                if(!localOpenTriangle(x+u,z+v,1))indices.push(n+1,n+34,n+33);
+              }
             }
           if(!indices.length){
             this.chunks.set(key,[]);

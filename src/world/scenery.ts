@@ -37,6 +37,22 @@ export function skylineScale(
   return scale;
 }
 
+type StoneRelocation={id:string;old:readonly number[];next:readonly number[]};
+let stoneRelocation:StoneRelocation|undefined;
+let sampleStoneRead: {visual:[number,number,number];proxy:[number,number,number,number,number]}|undefined;
+export const sampleStoneObservation=()=>sampleStoneRead;
+/** Pin the exact original survey instance; both visual geometry and its
+ * original streamed collider use this translation, without deleting either. */
+export function mountSampleStoneRelocation(spec:StoneRelocation){
+  const row=survey.stones[495];
+  if(import.meta.env.VITE_WS_M02_RETURN_SAMPLE!=="1"||stoneRelocation||spec.id!=="stone.495"||
+    !row||Math.hypot(row[0]-spec.old[0],row[1]-spec.old[2])>1e-7||
+    spec.old.length!==3||spec.next.length!==3||[...spec.old,...spec.next].some(x=>!Number.isFinite(x))||
+    Math.hypot(spec.next[0]-spec.old[0],spec.next[2]-spec.old[2])>7.51)
+    throw Error("M02 return scenery pin mismatch");
+  stoneRelocation=spec;
+}
+
 // Display-only prefab registry. Coordinates and navigation remain owned by WorldCore.
 export function scenery(scene: T.Scene, phys: Physics, collection: T.Object3D) {
   const batches = new Map<
@@ -126,7 +142,11 @@ export function scenery(scene: T.Scene, phys: Physics, collection: T.Object3D) {
     for(const o of stems)
       blockers.push([o.x,o.z,.30*o.scale,o.root,o.root+4*o.scale]);
   }
-  for (const [x, z, s, angle] of survey.stones) {
+  for (const [i,[sourceX,sourceZ,s,angle]] of survey.stones.entries()) {
+    const move=i===495?stoneRelocation:undefined;
+    const x=move?.next[0]??sourceX,z=move?.next[2]??sourceZ;
+    if(move&&(Math.abs(height(x,z)-move.next[1])>1e-5||plotsClear(x,z)||!!riverPass?.clear(x,z,s+1.3)))
+      throw Error("M02 relocated stone must retain its real dry footing");
     if (plotsClear(x, z) || riverPass?.clear(x,z,s+1.3)) continue;
     const y = height(x, z);
     place(
@@ -137,7 +157,11 @@ export function scenery(scene: T.Scene, phys: Physics, collection: T.Object3D) {
       angle,
       y - 0.3 * s,
     );
-    if (s > 0.9) blockers.push([x, z, s * 0.8, y - 1, y + s * 0.78]);
+    if (s > 0.9) {
+      const proxy:[number,number,number,number,number]=[x,z,s*.8,y-1,y+s*.78];
+      blockers.push(proxy);
+      if(i===495&&import.meta.env.VITE_WS_M02_RETURN_SAMPLE==="1")sampleStoneRead={visual:item.position.toArray(),proxy};
+    }
     if (s > 1.7 && y < 37 && !riverPass?.cliff(x,z+s*.85) && path(x, z) > 4)
       place("Flower_3_Group", x, z + s * 0.85, 0.36, angle);
   }
