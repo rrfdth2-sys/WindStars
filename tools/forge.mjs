@@ -28,6 +28,7 @@ const help = `npm run forge -- <command>
   cottage                               list three versioned exterior grammars
   cottage build archive.zip new-dir      repeatable CC0 Forge/V01-B shells, not admission
   cottage site project.json generated.json [sites.json]   dry placement screening
+  scenery-batch verified-field-dir recipe.json fresh-output-prefix  append approved flora; native batches, no package
   continuous-plan project.json recipes.json review-id [previous-recipes.json]
   scene-plan project.json|- recipes.json review-id [previous-recipes.json]
   scene-review project.json review-id   isolated G03 static candidate only
@@ -120,6 +121,12 @@ export async function run([command, ...args]) {
   if (command === "trial") {
     const { runTrial } = await import("../tests/forge-trial.mjs");
     await runTrial(...args);
+    return;
+  }
+  if (command === "scenery-batch") {
+    if (args.length !== 3) throw Error("scenery-batch requires a measured field, versioned recipe and fresh output prefix");
+    const { makeSurfaceFlora } = await import("./u01-surface-flora.mjs");
+    await makeSurfaceFlora(...args);
     return;
   }
   const forge = await loadForge();

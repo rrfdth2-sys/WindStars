@@ -1,0 +1,246 @@
+{
+  "schema": "windstars.u01.creekwind-dry-verges.v1",
+  "status": "PASS specifically for isolated production Web: scenic A/B + one original dry road out and back",
+  "validatedSourceCommit": "19c86874d6308906a91b994f6998ef424b8df2d3",
+  "rootCommit": "7a10d4b1704a085a4f12cbe733dbd2eb080f2232",
+  "input": {
+    "world": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+    "earlierWeb": "7018579ea37abc4e4d3e8cd30276fe41e3ceaf8f12e7c5b17925ddaa158d92d7",
+    "surfaceFlora": "6dfcb5e33583a30bc7e730e3010c4a9a2188f3e94e620caf76ce272f26685b5c",
+    "route": "38688031419c1266e03eb84ab7a70798e562a23efe082bebdae180f27cfdde1e",
+    "surveyedWorks": "71a327b36555d3aeaa1c454c524d175e66b63a0b9398a961216e738c8d71f1b2",
+    "isolatedThrough": true,
+    "dual": true,
+    "jadeRoute": "237d6e3c65f05d909bd05c1368dfd6e29682e9cdbc2180e6f21c576946f86f9a",
+    "jadeWorks": "43150d9fe463c9d71f8a05d5b0ef62fc655a1ddd002aa56d54c7ecd50b81b4d3",
+    "originalRoute": "01af9ed62078c029e11bfd8a07ad72c369e1d1c43675b3fe5d9fff90faa91c0f",
+    "originalWorks": "608833946ec505734f42bc4bec630bf36076318c0095e8411c67459154be0c6f"
+  },
+  "settlementDistrictSeal": "47f1c86bd5605bd794e6134624a39ff098246f1a4c58fb667ef2e914a176e75b",
+  "compiledOverlay": {
+    "worldFieldDidNotChange": true,
+    "geometry": "same 5f8dda field; only isolated native InstancedMesh placement stream",
+    "stableInstanceIDs": [
+      "u01-east-fern-1",
+      "u01-east-fern-2",
+      "u01-east-fern-3",
+      "u01-east-fern-5",
+      "u01-east-fern-6",
+      "u01-east-fern-8",
+      "u01-east-fern-c",
+      "u01-east-blooms-1",
+      "u01-east-blooms-2",
+      "u01-east-blooms-3",
+      "u01-east-blooms-4",
+      "u01-east-blooms-5",
+      "u01-east-blooms-6",
+      "u01-east-blooms-7",
+      "u01-east-blooms-8",
+      "u01-east-blooms-9",
+      "u01-east-blooms-a",
+      "u01-east-blooms-b",
+      "u01-east-blooms-c",
+      "u01-east-blooms-d",
+      "u01-east-hedge-1",
+      "u01-east-hedge-2",
+      "u01-east-hedge-3",
+      "u01-east-hedge-4",
+      "u01-east-hedge-5",
+      "u01-east-hedge-6",
+      "u01-east-hedge-7",
+      "u01-east-hedge-8",
+      "u01-east-hedge-9",
+      "u01-east-hedge-a",
+      "u01-east-hedge-b",
+      "u01-east-hedge-c",
+      "u01-east-hedge-d"
+    ],
+    "strippedFullCheck": "native settlement / field / trail gates unchanged",
+    "groups": [
+      {
+        "id": "u01-east-fern",
+        "expected": 15,
+        "placed": 7
+      },
+      {
+        "id": "u01-east-blooms",
+        "expected": 13,
+        "placed": 13
+      },
+      {
+        "id": "u01-east-hedge",
+        "expected": 13,
+        "placed": 13
+      }
+    ],
+    "assetCount": 3,
+    "placed": 33,
+    "cells": [
+      "Bush_Common_Flowers/6/1/0",
+      "Bush_Common_Flowers/7/1/0",
+      "Bush_Common_Flowers/7/2/0",
+      "Fern_1/6/1/0",
+      "Fern_1/7/1/0",
+      "Fern_1/7/2/0",
+      "Flower_3_Group/6/1/0",
+      "Flower_3_Group/7/1/0",
+      "Flower_3_Group/7/2/0"
+    ],
+    "nativeLOD": "existing single authored level 0 + distance culling; no new LOD file or claim",
+    "minimumSetbackM": {
+      "wetSection": 7.21881,
+      "rail": 21.89431,
+      "road": 0.67708
+    },
+    "greatestRootQuantizationM": 0.00049,
+    "maxGrade": 0.22571,
+    "safeRootPadM": 1.1567,
+    "positives": "same recipe yields exact digest and only already mounted models",
+    "expectedNegativeCases": [
+      "duplicate group",
+      "unsupported wet pocket",
+      "forego existing role/hash",
+      "too little triangle budget",
+      "looser rail keepout"
+    ]
+  },
+  "sourceReuse": {
+    "normalizedInventoryItems": 531,
+    "normalizedInventorySha256": "1832eebd43ce8cbbb4d1f0ca494c2507df78b2e62e33cc6cbc6d17a94568fd8d",
+    "records": [
+      {
+        "id": "qtn:nature:Fern_1",
+        "license": "CC0-1.0",
+        "existingUse": "E09 scenery.glb not a new E10-B admission",
+        "stockSourceSetSha256": "0db149a7272b1c6f367853f77b0d889d501dee6487362443e2e8c953816f04ca",
+        "rawMeshTriangles": 288,
+        "placed": 21
+      },
+      {
+        "id": "qtn:nature:Flower_3_Group",
+        "license": "CC0-1.0",
+        "existingUse": "E09 scenery.glb not a new E10-B admission",
+        "stockSourceSetSha256": "64e3e3c4c7a3357e09df93b79d76deb0bf392183f95ae01e1fda03c8acb5b240",
+        "rawMeshTriangles": 755,
+        "placed": 8
+      },
+      {
+        "id": "qtn:nature:Bush_Common_Flowers",
+        "license": "CC0-1.0",
+        "existingUse": "E09 scenery.glb not a new E10-B admission",
+        "stockSourceSetSha256": "a8c16b2da336f528a11723264ef417541ddce3c3ae4004cfbab191819c91206c",
+        "rawMeshTriangles": 1368,
+        "placed": 4
+      }
+    ],
+    "rebuiltAssets": 0,
+    "newTextureBytes": 0,
+    "newModelBytes": 0,
+    "sceneryGlbSha256": "1ae7b576bf0bad72e76cbbf9d21495ce4d9c44ecb9ace35147c08908e61c63ed",
+    "approvedAssetCountChanged": 0,
+    "pointGeometryTriangles": 17560,
+    "allocatedAffectedSpatialBatchMaterialPasses": 15
+  },
+  "build": {
+    "candidate": {
+      "files": 77,
+      "bytes": 20846453,
+      "sha256": "470b70f58f0df268553bd98205da96e91397fe0cdaa50feb1e644d9ec3ea02c4"
+    },
+    "before": {
+      "files": 77,
+      "bytes": 20841159,
+      "sha256": "723648a28903c94410a15db8407e0b274967083a78010213d8d3575bcf7283ca"
+    },
+    "keptStaticFiles": 68,
+    "delta": {
+      "draws": 15,
+      "triangles": 20440,
+      "worldArchiveBytes": 5294,
+      "textureBytes": 0,
+      "colliders": 0
+    },
+    "rollback": {
+      "operation": "omit the optional third recipe argument and rebuild; no private flora rows",
+      "result": {
+        "files": 77,
+        "bytes": 20841297,
+        "sha256": "f5d279175300228c702d4898e47e2840b2d2e94df65c5dce3c3e06bdd413fdcc"
+      },
+      "field": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+      "checkedLanes": "all route and earthwork hashes identical",
+      "realBrowser": "NOT RUN; pre-existing exact unmodified control replayed independently"
+    },
+    "rejectsObserved": [
+      "earlier experimental whole-district overlay left inactive; native settlement key retained unchanged",
+      "Forge SSR dev-mode leakage caught by actual native entry; isolate NODE_ENV and rebuild before collecting result"
+    ],
+    "typescript": "PASS"
+  },
+  "actualWeb": {
+    "engine": "158.0.8127.0",
+    "method": "Chromium WebGL / SwiftShader; NOT a phone FPS result.",
+    "coordinates": {
+      "region": "windstars.base.network.creekwind",
+      "layer": "L0",
+      "xyz": [
+        334.356,
+        19.186,
+        84.717
+      ],
+      "yaw": 2.635
+    },
+    "scope": "sealed dual M02, first bridge footpath, synthetic v2 fixture",
+    "runs": [
+      {
+        "which": "before",
+        "result": "PASS",
+        "framesSampled": 46,
+        "render": {
+          "draws": 98,
+          "triangles": 283025,
+          "bodies": 25,
+          "colliders": 886
+        },
+        "movedM": 13.739097866518664,
+        "returnM": 0.0254848974884965,
+        "grounded": 1,
+        "maxRoadLateralM": 0.10836778318473472,
+        "saveIsolation": true,
+        "photos": {
+          "verge": "a2b3c9ed3e5c6437198489b528095a9170a897aa44171aec9d61c38deeacc83a"
+        },
+        "faults": []
+      },
+      {
+        "which": "after",
+        "result": "PASS",
+        "framesSampled": 63,
+        "render": {
+          "draws": 113,
+          "triangles": 303465,
+          "bodies": 25,
+          "colliders": 886
+        },
+        "movedM": 13.541444935669482,
+        "returnM": 0.14991925893628313,
+        "grounded": 1,
+        "maxRoadLateralM": 0.11861972513768118,
+        "saveIsolation": true,
+        "photos": {
+          "verge": "25b1dd039a4b2582e12cca58927eebc58732e620a5a20ce71c835bf4eee30060"
+        },
+        "faults": []
+      }
+    ],
+    "compareOnlySamePose": "render delta includes renderer/culling, cannot stand in for phone timing"
+  },
+  "limits": {
+    "android": "NOT RUN",
+    "integratedU01": "NOT RUN",
+    "signing": "NOT RUN",
+    "rawImagesPrivate": true,
+    "assets": "No new entry, no release or B25 edit"
+  },
+  "reproducibleEntry": "npm run forge -- scenery-batch [exact field root] studio/examples/creekwind-dry-verges.json [fresh output prefix]"
+}
