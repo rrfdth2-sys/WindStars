@@ -1,0 +1,102 @@
+{
+  "schema": "windstars.m02.g.pivot-frog-native-trial.v1",
+  "baseline": "04254167a6014ae50c8ecc07788bdcb3d08d24f0",
+  "candidate": "a33421e56a50813be62f84c04d75abdb43a647a4",
+  "previousAlternative": "Vertical cassette already rejected; not rerun here.",
+  "criteria": {
+    "maxRailTopOffsetM": 0.004,
+    "maxTerminalMateErrorM": 0.012,
+    "misses": 0,
+    "wheelClearanceHits": 0,
+    "fixedSteelOrDeckSweepHits": 0
+  },
+  "measurements": {
+    "verdict": "HOLD",
+    "trial": "one horizontal pivot with real stock deck and fixed rails",
+    "fixedWingLocalVolume": [
+      173.75,
+      176.55
+    ],
+    "cropInsideFrogOnly": [
+      174.2,
+      176.1
+    ],
+    "pivot": [
+      227.29207011321813,
+      29.893677189179698,
+      175.14999999994103
+    ],
+    "oneMovingNose": true,
+    "pivotAngleDeg": -18.38291867812611,
+    "sweepSamples": 181,
+    "contactsAtEndpoints": [
+      0,
+      0
+    ],
+    "interferingSweepSamples": 0,
+    "firstInterference": null,
+    "collisionSites": [],
+    "wheelPathSamples": [
+      {
+        "route": "main",
+        "direction": 1,
+        "ok": 202,
+        "missing": 0,
+        "offTopM": 0.009918053746223454,
+        "blockedClearance": 0,
+        "headEndErrorsM": [
+          0,
+          0
+        ]
+      },
+      {
+        "route": "main",
+        "direction": -1,
+        "ok": 202,
+        "missing": 0,
+        "offTopM": 0.009918053746223454,
+        "blockedClearance": 0,
+        "headEndErrorsM": [
+          0,
+          0
+        ]
+      },
+      {
+        "route": "west",
+        "direction": 1,
+        "ok": 198,
+        "missing": 4,
+        "offTopM": 0.010389524400234218,
+        "blockedClearance": 163,
+        "headEndErrorsM": [
+          0.05021097403883744,
+          0.05389083574810884
+        ]
+      },
+      {
+        "route": "west",
+        "direction": -1,
+        "ok": 198,
+        "missing": 4,
+        "offTopM": 0.010389524400234218,
+        "blockedClearance": 163,
+        "headEndErrorsM": [
+          0.05021097403883744,
+          0.05389083574810884
+        ]
+      }
+    ],
+    "independentPinFixture": "PASS physical pin out, occupied, wrong route and wrong approach denied",
+    "productionMovementGrants": [],
+    "runtime": "NOT RUN",
+    "stockChanged": false
+  },
+  "interpretation": "A usable body sweep is not a usable track route. The fixed wings for the real branch cannot meet this one rigid yaw-only nose inside the measured 1.9 m throat slot; both seated branch directions fail support and flange clearance.",
+  "disposition": "Keep the original route, unopened external arms, mechanical limits and bridge unchanged. Recommend locating a different switch throat rather than expanding this small existing high-deck cassette into broader civil or switch work. This only rejects the tested single pivot geometry, not all possible railway switch designs.",
+  "runtimes": {
+    "productionWeb": "NOT RUN",
+    "android": "NOT RUN",
+    "signing": "NOT RUN"
+  },
+  "run": "node tests/m02-upper-throat-pivot.mjs"
+}
