@@ -2,6 +2,9 @@
 
 ## 最新跨会话交接 · 2026-12-13（优先于下文历史）
 
+### M02 A/B 升降技术储备 · 2026-12-16 10:16 UTC+8
+用户明确两种路线同时研发；不阻塞 U01 整合和区域铁路。A [13dd7e8 同车实测](https://github.com/rrfdth2-sys/WindStars/commit/13dd7e8c691882fd68c61612c457d6f26f8643f9)：同一车同一乘员 19.73m 双向、两口驶出及回玉谷西站，闸锁和错误输入拒绝；高侧完整引轨真实阻挡，不宣称东草甸到玉谷已贯通。先定位实体和修候选，再分阶段参数化 20/50/100m 并实测多层停靠、分段资源、手动自动。B 复用原机械/半物理/Forge 的独立 ≤8m 三级 Z 字例（8+8+3.73m，中段实体载车接力），不自动替代 A，不登记真地图未验证跨区边。各自保留真实 Web 回执、可回滚，无签发、B25不动。
+
 ### M02 三条区域线与 U01 首次联合增量 · 2026-12-16 UTC+8
 [M02 分层总图及账本 5811f6d](https://github.com/rrfdth2-sys/WindStars/commit/5811f6dba5e418d4acecec867aa66da90b7a580d)：跨独立候选真实五线累计 209.89m／11站。[镜月湖 7ffaeca](https://github.com/rrfdth2-sys/WindStars/commit/7ffaecaf86f0cff06541a37bc527c0e191133fa2) 43.012m／2站；[银月北岭、潮汐南廊 c564bb1](https://github.com/rrfdth2-sys/WindStars/commit/c564bb141a0e1708a35d1e9ea0610a753159f607) 30m L0 与14m L−2／共4站，实际往返、步行接入、读档。还不是五线同包或互联；区域环未通过所筛地形，旧样段48.93m／4试验站另计。升降 [3b64e77](https://github.com/rrfdth2-sys/WindStars/commit/3b64e773737e9a921d35b6c9a8f1cc0547e029fc) 引轨92.35m待接、井程19.73m；[85d3f8d 预检](https://github.com/rrfdth2-sys/WindStars/commit/85d3f8d43a518a066fc262c588c0e223a904fd6c) 现场扫掠及独立载车夹具通过，真实乘员同车已驶上台、完整两向接通未验，未加跨区通行权。
 U01 [首批组成 b6d2039](https://github.com/rrfdth2-sys/WindStars/commit/b6d2039c26cc3589a89d0a2ad702dec529ecc936)：岩土分层与岩隙草入综合候选，无新模型；实际双线分开点测、旧档未变；动作、水下、真实联合回执仍验。[溪风村补景 4871489](https://github.com/rrfdth2-sys/WindStars/commit/487148985a4cdb8c003bb5acdae422ba71a5b9c1) 复用3款CC0、33实例，无新增纹理碰撞，独立触屏通过，尚未合进联合包。B25不改，Android与签发NOT RUN。
