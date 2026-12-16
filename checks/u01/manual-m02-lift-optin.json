@@ -1,0 +1,138 @@
+{
+  "schema": "windstars.u01.m02.manual.service.v1",
+  "base": "45959a051310fc05e6fc990846a8dcca967be2a9",
+  "originalPositive": "1cef48fd01068ca23c634c6feac8f91c81e40647",
+  "mechanicalInterlock": "99f900d5fa2cd50c52c8c1b441a4b904dd865d1c",
+  "defaultInstall": false,
+  "globalElevatorRouting": false,
+  "stockFUnchanged": true,
+  "selectors": [
+    "WS_U01_MANUAL_LIFT=1",
+    "WS_U01_MANUAL_LIFT_UPPER=1 only for expanded original upper section"
+  ],
+  "packedSaveAndCacheScope": "dedicated U01 manual lift candidate, no ordinary save mutation",
+  "design": "One shared train replaces two independent services only in an explicitly separate session; three other F services are retained. Same fixed surveyed port registry, native lift acceptance and Rapier checks; no upper-edge release solely from atlas.",
+  "originalUpperScope": "Meadow-arrival cap or original three stations with actual fixed seam witness, per explicit Web variant; never automatic across lift.",
+  "build": "WS_U01_JOINT=1 WS_U01_REGIONAL=1 WS_U01_NORTH=1 WS_U01_SIGHT=1 WS_M02_DUAL=1 WS_M02_THROUGH=1 WS_U01_MANUAL_LIFT=1 node tools/m02-world-preview.mjs <sealed production field> <new Web output>",
+  "test": "WS_U01_MANUAL_LIFT=1 WS_M02_LIFT_PIN_FOCUSED=1 WS_M02_LIFT_RIDE_NEAR_STATION=1 WS_M02_LIFT_RIDE_SMOKE=1 WS_M02_LIFT_FIELD_SMOKE=1 WS_M02_THROUGH=1 WS_M02_DUAL_TEST=jade node tests/u01-manual-lift-touch.mjs <Web> <districts.json> <evidence>",
+  "receipts": [
+    {
+      "stage": "field-optin",
+      "status": "PASS focused production shaft both ways and actual pin/lock/no-motion ordering",
+      "webFiles": 84,
+      "bytes": 21096551,
+      "rawReceiptSha256": "4a7be1f04007e7f26a6996817f8fcf4f05a6b2db1daae9f8a8b297edd639eef6",
+      "events": 53,
+      "errors": [],
+      "saveIsolation": "PASS original save untouched, separate manual-transfer session",
+      "owners": [
+        [
+          "m02.jade-south",
+          27.9,
+          0,
+          0
+        ],
+        [
+          "m02.silver-ridge",
+          3.6,
+          0,
+          0
+        ],
+        [
+          "m02.tide-ledge",
+          1.8,
+          0,
+          0
+        ],
+        [
+          "m02.north-ring",
+          3.6,
+          0,
+          0
+        ]
+      ],
+      "admission": "ISOLATED_TOUCH_TRIAL",
+      "shafts": 52,
+      "motion": [
+        {
+          "event": "same vehicle, complete physical loaded high",
+          "sM": 48.30385,
+          "speedMps": 0,
+          "station": "",
+          "side": "high",
+          "phase": "dock",
+          "carId": "m02.meadow-jade.loaded.cart",
+          "port": [
+            false,
+            true
+          ],
+          "heightM": 19.73,
+          "nativeSeam": [],
+          "movingTicks": 1084,
+          "movingWithPin": 0
+        },
+        {
+          "event": "same vehicle, complete physical loaded low",
+          "sM": 48.30385,
+          "speedMps": 0,
+          "station": "",
+          "side": "low",
+          "phase": "dock",
+          "carId": "m02.meadow-jade.loaded.cart",
+          "port": [
+            true,
+            false
+          ],
+          "heightM": 0,
+          "nativeSeam": [],
+          "movingTicks": 2168,
+          "movingWithPin": 0
+        },
+        {
+          "event": "same cart physically exits high side",
+          "sM": 53.11892,
+          "speedMps": 3.09311,
+          "station": "",
+          "side": "high",
+          "phase": "dock",
+          "carId": "m02.meadow-jade.loaded.cart",
+          "port": [
+            false,
+            true
+          ],
+          "heightM": 19.73,
+          "nativeSeam": [],
+          "movingTicks": 1084,
+          "movingWithPin": 0
+        },
+        {
+          "event": "same cart physically exits low side",
+          "sM": 43.51109,
+          "speedMps": -1.25,
+          "station": "",
+          "side": "low",
+          "phase": "dock",
+          "carId": "m02.meadow-jade.loaded.cart",
+          "port": [
+            true,
+            false
+          ],
+          "heightM": 0,
+          "nativeSeam": [],
+          "movingTicks": 2168,
+          "movingWithPin": 0
+        }
+      ],
+      "movingPin": 2168,
+      "earlyPins": 0,
+      "finalOrigin": null,
+      "android": "NOT RUN",
+      "candidateSource": "c927a52b8d070f9d7bdadd57236d415ae0983562",
+      "builderManifestSha256": "548525fa41749d9bd20086541f820d6d48a56be7da61462b059ba457254dd6b0",
+      "browserManifestSha256": "4c1337b8b8a5dc2f14ff32e56139aa6eb619f9cc3faf27cf5d6d4e05aada9579"
+    }
+  ],
+  "android": "NOT RUN",
+  "signing": "NOT RUN",
+  "manifestNote": "Builder serializes per-file bytes before hash; browser serializes per-file hash before bytes. Both attest the exact same 84 files."
+}
