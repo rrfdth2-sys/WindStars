@@ -1,0 +1,143 @@
+{
+  "schema": "windstars.m02.return.gravity-screen.v1",
+  "asset": "4b0e43ec6f89c0cf0a7637ae661b09fb0becfd253231770b3aca33bf2a5341da",
+  "stations": [
+    {
+      "id": "uphill-gutter",
+      "u": 20.7,
+      "v": 1.33,
+      "y": 15.926736960281078,
+      "p": [
+        209.40069631396605,
+        15.926736960281078,
+        151.67326666083972
+      ]
+    },
+    {
+      "id": "portal-interceptor",
+      "u": 11.2,
+      "v": 1.38,
+      "y": 15.468525295749835,
+      "p": [
+        199.94683820183747,
+        15.468525295749835,
+        152.60978510472674
+      ]
+    },
+    {
+      "id": "south-duct-entry",
+      "u": 9.8,
+      "v": 1.55,
+      "y": 15.259841471503126,
+      "p": [
+        198.56881820583226,
+        15.259841471503126,
+        152.9097199153271
+      ]
+    },
+    {
+      "id": "west-collector",
+      "p": [
+        189.8212381228145,
+        14.640971719095239,
+        153.8804632857349
+      ],
+      "u": 1,
+      "v": 1.7
+    },
+    {
+      "id": "duct-exit",
+      "p": [
+        189.6625589180363,
+        10.3,
+        155.40191683743174
+      ],
+      "u": 0.7,
+      "v": 3.2
+    },
+    {
+      "id": "erosion-apron",
+      "p": [
+        189.44476393108582,
+        8.214992040773593,
+        156.82847400195732
+      ],
+      "u": 0.35,
+      "v": 4.6
+    },
+    {
+      "id": "dry-dispersal",
+      "p": [
+        189.41987307543437,
+        8.037099365377173,
+        159.24133132167287
+      ],
+      "u": 0.09999999999999998,
+      "v": 7
+    }
+  ],
+  "center": [
+    {
+      "from": "uphill-gutter",
+      "to": "portal-interceptor",
+      "runM": 9.500131578036173,
+      "dropM": 0.45821166453124285,
+      "grade": 0.04823213876222569,
+      "widthCheckedM": 0.48,
+      "probes": 75,
+      "minHeightOverOldSurfaceM": -4.273734345464371
+    },
+    {
+      "from": "portal-interceptor",
+      "to": "south-duct-entry",
+      "runM": 1.4102836594104244,
+      "dropM": 0.20868382424670884,
+      "grade": 0.1479729434956015,
+      "widthCheckedM": 0.48,
+      "probes": 75,
+      "minHeightOverOldSurfaceM": 1.3214405471028083
+    },
+    {
+      "from": "south-duct-entry",
+      "to": "west-collector",
+      "runM": 8.801278316244739,
+      "dropM": 0.6188697524078872,
+      "grade": 0.07031589391573084,
+      "widthCheckedM": 0.48,
+      "probes": 75,
+      "minHeightOverOldSurfaceM": 2.44774335112011
+    },
+    {
+      "from": "west-collector",
+      "to": "duct-exit",
+      "runM": 1.5297058540778363,
+      "dropM": 4.340971719095238,
+      "grade": 2.837781987643721,
+      "widthCheckedM": 0.48,
+      "probes": 75,
+      "minHeightOverOldSurfaceM": 2.1251110589482565
+    },
+    {
+      "from": "duct-exit",
+      "to": "erosion-apron",
+      "runM": 1.4430869689661852,
+      "dropM": 2.0850079592264077,
+      "grade": 1.44482488170487,
+      "widthCheckedM": 0.48,
+      "probes": 75,
+      "minHeightOverOldSurfaceM": 0.15164188532174272
+    },
+    {
+      "from": "erosion-apron",
+      "to": "dry-dispersal",
+      "runM": 2.4129857024027306,
+      "dropM": 0.17789267539641962,
+      "grade": 0.07372305406504605,
+      "widthCheckedM": 0.48,
+      "probes": 75,
+      "minHeightOverOldSurfaceM": 0.03380006384589329
+    }
+  ],
+  "state": "dry construction geometry candidate; NO S4 flow simulation, NO production water, NO formal drain sign-off",
+  "info": "Separate foundry runoff following 4.19% rail grade west; catch at south liner toe then use solid sloping duct outside wheel/beam envelope to dry dispersal on local ground. Use 0.24m inspection gutter, lined box outlet and riprap, verify visible flow in concentrated rain without storage leakage or repeating S4 water. Outfall is not a new river and must not alter world water bed. Does not link any network. The portal trench needs a distinct 0.48m service sleeve below the clearance floor and an actual physical pipe/inspection surface; do not reuse a visual-only line, and do not assert a flow test. Partial negative rejected outfall under preserved rock."
+}
