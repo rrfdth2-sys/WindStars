@@ -12,6 +12,7 @@ const inventory=root=>readdirSync(root,{recursive:true}).sort().flatMap(name=>{
   assert(!s.isSymbolicLink(),"candidate cannot borrow unverifiable symlinks");
   return s.isFile()?[{name,bytes:s.size,sha256:sha(read(f))}]:[];
 });
+const lake=process.env.WS_M02_LAKE==="1";
 const [base,outDir]=process.argv.slice(2).map(x=>resolve(x));
 assert(base&&outDir&&!existsSync(outDir),"usage: node tools/m02-world-preview.mjs <verified field snapshot> <new Web directory>");
 assert(!(outDir===base||outDir.startsWith(base+sep)),"build must not modify the verified snapshot");
@@ -35,8 +36,12 @@ try{
  const result=inventory(outDir);
  assert.deepEqual(result.filter(retained),pinned.filter(retained),"an authored asset was changed by rail build");
  const mode=process.env.WS_M02_TEMPLATE??"",through=process.env.WS_M02_THROUGH==="1";
- const route=through?"village-south-extension.route.json":mode?mode+".ride.json":"creekwind-south.route.json";
- const works=through?"village-south-extension.earthwork.json":mode?"terrain-reuse-results.json":"creekwind-south.earthwork.json";
+ const route=lake?"mirror-lake.route.json":through?"village-south-extension.route.json":mode?mode+".ride.json":"creekwind-south.route.json";
+ const works=lake?"mirror-lake.earthwork.json":through?"village-south-extension.earthwork.json":mode?"terrain-reuse-results.json":"creekwind-south.earthwork.json";
+ if(lake){
+  assert.equal(sha(read("studio/examples/m02/"+route)),"04539160a7ba680648ff5739af9801cdfe24e62e8e6c7c9f17ac0439ced94819");
+  assert.equal(sha(read("studio/examples/m02/"+works)),"7998abd951289231f86cd5310e8d29a09c944b45cfa069e0f65e66529d965e3c");
+ }
  if(through){
   assert.equal(sha(read("studio/examples/m02/"+route)),"38688031419c1266e03eb84ab7a70798e562a23efe082bebdae180f27cfdde1e");
   assert.equal(sha(read("studio/examples/m02/"+works)),"71a327b36555d3aeaa1c454c524d175e66b63a0b9398a961216e738c8d71f1b2");
@@ -50,7 +55,7 @@ try{
  }
  const receipt={scope:"ISOLATED WEB ONLY",source:{world:expectedField,earlierWeb:expectedWeb,
    route:sha(read("studio/examples/m02/"+route)),surveyedWorks:sha(read("studio/examples/m02/"+works)),
-   ...(mode?{template:mode,obstruction:process.env.WS_M02_TEMPLATE_OBSTRUCTION==="1"}:through?{
+   ...(lake?{lake:true}:mode?{template:mode,obstruction:process.env.WS_M02_TEMPLATE_OBSTRUCTION==="1"}:through?{
     isolatedThrough:true,...(dual?{dual:true,jadeRoute,jadeWorks}:{}),originalRoute:sha(read("studio/examples/m02/creekwind-south.route.json")),
     originalWorks:sha(read("studio/examples/m02/creekwind-south.earthwork.json"))}:{})},
    result:{files:result.length,bytes:result.reduce((s,f)=>s+f.bytes,0),sha256:sha(enc(result))},android:"NOT RUN",signing:"NOT RUN"};

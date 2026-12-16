@@ -1,0 +1,141 @@
+{
+  "lane": "m02.mirror-lake.shore",
+  "lengthM": 43.01247370796141,
+  "grades": [
+    0.08605734347182557,
+    0.21824961398828224
+  ],
+  "dryGroundLinks": [
+    {
+      "stopId": "m02.mirror-lake.north-bank",
+      "endXYZ": [
+        32.90700949612773,
+        4.1008086614534935,
+        -80.81498408917976
+      ],
+      "maxGrade": 0.1336208928727345,
+      "cross": 0.12977703691429177,
+      "lengthM": 11,
+      "connectsTo": "OLD_RING_FOOTPATH",
+      "region": 0,
+      "nativePathDistanceM": 0.1726096359424929
+    },
+    {
+      "stopId": "m02.mirror-lake.east-bank",
+      "endXYZ": [
+        78.98693810567666,
+        0.5366901437971063,
+        -31.881
+      ],
+      "maxGrade": 0.1351031405885242,
+      "cross": 0.20966037207042043,
+      "lengthM": 1.5,
+      "connectsTo": "DRY_BANK_ONLY",
+      "region": 0,
+      "nativePathDistanceM": 7.269342528995793
+    }
+  ],
+  "shore": {
+    "samples": 109,
+    "minDistanceM": 2.2000000000000006,
+    "maxDistanceM": 10.399999999999979
+  },
+  "surface": {
+    "minRoadMarginM": 7.752681737630908,
+    "wetHits": 0,
+    "maxRiseM": 1.7821997506868625,
+    "checks": 5655
+  },
+  "protectedOld": {
+    "grid": [
+      25,
+      88,
+      -84,
+      -25,
+      1
+    ],
+    "hour": 10.35,
+    "totalSamples": 3840,
+    "wetSamples": 1064,
+    "terrainWaterRoadSha256": "222af4fc92f76118035f803101399f753f8027de23ed5b6ad792698829648d30"
+  },
+  "rejected": [
+    "town house mounts",
+    "old road overlap",
+    "wet bed",
+    "incomplete apron",
+    "broken rail seam"
+  ],
+  "closedPorts": [
+    {
+      "id": "m02.mirror-lake.north",
+      "runId": "m02.mirror-lake.shore",
+      "end": "start",
+      "regionId": "m02.mirror-lake",
+      "portId": "m02.mirror-lake.north",
+      "revision": 1,
+      "gaugeM": 1.06,
+      "layer": "L0",
+      "position": [
+        35.75841011489059,
+        3.228772823873081,
+        -63.12357081573
+      ],
+      "forward": [
+        0.7852208849285033,
+        0,
+        0.6192157635849542
+      ],
+      "fingerprint": "72da1654678c78d792347acb099be766e3ae59a5427f367dd4203f09db67a954"
+    },
+    {
+      "id": "m02.mirror-lake.east",
+      "runId": "m02.mirror-lake.shore",
+      "end": "end",
+      "regionId": "m02.mirror-lake",
+      "portId": "m02.mirror-lake.east",
+      "revision": 1,
+      "gaugeM": 1.06,
+      "layer": "L0",
+      "position": [
+        69.4878649499982,
+        1.5675579225375273,
+        -36.5249276416796
+      ],
+      "forward": [
+        0.7852208849285033,
+        0,
+        0.6192157635849542
+      ],
+      "fingerprint": "a65e4321207aafeab07b128ef362caa03c8469e687399a4194ca5bcb7b0808d0"
+    }
+  ],
+  "stationAnchors": [
+    {
+      "id": "m02.mirror-lake.north-bank",
+      "title": "镜月北岸站",
+      "runId": "m02.mirror-lake.shore",
+      "sM": 3.6,
+      "layer": "L0",
+      "position": [
+        38.585205300633206,
+        3.228772823873081,
+        -60.89439406682416
+      ]
+    },
+    {
+      "id": "m02.mirror-lake.east-bank",
+      "title": "浮岛湾站",
+      "runId": "m02.mirror-lake.shore",
+      "sM": 39.41247370796141,
+      "layer": "L0",
+      "position": [
+        66.6610697642556,
+        1.5675579225375273,
+        -38.75410439058543
+      ]
+    }
+  ],
+  "android": "NOT RUN",
+  "liveRide": "NOT RUN by static survey"
+}

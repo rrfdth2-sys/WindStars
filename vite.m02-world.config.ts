@@ -15,6 +15,9 @@ if(!Array.isArray(values)||values.filter(d=>d.exterior).length!==1||!values.some
   throw Error("M02 requires the actual sampled Creekwind district");
 process.env.VITE_WS_M02_WORLD="1";
 const dual=process.env.WS_M02_DUAL==="1";
+const lake=process.env.WS_M02_LAKE==="1";
+if(lake&&(dual||process.env.WS_M02_TEMPLATE||process.env.WS_M02_THROUGH||process.env.WS_M02_TEMPLATE_OBSTRUCTION))
+  throw Error("Mirror Lake is a separate sealed candidate");
 if(dual&&process.env.WS_M02_THROUGH!=="1")throw Error("Dual candidate requires sealed through source");
 const layout=process.env.WS_M02_TEMPLATE??"", obstruction=process.env.WS_M02_TEMPLATE_OBSTRUCTION??"";
 const through=process.env.WS_M02_THROUGH??"";
@@ -31,6 +34,8 @@ export default defineConfig({
     name:"witness-pinned-m02-field",
     enforce:"pre",
     resolveId(name,importer){
+      if(lake&&name==="./cartography/m02-world-entry"&&importer?.endsWith(path.sep+"src"+path.sep+"main.ts"))
+        return path.resolve("src/cartography/m02-mirror-lake-entry.ts");
       if(name!=="./districts.json"||!importer?.endsWith(path.sep+"cartography"+path.sep+"active.ts"))return null;
       return f;
     }
