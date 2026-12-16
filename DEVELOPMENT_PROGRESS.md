@@ -522,3 +522,9 @@ or an Android benchmark. Old-map B24 geometry and storage untouched.
 - 实图复审保留 HOLD：玉谷南西站启车时，第三人称前景树干与树冠遮住车上的角色。取首个运行采样后异步截图，画面速度 1.82 m/s，并非采样帧本身。只通过单一驾驶权与运行点测，未断言全程无遮挡。B25、正式准入、签发均未改动。
 - 同一五车候选追加三个独立开局，原生触屏：溪风桥下水域游动 4.874m；L−1 巡矿环线步行 1.201m，旧点重载偏差 0.82mm；碧峡低→中→低画质位置漂移最大 5.34mm，重载偏差 1.19mm，蓄力释放与飞行下落 11.81m 有中间下降帧并接地。每次五车均保持原位，旧槽未变，无 JS 错误。不是连贯全图或 Android 性能结论。
 - 复现：node tests/u01-world-production.mjs "$CONTROL" "$OUT/web-d" "$FIELD/districts.json" "$OUT/game-d" river,mine,ravine；node tools/u01-world-receipt.mjs checks/u01/scope-d.json NEW.json "$OUT/game-d"。回执 checks/u01/player-d.json。
+
+### U01 E 北环望湖—镜月北岸—浮岛湾同车联运（Web 范围）
+- 输入 abeb248492a4d8013bef988317e094468398e9c2，实装 87bb3b5bc4425f4b435703300600a5dfadb5c728。沿用 D 构建开关及三参数，另加 WS_U01_NORTH=1。相同镜月岸线绝不挂两次；旧五车仍五车，北环先接到旧镜月登记起端，物理顺序按北环→镜月。增量 41.680532m，合计 251.573937m、12 站、22 边，十个开放性未获授权的端点仍关闭。不是全图贯通，不是完整环线。
+- 地表 10 站 / 21 边 / 4 车，L−2 为 2 / 1 / 1。只跑本变化所及的单车三站联验；其他四车静止。19 条组合门禁负例，两种跨缝路权与通行逻辑用 node tests/m02-through-service.mjs OUT.json（北环额外 --north-ring）单独验证。恢复 D 应使用 60b317953f62ccfe05c1bb086c79efc83e99848a；关闭新开关可停用西延，但不冒充字节一致的回滚。
+- 同一生产 Web 首次因单车观察器匹配了 5 个自动驾驶控件而 HOLD；未改游戏，仅测试限定唯一可见控件后重放。真实触屏由旧路走上北环望湖站，发车，查看无第二条高亮线路的原大地图，不停靠通过镜月北岸，浮岛湾落客后离开站台至东侧旱岸。站心间 77.493m，不等于全线 84.693m。原存档槽和原候选旧槽未变；本次不含反向直达、Android、签发、玉谷遮挡修复。
+- 构建清单 checks/u01/scope-e.json，联测及首次 HOLD 见 checks/u01/north-touch.json。E 的入口在 D 的脚本上新增 WS_U01_REGIONAL_TEST=north-ring。用 node tools/u01-north-receipt.mjs "$OUT" NEW.json "$OUT"/{e1,e2}-north 复核真实回执和原图 SHA。
