@@ -136,8 +136,8 @@ type HalfCell=readonly [number,number,0|1];
 let cutCells: ReadonlySet<string> | undefined;
 let cutRows:readonly HalfCell[]=[];
 let cutMinX=0,cutMaxX=0,cutMinZ=0,cutMaxZ=0;
-function registerTerrainCut(patches:readonly (readonly HalfCell[])[]){
-  if(cutCells||!patches.length||patches.length>3)throw Error("isolated bounded M02 terrain openings required");
+function registerTerrainCut(patches:readonly (readonly HalfCell[])[],siteLimit=3){
+  if(cutCells||!patches.length||patches.length>siteLimit)throw Error("isolated bounded M02 terrain openings required");
   const keys=new Set<string>(),rows:HalfCell[]=[];
   for(const cells of patches){
     if(!Array.isArray(cells)||cells.length<1||cells.length>1024)throw Error("invalid controlled patch size");
@@ -167,6 +167,12 @@ export function mountNorthAssemblyOpenings(core:readonly HalfCell[],predecessor:
 export function mountWestChainTerrainOpenings(patches:readonly (readonly HalfCell[])[]){
   if(import.meta.env.VITE_WS_U01_WEST_CHAIN!=="cut"||patches.length!==3)throw Error("isolated western construction required");
   registerTerrainCut(patches);
+}
+export function mountUnifiedReturnOpenings(patches:readonly (readonly HalfCell[])[]){
+  if(import.meta.env.VITE_WS_U01_RETURN_COLD!=="ece9a83632874055b21f231c16c3babc636973ab26e451ef5a2c4ce927c5c70c"||
+     patches.length!==7||patches.reduce((n,p)=>n+p.length,0)!==445)
+    throw Error("Closed return requires all exact original half-cell owners before changing a candidate");
+  registerTerrainCut(patches,7);
 }
 export const localOpenTriangle=(x:number,z:number,k:number)=>!!cutCells?.has(x+","+z+","+k);
 export const localOpenIntersects=(x:number,z:number,size:number)=>

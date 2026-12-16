@@ -42,6 +42,16 @@ try{
    assert.equal(sha(clean),cleanSeal);write(to,clean,{flag:"wx",mode:0o600});
   }else cpSync(join(vetted,name),to,{errorOnExist:true});
  }
+ const coldInput=process.env.WS_U01_RETURN_COLD_DATA;
+ if(coldInput){
+   const data=read(coldInput),name="v01f/return-closed.json",to=join(pub,name),fingerprint=sha(data);
+   assert.equal(fingerprint,"ece9a83632874055b21f231c16c3babc636973ab26e451ef5a2c4ce927c5c70c");
+   assert(g&&process.env.WS_U01_G_MANUAL_LIFT==="1"&&process.env.WS_U01_G_S43==="1");
+   mkdirSync(dirname(to),{recursive:true});write(to,data,{flag:"wx",mode:0o600});
+   approved.push({name,bytes:data.length,sha256:fingerprint});
+   approved.sort((a,b)=>a.name<b.name?-1:a.name>b.name?1:0);
+   process.env.WS_U01_RETURN_COLD=fingerprint;
+ } else if(process.env.WS_U01_RETURN_COLD)throw Error("Cold-source fingerprint without scoped local data");
  let westProbe;
  if(process.env.WS_U01_WEST_REV2_INSPECT==="1"){
    const raw=process.env.WS_U01_WEST_REV2_DATA;
@@ -96,11 +106,12 @@ try{
  }
  const gManual=process.env.WS_U01_G_MANUAL_LIFT==="1";
  const receipt={scope:"ISOLATED WEB ONLY",source:{world:expectedField,earlierWeb:expectedWeb,
+   ...(coldInput?{closedReturn:{sha256:process.env.WS_U01_RETURN_COLD,authorized:false,weather:"NOT RUN"}}:{}),
    ...(westProbe?{westProbe:{...westProbe,
      ...(process.env.WS_U01_WEST_PINE_TRANSPLANT==="1"?{pineTransplant:sha(read("studio/examples/m02/jade-s43-return-pine-490-transplant.candidate.json"))}:{})}}:{}),
    ...(variant?{surfaceFlora:variant.fingerprint}:{}),
    ...(regional?{regional}:{}),
-   ...(g?{saveScope:gManual?"read-only-v2-to-u01-g-lift-optin":"read-only-v2-to-u01-g-v1",sceneryDerivative:cleanSeal}:process.env.WS_U01_V2_COPY==="1"?{saveScope:"read-only-v2-to-sandbox-v1"}:{}),
+   ...(g?{saveScope:coldInput?"read-only-v2-to-u01-g-return-cold":gManual?"read-only-v2-to-u01-g-lift-optin":"read-only-v2-to-u01-g-v1",sceneryDerivative:cleanSeal}:process.env.WS_U01_V2_COPY==="1"?{saveScope:"read-only-v2-to-sandbox-v1"}:{}),
    ...(process.env.WS_U01_JADE_BANK_NEXT==="1"?{jadeBankConstruction:{externalClosed:true,withheld:process.env.WS_U01_JADE_BANK_WITHHOLD==="1",
     south:sha(read("studio/examples/m02/jade-s43-return-jade-bank-south.candidate.json")),
     outer:sha(read("studio/examples/m02/jade-s43-return-jade-bank-south-outer.candidate.json")),

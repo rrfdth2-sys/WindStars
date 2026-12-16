@@ -164,10 +164,11 @@ export class UpdateManager {
   get live() {
     return this.slots.map((s) => s.packId + "@" + s.version);
   }
-  async start(isolated: boolean | "m02-candidate" | "m02-through-candidate" | "m02-dual-candidate" | "u01-candidate" | "u01-g-candidate" | "u01-g-manual-lift" | "u01-g-s43-test" | "u01-g-s43-next-test" | "u01-g-jade-bank-next-test" = false) {
+  async start(isolated: boolean | "m02-candidate" | "m02-through-candidate" | "m02-dual-candidate" | "u01-candidate" | "u01-g-candidate" | "u01-g-manual-lift" | "u01-g-s43-test" | "u01-g-return-cold-test" | "u01-g-s43-next-test" | "u01-g-jade-bank-next-test" = false) {
     try {
       const store = (this.store = await AssetStore.open(
         isolated === "u01-g-jade-bank-next-test" ? folder + ".u01-g-jade-bank-next-test" :
+        isolated === "u01-g-return-cold-test" ? folder + ".u01-g-return-cold-test" :
         isolated === "u01-g-s43-next-test" ? folder + ".u01-g-s43-next-test" :
         isolated === "u01-g-s43-test" ? folder + ".u01-g-s43-test" :
         isolated === "u01-g-manual-lift" ? folder + ".u01-g-manual-lift" :

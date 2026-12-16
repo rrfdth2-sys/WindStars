@@ -6,6 +6,7 @@ import raw from "../../studio/examples/m02/meadow-jade-lift.geometry.json";
 import {mountM02Landscape as baseLandscape} from "./m02-world-entry";
 import {mountM02LoadedLiftDevice} from "./m02-loaded-lift-device";
 import {compileFixedRailLane,type RailEdge,type RailLine,type RailVec} from "./rail-line";
+import {railFrame} from "./rail-volume";
 import {mountRailTrack,type RailPart} from "./rail-fixed-track";
 import {mountClosedBeam} from "./m02-template-structures";
 import {mountM02Earthwork,type EarthStrip,type EarthRow} from "./m02-earthwork-mount";
@@ -23,10 +24,21 @@ import type {Bench} from "../../studio/forge/m02-earthwork";
 
 const g=raw.lift,Y=new T.Vector3(0,1,0);
 const vec=(p:readonly number[])=>new T.Vector3(p[0],p[1],p[2]);
-export function mountM02Landscape(){
+const returnCold=import.meta.env.VITE_WS_U01_RETURN_COLD;
+let closedAsset:Awaited<ReturnType<typeof import("./m02-return-unified-closed").prepareUnifiedReturn>>|null=null;
+export async function mountM02Landscape(){
  if(import.meta.env.VITE_WS_U01_G_MANUAL_LIFT!=="1"||raw.stage!=="RAPIER_STATIC_SITE_GEOMETRY"||
    raw.benches.length!==1||raw.benches[0].stopId!=="m02.meadow-jade.upper-cut"||raw.benches[0].maxCutM>.8)
    throw Error("M02 loaded field preflight requires sealed isolated geography");
+ if(returnCold){
+   const {prepareUnifiedReturn,closedReturnSourceSHA}=await import("./m02-return-unified-closed");
+   const {height,mountUnifiedReturnOpenings}=await import("../land");
+   if(returnCold!==closedReturnSourceSHA)throw Error("Invalid closed commissioned source");
+   const response=await fetch("./v01f/return-closed.json",{redirect:"error",mode:"same-origin"});
+   if(!response.ok)throw Error("Missing exact compiled return construction");
+   closedAsset=await prepareUnifiedReturn(await response.arrayBuffer(),height);
+   mountUnifiedReturnOpenings(closedAsset.cuts.groups.map(q=>q.cells));
+ }
  baseLandscape(raw.benches as unknown as readonly Bench[]);
 }
 type Host=Omit<Parameters<typeof mountWorldRail>[0],"spec"|"infrastructure">;
@@ -106,6 +118,32 @@ export async function openManualLiftWorldRail(host:Host){
  });
  {
   if(check.hits.length)throw Error("Loaded route has physical stroke obstructions");
+  const resident=closedAsset?await (async()=>{
+   const {mountUnifiedReturnClosed}=await import("./m02-return-unified-closed");
+   const {mountReturnMeshes}=await import("./m02-return-shared-mesh");
+   const {localOpenTriangle,height}=await import("../land");
+   const road=Array.from({length:13},(_,j)=>{
+      const x=251.5+j*.75,z=132.006+Math.max(0,(x-251.5))*.0495;
+      return new T.Vector3(x,height(x,z)+.52,z);
+   });
+   const probeRoad=()=>road.map(p=>world.castRay(new R.Ray(p,new T.Vector3(0,-1,0)),.82,true,undefined,undefined,host.phys.capsule)?.timeOfImpact??null);
+   host.phys.stream(new T.Vector3(255.9,24.6,132.2));world.updateSceneQueries();
+   const oldRoad=probeRoad();
+   for(const group of closedAsset.cuts.groups){
+     if(!group.cells.every(([x,z,k])=>localOpenTriangle(x,z,k)))throw Error("Closed terrain patch failed real installation");
+     const source=group.mesh.map(m=>({...m,id:group.owner+"."+m.id}));
+     if(source.length)mountReturnMeshes(host.scene,world,source,true);
+   }
+   const resident=mountUnifiedReturnClosed(host.scene,world,closedAsset);
+   if(resident.seams.some(q=>!q.proved||!q.negativeWhenMissingMate))throw Error("Actual impacted scene has a failed matched steel seam");
+   const roadAfter=probeRoad();
+   if(roadAfter.some((d,j)=>d===null||oldRoad[j]===null||Math.abs(d-oldRoad[j]!)>.00005))
+     throw Error("Cold return construction intersects the preserved actual cw-main surface");
+   host.phys.stream(new T.Vector3(g.axisXZ[0],0,g.axisXZ[1]));world.updateSceneQueries();
+   if(lift.auditExternalStroke().hits.length)throw Error("Cold return placed an obstruction in the original loaded lift stroke");
+   return {...resident,terrainApplied:true,installed:true,cutHalves:closedAsset.cuts.cells,
+      oldRoadRays:road.length,oldRoadMaxM:Math.max(...roadAfter.map((v,j)=>Math.abs(v!-oldRoad[j]!)))};
+  })():null;
   const west=await mountJadeReturnInfrastructure(host),old=firstWorldRailInput(),farm=farmRoute.map as unknown as RailRegionSpec;
   const chart=await compileM02ThroughService([old.spec,farm]),atlas=composeRailServiceAtlas(chart.index,chart.order);
   const jade=[...west.extension.runs[0].edges,...west.original.runs[0].edges];
@@ -161,6 +199,16 @@ export async function openManualLiftWorldRail(host:Host){
   const turnout=s43Requested?mountS43InG({world,scene:host.scene,stock:ride.line.routes.main,
     old:compileFixedRailLane("main",old.spec.runs[0].edges,.16,6,0),offsetM:oldShift,vehicleId:ride.line.id,canvas:host.canvas}):undefined;
   fixed(old.spec.runs[0].edges,"m02.meadow.running",turnout?.cutEdge);
+  if(resident&&closedAsset){
+   if(!turnout||turnout.extended||!world.getCollider(turnout.endBuffer)?.isValid())
+     throw Error("Closed return must retain the true S43 active mouth");
+   const f=railFrame(low.at(.19)),point=f.p.clone().addScaledVector(f.u,.65);
+   if(f.p.distanceTo(new T.Vector3(...closedAsset.endpoints.west))>.22)throw Error("Closed return must use original Jade terminal");
+   const jadeHold=solid("m02.jade-bank.old-closed-receiver",point,f.q,[.18,.95,1.58],0xaf613b);
+   if(!jadeHold.isEnabled()||jadeHold.isSensor())throw Error("Actual Jade closing collider missing");
+   host.canvas.dataset.m02ReturnClosed=JSON.stringify({...resident,jadeHold:jadeHold.isValid(),
+     oldS43Hold:world.getCollider(turnout.endBuffer)?.isValid()===true,railsMapped:false,movementGranted:false});
+  }
   const runtime=await mountWorldRail({...host,spec:west.extension,infrastructure:infra,turnout,liftRide:{...ride,stops:floors,
     fixedSurfaces:[{service:west.service,offsetM:0},{service:chart,offsetM:oldShift}],
     auditScope:import.meta.env.VITE_WS_M02_LIFT_APPROACH_AUDIT==="1"?[ride.out+2.2,oldShift+old.floors[0].sM]:undefined,
