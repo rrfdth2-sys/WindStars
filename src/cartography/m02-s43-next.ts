@@ -4,6 +4,7 @@ import inner from "../../studio/examples/m02/jade-s43-return-inner-turn.candidat
 import raw from "../../studio/examples/m02/jade-s43-return-foothill-next.candidate.json";
 import elbow from "../../studio/examples/m02/jade-s43-return-north-elbow.candidate.json";
 import farm from "../../studio/examples/m02/jade-s43-return-s43-farm-bypass.candidate.json";
+import nextBridge from "../../studio/examples/m02/jade-s43-return-cw-ring-span-rev3.candidate.json";
 import bridge from "../../studio/examples/m02/jade-s43-return-cw-ring-span-rev2.candidate.json";
 import legacy from "../../studio/examples/m02/creekwind-south.earthwork.json";
 import {compileFixedRailLane,type RailEdge,type RailLine} from "./rail-line";
@@ -70,11 +71,11 @@ export function mountS43Next(world:R.World,scene:T.Scene,stockWest:Lane,stockHea
  });
  const extra:ReturnType<typeof section>[]=[];
  if(mode){
-   const f=farm.geometry,p=f.prefix,e=elbow.geometry,r=bridge.geometry;
-   for(const item of [e,f,...(mode==="bridge"?[r]:[])])
+   const f=farm.geometry,p=f.prefix,e=elbow.geometry,r=(mode==="bridge3"?nextBridge.geometry:bridge.geometry),hasBridge=mode==="bridge"||mode==="bridge3";
+   for(const item of [e,f,...(hasBridge?[r]:[])])
      if(item.gaugeM!==1.06||item.links.length||item.sockets.some(s=>s.lockedClosed!==true))throw Error("S43 front requires sealed geometry");
    if(e.sockets[0].peer!==turn.sockets[1].id||p.retainedArcM!==6||
-      (mode==="bridge"&&r.sockets[0].peer!==f.sockets[1].id))throw Error("S43 front old socket mismatch");
+      (hasBridge&&r.sockets[0].peer!==f.sockets[1].id))throw Error("S43 front old socket mismatch");
    const edits=new Map(p.partEdits.map(e=>[e.id,e]));
    if(edits.size!==p.partEdits.length||p.partEdits.some(m=>!e.parts.some(pt=>pt.id===m.id)))throw Error("S43 front unrecognized prefix edit");
    const kept=e.parts.flatMap(part=>{
@@ -85,7 +86,7 @@ export function mountS43Next(world:R.World,scene:T.Scene,stockWest:Lane,stockHea
      throw Error("S43 front invalid prefix edit");
    });
    extra.push(section(p.edges,kept,p.retainedArcM),section(f.edges,f.parts,f.lengthM));
-   if(mode==="bridge")extra.push(section(r.edges,r.parts.map(x=>{if(typeof x.role!=="string"||!x.vertices.every(row=>row.every(v=>typeof v==="number")))throw Error("S43 bridge malformed world mesh");return {...x,role:x.role,vertices:x.vertices.map(row=>row.map(Number))};}),r.lengthM));
+   if(hasBridge)extra.push(section(r.edges,r.parts.map(x=>{if(typeof x.role!=="string"||!x.vertices.every(row=>row.every(v=>typeof v==="number")))throw Error("S43 bridge malformed world mesh");return {...x,role:x.role,vertices:x.vertices.map(row=>row.map(Number))};}),r.lengthM));
  }
  const parts=prepareReturnMeshes([...cropped.data,...turn.parts.map(adapt),...extra.flatMap(x=>x.parts.map(adapt))]);
  const fit=(a:Lane,b:Lane)=>{

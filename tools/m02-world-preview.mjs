@@ -109,7 +109,7 @@ try{
     ...(process.env.WS_U01_S43_FRONT?{stage:process.env.WS_U01_S43_FRONT,
     retainedElbow:sha(read("studio/examples/m02/jade-s43-return-north-elbow.candidate.json")),
     farm:sha(read("studio/examples/m02/jade-s43-return-s43-farm-bypass.candidate.json")),
-    ...(process.env.WS_U01_S43_FRONT==="bridge"?{bridge:sha(read("studio/examples/m02/jade-s43-return-cw-ring-span-rev2.candidate.json"))}:{})}:{})}}:{}),
+    ...(["bridge","bridge3"].includes(process.env.WS_U01_S43_FRONT)?{bridge:sha(read("studio/examples/m02/jade-s43-return-cw-ring-span-"+(process.env.WS_U01_S43_FRONT==="bridge3"?"rev3":"rev2")+".candidate.json"))}:{})}:{})}}:{}),
    ...(gManual?{manualLoadedLift:{geometry:sha(read("studio/examples/m02/meadow-jade-lift.geometry.json")),globalRouting:false}}:{}),
    ...(process.env.WS_U01_SIGHT==="1"?{riderSight:"seat-geometry-v1"}:{}),
    route:sha(read("studio/examples/m02/"+route)),surveyedWorks:sha(read("studio/examples/m02/"+works)),

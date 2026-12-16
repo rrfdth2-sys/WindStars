@@ -38,16 +38,18 @@ const s43front=process.env.WS_U01_S43_FRONT??"";
 const s43frontFiles=[
  ["north-elbow","b6ac5cf2f9cc8671ade061d9fee9a9c0fc7eed93b512884e871be3857e70854a"],
  ["s43-farm-bypass","6db213e41fac57d7c1597ab0b6c0f91e8495435cec546f80acd4a19509d9cb13"],
- ["cw-ring-span-rev2","638c4bfc9af606959e8a0ebf47825432d480578d98e7897661ff18543780b2ee"]
+ ["cw-ring-span-rev2","638c4bfc9af606959e8a0ebf47825432d480578d98e7897661ff18543780b2ee"],
+ ["cw-ring-span-rev3","6269ae0a1f6fe97f62c2e3fe63ca0c407310a2807d2cec982eb3832b1b46cc21"]
 ];
-if(!["","farm","bridge"].includes(s43front)||s43front&&(!s43next||s43frontFiles.some(([id,sha],i)=>
-   (i<2||s43front==="bridge")&&createHash("sha256").update(readFileSync(`studio/examples/m02/jade-s43-return-${id}.candidate.json`)).digest("hex")!==sha)))
+const bridgePick=s43front==="bridge"?2:s43front==="bridge3"?3:-1;
+if(!["","farm","bridge","bridge3"].includes(s43front)||s43front&&(!s43next||s43frontFiles.some(([id,sha],i)=>
+   (i<2||i===bridgePick)&&createHash("sha256").update(readFileSync(`studio/examples/m02/jade-s43-return-${id}.candidate.json`)).digest("hex")!==sha)))
  throw Error("S43 front requires exact sealed dry sections");
 // Structural source is part of the strict production build contract, not
 // merely a consequence of a later Rapier query. Refuse bad Forge bytes before
 // allocating a production browser or writing any candidate profile.
-if(s43front==="bridge"){
- const {geometry}=JSON.parse(readFileSync("studio/examples/m02/jade-s43-return-cw-ring-span-rev2.candidate.json","utf8"));
+if(bridgePick>=0){
+ const {geometry}=JSON.parse(readFileSync(`studio/examples/m02/jade-s43-return-${s43frontFiles[bridgePick][0]}.candidate.json`,"utf8"));
  const invalid=geometry.parts.filter((p:{id:string;role:unknown;vertices:unknown[][]})=>
   typeof p.role!=="string"||p.vertices.some(row=>row.length!==3||row.some(v=>!Number.isFinite(v))));
  if(invalid.length)throw Error("S43 bridge refuses "+invalid.length+" malformed numeric Forge meshes; first "+invalid[0].id);
