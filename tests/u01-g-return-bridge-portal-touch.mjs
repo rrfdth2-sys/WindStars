@@ -11,10 +11,14 @@ const [paths,districtFile,reportPath,dockFile]=process.argv.slice(2);
 assert(paths&&districtFile&&reportPath&&dockFile,"WEB DISTRICTS EVIDENCE_DIR required");
 const web=resolve(paths),out=resolve(reportPath),geo=resolve(districtFile),origin="https://appassets.androidplatform.net";
 const hash=b=>createHash("sha256").update(b).digest("hex");
-const relief=process.env.WS_RETURN_EXPECT_RELIEF==="1",inspection=process.env.WS_RETURN_EXPECT_NORTH_BORE==="1",onlyRoad=inspection&&process.env.WS_RETURN_NORTH_ROAD==="1";
+const bayRelief=process.env.WS_RETURN_EXPECT_BAY_RELIEF==="1",relief=process.env.WS_RETURN_EXPECT_RELIEF==="1",inspection=process.env.WS_RETURN_EXPECT_NORTH_BORE==="1",onlyRoad=inspection&&process.env.WS_RETURN_NORTH_ROAD==="1";
 const points=inspection?JSON.parse(read(dockFile)):null;
 const dig=inspection?JSON.parse(read("studio/examples/m02/jade-s43-return-north-cw-main-inspection.candidate.json")):null;
-const dock=inspection?{...dig.geometry.berth,spawn:onlyRoad?[251.633,23.949,132.006]:points.entry,region:"windstars.base.network.creekwind"}:JSON.parse(read(dockFile)),negative=process.env.WS_RETURN_EXPECT_UNCUT==="1",valley=process.env.WS_RETURN_EXPECT_VALLEY==="1",western=valley||process.env.WS_RETURN_EXPECT_WEST==="1";
+// Previously measured grounded descent step 35 (not a forced in-process position).
+// Load via the usual old-save code and physically walk the remaining flight.
+const lowerLanding=[251.41579,20.75492,125.60804];
+if(bayRelief)assert(relief&&inspection&&!onlyRoad&&hash(read(dockFile))==="a4153395031182a5fdd4f8366450c48dc5eb048672232c8fec535d6184bf97fa");
+const dock=inspection?{...dig.geometry.berth,spawn:onlyRoad?[251.633,23.949,132.006]:bayRelief?lowerLanding:points.entry,region:"windstars.base.network.creekwind"}:JSON.parse(read(dockFile)),negative=process.env.WS_RETURN_EXPECT_UNCUT==="1",valley=process.env.WS_RETURN_EXPECT_VALLEY==="1",western=valley||process.env.WS_RETURN_EXPECT_WEST==="1";
 const snapshot=JSON.parse(read(geo)),liftRide=true;
 mkdirSync(out,{recursive:true,mode:0o700});
 const files=readdirSync(web,{recursive:true}).sort().flatMap(name=>{const p=join(web,name);return statSync(p).isFile()?[{name,sha256:hash(read(p)),bytes:statSync(p).size}]:[]});
@@ -160,7 +164,7 @@ try{
    report.saveIsolation="original v2 untouched";
  } else {
  if(inspection){
-   const descend=points.surfaceToDock.slice(1);
+   const descend=points.surfaceToDock.slice(bayRelief?36:1);
    for(const [j,p] of descend.entries()){
      const landed=await walk([p[0],p[2],p[1]],.125,22000);
      if(j%5===0||j===descend.length-1)log("shaft real touch descent step",{j,target:p,ground:landed.ground,p:landed.p});
@@ -190,6 +194,15 @@ try{
    if(process.env.WS_RETURN_SCREENSHOT==="1")try{await capture("native-inspection-berth");}catch(e){report.screenshotError=String(e);}
    if(relief){
      assert.equal(home.sample.wallRelief.length,4);
+     if(bayRelief){
+       assert.equal(home.sample.bayRelief,"m02.north.cw-main.inspection.bottom-bay");
+       let walked=off;
+       for(const target of points.dockToSurface.slice(0,6)){
+         walked=await walk([target[0],target[2],target[1]],.155,25000);
+       }
+       assert(walked.collider&&walked.ground);
+       log("preserved physical bay foot access after real dismount",{fixedFoot:off.p,walked:walked.p});
+     }
      const c=home.clearance;assert(c.passageForward>0&&c.passageReverse>0&&c.bayForward>0&&c.bayReverse>0&&c.expectedStops>0);
      log("full native directional clearance readout and bay ownership",{clearance:c,off});
      assert(c.unexpected===0&&c.unprovedSteel===0,"unexpected real production clearance readout "+JSON.stringify(c));

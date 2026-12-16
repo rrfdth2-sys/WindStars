@@ -1,0 +1,110 @@
+{
+  "scope": "PASS ISOLATED DRY NORTH ENGINEERING BORE / NO EXTERNAL TRAFFIC AUTHORITY",
+  "previous": {
+    "fullStairsAndOldPath": "c43f464267f4e74366bbbbff10bbc0473339b155",
+    "fixedWallsBayNegative": "3bafb8b385753d2048a0bbb25f9f5967b2817ada",
+    "realBayBlockageCountBefore": 50,
+    "observedBayOrOtherUnexpectedAfter": 0
+  },
+  "inputs": {
+    "wallCommit": "a0781f79121031f27365ead15479f476df96c1f9",
+    "bayCommit": "08d9aec57b3e1f38639b989a608df21fcd2f04ff",
+    "scope": "isolated closed engineering sample",
+    "sceneryDerivative": "b5de759d07ade14caf8d92b6ad65337afbaf355716fd659b2b14836ff75a6ed7",
+    "bore": "67bce9df85788f83d8b9683dc9ccfe59c17e25ef262c529c6c387c96fcd55795",
+    "inspection": "b047b513f3d077bcfe599e070b984d323dd9af43545631cd6f8f467b4e2e4fe7",
+    "wallRelief": "0e8bac45b75eca3d2decdfae2b43e5f86ceaf7e69ab4888fa8b8a81f5b2147ae",
+    "bayRelief": "ac7b0af6be48a6a16913deea1ebf85c5421b3226b877eef6e10235ed06259974",
+    "routeGrant": false,
+    "topologyUnchanged": true,
+    "platformRetainedStableId": "m02.north.cw-main.inspection.bottom-bay",
+    "platformNominalBerthM": 16.55
+  },
+  "exactWeb": {
+    "files": 77,
+    "bytes": 21051026,
+    "sha256": "0d17c16ee6fc1e689e53a350b413084f7ebb90f9751f7618978a52a734c727fe",
+    "manifestSHA256": "17ea1579a53217d66323f46414cd88a151dadca44bef33717414cbaa0dd9323c",
+    "testInventoryAlternateKeyOrderSHA256": "ea8f0938d33a6e1700775a5de5e4e8d21a9d615a127a823945a48560f346f8f4",
+    "touchTraceSHA256": "a1dcde9cf7f49274f68da3f922bb20324111d7792da42fc504429e889e8f40b2"
+  },
+  "actual": {
+    "restoredOldSyntheticFootOnPreviouslyWalkedLowerStairs": [
+      251.41615,
+      20.75465,
+      125.60816
+    ],
+    "joinedS": 16.55,
+    "vehicleClaim": 1,
+    "north": {
+      "s": 18.44916,
+      "nativeStop": {
+        "name": "sample.physical-end-buffer",
+        "at": [
+          257.0296936035156,
+          21.024642944335938,
+          123.56538391113281
+        ],
+        "type": 6
+      }
+    },
+    "south": {
+      "s": 2.39163,
+      "nativeStop": {
+        "name": "sample.physical-west-buffer",
+        "at": [
+          250.70709228515625,
+          20.363452911376953,
+          141.51956176757812
+        ],
+        "type": 6
+      }
+    },
+    "returnedToOriginalBayM": 16.55,
+    "travelBetweenStopsM": 16.05753,
+    "clearance": {
+      "forward": 2015,
+      "reverse": 1726,
+      "bayForward": 657,
+      "bayReverse": 420,
+      "passageForward": 177,
+      "passageReverse": 176,
+      "expectedStops": 458,
+      "unexpected": 0,
+      "unprovedSteel": 0,
+      "events": []
+    },
+    "originalAboveRoadRays": 13,
+    "roadReadbackMaxDifferenceM": 0,
+    "positiveRailHeadReads": {
+      "railChecks": 16796,
+      "maxHeadError": 0.0018366525173187376
+    },
+    "physicalFootOnSameStation": [
+      254.17734,
+      20.09865,
+      126.85179
+    ],
+    "actualContinuedWalking": [
+      251.57527,
+      20.66843,
+      125.62153
+    ],
+    "save": "original v2 untouched"
+  },
+  "scopeLimit": {
+    "nativeTestSpeedCapMps": 1.15,
+    "publicStation": false,
+    "linksActivated": 0,
+    "physicalFullLoop": false,
+    "defaultGChanged": false,
+    "b25Changed": false,
+    "rain": "NOT RUN",
+    "android": "NOT RUN",
+    "signing": "NOT RUN"
+  },
+  "next": {
+    "allowed": "Previously authorized Forge construction may continue in 36m closed isolated batches against fec316e.",
+    "routeOpen": false
+  }
+}

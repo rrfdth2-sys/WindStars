@@ -88,6 +88,10 @@ if(!["","hillside","shore-span"].includes(layout) || !["","1"].includes(obstruct
 const returning=process.env.WS_M02_RETURN_SAMPLE??"";
 const northBore=process.env.WS_M02_NORTH_BORE??"";
 const wallRelief=process.env.WS_M02_NORTH_WALL_RELIEF??"";
+const bayRelief=process.env.WS_M02_NORTH_BAY_RELIEF??"";
+if(!["","1"].includes(bayRelief)||bayRelief&&(wallRelief!=="1"||
+ createHash("sha256").update(readFileSync("studio/examples/m02/jade-s43-return-north-cw-main-platform-clearance.candidate.json")).digest("hex")!=="ac7b0af6be48a6a16913deea1ebf85c5421b3226b877eef6e10235ed06259974"))
+  throw Error("North bay clearance requires its exact inspection footprint with the four surveyed right plates");
 if(!["","1"].includes(wallRelief)||wallRelief&&(northBore!=="1"||
  createHash("sha256").update(readFileSync("studio/examples/m02/jade-s43-return-north-cw-main-wall-relief.candidate.json")).digest("hex")!=="0e8bac45b75eca3d2decdfae2b43e5f86ceaf7e69ab4888fa8b8a81f5b2147ae"))
   throw Error("North wall relief requires its exact four-panel candidate in isolated North mode");
@@ -138,6 +142,7 @@ export default defineConfig({
     'import.meta.env.VITE_WS_M02_RETURN_SAMPLE':JSON.stringify(returning),
     'import.meta.env.VITE_WS_M02_NORTH_BORE':JSON.stringify(northBore),
     'import.meta.env.VITE_WS_M02_NORTH_WALL_RELIEF':JSON.stringify(wallRelief),
+    'import.meta.env.VITE_WS_M02_NORTH_BAY_RELIEF':JSON.stringify(bayRelief),
     'import.meta.env.VITE_WS_M02_RETURN_RAW':JSON.stringify(rawReturning),
     'import.meta.env.VITE_WS_M02_RETURN_WEST':JSON.stringify(westReturning),
     'import.meta.env.VITE_WS_M02_RETURN_VALLEY':JSON.stringify(valleyReturning),
