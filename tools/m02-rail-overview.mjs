@@ -1,5 +1,5 @@
 /** Export the evidence ledger and SVG using the same Forge survey and map modules as the world host.
- * node tools/m02-rail-overview.mjs <exact district JSON> <output stem> [additional-entry JSON] [published lift geometry JSON]
+ * node tools/m02-rail-overview.mjs <exact district JSON> <output stem> [additional-entry JSON] [published lift geometry JSON] [manual-lift proof manifest]
  * Run in the exact M02 dual-production checkout; additional-entry JSON is an array of
  * {label, status:"BUILT_ONLY"|"PLANNED"|"DRIVEN", files:[{path,sha256}], rideProof?, note} entries.
  */
@@ -9,7 +9,8 @@ import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { createServer } from "vite";
-const [districtPath, out, extras, liftPath] = process.argv.slice(2);
+const [districtPath, out, extras, liftPath, manualLiftPath] =
+  process.argv.slice(2);
 assert(districtPath && out, "pass pinned district JSON and output stem");
 const D = "studio/examples/m02/",
   E = "checks/m02/";
@@ -75,7 +76,10 @@ assert(
     addons.every(
       (a) =>
         (["BUILT_ONLY", "PLANNED"].includes(a.status) ||
-          (a.status === "DRIVEN" && a.rideProof && a.files?.length === 1)) &&
+          (a.status === "DRIVEN" &&
+            a.rideProof &&
+            a.files?.length >= 1 &&
+            a.files.length <= 2)) &&
         typeof a.label === "string" &&
         a.files?.length,
     ),
@@ -88,6 +92,34 @@ const liftFile = liftPath && {
   sha256: "855bdc1f1ab92851ec12696c6cce466111e628f85b4bc2c8eb363c727dc0881d",
 };
 const lift = liftFile && read(liftFile);
+const manualLift = manualLiftPath
+  ? JSON.parse(readFileSync(manualLiftPath))
+  : null;
+if (manualLift) {
+  assert(lift && Array.isArray(manualLift) && manualLift.length === 5);
+  const [shaft, high, pin, relay] = manualLift.map(read);
+  assert.equal(pin.schema, "windstars.m02.loaded-lift.pin-order.v1");
+  assert.equal(pin.U01DefaultMount, "CLOSED");
+  assert.equal(pin.productionHostRecheck.status, "PASS");
+  assert.equal(pin.productionHostRecheck.movingTicksWithExtendedPin, 0);
+  assert.equal(pin.productionHostRecheck.pageErrors, 0);
+  assert.equal(relay.schema, "windstars.m02.z-relay.proof.v1");
+  assert.equal(relay.status, "PASS isolated, HOLD route admission");
+  assert.equal(shaft.schema, "windstars.m02.loaded-lift-world-touch.v1");
+  assert.equal(shaft.geometryDigest, liftFile.sha256);
+  assert.equal(shaft.shaft.mechanicalStrokeM, lift.lift.verticalTravelM);
+  assert.deepEqual(shaft.shaft.collisions, []);
+  assert.match(shaft.inputInTransit, /^PASS/);
+  assert.equal(shaft.automaticRouting, "NOT IMPLEMENTED / CLOSED");
+  assert.equal(high.schema, "windstars.m02.loaded-lift-east-meadow-through.v1");
+  assert.equal(
+    high.status,
+    "PASS physical candidate full high viaduct both ways",
+  );
+  assert.equal(high.automatic, "CLOSED");
+  assert.deepEqual(high.rawTest.errors, []);
+  assert.equal(high.upperApproach.actualStop, "m02.east-meadow");
+}
 if (lift) {
   assert.equal(lift.stage, "RAPIER_STATIC_SITE_GEOMETRY");
   assert.equal(lift.runtime, "NOT RUN");
@@ -219,6 +251,7 @@ try {
   const seenEdges = new Set(),
     seenStops = new Set(),
     seenGeometry = new Set();
+  let joint = null;
   const records = [],
     charts = [];
   for (const entry of entries) {
@@ -237,25 +270,73 @@ try {
       const ride = publishedRide.context ?? publishedRide;
       const recipe = read(entry.files[0]);
       const regionId = recipe.map.id;
-      assert.equal(ride.schema, "windstars.m02.world-touch.v1");
-      const lake = regionId === "m02.mirror-lake";
-      const expected = lake
-        ? "PASS L2 production Web touch, lake ring trail to both berths, dry east bank and back"
-        : "PASS production Web branch touch out and back: " +
-          regionId +
-          "; no cross-branch operating grant";
-      assert.equal(ride.result, expected);
-      assert.equal(
-        ride.source.branchRoute ?? ride.source.localRoute ?? ride.source.route,
-        entry.files[0].sha256,
-      );
-      assert.equal(
-        ride.source.terrain,
-        "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
-      );
-      assert.match(ride.source.web, /^[0-9a-f]{64}$/);
-      assert.match(ride.saveIsolation, /^PASS/);
-      assert.deepEqual(ride.faults, []);
+      if (publishedRide.schema === "windstars.u01.north-singlecar/1") {
+        assert.deepEqual(entry.runOrder, [
+          "m02.north-ring.feeder",
+          "m02.mirror-lake.shore",
+        ]);
+        assert.deepEqual(
+          entry.files.map((f) => f.sha256),
+          ["mirror-lake", "north-ring"].map(
+            (n) =>
+              publishedRide.builder.source.regional.find((g) => g.name === n)
+                .route,
+          ),
+        );
+        assert.equal(
+          publishedRide.status,
+          "PASS changed-service touch ride and shore access",
+        );
+        assert.equal(publishedRide.returnOnJointHost, "NOT RUN");
+        assert.equal(publishedRide.services, 5);
+        joint = {
+          receipt: publishPath(entry.rideProof),
+          totalM: publishedRide.totalM,
+          stations: Object.values(publishedRide.layerCounts).reduce(
+            (n, l) => n + l.stops,
+            0,
+          ),
+          throughM: publishedRide.firstToLastStopM,
+          serviceM: publishedRide.newArcProof.rails,
+          returnOnJointHost: publishedRide.returnOnJointHost,
+          release: publishedRide.release,
+          layerCounts: publishedRide.layerCounts,
+        };
+        assert.equal(publishedRide.newArcProof.join.gapM, 0);
+        assert.equal(publishedRide.newArcProof.join.dot, 1);
+        assert.match(
+          publishedRide.traces.at(-1).result,
+          /^PASS L2 north ring non-stop/,
+        );
+        assert.deepEqual(publishedRide.traces.at(-1).faults, []);
+        assert.equal(
+          publishedRide.builder.source.world,
+          "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+        );
+      } else {
+        assert.equal(entry.files.length, 1);
+        assert.equal(ride.schema, "windstars.m02.world-touch.v1");
+        const lake = regionId === "m02.mirror-lake";
+        const expected = lake
+          ? "PASS L2 production Web touch, lake ring trail to both berths, dry east bank and back"
+          : "PASS production Web branch touch out and back: " +
+            regionId +
+            "; no cross-branch operating grant";
+        assert.equal(ride.result, expected);
+        assert.equal(
+          ride.source.branchRoute ??
+            ride.source.localRoute ??
+            ride.source.route,
+          entry.files[0].sha256,
+        );
+        assert.equal(
+          ride.source.terrain,
+          "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+        );
+        assert.match(ride.source.web, /^[0-9a-f]{64}$/);
+        assert.match(ride.saveIsolation, /^PASS/);
+        assert.deepEqual(ride.faults, []);
+      }
     }
     const order = [];
     for (const input of entry.files) {
@@ -297,6 +378,15 @@ try {
       }
     }
     // One chart per disconnected approach. Do not invent a traversable lift seam.
+    if (entry.runOrder) {
+      assert.equal(order.length, entry.runOrder.length);
+      assert.equal(new Set(entry.runOrder).size, order.length);
+      assert(order.every((o) => entry.runOrder.includes(o.runId)));
+      order.sort(
+        (a, b) =>
+          entry.runOrder.indexOf(a.runId) - entry.runOrder.indexOf(b.runId),
+      );
+    }
     const services =
       entry.files[0] === liftFile
         ? order.map((o) => composeRailServiceAtlas(index, [o]))
@@ -380,6 +470,11 @@ try {
       ];
     }),
   );
+  if (records.some((r) => r.runOrder)) {
+    assert.equal(totals.DRIVEN.stops, 12);
+    assert.equal(totals.DRIVEN.lines, 5);
+    assert(Math.abs(totals.DRIVEN.lengthM - 251.57393736751547) < 1e-9);
+  }
   const stable = records.slice(0, 2);
   assert.equal(stable.flatMap((r) => r.stops).length, 5);
   assert(
@@ -387,7 +482,7 @@ try {
       1e-9,
   );
   const backlog = [
-    ["地表干线跨区接续", "镜月湖岸候选已单列；相邻地表路线未接"],
+    ["地表干线跨区接续", "北环已接镜月湖岸，外侧端口仍关闭"],
     ["山地接地下矿区", "银月北岭与潮汐南廊已单列，尚无跨层通道"],
     ["分段载车升降", "三段约 8 m 方案，折形布局待实地核验"],
     ["区域环线与 DLC", "待定接点；继续复用版本化端口"],
@@ -412,6 +507,8 @@ try {
     backlog,
     layers,
     lift,
+    manualLift,
+    joint,
   });
   writeFileSync(out + ".svg", svg);
   writeFileSync(
@@ -424,6 +521,7 @@ try {
         scope:
           "private surveyed routes and Web touch evidence; not APK/Android; schematic outline not game screenshot",
         totals,
+        joint,
         records,
         backlog,
         lift: lift
@@ -433,6 +531,17 @@ try {
               lowerLengthM: lift.lower.lengthM,
               siteStage: lift.stage,
               routeAuthority: "NONE",
+              manualRide: manualLift ? "PASS isolated only" : "NOT INCLUDED",
+              mechanicalProof: manualLift?.map(
+                ({ path, logicalPath, ...p }) => ({
+                  ...p,
+                  path: logicalPath ?? path,
+                }),
+              ),
+              u01DefaultMounted: false,
+              finalPhysicalPinWorldRegression: "PASS isolated world; not mounted in U01",
+              reserveB:
+                "isolated rig PASS, no surveyed world placement, no route admission",
               stablePorts: [
                 lift.lift.stableUpperPort,
                 lift.lift.stableLowerPort,
@@ -466,6 +575,8 @@ function render({
   backlog,
   layers,
   lift,
+  manualLift,
+  joint,
 }) {
   const esc = (s) =>
     String(s).replace(
@@ -488,7 +599,7 @@ function render({
   const name = {
     DRIVEN: "已实驾（隔离 Web）",
     SAMPLE: "独立实驾样段（不计正线）",
-    BUILT_ONLY: "施工候选／未实驾",
+    BUILT_ONLY: manualLift ? "独立手测／未开放" : "施工候选／未实驾",
     PLANNED: "待建",
   };
   const stride = 207,
@@ -511,7 +622,7 @@ function render({
     text(
       40,
       113,
-      `另有 ${totals.SAMPLE.lengthM.toFixed(2)} 米独立样段；不计入正线。线路按 Forge 同一坐标投影，各隔离 Web 候选叠加显示，不代表合包或通车。`,
+      `另有 ${totals.SAMPLE.lengthM.toFixed(2)} 米独立样段；不计入正线。线路按 Forge 同一坐标投影，U01 五线同包 Web；北环新测单程，未签发且五线不互通。`,
       "sub",
     ),
   ];
@@ -747,10 +858,32 @@ function render({
       40,
       uy + 68,
       lift
-        ? "橙线：隔离施工候选，未实驾。升降井 19.73 m 单独计为竖向升程，不并入轨道长。"
+        ? manualLift
+          ? "橙线：升降独立手动已验，锁销回归通过，U01 未放行；19.73 m 升程不计轨长。"
+          : "橙线：升降施工候选。井升程 19.73 m 不计轨长。"
         : "已施工未实驾：目前无已收录证据的正线。样段的实驾不等于区域接通。",
       "small sub",
     ),
   );
+  if (joint)
+    parts.push(
+      text(
+        40,
+        uy + 88,
+        "北环望湖→浮岛湾同一趟实驶 " +
+          joint.throughM.toFixed(2) +
+          " m；84.69 m 为北环—镜月整条轨长。联合宿主回程未测。",
+        "small sub",
+      ),
+    );
+  if (manualLift)
+    parts.push(
+      text(
+        40,
+        uy + 109,
+        "三级 Z 形升降为独立过验储备样件，尚无选址，不在世界图上绘轨。",
+        "small sub",
+      ),
+    );
   return parts.join("\n") + "</svg>\n";
 }

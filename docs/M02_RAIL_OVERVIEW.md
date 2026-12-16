@@ -11,7 +11,7 @@ Run from the M02 dual-world production baseline
 
 ```sh
 npm ci
-node tools/m02-rail-overview.mjs /path/to/pinned/districts.json /path/to/overview studio/examples/m02/world-overview-sources.json /path/to/meadow-jade-lift.geometry.json
+node tools/m02-rail-overview.mjs /path/to/pinned/districts.json /path/to/overview studio/examples/m02/world-overview-sources.json /path/to/meadow-jade-lift.geometry.json studio/examples/m02/world-overview-lift-sources.json
 ```
 
 Fetch the candidate refs named in the source manifest so the tool can load their
@@ -38,3 +38,18 @@ line item. Adjacent or overlapping symbols do not imply connectivity. The
 JSON lists original ports, their pinned versions, the existing directed
 boundary link and a separate non-authoritative namespace for survey-only
 lift atlas adapters.
+
+## U01 combined snapshot
+
+The 8a968720 joint Web receipt promotes the North Ring–Mirror Lake through service
+instead of counting the old standalone Mirror Lake service again. The two
+registrations are installed in dependency order, then displayed in through-route
+order using their pinned directed boundary. Total: five independent services,
+251.573937 m, 12 stops. The changed-service true Web run was 77.493006 m
+station to station; the joint return was not run (separate branch proves both
+directions). No inter-service transfers, Android test, signing, or release.
+
+The optional lift proof manifest supplies isolated manual operation and the
+final zero-moving-pin regression, not a boundary admission. The orange two
+approaches total 92.348666 m; 19.73 m is separate vertical travel. The three-stage
+Z reserve is not mapped because it has no verified world placement.

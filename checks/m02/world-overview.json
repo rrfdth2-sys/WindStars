@@ -5,8 +5,8 @@
   "totals": {
     "DRIVEN": {
       "lines": 5,
-      "lengthM": 209.89340542567538,
-      "stops": 11
+      "lengthM": 251.57393736751544,
+      "stops": 12
     },
     "BUILT_ONLY": {
       "lines": 1,
@@ -22,6 +22,33 @@
       "lines": 0,
       "lengthM": 0,
       "stops": 0
+    }
+  },
+  "joint": {
+    "receipt": {
+      "sha256": "f27eac5637f4f554f76f2a642710d176ff72c6a865074450916288fb542ee1cf",
+      "source": "8a968720494b3b92753459b4e4a50a7cdf8bd2fe",
+      "path": "checks/u01/north-touch.json"
+    },
+    "totalM": 251.57393736751547,
+    "stations": 12,
+    "throughM": 77.4930056498015,
+    "serviceM": 84.69300564980149,
+    "returnOnJointHost": "NOT RUN",
+    "release": "HOLD",
+    "layerCounts": {
+      "L0": {
+        "stops": 10,
+        "spans": 21,
+        "vehicles": 4,
+        "lengthM": 237.57393736751547
+      },
+      "L-2": {
+        "stops": 2,
+        "spans": 1,
+        "vehicles": 1,
+        "lengthM": 14
+      }
     }
   },
   "records": [
@@ -203,13 +230,18 @@
       "pending": []
     },
     {
-      "label": "镜月湖岸线",
+      "label": "北环望湖—镜月北岸—浮岛湾",
       "status": "DRIVEN",
       "files": [
         {
           "sha256": "04539160a7ba680648ff5739af9801cdfe24e62e8e6c7c9f17ac0439ced94819",
           "source": "f62ed83f1c282903d15d88ccc867bc1f0a7063d3",
           "path": "studio/examples/m02/mirror-lake.route.json"
+        },
+        {
+          "sha256": "5e08e8a45c119bc504e4bc6337ba77643cb8bb231f7d53931d77a137e4874095",
+          "source": "81d52fe8787dc4624c87c2ca4804eb0d0d7e5998",
+          "path": "studio/examples/m02/north-ring.route.json"
         }
       ],
       "proof": [
@@ -217,16 +249,32 @@
           "sha256": "4aa9a17828a1948b018a1ee22f9af9d8d5ad501d7f58d5c31d39b2a176c1fda5",
           "source": "f62ed83f1c282903d15d88ccc867bc1f0a7063d3",
           "path": "checks/m02/mirror-lake-forge.json"
+        },
+        {
+          "sha256": "30e2b264deecfce8b61b8ebdb9d61a6127d5b3e7bf5463329debd8a6153c14a1",
+          "source": "f87570974fde23a3b00ec318470ea4056a5f090a",
+          "path": "checks/m02/north-ring-production-touch.json"
         }
       ],
-      "note": "镜月湖独立隔离 Web 构建真实往返、上下车、冷读旧 v2 并步行回原环湖路均通过；未并入四线共同构建、两端未来接口未放行。",
+      "note": "同一 U01 五线 Web 构建新增 41.680532m，按替换原镜月湖服务统计。北环望湖到浮岛湾一趟车 77.493006m；联合宿主回程未跑，隔离联合线真双向另有回执。各服务彼此不通。",
       "rideProof": {
-        "sha256": "43d400cfb6925269ebfefc2901e5b84b08d80453e26b264340a1fab0370f23f9",
-        "source": "7ffaecaf86f0cff06541a37bc527c0e191133fa2",
-        "path": "checks/m02/mirror-lake-production-touch.json"
+        "sha256": "f27eac5637f4f554f76f2a642710d176ff72c6a865074450916288fb542ee1cf",
+        "source": "8a968720494b3b92753459b4e4a50a7cdf8bd2fe",
+        "path": "checks/u01/north-touch.json"
       },
-      "lengthM": 43.01247370796141,
+      "runOrder": [
+        "m02.north-ring.feeder",
+        "m02.mirror-lake.shore"
+      ],
+      "lengthM": 84.6930056498015,
       "stops": [
+        {
+          "id": "m02.north-ring.pine",
+          "title": "北环望湖站",
+          "layer": "L0",
+          "x": 1.5000000000000002,
+          "z": -75.46
+        },
         {
           "id": "m02.mirror-lake.north-bank",
           "title": "镜月北岸站",
@@ -245,19 +293,6 @@
       "pending": [
         {
           "regionId": "m02.mirror-lake",
-          "portId": "m02.mirror-lake.north",
-          "revision": 1,
-          "fingerprint": "72da1654678c78d792347acb099be766e3ae59a5427f367dd4203f09db67a954",
-          "layer": "L0",
-          "xyz": [
-            35.75841011489059,
-            3.228772823873081,
-            -63.12357081573
-          ],
-          "state": "CLOSED_UNLINKED"
-        },
-        {
-          "regionId": "m02.mirror-lake",
           "portId": "m02.mirror-lake.east",
           "revision": 1,
           "fingerprint": "a65e4321207aafeab07b128ef362caa03c8469e687399a4194ca5bcb7b0808d0",
@@ -266,6 +301,19 @@
             69.4878649499982,
             1.5675579225375273,
             -36.5249276416796
+          ],
+          "state": "CLOSED_UNLINKED"
+        },
+        {
+          "regionId": "m02.north-ring",
+          "portId": "m02.north-ring.west",
+          "revision": 1,
+          "fingerprint": "9cf284bcf0b75876b4319614f124c26154d6007518525a9720f8f1438ee40e84",
+          "layer": "L0",
+          "xyz": [
+            -2.1,
+            2.04,
+            -75.46
           ],
           "state": "CLOSED_UNLINKED"
         }
@@ -481,7 +529,7 @@
   "backlog": [
     [
       "地表干线跨区接续",
-      "镜月湖岸候选已单列；相邻地表路线未接"
+      "北环已接镜月湖岸，外侧端口仍关闭"
     ],
     [
       "山地接地下矿区",
@@ -502,6 +550,37 @@
     "lowerLengthM": 14.028849425693739,
     "siteStage": "RAPIER_STATIC_SITE_GEOMETRY",
     "routeAuthority": "NONE",
+    "manualRide": "PASS isolated only",
+    "mechanicalProof": [
+      {
+        "sha256": "ece2074fd3520f8741ec37aedbb0621578ec9379ce71effa2aa8d6ec00024d4c",
+        "source": "13dd7e8c691882fd68c61612c457d6f26f8643f9",
+        "path": "checks/m02/loaded-lift-world-touch.json"
+      },
+      {
+        "sha256": "4efb71ab5297c212435fca6418c01f3d2ec3ce54242ed971a7d8515c386b9451",
+        "source": "7ca2da8e5bd5dc52435fa546b4ab13fc3ac79115",
+        "path": "checks/m02/loaded-lift-east-meadow-through.json"
+      },
+      {
+        "sha256": "f754c9269cd54503549be008225f6bac7faea74146ba792e73bbf7238fd409a6",
+        "source": "1cef48fd01068ca23c634c6feac8f91c81e40647",
+        "path": "checks/m02/loaded-lift-pin-order.json"
+      },
+      {
+        "sha256": "ba62ed23dc022f1faaa20a29bcad558468f6ea2f4e6b39d69bcf3fdfef40675c",
+        "source": "c9e876e0855b6ec6f092d5fea735fc8383bc7bcc",
+        "path": "checks/m02/z-relay.json"
+      },
+      {
+        "sha256": "1410aff8583fbe996b0a901b49f592c9c7659413e53549787f9b45ad6f7ccf45",
+        "source": "1cef48fd01068ca23c634c6feac8f91c81e40647",
+        "path": "studio/examples/m02/meadow-jade.manual-transfer.json"
+      }
+    ],
+    "u01DefaultMounted": false,
+    "finalPhysicalPinWorldRegression": "PASS isolated world; not mounted in U01",
+    "reserveB": "isolated rig PASS, no surveyed world placement, no route admission",
     "stablePorts": [
       "m02.lift.meadow-jade.upper-east",
       "m02.lift.meadow-jade.lower-west"
@@ -521,6 +600,21 @@
         "portId": "m02.creekwind-sw.village-south.west",
         "revision": 2,
         "fingerprint": "1ecd600f52bd0f945b49a389956d0fea54726114edadee35ea5b1322d4c856e7"
+      }
+    },
+    {
+      "id": "m02.north-ring.join",
+      "from": {
+        "regionId": "m02.north-ring",
+        "portId": "m02.north-ring.shore",
+        "revision": 1,
+        "fingerprint": "8c4ce56305599a821e280c5306427b37c9227d48f411a1463a7ffc18d33e1822"
+      },
+      "to": {
+        "regionId": "m02.mirror-lake",
+        "portId": "m02.mirror-lake.north",
+        "revision": 1,
+        "fingerprint": "72da1654678c78d792347acb099be766e3ae59a5427f367dd4203f09db67a954"
       }
     }
   ]

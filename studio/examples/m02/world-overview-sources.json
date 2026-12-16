@@ -1,6 +1,6 @@
 [
   {
-    "label": "镜月湖岸线",
+    "label": "北环望湖—镜月北岸—浮岛湾",
     "status": "DRIVEN",
     "files": [
       {
@@ -8,6 +8,12 @@
         "logicalPath": "studio/examples/m02/mirror-lake.route.json",
         "sha256": "04539160a7ba680648ff5739af9801cdfe24e62e8e6c7c9f17ac0439ced94819",
         "source": "f62ed83f1c282903d15d88ccc867bc1f0a7063d3"
+      },
+      {
+        "path": "studio/examples/m02/north-ring.route.json",
+        "logicalPath": "studio/examples/m02/north-ring.route.json",
+        "sha256": "5e08e8a45c119bc504e4bc6337ba77643cb8bb231f7d53931d77a137e4874095",
+        "source": "81d52fe8787dc4624c87c2ca4804eb0d0d7e5998"
       }
     ],
     "proof": [
@@ -16,15 +22,25 @@
         "logicalPath": "checks/m02/mirror-lake-forge.json",
         "sha256": "4aa9a17828a1948b018a1ee22f9af9d8d5ad501d7f58d5c31d39b2a176c1fda5",
         "source": "f62ed83f1c282903d15d88ccc867bc1f0a7063d3"
+      },
+      {
+        "path": "checks/m02/north-ring-production-touch.json",
+        "logicalPath": "checks/m02/north-ring-production-touch.json",
+        "sha256": "30e2b264deecfce8b61b8ebdb9d61a6127d5b3e7bf5463329debd8a6153c14a1",
+        "source": "f87570974fde23a3b00ec318470ea4056a5f090a"
       }
     ],
-    "note": "镜月湖独立隔离 Web 构建真实往返、上下车、冷读旧 v2 并步行回原环湖路均通过；未并入四线共同构建、两端未来接口未放行。",
+    "note": "同一 U01 五线 Web 构建新增 41.680532m，按替换原镜月湖服务统计。北环望湖到浮岛湾一趟车 77.493006m；联合宿主回程未跑，隔离联合线真双向另有回执。各服务彼此不通。",
     "rideProof": {
-      "path": "checks/m02/mirror-lake-production-touch.json",
-      "logicalPath": "checks/m02/mirror-lake-production-touch.json",
-      "sha256": "43d400cfb6925269ebfefc2901e5b84b08d80453e26b264340a1fab0370f23f9",
-      "source": "7ffaecaf86f0cff06541a37bc527c0e191133fa2"
-    }
+      "path": "checks/u01/north-touch.json",
+      "logicalPath": "checks/u01/north-touch.json",
+      "sha256": "f27eac5637f4f554f76f2a642710d176ff72c6a865074450916288fb542ee1cf",
+      "source": "8a968720494b3b92753459b4e4a50a7cdf8bd2fe"
+    },
+    "runOrder": [
+      "m02.north-ring.feeder",
+      "m02.mirror-lake.shore"
+    ]
   },
   {
     "label": "银月北岭线 · L0",
