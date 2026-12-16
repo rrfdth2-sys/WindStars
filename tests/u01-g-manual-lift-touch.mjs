@@ -240,10 +240,14 @@ async function loadedLiftJourney(){
    };
    const lap=async(id,origin,goal)=>{
      const before=await select(id), frames=[];
+     const stages=new Set();
      const end=await waitState(q=>{
        if(q.blocker||q.lift?.phase==="fault")throw Error("Actual auto lift blocked "+JSON.stringify(q));
+       const stage=q.lift.side+"/"+q.lift.phase+(q.lift.phase==="transfer"&&q.lift.y>3&&q.lift.y<16?"-mid":"");
+       if(!stages.has(stage)){stages.add(stage);log("auto "+stage,{target:id,s:q.s,cart:q.cart,p:q.p,shaft:q.lift});}
        return q.station===id&&q.v===0&&!q.target&&q.lift.side===goal;
      },900000,"fully automatic "+origin+" → "+goal,frames);
+     log("actual auto named berth witnessed before full assertion", {target:id,end,stages:[...stages]});
      const carried=frames.filter(q=>q.lift.phase==="transfer"),
        docked=frames.find(q=>q.lift.side===goal&&q.lift.phase==="dock"&&q.lift.permit);
      assert(carried.length>10&&docked);

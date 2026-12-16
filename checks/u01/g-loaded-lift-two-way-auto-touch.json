@@ -1,0 +1,359 @@
+{
+  "scope": "ISOLATED_PRODUCTION_WEB_ONLY",
+  "baseline": "a0d7d6fb42a4e280d346f93a039deb0222c1a2c2",
+  "source": "da9bed6b6c745766f0109aa39ead69a201f7f627",
+  "originalField": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+  "existingLiftGeometry": "855bdc1f1ab92851ec12696c6cce466111e628f85b4bc2c8eb363c727dc0881d",
+  "build": {
+    "files": 84,
+    "bytes": 21199191,
+    "sha256": "cc7b11bd5bebf626d28fb369270ddfa506b503198edbda60a32faea1bd93ec49",
+    "manifestSHA256": "36be5914590c3905452c62cc4e5c056ff633cc789e5749ab7d96cd1b61a72531",
+    "browserInventorySHA256": "c524c0e68671d53a6312c8355363781fc11cf09c6bc268a3f097428e5e01460e",
+    "inventorySerialization": "same sorted files and per-file bytes/SHA; alternate JSON key order only",
+    "flag": "WS_U01_G_AUTO_LIFT=1; independent exact G manual lift base required"
+  },
+  "nativeResult": "PASS exact production browser touch, named-station automatic same occupied cart, both directions, actual lift and lock",
+  "evidenceSHA256": "93e1050b33b577cfa546e310460df4ebcea82a1d6236887ae721536b4c648045",
+  "input": "Ordinary synthetic copy on the actual Jade east platform; touch boarded the existing cart, selected each destination normally, no warp or development key. Chromium/mobile touch at packaged appassets origin, not Android.",
+  "legs": [
+    {
+      "proof": "exact production automatic loaded low → high",
+      "terminal": {
+        "station": "m02.east-meadow",
+        "xyz": [
+          240.85101,
+          23.74,
+          137.78442
+        ],
+        "railM": 164.1077,
+        "v": 0,
+        "actualNamedStop": true
+      },
+      "lift": {
+        "cart": "m02.meadow-jade.loaded.cart",
+        "travelM": 19.73,
+        "finalSide": "high",
+        "physicalPinsOnRelease": [
+          false,
+          true
+        ],
+        "movingStepsCumulative": 1084,
+        "earlyPinStepsCumulative": 0
+      },
+      "samples": {
+        "transfer": 470,
+        "overall": 1510
+      },
+      "witnessedApproachAndCustodyPhases": [
+        {
+          "stage": "auto low/dock",
+          "railM": 59.00904,
+          "position": [
+            194.9,
+            8.12,
+            204.4
+          ],
+          "actuatedShaftRiseM": 0,
+          "retainedVehicle": null,
+          "physicalPins": [
+            true,
+            false
+          ],
+          "physicalDoors": [
+            true,
+            false
+          ],
+          "presentAtLoad": false,
+          "verifiedPortPermit": true
+        },
+        {
+          "stage": "auto low/securing",
+          "railM": 79.41289,
+          "position": [
+            215.3,
+            8.42,
+            204.4
+          ],
+          "actuatedShaftRiseM": 0,
+          "retainedVehicle": "m02.meadow-jade.loaded.cart",
+          "physicalPins": [
+            true,
+            false
+          ],
+          "physicalDoors": [
+            false,
+            false
+          ],
+          "presentAtLoad": true,
+          "verifiedPortPermit": false
+        },
+        {
+          "stage": "auto low/transfer",
+          "railM": 79.41289,
+          "position": [
+            215.3,
+            8.42036,
+            204.4
+          ],
+          "actuatedShaftRiseM": 0.0003611111111111111,
+          "retainedVehicle": "m02.meadow-jade.loaded.cart",
+          "physicalPins": [
+            false,
+            false
+          ],
+          "physicalDoors": [
+            false,
+            false
+          ],
+          "presentAtLoad": true,
+          "verifiedPortPermit": false
+        },
+        {
+          "stage": "auto low/transfer-mid",
+          "railM": 79.41289,
+          "position": [
+            215.3,
+            11.57229,
+            204.4
+          ],
+          "actuatedShaftRiseM": 3.15229166666667,
+          "retainedVehicle": "m02.meadow-jade.loaded.cart",
+          "physicalPins": [
+            false,
+            false
+          ],
+          "physicalDoors": [
+            false,
+            false
+          ],
+          "presentAtLoad": true,
+          "verifiedPortPermit": false
+        },
+        {
+          "stage": "auto low/landing",
+          "railM": 79.41289,
+          "position": [
+            215.3,
+            28.15,
+            204.4
+          ],
+          "actuatedShaftRiseM": 19.73,
+          "retainedVehicle": "m02.meadow-jade.loaded.cart",
+          "physicalPins": [
+            false,
+            false
+          ],
+          "physicalDoors": [
+            false,
+            false
+          ],
+          "presentAtLoad": true,
+          "verifiedPortPermit": false
+        },
+        {
+          "stage": "auto high/dock",
+          "railM": 79.41901,
+          "position": [
+            215.30613,
+            28.15,
+            204.4
+          ],
+          "actuatedShaftRiseM": 19.73,
+          "retainedVehicle": "m02.meadow-jade.loaded.cart",
+          "physicalPins": [
+            false,
+            true
+          ],
+          "physicalDoors": [
+            false,
+            true
+          ],
+          "presentAtLoad": true,
+          "verifiedPortPermit": true
+        }
+      ]
+    },
+    {
+      "proof": "exact production automatic loaded high → low",
+      "terminal": {
+        "station": "m02.jade-south.east",
+        "xyz": [
+          194.9,
+          8.12,
+          204.4
+        ],
+        "railM": 59.00904,
+        "v": 0,
+        "actualNamedStop": true
+      },
+      "lift": {
+        "cart": "m02.meadow-jade.loaded.cart",
+        "travelM": 19.73,
+        "finalSide": "low",
+        "physicalPinsOnRelease": [
+          true,
+          false
+        ],
+        "movingStepsCumulative": 2168,
+        "earlyPinStepsCumulative": 0
+      },
+      "samples": {
+        "transfer": 457,
+        "overall": 2520
+      },
+      "witnessedApproachAndCustodyPhases": [
+        {
+          "stage": "auto high/dock",
+          "railM": 164.1077,
+          "position": [
+            240.85101,
+            23.74,
+            137.78442
+          ],
+          "actuatedShaftRiseM": 19.73,
+          "retainedVehicle": null,
+          "physicalPins": [
+            false,
+            true
+          ],
+          "physicalDoors": [
+            false,
+            true
+          ],
+          "presentAtLoad": false,
+          "verifiedPortPermit": true
+        },
+        {
+          "stage": "auto high/securing",
+          "railM": 79.41289,
+          "position": [
+            215.3,
+            28.15,
+            204.4
+          ],
+          "actuatedShaftRiseM": 19.73,
+          "retainedVehicle": "m02.meadow-jade.loaded.cart",
+          "physicalPins": [
+            false,
+            true
+          ],
+          "physicalDoors": [
+            false,
+            false
+          ],
+          "presentAtLoad": true,
+          "verifiedPortPermit": false
+        },
+        {
+          "stage": "auto high/transfer",
+          "railM": 79.41289,
+          "position": [
+            215.3,
+            28.15,
+            204.4
+          ],
+          "actuatedShaftRiseM": 19.73,
+          "retainedVehicle": "m02.meadow-jade.loaded.cart",
+          "physicalPins": [
+            false,
+            false
+          ],
+          "physicalDoors": [
+            false,
+            false
+          ],
+          "presentAtLoad": true,
+          "verifiedPortPermit": false
+        },
+        {
+          "stage": "auto high/transfer-mid",
+          "railM": 79.41289,
+          "position": [
+            215.3,
+            24.39771,
+            204.4
+          ],
+          "actuatedShaftRiseM": 15.977708333333407,
+          "retainedVehicle": "m02.meadow-jade.loaded.cart",
+          "physicalPins": [
+            false,
+            false
+          ],
+          "physicalDoors": [
+            false,
+            false
+          ],
+          "presentAtLoad": true,
+          "verifiedPortPermit": false
+        },
+        {
+          "stage": "auto high/landing",
+          "railM": 79.41289,
+          "position": [
+            215.3,
+            8.42,
+            204.4
+          ],
+          "actuatedShaftRiseM": 0,
+          "retainedVehicle": "m02.meadow-jade.loaded.cart",
+          "physicalPins": [
+            false,
+            false
+          ],
+          "physicalDoors": [
+            false,
+            false
+          ],
+          "presentAtLoad": true,
+          "verifiedPortPermit": false
+        },
+        {
+          "stage": "auto low/dock",
+          "railM": 79.41265,
+          "position": [
+            215.29976,
+            8.42,
+            204.4
+          ],
+          "actuatedShaftRiseM": 0,
+          "retainedVehicle": "m02.meadow-jade.loaded.cart",
+          "physicalPins": [
+            true,
+            false
+          ],
+          "physicalDoors": [
+            true,
+            false
+          ],
+          "presentAtLoad": true,
+          "verifiedPortPermit": true
+        }
+      ]
+    }
+  ],
+  "earlierTestFailure": {
+    "artifactHash": "41ecb54a1a7eb035e0febcb833f98d5774334411c00ff5026a72baf452b8d4fd",
+    "sameExactWeb": true,
+    "verdict": "Upward trip reached berth; post-check used strict equality between five-decimal UI s and unrounded seam witness. Test-only precision correction and phase logging, no gameplay rebuild; return not executed in first run."
+  },
+  "safeguards": {
+    "tsc": "PASS full repository strict noEmit",
+    "admissionTests": "PASS actual state machine with explicit negative observations: missing/stale pin, occupied sweep, bad alignment, moving/noncontained cart, fixed port loss, unavailable opposite empty berth, manual takeover prior to acquisition and post-custody preservation.",
+    "saves": "PASS original and ordinary U01 saves unchanged; auto lift separate",
+    "otherServices": "All three other original owners/stations unchanged within the same production session.",
+    "newRoutesOrNetworkAuthority": false,
+    "publicStationAdded": false,
+    "defaultGChanged": false,
+    "b25Changed": false,
+    "independentEmptyCall": false
+  },
+  "limitations": {
+    "physicalFullLoop": false,
+    "wholeWorldRouting": false,
+    "northBore": false,
+    "android": "NOT RUN",
+    "signing": "NOT RUN",
+    "faultInjectionInLiveBrowser": "NOT RUN (actual controller negatives remain separate)"
+  }
+}
