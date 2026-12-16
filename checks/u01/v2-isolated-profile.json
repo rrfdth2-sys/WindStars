@@ -1,0 +1,339 @@
+{
+  "schema": "windstars.u01.v2.acceptance/1",
+  "source": "080cf46c9878bb277c99c2b2f197422649312895",
+  "frozen": "c385af9c83ae344c034a9b3f740d0c64f7fd3ec9",
+  "status": "Scoped Web only. Do not use the existing unsigned F as a progress-bearing replacement.",
+  "prerequisites": {
+    "checks/u01/android-f-local.json": "8b83d34c847b65a2c6d294546ee4d616a4ce340b4a98301a3dd147002a2abfa7",
+    "checks/v01-f/private/seam.json": "d3f3b1b1e1c83451df68c439e0028be835847cb0575e60113c76aa3bbcfce67f"
+  },
+  "sourceHashes": {
+    "src/main.ts": "4e44ed2e51b38d90ab945cff33cef2adb2ab489e523b9f698c81c32919ef4057",
+    "src/exploration/wayfinding.ts": "63820cec18919dbe1cae90b0d4256a3178b772acc6ebc55613e8000b66524e64",
+    "tools/m02-world-preview.mjs": "9c7c8c3aa083e9ba05bd84cabe36af48b624f7282ce9dd78c417fdb397d60e5c"
+  },
+  "build": {
+    "selector": {
+      "enabledOnlyBy": "WS_U01_V2_COPY=1",
+      "resetToOff": true,
+      "guard": [
+        {
+          "key": "WS_U01_SIGHT",
+          "reason": "U01 v2 copy trial requires exact F configuration"
+        },
+        {
+          "key": "WS_U01_V2_COPY",
+          "reason": "U01 v2 copy trial requires exact F configuration"
+        },
+        {
+          "key": "WS_U01_FLORA_INSTANCES",
+          "reason": "U01 v2 copy trial requires exact F configuration"
+        },
+        {
+          "key": "WS_U01_FLORA_SHA256",
+          "reason": "U01 v2 copy trial requires exact F configuration"
+        },
+        {
+          "key": "WS_M02_DISTRICTS",
+          "reason": "M02 tested terrain fingerprint mismatch"
+        }
+      ],
+      "config": "cb283a254d69afda84d202416a1d74af389ad1e54dcf7b53b2aa9d3cb5a14561"
+    },
+    "profile": {
+      "world": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+      "earlierWeb": "7018579ea37abc4e4d3e8cd30276fe41e3ceaf8f12e7c5b17925ddaa158d92d7",
+      "surfaceFlora": "6dfcb5e33583a30bc7e730e3010c4a9a2188f3e94e620caf76ce272f26685b5c",
+      "regional": [
+        {
+          "name": "silver-ridge",
+          "route": "4575829d42b1f5e907e7481d341862c3d6d603ab59cb23cff1e381ff77c0d8bd",
+          "works": "6f4f2e822186d2f44fc1de758a146deac5218f05c7d29280ccdf6d619ab469f8"
+        },
+        {
+          "name": "tide-ledge",
+          "route": "53a7fa6607fdf330342622121c2a575f4d151f1fd4c7330f3473d2365d24e03a",
+          "works": "6e5efc8b96ac8943ec52e14968069367bb878d0ecfd60e190cab05b3f8d0413f"
+        },
+        {
+          "name": "mirror-lake",
+          "route": "04539160a7ba680648ff5739af9801cdfe24e62e8e6c7c9f17ac0439ced94819",
+          "works": "7998abd951289231f86cd5310e8d29a09c944b45cfa069e0f65e66529d965e3c"
+        },
+        {
+          "name": "north-ring",
+          "route": "5e08e8a45c119bc504e4bc6337ba77643cb8bb231f7d53931d77a137e4874095",
+          "works": "1fe7875e4e06bc079d462e249deab4c7f5930d7054482410c1b1270bb2f2c42b",
+          "alignment": "e0faaec08b8e53439fb3c2e575391f8aef0e030e57b03bb22d889423c609d706"
+        }
+      ],
+      "saveScope": "read-only-v2-to-sandbox-v1",
+      "riderSight": "seat-geometry-v1",
+      "route": "38688031419c1266e03eb84ab7a70798e562a23efe082bebdae180f27cfdde1e",
+      "surveyedWorks": "71a327b36555d3aeaa1c454c524d175e66b63a0b9398a961216e738c8d71f1b2",
+      "isolatedThrough": true,
+      "dual": true,
+      "jadeRoute": "237d6e3c65f05d909bd05c1368dfd6e29682e9cdbc2180e6f21c576946f86f9a",
+      "jadeWorks": "43150d9fe463c9d71f8a05d5b0ef62fc655a1ddd002aa56d54c7ecd50b81b4d3",
+      "originalRoute": "01af9ed62078c029e11bfd8a07ad72c369e1d1c43675b3fe5d9fff90faa91c0f",
+      "originalWorks": "608833946ec505734f42bc4bec630bf36076318c0095e8411c67459154be0c6f"
+    },
+    "rollback": {
+      "files": 81,
+      "bytes": 21004307,
+      "sha256": "e100ddf918718ae1a11a2b06ad61d23a953f39cbe2b0480f9bcd6ef553729a05"
+    },
+    "tsc": "Version 5.9.3",
+    "typecheck": "tsc --noEmit, PASS",
+    "node": "v24.24.0"
+  },
+  "l1": {
+    "scope": "L1 in-memory only",
+    "schema": 1,
+    "status": "PASS",
+    "cases": [
+      "invalidJSON",
+      "unsupportedWorld",
+      "unsupportedVersion",
+      "badLayer",
+      "hugeCoordinate",
+      "nonFinite",
+      "missingProgress",
+      "extraFields",
+      "duplicateIDs",
+      "unsupportedPack",
+      "oversize",
+      "duplicateField",
+      "legacyOnly",
+      "backupOnly",
+      "damagedTarget",
+      "orphanMirror",
+      "freshSourceRace",
+      "freshTargetRace",
+      "notWritable",
+      "mountedForeignPacks",
+      "missingSpawn",
+      "fallbackLocation",
+      "changedLayer",
+      "differentRegion",
+      "quota",
+      "urlCannotEnable",
+      "blankPrivateOnly",
+      "exactCopyAfterRestore",
+      "privateProgressWins",
+      "newerWriterWins"
+    ],
+    "inputs": {
+      "src/core/u01-v2-copy.ts": "5ceec559db3dff85c0b970c5c1dd21e663d5d165ad2a34a9cebd8aae97594cb2",
+      "src/core/save.ts": "f4d499313a275ac851865afacda5a8de9ecf3c6b2a7dbd5d23c464c7a227d371",
+      "src/core/m02-save-scope.ts": "4a56a093bff470525b0577de36cd799d0e1598c1d78fc8bb05d04d6cb5cfffc9",
+      "src/core/protocol.ts": "a0fa8b871d5b126f9ba74f17e2afb7b1d3e5a5b26b5045c12899f1f9f9663fad",
+      "tests/u01-v2-scope.mjs": "886b4cdf796e7d7108e576195bcad1b326e517ffe86d82235f1422d78de90d00"
+    }
+  },
+  "productionWeb": {
+    "schema": "windstars.u01.v2-profile/1",
+    "scope": "Production Web, one ephemeral Chromium profile across full browser relaunches, synthetic local v2, no device, no upgrade claim",
+    "source": "906ec097f482cebca2ad6e2e46a6cbcad5d579ab8fb120acdee4407ac6a9dbf7",
+    "packages": [
+      "e391b257e5479dda5035544612cfefb075524c5004a12295d79c6c08656a169c",
+      "42094b6a7768b0695432d5052282929f95cf4730d9731c6f4e93116970ccd9ea"
+    ],
+    "web": {
+      "b25": {
+        "files": 71,
+        "bytes": 19785138,
+        "sha256": "ad6dddd474e6c7fcc9b96c6bbfa19121eceb178d22dc265bb9a702d8ceab71e4"
+      },
+      "F": {
+        "files": 81,
+        "bytes": 21004307,
+        "sha256": "e100ddf918718ae1a11a2b06ad61d23a953f39cbe2b0480f9bcd6ef553729a05"
+      },
+      "trial": {
+        "files": 81,
+        "bytes": 21006470,
+        "sha256": "ab21b3e239b307698f0bc13ffef4b751e52201c11b44e804def453a4f1e53dff"
+      }
+    },
+    "frozenRollbackExact": true,
+    "unchangedStock": 68,
+    "settings": {
+      "entry": "https://appassets.androidplatform.net/index.html",
+      "metadata": "simulated package version JSON only; not Android",
+      "viewport": [
+        844,
+        390
+      ],
+      "scale": 0.5
+    },
+    "legacyRoot": [
+      "windstars.save.2",
+      "wind-stars-v1",
+      "windstars.backup.pre2",
+      "windstars.backup.import",
+      "windstars.wayfinding.1"
+    ],
+    "trialPrefix": "windstars.u01-copy-v2.",
+    "steps": [
+      {
+        "name": "old-package",
+        "version": 25,
+        "requested": 63,
+        "status": "PASS",
+        "trains": 0,
+        "restoreErrorM": 0.000425352099131267,
+        "metadataReads": 1,
+        "writes": [
+          "windstars.save.2",
+          "windstars.save.2",
+          "windstars.save.2"
+        ],
+        "oldSlotHashes": {
+          "windstars.save.2": "dd858fb9df0bd11abd48c4bd92be3fd73cb38543f9f2e67ef62c5ae5ee9e0715",
+          "wind-stars-v1": "022d71aa10ebd9f9fcb19afe1a22bf3ac3e2fac8539f762182a8ea7981040c72",
+          "windstars.backup.pre2": "8b0c9bab92b5772126a4a05b7ed4ff251c0e7b7ed20aaed38168e5b993ec3ba4",
+          "windstars.backup.import": "1bcf04e852c3716439e645f9afc42db50c675948765fa19f57216cd74e060cec",
+          "windstars.wayfinding.1": "f83be30066d08af066437408a351c1b1823d84380813d6d14a9a2fefec2ea185"
+        }
+      },
+      {
+        "name": "frozen-F-session-control",
+        "version": 26,
+        "requested": 73,
+        "status": "PASS",
+        "trains": 5,
+        "stars": 0,
+        "oldStars": 2,
+        "restoreErrorM": 240.62207882977233,
+        "regression": "B25 old slot intact but progress not loaded by frozen F",
+        "metadataReads": 1,
+        "writes": [],
+        "oldSlotHashes": {
+          "windstars.save.2": "dd858fb9df0bd11abd48c4bd92be3fd73cb38543f9f2e67ef62c5ae5ee9e0715",
+          "wind-stars-v1": "022d71aa10ebd9f9fcb19afe1a22bf3ac3e2fac8539f762182a8ea7981040c72",
+          "windstars.backup.pre2": "8b0c9bab92b5772126a4a05b7ed4ff251c0e7b7ed20aaed38168e5b993ec3ba4",
+          "windstars.backup.import": "1bcf04e852c3716439e645f9afc42db50c675948765fa19f57216cd74e060cec",
+          "windstars.wayfinding.1": "f83be30066d08af066437408a351c1b1823d84380813d6d14a9a2fefec2ea185"
+        }
+      },
+      {
+        "name": "first-copy",
+        "version": 26,
+        "requested": 73,
+        "status": "PASS",
+        "trains": 5,
+        "restoreErrorM": 0.037835982322693695,
+        "stars": 2,
+        "guide": "changed privately",
+        "walkedM": 0.5081075259426823,
+        "metadataReads": 1,
+        "writes": [
+          "windstars.u01-copy-v2.windstars.save.2",
+          "windstars.u01-copy-v2.windstars.save.2",
+          "windstars.u01-copy-v2.wind-stars-v1",
+          "windstars.u01-copy-v2.windstars.save.2",
+          "windstars.u01-copy-v2.wayfinding.1",
+          "windstars.u01-copy-v2.windstars.save.2"
+        ],
+        "exactInitialCopy": true,
+        "finalCopy": "5ae7cd488c7d37d15342e5625ae5ae9dd876f1010e47a67b031fcfc6a8f54cb2",
+        "oldSlotHashes": {
+          "windstars.save.2": "dd858fb9df0bd11abd48c4bd92be3fd73cb38543f9f2e67ef62c5ae5ee9e0715",
+          "wind-stars-v1": "022d71aa10ebd9f9fcb19afe1a22bf3ac3e2fac8539f762182a8ea7981040c72",
+          "windstars.backup.pre2": "8b0c9bab92b5772126a4a05b7ed4ff251c0e7b7ed20aaed38168e5b993ec3ba4",
+          "windstars.backup.import": "1bcf04e852c3716439e645f9afc42db50c675948765fa19f57216cd74e060cec",
+          "windstars.wayfinding.1": "f83be30066d08af066437408a351c1b1823d84380813d6d14a9a2fefec2ea185"
+        }
+      },
+      {
+        "name": "private-restart",
+        "version": 26,
+        "requested": 73,
+        "status": "PASS",
+        "trains": 5,
+        "guide": "restored privately",
+        "restoreErrorM": 0.00041269753308156897,
+        "distanceFromOldM": 0.5132981919103115,
+        "stars": 2,
+        "metadataReads": 1,
+        "writes": [
+          "windstars.u01-copy-v2.windstars.save.2",
+          "windstars.u01-copy-v2.windstars.save.2",
+          "windstars.u01-copy-v2.windstars.save.2",
+          "windstars.u01-copy-v2.windstars.save.2"
+        ],
+        "finalCopy": "1bf0e65cfc27107064a61b14bb13a0119f54e0d08473ffea3361966a13411b48",
+        "oldSlotHashes": {
+          "windstars.save.2": "dd858fb9df0bd11abd48c4bd92be3fd73cb38543f9f2e67ef62c5ae5ee9e0715",
+          "wind-stars-v1": "022d71aa10ebd9f9fcb19afe1a22bf3ac3e2fac8539f762182a8ea7981040c72",
+          "windstars.backup.pre2": "8b0c9bab92b5772126a4a05b7ed4ff251c0e7b7ed20aaed38168e5b993ec3ba4",
+          "windstars.backup.import": "1bcf04e852c3716439e645f9afc42db50c675948765fa19f57216cd74e060cec",
+          "windstars.wayfinding.1": "f83be30066d08af066437408a351c1b1823d84380813d6d14a9a2fefec2ea185"
+        }
+      },
+      {
+        "name": "broken-private-no-fallback",
+        "version": 26,
+        "requested": 5,
+        "status": "PASS",
+        "denied": "加载失败 · Error: 存档保护 · v2 格式或内容无效，未改写原进度",
+        "metadataReads": 0,
+        "writes": [],
+        "oldSlotHashes": {
+          "windstars.save.2": "dd858fb9df0bd11abd48c4bd92be3fd73cb38543f9f2e67ef62c5ae5ee9e0715",
+          "wind-stars-v1": "022d71aa10ebd9f9fcb19afe1a22bf3ac3e2fac8539f762182a8ea7981040c72",
+          "windstars.backup.pre2": "8b0c9bab92b5772126a4a05b7ed4ff251c0e7b7ed20aaed38168e5b993ec3ba4",
+          "windstars.backup.import": "1bcf04e852c3716439e645f9afc42db50c675948765fa19f57216cd74e060cec",
+          "windstars.wayfinding.1": "f83be30066d08af066437408a351c1b1823d84380813d6d14a9a2fefec2ea185"
+        }
+      },
+      {
+        "name": "broken-original-no-new-slot",
+        "version": 26,
+        "requested": 5,
+        "status": "PASS",
+        "denied": "加载失败 · Error: 存档保护 · v2 格式或内容无效，未改写原进度",
+        "metadataReads": 0,
+        "writes": [],
+        "oldSlotHashes": {
+          "windstars.save.2": "cbdf3b1f91ae32fe1ea292ac6cccf19222f97929f531523f0d15d885052c00c4",
+          "wind-stars-v1": "022d71aa10ebd9f9fcb19afe1a22bf3ac3e2fac8539f762182a8ea7981040c72",
+          "windstars.backup.pre2": "8b0c9bab92b5772126a4a05b7ed4ff251c0e7b7ed20aaed38168e5b993ec3ba4",
+          "windstars.backup.import": "1bcf04e852c3716439e645f9afc42db50c675948765fa19f57216cd74e060cec",
+          "windstars.wayfinding.1": "f83be30066d08af066437408a351c1b1823d84380813d6d14a9a2fefec2ea185"
+        }
+      },
+      {
+        "name": "unrestorable-original-no-reset",
+        "version": 26,
+        "requested": 73,
+        "status": "PASS",
+        "denied": "加载失败 · Error: 存档保护 · 无法还原原位置，未改写进度",
+        "metadataReads": 0,
+        "writes": [],
+        "oldSlotHashes": {
+          "windstars.save.2": "74368b84959ce2ce8a35e9dbbc366dfb703cd5d0b160bfead24685c97ab7086c",
+          "wind-stars-v1": "022d71aa10ebd9f9fcb19afe1a22bf3ac3e2fac8539f762182a8ea7981040c72",
+          "windstars.backup.pre2": "8b0c9bab92b5772126a4a05b7ed4ff251c0e7b7ed20aaed38168e5b993ec3ba4",
+          "windstars.backup.import": "1bcf04e852c3716439e645f9afc42db50c675948765fa19f57216cd74e060cec",
+          "windstars.wayfinding.1": "f83be30066d08af066437408a351c1b1823d84380813d6d14a9a2fefec2ea185"
+        }
+      }
+    ],
+    "release": "HOLD",
+    "signing": "NOT RUN",
+    "android": "NOT RUN",
+    "status": "PASS scoped copy; frozen F confirmed private/session-only HOLD",
+    "browser": "158.0.8127.0"
+  },
+  "blockers": [
+    "No signed app, package install, overlay, Android local storage, thermal, memory, touch or WebView results for this branch.",
+    "The original F settings and launcher remain unchanged; its save slot is session-only.",
+    "This one-way copy requires native compact v2 with no active external packs. It does not merge changes from later runs of the old app. Unknown positions and invalid records fail closed.",
+    "Original scene admission and release gates still apply. No real player data, keys or device here."
+  ],
+  "release": "HOLD",
+  "android": "NOT RUN",
+  "signing": "NOT RUN"
+}
