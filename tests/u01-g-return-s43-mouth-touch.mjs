@@ -111,7 +111,9 @@ const drive=async(key,pred,label,wait=480000)=>{
    const q=await waitState(q=>{
      if(obs.length%60===0)log(label+" progress",{q});
      if(pred(q))return true;
-     if(q.blocker&&q.sourceBlocker?.name!=="m02.jade-bank.old-closed-receiver"&&q.blocker!=="s43.test-reverse-needs-brake"&&q.blocker!=="s43.stop-select"&&q.blocker!=="s43.native-pin-or-support"&&q.blocker!=="s43.physical-end-buffer"&&q.v===0)
+     const expectedJadeCap=q.blocker==="m02.jade-mouth.physical-buffer"&&q.jade?.newCap===true&&
+       q.sourceBlocker?.name==="m02.return.jade-mouth.new-closed-stop"&&q.v===0&&q.s<q.jade.boundary-2;
+     if(q.blocker&&!expectedJadeCap&&q.sourceBlocker?.name!=="m02.jade-bank.old-closed-receiver"&&q.blocker!=="s43.test-reverse-needs-brake"&&q.blocker!=="s43.stop-select"&&q.blocker!=="s43.native-pin-or-support"&&q.blocker!=="s43.physical-end-buffer"&&q.v===0)
        throw Error("actual host obstruction "+JSON.stringify(q));
      return pred(q);
    },wait,label,obs);
