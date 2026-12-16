@@ -7,6 +7,7 @@ import type {RailEdge,RailVec} from "./rail-line";
 import {compileFixedRailLane} from "./rail-line";
 import {railFrame} from "./rail-volume";
 import type {RailRegionSpec} from "./rail-region";
+import valley from "../../studio/examples/m02/jade-s43-return-west-valley.candidate.json";
 import batch from "../../studio/examples/m02/jade-s43-return-batch-west.json";
 import {compileReturnFit,auditReturnRunningHeads,type BuiltReturnRun} from "./m02-return-seam";
 import {mountWorldRail,type WorldRailPlatform} from "./m02-world-ride";
@@ -15,7 +16,8 @@ import {prepareReturnMeshes,mountReturnMeshes,type ReturnMesh} from "./m02-retur
 type Host=Omit<Parameters<typeof mountWorldRail>[0],"spec"|"infrastructure">;
 type Dock={id:string;sM:number;side:1|-1;center:RailVec;parts:ReturnMesh[];floorIds:string[]};
 const dock=JSON.parse(import.meta.env.VITE_WS_M02_RETURN_DOCK??"null") as Dock|null;
-const cut=import.meta.env.VITE_WS_M02_RETURN_RAW!=="1",westEnabled=import.meta.env.VITE_WS_M02_RETURN_WEST==="1";
+const cut=import.meta.env.VITE_WS_M02_RETURN_RAW!=="1",westEnabled=import.meta.env.VITE_WS_M02_RETURN_WEST==="1",
+ valleyEnabled=import.meta.env.VITE_WS_M02_RETURN_VALLEY==="1";
 const id=raw.rail.id;
 if(import.meta.env.VITE_WS_M02_RETURN_SAMPLE!=="1"||raw.schema!=="windstars.m02.return.forge-bridge-portal.v1"||
  raw.rail.portsClosed!==true||raw.cut.triangles.length!==61||raw.cut.sceneryMove.length!==1||!dock)
@@ -34,9 +36,10 @@ if(cut){
  const positions=raw.cut.triangles.flatMap(r=>r.replaceWith.flat(2));
  replacement.push({id:"m02.return.refitted-surface",positions,indices:Array.from({length:positions.length/3},(_,i)=>i),color:0x665a50});
 }
-const westBatch=batch.westBridge;
+const westBatch=batch.westBridge,valleyBatch=valley.bridge;
+const valleyParts=valleyEnabled?valleyBatch.parts:[];
 const westParts=westEnabled?westBatch.parts:[];
-const parts=prepareReturnMeshes([...replacement,...[...raw.parts,...westParts].map(p=>({id:p.id,positions:p.vertices.flat(),indices:p.indices.flat(),color:colors[p.role]??0x67574a})),...pad.parts]);
+const parts=prepareReturnMeshes([...replacement,...[...raw.parts,...westParts,...valleyParts].map(p=>({id:p.id,positions:p.vertices.flat(),indices:p.indices.flat(),color:colors[p.role]??0x67574a})),...pad.parts]);
 const portalEdge={id:id+".sample",points:raw.rail.controls as unknown as RailEdge["points"]};
 const describe=(id:string,revision:number,sha:string,edges:readonly RailEdge[]):BuiltReturnRun=>({
  id,revision,gaugeM:1.06,geometrySha256:sha,mode:"ISOLATED_CONSTRUCTION",edges,
@@ -49,9 +52,15 @@ if(westEnabled&&(!cut||westBatch.portsClosed!==true||westBatch.sockets.some(s=>s
   throw Error("west return requires actual closed pinned steel");
 const fit=westEnabled?compileReturnFit(added,own,[{id:added.ends.end,revision:added.revision,geometrySha256:added.geometrySha256},
  {id:own.ends.start,revision:own.revision,geometrySha256:own.geometrySha256}]):null;
-const addM=fit?.before.lengthM??0;
+const extra=describe(valleyBatch.id,valleyBatch.revision,"5facea3abb9ea64946a540da6fd9d4b7fe66306dc7f3f2965092069c7c8c50d7",valleyBatch.edges as unknown as RailEdge[]);
+if(valleyEnabled&&(!westEnabled||valleyBatch.sockets.some(s=>s.permission!==false)||valleyBatch.sockets[1].id!==extra.ends.end||
+  valleyBatch.sockets[1].peer!==added.ends.start||valleyBatch.sockets[0].id!==extra.ends.start))
+ throw Error("west valley requires exact sealed second section and old Western span");
+const valleyFit=valleyEnabled?compileReturnFit(extra,added,[{id:extra.ends.end,revision:extra.revision,geometrySha256:extra.geometrySha256},
+ {id:added.ends.start,revision:added.revision,geometrySha256:added.geometrySha256}]):null;
+const valleyM=valleyFit?.before.lengthM??0,addM=(fit?.before.lengthM??0)+valleyM;
 const run:RailRegionSpec["runs"][number]={id,layer:"L0",gaugeM:raw.rail.gaugeM,direction:"both",maxGrade:.16,minRadiusM:6,
- edges:[...(westEnabled?added.edges:[]),portalEdge]};
+ edges:[...(valleyEnabled?extra.edges:[]),...(westEnabled?added.edges:[]),portalEdge]};
 const lane=compileFixedRailLane("main",run.edges,run.maxGrade,run.minRadiusM,0);
 const west:WorldRailPlatform={id:pad.id,title:"试车乘降台",sM:pad.sM+addM,side:pad.side,center:pad.center};
 const spec:RailRegionSpec={
@@ -76,7 +85,8 @@ export async function openM02WorldRail(host:Host){
  const {colliders}=mountReturnMeshes(host.scene,host.phys.world,parts);
  const mainTrack=["left-rail","right-rail"].map(p=>colliders.get(p)!);
  const nextTrack=westParts.filter(p=>p.role==="run-head").map(p=>colliders.get(p.id)!);
- const track=new Set([...mainTrack,...nextTrack]);
+ const farTrack=valleyParts.filter(p=>p.role==="running-head").map(p=>colliders.get(p.id)!);
+ const track=new Set([...mainTrack,...nextTrack,...farTrack]);
  const floors=new Map([[pad.id,new Set(pad.floorIds.map(p=>colliders.get(p)!))]]);
  if([...track,...floors.get(pad.id)!].some(c=>!c))throw Error("missing physical rail/dock");
  // The marked end barrier is actual Three geometry and a Rapier collider.
@@ -91,11 +101,15 @@ export async function openM02WorldRail(host:Host){
  const cap=lane.lengthM-1.72,buffer=mountEnd(lane.lengthM-.19,"east");
  const westBuffer=fit?mountEnd(.19,"west"):undefined;
  host.phys.world.updateSceneQueries();
- const ends={before:nextTrack,after:mainTrack};
- const seam=fit?{atM:addM,proof:()=>auditReturnRunningHeads(host.phys.world,fit,ends)}:undefined;
- if(seam&&!seam.proof().proved)throw Error("west return internal trial seam not seated in actual native world "+JSON.stringify(seam.proof()));
+ const seams=[
+  ...(fit?[{id:"west-to-portal",atM:addM,proof:()=>auditReturnRunningHeads(host.phys.world,fit,{before:nextTrack,after:mainTrack})}]:[]),
+  ...(valleyFit?[{id:"valley-to-west",atM:valleyM,proof:()=>auditReturnRunningHeads(host.phys.world,valleyFit,{before:farTrack,after:nextTrack})}]:[])
+ ];
+ for(const seam of seams){
+   const q=seam.proof();if(!q.proved)throw Error("return internal trial seam not seated "+seam.id+" "+JSON.stringify(q));
+ }
  host.canvas.dataset.m02ReturnSample=JSON.stringify({id,cut,triangles:cut?resetTriangles.length:0,meshes:parts.length,cap,
-  westCap:westBuffer?1.72:null,joinM:fit?addM:null,mechanicalExternalPorts:"CLOSED",closed:true,stone495:{visual:rock.visual,streamed:collider.translation()}});
+  westCap:westBuffer?1.72:null,joinM:fit?addM:null,valleyJoinM:valleyFit?valleyM:null,expectedHeads:track.size,mechanicalExternalPorts:"CLOSED",closed:true,stone495:{visual:rock.visual,streamed:collider.translation()}});
  return mountWorldRail({...host,spec,infrastructure:{platforms:[west],floors},closedSample:{endM:cap,buffer,track,
-  ...(westBuffer?{west:{endM:1.72,buffer:westBuffer}}:{}),seam}});
+  ...(westBuffer?{west:{endM:1.72,buffer:westBuffer}}:{}),seams,expectedHeads:2+(westEnabled?2:0)+(valleyEnabled?22:0)}});
 }

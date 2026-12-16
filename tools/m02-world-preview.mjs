@@ -84,7 +84,8 @@ try{
    ...(process.env.WS_U01_SIGHT==="1"?{riderSight:"seat-geometry-v1"}:{}),
    route:sha(read("studio/examples/m02/"+route)),surveyedWorks:sha(read("studio/examples/m02/"+works)),
    ...(returning?{returnSample:{closed:true,terrainCut:process.env.WS_M02_RETURN_RAW!=="1",geometry:sha(read("studio/examples/m02/jade-s43-return-bridge-portal.candidate.json")),
-    ...(process.env.WS_M02_RETURN_WEST==="1"?{westApproach:sha(read("studio/examples/m02/jade-s43-return-batch-west.json"))}:{}),dock:sha(read(process.env.WS_M02_RETURN_DOCK))}}:{}),
+    ...(process.env.WS_M02_RETURN_WEST==="1"?{westApproach:sha(read("studio/examples/m02/jade-s43-return-batch-west.json"))}:{}),
+    ...(process.env.WS_M02_RETURN_VALLEY==="1"?{valleyApproach:sha(read("studio/examples/m02/jade-s43-return-west-valley.candidate.json"))}:{}),dock:sha(read(process.env.WS_M02_RETURN_DOCK))}}:{}),
    ...(mode?{template:mode,obstruction:process.env.WS_M02_TEMPLATE_OBSTRUCTION==="1"}:through?{
     isolatedThrough:true,...(dual?{dual:true,jadeRoute,jadeWorks}:{}),originalRoute:sha(read("studio/examples/m02/creekwind-south.route.json")),
     originalWorks:sha(read("studio/examples/m02/creekwind-south.earthwork.json"))}:{})},

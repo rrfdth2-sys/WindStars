@@ -46,7 +46,7 @@ type Props={scene:T.Scene;phys:Physics;game:Adventure;hero:Character;spec:RailRe
   through?:{service:M02ThroughService;atlas:RailAtlas;selected:(fromM:number,toM:number,gate:M02MapGate)=>NonNullable<RailAtlasLive["selected"]>};
   infrastructure:WorldRailInfrastructure;save:()=>void;uiAvailable:()=>boolean;toast:(text:string)=>void;
   closedSample?:{endM:number;buffer:R.Collider;track:ReadonlySet<R.Collider>;
-    west?:{endM:number;buffer:R.Collider};seam?:{atM:number;proof:()=>{proved:boolean;checks:number;errorM:number;reason:string}}};
+    west?:{endM:number;buffer:R.Collider};expectedHeads:number;seams:readonly {id:string;atM:number;proof:()=>{proved:boolean;checks:number;errorM:number;reason:string}}[]};
   turnout?:InstalledS43;liftRide?:LiftRide; combined?:boolean;claimBlocked?:()=>boolean;vehicleId?:string;
   canvas:HTMLCanvasElement;clearFootInput:()=>void;seatedPhysics:(p:T.Vector3,t:number)=>void;releasePhysics:(p:T.Vector3)=>void};
 type PartCal=ReturnType<typeof railFrame>;
@@ -63,7 +63,7 @@ export async function mountWorldRail(o:Props){
   const sample=o.closedSample,lift=o.liftRide,berths=lift?.stops??through?.service.berths??spec.stops;
   if(!region||!compiled||spec.runs.length!==1||i.platforms.length<(sample?1:2)||i.platforms.length>12||
     i.platforms.length!==berths.length||new Set(i.platforms.map(p=>p.id)).size!==i.platforms.length||
-    spec.devices.length||sample&&(o.combined||lift||through||o.turnout||spec.links.length||i.platforms.length!==1||sample.track.size!==(sample.west?4:2))||!i.platforms.every(p=>i.floors.get(p.id)?.size))
+    spec.devices.length||sample&&(o.combined||lift||through||o.turnout||spec.links.length||i.platforms.length!==1||sample.track.size!==sample.expectedHeads||sample.expectedHeads<2||sample.track.size>36||sample.seams.length>2)||!i.platforms.every(p=>i.floors.get(p.id)?.size))
     throw Error("M02 actual route, supported stops and matching world index required");
   const liveRegion=region;
   const platforms=[...i.platforms].sort((a,b)=>a.sM-b.sM),west=platforms[0],east=platforms.at(-1)!;
@@ -224,6 +224,7 @@ export async function mountWorldRail(o:Props){
     auditHit={name:name??"legacy static collider",at:[pt.x,pt.y,pt.z],type:c.shapeType()};
     if(sample)canvas.dataset.m02ReturnBlocker=JSON.stringify({name:sampleBlocker(c)?.replace(/^m02\./,"")??auditHit.name,at:auditHit.at,type:auditHit.type});
   }
+  const sampleWitness=new Map<string,{railM:number;forward:number;reverse:number;native:{proved:boolean;checks:number;errorM:number;reason:string}}>();
   function query(a:number,b:number){
     const length=Math.abs(b-a),count=Math.max(1,Math.ceil(length/.26));
     // Stream the actual area using the same neighboring chunk policy even
@@ -242,10 +243,14 @@ export async function mountWorldRail(o:Props){
       }
     }
     if(sample){
-      const seam=sample.seam;
-      if(seam&&Math.max(a,b)>=seam.atM-1.7&&Math.min(a,b)<=seam.atM+1.7){
+      for(const seam of sample.seams)if(Math.max(a,b)>=seam.atM-1.7&&Math.min(a,b)<=seam.atM+1.7){
         const q=seam.proof();
         canvas.dataset.m02ReturnJoin=JSON.stringify(q);
+        const last=sampleWitness.get(seam.id)??{railM:seam.atM,forward:0,reverse:0,native:q};
+        last.native=q;
+        if(b>=a)last.forward++;else last.reverse++;
+        sampleWitness.set(seam.id,last);
+        canvas.dataset.m02ReturnJoins=JSON.stringify(Object.fromEntries(sampleWitness));
         if(!q.proved){
           const front=seam.atM-(b>=a?1:-1)*1.7;
           return {freeM:Math.max(0,Math.min(length,(front-a)*(b>=a?1:-1))),blockerId:"m02.return.uncommissioned-or-unlocked-seam"};

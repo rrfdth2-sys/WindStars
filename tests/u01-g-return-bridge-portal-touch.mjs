@@ -11,7 +11,7 @@ const [paths,districtFile,reportPath,dockFile]=process.argv.slice(2);
 assert(paths&&districtFile&&reportPath&&dockFile,"WEB DISTRICTS EVIDENCE_DIR required");
 const web=resolve(paths),out=resolve(reportPath),geo=resolve(districtFile),origin="https://appassets.androidplatform.net";
 const hash=b=>createHash("sha256").update(b).digest("hex");
-const dock=JSON.parse(read(dockFile)),negative=process.env.WS_RETURN_EXPECT_UNCUT==="1",western=process.env.WS_RETURN_EXPECT_WEST==="1";
+const dock=JSON.parse(read(dockFile)),negative=process.env.WS_RETURN_EXPECT_UNCUT==="1",valley=process.env.WS_RETURN_EXPECT_VALLEY==="1",western=valley||process.env.WS_RETURN_EXPECT_WEST==="1";
 const snapshot=JSON.parse(read(geo)),liftRide=true;
 mkdirSync(out,{recursive:true,mode:0o700});
 const files=readdirSync(web,{recursive:true}).sort().flatMap(name=>{const p=join(web,name);return statSync(p).isFile()?[{name,sha256:hash(read(p)),bytes:statSync(p).size}]:[]});
@@ -66,7 +66,7 @@ const saveKey="windstars.save.2",hold=ms=>new Promise(r=>setTimeout(r,ms));
 const state=()=>page.locator("#world").evaluate(c=>{
  const d=c.dataset, ary=k=>d[k]?.split(",").map(Number)??[];
  return {exitRefused:d.m02SampleExitRefused??null,sample:JSON.parse(d.m02ReturnSample??"null"),
-  read:JSON.parse(d.m02ReturnPhysical??"null"),hit:JSON.parse(d.m02ReturnBlocker??"null"),join:JSON.parse(d.m02ReturnJoin??"null"),camera:JSON.parse(d.m02ReturnCamera??"null"),s:+d.m02RailS,v:+d.m02Speed,p:ary("m02Player"),cart:ary("m02Cart"),
+  read:JSON.parse(d.m02ReturnPhysical??"null"),hit:JSON.parse(d.m02ReturnBlocker??"null"),join:JSON.parse(d.m02ReturnJoin??"null"),joins:JSON.parse(d.m02ReturnJoins??"null"),camera:JSON.parse(d.m02ReturnCamera??"null"),s:+d.m02RailS,v:+d.m02Speed,p:ary("m02Player"),cart:ary("m02Cart"),
   phase:d.m02RidePhase,board:d.m02CanBoard==="true",station:d.m02Station,ground:d.m02Feet==="true",
   collider:d.m02AvatarCollider==="true",queries:+d.m02Queries,revision:+d.m02RideRevision,
   actualFixedMotion:ary("m02RailMotion"),blocker:d.m02Blocker??null,label:document.querySelector("#m02-rail-controls output")?.textContent};
@@ -146,7 +146,8 @@ try{
  log("same-native-cart-boarded",seated);
  if(!western)assert(!await by("auto").isVisible(),"closed sample must not expose auto or new route");
  if(western){
-   assert(seated.sample.joinM>6.75&&seated.sample.joinM<6.77&&seated.s>seated.sample.joinM);
+   assert(seated.sample.joinM>(valley?21.51:6.75)&&seated.sample.joinM<(valley?21.55:6.77)&&seated.s>seated.sample.joinM);
+   if(valley)assert(seated.sample.valleyJoinM>14.75&&seated.sample.valleyJoinM<14.79);
    const stopped=await drive("back",q=>q.blocker==="m02.sample.physical-west-buffer"&&q.v===0,"west-approach-real-seam-to-physical-closure",260000);
    assert(stopped.s<3&&stopped.s>=stopped.sample.westCap&&stopped.sample.westCap+.85>=stopped.s);
    assert.equal(stopped.hit.name,"sample.physical-west-buffer");assert(stopped.join?.proved&&stopped.join.checks===16);
@@ -155,6 +156,10 @@ try{
    await by("auto").tap();
    const home=await drive("forward",q=>q.station===dock.id&&q.v===0,"same-train-manual-return-to-dry-test-pad",260000);
    assert(Math.abs(home.s-seated.s)<.05&&home.join.proved);
+   if(valley)for(const id of ["valley-to-west","west-to-portal"]){
+    const j=home.joins?.[id];
+    assert(j?.forward&&j?.reverse&&j?.native?.proved&&j.native.checks===16,JSON.stringify(home.joins));
+   }
    await by("exit").tap();
    const left=await waitState(q=>q.phase==="walk"&&q.collider&&q.ground,50000,"native safe dismount after west return");
    assert(Math.hypot(left.p[0]-dock.center[0],left.p[2]-dock.center[2])<.35);
