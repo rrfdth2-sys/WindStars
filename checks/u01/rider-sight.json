@@ -1,0 +1,421 @@
+{
+  "schema": "windstars.u01.seated-sight/1",
+  "status": "PASS scoped Jade visual correction and touch smoke",
+  "baseline": "8a968720494b3b92753459b4e4a50a7cdf8bd2fe",
+  "source": "234b9dc59b88befce09c1df23ac5657ecd13f4ed",
+  "original": {
+    "build": "5a100c8f91994579b19625a8838dcc858f847e8a76864bc25048dbc540826ca5",
+    "sha": "4d7c8bcdfa49ca62d0492465b92b38d216a767b8fc3f412dfbc1816f35efe6b1",
+    "precedingMotionS": 4.80148,
+    "caveat": "D asynchronous frame after the sample; moving-frame visual defect preserved. Not the static A/B pose."
+  },
+  "guards": {
+    "scope": "L0 opt-in, surveyed byte pins and reversible composition only",
+    "recovered": true,
+    "negative": [
+      "unknown selector",
+      "absent WS_U01_JOINT",
+      "absent WS_M02_DUAL",
+      "absent WS_M02_THROUGH",
+      "isolated layout mixed in",
+      "other sampled district",
+      "invalid extension selector",
+      "no parent service",
+      "camera unrecognized",
+      "camera outside private extension",
+      "absent terrain file",
+      "byte drift ridge-tide.manifest",
+      "byte drift north-ring.alignment",
+      "byte drift silver-ridge.route",
+      "byte drift silver-ridge.earthwork",
+      "byte drift tide-ledge.route",
+      "byte drift tide-ledge.earthwork",
+      "byte drift mirror-lake.route",
+      "byte drift mirror-lake.earthwork",
+      "byte drift north-ring.route",
+      "byte drift north-ring.earthwork"
+    ]
+  },
+  "geometry": {
+    "scope": "L1 geometry only, no wind shader or wall-clock GPU inference",
+    "tree": {
+      "x": 171.47149,
+      "y": 7.9,
+      "z": 207.77557,
+      "size": 0.64935,
+      "angle": 4.92143,
+      "glb": "1ae7b576bf0bad72e76cbbf9d21495ce4d9c44ecb9ace35147c08908e61c63ed"
+    },
+    "witness": {
+      "s": 4.801484180845278,
+      "range": 3.5407125477214088,
+      "hits": 21,
+      "blocked": false,
+      "unresolved": 0,
+      "material": "Bark_NormalTree"
+    },
+    "samples": 161,
+    "hitSamples": 69,
+    "after": 0,
+    "start": {
+      "s": 3.6,
+      "range": 3.541044797015159,
+      "hits": 4,
+      "blocked": false,
+      "unresolved": 0,
+      "material": "Leaves_NormalTree"
+    },
+    "recovered": {
+      "s": 10,
+      "range": 6.25,
+      "hits": 0,
+      "blocked": false,
+      "unresolved": 0,
+      "material": ""
+    },
+    "controls": [
+      "turned away",
+      "wall in front",
+      "hidden LOD",
+      "reset",
+      "same instance transforms"
+    ]
+  },
+  "builder": {
+    "scope": "ISOLATED WEB ONLY",
+    "source": {
+      "world": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+      "earlierWeb": "7018579ea37abc4e4d3e8cd30276fe41e3ceaf8f12e7c5b17925ddaa158d92d7",
+      "surfaceFlora": "6dfcb5e33583a30bc7e730e3010c4a9a2188f3e94e620caf76ce272f26685b5c",
+      "regional": [
+        {
+          "name": "silver-ridge",
+          "route": "4575829d42b1f5e907e7481d341862c3d6d603ab59cb23cff1e381ff77c0d8bd",
+          "works": "6f4f2e822186d2f44fc1de758a146deac5218f05c7d29280ccdf6d619ab469f8"
+        },
+        {
+          "name": "tide-ledge",
+          "route": "53a7fa6607fdf330342622121c2a575f4d151f1fd4c7330f3473d2365d24e03a",
+          "works": "6e5efc8b96ac8943ec52e14968069367bb878d0ecfd60e190cab05b3f8d0413f"
+        },
+        {
+          "name": "mirror-lake",
+          "route": "04539160a7ba680648ff5739af9801cdfe24e62e8e6c7c9f17ac0439ced94819",
+          "works": "7998abd951289231f86cd5310e8d29a09c944b45cfa069e0f65e66529d965e3c"
+        },
+        {
+          "name": "north-ring",
+          "route": "5e08e8a45c119bc504e4bc6337ba77643cb8bb231f7d53931d77a137e4874095",
+          "works": "1fe7875e4e06bc079d462e249deab4c7f5930d7054482410c1b1270bb2f2c42b",
+          "alignment": "e0faaec08b8e53439fb3c2e575391f8aef0e030e57b03bb22d889423c609d706"
+        }
+      ],
+      "riderSight": "seat-geometry-v1",
+      "route": "38688031419c1266e03eb84ab7a70798e562a23efe082bebdae180f27cfdde1e",
+      "surveyedWorks": "71a327b36555d3aeaa1c454c524d175e66b63a0b9398a961216e738c8d71f1b2",
+      "isolatedThrough": true,
+      "dual": true,
+      "jadeRoute": "237d6e3c65f05d909bd05c1368dfd6e29682e9cdbc2180e6f21c576946f86f9a",
+      "jadeWorks": "43150d9fe463c9d71f8a05d5b0ef62fc655a1ddd002aa56d54c7ecd50b81b4d3",
+      "originalRoute": "01af9ed62078c029e11bfd8a07ad72c369e1d1c43675b3fe5d9fff90faa91c0f",
+      "originalWorks": "608833946ec505734f42bc4bec630bf36076318c0095e8411c67459154be0c6f"
+    },
+    "result": {
+      "files": 81,
+      "bytes": 21004307,
+      "sha256": "e100ddf918718ae1a11a2b06ad61d23a953f39cbe2b0480f9bcd6ef553729a05"
+    },
+    "android": "NOT RUN",
+    "signing": "NOT RUN"
+  },
+  "scopeSHA": "9c40149e9b6ec6454625dba9de40face7c5cff94508ed3c331417186de037dea",
+  "baseWeb": {
+    "files": 81,
+    "bytes": 21002639,
+    "sha256": "01e1b6a20eed144dee907e8d14779dc732e1dbf5c82a3185944686a56da94094"
+  },
+  "deltaBytes": 1668,
+  "serviceCount": 5,
+  "layerCounts": {
+    "L0": {
+      "stops": 10,
+      "spans": 21,
+      "vehicles": 4,
+      "lengthM": 237.57393736751547
+    },
+    "L-2": {
+      "stops": 2,
+      "spans": 1,
+      "vehicles": 1,
+      "lengthM": 14
+    }
+  },
+  "visualCheck": "Same stationary seat: control foliage occupies most of the upper-right view. F reveals the rider, opposite bank, sign and trees while leaving leaves at the frame edge. Same foot pose: unchanged framing; independent weather/animation, not byte-identical frames.",
+  "traces": [
+    {
+      "mode": "base",
+      "source": {
+        "terrain": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+        "route": "38688031419c1266e03eb84ab7a70798e562a23efe082bebdae180f27cfdde1e",
+        "earthwork": "71a327b36555d3aeaa1c454c524d175e66b63a0b9398a961216e738c8d71f1b2",
+        "web": "23d4c03349aa3c586fe26c030e662b64c02379fd3392b5c9279779e39e6e94af",
+        "files": 81,
+        "bytes": 21002639,
+        "firstLineRoute": "01af9ed62078c029e11bfd8a07ad72c369e1d1c43675b3fe5d9fff90faa91c0f",
+        "firstLineWorks": "608833946ec505734f42bc4bec630bf36076318c0095e8411c67459154be0c6f",
+        "jadeRoute": "237d6e3c65f05d909bd05c1368dfd6e29682e9cdbc2180e6f21c576946f86f9a",
+        "jadeWorks": "43150d9fe463c9d71f8a05d5b0ef62fc655a1ddd002aa56d54c7ecd50b81b4d3",
+        "north": {
+          "name": "north-ring",
+          "route": "5e08e8a45c119bc504e4bc6337ba77643cb8bb231f7d53931d77a137e4874095",
+          "works": "1fe7875e4e06bc079d462e249deab4c7f5930d7054482410c1b1270bb2f2c42b",
+          "alignment": "e0faaec08b8e53439fb3c2e575391f8aef0e030e57b03bb22d889423c609d706"
+        },
+        "canonicalSHA256": "01e1b6a20eed144dee907e8d14779dc732e1dbf5c82a3185944686a56da94094",
+        "localService": "m02.jade-south",
+        "scenery": "6dfcb5e33583a30bc7e730e3010c4a9a2188f3e94e620caf76ce272f26685b5c",
+        "harness": "1ec320b105f08f4240990d96ab94b4f2f8d4e38447cb5c7b0c2b925244e23923",
+        "localRegion": "237d6e3c65f05d909bd05c1368dfd6e29682e9cdbc2180e6f21c576946f86f9a",
+        "localEarthwork": "43150d9fe463c9d71f8a05d5b0ef62fc655a1ddd002aa56d54c7ecd50b81b4d3"
+      },
+      "receiptSHA": "a5919ffd741d9bd675fe86065f368bdce83eb99d27b8118a8e740ade5638e730",
+      "renderer": "Chromium ANGLE SwiftShader",
+      "client": "158.0.8127.0",
+      "walkingSamples": 42,
+      "motionSamples": 262,
+      "observation": [
+        {
+          "name": "foot",
+          "p": [
+            165.38,
+            8.0671,
+            196
+          ],
+          "cart": [
+            240.85101,
+            23.74,
+            137.78442
+          ],
+          "s": 3.6,
+          "v": 0,
+          "phase": "walk",
+          "view": null
+        },
+        {
+          "name": "seat",
+          "p": [
+            170.42,
+            9.119,
+            204.4
+          ],
+          "cart": [
+            170.6,
+            8.12,
+            204.4
+          ],
+          "s": 3.6,
+          "v": 0,
+          "phase": "ride",
+          "view": null
+        },
+        {
+          "name": "clear",
+          "p": [
+            178.17685,
+            9.119,
+            204.4
+          ],
+          "cart": [
+            178.35685,
+            8.12,
+            204.4
+          ],
+          "s": 11.35685,
+          "v": 3.1,
+          "phase": "ride",
+          "view": null
+        }
+      ],
+      "movingS": 4.7744,
+      "cancelS": 25.40932,
+      "otherIdle": [
+        [
+          "m02.creekwind-south",
+          3.6,
+          0,
+          0
+        ],
+        [
+          "m02.silver-ridge",
+          3.6,
+          0,
+          0
+        ],
+        [
+          "m02.tide-ledge",
+          1.8,
+          0,
+          0
+        ],
+        [
+          "m02.north-ring",
+          3.6,
+          0,
+          0
+        ]
+      ],
+      "layer": "10/21/4",
+      "save": "PASS original v2 slots unchanged; current native berth region and L0",
+      "savedRegion": "windstars.base.network.jade-valley",
+      "snapshots": {
+        "sight-foot": "5d32afddbc299d8b8a6097d62674760b8923c000c0b227ed0f4b7da8e8daa96e",
+        "sight-seat": "c19ab0e2b106cab4a0d9f508587ca1425d65356eb44ba6b34547377f5aaeb69d",
+        "sight-clear": "ba871025128aeabbb74a5226ccf08a3ee2404d990b3e22b0cf4cf64e10711c19",
+        "jade-south-active": "67b9996ab03ff82b385539e376208ac0aa769c8264e5693a44d1827179ef2001",
+        "jade-south-atlas": "6d0d20a81e14bdea765819c5372f301e1ed68c52de317b60321b14d424648d27"
+      }
+    },
+    {
+      "mode": "fixed",
+      "source": {
+        "terrain": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+        "route": "38688031419c1266e03eb84ab7a70798e562a23efe082bebdae180f27cfdde1e",
+        "earthwork": "71a327b36555d3aeaa1c454c524d175e66b63a0b9398a961216e738c8d71f1b2",
+        "web": "96c6f30e936d98394396d7c317531eb9b1173d3babfcab49f482abf0f65790c9",
+        "files": 81,
+        "bytes": 21004307,
+        "firstLineRoute": "01af9ed62078c029e11bfd8a07ad72c369e1d1c43675b3fe5d9fff90faa91c0f",
+        "firstLineWorks": "608833946ec505734f42bc4bec630bf36076318c0095e8411c67459154be0c6f",
+        "jadeRoute": "237d6e3c65f05d909bd05c1368dfd6e29682e9cdbc2180e6f21c576946f86f9a",
+        "jadeWorks": "43150d9fe463c9d71f8a05d5b0ef62fc655a1ddd002aa56d54c7ecd50b81b4d3",
+        "north": {
+          "name": "north-ring",
+          "route": "5e08e8a45c119bc504e4bc6337ba77643cb8bb231f7d53931d77a137e4874095",
+          "works": "1fe7875e4e06bc079d462e249deab4c7f5930d7054482410c1b1270bb2f2c42b",
+          "alignment": "e0faaec08b8e53439fb3c2e575391f8aef0e030e57b03bb22d889423c609d706"
+        },
+        "canonicalSHA256": "e100ddf918718ae1a11a2b06ad61d23a953f39cbe2b0480f9bcd6ef553729a05",
+        "localService": "m02.jade-south",
+        "scenery": "6dfcb5e33583a30bc7e730e3010c4a9a2188f3e94e620caf76ce272f26685b5c",
+        "harness": "1ec320b105f08f4240990d96ab94b4f2f8d4e38447cb5c7b0c2b925244e23923",
+        "localRegion": "237d6e3c65f05d909bd05c1368dfd6e29682e9cdbc2180e6f21c576946f86f9a",
+        "localEarthwork": "43150d9fe463c9d71f8a05d5b0ef62fc655a1ddd002aa56d54c7ecd50b81b4d3"
+      },
+      "receiptSHA": "63f00edd8fc562b165b53d86093550a6b2ac122c8a0b7c0a6a81307acb6b93d3",
+      "renderer": "Chromium ANGLE SwiftShader",
+      "client": "158.0.8127.0",
+      "walkingSamples": 48,
+      "motionSamples": 139,
+      "observation": [
+        {
+          "name": "foot",
+          "p": [
+            165.38,
+            8.0671,
+            196
+          ],
+          "cart": [
+            240.85101,
+            23.74,
+            137.78442
+          ],
+          "s": 3.6,
+          "v": 0,
+          "phase": "walk",
+          "view": null
+        },
+        {
+          "name": "seat",
+          "p": [
+            170.42,
+            9.119,
+            204.4
+          ],
+          "cart": [
+            170.6,
+            8.12,
+            204.4
+          ],
+          "s": 3.6,
+          "v": 0,
+          "phase": "ride",
+          "view": {
+            "hits": 4,
+            "candidates": 2,
+            "baseM": 6.25,
+            "rangeM": 3.541044797015159,
+            "material": "Leaves_NormalTree",
+            "blocked": false
+          }
+        },
+        {
+          "name": "clear",
+          "p": [
+            178.28007,
+            9.119,
+            204.4
+          ],
+          "cart": [
+            178.46007,
+            8.12,
+            204.4
+          ],
+          "s": 11.46007,
+          "v": 3.1,
+          "phase": "ride",
+          "view": {
+            "hits": 0,
+            "candidates": 4,
+            "baseM": 6.25,
+            "rangeM": 6.25,
+            "material": "",
+            "blocked": false
+          }
+        }
+      ],
+      "movingS": 4.7744,
+      "cancelS": 26.04718,
+      "otherIdle": [
+        [
+          "m02.creekwind-south",
+          3.6,
+          0,
+          0
+        ],
+        [
+          "m02.silver-ridge",
+          3.6,
+          0,
+          0
+        ],
+        [
+          "m02.tide-ledge",
+          1.8,
+          0,
+          0
+        ],
+        [
+          "m02.north-ring",
+          3.6,
+          0,
+          0
+        ]
+      ],
+      "layer": "10/21/4",
+      "save": "PASS original v2 slots unchanged; current native berth region and L0",
+      "savedRegion": "windstars.base.network.jade-valley",
+      "snapshots": {
+        "sight-foot": "a3fdd2dfdc2c1b97857aeb8601592dd0db68d1fbbf252e8e5eff8b7ffa6d42c3",
+        "sight-seat": "543f20768c5a18cd2106aae2c8c0156cd314e1d0cb9e2d452130261610431a3f",
+        "sight-clear": "4b3ccecd46d7349c3359252dba4281a3165be16e3df0ca0c7d5c5fb8fe2ebe18",
+        "jade-south-active": "5f0e655caa235e94ef327ab23a444a6bd872cb9260daa020b5b4a70a66125dcb",
+        "jade-south-atlas": "ccd85e0c856122a7df55d5fd782b2d1859d10480eb194cbe53261174ba23ed56"
+      }
+    }
+  ],
+  "negative": [],
+  "scope": "E/F cold boots with a v2 fixture, same on-foot and stationary seated positions; later moving frames only test recovery. No shader/wind or whole-route occlusion guarantee. No release, hardware or throughput claim.",
+  "android": "NOT RUN",
+  "release": "HOLD",
+  "signing": "NOT RUN"
+}

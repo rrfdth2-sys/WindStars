@@ -13,7 +13,12 @@ const regional=scope.railway.services===5;
 assert(regional||scope.railway.services===2);
 const required=regional?['ravine','river','mine']:['before','ravine','river','mine'],recent=new Map();
 const ids=['m02.creekwind-south','m02.jade-south'];
-if(regional)ids.push('m02.silver-ridge','m02.tide-ledge','m02.mirror-lake');
+if(regional){
+ const north=scope.railway.replacesService==='m02.mirror-lake';
+ assert.deepEqual(scope.railway.regions.slice(3).map(q=>q.region),
+   ['m02.silver-ridge','m02.tide-ledge','m02.mirror-lake',...(north?['m02.north-ring']:[])]);
+ ids.push('m02.silver-ridge','m02.tide-ledge',north?'m02.north-ring':'m02.mirror-lake');
+}
 const idle=ids.map(id=>[id,id==='m02.tide-ledge'?1.8:3.6,0,0]);
 const proof={schema:'windstars.u01.world-touch/1',status:'HOLD',scope:sha(read(scopeFile)),web:scope.web,
  method:'Independent old-v2 synthetic cold starts, original production origin, real browser touch. Separate areas, not one continuous trip. Wall times shared CPU SwiftShader only, not a device benchmark.',
@@ -51,7 +56,10 @@ for(const dir of runs){
   // Keep the original comparison replayable; never transfer its evidence to a different build.
   const originalAB=data.joint==='53448e91170cd93c92feb673b016e7c00b3c43a73f37967cfb64786afb596a1a'&&
     data.harness==='5d2c9c4c05740df6714cd828fa7b80f480b28247bf27aecfd6d0ddd8b2d85f9a';
-  if(!originalAB)assert.equal(data.harness,activeHash);
+  const originalD=data.joint==='5a100c8f91994579b19625a8838dcc858f847e8a76864bc25048dbc540826ca5'&&
+    data.harness==='8b57653e88e6f035db7f8df8bb53e58b7d978adf7ecf78b48e44282a5f1218a0'&&
+    test.sha256==='7141b1eaf1e8077b2ee242862e904f5445053b58e6786efcd3594b5a3b69e04c';
+  if(!originalAB&&!originalD)assert.equal(data.harness,activeHash);
   assert.equal(legacyUnchanged,true);assert.deepEqual(errors,[]);
   assert(v.served.includes('scenery.glb')&&v.served.includes('liora.glb'));
   for(const o of v.observations)assert.deepEqual(o.trains,key==='before'||key==='shelfBefore'?idle.slice(0,2):idle);

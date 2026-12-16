@@ -528,3 +528,9 @@ or an Android benchmark. Old-map B24 geometry and storage untouched.
 - 地表 10 站 / 21 边 / 4 车，L−2 为 2 / 1 / 1。只跑本变化所及的单车三站联验；其他四车静止。19 条组合门禁负例，两种跨缝路权与通行逻辑用 node tests/m02-through-service.mjs OUT.json（北环额外 --north-ring）单独验证。恢复 D 应使用 60b317953f62ccfe05c1bb086c79efc83e99848a；关闭新开关可停用西延，但不冒充字节一致的回滚。
 - 同一生产 Web 首次因单车观察器匹配了 5 个自动驾驶控件而 HOLD；未改游戏，仅测试限定唯一可见控件后重放。真实触屏由旧路走上北环望湖站，发车，查看无第二条高亮线路的原大地图，不停靠通过镜月北岸，浮岛湾落客后离开站台至东侧旱岸。站心间 77.493m，不等于全线 84.693m。原存档槽和原候选旧槽未变；本次不含反向直达、Android、签发、玉谷遮挡修复。
 - 构建清单 checks/u01/scope-e.json，联测及首次 HOLD 见 checks/u01/north-touch.json。E 的入口在 D 的脚本上新增 WS_U01_REGIONAL_TEST=north-ring。用 node tools/u01-north-receipt.mjs "$OUT" NEW.json "$OUT"/{e1,e2}-north 复核真实回执和原图 SHA。
+
+### U01 F | 玉谷乘车遮挡与静止旧档回归（只限独立 Web）
+- 入口为 E 加 WS_U01_SIGHT=1，运行源码 234b9dc59b88befce09c1df23ac5657ecd13f4ed。关闭此项回退 E。新增 1,668 字节，保持原 68 项非分包资源、地形、5 辆车、12 站、251.57394 米、溪风村附加 33 株/0 新模型、41 份私有文件未正式准入。不是全网互通。
+- 保存 D 行进遮挡原始负例。E 和 F 的相同静止座位 s=3.600m 对比：F 命中 4 个真实树叶面，视距由 6.25m 缩至 3.541m；过树后 s=11.460m 实际恢复 6.25m。未动树、未改碰撞、未让树永久透明。原走路相机未介入；当班车辆巡航、开关地图并取消至停止，其他四车未动。非全线、非全气候验证。
+- F 同一生产 Web（81 份 21,004,307B）三组独立 v2 旧档：桥下触屏潜游 4.151m；L−1 走 1.156m 后重载；碧峡换档位最大偏移 5.49mm、重载误差 1.43mm，实测蓄力松手及飞行攻击下落 13.113m。非乘坐观察未触发树遮挡修正。原槽不改。Web 原生版本接口返回 404，正确显示不可用，不能据此宣称 Android 兼容。
+- 见 checks/u01/{scope-f,rider-sight,player-f}.json。沿用 D/E 的 m02-world-ride，WS_U01_REGIONAL_TEST=jade-south 加 WS_U01_SIGHT_TEST=base（E）或 fixed（F）。node tools/u01-sight-receipt.mjs "$OUT" NEW.json "$OUT"/f1-control "$OUT"/f2-fixed。原双线、D 观察结果哈希逐份重放一致，D 原始数据冒充 F 已被拒绝。手机/持久存档迁移/签发未执行。

@@ -23,9 +23,11 @@ assert.equal(hash(JSON.stringify(original)),'723648a28903c94410a15db8407e0b27496
 const receipt=JSON.parse(read(candidate+'.receipt.json'));
 assert.equal(hash(JSON.stringify(joint)),receipt.result.sha256);
 const regional=Array.isArray(receipt.source.regional);
-if(regional)assert.deepEqual(receipt.source.regional.map(q=>q.name),['silver-ridge','tide-ledge','mirror-lake']);
+const north=regional&&receipt.source.regional.at(-1)?.name==='north-ring';
+if(regional)assert.deepEqual(receipt.source.regional.map(q=>q.name),
+  ['silver-ridge','tide-ledge','mirror-lake',...(north?['north-ring']:[])]);
 const idle=[['m02.creekwind-south',3.6,0,0],['m02.jade-south',3.6,0,0]];
-const extra=[['m02.silver-ridge',3.6,0,0],['m02.tide-ledge',1.8,0,0],['m02.mirror-lake',3.6,0,0]];
+const extra=[['m02.silver-ridge',3.6,0,0],['m02.tide-ledge',1.8,0,0],[north?'m02.north-ring':'m02.mirror-lake',3.6,0,0]];
 assert.deepEqual(stock(original),stock(joint));
 const field=read(districtFile);
 assert.equal(hash(field),'5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4');
@@ -79,11 +81,11 @@ const run=async key=>{
   return {p:d.m02Player.split(',').map(Number),rail:d.m02DualActive,phase:d.m02RidePhase,
    touchable:d.m02AvatarCollider==='true',grounded:d.m02Feet==='true',trains:JSON.parse(d.m02DualTrains),
    name:s('name'),height:s('en'),mode:s('run'),jump:s('jump'),charged:document.getElementById('attack').classList.contains('sword-ready'),
-   perf:s('perf'),ready:document.body.dataset.ready,dev:typeof window.debug,webgl:!!w.getContext('webgl2'),canvas:[w.width,w.height]};
+   riderSight:w.dataset.u01RiderSight??null,perf:s('perf'),ready:document.body.dataset.ready,dev:typeof window.debug,webgl:!!w.getContext('webgl2'),canvas:[w.width,w.height]};
  });
  const observe=async label=>{
   const r=await readState();assert.equal(r.dev,'undefined');assert.equal(r.ready,'1');assert(r.webgl&&r.touchable&&r.phase==='walk');
-  assert.equal(r.rail,'');assert.deepEqual(r.trains,regional&&!old?[...idle,...extra]:idle);
+  assert.equal(r.rail,'');assert.equal(r.riderSight,null);assert.deepEqual(r.trains,regional&&!old?[...idle,...extra]:idle);
   row.observations.push({label,...r});flush();console.log(key,label,r.p,r.mode,r.height);return r;
  };
  const snap=async label=>{
