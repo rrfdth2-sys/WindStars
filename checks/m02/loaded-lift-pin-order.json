@@ -336,7 +336,20 @@
     "node tests/m02-lift-dock-window.mjs",
     "node tests/m02-lift-manual-link.mjs"
   ],
-  "productionHostRecheck": "PENDING",
+  "productionHostRecheck": {
+    "status": "PASS",
+    "scope": "existing game production WebGL real touch, same cart and avatar up/down and both actual rail exits; full Meadow viaduct is frozen earlier evidence",
+    "sourceCommit": "99f900d5fa2cd50c52c8c1b441a4b904dd865d1c",
+    "web": {
+      "files": 77,
+      "bytes": 20934480,
+      "sha256": "19c284f9ce264d5b7dea6d93643a8a23d6f16672d4ac7d7a0a82f25fbe837a49"
+    },
+    "rawReceiptSha256": "8a1e31f8737c11469cc1f7141b6b06f5fa3c7edc846be8412a67520b4adc9963",
+    "movingTicksWithLivePinReadback": 2168,
+    "movingTicksWithExtendedPin": 0,
+    "pageErrors": 0
+  },
   "U01DefaultMount": "CLOSED",
   "APK": "NOT RUN"
 }

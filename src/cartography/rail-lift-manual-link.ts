@@ -11,10 +11,10 @@ export type ManualLiftLink=Readonly<{
  geometryFingerprint:string;gaugeM:number;strokeM:number;
  chartMarker:Readonly<{layer:"L0";xz:readonly [number,number]}>;
  low:Endpoint;high:Endpoint;
- evidence:Readonly<{twoWayShaftAndJade:string;eastMeadowBothDirections:string;automatic:"NOT RUN"}>;
+ evidence:Readonly<{twoWayShaftAndJade:string;eastMeadowBothDirections:string;pinTimingMechanismCommit:string;automatic:"NOT RUN"}>;
 }>;
 type LocalLease=Readonly<{
- nowTick:number;geometryFingerprint:string;cartId:string;occupiedReady:boolean;
+ nowTick:number;geometryFingerprint:string;pinTimingMechanismCommit:string;cartId:string;occupiedReady:boolean;
  sourceRegionReady:boolean;receivingRegionReady:boolean;
  // Project only from native device.permitted(currentSide,currentTick).
  departure:{landing:Side;tick:number;liftId:string}|null;
@@ -35,7 +35,7 @@ export function checkManualLiftLink(link:ManualLiftLink){
  if(link.schema!=="windstars.rail.manual-mechanical-transfer.v1"||link.scope!=="isolated-M02-U01"||
    link.world!=="windstars"||link.policy!=="explicit-manual"||link.registration!=="disabled-by-default"||
    !id(link.id)||!id(link.deviceId)||!/^[0-9a-f]{64}$/.test(link.geometryFingerprint)||
-   ![link.evidence.twoWayShaftAndJade,link.evidence.eastMeadowBothDirections].every(v=>/^[0-9a-f]{40}$/.test(v))||
+   ![link.evidence.twoWayShaftAndJade,link.evidence.eastMeadowBothDirections,link.evidence.pinTimingMechanismCommit].every(v=>/^[0-9a-f]{40}$/.test(v))||
    link.evidence.automatic!=="NOT RUN"||!finite(link.gaugeM)||link.gaugeM<.5||link.gaugeM>1.6||
    !finite(link.strokeM)||link.strokeM<1.6||link.strokeM>24||
    c.layer!=="L0"||c.xz.length!==2||!c.xz.every(finite)||
@@ -62,7 +62,8 @@ export function bindManualLiftRequest(link:ManualLiftLink,host:LiftHost|null,ena
     q.tick<=lastAccepted||q.from!=="low"&&q.from!=="high"||q.to!==(q.from==="low"?"high":"low"))
       return "REJECTED" as const;
   const actual=host.read(),departure=actual?.departure;
-  if(!actual||actual.nowTick!==q.tick||actual.geometryFingerprint!==link.geometryFingerprint||actual.cartId!==q.cartId||
+  if(!actual||actual.nowTick!==q.tick||actual.geometryFingerprint!==link.geometryFingerprint||
+    actual.pinTimingMechanismCommit!==link.evidence.pinTimingMechanismCommit||actual.cartId!==q.cartId||
     actual.occupiedReady!==true||actual.sourceRegionReady!==true||actual.receivingRegionReady!==true||
     !departure||departure.liftId!==link.deviceId||departure.landing!==q.from||departure.tick!==q.tick)
       return "REJECTED" as const;
