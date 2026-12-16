@@ -2,6 +2,12 @@
 
 ## 最新跨会话交接 · 2026-12-13（优先于下文历史）
 
+### M02 回程西链结构接齐，仍按真碰撞拦车 · 2026-12-16 23:40 UTC+8
+玉谷西门户[三缝同车往返 6dd1c88](https://github.com/rrfdth2-sys/WindStars/commit/6dd1c88c882694747ac85888b932152fb07aca18)：三批20.294m结构、车心可驶约16.636m，旧岸走到旧台、触屏同车往返并安全下车。保真实前挡，后方原树490未移且真实扫掠可拦。中段12.661m出洞、23.500m续入岩均隔离候选。向玉谷岩跨16.629m、西折82.252m、[末段54.508m结构接合 c474050](https://github.com/rrfdth2-sys/WindStars/commit/c47405003771674af32e4848df339c2c91d87be7) 联成[12来源、227.837m、11个几何接缝 ab758db](https://github.com/rrfdth2-sys/WindStars/commit/ab758db765cf839772195e99ec525249d4f38337)。这仅是编译隔离几何，不加成通车。原八段同世界大包络2类61碰a2c756d，调竖曲及短洞侧壁后[同验1668双向姿零碰890540d](https://github.com/rrfdth2-sys/WindStars/commit/890540da7904860e3d82aedeb80cb389f22c2ae6)；其试验不含原实景树，不能代替生产，原挡保留、原松绕行与排水仍待。本轮两轨面缺件负例、旧岩未切负例均留。
+东端[护田新增15.504m生产Web双向 952e7ef](https://github.com/rrfdth2-sys/WindStars/commit/952e7ef896c42f88a7f134797fe18ef3c835469a)，同车越4真缝、真挡拒下。修了共享数字里程错误套用旧主线门/停靠：按实际边归属。原S43与扩展包同点复现主线撞原西支钢轨（锁MAIN仍真），是既有HOLD，不减碰撞。井场桥原34坏斜桁生产真实拒启；Rev2保持真几何并通过[原步道桥下实际触屏往返 3043f52](https://github.com/rrfdth2-sys/WindStars/commit/3043f522b9b78e31b078f9015339492e90c34b0c)，桥上真过缝但近末端撞[原可进阁楼屋面36号件 ec2aabd](https://github.com/rrfdth2-sys/WindStars/commit/ec2aabdcb7cf5c1c85c93813aaf1c1321ee2026b)，原屋不得动，桥仍HOLD。
+[同车真实闭环验收门 0a238e2](https://github.com/rrfdth2-sys/WindStars/commit/0a238e2dfea37ffd1a55e53510ad9f63f653e210)严格TS+24隔离测试。稳定有向边、实际锁、实测几何和同车同点停车必须齐全，拒原路倒回、陈旧反馈、错向/零跳；合成对照非实际试车。19.73m单升降仅真手动，自动跨层未运行；跨区实际闭环0，未开边，未签，B25/default G/真实旧档不动。
+U01 并行：[G15一组原庭院柴堆 811b71d](https://github.com/rrfdth2-sys/WindStars/commit/811b71d54f0bee1e88be76a13f4232b02ef40fd5)，对照/新候选触屏7.924/8.054m全接地，+1绘制+108面、0新碰撞；旧档与五车不改，关闭可逐字节恢复原G。下一批同候选合G田缘/F08/G15，不以三独立测试冒充联合通过，Android仍未测。
+
 ### M02 331米回程首批双向实车 · 2026-12-16 22:40 UTC+8
 先验[最难桥隧样段 e563c7d](https://github.com/rrfdth2-sys/WindStars/commit/e563c7d195879f977c90d0d01a6acf793589ca77)：22.3m土建，生产Web同车载人跨桥入洞、实体挡停、拒绝洞内下车、倒回原隔离台。原岩负例s8.70012真挡。按同意直接续建。西侧[两批实装 c462bc8](https://github.com/rrfdth2-sys/WindStars/commit/c462bc8d7e60769e328a39f8367f1630fe64445d)形成43.84236m独立全长，两实际内缝同车双向，旧档不改；西中段原石stone.311保留。
 东草甸端[S43两段 c3ffcb9](https://github.com/rrfdth2-sys/WindStars/commit/c3ffcb9b0141663b1f1250273bc406fa7c5d7358)新增24.4873546m，同车原东草甸站→原岔锁销→两个实体缝→新挡，再倒过原岔到岔前，未回原站。原挡负例保留能停；共同路基最大嵌接约7.686mm，5mm优先目标HOLD。额外北肘39465a6约8.005m仅静态，后续不得侵入cw-crop农田（b01cbc0）。
