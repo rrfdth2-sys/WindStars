@@ -2,6 +2,9 @@
 
 ## 最新跨会话交接 · 2026-12-13（优先于下文历史）
 
+### M02 s43 新址真实游戏封端通过 · 2026-12-16 UTC+8
+[同车生产Web回执 76e0cf9](https://github.com/rrfdth2-sys/WindStars/commit/76e0cf989fa9691e5a9f748c2bf487cb003c423c)。独立显式开关构建84文件 `9688213c…ec3defa1`。原东草甸上原车、无命令岔前零速、触屏请求后实际轨位/独立销读回，通过真实岔头到闭端 s8.02065m/零速，实际挡件触发预制动，按下车被拒；旧正式槽及G槽不变，0页面异常。未拍同页图不重跑，默认G未开启，0新增站/运输边/运营里程。19.090m候选不当通车；闭环仍0。后续重点是从原已验栖月西岸到这个不同于 upper.14 的真实并口完成全走廊勘测，保护旧松和原高架。Android未测，B25未改，不签发。
+
 ### M02 s43 真实道岔原生整车、U01 G田缘未签包 · 2026-12-16 UTC+8
 [新址承托 44cb987](https://github.com/rrfdth2-sys/WindStars/commit/44cb98770b73569dd531ff9198ee45596e7cc71a) 干地避原桥，5基、45探针，有19.09m几何备用但不计实铺。[s43整车 9909323](https://github.com/rrfdth2-sys/WindStars/commit/9909323c22ac7bd0ff53f380573d540b984518d3) 隔离真实Rapier 280kg两路线各正反、10,328次四轮0失撑、最大0.0874mm；实锁、占线、车尾退出门禁过，默认G未装。[控制句柄 5c96c87](https://github.com/rrfdth2-sys/WindStars/commit/5c96c871e06d645a249d5454c249cec62ad140b1) 仅隔离通过，无生产入口；支端封停不下车，不登记通行，当前在尝试狭窄可撤回生产宿主胶合，Web还未验、闭环0。
 [U01田缘896451e](https://github.com/rrfdth2-sys/WindStars/commit/896451e9e173e03d2be98baa5baece54d8d03d1e) 新18株、合计79例原5种，15.08m真实步行，旧水/路/碰撞/档不改，移除增量逐字节回G。[G田缘B26未签 c5d3161](https://github.com/rrfdth2-sys/WindStars/commit/c5d31611053141f528e192d3e90e48f0786b8f89) SHA 93f1df20884faa12a83a4ebb3a285692fe7df2685ea3c8712a24303bffa3de79，14,499,484B、82 Web项，原签名未使用。实际包Web分别冷开过两处新缝，合成旧档与5旧键保持，0.4.0/B26来自实际Manifest/浏览器代理，不是真机。未重走511m，38+3正式素材、Android同签覆盖/实档/签发仍HOLD或NOT RUN，只本机无发包，B25不改。
