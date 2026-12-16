@@ -9,6 +9,7 @@ import {chromium} from "playwright";
 import {createServer} from "vite";
 const [paths,districtFile,reportPath]=process.argv.slice(2);
 assert(paths&&districtFile&&reportPath,"WEB DISTRICTS EVIDENCE_DIR required");
+const obstructionOnly=process.env.WS_M02_RETURN_OBSTRUCTION_ONLY==="1";
 const startMode=process.env.WS_M02_RETURN_START??"old-road";
 assert(["old-road","old-platform-save"].includes(startMode));
 const clockBudgetScale=Number(process.env.WS_M02_RETURN_WALL_SCALE??1);
@@ -98,6 +99,7 @@ const state=()=>page.locator("#world").evaluate(c=>{
  return {x:ary("m02Cart")[0],s:+d.m02RailS,v:+d.m02Speed,p:ary("m02Player"),cart:ary("m02Cart"),
   sceneOwners:JSON.parse(d.m02DualTrains??"[]"),active:d.m02DualActive??null,phase:d.m02RidePhase,cruise:d.m02Cruise??null,board:d.m02CanBoard==="true",station:d.m02Station,ground:d.m02Feet==="true",
   collider:d.m02AvatarCollider==="true",target:d.m02Target??null,queries:+d.m02Queries,revision:+d.m02RideRevision,
+  rawObstruction:d.m02BridgeObstruction?JSON.parse(d.m02BridgeObstruction):null,
   actualFixedMotion:ary("m02RailMotion"),seam:ary("m02SeamWitness"),blocker:d.m02Blocker??null,
   protectedWater:d.m02ProtectedWater??null,buildWaterBridge:d.m02WaterBridge??null,label:document.querySelector("#m02-rail-controls output")?.textContent};
 });
@@ -181,6 +183,12 @@ try{
  const inCart=await waitState(q=>q.phase==="ride"&&!q.collider,10000,"same normal seated cart");
  log("old Jade West real boarding",inCart);
  await choose(newWest);
+ if(obstructionOnly){
+  const q=await waitState(q=>!!q.rawObstruction&&q.blocker==="m02.visible.obstruction",35000,"original live collider ID near outbound rail seam");
+  log("native unchanged shape cast recorded first obstruction",q);
+  assert(q.rawObstruction.at&&Number.isFinite(q.rawObstruction.handle)&&q.rawObstruction.owner);
+  report.result="DIAGNOSTIC_ONLY first native obstruction; no physical gates changed or route admitted";flush();
+ }else{
  const outbound=[];
  await waitState(q=>q.target===newWest&&q.s<nSeam-.07&&q.v<-.13,28000,"cross old to new geometry beyond seam",outbound);
  log("outbound crossed physical Jade West track seam",outbound.at(-1));
@@ -228,5 +236,6 @@ try{
  report.saveIsolation="PASS old v2 slots byte-identical, no position injected after first boot";
  assert.deepEqual(report.faults,[]);log("single original cart returned; original player save custody preserved",finish);
  report.result="PASS isolated native Web touch both directions, west bank access and rejected midline exit; no full network loop";flush();
+ }
 }catch(e){report.error=String(e.stack??e);report.walkTail=walkHistory.slice(-8);try{report.lastState=await state();}catch{}flush();throw e;}
 finally{await browser.close();}
