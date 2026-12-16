@@ -10,9 +10,14 @@ assert(before&&after&&out&&terrain,"before Web after Web fresh evidence director
 const hash=b=>createHash("sha256").update(b).digest("hex");
 const origin="https://appassets.androidplatform.net";
 const controls=JSON.parse(read(terrain)).find(r=>r.id==="creekwind");
-const w=controls.ways.find(q=>q.id==="cw-east");
-const lane=w.points.map(([x,y,z])=>[x,z]);
-const at=w.points[4],yaw=2.635;
+const fieldMargin=process.env.WS_U01_FIELD_MARGIN==="1";
+const w=controls.ways.find(q=>q.id===(fieldMargin?"cw-main":"cw-east"));
+const points=fieldMargin?w.points.filter(([x])=>x>=303.386&&x<=311.188):w.points;
+const lane=points.map(([x,,z])=>[x,z]);
+const at=points[fieldMargin?0:4],yaw=fieldMargin?2.09:2.635;
+const view=fieldMargin?"field-margin":"east-verge";
+const idle=[["m02.creekwind-south",3.6,0,0],["m02.jade-south",3.6,0,0]];
+const expected=fieldMargin?[...idle,["m02.silver-ridge",3.6,0,0],["m02.tide-ledge",1.8,0,0],["m02.north-ring",3.6,0,0]]:idle;
 const profile={worldId:"windstars",saveSchemaVersion:2,
   unlocked:["windstars.base.site.meadow","windstars.base.site.mirror"],stars:[],quests:[],items:[],visits:[],enabled:[],
   clock:{hour:10.5,elapsed:109,seed:73491,mode:0,wet:0,snow:0,flow:false},
@@ -34,6 +39,12 @@ const baseFiles=files(before),afterFiles=files(after);
 const assets=a=>a.filter(f=>f.name!=="index.html"&&f.name!=="sw.js"&&!f.name.startsWith("assets/"));
 assert.deepEqual(assets(afterFiles),assets(baseFiles),"scene dressing cannot add package resources");
 rule.inventory=[baseFiles,afterFiles].map(a=>({files:a.length,bytes:a.reduce((s,f)=>s+f.bytes,0),sha256:hash(JSON.stringify(a))}));
+if(fieldMargin){
+  assert.equal(rule.inventory[0].sha256,"e100ddf918718ae1a11a2b06ad61d23a953f39cbe2b0480f9bcd6ef553729a05");
+  const payload=JSON.parse(read(after+".receipt.json"));
+  assert.deepEqual(payload.result,rule.inventory[1]);
+  assert.equal(payload.source.regional?.at(-1)?.name,"north-ring");
+}
 rule.assetsUnchanged=assets(baseFiles).length;flush();
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_BIN??"/usr/bin/chromium",headless:true,
   args:["--no-sandbox","--disable-dev-shm-usage","--use-gl=angle","--use-angle=swiftshader","--enable-unsafe-swiftshader",
@@ -52,7 +63,7 @@ function nearest(x,z){
   return best;
 }
 async function witness(root,name) {
-  const ctx=await browser.newContext({viewport:{width:960,height:526},deviceScaleFactor:.8,
+  const ctx=await browser.newContext({viewport:fieldMargin?{width:844,height:450}:{width:960,height:526},deviceScaleFactor:fieldMargin?.72:.8,
     hasTouch:true,isMobile:true,serviceWorkers:"block",
     storageState:{cookies:[],origins:[{origin,localStorage:[{name:slot,value:JSON.stringify(profile)}]}]}});
   const page=await ctx.newPage(), cdp=await ctx.newCDPSession(page), faults=[];
@@ -90,17 +101,17 @@ async function witness(root,name) {
     await page.waitForFunction(()=>document.querySelector("#perf")?.textContent?.includes("次绘制"),null,{timeout:30000});
     const seed=await state();
     record.seed=seed;flush();
-    assert(seed.trains.length===2&&seed.trains.every(([,s,v,flag])=>s===3.6&&v===0&&flag===0)&&!seed.active&&seed.collider);
+    assert.deepEqual(seed.trains,expected);assert(!seed.active&&seed.collider);
     assert(Math.hypot(seed.xyz[0]-at[0],seed.xyz[2]-at[2])<.035,"unintended spawn change");
     const perf=(await page.locator("#perf").textContent()).match(/(\d+) 次绘制\s+(\d+) 三角面\s+(\d+) 刚体\s+(\d+) 碰撞体/);
     assert(perf,"native render witness missing");record.samePoseRender={draws:+perf[1],triangles:+perf[2],bodies:+perf[3],colliders:+perf[4]};
-    const shot=join(out,name+"-east-verge.png");
+    const shot=join(out,name+"-"+view+".png");
     record.photos.verge=hash(await page.screenshot({path:shot,timeout:22500}));
     flush();
     const k=await page.locator("#stick").boundingBox();assert(k);
     const ux=k.x+k.width*.5,uy=k.y+k.height*.5;
     let prev=seed.xyz;
-    for(const i of [8,12,15,12,8,4]){
+    for(const i of fieldMargin?[4,8,12,8,4,0]:[8,12,15,12,8,4]){
       const [gx,gz]=lane[i];
       let current,down=false;
       const start=Date.now();
@@ -156,9 +167,9 @@ try{
     assert.deepEqual(old.camera,rule.camera);
     assert.deepEqual(old.inventory[0],rule.inventory[0]);
     assert(control?.result==="PASS"&&control.saveIsolation&&control.faults.length===0&&control.steps.length>20);
-    const photo=join(dirname(reusableBaseline),"before-east-verge.png");
+    const photo=join(dirname(reusableBaseline),"before-"+view+".png");
     assert.equal(hash(read(photo)),control.photos.verge);
-    copyFileSync(photo,join(out,"before-east-verge.png"));
+    copyFileSync(photo,join(out,"before-"+view+".png"));
     rule.controlReceiptSha256=hash(read(reusableBaseline));
     rule.runs.push(control);flush();
   }else await witness(before,"before");

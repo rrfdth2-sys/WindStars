@@ -102,7 +102,7 @@ export function deploySurfaceFlora(base: District[], recipe: Batch, keep: LocalK
   const audits=auditSelection(newFeatures.map(f=>f.model!),initialNames);
   check(newFeatures.length>=recipe.minimumOnGround&&audits.triangles<=recipe.budget.triangles&&
     audits.sourceDeltaBytes===0&&out.structures.length===d.structures.length&&
-    newFeatures.length===out.selected.length,"batch under minimum or over marginal cost");
+    newFeatures.length===out.selected.length,`batch under minimum or over marginal cost: placed ${newFeatures.length}/${recipe.minimumOnGround}; ${audits.triangles}/${recipe.budget.triangles} faces; ${audits.sourceDeltaBytes} added bytes`);
   for(const f of newFeatures) {
     const [x,y0,z,l]=f.points[0];
     check(!ids.has(f.id)&&!f.solid&&f.kind==="model"&&l==="L0"&&

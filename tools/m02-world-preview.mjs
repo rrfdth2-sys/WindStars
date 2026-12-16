@@ -13,8 +13,11 @@ const inventory=root=>readdirSync(root,{recursive:true}).sort().flatMap(name=>{
   assert(!s.isSymbolicLink(),"candidate cannot borrow unverifiable symlinks");
   return s.isFile()?[{name,bytes:s.size,sha256:sha(read(f))}]:[];
 });
-const [base,outDir,flora]=process.argv.slice(2).map(x=>resolve(x));
-assert(base&&outDir&&!existsSync(outDir),"usage: node tools/m02-world-preview.mjs <verified field snapshot> <new Web directory> [private scenery-batch recipe.json]");
+const [base,outDir,flora,append,prior]=process.argv.slice(2).map(x=>resolve(x));
+assert(base&&outDir&&!existsSync(outDir),
+ "usage: node tools/m02-world-preview.mjs <verified field> <new Web> [east recipe [append recipe sealed-first.instances.json]]");
+assert(Boolean(append)===Boolean(prior)&&(!append||!!flora)&&process.argv.length<=7,
+ "append is explicitly opt-in and requires the sealed previous batch");
 assert(!(outDir===base||outDir.startsWith(base+sep)),"build must not modify the verified snapshot");
 const vetted=join(base,"web"),socket=join(base,"districts.json"),m=json(join(base,"summary.json"));
 const expectedField="5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4";
@@ -37,7 +40,11 @@ try{
  if(flora) {
    assert.equal(process.env.WS_M02_DUAL,"1","U01 only dresses the sealed dual private candidate");
    const {makeSurfaceFlora}=await import("./u01-surface-flora.mjs");
-   variant=await makeSurfaceFlora(base,flora,outDir);
+   if(append)assert.equal(sha(read(flora)),"5b97916c85ab9252322494d1a7e5da17661bc00ef90ec2333dd8826f6fb6e843",
+     "incremental batch must name the exact retained eastern recipe");
+   variant=append
+     ?await makeSurfaceFlora(base,append,outDir,{verify:true,previous:prior,regional})
+     :await makeSurfaceFlora(base,flora,outDir);
  }
  // Never change the district import/hash: dwelling and bank-span
  // receipts bind to the entire original district. Decorative rows are a
