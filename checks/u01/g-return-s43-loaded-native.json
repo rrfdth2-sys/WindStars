@@ -1,0 +1,118 @@
+{
+  "schema": "windstars.m02.g.s43.loaded-native.v1",
+  "base": "6fe4a5627b9e508584a1bcb30f58bba746cc8fd3",
+  "status": "PASS_NATIVE_280KG_SAME_CART_FOUR_TRANSITS",
+  "source": {
+    "terrain": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+    "candidate": "5f5974e08638741a7b9c1f745c054587e8486c4185f60a56ebbd93663ac800af",
+    "route": "01af9ed62078c029e11bfd8a07ad72c369e1d1c43675b3fe5d9fff90faa91c0f"
+  },
+  "fullReceiptSha256": "e579faac6d6aab3dac59ec42266273165cbbecef77d6a542ad8a92111ab33ebe",
+  "run": "node tests/m02-foothill-s43-dry-module.mjs <pinned G districts.json> --loaded-pass",
+  "approachSafety": {
+    "holdIfPinRetracted": true,
+    "protectiveHalfLengthM": 1.7,
+    "releaseAfterPhysicalSensorAndProtectiveEnvelope": true,
+    "beforeFix": [
+      "1.27 m assumed physical safety margin failed the unlocked-entry sensor assertion; replaced with existing G 1.7 m value.",
+      "Releasing only on sensor clear stopped propulsion while the rear still occupied the 1.7 m guard. Final lease persists until both clear, and no steel or wheel was changed."
+    ]
+  },
+  "railProof": {
+    "sameSteelAsPrecheck": true,
+    "sameWheelAsPrecheck": true,
+    "sourceFixture": "single articulated running pair, one common entrance, actual selected bolts and switch-occupancy body",
+    "exactPointRayPurpose": "No claim of seamless rail; intended butt gaps are independently covered by the real wheel envelope.",
+    "dynamics": {
+      "model": "production RailCart and hold driver; one 280kg Rapier kinematic car, body clearance and actual four-wheel support sampled per tick",
+      "routes": [
+        {
+          "name": "main",
+          "direction": 1,
+          "unlockedStoppedAtM": -1.8126655294073504,
+          "massKg": 280,
+          "physicalSteps": 625,
+          "firstEntryM": -1.5570510106246556,
+          "releaseCentreM": 6.716243598600525,
+          "occupancyLockedFrames": 426,
+          "heldBeyondPhysicalSensorFrames": 7,
+          "maxDsM": 0.019166666666666998,
+          "wheelsCount": 2500,
+          "unsupported": 0,
+          "maxWheelDropM": 0.00008731913194060317,
+          "obstacle": null,
+          "farStopM": 8.199290115992682,
+          "complete": true
+        },
+        {
+          "name": "main",
+          "direction": -1,
+          "unlockedStoppedAtM": 6.813135126606116,
+          "massKg": 280,
+          "physicalSteps": 668,
+          "firstEntryM": 6.56371753074971,
+          "releaseCentreM": -1.712214371622915,
+          "occupancyLockedFrames": 437,
+          "heldBeyondPhysicalSensorFrames": 7,
+          "maxDsM": 0.019166666666666998,
+          "wheelsCount": 2672,
+          "unsupported": 0,
+          "maxWheelDropM": 0.0000653292089700698,
+          "obstacle": null,
+          "farStopM": -3.199028918490931,
+          "complete": true
+        },
+        {
+          "name": "west",
+          "direction": 1,
+          "unlockedStoppedAtM": -1.8126655294073504,
+          "massKg": 280,
+          "physicalSteps": 625,
+          "firstEntryM": -1.5570510106246556,
+          "releaseCentreM": 6.716243598600525,
+          "occupancyLockedFrames": 403,
+          "heldBeyondPhysicalSensorFrames": 30,
+          "maxDsM": 0.019166666666666998,
+          "wheelsCount": 2500,
+          "unsupported": 0,
+          "maxWheelDropM": 0.00004064124450087539,
+          "obstacle": null,
+          "farStopM": 8.199511264935328,
+          "complete": true
+        },
+        {
+          "name": "west",
+          "direction": -1,
+          "unlockedStoppedAtM": 6.812899261167488,
+          "massKg": 280,
+          "physicalSteps": 664,
+          "firstEntryM": 6.1208804222181685,
+          "releaseCentreM": -1.7148858233490412,
+          "occupancyLockedFrames": 404,
+          "heldBeyondPhysicalSensorFrames": 7,
+          "maxDsM": 0.019166666666666998,
+          "wheelsCount": 2656,
+          "unsupported": 0,
+          "maxWheelDropM": 0.00003512874618172637,
+          "obstacle": null,
+          "farStopM": -3.1997087546132232,
+          "complete": true
+        }
+      ],
+      "passed": true,
+      "web": "NOT RUN",
+      "publicGrant": false
+    },
+    "runtimePhysics": "One signed arc-length owner (existing RailCart + hold driver), with Rapier kinematic occupied chassis and physical wheel casts; no extra force integrator or claim of train engineering certification."
+  },
+  "limitations": {
+    "productionBrowser": "NOT RUN",
+    "android": "NOT RUN",
+    "signing": "NOT RUN",
+    "outerPortsClosed": true,
+    "registeredEdge": false,
+    "stockGChanged": false,
+    "jointNeedsActualGameMount": true,
+    "uniqueLinkedTrainOnly": true
+  }
+}

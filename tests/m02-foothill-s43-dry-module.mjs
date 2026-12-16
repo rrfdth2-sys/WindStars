@@ -134,12 +134,14 @@ try{
    at(target,true,true);assert(occupying()&&!check(target,1));
  }
  assert(contacts.length>=crossing.length);
- const carrierRequested=process.argv.includes("--carrier");
+ const carrierRequested=process.argv.includes("--carrier")||process.argv.includes("--loaded-pass");
+ const loadedDrivers=process.argv.includes("--loaded-pass")?{
+   ...(await server.ssrLoadModule("/src/cartography/rail-cart.ts")),...(await server.ssrLoadModule("/src/cartography/rail-hold.ts"))}:undefined;
  // A fresh test world owns its own pinned soil and exactly one stock
  // throat; no colliders are disabled or removed from the G world.
  const carrierWorld=carrierRequested?new R.World(new V()):null;
  const carrierLand=carrierWorld?.createCollider(R.ColliderDesc.trimesh(new Float32Array(v),new Uint32Array(tri),R.TriMeshFlags.FIX_INTERNAL_EDGES));
- const carrier=carrierWorld?carryNearCommon({R,T,main,branch,railFrame,railSteels,soilWorld:carrierWorld,land:carrierLand,pinnedRegionStart:spec.candidate.start}):undefined;
+ const carrier=carrierWorld?carryNearCommon({R,T,main,branch,railFrame,railSteels,soilWorld:carrierWorld,land:carrierLand,pinnedRegionStart:spec.candidate.start,loadedDrivers}):undefined;
  carrierWorld?.free();
  console.log(JSON.stringify({result:"HOLD_NO_RUNNING_FROG",carrier,source:{terrain:sha(field),candidate:sha(raw),route:sha(routeRaw)},gaugeM:1.06,sharedCutWindowM:spec.part.reserveCommonGuardIntervalM,
    branchSurveyM:branch.lengthM,pads,ownedStockSegments:stock.size,probeArmsUninstalled:true,overlapPairs:contacts.length,

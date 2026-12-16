@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 /** One removable graduated carrier; no fitted prototype outside this fixture.
  * Coordinates are two cross-sections of the already surveyed s43 lanes. */
-export function carryNearCommon({R,T,main,branch,railFrame,railSteels,soilWorld,land,pinnedRegionStart}){
+export function carryNearCommon({R,T,main,branch,railFrame,railSteels,soilWorld,land,pinnedRegionStart,loadedDrivers}){
  const V=T.Vector3,Q=T.Quaternion,up=new V(0,1,0),w=soilWorld;
  const windowM=5,n=32,routes=[main,branch],offset=[pinnedRegionStart,0];
  const c=(half,p,q,body)=>w.createCollider(R.ColliderDesc.cuboid(...half).setTranslation(...p.toArray()).setRotation(q),body);
@@ -24,7 +24,8 @@ export function carryNearCommon({R,T,main,branch,railFrame,railSteels,soilWorld,
      fixed.add(id);fixedBy.set(id,sid);
    }
  };
- station("common",0,-1.4,-.004);station("main",0,windowM+.004,windowM+1.4);station("west",1,windowM+.004,windowM+1.4);
+ const apron=loadedDrivers?4.0:1.4;
+ station("common",0,-apron,-.004);station("main",0,windowM+.004,windowM+apron);station("west",1,windowM+.004,windowM+apron);
  const lerp=(s,hand,h,t)=>run(0,s,hand,h).lerp(run(1,s,hand,h),t);
  function pose(m,t){
    return shape(lerp(m.a,m.hand,m.profile.y,t),lerp(m.b,m.hand,m.profile.y,t),0);
@@ -106,10 +107,113 @@ export function carryNearCommon({R,T,main,branch,railFrame,railSteels,soilWorld,
    }
    step(r,false);assert(!latch(r,1));step(r,true,true);assert(occup()&&!latch(r,1));
  }
+ const loaded=loadedDrivers?runLoaded():undefined;
+ function runLoaded(){
+   const {createRailCart,createHoldDriver}=loadedDrivers,dt=1/60,origin=3.2,length=windowM+2*origin;
+   const wheel=new R.Cylinder(.131/2,.16),wheelAxis=new Q().setFromAxisAngle(new V(1,0,0),Math.PI/2);
+   const shell=new R.Cuboid(1.20,.36,.62),root=new V(0,.72,0);
+   const vehicle=w.createRigidBody(R.RigidBodyDesc.kinematicPositionBased().setTranslation(0,-90,0).setAdditionalMass(280));
+   c([1.20,.36,.62],root,new Q(),vehicle).setDensity(0);
+   for(const axle of [-.78,.78])for(const sign of [-1,1]){
+     w.createCollider(R.ColliderDesc.cylinder(.131/2,.16).setDensity(0)
+       .setTranslation(axle,.366,sign*.53).setRotation(wheelAxis),vehicle);
+   }
+   const gateProbe=sector=>railFrame(routes[0].at(offset[0]+sector));
+   const zones=[];
+   for(let d=.16;d<windowM;d+=.32)zones.push(gateProbe(d).p.addScaledVector(up,.68));
+   const realOccupation=()=>zones.some(p=>!!w.intersectionWithShape(p,new Q(),new R.Cuboid(.18,.8,1.20),
+     undefined,undefined,undefined,undefined,h=>h.parent()?.handle===vehicle.handle));
+   const routesRun=[],wrap=(r,d)=>{const a=d<0?0:r;return routes[a].at(offset[a]+d);};
+   function lockRead(r){
+     const wanted=end[r],measured=pinCol.translation();
+     return new V().copy(measured).distanceTo(wanted)<.002&&members.every(e=>new V().copy(e.part.translation()).distanceTo(pose(e,r).p)<.002);
+   }
+   function placed(r,d){
+     const f=railFrame(wrap(r,d));vehicle.setNextKinematicTranslation(f.p);vehicle.setNextKinematicRotation(f.q);
+     w.step();w.updateSceneQueries();
+     assert(new V().copy(vehicle.translation()).distanceTo(f.p)<.0001);
+   }
+   for(const [r,name] of [[0,"main"],[1,"west"]])for(const direction of [1,-1]){
+     const sample=s=>wrap(r,s-origin),lane={branch:"main",edges:[],lengthM:length,berthM:length,at:sample};
+     const route={schema:"windstars.rail.gameplay.v1",id:"s43."+name,gaugeM:1.06,maxGrade:.16,homeM:0,
+       routes:{main:lane,siding:lane},switchM:origin};
+     const fallback=direction===1?0:length;
+     step(r,false,false);placed(r,fallback-origin);
+     assert.equal(Math.round(vehicle.mass()),280);
+     let lease=false,rejectedWhileOccupied=0,physicalSteps=0,firstEntry=null,lastRelease=null,heldAfterSensorClear=0,prevS=fallback,maxDs=0;
+     const requestTurn=(next)=>{if(realOccupation()||lease)return false;step(next,true,false);return lockRead(next);};
+     let wheelsCount=0,unsupported=0,obstacle=null,maxWheelDrop=0;
+     const probe=(from,to)=>{
+       const sign=Math.sign(to-from)||direction, boundaries=[origin-1.7,origin+windowM+1.7],
+         limit=sign===1?boundaries[0]:boundaries[1],inside=Math.max(from,to)>=boundaries[0]&&Math.min(from,to)<=boundaries[1];
+       if(inside&&(!lease||!lockRead(r)||sign!==direction))return {freeM:Math.max(0,Math.min(Math.abs(to-from),sign*(limit-from))),blockerId:"s43.physical-pin-not-authorized"};
+       return {freeM:Math.abs(to-from),blockerId:null};
+     };
+     // Wrong direction or retracted pin cannot move a real car into the
+     // zone. No forced kinematic entry or per-route collision suppression.
+     const rejected=createRailCart(route,probe,{fixedLane:"main",startM:fallback,speedLimitMps:.8,
+       localReverse:{minimum:()=>0,maxMps:.8},endContinuous:true,reverseContinuous:true});
+     if(direction<0){rejected.input("brake");assert(rejected.input("reverse"));}
+     rejected.input("power");
+     for(let i=0;i<900;i++){
+       rejected.step(dt);placed(r,rejected.view().s-origin);
+       assert(!realOccupation(),"unlocked physical probe entered: "+name+" "+direction+" "+(rejected.view().s-origin));
+     }
+     const denial=rejected.view();
+     assert(denial.blockedBy==="s43.physical-pin-not-authorized"&&denial.v===0);
+     step(r,true,false);assert(lockRead(r)&&!realOccupation());
+     lease=true;
+     const train=createRailCart(route,probe,{fixedLane:"main",startM:denial.s,speedLimitMps:1.15,
+       localReverse:{minimum:()=>0,maxMps:1.15},endContinuous:true,reverseContinuous:true});
+     if(direction<0){train.input("brake");assert(train.input("reverse"));}
+     prevS=denial.s;
+     const driver=createHoldDriver(train);
+     const supports=h=>active.has(h.handle)||["common",name].includes(fixedBy.get(h.handle));
+     const solidBox=h=>h.handle===land.handle||fixed.has(h.handle)||active.has(h.handle);
+     for(let i=0;i<1300;i++){
+       driver.apply(direction,dt);train.step(dt);
+       const q=train.view(),d=q.s-origin,ds=Math.abs(q.s-prevS);maxDs=Math.max(maxDs,ds);prevS=q.s;
+       placed(r,d);
+       const f=railFrame(wrap(r,d)),bodyCentre=root.clone().applyQuaternion(f.q).add(f.p);
+       if(w.intersectionWithShape(bodyCentre,f.q,shell,undefined,undefined,undefined,undefined,solidBox))
+          {obstacle={d,kind:"vehicle shell intersects steel or ground"};break;}
+       for(const axle of [-.78,.78]){
+         const a=railFrame(wrap(r,d+axle));
+         for(const sign of [-1,1]){
+           const p=a.p.clone().addScaledVector(a.u,.370).addScaledVector(a.right,sign*.53);
+           const hit=w.castShape(p,a.q.clone().multiply(wheelAxis),a.u.clone().negate(),wheel,0,.008,true,
+             undefined,undefined,undefined,undefined,supports);
+           wheelsCount++;if(!hit)unsupported++;else maxWheelDrop=Math.max(maxWheelDrop,Math.max(0,hit.time_of_impact-.004));
+         }
+       }
+       const inside=realOccupation();
+       if(inside){
+         if(firstEntry===null)firstEntry=d;
+         assert(lease&&lockRead(r));
+         // The command may be asked, never physically moved while occupied.
+         assert(!requestTurn(1-r));
+         assert(lockRead(r));
+         rejectedWhileOccupied++;
+       }else if(firstEntry!==null&&lastRelease===null){
+         if(direction===1?d>windowM+1.70:d< -1.70){lastRelease=d;lease=false;}
+         else{assert(lease&&!requestTurn(1-r));heldAfterSensorClear++;}
+       }
+       physicalSteps++;
+       if(direction>0?q.s>=length-.001:q.s<=.001)break;
+     }
+     // Values may fail; do not coerce to pass, or grant runtime authority.
+     routesRun.push({name,direction,unlockedStoppedAtM:denial.s-origin,massKg:vehicle.mass(),physicalSteps,
+       firstEntryM:firstEntry,releaseCentreM:lastRelease,occupancyLockedFrames:rejectedWhileOccupied,heldBeyondPhysicalSensorFrames:heldAfterSensorClear,maxDsM:maxDs,
+       wheelsCount,unsupported,maxWheelDropM:maxWheelDrop,obstacle,farStopM:train.view().s-origin,
+       complete:firstEntry!==null&&lastRelease!==null&&unsupported===0&&!obstacle&&(direction===1?train.view().s>=length-.001:train.view().s<=.001)});
+   }
+   return {model:"production RailCart and hold driver; one 280kg Rapier kinematic car, body clearance and actual four-wheel support sampled per tick",
+     routes:routesRun,passed:routesRun.every(q=>q.complete),web:"NOT RUN",publicGrant:false};
+ }
  return {fixture:"single articulated running pair, one common entrance, actual selected bolts and switch-occupancy body",
    nativeSteelParts:members.length,fixedReceivingParts:fixed.size,sharedApproachCount:1,localRestWindowM:windowM,
    longestGeometricMemberDeltaM:Math.max(...members.map(m=>Math.abs(m.endLengthM[0]-m.endLengthM[1]))),
    testedMovingStates:81,interferingStates:sweep.length,firstInterference:sweep[0]??null,lastInterference:sweep.at(-1)??null,
-   stoppingReadbacks:rest,negativePinAndOccupancyNoAuthorization:true,routeConnections:[],
+   stoppingReadbacks:rest,loaded,negativePinAndOccupancyNoAuthorization:true,routeConnections:[],
    installedInOperationalG:false,result:sweep.length||rest.some(r=>r.wheelUnsupported||r.maxWheelDropM>.004||r.clearanceHits||r.railTopMaxM>.004)?"HOLD":"NATIVE_PRECHECK_ONLY"};
 }
