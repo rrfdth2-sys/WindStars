@@ -1,0 +1,196 @@
+{
+  "schema": "windstars.u01.g-f08-dwelling-pixels/1",
+  "scope": "Independent web only. Two existing cottages share four decoded PNGs within a scene.",
+  "code": "5af7ecdd3d2df44f2026ebbcd6226691d82234df",
+  "donor": {
+    "tip": "df118f79f5494dcba2b6d022409180a5efc84602",
+    "pluginGitBlob": "53a6728be19b04dae45203e3ac337651b14819a4",
+    "decoderHostVersion": "180"
+  },
+  "unchanged": {
+    "frozenG": "e41db14098f6f21e0dfe8e408247e2d182e8855d",
+    "b26Package": "93f1df20884faa12a83a4ebb3a285692fe7df2685ea3c8712a24303bffa3de79",
+    "terrain": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+    "scenery": "b5de759d07ade14caf8d92b6ad65337afbaf355716fd659b2b14836ff75a6ed7",
+    "heldFiles": 41,
+    "nonBundleFileCount": 68,
+    "services": 5,
+    "stations": 14,
+    "railM": 323.76631942375104,
+    "saveScope": "read-only-v2-to-u01-g-v1"
+  },
+  "selector": "WS_U01_DWELLING_PIXELS=1 with exact private G field; omitted returns the exact previously checked 82-file G Web",
+  "before": {
+    "files": 82,
+    "bytes": 21095871,
+    "sha256": "b8249c2625036fd366bb33241dda41b87d36fc63b684a96189aea654ac1f46f0"
+  },
+  "after": {
+    "files": 83,
+    "bytes": 21097503,
+    "sha256": "564f7764fa29fda522394c2c37104b32f51fb7be7a9d4a937d1df6878659ae56"
+  },
+  "rollback": {
+    "files": 82,
+    "bytes": 21095871,
+    "sha256": "b8249c2625036fd366bb33241dda41b87d36fc63b684a96189aea654ac1f46f0"
+  },
+  "additionalJSFiles": 1,
+  "additionalAuthoredAssetFiles": 0,
+  "packagingDeltaBytes": 1632,
+  "browser": {
+    "version": "158.0.8127.0",
+    "renderer": "SwiftShader/WebGL2; not an Android claim",
+    "viewport": {
+      "width": 844,
+      "height": 450
+    },
+    "pixelRatio": 0.72
+  },
+  "comparison": [
+    {
+      "name": "control",
+      "images": [
+        {
+          "label": "cold",
+          "generation": 1,
+          "active": true,
+          "decoded": 11,
+          "closed": 0,
+          "live": 11,
+          "liveRGBA8EquivalentB": 720896
+        },
+        {
+          "label": "parked",
+          "generation": 1,
+          "active": true,
+          "decoded": 11,
+          "closed": 0,
+          "live": 11,
+          "liveRGBA8EquivalentB": 720896
+        },
+        {
+          "label": "short walking return (no residency change)",
+          "generation": 1,
+          "active": true,
+          "decoded": 11,
+          "closed": 0,
+          "live": 11,
+          "liveRGBA8EquivalentB": 720896
+        }
+      ],
+      "locallyRead": {
+        "files": 74,
+        "total": 21077175,
+        "dwellings": 4
+      },
+      "bootWebMs": 13505.863979,
+      "frames": {
+        "draws": 142,
+        "faces": 329805,
+        "bodies": 25,
+        "colliders": 1078
+      },
+      "startErrorM": 0.014300003496501738,
+      "walk": {
+        "lengthM": 14.237195569499411,
+        "returnM": 0.020454368726485806,
+        "samples": 31,
+        "grounded": true
+      },
+      "oldSlotsUnchanged": 5,
+      "screenshotSHA256": "08ee3fbb5f0325e77a23b54cc283727680d24374564c207cf84dbd7eb4c89cc4"
+    },
+    {
+      "name": "shared",
+      "images": [
+        {
+          "label": "cold",
+          "generation": 1,
+          "active": true,
+          "decoded": 7,
+          "closed": 0,
+          "live": 7,
+          "liveRGBA8EquivalentB": 458752
+        },
+        {
+          "label": "parked",
+          "generation": 1,
+          "active": true,
+          "decoded": 7,
+          "closed": 0,
+          "live": 7,
+          "liveRGBA8EquivalentB": 458752
+        },
+        {
+          "label": "short walking return (no residency change)",
+          "generation": 1,
+          "active": true,
+          "decoded": 7,
+          "closed": 0,
+          "live": 7,
+          "liveRGBA8EquivalentB": 458752
+        }
+      ],
+      "locallyRead": {
+        "files": 75,
+        "total": 21078807,
+        "dwellings": 4
+      },
+      "bootWebMs": 12840.372613,
+      "frames": {
+        "draws": 142,
+        "faces": 329805,
+        "bodies": 25,
+        "colliders": 1078
+      },
+      "startErrorM": 0.014300003496501738,
+      "walk": {
+        "lengthM": 14.806307877683256,
+        "returnM": 0.01598395445437985,
+        "samples": 33,
+        "grounded": true
+      },
+      "oldSlotsUnchanged": 5,
+      "screenshotSHA256": "abe0abbda1d46434c0822d21289d9e1335df54b42e680c52f8c0f5a8cc41d3f1"
+    }
+  ],
+  "measuredBenefit": {
+    "nativeDecodedImages": [
+      11,
+      7
+    ],
+    "rgba8EquivalentBytes": [
+      720896,
+      458752
+    ],
+    "rgba8EquivalentDelta": 262144,
+    "cautions": "Image dimensions times 4 only; not RAM, VRAM, device frame time, power, or an overall percentage."
+  },
+  "lifecycle": {
+    "rendererFixture": {
+      "native": "03b3f1784431a098e752009b45f5cf9eea866f13da3d330ba57d53aebe9e4c59",
+      "viewHashesEqual": true,
+      "remainingSingleDwelling": 5,
+      "afterFullExplicitRelease": 0,
+      "lateDecodesClosed": 4,
+      "failingSiblingCloseCount": 4,
+      "legacyNativeFallback": 5
+    },
+    "game": "Both houses remain resident during actual road traversal, matching G. Distance-triggered unload is deliberately NOT introduced.",
+    "F06_F07": "Remains isolated; no claim of large-region residency, last-route continuous acceptance, or Android improvement."
+  },
+  "firstObserverIssue": {
+    "receiptSHA": "dfeb1a869f91b69bca59148a4cf9c5aaec6f7f6ef25ef2a91c521f6dd18b8727",
+    "reason": "Renderer counter read before the normal HUD update. Waited for that same real UI observation on retry; no runtime change."
+  },
+  "evidenceSHA": {
+    "coldTouch": "b33cc1767ec1a716b9ccf556ce824d4d995980044e482d8254f5fa21c171ab35",
+    "buildOn": "4e2a83c3373831ba417d29a36bcf66baeb736975ddf4583c4b2f868a518f34da"
+  },
+  "android": "NOT RUN",
+  "productionAdmission": "HOLD",
+  "signing": "NOT RUN",
+  "package": "NOT RUN",
+  "result": "PASS narrow game A/B, controlled explicit resource release and byte-identical opt-out; no mobile claim"
+}

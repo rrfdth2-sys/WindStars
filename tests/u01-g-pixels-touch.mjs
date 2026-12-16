@@ -108,6 +108,7 @@ async function observe(name,pack,shared) {
    const t=await state();assert.deepEqual(t.trains,s.trains);assert(dist(t.p,s.p)<.015);
    row.phases.push({label,p:t.p});
   }
+  await p.waitForFunction(()=>document.getElementById("perf")?.textContent?.includes("次绘制"),null,{timeout:30000});
   const native=(await p.locator('#perf').textContent()).match(/(\d+) 次绘制\s+(\d+) 三角面\s+(\d+) 刚体\s+(\d+) 碰撞体/);
   assert(native);row.drawSample={draws:+native[1],faces:+native[2],bodies:+native[3],colliders:+native[4]};
   row.screenshotSHA256=sha(await p.screenshot({path:join(out,name+'.png'),timeout:45000}));save();
