@@ -54,6 +54,7 @@ export async function openM02WorldRail(o:Host){
   const x=135+i*.5,z=194+j*.5,w=waters.surface(x,z,10.35);return [height(x,z),w?.body.id,w?.surfaceY,w?.bedY,w?.depth];
  })));
  const before=protect(),legacy=mountM02Earthwork(o.scene,o.phys,oldWorks.strips as unknown as EarthStrip[],floors0);
+ const newColliderOwner=new Map<number,string>();
  const floor=new Set<R.Collider>(),supports=new Set<R.Collider>(legacy.supports),root=new T.Group();root.name="m02.jade-west-return.forge";
  const materials={rail:new T.MeshLambertMaterial({color:0x706351,side:T.DoubleSide}),walk:new T.MeshLambertMaterial({color:0x7c6753,side:T.DoubleSide}),steel:new T.MeshLambertMaterial({color:0x424a48}),wood:new T.MeshLambertMaterial({color:0x735d43}),stone:new T.MeshLambertMaterial({color:0x7e7567})};
  const strip=(name:string,rows:readonly {left:readonly number[];right:readonly number[]}[],mat:T.Material)=>{
@@ -62,7 +63,7 @@ export async function openM02WorldRail(o:Host){
    const geo=new T.BufferGeometry(); geo.setAttribute("position",new T.Float32BufferAttribute(vertices,3));geo.setIndex(indices);geo.computeVertexNormals();
    const m=new T.Mesh(geo,mat);m.name=name;root.add(m);
    const c=o.phys.world.createCollider(R.ColliderDesc.trimesh(new Float32Array(vertices),new Uint32Array(indices),R.TriMeshFlags.FIX_INTERNAL_EDGES));
-   supports.add(c);
+   supports.add(c);newColliderOwner.set(c.handle,name);
  };
  for(const st of candidate.construction.strips)strip(st.id,st.rows,materials.rail);
  strip("west-bank.bevel-step-surface",dockRaw.approach.rows,materials.walk);
@@ -74,13 +75,13 @@ export async function openM02WorldRail(o:Host){
   const mat=p.id.startsWith("girder")?materials.steel:p.role==="mountable-tread"||p.role.includes("walking")||p.role==="boarding-floor"?materials.wood:materials.stone;
   const mesh=new T.Mesh(new T.BoxGeometry(p.widthM,len,p.depthM),mat);mesh.name=p.id;mesh.position.copy(at);mesh.quaternion.copy(rotation);root.add(mesh);
   const c=o.phys.world.createCollider(R.ColliderDesc.cuboid(p.widthM/2,len/2,p.depthM/2).setTranslation(at.x,at.y,at.z).setRotation(rotation));
-  supports.add(c);if(p.id==="west-bank.deck")floor.add(c);
+  supports.add(c);newColliderOwner.set(c.handle,p.id);if(p.id==="west-bank.deck")floor.add(c);
  }
  if(floor.size!==1)throw Error("Jade West missing surveyed boarding surface");
  o.scene.add(root);o.phys.world.updateSceneQueries();
  for(const [handle,value] of old){const c=o.phys.world.getCollider(handle);if(!c||finger(c)!==value)throw Error("Jade West changed original collider");}
  if(protect()!==before)throw Error("Jade West changed original hydrology");
- const runtime=await mountWorldRail({...o,spec:extension,vehicleId:original.id+".cart",infrastructure:{platforms:[platform,...legacy.platforms],
+ const runtime=await mountWorldRail({...o,spec:extension,vehicleId:original.id+".cart",collisionOwner:c=>newColliderOwner.get(c.handle)??(old.has(c.handle)?"protected-legacy-world":legacy.supports?.has(c)?"legacy-jade-formation-or-platform":"runtime-unclassified"),infrastructure:{platforms:[platform,...legacy.platforms],
   floors:new Map([...legacy.floors,[platform.id,floor]]),supports},through:{service,atlas:chart.atlas,selected:(a,b,g)=>railServicePlan(chart,a,b,g)}});
  o.canvas.dataset.m02JadeReturn="isolated";o.canvas.dataset.m02ProtectedWater=await hash(before);
  o.canvas.dataset.m02ClosedOuterPort="m02.jade-west-return.future-west";o.canvas.dataset.m02JadeReturnOldColliders=String(old.size);
