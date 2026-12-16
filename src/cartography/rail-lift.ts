@@ -225,12 +225,16 @@ export function createLoadedRailLift(c:LoadedLiftConfig,start:LoadedLiftLanding=
 
 /** Geometry admission only. The game still requires a fresh Rapier lock,
  * support and positional observation every tick; no edge is registered here. */
-export function checkLoadedLiftPortPair(c:LoadedLiftConfig,center:RailVec,forward:RailVec,low:LiftPort,high:LiftPort){
+export function checkLoadedLiftPortPair(c:LoadedLiftConfig,center:RailVec,forward:RailVec,low:LiftPort,high:LiftPort,highEnd:"front"|"rear"="front"){
+  // A switchback returns through the same cabin end at two distinct landings.
+  // The raised lower gate and the upper portal must not share headroom.
+  if((highEnd!=="rear"&&highEnd!=="front")||highEnd==="rear"&&c.measuredRiseM<4.5)
+    throw Error("M02 invalid or overlapping lift landing ends");
   if(!finite(center)||!finite(forward)||Math.abs(forward[1])>.001||
      Math.abs(Math.hypot(...forward)-1)>.00001||!Number.isFinite(c.measuredRiseM)||
      !Number.isFinite(c.deckLengthM))throw Error("M02 lift frame not level");
   const edge=c.deckLengthM/2;
-  const out=[add(center,forward,-edge),add(vec(center[0],center[1]+c.measuredRiseM,center[2]),forward,edge)] as const;
+  const out=[add(center,forward,-edge),add(vec(center[0],center[1]+c.measuredRiseM,center[2]),forward,highEnd==="rear"?-edge:edge)] as const;
   for(const [i,p] of [low,high].entries()){
     if(!p||!finite(p.position)||!finite(p.tangent)||Math.abs(p.tangent[1])>.001||
        !Number.isFinite(p.gaugeM)||Math.abs(p.gaugeM-1.06)>liftLimits.gaugeMismatchM||

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>WindStars · Z 字接力台</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#16282c;color:#e8f4ed;font:15px system-ui,sans-serif;overflow:hidden}
+#scene {position:fixed;inset:0;display:block;width:100vw;height:100dvh;z-index:-1}
+aside,nav{position:fixed;display:flex;gap:8px;align-items:center}
+aside{left:16px;right:16px;top:14px;justify-content:space-between;pointer-events:none}
+section{background:#152e33df;border:1px solid #a6cfbe55;border-radius:12px;box-shadow:0 5px 15px #1026313c;padding:10px 14px}
+strong,small,output{display:block}strong{font-size:16px}small{color:#a1c8be;font-size:12px}output{font-size:15px;color:#ffe0a6;font-variant-numeric:tabular-nums}
+nav{bottom:max(12px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:max-content;max-width:100%;justify-content:center;flex-wrap:wrap}
+button{font:inherit;font-weight:650;touch-action:manipulation;background:#284f55ea;color:#ecf8f0;min-height:46px;border-radius:12px;border:1px solid #a0d0bf8c;padding:7px 15px}
+button:disabled{opacity:.53}button:active{transform:scale(.94)}#hold{background:#ffcc74;color:#30251c}#cut{background:#803c32}
+#chart{display:block;width:190px;height:32px}
+@media(max-width:680px){aside{left:6px;right:6px;top:6px}nav{gap:3px}button{font-size:12px;padding:4px 8px}section{padding:5px 8px}aside section:last-child{display:none}}
+</style>
+<body><canvas id=scene></canvas>
+<aside><section><small>WINDSTARS　/　M02-B · 独立工装</small><strong id=status>检查轨道与承托…</strong><output id=readout></output></section>
+<section><small>固定轨俯视 · 不接入大世界</small><canvas id=chart width=380 height=64></canvas></section></aside>
+<nav>
+ <button id=up>自动上行</button><button id=down>自动下行</button>
+ <button id=hold>停车接管</button>
+ <button id=next>升一级</button><button id=prev>降一级</button>
+ <button id=cam>跟车</button><button id=cut>断电试验</button>
+</nav>
+<script type=module src="./m02-z-web.ts"></script></body></html>

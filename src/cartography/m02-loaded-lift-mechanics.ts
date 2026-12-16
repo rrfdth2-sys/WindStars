@@ -3,7 +3,7 @@ import R from "@dimforge/rapier3d-compat";
 import type { RailVec } from "./rail-line";
 
 type Side = "low" | "high";
-type Specs = Readonly<{ center: RailVec; forward: RailVec; riseM: number; deckLengthM: number; deckWidthM: number; gaugeM: number }>;
+type Specs = Readonly<{ center: RailVec; forward: RailVec; riseM: number; deckLengthM: number; deckWidthM: number; gaugeM: number; highEnd?:"front"|"rear" }>;
 type Commands = Readonly<{ gateCommand: Side | "closed"; berthLockCommand: Side | null; chockCommand: boolean; y: number }>;
 const Box = new T.BoxGeometry(1, 1, 1);
 const qaxis = new T.Vector3(0, 1, 0);
@@ -50,13 +50,13 @@ export function mountM02LoadedLiftMechanics(scene: T.Group, world: R.World, spec
   // falsely "open" at the opposite landing.
   const gateTravel=2.55;
   const panels=decks.map((base,i)=>{
-    const x=(i===0?-1:1)*(h+.15);
+    const x=(i===0||spec.highEnd==="rear"?-1:1)*(h+.15);
     for(const sign of [-1,1])
       fixture("landing-guide",[x,base+1.85,sign*(w+.05)],[.18,3.82,.15],0x526166);
     return [.28,.68,1.08].map(v=>fixture("landing-bar",[x,base+v,0],[.11,.105,deckWidthM+.02],0xe5ac54));
   });
   const bolts=decks.map((base,i)=>{
-    const x=(i===0?-1:1)*(h-.4);
+    const x=(i===0||spec.highEnd==="rear"?-1:1)*(h-.4);
     fixture("landing-lock-body",[x,base-.20,w+.41],[.18,.20,.35],0x53626b);
     return fixture("landing-lock-pin",[x,base-.20,w+.26],[.093,.10,.27],0xb88c56);
   });
@@ -86,6 +86,7 @@ export function mountM02LoadedLiftMechanics(scene: T.Group, world: R.World, spec
       gateClosed:pair(i=>allBars(i,false)),
       gateOpen:pair(i=>allBars(i,true)),
       berthLock:pair(i=>aligned[i]&&Math.abs(bolts[i].actualAt().z-engaged)<eps),
+      boltExtensionM:bolts.map(f=>Math.max(0,retracted-f.actualAt().z)),
       allBoltsClear:bolts.every(f=>Math.abs(f.actualAt().z-retracted)<eps),
       chockLocked:chocks.every(f=>Math.abs(f.actualAt().y-(deck.y+shoeY))<eps),
       chockClear:chocks.every(f=>Math.abs(f.actualAt().y-(deck.y+shoeDown))<eps)

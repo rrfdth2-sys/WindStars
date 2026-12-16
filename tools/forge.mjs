@@ -25,6 +25,7 @@ const help = `npm run forge -- <command>
   build [project.json] [dir]       web game + reviewed data; base untouched
   pack [config.json] [dir]         separate protocol-1 inn / terrace only
   scene-list                             eight native G04 scene templates
+  z-relay [recipe.json]                survey staged lift ports (isolated, no routing)
   cottage                               list three versioned exterior grammars
   cottage build archive.zip new-dir      repeatable CC0 Forge/V01-B shells, not admission
   cottage site project.json generated.json [sites.json]   dry placement screening
@@ -40,6 +41,14 @@ export async function run([command, ...args]) {
     args.includes("--help")
   ) {
     console.log(help);
+    return;
+  }
+  if (command === "z-relay") {
+    if (args.length > 1) throw Error("z-relay [recipe.json]");
+    const {compileZRelay} = await loadForge("/studio/forge/m02-z-lift.ts");
+    const p = await compileZRelay(read(args[0] ?? "studio/examples/m02/z-relay.json"));
+    print({scope:"preview", worldGrant:false, fingerprint:p.region.fingerprint,
+      landings:p.landings, devices:p.stages, pairs:p.portPairs, map:p.spec});
     return;
   }
   if (command === "cottage") {

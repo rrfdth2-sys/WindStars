@@ -14,7 +14,7 @@ type HostInput=Readonly<{
   physicalPortReady:readonly [boolean,boolean];
   cart:(Omit<Vehicle,"chockLocked"|"chockClear">&Readonly<{colliders:readonly R.Collider[]}>)|null;
 }>;
-type Geometry=Readonly<{center:RailVec;forward:RailVec;low:LiftPort;high:LiftPort}>;
+type Geometry=Readonly<{center:RailVec;forward:RailVec;low:LiftPort;high:LiftPort;highEnd?:"front"|"rear"}>;
 const Y=new T.Vector3(0,1,0);
 const YAW=(f:RailVec)=>-Math.atan2(f[2],f[0]);
 
@@ -22,7 +22,7 @@ const YAW=(f:RailVec)=>-Math.atan2(f[2],f[0]);
  * Caller owns the sole game fixed step, cart and actor; this only updates
  * platform fixtures. It never creates a traffic edge or attaches a player. */
 export function mountM02LoadedLiftDevice(scene:T.Group, world:R.World, c:LoadedLiftConfig, g:Geometry){
- const [p0,p1]=checkLoadedLiftPortPair(c,g.center,g.forward,g.low,g.high);
+ const [p0,p1]=checkLoadedLiftPortPair(c,g.center,g.forward,g.low,g.high,g.highEnd);
  const ctl=createLoadedRailLift(c), owned=new Set<number>();
  const q=new T.Quaternion().setFromAxisAngle(Y,YAW(g.forward));
  const spec:RailLiftSpec={id:c.id,center:[...g.center],forward:[...g.forward],
@@ -48,7 +48,7 @@ export function mountM02LoadedLiftDevice(scene:T.Group, world:R.World, c:LoadedL
    const p=floor.c.translation();return [p.x,p.y+.085,p.z];
  };
  const mechanics=mountM02LoadedLiftMechanics(scene,world,{center:g.center,forward:g.forward,riseM:c.measuredRiseM,
-   deckLengthM:c.deckLengthM,deckWidthM:c.deckWidthM,gaugeM:1.06},datum);
+   deckLengthM:c.deckLengthM,deckWidthM:c.deckWidthM,gaugeM:1.06,highEnd:g.highEnd},datum);
  // Owned fixture handles are exclusions from the loaded external-volume
  // sweep, not collision disable switches; the draw and Rapier still share them.
  const hull=new R.Cuboid(1.20,1.195,.62);
@@ -72,14 +72,19 @@ export function mountM02LoadedLiftDevice(scene:T.Group, world:R.World, c:LoadedL
      cart:car?{id:car.id,fullyOnDeck:car.fullyOnDeck,riderOnCart:car.riderOnCart,brakeHeld:car.brakeHeld,
        chockLocked:m.chockLocked,chockClear:m.chockClear,vx:car.vx}:null});
    const state=ctl.view();
-   mechanics.step(dt,state);
+   // The controller can enter landing on the terminal integration step.
+   // Its remaining dy is real deck movement, even with v already zero;
+   // proximity alone must not extend the berth pin during that frame.
+   mechanics.step(dt,state.dy===0&&state.v===0?state:{...state,berthLockCommand:null});
    const positive=mechanics.read();
-   platform.draw({heightM:state.y,gate:{rear:positive.gateOpen[0]?0:1,front:positive.gateOpen[1]?0:1},
+   platform.draw({heightM:state.y,gate:{
+     rear:positive.gateOpen[0]||g.highEnd==="rear"&&positive.gateOpen[1]?0:1,
+     front:g.highEnd!=="rear"&&positive.gateOpen[1]?0:1},
      boardOpen:state.traction?.landing==="low",releaseOpen:state.traction?.landing==="high"} as RailLiftView);
    return state;
  }
  const railEnds=(side:LoadedLiftLanding)=>{
-   const dx=(side==="low"?-1:1)*(c.deckLengthM-.021)/2;
+   const dx=(side==="low"||g.highEnd==="rear"?-1:1)*(c.deckLengthM-.021)/2;
    return steelHead.map(rail=>{
      const m=rail.translation();
      return [m.x+g.forward[0]*dx,m.y+.016,m.z+g.forward[2]*dx] as RailVec;
