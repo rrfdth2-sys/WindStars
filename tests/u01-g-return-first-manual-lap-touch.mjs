@@ -107,9 +107,19 @@ const drive=async(key,pred,label,wait=480000)=>{
  const bb=await by(key).boundingBox();assert(bb);
  await event("touchStart",bb.x+bb.width/2,bb.y+bb.height/2);
  const obs=[];
+ let wheelKey="",wheelConsecutive=0;
  try{
    const q=await waitState(q=>{
      if(obs.length%60===0)log(label+" progress",{q});
+     const wh=q.firstWheelHold;
+     if(q.v===0&&q.lap?.firstLagValid&&wh?.missing===true&&Number.isFinite(wh.atM)){
+       const k=JSON.stringify([wh.atM,wh.side,wh.xyz,wh.owner]);
+       wheelConsecutive=k===wheelKey?wheelConsecutive+1:1;wheelKey=k;
+       if(wheelConsecutive===4){
+         log("persistent unsupported native running head; real run stopped",{q,samples:obs.length,wheelConsecutive});
+         throw Error("4 consecutive zero-speed native wheel support holds");
+       }
+     }else{wheelKey="";wheelConsecutive=0;}
      if(pred(q))return true;
      const expectedJadeCap=q.blocker==="m02.jade-mouth.physical-buffer"&&q.jade?.newCap===true&&
        q.sourceBlocker?.name==="m02.return.jade-mouth.new-closed-stop"&&q.v===0&&q.s<q.jade.boundary-2;

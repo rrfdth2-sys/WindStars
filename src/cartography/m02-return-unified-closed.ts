@@ -48,8 +48,18 @@ export async function prepareUnifiedReturn(bytes:ArrayBuffer,height:(x:number,z:
    east.partIds.join(",")!==eastProfileIDs.join(",")||
    j.sections.find(s=>s.id==="east-inner-turn")?.root!=="9ef43d0c647a043beec5403c04afa7cd696ada00bffcf49d37ac841fe1fed88a"):!!east)
    block("invalid independent steel origin or east physical identity");
+ // In the exact east profile retain both original parts at each Rev3
+ // face but quantize their positions in a single integer-metre frame.
+ // Do not change any vertex, steel ownership, ray, or threshold.
+ const rev3=j.sections.find(q=>q.id==="rev3-true-shape");
+ const rev3Names=Array.from({length:27},(_,i)=>[-.53,.53].map(side=>
+   "m02.return.s43.cw-ring-rev3.head"+i+"."+side)).flat();
+ if(profileR2&&(!rev3||rev3.root!=="6269ae0a1f6fe97f62c2e3fe63ca0c407310a2807d2cec982eb3832b1b46cc21"||
+   rev3.partGroups.flat().filter(p=>p.role==="running-head").map(p=>p.id).join(",")!==rev3Names.join(",")))
+   block("unverified Rev3 steel topology");
+ const rev3Reference:SharedOrigin={origin:[321,22,105],partIds:rev3Names};
  const refs=new Map<string,RailVec>();
- for(const group of [j.sharedOrigins,...(east?[east]:[])])
+ for(const group of [j.sharedOrigins,...(east?[east,rev3Reference]:[])])
    for(const id of group.partIds){if(refs.has(id))block("duplicate steel origin owner "+id);refs.set(id,group.origin);}
 
  const physical=new Set<string>(),foundCaps=new Set<string>(),seenEdges=new Set<string>();
