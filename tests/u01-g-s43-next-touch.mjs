@@ -13,6 +13,9 @@ const web=resolve(paths),out=resolve(reportPath),geo=resolve(districtFile),origi
 const hash=b=>createHash("sha256").update(b).digest("hex");
 const candidateSlot="windstars.u01-g-s43-next-copy-v2.windstars.save.2",withheld=process.env.WS_S43_EXPECT_WITHHELD==="1";
 const snapshot=JSON.parse(read(geo)),liftRide=true;
+const front=process.env.WS_S43_FRONT_CHECK??"",footpath=process.env.WS_S43_FOOTPATH==="1";
+assert(!footpath||front==="bridge","old footpath witness requires exact bridge payload");
+const pathStart=[322.8,111.4857142857],pathEnd=[319.2,107.3714285714];
 mkdirSync(out,{recursive:true,mode:0o700});
 const files=readdirSync(web,{recursive:true}).sort().flatMap(name=>{const p=join(web,name);return statSync(p).isFile()?[{name,sha256:hash(read(p)),bytes:statSync(p).size}]:[]});
 const report={schema:"windstars.m02.world-touch.v1",result:"HOLD",android:"NOT RUN",saveIsolation:"NOT RUN",
@@ -31,13 +34,13 @@ globalThis.location={search:"?studio=2",hash:"",origin:"http://local-test",pathn
 globalThis.sessionStorage={getItem:()=>JSON.stringify({districts:snapshot,id:"creekwind",start:snapshot.find(q=>q.id==="creekwind").start})};
 let fixture;
 try{
- const {ground}=await vite.ssrLoadModule("/src/land.ts");
+ const {ground,height}=await vite.ssrLoadModule("/src/land.ts");
  const {migrate}=await vite.ssrLoadModule("/src/core/save.ts");
- const foot=[241.58919,24.25202,139.66470];
+ const foot=footpath?[pathStart[0],height(...pathStart)+.012,pathStart[1]]:[241.58919,24.25202,139.66470];
  fixture=migrate({open:[0,1],found:[5,20]});
  fixture.clock.hour=10.35;fixture.clock.flow=false;
  Object.assign(fixture.prefs,{quality:0,adaptive:false,volume:0,blur:false,shake:false});
- fixture.position={region:"windstars.base.site.meadow",layer:"L0",xyz:[foot[0],foot[1]-ground(0,115),foot[2]-115],yaw:0};
+ fixture.position={region:footpath?"windstars.base.network.creekwind":"windstars.base.site.meadow",layer:"L0",xyz:[foot[0],foot[1]-ground(0,115),foot[2]-115],yaw:0};
  report.stage="production s43 closed test";
 }catch(e){report.error=String(e.stack??e);flush();throw e;}
 finally{delete globalThis.location;delete globalThis.sessionStorage;await vite.close();}
@@ -122,6 +125,16 @@ try{
  await page.goto(origin+"/index.html",{waitUntil:"domcontentloaded"});
  await page.waitForFunction(()=>document.body?.dataset.ready==="1"||document.querySelector("#loading")?.textContent?.includes("加载失败"),null,{timeout:120000});
  assert.equal(await page.evaluate(()=>document.body?.dataset.ready),"1",await page.evaluate(()=>document.querySelector("#loading")?.textContent));
+ if(footpath){
+   const first=await waitState(q=>q.ground&&q.collider,60000,"ordinary player on original cw-ring");
+   assert(dist(pos(first.p),pathStart)<.3);
+   const far=await walk(pathEnd,.30,100000),back=await walk(pathStart,.30,100000);
+   assert(far.ground&&far.collider&&back.ground&&back.collider&&first.p[1]<19.5&&far.p[1]<19.5);
+   assert(walkHistory.every(([p,,collider])=>collider&&p[1]<19.5));
+   assert.deepEqual(report.faults,[]);
+   log("continuous old cw-ring on original ground under true railway bridge and back",{first,far,back,walking:walkHistory});
+   report.result="PASS actual landscape touch on unchanged under-bridge cw-ring out and back";flush();
+ }else{
  const ready=await waitState(q=>q.ground&&q.collider&&q.board&&q.station==="m02.east-meadow",60000,"native original Meadow platform can board");
  assert.equal(ready.sceneOwners.length,4);log("board from actual old platform save",ready);
  await by("board").tap();await waitState(q=>q.phase==="ride"&&q.switch,45000,"same native seated car");
@@ -136,6 +149,10 @@ try{
  assert.equal(armed.next.oldStopRetained,withheld);
  assert.equal(armed.next.externalPort,"CLOSED");
  assert(armed.next.proof.every(p=>p.proved));
+ if(front){
+   assert.equal(armed.next.windows.length,front==="bridge"?5:4);
+   assert(armed.next.lengthM>(front==="bridge"?59:48));
+ }
  log("measured physical turnout lock while stationary",{armed});
  const q=await drive("forward",q=>q.switch&&q.blocker==="s43.physical-end-buffer"&&q.s>=q.switch.testEndM-.90&&q.s<=q.switch.testEndM&&q.v===0,"same car crossed the physical switch into closed West test pocket");
  assert(!await page.locator("#m02-rail-controls [data-s43=main]").isVisible());
@@ -143,7 +160,7 @@ try{
  const refused=await waitState(q=>q.phase==="ride"&&q.collider===false&&q.exitRefused==="closed-test"&&q.label?.includes("禁止下车"),12000,"no exit from closed non-station");
  assert.equal(refused.station,"");assert.equal(refused.s,q.s);
  if(!withheld){
-   assert(q.s-q.switch.joinM>30&&q.next.windows.every(r=>r.forward>0));
+   assert(q.s-q.switch.joinM>(front==="bridge"?57:front==="farm"?46:30)&&q.next.windows.every(r=>r.forward>0));
    assert(q.next.fit.every(p=>p.gapM<=.001&&p.dot>=.99985)&&q.next.cuts>0);
    const back=await drive("back",x=>x.s<x.switch.joinM-2.25&&x.v<0,"same cart manually retreated through both new seams and the original locked turnout",400000);
    assert(back.next.windows.every(r=>r.forward>0&&r.reverse>0));
@@ -161,5 +178,6 @@ try{
  report.result=withheld?"EXPECTED OLD PHYSICAL STOP WITH ADMISSION WITHHELD":"PASS same Meadow cart on guarded S43 plus both real receiver batches; external port CLOSED";
  report.saveIsolation="PASS independent copy; original and normal G unchanged";
  flush();
+ }
 }catch(e){report.error=String(e.stack??e);flush();throw e;}
 finally{await browser.close();}

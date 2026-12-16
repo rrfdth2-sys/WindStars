@@ -34,6 +34,15 @@ if(!["","1"].includes(s43next)||!["","1"].includes(s43withhold)||s43withhold&&!s
   s43next&&(!labS43||createHash("sha256").update(readFileSync("studio/examples/m02/jade-s43-return-foothill-next.candidate.json")).digest("hex")!=="f6bfd3818f3ea17cdb99d99add4af143acc83b577d5aa2bbc4c17303423c93ee"||
     createHash("sha256").update(readFileSync("studio/examples/m02/jade-s43-return-inner-turn.candidate.json")).digest("hex")!=="a7154a9c5c9b8e0075c942a1aebbf56350ce9782d5d38b03fcf6865e3292f6af"))
  throw Error("s43 native extension requires its original isolated pin and exact next dry formation");
+const s43front=process.env.WS_U01_S43_FRONT??"";
+const s43frontFiles=[
+ ["north-elbow","b6ac5cf2f9cc8671ade061d9fee9a9c0fc7eed93b512884e871be3857e70854a"],
+ ["s43-farm-bypass","6db213e41fac57d7c1597ab0b6c0f91e8495435cec546f80acd4a19509d9cb13"],
+ ["s43-cw-ring-span","421da8a3a4526b1f79ec03d13e358dc99b7295e5e4ea015f3f230a74824fa5c7"]
+];
+if(!["","farm","bridge"].includes(s43front)||s43front&&(!s43next||s43frontFiles.some(([id,sha],i)=>
+   (i<2||s43front==="bridge")&&createHash("sha256").update(readFileSync(`studio/examples/m02/jade-s43-return-${id}.candidate.json`)).digest("hex")!==sha)))
+ throw Error("S43 front requires exact sealed dry sections");
 const jadeBank=process.env.WS_U01_JADE_BANK_NEXT??"",jadeWithhold=process.env.WS_U01_JADE_BANK_WITHHOLD??"";
 if(!["","1"].includes(jadeBank)||!["","1"].includes(jadeWithhold)||jadeWithhold&&!jadeBank||
   jadeBank&&(!joint||!dual||manualGLift||labS43||process.env.WS_U01_G!=="1"||
@@ -93,6 +102,7 @@ export default defineConfig({
     'import.meta.env.VITE_WS_M02_RETURN_VALLEY':JSON.stringify(valleyReturning),
     'import.meta.env.VITE_WS_M02_RETURN_DOCK':JSON.stringify(returnDock),
     'import.meta.env.VITE_WS_U01_G_S43':JSON.stringify(labS43),
+    'import.meta.env.VITE_WS_U01_S43_FRONT':JSON.stringify(s43front),
     'import.meta.env.VITE_WS_U01_S43_NEXT':JSON.stringify(s43next),
     'import.meta.env.VITE_WS_U01_JADE_BANK_NEXT':JSON.stringify(jadeBank),
     'import.meta.env.VITE_WS_U01_JADE_BANK_WITHHOLD':JSON.stringify(jadeWithhold),

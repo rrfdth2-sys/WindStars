@@ -83,7 +83,7 @@ export function mountS43InG(o:{world:R.World;scene:T.Scene;stock:Lane;old:Lane;o
   o.canvas.dataset.m02S43NextHold=JSON.stringify(initial);
  }
  const route=admitted?receiver!.combined:west,testEndM=joinM+(admitted?route.lengthM-1.12:8.18);
- let endBuffer=oldStop.c.handle,proofWindows=[{forward:0,reverse:0},{forward:0,reverse:0}],lastProof=initial;
+ let endBuffer=oldStop.c.handle,proofWindows=(receiver?.seams??[]).map(()=>({forward:0,reverse:0})),lastProof=initial;
  if(admitted){
    const dst=railFrame(route.at(route.lengthM-.17));
    endBuffer=put({p:dst.p.clone().addScaledVector(dst.u,.51),q:dst.q,span:.14},.78,1.72,0xa96635).c.handle;

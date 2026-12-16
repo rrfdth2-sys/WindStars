@@ -32,7 +32,7 @@ export function prepareReturnMeshes(data:readonly ReturnMesh[]){
   });
 }
 
-export function mountReturnMeshes(scene:T.Scene,world:R.World,batch:ReturnType<typeof prepareReturnMeshes>){
+export function mountReturnMeshes(scene:T.Scene,world:R.World,batch:ReturnType<typeof prepareReturnMeshes>,rebase=false){
   const root=new T.Group();
   root.name="m02.return-heavy-sample";
   const colliders=new Map<string,R.Collider>();
@@ -44,7 +44,10 @@ export function mountReturnMeshes(scene:T.Scene,world:R.World,batch:ReturnType<t
     geom.setIndex(new T.BufferAttribute(indices,1));
     geom.computeVertexNormals();
     const mesh=new T.Mesh(geom,mats.get(color));mesh.name=id;mesh.receiveShadow=true;root.add(mesh);
-    const c=world.createCollider(R.ColliderDesc.trimesh(positions,indices,R.TriMeshFlags.FIX_INTERNAL_EDGES));
+    const o=[0,0,0];
+    if(rebase)for(let n=0;n<positions.length;n++)o[n%3]+=positions[n]/(positions.length/3);
+    const local=rebase?positions.map((x,n)=>x-o[n%3]):positions;
+    const c=world.createCollider(R.ColliderDesc.trimesh(local,indices,R.TriMeshFlags.FIX_INTERNAL_EDGES).setTranslation(o[0],o[1],o[2]));
     colliders.set(id,c);
   }
   scene.add(root);

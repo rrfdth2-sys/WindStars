@@ -2,6 +2,9 @@ import * as T from "three";
 import type R from "@dimforge/rapier3d-compat";
 import inner from "../../studio/examples/m02/jade-s43-return-inner-turn.candidate.json";
 import raw from "../../studio/examples/m02/jade-s43-return-foothill-next.candidate.json";
+import elbow from "../../studio/examples/m02/jade-s43-return-north-elbow.candidate.json";
+import farm from "../../studio/examples/m02/jade-s43-return-s43-farm-bypass.candidate.json";
+import bridge from "../../studio/examples/m02/jade-s43-return-s43-cw-ring-span.candidate.json";
 import legacy from "../../studio/examples/m02/creekwind-south.earthwork.json";
 import {compileFixedRailLane,type RailEdge,type RailLine} from "./rail-line";
 import {railFrame} from "./rail-volume";
@@ -59,25 +62,53 @@ export function mountS43Next(world:R.World,scene:T.Scene,stockWest:Lane,stockHea
    throw Error("s43 internal curve requires the pinned sealed terrain batch");
  const adapt=(p:typeof turn.parts[number])=>({id:p.id,positions:p.vertices.flat(),indices:p.indices,
    color:p.role==="running-head"?0x82939c:p.role==="rail-deck"?0x726451:0x685a4a});
- const parts=prepareReturnMeshes([...cropped.data,...turn.parts.map(adapt)]);
+ const mode=import.meta.env.VITE_WS_U01_S43_FRONT??"";
  const next=compileFixedRailLane("main",g.edges as unknown as RailEdge[],.16,6,0);
  const innerLane=compileFixedRailLane("main",turn.edges as unknown as RailEdge[],.16,6,0);
+ const section=(edges:unknown,parts:readonly (typeof turn.parts[number])[],length:number)=>({
+   lane:compileFixedRailLane("main",edges as RailEdge[],.16,6,0),parts,length
+ });
+ const extra:ReturnType<typeof section>[]=[];
+ if(mode){
+   const f=farm.geometry,p=f.prefix,e=elbow.geometry,r=bridge.geometry;
+   for(const item of [e,f,...(mode==="bridge"?[r]:[])])
+     if(item.gaugeM!==1.06||item.links.length||item.sockets.some(s=>s.lockedClosed!==true))throw Error("S43 front requires sealed geometry");
+   if(e.sockets[0].peer!==turn.sockets[1].id||p.retainedArcM!==6||
+      (mode==="bridge"&&r.sockets[0].peer!==f.sockets[1].id))throw Error("S43 front old socket mismatch");
+   const edits=new Map(p.partEdits.map(e=>[e.id,e]));
+   if(edits.size!==p.partEdits.length||p.partEdits.some(m=>!e.parts.some(pt=>pt.id===m.id)))throw Error("S43 front unrecognized prefix edit");
+   const kept=e.parts.flatMap(part=>{
+     const edit=edits.get(part.id);
+     if(!edit)return [part];
+     if(edit.edit==="omit"&&!edit.part)return [];
+     if(edit.edit==="replace"&&edit.part?.id===part.id)return [edit.part];
+     throw Error("S43 front invalid prefix edit");
+   });
+   extra.push(section(p.edges,kept,p.retainedArcM),section(f.edges,f.parts,f.lengthM));
+   if(mode==="bridge")extra.push(section(r.edges,r.parts.map(x=>{if(typeof x.role!=="string"||!x.vertices.every(row=>row.every(v=>typeof v==="number")))throw Error("S43 bridge malformed world mesh");return {...x,role:x.role,vertices:x.vertices.map(row=>row.map(Number))};}),r.lengthM));
+ }
+ const parts=prepareReturnMeshes([...cropped.data,...turn.parts.map(adapt),...extra.flatMap(x=>x.parts.map(adapt))]);
  const fit=(a:Lane,b:Lane)=>{
    const u=railFrame(a.at(a.lengthM)),v=railFrame(b.at(0));
    const gapM=u.p.distanceTo(v.p),tangentDot=u.f.dot(v.f),rollDot=u.u.dot(v.u);
    if(gapM>.001||tangentDot<.99985||rollDot<.99985)throw Error("s43 next receiver fails exact native route geometry");
    return {before:a,after:b,gapM,tangentDot,rollDot};
  };
- const before={...stockWest,lengthM:9},fits=[fit(before,next),fit(next,innerLane)];
- if(Math.abs(next.lengthM-g.lengthM)>.001||Math.abs(innerLane.lengthM-turn.lengthM)>.001)
-   throw Error("s43 surveyed physical arc length has drifted");
- const native=mountReturnMeshes(scene,world,parts);
+ const before={...stockWest,lengthM:9};
+ const lanes=[before,next,innerLane,...extra.map(x=>x.lane)];
+ const fits=lanes.slice(1).map((x,i)=>fit(lanes[i],x));
+ for(const [actual,expected] of [[next.lengthM,g.lengthM],[innerLane.lengthM,turn.lengthM],...extra.map(x=>[x.lane.lengthM,x.length])])
+   if(Math.abs(actual-expected)>.001)throw Error("S43 native section measured length differs from pinned geography");
+ const native=mountReturnMeshes(scene,world,parts,!!mode);
  const heads=(parts:readonly {id:string;role:string}[])=>parts.filter(p=>p.role==="running-head").map(p=>native.colliders.get(p.id)!);
- const nextHeads=heads(g.parts),innerHeads=heads(turn.parts),groups=[stockHeads,nextHeads,innerHeads];
- const seams=[9,9+next.lengthM];
+ const groups=[stockHeads,heads(g.parts),heads(turn.parts),...extra.map(x=>heads(x.parts))];
+ const ends=lanes.map((_,i)=>lanes.slice(0,i+1).reduce((s,x)=>s+x.lengthM,0));
+ const seams=ends.slice(0,-1),lengthM=ends.at(-1)!;
  const proof=(index:number)=>auditReturnRunningHeads(world,fits[index],{before:groups[index],after:groups[index+1]});
- const combined:Lane={...stockWest,lengthM:seams[1]+innerLane.lengthM,berthM:seams[1]+innerLane.lengthM,
-   at:m=>m<=9?stockWest.at(m):m<=seams[1]?next.at(m-9):innerLane.at(m-seams[1])};
- return {combined,proof,seams,fit:fits.map(q=>({gapM:q.gapM,dot:q.tangentDot})),steel:nextHeads.length+innerHeads.length,mounted:parts.length,
+ const combined:Lane={...stockWest,lengthM,berthM:lengthM,at:m=>{
+   const q=ends.findIndex(e=>m<=e),i=q<0?ends.length-1:q;
+   return lanes[i].at(m-(ends[i-1]??0));
+ }};
+ return {combined,proof,seams,fit:fits.map(q=>({gapM:q.gapM,dot:q.tangentDot})),steel:groups.slice(1).flat().length,mounted:parts.length,
    cuts:cropped.cuts,maxTrimRatio:cropped.maxTrimRatio};
 }
