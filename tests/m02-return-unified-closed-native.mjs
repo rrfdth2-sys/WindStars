@@ -185,7 +185,13 @@ try {
                  const filter=c=>own.get(c.handle)===id;
                  const ray=W.castRayAndGetNormal(new R.Ray({x:at.x,y:at.y+.38,z:at.z},down),.29,true,undefined,undefined,undefined,undefined,filter);
                  const cast=W.castShape(center,q,down,cylinder,0,.29,true,undefined,undefined,undefined,undefined,filter);
-                 return {id,ray:ray?{toi:ray.timeOfImpact,normal:ray.normal}:null,cast:cast?{toi:cast.time_of_impact,normal1:cast.normal1,normal2:cast.normal2}:null};
+                 let owner=null;W.forEachCollider(c=>{if(filter(c))owner=c;});
+                 const atContact=cast&&owner?[0,.0001,.00025,.0005,.001].map(delta=>{
+                    const shifted=center.clone();shifted.y-=cast.time_of_impact+delta;
+                    const z=owner.contactShape(cylinder,shifted,q,0);
+                    return {delta,contact:z?{d:z.distance,n:z.normal1,p:z.point1}:null};
+                 }):[];
+                 return {id,ray:ray?{toi:ray.timeOfImpact,normal:ray.normal}:null,cast:cast?{toi:cast.time_of_impact,normal1:cast.normal1,normal2:cast.normal2}:null,atContact};
                });
                process.stderr.write(JSON.stringify({debug:first,sameActualPose:details})+"\n");
              }
