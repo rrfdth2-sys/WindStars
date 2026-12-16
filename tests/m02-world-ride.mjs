@@ -83,6 +83,9 @@ const browser=await chromium.launch({
    "--disable-background-timer-throttling","--disable-backgrounding-occluded-windows","--disable-renderer-backgrounding"]});
 const ctx=await browser.newContext({viewport:{width:720,height:405},deviceScaleFactor:.65,hasTouch:true,isMobile:true,serviceWorkers:"block"});
 const page=await ctx.newPage(),cdp=await ctx.newCDPSession(page);
+// The shared software renderer can stall wall-clock reads. Never
+// change simulation time, input velocity or physical gates to compensate.
+if(lake){page.setDefaultTimeout(95000);report.renderer="Chromium WebGL, ANGLE SwiftShader";report.client=browser.version();}
 const types={".html":"text/html",".js":"text/javascript",".css":"text/css",".json":"application/json",".wasm":"application/wasm",
   ".png":"image/png",".gltf":"model/gltf+json",".glb":"model/gltf-binary",".jpg":"image/jpeg",".txt":"text/plain"};
 await ctx.route(origin+"/**",async r=>{
@@ -106,9 +109,9 @@ const state=()=>page.locator("#world").evaluate(c=>{
 const where=q=>q.p.length?q.p:[0,0,0],pos=a=>[a[0],a[2]],dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
 const by=k=>page.locator('#m02-rail-controls [data-m02="'+k+'"]');
 const event=(type,x,y,id=17)=>cdp.send("Input.dispatchTouchEvent",{type,touchPoints:x===undefined?[]:[{x,y,id,radiusX:6,radiusY:6,force:1}]});
-const capture=async(name)=>{const p=join(out,name+".png");report.snapshots[name]=hash(await page.screenshot({path:p,timeout:22500}));flush();};
+const capture=async(name)=>{const p=join(out,name+".png");report.snapshots[name]=hash(await page.screenshot({path:p,timeout:lake?150000:22500}));flush();};
 const walkHistory=[];
-async function walk(goal,tol=.40,ms=25000){
+async function walk(goal,tol=.40,ms=lake?95000:25000){
  const b=await page.locator("#stick").boundingBox();assert(b,"ordinary walking joystick missing");
  const x=b.x+55,y=b.y+55,start=Date.now();let down=false,q;
  try{
@@ -126,7 +129,7 @@ async function walk(goal,tol=.40,ms=25000){
  throw Error("touch could not reach "+goal+"; actual "+JSON.stringify(q));
 }
 async function waitState(pred,timeout,label,observations=[]){
- const time=Date.now()+timeout;
+ const time=Date.now()+timeout*(lake?3:1);
  for(;;){
   const q=await state();observations.push(q);
   if(pred(q))return q;
@@ -428,6 +431,21 @@ try{
  let seatedStop=await waitState(q=>q.phase==="ride"&&q.v===0,11000,"non-platform exit safely brakes");
  assert(!seatedStop.collider&&seatedStop.station==="");
  log("midline exit held safely",seatedStop);
+ if(lake){
+  // Horizontal touch rotates the native camera by 0.005 rad per pixel.
+  // Capture the waterward view, then undo the same drag before walking.
+  const drag=async(start,step)=>{
+    await event("touchStart",start,167);
+    for(let i=1;i<=4;i++)await event("touchMove",start+step*i,167);
+    await event("touchEnd");await hold(700);
+  };
+  await drag(609,-117);
+  await capture("02b-lake-panorama");
+  await drag(141,117);
+  const still=await state();
+  assert(still.phase==="ride"&&still.s===seatedStop.s&&still.v===0);
+  log("held still during both camera drags",still);
+ }
  await by("auto").tap();
  const observations=[];
  await waitState(q=>q.target===east.stopId&&(lake?q.s>earth.measuredLengthM/2:template?q.s>midM:q.x>249),lake?120000:46000,"normal auto traverses measured seam",observations);
@@ -477,6 +495,7 @@ try{
  log("local bounded westbound",reverse.at(-1));
  await waitState(isAt(west.stopId),225000,"real west repeat route",reverse);
  assert(reverse.every(q=>q.v>=-1.251));assert(reverse.some(q=>lake?q.s<7:template?q.s<Math.min(...template.seamsM):q.x<248));
+ if(lake)log("arrived home by continuous bounded reverse",reverse.at(-1));
  await by("exit").tap();
  const home=await waitState(q=>q.phase==="walk"&&q.collider&&q.ground,8500,"returned to exact west platform");
  assert(dist(pos(home.p),pos(vWest.platform.center))<.13);log("home platform",home);
@@ -489,7 +508,9 @@ try{
  assert.deepEqual([active.dev,active.trial],["undefined",null]);
  const before=home.p;await boot();
  const after=await waitState(q=>q.phase==="walk"&&q.ground&&q.collider,8500,"cold-start platform save");
- assert(Math.hypot(...after.p.map((x,i)=>before[i]-x))<.05);
+ const reloadDistanceM=Math.hypot(...after.p.map((x,i)=>before[i]-x));
+ assert(reloadDistanceM<.05);
+ if(lake)log("restored normal on-foot save after cold reload",{before,after:after.p,reloadDistanceM});
  if(lake){
    for(const g of [...outboundRamp(west),pos(firstFoot)])await walk(g,.40);
    const back=await state();assert(back.ground&&back.collider&&dist(pos(back.p),pos(firstFoot))<.58);
