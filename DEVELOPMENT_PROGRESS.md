@@ -503,3 +503,9 @@ or an Android benchmark. Old-map B24 geometry and storage untouched.
 
 ### V01-F05a：私有生产构建入口（无签发）
 - B10 路径 + B11 所有权 + G9 干槽继承，闭包 38 件，整体仍 HOLD。生产开关关闭时，F04h 默认输出 20/20，旧地区 Forge 输出 32/32 字节一致；显式开启后只做私有生产测试，复建两次 71/71 一致。无查询原生入口真实触摸从 x=240 越界折返，双室新上下文冷启与真实开门退出，B/G 缺件均阻断并不写档。见 docs/V01_F_PRIVATE.md，回退 f0e951f。Android/签发 NOT RUN，地图及田桥生产复核另计。
+
+### U01：双线大世界增量联合候选（私有生产 Web）
+- 基线 7a10d4b，运行时 e6de981。直接保留既有村庄、水道、大小地图、动作、地下精修及双线五站；只增崖壁岩土混合、47 处 82 簇低草及独立候选存储。精确来源、保留项和未合入原因见 checks/u01/composition.json。77 文件、20,850,933 B，68 个非打包资源原 SHA，增量 9,774 B；按模型 / 实例 / 文件分列见 scope.json。41 个私有文件尚未正式准入。
+- 回放：在本分支使用通过原门禁的 FIELD（6965ad9 生产根，含原 web、summary.json、districts.json）及原双线 CONTROL（7a10d4b Web 根）。新目录 OUT；CHROMIUM_BIN 指向已安装的 Chromium。公共场景 GLB 沿用 FIELD/web/scenery.glb。先 node_modules/.bin/tsc --noEmit；再 WS_U01_JOINT=1 WS_M02_THROUGH=1 WS_M02_DUAL=1 node tools/m02-world-preview.mjs "$FIELD" "$OUT/web"。本次 Node 24.24.0、Vite 6.4.6、Chromium SwiftShader。
+- node tests/u01-world-scope.mjs "$CONTROL" "$OUT/web" "$FIELD/districts.json" > "$OUT/scope.json"；通过各 SHA 后 node tests/u01-world-production.mjs "$CONTROL" "$OUT/web" "$FIELD/districts.json" "$OUT/player"。然后 node tools/u01-world-receipt.mjs "$OUT/scope.json" "$OUT/proof.json" "$OUT/player"。可按顺序追加原始轮次目录；保留失败不覆盖。原 v1 观察器 SHA c02b181b81bc9360ce3f0b6ac5a79d315d46f558f16158a37ee971bc50fc4024：Web 无安装版本原生端点、截图耗时造成按键前读数过时、旧矿层误用全局坐标（安全返回草原），均为 HOLD。v2 明确断言空原生版本、采样真实 pointerdown 和着地前逐帧高度、按隧道点 0 编码同一旧脚位，未改运行时或阈值。
+- 铁路单独按 creekwind 和 jade 设置 WS_M02_DUAL_TEST 并沿用上述三个环境变量，运行 node tests/m02-world-ride.mjs "$OUT/web" "$FIELD/districts.json" "$OUT/$WS_M02_DUAL_TEST"。只认可回执中的实际范围，不推定跨线、发行或真机通过。禁止签发/覆盖原版。回退直接重开 7a10d4b 独立候选；不搬迁或清理任何玩家存档。
