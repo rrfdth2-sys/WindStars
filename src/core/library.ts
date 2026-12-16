@@ -164,10 +164,10 @@ export class UpdateManager {
   get live() {
     return this.slots.map((s) => s.packId + "@" + s.version);
   }
-  async start(isolated: boolean | "m02-candidate" | "m02-through-candidate" | "m02-dual-candidate" | "m02-lift-field-candidate" = false) {
+  async start(isolated: boolean | "m02-candidate" | "m02-through-candidate" | "m02-dual-candidate" | "m02-lift-field-candidate" | "m02-lift-ride-candidate" = false) {
     try {
       const store = (this.store = await AssetStore.open(
-        isolated === "m02-lift-field-candidate" ? folder + ".m02-lift-field-candidate" : isolated === "m02-dual-candidate" ? folder + ".m02-dual-candidate" : isolated === "m02-through-candidate" ? folder + ".m02-through-candidate" : isolated === "m02-candidate" ? folder + ".m02-candidate" : isolated ? folder + ".studio" : folder,
+        isolated === "m02-lift-ride-candidate" ? folder + ".m02-lift-ride-candidate" : isolated === "m02-lift-field-candidate" ? folder + ".m02-lift-field-candidate" : isolated === "m02-dual-candidate" ? folder + ".m02-dual-candidate" : isolated === "m02-through-candidate" ? folder + ".m02-through-candidate" : isolated === "m02-candidate" ? folder + ".m02-candidate" : isolated ? folder + ".studio" : folder,
       ));
       this.head = await store.head();
       if (this.head.trial?.phase === "mounting")

@@ -1,5 +1,5 @@
-// Exact surveyed field assembly. Construction is inactive: no world graph
-// edge, no station destination, no traction and no passenger transfer.
+// Exact surveyed field assembly. Defaults to the sealed preflight; the
+// separately compiled manual touch trial has no world routing edge.
 import * as T from "three";
 import R from "@dimforge/rapier3d-compat";
 import raw from "../../studio/examples/m02/meadow-jade-lift.geometry.json";
@@ -44,9 +44,18 @@ export async function openM02WorldRail(host:Parameters<typeof oldRail>[0]){
   const c=world.createCollider(R.ColliderDesc.cuboid(size[0]/2,size[1]/2,size[2]/2)
     .setTranslation(pt.x,pt.y,pt.z).setRotation(q));solids.set(c.handle,id);return c;
  }
+ const civil=new Map<number,{pt:T.Vector3;q:T.Quaternion;s:T.Vector3}[]>();
  for(const p of raw.parts){
    const a=vec(p.from),b=vec(p.to),length=a.distanceTo(b),q=new T.Quaternion().setFromUnitVectors(Y,b.clone().sub(a).normalize());
-   solid(p.id,a.clone().lerp(b,.5),q,[p.widthM,length,p.zAxisDepthM],p.role==="foundation"?0x555a57:0x625d56);
+   const pt=a.clone().lerp(b,.5),size:[number,number,number]=[p.widthM,length,p.zAxisDepthM],
+    color=p.role==="foundation"?0x555a57:0x625d56;
+   solid(p.id,pt,q,size,color,false);
+   const batch=civil.get(color)??[];batch.push({pt,q,s:vec(size)});civil.set(color,batch);
+ }
+ for(const [color,batch] of civil){
+   const mesh=new T.InstancedMesh(box,material(color),batch.length),m=new T.Matrix4();mesh.name="survey-civil";
+   for(const [i,p] of batch.entries())mesh.setMatrixAt(i,m.compose(p.pt,p.q,p.s));
+   mesh.computeBoundingSphere();geometry.add(mesh);
  }
  const top=raw.strips[0],bottom=raw.strips[1];
  const topBridge=mountClosedBeam(geometry,host.phys,top.id,top.rows as unknown as readonly EarthRow[],.30);
@@ -64,7 +73,7 @@ export async function openM02WorldRail(host:Parameters<typeof oldRail>[0]){
     if(p.kind==="support"||p.kind==="bed")return;
     const q=list.get(p.color)??[];q.push(p);list.set(p.color,q);
     if(p.kind==="steel"&&Math.abs(p.size[1]-.032)<.001)
-     running.add(solid(p.id+".running-head",p.position,p.rotation,p.size,p.color,false).handle);
+     if(id.includes("scope.geometry"))running.add(solid(p.id+".running-head",p.position,p.rotation,p.size,p.color,false).handle);
   },geometry);
   for(const [color,parts] of list){
     const i=new T.InstancedMesh(box,material(color),parts.length),m=new T.Matrix4();

@@ -30,6 +30,10 @@ export function mountM02LoadedLiftDevice(scene:T.Group, world:R.World, c:LoadedL
    cartHalfM:1.2,travelS:c.measuredRiseM/c.maxSpeedMps,
    lowPort:{position:p0,tangent:[...g.forward],gaugeM:1.06},highPort:{position:p1,tangent:[...g.forward],gaugeM:1.06}};
  const floor:{c:R.Collider|null}={c:null}, steelHead:R.Collider[]=[],moving:{col:R.Collider;size:RailVec;direction:1|-1}[]=[];
+ // The inherited 2.18 m QA8 gate stops its lowest bar 2.4475 m
+ // above the rail datum, inside this occupied vehicle's 2.54 m mover
+ // envelope. Increase the actual hardware stroke, not a collider filter.
+ const occupiedGateStroke=2.60;
  const platform=mountRailLift(scene,spec,(p,size,yaw,kind)=>{
    const col=world.createCollider(R.ColliderDesc.cuboid(size[0]/2,size[1]/2,size[2]/2)
       .setTranslation(p.x,p.y,p.z).setRotation(new T.Quaternion().setFromAxisAngle(Y,yaw)));
@@ -38,7 +42,7 @@ export function mountM02LoadedLiftDevice(scene:T.Group, world:R.World, c:LoadedL
    if(kind==="rail"&&Math.abs(size[1]-.032)<1e-6)steelHead.push(col);
    if(kind==="deck"&&Math.abs(size[0]-(c.deckLengthM-.024))<.001&&Math.abs(size[1]-.163)<.001)floor.c=col;
    return col;
- });
+ },occupiedGateStroke);
  const datum=():RailVec=>{
    if(!floor.c)throw Error("M02 elevator has no mounted floor collider");
    const p=floor.c.translation();return [p.x,p.y+.085,p.z];

@@ -10,7 +10,8 @@ type ColliderFactory=(world:T.Vector3,size:V3,yaw:number,kind:Kind)=>{
 const V=T.Vector3,geo=new T.BoxGeometry(1,1,1);
 /** Local X follows the existing rail frame. The callback creates actual
  * same-sized obstacles/supports and can register each kind with host filters. */
-export function mountRailLift(scene:T.Group,spec:RailLiftSpec,colliderFactory:ColliderFactory){
+export function mountRailLift(scene:T.Group,spec:RailLiftSpec,colliderFactory:ColliderFactory,gateLiftM=2.18){
+  if(!Number.isFinite(gateLiftM)||gateLiftM<2.18||gateLiftM>2.70)throw Error("Lift cabin gate travel outside preview bounds");
   const structure=new T.Group();scene.add(structure);
   structure.position.set(...spec.center);
   const yaw=-Math.atan2(spec.forward[2],spec.forward[0]);
@@ -127,8 +128,8 @@ export function mountRailLift(scene:T.Group,spec:RailLiftSpec,colliderFactory:Co
     deck.position.y=state.heightM;
     // Visible rigid gates lift up and are no longer traversable obstacles
     // when fully overhead. Their collision never opens invisibly.
-    rear.position.y=.04+(1-state.gate.rear)*2.18;
-    front.position.y=.04+(1-state.gate.front)*2.18;
+    rear.position.y=.04+(1-state.gate.rear)*gateLiftM;
+    front.position.y=.04+(1-state.gate.front)*gateLiftM;
     weight.position.y=h-state.heightM;
     for(const rope of ropes){
       extend(rope.cabin,rope.cabinEye.position.z,deckEyeY+deck.position.y,capY);
