@@ -1,0 +1,302 @@
+{
+  "schema": "windstars.m02.north.return.batch-preflight.v1",
+  "state": "Data and validator only; no rail, earthworks, links or construction permission beyond the reviewed scope.",
+  "inputs": {
+    "districts": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+    "approvedSurvey": "742e893a29cb9162ba8abe0b38ef93a7686f52366b40d0ae47bbf9f749538010",
+    "sample": "67bce9df85788f83d8b9683dc9ccfe59c17e25ef262c529c6c387c96fcd55795",
+    "inspection": "9c334a7645dc339ec3347f30a04da10c02e5f638afd02d239a937b760269011f",
+    "holdAttribution": "3d20538bee162ad43d3348d7ed5b01bf2ea0a5a0db5f49121f113bd5d471f490"
+  },
+  "chainage": "Approved horizontal metres; underpass running length includes vertical profile, so never sum them as mileage.",
+  "candidateOnlyPorts": [
+    {
+      "id": "m02.north.return.port.000000",
+      "stationM": 0,
+      "xyz": [
+        238.28627523711128,
+        17.248070046692558,
+        147.6294116965208
+      ],
+      "tangentE": [
+        0.9947606942515689,
+        0.0418802409361702,
+        -0.09325881508610859
+      ],
+      "closed": true,
+      "candidateRevisionPolicy": "Exact pitch/tangent matches existing mid-east ridge at chainage oldEnd−8.60m; requires an isolated reversible prefix/deck/wall clip and original sealed tail archival. Do not overwrite connected or approved assets."
+    },
+    {
+      "id": "m02.north.return.port.007000",
+      "stationM": 7,
+      "xyz": [
+        245.0083812782719,
+        17.93126398641459,
+        145.81727510219238
+      ],
+      "tangentE": [
+        0.8467843735762551,
+        0.13554133511503744,
+        -0.5143780430211832
+      ],
+      "closed": true
+    },
+    {
+      "id": "m02.north.return.port.014000",
+      "stationM": 14,
+      "xyz": [
+        250.59669982920857,
+        18.93263900503137,
+        141.60369175313335
+      ],
+      "tangentE": [
+        0.7884313919931639,
+        0.13166947156681003,
+        -0.6008652847161657
+      ],
+      "closed": true,
+      "nativeExistingCap": "m02.north.cw-main.bore.south"
+    },
+    {
+      "id": "m02.north.return.port.034500",
+      "stationM": 34.5,
+      "xyz": [
+        257.06189543690766,
+        19.6136834755148,
+        123.42914885098523
+      ],
+      "tangentE": [
+        0.2300336862230376,
+        0.011204298848915625,
+        -0.9731181669714861
+      ],
+      "closed": true,
+      "nativeExistingCap": "m02.north.cw-main.bore.north"
+    },
+    {
+      "id": "m02.north.return.port.045500",
+      "stationM": 45.5,
+      "xyz": [
+        259.59242482701075,
+        19.837137876241417,
+        112.72417706186665
+      ],
+      "tangentE": [
+        0.22995355539067489,
+        0.028670809777355696,
+        -0.9727791871899288
+      ],
+      "closed": true
+    },
+    {
+      "id": "m02.north.return.port.056500",
+      "stationM": 56.5,
+      "xyz": [
+        265.63067941682056,
+        20.22841036262138,
+        103.63680383954234
+      ],
+      "tangentE": [
+        0.6069222116773562,
+        0.04168112747348047,
+        -0.7936675075780828
+      ],
+      "closed": true
+    }
+  ],
+  "preservedStartingPrefix": "m02.return.mid-east prior original verified track below connector s0; 8.6m current rejected tail archived in isolated source, rebuilt only if actual spliced route clears future protection tests.",
+  "existing": {
+    "underpass": {
+      "scope": [
+        14,
+        34.5
+      ],
+      "lengthM": 20.531367562270137,
+      "sockets": [
+        {
+          "id": "m02.north.cw-main.bore.south",
+          "lockedClosed": true,
+          "position": [
+            250.59669982920857,
+            18.93263900503137,
+            141.60369175313335
+          ],
+          "tangent": [
+            -0.7884313919931608,
+            -0.1316694715668111,
+            0.6008652847161695
+          ]
+        },
+        {
+          "id": "m02.north.cw-main.bore.north",
+          "lockedClosed": true,
+          "position": [
+            257.06189543690766,
+            19.6136834755148,
+            123.42914885098523
+          ],
+          "tangent": [
+            0.23003368622301876,
+            0.011204298848917355,
+            -0.9731181669714906
+          ]
+        }
+      ],
+      "capIds": [
+        "m02.north.cw-main.underpass.sealed.0",
+        "m02.north.cw-main.underpass.sealed.1"
+      ]
+    },
+    "inspection": {
+      "id": "m02.north.cw-main.inspection.bay",
+      "sM": 16.55,
+      "side": -1,
+      "center": [
+        254.17733917378666,
+        20.08365230494321,
+        126.85178549222462
+      ],
+      "floorIds": [
+        "m02.north.cw-main.inspection.bottom-bay"
+      ],
+      "surfaceApproach": [
+        253.74097885089787,
+        24.742231122303608,
+        127.36723642937423
+      ],
+      "noTeleport": true
+    }
+  },
+  "batches": [
+    {
+      "id": "m02.north.return.ridge-prefix",
+      "from": "m02.north.return.port.000000",
+      "to": "m02.north.return.port.007000",
+      "phase": "PREPARATION ONLY; no meshes, no port activation",
+      "proposedStructure": "sealed bored lining on continuous locally modeled bearing raft; no surface cuts or water changes presumed",
+      "horizontalLengthM": 7,
+      "measured": {
+        "samples": 240,
+        "minSkyCoverM": 4.598388498601354,
+        "maxSkyCoverM": 7.4095460270773135,
+        "protectedRoadCoverM": null,
+        "rootMarginM": null,
+        "approxMaxGrade": 0.13680380268610293,
+        "approxMinRadiusM": 6.458348945228034,
+        "blockCount": 0,
+        "firstBlocks": [],
+        "contextIds": []
+      },
+      "heldUntil": "Existing production candidate and inspection true host recheck; assembler must validate exact cubic at >=1m, compare both neighbouring original line assets and caps, drainage remains locked."
+    },
+    {
+      "id": "m02.north.return.south-bore-approach",
+      "from": "m02.north.return.port.007000",
+      "to": "m02.north.return.port.014000",
+      "phase": "PREPARATION ONLY; no meshes, no port activation",
+      "proposedStructure": "sealed bored lining on continuous locally modeled bearing raft; no surface cuts or water changes presumed",
+      "horizontalLengthM": 7,
+      "measured": {
+        "samples": 240,
+        "minSkyCoverM": 2.1428265236805597,
+        "maxSkyCoverM": 5.160717195048795,
+        "protectedRoadCoverM": null,
+        "rootMarginM": null,
+        "approxMaxGrade": 0.14724954080946873,
+        "approxMinRadiusM": 6.554815407336651,
+        "blockCount": 0,
+        "firstBlocks": [],
+        "contextIds": []
+      },
+      "heldUntil": "Existing production candidate and inspection true host recheck; assembler must validate exact cubic at >=1m, compare both neighbouring original line assets and caps, drainage remains locked."
+    },
+    {
+      "id": "m02.north.return.north-road-exit-bore",
+      "from": "m02.north.return.port.034500",
+      "to": "m02.north.return.port.045500",
+      "phase": "PREPARATION ONLY; no meshes, no port activation",
+      "proposedStructure": "sealed bored lining on continuous locally modeled bearing raft; no surface cuts or water changes presumed",
+      "horizontalLengthM": 11,
+      "measured": {
+        "samples": 375,
+        "minSkyCoverM": 2.6081978548487914,
+        "maxSkyCoverM": 6.253022542740117,
+        "protectedRoadCoverM": null,
+        "rootMarginM": null,
+        "approxMaxGrade": 0.028682600969887062,
+        "approxMinRadiusM": 558.5522152199792,
+        "blockCount": 0,
+        "firstBlocks": [],
+        "contextIds": []
+      },
+      "heldUntil": "Existing production candidate and inspection true host recheck; assembler must validate exact cubic at >=1m, compare both neighbouring original line assets and caps, drainage remains locked."
+    },
+    {
+      "id": "m02.north.return.north-dry-ridge-bore",
+      "from": "m02.north.return.port.045500",
+      "to": "m02.north.return.port.056500",
+      "phase": "PREPARATION ONLY; no meshes, no port activation",
+      "proposedStructure": "sealed bored lining on continuous locally modeled bearing raft; no surface cuts or water changes presumed",
+      "horizontalLengthM": 11,
+      "measured": {
+        "samples": 375,
+        "minSkyCoverM": 5.109633074216978,
+        "maxSkyCoverM": 6.362109135413766,
+        "protectedRoadCoverM": null,
+        "rootMarginM": null,
+        "approxMaxGrade": 0.04171738137159764,
+        "approxMinRadiusM": 6.502530902927676,
+        "blockCount": 0,
+        "firstBlocks": [],
+        "contextIds": []
+      },
+      "heldUntil": "Existing production candidate and inspection true host recheck; assembler must validate exact cubic at >=1m, compare both neighbouring original line assets and caps, drainage remains locked."
+    }
+  ],
+  "nextAfter56500": {
+    "stopReason": "Do not exceed 56.5m in first dry batch pass. Nearest actual attributed owner must receive independent real root protection and lining/support checks before crossing.",
+    "firstPlanFlag": {
+      "s": 59.06924837795682,
+      "w": 1.81,
+      "a": 268.62915729807526,
+      "b": 102.69538596035152,
+      "h": 28.186404112850582,
+      "Y": 20.338733411885716,
+      "way": {
+        "best": 25.523028307968353,
+        "which": "cw-main",
+        "h": 22.07171721310288
+      },
+      "water": null,
+      "owners": [
+        {
+          "reason": "cleared.scatter",
+          "round": [
+            269,
+            103
+          ]
+        }
+      ],
+      "staticOwners": [
+        {
+          "district": "creekwind",
+          "kind": "feature",
+          "id": "cw-conifers-3",
+          "at": [
+            270.103,
+            27.988,
+            103.561,
+            "L0"
+          ],
+          "solid": true,
+          "scale": 1.004,
+          "tag": "model",
+          "model": "Pine_2"
+        }
+      ]
+    },
+    "laterFernFootingsMustNotShareTheirInstanceRoots": true,
+    "downstreamHasS4AndPublicWayTestsPending": true
+  },
+  "runtime": "Nothing to load outside sealed, separately approved prototype and temporary stairwell. Batched scan uses native terrain height samples, not actual 3D mesh, KCC or vehicle acceptance."
+}
