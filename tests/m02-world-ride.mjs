@@ -19,7 +19,8 @@ const dual=process.env.WS_M02_DUAL_TEST??"";
 assert(["","jade","creekwind"].includes(dual)&&(!dual||through));
 const jade=dual==="jade";
 const fieldLift=process.env.WS_M02_LIFT_FIELD_SMOKE==="1";
-const candidateSlot=fieldLift?"windstars.m02-lift-field.windstars.save.2":dual?"windstars.m02-dual.windstars.save.2":through?"windstars.m02-through.windstars.save.2":"windstars.save.2";
+const liftRide=process.env.WS_M02_LIFT_RIDE_SMOKE==="1";
+const candidateSlot=liftRide?"windstars.m02-lift-ride.windstars.save.2":fieldLift?"windstars.m02-lift-field.windstars.save.2":dual?"windstars.m02-dual.windstars.save.2":through?"windstars.m02-through.windstars.save.2":"windstars.save.2";
 assert(["","hillside","shore-span"].includes(stage)&&(!negative||stage));
 const template=stage?JSON.parse(read("studio/examples/m02/"+stage+".ride.json")):undefined;
 const earth=jade?JSON.parse(read("studio/examples/m02/jade-south.earthwork.json")):template??JSON.parse(read("studio/examples/m02/creekwind-south.earthwork.json"));
@@ -61,7 +62,7 @@ try{
  const {ground}=await vite.ssrLoadModule("/src/land.ts");
  const {migrate}=await vite.ssrLoadModule("/src/core/save.ts");
  const first=route.construction.stops[0].platform;
- const west=fieldLift?[198,8.055,196]:jade?earth.dryGroundLinks[0].to.slice(0,3):dual?earth.dryGroundLinks[0].endXYZ:through?first.center.map((v,i)=>i===1?v+.015:v+1.88*first.tangent[i]):
+ const west=liftRide?earth.dryGroundLinks[1].to.slice(0,3):fieldLift?[198,8.055,196]:jade?earth.dryGroundLinks[0].to.slice(0,3):dual?earth.dryGroundLinks[0].endXYZ:through?first.center.map((v,i)=>i===1?v+.015:v+1.88*first.tangent[i]):
    template?template.accessWitness[0].start:earth.dryGroundLinks[0].endXYZ;
  fixture=migrate({open:[0,1],found:[5,20]});
  fixture.clock.hour=10.35;fixture.clock.flow=false;
@@ -91,7 +92,7 @@ page.on("console",msg=>{if(msg.type()==="error"&&!msg.text().includes("Failed to
 const saveKey="windstars.save.2",hold=ms=>new Promise(r=>setTimeout(r,ms));
 const state=()=>page.locator("#world").evaluate(c=>{
  const d=c.dataset, ary=k=>d[k]?.split(",").map(Number)??[];
- return {x:ary("m02Cart")[0],s:+d.m02RailS,v:+d.m02Speed,p:ary("m02Player"),cart:ary("m02Cart"),
+ return {lift:JSON.parse(d.m02LiftRide??"null"),x:ary("m02Cart")[0],s:+d.m02RailS,v:+d.m02Speed,p:ary("m02Player"),cart:ary("m02Cart"),
   sceneOwners:JSON.parse(d.m02DualTrains??"[]"),active:d.m02DualActive??null,phase:d.m02RidePhase,cruise:d.m02Cruise??null,board:d.m02CanBoard==="true",station:d.m02Station,ground:d.m02Feet==="true",
   collider:d.m02AvatarCollider==="true",target:d.m02Target??null,queries:+d.m02Queries,revision:+d.m02RideRevision,
   actualFixedMotion:ary("m02RailMotion"),seam:ary("m02SeamWitness"),blocker:d.m02Blocker??null,
@@ -148,6 +149,58 @@ async function boot(){
  await page.waitForFunction(()=>document.body?.dataset.ready==="1"||document.querySelector("#loading")?.textContent?.includes("加载失败"),null,{timeout:135000});
  const observed=await page.evaluate(()=>[document.body.dataset.ready,document.querySelector("#loading")?.textContent]);
  assert.equal(observed[0],"1",String(observed[1]));
+}
+async function loadedLiftJourney(){
+ const field=await page.evaluate(()=>JSON.parse(document.querySelector('canvas[data-m02-lift-field]').dataset.m02LiftField));
+ assert.deepEqual(field.physicalPorts,[true,true]);assert.equal(field.status,"ISOLATED_TOUCH_TRIAL");
+ assert.deepEqual(field.hits,[]);
+ log("exact production shaft, fixed port probes",field);
+ for(const goal of [...outboundRamp(east).reverse(),pos(vEast.platform.center)])await walk(goal,.42,35000);
+ await waitState(q=>q.board&&q.station===vEast.id,10000,"real Jade east station board");
+ await by("board").tap();await waitState(q=>q.phase==="ride"&&q.lift,12000,"native seated");
+ const drive=async(key,pred,label)=>{
+   const b=await by(key).boundingBox();assert(b);
+   const samples=[];await event("touchStart",b.x+b.width/2,b.y+b.height/2);
+   try{const q=await waitState(pred,230000,label,samples);log(label,{q,n:samples.length});return q;}
+   finally{await event("touchEnd");}
+ };
+ const travel=async(goal,heightM)=>{
+   const orders=[];
+   await waitState(q=>q.lift?.ready,14000,"fully contained, zero speed and explicit brake");
+   await by("lift").tap();
+   const v=await waitState(q=>q.lift?.phase==="transfer",16000,"chocks/doors actually secure",orders);
+   assert.equal(v.lift.owner,v.lift.id);assert.deepEqual(v.lift.gate,[false,false]);
+   assert.deepEqual(v.lift.pins,[false,false]);
+   await by("forward").tap(); // no queued input survives moving custody
+   assert.equal(await by("lift").isVisible(),false);
+   const end=await waitState(q=>q.lift?.side===goal&&q.lift?.phase==="dock"&&q.lift?.permit,175000,"arrive with correct port mechanically locked",orders);
+   assert.equal(end.lift.id,v.lift.id);assert.equal(end.lift.owner,v.lift.id);
+   assert.equal(end.s,v.s); assert.equal(end.v,0);assert.equal(end.phase,"ride");
+   assert(Math.abs(end.lift.y-heightM)<.00001);
+   assert(orders.every(q=>q.s===v.s&&q.phase==="ride"&&q.collider===false&&q.lift.id===v.lift.id));
+   const carried=orders.filter(q=>q.lift.phase==="transfer");
+   assert(carried.length>10);const error=Math.max(...carried.map(q=>Math.abs(q.p[1]-q.cart[1]-.999)));
+   assert(error<.00004);
+   log("same vehicle, complete physical loaded "+goal,{q:end,probes:orders.length,maxPassengerErrorM:error});
+   return end;
+ };
+ await drive("forward",q=>q.lift&&Math.abs(q.s-q.lift.seam)<.00007&&q.v===0,"actual low approach drives onto deck");
+ const high=await travel("high",19.73);
+ await drive("forward",q=>q.s>high.lift.joint[1]+2&&q.v>.2,"same cart physically exits high side");
+ // Controlled reversal after the full cart clears the high rail joint.
+ await drive("back",q=>q.lift&&Math.abs(q.s-q.lift.seam)<.00007&&q.v===0,"same cart reverses and boards from high side");
+ const low=await travel("low",0);
+ await drive("back",q=>q.s<low.lift.joint[0]-2&&q.v<-.2,"same cart physically exits low side");
+ await drive("back",isAt(vWest.id),"park at original Jade west station");
+ await by("exit").tap();await waitState(q=>q.phase==="walk"&&q.collider&&q.ground,10000,"safe native dismount");
+ try{await capture("real-jade-loaded-return");}catch{}
+ const saved=await page.evaluate(({candidateSlot,saveKey})=>({official:localStorage.getItem(saveKey),own:JSON.parse(sessionStorage.getItem(candidateSlot)),debug:typeof window.debug}),{candidateSlot,saveKey});
+ assert.equal(saved.official,JSON.stringify({...fixture,visits:["windstars.test.unmodified"]}));
+ assert.equal(saved.own.position.region,baseRegion);assert.equal(saved.own.position.layer,"L0");assert.equal(saved.debug,"undefined");
+ assert.deepEqual(report.faults,[]);
+ report.result="PASS two-way exact production Web loaded same-cart touch journey; no registered cross-region edge";
+ report.saveIsolation="PASS old production save unchanged";
+ flush();
 }
 async function liftFieldJourney(){
  const first=await state();
@@ -386,7 +439,7 @@ try{
    if(!localStorage.getItem(saveKey))localStorage.setItem(saveKey,JSON.stringify({...fixture,visits:["windstars.test.unmodified"]}));
  },{saveKey,candidateSlot,through,dual,fixture});
  await boot();
- if(fieldLift)await liftFieldJourney();
+ if(fieldLift)(liftRide?await loadedLiftJourney():await liftFieldJourney());
  else if(dual)await dualJourney();
  else if(through)await throughJourney();
  else {

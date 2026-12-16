@@ -9,6 +9,17 @@ import {compileFixedRailLane,type RailEdge,type RailLine,type RailVec} from "./r
 import {mountRailTrack,type RailPart} from "./rail-fixed-track";
 import {mountClosedBeam} from "./m02-template-structures";
 import {mountM02Earthwork,type EarthStrip,type EarthRow} from "./m02-earthwork-mount";
+import {loadedThroughRail} from "./m02-lift-through";
+import {mountWorldRail,type WorldRailPlatform} from "./m02-world-ride";
+import type {RailRegionSpec} from "./rail-region";
+import {firstWorldRailInput} from "./m02-world-entry";
+import {bindM02Maps} from "./m02-atlas-mount";
+import {compileM02ThroughService} from "./m02-through-service";
+import {composeRailServiceAtlas} from "./rail-service-atlas";
+import jadeRoute from "../../studio/examples/m02/jade-south.route.json";
+import jadeGround from "../../studio/examples/m02/jade-south.earthwork.json";
+import farmRoute from "../../studio/examples/m02/village-south-extension.route.json";
+import farmGround from "../../studio/examples/m02/village-south-extension.earthwork.json";
 import type {Bench} from "../../studio/forge/m02-earthwork";
 
 const g=raw.lift,Y=new T.Vector3(0,1,0);
@@ -20,7 +31,8 @@ export function mountM02Landscape(){
  baseLandscape(raw.benches as unknown as readonly Bench[]);
 }
 export async function openM02WorldRail(host:Parameters<typeof oldRail>[0]){
- const original=await oldRail(host),geometry=new T.Group();geometry.name="m02.lift-field.HOLD";host.scene.add(geometry);
+ const ready=import.meta.env.VITE_WS_M02_LIFT_RIDE==="1";
+ const original=ready?null:await oldRail(host),geometry=new T.Group();geometry.name="m02.lift-field.HOLD";host.scene.add(geometry);
  const world=host.phys.world,box=new T.BoxGeometry(1,1,1),tone=new Map<number,T.MeshLambertMaterial>();
  const solids=new Map<number,string>();
  function material(c:number){
@@ -41,8 +53,10 @@ export async function openM02WorldRail(host:Parameters<typeof oldRail>[0]){
  solids.set(topBridge.handle,top.id);
  const base=mountM02Earthwork(host.scene,host.phys,[bottom] as unknown as readonly EarthStrip[],[],true);
  for(const c of base.supports??[])solids.set(c.handle,bottom.id);
- function fixed(rawSide:typeof raw.upper|typeof raw.lower,id:string){
-  const lane=compileFixedRailLane("main",rawSide.edges as unknown as RailEdge[],.16,6,0);
+ const approachSteel=new Map<string,Set<number>>();
+ function fixed(edges:readonly RailEdge[],id:string){
+  const running=new Set<number>();approachSteel.set(id,running);
+  const lane=compileFixedRailLane("main",edges,.16,6,0);
   const route:RailLine={schema:"windstars.rail.gameplay.v1",id,gaugeM:1.06,maxGrade:.16,
    routes:{main:lane,siding:lane},switchM:lane.lengthM,homeM:0};
   const list=new Map<number,RailPart[]>();
@@ -50,7 +64,7 @@ export async function openM02WorldRail(host:Parameters<typeof oldRail>[0]){
     if(p.kind==="support"||p.kind==="bed")return;
     const q=list.get(p.color)??[];q.push(p);list.set(p.color,q);
     if(p.kind==="steel"&&Math.abs(p.size[1]-.032)<.001)
-     solid(p.id+".running-head",p.position,p.rotation,p.size,p.color,false);
+     running.add(solid(p.id+".running-head",p.position,p.rotation,p.size,p.color,false).handle);
   },geometry);
   for(const [color,parts] of list){
     const i=new T.InstancedMesh(box,material(color),parts.length),m=new T.Matrix4();
@@ -58,8 +72,9 @@ export async function openM02WorldRail(host:Parameters<typeof oldRail>[0]){
     i.computeBoundingSphere();geometry.add(i);
   }
  }
- fixed(raw.upper,"m02.scope.geometry.upper");
- fixed(raw.lower,"m02.scope.geometry.lower");
+ const upper=raw.upper.edges as unknown as readonly RailEdge[],lower=raw.lower.edges as unknown as readonly RailEdge[];
+ fixed(upper,"m02.scope.geometry.upper");
+ fixed(lower,"m02.scope.geometry.lower");
  const lift=mountM02LoadedLiftDevice(geometry,world,{
    id:"m02.lift.meadow-jade.engineering",measuredRiseM:g.verticalTravelM,deckLengthM:g.alternativeMovingDeck.lengthM,
    deckWidthM:g.alternativeMovingDeck.widthM,sweptHeadroomM:2.80,maxSpeedMps:1.2,accelerationMps2:.65,emergencyDecelMps2:1.05,
@@ -80,6 +95,61 @@ export async function openM02WorldRail(host:Parameters<typeof oldRail>[0]){
   parts:raw.parts.length,gaugeM:g.gaugeM,riseM:g.verticalTravelM,physicalSweep:check.physicallySwept,hits:names,
   pinState:lift.fixtures().berthLock,activeRailEdges:0
  });
+ if(ready){
+  if(check.hits.length)throw Error("Loaded route has physical stroke obstructions");
+  const j=jadeRoute.map as unknown as RailRegionSpec,old=firstWorldRailInput(),farm=farmRoute.map as unknown as RailRegionSpec;
+  const chart=await compileM02ThroughService([old.spec,farm]),atlas=composeRailServiceAtlas(chart.index,chart.order);
+  const jade=j.runs[0].edges;
+  const upperReversed=[...upper].reverse().map(e=>({...e,points:[...e.points].reverse() as unknown as RailEdge["points"]}));
+  const upperDistance=compileFixedRailLane("main",upperReversed,.16,6,0).lengthM;
+  const low=compileFixedRailLane("main",[...jade,...lower],.16,6,0);
+  const high=compileFixedRailLane("main",[...upperReversed,...old.spec.runs[0].edges,...farm.runs[0].edges],.16,6,0);
+  const jF=jadeRoute.construction.stops.map(a=>({id:a.id,title:j.stops.find(x=>x.id===a.id)!.title,sM:a.sM,
+     side:a.platform.side,center:a.platform.center})) as unknown as WorldRailPlatform[];
+  const oldShift=low.lengthM+g.alternativeMovingDeck.lengthM+upperDistance;
+  const f=chart.berths.at(-1)!;
+  const floors=[...jF,...old.floors.map(x=>({...x,sM:x.sM+oldShift})),
+    {id:f.id,title:f.title,sM:f.sM+oldShift,side:farmRoute.construction.stop.platform.side as 1|-1,
+      center:farmRoute.construction.stop.platform.center as unknown as RailVec}];
+  const infra=mountM02Earthwork(host.scene,host.phys,
+    [...jadeGround.strips as unknown as EarthStrip[],...old.strips,...farmGround.strips as unknown as EarthStrip[]],floors);
+  fixed(jade,"m02.jade.running");
+  fixed(old.spec.runs[0].edges,"m02.meadow.running");
+  fixed(farm.runs[0].edges,"m02.farm.running");
+  // The gauged fixed running surfaces are independent positive inputs.
+  // Deck alignment/live bolts/gates are separately sampled on every tick.
+  const ports=[g.lowerOutsidePort,g.upperOutsidePort];
+  const portOwner=[approachSteel.get("m02.scope.geometry.lower")!,approachSteel.get("m02.scope.geometry.upper")!];
+  function installed(){
+    const fixtures=lift.fixtures();
+    return ports.map((p,i)=>{
+      const actual=lift.railEnds(i===0?"low":"high");
+      return [-.53,.53].every(z=>{
+        const at=new T.Vector3(p[0]+(i===0?-.08:.08),p[1]+.32,p[2]+z);
+        const hit=world.castRay(new R.Ray(at,new T.Vector3(0,-1,0)),.16,true,undefined,undefined,undefined,undefined,c=>portOwner[i].has(c.handle));
+        if(!hit||Math.abs(hit.timeOfImpact-.114)>=.025)return false;
+        if(!fixtures.aligned[i])return true; // only fixed geometry at inactive stop
+        const end=actual.find(e=>Math.abs(e[2]-at.z)<.003);
+        return !!end&&Math.abs(end[1]-(at.y-hit.timeOfImpact))<.009&&
+          Math.abs(end[0]-p[0])<.016;
+      });
+    }) as [boolean,boolean];
+  }
+  const ride=loadedThroughRail({low,high,lift,world,installed,canvas:host.canvas,
+    center:[g.axisXZ[0],g.lowerOutsidePort[1],g.axisXZ[1]],deckLength:g.alternativeMovingDeck.lengthM,
+    startM:jF[1].sM,finishM:upperDistance+f.sM});
+  const runtime=await mountWorldRail({...host,spec:j,infrastructure:infra,liftRide:{...ride,stops:floors}});
+  // Keep old registered maps readable. No fabricated centerline or link is
+  // authorized: the independent candidate can only move by live custody.
+  const meadowMap={map:()=>{const m=runtime.map(),a=atlas.atlas;
+    return {index:chart.index,atlas:a,dynamic:{...m.dynamic,id:a.id,revision:a.revision,
+      vehicles:runtime.state().s>ride.seam?m.dynamic.vehicles:[]}};}};
+  bindM02Maps([{map:()=>{const m=runtime.map();return {...m,dynamic:{...m.dynamic,
+    vehicles:runtime.state().s<=ride.seam?m.dynamic.vehicles:[]}};}},meadowMap]);
+  host.canvas.dataset.m02LiftField=JSON.stringify({status:"ISOLATED_TOUCH_TRIAL",physicalSweep:check.physicallySwept,hits:check.hits,
+    physicalPorts:installed(),activeRailEdges:0,cartId:ride.line.id});
+  return runtime;
+ }
  // The actual uphill approach interfaces are fenced while awaiting signed
  // running authority; no tests/shortcuts gain a crossing from this preview.
  for(const [i,at] of [g.lowerOutsidePort,g.upperOutsidePort].entries()){
@@ -87,5 +157,5 @@ export async function openM02WorldRail(host:Parameters<typeof oldRail>[0]){
    solid("m02.lift.uncommissioned-stop."+i,p,new T.Quaternion(),[.12,2.1,2.66],0xa75532);
  }
  world.updateSceneQueries();
- return original;
+ return original!;
 }
