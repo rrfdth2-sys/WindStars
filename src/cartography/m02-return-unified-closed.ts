@@ -92,28 +92,31 @@ export function mountUnifiedReturnClosed(scene:T.Scene,world:R.World,p:Awaited<R
    const q=auditReturnRunningHeads(world,f,{before,after});
    return {from:a.owner,to:b.owner,...q,negativeWhenMissingMate:!auditReturnRunningHeads(world,f,{before,after:[]}).proved};
  });
- function inspectOldMouth(side:"jade"|"s43",port:OldMouth){
-   if(!port.cap.isValid()||port.cap.isSensor()||!port.cap.isEnabled()||world.getCollider(port.cap.handle)!==port.cap)
-      return block("the old working port must remain physically closed");
+ function commissionedSpan(side:"jade"|"s43"){
    const first=side==="jade",source=first?p.compiled[0]:p.compiled.at(-1)!;
    const raw=first?p.fits[0].before:p.fits.at(-1)!.after;
    const after:Lane=first?raw:{...raw,at:s=>{
       const q=raw.at(raw.lengthM-s);
       return {...q,tangent:[-q.tangent[0],-q.tangent[1],-q.tangent[2]],bankRad:-q.bankRad};
    }};
+   return {after,heads:source.heads.map(id=>objects.get(id)!)};
+ }
+ function inspectOldMouth(side:"jade"|"s43",port:OldMouth,requireOldCap=true){
+   const capInstalled=port.cap.isValid()&&port.cap.isEnabled()&&!port.cap.isSensor()&&world.getCollider(port.cap.handle)===port.cap;
+   if(requireOldCap&&!capInstalled) return block("the old working port must remain physically closed");
+   const {after,heads:afterHeads}=commissionedSpan(side);
    const before=approach(port),a=railFrame(before.at(before.lengthM)),b=railFrame(after.at(0));
    const fit={before,after,gapM:a.p.distanceTo(b.p),tangentDot:a.f.dot(b.f),rollDot:a.u.dot(b.u)};
    if(fit.gapM>.001||fit.tangentDot<.99985||fit.rollDot<.99985)return block("old physical port frame no longer mates with same pin "+side);
-   const afterHeads=source.heads.map(id=>objects.get(id)!);
    const native=auditReturnRunningHeads(world,fit,{before:port.heads,after:afterHeads});
    const missingOld=!auditReturnRunningHeads(world,fit,{before:[],after:afterHeads}).proved;
    const missingNew=!auditReturnRunningHeads(world,fit,{before:port.heads,after:[]}).proved;
    const probe=railFrame(before.at(before.lengthM-.60)),direction=probe.f;
-   const capRay=world.castRay(new R.Ray(probe.p.clone().addScaledVector(probe.u,side==="jade"?.65:.51),
-     direction),1.6,true,undefined,undefined,undefined,undefined,c=>c.handle===port.cap.handle);
+   const capRay=capInstalled?world.castRay(new R.Ray(probe.p.clone().addScaledVector(probe.u,side==="jade"?.65:.51),
+     direction),1.6,true,undefined,undefined,undefined,undefined,c=>c.handle===port.cap.handle):null;
    return {side,xyz:b.p.toArray(),gapM:fit.gapM,tangentDot:fit.tangentDot,rollDot:fit.rollDot,native,missingOld,missingNew,
-     nearCap:capRay?.collider.handle===port.cap.handle,held:true as const,authority:false as const};
+     nearCap:capRay?.collider.handle===port.cap.handle,held:capInstalled,authority:false as const};
  }
- return {sha:p.sha,metres:p.metres,physicalObjects:objects.size,heldFixtures:closed,seams:readbacks,inspectOldMouth,
+ return {sha:p.sha,metres:p.metres,physicalObjects:objects.size,heldFixtures:closed,seams:readbacks,inspectOldMouth,commissionedSpan,
    terrainApplied:false,installed:false,authorized:false,realWorldDriver:false};
 }

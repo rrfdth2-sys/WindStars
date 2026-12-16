@@ -3,7 +3,7 @@ import R from "@dimforge/rapier3d-compat";
 import type {Adventure} from "../game";
 import type {Physics} from "../physics";
 import type {Character} from "../character";
-import {createRailCart,railCartPreset} from "./rail-cart";
+import {createRailCart,railCartPreset,type RailProbe} from "./rail-cart";
 import {createHoldDriver,holdIntent} from "./rail-hold";
 import {compileFixedRailLane,type RailLine,type RailVec} from "./rail-line";
 import {railFrame,wheelCenterM,bogieOffsets} from "./rail-volume";
@@ -30,6 +30,11 @@ export type M02MapGate={
   indexFingerprint:string;indexGeneration:number;regionReady:(id:string)=>boolean;
   permitsBoundary:(link:RegionalRailIndex["links"][number],direction:1|-1)=>boolean;
 };
+export type JadeMouthWitness={
+ boundary:number;limitM:number;buffer:R.Collider;
+ update:(q:{s:number;v:number;arm:string;body:R.Collider})=>void;
+ gate:(a:number,b:number)=>ReturnType<RailProbe>|null;
+};
 type LiftRide = {
  line:RailLine;
  stops:readonly {id:string;sM:number}[];
@@ -50,7 +55,7 @@ type Props={scene:T.Scene;phys:Physics;game:Adventure;hero:Character;spec:RailRe
     west?:{endM:number;buffer:R.Collider};expectedHeads:number;
     observe?:(a:number,b:number,kind:string,c?:R.Collider)=>void;audit?:()=>unknown;seams:readonly {id:string;atM:number;proof:()=>{proved:boolean;checks:number;errorM:number;reason:string}}[]};
   installJadeBank?:(old:RailLine["routes"]["main"],parts:readonly RailPart[])=>MountedJadeBank;
-  turnout?:InstalledS43;liftRide?:LiftRide; combined?:boolean;claimBlocked?:()=>boolean;vehicleId?:string;
+  dryRail?:()=>boolean;jadeMouth?:JadeMouthWitness;turnout?:InstalledS43;liftRide?:LiftRide; combined?:boolean;claimBlocked?:()=>boolean;vehicleId?:string;
   canvas:HTMLCanvasElement;clearFootInput:()=>void;seatedPhysics:(p:T.Vector3,t:number)=>void;releasePhysics:(p:T.Vector3)=>void};
 type PartCal=ReturnType<typeof railFrame>;
 
@@ -271,6 +276,8 @@ export async function mountWorldRail(o:Props){
     // before a seated player reaches the new district.
     const at=railFrame(lane.at(a));
     phys.stream(at.p);
+    const jadeMouth=o.jadeMouth?.gate(a,b);
+    if(jadeMouth)return jadeMouth;
     for(const s of fixedSeams){
       // The extension samples use their own real, independently queried
       // seam IDs. A stock seam with the same accumulated s is not on this
@@ -328,7 +335,8 @@ export async function mountWorldRail(o:Props){
     // exact native head mate. Sweep the real loaded shell before reaching
     // it: headroom is larger, width unchanged, and the fictitious slab
     // below the visible chassis is not allowed to hit its own rail.
-    const bankSweep=!!bank&&Math.min(a,b)<=west.sM+railCartPreset.occupiedHalfM;
+    const bankSweep=!!bank&&Math.min(a,b)<=west.sM+railCartPreset.occupiedHalfM||
+      !!o.jadeMouth&&Math.min(a,b)<=o.jadeMouth.boundary+railCartPreset.occupiedHalfM;
     const bodyShape=bankSweep?bankBody:shape;
     let prev=at;
     for(let j=1;j<=count;j++){
@@ -336,9 +344,9 @@ export async function mountWorldRail(o:Props){
       const hit=world.castShape(start,prev.q,to.clone().sub(start),bodyShape,.022,1,true,
        undefined,undefined,undefined,undefined,solid);
       shapeQueries++;
-      if(hit){sample?.observe?.(a,b,"shape-cast",hit.collider);encounter(hit.collider);recordBankContact(hit.collider,a,b,bankSweep);return {freeM:length*(j-1+T.MathUtils.clamp(hit.time_of_impact,0,1))/count,blockerId:(hit.collider.handle===bank?.stop.handle?"m02.jade-bank.physical-buffer":null)??sampleBlocker(hit.collider)??(hit.collider.handle===turnout?.endBuffer?"s43.physical-end-buffer":"m02.visible.obstruction")};}
+      if(hit){sample?.observe?.(a,b,"shape-cast",hit.collider);encounter(hit.collider);recordBankContact(hit.collider,a,b,bankSweep);return {freeM:length*(j-1+T.MathUtils.clamp(hit.time_of_impact,0,1))/count,blockerId:(hit.collider.handle===o.jadeMouth?.buffer.handle?"m02.jade-mouth.physical-buffer":hit.collider.handle===bank?.stop.handle?"m02.jade-bank.physical-buffer":null)??sampleBlocker(hit.collider)??(hit.collider.handle===turnout?.endBuffer?"s43.physical-end-buffer":"m02.visible.obstruction")};}
       const overlap=world.intersectionWithShape(to,f.q,bodyShape,undefined,undefined,undefined,undefined,solid);
-      if(overlap){sample?.observe?.(a,b,"intersection",overlap);encounter(overlap);recordBankContact(overlap,a,b,bankSweep);return {freeM:length*(j-1)/count,blockerId:(overlap.handle===bank?.stop.handle?"m02.jade-bank.physical-buffer":null)??sampleBlocker(overlap)??(overlap.handle===turnout?.endBuffer?"s43.physical-end-buffer":"m02.visible.obstruction")};}
+      if(overlap){sample?.observe?.(a,b,"intersection",overlap);encounter(overlap);recordBankContact(overlap,a,b,bankSweep);return {freeM:length*(j-1)/count,blockerId:(overlap.handle===o.jadeMouth?.buffer.handle?"m02.jade-mouth.physical-buffer":overlap.handle===bank?.stop.handle?"m02.jade-bank.physical-buffer":null)??sampleBlocker(overlap)??(overlap.handle===turnout?.endBuffer?"s43.physical-end-buffer":"m02.visible.obstruction")};}
       prev=f;
     }
     sample?.observe?.(a,b,"clear");
@@ -363,9 +371,9 @@ export async function mountWorldRail(o:Props){
       occupiedEnvelopeBottom,occupiedEnvelopeTop,hits:Object.values(hits),closedReceivingGate,gateDetails});
   }
   const stopControl=createM02NamedStopControl(platforms,stationToleranceM,!!sample,
-    sample?.west?[sample.west.endM,sample.endM]:bank?[bank.cap,east.sM]:undefined);
+    sample?.west?[sample.west.endM,sample.endM]:bank?[bank.cap,east.sM]:o.jadeMouth?[o.jadeMouth.limitM,east.sM]:undefined);
   let railS=bankTrial?west.sM:lift?.line.homeM??(o.vehicleId?line.homeM:west.sM);
-  const limit=()=>{const b=stopControl.bounds(),lo=b.lower??sample?.west?.endM??bank?.cap??west.sM,hi=b.upper??sample?.endM??east.sM;
+  const limit=()=>{const b=stopControl.bounds(),lo=b.lower??sample?.west?.endM??bank?.cap??o.jadeMouth?.limitM??west.sM,hi=b.upper??sample?.endM??east.sM;
     const b0=lift?lift.limits(lo,hi,railS):[lo,hi];
     if(turnout?.front&&turnout.choice.view().selected==="west"&&railS>=turnout.joinM-2.7)
       return [b0[0],turnout.testEndM];
@@ -380,7 +388,9 @@ export async function mountWorldRail(o:Props){
         v.s>=lower&&v.s<=lower+.85;
     return armed&&query(v.s,v.s+sign*.40).blockerId===null;
   }:bank?(v,sign)=>sign===1&&v.v===0&&v.direction===-1&&v.blockedBy==="m02.jade-bank.physical-buffer"&&
-     v.s>=bank.cap&&v.s<=bank.cap+.90&&query(v.s,v.s+.45).blockerId===null:turnout?.extended?(v,sign)=>sign===-1&&v.blockedBy==="s43.physical-end-buffer"&&turnout.canRetreat(v.s):undefined),intent=holdIntent();
+     v.s>=bank.cap&&v.s<=bank.cap+.90&&query(v.s,v.s+.45).blockerId===null:turnout?.extended||o.jadeMouth?(v,sign)=>
+     !!o.jadeMouth&&sign===1&&v.v===0&&v.blockedBy==="m02.jade-mouth.physical-buffer"&&query(v.s,v.s+.40).blockerId===null||
+     !!turnout?.extended&&sign===-1&&v.blockedBy==="s43.physical-end-buffer"&&turnout.canRetreat(v.s):undefined),intent=holdIntent();
   let phase:Phase="walk",note="",elapsed=0,serial=0,mode:StopMode=lift?"MANUAL":"AUTO",chooseOpen=false;
   let from=new V(),to=new V(),anchor:WorldRailPlatform|null=null,renderWeight=0;
   let maxObservedStepM=0,motionSteps=0;
@@ -572,6 +582,7 @@ export async function mountWorldRail(o:Props){
       const sign=stopControl.desired(moving,intent.sign());
       const before=moving.s;
       turnout?.update(dt,{s:before,v:moving.v,arm:moving.arm,body:obstacle});
+      o.jadeMouth?.update({s:before,v:moving.v,arm:moving.arm,body:obstacle});
       railS=before;
       const frame=railFrame(vehicle.at(1));
       const vertical=lift?.step(dt,{s:before,v:moving.v,arm:moving.arm,position:frame.p,actor:game.p,seat:seat(),seated:true,body:obstacle});

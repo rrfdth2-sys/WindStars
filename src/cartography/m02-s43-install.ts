@@ -13,9 +13,14 @@ import type {RailProbe} from "./rail-cart";
 type Lane=RailLine["routes"]["main"];
 const V=T.Vector3,Q=T.Quaternion,up=new V(0,1,0),down=new V(0,-1,0),windowM=5;
 type Driver={s:number;v:number;arm:string;body:R.Collider};
+type Pilot={
+ lane:Lane;isDry:()=>boolean;
+ read:(old:{lane:Lane;positionM:number;heads:readonly R.Collider[];cap:R.Collider},requireOldCap:boolean)
+   =>{native:{proved:boolean;checks:number;errorM:number;reason:string};nearCap:boolean};
+};
 export const s43Requested=import.meta.env.VITE_WS_U01_G_S43==="1";
-export function mountS43InG(o:{world:R.World;scene:T.Scene;stock:Lane;old:Lane;offsetM:number;vehicleId:string;canvas:HTMLCanvasElement}){
- const {world}=o,joinM=o.offsetM+raw.candidate.start;
+export function mountS43InG(o:{world:R.World;scene:T.Scene;stock:Lane;old:Lane;offsetM:number;vehicleId:string;canvas:HTMLCanvasElement;pilot?:Pilot}){
+ const {world,pilot}=o,joinM=o.offsetM+raw.candidate.start;
  const extend=import.meta.env.VITE_WS_U01_S43_NEXT==="1",withhold=import.meta.env.VITE_WS_U01_S43_NEXT_WITHHOLD==="1";
  if(!s43Requested||raw.gaugeM!==1.06||raw.authority.authorityGrant||raw.authority.routeConnections.length)throw Error("s43 isolated geometry only");
  const stockEdge=o.old.edges.find(e=>e.id===raw.candidate.oldEdge);
@@ -77,13 +82,24 @@ export function mountS43InG(o:{world:R.World;scene:T.Scene;stock:Lane;old:Lane;o
  }
  const stop=railFrame(west.at(9.45));
  const oldStop=put({p:stop.p.clone().addScaledVector(stop.u,.51),q:stop.q,span:.14},.78,1.72,0xa96635,undefined,.14,"old-closed-stop");
- const receiver=extend?mountS43Next(world,o.scene,west,stockHeads):null;
+ const oldMouth={lane:west,positionM:9,heads:stockHeads,cap:oldStop.c};
+ const pilotLength=5.20,boundary=joinM+9;
+ let activePilot=false,storedStop=oldStop,mouthReads={forward:0,reverse:0};
+ const readPilot=(closed:boolean)=>pilot?.read({...oldMouth,cap:storedStop.c},closed);
+ if(pilot)world.updateSceneQueries();
+ const pilotFit=pilot?readPilot(true):null;
+ if(pilot&&(!pilotFit?.native.proved||!pilotFit.nearCap||pilot.lane.lengthM<pilotLength))throw Error("S43 exact guarded receiver lost physical registration "+JSON.stringify(pilotFit));
+ const pilotReceiver=pilot?{
+   combined:{...west,lengthM:9+pilotLength,berthM:9+pilotLength,at:(s:number)=>s<=9?west.at(s):pilot.lane.at(s-9)},
+   proof:(_n:number)=>readPilot(!activePilot)!.native,seams:[9],fit:[],steel:0,cuts:0,maxTrimRatio:0,owners:new Map<number,string>(),
+ }:null;
+ const receiver=pilotReceiver??(extend?mountS43Next(world,o.scene,west,stockHeads):null);
  const initial=receiver?.seams.map((_,i)=>receiver.proof(i));
  const admitted=!!(receiver&&initial?.every(p=>p.proved)&&!withhold);
  if(receiver&&!initial?.every(p=>p.proved)&&!withhold){
   o.canvas.dataset.m02S43NextHold=JSON.stringify(initial);
  }
- const front=admitted&&!!import.meta.env.VITE_WS_U01_S43_FRONT;
+ const front=admitted&&(!!pilot||!!import.meta.env.VITE_WS_U01_S43_FRONT);
  const route=admitted?receiver!.combined:west,testEndM=joinM+(admitted?route.lengthM-1.12:8.18);
  let endBuffer=oldStop.c.handle,proofWindows=(receiver?.seams??[]).map(()=>({forward:0,reverse:0})),lastProof=initial;
  if(admitted){
@@ -92,7 +108,7 @@ export function mountS43InG(o:{world:R.World;scene:T.Scene;stock:Lane;old:Lane;o
    // Lift precisely the old removable construction stop only after new
    // native receiver and outer buffer both exist. A withheld/malformed
    // receiver leaves the original solid piece exactly where it was.
-   world.removeCollider(oldStop.c,false);oldStop.mesh.removeFromParent();world.updateSceneQueries();
+   if(!pilot){world.removeCollider(oldStop.c,false);oldStop.mesh.removeFromParent();world.updateSceneQueries();}
  }
  const pinAt=(t:number)=>at(0,windowM-.03,.14,0).lerp(at(1,windowM-.03,.14,0),t);
  const pin=world.createRigidBody(R.RigidBodyDesc.kinematicPositionBased().setTranslation(...pinAt(0).toArray()));
@@ -123,6 +139,13 @@ export function mountS43InG(o:{world:R.World;scene:T.Scene;stock:Lane;old:Lane;o
    nativeThrow:side=>{if(stage!=="dock"||!q||occup(q.body))return false;goal=side==="west"?1:0;stage="unlock";return true;},
    stockProbe:(a,b,k)=>probe(a,b,k),westProbe:(a,b,k)=>{
      const sign=b>=a?1:-1;
+     if(pilot&&Math.max(a,b)>=boundary-1.7){
+       const q=observe();
+       if(!pilot.isDry()||!activePilot||q.locked!=="west"||q.moving||!q.railProved)
+         return {freeM:0,blockerId:"s43.pilot-dry-lock-withheld"};
+       if(Math.max(a,b)>=boundary&&Math.min(a,b)<=boundary)
+         mouthReads[sign===1?"forward":"reverse"]++;
+     }
      if(admitted)for(const [i,local] of receiver!.seams.entries()){
        const seam=joinM+local;
        if(Math.max(a,b)<seam-1.7||Math.min(a,b)>seam+1.7)continue;
@@ -148,16 +171,30 @@ export function mountS43InG(o:{world:R.World;scene:T.Scene;stock:Lane;old:Lane;o
    pinMesh.mesh.position.copy(pinMesh.c.translation());
    if(stage==="lock"&&new V().copy(pinMesh.c.translation()).distanceTo(pinAt(t))<.002)stage="dock";
    const read=choice.refresh();
-   if(extend)o.canvas.dataset.m02S43Next=JSON.stringify({admitted,withhold,proof:lastProof,windows:proofWindows,
+   if(pilot){
+     if(!activePilot&&pilot.isDry()&&read?.locked==="west"&&read.seated==="west"&&read.railProved&&!read.moving&&
+        !read.occupied&&read.speedMps===0&&read.brakeHeld&&q.s<=joinM-1.7&&choice.view().authorized){
+       const check=readPilot(true);
+       if(check?.native.proved&&check.nearCap&&world.getCollider(endBuffer)?.isEnabled()){
+        world.removeCollider(storedStop.c,false);storedStop.mesh.removeFromParent();world.updateSceneQueries();activePilot=true;
+       }
+     }else if(activePilot&&(!pilot.isDry()||read?.locked!=="west")&&q.s<boundary-2.0&&!(read?.occupied)){
+       storedStop=put({p:stop.p.clone().addScaledVector(stop.u,.51),q:stop.q,span:.14},.78,1.72,0xa96635,undefined,.14,"old-closed-stop");
+       world.updateSceneQueries();activePilot=false;
+     }
+     o.canvas.dataset.m02S43Pilot=JSON.stringify({active:activePilot,dry:pilot.isDry(),boundary,counts:mouthReads,lock:read?.locked,
+       public:false,pose:route.at(Math.max(0,q.s-joinM)).position,oldCap:storedStop.c.isValid(),newCap:world.getCollider(endBuffer)?.isEnabled()===true});
+   }
+   if(extend||pilot)o.canvas.dataset.m02S43Next=JSON.stringify({admitted,withhold,proof:lastProof,windows:proofWindows,
      lengthM:receiver?.combined.lengthM,constructionEndM:testEndM,joinsLocalM:receiver?.seams,fit:receiver?.fit,steel:receiver?.steel,
-     cuts:receiver?.cuts,trimRatio:receiver?.maxTrimRatio,oldStopRetained:!admitted,externalPort:"CLOSED"});
+     cuts:receiver?.cuts,trimRatio:receiver?.maxTrimRatio,oldStopRetained:pilot?!activePilot:!admitted,externalPort:"CLOSED"});
    o.canvas.dataset.m02S43=JSON.stringify({s:q.s,v:q.v,joinM,testEndM,stage,read,armed,selector:choice.view(),steel:rows.length,closed:true});
  }
  return {cutEdge:stockEdge.id,choice,update,joinM,
    observeClosedWestMouth:()=>({lane:west,positionM:9,heads:stockHeads as readonly R.Collider[],reading:observe(),cap:oldStop.c}),testEndM,endBuffer,extended:admitted,front,obstacleName:(c:R.Collider)=>names.get(c.handle)??receiver?.owners.get(c.handle),
    canRetreat:(atM:number)=>admitted&&atM>=testEndM-.90&&atM<=testEndM&&choice.view().selected==="west"&&
      choice.view().authorized&&probe(atM,atM-.40,"main").blockerId===null,
-   select(side:S43Side){const ok=choice.command(side);if(ok)armed=true;return ok;},
+   select(side:S43Side){if(pilot&&side==="west"&&!pilot.isDry())return false;const ok=choice.command(side);if(ok)armed=true;return ok;},
    bind(p:RailProbe){probe=p;},
    ask(a:number,b:number,k:"main"|"siding"){
      const lead=joinM-1.7;

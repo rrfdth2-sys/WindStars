@@ -106,7 +106,7 @@ try{
  }
  const gManual=process.env.WS_U01_G_MANUAL_LIFT==="1";
  const receipt={scope:"ISOLATED WEB ONLY",source:{world:expectedField,earlierWeb:expectedWeb,
-   ...(coldInput?{closedReturn:{sha256:process.env.WS_U01_RETURN_COLD,authorized:false,weather:"NOT RUN"}}:{}),
+   ...(coldInput?{closedReturn:{sha256:process.env.WS_U01_RETURN_COLD,authorized:false,weather:"NOT RUN",mouthPilot:process.env.WS_U01_RETURN_MOUTH_PILOT??null}}:{}),
    ...(westProbe?{westProbe:{...westProbe,
      ...(process.env.WS_U01_WEST_PINE_TRANSPLANT==="1"?{pineTransplant:sha(read("studio/examples/m02/jade-s43-return-pine-490-transplant.candidate.json"))}:{})}}:{}),
    ...(variant?{surfaceFlora:variant.fingerprint}:{}),

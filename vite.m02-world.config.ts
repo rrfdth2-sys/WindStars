@@ -33,6 +33,8 @@ const returnCold=process.env.WS_U01_RETURN_COLD??"";
 if(returnCold&&(!labS43||process.env.WS_U01_S43_NEXT||process.env.WS_U01_WEST_CHAIN||
   process.env.WS_U01_JADE_BANK_NEXT||returnCold!=="ece9a83632874055b21f231c16c3babc636973ab26e451ef5a2c4ce927c5c70c"))
  throw Error("Unified return verification must be explicit, closed, exact, and not duplicate either existing segment");
+const returnPilot=process.env.WS_U01_RETURN_MOUTH_PILOT??"";
+if(returnPilot&&(!["s43","both"].includes(returnPilot)||!returnCold))throw Error("Dry engineering receiver requires the exact complete built closure");
 const s43next=process.env.WS_U01_S43_NEXT??"",s43withhold=process.env.WS_U01_S43_NEXT_WITHHOLD??"";
 if(!["","1"].includes(s43next)||!["","1"].includes(s43withhold)||s43withhold&&!s43next||
   s43next&&(!labS43||createHash("sha256").update(readFileSync("studio/examples/m02/jade-s43-return-foothill-next.candidate.json")).digest("hex")!=="f6bfd3818f3ea17cdb99d99add4af143acc83b577d5aa2bbc4c17303423c93ee"||
@@ -190,7 +192,8 @@ export default defineConfig({
     'import.meta.env.VITE_WS_U01_JADE_BANK_NEXT':JSON.stringify(jadeBank),
     'import.meta.env.VITE_WS_U01_JADE_BANK_WITHHOLD':JSON.stringify(jadeWithhold),
     'import.meta.env.VITE_WS_U01_S43_NEXT_WITHHOLD':JSON.stringify(s43withhold),
-    'import.meta.env.VITE_WS_U01_RETURN_COLD':JSON.stringify(returnCold),
+    'import.meta.env.VITE_WS_U01_RETURN_MOUTH_PILOT':JSON.stringify(returnPilot),
+    'import.meta.env.VITE_WS_U01_RETURN_COLD' :JSON.stringify(returnCold),
     'import.meta.env.VITE_WS_U01_G_MANUAL_LIFT' :JSON.stringify(manualGLift),
     'import.meta.env.VITE_WS_U01_G':JSON.stringify(process.env.WS_U01_G??""),
     'import.meta.env.VITE_WS_M02_JADE_RETURN':JSON.stringify(process.env.WS_U01_G??""),
