@@ -1,0 +1,136 @@
+{
+  "sourceCommit": "0442fb2b003fed07006e3da9c74c8d7357b2779f",
+  "schema": "windstars.m02.tide-walk-contract-receipt.v1",
+  "scope": "L1 Forge structure, actual data and no authority; L2 in the separate receipt",
+  "surveySha256": "e3255f3f824e156035be29d7e1341fec6e258c87e620d913b4ac9a8d974a7669",
+  "dataSha256": "4847be9900e5d63ced6eb7f9022411fced3592f4e4f777404fd82fbda9afa738",
+  "checks": [
+    {
+      "name": "stale route fingerprint",
+      "error": "M02 underground transfer: STALE_OR_CONNECTED_SOURCE_RAIL_PORT"
+    },
+    {
+      "name": "same route stale revision",
+      "error": "M02 underground transfer: STALE_OR_CONNECTED_SOURCE_RAIL_PORT"
+    },
+    {
+      "name": "closed endpoint declares movement",
+      "error": "M02 underground transfer: NOT_RAIL_AUTHORITY"
+    },
+    {
+      "name": "closed endpoint declares fake graph edge",
+      "error": "M02 underground transfer: NOT_RAIL_AUTHORITY"
+    },
+    {
+      "name": "old link skips necessary walking corridor",
+      "error": "M02 underground transfer: OLD_WALK_SEGMENT_DISCONTINUITY"
+    },
+    {
+      "name": "substitute wet route",
+      "error": "M02 underground transfer: UNVERIFIED_OLD_DRY_NODE"
+    },
+    {
+      "name": "weaken 50mm heritage requirement",
+      "error": "M02 underground transfer: LEGACY_LIMITS"
+    },
+    {
+      "name": "new fake vault ID",
+      "error": "M02 underground transfer: UNVERIFIED_OLD_DRY_DESTINATION"
+    }
+  ],
+  "accepted": {
+    "id": "m02.tide-west.foot-transfer",
+    "layer": "L-2",
+    "railState": "SEALED",
+    "indexFingerprint": "f8ba9c5079fbe3f153edb00394f1a485cb59a132115e60005d611c267bc5e515",
+    "port": {
+      "id": "m02.tide-ledge.run.start",
+      "runId": "m02.tide-ledge.run",
+      "end": "start",
+      "regionId": "m02.tide-ledge",
+      "portId": "m02.tide-ledge.run.start",
+      "revision": 1,
+      "gaugeM": 1.06,
+      "layer": "L-2",
+      "position": [
+        -102.22,
+        -25.936,
+        -196.22
+      ],
+      "forward": [
+        1,
+        0,
+        0
+      ],
+      "fingerprint": "f50edcb5f49217fea39e5a7220274b047d8cc40723fe02cde387f8de3675807e"
+    },
+    "stop": {
+      "id": "m02.tide-ledge.a",
+      "title": "沉星廊站",
+      "runId": "m02.tide-ledge.run",
+      "sM": 1.8,
+      "layer": "L-2",
+      "position": [
+        -100.41999999998694,
+        -25.936,
+        -196.22
+      ]
+    },
+    "walkNodes": [
+      {
+        "id": "tide-in",
+        "title": "祭场西廊",
+        "position": [
+          -101,
+          -26,
+          -200
+        ]
+      },
+      {
+        "id": "dry-bend",
+        "title": "祭场前岔口",
+        "position": [
+          -106,
+          -26,
+          -200
+        ]
+      },
+      {
+        "id": "vault-seam",
+        "title": "密殿东廊",
+        "position": [
+          -134,
+          -26,
+          -200
+        ]
+      },
+      {
+        "id": "vault-turn",
+        "title": "星泉密殿东侧",
+        "position": [
+          -144,
+          -26,
+          -200
+        ]
+      },
+      {
+        "id": "vault",
+        "title": "星泉密殿",
+        "position": [
+          -144,
+          -26,
+          -198
+        ]
+      }
+    ],
+    "walkMeters": 45,
+    "railSuccessors": 0,
+    "destination": {
+      "anchorId": "windstars.base.strata.vault",
+      "nodeId": "vault"
+    },
+    "originalTrackM": 14,
+    "originalStops": 2,
+    "newEdges": 0
+  }
+}

@@ -1,0 +1,1297 @@
+{
+  "sourceCommit": "0442fb2b003fed07006e3da9c74c8d7357b2779f",
+  "schema": "windstars.m02.tide-connection-survey.v1",
+  "base": "c564bb141a0e1708a35d1e9ea0610a753159f607",
+  "terrainPin": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+  "routePin": "53a7fa6607fdf330342622121c2a575f4d151f1fd4c7330f3473d2365d24e03a",
+  "scope": "bounded station approaches and actual L-2 rail feasibility, no new edges or changes to old geometry",
+  "terrainKept": true,
+  "externalConnections": 0,
+  "candidateStatus": "HOLD",
+  "exactOriginalStopIds": [
+    "m02.tide-ledge.a",
+    "m02.tide-ledge.b"
+  ],
+  "exactOriginalPortIds": [
+    "m02.tide-ledge.run.start",
+    "m02.tide-ledge.run.end"
+  ],
+  "minR": 6,
+  "step": 0.45,
+  "waterSource": "existing S4, field at 10.35",
+  "oldPath": [
+    {
+      "id": "tide",
+      "position": [
+        -97,
+        -26,
+        -201
+      ],
+      "layer": "L-2",
+      "knownCell": "tide-hall"
+    },
+    {
+      "id": "tide-in",
+      "position": [
+        -101,
+        -26,
+        -200
+      ],
+      "layer": "L-2",
+      "knownCell": "tide-hall"
+    },
+    {
+      "id": "dry-bend",
+      "position": [
+        -106,
+        -26,
+        -200
+      ],
+      "layer": "L-2",
+      "knownCell": "dry-descent"
+    },
+    {
+      "id": "vault-seam",
+      "position": [
+        -134,
+        -26,
+        -200
+      ],
+      "layer": "L-2",
+      "knownCell": "vault-link"
+    },
+    {
+      "id": "vault-turn",
+      "position": [
+        -144,
+        -26,
+        -200
+      ],
+      "layer": "L-2",
+      "knownCell": "legacy-vault"
+    },
+    {
+      "id": "vault",
+      "position": [
+        -144,
+        -26,
+        -198
+      ],
+      "layer": "L-2",
+      "knownCell": "legacy-vault"
+    },
+    {
+      "id": "balcony-fork",
+      "position": [
+        -106,
+        -26,
+        -160
+      ],
+      "layer": "L-2",
+      "knownCell": "dry-descent"
+    },
+    {
+      "id": "cascade",
+      "position": [
+        -94,
+        -26,
+        -160
+      ],
+      "layer": "L-2",
+      "knownCell": "river-balcony"
+    },
+    {
+      "id": "ramp-foot",
+      "position": [
+        -106,
+        -26,
+        -156
+      ],
+      "layer": "L-2",
+      "knownCell": "dry-descent"
+    }
+  ],
+  "dryEdges": [
+    {
+      "a": "ramp-foot",
+      "b": "balcony-fork",
+      "kind": "main",
+      "length": 4
+    },
+    {
+      "a": "balcony-fork",
+      "b": "dry-bend",
+      "kind": "main",
+      "length": 40
+    },
+    {
+      "a": "balcony-fork",
+      "b": "cascade",
+      "kind": "side",
+      "length": 12
+    },
+    {
+      "a": "dry-bend",
+      "b": "tide-in",
+      "kind": "main",
+      "length": 5
+    },
+    {
+      "a": "tide-in",
+      "b": "tide",
+      "kind": "main",
+      "length": 4.123105625617661
+    },
+    {
+      "a": "dry-bend",
+      "b": "vault-seam",
+      "kind": "main",
+      "length": 28
+    },
+    {
+      "a": "vault-seam",
+      "b": "vault-turn",
+      "kind": "main",
+      "length": 10
+    },
+    {
+      "a": "vault-turn",
+      "b": "vault",
+      "kind": "main",
+      "length": 2
+    }
+  ],
+  "maintenanceSources": {
+    "keeps": [
+      [
+        -106,
+        -160,
+        3.5
+      ],
+      [
+        -106,
+        -199,
+        3.6
+      ],
+      [
+        -84,
+        -199,
+        3.5
+      ],
+      [
+        -134,
+        -200,
+        3
+      ]
+    ],
+    "existingPiers": [
+      [
+        -109,
+        -204,
+        0.6776000000000001
+      ],
+      [
+        -109,
+        -194,
+        0.6776000000000001
+      ],
+      [
+        -101,
+        -204,
+        0.6776000000000001
+      ],
+      [
+        -101,
+        -194,
+        0.6776000000000001
+      ],
+      [
+        -93,
+        -204,
+        0.6776000000000001
+      ],
+      [
+        -93,
+        -194,
+        0.6776000000000001
+      ],
+      [
+        -85,
+        -204,
+        0.6776000000000001
+      ],
+      [
+        -85,
+        -194,
+        0.6776000000000001
+      ]
+    ]
+  },
+  "terminals": [
+    {
+      "port": "west-exact-port",
+      "bodyPlanProbes": [
+        {
+          "at": [
+            -100.498,
+            -25.936,
+            -195.053
+          ],
+          "role": "tide-hall",
+          "protectionMarginM": 3.171,
+          "violation": null
+        },
+        {
+          "at": [
+            -100.498,
+            -25.936,
+            -196.22
+          ],
+          "role": "tide-hall",
+          "protectionMarginM": 2.564,
+          "violation": null
+        },
+        {
+          "at": [
+            -100.498,
+            -25.936,
+            -197.387
+          ],
+          "role": "tide-hall",
+          "protectionMarginM": 2.134,
+          "violation": null
+        },
+        {
+          "at": [
+            -101.22,
+            -25.936,
+            -195.053
+          ],
+          "role": "tide-hall",
+          "protectionMarginM": 2.599,
+          "violation": null
+        },
+        {
+          "at": [
+            -101.22,
+            -25.936,
+            -196.22
+          ],
+          "role": "tide-hall",
+          "protectionMarginM": 1.93,
+          "violation": null
+        },
+        {
+          "at": [
+            -101.22,
+            -25.936,
+            -197.387
+          ],
+          "role": "tide-hall",
+          "protectionMarginM": 1.445,
+          "violation": null
+        },
+        {
+          "at": [
+            -102.22,
+            -25.936,
+            -195.053
+          ],
+          "role": "tide-hall",
+          "protectionMarginM": 1.865,
+          "violation": null
+        },
+        {
+          "at": [
+            -102.22,
+            -25.936,
+            -196.22
+          ],
+          "role": "tide-hall",
+          "protectionMarginM": 1.092,
+          "violation": null
+        },
+        {
+          "at": [
+            -102.22,
+            -25.936,
+            -197.387
+          ],
+          "role": "tide-hall",
+          "protectionMarginM": 0.51,
+          "violation": null
+        },
+        {
+          "at": [
+            -103.22,
+            -25.936,
+            -195.053
+          ],
+          "role": "dry-descent",
+          "protectionMarginM": 1.228,
+          "violation": null
+        },
+        {
+          "at": [
+            -103.22,
+            -25.936,
+            -196.22
+          ],
+          "role": "dry-descent",
+          "protectionMarginM": 0.332,
+          "violation": null
+        },
+        {
+          "at": [
+            -103.22,
+            -25.936,
+            -197.387
+          ],
+          "role": "dry-descent",
+          "protectionMarginM": -0.386,
+          "violation": "legacy-junction-keep"
+        },
+        {
+          "at": [
+            -103.942,
+            -25.936,
+            -195.053
+          ],
+          "role": "dry-descent",
+          "protectionMarginM": 0.851,
+          "violation": null
+        },
+        {
+          "at": [
+            -103.942,
+            -25.936,
+            -196.22
+          ],
+          "role": "dry-descent",
+          "protectionMarginM": -0.141,
+          "violation": "legacy-junction-keep"
+        },
+        {
+          "at": [
+            -103.942,
+            -25.936,
+            -197.387
+          ],
+          "role": "dry-descent",
+          "protectionMarginM": -0.985,
+          "violation": "legacy-junction-keep"
+        }
+      ],
+      "violations": 3
+    },
+    {
+      "port": "east-exact-port",
+      "bodyPlanProbes": [
+        {
+          "at": [
+            -89.942,
+            -25.936,
+            -197.387
+          ],
+          "role": "tide-hall",
+          "protectionMarginM": 2.657,
+          "violation": null
+        },
+        {
+          "at": [
+            -89.942,
+            -25.936,
+            -196.22
+          ],
+          "role": "tide-hall",
+          "protectionMarginM": 3.06,
+          "violation": null
+        },
+        {
+          "at": [
+            -89.942,
+            -25.936,
+            -195.053
+          ],
+          "role": "tide-hall",
+          "protectionMarginM": 3.633,
+          "violation": null
+        },
+        {
+          "at": [
+            -89.22,
+            -25.936,
+            -197.387
+          ],
+          "role": "tide-hall",
+          "protectionMarginM": 1.964,
+          "violation": null
+        },
+        {
+          "at": [
+            -89.22,
+            -25.936,
+            -196.22
+          ],
+          "role": "tide-hall",
+          "protectionMarginM": 2.414,
+          "violation": null
+        },
+        {
+          "at": [
+            -89.22,
+            -25.936,
+            -195.053
+          ],
+          "role": "tide-hall",
+          "protectionMarginM": 3.044,
+          "violation": null
+        },
+        {
+          "at": [
+            -88.22,
+            -25.936,
+            -197.387
+          ],
+          "role": "tide-hall",
+          "protectionMarginM": 1.018,
+          "violation": null
+        },
+        {
+          "at": [
+            -88.22,
+            -25.936,
+            -196.22
+          ],
+          "role": "tide-hall",
+          "protectionMarginM": 1.553,
+          "violation": null
+        },
+        {
+          "at": [
+            -88.22,
+            -25.936,
+            -195.053
+          ],
+          "role": "tide-hall",
+          "protectionMarginM": 2.278,
+          "violation": null
+        },
+        {
+          "at": [
+            -87.22,
+            -25.936,
+            -197.387
+          ],
+          "role": "tide-hall",
+          "protectionMarginM": 0.101,
+          "violation": null
+        },
+        {
+          "at": [
+            -87.22,
+            -25.936,
+            -196.22
+          ],
+          "role": "tide-hall",
+          "protectionMarginM": 0.754,
+          "violation": null
+        },
+        {
+          "at": [
+            -87.22,
+            -25.936,
+            -195.053
+          ],
+          "role": "drowned-river",
+          "protectionMarginM": 1.594,
+          "violation": "other-cell:drowned-river"
+        },
+        {
+          "at": [
+            -86.498,
+            -25.936,
+            -197.387
+          ],
+          "role": "tide-hall",
+          "protectionMarginM": -0.526,
+          "violation": "legacy-junction-keep"
+        },
+        {
+          "at": [
+            -86.498,
+            -25.936,
+            -196.22
+          ],
+          "role": "tide-hall",
+          "protectionMarginM": 0.237,
+          "violation": null
+        },
+        {
+          "at": [
+            -86.498,
+            -25.936,
+            -195.053
+          ],
+          "role": "drowned-river",
+          "protectionMarginM": 1.171,
+          "violation": "other-cell:drowned-river"
+        }
+      ],
+      "violations": 3
+    }
+  ],
+  "elevatedCrossPrecheck": {
+    "horizontalRunM": 5.58,
+    "maxGrade": 0.16,
+    "maxRiseM": 0.893,
+    "minPrecheckRiseM": 2.32,
+    "shortfallM": 1.427,
+    "scope": "layout screen only, not built or approved"
+  },
+  "roster": [
+    {
+      "start": "west-exact-port",
+      "clipM": 0,
+      "goal": "balcony-dry-descent",
+      "formationHalfM": 1.38,
+      "replay": false,
+      "keepAllowed": false,
+      "walkRule": true,
+      "visited": 0,
+      "maxAdvanceM": 0,
+      "closestM": 20.038,
+      "closest": [
+        -102.22,
+        -196.22,
+        3.142
+      ],
+      "reasons": {},
+      "failure": "legacy-junction-keep",
+      "path": null
+    },
+    {
+      "start": "west-exact-port",
+      "clipM": 0,
+      "goal": "balcony-dry-descent",
+      "formationHalfM": 1.02,
+      "replay": false,
+      "keepAllowed": false,
+      "walkRule": true,
+      "visited": 0,
+      "maxAdvanceM": 0,
+      "closestM": 20.038,
+      "closest": [
+        -102.22,
+        -196.22,
+        3.142
+      ],
+      "reasons": {},
+      "failure": "legacy-junction-keep",
+      "path": null
+    },
+    {
+      "start": "west-exact-port",
+      "clipM": 0,
+      "goal": "vault-link-west",
+      "formationHalfM": 1.38,
+      "replay": false,
+      "keepAllowed": false,
+      "walkRule": true,
+      "visited": 0,
+      "maxAdvanceM": 0,
+      "closestM": 21.453,
+      "closest": [
+        -102.22,
+        -196.22,
+        3.142
+      ],
+      "reasons": {},
+      "failure": "legacy-junction-keep",
+      "path": null
+    },
+    {
+      "start": "west-exact-port",
+      "clipM": 0,
+      "goal": "vault-link-west",
+      "formationHalfM": 1.02,
+      "replay": false,
+      "keepAllowed": false,
+      "walkRule": true,
+      "visited": 0,
+      "maxAdvanceM": 0,
+      "closestM": 21.453,
+      "closest": [
+        -102.22,
+        -196.22,
+        3.142
+      ],
+      "reasons": {},
+      "failure": "legacy-junction-keep",
+      "path": null
+    },
+    {
+      "start": "west-preserve-old-berth",
+      "clipM": 1.8,
+      "goal": "balcony-dry-descent",
+      "formationHalfM": 1.38,
+      "replay": false,
+      "keepAllowed": false,
+      "walkRule": true,
+      "visited": 5,
+      "maxAdvanceM": 0.45,
+      "closestM": 20.212,
+      "closest": [
+        -100.87,
+        -196.203,
+        3.067
+      ],
+      "reasons": {
+        "legacy-junction-keep": 28
+      },
+      "failure": "NO_PATH_IN_BOUNDED_RASTER",
+      "path": null
+    },
+    {
+      "start": "west-preserve-old-berth",
+      "clipM": 1.8,
+      "goal": "balcony-dry-descent",
+      "formationHalfM": 1.02,
+      "replay": false,
+      "keepAllowed": false,
+      "walkRule": true,
+      "visited": 5,
+      "maxAdvanceM": 0.45,
+      "closestM": 20.212,
+      "closest": [
+        -100.87,
+        -196.203,
+        3.067
+      ],
+      "reasons": {
+        "legacy-junction-keep": 28
+      },
+      "failure": "NO_PATH_IN_BOUNDED_RASTER",
+      "path": null
+    },
+    {
+      "start": "west-preserve-old-berth",
+      "clipM": 1.8,
+      "goal": "vault-link-west",
+      "formationHalfM": 1.38,
+      "replay": false,
+      "keepAllowed": false,
+      "walkRule": true,
+      "visited": 5,
+      "maxAdvanceM": 0.45,
+      "closestM": 22.759,
+      "closest": [
+        -100.87,
+        -196.237,
+        3.217
+      ],
+      "reasons": {
+        "legacy-junction-keep": 28
+      },
+      "failure": "NO_PATH_IN_BOUNDED_RASTER",
+      "path": null
+    },
+    {
+      "start": "west-preserve-old-berth",
+      "clipM": 1.8,
+      "goal": "vault-link-west",
+      "formationHalfM": 1.02,
+      "replay": false,
+      "keepAllowed": false,
+      "walkRule": true,
+      "visited": 5,
+      "maxAdvanceM": 0.45,
+      "closestM": 22.759,
+      "closest": [
+        -100.87,
+        -196.237,
+        3.217
+      ],
+      "reasons": {
+        "legacy-junction-keep": 28
+      },
+      "failure": "NO_PATH_IN_BOUNDED_RASTER",
+      "path": null
+    },
+    {
+      "start": "east-exact-port",
+      "clipM": 0,
+      "goal": "balcony-dry-descent",
+      "formationHalfM": 1.38,
+      "replay": false,
+      "keepAllowed": false,
+      "walkRule": true,
+      "visited": 0,
+      "maxAdvanceM": 0,
+      "closestM": 25.657,
+      "closest": [
+        -88.22,
+        -196.22,
+        0
+      ],
+      "reasons": {},
+      "failure": "other-cell:drowned-river",
+      "path": null
+    },
+    {
+      "start": "east-exact-port",
+      "clipM": 0,
+      "goal": "balcony-dry-descent",
+      "formationHalfM": 1.02,
+      "replay": false,
+      "keepAllowed": false,
+      "walkRule": true,
+      "visited": 0,
+      "maxAdvanceM": 0,
+      "closestM": 25.657,
+      "closest": [
+        -88.22,
+        -196.22,
+        0
+      ],
+      "reasons": {},
+      "failure": "other-cell:drowned-river",
+      "path": null
+    },
+    {
+      "start": "east-exact-port",
+      "clipM": 0,
+      "goal": "vault-link-west",
+      "formationHalfM": 1.38,
+      "replay": false,
+      "keepAllowed": false,
+      "walkRule": true,
+      "visited": 0,
+      "maxAdvanceM": 0,
+      "closestM": 35.186,
+      "closest": [
+        -88.22,
+        -196.22,
+        0
+      ],
+      "reasons": {},
+      "failure": "other-cell:drowned-river",
+      "path": null
+    },
+    {
+      "start": "east-exact-port",
+      "clipM": 0,
+      "goal": "vault-link-west",
+      "formationHalfM": 1.02,
+      "replay": false,
+      "keepAllowed": false,
+      "walkRule": true,
+      "visited": 0,
+      "maxAdvanceM": 0,
+      "closestM": 35.186,
+      "closest": [
+        -88.22,
+        -196.22,
+        0
+      ],
+      "reasons": {},
+      "failure": "other-cell:drowned-river",
+      "path": null
+    }
+  ],
+  "permissive": [
+    {
+      "start": "west-preserve-old-berth",
+      "clipM": 1.8,
+      "goal": "balcony-dry-descent",
+      "formationHalfM": 1.02,
+      "replay": true,
+      "keepAllowed": true,
+      "walkRule": false,
+      "visited": 17663,
+      "maxAdvanceM": 32.85,
+      "closestM": 14.926,
+      "closest": [
+        -107.14,
+        -190.971,
+        2.092
+      ],
+      "reasons": {
+        "legacy-pier": 952,
+        "uncut-rock": 14279
+      },
+      "failure": "NO_PATH_IN_BOUNDED_RASTER",
+      "path": null
+    },
+    {
+      "start": "west-preserve-old-berth",
+      "clipM": 1.8,
+      "goal": "vault-link-west",
+      "formationHalfM": 1.02,
+      "replay": true,
+      "keepAllowed": true,
+      "walkRule": false,
+      "visited": 464,
+      "maxAdvanceM": 22.05,
+      "closestM": 1.227,
+      "closest": [
+        -121.822,
+        -201.206,
+        3.217
+      ],
+      "reasons": {
+        "uncut-rock": 5
+      },
+      "path": [
+        {
+          "end": [
+            -100.86957824363645,
+            -25.936,
+            -196.23686709132676
+          ],
+          "head": 3.2165926535897933,
+          "k": 0.16666666666666666
+        },
+        {
+          "end": [
+            -101.31662879484159,
+            -25.936,
+            -196.28737353238375
+          ],
+          "head": 3.2915926535897935,
+          "k": 0.16666666666666666
+        },
+        {
+          "end": [
+            -101.7615757799128,
+            -25.936,
+            -196.35462069199687
+          ],
+          "head": 3.2915926535897935,
+          "k": 0
+        },
+        {
+          "end": [
+            -102.20652276498402,
+            -25.936,
+            -196.42186785161
+          ],
+          "head": 3.2915926535897935,
+          "k": 0
+        },
+        {
+          "end": [
+            -102.65146975005523,
+            -25.936,
+            -196.4891150112231
+          ],
+          "head": 3.2915926535897935,
+          "k": 0
+        },
+        {
+          "end": [
+            -103.09641673512644,
+            -25.936,
+            -196.55636217083622
+          ],
+          "head": 3.2915926535897935,
+          "k": 0
+        },
+        {
+          "end": [
+            -103.54136372019765,
+            -25.936,
+            -196.62360933044934
+          ],
+          "head": 3.2915926535897935,
+          "k": 0
+        },
+        {
+          "end": [
+            -103.98631070526886,
+            -25.936,
+            -196.69085649006246
+          ],
+          "head": 3.2915926535897935,
+          "k": 0
+        },
+        {
+          "end": [
+            -104.42832008321774,
+            -25.936,
+            -196.77471831526506
+          ],
+          "head": 3.3665926535897936,
+          "k": 0.16666666666666666
+        },
+        {
+          "end": [
+            -104.86280315039531,
+            -25.936,
+            -196.89146402292508
+          ],
+          "head": 3.441592653589794,
+          "k": 0.16666666666666666
+        },
+        {
+          "end": [
+            -105.29270457050183,
+            -25.936,
+            -197.0244481159227
+          ],
+          "head": 3.441592653589794,
+          "k": 0
+        },
+        {
+          "end": [
+            -105.72260599060834,
+            -25.936,
+            -197.1574322089203
+          ],
+          "head": 3.441592653589794,
+          "k": 0
+        },
+        {
+          "end": [
+            -106.15250741071486,
+            -25.936,
+            -197.29041630191793
+          ],
+          "head": 3.441592653589794,
+          "k": 0
+        },
+        {
+          "end": [
+            -106.58240883082138,
+            -25.936,
+            -197.42340039491555
+          ],
+          "head": 3.441592653589794,
+          "k": 0
+        },
+        {
+          "end": [
+            -107.0123102509279,
+            -25.936,
+            -197.55638448791316
+          ],
+          "head": 3.441592653589794,
+          "k": 0
+        },
+        {
+          "end": [
+            -107.44221167103441,
+            -25.936,
+            -197.68936858091078
+          ],
+          "head": 3.441592653589794,
+          "k": 0
+        },
+        {
+          "end": [
+            -107.87211309114093,
+            -25.936,
+            -197.8223526739084
+          ],
+          "head": 3.441592653589794,
+          "k": 0
+        },
+        {
+          "end": [
+            -108.30201451124745,
+            -25.936,
+            -197.95533676690602
+          ],
+          "head": 3.441592653589794,
+          "k": 0
+        },
+        {
+          "end": [
+            -108.73191593135397,
+            -25.936,
+            -198.08832085990363
+          ],
+          "head": 3.441592653589794,
+          "k": 0
+        },
+        {
+          "end": [
+            -109.16181735146048,
+            -25.936,
+            -198.22130495290125
+          ],
+          "head": 3.441592653589794,
+          "k": 0
+        },
+        {
+          "end": [
+            -109.591718771567,
+            -25.936,
+            -198.35428904589887
+          ],
+          "head": 3.441592653589794,
+          "k": 0
+        },
+        {
+          "end": [
+            -110.02162019167352,
+            -25.936,
+            -198.48727313889648
+          ],
+          "head": 3.441592653589794,
+          "k": 0
+        },
+        {
+          "end": [
+            -110.45152161178004,
+            -25.936,
+            -198.6202572318941
+          ],
+          "head": 3.441592653589794,
+          "k": 0
+        },
+        {
+          "end": [
+            -110.8860046789576,
+            -25.936,
+            -198.73700293955412
+          ],
+          "head": 3.3665926535897936,
+          "k": -0.16666666666666666
+        },
+        {
+          "end": [
+            -111.32801405690648,
+            -25.936,
+            -198.82086476475672
+          ],
+          "head": 3.2915926535897935,
+          "k": -0.16666666666666666
+        },
+        {
+          "end": [
+            -111.77506460811162,
+            -25.936,
+            -198.87137120581372
+          ],
+          "head": 3.2165926535897933,
+          "k": -0.16666666666666666
+        },
+        {
+          "end": [
+            -112.22379957626211,
+            -25.936,
+            -198.90508957408645
+          ],
+          "head": 3.2165926535897933,
+          "k": 0
+        },
+        {
+          "end": [
+            -112.6725345444126,
+            -25.936,
+            -198.93880794235918
+          ],
+          "head": 3.2165926535897933,
+          "k": 0
+        },
+        {
+          "end": [
+            -113.11958509561774,
+            -25.936,
+            -198.98931438341617
+          ],
+          "head": 3.2915926535897935,
+          "k": 0.16666666666666666
+        },
+        {
+          "end": [
+            -113.56159447356661,
+            -25.936,
+            -199.07317620861878
+          ],
+          "head": 3.3665926535897936,
+          "k": 0.16666666666666666
+        },
+        {
+          "end": [
+            -114.00025182174764,
+            -25.936,
+            -199.17357407157806
+          ],
+          "head": 3.3665926535897936,
+          "k": 0
+        },
+        {
+          "end": [
+            -114.43890916992866,
+            -25.936,
+            -199.27397193453734
+          ],
+          "head": 3.3665926535897936,
+          "k": 0
+        },
+        {
+          "end": [
+            -114.87756651810969,
+            -25.936,
+            -199.37436979749663
+          ],
+          "head": 3.3665926535897936,
+          "k": 0
+        },
+        {
+          "end": [
+            -115.31622386629071,
+            -25.936,
+            -199.4747676604559
+          ],
+          "head": 3.3665926535897936,
+          "k": 0
+        },
+        {
+          "end": [
+            -115.75070693346828,
+            -25.936,
+            -199.59151336811593
+          ],
+          "head": 3.441592653589794,
+          "k": 0.16666666666666666
+        },
+        {
+          "end": [
+            -116.1806083535748,
+            -25.936,
+            -199.72449746111354
+          ],
+          "head": 3.441592653589794,
+          "k": 0
+        },
+        {
+          "end": [
+            -116.61050977368131,
+            -25.936,
+            -199.85748155411116
+          ],
+          "head": 3.441592653589794,
+          "k": 0
+        },
+        {
+          "end": [
+            -117.04041119378783,
+            -25.936,
+            -199.99046564710878
+          ],
+          "head": 3.441592653589794,
+          "k": 0
+        },
+        {
+          "end": [
+            -117.47031261389435,
+            -25.936,
+            -200.1234497401064
+          ],
+          "head": 3.441592653589794,
+          "k": 0
+        },
+        {
+          "end": [
+            -117.90021403400087,
+            -25.936,
+            -200.256433833104
+          ],
+          "head": 3.441592653589794,
+          "k": 0
+        },
+        {
+          "end": [
+            -118.33011545410739,
+            -25.936,
+            -200.38941792610163
+          ],
+          "head": 3.441592653589794,
+          "k": 0
+        },
+        {
+          "end": [
+            -118.7600168742139,
+            -25.936,
+            -200.52240201909925
+          ],
+          "head": 3.441592653589794,
+          "k": 0
+        },
+        {
+          "end": [
+            -119.18991829432042,
+            -25.936,
+            -200.65538611209686
+          ],
+          "head": 3.441592653589794,
+          "k": 0
+        },
+        {
+          "end": [
+            -119.61981971442694,
+            -25.936,
+            -200.78837020509448
+          ],
+          "head": 3.441592653589794,
+          "k": 0
+        },
+        {
+          "end": [
+            -120.04972113453346,
+            -25.936,
+            -200.9213542980921
+          ],
+          "head": 3.441592653589794,
+          "k": 0
+        },
+        {
+          "end": [
+            -120.48420420171102,
+            -25.936,
+            -201.0381000057521
+          ],
+          "head": 3.3665926535897936,
+          "k": -0.16666666666666666
+        },
+        {
+          "end": [
+            -120.9262135796599,
+            -25.936,
+            -201.12196183095472
+          ],
+          "head": 3.2915926535897935,
+          "k": -0.16666666666666666
+        },
+        {
+          "end": [
+            -121.37326413086504,
+            -25.936,
+            -201.1724682720117
+          ],
+          "head": 3.2165926535897933,
+          "k": -0.16666666666666666
+        },
+        {
+          "end": [
+            -121.82199909901553,
+            -25.936,
+            -201.20618664028444
+          ],
+          "head": 3.2165926535897933,
+          "k": 0
+        }
+      ],
+      "pathLengthM": 22.05,
+      "failure": null
+    }
+  ],
+  "notRun": [
+    "candidate rail construction",
+    "real game rail extension",
+    "Android"
+  ]
+}
