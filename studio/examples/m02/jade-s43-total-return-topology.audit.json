@@ -1,0 +1,1399 @@
+{
+  "schema": "windstars.m02.full-return-topology-audit.v1",
+  "status": "Actual candidate topology only. Existing way authority, weather and global operating loop deliberately held.",
+  "cuts": {
+    "oldRidgeTailExcludedM": 8.6,
+    "oldRidgeRetainedM": 14.900000000000045,
+    "elbowFullOverlapPreventedM": 2.0050089326574927,
+    "s43FirstOverlapStillNeedsExactHostCrop": "Dry approach source shares first ~4.85m formation with existing MAIN; no duplicate steel assumed and no existing road changed."
+  },
+  "scopeLength": {
+    "west": 227.84089478306743,
+    "center": 12.661108377542096,
+    "center-retained": 14.900000000000045,
+    "north": 175.3880813561786,
+    "east": 51.38930181253362
+  },
+  "lengthM": 482.17938632932174,
+  "verifiedByCompilationM": 482.17938632932186,
+  "endpoints": {
+    "jade": {
+      "actualNew": [
+        136,
+        8.62,
+        203.62
+      ],
+      "identifyingPort": "m02.return.jade-bank-west.old-post",
+      "existing": "m02.jade-west-return.future-west",
+      "expected": [
+        136,
+        8.62,
+        203.62
+      ],
+      "releases": false
+    },
+    "eastGrassland": {
+      "actual": [
+        288.40019431749704,
+        22.266965608559214,
+        133.37198457276608
+      ],
+      "identifyingPort": "m02.return.s43-next.stock-in",
+      "existing": "S43 route West throat actual end arc9.0",
+      "expected": [
+        288.40019431749704,
+        22.266965608559214,
+        133.37198457276608
+      ],
+      "releases": false
+    }
+  },
+  "authority": {
+    "blockedAtJadeOriginalBuffer": {
+      "sourceReceiptSha256": "62a47ef26285af698672701f9769e11393c0055d0a75ab5c20aebf82d3218dde",
+      "currentProductionChainArcM": 3.658004,
+      "preservedBox": {
+        "xyz": [
+          125.84867753614482,
+          10.504799891076235,
+          215.83577614803022
+        ],
+        "sizeM": [
+          0.18,
+          0.95,
+          1.58
+        ],
+        "localFrame": "jade old sampler reverse tip at s1.72, rail up offset+.65"
+      },
+      "closedOriginalFallback": {
+        "immutableFormerTail": [
+          136,
+          8.62,
+          203.62
+        ],
+        "chooser": "stock old.at(.19) plus rail-up 0.65m when bank mount withheld",
+        "notRemovedFromOldPackage": true
+      },
+      "colliderPolicy": "DO NOT REMOVE; original port green only in later isolated proven mount",
+      "retainsNativeTree": true
+    },
+    "trialStopsNotRailGaps": true,
+    "doNotAddMonitoringTrackAfterTrialCap": true,
+    "westExistingEngineScope": {
+      "mode": "cut",
+      "ambientRain": "NOT RUN",
+      "traffic": false,
+      "manifest": "4f22e0e18c834ae6310428eab8f1c9173142f74315f8f9f29938c0ff02dc4e8d"
+    },
+    "weatherGate": "North 42m gravity article currently only a route/basin design. South actual rain still not approved. No no-rain public release.",
+    "androidRun": false,
+    "realGlobalClosedLoopCount": 0
+  },
+  "holds": {
+    "seamGapJoints": [],
+    "headFailureCount": 0,
+    "physicalS43BranchLockAndSwitchRevalidationRequired": true,
+    "currentCandidatesAreNotOneProductionBuild": true
+  },
+  "sources": {
+    "base": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+    "west": "4f22e0e18c834ae6310428eab8f1c9173142f74315f8f9f29938c0ff02dc4e8d",
+    "westCurrentClosedEngine": "4b755c42d2d572404e16c3e888fb085ebed6b8b9f78eaeface6eabdc5b9ce3f7",
+    "northP72": "5e70841957b272c2a191ffabfc5bca8f6ae98b054458065c30365a70b8138a93",
+    "northSteelWeld": "97497b3e65de73a3797a95454e6a8037ae0c842bdd87454da9b9ae785a50e0dd"
+  },
+  "orderedAssets": [
+    {
+      "id": "jade-bank-south",
+      "roots": "973125e0921918c828f572253148304c1bcbcc791b6598ca8748b0334278057b",
+      "lengthM": 8.808345032376161,
+      "first": "m02.jade.return.bank-south.lead",
+      "last": "m02.jade.return.bank-south.turn",
+      "backwards": false,
+      "scope": "west",
+      "cropProof": null
+    },
+    {
+      "id": "jade-bank-south-outer",
+      "roots": "8ddd77b2f59972033a7395616715042383df590a420a33aa88e92ee919df613b",
+      "lengthM": 6.4999692048477,
+      "first": "m02.jade.return.bank-outer.south",
+      "last": "m02.jade.return.bank-outer.south",
+      "backwards": false,
+      "scope": "west",
+      "cropProof": null
+    },
+    {
+      "id": "jade-bank-pine-gap",
+      "roots": "d9a93d69e02f5e4486f609c398f7a63462aa12e8495cd06d00dd0f514d1d8de3",
+      "lengthM": 4.985696699990523,
+      "first": "m02.jade.return.bank-pine-gap.first",
+      "last": "m02.jade.return.bank-pine-gap.second",
+      "backwards": false,
+      "scope": "west",
+      "cropProof": null
+    },
+    {
+      "id": "jade-buffer-bore",
+      "roots": "f6eac3322525cb91828cd0abdabd5f82b02e2113177e1d1d63d555808a649b02",
+      "lengthM": 10.311784032067335,
+      "first": "m02.return.jade-short-bore.curve",
+      "last": "m02.return.jade-short-bore.curve",
+      "backwards": false,
+      "scope": "west",
+      "cropProof": null
+    },
+    {
+      "id": "subgap-closure",
+      "roots": "456293af3d12746b853a1378138a65ad88675e7023f0e8acdf53ef32b805c8fd",
+      "lengthM": 54.508448035072455,
+      "first": "m02.return.fold-final.17",
+      "last": "m02.return.fold-final.0",
+      "backwards": true,
+      "scope": "west",
+      "cropProof": null
+    },
+    {
+      "id": "deep-hollow",
+      "roots": "5d2ac9750353252394c6491db01612e0c9365bcd70340aada1b689078edb9443",
+      "lengthM": 21.07543339173559,
+      "first": "m02.return.fold-hollow.5",
+      "last": "m02.return.fold-hollow.0",
+      "backwards": true,
+      "scope": "west",
+      "cropProof": null
+    },
+    {
+      "id": "supported-fold",
+      "roots": "c895efb3ba51def42318c00c0075527e114dc427a64844cbb873948174283792",
+      "lengthM": 27.15327957797267,
+      "first": "m02.return.fold-bend.6",
+      "last": "m02.return.fold-bend.0",
+      "backwards": true,
+      "scope": "west",
+      "cropProof": null
+    },
+    {
+      "id": "dry-approach",
+      "roots": "3d6bcd6d1a586b0c0892aa45b0259549151b4500e6b7c15e535a0e0c0eec0723",
+      "lengthM": 34.02292333769016,
+      "first": "m02.return.fold-approach.5",
+      "last": "m02.return.fold-approach.0",
+      "backwards": true,
+      "scope": "west",
+      "cropProof": null
+    },
+    {
+      "id": "stone.311-span",
+      "roots": "5499301be09f8ab80419e9bd742ad25a73b58596dd817805c3c600ca2a50ea8e",
+      "lengthM": 16.63265567534391,
+      "first": "m02.return.middle-to-jade.rock-overpass.3",
+      "last": "m02.return.middle-to-jade.rock-overpass.0",
+      "backwards": true,
+      "scope": "west",
+      "cropProof": null
+    },
+    {
+      "id": "west-valley",
+      "roots": "5facea3abb9ea64946a540da6fd9d4b7fe66306dc7f3f2965092069c7c8c50d7",
+      "lengthM": 14.766850043592093,
+      "first": "m02.jade-s43.return.west-valley.0",
+      "last": "m02.jade-s43.return.west-valley.1",
+      "backwards": false,
+      "scope": "west",
+      "cropProof": null
+    },
+    {
+      "id": "west-bridge",
+      "roots": "3eae08026808b9051e1f5ad8a617ed39e56a3f3ac4c806d2cc7f747117fd05dd",
+      "lengthM": 6.7559273951310805,
+      "first": "m02.jade-s43.return.bridge-west.01.rail",
+      "last": "m02.jade-s43.return.bridge-west.01.rail",
+      "backwards": false,
+      "scope": "west",
+      "cropProof": null
+    },
+    {
+      "id": "original-dock-portal",
+      "roots": "4b0e43ec6f89c0cf0a7637ae661b09fb0becfd253231770b3aca33bf2a5341da",
+      "lengthM": 22.319582357247818,
+      "first": "m02.jade-s43.return.bridge-portal.01.rail",
+      "last": "m02.jade-s43.return.bridge-portal.01.rail",
+      "backwards": false,
+      "scope": "west",
+      "cropProof": null
+    },
+    {
+      "id": "center-dry-outlet",
+      "roots": "0b858ce7f60ed88144c60a4feebc1c6bf04421472843733a0af6cc69c4524d32",
+      "lengthM": 12.661108377542096,
+      "first": "m02.return.mid-east.outlet",
+      "last": "m02.return.mid-east.outlet",
+      "backwards": false,
+      "scope": "center",
+      "cropProof": null
+    },
+    {
+      "id": "center-ridge-retained-prefix",
+      "roots": "5e70841957b272c2a191ffabfc5bca8f6ae98b054458065c30365a70b8138a93",
+      "lengthM": 14.900000000000045,
+      "first": "m02.return.mid-ridge.east",
+      "last": "m02.return.mid-ridge.east",
+      "backwards": false,
+      "scope": "center-retained",
+      "cropProof": null
+    },
+    {
+      "id": "north-first-batch-0",
+      "roots": "d2ccd83c79ebecd6df6f59ccd29c0961bd2102e0391c7f603a66bf2f463ea495",
+      "lengthM": 7.0332829963617955,
+      "first": "m02.north.return.ridge-prefix.e1",
+      "last": "m02.north.return.ridge-prefix.e3",
+      "backwards": false,
+      "scope": "north",
+      "cropProof": null
+    },
+    {
+      "id": "north-first-batch-1",
+      "roots": "d2ccd83c79ebecd6df6f59ccd29c0961bd2102e0391c7f603a66bf2f463ea495",
+      "lengthM": 7.071421177322789,
+      "first": "m02.north.return.south-bore-approach.e1",
+      "last": "m02.north.return.south-bore-approach.e4",
+      "backwards": false,
+      "scope": "north",
+      "cropProof": null
+    },
+    {
+      "id": "north-real-cw-main-tunnel",
+      "roots": "67bce9df85788f83d8b9683dc9ccfe59c17e25ef262c529c6c387c96fcd55795",
+      "lengthM": 20.531367562270137,
+      "first": "m02.north.cw-main.bore.1",
+      "last": "m02.north.cw-main.bore.11",
+      "backwards": false,
+      "scope": "north",
+      "cropProof": null
+    },
+    {
+      "id": "north-first-batch-2",
+      "roots": "d2ccd83c79ebecd6df6f59ccd29c0961bd2102e0391c7f603a66bf2f463ea495",
+      "lengthM": 11.002409465428398,
+      "first": "m02.north.return.north-road-exit-bore.e1",
+      "last": "m02.north.return.north-road-exit-bore.e7",
+      "backwards": false,
+      "scope": "north",
+      "cropProof": null
+    },
+    {
+      "id": "north-first-batch-3",
+      "roots": "d2ccd83c79ebecd6df6f59ccd29c0961bd2102e0391c7f603a66bf2f463ea495",
+      "lengthM": 11.004077203229805,
+      "first": "m02.north.return.north-dry-ridge-bore.e1",
+      "last": "m02.north.return.north-dry-ridge-bore.e6",
+      "backwards": false,
+      "scope": "north",
+      "cropProof": null
+    },
+    {
+      "id": "north-pine-0",
+      "roots": "de59faea7ca3807e446881b45f65275c492ad406cc42148949ea82394454fae2",
+      "lengthM": 6.50648563797701,
+      "first": "m02.north.return.old-pine-lined-underpass.e1",
+      "last": "m02.north.return.old-pine-lined-underpass.e4",
+      "backwards": false,
+      "scope": "north",
+      "cropProof": null
+    },
+    {
+      "id": "north-pine-1",
+      "roots": "de59faea7ca3807e446881b45f65275c492ad406cc42148949ea82394454fae2",
+      "lengthM": 5.006010754326892,
+      "first": "m02.north.return.old-pine-north-exit-bore.e1",
+      "last": "m02.north.return.old-pine-north-exit-bore.e3",
+      "backwards": false,
+      "scope": "north",
+      "cropProof": null
+    },
+    {
+      "id": "north-s68-100-real-gap",
+      "roots": "e7e627f3ce5fb4e03b1b7c2c0cbdf4c68d89217b6413a06ad82375a6d8612f1d",
+      "lengthM": 32.04527832986528,
+      "first": "m02.north.rock-to-fern-transition.rail.1",
+      "last": "m02.north.rock-to-fern-transition.rail.18",
+      "backwards": false,
+      "scope": "north",
+      "cropProof": null
+    },
+    {
+      "id": "north-fern-bridge",
+      "roots": "9765043de15f37da43e58f863a11e9da717d59fc239ad172223574d54fdcb0f0",
+      "lengthM": 36.01210599962869,
+      "first": "m02.north.fern-trestle.curve.0.1",
+      "last": "m02.north.fern-trestle.curve.1.8",
+      "backwards": false,
+      "scope": "north",
+      "cropProof": null
+    },
+    {
+      "id": "north-high-bridge",
+      "roots": "d788792442c80b70a3fcc9d65bfc094e47bb5a5b553702a060a427856a461dbd",
+      "lengthM": 20.505409854633715,
+      "first": "m02.north.east-high-trestle.curve.0.1",
+      "last": "m02.north.east-high-trestle.curve.1.6",
+      "backwards": false,
+      "scope": "north",
+      "cropProof": null
+    },
+    {
+      "id": "north-rev3-trestle",
+      "roots": "7d4e6d1b748eeb3f5dd259b583bc3151a6a74b1fc238e35082234608d545f993",
+      "lengthM": 18.670232375134066,
+      "first": "m02.north.rev3-dry-trestle.curve.0.1",
+      "last": "m02.north.rev3-dry-trestle.curve.1.7",
+      "backwards": false,
+      "scope": "north",
+      "cropProof": null
+    },
+    {
+      "id": "rev3-true-shape",
+      "roots": "6269ae0a1f6fe97f62c2e3fe63ca0c407310a2807d2cec982eb3832b1b46cc21",
+      "lengthM": 11.397990392345577,
+      "first": "m02.return.s43.cw-ring-side-tail.3",
+      "last": "m02.return.s43.cw-ring-side-tail.0",
+      "backwards": true,
+      "scope": "east",
+      "cropProof": null
+    },
+    {
+      "id": "east-farm-curve",
+      "roots": "6db213e41fac57d7c1597ab0b6c0f91e8495435cec546f80acd4a19509d9cb13",
+      "lengthM": 9.503956373525526,
+      "first": "m02.return.s43.farm-bypass.north",
+      "last": "m02.return.farm-bypass.0",
+      "backwards": true,
+      "scope": "east",
+      "cropProof": null
+    },
+    {
+      "id": "east-elbow-exact-crop-prefix",
+      "roots": "6db213e41fac57d7c1597ab0b6c0f91e8495435cec546f80acd4a19509d9cb13",
+      "lengthM": 6.000000429161529,
+      "first": "m02.return.s43.north-elbow.second",
+      "last": "m02.return.s43.north-elbow.rail",
+      "backwards": true,
+      "scope": "east",
+      "cropProof": {
+        "mustReplace": true,
+        "retainedArcM": 6,
+        "fullLengthM": 8.005008932657493,
+        "cropPartEdits": 17
+      }
+    },
+    {
+      "id": "east-inner-turn",
+      "roots": "a7154a9c5c9b8e0075c942a1aebbf56350ce9782d5d38b03fcf6865e3292f6af",
+      "lengthM": 13.787343796797813,
+      "first": "m02.return.s43.hollow.outer.1",
+      "last": "m02.return.s43.hollow.outer.0",
+      "backwards": true,
+      "scope": "east",
+      "cropProof": null
+    },
+    {
+      "id": "east-s43-dry-approach",
+      "roots": "f6bfd3818f3ea17cdb99d99add4af143acc83b577d5aa2bbc4c17303423c93ee",
+      "lengthM": 10.700010820703167,
+      "first": "m02.jade-s43.return.s43-outbound.rail",
+      "last": "m02.jade-s43.return.s43-outbound.rail",
+      "backwards": true,
+      "scope": "east",
+      "cropProof": null
+    }
+  ],
+  "joints": [
+    {
+      "from": "jade-bank-south",
+      "to": "jade-bank-south-outer",
+      "arcM": 8.808345032376161,
+      "ownerLeft": "m02.jade.return.bank-south.turn",
+      "ownerRight": "m02.jade.return.bank-outer.south",
+      "leftPort": "m02.return.jade-bank-west.new-post",
+      "rightPort": "m02.return.jade-bank-south-outer.old-post",
+      "xyzA": [
+        128.3257591243933,
+        8.95,
+        206.7520523876488
+      ],
+      "xyzB": [
+        128.3257591243933,
+        8.95,
+        206.7520523876488
+      ],
+      "gapM": 0,
+      "tangentDot": 0.9999999999999999,
+      "canLoadDryGeometrically": true,
+      "steel": {
+        "checks": 12,
+        "missing": [],
+        "err": 0.00011611485481261008,
+        "owningIDs": [
+          "m02.return.jade-bank-west.steel.23.-0.53",
+          "m02.return.jade-bank-west.steel.23.0.53",
+          "m02.return.jade-bank-south-outer.steel.0.-0.53",
+          "m02.return.jade-bank-south-outer.steel.0.0.53"
+        ],
+        "scope": "Production-source physical steel only. No shape/path confers traffic authority."
+      }
+    },
+    {
+      "from": "jade-bank-south-outer",
+      "to": "jade-bank-pine-gap",
+      "arcM": 15.308314237223861,
+      "ownerLeft": "m02.jade.return.bank-outer.south",
+      "ownerRight": "m02.jade.return.bank-pine-gap.first",
+      "leftPort": "m02.return.jade-bank-south-outer.new-post",
+      "rightPort": "m02.return.jade-bank-pine-gap.old-post",
+      "xyzA": [
+        125.86519099839502,
+        9.4869312874841,
+        212.67292699900565
+      ],
+      "xyzB": [
+        125.86519099839502,
+        9.4869312874841,
+        212.67292699900565
+      ],
+      "gapM": 0,
+      "tangentDot": 0.9999999999999999,
+      "canLoadDryGeometrically": true,
+      "steel": {
+        "checks": 12,
+        "missing": [],
+        "err": 0.0001617422103881716,
+        "owningIDs": [
+          "m02.return.jade-bank-south-outer.steel.17.-0.53",
+          "m02.return.jade-bank-south-outer.steel.17.0.53",
+          "m02.return.jade-bank-pine-gap.steel.0.-0.53",
+          "m02.return.jade-bank-pine-gap.steel.0.0.53"
+        ],
+        "scope": "Production-source physical steel only. No shape/path confers traffic authority."
+      }
+    },
+    {
+      "from": "jade-bank-pine-gap",
+      "to": "jade-buffer-bore",
+      "arcM": 20.294010937214384,
+      "ownerLeft": "m02.jade.return.bank-pine-gap.second",
+      "ownerRight": "m02.return.jade-short-bore.curve",
+      "leftPort": "m02.return.jade-bank-pine-gap.new-post",
+      "rightPort": "m02.return.short-bore.pine-side",
+      "xyzA": [
+        125.83,
+        10.082,
+        217.62
+      ],
+      "xyzB": [
+        125.83,
+        10.082,
+        217.62
+      ],
+      "gapM": 0,
+      "tangentDot": 1,
+      "canLoadDryGeometrically": true,
+      "steel": {
+        "checks": 12,
+        "missing": [],
+        "err": 0.00009379291534422629,
+        "owningIDs": [
+          "m02.return.jade-bank-pine-gap.steel.13.-0.53",
+          "m02.return.jade-bank-pine-gap.steel.13.0.53",
+          "m02.jade.short-bore.head.0.-0.53",
+          "m02.jade.short-bore.head.0.0.53"
+        ],
+        "scope": "Production-source physical steel only. No shape/path confers traffic authority."
+      }
+    },
+    {
+      "from": "jade-buffer-bore",
+      "to": "subgap-closure",
+      "arcM": 30.605794969281717,
+      "ownerLeft": "m02.return.jade-short-bore.curve",
+      "ownerRight": "m02.return.fold-final.17",
+      "leftPort": "m02.return.short-bore.west-sealed",
+      "rightPort": "m02.return.jade-fold-final.prior-short-bore",
+      "xyzA": [
+        119.08397332068137,
+        11.362,
+        224.0492552178515
+      ],
+      "xyzB": [
+        119.08397332068135,
+        11.362,
+        224.0492552178515
+      ],
+      "gapM": 1.4210854715202004e-14,
+      "tangentDot": 1,
+      "canLoadDryGeometrically": true,
+      "steel": {
+        "checks": 12,
+        "missing": [],
+        "err": 0.00009239709377290017,
+        "owningIDs": [
+          "m02.jade.short-bore.head.24.-0.53",
+          "m02.jade.short-bore.head.24.0.53",
+          "m02.return.fold-final.head.126.0.53",
+          "m02.return.fold-final.head.126.-0.53"
+        ],
+        "scope": "Production-source physical steel only. No shape/path confers traffic authority."
+      }
+    },
+    {
+      "from": "subgap-closure",
+      "to": "deep-hollow",
+      "arcM": 85.11424300435417,
+      "ownerLeft": "m02.return.fold-final.0",
+      "ownerRight": "m02.return.fold-hollow.5",
+      "leftPort": "m02.return.jade-fold-final.hollow",
+      "rightPort": "m02.return.jade-fold-hollow.fold-toward-jade",
+      "xyzA": [
+        95.25632624068707,
+        11.302297760449719,
+        188.335517742136
+      ],
+      "xyzB": [
+        95.25632624068707,
+        11.302297760449719,
+        188.335517742136
+      ],
+      "gapM": 0,
+      "tangentDot": 1.0000000000000002,
+      "canLoadDryGeometrically": true,
+      "steel": {
+        "checks": 12,
+        "missing": [],
+        "err": 0.00013207399845122092,
+        "owningIDs": [
+          "m02.return.fold-final.head.0.0.53",
+          "m02.return.fold-final.head.0.-0.53",
+          "m02.return.fold-hollow.head.50.0.53",
+          "m02.return.fold-hollow.head.50.-0.53"
+        ],
+        "scope": "Production-source physical steel only. No shape/path confers traffic authority."
+      }
+    },
+    {
+      "from": "deep-hollow",
+      "to": "supported-fold",
+      "arcM": 106.18967639608975,
+      "ownerLeft": "m02.return.fold-hollow.0",
+      "ownerRight": "m02.return.fold-bend.6",
+      "leftPort": "m02.return.jade-fold-hollow.middle",
+      "rightPort": "m02.return.jade-fold-bend.fold-toward-jade",
+      "xyzA": [
+        96.84927948722265,
+        12.822877521463951,
+        167.51376089736036
+      ],
+      "xyzB": [
+        96.84927948722265,
+        12.822877521463951,
+        167.51376089736036
+      ],
+      "gapM": 0,
+      "tangentDot": 0.9999999999999998,
+      "canLoadDryGeometrically": true,
+      "steel": {
+        "checks": 12,
+        "missing": [],
+        "err": 0.0003373572826385618,
+        "owningIDs": [
+          "m02.return.fold-hollow.head.0.0.53",
+          "m02.return.fold-hollow.head.0.-0.53",
+          "m02.return.fold-bend.head.64.0.53",
+          "m02.return.fold-bend.head.64.-0.53"
+        ],
+        "scope": "Production-source physical steel only. No shape/path confers traffic authority."
+      }
+    },
+    {
+      "from": "supported-fold",
+      "to": "dry-approach",
+      "arcM": 133.34295597406242,
+      "ownerLeft": "m02.return.fold-bend.0",
+      "ownerRight": "m02.return.fold-approach.5",
+      "leftPort": "m02.return.jade-fold-bend.middle",
+      "rightPort": "m02.return.jade-fold-approach.fold-toward-jade",
+      "xyzA": [
+        116.9009782257982,
+        15.10972525846495,
+        153.15700311060024
+      ],
+      "xyzB": [
+        116.9009782257982,
+        15.10972525846495,
+        153.15700311060024
+      ],
+      "gapM": 0,
+      "tangentDot": 1,
+      "canLoadDryGeometrically": true,
+      "steel": {
+        "checks": 12,
+        "missing": [],
+        "err": 0.0002461472749710203,
+        "owningIDs": [
+          "m02.return.fold-bend.head.0.0.53",
+          "m02.return.fold-bend.head.0.-0.53",
+          "m02.return.fold-approach.head.81.0.53",
+          "m02.return.fold-approach.head.81.-0.53"
+        ],
+        "scope": "Production-source physical steel only. No shape/path confers traffic authority."
+      }
+    },
+    {
+      "from": "dry-approach",
+      "to": "stone.311-span",
+      "arcM": 167.36587931175256,
+      "ownerLeft": "m02.return.fold-approach.0",
+      "ownerRight": "m02.return.middle-to-jade.rock-overpass.3",
+      "leftPort": "m02.return.jade-fold-approach.middle",
+      "rightPort": "m02.return.middle-jade-rock-span.west",
+      "xyzA": [
+        150.74305683858617,
+        16.18265106642648,
+        151.36448955883492
+      ],
+      "xyzB": [
+        150.74305683858617,
+        16.18265106642648,
+        151.36448955883492
+      ],
+      "gapM": 0,
+      "tangentDot": 1.0000000000000002,
+      "canLoadDryGeometrically": true,
+      "steel": {
+        "checks": 12,
+        "missing": [],
+        "err": 0.0003145287036895872,
+        "owningIDs": [
+          "m02.return.fold-approach.head.0.0.53",
+          "m02.return.fold-approach.head.0.-0.53",
+          "m02.mid-jade.rock-span.head.55.0.53",
+          "m02.mid-jade.rock-span.head.55.-0.53"
+        ],
+        "scope": "Production-source physical steel only. No shape/path confers traffic authority."
+      }
+    },
+    {
+      "from": "stone.311-span",
+      "to": "west-valley",
+      "arcM": 183.99853498709646,
+      "ownerLeft": "m02.return.middle-to-jade.rock-overpass.0",
+      "ownerRight": "m02.jade-s43.return.west-valley.0",
+      "leftPort": "m02.return.middle-jade-rock-span.east",
+      "rightPort": "m02.jade-s43.return.west-valley.west",
+      "xyzA": [
+        167.21900434766465,
+        14.257838829415986,
+        152.25508131608996
+      ],
+      "xyzB": [
+        167.21900434766465,
+        14.257838829415986,
+        152.25508131608996
+      ],
+      "gapM": 0,
+      "tangentDot": 0.9999999999999999,
+      "canLoadDryGeometrically": true,
+      "steel": {
+        "checks": 12,
+        "missing": [],
+        "err": 0.000485559344291675,
+        "owningIDs": [
+          "m02.mid-jade.rock-span.head.0.0.53",
+          "m02.mid-jade.rock-span.head.0.-0.53",
+          "m02.return.second-west.head.0.-0.53",
+          "m02.return.second-west.head.0.0.53"
+        ],
+        "scope": "Production-source physical steel only. No shape/path confers traffic authority."
+      }
+    },
+    {
+      "from": "west-valley",
+      "to": "west-bridge",
+      "arcM": 198.76538503068855,
+      "ownerLeft": "m02.jade-s43.return.west-valley.1",
+      "ownerRight": "m02.jade-s43.return.bridge-west.01.rail",
+      "leftPort": "m02.jade-s43.return.west-valley.east",
+      "rightPort": "m02.jade-s43.return.bridge-west.01.west",
+      "xyzA": [
+        181.9463936660769,
+        14.876114834872386,
+        152.9112755938053
+      ],
+      "xyzB": [
+        181.9463936660769,
+        14.876114834872386,
+        152.9112755938053
+      ],
+      "gapM": 0,
+      "tangentDot": 1.0000000000000002,
+      "canLoadDryGeometrically": true,
+      "steel": {
+        "checks": 12,
+        "missing": [],
+        "err": 0.000009352922439587186,
+        "owningIDs": [
+          "m02.return.second-west.head.10.-0.53",
+          "m02.return.second-west.head.10.0.53",
+          "m02.return.bridge-west.rail.-0.53",
+          "m02.return.bridge-west.rail.0.53"
+        ],
+        "scope": "Production-source physical steel only. No shape/path confers traffic authority."
+      }
+    },
+    {
+      "from": "west-bridge",
+      "to": "original-dock-portal",
+      "arcM": 205.52131242581962,
+      "ownerLeft": "m02.jade-s43.return.bridge-west.01.rail",
+      "ownerRight": "m02.jade-s43.return.bridge-portal.01.rail",
+      "leftPort": "m02.jade-s43.return.bridge-west.01.east",
+      "rightPort": null,
+      "xyzA": [
+        188.66692469197702,
+        15.159054701776162,
+        152.28122581012715
+      ],
+      "xyzB": [
+        188.66692469197702,
+        15.159054701776162,
+        152.28122581012715
+      ],
+      "gapM": 0,
+      "tangentDot": 0.9999999999999999,
+      "canLoadDryGeometrically": true,
+      "steel": {
+        "checks": 12,
+        "missing": [],
+        "err": 7.500648498415252e-7,
+        "owningIDs": [
+          "m02.return.bridge-west.rail.-0.53",
+          "m02.return.bridge-west.rail.0.53",
+          "left-rail",
+          "right-rail"
+        ],
+        "scope": "Production-source physical steel only. No shape/path confers traffic authority."
+      }
+    },
+    {
+      "from": "original-dock-portal",
+      "to": "center-dry-outlet",
+      "arcM": 227.84089478306743,
+      "ownerLeft": "m02.jade-s43.return.bridge-portal.01.rail",
+      "ownerRight": "m02.return.mid-east.outlet",
+      "leftPort": null,
+      "rightPort": "m02.return.mid-east.prior-east",
+      "xyzA": [
+        210.86956793309892,
+        16.0938041879916,
+        150.19972800627198
+      ],
+      "xyzB": [
+        210.86956793309892,
+        16.0938041879916,
+        150.19972800627198
+      ],
+      "gapM": 0,
+      "tangentDot": 0.9999999999999998,
+      "canLoadDryGeometrically": true,
+      "steel": {
+        "checks": 12,
+        "missing": [],
+        "err": 0.000002150774002063205,
+        "owningIDs": [
+          "left-rail",
+          "right-rail",
+          "m02.mid-east-outlet.head.0.-0.53",
+          "m02.mid-east-outlet.head.0.0.53"
+        ],
+        "scope": "Production-source physical steel only. No shape/path confers traffic authority."
+      }
+    },
+    {
+      "from": "center-dry-outlet",
+      "to": "center-ridge-retained-prefix",
+      "arcM": 240.50200316060952,
+      "ownerLeft": "m02.return.mid-east.outlet",
+      "ownerRight": "m02.return.mid-ridge.east",
+      "leftPort": "m02.return.mid-east.gully-closed",
+      "rightPort": null,
+      "xyzA": [
+        223.4643408927489,
+        16.62405445707794,
+        149.0189680413048
+      ],
+      "xyzB": [
+        223.4643408927489,
+        16.62405445707794,
+        149.0189680413048
+      ],
+      "gapM": 0,
+      "tangentDot": 0.9999999999999998,
+      "canLoadDryGeometrically": true,
+      "steel": {
+        "checks": 12,
+        "missing": [],
+        "err": 0.000002925634384143283,
+        "owningIDs": [
+          "m02.mid-east-outlet.head.30.-0.53",
+          "m02.mid-east-outlet.head.30.0.53",
+          "m02.mid-ridge-east.head.0.-0.53",
+          "m02.mid-ridge-east.head.0.0.53"
+        ],
+        "scope": "Production-source physical steel only. No shape/path confers traffic authority."
+      }
+    },
+    {
+      "from": "center-ridge-retained-prefix",
+      "to": "north-first-batch-0",
+      "arcM": 255.40200316060955,
+      "ownerLeft": "m02.return.mid-ridge.east",
+      "ownerRight": "m02.north.return.ridge-prefix.e1",
+      "leftPort": null,
+      "rightPort": "m02.north.return.port.000000",
+      "xyzA": [
+        238.28627523711128,
+        17.248070046692558,
+        147.6294116965208
+      ],
+      "xyzB": [
+        238.28627523711128,
+        17.248070046692558,
+        147.6294116965208
+      ],
+      "gapM": 0,
+      "tangentDot": 1,
+      "canLoadDryGeometrically": true,
+      "steel": {
+        "checks": 12,
+        "missing": [],
+        "err": 0.00041759514808653586,
+        "owningIDs": [
+          "m02.mid-ridge-east.head.20.-0.53",
+          "m02.mid-ridge-east.head.20.0.53",
+          "m02.north.return.ridge-prefix.head.welded.left",
+          "m02.north.return.ridge-prefix.head.welded.right"
+        ],
+        "scope": "Production-source physical steel only. No shape/path confers traffic authority."
+      }
+    },
+    {
+      "from": "north-first-batch-0",
+      "to": "north-first-batch-1",
+      "arcM": 262.43528615697136,
+      "ownerLeft": "m02.north.return.ridge-prefix.e3",
+      "ownerRight": "m02.north.return.south-bore-approach.e1",
+      "leftPort": "m02.north.return.port.007000",
+      "rightPort": "m02.north.return.port.007000",
+      "xyzA": [
+        245.0083812782719,
+        17.93126398641459,
+        145.81727510219238
+      ],
+      "xyzB": [
+        245.0083812782719,
+        17.93126398641459,
+        145.81727510219238
+      ],
+      "gapM": 0,
+      "tangentDot": 1.0000000000000002,
+      "canLoadDryGeometrically": true,
+      "steel": {
+        "checks": 12,
+        "missing": [],
+        "err": 0.00032857561111448996,
+        "owningIDs": [
+          "m02.north.return.ridge-prefix.head.welded.left",
+          "m02.north.return.ridge-prefix.head.welded.right",
+          "m02.north.return.south-bore-approach.head.0.-0.53",
+          "m02.north.return.south-bore-approach.head.0.0.53"
+        ],
+        "scope": "Production-source physical steel only. No shape/path confers traffic authority."
+      }
+    },
+    {
+      "from": "north-first-batch-1",
+      "to": "north-real-cw-main-tunnel",
+      "arcM": 269.50670733429416,
+      "ownerLeft": "m02.north.return.south-bore-approach.e4",
+      "ownerRight": "m02.north.cw-main.bore.1",
+      "leftPort": "m02.north.return.port.014000",
+      "rightPort": "m02.north.cw-main.bore.south",
+      "xyzA": [
+        250.59669982920857,
+        18.93263900503137,
+        141.60369175313335
+      ],
+      "xyzB": [
+        250.59669982920857,
+        18.93263900503137,
+        141.60369175313335
+      ],
+      "gapM": 0,
+      "tangentDot": 1,
+      "canLoadDryGeometrically": true,
+      "steel": {
+        "checks": 12,
+        "missing": [],
+        "err": 0.00016687309741975076,
+        "owningIDs": [
+          "m02.north.return.south-bore-approach.head.11.-0.53",
+          "m02.north.return.south-bore-approach.head.11.0.53",
+          "m02.north.cw-main.underpass.head.0.-0.53",
+          "m02.north.cw-main.underpass.head.0.0.53"
+        ],
+        "scope": "Production-source physical steel only. No shape/path confers traffic authority."
+      }
+    },
+    {
+      "from": "north-real-cw-main-tunnel",
+      "to": "north-first-batch-2",
+      "arcM": 290.0380748965643,
+      "ownerLeft": "m02.north.cw-main.bore.11",
+      "ownerRight": "m02.north.return.north-road-exit-bore.e1",
+      "leftPort": "m02.north.cw-main.bore.north",
+      "rightPort": "m02.north.return.port.034500",
+      "xyzA": [
+        257.06189543690766,
+        19.6136834755148,
+        123.42914885098523
+      ],
+      "xyzB": [
+        257.06189543690766,
+        19.6136834755148,
+        123.42914885098523
+      ],
+      "gapM": 0,
+      "tangentDot": 0.9999999999999999,
+      "canLoadDryGeometrically": true,
+      "steel": {
+        "checks": 12,
+        "missing": [],
+        "err": 0.000038956642150866916,
+        "owningIDs": [
+          "m02.north.cw-main.underpass.head.31.-0.53",
+          "m02.north.cw-main.underpass.head.31.0.53",
+          "m02.north.return.north-road-exit-bore.head.0.-0.53",
+          "m02.north.return.north-road-exit-bore.head.0.0.53"
+        ],
+        "scope": "Production-source physical steel only. No shape/path confers traffic authority."
+      }
+    },
+    {
+      "from": "north-first-batch-2",
+      "to": "north-first-batch-3",
+      "arcM": 301.0404843619927,
+      "ownerLeft": "m02.north.return.north-road-exit-bore.e7",
+      "ownerRight": "m02.north.return.north-dry-ridge-bore.e1",
+      "leftPort": "m02.north.return.port.045500",
+      "rightPort": "m02.north.return.port.045500",
+      "xyzA": [
+        259.59242482701075,
+        19.837137876241417,
+        112.72417706186665
+      ],
+      "xyzB": [
+        259.59242482701075,
+        19.837137876241417,
+        112.72417706186665
+      ],
+      "gapM": 0,
+      "tangentDot": 0.9999999999999999,
+      "canLoadDryGeometrically": true,
+      "steel": {
+        "checks": 12,
+        "missing": [],
+        "err": 0.000029241085052478244,
+        "owningIDs": [
+          "m02.north.return.north-road-exit-bore.head.18.-0.53",
+          "m02.north.return.north-road-exit-bore.head.18.0.53",
+          "m02.north.return.north-dry-ridge-bore.head.0.-0.53",
+          "m02.north.return.north-dry-ridge-bore.head.0.0.53"
+        ],
+        "scope": "Production-source physical steel only. No shape/path confers traffic authority."
+      }
+    },
+    {
+      "from": "north-first-batch-3",
+      "to": "north-pine-0",
+      "arcM": 312.0445615652225,
+      "ownerLeft": "m02.north.return.north-dry-ridge-bore.e6",
+      "ownerRight": "m02.north.return.old-pine-lined-underpass.e1",
+      "leftPort": "m02.north.return.port.056500",
+      "rightPort": "m02.north.return.port.056500",
+      "xyzA": [
+        265.63067941682056,
+        20.22841036262138,
+        103.63680383954234
+      ],
+      "xyzB": [
+        265.63067941682056,
+        20.22841036262138,
+        103.63680383954234
+      ],
+      "gapM": 0,
+      "tangentDot": 0.9999999999999998,
+      "canLoadDryGeometrically": true,
+      "steel": {
+        "checks": 12,
+        "missing": [],
+        "err": 0.00001755857467650168,
+        "owningIDs": [
+          "m02.north.return.north-dry-ridge-bore.head.18.-0.53",
+          "m02.north.return.north-dry-ridge-bore.head.18.0.53",
+          "m02.north.return.old-pine-lined-underpass.head.0.-0.53",
+          "m02.north.return.old-pine-lined-underpass.head.0.0.53"
+        ],
+        "scope": "Production-source physical steel only. No shape/path confers traffic authority."
+      }
+    },
+    {
+      "from": "north-pine-0",
+      "to": "north-pine-1",
+      "arcM": 318.5510472031995,
+      "ownerLeft": "m02.north.return.old-pine-lined-underpass.e4",
+      "ownerRight": "m02.north.return.old-pine-north-exit-bore.e1",
+      "leftPort": "m02.north.return.port.063000",
+      "rightPort": "m02.north.return.port.063000",
+      "xyzA": [
+        269.57910511603075,
+        20.518659338549515,
+        98.47347792519055
+      ],
+      "xyzB": [
+        269.57910511603075,
+        20.518659338549515,
+        98.47347792519055
+      ],
+      "gapM": 0,
+      "tangentDot": 1,
+      "canLoadDryGeometrically": true,
+      "steel": {
+        "checks": 12,
+        "missing": [],
+        "err": 0.000013475656509387424,
+        "owningIDs": [
+          "m02.north.return.old-pine-lined-underpass.head.11.-0.53",
+          "m02.north.return.old-pine-lined-underpass.head.11.0.53",
+          "m02.north.return.old-pine-north-exit-bore.head.0.-0.53",
+          "m02.north.return.old-pine-north-exit-bore.head.0.0.53"
+        ],
+        "scope": "Production-source physical steel only. No shape/path confers traffic authority."
+      }
+    },
+    {
+      "from": "north-pine-1",
+      "to": "north-s68-100-real-gap",
+      "arcM": 323.5570579575264,
+      "ownerLeft": "m02.north.return.old-pine-north-exit-bore.e3",
+      "ownerRight": "m02.north.rock-to-fern-transition.rail.1",
+      "leftPort": "m02.north.return.port.068000",
+      "rightPort": "m02.north.rock-to-fern-transition.s68",
+      "xyzA": [
+        272.61635565388474,
+        20.763856231780085,
+        94.50168876030457
+      ],
+      "xyzB": [
+        272.61635565388474,
+        20.763856231780085,
+        94.50168876030457
+      ],
+      "gapM": 0,
+      "tangentDot": 0.9999999999999999,
+      "canLoadDryGeometrically": true,
+      "steel": {
+        "checks": 12,
+        "missing": [],
+        "err": 0.000014548540115344455,
+        "owningIDs": [
+          "m02.north.return.old-pine-north-exit-bore.head.8.-0.53",
+          "m02.north.return.old-pine-north-exit-bore.head.8.0.53",
+          "m02.north.rock-to-fern-transition.head.welded.left",
+          "m02.north.rock-to-fern-transition.head.welded.right"
+        ],
+        "scope": "Production-source physical steel only. No shape/path confers traffic authority."
+      }
+    },
+    {
+      "from": "north-s68-100-real-gap",
+      "to": "north-fern-bridge",
+      "arcM": 355.6023362873917,
+      "ownerLeft": "m02.north.rock-to-fern-transition.rail.18",
+      "ownerRight": "m02.north.fern-trestle.curve.0.1",
+      "leftPort": "m02.north.rock-to-fern-transition.s100",
+      "rightPort": "m02.north.fern-trestle.west",
+      "xyzA": [
+        297.19163947748376,
+        22.469468657570296,
+        74.96138981211773
+      ],
+      "xyzB": [
+        297.19163947748376,
+        22.469468657570296,
+        74.96138981211773
+      ],
+      "gapM": 0,
+      "tangentDot": 0.9999999999999999,
+      "canLoadDryGeometrically": true,
+      "steel": {
+        "checks": 12,
+        "missing": [],
+        "err": 0.00008473789691926248,
+        "owningIDs": [
+          "m02.north.rock-to-fern-transition.head.welded.left",
+          "m02.north.rock-to-fern-transition.head.welded.right",
+          "m02.north.fern-trestle.head.welded.left",
+          "m02.north.fern-trestle.head.welded.right"
+        ],
+        "scope": "Production-source physical steel only. No shape/path confers traffic authority."
+      }
+    },
+    {
+      "from": "north-fern-bridge",
+      "to": "north-high-bridge",
+      "arcM": 391.61444228702044,
+      "ownerLeft": "m02.north.fern-trestle.curve.1.8",
+      "ownerRight": "m02.north.east-high-trestle.curve.0.1",
+      "leftPort": "m02.north.fern-trestle.high-trestle-join",
+      "rightPort": "m02.north.east-high-trestle.north",
+      "xyzA": [
+        332.078212932507,
+        23.57660601003309,
+        71.6625703460056
+      ],
+      "xyzB": [
+        332.078212932507,
+        23.57660601003309,
+        71.6625703460056
+      ],
+      "gapM": 0,
+      "tangentDot": 1,
+      "canLoadDryGeometrically": true,
+      "steel": {
+        "checks": 12,
+        "missing": [],
+        "err": 0.00003680086135865457,
+        "owningIDs": [
+          "m02.north.fern-trestle.head.welded.left",
+          "m02.north.fern-trestle.head.welded.right",
+          "m02.north.east-high-trestle.head.welded.left",
+          "m02.north.east-high-trestle.head.welded.right"
+        ],
+        "scope": "Production-source physical steel only. No shape/path confers traffic authority."
+      }
+    },
+    {
+      "from": "north-high-bridge",
+      "to": "north-rev3-trestle",
+      "arcM": 412.1198521416542,
+      "ownerLeft": "m02.north.east-high-trestle.curve.1.6",
+      "ownerRight": "m02.north.rev3-dry-trestle.curve.0.1",
+      "leftPort": "m02.north.return.port.east-dry-trestle-peer",
+      "rightPort": "m02.north.rev3-dry-trestle.north",
+      "xyzA": [
+        331.6532432704885,
+        23.195732678059517,
+        88.25654568242624
+      ],
+      "xyzB": [
+        331.6532432704885,
+        23.195732678059517,
+        88.25654568242624
+      ],
+      "gapM": 0,
+      "tangentDot": 0.9999999999999999,
+      "canLoadDryGeometrically": true,
+      "steel": {
+        "checks": 12,
+        "missing": [],
+        "err": 0.00008728599548341043,
+        "owningIDs": [
+          "m02.north.east-high-trestle.head.welded.left",
+          "m02.north.east-high-trestle.head.welded.right",
+          "m02.north.rev3-dry-trestle.head.0.-0.53",
+          "m02.north.rev3-dry-trestle.head.0.0.53"
+        ],
+        "scope": "Production-source physical steel only. No shape/path confers traffic authority."
+      }
+    },
+    {
+      "from": "north-rev3-trestle",
+      "to": "rev3-true-shape",
+      "arcM": 430.7900845167882,
+      "ownerLeft": "m02.north.rev3-dry-trestle.curve.1.7",
+      "ownerRight": "m02.return.s43.cw-ring-side-tail.3",
+      "leftPort": "m02.north.return.port.rev3-same-port",
+      "rightPort": "m02.return.s43.cw-ring.north",
+      "xyzA": [
+        321.9075078785828,
+        21.878792435988345,
+        104.12386796698647
+      ],
+      "xyzB": [
+        321.9075078785828,
+        21.878792435988345,
+        104.12386796698647
+      ],
+      "gapM": 0,
+      "tangentDot": 1,
+      "canLoadDryGeometrically": true,
+      "steel": {
+        "checks": 12,
+        "missing": [],
+        "err": 0.00006521737575532205,
+        "owningIDs": [
+          "m02.north.rev3-dry-trestle.head.31.-0.53",
+          "m02.north.rev3-dry-trestle.head.31.0.53",
+          "m02.return.s43.cw-ring-rev3.head26.0.53",
+          "m02.return.s43.cw-ring-rev3.head26.-0.53"
+        ],
+        "scope": "Production-source physical steel only. No shape/path confers traffic authority."
+      }
+    },
+    {
+      "from": "rev3-true-shape",
+      "to": "east-farm-curve",
+      "arcM": 442.1880749091338,
+      "ownerLeft": "m02.return.s43.cw-ring-side-tail.0",
+      "ownerRight": "m02.return.s43.farm-bypass.north",
+      "leftPort": "m02.return.s43.cw-ring.south",
+      "rightPort": "m02.return.s43-farm-bypass.north-hold",
+      "xyzA": [
+        318.22725176908557,
+        20.9673458869924,
+        114.62543383496671
+      ],
+      "xyzB": [
+        318.22725176908557,
+        20.9673458869924,
+        114.62543383496671
+      ],
+      "gapM": 0,
+      "tangentDot": 1,
+      "canLoadDryGeometrically": true,
+      "steel": {
+        "checks": 12,
+        "missing": [],
+        "err": 0.0004735192060470461,
+        "owningIDs": [
+          "m02.return.s43.cw-ring-rev3.head0.0.53",
+          "m02.return.s43.cw-ring-rev3.head0.-0.53",
+          "m02.return.s43.farm-bypass.head-21.0.53",
+          "m02.return.s43.farm-bypass.head-21.-0.53"
+        ],
+        "scope": "Production-source physical steel only. No shape/path confers traffic authority."
+      }
+    },
+    {
+      "from": "east-farm-curve",
+      "to": "east-elbow-exact-crop-prefix",
+      "arcM": 451.6920312826593,
+      "ownerLeft": "m02.return.farm-bypass.0",
+      "ownerRight": "m02.return.s43.north-elbow.second",
+      "leftPort": "m02.return.s43-farm-bypass.elbow-cut",
+      "rightPort": null,
+      "xyzA": [
+        314.31229823128353,
+        21.240960628295536,
+        123.10821939425966
+      ],
+      "xyzB": [
+        314.31229823128353,
+        21.240960628295536,
+        123.10821939425966
+      ],
+      "gapM": 0,
+      "tangentDot": 1,
+      "canLoadDryGeometrically": true,
+      "steel": {
+        "checks": 12,
+        "missing": [],
+        "err": 0.000324954628944385,
+        "owningIDs": [
+          "m02.return.s43.elbow.head-14.0.53",
+          "m02.return.s43.farm-bypass.head-0.-0.53",
+          "m02.return.s43.elbow.head-14.-0.53"
+        ],
+        "scope": "Production-source physical steel only. No shape/path confers traffic authority."
+      }
+    },
+    {
+      "from": "east-elbow-exact-crop-prefix",
+      "to": "east-inner-turn",
+      "arcM": 457.6920317118208,
+      "ownerLeft": "m02.return.s43.north-elbow.rail",
+      "ownerRight": "m02.return.s43.hollow.outer.1",
+      "leftPort": null,
+      "rightPort": "m02.return.s43-inner-turn.future-north",
+      "xyzA": [
+        311.93337520656365,
+        21.45,
+        128.371504654641
+      ],
+      "xyzB": [
+        311.93337520656365,
+        21.45,
+        128.371504654641
+      ],
+      "gapM": 0,
+      "tangentDot": 1,
+      "canLoadDryGeometrically": true,
+      "steel": {
+        "checks": 12,
+        "missing": [],
+        "err": 0.0002793023586273313,
+        "owningIDs": [
+          "m02.return.s43.elbow.head-0.0.53",
+          "m02.return.s43.elbow.head-0.-0.53",
+          "m02.return.s43.outer.head-31.0.53",
+          "m02.return.s43.outer.head-31.-0.53"
+        ],
+        "scope": "Production-source physical steel only. No shape/path confers traffic authority."
+      }
+    },
+    {
+      "from": "east-inner-turn",
+      "to": "east-s43-dry-approach",
+      "arcM": 471.4793755086186,
+      "ownerLeft": "m02.return.s43.hollow.outer.0",
+      "ownerRight": "m02.jade-s43.return.s43-outbound.rail",
+      "leftPort": "m02.return.s43-inner-turn.s43-side",
+      "rightPort": "m02.return.s43-next.closed-out",
+      "xyzA": [
+        298.94006266970945,
+        21.004299913767206,
+        132.02781661801365
+      ],
+      "xyzB": [
+        298.94006266970945,
+        21.004299913767206,
+        132.02781661801365
+      ],
+      "gapM": 0,
+      "tangentDot": 0.9999996599673585,
+      "canLoadDryGeometrically": true,
+      "steel": {
+        "checks": 12,
+        "missing": [],
+        "err": 0.0012226452827453493,
+        "owningIDs": [
+          "m02.return.s43.outer.head-0.0.53",
+          "m02.return.s43.outer.head-0.-0.53",
+          "m02.return.s43-next.head.11.0.53",
+          "m02.return.s43-next.head.11.-0.53"
+        ],
+        "scope": "Production-source physical steel only. No shape/path confers traffic authority."
+      }
+    }
+  ]
+}
