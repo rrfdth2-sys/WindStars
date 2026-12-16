@@ -21,6 +21,8 @@ const dual=regional?(regional==="creekwind"?"creekwind":"jade"):(process.env.WS_
 const extension=process.env.WS_U01_NORTH==="1",north=regional==="north-ring";
 assert(!north||extension);
 assert(!extension||regional&&regional!=="mirror-lake","the old mirror-only endpoint has been replaced");
+const sight=process.env.WS_U01_SIGHT_TEST??'';
+assert(sight===''||extension&&regional==='jade-south'&&['base','fixed'].includes(sight));
 const localAtlasId=extension?"m02.north-ring":"m02.mirror-lake";
 const northInput=north?JSON.parse(read("studio/examples/m02/north-ring.route.json")):null;
 const northGround=north?JSON.parse(read("studio/examples/m02/north-ring.earthwork.json")):null;
@@ -93,6 +95,10 @@ try{
     assert.equal(n.route,hash(read("studio/examples/m02/north-ring.route.json")));
     assert.equal(n.works,hash(read("studio/examples/m02/north-ring.earthwork.json")));
     report.source.north=n;
+    if(sight){
+      assert.equal(!!receipt.source.riderSight,sight==='fixed');
+      report.sight={mode:sight,observations:[]};
+    }
    }
    const ordered=hash(JSON.stringify(files.map(({name,bytes,sha256})=>({name,bytes,sha256}))));
    assert.equal(ordered,receipt.result.sha256);
@@ -304,6 +310,20 @@ async function northJourney(){
    flush();return;
  }
 }
+async function sightProof(name,phase,lockedS,short){
+ if(!sight)return;
+ const q=await state(),raw=await page.locator('#world').getAttribute('data-u01-rider-sight');
+ const view=raw?JSON.parse(raw):null;
+ assert.equal(q.phase,phase);
+ if(lockedS!=null)assert(Math.abs(lockedS-q.s)<.001&&q.v===0);
+ if(phase==='ride'&&sight==='fixed'){
+   assert(view&&view.baseM>1.28&&view.rangeM>1.18&&view.rangeM<=view.baseM);
+   if(short)assert(view.hits>0&&view.rangeM<view.baseM-.25&&!view.blocked);
+   else assert(view.hits===0&&Math.abs(view.rangeM-view.baseM)<.025);
+ }else assert.equal(view,null);
+ report.sight.observations.push({name,p:q.p,cart:q.cart,s:q.s,v:q.v,phase:q.phase,view});
+ await capture('sight-'+name);
+}
 async function dualJourney(){
  const first=await state();assert(first.ground&&first.collider&&!first.board&&first.active==="");
  assert(dist(pos(first.p),pos(firstFoot))<.20);
@@ -323,6 +343,7 @@ async function dualJourney(){
    report.mount=survey;
  }
  log((regional?"five":"two")+" independent idle services from actual old-world entrance",first);
+ await sightProof('foot','walk',3.6,false);
  for(const goal of westGoals)await walk(goal,.39);
  const near=await waitState(q=>q.board&&q.active,8500,"only current platform advertises boarding");
  assert(near.station===vWest.id);
@@ -330,6 +351,7 @@ async function dualJourney(){
  const other=idle[0];assert(other);assert.equal(owner,route.map.id);
  assert.equal(idle.length,regional?4:1);
  await by("board").tap();await waitState(q=>q.phase==="ride"&&q.active===owner,12000,"sole supported carriage");
+ await sightProof('seat','ride',3.6,true);
  if(jade){
    assert((await by("auto").textContent()).includes(route.map.stops[1].title));
    assert((await page.locator('[data-m02-destination="m02.village-south"]:visible').count())===0);
@@ -352,6 +374,15 @@ async function dualJourney(){
    assert(movement.every(q=>!q.blocker&&q.phase==="ride"&&q.active===owner));
  }
  log("one physical local ride with inactive service unchanged",moving);
+ if(sight){
+   await waitState(q=>q.s>11.3&&q.v>.3&&q.target===target,60000,"clear the real first tree",movement);
+   assert(movement.every(q=>!q.blocker&&q.phase==='ride'&&q.active===owner&&JSON.stringify(rest(q))===JSON.stringify(idle)));
+   if(sight==='fixed')await page.waitForFunction(()=>{
+    const v=JSON.parse(document.getElementById('world').dataset.u01RiderSight??'null');
+    return v&&v.hits===0&&Math.abs(v.baseM-v.rangeM)<.025;
+   },null,{timeout:48000});
+   await sightProof('clear','ride',null,false);
+ }
  if(regional)await capture(regional+"-active");else if(!jade)await capture("dual-"+dual+"-active");
  await page.locator("#map").tap();await page.locator("#chartIndex").tap();
  const selector=mine?"#chartBase":"#chartAll";

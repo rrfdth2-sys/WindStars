@@ -6,7 +6,8 @@ import {createHash} from 'node:crypto';
 import {join} from 'node:path';
 const digest=b=>createHash('sha256').update(b).digest('hex');
 export function railRecipe(world,root='studio/examples/m02',mode=process.env.WS_U01_REGIONAL??''){
-  const north=process.env.WS_U01_NORTH??'';
+  const north=process.env.WS_U01_NORTH??'',sight=process.env.WS_U01_SIGHT??'';
+  assert(sight===''||sight==='1'&&north==='1','Rider sight requires a verified private extension');
   assert(north===''||north==='1'&&mode==='1','North Ring requires the private regional host');
   if(!mode)return;
   assert(mode==='1'&&process.env.WS_U01_JOINT==='1'&&process.env.WS_M02_DUAL==='1'&&

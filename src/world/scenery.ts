@@ -8,6 +8,7 @@ import { riverPass, height, islands, path, reserved, trail } from "../land";
 import { blockers } from "../nature";
 import { plotsClear } from "./strata";
 import survey from "./plots.json";
+import { RiderSight } from "./rider-sight";
 import { time } from "../sky";
 import type { Physics } from "../physics";
 import { ridgeY } from "./ferry";
@@ -42,6 +43,10 @@ export function scenery(scene: T.Scene, phys: Physics, collection: T.Object3D) {
     string,
     { name: string; transforms: T.Matrix4[]; tints: number[] }
   >();
+  // Actual GPU batch references only, private U01 preview. Nothing is
+  // instantiated, made transparent, hidden or relocated for visibility.
+  const riderSight=import.meta.env.VITE_WS_U01_SIGHT==="1"&&import.meta.env.VITE_WS_U01_NORTH==="1"&&
+    import.meta.env.VITE_WS_U01_JOINT==="1"&&import.meta.env.VITE_WS_M02_WORLD==="1"?new RiderSight():undefined;
   const item = new T.Object3D();
   const place = (
     name: string,
@@ -599,6 +604,7 @@ export function scenery(scene: T.Scene, phys: Physics, collection: T.Object3D) {
         cluster.castShadow = variant === name;
         cluster.receiveShadow = true;
         cluster.computeBoundingSphere();
+        if(riderSight&&/Tree|Pine/.test(name))riderSight.add(cluster);
         scene.add(cluster);
         cells.push({
           mesh: cluster,
@@ -631,5 +637,5 @@ export function scenery(scene: T.Scene, phys: Physics, collection: T.Object3D) {
         (level === 0 || level === (close ? 1 : 2));
     }
   };
-  return Object.assign(update, { clearance });
+  return Object.assign(update, { clearance, riderSight });
 }

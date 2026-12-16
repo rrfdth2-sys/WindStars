@@ -9,7 +9,7 @@ const home='studio/examples/m02',temp=mkdtempSync(join(tmpdir(),'u01-guards-')),
 const reject=(name,fn,pattern)=>{assert.throws(fn,pattern);negative.push(name)};
 try {
   Object.assign(process.env,{WS_U01_JOINT:'1',WS_M02_DUAL:'1',WS_M02_THROUGH:'1',
-    WS_M02_TEMPLATE:'',WS_M02_TEMPLATE_OBSTRUCTION:'',WS_U01_NORTH:''});
+    WS_M02_TEMPLATE:'',WS_M02_TEMPLATE_OBSTRUCTION:'',WS_U01_NORTH:'',WS_U01_SIGHT:''});
   assert.equal(railRecipe(field,home,''),undefined);
   const approved=railRecipe(field,home,'1');
   assert.equal(approved.length,3);
@@ -26,6 +26,12 @@ try {
   process.env.WS_U01_NORTH='1';
   reject('no parent service',()=>railRecipe(field,home,''),/North Ring/);
   const extended=railRecipe(field,home,'1');
+  process.env.WS_U01_SIGHT='auto';
+  reject('camera unrecognized',()=>railRecipe(field,home,'1'),/Rider sight/);
+  process.env.WS_U01_SIGHT='1';process.env.WS_U01_NORTH='';
+  reject('camera outside private extension',()=>railRecipe(field,home,'1'),/Rider sight/);
+  process.env.WS_U01_NORTH='1';assert.deepEqual(railRecipe(field,home,'1'),extended);
+  process.env.WS_U01_SIGHT='';
   assert.deepEqual(extended.slice(0,-1),approved);
   assert.equal(extended.at(-1).name,'north-ring');
   const inputs=['ridge-tide.manifest','north-ring.alignment',...extended.flatMap(p=>[p.name+'.route',p.name+'.earthwork'])];

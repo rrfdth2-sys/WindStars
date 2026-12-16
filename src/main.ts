@@ -201,7 +201,7 @@ async function boot() {
   hapticsToggle.disabled = !android && typeof navigator.vibrate !== "function";
   const game = new Adventure(scene, phys, zone, toast,
     actionHaptics(() => hapticsToggle.checked && !hapticsToggle.disabled));
-  let rail:Pick<Awaited<ReturnType<typeof mountWorldRail>>,"board"|"busy"|"tick"|"draw"|"restoreHero"|"updateUI"|"keyEvent"|"pauseManual">|undefined;
+  let rail:Pick<Awaited<ReturnType<typeof mountWorldRail>>,"board"|"busy"|"mounted"|"tick"|"draw"|"restoreHero"|"updateUI"|"keyEvent"|"pauseManual">|undefined;
   game.localUse = () => {
     if(rail?.busy())return true;
     if(rail?.board())return true;
@@ -994,6 +994,19 @@ async function boot() {
       shoulder = slide(shoulder);
       target.addScaledVector(right, shoulder);
       range = probe(target);
+    }
+    // The ordinary walking/courtyard/passage probes above remain the upper
+    // bound. Only a fully seated rider can shorten the boom at a tree.
+    const sight=lod.riderSight;
+    if(sight){
+      if(rail?.mounted()){
+        range=sight.resolve(hero.root.position,target,back,range,dt,
+          (from,dir,limit)=>lod.clearance(from,dir,phys.ray(from,dir,limit)));
+        const last=canvas.dataset.u01RiderSight,value=JSON.stringify(sight.view);
+        if(last!==value)canvas.dataset.u01RiderSight=value;
+      }else if(canvas.dataset.u01RiderSight){
+        sight.reset();delete canvas.dataset.u01RiderSight;
+      }
     }
     // In a tight corner keep walls solid and do not render inside the head.
     if (range < 1.18) camera.layers.disable(1);
