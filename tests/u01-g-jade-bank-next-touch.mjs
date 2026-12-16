@@ -113,7 +113,7 @@ try{
  }else{
    assert(seated.next.shift>20.29&&seated.next.shift<20.30);
    const far=await drive("back",q=>q.blocker==="m02.jade-bank.physical-buffer"&&q.v===0,"three real seams to physical west stop",others);
-   assert(far.s>=1.75&&far.s<2.66&&far.next.windows.every(z=>z.reverse>0));
+   assert(far.s>=far.next.cap&&far.s<far.next.cap+.90&&far.next.windows.every(z=>z.reverse>0));
    assert.equal(far.next.nativeObstruction,"m02.jade-bank.physical-buffer");
    await c("exit").tap();
    const refuse=await wait(q=>q.refused==="closed"&&!q.body,"physical closed corridor refuses alighting");

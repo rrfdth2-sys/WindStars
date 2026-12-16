@@ -55,7 +55,12 @@ export function mountJadeBankExtension(world:R.World,scene:T.Scene,old:Lane,part
    return reverse(tip).at(s);
  };
  const lane:Lane={...old,lengthM:shift+old.lengthM,berthM:shift+old.berthM,at:chooser};
- const closed=railFrame(admitted?lane.at(.19):old.at(.19));
+ // Whole-game contact (not the Forge proxy rig): a retained pine
+ // cylinder stops the real rider shell at s=3.1071004. Place the new
+ // construction buffer on its own supported steel, upstream of that stop.
+ // Local arc is increasing away from the external endpoint.
+ const workLimitM=3.30;
+ const closed=railFrame(admitted?lane.at(1.72):old.at(.19));
  const center=closed.p.clone().addScaledVector(closed.u,.65);
  const visible=new T.Mesh(new T.BoxGeometry(.18,.95,1.58),new T.MeshLambertMaterial({color:0xaf613b}));
  visible.name=admitted?"m02.jade-bank.true-outer-stop":"m02.jade-bank.old-closed-receiver";
@@ -65,6 +70,6 @@ export function mountJadeBankExtension(world:R.World,scene:T.Scene,old:Lane,part
  const names=new Map([...mounted.colliders].map(([id,c])=>[c.handle,id]));
  for(const c of heads0)names.set(c.handle,"original-rendered-railhead-mate");
  names.set(stop.handle,visible.name);
- return {admitted,lane,shift,cap:1.75,stop,reads,name:(c:R.Collider)=>names.get(c.handle),seams:[shift,far.lengthM+tip.lengthM,tip.lengthM],proof,center:center.toArray(),oldTerminalRetained:!admitted};
+ return {admitted,lane,shift,cap:workLimitM,stop,reads,name:(c:R.Collider)=>names.get(c.handle),seams:[shift,far.lengthM+tip.lengthM,tip.lengthM],proof,center:center.toArray(),oldTerminalRetained:!admitted};
 }
 export type MountedJadeBank=ReturnType<typeof mountJadeBankExtension>;
