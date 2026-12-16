@@ -1,0 +1,308 @@
+{
+  "schema": "windstars.m02.silver-foothills-forge.v1",
+  "scope": "Surveyed first built extension to a second old route: no Silver Ridge rail link fabricated.",
+  "directions": [
+    {
+      "id": "northwest-direct-to-silver-south-no-new-connections",
+      "source": [
+        -2.1,
+        2.04,
+        -75.46
+      ],
+      "target": [
+        -93.762089,
+        28.5568,
+        -190.07257
+      ],
+      "planDistanceM": 146.75823575475698,
+      "averageAbsGrade": 0.1806835566237753,
+      "gradeOnlyLowerM": 165.73,
+      "samples": 328,
+      "wet": 0,
+      "reserved": 0,
+      "object": 21,
+      "nearOldFootpath": 9,
+      "offWorld": 0,
+      "straightCutMaxM": 8.266091930943738,
+      "straightRiseMaxM": 0.9454205436488614
+    },
+    {
+      "id": "northwest-to-far-silver-north-no-new-connections",
+      "source": [
+        -2.1,
+        2.04,
+        -75.46
+      ],
+      "target": [
+        -116.735101,
+        28.5568,
+        -208.876596
+      ],
+      "planDistanceM": 175.90109286046925,
+      "averageAbsGrade": 0.15074835277478368,
+      "gradeOnlyLowerM": 165.73,
+      "samples": 392,
+      "wet": 0,
+      "reserved": 0,
+      "object": 39,
+      "nearOldFootpath": 9,
+      "offWorld": 0,
+      "straightCutMaxM": 13.300085607117467,
+      "straightRiseMaxM": 0.6958099915505187
+    },
+    {
+      "id": "floating-bay-toward-east-meadow",
+      "source": [
+        69.4878649499982,
+        1.5675579225375273,
+        -36.5249276416796
+      ],
+      "target": [
+        237.5,
+        23.74,
+        139.1
+      ],
+      "planDistanceM": 243.04771698825982,
+      "averageAbsGrade": 0.09122670376094702,
+      "gradeOnlyLowerM": 138.57776298414043,
+      "samples": 542,
+      "wet": 51,
+      "reserved": 10,
+      "object": 21,
+      "nearOldFootpath": 18,
+      "offWorld": 0,
+      "straightCutMaxM": 1.9552207626173743,
+      "straightRiseMaxM": 10.765573263969165
+    },
+    {
+      "id": "floating-bay-toward-jade-south",
+      "source": [
+        69.4878649499982,
+        1.5675579225375273,
+        -36.5249276416796
+      ],
+      "target": [
+        167,
+        8.12,
+        204.4
+      ],
+      "planDistanceM": 259.91044080828755,
+      "averageAbsGrade": 0.025210384227294727,
+      "gradeOnlyLowerM": 40.95276298414045,
+      "samples": 579,
+      "wet": 83,
+      "reserved": 17,
+      "object": 27,
+      "nearOldFootpath": 25,
+      "offWorld": 0,
+      "straightCutMaxM": 6.137350621286821,
+      "straightRiseMaxM": 9.871797271431621
+    }
+  ],
+  "oldBaseline": {
+    "commit": "abeb248492a4d8013bef988317e094468398e9c2",
+    "files": {
+      "mirror-lake.route.json": "04539160a7ba680648ff5739af9801cdfe24e62e8e6c7c9f17ac0439ced94819",
+      "mirror-lake.earthwork.json": "7998abd951289231f86cd5310e8d29a09c944b45cfa069e0f65e66529d965e3c",
+      "north-ring.route.json": "5e08e8a45c119bc504e4bc6337ba77643cb8bb231f7d53931d77a137e4874095",
+      "north-ring.earthwork.json": "1fe7875e4e06bc079d462e249deab4c7f5930d7054482410c1b1270bb2f2c42b"
+    }
+  },
+  "target": {
+    "id": "m02.silver-ridge",
+    "preferredExpandingPort": "m02.silver-ridge.run.start",
+    "position": [
+      -93.762089,
+      28.5568,
+      -190.07257
+    ],
+    "existingLineCommit": "c564bb141a0e1708a35d1e9ea0610a753159f607",
+    "policy": "Separate measured continuation, no new junction or route to Silver Ridge until physically built."
+  },
+  "pending": "Silver Ridge port and remaining earthworks NOT BUILT; the newly exposed and original east ports are closed in play.",
+  "opts": {
+    "gaugeM": 1.06,
+    "grade": 0.12078379775401717,
+    "minRadiusM": 19.85308148508491
+  },
+  "newM": 41.083345953707585,
+  "totalM": 125.77635160350908,
+  "stationCount": 4,
+  "berths": [
+    {
+      "id": "m02.silver-foothills.foot",
+      "title": "银月南麓站",
+      "runId": "m02.silver-foothills.western-corridor",
+      "sM": 3.6,
+      "localM": 3.6
+    },
+    {
+      "id": "m02.north-ring.pine",
+      "title": "北环望湖站",
+      "runId": "m02.north-ring.feeder",
+      "sM": 44.68334595370759,
+      "localM": 3.6
+    },
+    {
+      "id": "m02.mirror-lake.north-bank",
+      "title": "镜月北岸站",
+      "runId": "m02.mirror-lake.shore",
+      "sM": 86.36387789554766,
+      "localM": 3.6
+    },
+    {
+      "id": "m02.mirror-lake.east-bank",
+      "title": "浮岛湾站",
+      "runId": "m02.mirror-lake.shore",
+      "sM": 122.17635160350908,
+      "localM": 39.41247370796141
+    }
+  ],
+  "sample": {
+    "count": 4788,
+    "minFootpathMarginM": 6.577473536836649,
+    "maxSupportedRiseM": 2.829980620181728,
+    "minGroundGapM": 0.017981426459715344
+  },
+  "protectedOld": {
+    "grid": [
+      -52,
+      0,
+      -79,
+      -60,
+      1
+    ],
+    "hour": 10.35,
+    "totalSamples": 1060,
+    "wetSamples": 288,
+    "terrainWaterRoadSha256": "7ceaf3d76d6ee5c38d43e3368118c01aaafb33904fef0b52d1196a3ca034b7bd"
+  },
+  "apron": {
+    "stopId": "m02.silver-foothills.foot",
+    "anchorId": "silver.south.legacy-ring",
+    "laneDistanceM": 3.6,
+    "lengthM": 2.5768,
+    "grade": 0.0281,
+    "maxEdgeGrade": 0.1148,
+    "maxCrossSlope": 0,
+    "platformNose": [
+      -41.5192,
+      5.9805,
+      -68.2575
+    ],
+    "landAt": [
+      -43.7175,
+      6.0529,
+      -67.3208
+    ],
+    "toe": {
+      "kind": "LEVEL_STEP",
+      "maxCentreRiseM": 0.0968,
+      "maxEdgeRiseM": 0.1331,
+      "clearWidthM": 0.9576,
+      "nativeGroundM": 5.9776
+    }
+  },
+  "link": {
+    "owner": "m02.silver-foothills",
+    "id": "m02.silver-foothills.join",
+    "from": {
+      "id": "m02.silver-foothills.ring",
+      "runId": "m02.silver-foothills.western-corridor",
+      "end": "end",
+      "regionId": "m02.silver-foothills",
+      "portId": "m02.silver-foothills.ring",
+      "revision": 1,
+      "gaugeM": 1.06,
+      "layer": "L0",
+      "position": [
+        -2.1000000000000023,
+        2.04,
+        -75.46
+      ],
+      "forward": [
+        1,
+        0,
+        0
+      ],
+      "fingerprint": "c7219711e4b6bedefc0a3879286cb0e64138b15261beae8ab1a2f62c432476a7"
+    },
+    "to": {
+      "id": "m02.north-ring.west",
+      "runId": "m02.north-ring.feeder",
+      "end": "start",
+      "regionId": "m02.north-ring",
+      "portId": "m02.north-ring.west",
+      "revision": 1,
+      "gaugeM": 1.06,
+      "layer": "L0",
+      "position": [
+        -2.1,
+        2.04,
+        -75.46
+      ],
+      "forward": [
+        1,
+        0,
+        0
+      ],
+      "fingerprint": "9cf284bcf0b75876b4319614f124c26154d6007518525a9720f8f1438ee40e84"
+    },
+    "gapM": 2.220446049250313e-15,
+    "tangentDot": 1
+  },
+  "port": {
+    "id": "m02.silver-foothills.west",
+    "runId": "m02.silver-foothills.western-corridor",
+    "end": "start",
+    "regionId": "m02.silver-foothills",
+    "portId": "m02.silver-foothills.west",
+    "revision": 1,
+    "gaugeM": 1.06,
+    "layer": "L0",
+    "position": [
+      -41,
+      5.4805,
+      -66.2
+    ],
+    "forward": [
+      0.8480480961564274,
+      0,
+      -0.5299192642332027
+    ],
+    "fingerprint": "8337ad55ee220e7c4fd68a9a151e822e87fa024a7ac2fa964651ebd0d0aa877b"
+  },
+  "nativeConnection": {
+    "stopId": "m02.silver-foothills.foot",
+    "endXYZ": [
+      -48.912811160087585,
+      8.823460419812772,
+      -71.49999999999972
+    ],
+    "connectsTo": "OLD_WEST_RING_FOOTPATH",
+    "lengthM": 6.667606068907204,
+    "maxGrade": 0.5191419153115264,
+    "maxCrossfall": 0.08535663457317838,
+    "region": 0,
+    "nativePathDistanceM": 0.000007874838033217202
+  },
+  "oldRegionFootprintUnchanged": [
+    "e4ad512b5fdbb26297640464d09cabc2399eb0b30a9ba36a1e40b34854b2afd5",
+    "4ffe9f55fdf8cab3e1a6c31d88d5ad44cb947576bf010f2dc83807feb9b67032"
+  ],
+  "negativeSurvey": {
+    "unfeatheredSlopeDescription": "New apron is checked at 22%; untouched terrain toward ring is separated. Conventional down-feathered apron alternatives failed land/crossfall, retained in candidate survey.",
+    "screened": 3375,
+    "coarseMeetsRailDeck": 313,
+    "unsuccessfulConventionalAprons": 6063
+  },
+  "negatives": [
+    "stale old pin",
+    "missing authorized link",
+    "protected footprint",
+    "each unavailable service region",
+    "closed rail boundary"
+  ],
+  "L2": "NOT RUN BY FORGE",
+  "android": "NOT RUN"
+}

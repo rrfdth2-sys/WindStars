@@ -31,7 +31,7 @@ export type M02MapGate={
 type Props={scene:T.Scene;phys:Physics;game:Adventure;hero:Character;spec:RailRegionSpec;
   through?:{service:M02ThroughService;atlas:RailAtlas;selected:(fromM:number,toM:number,gate:M02MapGate)=>NonNullable<RailAtlasLive["selected"]>};
   infrastructure:WorldRailInfrastructure;save:()=>void;uiAvailable:()=>boolean;toast:(text:string)=>void;
-  combined?:boolean;claimBlocked?:()=>boolean;
+  combined?:boolean;claimBlocked?:()=>boolean;vehicleId?:string;
   canvas:HTMLCanvasElement;clearFootInput:()=>void;seatedPhysics:(p:T.Vector3,t:number)=>void;releasePhysics:(p:T.Vector3)=>void};
 type PartCal=ReturnType<typeof railFrame>;
 
@@ -208,7 +208,7 @@ export async function mountWorldRail(o:Props){
     return {freeM:length,blockerId:null};
   }
   const stopControl=createM02NamedStopControl(platforms,stationToleranceM);
-  const vehicle=createRailCart(line,query,{fixedLane:"main",startM:west.sM,
+  const vehicle=createRailCart(line,query,{fixedLane:"main",startM:o.vehicleId?line.homeM:west.sM,
     scopedStop:()=>stopControl.bounds().upper,
     localReverse:{minimum:()=>stopControl.bounds().lower??west.sM,maxMps:reverseCapMps},endContinuous:true});
   const driver=createHoldDriver(vehicle),intent=holdIntent();
@@ -506,7 +506,7 @@ export async function mountWorldRail(o:Props){
     const selected=target&&Math.abs(target.sM-v.s)>.001
       ?through?through.selected(v.s,target.sM,mapGate()):[{runId:run.id,fromM:v.s,toM:target.sM}]:[];
     return {index:idx,atlas,dynamic:{id:atlas.id,revision:atlas.revision,scope:"world",
-      vehicles:[{id:spec.id+".cart",layer:run.layer,position:a.position,forwardXZ:[a.tangent[0],a.tangent[2]]}],selected}};
+      vehicles:[{id:o.vehicleId??spec.id+".cart",layer:run.layer,position:a.position,forwardXZ:[a.tangent[0],a.tangent[2]]}],selected}};
   }
   // The native map pauses simulation. Keep any accepted destination but
   // never carry a manual contact across the pause/open overlay.

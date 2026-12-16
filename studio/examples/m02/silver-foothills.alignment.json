@@ -1,0 +1,347 @@
+{
+  "schema": "windstars.forge.m02.foothill-alignment.v1",
+  "terrainSha256": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+  "baseline": {
+    "commit": "abeb248492a4d8013bef988317e094468398e9c2",
+    "files": {
+      "mirror-lake.route.json": "04539160a7ba680648ff5739af9801cdfe24e62e8e6c7c9f17ac0439ced94819",
+      "mirror-lake.earthwork.json": "7998abd951289231f86cd5310e8d29a09c944b45cfa069e0f65e66529d965e3c",
+      "north-ring.route.json": "5e08e8a45c119bc504e4bc6337ba77643cb8bb231f7d53931d77a137e4874095",
+      "north-ring.earthwork.json": "1fe7875e4e06bc079d462e249deab4c7f5930d7054482410c1b1270bb2f2c42b"
+    }
+  },
+  "target": {
+    "id": "m02.silver-ridge",
+    "preferredExpandingPort": "m02.silver-ridge.run.start",
+    "position": [
+      -93.762089,
+      28.5568,
+      -190.07257
+    ],
+    "existingLineCommit": "c564bb141a0e1708a35d1e9ea0610a753159f607",
+    "policy": "Separate measured continuation, no new junction or route to Silver Ridge until physically built."
+  },
+  "comparison": [
+    {
+      "id": "northwest-direct-to-silver-south-no-new-connections",
+      "source": [
+        -2.1,
+        2.04,
+        -75.46
+      ],
+      "target": [
+        -93.762089,
+        28.5568,
+        -190.07257
+      ]
+    },
+    {
+      "id": "northwest-to-far-silver-north-no-new-connections",
+      "source": [
+        -2.1,
+        2.04,
+        -75.46
+      ],
+      "target": [
+        -116.735101,
+        28.5568,
+        -208.876596
+      ]
+    },
+    {
+      "id": "floating-bay-toward-east-meadow",
+      "source": [
+        69.4878649499982,
+        1.5675579225375273,
+        -36.5249276416796
+      ],
+      "target": [
+        237.5,
+        23.74,
+        139.1
+      ]
+    },
+    {
+      "id": "floating-bay-toward-jade-south",
+      "source": [
+        69.4878649499982,
+        1.5675579225375273,
+        -36.5249276416796
+      ],
+      "target": [
+        167,
+        8.12,
+        204.4
+      ]
+    }
+  ],
+  "to": {
+    "regionId": "m02.north-ring",
+    "portId": "m02.north-ring.west",
+    "revision": 1,
+    "fingerprint": "9cf284bcf0b75876b4319614f124c26154d6007518525a9720f8f1438ee40e84"
+  },
+  "map": {
+    "schema": "windstars.rail.region.v1",
+    "id": "m02.silver-foothills",
+    "revision": 1,
+    "world": "windstars",
+    "units": "m",
+    "north": "-Z",
+    "runs": [
+      {
+        "id": "m02.silver-foothills.western-corridor",
+        "layer": "L0",
+        "direction": "both",
+        "gaugeM": 1.06,
+        "maxGrade": 0.16,
+        "minRadiusM": 6,
+        "edges": [
+          {
+            "id": "m02.silver-foothills.western-corridor.1",
+            "points": [
+              [
+                -41,
+                5.4805,
+                -66.2
+              ],
+              [
+                -38.90814802948081,
+                5.4805,
+                -67.50713418510857
+              ],
+              [
+                -36.81629605896163,
+                5.4805,
+                -68.81426837021715
+              ],
+              [
+                -34.724444088442446,
+                5.4805,
+                -70.12140255532572
+              ]
+            ]
+          },
+          {
+            "id": "m02.silver-foothills.western-corridor.2",
+            "points": [
+              [
+                -34.724444088442446,
+                5.4805,
+                -70.12140255532572
+              ],
+              [
+                -33.22923999199043,
+                5.4805,
+                -71.05570977004786
+              ],
+              [
+                -31.6200547662026,
+                5.355067732975682,
+                -71.82687561999246
+              ],
+              [
+                -29.9274402241158,
+                5.136686824847597,
+                -72.46332758189864
+              ]
+            ]
+          },
+          {
+            "id": "m02.silver-foothills.western-corridor.3",
+            "points": [
+              [
+                -29.9274402241158,
+                5.136686824847597,
+                -72.46332758189864
+              ],
+              [
+                -28.234825682028998,
+                4.918305916719513,
+                -73.09977954380481
+              ],
+              [
+                -26.45878182364323,
+                4.69603297392049,
+                -73.60151761767258
+              ],
+              [
+                -24.62986046199537,
+                4.470059925403446,
+                -73.99696928024105
+              ]
+            ]
+          },
+          {
+            "id": "m02.silver-foothills.western-corridor.4",
+            "points": [
+              [
+                -24.62986046199537,
+                4.470059925403446,
+                -73.99696928024105
+              ],
+              [
+                -22.800939100347513,
+                4.244086876886403,
+                -74.39242094280951
+              ],
+              [
+                -20.919140235437563,
+                4.014470276529457,
+                -74.68158619407869
+              ],
+              [
+                -19.015015680302383,
+                3.783107771397601,
+                -74.89289251078768
+              ]
+            ]
+          },
+          {
+            "id": "m02.silver-foothills.western-corridor.5",
+            "points": [
+              [
+                -19.015015680302383,
+                3.783107771397601,
+                -74.89289251078768
+              ],
+              [
+                -17.110891125167203,
+                3.5517452662657454,
+                -75.10419882749666
+              ],
+              [
+                -15.184440879806793,
+                3.318674303559339,
+                -75.23764620964546
+              ],
+              [
+                -13.266216757258023,
+                3.086798570622787,
+                -75.32166213397322
+              ]
+            ]
+          },
+          {
+            "id": "m02.silver-foothills.western-corridor.6",
+            "points": [
+              [
+                -13.266216757258023,
+                3.086798570622787,
+                -75.32166213397322
+              ],
+              [
+                -11.347992634709254,
+                2.8549228376862352,
+                -75.40567805830098
+              ],
+              [
+                -9.43799463497212,
+                2.6242669729892576,
+                -75.4402625248077
+              ],
+              [
+                -7.566774571083496,
+                2.3982838052071895,
+                -75.45384301023245
+              ]
+            ]
+          },
+          {
+            "id": "m02.silver-foothills.western-corridor.7",
+            "points": [
+              [
+                -7.566774571083496,
+                2.3982838052071895,
+                -75.45384301023245
+              ],
+              [
+                -5.69555450719487,
+                2.1723006374251215,
+                -75.4674234956572
+              ],
+              [
+                -3.8631123791547486,
+                2.04,
+                -75.46
+              ],
+              [
+                -2.1,
+                2.04,
+                -75.46
+              ]
+            ]
+          }
+        ]
+      }
+    ],
+    "stops": [
+      {
+        "id": "m02.silver-foothills.foot",
+        "title": "银月南麓站",
+        "runId": "m02.silver-foothills.western-corridor",
+        "sM": 3.6
+      }
+    ],
+    "lines": [
+      {
+        "id": "m02.silver-foothills.service",
+        "title": "银月南麓接入线",
+        "runs": [
+          "m02.silver-foothills.western-corridor"
+        ]
+      }
+    ],
+    "devices": [],
+    "ports": [
+      {
+        "id": "m02.silver-foothills.west",
+        "runId": "m02.silver-foothills.western-corridor",
+        "end": "start"
+      },
+      {
+        "id": "m02.silver-foothills.ring",
+        "runId": "m02.silver-foothills.western-corridor",
+        "end": "end"
+      }
+    ],
+    "links": [],
+    "resources": []
+  },
+  "platform": {
+    "side": -1,
+    "centerOffsetM": 2.02,
+    "widthM": 1.26,
+    "lengthM": 5.9,
+    "datumOffsetM": 0.5
+  },
+  "approach": {
+    "stopId": "m02.silver-foothills.foot",
+    "nose": "west",
+    "leadM": 1.25,
+    "landingFeatherM": 1.05,
+    "landingStyle": "level-step",
+    "waypoints": [
+      [
+        -42.993,
+        -66.8141
+      ],
+      [
+        -43.7175,
+        -67.3208
+      ]
+    ],
+    "anchorId": "silver.south.legacy-ring"
+  },
+  "oldTrail": [
+    -48.912811160087585,
+    -71.49999999999972
+  ],
+  "registrationGrid": [
+    -52,
+    0,
+    -79,
+    -60,
+    1
+  ]
+}

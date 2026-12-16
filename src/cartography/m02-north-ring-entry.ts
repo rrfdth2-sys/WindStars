@@ -27,8 +27,8 @@ export async function openM02WorldRail(host:Parameters<typeof openShore>[0],bind
    throw Error("Invalid station or registered seam");
  const chart=composeRailServiceAtlas(service.index,service.order);
  const runtime=await openShore(host,bind,{spec,
-   strips:works.strips as unknown as EarthStrip[],protection:works.protectedOld,
-   floor:{id:stop.id,title:stop.title,sM:stop.sM,side:stop.platform.side as -1|1,center:stop.platform.center as unknown as RailVec},
+   strips:works.strips as unknown as EarthStrip[],protections:[works.protectedOld],
+   floors:[{id:stop.id,title:stop.title,sM:stop.sM,side:stop.platform.side as -1|1,center:stop.platform.center as unknown as RailVec}],
    through:{service,atlas:chart.atlas,selected:(a,b,gate)=>railServicePlan(chart,a,b,gate)}});
  host.canvas.dataset.m02NorthLink=service.seams[0].link.id;
  host.canvas.dataset.m02NorthProtected=works.protectedOld.terrainWaterRoadSha256;

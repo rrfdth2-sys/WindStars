@@ -11,10 +11,10 @@ import {height,path} from "../land";
 import {waters} from "./water/map";
 import {hash} from "../core/protocol";
 import {reserveMeadow} from "../scatter-trial";
-import {serializeProtectedFootprint as wire} from "./m02-template-protected";
+import {serializeProtectedFootprint as wire,surveyM02TerrainWaterRoad} from "./m02-template-protected";
 export function mountM02Landscape(){} // all new surfaces meet natural ground
 type Host=Omit<Parameters<typeof mountWorldRail>[0],"spec"|"infrastructure">;
-type Prefix={spec:RailRegionSpec;strips:EarthStrip[];floor:WorldRailPlatform;protection:typeof e.protectedOld;
+type Prefix={spec:RailRegionSpec;strips:readonly EarthStrip[];floors:readonly WorldRailPlatform[];protections:readonly (typeof e.protectedOld)[];
   through:NonNullable<Parameters<typeof mountWorldRail>[0]["through"]>};
 export async function openM02WorldRail(o:Host,bind=true,prefix?:Prefix){
  const spec=r.map as unknown as RailRegionSpec,run=spec.runs[0];
@@ -29,22 +29,17 @@ export async function openM02WorldRail(o:Host,bind=true,prefix?:Prefix){
     sM:p.sM,side:p.platform.side,center:p.platform.center})) as unknown as WorldRailPlatform[];
  const p=e.protectedOld;
  const protect=(p=e.protectedOld)=>{
-   const [x0,x1,z0,z1,step]=p.grid;
-   const rows:unknown[]=[]; let wet=0;
-   for(let x=x0;x<=x1;x+=step)for(let z=z0;z<=z1;z+=step){
-     const y=height(x,z),w=waters.surface(x,z,p.hour);
-     if(w?.body.id==="moon-lake")wet++;
-     rows.push([y,path(x,z),w?[w.body.id,w.depth,w.bedY,w.surfaceY]:null]);
-   }
-   if(wet!==p.wetSamples||wet<1||rows.length!==p.totalSamples)throw Error("Protected Mirror Lake shoreline drift");
-   return wire(rows);
+   const w=surveyM02TerrainWaterRoad(p.grid,p.hour,height,path,(x,z,h)=>waters.surface(x,z,h));
+   if(w.wetSamples!==p.wetSamples||w.wetSamples<1||w.totalSamples!==p.totalSamples)throw Error("Protected Mirror Lake shoreline drift");
+   return w.canonical;
  };
  const old=new Map<number,string>(),finger=(c:Parameters<Parameters<typeof o.phys.world.forEachCollider>[0]>[0])=>
    JSON.stringify([c.translation(),c.rotation(),c.isEnabled(),c.isSensor()]);
  o.phys.world.forEachCollider(c=>old.set(c.handle,finger(c)));
- const before=protect(),northBefore=prefix?protect(prefix.protection):"";
- if(prefix&&await hash(northBefore)!==prefix.protection.terrainWaterRoadSha256)
-   throw Error("North ring old-world fingerprint drift");
+ const before=protect(),protectedBefore=prefix?.protections.map(protect)??[];
+ for(const [k,witness] of (prefix?.protections??[]).entries())
+   if(await hash(protectedBefore[k])!==witness.terrainWaterRoadSha256)
+     throw Error("Upstream M02 old-world fingerprint drift");
  if(await hash(before)!==p.terrainWaterRoadSha256) throw Error("Mirror Lake terrain/road/field pin changed");
  // Mask only swept groundcover under the new surfaces. Keep the original
  // tree/rock survey, world seed, neighbouring clusters and colliders intact.
@@ -60,13 +55,16 @@ export async function openM02WorldRail(o:Host,bind=true,prefix?:Prefix){
      return Math.abs(a)<=2&&Math.abs(b)<=2&&Math.abs(a*q.dz-b*q.dx)*q.inv<=.26&&
        Math.abs(a*q.dx+b*q.dz)*q.inv<=q.half+.18;
    })});
- const join=prefix?.through.service.seams[0].railM??0;
- const docks=prefix?[prefix.floor,...floors.map(q=>({...q,sM:join+q.sM}))]:floors;
+ const downstream=prefix?.through.service.order.find(leg=>leg.regionId===spec.id);
+ if(prefix&&!downstream)throw Error("Original shore run not present in through service");
+ const origin=downstream?.s0??0,seams=prefix?.through.service.seams??[];
+ const docks=prefix?[...prefix.floors,...floors.map(q=>({...q,sM:origin+q.sM}))]:floors;
  const i=mountM02Earthwork(o.scene,o.phys,strips,docks);
  const actualLane=prefix?.through.service.line.routes.main??lane;
- i.templateRailSeams=actualLane.edges.slice(0,-1).map(q=>q.s1).filter(t=>Math.abs(t-join)>1e-6);
+ i.templateRailSeams=actualLane.edges.slice(0,-1).map(q=>q.s1).filter(t=>!seams.some(s=>Math.abs(t-s.railM)<=1e-6));
  const rail=await mountWorldRail({...o,spec:prefix?.spec??spec,infrastructure:i,through:prefix?.through});
- if(prefix&&northBefore!==protect(prefix.protection))throw Error("North ring old world changed during mount");
+ for(const [k,witness] of (prefix?.protections??[]).entries())
+   if(protectedBefore[k]!==protect(witness))throw Error("Upstream M02 old world changed during mount");
  for(const [handle,value] of old){
    const c=o.phys.world.getCollider(handle);
    if(!c||finger(c)!==value)throw Error("Mirror Lake mounting displaced a world collider");
