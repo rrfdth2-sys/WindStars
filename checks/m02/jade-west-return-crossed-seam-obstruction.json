@@ -1,0 +1,201 @@
+{
+  "schema": "windstars.m02.world-touch.v1",
+  "result": "HOLD actual outbound seam crossed; stationary physical blocker detected on approach before bridge",
+  "android": "NOT RUN",
+  "saveIsolation": "NOT RUN",
+  "source": {
+    "terrain": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+    "route": "237d6e3c65f05d909bd05c1368dfd6e29682e9cdbc2180e6f21c576946f86f9a",
+    "earthwork": "43150d9fe463c9d71f8a05d5b0ef62fc655a1ddd002aa56d54c7ecd50b81b4d3",
+    "web": "b39bf5f35215cd9650655f6d297fc1f40d5baa5c763c55a13bc1aad349500413",
+    "files": 77,
+    "bytes": 20800576,
+    "addition": "eaf0f42e487020db147b57a55323ddda6f3909fe6bb9bebd9120bd437d64b300"
+  },
+  "events": [
+    {
+      "name": "ordinary old Jade save, outside boarding contact; one source cart and mounted seam",
+      "x": 170.6,
+      "s": 34.68498,
+      "v": 0,
+      "p": [
+        169.08,
+        8.6321,
+        202.38
+      ],
+      "cart": [
+        170.6,
+        8.12,
+        204.4
+      ],
+      "sceneOwners": [],
+      "active": null,
+      "phase": "walk",
+      "cruise": "off",
+      "board": false,
+      "station": "m02.jade-south.west",
+      "ground": true,
+      "collider": true,
+      "target": null,
+      "queries": 0,
+      "revision": 0,
+      "actualFixedMotion": [
+        0,
+        0
+      ],
+      "seam": [
+        6,
+        0.000227
+      ],
+      "blocker": null,
+      "protectedWater": "8b1d6f210044e50b3dde0d760ab8f803b54a84dc8e8ab0c0c712d799d07d1645",
+      "buildWaterBridge": null,
+      "label": ""
+    },
+    {
+      "name": "old Jade West real boarding",
+      "x": 170.6,
+      "s": 34.68498,
+      "v": 0,
+      "p": [
+        170.42,
+        9.119,
+        204.4
+      ],
+      "cart": [
+        170.6,
+        8.12,
+        204.4
+      ],
+      "sceneOwners": [],
+      "active": null,
+      "phase": "ride",
+      "cruise": "off",
+      "board": false,
+      "station": "m02.jade-south.west",
+      "ground": true,
+      "collider": false,
+      "target": null,
+      "queries": 10,
+      "revision": 1,
+      "actualFixedMotion": [
+        0,
+        0
+      ],
+      "seam": [
+        6,
+        0.000227
+      ],
+      "blocker": null,
+      "protectedWater": "8b1d6f210044e50b3dde0d760ab8f803b54a84dc8e8ab0c0c712d799d07d1645",
+      "buildWaterBridge": null,
+      "label": "0.00 m/s · 前进"
+    },
+    {
+      "name": "outbound crossed physical Jade West track seam",
+      "x": 166.86738,
+      "s": 30.95235,
+      "v": -0.82578,
+      "p": [
+        166.69821,
+        9.12161,
+        204.39602
+      ],
+      "cart": [
+        166.86738,
+        8.12072,
+        204.39887
+      ],
+      "sceneOwners": [],
+      "active": null,
+      "phase": "ride",
+      "cruise": "off",
+      "board": false,
+      "station": "",
+      "ground": true,
+      "collider": false,
+      "target": "m02.jade-west-return.bank",
+      "queries": 2152,
+      "revision": 1,
+      "actualFixedMotion": [
+        219,
+        0.02083333
+      ],
+      "seam": [
+        1632,
+        0.000227
+      ],
+      "blocker": "m02.visible.obstruction",
+      "protectedWater": "8b1d6f210044e50b3dde0d760ab8f803b54a84dc8e8ab0c0c712d799d07d1645",
+      "buildWaterBridge": null,
+      "label": "0.83 m/s · 路线上有实体障碍 · 已制动"
+    },
+    {
+      "name": "negative: an exit request away from stations did not teleport onto the bridge",
+      "x": 166.53174,
+      "s": 30.61636,
+      "v": 0,
+      "p": [
+        166.38795,
+        9.13348,
+        204.37842
+      ],
+      "cart": [
+        166.53174,
+        8.12866,
+        204.38649
+      ],
+      "sceneOwners": [],
+      "active": null,
+      "phase": "ride",
+      "cruise": "off",
+      "board": false,
+      "station": "",
+      "ground": true,
+      "collider": false,
+      "target": null,
+      "queries": 2289,
+      "revision": 1,
+      "actualFixedMotion": [
+        259,
+        0.02083333
+      ],
+      "seam": [
+        2124,
+        0.000227
+      ],
+      "blocker": "m02.visible.obstruction",
+      "protectedWater": "8b1d6f210044e50b3dde0d760ab8f803b54a84dc8e8ab0c0c712d799d07d1645",
+      "buildWaterBridge": null,
+      "label": "0.00 m/s · 路线上有实体障碍 · 已制动"
+    }
+  ],
+  "snapshots": {},
+  "faults": [],
+  "stage": "jade-west-return-isolated",
+  "negative": false,
+  "clockBudgetScale": 8,
+  "startMode": "old-platform-save",
+  "build": {
+    "sha256": "ea40815991067fc29aad77ddbcea16f27e2a02afa48e7768f2e9eb63f680b5e9",
+    "files": 77,
+    "exactCandidate": true
+  },
+  "diagnosis": {
+    "status": "not localized; no collider suppressed",
+    "staticCheck": "Actual old scenery asset, known stream colliders, exact original earthwork sidewalls and native 22mm swept tolerance found no matches in both directions; cannot reuse lift fix without a live collider ID."
+  },
+  "completed": [
+    "normal saved platform-side pose and native tap boarding",
+    "outbound crossing of s31.08498 terrain-supported seam",
+    "negative: nonstation exit remained seated on same stopped body"
+  ],
+  "pending": [
+    "identify real host obstruction around s30.62 without disabling detection",
+    "continue across the water, stop, dismount and walk to jade-lane",
+    "closed external-port commanded reverse",
+    "return same vehicle across seam",
+    "Android NOT RUN"
+  ],
+  "stopped": "manual harness shutdown to release sole Chromium after observed physical stop. No full travel claim."
+}
