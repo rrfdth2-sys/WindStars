@@ -1,0 +1,561 @@
+{
+  "schema": "windstars.m02.silver-foothills-touch.v1",
+  "scope": "Isolated Web-only candidate. One grounded cart crosses to previously built North Ring stop and back. Two real hillside walks and actual save restore. No claim of direct passage to Silver Ridge.",
+  "source": {
+    "commit": "85bbfad5d45211d2b2d913aed1f974ea50b7a1cb",
+    "tree": "84cd1cf6f5b0167d5f2a3e5d3ff203d9da2b2c6c",
+    "geometry": {
+      "path": "checks/m02/silver-foothills-forge.json",
+      "sha256": "d5d30dc43edf75cb3eb590a3f8d2a7f796169b85b09e30c3558ed670d3f7d1de"
+    },
+    "testPin": "13ab39c81788fa77c1c13075eaa8c6b52e0a6bf5096de309e77ef6f2de5414b9",
+    "typescript": "strict tsc --noEmit PASS",
+    "rerun": [
+      "node tools/m02-silver-foothills.mjs \"$FIELD/districts.json\"",
+      "WS_M02_FOOTHILLS=1 WS_M02_NORTH_RING=1 WS_M02_LAKE=1 node tools/m02-world-preview.mjs \"$FIELD\" \"$NEW_WEB\"",
+      "WS_M02_FOOTHILLS=1 WS_M02_NORTH_RING=1 WS_M02_LAKE=1 CHROMIUM_BIN=\"$CHROME\" node tests/m02-world-ride.mjs \"$NEW_WEB\" \"$FIELD/districts.json\" \"$FRESH_EVIDENCE\""
+    ]
+  },
+  "previous": {
+    "north": {
+      "path": "checks/m02/north-ring-production-touch.json",
+      "sha256": "30e2b264deecfce8b61b8ebdb9d61a6127d5b3e7bf5463329debd8a6153c14a1",
+      "oldTrackUnchanged": true
+    },
+    "express": {
+      "path": "checks/m02/north-ring-direct-touch.json",
+      "sha256": "ef31b9f20e0edf025e86810238b655cbd9d28ea81b9ca74d24a359cf0eab03ce",
+      "oldTrackUnchanged": true
+    },
+    "controlObjectivesBeforeAfterSameBytes": [
+      "565e0fdff3456683949454c2d34f4192aa9c2becdeeaa3d080593afda5e0deec",
+      "cd8df98f221958b50e9a626c7374ebe1b6dd117aeab6d7b800d38bcd6b94672b"
+    ]
+  },
+  "build": {
+    "scope": "ISOLATED WEB ONLY",
+    "source": {
+      "world": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+      "earlierWeb": "7018579ea37abc4e4d3e8cd30276fe41e3ceaf8f12e7c5b17925ddaa158d92d7",
+      "route": "04539160a7ba680648ff5739af9801cdfe24e62e8e6c7c9f17ac0439ced94819",
+      "surveyedWorks": "7998abd951289231f86cd5310e8d29a09c944b45cfa069e0f65e66529d965e3c",
+      "lake": true,
+      "northRoute": "5e08e8a45c119bc504e4bc6337ba77643cb8bb231f7d53931d77a137e4874095",
+      "northEarth": "1fe7875e4e06bc079d462e249deab4c7f5930d7054482410c1b1270bb2f2c42b",
+      "foothillRoute": "047e651407c8af895b4e5455e420009c4fd4ec476e25c18e95bf0c8e588fccc7",
+      "foothillEarth": "b23da4199b00a1949c24685118af967e798a46451520481de229307a335fa4c5"
+    },
+    "result": {
+      "files": 77,
+      "bytes": 20839486,
+      "sha256": "b457d7a668f1718a7c5dcc331bb007b57160ead70fce7d71119e1346acef0ffe"
+    },
+    "android": "NOT RUN",
+    "signing": "NOT RUN"
+  },
+  "measurement": {
+    "newLengthM": 41.083345953707585,
+    "wholeCorridorM": 125.77635160350908,
+    "startJoinXYZ": [
+      -2.1,
+      2.04,
+      -75.46
+    ],
+    "newUnbuiltPortXYZ": [
+      -41,
+      5.4805,
+      -66.2
+    ],
+    "realStationCount": 4,
+    "trip": [
+      "银月南麓站",
+      "北环望湖站"
+    ],
+    "link": "m02.silver-foothills.join",
+    "gapM": 2.220446049250313e-15,
+    "alignmentDot": 1,
+    "oldFootpathUnchanged": {
+      "stopId": "m02.silver-foothills.foot",
+      "endXYZ": [
+        -48.912811160087585,
+        8.823460419812772,
+        -71.49999999999972
+      ],
+      "connectsTo": "OLD_WEST_RING_FOOTPATH",
+      "lengthM": 6.667606068907204,
+      "maxGrade": 0.5191419153115264,
+      "maxCrossfall": 0.08535663457317838,
+      "region": 0,
+      "nativePathDistanceM": 0.000007874838033217202
+    },
+    "newApproach": {
+      "stopId": "m02.silver-foothills.foot",
+      "anchorId": "silver.south.legacy-ring",
+      "laneDistanceM": 3.6,
+      "lengthM": 2.5768,
+      "grade": 0.0281,
+      "maxEdgeGrade": 0.1148,
+      "maxCrossSlope": 0,
+      "platformNose": [
+        -41.5192,
+        5.9805,
+        -68.2575
+      ],
+      "landAt": [
+        -43.7175,
+        6.0529,
+        -67.3208
+      ],
+      "toe": {
+        "kind": "LEVEL_STEP",
+        "maxCentreRiseM": 0.0968,
+        "maxEdgeRiseM": 0.1331,
+        "clearWidthM": 0.9576,
+        "nativeGroundM": 5.9776
+      }
+    },
+    "observedOldColliders": 751,
+    "uphillGroundSamples": 38,
+    "downhillGroundSamples": 29,
+    "fixedSteps": 3105,
+    "maxStepM": 0.05166667,
+    "sweepQueries": 42116,
+    "seamSupportRays": 13482,
+    "maxSupportDiscrepancyM": 0.0003127,
+    "stopErrorsM": [
+      0.000004046292410464503,
+      0.023379999999999956
+    ],
+    "reloadM": 0.023572706675302275
+  },
+  "increment": {
+    "webBytesBefore": 20805513,
+    "webBytesAfter": 20839486,
+    "deltaBytes": 33973,
+    "unchangedFiles": 72,
+    "newOrChangedFiles": 5,
+    "actualPhonePerformance": "NOT RUN"
+  },
+  "pending": {
+    "releaseBeyondWest": "CLOSED",
+    "target": {
+      "id": "m02.silver-ridge",
+      "preferredExpandingPort": "m02.silver-ridge.run.start",
+      "position": [
+        -93.762089,
+        28.5568,
+        -190.07257
+      ],
+      "existingLineCommit": "c564bb141a0e1708a35d1e9ea0610a753159f607",
+      "policy": "Separate measured continuation, no new junction or route to Silver Ridge until physically built."
+    },
+    "remainingStraightSurveyOnly": [
+      {
+        "target": [
+          -93.762089,
+          28.5568,
+          -190.07257
+        ],
+        "distPlanM": 134.64119590247566,
+        "riseM": 23.0763,
+        "minDistanceForGradeM": 144.226875,
+        "straightGrade": 0.17139108016178645
+      },
+      {
+        "target": [
+          -116.735101,
+          28.5568,
+          -208.876596
+        ],
+        "distPlanM": 161.5314723811661,
+        "riseM": 23.0763,
+        "minDistanceForGradeM": 144.226875,
+        "straightGrade": 0.14285946670223382
+      }
+    ],
+    "reasoning": "Near Silver south and current west port are both start ports; today’s end→start regional registry cannot connect them until a physical alignment and direction strategy are chosen. The far Silver north port pairs correctly but needs a longer trace and must keep the whole rail sweep on the signed world geometry.",
+    "endpointJoin": "NOT BUILT",
+    "android": "NOT RUN",
+    "mixedService": "NOT RUN",
+    "apkSigning": "NOT RUN"
+  },
+  "retainedHolds": [
+    {
+      "scope": "Early target launch",
+      "reason": "The shared field monitor failed closed when old-style survey bytes did not match the running host. New source calls exactly the same terrain/water/road canonicalizer in both without bypassing hash validation.",
+      "status": "HOLD",
+      "rawSha256": "8e1487ae0f28e79dda8f6e8587147dd080cb8ce79cf183c75c2464c44019573f",
+      "screen": "8f87364beb4872a2f1bf9c6ed1821df2f7ce801556fa527c544a4050ea91c314"
+    }
+  ],
+  "rollback": "Keep WS_M02_FOOTHILLS disabled or restore the accepted abeb248 source; remove only the new owning region and its old-ring connection. Old rails, saves, and production B25 remain untouched.",
+  "actualReceiptHash": "6fc5886d431a7132365f7a0bc2bcb1bf47b62ddc12c069f3ed55a3d622268fb9",
+  "context": {
+    "schema": "windstars.m02.world-touch.v1",
+    "result": "PASS L2 new foothill route to original North Ring and back, both unmodified hillside walks, re-board and cold restore",
+    "android": "NOT RUN",
+    "saveIsolation": "PASS locally preserved original slot, disposable v2 session only",
+    "source": {
+      "terrain": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+      "route": "04539160a7ba680648ff5739af9801cdfe24e62e8e6c7c9f17ac0439ced94819",
+      "earthwork": "7998abd951289231f86cd5310e8d29a09c944b45cfa069e0f65e66529d965e3c",
+      "web": "41dfd043db5f29088bb34f25281001e1162b5f398a41b741a5c6ad3e42252887",
+      "files": 77,
+      "bytes": 20839486,
+      "northRoute": "5e08e8a45c119bc504e4bc6337ba77643cb8bb231f7d53931d77a137e4874095",
+      "northEarth": "1fe7875e4e06bc079d462e249deab4c7f5930d7054482410c1b1270bb2f2c42b",
+      "foothillRoute": "047e651407c8af895b4e5455e420009c4fd4ec476e25c18e95bf0c8e588fccc7",
+      "foothillEarth": "b23da4199b00a1949c24685118af967e798a46451520481de229307a335fa4c5",
+      "exactBuilderCase": "silver-foothills"
+    },
+    "events": [
+      {
+        "name": "west original path and two registered seams",
+        "p": [
+          -48.9127,
+          8.80163,
+          -71.49986
+        ],
+        "pins": [
+          "m02.silver-foothills.join",
+          "m02.north-ring.join",
+          "7ceaf3d76d6ee5c38d43e3368118c01aaafb33904fef0b52d1196a3ca034b7bd",
+          751
+        ]
+      },
+      {
+        "name": "original west hillside walked downhill on touch without jumping",
+        "samples": 29,
+        "stepsOffGround": 0,
+        "p": [
+          -44.10345,
+          6.28641,
+          -67.63099
+        ]
+      },
+      {
+        "name": "arrived at foothill boarding platform from old path",
+        "x": -37.94703,
+        "s": 3.6,
+        "v": 0,
+        "p": [
+          -39.03515,
+          5.9927,
+          -69.80987
+        ],
+        "cart": [
+          -37.94703,
+          5.4805,
+          -68.10771
+        ],
+        "sceneOwners": [],
+        "active": null,
+        "phase": "walk",
+        "cruise": "off",
+        "board": true,
+        "station": "m02.silver-foothills.foot",
+        "ground": true,
+        "collider": true,
+        "target": null,
+        "queries": 0,
+        "revision": 0,
+        "actualFixedMotion": [
+          0,
+          0
+        ],
+        "seam": [
+          12,
+          0.0000975
+        ],
+        "blocker": null,
+        "protectedWater": "222af4fc92f76118035f803101399f753f8027de23ed5b6ad792698829648d30",
+        "buildWaterBridge": null,
+        "label": "银月南麓站 · 矿车已停稳"
+      },
+      {
+        "name": "toward already built north ring",
+        "x": -35.0604,
+        "s": 7.00385,
+        "v": 2.67747,
+        "p": [
+          -35.21305,
+          6.4795,
+          -69.81609
+        ],
+        "cart": [
+          -35.0604,
+          5.4805,
+          -69.91147
+        ],
+        "sceneOwners": [],
+        "active": null,
+        "phase": "ride",
+        "cruise": "off",
+        "board": false,
+        "station": "",
+        "ground": true,
+        "collider": false,
+        "target": "m02.north-ring.pine",
+        "queries": 2205,
+        "revision": 1,
+        "actualFixedMotion": [
+          151,
+          0.04462457
+        ],
+        "seam": [
+          408,
+          0.0000975
+        ],
+        "blocker": null,
+        "protectedWater": "222af4fc92f76118035f803101399f753f8027de23ed5b6ad792698829648d30",
+        "buildWaterBridge": null,
+        "label": "2.68 m/s · 自动前往 北环望湖站"
+      },
+      {
+        "name": "four-stop native map only one live cart",
+        "counts": "4/14/1",
+        "active": [
+          "m02.silver-foothills"
+        ]
+      },
+      {
+        "name": "native foothill seam crossed east",
+        "x": -1.80941,
+        "s": 41.37394,
+        "v": 2.77633,
+        "p": [
+          -1.98941,
+          3.039,
+          -75.46
+        ],
+        "cart": [
+          -1.80941,
+          2.04,
+          -75.46
+        ],
+        "sceneOwners": [],
+        "active": null,
+        "phase": "ride",
+        "cruise": "off",
+        "board": false,
+        "station": "",
+        "ground": true,
+        "collider": false,
+        "target": "m02.north-ring.pine",
+        "queries": 20958,
+        "revision": 1,
+        "actualFixedMotion": [
+          819,
+          0.05166667
+        ],
+        "seam": [
+          6108,
+          0.0003127
+        ],
+        "blocker": null,
+        "protectedWater": "222af4fc92f76118035f803101399f753f8027de23ed5b6ad792698829648d30",
+        "buildWaterBridge": null,
+        "label": "2.78 m/s · 自动前往 北环望湖站"
+      },
+      {
+        "name": "existing North Ring stop arrived",
+        "x": 1.5,
+        "s": 44.68335,
+        "v": 0,
+        "p": [
+          1.32,
+          3.039,
+          -75.46
+        ],
+        "cart": [
+          1.5,
+          2.04,
+          -75.46
+        ],
+        "sceneOwners": [],
+        "active": null,
+        "phase": "ride",
+        "cruise": "off",
+        "board": false,
+        "station": "m02.north-ring.pine",
+        "ground": true,
+        "collider": false,
+        "target": null,
+        "queries": 21938,
+        "revision": 1,
+        "actualFixedMotion": [
+          1017,
+          0.05166667
+        ],
+        "seam": [
+          6576,
+          0.0003127
+        ],
+        "blocker": null,
+        "protectedWater": "222af4fc92f76118035f803101399f753f8027de23ed5b6ad792698829648d30",
+        "buildWaterBridge": null,
+        "label": "0.00 m/s · 北环望湖站 · 已到站"
+      },
+      {
+        "name": "already built station safely alighted and reboarded",
+        "x": 1.5,
+        "s": 44.68335,
+        "v": 0,
+        "p": [
+          1.32,
+          3.039,
+          -75.46
+        ],
+        "cart": [
+          1.5,
+          2.04,
+          -75.46
+        ],
+        "sceneOwners": [],
+        "active": null,
+        "phase": "ride",
+        "cruise": "off",
+        "board": false,
+        "station": "m02.north-ring.pine",
+        "ground": true,
+        "collider": false,
+        "target": null,
+        "queries": 22058,
+        "revision": 3,
+        "actualFixedMotion": [
+          1017,
+          0.05166667
+        ],
+        "seam": [
+          6576,
+          0.0003127
+        ],
+        "blocker": null,
+        "protectedWater": "222af4fc92f76118035f803101399f753f8027de23ed5b6ad792698829648d30",
+        "buildWaterBridge": null,
+        "label": "0.00 m/s · 前进"
+      },
+      {
+        "name": "native foothill seam crossed west",
+        "x": -2.2943,
+        "s": 40.88904,
+        "v": -1.25,
+        "p": [
+          -2.46884,
+          3.0405,
+          -75.46008
+        ],
+        "cart": [
+          -2.2943,
+          2.04053,
+          -75.46003
+        ],
+        "sceneOwners": [],
+        "active": null,
+        "phase": "ride",
+        "cruise": "off",
+        "board": false,
+        "station": "",
+        "ground": true,
+        "collider": false,
+        "target": "m02.silver-foothills.foot",
+        "queries": 24416,
+        "revision": 3,
+        "actualFixedMotion": [
+          1235,
+          0.05166667
+        ],
+        "seam": [
+          8190,
+          0.0003127
+        ],
+        "blocker": null,
+        "protectedWater": "222af4fc92f76118035f803101399f753f8027de23ed5b6ad792698829648d30",
+        "buildWaterBridge": null,
+        "label": "1.25 m/s · 自动前往 银月南麓站"
+      },
+      {
+        "name": "foothill arrived back",
+        "x": -37.9272,
+        "s": 3.62338,
+        "v": 0,
+        "p": [
+          -38.07985,
+          6.4795,
+          -68.02471
+        ],
+        "cart": [
+          -37.9272,
+          5.4805,
+          -68.1201
+        ],
+        "sceneOwners": [],
+        "active": null,
+        "phase": "ride",
+        "cruise": "off",
+        "board": false,
+        "station": "m02.silver-foothills.foot",
+        "ground": true,
+        "collider": false,
+        "target": null,
+        "queries": 42116,
+        "revision": 3,
+        "actualFixedMotion": [
+          3105,
+          0.05166667
+        ],
+        "seam": [
+          13482,
+          0.0003127
+        ],
+        "blocker": null,
+        "protectedWater": "222af4fc92f76118035f803101399f753f8027de23ed5b6ad792698829648d30",
+        "buildWaterBridge": null,
+        "label": "0.00 m/s · 银月南麓站 · 已到站"
+      },
+      {
+        "name": "original west hillside walked uphill on touch without jumping",
+        "samples": 38,
+        "stepsOffGround": 0,
+        "p": [
+          -48.8268,
+          8.76039,
+          -71.40594
+        ]
+      },
+      {
+        "name": "normal old foothill path restored after cold reload",
+        "reloadM": 0.023572706675302275,
+        "returnedXZErrorM": 0.023542442524086087,
+        "home": [
+          -48.90791,
+          8.79473,
+          -71.47681
+        ],
+        "foot": [
+          -39.01746,
+          5.9926,
+          -69.82077
+        ],
+        "restored": [
+          -48.9263,
+          8.80173,
+          -71.48979
+        ]
+      }
+    ],
+    "snapshots": {
+      "01-foothills-walk-to-cart": "ca89dea286c7c6d2fc52578c1dc7b86f6b20c42123f376d64144df421e6c3a24",
+      "02-foothills-four-stops-native-atlas": "a95dc68cd77e1c72d82afdf14e14bdd937cf5582920aa343aec744ecaa1e0b6d",
+      "03-foothills-player-back-on-original-hillside": "c349410c30152dd0e97d441b54a9562ba4ee0d11e947c3a68876893bc9305ba3"
+    },
+    "faults": [],
+    "stage": "silver-foothills",
+    "negative": false,
+    "renderer": "Chromium WebGL, ANGLE SwiftShader",
+    "client": "158.0.8127.0",
+    "forwardSamples": 666,
+    "reverseSamples": 1338,
+    "walkTouchSamples": 167
+  }
+}
