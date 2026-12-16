@@ -1,5 +1,5 @@
 /** Export the evidence ledger and SVG using the same Forge survey and map modules as the world host.
- * node tools/m02-rail-overview.mjs <exact district JSON> <output stem> [additional-entry JSON] [published lift geometry JSON] [manual-lift proof manifest]
+ * node tools/m02-rail-overview.mjs <exact district JSON> <output stem> [additional-entry JSON] [published lift geometry JSON] [manual-lift proof manifest] [mobile diagram source manifest]
  * Run in the exact M02 dual-production checkout; additional-entry JSON is an array of
  * {label, status:"BUILT_ONLY"|"PLANNED"|"DRIVEN", files:[{path,sha256}], rideProof?, note} entries.
  */
@@ -9,7 +9,8 @@ import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { createServer } from "vite";
-const [districtPath, out, extras, liftPath, manualLiftPath] =
+import { renderPhoneRailAtlas } from "./m02-rail-phone.mjs";
+const [districtPath, out, extras, liftPath, manualLiftPath, phonePath] =
   process.argv.slice(2);
 assert(districtPath && out, "pass pinned district JSON and output stem");
 const D = "studio/examples/m02/",
@@ -239,8 +240,12 @@ try {
   const { project, legalEdge } = await server.ssrLoadModule(
     "/src/cartography/surface-chart.ts",
   );
-  const { emptyRailRegions, registerRailRegion, railPortPin } =
-    await server.ssrLoadModule("/src/cartography/rail-region.ts");
+  const {
+    emptyRailRegions,
+    registerRailRegion,
+    railPortPin,
+    surveyRailRegion,
+  } = await server.ssrLoadModule("/src/cartography/rail-region.ts");
   const { projectRailAtlas } = await server.ssrLoadModule(
     "/src/cartography/rail-atlas.ts",
   );
@@ -494,6 +499,172 @@ try {
       ),
     ),
   ].sort();
+  if (phonePath) {
+    assert(
+      joint && lift && manualLift,
+      "Mobile snapshot requires exact joint and lift pins",
+    );
+    const plan = JSON.parse(readFileSync(phonePath));
+    const proof = Object.fromEntries(
+      Object.entries(plan).map(([k, v]) => [k, read(v)]),
+    );
+    const refs = Object.fromEntries(
+      Object.entries(plan).map(([k, { path, logicalPath, ...v }]) => [
+        k,
+        { ...v, path: logicalPath ?? path },
+      ]),
+    );
+    const sr = proof.silverRide.context;
+    assert.equal(
+      sr.result,
+      "PASS L2 new foothill route to original North Ring and back, both unmodified hillside walks, re-board and cold restore",
+    );
+    assert.equal(sr.source.foothillRoute, refs.silverGeometry.sha256);
+    assert.equal(
+      sr.source.northRoute,
+      "5e08e8a45c119bc504e4bc6337ba77643cb8bb231f7d53931d77a137e4874095",
+    );
+    assert.deepEqual(sr.faults, []);
+    assert.match(sr.saveIsolation, /^PASS/);
+    const ext = proof.silverGeometry.map;
+    const extIndex = await registerRailRegion(index, ext, index.fingerprint);
+    const through = composeRailServiceAtlas(extIndex, [
+      { regionId: ext.id, runId: ext.runs[0].id },
+      { regionId: "m02.north-ring", runId: "m02.north-ring.feeder" },
+      { regionId: "m02.mirror-lake", runId: "m02.mirror-lake.shore" },
+    ]);
+    const silverRegion = extIndex.regions.find((r) => r.id === ext.id);
+    const silverLen = silverRegion.runs[0].lengthM;
+    assert(Math.abs(silverLen - 41.08334595) < 1e-7);
+    assert.equal(through.stops.length, 4);
+    const closedPort = (p) => ({
+      ...railPortPin(p),
+      xyz: p.position,
+      layer: p.layer,
+    });
+    const silver = {
+      addedM: silverLen,
+      throughM: through.lengthM,
+      stop: silverRegion.atlas.stops[0],
+      defaultMounted: false,
+      noSilverRidgeJoin: true,
+      chart: {
+        atlas: silverRegion.atlas,
+        status: "DRIVEN_ISOLATED",
+        pending: silverRegion.ports
+          .filter((p) => p.end === "start")
+          .map(closedPort),
+      },
+    };
+    const w = proof.westRide;
+    assert.equal(
+      w.result,
+      "PASS isolated native Web touch both directions, west bank access and rejected midline exit; no full network loop",
+    );
+    assert.equal(w.source.addition, refs.westGeometry.sha256);
+    assert.deepEqual(w.faults, []);
+    assert.match(w.saveIsolation, /^PASS/);
+    const bridge = proof.westGeometry.map;
+    assert.equal(bridge.links.length, 0); // only accepted physical trial; not a live registration
+    const v = bridge.runs[0].id;
+    const bridgeRegion = await surveyRailRegion(
+      {
+        ...bridge,
+        lines: [{ id: v, title: "玉谷西跨桥", runs: [v] }],
+        devices: [],
+        resources: [],
+      },
+      "world",
+    );
+    const jadeLength = bridgeRegion.runs[0].lengthM;
+    assert(Math.abs(jadeLength - 31.1090361025) < 1e-7);
+    const jadeWest = {
+      status: "DRIVEN_ISOLATED",
+      lengthM: jadeLength,
+      stop: bridgeRegion.atlas.stops[0],
+      defaultMounted: false,
+      chart: {
+        atlas: bridgeRegion.atlas,
+        status: "DRIVEN_ISOLATED",
+        pending: bridgeRegion.ports
+          .filter(
+            (p) =>
+              p.id?.endsWith("future-west") || p.portId.endsWith("future-west"),
+          )
+          .map(closedPort),
+      },
+    };
+    assert.equal(jadeWest.chart.pending.length, 1);
+    const l = proof.liftRide;
+    assert.equal(
+      l.status,
+      "PASS exact U01 optional full original high-side service, same cart into South Field and through seam again",
+    );
+    assert.equal(l.defaultInstall, false);
+    assert.equal(l.autoAcrossShaft, false);
+    assert.equal(l.realStops.nativeSouthField.station, "m02.village-south");
+    assert.equal(
+      l.realStops.nativeCreekwindSouthWestReturn.station,
+      "m02.creekwind-sw",
+    );
+    const liftInfo = {
+      approachM: lift.upper.lengthM + lift.lower.lengthM,
+      strokeM: lift.lift.verticalTravelM,
+      defaultMounted: false,
+      autoAcrossShaft: false,
+    };
+    const additiveM = totals.DRIVEN.lengthM + silverLen + jadeLength;
+    assert(Math.abs(additiveM - 323.76631942) < 1e-7);
+    const defaultClosed = records
+      .filter((r) => r.status === "DRIVEN")
+      .flatMap((r) => r.pending);
+    assert.equal(defaultClosed.length, 10);
+    writeFileSync(
+      out + ".phone.svg",
+      renderPhoneRailAtlas({
+        project,
+        projectRailAtlas,
+        legalEdge,
+        districts,
+        water,
+        charts,
+        records,
+        totals,
+        silver,
+        jadeWest,
+        lift: liftInfo,
+      }),
+    );
+    const { chart: _s, ...silverData } = silver,
+      { chart: _j, ...westData } = jadeWest;
+    writeFileSync(
+      out + ".phone.json",
+      JSON.stringify(
+        {
+          schema: "windstars.m02.rail-overview.mobile.v1",
+          defaultF: {
+            ...totals.DRIVEN,
+            closedPorts: defaultClosed,
+            joint,
+            includesOptionalLift: false,
+          },
+          verifiedAcrossDifferentBuilds: {
+            lengthM: additiveM,
+            stops: totals.DRIVEN.stops + 2,
+            oneBuild: false,
+          },
+          physicalClosedLoops: 0,
+          silver: silverData,
+          jadeWest: westData,
+          lift: liftInfo,
+          auxiliarySamples: totals.SAMPLE,
+          sources: refs,
+        },
+        null,
+        2,
+      ) + "\n",
+    );
+  }
   const svg = render({
     project,
     legalEdge,
@@ -539,7 +710,8 @@ try {
                 }),
               ),
               u01DefaultMounted: false,
-              finalPhysicalPinWorldRegression: "PASS isolated world; not mounted in U01",
+              finalPhysicalPinWorldRegression:
+                "PASS isolated world; not mounted in U01",
               reserveB:
                 "isolated rig PASS, no surveyed world placement, no route admission",
               stablePorts: [

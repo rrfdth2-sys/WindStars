@@ -53,3 +53,18 @@ The optional lift proof manifest supplies isolated manual operation and the
 final zero-moving-pin regression, not a boundary admission. The orange two
 approaches total 92.348666 m; 19.73 m is separate vertical travel. The three-stage
 Z reserve is not mapped because it has no verified world placement.
+
+## Mobile pictogram (second artifact; previous desktop figure is unchanged)
+
+Append `studio/examples/m02/world-phone-sources.json` to the U01 command above
+to generate `.phone.svg` and `.phone.json`. Fetch source commits named in the
+manifest. The mobile drawing keeps the five F lines at 251.573937 m / 12 stops.
+The exact independently driven increments at Silver Foothills and Jade West
+are styled as dashed, not mounted in default F. Sum across verified candidates,
+with the old tracks counted only once, is 323.766319 m / 14 stops.
+The physical loop count remains zero. The optional U01 high-side lift ride
+does not authorize an automatic crossing, and the lift approaches and stroke
+are excluded from the total. No gameplay code is read from or altered by
+the render pass except consuming Forge's existing projection and rail registry.
+
+Determinism: two exports from the same SHA-pinned inputs compare byte-for-byte.
