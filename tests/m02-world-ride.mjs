@@ -20,6 +20,7 @@ assert(["","jade","creekwind"].includes(dual)&&(!dual||through));
 const jade=dual==="jade";
 const lake=process.env.WS_M02_LAKE==="1",north=process.env.WS_M02_NORTH_RING==="1";
 assert(!north||lake);
+assert(!process.argv.includes("--direct-to-bay")||north);
 const northInput=north?JSON.parse(read("studio/examples/m02/north-ring.route.json")):null;
 const northGround=north?JSON.parse(read("studio/examples/m02/north-ring.earthwork.json")):null;
 assert(!lake||!dual&&!through&&!stage&&!negative);
@@ -206,6 +207,44 @@ async function northJourney(){
  await journey([...onRamp].reverse().concat([pos(west.platform.center)]));
  await sit(west);
  const outbound=[],back=[];
+ if(process.argv.includes("--direct-to-bay")){
+   // Do not infer a through ride from the two independently tested pairs.
+   // One normal destination tap must traverse the joint and the middle berth.
+   const far=vEast,target=omega+far.sM,intermediate=omega+middle.sM;
+   await select(far.id);
+   const moving=await waitState(q=>q.s>8&&q.v>.5&&q.target===far.id,55000,"direct toward the far shore",outbound);
+   log("directly selected the far berth",moving);
+   const entered=await waitState(q=>q.s>omega+.1,270000,"express must cross the actual seam",outbound);
+   assert(entered.target===far.id&&entered.v>.5&&entered.seam[1]<=.023&&!entered.blocker);
+   log("express over the registered join",entered);
+   const passed=await waitState(q=>q.s>intermediate+.05,55000,"first shore stop bypassed without a second tap",outbound);
+   assert(passed.s<intermediate+1.8&&passed.v>1&&passed.target===far.id);
+   log("passed the unselected shore berth in motion",passed);
+   const dock=await waitState(isAt(far.id),335000,"direct arrival at Floating Bay",outbound);
+   const offsetM=Math.abs(dock.s-target);
+   assert(offsetM<.04&&dock.actualFixedMotion[1]<=.052&&dock.queries>entered.queries);
+   assert(dock.seam[0]>entered.seam[0]&&dock.seam[1]<=.023&&dock.phase==="ride");
+   assert(outbound.every((q,i,a)=>!q.blocker&&(i===0||q.s>=a[i-1].s-.015)&&
+     (Math.abs(q.s-intermediate)>1.8||q.v>1&&q.station!==middle.id)));
+   log("arrived without stopping at the middle berth",dock);
+   // A screenshot must never block the motion being measured.
+   await capture("01-three-berth-direct-arrival");
+   const foot=await leave(far);
+   const access=earth.dryGroundLinks.find(l=>l.stopId===far.id);
+   assert.equal(access.connectsTo,"DRY_BANK_ONLY");
+   await journey([...ramp(earth,far.id),pos(access.endXYZ)]);
+   const landing=await state();
+   assert(landing.ground&&landing.collider&&dist(pos(landing.p),pos(access.endXYZ))<.58);
+   log("eastern dry bank reached from the new western entrance",{p:landing.p,foot:foot.p,offsetM});
+   const retained=await page.evaluate(k=>({base:localStorage.getItem(k),trial:JSON.parse(sessionStorage.getItem(k)),debug:typeof window.debug}),saveKey);
+   assert.equal(retained.base,JSON.stringify({...fixture,visits:["windstars.test.unmodified"]}));
+   assert.deepEqual(retained.trial.stars,fixture.stars);
+   assert.equal(retained.debug,"undefined");assert.deepEqual(report.faults,[]);
+   report.forwardSamples=outbound.length;report.walkTouchSamples=walkHistory.length;
+   report.result="PASS L2 north ring non-stop over the actual join to Floating Bay, then on foot to the dry bank";
+   report.saveIsolation="PASS session only, unchanged old-world local slot; no reload in this one-way case";
+   flush();return;
+ }
  await select(middle.id);
  const rolling=await waitState(q=>q.v>.45&&q.s>6&&q.target===middle.id,40000,"north service departure",outbound);
  log("travelling through native northern arc",rolling);

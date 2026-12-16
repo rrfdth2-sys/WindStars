@@ -1,0 +1,282 @@
+{
+  "schema": "windstars.m02.north-ring-express.v1",
+  "scope": "One uninterrupted automatic one-way ride in the exact same Web build from the new second original-trail access, over the new registered seam, past the unselected middle station, to the old eastern terminus and dry bank.",
+  "buildSource": "81d52fe8787dc4624c87c2ca4804eb0d0d7e5998",
+  "build": {
+    "scope": "ISOLATED WEB ONLY",
+    "source": {
+      "world": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+      "earlierWeb": "7018579ea37abc4e4d3e8cd30276fe41e3ceaf8f12e7c5b17925ddaa158d92d7",
+      "route": "04539160a7ba680648ff5739af9801cdfe24e62e8e6c7c9f17ac0439ced94819",
+      "surveyedWorks": "7998abd951289231f86cd5310e8d29a09c944b45cfa069e0f65e66529d965e3c",
+      "lake": true,
+      "northRoute": "5e08e8a45c119bc504e4bc6337ba77643cb8bb231f7d53931d77a137e4874095",
+      "northEarth": "1fe7875e4e06bc079d462e249deab4c7f5930d7054482410c1b1270bb2f2c42b"
+    },
+    "result": {
+      "files": 77,
+      "bytes": 20805513,
+      "sha256": "d07cf0d4c5e399abc083a07ebbfbd138d5bed011b07f6fb581a23081da8dda73"
+    },
+    "android": "NOT RUN",
+    "signing": "NOT RUN"
+  },
+  "reference": {
+    "commit": "f87570974fde23a3b00ec318470ea4056a5f090a",
+    "path": "checks/m02/north-ring-production-touch.json",
+    "sha256": "30e2b264deecfce8b61b8ebdb9d61a6127d5b3e7bf5463329debd8a6153c14a1"
+  },
+  "script": {
+    "hash": "3017654fe62d79bb1f54c91aaa2cc11760413956da966c6faaac5765a3a6d5f1",
+    "command": "WS_M02_NORTH_RING=1 WS_M02_LAKE=1 CHROMIUM_BIN=\"$CHROME\" node tests/m02-world-ride.mjs \"$NEW_WEB\" \"$FIELD/districts.json\" \"$FRESH_EVIDENCE\" --direct-to-bay"
+  },
+  "journey": {
+    "from": "北环望湖站",
+    "via": "镜月北岸站",
+    "to": "浮岛湾站",
+    "entireAlignmentM": 84.69300564980149,
+    "actualOneWayCartM": 77.49301000000001,
+    "oneWayStopErrorM": 0.000004350198508973335,
+    "middlePassMps": 3.1,
+    "fixedMotionSteps": 1723,
+    "maxStepM": 0.05166667,
+    "sweepQueries": 42395,
+    "seamChecks": 5808,
+    "maxErrorM": 0.0003047
+  },
+  "rawSha256": "c69cede706e0b82a62aa05c7b6cbd35398a61ad933b6c7e99819e898beb3f47f",
+  "context": {
+    "schema": "windstars.m02.world-touch.v1",
+    "result": "PASS L2 north ring non-stop over the actual join to Floating Bay, then on foot to the dry bank",
+    "android": "NOT RUN",
+    "saveIsolation": "PASS session only, unchanged old-world local slot; no reload in this one-way case",
+    "source": {
+      "terrain": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+      "route": "04539160a7ba680648ff5739af9801cdfe24e62e8e6c7c9f17ac0439ced94819",
+      "earthwork": "7998abd951289231f86cd5310e8d29a09c944b45cfa069e0f65e66529d965e3c",
+      "web": "08f39de2c0f7a6cfcbfa1e80ef4416e11e983c6e4706bbf4fbe9610d05060f6e",
+      "files": 77,
+      "bytes": 20805513,
+      "northRoute": "5e08e8a45c119bc504e4bc6337ba77643cb8bb231f7d53931d77a137e4874095",
+      "northEarth": "1fe7875e4e06bc079d462e249deab4c7f5930d7054482410c1b1270bb2f2c42b",
+      "exactBuilderCase": "north-ring"
+    },
+    "events": [
+      {
+        "name": "north-ring old trail start; original world and one admitted seam",
+        "p": [
+          11.55003,
+          1.57803,
+          -84.35
+        ],
+        "old": 751,
+        "link": "m02.north-ring.join",
+        "shore": "222af4fc92f76118035f803101399f753f8027de23ed5b6ad792698829648d30",
+        "addition": "92c9043d61ef9141adb4564663e950c76df0d808a924a0c698ba2b64161b4e44"
+      },
+      {
+        "name": "native walk to 北环望湖站",
+        "p": [
+          1.56219,
+          2.55211,
+          -77.47999
+        ],
+        "s": 3.6,
+        "station": "m02.north-ring.pine",
+        "collider": true,
+        "ground": true
+      },
+      {
+        "name": "directly selected the far berth",
+        "x": 6.05718,
+        "s": 8.15718,
+        "v": 3.07091,
+        "p": [
+          5.87718,
+          3.039,
+          -75.46
+        ],
+        "cart": [
+          6.05718,
+          2.04,
+          -75.46
+        ],
+        "sceneOwners": [],
+        "active": null,
+        "phase": "ride",
+        "cruise": "off",
+        "board": false,
+        "station": "",
+        "ground": true,
+        "collider": false,
+        "target": "m02.mirror-lake.east-bank",
+        "queries": 2825,
+        "revision": 1,
+        "actualFixedMotion": [
+          175,
+          0.05118177
+        ],
+        "seam": [
+          360,
+          0.0002806
+        ],
+        "blocker": null,
+        "protectedWater": "222af4fc92f76118035f803101399f753f8027de23ed5b6ad792698829648d30",
+        "buildWaterBridge": null,
+        "label": "3.07 m/s · 自动前往 浮岛湾站"
+      },
+      {
+        "name": "express over the registered join",
+        "x": 35.93198,
+        "s": 41.90158,
+        "v": 3.09311,
+        "p": [
+          35.79064,
+          4.22777,
+          -63.09815
+        ],
+        "cart": [
+          35.93198,
+          3.22877,
+          -62.98669
+        ],
+        "sceneOwners": [],
+        "active": null,
+        "phase": "ride",
+        "cruise": "off",
+        "board": false,
+        "station": "",
+        "ground": true,
+        "collider": false,
+        "target": "m02.mirror-lake.east-bank",
+        "queries": 21791,
+        "revision": 1,
+        "actualFixedMotion": [
+          829,
+          0.05166667
+        ],
+        "seam": [
+          3720,
+          0.0003047
+        ],
+        "blocker": null,
+        "protectedWater": "222af4fc92f76118035f803101399f753f8027de23ed5b6ad792698829648d30",
+        "buildWaterBridge": null,
+        "label": "3.09 m/s · 自动前往 浮岛湾站"
+      },
+      {
+        "name": "passed the unselected shore berth in motion",
+        "x": 38.80928,
+        "s": 45.5659,
+        "v": 3.1,
+        "p": [
+          38.66794,
+          4.22777,
+          -60.82915
+        ],
+        "cart": [
+          38.80928,
+          3.22877,
+          -60.71769
+        ],
+        "sceneOwners": [],
+        "active": null,
+        "phase": "ride",
+        "cruise": "off",
+        "board": false,
+        "station": "",
+        "ground": true,
+        "collider": false,
+        "target": "m02.mirror-lake.east-bank",
+        "queries": 23850,
+        "revision": 1,
+        "actualFixedMotion": [
+          900,
+          0.05166667
+        ],
+        "seam": [
+          4518,
+          0.0003047
+        ],
+        "blocker": null,
+        "protectedWater": "222af4fc92f76118035f803101399f753f8027de23ed5b6ad792698829648d30",
+        "buildWaterBridge": null,
+        "label": "3.10 m/s · 自动前往 浮岛湾站"
+      },
+      {
+        "name": "arrived without stopping at the middle berth",
+        "x": 66.66107,
+        "s": 81.09301,
+        "v": 0,
+        "p": [
+          66.51973,
+          2.56656,
+          -38.86556
+        ],
+        "cart": [
+          66.66107,
+          1.56756,
+          -38.7541
+        ],
+        "sceneOwners": [],
+        "active": null,
+        "phase": "ride",
+        "cruise": "off",
+        "board": false,
+        "station": "m02.mirror-lake.east-bank",
+        "ground": true,
+        "collider": false,
+        "target": null,
+        "queries": 42395,
+        "revision": 1,
+        "actualFixedMotion": [
+          1723,
+          0.05166667
+        ],
+        "seam": [
+          5808,
+          0.0003047
+        ],
+        "blocker": null,
+        "protectedWater": "222af4fc92f76118035f803101399f753f8027de23ed5b6ad792698829648d30",
+        "buildWaterBridge": null,
+        "label": "0.00 m/s · 浮岛湾站 · 已到站"
+      },
+      {
+        "name": "landed on actual platform 浮岛湾站",
+        "p": [
+          67.91189,
+          2.0797,
+          -40.34025
+        ],
+        "s": 81.09301,
+        "station": "m02.mirror-lake.east-bank"
+      },
+      {
+        "name": "eastern dry bank reached from the new western entrance",
+        "p": [
+          78.90631,
+          0.51281,
+          -31.91232
+        ],
+        "foot": [
+          67.91189,
+          2.0797,
+          -40.34025
+        ],
+        "offsetM": 0.000004350198508973335
+      }
+    ],
+    "snapshots": {
+      "01-three-berth-direct-arrival": "6c69293bf91b2bc619f1f54965a9bb165bba5c3a9e68f280903f18cd82847768"
+    },
+    "faults": [],
+    "stage": "north-ring-feeder",
+    "negative": false,
+    "renderer": "Chromium WebGL, ANGLE SwiftShader",
+    "client": "158.0.8127.0",
+    "forwardSamples": 994,
+    "walkTouchSamples": 92
+  },
+  "note": "Earlier two-way physical crossing and reload are in the referenced receipt, not repeated. The eastern shore is a natural dry landing, not an existing ring trail. Not a full one-tap reverse, joint build, APK or handset test. No additional mileage."
+}
