@@ -68,3 +68,15 @@ are excluded from the total. No gameplay code is read from or altered by
 the render pass except consuming Forge's existing projection and rail registry.
 
 Determinism: two exports from the same SHA-pinned inputs compare byte-for-byte.
+
+## G production Web mobile snapshot
+
+Use `studio/examples/m02/world-phone-g-sources.json` as the final CLI
+argument instead of the F mobile manifest. The renderer checks all 14
+plotted station IDs, labels and locations against the pinned G scope
+and checks the acceptance receipt for the same Web build. G is five
+services in one production Web: 323.766319 m / 14 stops. These are
+independent services and zero actual closed loops, not one route.
+The optional lift is not part of default G; s43 is a verified closed
+trial, shown only in text and excluded from railway topology and totals.
+Prior phone figures and Library attachments are not changed.

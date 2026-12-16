@@ -11,6 +11,7 @@ export function renderPhoneRailAtlas({
   silver,
   jadeWest,
   lift,
+  g,
 }) {
   const W = 744,
     H = 1847;
@@ -72,7 +73,7 @@ export function renderPhoneRailAtlas({
     t(
       28,
       101,
-      `U01 F · ${totals.DRIVEN.lines} 线  ${totals.DRIVEN.stops} 站  ${totals.DRIVEN.lengthM.toFixed(2)} 米`,
+      `U01 ${g ? "G" : "F"} · ${g?.lines ?? totals.DRIVEN.lines} 线  ${g?.stops ?? totals.DRIVEN.stops} 站  ${(g?.lengthM ?? totals.DRIVEN.lengthM).toFixed(2)} 米`,
       29,
       true,
       "#d7f2df",
@@ -80,17 +81,31 @@ export function renderPhoneRailAtlas({
     t(
       28,
       145,
-      "物理闭合环线 0 条 · Web 验证图，非安装包",
+      g
+        ? "五线同一生产 Web · 物理闭环 0 条"
+        : "物理闭合环线 0 条 · Web 验证图，非安装包",
       24,
       false,
       "#f4dfb2",
     ),
   ];
+  if (g) {
+    P.silver = { ...P.north };
+    P.west = { ...P.jade };
+  }
   const all = [
     ...charts.filter((c) => c.status !== "SAMPLE"),
     silver.chart,
     ...(jadeWest.chart ? [jadeWest.chart] : []),
-  ];
+  ].map((q) =>
+    g && q.status !== "BUILT_ONLY"
+      ? {
+          ...q,
+          status: "DRIVEN",
+          pending: q.pending?.filter((p) => g.closedPorts.includes(p.portId)),
+        }
+      : q,
+  );
   const mapPanel = ({ y, h, frame, id, layer, label, detail = false }) => {
     const x0 = 24,
       w = 696,
@@ -232,8 +247,18 @@ export function renderPhoneRailAtlas({
   let y = 1118;
   const lines = [
     ["creek", "东草甸 → 溪风村西南 → 南田", 91.38],
-    ["jade", "玉谷南西 → 玉谷南东", 31.5],
-    ["north", "北环望湖 → 镜月北岸 → 浮岛湾", 84.69],
+    [
+      "jade",
+      g ? "栖月西岸 → 玉谷南西 → 玉谷南东" : "玉谷南西 → 玉谷南东",
+      g ? 31.5 + jadeWest.lengthM : 31.5,
+    ],
+    [
+      "north",
+      g
+        ? "银月南麓 → 北环望湖 → 镜月北岸 → 浮岛湾"
+        : "北环望湖 → 镜月北岸 → 浮岛湾",
+      g ? silver.throughM : 84.69,
+    ],
     ["ridge", "松岭南 → 岩台北", 30.0],
     ["tide", "沉星廊 → 潮汐廊", 14.0],
   ];
@@ -243,10 +268,49 @@ export function renderPhoneRailAtlas({
       box(24, y - 6, 696, 59, "#ffffff"),
       box(36, y + 2, 40, 39, p.ink, 8),
       t(56, y + 29, p.index, 20, true, "white", 'text-anchor="middle"'),
-      t(88, y + 29, stops, 25, true),
+      t(88, y + 29, stops, g && k === "north" ? 21 : 25, true),
       t(700, y + 29, m.toFixed(2) + " m", 22, true, p.ink, 'text-anchor="end"'),
     );
     y += 64;
+  }
+  if (g) {
+    parts.push(
+      box(24, y + 1, 696, 366, "#e9efe9"),
+      t(41, y + 40, "默认 G 与独立试验", 26, true),
+      t(41, y + 76, "实线＝G 同包线路；×＝闭端。五线不互通。", 22),
+      t(
+        41,
+        y + 116,
+        `L0 ${g.layers.L0.lengthM.toFixed(2)} m／12 站；L−2 14.00 m／2 站。`,
+        22,
+      ),
+      t(
+        41,
+        y + 155,
+        "↕ 可选手动：同车跨井，实测抵达栖月西岸。",
+        22,
+        true,
+        P.lift.ink,
+      ),
+      t(
+        41,
+        y + 192,
+        `  引轨 ${lift.approachM.toFixed(2)} m、升程 ${lift.strokeM.toFixed(2)} m，另计。`,
+        22,
+      ),
+      t(41, y + 228, "  默认 G 未开启升降；跨井自动导航关闭。", 22),
+      t(
+        41,
+        y + 269,
+        `s43 西岔独立试验：实驶 ${g.trial.riddenM.toFixed(2)} m 到封闭挡止。`,
+        22,
+        true,
+      ),
+      t(41, y + 305, "  禁止下车；0 新站，不计里程、不绘运输边。", 22),
+      t(41, y + 339, "以上为 Web 验证状态，不是安装包。", 22),
+      "</svg>",
+    );
+    return parts.join("\n") + "\n";
   }
   parts.push(
     box(24, y + 1, 696, 366, "#e9efe9"),

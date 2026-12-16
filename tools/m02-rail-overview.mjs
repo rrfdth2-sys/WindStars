@@ -619,6 +619,86 @@ try {
       .filter((r) => r.status === "DRIVEN")
       .flatMap((r) => r.pending);
     assert.equal(defaultClosed.length, 10);
+    let g = null;
+    if (proof.gProof) {
+      const gmain = proof.gProof,
+        gscope = proof.gScope.railway,
+        liftRide = proof.gLift,
+        trial = proof.gTrial;
+      assert.match(gmain.status, /^PASS scoped Web joint candidate/);
+      assert.equal(gmain.scopeSHA, refs.gScope.sha256);
+      assert.equal(gmain.world.lengthM, gscope.totalM);
+      assert(Math.abs(gscope.totalM - additiveM) < 1e-8);
+      assert.equal(gmain.world.stations, totals.DRIVEN.stops + 2);
+      assert.deepEqual(gmain.world.layers, gscope.layers);
+      assert.equal(gscope.services, 5);
+      assert.equal(gmain.world.loops, 0);
+      assert.equal(gmain.world.lift, false);
+      assert.equal(gmain.world.interlineTransfer, false);
+      const projections = [
+        ...charts.filter((q) => q.status === "DRIVEN").map((q) => q.atlas),
+        silver.chart.atlas,
+        jadeWest.chart.atlas,
+      ];
+      const stations = projections.flatMap((q) => q.stops);
+      assert.equal(stations.length, gmain.world.stations);
+      for (const [id, title, xyz] of gscope.regions.flatMap((r) => r.stops)) {
+        const p = stations.find((s) => s.id.endsWith("/" + id));
+        assert.equal(p.title, title);
+        assert(Math.hypot(p.x - xyz[0], p.z - xyz[2]) < 1e-8);
+      }
+      assert.equal(liftRide.baseG, refs.gProof.source);
+      assert.match(liftRide.result, /^PASS focused production shaft/);
+      assert.equal(liftRide.usage.globalLiftRouting, false);
+      assert.equal(liftRide.usage.candidateOnly, true);
+      assert(
+        liftRide.motion.some(
+          (r) =>
+            r.station === "m02.jade-west-return.bank" &&
+            r.vehicle === "m02.meadow-jade.loaded.cart" &&
+            r.vMps === 0,
+        ),
+      );
+      assert(
+        liftRide.motion.some(
+          (r) => r.travelM === 19.73 && r.movingWithPin === 0,
+        ),
+      );
+      assert.match(trial.status, /^PASS actual G production touch/);
+      assert.equal(trial.registeredNewStation, false);
+      assert.equal(trial.registeredNewConnection, false);
+      assert.equal(trial.claimedRouteLengthIncreaseM, 0);
+      assert.equal(trial.stockGChanged, false);
+      assert.equal(trial.conditions.exitDenied, "closed-test");
+      assert.equal(trial.conditions.closedEndAfterExitTap.speedMps, 0);
+      assert(
+        Math.abs(
+          trial.conditions.distanceAlongIsolatedBranchM - 8.020658313654081,
+        ) < 1e-8,
+      );
+      g = {
+        lengthM: gscope.totalM,
+        lines: gscope.services,
+        stops: gmain.world.stations,
+        layers: gmain.world.layers,
+        closedLoops: gmain.world.loops,
+        closedPorts: gmain.world.closed,
+        oneProductionWeb: true,
+        liveLift: false,
+        android: gmain.android,
+        optionalLift: {
+          ...liftInfo,
+          physicalWestBankStop: "m02.jade-west-return.bank",
+        },
+        trial: {
+          riddenM: trial.conditions.distanceAlongIsolatedBranchM,
+          stationCount: 0,
+          addedRouteM: 0,
+          exitDenied: true,
+          navigationEdge: false,
+        },
+      };
+    }
     writeFileSync(
       out + ".phone.svg",
       renderPhoneRailAtlas({
@@ -633,6 +713,7 @@ try {
         silver,
         jadeWest,
         lift: liftInfo,
+        g,
       }),
     );
     const { chart: _s, ...silverData } = silver,
@@ -641,18 +722,25 @@ try {
       out + ".phone.json",
       JSON.stringify(
         {
-          schema: "windstars.m02.rail-overview.mobile.v1",
+          schema: g
+            ? "windstars.m02.rail-overview.mobile.g.v1"
+            : "windstars.m02.rail-overview.mobile.v1",
+          ...(g ? { defaultG: g } : {}),
           defaultF: {
             ...totals.DRIVEN,
             closedPorts: defaultClosed,
             joint,
             includesOptionalLift: false,
           },
-          verifiedAcrossDifferentBuilds: {
-            lengthM: additiveM,
-            stops: totals.DRIVEN.stops + 2,
-            oneBuild: false,
-          },
+          ...(!g
+            ? {
+                verifiedAcrossDifferentBuilds: {
+                  lengthM: additiveM,
+                  stops: totals.DRIVEN.stops + 2,
+                  oneBuild: false,
+                },
+              }
+            : {}),
           physicalClosedLoops: 0,
           silver: silverData,
           jadeWest: westData,
