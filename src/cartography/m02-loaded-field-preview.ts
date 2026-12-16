@@ -161,7 +161,7 @@ export async function openManualLiftWorldRail(host:Host){
   const turnout=s43Requested?mountS43InG({world,scene:host.scene,stock:ride.line.routes.main,
     old:compileFixedRailLane("main",old.spec.runs[0].edges,.16,6,0),offsetM:oldShift,vehicleId:ride.line.id,canvas:host.canvas}):undefined;
   fixed(old.spec.runs[0].edges,"m02.meadow.running",turnout?.cutEdge);
-  const runtime=await mountWorldRail({...host,spec:west.extension,infrastructure:infra,turnout,liftRide:{...ride,stops:floors,
+  const runtime=await mountWorldRail({...host,spec:west.extension,infrastructure:infra,turnout,liftRide:{...ride,...(import.meta.env.VITE_WS_U01_G_AUTO_LIFT==="1"?{}:{autoCanStop:undefined,autoHold:undefined}),stops:floors,
     fixedSurfaces:[{service:west.service,offsetM:0},{service:chart,offsetM:oldShift}],
     auditScope:import.meta.env.VITE_WS_M02_LIFT_APPROACH_AUDIT==="1"?[ride.out+2.2,oldShift+old.floors[0].sM]:undefined,
     obstacleName:c=>solids.get(c.handle)}});

@@ -21,6 +21,9 @@ const joint=process.env.WS_U01_JOINT??"";
 if(!["","1"].includes(joint)||joint&&!dual)throw Error("U01 requires both verified regional services");
 if(dual&&process.env.WS_M02_THROUGH!=="1")throw Error("Dual candidate requires sealed through source");
 const manualGLift=process.env.WS_U01_G_MANUAL_LIFT??"";
+const autoGLift=process.env.WS_U01_G_AUTO_LIFT??"";
+if(autoGLift && (autoGLift!=="1"||manualGLift!=="1"||process.env.WS_U01_G_S43==="1"||
+  process.env.WS_U01_JADE_BANK_NEXT==="1"||process.env.WS_U01_WEST_CHAIN))throw Error("Automatic lift trial is an isolated existing two-landing service");
 if(!["","1"].includes(manualGLift)||manualGLift&&(!joint||!dual||process.env.WS_U01_G!=="1"||
   process.env.WS_M02_THROUGH!=="1"||
   createHash("sha256").update(readFileSync("studio/examples/m02/meadow-jade-lift.geometry.json")).digest("hex")!=="855bdc1f1ab92851ec12696c6cce466111e628f85b4bc2c8eb363c727dc0881d"))
@@ -142,6 +145,7 @@ export default defineConfig({
     'import.meta.env.VITE_WS_U01_JADE_BANK_WITHHOLD':JSON.stringify(jadeWithhold),
     'import.meta.env.VITE_WS_U01_S43_NEXT_WITHHOLD':JSON.stringify(s43withhold),
     'import.meta.env.VITE_WS_U01_G_MANUAL_LIFT':JSON.stringify(manualGLift),
+    'import.meta.env.VITE_WS_U01_G_AUTO_LIFT':JSON.stringify(autoGLift),
     'import.meta.env.VITE_WS_U01_G':JSON.stringify(process.env.WS_U01_G??""),
     'import.meta.env.VITE_WS_M02_JADE_RETURN':JSON.stringify(process.env.WS_U01_G??""),
     'import.meta.env.VITE_WS_U01_JOINT':JSON.stringify(joint),

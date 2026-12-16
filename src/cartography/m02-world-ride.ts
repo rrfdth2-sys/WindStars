@@ -34,8 +34,10 @@ type LiftRide = {
  line:RailLine;
  stops:readonly {id:string;sM:number}[];
  limits:(lower:number,upper:number,s:number)=>[number,number];
- step:(dt:number,input:{s:number;v:number;arm:string;position:T.Vector3;actor:T.Vector3;seat:T.Vector3;seated:boolean;body:R.Collider})=>boolean;
+ step:(dt:number,input:{s:number;v:number;arm:string;position:T.Vector3;actor:T.Vector3;seat:T.Vector3;seated:boolean;body:R.Collider;autoSelected?:boolean})=>boolean;
  canStop:(fromM:number,toM:number)=>boolean;
+ autoCanStop?:(fromM:number,toM:number)=>boolean;
+ autoHold?:(s:number,toM:number,v:number,arm:string)=>boolean;
  fixedSurfaces?:readonly {service:M02ThroughService;offsetM:number}[];
  auditScope?:readonly [number,number];
  obstacleName?:(c:R.Collider)=>string|undefined;
@@ -62,7 +64,7 @@ export async function mountWorldRail(o:Props){
   const registry=railRegistry(await emptyRailRegions("world"));
   const idx=through?.service.index??await registry.register(spec,registry.read().fingerprint);
   const region=idx.regions.find(r=>r.id===spec.id),run=spec.runs[0],compiled=region?.runs[0];
-  const sample=o.closedSample,lift=o.liftRide,berths=lift?.stops??through?.service.berths??spec.stops;
+  const sample=o.closedSample,lift=o.liftRide,autoLift=!!lift?.autoHold&&!o.turnout,berths=lift?.stops??through?.service.berths??spec.stops;
   if(!region||!compiled||spec.runs.length!==1||i.platforms.length<(sample?1:2)||i.platforms.length>12||
     i.platforms.length!==berths.length||new Set(i.platforms.map(p=>p.id)).size!==i.platforms.length||
     spec.devices.length||sample&&(o.combined||lift||through||o.turnout||spec.links.length||i.platforms.length!==1||sample.track.size!==sample.expectedHeads||sample.expectedHeads<2||sample.track.size>36||sample.seams.length>2)||!i.platforms.every(p=>i.floors.get(p.id)?.size))
@@ -371,7 +373,7 @@ export async function mountWorldRail(o:Props){
     return armed&&query(v.s,v.s+sign*.40).blockerId===null;
   }:bank?(v,sign)=>sign===1&&v.v===0&&v.direction===-1&&v.blockedBy==="m02.jade-bank.physical-buffer"&&
      v.s>=bank.cap&&v.s<=bank.cap+.90&&query(v.s,v.s+.45).blockerId===null:turnout?.extended?(v,sign)=>sign===-1&&v.blockedBy==="s43.physical-end-buffer"&&turnout.canRetreat(v.s):undefined),intent=holdIntent();
-  let phase:Phase="walk",note="",elapsed=0,serial=0,mode:StopMode=lift?"MANUAL":"AUTO",chooseOpen=false;
+  let phase:Phase="walk",note="",elapsed=0,serial=0,mode:StopMode=lift&&!autoLift?"MANUAL":"AUTO",chooseOpen=false;
   let from=new V(),to=new V(),anchor:WorldRailPlatform|null=null,renderWeight=0;
   let maxObservedStepM=0,motionSteps=0;
   const mounted=()=>phase==="ride";
@@ -391,12 +393,14 @@ export async function mountWorldRail(o:Props){
     b.onclick=()=>{if(!mounted()||!o.uiAvailable())return;if(turnout.select(side)){intent.clear();driver.park();stopControl.cancel();chooseOpen=false;}};
     key("exit").before(b);return b;
   }):[];
-  liftKey.onclick=()=>{if(mounted()&&o.uiAvailable()&&lift?.request()){intent.clear();driver.park();note="";}};
+  const destinationAllowed=(p:WorldRailPlatform)=>!lift||
+    (autoLift&&mode==="AUTO"?!!lift.autoCanStop?.(vehicle.view().s,p.sM):lift.canStop(vehicle.view().s,p.sM));
+  liftKey.onclick=()=>{if(mounted()&&o.uiAvailable()&&stopControl.view()?.mode!=="AUTO"&&lift?.request()){intent.clear();driver.park();note="";}};
   const autoMode=button("自动驾驶",()=>mode="AUTO"),manualMode=button("手动停靠",()=>mode="MANUAL");
   const destinations=platforms.map(p=>{
     const b=button(p.title,()=>{
-      if(!mounted()||!o.uiAvailable()||turnout?.choice.branchOwns(vehicle.view().s)||lift&&!lift.canStop(vehicle.view().s,p.sM))return;
-      const result=stopControl.choose(p.id,lift||bank&&vehicle.view().s<bankShift?"MANUAL":mode,vehicle.view());
+      if(!mounted()||!o.uiAvailable()||turnout?.choice.branchOwns(vehicle.view().s)||!destinationAllowed(p))return;
+      const result=stopControl.choose(p.id,lift&&!autoLift||bank&&vehicle.view().s<bankShift?"MANUAL":mode,vehicle.view());
       if(result==="REJECTED")return;
       note=result==="HERE"?"已在"+p.title:mode==="MANUAL"?"手动停靠已设定 · "+p.title:"";
       chooseOpen=false;intent.clear();driver.park();
@@ -559,12 +563,18 @@ export async function mountWorldRail(o:Props){
           }
         }
       }
-      const sign=stopControl.desired(moving,intent.sign());
+      let sign=stopControl.desired(moving,intent.sign());
       const before=moving.s;
       turnout?.update(dt,{s:before,v:moving.v,arm:moving.arm,body:obstacle});
       railS=before;
       const frame=railFrame(vehicle.at(1));
-      const vertical=lift?.step(dt,{s:before,v:moving.v,arm:moving.arm,position:frame.p,actor:game.p,seat:seat(),seated:true,body:obstacle});
+      const selected=stopControl.view();
+      const vertical=lift?.step(dt,{s:before,v:moving.v,arm:moving.arm,position:frame.p,actor:game.p,seat:seat(),seated:true,body:obstacle,
+        autoSelected:autoLift&&selected?.mode==="AUTO"&&selected.phase==="armed"});
+      // Once the original lift takes custody, neither cancelling nor a
+      // manual contact ever controls vertical movement or opens its locks.
+      if(autoLift&&selected?.mode==="AUTO"&&selected.phase==="armed"&&
+        lift?.autoHold?.(before,selected.station.sM,moving.v,moving.arm))sign=0;
       if(vertical){intent.clear();driver.park();}
       else {driver.apply(sign,dt);vehicle.step(dt);}
       railS=vehicle.view().s;
@@ -651,9 +661,9 @@ export async function mountWorldRail(o:Props){
       b.disabled=v.v!==0;
     }
     if(lift){
-      key("auto").hidden=!mounted()||!platforms.some(p=>lift.canStop(v.s,p.sM));
-      liftKey.hidden=!mounted()||!lift.available();
-      autoMode.hidden=manualMode.hidden=true;
+      key("auto").hidden=!mounted()||!stopControl.view()&&!platforms.some(destinationAllowed);
+      liftKey.hidden=!mounted()||!lift.available()||stopControl.view()?.mode==="AUTO";
+      autoMode.hidden=manualMode.hidden=!autoLift;
       if(turnout&&turnout.choice.view().selected==="west")key("auto").hidden=true;
     }
     const request=stopControl.view(),target=request?.station;
@@ -670,11 +680,11 @@ export async function mountWorldRail(o:Props){
     if(through)canvas.dataset.m02Cruise=trip;
     autoMode.setAttribute("aria-pressed",String(mode==="AUTO"));manualMode.setAttribute("aria-pressed",String(mode==="MANUAL"));
     for(const [j,p] of platforms.entries()){
-      destinations[j].hidden=!!lift&&!lift.canStop(v.s,p.sM);
+      destinations[j].hidden=!destinationAllowed(p);
       destinations[j].disabled=v.v===0&&Math.abs(v.s-p.sM)<=stationToleranceM;
     }
     key("auto").textContent=sample?.west?"设试车台为停车点":trip==="run"?"暂停巡航":trip==="pause"?"查看巡航":request?(request.mode==="AUTO"?"退出自动":"取消手动停靠"):
-      lift?"手动停靠":platforms.length>2?"选择站点":"自动到"+(v.s>(west.sM+east.sM)/2?west.title:east.title);
+      lift&&!autoLift?"手动停靠":platforms.length>2?"选择站点":"自动到"+(v.s>(west.sM+east.sM)/2?west.title:east.title);
     output.textContent=busy()?(phase==="ride"?Math.abs(v.v).toFixed(2)+" m/s · "+(v.blockedBy
       ?v.blockedBy==="s43.physical-end-buffer"?"已到实体试验限位 · 禁止下车":v.blockedBy==="m02.track.unsupported-seam"?"接缝承托异常 · 已制动":"路线上有实体障碍 · 已制动"
       :request?.phase==="settle"?"正在制动 · 停稳后前往 "+request.station.title:

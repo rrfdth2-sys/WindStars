@@ -14,7 +14,7 @@ export const copyPrefix = import.meta.env?.VITE_WS_U01_WEST_RUNOFF === "2"
   ? "windstars.u01-g-jade-bank-next-copy-v2." : import.meta.env?.VITE_WS_U01_S43_NEXT === "1"
   ? "windstars.u01-g-s43-next-copy-v2." : import.meta.env?.VITE_WS_U01_G_S43 === "1"
   ? "windstars.u01-g-s43-test-copy-v2." : import.meta.env?.VITE_WS_U01_G_MANUAL_LIFT === "1"
-  ? "windstars.u01-g-manual-lift-copy-v2." : import.meta.env?.VITE_WS_U01_G === "1"
+  ? (import.meta.env?.VITE_WS_U01_G_AUTO_LIFT === "1" ? "windstars.u01-g-auto-lift-copy-v2." : "windstars.u01-g-manual-lift-copy-v2.") : import.meta.env?.VITE_WS_U01_G === "1"
   ? "windstars.u01-g-copy-v2." : "windstars.u01-copy-v2.";
 const guard = (valid: boolean, reason: string) => {
   if (!valid) throw Error("存档保护 · " + reason + "，未改写原进度");

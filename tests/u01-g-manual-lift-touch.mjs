@@ -21,12 +21,13 @@ const jade=dual==="jade";
 const fieldLift=process.env.WS_M02_LIFT_FIELD_SMOKE==="1";
 const liftRide=process.env.WS_M02_LIFT_RIDE_SMOKE==="1";
 const liftPinOnly=liftRide&&process.env.WS_M02_LIFT_PIN_FOCUSED==="1";
+const autoTransfer=process.env.WS_U01_G_AUTO_LIFT==="1";
 const fullUpper=false;
 const liftMeadow=liftRide&&(fullUpper||process.env.WS_M02_LIFT_MEADOW_SMOKE==="1");
 const liftNear=liftRide&&process.env.WS_M02_LIFT_RIDE_NEAR_STATION==="1";
 const jointLift=process.env.WS_U01_G_MANUAL_LIFT==="1";
 assert(jointLift&&jade&&liftRide&&liftPinOnly&&liftNear&&(!liftMeadow||fullUpper),"joint focused same-cart Web only");
-const candidateSlot=jointLift?"windstars.u01-g-manual-lift-copy-v2.windstars.save.2":liftRide?"windstars.m02-lift-ride.windstars.save.2":fieldLift?"windstars.m02-lift-field.windstars.save.2":dual?"windstars.m02-dual.windstars.save.2":through?"windstars.m02-through.windstars.save.2":"windstars.save.2";
+const candidateSlot=jointLift?(autoTransfer?"windstars.u01-g-auto-lift-copy-v2.windstars.save.2":"windstars.u01-g-manual-lift-copy-v2.windstars.save.2"):liftRide?"windstars.m02-lift-ride.windstars.save.2":fieldLift?"windstars.m02-lift-field.windstars.save.2":dual?"windstars.m02-dual.windstars.save.2":through?"windstars.m02-through.windstars.save.2":"windstars.save.2";
 assert(["","hillside","shore-span"].includes(stage)&&(!negative||stage));
 const template=stage?JSON.parse(read("studio/examples/m02/"+stage+".ride.json")):undefined;
 const earth=jade?JSON.parse(read("studio/examples/m02/jade-south.earthwork.json")):template??JSON.parse(read("studio/examples/m02/creekwind-south.earthwork.json"));
@@ -227,6 +228,51 @@ async function loadedLiftJourney(){
    log("same vehicle, complete physical loaded "+goal,{q:end,probes:orders.length,maxPassengerErrorM:error});
    return end;
  };
+ if(autoTransfer){
+   const started=await state();
+   const liftSelector=by("lift");
+   const select=async id=>{
+     await by("auto").tap();
+     await page.locator('[data-m02-destination="'+id+'"]').tap();
+     const ready=await waitState(q=>q.target===id,35000,"accepted original real station");
+     assert.equal(await liftSelector.isVisible(),false,"automatic plan does not offer a second lift invoker");
+     return ready;
+   };
+   const lap=async(id,origin,goal)=>{
+     const before=await select(id), frames=[];
+     const end=await waitState(q=>{
+       if(q.blocker||q.lift?.phase==="fault")throw Error("Actual auto lift blocked "+JSON.stringify(q));
+       return q.station===id&&q.v===0&&!q.target&&q.lift.side===goal;
+     },900000,"fully automatic "+origin+" → "+goal,frames);
+     const carried=frames.filter(q=>q.lift.phase==="transfer"),
+       docked=frames.find(q=>q.lift.side===goal&&q.lift.phase==="dock"&&q.lift.permit);
+     assert(carried.length>10&&docked);
+     assert.equal(docked.lift.pins[goal==="low"?0:1],true);
+     assert.equal(docked.lift.movingWithPin,0);
+     assert(frames.some(q=>q.lift.phase==="securing"&&q.v===0&&q.lift.deckFit&&q.lift.rider));
+     assert(carried.every(q=>q.lift.id===before.lift.id&&q.lift.owner===before.lift.id&&q.phase==="ride"&&
+       q.lift.custody==="deck"&&q.v===0&&Math.abs(q.lift.seam-q.s)<.00006&&Math.abs(q.p[1]-q.cart[1])<1.3&&
+       q.lift.gate.every(x=>!x)&&q.lift.pins.every(x=>!x)));
+     assert(Math.abs(end.lift.y-before.lift.y)>19.7299);
+     assert.equal(end.lift.movingWithPin,0);
+     log("exact production automatic loaded "+origin+" → "+goal,{end,docked,transferring:carried.length,frames:frames.length});
+     return end;
+   };
+   const meadow="m02.east-meadow";
+   const high=await lap(meadow,"low","high");
+   assert(high.lift.movingSteps>1000);
+   const low=await lap(vEast.id,"high","low");
+   assert(low.lift.movingSteps>2000);
+   assert(Math.abs(low.s-started.s)<.00006);
+   assert.deepEqual(low.sceneOwners.slice(1),started.sceneOwners.slice(1));
+   const saved=await page.evaluate(({candidateSlot,saveKey})=>({official:localStorage.getItem(saveKey),own:localStorage.getItem(candidateSlot),ordinary:localStorage.getItem("windstars.u01-g-copy-v2."+saveKey)}),{candidateSlot,saveKey});
+   assert.equal(saved.official,JSON.stringify({...fixture,visits:["windstars.test.unmodified"]}));
+   assert(saved.own);assert.equal(saved.ordinary,JSON.stringify({...fixture,visits:["windstars.test.prior-u01"]}));
+   assert.deepEqual(report.faults,[]);
+   report.result="PASS exact production browser touch, named-station automatic same occupied cart, both directions, actual lift and lock";
+   report.saveIsolation="PASS original and ordinary U01 saves unchanged; auto lift separate";
+   flush();return;
+ }
  await drive("forward",q=>q.lift&&Math.abs(q.s-q.lift.seam)<.00007&&q.v===0,"actual low approach drives onto deck");
  const high=await travel("high",19.73);
  await drive("forward",q=>q.s>high.lift.joint[1]+2&&q.v>.2,"same cart physically exits high side");

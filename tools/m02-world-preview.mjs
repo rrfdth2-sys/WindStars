@@ -94,13 +94,13 @@ try{
    assert.equal(sha(read("studio/examples/m02/jade-south.route.json")),jadeRoute);
    assert.equal(sha(read("studio/examples/m02/jade-south.earthwork.json")),jadeWorks);
  }
- const gManual=process.env.WS_U01_G_MANUAL_LIFT==="1";
+ const gManual=process.env.WS_U01_G_MANUAL_LIFT==="1",gAutoLift=process.env.WS_U01_G_AUTO_LIFT==="1";
  const receipt={scope:"ISOLATED WEB ONLY",source:{world:expectedField,earlierWeb:expectedWeb,
    ...(westProbe?{westProbe:{...westProbe,
      ...(process.env.WS_U01_WEST_PINE_TRANSPLANT==="1"?{pineTransplant:sha(read("studio/examples/m02/jade-s43-return-pine-490-transplant.candidate.json"))}:{})}}:{}),
    ...(variant?{surfaceFlora:variant.fingerprint}:{}),
    ...(regional?{regional}:{}),
-   ...(g?{saveScope:gManual?"read-only-v2-to-u01-g-lift-optin":"read-only-v2-to-u01-g-v1",sceneryDerivative:cleanSeal}:process.env.WS_U01_V2_COPY==="1"?{saveScope:"read-only-v2-to-sandbox-v1"}:{}),
+   ...(g?{saveScope:gManual?gAutoLift?"read-only-v2-to-u01-g-auto-lift-optin":"read-only-v2-to-u01-g-lift-optin":"read-only-v2-to-u01-g-v1",sceneryDerivative:cleanSeal}:process.env.WS_U01_V2_COPY==="1"?{saveScope:"read-only-v2-to-sandbox-v1"}:{}),
    ...(process.env.WS_U01_JADE_BANK_NEXT==="1"?{jadeBankConstruction:{externalClosed:true,withheld:process.env.WS_U01_JADE_BANK_WITHHOLD==="1",
     south:sha(read("studio/examples/m02/jade-s43-return-jade-bank-south.candidate.json")),
     outer:sha(read("studio/examples/m02/jade-s43-return-jade-bank-south-outer.candidate.json")),
@@ -112,7 +112,7 @@ try{
     retainedElbow:sha(read("studio/examples/m02/jade-s43-return-north-elbow.candidate.json")),
     farm:sha(read("studio/examples/m02/jade-s43-return-s43-farm-bypass.candidate.json")),
     ...(["bridge","bridge3"].includes(process.env.WS_U01_S43_FRONT)?{bridge:sha(read("studio/examples/m02/jade-s43-return-cw-ring-span-"+(process.env.WS_U01_S43_FRONT==="bridge3"?"rev3":"rev2")+".candidate.json"))}:{})}:{})}}:{}),
-   ...(gManual?{manualLoadedLift:{geometry:sha(read("studio/examples/m02/meadow-jade-lift.geometry.json")),globalRouting:false}}:{}),
+   ...(gManual?{manualLoadedLift:{geometry:sha(read("studio/examples/m02/meadow-jade-lift.geometry.json")),globalRouting:false,namedStationAuto:gAutoLift,emptyCall:false}}:{}),
    ...(process.env.WS_U01_SIGHT==="1"?{riderSight:"seat-geometry-v1"}:{}),
    route:sha(read("studio/examples/m02/"+route)),surveyedWorks:sha(read("studio/examples/m02/"+works)),
    ...(returning?{returnSample:{closed:true,terrainCut:process.env.WS_M02_RETURN_RAW!=="1",geometry:sha(read("studio/examples/m02/jade-s43-return-bridge-portal.candidate.json")),

@@ -14,7 +14,7 @@ export function loadedThroughRail(o:{
  installed:()=>readonly [boolean,boolean];canvas:HTMLCanvasElement;
 }){
  const half=o.deckLength/2, seam=o.low.lengthM+half, out=seam+half,total=out+o.high.lengthM;
- let tick=0,active=false,eligible=false,request=false,hold=true;
+ let tick=0,active=false,eligible=false,request:false|"manual"|"auto"=false,hold=true;
  let lastSide:LoadedLiftLanding="low",movingSteps=0,movingWithPin=0;
  const permittedUpper=out+o.commissionedUpperM;
  const intake:readonly [number,number]=[o.low.lengthM-1.55,out+1.55];
@@ -35,7 +35,7 @@ export function loadedThroughRail(o:{
      return [lo,Math.min(hi,permit&&v.side==="low"?seam:Math.max(s,intake[0]))];
    return [Math.max(lo,permit&&v.side==="high"?seam:Math.min(s,intake[1])),Math.min(hi,permittedUpper)];
  }
- function step(dt:number,q:{s:number;v:number;arm:string;position:T.Vector3;actor:T.Vector3;seat:T.Vector3;seated:boolean;body:R.Collider}){
+ function step(dt:number,q:{s:number;v:number;arm:string;position:T.Vector3;actor:T.Vector3;seat:T.Vector3;seated:boolean;body:R.Collider;autoSelected?:boolean}){
    const before=o.lift.view(),on=Math.abs(q.s-seam)<1e-5;
    const c=o.lift.datum(),error=q.position.distanceTo(new T.Vector3(...c));
    const rider=q.actor.distanceTo(q.seat)<.055;
@@ -58,8 +58,9 @@ export function loadedThroughRail(o:{
    const mechanics=o.lift.fixtures();
    if(Math.abs(next.dy)>1e-9){movingSteps++;if(!mechanics.allBoltsClear)movingWithPin++;}
    if(request){
-     request=false;
-     active=o.lift.request(next.side==="low"?"high":"low",id,tick)||active;
+     const queued=request;request=false;
+     if(queued==="manual"||q.autoSelected===true)
+       active=o.lift.request(next.side==="low"?"high":"low",id,tick)||active;
    }
    if(next.phase==="dock"&&before.phase!=="dock"){lastSide=next.side;active=false;hold=true;}
    const permit=!!o.lift.permitted(next.side,tick);
@@ -73,13 +74,33 @@ export function loadedThroughRail(o:{
    const stationary=blocked||hold&&on;hold=false;
    return stationary;
  }
+ // Automatic intent cannot grant rail traction or acquire lift custody.
+ // One seated cart can use the stationary platform on its own side only.
+ const planSide=(m:number)=>m<seam-1e-5?"low":m>seam+1e-5?"high":lastSide;
+ const autoCanStop=(fromM:number,toM:number)=>{
+   const p=o.lift.view(),target=planSide(toM),source=planSide(fromM);
+   if(![fromM,toM].every(Number.isFinite)||active||request||p.phase!=="dock"||
+      !(toM<o.low.lengthM||toM>out&&toM<=permittedUpper+1e-6))return false;
+   return source===target||p.side===source&&!!o.lift.permitted(source,tick);
+ };
+ function autoHold(s:number,toM:number,v:number,arm:string){
+   const current=o.lift.view(),atCenter=Math.abs(s-seam)<1e-5;
+   if(current.phase==="fault")return true;
+   if(active||request)return true;
+   if(current.phase!=="dock")return atCenter;
+   if(!atCenter||planSide(toM)===current.side)return false;
+   // Existing physical acquisition gate: subject, positive pins, station lock,
+   // containment, verified ports, clearance, zero speed and actual brake.
+   if(eligible&&v===0&&arm==="brake")request="auto";
+   return true;
+ }
  function canStop(fromM:number,toM:number){
    const v=o.lift.view();
    if(active||v.phase!=="dock"||Math.abs(fromM-seam)<1e-4)return false;
    return fromM<seam?toM<o.low.lengthM:toM>out&&toM<=permittedUpper+1e-6;
  }
- return {line,out,seam,limits,step,canStop, available:()=>eligible,
-   request:()=>{if(!eligible||active)return false;request=true;return true;},
+ return {line,out,seam,limits,step,canStop,autoCanStop,autoHold, available:()=>eligible,
+   request:()=>{if(!eligible||active||request)return false;request="manual";return true;},
    text:()=>{
      const p=o.lift.view();
      return p.phase==="fault"?"升降机故障 · 已锁止":active?"升降机 · 载车闭锁":eligible?
