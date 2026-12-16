@@ -1,0 +1,849 @@
+{
+  "schema": "windstars.u01.world-touch/1",
+  "status": "PASS scoped player interactions only",
+  "scope": "dfb3e6a3f34db4010c95b29f1fa92de6b0bcdc6a04adff6631776a665135d66f",
+  "web": {
+    "files": 77,
+    "bytes": 20850933,
+    "sha256": "53448e91170cd93c92feb673b016e7c00b3c43a73f37967cfb64786afb596a1a"
+  },
+  "method": "Independent old-v2 synthetic cold starts, original production origin, real browser touch. Separate areas, not one continuous trip. Wall times shared CPU SwiftShader only, not a device benchmark.",
+  "release": "HOLD",
+  "android": "NOT RUN",
+  "hardwareHaptics": "NOT RUN",
+  "signing": "NOT RUN",
+  "runs": [
+    {
+      "sha256": "6bad43e3e2db16e6e5db164b5142abb6f3542522363964d81bc7a23c0275bc9d",
+      "browser": "158.0.8127.0",
+      "harness": "prior observer, see failed log",
+      "cases": {
+        "before": {
+          "attempt": "HOLD",
+          "region": "windstars.base.site.jade",
+          "layer": "L0",
+          "start": [
+            161.29,
+            9.671,
+            10.428371151722928
+          ],
+          "angle": 1.78,
+          "initialReadyMs": 107902,
+          "reloadMs": 102778,
+          "settledDeltaM": 0.003712855460753244,
+          "reloadDeltaM": 0.0017232593605994767,
+          "legacyUnchanged": true,
+          "screens": {
+            "before-bank.png": "f29a44fa8912a7aaf5b55238e0c6cf68d738033a06cd619583d9a6116254400a"
+          },
+          "why": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ [\n+   'unavailable: __windstars_installed_build.json'\n+ ]\n- []\n",
+          "loc": "u01-world-production.mjs:165:69",
+          "errors": [
+            "unavailable: __windstars_installed_build.json"
+          ],
+          "observations": [
+            {
+              "name": "initial",
+              "position": [
+                161.28914,
+                9.67458,
+                10.42885
+              ],
+              "region": "碧峡栈道",
+              "layerHUD": "L0  ·  10 m",
+              "actionHUD": "奔跑",
+              "grounded": true,
+              "charged": false,
+              "drawCalls": 238,
+              "triangles": 516344,
+              "colliders": 921,
+              "heapDisplayMB": 124.9
+            },
+            {
+              "name": "low",
+              "position": [
+                161.28789,
+                9.67422,
+                10.42957
+              ],
+              "region": "碧峡栈道",
+              "layerHUD": "L0  ·  10 m",
+              "actionHUD": "奔跑",
+              "grounded": true,
+              "charged": false,
+              "drawCalls": 112,
+              "triangles": 497398,
+              "colliders": 921,
+              "heapDisplayMB": 124.9
+            },
+            {
+              "name": "reload",
+              "position": [
+                161.28436,
+                9.67375,
+                10.43156
+              ],
+              "region": "碧峡栈道",
+              "layerHUD": "L0  ·  10 m",
+              "actionHUD": "奔跑",
+              "grounded": true,
+              "charged": false,
+              "drawCalls": 238,
+              "triangles": 516344,
+              "colliders": 921,
+              "heapDisplayMB": 124.9
+            }
+          ]
+        },
+        "ravine": {
+          "attempt": "HOLD",
+          "region": "windstars.base.site.jade",
+          "layer": "L0",
+          "start": [
+            161.29,
+            9.671,
+            10.428371151722928
+          ],
+          "angle": 1.78,
+          "initialReadyMs": 90538,
+          "reloadMs": 130523,
+          "settledDeltaM": 0.003712855460753244,
+          "reloadDeltaM": 0.0016175418652274193,
+          "qualityMaxDriftM": 0.005184879832884861,
+          "descentM": 6.367850000000001,
+          "screens": {
+            "ravine-bank.png": "8ca3aade79a9f0531b8b2b047d4890f813b4367f7d1e93afd9b57d55d5bce96e",
+            "ravine-medium.png": "0bc20a76ca9badda55a4915a5a9ed003dd556ee7905f99f224754c853a5cac10",
+            "ravine-flight.png": "9eaef53797d2c8a054ad895964c69e9945ac310787322898a2f6f9b2d2ddd909"
+          },
+          "why": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert(descent.p[1]<airborne.p[1]&&row.descentM>2.5&&landed.mode==='奔跑')\n",
+          "loc": "u01-world-production.mjs:161:5",
+          "errors": [
+            "unavailable: __windstars_installed_build.json",
+            "unavailable: __windstars_installed_build.json",
+            "unavailable: __windstars_installed_build.json"
+          ],
+          "observations": [
+            {
+              "name": "initial",
+              "position": [
+                161.28914,
+                9.67458,
+                10.42885
+              ],
+              "region": "碧峡栈道",
+              "layerHUD": "L0  ·  10 m",
+              "actionHUD": "奔跑",
+              "grounded": true,
+              "charged": false,
+              "drawCalls": 239,
+              "triangles": 516611,
+              "colliders": 921,
+              "heapDisplayMB": 141.1
+            },
+            {
+              "name": "low",
+              "position": [
+                161.28767,
+                9.67429,
+                10.42969
+              ],
+              "region": "碧峡栈道",
+              "layerHUD": "L0  ·  10 m",
+              "actionHUD": "奔跑",
+              "grounded": true,
+              "charged": false,
+              "drawCalls": 113,
+              "triangles": 497629,
+              "colliders": 921,
+              "heapDisplayMB": 141.1
+            },
+            {
+              "name": "medium",
+              "position": [
+                161.2851,
+                9.67378,
+                10.43114
+              ],
+              "region": "碧峡栈道",
+              "layerHUD": "L0  ·  10 m",
+              "actionHUD": "奔跑",
+              "grounded": true,
+              "charged": false,
+              "drawCalls": 174,
+              "triangles": 898255,
+              "colliders": 921,
+              "heapDisplayMB": 141.1
+            },
+            {
+              "name": "low-return",
+              "position": [
+                161.28265,
+                9.67345,
+                10.43253
+              ],
+              "region": "碧峡栈道",
+              "layerHUD": "L0  ·  10 m",
+              "actionHUD": "奔跑",
+              "grounded": true,
+              "charged": false,
+              "drawCalls": 113,
+              "triangles": 497593,
+              "colliders": 921,
+              "heapDisplayMB": 141.1
+            },
+            {
+              "name": "reload",
+              "position": [
+                161.2809,
+                9.67314,
+                10.43353
+              ],
+              "region": "碧峡栈道",
+              "layerHUD": "L0  ·  10 m",
+              "actionHUD": "奔跑",
+              "grounded": true,
+              "charged": false,
+              "drawCalls": 239,
+              "triangles": 516611,
+              "colliders": 921,
+              "heapDisplayMB": 141.1
+            },
+            {
+              "name": "charge-ready",
+              "position": [
+                161.28001,
+                9.67299,
+                10.43403
+              ],
+              "region": "碧峡栈道",
+              "layerHUD": "L0  ·  10 m",
+              "actionHUD": "奔跑",
+              "grounded": true,
+              "charged": true,
+              "drawCalls": 239,
+              "triangles": 516611,
+              "colliders": 921,
+              "heapDisplayMB": 141.1
+            },
+            {
+              "name": "charge-released",
+              "position": [
+                161.27942,
+                9.67284,
+                10.43437
+              ],
+              "region": "碧峡栈道",
+              "layerHUD": "L0  ·  10 m",
+              "actionHUD": "奔跑",
+              "grounded": true,
+              "charged": false,
+              "drawCalls": 239,
+              "triangles": 516539,
+              "colliders": 921,
+              "heapDisplayMB": 141.1
+            },
+            {
+              "name": "flying",
+              "position": [
+                161.04373,
+                15.87396,
+                10.43532
+              ],
+              "region": "碧峡栈道",
+              "layerHUD": "L0  ·  16 m",
+              "actionHUD": "俯冲",
+              "grounded": false,
+              "charged": false,
+              "drawCalls": 255,
+              "triangles": 559009,
+              "colliders": 921,
+              "heapDisplayMB": 141.1
+            },
+            {
+              "name": "attack-descent",
+              "position": [
+                159.95201,
+                20.7596,
+                10.43532
+              ],
+              "region": "碧峡栈道",
+              "layerHUD": "L0  ·  21 m",
+              "actionHUD": "奔跑",
+              "grounded": false,
+              "charged": false,
+              "drawCalls": 260,
+              "triangles": 568809,
+              "colliders": 921,
+              "heapDisplayMB": 141.1
+            },
+            {
+              "name": "ground-contact",
+              "position": [
+                159.93239,
+                9.50611,
+                10.44054
+              ],
+              "region": "碧峡栈道",
+              "layerHUD": "L0  ·  10 m",
+              "actionHUD": "奔跑",
+              "grounded": true,
+              "charged": false,
+              "drawCalls": 257,
+              "triangles": 560373,
+              "colliders": 915,
+              "heapDisplayMB": 141.1
+            }
+          ]
+        },
+        "river": {
+          "attempt": "HOLD",
+          "region": "windstars.base.network.creekwind",
+          "layer": "L0",
+          "start": [
+            350,
+            15.3,
+            72
+          ],
+          "angle": -1.1071487177940904,
+          "initialReadyMs": 66996,
+          "travelM": 4.919591046133808,
+          "legacyUnchanged": true,
+          "screens": {
+            "river-under-bridge.png": "0ce4a3e3f4c1aaf2326fe59b681e6f9ef02e524e49bff1110b2c2717d3fafcf1",
+            "river-swim.png": "b17d47a906f8101686e5c7b7b7d6eac02c1d6addf54f84b0ffe0bc2520d85e52"
+          },
+          "why": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ [\n+   'unavailable: __windstars_installed_build.json'\n+ ]\n- []\n",
+          "loc": "u01-world-production.mjs:165:69",
+          "errors": [
+            "unavailable: __windstars_installed_build.json"
+          ],
+          "observations": [
+            {
+              "name": "initial",
+              "position": [
+                349.79669,
+                14.88883,
+                71.89835
+              ],
+              "region": "溪风村",
+              "layerHUD": "L0  ·  潜深 0.7 / 1.4 m",
+              "actionHUD": "潜水",
+              "grounded": false,
+              "charged": false,
+              "drawCalls": 1614,
+              "triangles": 1625690,
+              "colliders": 886,
+              "heapDisplayMB": 132.6
+            },
+            {
+              "name": "swim",
+              "position": [
+                345.39645,
+                14.78164,
+                69.69829
+              ],
+              "region": "溪风村",
+              "layerHUD": "L0  ·  潜深 0.6 / 1.5 m",
+              "actionHUD": "潜水",
+              "grounded": false,
+              "charged": false,
+              "drawCalls": 1588,
+              "triangles": 1625196,
+              "colliders": 886,
+              "heapDisplayMB": 132.6
+            }
+          ]
+        },
+        "mine": {
+          "attempt": "HOLD",
+          "region": "windstars.base.network.miners-loop",
+          "layer": "L-1",
+          "start": [
+            -106,
+            -9.687898025512695,
+            -115
+          ],
+          "angle": 0,
+          "initialReadyMs": 47779,
+          "screens": {},
+          "why": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ 'windstars.base.site.meadow'\n- 'windstars.base.network.miners-loop'\n                  ^\n",
+          "loc": "u01-world-production.mjs:88:10",
+          "errors": [],
+          "observations": [
+            {
+              "name": "initial",
+              "position": [
+                -0.00022,
+                18.2981,
+                114.99888
+              ],
+              "region": "风语草原",
+              "layerHUD": "L0  ·  18 m",
+              "actionHUD": "奔跑",
+              "grounded": true,
+              "charged": false,
+              "drawCalls": 1286,
+              "triangles": 1843905,
+              "colliders": 925,
+              "heapDisplayMB": 202.2
+            }
+          ]
+        }
+      }
+    },
+    {
+      "sha256": "5860627497567ba52d460e3848b0cce9197cf16fc4aac9c5bd725260ae99b87f",
+      "browser": "158.0.8127.0",
+      "harness": "5d2c9c4c05740df6714cd828fa7b80f480b28247bf27aecfd6d0ddd8b2d85f9a",
+      "cases": {
+        "mine": {
+          "attempt": "PASS",
+          "region": "windstars.base.network.miners-loop",
+          "layer": "L-1",
+          "start": [
+            -106,
+            -9.687898025512695,
+            -115
+          ],
+          "angle": 0,
+          "initialReadyMs": 22532,
+          "reloadMs": 30287,
+          "settledDeltaM": 0.000001974487306100059,
+          "reloadDeltaM": 0.0008191424661087477,
+          "travelM": 1.201160018357256,
+          "legacyUnchanged": true,
+          "webVersionLabel": "安装版本不可用",
+          "noApkEndpoint404": 1,
+          "screens": {
+            "mine-gallery.png": "cb0fbfe0cd8fd726bd437e97fb1367251b6ddf88cd45f61e412fceb8384f11d8",
+            "mine-walk.png": "88c8b0c18245ee9875373d836f44aa8c66b136c21c8f56113feededf921dee1e"
+          },
+          "errors": [],
+          "observations": [
+            {
+              "name": "initial",
+              "position": [
+                -106,
+                -9.6879,
+                -115
+              ],
+              "region": "巡矿环线",
+              "layerHUD": "L-1  ·  -10 m",
+              "actionHUD": "奔跑",
+              "grounded": true,
+              "charged": false,
+              "drawCalls": 290,
+              "triangles": 944880,
+              "colliders": 956,
+              "heapDisplayMB": 214.6
+            },
+            {
+              "name": "walk",
+              "position": [
+                -104.79884,
+                -9.68811,
+                -115
+              ],
+              "region": "巡矿环线",
+              "layerHUD": "L-1  ·  -10 m",
+              "actionHUD": "奔跑",
+              "grounded": true,
+              "charged": false,
+              "drawCalls": 288,
+              "triangles": 943700,
+              "colliders": 956,
+              "heapDisplayMB": 214.6
+            },
+            {
+              "name": "reload",
+              "position": [
+                -104.79878,
+                -9.6879,
+                -115
+              ],
+              "region": "巡矿环线",
+              "layerHUD": "L-1  ·  -10 m",
+              "actionHUD": "奔跑",
+              "grounded": true,
+              "charged": false,
+              "drawCalls": 289,
+              "triangles": 944290,
+              "colliders": 956,
+              "heapDisplayMB": 214.6
+            }
+          ]
+        },
+        "ravine": {
+          "attempt": "PASS",
+          "region": "windstars.base.site.jade",
+          "layer": "L0",
+          "start": [
+            161.29,
+            9.671,
+            10.428371151722928
+          ],
+          "angle": 1.78,
+          "initialReadyMs": 23889,
+          "reloadMs": 28057,
+          "settledDeltaM": 0.003659808071527787,
+          "reloadDeltaM": 0.0012153008460843325,
+          "qualityMaxDriftM": 0.005445619310204299,
+          "legacyUnchanged": true,
+          "webVersionLabel": "安装版本不可用",
+          "noApkEndpoint404": 3,
+          "attackInput": {
+            "p": [
+              160.00862,
+              22.40508,
+              10.4345
+            ],
+            "flight": true,
+            "grounded": false,
+            "touch": true
+          },
+          "descentTrace": [
+            [
+              20.79785,
+              false,
+              false
+            ],
+            [
+              19.09253,
+              false,
+              false
+            ],
+            [
+              17.2891,
+              false,
+              false
+            ],
+            [
+              15.38758,
+              false,
+              false
+            ],
+            [
+              13.38795,
+              false,
+              false
+            ],
+            [
+              11.29023,
+              false,
+              false
+            ],
+            [
+              9.51236,
+              false,
+              true
+            ]
+          ],
+          "descentM": 12.892720000000002,
+          "screens": {
+            "ravine-bank.png": "3d4def213d719a339d2ad946770c398b2e4596391de61ed18a3e130c37f51f90",
+            "ravine-medium.png": "9b516ee666c512b97fc539adde7aae4cf7c70883011092974cbdbbbc0c1ddf20",
+            "ravine-flight.png": "72f0dba0b54134f1ce40b4c9d7be303d17948c4c51ca6ed9499ae8307e37d7d5",
+            "ravine-land.png": "8e19746966b370229aaccea0bf9048bc7a76b9c14d4d2ca55fa71a41eb9ae5a0"
+          },
+          "errors": [],
+          "observations": [
+            {
+              "name": "initial",
+              "position": [
+                161.28938,
+                9.67459,
+                10.42872
+              ],
+              "region": "碧峡栈道",
+              "layerHUD": "L0  ·  10 m",
+              "actionHUD": "奔跑",
+              "grounded": true,
+              "charged": false,
+              "drawCalls": 241,
+              "triangles": 518501,
+              "colliders": 921,
+              "heapDisplayMB": 159.3
+            },
+            {
+              "name": "low",
+              "position": [
+                161.28845,
+                9.67446,
+                10.42925
+              ],
+              "region": "碧峡栈道",
+              "layerHUD": "L0  ·  10 m",
+              "actionHUD": "奔跑",
+              "grounded": true,
+              "charged": false,
+              "drawCalls": 113,
+              "triangles": 497665,
+              "colliders": 921,
+              "heapDisplayMB": 159.3
+            },
+            {
+              "name": "medium",
+              "position": [
+                161.28577,
+                9.67402,
+                10.43076
+              ],
+              "region": "碧峡栈道",
+              "layerHUD": "L0  ·  10 m",
+              "actionHUD": "奔跑",
+              "grounded": true,
+              "charged": false,
+              "drawCalls": 174,
+              "triangles": 898183,
+              "colliders": 921,
+              "heapDisplayMB": 159.3
+            },
+            {
+              "name": "low-return",
+              "position": [
+                161.28323,
+                9.67341,
+                10.4322
+              ],
+              "region": "碧峡栈道",
+              "layerHUD": "L0  ·  10 m",
+              "actionHUD": "奔跑",
+              "grounded": true,
+              "charged": false,
+              "drawCalls": 113,
+              "triangles": 497593,
+              "colliders": 921,
+              "heapDisplayMB": 159.3
+            },
+            {
+              "name": "reload",
+              "position": [
+                161.28183,
+                9.67327,
+                10.433
+              ],
+              "region": "碧峡栈道",
+              "layerHUD": "L0  ·  10 m",
+              "actionHUD": "奔跑",
+              "grounded": true,
+              "charged": false,
+              "drawCalls": 241,
+              "triangles": 518501,
+              "colliders": 921,
+              "heapDisplayMB": 159.3
+            },
+            {
+              "name": "charge-ready",
+              "position": [
+                161.2813,
+                9.67321,
+                10.4333
+              ],
+              "region": "碧峡栈道",
+              "layerHUD": "L0  ·  10 m",
+              "actionHUD": "奔跑",
+              "grounded": true,
+              "charged": true,
+              "drawCalls": 239,
+              "triangles": 516575,
+              "colliders": 921,
+              "heapDisplayMB": 159.3
+            },
+            {
+              "name": "charge-released",
+              "position": [
+                161.2807,
+                9.67307,
+                10.43364
+              ],
+              "region": "碧峡栈道",
+              "layerHUD": "L0  ·  10 m",
+              "actionHUD": "奔跑",
+              "grounded": true,
+              "charged": false,
+              "drawCalls": 241,
+              "triangles": 516579,
+              "colliders": 921,
+              "heapDisplayMB": 159.3
+            },
+            {
+              "name": "flying",
+              "position": [
+                161.15314,
+                16.88418,
+                10.4345
+              ],
+              "region": "碧峡栈道",
+              "layerHUD": "L0  ·  17 m",
+              "actionHUD": "俯冲",
+              "grounded": false,
+              "charged": false,
+              "drawCalls": 256,
+              "triangles": 562279,
+              "colliders": 921,
+              "heapDisplayMB": 159.3
+            },
+            {
+              "name": "ground-contact",
+              "position": [
+                159.98328,
+                9.51236,
+                10.43885
+              ],
+              "region": "碧峡栈道",
+              "layerHUD": "L0  ·  10 m",
+              "actionHUD": "奔跑",
+              "grounded": true,
+              "charged": false,
+              "drawCalls": 260,
+              "triangles": 564891,
+              "colliders": 915,
+              "heapDisplayMB": 159.3
+            }
+          ]
+        },
+        "river": {
+          "attempt": "PASS",
+          "region": "windstars.base.network.creekwind",
+          "layer": "L0",
+          "start": [
+            350,
+            15.3,
+            72
+          ],
+          "angle": -1.1071487177940904,
+          "initialReadyMs": 37604,
+          "travelM": 4.683457795454126,
+          "legacyUnchanged": true,
+          "webVersionLabel": "安装版本不可用",
+          "noApkEndpoint404": 1,
+          "screens": {
+            "river-under-bridge.png": "859c81be2e76e5d61d291d0a4505508b5ce3383975d73a108a13ea50d9f30ed1",
+            "river-swim.png": "d6d7d772066d7a352c509252b8e655cdb780b9633667b07c783ff6315d19d790"
+          },
+          "errors": [],
+          "observations": [
+            {
+              "name": "initial",
+              "position": [
+                349.91394,
+                14.72085,
+                71.95695
+              ],
+              "region": "溪风村",
+              "layerHUD": "L0  ·  潜深 0.9 / 1.4 m",
+              "actionHUD": "潜水",
+              "grounded": false,
+              "charged": false,
+              "drawCalls": 1615,
+              "triangles": 1627582,
+              "colliders": 886,
+              "heapDisplayMB": 132.6
+            },
+            {
+              "name": "swim",
+              "position": [
+                345.72491,
+                14.7865,
+                69.86248
+              ],
+              "region": "溪风村",
+              "layerHUD": "L0  ·  潜深 0.7 / 1.5 m",
+              "actionHUD": "潜水",
+              "grounded": false,
+              "charged": false,
+              "drawCalls": 1587,
+              "triangles": 1623016,
+              "colliders": 886,
+              "heapDisplayMB": 132.6
+            }
+          ]
+        },
+        "before": {
+          "attempt": "PASS",
+          "region": "windstars.base.site.jade",
+          "layer": "L0",
+          "start": [
+            161.29,
+            9.671,
+            10.428371151722928
+          ],
+          "angle": 1.78,
+          "initialReadyMs": 33714,
+          "reloadMs": 40729,
+          "settledDeltaM": 0.0036636492759316427,
+          "reloadDeltaM": 0.001733997862499839,
+          "legacyUnchanged": true,
+          "webVersionLabel": "安装版本不可用",
+          "noApkEndpoint404": 1,
+          "screens": {
+            "before-bank.png": "ef68c6c834bcadb70f1b0ddc59dcb9c904c60ff795e4ea310b42d7bd3bc7955b"
+          },
+          "errors": [],
+          "observations": [
+            {
+              "name": "initial",
+              "position": [
+                161.28932,
+                9.67458,
+                10.42875
+              ],
+              "region": "碧峡栈道",
+              "layerHUD": "L0  ·  10 m",
+              "actionHUD": "奔跑",
+              "grounded": true,
+              "charged": false,
+              "drawCalls": 240,
+              "triangles": 518270,
+              "colliders": 921,
+              "heapDisplayMB": 179.3
+            },
+            {
+              "name": "low",
+              "position": [
+                161.28818,
+                9.67444,
+                10.4294
+              ],
+              "region": "碧峡栈道",
+              "layerHUD": "L0  ·  10 m",
+              "actionHUD": "奔跑",
+              "grounded": true,
+              "charged": false,
+              "drawCalls": 112,
+              "triangles": 497398,
+              "colliders": 921,
+              "heapDisplayMB": 179.3
+            },
+            {
+              "name": "reload",
+              "position": [
+                161.28452,
+                9.67364,
+                10.43147
+              ],
+              "region": "碧峡栈道",
+              "layerHUD": "L0  ·  10 m",
+              "actionHUD": "奔跑",
+              "grounded": true,
+              "charged": false,
+              "drawCalls": 240,
+              "triangles": 518270,
+              "colliders": 921,
+              "heapDisplayMB": 179.3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "unfulfilled": [],
+  "camera": {
+    "pointDeltaM": 0.0003095157508110057,
+    "drawDelta": 1,
+    "triangleDelta": 267,
+    "colliders": 921,
+    "scope": "Observed HUD sample, not a whole-scene bound"
+  }
+}
