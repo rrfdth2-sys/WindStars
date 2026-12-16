@@ -9,13 +9,21 @@ const {compileFixedRailLane:compile}=await import(pathToFileURL(compiler));
 const plots=JSON.parse(fs.readFileSync(path.resolve(geo,'src/world/plots.json')));const jade=d.find(q=>q.id==='jade-valley');const M=[...plots.stones.filter(([x,z,k])=>k>.9).map(([x,z,k])=>['old-stone',x,z,.8*k]),...plots.plants.map(([x,z,k])=>['old-tree',x,z,.34*k]),...jade.features.filter(f=>f.kind==='model'&&f.solid).map(f=>[f.id,f.points[0][0],f.points[0][2],.35*(f.scale??1)])].filter(([id,x,z])=>x>127&&x<172&&z>192&&z<209);
 const gap=(x,z)=>M.reduce((a,[id,u,v,r])=>{const g=Math.hypot(x-u,z-v)-r;return g<a[0]?[g,id,u,v]:a},[99]);
 const shift=.78; const Y=8.62,Z=204.4-shift;
-const edges=[{id:'m02.jade-west-return.east-rise',points:[[167,8.12,204.4],[165,8.12,204.4],[163,Y,Z],[161,Y,Z]]},{id:'m02.jade-west-return.span',points:[[161,Y,Z],[155,Y,Z],[149,Y,Z],[143,Y,Z]]},{id:'m02.jade-west-return.west-bank',points:[[143,Y,Z],[140.666666667,Y,Z],[138.333333333,Y,Z],[136,Y,Z]]}];
+const edges=[{"id":"m02.jade-west-return.east-rise","points":[[167,8.12,204.4],[165.1,8.12,204.4],[163.4,8.32,203.54],[161,8.62,203.54]]},{"id":"m02.jade-west-return.level-adjust","points":[[161,8.62,203.54],[160,8.745,203.54],[159,8.79,203.62],[158,8.79,203.62]]},{"id":"m02.jade-west-return.span","points":[[158,8.79,203.62],[153,8.79,203.62],[148,8.62,203.62],[143,8.62,203.62]]},{"id":"m02.jade-west-return.west-bank","points":[[143,8.62,203.62],[140.666666667,8.62,203.62],[138.333333333,8.62,203.62],[136,8.62,203.62]]}];
 const L=compile('main',edges,.16,6,1);const {reuseShoreSpan}=await s.ssrLoadModule('/@fs'+reuseFile);
 const road=jade.ways.find(w=>w.id==='jade-lane');const dist=(x,z,P,Q)=>{let u=Q[0]-P[0],v=Q[2]-P[2],t=Math.max(0,Math.min(1,((x-P[0])*u+(z-P[2])*v)/(u*u+v*v||1)));return Math.hypot(x-P[0]-t*u,z-P[2]-t*v);};
 const roads=jade.ways.filter(w=>w.points[0][3]==='L0');const roadGap=(x,z)=>Math.min(...roads.flatMap(r=>r.points.slice(1).map((p,i)=>dist(x,z,p,r.points[i])-r.width/2)));
 const cfg={id:'m02.jade-west-return.water-crossing',kind:'WATER_SPAN',span:[4.8,24.5],halfWidthM:1.18,topOffsetM:-.04,stepM:.20,beamDepthM:.22,minFreeboardM:.7,shoreBufferM:.85,minBedGapM:1,heightLimitM:2.50,footings:[{id:'east',sM:4.8,halfLengthM:.4,halfWidthM:1.18},{id:'west',sM:24.5,halfLengthM:.4,halfWidthM:1.18}]};
 const water=(x,z)=>{const q=waters.surface(x,z);return q?{id:q.body.id,surfaceY:q.surfaceY,bedY:q.bedY}:null};const protect=(x,z)=>!withinWorld(x,z)||reserved(x,z)||gap(x,z)[0]<.025||roadGap(x,z)<.10;
 const B=reuseShoreSpan(L,cfg,{height:h,protect,water});
+const halfDryNorthTrim=.22;
+for(const [i,row] of B.rows.entries()){const station=i*L.lengthM/(B.rows.length-1),on=Math.max(0,Math.min(1,(station-2.3)/1.1,(6.4-station)/1.0));if(on<=0)continue;
+ const P=row.right,Q=row.left,ratio=halfDryNorthTrim*on/cfg.halfWidthM/2;
+ row.right=P.map((p,j)=>+(p+(Q[j]-p)*ratio).toFixed(5));
+ row.rightGroundY=+h(row.right[0],row.right[2]).toFixed(5);
+ if(water(row.right[0],row.right[2]))throw Error("narrow ledge may not enter open water span");
+}
+
 const R=(await import(pathToFileURL(path.resolve(geo,'node_modules/@dimforge/rapier3d-compat/rapier.es.js')))).default;await R.init();const {Vector3:V,Quaternion:Q,Matrix4:Mat}=await import('three');
 const world=new R.World({x:0,y:-9.81,z:0});const verts=[],idx=[],nx=128,ex=174,nz=193,ez=212,N=ez-nz+1;
 for(let x=nx;x<=ex;x++)for(let z=nz;z<=ez;z++){const k=(x-nx)*N+z-nz;verts.push(x,h(x,z),z);if(x<ex&&z<ez)idx.push(k,k+1,k+N,k+1,k+N+1,k+N);}
@@ -62,8 +70,30 @@ for(const a of parts){const radius=Math.hypot(a.widthM,a.depthM)/2, [x0,y0,z0]=a
   if(w&&a.id.startsWith('girder.'))deepestWaterClearanceM=Math.min(deepestWaterClearanceM,Math.min(y0,y1)-radius-w.surfaceY);}}
 assert(crossWetPrisms===0&&deepestWaterClearanceM>6);
 const run={id:'m02.jade-west-return.span',layer:'L0',gaugeM:1.06,maxGrade:.16,minRadiusM:6,direction:'both',edges};
-const map={schema:'windstars.rail.region.v1',id:'m02.jade-west-return',revision:1,world:'windstars',units:'m',north:'-Z',runs:[run],ports:[{id:'m02.jade-west-return.to-jade',runId:run.id,end:'start'},{id:'m02.jade-west-return.future-west',runId:run.id,end:'end'}],stops:[{id:'m02.jade-west-return.bank',title:'栖月西岸',runId:run.id,sM:L.lengthM-(141.03-136)}],links:[]};
+const map={schema:'windstars.rail.region.v1',id:'m02.jade-west-return',revision:2,world:'windstars',units:'m',north:'-Z',runs:[run],ports:[{id:'m02.jade-west-return.to-jade',runId:run.id,end:'start'},{id:'m02.jade-west-return.future-west',runId:run.id,end:'end'}],stops:[{id:'m02.jade-west-return.bank',title:'栖月西岸',runId:run.id,sM:L.lengthM-(141.03-136)}],links:[]};
 assert(map.links.length===0);
 const report={schema:'windstars.m02.jade-west-return.geometry.v1',scope:'ISOLATED FIRST RETURN STAGE. No claimed loop, outgoing western edge stays closed; existing Jade West seam requires separate host registration and L2 travel verification.',sourceHashes:hashes,map,construction:{gaugeM:1.06,stops:[{...map.stops[0],platform:{side:1,centerOffsetM:2.02,center:[(plate[0]+plate[1])/2,YTop,zC],widthM:1.26,lengthM:plate[1]-plate[0],datumOffsetM:.50},approach:{kind:'FOOT_BEVEL_STEP',road:'jade-lane',landing:[138.82,8,200.28],oldTrail:[139.475,8.055,196,'L0'],widthM:1.2,riserM:rise,treadM:tread,rows:stepRows}}],strips:[{id:cfg.id,kind:'formation',rows:B.rows}],abutments:B.abutments,span:cfg.span,parts:parts.map(({handle,...p})=>p),terrainChanges:false,submergedPiers:false},seam:{oldRegionId:O.id,oldPortId:'m02.jade-south.level.west',newPortId:'m02.jade-west-return.to-jade',gapM:seamM,travelDot,physicalPedestrianAndCrossingOnly:true},measurements:{...B.measurements,lengthM:L.lengthM,minCurveRadiusM:Math.min(...L.edges.filter(e=>e.radius>0).map(e=>e.radius)),maxGrade:Math.max(...L.edges.map(e=>e.grade)),shapeProbes:421,shapeHits:0,platformAndStairFootingChecks:footprintChecks.length,fullPadSamples,deepestWaterClearanceM,existingEntrance:et,westFootTransfer:footEvents},negativeCases:['missing abutment rejected','moving footing into lake rejected','original direct center tried and retained as blocked by preserved stone and precinct','original 4.0m east cap interfered with historic east walkway; moved to 4.8m without changing walkway','two un-beveled test staircase arrangements rejected by qualitative/native movement branch'],runtime:'BROWSER_L2_NOT_RUN',Android:'NOT RUN'};
+{
+const E0=[{id:'first',points:[[167,8.12,204.4],[165,8.12,204.4],[163,8.62,203.62],[161,8.62,203.62]]},
+{id:'middle',points:[[161,8.62,203.62],[155,8.62,203.62],[149,8.62,203.62],[143,8.62,203.62]]},edges.at(-1)];
+const old=O.runs[0].edges,w=new R.World({x:0,y:-9.81,z:0});const T=(await import('three')).Matrix4;
+const c=w.createCollider(R.ColliderDesc.cylinder(1.1620172262191772,1.357983946800232).setTranslation(164.01260375976562,8.162016868591309,206.6937255859375));w.updateSceneQueries();
+const shape=new R.Cuboid(1.70,1.025,1.145);
+const frame=(z)=>{const p=new V(...z.position),f=new V(...z.tangent), r=f.clone().cross(new V(0,1,0)).normalize(),u=r.clone().cross(f),q=new Q().setFromRotationMatrix(new T().makeBasis(f,u,r));return {p:p.clone().add(new V(0,1.23,0).applyQuaternion(q)),q};};
+function act(edges){const ret=edges.slice().reverse().map(q=>({...q,points:q.points.slice().reverse()})),l=compile('main',[...ret,...old],.16,6,0);
+const seam=l.edges.slice(0,edges.length).at(-1).s1,compareStart=32.47104781153481-31.0849800747566+seam,L=2.1555555555555554,n=Math.ceil(L/.26);
+let hits=[],queries=0;for(const dir of [-1,1])for(let u=-4;u<=3;u+=.015){const a=seam+u,b=a+dir*L;let q=frame(l.at(a));for(let j=1;j<=n;j++){queries++;const s=a+(b-a)*j/n,f=frame(l.at(s));const h=w.castShape(q.p,q.q,f.p.clone().sub(q.p),shape,.022,1,true);
+ if(h){hits.push({dir,s,vehicleS:a,x:l.at(s).position[0],toi:h.time_of_impact});break;}q=f;}}
+let q=frame(l.at(compareStart));const direct=[];for(let j=1;j<=n;j++){const s=compareStart-L*j/n,f=frame(l.at(s));const h=w.castShape(q.p,q.q,f.p.clone().sub(q.p),shape,.022,1,true); if(h)direct.push([s,h.time_of_impact,h.witness1,h.witness2]);q=f;}
+return {n:hits.length,queries,first:hits[0],last:hits.at(-1),direct,seam,r:l.edges[2].radius,g:l.edges[2].grade};
+}
+
+const observed=act(E0), revised=act(edges);
+assert.equal(observed.n,150);
+assert(Math.abs(observed.direct[0][1]-.9267727136611938)<1e-8);
+assert.equal(revised.n,0);
+report.rockReplay={observedBody:{kind:'Rapier cylinder',at:[164.01260375976562,8.162016868591309,206.6937255859375],radius:1.357983946800232,halfHeight:1.1620172262191772},exactWebDiagnosis:'495d7236b5ba5ad2db9eafd7c4e7a803243982d6ca8998760c2e8cb55367c71a',before:observed,after:revised,castMarginM:.022,spanLookaheadM:2.1555555555555554,vehicleHalf:[1.70,1.025,1.145],updatedApproachLip:{northTrimM:.22,fullMinWidthM:2.14,wheelAndEnvelopeUnchanged:true}};
+w.free();
+}
 console.log('GEOMETRY '+JSON.stringify(report));
 }finally{await s.close()}
