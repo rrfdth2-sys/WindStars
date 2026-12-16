@@ -18,7 +18,8 @@ const throughEarth=through?JSON.parse(read("studio/examples/m02/village-south-ex
 const dual=process.env.WS_M02_DUAL_TEST??"";
 assert(["","jade","creekwind"].includes(dual)&&(!dual||through));
 const jade=dual==="jade";
-const candidateSlot=dual?"windstars.m02-dual.windstars.save.2":through?"windstars.m02-through.windstars.save.2":"windstars.save.2";
+const fieldLift=process.env.WS_M02_LIFT_FIELD_SMOKE==="1";
+const candidateSlot=fieldLift?"windstars.m02-lift-field.windstars.save.2":dual?"windstars.m02-dual.windstars.save.2":through?"windstars.m02-through.windstars.save.2":"windstars.save.2";
 assert(["","hillside","shore-span"].includes(stage)&&(!negative||stage));
 const template=stage?JSON.parse(read("studio/examples/m02/"+stage+".ride.json")):undefined;
 const earth=jade?JSON.parse(read("studio/examples/m02/jade-south.earthwork.json")):template??JSON.parse(read("studio/examples/m02/creekwind-south.earthwork.json"));
@@ -60,7 +61,7 @@ try{
  const {ground}=await vite.ssrLoadModule("/src/land.ts");
  const {migrate}=await vite.ssrLoadModule("/src/core/save.ts");
  const first=route.construction.stops[0].platform;
- const west=jade?earth.dryGroundLinks[0].to.slice(0,3):dual?earth.dryGroundLinks[0].endXYZ:through?first.center.map((v,i)=>i===1?v+.015:v+1.88*first.tangent[i]):
+ const west=fieldLift?[198,8.055,196]:jade?earth.dryGroundLinks[0].to.slice(0,3):dual?earth.dryGroundLinks[0].endXYZ:through?first.center.map((v,i)=>i===1?v+.015:v+1.88*first.tangent[i]):
    template?template.accessWitness[0].start:earth.dryGroundLinks[0].endXYZ;
  fixture=migrate({open:[0,1],found:[5,20]});
  fixture.clock.hour=10.35;fixture.clock.flow=false;
@@ -147,6 +148,27 @@ async function boot(){
  await page.waitForFunction(()=>document.body?.dataset.ready==="1"||document.querySelector("#loading")?.textContent?.includes("加载失败"),null,{timeout:135000});
  const observed=await page.evaluate(()=>[document.body.dataset.ready,document.querySelector("#loading")?.textContent]);
  assert.equal(observed[0],"1",String(observed[1]));
+}
+async function liftFieldJourney(){
+ const first=await state();
+ assert(first.ground&&first.collider&&first.sceneOwners.length===2&&first.sceneOwners.every(q=>q[1]===3.6&&q[2]===0));
+ const field=await page.evaluate(()=>JSON.parse(document.querySelector('canvas[data-m02-lift-field]').dataset.m02LiftField));
+ assert.equal(field.activeRailEdges,0);assert.equal(field.status,"HOLD_NO_RAIL_CUSTODY");
+ assert.equal(field.parts,198);assert(field.physicalSweep>=20);
+ log("actual production world shaft preflight; incoming lines still closed",field);
+ for(const goal of [[202.35,202.15],[204.5,202.15],[207.6,202.0],[210.2,202.0]])await walk(goal,.54,30000);
+ const seen=await state();assert(seen.ground&&seen.collider&&!seen.board);
+ assert(seen.sceneOwners.every(q=>q[1]===3.6&&q[2]===0&&q[3]===0));
+ await capture("native-jade-shaft-closed");
+ await page.locator("#map").tap();await page.locator("#chartIndex").tap();
+ await page.locator("#chartAll").tap();
+ await page.waitForFunction(()=>document.querySelector("#chartAll")?.getAttribute("aria-pressed")==="true");
+ const m=page.locator("canvas[data-m02-rail]");
+ assert.equal(await m.getAttribute("data-m02-rail"),"5/11/2");
+ assert.equal(await m.getAttribute("data-m02-selected-atlases"),"[]");
+ assert.deepEqual(report.faults,[]);
+ report.result=field.hits.length?"HOLD actual production field sweep obstruction; both services still preserved":"PASS field geometry preflight; occupancy, drive and edges remain HOLD";
+ report.android="NOT RUN";flush();
 }
 async function dualJourney(){
  const first=await state();assert(first.ground&&first.collider&&!first.board&&first.active==="");
@@ -364,7 +386,8 @@ try{
    if(!localStorage.getItem(saveKey))localStorage.setItem(saveKey,JSON.stringify({...fixture,visits:["windstars.test.unmodified"]}));
  },{saveKey,candidateSlot,through,dual,fixture});
  await boot();
- if(dual)await dualJourney();
+ if(fieldLift)await liftFieldJourney();
+ else if(dual)await dualJourney();
  else if(through)await throughJourney();
  else {
  const initial=await state();

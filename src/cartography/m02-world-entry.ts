@@ -9,12 +9,12 @@ import type {RailVec} from "./rail-line";
 import {mountLocalGroundCandidate} from "../land";
 import {applyBenchHeight,type Bench} from "../../studio/forge/m02-earthwork";
 
-export function mountM02Landscape(){
+export function mountM02Landscape(extra:readonly Bench[]=[]){
   const benches=construction.benches as unknown as readonly Bench[];
   if(benches.length!==1||benches.some(b=>!b.center.every(Number.isFinite)||
     !(b.maxCutM>0&&b.maxCutM<=.16)||b.stopId!=="m02.east-meadow"||b.center[0]+b.halfLengthM+b.bevelM>=248))
     throw Error("M02 has no authorized local platform footprint");
-  mountLocalGroundCandidate(base=>applyBenchHeight(base,benches));
+  mountLocalGroundCandidate(base=>applyBenchHeight(base,[...benches,...extra]));
 }
 
 type Host=Omit<Parameters<typeof mountWorldRail>[0],"spec"|"infrastructure">;

@@ -1,0 +1,72 @@
+{
+  "schema": "windstars.m02.world-touch.v1",
+  "result": "PASS field geometry preflight; occupancy, drive and edges remain HOLD",
+  "android": "NOT RUN",
+  "saveIsolation": "NOT RUN",
+  "source": {
+    "terrain": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+    "route": "38688031419c1266e03eb84ab7a70798e562a23efe082bebdae180f27cfdde1e",
+    "earthwork": "71a327b36555d3aeaa1c454c524d175e66b63a0b9398a961216e738c8d71f1b2",
+    "web": "c9783fc4e7e24de94e00a5b2d4f31e4f570682783a152649102a12ef65cec3a9",
+    "files": 77,
+    "bytes": 20931535,
+    "firstLineRoute": "01af9ed62078c029e11bfd8a07ad72c369e1d1c43675b3fe5d9fff90faa91c0f",
+    "firstLineWorks": "608833946ec505734f42bc4bec630bf36076318c0095e8411c67459154be0c6f",
+    "jadeRoute": "237d6e3c65f05d909bd05c1368dfd6e29682e9cdbc2180e6f21c576946f86f9a",
+    "jadeWorks": "43150d9fe463c9d71f8a05d5b0ef62fc655a1ddd002aa56d54c7ecd50b81b4d3"
+  },
+  "events": [
+    {
+      "name": "actual production world shaft preflight; incoming lines still closed",
+      "status": "HOLD_NO_RAIL_CUSTODY",
+      "signedGeometry": "3b64e773737e9a921d35b6c9a8f1cc0547e029fc",
+      "parts": 198,
+      "gaugeM": 1.06,
+      "riseM": 19.73,
+      "physicalSweep": 52,
+      "hits": [],
+      "pinState": [
+        true,
+        false
+      ],
+      "activeRailEdges": 0
+    }
+  ],
+  "snapshots": {
+    "native-jade-shaft-closed": "72df53efd221da7fc6fd51fd7187ce03fc9cd929f658a683916984c94093d720"
+  },
+  "faults": [],
+  "stage": "dual-jade",
+  "negative": false,
+  "builder": {
+    "scope": "ISOLATED WEB ONLY",
+    "source": {
+      "world": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+      "earlierWeb": "7018579ea37abc4e4d3e8cd30276fe41e3ceaf8f12e7c5b17925ddaa158d92d7",
+      "route": "38688031419c1266e03eb84ab7a70798e562a23efe082bebdae180f27cfdde1e",
+      "surveyedWorks": "71a327b36555d3aeaa1c454c524d175e66b63a0b9398a961216e738c8d71f1b2",
+      "isolatedThrough": true,
+      "dual": true,
+      "jadeRoute": "237d6e3c65f05d909bd05c1368dfd6e29682e9cdbc2180e6f21c576946f86f9a",
+      "jadeWorks": "43150d9fe463c9d71f8a05d5b0ef62fc655a1ddd002aa56d54c7ecd50b81b4d3",
+      "isolatedLiftField": "855bdc1f1ab92851ec12696c6cce466111e628f85b4bc2c8eb363c727dc0881d",
+      "originalRoute": "01af9ed62078c029e11bfd8a07ad72c369e1d1c43675b3fe5d9fff90faa91c0f",
+      "originalWorks": "608833946ec505734f42bc4bec630bf36076318c0095e8411c67459154be0c6f"
+    },
+    "result": {
+      "files": 77,
+      "bytes": 20931535,
+      "sha256": "d563765fce22bef341930ae0a27512912d2980de6964e405ba8fa2a5126f2565"
+    },
+    "android": "NOT RUN",
+    "signing": "NOT RUN"
+  },
+  "atlas": {
+    "oldStops": 5,
+    "oldSpans": 11,
+    "oldVehicles": 2,
+    "selectedRoutes": []
+  },
+  "scope": "Actual game Web production mount, native touch approach to a fenced shaft. No route authority and no gameplay travel across this lift. Isolated Chromium lab for loaded motion is separate.",
+  "signing": "NOT RUN"
+}

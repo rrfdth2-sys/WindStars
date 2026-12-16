@@ -16,6 +16,9 @@ if(!Array.isArray(values)||values.filter(d=>d.exterior).length!==1||!values.some
 process.env.VITE_WS_M02_WORLD="1";
 const dual=process.env.WS_M02_DUAL==="1";
 if(dual&&process.env.WS_M02_THROUGH!=="1")throw Error("Dual candidate requires sealed through source");
+const lift=process.env.WS_M02_LIFT_FIELD==="1";
+if(lift&&(!dual||createHash("sha256").update(readFileSync("studio/examples/m02/meadow-jade-lift.geometry.json")).digest("hex")!==
+ "855bdc1f1ab92851ec12696c6cce466111e628f85b4bc2c8eb363c727dc0881d"))throw Error("M02 needs exact isolated loaded lift geometry");
 const layout=process.env.WS_M02_TEMPLATE??"", obstruction=process.env.WS_M02_TEMPLATE_OBSTRUCTION??"";
 const through=process.env.WS_M02_THROUGH??"";
 if(!["","1"].includes(through)||through&&(layout||obstruction))throw Error("Invalid M02 through preview selector");
@@ -24,7 +27,7 @@ if(!["","hillside","shore-span"].includes(layout) || !["","1"].includes(obstruct
 export default defineConfig({
   ...main,publicDir:realpathSync(verifiedPublic),
   define:{...main.define,__WS_PRIVATE_CREEK__:"true",__WS_PRIVATE_FACADES__:"true",'import.meta.env.VITE_WS_M02_WORLD':'"1"',
-    'import.meta.env.VITE_WS_M02_TEMPLATE':JSON.stringify(layout),'import.meta.env.VITE_WS_M02_DUAL':JSON.stringify(dual?'1':''),
+    'import.meta.env.VITE_WS_M02_TEMPLATE':JSON.stringify(layout),'import.meta.env.VITE_WS_M02_DUAL':JSON.stringify(dual?'1':''),'import.meta.env.VITE_WS_M02_LIFT_FIELD':JSON.stringify(lift?'1':''),
     'import.meta.env.VITE_WS_M02_THROUGH':JSON.stringify(through),
     'import.meta.env.VITE_WS_M02_TEMPLATE_OBSTRUCTION':JSON.stringify(obstruction)},
   plugins:[{

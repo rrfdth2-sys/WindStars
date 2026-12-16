@@ -11,6 +11,7 @@ type HostInput=Readonly<{
   // A fresh keyed positive result from the current route, registration and
   // containment owner. These are never inferred from the requested command.
   authority:boolean;
+  physicalPortReady:readonly [boolean,boolean];
   cart:(Omit<Vehicle,"chockLocked"|"chockClear">&Readonly<{colliders:readonly R.Collider[]}>)|null;
 }>;
 type Geometry=Readonly<{center:RailVec;forward:RailVec;low:LiftPort;high:LiftPort}>;
@@ -28,11 +29,13 @@ export function mountM02LoadedLiftDevice(scene:T.Group, world:R.World, c:LoadedL
    riseM:c.measuredRiseM,deckLengthM:c.deckLengthM,widthM:c.deckWidthM,gaugeM:1.06,
    cartHalfM:1.2,travelS:c.measuredRiseM/c.maxSpeedMps,
    lowPort:{position:p0,tangent:[...g.forward],gaugeM:1.06},highPort:{position:p1,tangent:[...g.forward],gaugeM:1.06}};
- const floor:{c:R.Collider|null}={c:null};
+ const floor:{c:R.Collider|null}={c:null}, steelHead:R.Collider[]=[],moving:{col:R.Collider;size:RailVec;direction:1|-1}[]=[];
  const platform=mountRailLift(scene,spec,(p,size,yaw,kind)=>{
    const col=world.createCollider(R.ColliderDesc.cuboid(size[0]/2,size[1]/2,size[2]/2)
       .setTranslation(p.x,p.y,p.z).setRotation(new T.Quaternion().setFromAxisAngle(Y,yaw)));
    owned.add(col.handle);
+   if(kind!=="tower")moving.push({col,size,direction:kind==="counterweight"?-1:1});
+   if(kind==="rail"&&Math.abs(size[1]-.032)<1e-6)steelHead.push(col);
    if(kind==="deck"&&Math.abs(size[0]-(c.deckLengthM-.024))<.001&&Math.abs(size[1]-.163)<.001)floor.c=col;
    return col;
  });
@@ -60,7 +63,7 @@ export function mountM02LoadedLiftDevice(scene:T.Group, world:R.World, c:LoadedL
      return !!world.castRay(new R.Ray(origin,new T.Vector3(0,-1,0)),.24,true,
        undefined,undefined,undefined,undefined,c=>c.handle===floor.c!.handle);
    }));
-   ctl.step(dt,{tick:input.tick,power:input.power,authority:input.authority,clear:!blocked&&supported,
+   ctl.step(dt,{tick:input.tick,power:input.power,authority:input.authority===true&&input.physicalPortReady?.[0]===true&&input.physicalPortReady?.[1]===true,clear:!blocked&&supported,
      gateClosed:m.gateClosed,gateOpen:m.gateOpen,berthLock:m.berthLock,boltsClear:m.allBoltsClear,aligned:m.aligned,
      cart:car?{id:car.id,fullyOnDeck:car.fullyOnDeck,riderOnCart:car.riderOnCart,brakeHeld:car.brakeHeld,
        chockLocked:m.chockLocked,chockClear:m.chockClear,vx:car.vx}:null});
@@ -71,6 +74,30 @@ export function mountM02LoadedLiftDevice(scene:T.Group, world:R.World, c:LoadedL
      boardOpen:state.traction?.landing==="low",releaseOpen:state.traction?.landing==="high"} as RailLiftView);
    return state;
  }
- return {step,request:(to:LoadedLiftLanding,cartId:string,tick:number)=>ctl.request(to,cartId,tick),
+ const railEnds=(side:LoadedLiftLanding)=>{
+   const dx=(side==="low"?-1:1)*(c.deckLengthM-.021)/2;
+   return steelHead.map(rail=>{
+     const m=rail.translation();
+     return [m.x+g.forward[0]*dx,m.y+.016,m.z+g.forward[2]*dx] as RailVec;
+   });
+ };
+ function auditExternalStroke(){
+   if(ctl.view().phase!=="dock"||ctl.view().side!=="low"||ctl.view().y!==0)
+      throw Error("Full fixture sweep is a low-parked preflight only");
+   const accept=(col:R.Collider)=>!owned.has(col.handle)&&!mechanics.owns(col)&&col.isEnabled()&&!col.isSensor();
+   const hits:(string|number)[][]=[];
+   for(const [i,{col,size,direction}] of moving.entries()){
+     const shape=new R.Cuboid(size[0]/2,size[1]/2,size[2]/2),p=col.translation(),r=col.rotation();
+     const hit=world.castShape(p,r,new T.Vector3(0,direction*c.measuredRiseM,0),shape,0,1,true,
+       undefined,undefined,undefined,undefined,accept);
+     if(hit)hits.push(["moving-fixture",i,hit.collider.handle,hit.time_of_impact]);
+   }
+   const [x,y,z]=datum();
+   const loaded=world.castShape(new T.Vector3(x,y+1.205,z),q,new T.Vector3(0,c.measuredRiseM,0),
+      hull,0,1,true,undefined,undefined,undefined,undefined,accept);
+   if(loaded)hits.push(["loaded-envelope",loaded.collider.handle,loaded.time_of_impact]);
+   return {physicallySwept:moving.length+1,hits};
+ }
+ return {step,railEnds,auditExternalStroke,request:(to:LoadedLiftLanding,cartId:string,tick:number)=>ctl.request(to,cartId,tick),
    permitted:ctl.permitted,view:ctl.view,datum,assembly:platform.assembly,fixtures:mechanics.read};
 }
