@@ -7,6 +7,7 @@ import {createRequire} from "node:module";
 import {createHash} from "node:crypto";
 import {dirname,join} from "node:path";
 import {createServer} from "vite";
+import {carryNearCommon} from "./m02-foothill-s43-carrier-fixture.mjs";
 const sha=b=>createHash("sha256").update(b).digest("hex");
 const field=read(process.argv[2]), raw=read("studio/examples/m02/creekwind-return-foothill-s43.candidate.json"),
   spec=JSON.parse(raw), terrain=JSON.parse(field), routeRaw=read("studio/examples/m02/creekwind-south.route.json"),route=JSON.parse(routeRaw).map;
@@ -23,7 +24,7 @@ try{
  const {waters}=await server.ssrLoadModule("/src/cartography/water/map.ts");
  const {compileFixedRailLane}=await server.ssrLoadModule("/src/cartography/rail-line.ts");
  const {mountRailTrack}=await server.ssrLoadModule("/src/cartography/rail-fixed-track.ts");
- const {railFrame,wheelCenterM,wheelRadiusM}=await server.ssrLoadModule("/src/cartography/rail-volume.ts");
+ const {railFrame,railSteels,wheelCenterM,wheelRadiusM}=await server.ssrLoadModule("/src/cartography/rail-volume.ts");
  await R.init();
  const V=T.Vector3,Q=T.Quaternion,up=new V(0,1,0),down=new V(0,-1,0),world=new R.World(new V());
  const main=compileFixedRailLane("main",route.runs[0].edges,.16,6,0),branch=compileFixedRailLane("main",[
@@ -133,7 +134,14 @@ try{
    at(target,true,true);assert(occupying()&&!check(target,1));
  }
  assert(contacts.length>=crossing.length);
- console.log(JSON.stringify({result:"HOLD_NO_RUNNING_FROG",source:{terrain:sha(field),candidate:sha(raw),route:sha(routeRaw)},gaugeM:1.06,sharedCutWindowM:spec.part.reserveCommonGuardIntervalM,
+ const carrierRequested=process.argv.includes("--carrier");
+ // A fresh test world owns its own pinned soil and exactly one stock
+ // throat; no colliders are disabled or removed from the G world.
+ const carrierWorld=carrierRequested?new R.World(new V()):null;
+ const carrierLand=carrierWorld?.createCollider(R.ColliderDesc.trimesh(new Float32Array(v),new Uint32Array(tri),R.TriMeshFlags.FIX_INTERNAL_EDGES));
+ const carrier=carrierWorld?carryNearCommon({R,T,main,branch,railFrame,railSteels,soilWorld:carrierWorld,land:carrierLand,pinnedRegionStart:spec.candidate.start}):undefined;
+ carrierWorld?.free();
+ console.log(JSON.stringify({result:"HOLD_NO_RUNNING_FROG",carrier,source:{terrain:sha(field),candidate:sha(raw),route:sha(routeRaw)},gaugeM:1.06,sharedCutWindowM:spec.part.reserveCommonGuardIntervalM,
    branchSurveyM:branch.lengthM,pads,ownedStockSegments:stock.size,probeArmsUninstalled:true,overlapPairs:contacts.length,
    beyondInitialSharedPairs:crossing.length,beyondInitialRefs:[...new Set(crossing.map(c=>c.stock))],
    commonOverlap:{count:analysed.length-crossing.length,lastBranchM:Math.max(...analysed.filter(c=>c.branchM<=4).map(c=>c.branchM))},
