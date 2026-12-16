@@ -20,6 +20,7 @@ assert(["","jade","creekwind"].includes(dual)&&(!dual||through));
 const jade=dual==="jade";
 const fieldLift=process.env.WS_M02_LIFT_FIELD_SMOKE==="1";
 const liftRide=process.env.WS_M02_LIFT_RIDE_SMOKE==="1";
+const liftMeadow=liftRide&&process.env.WS_M02_LIFT_MEADOW_SMOKE==="1";
 const liftNear=liftRide&&process.env.WS_M02_LIFT_RIDE_NEAR_STATION==="1";
 const candidateSlot=liftRide?"windstars.m02-lift-ride.windstars.save.2":fieldLift?"windstars.m02-lift-field.windstars.save.2":dual?"windstars.m02-dual.windstars.save.2":through?"windstars.m02-through.windstars.save.2":"windstars.save.2";
 assert(["","hillside","shore-span"].includes(stage)&&(!negative||stage));
@@ -159,10 +160,23 @@ async function loadedLiftJourney(){
  for(const goal of liftNear?[]:[...outboundRamp(east).reverse(),pos(vEast.platform.center)]){const q=await walk(goal,.42,85000);log("walked real access",{p:q.p,ground:q.ground});}
  await waitState(q=>q.board&&q.station===vEast.id,55000,"real Jade east station board");
  await by("board").tap();log("native seated",await waitState(q=>q.phase==="ride"&&q.lift,65000,"native seated"));
+ const stationMenu=async(wanted)=>{
+   await by("auto").tap();
+   const selector="#m02-rail-controls [data-m02-destination]:visible";
+   const offered=await page.locator(selector).evaluateAll(bs=>bs.map(b=>b.getAttribute("data-m02-destination")));
+   assert.deepEqual(offered.sort(),[...wanted].sort(),"only stations on the physically same current side");
+   assert.equal(await page.getByRole("button",{name:"自动驾驶",exact:true}).isVisible(),false);
+   return offered;
+ };
+ if(liftMeadow){
+   const offered=await stationMenu([vWest.id,vEast.id]);
+   log("low side cannot plan Meadow before lift authority",{offered});
+   await by("auto").tap();
+ }
  const drive=async(key,pred,label)=>{
    const b=await by(key).boundingBox();assert(b);
    const samples=[];await event("touchStart",b.x+b.width/2,b.y+b.height/2);
-   try{const q=await waitState(q=>{if(samples.length%50===0)log(label+" progress",{q});return pred(q);},420000,label,samples);log(label,{q,n:samples.length});return q;}
+   try{const q=await waitState(q=>{if(samples.length%50===0)log(label+" progress",{q});return pred(q);},liftMeadow?800000:420000,label,samples);log(label,{q,n:samples.length});return q;}
    finally{await event("touchEnd");}
  };
  const travel=async(goal,heightM)=>{
@@ -199,6 +213,39 @@ async function loadedLiftJourney(){
  await drive("forward",q=>q.lift&&Math.abs(q.s-q.lift.seam)<.00007&&q.v===0,"actual low approach drives onto deck");
  const high=await travel("high",19.73);
  await drive("forward",q=>q.s>high.lift.joint[1]+2&&q.v>.2,"same cart physically exits high side");
+ if(liftMeadow){
+   const meadow="m02.east-meadow";
+   const offered=await stationMenu([meadow]);
+   log("high side cannot plan an uncommissioned or low side station",{offered});
+   await page.locator('[data-m02-destination="'+meadow+'"]').tap();
+   await waitState(q=>q.v===0&&q.target===meadow,85000,"accepted manual Meadow station bound");
+   const stop=await drive("forward",isAt(meadow),"same cart reaches East Meadow native platform");
+   assert(stop.s-high.lift.joint[1]>70,"must traverse the high viaduct, not just the port");
+   assert.equal(stop.lift.id,high.lift.id);
+   await by("exit").tap();
+   const foot=await waitState(q=>q.phase==="walk"&&q.collider&&q.ground,85000,"safe footing at the real East Meadow native platform");
+   const expected=(await import("node:fs")).readFileSync("studio/examples/m02/creekwind-south.earthwork.json","utf8");
+   const p=JSON.parse(expected).strips.find(s=>s.stopId===meadow&&s.kind==="platform");
+   assert(p&&p.rows.some(r=>dist(pos(r.left),pos(foot.p))<1.10&&Math.abs(r.left[1]-foot.p[1])<.075),"actual Meadow platform support");
+   log("native East Meadow grounded dismount",{foot});
+   try{await capture("meadow-station-through-arrival");}catch{report.captureNote="optional real still timed out";}
+   await waitState(q=>q.board&&q.station===meadow,85000,"same original Meadow platform can reboard");
+   await by("board").tap();
+   await waitState(q=>q.phase==="ride",85000,"same carriage from Meadow");
+   const returned=await drive("back",q=>q.lift&&Math.abs(q.s-q.lift.seam)<.00007&&q.v===0,"Meadow to high deck full reversed viaduct");
+   assert(returned.lift.id===high.lift.id&&returned.lift.side==="high"&&returned.lift.permit,
+     "no target side substitution or premature direction handoff");
+   assert.equal(returned.revision,stop.revision+2);
+   const ready=await waitState(q=>q.lift?.ready&&q.lift?.pins?.[1]===true,65000,"still exactly on the high pinned deck");
+   const saved=await page.evaluate(({candidateSlot,saveKey})=>({official:localStorage.getItem(saveKey),own:JSON.parse(sessionStorage.getItem(candidateSlot)),debug:typeof window.debug}),{candidateSlot,saveKey});
+   assert.equal(saved.official,JSON.stringify({...fixture,visits:["windstars.test.unmodified"]}));
+   assert.equal(saved.own.position.region,"windstars.base.site.meadow");assert.equal(saved.own.position.layer,"L0");assert.equal(saved.debug,"undefined");
+   assert.deepEqual(report.faults,[]);
+   log("Meadow original station identity and exact high-deck handback",{savedRegion:saved.own.position.region,savedLayer:saved.own.position.layer,ready});
+   report.result="PASS exact production full upper viaduct East Meadow arrival/footing/reboard and reverse same cart";
+   report.saveIsolation="PASS ordinary old save untouched; actual East Meadow L0 identity";
+   flush();return;
+ }
  // Controlled reversal after the full cart clears the high rail joint.
  await drive("back",q=>q.lift&&Math.abs(q.s-q.lift.seam)<.00007&&q.v===0,"same cart reverses and boards from high side");
  const low=await travel("low",0);

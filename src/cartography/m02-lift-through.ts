@@ -9,13 +9,14 @@ import type {LoadedLiftLanding} from "./rail-lift";
 type Lane=RailLine["routes"]["main"];
 const id="m02.meadow-jade.loaded.cart";
 export function loadedThroughRail(o:{
- low:Lane;high:Lane;center:RailVec;deckLength:number;startM:number;finishM:number;
+ low:Lane;high:Lane;center:RailVec;deckLength:number;startM:number;finishM:number;commissionedUpperM:number;
  lift:ReturnType<typeof mountM02LoadedLiftDevice>;world:R.World;
  installed:()=>readonly [boolean,boolean];canvas:HTMLCanvasElement;
 }){
  const half=o.deckLength/2, seam=o.low.lengthM+half, out=seam+half,total=out+o.high.lengthM;
  let tick=0,active=false,eligible=false,request=false,hold=true;
  let lastSide:LoadedLiftLanding="low";
+ const permittedUpper=out+o.commissionedUpperM;
  const intake:readonly [number,number]=[o.low.lengthM-1.55,out+1.55];
  const part=(s:number)=>{
    if(s<o.low.lengthM)return o.low.at(s);
@@ -32,7 +33,7 @@ export function loadedThroughRail(o:{
    if(active||v.phase!=="dock"&&s>=intake[0]&&s<=intake[1])return [s,s];
    if(s<seam-1e-5 || Math.abs(s-seam)<1e-5&&lastSide==="low")
      return [lo,Math.min(hi,permit&&v.side==="low"?seam:Math.max(s,intake[0]))];
-   return [Math.max(lo,permit&&v.side==="high"?seam:Math.min(s,intake[1])),hi];
+   return [Math.max(lo,permit&&v.side==="high"?seam:Math.min(s,intake[1])),Math.min(hi,permittedUpper)];
  }
  function step(dt:number,q:{s:number;v:number;arm:string;position:T.Vector3;actor:T.Vector3;seated:boolean;body:R.Collider}){
    const before=o.lift.view(),on=Math.abs(q.s-seam)<1e-5;
@@ -69,7 +70,12 @@ export function loadedThroughRail(o:{
    const stationary=blocked||hold&&on;hold=false;
    return stationary;
  }
- return {line,out,seam,limits,step, available:()=>eligible,
+ function canStop(fromM:number,toM:number){
+   const v=o.lift.view();
+   if(active||v.phase!=="dock"||Math.abs(fromM-seam)<1e-4)return false;
+   return fromM<seam?toM<o.low.lengthM:toM>out&&toM<=permittedUpper+1e-6;
+ }
+ return {line,out,seam,limits,step,canStop, available:()=>eligible,
    request:()=>{if(!eligible||active)return false;request=true;return true;},
    text:()=>{
      const p=o.lift.view();

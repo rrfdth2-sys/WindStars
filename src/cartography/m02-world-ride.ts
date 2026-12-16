@@ -33,6 +33,7 @@ type LiftRide = {
  stops:readonly {id:string;sM:number}[];
  limits:(lower:number,upper:number,s:number)=>[number,number];
  step:(dt:number,input:{s:number;v:number;arm:string;position:T.Vector3;actor:T.Vector3;seated:boolean;body:R.Collider})=>boolean;
+ canStop:(fromM:number,toM:number)=>boolean;
  request:()=>boolean;
  text:()=>string;
  available:()=>boolean;
@@ -225,7 +226,7 @@ export async function mountWorldRail(o:Props){
     scopedStop:()=>limit()[1],
     localReverse:{minimum:()=>limit()[0],maxMps:reverseCapMps},endContinuous:true,reverseContinuous:!!lift});
   const driver=createHoldDriver(vehicle),intent=holdIntent();
-  let phase:Phase="walk",note="",elapsed=0,serial=0,mode:StopMode="AUTO",chooseOpen=false;
+  let phase:Phase="walk",note="",elapsed=0,serial=0,mode:StopMode=lift?"MANUAL":"AUTO",chooseOpen=false;
   let from=new V(),to=new V(),anchor:WorldRailPlatform|null=null,renderWeight=0;
   let maxObservedStepM=0,motionSteps=0;
   const mounted=()=>phase==="ride";
@@ -244,8 +245,8 @@ export async function mountWorldRail(o:Props){
   const autoMode=button("自动驾驶",()=>mode="AUTO"),manualMode=button("手动停靠",()=>mode="MANUAL");
   const destinations=platforms.map(p=>{
     const b=button(p.title,()=>{
-      if(!mounted()||!o.uiAvailable())return;
-      const result=stopControl.choose(p.id,mode,vehicle.view());
+      if(!mounted()||!o.uiAvailable()||lift&&!lift.canStop(vehicle.view().s,p.sM))return;
+      const result=stopControl.choose(p.id,lift?"MANUAL":mode,vehicle.view());
       if(result==="REJECTED")return;
       note=result==="HERE"?"已在"+p.title:mode==="MANUAL"?"手动停靠已设定 · "+p.title:"";
       chooseOpen=false;intent.clear();driver.park();
@@ -354,7 +355,7 @@ export async function mountWorldRail(o:Props){
     stopControl.cancel();chooseOpen=false;intent.clear();driver.park();
   };
   key("auto").onclick=()=>{
-    if(lift||!mounted()||!o.uiAvailable())return;
+    if(!mounted()||!o.uiAvailable())return;
     if(trip==="run"){halt(true);return;}
     if(trip==="pause"){chooseOpen=!chooseOpen;return;}
     const active=stopControl.view();
@@ -488,7 +489,11 @@ export async function mountWorldRail(o:Props){
     document.body.classList.toggle("m02-riding",busy()&&visible);
     key("board").hidden=!berth;
     for(const id of ["forward","back","auto","exit"])key(id).hidden=!mounted();
-    if(lift){key("auto").hidden=true;liftKey.hidden=!mounted()||!lift.available();}
+    if(lift){
+      key("auto").hidden=!mounted()||!platforms.some(p=>lift.canStop(v.s,p.sM));
+      liftKey.hidden=!mounted()||!lift.available();
+      autoMode.hidden=manualMode.hidden=true;
+    }
     const request=stopControl.view(),target=request?.station;
     chooser.hidden=!mounted()||!chooseOpen||trip!=="off";
     cruise.hidden=!through||!mounted()||(trip==="off"&&!(chooseOpen&&editOpen));
@@ -502,9 +507,12 @@ export async function mountWorldRail(o:Props){
     info.textContent=(trip!=="off"?list:[...via,...(final?[final]:[])]).map(x=>platforms.find(p=>p.id===x)?.title).join(" → ");
     if(through)canvas.dataset.m02Cruise=trip;
     autoMode.setAttribute("aria-pressed",String(mode==="AUTO"));manualMode.setAttribute("aria-pressed",String(mode==="MANUAL"));
-    for(const [j,p] of platforms.entries())destinations[j].disabled=v.v===0&&Math.abs(v.s-p.sM)<=stationToleranceM;
+    for(const [j,p] of platforms.entries()){
+      destinations[j].hidden=!!lift&&!lift.canStop(v.s,p.sM);
+      destinations[j].disabled=v.v===0&&Math.abs(v.s-p.sM)<=stationToleranceM;
+    }
     key("auto").textContent=trip==="run"?"暂停巡航":trip==="pause"?"查看巡航":request?(request.mode==="AUTO"?"退出自动":"取消手动停靠"):
-      platforms.length>2?"选择站点":"自动到"+(v.s>(west.sM+east.sM)/2?west.title:east.title);
+      lift?"手动停靠":platforms.length>2?"选择站点":"自动到"+(v.s>(west.sM+east.sM)/2?west.title:east.title);
     output.textContent=busy()?(phase==="ride"?Math.abs(v.v).toFixed(2)+" m/s · "+(v.blockedBy
       ?v.blockedBy==="m02.track.unsupported-seam"?"接缝承托异常 · 已制动":"路线上有实体障碍 · 已制动"
       :request?.phase==="settle"?"正在制动 · 停稳后前往 "+request.station.title:
@@ -525,7 +533,7 @@ export async function mountWorldRail(o:Props){
   function map():{index:typeof idx;atlas:typeof liveRegion.atlas;dynamic:RailAtlasLive}{
     const v=vehicle.view(),a=vehicle.at(1),state=stopControl.view();
     const target=state?.phase==="armed"?state.station:null, atlas=through?.atlas??liveRegion.atlas;
-    const selected=target&&Math.abs(target.sM-v.s)>.001
+    const selected=!lift&&target&&Math.abs(target.sM-v.s)>.001
       ?through?through.selected(v.s,target.sM,mapGate()):[{runId:run.id,fromM:v.s,toM:target.sM}]:[];
     return {index:idx,atlas,dynamic:{id:atlas.id,revision:atlas.revision,scope:"world",
       vehicles:[{id:lift?.line.id??spec.id+".cart",layer:run.layer,position:a.position,forwardXZ:[a.tangent[0],a.tangent[2]]}],selected}};
