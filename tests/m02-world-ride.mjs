@@ -16,13 +16,16 @@ assert(!through||!stage&&!negative);
 const throughRoute=through?JSON.parse(read("studio/examples/m02/village-south-extension.route.json")):null;
 const throughEarth=through?JSON.parse(read("studio/examples/m02/village-south-extension.earthwork.json")):null;
 const dual=process.env.WS_M02_DUAL_TEST??"";
+const choice=process.env.WS_M02_UPLAND_TEST??"";
+assert(["","tide-ledge","silver-ridge"].includes(choice)&&(!choice||dual==="jade"));
 assert(["","jade","creekwind"].includes(dual)&&(!dual||through));
 const jade=dual==="jade";
 const candidateSlot=dual?"windstars.m02-dual.windstars.save.2":through?"windstars.m02-through.windstars.save.2":"windstars.save.2";
 assert(["","hillside","shore-span"].includes(stage)&&(!negative||stage));
 const template=stage?JSON.parse(read("studio/examples/m02/"+stage+".ride.json")):undefined;
-const earth=jade?JSON.parse(read("studio/examples/m02/jade-south.earthwork.json")):template??JSON.parse(read("studio/examples/m02/creekwind-south.earthwork.json"));
-const route=jade?JSON.parse(read("studio/examples/m02/jade-south.route.json")):template??JSON.parse(read("studio/examples/m02/creekwind-south.route.json"));
+const stem=choice||"jade-south";
+const earth=jade?JSON.parse(read("studio/examples/m02/"+stem+".earthwork.json")):template??JSON.parse(read("studio/examples/m02/creekwind-south.earthwork.json"));
+const route=jade?JSON.parse(read("studio/examples/m02/"+stem+".route.json")):template??JSON.parse(read("studio/examples/m02/creekwind-south.route.json"));
 const baseRegion=jade?"windstars.base.network.jade-valley":stage?"windstars.base.network.creekwind":"windstars.base.site.meadow";
 const snapshot=JSON.parse(read(geo));
 mkdirSync(out,{recursive:true,mode:0o700});
@@ -60,13 +63,22 @@ try{
  const {ground}=await vite.ssrLoadModule("/src/land.ts");
  const {migrate}=await vite.ssrLoadModule("/src/core/save.ts");
  const first=route.construction.stops[0].platform;
- const west=jade?earth.dryGroundLinks[0].to.slice(0,3):dual?earth.dryGroundLinks[0].endXYZ:through?first.center.map((v,i)=>i===1?v+.015:v+1.88*first.tangent[i]):
+ const west=choice?earth.dryGroundLinks[0].endXYZ:jade?earth.dryGroundLinks[0].to.slice(0,3):dual?earth.dryGroundLinks[0].endXYZ:through?first.center.map((v,i)=>i===1?v+.015:v+1.88*first.tangent[i]):
    template?template.accessWitness[0].start:earth.dryGroundLinks[0].endXYZ;
  fixture=migrate({open:[0,1],found:[5,20]});
  fixture.clock.hour=10.35;fixture.clock.flow=false;
  Object.assign(fixture.prefs,{quality:0,adaptive:false,volume:0,blur:false,shake:false});
  fixture.position={region:baseRegion,layer:"L0",xyz:stage||jade?[...west]:[west[0],west[1]-ground(0,115),west[2]-115],yaw:0};
  report.stage=dual?"dual-"+dual:through?"open-world-village-south-through":stage||"open-world-first-line";report.negative=negative;
+ if(choice){
+   const mine=choice==="tide-ledge",anchor=mine?[-106,-26,-199]:[0,ground(0,115),115];
+   fixture.position={region:mine?"windstars.base.network.tide-hall":"windstars.base.site.meadow",layer:mine?"L-2":"L0",xyz:west.map((q,i)=>q-anchor[i]),yaw:0};
+   report.stage="four services: "+choice;
+   report.source.localRoute=hash(read("studio/examples/m02/"+stem+".route.json"));
+   report.source.localWorks=hash(read("studio/examples/m02/"+stem+".earthwork.json"));
+   report.source.localAtlas=hash(read("studio/examples/m02/ridge-tide.manifest.json"));
+   assert.equal(earth.terrain,report.source.terrain);assert.equal(earth.fixtureSha256,report.source.localRoute);
+ }
  if(template)report.template={portLinks:template.map.links.length,access:template.accessWitness.map(a=>[a.stopId,a.kind]),protected:template.protectedOld};
 }catch(e){report.error=String(e.stack??e);flush();throw e;}
 finally{delete globalThis.location;delete globalThis.sessionStorage;await vite.close();}
@@ -99,7 +111,7 @@ const state=()=>page.locator("#world").evaluate(c=>{
 const where=q=>q.p.length?q.p:[0,0,0],pos=a=>[a[0],a[2]],dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
 const by=k=>page.locator('#m02-rail-controls [data-m02="'+k+'"]');
 const event=(type,x,y,id=17)=>cdp.send("Input.dispatchTouchEvent",{type,touchPoints:x===undefined?[]:[{x,y,id,radiusX:6,radiusY:6,force:1}]});
-const capture=async(name)=>{const p=join(out,name+".png");report.snapshots[name]=hash(await page.screenshot({path:p,timeout:22500}));flush();};
+const capture=async(name)=>{const p=join(out,name+".png");report.snapshots[name]=hash(await page.screenshot({path:p,timeout:choice?110000:22500}));flush();};
 const walkHistory=[];
 async function walk(goal,tol=.40,ms=25000){
  const b=await page.locator("#stick").boundingBox();assert(b,"ordinary walking joystick missing");
@@ -144,7 +156,7 @@ const eastGoals=outboundRamp(east);
 const isAt=(id)=>q=>q.station===id&&Math.abs(q.v)<1e-5;
 async function boot(){
  await page.goto(origin+"/index.html",{waitUntil:"domcontentloaded"});
- await page.waitForFunction(()=>document.body?.dataset.ready==="1"||document.querySelector("#loading")?.textContent?.includes("加载失败"),null,{timeout:135000});
+ await page.waitForFunction(()=>document.body?.dataset.ready==="1"||document.querySelector("#loading")?.textContent?.includes("加载失败"),null,{timeout:choice?280000:135000});
  const observed=await page.evaluate(()=>[document.body.dataset.ready,document.querySelector("#loading")?.textContent]);
  assert.equal(observed[0],"1",String(observed[1]));
 }
@@ -364,7 +376,9 @@ try{
    if(!localStorage.getItem(saveKey))localStorage.setItem(saveKey,JSON.stringify({...fixture,visits:["windstars.test.unmodified"]}));
  },{saveKey,candidateSlot,through,dual,fixture});
  await boot();
- if(dual)await dualJourney();
+ if(choice)await (await import("./m02-upland-touch.mjs")).exerciseBranch({state,waitState,walk,page,capture,by,log,hold,report,flush,route,earth,
+    vWest,vEast,outboundRamp,west,east,dist,pos,candidateSlot,saveKey,fixture,boot,walkHistory,choice});
+ else if(dual)await dualJourney();
  else if(through)await throughJourney();
  else {
  const initial=await state();

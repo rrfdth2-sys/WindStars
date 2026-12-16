@@ -4,6 +4,7 @@ import {readFileSync,realpathSync} from "node:fs";
 import path from "node:path";
 import {defineConfig} from "vite";
 import main from "./vite.config";
+import {branches} from "./tools/m02-upland-vite";
 const pin=process.env.WS_M02_DISTRICT_SHA256;
 const source=process.env.WS_M02_DISTRICTS;
 const verifiedPublic=process.env.WS_M02_PUBLIC;
@@ -26,8 +27,9 @@ export default defineConfig({
   define:{...main.define,__WS_PRIVATE_CREEK__:"true",__WS_PRIVATE_FACADES__:"true",'import.meta.env.VITE_WS_M02_WORLD':'"1"',
     'import.meta.env.VITE_WS_M02_TEMPLATE':JSON.stringify(layout),'import.meta.env.VITE_WS_M02_DUAL':JSON.stringify(dual?'1':''),
     'import.meta.env.VITE_WS_M02_THROUGH':JSON.stringify(through),
+    'import.meta.env.VITE_WS_M02_UPLAND':JSON.stringify(process.env.WS_M02_UPLAND??""),
     'import.meta.env.VITE_WS_M02_TEMPLATE_OBSTRUCTION':JSON.stringify(obstruction)},
-  plugins:[{
+  plugins:[...branches(dual,pin),{
     name:"witness-pinned-m02-field",
     enforce:"pre",
     resolveId(name,importer){
