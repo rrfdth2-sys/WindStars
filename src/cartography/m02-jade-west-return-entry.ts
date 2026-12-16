@@ -13,6 +13,7 @@ import {surveyRailRegion,type RailRegionSpec,type RailPortPin} from "./rail-regi
 import type {RailVec} from "./rail-line";
 import {height} from "../land";
 import {waters} from "./water/map";
+import {jadeBankRequested,mountJadeBankExtension} from "./m02-jade-bank-native-extension";
 import {hash} from "../core/protocol";
 
 export function mountM02Landscape(){} // protected shore and S4 retain original sources
@@ -47,7 +48,7 @@ export async function openM02WorldRail(o:Host,bind=true){
  if(import.meta.env.VITE_WS_M02_JADE_RETURN!=="1")throw Error("Jade West requires isolated candidate flag");
  const {original,extension,service,infrastructure,attest}=await mountJadeReturnInfrastructure(o,bind);
  const chart=composeRailServiceAtlas(service.index,service.order);
- const runtime=await mountWorldRail({...o,spec:extension,vehicleId:original.id+".cart",infrastructure,
+ const runtime=await mountWorldRail({...o,spec:extension,installJadeBank:jadeBankRequested?(lane,parts)=>mountJadeBankExtension(o.phys.world,o.scene,lane,parts):undefined,vehicleId:original.id+".cart",infrastructure,
    through:{service,atlas:chart.atlas,selected:(a,b,g)=>railServicePlan(chart,a,b,g)}});
  await attest();
  if(bind)bindM02Map(runtime);return runtime;

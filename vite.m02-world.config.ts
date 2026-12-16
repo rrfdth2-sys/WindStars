@@ -34,6 +34,13 @@ if(!["","1"].includes(s43next)||!["","1"].includes(s43withhold)||s43withhold&&!s
   s43next&&(!labS43||createHash("sha256").update(readFileSync("studio/examples/m02/jade-s43-return-foothill-next.candidate.json")).digest("hex")!=="f6bfd3818f3ea17cdb99d99add4af143acc83b577d5aa2bbc4c17303423c93ee"||
     createHash("sha256").update(readFileSync("studio/examples/m02/jade-s43-return-inner-turn.candidate.json")).digest("hex")!=="a7154a9c5c9b8e0075c942a1aebbf56350ce9782d5d38b03fcf6865e3292f6af"))
  throw Error("s43 native extension requires its original isolated pin and exact next dry formation");
+const jadeBank=process.env.WS_U01_JADE_BANK_NEXT??"",jadeWithhold=process.env.WS_U01_JADE_BANK_WITHHOLD??"";
+if(!["","1"].includes(jadeBank)||!["","1"].includes(jadeWithhold)||jadeWithhold&&!jadeBank||
+  jadeBank&&(!joint||!dual||manualGLift||labS43||process.env.WS_U01_G!=="1"||
+    createHash("sha256").update(readFileSync("studio/examples/m02/jade-s43-return-jade-bank-south.candidate.json")).digest("hex")!=="973125e0921918c828f572253148304c1bcbcc791b6598ca8748b0334278057b"||
+    createHash("sha256").update(readFileSync("studio/examples/m02/jade-s43-return-jade-bank-south-outer.candidate.json")).digest("hex")!=="8ddd77b2f59972033a7395616715042383df590a420a33aa88e92ee919df613b"||
+    createHash("sha256").update(readFileSync("studio/examples/m02/jade-s43-return-jade-pine-bypass.candidate.json")).digest("hex")!=="d9a93d69e02f5e4486f609c398f7a63462aa12e8495cd06d00dd0f514d1d8de3"))
+ throw Error("Jade bank must be an isolated verified geometry pair without other mechanical owner");
 const layout=process.env.WS_M02_TEMPLATE??"", obstruction=process.env.WS_M02_TEMPLATE_OBSTRUCTION??"";
 const through=process.env.WS_M02_THROUGH??"";
 if(!["","1"].includes(through)||through&&(layout||obstruction))throw Error("Invalid M02 through preview selector");
@@ -87,6 +94,8 @@ export default defineConfig({
     'import.meta.env.VITE_WS_M02_RETURN_DOCK':JSON.stringify(returnDock),
     'import.meta.env.VITE_WS_U01_G_S43':JSON.stringify(labS43),
     'import.meta.env.VITE_WS_U01_S43_NEXT':JSON.stringify(s43next),
+    'import.meta.env.VITE_WS_U01_JADE_BANK_NEXT':JSON.stringify(jadeBank),
+    'import.meta.env.VITE_WS_U01_JADE_BANK_WITHHOLD':JSON.stringify(jadeWithhold),
     'import.meta.env.VITE_WS_U01_S43_NEXT_WITHHOLD':JSON.stringify(s43withhold),
     'import.meta.env.VITE_WS_U01_G_MANUAL_LIFT':JSON.stringify(manualGLift),
     'import.meta.env.VITE_WS_U01_G':JSON.stringify(process.env.WS_U01_G??""),
