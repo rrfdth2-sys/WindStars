@@ -9,7 +9,12 @@ assert(runs.length,'usage: node tools/u01-world-receipt.mjs scope.json NEW_REPOR
 const sha=b=>createHash('sha256').update(b).digest('hex');
 const json=p=>JSON.parse(read(p)),scope=json(scopeFile);
 const activeHash=sha(read('tests/u01-world-production.mjs'));
-const required=['before','ravine','river','mine'],recent=new Map();
+const regional=scope.railway.services===5;
+assert(regional||scope.railway.services===2);
+const required=regional?['ravine','river','mine']:['before','ravine','river','mine'],recent=new Map();
+const ids=['m02.creekwind-south','m02.jade-south'];
+if(regional)ids.push('m02.silver-ridge','m02.tide-ledge','m02.mirror-lake');
+const idle=ids.map(id=>[id,id==='m02.tide-ledge'?1.8:3.6,0,0]);
 const proof={schema:'windstars.u01.world-touch/1',status:'HOLD',scope:sha(read(scopeFile)),web:scope.web,
  method:'Independent old-v2 synthetic cold starts, original production origin, real browser touch. Separate areas, not one continuous trip. Wall times shared CPU SwiftShader only, not a device benchmark.',
  release:'HOLD',android:'NOT RUN',hardwareHaptics:'NOT RUN',signing:'NOT RUN',
@@ -43,12 +48,15 @@ for(const dir of runs){
     observations:v.observations.map(summary)};
   recent.set(key,row);
   if(attempt!=='PASS')continue;
-  assert.equal(data.harness,activeHash);
+  // Keep the original comparison replayable; never transfer its evidence to a different build.
+  const originalAB=data.joint==='53448e91170cd93c92feb673b016e7c00b3c43a73f37967cfb64786afb596a1a'&&
+    data.harness==='5d2c9c4c05740df6714cd828fa7b80f480b28247bf27aecfd6d0ddd8b2d85f9a';
+  if(!originalAB)assert.equal(data.harness,activeHash);
   assert.equal(legacyUnchanged,true);assert.deepEqual(errors,[]);
   assert(v.served.includes('scenery.glb')&&v.served.includes('liora.glb'));
+  for(const o of v.observations)assert.deepEqual(o.trains,key==='before'||key==='shelfBefore'?idle.slice(0,2):idle);
   assert(v.observations.length>=2&&v.observations.every(o=>
-    o.phase==='walk'&&o.rail===''&&o.trains.length===scope.railway.services&&
-    o.trains.every(([,s,speed,path])=>s===3.6&&speed===0&&path===0)&&o.dev==='undefined'&&o.webgl&&o.touchable));
+    o.phase==='walk'&&o.rail===''&&o.dev==='undefined'&&o.webgl&&o.touchable));
   if(!required.includes(key))continue;
   assert(webVersionLabel==='安装版本不可用'&&noApkEndpoint404>0,'Web must not fabricate installed native version');
   if(key!=='river')assert(settledDeltaM<.05&&reloadDeltaM<.05);
@@ -63,7 +71,10 @@ for(const dir of runs){
  }
 }
 proof.unfulfilled=required.filter(k=>recent.get(k)?.attempt!=='PASS');
-if(!proof.unfulfilled.length){
+if(regional){
+ proof.coverage={idleThroughout:idle,comparison:'Independent five-service play regression; dual Web counted only for public file hashes. No collider-count A/B or device claim.'};
+ if(!proof.unfulfilled.length)proof.status='PASS scoped player interactions only';
+}else if(!proof.unfulfilled.length){
  const before=recent.get('before'),after=recent.get('ravine');
  assert.deepEqual(before.start,after.start);assert.equal(before.angle,after.angle);
  const low=x=>x.observations.find(r=>r.name==='low'),a=low(before),b=low(after);

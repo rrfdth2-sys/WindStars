@@ -20,7 +20,12 @@ const inventory=path=>readdirSync(path,{recursive:true}).sort().flatMap(name=>{
 const original=inventory(control),joint=inventory(candidate);
 const stock=rows=>rows.filter(f=>f.name!=='index.html'&&!f.name.startsWith('assets/'));
 assert.equal(hash(JSON.stringify(original)),'723648a28903c94410a15db8407e0b274967083a78010213d8d3575bcf7283ca');
-assert.equal(hash(JSON.stringify(joint)),JSON.parse(read(candidate+'.receipt.json')).result.sha256);
+const receipt=JSON.parse(read(candidate+'.receipt.json'));
+assert.equal(hash(JSON.stringify(joint)),receipt.result.sha256);
+const regional=Array.isArray(receipt.source.regional);
+if(regional)assert.deepEqual(receipt.source.regional.map(q=>q.name),['silver-ridge','tide-ledge','mirror-lake']);
+const idle=[['m02.creekwind-south',3.6,0,0],['m02.jade-south',3.6,0,0]];
+const extra=[['m02.silver-ridge',3.6,0,0],['m02.tide-ledge',1.8,0,0],['m02.mirror-lake',3.6,0,0]];
 assert.deepEqual(stock(original),stock(joint));
 const field=read(districtFile);
 assert.equal(hash(field),'5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4');
@@ -78,7 +83,7 @@ const run=async key=>{
  });
  const observe=async label=>{
   const r=await readState();assert.equal(r.dev,'undefined');assert.equal(r.ready,'1');assert(r.webgl&&r.touchable&&r.phase==='walk');
-  assert.equal(r.rail,'');assert(r.trains.length===2&&r.trains.every(([,s,v,selected])=>s===3.6&&v===0&&selected===0));
+  assert.equal(r.rail,'');assert.deepEqual(r.trains,regional&&!old?[...idle,...extra]:idle);
   row.observations.push({label,...r});flush();console.log(key,label,r.p,r.mode,r.height);return r;
  };
  const snap=async label=>{
