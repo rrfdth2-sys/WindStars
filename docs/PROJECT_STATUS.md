@@ -2,6 +2,13 @@
 
 ## 最新跨会话交接 · 2026-12-13（优先于下文历史）
 
+
+### M02 首圈实驾断点：东弯已通过，保松接头待修 · 2026-12-17 UTC+8
+- 回程实体长度 482.180483m，拟完整环线路程约694.688m，另有19.73m载车升降。两端及升降均有同车实测，[dfd7679](https://github.com/rrfdth2-sys/WindStars/commit/dfd7679d362dda69de978a1d41bc4c53eab617df) 不等于同车绕完整环。
+- [R2 实车回执 8cd7140](https://github.com/rrfdth2-sys/WindStars/commit/8cd7140d82380fb2afffce643deb7b8724b805e1)：同车从栖月西岸出发，通过升降及原 s223.125m 东弯阻点，在 s259.45746m 的新轨头承托检测处停稳，实驾254.42746m；终点未回站，最终存档比对与自动整圈未运行。
+- [接缝修复及边界验证 54b972b](https://github.com/rrfdth2-sys/WindStars/commit/54b972bea0a3437db9cbfac6032395f1ab5a1d47)：原实车停点的独立轨头微缝已离线修复；全线碰撞压力验证仍有玉谷保松段钢头10/11 的真轮投射失败。0至1mm的有界接触对照没有满足原上表面法线门槛，不修改判据，不把离线压力点算作又一次实车失败。仅继续检查原路线的局部纵坡过渡，保护树、地基与钢头归属。离线通过后在精确生产候选从原站分别做同车手动和自动完整回站；雨天/真机另验。首环仍为 HOLD，未开始全图建设。
+- U01 独立并行：[B26 未签包检查 12e1d48](https://github.com/rrfdth2-sys/WindStars/commit/12e1d480e206f2ce0fa5263b5fd696dbd326aeb9)已确认镜月湖候选包名、实际版本及冻结B25保护，安卓真机、覆盖安装和签发均未做。B25和默认G不变。
+
 ### M02 回程482.179m整包冷载，实体两端接续在验 · 2026-12-17 UTC+8
 首批长段[71.542558m双向生产实车22ece8d](https://github.com/rrfdth2-sys/WindStars/commit/22ece8d134514f94e07156918f13fbb41834e7f5)已修原微缝：同车双向五实接缝、两挡间车心67.24581m；59,608运行钢头读回，不再缺钢。后续[北83.055m独立同机7c046db](https://github.com/rrfdth2-sys/WindStars/commit/7c046dbb5b88148eb6f2609c06b42bf944e45393)增加绕原松11.5125m、两缝实车双向。手机图914da3a为71m已验当时冻结，原G原5线14站323.77m，候选不得混计正式运营。
 北绕最后[s68→s100实体接齐8eb1fbc](https://github.com/rrfdth2-sys/WindStars/commit/8eb1fbcd59545f8e6f9a797d0669e02239626245)32.045m，保原松/旧田/屋路与S4；东侧原Rev3连3批至s100实构75.188m，未冒充各段已独立实驶。[全回程工程账def220ee](https://github.com/rrfdth2-sys/WindStars/commit/def220ee1a15f3cfee5ef21a7f21c6e4aa9542bb)482.179386m，30真实区、29同址接头，原保旧脊14.900m只计一次。已批准的绕线后更长，不再声称初测331m是实际精确施工长度。[最终封闭完整生产冷载0814c6b](https://github.com/rrfdth2-sys/WindStars/commit/0814c6b3ee584df7be08011b820782f9b06f97ad)：6,441实体、445同源切片、29活缝及22施工挡、19.73m两端状态、旧cw-main 13原生探针无漂移、三原档键逐字未写。
