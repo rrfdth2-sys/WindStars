@@ -1,0 +1,402 @@
+{
+  "schema": "windstars.m02.dual-end.production-partial.v2",
+  "status": "HOLD_TEST_ABORT_AFTER_ACTUAL_REVERSE_ACROSS_BOTH_EAST_SEAMS",
+  "source": "9b61c612cf056e1469ac39396aea7175fa3ea886",
+  "test": "e38b8b8ccac322da197aba491c2165f11095aa66",
+  "web": {
+    "files": 87,
+    "bytes": 21304366,
+    "sha256": "1ab922715b6dc2e8d3130e6947fafb61d15f972733ed646962106aa889a0adbf"
+  },
+  "westStop": {
+    "s": 2.06967,
+    "v": 0,
+    "blocker": "m02.silver-west.true-end-buffer",
+    "station": "",
+    "phase": "ride",
+    "target": null,
+    "silverExitDenied": null,
+    "silver": {
+      "admitted": true,
+      "oldTerminalRetained": false,
+      "native": [
+        {
+          "proved": true,
+          "checks": 16,
+          "missing": 0,
+          "errorM": 0.00018793845176695578,
+          "filledFlange": 0,
+          "reason": "OK"
+        }
+      ],
+      "windows": [
+        {
+          "forward": 0,
+          "reverse": 441
+        }
+      ],
+      "internalSeams": [
+        15.1177828459541
+      ],
+      "shift": 15.1177828459541,
+      "cap": 1.75,
+      "nativeStop": [
+        -53.72072144234641,
+        7.2805,
+        -58.251211036501964
+      ],
+      "bearings": 16,
+      "wheels": 6372,
+      "innerPhysical": true,
+      "farPhysical": true,
+      "nativeObstruction": "m02.silver-west.true-end-buffer",
+      "contact": {
+        "name": "m02.trunk.silver.foothill-west.01.closed-southwest",
+        "at": [
+          0,
+          0,
+          0
+        ],
+        "type": 6,
+        "scope": "native-car-shell",
+        "lookahead": [
+          2.0696683059203407,
+          1.75
+        ]
+      },
+      "externalPort": "CLOSED"
+    },
+    "trunkLive": null,
+    "pocket": {
+      "portM": 140.8941344494632,
+      "endM": 157.3441344494632,
+      "commissioned": false,
+      "shore": {
+        "m": 152.0941344494632,
+        "bearings": 4,
+        "oldCapPhysical": true,
+        "capPhysical": true,
+        "oldUnchanged": true
+      }
+    }
+  },
+  "westHome": {
+    "s": 18.71778,
+    "v": 0,
+    "blocker": null,
+    "station": "m02.silver-foothills.foot",
+    "phase": "ride",
+    "target": null,
+    "silverExitDenied": "closed",
+    "silver": {
+      "admitted": true,
+      "oldTerminalRetained": false,
+      "native": [
+        {
+          "proved": true,
+          "checks": 16,
+          "missing": 0,
+          "errorM": 0.00018793845176695578,
+          "filledFlange": 0,
+          "reason": "OK"
+        }
+      ],
+      "windows": [
+        {
+          "forward": 460,
+          "reverse": 441
+        }
+      ],
+      "internalSeams": [
+        15.1177828459541
+      ],
+      "shift": 15.1177828459541,
+      "cap": 1.75,
+      "nativeStop": [
+        -53.72072144234641,
+        7.2805,
+        -58.251211036501964
+      ],
+      "bearings": 16,
+      "wheels": 12102,
+      "innerPhysical": true,
+      "farPhysical": true,
+      "nativeObstruction": "m02.silver-west.true-end-buffer",
+      "contact": {
+        "name": "m02.trunk.silver.foothill-west.01.closed-southwest",
+        "at": [
+          0,
+          0,
+          0
+        ],
+        "type": 6,
+        "scope": "native-car-shell",
+        "lookahead": [
+          2.0696683059203407,
+          1.75
+        ]
+      },
+      "externalPort": "CLOSED"
+    },
+    "trunkLive": null,
+    "pocket": {
+      "portM": 140.8941344494632,
+      "endM": 157.3441344494632,
+      "commissioned": false,
+      "shore": {
+        "m": 152.0941344494632,
+        "bearings": 4,
+        "oldCapPhysical": true,
+        "capPhysical": true,
+        "oldUnchanged": true
+      }
+    }
+  },
+  "eastPark": {
+    "s": 156.96016,
+    "v": 0,
+    "blocker": "m02.mirror-trunk.true-end-buffer",
+    "station": "",
+    "phase": "ride",
+    "target": null,
+    "silverExitDenied": "closed",
+    "silver": {
+      "admitted": true,
+      "oldTerminalRetained": false,
+      "native": [
+        {
+          "proved": true,
+          "checks": 16,
+          "missing": 0,
+          "errorM": 0.00018793845176695578,
+          "filledFlange": 0,
+          "reason": "OK"
+        }
+      ],
+      "windows": [
+        {
+          "forward": 460,
+          "reverse": 441
+        }
+      ],
+      "internalSeams": [
+        15.1177828459541
+      ],
+      "shift": 15.1177828459541,
+      "cap": 1.75,
+      "nativeStop": [
+        -53.72072144234641,
+        7.2805,
+        -58.251211036501964
+      ],
+      "bearings": 16,
+      "wheels": 12102,
+      "innerPhysical": true,
+      "farPhysical": true,
+      "nativeObstruction": "m02.jade-bank.other-solid",
+      "contact": {
+        "name": "legacy static collider",
+        "at": [
+          0,
+          0,
+          0
+        ],
+        "type": 6,
+        "scope": "native-car-shell",
+        "lookahead": [
+          156.9601615346838,
+          157.3441344494632
+        ]
+      },
+      "externalPort": "CLOSED"
+    },
+    "trunkLive": {
+      "forward": 441,
+      "reverse": 0,
+      "wheels": 7724,
+      "cap": 172,
+      "shoreForward": 460,
+      "shoreReverse": 0
+    },
+    "pocket": {
+      "portM": 140.8941344494632,
+      "endM": 157.3441344494632,
+      "commissioned": false,
+      "shore": {
+        "m": 152.0941344494632,
+        "bearings": 4,
+        "oldCapPhysical": true,
+        "capPhysical": true,
+        "oldUnchanged": true
+      }
+    }
+  },
+  "eastReverseSeams": {
+    "s": 140.73676,
+    "v": -1.14545,
+    "blocker": null,
+    "station": "",
+    "phase": "ride",
+    "target": "m02.mirror-lake.east-bank",
+    "silverExitDenied": "closed",
+    "silver": {
+      "admitted": true,
+      "oldTerminalRetained": false,
+      "native": [
+        {
+          "proved": true,
+          "checks": 16,
+          "missing": 0,
+          "errorM": 0.00018793845176695578,
+          "filledFlange": 0,
+          "reason": "OK"
+        }
+      ],
+      "windows": [
+        {
+          "forward": 460,
+          "reverse": 441
+        }
+      ],
+      "internalSeams": [
+        15.1177828459541
+      ],
+      "shift": 15.1177828459541,
+      "cap": 1.75,
+      "nativeStop": [
+        -53.72072144234641,
+        7.2805,
+        -58.251211036501964
+      ],
+      "bearings": 16,
+      "wheels": 12102,
+      "innerPhysical": true,
+      "farPhysical": true,
+      "nativeObstruction": "m02.jade-bank.other-solid",
+      "contact": {
+        "name": "legacy static collider",
+        "at": [
+          0,
+          0,
+          0
+        ],
+        "type": 6,
+        "scope": "native-car-shell",
+        "lookahead": [
+          156.9601615346838,
+          157.3441344494632
+        ]
+      },
+      "externalPort": "CLOSED"
+    },
+    "trunkLive": {
+      "forward": 441,
+      "reverse": 298,
+      "wheels": 14750,
+      "cap": 288,
+      "shoreForward": 460,
+      "shoreReverse": 461
+    },
+    "pocket": {
+      "portM": 140.8941344494632,
+      "endM": 157.3441344494632,
+      "commissioned": false,
+      "shore": {
+        "m": 152.0941344494632,
+        "bearings": 4,
+        "oldCapPhysical": true,
+        "capPhysical": true,
+        "oldUnchanged": true
+      }
+    }
+  },
+  "last": {
+    "s": 137.29413,
+    "v": 0,
+    "blocker": null,
+    "station": "m02.mirror-lake.east-bank",
+    "phase": "ride",
+    "target": null,
+    "silverExitDenied": "closed",
+    "silver": {
+      "admitted": true,
+      "oldTerminalRetained": false,
+      "native": [
+        {
+          "proved": true,
+          "checks": 16,
+          "missing": 0,
+          "errorM": 0.00018793845176695578,
+          "filledFlange": 0,
+          "reason": "OK"
+        }
+      ],
+      "windows": [
+        {
+          "forward": 460,
+          "reverse": 441
+        }
+      ],
+      "internalSeams": [
+        15.1177828459541
+      ],
+      "shift": 15.1177828459541,
+      "cap": 1.75,
+      "nativeStop": [
+        -53.72072144234641,
+        7.2805,
+        -58.251211036501964
+      ],
+      "bearings": 16,
+      "wheels": 12102,
+      "innerPhysical": true,
+      "farPhysical": true,
+      "nativeObstruction": "m02.jade-bank.other-solid",
+      "contact": {
+        "name": "legacy static collider",
+        "at": [
+          0,
+          0,
+          0
+        ],
+        "type": 6,
+        "scope": "native-car-shell",
+        "lookahead": [
+          156.9601615346838,
+          157.3441344494632
+        ]
+      },
+      "externalPort": "CLOSED"
+    },
+    "trunkLive": {
+      "forward": 441,
+      "reverse": 460,
+      "wheels": 14814,
+      "cap": 288,
+      "shoreForward": 460,
+      "shoreReverse": 461
+    },
+    "pocket": {
+      "portM": 140.8941344494632,
+      "endM": 157.3441344494632,
+      "commissioned": false,
+      "shore": {
+        "m": 152.0941344494632,
+        "bearings": 4,
+        "oldCapPhysical": true,
+        "capPhysical": true,
+        "oldUnchanged": true
+      }
+    }
+  },
+  "reason": "Cannot access 'exitStop' before initialization",
+  "oldSilverReturn": "NOT RUN",
+  "finalOldSaveByteCompare": "NOT RUN",
+  "trace": {
+    "samples": 4542,
+    "sha256": "eaa9d5886a0748bc89ced7bf2ea8e330bb95a9278509ab4935228b28d80217f3",
+    "otherCartsHeld": 4
+  },
+  "rawResultSHA256": "f5e54c1361aea0233f9df4818fea9964a5d174ac2ed6da10cc2686ea46fd34f8",
+  "publicReleased": false
+}

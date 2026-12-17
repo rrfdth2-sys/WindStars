@@ -54,6 +54,8 @@ async function run(key){
    goal=trunkRun?seam+input('north-ring.earthwork').measuredLengthM+mirror.sM:seam+dir*(isJ?west.map.stops[0].sM:north.sM),
    start=isJ?jade.platform.center.map((v,i)=>v+[-1.52,.015,0][i]):footEarth.dryGroundLinks[0].endXYZ.slice(0,3),
    offset=isJ?[0,0,0]:[0,18.279682575062147,115];
+ const exitStop=bothEnds?first:last;
+ if(bothEnds)assert.equal(exitStop.id,'m02.silver-foothills.foot');
  const fixture={worldId:'windstars',saveSchemaVersion:2,
    unlocked:['windstars.base.site.meadow','windstars.base.site.mirror','windstars.base.site.jade'],
    stars:['windstars.base.star.006','windstars.base.star.021'],quests:[],items:[],visits:[],enabled:[],
@@ -236,7 +238,8 @@ async function run(key){
     await button('exit').tap();
     const denied=await observe();assert.equal(denied.phase,'ride');assert(!denied.station);
     await button('auto').tap();await p.locator('#m02-rail-controls [data-m02-mode="AUTO"]').tap();
-    await p.locator('#m02-rail-controls [data-m02-destination="'+last.id+'"]').tap();
+    await p.locator('#m02-rail-controls [data-m02-destination="'+exitStop.id+'"]').tap();
+    if(bothEnds)record('returnTarget',await wait(q=>q.target===exitStop.id,'named original Silver berth accepted',30000));
     const back=await wait(q=>q.s<there.pocket.portM-.15&&q.v<-.1,'same cart return across physical join',180000);
     record('backAcross',back);assert(back.trunkLive.reverse>0);if(bothEnds)assert(back.trunkLive.shoreReverse>0);
     const returnStop=await wait(q=>q.v===0&&q.station===exitStop.id,'return to the original audited berth',bothEnds?900000:180000);
@@ -244,7 +247,6 @@ async function run(key){
     await snap('return');
   }
   }
-  const exitStop=bothEnds?first:last;
   await button('exit').tap();
   const landed=await wait(q=>q.phase==='walk'&&q.ground&&q.body&&q.station===exitStop.id,'supported exit');
   record('landed',landed);assert(m(xz(landed.p),xz(exitStop.platform.center))<.15);
