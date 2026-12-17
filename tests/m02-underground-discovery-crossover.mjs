@@ -104,7 +104,7 @@ try {
  cart.input('brake');assert(cart.input('reverse'));cart.input('power');const back=drive(3);
  // Find coincident horizontal crossing of the first and second turn.
  let upper=null,lower=null,best=Infinity;
- for(let i=4;i<38;i+=.2)for(let j=68;j<sample.lengthM-4;j+=.2){
+ for(let i=10;i<38;i+=.2)for(let j=68;j<sample.lengthM-4;j+=.2){
   if(j-i<60)continue;
   const a=sample.at(i).position,b=sample.at(j).position,d=Math.hypot(a[0]-b[0],a[2]-b[2]);
   if(d<best){best=d;upper=i;lower=j;}
