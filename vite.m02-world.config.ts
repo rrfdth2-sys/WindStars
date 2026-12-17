@@ -94,6 +94,11 @@ if(!["","1"].includes(discovery)||discovery&&(
  throw Error("Discovery requires an explicit sealed private G world");
 const foot=process.env.WS_M02_DISCOVERY_FOOT??"";
 if(!["","1"].includes(foot)||foot&&discovery!=="1")throw Error("Dry corridor requires the sealed discovery candidate");
+const discoveryWalk=process.env.WS_M02_DISCOVERY_WALK_TEST??"";
+if(!["","1"].includes(discoveryWalk)||discoveryWalk&&(foot!=="1"||
+  createHash("sha256").update(readFileSync("studio/examples/m02/discovery-dry-pocket.sealed.json")).digest("hex")!==
+  "0bfa49ae9e88f886e3a0afff62d2f627f3f7beec0fce1e27e6ac4dc495a43cab"))
+  throw Error("Walk QA requires the original-world sealed railway and exact measured porch geometry");
 const ridgeLink=process.env.WS_M02_RIDGE_LINK??"";
 if(!["","1"].includes(ridgeLink)||ridgeLink&&(!ridgeWest||
    createHash("sha256").update(readFileSync("studio/examples/m02/ridge-link.candidate.json")).digest("hex")!=="d56f747bc5aaaae62b720e12dc212d2d62d108e5c8c6fba9d820e338d67a0584"||
@@ -231,6 +236,7 @@ export default defineConfig({
     'import.meta.env.VITE_WS_M02_DUAL_END_POCKETS':JSON.stringify(dualEnd),
     'import.meta.env.VITE_WS_M02_DISCOVERY':JSON.stringify(discovery),
     'import.meta.env.VITE_WS_M02_DISCOVERY_FOOT':JSON.stringify(foot),
+    'import.meta.env.VITE_WS_M02_DISCOVERY_WALK_TEST':JSON.stringify(discoveryWalk),
     'import.meta.env.VITE_WS_M02_RIDGE_LINK':JSON.stringify(ridgeLink),
     'import.meta.env.VITE_WS_M02_RIDGE_WEST':JSON.stringify(ridgeWest),
     'import.meta.env.VITE_WS_M02_SILVER_WEST_POCKET':JSON.stringify(silverWest),
