@@ -48,7 +48,7 @@ async function walk(s,goal,t=.19){
  const f=(d<.4?6:d<.8?10:d<1.7?16:25)/d;
  await s.cdp.send("Input.dispatchTouchEvent",{type:down?"touchMove":"touchStart",touchPoints:[{x:cx+dx*f,y:cy+dz*f,id:37,radiusX:5,radiusY:5,force:1}]});down=true;
  return null;}, "joystick route did not reach "+JSON.stringify(goal),23000);
- }finally{if(down)await s.cdp.send("Input.dispatchTouchEvent",{type:"touchEnd",touchPoints:[]});}
+ }catch(e){log("last observed joystick position",{target:goal,last});throw e;}finally{if(down)await s.cdp.send("Input.dispatchTouchEvent",{type:"touchEnd",touchPoints:[]});}
  return last;
 }
 const dist=(a,b)=>Math.hypot(...a.map((v,i)=>v-b[i]));
