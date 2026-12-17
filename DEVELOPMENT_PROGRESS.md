@@ -583,3 +583,8 @@ or an Android benchmark. Old-map B24 geometry and storage untouched.
 ### 2026-12-17 M02 | 共站地图展示独立补丁
 
 - 本次只复用原站 ID、三维锚点、层与标记：镜月北岸共用站台只标一次，栖月西岸沿用原标记；共站不等于换乘许可或新站。node tests/m02-jade-mirror-shared-berths.mjs <return-closed.json>，checks/m02/jade-mirror-berths.native.json：两服务共 5 个唯一站标，移动和全图双投影 L1 正常，8 个归属/漂移负例均拒绝，tsc --noEmit 通过。此改动不追认实机触屏或行车验收，实驾构建钉在 e40ff447。
+
+### 2026-12-17 M02 | 生产 G 首次实车阻塞 · HOLD
+
+- 独立构建 e40ff447（Web 85 文件 25,671,679B，清单 9a6ff872…），原栖月西岸触屏上车，同车向北手动过西口和深谷岔心，s372.63728 → s14.81067（357.82661m）真实制动。左轮 s14.011637、手侧 -0.53，命中法线 Y=0.06294452，拒绝以端面作工作面，未进北岸、返程 NOT RUN，贯通不增。
+- 证据 checks/m02/jade-mirror-hold.production.json 及同名前缀原图。此实物包早于地图共站补丁。修正后从原站独立重跑，绝不拼接。
