@@ -80,7 +80,8 @@ async function run(key){
  const observe=async()=>{
    const q=await state();trace.push(q);
    if(idle)assert.deepEqual(others(q),idle);
-   assert(!q.blocker||silverWest&&q.blocker==='m02.silver-west.true-end-buffer'&&q.s<2.2||trunkRun&&q.blocker==='m02.mirror-trunk.true-end-buffer'&&q.s>q.pocket.portM+6,'unexpected blockage '+q.blocker);
+   assert(!q.blocker||silverWest&&q.blocker==='m02.silver-west.true-end-buffer'&&q.s<4&&
+     q.silver?.contact?.name==='m02.trunk.silver.foothill-west.01.closed-southwest'&&q.silver.contact.lookahead[1]<2.15||trunkRun&&q.blocker==='m02.mirror-trunk.true-end-buffer'&&q.s>q.pocket.portM+6,'unexpected blockage '+q.blocker);
    if(q.active)assert.equal(q.active,id);
    if(q.phase==='ride'){assert.equal(q.active,id);assert(!q.body);assert(q.steps[1]<=.052);assert(Math.abs(q.v)<=3.101);}
    return q;
