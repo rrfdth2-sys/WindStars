@@ -13,13 +13,16 @@ const web=resolve(paths),out=resolve(reportPath),geo=resolve(districtFile),origi
 const hash=b=>createHash("sha256").update(b).digest("hex");
 const candidateSlot="windstars.u01-g-return-first-lap-copy-v2.windstars.save.2";
 const snapshot=JSON.parse(read(geo)),liftRide=true,both=true;
+const automatic=process.env.WS_U01_AUTO_LOOP_TOUCH==="1";
 const front=process.env.WS_S43_FRONT_CHECK??"",footpath=process.env.WS_S43_FOOTPATH==="1",stockMain=process.env.WS_S43_MAIN_PROOF==="1",stockCompare=process.env.WS_S43_MAIN_COMPARE==="1";
 assert(!footpath||front==="bridge","old footpath witness requires exact bridge payload");
 const pathStart=[322.8,111.4857142857],pathEnd=[319.2,107.3714285714];
 mkdirSync(out,{recursive:true,mode:0o700});
 const files=readdirSync(web,{recursive:true}).sort().flatMap(name=>{const p=join(web,name);return statSync(p).isFile()?[{name,sha256:hash(read(p)),bytes:statSync(p).size}]:[]});
+const returnGeometry=files.find(x=>x.name==="v01f/return-closed.json")?.sha256;
+if(automatic)assert.equal(returnGeometry,"33c3546382de0fc80de75d4b37e500555c8a88d14a4898dff21b6969fe6b0868");
 const report={schema:"windstars.m02.world-touch.v1",result:"HOLD",android:"NOT RUN",saveIsolation:"NOT RUN",
-  source:{next:hash(read("studio/examples/m02/jade-s43-return-foothill-next.candidate.json")),inner:hash(read("studio/examples/m02/jade-s43-return-inner-turn.candidate.json")),terrain:hash(read(geo)),route:hash(read("studio/examples/m02/creekwind-south.route.json")),
+  source:{returnGeometry,next:hash(read("studio/examples/m02/jade-s43-return-foothill-next.candidate.json")),inner:hash(read("studio/examples/m02/jade-s43-return-inner-turn.candidate.json")),terrain:hash(read(geo)),route:hash(read("studio/examples/m02/creekwind-south.route.json")),
     earthwork:hash(read("studio/examples/m02/creekwind-south.earthwork.json")),web:hash(JSON.stringify(files)),files:files.length,
     bytes:files.reduce((n,f)=>n+f.bytes,0)},events:[],snapshots:{},faults:[]};
 const flush=()=>{write(join(out,"receipt.json"),JSON.stringify(report,null,2)+"\n",{mode:0o600});};
@@ -42,7 +45,7 @@ try{
  Object.assign(fixture.prefs,{quality:0,adaptive:false,volume:0,blur:false,shake:false});
  const bank=JSON.parse(read("studio/examples/m02/jade-west-return.geometry.json")).construction.stops[0];
  fixture.position=both?{region:"windstars.base.network.jade-valley",layer:"L0",xyz:bank.platform.center.map((v,i)=>v+(i===1?.015:0)),yaw:0}:{region:footpath?"windstars.base.network.creekwind":"windstars.base.site.meadow",layer:"L0",xyz:footpath?foot:[foot[0],foot[1]-ground(0,115),foot[2]-115],yaw:0};
- report.stage="production isolated manual first circuit";
+ report.stage=automatic?"production isolated automatic first circuit":"production isolated manual first circuit";
 }catch(e){report.error=String(e.stack??e);flush();throw e;}
 finally{delete globalThis.location;delete globalThis.sessionStorage;await vite.close();}
 const cli=process.env.CHROMIUM_BIN??"/usr/bin/chromium";
@@ -65,7 +68,7 @@ page.on("console",msg=>{if(msg.type()==="error"&&!msg.text().includes("Failed to
 const saveKey="windstars.save.2",hold=ms=>new Promise(r=>setTimeout(r,ms));
 const state=()=>page.locator("#world").evaluate(c=>{
  const d=c.dataset, ary=k=>d[k]?.split(",").map(Number)??[];
- return {lap:JSON.parse(d.m02ReturnLap??"null"),firstWheelHold:JSON.parse(d.m02ReturnFirstWheelHold??"null"),pilot:JSON.parse(d.m02S43Pilot??"null"),jade:JSON.parse(d.m02JadeMouth??"null"),exitRefused:d.s43ExitRefused??null,next:JSON.parse(d.m02S43Next??"null"),switch:JSON.parse(d.m02S43??"null"),lift:JSON.parse(d.m02LiftRide??"null"),x:ary("m02Cart")[0],s:+d.m02RailS,v:+d.m02Speed,p:ary("m02Player"),cart:ary("m02Cart"),
+ return {autoLap:JSON.parse(d.m02AutomaticLap??"null"),lap:JSON.parse(d.m02ReturnLap??"null"),firstWheelHold:JSON.parse(d.m02ReturnFirstWheelHold??"null"),pilot:JSON.parse(d.m02S43Pilot??"null"),jade:JSON.parse(d.m02JadeMouth??"null"),exitRefused:d.s43ExitRefused??null,next:JSON.parse(d.m02S43Next??"null"),switch:JSON.parse(d.m02S43??"null"),lift:JSON.parse(d.m02LiftRide??"null"),x:ary("m02Cart")[0],s:+d.m02RailS,v:+d.m02Speed,p:ary("m02Player"),cart:ary("m02Cart"),
   sceneOwners:JSON.parse(d.m02DualTrains??"[]"),active:d.m02DualActive??null,phase:d.m02RidePhase,cruise:d.m02Cruise??null,board:d.m02CanBoard==="true",station:d.m02Station,ground:d.m02Feet==="true",
   collider:d.m02AvatarCollider==="true",target:d.m02Target??null,queries:+d.m02Queries,revision:+d.m02RideRevision,
   actualFixedMotion:ary("m02RailMotion"),seam:ary("m02SeamWitness"),blocker:d.m02Blocker??null,sourceBlocker:JSON.parse(d.m02S43Obstacle??"null"),
@@ -146,6 +149,44 @@ try{
  await by("board").tap();
  const occupied=await waitState(q=>q.phase==="ride"&&q.lift?.side==="low",45000,"actual same production vehicle");
  assert(Math.abs(occupied.s-5.03)<.01);
+ if(automatic){
+   const same=q=>{assert.equal(q.revision,occupied.revision);assert.equal(q.lift?.id,occupied.lift.id);assert.equal(q.phase,"ride");assert.equal(q.collider,false);};
+   const weather=async index=>{await page.locator("#settings").tap();await page.locator("#weather").selectOption({index});await page.locator("#close").tap();};
+   const button=by("one-lap");
+   await weather(2);await waitState(q=>q.pilot?.dry===false&&q.pilot.oldCap,25000,"wet native closure visible");
+   await button.tap();await hold(850);
+   const wet=await state();same(wet);
+   assert.notEqual(wet.autoLap?.status,"running");assert.equal(wet.s,occupied.s);
+   assert(wet.lap.retired.length===0&&wet.pilot.oldCap);log("automatic wet negative: no traction or mechanical authority",{q:wet});
+   await weather(0);await waitState(q=>q.pilot?.dry&&q.autoLap,25000,"dry input in same guarded candidate");
+   await button.tap();
+   let sawLow=false,sawLift=false,sawHigh=false,sawWest=false,loops=0;
+   const end=await waitState(q=>{
+     same(q);
+     assert(q.lap.routeGranted===false);
+     if(++loops%60===0)log("automatic actual-course progress",{q});
+     if(q.autoLap?.status==="hold"){log("automatic rider hold",{q});throw Error("actual automatic hold");}
+     if(q.lift.side==="low"&&Math.abs(q.s-q.lift.seam)<.00007&&q.v===0)sawLow=true;
+     if(q.lift.phase==="transfer"&&q.lift.owner===q.lift.id){sawLift=true;assert.deepEqual(q.lift.gate,[false,false]);}
+     if(q.lift.side==="high"&&q.lift.y===19.73&&q.lift.permit){sawHigh=true;assert.equal(q.lift.movingWithPin,0);}
+     if(q.pilot.active&&q.pilot.lock==="west"&&q.lap.retired.length===23)sawWest=true;
+     return q.autoLap?.status==="finished";
+   },3_600_000,"one autonomous round trip with exactly one user start input");
+   log("automatic circuit reached same physical marker",{q:end});
+   assert(sawLow&&sawLift&&sawHigh&&sawWest&&end.autoLap.custodySeen&&end.autoLap.issuedWest);
+   assert(end.station==="m02.jade-west-return.bank"&&end.v===0&&Math.abs(end.s-end.lap.homeEnd)<.04);
+   assert(Math.hypot(...occupied.cart.map((x,i)=>x-end.cart[i]))<.04);
+   assert.equal(Object.keys(end.lap.nativeChecks).length,29);assert(end.lap.wheels>10000);
+   await hold(1000);assert.equal((await state()).s,end.s);
+   await by("exit").tap();
+   const off=await waitState(q=>q.phase==="walk"&&q.ground&&q.collider,45000,"original station safe egress");
+   assert(off.p.every((v,i)=>Math.abs(v-start.p[i])<.30));
+   const saved=await page.evaluate(({saveKey,candidateSlot})=>({old:localStorage.getItem(saveKey),normal:localStorage.getItem("windstars.u01-g-copy-v2."+saveKey),copy:localStorage.getItem(candidateSlot)}),{saveKey,candidateSlot});
+   assert.equal(saved.old,JSON.stringify(fixture));assert.equal(saved.normal,JSON.stringify({...fixture,visits:["stock-G"]}));assert(saved.copy);
+   assert.deepEqual(report.faults,[]);
+   report.result="PASS one measured autonomous dry circuit in production game; public OFF";
+   report.saveIsolation="PASS original and normal G unchanged";flush();
+ }else{
  const low=await drive("forward",q=>Math.abs(q.s-q.lift?.seam)<.00007&&q.v===0,"old Jade route continuously to actual low lift",480000);
  assert.equal(low.revision,occupied.revision);
  await waitState(q=>q.lift?.ready,55000,"actual aligned deck, same cart and passenger stopped");
@@ -195,5 +236,6 @@ try{
  log("real lap completed: same ground and track marker, no respawn or reset",{end,off});
  report.result="PASS one manual dry original-station circuit in real production game, public OFF, automatic NOT RUN";
  report.saveIsolation="PASS original and normal G unchanged";flush();
+ }
 }catch(e){report.error=String(e.stack??e);flush();throw e;}
 finally{await browser.close();}
