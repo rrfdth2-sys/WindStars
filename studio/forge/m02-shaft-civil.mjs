@@ -46,6 +46,7 @@ export function shaftCivil(pair,{height,shells,wallZ,rockFloor,closedToeM,prepar
  check(abs(z0-wallZ)<1e-5&&q>closedToeM+2&&q<run.lengthM-6&&abs(rockFloor-cy+.064)<1e-4,
     "missing physical gallery mouth");
  const cuts=[([x])=>x-x0+w,([x])=>x0+w-x,([,y])=>crown-y];
+ const galleryPatch=[];
  let oldFaces=0,changedFaces=0;
  for(const [V,I] of shells){
   for(let i=0;i<I.length;i+=3){
@@ -54,7 +55,7 @@ export function shaftCivil(pair,{height,shells,wallZ,rockFloor,closedToeM,prepar
    // geology changes, instead of filtering a different building or column.
    if(t.every(([x,,z])=>abs(z-wallZ)<1e-5&&abs(x-x0)<w+1.01)){
     const rest=subtract(t,cuts);
-    if(rest[0]!==t){add(oldWall,...t);oldFaces++;changedFaces+=rest.length}
+    if(rest[0]!==t){galleryPatch.push({start:i,source:t,faces:rest});add(oldWall,...t);oldFaces++;changedFaces+=rest.length}
     for(const tri of rest)add(hall,...tri);
    }else if(t.some(([x,,z])=>abs(x-cx)<17&&abs(z-cz)<29))add(hall,...t);
   }
@@ -133,10 +134,50 @@ export function shaftCivil(pair,{height,shells,wallZ,rockFloor,closedToeM,prepar
  }
  const strips=[slab(bottom,closedToeM,run.lengthM-.08,1.38,()=>rockFloor),
                slab(surface,.08,up.lengthM,1.38,bed)];
- return {strips,mounted:[hall,lining,shaft,hill],negative:[oldWall,uncut],cuts:cuts2,gradedNodes:[...rows.entries()],
+ return {strips,galleryPatch,mounted:[hall,lining,shaft,hill],negative:[oldWall,uncut],cuts:cuts2,gradedNodes:[...rows.entries()],
    footing:{center:[cx,baseY-.305,cz],size:[reach*2,.61,side*2]},
    counts:{mouthS:q,mouthX:x0,sourceFacesCut:oldFaces,wallRemainderFaces:changedFaces,
     terrainHalvesCut:report.cells,surfaceApertureM2:removedM2,appliedGradeNodes:rows.size,maxCutM,
     tunnelM:run.lengthM-q-.435,oldPlaneErrorM:report.maxY,sourceCoverageErrorM2:abs(removedM2-4*side*reach)}};
 }
 function mapId(pair){return pair.map.id+".civil"}
+
+/** Replace only recorded cut faces in the donor's original material. Source
+ * attributes are interpolated, and the area's physical mesh uses the exact
+ * same vertices. Keep a separate undo token for the disposable preview. */
+export function fitShaftAdit(T,original,patch){
+ if(!original||!original.isMesh||!original.geometry.index||!patch.length)throw Error("Missing original gallery face owner");
+ const g=original.geometry,attrs=Object.entries(g.attributes),target=new T.BufferGeometry();
+ const faces=new Map(patch.map(p=>[p.start,p])),nextIndex=[],extra=new Map(attrs.map(([k])=>[k,[]]));
+ const source=g.index.array,P=g.attributes.position,vec=i=>new T.Vector3().fromBufferAttribute(P,source[i]);
+ let count=P.count,hits=0;
+ for(let i=0;i<source.length;i+=3){
+   const c=faces.get(i);
+   if(!c){nextIndex.push(source[i],source[i+1],source[i+2]);continue}
+   const tri=[0,1,2].map(j=>vec(i+j));
+   if(!tri.every((v,j)=>v.distanceTo(new T.Vector3(...c.source[j]))<.00005))
+     throw Error("Gallery source has moved");
+   hits++;
+   const basis=new T.Triangle(...tri);
+   for(const face of c.faces)for(const p of face){
+     const w=basis.getBarycoord(new T.Vector3(...p),new T.Vector3());
+     if(!w||Math.min(...w.toArray())<-.0001)throw Error("Patch left original face");
+     for(const [key,attr] of attrs){
+       if(key==="position"){extra.get(key).push(...p);continue}
+       for(let a=0;a<attr.itemSize;a++)
+         extra.get(key).push(w.toArray().reduce((sum,t,j)=>sum+t*attr.array[source[i+j]*attr.itemSize+a],0));
+     }
+     nextIndex.push(count++);
+   }
+ }
+ if(hits!==patch.length)throw Error("Incomplete wall edit");
+ for(const [key,attr] of attrs){
+   if(!attr.isBufferAttribute)throw Error("Unknown vertex input");
+   const array=new attr.array.constructor(count*attr.itemSize);array.set(attr.array);array.set(extra.get(key),attr.array.length);
+   target.setAttribute(key,new T.BufferAttribute(array,attr.itemSize,attr.normalized));
+ }
+ target.setIndex(nextIndex);target.computeBoundingSphere();
+ original.geometry=target;
+ return {removed:hits,retainedTriangles:(source.length/3)-hits,appended:(count-P.count)/3,
+    undo(){if(original.geometry!==target)throw Error("Unknown gallery owner");original.geometry=g;target.dispose()}};
+}

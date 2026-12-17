@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
-import {shaftCivil} from "../studio/forge/m02-shaft-civil.mjs";
-export async function mountMineProbe({tool,mod,T,es,scene,old,pair,shells,pillars,boxes,height,water,path,reserved,loaded=false}){
+import {shaftCivil,fitShaftAdit} from "../studio/forge/m02-shaft-civil.mjs";
+export async function mountMineProbe({tool,mod,T,es,scene,old,pair,shells,pillars,boxes,height,water,path,reserved,loaded=false,connected=false}){
 const {prepareReturnTerrainParts}=await mod("m02-return-cut-contract");
 const site=shaftCivil(pair,{height,shells,wallZ:-191,rockFloor:-26,closedToeM:5,prepareReturnTerrainParts});
 const {prepareReturnMeshes,mountReturnMeshes}=await mod("m02-return-shared-mesh");
@@ -20,6 +20,22 @@ const V=T.Vector3,Q=T.Quaternion,Y=new V(0,1,0),rotation=new Q().setFromAxisAngl
 const parts=new Map(),own=(c,id)=>{parts.set(c.handle,id);return c};
 const name=hit=>parts.get(hit.collider?.handle??hit.handle)??"device";
 const mounted=mountReturnMeshes(scene,world,prepareReturnMeshes(site.mounted),true);
+
+const original=scene.getObjectByName("network/rock");assert(original);
+const wallRay=()=>{
+ const p=new T.Vector3(site.counts.mouthX,g.center[1]+1,-192.1);
+ const q=new T.Vector3(0,0,1);
+ original.updateWorldMatrix(true,false);
+ return [1,-1].some(sign=>new T.Raycaster(sign===1?p:p.clone().addScaledVector(q,2.2),q.clone().multiplyScalar(sign),0,2.2)
+   .intersectObject(original,false).length>0);
+};
+assert(wallRay());
+const previous=original.geometry;
+const fitted=fitShaftAdit(T,original,site.galleryPatch);
+assert(!wallRay()&&fitted.removed===site.counts.sourceFacesCut&&fitted.appended===site.counts.wallRemainderFaces);
+const duplicate=mounted.root.getObjectByName("m02.ridge-tide.hall-retained");assert(duplicate);
+duplicate.removeFromParent(); // Original donor material now renders these exact faces once.
+
 for(const [k,c] of mounted.colliders)own(c,k);
 for(const [x,y,z,r,h] of pillars)own(world.createCollider(R.ColliderDesc.cylinder(h,r).setTranslation(x,y,z)),"pier."+x+"."+z);
 for(const [x,y,z,u,v,w] of boxes)own(world.createCollider(R.ColliderDesc.cuboid(u/2,v/2,w/2).setTranslation(x,y,z)),"box."+x+"."+z);
@@ -40,13 +56,13 @@ for(const [name,key] of [["tide-ledge","tide"],["silver-ridge","ridge"]]){
 }
 // Keep a real five-metre S43 toe reservation; the donor steel is NOT
 // deleted or doubled at the turnout, and the gap is not counted as built.
-function trim(lane,start){
+function trim(lane,start,end=lane.lengthM){
  const at=s=>lane.at(s+start);
- const edges=lane.edges.filter(e=>e.s1>start).map(e=>{
+ const edges=lane.edges.filter(e=>e.s1>start&&e.s0<end).map(e=>{
   const d=Math.max(0,start-e.s0);
-  return {...e,s0:Math.max(0,e.s0-start),s1:e.s1-start,lengthM:e.lengthM-d,at:s=>e.at(s+d)};
+  return {...e,s0:Math.max(0,e.s0-start),s1:Math.min(e.s1,end)-start,lengthM:Math.min(e.s1,end)-Math.max(e.s0,start),at:s=>e.at(s+d)};
  });
- return {...lane,at,edges,lengthM:lane.lengthM-start,berthM:lane.lengthM-start};
+ return {...lane,at,edges,lengthM:end-start,berthM:end-start};
 }
 const steel=[];
 function lay(lane,id){
@@ -59,6 +75,14 @@ function lay(lane,id){
    const ends=parts.filter(p=>p.kind==="steel"&&Math.abs(p.position.clone().sub(port).dot(f)-side*p.size[0]/2)<.01);
    assert.equal(ends.length,6);
    for(const p of ends){p.position.addScaledVector(f,side*.0035);p.size[0]-=.007;}
+ }
+ if(connected&&id==="lead.low"){
+   const f=railFrame(lane.at(0));
+   const face=parts.filter(p=>p.kind==="steel"&&Math.abs(p.position.clone().sub(f.p).dot(f.f)-p.size[0]/2)<.008);
+   assert.equal(face.length,6);
+   for(const p of face){
+     p.position.addScaledVector(new V(1,0,0).applyQuaternion(p.rotation),.0035);p.size[0]-=.007;
+   }
  }
  const bucket=new Map();
  for(const p of parts){
@@ -78,7 +102,36 @@ function lay(lane,id){
  steel.push({id,lane,lifted,heads});
  return steel.at(-1);
 }
-const oldLow=lay(pair.lowerSource,"old.ledge"),oldHigh=lay(pair.upperSource,"old.ridge");
+const oldHigh=lay(pair.upperSource,"old.ridge");
+let oldLow=null,junction=null,oldLanes=null;
+if(connected){
+ const {mountSideShaftTurnout}=await mod("m02-shaft-turnout");
+ const t=pair.takeoffM;
+ const left=lay(trim(pair.lowerSource,0,t-5-.007),"old.ledge.west");
+ const right=lay(trim(pair.lowerSource,t+.007),"old.ledge.east");
+ oldLanes=[left,right];
+ junction=mountSideShaftTurnout({world,scene,id:pair.map.id+".switch",vehicleId:pair.map.id+".loaded",
+   old:pair.lowerSource,branch:bottom.lane,takeoffM:t});
+ for(const row of junction.assembly.rows)own(row.c,"s43.carrier");
+ own(junction.assembly.pin,"s43.pin");
+ // Found each extended switch sleeper individually on the old bench or
+ // the unchanged dry gallery floor. No replacement floor under the train.
+ world.updateSceneQueries();
+ for(let j=0;j<9;j++){
+   const s=.17+j*.55,ref=railFrame(junction.stock.at(junction.join+s));
+   const wing=railFrame(bottom.lane.at(s)),outer=wing.p.clone().addScaledVector(wing.right,-.85);
+   const width=Math.max(1.72,.86-ref.right.dot(outer.clone().sub(ref.p)));
+   const p=ref.p.clone().addScaledVector(ref.right,.86-width/2);
+   const ties=solid("s43.base."+j,[p.x,p.y+.034,p.z],ref.q,[.24,.142,width],0x684632);
+   assert(width<4);
+   for(let n=-1;n<=1;n++){
+    const origin=p.clone().addScaledVector(ref.right,n*(width/2-.07));
+    const rock=world.castRay(new R.Ray(origin,new V(0,-1,0)),.087,true,undefined,undefined,undefined,undefined,
+      c=>name(c)==="tide-ledge.old-platform"||name(c).endsWith(".hall-retained"));
+    assert(rock&&rock.timeOfImpact<=.065,"missing bearing "+j+"/"+n);
+   }
+ }
+}else oldLow=lay(pair.lowerSource,"old.ledge");
 const low=lay(trim(bottom.lane,5),"lead.low"),high=lay(surface.lane,"lead.high");
 const device=mountM02LoadedLiftDevice(scene,world,c,g,plan);
 world.updateSceneQueries();
@@ -110,7 +163,7 @@ function check(item,from,to){
  }
  return {id,from,to,lookaheads:n,hits,count,measured:lifted.measurements()};
 }
-report.scans=[check(oldLow,1.8,12.2),check(oldHigh,3.6,26.4),
+report.scans=[...oldLow?[check(oldLow,1.8,12.2)]:oldLanes.map(o=>check(o,.9,o.lane.lengthM-.9)),check(oldHigh,3.6,26.4),
  check(low,1.84,low.lane.lengthM-1.99),check(high,2.16,high.lane.lengthM-1.88)];
 
 // Reinstall the original rocks only as negative controls in this disposable
@@ -132,6 +185,10 @@ report.fixedLeadM=low.lane.lengthM+high.lane.lengthM;
 report.reservedTurnoutM=bottom.lane.lengthM-low.lane.lengthM;
 if(loaded){
  const {drivePair}=await import("./m02-ridge-tide-drive.mjs");
- await drivePair({mod,pair,R,T,dt,world,device,low,high,oldHigh,old,railFrame,stock,alpha,report,name});
+ await drivePair({mod,pair,R,T,dt,world,device,low,high,oldHigh,old,railFrame,stock,alpha,report,name,junction,oldLanes});
 }
+fitted.undo();assert(original.geometry===previous&&wallRay());
+report.renderGeometry={originalWallRemoved:fitted.removed,appended:fitted.appended,retained:fitted.retainedTriangles,
+ duplicateRemoved:true,wallRayBlockedBefore:true,wallRayClearedAfter:true,undoRestored:true};
+if(connected){report.reservedTurnoutM=0;report.turnoutM=junction.windowM;}
 world.free();return report;}

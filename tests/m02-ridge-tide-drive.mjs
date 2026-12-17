@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-export async function drivePair({mod,pair,R,T,dt,world,device,low,high,oldHigh,old,railFrame,stock,alpha,report,name}){
+export async function drivePair({mod,pair,R,T,dt,world,device,low,high,oldHigh,old,railFrame,stock,alpha,report,name,junction,oldLanes}){
 const {g,c,plan}=pair,V=T.Vector3;
 
 const {loadedThroughRail}=await mod("m02-lift-through");
@@ -43,9 +43,33 @@ function ports(){
 }
 const upper={...high.lane,lengthM:high.lane.lengthM+oldHigh.lane.lengthM,
  at:s=>s<=high.lane.lengthM?high.lane.at(s):oldHigh.lane.at(s-high.lane.lengthM)};
-const begin=2.2,end=high.lane.lengthM+old.ridge.map.stops.at(-1).sM;
+
+const jointMetrics={shifts:[],entries:[],proofs:0,rollingContacts:0,maxWheelDropM:0,occupiedRefusals:0,movingRefusals:0,bladeSweep:0};
+const offsetStation=junction?pair.lowerSource.lengthM-old.tide.map.stops.at(-1).sM:2.2;
+let signLock=0,nextSignal=junction?junction.join-2.45:null;
+const running=new Set([...oldLanes?.flatMap(x=>[...x.heads])??[],...low.heads,...junction?.steel??[]]);
+const testWheel=new R.Cylinder(.0655,.16),rollQ=new T.Quaternion().setFromAxisAngle(new V(1,0,0),Math.PI/2);
+function actualWheels(rail,t){
+ const f=railFrame(rail.at(t));
+ for(const hand of [-.53,.53]){
+    const origin=f.p.clone().addScaledVector(f.u,.206+.16+.017).addScaledVector(f.right,hand);
+    const hit=world.castShape(origin,f.q.clone().multiply(rollQ),new V(0,-1,0),testWheel,0,.041,true,
+       undefined,undefined,undefined,undefined,c=>c.isEnabled()&&!c.isSensor()&&running.has(c.handle));
+    assert(hit&&Math.abs(hit.time_of_impact-.017)<.009,"physical wheel support "+t+"/"+hand+" "+hit?.time_of_impact);
+    jointMetrics.maxWheelDropM=Math.max(jointMetrics.maxWheelDropM,Math.abs(hit.time_of_impact-.017));
+    jointMetrics.rollingContacts++;
+ }
+}
+function proveWindow(which){
+ const rail=which==="main"?junction.stock:junction.gallery;
+ for(let k=0;k<=435;k++)actualWheels(rail,junction.join-.7+6.4*k/435);
+ jointMetrics.proofs++;
+}
+
+const begin=offsetStation,end=high.lane.lengthM+old.ridge.map.stops.at(-1).sM;
 const bodyId=pair.map.id+".loaded",canvas={dataset:{}};
-const params={low:low.lane,high:upper,center:g.center,deckLength:c.deckLengthM,world,lift:device,
+const railLow=junction?.gallery??low.lane;
+const params={low:railLow,high:upper,center:g.center,deckLength:c.deckLengthM,world,lift:device,
   startM:begin,finishM:end,commissionedUpperM:end,installed:ports,canvas,
   axis:{forward:g.forward,cartId:bodyId,deckId:plan.id+".deck"}};
 assert.throws(()=>loadedThroughRail({...params,axis:{...params.axis,forward:[1,0,0]}}),/differs from mounted port/);
@@ -56,8 +80,8 @@ assert.deepEqual(original.line.routes.main.at(original.seam+1).tangent,[1,0,0]);
 assert.equal(original.line.routes.main.at(original.seam+1).edgeId,"m02.lift.physical-deck");
 const ride=loadedThroughRail(params);
 const line=ride.line,lane=line.routes.main;
-for(const s of [low.lane.lengthM,ride.out]){
- const a=railFrame(lane.at(s)),b=railFrame(s===ride.out?high.lane.at(0):low.lane.at(s));
+for(const s of [railLow.lengthM,ride.out]){
+ const a=railFrame(lane.at(s)),b=railFrame(s===ride.out?high.lane.at(0):railLow.at(s));
  assert(Math.hypot(a.p.x-b.p.x,a.p.z-b.p.z)<1e-5&&a.f.dot(b.f)>.99985);
 }
 const initial=railFrame(lane.at(begin)),follow=f=>f.p.clone().addScaledVector(f.u,.72);
@@ -83,17 +107,23 @@ const query=(a,b)=>{
  }
  return {freeM:d,blockerId:null};
 };
-const bounds=()=>ride.limits(begin,lane.berthM,s);
-const cart=createRailCart(line,query,{fixedLane:"main",startM:begin,speedLimitMps:1.15,
+if(junction)junction.bind(query);
+const bounds=()=>{
+ const [a,b]=ride.limits(begin,lane.berthM,s);
+ if(!junction||nextSignal===null)return [a,b];
+ return signLock===-1?[Math.max(nextSignal,a),b]:[a,Math.min(nextSignal,b)];
+};
+const cart=createRailCart(line,junction?.probe??query,{fixedLane:"main",startM:begin,speedLimitMps:1.15,
  scopedStop:()=>bounds()[1],localReverse:{minimum:()=>bounds()[0],maxMps:1.15},endContinuous:true,reverseContinuous:true});
 const driver=createHoldDriver(cart);
 world.step();
 const steelAt=(s)=>{
+ if(junction&&s<=junction.far+1)return actualWheels(railLow,s);
  const f=railFrame(lane.at(s));
  for(const off of [-.53,.53]){
   // The seam has a real expansion gap: both endpoints must carry the
   // tread in that window, not a full-width plate masquerading as a rail.
-  const joint= [low.lane.lengthM,ride.out,ride.out+high.lane.lengthM].some(m=>Math.abs(s-m)<.026);
+  const joint= [railLow.lengthM,ride.out,ride.out+high.lane.lengthM].some(m=>Math.abs(s-m)<.026);
   if(joint)measure.jointReadings++;
   for(const d of joint?[-.040,.040]:[0]){
     const n=d?railFrame(lane.at(s+d)):f;
@@ -108,6 +138,14 @@ const steelAt=(s)=>{
 };
 function frame(sign){
  const old=cart.view(),f=railFrame(lane.at(old.s)),y=device.datum()[1];
+ if(junction){
+   junction.update(dt,{s:old.s,v:old.v,arm:old.arm,body:chassis});
+   if(Math.abs(old.s-junction.join-1)<.015&&!jointMetrics.entries.includes(old.direction)){
+     assert(junction.observer().occupied&&junction.observer().locked==="west");
+     assert(!junction.set("main"));jointMetrics.occupiedRefusals++;
+     jointMetrics.entries.push(old.direction);
+   }
+ }
  const vertical=ride.step(dt,{s:old.s,v:old.v,arm:old.arm,position:f.p,actor:seated,seat:seat(f),seated:true,body:chassis});
  if(vertical)driver.park();else{driver.apply(sign,dt);cart.step(dt)}
  const v=cart.view(),next=railFrame(lane.at(v.s)),q=device.view(),m=device.fixtures();
@@ -151,16 +189,65 @@ function changeLanding(side){
  }
  throw Error("vertical progress timeout "+JSON.stringify(device.view()));
 }
+
+function throwCarrier(side){
+ const before=junction.observer();
+ assert(before.brakeHeld&&!before.occupied&&before.speedMps===0);
+ assert(junction.set(side),"pending "+JSON.stringify(junction.lock()));
+ let moved=0;
+ for(let step=0;step<70;step++){
+   frame(0);
+   const status=junction.lock();
+   if(status.real.moving){
+     moved++;
+     if(step===1){assert(!junction.set(side==="main"?"west":"main"));jointMetrics.movingRefusals++;}
+     const check=junction.probe(junction.join-.05,junction.join+.08,"main");
+     assert(check.blockerId);
+   }
+   for(const {c} of junction.assembly.rows){
+      const hit=world.intersectionWithShape(c.translation(),c.rotation(),c.shape,undefined,undefined,c,undefined,
+        other=>other.handle!==junction.assembly.pin.handle&&!junction.steel.has(other.handle));
+      jointMetrics.bladeSweep++;
+      assert(!hit,"S43 against "+(hit&&name(hit)));
+   }
+   if(status.selected===side&&!status.real.moving&&status.authorized&&status.real.locked===side&&status.real.railProved){
+     assert(moved>1);proveWindow(side);
+     jointMetrics.shifts.push({side,step:measure.steps,moved});return;
+   }
+ }
+ throw Error("failed arm switch "+JSON.stringify(junction.lock()));
+}
+
+if(junction){
+ frame(0);proveWindow("main");
+ assert(!junction.set("west")); // station is outside the request window
+ moveTo(nextSignal,1);frame(0);throwCarrier("west");
+ nextSignal=null;
+}
 assert(!ride.request());measure.rejections++;
 moveTo(ride.seam,1);changeLanding("high");
 moveTo(lane.berthM,1);assert(!ride.request());measure.rejections++;
 moveTo(ride.seam,-1);changeLanding("low");
+if(junction){
+ // Re-enter under the existing S43 reverse-approach contract. Verify a real
+ // brake stop outside the blade before probing any reverse sweep through it.
+ signLock=-1;nextSignal=junction.far+2.55;
+ moveTo(nextSignal,-1);frame(0);
+ const reverse=junction.lock();
+ assert(reverse.real.brakeHeld&&reverse.real.speedMps===0&&reverse.real.locked==="west"&&
+        reverse.real.railProved&&!reverse.real.occupied&&reverse.authorized);
+ jointMetrics.reverseHoldM=cart.view().s;
+ nextSignal=junction.join-2.45;
+ moveTo(nextSignal,-1);frame(0);throwCarrier("main");nextSignal=null;
+ assert.deepEqual(jointMetrics.entries,[1,-1]);
+ report.switch=jointMetrics;
+}
 moveTo(begin,-1);
 const final=cart.view();
 assert(measure.movingSteps>0&&measure.maxStepM<=1.15*dt+.0001&&measure.maxVerticalStepM<=1.20*dt+.0001);
 assert(Math.abs(measure.absoluteTravelM-2*(lane.berthM-begin))<.001&&Math.abs(final.travelM)<.001&&Math.abs(measure.signedTravelM-final.travelM)<.0001&&final.v===0&&final.safetyInterventions===0);
 report.loaded={...measure,from:begin,to:lane.berthM,reachedRidge:old.ridge.map.stops.at(-1).id,
- stoppedAt:final.s,netDisplacementM:final.travelM,verticalM:2*c.measuredRiseM,
+ startAt:junction?old.tide.map.stops.at(-1).id:'isolated-throat',stoppedAt:final.s,netDisplacementM:final.travelM,verticalM:2*c.measuredRiseM,
  scope:"Isolated physical host; same RailCart with physical chassis proxy + seat reference. No player, production Web or network graph grant."};
 
 }
