@@ -1,0 +1,94 @@
+{
+  "schema": "windstars.m02.saddle-silver-phase-1.v1",
+  "base": "ce987757d1614483f9ab5bfb3b2e1a58fb045b00",
+  "status": "One closed engineering receiver installed in exact native test; main link HOLD; Web NOT RUN",
+  "sourcePins": {
+    "terrain": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+    "plot": "668bf91d20cbac07bb8be8f83ac0a1e66d007adf24ed2c02a142b152d8b793fe",
+    "ridge": "d56f747bc5aaaae62b720e12dc212d2d62d108e5c8c6fba9d820e338d67a0584",
+    "silver": "50164718c9b13acd39614ad399772931c0b3cfb1aeedf643fff02146172bc952"
+  },
+  "surveyGridSamples": 18216,
+  "nativeSourceSha256": "0d98284bfffa300d231e8d9fa5008e68067344f46b401334d4f11f3b5070e52a",
+  "routeComparison": {
+    "constructedM": 0,
+    "bestRoadOnlyDiagnostic": {
+      "family": "central rock bypass / (5, 0, 6.8, 2.0)",
+      "method": "overpass",
+      "lengthM": 152.88958199380392,
+      "radiusM": 6.8,
+      "grade": 0.1580000041934513,
+      "roadM": [
+        117.8001697329309,
+        126.32188413914291
+      ],
+      "raisedAboveRoadMinM": 3.5499999928447035,
+      "nearRootM": 32.0817483527982,
+      "bodyOverlapM": 8.02043708819955,
+      "piecesM": {
+        "bore": 0.0,
+        "bridge": 49.626,
+        "cut": 50.629,
+        "grade": 53.135
+      }
+    },
+    "failedObstacles": {
+      "legacy reserve or open cave": 738,
+      "horizontal run too short for a true fillet": 342,
+      "vertical grade / legacy clearance infeasible": 625,
+      "incompatible vertical protection": 913
+    },
+    "candidatesWithNoDisallowedObstacle": 0,
+    "runSha256": "dbfa2cf31dd51c4770934fdc34bd7936316aae12b7b479be1f2ee3f6e4cf47ec"
+  },
+  "receiver": {
+    "netBuiltM": 14.659009921292705,
+    "throughM": 0,
+    "newStations": 0,
+    "newLoops": 0,
+    "headSeal": {
+      "proved": true,
+      "checks": 16,
+      "missing": 0,
+      "errorM": 0.0009675970077514529,
+      "filledFlange": 0,
+      "reason": "OK"
+    },
+    "road": {
+      "name": "legacy 91m ring",
+      "widthTestM": 2.04,
+      "checks": 201,
+      "maxHeightDeltaM": 8.893012992672311e-07
+    },
+    "toes": 56,
+    "braces": 14,
+    "bents": 7,
+    "unchangedOldNonCapBodies": 191,
+    "sameSlopeOrdinaryTreeIndex": 398,
+    "unchangedOtherStockProxies": 1014,
+    "nativeTravelEveryDirectionM": 16.7590099212927,
+    "receiverNewSteelTravelEveryDirectionM": 11.059009921292702,
+    "staticRenderSweep": {
+      "triangles": 5828799,
+      "contact": 0,
+      "maxWindM": 0.21405355212354024,
+      "scope": "static near/far advertised shader amplitude envelope; visual Web NOT RUN"
+    },
+    "geometrySha256": "22dae681db51254079fa2d340135a933491f6bfa1b8faf79f40dece9ed263160"
+  },
+  "scope": "Both historic project caps remain in production; only Silver cap exchanged for a new real cap within isolated positive and obstruction control. Southern Saddle route untouched.",
+  "proofs": {
+    "hold/high-unbraced-upright.json": "73c71d84e76350567c326646670f670b23e265cc7b196bf6a0cbfdcea7ee8b63",
+    "hold/tree-seat-b.json": "ed81ed2740a124dc9fd132b2a3bc271087bbde2e5788be6ca050e44c3a6763f3",
+    "hold/tree-seat-d.json": "12551ac9c0fcfe4b8c83b5d0c05342e251a0a1092314263875cfa8a6c8b415e7",
+    "hold/tree-seat-e.json": "0628177dd032f31890e011f34fed3b0c2611cde5545592bc2819dbbb4caa5e0f",
+    "hold/tree-seat-f.json": "1e1cf88292c2197a4eaf741110c2c77c9bdb88ae39fd95076e1d2894d92723be",
+    "hold/tree-seat-g.json": "b9cfe7c1c8f76a3dd3a34398b76274faef7d6fd2c445e13edb55e9141b8e6beb",
+    "hold/tree-seat-h.json": "e867b27c5d714dc99ddef006892288d4ffd106276e7df83c8871e291a15c906a",
+    "hold/tree-seat-i.json": "a2f0ac7523342ed982899a06e4fcd6361d0c73688c4e6deb3affb04a384e2f96",
+    "hold/tree-seat-j.json": "ee69dc0cd28f4e9d36878e17194d7c58f4ca77964532586c25c23cf0715923d4",
+    "receiver-native.json": "8b9213fddcd33f5a854d60b8c142010fb945b928deb094efaa369e1c9ad5d94f",
+    "receiver-original-tree.hold.json": "dea5017c67448f2d33791b2d80ce1dab3cc69d05f73ff98d234ec4f74bed4b82"
+  },
+  "next": "Use exact approved single-tree witness POI only, avoid all other roots and profile and validate civil runs separately. Do not claim this survey as track or release."
+}

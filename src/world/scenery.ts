@@ -59,7 +59,16 @@ type PineRead={instance:string;model:string;before:number[];matrixRoot:number[];
 let pineRead:PineRead|undefined;
 export const readPineInspection=()=>pineRead;
 // Display-only prefab registry. Coordinates and navigation remain owned by WorldCore.
-export function scenery(scene: T.Scene, phys: Physics, collection: T.Object3D) {
+export type SurveyStockReseat={plot:number;original:readonly number[];nextXZ:readonly [number,number];maxShiftM:number;maxSurfaceDeltaM:number};
+export function scenery(scene: T.Scene, phys: Physics, collection: T.Object3D, reseat?:SurveyStockReseat) {
+  const source=reseat&&survey.plants[reseat.plot];
+  if(reseat&&(!Number.isSafeInteger(reseat.plot)||!source||source.length!==5||reseat.original.length!==5||
+    source.some((n,i)=>n!==reseat.original[i])||reseat.nextXZ.some(n=>!Number.isFinite(n))||reseat.nextXZ.length!==2||
+    !Number.isFinite(reseat.maxShiftM)||reseat.maxShiftM>6.8||reseat.maxShiftM<=0||
+    !Number.isFinite(reseat.maxSurfaceDeltaM)||reseat.maxSurfaceDeltaM>2.85||reseat.maxSurfaceDeltaM<=0||
+    Math.hypot(source[0]-reseat.nextXZ[0],source[1]-reseat.nextXZ[1])>reseat.maxShiftM))
+    throw Error("Stock reseat needs the exact ordinary survey row");
+  let reseated=false;
   const batches = new Map<
     string,
     { name: string; transforms: T.Matrix4[]; tints: number[] }
@@ -119,7 +128,15 @@ export function scenery(scene: T.Scene, phys: Physics, collection: T.Object3D) {
     const high = y > 23 && !pink;
     const name = high ? "Pine_2" : "CommonTree_1";
     const tint = pink ? 0xff98bf : x < -87 && z < 87 ? 0x50c5a9 : high ? 0x5eac84 : 0xa8d763;
-    const X=moved?pineTrial.selected.x:x,Z=moved?pineTrial.selected.z:z,Y=moved?height(X,Z):y;
+    const trial=reseat&&idx===reseat.plot;
+    const X=trial?reseat!.nextXZ[0]:moved?pineTrial.selected.x:x,Z=trial?reseat!.nextXZ[1]:moved?pineTrial.selected.z:z,
+      Y=trial||moved?height(X,Z):y;
+    if(trial){
+      if(tracked||plotsClear(X,Z)||reserved(X,Z,.62)||path(X,Z)<2.95||Math.abs(Y-y)>reseat!.maxSurfaceDeltaM||
+        riverPass?.clear(X,Z,2.4*s)||riverPass?.cliff(X,Z)||(Y>23&&!pink)!==high)
+        throw Error("Stock reseat would change vegetation class or conflict with protected old terrain");
+      reseated=true;
+    }
     if(moved&&(row.length!==5||row.some((v,i)=>v!==pineTrial.sameAsset.legacyRecord[i])||name!==pineTrial.sameAsset.model||
         Math.abs(Y-pineTrial.selected.root[1])>.001||Math.hypot(X-x,Z-z)>pineTrial.reservePolicy.maxShiftM||plotsClear(X,Z)))
       throw Error("Original tree and its verified transplant root do not match");
@@ -131,13 +148,14 @@ export function scenery(scene: T.Scene, phys: Physics, collection: T.Object3D) {
     if (s > 1.1 && y < 36 && !riverPass?.cliff(x+1.2,z) && !reserved(x + 1.2, z) && path(x + 1.2, z) > 2.1) {
       place(
         x < -86 ? "Fern_1" : "Bush_Common_Flowers",
-        x + 1.2,
-        z,
+        (trial?X:x) + 1.2,
+        trial?Z:z,
         x < -86 ? 0.19 : 0.59,
         angle,
       );
     }
   }
+  if(reseat&&!reseated)throw Error("Original stock plot is not rendered at its surveyed position");
   const pass = riverPass;
   if (pass) {
     const {trees,bushes}=hillsideClusters(pass,reserved,blockers);
