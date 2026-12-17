@@ -39,10 +39,15 @@ export function bindNativeTransferDesk(site:Site,native:Local,world:R.World,vehi
  tile(site.old,site.donorToeM-10.45,site.donorToeM,()=>"shaft");
  const shaftNone:Snapshot["shaft"]={valid:false,landedUpper:false,aligned:false,pin:false,deckFree:false,authorisedVehicle:null};
  function hardware(k:Throat){
-   const base=native.feedback(k),pin=native.points[k].pin;
-   // A retained visual/kinematic transform is not a physically installed pin.
-   const valid=!!world.getCollider(pin.handle)&&pin.isEnabled()&&!pin.isSensor();
-   return {...base,valid,pin:valid?base.pin:null,runningHeadProved:valid&&base.runningHeadProved};
+   const lost={valid:false,moving:false,set:null,blade:null,pin:null,runningHeadProved:false,
+      occupied:[] as readonly string[],stage:"missing"};
+   // Reject a released collider before asking the old actuator to dereference it.
+   try{
+     const pin=world.getCollider(native.points[k].pin.handle);
+     if(!pin||!pin.isEnabled()||pin.isSensor())return lost;
+     const base=native.feedback(k);
+     return {...base,valid:true};
+   }catch{return lost;}
  }
  function body(role:ExchangeRole,points:Readonly<Record<Throat,ReturnType<typeof hardware>>>):VehicleWitness{
    const v=native.travel[role],drive=vehicles[role],q=drive.cart.view(),registered=site.contract.vehicles[role];
@@ -95,7 +100,12 @@ export function bindNativeTransferDesk(site:Site,native:Local,world:R.World,vehi
    return {tick:native.tick,topology:site.contract.topology,vehicles:owners,occupied,obstacle,points,player:options.observePlayer(),shaft};
  }
  function step(tick:number):Command|SafePrompt|SeatRelease{
-   const h=snapshot(tick);last=h;
+   let h:Snapshot;
+   try{h=snapshot(tick);}catch{
+      d.cancel(false);prompt=null;last=null;
+      return {kind:"brake-both",reason:"native-feedback-exception",manualEligible:null};
+   }
+   last=h;
    const cmd=d.step(h,tick);
    if(cmd.kind!=="board"&&cmd.kind!=="dismount"){
      prompt=null;
@@ -119,14 +129,16 @@ export function bindNativeTransferDesk(site:Site,native:Local,world:R.World,vehi
       last.tick-prompt.issuedAt>confirmFor||!Number.isSafeInteger(token))return false;
    const role=roles.find(r=>site.contract.vehicles[r]===prompt?.cmd.vehicle);
    if(!role||native.openBoardingRole!==role)return false;
-   const now=snapshot(native.tick),v=now.vehicles[role];
+   let now:Snapshot;
+   try{now=snapshot(native.tick);}catch{return false;}
+   const v=now.vehicles[role];
    if(native.tick-prompt.issuedAt>confirmFor||v.berth!=="platform"||v.vMps!==0||!v.brake||now.obstacle.platform)return false;
    const p=options.observePlayer();
    if(prompt.cmd.kind==="dismount"?p.on!==prompt.cmd.vehicle:(p.on!==null||p.safePlatform!==true))return false;
    prompt.committed=true;return true;
  }
  return {start:(direction:TransferDirection)=>d.start(direction),step,confirm,snapshot,
-   reset:(tick:number)=>{prompt=null;return d.reset(snapshot(tick),tick);},
+   reset:(tick:number)=>{prompt=null;try{return d.reset(snapshot(tick),tick);}catch{return false;}},
    cancel:(takeover=false)=>{prompt=null;d.cancel(takeover);},
    state:d.state};
 }
