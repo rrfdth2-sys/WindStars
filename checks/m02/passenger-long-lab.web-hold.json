@@ -1,0 +1,106 @@
+{
+  "schema": "windstars.m02.passenger-long.web-hold.v1",
+  "status": "HOLD_NO_PHYSICAL_MOUNT",
+  "base": "143fba247bc37e3fc8fffc1f9d828797146f4564",
+  "scope": "Independent old-world production Web preliminary. No rider or drive acceptance, no route grant, no release.",
+  "initial": {
+    "web": {
+      "files": 77,
+      "bytes": 20750815,
+      "sha256": "af6e98625958e16d0083813a28862408ae9ddfce40ab27224e5670ba684d52a6"
+    },
+    "touchReceiptSHA256": "f57128ddd0f489be9eb6b4b29c741f592df4647c16da1c4b615b57f1732c8c59",
+    "boot": {
+      "ready": "1",
+      "webgl": true,
+      "debug": "undefined"
+    },
+    "protectedGroundStart": {
+      "s": 8,
+      "v": 0,
+      "reason": "BRAKE",
+      "rider": "walk",
+      "station": "m02.passenger.long-lab.west",
+      "riderLeg": 0,
+      "nativeSweeps": 0,
+      "headChecks": 0,
+      "gauge": 1.06,
+      "spanM": 160.69659390442672,
+      "pose": [
+        -64.97602844238281,
+        9.39894832611084,
+        -73.8617935180664
+      ],
+      "floor": false,
+      "routeGrant": false
+    },
+    "lastWalkSample": {
+      "s": 8,
+      "v": 0,
+      "reason": "BRAKE",
+      "rider": "walk",
+      "station": "m02.passenger.long-lab.west",
+      "riderLeg": 0,
+      "nativeSweeps": 0,
+      "headChecks": 0,
+      "gauge": 1.06,
+      "spanM": 160.69659390442672,
+      "pose": [
+        -64.91669464111328,
+        16.693918838500977,
+        -76.07563018798828
+      ],
+      "floor": false,
+      "routeGrant": false
+    },
+    "reason": "walk up real ramp to west floor",
+    "pictureSHA256": "6e0b4bfff03604e87377792a9e449ce3681be9460045288467b66cc21f33853a"
+  },
+  "guarded": {
+    "web": {
+      "files": 77,
+      "bytes": 20751980,
+      "sha256": "d255eb289a91ca0f5f06d17742b3b440036c2645538523b92ed30b300395ce76"
+    },
+    "buildManifestSHA": "09be9caceac7aec7c28b2442c1580b8941d9cf883956cef870f9278e7611cfeb",
+    "source": {
+      "world": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+      "earlierWeb": "7018579ea37abc4e4d3e8cd30276fe41e3ceaf8f12e7c5b17925ddaa158d92d7",
+      "passenger": "1527778d8bcd11f51ca18e149acbf445e217be8f12ff9bd27f2101db1182a7ea",
+      "passengerApproaches": "acfe49dd0134dc5ef2746d06b6e6ad8975fb8f88dc7340af346dce17b78f6be1",
+      "saveScope": "session-only-windstars.m02-passenger-long",
+      "publicRoute": false,
+      "route": "01af9ed62078c029e11bfd8a07ad72c369e1d1c43675b3fe5d9fff90faa91c0f",
+      "surveyedWorks": "608833946ec505734f42bc4bec630bf36076318c0095e8411c67459154be0c6f"
+    },
+    "touchReceiptSHA256": "cacac11612498b7b366795c75f461b75ecfd2f58913b524a4b6077fc82590bbd",
+    "boot": {
+      "error": "加载失败 · Error: 客运候选封闭 · 原场景阻挡步行入口 west 0.00",
+      "webgl": true,
+      "debug": "undefined",
+      "hold": {
+        "at": 0,
+        "kind": "old-scene-pedestrian",
+        "id": "west",
+        "shape": 1,
+        "position": {
+          "x": -69,
+          "y": 12.896753311157227,
+          "z": -78
+        },
+        "routeQueries": 1316,
+        "walkingQueries": 1
+      }
+    }
+  },
+  "oldColliderSource": "src/valley.ts pavilions anchor [-69,-78,1.2,1.1]; actual collider centroid corroborates",
+  "next": "Keep old pavilion. Resurvey west platform access off its shape envelope, then try same actual ground walk and boarding; both hard ends remain closed; no user save or default world edit.",
+  "notRun": [
+    "station boarding",
+    "line movement",
+    "manual return",
+    "walking exit via both approaches",
+    "Android",
+    "signing"
+  ]
+}
