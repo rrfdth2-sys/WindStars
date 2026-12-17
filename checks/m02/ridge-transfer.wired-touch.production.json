@@ -1,0 +1,59 @@
+{
+  "scope": "exact private build, real touch only, no rider, no movement instrumentation injected",
+  "hash": "89aa684e8bf86c5496e79fe774c0f9a8592703e7ea294765310ef18d70f5f927",
+  "events": [
+    {
+      "name": "station-start",
+      "sha256": "0decbcdb0cc43ebfbce06ad3f30e4ed8bf1ed44f29acfecf2e5421d218e465ad",
+      "status": ""
+    },
+    {
+      "name": "mine-at-platform",
+      "sha256": "3d2bf3eb23b6a4fc914931711c42a9b15c63e9764279355107473cc56cffe47d",
+      "status": "矿车到站 · 真人登乘未开放"
+    },
+    {
+      "name": "parked-return",
+      "sha256": "8877f96e6708dc53eeaa240b205cb21603e6b0ce4049c0cb672d13cf16a1700f",
+      "status": "已停靠"
+    },
+    {
+      "name": "cold-slot",
+      "sha256": "00ed09a754ed6e3177c6680ad39007b268ae7d5eccb2ec7e2bdb3a835faa3972",
+      "status": ""
+    }
+  ],
+  "errors": [],
+  "notRun": [
+    "actual boarding/driver handoff",
+    "shaft",
+    "Android"
+  ],
+  "parking": {
+    "schema": "windstars.transfer-parking.v1",
+    "hub": "m02.ridge-tide.exchange",
+    "topology": "2b89badf33f4f38dc165e7f09c6733f5a3566af595e674db9384129279876090",
+    "cars": [
+      {
+        "role": "passenger",
+        "vehicleId": "m02.ridge-tide.exchange.car.passenger",
+        "berthId": "m02.ridge-tide.exchange.passenger.surface",
+        "runId": "m02.ridge-tide.exchange.surface",
+        "sM": 10.73928984933548,
+        "facing": -1
+      },
+      {
+        "role": "mine",
+        "vehicleId": "m02.ridge-tide.exchange.car.mine",
+        "berthId": "m02.ridge-tide.exchange.mine.mine-store",
+        "runId": "m02.ridge-tide.exchange.mine-store",
+        "sM": 8.886921427193283,
+        "facing": 1
+      }
+    ]
+  },
+  "result": "PASS",
+  "unverified": [
+    "visual proof of both vehicles and physical occupancy not instrumented"
+  ]
+}
