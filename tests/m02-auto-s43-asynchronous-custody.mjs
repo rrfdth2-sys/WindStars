@@ -33,7 +33,8 @@ try{
  const f=fixture();
  assert.equal(f.step("unlock",{},"s43.native-observation-invalid"),0);assert(f.host.view().awaitingWest);
  assert.equal(f.step("move"),0);assert.equal(f.step("lock"),0);assert.equal(f.throws(),1);
- assert.equal(f.step("dock",{},null,true),1);assert(!f.host.view().awaitingWest);assert(f.host.view().westReady);
+ assert.equal(f.step("dock",{},null,true),0);assert(!f.host.view().awaitingWest);assert(f.host.view().westBrakeRefreshPending);
+ assert.equal(f.step("dock",{},null,true),1);assert(f.host.view().westReady);assert(!f.host.view().westBrakeRefreshPending);
  for(const [label,apply] of [
     ["stale",f=>f.step("unlock",{},null,false,{tick:1100})],
     ["occupancy",f=>f.step("unlock",{occupied:true})],
@@ -45,9 +46,11 @@ try{
     ["locked but no barrier authority",f=>f.step("dock",{},null,false)],
     ["bad sequence",f=>{f.step("move");return f.step("unlock")}],
     ["timeout",f=>{for(let i=0;i<120;i++)f.step("unlock");return f.step("unlock")}],
-    ["manual",f=>{f.host.cancel();return f.step("unlock")}]
+    ["manual",f=>{f.host.cancel();return f.step("unlock")}],
+    ["old marker not cleared by original brake",f=>{f.step("dock",{},null,true);return f.step("dock",{},"s43.stop-select",true)}],
+    ["fresh west brake sample occupied",f=>{f.step("dock",{},null,true);return f.step("dock",{occupied:true},null,true)}]
  ]){
    const z=fixture();assert.equal(apply(z),0,label);assert.equal(z.host.view().status,"hold",label);assert.equal(z.throws(),1,label);
  }
- console.log("Exact production selector+automatic adapter: accepted asynchronous switch remained parked; one fresh native WEST release, 11 failure-closed interruptions.");
+ console.log("Exact production selector+automatic adapter: accepted asynchronous switch remained parked; one fresh native WEST release, 13 failure-closed interruptions.");
 }finally{await vite.close();}

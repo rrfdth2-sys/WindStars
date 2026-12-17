@@ -8,11 +8,11 @@ export function automaticLapHost(
    recheckWestStop(sample:AutoLapSample):boolean;
  }){
  const intent=automaticLapIntent(pin);
- let issuedLift=false,issuedWest=false,custodySeen=false,pendingUntil=-1,westTick=-1,westM=0,westReady=false,awaitingWest=false,lastStage=-1,fault="";
+ let issuedLift=false,issuedWest=false,custodySeen=false,pendingUntil=-1,westTick=-1,westM=0,westReady=false,westBrakeRefreshPending=false,awaitingWest=false,lastStage=-1,fault="";
  const stop=(reason:string)=>{awaitingWest=false;fault=reason;intent.cancel();return 0 as const;};
  function start(s:AutoLapSample){
    if(!intent.start(s))return false;
-   issuedLift=false;issuedWest=false;custodySeen=false;pendingUntil=-1;westTick=-1;westReady=false;awaitingWest=false;lastStage=-1;fault="";return true;
+   issuedLift=false;issuedWest=false;custodySeen=false;pendingUntil=-1;westTick=-1;westReady=false;westBrakeRefreshPending=false;awaitingWest=false;lastStage=-1;fault="";return true;
  }
  function tick(s:AutoLapSample):0|1 {
    if(intent.view().status!=="running")return 0;
@@ -24,6 +24,16 @@ export function automaticLapHost(
    if(fresh&&issuedLift&&s.lift==="travel")custodySeen=true;
    if(s.atDestination&&(!issuedLift||!custodySeen||!issuedWest))return stop("missing mechanical custody on measured circuit");
    if(s.turnout==="stopped-at-main"&&(!issuedLift||!custodySeen))return stop("lift custody not observed before switch");
+   if(ports.strictNativeWest&&westBrakeRefreshPending){
+     const w=s.westRead;
+     if(!fresh||!w||!Number.isSafeInteger(w.tick)||w.tick<=westTick||w.vehicle!==pin.vehicle||
+        s.s!==w.s||Math.abs(s.s-westM)>1e-7||s.v!==0||!s.braking||w.v!==0||!w.braking||
+        w.stage!=="dock"||w.goal!=="west"||w.moving||w.occupied||w.revoked||!w.active||!w.authorized||
+        w.pending!==null||w.selected!=="west"||w.seated!=="west"||w.locked!=="west"||!w.rail||
+        s.turnout!=="west-verified"||s.blocker!==null||!ports.recheckWestStop(s))
+       return stop("west original brake refresh or current proof failed");
+     westBrakeRefreshPending=false;westTick=w.tick;
+   }
    if(ports.strictNativeWest&&issuedWest&&!westReady){
      const w=s.westRead;
      if(!fresh||!w||!Number.isSafeInteger(w.tick)||w.tick<=westTick||w.vehicle!==pin.vehicle||w.s!==s.s||
@@ -39,7 +49,12 @@ export function automaticLapHost(
        if(!ports.recheckWestStop(s))return stop("actual west route still blocked");
        // Enter the original integrator only after a new, physically
        // verified release; the cart's own main proof still runs.
-       awaitingWest=false;westReady=true;
+       awaitingWest=false;westReady=true;westBrakeRefreshPending=true;
+       intent.step({...s,blocker:null});
+       // One unchanged original driver application at sign zero clears
+       // only its stale UI-side latch; the actual cart step in brake then
+       // updates blockedBy using the real probe. No traction this tick.
+       return 0;
      }else{
        const rank=w.stage==="unlock"?0:w.stage==="move"?1:w.stage==="lock"?2:-1;
        if(rank<0||rank<lastStage||!w.moving||w.pending!=="west"||w.selected!=="main"||w.active||
@@ -79,5 +94,5 @@ export function automaticLapHost(
    if(staleStop&&facts.blocker!==null&&s.hostTick>pendingUntil)return stop("actual west route still blocked");
    return action==="TRACTION"?1:0;
  }
- return {start,tick,cancel:()=>stop("manual takeover"),view:()=>({...intent.view(),adapterFault:fault,issuedLift,issuedWest,custodySeen,awaitingWest,westReady})};
+ return {start,tick,cancel:()=>stop("manual takeover"),view:()=>({...intent.view(),adapterFault:fault,issuedLift,issuedWest,custodySeen,awaitingWest,westReady,westBrakeRefreshPending})};
 }

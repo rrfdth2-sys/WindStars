@@ -1,0 +1,67 @@
+{
+  "result": "HOLD_WEST_LOCKED_BUT_ORIGINAL_DRIVER_PARKED",
+  "compiledSHA256": "4ba34c124391fd799ef46e1427d7543ef2a2afe680e845a3a398a796720dfd86",
+  "source": "3ba22c74ec51db6b858a567096c5a12e1685cdc5",
+  "geometry": "33c3546382de0fc80de75d4b37e500555c8a88d14a4898dff21b6969fe6b0868",
+  "browserPayload": "264fe4a6b8c9eebb0cc9719249e8544ad7d906c0cae94daffd160f8daad49fb1",
+  "rawReceiptSHA256": "f6ae540f990a668ad8061f578a31f863c52c7d3edcba302f0f79f32df6d9bfdb",
+  "rawLogSHA256": "5d464a1a8d5af75366d3ce1d87aabba4ea33e64c9b1bfba8a8934acdf2b618af",
+  "actualSamplesAfterPhysicalWest": 10,
+  "totalEvents": 67,
+  "physicalLapWitness": {
+    "active": true,
+    "dry": true,
+    "boundary": 212.5077016863459,
+    "counts": {
+      "forward": 0,
+      "reverse": 0
+    },
+    "lock": "west",
+    "public": false,
+    "pose": [
+      279.62273132103644,
+      23.363881922253924,
+      134.92858826315825
+    ],
+    "revoked": false,
+    "oldCap": false,
+    "newCap": false
+  },
+  "physicalTurnout": {
+    "tick": 15258,
+    "vehicleId": "m02.meadow-jade.loaded.cart",
+    "cartM": 200.80771154560992,
+    "speedMps": 0,
+    "brakeHeld": true,
+    "occupied": false,
+    "seated": "west",
+    "locked": "west",
+    "moving": false,
+    "railProved": true
+  },
+  "enteredReturn": false,
+  "first": {
+    "s": 200.80771,
+    "v": 0,
+    "t": 12072,
+    "fixedMotion": [
+      10486,
+      0.01916667
+    ]
+  },
+  "last": {
+    "s": 200.80771,
+    "v": 0,
+    "t": 15258,
+    "fixedMotion": [
+      10486,
+      0.01916667
+    ],
+    "blocker": null,
+    "brake": "brake"
+  },
+  "end": "intentionally stopped with SIGINT exit130 after repeatable physical park; never count as completion",
+  "sourceRuntimeChangedDuringTest": false,
+  "faults": [],
+  "fullCircle": false
+}

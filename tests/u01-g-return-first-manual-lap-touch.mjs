@@ -160,12 +160,16 @@ try{
    assert(wet.lap.retired.length===0&&wet.pilot.oldCap);log("automatic wet negative: no traction or mechanical authority",{q:wet});
    await weather(0);await waitState(q=>q.pilot?.dry&&q.autoLap,25000,"dry input in same guarded candidate");
    await button.tap();
-   let sawLow=false,sawLift=false,sawHigh=false,sawWest=false,loops=0;
+   let sawLow=false,sawLift=false,sawHigh=false,sawWest=false,loops=0,parkTick=-1,parkM=-1;
    const end=await waitState(q=>{
      same(q);
      assert(q.lap.routeGranted===false);
      if(++loops%60===0)log("automatic actual-course progress",{q});
      if(q.autoLap?.status==="hold"){log("automatic rider hold",{q});throw Error("actual automatic hold");}
+     if(q.autoLap?.westReady&&q.autoLap.status==="running"&&q.pilot?.active&&q.v===0&&q.s<q.switch.joinM){
+       if(parkM!==q.s){parkM=q.s;parkTick=q.autoLap.hostTick;}
+       if(q.autoLap.hostTick-parkTick>=240){log("stable immobility after real west release",{q});throw Error("same driver stayed parked after native WEST for 240 real fixed ticks");}
+     }else{parkM=-1;parkTick=-1;}
      if(q.lift.side==="low"&&Math.abs(q.s-q.lift.seam)<.00007&&q.v===0)sawLow=true;
      if(q.lift.phase==="transfer"&&q.lift.owner===q.lift.id){sawLift=true;assert.deepEqual(q.lift.gate,[false,false]);}
      if(q.lift.side==="high"&&q.lift.y===19.73&&q.lift.permit){sawHigh=true;assert.equal(q.lift.movingWithPin,0);}
