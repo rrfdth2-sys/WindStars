@@ -16,6 +16,12 @@ const values=JSON.parse(bytes.toString("utf8"));
 if(!Array.isArray(values)||values.filter(d=>d.exterior).length!==1||!values.some(d=>d.id==="creekwind"&&d.exterior?.tributary))
   throw Error("M02 requires the actual sampled Creekwind district");
 process.env.VITE_WS_M02_WORLD="1";
+const passenger=process.env.WS_M02_PASSENGER==="1";
+if(passenger&&(Object.keys(process.env).some(k=>k!=="WS_M02_PASSENGER"&&(/^(WS_U01_|WS_M02_(DUAL|THROUGH|TEMPLATE|RIDGE|SHAFT|NORTH|RETURN))/.test(k))&&process.env[k])||
+ createHash("sha256").update(readFileSync("studio/examples/m02/passenger-long-lab.approaches.json")).digest("hex")!=="acfe49dd0134dc5ef2746d06b6e6ad8975fb8f88dc7340af346dce17b78f6be1"||
+ pin!=="5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4"||
+ createHash("sha256").update(readFileSync("studio/examples/m02/passenger-long-lab.candidate.json")).digest("hex")!=="1527778d8bcd11f51ca18e149acbf445e217be8f12ff9bd27f2101db1182a7ea"))
+ throw Error("Passenger candidate requires its sealed geometry and no other active rail service.");
 const dual=process.env.WS_M02_DUAL==="1";
 const regional=railRecipe(pin)?"1":"";
 const joint=process.env.WS_U01_JOINT??"";
@@ -231,6 +237,7 @@ export default defineConfig({
     'import.meta.env.VITE_WS_M02_DUAL_END_POCKETS':JSON.stringify(dualEnd),
     'import.meta.env.VITE_WS_M02_RIDGE_LINK':JSON.stringify(ridgeLink),
     'import.meta.env.VITE_WS_M02_SHAFT_PIN':JSON.stringify(shaft),
+    'import.meta.env.VITE_WS_M02_LONG_PASSENGER':JSON.stringify(passenger?"1":""),
     'import.meta.env.VITE_WS_M02_RIDGE_WEST':JSON.stringify(ridgeWest),
     'import.meta.env.VITE_WS_M02_SILVER_WEST_POCKET':JSON.stringify(silverWest),
     'import.meta.env.VITE_WS_M02_MIRROR_TRUNK_POCKET':JSON.stringify(mirrorTrunk),
