@@ -332,7 +332,7 @@ export async function openManualLiftWorldRail(host:Host){
    host.canvas.dataset.m02ReturnClosed=JSON.stringify({...evidence,mouths:{jade:jadeMouth,s43:s43Mouth,mechanical:west.reading},jadeHold:jadeHold.isValid(),
      oldS43Hold:world.getCollider(turnout.endBuffer)?.isValid()===true,railsMapped:false,movementGranted:false});
   }
-  const runtime=await mountWorldRail({...host,spec:west.extension,infrastructure:infra,turnout,jadeMouth:jadeMouthPilot,lap:circuit?{homeId:start.id,endM:homeEnd}:undefined,liftRide:{...ride,stops:floors,
+  const runtime=await mountWorldRail({...host,spec:west.extension,infrastructure:infra,turnout,jadeMouth:jadeMouthPilot,lap:circuit?{homeId:start.id,endM:homeEnd,automatic:import.meta.env.VITE_WS_U01_RETURN_AUTOMATIC==='1'&&closedAsset?{route:closedAsset.sha,vehicle:ride.line.id,originM:start.sM}:undefined}:undefined,liftRide:{...ride,stops:floors,
     fixedSurfaces:[{service:west.service,offsetM:jadeShift},{service:chart,offsetM:oldShift}],
     auditScope:import.meta.env.VITE_WS_M02_LIFT_APPROACH_AUDIT==="1"?[ride.out+2.2,oldShift+old.floors[0].sM]:undefined,
     obstacleName:c=>solids.get(c.handle)}});

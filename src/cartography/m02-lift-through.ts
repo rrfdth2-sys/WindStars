@@ -79,6 +79,13 @@ export function loadedThroughRail(o:{
    return fromM<seam?toM<o.low.lengthM:toM>out&&toM<=permittedUpper+1e-6;
  }
  return {line,out,seam,limits,step,canStop, available:()=>eligible,
+   automaticState(s:number):"fault"|"travel"|"ready"|"wait-for-brake"|"rail" {
+     const q=o.lift.view();
+     if(q.phase==="fault"||!o.installed().every(Boolean))return "fault";
+     if(active||q.phase!=="dock")return "travel";
+     if(q.side==="low"&&Math.abs(s-seam)<1e-5)return eligible?"ready":"wait-for-brake";
+     return "rail";
+   },
    request:()=>{if(!eligible||active)return false;request=true;return true;},
    text:()=>{
      const p=o.lift.view();

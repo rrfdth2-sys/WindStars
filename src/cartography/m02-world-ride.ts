@@ -12,6 +12,8 @@ import {emptyRailRegions,railRegistry,railBoundarySuccessors,type RailRegionSpec
 import type {RailAtlas,RailAtlasLive} from "./rail-atlas";
 import {createM02NamedStopControl,type M02ThroughService,type StopMode} from "./m02-through-service";
 import {withinWorld} from "./active";
+import {automaticLapHost} from "./m02-automatic-lap-host";
+import type {AutoLapSample} from "./m02-automatic-lap-intent";
 
 const V=T.Vector3,Q=T.Quaternion,up=new V(0,1,0),down=new V(0,-1,0),upright=new Q();
 const transferS=.52,stationToleranceM=.04,reverseCapMps=1.25;
@@ -47,6 +49,7 @@ type LiftRide = {
  request:()=>boolean;
  text:()=>string;
  available:()=>boolean;
+ automaticState?:(s:number)=>AutoLapSample["lift"];
 };
 type Props={scene:T.Scene;phys:Physics;game:Adventure;hero:Character;spec:RailRegionSpec;
   through?:{service:M02ThroughService;atlas:RailAtlas;selected:(fromM:number,toM:number,gate:M02MapGate)=>NonNullable<RailAtlasLive["selected"]>};
@@ -55,7 +58,7 @@ type Props={scene:T.Scene;phys:Physics;game:Adventure;hero:Character;spec:RailRe
     west?:{endM:number;buffer:R.Collider};expectedHeads:number;
     observe?:(a:number,b:number,kind:string,c?:R.Collider)=>void;audit?:()=>unknown;seams:readonly {id:string;atM:number;proof:()=>{proved:boolean;checks:number;errorM:number;reason:string}}[]};
   installJadeBank?:(old:RailLine["routes"]["main"],parts:readonly RailPart[])=>MountedJadeBank;
-  dryRail?:()=>boolean;jadeMouth?:JadeMouthWitness;lap?:{homeId:string;endM:number};turnout?:InstalledS43;liftRide?:LiftRide; combined?:boolean;claimBlocked?:()=>boolean;vehicleId?:string;
+  dryRail?:()=>boolean;jadeMouth?:JadeMouthWitness;lap?:{homeId:string;endM:number;automatic?:{route:string;vehicle:string;originM:number}};turnout?:InstalledS43;liftRide?:LiftRide; combined?:boolean;claimBlocked?:()=>boolean;vehicleId?:string;
   canvas:HTMLCanvasElement;clearFootInput:()=>void;seatedPhysics:(p:T.Vector3,t:number)=>void;releasePhysics:(p:T.Vector3)=>void};
 type PartCal=ReturnType<typeof railFrame>;
 
@@ -409,10 +412,10 @@ export async function mountWorldRail(o:Props){
   if(lift)key("exit").before(liftKey);
   const turnoutKeys=turnout?(["main","west"] as const).map(side=>{
     const b=document.createElement("button");b.type="button";b.dataset.s43=side;b.textContent=side==="main"?"直行":"试验支线";b.hidden=true;
-    b.onclick=()=>{if(!mounted()||!o.uiAvailable())return;if(turnout.select(side)){intent.clear();driver.park();stopControl.cancel();chooseOpen=false;}};
+    b.onclick=()=>{if(!mounted()||!o.uiAvailable())return;cancelAutomatic();if(turnout.select(side)){intent.clear();driver.park();stopControl.cancel();chooseOpen=false;}};
     key("exit").before(b);return b;
   }):[];
-  liftKey.onclick=()=>{if(mounted()&&o.uiAvailable()&&lift?.request()){intent.clear();driver.park();note="";}};
+  liftKey.onclick=()=>{cancelAutomatic();if(mounted()&&o.uiAvailable()&&lift?.request()){intent.clear();driver.park();note="";}};
   const autoMode=button("自动驾驶",()=>mode="AUTO"),manualMode=button("手动停靠",()=>mode="MANUAL");
   const destinations=platforms.map(p=>{
     const b=button(p.title,()=>{
@@ -457,7 +460,7 @@ export async function mountWorldRail(o:Props){
 
   for(const [id,sign] of [["forward",1],["back",-1]] as const){
     const b=key(id);b.onpointerdown=e=>{if(!mounted()||e.button!==0||!o.uiAvailable())return;
-      e.preventDefault();b.setPointerCapture(e.pointerId);halt(false);stopControl.hand(sign);chooseOpen=false;note="";intent.press("p:"+e.pointerId,sign);};
+      e.preventDefault();b.setPointerCapture(e.pointerId);cancelAutomatic();halt(false);stopControl.hand(sign);chooseOpen=false;note="";intent.press("p:"+e.pointerId,sign);};
     const release=(e:PointerEvent)=>intent.release("p:"+e.pointerId);
     b.onpointerup=b.onpointercancel=b.onlostpointercapture=release;
   }
@@ -520,6 +523,7 @@ export async function mountWorldRail(o:Props){
   }
   key("board").onclick=board;
   key("exit").onclick=()=>{
+    cancelAutomatic();
     if(!mounted()||!o.uiAvailable())return;
     halt(false);
     if(turnout&&!turnout.choice.mayExit(vehicle.view().s)&&!(o.lap&&stationAt()?.id===o.lap.homeId)){note="封闭试验段 · 禁止下车";canvas.dataset.s43ExitRefused="closed-test";return;}
@@ -531,6 +535,7 @@ export async function mountWorldRail(o:Props){
     stopControl.cancel();chooseOpen=false;intent.clear();driver.park();
   };
   key("auto").onclick=()=>{
+    cancelAutomatic();
     if(!mounted()||!o.uiAvailable())return;
     if(sample){
       if(!sample.west)return;const v=vehicle.view();
@@ -547,6 +552,7 @@ export async function mountWorldRail(o:Props){
     note="";intent.clear();driver.park();
   };
   function clear(){
+    cancelAutomatic();
     halt(true);
     intent.clear();driver.park();chooseOpen=false;
     if(stopControl.view()){stopControl.cancel();note="已停用到站指令";}
@@ -558,12 +564,44 @@ export async function mountWorldRail(o:Props){
     // Only the selected riding locomotion commands are owned here.
     const sign=e.code==="ArrowUp"||e.code==="KeyW"?1:e.code==="ArrowDown"||e.code==="KeyS"?-1:0;
     if(sign&&mounted()){
-      if(down&&!e.repeat){halt(false);stopControl.hand(sign);chooseOpen=false;intent.press("k:"+e.code,sign);note="";}
+      if(down&&!e.repeat){cancelAutomatic();halt(false);stopControl.hand(sign);chooseOpen=false;intent.press("k:"+e.code,sign);note="";}
       else if(!down)intent.release("k:"+e.code);
       return true;
     }
     if(e.code==="KeyF"&&down&&mounted()){key("exit").click();return true;}
     return /^(Key[WASDZF]|Space|ShiftLeft|ShiftRight|KeyE|KeyQ|KeyR)$/.test(e.code);
+  }
+  const lap=o.lap;
+  const autoLap=lap?.automatic&&turnout&&lift?.automaticState?automaticLapHost(
+    {...lap.automatic,finishM:lap.endM},{requestLift:()=>lift.request(),requestWest:()=>turnout.select("west"),
+    recheckWestStop:q=>turnout.ask(q.s,q.s+.4,"main").blockerId===null}):null;
+  let hostTick=0;
+  function cancelAutomatic(){if(autoLap?.view().status==="running"){autoLap.cancel();driver.park();}}
+  function sampleAutomatic():AutoLapSample|null{
+    const pin=lap?.automatic,v=vehicle.view(),n=turnout?.automaticState();
+    if(!lap||!pin||!n||!lift?.automaticState)return null;
+    const p=stationAt(),berth=!!p&&p.id===lap.homeId&&!!stationFoot(p);
+    const r=n.read,c=n.route;
+    const west=n.active&&!n.revoked&&c.authorized&&r?.locked==="west"&&r.seated==="west"&&r.railProved&&!r.moving;
+    const turnoutPhase:AutoLapSample["turnout"]=west?"west-verified":n.revoked?"late-or-unproved":
+      r?.moving||c.pending==="west"||c.selected==="west"&&!n.active?"moving":
+      v.blockedBy==="s43.stop-select"&&r?.locked==="main"&&r.seated==="main"&&r.railProved&&!r.occupied&&v.v===0?
+       "stopped-at-main":v.s>=turnout!.joinM?"late-or-unproved":"before";
+    return {hostTick,route:pin.route,vehicle:pin.vehicle,controllerRevision:serial,
+      seat:mounted()&&obstacle.isValid()&&obstacle.isEnabled()&&!obstacle.isSensor(),dry:o.dryRail?.()===true,
+      s:v.s,v:v.v,braking:v.arm==="brake",atOrigin:berth&&Math.abs(v.s-pin.originM)<=stationToleranceM,
+      atDestination:berth&&west&&!v.blockedBy&&Math.abs(v.s-lap.endM)<=stationToleranceM,
+      lift:lift.automaticState(v.s),turnout:turnoutPhase,blocker:v.blockedBy??null};
+  }
+  if(autoLap){
+    const b=document.createElement("button");b.type="button";b.dataset.m02="one-lap";b.textContent="自动一圈（施工测试）";
+    b.hidden=true;key("exit").before(b);
+    b.onclick=()=>{
+      if(!mounted()||!o.uiAvailable())return;
+      if(autoLap.view().status==="running"){cancelAutomatic();return;}
+      intent.clear();driver.park();stopControl.cancel();halt(false);
+      const q=sampleAutomatic();if(q)autoLap.start(q);
+    };
   }
   function tick(dt:number){
     if(!busy())return false;
@@ -585,14 +623,20 @@ export async function mountWorldRail(o:Props){
         }
       }
       const sign=stopControl.desired(moving,intent.sign());
+      hostTick++;
       const before=moving.s;
       turnout?.update(dt,{s:before,v:moving.v,arm:moving.arm,body:obstacle});
       o.jadeMouth?.update({s:before,v:moving.v,arm:moving.arm,body:obstacle});
       railS=before;
       const frame=railFrame(vehicle.at(1));
       const vertical=lift?.step(dt,{s:before,v:moving.v,arm:moving.arm,position:frame.p,actor:game.p,seat:seat(),seated:true,body:obstacle});
+      const running=autoLap?.view().status==="running";
+      const proof=running?sampleAutomatic():null;
+      const output=running?(proof?autoLap!.tick(proof):autoLap!.cancel()):sign;
+      if(running&&output===0)driver.park();
       if(vertical){intent.clear();driver.park();}
-      else {driver.apply(sign,dt);vehicle.step(dt);}
+      else {driver.apply(output,dt);vehicle.step(dt);}
+      if(autoLap)canvas.dataset.m02AutomaticLap=JSON.stringify(autoLap.view());
       railS=vehicle.view().s;
       const v=vehicle.view();
       const d=Math.abs(v.s-before);
@@ -671,6 +715,7 @@ export async function mountWorldRail(o:Props){
     controls.hidden=!visible;
     document.body.classList.toggle("m02-riding",busy()&&visible);
     key("board").hidden=!berth;
+    if(autoLap){const b=controls.querySelector<HTMLButtonElement>('[data-m02="one-lap"]');if(b)b.hidden=!mounted();}
     for(const id of ["forward","back","auto","exit"])key(id).hidden=!mounted()||id==="auto"&&!!sample&&!sample.west;
     for(const b of turnoutKeys){
       b.hidden=!mounted()||v.s<turnout!.joinM-2.7||v.s>turnout!.joinM-1.7;
@@ -731,6 +776,6 @@ export async function mountWorldRail(o:Props){
   }
   // The native map pauses simulation. Keep any accepted destination but
   // never carry a manual contact across the pause/open overlay.
-  const pauseManual=()=>{intent.clear();chooseOpen=false;if(stopControl.view()?.mode!=="AUTO")driver.park();};
+  const pauseManual=()=>{cancelAutomatic();intent.clear();chooseOpen=false;if(stopControl.view()?.mode!=="AUTO")driver.park();};
   return {board,tick,draw,updateUI,keyEvent,mounted,busy,restoreHero,map,clear,pauseManual,canBoard:()=>!!available(),state:()=>vehicle.view()};
 }

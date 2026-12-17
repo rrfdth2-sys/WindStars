@@ -31,6 +31,8 @@ if(!["","1"].includes(labS43)||labS43&&(!manualGLift||
   throw Error("s43 lab requires the independent pinned G manual branch");
 const returnCold=process.env.WS_U01_RETURN_COLD??"";
 const returnPilot=process.env.WS_U01_RETURN_MOUTH_PILOT??"";
+const returnAuto=process.env.WS_U01_RETURN_AUTOMATIC==="1";
+if(returnAuto&&returnPilot!=="lap")throw Error("Automatic trial requires isolated physical return");
 if(returnCold&&(!labS43||process.env.WS_U01_S43_NEXT||process.env.WS_U01_WEST_CHAIN||
   process.env.WS_U01_JADE_BANK_NEXT||returnCold!==(returnPilot==="lap"?"33c3546382de0fc80de75d4b37e500555c8a88d14a4898dff21b6969fe6b0868":"ece9a83632874055b21f231c16c3babc636973ab26e451ef5a2c4ce927c5c70c")))
  throw Error("Unified return verification must be explicit, closed, exact, and not duplicate either existing segment");
@@ -193,6 +195,7 @@ export default defineConfig({
     'import.meta.env.VITE_WS_U01_JADE_BANK_WITHHOLD':JSON.stringify(jadeWithhold),
     'import.meta.env.VITE_WS_U01_S43_NEXT_WITHHOLD':JSON.stringify(s43withhold),
     'import.meta.env.VITE_WS_U01_RETURN_MOUTH_PILOT':JSON.stringify(returnPilot),
+    'import.meta.env.VITE_WS_U01_RETURN_AUTOMATIC':JSON.stringify(returnAuto?"1":""),
     'import.meta.env.VITE_WS_U01_RETURN_COLD' :JSON.stringify(returnCold),
     'import.meta.env.VITE_WS_U01_G_MANUAL_LIFT' :JSON.stringify(manualGLift),
     'import.meta.env.VITE_WS_U01_G':JSON.stringify(process.env.WS_U01_G??""),
