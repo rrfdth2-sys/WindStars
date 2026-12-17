@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import {shaftCivil} from "../studio/forge/m02-shaft-civil.mjs";
-export async function mountMineProbe({tool,mod,T,es,scene,old,pair,shells,pillars,boxes,height,water,path,reserved}){
+export async function mountMineProbe({tool,mod,T,es,scene,old,pair,shells,pillars,boxes,height,water,path,reserved,loaded=false}){
 const {prepareReturnTerrainParts}=await mod("m02-return-cut-contract");
 const site=shaftCivil(pair,{height,shells,wallZ:-191,rockFloor:-26,closedToeM:5,prepareReturnTerrainParts});
 const {prepareReturnMeshes,mountReturnMeshes}=await mod("m02-return-shared-mesh");
@@ -130,4 +130,8 @@ scene.remove(negative.root);world.updateSceneQueries();
 assert(!cast(low.lane,a-2.1,a-.30)&&!device.auditExternalStroke().hits.length);
 report.fixedLeadM=low.lane.lengthM+high.lane.lengthM;
 report.reservedTurnoutM=bottom.lane.lengthM-low.lane.lengthM;
+if(loaded){
+ const {drivePair}=await import("./m02-ridge-tide-drive.mjs");
+ await drivePair({mod,pair,R,T,dt,world,device,low,high,oldHigh,old,railFrame,stock,alpha,report,name});
+}
 world.free();return report;}

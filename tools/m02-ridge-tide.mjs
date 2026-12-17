@@ -1,4 +1,4 @@
-// Usage: node tools/m02-ridge-tide.mjs /path/to/exact/districts.json [--sections] [--native]
+// Usage: node tools/m02-ridge-tide.mjs /path/to/exact/districts.json [--sections] [--native] [--loaded]
 import assert from "node:assert/strict";
 import {createHash} from "node:crypto";
 import {dirname,join} from "node:path";
@@ -137,9 +137,18 @@ try {
    counts:{publicStationsAdded:0,grantedLinks:0,serviceM:0,loopsAdded:0},
    scope:"No donor modified; isolated cartography/Forge, not a network grant or game ride.",
    unverified:["S43 toe installation and switch interlocks","loaded branch crossing","world deployment","manual/automatic Web","Android"]};
- if(opts.includes("--native")){
+ const loaded=opts.includes("--loaded");
+ if(loaded){
+    report.driveSources=Object.fromEntries(["tests/m02-ridge-tide-drive.mjs","tools/m02-ridge-tide.mjs",
+     "src/cartography/m02-lift-through.ts","src/cartography/rail-cart.ts","src/cartography/rail-hold.ts",
+     "src/cartography/rail-lift.ts","src/cartography/rail-lift-view.ts","src/cartography/m02-loaded-lift-device.ts",
+     "src/cartography/m02-loaded-lift-mechanics.ts","src/cartography/rail-line.ts","src/cartography/rail-fixed-track.ts",
+     "src/cartography/rail-volume.ts","src/cartography/m02-measured-heads.ts","studio/forge/m02-long-shaft.ts",
+     "src/cartography/m02-earthwork-mount.ts","src/cartography/m02-return-shared-mesh.ts","package-lock.json"].map(p=>[p,sha(p)]));
+ }
+ if(opts.includes("--native")||loaded){
    const {mountMineProbe}=await import("../tests/m02-ridge-tide-native.mjs");
-   report.native=await mountMineProbe({tool,mod,T,es,scene,old,pair,shells,pillars,boxes,height,water:waters,path,reserved});
+   report.native=await mountMineProbe({tool,mod,T,es,scene,old,pair,shells,pillars,boxes,height,water:waters,path,reserved,loaded});
  }
  console.log(JSON.stringify(opts.includes("--sections")?{map,plan,g,contacts:report.contacts}:report,null,2));
 }finally{await tool.close()}
