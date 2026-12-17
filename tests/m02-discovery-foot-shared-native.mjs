@@ -1,0 +1,66 @@
+import assert from 'node:assert/strict';import {createServer} from 'vite';import * as T from 'three';
+import {createRequire} from 'node:module';import {readFileSync} from 'node:fs';import {dirname,join} from 'node:path';
+globalThis.document={createElement(){return {getContext(){return {createRadialGradient(){return {addColorStop(){}}}, fillRect(){}}}}}};
+globalThis.location={origin:'https://appassets.androidplatform.net',pathname:'/index.html',href:'https://appassets.androidplatform.net/index.html',search:'',hash:''};
+const rp=join(dirname(createRequire(import.meta.url).resolve('@dimforge/rapier3d-compat')),'rapier.es.js');
+const s=await createServer({configFile:'vite.m02-world.config.ts',mode:'production',resolve:{alias:{'@dimforge/rapier3d-compat':rp}},appType:'custom',logLevel:'error',server:{middlewareMode:true,watch:null,hmr:false},optimizeDeps:{noDiscovery:true,include:[]}});
+try{
+ const R=(await s.ssrLoadModule(rp)).default;
+ await R.init();const world=new R.World({x:0,y:-9.81,z:0}),scene=new T.Scene(),canvas={dataset:{}};
+ const {Physics}=await s.ssrLoadModule('/src/physics.ts'),{excavation}=await s.ssrLoadModule('/src/cartography/excavation.ts');
+ const {cellAt}=await s.ssrLoadModule('/src/cartography/cells.ts'),{waters}=await s.ssrLoadModule('/src/cartography/water/map.ts');
+ const {atmosphere}=await s.ssrLoadModule('/src/sky.ts');atmosphere(scene);
+ const phys=new Physics(),snapshots=[];
+ const make=phys.shell.bind(phys);phys.shell=(vertices,indices,x,guard)=>{snapshots.push({vertices,indices,x});make(vertices,indices,x,guard);};
+ excavation(scene,phys);phys.shell=make;phys.world.updateSceneQueries();
+ const {mountSealedDiscovery}=await s.ssrLoadModule("/src/cartography/m02-discovery-sealed.ts");mountSealedDiscovery({scene,phys,canvas});
+ const {createHash}=await import("node:crypto"),sha=b=>createHash("sha256").update(b).digest("hex");
+ const rock=scene.getObjectByName("network/rock"),g=rock.geometry,p=g.attributes.position,idx=g.index;
+ const fitted=snapshots.find(x=>x.x===0&&x.indices.length===idx.count&&x.vertices.length===p.array.length&&x.vertices.every((v,i)=>Math.fround(v)===p.array[i]));
+ assert(fitted&&fitted.indices.every((v,i)=>v===idx.getX(i)),"render Rapier drift");
+ const root=scene.getObjectByName("m02.discovery.dry-foot.sealed");
+ assert(root&&root.userData.portOpen===false&&root.userData.newSaveIdentity===null);
+ const native=JSON.parse(readFileSync("checks/m02/discovery-dry-portal-fit.native.json"));
+ const a=g.attributes.position.array;
+ const old=JSON.parse(readFileSync("checks/m02/discovery-north-dry-original-door.native.json"));
+ let n=a.length;
+ while(n>0&&sha(Buffer.from(a.buffer,0,n*4))!==native.rockHash)n-=3;
+ assert(n>0&&n<a.length&&a.length-n<300);
+ const map={oldDryN:0,negativeWall:null};
+ for(const v of [[-88,-26,-158],[-89,-26,-159],[-86,-26,-158]]){
+  const [x,y,z]=v;const cell=cellAt(x,z);
+  assert(cell?.id==="river-balcony"&&cell.layer==="L-2"&&!waters.sample({x,y:y+.6,z},0));
+  const hit=phys.world.castRay(new R.Ray({x,y:y+.6,z},{x:0,y:-1,z:0}),2,true,undefined,undefined,phys.capsule);
+  assert(hit&&Math.abs(hit.timeOfImpact-.6)<1e-4);map.oldDryN++;
+ }
+ const Q=T.Quaternion,V=T.Vector3,shape=phys.capsule.shape;
+ // Aiming at the matching cut still hits the actual deliberate cap.
+ const origin=new V(-87,-25.04,-158),delta=new V(0,0,4);
+ const cap=phys.world.castShape(origin,new Q(),delta,shape,.022,1,true,undefined,undefined,phys.capsule);
+ assert(cap&&cap.time_of_impact>0&&cap.time_of_impact<1);map.negativeWall=cap.time_of_impact;
+ const sealed=[];phys.world.forEachCollider(c=>{const p=c.translation();if(Math.abs(p.z+156)<1e-5&&Math.abs(p.x+87)<1e-5&&Math.abs(p.y+24.825)<.002)sealed.push(c)});
+ assert.equal(sealed.length,1);const removed=sealed[0];
+ assert(phys.world.castShape(origin,new Q(),delta,shape,.022,1,true,undefined,undefined,phys.capsule,undefined,c=>c.handle===removed.handle));
+ // Opening the exact interlock only inside a disposable instance, not in
+ // the published variant. Use the unchanged Rapier capsule, normal unfiltered.
+ phys.world.removeCollider(removed,false);phys.world.updateSceneQueries();
+ const route=JSON.parse(readFileSync("checks/m02/discovery-north-dry-corridor.survey.json")).chosen.chain.map(p=>new V(...p));
+ const fittedWalk=[];let head=0;
+ for(let i=1;i<route.length;i++)for(let j=0;j<8;j++)fittedWalk.push(route[i-1].clone().lerp(route[i],j/8));
+ fittedWalk.push(route.at(-1));
+ const actual=fittedWalk.map(p=>{
+  const source=p.clone().add(new V(0,.40,0));
+  const hit=phys.world.castRay(new R.Ray(source,new V(0,-1,0)),.55,true,undefined,undefined,phys.capsule);
+  assert(hit&&Math.abs(hit.timeOfImpact-.4)<.085);
+  return p.clone().add(new V(0,.4-hit.timeOfImpact+.95,0));
+ });
+ for(const seq of [actual,[...actual].reverse()])for(let i=1;i<seq.length;i++){
+  const h=phys.world.castShape(seq[i-1],new Q(),seq[i].clone().sub(seq[i-1]),shape,.022,1,true,undefined,undefined,phys.capsule);
+  assert(!h,JSON.stringify({i,xyz:seq[i-1].toArray(),hit:h?.time_of_impact}));head++;
+ }
+ const identityRisk=fittedWalk.filter(p=>!cellAt(p.x,p.z)).length;
+ assert(identityRisk>0,"known stable-identity gate vanished");
+ console.log(JSON.stringify({runtime:'CAPPED_ALWAYS',sameVisualAndCollision:true,originalPositionPrefixFloats:n,oldRockHash:old.rockHash??native.rockHash,
+  noNewSaveIdentity:true,identityRisk,points:actual.length,capsuleCasts:head,map,reopening:'NOT RUN',fullGameplay:'NOT RUN'}));
+ phys.world.free();world.free();
+}finally{await s.close();}
