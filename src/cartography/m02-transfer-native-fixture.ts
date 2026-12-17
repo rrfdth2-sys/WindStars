@@ -132,16 +132,16 @@ export function mountIsolatedTransfer(scene:T.Scene,world:R.World,site:Site,r:Tr
      runningHeadProved:h.railProved,occupied:occupied(id).map(x=>physical.get(x.handle)!.id),stage:points[id].stage};
  }
  let tick=0;
- function fixed(h:number){
+ function prepareFixed(h:number){
    check(Number.isFinite(h)&&h>0&&h<=1/30,"native fixed tick");
    const any=travel.mine?.c[0]??travel.passenger?.c[0];check(any,"vehicles are not mounted");
    for(const id of keys){
      const blocks=occupied(id);
      points[id].update(h,{s:0,v:0,arm:"brake",body:blocks[0]??any});
    }
-   world.timestep=h;world.step();
    tick++;
  }
+ function fixed(h:number){prepareFixed(h);world.timestep=h;world.step();}
  function request(id:Key,value:Side){
    if(occupied(id).length)return false;
    const p=feedback(id);return !p.moving&&p.set===value&&p.pin===value&&p.runningHeadProved||
@@ -209,7 +209,7 @@ export function mountIsolatedTransfer(scene:T.Scene,world:R.World,site:Site,r:Tr
    });
    world.updateSceneQueries();return true;
  }
- return {group,ground,soil,physical,points,initial,travel,feedback,fixed,request,head,passengerVisual,openBoarding,closeBoarding,
+ return {group,ground,soil,physical,points,initial,travel,feedback,fixed,prepareFixed,request,head,passengerVisual,openBoarding,closeBoarding,
    get openBoardingRole(){return board?.role??null},
    get tick(){return tick},get outer(){return outer}};
 }

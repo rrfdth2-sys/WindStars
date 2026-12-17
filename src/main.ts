@@ -68,9 +68,10 @@ import { surface } from "./sound/valley";
 import { start, sound, chime } from "./audio";
 const packs = new UpdateManager();
 const m02Candidate=import.meta.env.VITE_WS_M02_WORLD==="1";
-const m02Dual=m02Candidate&&import.meta.env.VITE_WS_M02_DUAL==="1";
+const privateTransfer=m02Candidate&&import.meta.env.VITE_WS_M02_PRIVATE_TRANSFER==="1";
+const m02Dual=m02Candidate&&!privateTransfer&&import.meta.env.VITE_WS_M02_DUAL==="1";
 const jointCandidate=m02Dual&&import.meta.env.VITE_WS_U01_JOINT==="1";
-const m02Through=m02Candidate&&import.meta.env.VITE_WS_M02_THROUGH==="1";
+const m02Through=m02Candidate&&!privateTransfer&&import.meta.env.VITE_WS_M02_THROUGH==="1";
 let recovering = false;
 async function fail(err: unknown) {
   if (recovering) return;
@@ -96,12 +97,13 @@ async function boot() {
   let railWeatherReady=false;
   const copy = jointCandidate && import.meta.env.VITE_WS_U01_V2_COPY==="1"
     ? prepareV2Copy(localStorage,location.href) : null;
-  const book = copy?.book ?? new SaveBook(jointCandidate?localRailCandidateStorage(sessionStorage,"windstars.u01."):m02Dual?localRailCandidateStorage(sessionStorage,"windstars.m02-dual."):m02Through?localRailCandidateStorage(sessionStorage):preview||m02Candidate?sessionStorage:localStorage),
+  const book = copy?.book ?? new SaveBook(privateTransfer?localRailCandidateStorage(localStorage,"windstars.m02-private-transfer.avatar."):jointCandidate?localRailCandidateStorage(sessionStorage,"windstars.u01."):m02Dual?localRailCandidateStorage(sessionStorage,"windstars.m02-dual."):m02Through?localRailCandidateStorage(sessionStorage):preview||m02Candidate?sessionStorage:localStorage),
     prefs = book.data.prefs;
   const loadingPacks = packs.start(jointCandidate&&import.meta.env.VITE_WS_M02_RIDGE_LINK==="1"?"u01-g-ridge-link-test":jointCandidate&&import.meta.env.VITE_WS_M02_RIDGE_WEST==="1"?"u01-g-ridge-west-test":jointCandidate&&import.meta.env.VITE_WS_M02_DUAL_END_POCKETS==="1"?"u01-g-dual-end-test":jointCandidate&&import.meta.env.VITE_WS_M02_SILVER_WEST_POCKET==="1"?"u01-g-silver-west-test":jointCandidate&&import.meta.env.VITE_WS_M02_MIRROR_TRUNK_POCKET==="1"?"u01-g-mirror-trunk-test":jointCandidate&&import.meta.env.VITE_WS_U01_RETURN_MOUTH_PILOT==="lap"?"u01-g-return-first-lap-test":jointCandidate&&import.meta.env.VITE_WS_U01_RETURN_MOUTH_PILOT?"u01-g-return-mouth-test":jointCandidate&&import.meta.env.VITE_WS_U01_RETURN_COLD?"u01-g-return-cold-test":jointCandidate&&import.meta.env.VITE_WS_U01_JADE_BANK_NEXT==="1"?"u01-g-jade-bank-next-test":jointCandidate&&import.meta.env.VITE_WS_U01_S43_NEXT==="1"?"u01-g-s43-next-test":jointCandidate&&import.meta.env.VITE_WS_U01_G_S43==="1"?"u01-g-s43-test":jointCandidate&&import.meta.env.VITE_WS_U01_G_MANUAL_LIFT==="1"?"u01-g-manual-lift":jointCandidate&&import.meta.env.VITE_WS_U01_G==="1"?"u01-g-candidate":jointCandidate?"u01-candidate":m02Dual?"m02-dual-candidate":m02Through?"m02-through-candidate":m02Candidate?"m02-candidate":preview);
-  const railEntry=m02Candidate?(import.meta.env.VITE_WS_M02_NORTH_BORE==="1"?await import("./cartography/m02-north-bore-entry"):import.meta.env.VITE_WS_M02_RETURN_SAMPLE==="1"?await import("./cartography/m02-return-sample-entry"):m02Dual?await import("./cartography/m02-dual-entry"):m02Through?await import("./cartography/m02-world-through-entry"):import.meta.env.VITE_WS_M02_TEMPLATE
+  const railEntry=m02Candidate&&!privateTransfer?(import.meta.env.VITE_WS_M02_NORTH_BORE==="1"?await import("./cartography/m02-north-bore-entry"):import.meta.env.VITE_WS_M02_RETURN_SAMPLE==="1"?await import("./cartography/m02-return-sample-entry"):m02Dual?await import("./cartography/m02-dual-entry"):m02Through?await import("./cartography/m02-world-through-entry"):import.meta.env.VITE_WS_M02_TEMPLATE
     ?await import("./cartography/m02-template-entry"):await import("./cartography/m02-world-entry")):undefined;
   await railEntry?.mountM02Landscape();
+  const transferEntry=privateTransfer?(await import("./cartography/m02-transfer-entry")).privateTransferEntry():null;
   if (trialSettings && !book.data.position) {
     if (trialSettings.hour !== undefined)
       book.data.clock.hour = trialSettings.hour;
@@ -225,6 +227,7 @@ async function boot() {
       releasePhysics:q=>phys.finishSeatedRail(q)
     });
   }
+  const transfer=transferEntry?.open({scene,phys,game,canvas,toast,clearFootInput:()=>{keys.clear();stickX=stickY=0;up=down=false;game.queue.length=0;}});
   const route = pilgrimage(world, book.data, p);
   const contact = mesh(
     scene,
@@ -418,6 +421,7 @@ async function boot() {
     game.warp(x, phys.surface(x, y, z), z, 0);
     startNotice = "星图工坊 · 隔离试走 · " + trialSettings?.id;
   }
+  if(transfer&&!book.data.position){const [x,y,z]=transfer.spawn;game.warp(x,y,z,0);}
   function travel(point: Point) {
     if (lens) photo();
     yaw = 0;
@@ -912,6 +916,7 @@ async function boot() {
       );
       return;
     }
+    transfer?.tick(dt);
     const transported=rail?.tick(dt);
     if(!transported)game.tick(dir, run, up || !!key("Space"), yaw);
     world.tick(p);
