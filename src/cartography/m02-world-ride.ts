@@ -1,3 +1,4 @@
+import type {MountedSilverWestPocket} from "./m02-silver-west-pocket";
 import type {MountedMirrorTrunkPocket} from "./m02-mirror-trunk-pocket";
 import * as T from "three";
 import R from "@dimforge/rapier3d-compat";
@@ -60,6 +61,7 @@ type Props={scene:T.Scene;phys:Physics;game:Adventure;hero:Character;spec:RailRe
     west?:{endM:number;buffer:R.Collider};expectedHeads:number;
     observe?:(a:number,b:number,kind:string,c?:R.Collider)=>void;audit?:()=>unknown;seams:readonly {id:string;atM:number;proof:()=>{proved:boolean;checks:number;errorM:number;reason:string}}[]};
   installMirrorTrunk?:(old:RailLine["routes"]["main"],parts:readonly RailPart[])=>MountedMirrorTrunkPocket;
+  installSilverWest?:(old:RailLine["routes"]["main"],parts:readonly RailPart[])=>MountedSilverWestPocket;
   installJadeBank?:(old:RailLine["routes"]["main"],parts:readonly RailPart[])=>MountedJadeBank;
   dryRail?:()=>boolean;jadeMouth?:JadeMouthWitness;lap?:{homeId:string;endM:number;automatic?:{route:string;vehicle:string;originM:number}};turnout?:InstalledS43;liftRide?:LiftRide; combined?:boolean;claimBlocked?:()=>boolean;vehicleId?:string;
   canvas:HTMLCanvasElement;clearFootInput:()=>void;seatedPhysics:(p:T.Vector3,t:number)=>void;releasePhysics:(p:T.Vector3)=>void};
@@ -110,7 +112,11 @@ export async function mountWorldRail(o:Props){
     throw Error("Mirror trunk requires its unmodified joint through service as the sole cart owner");
   const trunk=o.installMirrorTrunk?.(realLane,[...parts.values()].flat());
   if(trunk)canvas.dataset.m02MirrorTrunk=JSON.stringify({portM:trunk.s,endM:trunk.stopM,commissioned:false});
-  const bankTrial=o.installJadeBank?.(realLane,[...parts.values()].flat());
+  if(o.installSilverWest&&(!through||o.installJadeBank||o.installMirrorTrunk||sample||lift||o.turnout||spec.id!=="m02.silver-foothills"))
+    throw Error("Silver West requires its independent real west port");
+  const silver=o.installSilverWest?.(realLane,[...parts.values()].flat());
+  const bankTrial=silver??o.installJadeBank?.(realLane,[...parts.values()].flat());
+  const westBufferId=silver?"m02.silver-west.true-end-buffer":"m02.jade-bank.physical-buffer";
   const bank=bankTrial?.admitted?bankTrial:undefined;
   const bankShift=bank?.shift??0;
   if(bankShift){
@@ -271,15 +277,15 @@ export async function mountWorldRail(o:Props){
   let bankContact:{name:string;at:number[];type:number;scope:string;lookahead:[number,number]}|null=null;
   function bankState(){
     if(!bankTrial)return;
-    canvas.dataset.m02JadeBankNext=JSON.stringify({admitted:!!bank,oldTerminalRetained:bankTrial.oldTerminalRetained,
+    canvas.dataset[silver?"m02SilverWest":"m02JadeBankNext"]=JSON.stringify({admitted:!!bank,oldTerminalRetained:bankTrial.oldTerminalRetained,
       native:bankLast,windows:bankWindows,internalSeams:bankTrial.seams,shift:bank?.shift??0,cap:bank?.cap??null,
-      nativeStop:bankTrial.center,nativeObstruction:bankObstruction,contact:bankContact,externalPort:"CLOSED"});
+      nativeStop:bankTrial.center,...(silver?{bearings:silver.bearings,wheels:silver.wheelReads(),innerPhysical:silver.innerPhysical,farPhysical:silver.farPhysical}:{}),nativeObstruction:bankObstruction,contact:bankContact,externalPort:"CLOSED"});
   }
   bankState();
   function recordBankContact(c:R.Collider,a:number,b:number,bankSweep:boolean){
     if(!bankTrial||!auditHit)return;
     bankContact={...auditHit,scope:bankSweep?"native-car-shell":"legacy-clearance-envelope",lookahead:[a,b]};
-    bankObstruction=c.handle===bankTrial.stop.handle?"m02.jade-bank.physical-buffer":"m02.jade-bank.other-solid";
+    bankObstruction=c.handle===bankTrial.stop.handle?westBufferId:"m02.jade-bank.other-solid";
   }
   let trunkForward=0,trunkReverse=0,trunkWheels=0,trunkBufferReads=0;
   function query(a:number,b:number){
@@ -363,6 +369,11 @@ export async function mountWorldRail(o:Props){
       if(!q.proved){const d=b>=a?1:-1;return {freeM:Math.max(0,Math.min(length,(seam-d*1.70-a)*d)),
         blockerId:"m02.jade-bank.unproved-seam"};}
     }
+    if(silver&&Math.min(a,b)<=silver.shift){
+      if(!silver.stop.isValid()||!silver.stop.isEnabled()||silver.stop.isSensor())
+        return {freeM:0,blockerId:"m02.silver-west.missing-construction-cap"};
+      if(!silver.wheels(b))return {freeM:0,blockerId:"m02.silver-west.unsupported-head"};
+    }
     // After the old West platform, the stock render steel also has its
     // exact native head mate. Sweep the real loaded shell before reaching
     // it: headroom is larger, width unchanged, and the fictitious slab
@@ -381,9 +392,9 @@ export async function mountWorldRail(o:Props){
       const hit=world.castShape(start,prev.q,to.clone().sub(start),bodyShape,.022,1,true,
        undefined,undefined,undefined,undefined,solid);
       shapeQueries++;
-      if(hit){sample?.observe?.(a,b,"shape-cast",hit.collider);encounter(hit.collider);recordBankContact(hit.collider,a,b,bankSweep);return {freeM:length*(j-1+T.MathUtils.clamp(hit.time_of_impact,0,1))/count,blockerId:trunkStop(hit.collider)??(hit.collider.handle===o.jadeMouth?.buffer.handle?"m02.jade-mouth.physical-buffer":hit.collider.handle===bank?.stop.handle?"m02.jade-bank.physical-buffer":null)??sampleBlocker(hit.collider)??(hit.collider.handle===turnout?.endBuffer?"s43.physical-end-buffer":"m02.visible.obstruction")};}
+      if(hit){sample?.observe?.(a,b,"shape-cast",hit.collider);encounter(hit.collider);recordBankContact(hit.collider,a,b,bankSweep);return {freeM:length*(j-1+T.MathUtils.clamp(hit.time_of_impact,0,1))/count,blockerId:trunkStop(hit.collider)??(hit.collider.handle===o.jadeMouth?.buffer.handle?"m02.jade-mouth.physical-buffer":hit.collider.handle===bank?.stop.handle?westBufferId:null)??sampleBlocker(hit.collider)??(hit.collider.handle===turnout?.endBuffer?"s43.physical-end-buffer":"m02.visible.obstruction")};}
       const overlap=world.intersectionWithShape(to,f.q,bodyShape,undefined,undefined,undefined,undefined,solid);
-      if(overlap){sample?.observe?.(a,b,"intersection",overlap);encounter(overlap);recordBankContact(overlap,a,b,bankSweep);return {freeM:length*(j-1)/count,blockerId:trunkStop(overlap)??(overlap.handle===o.jadeMouth?.buffer.handle?"m02.jade-mouth.physical-buffer":overlap.handle===bank?.stop.handle?"m02.jade-bank.physical-buffer":null)??sampleBlocker(overlap)??(overlap.handle===turnout?.endBuffer?"s43.physical-end-buffer":"m02.visible.obstruction")};}
+      if(overlap){sample?.observe?.(a,b,"intersection",overlap);encounter(overlap);recordBankContact(overlap,a,b,bankSweep);return {freeM:length*(j-1)/count,blockerId:trunkStop(overlap)??(overlap.handle===o.jadeMouth?.buffer.handle?"m02.jade-mouth.physical-buffer":overlap.handle===bank?.stop.handle?westBufferId:null)??sampleBlocker(overlap)??(overlap.handle===turnout?.endBuffer?"s43.physical-end-buffer":"m02.visible.obstruction")};}
       prev=f;
     }
     sample?.observe?.(a,b,"clear");
@@ -425,7 +436,7 @@ export async function mountWorldRail(o:Props){
         v.s>=lower&&v.s<=lower+.85;
     return armed&&query(v.s,v.s+sign*.40).blockerId===null;
   }:trunk?(v,sign)=>sign===-1&&v.v===0&&v.direction===1&&v.s>=trunk.s&&v.blockedBy==="m02.mirror-trunk.true-end-buffer"&&
-     query(v.s,v.s-.40).blockerId===null:bank?(v,sign)=>sign===1&&v.v===0&&v.direction===-1&&v.blockedBy==="m02.jade-bank.physical-buffer"&&
+     query(v.s,v.s-.40).blockerId===null:bank?(v,sign)=>sign===1&&v.v===0&&v.direction===-1&&v.blockedBy===westBufferId&&
      v.s>=bank.cap&&v.s<=bank.cap+.90&&query(v.s,v.s+.45).blockerId===null:turnout?.extended||o.jadeMouth?(v,sign)=>
      !!o.jadeMouth&&sign===1&&v.v===0&&v.blockedBy==="m02.jade-mouth.physical-buffer"&&query(v.s,v.s+.40).blockerId===null||
      !!turnout?.extended&&sign===-1&&v.blockedBy==="s43.physical-end-buffer"&&turnout.canRetreat(v.s):undefined,v=>autoLap?.view().status==="running"&&physicalAutomaticMarker(v)==="creep"),intent=holdIntent();
@@ -562,7 +573,7 @@ export async function mountWorldRail(o:Props){
     halt(false);
     if(turnout&&!turnout.choice.mayExit(vehicle.view().s)&&!(o.lap&&stationAt()?.id===o.lap.homeId)){note="封闭试验段 · 禁止下车";canvas.dataset.s43ExitRefused="closed-test";return;}
     const p=stationAt();
-    if(!p){if(bank&&vehicle.view().s<bankShift)canvas.dataset.m02JadeBankExitRefused="closed";if(sample)canvas.dataset.m02SampleExitRefused="closed";note=sample?"封闭施工样段 · 请返航至试车乘降台":"请先在任一站台停稳再下车";stopControl.cancel();chooseOpen=false;intent.clear();driver.park();return;}
+    if(!p){if(bank&&vehicle.view().s<bankShift)canvas.dataset[silver?"m02SilverWestExitRefused":"m02JadeBankExitRefused"]="closed";if(sample)canvas.dataset.m02SampleExitRefused="closed";note=sample?"封闭施工样段 · 请返航至试车乘降台":"请先在任一站台停稳再下车";stopControl.cancel();chooseOpen=false;intent.clear();driver.park();return;}
     const foot=stationFoot(p),s=seat();
     if(!foot||!transferClear(s,foot,p)){note="站台落点暂不安全";return;}
     phase="exit";serial++;elapsed=0;anchor=p;from=s;to=foot;

@@ -75,6 +75,12 @@ if(!["","1"].includes(mirrorTrunk)||mirrorTrunk&&(!joint||!dual||manualGLift||la
    .update(readFileSync("studio/examples/m02/mirror-east-world-trunk-01.candidate.json"))
    .digest("hex")!=="24b14a635de4a07354af785095fff6468fb890f39eb06bfd3e9fda2b6daf83e2"))
  throw Error("Mirror trunk is a private engineering pocket of standalone G only");
+const silverWest=process.env.WS_M02_SILVER_WEST_POCKET??"";
+if(!["","1"].includes(silverWest)||silverWest&&(!joint||!dual||manualGLift||labS43||jadeBank||mirrorTrunk||
+   process.env.WS_U01_G!=="1"||createHash("sha256")
+   .update(readFileSync("studio/examples/m02/silver-foothill-west-trunk-01.candidate.json"))
+   .digest("hex")!=="50164718c9b13acd39614ad399772931c0b3cfb1aeedf643fff02146172bc952"))
+ throw Error("Silver West is an independent exact private candidate, never mixed with eastern trials");
 const westInspect=process.env.WS_U01_WEST_REV2_INSPECT??"";
 if(!["","1"].includes(westInspect)||westInspect&&(jadeBank!=="1"||jadeWithhold||!joint||!dual||manualGLift||labS43))
  throw Error("West Rev2 inspection requires the original real Jade pine construction stop in a private G build");
@@ -197,6 +203,7 @@ export default defineConfig({
     'import.meta.env.VITE_WS_U01_WEST_RUNOFF':JSON.stringify(westRunoff),
     'import.meta.env.VITE_WS_U01_WEST_CHAIN':JSON.stringify(westChain),
     'import.meta.env.VITE_WS_U01_WEST_REV2_INSPECT':JSON.stringify(westInspect),
+    'import.meta.env.VITE_WS_M02_SILVER_WEST_POCKET':JSON.stringify(silverWest),
     'import.meta.env.VITE_WS_M02_MIRROR_TRUNK_POCKET':JSON.stringify(mirrorTrunk),
     'import.meta.env.VITE_WS_U01_JADE_BANK_NEXT':JSON.stringify(jadeBank),
     'import.meta.env.VITE_WS_U01_JADE_BANK_WITHHOLD':JSON.stringify(jadeWithhold),

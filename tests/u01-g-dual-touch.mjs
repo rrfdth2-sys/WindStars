@@ -11,7 +11,7 @@ import {mkdirSync,readFileSync as read,readdirSync,lstatSync,writeFileSync as wr
 import {join} from 'node:path';
 const [web,out,...spec]=process.argv.slice(2);
 const cases=spec.length?spec:['jade','foothill'];
-assert(cases.length===new Set(cases).size&&cases.every(k=>['jade','foothill','trunk'].includes(k)));
+assert(cases.length===new Set(cases).size&&cases.every(k=>['jade','foothill','trunk','silver-west'].includes(k)));
 const json=f=>JSON.parse(read(f)),sha=b=>createHash('sha256').update(b).digest('hex');
 const build=json(web+'.receipt.json'),files=new Map();
 const inventory=readdirSync(web,{recursive:true}).sort().flatMap(name=>{
@@ -22,9 +22,9 @@ const inventory=readdirSync(web,{recursive:true}).sort().flatMap(name=>{
 });
 assert.equal(sha(JSON.stringify(inventory)),build.result.sha256);
 assert.equal(inventory.length,build.result.files);
-const trunkRun=cases.includes('trunk');
-assert(!trunkRun||cases.length===1);
-assert.equal(build.source.saveScope,trunkRun?'read-only-v2-to-u01-g-mirror-trunk':'read-only-v2-to-u01-g-v1');
+const trunkRun=cases.includes('trunk'),silverWest=cases.includes('silver-west');
+assert(!(trunkRun||silverWest)||cases.length===1);
+assert.equal(build.source.saveScope,silverWest?'read-only-v2-to-u01-g-silver-west':trunkRun?'read-only-v2-to-u01-g-mirror-trunk':'read-only-v2-to-u01-g-v1');
 assert.equal(build.source.surfaceFlora,'6dfcb5e33583a30bc7e730e3010c4a9a2188f3e94e620caf76ce272f26685b5c');
 assert.equal(sha(files.get('scenery.glb')),'b5de759d07ade14caf8d92b6ad65337afbaf355716fd659b2b14836ff75a6ed7');
 const input=n=>json('studio/examples/m02/'+n+'.json');
@@ -35,7 +35,7 @@ const west=input('jade-west-return.geometry'),jade=input('jade-south.route').con
 const m=(a,b)=>Math.hypot(...a.map((v,i)=>v-b[i])),xz=([x,,z])=>[x,z];
 const origin='https://appassets.androidplatform.net';
 const types={html:'text/html',js:'application/javascript',css:'text/css',json:'application/json',glb:'model/gltf-binary',gltf:'model/gltf+json',png:'image/png',wasm:'application/wasm',ktx2:'image/ktx2'};
-const root='windstars.save.2',prefix=trunkRun?'windstars.u01-g-mirror-trunk-copy-v2.':'windstars.u01-g-copy-v2.',own=prefix+root;
+const root='windstars.save.2',prefix=silverWest?'windstars.u01-g-silver-west-copy-v2.':trunkRun?'windstars.u01-g-mirror-trunk-copy-v2.':'windstars.u01-g-copy-v2.',own=prefix+root;
 const ids=['m02.creekwind-south','m02.jade-west-return','m02.silver-ridge','m02.tide-ledge','m02.silver-foothills'];
 const report={schema:'windstars.u01.g-dual-touch.v1',status:'HOLD',
  scope:'Same pinned production Web, sequential separate synthetic cold starts. Not a transfer between the two services. No lift, through inter-service transfer or loop claimed.',
@@ -50,7 +50,7 @@ const browser=await chromium.launch({executablePath:process.env.CHROMIUM,args:[
 report.browser=browser.version();flush();
 async function run(key){
  const isJ=key==='jade',id=ids[isJ?1:4],dir=isJ?-1:1,first=isJ?jade:foot,
-   last=isJ?west.construction.stops[0]:trunkRun?mirror:north, seam=isJ?west.measurements.lengthM:footEarth.measuredLengthM,
+   last=isJ?west.construction.stops[0]:silverWest?foot:trunkRun?mirror:north, seam=isJ?west.measurements.lengthM:footEarth.measuredLengthM,
    goal=trunkRun?seam+input('north-ring.earthwork').measuredLengthM+mirror.sM:seam+dir*(isJ?west.map.stops[0].sM:north.sM),
    start=isJ?jade.platform.center.map((v,i)=>v+[-1.52,.015,0][i]):footEarth.dryGroundLinks[0].endXYZ.slice(0,3),
    offset=isJ?[0,0,0]:[0,18.279682575062147,115];
@@ -60,7 +60,7 @@ async function run(key){
    clock:{hour:10.35,elapsed:109,seed:73491,mode:0,wet:0,snow:0,flow:false},
    prefs:{quality:0,volume:0,fps:0,adaptive:false,shake:false,blur:false,flash:false},
    position:{region:isJ?'windstars.base.network.jade-valley':'windstars.base.site.meadow',layer:'L0',xyz:start.map((v,i)=>v-offset[i]),yaw:0}};
- const original=JSON.stringify(fixture),legacy=Object.fromEntries([root,'windstars.u01-copy-v2.'+root,'windstars.u01-copy-v2.wayfinding.1','windstars.wayfinding.1',...(trunkRun?['windstars.u01-g-copy-v2.'+root,'windstars.u01-g-copy-v2.wayfinding.1']:[])].map((k,i)=>[k,i?'preserve-'+i:original]));
+ const original=JSON.stringify(fixture),legacy=Object.fromEntries([root,'windstars.u01-copy-v2.'+root,'windstars.u01-copy-v2.wayfinding.1','windstars.wayfinding.1',...(trunkRun||silverWest?['windstars.u01-g-copy-v2.'+root,'windstars.u01-g-copy-v2.wayfinding.1']:[])].map((k,i)=>[k,i?'preserve-'+i:original]));
  const r=report.cases[key]={status:'HOLD',id,initialPosition:start,fixture:sha(original),startStop:first.id,goalStop:last.id,seamM:seam,goalM:goal,errors:[],shots:{}};
  const ctx=await browser.newContext({viewport:report.viewport,deviceScaleFactor:report.pixelRatio,isMobile:true,hasTouch:true,serviceWorkers:'block'});
  const record=(k,v)=>{r[k]=v;flush();console.log(key,k,JSON.stringify(v).slice(0,210));};
@@ -73,14 +73,14 @@ async function run(key){
    return {active:d.m02DualActive,owners:JSON.parse(d.m02DualTrains??'[]'),phase:d.m02RidePhase,
      station:d.m02Station,board:d.m02CanBoard==='true',p:vec('m02Player'),cart:vec('m02Cart'),s:+d.m02RailS,v:+d.m02Speed,
      target:d.m02Target??null,blocker:d.m02Blocker??null,seam:vec('m02SeamWitness'),steps:vec('m02RailMotion'),
-     trunkObstacle:JSON.parse(d.m02MirrorTrunkObstacle??'null'),pocket:JSON.parse(d.m02MirrorTrunk??'null'),trunkLive:JSON.parse(d.m02MirrorTrunkLive??'null'),queries:+d.m02Queries,ground:d.m02Feet==='true',body:d.m02AvatarCollider==='true'};
+     trunkObstacle:JSON.parse(d.m02MirrorTrunkObstacle??'null'),silver:JSON.parse(d.m02SilverWest??'null'),silverExitDenied:d.m02SilverWestExitRefused,pocket:JSON.parse(d.m02MirrorTrunk??'null'),trunkLive:JSON.parse(d.m02MirrorTrunkLive??'null'),queries:+d.m02Queries,ground:d.m02Feet==='true',body:d.m02AvatarCollider==='true'};
  });
  let idle;
  const others=q=>q.owners.filter(v=>v[0]!==id);
  const observe=async()=>{
    const q=await state();trace.push(q);
    if(idle)assert.deepEqual(others(q),idle);
-   assert(!q.blocker||trunkRun&&q.blocker==='m02.mirror-trunk.true-end-buffer'&&q.s>q.pocket.portM+6,'unexpected blockage '+q.blocker);
+   assert(!q.blocker||silverWest&&q.blocker==='m02.silver-west.true-end-buffer'&&q.s<2.2||trunkRun&&q.blocker==='m02.mirror-trunk.true-end-buffer'&&q.s>q.pocket.portM+6,'unexpected blockage '+q.blocker);
    if(q.active)assert.equal(q.active,id);
    if(q.phase==='ride'){assert.equal(q.active,id);assert(!q.body);assert(q.steps[1]<=.052);assert(Math.abs(q.v)<=3.101);}
    return q;
@@ -164,6 +164,30 @@ async function run(key){
   const button=k=>p.locator('#m02-rail-controls [data-m02="'+k+'"]');
   await button('board').tap();
   await wait(q=>q.phase==='ride'&&q.station===first.id,'properly seated');
+  if(silverWest){
+    const parked=await observe();
+    assert(parked.silver.admitted&&parked.silver.innerPhysical&&parked.silver.farPhysical&&parked.silver.bearings===16);
+    assert.equal(parked.pocket,null,'no eastern construction in west candidate');
+    const shift=parked.silver.shift;
+    assert(Math.abs(parked.s-shift-foot.sM)<.03);
+    async function hold(k,expect,title){
+      const b=await button(k).boundingBox();assert(b);
+      await event('touchStart',b.x+b.width/2,b.y+b.height/2);
+      try{return await wait(expect,title,270000);}finally{await event('touchEnd');}
+    }
+    const end=await hold('back',q=>q.s<2.2&&q.v===0&&q.blocker==='m02.silver-west.true-end-buffer','real silver west terminal');
+    record('endStop',end);
+    assert(end.silver.windows[0].reverse>0&&end.silver.wheels>0);
+    assert.equal(end.silver.contact.name,'m02.trunk.silver.foothill-west.01.closed-southwest');
+    await button('exit').tap();
+    const denied=await observe();assert.equal(denied.phase,'ride');assert.equal(denied.silverExitDenied,'closed');
+    await button('auto').tap();await p.locator('#m02-rail-controls [data-m02-mode="MANUAL"]').tap();
+    const dest=p.locator('#m02-rail-controls [data-m02-destination="'+first.id+'"]');await dest.tap();
+    const back=await hold('forward',q=>q.station===first.id&&q.v===0&&q.s>shift+.2,'return at original foothills berth');
+    record('returnStop',back);
+    assert(back.silver.windows[0].forward>0);
+    assert(Math.abs(back.s-parked.s)<.05);
+  }else{
   await button('auto').tap();await p.locator('#m02-rail-controls [data-m02-mode="AUTO"]').tap();
   const dest=await p.locator('#m02-rail-controls [data-m02-destination]').evaluateAll(btns=>btns.map(b=>b.dataset.m02Destination));
   assert(!dest.some(k=>k.endsWith('.future-west')||k==='m02.silver-foothills.west'));record('destinations',dest);
@@ -210,6 +234,7 @@ async function run(key){
     record('returnStop',returnStop);assert(Math.abs(returnStop.s-there.s)<.05);
     await snap('return');
   }
+  }
   await button('exit').tap();
   const landed=await wait(q=>q.phase==='walk'&&q.ground&&q.body&&q.station===last.id,'supported exit');
   record('landed',landed);assert(m(xz(landed.p),xz(last.platform.center))<.15);
@@ -229,5 +254,5 @@ async function run(key){
    flush();await ctx.close();
  }
 }
-try{for(const key of cases)await run(key);report.status=trunkRun?'PASS Web engineering pocket only, no external release':cases.length===2?'PASS Web G, two independent seams':'PASS Web G only listed seam';flush();}
+try{for(const key of cases)await run(key);report.status=silverWest?'PASS Web silver west engineering pocket, no external release':trunkRun?'PASS Web engineering pocket only, no external release':cases.length===2?'PASS Web G, two independent seams':'PASS Web G only listed seam';flush();}
 finally{await browser.close();}
