@@ -105,7 +105,9 @@ export async function openM02WorldRail(host:Parameters<typeof creekwind>[0]){
     if(new Set(lines.map(l=>l.vehicle)).size!==services.length)throw Error("Duplicate cart identity");
     host.canvas.dataset.m02GRegions=JSON.stringify(lines);
   }
-  bindM02Maps(maps);
+  const sealed=import.meta.env.VITE_WS_M02_DISCOVERY==="1"
+    ?(await import("./m02-discovery-sealed")).mountSealedDiscovery(host):undefined;
+  bindM02Maps(maps,sealed?[sealed]:[]);
   host.canvas.dataset.u01RailVehicleOwners=String(services.length);
   host.canvas.dataset.u01RailTransferMode=manual?"manual-same-vehicle":"off";
   function occupied(){
