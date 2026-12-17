@@ -5,7 +5,9 @@ import {diveSites,siteAt,sitePrefix} from "../cartography/water/discovery";
 import { skyways, westSpur } from "../cartography/skyways";
 import { stations, terraceAt } from "../cartography/stations";
 import { galleries } from "../cartography/galleries";
+import {DISCOVERY_FOOT_ANCHOR,discoveryFootGround} from "../cartography/m02-discovery-foot-shared";
 import { excavation } from "../cartography/excavation";
+import {patchMineRock,recordMineRock} from "../cartography/m02-shaft-landscape";
 import { underground } from "../cartography/cells";
 import { connections } from "../cartography/traffic";
 import { layout, networkId } from "../cartography/layout";
@@ -134,6 +136,13 @@ export class WorldCore {
       }
     this.ferry = skyPass(scene, phys, hall);
     connections(scene, phys);
+    if(import.meta.env.VITE_WS_M02_SHAFT_PIN){
+      phys.fitNextMineShell(()=>{
+        const mesh=scene.getObjectByName("network/rock");
+        if(!(mesh instanceof T.Mesh))throw Error("Missing continuous cave shell before fitting an adit");
+        return {...patchMineRock(mesh),bound:recordMineRock};
+      });
+    }
     this.drip = excavation(scene, phys);
     galleries(scene, phys);
     skyways(scene, phys, regions);
@@ -255,6 +264,11 @@ export class WorldCore {
   inside(p: T.Vector3) {
     return !!depthRegion(p) || !!this.local(p)?.house?.inside(p);
   }
+  private discoveryFloor(p:T.Vector3) {
+    // Old identities retain priority wherever their original footprint exists.
+    if (below(p) || underground(p) || this.local(p)) return null;
+    return discoveryFootGround(this.phys,p);
+  }
   layer(p: T.Vector3): Layer {
     const local = this.local(p);
     if (local) return local.point.layer;
@@ -264,6 +278,7 @@ export class WorldCore {
     if (ride?.line) return ride.line.points[ride.closest()][3];
     const sky = terraceAt(p);
     if (sky) return sky.points[0][3];
+    if (this.discoveryFloor(p)!==null) return DISCOVERY_FOOT_ANCHOR.layer;
     const cavern = depthRegion(p);
     if (cavern) return cavern;
     if (districtAt(p.x, p.z) && Math.abs(p.y - ground(p.x, p.z)) < 2.25)
@@ -285,6 +300,7 @@ export class WorldCore {
       return westSpur;
     const link = underground(p) ?? terraceAt(p);
     if (link) return networkId(link.id);
+    if (this.discoveryFloor(p)!==null) return DISCOVERY_FOOT_ANCHOR.region;
     const d = districtAt(p.x, p.z);
     if (d && !this.local(p) && !below(p) && this.layer(p) === "L0")
       return networkId(d.id);
@@ -301,7 +317,7 @@ export class WorldCore {
         break;
       }
     const region = this.identify(p),
-      offset = this.origins.get(region) ?? zero;
+      offset = region===DISCOVERY_FOOT_ANCHOR.region ? new V(...DISCOVERY_FOOT_ANCHOR.origin) : this.origins.get(region) ?? zero;
     return {
       region,
       layer: this.layer(p),
@@ -310,6 +326,16 @@ export class WorldCore {
     };
   }
   restore(location: Location) {
+    // No registration in origins/points, and no navigation, quest or travel
+    // entry. Only a validated position in the private save copy can restore.
+    if(location.region===DISCOVERY_FOOT_ANCHOR.region){
+      if(location.layer!==DISCOVERY_FOOT_ANCHOR.layer||!Number.isFinite(location.yaw))return null;
+      const p=new V(...DISCOVERY_FOOT_ANCHOR.origin).add(new V(...location.xyz));
+      const y=this.discoveryFloor(p);
+      if(y===null||!withinWorld(p.x,p.z))return null;
+      p.y=y;
+      return this.phys.canStand(p)?p:null;
+    }
     const origin = this.origins.get(location.region);
     if (!origin) {
       // The optional west bridge is removed atomically with its island.
