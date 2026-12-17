@@ -5,7 +5,10 @@ import {createRequire} from "node:module";
 import {dirname,join} from "node:path";
 import {readFileSync} from "node:fs";
 const es=join(dirname(createRequire(import.meta.url).resolve("@dimforge/rapier3d-compat")),"rapier.es.js");
-const v=await createServer({configFile:false,server:{middlewareMode:true,hmr:false},resolve:{alias:{"@dimforge/rapier3d-compat":es}},optimizeDeps:{noDiscovery:true,include:[]},define:{'import.meta.env.VITE_WS_U01_JADE_BANK_NEXT':'"1"','import.meta.env.VITE_WS_U01_JADE_BANK_WITHHOLD':JSON.stringify(process.env.WITHHELD??"")}});
+const field=process.argv[2];
+if(field){const districts=JSON.parse(readFileSync(field));
+ Object.assign(globalThis,{location:{search:"?studio=2"},sessionStorage:{getItem:()=>JSON.stringify({districts,id:"creekwind",start:districts.find(x=>x.id==="creekwind").start})}});}
+const v=await createServer({configFile:false,server:{middlewareMode:true,hmr:false},resolve:{alias:{"@dimforge/rapier3d-compat":es}},optimizeDeps:{noDiscovery:true,include:[]},define:{__WS_PRIVATE_CREEK__:'false',__WS_PRIVATE_FACADES__:'false','import.meta.env.VITE_WS_U01_JADE_BANK_NEXT':'"1"','import.meta.env.VITE_WS_U01_JADE_BANK_WITHHOLD':JSON.stringify(process.env.WITHHELD??"")}});
 try{
  const R=(await v.ssrLoadModule(es)).default;await R.init();
  const T=await import("three");
@@ -18,12 +21,27 @@ try{
  const rail=compileFixedRailLane("main",x.edges,x.maxGrade,x.minRadiusM,0);
  const world=new R.World({x:0,y:-9.81,z:0}),scene=new T.Scene(),parts=[];
  mountRailTrack({id:x.id,gaugeM:1.06,routes:{main:rail,siding:rail}},[],()=>false,true,null,q=>parts.push(q),scene);
- const r=mountMirrorTrunkPocket(scene,world,rail,parts);
+ const shore=field?(await v.ssrLoadModule("/src/cartography/m02-mirror-trunk-shore.ts")).mountMirrorTrunkShore:undefined;
+ const r=mountMirrorTrunkPocket(scene,world,rail,parts,shore);
  const pass=r.proof();
  assert(pass.proved&&pass.checks===16);
  assert.equal(r.s,rail.lengthM);
  assert.deepEqual(r.lane.at(r.s).position,rail.at(rail.lengthM).position);
- assert(Math.abs(r.lane.lengthM-r.s-11.2)<1e-9);
+ assert(Math.abs(r.lane.lengthM-r.s-(field?18.2:11.2))<1e-9);
+ if(field){
+   assert(r.trial?.proof().proved&&r.trial.bearings===4&&r.trial.oldUnchanged&&r.trial.oldCapPhysical&&r.trial.capPhysical);
+   assert.equal(r.name(r.buffer),"m02.trunk.mirror.meadow.02.closed-east-buffer");
+   assert(!scene.getObjectByName("m02.trunk.mirror.meadow.01.closed-east-buffer"));
+   const abut=[];world.forEachCollider(c=>{if(r.name(c)?.includes('.dry-abutment.'))abut.push(c)});
+   assert.equal(abut.length,4);
+   abut[0].setEnabled(false);world.updateSceneQueries();
+   assert.equal(r.trial.proof().reason,"SHORE_DRY_BEARING_UNAVAILABLE");
+   abut[0].setEnabled(true);world.updateSceneQueries();
+   assert(r.trial.proof().proved);
+   world.removeCollider(r.trial.heads[0],false);world.updateSceneQueries();
+   assert(!r.trial.proof().proved,"withheld successor steel must fail closed");
+   console.log(JSON.stringify({shorePhysicalCaps:true,shoreDryBearings:abut.length,missingShoreBearingAndSteelRejected:true}));
+ }
  const station=route.map.stops.at(-1).sM;
  const sweep=(a,b,withRealChassis)=>{
    const count=Math.ceil((b-a)/.26);

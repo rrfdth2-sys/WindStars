@@ -17,7 +17,7 @@ export function mountSilverWestPocket(scene:T.Scene,world:R.World,old:Lane,parts
  if(work.region!=="L0"||work.gaugeM!==1.06||work.links.length||work.stationAdded!==0||!join.closed||
    join.peer!=="m02.silver-foothills.west"||!end.closed)throw Error("Silver western isolation contract invalid");
  const ext=compileFixedRailLane("main",work.edges as unknown as RailEdge[],.16,6,0),shift=ext.lengthM;
- const reverse=(r:Lane)=>({...r,at:s=>{const q=r.at(r.lengthM-s);
+ const reverse=(r:Lane)=>({...r,at:(s:number)=>{const q=r.at(r.lengthM-s);
    return {...q,tangent:[-q.tangent[0],-q.tangent[1],-q.tangent[2]] as const,bankRad:-q.bankRad};}});
  const oldReversed=reverse(old),a=railFrame(oldReversed.at(old.lengthM)),b=railFrame(ext.at(0));
  const gapM=a.p.distanceTo(b.p),tangentDot=a.f.dot(b.f),rollDot=a.u.dot(b.u);

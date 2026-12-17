@@ -26,6 +26,24 @@ try{
  const old=svc.line.routes.main;
  mountRailTrack(svc.line,[],()=>false,true,null,p=>parts.push(p),scene);
  const w=mountSilverWestPocket(scene,world,old,parts);
+ if(process.env.M02_DUAL_END==="1"){
+   const {mountMirrorTrunkPocket}=await vite.ssrLoadModule('/src/cartography/m02-mirror-trunk-pocket.ts');
+   const {mountMirrorTrunkShore}=await vite.ssrLoadModule('/src/cartography/m02-mirror-trunk-shore.ts');
+   const {composeM02ConstructionPockets}=await vite.ssrLoadModule('/src/cartography/m02-combine-pockets.ts');
+   const e=mountMirrorTrunkPocket(scene,world,old,parts,mountMirrorTrunkShore);
+   const both=composeM02ConstructionPockets(old,w.lane,w.shift,e.lane);
+   assert(w.proof(0).proved&&e.proof().proved&&e.trial?.proof().proved);
+   assert(w.stop.handle!==e.buffer.handle&&w.stop.isValid()&&e.buffer.isValid());
+   for(const stop of svc.berths){
+    assert(Math.hypot(...both.at(stop.sM+w.shift).position.map((v,i)=>v-old.at(stop.sM).position[i]))<1e-10);
+   }
+   for(let s=0;s<=old.lengthM;s+=.005){
+    assert(Math.hypot(...both.at(s+w.shift).position.map((v,i)=>v-old.at(s).position[i]))<1e-10);
+   }
+   assert.throws(()=>composeM02ConstructionPockets(old,w.lane,w.shift+.01,e.lane),/require independent/);
+   console.log(JSON.stringify({bothRunsM:both.lengthM,westM:w.shift,oldM:old.lengthM,eastM:e.lane.lengthM-old.lengthM,stops:svc.berths.length,
+    separateRealCaps:true,threeNativeJoins:true,oldFiveMillimeterWorldSamplesUnchanged:true,production:'NOT RUN'}));
+ }
  assert(w.innerPhysical&&w.farPhysical&&w.bearings===16&&w.proof(0).proved);
  assert.deepEqual(w.lane.at(w.shift).position,old.at(0).position);
  assert.deepEqual(w.lane.at(w.shift+3.6).position,old.at(3.6).position);

@@ -1,3 +1,4 @@
+import {composeM02ConstructionPockets} from "./m02-combine-pockets";
 import type {MountedSilverWestPocket} from "./m02-silver-west-pocket";
 import type {MountedMirrorTrunkPocket} from "./m02-mirror-trunk-pocket";
 import * as T from "three";
@@ -110,20 +111,27 @@ export async function mountWorldRail(o:Props){
   if(o.installJadeBank&&(!through||sample||lift||o.turnout||spec.id!=="m02.jade-west-return"))throw Error("Jade private terminal cannot overlap another controller");
   if(o.installMirrorTrunk&&(!through||sample||lift||o.turnout||o.installJadeBank||!o.combined))
     throw Error("Mirror trunk requires its unmodified joint through service as the sole cart owner");
-  const trunk=o.installMirrorTrunk?.(realLane,[...parts.values()].flat());
-  if(trunk)canvas.dataset.m02MirrorTrunk=JSON.stringify({portM:trunk.s,endM:trunk.stopM,commissioned:false});
-  if(o.installSilverWest&&(!through||o.installJadeBank||o.installMirrorTrunk||sample||lift||o.turnout||spec.id!=="m02.silver-foothills"))
+  const eastPocket=o.installMirrorTrunk?.(realLane,[...parts.values()].flat());
+  if(o.installSilverWest&&(!through||o.installJadeBank||sample||lift||o.turnout||spec.id!=="m02.silver-foothills"))
     throw Error("Silver West requires its independent real west port");
   const silver=o.installSilverWest?.(realLane,[...parts.values()].flat());
   const bankTrial=silver??o.installJadeBank?.(realLane,[...parts.values()].flat());
   const westBufferId=silver?"m02.silver-west.true-end-buffer":"m02.jade-bank.physical-buffer";
   const bank=bankTrial?.admitted?bankTrial:undefined;
   const bankShift=bank?.shift??0;
+  if(silver&&eastPocket&&(!eastPocket.trial||import.meta.env.VITE_WS_M02_DUAL_END_POCKETS!=="1"))
+    throw Error("Opposite engineering pockets require their explicit, verified joint candidate");
+  const trunk=eastPocket?{...eastPocket,s:eastPocket.s+bankShift,stopM:eastPocket.stopM+bankShift,
+    shoreAtM:eastPocket.shoreAtM+bankShift,donorStockStartM:eastPocket.donorStockStartM+bankShift,
+    wheelOwners:(k:number)=>eastPocket.wheelOwners(k-bankShift)}:undefined;
+  if(trunk)canvas.dataset.m02MirrorTrunk=JSON.stringify({portM:trunk.s,endM:trunk.stopM,commissioned:false,
+    shore:trunk.trial?{m:trunk.shoreAtM,bearings:trunk.trial.bearings,oldCapPhysical:trunk.trial.oldCapPhysical,capPhysical:trunk.trial.capPhysical,oldUnchanged:trunk.trial.oldUnchanged}:null});
   if(bankShift){
     platforms=platforms.map(p=>({...p,sM:p.sM+bankShift}));
     west=platforms[0];east=platforms.at(-1)!;
   }
-  const original=bank?{...physical,homeM:west.sM,switchM:physical.switchM+bankShift,routes:{main:bank.lane,siding:bank.lane}}:trunk?{...physical,routes:{main:trunk.lane,siding:trunk.lane}}:lift?.line??physical;
+  const joined=silver&&eastPocket?composeM02ConstructionPockets(realLane,silver.lane,bankShift,eastPocket.lane):null;
+  const original=joined?{...physical,homeM:west.sM,switchM:joined.lengthM,routes:{main:joined,siding:joined}}:bank?{...physical,homeM:west.sM,switchM:physical.switchM+bankShift,routes:{main:bank.lane,siding:bank.lane}}:trunk?{...physical,routes:{main:trunk.lane,siding:trunk.lane}}:lift?.line??physical;
   const turnout=o.turnout;
   const routeLane=turnout?{...original.routes.main,
     // The selected test pocket has its own physical end. Its numerical
@@ -287,7 +295,7 @@ export async function mountWorldRail(o:Props){
     bankContact={...auditHit,scope:bankSweep?"native-car-shell":"legacy-clearance-envelope",lookahead:[a,b]};
     bankObstruction=c.handle===bankTrial.stop.handle?westBufferId:"m02.jade-bank.other-solid";
   }
-  let trunkForward=0,trunkReverse=0,trunkWheels=0,trunkBufferReads=0;
+  let trunkForward=0,trunkReverse=0,trunkWheels=0,trunkBufferReads=0,shoreForward=0,shoreReverse=0;
   function query(a:number,b:number){
     const length=Math.abs(b-a),count=Math.max(1,Math.ceil(length/.26));
     // Stream the actual area using the same neighboring chunk policy even
@@ -318,18 +326,22 @@ export async function mountWorldRail(o:Props){
         if(!steel.proved)return {freeM:0,blockerId:"m02.mirror-trunk.unproved-seam"};
         if(b>=a)trunkForward++;else trunkReverse++;
       }
+      if(trunk.trial&&Math.min(a,b)<=trunk.shoreAtM+1.70&&Math.max(a,b)>=trunk.shoreAtM-1.70){
+        if(!trunk.trial.proof().proved)return {freeM:0,blockerId:"m02.mirror-trunk.shore-unproved-seam"};
+        if(b>=a)shoreForward++;else shoreReverse++;
+      }
       if(!trunk.buffer.isValid()||!trunk.buffer.isEnabled()||trunk.buffer.isSensor())
         return {freeM:0,blockerId:"m02.mirror-trunk.missing-end-buffer"};
       for(const axle of bogieOffsets)for(const side of [-.53,.53]){
         if(b+axle<=trunk.s)continue;
         const frame=railFrame(lane.at(b+axle)),head=frame.p.clone().addScaledVector(frame.right,side).addScaledVector(up,.38);
         const hit=world.castRayAndGetNormal(new R.Ray(head,down),.29,true,undefined,undefined,undefined,undefined,
-          c=>trunk.after.some(x=>x.handle===c.handle));
+          c=>trunk.wheelOwners(b+axle).some(x=>x.handle===c.handle));
         trunkWheels++;
         if(!hit||hit.normal.y<.92||Math.abs(hit.timeOfImpact-.174)>.024)
           return {freeM:0,blockerId:"m02.mirror-trunk.unsupported-head"};
       }
-      canvas.dataset.m02MirrorTrunkLive=JSON.stringify({forward:trunkForward,reverse:trunkReverse,wheels:trunkWheels,cap:trunkBufferReads});
+      canvas.dataset.m02MirrorTrunkLive=JSON.stringify({forward:trunkForward,reverse:trunkReverse,wheels:trunkWheels,cap:trunkBufferReads,shoreForward,shoreReverse});
     }
     if(sample){
       for(const seam of sample.seams)if(Math.max(a,b)>=seam.atM-1.7&&Math.min(a,b)<=seam.atM+1.7){
@@ -422,7 +434,7 @@ export async function mountWorldRail(o:Props){
       occupiedEnvelopeBottom,occupiedEnvelopeTop,hits:Object.values(hits),closedReceivingGate,gateDetails});
   }
   const stopControl=createM02NamedStopControl(platforms,stationToleranceM,!!sample,
-    sample?.west?[sample.west.endM,sample.endM]:bank?[bank.cap,east.sM]:trunk?[west.sM,trunk.stopM]:o.jadeMouth?[o.jadeMouth.limitM,east.sM]:undefined);
+    sample?.west?[sample.west.endM,sample.endM]:bank?[bank.cap,trunk?.stopM??east.sM]:trunk?[west.sM,trunk.stopM]:o.jadeMouth?[o.jadeMouth.limitM,east.sM]:undefined);
   let railS=bankTrial?west.sM:lift?.line.homeM??(o.vehicleId?line.homeM:west.sM);
   const limit=()=>{const b=stopControl.bounds(),lo=b.lower??sample?.west?.endM??bank?.cap??o.jadeMouth?.limitM??west.sM,hi=b.upper??sample?.endM??trunk?.stopM??east.sM;
     const b0=lift?lift.limits(lo,hi,railS):[lo,hi];
@@ -438,9 +450,12 @@ export async function mountWorldRail(o:Props){
       sign===1&&v.direction===-1&&v.blockedBy==="m02.sample.physical-west-buffer"&&lower!==undefined&&
         v.s>=lower&&v.s<=lower+.85;
     return armed&&query(v.s,v.s+sign*.40).blockerId===null;
-  }:trunk?(v,sign)=>sign===-1&&v.v===0&&v.direction===1&&v.s>=trunk.s&&v.blockedBy==="m02.mirror-trunk.true-end-buffer"&&
-     query(v.s,v.s-.40).blockerId===null:bank?(v,sign)=>sign===1&&v.v===0&&v.direction===-1&&v.blockedBy===westBufferId&&
-     v.s>=bank.cap&&v.s<=bank.cap+.90&&query(v.s,v.s+.45).blockerId===null:turnout?.extended||o.jadeMouth?(v,sign)=>
+  }:trunk||bank?(v,sign)=>{
+     if(trunk&&sign===-1&&v.v===0&&v.direction===1&&v.s>=trunk.s&&v.blockedBy==="m02.mirror-trunk.true-end-buffer")
+       return query(v.s,v.s-.40).blockerId===null;
+     return !!bank&&sign===1&&v.v===0&&v.direction===-1&&v.blockedBy===westBufferId&&
+       v.s>=bank.cap&&v.s<=bank.cap+.90&&query(v.s,v.s+.45).blockerId===null;
+  }:turnout?.extended||o.jadeMouth?(v,sign)=>
      !!o.jadeMouth&&sign===1&&v.v===0&&v.blockedBy==="m02.jade-mouth.physical-buffer"&&query(v.s,v.s+.40).blockerId===null||
      !!turnout?.extended&&sign===-1&&v.blockedBy==="s43.physical-end-buffer"&&turnout.canRetreat(v.s):undefined,v=>autoLap?.view().status==="running"&&physicalAutomaticMarker(v)==="creep"),intent=holdIntent();
   let phase:Phase="walk",note="",elapsed=0,serial=0,mode:StopMode=lift?"MANUAL":"AUTO",chooseOpen=false;

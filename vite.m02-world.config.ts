@@ -75,8 +75,16 @@ if(!["","1"].includes(mirrorTrunk)||mirrorTrunk&&(!joint||!dual||manualGLift||la
    .update(readFileSync("studio/examples/m02/mirror-east-world-trunk-01.candidate.json"))
    .digest("hex")!=="24b14a635de4a07354af785095fff6468fb890f39eb06bfd3e9fda2b6daf83e2"))
  throw Error("Mirror trunk is a private engineering pocket of standalone G only");
+const mirrorShore=process.env.WS_M02_MIRROR_TRUNK_SHORE??"";
+if(!["","1"].includes(mirrorShore)||mirrorShore&&(!mirrorTrunk||
+   createHash("sha256").update(readFileSync("studio/examples/m02/mirror-east-world-trunk-02-shore-span.candidate.json"))
+     .digest("hex")!=="9d34598543014968671038e8c47da28d36195b9d8a816e5a0fa6862e5035dfa8"))
+ throw Error("Mirror shore requires exact closed physical geometry");
+const dualEnd=process.env.WS_M02_DUAL_END_POCKETS??"";
+if(!["","1"].includes(dualEnd)||dualEnd&&(!mirrorTrunk||!mirrorShore||process.env.WS_M02_SILVER_WEST_POCKET!=="1"))
+ throw Error("Private dual-end mode requires both exact mounted end pockets");
 const silverWest=process.env.WS_M02_SILVER_WEST_POCKET??"";
-if(!["","1"].includes(silverWest)||silverWest&&(!joint||!dual||manualGLift||labS43||jadeBank||mirrorTrunk||
+if(!["","1"].includes(silverWest)||silverWest&&(!joint||!dual||manualGLift||labS43||jadeBank||mirrorTrunk&&!dualEnd||
    process.env.WS_U01_G!=="1"||createHash("sha256")
    .update(readFileSync("studio/examples/m02/silver-foothill-west-trunk-01.candidate.json"))
    .digest("hex")!=="50164718c9b13acd39614ad399772931c0b3cfb1aeedf643fff02146172bc952"))
@@ -203,6 +211,8 @@ export default defineConfig({
     'import.meta.env.VITE_WS_U01_WEST_RUNOFF':JSON.stringify(westRunoff),
     'import.meta.env.VITE_WS_U01_WEST_CHAIN':JSON.stringify(westChain),
     'import.meta.env.VITE_WS_U01_WEST_REV2_INSPECT':JSON.stringify(westInspect),
+    'import.meta.env.VITE_WS_M02_MIRROR_TRUNK_SHORE':JSON.stringify(mirrorShore),
+    'import.meta.env.VITE_WS_M02_DUAL_END_POCKETS':JSON.stringify(dualEnd),
     'import.meta.env.VITE_WS_M02_SILVER_WEST_POCKET':JSON.stringify(silverWest),
     'import.meta.env.VITE_WS_M02_MIRROR_TRUNK_POCKET':JSON.stringify(mirrorTrunk),
     'import.meta.env.VITE_WS_U01_JADE_BANK_NEXT':JSON.stringify(jadeBank),

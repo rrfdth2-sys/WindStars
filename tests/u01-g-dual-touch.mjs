@@ -11,7 +11,7 @@ import {mkdirSync,readFileSync as read,readdirSync,lstatSync,writeFileSync as wr
 import {join} from 'node:path';
 const [web,out,...spec]=process.argv.slice(2);
 const cases=spec.length?spec:['jade','foothill'];
-assert(cases.length===new Set(cases).size&&cases.every(k=>['jade','foothill','trunk','silver-west'].includes(k)));
+assert(cases.length===new Set(cases).size&&cases.every(k=>['jade','foothill','trunk','silver-west','both-ends'].includes(k)));
 const json=f=>JSON.parse(read(f)),sha=b=>createHash('sha256').update(b).digest('hex');
 const build=json(web+'.receipt.json'),files=new Map();
 const inventory=readdirSync(web,{recursive:true}).sort().flatMap(name=>{
@@ -22,9 +22,9 @@ const inventory=readdirSync(web,{recursive:true}).sort().flatMap(name=>{
 });
 assert.equal(sha(JSON.stringify(inventory)),build.result.sha256);
 assert.equal(inventory.length,build.result.files);
-const trunkRun=cases.includes('trunk'),silverWest=cases.includes('silver-west');
+const bothEnds=cases.includes('both-ends'),trunkRun=cases.includes('trunk')||bothEnds,silverWest=cases.includes('silver-west')||bothEnds;
 assert(!(trunkRun||silverWest)||cases.length===1);
-assert.equal(build.source.saveScope,silverWest?'read-only-v2-to-u01-g-silver-west':trunkRun?'read-only-v2-to-u01-g-mirror-trunk':'read-only-v2-to-u01-g-v1');
+assert.equal(build.source.saveScope,bothEnds?'read-only-v2-to-u01-g-dual-end':silverWest?'read-only-v2-to-u01-g-silver-west':trunkRun?'read-only-v2-to-u01-g-mirror-trunk':'read-only-v2-to-u01-g-v1');
 assert.equal(build.source.surfaceFlora,'6dfcb5e33583a30bc7e730e3010c4a9a2188f3e94e620caf76ce272f26685b5c');
 assert.equal(sha(files.get('scenery.glb')),'b5de759d07ade14caf8d92b6ad65337afbaf355716fd659b2b14836ff75a6ed7');
 const input=n=>json('studio/examples/m02/'+n+'.json');
@@ -35,7 +35,7 @@ const west=input('jade-west-return.geometry'),jade=input('jade-south.route').con
 const m=(a,b)=>Math.hypot(...a.map((v,i)=>v-b[i])),xz=([x,,z])=>[x,z];
 const origin='https://appassets.androidplatform.net';
 const types={html:'text/html',js:'application/javascript',css:'text/css',json:'application/json',glb:'model/gltf-binary',gltf:'model/gltf+json',png:'image/png',wasm:'application/wasm',ktx2:'image/ktx2'};
-const root='windstars.save.2',prefix=silverWest?'windstars.u01-g-silver-west-copy-v2.':trunkRun?'windstars.u01-g-mirror-trunk-copy-v2.':'windstars.u01-g-copy-v2.',own=prefix+root;
+const root='windstars.save.2',prefix=bothEnds?'windstars.u01-g-dual-end-copy-v2.':silverWest?'windstars.u01-g-silver-west-copy-v2.':trunkRun?'windstars.u01-g-mirror-trunk-copy-v2.':'windstars.u01-g-copy-v2.',own=prefix+root;
 const ids=['m02.creekwind-south','m02.jade-west-return','m02.silver-ridge','m02.tide-ledge','m02.silver-foothills'];
 const report={schema:'windstars.u01.g-dual-touch.v1',status:'HOLD',
  scope:'Same pinned production Web, sequential separate synthetic cold starts. Not a transfer between the two services. No lift, through inter-service transfer or loop claimed.',
@@ -50,7 +50,7 @@ const browser=await chromium.launch({executablePath:process.env.CHROMIUM,args:[
 report.browser=browser.version();flush();
 async function run(key){
  const isJ=key==='jade',id=ids[isJ?1:4],dir=isJ?-1:1,first=isJ?jade:foot,
-   last=isJ?west.construction.stops[0]:silverWest?foot:trunkRun?mirror:north, seam=isJ?west.measurements.lengthM:footEarth.measuredLengthM,
+   last=isJ?west.construction.stops[0]:trunkRun?mirror:silverWest?foot:north, seam=isJ?west.measurements.lengthM:footEarth.measuredLengthM,
    goal=trunkRun?seam+input('north-ring.earthwork').measuredLengthM+mirror.sM:seam+dir*(isJ?west.map.stops[0].sM:north.sM),
    start=isJ?jade.platform.center.map((v,i)=>v+[-1.52,.015,0][i]):footEarth.dryGroundLinks[0].endXYZ.slice(0,3),
    offset=isJ?[0,0,0]:[0,18.279682575062147,115];
@@ -165,11 +165,13 @@ async function run(key){
   const button=k=>p.locator('#m02-rail-controls [data-m02="'+k+'"]');
   await button('board').tap();
   await wait(q=>q.phase==='ride'&&q.station===first.id,'properly seated');
+  let westShift=0;
   if(silverWest){
     const parked=await observe();
     assert(parked.silver.admitted&&parked.silver.innerPhysical&&parked.silver.farPhysical&&parked.silver.bearings===16);
-    assert.equal(parked.pocket,null,'no eastern construction in west candidate');
-    const shift=parked.silver.shift;
+    if(bothEnds)assert(parked.pocket?.shore&&parked.pocket.shore.bearings===4&&parked.pocket.shore.oldUnchanged);
+    else assert.equal(parked.pocket,null,'no eastern construction in west candidate');
+    const shift=westShift=parked.silver.shift;
     assert(Math.abs(parked.s-shift-foot.sM)<.03);
     async function hold(k,expect,title){
       const b=await button(k).boundingBox();assert(b);
@@ -188,7 +190,8 @@ async function run(key){
     record('returnStop',back);
     assert(back.silver.windows[0].forward>0);
     assert(Math.abs(back.s-parked.s)<.05);
-  }else{
+  }
+  if(!silverWest||bothEnds){
   await button('auto').tap();await p.locator('#m02-rail-controls [data-m02-mode="AUTO"]').tap();
   const dest=await p.locator('#m02-rail-controls [data-m02-destination]').evaluateAll(btns=>btns.map(b=>b.dataset.m02Destination));
   assert(!dest.some(k=>k.endsWith('.future-west')||k==='m02.silver-foothills.west'));record('destinations',dest);
@@ -206,12 +209,12 @@ async function run(key){
     record('map',{count,owner,heldS:paused.s});assert.equal(count,'12/32/4');assert.deepEqual(owner,[id]);assert.equal(paused.s,still.s);
     await p.locator('#close').tap();
   }
-  const crossed=await wait(q=>(q.s-seam)*dir>.08,'physical crossing',440000);
+  const crossed=await wait(q=>(q.s-seam-westShift)*dir>.08,'physical crossing',440000);
   record('crossing',crossed);assert(crossed.v*dir>.1&&crossed.seam[0]>=12&&crossed.seam[1]<=.023);
   if(!trunkRun)await snap('crossed');
   const there=await wait(q=>q.v===0&&q.station===last.id,'destination parking',380000);
   record('arrival',there);
-  assert(Math.abs(there.s-goal)<.045&&there.queries>live.queries&&there.seam[1]<=.023);
+  assert(Math.abs(there.s-goal-westShift)<.045&&there.queries>live.queries&&there.seam[1]<=.023);
   const passage=trace.slice(trace.indexOf(live));
   assert(passage.every((q,i)=>q.active===id&&q.phase==='ride'&&q.v*dir>=-.001&&(!i||(q.s-passage[i-1].s)*dir>=-.015)));
   if(isJ)assert(passage.every(q=>q.v>=-1.251));
@@ -223,22 +226,24 @@ async function run(key){
       await event('touchStart',b.x+b.width/2,b.y+b.height/2);
       try{return await wait(until,label,180000);}finally{await event('touchEnd');}
     }
-    const cap=await hold('forward',q=>q.s>there.pocket.portM+7&&q.v===0,'physical pocket endpoint');
+    const cap=await hold('forward',q=>q.s>(bothEnds?there.pocket.shore.m+4:there.pocket.portM+7)&&q.v===0,'physical pocket endpoint');
     record('endStop',cap);assert(cap.s<=there.pocket.endM+.03&&cap.trunkLive.forward>0&&cap.trunkLive.wheels>0);
+    if(bothEnds)assert(cap.trunkLive.shoreForward>0&&cap.trunkObstacle.name==="m02.trunk.mirror.meadow.02.closed-east-buffer");
     await button('exit').tap();
     const denied=await observe();assert.equal(denied.phase,'ride');assert(!denied.station);
     await button('auto').tap();await p.locator('#m02-rail-controls [data-m02-mode="AUTO"]').tap();
     await p.locator('#m02-rail-controls [data-m02-destination="'+last.id+'"]').tap();
     const back=await wait(q=>q.s<there.pocket.portM-.15&&q.v<-.1,'same cart return across physical join',180000);
-    record('backAcross',back);assert(back.trunkLive.reverse>0);
-    const returnStop=await wait(q=>q.v===0&&q.station===last.id,'return to unchanged Floating Island Bay',180000);
-    record('returnStop',returnStop);assert(Math.abs(returnStop.s-there.s)<.05);
+    record('backAcross',back);assert(back.trunkLive.reverse>0);if(bothEnds)assert(back.trunkLive.shoreReverse>0);
+    const returnStop=await wait(q=>q.v===0&&q.station===exitStop.id,'return to the original audited berth',bothEnds?900000:180000);
+    record('returnStop',returnStop);assert(Math.abs(returnStop.s-(bothEnds?westShift+first.sM:there.s))<.05);
     await snap('return');
   }
   }
+  const exitStop=bothEnds?first:last;
   await button('exit').tap();
-  const landed=await wait(q=>q.phase==='walk'&&q.ground&&q.body&&q.station===last.id,'supported exit');
-  record('landed',landed);assert(m(xz(landed.p),xz(last.platform.center))<.15);
+  const landed=await wait(q=>q.phase==='walk'&&q.ground&&q.body&&q.station===exitStop.id,'supported exit');
+  record('landed',landed);assert(m(xz(landed.p),xz(exitStop.platform.center))<.15);
   await snap('exit');
   const auditRecord=await audit.evaluate(({legacy,key})=>({changed:Object.keys(legacy).filter(k=>localStorage.getItem(k)!==legacy[k]),
     writes:window.writes,copy:JSON.parse(localStorage.getItem(key))}),{legacy,key:own});
@@ -255,5 +260,5 @@ async function run(key){
    flush();await ctx.close();
  }
 }
-try{for(const key of cases)await run(key);report.status=silverWest?'PASS Web silver west engineering pocket, no external release':trunkRun?'PASS Web engineering pocket only, no external release':cases.length===2?'PASS Web G, two independent seams':'PASS Web G only listed seam';flush();}
+try{for(const key of cases)await run(key);report.status=bothEnds?'PASS both constructions in one same-cart run; no release':silverWest?'PASS Web silver west engineering pocket, no external release':trunkRun?'PASS Web engineering pocket only, no external release':cases.length===2?'PASS Web G, two independent seams':'PASS Web G only listed seam';flush();}
 finally{await browser.close();}
