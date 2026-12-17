@@ -56,10 +56,30 @@ try{
  report.entrance=await ok(s=>s.rider==='walk'&&s.station?.endsWith('.west'),'actual dry ground entrance');
  assert.deepEqual(report.entrance.floor,false);
  await shot('01-natural-walk-in');
+ const access=j('studio/examples/m02/passenger-long-lab.approaches.json')[0];
+ const groundYaw=Math.atan2(-access.vector[0],access.vector[1]);
  const stick=await center('#stick');
- await touch('touchStart',stick);await touch('touchMove',{...stick,y:stick.y-45});
- try {report.approached=await ok(q=>q.floor&&q.rider==='walk','walk up real ramp to west floor',90000);}
- finally{await touch('touchEnd');}
+ async function walkTo([X,Z],done,label){
+    report.stage=label;flush();const until=Date.now()+95000;
+    await touch('touchStart',stick);
+    try {
+      for(let n=0;;n++){
+       const a=await state();if(done(a))return a;
+       if(Date.now()>until)throw Error(label+' '+JSON.stringify(a));
+       const dx=X-a.pose[0],dz=Z-a.pose[2],distance=Math.hypot(dx,dz)||1;
+       const strength=Math.min(39,Math.max(8,distance*23));
+       const x=(dx*Math.cos(groundYaw)+dz*Math.sin(groundYaw))/distance;
+       const y=(dx*Math.sin(groundYaw)-dz*Math.cos(groundYaw))/distance;
+       await touch('touchMove',{...stick,x:stick.x+strength*x,y:stick.y-strength*y});
+       if(n%6===0){report.samples.push(a);flush();}
+       await page.waitForTimeout(155);
+      }
+    } finally {await touch('touchEnd');}
+ }
+ const [hx,hz]=access.begin,deckM=[hx-access.vector[0]*.50,hz-access.vector[1]*.50];
+ report.onWestDeck=await walkTo(deckM,q=>Math.hypot(q.pose[0]-deckM[0],q.pose[2]-deckM[1])<.46&&q.pose[1]>access.top-.12,'walk actual west ramp and onto connected station deck');
+ const [X,,Z]=report.onWestDeck.westDoorFoot;
+ report.approached=await walkTo([X,Z],q=>q.floor&&q.rider==='walk','walk along actual west platform to coach door');
  await tap('#m02-p-board');await ok(p=>p.rider==='ride','real boarding transition');
  await shot('02-aboard');
  report.arrival=await hold('#m02-p-go',s=>s.v===0&&s.station?.endsWith('.east'),'same car forward to east berth');
