@@ -1,0 +1,78 @@
+import {chromium} from 'playwright';
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {readFileSync as read,readdirSync,lstatSync,mkdirSync,writeFileSync} from 'node:fs';
+import {join} from 'node:path';
+const [web,out]=process.argv.slice(2),sha=b=>createHash('sha256').update(b).digest('hex'),j=p=>JSON.parse(read(p));
+const build=j(web+'.receipt.json'), files=new Map(),data=readdirSync(web,{recursive:true}).sort().flatMap(name=>{
+ const f=join(web,name),st=lstatSync(f);assert(!st.isSymbolicLink());
+ if(!st.isFile())return [];
+ const b=read(f);files.set(name,b);return [{name,bytes:b.length,sha256:sha(b)}];
+});
+assert.equal(sha(JSON.stringify(data)),build.result.sha256);assert.equal(data.length,build.result.files);
+assert.equal(build.source.passenger,'1527778d8bcd11f51ca18e149acbf445e217be8f12ff9bd27f2101db1182a7ea');
+assert.equal(build.source.publicRoute,false);
+const origin='https://appassets.androidplatform.net';
+const report={schema:'windstars.m02.passenger.long.touch.v1',status:'HOLD',build:build.result,android:'NOT RUN',authorization:false,stage:'opening',samples:[],errors:[]};
+mkdirSync(out,{mode:0o700});const flush=()=>writeFileSync(join(out,'result.json'),JSON.stringify(report,null,2)+'\n',{mode:0o600});
+const browser=await chromium.launch({executablePath:process.env.CHROMIUM,args:['--no-sandbox','--disable-dev-shm-usage','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-background-timer-throttling','--disable-backgrounding-occluded-windows','--disable-renderer-backgrounding']});
+const ctx=await browser.newContext({viewport:{width:844,height:390},deviceScaleFactor:.6,isMobile:true,hasTouch:true,serviceWorkers:'block'});
+const page=await ctx.newPage(),cdp=await ctx.newCDPSession(page);
+const MIME={html:'text/html',js:'application/javascript',css:'text/css',json:'application/json',glb:'model/gltf-binary',gltf:'model/gltf+json',png:'image/png',wasm:'application/wasm',ktx2:'image/ktx2'};
+await ctx.route('**/*',route=>{
+ const req=route.request(),u=new URL(req.url()),path=u.pathname.slice(1);
+ if(u.origin!==origin||u.search||req.method()!=='GET')return route.abort();
+ if(path==='__windstars_installed_build.json')return route.fulfill({json:{versionName:'0.4.0',versionCode:26}});
+ if(!files.has(path))return route.abort();
+ return route.fulfill({body:files.get(path),contentType:MIME[path.split('.').at(-1)]??'application/octet-stream'});
+});
+await page.addInitScript(()=>{
+ const dummy={fixture:'real user save must never be read or modified'};
+ localStorage.setItem("windstars.save.2",JSON.stringify(dummy));localStorage.setItem("windstars.u01-g-copy-v2.windstars.save.2","preserve");
+});
+page.on('pageerror',e=>{report.errors.push(e.message);flush();});
+page.on('console',e=>{if(e.type()==='error'&&!e.text().includes("ERR_FAILED")){report.errors.push(e.text().slice(0,400));flush();}});
+const state=()=>page.evaluate(()=>JSON.parse(document.getElementById('world').dataset.m02PassengerLong??'null'));
+const ok=async(fn,stage,limit=145000)=>{
+ report.stage=stage;flush();const until=Date.now()+limit;
+ for(let n=0;;n++){
+  const r=await state();
+  if(r&&n%6===0){report.samples.push(r);flush();}
+  if(r&&fn(r)){report.samples.push(r);flush();return r;}
+  if(Date.now()>until)throw Error(stage+' '+JSON.stringify(r));
+  await page.waitForTimeout(140);
+ }
+};
+const touch=(type,p)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints:p?[p]:[]});
+const center=async id=>{const a=await page.locator(id).boundingBox();assert(a,id);return {x:a.x+a.width/2,y:a.y+a.height/2,id:1};};
+const tap=async id=>{await touch('touchStart',await center(id));await touch('touchEnd');};
+const hold=async (id,fn,label)=>{await touch('touchStart',await center(id));try{return await ok(fn,label,650000);}finally{await touch('touchEnd');}};
+const shot=async n=>page.screenshot({path:join(out,n+'.png')});
+try{
+ await page.goto(origin+'/index.html',{waitUntil:'domcontentloaded'});
+ await page.waitForFunction(()=>document.body.dataset.ready==='1'||document.querySelector('#loading')?.textContent.includes('加载失败'),null,{timeout:145000});
+ const boot=await page.evaluate(()=>({ready:document.body.dataset.ready,error:document.querySelector('#loading')?.textContent,webgl:!!document.querySelector('#world')?.getContext('webgl2'),debug:typeof window.debug,hold:JSON.parse(document.querySelector("#world")?.dataset.m02PassengerLongHold??"null")}));
+ report.boot=boot;flush();assert.equal(boot.ready,'1',boot.error);assert(boot.webgl&&boot.debug==='undefined');
+ report.entrance=await ok(s=>s.rider==='walk'&&s.station?.endsWith('.west'),'actual dry ground entrance');
+ assert.deepEqual(report.entrance.floor,false);
+ await shot('01-natural-walk-in');
+ const stick=await center('#stick');
+ await touch('touchStart',stick);await touch('touchMove',{...stick,y:stick.y-45});
+ try {report.approached=await ok(q=>q.floor&&q.rider==='walk','walk up real ramp to west floor',90000);}
+ finally{await touch('touchEnd');}
+ await tap('#m02-p-board');await ok(p=>p.rider==='ride','real boarding transition');
+ await shot('02-aboard');
+ report.arrival=await hold('#m02-p-go',s=>s.v===0&&s.station?.endsWith('.east'),'same car forward to east berth');
+ await tap('#m02-p-exit');await ok(s=>s.rider==='walk'&&s.floor,'east platform dismount');
+ await shot('03-east-berth');
+ await tap('#m02-p-board');await ok(s=>s.rider==='ride','same train reboard east');
+ report.returned=await hold('#m02-p-back',s=>s.v===0&&s.station?.endsWith('.west'),'same car reverse to west berth');
+ await tap('#m02-p-exit');await ok(s=>s.rider==='walk'&&s.floor,'west platform dismount');
+ await shot('04-returned');
+ assert(report.returned.nativeSweeps>100&&report.returned.headChecks>100&&report.returned.riderLeg===2);
+ for(const q of report.samples){assert.equal(q.routeGrant,false);assert(Math.abs(q.v)<=2.6501);}
+ const slots=await page.evaluate(()=>[localStorage.getItem('windstars.save.2'),localStorage.getItem('windstars.u01-g-copy-v2.windstars.save.2'),Object.keys(sessionStorage)]);
+ assert.equal(slots[0],'{"fixture":"real user save must never be read or modified"}');assert.equal(slots[1],'preserve');
+ report.oldSlotsUnchanged=2;report.sessionKeys=slots[2];report.status='PASS';flush();
+}catch(e){report.error=String(e);flush();throw e;}
+finally{await ctx.close();await browser.close();}
