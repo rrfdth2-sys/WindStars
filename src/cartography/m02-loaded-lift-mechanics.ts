@@ -1,6 +1,7 @@
 import * as T from "three";
 import R from "@dimforge/rapier3d-compat";
 import type { RailVec } from "./rail-line";
+import {longShaftRise,type LongShaftPlan} from "../../studio/forge/m02-long-shaft";
 
 type Side = "low" | "high";
 type Specs = Readonly<{ center: RailVec; forward: RailVec; riseM: number; deckLengthM: number; deckWidthM: number; gaugeM: number }>;
@@ -13,11 +14,11 @@ const approach = (x: number, to: number, d: number) => x + Math.sign(to - x) * M
  * The caller supplies a readback of the actual mounted platform's rail datum
  * (not the command). The caller also owns true cart presence/clearance. */
 export function mountM02LoadedLiftMechanics(scene: T.Group, world: R.World, spec: Specs,
-    platformDatumWorld: () => RailVec, start: Side = "low") {
+    platformDatumWorld: () => RailVec, start: Side = "low",lab?:LongShaftPlan) {
   const { center, forward, riseM, deckLengthM, deckWidthM, gaugeM } = spec;
   if (![...center, ...forward, riseM, deckLengthM, deckWidthM, gaugeM].every(Number.isFinite) ||
       Math.abs(forward[1]) > 1e-6 || Math.abs(Math.hypot(forward[0],forward[2])-1)>1e-6 ||
-      riseM < 1.6 || riseM > 24 || deckLengthM < 3.28 || deckWidthM < 1.88 || gaugeM < .6 || gaugeM > deckWidthM-.7)
+      riseM < 1.6 || riseM > longShaftRise(lab,riseM) || deckLengthM < 3.28 || deckWidthM < 1.88 || gaugeM < .6 || gaugeM > deckWidthM-.7)
     throw Error("invalid loaded lift fixture dimensions");
   const yaw = -Math.atan2(forward[2], forward[0]);
   const quaternion = new T.Quaternion().setFromAxisAngle(qaxis, yaw);

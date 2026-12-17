@@ -1,0 +1,144 @@
+// Usage: node tools/m02-ridge-tide.mjs /path/to/exact/districts.json [--sections] [--native]
+import assert from "node:assert/strict";
+import {createHash} from "node:crypto";
+import {dirname,join} from "node:path";
+import {createRequire} from "node:module";
+import {readFileSync as read} from "node:fs";
+import {createServer} from "vite";
+import * as T from "three";
+const [field,...opts]=process.argv.slice(2);
+const sha=p=>createHash("sha256").update(read(p)).digest("hex"),json=p=>JSON.parse(read(p));
+const base="studio/examples/m02/",m=base+"ridge-tide.manifest.json",manifest=json(m),[ridge,tide]=manifest.regions;
+const recipePath=base+"ridge-tide-link.recipe.json",recipe=json(recipePath);
+const files={
+ "src/cartography/world.json":"1d1a555e5e3470e30f849f63c75c312d689146e6111be237b9433456cb768eb7",
+ "src/cartography/water/network.json":"dca81a69fa45d53a88fb84bbce6f513057aa1eafb0f8aecf7403854f577c8811",
+ "src/cartography/galleries.ts":"5e9ce2f970904f24a67cbcea3e37b1ef155ed2dd584d9b0f8fd4eefc6210a194",
+ "src/cartography/excavation.ts":"bbe42de580e5439d94b1df09acb8e09f16a20c1f2d82d4e0dcaeba47b14aa332",
+ "src/cartography/cells.ts":"401e381d4c1a17d06c548694bc7516969f3c8b818b4e494b4f52207811238877",
+ "src/world/plots.json":"668bf91d20cbac07bb8be8f83ac0a1e66d007adf24ed2c02a142b152d8b793fe",
+ [m]:"988af1aa2ce1371c53cd8e2d1c43309293799d549943df059a4e401b6c16af18",
+ [base+"tide-ledge.route.json"]:tide.routeSha256,[base+"tide-ledge.earthwork.json"]:tide.worksSha256,
+ [base+"silver-ridge.route.json"]:ridge.routeSha256,[base+"silver-ridge.earthwork.json"]:ridge.worksSha256
+};
+assert.equal(sha(field),manifest.terrain);
+for(const [p,d] of Object.entries(files))assert.equal(sha(p),d,"stale substrate: "+p);
+const districts=json(field),src={...files,terrain:manifest.terrain,recipe:sha(recipePath),generator:sha("studio/forge/m02-shaft-leads.ts"),
+ longShaftSource:"004ee78d3b440c59f3dbebbaff0051c792e960c6",
+ base:"ce987757d1614483f9ab5bfb3b2e1a58fb045b00",priorHolds:["027e1fa90ffdd611676efbd29694e35ef2d5fb27","15c6145758835549677285d3da7588979ed08ba6"]};
+globalThis.location={search:"?studio=2"};
+globalThis.sessionStorage={getItem:()=>JSON.stringify({districts,id:"creekwind",start:districts.find(p=>p.id==="creekwind").start})};
+// Only the same canvas stub used by ridge-link-canopy-hold for one sprite
+// texture; original chamber meshes and colliders are not replaced by mocks.
+globalThis.document={createElement(tag){assert.equal(tag,"canvas");return {getContext(type){
+ assert.equal(type,"2d");return {createRadialGradient(){return {addColorStop(){}}},fillRect(){}};
+}}}};
+const es=join(dirname(createRequire(import.meta.url).resolve("@dimforge/rapier3d-compat")),"rapier.es.js");
+const tool=await createServer({configFile:false,logLevel:"error",resolve:{alias:{"@dimforge/rapier3d-compat":es}},
+ server:{middlewareMode:true,watch:null,hmr:false},optimizeDeps:{noDiscovery:true,include:[]},
+ define:{__WS_PRIVATE_CREEK__:"false",__WS_PRIVATE_FACADES__:"false"}});
+try {
+ const mod=name=>tool.ssrLoadModule("/src/cartography/"+name+".ts");
+ const {buildShaftLeads}=await tool.ssrLoadModule("/studio/forge/m02-shaft-leads.ts");
+ const {height,path,reserved}=await tool.ssrLoadModule("/src/land.ts");
+ const {cellAt,cablePlaza}=await mod("cells"),{waters}=await mod("water/map");
+ const {withinWorld}=await mod("active"),{wayNodes}=await mod("wayfinding");
+ const {surveyRailRegion,railPortPin}=await mod("rail-region");
+ const {createLoadedRailLift,checkLoadedLiftPortPair}=await mod("rail-lift");
+ const {excavation}=await mod("excavation"),{galleries}=await mod("galleries");
+ const scene=new T.Scene(),pillars=[],boxes=[],shells=[];
+ const capture={disc:(...a)=>pillars.push(a),box:(...a)=>boxes.push(a),shell:(v,i)=>shells.push([v,i])};
+ excavation(scene,capture);galleries(scene,capture);
+ const old={tide:json(base+"tide-ledge.route.json"),ridge:json(base+"silver-ridge.route.json")};
+ const pair=buildShaftLeads(tide.runs[0],ridge.runs[0],recipe);
+ const {map,plan,g,lowerSource,surface,bottom,c}=pair;
+ const index=await surveyRailRegion(map,"world");
+ const west=(await surveyRailRegion(old.ridge.map,"world")).ports.find(p=>p.end==="start");
+ const newEnd=index.ports.find(p=>p.runId===surface.run.id&&p.end==="end");
+ const dist=(a,b)=>Math.hypot(...a.map((x,i)=>x-b[i]));
+ const dot=(a,b)=>a.reduce((w,v,i)=>w+v*b[i],0);
+ assert.equal(west.fingerprint,ridge.ports[0].fingerprint);
+ assert(dist(west.position,newEnd.position)<.001&&dot(west.forward,newEnd.forward)>.99985);
+ assert(map.stops.length===0&&map.links.length===0&&!ridge.ports[0].authorized);
+ assert.throws(()=>createLoadedRailLift(c),/outside test envelope/);
+ assert.throws(()=>createLoadedRailLift(c,"low",structuredClone(plan)),/UNVERIFIED_LAB_PLAN/);
+ assert.throws(()=>checkLoadedLiftPortPair(c,g.center,g.forward,g.low,{...g.high,gaugeM:1.435}));
+ assert.throws(()=>buildShaftLeads({...tide.runs[0],gaugeM:1.435},ridge.runs[0],recipe));
+ assert.throws(()=>buildShaftLeads(tide.runs[0],ridge.runs[0],{...recipe,takeoffM:1.8}));
+ assert.throws(()=>buildShaftLeads(tide.runs[0],ridge.runs[0],{...recipe,lowerRadiusM:5.99}));
+ assert.deepEqual(buildShaftLeads(tide.runs[0],ridge.runs[0],recipe).map,map);
+ const dry=[wayNodes["dry-bend"],wayNodes["tide-in"],wayNodes.tide];
+ const offset=(x,z,A,B)=>{
+  const u=B.x-A.x,v=B.z-A.z,t=Math.min(1,Math.max(0,((x-A.x)*u+(z-A.z)*v)/(u*u+v*v)));
+  return Math.hypot(x-A.x-u*t,z-A.z-v*t);
+ };
+ const stats={lower:0,shaft:0,upper:0,lowerPierGapM:Infinity,minOldWalkM:Infinity,minPlantProxyM:Infinity,
+  minSurfaceCoverAboveOldCaveM:Infinity,shaftRockLowM:Infinity,shaftRockHighM:-Infinity,maxRawCutM:0,maxFillM:0};
+ const {plants,stones}=json("src/world/plots.json");
+ const flora=[...plants.map(([x,z,v])=>[x,z,1.45*v+.35]),...stones.map(([x,z,v])=>[x,z,.85*v+.30])]
+   .filter(([x,z])=>Math.hypot(x-g.center[0],z-g.center[2])<47);
+ function guard(x,y,z,part){
+  stats[part]++;
+  const room=cellAt(x,z);
+  assert(withinWorld(x,z));
+  if(part!=="upper"){
+    if(room)assert(part==="lower"&&room.id==="tide-hall"&&room.layer==="L-2"&&!room.open&&!room.shaft&&!room.exit,room.id);
+    assert(!waters.sample({x,y:y+.05,z},10.35,.035),"S4 deep overlap");
+    stats.minOldWalkM=Math.min(stats.minOldWalkM,offset(x,z,dry[0],dry[1]),offset(x,z,dry[1],dry[2]));
+    for(const [a,y0,b,r] of pillars)if(y0<-16)stats.lowerPierGapM=Math.min(stats.lowerPierGapM,Math.hypot(x-a,z-b)-r*1.21);
+  }
+  if(part!=="lower"){
+    const h=height(x,z);
+    assert(path(x,z)>=2&&!reserved(x,z,.15)&&!cablePlaza(x,z,.25)&&!waters.surface(x,z,10.35),"protected upper asset");
+    if(part==="shaft"){
+     stats.shaftRockLowM=Math.min(stats.shaftRockLowM,h);
+     stats.shaftRockHighM=Math.max(stats.shaftRockHighM,h);
+    }else{
+     stats.maxRawCutM=Math.max(stats.maxRawCutM,h-y+.06);
+     stats.maxFillM=Math.max(stats.maxFillM,y-h);
+     if(room)stats.minSurfaceCoverAboveOldCaveM=Math.min(stats.minSurfaceCoverAboveOldCaveM,Math.min(h,y-.35)-room.floor(x,z)-room.height);
+    }
+    for(const [a,b,r] of flora)stats.minPlantProxyM=Math.min(stats.minPlantProxyM,Math.hypot(x-a,z-b)-r);
+  }
+ }
+ const scan=(l,part)=>{
+  const n=Math.ceil(l.lengthM/.08);
+  for(let i=0;i<=n;i++){
+   const {position:[x,y,z],tangent:[u,,v]}=l.at(l.lengthM*i/n),len=Math.hypot(u,v);
+   for(let j=-10;j<=10;j++)guard(x-j*.138*v/len,y,z+j*.138*u/len,part);
+  }
+ };
+ scan(bottom.lane,"lower");scan(surface.lane,"upper");
+ const [u,,v]=g.forward;
+ for(let i=-34;i<=34;i++)for(let j=-25;j<=25;j++){
+   guard(g.center[0]+i*.1*u-j*.10*v,g.center[1],g.center[2]+i*.1*v+j*.1*u,"shaft");
+ }
+ assert(stats.minOldWalkM>1.6&&stats.lowerPierGapM>.02&&stats.minPlantProxyM>.1);
+ assert(stats.minSurfaceCoverAboveOldCaveM>4&&stats.maxRawCutM<.80&&stats.maxFillM<5);
+ // Original eastern-start trial, rejected by the actual pillar at (-93,-194).
+ const obstruction=pillars.find(([x,,z])=>x===-93&&z===-194);assert(obstruction);
+ const firstTangent=lowerSource.at(4.6).position;
+ const signedPierGapM=Math.abs(Math.hypot(obstruction[0]-firstTangent[0],obstruction[2]-firstTangent[2]-6.2)-6.2)-obstruction[3];
+ assert(signedPierGapM<0);
+ const describe=t=>({id:t.run.id,layer:t.run.layer,lengthM:t.lane.lengthM,
+  minRadiusM:Math.min(...t.lane.edges.map(e=>e.radius??Infinity)),maxGrade:Math.max(...t.lane.edges.map(e=>e.grade))});
+ const total=surface.lane.lengthM+bottom.lane.lengthM;
+ const report={schema:"windstars.m02.mining-pair.receipt.v1",src,registeredFingerprint:index.fingerprint,
+   contacts:{lowerRun:tide.runs[0].id,stationingM:pair.takeoffM,reverse:true,
+    upperPort:railPortPin(west),upperLeadPort:railPortPin(newEnd),
+    upperSeamM:dist(west.position,newEnd.position),upperDot:dot(west.forward,newEnd.forward)},
+   ledge:describe(bottom),ridge:describe(surface),newFixedLeadM:total,
+   isolatedShaft:{center:g.center,forward:g.forward,riseM:plan.riseM,sections:plan.sections.length,
+    ordinary24mDefaultDenied:true,serializedGrantDenied:true,gaugeM:plan.gaugeM},
+   stats,rejectedFirstArc:{stationingM:4.6,signedPierGapM},
+   alternatives:{continuousRampMinimumPlanM:plan.riseM/.16,stackedAtMost8mMinStages:Math.ceil(plan.riseM/8),
+    reason:"Single long lab shaft has one transfer; 8-stage landings and a 368m ramp need separate dry pockets, not assumed."},
+   counts:{publicStationsAdded:0,grantedLinks:0,serviceM:0,loopsAdded:0},
+   scope:"No donor modified; isolated cartography/Forge, not a network grant or game ride.",
+   unverified:["S43 toe installation and switch interlocks","loaded branch crossing","world deployment","manual/automatic Web","Android"]};
+ if(opts.includes("--native")){
+   const {mountMineProbe}=await import("../tests/m02-ridge-tide-native.mjs");
+   report.native=await mountMineProbe({tool,mod,T,es,scene,old,pair,shells,pillars,boxes,height,water:waters,path,reserved});
+ }
+ console.log(JSON.stringify(opts.includes("--sections")?{map,plan,g,contacts:report.contacts}:report,null,2));
+}finally{await tool.close()}

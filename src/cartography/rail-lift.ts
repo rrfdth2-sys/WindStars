@@ -1,4 +1,5 @@
 import type {RailVec} from "./rail-line";
+import {longShaftRise,type LongShaftPlan} from "../../studio/forge/m02-long-shaft";
 
 export type LiftPort={position:RailVec;tangent:RailVec;gaugeM:number};
 export type LiftConfig={
@@ -139,10 +140,10 @@ export type LoadedLiftConfig = Readonly<{
 }>;
 export const loadedLiftEnvelope={lengthM:2.4,widthM:1.24,headroomM:2.4,endMarginM:.44,sideMarginM:.32};
 type LoadedLiftPhase="dock"|"securing"|"transfer"|"emergencyBrake"|"landing"|"fault";
-export function createLoadedRailLift(c:LoadedLiftConfig,start:LoadedLiftLanding="low"){
+export function createLoadedRailLift(c:LoadedLiftConfig,start:LoadedLiftLanding="low",lab?:LongShaftPlan){
  const d=loadedLiftEnvelope;
  if((start!=="low"&&start!=="high")||!c.id||[c.measuredRiseM,c.deckLengthM,c.deckWidthM,c.sweptHeadroomM,c.maxSpeedMps,c.accelerationMps2,c.emergencyDecelMps2].some(x=>!Number.isFinite(x))||
-   c.measuredRiseM<1.6||c.measuredRiseM>24||
+   c.measuredRiseM<1.6||c.measuredRiseM>longShaftRise(lab,c.measuredRiseM)||
    c.deckLengthM<d.lengthM+2*d.endMarginM||c.deckWidthM<d.widthM+2*d.sideMarginM||
    c.sweptHeadroomM<d.headroomM||c.maxSpeedMps<=0||c.maxSpeedMps>1.25||
    c.accelerationMps2<=0||c.accelerationMps2>.80||c.emergencyDecelMps2<c.accelerationMps2||c.emergencyDecelMps2>1.40)

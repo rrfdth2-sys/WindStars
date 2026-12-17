@@ -1,0 +1,113 @@
+{
+  "schema": "windstars.m02.mining-pair.receipt.v1",
+  "src": {
+    "src/cartography/world.json": "1d1a555e5e3470e30f849f63c75c312d689146e6111be237b9433456cb768eb7",
+    "src/cartography/water/network.json": "dca81a69fa45d53a88fb84bbce6f513057aa1eafb0f8aecf7403854f577c8811",
+    "src/cartography/galleries.ts": "5e9ce2f970904f24a67cbcea3e37b1ef155ed2dd584d9b0f8fd4eefc6210a194",
+    "src/cartography/excavation.ts": "bbe42de580e5439d94b1df09acb8e09f16a20c1f2d82d4e0dcaeba47b14aa332",
+    "src/cartography/cells.ts": "401e381d4c1a17d06c548694bc7516969f3c8b818b4e494b4f52207811238877",
+    "src/world/plots.json": "668bf91d20cbac07bb8be8f83ac0a1e66d007adf24ed2c02a142b152d8b793fe",
+    "studio/examples/m02/ridge-tide.manifest.json": "988af1aa2ce1371c53cd8e2d1c43309293799d549943df059a4e401b6c16af18",
+    "studio/examples/m02/tide-ledge.route.json": "53a7fa6607fdf330342622121c2a575f4d151f1fd4c7330f3473d2365d24e03a",
+    "studio/examples/m02/tide-ledge.earthwork.json": "6e5efc8b96ac8943ec52e14968069367bb878d0ecfd60e190cab05b3f8d0413f",
+    "studio/examples/m02/silver-ridge.route.json": "4575829d42b1f5e907e7481d341862c3d6d603ab59cb23cff1e381ff77c0d8bd",
+    "studio/examples/m02/silver-ridge.earthwork.json": "6f4f2e822186d2f44fc1de758a146deac5218f05c7d29280ccdf6d619ab469f8",
+    "terrain": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+    "recipe": "1a37764db842d9b8ed6da3f0f69a1866e11a59be1680d1ccf9f2ff5f1ed88f8d",
+    "generator": "a127b4c0a0f0bb2f2478c02e2d497c33e3f9cd82f28fb51e1702352971872b22",
+    "longShaftSource": "004ee78d3b440c59f3dbebbaff0051c792e960c6",
+    "base": "ce987757d1614483f9ab5bfb3b2e1a58fb045b00",
+    "priorHolds": [
+      "027e1fa90ffdd611676efbd29694e35ef2d5fb27",
+      "15c6145758835549677285d3da7588979ed08ba6"
+    ]
+  },
+  "registeredFingerprint": "dc0b3104acd7b78aad76c0416402805fa7735ca532328c86e36545bb9e1a04f7",
+  "contacts": {
+    "lowerRun": "m02.tide-ledge.run",
+    "stationingM": 9,
+    "reverse": true,
+    "upperPort": {
+      "regionId": "m02.silver-ridge",
+      "portId": "m02.silver-ridge.run.start",
+      "revision": 1,
+      "fingerprint": "d65014a84c71af9ca18e41b9cfc01666f9298d512c3365662c2cbd4ea82b6171"
+    },
+    "upperLeadPort": {
+      "regionId": "m02.ridge-tide",
+      "portId": "m02.ridge-tide.high.end",
+      "revision": 1,
+      "fingerprint": "629c879a2ef3ea443ee90d5170762f960c74c2b5ab331d1674fedf9acdad5e35"
+    },
+    "upperSeamM": 0,
+    "upperDot": 0.9999999999999999
+  },
+  "ledge": {
+    "id": "m02.ridge-tide.low",
+    "layer": "L-2",
+    "lengthM": 18.180973936328876,
+    "minRadiusM": 6.248675696412001,
+    "maxGrade": 0
+  },
+  "ridge": {
+    "id": "m02.ridge-tide.high",
+    "layer": "L0",
+    "lengthM": 70.9534961654058,
+    "minRadiusM": 6.394738539904571,
+    "maxGrade": 0.15729497145688368
+  },
+  "newFixedLeadM": 89.13447010173468,
+  "isolatedShaft": {
+    "center": [
+      -96.32887230346027,
+      -25.936,
+      -179.31270024814853
+    ],
+    "forward": [
+      0.30901699437494745,
+      0,
+      0.9510565162951535
+    ],
+    "riseM": 58.994309762734936,
+    "sections": 8,
+    "ordinary24mDefaultDenied": true,
+    "serializedGrantDenied": true,
+    "gaugeM": 1.06
+  },
+  "stats": {
+    "lower": 4809,
+    "shaft": 3519,
+    "upper": 18648,
+    "lowerPierGapM": 0.19073173384514308,
+    "minOldWalkM": 4.029756704695142,
+    "minPlantProxyM": 0.21356578764788392,
+    "minSurfaceCoverAboveOldCaveM": 47.33547719997247,
+    "shaftRockLowM": 26.06166962701245,
+    "shaftRockHighM": 31.8092398968275,
+    "maxRawCutM": 0.35695247188058005,
+    "maxFillM": 3.202498726098508
+  },
+  "rejectedFirstArc": {
+    "stationingM": 4.6,
+    "signedPierGapM": -0.4579340763884905
+  },
+  "alternatives": {
+    "continuousRampMinimumPlanM": 368.71443601709336,
+    "stackedAtMost8mMinStages": 8,
+    "reason": "Single long lab shaft has one transfer; 8-stage landings and a 368m ramp need separate dry pockets, not assumed."
+  },
+  "counts": {
+    "publicStationsAdded": 0,
+    "grantedLinks": 0,
+    "serviceM": 0,
+    "loopsAdded": 0
+  },
+  "scope": "No donor modified; isolated cartography/Forge, not a network grant or game ride.",
+  "unverified": [
+    "S43 toe installation and switch interlocks",
+    "loaded branch crossing",
+    "world deployment",
+    "manual/automatic Web",
+    "Android"
+  ]
+}
