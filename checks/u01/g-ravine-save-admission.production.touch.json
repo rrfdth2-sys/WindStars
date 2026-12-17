@@ -1,0 +1,424 @@
+{
+  "schema": "windstars.u01.ravine-save-admission.touch/1",
+  "status": "PASS exact derivative keeps recoverable anchor and cold reloads",
+  "source": {
+    "files": 85,
+    "bytes": 21114014,
+    "sha256": "a835354ea29dcaffda824f408e4639bb7b9499bb5d362402284a4a701085aa53"
+  },
+  "harness": "5ea855cb80c790c4bb4b3fb9fce59350f22dbac1ba75e910d0288103acf9a218",
+  "native": "1fd887913e2a4f0dd2199a01959441a40b322861e992bb4dea35013dac829404",
+  "initialAnchor": {
+    "p": [
+      171.26956176757812,
+      1.4205398654937746,
+      4.134908409118652
+    ],
+    "id": "windstars.base.site.jade",
+    "layer": "L0",
+    "wet": false,
+    "stood": true,
+    "eligible": true,
+    "restore": [
+      171.26956176757812,
+      1.4205397415161136,
+      4.134908409118651
+    ]
+  },
+  "knownRejected": [
+    171.26956176757812,
+    1.4917985343933107,
+    3.9149084091186523
+  ],
+  "runs": [
+    {
+      "phase": "touch-save-hold",
+      "errors": [],
+      "steps": [
+        {
+          "name": "real start",
+          "p": [
+            171.26682,
+            1.49439,
+            4.12968
+          ],
+          "ground": true,
+          "body": true,
+          "type": "奔跑",
+          "layer": "L0  ·  1 m",
+          "anchor": "accepted",
+          "paused": false,
+          "trains": [
+            [
+              "m02.creekwind-south",
+              3.6,
+              0,
+              0
+            ],
+            [
+              "m02.jade-west-return",
+              34.70903610252798,
+              0,
+              0
+            ],
+            [
+              "m02.silver-ridge",
+              3.6,
+              0,
+              0
+            ],
+            [
+              "m02.tide-ledge",
+              1.8,
+              0,
+              0
+            ],
+            [
+              "m02.silver-foothills",
+              3.6,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "name": "real immersion",
+          "p": [
+            171.79814,
+            -0.75038,
+            0.40502
+          ],
+          "ground": false,
+          "body": true,
+          "type": "潜水",
+          "layer": "L0  ·  潜深 0.8 / 2.1 m",
+          "anchor": "accepted",
+          "paused": false,
+          "trains": [
+            [
+              "m02.creekwind-south",
+              3.6,
+              0,
+              0
+            ],
+            [
+              "m02.jade-west-return",
+              34.70903610252798,
+              0,
+              0
+            ],
+            [
+              "m02.silver-ridge",
+              3.6,
+              0,
+              0
+            ],
+            [
+              "m02.tide-ledge",
+              1.8,
+              0,
+              0
+            ],
+            [
+              "m02.silver-foothills",
+              3.6,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "name": "shore transition",
+          "p": [
+            171.66307,
+            0.59627,
+            3.06485
+          ],
+          "ground": false,
+          "body": true,
+          "type": "奔跑",
+          "layer": "L0  ·  1 m",
+          "anchor": "accepted",
+          "paused": false,
+          "trains": [
+            [
+              "m02.creekwind-south",
+              3.6,
+              0,
+              0
+            ],
+            [
+              "m02.jade-west-return",
+              34.70903610252798,
+              0,
+              0
+            ],
+            [
+              "m02.silver-ridge",
+              3.6,
+              0,
+              0
+            ],
+            [
+              "m02.tide-ledge",
+              1.8,
+              0,
+              0
+            ],
+            [
+              "m02.silver-foothills",
+              3.6,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "name": "measured steep approach",
+          "p": [
+            171.41505,
+            1.87424,
+            3.99926
+          ],
+          "ground": true,
+          "body": true,
+          "type": "奔跑",
+          "layer": "L0  ·  2 m",
+          "anchor": "accepted",
+          "paused": true,
+          "trains": [
+            [
+              "m02.creekwind-south",
+              3.6,
+              0,
+              0
+            ],
+            [
+              "m02.jade-west-return",
+              34.70903610252798,
+              0,
+              0
+            ],
+            [
+              "m02.silver-ridge",
+              3.6,
+              0,
+              0
+            ],
+            [
+              "m02.tide-ledge",
+              1.8,
+              0,
+              0
+            ],
+            [
+              "m02.silver-foothills",
+              3.6,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "name": "unsafe point rejected; last admitted position and latest UI state kept",
+          "bad": [
+            171.43362,
+            1.92996,
+            4.01293
+          ],
+          "saved": {
+            "region": "windstars.base.site.jade",
+            "layer": "L0",
+            "xyz": [
+              64.26956176757812,
+              -2.6214602584838858,
+              -30.8387538978739
+            ],
+            "yaw": 3.141592653589793
+          },
+          "prior": {
+            "region": "windstars.base.site.jade",
+            "layer": "L0",
+            "xyz": [
+              64.26956176757812,
+              -2.6214602584838858,
+              -30.8387538978739
+            ],
+            "yaw": 3.141592653589793
+          },
+          "preference": true
+        }
+      ],
+      "status": "PASS",
+      "oldKeysUnchanged": 6,
+      "touches": {
+        "events": [
+          {
+            "id": "stick",
+            "trusted": true,
+            "type": "touch"
+          },
+          {
+            "id": "jump",
+            "trusted": true,
+            "type": "touch"
+          },
+          {
+            "id": "stick",
+            "trusted": true,
+            "type": "touch"
+          },
+          {
+            "id": "stick",
+            "trusted": true,
+            "type": "touch"
+          },
+          {
+            "id": "jump",
+            "trusted": true,
+            "type": "touch"
+          },
+          {
+            "id": "",
+            "trusted": true,
+            "type": "touch"
+          },
+          {
+            "id": "shake",
+            "trusted": true,
+            "type": "touch"
+          },
+          {
+            "id": "close",
+            "trusted": true,
+            "type": "touch"
+          },
+          {
+            "id": "",
+            "trusted": true,
+            "type": "touch"
+          }
+        ],
+        "debug": "undefined"
+      }
+    },
+    {
+      "phase": "second-process-cold",
+      "errors": [],
+      "steps": [
+        {
+          "name": "real start",
+          "p": [
+            171.26682,
+            1.49439,
+            4.12968
+          ],
+          "ground": true,
+          "body": true,
+          "type": "奔跑",
+          "layer": "L0  ·  1 m",
+          "anchor": "accepted",
+          "paused": false,
+          "trains": [
+            [
+              "m02.creekwind-south",
+              3.6,
+              0,
+              0
+            ],
+            [
+              "m02.jade-west-return",
+              34.70903610252798,
+              0,
+              0
+            ],
+            [
+              "m02.silver-ridge",
+              3.6,
+              0,
+              0
+            ],
+            [
+              "m02.tide-ledge",
+              1.8,
+              0,
+              0
+            ],
+            [
+              "m02.silver-foothills",
+              3.6,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "name": "cold valid anchor and persisted real preference",
+          "p": [
+            171.26682,
+            1.49439,
+            4.12968
+          ],
+          "ground": true,
+          "body": true,
+          "type": "奔跑",
+          "layer": "L0  ·  1 m",
+          "anchor": "accepted",
+          "paused": false,
+          "trains": [
+            [
+              "m02.creekwind-south",
+              3.6,
+              0,
+              0
+            ],
+            [
+              "m02.jade-west-return",
+              34.70903610252798,
+              0,
+              0
+            ],
+            [
+              "m02.silver-ridge",
+              3.6,
+              0,
+              0
+            ],
+            [
+              "m02.tide-ledge",
+              1.8,
+              0,
+              0
+            ],
+            [
+              "m02.silver-foothills",
+              3.6,
+              0,
+              0
+            ]
+          ],
+          "driftM": 0.016914025108485796
+        }
+      ],
+      "status": "PASS",
+      "oldKeysUnchanged": 6,
+      "reopenDriftM": 0.016914025108485796,
+      "touches": {
+        "events": [
+          {
+            "id": "",
+            "trusted": true,
+            "type": "touch"
+          }
+        ],
+        "debug": "undefined"
+      }
+    }
+  ],
+  "screens": {
+    "blocked-unsafe-save": "72ce8c9c88e0a1dd10f8b447a7dd686c8d20c9f83e7e6dfbcbe35e76231aa7af",
+    "cold-valid-landing": "4ff65f81c6649039615e19f3d50e40c40ccacac19acabc18cbdb92e30912a4ef"
+  },
+  "android": "NOT RUN",
+  "public": "HOLD"
+}
