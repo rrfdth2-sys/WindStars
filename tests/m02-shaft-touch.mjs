@@ -29,7 +29,8 @@ const mark=(label,q)=>{report.events.push({label,...q});flush();console.log(labe
 flush();
 const tide=json("studio/examples/m02/tide-ledge.route.json").construction.stops.at(-1),
  ridge=json("studio/examples/m02/silver-ridge.route.json").construction.stops[0];
-const server=await createServer({configFile:false,logLevel:"error",server:{middlewareMode:true,watch:null,hmr:false}});
+const server=await createServer({configFile:false,logLevel:"error",server:{middlewareMode:true,watch:null,hmr:false},
+ optimizeDeps:{noDiscovery:true,include:[]}});
 let seed,slot,preserved;
 try{
  const {migrate,SLOT,OLD,ORIGINAL,RESTORE}=await server.ssrLoadModule("/src/core/save.ts");

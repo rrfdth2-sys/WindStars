@@ -6,7 +6,8 @@ import {createRequire} from "node:module";
 import {readFileSync as read} from "node:fs";
 import {createServer} from "vite";
 import * as T from "three";
-const [field,...opts]=process.argv.slice(2);
+const [field,...opts]=process.argv.slice(2),webSite=opts.includes("--web-site");
+if(webSite)process.env.NODE_ENV="production";
 const sha=p=>createHash("sha256").update(read(p)).digest("hex"),json=p=>JSON.parse(read(p));
 const base="studio/examples/m02/",m=base+"ridge-tide.manifest.json",manifest=json(m),[ridge,tide]=manifest.regions;
 const recipePath=base+"ridge-tide-link.recipe.json",recipe=json(recipePath);
@@ -27,7 +28,7 @@ const districts=json(field),src={...files,terrain:manifest.terrain,recipe:sha(re
  longShaftSource:"004ee78d3b440c59f3dbebbaff0051c792e960c6",
  civil:sha("studio/forge/m02-shaft-civil.mjs"),nativeTest:sha("tests/m02-ridge-tide-native.mjs"),
  base:"ce987757d1614483f9ab5bfb3b2e1a58fb045b00",priorHolds:["027e1fa90ffdd611676efbd29694e35ef2d5fb27","15c6145758835549677285d3da7588979ed08ba6"]};
-globalThis.location={search:"?studio=2"};
+globalThis.location=webSite?{search:"",hash:"",origin:"https://appassets.androidplatform.net",pathname:"/index.html"}:{search:"?studio=2"};
 globalThis.sessionStorage={getItem:()=>JSON.stringify({districts,id:"creekwind",start:districts.find(p=>p.id==="creekwind").start})};
 // Only the same canvas stub used by ridge-link-canopy-hold for one sprite
 // texture; original chamber meshes and colliders are not replaced by mocks.
@@ -35,9 +36,13 @@ globalThis.document={createElement(tag){assert.equal(tag,"canvas");return {getCo
  assert.equal(type,"2d");return {createRadialGradient(){return {addColorStop(){}}},fillRect(){}};
 }}}};
 const es=join(dirname(createRequire(import.meta.url).resolve("@dimforge/rapier3d-compat")),"rapier.es.js");
-const tool=await createServer({configFile:false,logLevel:"error",resolve:{alias:{"@dimforge/rapier3d-compat":es}},
+const tool=await createServer({configFile:false,mode:webSite?"production":"development",logLevel:"error",
+ resolve:{alias:{"@dimforge/rapier3d-compat":es}},
+ plugins:webSite?[{name:"pinned-original-g-cave",enforce:"pre",resolveId(id,from){
+   return id==="./districts.json"&&from?.endsWith("/cartography/active.ts")?field:null;
+ }}]:[],
  server:{middlewareMode:true,watch:null,hmr:false},optimizeDeps:{noDiscovery:true,include:[]},
- define:{__WS_PRIVATE_CREEK__:"false",__WS_PRIVATE_FACADES__:"false"}});
+ define:{__WS_PRIVATE_CREEK__:String(webSite),__WS_PRIVATE_FACADES__:String(webSite)}});
 try {
  const mod=name=>tool.ssrLoadModule("/src/cartography/"+name+".ts");
  const {buildShaftLeads}=await tool.ssrLoadModule("/studio/forge/m02-shaft-leads.ts");
@@ -49,17 +54,45 @@ try {
  const {excavation}=await mod("excavation"),{galleries}=await mod("galleries");
  const scene=new T.Scene(),pillars=[],boxes=[],shells=[];
  const capture={disc:(...a)=>pillars.push(a),box:(...a)=>boxes.push(a),shell:(v,i)=>shells.push([v,i])};
- excavation(scene,capture);galleries(scene,capture);
+ const physics=webSite?await (async()=>{
+   const {initPhysics,Physics}=await tool.ssrLoadModule("/src/physics.ts");
+   await initPhysics();
+   const p=new Physics();
+   for(const op of Object.keys(capture)){
+     const old=p[op].bind(p);
+     p[op]=(...args)=>{capture[op](...args);return old(...args);};
+   }
+   (await tool.ssrLoadModule("/src/sky.ts")).atmosphere(scene);
+   return p;
+ })():capture;
+ excavation(scene,physics);galleries(scene,physics);
  const old={tide:json(base+"tide-ledge.route.json"),ridge:json(base+"silver-ridge.route.json")};
  const pair=buildShaftLeads(tide.runs[0],ridge.runs[0],recipe);
  const {map,plan,g,lowerSource,surface,bottom,c}=pair;
- if(opts.includes("--web-site")){
+ if(webSite){
    assert.deepEqual(opts,["--web-site"]);
    const {shaftCivil}=await import("../studio/forge/m02-shaft-civil.mjs");
    const {prepareReturnTerrainParts}=await mod("m02-return-cut-contract");
-   const site=shaftCivil(pair,{height,shells,wallZ:-191,rockFloor:-26,closedToeM:5,prepareReturnTerrainParts});
+   assert(shells.length>=1);
+   const site=shaftCivil(pair,{height,shells:shells.slice(0,1),wallZ:-191,rockFloor:-26,closedToeM:5,prepareReturnTerrainParts});
    const prior=json("checks/m02/ridge-tide-link.handover.json");
-   assert.deepEqual(site.counts,prior.native.civil,"unmeasured Forge civil delta");
+   const {sourceFacesCut,wallRemainderFaces,...actualFormation}=site.counts;
+   const {sourceFacesCut:editorFaces,wallRemainderFaces:editorRemainder,...provedFormation}=prior.native.civil;
+   assert.deepEqual(actualFormation,provedFormation,"shaft geometry, grade or ground aperture moved");
+   // Exact observed production layout; the sunken tideline has a different
+   // tessellation, not a different hole, rail, ground, or bed. Fail closed.
+   assert.deepEqual([sourceFacesCut,wallRemainderFaces],[10,6],"production cave patch mismatch");
+   const {studies}=await mod("active");
+   assert.equal(studies.length,1);assert.equal(studies[0].id,"windstars-underground-review");
+   const previous=scene.getObjectByName("network/rock").geometry;
+   const native=loadLegacyPatchGeometry();
+   function loadLegacyPatchGeometry(){
+     const points=site.galleryPatch.map(p=>p.source);
+     assert(points.every(f=>f.every(p=>Math.abs(p[2]+191)<.00005)));
+     return {id:studies[0].id,originalTriangles:previous.index.count/3,originalVertices:previous.attributes.position.count,
+       sourceKey:createHash("sha256").update(JSON.stringify(shells[0])).digest("hex"),
+       portalTriangles:points.length};
+   }
    assert.equal(prior.src.recipe,src.recipe);
    const {strips,footing,galleryPatch,gradedNodes,counts}=site;
    const levels=new Map(gradedNodes);
@@ -78,11 +111,12 @@ try {
    prepareReturnTerrainParts([{owner:"m02.ridge-tide.civil",cuts:site.cuts}],height);
    console.log(JSON.stringify({
      schema:"windstars.forge.m02-shaft-web/1",terrain:manifest.terrain,recipe:src.recipe,
-     inherited:sha("checks/m02/ridge-tide-link.handover.json"),site:{strips,footing,galleryPatch,counts,
+     inherited:sha("checks/m02/ridge-tide-link.handover.json"),native,site:{strips,footing,galleryPatch,counts,
      meshes:site.mounted.filter(x=>x.id.endsWith(".bored-adit")||x.id.endsWith(".shaft-liner")).concat(rim),
      ground:gradedNodes.map(([key,y])=>{const [x,z]=key.split(",").map(Number);return [x,z,height(x,z),y]}),
      halves:site.cuts.map(q=>[...q.cell,q.triangleIndex])}
    }));
+   physics.world.free();
    process.exitCode=0;
  }else{
 

@@ -75,7 +75,6 @@ export async function openTideShaft(host:BranchHost){
  const upper=mountM02Earthwork(host.scene,host.phys,strips,upStops);
  if(readSpreadSupport(world,strips,upper.supports!).length!==2)throw Error("M02 shaft lost old saddle formation");
  mountSpreadReturns(host.scene,world,strips);
- const cap=mountOuterLimit(host.scene,world,corridor.high.line,ridgeLink.externalPort.cap);
  const support=new Set([...banks.supports!,...lower.supports!,...upper.supports!]);
  for(const s of support)owned.set(s.handle,lower.supports!.has(s)?"old-tide-bed":"ridge-formation");
  const reg={platforms:[oldLow.at(-1)!,...upStops],floors:new Map([...lower.floors,...upper.floors]),supports:support};
@@ -116,6 +115,8 @@ export async function openTideShaft(host:BranchHost){
  const low=lay(portion(pair.bottom.lane,5),"m02.shaft-low",0,true);
  const high=lay(pair.surface.lane,"m02.shaft-high",1);
  const ridge=lay(corridor.high.line.routes.main,"m02.ridge-running");
+ // Query real head ownership only after the host laid the inlet/track.
+ const cap=mountOuterLimit(host.scene,world,corridor.high.line,ridgeLink.externalPort.cap);
  // Existing cave shell, not a separate hidden floor, supports the new toes.
  for(let j=0;j<9;j++){
    const k=.17+j*.55,f=railFrame(junction.stock.at(junction.join+k)),wing=railFrame(pair.bottom.lane.at(k));

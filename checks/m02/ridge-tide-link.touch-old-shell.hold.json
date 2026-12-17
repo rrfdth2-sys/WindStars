@@ -1,0 +1,24 @@
+{
+  "schema": "windstars.m02.shaft-touch.v1",
+  "source": {
+    "files": 94,
+    "bytes": 21809435,
+    "sha256": "2653e3dbbec1b0b9b6e4a24ec6c93cc6f686f7e08494e1e921abdf4db45919d0"
+  },
+  "site": "65c9e853250de0c6d9576bd2ef25b9f28831aa96f273356912c8b3767465ef35",
+  "harness": "61fc9570f8fea9b68c1969ac38a564ac678ba00673c06d7d9a20c144e622ee2e",
+  "status": "HOLD",
+  "android": "NOT RUN",
+  "scope": "Only the new shaft handover and conservative return at the original stations. No other Ridge/Saddle rail replay.",
+  "events": [],
+  "screens": {},
+  "faults": [
+    "Error: Gallery source has moved\n    at Ii (https://appassets.androidplatform.net/assets/index-D2OkAC2a.js:710:16314)\n    at x6 (https://appassets.androidplatform.net/assets/index-D2OkAC2a.js:710:22123)\n    at ma.nextMineShell (https://appassets.androidplatform.net/assets/index-D2OkAC2a.js:735:10381)\n    at ma.shell (https://appassets.androidplatform.net/assets/index-D2OkAC2a.js:735:2703)\n    at hi (https://appassets.androidplatform.net/assets/index-D2OkAC2a.js:710:3394)\n    at new ya (https://appassets.androidplatform.net/assets/index-D2OkAC2a.js:735:10409)\n    at Ar (https://appassets.androidplatform.net/assets/index-D2OkAC2a.js:871:6398)"
+  ],
+  "error": "AssertionError [ERR_ASSERTION]: 加载失败 · Error: Gallery source has moved\n\nundefined !== '1'\n\n    at boot (file:///tmp/ws-m02-mine-interchange/tests/m02-shaft-touch.mjs:161:9)\n    at async file:///tmp/ws-m02-mine-interchange/tests/m02-shaft-touch.mjs:164:2",
+  "analysis": "Production shell uses the real windstars-underground-review study. The previous Forge field site indexed the editor probe's continuous rock mesh. Exact original face vertices rejected the substitution before any touch test or copy-save activation.",
+  "candidate": "02785d7da968d5bdb89640f3b5673f423fe5b697",
+  "booted": false,
+  "verifiedRiderM": 0,
+  "remediation": "Generate the original app-private cave shell using the production origin and retain strict vertex/patch/terrain authorization."
+}
