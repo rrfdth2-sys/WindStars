@@ -1,0 +1,71 @@
+{
+  "id": "m02.passenger.surface-lab",
+  "scope": "isolated native Rapier vehicle and built geometry; protected field sampled, no user Web/Android/open route; station deck but walking approaches NOT RUN",
+  "digest": "6644c4fca4abf56598e3be3bc54091fb0999768163c0af5066cb312a33710204",
+  "newRailM": 90.32922614862954,
+  "stations": 2,
+  "closedLoops": 0,
+  "geometry": {
+    "place": "surface",
+    "gaugeM": 1.06,
+    "minRadiusM": 44.6154645295816,
+    "absMaxGrade": 0.02944693823111866,
+    "absMaxBankDeg": 0,
+    "halfWidthM": 1.28,
+    "topAboveRailM": 2.6,
+    "verifiedSweep": true
+  },
+  "firstGridFullCandidates": 0,
+  "sectionChecks": 2055,
+  "oldStockRouteSamples": 725,
+  "oldTrackMargin": 90.08018650069504,
+  "bridgePiers": 36,
+  "groundedSupports": 56,
+  "span": 4.105873915846797,
+  "groundMin": 0.22474331139341164,
+  "native": "0.17.3",
+  "sweepChecks": 3304,
+  "wheelChecks": 9912,
+  "heads": {
+    "pieces": 494,
+    "colliders": 5,
+    "preflight": 2410,
+    "inMotion": 0,
+    "maxErrorM": 0.000035713076591475934
+  },
+  "journeys": {
+    "go": {
+      "s": 82.32922614862954,
+      "v": 0,
+      "peak": 2.65,
+      "ticks": 1922,
+      "reason": "BERTH"
+    },
+    "back": {
+      "s": 8,
+      "v": 0,
+      "peak": 1.25,
+      "ticks": 3701,
+      "reason": "BERTH"
+    },
+    "calls": 11235
+  },
+  "obstruction": {
+    "go": {
+      "s": 38.35986767890421,
+      "v": 0,
+      "peak": 2.65,
+      "ticks": 936,
+      "reason": "OBSTACLE"
+    },
+    "calls": 1860
+  },
+  "negative": [
+    "missed footing",
+    "wrong gauge",
+    "unverified sweep",
+    "live obstacle",
+    "reverse without brake"
+  ],
+  "railDigest": "aed631a42d88e262f18961dda844b83abee762a63efc55076ff6e7767026ffac"
+}
