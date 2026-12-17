@@ -1,5 +1,6 @@
 import * as T from "three";
 import R from "@dimforge/rapier3d-compat";
+import {pool} from "./water/map";
 import type {Physics} from "../physics";
 import assets from "../../studio/examples/m02/discovery-dry-pocket.sealed.json";
 const L=-87.85,H=-86.15,B=-26,TOP=-23.65,Z=-156;
@@ -42,20 +43,40 @@ export function cropDiscoveryDoor(g:T.BufferGeometry){
  g.setIndex(indices);g.computeVertexNormals();
  return {vertices:Array.from(g.getAttribute("position").array),indices,changed,removed};
 }
+export const DISCOVERY_FOOT_ANCHOR=Object.freeze({
+ version:1, region:"windstars.base.network.m02-discovery-foot-v1", layer:"L-2" as const,
+ origin:Object.freeze([-88,-26,-157] as const), maxGroundGapM:.12,
+});
+const walkingGround=new WeakMap<Physics,Set<number>>();
+// Both the region footprint and the visual floor come from the same tested
+// parts. A downward ray must first hit a walkable part, not any nearby rock.
+export function discoveryFootGround(phys:Physics,p:T.Vector3){
+ const handles=walkingGround.get(phys);
+ if(!handles||!Number.isFinite(p.x+p.y+p.z)||p.x< -88.5||p.x> -64.8||
+    p.y< -26.5||p.y> -23.5||p.z< -161.2||p.z> -153.1||pool(p))return null;
+ const head=p.y+.20;
+ const hit=phys.world.castRay(new R.Ray({x:p.x,y:head,z:p.z},{x:0,y:-1,z:0}),.42,true,undefined,undefined,phys.capsule);
+ if(!hit||!handles.has(hit.collider.handle))return null;
+ const y=head-hit.timeOfImpact;
+ return Math.abs(y-p.y)<=DISCOVERY_FOOT_ANCHOR.maxGroundGapM?y:null;
+}
 type Part={id:string;p:number[];q:number[];size:number[]};
 export function mountDiscoveryFootPreview(scene:T.Scene,phys:Physics){
  const parts=assets.parts as Part[],root=new T.Group();root.name="m02.discovery.dry-foot.sealed";
  const material=new T.MeshLambertMaterial({color:0x565a61});
  const cube=new T.BoxGeometry(1,1,1),inst=new T.InstancedMesh(cube,material,parts.length+1);
- const stamp=(i:number,{p,q,size}:Part)=>{
+ const handles=new Set<number>();
+ const stamp=(i:number,{id,p,q,size}:Part)=>{
   const a=new T.Vector3(p[0],p[1],p[2]),b=new T.Quaternion(q[0],q[1],q[2],q[3]),c=new T.Vector3(size[0],size[1],size[2]);
   inst.setMatrixAt(i,new T.Matrix4().compose(a,b,c));
-  phys.world.createCollider(R.ColliderDesc.cuboid(c.x/2,c.y/2,c.z/2).setTranslation(a.x,a.y,a.z).setRotation(b));
+  const collider=phys.world.createCollider(R.ColliderDesc.cuboid(c.x/2,c.y/2,c.z/2).setTranslation(a.x,a.y,a.z).setRotation(b));
+  if(id==="pad"||id==="dry-tail-floor")handles.add(collider.handle);
  };
  for(const [i,p] of parts.entries())stamp(i,p);
  // Hold runtime access until the identity, cold start and all user controls
  // are proved in-browser. Real pane closes the exact visual hole in this phase.
  stamp(parts.length,{id:"original-portal-preview-closed",p:[(L+H)/2,(B+TOP)/2,Z],q:[0,0,0,1],size:[H-L+.03,TOP-B,.21]});
  inst.computeBoundingSphere();root.add(inst);scene.add(root);
- root.userData.portOpen=false;root.userData.newSaveIdentity=null;
+ walkingGround.set(phys,handles);
+ root.userData.portOpen=false;root.userData.newSaveIdentity=DISCOVERY_FOOT_ANCHOR;
 }
