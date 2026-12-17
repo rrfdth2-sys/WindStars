@@ -56,7 +56,7 @@ type LiftRide = {
  automaticState?:(s:number)=>AutoLapSample["lift"];
 };
 type ShaftAdapter={
- signal:number;centerM:number;available:()=>boolean;request:(side:"main"|"west")=>boolean;publish:()=>void;
+ signal:number;centerM:number;reverse:{stopM:number;confirmed:()=>boolean};available:()=>boolean;request:(side:"main"|"west")=>boolean;publish:()=>void;
  bind:(q:RailProbe,c:()=>ReturnType<typeof createRailCart>,rider:()=>boolean)=>ReturnType<typeof import("./m02-shaft-host").bindShaftHost>;
 };
 type Props={scene:T.Scene;phys:Physics;game:Adventure;hero:Character;spec:RailRegionSpec;
@@ -451,9 +451,13 @@ export async function mountWorldRail(o:Props){
   const stopControl=createM02NamedStopControl(platforms,stationToleranceM,!!sample,
     sample?.west?[sample.west.endM,sample.endM]:bank?[bank.cap,trunk?.stopM??east.sM]:trunk?[west.sM,trunk.stopM]:o.jadeMouth?[o.jadeMouth.limitM,east.sM]:undefined);
   let railS=bankTrial?west.sM:lift?.line.homeM??(o.vehicleId?line.homeM:west.sM);
+  let shaftReturnProved=false,shaftReturnStops=0;
   const limit=()=>{const b=stopControl.bounds(),lo=b.lower??sample?.west?.endM??bank?.cap??o.jadeMouth?.limitM??west.sM,hi=b.upper??sample?.endM??trunk?.stopM??east.sM;
     const b0=lift?lift.limits(lo,hi,railS):[lo,hi];
-    if(shaft&&shaft.available()&&railS>=shaft.signal-1e-6)b0[0]=Math.max(b0[0],shaft.signal);
+    if(shaft&&shaft.available()&&railS>=shaft.signal-1e-6){
+      const reverseGuard=!shaftReturnProved&&railS>=shaft.reverse.stopM-1e-6?shaft.reverse.stopM:shaft.signal;
+      b0[0]=Math.max(b0[0],reverseGuard);
+    }
     if(shaft&&!shaft.available()&&railS<=shaft.signal+1e-6)b0[1]=Math.min(b0[1],shaft.signal);
     if(turnout?.front&&turnout.choice.view().selected==="west"&&railS>=turnout.joinM-2.7)
       return [b0[0],turnout.testEndM];
@@ -727,6 +731,7 @@ export async function mountWorldRail(o:Props){
       const sign=stopControl.desired(moving,intent.sign());
       hostTick++;
       const before=moving.s;
+      if(shaft&&(sign===1||!shaft.available()))shaftReturnProved=false;
       turnout?.update(dt,{s:before,v:moving.v,arm:moving.arm,body:obstacle});
       o.jadeMouth?.update({s:before,v:moving.v,arm:moving.arm,body:obstacle});
       railS=before;
@@ -736,7 +741,17 @@ export async function mountWorldRail(o:Props){
       const proof=running?sampleAutomatic():null;
       const output=running?(proof?autoLap!.tick(proof):autoLap!.cancel()):sign;
       if(running&&output===0)driver.park();
-      if(vertical||autoLap?.view().awaitingWest&&moving.v===0){intent.clear();driver.park();}
+      const reverseBrake=!!shaft&&sign!==1&&shaft.available()&&!shaftReturnProved&&moving.direction<0&&moving.v===0&&
+        Math.abs(before-shaft.reverse.stopM)<1e-6;
+      if(reverseBrake){
+        // Same physical reverse stop as the native proof. Waiting with
+        // brake applied cannot lend authority from an earlier journey.
+        if(moving.arm==="brake"&&shaft!.reverse.confirmed()){
+          shaftReturnProved=true;shaftReturnStops++;
+          canvas.dataset.m02TideReverseBrake=JSON.stringify({s:before,brake:moving.arm,v:moving.v,observations:shaftReturnStops});
+        }
+        driver.park();
+      }else if(vertical||autoLap?.view().awaitingWest&&moving.v===0){intent.clear();driver.park();}
       else {driver.apply(output,dt);vehicle.step(dt);}
       if(autoLap)canvas.dataset.m02AutomaticLap=JSON.stringify(autoLap.view());
       railS=vehicle.view().s;
@@ -857,7 +872,8 @@ export async function mountWorldRail(o:Props){
     output.textContent=busy()?(phase==="ride"?Math.abs(v.v).toFixed(2)+" m/s · "+(v.blockedBy
       ?v.blockedBy==="s43.physical-end-buffer"?"已到实体试验限位 · 禁止下车":v.blockedBy==="m02.track.unsupported-seam"?"接缝承托异常 · 已制动":"路线上有实体障碍 · 已制动"
       :request?.phase==="settle"?"正在制动 · 停稳后前往 "+request.station.title:
-        (lift?.text()||note||(turnout&&turnout.choice.view().selected==="west"&&v.s>turnout.testEndM-.85?"封闭试验限位 · 禁止下车":""))||(target?(request?.mode==="MANUAL"?"手动停靠 ":"自动前往 ")+target.title:v.direction<0?"后退":"前进")):phase==="board"?"正在上车":"正在下车"):
+        (shaft&&Math.abs(v.s-shaft.reverse.stopM)<.001&&!shaftReturnProved&&v.direction<0?
+          "回程岔口 · 停稳验锁":lift?.text()||note||(turnout&&turnout.choice.view().selected==="west"&&v.s>turnout.testEndM-.85?"封闭试验限位 · 禁止下车":""))||(target?(request?.mode==="MANUAL"?"手动停靠 ":"自动前往 ")+target.title:v.direction<0?"后退":"前进")):phase==="board"?"正在上车":"正在下车"):
       berth?berth.p.title+" · 矿车已停稳":"";
     bankState();
     const currentFrame=vehicle.at(1),d=canvas.dataset;

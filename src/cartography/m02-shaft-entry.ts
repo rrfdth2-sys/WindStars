@@ -193,13 +193,19 @@ export async function openTideShaft(host:BranchHost){
  const layout={id:cartId,site:shaftPin,active:corridor.index.fingerprint,prior:corridor.prior.fingerprint,stop:reg.platforms.map(s=>[s.id,s.sM]),
    closedPort:ridgeLink.externalPort.id,externalCap:cap.evidence,cut:site.counts,stroke:stroke.physicallySwept,
    registered:corridor.stations.map(s=>s.id),seams:corridor.fixed.map(q=>[q.link.id,q.sM]),home:corridor.lowerHomeM,
-   signal:junction.join-2.45,center:g.center,rise:plan.riseM,deck:ride.seam,lowPort:ride.seam-c.deckLengthM/2,highPort:ride.out,
+   signal:junction.join-2.45,reverseSignal:junction.far+2.55,center:g.center,rise:plan.riseM,deck:ride.seam,lowPort:ride.seam-c.deckLengthM/2,highPort:ride.out,
    noPublicRouting:true,nonChannel:"private Web",oldTideWestInService:false};
  d[reportKey]=JSON.stringify(layout);
  const runtime=await mountWorldRail({...host,spec:t,infrastructure:reg,liftRide:{...ride,stops:reg.platforms,obstacleName:q=>owned.get(q.handle),
    request:()=>host.dryRail?.()===true&&ride.request(),
    available:()=>host.dryRail?.()===true&&ride.available()},shaft:{
-   signal:junction.join-2.45,centerM:ride.seam,available:()=>{const q=junction.lock();return q.authorized&&q.selected==="west"&&q.real.locked==="west"&&!q.pending&&!q.real.moving;},
+   signal:junction.join-2.45,centerM:ride.seam,
+   reverse:{stopM:junction.far+2.55,confirmed:()=>{
+     const q=junction.lock(),n=q.real;
+     return q.authorized&&q.selected==="west"&&!q.pending&&!n.moving&&!n.occupied&&n.vehicleId===cartId&&
+        n.railProved&&n.locked==="west"&&n.seated==="west"&&n.brakeHeld&&n.speedMps===0&&Math.abs(n.cartM-junction.far-2.55)<1e-6;
+   }},
+   available:()=>{const q=junction.lock();return q.authorized&&q.selected==="west"&&q.real.locked==="west"&&!q.pending&&!q.real.moving;},
    request:(side)=>{if(!junction.set(side)){denied++;return false;}return true;},
    bind(query,vehicle,riderPresent){
      actual=bindShaftHost({world,device,corridor,junction,ride,lead:high.heads,ridge:ridge.heads,

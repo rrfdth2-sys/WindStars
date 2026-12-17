@@ -73,7 +73,7 @@ const state=()=>page.locator("#world").evaluate(c=>{
   s:+d.m02RailS,v:+d.m02Speed,p:a("m02Player"),cart:a("m02Cart"),step:a("m02RailMotion"),serial:+d.m02RideRevision,
   label:document.querySelector("#en")?.textContent,phase:d.m02RidePhase,ui:d.m02DualActive,station:d.m02Station,goal:d.m02Target,
   board:d.m02CanBoard==="true",ground:d.m02Feet==="true",collider:d.m02AvatarCollider==="true",
-  blocker:d.m02Blocker,obstacle:j("m02TideObstacle"),queries:+d.m02Queries};
+  blocker:d.m02Blocker,obstacle:j("m02TideObstacle"),reverseBrake:j("m02TideReverseBrake"),queries:+d.m02Queries};
 });
 const shot=async n=>{report.screens[n]=hash(await page.screenshot({path:join(out,n+".png"),timeout:45000}));flush();};
 const key=k=>page.locator('#m02-rail-controls [data-m02="'+k+'"]');
@@ -198,7 +198,10 @@ try{
  await key("board").tap();await wait("reboard the same carriage",q=>q.phase==="ride"&&q.serial===3);
  await drive("back",q=>closeTo(q.s,st.deck)&&q.v===0,"re-enter the physically aligned upper deck");
  await dockArrival("low",Number(st.deck.toFixed(5)));
- await drive("back",q=>closeTo(q.s,st.signal)&&q.v===0,"cross turnout in reverse and stop clear");
+ const reverse=await drive("back",q=>closeTo(q.s,st.signal)&&q.v===0,"cross turnout in reverse and stop clear");
+ assert(reverse.reverseBrake?.observations===1&&reverse.reverseBrake.brake==="brake"&&reverse.reverseBrake.v===0&&
+   closeTo(reverse.reverseBrake.s,st.reverseSignal),"live physical brake proof on the branch side before reentry");
+ mark("fresh west bond before reverse traversal",reverse.reverseBrake);
  await points("main").tap();
  await wait("restore original main alignment",q=>q.switch?.selected==="main"&&q.switch.real.locked==="main"&&q.switch.real.proved&&!q.switch.real.moving);
  const back=await drive("back",q=>q.station===tide.id&&q.v===0,"return to exact old Tide Hall berth");
