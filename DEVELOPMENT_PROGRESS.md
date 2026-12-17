@@ -552,3 +552,7 @@ or an Android benchmark. Old-map B24 geometry and storage untouched.
 - 两处分层路基实测总高 3.87 / 3.32m，每级仍不超 3m。Rapier 内部修正会重排顶点，按本体 XZ 匹配实际墙脚；918 射线只认对应承托面，去支承拒绝。初版 (93cc2263) 未覆盖高差变化处两侧三角收边，8 处已补齐（新增 1 批、1 个 8 面碰撞体，不增行走面）；纵向 808 点实测入地 18.4–126.1mm。相同局部原墙、实测地表与相机下碰撞 0/48 → 48/48；checks/m02/ridge-link-return-ab.* 为 WebGL 正交剖面，不冒充实际游戏。修后独立 Rapier 双向 4540 次车体、13620 次动态前探通过。
 - 旧版取景等待将 62m 当一次 55s 操作，首趟 s154.559m 仍以 3.1m/s 前进时中断；checks/m02/ridge-link-timing-hold 留存，非通过证据。取景改成每 10m 维持原 55s 看门，未改任何速度、动力与阈值。收边最终构建 86482dfb…，真实游戏结果另记；Android、雨天、正式安装及发布 NOT RUN，B25 冻结。
 - 复现：沿用原 FIELD 与 CHROMIUM。node tools/m02-ridge-link.mjs "$FIELD/districts.json"；node tests/m02-ridge-link-native.mjs；node tests/m02-ridge-link-corners.mjs "$FIELD/districts.json" "$DIAG"；沿用上条岭西构建命令并加 WS_M02_RIDGE_LINK=1，空 WEB 和 OUT，node tests/u01-g-dual-touch.mjs "$WEB" "$OUT" ridge-link。取消该位即回岭西，未修改其存档空间。
+
+### M02 南鞍林场站外坡道接平（独立参数对照，基于 e23ded23）
+- 同一 60Hz 原生 Physics.move 及 1015 处原有景物代理，实走站台→坡道→天然地面→原站台。原轮廓返程第 980 帧有地面落点但脱离 grounded，保留 HOLD。Forge 可选 deckTransition={levelM:.24,blendEndM:1.8} 只抬高最前九排，最高 21.2mm，不动站台、地形、轨道或水平轮廓。改后该档 27.211m、1095 帧无失撑或撞墙，正向注入障碍物可拦停；两版各在相邻 15m 校验双向载车包络 1000 次及轨头 4000 次。未配置时原构建数据逐字节不变。
+- 复现：对上条收边构建及其 .receipt.json 运行 node tests/m02-ridge-link-apron.mjs "$FIELD/districts.json" "$WEB" "$OUT/report.json" control 或 ease。输出分别存于 checks/m02/ridge-link-apron-hold.json、ridge-link-apron.json。仅限隔离 KCC 指定速度，未改 Web C，实机触屏和上车联测 NOT RUN；不计里程，不开放站外通道。

@@ -13,6 +13,9 @@ export type TerrainGuard = (x:number,z:number)=>boolean;
 export type Waypoint = readonly [number,number];
 export type FootpathSpec = { stopId:string; nose:'west'|'east'; waypoints:readonly Waypoint[]; leadM?:number; landingFeatherM?:number;
   landingStyle?:'feathered'|'level-step';
+  /** Optional local tangent fit at the deck nose. Measured from the deck,
+   * never from the ground-side landing. No change to the footprint. */
+  deckTransition?:{levelM:number;blendEndM:number};
   /** Stable published old-region anchor, not a teleport or entrance radius. */
   anchorId:string; };
 const stationStrip='PLATFORM';
@@ -222,13 +225,20 @@ export function buildM02Earthwork(lane:RailSurveyLane, stops:readonly PlatformSp
     const length=arc[128], grade=(endY-join[1])/length;stats.slopeCheckCount++;
     check(length>=2&&Math.abs(grade)<=policy.maxWalkGrade,'approach grade to real dry ground '+stop.id);
     stats.maxApproachGrade=Math.max(stats.maxApproachGrade,Math.abs(grade));
+    const blend=detail!.deckTransition;
+    if(blend!==undefined)check(blend&&Number.isFinite(blend.levelM)&&Number.isFinite(blend.blendEndM)&&
+      blend.levelM>=stats.gridStepM&&blend.levelM<=.75&&blend.blendEndM>=blend.levelM+.50&&
+      blend.blendEndM<=Math.min(length*.5,length-landingFeatherM),'invalid deck transition '+stop.id);
     const stripsAccess:Row[]=[], nAccess=Math.ceil(length/stats.gridStepM);
     let maxLocalWalkGrade=0, maxLocalCrossSlope=0;
     for(let i=0;i<=nAccess;i++){
       const distance=length*i/nAccess;
       let j=1;while(j<128&&arc[j]<distance)j++;
       const t=(j-1+(distance-arc[j-1])/(arc[j]-arc[j-1]))/128;
-      const {p,t:section}=curve(t), position:WorldPoint=[p[0],join[1]+distance*grade,p[2]];
+      // Fit only the first span. The actual sampled edge grade and
+      // crossfall below, not the nominal grade, decide acceptance.
+      const gain=blend?smooth((distance-blend.levelM)/(blend.blendEndM-blend.levelM)):1;
+      const {p,t:section}=curve(t), position:WorldPoint=[p[0],join[1]+distance*grade*gain,p[2]];
       const width=halfWidthM*(1-.24*smooth((distance-length+1.1)/1.1));
       const seatFoot=(v:number):WorldPoint=>{
         const q=offset(position,section,0,v),h=ground(q[0],q[2]);
