@@ -7,7 +7,7 @@ import lakeRaw from "../../studio/examples/m02/mirror-lake.route.json";
 import plots from "../world/plots.json";
 import {buildIntertie,type IntertiePlan} from "../../studio/forge/m02-intertie";
 import {compileIntertieAlignment} from "../../studio/forge/m02-intertie-alignment";
-import {mountIntertiePoints,type SwitchDriver} from "./m02-intertie-switch";
+import {mountIntertiePoints,pointWheelWitness,type SwitchDriver} from "./m02-intertie-switch";
 import {railFrame,bogieOffsets} from "./rail-volume";
 import {surveyRailRegion,type RailRegionSpec} from "./rail-region";
 import {withinWorld} from "./active";
@@ -66,7 +66,7 @@ async function mountPassage(host:Host,p:WestPin,n:LakePin,lake:Train,share:{stoc
  const valid=points.valid;
  const jadeHeads=new Set(p.oldJadeHeads);
  const d=host.canvas.dataset,trace={s:bank.sM,revision:0,handed:false,retired:0,lockedReads:0,pins:0,
-   firstFault:"",wheels:0,errorM:0,conflicts:0,oldJoints:0,asset:closed.sha,builtM:built.lane.lengthM,
+   firstFault:"",wheels:0,pointCasts:0,errorM:0,conflicts:0,oldJoints:0,asset:closed.sha,builtM:built.lane.lengthM,
    source:planRaw.sources,stops:ids,markers:[northM,hollowM,jadeM],pass:[0,0,0],back:[0,0,0],gap:null as unknown,
    authorized:false,public:false,mode:"EXCLUSIVE_SOLO_DRY"};
  let driver:SwitchDriver|null=null,active:R.Collider|null=null;
@@ -118,9 +118,16 @@ async function mountPassage(host:Host,p:WestPin,n:LakePin,lake:Train,share:{stoc
    if(!ready||trace.lockedReads%8===0)publish();
    return ready;
  };
+ const onPoint=pointWheelWitness(world,lane,northM,hollowM,points);
  const witness=(s:number,heads:Set<R.Collider>)=>{
    const f=railFrame(lane.at(s));
    for(const hand of [-.53,.53]){
+     const point=heads===points.heads?onPoint(s,hand):null;
+     if(point){
+       trace.wheels++;trace.pointCasts++;
+       if(!point.supported){trace.gap=point;return false;}
+       trace.errorM=Math.max(trace.errorM,point.errorM);continue;
+     }
      const from=f.p.clone().addScaledVector(f.right,hand).addScaledVector(up,.38);
      const ray=new R.Ray(from,down),hit=world.castRayAndGetNormal(ray,.29,true,undefined,undefined,undefined,undefined,c=>heads.has(c)&&valid(c));
      trace.wheels++;

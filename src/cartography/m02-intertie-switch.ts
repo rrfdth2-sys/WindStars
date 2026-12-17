@@ -3,7 +3,7 @@
 // the deck, or the other switch. The player's fixed-step host steps Rapier.
 import * as T from "three";
 import R from "@dimforge/rapier3d-compat";
-import {railFrame} from "./rail-volume";
+import {railFrame,wheelCenterM,wheelRadiusM} from "./rail-volume";
 import type {RailLine} from "./rail-line";
 import {prepareReturnMeshes,mountReturnMeshes,type ReturnMesh} from "./m02-return-shared-mesh";
 type Lane=RailLine["routes"]["main"];
@@ -141,3 +141,31 @@ export function mountIntertiePoints(scene:T.Scene,world:R.World,lane:Lane,geomet
  if(heads.size!==6||!list.every(p=>p.observed(0).ready&&!p.proof()))throw Error("Unproved starting turnout position");
  return {view,tick,request,heads,points:list,valid,heelM,fixed};
 }
+
+// The cart's axle is at p + localUp * wheelCenterM, not p + worldUp *
+// wheelCenterM. On the downhill point a ray anchored over p sees the near
+// vertical *end* face for ~13 mm. Keep the vertical face test and thresholds;
+// also sweep the actual wheel on its surveyed axle. Both must be supported
+// by this tongue's own, enabled steel. Neither stock nor deck is eligible.
+export function pointWheelWitness(world:R.World,lane:Lane,northM:number,hollowM:number,points:ReturnType<typeof mountIntertiePoints>){
+ const wheel=new R.Cylinder(.0655,wheelRadiusM),axle=new Q().setFromAxisAngle(new V(1,0,0),Math.PI/2);
+ const lift=.174;
+ return (s:number,hand:number)=>{
+   const i=s-northM<=hollowM-s?0:1,toe=i?hollowM:northM,along=Math.abs(s-toe);
+   if(s<northM||s>hollowM||along>points.heelM+wheelRadiusM)return null;
+   const steel=along<=points.heelM-wheelRadiusM?points.points[i].heads:points.heads;
+   const owns=(c:R.Collider)=>steel.has(c)&&points.valid(c);
+   const f=railFrame(lane.at(s)),centre=f.p.clone().addScaledVector(f.right,hand).addScaledVector(f.u,wheelCenterM);
+   // On the exact cut (70 µm float32 seam guard, as in the welded host)
+   // measure the top 2 mm into this owner. The wheel stays at unmodified s.
+   const at=along<=.00007?railFrame(lane.at(toe+(i?-.002:.002))):f;
+   const from=at.p.clone().addScaledVector(at.right,hand).addScaledVector(at.u,wheelCenterM-wheelRadiusM).addScaledVector(up,lift);
+   const face=world.castRayAndGetNormal(new R.Ray(from,down),.29,true,undefined,undefined,undefined,undefined,owns);
+   const rim=world.castShape(centre.addScaledVector(f.u,lift),f.q.clone().multiply(axle),f.u.clone().negate(),wheel,0,.29,true,
+     undefined,undefined,undefined,undefined,owns);
+   const errorM=face&&rim?Math.max(Math.abs(face.timeOfImpact-lift),Math.abs(rim.time_of_impact-lift)):Infinity;
+   return {s,hand,faceY:face?.normal.y,faceM:face?.timeOfImpact,rimY:rim?.normal1.y,rimM:rim?.time_of_impact,
+     errorM,supported:!!face&&!!rim&&face.normal.y>=.92&&rim.normal1.y>=.92&&errorM<=.024};
+ };
+}
+

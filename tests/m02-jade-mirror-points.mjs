@@ -65,7 +65,43 @@ const o=compileIntertieAlignment(plan,m.map,extension,src.sections.map(q=>({owne
  const inter=mountIntertiePoints(scene,world,lane,geometry,plan.id);
  // Maintenance assurance for both *old* roads with the actual disengaged
  // tongue bodies, throw bars and pin cylinders. This is not a traffic permit.
- if(process.argv[4]==="--stock"){
+ if(process.argv[4]==="--tread"){
+   const source="checks/m02/jade-mirror-hold.production.json",failure=J(source).evidence.events.at(-1);
+   assert.equal(failure.blocker,"MISSING_INTERTIE_HEAD");assert.equal(failure.s,14.81067);
+   const {s,hand,normal,toi,pos}=failure.link.gap;
+   const {pointWheelWitness}=await load("m02-intertie-switch");
+   const witness=world.createCollider(R.ColliderDesc.cuboid(1.70,1.10,1.145).setTranslation(...o.measuredRoute.at(3.6).position));
+   world.updateSceneQueries();const actors=[witness],line=o.measuredRoute;
+   const read=pointWheelWitness(world,line,o.northM,o.hollowM,inter);
+   assert(!read(s,hand).supported);assert(inter.request(true,actors,true));
+   for(let i=0;i<260&&!inter.view().ready;i++){inter.tick(1/60,actors,true);world.step();}
+   assert(inter.view().ready);
+   const f=railFrame(line.at(s)),u=new T.Vector3(0,1,0),from=f.p.clone().addScaledVector(f.right,hand).addScaledVector(u,.38);
+   const old=world.castRayAndGetNormal(new R.Ray(from,u.clone().negate()),.29,true,undefined,undefined,undefined,undefined,c=>inter.heads.has(c)&&inter.valid(c));
+   assert.deepEqual(from.toArray(),pos);assert(old&&Math.abs(old.normal.y-normal)<1e-7&&Math.abs(old.timeOfImpact-toi)<1e-7&&normal<.92);
+   const corrected=read(s,hand);assert(corrected.supported);
+   const stats={samples:0,minNormal:1,maxErrorM:0,negatives:[]};
+   for(const [toe,d]of [[o.northM,1],[o.hollowM,-1]])for(const side of [-.53,.53]){
+     for(const ds of [0,.000005,.00001,.00002,.00005,.00007,.0001,.0005,inter.heelM,
+         ...Array.from({length:Math.floor((inter.heelM+.16)*1000)},(_,i)=>(i+1)*.001)]){
+       const q=read(toe+d*ds,side);assert(q&&q.supported,JSON.stringify(q));
+       stats.samples++;stats.minNormal=Math.min(stats.minNormal,q.faceY,q.rimY);stats.maxErrorM=Math.max(stats.maxErrorM,q.errorM);
+     }
+   }
+   for(const [i,p] of inter.points.entries()){
+     for(const h of p.heads){
+       h.setEnabled(false);world.updateSceneQueries();
+       const blocked=[-.53,.53].filter(a=>!read(i?o.hollowM-.012:s,a).supported);
+       assert.equal(blocked.length,1);assert(!inter.view().ready);
+       stats.negatives.push({point:i,missingHead:blocked[0]});h.setEnabled(true);world.updateSceneQueries();assert(inter.view().ready);
+     }
+   }
+   const shifted={...line,at(m){const q=line.at(m);return {...q,position:q.position.map((v,i)=>v+(i===1?.04:0))};}};
+   assert(!pointWheelWitness(world,shifted,o.northM,o.hollowM,inter)(s,hand).supported);
+   stats.negatives.push("40 mm vertical loss","unselected branch");
+   console.log(JSON.stringify({scope:"L1 running face and axle sweep; no operator shortcut",source:sha(source),route:survey.fingerprint,
+     legacy:{s,hand,pos,normal,toi},corrected,stats,traffic:"NOT RUN",android:"NOT RUN"},null,2));
+ }else if(process.argv[4]==="--stock"){
    const {mountRailTrack}=await load("rail-fixed-track");
    const {mountMeasuredRunningHeads}=await load("m02-measured-heads");
    const {mountM02Earthwork}=await load("m02-earthwork-mount");

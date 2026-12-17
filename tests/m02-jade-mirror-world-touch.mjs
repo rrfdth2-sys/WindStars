@@ -12,11 +12,12 @@ assert(paths&&districtFile&&reportPath,"WEB DISTRICTS EVIDENCE_DIR required");
 const web=resolve(paths),out=resolve(reportPath),geo=resolve(districtFile),origin="https://appassets.androidplatform.net";
 const hash=b=>createHash("sha256").update(b).digest("hex");
 const candidateSlot="windstars.u01-g-jade-mirror-copy-v2.windstars.save.2";
-const snapshot=JSON.parse(read(geo)),liftRide=true,both=true;
-const automatic=true;
-const front=process.env.WS_S43_FRONT_CHECK??"",footpath=process.env.WS_S43_FOOTPATH==="1",stockMain=process.env.WS_S43_MAIN_PROOF==="1",stockCompare=process.env.WS_S43_MAIN_COMPARE==="1";
-assert(!footpath||front==="bridge","old footpath witness requires exact bridge payload");
-const pathStart=[322.8,111.4857142857],pathEnd=[319.2,107.3714285714];
+const snapshot=JSON.parse(read(geo));
+const stock=process.argv[5]==="--floating-bay";
+const chart=process.argv[5]==="--berths";
+assert(stock||chart||process.argv.length===5,"optional --floating-bay or --berths");
+const plan=n=>JSON.parse(read("studio/examples/m02/"+n+".json"));
+const silver=plan("silver-foothills.route").construction.stop,bay=plan("mirror-lake.route").construction.stops.at(-1);
 mkdirSync(out,{recursive:true,mode:0o700});
 const files=readdirSync(web,{recursive:true}).sort().flatMap(name=>{const p=join(web,name);return statSync(p).isFile()?[{name,sha256:hash(read(p)),bytes:statSync(p).size}]:[]});
 const returnGeometry=files.find(x=>x.name==="v01f/return-closed.json")?.sha256;
@@ -37,22 +38,23 @@ globalThis.location={search:"?studio=2",hash:"",origin:"http://local-test",pathn
 globalThis.sessionStorage={getItem:()=>JSON.stringify({districts:snapshot,id:"creekwind",start:snapshot.find(q=>q.id==="creekwind").start})};
 let fixture;
 try{
- const {ground,height}=await vite.ssrLoadModule("/src/land.ts");
+ const {ground}=await vite.ssrLoadModule("/src/land.ts");
  const {migrate}=await vite.ssrLoadModule("/src/core/save.ts");
- const foot=footpath?[pathStart[0],height(...pathStart)+.012,pathStart[1]]:[241.58919,24.25202,139.66470];
  fixture=migrate({open:[0,1],found:[5,20]});
  fixture.clock.hour=10.35;fixture.clock.flow=false;fixture.clock.mode=0;
  Object.assign(fixture.prefs,{quality:0,adaptive:false,volume:0,blur:false,shake:false});
- const bank=JSON.parse(read("studio/examples/m02/jade-west-return.geometry.json")).construction.stops[0];
- fixture.position=both?{region:"windstars.base.network.jade-valley",layer:"L0",xyz:bank.platform.center.map((v,i)=>v+(i===1?.015:0)),yaw:0}:{region:footpath?"windstars.base.network.creekwind":"windstars.base.site.meadow",layer:"L0",xyz:footpath?foot:[foot[0],foot[1]-ground(0,115),foot[2]-115],yaw:0};
- report.stage="Jade bank to Mirror north, ordinary touch reverse out and named service back";
+ const bank=plan("jade-west-return.geometry").construction.stops[0];
+ const home=(stock?silver:bank).platform.center.map((v,i)=>v+(i===1?.015:0));
+ fixture.position=stock?{region:"windstars.base.site.meadow",layer:"L0",xyz:[home[0],home[1]-ground(0,115),home[2]-115],yaw:0}
+   :{region:"windstars.base.network.jade-valley",layer:"L0",xyz:home,yaw:0};
+ report.stage=chart?"Shared berth chart and directory, separate static candidate":stock?"Legacy silver foothills through original north coast to Float Bay":"Jade bank to Mirror north, ordinary touch reverse out and named service back";
 }catch(e){report.error=String(e.stack??e);flush();throw e;}
 finally{delete globalThis.location;delete globalThis.sessionStorage;await vite.close();}
 const cli=process.env.CHROMIUM_BIN??"/usr/bin/chromium";
 const browser=await chromium.launch({
   executablePath:cli,headless:true,args:["--no-sandbox","--disable-dev-shm-usage","--use-gl=angle","--use-angle=swiftshader","--enable-unsafe-swiftshader",
    "--disable-background-timer-throttling","--disable-backgrounding-occluded-windows","--disable-renderer-backgrounding"]});
-const ctx=await browser.newContext({viewport:{width:720,height:405},deviceScaleFactor:liftRide?.45:.65,hasTouch:true,isMobile:true,serviceWorkers:"block"});
+const ctx=await browser.newContext({viewport:{width:720,height:405},deviceScaleFactor:.45,hasTouch:true,isMobile:true,serviceWorkers:"block"});
 const page=await ctx.newPage(),cdp=await ctx.newCDPSession(page);
 const types={".html":"text/html",".js":"text/javascript",".css":"text/css",".json":"application/json",".wasm":"application/wasm",
   ".png":"image/png",".gltf":"model/gltf+json",".glb":"model/gltf-binary",".jpg":"image/jpeg",".txt":"text/plain"};
@@ -74,7 +76,6 @@ const state=()=>page.locator("#world").evaluate(c=>{
   fixed:ary("m02RailMotion"),blocker:d.m02Blocker??null,obstruction:JSON.parse(d.m02IntertieObstruction??"null"),
   ice:d.m02LakeProtectedWater,bank:d.m02JadeReturnProtectedWater,label:document.querySelector("#m02-rail-controls output")?.textContent};
 });
-const where=q=>q.p.length?q.p:[0,0,0],pos=a=>[a[0],a[2]],dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
 const by=k=>page.locator('#m02-rail-controls [data-m02="'+k+'"]');
 const event=(type,x,y,id=17)=>cdp.send("Input.dispatchTouchEvent",{type,touchPoints:x===undefined?[]:[{x,y,id,radiusX:6,radiusY:6,force:1}]});
 const capture=async(name)=>{const p=join(out,name+".png");report.snapshots[name]=hash(await page.screenshot({path:p,timeout:22500}));flush();};
@@ -98,6 +99,80 @@ try{
  await page.goto(origin+"/index.html",{waitUntil:"domcontentloaded"});
  await page.waitForFunction(()=>document.body?.dataset.ready==="1"||document.querySelector("#loading")?.textContent?.includes("加载失败"),null,{timeout:120000});
  assert.equal(await page.evaluate(()=>document.body?.dataset.ready),"1",await page.evaluate(()=>document.querySelector("#loading")?.textContent));
+ if(chart){
+  const start=await until(q=>q.board&&q.ground&&q.station===bankId,"shared station pilot");
+  const shared=await page.locator("#world").evaluate(c=>JSON.parse(c.dataset.m02SharedBerths));
+  assert.equal(shared.schema,"windstars.rail.shared-berths.v1");
+  assert.deepEqual(shared.berths.map(q=>q.id),[mirrorId,bankId]);
+  assert(shared.berths.every(q=>!q.transferGranted&&q.gapM<=.001));
+  assert.equal(shared.berths[0].services.length,2);
+  assert.equal(shared.berths[1].services.length,1);
+  await page.locator("#map").tap();await page.locator("#chartIndex").tap();
+  const all=page.locator("#chartAll");await all.waitFor({state:"visible"});
+  if(await all.getAttribute("aria-pressed")!=="true")await all.tap();
+  await page.waitForFunction(()=>document.querySelector("#chartAll")?.getAttribute("aria-pressed")==="true");
+  const atlas=page.locator("canvas[data-m02-rail]");await atlas.waitFor({state:"visible"});
+  const paint=(await atlas.getAttribute("data-m02-rail")).split("/").map(Number);
+  const list=await page.locator('[data-poi^="atlas/rail/"]').evaluateAll(rows=>rows.map(p=>[p.dataset.poi,p.querySelector("span")?.innerText]));
+  log("dedicated shared-station map, not a traffic run",{paint,list,shared});
+  for(const b of shared.berths)assert.deepEqual(list.filter(([key])=>key.endsWith("/"+b.id)).map(q=>q[0]),[b.markerId]);
+  assert.equal(list.filter(([key])=>key.endsWith("/"+bay.id)).length,1);
+  assert.equal(list.length,7);assert.equal(paint[0],7);assert.equal(paint[2],3);
+  await capture("shared-index");
+  await page.locator("#close").tap();
+  const end=await until(q=>q.board&&q.ground&&q.station===bankId,"back from directory");
+  assert.equal(start.s,end.s);assert.deepEqual(start.sceneOwners,end.sceneOwners);
+  report.motionM=0;report.linkM=0;
+ }else if(stock){
+  const start=await until(q=>q.board&&q.ground&&q.station===silver.id,"original Silver berth");
+  const owner="m02.silver-foothills";
+  const others=q=>q.sceneOwners.filter(o=>o[0]!==owner);
+  assert.equal(start.active,owner);
+  assert.equal(start.sceneOwners.length,4);assert(start.link.held&&start.link.device.phase==="closed");
+  assert.equal(start.ice,plan("mirror-lake.earthwork").protectedOld.terrainWaterRoadSha256);
+  assert(Math.abs(start.s-silver.sM)<.01);
+  log("original Silver berth, branch locked to stock",{s:start.s,cart:start.cart,owners:start.sceneOwners,ice:start.ice});
+  await by("board").tap();
+  const rider=await until(q=>q.phase==="ride"&&!q.collider,"Silver passenger");
+  await by("auto").tap();
+  const buttons=page.locator('#m02-rail-controls [data-m02-destination]');
+  await page.locator('#m02-rail-controls [data-m02-mode="AUTO"]').tap();
+  const visible=await buttons.evaluateAll(bs=>bs.map(b=>b.dataset.m02Destination));
+  const silverM=plan("silver-foothills.earthwork").measuredLengthM;
+  const shoreM=silverM+plan("north-ring.earthwork").measuredLengthM;
+  const turnout=shoreM+14,far=shoreM+bay.sM;
+  assert.deepEqual(visible,[silver.id,plan("north-ring.route").construction.stop.id,mirrorId,bay.id]);
+  log("signed original route",{visible,turnout,far,seat:rider.revision});
+  await page.locator('#m02-rail-controls [data-m02-destination="'+bay.id+'"]').tap();
+  const originTime=Date.now();let progress=originTime,position=start.s,previous=start.s,notified=originTime;
+  for(;;){
+    const q=await state();
+    if(q.phase!=="ride"||q.revision!==rider.revision||q.collider||q.blocker||report.faults.length||q.active!==owner||
+      q.link?.device.phase!=="closed"||!q.link.held||Math.abs(q.v)>3.101||q.s+.002<previous||q.fixed[1]>.052||
+      Date.now()-progress>20000||Date.now()-originTime>1800000){
+      log("blocked old original service",q);await capture("hold-stock");throw Error("old berth stopped "+q.s+" "+q.blocker);
+    }
+    assert.deepEqual(others(q),others(start));
+    if(q.s-position>.05){position=q.s;progress=Date.now();}
+    if(previous<turnout&&q.s>=turnout){
+      log("through normal locked turnout on original service",{s0:previous,s1:q.s,seat:q.revision,speed:q.v,queries:q.queries});
+      await capture("old-point");events.add("old-point");
+    }
+    if(Date.now()-notified>=24000){console.log("stock",q.s,q.v,q.queries);notified=Date.now();}
+    previous=q.s;
+    if(q.station===bay.id&&q.v===0){
+      assert(events.has("old-point")&&Math.abs(q.s-far)<.04&&q.queries>100);
+      report.motionM=q.s-start.s;report.linkM=0;
+      log("Float Bay, original service stop",{s:q.s,cart:q.cart,seat:q.revision,station:q.station,v:q.v,steps:q.fixed,queries:q.queries});
+      await capture("old-bay");break;
+    }
+    await hold(290);
+  }
+  await by("exit").tap();
+  const off=await until(q=>q.phase==="walk"&&q.ground&&q.collider,"dismount original service");
+  assert(Math.hypot(off.p[0]-bay.platform.center[0],off.p[2]-bay.platform.center[2])<.45);
+  log("Float Bay safe dismount",{p:off.p});
+ }else{
  const start=await until(q=>q.board&&q.ground&&q.station===bankId,"actual Jade bank berth");
  assert(start.link.held&&start.link.device.phase==="closed"&&!start.link.authorized&&start.bank&&start.ice);
  log("in private G world at the actual Jade platform",{s:start.s,cart:start.cart,owners:start.sceneOwners,markers:start.link.markers,bank:start.bank,lake:start.ice});await capture("station");
@@ -130,8 +205,8 @@ try{
     }
     if(seen&&q.v===0&&q.station===id){
       const trip={s:q.s,v:q.v,cart:q.cart,station:q.station,phase:q.phase,seat:q.revision,commands:key,fixed:q.fixed,
-        wheels:a.wheels,errorM:a.errorM,queries:q.queries,readbacks:a.lockedReads,pass:a.pass,back:a.back,oldJoints:a.oldJoints,pins:a.pins};
-      assert(q.fixed[1]<=.019168&&a.errorM<=.024&&a.wheels>10000&&a.oldJoints>0&&a.pins>0);
+        wheels:a.wheels,pointCasts:a.pointCasts,errorM:a.errorM,queries:q.queries,readbacks:a.lockedReads,pass:a.pass,back:a.back,oldJoints:a.oldJoints,pins:a.pins};
+      assert(q.fixed[1]<=.019168&&a.errorM<=.024&&a.wheels>10000&&a.pointCasts>700&&a.oldJoints>0&&a.pins>0);
       log(id+" arrived",trip);return q;
     }
     await hold(300);
@@ -143,13 +218,15 @@ try{
  assert(Math.abs(end.s-start.s)<.04&&Math.hypot(...start.cart.map((a,i)=>a-end.cart[i]))<.04);
  await by("points").tap();await until(q=>q.link?.device.phase==="closed"&&!q.link.ready,"normal stock locked");
  await by("exit").tap();const off=await until(q=>q.phase==="walk"&&q.ground&&q.collider,"physical dismount");
+ assert(off.p.every((x,i)=>Math.abs(x-start.p[i])<.30));assert.deepEqual(report.faults,[]);
+ report.motionM=Math.abs(start.s-north.s)+Math.abs(end.s-north.s);report.linkM=end.link.builtM;
+ log("retained original platforms and legacy save",{travel:report.motionM,seat:rider.revision,disembarked:off.p});
+ }
  const saved=await page.evaluate(({saveKey,candidateSlot})=>({old:localStorage.getItem(saveKey),normal:localStorage.getItem("windstars.u01-g-copy-v2."+saveKey),
    copy:localStorage.getItem(candidateSlot),lap:localStorage.getItem("windstars.u01-g-return-first-lap-copy-v2."+saveKey)}),{saveKey,candidateSlot});
  assert.equal(saved.old,JSON.stringify(fixture));assert.equal(saved.normal,JSON.stringify({...fixture,visits:["stock-G"]}));assert(saved.copy);assert.equal(saved.lap,null);
- assert(off.p.every((x,i)=>Math.abs(x-start.p[i])<.30));assert.deepEqual(report.faults,[]);
- report.result="PASS isolated dry G: Jade bank to Mirror north manual and named automatic return, not public or Android";
- report.saveIsolation="PASS ordinary and G/v2 copied slots unchanged; no write to first loop";
- report.motionM=Math.abs(start.s-north.s)+Math.abs(end.s-north.s);report.linkM=end.link.builtM;
- log("retained original platforms and legacy save",{travel:report.motionM,seat:rider.revision,disembarked:off.p});
+ report.result=chart?"PASS shared markers in private map and station index; not a ride":stock?"PASS original service Silver berth to Float Bay in intertie Web, no transfer or new mileage":"PASS isolated dry G: Jade bank to Mirror north manual and named automatic return, not public or Android";
+ report.saveIsolation="PASS ordinary and G/v2 copied slots unchanged; no write to first loop";assert.deepEqual(report.faults,[]);flush();
+
 }catch(e){report.error=String(e.stack??e);flush();throw e;}
 finally{await browser.close();}
