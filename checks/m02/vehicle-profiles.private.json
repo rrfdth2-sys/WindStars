@@ -1,0 +1,100 @@
+{
+  "schema": "windstars.m02.vehicle-profiles-private/1",
+  "status": "PASS_L0_L1_ONLY",
+  "base": "956b3e4f2dd5d075814fac5ee84b05275547cedb",
+  "sourceCommit": "89f3d1705dd076038c3fce45c531de62b09b0557",
+  "scope": "Independent M02 branch; no production host mounting, map placement, signed APK or physical device. Explicit vehicle motion preset in the sole existing fixed-step integrator; stock caller path unchanged.",
+  "sourceHashes": {
+    "profile": "d554a98c6994b3043905e2d5ab495bf5e4de776a1f2f0232ba32116952745841",
+    "rig": "2729d09006590c2d4d6673d87c0e4ff8790be2a6c42d47a2a83dbcdc95eeef1b",
+    "integrator": "bf76bcadac597245b382999ea260803aec97a2563951065d5c52d8403409c3e6",
+    "harness": "d156b5d8bec0979afc02e8af53f9366320f24c8f21efc778d9564b659760cdcc"
+  },
+  "tools": {
+    "node": "24.24.0",
+    "typescript": "5.9.3",
+    "three": "0.180.0",
+    "browser": "NOT RUN"
+  },
+  "legacy": {
+    "typeId": "trial.rail.cart.01",
+    "gaugeM": 1.06,
+    "longitudinalAxlePositionsM": [
+      -0.78,
+      0.78
+    ],
+    "bodySizeM": [
+      2.4,
+      1.24
+    ],
+    "unchangedInstances": "Live M02 identities continue to derive from their owning host/service; this type does not rename them.",
+    "motionComparison": "Default vs explicit previously frozen mine preset: state equality throughout 600 updates at 60 Hz; no base map or save rewrite."
+  },
+  "surfaceTrain": {
+    "typeId": "m02.vehicle.surface-passenger.01",
+    "units": [
+      "loco",
+      "coach"
+    ],
+    "lengthM": 8.36,
+    "unitCentresM": [
+      2.38,
+      -1.98
+    ],
+    "couplerGapM": 0.36,
+    "widthM": 1.76,
+    "gaugeM": 1.06,
+    "axis": "X longitudinal forward, Y up above rail frame, Z right",
+    "wheelAxles": 6,
+    "railHeadAboveRailFrameM": 0.206,
+    "coachDoorOffsetsM": [
+      [
+        -1.98,
+        0.766,
+        -0.88
+      ],
+      [
+        -1.98,
+        0.766,
+        0.88
+      ]
+    ],
+    "coachSeatCount": 4,
+    "halfOccupancyM": 4.52,
+    "stopBufferM": 0.28,
+    "requiredClearTrackEachEndFromParkM": 4.8,
+    "surveyedHalfWidthMinimumM": 1.28,
+    "surveyedClearHeightAboveRailMinimumM": 2.6,
+    "radiusMinM": 12,
+    "maxGrade": 0.08,
+    "maxBankDeg": 5,
+    "clearance": "Installation gate; per-hull real swept-volume and boarding deck acceptance still required, initially fail closed for underground, turntables and lifts."
+  },
+  "persistentPark": "Pure encode/decode contract returns new private key only; no live game read/write hook/system changes. Reject changed vehicle, profile, berth/route/revision, moving/braking unlock, rider/mechanical custody and undersized approaches.",
+  "partners": "Surface transfer prototype source survey s58.400m, platform top Y31.2318966 and centre-line length 16m communicated by M02 hub owner; no site approval claimed here.",
+  "R02": {
+    "originalBatchSHA256": "06cfbb640713d0f15a6ab4f7f1bdbd1c8d7a7494d781e6dd85ad9e3e5eba474b",
+    "intakeZipSHA256": "bfb3d9d7a55489dfdc9499bb52a74785d6b16cb87fc8345a9e91107365b397eb",
+    "declaredRights": "CC0 1.0 / project commercial rights declared by original package; prior independent intake scopes this to private evaluation, official admission HOLD.",
+    "reused": "Read/audited exact archives from Library. Only fixed LOD0 locomotive body may be bound; GLS loader saw multimaterial near geometry, default scene dual LOD, no donor wheels, no vendor rail. Existing compact mine cart kept.",
+    "coach": "Original enclosed coach whole asset HOLD: 1.435m source, composite shared wheel pivots and no certifiable hollow playable car from same source. Parametric private lighted, windowed coach with authored seat geometry; R02 source reserved.",
+    "originalsIntoRepo": false
+  },
+  "reproduction": [
+    "node_modules/.bin/tsc --noEmit --strict --target ES2022 --module ESNext --moduleResolution Bundler --skipLibCheck src/cartography/m02-passenger-preview.ts",
+    "R02_VEHICLES_ZIP=/private/original/WindStars_R02_Batch3_Vehicles.zip node --test tests/m02-vehicle-profiles.mjs"
+  ],
+  "tests": {
+    "typescript": "PASS",
+    "node": 7,
+    "pass": 7,
+    "fail": 0,
+    "skipped": 0,
+    "wholeGame": "NOT RUN",
+    "fullForgeConstruction": "NOT RUN",
+    "nativeRapierInstalledTrack": "NOT RUN",
+    "android": "NOT RUN",
+    "B25": "unchanged",
+    "signing": "NOT RUN"
+  }
+}
