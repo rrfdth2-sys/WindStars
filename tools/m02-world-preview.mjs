@@ -25,6 +25,8 @@ assert.equal(m.frontFiles,3,"wrong preflight facade context");
 assert.equal(m.web.sha256,expectedWeb,"wrong verified field build");
 const regional=railRecipe(expectedField);
 const g=process.env.WS_U01_G==="1",northBore=process.env.WS_M02_NORTH_BORE==="1",cleanScene=g||northBore;
+const passengerAuto=process.env.WS_M02_PASSENGER_AUTO_COLD==="1";
+if(passengerAuto)assert(process.env.WS_M02_PASSENGER==="1"&&!g&&!northBore,"auto/cold only in isolated passenger candidate");
 const cleanSeal="b5de759d07ade14caf8d92b6ad65337afbaf355716fd659b2b14836ff75a6ed7";
 const pinned=inventory(vetted);
 assert.equal(sha(enc(pinned)),expectedWeb,"changed authored resources or candidate folder");
@@ -132,7 +134,7 @@ try{
      inherited:sha(read("checks/m02/ridge-tide-link.handover.json")),
      harness:sha(read("tests/m02-shaft-touch.mjs")),android:"NOT RUN",test:"NOT RUN",publicRoute:false}}:{}),
    ...(regional?{regional}:{}),
-   ...(process.env.WS_M02_PASSENGER==="1"?{passenger:sha(read("studio/examples/m02/passenger-long-lab.candidate.json")),passengerApproaches:sha(read("studio/examples/m02/passenger-long-lab.approaches.json")),saveScope:"session-only-windstars.m02-passenger-long",publicRoute:false}:{}),
+   ...(process.env.WS_M02_PASSENGER==="1"?{passenger:sha(read("studio/examples/m02/passenger-long-lab.candidate.json")),passengerApproaches:sha(read("studio/examples/m02/passenger-long-lab.approaches.json")),saveScope:passengerAuto?"isolated-validated-berth-id-only":"session-only-windstars.m02-passenger-long",publicRoute:false}:{}),
    ...(process.env.WS_M02_RIDGE_LINK==="1"?{ridgeLink:sha(read("studio/examples/m02/ridge-link.candidate.json"))}:{}),
    ...(process.env.WS_M02_RIDGE_WEST==="1"?{ridgeWest:sha(read("studio/examples/m02/ridge-west.candidate.json"))}:{}),
    ...(g?{saveScope:shaftSite?"read-only-v2-to-u01-g-ridge-tide-shaft":process.env.WS_M02_RIDGE_LINK==="1"?"read-only-v2-to-u01-g-ridge-link":process.env.WS_M02_RIDGE_WEST==="1"?"read-only-v2-to-u01-g-ridge-west":process.env.WS_M02_DUAL_END_POCKETS==="1"?"read-only-v2-to-u01-g-dual-end":process.env.WS_M02_MIRROR_TRUNK_SHORE==="1"?"read-only-v2-to-u01-g-mirror-trunk-shore":process.env.WS_M02_SILVER_WEST_POCKET==="1"?"read-only-v2-to-u01-g-silver-west":process.env.WS_M02_MIRROR_TRUNK_POCKET==="1"?"read-only-v2-to-u01-g-mirror-trunk":coldInput?(process.env.WS_U01_RETURN_MOUTH_PILOT==="lap"?"read-only-v2-to-u01-g-return-first-lap":"read-only-v2-to-u01-g-return-cold"):gManual?"read-only-v2-to-u01-g-lift-optin":"read-only-v2-to-u01-g-v1",sceneryDerivative:cleanSeal}:process.env.WS_U01_V2_COPY==="1"?{saveScope:"read-only-v2-to-sandbox-v1"}:{}),
