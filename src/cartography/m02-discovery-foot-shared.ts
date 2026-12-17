@@ -64,7 +64,12 @@ type Part={id:string;p:number[];q:number[];size:number[]};
 export function mountDiscoveryFootPreview(scene:T.Scene,phys:Physics){
  const parts=assets.parts as Part[],root=new T.Group();root.name="m02.discovery.dry-foot.sealed";
  const material=new T.MeshLambertMaterial({color:0x565a61});
- const cube=new T.BoxGeometry(1,1,1),inst=new T.InstancedMesh(cube,material,parts.length+1);
+ const walk=import.meta.env.VITE_WS_M02_DISCOVERY_WALK_TEST==="1";
+ // In the private walk-only QA build remove just the entrance pane;
+ // car-edge cap, native rail buffers, and all remaining parts stay literal.
+ if(walk&&parts.filter(p=>p.id==="rail-cap-no-boarding").length!==1)
+   throw Error("Missing physical railway-side protection");
+ const cube=new T.BoxGeometry(1,1,1),inst=new T.InstancedMesh(cube,material,parts.length+Number(!walk));
  const handles=new Set<number>();
  const stamp=(i:number,{id,p,q,size}:Part)=>{
   const a=new T.Vector3(p[0],p[1],p[2]),b=new T.Quaternion(q[0],q[1],q[2],q[3]),c=new T.Vector3(size[0],size[1],size[2]);
@@ -75,8 +80,8 @@ export function mountDiscoveryFootPreview(scene:T.Scene,phys:Physics){
  for(const [i,p] of parts.entries())stamp(i,p);
  // Hold runtime access until the identity, cold start and all user controls
  // are proved in-browser. Real pane closes the exact visual hole in this phase.
- stamp(parts.length,{id:"original-portal-preview-closed",p:[(L+H)/2,(B+TOP)/2,Z],q:[0,0,0,1],size:[H-L+.03,TOP-B,.21]});
+ if(!walk)stamp(parts.length,{id:"original-portal-preview-closed",p:[(L+H)/2,(B+TOP)/2,Z],q:[0,0,0,1],size:[H-L+.03,TOP-B,.21]});
  inst.computeBoundingSphere();root.add(inst);scene.add(root);
  walkingGround.set(phys,handles);
- root.userData.portOpen=false;root.userData.newSaveIdentity=DISCOVERY_FOOT_ANCHOR;
+ root.userData.portOpen=walk;root.userData.newSaveIdentity=DISCOVERY_FOOT_ANCHOR;
 }
