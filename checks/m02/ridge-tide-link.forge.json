@@ -13,16 +13,18 @@
     "studio/examples/m02/silver-ridge.route.json": "4575829d42b1f5e907e7481d341862c3d6d603ab59cb23cff1e381ff77c0d8bd",
     "studio/examples/m02/silver-ridge.earthwork.json": "6f4f2e822186d2f44fc1de758a146deac5218f05c7d29280ccdf6d619ab469f8",
     "terrain": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
-    "recipe": "1a37764db842d9b8ed6da3f0f69a1866e11a59be1680d1ccf9f2ff5f1ed88f8d",
-    "generator": "a127b4c0a0f0bb2f2478c02e2d497c33e3f9cd82f28fb51e1702352971872b22",
+    "recipe": "9ebdecef0bc0073e75e5cd9e73df75dc8e262fac137c692b9e1ba487feefea77",
+    "generator": "67a1da3db15ca3d107e5537c8707d7c9693e43eb72700b3bfd3238d8f04b93ba",
     "longShaftSource": "004ee78d3b440c59f3dbebbaff0051c792e960c6",
+    "civil": "e85c10b64b401cb25a9d4533316b55c50121de843a9f9b65655917b1dd2f3417",
+    "nativeTest": "5eb6dc4b444d432aece5eb6061bc2069dd8f491bda66c808384db1fa13672edd",
     "base": "ce987757d1614483f9ab5bfb3b2e1a58fb045b00",
     "priorHolds": [
       "027e1fa90ffdd611676efbd29694e35ef2d5fb27",
       "15c6145758835549677285d3da7588979ed08ba6"
     ]
   },
-  "registeredFingerprint": "dc0b3104acd7b78aad76c0416402805fa7735ca532328c86e36545bb9e1a04f7",
+  "registeredFingerprint": "40efb5aeaa52383e0944555a13620744c369be19af7a176c4262f8d8926c634d",
   "contacts": {
     "lowerRun": "m02.tide-ledge.run",
     "stationingM": 9,
@@ -37,64 +39,64 @@
       "regionId": "m02.ridge-tide",
       "portId": "m02.ridge-tide.high.end",
       "revision": 1,
-      "fingerprint": "629c879a2ef3ea443ee90d5170762f960c74c2b5ab331d1674fedf9acdad5e35"
+      "fingerprint": "97a28093a5d0bc2541109cc4d8fd1ddb25d218fd9e073627e56f531509188f16"
     },
     "upperSeamM": 0,
-    "upperDot": 0.9999999999999999
+    "upperDot": 1
   },
   "ledge": {
     "id": "m02.ridge-tide.low",
     "layer": "L-2",
-    "lengthM": 18.180973936328876,
-    "minRadiusM": 6.248675696412001,
+    "lengthM": 28.308307585810986,
+    "minRadiusM": 6.249025215478836,
     "maxGrade": 0
   },
   "ridge": {
     "id": "m02.ridge-tide.high",
     "layer": "L0",
-    "lengthM": 70.9534961654058,
-    "minRadiusM": 6.394738539904571,
-    "maxGrade": 0.15729497145688368
+    "lengthM": 88.64203821503324,
+    "minRadiusM": 7.671311348626119,
+    "maxGrade": 0.1536594176008755
   },
-  "newFixedLeadM": 89.13447010173468,
+  "designedLeadM": 116.95034580084422,
   "isolatedShaft": {
     "center": [
-      -96.32887230346027,
+      -95.87169647190169,
       -25.936,
-      -179.31270024814853
+      -169.01620247256037
     ],
     "forward": [
-      0.30901699437494745,
+      0.17364817766693041,
       0,
-      0.9510565162951535
+      0.984807753012208
     ],
-    "riseM": 58.994309762734936,
+    "riseM": 58.43519482333088,
     "sections": 8,
     "ordinary24mDefaultDenied": true,
     "serializedGrantDenied": true,
     "gaugeM": 1.06
   },
   "stats": {
-    "lower": 4809,
+    "lower": 7455,
     "shaft": 3519,
-    "upper": 18648,
+    "upper": 23310,
     "lowerPierGapM": 0.19073173384514308,
-    "minOldWalkM": 4.029756704695142,
-    "minPlantProxyM": 0.21356578764788392,
-    "minSurfaceCoverAboveOldCaveM": 47.33547719997247,
-    "shaftRockLowM": 26.06166962701245,
-    "shaftRockHighM": 31.8092398968275,
-    "maxRawCutM": 0.35695247188058005,
-    "maxFillM": 3.202498726098508
+    "minOldWalkM": 4.029798439337293,
+    "minPlantProxyM": 0.7088740991492217,
+    "minSurfaceCoverAboveOldCaveM": 49.315022917873605,
+    "shaftRockLowM": 29.86093173177064,
+    "shaftRockHighM": 32.55240753703268,
+    "maxRawCutM": 0.6219556855508137,
+    "maxFillM": 3.9401798646761286
   },
   "rejectedFirstArc": {
     "stationingM": 4.6,
     "signedPierGapM": -0.4579340763884905
   },
   "alternatives": {
-    "continuousRampMinimumPlanM": 368.71443601709336,
+    "continuousRampMinimumPlanM": 365.21996764581803,
     "stackedAtMost8mMinStages": 8,
-    "reason": "Single long lab shaft has one transfer; 8-stage landings and a 368m ramp need separate dry pockets, not assumed."
+    "reason": "Single long lab shaft has one transfer; 8-stage landings and an extended ramp need separate dry pockets, not assumed."
   },
   "counts": {
     "publicStationsAdded": 0,

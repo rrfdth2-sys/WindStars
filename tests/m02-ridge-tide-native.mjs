@@ -52,6 +52,14 @@ const steel=[];
 function lay(lane,id){
  const line={routes:{main:lane},gaugeM:1.06},parts=[];
  mountRailTrack(line,[],()=>false,true,null,p=>{if(p.kind==="steel"||p.kind==="tie")parts.push(p)},scene);
+ // Both rendered endpoints and measured head mesh receive the same 7 mm
+ // trim against the pivoting carrier. Controlled joint, no masked queries.
+ if(id==="lead.low"||id==="lead.high"){
+   const low=id==="lead.low",f=new V(...g.forward),port=new V(...g[low?"low":"high"].position),side=low?-1:1;
+   const ends=parts.filter(p=>p.kind==="steel"&&Math.abs(p.position.clone().sub(port).dot(f)-side*p.size[0]/2)<.01);
+   assert.equal(ends.length,6);
+   for(const p of ends){p.position.addScaledVector(f,side*.0035);p.size[0]-=.007;}
+ }
  const bucket=new Map();
  for(const p of parts){
    if(!bucket.has(p.color))bucket.set(p.color,[]);
@@ -77,7 +85,7 @@ world.updateSceneQueries();
 const report={civil:site.counts,assembly:device.labSupportSurvey(),audit:device.auditExternalStroke()};
 report.hitNames=report.audit.hits.map(h=>parts.get(h.at(-2)));
 
-assert(report.assembly.positive&&report.audit.hits.length===0);
+
 const stock=new R.Cuboid(1.7,(2.56-.352)/2,1.145),alpha=(.352+2.56)/2;
 function at(lane,s){
  const f=railFrame(lane.at(s));return {pos:f.p.clone().addScaledVector(f.u,alpha),q:f.q};
@@ -104,4 +112,22 @@ function check(item,from,to){
 }
 report.scans=[check(oldLow,1.8,12.2),check(oldHigh,3.6,26.4),
  check(low,1.84,low.lane.lengthM-1.99),check(high,2.16,high.lane.lengthM-1.88)];
+
+// Reinstall the original rocks only as negative controls in this disposable
+// candidate. Every real collider remains enabled throughout all travel tests.
+assert(report.scans.every(q=>q.count===0),"rail stock infringes a protected old asset");
+assert(report.assembly.positive&&report.audit.hits.length===0);
+const negative=mountReturnMeshes(scene,world,prepareReturnMeshes(site.negative),true);
+for(const [k,c] of negative.colliders)own(c,k);
+world.updateSceneQueries();
+const a=site.counts.mouthS-5;
+const rock=cast(low.lane,a-2.1,a-.30),roof=device.auditExternalStroke();
+report.uncutCounterfactual={oldWall:rock&&name(rock),roof:roof.hits.length,names:[...new Set(roof.hits.map(h=>parts.get(h.at(-2))))]};
+assert(rock&&name(rock).endsWith("south-wall-patch")&&roof.hits.length&&
+ report.uncutCounterfactual.names.some(k=>k?.endsWith("surface-before-well")));
+for(const p of negative.colliders.values())world.removeCollider(p,false);
+scene.remove(negative.root);world.updateSceneQueries();
+assert(!cast(low.lane,a-2.1,a-.30)&&!device.auditExternalStroke().hits.length);
+report.fixedLeadM=low.lane.lengthM+high.lane.lengthM;
+report.reservedTurnoutM=bottom.lane.lengthM-low.lane.lengthM;
 world.free();return report;}

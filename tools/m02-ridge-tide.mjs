@@ -25,6 +25,7 @@ assert.equal(sha(field),manifest.terrain);
 for(const [p,d] of Object.entries(files))assert.equal(sha(p),d,"stale substrate: "+p);
 const districts=json(field),src={...files,terrain:manifest.terrain,recipe:sha(recipePath),generator:sha("studio/forge/m02-shaft-leads.ts"),
  longShaftSource:"004ee78d3b440c59f3dbebbaff0051c792e960c6",
+ civil:sha("studio/forge/m02-shaft-civil.mjs"),nativeTest:sha("tests/m02-ridge-tide-native.mjs"),
  base:"ce987757d1614483f9ab5bfb3b2e1a58fb045b00",priorHolds:["027e1fa90ffdd611676efbd29694e35ef2d5fb27","15c6145758835549677285d3da7588979ed08ba6"]};
 globalThis.location={search:"?studio=2"};
 globalThis.sessionStorage={getItem:()=>JSON.stringify({districts,id:"creekwind",start:districts.find(p=>p.id==="creekwind").start})};
@@ -127,12 +128,12 @@ try {
    contacts:{lowerRun:tide.runs[0].id,stationingM:pair.takeoffM,reverse:true,
     upperPort:railPortPin(west),upperLeadPort:railPortPin(newEnd),
     upperSeamM:dist(west.position,newEnd.position),upperDot:dot(west.forward,newEnd.forward)},
-   ledge:describe(bottom),ridge:describe(surface),newFixedLeadM:total,
+   ledge:describe(bottom),ridge:describe(surface),designedLeadM:total,
    isolatedShaft:{center:g.center,forward:g.forward,riseM:plan.riseM,sections:plan.sections.length,
     ordinary24mDefaultDenied:true,serializedGrantDenied:true,gaugeM:plan.gaugeM},
    stats,rejectedFirstArc:{stationingM:4.6,signedPierGapM},
    alternatives:{continuousRampMinimumPlanM:plan.riseM/.16,stackedAtMost8mMinStages:Math.ceil(plan.riseM/8),
-    reason:"Single long lab shaft has one transfer; 8-stage landings and a 368m ramp need separate dry pockets, not assumed."},
+    reason:"Single long lab shaft has one transfer; 8-stage landings and an extended ramp need separate dry pockets, not assumed."},
    counts:{publicStationsAdded:0,grantedLinks:0,serviceM:0,loopsAdded:0},
    scope:"No donor modified; isolated cartography/Forge, not a network grant or game ride.",
    unverified:["S43 toe installation and switch interlocks","loaded branch crossing","world deployment","manual/automatic Web","Android"]};

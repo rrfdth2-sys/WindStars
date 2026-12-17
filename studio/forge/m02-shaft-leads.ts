@@ -6,7 +6,7 @@ import {checkLoadedLiftPortPair} from "../../src/cartography/rail-lift";
 import type {RailRegionSpec} from "../../src/cartography/rail-region";
 type Plan={
   id:string; takeoffM:number; lowerRadiusM:number; exitDeg:number; lowerFlatM:number;
-  upperFlatM:number; firstRadiusM:number; mainRadiusM:number; profile:[number,number][];
+  departM:number; upperFlatM:number; firstRadiusM:number; mainRadiusM:number; profile:[number,number][];
 };
 type PairSource=Pick<RailRegionSpec["runs"][number],"id"|"edges"|"layer"|"gaugeM">;
 type V2=[number,number];
@@ -55,7 +55,7 @@ export function buildShaftLeads(low:PairSource,high:PairSource,recipe:Plan){
  const {id,takeoffM,lowerRadiusM:r,exitDeg,lowerFlatM,upperFlatM:d,firstRadiusM:r0,mainRadiusM:r1}=recipe;
  check(low.gaugeM===1.06&&high.gaugeM===1.06&&low.layer!==high.layer&&
    Math.min(r,r0,r1)>=6&&Math.max(r,r0,r1)<=60&&exitDeg>=50&&exitDeg<=125&&
-   Math.min(lowerFlatM,d)>=4.8&&Math.max(lowerFlatM,d)<=25,"geometry or donor");
+   recipe.departM>5&&recipe.departM<35&&Math.min(lowerFlatM,d)>=4.8&&Math.max(lowerFlatM,d)<=25,"geometry or donor");
  const lowerSource=compileFixedRailLane("main",low.edges,.16,6,0);
  const upperSource=compileFixedRailLane("main",high.edges,.16,6,0);
  check(takeoffM>=6.4&&takeoffM<=lowerSource.lengthM-3.6,"points window");
@@ -68,12 +68,13 @@ export function buildShaftLeads(low:PairSource,high:PairSource,recipe:Plan){
  // Surface end feeds a clockwise arc, common tangent and anticlockwise return,
  // rather than putting both landings on the same face of the carrier.
  const P=xy(ridge.position),begin=heading(ridge.tangent)+PI,end=psi+PI;
- const Q=pt(exit,psi,d),a=pt(P,begin-PI/2,r0),b=pt(Q,end+PI/2,r1);
+ const Q=pt(exit,psi,d),a=pt(pt(P,begin,recipe.departM),begin-PI/2,r0),b=pt(Q,end+PI/2,r1);
  const dx=b[0]-a[0],dz=b[1]-a[1],gap=hypot(dx,dz);
  check(gap>r0+r1+.01,"no common tangent");
  const beta=atan2(dz,dx)-asin((r0+r1)/gap);
  check(beta<begin&&beta<end&&end-beta<2*PI,"invalid winding");
  const top=pen(P,begin);
+ top.advance(recipe.departM*.40);top.advance(recipe.departM*.60);
  top.turn(r0,beta);top.advance(Math.sqrt(gap**2-(r0+r1)**2));top.turn(r1,end);top.advance(d);
  const knots:[number,number][]=[...recipe.profile,[top.length-d-2,-.11],[top.length-d,0]];
  const h=profile(ridge.position[1],knots),y1=h(top.length)[0];
