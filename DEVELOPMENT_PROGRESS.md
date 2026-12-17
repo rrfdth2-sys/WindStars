@@ -575,3 +575,7 @@ or an Android benchmark. Old-map B24 geometry and storage untouched.
 
 - tools/m02-jade-mirror-preview.mjs 使用可复核的矿区现场、首环和镜月服务输入，独立 Web 入口实装 258.493 m 实轨、双端转辙机与玉谷西岸至镜月湖的同车运行权。原车持有车辆状态，旧镜月车辆留在南麓；北岸共线段独占，转辙及原口实际锁止后才可交权。候选只读合成档，独立标识，原入口可回滚，不签发。
 - 类型检查通过，生产站口启动、触屏上车和联动开通已观测；tests/m02-jade-mirror-world-touch.mjs 实车全程、恢复原路、浮岛湾和 Android 均待回执。此前累计贯通站和闭环暂不变。
+
+### 2026-12-17 M02 | 玉谷西岸—镜月湖 · 原线保护补验
+
+- 双端转辙机实物闭锁于原线路时，原镜月北岸至浮岛湾停车点（s3.60 至 s39.412）及原 deep-hollow（s1.80 至 s19.275）双向 5,764 次车体检查未卡车，11,528 个原钢轨专属采样最大误差 0.768 mm，原两处四方向占用时均拒绝换线。node tests/m02-jade-mirror-points.mjs <districts.json> <return-closed.json> --stock；checks/m02/jade-mirror-stock-window.native.json。属于局部 L1，不能折算为新通车里程、站点或完整实驾。

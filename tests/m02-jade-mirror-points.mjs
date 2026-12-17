@@ -63,6 +63,68 @@ const o=compileIntertieAlignment(plan,m.map,extension,src.sections.map(q=>({owne
  const {mountIntertiePoints}=await load("m02-intertie-switch");
  const world=new R.World({x:0,y:-9.81,z:0}),scene=new T.Scene();
  const inter=mountIntertiePoints(scene,world,lane,geometry,plan.id);
+ // Maintenance assurance for both *old* roads with the actual disengaged
+ // tongue bodies, throw bars and pin cylinders. This is not a traffic permit.
+ if(process.argv[4]==="--stock"){
+   const {mountRailTrack}=await load("rail-fixed-track");
+   const {mountMeasuredRunningHeads}=await load("m02-measured-heads");
+   const {mountM02Earthwork}=await load("m02-earthwork-mount");
+   const {prepareReturnMeshes,mountReturnMeshes}=await load("m02-return-shared-mesh");
+   const headsA=new Set(),headsB=new Set(),old=new Set();
+   const beds=mountM02Earthwork(scene,{world},earth.strips,m.map.stops);
+   assert(beds.supports.size);
+   world.forEachCollider(c=>old.add(c.handle));
+   const stock={id:m.map.id,gaugeM:1.06,homeM:3.6,routes:{main:lake,siding:lake},switchM:lake.lengthM};
+   const tracks=[];
+   mountRailTrack(stock,[],()=>false,true,null,p=>{if(p.kind!=="support")tracks.push(p);},scene);
+   mountMeasuredRunningHeads(world,stock,tracks);
+   world.forEachCollider(c=>{if(!old.has(c.handle))headsA.add(c);});
+   assert.equal(headsA.size,lake.edges.length);
+   const roles=new Set(['rail-head','running-head','run-head']);
+   for(const parts of stage.partGroups){
+      const ids=parts.filter(p=>roles.has(p.role)).map(p=>p.id);
+      const mount=mountReturnMeshes(scene,world,prepareReturnMeshes(parts),true,new Map(ids.map(id=>[id,[192,16,192]])),true);
+      for(const id of ids)headsB.add(mount.colliders.get(id));
+   }
+   assert(headsB.size>=2);
+   world.updateSceneQueries();
+   const shape=new R.Cuboid(1.70,(2.56-.352)/2,1.145);
+   const pose=f=>f.p.clone().addScaledVector(f.u,(.352+2.56)/2);
+   const up=new T.Vector3(0,1,0),down=up.clone().negate();
+   function check(track,heads,lo,hi) {
+     const n=Math.ceil((hi-lo)/.037);
+     let rays=0,casts=0,maxErrorM=0;
+     for(const sign of [1,-1]){
+       const pos=i=>sign===1?lo+(hi-lo)*i/n:hi-(hi-lo)*i/n;
+       for(let i=1;i<=n;i++){
+          const s=pos(i),a=railFrame(track.at(pos(i-1))),b=railFrame(track.at(s));
+          const blocked=world.castShape(pose(a),a.q,pose(b).sub(pose(a)),shape,.022,1,true);
+          assert(!blocked,"Old stock road blocked at "+s+" by "+blocked?.collider?.handle);casts++;
+          assert(!world.intersectionWithShape(pose(b),b.q,shape));casts++;
+          for(const offset of [-.78,.78])for(const side of [-.53,.53]){
+             const f=railFrame(track.at(s+offset)),origin=f.p.clone().addScaledVector(f.right,side).addScaledVector(up,.38);
+             const probe=world.castRayAndGetNormal(new R.Ray(origin,down),.29,true,undefined,undefined,undefined,undefined,h=>heads.has(h)&&inter.valid(h));
+             assert(probe&&probe.normal.y>.92,"No stock rail at "+(s+offset));
+             maxErrorM=Math.max(maxErrorM,Math.abs(probe.timeOfImpact-.174));rays++;
+          }
+       }
+     }
+     assert(maxErrorM<=.024);
+     return {lo,hi,rays,casts,maxErrorM};
+   }
+   const r=inter.view();
+   assert(r.phase==="closed"&&!r.ready&&r.readings.every(q=>q.ready&&!q.steel));
+   const stockTrips=[check(lake,headsA,m.map.stops[0].sM,m.map.stops.at(-1).sM),check(west,headsB,1.8,west.lengthM-1.8)];
+   const incursion=[];
+   for(const [id,track,s] of [[0,lake,plan.start.chainM],[1,west,plan.end.chainM]]){
+      for(const sign of [1,-1]){
+         const f=railFrame(track.at(s+sign*1.04)),q=world.createCollider(R.ColliderDesc.cuboid(1.70,1.104,1.145).setRotation(f.q).setTranslation(...pose(f).toArray()));
+         world.updateSceneQueries();assert(!inter.request(true,[q],true));incursion.push({id,sign});
+         world.removeCollider(q,false);
+      }
+   }
+   console.log(JSON.stringify({scope:"L1 stock envelope at both closed intertie turnouts, no trunk traffic claim",source:sha(config),route:survey.fingerprint,stockTrips,incursion,productionWeb:"NOT RUN",android:"NOT RUN"},null,2));
+ }else{
  const witness=world.createCollider(R.ColliderDesc.cuboid(1.70,1.10,1.145).setTranslation(...o.measuredRoute.at(3.6).position));
  const at=i=>railFrame(lane.at(i));
  const add=(s)=>world.createCollider(R.ColliderDesc.cuboid(1.70,1.1,1.145).setTranslation(...at(s).p.toArray()));
@@ -99,5 +161,6 @@ const o=compileIntertieAlignment(plan,m.map,extension,src.sections.map(q=>({owne
  console.log(JSON.stringify({scope:"L1 native, two movable turnouts; not combined traffic",route:survey.fingerprint,source:sha(config),
    sM:[o.northM,o.hollowM,o.jadeM],stations:o.spec.stops,chainM:o.spec.stops[1].sM-o.spec.stops[0].sM,
    bladeLengthM:inter.heelM,cycles,sealed,occupied:2,negatives,android:"NOT RUN"},null,2));
+ }
  world.free();
 }finally{await app.close()}
