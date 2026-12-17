@@ -88,6 +88,10 @@ if(!["","1"].includes(ridgeWest)||ridgeWest&&(!dualEnd||!regional||manualGLift||
    createHash("sha256").update(readFileSync("studio/examples/m02/ridge-west.candidate.json"))
    .digest("hex")!=="7a7890c0215b305e7341af301377f332f3f8955702f3e585cfb0a2bef82b92d1"))
   throw Error("Ridge continuation needs exact registered dual-end candidate and sealed extension");
+const discovery=process.env.WS_M02_DISCOVERY??"";
+if(!["","1"].includes(discovery)||discovery&&(
+ !dual||!joint||!regional||process.env.WS_U01_V2_COPY!=="1"||process.env.WS_U01_G!=="1"||process.env.WS_U01_G_MANUAL_LIFT))
+ throw Error("Discovery requires an explicit sealed private G world");
 const ridgeLink=process.env.WS_M02_RIDGE_LINK??"";
 if(!["","1"].includes(ridgeLink)||ridgeLink&&(!ridgeWest||
    createHash("sha256").update(readFileSync("studio/examples/m02/ridge-link.candidate.json")).digest("hex")!=="d56f747bc5aaaae62b720e12dc212d2d62d108e5c8c6fba9d820e338d67a0584"||
@@ -223,6 +227,7 @@ export default defineConfig({
     'import.meta.env.VITE_WS_U01_WEST_REV2_INSPECT':JSON.stringify(westInspect),
     'import.meta.env.VITE_WS_M02_MIRROR_TRUNK_SHORE':JSON.stringify(mirrorShore),
     'import.meta.env.VITE_WS_M02_DUAL_END_POCKETS':JSON.stringify(dualEnd),
+    'import.meta.env.VITE_WS_M02_DISCOVERY':JSON.stringify(discovery),
     'import.meta.env.VITE_WS_M02_RIDGE_LINK':JSON.stringify(ridgeLink),
     'import.meta.env.VITE_WS_M02_RIDGE_WEST':JSON.stringify(ridgeWest),
     'import.meta.env.VITE_WS_M02_SILVER_WEST_POCKET':JSON.stringify(silverWest),
