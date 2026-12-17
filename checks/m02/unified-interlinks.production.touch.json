@@ -1,0 +1,208 @@
+{
+  "schema": "windstars.m02.unified-touch/1",
+  "status": "PASS_EXACT_UNIFIED_WEB_REPRESENTATIVE_TOUCH",
+  "source": {
+    "files": 90,
+    "bytes": 26145039,
+    "sha256": "2c9e607463f9f18ea40f608fd05b21879d2e890d9a0eb41cc5b819c504ddd4a7"
+  },
+  "harness": "348690daae0fc268c50f3fd02bd1700e603234d5764bcb1b40f1011032d3f414",
+  "scope": "Representative native touch at both mechanical entries. Not both full drives or cross-service transfer.",
+  "android": "NOT RUN",
+  "checks": [
+    {
+      "label": "jade opening exact production"
+    },
+    {
+      "label": "jade old saves before",
+      "preserved": [
+        "6eae24020e019d32722d0e5dd18b35b199ad93906e784c2f8a2a722c64480b2b",
+        "89a53a9680b7b3cf8ee4a2ab1289b0bc869811b4422b4910e933152b702b7787",
+        "d1aa51b65c959c4ed24259295c7260834208811a624fb6ba9433e2590cedcbc8",
+        "953b565e1c0ad46cfcf7ade294dea47e02df1459fc3bd8654e0f129cdf0ab799",
+        "70179b7b22ab97e84e8381e9f14eeb6be53d410eec15166496ac53acd6ba2667",
+        "1ca51d4024cbc0b78c66fd152eda77381770ce2a8631837195fe5c800072025f",
+        "3f42885a118eddb4080b2e7a3401842ce3c100cdd5cd6cf96c449427aacd56a9"
+      ],
+      "candidate": "f1403f316a60ff49617f67b8b661bfb2d716fcb8d4f7875b0e51be5c085ae3c4"
+    },
+    {
+      "label": "jade boarding and shared map",
+      "owner": "m02.jade-mirror.intertie.passage",
+      "s": 372.63728,
+      "station": "m02.jade-west-return.bank",
+      "paint": [
+        9,
+        106,
+        2
+      ],
+      "otherTrains": [
+        [
+          "m02.silver-foothills",
+          3.6,
+          0,
+          0
+        ],
+        [
+          "m02.ridge-tide",
+          1.8000000000000007,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "label": "jade real commanded entry",
+      "owner": "m02.jade-mirror.intertie.passage",
+      "before": 372.63728,
+      "after": 366.30357,
+      "spatialQueries": 3161,
+      "physicalLock": {
+        "phase": "open",
+        "goal": 1,
+        "s": 1,
+        "bolt": 1,
+        "readings": [
+          {
+            "seated": true,
+            "locked": true,
+            "ready": true,
+            "steel": true
+          },
+          {
+            "seated": true,
+            "locked": true,
+            "ready": true,
+            "steel": true
+          }
+        ],
+        "ready": true
+      },
+      "vehicleOwner": "m02.jade-mirror.intertie.passage",
+      "otherTrains": [
+        [
+          "m02.silver-foothills",
+          3.6,
+          0,
+          0
+        ],
+        [
+          "m02.ridge-tide",
+          1.8000000000000007,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "label": "jade old saves after",
+      "preserved": [
+        "6eae24020e019d32722d0e5dd18b35b199ad93906e784c2f8a2a722c64480b2b",
+        "89a53a9680b7b3cf8ee4a2ab1289b0bc869811b4422b4910e933152b702b7787",
+        "d1aa51b65c959c4ed24259295c7260834208811a624fb6ba9433e2590cedcbc8",
+        "953b565e1c0ad46cfcf7ade294dea47e02df1459fc3bd8654e0f129cdf0ab799",
+        "70179b7b22ab97e84e8381e9f14eeb6be53d410eec15166496ac53acd6ba2667",
+        "1ca51d4024cbc0b78c66fd152eda77381770ce2a8631837195fe5c800072025f",
+        "3f42885a118eddb4080b2e7a3401842ce3c100cdd5cd6cf96c449427aacd56a9"
+      ],
+      "candidate": "d3ecfb4b286d0f3dcce34086f97a75bbf91f21ae156ec0c96b4dbdaad0c3d2c3"
+    },
+    {
+      "label": "tide opening exact production"
+    },
+    {
+      "label": "tide old saves before",
+      "preserved": [
+        "4684a1104f99cc22c3b8d87650e96270752eed1a6337dd8d7810788ce0fb5320",
+        "89a53a9680b7b3cf8ee4a2ab1289b0bc869811b4422b4910e933152b702b7787",
+        "d1aa51b65c959c4ed24259295c7260834208811a624fb6ba9433e2590cedcbc8",
+        "953b565e1c0ad46cfcf7ade294dea47e02df1459fc3bd8654e0f129cdf0ab799",
+        "d8d54574967ffa04a4dcfde83467bbb7182d299486602503c1482a5e911d98d0",
+        "20a8e36a695fd93d31ffac9cc225a7e2022ca81d8aa5ba59e73b1e2bfe55eac7",
+        "dae297829391aa8cfed18da0c4b170a72fdf6f07781f8c17d50adc08bc7d1095"
+      ],
+      "candidate": "37cca6c34753a54da3cc24ac993d09026743b02f40fb540e6b6bcc79d75e86ea"
+    },
+    {
+      "label": "tide boarding and shared map",
+      "owner": "m02.ridge-tide",
+      "s": 1.8,
+      "station": "m02.tide-ledge.b",
+      "paint": [
+        2,
+        3,
+        1
+      ],
+      "otherTrains": [
+        [
+          "m02.silver-foothills",
+          3.6,
+          0,
+          0
+        ],
+        [
+          "m02.jade-mirror.intertie.passage",
+          372.6372808898723,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "label": "tide real commanded entry",
+      "owner": "m02.ridge-tide",
+      "before": 2.55,
+      "after": 6.0528,
+      "spatialQueries": 2871,
+      "physicalLock": {
+        "selected": "west",
+        "pending": null,
+        "authorized": true,
+        "stage": "dock",
+        "real": {
+          "moving": false,
+          "locked": "west",
+          "seated": "west",
+          "occupied": false,
+          "proved": true
+        },
+        "denied": 0
+      },
+      "vehicleOwner": "m02.ridge-tide.loaded",
+      "otherTrains": [
+        [
+          "m02.silver-foothills",
+          3.6,
+          0,
+          0
+        ],
+        [
+          "m02.jade-mirror.intertie.passage",
+          372.6372808898723,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "label": "tide old saves after",
+      "preserved": [
+        "4684a1104f99cc22c3b8d87650e96270752eed1a6337dd8d7810788ce0fb5320",
+        "89a53a9680b7b3cf8ee4a2ab1289b0bc869811b4422b4910e933152b702b7787",
+        "d1aa51b65c959c4ed24259295c7260834208811a624fb6ba9433e2590cedcbc8",
+        "953b565e1c0ad46cfcf7ade294dea47e02df1459fc3bd8654e0f129cdf0ab799",
+        "d8d54574967ffa04a4dcfde83467bbb7182d299486602503c1482a5e911d98d0",
+        "20a8e36a695fd93d31ffac9cc225a7e2022ca81d8aa5ba59e73b1e2bfe55eac7",
+        "dae297829391aa8cfed18da0c4b170a72fdf6f07781f8c17d50adc08bc7d1095"
+      ],
+      "candidate": "4d351d705c91dad74f68a981badf804682b515547762714fea2dd5a2db359fe6"
+    }
+  ],
+  "faults": [],
+  "screens": {
+    "jade-map": "589f63f0ef23d57b62ad3907fd60724ccfeefcde7ed4ab54204a1d6937deda38",
+    "jade-physical-entry": "77090a861366dbe8fdc156531780fca8340c09a59d4102a6e026a973250d7bb4",
+    "tide-map": "8af36512b0342f6277f543c041eb35a15f68733b8629dd56e68d718275b66696",
+    "tide-physical-entry": "6e6b80a8cbf49f9e834f1b3404495c149d5cc4d4f95dc0149d19f345176f5b40"
+  }
+}

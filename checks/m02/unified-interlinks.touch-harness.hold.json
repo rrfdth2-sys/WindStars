@@ -1,0 +1,20 @@
+{
+  "schema": "windstars.m02.unified-touch/1",
+  "status": "HOLD",
+  "source": {
+    "files": 90,
+    "bytes": 26145039,
+    "sha256": "2c9e607463f9f18ea40f608fd05b21879d2e890d9a0eb41cc5b819c504ddd4a7"
+  },
+  "harness": "3a9202273875398bc4b5f34620a36a2289cacd07080270efcf74731e514a81ba",
+  "scope": "Representative native touch at both mechanical entries. Not both full drives or cross-service transfer.",
+  "android": "NOT RUN",
+  "checks": [
+    {
+      "label": "jade opening exact production"
+    }
+  ],
+  "faults": [],
+  "screens": {},
+  "error": "locator.textContent: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#loading')\u001b[22m\n\n    at check (/tmp/ws-m02-unified-interlinks/tests/m02-unified-touch.mjs:98:105)\n    at async file:///tmp/ws-m02-unified-interlinks/tests/m02-unified-touch.mjs:141:2"
+}
