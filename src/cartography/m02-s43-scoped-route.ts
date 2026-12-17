@@ -9,6 +9,7 @@ import type {RailProbe} from "./rail-cart";
 type Lane=RailLine["routes"]["main"];
 export type S43Side="main"|"west";
 export const s43GuardM=1.7;
+export const s43RequestWindowM=1.0;
 export const s43ClosedTestCapMps=1.15;
 export type S43Observation=Readonly<{
   tick:number;vehicleId:string;cartM:number;speedMps:number;brakeHeld:boolean;
@@ -27,6 +28,25 @@ type Scope={
 };
 const finite=(n:number)=>typeof n==="number"&&Number.isFinite(n);
 const sides=["main","west"] as const;
+/** Merely distinguishes a guarded approach marker from a valid request.
+ * It never changes the switch, movement bounds or brake authority. */
+export function classifyS43AutomaticMarker(q:{
+  joinM:number;vehicle:string;s:number;v:number;dry:boolean;blocker:string|null;
+  selected:S43Side;pending:S43Side|null;authorized:boolean;observation:S43Observation;
+}, beforeLeadClear:(a:number,b:number)=>boolean):"hold"|"creep"|"request" {
+  const n=q.observation,lead=q.joinM-s43GuardM,distance=lead-q.s;
+  if(!q.dry||q.blocker!=="s43.stop-select"||q.selected!=="main"||q.pending!==null||!q.authorized||
+     !Number.isSafeInteger(n.tick)||n.tick<=0||n.vehicleId!==q.vehicle||
+     !finite(distance)||!finite(q.v)||q.v<0||q.s!==n.cartM||q.v!==n.speedMps||
+     n.locked!=="main"||n.seated!=="main"||!n.railProved||n.moving||n.occupied||
+     distance<0)return "hold";
+  if(distance<=s43RequestWindowM)return q.v===0&&n.brakeHeld?"request":"hold";
+  // Do not override a farther event or a genuine obstruction. This .30m
+  // sample ends before the original protected 1.70m guard, and even a full
+  // creep request still passes the cart's original braking/final sweeps.
+  if(distance>1.25||q.v>.30||!beforeLeadClear(q.s,q.s+.30))return "hold";
+  return "creep";
+}
 export function makeS43ScopedRoute(s:Scope){
   if(!s.vehicleId||![s.joinM,s.testEndM,s.carrierEndM].every(finite)||s.joinM<2*s43GuardM||
     s.carrierEndM<=0||s.west.lengthM<s.testEndM-s.joinM||s.testEndM<=s.joinM+s.carrierEndM+s43GuardM||
@@ -63,7 +83,7 @@ export function makeS43ScopedRoute(s:Scope){
   function command(side:S43Side){
     const q=refresh();
     if(!q||!sides.includes(side)||pending||owned||q.vehicleId!==s.vehicleId||q.occupied||q.moving||
-      q.speedMps!==0||!q.brakeHeld||q.cartM>lead||lead-q.cartM>1.0)return false;
+      q.speedMps!==0||!q.brakeHeld||q.cartM>lead||lead-q.cartM>s43RequestWindowM)return false;
     if(side===selected&&q.railProved&&q.seated===side&&q.locked===side)return true;
     if(!s.nativeThrow(side))return false;
     pending=side;return true;

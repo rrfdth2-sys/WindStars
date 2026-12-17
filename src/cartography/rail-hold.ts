@@ -23,7 +23,7 @@ export function holdIntent(){
 }
 
 // Requests the existing command port and never writes arc length or velocity.
-export function createHoldDriver(cart:Cart, retreat?:(v:ReturnType<Cart["view"]>, sign:-1|1)=>boolean){
+export function createHoldDriver(cart:Cart, retreat?:(v:ReturnType<Cart["view"]>, sign:-1|1)=>boolean,guardedForwardRestart?:(v:ReturnType<Cart["view"]>)=>boolean){
   let dwell=0,parking=false,staged:Direction=0,obstacleLock=false;
   let label:"COAST"|"DRIVE"|"REVERSAL_BRAKE"|"DWELL"|"PARK"|"SAFETY"="PARK";
   return {
@@ -36,7 +36,7 @@ export function createHoldDriver(cart:Cart, retreat?:(v:ReturnType<Cart["view"]>
         // A dedicated guarded fixture may permit the opposite command away
         // from its exact terminal buffer; a real host re-query still owns
         // clearance. Default obstacles require the unchanged hard stop.
-        if(sign!==v.direction&&retreat?.(v,sign))obstacleLock=false;
+        if(sign!==v.direction&&retreat?.(v,sign)||sign===1&&v.direction===1&&guardedForwardRestart?.(v))obstacleLock=false;
         else obstacleLock=true;
       }
       if(!sign)obstacleLock=false;

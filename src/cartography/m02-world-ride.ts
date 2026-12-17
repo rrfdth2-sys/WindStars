@@ -13,6 +13,7 @@ import type {RailAtlas,RailAtlasLive} from "./rail-atlas";
 import {createM02NamedStopControl,type M02ThroughService,type StopMode} from "./m02-through-service";
 import {withinWorld} from "./active";
 import {automaticLapHost} from "./m02-automatic-lap-host";
+import {classifyS43AutomaticMarker} from "./m02-s43-scoped-route";
 import type {AutoLapSample} from "./m02-automatic-lap-intent";
 
 const V=T.Vector3,Q=T.Quaternion,up=new V(0,1,0),down=new V(0,-1,0),upright=new Q();
@@ -394,7 +395,7 @@ export async function mountWorldRail(o:Props){
   }:bank?(v,sign)=>sign===1&&v.v===0&&v.direction===-1&&v.blockedBy==="m02.jade-bank.physical-buffer"&&
      v.s>=bank.cap&&v.s<=bank.cap+.90&&query(v.s,v.s+.45).blockerId===null:turnout?.extended||o.jadeMouth?(v,sign)=>
      !!o.jadeMouth&&sign===1&&v.v===0&&v.blockedBy==="m02.jade-mouth.physical-buffer"&&query(v.s,v.s+.40).blockerId===null||
-     !!turnout?.extended&&sign===-1&&v.blockedBy==="s43.physical-end-buffer"&&turnout.canRetreat(v.s):undefined),intent=holdIntent();
+     !!turnout?.extended&&sign===-1&&v.blockedBy==="s43.physical-end-buffer"&&turnout.canRetreat(v.s):undefined,v=>autoLap?.view().status==="running"&&physicalAutomaticMarker(v)==="creep"),intent=holdIntent();
   let phase:Phase="walk",note="",elapsed=0,serial=0,mode:StopMode=lift?"MANUAL":"AUTO",chooseOpen=false;
   let from=new V(),to=new V(),anchor:WorldRailPlatform|null=null,renderWeight=0;
   let maxObservedStepM=0,motionSteps=0;
@@ -577,21 +578,29 @@ export async function mountWorldRail(o:Props){
     recheckWestStop:q=>turnout.ask(q.s,q.s+.4,"main").blockerId===null}):null;
   let hostTick=0;
   function cancelAutomatic(){if(autoLap?.view().status==="running"){autoLap.cancel();driver.park();}}
+  function physicalAutomaticMarker(v:ReturnType<typeof vehicle.view>){
+    const native=turnout?.automaticState(),pin=lap?.automatic;
+    if(!native||!pin||!turnout||!mounted()||native.revoked||native.active||!obstacle.isValid()||!obstacle.isEnabled()||obstacle.isSensor()||
+       !lift?.automaticState||lift.automaticState(v.s)!=="rail")return "hold";
+    return classifyS43AutomaticMarker({joinM:turnout.joinM,vehicle:pin.vehicle,s:v.s,v:v.v,dry:o.dryRail?.()===true,
+      blocker:v.blockedBy??null,selected:native.route.selected,pending:native.route.pending,authorized:native.route.authorized,
+      observation:native.read},(a,b)=>{const p=turnout.ask(a,b,"main");return p.blockerId===null&&p.freeM>=b-a-1e-6;});
+  }
   function sampleAutomatic():AutoLapSample|null{
     const pin=lap?.automatic,v=vehicle.view(),n=turnout?.automaticState();
     if(!lap||!pin||!n||!lift?.automaticState)return null;
     const p=stationAt(),berth=!!p&&p.id===lap.homeId&&!!stationFoot(p);
-    const r=n.read,c=n.route;
+    const r=n.read,c=n.route,marker=physicalAutomaticMarker(v);
     const west=n.active&&!n.revoked&&c.authorized&&r?.locked==="west"&&r.seated==="west"&&r.railProved&&!r.moving;
     const turnoutPhase:AutoLapSample["turnout"]=west?"west-verified":n.revoked?"late-or-unproved":
       r?.moving||c.pending==="west"||c.selected==="west"&&!n.active?"moving":
-      v.blockedBy==="s43.stop-select"&&r?.locked==="main"&&r.seated==="main"&&r.railProved&&!r.occupied&&v.v===0?
+      marker==="request"?
        "stopped-at-main":v.s>=turnout!.joinM?"late-or-unproved":"before";
     return {hostTick,route:pin.route,vehicle:pin.vehicle,controllerRevision:serial,
       seat:mounted()&&obstacle.isValid()&&obstacle.isEnabled()&&!obstacle.isSensor(),dry:o.dryRail?.()===true,
       s:v.s,v:v.v,braking:v.arm==="brake",atOrigin:berth&&Math.abs(v.s-pin.originM)<=stationToleranceM,
       atDestination:berth&&west&&!v.blockedBy&&Math.abs(v.s-lap.endM)<=stationToleranceM,
-      lift:lift.automaticState(v.s),turnout:turnoutPhase,blocker:v.blockedBy??null};
+      lift:lift.automaticState(v.s),turnout:turnoutPhase,blocker:marker==="creep"?null:v.blockedBy??null};
   }
   if(autoLap){
     const b=document.createElement("button");b.type="button";b.dataset.m02="one-lap";b.textContent="自动一圈（施工测试）";
