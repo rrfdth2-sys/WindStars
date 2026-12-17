@@ -1,3 +1,4 @@
+import type { Layer } from "./core/protocol";
 import { exteriors } from "./cartography/active";
 import { allowedStep,LEGACY_EDGE } from "./cartography/exterior";
 import { MotionSample } from "./animation/motion";
@@ -29,6 +30,8 @@ type Foe = {
   delay: number;
   metal: boolean;
 };
+// Match the already established standing spawn pose after a real floor ray.
+export const standingSpawnClearanceM=.058;
 export class Adventure {
   motion = new MotionSample();
   p = new V();
@@ -88,6 +91,7 @@ export class Adventure {
     public valley: Valley,
     public toast: (s: string) => void,
     private readonly haptic: (cue: HapticCue) => void = () => {},
+    private readonly dryDepth: (p: T.Vector3) => Layer | null = depthRegion,
   ) {
     this.fx = new Effects(scene);
     this.wake = ripples(scene);
@@ -138,7 +142,7 @@ export class Adventure {
   warp(x: number, y: number, z: number, yaw: number) {
     this.motion = new MotionSample(yaw);
     this.wake.reset();
-    this.p.set(x, y + 0.058, z);
+    this.p.set(x, y + standingSpawnClearanceM, z);
     this.prev.copy(this.p);
     this.yaw = yaw;
     this.phys.warp(this.p);
@@ -690,7 +694,7 @@ export class Adventure {
         if (fall < -10) this.shake = 0.14;
       }
     }
-    if ((p.y < -13 && !depthRegion(p)) || !Number.isFinite(p.y))
+    if ((p.y < -13 && !this.dryDepth(p)) || !Number.isFinite(p.y))
       this.warp(0, ground(0, 115), 115, 0);
     const sp = hypot(v.x, v.z);
     if (this.left <= 0 && !this.air && !this.swim) {
