@@ -1,0 +1,247 @@
+{
+  "scope": "Isolated L0 upper ridge, no connection to Tide or Foothill. No additional cart or loop.",
+  "sha256": "c37a5d8a552a4389e7986ac29990d388fbb280036b11d6b79397a1533cd049fb",
+  "terrain": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+  "oldRoute": "4575829d42b1f5e907e7481d341862c3d6d603ab59cb23cff1e381ff77c0d8bd",
+  "oldWorks": "6f4f2e822186d2f44fc1de758a146deac5218f05c7d29280ccdf6d619ab469f8",
+  "guard": {
+    "grid": [
+      -174,
+      -113,
+      -242,
+      -204,
+      1
+    ],
+    "hour": 10.35,
+    "samples": 2418,
+    "sha256": "f90decacfca20a5a3878aa794b7db4340b0f14c4a4a921a08c1f9a9e00193cac"
+  },
+  "profile": [
+    [
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      3.2,
+      0.248,
+      0.155,
+      0
+    ],
+    [
+      22,
+      3.162,
+      0.155,
+      0
+    ],
+    [
+      26,
+      3.472,
+      0,
+      0
+    ],
+    [
+      29,
+      3.472,
+      0,
+      0
+    ],
+    [
+      40,
+      3.05,
+      0,
+      -1.6
+    ],
+    [
+      44,
+      2.94,
+      -0.055,
+      -1.6
+    ],
+    [
+      48,
+      2.52,
+      -0.155,
+      -1.6
+    ],
+    [
+      51,
+      2.055,
+      -0.155,
+      -1.6
+    ],
+    [
+      53,
+      1.9,
+      0,
+      -1.6
+    ],
+    [
+      60,
+      1.9,
+      0,
+      -1.6
+    ]
+  ],
+  "additionM": 60.47059727301068,
+  "fullM": 90.47059461122312,
+  "registered": [
+    {
+      "id": "m02.silver-ridge.a",
+      "title": "松岭南站",
+      "runId": "m02.silver-ridge.run",
+      "sM": 3.6,
+      "localM": 3.6
+    },
+    {
+      "id": "m02.silver-ridge.b",
+      "title": "岩台北站",
+      "runId": "m02.silver-ridge.run",
+      "sM": 26.39999733821245,
+      "localM": 26.39999733821245
+    },
+    {
+      "id": "m02.ridge-west.bench",
+      "title": "岭西观景站",
+      "runId": "m02.ridge-west.run",
+      "sM": 86.87059461122314,
+      "localM": 56.87059727301068
+    }
+  ],
+  "link": {
+    "owner": "m02.ridge-west",
+    "id": "m02.ridge-west.join",
+    "from": {
+      "id": "m02.silver-ridge.run.end",
+      "runId": "m02.silver-ridge.run",
+      "end": "end",
+      "regionId": "m02.silver-ridge",
+      "portId": "m02.silver-ridge.run.end",
+      "revision": 1,
+      "gaugeM": 1.06,
+      "layer": "L0",
+      "position": [
+        -116.735101,
+        28.5568,
+        -208.876596
+      ],
+      "forward": [
+        -0.8747212071355052,
+        0,
+        -0.48462646418391603
+      ],
+      "fingerprint": "8328e2deaa4ef3ec193c4d695c08ad30694596707a97e5c759d17ce206dad9d8"
+    },
+    "to": {
+      "id": "m02.ridge-west.run.start",
+      "runId": "m02.ridge-west.run",
+      "end": "start",
+      "regionId": "m02.ridge-west",
+      "portId": "m02.ridge-west.run.start",
+      "revision": 1,
+      "gaugeM": 1.06,
+      "layer": "L0",
+      "position": [
+        -116.735101,
+        28.5568,
+        -208.876596
+      ],
+      "forward": [
+        -0.8747212071355049,
+        0,
+        -0.4846264641839162
+      ],
+      "fingerprint": "240cb6ed9b2d909864bce060674c822b9d6e08285bd0b48131903afc32c6e900"
+    },
+    "gapM": 0,
+    "tangentDot": 0.9999999999999998
+  },
+  "maxGrade": 0.15500000000000083,
+  "minRadiusM": 12.251322007869065,
+  "fill": {
+    "gridStepM": 0.2,
+    "supportCheckCount": 1107,
+    "slopeCheckCount": 1,
+    "benchProbeCount": 0,
+    "maxBenchCutM": 0,
+    "stripTriangles": 732,
+    "minFormationGapM": 0.32119230444182634,
+    "maxFormationGapM": 2.0442778727958775,
+    "maxApproachGrade": 0.21719754698604804,
+    "maxSupportRiseM": 2.334273681009499
+  },
+  "terrainCrossCheck": {
+    "gridStepM": 0.2,
+    "supportCheckCount": 1107,
+    "slopeCheckCount": 1,
+    "benchProbeCount": 0,
+    "maxBenchCutM": 0,
+    "stripTriangles": 732,
+    "minFormationGapM": 0.3259006984819415,
+    "maxFormationGapM": 2.0445045788693257,
+    "maxApproachGrade": 0.21389895333612424,
+    "maxSupportRiseM": 2.3371340720783316
+  },
+  "survey": {
+    "samples": 7011,
+    "minGapM": 0.024553631522117314,
+    "maxGapM": 2.3371403882414583,
+    "maxPierGapM": 0,
+    "minOldPathM": 45.95608839016558,
+    "maxAnalyticErrorM": 0.009842847937139965
+  },
+  "apron": {
+    "stopId": "m02.ridge-west.bench",
+    "anchorId": "windstars.base.site.silver",
+    "laneDistanceM": 56.8706,
+    "lengthM": 6.45,
+    "grade": -0.0125,
+    "maxEdgeGrade": 0.2172,
+    "maxCrossSlope": 0.1231,
+    "platformNose": [
+      -165.2433,
+      30.9568,
+      -231.6134
+    ],
+    "landAt": [
+      -159.6013,
+      30.8763,
+      -228.4875
+    ]
+  },
+  "outlet": {
+    "id": "m02.ridge-west.run.end",
+    "runId": "m02.ridge-west.run",
+    "end": "end",
+    "regionId": "m02.ridge-west",
+    "portId": "m02.ridge-west.run.end",
+    "revision": 1,
+    "gaugeM": 1.06,
+    "layer": "L0",
+    "position": [
+      -169.99377577082458,
+      30.456799999999998,
+      -236.55462991961815
+    ],
+    "forward": [
+      -0.8747212071355033,
+      0,
+      -0.48462646418391986
+    ],
+    "fingerprint": "3d815d0a00ec7aa4bb6a967fca55ac6cd62d2fd9d69b17a365ee8c966da0677a",
+    "authorized": false
+  },
+  "negatives": [
+    "locked boundary",
+    "missing region",
+    "stale donor",
+    "protected object",
+    "insufficient support",
+    "unlinked terminal"
+  ],
+  "rollback": "af7d18e07d17645e0ab4caa3b6f8fd3da402d607b05e057b01628b339121fb76",
+  "Web": "NOT RUN BY FORGE",
+  "Android": "NOT RUN",
+  "release": "HOLD"
+}
