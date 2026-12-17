@@ -574,7 +574,7 @@ export async function mountWorldRail(o:Props){
   }
   const lap=o.lap;
   const autoLap=lap?.automatic&&turnout&&lift?.automaticState?automaticLapHost(
-    {...lap.automatic,finishM:lap.endM},{requestLift:()=>lift.request(),requestWest:()=>turnout.select("west"),
+    {...lap.automatic,finishM:lap.endM},{strictNativeWest:true,requestLift:()=>lift.request(),requestWest:()=>turnout.select("west"),
     recheckWestStop:q=>turnout.ask(q.s,q.s+.4,"main").blockerId===null}):null;
   let hostTick=0;
   function cancelAutomatic(){if(autoLap?.view().status==="running"){autoLap.cancel();driver.park();}}
@@ -600,7 +600,10 @@ export async function mountWorldRail(o:Props){
       seat:mounted()&&obstacle.isValid()&&obstacle.isEnabled()&&!obstacle.isSensor(),dry:o.dryRail?.()===true,
       s:v.s,v:v.v,braking:v.arm==="brake",atOrigin:berth&&Math.abs(v.s-pin.originM)<=stationToleranceM,
       atDestination:berth&&west&&!v.blockedBy&&Math.abs(v.s-lap.endM)<=stationToleranceM,
-      lift:lift.automaticState(v.s),turnout:turnoutPhase,blocker:marker==="creep"?null:v.blockedBy??null};
+      lift:lift.automaticState(v.s),turnout:turnoutPhase,blocker:marker==="creep"?null:v.blockedBy??null,
+      westRead:{tick:r.tick,vehicle:r.vehicleId,s:r.cartM,v:r.speedMps,braking:r.brakeHeld,occupied:r.occupied,
+       stage:n.stage,goal:n.goal,seated:r.seated,locked:r.locked,moving:r.moving,rail:r.railProved,
+       selected:c.selected,pending:c.pending,active:n.active,revoked:n.revoked,authorized:c.authorized}};
   }
   if(autoLap){
     const b=document.createElement("button");b.type="button";b.dataset.m02="one-lap";b.textContent="自动一圈（施工测试）";
@@ -643,7 +646,7 @@ export async function mountWorldRail(o:Props){
       const proof=running?sampleAutomatic():null;
       const output=running?(proof?autoLap!.tick(proof):autoLap!.cancel()):sign;
       if(running&&output===0)driver.park();
-      if(vertical){intent.clear();driver.park();}
+      if(vertical||autoLap?.view().awaitingWest&&moving.v===0){intent.clear();driver.park();}
       else {driver.apply(output,dt);vehicle.step(dt);}
       if(autoLap)canvas.dataset.m02AutomaticLap=JSON.stringify(autoLap.view());
       railS=vehicle.view().s;

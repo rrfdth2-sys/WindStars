@@ -1,12 +1,18 @@
 /** Driver intent only. Callers keep the original motion integrator and must
  * execute these actions through the same native lift/switch command ports.
  * No authority, movement, new position or queued traction is issued here. */
+export type AutoWestRead=Readonly<{
+  tick:number;vehicle:string;s:number;v:number;braking:boolean;occupied:boolean;
+  stage:"dock"|"unlock"|"move"|"lock";goal:"main"|"west";
+  seated:"main"|"west"|null;locked:"main"|"west"|null;moving:boolean;rail:boolean;
+  selected:"main"|"west";pending:"main"|"west"|null;active:boolean;authorized:boolean;revoked:boolean;
+}>;
 export type AutoLapSample=Readonly<{
   hostTick:number;route:string;vehicle:string;controllerRevision:number;seat:boolean;dry:boolean;
   s:number;v:number;braking:boolean;atDestination:boolean;atOrigin:boolean;
   lift:"travel"|"wait-for-brake"|"ready"|"rail"|"fault";
   turnout:"before"|"stopped-at-main"|"moving"|"west-verified"|"late-or-unproved";
-  blocker:string|null;
+  blocker:string|null;westRead?:AutoWestRead;
 }>;
 export type AutoLapIntent="PARK"|"TRACTION"|"LIFT_REQUEST_VIA_HOST"|"WEST_REQUEST_VIA_HOST";
 const idle="PARK" as const;

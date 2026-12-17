@@ -206,7 +206,7 @@ export function mountS43InG(o:{world:R.World;scene:T.Scene;stock:Lane;old:Lane;o
    select(side:S43Side){if(pilot&&side==="west"&&(!pilot.isDry()||pilotRevoked))return false;const ok=choice.command(side);if(ok)armed=true;return ok;},
    bind(p:RailProbe){probe=p;},
    lap:!!pilot?.lap,
-   automaticState:()=>({read:observe(),route:choice.view(),active:activePilot,revoked:pilotRevoked}),
+   automaticState:()=>({read:observe(),route:choice.view(),active:activePilot,revoked:pilotRevoked,stage,goal:goal===1?"west" as const:"main" as const}),
    ask(a:number,b:number,k:"main"|"siding"){
      const lead=joinM-1.7;
      if(!armed&&b>=lead&&a<=lead)
