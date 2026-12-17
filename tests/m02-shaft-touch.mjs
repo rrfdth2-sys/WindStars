@@ -73,7 +73,7 @@ const state=()=>page.locator("#world").evaluate(c=>{
   s:+d.m02RailS,v:+d.m02Speed,p:a("m02Player"),cart:a("m02Cart"),step:a("m02RailMotion"),serial:+d.m02RideRevision,
   label:document.querySelector("#en")?.textContent,phase:d.m02RidePhase,ui:d.m02DualActive,station:d.m02Station,goal:d.m02Target,
   board:d.m02CanBoard==="true",ground:d.m02Feet==="true",collider:d.m02AvatarCollider==="true",
-  blocker:d.m02Blocker,obstacle:j("m02TideObstacle"),reverseBrake:j("m02TideReverseBrake"),queries:+d.m02Queries};
+  blocker:d.m02Blocker,obstacle:j("m02TideObstacle"),reverseBrake:j("m02TideReverseBrake"),dismount:j("m02ShaftDismount"),queries:+d.m02Queries};
 });
 const shot=async n=>{report.screens[n]=hash(await page.screenshot({path:join(out,n+".png"),timeout:45000}));flush();};
 const key=k=>page.locator('#m02-rail-controls [data-m02="'+k+'"]');
@@ -208,7 +208,10 @@ try{
  assert(back.proof.fixed.reverse>0&&back.proof.headRays>1000&&back.step[1]<=.020&&back.lift.id===st.id);
  assert(Math.hypot(...back.cart.map((v,i)=>v-q0.cart[i]))<.0001);
  await key("exit").tap();
- await wait("original Tide Hall foot contact and capsule",q=>q.phase==="walk"&&q.ground&&q.collider&&q.board);
+ const landedTide=await wait("original Tide Hall foot contact and capsule",q=>q.phase==="walk"&&q.ground&&q.collider&&q.board);
+ assert(landedTide.dismount?.id===tide.id&&landedTide.dismount?.capsuleEnabled&&landedTide.dismount.stanceM===.058);
+ assert(Math.hypot(...landedTide.dismount.xyz.map((x,i)=>x-tide.platform.center[i]-(i===1?.058:0)))<.002);
+ mark("canonical physical dismount",landedTide.dismount);
  const saved=await verifySaves("round trip and unaltered legacy slots");
  assert.equal(saved.position.region,seed.position.region);assert.equal(saved.position.layer,seed.position.layer);
  await shot("returned-donor");
@@ -216,7 +219,10 @@ try{
  const reload=await wait("cold restore returns stable original berth",q=>q.board&&q.station===tide.id,90000);
  assert.equal(reload.serial,0);assert(reload.switch.real.locked==="main"&&!reload.switch.real.moving);
  const returned=await verifySaves("candidate cold reload and legacy isolation");
- assert.equal(returned.position.region,saved.position.region);assert(Math.hypot(...returned.position.xyz.map((x,i)=>x-saved.position.xyz[i]))<.002);
+ assert.equal(returned.position.region,saved.position.region);assert.equal(returned.position.layer,saved.position.layer);
+ const poseError=returned.position.xyz.map((x,i)=>x-saved.position.xyz[i]),lengthM=Math.hypot(...poseError);
+ mark("cold standing pose delta",{xyzM:poseError,lengthM,toleranceM:.002});
+ assert(lengthM<.002);
  assert.deepEqual(report.faults,[]);
  report.status="PASS";
 }catch(e){report.error=String(e.stack??e);throw e;}

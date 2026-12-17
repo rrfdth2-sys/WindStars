@@ -29,6 +29,8 @@ type Foe = {
   delay: number;
   metal: boolean;
 };
+// Match the already established standing spawn pose after a real floor ray.
+export const standingSpawnClearanceM=.058;
 export class Adventure {
   motion = new MotionSample();
   p = new V();
@@ -138,7 +140,7 @@ export class Adventure {
   warp(x: number, y: number, z: number, yaw: number) {
     this.motion = new MotionSample(yaw);
     this.wake.reset();
-    this.p.set(x, y + 0.058, z);
+    this.p.set(x, y + standingSpawnClearanceM, z);
     this.prev.copy(this.p);
     this.yaw = yaw;
     this.phys.warp(this.p);

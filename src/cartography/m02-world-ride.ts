@@ -3,7 +3,7 @@ import type {MountedSilverWestPocket} from "./m02-silver-west-pocket";
 import type {MountedMirrorTrunkPocket} from "./m02-mirror-trunk-pocket";
 import * as T from "three";
 import R from "@dimforge/rapier3d-compat";
-import type {Adventure} from "../game";
+import {standingSpawnClearanceM,type Adventure} from "../game";
 import type {Physics} from "../physics";
 import type {Character} from "../character";
 import {createRailCart,railCartPreset,type RailProbe} from "./rail-cart";
@@ -572,7 +572,10 @@ export async function mountWorldRail(o:Props){
     const point=new V(...p.center),start=point.clone().addScaledVector(up,.35),owned=floorHandles.get(p.id);
     const floor=world.castRayAndGetNormal(new R.Ray(start,down),.72,true,undefined,undefined,undefined,undefined,c=>!!owned?.has(c.handle));
     if(!floor||floor.normal.y<.84)return null;
-    point.y=start.y-floor.timeOfImpact+.015;
+    // This private interlayer service saves the supported passenger stance.
+    // Its original station floor and the cold World.restore ray must have
+    // the same canonical clearance. Do not touch other service datums.
+    point.y=start.y-floor.timeOfImpact+(shaft?standingSpawnClearanceM:.015);
     if(world.intersectionWithShape(point.clone().addScaledVector(up,.907),upright,cargo,undefined,undefined,undefined,undefined,solid))return null;
     return point;
   }
@@ -777,7 +780,10 @@ export async function mountWorldRail(o:Props){
           if(!foot||foot.distanceTo(to)>.045){phase="ride";game.p.copy(seat());note="站台暂被占用，仍在车上";}
           else{
             game.p.copy(foot);game.prev.copy(foot);phase="walk";renderWeight=0;
-            o.clearFootInput();o.releasePhysics(foot);o.save();return true;
+            o.clearFootInput();o.releasePhysics(foot);
+            if(shaft&&anchor)canvas.dataset.m02ShaftDismount=JSON.stringify({id:anchor.id,xyz:foot.toArray(),
+              capsuleEnabled:phys.capsule.isEnabled(),stanceM:standingSpawnClearanceM});
+            o.save();return true;
           }
         }
       }
