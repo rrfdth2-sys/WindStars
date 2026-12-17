@@ -1,0 +1,130 @@
+{
+  "receiptSHA256": "a0fbad279822933cb1facfdd5ec863c0e8c49e406730a6cdea35e89667e7c82f",
+  "buildSHA256": "ab32407b29539c4dcd54202f54db4148a11f3f739ed025ae3e69edfdcc4b9f21",
+  "sourceRevision": "80a9dfbe47dd225697dce7b75cd8e6765b23e6df",
+  "manifest": {
+    "scope": "PRIVATE_INTERTIE_ONLY",
+    "plan": "544056fb0767adc753d92d34fe915a85215e173e0de1b62a01eb1ec010d94322",
+    "sources": {
+      "field": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+      "ring": "33c3546382de0fc80de75d4b37e500555c8a88d14a4898dff21b6969fe6b0868",
+      "lake": "04539160a7ba680648ff5739af9801cdfe24e62e8e6c7c9f17ac0439ced94819",
+      "earth": "7998abd951289231f86cd5310e8d29a09c944b45cfa069e0f65e66529d965e3c",
+      "lowLakeExtension": "9d34598543014968671038e8c47da28d36195b9d8a816e5a0fa6862e5035dfa8"
+    },
+    "slot": "windstars.u01-g-jade-mirror-copy-v2.",
+    "priorManifest": "ab32407b29539c4dcd54202f54db4148a11f3f739ed025ae3e69edfdcc4b9f21",
+    "routeGrant": false,
+    "android": "NOT RUN",
+    "webTouch": "NOT RUN"
+  },
+  "web": {
+    "files": 85,
+    "bytes": 25674358,
+    "sha256": "8375fbb9bf59809fcad9277e5debb660ed1aef50d65af4bb45c2cf4ec35321ce"
+  },
+  "webFingerprintNote": "Producer {name,bytes,sha256}; touch hashes same directory with {name,sha256,bytes}.",
+  "evidence": {
+    "schema": "windstars.m02.world-touch.v1",
+    "result": "PASS shared markers in private map and station index; not a ride",
+    "android": "NOT RUN",
+    "saveIsolation": "PASS ordinary and G/v2 copied slots unchanged; no write to first loop",
+    "source": {
+      "returnGeometry": "33c3546382de0fc80de75d4b37e500555c8a88d14a4898dff21b6969fe6b0868",
+      "next": "f6bfd3818f3ea17cdb99d99add4af143acc83b577d5aa2bbc4c17303423c93ee",
+      "inner": "a7154a9c5c9b8e0075c942a1aebbf56350ce9782d5d38b03fcf6865e3292f6af",
+      "terrain": "6644c4fca4abf56598e3be3bc54091fb0999768163c0af5066cb312a33710204",
+      "route": "01af9ed62078c029e11bfd8a07ad72c369e1d1c43675b3fe5d9fff90faa91c0f",
+      "earthwork": "608833946ec505734f42bc4bec630bf36076318c0095e8411c67459154be0c6f",
+      "web": "20501eb7c4b68a49b0a1d990c43632f0ddc4a75317dd4f6b35399a87e7821e42",
+      "files": 85,
+      "bytes": 25674358
+    },
+    "events": [
+      {
+        "name": "dedicated shared-station map, not a traffic run",
+        "paint": [
+          7,
+          67,
+          3
+        ],
+        "list": [
+          [
+            "atlas/rail/m02.jade-west-return/m02.jade-west-return.bank",
+            "栖月西岸"
+          ],
+          [
+            "atlas/rail/m02.mirror-lake/m02.mirror-lake.east-bank",
+            "浮岛湾站"
+          ],
+          [
+            "atlas/rail/m02.mirror-lake/m02.mirror-lake.north-bank",
+            "镜月北岸站"
+          ],
+          [
+            "atlas/rail/m02.north-ring/m02.north-ring.pine",
+            "北环望湖站"
+          ],
+          [
+            "atlas/rail/m02.silver-foothills/m02.silver-foothills.foot",
+            "银月南麓站"
+          ],
+          [
+            "atlas/rail/m02.silver-ridge/m02.silver-ridge.a",
+            "松岭南站"
+          ],
+          [
+            "atlas/rail/m02.silver-ridge/m02.silver-ridge.b",
+            "岩台北站"
+          ]
+        ],
+        "shared": {
+          "schema": "windstars.rail.shared-berths.v1",
+          "units": "m",
+          "berths": [
+            {
+              "id": "m02.mirror-lake.north-bank",
+              "markerId": "atlas/rail/m02.mirror-lake/m02.mirror-lake.north-bank",
+              "regionId": "m02.mirror-lake",
+              "position": [
+                38.585205300633206,
+                3.228772823873081,
+                -60.89439406682416
+              ],
+              "layer": "L0",
+              "gapM": 0,
+              "services": [
+                "m02.silver-foothills",
+                "m02.jade-mirror.intertie.passage"
+              ],
+              "transferGranted": false
+            },
+            {
+              "id": "m02.jade-west-return.bank",
+              "markerId": "atlas/rail/m02.jade-west-return/m02.jade-west-return.bank",
+              "regionId": "m02.jade-west-return",
+              "position": [
+                141.03,
+                8.62,
+                203.62
+              ],
+              "layer": "L0",
+              "gapM": 8.526512829121202e-14,
+              "services": [
+                "m02.jade-mirror.intertie.passage"
+              ],
+              "transferGranted": false
+            }
+          ]
+        }
+      }
+    ],
+    "snapshots": {
+      "shared-index": "59c6935bf273478e7d6a3bca1f082adcccb7503414533d73f407d2e300b2d50e"
+    },
+    "faults": [],
+    "stage": "Shared berth chart and directory, separate static candidate",
+    "motionM": 0,
+    "linkM": 0
+  }
+}
