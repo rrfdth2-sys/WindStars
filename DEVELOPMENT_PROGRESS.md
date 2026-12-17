@@ -554,3 +554,8 @@ or an Android benchmark. Old-map B24 geometry and storage untouched.
 - 复现：沿用原 FIELD 与 CHROMIUM。node tools/m02-ridge-link.mjs "$FIELD/districts.json"；node tests/m02-ridge-link-native.mjs；node tests/m02-ridge-link-corners.mjs "$FIELD/districts.json" "$DIAG"；沿用上条岭西构建命令并加 WS_M02_RIDGE_LINK=1，空 WEB 和 OUT，node tests/u01-g-dual-touch.mjs "$WEB" "$OUT" ridge-link。取消该位即回岭西，未修改其存档空间。
 
 - 收边前对照 B：checks/m02/ridge-link-before-return/ 为 93cc2263 的 9b992653… 旧构建与分段取景脚本，不是收边版。触屏实测自动 219.41494m 至南鞍林场、手动 136.11897m 倒回岭西，均零速、下车有地；旧 10 键不变。轨迹与 6 幅原截图按回执 SHA 归档。因 8 处未封边，仍不得准入，里程不重复计，站外步行及树冠视觉另验。
+
+### M02 收边版 C 通车（e23ded23 的 86482dfb…，Web 实驾不等于发行）
+- checks/m02/ridge-link.production.json、6 张原图和 ridge-link.trace.json.gz，SHA 逐件复核。真实生产 WebGL 触屏同一列车由松岭南 s3.6 自动跨两缝至南鞍林场站 s223.01494（219.41494m），零速下车、再上车后按住后退，手动倒回岭西观景站 s86.89597（136.11897m），再次零速有支承下车。新增工程 136.142645m；实驾其中每向 132.54265m，终端约 3.60m 路挡余量未驶入。未倒回松岭南，未接银月南麓，不计闭环。该隔离配置五服务共 520.381258m / 16 站，不并入默认 G 或另一个组合。
+- 8318 份观测，另 4 辆车不动，至回站下车 187786 次查询、6138 次接缝观测最大差 0.1615mm、89612 轨头读数最大误差 0.7632mm，10 个合成旧键不变。无线性时间跳步。Android、风雨及签发 NOT RUN。站外接驳仍 HOLD，另见独立 feature/m02-ridge-link-apron@efa8418；本版只确认站台。
+- 视觉 HOLD：ridge-link-stone-curve.png 可见镜头靠近。node tests/m02-ridge-link-canopy-hold.mjs "$FIELD/districts.json" "$WEB" "$OUT/crown.json" 对照实际树材、原场景矩阵与保守载车包络，结果 checks/m02/ridge-link-canopy-hold.json。静态近景树木 90、15、51 的部分叶片分别触及约 s90.87–102.87、95.57–101.37、110.17–117.87m；远景树 33、51 也有影响。中央近似区内 90、51 有命中，树干无命中；214 仅风幅保守边界预警。不是逐帧角色穿模结论，不将车行通过替代美术验收。
