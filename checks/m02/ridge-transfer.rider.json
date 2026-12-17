@@ -1,0 +1,78 @@
+{
+  "result": "PASS",
+  "scope": "native game-size capsule steps on measured deck; test seat callbacks, not Web avatar",
+  "walk": [
+    {
+      "target": [
+        -62.4743463247186,
+        31.23189663921701,
+        -200.97354556593015
+      ],
+      "steps": 62,
+      "maxStepM": 0.032007179614854546
+    },
+    {
+      "target": [
+        -63.18444253201273,
+        31.23189663921701,
+        -199.12525896034472
+      ],
+      "steps": 62,
+      "maxStepM": 0.032007179614854546
+    }
+  ],
+  "life": [
+    [
+      "attach",
+      "m02.ridge-tide.exchange.car.passenger"
+    ],
+    [
+      "release",
+      "m02.ridge-tide.exchange.car.passenger"
+    ],
+    [
+      "attach",
+      "m02.ridge-tide.exchange.car.mine"
+    ],
+    [
+      "release",
+      "m02.ridge-tide.exchange.car.mine"
+    ],
+    [
+      "attach",
+      "m02.ridge-tide.exchange.car.passenger"
+    ],
+    [
+      "release",
+      "m02.ridge-tide.exchange.car.passenger"
+    ]
+  ],
+  "vehicleIds": [
+    "m02.ridge-tide.exchange.car.passenger",
+    "m02.ridge-tide.exchange.car.mine"
+  ],
+  "parked": [
+    {
+      "role": "passenger",
+      "vehicleId": "m02.ridge-tide.exchange.car.passenger",
+      "berthId": "m02.ridge-tide.exchange.passenger.surface",
+      "runId": "m02.ridge-tide.exchange.surface",
+      "sM": 10.73928984933548,
+      "facing": -1
+    },
+    {
+      "role": "mine",
+      "vehicleId": "m02.ridge-tide.exchange.car.mine",
+      "berthId": "m02.ridge-tide.exchange.mine.mine-store",
+      "runId": "m02.ridge-tide.exchange.mine-store",
+      "sM": 8.886921427193283,
+      "facing": 1
+    }
+  ],
+  "notRun": [
+    "live host callbacks",
+    "actual coach-to-mine route and app cold reload",
+    "Web",
+    "Android"
+  ]
+}
