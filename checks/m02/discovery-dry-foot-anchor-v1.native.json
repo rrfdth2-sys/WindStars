@@ -1,0 +1,59 @@
+{
+  "baseline": "53d8736370966a5d7d6ebd103735854a05ed9a4f",
+  "host": "original-world Vite production configuration, native Rapier world with actual S4 and excavation; WorldCore prototype and read-only synthetic old locations",
+  "footAnchor": {
+    "version": 1,
+    "id": "windstars.base.network.m02-discovery-foot-v1",
+    "layer": "L-2",
+    "origin": [
+      -88,
+      -26,
+      -157
+    ],
+    "maximumGroundGapM": 0.12,
+    "rayFirstHit": [
+      "pad",
+      "dry-tail-floor"
+    ],
+    "validRestoreCount": 169,
+    "maxRoundTripErrorExclusiveM": 0.001
+  },
+  "roadsAndWater": {
+    "sameVisualAndCollision": true,
+    "originalPositionPrefixFloats": 100860,
+    "oldRockHash": "35d21586e50080d51f192a689b9b876dc76d77d2ea2947b144ec138fb1dd33a8",
+    "oldReadonlyAnchors": 3
+  },
+  "blocked": [
+    "variant disabled",
+    "wrong layer",
+    "half metre airborne",
+    "outside corridor",
+    "nonfinite yaw",
+    "solid old-facing cap",
+    "rail-side cap remains"
+  ],
+  "walking": {
+    "samples": 177,
+    "bidirectionalSweeps": 352,
+    "source": "disposable Rapier copy after single cap collider manually removed; no opening in variant",
+    "capHitToi": 0.3242451250553131
+  },
+  "runtime": {
+    "cap": "CAPPED_ALWAYS",
+    "railAuthority": false,
+    "publicTeleport": false,
+    "existingSaveNamespaceOnly": true
+  },
+  "build": {
+    "tsc": "PASS",
+    "production": "PASS",
+    "sha256SortedRelativeSha256sum": "29f3f05bff1489f1c983dea546ccf52204ed7d39e8549893066b8ad5ff3b3b70"
+  },
+  "remaining": {
+    "coldWebTouchAndReload": "NOT RUN",
+    "android": "NOT RUN",
+    "opening": "HOLD",
+    "officialIntegration": "HOLD"
+  }
+}
