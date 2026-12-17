@@ -59,7 +59,7 @@ try{
  const access=j('studio/examples/m02/passenger-long-lab.approaches.json')[0];
  const groundYaw=Math.atan2(-access.vector[0],access.vector[1]);
  const stick=await center('#stick');
- async function walkTo([X,Z],done,label){
+ async function walkTo([X,Z],done,label,precision=false){
     report.stage=label;flush();const until=Date.now()+95000;
     await touch('touchStart',stick);
     try {
@@ -67,7 +67,7 @@ try{
        const a=await state();if(done(a))return a;
        if(Date.now()>until)throw Error(label+' '+JSON.stringify(a));
        const dx=X-a.pose[0],dz=Z-a.pose[2],distance=Math.hypot(dx,dz)||1;
-       const strength=Math.min(39,Math.max(8,distance*23));
+       const strength=precision?Math.min(20,Math.max(5,distance*14)):Math.min(39,Math.max(8,distance*23));
        const x=(dx*Math.cos(groundYaw)+dz*Math.sin(groundYaw))/distance;
        const y=(dx*Math.sin(groundYaw)-dz*Math.cos(groundYaw))/distance;
        await touch('touchMove',{...stick,x:stick.x+strength*x,y:stick.y-strength*y});
@@ -79,7 +79,15 @@ try{
  const [hx,hz]=access.begin,deckM=[hx-access.vector[0]*.50,hz-access.vector[1]*.50];
  report.onWestDeck=await walkTo(deckM,q=>Math.hypot(q.pose[0]-deckM[0],q.pose[2]-deckM[1])<.46&&q.pose[1]>access.top-.12,'walk actual west ramp and onto connected station deck');
  const [X,,Z]=report.onWestDeck.westDoorFoot;
- report.approached=await walkTo([X,Z],q=>q.floor&&q.rider==='walk','walk along actual west platform to coach door');
+ for(let i=0;i<3;i++){
+   await walkTo([X,Z],q=>q.floor&&q.rider==='walk'&&Math.hypot(q.pose[0]-X,q.pose[2]-Z)<.15,'walk along actual west platform to coach door',true);
+   // Let the real controller settle after touchEnd, rather than click while its
+   // joystick velocity carries the player out of the interaction radius.
+   await page.waitForTimeout(450);
+   const settled=await state();
+   if(settled.floor&&settled.rider==='walk'&&Math.hypot(settled.pose[0]-X,settled.pose[2]-Z)<.32){report.approached=settled;flush();break;}
+ }
+ assert(report.approached,'west player failed to settle inside real boarding ownership');
  await tap('#m02-p-board');await ok(p=>p.rider==='ride','real boarding transition');
  await shot('02-aboard');
  report.arrival=await hold('#m02-p-go',s=>s.v===0&&s.station?.endsWith('.east'),'same car forward to east berth');
