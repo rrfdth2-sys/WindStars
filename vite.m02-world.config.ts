@@ -238,6 +238,7 @@ export default defineConfig({
     'import.meta.env.VITE_WS_M02_RIDGE_LINK':JSON.stringify(ridgeLink),
     'import.meta.env.VITE_WS_M02_SHAFT_PIN':JSON.stringify(shaft),
     'import.meta.env.VITE_WS_M02_LONG_PASSENGER':JSON.stringify(passenger?"1":""),
+    'import.meta.env.VITE_WS_M02_PASSENGER_AUTO_COLD':JSON.stringify(passenger&&process.env.WS_M02_PASSENGER_AUTO_COLD==="1"?"1":""),
     'import.meta.env.VITE_WS_M02_RIDGE_WEST':JSON.stringify(ridgeWest),
     'import.meta.env.VITE_WS_M02_SILVER_WEST_POCKET':JSON.stringify(silverWest),
     'import.meta.env.VITE_WS_M02_MIRROR_TRUNK_POCKET':JSON.stringify(mirrorTrunk),
