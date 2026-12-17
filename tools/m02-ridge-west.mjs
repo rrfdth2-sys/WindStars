@@ -40,7 +40,9 @@ try{
  // [port-tangent metres, height delta m, signed rise/run, lateral m].
   // Match the old horizontal steel, gain the dry rock shoulder and drift
   // inward to avoid the tree at tangent 39.84 m. Flat terminal + overrun.
-  const profile=[[0,0,0,0],[3.2,.248,.155,0],[22,3.162,.155,0],[26,3.472,0,0],[29,3.472,0,0],[40,3.05,0,-1.6],[44,2.94,-.055,-1.6],[48,2.52,-.155,-1.6],[51,2.055,-.155,-1.6],[53,1.90,0,-1.6],[60,1.90,0,-1.6]];
+  // Ease the terminal trough over 3.5 m instead of 2 m: the shorter transition
+ // blocked an actual 0.26 m swept lookahead against the running head.
+ const profile=[[0,0,0,0],[3.2,.248,.155,0],[22,3.162,.155,0],[26,3.472,0,0],[29,3.472,0,0],[40,3.05,0,-1.6],[44,2.94,-.085,-1.6],[48,2.39,-.15,-1.6],[49.5,2.165,-.15,-1.6],[53,1.9025,0,-1.6],[60,1.9025,0,-1.6]];
  const id='m02.ridge-west',runId=id+'.run',edges=profile.slice(1).map(([a,y,h,w],i)=>{
   const [b,t,m,z]=profile[i],l=(a-b)/3;
   return {id:runId+'.e'+i,points:[xyz(b,t,z),xyz(b+l,t+m*l,z),xyz(a-l,y-h*l,w),xyz(a,y,w)]};

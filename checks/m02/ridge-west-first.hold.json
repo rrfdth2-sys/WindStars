@@ -1,0 +1,831 @@
+{
+  "schema": "windstars.u01.g-dual-touch.v1",
+  "status": "HOLD",
+  "scope": "Same pinned production Web, sequential separate synthetic cold starts. Not a transfer between the two services. No lift, through inter-service transfer or loop claimed.",
+  "web": {
+    "files": 88,
+    "bytes": 21358839,
+    "sha256": "0e8b408192fd03ece7a1f1de19a570e98b1af14088d286081ccca545ebbfd351"
+  },
+  "scene": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+  "script": "e9f4d9a56269286d3317ab3b62be4d18674061abd33e4efd358b9ec492753cc8",
+  "viewport": {
+    "width": 844,
+    "height": 390
+  },
+  "pixelRatio": 0.6,
+  "version": "simulated appassets 0.4.0 / 26",
+  "renderer": "Chromium SwiftShader; not Android performance",
+  "signing": "NOT RUN",
+  "android": "NOT RUN",
+  "release": "HOLD",
+  "cases": {
+    "ridge-west": {
+      "status": "HOLD",
+      "id": "m02.silver-ridge",
+      "initialPosition": [
+        -84.545545,
+        29.672477,
+        -182.355196
+      ],
+      "fixture": "0621c1ecd86d921faf1309d2643cc09a1d6a462adf81fdc6869c49bc79bd7fba",
+      "startStop": "m02.silver-ridge.a",
+      "goalStop": "m02.ridge-west.bench",
+      "seamM": 29.999997338212452,
+      "goalM": 86.87059461122314,
+      "errors": [],
+      "shots": {
+        "map": "95294f113867b668a8e242413b2db9c297122ec7e881f58c82fd4390f8bb3a79",
+        "crossed": "b88540aa80640dd733ffd1400336165c1c73a2d1dca32bdb6d2a0957f15cc4c2",
+        "hold": "ebbbaba0cd98b42bba9b72a94c5151691807e167a95fb92210ab78eac21fff11"
+      },
+      "boot": {
+        "ridge": {
+          "newM": 60.47059727301068,
+          "seam": 29.999997338212452,
+          "newStop": "m02.ridge-west.bench",
+          "terrainSeal": "f90decacfca20a5a3878aa794b7db4340b0f14c4a4a921a08c1f9a9e00193cac",
+          "externalClosed": "m02.ridge-west.run.end"
+        },
+        "branches": {
+          "m02.silver-ridge": {
+            "layer": "L0",
+            "oldCollidersUnchanged": 923,
+            "contacts": 1380,
+            "maxGroundErrorM": 0.00006407188930168672,
+            "newFloorAndSupportBodies": 16
+          },
+          "m02.tide-ledge": {
+            "layer": "L-2",
+            "oldCollidersUnchanged": 956,
+            "contacts": 286,
+            "maxGroundErrorM": 0,
+            "newFloorAndSupportBodies": 10
+          }
+        },
+        "ready": "1",
+        "debug": "undefined",
+        "webgl": true,
+        "lines": [
+          {
+            "owner": "m02.creekwind-south",
+            "vehicle": "m02.creekwind-south.cart",
+            "runs": [
+              [
+                "m02.east-meadow.creekwind-sw",
+                72.33603589196898
+              ],
+              [
+                "m02.creekwind-sw.village-south",
+                19.04489848753252
+              ]
+            ],
+            "stations": [
+              "m02.east-meadow",
+              "m02.creekwind-sw",
+              "m02.village-south"
+            ],
+            "seams": [
+              [
+                "m02.link.creekwind-southfield",
+                0,
+                1
+              ]
+            ]
+          },
+          {
+            "owner": "m02.jade-west-return",
+            "vehicle": "m02.jade-south.cart",
+            "runs": [
+              [
+                "m02.jade-west-return.span",
+                31.10903610252798
+              ],
+              [
+                "m02.jade-south.level",
+                31.5
+              ]
+            ],
+            "stations": [
+              "m02.jade-west-return.bank",
+              "m02.jade-south.west",
+              "m02.jade-south.east"
+            ],
+            "seams": [
+              [
+                "m02.jade-west-return.jade-pin",
+                0,
+                1
+              ]
+            ]
+          },
+          {
+            "owner": "m02.silver-ridge",
+            "vehicle": "m02.silver-ridge.cart",
+            "runs": [
+              [
+                "m02.silver-ridge.run",
+                29.999997338212452
+              ],
+              [
+                "m02.ridge-west.run",
+                60.47059727301068
+              ]
+            ],
+            "stations": [
+              "m02.silver-ridge.a",
+              "m02.silver-ridge.b",
+              "m02.ridge-west.bench"
+            ],
+            "seams": [
+              [
+                "m02.ridge-west.join",
+                0,
+                0.9999999999999998
+              ]
+            ]
+          },
+          {
+            "owner": "m02.tide-ledge",
+            "vehicle": "m02.tide-ledge.cart",
+            "runs": [
+              [
+                "m02.tide-ledge.run",
+                14
+              ]
+            ],
+            "stations": [
+              "m02.tide-ledge.a",
+              "m02.tide-ledge.b"
+            ],
+            "seams": []
+          },
+          {
+            "owner": "m02.silver-foothills",
+            "vehicle": "m02.north-ring.cart",
+            "runs": [
+              [
+                "m02.mirror-lake.shore",
+                43.01247370796141
+              ],
+              [
+                "m02.north-ring.feeder",
+                41.68053194184009
+              ],
+              [
+                "m02.silver-foothills.western-corridor",
+                41.083345953707585
+              ]
+            ],
+            "stations": [
+              "m02.mirror-lake.north-bank",
+              "m02.mirror-lake.east-bank",
+              "m02.north-ring.pine",
+              "m02.silver-foothills.foot"
+            ],
+            "seams": [
+              [
+                "m02.north-ring.join",
+                0,
+                1
+              ],
+              [
+                "m02.silver-foothills.join",
+                2.220446049250313e-15,
+                1
+              ]
+            ]
+          }
+        ],
+        "west": "8b1d6f210044e50b3dde0d760ab8f803b54a84dc8e8ab0c0c712d799d07d1645",
+        "oldJade": "86fd3ed444e27c5d9d36268a3f5f31801be7600c9569ed321f056aeb6d4a1e6f",
+        "shore": "222af4fc92f76118035f803101399f753f8027de23ed5b6ad792698829648d30",
+        "north": "92c9043d61ef9141adb4564663e950c76df0d808a924a0c698ba2b64161b4e44",
+        "foot": "7ceaf3d76d6ee5c38d43e3368118c01aaafb33904fef0b52d1196a3ca034b7bd",
+        "closed": "m02.jade-west-return.future-west"
+      },
+      "totalM": 384.23691669676174,
+      "start": {
+        "active": "",
+        "owners": [
+          [
+            "m02.creekwind-south",
+            3.6,
+            0,
+            0
+          ],
+          [
+            "m02.jade-west-return",
+            34.70903610252798,
+            0,
+            0
+          ],
+          [
+            "m02.silver-ridge",
+            3.6,
+            0,
+            0
+          ],
+          [
+            "m02.tide-ledge",
+            1.8,
+            0,
+            0
+          ],
+          [
+            "m02.silver-foothills",
+            18.7177828459541,
+            0,
+            0
+          ]
+        ],
+        "phase": "walk",
+        "station": "m02.east-meadow",
+        "board": false,
+        "p": [
+          -84.54553,
+          29.70272,
+          -182.35519
+        ],
+        "cart": [
+          240.85101,
+          23.74,
+          137.78442
+        ],
+        "s": 3.6,
+        "v": 0,
+        "heads": null,
+        "target": null,
+        "blocker": null,
+        "seam": [
+          6,
+          0.0001097
+        ],
+        "steps": [
+          0,
+          0
+        ],
+        "trunkObstacle": null,
+        "silver": {
+          "admitted": true,
+          "oldTerminalRetained": false,
+          "native": [
+            {
+              "proved": true,
+              "checks": 16,
+              "missing": 0,
+              "errorM": 0.00018793845176695578,
+              "filledFlange": 0,
+              "reason": "OK"
+            }
+          ],
+          "windows": [
+            {
+              "forward": 0,
+              "reverse": 0
+            }
+          ],
+          "internalSeams": [
+            15.1177828459541
+          ],
+          "shift": 15.1177828459541,
+          "cap": 1.75,
+          "nativeStop": [
+            -53.72072144234641,
+            7.2805,
+            -58.251211036501964
+          ],
+          "bearings": 16,
+          "wheels": 0,
+          "innerPhysical": true,
+          "farPhysical": true,
+          "contact": null,
+          "externalPort": "CLOSED"
+        },
+        "pocket": {
+          "portM": 140.8941344494632,
+          "endM": 157.3441344494632,
+          "commissioned": false,
+          "shore": {
+            "m": 152.0941344494632,
+            "bearings": 4,
+            "oldCapPhysical": true,
+            "capPhysical": true,
+            "oldUnchanged": true
+          }
+        },
+        "trunkLive": null,
+        "queries": 0,
+        "ground": true,
+        "body": true
+      },
+      "restoreM": 0.0302430043150465,
+      "board": {
+        "active": "m02.silver-ridge",
+        "owners": [
+          [
+            "m02.creekwind-south",
+            3.6,
+            0,
+            0
+          ],
+          [
+            "m02.jade-west-return",
+            34.70903610252798,
+            0,
+            0
+          ],
+          [
+            "m02.silver-ridge",
+            3.6,
+            0,
+            0
+          ],
+          [
+            "m02.tide-ledge",
+            1.8,
+            0,
+            0
+          ],
+          [
+            "m02.silver-foothills",
+            18.7177828459541,
+            0,
+            0
+          ]
+        ],
+        "phase": "walk",
+        "station": "m02.silver-ridge.a",
+        "board": true,
+        "p": [
+          -94.44617,
+          29.06892,
+          -193.99451
+        ],
+        "cart": [
+          -96.09463,
+          28.5568,
+          -192.8147
+        ],
+        "s": 3.6,
+        "v": 0,
+        "heads": {
+          "pieces": 500,
+          "colliders": 13,
+          "preflight": 2414,
+          "inMotion": 0,
+          "maxErrorM": 0.001057346701622025
+        },
+        "target": null,
+        "blocker": null,
+        "seam": [
+          6,
+          0.0001615
+        ],
+        "steps": [
+          0,
+          0
+        ],
+        "trunkObstacle": null,
+        "silver": {
+          "admitted": true,
+          "oldTerminalRetained": false,
+          "native": [
+            {
+              "proved": true,
+              "checks": 16,
+              "missing": 0,
+              "errorM": 0.00018793845176695578,
+              "filledFlange": 0,
+              "reason": "OK"
+            }
+          ],
+          "windows": [
+            {
+              "forward": 0,
+              "reverse": 0
+            }
+          ],
+          "internalSeams": [
+            15.1177828459541
+          ],
+          "shift": 15.1177828459541,
+          "cap": 1.75,
+          "nativeStop": [
+            -53.72072144234641,
+            7.2805,
+            -58.251211036501964
+          ],
+          "bearings": 16,
+          "wheels": 0,
+          "innerPhysical": true,
+          "farPhysical": true,
+          "contact": null,
+          "externalPort": "CLOSED"
+        },
+        "pocket": {
+          "portM": 140.8941344494632,
+          "endM": 157.3441344494632,
+          "commissioned": false,
+          "shore": {
+            "m": 152.0941344494632,
+            "bearings": 4,
+            "oldCapPhysical": true,
+            "capPhysical": true,
+            "oldUnchanged": true
+          }
+        },
+        "trunkLive": null,
+        "queries": 0,
+        "ground": true,
+        "body": true
+      },
+      "destinations": [
+        "m02.silver-ridge.a",
+        "m02.silver-ridge.b",
+        "m02.ridge-west.bench"
+      ],
+      "liveCheckpoint": {
+        "label": "destination parking",
+        "s": 59.74354,
+        "v": 3.09354,
+        "blocker": null,
+        "trunkLive": null
+      },
+      "live": {
+        "active": "m02.silver-ridge",
+        "owners": [
+          [
+            "m02.creekwind-south",
+            3.6,
+            0,
+            0
+          ],
+          [
+            "m02.jade-west-return",
+            34.70903610252798,
+            0,
+            0
+          ],
+          [
+            "m02.silver-ridge",
+            3.631473766688428,
+            0.2597170468391811,
+            2
+          ],
+          [
+            "m02.tide-ledge",
+            1.8,
+            0,
+            0
+          ],
+          [
+            "m02.silver-foothills",
+            18.7177828459541,
+            0,
+            0
+          ]
+        ],
+        "phase": "ride",
+        "station": "",
+        "board": false,
+        "p": [
+          -95.99839,
+          29.5558,
+          -192.70157
+        ],
+        "cart": [
+          -96.11502,
+          28.5568,
+          -192.83867
+        ],
+        "s": 3.63147,
+        "v": 0.25972,
+        "heads": {
+          "pieces": 500,
+          "colliders": 13,
+          "preflight": 2414,
+          "inMotion": 460,
+          "maxErrorM": 0.001057346701622025
+        },
+        "target": "m02.ridge-west.bench",
+        "blocker": null,
+        "seam": [
+          6,
+          0.0001615
+        ],
+        "steps": [
+          17,
+          0.00432862
+        ],
+        "trunkObstacle": null,
+        "silver": {
+          "admitted": true,
+          "oldTerminalRetained": false,
+          "native": [
+            {
+              "proved": true,
+              "checks": 16,
+              "missing": 0,
+              "errorM": 0.00018793845176695578,
+              "filledFlange": 0,
+              "reason": "OK"
+            }
+          ],
+          "windows": [
+            {
+              "forward": 0,
+              "reverse": 0
+            }
+          ],
+          "internalSeams": [
+            15.1177828459541
+          ],
+          "shift": 15.1177828459541,
+          "cap": 1.75,
+          "nativeStop": [
+            -53.72072144234641,
+            7.2805,
+            -58.251211036501964
+          ],
+          "bearings": 16,
+          "wheels": 0,
+          "innerPhysical": true,
+          "farPhysical": true,
+          "contact": null,
+          "externalPort": "CLOSED"
+        },
+        "pocket": {
+          "portM": 140.8941344494632,
+          "endM": 157.3441344494632,
+          "commissioned": false,
+          "shore": {
+            "m": 152.0941344494632,
+            "bearings": 4,
+            "oldCapPhysical": true,
+            "capPhysical": true,
+            "oldUnchanged": true
+          }
+        },
+        "trunkLive": null,
+        "queries": 507,
+        "ground": true,
+        "body": false
+      },
+      "map": {
+        "count": "13/42/4",
+        "owner": [
+          "m02.silver-ridge"
+        ],
+        "heldS": 3.83208
+      },
+      "crossing": {
+        "active": "m02.silver-ridge",
+        "owners": [
+          [
+            "m02.creekwind-south",
+            3.6,
+            0,
+            0
+          ],
+          [
+            "m02.jade-west-return",
+            34.70903610252798,
+            0,
+            0
+          ],
+          [
+            "m02.silver-ridge",
+            30.142630442525657,
+            3.1,
+            1
+          ],
+          [
+            "m02.tide-ledge",
+            1.8,
+            0,
+            0
+          ],
+          [
+            "m02.silver-foothills",
+            18.7177828459541,
+            0,
+            0
+          ]
+        ],
+        "phase": "ride",
+        "station": "",
+        "board": false,
+        "p": [
+          -116.69638,
+          29.55503,
+          -208.85514
+        ],
+        "cart": [
+          -116.85986,
+          28.55729,
+          -208.94572
+        ],
+        "s": 30.14263,
+        "v": 3.1,
+        "heads": {
+          "pieces": 500,
+          "colliders": 13,
+          "preflight": 2414,
+          "inMotion": 5132,
+          "maxErrorM": 0.001057346701622025
+        },
+        "target": "m02.ridge-west.bench",
+        "blocker": null,
+        "seam": [
+          1308,
+          0.0001615
+        ],
+        "steps": [
+          601,
+          0.05166667
+        ],
+        "trunkObstacle": null,
+        "silver": {
+          "admitted": true,
+          "oldTerminalRetained": false,
+          "native": [
+            {
+              "proved": true,
+              "checks": 16,
+              "missing": 0,
+              "errorM": 0.00018793845176695578,
+              "filledFlange": 0,
+              "reason": "OK"
+            }
+          ],
+          "windows": [
+            {
+              "forward": 0,
+              "reverse": 0
+            }
+          ],
+          "internalSeams": [
+            15.1177828459541
+          ],
+          "shift": 15.1177828459541,
+          "cap": 1.75,
+          "nativeStop": [
+            -53.72072144234641,
+            7.2805,
+            -58.251211036501964
+          ],
+          "bearings": 16,
+          "wheels": 0,
+          "innerPhysical": true,
+          "farPhysical": true,
+          "contact": null,
+          "externalPort": "CLOSED"
+        },
+        "pocket": {
+          "portM": 140.8941344494632,
+          "endM": 157.3441344494632,
+          "commissioned": false,
+          "shore": {
+            "m": 152.0941344494632,
+            "bearings": 4,
+            "oldCapPhysical": true,
+            "capPhysical": true,
+            "oldUnchanged": true
+          }
+        },
+        "trunkLive": null,
+        "queries": 15179,
+        "ground": true,
+        "body": false
+      },
+      "error": "unexpected blockage m02.visible.obstruction",
+      "last": {
+        "active": "m02.silver-ridge",
+        "owners": [
+          [
+            "m02.creekwind-south",
+            3.6,
+            0,
+            0
+          ],
+          [
+            "m02.jade-west-return",
+            34.70903610252798,
+            0,
+            0
+          ],
+          [
+            "m02.silver-ridge",
+            74.6112394724704,
+            3.0959555105616308,
+            1
+          ],
+          [
+            "m02.tide-ledge",
+            1.8,
+            0,
+            0
+          ],
+          [
+            "m02.silver-foothills",
+            18.7177828459541,
+            0,
+            0
+          ]
+        ],
+        "phase": "ride",
+        "station": "",
+        "board": false,
+        "p": [
+          -156.07528,
+          32.49285,
+          -228.84329
+        ],
+        "cart": [
+          -156.17994,
+          31.48484,
+          -228.90128
+        ],
+        "s": 74.61124,
+        "v": 3.09596,
+        "heads": {
+          "pieces": 500,
+          "colliders": 13,
+          "preflight": 2414,
+          "inMotion": 12028,
+          "maxErrorM": 0.001057346701622025
+        },
+        "target": "m02.ridge-west.bench",
+        "blocker": "m02.visible.obstruction",
+        "seam": [
+          1704,
+          0.0001615
+        ],
+        "steps": [
+          1463,
+          0.05166667
+        ],
+        "trunkObstacle": null,
+        "silver": {
+          "admitted": true,
+          "oldTerminalRetained": false,
+          "native": [
+            {
+              "proved": true,
+              "checks": 16,
+              "missing": 0,
+              "errorM": 0.00018793845176695578,
+              "filledFlange": 0,
+              "reason": "OK"
+            }
+          ],
+          "windows": [
+            {
+              "forward": 0,
+              "reverse": 0
+            }
+          ],
+          "internalSeams": [
+            15.1177828459541
+          ],
+          "shift": 15.1177828459541,
+          "cap": 1.75,
+          "nativeStop": [
+            -53.72072144234641,
+            7.2805,
+            -58.251211036501964
+          ],
+          "bearings": 16,
+          "wheels": 0,
+          "innerPhysical": true,
+          "farPhysical": true,
+          "contact": null,
+          "externalPort": "CLOSED"
+        },
+        "pocket": {
+          "portM": 140.8941344494632,
+          "endM": 157.3441344494632,
+          "commissioned": false,
+          "shore": {
+            "m": 152.0941344494632,
+            "bearings": 4,
+            "oldCapPhysical": true,
+            "capPhysical": true,
+            "oldUnchanged": true
+          }
+        },
+        "trunkLive": null,
+        "queries": 40176,
+        "ground": true,
+        "body": false
+      },
+      "trace": {
+        "samples": 455,
+        "sha256": "bb330b8f2a1407583d27ad3aa4bd6ec561f5e06d096eb1d940bd924e743b22ce",
+        "otherCartsHeld": 4
+      }
+    }
+  },
+  "browser": "158.0.8127.0"
+}

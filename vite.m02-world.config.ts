@@ -86,7 +86,7 @@ if(!["","1"].includes(dualEnd)||dualEnd&&(!mirrorTrunk||!mirrorShore||process.en
 const ridgeWest=process.env.WS_M02_RIDGE_WEST??"";
 if(!["","1"].includes(ridgeWest)||ridgeWest&&(!dualEnd||!regional||manualGLift||labS43||process.env.WS_U01_G!=="1"||
    createHash("sha256").update(readFileSync("studio/examples/m02/ridge-west.candidate.json"))
-   .digest("hex")!=="7b0ead0e54ab2be8df1b98086a355c4298f2889bf8c042f491e21e6b441db75a"))
+   .digest("hex")!=="7a7890c0215b305e7341af301377f332f3f8955702f3e585cfb0a2bef82b92d1"))
   throw Error("Ridge continuation needs exact registered dual-end candidate and sealed extension");
 const silverWest=process.env.WS_M02_SILVER_WEST_POCKET??"";
 if(!["","1"].includes(silverWest)||silverWest&&(!joint||!dual||manualGLift||labS43||jadeBank||mirrorTrunk&&!dualEnd||

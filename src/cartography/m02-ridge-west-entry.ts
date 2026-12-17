@@ -19,7 +19,7 @@ export async function openM02WorldRail(host:BranchHost,bind=false){
  if(bind||!host.combined||import.meta.env.VITE_WS_M02_RIDGE_WEST!=="1"||
     import.meta.env.VITE_WS_M02_DUAL_END_POCKETS!=="1"||import.meta.env.VITE_WS_U01_G!=="1"||
     west.terrain!==works.terrain||west.oldRoute!==works.fixtureSha256||
-    await hash(wire(west))!=="c37a5d8a552a4389e7986ac29990d388fbb280036b11d6b79397a1533cd049fb"||
+    await hash(wire(west))!=="90426e7d13a89edc1f87ad85ce420753778e1906ae8fc20afad6c008a1cf7206"||
     west.externalPort.authorized||west.strips.length!==3||west.benches.length||
     wire(west.strips[0].rows[0])!==wire(works.strips[0].rows.at(-1)))
    throw Error("Ridge extension requires its exact private donor and guarded seam");

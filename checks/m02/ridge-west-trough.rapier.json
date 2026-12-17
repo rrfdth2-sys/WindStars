@@ -1,0 +1,111 @@
+{
+  "schema": "windstars.m02.ridge-west-lookahead.v1",
+  "cause": "At telemetry s 74.61124 m the full 7.2585684 m lookahead reached two real visible head meshes in the concave transition. Positive-only 0.06 m fine steps missed these. Not a physical crash.",
+  "oldCode": "5277974741179f8dab59cc833f3505291543e348",
+  "newFixture": "7a7890c0215b305e7341af301377f332f3f8955702f3e585cfb0a2bef82b92d1",
+  "change": "Smooth terminal grade reversal over 3.5 m instead of 2 m. Same stock shell, same .022 m skin, no collision filters or altered physical thresholds.",
+  "scope": "Isolated Rapier at the displayed Web pose/velocity and extra two-way starts every .02 m from s78 to s86. Independent from actual game receipts.",
+  "before": {
+    "first": 74.61124,
+    "speed": 3.09596,
+    "probeM": 7.258568400888887,
+    "k": 28,
+    "hits": [
+      {
+        "a": 81.35133922939681,
+        "b": 81.61057381514286,
+        "head": true,
+        "toi": 0.7931811213493347
+      },
+      {
+        "a": 81.61057381514286,
+        "b": 81.86980840088889,
+        "head": true,
+        "toi": 0.3704688251018524
+      }
+    ],
+    "moving": [
+      {
+        "dir": 1,
+        "strideM": 0.13,
+        "movingHits": 27,
+        "firstS": 81.44
+      },
+      {
+        "dir": 1,
+        "strideM": 0.19,
+        "movingHits": 38,
+        "firstS": 81.38
+      },
+      {
+        "dir": 1,
+        "strideM": 0.26,
+        "movingHits": 47,
+        "firstS": 81.3
+      },
+      {
+        "dir": -1,
+        "strideM": 0.13,
+        "movingHits": 28,
+        "firstS": 82.98
+      },
+      {
+        "dir": -1,
+        "strideM": 0.19,
+        "movingHits": 38,
+        "firstS": 82.84
+      },
+      {
+        "dir": -1,
+        "strideM": 0.26,
+        "movingHits": 47,
+        "firstS": 82.72
+      }
+    ]
+  },
+  "after": {
+    "first": 74.61124,
+    "speed": 3.09596,
+    "probeM": 7.258568400888887,
+    "k": 28,
+    "hits": [],
+    "moving": [
+      {
+        "dir": 1,
+        "strideM": 0.13,
+        "movingHits": 0,
+        "firstS": null
+      },
+      {
+        "dir": 1,
+        "strideM": 0.19,
+        "movingHits": 0,
+        "firstS": null
+      },
+      {
+        "dir": 1,
+        "strideM": 0.26,
+        "movingHits": 0,
+        "firstS": null
+      },
+      {
+        "dir": -1,
+        "strideM": 0.13,
+        "movingHits": 0,
+        "firstS": null
+      },
+      {
+        "dir": -1,
+        "strideM": 0.19,
+        "movingHits": 0,
+        "firstS": null
+      },
+      {
+        "dir": -1,
+        "strideM": 0.26,
+        "movingHits": 0,
+        "firstS": null
+      }
+    ]
+  }
+}
