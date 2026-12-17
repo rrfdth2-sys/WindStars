@@ -30,6 +30,16 @@ try{
  assert.deepEqual(w.lane.at(w.shift).position,old.at(0).position);
  assert.deepEqual(w.lane.at(w.shift+3.6).position,old.at(3.6).position);
  assert.equal(composeRailServiceAtlas(svc.index,svc.order).stops.length,4);
+ const witnesses=old.edges.slice(0,-1).map(e=>e.s1).filter(s=>!svc.seams.some(j=>Math.abs(j.railM-s)<=1e-6));
+ for(const s of witnesses)for(const q of [s-.04,s,s+.04]){
+   const a=old.at(q).position,b=w.lane.at(q+w.shift).position;
+   assert(Math.hypot(...a.map((n,i)=>n-b[i]))<1e-10,"old witness world poses must not move");
+ }
+ const liveFailureM=14.755953903957376;
+ const preflightM=witnesses.find(s=>s<liveFailureM+.08&&s>liveFailureM-2.15);
+ assert(preflightM<w.shift&&preflightM+w.shift>w.shift,"old numeric ghost crossing reproduced");
+ console.log(JSON.stringify({originalWitnesses:witnesses.length,misappliedLocalM:preflightM,actualCumulativeM:preflightM+w.shift,exactWorldProbeUnchanged:true}));
+
  assert(!scene.getObjectByName('m02.trunk.silver.foothill-west.01.closed-east'));
  assert(scene.getObjectByName('m02.trunk.silver.foothill-west.01.closed-southwest'));
  let samples=0;

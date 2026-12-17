@@ -358,7 +358,10 @@ export async function mountWorldRail(o:Props){
         sampleRailMaxError=Math.max(sampleRailMaxError,Math.abs(hit.timeOfImpact-.174));
       }
     }
-    for(const seam of i.templateRailSeams??[]){
+    for(const localSeam of i.templateRailSeams??[]){
+      // The west engineering route adds an arc prefix; these existing floor
+      // witnesses belong to the unchanged old through-service world poses.
+      const seam=localSeam+(silver?.shift??0);
       if(seam>=Math.min(a,b)-.08&&seam<=Math.max(a,b)+.08&&!seamSupport(seam))
         return {freeM:T.MathUtils.clamp(Math.abs(seam-a)-.12,0,length),blockerId:"m02.track.unsupported-seam"};
     }
