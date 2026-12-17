@@ -552,3 +552,5 @@ or an Android benchmark. Old-map B24 geometry and storage untouched.
 - 两处分层路基实测总高 3.87 / 3.32m，每级仍不超 3m。Rapier 内部修正会重排顶点，按本体 XZ 匹配实际墙脚；918 射线只认对应承托面，去支承拒绝。初版 (93cc2263) 未覆盖高差变化处两侧三角收边，8 处已补齐（新增 1 批、1 个 8 面碰撞体，不增行走面）；纵向 808 点实测入地 18.4–126.1mm。相同局部原墙、实测地表与相机下碰撞 0/48 → 48/48；checks/m02/ridge-link-return-ab.* 为 WebGL 正交剖面，不冒充实际游戏。修后独立 Rapier 双向 4540 次车体、13620 次动态前探通过。
 - 旧版取景等待将 62m 当一次 55s 操作，首趟 s154.559m 仍以 3.1m/s 前进时中断；checks/m02/ridge-link-timing-hold 留存，非通过证据。取景改成每 10m 维持原 55s 看门，未改任何速度、动力与阈值。收边最终构建 86482dfb…，真实游戏结果另记；Android、雨天、正式安装及发布 NOT RUN，B25 冻结。
 - 复现：沿用原 FIELD 与 CHROMIUM。node tools/m02-ridge-link.mjs "$FIELD/districts.json"；node tests/m02-ridge-link-native.mjs；node tests/m02-ridge-link-corners.mjs "$FIELD/districts.json" "$DIAG"；沿用上条岭西构建命令并加 WS_M02_RIDGE_LINK=1，空 WEB 和 OUT，node tests/u01-g-dual-touch.mjs "$WEB" "$OUT" ridge-link。取消该位即回岭西，未修改其存档空间。
+
+- 收边前对照 B：checks/m02/ridge-link-before-return/ 为 93cc2263 的 9b992653… 旧构建与分段取景脚本，不是收边版。触屏实测自动 219.41494m 至南鞍林场、手动 136.11897m 倒回岭西，均零速、下车有地；旧 10 键不变。轨迹与 6 幅原截图按回执 SHA 归档。因 8 处未封边，仍不得准入，里程不重复计，站外步行及树冠视觉另验。
