@@ -88,6 +88,11 @@ if(!["","1"].includes(ridgeWest)||ridgeWest&&(!dualEnd||!regional||manualGLift||
    createHash("sha256").update(readFileSync("studio/examples/m02/ridge-west.candidate.json"))
    .digest("hex")!=="7a7890c0215b305e7341af301377f332f3f8955702f3e585cfb0a2bef82b92d1"))
   throw Error("Ridge continuation needs exact registered dual-end candidate and sealed extension");
+const ridgeLink=process.env.WS_M02_RIDGE_LINK??"";
+if(!["","1"].includes(ridgeLink)||ridgeLink&&(!ridgeWest||
+   createHash("sha256").update(readFileSync("studio/examples/m02/ridge-link.candidate.json")).digest("hex")!=="d56f747bc5aaaae62b720e12dc212d2d62d108e5c8c6fba9d820e338d67a0584"||
+   createHash("sha256").update(readFileSync("src/world/plots.json")).digest("hex")!=="668bf91d20cbac07bb8be8f83ac0a1e66d007adf24ed2c02a142b152d8b793fe"))
+  throw Error("South saddle requires approved vegetation and the sealed private Ridge West build");
 const silverWest=process.env.WS_M02_SILVER_WEST_POCKET??"";
 if(!["","1"].includes(silverWest)||silverWest&&(!joint||!dual||manualGLift||labS43||jadeBank||mirrorTrunk&&!dualEnd||
    process.env.WS_U01_G!=="1"||createHash("sha256")
@@ -218,6 +223,7 @@ export default defineConfig({
     'import.meta.env.VITE_WS_U01_WEST_REV2_INSPECT':JSON.stringify(westInspect),
     'import.meta.env.VITE_WS_M02_MIRROR_TRUNK_SHORE':JSON.stringify(mirrorShore),
     'import.meta.env.VITE_WS_M02_DUAL_END_POCKETS':JSON.stringify(dualEnd),
+    'import.meta.env.VITE_WS_M02_RIDGE_LINK':JSON.stringify(ridgeLink),
     'import.meta.env.VITE_WS_M02_RIDGE_WEST':JSON.stringify(ridgeWest),
     'import.meta.env.VITE_WS_M02_SILVER_WEST_POCKET':JSON.stringify(silverWest),
     'import.meta.env.VITE_WS_M02_MIRROR_TRUNK_POCKET':JSON.stringify(mirrorTrunk),

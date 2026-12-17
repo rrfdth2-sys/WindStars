@@ -28,7 +28,12 @@ export const offset=(p:WorldPoint,t:WorldPoint,u:number,v:number,y=p[1]):WorldPo
 const check=(ok:unknown,msg:string)=>{if(!ok)throw Error('M02: '+msg)};
 const smooth=(x:number)=>{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x);};
 export type Row = {left:WorldPoint; right:WorldPoint; leftGroundY:number; rightGroundY:number};
-type Strip = {id:string;stopId?:string;kind:'formation'|'platform'|'approach';rows:Row[]};
+type Strip = {id:string;stopId?:string;kind:'formation'|'platform'|'approach';rows:Row[];
+  footingFor?:{id:string;startRow:number}};
+/** Local spread course below a tall formation, not an increased wall limit.
+ * Same stationing as upper work; the wider lower courses are real closed
+ * solids on the native survey, with visible shoulders and blocking walls. */
+type SpreadCourse={fromM:number;toM:number;riseM:number;widenM:number};
 export type Bench = {stopId:string;center:WorldPoint;tangent:WorldPoint;halfLengthM:number;halfWidthM:number;bevelM:number;floorYM:number;maxCutM:number;grade?:number};
 const writePoint=(p:WorldPoint):WorldPoint=>[float(p[0]),float(p[1]),float(p[2])];
 export function applyBenchHeight(base:GroundProbe, benches:readonly Bench[]):GroundProbe{
@@ -57,7 +62,7 @@ export function assertStripWinding(id:string, rows:readonly Row[]):number {
 }
 
 export function buildM02Earthwork(lane:RailSurveyLane, stops:readonly PlatformSpec[], paths:readonly FootpathSpec[],
-  base:GroundProbe, protectedAt:TerrainGuard, policy:{maxWalkGrade:number;maxRiseM:number;terrainMarginM?:number;extension?:{regionId:string;index:RegionalRailIndex}}) {
+  base:GroundProbe, protectedAt:TerrainGuard, policy:{maxWalkGrade:number;maxRiseM:number;terrainMarginM?:number;spreadCourses?:readonly SpreadCourse[];extension?:{regionId:string;index:RegionalRailIndex}}) {
   check(Number.isFinite(lane.lengthM)&&lane.lengthM>=8,'incomplete lane');
   const e=policy.extension;
   check(stops.length===paths.length&&stops.length===(e?1:2)&&new Set(stops.map(s=>s.id)).size===stops.length,
@@ -114,29 +119,53 @@ export function buildM02Earthwork(lane:RailSurveyLane, stops:readonly PlatformSp
     }
   }
   const ground=applyBenchHeight(base,benches);
-  const contact=(p:WorldPoint,role:string)=>{
-    const h=ground(p[0],p[2]),gap=p[1]-h;
+  const contact=(p:WorldPoint,role:string,supportY?:number)=>{
+    const h=supportY??ground(p[0],p[2]),gap=p[1]-h;
     check(Number.isFinite(h)&&!protectedAt(p[0],p[2]),role+' crosses protected ground');
     check(gap>=-(policy.terrainMarginM??.012)&&gap<=policy.maxRiseM, role+' lacks surface clearance or support budget ('+gap.toFixed(3)+'m)');
     stats.supportCheckCount++;stats.maxSupportRiseM=Math.max(stats.maxSupportRiseM,gap);
     return h;
   };
-  const row=(left:WorldPoint,right:WorldPoint,role:string):Row=>{
-    const u=contact(left,role), v=contact(right,role), middle:WorldPoint=left.map((x,i)=>(x+right[i])/2) as unknown as WorldPoint;
-    const m=contact(middle,role);
+  const row=(left:WorldPoint,right:WorldPoint,role:string,supportY?:number):Row=>{
+    const u=contact(left,role,supportY), v=contact(right,role,supportY), middle:WorldPoint=left.map((x,i)=>(x+right[i])/2) as unknown as WorldPoint;
+    const m=contact(middle,role,supportY);
     if(role==='formation')for(const [p,h] of [[left,u],[right,v],[middle,m]] as const){
       stats.minFormationGapM=Math.min(stats.minFormationGapM,p[1]-h);stats.maxFormationGapM=Math.max(stats.maxFormationGapM,p[1]-h);
     }
     return {left:writePoint(left),right:writePoint(right),leftGroundY:float(u),rightGroundY:float(v)};
   };
   const rows:Row[]=[], sc=Math.ceil(lane.lengthM/stats.gridStepM);
+  const formationId=addition?addition.runs[0].id+'.formation':'m02.east-meadow.creekwind-sw.formation';
+  const footings=(policy.spreadCourses??[]).map((plan,i,plans)=>{
+    const {fromM,toM,riseM,widenM}=plan;
+    check(e&&plans.length<=4&&fromM>=.4&&toM<=lane.lengthM-.4&&toM-fromM>=1&&
+      (!i||plans[i-1].toM+.4<=fromM)&&riseM>=.16&&riseM<=1.5&&widenM>=.12&&widenM<=.75,
+      'invalid bearing course bounds');
+    const strip:Strip={id:formationId+'.spread.'+i,kind:'formation',rows:[],
+      footingFor:{id:formationId,startRow:Math.ceil(sc*fromM/lane.lengthM)}};
+    return {plan,strip};
+  });
   for(let i=0;i<=sc;i++){
     const s=lane.lengthM*i/sc, {position:p,tangent:t}=lane.at(s);
     const tapered=smooth((s-10.5)/1.2)*smooth((18-s)/1.2);
     const left=e?1.38:1.38-(1.38-1.24)*tapered;
-    rows.push(row(offset(p,t,0,-left,p[1]-.04),offset(p,t,0,1.38,p[1]-.04),'formation'));
+    const footing=footings.find(f=>s>=f.plan.fromM&&s<=f.plan.toM);
+    let cap:number|undefined;
+    if(footing){
+      const {plan,strip}=footing,w=1.38+plan.widenM;
+      const bed=Array.from({length:17},(_,j)=>{
+        const [x,,z]=offset(p,t,0,w*(j/8-1));
+        check(!protectedAt(x,z),'spread footing crosses protected ground');
+        return ground(x,z);
+      });
+      cap=float(Math.max(...bed)+plan.riseM);
+      check(cap-Math.min(...bed)<=policy.maxRiseM&&cap<p[1]-.20,'spread footing lacks support or headroom');
+      check(i===strip.footingFor!.startRow+strip.rows.length,'spread footing stationing changed');
+      strip.rows.push(row(offset(p,t,0,-w,cap),offset(p,t,0,w,cap),'spread'));
+    }
+    rows.push(row(offset(p,t,0,-left,p[1]-.04),offset(p,t,0,1.38,p[1]-.04),'formation',cap));
   }
-  strips.push({id:addition?addition.runs[0].id+'.formation':'m02.east-meadow.creekwind-sw.formation',kind:'formation',rows});
+  strips.push({id:formationId,kind:'formation',rows},...footings.map(f=>f.strip));
   const approaches=[];
   for(const site of planned){
     const {stop,center,tangent,halfLengthM,halfWidthM}=site;

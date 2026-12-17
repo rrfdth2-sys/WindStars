@@ -15,6 +15,7 @@ export async function openM02WorldRail(host:Parameters<typeof creekwind>[0]){
   const g=import.meta.env.VITE_WS_U01_G==="1";
   if(g&&(import.meta.env.VITE_WS_U01_NORTH!=="1"||import.meta.env.VITE_WS_U01_REGIONAL!=="1"||
      import.meta.env.VITE_WS_U01_V2_COPY!=="1"))throw Error("U01 G requires the complete private baseline");
+  const ridgeLink=import.meta.env.VITE_WS_M02_RIDGE_LINK==="1";
   const ridgeWest=import.meta.env.VITE_WS_M02_RIDGE_WEST==="1";
   type Rail=Awaited<ReturnType<typeof creekwind>>;
   const services:Rail[]=[],maps:Pick<Rail,"map">[]=[];
@@ -36,7 +37,7 @@ export async function openM02WorldRail(host:Parameters<typeof creekwind>[0]){
     const s=await open({...host,combined:true,claimBlocked:()=>services.some((other,j)=>j!==index&&other.busy())},false);
     const m=s.map();registerMap(m);
     const west=g&&!manual&&index===1;
-    if(m.index.links.length!==(north?(g?2:1):(!manual&&index===0)||west||westRidge?1:0))throw Error("No new inter-service grant");
+    if(m.index.links.length!==(westRidge&&ridgeLink?2:north?(g?2:1):(!manual&&index===0)||west||westRidge?1:0))throw Error("No new inter-service grant");
     // Seams are identified by directed, verified pins, not by import order.
     // No unverified outer arm or transfer is included in the registry.
     function requirePin(id:string,source:string,port:string,dest:string,inlet:string){
@@ -45,6 +46,7 @@ export async function openM02WorldRail(host:Parameters<typeof creekwind>[0]){
          !(e.gapM>=0&&e.gapM<.001&&e.tangentDot>.99985))throw Error("Unverified M02 link "+id);
     }
     if(westRidge){
+      if(ridgeLink)requirePin("m02.ridge-link.join","m02.ridge-west","m02.ridge-west.run.end","m02.ridge-link","m02.ridge-link.run.start");
       if(!ridgeWest||m.atlas.id!=="m02.silver-ridge"||index!==2)throw Error("Ridge service identity mismatch");
       requirePin("m02.ridge-west.join","m02.silver-ridge","m02.silver-ridge.run.end","m02.ridge-west","m02.ridge-west.run.start");
     }
@@ -89,7 +91,7 @@ export async function openM02WorldRail(host:Parameters<typeof creekwind>[0]){
       d.m02FoothillsLink!=="m02.silver-foothills.join"))throw Error("Missing G field seal");
     if(!d.m02ProtectedWater||d.m02ProtectedWater===jadeSeal)throw Error("Missing Mirror Lake seal");
     d.m02LakeProtectedWater=d.m02ProtectedWater;d.m02ProtectedWater=jadeSeal;
-    if(services.length!==(manual?4:5)||stops.size!==(ridgeWest?15:g?14:north?12:11)||runs.size!==(ridgeWest?10:g?9:north?7:6))throw Error("Incomplete U01 operating district");
+    if(services.length!==(manual?4:5)||stops.size!==(ridgeLink?16:ridgeWest?15:g?14:north?12:11)||runs.size!==(ridgeLink?11:ridgeWest?10:g?9:north?7:6))throw Error("Incomplete U01 operating district");
   }
   if(g&&!manual){
     const lines=services.map(s=>{

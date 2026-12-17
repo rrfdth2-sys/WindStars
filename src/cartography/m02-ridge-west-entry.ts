@@ -27,20 +27,22 @@ export async function openM02WorldRail(host:BranchHost,bind=false){
  if(check.totalSamples!==west.guard.samples||await hash(check.canonical)!==west.guard.sha256)
    throw Error("M02 ridge world terrain, water or old road changed");
  const base=donor.map as unknown as RailRegionSpec,next=west.map as unknown as RailRegionSpec;
- const service=await compileM02ThroughService([base,next]);
+ const arm=import.meta.env.VITE_WS_M02_RIDGE_LINK==="1"?
+   await (await import("./m02-ridge-link-entry")).receiveRidgeLink(host,west):undefined;
+ const service=await compileM02ThroughService(arm?[base,next,arm.map]:[base,next]);
  const seam=service.seams[0],stop=west.stop;
- if(next.id!=="m02.ridge-west"||service.berths.length!==3||service.berths[2].id!==stop.id||
-   service.seams.length!==1||Math.abs(seam.railM-west.oldM)>1e-7||Math.abs(service.line.routes.main.lengthM-west.fullM)>1e-7||
+ if(next.id!=="m02.ridge-west"||service.berths.length!==(arm?4:3)||service.berths[2].id!==stop.id||
+   service.seams.length!==(arm?2:1)||Math.abs(seam.railM-west.oldM)>1e-7||Math.abs(service.line.routes.main.lengthM-(arm?.fullM??west.fullM))>1e-7||
    seam.link.id!=="m02.ridge-west.join"||seam.link.gapM>.001||seam.link.tangentDot<.99985)
    throw Error("M02 ridge donor port mismatch");
  const atlas=composeRailServiceAtlas(service.index,service.order);
  const platform={id:stop.id,title:stop.title,sM:stop.sM+seam.railM,side:stop.platform.side,center:stop.platform.center} as unknown as WorldRailPlatform;
  const result=await openSurveyedBranch({...host,measuredHeads:mountMeasuredRunningHeads},donor,works,base.id,west.oldRoute,false,{
-   platform,strips:west.strips as unknown as EarthStrip[],
+   platform,arm,strips:west.strips as unknown as EarthStrip[],
    through:{service,atlas:atlas.atlas,selected:(from,to,gate)=>railServicePlan(atlas,from,to,gate)}
  });
  host.canvas.dataset.m02RidgeWest=JSON.stringify({newM:west.additionM,seam:seam.railM,newStop:platform.id,
-   terrainSeal:west.guard.sha256,externalClosed:west.externalPort.id});
+   terrainSeal:west.guard.sha256,externalClosed:arm?null:west.externalPort.id});
  return result;
 }
 
