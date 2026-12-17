@@ -61,6 +61,7 @@ type Props={scene:T.Scene;phys:Physics;game:Adventure;hero:Character;spec:RailRe
   closedSample?:{endM:number;buffer:R.Collider;track:ReadonlySet<R.Collider>;
     west?:{endM:number;buffer:R.Collider};expectedHeads:number;
     observe?:(a:number,b:number,kind:string,c?:R.Collider)=>void;audit?:()=>unknown;seams:readonly {id:string;atM:number;proof:()=>{proved:boolean;checks:number;errorM:number;reason:string}}[]};
+  measuredHeads?:typeof import("./m02-measured-heads").mountMeasuredRunningHeads;
   installMirrorTrunk?:(old:RailLine["routes"]["main"],parts:readonly RailPart[])=>MountedMirrorTrunkPocket;
   installSilverWest?:(old:RailLine["routes"]["main"],parts:readonly RailPart[])=>MountedSilverWestPocket;
   installJadeBank?:(old:RailLine["routes"]["main"],parts:readonly RailPart[])=>MountedJadeBank;
@@ -111,6 +112,9 @@ export async function mountWorldRail(o:Props){
   if(o.installJadeBank&&(!through||sample||lift||o.turnout||spec.id!=="m02.jade-west-return"))throw Error("Jade private terminal cannot overlap another controller");
   if(o.installMirrorTrunk&&(!through||sample||lift||o.turnout||o.installJadeBank||!o.combined))
     throw Error("Mirror trunk requires its unmodified joint through service as the sole cart owner");
+  if(o.measuredHeads&&(!through||!o.combined||sample||lift||o.turnout||spec.id!=="m02.silver-ridge"||
+    import.meta.env.VITE_WS_M02_RIDGE_WEST!=="1"))throw Error("M02 native ridge inspection requires the through donor");
+  const heads=o.measuredHeads?.(world,physical,[...parts.values()].flat());
   const eastPocket=o.installMirrorTrunk?.(realLane,[...parts.values()].flat());
   if(o.installSilverWest&&(!through||o.installJadeBank||sample||lift||o.turnout||spec.id!=="m02.silver-foothills"))
     throw Error("Silver West requires its independent real west port");
@@ -302,6 +306,7 @@ export async function mountWorldRail(o:Props){
     // before a seated player reaches the new district.
     const at=railFrame(lane.at(a));
     phys.stream(at.p);
+    if(heads&&!heads.supports(b))return {freeM:0,blockerId:"m02.ridge-west.missing-head"};
     const jadeMouth=o.jadeMouth?.gate(a,b);
     if(jadeMouth)return jadeMouth;
     for(const s of fixedSeams){
@@ -395,7 +400,9 @@ export async function mountWorldRail(o:Props){
     // below the visible chassis is not allowed to hit its own rail.
     // Query the physical chassis once the full longitudinal envelope can
     // reach the newly physical donor stock, not when the cart centre does.
-    const bankSweep=!!trunk&&Math.max(a,b)+railCartPreset.occupiedHalfM+.022>=trunk.donorStockStartM||!!bank&&Math.min(a,b)<=west.sM+railCartPreset.occupiedHalfM||
+    // The ridge also carries the native rail head geometry. Sweep with
+    // the same actual chassis as the already admitted donor steel.
+    const bankSweep=!!heads||!!trunk&&Math.max(a,b)+railCartPreset.occupiedHalfM+.022>=trunk.donorStockStartM||!!bank&&Math.min(a,b)<=west.sM+railCartPreset.occupiedHalfM||
       !!o.jadeMouth&&Math.min(a,b)<=o.jadeMouth.boundary+railCartPreset.occupiedHalfM||
       !!o.lap&&!!turnout?.choice.branchOwns(Math.max(a,b));
     const bodyShape=bankSweep?bankBody:shape;
@@ -831,6 +838,7 @@ export async function mountWorldRail(o:Props){
     d.m02RailS=v.s.toFixed(5);d.m02Speed=v.v.toFixed(5);
     if(sample?.audit)d.m02NorthBoreClearance=JSON.stringify(sample.audit());
     if(sample)d.m02ReturnPhysical=JSON.stringify({railChecks:sampleRailChecks,maxHeadError:sampleRailMaxError});
+    if(heads)d.m02RidgeHeads=JSON.stringify(heads.measurements());
     d.m02RailMotion=[motionSteps,maxObservedStepM.toFixed(8)].join(",");d.m02Station=stationAt()?.id??"";
     d.m02Player=game.p.toArray().map(x=>x.toFixed(5)).join(",");
     d.m02Feet=String(phys.grounded);d.m02AvatarCollider=String(phys.capsule.isEnabled());

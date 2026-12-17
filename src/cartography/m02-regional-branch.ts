@@ -9,7 +9,9 @@ import type {RailRegionSpec} from "./rail-region";
 export type BranchHost=Omit<Parameters<typeof mountWorldRail>[0],"spec"|"infrastructure"|"through">;
 type Output={fixtureSha256:string;terrain:string;benches:unknown[];strips:unknown[]};
 type Shape={map:unknown;construction:{stops:{id:string;title:string;sM:number;platform:{side:number;center:number[]}}[]}};
-export async function openSurveyedBranch(host:BranchHost,route:Shape,works:Output,id:string,pin:string,bind=false){
+export async function openSurveyedBranch(host:BranchHost,route:Shape,works:Output,id:string,pin:string,bind=false,extension?:{
+ platform:WorldRailPlatform;strips:EarthStrip[];through:NonNullable<Parameters<typeof mountWorldRail>[0]["through"]>
+}){
  const spec=route.map as RailRegionSpec,layer=spec.runs[0].layer;
  if(import.meta.env.VITE_WS_M02_UPLAND!=="1"||spec.id!==id||works.fixtureSha256!==pin||
     works.terrain!=="5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4"||
@@ -18,7 +20,13 @@ export async function openSurveyedBranch(host:BranchHost,route:Shape,works:Outpu
    throw Error("Unverified or connected M02 branch "+id);
  const floors=route.construction.stops.map(p=>({id:p.id,title:p.title,sM:p.sM,side:p.platform.side,
    center:p.platform.center})) as unknown as WorldRailPlatform[];
- const strips=works.strips as EarthStrip[];
+ const strips=[...works.strips as EarthStrip[]];
+ if(extension){
+   if(import.meta.env.VITE_WS_M02_RIDGE_WEST!=="1"||bind||layer!=="L0"||id!=="m02.silver-ridge"||
+      extension.strips.length!==3||!host.measuredHeads||extension.through.service.seams[0].link.id!=="m02.ridge-west.join")
+     throw Error("M02 extension lacks private registration or running surfaces");
+   floors.push(extension.platform);strips.push(...extension.strips);
+ }
  let contacts=0,drift=0;
  for(const s of strips)for(const row of s.rows)for(const side of ["left","right"] as const){
   const [x,,z]=row[side];
@@ -35,7 +43,7 @@ export async function openSurveyedBranch(host:BranchHost,route:Shape,works:Outpu
   JSON.stringify([c.translation(),c.rotation(),c.isEnabled(),c.isSensor()]);
  world.forEachCollider(c=>old.set(c.handle,finger(c)));
  const infrastructure=mountM02Earthwork(host.scene,host.phys,strips,floors);
- const service=await mountWorldRail({...host,spec,infrastructure});
+ const service=await mountWorldRail({...host,spec,infrastructure,through:extension?.through});
  for(const [h,v] of old){
    const c=world.getCollider(h);
    if(!c||finger(c)!==v)throw Error("M02 branch altered an old collider");

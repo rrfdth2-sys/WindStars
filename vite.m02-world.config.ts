@@ -83,6 +83,11 @@ if(!["","1"].includes(mirrorShore)||mirrorShore&&(!mirrorTrunk||
 const dualEnd=process.env.WS_M02_DUAL_END_POCKETS??"";
 if(!["","1"].includes(dualEnd)||dualEnd&&(!mirrorTrunk||!mirrorShore||process.env.WS_M02_SILVER_WEST_POCKET!=="1"))
  throw Error("Private dual-end mode requires both exact mounted end pockets");
+const ridgeWest=process.env.WS_M02_RIDGE_WEST??"";
+if(!["","1"].includes(ridgeWest)||ridgeWest&&(!dualEnd||!regional||manualGLift||labS43||process.env.WS_U01_G!=="1"||
+   createHash("sha256").update(readFileSync("studio/examples/m02/ridge-west.candidate.json"))
+   .digest("hex")!=="7b0ead0e54ab2be8df1b98086a355c4298f2889bf8c042f491e21e6b441db75a"))
+  throw Error("Ridge continuation needs exact registered dual-end candidate and sealed extension");
 const silverWest=process.env.WS_M02_SILVER_WEST_POCKET??"";
 if(!["","1"].includes(silverWest)||silverWest&&(!joint||!dual||manualGLift||labS43||jadeBank||mirrorTrunk&&!dualEnd||
    process.env.WS_U01_G!=="1"||createHash("sha256")
@@ -213,6 +218,7 @@ export default defineConfig({
     'import.meta.env.VITE_WS_U01_WEST_REV2_INSPECT':JSON.stringify(westInspect),
     'import.meta.env.VITE_WS_M02_MIRROR_TRUNK_SHORE':JSON.stringify(mirrorShore),
     'import.meta.env.VITE_WS_M02_DUAL_END_POCKETS':JSON.stringify(dualEnd),
+    'import.meta.env.VITE_WS_M02_RIDGE_WEST':JSON.stringify(ridgeWest),
     'import.meta.env.VITE_WS_M02_SILVER_WEST_POCKET':JSON.stringify(silverWest),
     'import.meta.env.VITE_WS_M02_MIRROR_TRUNK_POCKET':JSON.stringify(mirrorTrunk),
     'import.meta.env.VITE_WS_U01_JADE_BANK_NEXT':JSON.stringify(jadeBank),
