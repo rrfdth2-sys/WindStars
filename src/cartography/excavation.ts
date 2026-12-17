@@ -1,3 +1,4 @@
+import {cropDiscoveryDoor,mountDiscoveryFootPreview} from "./m02-discovery-foot-shared";
 import { bodyById } from "./water/catalog";
 import { studies } from "./active";
 import { shapeRock } from "./karst";
@@ -210,7 +211,13 @@ export function excavation(scene: T.Scene, phys: Physics) {
   }
   if(echoFaces)geo.setAttribute("echoFace",new T.Float32BufferAttribute(echoMark,1));
   geo.setIndex(idx);
-  geo.computeVertexNormals();
+  const foot=import.meta.env.VITE_WS_M02_DISCOVERY_FOOT==="1";
+  if(foot&&(!import.meta.env.PROD||typeof location==="undefined"||
+    location.href!=="https://appassets.androidplatform.net/index.html"||
+    import.meta.env.VITE_WS_M02_DISCOVERY!=="1"||import.meta.env.VITE_WS_U01_V2_COPY!=="1"))
+    throw Error("The sealed discovery corridor must never open on an unpinned entry");
+  const fitted=foot?cropDiscoveryDoor(geo):null;
+  if(!fitted)geo.computeVertexNormals();
   const surfaceY=echoFaces?bodyById("echo-run").points[0][1]:undefined;
   const surface = mesh(scene, geo, mineStone(time,0,undefined,!!regional,!!patina,surfaceY));
   if(echoFaces)surface.userData.echoFinish={triangles:echoFaces,surfaceY};
@@ -220,6 +227,7 @@ export function excavation(scene: T.Scene, phys: Physics) {
     clearDryPortalView(scene,plan!.regional!);
   }
   surface.name = "network/rock";
-  phys.shell(pos, idx, 0);
+  phys.shell(fitted?.vertices??pos, fitted?.indices??idx, 0);
+  if(fitted)mountDiscoveryFootPreview(scene,phys);
   if (geology && plan) return mountRock(scene, phys, geology.finish(), plan);
 }
