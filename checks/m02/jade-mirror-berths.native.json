@@ -1,0 +1,86 @@
+{
+  "scope": "L1 source identities, projection only",
+  "owner": "350006c2ccf52e8cda2016ddd7a9a9149b205560fdeed1d25d53aebade3212c2",
+  "saveIds": [
+    "atlas/rail/m02.silver-foothills/m02.silver-foothills.foot",
+    "atlas/rail/m02.north-ring/m02.north-ring.pine",
+    "atlas/rail/m02.mirror-lake/m02.mirror-lake.north-bank",
+    "atlas/rail/m02.mirror-lake/m02.mirror-lake.east-bank",
+    "atlas/rail/m02.jade-west-return/m02.jade-west-return.bank"
+  ],
+  "ownership": {
+    "schema": "windstars.rail.shared-berths.v1",
+    "units": "m",
+    "berths": [
+      {
+        "id": "m02.mirror-lake.north-bank",
+        "markerId": "atlas/rail/m02.mirror-lake/m02.mirror-lake.north-bank",
+        "regionId": "m02.mirror-lake",
+        "position": [
+          38.585205300633206,
+          3.228772823873081,
+          -60.89439406682416
+        ],
+        "layer": "L0",
+        "gapM": 0,
+        "services": [
+          "m02.silver-foothills",
+          "m02.jade-mirror.intertie.passage"
+        ],
+        "transferGranted": false
+      },
+      {
+        "id": "m02.jade-west-return.bank",
+        "markerId": "atlas/rail/m02.jade-west-return/m02.jade-west-return.bank",
+        "regionId": "m02.jade-west-return",
+        "position": [
+          141.03,
+          8.62,
+          203.62
+        ],
+        "layer": "L0",
+        "gapM": 8.526512829121202e-14,
+        "services": [
+          "m02.jade-mirror.intertie.passage"
+        ],
+        "transferGranted": false
+      }
+    ]
+  },
+  "samples": [
+    {
+      "layer": "L0",
+      "circle": false,
+      "count": 5
+    },
+    {
+      "layer": "L-1",
+      "circle": false,
+      "count": 0
+    },
+    {
+      "layer": "L0",
+      "circle": true,
+      "count": 5
+    },
+    {
+      "layer": "L-1",
+      "circle": true,
+      "count": 0
+    }
+  ],
+  "duplicateGuestMarkers": 0,
+  "newStations": 0,
+  "negatives": [
+    "missing source",
+    "ambiguous source",
+    "coincident but different ID",
+    "wrong level",
+    "wrong name",
+    "vertical drift",
+    "duplicate publication",
+    "stale chart"
+  ],
+  "actualMapTouch": "NOT RUN",
+  "android": "NOT RUN"
+}

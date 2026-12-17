@@ -579,3 +579,7 @@ or an Android benchmark. Old-map B24 geometry and storage untouched.
 ### 2026-12-17 M02 | 玉谷西岸—镜月湖 · 原线保护补验
 
 - 双端转辙机实物闭锁于原线路时，原镜月北岸至浮岛湾停车点（s3.60 至 s39.412）及原 deep-hollow（s1.80 至 s19.275）双向 5,764 次车体检查未卡车，11,528 个原钢轨专属采样最大误差 0.768 mm，原两处四方向占用时均拒绝换线。node tests/m02-jade-mirror-points.mjs <districts.json> <return-closed.json> --stock；checks/m02/jade-mirror-stock-window.native.json。属于局部 L1，不能折算为新通车里程、站点或完整实驾。
+
+### 2026-12-17 M02 | 共站地图展示独立补丁
+
+- 本次只复用原站 ID、三维锚点、层与标记：镜月北岸共用站台只标一次，栖月西岸沿用原标记；共站不等于换乘许可或新站。node tests/m02-jade-mirror-shared-berths.mjs <return-closed.json>，checks/m02/jade-mirror-berths.native.json：两服务共 5 个唯一站标，移动和全图双投影 L1 正常，8 个归属/漂移负例均拒绝，tsc --noEmit 通过。此改动不追认实机触屏或行车验收，实驾构建钉在 e40ff447。

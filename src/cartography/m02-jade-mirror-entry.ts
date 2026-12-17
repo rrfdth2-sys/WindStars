@@ -18,6 +18,7 @@ import {openM02WorldRail as openLake} from "./m02-silver-foothills-entry";
 import {openManualLiftWorldRail} from "./m02-loaded-field-preview";
 import {mountMeasuredRunningHeads} from "./m02-measured-heads";
 import {bindM02Maps} from "./m02-atlas-mount";
+import {shareRegisteredBerths} from "./rail-service-atlas";
 import type {mountUnifiedReturnClosed,prepareUnifiedReturn} from "./m02-return-unified-closed";
 import type {mountJadeReturnInfrastructure} from "./m02-jade-west-return-entry";
 type Host=Parameters<typeof openLake>[0];
@@ -173,7 +174,11 @@ async function mountPassage(host:Host,p:WestPin,n:LakePin,lake:Train,share:{stoc
      if(!p||!floors.has(p.id))throw Error("Missing physical berth");
      return {...p,sM:spec.stops[i].sM};
    }),floors}});
- publish();return runtime;
+ const inbound=runtime.map(),old=lake.map(),guest=inbound.index.regions.find(r=>r.id===spec.id);
+ if(!guest)throw Error("Intertie station ownership missing");
+ const shared=shareRegisteredBerths(guest,[...old.index.regions,...west.service.index.regions],[old.atlas]);
+ d.m02SharedBerths=JSON.stringify(shared.ownership);
+ publish();return {...runtime,map:()=>({...runtime.map(),atlas:shared.atlas})};
 }
 
 export async function openJadeMirrorWorld(host:Host){
