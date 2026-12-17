@@ -8,7 +8,6 @@ import { preview } from "./cartography/layout";
 import { bloom } from "./world/bloom";
 import { AmbientDrift } from "./world/ambient-drift";
 import { pool, waters } from "./cartography/water/map";
-import { depthRegion } from "./world/strata";
 import { scenery } from "./world/scenery";
 import { starCourt } from "./world/starCourt";
 import { CaveGuide } from "./exploration/wayfinding";
@@ -98,7 +97,7 @@ async function boot() {
     ? prepareV2Copy(localStorage,location.href) : null;
   const book = copy?.book ?? new SaveBook(jointCandidate?localRailCandidateStorage(sessionStorage,"windstars.u01."):m02Dual?localRailCandidateStorage(sessionStorage,"windstars.m02-dual."):m02Through?localRailCandidateStorage(sessionStorage):preview||m02Candidate?sessionStorage:localStorage),
     prefs = book.data.prefs;
-  const loadingPacks = packs.start(jointCandidate&&import.meta.env.VITE_WS_M02_RIDGE_LINK==="1"?"u01-g-ridge-link-test":jointCandidate&&import.meta.env.VITE_WS_M02_RIDGE_WEST==="1"?"u01-g-ridge-west-test":jointCandidate&&import.meta.env.VITE_WS_M02_DUAL_END_POCKETS==="1"?"u01-g-dual-end-test":jointCandidate&&import.meta.env.VITE_WS_M02_SILVER_WEST_POCKET==="1"?"u01-g-silver-west-test":jointCandidate&&import.meta.env.VITE_WS_M02_MIRROR_TRUNK_POCKET==="1"?"u01-g-mirror-trunk-test":jointCandidate&&import.meta.env.VITE_WS_U01_RETURN_MOUTH_PILOT==="lap"?"u01-g-return-first-lap-test":jointCandidate&&import.meta.env.VITE_WS_U01_RETURN_MOUTH_PILOT?"u01-g-return-mouth-test":jointCandidate&&import.meta.env.VITE_WS_U01_RETURN_COLD?"u01-g-return-cold-test":jointCandidate&&import.meta.env.VITE_WS_U01_JADE_BANK_NEXT==="1"?"u01-g-jade-bank-next-test":jointCandidate&&import.meta.env.VITE_WS_U01_S43_NEXT==="1"?"u01-g-s43-next-test":jointCandidate&&import.meta.env.VITE_WS_U01_G_S43==="1"?"u01-g-s43-test":jointCandidate&&import.meta.env.VITE_WS_U01_G_MANUAL_LIFT==="1"?"u01-g-manual-lift":jointCandidate&&import.meta.env.VITE_WS_U01_G==="1"?"u01-g-candidate":jointCandidate?"u01-candidate":m02Dual?"m02-dual-candidate":m02Through?"m02-through-candidate":m02Candidate?"m02-candidate":preview);
+  const loadingPacks = packs.start(jointCandidate&&import.meta.env.VITE_WS_M02_SHAFT_PIN?"u01-g-ridge-tide-shaft-test":jointCandidate&&import.meta.env.VITE_WS_M02_RIDGE_LINK==="1"?"u01-g-ridge-link-test":jointCandidate&&import.meta.env.VITE_WS_M02_RIDGE_WEST==="1"?"u01-g-ridge-west-test":jointCandidate&&import.meta.env.VITE_WS_M02_DUAL_END_POCKETS==="1"?"u01-g-dual-end-test":jointCandidate&&import.meta.env.VITE_WS_M02_SILVER_WEST_POCKET==="1"?"u01-g-silver-west-test":jointCandidate&&import.meta.env.VITE_WS_M02_MIRROR_TRUNK_POCKET==="1"?"u01-g-mirror-trunk-test":jointCandidate&&import.meta.env.VITE_WS_U01_RETURN_MOUTH_PILOT==="lap"?"u01-g-return-first-lap-test":jointCandidate&&import.meta.env.VITE_WS_U01_RETURN_MOUTH_PILOT?"u01-g-return-mouth-test":jointCandidate&&import.meta.env.VITE_WS_U01_RETURN_COLD?"u01-g-return-cold-test":jointCandidate&&import.meta.env.VITE_WS_U01_JADE_BANK_NEXT==="1"?"u01-g-jade-bank-next-test":jointCandidate&&import.meta.env.VITE_WS_U01_S43_NEXT==="1"?"u01-g-s43-next-test":jointCandidate&&import.meta.env.VITE_WS_U01_G_S43==="1"?"u01-g-s43-test":jointCandidate&&import.meta.env.VITE_WS_U01_G_MANUAL_LIFT==="1"?"u01-g-manual-lift":jointCandidate&&import.meta.env.VITE_WS_U01_G==="1"?"u01-g-candidate":jointCandidate?"u01-candidate":m02Dual?"m02-dual-candidate":m02Through?"m02-through-candidate":m02Candidate?"m02-candidate":preview);
   const railEntry=m02Candidate?(import.meta.env.VITE_WS_M02_NORTH_BORE==="1"?await import("./cartography/m02-north-bore-entry"):import.meta.env.VITE_WS_M02_RETURN_SAMPLE==="1"?await import("./cartography/m02-return-sample-entry"):m02Dual?await import("./cartography/m02-dual-entry"):m02Through?await import("./cartography/m02-world-through-entry"):import.meta.env.VITE_WS_M02_TEMPLATE
     ?await import("./cartography/m02-template-entry"):await import("./cartography/m02-world-entry")):undefined;
   await railEntry?.mountM02Landscape();
@@ -204,8 +203,8 @@ async function boot() {
   const hapticsToggle = document.getElementById("touch-haptic") as HTMLInputElement;
   hapticsToggle.disabled = !android && typeof navigator.vibrate !== "function";
   const game = new Adventure(scene, phys, zone, toast,
-    actionHaptics(() => hapticsToggle.checked && !hapticsToggle.disabled));
-  let rail:Pick<Awaited<ReturnType<typeof mountWorldRail>>,"board"|"busy"|"mounted"|"tick"|"draw"|"restoreHero"|"updateUI"|"keyEvent"|"pauseManual">|undefined;
+    actionHaptics(() => hapticsToggle.checked && !hapticsToggle.disabled), p=>world.simulationDepth(p));
+  let rail:Pick<Awaited<ReturnType<typeof mountWorldRail>>,"board"|"busy"|"mounted"|"tick"|"draw"|"restoreHero"|"updateUI"|"keyEvent"|"pauseManual"> & {liveLayer?:()=>Layer|null}|undefined;
   game.localUse = () => {
     if(rail?.busy())return true;
     if(rail?.board())return true;
@@ -466,7 +465,7 @@ async function boot() {
     up=down=false;
     el("options").hidden = true;
     el("journey").hidden = false;
-    const current = world.layer(p);
+    const current = shaftLayer()??world.layer(p);
     el("title").textContent = (mode==="navigate"?"星图导航":mode==="travel"?"观景传送":"地标与标记")+
       " · " + current + " · " + Math.round(p.y) + " m";
     const nav = el("layerNav"), controls=el("wayControls");
@@ -888,6 +887,7 @@ async function boot() {
   const key = (s: string) => Number(keys.has(s)),
     dir = new V();
   function simulate(dt: number) {
+    world.beginDepthFrame();
     let x = key("KeyD") - key("KeyA") + stickX,
       z = key("KeyW") - key("KeyS") + stickY;
     dir
@@ -907,7 +907,7 @@ async function boot() {
       free.y += dt * 10 * ((up ? 1 : key("Space")) - Number(run));
       free.y = clamp(
         free.y,
-        depthRegion(p) ? -32.7 : Math.max(-12, height(free.x, free.z)+.26),
+        world.simulationDepth(p) ? -32.7 : Math.max(-12, height(free.x, free.z)+.26),
         165,
       );
       return;
@@ -958,6 +958,7 @@ async function boot() {
     });
   }
   let shoulder = 0, swimDrop = 0;
+  const shaftLayer=()=>import.meta.env.VITE_WS_M02_SHAFT_PIN?rail?.liveLayer?.()??null:null;
   function follow(dt: number) {
     camera.rotation.set(-pitch, -yaw, 0, "YXZ");
     if (lens) {
@@ -965,7 +966,7 @@ async function boot() {
       camera.position.copy(free);
       return;
     }
-    if((import.meta.env.VITE_WS_M02_RETURN_SAMPLE==="1"||import.meta.env.VITE_WS_M02_NORTH_BORE==="1")&&rail?.mounted()){
+    if(((!!shaftLayer()&&shaftLayer()!=="L0")||import.meta.env.VITE_WS_M02_RETURN_SAMPLE==="1"||import.meta.env.VITE_WS_M02_NORTH_BORE==="1")&&rail?.mounted()){
       // The avatar root's standing offset is not the seated eye. Keep the
       // original touch look inputs, but use the real rider position and a
       // swept near-plane radius before placing the camera in the small bore.
@@ -1035,7 +1036,7 @@ async function boot() {
     if (range < 1.18) camera.layers.disable(1);
     else camera.layers.enable(1);
     camera.position.copy(target).addScaledVector(back, range);
-    if (!depthRegion(p) && !game.swim) camera.position.y = Math.max(0.23, camera.position.y);
+    if (!world.simulationDepth(p) && !game.swim) camera.position.y = Math.max(0.23, camera.position.y);
     camera.lookAt(target);
     if (input("shake").checked)
       camera.rotation.z += sin(t * 89) * game.shake * 0.057;
@@ -1131,7 +1132,7 @@ async function boot() {
       node.visible =
         pos.distanceToSquared(camera.position) <
         (range * (quality === 0 ? 1 : 1.7)) ** 2;
-    const underground = !!depthRegion(p);
+    const ridingLayer=shaftLayer(),underground = ridingLayer?ridingLayer!=="L0":!!world.simulationDepth(p);
     // The decorative far-mountain skirts extend down to -24 m at the NW vault.
     range.forEach(
       (m, i) => (m.visible = !underground && (i === 0 || quality >= i)),
@@ -1166,7 +1167,7 @@ async function boot() {
       underground ? 0 : weather,
       t,
       underground ? "mine" : world.inside(p) ? "inn" : "outside",
-      world.layer(p),
+      ridingLayer??world.layer(p),
     );
     world.cavern(t, p, camera);
     cascades.update(camera,p,quality,t);
@@ -1235,7 +1236,7 @@ async function boot() {
       const inCourt = p.y >= 96 && Math.abs(p.x - 130) < 13 && p.z < -200;
       el("name").textContent =
         world.label(p) || (inCourt ? "天弦星庭" : sites[region][0]);
-      const next = route.next, layer=world.layer(p);
+      const next = route.next, layer=ridingLayer??world.layer(p);
       const signed=underground && wayfinding.hasLocalMarker(p,layer);
       el("route").textContent = underground
         ? (signed ? "" : "✧ " + mineHint(p))
@@ -1247,7 +1248,7 @@ async function boot() {
             " m"
           : "✧ 循星之旅 · 已完成";
       const wet=game.swim?pool(p):null;
-      el("en").textContent = world.layer(p) + "  ·  " + (wet?"潜深 "+(wet.surfaceY-p.y).toFixed(1)+" / "+wet.depth.toFixed(1):Math.round(p.y)) + " m";
+      el("en").textContent = layer + "  ·  " + (wet?"潜深 "+(wet.surfaceY-p.y).toFixed(1)+" / "+wet.depth.toFixed(1):Math.round(p.y)) + " m";
       if(wet&&wet.body.layer==="L0"){
         const nearby=siteAt(p);
         el("route").textContent=insideVault(p)?"沿蓝灯穿洞 · 南北双出口":nearby?"◇ "+nearby.title+" · 按住上浮 · 松开保持深度":mobile?"按住潜水下潜 · 按住「升」上浮":"按住 Shift 下潜 · 按住「升」上浮";
