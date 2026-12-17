@@ -5,6 +5,7 @@ import path from "node:path";
 import {defineConfig} from "vite";
 import main from "./vite.config";
 import {railRecipe} from "./tools/u01-rail-mount.mjs";
+import {shaftCivilSHA,shaftPath} from "./tools/m02-shaft-pin.mjs";
 const pin=process.env.WS_M02_DISTRICT_SHA256;
 const source=process.env.WS_M02_DISTRICTS;
 const verifiedPublic=process.env.WS_M02_PUBLIC;
@@ -194,6 +195,11 @@ if(sealedNativeFlora){
     createHash("sha256").update(flora).digest("hex")!==floraPin)
     throw Error("reviewed dry flora only on exact private dual world");
 }
+const shaft=process.env.WS_M02_SHAFT_PIN??"";
+if(shaft&&(shaft!==shaftCivilSHA||!joint||!dualEnd||!ridgeWest||!ridgeLink||!regional||!v2copy||manualGLift||
+   labS43||returnCold||jadeBank||westChain||process.env.WS_U01_G!=="1"||
+   createHash("sha256").update(readFileSync(path.join(realpathSync(verifiedPublic),shaftPath))).digest("hex")!==shaftCivilSHA))
+  throw Error("M02 requires the complete G snapshot and the measured private shaft input, with no competing civil owner");
 export default defineConfig({
   ...main,publicDir:realpathSync(verifiedPublic),
   define:{...main.define,__WS_PRIVATE_CREEK__:"true",__WS_PRIVATE_FACADES__:"true",'import.meta.env.VITE_WS_M02_WORLD':'"1"',
@@ -224,6 +230,7 @@ export default defineConfig({
     'import.meta.env.VITE_WS_M02_MIRROR_TRUNK_SHORE':JSON.stringify(mirrorShore),
     'import.meta.env.VITE_WS_M02_DUAL_END_POCKETS':JSON.stringify(dualEnd),
     'import.meta.env.VITE_WS_M02_RIDGE_LINK':JSON.stringify(ridgeLink),
+    'import.meta.env.VITE_WS_M02_SHAFT_PIN':JSON.stringify(shaft),
     'import.meta.env.VITE_WS_M02_RIDGE_WEST':JSON.stringify(ridgeWest),
     'import.meta.env.VITE_WS_M02_SILVER_WEST_POCKET':JSON.stringify(silverWest),
     'import.meta.env.VITE_WS_M02_MIRROR_TRUNK_POCKET':JSON.stringify(mirrorTrunk),

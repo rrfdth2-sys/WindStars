@@ -56,7 +56,18 @@ export class Physics {
   // Visible guard meshes are solid obstructions, not cliffs. Tag only
   // explicitly registered DEV railings; never filter out a Rapier collision.
   private barriers?: WeakSet<R.Collider>;
+  private nextMineShell?:()=>{positions:number[];indices:number[];bound:(c:R.Collider)=>void};
+  fitNextMineShell(apply:()=>{positions:number[];indices:number[];bound:(c:R.Collider)=>void}){
+    if(!import.meta.env.VITE_WS_M02_SHAFT_PIN||this.nextMineShell)throw Error("M02 shaft has no sole physical owner");
+    this.nextMineShell=apply;
+  }
   shell(vertices: number[], indices: number[], x: number, guard = false) {
+    const fitted=import.meta.env.VITE_WS_M02_SHAFT_PIN&&this.nextMineShell?this.nextMineShell():undefined;
+    if(fitted){
+      if(x!==0||guard)throw Error("M02 shaft can only fit the original continuous mine shell");
+      this.nextMineShell=undefined;
+      vertices=fitted.positions;indices=fitted.indices;
+    }
     const desc = C.trimesh(
       new Float32Array(vertices),
       new Uint32Array(indices),
@@ -64,6 +75,8 @@ export class Physics {
     );
     const body = this.world.createCollider(desc.setTranslation(x, 0, 0));
     if ((import.meta.env.DEV || __WS_PRIVATE_CREEK__) && guard) (this.barriers ??= new WeakSet()).add(body);
+    fitted?.bound(body);
+    return body;
   }
   disc(x: number, y: number, z: number, r: number, h: number) {
     return this.world.createCollider(C.cylinder(h, r).setTranslation(x, y, z));

@@ -4,15 +4,19 @@ import {mountM02Landscape as baseLandscape,openM02WorldRail as creekwind} from "
 import {openM02WorldRail as jade} from "./m02-jade-south-entry";
 import {bindM02Maps} from "./m02-atlas-mount";
 const manual=import.meta.env.VITE_WS_U01_G_MANUAL_LIFT==="1";
+const shaft=!!import.meta.env.VITE_WS_M02_SHAFT_PIN;
+
 export async function mountM02Landscape(){
  if(manual)await (await import("./m02-loaded-field-preview")).mountM02Landscape();
  else{
    baseLandscape();
+   if(shaft)await (await import("./m02-shaft-landscape")).prepareWebShaft();
    if(import.meta.env.VITE_WS_U01_WEST_CHAIN)await (await import("./m02-west-chain-scene")).prepareWestChain();
  }
 }
 export async function openM02WorldRail(host:Parameters<typeof creekwind>[0]){
   const g=import.meta.env.VITE_WS_U01_G==="1";
+  if(shaft&&(!g||manual||import.meta.env.VITE_WS_M02_RIDGE_LINK!=="1"))throw Error("M02 private shaft needs exact G/Saddle pair");
   if(g&&(import.meta.env.VITE_WS_U01_NORTH!=="1"||import.meta.env.VITE_WS_U01_REGIONAL!=="1"||
      import.meta.env.VITE_WS_U01_V2_COPY!=="1"))throw Error("U01 G requires the complete private baseline");
   const ridgeLink=import.meta.env.VITE_WS_M02_RIDGE_LINK==="1";
@@ -80,7 +84,15 @@ export async function openM02WorldRail(host:Parameters<typeof creekwind>[0]){
     const {openM02WorldRail:tide}=await import("./m02-tide-ledge-entry");
     const north=import.meta.env.VITE_WS_U01_NORTH==="1";
     const {openM02WorldRail:lake}=g?await import("./m02-silver-foothills-entry"):north?await import("./m02-north-ring-entry"):await import("./m02-mirror-lake-entry");
-    await install(ridge,false,ridgeWest);await install(tide);
+    if(shaft){
+       const s:Rail=await (await import("./m02-shaft-entry")).openTideShaft({
+         ...host,combined:true,claimBlocked:()=>services.some(x=>x!==s&&x.busy())
+       });
+       const m=s.map();
+       if(m.index.links.length!==3||m.atlas.id!=="m02.ridge-tide")throw Error("Missing M02 private shaft registry");
+       registerMap(m);services.push(s);maps.push(s);
+    }else {await install(ridge,false,ridgeWest);await install(tide);}
+
     // Jade and lake independently attest terrain/road/S4 stability. Keep
     // both original receipts with no last-writer-wins on Jade's witness.
     const d=host.canvas.dataset,jadeSeal=d.m02ProtectedWater;
@@ -91,7 +103,7 @@ export async function openM02WorldRail(host:Parameters<typeof creekwind>[0]){
       d.m02FoothillsLink!=="m02.silver-foothills.join"))throw Error("Missing G field seal");
     if(!d.m02ProtectedWater||d.m02ProtectedWater===jadeSeal)throw Error("Missing Mirror Lake seal");
     d.m02LakeProtectedWater=d.m02ProtectedWater;d.m02ProtectedWater=jadeSeal;
-    if(services.length!==(manual?4:5)||stops.size!==(ridgeLink?16:ridgeWest?15:g?14:north?12:11)||runs.size!==(ridgeLink?11:ridgeWest?10:g?9:north?7:6))throw Error("Incomplete U01 operating district");
+    if(services.length!==(manual||shaft?4:5)||stops.size!==(ridgeLink?16:ridgeWest?15:g?14:north?12:11)||runs.size!==(shaft?13:ridgeLink?11:ridgeWest?10:g?9:north?7:6))throw Error("Incomplete U01 operating district");
   }
   if(g&&!manual){
     const lines=services.map(s=>{
@@ -107,7 +119,7 @@ export async function openM02WorldRail(host:Parameters<typeof creekwind>[0]){
   }
   bindM02Maps(maps);
   host.canvas.dataset.u01RailVehicleOwners=String(services.length);
-  host.canvas.dataset.u01RailTransferMode=manual?"manual-same-vehicle":"off";
+  host.canvas.dataset.u01RailTransferMode=shaft?"ridgeline-shaft-private":manual?"manual-same-vehicle":"off";
   function occupied(){
     const busy=services.filter(s=>s.busy());
     if(busy.length>1)throw Error("Multiple railway services claimed one rider");
@@ -118,6 +130,7 @@ export async function openM02WorldRail(host:Parameters<typeof creekwind>[0]){
     return here.length===1?here[0]:undefined;
   }
   return {
+    liveLayer:()=>occupied()?.liveLayer()??null,
     board:()=>!occupied()&&(candidate()?.board()??false),
     busy:()=>!!occupied(),mounted:()=>occupied()?.mounted()??false,
     tick:(dt:number)=>occupied()?.tick(dt)??false,

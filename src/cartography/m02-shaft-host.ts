@@ -86,15 +86,18 @@ export function bindShaftHost(o:Endpoint){
     junction.update(h,q);
     return ride.step(h,q);
  }
+ function layer():Layer{
+   const v=o.vehicle().view(),lift=device.view();
+   return v.s<ride.seam-1e-7?"L-2":v.s>ride.seam+1e-7?"L0":
+      lift.phase==="dock"?(lift.side==="low"?"L-2":"L0"):"L-1";
+ }
  function map(){
    if(!c.live())throw Error("M02 shaft: retired map");
    const t=junction.lock(),q=t.real;
    const side=!t.pending&&t.authorized&&!q.moving&&q.locked===t.selected&&q.seated===q.locked&&q.railProved?t.selected:"open";
-   const atlas=c.chart(side),cart=o.vehicle(),v=cart.view(),p=cart.at(1);
-   const layer:Layer=v.s<ride.seam-1e-7?"L-2":v.s>ride.seam+1e-7?"L0":
-      device.view().phase==="dock"?(device.view().side==="low"?"L-2":"L0"):"L-1";
+   const atlas=c.chart(side),cart=o.vehicle(),p=cart.at(1);
    const dynamic:RailAtlasLive={id:atlas.id,revision:atlas.revision,scope:"world",
-     vehicles:[{id:ride.line.id,layer,position:p.position,forwardXZ:[p.tangent[0],p.tangent[2]]}],selected:[]};
+     vehicles:[{id:ride.line.id,layer:layer(),position:p.position,forwardXZ:[p.tangent[0],p.tangent[2]]}],selected:[]};
    return {index:c.index,atlas,dynamic};
  }
  // Revert the registration only at the original cold berth. The isolated
@@ -106,5 +109,5 @@ export function bindShaftHost(o:Endpoint){
       q.real.moving||q.real.locked!=="main"||!q.real.railProved||!deck(0))throw Error("M02: unsafe live shaft withdrawal");
    return c.rollback();
  }
- return {map,update,probe,retire,counts};
+ return {map,layer,update,probe,retire,counts};
 }

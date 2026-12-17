@@ -176,6 +176,20 @@ export function mountUnifiedReturnOpenings(patches:readonly (readonly HalfCell[]
     throw Error("Closed return requires all exact original half-cell owners before changing a candidate");
   registerTerrainCut(patches,7);
 }
+/** Opt-in, exact ridge shaft: no old cave mouth or further ground owner may be replaced. */
+export function mountTideShaftTerrain(nodes:readonly [number,number,number,number][],halves:readonly HalfCell[]){
+  if(!import.meta.env.VITE_WS_M02_SHAFT_PIN||scopedTerrain===presentTerrain||nodes.length!==137||halves.length!==84)
+    throw Error("M02 shaft requires the sealed G terrain");
+  const base=scopedTerrain,grades=new Map<string,number>();
+  for(const [x,z,before,y] of nodes){
+    if(!Number.isSafeInteger(x)||!Number.isSafeInteger(z)||!Number.isFinite(before)||!Number.isFinite(y)||
+       grades.has(x+","+z)||!withinWorld(x,z)||Math.abs(base(x,z)-before)>.00005||!(before-y>0&&before-y<=.90))
+       throw Error("M02 shaft local relief no longer fits its original survey");
+    grades.set(x+","+z,y);
+  }
+  registerTerrainCut([halves]);
+  scopedTerrain=(x,z)=>grades.get(x+","+z)??base(x,z);
+}
 export const localOpenTriangle=(x:number,z:number,k:number)=>!!cutCells?.has(x+","+z+","+k);
 export const localOpenIntersects=(x:number,z:number,size:number)=>
   !!cutCells&&x<cutMaxX&&x+size>cutMinX&&z<cutMaxZ&&z+size>cutMinZ&&cutRows.some(([a,b])=>a>=x&&a<x+size&&b>=z&&b<z+size);

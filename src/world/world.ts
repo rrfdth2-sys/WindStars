@@ -6,6 +6,7 @@ import { skyways, westSpur } from "../cartography/skyways";
 import { stations, terraceAt } from "../cartography/stations";
 import { galleries } from "../cartography/galleries";
 import { excavation } from "../cartography/excavation";
+import {patchMineRock,recordMineRock} from "../cartography/m02-shaft-landscape";
 import { underground } from "../cartography/cells";
 import { connections } from "../cartography/traffic";
 import { layout, networkId } from "../cartography/layout";
@@ -134,6 +135,13 @@ export class WorldCore {
       }
     this.ferry = skyPass(scene, phys, hall);
     connections(scene, phys);
+    if(import.meta.env.VITE_WS_M02_SHAFT_PIN){
+      phys.fitNextMineShell(()=>{
+        const mesh=scene.getObjectByName("network/rock");
+        if(!(mesh instanceof T.Mesh))throw Error("Missing continuous cave shell before fitting an adit");
+        return {...patchMineRock(mesh),bound:recordMineRock};
+      });
+    }
     this.drip = excavation(scene, phys);
     galleries(scene, phys);
     skyways(scene, phys, regions);

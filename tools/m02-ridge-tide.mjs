@@ -53,6 +53,39 @@ try {
  const old={tide:json(base+"tide-ledge.route.json"),ridge:json(base+"silver-ridge.route.json")};
  const pair=buildShaftLeads(tide.runs[0],ridge.runs[0],recipe);
  const {map,plan,g,lowerSource,surface,bottom,c}=pair;
+ if(opts.includes("--web-site")){
+   assert.deepEqual(opts,["--web-site"]);
+   const {shaftCivil}=await import("../studio/forge/m02-shaft-civil.mjs");
+   const {prepareReturnTerrainParts}=await mod("m02-return-cut-contract");
+   const site=shaftCivil(pair,{height,shells,wallZ:-191,rockFloor:-26,closedToeM:5,prepareReturnTerrainParts});
+   const prior=json("checks/m02/ridge-tide-link.handover.json");
+   assert.deepEqual(site.counts,prior.native.civil,"unmeasured Forge civil delta");
+   assert.equal(prior.src.recipe,src.recipe);
+   const {strips,footing,galleryPatch,gradedNodes,counts}=site;
+   const levels=new Map(gradedNodes);
+   const terrain=(x,z)=>levels.get(x+","+z)??height(x,z);
+   const rim={id:"m02.ridge-tide.surface-rim",color:0x708253,positions:[],indices:[]};
+   for(const q of site.cuts)for(const face of q.replaceWith){
+     const [a,z]=q.cell;
+     const next=face.map(([x,,b])=>{
+       const u=x-a,v=b-z;
+       const y=q.triangleIndex===0?(1-u-v)*terrain(a,z)+u*terrain(a+1,z)+v*terrain(a,z+1):
+           (u+v-1)*terrain(a+1,z+1)+(1-u)*terrain(a,z+1)+(1-v)*terrain(a+1,z);
+       return [x,y,b];
+     });
+     const k=rim.positions.length/3;rim.indices.push(k,k+1,k+2);rim.positions.push(...next.flat());
+   }
+   prepareReturnTerrainParts([{owner:"m02.ridge-tide.civil",cuts:site.cuts}],height);
+   console.log(JSON.stringify({
+     schema:"windstars.forge.m02-shaft-web/1",terrain:manifest.terrain,recipe:src.recipe,
+     inherited:sha("checks/m02/ridge-tide-link.handover.json"),site:{strips,footing,galleryPatch,counts,
+     meshes:site.mounted.filter(x=>x.id.endsWith(".bored-adit")||x.id.endsWith(".shaft-liner")).concat(rim),
+     ground:gradedNodes.map(([key,y])=>{const [x,z]=key.split(",").map(Number);return [x,z,height(x,z),y]}),
+     halves:site.cuts.map(q=>[...q.cell,q.triangleIndex])}
+   }));
+   process.exitCode=0;
+ }else{
+
  const index=await surveyRailRegion(map,"world");
  const west=(await surveyRailRegion(old.ridge.map,"world")).ports.find(p=>p.end==="start");
  const newEnd=index.ports.find(p=>p.runId===surface.run.id&&p.end==="end");
@@ -161,4 +194,5 @@ try {
    }
  }
  console.log(JSON.stringify(opts.includes("--sections")?{map,plan,g,contacts:report.contacts}:report,null,2));
+ }
 }finally{await tool.close()}
