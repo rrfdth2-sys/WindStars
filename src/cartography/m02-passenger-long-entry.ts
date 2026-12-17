@@ -21,7 +21,7 @@ export function passengerRoadStart(){
  if(import.meta.env.VITE_WS_M02_LONG_PASSENGER!=="1")throw Error("Private passenger spawn only");
  const a=approaches[0],d=a.len+.62,x=a.begin[0]+a.vector[0]*d,z=a.begin[1]+a.vector[1]*d;
  if(!withinWorld(x,z)||reserved(x,z,1)||waters.surface(x,z,10.35)||path(x,z)<3.4)throw Error("Entrance changed");
- return {p:new V(x,height(x,z),z),yaw:-Math.PI/3};
+ return {p:new V(x,height(x,z),z),yaw:Math.atan2(-a.vector[0],a.vector[1])};
 }
 export async function mountM02Landscape(){ /* Existing renderer and physical terrain are the only world geometry owner. */ }
 export async function openM02WorldRail(o:Input){
@@ -29,7 +29,8 @@ export async function openM02WorldRail(o:Input){
  candidate.world!=="6644c4fca4abf56598e3be3bc54091fb0999768163c0af5066cb312a33710204"||
  candidate.profile!==stock.id||candidate.berths.length!==2||candidate.berths.some(p=>p.publicRoute))
   throw Error("Wrong sealed passenger construction");
- const {scene,phys,game,canvas}=o,world=phys.world, [west,east]=candidate.berths;
+ const {scene,phys,game,canvas}=o,world=phys.world;
+ const [west,east]=candidate.berths.map((b,i)=>({...b,side:approaches[i].side,center:approaches[i].center}));
  const lane=compileFixedRailLane("main",candidate.edges as unknown as RailEdge[],.04,40,8,5);
  if(Math.abs(lane.lengthM-160.69659390442672)>1e-6||Math.abs(lane.berthM-east.sM)>1e-6||west.sM!==8)throw Error("Passenger alignment shifted");
  for(let i=0;i<=lane.lengthM;i+=.22){
@@ -70,6 +71,25 @@ export async function openM02WorldRail(o:Input){
      }
    }
  }
+ const work=candidate.works.filter(w=>!w.id.startsWith("west-berth"));
+ const face=railFrame(lane.at(west.sM)), spot=new V(...west.center);
+ work.push({id:"west-berth",center:spot.clone().addScaledVector(up,.525).toArray(),rotation:face.q.toArray(),size:[12,.15,1.40]});
+ for(const dx of [-5.5,-2.7,0,2.7,5.5]){
+   const p=spot.clone().addScaledVector(face.f,dx);
+   let lower=Infinity,upper=-Infinity;
+   for(const x of [-.34,0,.34])for(const z of [-.34,0,.34]){
+    const X=p.x+x,Z=p.z+z;
+    if(!withinWorld(X,Z)||reserved(X,Z,1)||waters.surface(X,Z,10.35)||path(X,Z)<3.4)throw Error("Protected revised west platform footing");
+    const ground=height(X,Z);lower=Math.min(lower,ground);upper=Math.max(upper,ground);
+   }
+   lower-=.16;const top=p.y+.45;
+   if(upper>=top||top-lower>6.2)throw Error("Revised west platform not founded");
+   work.push({id:"west-berth-support-"+dx,center:p.setY((top+lower)/2).toArray(),rotation:zero.toArray(),size:[.68,top-lower,.68]});
+ }
+ for(const w of work.filter(w=>w.id==="west-berth"||w.id==="east-berth")){
+   const [x,y,z]=w.size;
+   if(check(new V(...w.center),new Q(...w.rotation),new R.Cuboid(x/2,y/2,z/2)))throw Error("Existing structure intersects platform deck "+w.id);
+ }
  const group=new T.Group();group.name=line.id;scene.add(group);
  const parts:RailPart[]=[];
  mountRailTrack(line,[],()=>false,true,null,p=>{if(p.kind!=="support")parts.push(p)},group);
@@ -79,7 +99,7 @@ export async function openM02WorldRail(o:Input){
    if(!tones.has(color))tones.set(color,[]);tones.get(color)!.push({p,q,s});
  }
  const floor=new Map<string,number>();
- for(const w of candidate.works){
+ for(const w of work){
    const p=new V(...w.center),q=new Q(...w.rotation),s=new V(...w.size);
    if(w.id.startsWith("pier-")||w.id.includes("berth-support")){
     if(path(p.x,p.z)<3.85||reserved(p.x,p.z,1)||waters.surface(p.x,p.z,10.35)||height(p.x,p.z)<p.y-s.y/2+.075)
@@ -240,7 +260,7 @@ export async function openM02WorldRail(o:Input){
    panel.style.display=shown?"flex":"none";
    b.hidden=seated();go.hidden=rev.hidden=x.hidden=!seated();
    x.disabled=rider!=="ride"||!station();info.textContent="客运试验 · "+Math.abs(st.v).toFixed(2)+" m/s";
-   canvas.dataset.m02PassengerLong=JSON.stringify({s:st.s,v:st.v,reason:st.reason,rider,station:station()?.id??null,riderLeg:leg,nativeSweeps:sweeps,headChecks:headsRead,gauge:stock.gaugeM,...clearance,spanM:lane.lengthM,pose:game.p.toArray(),floor:!!p,routeGrant:false});
+   canvas.dataset.m02PassengerLong=JSON.stringify({s:st.s,v:st.v,reason:st.reason,rider,station:station()?.id??null,riderLeg:leg,nativeSweeps:sweeps,headChecks:headsRead,gauge:stock.gaugeM,...clearance,westDoorFoot:(stand(west)?.toArray()??null),spanM:lane.lengthM,pose:game.p.toArray(),floor:!!p,routeGrant:false});
  }
  return {board,busy:seated,mounted:seated,tick,updateUI,keyEvent:()=>false,pauseManual,restoreHero:()=>{},draw:(a:number)=>{const t=train.view();rig.pose(t.prev+(t.s-t.prev)*a,t.travelM,lane.at,rider!=="ride"&&anchor?anchor.side as 1|-1:undefined)}};
 }
