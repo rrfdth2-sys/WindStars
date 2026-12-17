@@ -29,15 +29,24 @@ try{await (async()=>{
  const {preparePrivateWorldTransfer}=await v.ssrLoadModule("/src/cartography/m02-transfer-world.ts");
  const {Physics}=await v.ssrLoadModule("/src/physics.ts");
  const {checkpointTransferParking}=await v.ssrLoadModule("/src/cartography/m02-transfer-parking.ts");
+ const stale=new Physics(),scene=new T.Scene(),phys=new Physics(),point=new T.Vector3(...site.deck.center),prev=point.clone();
+ stale.warp(point);
+ const staleKeys=[...stale.chunks.keys()];
+ const meadow=new T.Vector3(0,land.height(0,115),115);
+ phys.warp(meadow);
+ const oldChunks=[...phys.chunks].map(([k,v])=>[k,v.map(c=>c.handle)]);
  const setup=preparePrivateWorldTransfer(site,recipe,protectedPoint);
- const scene=new T.Scene(),phys=new Physics(),point=new T.Vector3(...site.deck.center),prev=point.clone();
  const parking=checkpointTransferParking(site.contract,Object.fromEntries(["passenger","mine"].map(role=>{
    const b=site.contract.berths[role][0];
    return [role,{id:site.contract.vehicles[role],runId:b.runId,sM:b.sM,facing:b.facing,berthId:b.id,velocityMps:0,owner:"parked",
      brakeProved:true,wholeBodyInBerth:true,riderPresent:false,mechanismCustody:false}];})));
  const params={scene,phys,point,previous:prev,parking:JSON.parse(JSON.stringify(parking)),clock:()=>0,time:()=>0,clearFootInput:()=>{},
    berth:()=>null,floorProved:()=>false,capsuleClear:()=>false,seat:()=>null};
+ assert.throws(()=>setup({...params,phys:stale}),/overlaps an already streamed terrain chunk/);
+ assert.deepEqual([...stale.chunks.keys()],staleKeys);stale.world.free();
  const joint=setup(params);
+ assert.deepEqual([...phys.chunks].map(([k,v])=>[k,v.map(c=>c.handle)]),oldChunks);
+ assert(oldChunks.length>0&&staleKeys.length>0);
  try{
    assert.throws(()=>setup(params),/already owns/);
    land.terrain(scene);
@@ -55,6 +64,6 @@ try{await (async()=>{
    assert.equal(joint.player.slot.request("board",joint.ids[0]),null,"unverified platform cannot seat player");
    console.log(JSON.stringify({result:"PASS",scope:"private original World/Three/Physics registration, zero-motion, not a complete transfer",
       fieldSHA256,ids:joint.ids,bodies,occupancy:h.occupied,activeDriver:joint.activeDriver(),avatarCount:1,
-      coachContactCount:joint.door.contact.size,chunks:phys.chunks.size,duplicateGround:false,notRun:["application boot/touch","actual transfer and drive","shaft","Android"]},null,2));
+      coachContactCount:joint.door.contact.size,originalMeadowChunksPreserved:oldChunks.map(([k])=>k),staleOverlapRefused:true,staleKeys,chunks:phys.chunks.size,duplicateGround:false,notRun:["application boot/touch","actual transfer and drive","shaft","Android"]},null,2));
  }finally{phys.world.free();}
 })();}finally{await v.close();}

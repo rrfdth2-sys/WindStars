@@ -1,0 +1,101 @@
+{
+  "result": "PASS",
+  "candidate": {
+    "files": 82,
+    "sha256": "89aa684e8bf86c5496e79fe774c0f9a8592703e7ea294765310ef18d70f5f927"
+  },
+  "flagOff": {
+    "files": 14,
+    "sha256": "a7fc238e4abbcb81eeeb9d4f112b7a31cb0261e85856d79294e47b6245f78775"
+  },
+  "offByteIdenticalTo97ec095": true,
+  "entry": "assets/m02-transfer-entry-CyCLfjyZ.js",
+  "native": {
+    "result": "PASS",
+    "scope": "private original World/Three/Physics registration, zero-motion, not a complete transfer",
+    "fieldSHA256": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+    "ids": [
+      "m02.ridge-tide.exchange.car.passenger",
+      "m02.ridge-tide.exchange.car.mine"
+    ],
+    "bodies": [
+      {
+        "role": "passenger",
+        "parts": [
+          2.1966e-320,
+          2.197e-320
+        ],
+        "position": [
+          -58.277513937072946,
+          30.155896639217012,
+          -219.4259030822479
+        ],
+        "parkedId": "m02.ridge-tide.exchange.passenger.surface",
+        "velocity": 0
+      },
+      {
+        "role": "mine",
+        "parts": [
+          2.1976e-320
+        ],
+        "position": [
+          -62.79714780594309,
+          30.46589663921701,
+          -218.09337695705437
+        ],
+        "parkedId": "m02.ridge-tide.exchange.mine.mine-store",
+        "velocity": 0
+      }
+    ],
+    "occupancy": {
+      "surface": [
+        "m02.ridge-tide.exchange.car.passenger"
+      ],
+      "west": [],
+      "platform": [],
+      "east": [],
+      "shaft": [],
+      "passenger-store": [],
+      "mine-store": [
+        "m02.ridge-tide.exchange.car.mine"
+      ]
+    },
+    "activeDriver": null,
+    "avatarCount": 1,
+    "coachContactCount": 20,
+    "originalMeadowChunksPreserved": [
+      "-1,2",
+      "-1,3",
+      "-1,4",
+      "0,2",
+      "0,3",
+      "0,4",
+      "1,2",
+      "1,3",
+      "1,4"
+    ],
+    "staleOverlapRefused": true,
+    "staleKeys": [
+      "-3,-8",
+      "-3,-7",
+      "-3,-6",
+      "-2,-8",
+      "-2,-7",
+      "-2,-6",
+      "-1,-8",
+      "-1,-7",
+      "-1,-6"
+    ],
+    "chunks": 9,
+    "duplicateGround": false,
+    "notRun": [
+      "application boot/touch",
+      "actual transfer and drive",
+      "shaft",
+      "Android"
+    ]
+  },
+  "priorHold": "0d480b5",
+  "web": "NOT RUN",
+  "Android": "NOT RUN"
+}

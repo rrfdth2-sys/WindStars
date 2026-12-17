@@ -19,9 +19,19 @@ const lab=new WeakSet<Physics>();
 export function preparePrivateWorldTransfer(site:Plan,recipe:TransferSiteRecipe,protectedPoint:(x:number,z:number)=>boolean){
  if(import.meta.env.VITE_WS_M02_PRIVATE_TRANSFER!=="1")throw Error("transfer world opt-in required");
  let works!:ReturnType<typeof forgeTransferCivils>;
+ const cutChunks=new Set<string>();
  mountLocalGroundCandidate(base=>{
    works=forgeTransferCivils(site,recipe,base,protectedPoint);
-   return privateTransferGround(works,protectedPoint)(base);
+   const patched=privateTransferGround(works,protectedPoint)(base);
+   const {a,b,c,d}=works.bounds;
+   for(let x=a;x<=b;x++)for(let z=c;z<=d;z++){
+     if(Math.abs(patched(x,z)-base(x,z))<=1e-7)continue;
+     // Both neighboring heightfields read a sample on a shared chunk edge.
+     const i=Math.floor(x/32),j=Math.floor(z/32);
+     for(const X of x%32===0?[i-1,i]:[i])for(const Z of z%32===0?[j-1,j]:[j])cutChunks.add(X+","+Z);
+   }
+   if(cutChunks.size===0)throw Error("transfer cut did not modify any streamed vertices");
+   return patched;
  });
  let mounted=false;
  return (o:{
@@ -31,7 +41,9 @@ export function preparePrivateWorldTransfer(site:Plan,recipe:TransferSiteRecipe,
    capsuleClear:(a:RiderPose,b:RiderPose,ignoreOnly:(handle:number)=>boolean)=>boolean;
    seat:(id:string)=>RiderPose|null;parking?:unknown;
  })=>{
-   if(mounted||lab.has(o.phys)||o.phys.chunks.size)throw Error("transfer original world already owns a terrain or player mount");
+   if(mounted||lab.has(o.phys))throw Error("transfer original world already owns a player mount");
+   if([...o.phys.chunks.keys()].some(k=>cutChunks.has(k)))
+     throw Error("transfer surveyed cut overlaps an already streamed terrain chunk; cold start required");
    if(!Number.isFinite(height(site.deck.center[0],site.deck.center[2])))throw Error("missing shared surveyed terrain");
    const parked=o.parking===undefined?null:readTransferParking(site.contract,o.parking);
    const world=o.phys.world,rig=mountIsolatedTransfer(o.scene,world,site,recipe,works,undefined,true);
