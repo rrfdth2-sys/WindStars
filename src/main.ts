@@ -71,6 +71,7 @@ const m02Candidate=import.meta.env.VITE_WS_M02_WORLD==="1";
 const m02Dual=m02Candidate&&import.meta.env.VITE_WS_M02_DUAL==="1";
 const jointCandidate=m02Dual&&import.meta.env.VITE_WS_U01_JOINT==="1";
 const m02Through=m02Candidate&&import.meta.env.VITE_WS_M02_THROUGH==="1";
+const saddleSilver=m02Candidate&&import.meta.env.VITE_WS_M02_SADDLE_SILVER==="5d8f631dd74b1c8e2cc9dc75cd6946565e6582fe6f1ba1cdfd0d74589fac64cd";
 let recovering = false;
 async function fail(err: unknown) {
   if (recovering) return;
@@ -96,11 +97,12 @@ async function boot() {
   let railWeatherReady=false;
   const copy = jointCandidate && import.meta.env.VITE_WS_U01_V2_COPY==="1"
     ? prepareV2Copy(localStorage,location.href) : null;
-  const book = copy?.book ?? new SaveBook(jointCandidate?localRailCandidateStorage(sessionStorage,"windstars.u01."):m02Dual?localRailCandidateStorage(sessionStorage,"windstars.m02-dual."):m02Through?localRailCandidateStorage(sessionStorage):preview||m02Candidate?sessionStorage:localStorage),
+  const book = copy?.book ?? new SaveBook(jointCandidate?localRailCandidateStorage(sessionStorage,"windstars.u01."):m02Dual?localRailCandidateStorage(sessionStorage,"windstars.m02-dual."):m02Through?localRailCandidateStorage(sessionStorage):saddleSilver?localRailCandidateStorage(sessionStorage,"windstars.m02-saddle-silver."):preview||m02Candidate?sessionStorage:localStorage),
     prefs = book.data.prefs;
   const loadingPacks = packs.start(jointCandidate&&import.meta.env.VITE_WS_M02_RIDGE_LINK==="1"?"u01-g-ridge-link-test":jointCandidate&&import.meta.env.VITE_WS_M02_RIDGE_WEST==="1"?"u01-g-ridge-west-test":jointCandidate&&import.meta.env.VITE_WS_M02_DUAL_END_POCKETS==="1"?"u01-g-dual-end-test":jointCandidate&&import.meta.env.VITE_WS_M02_SILVER_WEST_POCKET==="1"?"u01-g-silver-west-test":jointCandidate&&import.meta.env.VITE_WS_M02_MIRROR_TRUNK_POCKET==="1"?"u01-g-mirror-trunk-test":jointCandidate&&import.meta.env.VITE_WS_U01_RETURN_MOUTH_PILOT==="lap"?"u01-g-return-first-lap-test":jointCandidate&&import.meta.env.VITE_WS_U01_RETURN_MOUTH_PILOT?"u01-g-return-mouth-test":jointCandidate&&import.meta.env.VITE_WS_U01_RETURN_COLD?"u01-g-return-cold-test":jointCandidate&&import.meta.env.VITE_WS_U01_JADE_BANK_NEXT==="1"?"u01-g-jade-bank-next-test":jointCandidate&&import.meta.env.VITE_WS_U01_S43_NEXT==="1"?"u01-g-s43-next-test":jointCandidate&&import.meta.env.VITE_WS_U01_G_S43==="1"?"u01-g-s43-test":jointCandidate&&import.meta.env.VITE_WS_U01_G_MANUAL_LIFT==="1"?"u01-g-manual-lift":jointCandidate&&import.meta.env.VITE_WS_U01_G==="1"?"u01-g-candidate":jointCandidate?"u01-candidate":m02Dual?"m02-dual-candidate":m02Through?"m02-through-candidate":m02Candidate?"m02-candidate":preview);
-  const railEntry=m02Candidate?(import.meta.env.VITE_WS_M02_NORTH_BORE==="1"?await import("./cartography/m02-north-bore-entry"):import.meta.env.VITE_WS_M02_RETURN_SAMPLE==="1"?await import("./cartography/m02-return-sample-entry"):m02Dual?await import("./cartography/m02-dual-entry"):m02Through?await import("./cartography/m02-world-through-entry"):import.meta.env.VITE_WS_M02_TEMPLATE
-    ?await import("./cartography/m02-template-entry"):await import("./cartography/m02-world-entry")):undefined;
+  const intertieEntry=saddleSilver?await import("./cartography/m02-saddle-silver-intertie-entry"):undefined;
+  const railEntry=intertieEntry??(m02Candidate?(import.meta.env.VITE_WS_M02_NORTH_BORE==="1"?await import("./cartography/m02-north-bore-entry"):import.meta.env.VITE_WS_M02_RETURN_SAMPLE==="1"?await import("./cartography/m02-return-sample-entry"):m02Dual?await import("./cartography/m02-dual-entry"):m02Through?await import("./cartography/m02-world-through-entry"):import.meta.env.VITE_WS_M02_TEMPLATE
+    ?await import("./cartography/m02-template-entry"):await import("./cartography/m02-world-entry")):undefined);
   await railEntry?.mountM02Landscape();
   if (trialSettings && !book.data.position) {
     if (trialSettings.hour !== undefined)
@@ -178,7 +180,7 @@ async function boot() {
   const court = starCourt(scene, phys);
   const gateId = "windstars.base.moon.open";
   if (book.data.visits.includes(gateId)) zone.unlock();
-  const lod = scenery(scene, phys, assets.scenery.scene);
+  const lod = scenery(scene, phys, assets.scenery.scene,intertieEntry?.sceneryReseat);
   bloom(scene);
   const cascades=falls(scene,phys,assets.scenery.scene);
   const optics=diveOptics(scene,sky);
@@ -965,7 +967,7 @@ async function boot() {
       camera.position.copy(free);
       return;
     }
-    if((import.meta.env.VITE_WS_M02_RETURN_SAMPLE==="1"||import.meta.env.VITE_WS_M02_NORTH_BORE==="1")&&rail?.mounted()){
+    if((saddleSilver||import.meta.env.VITE_WS_M02_RETURN_SAMPLE==="1"||import.meta.env.VITE_WS_M02_NORTH_BORE==="1")&&rail?.mounted()){
       // The avatar root's standing offset is not the seated eye. Keep the
       // original touch look inputs, but use the real rider position and a
       // swept near-plane radius before placing the camera in the small bore.

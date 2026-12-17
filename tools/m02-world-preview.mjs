@@ -23,7 +23,8 @@ assert.equal(sha(read(socket)),expectedField,"wrong sampled terrain");
 assert.equal(m.frontFiles,3,"wrong preflight facade context");
 assert.equal(m.web.sha256,expectedWeb,"wrong verified field build");
 const regional=railRecipe(expectedField);
-const g=process.env.WS_U01_G==="1",northBore=process.env.WS_M02_NORTH_BORE==="1",cleanScene=g||northBore;
+const g=process.env.WS_U01_G==="1",northBore=process.env.WS_M02_NORTH_BORE==="1",intertie=process.env.WS_M02_INTERTIE_CIVIL,cleanScene=g||northBore||!!intertie;
+if(process.env.WS_M02_SADDLE_SILVER)throw Error("intertie proof must derive from the exact original civil file at build time");
 const cleanSeal="b5de759d07ade14caf8d92b6ad65337afbaf355716fd659b2b14836ff75a6ed7";
 const pinned=inventory(vetted);
 assert.equal(sha(enc(pinned)),expectedWeb,"changed authored resources or candidate folder");
@@ -41,6 +42,15 @@ try{
    const {clean}=localPrivacyCopy(read(join(vetted,name)));
    assert.equal(sha(clean),cleanSeal);write(to,clean,{flag:"wx",mode:0o600});
   }else cpSync(join(vetted,name),to,{errorOnExist:true});
+ }
+ if(intertie){
+   const content=read(intertie),name="v01f/saddle-silver-civil.json",to=join(pub,name),fingerprint=sha(content);
+   assert.equal(fingerprint,"5d8f631dd74b1c8e2cc9dc75cd6946565e6582fe6f1ba1cdfd0d74589fac64cd","intertie civil geometry changed");
+   assert(!g&&!northBore&&!process.env.WS_M02_DUAL&&!process.env.WS_M02_THROUGH);
+   mkdirSync(dirname(to),{recursive:true});write(to,content,{flag:"wx",mode:0o600});
+   approved.push({name,bytes:content.length,sha256:fingerprint});
+   approved.sort((a,b)=>a.name<b.name?-1:a.name>b.name?1:0);
+   process.env.WS_M02_SADDLE_SILVER=fingerprint;
  }
  const coldInput=process.env.WS_U01_RETURN_COLD_DATA;
  if(coldInput){
@@ -140,6 +150,8 @@ try{
        scopeOfAssembly:"two exterior caps remain; exact isolated inner fixture withdrawals only"}:{}),
       ...(process.env.WS_M02_NORTH_PINE_DATA?{pine:sha(read(process.env.WS_M02_NORTH_PINE_DATA))}:{}),
       ...(process.env.WS_M02_NORTH_WELD_DATA?{ridgeHeadWeld:sha(read(process.env.WS_M02_NORTH_WELD_DATA))}:{}),routeGrant:false}}:{}),
+   ...(intertie?{intertie:{scope:"CLOSED PRIVATE",authorization:false,sceneryDerivative:cleanSeal,civil:process.env.WS_M02_SADDLE_SILVER,
+       steel:sha(read("studio/examples/m02/saddle-silver-intertie-steel.candidate.json")),exactTread:"m02.saddle.silver.join.e12"}}:{}),
    ...(returning?{returnSample:{closed:true,terrainCut:process.env.WS_M02_RETURN_RAW!=="1",geometry:sha(read("studio/examples/m02/jade-s43-return-bridge-portal.candidate.json")),
     ...(process.env.WS_M02_RETURN_WEST==="1"?{westApproach:sha(read("studio/examples/m02/jade-s43-return-batch-west.json"))}:{}),
     ...(process.env.WS_M02_RETURN_VALLEY==="1"?{valleyApproach:sha(read("studio/examples/m02/jade-s43-return-west-valley.candidate.json"))}:{}),dock:sha(read(process.env.WS_M02_RETURN_DOCK))}}:{}),

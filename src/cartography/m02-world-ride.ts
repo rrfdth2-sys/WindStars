@@ -62,6 +62,7 @@ type Props={scene:T.Scene;phys:Physics;game:Adventure;hero:Character;spec:RailRe
     west?:{endM:number;buffer:R.Collider};expectedHeads:number;
     observe?:(a:number,b:number,kind:string,c?:R.Collider)=>void;audit?:()=>unknown;seams:readonly {id:string;atM:number;proof:()=>{proved:boolean;checks:number;errorM:number;reason:string}}[]};
   measuredHeads?:typeof import("./m02-measured-heads").mountMeasuredRunningHeads;
+  isolatedIntertie?:{marker:string;omitOriginalTop:(p:RailPart)=>boolean;heads:typeof import("./m02-measured-heads").mountMeasuredRunningHeads};
   installMirrorTrunk?:(old:RailLine["routes"]["main"],parts:readonly RailPart[])=>MountedMirrorTrunkPocket;
   installSilverWest?:(old:RailLine["routes"]["main"],parts:readonly RailPart[])=>MountedSilverWestPocket;
   installJadeBank?:(old:RailLine["routes"]["main"],parts:readonly RailPart[])=>MountedJadeBank;
@@ -75,6 +76,10 @@ type PartCal=ReturnType<typeof railFrame>;
 export async function mountWorldRail(o:Props){
   const {scene,phys,game,hero,canvas,spec,infrastructure:i}=o,world=phys.world;
   const through=o.through;
+  const pilot=o.isolatedIntertie;
+  if(pilot&&(import.meta.env.VITE_WS_M02_SADDLE_SILVER!=="5d8f631dd74b1c8e2cc9dc75cd6946565e6582fe6f1ba1cdfd0d74589fac64cd"||
+    pilot.marker!==import.meta.env.VITE_WS_M02_SADDLE_SILVER||spec.id!=="m02.saddle-silver.intertie.closed"||
+    spec.links.length||through||o.closedSample||o.liftRide||o.combined||o.measuredHeads))throw Error("M02 intertie isolated scope required");
   const registry=railRegistry(await emptyRailRegions("world"));
   const idx=through?.service.index??await registry.register(spec,registry.read().fingerprint);
   const region=idx.regions.find(r=>r.id===spec.id),run=spec.runs[0],compiled=region?.runs[0];
@@ -114,7 +119,7 @@ export async function mountWorldRail(o:Props){
     throw Error("Mirror trunk requires its unmodified joint through service as the sole cart owner");
   if(o.measuredHeads&&(!through||!o.combined||sample||lift||o.turnout||spec.id!=="m02.silver-ridge"||
     import.meta.env.VITE_WS_M02_RIDGE_WEST!=="1"))throw Error("M02 native ridge inspection requires the through donor");
-  const heads=o.measuredHeads?.(world,physical,[...parts.values()].flat());
+  const heads=(pilot?.heads??o.measuredHeads)?.(world,physical,[...parts.values()].flat());
   const eastPocket=o.installMirrorTrunk?.(realLane,[...parts.values()].flat());
   if(o.installSilverWest&&(!through||o.installJadeBank||sample||lift||o.turnout||spec.id!=="m02.silver-foothills"))
     throw Error("Silver West requires its independent real west port");
@@ -154,7 +159,9 @@ export async function mountWorldRail(o:Props){
       Math.abs(offset.dot(f.u)-.50)>.17||Math.abs(offset.dot(f.f))>.25)throw Error("M02 station/platform pose diverges");
   }
   const geom=new T.BoxGeometry(1,1,1);
-  for(const [tone,list] of parts){
+  for(const [tone,fullList] of parts){
+    const list=pilot?fullList.filter(q=>!pilot.omitOriginalTop(q)):fullList;
+    if(!list.length)continue;
     const mesh=new T.InstancedMesh(geom,new T.MeshLambertMaterial({color:tone}),list.length);
     const m=new T.Matrix4();
     for(const [n,p] of list.entries())mesh.setMatrixAt(n,m.compose(p.position,p.rotation,new V(...p.size)));

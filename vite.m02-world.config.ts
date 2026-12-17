@@ -180,6 +180,15 @@ if(returning){
   throw Error("Return sample dock changed after survey");
  returnDock=b.toString("utf8");
 }
+const silverIntertie=process.env.WS_M02_SADDLE_SILVER??"";
+const intertieSeal="5d8f631dd74b1c8e2cc9dc75cd6946565e6582fe6f1ba1cdfd0d74589fac64cd";
+if(silverIntertie&&(silverIntertie!==intertieSeal||dual||joint||returning||northBore||through||layout||process.env.WS_U01_G||
+    createHash("sha256").update(readFileSync(path.join(verifiedPublic,"v01f/saddle-silver-civil.json"))).digest("hex")!==intertieSeal||
+    createHash("sha256").update(readFileSync("studio/examples/m02/saddle-silver-intertie-steel.candidate.json")).digest("hex")!==
+       "f781bd0e331e15ca9faf8806964efd060ecb4f593f0562261e80115bc368a92f"||
+    createHash("sha256").update(readFileSync(path.join(verifiedPublic,"scenery.glb"))).digest("hex")!==
+       "b5de759d07ade14caf8d92b6ad65337afbaf355716fd659b2b14836ff75a6ed7"))
+ throw Error("M02 Intertie requires exact hashes, original publishable scenery and no competing routing owner");
 const privateFlora=process.env.WS_U01_FLORA_INSTANCES;
 const floraPin=process.env.WS_U01_FLORA_SHA256;
 const sealedNativeFlora=privateFlora?realpathSync(privateFlora):null;
@@ -198,6 +207,7 @@ export default defineConfig({
   ...main,publicDir:realpathSync(verifiedPublic),
   define:{...main.define,__WS_PRIVATE_CREEK__:"true",__WS_PRIVATE_FACADES__:"true",'import.meta.env.VITE_WS_M02_WORLD':'"1"',
     'import.meta.env.VITE_WS_M02_RETURN_SAMPLE':JSON.stringify(returning),
+    'import.meta.env.VITE_WS_M02_SADDLE_SILVER':JSON.stringify(silverIntertie),
     'import.meta.env.VITE_WS_M02_NORTH_BORE':JSON.stringify(northBore),
     'import.meta.env.VITE_WS_M02_NORTH_WALL_RELIEF':JSON.stringify(wallRelief),
     'import.meta.env.VITE_WS_M02_NORTH_BAY_RELIEF':JSON.stringify(bayRelief),

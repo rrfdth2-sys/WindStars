@@ -155,7 +155,9 @@ function registerTerrainCut(patches:readonly (readonly HalfCell[])[],siteLimit=3
   cutMinZ=Math.min(...rows.map(r=>r[1]));cutMaxZ=Math.max(...rows.map(r=>r[1]+1));cutCells=keys;cutRows=rows;
 }
 export function mountLocalTerrainOpenings(cells:readonly HalfCell[]){
-  if(import.meta.env.VITE_WS_M02_RETURN_SAMPLE!=="1"&&(import.meta.env.VITE_WS_M02_NORTH_BORE!=="1"||cells.length!==44))throw Error("isolated sample required");
+  if(import.meta.env.VITE_WS_M02_RETURN_SAMPLE!=="1"&&(import.meta.env.VITE_WS_M02_NORTH_BORE!=="1"||cells.length!==44)&&
+     (import.meta.env.VITE_WS_M02_SADDLE_SILVER!=="5d8f631dd74b1c8e2cc9dc75cd6946565e6582fe6f1ba1cdfd0d74589fac64cd"||cells.length!==236))
+    throw Error("isolated sample required");
   registerTerrainCut([cells]);
 }
 export function mountNorthAssemblyOpenings(core:readonly HalfCell[],predecessor:readonly HalfCell[]){
