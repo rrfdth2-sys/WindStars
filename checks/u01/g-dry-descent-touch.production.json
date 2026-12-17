@@ -1,0 +1,274 @@
+{
+  "schema": "windstars.u01.g-dry-descent-touch/1",
+  "status": "PASS G exact Web synthetic v2 fork → dry descent L-2, atlas, cold profile relaunch",
+  "base": "08469915d8a11d5e7372347c23b54562144cf6d3",
+  "harness": "632b3b99ddd0842c6147c1a37bd88ece974b30eaa6aeabee3a5b1e02ef4f53cb",
+  "inputs": {
+    "web": "1406b72ef053714a7eb1d6ea58c8b24ca4678bd45fdab80396b5470b6ec18517",
+    "files": 85,
+    "world": "1d1a555e5e3470e30f849f63c75c312d689146e6111be237b9433456cb768eb7",
+    "fStart": "e4fd690760496a868dcc44bea99680052079480175b97c098555593f4f414c55"
+  },
+  "scope": "Exact production Web; SwiftShader. Fresh, synthetic v2 only; native touch, original time and movement. Two sequential Chromium processes, one temporary profile.",
+  "android": "NOT RUN",
+  "signing": "NOT RUN",
+  "release": "HOLD",
+  "viewport": {
+    "width": 844,
+    "height": 390
+  },
+  "pixelRatio": 0.6,
+  "runs": [
+    {
+      "stage": "walk",
+      "atlas": [
+        {
+          "tab": "L-1",
+          "title": "星图导航 · L-1 · -10 m"
+        },
+        {
+          "tab": "L-2",
+          "title": "星图导航 · L-2 · -26 m"
+        }
+      ],
+      "screens": {
+        "loop": "f42a969e42981e272a01b8d87f7af6aebdaa6455a3cfe79a9beddbe161d1916c",
+        "ramp-foot": "1b896988431d014e8cd0502af350aa53cf2b435f91c2bd80bc29934b8dc277fb",
+        "atlas-L2": "0328233632f871091c56c3c7ef21d907802b809fcbc0a6b58c575f3b362276a7"
+      },
+      "browser": "158.0.8127.0",
+      "oldKeysUnchanged": 5,
+      "privateWrites": 9,
+      "readyMs": 15421,
+      "boot": {
+        "ready": "1",
+        "debug": "undefined",
+        "webgl": true
+      },
+      "requested": 77,
+      "first": {
+        "p": [
+          -106,
+          -9.6879,
+          -115
+        ],
+        "feet": true,
+        "body": true,
+        "phase": "walk",
+        "name": "巡矿环线",
+        "en": "L-1  ·  -10 m",
+        "mode": "奔跑",
+        "trains": [
+          [
+            "m02.creekwind-south",
+            3.6,
+            0,
+            0
+          ],
+          [
+            "m02.jade-west-return",
+            34.70903610252798,
+            0,
+            0
+          ],
+          [
+            "m02.silver-ridge",
+            3.6,
+            0,
+            0
+          ],
+          [
+            "m02.tide-ledge",
+            1.8,
+            0,
+            0
+          ],
+          [
+            "m02.silver-foothills",
+            3.6,
+            0,
+            0
+          ]
+        ]
+      },
+      "spawnDriftM": 0.000001974487306100059,
+      "firstExactCopy": true,
+      "trustedStick": true,
+      "movement": {
+        "transitions": [
+          {
+            "layer": "L-1",
+            "name": "巡矿环线",
+            "pt": [
+              -106.00001,
+              -9.688,
+              -115.03185
+            ]
+          },
+          {
+            "layer": "L-1",
+            "name": "沉星阶道",
+            "pt": [
+              -105.99991,
+              -9.688,
+              -116.01747
+            ]
+          },
+          {
+            "layer": "L-2",
+            "name": "沉星阶道",
+            "pt": [
+              -105.99982,
+              -17.97151,
+              -138.36224
+            ]
+          }
+        ],
+        "samples": 126,
+        "grounded": 125,
+        "maxStepM": 0.44216873724858463,
+        "path3dM": 46.00046583646955
+      },
+      "stop": {
+        "p": [
+          -105.99966,
+          -25.98783,
+          -157.49974
+        ],
+        "feet": true,
+        "body": true,
+        "phase": "walk",
+        "name": "沉星阶道",
+        "en": "L-2  ·  -26 m",
+        "mode": "奔跑",
+        "trains": [
+          [
+            "m02.creekwind-south",
+            3.6,
+            0,
+            0
+          ],
+          [
+            "m02.jade-west-return",
+            34.70903610252798,
+            0,
+            0
+          ],
+          [
+            "m02.silver-ridge",
+            3.6,
+            0,
+            0
+          ],
+          [
+            "m02.tide-ledge",
+            1.8,
+            0,
+            0
+          ],
+          [
+            "m02.silver-foothills",
+            3.6,
+            0,
+            0
+          ]
+        ]
+      },
+      "dropM": 16.299929999999996,
+      "saved": {
+        "region": "windstars.base.network.dry-descent",
+        "layer": "L-2",
+        "xyz": [
+          0.0003509521484375,
+          -16.287901077270508,
+          -44.49974060058594
+        ],
+        "yaw": 0
+      },
+      "saveDriftM": 0.00007191862513916791,
+      "completed": true
+    },
+    {
+      "stage": "cold-reload",
+      "atlas": [
+        {
+          "tab": "L-2",
+          "title": "星图导航 · L-2 · -26 m"
+        }
+      ],
+      "screens": {
+        "reopen": "f38a39ea22a04f89705aa8439f6f41a9bd4a8e265866f97590e008fe3f9165b9"
+      },
+      "browser": "158.0.8127.0",
+      "oldKeysUnchanged": 5,
+      "privateWrites": 3,
+      "readyMs": 12676,
+      "boot": {
+        "ready": "1",
+        "debug": "undefined",
+        "webgl": true
+      },
+      "requested": 77,
+      "first": {
+        "p": [
+          -105.99965,
+          -25.98785,
+          -157.49974
+        ],
+        "feet": true,
+        "body": true,
+        "phase": "walk",
+        "name": "沉星阶道",
+        "en": "L-2  ·  -26 m",
+        "mode": "奔跑",
+        "trains": [
+          [
+            "m02.creekwind-south",
+            3.6,
+            0,
+            0
+          ],
+          [
+            "m02.jade-west-return",
+            34.70903610252798,
+            0,
+            0
+          ],
+          [
+            "m02.silver-ridge",
+            3.6,
+            0,
+            0
+          ],
+          [
+            "m02.tide-ledge",
+            1.8,
+            0,
+            0
+          ],
+          [
+            "m02.silver-foothills",
+            3.6,
+            0,
+            0
+          ]
+        ]
+      },
+      "spawnDriftM": 0.000022360679778917837,
+      "saved": {
+        "region": "windstars.base.network.dry-descent",
+        "layer": "L-2",
+        "xyz": [
+          0.0003509521484375,
+          -16.287941131591797,
+          -44.49974060058594
+        ],
+        "yaw": 0
+      },
+      "saveDriftM": 0.00011167157630489143,
+      "completed": true
+    }
+  ],
+  "errors": [],
+  "traceSHA256": "8622651354350a93b72cfb3792c066f7a0b53f71b9e205e0dd268a15d294631d"
+}
