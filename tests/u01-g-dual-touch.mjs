@@ -179,7 +179,7 @@ async function run(key){
       try{return await wait(expect,title,270000);}finally{await event('touchEnd');}
     }
     const end=await hold('back',q=>q.s<2.2&&q.v===0&&q.blocker==='m02.silver-west.true-end-buffer','real silver west terminal');
-    record('endStop',end);
+    record(bothEnds?'westEndStop':'endStop',end);
     assert(end.silver.windows[0].reverse>0&&end.silver.wheels>0);
     assert.equal(end.silver.contact.name,'m02.trunk.silver.foothill-west.01.closed-southwest');
     await button('exit').tap();
@@ -187,7 +187,7 @@ async function run(key){
     await button('auto').tap();await p.locator('#m02-rail-controls [data-m02-mode="MANUAL"]').tap();
     const dest=p.locator('#m02-rail-controls [data-m02-destination="'+first.id+'"]');await dest.tap();
     const back=await hold('forward',q=>q.station===first.id&&q.v===0&&q.s>shift+.2,'return at original foothills berth');
-    record('returnStop',back);
+    record(bothEnds?'westReturnStop':'returnStop',back);
     assert(back.silver.windows[0].forward>0);
     assert(Math.abs(back.s-parked.s)<.05);
   }
@@ -228,7 +228,11 @@ async function run(key){
     }
     const cap=await hold('forward',q=>q.s>(bothEnds?there.pocket.shore.m+4:there.pocket.portM+7)&&q.v===0,'physical pocket endpoint');
     record('endStop',cap);assert(cap.s<=there.pocket.endM+.03&&cap.trunkLive.forward>0&&cap.trunkLive.wheels>0);
-    if(bothEnds)assert(cap.trunkLive.shoreForward>0&&cap.trunkObstacle.name==="m02.trunk.mirror.meadow.02.closed-east-buffer");
+    if(bothEnds){
+      // Runtime assigns this blocker ID ONLY by equality with the actual
+      // mounted shore cap handle, not by a generic scene obstacle name.
+      assert(cap.trunkLive.shoreForward>0&&cap.blocker==="m02.mirror-trunk.true-end-buffer"&&cap.trunkLive.cap>0);
+    }
     await button('exit').tap();
     const denied=await observe();assert.equal(denied.phase,'ride');assert(!denied.station);
     await button('auto').tap();await p.locator('#m02-rail-controls [data-m02-mode="AUTO"]').tap();
