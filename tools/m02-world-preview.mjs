@@ -55,11 +55,12 @@ try{
    approved.sort((a,b)=>a.name<b.name?-1:a.name>b.name?1:0);
    process.env.WS_U01_RETURN_COLD=fingerprint;
  } else if(process.env.WS_U01_RETURN_COLD)throw Error("Cold-source fingerprint without scoped local data");
- const shaftSite=process.env.WS_M02_SHAFT_SITE;
+ const shaftSite=process.env.WS_M02_SHAFT_SITE,unified=process.env.WS_M02_UNIFIED==="1";
+ if(unified)assert(g&&shaftSite&&coldInput&&!flora&&!process.env.VITE_WS_M02_JADE_MIRROR,"M02 unified consumes two explicit pinned payloads and one prior flora stream");
  if(shaftSite){
    const content=read(shaftSite),path=join(pub,shaftPath),key=sha(content);
    assert.equal(key,shaftCivilSHA,"not the measured private shaft build input");
-   assert(g&&process.env.WS_M02_RIDGE_LINK==="1"&&!coldInput,"no other active rail terrain owner");
+   assert(g&&(unified?coldInput&&process.env.WS_U01_RETURN_MOUTH_PILOT==="lap":process.env.WS_M02_RIDGE_LINK==="1"&&!coldInput),"no other active rail terrain owner");
    mkdirSync(dirname(path),{recursive:true});write(path,content,{flag:"wx",mode:0o600});
    approved.push({name:shaftPath,sha256:key,bytes:content.length});
    approved.sort((a,b)=>a.name<b.name?-1:a.name>b.name?1:0);
@@ -134,7 +135,7 @@ try{
    ...(regional?{regional}:{}),
    ...(process.env.WS_M02_RIDGE_LINK==="1"?{ridgeLink:sha(read("studio/examples/m02/ridge-link.candidate.json"))}:{}),
    ...(process.env.WS_M02_RIDGE_WEST==="1"?{ridgeWest:sha(read("studio/examples/m02/ridge-west.candidate.json"))}:{}),
-   ...(g?{saveScope:shaftSite?"read-only-v2-to-u01-g-ridge-tide-shaft":process.env.WS_M02_RIDGE_LINK==="1"?"read-only-v2-to-u01-g-ridge-link":process.env.WS_M02_RIDGE_WEST==="1"?"read-only-v2-to-u01-g-ridge-west":process.env.WS_M02_DUAL_END_POCKETS==="1"?"read-only-v2-to-u01-g-dual-end":process.env.WS_M02_MIRROR_TRUNK_SHORE==="1"?"read-only-v2-to-u01-g-mirror-trunk-shore":process.env.WS_M02_SILVER_WEST_POCKET==="1"?"read-only-v2-to-u01-g-silver-west":process.env.WS_M02_MIRROR_TRUNK_POCKET==="1"?"read-only-v2-to-u01-g-mirror-trunk":coldInput?(process.env.WS_U01_RETURN_MOUTH_PILOT==="lap"?"read-only-v2-to-u01-g-return-first-lap":"read-only-v2-to-u01-g-return-cold"):gManual?"read-only-v2-to-u01-g-lift-optin":"read-only-v2-to-u01-g-v1",sceneryDerivative:cleanSeal}:process.env.WS_U01_V2_COPY==="1"?{saveScope:"read-only-v2-to-sandbox-v1"}:{}),
+   ...(g?{saveScope:unified?"read-only-v2-to-u01-g-m02-unified":shaftSite?"read-only-v2-to-u01-g-ridge-tide-shaft":process.env.WS_M02_RIDGE_LINK==="1"?"read-only-v2-to-u01-g-ridge-link":process.env.WS_M02_RIDGE_WEST==="1"?"read-only-v2-to-u01-g-ridge-west":process.env.WS_M02_DUAL_END_POCKETS==="1"?"read-only-v2-to-u01-g-dual-end":process.env.WS_M02_MIRROR_TRUNK_SHORE==="1"?"read-only-v2-to-u01-g-mirror-trunk-shore":process.env.WS_M02_SILVER_WEST_POCKET==="1"?"read-only-v2-to-u01-g-silver-west":process.env.WS_M02_MIRROR_TRUNK_POCKET==="1"?"read-only-v2-to-u01-g-mirror-trunk":coldInput?(process.env.WS_U01_RETURN_MOUTH_PILOT==="lap"?"read-only-v2-to-u01-g-return-first-lap":"read-only-v2-to-u01-g-return-cold"):gManual?"read-only-v2-to-u01-g-lift-optin":"read-only-v2-to-u01-g-v1",sceneryDerivative:cleanSeal}:process.env.WS_U01_V2_COPY==="1"?{saveScope:"read-only-v2-to-sandbox-v1"}:{}),
    ...(process.env.WS_U01_JADE_BANK_NEXT==="1"?{jadeBankConstruction:{externalClosed:true,withheld:process.env.WS_U01_JADE_BANK_WITHHOLD==="1",
     south:sha(read("studio/examples/m02/jade-s43-return-jade-bank-south.candidate.json")),
     outer:sha(read("studio/examples/m02/jade-s43-return-jade-bank-south-outer.candidate.json")),

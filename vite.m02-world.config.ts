@@ -195,9 +195,12 @@ if(sealedNativeFlora){
     createHash("sha256").update(flora).digest("hex")!==floraPin)
     throw Error("reviewed dry flora only on exact private dual world");
 }
-const shaft=process.env.WS_M02_SHAFT_PIN??"";
-if(shaft&&(shaft!==shaftCivilSHA||!joint||!dualEnd||!ridgeWest||!ridgeLink||!regional||!v2copy||manualGLift||
-   labS43||returnCold||jadeBank||westChain||process.env.WS_U01_G!=="1"||
+const unified=process.env.WS_M02_UNIFIED??"",shaft=process.env.WS_M02_SHAFT_PIN??"";
+if(unified&&(unified!=="1"||!shaft||!manualGLift||!labS43||returnPilot!=="lap"||
+   !returnCold||returnAuto||mirrorTrunk||mirrorShore||dualEnd||silverWest||ridgeWest||ridgeLink||process.env.VITE_WS_M02_JADE_MIRROR||
+   createHash("sha256").update(readFileSync("studio/examples/m02/jade-mirror-intertie.candidate.json")).digest("hex")!=="544056fb0767adc753d92d34fe915a85215e173e0de1b62a01eb1ec010d94322"))
+  throw Error("M02 unified requires two sealed disjoint donors with standalone entries off");
+if(shaft&&(shaft!==shaftCivilSHA||!joint||(!unified&&(!dualEnd||!ridgeWest||!ridgeLink||manualGLift||labS43||returnCold))||!regional||!v2copy||jadeBank||westChain||process.env.WS_U01_G!=="1"||
    createHash("sha256").update(readFileSync(path.join(realpathSync(verifiedPublic),shaftPath))).digest("hex")!==shaftCivilSHA))
   throw Error("M02 requires the complete G snapshot and the measured private shaft input, with no competing civil owner");
 export default defineConfig({
@@ -230,6 +233,7 @@ export default defineConfig({
     'import.meta.env.VITE_WS_M02_MIRROR_TRUNK_SHORE':JSON.stringify(mirrorShore),
     'import.meta.env.VITE_WS_M02_DUAL_END_POCKETS':JSON.stringify(dualEnd),
     'import.meta.env.VITE_WS_M02_RIDGE_LINK':JSON.stringify(ridgeLink),
+    'import.meta.env.VITE_WS_M02_UNIFIED':JSON.stringify(unified),
     'import.meta.env.VITE_WS_M02_SHAFT_PIN':JSON.stringify(shaft),
     'import.meta.env.VITE_WS_M02_RIDGE_WEST':JSON.stringify(ridgeWest),
     'import.meta.env.VITE_WS_M02_SILVER_WEST_POCKET':JSON.stringify(silverWest),

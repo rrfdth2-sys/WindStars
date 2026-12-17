@@ -53,7 +53,7 @@ export async function mountM02Landscape(){
  baseLandscape(raw.benches as unknown as readonly Bench[]);
 }
 type Host=Omit<Parameters<typeof mountWorldRail>[0],"spec"|"infrastructure">;
-export async function openManualLiftWorldRail(host:Host){
+export async function openManualLiftWorldRail(host:Host,intertie?:(input:import("./m02-jade-mirror-entry").WestPin)=>Promise<Awaited<ReturnType<typeof mountWorldRail>>>){
  if(import.meta.env.VITE_WS_U01_G_MANUAL_LIFT!=="1")throw Error("Unapproved manual elevator entry");
  const geometry=new T.Group();geometry.name="m02.lift-field.manual";host.scene.add(geometry);
  const world=host.phys.world,box=new T.BoxGeometry(1,1,1),tone=new Map<number,T.MeshLambertMaterial>();
@@ -97,8 +97,8 @@ export async function openManualLiftWorldRail(host:Host){
     const q=list.get(p.color)??[];q.push(p);list.set(p.color,q);
     if(p.kind==="steel"&&Math.abs(p.size[1]-.032)<.001){
      if(id.includes("scope.geometry"))running.add(solid(p.id+".running-head",p.position,p.rotation,p.size,p.color,false).handle);
-     if(returnCold&&id==="m02.jade.running"&&closedAsset&&
-       p.position.distanceTo(new T.Vector3(...closedAsset.endpoints.west))<.96)
+     if(returnCold&&id==="m02.jade.running"&&closedAsset&&(!!intertie||
+       p.position.distanceTo(new T.Vector3(...closedAsset.endpoints.west))<.96))
        oldJadeHeads.push(solid(p.id+".cold-native-head-mate",p.position,p.rotation,p.size,p.color,false));
     }
   },geometry);
@@ -247,14 +247,22 @@ export async function openManualLiftWorldRail(host:Host){
    const jadeHold=solid("m02.jade-bank.old-closed-receiver",point,f.q,[.18,.95,1.58],0xaf613b);
    if(!jadeHold.isEnabled()||jadeHold.isSensor())throw Error("Actual Jade closing collider missing");
    world.updateSceneQueries();
-   const west=turnout.observeClosedWestMouth();
+   const nativeWest=turnout.observeClosedWestMouth();
    const jadeMouth=resident.inspectOldMouth("jade",{lane:stockLow,positionM:0,oldDirection:-1,heads:oldJadeHeads,cap:jadeHold});
-   const s43Mouth=resident.inspectOldMouth("s43",{...west,oldDirection:1});
+   const s43Mouth=resident.inspectOldMouth("s43",{...nativeWest,oldDirection:1});
    if([jadeMouth,s43Mouth].some(q=>!q.native.proved||!q.missingOld||!q.missingNew||!q.nearCap)||
-       west.reading.locked!=="main"||!west.reading.railProved)throw Error("Actual old railway mouth or cap is still HOLD "+JSON.stringify([jadeMouth,s43Mouth,west.reading]));
+       nativeWest.reading.locked!=="main"||!nativeWest.reading.railProved)throw Error("Actual old railway mouth or cap is still HOLD "+JSON.stringify([jadeMouth,s43Mouth,nativeWest.reading]));
    if(circuit){
      const checkJade=(held:boolean)=>resident.inspectOldMouth("jade",{lane:stockLow,positionM:0,oldDirection:-1,heads:oldJadeHeads,cap:jadeHold},held);
      const westHold=geometry.getObjectByName("m02.jade-bank.old-closed-receiver")!;
+     if(intertie){
+       if((!import.meta.env.VITE_WS_M02_UNIFIED&&import.meta.env.VITE_WS_M02_JADE_MIRROR!=="1")||!lapMode||!westHold.parent||
+          host.dryRail===undefined||import.meta.env.VITE_WS_U01_RETURN_AUTOMATIC==="1")throw Error("Exclusive Intertie candidate required");
+       await west.attest();
+       const runtime=await intertie({closed:closedAsset,resident,west,oldJadeHeads,checkJade,westHold,jadeHold,
+         s43Held:()=>world.getCollider(turnout.endBuffer)?.isValid()===true&&turnout.observeClosedWestMouth().reading.locked==="main"});
+       return {...runtime,maps:[{map:()=>runtime.map()}]};
+     }
      let live:R.Collider|null=null,lastTick=0,retired:string[]=[];
      const trace:{s:number;n:number;wheels:number;maxHeadM:number;passes:Record<string,number>}={s:0,n:0,wheels:0,maxHeadM:0,passes:{}};
      const publish=()=>{host.canvas.dataset.m02ReturnLap=JSON.stringify({
@@ -329,7 +337,7 @@ export async function openManualLiftWorldRail(host:Host){
        }};
    }
    const {inspectOldMouth,commissionedSpan,releaseIsolatedInterior,watchReturning,witnessReturningWheels,name,...evidence}=resident;
-   host.canvas.dataset.m02ReturnClosed=JSON.stringify({...evidence,mouths:{jade:jadeMouth,s43:s43Mouth,mechanical:west.reading},jadeHold:jadeHold.isValid(),
+   host.canvas.dataset.m02ReturnClosed=JSON.stringify({...evidence,mouths:{jade:jadeMouth,s43:s43Mouth,mechanical:nativeWest.reading},jadeHold:jadeHold.isValid(),
      oldS43Hold:world.getCollider(turnout.endBuffer)?.isValid()===true,railsMapped:false,movementGranted:false});
   }
   const runtime=await mountWorldRail({...host,spec:west.extension,infrastructure:infra,turnout,jadeMouth:jadeMouthPilot,lap:circuit?{homeId:start.id,endM:homeEnd,automatic:import.meta.env.VITE_WS_U01_RETURN_AUTOMATIC==='1'&&closedAsset?{route:closedAsset.sha,vehicle:ride.line.id,originM:start.sM}:undefined}:undefined,liftRide:{...ride,stops:floors,

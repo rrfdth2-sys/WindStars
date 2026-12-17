@@ -60,6 +60,13 @@ type ShaftAdapter={
  bind:(q:RailProbe,c:()=>ReturnType<typeof createRailCart>,rider:()=>boolean)=>ReturnType<typeof import("./m02-shaft-host").bindShaftHost>;
 };
 type Props={scene:T.Scene;phys:Physics;game:Adventure;hero:Character;spec:RailRegionSpec;
+  intertieCapture?:(i:WorldRailInfrastructure,line:RailLine,parts:RailPart[],body:R.Collider)=>void;
+  pointDrive?:{
+   gate:(a:number,b:number)=>ReturnType<RailProbe>|null;button:(s:number)=>string;
+   select:(v:import("./m02-intertie-switch").SwitchDriver)=>void;
+   step:(dt:number,v:import("./m02-intertie-switch").SwitchDriver)=>boolean;
+   encounter:(c:R.Collider)=>void;
+  };
   through?:{service:M02ThroughService;atlas:RailAtlas;selected:(fromM:number,toM:number,gate:M02MapGate)=>NonNullable<RailAtlasLive["selected"]>};
   infrastructure:WorldRailInfrastructure;save:()=>void;uiAvailable:()=>boolean;toast:(text:string)=>void;
   closedSample?:{endM:number;buffer:R.Collider;track:ReadonlySet<R.Collider>;
@@ -112,7 +119,7 @@ export async function mountWorldRail(o:Props){
   mountRailTrack(physical,[],()=>false,true,null,part=>{
     // The trial's single-datum pillar generator is not safe for real terrain.
     // Keep exact QA10 rails/sleepers; only the survey constructs the support.
-    if(lift||sample||part.kind==="support")return;
+    if(o.pointDrive||lift||sample||part.kind==="support")return;
     const q=parts.get(part.color)??[];q.push(part);parts.set(part.color,q);
   },root);
   if(o.installJadeBank&&(!through||sample||lift||o.turnout||spec.id!=="m02.jade-west-return"))throw Error("Jade private terminal cannot overlap another controller");
@@ -220,6 +227,9 @@ export async function mountWorldRail(o:Props){
     tail.position.set(-1.194,.79,z);model.add(tail);
   }
   const obstacle=phys.box(0,-999,0,2.4,.72,1.30);
+  if(o.pointDrive&&((!import.meta.env.VITE_WS_M02_UNIFIED&&import.meta.env.VITE_WS_M02_JADE_MIRROR!=="1")||sample||through||lift||o.turnout||o.shaft||o.intertieCapture))
+    throw Error("Intertie: mutually exclusive service ownership required");
+  o.intertieCapture?.(i,physical,[...parts.values()].flat(),obstacle);
   // The 0.24m prototype bottom filled the wheel-only space with a solid
   // longitudinal box. On concave grades that nonexistent shell hit the
   // front running surface. Keep the full previous width and headroom; base
@@ -277,6 +287,7 @@ export async function mountWorldRail(o:Props){
   type AuditCollider={name:string;at:number[];type:number};
   let auditHit:AuditCollider|null=null;
   function encounter(c:R.Collider){
+    o.pointDrive?.encounter(c);
     if(!shaft&&!lift?.auditScope&&!sample&&!bankTrial&&!turnout&&!trunk)return;
     let name=bankTrial?.name(c)??turnout?.obstacleName(c)??lift?.obstacleName?.(c);
     if(!name)for(const [id,chunk] of phys.chunks){
@@ -314,6 +325,8 @@ export async function mountWorldRail(o:Props){
     const at=railFrame(lane.at(a));
     phys.stream(at.p);
     if(heads&&!heads.supports(b))return {freeM:0,blockerId:"m02.ridge-west.missing-head"};
+    const passage=o.pointDrive?.gate(a,b);
+    if(passage)return passage;
     const jadeMouth=o.jadeMouth?.gate(a,b);
     if(jadeMouth)return jadeMouth;
     for(const s of fixedSeams){
@@ -409,7 +422,7 @@ export async function mountWorldRail(o:Props){
     // reach the newly physical donor stock, not when the cart centre does.
     // The ridge also carries the native rail head geometry. Sweep with
     // the same actual chassis as the already admitted donor steel.
-    const bankSweep=!!heads||!!trunk&&Math.max(a,b)+railCartPreset.occupiedHalfM+.022>=trunk.donorStockStartM||!!bank&&Math.min(a,b)<=west.sM+railCartPreset.occupiedHalfM||
+    const bankSweep=!!o.pointDrive||!!o.intertieCapture||!!heads||!!trunk&&Math.max(a,b)+railCartPreset.occupiedHalfM+.022>=trunk.donorStockStartM||!!bank&&Math.min(a,b)<=west.sM+railCartPreset.occupiedHalfM||
       !!o.jadeMouth&&Math.min(a,b)<=o.jadeMouth.boundary+railCartPreset.occupiedHalfM||
       !!o.lap&&!!turnout?.choice.branchOwns(Math.max(a,b));
     const wide=bankSweep||!!shaft&&(Math.min(a,b)>shaft.centerM+6.2||Math.max(a,b)<shaft.centerM-6.2);
@@ -450,7 +463,7 @@ export async function mountWorldRail(o:Props){
   }
   const stopControl=createM02NamedStopControl(platforms,stationToleranceM,!!sample,
     sample?.west?[sample.west.endM,sample.endM]:bank?[bank.cap,trunk?.stopM??east.sM]:trunk?[west.sM,trunk.stopM]:o.jadeMouth?[o.jadeMouth.limitM,east.sM]:undefined);
-  let railS=bankTrial?west.sM:lift?.line.homeM??(o.vehicleId?line.homeM:west.sM);
+  let railS=o.pointDrive?east.sM:bankTrial?west.sM:lift?.line.homeM??(o.vehicleId?line.homeM:west.sM);
   let shaftReturnProved=false,shaftReturnStops=0;
   const limit=()=>{const b=stopControl.bounds(),lo=b.lower??sample?.west?.endM??bank?.cap??o.jadeMouth?.limitM??west.sM,hi=b.upper??sample?.endM??trunk?.stopM??east.sM;
     const b0=lift?lift.limits(lo,hi,railS):[lo,hi];
@@ -463,9 +476,9 @@ export async function mountWorldRail(o:Props){
       return [b0[0],turnout.testEndM];
     return turnout?[b0[0],turnout.choice.limitFor(railS,b0[1])]:b0;};
   const shaftRuntime=shaft?.bind(query,()=>vehicle,()=>busy());
-  const vehicle:ReturnType<typeof createRailCart>=createRailCart(line,shaftRuntime?.probe??(turnout?turnout.ask:query),{fixedLane:"main",startM:railS,speedLimitMps:shaft||turnout||sample||bank||trunk?1.15:undefined,
+  const vehicle:ReturnType<typeof createRailCart>=createRailCart(line,shaftRuntime?.probe??(turnout?turnout.ask:query),{fixedLane:"main",startM:railS,speedLimitMps:o.pointDrive||shaft||turnout||sample||bank||trunk?1.15:undefined,
     scopedStop:()=>lift||sample||trunk?limit()[1]:stopControl.bounds().upper,
-    localReverse:{minimum:()=>limit()[0],maxMps:reverseCapMps},endContinuous:true,reverseContinuous:!!lift||!!sample||!!bank});
+    localReverse:{minimum:()=>limit()[0],maxMps:reverseCapMps},endContinuous:true,reverseContinuous:!!o.pointDrive||!!lift||!!sample||!!bank});
   const driver=createHoldDriver(vehicle,shaftRuntime?(v,sign)=>shaftRuntime.probe(v.s,v.s+sign*.12,"main").blockerId===null:sample?(v,sign)=>{
     const lower=sample.west?.endM,armed=sign===-1&&v.direction===1&&v.blockedBy==="m02.sample.physical-end-buffer"&&
         v.s>=sample.endM-.85&&v.s<=sample.endM||
@@ -495,6 +508,15 @@ export async function mountWorldRail(o:Props){
   };
   const liftKey=document.createElement("button");liftKey.type="button";liftKey.dataset.m02="lift";liftKey.textContent="启动升降机";liftKey.hidden=true;
   if(lift)key("exit").before(liftKey);
+  const pointsKey=o.pointDrive?document.createElement("button"):null;
+  if(pointsKey){
+    pointsKey.type="button";pointsKey.dataset.m02="points";key("exit").before(pointsKey);
+    pointsKey.onclick=()=>{
+      if(!mounted()||!o.uiAvailable()||vehicle.view().v!==0)return;
+      intent.clear();stopControl.cancel();driver.park();
+      o.pointDrive!.select({...vehicle.view(),body:obstacle});
+    };
+  }
   const turnoutKeys=turnout?(["main","west"] as const).map(side=>{
     const b=document.createElement("button");b.type="button";b.dataset.s43=side;b.textContent=side==="main"?"直行":"试验支线";b.hidden=true;
     b.onclick=()=>{if(!mounted()||!o.uiAvailable())return;cancelAutomatic();if(turnout.select(side)){intent.clear();driver.park();stopControl.cancel();chooseOpen=false;}};
@@ -739,6 +761,7 @@ export async function mountWorldRail(o:Props){
       o.jadeMouth?.update({s:before,v:moving.v,arm:moving.arm,body:obstacle});
       railS=before;
       const frame=railFrame(vehicle.at(1));
+      const pointsHold=o.pointDrive&&!o.pointDrive.step(dt,{...moving,body:obstacle});
       const vertical=(shaftRuntime?.update??lift?.step)?.(dt,{s:before,v:moving.v,arm:moving.arm,position:frame.p,actor:game.p,seat:seat(),seated:true,body:obstacle});
       const running=autoLap?.view().status==="running";
       const proof=running?sampleAutomatic():null;
@@ -754,7 +777,7 @@ export async function mountWorldRail(o:Props){
           canvas.dataset.m02TideReverseBrake=JSON.stringify({s:before,brake:moving.arm,v:moving.v,observations:shaftReturnStops});
         }
         driver.park();
-      }else if(vertical||autoLap?.view().awaitingWest&&moving.v===0){intent.clear();driver.park();}
+      }else if(pointsHold||vertical||autoLap?.view().awaitingWest&&moving.v===0){intent.clear();driver.park();}
       else {driver.apply(output,dt);vehicle.step(dt);}
       if(autoLap)canvas.dataset.m02AutomaticLap=JSON.stringify(autoLap.view());
       railS=vehicle.view().s;
@@ -840,6 +863,11 @@ export async function mountWorldRail(o:Props){
     key("board").hidden=!berth;
     if(autoLap){const b=controls.querySelector<HTMLButtonElement>('[data-m02="one-lap"]');if(b)b.hidden=!mounted();}
     for(const id of ["forward","back","auto","exit"])key(id).hidden=!mounted()||id==="auto"&&!!sample&&!sample.west;
+    if(pointsKey){
+      pointsKey.textContent=o.pointDrive!.button(v.s);
+      pointsKey.hidden=!mounted()||!pointsKey.textContent;
+      pointsKey.disabled=v.v!==0;
+    }
     for(const b of turnoutKeys){
       b.hidden=!mounted()||v.s<turnout!.joinM-2.7||v.s>turnout!.joinM-1.7;
       b.disabled=v.v!==0;

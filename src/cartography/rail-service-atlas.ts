@@ -222,3 +222,59 @@ export function railServicePlan(
     return [];
   }
 }
+
+/**
+ * A private through service may stop at a berth which is already charted
+ * by an ordinary service. Reuse the *registered* marker, never infer one
+ * from screen proximity. Originating region and saved marker ID stay fixed;
+ * sharing a platform is not permission to move or exchange passengers.
+ */
+export function shareRegisteredBerths(
+  guest: RegionalRailIndex["regions"][number],
+  donors: readonly RegionalRailIndex["regions"][number][],
+  charted: readonly RailAtlas[],
+) {
+  check(guest.atlas.scope === "world" && guest.stopAnchors.length > 0, "缺少共站服务");
+  const sources = donors.flatMap((region) =>
+    region.stopAnchors.map((stop) => ({ region, stop })),
+  );
+  const display: Marker[] = [];
+  const berths = guest.stopAnchors.map((at) => {
+    const found = sources.filter((q) => q.stop.id === at.id);
+    check(found.length === 1, "原站缺失或归属冲突：" + at.id);
+    const { region, stop } = found[0];
+    const marker = region.atlas.stops.find(
+      (m) => m.id === "atlas/rail/" + region.id + "/" + at.id,
+    );
+    const gapM = Math.hypot(...stop.position.map((x, i) => x - at.position[i]));
+    check(
+      region.id !== guest.id && region.atlas.scope === "world" &&
+      marker && marker.title === at.title && marker.layer === at.layer &&
+      marker.x === stop.position[0] && marker.z === stop.position[2] &&
+      gapM <= .001,
+      "共站位置、层或名称不符：" + at.id,
+    );
+    const shown = charted.filter((atlas) => atlas.stops.some((s) => s.id === marker.id));
+    check(shown.length <= 1, "原站已被重复绘制：" + at.id);
+    if (shown.length) {
+      const view = shown[0].stops.find((s) => s.id === marker.id)!;
+      check(
+        shown[0].scope === "world" && view.layer === marker.layer &&
+        view.title === marker.title && view.x === marker.x && view.z === marker.z,
+        "原线站台已漂移：" + at.id,
+      );
+    } else display.push(marker);
+    return Object.freeze({
+      id: at.id, markerId: marker.id, regionId: region.id,
+      position: stop.position, layer: stop.layer, gapM,
+      services: list([...shown.map((q) => q.id), guest.id]),
+      transferGranted: false,
+    });
+  });
+  return Object.freeze({
+    atlas: Object.freeze({ ...guest.atlas, stops: list(display) }),
+    ownership: Object.freeze({
+      schema: "windstars.rail.shared-berths.v1", units: "m", berths: list(berths),
+    }),
+  });
+}

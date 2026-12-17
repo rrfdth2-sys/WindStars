@@ -136,9 +136,9 @@ type HalfCell=readonly [number,number,0|1];
 let cutCells: ReadonlySet<string> | undefined;
 let cutRows:readonly HalfCell[]=[];
 let cutMinX=0,cutMaxX=0,cutMinZ=0,cutMaxZ=0;
-function registerTerrainCut(patches:readonly (readonly HalfCell[])[],siteLimit=3){
-  if(cutCells||!patches.length||patches.length>siteLimit)throw Error("isolated bounded M02 terrain openings required");
-  const keys=new Set<string>(),rows:HalfCell[]=[];
+function registerTerrainCut(patches:readonly (readonly HalfCell[])[],siteLimit=3,extend=false){
+  if(cutCells&&!extend||!patches.length||patches.length>siteLimit)throw Error("isolated bounded M02 terrain openings required");
+  const keys=new Set<string>(extend?cutCells:undefined),rows:HalfCell[]=extend?[...cutRows]:[];
   for(const cells of patches){
     if(!Array.isArray(cells)||cells.length<1||cells.length>1024)throw Error("invalid controlled patch size");
     let loX=Infinity,loZ=Infinity,hiX=-Infinity,hiZ=-Infinity;
@@ -187,7 +187,15 @@ export function mountTideShaftTerrain(nodes:readonly [number,number,number,numbe
        throw Error("M02 shaft local relief no longer fits its original survey");
     grades.set(x+","+z,y);
   }
-  registerTerrainCut([halves]);
+  if(import.meta.env.VITE_WS_M02_UNIFIED==="1"){
+    // Two byte-pinned sources in one private candidate, not a general bypass.
+    // Recheck complete half-cell ownership; a failed overlap leaves the prior
+    // footprint intact. Grade changes are forbidden even at its four corners.
+    if(!cutCells||cutRows.length!==445||cutRows.some(([x,z])=>
+      [grades.has(x+","+z),grades.has((x+1)+","+z),grades.has(x+","+(z+1)),grades.has((x+1)+","+(z+1))].some(Boolean)))
+      throw Error("M02 combine requires disjoint original terrain owners");
+    registerTerrainCut([halves],1,true);
+  }else registerTerrainCut([halves]);
   scopedTerrain=(x,z)=>grades.get(x+","+z)??base(x,z);
 }
 export const localOpenTriangle=(x:number,z:number,k:number)=>!!cutCells?.has(x+","+z+","+k);
