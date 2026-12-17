@@ -58,9 +58,13 @@ if(sealedNativeFlora){
     createHash("sha256").update(flora).digest("hex")!==floraPin)
     throw Error("reviewed dry flora only on exact private dual world");
 }
+const ravineSave=process.env.WS_U01_RAVINE_SAVE??"";
+if(!["","1"].includes(ravineSave)||ravineSave&&(!fieldMargin||!dual||!joint||!composed||!pixels||!g15||lake!=="1"||v2copy!=="1"))
+  throw Error("Dry-bank save admission requires the exact isolated G composition");
 export default defineConfig({
   ...main,publicDir:realpathSync(verifiedPublic),
   define:{...main.define,__WS_PRIVATE_CREEK__:"true",__WS_PRIVATE_FACADES__:"true",'import.meta.env.VITE_WS_M02_WORLD':'"1"',
+    'import.meta.env.VITE_WS_U01_RAVINE_SAVE':JSON.stringify(ravineSave),
     __WS_U01_DWELLING_PIXELS__:pixels?"true":"false",
     __WS_U01_G15_COURT__:g15?"true":"false",
     __WS_U01_G_LAKE_OPTICS__:lake==="1"?"true":"false",

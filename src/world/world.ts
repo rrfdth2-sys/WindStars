@@ -18,6 +18,7 @@ import * as T from "three";
 import { V, glow, mesh, group } from "../art";
 import { riverPass, area, sites, ground } from "../land";
 import { plots, type Layer, type Region } from "../core/protocol";
+import {sameColdLanding} from "../core/landing-admission";
 import { record, SITE_IDS, type Save, type Location } from "../core/save";
 import { timberHouse, STOREY } from "./timber";
 import { terrace } from "./terrace";
@@ -308,6 +309,16 @@ export class WorldCore {
       xyz: [p.x - offset.x, p.y - offset.y, p.z - offset.z],
       yaw,
     };
+  }
+  /** Only the private G trial currently requests this check. The character
+   * remains at the live pose; a rejected result does not change any anchor. */
+  saveableLanding(p: T.Vector3, yaw: number): Location | null {
+    const proposed=this.locate(p,yaw),restored=this.restore(proposed);
+    // The Adventure warp adds this existing dry standing offset; for water
+    // the caller subtracts it again. Compare the actual cold-entry forecast,
+    // not raw ground height or the visual game's grounded bit.
+    if(restored&&!pool(restored))restored.y+=.058;
+    return sameColdLanding(proposed,restored?this.locate(restored,yaw):null)?proposed:null;
   }
   restore(location: Location) {
     const origin = this.origins.get(location.region);

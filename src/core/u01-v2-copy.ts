@@ -2,10 +2,12 @@
  * Only the explicit joint-world build can opt in. Never write the live v2, its
  * legacy mirror, or either backup. A target that already exists always wins.
  */
+import {sameColdLanding} from "./landing-admission";
 import { localRailCandidateStorage } from "./m02-save-scope";
 import { MAX_SAVE, OLD, ORIGINAL, RESTORE, SLOT, SaveBook, type Location } from "./save";
 
-export const copyPrefix = import.meta.env?.VITE_WS_U01_G === "1"
+export const copyPrefix = import.meta.env?.VITE_WS_U01_RAVINE_SAVE === "1"
+  ? "windstars.u01-g-ravine-save-copy-v2." : import.meta.env?.VITE_WS_U01_G === "1"
   ? "windstars.u01-g-copy-v2." : "windstars.u01-copy-v2.";
 const guard = (valid: boolean, reason: string) => {
   if (!valid) throw Error("存档保护 · " + reason + "，未改写原进度");
@@ -71,8 +73,7 @@ export function prepareV2Copy(store: Storage, href: string) {
       if (at) {
         // Never silently persist World.restore's fallback spawn. Wider
         // shifts (e.g. a newly blocked parcel) require a separate review.
-        guard(position !== null && position.region === at.region && position.layer === at.layer &&
-          Math.hypot(...position.xyz.map((v,i)=>v-at.xyz[i])) <= 0.25, "落脚点与旧进度不一致");
+        guard(sameColdLanding(at,position), "落脚点与旧进度不一致");
       }
       guard(dest.getItem(SLOT) === existing && (!first ||
         (!dest.length && store.getItem(SLOT) === source && (!fresh || noLegacy()))),

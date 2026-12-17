@@ -1,0 +1,110 @@
+{
+  "schema": "windstars.u01.ravine-save-native/1",
+  "status": "PASS_NATIVE_DRY_ANCHOR_GUARD",
+  "frozenWeb": "1406b72ef053714a7eb1d6ea58c8b24ca4678bd45fdab80396b5470b6ec18517",
+  "derivative": {
+    "files": 85,
+    "bytes": 21114014,
+    "sha256": "a835354ea29dcaffda824f408e4639bb7b9499bb5d362402284a4a701085aa53"
+  },
+  "field": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+  "hostHold": "440d390063439a22fd6b4192c9e26261a4026bac3d372b4d41026bcbe740526b",
+  "unchangedAuthoredPayloadFiles": 69,
+  "exact": {
+    "p": [
+      171.26956176757812,
+      1.4917985343933107,
+      3.9149084091186523
+    ],
+    "layer": "L0",
+    "region": "windstars.base.site.jade",
+    "nativeSupportY": 0.9214885330200198,
+    "supportGapM": 0.5703100013732909,
+    "maximumSupportGapM": 0.42,
+    "contacts": [],
+    "water": false,
+    "restored": false,
+    "newAnchorAdmitted": false
+  },
+  "neighbors": [
+    {
+      "p": [
+        171.04956176757813,
+        0.8117985343933107,
+        3.9149084091186523
+      ],
+      "id": "windstars.base.site.jade",
+      "layer": "L0",
+      "wet": false,
+      "stood": true,
+      "eligible": true,
+      "restore": [
+        171.04956176757813,
+        0.6576795148849488,
+        3.9149084091186523
+      ]
+    },
+    {
+      "p": [
+        171.48956176757812,
+        1.1966444349288943,
+        3.9149084091186523
+      ],
+      "id": "windstars.base.site.jade",
+      "layer": "L0",
+      "wet": false,
+      "stood": true,
+      "eligible": true,
+      "restore": [
+        171.48956176757812,
+        1.1966444301605228,
+        3.9149084091186523
+      ]
+    },
+    {
+      "p": [
+        171.26956176757812,
+        0.8117985343933107,
+        3.694908409118652
+      ],
+      "id": "windstars.base.site.jade",
+      "layer": "L0",
+      "wet": false,
+      "stood": true,
+      "eligible": false,
+      "restore": null
+    },
+    {
+      "p": [
+        171.26956176757812,
+        1.4205398654937746,
+        4.134908409118652
+      ],
+      "id": "windstars.base.site.jade",
+      "layer": "L0",
+      "wet": false,
+      "stood": true,
+      "eligible": true,
+      "restore": [
+        171.26956176757812,
+        1.4205397415161136,
+        4.134908409118651
+      ]
+    }
+  ],
+  "tests": [
+    "exact prior HOLD still refused by original restore",
+    "same-world native supported anchors accepted",
+    "wrong region refused",
+    "wrong layer refused",
+    "real blocker refused",
+    "copies preserve latest proved anchor while writing progress"
+  ],
+  "storage": {
+    "priorKeysUnchanged": 6,
+    "newSlot": "windstars.u01-g-ravine-save-copy-v2.windstars.save.2"
+  },
+  "webTouch": "NOT RUN",
+  "android": "NOT RUN",
+  "public": "HOLD"
+}

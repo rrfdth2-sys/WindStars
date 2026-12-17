@@ -114,11 +114,12 @@ try{
      resource:propPath,sha256:prop.sha256,sourceArchiveSha256:prop.sourceArchiveSha256,
      triangles:prop.triangles,collision:false,scope:"private scenery only, official admission HOLD"}}:{}),
    ...(pixels?{dwellingPixels:"F08-shared-dwelling-PNG-v1"}:{}),
+   ...(process.env.WS_U01_RAVINE_SAVE==="1"?{ravineSave:"private-copy-only-restorable-anchor-v1"}:{}),
    ...(composed?{fieldSceneryComposition:"G-field-margin+F08-dwellings+G15-one-court-v1"}:{}),
    ...(lake?{lakeOptics:"moon-lake-L0-existing-S4-render-budget-v1"}:{}),
    ...(append?{fieldMargin:{recipe:sha(read(append)),prior:sha(read(prior)),additional:18}}:{}),
    ...(regional?{regional}:{}),
-   ...(g?{saveScope:"read-only-v2-to-u01-g-v1",sceneryDerivative:cleanSeal}:process.env.WS_U01_V2_COPY==="1"?{saveScope:"read-only-v2-to-sandbox-v1"}:{}),
+   ...(g?{saveScope:process.env.WS_U01_RAVINE_SAVE==="1"?"read-only-v2-to-u01-g-ravine-save":"read-only-v2-to-u01-g-v1",sceneryDerivative:cleanSeal}:process.env.WS_U01_V2_COPY==="1"?{saveScope:"read-only-v2-to-sandbox-v1"}:{}),
    ...(process.env.WS_U01_SIGHT==="1"?{riderSight:"seat-geometry-v1"}:{}),
    route:sha(read("studio/examples/m02/"+route)),surveyedWorks:sha(read("studio/examples/m02/"+works)),
    ...(mode?{template:mode,obstruction:process.env.WS_M02_TEMPLATE_OBSTRUCTION==="1"}:through?{
