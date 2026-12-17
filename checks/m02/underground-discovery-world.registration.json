@@ -1,0 +1,85 @@
+{
+  "schema": "windstars.m02.discovery-world-registration/1",
+  "status": "PASS_PRODUCTION_BUILD_AND_NATIVE_REGISTRATION; ACCESS_HOLD",
+  "source": "5b3b181853f25b676cd4be5095af9c4a52887d4e",
+  "stagedTrackedBase": "427ccfac29b4e0112129c76a96f117a526d8500e",
+  "priorIsolatedNative": "ee1369361aeae3fa90db6f64aed976a31ec91498",
+  "fieldSHA": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+  "floraSHA": "6dfcb5e33583a30bc7e730e3010c4a9a2188f3e94e620caf76ce272f26685b5c",
+  "builds": {
+    "off": {
+      "files": 83,
+      "sha": "de1c90f89da3e265c9125629072b183b1817e56205a423fd4a63506ded1a7bb0"
+    },
+    "on": {
+      "files": 84,
+      "sha": "57792200fc475fd9b6d1f70d540d1ef925c71f5e84ddc89adad8179e9876e1db"
+    },
+    "lost": [
+      "assets/index-C_ICW0fa.js",
+      "assets/m02-dual-entry-D9B-b3w-.js",
+      "assets/m02-jade-west-return-entry-CWQZSOqr.js",
+      "assets/m02-regional-branch-BdPXBG9K.js",
+      "assets/m02-silver-foothills-entry-t-9HKiaV.js",
+      "assets/m02-silver-ridge-entry-BkfCBYKB.js",
+      "assets/m02-tide-ledge-entry-CM4uxUq5.js",
+      "assets/rustic-fronts-13A2n81r.js",
+      "assets/settlement-trial-B1htEd98.js",
+      "index.html"
+    ],
+    "added": [
+      "assets/index-BFAJcckj.js",
+      "assets/m02-discovery-sealed-Dhw426j3.js",
+      "assets/m02-dual-entry-BwrAWg_B.js",
+      "assets/m02-jade-west-return-entry-LqcXATw-.js",
+      "assets/m02-regional-branch-OJWBuj6-.js",
+      "assets/m02-silver-foothills-entry-BgcbM2t9.js",
+      "assets/m02-silver-ridge-entry-rDLqjLgH.js",
+      "assets/m02-tide-ledge-entry-Bi901uCI.js",
+      "assets/rustic-fronts-csGODBgw.js",
+      "assets/settlement-trial-ChKR1ooe.js",
+      "index.html"
+    ]
+  },
+  "nativeRegistration": {
+    "m": {
+      "id": "m02.discovery.sealed",
+      "phase": "SEALED",
+      "routeGrant": false,
+      "stops": 0,
+      "colliders": 6298,
+      "batches": 14,
+      "metres": 121.97377468489685,
+      "split": 56.875881610627815
+    },
+    "layers": {
+      "L-1": {
+        "network": 1,
+        "stops": 0,
+        "vehicles": 0,
+        "route": 0
+      },
+      "L-2": {
+        "network": 1,
+        "stops": 0,
+        "vehicles": 0,
+        "route": 0
+      },
+      "L0": {
+        "network": 0,
+        "stops": 0,
+        "vehicles": 0,
+        "route": 0
+      }
+    },
+    "queryURLDenied": true,
+    "worldReleased": true
+  },
+  "limitations": [
+    "No certified opening, foot/evacuation path, platform or in-game ride from old mine. Caps remain physically installed.",
+    "Exact open/closed comparison at same pinned private builder inputs; not a byte identity with newer G lake Web.",
+    "No raw terrain rebuild or old cave/S4 physics alteration; adds local isolated geometry using original host world coordinates. No Browser or Android run, package/signing, production release or mileage addition.",
+    "6298 prototype colliders require optimization before public runtime consideration."
+  ],
+  "reproduction": "NODE_ENV=production WS_M02_DISTRICT_SHA256=5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4 WS_U01_FLORA_SHA256=6dfcb5e33583a30bc7e730e3010c4a9a2188f3e94e620caf76ce272f26685b5c WS_M02_THROUGH=1 WS_M02_DUAL=1 WS_U01_G=1 WS_U01_JOINT=1 WS_U01_SIGHT=1 WS_U01_NORTH=1 WS_U01_V2_COPY=1 WS_U01_G_FIELD_SCENERY=1 WS_U01_G_LAKE_OPTICS=1 WS_U01_REGIONAL=1 WS_M02_DISCOVERY=1 node tests/m02-discovery-world-registration.mjs"
+}
