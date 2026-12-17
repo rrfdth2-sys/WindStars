@@ -12,6 +12,7 @@ export async function mountM02Landscape(){
  }
 }
 export async function openM02WorldRail(host:Parameters<typeof creekwind>[0]){
+  if(import.meta.env.VITE_WS_M02_JADE_MIRROR==="1")return (await import("./m02-jade-mirror-entry")).openJadeMirrorWorld(host);
   const g=import.meta.env.VITE_WS_U01_G==="1";
   if(g&&(import.meta.env.VITE_WS_U01_NORTH!=="1"||import.meta.env.VITE_WS_U01_REGIONAL!=="1"||
      import.meta.env.VITE_WS_U01_V2_COPY!=="1"))throw Error("U01 G requires the complete private baseline");

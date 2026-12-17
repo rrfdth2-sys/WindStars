@@ -570,3 +570,8 @@ or an Android benchmark. Old-map B24 geometry and storage untouched.
 
 - 动态施工在相同轨枕、桥墩和原钢轨基础上，将两端各 3.736 m 的新线轨身、轨底、轨头改为共轴转动尖轨；实测插销、辙尖及轨头反馈独立于请求。既有镜月北岸和栖月西岸的站心间距 369.037 m，含 110.544 m 旧轨，非新增里程。
 - node tests/m02-jade-mirror-points.mjs <districts.json> <return-closed.json>，独立实物 L1 往返切换 5 次、占用、锁止、单边撤轨和切换过程失去制动负例结果见 checks/m02/jade-mirror-points.native.json。未授予运营，不改旧地图、正式 APK 或主存档；单车进对侧实际站及返程另验。
+
+### 2026-12-17 M02 | 玉谷西岸—镜月湖 · 独立生产宿主
+
+- tools/m02-jade-mirror-preview.mjs 使用可复核的矿区现场、首环和镜月服务输入，独立 Web 入口实装 258.493 m 实轨、双端转辙机与玉谷西岸至镜月湖的同车运行权。原车持有车辆状态，旧镜月车辆留在南麓；北岸共线段独占，转辙及原口实际锁止后才可交权。候选只读合成档，独立标识，原入口可回滚，不签发。
+- 类型检查通过，生产站口启动、触屏上车和联动开通已观测；tests/m02-jade-mirror-world-touch.mjs 实车全程、恢复原路、浮岛湾和 Android 均待回执。此前累计贯通站和闭环暂不变。
