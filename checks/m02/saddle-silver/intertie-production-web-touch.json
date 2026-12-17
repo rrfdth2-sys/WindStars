@@ -1,0 +1,826 @@
+{
+  "schema": "windstars.m02.saddle-silver.game-touch.v1",
+  "build": {
+    "files": 80,
+    "bytes": 22403247,
+    "sha256": "a3721e45ff56ef1d0df423449659b7590ec60e5990e59c588105792fe3d9cf82"
+  },
+  "source": {
+    "scope": "CLOSED PRIVATE",
+    "authorization": false,
+    "sceneryDerivative": "b5de759d07ade14caf8d92b6ad65337afbaf355716fd659b2b14836ff75a6ed7",
+    "civil": "5d8f631dd74b1c8e2cc9dc75cd6946565e6582fe6f1ba1cdfd0d74589fac64cd",
+    "steel": "f781bd0e331e15ca9faf8806964efd060ecb4f593f0562261e80115bc368a92f",
+    "exactTread": "m02.saddle.silver.join.e12"
+  },
+  "status": "PASS exact private production Web new intertie same-cart out/back",
+  "selection": "literal sector from old South Saddle station to old Silver Foothills station",
+  "actualTouchDriven": true,
+  "android": "NOT RUN",
+  "signing": "NOT RUN",
+  "release": "HOLD",
+  "task": "ride",
+  "events": [
+    {
+      "name": "exact game booted",
+      "ready": "1",
+      "debug": "undefined",
+      "station": "m02.ridge-link.saddle",
+      "phase": "walk",
+      "ground": true,
+      "body": true,
+      "board": true,
+      "s": 13.03589,
+      "v": 0,
+      "p": [
+        -130.16724,
+        20.19213,
+        -153.37395
+      ],
+      "cart": [
+        -131.59558,
+        19.68,
+        -151.94558
+      ],
+      "queries": 0,
+      "heads": {
+        "pieces": 1232,
+        "colliders": 59,
+        "preflight": 1330,
+        "inMotion": 0,
+        "maxErrorM": 0.001004452466964706
+      },
+      "revision": 0,
+      "blocker": null,
+      "webgl": true
+    },
+    {
+      "name": "original South Saddle platform",
+      "ready": "1",
+      "debug": "undefined",
+      "station": "m02.ridge-link.saddle",
+      "phase": "walk",
+      "ground": true,
+      "body": true,
+      "board": true,
+      "s": 13.03589,
+      "v": 0,
+      "p": [
+        -130.16724,
+        20.19213,
+        -153.37395
+      ],
+      "cart": [
+        -131.59558,
+        19.68,
+        -151.94558
+      ],
+      "queries": 0,
+      "heads": {
+        "pieces": 1232,
+        "colliders": 59,
+        "preflight": 1330,
+        "inMotion": 0,
+        "maxErrorM": 0.001004452466964706
+      },
+      "revision": 0,
+      "blocker": null,
+      "webgl": true
+    },
+    {
+      "name": "first real board",
+      "ready": "1",
+      "debug": "undefined",
+      "station": "m02.ridge-link.saddle",
+      "phase": "ride",
+      "ground": true,
+      "body": false,
+      "board": false,
+      "s": 13.03589,
+      "v": 0,
+      "p": [
+        -131.72286,
+        20.679,
+        -152.07286
+      ],
+      "cart": [
+        -131.59558,
+        19.68,
+        -151.94558
+      ],
+      "queries": 20,
+      "heads": {
+        "pieces": 1232,
+        "colliders": 59,
+        "preflight": 1330,
+        "inMotion": 16,
+        "maxErrorM": 0.001004452466964706
+      },
+      "revision": 1,
+      "blocker": null,
+      "webgl": true
+    },
+    {
+      "name": "passed e12",
+      "ready": "1",
+      "debug": "undefined",
+      "station": "",
+      "phase": "ride",
+      "ground": true,
+      "body": false,
+      "board": false,
+      "s": 59.67384,
+      "v": 3.1,
+      "p": [
+        -102.09275,
+        17.81776,
+        -120.94054
+      ],
+      "cart": [
+        -102.0576,
+        16.81711,
+        -120.77361
+      ],
+      "queries": 26164,
+      "heads": {
+        "pieces": 1232,
+        "colliders": 59,
+        "preflight": 1330,
+        "inMotion": 8008,
+        "maxErrorM": 0.001004452466964706
+      },
+      "revision": 1,
+      "blocker": null,
+      "webgl": true
+    },
+    {
+      "name": "same cart stopped at original Silver Foothills",
+      "ready": "1",
+      "debug": "undefined",
+      "station": "m02.silver-foothills.foot",
+      "phase": "ride",
+      "ground": true,
+      "body": false,
+      "board": false,
+      "s": 210.55382,
+      "v": 0,
+      "p": [
+        -38.09968,
+        6.4795,
+        -68.01232
+      ],
+      "cart": [
+        -37.94703,
+        5.4805,
+        -68.10771
+      ],
+      "queries": 109485,
+      "heads": {
+        "pieces": 1232,
+        "colliders": 59,
+        "preflight": 1330,
+        "inMotion": 32464,
+        "maxErrorM": 0.0024195263385772547
+      },
+      "revision": 1,
+      "blocker": null,
+      "webgl": true
+    },
+    {
+      "name": "same cart returned to original South Saddle",
+      "ready": "1",
+      "debug": "undefined",
+      "station": "m02.ridge-link.saddle",
+      "phase": "ride",
+      "ground": true,
+      "body": false,
+      "board": false,
+      "s": 13.03589,
+      "v": 0,
+      "p": [
+        -131.72286,
+        20.679,
+        -152.07286
+      ],
+      "cart": [
+        -131.59558,
+        19.68,
+        -151.94558
+      ],
+      "queries": 204497,
+      "heads": {
+        "pieces": 1232,
+        "colliders": 59,
+        "preflight": 1330,
+        "inMotion": 109512,
+        "maxErrorM": 0.0024197349548339686
+      },
+      "revision": 1,
+      "blocker": null,
+      "webgl": true
+    },
+    {
+      "name": "returned by station to walking",
+      "ready": "1",
+      "debug": "undefined",
+      "station": "m02.ridge-link.saddle",
+      "phase": "walk",
+      "ground": true,
+      "body": true,
+      "board": true,
+      "s": 13.03589,
+      "v": 0,
+      "p": [
+        -130.16724,
+        20.19208,
+        -153.37395
+      ],
+      "cart": [
+        -131.59558,
+        19.68,
+        -151.94558
+      ],
+      "queries": 204497,
+      "heads": {
+        "pieces": 1232,
+        "colliders": 59,
+        "preflight": 1330,
+        "inMotion": 109512,
+        "maxErrorM": 0.0024197349548339686
+      },
+      "revision": 2,
+      "blocker": null,
+      "webgl": true
+    }
+  ],
+  "shots": {
+    "01-original-south-saddle": "aff07557d419e703967f802b1a4e1c538e7aa761239f95f984638e36103346fe",
+    "02-riding-new-bridge-tunnel": "fc9fb5e87ce15e7be32fe29ba55b0c789fd8e5cbe747df0b7104c420aaf4755a",
+    "03-original-silver-foothills-arrival": "9d9ff0c1f6a22bf646e67d945d93fbcc4329fa70c14d9a9951fbcd1cc6100968",
+    "04-south-saddle-return": "e371258e31a8e814e9cf7b79743117913a56e0ff7d31fede8adf6fb45f3e158b"
+  },
+  "errors": [],
+  "browser": "158.0.8127.0",
+  "berthErrorM": 0,
+  "legacyKeysUnchanged": 10,
+  "distanceEachM": 197.51793,
+  "rideSerial": 1,
+  "realShapeQueries": 204497,
+  "actualStepCount": 13675,
+  "nativeHeadChecks": 109512,
+  "maxHeadErrorM": 0.0024197349548339686,
+  "rawTraceSHA256": "ccc8abea62e7b3a749fd9375299ec20c716211d212a0deeb05099e0a3dac871d",
+  "sampleCount": 801,
+  "sampleBlockers": 0,
+  "forwardSamples": 222,
+  "reverseSamples": 578,
+  "productionPublicAdmission": false,
+  "formalMapAuthorization": false,
+  "additionalStations": 0,
+  "additionalPhysicalLoopCount": 0,
+  "androidPerformance": "NOT RUN",
+  "scheduledGlobalRouting": "NOT RUN",
+  "archivedScreenshots": [
+    "production-touch/01-original-south-saddle.png",
+    "production-touch/02-riding-new-bridge-tunnel.png",
+    "production-touch/03-original-silver-foothills-arrival.png",
+    "production-touch/04-south-saddle-return.png"
+  ],
+  "networkPlan": {
+    "scope": "CLOSED PRIVATE",
+    "authorized": false,
+    "worldStock": "b5de759d07ade14caf8d92b6ad65337afbaf355716fd659b2b14836ff75a6ed7",
+    "fullCandidateNewSectionM": 124.99805949175386,
+    "existingSilverArcM": 50.20208959397781,
+    "newAndPriorArcM": 175.20014908573168,
+    "stationDistanceM": 197.51793193168575,
+    "start": 13.035892775125747,
+    "end": 210.5538247068115,
+    "originalStops": [
+      [
+        "m02.ridge-link.saddle",
+        [
+          -130.16722871427476,
+          20.18,
+          -153.37394011026842
+        ]
+      ],
+      [
+        "m02.silver-foothills.foot",
+        [
+          -39.017463767587934,
+          5.9805,
+          -69.82076650547553
+        ]
+      ]
+    ],
+    "seamQueries": 1330,
+    "maxSeamError": 0.001004452466964706,
+    "bufferChecks": [
+      {
+        "side": "saddle",
+        "valid": true,
+        "actualContactDistance": 0.4222926199436188
+      },
+      {
+        "side": "silver",
+        "valid": true,
+        "actualContactDistance": 0.46804867029190067
+      }
+    ],
+    "oldRoadUnchanged": true,
+    "active": true
+  },
+  "trajectory": [
+    {
+      "s": 13.03589,
+      "v": 0,
+      "ground": true,
+      "heads": {
+        "pieces": 1232,
+        "colliders": 59,
+        "preflight": 1330,
+        "inMotion": 64,
+        "maxErrorM": 0.001004452466964706
+      },
+      "revision": 1,
+      "blocker": null
+    },
+    {
+      "s": 24.91691,
+      "v": 3.09233,
+      "ground": true,
+      "heads": {
+        "pieces": 1232,
+        "colliders": 59,
+        "preflight": 1330,
+        "inMotion": 2624,
+        "maxErrorM": 0.001004452466964706
+      },
+      "revision": 1,
+      "blocker": null
+    },
+    {
+      "s": 45.99311,
+      "v": 3.1,
+      "ground": true,
+      "heads": {
+        "pieces": 1232,
+        "colliders": 59,
+        "preflight": 1330,
+        "inMotion": 5888,
+        "maxErrorM": 0.001004452466964706
+      },
+      "revision": 1,
+      "blocker": null
+    },
+    {
+      "s": 72.69099,
+      "v": 3.1,
+      "ground": true,
+      "heads": {
+        "pieces": 1232,
+        "colliders": 59,
+        "preflight": 1330,
+        "inMotion": 10024,
+        "maxErrorM": 0.001004452466964706
+      },
+      "revision": 1,
+      "blocker": null
+    },
+    {
+      "s": 89.63388,
+      "v": 3.1,
+      "ground": true,
+      "heads": {
+        "pieces": 1232,
+        "colliders": 59,
+        "preflight": 1330,
+        "inMotion": 12648,
+        "maxErrorM": 0.001004452466964706
+      },
+      "revision": 1,
+      "blocker": null
+    },
+    {
+      "s": 104.08231,
+      "v": 3.1,
+      "ground": true,
+      "heads": {
+        "pieces": 1232,
+        "colliders": 59,
+        "preflight": 1330,
+        "inMotion": 14888,
+        "maxErrorM": 0.001004452466964706
+      },
+      "revision": 1,
+      "blocker": null
+    },
+    {
+      "s": 127.7389,
+      "v": 3.1,
+      "ground": true,
+      "heads": {
+        "pieces": 1232,
+        "colliders": 59,
+        "preflight": 1330,
+        "inMotion": 18552,
+        "maxErrorM": 0.001004452466964706
+      },
+      "revision": 1,
+      "blocker": null
+    },
+    {
+      "s": 152.46247,
+      "v": 3.1,
+      "ground": true,
+      "heads": {
+        "pieces": 1232,
+        "colliders": 59,
+        "preflight": 1330,
+        "inMotion": 22384,
+        "maxErrorM": 0.001004452466964706
+      },
+      "revision": 1,
+      "blocker": null
+    },
+    {
+      "s": 176.01276,
+      "v": 3.1,
+      "ground": true,
+      "heads": {
+        "pieces": 1232,
+        "colliders": 59,
+        "preflight": 1330,
+        "inMotion": 26032,
+        "maxErrorM": 0.001004452466964706
+      },
+      "revision": 1,
+      "blocker": null
+    },
+    {
+      "s": 207.79289,
+      "v": 2.54226,
+      "ground": true,
+      "heads": {
+        "pieces": 1232,
+        "colliders": 59,
+        "preflight": 1330,
+        "inMotion": 30976,
+        "maxErrorM": 0.0024195263385772547
+      },
+      "revision": 1,
+      "blocker": null
+    },
+    {
+      "s": 198.72582,
+      "v": -1.23795,
+      "ground": true,
+      "heads": {
+        "pieces": 1232,
+        "colliders": 59,
+        "preflight": 1330,
+        "inMotion": 37328,
+        "maxErrorM": 0.0024197349548339686
+      },
+      "revision": 1,
+      "blocker": null
+    },
+    {
+      "s": 185.37955,
+      "v": -1.25,
+      "ground": true,
+      "heads": {
+        "pieces": 1232,
+        "colliders": 59,
+        "preflight": 1330,
+        "inMotion": 42472,
+        "maxErrorM": 0.0024197349548339686
+      },
+      "revision": 1,
+      "blocker": null
+    },
+    {
+      "s": 175.37403,
+      "v": -1.25,
+      "ground": true,
+      "heads": {
+        "pieces": 1232,
+        "colliders": 59,
+        "preflight": 1330,
+        "inMotion": 46328,
+        "maxErrorM": 0.0024197349548339686
+      },
+      "revision": 1,
+      "blocker": null
+    },
+    {
+      "s": 162.35862,
+      "v": -1.241,
+      "ground": true,
+      "heads": {
+        "pieces": 1232,
+        "colliders": 59,
+        "preflight": 1330,
+        "inMotion": 51344,
+        "maxErrorM": 0.0024197349548339686
+      },
+      "revision": 1,
+      "blocker": null
+    },
+    {
+      "s": 152.70592,
+      "v": -1.25,
+      "ground": true,
+      "heads": {
+        "pieces": 1232,
+        "colliders": 59,
+        "preflight": 1330,
+        "inMotion": 55064,
+        "maxErrorM": 0.0024197349548339686
+      },
+      "revision": 1,
+      "blocker": null
+    },
+    {
+      "s": 144.42342,
+      "v": -1.241,
+      "ground": true,
+      "heads": {
+        "pieces": 1232,
+        "colliders": 59,
+        "preflight": 1330,
+        "inMotion": 58256,
+        "maxErrorM": 0.0024197349548339686
+      },
+      "revision": 1,
+      "blocker": null
+    },
+    {
+      "s": 135.29856,
+      "v": -1.25,
+      "ground": true,
+      "heads": {
+        "pieces": 1232,
+        "colliders": 59,
+        "preflight": 1330,
+        "inMotion": 61768,
+        "maxErrorM": 0.0024197349548339686
+      },
+      "revision": 1,
+      "blocker": null
+    },
+    {
+      "s": 125.69677,
+      "v": -1.25,
+      "ground": true,
+      "heads": {
+        "pieces": 1232,
+        "colliders": 59,
+        "preflight": 1330,
+        "inMotion": 65456,
+        "maxErrorM": 0.0024197349548339686
+      },
+      "revision": 1,
+      "blocker": null
+    },
+    {
+      "s": 114.21556,
+      "v": -1.23781,
+      "ground": true,
+      "heads": {
+        "pieces": 1232,
+        "colliders": 59,
+        "preflight": 1330,
+        "inMotion": 69880,
+        "maxErrorM": 0.0024197349548339686
+      },
+      "revision": 1,
+      "blocker": null
+    },
+    {
+      "s": 103.96152,
+      "v": -1.25,
+      "ground": true,
+      "heads": {
+        "pieces": 1232,
+        "colliders": 59,
+        "preflight": 1330,
+        "inMotion": 73832,
+        "maxErrorM": 0.0024197349548339686
+      },
+      "revision": 1,
+      "blocker": null
+    },
+    {
+      "s": 97.1041,
+      "v": -1.25,
+      "ground": true,
+      "heads": {
+        "pieces": 1232,
+        "colliders": 59,
+        "preflight": 1330,
+        "inMotion": 76472,
+        "maxErrorM": 0.0024197349548339686
+      },
+      "revision": 1,
+      "blocker": null
+    },
+    {
+      "s": 90.33605,
+      "v": -1.24694,
+      "ground": true,
+      "heads": {
+        "pieces": 1232,
+        "colliders": 59,
+        "preflight": 1330,
+        "inMotion": 79072,
+        "maxErrorM": 0.0024197349548339686
+      },
+      "revision": 1,
+      "blocker": null
+    },
+    {
+      "s": 84.47709,
+      "v": -1.24003,
+      "ground": true,
+      "heads": {
+        "pieces": 1232,
+        "colliders": 59,
+        "preflight": 1330,
+        "inMotion": 81328,
+        "maxErrorM": 0.0024197349548339686
+      },
+      "revision": 1,
+      "blocker": null
+    },
+    {
+      "s": 78.29236,
+      "v": -1.23777,
+      "ground": true,
+      "heads": {
+        "pieces": 1232,
+        "colliders": 59,
+        "preflight": 1330,
+        "inMotion": 83712,
+        "maxErrorM": 0.0024197349548339686
+      },
+      "revision": 1,
+      "blocker": null
+    },
+    {
+      "s": 74.24462,
+      "v": -1.23779,
+      "ground": true,
+      "heads": {
+        "pieces": 1232,
+        "colliders": 59,
+        "preflight": 1330,
+        "inMotion": 85272,
+        "maxErrorM": 0.0024197349548339686
+      },
+      "revision": 1,
+      "blocker": null
+    },
+    {
+      "s": 67.6643,
+      "v": -1.25,
+      "ground": true,
+      "heads": {
+        "pieces": 1232,
+        "colliders": 59,
+        "preflight": 1330,
+        "inMotion": 87808,
+        "maxErrorM": 0.0024197349548339686
+      },
+      "revision": 1,
+      "blocker": null
+    },
+    {
+      "s": 60.46081,
+      "v": -1.25,
+      "ground": true,
+      "heads": {
+        "pieces": 1232,
+        "colliders": 59,
+        "preflight": 1330,
+        "inMotion": 90584,
+        "maxErrorM": 0.0024197349548339686
+      },
+      "revision": 1,
+      "blocker": null
+    },
+    {
+      "s": 53.20217,
+      "v": -1.24522,
+      "ground": true,
+      "heads": {
+        "pieces": 1232,
+        "colliders": 59,
+        "preflight": 1330,
+        "inMotion": 93376,
+        "maxErrorM": 0.0024197349548339686
+      },
+      "revision": 1,
+      "blocker": null
+    },
+    {
+      "s": 45.41588,
+      "v": -1.23791,
+      "ground": true,
+      "heads": {
+        "pieces": 1232,
+        "colliders": 59,
+        "preflight": 1330,
+        "inMotion": 96376,
+        "maxErrorM": 0.0024197349548339686
+      },
+      "revision": 1,
+      "blocker": null
+    },
+    {
+      "s": 37.67304,
+      "v": -1.24863,
+      "ground": true,
+      "heads": {
+        "pieces": 1232,
+        "colliders": 59,
+        "preflight": 1330,
+        "inMotion": 99360,
+        "maxErrorM": 0.0024197349548339686
+      },
+      "revision": 1,
+      "blocker": null
+    },
+    {
+      "s": 29.37072,
+      "v": -1.24031,
+      "ground": true,
+      "heads": {
+        "pieces": 1232,
+        "colliders": 59,
+        "preflight": 1330,
+        "inMotion": 102560,
+        "maxErrorM": 0.0024197349548339686
+      },
+      "revision": 1,
+      "blocker": null
+    },
+    {
+      "s": 23.07246,
+      "v": -1.25,
+      "ground": true,
+      "heads": {
+        "pieces": 1232,
+        "colliders": 59,
+        "preflight": 1330,
+        "inMotion": 104984,
+        "maxErrorM": 0.0024197349548339686
+      },
+      "revision": 1,
+      "blocker": null
+    },
+    {
+      "s": 17.68099,
+      "v": -1.24672,
+      "ground": true,
+      "heads": {
+        "pieces": 1232,
+        "colliders": 59,
+        "preflight": 1330,
+        "inMotion": 107056,
+        "maxErrorM": 0.0024197349548339686
+      },
+      "revision": 1,
+      "blocker": null
+    },
+    {
+      "s": 13.34472,
+      "v": -0.4592,
+      "ground": true,
+      "heads": {
+        "pieces": 1232,
+        "colliders": 59,
+        "preflight": 1330,
+        "inMotion": 108864,
+        "maxErrorM": 0.0024197349548339686
+      },
+      "revision": 1,
+      "blocker": null
+    },
+    {
+      "s": 13.04061,
+      "v": -0.16445,
+      "ground": true,
+      "heads": {
+        "pieces": 1232,
+        "colliders": 59,
+        "preflight": 1330,
+        "inMotion": 109488,
+        "maxErrorM": 0.0024197349548339686
+      },
+      "revision": 1,
+      "blocker": null
+    }
+  ]
+}
