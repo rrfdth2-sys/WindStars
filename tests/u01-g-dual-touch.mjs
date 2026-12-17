@@ -1,5 +1,5 @@
 /** U01 G launch/drive proof; use a fresh Web build, never a live device or save.
- * CHROMIUM=... node tests/u01-g-dual-touch.mjs <web> <new evidence dir> [jade] [foothill]
+ * CHROMIUM=... node tests/u01-g-dual-touch.mjs <web> <new evidence dir> [jade] [foothill] [trunk]
  * Synthetic schema-2 position at old Jade platform or the west hillside footpath.
  * Only the offline version endpoint is stubbed. The actual game sees no debug URL,
  * scene hooks, motion injection, time acceleration, teleport or physics overrides.
@@ -11,7 +11,7 @@ import {mkdirSync,readFileSync as read,readdirSync,lstatSync,writeFileSync as wr
 import {join} from 'node:path';
 const [web,out,...spec]=process.argv.slice(2);
 const cases=spec.length?spec:['jade','foothill'];
-assert(cases.length===new Set(cases).size&&cases.every(k=>['jade','foothill'].includes(k)));
+assert(cases.length===new Set(cases).size&&cases.every(k=>['jade','foothill','trunk'].includes(k)));
 const json=f=>JSON.parse(read(f)),sha=b=>createHash('sha256').update(b).digest('hex');
 const build=json(web+'.receipt.json'),files=new Map();
 const inventory=readdirSync(web,{recursive:true}).sort().flatMap(name=>{
@@ -22,17 +22,20 @@ const inventory=readdirSync(web,{recursive:true}).sort().flatMap(name=>{
 });
 assert.equal(sha(JSON.stringify(inventory)),build.result.sha256);
 assert.equal(inventory.length,build.result.files);
-assert.equal(build.source.saveScope,'read-only-v2-to-u01-g-v1');
+const trunkRun=cases.includes('trunk');
+assert(!trunkRun||cases.length===1);
+assert.equal(build.source.saveScope,trunkRun?'read-only-v2-to-u01-g-mirror-trunk':'read-only-v2-to-u01-g-v1');
 assert.equal(build.source.surfaceFlora,'6dfcb5e33583a30bc7e730e3010c4a9a2188f3e94e620caf76ce272f26685b5c');
 assert.equal(sha(files.get('scenery.glb')),'b5de759d07ade14caf8d92b6ad65337afbaf355716fd659b2b14836ff75a6ed7');
 const input=n=>json('studio/examples/m02/'+n+'.json');
 const west=input('jade-west-return.geometry'),jade=input('jade-south.route').construction.stops[0],
  foot=input('silver-foothills.route').construction.stop,footEarth=input('silver-foothills.earthwork'),
- north=input('north-ring.route').construction.stop;
+ north=input('north-ring.route').construction.stop,
+ mirror=input('mirror-lake.route').construction.stops.at(-1);
 const m=(a,b)=>Math.hypot(...a.map((v,i)=>v-b[i])),xz=([x,,z])=>[x,z];
 const origin='https://appassets.androidplatform.net';
 const types={html:'text/html',js:'application/javascript',css:'text/css',json:'application/json',glb:'model/gltf-binary',gltf:'model/gltf+json',png:'image/png',wasm:'application/wasm',ktx2:'image/ktx2'};
-const root='windstars.save.2',prefix='windstars.u01-g-copy-v2.',own=prefix+root;
+const root='windstars.save.2',prefix=trunkRun?'windstars.u01-g-mirror-trunk-copy-v2.':'windstars.u01-g-copy-v2.',own=prefix+root;
 const ids=['m02.creekwind-south','m02.jade-west-return','m02.silver-ridge','m02.tide-ledge','m02.silver-foothills'];
 const report={schema:'windstars.u01.g-dual-touch.v1',status:'HOLD',
  scope:'Same pinned production Web, sequential separate synthetic cold starts. Not a transfer between the two services. No lift, through inter-service transfer or loop claimed.',
@@ -47,8 +50,8 @@ const browser=await chromium.launch({executablePath:process.env.CHROMIUM,args:[
 report.browser=browser.version();flush();
 async function run(key){
  const isJ=key==='jade',id=ids[isJ?1:4],dir=isJ?-1:1,first=isJ?jade:foot,
-   last=isJ?west.construction.stops[0]:north, seam=isJ?west.measurements.lengthM:footEarth.measuredLengthM,
-   goal=seam+dir*(isJ?west.map.stops[0].sM:north.sM),
+   last=isJ?west.construction.stops[0]:trunkRun?mirror:north, seam=isJ?west.measurements.lengthM:footEarth.measuredLengthM,
+   goal=trunkRun?seam+input('north-ring.earthwork').measuredLengthM+mirror.sM:seam+dir*(isJ?west.map.stops[0].sM:north.sM),
    start=isJ?jade.platform.center.map((v,i)=>v+[-1.52,.015,0][i]):footEarth.dryGroundLinks[0].endXYZ.slice(0,3),
    offset=isJ?[0,0,0]:[0,18.279682575062147,115];
  const fixture={worldId:'windstars',saveSchemaVersion:2,
@@ -57,7 +60,7 @@ async function run(key){
    clock:{hour:10.35,elapsed:109,seed:73491,mode:0,wet:0,snow:0,flow:false},
    prefs:{quality:0,volume:0,fps:0,adaptive:false,shake:false,blur:false,flash:false},
    position:{region:isJ?'windstars.base.network.jade-valley':'windstars.base.site.meadow',layer:'L0',xyz:start.map((v,i)=>v-offset[i]),yaw:0}};
- const original=JSON.stringify(fixture),legacy=Object.fromEntries([root,'windstars.u01-copy-v2.'+root,'windstars.u01-copy-v2.wayfinding.1','windstars.wayfinding.1'].map((k,i)=>[k,i?'preserve-'+i:original]));
+ const original=JSON.stringify(fixture),legacy=Object.fromEntries([root,'windstars.u01-copy-v2.'+root,'windstars.u01-copy-v2.wayfinding.1','windstars.wayfinding.1',...(trunkRun?['windstars.u01-g-copy-v2.'+root,'windstars.u01-g-copy-v2.wayfinding.1']:[])].map((k,i)=>[k,i?'preserve-'+i:original]));
  const r=report.cases[key]={status:'HOLD',id,initialPosition:start,fixture:sha(original),startStop:first.id,goalStop:last.id,seamM:seam,goalM:goal,errors:[],shots:{}};
  const ctx=await browser.newContext({viewport:report.viewport,deviceScaleFactor:report.pixelRatio,isMobile:true,hasTouch:true,serviceWorkers:'block'});
  const record=(k,v)=>{r[k]=v;flush();console.log(key,k,JSON.stringify(v).slice(0,210));};
@@ -70,14 +73,14 @@ async function run(key){
    return {active:d.m02DualActive,owners:JSON.parse(d.m02DualTrains??'[]'),phase:d.m02RidePhase,
      station:d.m02Station,board:d.m02CanBoard==='true',p:vec('m02Player'),cart:vec('m02Cart'),s:+d.m02RailS,v:+d.m02Speed,
      target:d.m02Target??null,blocker:d.m02Blocker??null,seam:vec('m02SeamWitness'),steps:vec('m02RailMotion'),
-     queries:+d.m02Queries,ground:d.m02Feet==='true',body:d.m02AvatarCollider==='true'};
+     pocket:JSON.parse(d.m02MirrorTrunk??'null'),trunkLive:JSON.parse(d.m02MirrorTrunkLive??'null'),queries:+d.m02Queries,ground:d.m02Feet==='true',body:d.m02AvatarCollider==='true'};
  });
  let idle;
  const others=q=>q.owners.filter(v=>v[0]!==id);
  const observe=async()=>{
    const q=await state();trace.push(q);
    if(idle)assert.deepEqual(others(q),idle);
-   assert(!q.blocker,'unexpected blockage '+q.blocker);
+   assert(!q.blocker||trunkRun&&q.blocker==='m02.mirror-trunk.true-end-buffer'&&q.s>q.pocket.portM+6,'unexpected blockage '+q.blocker);
    if(q.active)assert.equal(q.active,id);
    if(q.phase==='ride'){assert.equal(q.active,id);assert(!q.body);assert(q.steps[1]<=.052);assert(Math.abs(q.v)<=3.101);}
    return q;
@@ -165,7 +168,7 @@ async function run(key){
   await p.locator('#m02-rail-controls [data-m02-destination="'+last.id+'"]').tap();
   const live=await wait(q=>q.target===last.id&&q.v*dir>.15,'automatic control took up route');
   record('live',live);assert(live.owners.find(z=>z[0]===id)[3]>=1);
-  if(!isJ){
+  if(!isJ&&!trunkRun){
     await p.locator('#map').tap();await p.locator('#chartIndex').tap();
     const all=p.locator('#chartAll');await all.waitFor({state:'visible'});
     if(await all.getAttribute('aria-pressed')!=='true')await all.tap();
@@ -178,13 +181,33 @@ async function run(key){
   }
   const crossed=await wait(q=>(q.s-seam)*dir>.08,'physical crossing',440000);
   record('crossing',crossed);assert(crossed.v*dir>.1&&crossed.seam[0]>=12&&crossed.seam[1]<=.023);
-  await snap('crossed');
+  if(!trunkRun)await snap('crossed');
   const there=await wait(q=>q.v===0&&q.station===last.id,'destination parking',380000);
   record('arrival',there);
   assert(Math.abs(there.s-goal)<.045&&there.queries>live.queries&&there.seam[1]<=.023);
   const passage=trace.slice(trace.indexOf(live));
   assert(passage.every((q,i)=>q.active===id&&q.phase==='ride'&&q.v*dir>=-.001&&(!i||(q.s-passage[i-1].s)*dir>=-.015)));
   if(isJ)assert(passage.every(q=>q.v>=-1.251));
+  if(trunkRun){
+    assert.equal(there.pocket.commissioned,false);
+    assert(there.s<there.pocket.portM);
+    async function hold(name,until,label){
+      const b=await button(name).boundingBox();assert(b);
+      await event('touchStart',b.x+b.width/2,b.y+b.height/2);
+      try{return await wait(until,label,180000);}finally{await event('touchEnd');}
+    }
+    const cap=await hold('forward',q=>q.s>there.pocket.portM+7&&q.v===0,'physical pocket endpoint');
+    record('endStop',cap);assert(cap.s<=there.pocket.endM+.03&&cap.trunkLive.forward>0&&cap.trunkLive.wheels>0);
+    await button('exit').tap();
+    const denied=await observe();assert.equal(denied.phase,'ride');assert(!denied.station);
+    await button('auto').tap();await p.locator('#m02-rail-controls [data-m02-mode="AUTO"]').tap();
+    await p.locator('#m02-rail-controls [data-m02-destination="'+last.id+'"]').tap();
+    const back=await wait(q=>q.s<there.pocket.portM-.15&&q.v<-.1,'same cart return across physical join',180000);
+    record('backAcross',back);assert(back.trunkLive.reverse>0);
+    const returnStop=await wait(q=>q.v===0&&q.station===last.id,'return to unchanged Floating Island Bay',180000);
+    record('returnStop',returnStop);assert(Math.abs(returnStop.s-there.s)<.05);
+    await snap('return');
+  }
   await button('exit').tap();
   const landed=await wait(q=>q.phase==='walk'&&q.ground&&q.body&&q.station===last.id,'supported exit');
   record('landed',landed);assert(m(xz(landed.p),xz(last.platform.center))<.15);
@@ -204,5 +227,5 @@ async function run(key){
    flush();await ctx.close();
  }
 }
-try{for(const key of cases)await run(key);report.status=cases.length===2?'PASS Web G, two independent seams':'PASS Web G only listed seam';flush();}
+try{for(const key of cases)await run(key);report.status=trunkRun?'PASS Web engineering pocket only, no external release':cases.length===2?'PASS Web G, two independent seams':'PASS Web G only listed seam';flush();}
 finally{await browser.close();}

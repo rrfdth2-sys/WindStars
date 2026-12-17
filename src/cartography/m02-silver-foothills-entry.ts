@@ -33,7 +33,13 @@ export async function openM02WorldRail(host:Parameters<typeof openShore>[0],bind
  }));
  const atlas=composeRailServiceAtlas(service.index,service.order);
  // Extend the existing service without introducing a second vehicle on either old run.
- const runtime=await openShore(bind?host:{...host,vehicleId:a.id+".cart"},bind,{spec,floors:advertised,
+ const trunk=import.meta.env.VITE_WS_M02_MIRROR_TRUNK_POCKET==="1"?
+   (await import("./m02-mirror-trunk-pocket")).mountMirrorTrunkPocket:null;
+ if(trunk&&(bind||!host.combined||import.meta.env.VITE_WS_U01_G!=="1"||
+   import.meta.env.VITE_WS_U01_G_MANUAL_LIFT==="1"||import.meta.env.VITE_WS_U01_RETURN_AUTOMATIC==="1"))
+   throw Error("Mirror trunk engineering pocket requires isolated G, without first-lap authorizations");
+ const runtime=await openShore({...host,...(!bind?{vehicleId:a.id+".cart"}:{}),
+   ...(trunk?{installMirrorTrunk:(old,parts)=>trunk(host.scene,host.phys.world,old,parts)}:{})},bind,{spec,floors:advertised,
    strips:[...fEarth.strips,...nEarth.strips] as unknown as EarthStrip[],
    protections:[fEarth.protectedOld,nEarth.protectedOld],
    through:{service,atlas:atlas.atlas,selected:(a,b,g)=>railServicePlan(atlas,a,b,g)}});

@@ -1,3 +1,4 @@
+import type {MountedMirrorTrunkPocket} from "./m02-mirror-trunk-pocket";
 import * as T from "three";
 import R from "@dimforge/rapier3d-compat";
 import type {Adventure} from "../game";
@@ -58,6 +59,7 @@ type Props={scene:T.Scene;phys:Physics;game:Adventure;hero:Character;spec:RailRe
   closedSample?:{endM:number;buffer:R.Collider;track:ReadonlySet<R.Collider>;
     west?:{endM:number;buffer:R.Collider};expectedHeads:number;
     observe?:(a:number,b:number,kind:string,c?:R.Collider)=>void;audit?:()=>unknown;seams:readonly {id:string;atM:number;proof:()=>{proved:boolean;checks:number;errorM:number;reason:string}}[]};
+  installMirrorTrunk?:(old:RailLine["routes"]["main"],parts:readonly RailPart[])=>MountedMirrorTrunkPocket;
   installJadeBank?:(old:RailLine["routes"]["main"],parts:readonly RailPart[])=>MountedJadeBank;
   dryRail?:()=>boolean;jadeMouth?:JadeMouthWitness;lap?:{homeId:string;endM:number;automatic?:{route:string;vehicle:string;originM:number}};turnout?:InstalledS43;liftRide?:LiftRide; combined?:boolean;claimBlocked?:()=>boolean;vehicleId?:string;
   canvas:HTMLCanvasElement;clearFootInput:()=>void;seatedPhysics:(p:T.Vector3,t:number)=>void;releasePhysics:(p:T.Vector3)=>void};
@@ -104,6 +106,10 @@ export async function mountWorldRail(o:Props){
     const q=parts.get(part.color)??[];q.push(part);parts.set(part.color,q);
   },root);
   if(o.installJadeBank&&(!through||sample||lift||o.turnout||spec.id!=="m02.jade-west-return"))throw Error("Jade private terminal cannot overlap another controller");
+  if(o.installMirrorTrunk&&(!through||sample||lift||o.turnout||o.installJadeBank||!o.combined))
+    throw Error("Mirror trunk requires its unmodified joint through service as the sole cart owner");
+  const trunk=o.installMirrorTrunk?.(realLane,[...parts.values()].flat());
+  if(trunk)canvas.dataset.m02MirrorTrunk=JSON.stringify({portM:trunk.s,endM:trunk.stopM,commissioned:false});
   const bankTrial=o.installJadeBank?.(realLane,[...parts.values()].flat());
   const bank=bankTrial?.admitted?bankTrial:undefined;
   const bankShift=bank?.shift??0;
@@ -111,7 +117,7 @@ export async function mountWorldRail(o:Props){
     platforms=platforms.map(p=>({...p,sM:p.sM+bankShift}));
     west=platforms[0];east=platforms.at(-1)!;
   }
-  const original=bank?{...physical,homeM:west.sM,switchM:physical.switchM+bankShift,routes:{main:bank.lane,siding:bank.lane}}:lift?.line??physical;
+  const original=bank?{...physical,homeM:west.sM,switchM:physical.switchM+bankShift,routes:{main:bank.lane,siding:bank.lane}}:trunk?{...physical,routes:{main:trunk.lane,siding:trunk.lane}}:lift?.line??physical;
   const turnout=o.turnout;
   const routeLane=turnout?{...original.routes.main,
     // The selected test pocket has its own physical end. Its numerical
@@ -274,6 +280,7 @@ export async function mountWorldRail(o:Props){
     bankContact={...auditHit,scope:bankSweep?"native-car-shell":"legacy-clearance-envelope",lookahead:[a,b]};
     bankObstruction=c.handle===bankTrial.stop.handle?"m02.jade-bank.physical-buffer":"m02.jade-bank.other-solid";
   }
+  let trunkForward=0,trunkReverse=0,trunkWheels=0,trunkBufferReads=0;
   function query(a:number,b:number){
     const length=Math.abs(b-a),count=Math.max(1,Math.ceil(length/.26));
     // Stream the actual area using the same neighboring chunk policy even
@@ -296,6 +303,26 @@ export async function mountWorldRail(o:Props){
         }).includes(s.link);
         if(!allowed)return {freeM:T.MathUtils.clamp(Math.abs(s.railM-a)-margin,0,length),blockerId:"m02.track.unsupported-seam"};
       }
+    }
+    if(trunk&&Math.max(a,b)>=trunk.s-1.70){
+      const inJoin=Math.min(a,b)<=trunk.s+1.70;
+      if(inJoin){
+        const steel=trunk.proof();
+        if(!steel.proved)return {freeM:0,blockerId:"m02.mirror-trunk.unproved-seam"};
+        if(b>=a)trunkForward++;else trunkReverse++;
+      }
+      if(!trunk.buffer.isValid()||!trunk.buffer.isEnabled()||trunk.buffer.isSensor())
+        return {freeM:0,blockerId:"m02.mirror-trunk.missing-end-buffer"};
+      for(const axle of bogieOffsets)for(const side of [-.53,.53]){
+        if(b+axle<=trunk.s)continue;
+        const frame=railFrame(lane.at(b+axle)),head=frame.p.clone().addScaledVector(frame.right,side).addScaledVector(up,.38);
+        const hit=world.castRayAndGetNormal(new R.Ray(head,down),.29,true,undefined,undefined,undefined,undefined,
+          c=>trunk.after.some(x=>x.handle===c.handle));
+        trunkWheels++;
+        if(!hit||hit.normal.y<.92||Math.abs(hit.timeOfImpact-.174)>.024)
+          return {freeM:0,blockerId:"m02.mirror-trunk.unsupported-head"};
+      }
+      canvas.dataset.m02MirrorTrunkLive=JSON.stringify({forward:trunkForward,reverse:trunkReverse,wheels:trunkWheels,cap:trunkBufferReads});
     }
     if(sample){
       for(const seam of sample.seams)if(Math.max(a,b)>=seam.atM-1.7&&Math.min(a,b)<=seam.atM+1.7){
@@ -339,19 +366,21 @@ export async function mountWorldRail(o:Props){
     // exact native head mate. Sweep the real loaded shell before reaching
     // it: headroom is larger, width unchanged, and the fictitious slab
     // below the visible chassis is not allowed to hit its own rail.
-    const bankSweep=!!bank&&Math.min(a,b)<=west.sM+railCartPreset.occupiedHalfM||
+    const bankSweep=!!trunk&&Math.max(a,b)>=trunk.s-1.70||!!bank&&Math.min(a,b)<=west.sM+railCartPreset.occupiedHalfM||
       !!o.jadeMouth&&Math.min(a,b)<=o.jadeMouth.boundary+railCartPreset.occupiedHalfM||
       !!o.lap&&!!turnout?.choice.branchOwns(Math.max(a,b));
     const bodyShape=bankSweep?bankBody:shape;
+    const trunkStop=(c:R.Collider)=>{if(c.handle!==trunk?.buffer.handle)return null;
+      trunkBufferReads++;return "m02.mirror-trunk.true-end-buffer";};
     let prev=at;
     for(let j=1;j<=count;j++){
       const f=railFrame(lane.at(a+(b-a)*j/count)),start=pos(prev,bankSweep),to=pos(f,bankSweep);
       const hit=world.castShape(start,prev.q,to.clone().sub(start),bodyShape,.022,1,true,
        undefined,undefined,undefined,undefined,solid);
       shapeQueries++;
-      if(hit){sample?.observe?.(a,b,"shape-cast",hit.collider);encounter(hit.collider);recordBankContact(hit.collider,a,b,bankSweep);return {freeM:length*(j-1+T.MathUtils.clamp(hit.time_of_impact,0,1))/count,blockerId:(hit.collider.handle===o.jadeMouth?.buffer.handle?"m02.jade-mouth.physical-buffer":hit.collider.handle===bank?.stop.handle?"m02.jade-bank.physical-buffer":null)??sampleBlocker(hit.collider)??(hit.collider.handle===turnout?.endBuffer?"s43.physical-end-buffer":"m02.visible.obstruction")};}
+      if(hit){sample?.observe?.(a,b,"shape-cast",hit.collider);encounter(hit.collider);recordBankContact(hit.collider,a,b,bankSweep);return {freeM:length*(j-1+T.MathUtils.clamp(hit.time_of_impact,0,1))/count,blockerId:trunkStop(hit.collider)??(hit.collider.handle===o.jadeMouth?.buffer.handle?"m02.jade-mouth.physical-buffer":hit.collider.handle===bank?.stop.handle?"m02.jade-bank.physical-buffer":null)??sampleBlocker(hit.collider)??(hit.collider.handle===turnout?.endBuffer?"s43.physical-end-buffer":"m02.visible.obstruction")};}
       const overlap=world.intersectionWithShape(to,f.q,bodyShape,undefined,undefined,undefined,undefined,solid);
-      if(overlap){sample?.observe?.(a,b,"intersection",overlap);encounter(overlap);recordBankContact(overlap,a,b,bankSweep);return {freeM:length*(j-1)/count,blockerId:(overlap.handle===o.jadeMouth?.buffer.handle?"m02.jade-mouth.physical-buffer":overlap.handle===bank?.stop.handle?"m02.jade-bank.physical-buffer":null)??sampleBlocker(overlap)??(overlap.handle===turnout?.endBuffer?"s43.physical-end-buffer":"m02.visible.obstruction")};}
+      if(overlap){sample?.observe?.(a,b,"intersection",overlap);encounter(overlap);recordBankContact(overlap,a,b,bankSweep);return {freeM:length*(j-1)/count,blockerId:trunkStop(overlap)??(overlap.handle===o.jadeMouth?.buffer.handle?"m02.jade-mouth.physical-buffer":overlap.handle===bank?.stop.handle?"m02.jade-bank.physical-buffer":null)??sampleBlocker(overlap)??(overlap.handle===turnout?.endBuffer?"s43.physical-end-buffer":"m02.visible.obstruction")};}
       prev=f;
     }
     sample?.observe?.(a,b,"clear");
@@ -376,15 +405,15 @@ export async function mountWorldRail(o:Props){
       occupiedEnvelopeBottom,occupiedEnvelopeTop,hits:Object.values(hits),closedReceivingGate,gateDetails});
   }
   const stopControl=createM02NamedStopControl(platforms,stationToleranceM,!!sample,
-    sample?.west?[sample.west.endM,sample.endM]:bank?[bank.cap,east.sM]:o.jadeMouth?[o.jadeMouth.limitM,east.sM]:undefined);
+    sample?.west?[sample.west.endM,sample.endM]:bank?[bank.cap,east.sM]:trunk?[west.sM,trunk.stopM]:o.jadeMouth?[o.jadeMouth.limitM,east.sM]:undefined);
   let railS=bankTrial?west.sM:lift?.line.homeM??(o.vehicleId?line.homeM:west.sM);
-  const limit=()=>{const b=stopControl.bounds(),lo=b.lower??sample?.west?.endM??bank?.cap??o.jadeMouth?.limitM??west.sM,hi=b.upper??sample?.endM??east.sM;
+  const limit=()=>{const b=stopControl.bounds(),lo=b.lower??sample?.west?.endM??bank?.cap??o.jadeMouth?.limitM??west.sM,hi=b.upper??sample?.endM??trunk?.stopM??east.sM;
     const b0=lift?lift.limits(lo,hi,railS):[lo,hi];
     if(turnout?.front&&turnout.choice.view().selected==="west"&&railS>=turnout.joinM-2.7)
       return [b0[0],turnout.testEndM];
     return turnout?[b0[0],turnout.choice.limitFor(railS,b0[1])]:b0;};
-  const vehicle=createRailCart(line,turnout?turnout.ask:query,{fixedLane:"main",startM:railS,speedLimitMps:turnout||sample||bank?1.15:undefined,
-    scopedStop:()=>lift||sample?limit()[1]:stopControl.bounds().upper,
+  const vehicle=createRailCart(line,turnout?turnout.ask:query,{fixedLane:"main",startM:railS,speedLimitMps:turnout||sample||bank||trunk?1.15:undefined,
+    scopedStop:()=>lift||sample||trunk?limit()[1]:stopControl.bounds().upper,
     localReverse:{minimum:()=>limit()[0],maxMps:reverseCapMps},endContinuous:true,reverseContinuous:!!lift||!!sample||!!bank});
   const driver=createHoldDriver(vehicle,sample?(v,sign)=>{
     const lower=sample.west?.endM,armed=sign===-1&&v.direction===1&&v.blockedBy==="m02.sample.physical-end-buffer"&&
@@ -392,7 +421,8 @@ export async function mountWorldRail(o:Props){
       sign===1&&v.direction===-1&&v.blockedBy==="m02.sample.physical-west-buffer"&&lower!==undefined&&
         v.s>=lower&&v.s<=lower+.85;
     return armed&&query(v.s,v.s+sign*.40).blockerId===null;
-  }:bank?(v,sign)=>sign===1&&v.v===0&&v.direction===-1&&v.blockedBy==="m02.jade-bank.physical-buffer"&&
+  }:trunk?(v,sign)=>sign===-1&&v.v===0&&v.direction===1&&v.s>=trunk.s&&v.blockedBy==="m02.mirror-trunk.true-end-buffer"&&
+     query(v.s,v.s-.40).blockerId===null:bank?(v,sign)=>sign===1&&v.v===0&&v.direction===-1&&v.blockedBy==="m02.jade-bank.physical-buffer"&&
      v.s>=bank.cap&&v.s<=bank.cap+.90&&query(v.s,v.s+.45).blockerId===null:turnout?.extended||o.jadeMouth?(v,sign)=>
      !!o.jadeMouth&&sign===1&&v.v===0&&v.blockedBy==="m02.jade-mouth.physical-buffer"&&query(v.s,v.s+.40).blockerId===null||
      !!turnout?.extended&&sign===-1&&v.blockedBy==="s43.physical-end-buffer"&&turnout.canRetreat(v.s):undefined,v=>autoLap?.view().status==="running"&&physicalAutomaticMarker(v)==="creep"),intent=holdIntent();

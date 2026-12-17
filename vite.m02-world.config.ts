@@ -69,6 +69,12 @@ if(!["","1"].includes(jadeBank)||!["","1"].includes(jadeWithhold)||jadeWithhold&
     createHash("sha256").update(readFileSync("studio/examples/m02/jade-s43-return-jade-bank-south-outer.candidate.json")).digest("hex")!=="8ddd77b2f59972033a7395616715042383df590a420a33aa88e92ee919df613b"||
     createHash("sha256").update(readFileSync("studio/examples/m02/jade-s43-return-jade-pine-bypass.candidate.json")).digest("hex")!=="d9a93d69e02f5e4486f609c398f7a63462aa12e8495cd06d00dd0f514d1d8de3"))
  throw Error("Jade bank must be an isolated verified geometry pair without other mechanical owner");
+const mirrorTrunk=process.env.WS_M02_MIRROR_TRUNK_POCKET??"";
+if(!["","1"].includes(mirrorTrunk)||mirrorTrunk&&(!joint||!dual||manualGLift||labS43||jadeBank||
+   process.env.WS_U01_G!=="1"||createHash("sha256")
+   .update(readFileSync("studio/examples/m02/mirror-east-world-trunk-01.candidate.json"))
+   .digest("hex")!=="24b14a635de4a07354af785095fff6468fb890f39eb06bfd3e9fda2b6daf83e2"))
+ throw Error("Mirror trunk is a private engineering pocket of standalone G only");
 const westInspect=process.env.WS_U01_WEST_REV2_INSPECT??"";
 if(!["","1"].includes(westInspect)||westInspect&&(jadeBank!=="1"||jadeWithhold||!joint||!dual||manualGLift||labS43))
  throw Error("West Rev2 inspection requires the original real Jade pine construction stop in a private G build");
@@ -191,6 +197,7 @@ export default defineConfig({
     'import.meta.env.VITE_WS_U01_WEST_RUNOFF':JSON.stringify(westRunoff),
     'import.meta.env.VITE_WS_U01_WEST_CHAIN':JSON.stringify(westChain),
     'import.meta.env.VITE_WS_U01_WEST_REV2_INSPECT':JSON.stringify(westInspect),
+    'import.meta.env.VITE_WS_M02_MIRROR_TRUNK_POCKET':JSON.stringify(mirrorTrunk),
     'import.meta.env.VITE_WS_U01_JADE_BANK_NEXT':JSON.stringify(jadeBank),
     'import.meta.env.VITE_WS_U01_JADE_BANK_WITHHOLD':JSON.stringify(jadeWithhold),
     'import.meta.env.VITE_WS_U01_S43_NEXT_WITHHOLD':JSON.stringify(s43withhold),
