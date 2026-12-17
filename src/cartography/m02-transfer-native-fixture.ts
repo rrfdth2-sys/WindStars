@@ -19,7 +19,7 @@ const V=T.Vector3,Q=T.Quaternion;
 const up=new V(0,1,0), down=new V(0,-1,0);
 function check(c:unknown,msg:string):asserts c{if(!c)throw Error("M02 transfer physical: "+msg)}
 function reverse(p:Pose):Pose{return {...p,tangent:p.tangent.map(f=>-f) as unknown as RailVec,bankRad:-p.bankRad}}
-export function mountIsolatedTransfer(scene:T.Scene,world:R.World,site:Site,r:TransferSiteRecipe,works:Works,locomotive?:T.Object3D){
+export function mountIsolatedTransfer(scene:T.Scene,world:R.World,site:Site,r:TransferSiteRecipe,works:Works,locomotive?:T.Object3D,externalTerrain=false){
  const group=new T.Group();group.name=r.id+".physical-lab";scene.add(group);
  const s43Scene=new T.Scene();group.add(s43Scene);
  const mat=new Map<number,T.MeshLambertMaterial>();
@@ -37,9 +37,10 @@ export function mountIsolatedTransfer(scene:T.Scene,world:R.World,site:Site,r:Tr
  }
  const terrainV=new Float32Array(works.nodes.flat()),terrainF=new Uint32Array(works.faces);
  const geom=new T.BufferGeometry();geom.setAttribute("position",new T.BufferAttribute(terrainV,3));geom.setIndex(new T.BufferAttribute(terrainF,1));geom.computeVertexNormals();
- const ground=new T.Mesh(geom,m(0x7a875c));ground.name=r.id+".terrain";group.add(ground);
- const soil=world.createCollider(R.ColliderDesc.trimesh(terrainV,terrainF));
- physical.set(soil.handle,{id:ground.name,group:"soil"});
+ const ground=new T.Mesh(geom,m(0x7a875c));ground.name=r.id+".terrain";if(!externalTerrain)group.add(ground);
+ // Original Physics already streams the shared terrain in a world mount.
+ const soil=externalTerrain?null:world.createCollider(R.ColliderDesc.trimesh(terrainV,terrainF));
+ if(soil)physical.set(soil.handle,{id:ground.name,group:"soil"});
  const materials={deck:0x826049,walk:0x9c8d63,stringer:0x654a36,pier:0x747c79,bumper:0xb56c44};
  for(const b of works.solids)place(b.id,b.kind,materials[b.kind],new V(...b.center),frame(b.forward),b.size);
  const joinView=(a:Lane,b:Lane,revA=false,revB=false):Lane=>{
