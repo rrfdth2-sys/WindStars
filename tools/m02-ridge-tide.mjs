@@ -1,4 +1,4 @@
-// Usage: node tools/m02-ridge-tide.mjs /path/to/exact/districts.json [--sections] [--native] [--loaded] [--connected]
+// Usage: node tools/m02-ridge-tide.mjs /path/to/exact/districts.json [--sections] [--native] [--loaded] [--connected] [--handover]
 import assert from "node:assert/strict";
 import {createHash} from "node:crypto";
 import {dirname,join} from "node:path";
@@ -137,7 +137,7 @@ try {
    counts:{publicStationsAdded:0,grantedLinks:0,serviceM:0,loopsAdded:0},
    scope:"No donor modified; isolated cartography/Forge, not a network grant or game ride.",
    unverified:["S43 toe installation and switch interlocks","loaded branch crossing","world deployment","manual/automatic Web","Android"]};
- const connected=opts.includes("--connected"),loaded=opts.includes("--loaded")||connected;
+ const crossover=opts.includes("--handover"),connected=crossover||opts.includes("--connected"),loaded=opts.includes("--loaded")||connected;
  if(loaded){
     report.driveSources=Object.fromEntries(["tests/m02-ridge-tide-drive.mjs","tools/m02-ridge-tide.mjs",
      ...connected?["src/cartography/m02-shaft-turnout.ts","src/cartography/m02-s43-carrier.ts",
@@ -150,13 +150,13 @@ try {
  }
  if(opts.includes("--native")||loaded){
    const {mountMineProbe}=await import("../tests/m02-ridge-tide-native.mjs");
-   report.native=await mountMineProbe({tool,mod,T,es,scene,old,pair,shells,pillars,boxes,height,water:waters,path,reserved,loaded,connected});
+   report.native=await mountMineProbe({tool,mod,T,es,scene,old,pair,shells,pillars,boxes,height,water:waters,path,reserved,loaded,connected,crossover});
    if(connected){
     report.unverified=["world deployment","automatic navigation","manual/automatic Web","Android"];
     report.linkTrial={scope:"One isolated M02 host only. No service activation.",
       branchM:report.native.fixedLeadM+report.native.turnoutM,
       donorIds:[old.tide.map.id,old.ridge.map.id],
-      interlayerPath:[old.tide.map.stops.at(-1).id,map.devices[0].id,map.runs[0].id,map.devices[1].id,map.runs[1].id,...old.ridge.map.stops.map(t=>t.id)],
+      interlayerPath:[old.tide.map.stops.at(-1).id,map.devices[0].id,map.runs[0].id,map.devices[1].id,map.runs[1].id,...old.ridge.map.stops.slice(0,crossover?1:2).map(t=>t.id)],
       testedDirections:report.native.switch.entries};
    }
  }

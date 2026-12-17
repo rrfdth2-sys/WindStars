@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-export async function drivePair({mod,pair,R,T,dt,world,device,low,high,oldHigh,old,railFrame,stock,alpha,report,name,junction,oldLanes}){
+export async function drivePair({mod,pair,R,T,dt,world,device,low,high,oldHigh,old,railFrame,stock,alpha,report,name,junction,oldLanes,registration,beds,water}){
 const {g,c,plan}=pair,V=T.Vector3;
 
 const {loadedThroughRail}=await mod("m02-lift-through");
@@ -66,7 +66,7 @@ function proveWindow(which){
  jointMetrics.proofs++;
 }
 
-const begin=offsetStation,end=high.lane.lengthM+old.ridge.map.stops.at(-1).sM;
+const begin=offsetStation,end=high.lane.lengthM+(registration?.corridor.high.berths.at(-1).sM??old.ridge.map.stops.at(-1).sM);
 const bodyId=pair.map.id+".loaded",canvas={dataset:{}};
 const railLow=junction?.gallery??low.lane;
 const params={low:railLow,high:upper,center:g.center,deckLength:c.deckLengthM,world,lift:device,
@@ -107,16 +107,41 @@ const query=(a,b)=>{
  }
  return {freeM:d,blockerId:null};
 };
-if(junction)junction.bind(query);
+let rider=true,receiver=null,chart=null;
+if(registration){
+ const {bindShaftHost}=await mod("m02-shaft-host");
+ const {corridor,receipt}=registration;
+ const dry=()=>{const [x,y,z]=cart.at(1).position;return !water.sample({x,y:y+.05,z},10.35,.035)};
+ const lead=new Set(high.heads);
+ receiver=bindShaftHost({world,corridor,junction,ride,device,lead,ridge:oldHigh.heads,supports:beds,
+     installed:ports,query,dry,vehicle:()=>cart,riderPresent:()=>rider});
+ receipt.bearings=receiver.counts;
+ registration.missingHead=()=>{
+   const seam=corridor.fixed[0].sM;
+   // Keep all steel physically installed. Reject if the registered left
+   // owner is missing even when a ray could find someone else's support.
+   lead.clear();
+   const unavailable=receiver.probe(seam-.04,seam+.04,"main");
+   assert.equal(unavailable.blockerId,"m02.shaft.unproved."+corridor.join.id);
+   for(const h of high.heads)lead.add(h);
+   assert.equal(receiver.probe(seam-.04,seam+.04,"main").blockerId,null);
+   receipt.ownershipRejected=unavailable.blockerId;
+ };
+}else if(junction)junction.bind(query);
 const bounds=()=>{
  const [a,b]=ride.limits(begin,lane.berthM,s);
  if(!junction||nextSignal===null)return [a,b];
  return signLock===-1?[Math.max(nextSignal,a),b]:[a,Math.min(nextSignal,b)];
 };
-const cart=createRailCart(line,junction?.probe??query,{fixedLane:"main",startM:begin,speedLimitMps:1.15,
+const cart=createRailCart(line,receiver?.probe??junction?.probe??query,{fixedLane:"main",startM:begin,speedLimitMps:1.15,
  scopedStop:()=>bounds()[1],localReverse:{minimum:()=>bounds()[0],maxMps:1.15},endContinuous:true,reverseContinuous:true});
 const driver=createHoldDriver(cart);
 world.step();
+const destination=registration?ride.out+high.lane.lengthM+old.ridge.map.stops[0].sM:lane.berthM;
+if(registration){
+ const {checkAtlas}=await import("./m02-shaft-host.mjs");
+ chart=await checkAtlas({mod,host:receiver,receipt:registration.receipt,corridor:registration.corridor,cart});
+}
 const steelAt=(s)=>{
  if(junction&&s<=junction.far+1)return actualWheels(railLow,s);
  const f=railFrame(lane.at(s));
@@ -139,14 +164,14 @@ const steelAt=(s)=>{
 function frame(sign){
  const old=cart.view(),f=railFrame(lane.at(old.s)),y=device.datum()[1];
  if(junction){
-   junction.update(dt,{s:old.s,v:old.v,arm:old.arm,body:chassis});
+   if(!receiver)junction.update(dt,{s:old.s,v:old.v,arm:old.arm,body:chassis});
    if(Math.abs(old.s-junction.join-1)<.015&&!jointMetrics.entries.includes(old.direction)){
      assert(junction.observer().occupied&&junction.observer().locked==="west");
      assert(!junction.set("main"));jointMetrics.occupiedRefusals++;
      jointMetrics.entries.push(old.direction);
    }
  }
- const vertical=ride.step(dt,{s:old.s,v:old.v,arm:old.arm,position:f.p,actor:seated,seat:seat(f),seated:true,body:chassis});
+ const vertical=(receiver?.update??ride.step)(dt,{s:old.s,v:old.v,arm:old.arm,position:f.p,actor:seated,seat:seat(f),seated:true,body:chassis});
  if(vertical)driver.park();else{driver.apply(sign,dt);cart.step(dt)}
  const v=cart.view(),next=railFrame(lane.at(v.s)),q=device.view(),m=device.fixtures();
  if(q.phase==="fault"||v.reason==="QUERY_FAULT"||v.blockedBy)
@@ -154,6 +179,7 @@ function frame(sign){
  seated=seat(next);shell.setNextKinematicTranslation(follow(next));shell.setNextKinematicRotation(next.q);
  world.step();
  s=v.s;measure.steps++;
+ if(chart&&q.phase==="transfer"&&measure.movingSteps===800)chart("between landings","west","L-1");
  const dy=Math.abs(device.datum()[1]-y),ds=Math.abs(old.s-s);
  measure.absoluteTravelM+=ds;measure.signedTravelM+=s-old.s;
  measure.maxVerticalStepM=Math.max(measure.maxVerticalStepM,dy);measure.maxStepM=Math.max(measure.maxStepM,ds);
@@ -200,6 +226,7 @@ function throwCarrier(side){
    const status=junction.lock();
    if(status.real.moving){
      moved++;
+     if(moved===4&&chart)chart("unlocked","open","L-2");
      if(step===1){assert(!junction.set(side==="main"?"west":"main"));jointMetrics.movingRefusals++;}
      const check=junction.probe(junction.join-.05,junction.join+.08,"main");
      assert(check.blockerId);
@@ -220,13 +247,25 @@ function throwCarrier(side){
 
 if(junction){
  frame(0);proveWindow("main");
+ if(chart){
+   chart("cold donor","main","L-2");
+   registration.missingHead();
+   await assert.rejects(receiver.retire(),/unsafe live/);
+   registration.receipt.hotRemovalDenied=true;
+ }
  assert(!junction.set("west")); // station is outside the request window
  moveTo(nextSignal,1);frame(0);throwCarrier("west");
+ if(chart)chart("branch locked","west","L-2");
  nextSignal=null;
 }
 assert(!ride.request());measure.rejections++;
 moveTo(ride.seam,1);changeLanding("high");
-moveTo(lane.berthM,1);assert(!ride.request());measure.rejections++;
+if(chart)nextSignal=destination;
+moveTo(destination,1);assert(!ride.request());measure.rejections++;
+if(chart){
+ chart("ridge berth","west","L0");
+ assert(receiver.counts.forward>0);nextSignal=null;
+}
 moveTo(ride.seam,-1);changeLanding("low");
 if(junction){
  // Re-enter under the existing S43 reverse-approach contract. Verify a real
@@ -244,9 +283,21 @@ if(junction){
 }
 moveTo(begin,-1);
 const final=cart.view();
+if(chart){
+ const {receipt,corridor}=registration;
+ chart("back at donor","main","L-2");
+ assert(receiver.counts.reverse>0);
+ rider=false;
+ const restored=await receiver.retire();
+ assert.equal(restored.fingerprint,corridor.prior.fingerprint);
+ assert.equal(receiver.probe(begin,begin+.01,"main").blockerId,"m02.shaft.revoked");
+ assert.throws(()=>receiver.map(),/retired/);
+ receipt.rolledBack=restored.fingerprint;receipt.staleProbeRejected=true;
+ receipt.scope="One private registered map, inherited same driver and real colliders. Only the new cross-layer handover driven, not old western extensions. V01-D atlas projection, not browser screenshots.";
+}
 assert(measure.movingSteps>0&&measure.maxStepM<=1.15*dt+.0001&&measure.maxVerticalStepM<=1.20*dt+.0001);
-assert(Math.abs(measure.absoluteTravelM-2*(lane.berthM-begin))<.001&&Math.abs(final.travelM)<.001&&Math.abs(measure.signedTravelM-final.travelM)<.0001&&final.v===0&&final.safetyInterventions===0);
-report.loaded={...measure,from:begin,to:lane.berthM,reachedRidge:old.ridge.map.stops.at(-1).id,
+assert(Math.abs(measure.absoluteTravelM-2*(destination-begin))<.001&&Math.abs(final.travelM)<.001&&Math.abs(measure.signedTravelM-final.travelM)<.0001&&final.v===0&&final.safetyInterventions===0);
+report.loaded={...measure,from:begin,to:destination,reachedRidge:old.ridge.map.stops.at(registration?0:-1).id,
  startAt:junction?old.tide.map.stops.at(-1).id:'isolated-throat',stoppedAt:final.s,netDisplacementM:final.travelM,verticalM:2*c.measuredRiseM,
  scope:"Isolated physical host; same RailCart with physical chassis proxy + seat reference. No player, production Web or network graph grant."};
 

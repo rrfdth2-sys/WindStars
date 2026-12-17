@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import {shaftCivil,fitShaftAdit} from "../studio/forge/m02-shaft-civil.mjs";
-export async function mountMineProbe({tool,mod,T,es,scene,old,pair,shells,pillars,boxes,height,water,path,reserved,loaded=false,connected=false}){
+export async function mountMineProbe({tool,mod,T,es,scene,old,pair,shells,pillars,boxes,height,water,path,reserved,loaded=false,connected=false,crossover=false}){
 const {prepareReturnTerrainParts}=await mod("m02-return-cut-contract");
 const site=shaftCivil(pair,{height,shells,wallZ:-191,rockFloor:-26,closedToeM:5,prepareReturnTerrainParts});
 const {prepareReturnMeshes,mountReturnMeshes}=await mod("m02-return-shared-mesh");
@@ -47,12 +47,30 @@ function solid(id,position,q,size,color){
 const floor=solid("shaft.base",site.footing.center,rotation,site.footing.size,0x67645d);
 const bank=mountM02Earthwork(scene,{world},site.strips,[],true);
 for(const p of bank.supports)own(p,"new-formation");
+const registration=crossover?await (await import("./m02-shaft-host.mjs")).stage({mod,pair,old,height,path,water}):null;
+const beds=new Set([...bank.supports].map(c=>c.handle));
+let spreads;
 const {readFileSync}=await import("node:fs");
 for(const [name,key] of [["tide-ledge","tide"],["silver-ridge","ridge"]]){
  const works=JSON.parse(readFileSync("studio/examples/m02/"+name+".earthwork.json"));
  const platforms=old[key].construction.stops.map(({id,title,sM,platform})=>({id,title,sM,side:platform.side,center:platform.center}));
+ if(registration&&key==="ridge"){
+   for(const x of registration.wset){
+      works.strips.push(...x.strips);
+      const stop=x.stop;
+      platforms.push({id:stop.id,title:stop.title,sM:stop.sM+x.oldM,
+          side:stop.platform.side,center:stop.platform.center});
+   }
+ }
  const rack=mountM02Earthwork(scene,{world},works.strips,platforms);
- for(const p of rack.supports)own(p,name+".old-platform");
+ for(const p of rack.supports){own(p,name+".old-platform");beds.add(p.handle)}
+ if(registration&&key==="ridge"){
+  const {mountSpreadReturns,readSpreadSupport,mountOuterLimit}=await mod("m02-spread-install");
+  const prep=readSpreadSupport(world,works.strips,rack.supports);
+  assert.equal(prep.length,2);
+  const closure=mountSpreadReturns(scene,world,works.strips);
+  spreads={prep,closure:closure.evidence,mountOuterLimit};
+ }
 }
 // Keep a real five-metre S43 toe reservation; the donor steel is NOT
 // deleted or doubled at the turnout, and the gap is not counted as built.
@@ -102,7 +120,12 @@ function lay(lane,id){
  steel.push({id,lane,lifted,heads});
  return steel.at(-1);
 }
-const oldHigh=lay(pair.upperSource,"old.ridge");
+const oldHigh=lay(registration?.corridor.high.line.routes.main??pair.upperSource,"old.ridge");
+if(registration){
+ const limit=spreads.mountOuterLimit(scene,world,registration.corridor.high.line,registration.receipt.externalClosed);
+ registration.receipt.cap=limit.evidence;
+ registration.receipt.prep=spreads.prep;registration.receipt.returnCount=spreads.closure.length;
+}
 let oldLow=null,junction=null,oldLanes=null;
 if(connected){
  const {mountSideShaftTurnout}=await mod("m02-shaft-turnout");
@@ -163,6 +186,8 @@ function check(item,from,to){
  }
  return {id,from,to,lookaheads:n,hits,count,measured:lifted.measurements()};
 }
+if(registration)report.registered=registration.receipt;
+else {
 report.scans=[...oldLow?[check(oldLow,1.8,12.2)]:oldLanes.map(o=>check(o,.9,o.lane.lengthM-.9)),check(oldHigh,3.6,26.4),
  check(low,1.84,low.lane.lengthM-1.99),check(high,2.16,high.lane.lengthM-1.88)];
 
@@ -181,11 +206,12 @@ assert(rock&&name(rock).endsWith("south-wall-patch")&&roof.hits.length&&
 for(const p of negative.colliders.values())world.removeCollider(p,false);
 scene.remove(negative.root);world.updateSceneQueries();
 assert(!cast(low.lane,a-2.1,a-.30)&&!device.auditExternalStroke().hits.length);
+}
 report.fixedLeadM=low.lane.lengthM+high.lane.lengthM;
 report.reservedTurnoutM=bottom.lane.lengthM-low.lane.lengthM;
 if(loaded){
  const {drivePair}=await import("./m02-ridge-tide-drive.mjs");
- await drivePair({mod,pair,R,T,dt,world,device,low,high,oldHigh,old,railFrame,stock,alpha,report,name,junction,oldLanes});
+ await drivePair({mod,pair,R,T,dt,world,device,low,high,oldHigh,old,railFrame,stock,alpha,report,name,junction,oldLanes,registration,beds,water});
 }
 fitted.undo();assert(original.geometry===previous&&wallRay());
 report.renderGeometry={originalWallRemoved:fitted.removed,appended:fitted.appended,retained:fitted.retainedTriangles,
