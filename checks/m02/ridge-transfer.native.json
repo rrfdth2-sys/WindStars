@@ -1,0 +1,193 @@
+{
+  "schema": "windstars.m02.transfer-native.v1",
+  "result": "PASS",
+  "scope": "actual Rapier and Three components, two stationary envelope vehicles and native point switching; not a drive",
+  "sources": {
+    "recipe": "5f6c1c1352d2c93a29c3c112b26e2ba0451bce3f0fa8515ab6285ee69d214bcd",
+    "donor": "3ef3c4e70223d483f389a064224ad93f11b0d702b59cefde8617fc266ef3fa9e",
+    "stock": "4575829d42b1f5e907e7481d341862c3d6d603ab59cb23cff1e381ff77c0d8bd",
+    "proof": "848b1036663b8ff6e1cdbd427d7830d363e4a9c21bc781cc04887c05b213e358",
+    "source": "7c326e18488190ad6c82548e972d48f9ff62e01b77f07b52361ae4a33e1f90da",
+    "verifier": "740ff80f67007d00a838f6b11ac4836f390f575ec6b6cb80f4c32799b0c21b7e",
+    "civils": "a5dcf1fa6bcc5d11a4a05729c98a4e768eafe30b7c07094281bf398e7254a733",
+    "mount": "50f18573e9c530e1b3a13773f412f4cd335de478dea40787a610a89216d5ae71",
+    "field": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+    "topology": "2b89badf33f4f38dc165e7f09c6733f5a3566af595e674db9384129279876090"
+  },
+  "queries": {
+    "nativeHeads": 1682,
+    "maxRailHeadErrorM": 0.005953639388084436,
+    "minRailHeadNormal": 0.9999898867617514,
+    "treadBridge": 26,
+    "plantedFootings": 1008,
+    "solidBuffers": 3,
+    "parkedDistinct": 36,
+    "throwCycles": 12,
+    "refusals": 1
+  },
+  "positions": {
+    "passenger": {
+      "id": "m02.ridge-tide.exchange.car.passenger",
+      "c": [
+        [
+          2.1887e-320,
+          [
+            -66.833,
+            31.961897,
+            -178.237396
+          ]
+        ],
+        [
+          2.189e-320,
+          [
+            -67.588875,
+            32.006897,
+            -182.531372
+          ]
+        ]
+      ],
+      "mark": 14.117256,
+      "point": [
+        -67.245611,
+        30.465897,
+        -180.581357
+      ]
+    },
+    "mine": {
+      "id": "m02.ridge-tide.exchange.car.mine",
+      "c": [
+        [
+          2.1897e-320,
+          [
+            -62.79715,
+            31.921896,
+            -218.093384
+          ]
+        ]
+      ],
+      "mark": 8.886921,
+      "point": [
+        -62.797148,
+        30.465897,
+        -218.093377
+      ]
+    }
+  },
+  "throws": [
+    {
+      "key": "donor",
+      "name": "store",
+      "frames": 50,
+      "independentPin": "store",
+      "independentHead": true
+    },
+    {
+      "key": "donor",
+      "name": "through",
+      "frames": 50,
+      "independentPin": "through",
+      "independentHead": true
+    },
+    {
+      "key": "donor",
+      "name": "store",
+      "frames": 50,
+      "independentPin": "store",
+      "independentHead": true
+    },
+    {
+      "key": "donor",
+      "name": "through",
+      "frames": 50,
+      "independentPin": "through",
+      "independentHead": true
+    },
+    {
+      "key": "west",
+      "name": "store",
+      "frames": 50,
+      "independentPin": "store",
+      "independentHead": true
+    },
+    {
+      "key": "west",
+      "name": "through",
+      "frames": 50,
+      "independentPin": "through",
+      "independentHead": true
+    },
+    {
+      "key": "west",
+      "name": "store",
+      "frames": 50,
+      "independentPin": "store",
+      "independentHead": true
+    },
+    {
+      "key": "west",
+      "name": "through",
+      "frames": 50,
+      "independentPin": "through",
+      "independentHead": true
+    },
+    {
+      "key": "east",
+      "name": "store",
+      "frames": 50,
+      "independentPin": "store",
+      "independentHead": true
+    },
+    {
+      "key": "east",
+      "name": "through",
+      "frames": 50,
+      "independentPin": "through",
+      "independentHead": true
+    },
+    {
+      "key": "east",
+      "name": "store",
+      "frames": 50,
+      "independentPin": "store",
+      "independentHead": true
+    },
+    {
+      "key": "east",
+      "name": "through",
+      "frames": 50,
+      "independentPin": "through",
+      "independentHead": true
+    }
+  ],
+  "civil": {
+    "count": 726,
+    "maxDepthM": 1.4879423318912117,
+    "oldStockSourcesUnchanged": 240,
+    "groundVertices": 6519,
+    "groundTriangles": 12688,
+    "fixtures": 233,
+    "piles": 112,
+    "maxPierM": 3.382508849297732,
+    "approach": {
+      "end": [
+        -58.25433787185732,
+        30.35689663921701,
+        -202.3517885262892
+      ],
+      "stepRiseM": 0.125
+    }
+  },
+  "world": {
+    "colliders": 4433,
+    "simulationSteps": 601
+  },
+  "notRun": [
+    "actual vehicle routes",
+    "R02 train models",
+    "interactive boarding",
+    "S4 live weather",
+    "touch",
+    "Android",
+    "release"
+  ]
+}

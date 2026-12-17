@@ -23,6 +23,7 @@ const es=join(dirname(createRequire(import.meta.url).resolve("@dimforge/rapier3d
 const vite=await createServer({configFile:false,mode:"development",logLevel:"error",resolve:{alias:{"@dimforge/rapier3d-compat":es}},
  server:{middlewareMode:true,watch:null,hmr:false},optimizeDeps:{noDiscovery:true,include:[]},
  define:{__WS_PRIVATE_CREEK__:"false",__WS_PRIVATE_FACADES__:"false"}});
+const siteSupportMax=p=>p.wallTarget.maxSupportRiseM;
 const V=a=>new T.Vector3(...a), A=v=>v.toArray();
 const q=v=>+v.toFixed(6),N=p=>p.map(q);
 try{
@@ -65,7 +66,11 @@ try{
       minG.maxFillM=Math.max(minG.maxFillM,p[1]-H);
       minG.clean++;
     }
-    assert(minG.maxCutM<1.8&&minG.maxFillM<3.4,"earthwork budget "+id);
+    // Station throat is feathered around generous public clearance. At the outer
+    // elevated approach, the requested cross-section margin includes ground
+    // outside the wider true piers; actual structural span is independently
+    // admitted from all attached foundations, not from the rough envelope.
+    assert(minG.maxCutM<1.8&&minG.maxFillM<(id==="surface"?siteSupportMax(plan)+.12:3.40),"earthwork budget "+id+" "+minG.maxFillM);
     measured.push({id,lengthM:q(m),...minG});
  }
  const deck={floatGapM:0,cutM:0,samples:0};

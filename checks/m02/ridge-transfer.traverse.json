@@ -1,0 +1,402 @@
+{
+  "schema": "windstars.m02.transfer-traverse.v1",
+  "result": "PASS",
+  "scope": "native down-to-holding point and return, scripted operator; loaded shaft and actual touch not run",
+  "sources": {
+    "recipe": "5f6c1c1352d2c93a29c3c112b26e2ba0451bce3f0fa8515ab6285ee69d214bcd",
+    "donor": "3ef3c4e70223d483f389a064224ad93f11b0d702b59cefde8617fc266ef3fa9e",
+    "stock": "4575829d42b1f5e907e7481d341862c3d6d603ab59cb23cff1e381ff77c0d8bd",
+    "proof": "848b1036663b8ff6e1cdbd427d7830d363e4a9c21bc781cc04887c05b213e358",
+    "source": "7c326e18488190ad6c82548e972d48f9ff62e01b77f07b52361ae4a33e1f90da",
+    "verifier": "fdb98e5235412b4fb0620be4b484e241b10219be2e23ad14836c7d4c1becfc25",
+    "travel": "208af61524486da3c9bf0783ef34b580fc11162490e8f59b0699c20844f72f8e",
+    "profile": "d554a98c6994b3043905e2d5ab495bf5e4de776a1f2f0232ba32116952745841",
+    "civils": "a5dcf1fa6bcc5d11a4a05729c98a4e768eafe30b7c07094281bf398e7254a733",
+    "mount": "50f18573e9c530e1b3a13773f412f4cd335de478dea40787a610a89216d5ae71",
+    "topology": "2b89badf33f4f38dc165e7f09c6733f5a3566af595e674db9384129279876090",
+    "field": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4"
+  },
+  "timeline": [
+    {
+      "role": "passenger",
+      "from": "surface",
+      "to": "platform",
+      "steps": 691,
+      "start": [
+        -58.277514,
+        30.155897,
+        -219.425903
+      ],
+      "end": [
+        -64.994737,
+        30.465897,
+        -201.941859
+      ],
+      "nativePathM": 18.73929,
+      "v": 0,
+      "vehicle": "m02.ridge-tide.exchange.car.passenger",
+      "conditions": [
+        [
+          "east",
+          "through"
+        ]
+      ]
+    },
+    {
+      "role": "passenger",
+      "how": "exit",
+      "dock": [
+        -63.46318,
+        31.231897,
+        -203.474547
+      ],
+      "deck": [
+        -62.977772,
+        31.231897,
+        -203.288057
+      ],
+      "walkSamples": 9,
+      "railCartHeld": true,
+      "scope": "physical board/exit geometry, test operator hands off seat"
+    },
+    {
+      "role": "passenger",
+      "from": "platform",
+      "to": "passenger-store",
+      "steps": 761,
+      "start": [
+        -64.994737,
+        30.465897,
+        -201.941859
+      ],
+      "end": [
+        -67.245611,
+        30.465897,
+        -180.581357
+      ],
+      "nativePathM": 22.117256,
+      "v": 0,
+      "vehicle": "m02.ridge-tide.exchange.car.passenger",
+      "conditions": [
+        [
+          "west",
+          "store"
+        ]
+      ]
+    },
+    {
+      "role": "mine",
+      "from": "mine-store",
+      "to": "platform",
+      "steps": 640,
+      "start": [
+        -62.797148,
+        30.465897,
+        -218.093377
+      ],
+      "end": [
+        -64.994737,
+        30.465897,
+        -201.941859
+      ],
+      "nativePathM": 16.886921,
+      "v": 0,
+      "vehicle": "m02.ridge-tide.exchange.car.mine",
+      "conditions": [
+        [
+          "east",
+          "store"
+        ]
+      ]
+    },
+    {
+      "role": "mine",
+      "how": "board",
+      "dock": [
+        -64.415981,
+        30.931897,
+        -201.719505
+      ],
+      "deck": [
+        -63.687868,
+        31.231897,
+        -201.43977
+      ],
+      "walkSamples": 9,
+      "railCartHeld": true,
+      "scope": "physical board/exit geometry, test operator hands off seat"
+    },
+    {
+      "role": "mine",
+      "from": "platform",
+      "to": "shaft",
+      "steps": 1211,
+      "start": [
+        -64.994737,
+        30.465897,
+        -201.941859
+      ],
+      "end": [
+        -66.491885,
+        30.781459,
+        -166.953144
+      ],
+      "nativePathM": 37.915327,
+      "v": 0,
+      "vehicle": "m02.ridge-tide.exchange.car.mine",
+      "conditions": [
+        [
+          "west",
+          "through"
+        ],
+        [
+          "donor",
+          "store"
+        ]
+      ]
+    },
+    {
+      "role": "mine",
+      "from": "shaft",
+      "to": "platform",
+      "steps": 1192,
+      "start": [
+        -66.491885,
+        30.781459,
+        -166.953144
+      ],
+      "end": [
+        -64.994737,
+        30.465897,
+        -201.941859
+      ],
+      "nativePathM": 37.915327,
+      "v": 0,
+      "vehicle": "m02.ridge-tide.exchange.car.mine",
+      "conditions": [
+        [
+          "west",
+          "through"
+        ],
+        [
+          "donor",
+          "store"
+        ]
+      ]
+    },
+    {
+      "role": "mine",
+      "how": "exit",
+      "dock": [
+        -64.415981,
+        30.931897,
+        -201.719505
+      ],
+      "deck": [
+        -63.687868,
+        31.231897,
+        -201.43977
+      ],
+      "walkSamples": 9,
+      "railCartHeld": true,
+      "scope": "physical board/exit geometry, test operator hands off seat"
+    },
+    {
+      "role": "mine",
+      "from": "platform",
+      "to": "mine-store",
+      "steps": 630,
+      "start": [
+        -64.994737,
+        30.465897,
+        -201.941859
+      ],
+      "end": [
+        -62.797148,
+        30.465897,
+        -218.093377
+      ],
+      "nativePathM": 16.886921,
+      "v": 0,
+      "vehicle": "m02.ridge-tide.exchange.car.mine",
+      "conditions": [
+        [
+          "east",
+          "store"
+        ]
+      ]
+    },
+    {
+      "role": "passenger",
+      "from": "passenger-store",
+      "to": "platform",
+      "steps": 761,
+      "start": [
+        -67.245611,
+        30.465897,
+        -180.581357
+      ],
+      "end": [
+        -64.994737,
+        30.465897,
+        -201.941859
+      ],
+      "nativePathM": 22.117256,
+      "v": 0,
+      "vehicle": "m02.ridge-tide.exchange.car.passenger",
+      "conditions": [
+        [
+          "west",
+          "store"
+        ]
+      ]
+    },
+    {
+      "role": "passenger",
+      "how": "board",
+      "dock": [
+        -63.46318,
+        31.231897,
+        -203.474547
+      ],
+      "deck": [
+        -62.977772,
+        31.231897,
+        -203.288057
+      ],
+      "walkSamples": 9,
+      "railCartHeld": true,
+      "scope": "physical board/exit geometry, test operator hands off seat"
+    },
+    {
+      "role": "passenger",
+      "from": "platform",
+      "to": "surface",
+      "steps": 676,
+      "start": [
+        -64.994737,
+        30.465897,
+        -201.941859
+      ],
+      "end": [
+        -58.277514,
+        30.155897,
+        -219.425903
+      ],
+      "nativePathM": 18.73929,
+      "v": 0,
+      "vehicle": "m02.ridge-tide.exchange.car.passenger",
+      "conditions": [
+        [
+          "east",
+          "through"
+        ]
+      ]
+    }
+  ],
+  "joins": [
+    {
+      "id": "west",
+      "side": "store",
+      "frames": 50,
+      "host": "measured carrier/pin/tread"
+    },
+    {
+      "id": "east",
+      "side": "store",
+      "frames": 50,
+      "host": "measured carrier/pin/tread"
+    },
+    {
+      "id": "west",
+      "side": "through",
+      "frames": 50,
+      "host": "measured carrier/pin/tread"
+    },
+    {
+      "id": "donor",
+      "side": "store",
+      "frames": 50,
+      "host": "measured carrier/pin/tread"
+    },
+    {
+      "id": "west",
+      "side": "store",
+      "frames": 50,
+      "host": "measured carrier/pin/tread"
+    },
+    {
+      "id": "east",
+      "side": "through",
+      "frames": 50,
+      "host": "measured carrier/pin/tread"
+    }
+  ],
+  "save": {
+    "schema": "windstars.transfer-parking.v1",
+    "hub": "m02.ridge-tide.exchange",
+    "topology": "2b89badf33f4f38dc165e7f09c6733f5a3566af595e674db9384129279876090",
+    "cars": [
+      {
+        "role": "passenger",
+        "vehicleId": "m02.ridge-tide.exchange.car.passenger",
+        "berthId": "m02.ridge-tide.exchange.passenger.surface",
+        "runId": "m02.ridge-tide.exchange.surface",
+        "sM": 10.73928984933548,
+        "facing": -1
+      },
+      {
+        "role": "mine",
+        "vehicleId": "m02.ridge-tide.exchange.car.mine",
+        "berthId": "m02.ridge-tide.exchange.mine.mine-store",
+        "runId": "m02.ridge-tide.exchange.mine-store",
+        "sM": 8.886921427193283,
+        "facing": 1
+      }
+    ]
+  },
+  "measurements": {
+    "passenger": {
+      "continuousSteps": 2878,
+      "headChecks": 650304,
+      "shapeChecks": 108384,
+      "maxStepM": 0.042941110704429346,
+      "maxRemapM": 0.000004627024390380107,
+      "lastFault": null,
+      "totalM": 81.71309073712376,
+      "vehicle": "m02.ridge-tide.exchange.car.passenger",
+      "holders": [
+        2.1887e-320,
+        2.189e-320
+      ]
+    },
+    "mine": {
+      "continuousSteps": 3667,
+      "headChecks": 285328,
+      "shapeChecks": 71332,
+      "maxStepM": 0.036704999482976876,
+      "maxRemapM": 0.0000072616243360901915,
+      "lastFault": null,
+      "totalM": 109.60449643177208,
+      "vehicle": "m02.ridge-tide.exchange.car.mine",
+      "holders": [
+        2.1897e-320
+      ]
+    }
+  },
+  "checks": {
+    "stableTwoVehicles": true,
+    "transferAtSharedStation": true,
+    "shaftsOpened": false,
+    "worldSteps": 6863
+  },
+  "notRun": [
+    "player game capsule and actual HUD",
+    "actual loaded shaft",
+    "full automatic cross-layer route",
+    "R02 texture",
+    "main map integration",
+    "Android",
+    "release"
+  ]
+}

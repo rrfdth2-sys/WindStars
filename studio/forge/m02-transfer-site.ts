@@ -11,7 +11,7 @@ export type TransferSiteRecipe={
  source:{ref:string;terrain:string;originalStop:string;mineLead:string;shaft:string};
  takeoffM:number;lead:Segment&{riseM:number};
  platform:{lengthM:number;runM:number;widthM:number;offsetM:number;side:1|-1};
- storage:{passenger:Segment;mine:Segment};surfaceLeadM:number;
+ storage:{passenger:Segment;mine:Segment};surfaceLeadM:number;surfaceLanding:{transitionM:number;fallM:number};
  vehicles:Record<ExchangeRole,Vehicle>;
 };
 type P=readonly [number,number];
@@ -58,7 +58,7 @@ export function buildTransferSite(r:TransferSiteRecipe, donor:RailRegionSpec["ru
  demand(bounded(site.widthM,2.2,4)&&bounded(site.offsetM-site.widthM/2-person.halfWidthM,.05,.4)&&
     bounded(site.lengthM,person.lengthM+.8,site.runM-4)&&
     site.runM/2>=person.halfLengthM+person.stopMarginM,"platform clearance");
- demand(r.surfaceLeadM>=2*(person.halfLengthM+2)&&
+ demand(r.surfaceLeadM>=5+2*person.halfLengthM+2.8&&
    r.storage.passenger.straightM>=2*(person.halfLengthM+person.stopMarginM)&&
    r.storage.mine.straightM>=2*(mine.halfLengthM+mine.stopMarginM),"straight full vehicle capacity");
  for(const [p,floor] of [[r.lead,6.5],[r.storage.passenger,12.3],[r.storage.mine,6.5]] as const){
@@ -75,7 +75,14 @@ export function buildTransferSite(r:TransferSiteRecipe, donor:RailRegionSpec["ru
      d*6*t*(1-t)/z+grade*(1-4*t+3*t*t)];
  },6);
  const common=compile(r.id+".platform",lead.p,lead.a,[site.runM],constant,12);
- const surface=compile(r.id+".surface",common.p,common.a,[r.surfaceLeadM],constant,12);
+ const surfaceDrop=r.surfaceLanding;
+ demand(bounded(surfaceDrop.transitionM,5.7,9)&&bounded(surfaceDrop.fallM,.01,.45)&&
+    1.5*surfaceDrop.fallM/surfaceDrop.transitionM<=.08&&
+    r.surfaceLeadM-person.halfLengthM-2.15-person.lengthM/2>=surfaceDrop.transitionM,"flat passenger staging and grade");
+ const surface=compile(r.id+".surface",common.p,common.a,[surfaceDrop.transitionM,r.surfaceLeadM-surfaceDrop.transitionM],s=>{
+   const t=Math.min(1,s/surfaceDrop.transitionM);
+   return [Y-surfaceDrop.fallM*t*t*(3-2*t),-surfaceDrop.fallM*6*t*(1-t)/surfaceDrop.transitionM];
+ },12);
  const store=compile(r.id+".passenger-store",lead.p,lead.a+PI,[r.storage.passenger],constant,12);
  const mineStore=compile(r.id+".mine-store",common.p,common.a,[r.storage.mine],constant,6);
  const lanes={lead,common,surface,store,mineStore};
@@ -92,7 +99,7 @@ export function buildTransferSite(r:TransferSiteRecipe, donor:RailRegionSpec["ru
    schema:"windstars.forge.rail-transfer.v1",scope:"isolated-candidate",topology,units:"m",hub:r.id,cableShaftId:r.source.shaft,
    vehicles:{passenger:person.id,mine:mine.id},
    berths:{
-     passenger:[berth("passenger","surface",surface.run.id,surface.lane.lengthM/2,-1),
+     passenger:[berth("passenger","surface",surface.run.id,surface.lane.lengthM-person.halfLengthM-2.15,-1),
        berth("passenger","platform",common.run.id,common.lane.lengthM/2,-1),
        berth("passenger","passenger-store",store.run.id,store.lane.lengthM-r.storage.passenger.straightM/2,1)],
      mine:[berth("mine","mine-store",mineStore.run.id,mineStore.lane.lengthM-r.storage.mine.straightM/2,1),
@@ -108,7 +115,7 @@ export function buildTransferSite(r:TransferSiteRecipe, donor:RailRegionSpec["ru
   devices:["west","east"].map((tag,i)=>({id:r.id+"."+tag,runId:common.run.id,sM:i?common.lane.lengthM:0,kind:"turnout",resources:[]})),
   // External connections are physical-point gated, not fixed joins or automatic grants.
   ports:[{id:r.id+".future-surface",runId:surface.run.id,end:"end"}],links:[],resources:[]};
- return {map,contract,deck,toe,old,liftHolding:old.at(r.takeoffM-7.15),junctions:{west:A,east:B},lanes,
+ return {map,contract,deck,toe,old,donorToeM:r.takeoffM,liftHolding:old.at(r.takeoffM-7.15),junctions:{west:A,east:B},lanes,
    lengths:Object.fromEntries(Object.entries(lanes).map(([k,p])=>[k,p.lane.lengthM])),
-   wallTarget: {minGroundSupportM:.50,maxSupportRiseM:3.4,featherM:1.6,maxCutM:1.75}};
+   wallTarget: {minGroundSupportM:.50,maxSupportRiseM:3.65,featherM:1.6,maxCutM:1.75}};
 }
