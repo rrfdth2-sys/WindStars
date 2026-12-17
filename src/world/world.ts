@@ -242,6 +242,7 @@ export class WorldCore {
         return (
           layout.features.find((f) => f.id === link.id)?.title || "地下廊道"
         );
+      if (this.simulationDepth(p) && !depthRegion(p)) return "望台南侧步道";
       const stratum = depthRegion(p);
       if (stratum === "L-1")
         return p.z > -74 ? "月脉矿道" : p.z > -95 ? "辉晶洞窟" : "沉钟遗迹";
@@ -261,8 +262,19 @@ export class WorldCore {
         : "")
     );
   }
+  private depthSample?:{x:number;y:number;z:number;layer:Layer|null};
+  beginDepthFrame(){this.depthSample=undefined;}
+  simulationDepth(p:T.Vector3):Layer|null{
+    const old=depthRegion(p);
+    if(old||import.meta.env.VITE_WS_M02_DISCOVERY_WALK_TEST!=="1")return old;
+    const sample=this.depthSample;
+    if(sample&&p.x===sample.x&&p.y===sample.y&&p.z===sample.z)return sample.layer;
+    const layer=this.discoveryFloor(p)!==null?DISCOVERY_FOOT_ANCHOR.layer:null;
+    this.depthSample={x:p.x,y:p.y,z:p.z,layer};
+    return layer;
+  }
   inside(p: T.Vector3) {
-    return !!depthRegion(p) || !!this.local(p)?.house?.inside(p);
+    return !!this.simulationDepth(p) || !!this.local(p)?.house?.inside(p);
   }
   private discoveryFloor(p:T.Vector3) {
     // Old identities retain priority wherever their original footprint exists.
