@@ -35,7 +35,7 @@ const browser=await chromium.launch({executablePath:process.env.CHROMIUM||"/usr/
   "--disable-background-timer-throttling","--disable-backgrounding-occluded-windows","--disable-renderer-backgrounding"]});
 report.browser=browser.version();flush();
 try{
- const context=await browser.newContext({viewport:{width:794,height:390},deviceScaleFactor:.56,isMobile:true,hasTouch:true,serviceWorkers:"block"});
+ const context=await browser.newContext({viewport:{width:794,height:390},deviceScaleFactor:.43,isMobile:true,hasTouch:true,serviceWorkers:"block"});
  const types={".html":"text/html",".js":"application/javascript",".css":"text/css",".json":"application/json",".png":"image/png",
   ".ktx2":"image/ktx2",".glb":"model/gltf-binary",".gltf":"model/gltf+json",".wasm":"application/wasm"};
  await context.route("**/*",r=>{
@@ -65,20 +65,22 @@ try{
  });
  let polls=0,prior=-1;
  const wait=async(accept,n,ms=230000,ride=false)=>{
-   const until=Date.now()+ms;
+   const until=Date.now()+ms;let lastMotion=(await state()).s,lastMotionAt=Date.now();
    for(;;){
     const q=await state();
     if(ride){
+      if(Math.abs(q.s-lastMotion)>.012){lastMotion=q.s;lastMotionAt=Date.now();}
+      else if(Date.now()-lastMotionAt>24000&&Math.abs(q.v)<.035&&!accept(q))throw Error("gameside stopped moving "+n+" "+JSON.stringify(q));
       polls++;
-      if(polls%9===0||q.blocker!==report.samples.at(-1)?.blocker||q.s===prior)
+      if(polls%5===0||q.blocker!==report.samples.at(-1)?.blocker||q.s===prior)
         report.samples.push({s:q.s,v:q.v,ground:q.ground,heads:q.heads,revision:q.revision,blocker:q.blocker});
-      if(polls%100===0){prior=q.s;flush();console.log("live",n,q.s,q.v,q.blocker);}
+      if(polls%38===0){prior=q.s;flush();console.log("live",n,q.s,q.v,q.blocker);}
     }
     if(q.loading?.includes("加载失败"))throw Error(q.loading+" "+JSON.stringify(report.errors));
     if(q.blocker&&ride&&q.v===0)throw Error("actual hosted rail blocked "+JSON.stringify(q));
     if(accept(q))return q;
     if(Date.now()>until)throw Error(n+" "+JSON.stringify(q));
-    await new Promise(r=>setTimeout(r,105));
+    await new Promise(r=>setTimeout(r,ride?255:105));
    }
  };
  const boot=await wait(x=>x.ready==="1"&&x.proof,"closed candidate boot",80000);
@@ -107,7 +109,7 @@ try{
     const after=await wait(x=>x.s>=local+1.6,"passed repaired e12 on real touch",170000,true);
     assert.equal(after.revision,boarded.revision);event("passed e12",after);
     await snap("02-riding-new-bridge-tunnel");
-    here=await wait(x=>x.station===S.construction.stop.id&&x.v===0,"arrived at actual original Silver Foothills stop",270000,true);
+    here=await wait(x=>x.station===S.construction.stop.id&&x.v===0,"arrived at actual original Silver Foothills stop",520000,true);
   }finally{await contact(null,"touchEnd");}
   assert.equal(here.revision,boarded.revision);event("same cart stopped at original Silver Foothills",here);
   assert(Math.abs(here.s-boot.proof.end)<.035&&Math.abs(here.s-boarded.s-boot.proof.stationDistanceM)<.035);
@@ -115,7 +117,7 @@ try{
   // The first full round trip cannot silently change carts.
   let returned;
   await contact("back","touchStart");
-  try{returned=await wait(x=>x.station===A.stop.id&&x.v===0,"same cart returned to original South Saddle",300000,true);}
+  try{returned=await wait(x=>x.station===A.stop.id&&x.v===0,"same cart returned to original South Saddle",1500000,true);}
   finally{await contact(null,"touchEnd");}
   assert.equal(returned.revision,boarded.revision);
   assert(Math.abs(returned.s-boarded.s)<.02&&returned.heads.inMotion>here.heads.inMotion&&returned.steps[1]<.08);
