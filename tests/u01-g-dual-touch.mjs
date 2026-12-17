@@ -11,7 +11,7 @@ import {mkdirSync,readFileSync as read,readdirSync,lstatSync,writeFileSync as wr
 import {join} from 'node:path';
 const [web,out,...spec]=process.argv.slice(2);
 const cases=spec.length?spec:['jade','foothill'];
-assert(cases.length===new Set(cases).size&&cases.every(k=>['jade','foothill','trunk'].includes(k)));
+assert(cases.length===new Set(cases).size&&cases.every(k=>['jade','foothill','trunk','shore'].includes(k)));
 const json=f=>JSON.parse(read(f)),sha=b=>createHash('sha256').update(b).digest('hex');
 const build=json(web+'.receipt.json'),files=new Map();
 const inventory=readdirSync(web,{recursive:true}).sort().flatMap(name=>{
@@ -22,9 +22,9 @@ const inventory=readdirSync(web,{recursive:true}).sort().flatMap(name=>{
 });
 assert.equal(sha(JSON.stringify(inventory)),build.result.sha256);
 assert.equal(inventory.length,build.result.files);
-const trunkRun=cases.includes('trunk');
+const shoreRun=cases.includes('shore'),trunkRun=cases.includes('trunk')||shoreRun;
 assert(!trunkRun||cases.length===1);
-assert.equal(build.source.saveScope,trunkRun?'read-only-v2-to-u01-g-mirror-trunk':'read-only-v2-to-u01-g-v1');
+assert.equal(build.source.saveScope,shoreRun?'read-only-v2-to-u01-g-mirror-trunk-shore':trunkRun?'read-only-v2-to-u01-g-mirror-trunk':'read-only-v2-to-u01-g-v1');
 assert.equal(build.source.surfaceFlora,'6dfcb5e33583a30bc7e730e3010c4a9a2188f3e94e620caf76ce272f26685b5c');
 assert.equal(sha(files.get('scenery.glb')),'b5de759d07ade14caf8d92b6ad65337afbaf355716fd659b2b14836ff75a6ed7');
 const input=n=>json('studio/examples/m02/'+n+'.json');
@@ -35,7 +35,7 @@ const west=input('jade-west-return.geometry'),jade=input('jade-south.route').con
 const m=(a,b)=>Math.hypot(...a.map((v,i)=>v-b[i])),xz=([x,,z])=>[x,z];
 const origin='https://appassets.androidplatform.net';
 const types={html:'text/html',js:'application/javascript',css:'text/css',json:'application/json',glb:'model/gltf-binary',gltf:'model/gltf+json',png:'image/png',wasm:'application/wasm',ktx2:'image/ktx2'};
-const root='windstars.save.2',prefix=trunkRun?'windstars.u01-g-mirror-trunk-copy-v2.':'windstars.u01-g-copy-v2.',own=prefix+root;
+const root='windstars.save.2',prefix=shoreRun?'windstars.u01-g-mirror-trunk-shore-copy-v2.':trunkRun?'windstars.u01-g-mirror-trunk-copy-v2.':'windstars.u01-g-copy-v2.',own=prefix+root;
 const ids=['m02.creekwind-south','m02.jade-west-return','m02.silver-ridge','m02.tide-ledge','m02.silver-foothills'];
 const report={schema:'windstars.u01.g-dual-touch.v1',status:'HOLD',
  scope:'Same pinned production Web, sequential separate synthetic cold starts. Not a transfer between the two services. No lift, through inter-service transfer or loop claimed.',
@@ -193,19 +193,21 @@ async function run(key){
   if(trunkRun){
     assert.equal(there.pocket.commissioned,false);
     assert(there.s<there.pocket.portM);
+    if(shoreRun)assert.deepEqual(Object.values(there.pocket.shore).slice(1),[4,true,true,true]);
     async function hold(name,until,label){
       const b=await button(name).boundingBox();assert(b);
       await event('touchStart',b.x+b.width/2,b.y+b.height/2);
       try{return await wait(until,label,180000);}finally{await event('touchEnd');}
     }
-    const cap=await hold('forward',q=>q.s>there.pocket.portM+7&&q.v===0,'physical pocket endpoint');
+    const cap=await hold('forward',q=>q.s>(shoreRun?there.pocket.shore.m+4:there.pocket.portM+7)&&q.v===0,'physical pocket endpoint');
     record('endStop',cap);assert(cap.s<=there.pocket.endM+.03&&cap.trunkLive.forward>0&&cap.trunkLive.wheels>0);
+    if(shoreRun)assert(cap.trunkLive.shoreForward>0&&cap.trunkObstacle.name==="m02.trunk.mirror.meadow.02.closed-east-buffer");
     await button('exit').tap();
     const denied=await observe();assert.equal(denied.phase,'ride');assert(!denied.station);
     await button('auto').tap();await p.locator('#m02-rail-controls [data-m02-mode="AUTO"]').tap();
     await p.locator('#m02-rail-controls [data-m02-destination="'+last.id+'"]').tap();
     const back=await wait(q=>q.s<there.pocket.portM-.15&&q.v<-.1,'same cart return across physical join',180000);
-    record('backAcross',back);assert(back.trunkLive.reverse>0);
+    record('backAcross',back);assert(back.trunkLive.reverse>0);if(shoreRun)assert(back.trunkLive.shoreReverse>0);
     const returnStop=await wait(q=>q.v===0&&q.station===last.id,'return to unchanged Floating Island Bay',180000);
     record('returnStop',returnStop);assert(Math.abs(returnStop.s-there.s)<.05);
     await snap('return');

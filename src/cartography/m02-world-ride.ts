@@ -109,7 +109,7 @@ export async function mountWorldRail(o:Props){
   if(o.installMirrorTrunk&&(!through||sample||lift||o.turnout||o.installJadeBank||!o.combined))
     throw Error("Mirror trunk requires its unmodified joint through service as the sole cart owner");
   const trunk=o.installMirrorTrunk?.(realLane,[...parts.values()].flat());
-  if(trunk)canvas.dataset.m02MirrorTrunk=JSON.stringify({portM:trunk.s,endM:trunk.stopM,commissioned:false});
+  if(trunk)canvas.dataset.m02MirrorTrunk=JSON.stringify({portM:trunk.s,endM:trunk.stopM,commissioned:false,shore:trunk.trial?{m:trunk.shoreAtM,bearings:trunk.trial.bearings,oldCapPhysical:trunk.trial.oldCapPhysical,capPhysical:trunk.trial.capPhysical,oldUnchanged:trunk.trial.oldUnchanged}:null});
   const bankTrial=o.installJadeBank?.(realLane,[...parts.values()].flat());
   const bank=bankTrial?.admitted?bankTrial:undefined;
   const bankShift=bank?.shift??0;
@@ -254,7 +254,7 @@ export async function mountWorldRail(o:Props){
   let auditHit:AuditCollider|null=null;
   function encounter(c:R.Collider){
     if(!lift?.auditScope&&!sample&&!bankTrial&&!turnout&&!trunk)return;
-    let name=bankTrial?.name(c)??turnout?.obstacleName(c)??lift?.obstacleName?.(c);
+    let name=trunk?.name(c)??bankTrial?.name(c)??turnout?.obstacleName(c)??lift?.obstacleName?.(c);
     if(!name)for(const [id,chunk] of phys.chunks){
       const n=chunk.findIndex(k=>k.handle===c.handle);
       if(n>=0){name=n===0?"terrain."+id:"legacy.nature."+id;break;}
@@ -281,7 +281,7 @@ export async function mountWorldRail(o:Props){
     bankContact={...auditHit,scope:bankSweep?"native-car-shell":"legacy-clearance-envelope",lookahead:[a,b]};
     bankObstruction=c.handle===bankTrial.stop.handle?"m02.jade-bank.physical-buffer":"m02.jade-bank.other-solid";
   }
-  let trunkForward=0,trunkReverse=0,trunkWheels=0,trunkBufferReads=0;
+  let trunkForward=0,trunkReverse=0,trunkWheels=0,trunkBufferReads=0,shoreForward=0,shoreReverse=0;
   function query(a:number,b:number){
     const length=Math.abs(b-a),count=Math.max(1,Math.ceil(length/.26));
     // Stream the actual area using the same neighboring chunk policy even
@@ -312,18 +312,22 @@ export async function mountWorldRail(o:Props){
         if(!steel.proved)return {freeM:0,blockerId:"m02.mirror-trunk.unproved-seam"};
         if(b>=a)trunkForward++;else trunkReverse++;
       }
+      if(trunk.trial&&Math.min(a,b)<=trunk.shoreAtM+1.70&&Math.max(a,b)>=trunk.shoreAtM-1.70){
+        if(!trunk.trial.proof().proved)return {freeM:0,blockerId:"m02.mirror-trunk.shore-unproved-seam"};
+        if(b>=a)shoreForward++;else shoreReverse++;
+      }
       if(!trunk.buffer.isValid()||!trunk.buffer.isEnabled()||trunk.buffer.isSensor())
         return {freeM:0,blockerId:"m02.mirror-trunk.missing-end-buffer"};
       for(const axle of bogieOffsets)for(const side of [-.53,.53]){
         if(b+axle<=trunk.s)continue;
         const frame=railFrame(lane.at(b+axle)),head=frame.p.clone().addScaledVector(frame.right,side).addScaledVector(up,.38);
         const hit=world.castRayAndGetNormal(new R.Ray(head,down),.29,true,undefined,undefined,undefined,undefined,
-          c=>trunk.after.some(x=>x.handle===c.handle));
+          c=>trunk.wheelOwners(b+axle).some(x=>x.handle===c.handle));
         trunkWheels++;
         if(!hit||hit.normal.y<.92||Math.abs(hit.timeOfImpact-.174)>.024)
           return {freeM:0,blockerId:"m02.mirror-trunk.unsupported-head"};
       }
-      canvas.dataset.m02MirrorTrunkLive=JSON.stringify({forward:trunkForward,reverse:trunkReverse,wheels:trunkWheels,cap:trunkBufferReads});
+      canvas.dataset.m02MirrorTrunkLive=JSON.stringify({forward:trunkForward,reverse:trunkReverse,wheels:trunkWheels,cap:trunkBufferReads,shoreForward,shoreReverse});
     }
     if(sample){
       for(const seam of sample.seams)if(Math.max(a,b)>=seam.atM-1.7&&Math.min(a,b)<=seam.atM+1.7){

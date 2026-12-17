@@ -75,6 +75,11 @@ if(!["","1"].includes(mirrorTrunk)||mirrorTrunk&&(!joint||!dual||manualGLift||la
    .update(readFileSync("studio/examples/m02/mirror-east-world-trunk-01.candidate.json"))
    .digest("hex")!=="24b14a635de4a07354af785095fff6468fb890f39eb06bfd3e9fda2b6daf83e2"))
  throw Error("Mirror trunk is a private engineering pocket of standalone G only");
+const mirrorShore=process.env.WS_M02_MIRROR_TRUNK_SHORE??"";
+if(!["","1"].includes(mirrorShore)||mirrorShore&&(!mirrorTrunk||
+   createHash("sha256").update(readFileSync("studio/examples/m02/mirror-east-world-trunk-02-shore-span.candidate.json"))
+     .digest("hex")!=="9d34598543014968671038e8c47da28d36195b9d8a816e5a0fa6862e5035dfa8"))
+ throw Error("Mirror shore is opt-in and must keep its verified base steel");
 const westInspect=process.env.WS_U01_WEST_REV2_INSPECT??"";
 if(!["","1"].includes(westInspect)||westInspect&&(jadeBank!=="1"||jadeWithhold||!joint||!dual||manualGLift||labS43))
  throw Error("West Rev2 inspection requires the original real Jade pine construction stop in a private G build");
@@ -197,6 +202,7 @@ export default defineConfig({
     'import.meta.env.VITE_WS_U01_WEST_RUNOFF':JSON.stringify(westRunoff),
     'import.meta.env.VITE_WS_U01_WEST_CHAIN':JSON.stringify(westChain),
     'import.meta.env.VITE_WS_U01_WEST_REV2_INSPECT':JSON.stringify(westInspect),
+    'import.meta.env.VITE_WS_M02_MIRROR_TRUNK_SHORE':JSON.stringify(mirrorShore),
     'import.meta.env.VITE_WS_M02_MIRROR_TRUNK_POCKET':JSON.stringify(mirrorTrunk),
     'import.meta.env.VITE_WS_U01_JADE_BANK_NEXT':JSON.stringify(jadeBank),
     'import.meta.env.VITE_WS_U01_JADE_BANK_WITHHOLD':JSON.stringify(jadeWithhold),

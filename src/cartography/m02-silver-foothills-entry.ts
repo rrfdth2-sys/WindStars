@@ -38,8 +38,10 @@ export async function openM02WorldRail(host:Parameters<typeof openShore>[0],bind
  if(trunk&&(bind||!host.combined||import.meta.env.VITE_WS_U01_G!=="1"||
    import.meta.env.VITE_WS_U01_G_MANUAL_LIFT==="1"||import.meta.env.VITE_WS_U01_RETURN_AUTOMATIC==="1"))
    throw Error("Mirror trunk engineering pocket requires isolated G, without first-lap authorizations");
+ const shoreExpansion=trunk&&import.meta.env.VITE_WS_M02_MIRROR_TRUNK_SHORE==="1"?
+   (await import("./m02-mirror-trunk-shore")).mountMirrorTrunkShore:undefined;
  const runtime=await openShore({...host,...(!bind?{vehicleId:a.id+".cart"}:{}),
-   ...(trunk?{installMirrorTrunk:(old,parts)=>trunk(host.scene,host.phys.world,old,parts)}:{})},bind,{spec,floors:advertised,
+   ...(trunk?{installMirrorTrunk:(old,parts)=>trunk(host.scene,host.phys.world,old,parts,shoreExpansion)}:{})},bind,{spec,floors:advertised,
    strips:[...fEarth.strips,...nEarth.strips] as unknown as EarthStrip[],
    protections:[fEarth.protectedOld,nEarth.protectedOld],
    through:{service,atlas:atlas.atlas,selected:(a,b,g)=>railServicePlan(atlas,a,b,g)}});

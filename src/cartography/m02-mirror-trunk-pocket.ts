@@ -5,10 +5,11 @@ import {compileFixedRailLane,type RailEdge,type RailLine} from "./rail-line";
 import type {RailPart} from "./rail-fixed-track";
 import {railFrame} from "./rail-volume";
 import {auditReturnRunningHeads} from "./m02-return-seam";
+import type {mountMirrorTrunkShore} from "./m02-mirror-trunk-shore";
 import {prepareReturnMeshes,mountReturnMeshes} from "./m02-return-shared-mesh";
 
 type Lane=RailLine["routes"]["main"];
-export function mountMirrorTrunkPocket(scene:T.Scene,world:R.World,old:Lane,original:readonly RailPart[]){
+export function mountMirrorTrunkPocket(scene:T.Scene,world:R.World,old:Lane,original:readonly RailPart[],mountShore?:typeof mountMirrorTrunkShore){
  const [join,end]=work.ports;
  if(work.gaugeM!==1.06||work.stationAdded!==0||work.routeLink!==false||join.peer!=="m02.mirror-lake.east"||
    !join.closed||!end.closed||!end.cap||!work.parts.some(p=>p.id===end.cap&&p.role==="closed-physical-engineering-stop"))
@@ -39,8 +40,12 @@ export function mountMirrorTrunkPocket(scene:T.Scene,world:R.World,old:Lane,orig
  const native=proof();
  if(!native.proved||!buffer?.isValid()||buffer.isSensor()||!buffer.isEnabled())
    throw Error("Mirror engineering pocket real steel validation failed: "+JSON.stringify(native));
- const stopM=next.lengthM+s-1.75;
- const lane:Lane={...old,berthM:stopM,lengthM:s+next.lengthM,at:k=>k<=s?old.at(k):next.at(k-s)};
- return {lane,s,stopM,proof,buffer,after,donorStockStartM};
+ const trial=mountShore?.(scene,world,next,live,end.id,end.cap,after);
+ const shoreAtM=s+next.lengthM,lengthM=shoreAtM+(trial?.extra.lengthM??0),stopM=lengthM-1.75;
+ const lane:Lane={...old,berthM:stopM,lengthM,at:k=>k<=s?old.at(k):trial&&k>=shoreAtM?trial.extra.at(k-shoreAtM):next.at(k-s)};
+ return {lane,s,stopM,proof,buffer:trial?.buffer??buffer,after,donorStockStartM,trial,shoreAtM,
+   wheelOwners:(k:number)=>trial&&k>=shoreAtM?trial.heads:after,
+   name:(c:R.Collider)=>trial?.name(c)??[...live.colliders].find(([,p])=>p.handle===c.handle)?.[0]};
+
 }
 export type MountedMirrorTrunkPocket=ReturnType<typeof mountMirrorTrunkPocket>;
