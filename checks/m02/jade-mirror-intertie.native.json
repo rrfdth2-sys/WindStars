@@ -1,0 +1,144 @@
+{
+  "status": "PASS_ISOLATED_NATIVE_FIXED_BRANCH",
+  "scope": "Preselected single physical lane. Existing north berth to deep-hollow engineering hold, and reverse. No live points control or traffic admission.",
+  "config": "544056fb0767adc753d92d34fe915a85215e173e0de1b62a01eb1ec010d94322",
+  "generatedSHA": "7694fc9634e4bc8321f2e8b7ebb77d0482927b005955c3ce2939e2518b12bdf2",
+  "m": 258.4930383979041,
+  "grade": 0.15820444090924074,
+  "minRadiusM": 9.116906640712628,
+  "fit": [
+    {
+      "edgeId": "m02.mirror-lake.shore.2",
+      "position": [
+        46.74724724766457,
+        2.984794083863019,
+        -54.45790576951706
+      ],
+      "gapM": 0,
+      "dot": 0.9999999999999998,
+      "up": 0.9999999999999996
+    },
+    {
+      "edgeId": "m02.return.fold-hollow.3",
+      "position": [
+        95.63895253724077,
+        12.242869197708547,
+        178.3872340317398
+      ],
+      "gapM": 0,
+      "dot": 1,
+      "up": 1.0000000000000002
+    }
+  ],
+  "piers": 36,
+  "bridges": [
+    {
+      "fromM": 5.25,
+      "toM": 45.25,
+      "type": "east-bay"
+    },
+    {
+      "fromM": 54.7,
+      "toM": 65.3,
+      "type": "path-over"
+    },
+    {
+      "fromM": 84,
+      "toM": 106.75,
+      "type": "south-channel"
+    },
+    {
+      "fromM": 187,
+      "toM": 198,
+      "type": "pond"
+    },
+    {
+      "fromM": 249.8,
+      "toM": 258.4930383979041,
+      "type": "west-fork"
+    }
+  ],
+  "survey": {
+    "samples": 35173,
+    "waterHits": 6029,
+    "roadHits": 525,
+    "waterGapM": 0.738412778499987,
+    "roadGapM": 3.3144498238138387,
+    "minRailToGroundM": 0.5057237254606144,
+    "minBearingRoadM": 4.188749461958366,
+    "maxPierM": 11.509686896956538,
+    "maxShortSpanM": 5.350000000000023
+  },
+  "parts": 46,
+  "triangles": 61920,
+  "source": {
+    "field": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+    "ring": "33c3546382de0fc80de75d4b37e500555c8a88d14a4898dff21b6969fe6b0868",
+    "lake": "04539160a7ba680648ff5739af9801cdfe24e62e8e6c7c9f17ac0439ced94819",
+    "earth": "7998abd951289231f86cd5310e8d29a09c944b45cfa069e0f65e66529d965e3c",
+    "lowLakeExtension": "9d34598543014968671038e8c47da28d36195b9d8a816e5a0fa6862e5035dfa8"
+  },
+  "producer": "2fba9d7e431ca67c6ab7d026ba66fabbb994670dbab915848ecb037de4899162",
+  "sampleEnvironment": {
+    "runtime": "v24.24.0",
+    "rapier": "0.17.3",
+    "surfaceGridM": 1,
+    "datum": "existing WindStars L0 metres"
+  },
+  "seams": [
+    {
+      "proved": true,
+      "checks": 16,
+      "missing": 0,
+      "errorM": 0.0004406770467758059,
+      "filledFlange": 0,
+      "reason": "OK"
+    },
+    {
+      "proved": true,
+      "checks": 16,
+      "missing": 0,
+      "errorM": 0.0010660042762756228,
+      "filledFlange": 0,
+      "reason": "OK"
+    }
+  ],
+  "bearingRays": 72,
+  "probes": 301624,
+  "headRays": 1054229,
+  "maxErrorM": 0.0009871224164962888,
+  "negatives": [
+    "wrong host gauge",
+    "shifted socket",
+    "span beyond contract",
+    "wet footing",
+    "missing actual steel",
+    "obstacle"
+  ],
+  "trip": [
+    {
+      "sign": 1,
+      "steps": 14504,
+      "startM": 3.6,
+      "endM": 278.87009048836256,
+      "travelM": 275.27009048836254,
+      "maxStepM": 0.019166666666677656,
+      "v": 0
+    },
+    {
+      "sign": -1,
+      "steps": 14494,
+      "startM": 278.87009048836256,
+      "endM": 3.6223064475271025,
+      "travelM": 275.2477840408355,
+      "maxStepM": 0.019166666666677656,
+      "v": 0
+    }
+  ],
+  "acceptedNewTrafficM": 0,
+  "stationsAdded": 0,
+  "publicLinksAdded": 0,
+  "liveTurnouts": "HOLD",
+  "productionWeb": "NOT RUN",
+  "android": "NOT RUN"
+}
