@@ -24,7 +24,8 @@ try{
  const {below}=await s.ssrLoadModule('/src/world/strata.ts');
  const host=Object.assign(Object.create(WorldCore.prototype),{phys,places:[],structures:[],origins:new Map()});
  for(const xyz of [[-88,-26,-158],[-89,-26,-159],[-86,-26,-158]]) host.origins.set(host.identify(new T.Vector3(...xyz)),new T.Vector3());
- assert(root&&root.userData.portOpen===false&&root.userData.newSaveIdentity===DISCOVERY_FOOT_ANCHOR);
+ const walkQa=process.env.WS_M02_DISCOVERY_WALK_TEST==="1";
+ assert(root&&root.userData.portOpen===walkQa&&root.userData.newSaveIdentity===DISCOVERY_FOOT_ANCHOR);
  const oldPoints=[[-88,-26,-158],[-89,-26,-159],[-86,-26,-158]].map(xyz=>new T.Vector3(...xyz));
  const oldSaves=oldPoints.map(p=>host.locate(p,1));
  const oldSerialized=JSON.stringify(oldSaves);
@@ -46,13 +47,17 @@ try{
  // Aiming at the matching cut still hits the actual deliberate cap.
  const origin=new V(-87,-25.04,-158),delta=new V(0,0,4);
  const cap=phys.world.castShape(origin,new Q(),delta,shape,.022,1,true,undefined,undefined,phys.capsule);
- assert(cap&&cap.time_of_impact>0&&cap.time_of_impact<1);map.negativeWall=cap.time_of_impact;
+ if(!walkQa){assert(cap&&cap.time_of_impact>0&&cap.time_of_impact<1);map.negativeWall=cap.time_of_impact;}
  const sealed=[];phys.world.forEachCollider(c=>{const p=c.translation();if(Math.abs(p.z+156)<1e-5&&Math.abs(p.x+87)<1e-5&&Math.abs(p.y+24.825)<.002)sealed.push(c)});
- assert.equal(sealed.length,1);const removed=sealed[0];
- assert(phys.world.castShape(origin,new Q(),delta,shape,.022,1,true,undefined,undefined,phys.capsule,undefined,c=>c.handle===removed.handle));
+ assert.equal(sealed.length,Number(!walkQa));const removed=sealed[0];
+ if(removed)assert(phys.world.castShape(origin,new Q(),delta,shape,.022,1,true,undefined,undefined,phys.capsule,undefined,c=>c.handle===removed.handle));
  // Opening the exact interlock only inside a disposable instance, not in
  // the published variant. Use the unchanged Rapier capsule, normal unfiltered.
- phys.world.removeCollider(removed,false);phys.world.updateSceneQueries();
+ if(removed)phys.world.removeCollider(removed,false);phys.world.updateSceneQueries();
+ const gate=new V(-65.48381204973381,-23.36963422987266,-160.5161879502662);
+ const hitGate=phys.world.castShape(new V(-66,-23.13,-160),new Q(),new V(1,0,-1),shape,.022,1,true,undefined,undefined,phys.capsule,undefined,c=>new V().copy(c.translation()).distanceTo(gate)<.001);
+ assert(hitGate&&hitGate.time_of_impact>0&&hitGate.time_of_impact<1);
+ assert.equal(JSON.parse(canvas.dataset.m02Discovery).routeGrant,false);
  const route=JSON.parse(readFileSync("checks/m02/discovery-north-dry-corridor.survey.json")).chosen.chain.map(p=>new V(...p));
  const fittedWalk=[];let head=0;
  for(let i=1;i<route.length;i++)for(let j=0;j<8;j++)fittedWalk.push(route[i-1].clone().lerp(route[i],j/8));
@@ -85,7 +90,7 @@ try{
  disabled.phys.world.free();
  const identityRisk=fittedWalk.filter(p=>!cellAt(p.x,p.z)).length;
  assert(identityRisk>0,"known stable-identity gate vanished");
- console.log(JSON.stringify({runtime:'CAPPED_ALWAYS',sameVisualAndCollision:true,originalPositionPrefixFloats:n,oldRockHash:old.rockHash??native.rockHash,
+ console.log(JSON.stringify({runtime:walkQa?'PRIVATE_WALK_BOOT':'CAPPED_ALWAYS',trackGateToi:hitGate.time_of_impact,sameVisualAndCollision:true,originalPositionPrefixFloats:n,oldRockHash:old.rockHash??native.rockHash,
   newPrivateSaveIdentity:DISCOVERY_FOOT_ANCHOR,scopedAnchors:scoped.length,oldReadonlyAnchors:oldSaves.length,disabledRestore:'REJECTED',identityRisk,points:actual.length,capsuleCasts:head,map,reopening:'NOT RUN',fullGameplay:'NOT RUN'}));
  phys.world.free();world.free();
 }finally{await s.close();}
