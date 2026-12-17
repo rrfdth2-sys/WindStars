@@ -88,6 +88,33 @@ try{
  const put=host.locate(scoped.at(-1),0);
  assert.equal(disabled.restore(put),null);
  disabled.phys.world.free();
+ if(walkQa){
+  const {Adventure}=await s.ssrLoadModule('/src/game.ts');
+  const hero=new Adventure(scene,phys,{gate:{position:new V(999,0,999)},unlock(){}},()=>{},()=>{},p=>host.simulationDepth(p));
+  const start=new V(-88,-26,-158);
+  hero.warp(...start.toArray(),0);
+  function runTo(target){
+   let stop=false,i=0;
+   for(;i<1300;i++){
+    const dir=target.clone().sub(hero.p);dir.y=0;const d=dir.length();
+    if(d<.19){stop=true;break;}
+    dir.multiplyScalar((d<.4?.16:d<.8?.25:d<1.7?.41:.64)/d);
+    host.beginDepthFrame();
+    hero.tick(dir,false,false,0);
+    assert(hero.p.y< -22&&hero.p.y> -27,JSON.stringify({target,step:i,at:hero.p,depth:host.simulationDepth(hero.p)}));
+   }
+   assert(stop,JSON.stringify({target,at:hero.p,steps:i}));return i;
+  }
+  let motionTicks=0;for(const p of [...route,...[...route].reverse(),start])motionTicks+=runTo(p);
+  assert(motionTicks>100);
+  assert.equal(host.simulationDepth(new V(-78,-25.20,-151)),null);
+  assert.equal(host.simulationDepth(new V(-78,-13,-154)),null);
+  assert.equal(host.simulationDepth(new V(-78,-25.1,-154).add(new V(0,.45,0))),null);
+  const invalid=new V(-76,-24.8,-150);
+  hero.warp(...invalid.toArray(),0);host.beginDepthFrame();hero.tick(new V(),false,false,0);
+  assert(hero.p.distanceTo(invalid)>50,"Off-pavement void guard must still fire");
+  console.log(JSON.stringify({realAdventureControlsRoundTrip:true,motionTicks,noGlobalUndergroundExpansion:true,oldVoidWarpPreserved:true}));
+ }
  const identityRisk=fittedWalk.filter(p=>!cellAt(p.x,p.z)).length;
  assert(identityRisk>0,"known stable-identity gate vanished");
  console.log(JSON.stringify({runtime:walkQa?'PRIVATE_WALK_BOOT':'CAPPED_ALWAYS',trackGateToi:hitGate.time_of_impact,sameVisualAndCollision:true,originalPositionPrefixFloats:n,oldRockHash:old.rockHash??native.rockHash,
