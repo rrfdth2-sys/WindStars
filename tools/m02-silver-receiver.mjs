@@ -10,7 +10,7 @@ import {dirname,join} from 'node:path';
 import {createRequire} from 'node:module';
 import * as T from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
-const [field,web,out,mode,seat]=process.argv.slice(2),transplant=mode==="same-slope",sha=x=>createHash('sha256').update(x).digest('hex');
+const [field,web,out,mode,seat]=process.argv.slice(2),earlyWest=mode==="early-west",transplant=mode==="same-slope"||earlyWest,sha=x=>createHash('sha256').update(x).digest('hex');
 const readJson=n=>JSON.parse(read(n)),pathOf=n=>'studio/examples/m02/'+n+'.json';
 const oldWork=readJson(pathOf('silver-foothill-west-trunk-01.candidate')),D=readJson(field),
  P=oldWork.ports.at(-1),stock=read(join(web,'scenery.glb'));
@@ -46,8 +46,8 @@ try{
             f:[-50.7822,-55.07512],g:[-50.2822,-55.67512],h:[-50.1822,-55.87512],
             i:[-50.5822,-56.77512],j:[-49.80000,-55.70000],
             k:[-50.8922,-53.10512],m:[-51.0222,-52.97512],n:[-51.1522,-52.84512]},
-   destination=options[seat??"f"];
- assert(destination);
+   destination=options[seat??"k"];
+ assert(destination&&(!earlyWest||(seat??"k")==="k"));
  assert.deepEqual(original,[-56.1822,-55.27512,1.19678,1.00401,0]);
  const {layout}=await use('cartography/layout'),{stations}=await use('cartography/stations');
  const {wayNodes}=await use('cartography/wayfinding'),{cellAt}=await use('cartography/cells');
@@ -78,23 +78,25 @@ try{
  const originalRoot=[original[0],y0,original[1]],newRoot=[destination[0],targetY,destination[1]],root=transplant?newRoot:originalRoot;
  const matching=({x,y,z},at)=>Math.hypot(x-at[0],z-at[2])<.0001;
  const proxyCount=at=>blockers.filter(([x,z])=>matching({x,z},at)).length;
- const visualParts=[];
+ const visualParts=[],fixed286=[];
  for(const mesh of scene.children)if(mesh.isInstancedMesh&&/^cc0\/(CommonTree_1|CommonTree_5)\/CommonTree_1\//.test(mesh.name)){
    for(let i=0;i<mesh.count;i++){
      const M=new T.Matrix4();mesh.getMatrixAt(i,M);
-     const p=new V().setFromMatrixPosition(M);if(!matching(p,root))continue;
+     const p=new V().setFromMatrixPosition(M);
+     if(earlyWest&&Math.hypot(p.x-native.plants[286][0],p.z-native.plants[286][1])<.0001)fixed286.push({mesh,matrix:M,material:mesh.material.name,name:mesh.name});
+     if(!matching(p,root))continue;
      assert(Math.abs(p.y-root[1]+.1)<.0001);
      visualParts.push({mesh,matrix:M,material:mesh.material.name,name:mesh.name});
    }
  }
- assert(visualParts.length===4&&proxyCount(root)===1&&proxyCount(transplant?originalRoot:newRoot)===0);
+ assert(visualParts.length===4&&(!earlyWest||fixed286.length===4)&&proxyCount(root)===1&&proxyCount(transplant?originalRoot:newRoot)===0);
  const sameOther=sha(JSON.stringify(blockers.filter(([x,z])=>!matching({x,z},root))));
  const display={plot:398,model:"CommonTree_1 / CommonTree_5",ordinary:true,historicalRow:original,originalNearby,relocatedNearby,
    prior:originalRoot,next:newRoot,condition,shiftM:Math.hypot(original[0]-destination[0],original[1]-destination[1]),
    priorDryPathM:path(original[0],original[1]),targetDryPathM:path(...destination),fixedOthers:sameOther,
    shapeParts:visualParts.map(x=>[x.name,x.material]),unchangedRotationScale:true,otherProxyCount:blockers.length-1,
    method:"switch same legacy row coordinates before emitting its original matrix and its single stock trunk collision; disable opt-in for exact rollback"};
- phys.stream(new V(...P.xyz));phys.capsule.setEnabled(false);world.updateSceneQueries();
+ phys.stream(earlyWest?new V(-73,8,-50):new V(...P.xyz));phys.capsule.setEnabled(false);world.updateSceneQueries();
  const source=['mirror-lake','north-ring','silver-foothills'].map(n=>readJson(pathOf(n+'.route')).map);
  const service=await compileM02ThroughService(source,source.map(x=>x.id).reverse()),oldParts=[];
  mountRailTrack(service.line,[],()=>false,true,null,p=>oldParts.push(p),scene);
@@ -107,16 +109,45 @@ try{
  const id='m02.silver-saddle.receiver',r=7.1,L=14.6,
    angle=Math.atan2(P.tangent[2],P.tangent[0]),s0=r*(angle-Math.PI/2),
    grade=P.tangent[1]/Math.hypot(P.tangent[0],P.tangent[2]);
- const p=s=>{const a=Math.max(Math.PI/2,angle-s/r);return [P.xyz[0]+r*(Math.sin(angle)-Math.sin(a)),
+ const receiverP=s=>{const a=Math.max(Math.PI/2,angle-s/r);return [P.xyz[0]+r*(Math.sin(angle)-Math.sin(a)),
    P.xyz[1]+grade*s,P.xyz[2]+r*(Math.cos(a)-Math.cos(angle))+Math.max(0,s-s0)]};
- const tangent=s=>{const a=Math.max(Math.PI/2,angle-s/r);return [Math.cos(a),grade,Math.sin(a)]};
+ const receiverTangent=s=>{const a=Math.max(Math.PI/2,angle-s/r);return [Math.cos(a),grade,Math.sin(a)]};
  const stops=[0,s0/3,2*s0/3,s0,(s0+L)/2,L];
- const edges=stops.slice(1).map((b,i)=>{
+ const originalEdges=stops.slice(1).map((b,i)=>{
    const a=stops[i],hh=b<=s0?4/3*r*Math.tan((b-a)/(4*r)):(b-a)/3;
-   const from=p(a),to=p(b),f=tangent(a),g=tangent(b);
+   const from=receiverP(a),to=receiverP(b),f=receiverTangent(a),g=receiverTangent(b);
    return {id:id+'.e'+i,points:[from,from.map((x,j)=>x+hh*f[j]),to.map((x,j)=>x-hh*g[j]),to]};
  });
+ const verifiedReceiver=compileFixedRailLane("main",originalEdges,.16,6,3.6);
+ const earlyTight=earlyWest&&process.env.WS_RECEIVER_TIGHT==="1";
+ const shift=earlyTight?Number(process.env.WS_RECEIVER_LEAD??"-.45"):2.0;
+ assert(!earlyTight||[-.45,-.85,-1.15].includes(shift));
+ const leave=s0+shift,secondR=earlyTight?6.38:8.0,theta=Math.max(Math.PI/2,angle-leave/r),
+   secondTurn=Math.PI-theta,secondEnd=leave+secondR*secondTurn,full=earlyWest?50.0:L;
+ const W=receiverP(leave);
+ const p=s=>{
+   if(!earlyWest||s<=leave)return receiverP(s);
+   const a=Math.min(Math.PI,theta+(s-leave)/secondR);
+   return [W[0]+secondR*(Math.sin(a)-Math.sin(theta))-Math.max(0,s-secondEnd),P.xyz[1]+grade*s,W[2]+secondR*(Math.cos(theta)-Math.cos(a))];
+ };
+ const tangent=s=>{
+   if(!earlyWest||s<leave)return receiverTangent(s);
+   const a=Math.min(Math.PI,theta+(s-leave)/secondR);
+   return [Math.cos(a),grade,Math.sin(a)];
+ };
+ const start=earlyTight?[0,leave/3,2*leave/3,leave]:[0,s0/3,2*s0/3,s0,leave];
+ const split=[...start,leave+(secondEnd-leave)/3,leave+2*(secondEnd-leave)/3,secondEnd,
+   secondEnd+5,secondEnd+10,secondEnd+15,secondEnd+20,secondEnd+25,full].sort((a,b)=>a-b).filter((v,i,all)=>i===0||v-all[i-1]>1);
+ const edges=earlyWest?split.slice(1).map((b,i)=>{
+   const a=split[i],rr=b<=Math.min(s0,leave)?r:a>=leave&&b<=secondEnd?secondR:Infinity,hh=rr===Infinity?(b-a)/3:4/3*rr*Math.tan((b-a)/(4*rr));
+   const from=p(a),to=p(b),u=tangent(a),v=tangent(b);
+   return {id:id+'.west.e'+i,points:[from,from.map((x,j)=>x+hh*u[j]),to.map((x,j)=>x-hh*v[j]),to]};
+ }):originalEdges;
  const lane=compileFixedRailLane("main",edges,.16,6,3.6);
+ const commonM=earlyWest?lane.edges[earlyTight?2:3].s1:verifiedReceiver.lengthM;
+ if(earlyWest)for(let s=0;s<commonM;s+=.015){
+    assert(new V(...lane.at(s).position).distanceTo(new V(...verifiedReceiver.at(s).position))<.00015);
+ }
  const line={...service.line,id,gaugeM:1.06,homeM:3.6,routes:{main:lane,siding:lane}};
  const reverse={...old.lane,at:s=>{
    const v=old.lane.at(old.lane.lengthM-s);return {...v,tangent:v.tangent.map(x=>-x),bankRad:-v.bankRad};
@@ -148,9 +179,42 @@ try{
  for(const [i,k] of [-.79,.79].entries())boxes.push(ribbon('girder.'+i,0x634b36,k-.109,k+.109,-.425,-.13));
  // For the short road-parallel receiver, put both bearing uprights on the
  // dry inside bank. True cross beams carry both longitudinal girders.
- for(const [i,s] of [1.19,3.44,5.72,8.09,10.49,12.90,14.31].entries()){
+ const oldBentStations=[1.19,3.44,5.72,8.09,10.49,12.90,14.31];
+ const originalPlots=[...native.plants.map(([x,z,s],i)=>({x,z,r:1.28*s+.25,id:'plant.'+i})),
+    ...native.stones.map(([x,z,s],i)=>({x,z,r:.85*s+.30,id:'stone.'+i}))].filter(o=>o.id!=='plant.398');
+ originalPlots.push({x:destination[0],z:destination[1],r:1.28*original[2]+.25,id:'plant.398'});
+ const extra=()=>{
+   const prior=earlyTight?5.72:8.09,rows=[prior],pool=[];
+   const safe=(s)=>{
+     const at=f(s);
+     return [-.78,.78].every(w=>[-.24,0,.24].every(a=>[-.24,.24].every(b=>{
+       const q=at.p.clone().addScaledVector(at.f,a).addScaledVector(at.right,w+b);
+       return path(q.x,q.z)>2.55&&!reserved(q.x,q.z,.18)&&!waters.sample({x:q.x,y:height(q.x,q.z)+.05,z:q.z},10.35,.045)&&
+         originalPlots.every(o=>Math.hypot(q.x-o.x,q.z-o.z)>=o.r+.07);
+     })));
+   };
+   for(let s=commonM+1.2;s<lane.lengthM-.48;s+=.20)if(safe(s))pool.push(s);
+   const endpoint=lane.lengthM-.32;
+   assert(safe(endpoint),"far foundation not approved");
+   pool.push(endpoint);
+   const options=[rows[0],...pool],cost=new Float64Array(options.length).fill(1e8),prev=new Int32Array(options.length).fill(-1);
+   cost[0]=0;
+   for(let j=1;j<options.length;j++)for(let i=0;i<j;i++){
+     const d=options[j]-options[i];
+     const special=d>12.3&&Array.from({length:13},(_,k)=>f(options[i]+d*k/12).p)
+       .some(q=>path(q.x,q.z)<.50);
+     if(d<2.35||d>(special?16.35:12.30))continue;
+     const q=cost[i]+1+Math.pow(Math.max(0,d-5.8)/5,2);
+     if(q<cost[j]){cost[j]=q;prev[j]=i;}
+   }
+   let last=options.length-1;assert(prev[last]>=0,"no safe foundation chain across old path and rock");
+   const plan=[];for(;last>0;last=prev[last])plan.push(options[last]);
+   return plan.reverse();
+ };
+ const stationsMade=earlyWest?[...oldBentStations.slice(0,earlyTight?3:4),...extra()]:oldBentStations;
+ for(const [i,s] of stationsMade.entries()){
    const frame=f(s),side=s<5.7?[-.97,-.45]:[-.78,.78];
-   const pad=.16;
+   const pad=earlyWest&&i>=4?.24:.16;
    for(const [j,w] of side.entries()){
      const points=[[-pad,w-pad],[pad,w-pad],[pad,w+pad],[-pad,w+pad]].map(([u,v])=>
        frame.p.clone().addScaledVector(frame.f,u).addScaledVector(frame.right,v));
@@ -159,12 +223,13 @@ try{
        'bearing enters old physical road / wet area '+JSON.stringify([s,w,points.map(q=>path(q.x,q.z))]));
      const foot=points.map(q=>new V(q.x,terrain(q.x,q.z)-.045,q.z));
      const top=points.map(q=>q.clone().addScaledVector(frame.u,-.64));
-     assert(top.every((a,k)=>a.y-foot[k].y>=.12&&a.y-foot[k].y<6.15),"unfounded or overhigh pillar "+s+"/"+w);
+     assert(top.every((a,k)=>a.y-foot[k].y>=.12&&a.y-foot[k].y<(earlyWest?12.6:6.15)),"unfounded or overhigh pillar "+s+"/"+w);
      boxes.push(put("abut."+i+"."+j,0x665141,[foot,top]));
      sections.push({i,j,s,w,foot:foot.map(q=>q.toArray()),top:top.map(q=>q.toArray())});
    }
    const bar=s2=>[-1.22,1.22,1.22,-1.22].map((lat,j)=>to(s2,lat,j<2?-.68:-.403));
-   boxes.push(put("cross."+i,0x634737,[bar(s-.29),bar(Math.min(lane.lengthM,s+.29))]));
+   const seatSpan=earlyWest&&i>=4?.39:.29;
+   boxes.push(put("cross."+i,0x634737,[bar(s-seatSpan),bar(Math.min(lane.lengthM,s+seatSpan))]));
  }
  // This receiving spur rises to a dry, ~6 m high edge. Bracket
  // the tall framed bents with real pinned transverse and longitudinal
@@ -178,11 +243,31 @@ try{
    boxes.push(put(label,0x67503b,[make(a.clone().addScaledVector(x,-.035)),make(b.clone().addScaledVector(x,.035))]));braceCount++;
  }
  const anchor=(i,j,f)=>{const b=sections.find(q=>q.i===i&&q.j===j);return c4(b.foot).lerp(c4(b.top),f)};
- for(let i=3;i<7;i++){
-   brace(anchor(i,0,.25),anchor(i,1,.73),"cross-brace."+i+".0");
-   brace(anchor(i,1,.25),anchor(i,0,.73),"cross-brace."+i+".1");
-   if(i>3)for(const j of [0,1])
-     brace(anchor(i-1,j,.78),anchor(i,j,.36),"side-brace."+i+"."+j);
+ for(let i=3;i<stationsMade.length;i++){
+   if(!earlyWest||i<4){
+     brace(anchor(i,0,.25),anchor(i,1,.73),"cross-brace."+i+".0");
+     brace(anchor(i,1,.25),anchor(i,0,.73),"cross-brace."+i+".1");
+     if(i>3)for(const j of [0,1])brace(anchor(i-1,j,.78),anchor(i,j,.36),"side-brace."+i+"."+j);
+   }else{
+     for(const tier of [0,1,2]){
+       const a=.12+tier*.28,b=a+.26;
+       brace(anchor(i,0,a),anchor(i,1,b),"tier-brace."+i+"."+tier+".0");
+       brace(anchor(i,1,a),anchor(i,0,b),"tier-brace."+i+"."+tier+".1");
+     }
+     const a=stationsMade[i-1],b=stationsMade[i],n=Math.ceil((b-a)/3.8);
+     const bottom=b-a>12.3?-1.62:-.94;
+     for(let k=0;k<n;k++)for(const side of [-.79,.79]){
+       const x=a+(b-a)*k/n,y=a+(b-a)*(k+1)/n;
+       brace(to(x,side,k%2?-.24:bottom),to(y,side,k%2?bottom:-.24),"truss."+i+"."+k+"."+(side<0?0:1));
+     }
+     for(const side of [-.79,.79]){
+       const steps=Math.ceil((b-a)/3.8);
+       for(let k=0;k<steps;k++){
+         const x=a+(b-a)*k/steps,y=a+(b-a)*(k+1)/steps;
+         brace(to(x,side,bottom),to(y,side,bottom),"lower-girder."+i+"."+k+"."+(side<0?0:1));
+       }
+     }
+   }
  }
  // Before the bridge is mounted, build the immutable walking witness. This
  // checks the real old ring road in its existing world, not a new footpath.
@@ -194,18 +279,29 @@ try{
    for(const side of [-1.02,0,1.02]){
      const a=x+side*dx,b=z+side*dz;assert(path(a,b)<1.25);
      const y=phys.surface(a,terrain(a,b),b);
-     points.push({p:new V(a,y+.89,b),oldY:y});
+     points.push({p:new V(a,y+.89,b),oldY:y,probeY:terrain(a,b)});
+   }
+ }
+ if(earlyWest)for(let z=-46.3;z<=-37.;z+=.105){
+   let x0=-111,x1=-64;
+   for(let j=0;j<29;j++){const x=(x0+x1)/2;if(dist(x,z)>91)x0=x;else x1=x;}
+   const x=(x0+x1)/2,dx=(dist(x+.1,z)-dist(x-.1,z))/.2,dz=(dist(x,z+.1)-dist(x,z-.1))/.2;
+   for(const side of [-1.02,0,1.02]){
+     const a=x+side*dx,b=z+side*dz;
+     const probeY=terrain(a,b),oldY=phys.surface(a,probeY,b);
+     points.push({p:new V(a,oldY+.89,b),oldY,probeY});
    }
  }
  const before=new Set(oldShapes.keys());const cov=mountReturnMeshes(scene,world,prepareReturnMeshes(boxes),true);
- let checks=0,maxRoadHeightChange=0;
- for(const {p,oldY} of points){
+ let checks=0,maxRoadHeightChange=0,disturbance=null;
+ for(const {p,oldY,probeY} of points){
    const hits=world.intersectionWithShape(p,{x:0,y:0,z:0,w:1},footshape,undefined,undefined,undefined,undefined,c=>!before.has(c.handle));
    assert(!hits,'new bridge shafts interfere with the actual ring-road passage');
-   const current=phys.surface(p.x,oldY,p.z);maxRoadHeightChange=Math.max(maxRoadHeightChange,Math.abs(current-oldY));
+   const current=phys.surface(p.x,probeY,p.z),delta=Math.abs(current-oldY);
+   if(delta>maxRoadHeightChange){disturbance={at:p.toArray(),probeY,oldY,current};maxRoadHeightChange=delta;}
    checks++;
  }
- assert(maxRoadHeightChange<.001);
+ assert(maxRoadHeightChange<.001,JSON.stringify(disturbance));
  let foothold=0;
  for(const bx of sections){
    const top=bx.top.map(a=>new V(...a)),foot=bx.foot.map(a=>new V(...a));
@@ -216,7 +312,7 @@ try{
      assert(hit&&hit.timeOfImpact<.195&&hit.timeOfImpact>.10,"cantilever post is not in physical top cross beam "+[bx.i,bx.j,i,hit?.timeOfImpact]);
      const bottom=world.castRay(new R.Ray(foot[i].clone().add(up.clone().multiplyScalar(.20)),down),.26,true,
        undefined,undefined,undefined,undefined,c=>[...phys.chunks.values()].some(a=>a[0]?.handle===c.handle));
-     assert(bottom&&bottom.timeOfImpact<.19&&bottom.timeOfImpact>.08,"pier does not key into real original terrain");foothold++;
+     assert(bottom&&bottom.timeOfImpact<.19&&bottom.timeOfImpact>.08,"pier does not key into real original terrain "+[bx.i,bx.j,i,foot[i].toArray(),bottom?.timeOfImpact]);foothold++;
    }
  }
  const parts=[];
@@ -228,7 +324,7 @@ try{
  assert(joinProof.proved,JSON.stringify(joinProof));
  const stop=mountOuterLimit(scene,world,line,id+'.closed-end');
  let leafSamples=0,leafHits=0,maxWindM=0,leafRange=null;
- if(transplant)for(const {mesh,matrix:M} of visualParts){
+ if(transplant)for(const {mesh,matrix:M} of [...visualParts,...fixed286]){
    const a=mesh.geometry.getAttribute("position"),indices=mesh.geometry.index;
    mesh.geometry.computeBoundingBox();
    const windy=/^Leaves/.test(mesh.material.name)?.018*Math.max(0,mesh.geometry.boundingBox.max.y)*Math.hypot(1,.31)*M.getMaxScaleOnAxis():0;
@@ -316,14 +412,14 @@ try{
  const remaining=cov.colliders.get(id+".cross.0");remaining.setEnabled(false);world.updateSceneQueries();
  const test=new V(...sections[0].top[0]).addScaledVector(up,.40);
  assert(!world.castRay(new R.Ray(test,down),.40,true,undefined,undefined,undefined,undefined,c=>c.handle===remaining.handle),"absent cap support must never pass");
- const receipt={schema:"windstars.m02.silver-saddle-receiver.proof.v1",source:{terrain:sha(read(field)),receiver:sha(read(pathOf('silver-foothill-west-trunk-01.candidate')))},
+ const receipt={schema:"windstars.m02.silver-saddle-receiver.proof.v1",earlyWest,commonM,source:{earlyTight,transitionShiftM:shift,terrain:sha(read(field)),receiver:sha(read(pathOf('silver-foothill-west-trunk-01.candidate')))},
     gauge:1.06,transplant,display,mainLink:false,authorized:false,schedulerStatus:reached?"PASS isolated mounted short receiver only":"HOLD old solid obstruction; retained in real builds",oldReceivingCap:old.farPhysical,actualReplaceCapIsolatedOnly:true,
     road:{name:"legacy 91m ring",widthTestM:2.04,checks,maxHeightDeltaM:maxRoadHeightChange},nativeRapier:R.version(),
-    lengthM:lane.lengthM,radius:Math.min(...lane.edges.map(x=>x.radius??Infinity)),grade,numberOfBents:7,braceCount,toesChecked:foothold,joinProof,
+    lengthM:lane.lengthM,radius:Math.min(...lane.edges.map(x=>x.radius??Infinity)),grade,numberOfBents:stationsMade.length,stationsMade,maxSpanM:Math.max(...stationsMade.slice(1).map((s,i)=>s-stationsMade[i])),braceCount,toesChecked:foothold,joinProof,
     oldNonCapUnchanged:oldShapes.size-1,receiverClosed:stop.evidence,cart:{arrived,returned,reached,clash,directionEachM:arrived.s-returned.s,bodyQueries,railQueries},
     built:boxes.map(x=>x.id),web:"NOT RUN",android:"NOT RUN",signed:"NOT RUN"};
  write(out,JSON.stringify(receipt,null,2)+"\n",{flag:'wx'});
- const geometry={schema:"windstars.m02.silver-saddle-receiver.geometry.v1",id,ownerPort:P,source:receipt.source,gauge:1.06,edges,meshes:boxes,
+ const geometry={schema:"windstars.m02.silver-saddle-receiver.geometry.v1",id,earlyWest,commonM,ownerPort:P,source:receipt.source,gauge:1.06,edges,meshes:boxes,
    lengthM:lane.lengthM,scope:"ISOLATED CONSTRUCTION, EXTERNAL CAP RETAINED ON THIS TEST"};
  write(out.replace(/\.json$/,'.geometry.json'),JSON.stringify(geometry)+"\n",{flag:'wx'});
  console.log(JSON.stringify(receipt));
