@@ -565,3 +565,8 @@ or an Android benchmark. Old-map B24 geometry and storage untouched.
 
 - 改由镜月湖北岸服务 shore.2 / s14.00 接首环 deep-hollow / s10.00，保留浮岛湾原停车保护，旧 210 m 方案不复用。独立新增 258.493 m，36 对桥墩，最大 40.0 m 跨；轨距 1.06 m；两端轨头/中心线、旧路、水体、地形及缺件反例见 checks/m02/jade-mirror-intertie.native.json。施工图用同目录 coordinates.json（单位 m，X/Y/Z）。
 - 复验：node tests/m02-jade-mirror-intertie.mjs <districts.json> <return-closed.json>，输入见 studio/examples/m02/jade-mirror-intertie.candidate.json 的 SHA-256。既有 RailCart/Rapier 固定预选支路同车北岸→旧深谷停检点 275.270 m、反向 275.248 m。非正式通车；双端联锁、栖月西岸进站、生产 Web 及 Android 未验，不计新增贯通站/闭环。B25、默认 G 和旧首环不变。
+
+### 2026-12-17 M02 | 玉谷西岸—镜月湖 · 同一双端转辙机
+
+- 动态施工在相同轨枕、桥墩和原钢轨基础上，将两端各 3.736 m 的新线轨身、轨底、轨头改为共轴转动尖轨；实测插销、辙尖及轨头反馈独立于请求。既有镜月北岸和栖月西岸的站心间距 369.037 m，含 110.544 m 旧轨，非新增里程。
+- node tests/m02-jade-mirror-points.mjs <districts.json> <return-closed.json>，独立实物 L1 往返切换 5 次、占用、锁止、单边撤轨和切换过程失去制动负例结果见 checks/m02/jade-mirror-points.native.json。未授予运营，不改旧地图、正式 APK 或主存档；单车进对侧实际站及返程另验。
