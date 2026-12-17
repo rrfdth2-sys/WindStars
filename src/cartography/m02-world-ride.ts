@@ -253,7 +253,7 @@ export async function mountWorldRail(o:Props){
   type AuditCollider={name:string;at:number[];type:number};
   let auditHit:AuditCollider|null=null;
   function encounter(c:R.Collider){
-    if(!lift?.auditScope&&!sample&&!bankTrial&&!turnout)return;
+    if(!lift?.auditScope&&!sample&&!bankTrial&&!turnout&&!trunk)return;
     let name=bankTrial?.name(c)??turnout?.obstacleName(c)??lift?.obstacleName?.(c);
     if(!name)for(const [id,chunk] of phys.chunks){
       const n=chunk.findIndex(k=>k.handle===c.handle);
@@ -261,6 +261,7 @@ export async function mountWorldRail(o:Props){
     }
     const pt=c.translation();
     auditHit={name:name??"legacy static collider",at:[pt.x,pt.y,pt.z],type:c.shapeType()};
+    if(trunk)canvas.dataset.m02MirrorTrunkObstacle=JSON.stringify(auditHit);
     if(turnout)canvas.dataset.m02S43Obstacle=JSON.stringify(auditHit);
     if(sample)canvas.dataset.m02ReturnBlocker=JSON.stringify({name:sampleBlocker(c)?.replace(/^m02\./,"")??auditHit.name,at:auditHit.at,type:auditHit.type});
   }
@@ -366,7 +367,9 @@ export async function mountWorldRail(o:Props){
     // exact native head mate. Sweep the real loaded shell before reaching
     // it: headroom is larger, width unchanged, and the fictitious slab
     // below the visible chassis is not allowed to hit its own rail.
-    const bankSweep=!!trunk&&Math.max(a,b)>=trunk.s-1.70||!!bank&&Math.min(a,b)<=west.sM+railCartPreset.occupiedHalfM||
+    // Query the physical chassis once the full longitudinal envelope can
+    // reach the newly physical donor stock, not when the cart centre does.
+    const bankSweep=!!trunk&&Math.max(a,b)+railCartPreset.occupiedHalfM+.022>=trunk.donorStockStartM||!!bank&&Math.min(a,b)<=west.sM+railCartPreset.occupiedHalfM||
       !!o.jadeMouth&&Math.min(a,b)<=o.jadeMouth.boundary+railCartPreset.occupiedHalfM||
       !!o.lap&&!!turnout?.choice.branchOwns(Math.max(a,b));
     const bodyShape=bankSweep?bankBody:shape;

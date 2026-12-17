@@ -25,6 +25,8 @@ export function mountMirrorTrunkPocket(scene:T.Scene,world:R.World,old:Lane,orig
  const donor=original.filter(p=>p.id===old.at(s).edgeId&&p.kind==="steel"&&p.color===0xc1d4d3&&
    p.position.distanceTo(origin.p)<1.03);
  if(donor.length<4)throw Error("Original visible Mirror running heads are missing");
+ // The old terminal is the straight, horizontal mate from the survey.
+ const donorStockStartM=s+Math.min(...donor.map(p=>p.position.clone().sub(origin.p).dot(origin.f)-p.size[0]/2));
  const before=donor.map(p=>world.createCollider(R.ColliderDesc.cuboid(p.size[0]/2,p.size[1]/2,p.size[2]/2)
    .setTranslation(p.position.x,p.position.y,p.position.z).setRotation(p.rotation)));
  const live=mountReturnMeshes(scene,world,prepareReturnMeshes(work.parts.map(p=>({
@@ -39,6 +41,6 @@ export function mountMirrorTrunkPocket(scene:T.Scene,world:R.World,old:Lane,orig
    throw Error("Mirror engineering pocket real steel validation failed: "+JSON.stringify(native));
  const stopM=next.lengthM+s-1.75;
  const lane:Lane={...old,berthM:stopM,lengthM:s+next.lengthM,at:k=>k<=s?old.at(k):next.at(k-s)};
- return {lane,s,stopM,proof,buffer,after};
+ return {lane,s,stopM,proof,buffer,after,donorStockStartM};
 }
 export type MountedMirrorTrunkPocket=ReturnType<typeof mountMirrorTrunkPocket>;

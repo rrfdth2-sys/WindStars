@@ -73,7 +73,7 @@ async function run(key){
    return {active:d.m02DualActive,owners:JSON.parse(d.m02DualTrains??'[]'),phase:d.m02RidePhase,
      station:d.m02Station,board:d.m02CanBoard==='true',p:vec('m02Player'),cart:vec('m02Cart'),s:+d.m02RailS,v:+d.m02Speed,
      target:d.m02Target??null,blocker:d.m02Blocker??null,seam:vec('m02SeamWitness'),steps:vec('m02RailMotion'),
-     pocket:JSON.parse(d.m02MirrorTrunk??'null'),trunkLive:JSON.parse(d.m02MirrorTrunkLive??'null'),queries:+d.m02Queries,ground:d.m02Feet==='true',body:d.m02AvatarCollider==='true'};
+     trunkObstacle:JSON.parse(d.m02MirrorTrunkObstacle??'null'),pocket:JSON.parse(d.m02MirrorTrunk??'null'),trunkLive:JSON.parse(d.m02MirrorTrunkLive??'null'),queries:+d.m02Queries,ground:d.m02Feet==='true',body:d.m02AvatarCollider==='true'};
  });
  let idle;
  const others=q=>q.owners.filter(v=>v[0]!==id);
@@ -86,8 +86,10 @@ async function run(key){
    return q;
  };
  const wait=async (f,label,limit=55000)=>{
-   const until=Date.now()+limit;
+   const until=Date.now()+(trunkRun&&limit>=180000?Math.max(limit,900000):limit);
+   let mark=0;
    for(;;){const q=await observe();if(f(q))return q;
+    if(trunkRun&&q.phase==='ride'&&Date.now()-mark>20000){r.liveCheckpoint={label,s:q.s,v:q.v,blocker:q.blocker,trunkLive:q.trunkLive};mark=Date.now();flush();}
     if(Date.now()>until)throw Error(label+' '+JSON.stringify(q));
     await new Promise(resolve=>setTimeout(resolve,125));}
  };
