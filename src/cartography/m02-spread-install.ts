@@ -95,3 +95,38 @@ export function mountOuterLimit(scene:T.Scene,world:R.World,line:RailLine,id:str
  need(probe&&probe.time_of_impact>0&&probe.time_of_impact<1,"end barrier clear to an overrunning cart");
  return {bodies,evidence:{id,contact,hit:probe!.time_of_impact}};
 }
+
+import {spreadReturns} from "./m02-spread-bearing";
+/** One indexed wall infill shared by rendering and Rapier. In-plane contact
+ * to both adjacent edges, never a top surface or additional running head. */
+export function mountSpreadReturns(scene:T.Scene,world:R.World,strips:readonly Course[]){
+ const corners=spreadReturns(strips),points:number[]=[],faces:number[]=[];
+ need(corners.length>=4,"missing abutment returns");
+ for(const {a,b,toe,reverse} of corners){
+   const k=points.length/3;points.push(...a,...b,...toe);
+   faces.push(k,reverse?k+2:k+1,reverse?k+1:k+2);
+ }
+ const pos=new Float32Array(points),idx=new Uint32Array(faces);
+ const geo=new T.BufferGeometry();geo.setAttribute("position",new T.BufferAttribute(pos,3));
+ geo.setIndex(new T.BufferAttribute(idx,1));geo.computeVertexNormals();
+ const shell=new T.Mesh(geo,new T.MeshLambertMaterial({color:0x675f55,side:T.DoubleSide}));
+ shell.name="m02.formation.stepped-returns";scene.add(shell);
+ const wall=world.createCollider(R.ColliderDesc.trimesh(pos,idx,R.TriMeshFlags.FIX_INTERNAL_EDGES));
+ world.updateSceneQueries();
+ const inspect=()=>{
+   let rays=0,driftM=0;
+   for(const {a,b,toe} of corners){
+     const A=new T.Vector3(...a),B=new T.Vector3(...b),C=new T.Vector3(...toe);
+     const normal=B.clone().sub(A).cross(C.clone().sub(A)).normalize();
+     for(const u of [.15,.5,.92])for(const v of [.15,.75]){
+       const test=A.clone().lerp(B.clone().lerp(C,v),u);
+       const hit=world.castRayAndGetNormal(new R.Ray(test.clone().addScaledVector(normal,-.25),normal),.30,true,
+         undefined,undefined,undefined,undefined,c=>c.handle===wall.handle);
+       if(!hit||!live(hit.collider)||Math.abs(hit.timeOfImpact-.25)>.0003)throw Error("M02 open return at abutment");
+       rays++;driftM=Math.max(driftM,Math.abs(hit.timeOfImpact-.25));
+     }
+   }
+   return {faces:corners.length,rays,driftM};
+ };
+ return {wall,inspect,evidence:inspect()};
+}

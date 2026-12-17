@@ -1,6 +1,6 @@
 import link from "../../studio/examples/m02/ridge-link.candidate.json";
 import {spreadBearing} from "./m02-spread-bearing";
-import {readSpreadSupport,mountOuterLimit} from "./m02-spread-install";
+import {readSpreadSupport,mountOuterLimit,mountSpreadReturns} from "./m02-spread-install";
 import {surveyM02TerrainWaterRoad,serializeProtectedFootprint as wire} from "./m02-template-protected";
 import {height,path} from "../land";
 import {waters} from "./water/map";
@@ -34,9 +34,10 @@ export async function receiveRidgeLink(host:BranchHost,west:typeof import("../..
        throw Error("M02 saddle port or destination mismatch");
      const bearing=readSpreadSupport(world,all,supports);
      if(bearing.length!==2)throw Error("M02 missing spread foundations");
+     const closure=mountSpreadReturns(host.scene,world,all).evidence;
      const limit=mountOuterLimit(host.scene,world,service.line,link.externalPort.cap);
      host.canvas.dataset.m02RidgeLink=JSON.stringify({newM:link.additionM,seam:seam.railM,newStop:stop.id,
-       terrainSeal:link.guard.sha256,bearing,stop:limit.evidence,externalClosed:link.externalPort.id});
+       terrainSeal:link.guard.sha256,bearing,closure,stop:limit.evidence,externalClosed:link.externalPort.id});
    }
  };
 }

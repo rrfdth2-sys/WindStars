@@ -147,6 +147,7 @@ async function run(key){
       assert.equal(boot.link.externalClosed,'m02.ridge-link.run.end');
       assert.equal(boot.link.terrainSeal,ridgeRoute.guard.sha256);
       assert.equal(boot.link.seam,donorRidge.fullM);
+      assert(boot.link.closure.faces===8&&boot.link.closure.rays===48&&boot.link.closure.driftM<.0003);
       assert.deepEqual(boot.link.bearing.map(c=>c.checks),[522,396]);
       assert(boot.link.bearing.every(c=>c.minEmbedM>.017&&c.maxEmbedM<.031));
       assert(boot.link.stop.hit>0&&boot.link.stop.hit<1&&boot.link.stop.contact.every(q=>Math.abs(q-.206)<.001));
@@ -245,7 +246,11 @@ async function run(key){
   if(link){
     assert(crossed.seam[0]>r.firstSeam.seam[0]);
     await wait(q=>q.s>=seam+6&&q.v>0,'first bearing');await snap('stone-curve');
-    await wait(q=>q.s>=seam+68&&q.v>0,'second bearing');await snap('forest-bank');
+    // Keep the existing 55s hang watchdog per waypoint, not for a 62 m
+    // intervening SwiftShader leg. No game, target, speed or time-step override.
+    for(const off of [16,26,36,46,56,66,68])
+      await wait(q=>q.s>=seam+off&&q.v>0,'second bearing approach +'+off);
+    await snap('forest-bank');
   }
   const there=await wait(q=>q.v===0&&q.station===last.id,'destination parking',380000);
   record('arrival',there);

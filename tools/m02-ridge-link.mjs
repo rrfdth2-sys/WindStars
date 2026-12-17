@@ -61,7 +61,7 @@ const {buildM02Earthwork}=await s.ssrLoadModule("/studio/forge/m02-earthwork.ts"
 const {compileM02ThroughService}=await s.ssrLoadModule("/src/cartography/m02-through-service.ts");
 const {railPortPin,surveyRailRegion,removeRailRegion}=await s.ssrLoadModule("/src/cartography/rail-region.ts");
 const {composeRailServiceAtlas,railServicePlan}=await s.ssrLoadModule("/src/cartography/rail-service-atlas.ts");
-const {spreadBearing}=await s.ssrLoadModule('/src/cartography/m02-spread-bearing.ts');
+const {spreadBearing,spreadReturns}=await s.ssrLoadModule('/src/cartography/m02-spread-bearing.ts');
 const old=JSON.parse(read("studio/examples/m02/silver-ridge.route.json")).map,route=old.runs[0];
 const id="m02.ridge-link",runId=id+".run",edges=edgesFor(profile);
 const lane=compileFixedRailLane("main",edges,.16,6,0),berth={id:id+".saddle",title:"南鞍林场站",runId,sM:lane.lengthM-3.6};
@@ -113,6 +113,19 @@ for(const strip of works.strips){
  }
 }
 assert.equal(survey.slabs.length,2);
+// In addition to transverse sections, survey the toe continuously along
+// every height discontinuity on the actual triangulated terrain.
+const endRows=spreadReturns(works.strips),closure={faces:endRows.length,samples:0,maxUnsealedGapM:0,minSeatM:Infinity,maxSeatM:0};
+assert.equal(endRows.length,8);
+for(const {a,b,toe} of endRows)for(let k=0;k<=100;k++){
+ const t=k/100,x=a[0]+(b[0]-a[0])*t,z=a[2]+(b[2]-a[2])*t;
+ const g=q(x,z),seat=g-(a[1]+(toe[1]-a[1])*t),gap=a[1]+(b[1]-a[1])*t-g;
+ assert(!protectedAt(x,z)&&seat>=.012&&seat<=.15,"unfounded return "+[x,z,seat]);
+ closure.samples++;
+ closure.minSeatM=Math.min(closure.minSeatM,seat);closure.maxSeatM=Math.max(closure.maxSeatM,seat);
+ closure.maxUnsealedGapM=Math.max(closure.maxUnsealedGapM,gap);
+}
+assert(closure.maxUnsealedGapM>1,"missing negative discontinuity witness");
 const grid=[-189,-125,-245,-146,1],hour=10.35;
 const witness=surveyM02TerrainWaterRoad(grid,hour,height,path,(x,z,h)=>waters.surface(x,z,h));
 const guard={grid,hour,samples:witness.totalSamples,sha256:sha(witness.canonical)};
@@ -144,7 +157,7 @@ const report={scope:'L0 upper ridge to south saddle. Not a through connection to
   sha256:sha(wire(pack)),terrain,oldRoute:cfg.oldRoute,oldWorks:cfg.oldWorks,oldWest,flora,guard,profile,spreadCourses,
   previousM:[cfg.oldM,cfg.additionM],additionM:pack.additionM,fullM:pack.fullM,registered:service.berths,link:weld.link,
   maxGrade:Math.max(...lane.edges.map(e=>e.grade)),minRadiusM:Math.min(...lane.edges.map(e=>e.radius??Infinity)),
-  fill:works.measurements,terrainCrossCheck:facets.measurements,survey,apron:works.approaches[0],outlet:pack.externalPort,
+  fill:works.measurements,terrainCrossCheck:facets.measurements,survey,closure,apron:works.approaches[0],outlet:pack.externalPort,
   negatives:['locked boundary','absent region','stale donor','protected object','either footing removed','subsided footing','unlinked terminal'],
   rollback:restored.regions.map(r=>r.fingerprint),Web:'NOT RUN BY FORGE',Android:'NOT RUN',release:'HOLD'};
 for(const [path,obj,pretty] of [['studio/examples/m02/ridge-link.candidate.json',pack,0],['checks/m02/ridge-link-forge.json',report,2]]){

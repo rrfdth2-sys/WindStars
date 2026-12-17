@@ -28,3 +28,28 @@ export function spreadBearing(strips:readonly Course[]){
   }
   return (strip:string,row:number)=>caps.get(strip+":"+row);
 }
+
+// A vertical jump in the bearing datum otherwise leaves one tapered opening
+// on each side beyond either end of the lower ledge, between adjacent rows.
+// Recover the real two vertices used by mountM02Earthwork and return to the
+// surveyed ground under the ledge, with 85 mm toe depth on the outer datum.
+export function spreadReturns(strips:readonly Course[]){
+  return strips.flatMap(base=>{
+    const to=base.footingFor;
+    if(!to)return [];
+    const bed=strips.find(s=>s.id===to.id)!;
+    return [0,base.rows.length-1].flatMap(j=>{
+      const i=to.startRow+j;
+      const above=bed.rows[i],adjacent=bed.rows[i+(j?1:-1)],foot=base.rows[j];
+      return (["left","right"] as const).map(label=>{
+        const key=label==="left"?"leftGroundY":"rightGroundY";
+        const [x,,z]=above[label],[u,,v]=adjacent[label];
+        const a=[u,Math.min(adjacent[label][1]-.06,adjacent[key]-.024),v] as const;
+        const b=[x,above[key]-.024,z] as const;
+        const toe=[x,foot[key]-.085,z] as const;
+        if(!(b[1]-toe[1]>.1&&b[1]-toe[1]<=3&&Math.hypot(x-u,z-v)>.05))throw Error("M02 invalid abutment return");
+        return {id:base.id,index:i,label,a,b,toe,reverse:(j===0)!==(label==="left")};
+      });
+    });
+  });
+}
