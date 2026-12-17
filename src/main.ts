@@ -68,6 +68,7 @@ import { surface } from "./sound/valley";
 import { start, sound, chime } from "./audio";
 const packs = new UpdateManager();
 const m02Candidate=import.meta.env.VITE_WS_M02_WORLD==="1";
+const longPassenger=m02Candidate&&import.meta.env.VITE_WS_M02_LONG_PASSENGER==="1";
 const m02Dual=m02Candidate&&import.meta.env.VITE_WS_M02_DUAL==="1";
 const jointCandidate=m02Dual&&import.meta.env.VITE_WS_U01_JOINT==="1";
 const m02Through=m02Candidate&&import.meta.env.VITE_WS_M02_THROUGH==="1";
@@ -96,10 +97,10 @@ async function boot() {
   let railWeatherReady=false;
   const copy = jointCandidate && import.meta.env.VITE_WS_U01_V2_COPY==="1"
     ? prepareV2Copy(localStorage,location.href) : null;
-  const book = copy?.book ?? new SaveBook(jointCandidate?localRailCandidateStorage(sessionStorage,"windstars.u01."):m02Dual?localRailCandidateStorage(sessionStorage,"windstars.m02-dual."):m02Through?localRailCandidateStorage(sessionStorage):preview||m02Candidate?sessionStorage:localStorage),
+  const book = copy?.book ?? new SaveBook(longPassenger?localRailCandidateStorage(sessionStorage,"windstars.m02-passenger-long."):jointCandidate?localRailCandidateStorage(sessionStorage,"windstars.u01."):m02Dual?localRailCandidateStorage(sessionStorage,"windstars.m02-dual."):m02Through?localRailCandidateStorage(sessionStorage):preview||m02Candidate?sessionStorage:localStorage),
     prefs = book.data.prefs;
   const loadingPacks = packs.start(jointCandidate&&import.meta.env.VITE_WS_M02_SHAFT_PIN?"u01-g-ridge-tide-shaft-test":jointCandidate&&import.meta.env.VITE_WS_M02_RIDGE_LINK==="1"?"u01-g-ridge-link-test":jointCandidate&&import.meta.env.VITE_WS_M02_RIDGE_WEST==="1"?"u01-g-ridge-west-test":jointCandidate&&import.meta.env.VITE_WS_M02_DUAL_END_POCKETS==="1"?"u01-g-dual-end-test":jointCandidate&&import.meta.env.VITE_WS_M02_SILVER_WEST_POCKET==="1"?"u01-g-silver-west-test":jointCandidate&&import.meta.env.VITE_WS_M02_MIRROR_TRUNK_POCKET==="1"?"u01-g-mirror-trunk-test":jointCandidate&&import.meta.env.VITE_WS_U01_RETURN_MOUTH_PILOT==="lap"?"u01-g-return-first-lap-test":jointCandidate&&import.meta.env.VITE_WS_U01_RETURN_MOUTH_PILOT?"u01-g-return-mouth-test":jointCandidate&&import.meta.env.VITE_WS_U01_RETURN_COLD?"u01-g-return-cold-test":jointCandidate&&import.meta.env.VITE_WS_U01_JADE_BANK_NEXT==="1"?"u01-g-jade-bank-next-test":jointCandidate&&import.meta.env.VITE_WS_U01_S43_NEXT==="1"?"u01-g-s43-next-test":jointCandidate&&import.meta.env.VITE_WS_U01_G_S43==="1"?"u01-g-s43-test":jointCandidate&&import.meta.env.VITE_WS_U01_G_MANUAL_LIFT==="1"?"u01-g-manual-lift":jointCandidate&&import.meta.env.VITE_WS_U01_G==="1"?"u01-g-candidate":jointCandidate?"u01-candidate":m02Dual?"m02-dual-candidate":m02Through?"m02-through-candidate":m02Candidate?"m02-candidate":preview);
-  const railEntry=m02Candidate?(import.meta.env.VITE_WS_M02_NORTH_BORE==="1"?await import("./cartography/m02-north-bore-entry"):import.meta.env.VITE_WS_M02_RETURN_SAMPLE==="1"?await import("./cartography/m02-return-sample-entry"):m02Dual?await import("./cartography/m02-dual-entry"):m02Through?await import("./cartography/m02-world-through-entry"):import.meta.env.VITE_WS_M02_TEMPLATE
+  const railEntry=longPassenger?await import("./cartography/m02-passenger-long-entry"):m02Candidate?(import.meta.env.VITE_WS_M02_NORTH_BORE==="1"?await import("./cartography/m02-north-bore-entry"):import.meta.env.VITE_WS_M02_RETURN_SAMPLE==="1"?await import("./cartography/m02-return-sample-entry"):m02Dual?await import("./cartography/m02-dual-entry"):m02Through?await import("./cartography/m02-world-through-entry"):import.meta.env.VITE_WS_M02_TEMPLATE
     ?await import("./cartography/m02-template-entry"):await import("./cartography/m02-world-entry")):undefined;
   await railEntry?.mountM02Landscape();
   if (trialSettings && !book.data.position) {
@@ -409,6 +410,12 @@ async function boot() {
       startNotice = "存档位置不可用，已返回风语草原 · 探索进度保留";
       game.warp(0, ground(0, 115), 115, 0);
     }
+  }
+  if (longPassenger&&!book.data.position&&railEntry&&"passengerRoadStart" in railEntry) {
+    const {p:entry,yaw:heading}=railEntry.passengerRoadStart();
+    if(!phys.canStand(entry)||world.layer(entry)!=="L0")throw Error("客运试验入口无法自然落脚");
+    yaw=heading;game.warp(entry.x,phys.surface(entry.x,entry.y,entry.z),entry.z,-yaw);
+    startNotice="客运封闭候选 · 从原地表步行上站台";
   }
   if (trialStart && !book.data.position) {
     const [x, y, z, l] = trialStart,
