@@ -1,4 +1,4 @@
-import {automaticLapIntent,type AutoLapSample} from "./m02-automatic-lap-intent.ts";
+import {automaticLapIntent,type AutoLapSample} from "./m02-automatic-lap-intent";
 
 /** Adapter for a host already owning the one real vehicle. It issues requests
  * and a signed input only; the caller still drives/integrates once per tick. */

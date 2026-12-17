@@ -1,5 +1,8 @@
 import assert from "node:assert/strict";
-import {automaticLapHost} from "../src/cartography/m02-automatic-lap-host.ts";
+import {createServer} from "vite";
+const vite=await createServer({configFile:false,logLevel:"error",server:{middlewareMode:true,hmr:false,watch:null},optimizeDeps:{noDiscovery:true,include:[]}});
+const {automaticLapHost}=await vite.ssrLoadModule("/src/cartography/m02-automatic-lap-host.ts");
+await vite.close();
 const route="e".repeat(64),vehicle="m02.meadow-jade.loaded.cart",pin={route,vehicle,originM:5.03,finishM:699.7181850567462};
 const origin={hostTick:1,route,vehicle,controllerRevision:1,seat:true,dry:true,s:pin.originM,v:0,braking:true,atDestination:false,atOrigin:true,lift:"rail",turnout:"before",blocker:null};
 const setup=({lift=true,west=true}={})=>{
