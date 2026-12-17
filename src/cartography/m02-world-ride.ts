@@ -457,7 +457,7 @@ export async function mountWorldRail(o:Props){
     return turnout?[b0[0],turnout.choice.limitFor(railS,b0[1])]:b0;};
   const vehicle=createRailCart(line,turnout?turnout.ask:query,{fixedLane:"main",startM:railS,speedLimitMps:turnout||sample||bank||trunk?1.15:undefined,
     scopedStop:()=>lift||sample||trunk?limit()[1]:stopControl.bounds().upper,
-    localReverse:{minimum:()=>limit()[0],maxMps:reverseCapMps},endContinuous:true,reverseContinuous:!!lift||!!sample||!!bank});
+    localReverse:{minimum:()=>limit()[0],maxMps:reverseCapMps},endContinuous:true,reverseContinuous:!!lift||!!sample||!!bank||!!pilot});
   const driver=createHoldDriver(vehicle,sample?(v,sign)=>{
     const lower=sample.west?.endM,armed=sign===-1&&v.direction===1&&v.blockedBy==="m02.sample.physical-end-buffer"&&
         v.s>=sample.endM-.85&&v.s<=sample.endM||

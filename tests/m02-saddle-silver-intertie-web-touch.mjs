@@ -119,9 +119,13 @@ try{
   await contact("back","touchStart");
   try{returned=await wait(x=>x.station===A.stop.id&&x.v===0,"same cart returned to original South Saddle",1500000,true);}
   finally{await contact(null,"touchEnd");}
+  event("same cart returned to original South Saddle",returned);
   assert.equal(returned.revision,boarded.revision);
-  assert(Math.abs(returned.s-boarded.s)<.02&&returned.heads.inMotion>here.heads.inMotion&&returned.steps[1]<.08);
-  event("same cart returned to original South Saddle",returned);await snap("04-south-saddle-return");
+  const berthErrorM=Math.abs(returned.s-boarded.s);
+  assert(berthErrorM<.02&&returned.heads.inMotion>here.heads.inMotion&&returned.steps[1]<.08,
+    JSON.stringify({berthErrorM,boardedM:boarded.s,returnedM:returned.s,acceptedStation:returned.station,maxActualStepM:returned.steps[1]}));
+  report.berthErrorM=berthErrorM;
+  await snap("04-south-saddle-return");
   await by("exit").tap();
   const onFoot=await wait(x=>x.phase==="walk"&&x.ground&&x.body,"player reattached to station physics",16000);
   event("returned by station to walking",onFoot);

@@ -12,3 +12,12 @@ node tests/m02-saddle-silver-intertie-native.mjs "$DISTRICTS" studio/examples/m0
 ```
 
 Civil geometry generated, not duplicated into Git: SHA 5d8f631dd74b1c8e2cc9dc75cd6946565e6582fe6f1ba1cdfd0d74589fac64cd. Expected steel SHA f781bd0e331e15ca9faf8806964efd060ecb4f593f0562261e80115bc368a92f. Refuse hash/shape/true port changes. No B25, default G, published world map or runtime source modified.
+
+The local tread continuity, old-station exact reverse stop and production test are separate stages:
+```sh
+node tests/m02-saddle-silver-tread-native.mjs /tmp/m02-saddle-silver-local-tread.json continuous-e12
+node tests/m02-intertie-berth-native.mjs
+WS_M02_INTERTIE_CIVIL=/tmp/m02-saddle-silver-civil.geometry.json node tools/m02-world-preview.mjs "$VERIFIED_FIELD" /tmp/m02-saddle-silver-web
+CHROMIUM=/path/to/chromium node tests/m02-saddle-silver-intertie-web-touch.mjs /tmp/m02-saddle-silver-web /tmp/m02-saddle-silver-journey ride
+```
+The first Web attempt was refused by the separate sloped end-cap validator. The first journey reached Silver then entirely external SwiftShader watchdog expired while returning. The next complete same-cart physical return reached the original Saddle station under the 40mm runtime station rule but the stricter 20mm precision check stopped the test before dismount or legacy storage audit. Its original 23.853mm early-brake band was reproduced in the real-car scoped native comparison and only this isolated candidate now uses the existing exact continuous reverse stop, with both a physical stop face and foreign-occupancy rejection preserved.

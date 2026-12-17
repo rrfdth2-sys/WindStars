@@ -1,0 +1,518 @@
+{
+  "schema": "windstars.m02.saddle-silver.game-touch.v1",
+  "build": {
+    "files": 80,
+    "bytes": 22403242,
+    "sha256": "9acb922828e6ebe098e5c3e9b735e68aa68e1a97c54718a8b62a525d28569638"
+  },
+  "source": {
+    "scope": "CLOSED PRIVATE",
+    "authorization": false,
+    "sceneryDerivative": "b5de759d07ade14caf8d92b6ad65337afbaf355716fd659b2b14836ff75a6ed7",
+    "civil": "5d8f631dd74b1c8e2cc9dc75cd6946565e6582fe6f1ba1cdfd0d74589fac64cd",
+    "steel": "f781bd0e331e15ca9faf8806964efd060ecb4f593f0562261e80115bc368a92f",
+    "exactTread": "m02.saddle.silver.join.e12"
+  },
+  "status": "HOLD",
+  "selection": "literal sector from old South Saddle station to old Silver Foothills station",
+  "actualTouchDriven": true,
+  "android": "NOT RUN",
+  "signing": "NOT RUN",
+  "release": "HOLD",
+  "task": "ride",
+  "events": [
+    {
+      "name": "exact game booted",
+      "ready": "1",
+      "loading": null,
+      "debug": "undefined",
+      "proof": {
+        "scope": "CLOSED PRIVATE",
+        "authorized": false,
+        "worldStock": "b5de759d07ade14caf8d92b6ad65337afbaf355716fd659b2b14836ff75a6ed7",
+        "fullCandidateNewSectionM": 124.99805949175386,
+        "existingSilverArcM": 50.20208959397781,
+        "newAndPriorArcM": 175.20014908573168,
+        "stationDistanceM": 197.51793193168575,
+        "start": 13.035892775125747,
+        "end": 210.5538247068115,
+        "originalStops": [
+          [
+            "m02.ridge-link.saddle",
+            [
+              -130.16722871427476,
+              20.18,
+              -153.37394011026842
+            ]
+          ],
+          [
+            "m02.silver-foothills.foot",
+            [
+              -39.017463767587934,
+              5.9805,
+              -69.82076650547553
+            ]
+          ]
+        ],
+        "seamQueries": 1330,
+        "maxSeamError": 0.001004452466964706,
+        "bufferChecks": [
+          {
+            "side": "saddle",
+            "valid": true,
+            "actualContactDistance": 0.4222926199436188
+          },
+          {
+            "side": "silver",
+            "valid": true,
+            "actualContactDistance": 0.46804867029190067
+          }
+        ],
+        "oldRoadUnchanged": true,
+        "active": true
+      },
+      "station": "m02.ridge-link.saddle",
+      "phase": "walk",
+      "ground": true,
+      "body": true,
+      "board": true,
+      "s": 13.03589,
+      "v": 0,
+      "p": [
+        -130.16723,
+        20.238,
+        -153.37394
+      ],
+      "cart": [
+        -131.59558,
+        19.68,
+        -151.94558
+      ],
+      "queries": 0,
+      "heads": {
+        "pieces": 1232,
+        "colliders": 59,
+        "preflight": 1330,
+        "inMotion": 0,
+        "maxErrorM": 0.001004452466964706
+      },
+      "revision": 0,
+      "steps": [
+        0,
+        0
+      ],
+      "blocker": null,
+      "camera": null,
+      "webgl": true
+    },
+    {
+      "name": "original South Saddle platform",
+      "ready": "1",
+      "loading": null,
+      "debug": "undefined",
+      "proof": {
+        "scope": "CLOSED PRIVATE",
+        "authorized": false,
+        "worldStock": "b5de759d07ade14caf8d92b6ad65337afbaf355716fd659b2b14836ff75a6ed7",
+        "fullCandidateNewSectionM": 124.99805949175386,
+        "existingSilverArcM": 50.20208959397781,
+        "newAndPriorArcM": 175.20014908573168,
+        "stationDistanceM": 197.51793193168575,
+        "start": 13.035892775125747,
+        "end": 210.5538247068115,
+        "originalStops": [
+          [
+            "m02.ridge-link.saddle",
+            [
+              -130.16722871427476,
+              20.18,
+              -153.37394011026842
+            ]
+          ],
+          [
+            "m02.silver-foothills.foot",
+            [
+              -39.017463767587934,
+              5.9805,
+              -69.82076650547553
+            ]
+          ]
+        ],
+        "seamQueries": 1330,
+        "maxSeamError": 0.001004452466964706,
+        "bufferChecks": [
+          {
+            "side": "saddle",
+            "valid": true,
+            "actualContactDistance": 0.4222926199436188
+          },
+          {
+            "side": "silver",
+            "valid": true,
+            "actualContactDistance": 0.46804867029190067
+          }
+        ],
+        "oldRoadUnchanged": true,
+        "active": true
+      },
+      "station": "m02.ridge-link.saddle",
+      "phase": "walk",
+      "ground": true,
+      "body": true,
+      "board": true,
+      "s": 13.03589,
+      "v": 0,
+      "p": [
+        -130.16724,
+        20.19213,
+        -153.37395
+      ],
+      "cart": [
+        -131.59558,
+        19.68,
+        -151.94558
+      ],
+      "queries": 0,
+      "heads": {
+        "pieces": 1232,
+        "colliders": 59,
+        "preflight": 1330,
+        "inMotion": 0,
+        "maxErrorM": 0.001004452466964706
+      },
+      "revision": 0,
+      "steps": [
+        0,
+        0
+      ],
+      "blocker": null,
+      "camera": null,
+      "webgl": true
+    },
+    {
+      "name": "first real board",
+      "ready": "1",
+      "loading": null,
+      "debug": "undefined",
+      "proof": {
+        "scope": "CLOSED PRIVATE",
+        "authorized": false,
+        "worldStock": "b5de759d07ade14caf8d92b6ad65337afbaf355716fd659b2b14836ff75a6ed7",
+        "fullCandidateNewSectionM": 124.99805949175386,
+        "existingSilverArcM": 50.20208959397781,
+        "newAndPriorArcM": 175.20014908573168,
+        "stationDistanceM": 197.51793193168575,
+        "start": 13.035892775125747,
+        "end": 210.5538247068115,
+        "originalStops": [
+          [
+            "m02.ridge-link.saddle",
+            [
+              -130.16722871427476,
+              20.18,
+              -153.37394011026842
+            ]
+          ],
+          [
+            "m02.silver-foothills.foot",
+            [
+              -39.017463767587934,
+              5.9805,
+              -69.82076650547553
+            ]
+          ]
+        ],
+        "seamQueries": 1330,
+        "maxSeamError": 0.001004452466964706,
+        "bufferChecks": [
+          {
+            "side": "saddle",
+            "valid": true,
+            "actualContactDistance": 0.4222926199436188
+          },
+          {
+            "side": "silver",
+            "valid": true,
+            "actualContactDistance": 0.46804867029190067
+          }
+        ],
+        "oldRoadUnchanged": true,
+        "active": true
+      },
+      "station": "m02.ridge-link.saddle",
+      "phase": "ride",
+      "ground": true,
+      "body": false,
+      "board": false,
+      "s": 13.03589,
+      "v": 0,
+      "p": [
+        -131.72286,
+        20.679,
+        -152.07286
+      ],
+      "cart": [
+        -131.59558,
+        19.68,
+        -151.94558
+      ],
+      "queries": 0,
+      "heads": {
+        "pieces": 1232,
+        "colliders": 59,
+        "preflight": 1330,
+        "inMotion": 0,
+        "maxErrorM": 0.001004452466964706
+      },
+      "revision": 1,
+      "steps": [
+        0,
+        0
+      ],
+      "blocker": null,
+      "camera": {
+        "eye": [
+          -131.72286363288518,
+          21.269,
+          -152.07286363288517
+        ],
+        "position": [
+          -133.62301251466468,
+          21.56160405540384,
+          -153.7480702153201
+        ],
+        "view": [
+          0.7451564242272564,
+          -0.11474668839366381,
+          0.6569437578176207
+        ],
+        "range": 2.55,
+        "room": 2.65,
+        "clearAtEye": true
+      },
+      "webgl": true
+    },
+    {
+      "name": "passed e12",
+      "ready": "1",
+      "loading": null,
+      "debug": "undefined",
+      "proof": {
+        "scope": "CLOSED PRIVATE",
+        "authorized": false,
+        "worldStock": "b5de759d07ade14caf8d92b6ad65337afbaf355716fd659b2b14836ff75a6ed7",
+        "fullCandidateNewSectionM": 124.99805949175386,
+        "existingSilverArcM": 50.20208959397781,
+        "newAndPriorArcM": 175.20014908573168,
+        "stationDistanceM": 197.51793193168575,
+        "start": 13.035892775125747,
+        "end": 210.5538247068115,
+        "originalStops": [
+          [
+            "m02.ridge-link.saddle",
+            [
+              -130.16722871427476,
+              20.18,
+              -153.37394011026842
+            ]
+          ],
+          [
+            "m02.silver-foothills.foot",
+            [
+              -39.017463767587934,
+              5.9805,
+              -69.82076650547553
+            ]
+          ]
+        ],
+        "seamQueries": 1330,
+        "maxSeamError": 0.001004452466964706,
+        "bufferChecks": [
+          {
+            "side": "saddle",
+            "valid": true,
+            "actualContactDistance": 0.4222926199436188
+          },
+          {
+            "side": "silver",
+            "valid": true,
+            "actualContactDistance": 0.46804867029190067
+          }
+        ],
+        "oldRoadUnchanged": true,
+        "active": true
+      },
+      "station": "",
+      "phase": "ride",
+      "ground": true,
+      "body": false,
+      "board": false,
+      "s": 59.51895,
+      "v": 3.09339,
+      "p": [
+        -102.12524,
+        17.81851,
+        -121.09489
+      ],
+      "cart": [
+        -102.08951,
+        16.81835,
+        -120.92518
+      ],
+      "queries": 26057,
+      "heads": {
+        "pieces": 1232,
+        "colliders": 59,
+        "preflight": 1330,
+        "inMotion": 7968,
+        "maxErrorM": 0.001004452466964706
+      },
+      "revision": 1,
+      "steps": [
+        987,
+        0.05166667
+      ],
+      "blocker": null,
+      "camera": {
+        "eye": [
+          -102.12524059982209,
+          18.408507134195993,
+          -121.09489284915492
+        ],
+        "position": [
+          -103.6455732941652,
+          18.642623269091295,
+          -122.43524641906542
+        ],
+        "view": [
+          0.7451564242272564,
+          -0.11474668839366381,
+          0.6569437578176207
+        ],
+        "range": 2.0402866363525387,
+        "room": 2.140286636352539,
+        "clearAtEye": true
+      },
+      "webgl": true
+    },
+    {
+      "name": "same cart stopped at original Silver Foothills",
+      "ready": "1",
+      "loading": null,
+      "debug": "undefined",
+      "proof": {
+        "scope": "CLOSED PRIVATE",
+        "authorized": false,
+        "worldStock": "b5de759d07ade14caf8d92b6ad65337afbaf355716fd659b2b14836ff75a6ed7",
+        "fullCandidateNewSectionM": 124.99805949175386,
+        "existingSilverArcM": 50.20208959397781,
+        "newAndPriorArcM": 175.20014908573168,
+        "stationDistanceM": 197.51793193168575,
+        "start": 13.035892775125747,
+        "end": 210.5538247068115,
+        "originalStops": [
+          [
+            "m02.ridge-link.saddle",
+            [
+              -130.16722871427476,
+              20.18,
+              -153.37394011026842
+            ]
+          ],
+          [
+            "m02.silver-foothills.foot",
+            [
+              -39.017463767587934,
+              5.9805,
+              -69.82076650547553
+            ]
+          ]
+        ],
+        "seamQueries": 1330,
+        "maxSeamError": 0.001004452466964706,
+        "bufferChecks": [
+          {
+            "side": "saddle",
+            "valid": true,
+            "actualContactDistance": 0.4222926199436188
+          },
+          {
+            "side": "silver",
+            "valid": true,
+            "actualContactDistance": 0.46804867029190067
+          }
+        ],
+        "oldRoadUnchanged": true,
+        "active": true
+      },
+      "station": "m02.silver-foothills.foot",
+      "phase": "ride",
+      "ground": true,
+      "body": false,
+      "board": false,
+      "s": 210.55382,
+      "v": 0,
+      "p": [
+        -38.09968,
+        6.4795,
+        -68.01232
+      ],
+      "cart": [
+        -37.94703,
+        5.4805,
+        -68.10771
+      ],
+      "queries": 109465,
+      "heads": {
+        "pieces": 1232,
+        "colliders": 59,
+        "preflight": 1330,
+        "inMotion": 32448,
+        "maxErrorM": 0.0024195263385772547
+      },
+      "revision": 1,
+      "steps": [
+        4047,
+        0.05166667
+      ],
+      "blocker": null,
+      "camera": {
+        "eye": [
+          -38.09967551114508,
+          7.0695,
+          -68.01232388367752
+        ],
+        "position": [
+          -39.99982439292458,
+          7.362104055403842,
+          -69.68753046611246
+        ],
+        "view": [
+          0.7451564242272564,
+          -0.11474668839366381,
+          0.6569437578176207
+        ],
+        "range": 2.55,
+        "room": 2.65,
+        "clearAtEye": true
+      },
+      "webgl": true
+    }
+  ],
+  "shots": {
+    "01-original-south-saddle": "7862755ee09e74e7f3ea20773b11d248e699905a6552e334ca87722bca9043c2",
+    "02-riding-new-bridge-tunnel": "a3277f1ae1117ead071ff54fa5f89f6250bdac228b4057403945b79da3fe48f3",
+    "03-original-silver-foothills-arrival": "3bdc592f71cff5a0ed61580aef89a32ad0c1803ff630492662f306ee09ce3e1a"
+  },
+  "errors": [],
+  "browser": "158.0.8127.0",
+  "failure": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert(Math.abs(returned.s-boarded.s)<.02&&returned.heads.inMotion>here.heads.inMotion&&returned.steps[1]<.08)\n\n    at file:///tmp/ws-m02-saddle-silver/tests/m02-saddle-silver-intertie-web-touch.mjs:123:3",
+  "rawSHA": "ca09a286c0ff0e4b80839d2010512e52b5602d62a177277acfde227aa20e5fe3",
+  "sampleCount": 779,
+  "heldReason": "the same original cart was accepted by the production station stop predicate at the original Saddle, but the stronger 20mm end offset assertion fired before exact-pose recording, dismount or save regression; do not call full PASS",
+  "returnedOriginalStationAndZeroObservedByPredicate": true,
+  "finalTelemetryNotLogged": true,
+  "furthestLoggedReverseM": 13.09341,
+  "liveHeadChecks": 109312,
+  "reportedBlockedSamples": 0
+}
