@@ -1,0 +1,177 @@
+{
+  "schema": "windstars.m02.saddle-silver.native-intertie.v1",
+  "rapier": "0.17.3",
+  "source": "f781bd0e331e15ca9faf8806964efd060ecb4f593f0562261e80115bc368a92f",
+  "civil": "5d8f631dd74b1c8e2cc9dc75cd6946565e6582fe6f1ba1cdfd0d74589fac64cd",
+  "stockAsset": "b5de759d07ade14caf8d92b6ad65337afbaf355716fd659b2b14836ff75a6ed7",
+  "seams": [
+    {
+      "label": "south-saddle",
+      "proved": true,
+      "checks": 28,
+      "errorM": 0.00038737559318544057,
+      "physicalLineMiss": 0,
+      "oldVerticalCrossOwner": 0,
+      "priorVerticalAudit": {
+        "proved": true,
+        "checks": 16,
+        "missing": 0,
+        "errorM": 0.00041142606735228293,
+        "filledFlange": 0,
+        "reason": "OK"
+      },
+      "gapM": 0,
+      "tangentDot": 1,
+      "rollDot": 1.0000000000000002
+    },
+    {
+      "label": "inner-forge-ownership",
+      "proved": true,
+      "checks": 28,
+      "errorM": 0.00012451910972596791,
+      "physicalLineMiss": 0,
+      "oldVerticalCrossOwner": 2,
+      "priorVerticalAudit": {
+        "proved": false,
+        "checks": 16,
+        "missing": 2,
+        "errorM": 0.002474089503288257,
+        "filledFlange": 0,
+        "reason": "SUPPORT_GAP"
+      },
+      "gapM": 0,
+      "tangentDot": 1,
+      "rollDot": 1
+    },
+    {
+      "label": "silver-new-west",
+      "proved": true,
+      "checks": 28,
+      "errorM": 0.00044470524787901256,
+      "physicalLineMiss": 0,
+      "oldVerticalCrossOwner": 0,
+      "priorVerticalAudit": {
+        "proved": true,
+        "checks": 16,
+        "missing": 0,
+        "errorM": 0.0008334418535232424,
+        "filledFlange": 0,
+        "reason": "OK"
+      },
+      "gapM": 1.7763568394002505e-15,
+      "tangentDot": 0.9999999999999999,
+      "rollDot": 0.9999999999999999
+    },
+    {
+      "label": "silver-legacy-already-verified",
+      "proved": true,
+      "checks": 28,
+      "errorM": 0.0010597953796386561,
+      "physicalLineMiss": 0,
+      "oldVerticalCrossOwner": 0,
+      "priorVerticalAudit": {
+        "proved": true,
+        "checks": 16,
+        "missing": 0,
+        "errorM": 0.0009674330949783205,
+        "filledFlange": 0,
+        "reason": "OK"
+      },
+      "gapM": 0,
+      "tangentDot": 1.0000000000000002,
+      "rollDot": 1
+    }
+  ],
+  "ticks": 10579,
+  "nativeSweeps": 324122,
+  "steelRays": 1296488,
+  "negative": [
+    {
+      "seam": 0,
+      "deny": "m02.return.uncommissioned-or-unlocked-seam",
+      "stoppedBeforeM": 1.7
+    },
+    {
+      "seam": 1,
+      "deny": "m02.return.uncommissioned-or-unlocked-seam",
+      "stoppedBeforeM": 1.7
+    },
+    {
+      "seam": 2,
+      "deny": "m02.return.uncommissioned-or-unlocked-seam",
+      "stoppedBeforeM": 1.7
+    },
+    {
+      "seam": 3,
+      "deny": "m02.return.uncommissioned-or-unlocked-seam",
+      "stoppedBeforeM": 1.7
+    }
+  ],
+  "oldOriginalParts": 554,
+  "native": "PASS",
+  "first": 223.01493563191755,
+  "last": 407.51508471764913,
+  "constructedConnectorM": 124.99805949175386,
+  "sameCartEachWayM": 184.50014908573158,
+  "joinedReceivedSilverM": 50.2020895939778,
+  "arrived": {
+    "s": 407.51508471764913,
+    "prev": 407.513194941892,
+    "v": 0,
+    "travelM": 184.50014908567934,
+    "tick": 4703,
+    "branch": "main",
+    "direction": 1,
+    "arm": "power",
+    "reason": "BERTH",
+    "blockedBy": null,
+    "denied": "",
+    "occupied": false,
+    "parked": false,
+    "station": "main",
+    "safetyInterventions": 0,
+    "edge": "m02.trunk.silver.foothill-west.01.edge",
+    "limitM": 407.51508471764913,
+    "choice": true,
+    "choiceStopM": 223.06493563191748,
+    "switchContext": false
+  },
+  "returned": {
+    "s": 223.01493563191755,
+    "prev": 223.0161598152561,
+    "v": 0,
+    "travelM": -4.665952303348209e-12,
+    "tick": 10579,
+    "branch": "main",
+    "direction": -1,
+    "arm": "power",
+    "reason": "BERTH",
+    "blockedBy": null,
+    "denied": "",
+    "occupied": false,
+    "parked": false,
+    "station": "home",
+    "safetyInterventions": 0,
+    "edge": "m02.ridge-link.run.e17",
+    "limitM": 407.51508471764913,
+    "choice": true,
+    "choiceStopM": 223.06493563191748,
+    "switchContext": false
+  },
+  "solid": null,
+  "discontinuous": {
+    "s": 266.9890043106925,
+    "x": 0.78,
+    "z": 0.53,
+    "pose": [
+      -102.9656125898506,
+      17.18737161139029,
+      -122.51397516312973
+    ],
+    "hit": 0.1740024834871292
+  },
+  "web": "NOT RUN",
+  "android": "NOT RUN",
+  "oldPublishedCandidate": "unchanged",
+  "authorized": false
+}

@@ -13,6 +13,20 @@ from scipy.spatial import cKDTree
 
 data_path,out_path=map(Path,sys.argv[1:3])
 raw=data_path.read_bytes(); d=json.loads(raw); g=d['grid']
+targetProof=os.environ.get("WS_SURVEY_EARLY_WEST_PORT","")
+fullLink=bool(targetProof)
+conservativePortals=os.environ.get("WS_PORTAL_FOOTPRINT_BUFFER")=="fixed"
+extraOld=[]
+if fullLink:
+ checkpoint=json.loads(Path(targetProof).read_bytes())
+ endpoint=checkpoint["port"]
+ assert not endpoint["authorized"] and endpoint["gaugeM"]==1.06 and checkpoint["testStatus"]["native"]=="PASS"
+ geometry=Path("studio/examples/m02/silver-saddle-early-west.candidate.json")
+ assert hashlib.sha256(geometry.read_bytes()).hexdigest()==endpoint["geometrySha256"]
+ for e in json.loads(geometry.read_bytes())['edges']:
+  q,r,u,v=np.array(e['points'])
+  for t in np.linspace(0,1,30):extraOld.append(((1-t)**3*q+3*t*(1-t)**2*r+3*t*t*(1-t)*u+t**3*v).tolist())
+ d['to']={'id':endpoint['id'],'xyz':endpoint['position'],'tangent':endpoint['forward'],'cap':endpoint['actualCapId']}
 A=np.array(d['from']['position']); B=np.array(d['to']['xyz'])
 F=np.array(d['from']['forward']); G=-np.array(d['to']['tangent'])
 A2=A[[0,2]];B2=B[[0,2]]
@@ -37,7 +51,7 @@ if case:
 else:seatSeal=None
 roots=np.array([[q['x'],q['z'],q['y'],q['roots'],q['h'],q['r']]for q in d['plants']])
 rocks=np.array([[q['x'],q['z'],q['y'],q['r'],q['h'],q['r']]for q in d['rocks']])
-old=np.array([p for r in d['oldRail'] for p in r['rows']])
+old=np.array([p for r in d['oldRail'] for p in r['rows']]+extraOld)
 old_near=cKDTree(old[:,[0,2]])
 negative_breakdown={}
 def refuse(label):
@@ -80,7 +94,7 @@ def with_fillets(W,R=8.0):
    if np.dot(start-last,a)<.20 or np.linalg.norm(W[i+1]-p)<trim+.30:return None
    if np.linalg.norm(start-last)>.015:work.append(straight(last,start))
    v=curve(start,a,turn,R);work.append(v);last=np.array(v['q'])
- if np.dot(W[-1]-last,np.array([1,0]))<.2:return None
+ if np.dot(W[-1]-last,normalize(W[-1]-W[-2]))<.2:return None
  work.append(straight(last,W[-1]));return work
 def inspect_piece(rows,s):
  ends=np.cumsum([r['d'] for r in rows]);pos=np.zeros((len(s),2));tangent=pos.copy()
@@ -96,13 +110,22 @@ def inspect_piece(rows,s):
    tangent[q]=v
  return pos,tangent
 def trace(family,W,mode,tail_R,tail_straight,starter=8.5):
- tail=make_tail(tail_R,tail_straight)
- T=np.array(tail[0]['p'])
- W=np.vstack((A2,A2+starter*F2,W,[T[0]-8.0,T[1]],T))
+ if fullLink:
+  start=curve(A2,F2,-math.pi/4,8.)
+  p=np.array(start['q'])
+  final=curve(B2,-G2,math.pi/2,tail_R)
+  T=np.array(final['q'])
+  W=np.vstack((p,p+[starter,0],W,T+[0.,-tail_straight],T))
+  prefix=[start];tail=[reverse(final)]
+ else:
+  tail=make_tail(tail_R,tail_straight)
+  T=np.array(tail[0]['p'])
+  W=np.vstack((A2,A2+starter*F2,W,[T[0]-8.0,T[1]],T))
+  prefix=[]
  base=with_fillets(W)
  if not base:return refuse("horizontal run too short for a true fillet")
- parts=base+tail;L=sum(p['d'] for p in parts);s=np.linspace(0,L,max(230,round(L*2)))
- if L<126:return refuse("insufficient detour and road separation")
+ parts=prefix+base+tail;L=sum(p['d'] for p in parts);s=np.linspace(0,L,max(230,round(L*2)))
+ if L<(115 if fullLink else 126):return refuse("insufficient detour and road separation")
  if L>246:return refuse("excessive detour")
  m,md=inspect_piece(parts,s)
  Radius=min(row['radius'] for row in parts if row['radius'] is not None)
@@ -113,10 +136,10 @@ def trace(family,W,mode,tail_R,tail_straight,starter=8.5):
  if not np.isfinite(M).all():return refuse("outside genuine sampling grid")
  if np.any(reserve(span)>.5) or np.any(open_cave(span)>.5):return refuse("legacy reserve or open cave")
  Q=np.min(road(span),axis=1)
- receiver=(s>L-8.0)
+ receiver=(s>L-8.0)&(not fullLink)
  narrowRoad=np.min(road(row([-1.175,0,1.175])),axis=1)
  centerRoad=road(row([0]))[:,0]
- if np.min(narrowRoad[receiver])<1.51 or np.min(centerRoad[receiver])<2.62:
+ if not fullLink and (np.min(narrowRoad[receiver])<1.51 or np.min(centerRoad[receiver])<2.62):
   return refuse("receiving arc does not preserve the actual old walking core")
  # Old route path never regraded. At the cap the existing 2.35 m deck
  # flanks the roadway; for this short tangent-fit the new deck must have
@@ -124,7 +147,7 @@ def trace(family,W,mode,tail_R,tail_straight,starter=8.5):
  # Exact occupied cross-section/clearance will be validated independently.
  cross=(Q<2.45)&~receiver; water=np.max(wet(span),axis=1)
  if any(cross[:10]) or any(cross[-10:]):return refuse("approach conflicts with old road")
- if not any(cross):return refuse("expected original ring road witness not crossed")
+ if not fullLink and not any(cross):return refuse("expected original ring road witness not crossed")
  nn=old_near.query(m)[0]
  if np.any((s>=3.)&(s<=L-3.)&(nn<2.6)):return refuse("legacy rail corridor")
  # Version 1 shields root and stone support. Optimizer may grade ordinary
@@ -133,15 +156,17 @@ def trace(family,W,mode,tail_R,tail_straight,starter=8.5):
  def clash(T,width=1.30,column=3):
   dd=np.linalg.norm(m[:,None,:]-T[None,:,:2],axis=2)
   return dd<(T[None,:,column]+width)
- tree=clash(roots); stone=clash(rocks); obj=tree.any(axis=1)|stone.any(axis=1)
- body=clash(roots,1.21,5).any(axis=1)|clash(rocks,1.21,5).any(axis=1)
- shoulder=obj&~body
+ tree=clash(roots,2.65 if conservativePortals else 1.30); stone=clash(rocks,2.65 if conservativePortals else 1.30); obj=tree.any(axis=1)|stone.any(axis=1)
+ stems=clash(roots,1.21,5);stones=clash(rocks,1.21,5)
+ body=stems.any(axis=1)|stones.any(axis=1)
+ needsBuried=(tree&stems.any(axis=0)[None,:]).any(axis=1)|(stone&stones.any(axis=0)[None,:]).any(axis=1)
+ shoulder=obj&~needsBuried
  blocked=tree.sum(axis=1)+stone.sum(axis=1)
  bmode=mode[0]; objectMode=mode[1]
  if objectMode=="avoid" and any(obj):return refuse("root or stone avoidance")
  # Y interval for native surface never includes automatic broad fill.
  # Above old roads use a clear 2.9m walking aperture and .6m girder.
- lower=hmax-5.0;upper=hmin+11.
+ lower=hmax-(14.0 if fullLink else 5.0);upper=hmin+11.
  if bmode=="bore":upper[cross]=np.minimum(upper[cross],hmin[cross]-4.40)
  else:lower[cross]=np.maximum(lower[cross],hmax[cross]+3.55)
  cp=np.max(cave_top(span),axis=1)
@@ -162,8 +187,11 @@ def trace(family,W,mode,tail_R,tail_straight,starter=8.5):
    lower[shoulder]=np.maximum(lower[shoulder],hmax[shoulder]+.46)
    lower[body]=np.maximum(lower[body],np.maximum(thigh,rhigh)[body]+.62)
   elif objectMode=="offset-and-bore":
+   # A retained tree receives one uniform crossing policy across its entire
+   # root zone. Partial over/under commands on adjacent samples are invalid.
    lower[shoulder]=np.maximum(lower[shoulder],hmax[shoulder]+.46)
-   upper[body]=np.minimum(upper[body],np.minimum(tlow,rlow)[body]-4.55)
+   upper[needsBuried]=np.minimum(upper[needsBuried],np.minimum(tlow,rlow)[needsBuried]-4.55)
+  elif objectMode=="all-root-cover":upper[obj]=np.minimum(upper[obj],np.minimum(tlow,rlow)[obj]-4.55)
   elif objectMode=="road-only-diagnostic":pass
  if np.any(lower>upper):return refuse("incompatible vertical protection")
  nodes=np.linspace(0,L,int(L/5.5)+1)
@@ -191,7 +219,8 @@ def trace(family,W,mode,tail_R,tail_straight,starter=8.5):
  if objectMode=="bridge":typ[obj]="bridge"
  if objectMode in ("offset-bent","offset-and-bore"):
   typ[shoulder]="bridge"
-  typ[body]="bridge" if objectMode=="offset-bent" else "bore"
+  typ[needsBuried]="bridge" if objectMode=="offset-bent" else "bore"
+ if objectMode=="all-root-cover":typ[obj]="bore"
  section_list=[]
  for name in ('bore','bridge','cut','grade'):
    ids=np.flatnonzero(typ==name)
@@ -205,11 +234,11 @@ def trace(family,W,mode,tail_R,tail_straight,starter=8.5):
  score=pieces['bore']*4.7+pieces['bridge']*2.2+pieces['cut']*1.5+pieces['grade']+.4*L+len(section_list)*.9
  return dict(family=family,method=bmode,oldObjectMode=objectMode,bodyOverlapM=float(sum(body)*L/(len(s)-1)),score=score,lengthM=float(L),radiusM=float(Radius),
    grade=float(max(abs(V+S@opt.x[:spanlen]))),anchorsXZ=W.tolist(),horizontal=parts,elevationS=nodes.tolist(),elevationY=heights.tolist(),
-   portGrades=[float(g0),float(g1)],segments=qloop,piecesM=pieces,roadM=[float(s[cross][0]),float(s[cross][-1])],
-   receiverLateralMinRoad=float(min(narrowRoad[receiver])),receiverCenterMinRoad=float(min(centerRoad[receiver])),
+   portGrades=[float(g0),float(g1)],segments=qloop,piecesM=pieces,roadM=[float(s[cross][0]),float(s[cross][-1])] if any(cross) else [],
+   receiverLateralMinRoad=float(min(narrowRoad[receiver])) if any(receiver) else None,receiverCenterMinRoad=float(min(centerRoad[receiver])) if any(receiver) else None,
    receiverWidthM=2.35,receiverArcRadiusM=tail_R,
    exactWalkingCoreGateM=1.51,
-   raisedAboveRoadMinM=float(min((v-hmax)[cross])),coverUnderRoadMinM=float(min((hmin-v)[cross])),
+   raisedAboveRoadMinM=float(min((v-hmax)[cross])) if any(cross) else None,coverUnderRoadMinM=float(min((hmin-v)[cross])) if any(cross) else None,
    wetCount=int(sum(waterway)),caveCrossCount=int(sum(hasCave)),
    nearRootM=float(sum(obj)*L/(len(s)-1)),pointEnvelope=np.c_[s,m[:,0],v,m[:,1],hmin,hmax,Q].round(5).tolist())
 
@@ -222,7 +251,13 @@ families={
  "western granite apron":[[-110,-126],[-104,-103],[-108,-80],[-99,-62],[-87,-47]]
 }
 runs=[]
-if seatSeal:
+if fullLink:
+ for x0,x1,x2,x3 in itertools.product(([-108,-106,-104,-102,-100,-98,-96] if conservativePortals else [-116,-112,-108,-104,-100]),[-112,-108,-104,-100,-96],[-112,-108,-104,-100],[-111,-107,-103,-99,-94]):
+   W=np.array([[x0,-130],[x1,-111],[x2,-89],[x3,-74]],dtype=float)
+   for mode in [("overpass","offset-bent"),("overpass","offset-and-bore"),("overpass","all-root-cover"),("overpass","road-only-diagnostic")]:
+    r=trace("east bore to fern-free receiving curve "+str((x0,x1,x2,x3)),W,mode,7.4,10.,starter=6.)
+    if r:runs.append(r)
+elif seatSeal:
  # Bypass the other trees in the terrain, do not issue moving requests.
  # Local lead-in variation is independent from the old ring road crossing.
  for start,nx,mx,cx in itertools.product([4.8,6.6],[-126,-123,-120,-116,-112],[-104,-101,-98,-95],[-92,-89,-86,-83]):
@@ -241,12 +276,12 @@ runs.sort(key=lambda x:x['score'])
 only=[r for r in runs if r['oldObjectMode']=="road-only-diagnostic"]
 runs=[r for r in runs if r['oldObjectMode']!="road-only-diagnostic"]
 fixture=dict(schema="windstars.m02.saddle-silver-profile.v1",survey=hashlib.sha256(raw).hexdigest(),
-             nativePins=d['pins'],optionalExactTree398SeatProof=seatSeal,fromPort=d['from']['id'],toPort=d['to']['id'],fromCap=d['from']['cap'],toCap=d['to']['cap'],
+             nativePins=d['pins'],optionalExactTree398SeatProof=seatSeal,optionalWestPortProof=hashlib.sha256(Path(targetProof).read_bytes()).hexdigest() if fullLink else None,fromPort=d['from']['id'],toPort=d['to']['id'],fromCap=d['from']['cap'],toCap=d['to']['cap'],
              slopeLimit=.16,turnLimitM=6.75,obstaclesExamined={k:len(d[k]) for k in ('plants','rocks','oldRail')},
-             rejected=negative_breakdown,found=len(runs),winners=runs[:12],ignoreVegetationDiagnostics=only[:8],constructedM=0,phase="screened; requires exact-geometry Forge")
+             rejected=negative_breakdown,found=len(runs),winners=runs[:24] if conservativePortals else runs[:12],ignoreVegetationDiagnostics=only[:8],constructedM=0,phase="screened; requires exact-geometry Forge")
 with out_path.open("x") as f:json.dump(fixture,f,separators=(',',':'))
 for r in runs[:12]:
- print(r['family'],r['method'],r['oldObjectMode'],round(r['lengthM'],2),round(r['radiusM'],2),r['roadM'],r['piecesM'],round(r['raisedAboveRoadMinM'],2),round(r['coverUnderRoadMinM'],2))
+ print(r['family'],r['method'],r['oldObjectMode'],round(r['lengthM'],2),round(r['radiusM'],2),r['roadM'],r['piecesM'],r['raisedAboveRoadMinM'],r['coverUnderRoadMinM'])
 print(negative_breakdown,"feasible",len(runs))
 
 for r in only[:4]:print("ROAD ONLY (NOT BUILDABLE)",r["family"],r["method"],r["lengthM"],r["piecesM"],r["roadM"],r["nearRootM"])
