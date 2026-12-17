@@ -1,0 +1,726 @@
+{
+  "schema": "windstars.m02.ridge-saddle-joint-touch.v1",
+  "mode": "walk",
+  "status": "PASS production Web touch downhill and uphill, continuous native support",
+  "build": {
+    "files": 91,
+    "bytes": 21492949,
+    "sha256": "6b79d9a36897a06ecc3724c27155692a9c9dc9f65e97dde5e343658adedb5159"
+  },
+  "source": {
+    "apron": "32f024af5749aa9751d05065fb2b28cab574cf993aa80e44ca30048e479d19fa",
+    "canopy": "e890806da8c0f6078d2f841f78d3ac1ee57c500daf0770e89755c2cd154c2b72",
+    "terrain": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+    "stock": "b5de759d07ade14caf8d92b6ad65337afbaf355716fd659b2b14836ff75a6ed7"
+  },
+  "script": "cec412ea4d774f9ca73c445a24bc7796f77dec90f6a9d71eee6baac270547dc8",
+  "start": [
+    -130.16722871427476,
+    20.18,
+    -153.37394011026842
+  ],
+  "fixture": "026d375367569fa837e25cfa8bdd5647611606301b36abe022be1838f908ed8f",
+  "viewport": {
+    "width": 844,
+    "height": 390
+  },
+  "pixelRatio": 0.6,
+  "release": "HOLD",
+  "android": "NOT RUN",
+  "signing": "NOT RUN",
+  "shots": {
+    "walk-deck-start": {
+      "sha256": "d6df4f384ee64fd840242c94543f78a88fa3a70b2bbbc98ec16c45d56cba8939",
+      "s": [
+        3.6,
+        3.6
+      ],
+      "camera": null,
+      "wind": [
+        0,
+        1.4664999999999986
+      ]
+    },
+    "walk-ground-turn": {
+      "sha256": "6adf8a2ff92ddc8e47d4c446f3487bc8ff7394d1000d01bc35371ff31594b22c",
+      "s": [
+        3.6,
+        3.6
+      ],
+      "camera": [
+        -138.26337,
+        21.93415,
+        -157.86667
+      ],
+      "wind": [
+        13.716599999999962,
+        15.949899999999943
+      ]
+    },
+    "walk-deck-return": {
+      "sha256": "3a2e51411bb42884d1394c3de9f1fe22b149d9cfffcb8c00908f6c4b052a989c",
+      "s": [
+        3.6,
+        3.6
+      ],
+      "camera": [
+        -130.0816,
+        22.36934,
+        -147.07944
+      ],
+      "wind": [
+        28.333100000000115,
+        30.34970000000015
+      ]
+    }
+  },
+  "issues": [],
+  "browser": "158.0.8127.0",
+  "boot": {
+    "ready": "1",
+    "debug": "undefined",
+    "webgl": true,
+    "p": [
+      -130.16724,
+      20.19213,
+      -153.37395
+    ],
+    "branch": {
+      "m02.silver-ridge": {
+        "layer": "L0",
+        "oldCollidersUnchanged": 923,
+        "contacts": 3212,
+        "maxGroundErrorM": 0.00008026123035520527,
+        "newFloorAndSupportBodies": 26
+      },
+      "m02.tide-ledge": {
+        "layer": "L-2",
+        "oldCollidersUnchanged": 989,
+        "contacts": 286,
+        "maxGroundErrorM": 0,
+        "newFloorAndSupportBodies": 10
+      }
+    },
+    "rid": {
+      "newM": 136.14264479333158,
+      "seam": 90.47229083858596,
+      "newStop": "m02.ridge-link.saddle",
+      "terrainSeal": "d6458502a2cc6d5beee72635149c85ae9ff2fd7c9e6f1b4536bb0d6ad760d3df",
+      "bearing": [
+        {
+          "id": "m02.ridge-link.run.formation.spread.0",
+          "checks": 522,
+          "minEmbedM": 0.022144543826580043,
+          "maxEmbedM": 0.024832996428012843
+        },
+        {
+          "id": "m02.ridge-link.run.formation.spread.1",
+          "checks": 396,
+          "minEmbedM": 0.02359379351139068,
+          "maxEmbedM": 0.024228866100311275
+        }
+      ],
+      "closure": {
+        "faces": 8,
+        "rays": 48,
+        "driftM": 0.00000889599323272705
+      },
+      "stop": {
+        "id": "m02.ridge-link.saddle.limit",
+        "contact": [
+          0.20599928319454192,
+          0.2059992980957031
+        ],
+        "hit": 0.5514186024665833
+      },
+      "externalClosed": "m02.ridge-link.run.end"
+    },
+    "issues": []
+  },
+  "entry": {
+    "p": [
+      -130.16724,
+      20.19213,
+      -153.37395
+    ],
+    "ground": true,
+    "body": true,
+    "phase": "walk",
+    "station": "m02.east-meadow",
+    "stand": null,
+    "canopy": null,
+    "rid": {
+      "newM": 136.14264479333158,
+      "seam": 90.47229083858596,
+      "newStop": "m02.ridge-link.saddle",
+      "terrainSeal": "d6458502a2cc6d5beee72635149c85ae9ff2fd7c9e6f1b4536bb0d6ad760d3df",
+      "bearing": [
+        {
+          "id": "m02.ridge-link.run.formation.spread.0",
+          "checks": 522,
+          "minEmbedM": 0.022144543826580043,
+          "maxEmbedM": 0.024832996428012843
+        },
+        {
+          "id": "m02.ridge-link.run.formation.spread.1",
+          "checks": 396,
+          "minEmbedM": 0.02359379351139068,
+          "maxEmbedM": 0.024228866100311275
+        }
+      ],
+      "closure": {
+        "faces": 8,
+        "rays": 48,
+        "driftM": 0.00000889599323272705
+      },
+      "stop": {
+        "id": "m02.ridge-link.saddle.limit",
+        "contact": [
+          0.20599928319454192,
+          0.2059992980957031
+        ],
+        "hit": 0.5514186024665833
+      },
+      "externalClosed": "m02.ridge-link.run.end"
+    },
+    "branch": {
+      "m02.silver-ridge": {
+        "layer": "L0",
+        "oldCollidersUnchanged": 923,
+        "contacts": 3212,
+        "maxGroundErrorM": 0.00008026123035520527,
+        "newFloorAndSupportBodies": 26
+      },
+      "m02.tide-ledge": {
+        "layer": "L-2",
+        "oldCollidersUnchanged": 989,
+        "contacts": 286,
+        "maxGroundErrorM": 0,
+        "newFloorAndSupportBodies": 10
+      }
+    },
+    "seam": [
+      6,
+      0.0001097
+    ],
+    "checks": null,
+    "s": 3.6,
+    "speed": 0,
+    "owners": [
+      [
+        "m02.creekwind-south",
+        3.6,
+        0,
+        0
+      ],
+      [
+        "m02.jade-west-return",
+        34.70903610252798,
+        0,
+        0
+      ],
+      [
+        "m02.silver-ridge",
+        3.6,
+        0,
+        0
+      ],
+      [
+        "m02.tide-ledge",
+        1.8,
+        0,
+        0
+      ],
+      [
+        "m02.silver-foothills",
+        18.7177828459541,
+        0,
+        0
+      ]
+    ],
+    "active": "",
+    "board": false,
+    "blocker": null,
+    "anim": null,
+    "ready": "1",
+    "webgl": true,
+    "debug": "undefined"
+  },
+  "outbound": {
+    "p": [
+      -138.35387,
+      19.73216,
+      -164.30688
+    ],
+    "ground": true,
+    "body": true,
+    "phase": "walk",
+    "station": "m02.east-meadow",
+    "stand": {
+      "n": 734,
+      "miss": 0,
+      "wall": 0,
+      "noRay": 0,
+      "maxGapM": 0.043869724869728094,
+      "distanceM": 14.770728370376613,
+      "last": [
+        -138.35387,
+        19.73216,
+        -164.30688
+      ],
+      "ground": true,
+      "native": 75,
+      "facilities": 659
+    },
+    "canopy": {
+      "frames": 153,
+      "q": 0,
+      "matrices": 20,
+      "clock": 13.716599999999962,
+      "camera": [
+        -138.26337,
+        21.93415,
+        -157.86667
+      ],
+      "p": [
+        -138.2634,
+        19.75697,
+        -164.07547
+      ],
+      "forward": [
+        0,
+        -0.11475,
+        -0.99339
+      ],
+      "plants": [
+        [
+          15,
+          [
+            "far"
+          ],
+          [
+            [
+              "near",
+              0.2112,
+              7.2774
+            ],
+            [
+              "far",
+              0.2116,
+              6.6604
+            ]
+          ]
+        ],
+        [
+          33,
+          [
+            "far"
+          ],
+          [
+            [
+              "near",
+              0.0903,
+              29.2396
+            ],
+            [
+              "far",
+              0.0908,
+              29.5594
+            ]
+          ]
+        ],
+        [
+          51,
+          [
+            "far"
+          ],
+          [
+            [
+              "near",
+              0.2237,
+              29.2396
+            ],
+            [
+              "far",
+              0.2249,
+              29.5594
+            ]
+          ]
+        ],
+        [
+          90,
+          [
+            "near"
+          ],
+          [
+            [
+              "near",
+              0.2249,
+              30.4193
+            ],
+            [
+              "far",
+              0.2253,
+              29.8753
+            ]
+          ]
+        ],
+        [
+          214,
+          [
+            "near"
+          ],
+          [
+            [
+              "near",
+              0.1984,
+              31.8178
+            ],
+            [
+              "far",
+              0.1988,
+              31.2881
+            ]
+          ]
+        ]
+      ]
+    },
+    "rid": {
+      "newM": 136.14264479333158,
+      "seam": 90.47229083858596,
+      "newStop": "m02.ridge-link.saddle",
+      "terrainSeal": "d6458502a2cc6d5beee72635149c85ae9ff2fd7c9e6f1b4536bb0d6ad760d3df",
+      "bearing": [
+        {
+          "id": "m02.ridge-link.run.formation.spread.0",
+          "checks": 522,
+          "minEmbedM": 0.022144543826580043,
+          "maxEmbedM": 0.024832996428012843
+        },
+        {
+          "id": "m02.ridge-link.run.formation.spread.1",
+          "checks": 396,
+          "minEmbedM": 0.02359379351139068,
+          "maxEmbedM": 0.024228866100311275
+        }
+      ],
+      "closure": {
+        "faces": 8,
+        "rays": 48,
+        "driftM": 0.00000889599323272705
+      },
+      "stop": {
+        "id": "m02.ridge-link.saddle.limit",
+        "contact": [
+          0.20599928319454192,
+          0.2059992980957031
+        ],
+        "hit": 0.5514186024665833
+      },
+      "externalClosed": "m02.ridge-link.run.end"
+    },
+    "branch": {
+      "m02.silver-ridge": {
+        "layer": "L0",
+        "oldCollidersUnchanged": 923,
+        "contacts": 3212,
+        "maxGroundErrorM": 0.00008026123035520527,
+        "newFloorAndSupportBodies": 26
+      },
+      "m02.tide-ledge": {
+        "layer": "L-2",
+        "oldCollidersUnchanged": 989,
+        "contacts": 286,
+        "maxGroundErrorM": 0,
+        "newFloorAndSupportBodies": 10
+      }
+    },
+    "seam": [
+      6,
+      0.0001097
+    ],
+    "checks": null,
+    "s": 3.6,
+    "speed": 0,
+    "owners": [
+      [
+        "m02.creekwind-south",
+        3.6,
+        0,
+        0
+      ],
+      [
+        "m02.jade-west-return",
+        34.70903610252798,
+        0,
+        0
+      ],
+      [
+        "m02.silver-ridge",
+        3.6,
+        0,
+        0
+      ],
+      [
+        "m02.tide-ledge",
+        1.8,
+        0,
+        0
+      ],
+      [
+        "m02.silver-foothills",
+        18.7177828459541,
+        0,
+        0
+      ]
+    ],
+    "active": "",
+    "board": false,
+    "blocker": null,
+    "anim": null,
+    "ready": "1",
+    "webgl": true,
+    "debug": "undefined"
+  },
+  "roundtrip": {
+    "p": [
+      -130.01582,
+      20.19216,
+      -153.22229
+    ],
+    "ground": true,
+    "body": true,
+    "phase": "walk",
+    "station": "m02.east-meadow",
+    "stand": {
+      "n": 1477,
+      "miss": 0,
+      "wall": 0,
+      "noRay": 0,
+      "maxGapM": 0.043869724869728094,
+      "distanceM": 29.975559670143152,
+      "last": [
+        -130.01582,
+        20.19216,
+        -153.22229
+      ],
+      "ground": true,
+      "native": 149,
+      "facilities": 1328
+    },
+    "canopy": {
+      "frames": 306,
+      "q": 0,
+      "matrices": 20,
+      "clock": 28.333100000000115,
+      "camera": [
+        -130.0816,
+        22.36934,
+        -147.07944
+      ],
+      "p": [
+        -130.08144,
+        20.19217,
+        -153.28799
+      ],
+      "forward": [
+        0,
+        -0.11475,
+        -0.99339
+      ],
+      "plants": [
+        [
+          15,
+          [
+            "far"
+          ],
+          [
+            [
+              "near",
+              0.2112,
+              7.2774
+            ],
+            [
+              "far",
+              0.2116,
+              6.6604
+            ]
+          ]
+        ],
+        [
+          33,
+          [
+            "far"
+          ],
+          [
+            [
+              "near",
+              0.0903,
+              29.2396
+            ],
+            [
+              "far",
+              0.0908,
+              29.5594
+            ]
+          ]
+        ],
+        [
+          51,
+          [
+            "far"
+          ],
+          [
+            [
+              "near",
+              0.2237,
+              29.2396
+            ],
+            [
+              "far",
+              0.2249,
+              29.5594
+            ]
+          ]
+        ],
+        [
+          90,
+          [
+            "far"
+          ],
+          [
+            [
+              "near",
+              0.2249,
+              30.4193
+            ],
+            [
+              "far",
+              0.2253,
+              29.8753
+            ]
+          ]
+        ],
+        [
+          214,
+          [
+            "near"
+          ],
+          [
+            [
+              "near",
+              0.1984,
+              31.8178
+            ],
+            [
+              "far",
+              0.1988,
+              31.2881
+            ]
+          ]
+        ]
+      ]
+    },
+    "rid": {
+      "newM": 136.14264479333158,
+      "seam": 90.47229083858596,
+      "newStop": "m02.ridge-link.saddle",
+      "terrainSeal": "d6458502a2cc6d5beee72635149c85ae9ff2fd7c9e6f1b4536bb0d6ad760d3df",
+      "bearing": [
+        {
+          "id": "m02.ridge-link.run.formation.spread.0",
+          "checks": 522,
+          "minEmbedM": 0.022144543826580043,
+          "maxEmbedM": 0.024832996428012843
+        },
+        {
+          "id": "m02.ridge-link.run.formation.spread.1",
+          "checks": 396,
+          "minEmbedM": 0.02359379351139068,
+          "maxEmbedM": 0.024228866100311275
+        }
+      ],
+      "closure": {
+        "faces": 8,
+        "rays": 48,
+        "driftM": 0.00000889599323272705
+      },
+      "stop": {
+        "id": "m02.ridge-link.saddle.limit",
+        "contact": [
+          0.20599928319454192,
+          0.2059992980957031
+        ],
+        "hit": 0.5514186024665833
+      },
+      "externalClosed": "m02.ridge-link.run.end"
+    },
+    "branch": {
+      "m02.silver-ridge": {
+        "layer": "L0",
+        "oldCollidersUnchanged": 923,
+        "contacts": 3212,
+        "maxGroundErrorM": 0.00008026123035520527,
+        "newFloorAndSupportBodies": 26
+      },
+      "m02.tide-ledge": {
+        "layer": "L-2",
+        "oldCollidersUnchanged": 989,
+        "contacts": 286,
+        "maxGroundErrorM": 0,
+        "newFloorAndSupportBodies": 10
+      }
+    },
+    "seam": [
+      6,
+      0.0001097
+    ],
+    "checks": null,
+    "s": 3.6,
+    "speed": 0,
+    "owners": [
+      [
+        "m02.creekwind-south",
+        3.6,
+        0,
+        0
+      ],
+      [
+        "m02.jade-west-return",
+        34.70903610252798,
+        0,
+        0
+      ],
+      [
+        "m02.silver-ridge",
+        3.6,
+        0,
+        0
+      ],
+      [
+        "m02.tide-ledge",
+        1.8,
+        0,
+        0
+      ],
+      [
+        "m02.silver-foothills",
+        18.7177828459541,
+        0,
+        0
+      ]
+    ],
+    "active": "",
+    "board": false,
+    "blocker": null,
+    "anim": null,
+    "ready": "1",
+    "webgl": true,
+    "debug": "undefined"
+  },
+  "oldSlots": {
+    "unchanged": 13,
+    "newWrites": 10,
+    "only": "windstars.u01-g-ridge-saddle-joint-copy-v2."
+  }
+}

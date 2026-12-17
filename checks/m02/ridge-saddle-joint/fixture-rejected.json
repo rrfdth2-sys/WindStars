@@ -1,0 +1,109 @@
+{
+  "schema": "windstars.m02.ridge-saddle-joint-touch.v1",
+  "mode": "walk",
+  "status": "HOLD",
+  "build": {
+    "files": 91,
+    "bytes": 21492949,
+    "sha256": "6b79d9a36897a06ecc3724c27155692a9c9dc9f65e97dde5e343658adedb5159"
+  },
+  "source": {
+    "apron": "32f024af5749aa9751d05065fb2b28cab574cf993aa80e44ca30048e479d19fa",
+    "canopy": "e890806da8c0f6078d2f841f78d3ac1ee57c500daf0770e89755c2cd154c2b72",
+    "terrain": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+    "stock": "b5de759d07ade14caf8d92b6ad65337afbaf355716fd659b2b14836ff75a6ed7"
+  },
+  "script": "12794c871a919b5512d805fd08021f3d41c95a8b0e4392255d967ea45e182120",
+  "start": [
+    -130.16722871427476,
+    20.18,
+    -153.37394011026842
+  ],
+  "fixture": "4149cced926212ba9ecfc5841a904f26951b36d782302bf4ab7b826da3d209dc",
+  "viewport": {
+    "width": 844,
+    "height": 390
+  },
+  "pixelRatio": 0.6,
+  "release": "HOLD",
+  "android": "NOT RUN",
+  "signing": "NOT RUN",
+  "shots": {
+    "hold": {
+      "sha256": "2d68b844d0725af84830944c4c6ed8e4a7ba27790a02c6e5b51b02a7fa68a34c",
+      "s": [
+        null,
+        null
+      ],
+      "camera": null,
+      "wind": [
+        0,
+        0
+      ]
+    }
+  },
+  "issues": [
+    "Error: 存档保护 · 无法还原原位置，未改写进度\n    at ea (https://appassets.androidplatform.net/assets/index-DM7quu9K.js:871:10777)"
+  ],
+  "browser": "158.0.8127.0",
+  "boot": {
+    "debug": "undefined",
+    "webgl": true,
+    "p": [],
+    "branch": {
+      "m02.silver-ridge": {
+        "layer": "L0",
+        "oldCollidersUnchanged": 923,
+        "contacts": 3212,
+        "maxGroundErrorM": 0.00008026123035520527,
+        "newFloorAndSupportBodies": 26
+      },
+      "m02.tide-ledge": {
+        "layer": "L-2",
+        "oldCollidersUnchanged": 989,
+        "contacts": 286,
+        "maxGroundErrorM": 0,
+        "newFloorAndSupportBodies": 10
+      }
+    },
+    "rid": {
+      "newM": 136.14264479333158,
+      "seam": 90.47229083858596,
+      "newStop": "m02.ridge-link.saddle",
+      "terrainSeal": "d6458502a2cc6d5beee72635149c85ae9ff2fd7c9e6f1b4536bb0d6ad760d3df",
+      "bearing": [
+        {
+          "id": "m02.ridge-link.run.formation.spread.0",
+          "checks": 522,
+          "minEmbedM": 0.022144543826580043,
+          "maxEmbedM": 0.024832996428012843
+        },
+        {
+          "id": "m02.ridge-link.run.formation.spread.1",
+          "checks": 396,
+          "minEmbedM": 0.02359379351139068,
+          "maxEmbedM": 0.024228866100311275
+        }
+      ],
+      "closure": {
+        "faces": 8,
+        "rays": 48,
+        "driftM": 0.00000889599323272705
+      },
+      "stop": {
+        "id": "m02.ridge-link.saddle.limit",
+        "contact": [
+          0.20599928319454192,
+          0.2059992980957031
+        ],
+        "hit": 0.5514186024665833
+      },
+      "externalClosed": "m02.ridge-link.run.end"
+    },
+    "issues": [
+      "Error: 存档保护 · 无法还原原位置，未改写进度\n    at ea (https://appassets.androidplatform.net/assets/index-DM7quu9K.js:871:10777)"
+    ],
+    "loading": "加载失败 · Error: 存档保护 · 无法还原原位置，未改写进度"
+  },
+  "error": "The expression evaluated to a falsy value:\n\n  assert(boot.ready===\"1\"&&boot.debug===\"undefined\"&&boot.webgl&&loaded.has(\"scenery.glb\"))\n"
+}

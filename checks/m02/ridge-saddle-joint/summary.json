@@ -1,0 +1,128 @@
+{
+  "variant": "production Web only; both local Forge revisions are private opt-in",
+  "routeSource": "ce987757d1614483f9ab5bfb3b2e1a58fb045b00",
+  "isolatedInputs": [
+    "efa8418ada1c215dcbbfba2d5008484875fa2aa2",
+    "667266c0cd4706d1620c5515dd8e62053f18b04e"
+  ],
+  "addedTrackM": 0,
+  "addedStations": 0,
+  "addedLoops": 0,
+  "unchangedRailM": 520.3812577174562,
+  "unchangedStations": 16,
+  "protection": "Original surface / water / roads guarded by existing runtime seals; no changes to rails, stations, ground, old colliders or vegetation roots; only 9 apron rows and 20 render matrices.",
+  "walk": {
+    "status": "PASS production Web touch downhill and uphill, continuous native support",
+    "savedOldKeys": 13,
+    "distanceM": 29.975559670143152,
+    "movingKCC": 1477,
+    "groundMisses": 0,
+    "wallOrRay": 0,
+    "turnaroundNativeSamples": 75,
+    "camera": "Native mobile touch; a cold station fixture, not a new transport spawn; returns to unchanged station platform.",
+    "previousRunner": "cec412ea4d774f9ca73c445a24bc7796f77dec90f6a9d71eee6baac270547dc8",
+    "sourceDelta": "Photo diagnostic (only ride mode) added during walk. Foot path, controls, checks and used build unchanged."
+  },
+  "ride": {
+    "status": "PASS local production touch pass and near-view captures; image review separate",
+    "distanceM": 120.74195,
+    "ranges": {
+      "forest-gap": [
+        93.92266,
+        100.6904
+      ],
+      "pine-curve": [
+        115.3579,
+        121.14046
+      ]
+    },
+    "screenshots": "Captured while moving. Brackets are pre/post screenshot sampling, not claims that every frame in the interval is preserved. Visual review of both: nearby foliage remains, no tree crosses the rider silhouette in the captured views.",
+    "localMaxRunningHeadErrorM": 0.0007631381750106969,
+    "sameCar": true,
+    "unchangedOldSlots": 13,
+    "farDistanceM": 66.30092884806831,
+    "fullLap": "NOT RUN; unchanged earlier evidence rather than duplicated",
+    "newBoarding": "NOT RUN in this combined candidate; independent prior supported exit not claimed here"
+  },
+  "wind": {
+    "status": "Observed live foliage motion at fixed camera and current sampled weather. Not maximum wind, continuity across the switching instant, or Android.",
+    "source": "Same stock shader, unchanged geometry and lighting code.",
+    "clock": [
+      57.2164000000006,
+      58.93310000000063
+    ],
+    "sameCamera": [
+      -184.11184,
+      30.74231,
+      -214.89414
+    ],
+    "pixelMethod": "max channel abs(a-b)>8, nonuniform leaf silhouettes compared with a nearby static cliff; bounded numerical clearance was the previous isolated study, not a raster-inferred contact claim.",
+    "pixels": [
+      {
+        "region": "pine silhouette",
+        "cropXYXY": [
+          236,
+          40,
+          297,
+          96
+        ],
+        "count": 3416,
+        "above8": 560,
+        "above20": 368,
+        "max": 139
+      },
+      {
+        "region": "pink canopy",
+        "cropXYXY": [
+          190,
+          38,
+          243,
+          80
+        ],
+        "count": 2226,
+        "above8": 744,
+        "above20": 479,
+        "max": 81
+      },
+      {
+        "region": "static cliff control",
+        "cropXYXY": [
+          10,
+          50,
+          90,
+          121
+        ],
+        "count": 5680,
+        "above8": 0,
+        "above20": 0,
+        "max": 5
+      }
+    ]
+  },
+  "nextSurveyDirection": "Keep the true south-saddle cap closed. Study the southeast lee-side contour on the outgoing tangent for a new dry receiving shelf and ground-supported link; not a new attempt across the protected old Silver Foothills route. No excavation or mileage counted.",
+  "notRun": [
+    "Android",
+    "advanced weather / maximum wind",
+    "continuous stress test through LOD threshold",
+    "new connection to Silver Foothills",
+    "signing",
+    "release"
+  ],
+  "fileSha256": {
+    "build.json": "dceda5705b6cd6f2481a8da282e2ddbacaa215c8c2f9cc57b479c64eb7c40a8b",
+    "far-photo.png": "403d8734de3fae6165d47144a6abf756e3572982b292f631daf1622f218dc3ae",
+    "fixture-rejected.json": "6390564b4f3436535b273257e9f1f0d4962c96f703a7de5d2972ee13cb1c5ba1",
+    "fixture-rejected.png": "2d68b844d0725af84830944c4c6ed8e4a7ba27790a02c6e5b51b02a7fa68a34c",
+    "near-photo-wind-a.png": "778c8a566298a1a8713e4c64e8466e653bcec60af2847d410aae080248daef1d",
+    "near-photo-wind-b.png": "c4e30b936aaf9816cf1d027956e56f8c62346e7698ce6f3918c1e7807864375e",
+    "ride-forest-gap.png": "952b7eec98f4d38f76f59f4a1f1b9be60ba04b31b277287197243e02c3ee85c0",
+    "ride-photo.json": "f06d528b1c6832ff680d143c08d31fddcf6c3a3883f17931c6290da4415e4fef",
+    "ride-pine-curve.png": "46f1ba1f30d24d5c1df352b9f9fe9befb85a997fcd215a83dd33972524ca10ed",
+    "ride-post-clear.png": "282658e20a2e748914841732a44ba45d402356e803e1f4f00a34116e7ae99112",
+    "ride-trace.json.gz": "b2d5e4480a6e87d83ed26085350f3da4fd6176210b4d5acfd1ae46c9b72a6e06",
+    "walk-deck-return.png": "3a2e51411bb42884d1394c3de9f1fe22b149d9cfffcb8c00908f6c4b052a989c",
+    "walk-deck-start.png": "d6df4f384ee64fd840242c94543f78a88fa3a70b2bbbc98ec16c45d56cba8939",
+    "walk-ground-turn.png": "6adf8a2ff92ddc8e47d4c446f3487bc8ff7394d1000d01bc35371ff31594b22c",
+    "walk.json": "19ef275c2f613d72ae949bc15c506b323c24284e220e0f904f116c71388fc08c"
+  }
+}

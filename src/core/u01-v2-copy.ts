@@ -5,7 +5,8 @@
 import { localRailCandidateStorage } from "./m02-save-scope";
 import { MAX_SAVE, OLD, ORIGINAL, RESTORE, SLOT, SaveBook, type Location } from "./save";
 
-export const copyPrefix = import.meta.env?.VITE_WS_M02_RIDGE_LINK === "1"
+export const copyPrefix = import.meta.env?.VITE_WS_M02_RIDGE_SADDLE_TRIAL === "1"
+  ? "windstars.u01-g-ridge-saddle-joint-copy-v2." : import.meta.env?.VITE_WS_M02_RIDGE_LINK === "1"
   ? "windstars.u01-g-ridge-link-copy-v2." : import.meta.env?.VITE_WS_M02_RIDGE_WEST === "1"
   ? "windstars.u01-g-ridge-west-copy-v2." : import.meta.env?.VITE_WS_M02_DUAL_END_POCKETS === "1"
   ? "windstars.u01-g-dual-end-copy-v2." : import.meta.env?.VITE_WS_M02_MIRROR_TRUNK_SHORE === "1"

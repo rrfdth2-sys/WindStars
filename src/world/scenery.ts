@@ -684,5 +684,8 @@ export function scenery(scene: T.Scene, phys: Physics, collection: T.Object3D) {
         (level === 0 || level === (close ? 1 : 2));
     }
   };
-  return Object.assign(update, { clearance, riderSight });
+  const refreshBounds=()=>{
+    for(const cell of cells)cell.radius=cell.mesh.boundingSphere!.radius;
+  };
+  return Object.assign(update, { clearance, riderSight, refreshBounds });
 }

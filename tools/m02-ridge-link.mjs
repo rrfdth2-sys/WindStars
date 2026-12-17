@@ -165,5 +165,31 @@ for(const [path,obj,pretty] of [['studio/examples/m02/ridge-link.candidate.json'
  if(process.argv.includes('--emit'))write(path,bytes);else assert.equal(sha(read(path)),sha(bytes),'non-reproducible '+path);
  console.log(sha(bytes),path);
 }
+if(process.argv.includes("--apron")){
+ const transition={levelM:.24,blendEndM:1.8};
+ const revised=forge({...guide,deckTransition:transition},height);
+ assert.deepEqual(revised.approaches,works.approaches);
+ for(const [i,row] of revised.strips.entries())
+   if(row.kind!=="approach")assert.deepEqual(row,works.strips[i]);
+ const before=works.strips.find(x=>x.kind==="approach"),after=revised.strips.find(x=>x.kind==="approach");
+ const delta=[];
+ for(const [i,row] of after.rows.entries()){
+   const old=before.rows[i],copy=structuredClone(row);
+   for(const side of ["left","right"])copy[side][1]=old[side][1];
+   assert.deepEqual(copy,old);
+   if(row.left[1]!==old.left[1]){
+     assert(i>0&&i<=9&&row.left[1]>old.left[1]&&row.left[1]-old.left[1]<.022);
+     assert.equal(row.right[1]-old.right[1],row.left[1]-old.left[1]);
+     delta.push({i,y:row.left[1]});
+   }
+ }
+ assert.equal(delta.length,9);
+ const owner=sha(read("studio/examples/m02/ridge-link.candidate.json"));
+ const out="studio/examples/m02/ridge-link-apron.candidate.json";
+ const value=JSON.stringify({schema:"windstars.m02.saddle-apron.v1",owner,terrain,
+   stop:stop.id,strip:before.id,transition,delta},null,2)+"\n";
+ if(process.argv.includes("--emit-apron"))write(out,value);else assert.equal(read(out,"utf8"),value);
+ console.log(sha(value),out);
+}
 console.log(report.sha256,report.additionM,report.fullM,report.survey);
 }finally{await s.close();}

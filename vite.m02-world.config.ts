@@ -93,6 +93,12 @@ if(!["","1"].includes(ridgeLink)||ridgeLink&&(!ridgeWest||
    createHash("sha256").update(readFileSync("studio/examples/m02/ridge-link.candidate.json")).digest("hex")!=="d56f747bc5aaaae62b720e12dc212d2d62d108e5c8c6fba9d820e338d67a0584"||
    createHash("sha256").update(readFileSync("src/world/plots.json")).digest("hex")!=="668bf91d20cbac07bb8be8f83ac0a1e66d007adf24ed2c02a142b152d8b793fe"))
   throw Error("South saddle requires approved vegetation and the sealed private Ridge West build");
+const saddleJoint=process.env.WS_M02_RIDGE_SADDLE_TRIAL??"";
+if(!["","1"].includes(saddleJoint)||saddleJoint&&(!ridgeLink||
+  [["apron","32f024af5749aa9751d05065fb2b28cab574cf993aa80e44ca30048e479d19fa"],
+   ["canopy","e890806da8c0f6078d2f841f78d3ac1ee57c500daf0770e89755c2cd154c2b72"]].some(([id,sha])=>
+    createHash("sha256").update(readFileSync("studio/examples/m02/ridge-link-"+id+".candidate.json")).digest("hex")!==sha)))
+ throw Error("South Saddle combined test requires both exact candidate transforms");
 const silverWest=process.env.WS_M02_SILVER_WEST_POCKET??"";
 if(!["","1"].includes(silverWest)||silverWest&&(!joint||!dual||manualGLift||labS43||jadeBank||mirrorTrunk&&!dualEnd||
    process.env.WS_U01_G!=="1"||createHash("sha256")
@@ -224,6 +230,7 @@ export default defineConfig({
     'import.meta.env.VITE_WS_M02_MIRROR_TRUNK_SHORE':JSON.stringify(mirrorShore),
     'import.meta.env.VITE_WS_M02_DUAL_END_POCKETS':JSON.stringify(dualEnd),
     'import.meta.env.VITE_WS_M02_RIDGE_LINK':JSON.stringify(ridgeLink),
+    'import.meta.env.VITE_WS_M02_RIDGE_SADDLE_TRIAL':JSON.stringify(saddleJoint),
     'import.meta.env.VITE_WS_M02_RIDGE_WEST':JSON.stringify(ridgeWest),
     'import.meta.env.VITE_WS_M02_SILVER_WEST_POCKET':JSON.stringify(silverWest),
     'import.meta.env.VITE_WS_M02_MIRROR_TRUNK_POCKET':JSON.stringify(mirrorTrunk),

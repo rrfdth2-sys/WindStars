@@ -23,7 +23,11 @@ export async function receiveRidgeLink(host:BranchHost,west:typeof import("../..
  const survey=surveyM02TerrainWaterRoad(link.guard.grid,link.guard.hour,height,path,(x,z,h)=>waters.surface(x,z,h));
  if(survey.totalSamples!==link.guard.samples||await hash(survey.canonical)!==link.guard.sha256)
    throw Error("M02 south saddle road, water or terrain witness changed");
- const strips=link.strips as unknown as EarthStrip[];
+ let strips=link.strips as unknown as EarthStrip[];
+ if(import.meta.env.VITE_WS_M02_RIDGE_SADDLE_TRIAL==="1"){
+   const {fitSaddleApron}=await import("./m02-ridge-saddle-trial");
+   strips=fitSaddleApron(strips);
+ }
  const platform={id:stop.id,title:stop.title,sM:stop.sM+link.oldM,side:stop.platform.side,center:stop.platform.center} as unknown as WorldRailPlatform;
  return {map:link.map as unknown as RailRegionSpec,fullM:link.fullM,platform,strips,seat:spreadBearing(strips),
    verify:(service:M02ThroughService,all:EarthStrip[],supports:ReadonlySet<R.Collider>)=>{
