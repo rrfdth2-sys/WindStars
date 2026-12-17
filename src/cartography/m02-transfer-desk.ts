@@ -137,7 +137,7 @@ export function bindNativeTransferDesk(site:Site,native:Local,world:R.World,vehi
    if(prompt.cmd.kind==="dismount"?p.on!==prompt.cmd.vehicle:(p.on!==null||p.safePlatform!==true))return false;
    prompt.committed=true;return true;
  }
- return {start:(direction:TransferDirection)=>d.start(direction),step,confirm,snapshot,
+ return {start:(direction:TransferDirection)=>d.start(direction),startMineYard:d.startMineYard,step,confirm,snapshot,
    reset:(tick:number)=>{prompt=null;try{return d.reset(snapshot(tick),tick);}catch{return false;}},
    cancel:(takeover=false)=>{prompt=null;d.cancel(takeover);},
    state:d.state};

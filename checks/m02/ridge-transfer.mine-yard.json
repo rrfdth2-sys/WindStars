@@ -1,0 +1,92 @@
+{
+  "schema": "windstars.m02.mine-yard-native.v1",
+  "result": "PASS",
+  "scope": "isolated native automatic mine cart between storage and platform only; explicit operator seat feedback",
+  "topology": "2b89badf33f4f38dc165e7f09c6733f5a3566af595e674db9384129279876090",
+  "vehicle": "m02.ridge-tide.exchange.car.mine",
+  "legs": [
+    {
+      "zone": "platform",
+      "m": 16.886921427193272,
+      "steps": 640,
+      "point": [
+        -64.994737,
+        30.465897,
+        -201.941859
+      ]
+    },
+    {
+      "zone": "mine-store",
+      "m": 16.886921427193272,
+      "steps": 630,
+      "point": [
+        -62.797148,
+        30.465897,
+        -218.093377
+      ]
+    },
+    {
+      "zone": "platform",
+      "m": 16.886921427193272,
+      "steps": 630,
+      "point": [
+        -64.994737,
+        30.465897,
+        -201.941859
+      ]
+    },
+    {
+      "zone": "mine-store",
+      "m": 16.886921427193272,
+      "steps": 630,
+      "point": [
+        -62.797148,
+        30.465897,
+        -218.093377
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "action": "board",
+      "token": 1,
+      "manualTestInput": true
+    },
+    {
+      "action": "dismount",
+      "token": 2,
+      "manualTestInput": true
+    },
+    {
+      "action": "board",
+      "token": 3,
+      "manualTestInput": true
+    },
+    {
+      "action": "dismount",
+      "token": 4,
+      "manualTestInput": true
+    }
+  ],
+  "measurement": {
+    "continuousSteps": 2524,
+    "headChecks": 170500,
+    "shapeChecks": 42625,
+    "maxStepM": 0.036674436930581665,
+    "maxRemapM": 0.000007109196099674438,
+    "lastFault": null,
+    "totalM": 67.54768570877309
+  },
+  "guards": [
+    "cancel",
+    "manual eligible only if seated and stopped",
+    "physical obstruction in platform and mine storage",
+    "removal does not restart"
+  ],
+  "notRun": [
+    "Web or actual player avatar",
+    "mine shaft",
+    "Android",
+    "release"
+  ]
+}

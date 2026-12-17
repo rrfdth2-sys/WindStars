@@ -87,8 +87,14 @@ export type Command=
    from:BerthPose;to:BerthPose;throat:Throat;side:Side;zones:readonly ExchangeZone[]}
  |{kind:"dismount";vehicle:string;platform:"platform"}
  |{kind:"board";vehicle:string;platform:"platform"}
- |{kind:"complete";direction:TransferDirection};
-type Intention={direction:TransferDirection;step:number;id:number;moving:boolean;waitSince:number};
+ |{kind:"complete";direction:TransferDirection}
+ |{kind:"yard-complete";direction:MineYardDirection};
+type MineYardDirection="mine-to-platform"|"mine-to-store";
+const mineYard={
+ "mine-to-platform":[leg("mine","mine-store","east","store","platform")],
+ "mine-to-store":[leg("mine","platform","east","store","mine-store")],
+} as const;
+type Intention={yard?:MineYardDirection;direction:TransferDirection;step:number;id:number;moving:boolean;waitSince:number};
 export function createTransferDispatcher(raw:TransferContract,{maximumIdleTicks=900}={}){
  const c=checkTransferContract(raw);
  check(Number.isSafeInteger(maximumIdleTicks)&&maximumIdleTicks>=2,"watchdog interval");
@@ -131,6 +137,11 @@ export function createTransferDispatcher(raw:TransferContract,{maximumIdleTicks=
    if(!Object.hasOwn(itineraries,direction)||i||hold) return false;
    i={direction,step:0,id:++sequence,moving:false,waitSince:-1};return true;
  }
+ function startMineYard(yard:MineYardDirection){
+   if(c.scope!=="isolated-candidate"||!Object.hasOwn(mineYard,yard)||i||hold)return false;
+   i={yard,direction:yard==="mine-to-platform"?"to-mine":"to-surface",step:0,id:++sequence,moving:false,waitSince:-1};
+   return true;
+ }
  function cancel(toManual=false){
    hold=toManual?"manual-requested":"cancelled";manualRequested=toManual;
  }
@@ -148,7 +159,7 @@ export function createTransferDispatcher(raw:TransferContract,{maximumIdleTicks=
    if(hold)return brake(hold,h);
    if(!i)return {kind:"wait",reason:"idle"};
    if(i.waitSince<0)i.waitSince=tick;
-   const a=itineraries[i.direction][i.step];
+   const a=i.yard?mineYard[i.yard][0]:itineraries[i.direction][i.step];
    if(!a)throw Error("invalid dispatch stage");
    const v=h.vehicles[a.role],b=h.vehicles[other(a.role)],point=h.points[a.throat];
    const didArrive=parked(v,a.to),shaft=h.shaft;
@@ -162,6 +173,14 @@ export function createTransferDispatcher(raw:TransferContract,{maximumIdleTicks=
    if(didArrive){
      if(!i.moving)return brake("wrong-start-berth",h);
      if(!proved(point,a.side))return brake("lost-point-proof",h);
+     if(i.yard){
+       const yard=i.yard;
+       if(yard==="mine-to-platform"&&h.player.on!==v.id){
+         if(!h.player.safePlatform)return brake("transfer-platform-not-proved",h);
+         return {kind:"board",vehicle:v.id,platform:"platform"};
+       }
+       i=null;return {kind:"yard-complete",direction:yard};
+     }
      if(i.step===0&&(h.player.on!==null||!h.player.safePlatform))
        return {kind:"dismount",vehicle:v.id,platform:"platform"};
      if(i.step===2&&h.player.on!==v.id)
@@ -171,7 +190,8 @@ export function createTransferDispatcher(raw:TransferContract,{maximumIdleTicks=
      return {kind:"wait",reason:"handover-check-next-tick"};
    }
    if(!i.moving&&!parked(v,a.from))return brake("wrong-or-unseated-berth",h);
-   if(i.step===1||i.step===2){
+   if(i.yard==="mine-to-store"&&!i.moving&&h.player.on===v.id)return {kind:"dismount",vehicle:v.id,platform:"platform"};
+   if(i.yard||i.step===1||i.step===2){
      if(h.player.on!==null||!h.player.safePlatform)return brake("transfer-platform-not-proved",h);
    }else if(h.player.on!==v.id)return brake("rider-not-seated",h);
    if(!proved(point,a.side)){
@@ -193,5 +213,5 @@ export function createTransferDispatcher(raw:TransferContract,{maximumIdleTicks=
    return {kind:"run",intentId:i.id*4+i.step,tick,expiresAtTick:tick,vehicle:v.id,from:pose(a.role,a.from),
      to:pose(a.role,a.to),throat:a.throat,side:a.side,zones:a.zones};
  }
- return {start,cancel,reset,step,state:()=>({phase:hold?"hold":i?"working":"idle",hold,active:i?{...i}:null})};
+ return {start,startMineYard,cancel,reset,step,state:()=>({phase:hold?"hold":i?"working":"idle",hold,active:i?{...i}:null})};
 }
