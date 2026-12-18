@@ -1,3 +1,4 @@
+import {cruiseMinMps,railSpeedEnvelope,speedChoice} from "./m02-speed-choice";
 import {composeM02ConstructionPockets} from "./m02-combine-pockets";
 import type {MountedSilverWestPocket} from "./m02-silver-west-pocket";
 import type {MountedMirrorTrunkPocket} from "./m02-mirror-trunk-pocket";
@@ -475,8 +476,14 @@ export async function mountWorldRail(o:Props){
     if(turnout?.front&&turnout.choice.view().selected==="west"&&railS>=turnout.joinM-2.7)
       return [b0[0],turnout.testEndM];
     return turnout?[b0[0],turnout.choice.limitFor(railS,b0[1])]:b0;};
+  const originalLimitMps=o.pointDrive||shaft||turnout||sample||bank||trunk?1.15:railCartPreset.maxForwardMps;
+  // No preferences may override a shaft, lift, automatic lap or dispatcher.
+  const riderSpeedEnabled=import.meta.env.VITE_WS_M02_UNIFIED_RIDER_SPEED==="1"&&!shaft&&!lift&&!o.lap?.automatic;
+  let riderSpeedSelection:number|null=null;
   const shaftRuntime=shaft?.bind(query,()=>vehicle,()=>busy());
-  const vehicle:ReturnType<typeof createRailCart>=createRailCart(line,shaftRuntime?.probe??(turnout?turnout.ask:query),{fixedLane:"main",startM:railS,speedLimitMps:o.pointDrive||shaft||turnout||sample||bank||trunk?1.15:undefined,
+  const vehicle:ReturnType<typeof createRailCart>=createRailCart(line,shaftRuntime?.probe??(turnout?turnout.ask:query),{fixedLane:"main",startM:railS,speedLimitMps:originalLimitMps,
+    requestedSpeedMps:riderSpeedEnabled?(s,d,maximum)=>riderSpeedSelection===null||!mounted()?maximum:
+      Math.min(riderSpeedSelection,railSpeedEnvelope(lane,s,d,maximum)):undefined,
     scopedStop:()=>lift||sample||trunk?limit()[1]:stopControl.bounds().upper,
     localReverse:{minimum:()=>limit()[0],maxMps:reverseCapMps},endContinuous:true,reverseContinuous:!!o.pointDrive||!!lift||!!sample||!!bank});
   const driver=createHoldDriver(vehicle,shaftRuntime?(v,sign)=>shaftRuntime.probe(v.s,v.s+sign*.12,"main").blockerId===null:sample?(v,sign)=>{
@@ -502,6 +509,21 @@ export async function mountWorldRail(o:Props){
   controls.innerHTML='<output aria-live="off"></output><div><button data-m02="board" type="button">上车</button><button data-m02="forward" type="button">前进</button><button data-m02="back" type="button">后退</button><button data-m02="auto" type="button">自动前往</button><button data-m02="exit" type="button">下车</button></div>';
   document.body.append(controls);
   const output=controls.querySelector("output")!,key=(s:string)=>controls.querySelector<HTMLButtonElement>(`[data-m02="${s}"]`)!;
+  let riderSpeedLabel:HTMLLabelElement|null=null;
+  if(riderSpeedEnabled){
+    riderSpeedLabel=document.createElement("label");
+    riderSpeedLabel.dataset.m02SpeedPanel="1";riderSpeedLabel.hidden=true;
+    const slider=document.createElement("input");slider.type="range";slider.min=String(cruiseMinMps);slider.step=".05";
+    slider.max=String(originalLimitMps);slider.value=String(originalLimitMps);slider.dataset.m02="speed";
+    slider.setAttribute("aria-label","目标车速（米每秒）");
+    const read=document.createElement("span");read.textContent=originalLimitMps.toFixed(2)+" m/s";
+    riderSpeedLabel.append("目标车速 ",slider,read);output.after(riderSpeedLabel);
+    slider.oninput=()=>{
+      if(!mounted()||!o.uiAvailable())return;
+      riderSpeedSelection=speedChoice(slider.valueAsNumber,originalLimitMps,riderSpeedSelection??originalLimitMps);
+      read.textContent=riderSpeedSelection.toFixed(2)+" m/s";
+    };
+  }
   const chooser=document.createElement("div");chooser.dataset.m02Picker="true";chooser.hidden=true;controls.prepend(chooser);
   const button=(text:string,handler:()=>void)=>{
     const b=document.createElement("button");b.type="button";b.textContent=text;b.onclick=handler;chooser.append(b);return b;
@@ -861,6 +883,7 @@ export async function mountWorldRail(o:Props){
     controls.hidden=!visible;
     document.body.classList.toggle("m02-riding",busy()&&visible);
     key("board").hidden=!berth;
+    if(riderSpeedLabel)riderSpeedLabel.hidden=!mounted()||!visible;
     if(autoLap){const b=controls.querySelector<HTMLButtonElement>('[data-m02="one-lap"]');if(b)b.hidden=!mounted();}
     for(const id of ["forward","back","auto","exit"])key(id).hidden=!mounted()||id==="auto"&&!!sample&&!sample.west;
     if(pointsKey){

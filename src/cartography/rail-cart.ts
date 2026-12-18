@@ -14,9 +14,9 @@ export type RailStop="RUN"|"BERTH"|"BRAKE"|"EMERGENCY"|"OBSTACLE"|"QUERY_FAULT"|
 const clamp=(x:number,lo:number,hi:number)=>Math.max(lo,Math.min(hi,x));
 const approach=(x:number,y:number,max:number)=>x+clamp(y-x,-max,max);
 export function createRailCart(line:RailLine,query:RailProbe,{explicitChoice=false,fixedLane=null,startM=line.homeM,
-  speedLimitMps=railCartPreset.maxForwardMps,scopedStop,localReverse,endContinuous=false,reverseContinuous=false}:{
+  speedLimitMps=railCartPreset.maxForwardMps,scopedStop,localReverse,endContinuous=false,reverseContinuous=false,requestedSpeedMps}:{
   explicitChoice?:boolean;fixedLane?:RailBranch|null;startM?:number;speedLimitMps?:number;scopedStop?:()=>number|null;
-  endContinuous?:boolean;reverseContinuous?:boolean;localReverse?:{minimum:(s:number)=>number|null;maxMps:number};
+  endContinuous?:boolean;reverseContinuous?:boolean;requestedSpeedMps?:(s:number,direction:1|-1,authorityMps:number)=>number;localReverse?:{minimum:(s:number)=>number|null;maxMps:number};
 }={}) {
   const cfg=railCartPreset;
   let branch:RailBranch=fixedLane??"main", arm:RailOrder="brake", direction:1|-1=1;
@@ -86,7 +86,13 @@ export function createRailCart(line:RailLine,query:RailProbe,{explicitChoice=fal
       if(probeM>1e-6){const result=probe(s,s+sign*probeM);
        if(result.blockerId){gap=Math.max(0,result.freeM-.09);blocker=result.blockerId;}}
     }catch{freeze("QUERY_FAULT",null);return;}
-    const target=Math.min(max, Math.sqrt(2*1.12*gap), Math.max(.15,gap*1.30));
+    let requested=max;
+    if(requestedSpeedMps)try{
+      requested=requestedSpeedMps(s,direction,max);
+      if(!Number.isFinite(requested)||requested<=0)throw Error("rail: invalid requested speed");
+    }catch{freeze("QUERY_FAULT",null);return;}
+    // A player's speed preference can only reduce this tick's authority.
+    const target=Math.min(max,requested, Math.sqrt(2*1.12*gap), Math.max(.15,gap*1.30));
     const speed=Math.abs(v);
     const grade=-r.at(s).tangent[1]*cfg.gravityFeel;
     const stopClose=gap<=((endContinuous&&sign===1||reverseContinuous&&sign===-1)&&!blocker?1e-7:.024);
