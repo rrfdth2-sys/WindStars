@@ -1,0 +1,57 @@
+{
+  "status": "PASS_NATIVE_REAL_CAPSULE_FOOTPLATE_AND_EMPTY_RETURN",
+  "scope": "Real native Physics.move controlled one capsule from deck onto the stationary mine floor and back. Full mode also dispatches the same empty cart back to storage after successful retraction. No rider seat, loaded movement, production Web, or Android.",
+  "base": {
+    "files": 91,
+    "bytes": 26160350,
+    "sha256": "c6cb383b974737bb6cf0bfa284276e1c599ad8ba92752db846800f17a9c101af"
+  },
+  "walk": [
+    {
+      "name": "actual native capsule inbound",
+      "inbound": 1.4565271258492565,
+      "outbound": null,
+      "away": null
+    },
+    {
+      "name": "same actual capsule returned",
+      "inbound": null,
+      "outbound": 1.439719376725421,
+      "away": null
+    },
+    {
+      "name": "real capsule walked clear of guarded doorway",
+      "inbound": null,
+      "outbound": null,
+      "away": 0.26917933027965235
+    }
+  ],
+  "dock": {
+    "plateM": 0.8357032966310465,
+    "sameBodyAndTypeRestored": true,
+    "clearanceSamples": 33
+  },
+  "emptyTrips": [
+    {
+      "name": "mine-to-platform",
+      "terminal": "rider-confirmation",
+      "zone": "platform",
+      "metres": 16.886921427193272
+    },
+    {
+      "name": "mine-to-store",
+      "terminal": "yard-complete",
+      "zone": "mine-store",
+      "metres": 16.886921427193272
+    }
+  ],
+  "motion": {
+    "continuousSteps": 1264,
+    "headChecks": 85396,
+    "shapeChecks": 21349,
+    "maxStepM": 0.036674436930581665,
+    "maxRemapM": 0.000007109196099674438,
+    "lastFault": null,
+    "totalM": 33.773842854386544
+  }
+}

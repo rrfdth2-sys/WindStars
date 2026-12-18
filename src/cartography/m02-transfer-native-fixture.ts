@@ -169,10 +169,11 @@ export function mountIsolatedTransfer(scene:T.Scene,world:R.World,site:Site,r:Tr
     if(n<.92||d>.024)return null;
     return {errorM:Math.max(d,L.errorM,R0.errorM),normalY:Math.min(n,L.normalY,R0.normalY),name:physical.get(tread.collider.handle)!.id,bridged:true};
  };
- type Cabin={hull:R.Collider;closed:R.Shape;visual:T.Group;original:T.Mesh};
+ type Cabin={body:R.RigidBody;hull:R.Collider;closed:R.Shape;floorVisual:T.Mesh;rails:ReturnType<typeof place>[];original:T.Mesh};
  let board:{role:ExchangeRole;object:ReturnType<typeof place>;at:T.Vector3;rot:T.Quaternion;length:number;cabin?:Cabin}|null=null;
- // Opt-in native trial. Only the stationary cart's own shape changes; the
- // collider handle, rigid pose, full travel sweep and dispatch occupancy stay.
+ // Opt-in native trial. The cabin is already stopped at the interlocked dock.
+ // Hold its existing body fixed for ordinary grounded walking; retain its
+ // collider, rigid pose, conservative travel sweep and dispatch identity.
  function openMineCabin(car:Witness,f:ReturnType<typeof railFrame>,side:T.Vector3):Cabin{
    const unit=MINE_CART_PROFILE.cells[0],hull=car.c[0],closed=hull.shape;
    const pos=hull.translation(),rot=hull.rotation(),q=new Q(rot.x,rot.y,rot.z,rot.w);
@@ -188,19 +189,23 @@ export function mountIsolatedTransfer(scene:T.Scene,world:R.World,site:Site,r:Tr
     {center:[L/2-.045,ground+.23,0],size:[.09,.46,w]},
    ];
    check(ground+H/2>.08,"mine cabin floor geometry");
-   const vertices:number[]=[],indices:number[]=[],visual=new T.Group();
-   visual.position.set(pos.x,pos.y,pos.z);visual.quaternion.copy(q);
-   for(const {center,size} of data){
-     const g=new T.BoxGeometry(...size),a=g.getAttribute("position"),i=g.index!,base=vertices.length/3;
-     for(let j=0;j<a.count;j++)vertices.push(a.getX(j)+center[0],a.getY(j)+center[1],a.getZ(j)+center[2]);
-     for(let j=0;j<i.count;j++)indices.push(base+i.getX(j));
-     g.dispose();
-     const mesh=new T.Mesh(box,m(0x9b764f));mesh.position.set(...center);mesh.scale.set(...size);visual.add(mesh);
+   // Keep the walking sole a single convex body: triangle seams on the
+   // cabin floor can stop the player's kinematic capsule in both directions.
+   const [floor,...rim]=data,vertices:number[]=[];
+   for(const x of [-1,1])for(const y of [-1,1])for(const z of [-1,1]){
+      vertices.push(floor.center[0]+x*floor.size[0]/2,floor.center[1]+y*floor.size[1]/2,floor.center[2]+z*floor.size[2]/2);
    }
-   visual.name=r.id+".mine-open-cabin";
-   hull.setShape(new R.TriMesh(new Float32Array(vertices),new Uint32Array(indices)));
-   group.add(visual);car.shell[0].visible=false;
-   return {hull,closed,visual,original:car.shell[0]};
+   const body=car.group[0];
+   check(body.bodyType()===R.RigidBodyType.KinematicPositionBased,"expected ordinary mine motion body at dock");
+   body.setBodyType(R.RigidBodyType.Fixed,true);
+   hull.setShape(new R.ConvexPolyhedron(new Float32Array(vertices)));
+   const wp=(p:RailVec)=>new V(...p).applyQuaternion(q).add(new V(pos.x,pos.y,pos.z));
+   const floorVisual=new T.Mesh(box,m(0x9b764f));
+   floorVisual.name=r.id+".mine-open-cabin.floor";floorVisual.position.copy(wp(floor.center));
+   floorVisual.quaternion.copy(q);floorVisual.scale.set(...floor.size);group.add(floorVisual);
+   const rails=rim.map(({center,size},i)=>place(r.id+".mine-open-cabin.rail."+i,"mine-cabin-railing",0x9b764f,wp(center),q,size));
+   car.shell[0].visible=false;
+   return {body,hull,closed,floorVisual,rails,original:car.shell[0]};
  }
  function openBoarding(role:ExchangeRole,p:Pose,facing:1|-1){
    const car=travel[role];
@@ -235,10 +240,15 @@ export function mountIsolatedTransfer(scene:T.Scene,world:R.World,site:Site,r:Tr
      undefined,undefined,undefined,undefined,c=>actorHandles.has(c.handle)&&c.isEnabled()&&!c.isSensor());
    if(hit)return false;
    if(board.cabin){
-     const {hull,closed,visual,original}=board.cabin;
+     const {body,hull,closed,floorVisual,rails,original}=board.cabin;
      if(world.intersectionWithShape(hull.translation(),hull.rotation(),closed,
         undefined,undefined,undefined,undefined,c=>actorHandles.has(c.handle)&&c.isEnabled()&&!c.isSensor()))return false;
-     hull.setShape(closed);group.remove(visual);original.visible=true;
+     hull.setShape(closed);
+     const park=body.translation(),facing=body.rotation();
+     body.setBodyType(R.RigidBodyType.KinematicPositionBased,true);
+     body.setNextKinematicTranslation(park);body.setNextKinematicRotation(facing);
+     group.remove(floorVisual);original.visible=true;
+     for(const {mesh,c} of rails){group.remove(mesh);physical.delete(c.handle);world.removeCollider(c,true);}
    }
    group.remove(board.object.mesh);physical.delete(board.object.c.handle);world.removeCollider(board.object.c,true);
    const role=board.role;board=null;
