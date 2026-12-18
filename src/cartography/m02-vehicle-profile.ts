@@ -50,6 +50,16 @@ export const SURFACE_PASSENGER_PROFILE = {
    doors:[{id:"left",anchorM:[0,.56,-.88],side:-1},{id:"right",anchorM:[0,.56,.88],side:1}]},
  ],
 } as const satisfies RailVehicleProfile;
+export const ROOMIER_SURFACE_PASSENGER_PROFILE:RailVehicleProfile={
+ ...SURFACE_PASSENGER_PROFILE,
+ motion:{...SURFACE_PASSENGER_PROFILE.motion,lengthM:9.372,widthM:2.4992,occupiedHalfM:5.54},
+ lengthM:9.372,halfLongM:5.54,halfSweepM:1.65,topSweepAboveRailM:3.18,
+ cells:SURFACE_PASSENGER_PROFILE.cells.map(b=>b.id==="coach"?{
+  ...b,centerSM:-2.486,lengthM:5.412,widthM:2.4992,topAboveRailM:3.00,
+  doors:b.doors.map(d=>({...d,anchorM:[0,.56,d.side*1.2496]})),
+ }:b),
+};
+export const activePassengerProfile=import.meta.env.VITE_WS_M02_COACH_ROOM==="1"?ROOMIER_SURFACE_PASSENGER_PROFILE:SURFACE_PASSENGER_PROFILE;
 const checked=(p:RailVehicleProfile):RailVehicleProfile=>{
  Object.freeze(p.motion);Object.freeze(p.places);
  for(const body of p.cells){
