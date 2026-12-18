@@ -506,7 +506,9 @@ export async function mountWorldRail(o:Props){
   const mounted=()=>phase==="ride";
   const busy=()=>phase!=="walk";
   const controls=document.createElement("section");if(o.combined)controls.hidden=true;else controls.id="m02-rail-controls";
-  controls.innerHTML='<output aria-live="off"></output><div><button data-m02="board" type="button">上车</button><button data-m02="forward" type="button">前进</button><button data-m02="back" type="button">后退</button><button data-m02="auto" type="button">自动前往</button><button data-m02="exit" type="button">下车</button></div>';
+  controls.classList.add("m02-transport-panel");
+  controls.setAttribute("aria-label","铁路乘车控制");
+  controls.innerHTML='<output aria-live="off"></output><div data-m02-actions><button data-m02="board" type="button">上车</button><button data-m02="forward" type="button" aria-label="按住前进">前进</button><button data-m02="back" type="button" aria-label="按住后退">后退</button><button data-m02="auto" type="button">自动前往</button><button data-m02="exit" type="button">下车</button></div>';
   document.body.append(controls);
   const output=controls.querySelector("output")!,key=(s:string)=>controls.querySelector<HTMLButtonElement>(`[data-m02="${s}"]`)!;
   let riderSpeedLabel:HTMLLabelElement|null=null;

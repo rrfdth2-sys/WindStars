@@ -8,10 +8,12 @@ import { bodyById } from "./water/catalog";
 import { cellAt, underground } from "./cells";
 import { layout } from "./layout";
 import { studies } from "./active";
+import {mineLanternBatch,solidLanternProbe} from "./miner-lanterns";
 
 // Only dress the surveyed rooms. A clean Studio draft does not inherit props
 // or colliders from a room it does not contain.
 export function galleries(scene: T.Scene, phys: Physics) {
+  const lamps=mineLanternBatch();
   const gold = 0xf7bb69,
     iron = 0x283f61,
     jade = 0x358189;
@@ -59,17 +61,9 @@ export function galleries(scene: T.Scene, phys: Physics) {
         8,
       );
     }
-    for (let j = 0; j < 5; j++) {
-      const a = 1.257 * j;
-      mesh(
-        scene,
-        jewel,
-        c,
-        x + Math.cos(a) * r,
-        y + 1.88,
-        z + Math.sin(a) * r,
-      ).scale.set(0.08, 0.49, 0.08);
-    }
+    // Two opposed caged lamps give the same column readable fixtures,
+    // without ringed rows of glowing diamonds. Column collision is unchanged.
+    for(const side of [-1,1])lamps.at(x,y+1.88,z+side*(r+.12),{warm:c!==aqua,yaw:side>0?0:Math.PI});
     glow(scene, x, y + 1.8, z, 2.4, c === aqua ? 0x51ffff : 0xffae51, 0.57);
   }
   const has = (id: string, x: number, z: number) => cellAt(x, z)?.id === id;
@@ -124,8 +118,7 @@ export function galleries(scene: T.Scene, phys: Physics) {
         ],
         0.055,
       );
-      const meshLight = mesh(scene, jewel, ochre, -113 + dx, 4.86, -54);
-      meshLight.scale.set(0.17, 0.43, 0.17);
+      lamps.at(-113+dx,4.86,-54,{scale:1.15});
     }
   }
   if (has("drowned-river", -84, -178)) {
@@ -176,11 +169,7 @@ export function galleries(scene: T.Scene, phys: Physics) {
         const z = -170.5 - j * 2.9;
         const h = cellAt(-84, z)!.floor(-84, z);
         const x = -84 + s * 3.36;
-        mesh(scene, jewel, j % 2 ? aqua : ochre, x, h + 0.83, z).scale.set(
-          0.32,
-          1.3,
-          0.31,
-        );
+        lamps.at(x,h+.86,z,{warm:j%2===0,scale:1.32,yaw:s>0?-Math.PI/2:Math.PI/2});
         glow(scene, x, h + 0.94, z, 2.7, 0x70defe, 0.54);
       }
     }
@@ -205,9 +194,10 @@ export function galleries(scene: T.Scene, phys: Physics) {
     for (let j = 0; j < 11; j++) {
       const x = -113 + j * 3.1;
       block(x, -25.95, -206.48, 2.34, 0.11, 0.24, gold);
-      mesh(scene, jewel, ochre, x, -24.47, -206.54).scale.set(0.43, 1.44, 0.39);
+      lamps.at(x,-24.47,-206.37,{scale:1.38});
     }
   }
+  lamps.mount(scene,solidLanternProbe(phys));
 }
 const cues: Record<string, string> = {
   "prism-atrium": "西 辉晶洞 · 南 蕨林出口 · 东 矿梯",

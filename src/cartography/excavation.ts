@@ -12,8 +12,10 @@ import { cells, cellAt, openJoin } from "./cells";
 import { height } from "../land";
 import { cyl, glow, mesh, group } from "../art";
 import type { Physics } from "../physics";
+import {mineLanternBatch,solidLanternProbe} from "./miner-lanterns";
 export function excavation(scene: T.Scene, phys: Physics) {
   if (!cells.size) return;
+  const lamps=mineLanternBatch();
   const plan = studies[0]?.caveStudy,
     geology = plan?.beds.length ? shapeRock(plan, studies[0].features) : undefined,
     regional = plan?.regional ? sculptExisting(plan.regional,plan.seed) : undefined;
@@ -178,16 +180,7 @@ export function excavation(scene: T.Scene, phys: Physics) {
         cyl(o, 0x324963, 0, cell.height * 0.5, 0, 0.17, 0.23, cell.height, 8);
         for (const h of [0.3, 1.58, cell.height - 0.25])
           cyl(o, 0xe3b466, 0, h, 0, 0.26, 0.26, 0.12, 8);
-        mesh(
-          o,
-          new T.OctahedronGeometry(0.18),
-          new T.MeshBasicMaterial({
-            color: cell.layer === "L-1" ? 0x68faff : 0xffbd75,
-          }),
-          -dx * 0.22,
-          1.9,
-          -dz * 0.22,
-        ).scale.y = 1.65;
+        lamps.at(u-dx*.23,y+1.9,v-dz*.23,{warm:cell.layer!=="L-1",yaw:Math.atan2(-dx,-dz)});
         glow(
           o,
           -dx * 0.3,
@@ -221,5 +214,6 @@ export function excavation(scene: T.Scene, phys: Physics) {
   }
   surface.name = "network/rock";
   phys.shell(pos, idx, 0);
+  lamps.mount(scene,solidLanternProbe(phys));
   if (geology && plan) return mountRock(scene, phys, geology.finish(), plan);
 }
