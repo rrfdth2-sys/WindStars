@@ -3,13 +3,15 @@
 import {mountM02Landscape as baseLandscape,openM02WorldRail as creekwind} from "./m02-world-through-entry";
 import {openM02WorldRail as jade} from "./m02-jade-south-entry";
 import {bindM02Maps} from "./m02-atlas-mount";
+import type {CandidateGroundBake} from "./m02-world-entry";
 const manual=import.meta.env.VITE_WS_U01_G_MANUAL_LIFT==="1";
 const shaft=!!import.meta.env.VITE_WS_M02_SHAFT_PIN;
 
-export async function mountM02Landscape(){
+export async function mountM02Landscape(isolatedBake?:CandidateGroundBake){
+ if(isolatedBake&&import.meta.env.VITE_WS_M02_UNIFIED!=="1")throw Error("Cannot install extra ground outside the unified candidate");
  if(import.meta.env.VITE_WS_M02_UNIFIED==="1"){
    if(!manual||!shaft)throw Error("M02 unified sources missing");
-   await (await import("./m02-loaded-field-preview")).mountM02Landscape();
+   await (await import("./m02-loaded-field-preview")).mountM02Landscape(isolatedBake);
    await (await import("./m02-shaft-landscape")).prepareWebShaft();
  }else if(manual)await (await import("./m02-loaded-field-preview")).mountM02Landscape();
  else{

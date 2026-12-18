@@ -1,0 +1,66 @@
+{
+  "schema": "windstars.forge.transfer-site.v1",
+  "source": {
+    "ref": "956b3e4f2dd5d075814fac5ee84b05275547cedb",
+    "terrain": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+    "originalStop": "m02.silver-ridge.a",
+    "mineLead": "m02.ridge-tide.high",
+    "shaft": "m02.ridge-tide.shaft"
+  },
+  "id": "m02.ridge-tide.exchange",
+  "title": "银岭换乘站",
+  "takeoffM": 58.4,
+  "lead": {
+    "radiusM": 10.7,
+    "angleDeg": 63,
+    "straightM": 11,
+    "riseM": 0
+  },
+  "platform": {
+    "lengthM": 10,
+    "runM": 16,
+    "widthM": 2.6,
+    "offsetM": 2.7,
+    "side": 1
+  },
+  "storage": {
+    "passenger": {
+      "radiusM": 12.6,
+      "angleDeg": -31,
+      "straightM": 14.6
+    },
+    "mine": {
+      "radiusM": 8,
+      "angleDeg": -35,
+      "straightM": 8
+    }
+  },
+  "surfaceLeadM": 17.4,
+  "vehicles": {
+    "passenger": {
+      "id": "m02.ridge-tide.exchange.car.passenger",
+      "lengthM": 8.36,
+      "halfWidthM": 1.28,
+      "halfLengthM": 4.52,
+      "heightM": 2.6,
+      "stopMarginM": 2.6,
+      "sillAboveHeadM": 0.56,
+      "doorOffsetM": -1.98
+    },
+    "mine": {
+      "id": "m02.ridge-tide.exchange.car.mine",
+      "lengthM": 2.4,
+      "halfWidthM": 1.145,
+      "halfLengthM": 1.7,
+      "heightM": 2.354,
+      "stopMarginM": 2.3,
+      "sillAboveHeadM": 0.26,
+      "doorOffsetM": 0
+    }
+  },
+  "vehicleProfileSource": "99254c9fc2cedd92de4b39cfb5fd8ee33ce1917f",
+  "surfaceLanding": {
+    "transitionM": 6.2,
+    "fallM": 0.31
+  }
+}
