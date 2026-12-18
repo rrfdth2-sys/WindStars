@@ -1,0 +1,215 @@
+/** Render+cold Rapier assembly for the isolated transfer candidate. No registration in the main game. */
+import R from "@dimforge/rapier3d-compat";
+import * as T from "three";
+import type {buildTransferSite,TransferSiteRecipe} from "../../studio/forge/m02-transfer-site";
+import type {forgeTransferCivils} from "../../studio/forge/m02-transfer-civils";
+import type {RailLine,RailVec} from "./rail-line";
+import {railFrame,railHeadTopM} from "./rail-volume";
+import {mountRailTrack,type RailPart} from "./rail-fixed-track";
+import {MINE_CART_PROFILE,SURFACE_PASSENGER_PROFILE} from "./m02-vehicle-profile";
+import {createM02PassengerPreview} from "./m02-passenger-preview";
+import {createS43Carrier} from "./m02-s43-carrier";
+import type {ExchangeRole,Side} from "./m02-transfer-dispatch";
+type Lane=RailLine["routes"]["main"];
+type Site=ReturnType<typeof buildTransferSite>;
+type Works=ReturnType<typeof forgeTransferCivils>;
+type Pose=ReturnType<Lane["at"]>;
+export const transferVehicleProfiles={passenger:SURFACE_PASSENGER_PROFILE,mine:MINE_CART_PROFILE} as const;
+const V=T.Vector3,Q=T.Quaternion;
+const up=new V(0,1,0), down=new V(0,-1,0);
+function check(c:unknown,msg:string):asserts c{if(!c)throw Error("M02 transfer physical: "+msg)}
+function reverse(p:Pose):Pose{return {...p,tangent:p.tangent.map(f=>-f) as unknown as RailVec,bankRad:-p.bankRad}}
+export function mountIsolatedTransfer(scene:T.Scene,world:R.World,site:Site,r:TransferSiteRecipe,works:Works,locomotive?:T.Object3D,externalTerrain=false){
+ const group=new T.Group();group.name=r.id+".physical-lab";scene.add(group);
+ const s43Scene=new T.Scene();group.add(s43Scene);
+ const mat=new Map<number,T.MeshLambertMaterial>();
+ const box=new T.BoxGeometry(1,1,1),m=(c:number)=>{let l=mat.get(c);if(!l)mat.set(c,l=new T.MeshLambertMaterial({color:c}));return l};
+ const physical=new Map<number,{id:string;group:string}>();
+ const norm=(p:RailVec)=>new V(...p).normalize();
+ function frame(f:RailVec):T.Quaternion{const x=norm(f),z=x.clone().cross(up).normalize();return new Q().setFromRotationMatrix(new T.Matrix4().makeBasis(x,z.clone().cross(x),z))}
+ function place(id:string,tag:string,color:number,p:T.Vector3,q:T.Quaternion,size:RailVec, movable?:R.RigidBody){
+   const mesh=new T.Mesh(box,m(color));mesh.scale.set(...size);mesh.position.copy(p);mesh.quaternion.copy(q);mesh.name=id;group.add(mesh);
+   const c=R.ColliderDesc.cuboid(size[0]/2,size[1]/2,size[2]/2);
+   if(!movable)c.setTranslation(...p.toArray()).setRotation(q);
+   const coll=world.createCollider(c,movable);
+   physical.set(coll.handle,{id,group:tag});
+   return {c:coll,mesh};
+ }
+ const terrainV=new Float32Array(works.nodes.flat()),terrainF=new Uint32Array(works.faces);
+ const geom=new T.BufferGeometry();geom.setAttribute("position",new T.BufferAttribute(terrainV,3));geom.setIndex(new T.BufferAttribute(terrainF,1));geom.computeVertexNormals();
+ const ground=new T.Mesh(geom,m(0x7a875c));ground.name=r.id+".terrain";if(!externalTerrain)group.add(ground);
+ // Original Physics already streams the shared terrain in a world mount.
+ const soil=externalTerrain?null:world.createCollider(R.ColliderDesc.trimesh(terrainV,terrainF));
+ if(soil)physical.set(soil.handle,{id:ground.name,group:"soil"});
+ const materials={deck:0x826049,walk:0x9c8d63,stringer:0x654a36,pier:0x747c79,bumper:0xb56c44};
+ for(const b of works.solids)place(b.id,b.kind,materials[b.kind],new V(...b.center),frame(b.forward),b.size);
+ const joinView=(a:Lane,b:Lane,revA=false,revB=false):Lane=>{
+    const lengthM=a.lengthM+b.lengthM;
+    return {...a,lengthM,berthM:lengthM,at(s){
+      if(s<a.lengthM){const p=a.at(revA?a.lengthM-s:s);return revA?reverse(p):p;}
+      const t=s-a.lengthM,p=b.at(revB?b.lengthM-t:t);return revB?reverse(p):p;
+    }};
+ };
+ const modes={
+   donor:{old:site.old,at:r.takeoffM,branch:site.lanes.lead.lane},
+   west:{old:joinView(site.lanes.common.lane,site.lanes.lead.lane,true,true),at:site.lengths.common,branch:site.lanes.store.lane},
+   east:{old:joinView(site.lanes.common.lane,site.lanes.surface.lane),at:site.lengths.common,branch:site.lanes.mineStore.lane}
+ };
+ const keys=["donor","west","east"] as const; type Key=typeof keys[number];
+ const points=Object.fromEntries(keys.map(id=>{
+    const q=modes[id],name=r.id+".points."+id;
+    return [id,createS43Carrier({world,scene:s43Scene,old:q.old,branch:q.branch,startM:q.at,id:name,
+      prefix:name+".",vehicleId:r.id+".local-shunting",bothArms:true,segments:71}).carriers().engage()];
+ })) as Record<Key,ReturnType<ReturnType<ReturnType<typeof createS43Carrier>["carriers"]>["engage"]>>;
+ const names=Object.keys(points) as Key[];
+ for(const id of names){
+   for(const row of points[id].rows)physical.set(row.c.handle,{id:r.id+".native."+id,group:"steel"});
+   physical.set(points[id].pin.handle,{id:r.id+".lock."+id,group:"point-pin"});
+ }
+ /** Mechanisms occupy the real five metre slot. Splitting uses the original
+  * compiled arc length only, so no coincident invisible rail is left behind. */
+ function slice(l:Lane,a:number,b:number,tag:string):Lane{
+   check(a>=0&&a<b&&b<=l.lengthM+1e-8,"invalid rail interval "+tag);
+   let len=0;
+   const ed=l.edges.filter(e=>e.s0<b&&e.s1>a).map((e,i)=>{
+     const from=Math.max(e.s0,a),to=Math.min(e.s1,b),s0=len,d=to-from;len+=d;
+     return {...e,id:e.id+"."+tag+"."+i,s0,s1:len,lengthM:d,at(s:number){return e.at(s+from-e.s0)}};
+   });
+   return {...l,edges:ed,lengthM:len,berthM:len,at(s){return l.at(a+s)}};
+ }
+ const outer=[
+   slice(site.old,r.takeoffM-10.5,r.takeoffM,"approach"),
+   slice(site.old,r.takeoffM+5,r.takeoffM+11,"old-exit"),
+   slice(site.lanes.lead.lane,5,site.lengths.lead-5,"transfer"),
+   site.lanes.common.lane,slice(site.lanes.surface.lane,5,site.lengths.surface,"surface"),
+   slice(site.lanes.store.lane,5,site.lengths.store,"pstore"),
+   slice(site.lanes.mineStore.lane,5,site.lengths.mineStore,"mstore"),
+ ];
+ const base=site.lanes.common.lane;
+ const line:RailLine={schema:"windstars.rail.gameplay.v1",id:r.id,gaugeM:1.06,maxGrade:.16,
+    switchM:0,homeM:0,routes:{main:base,siding:base}};
+ mountRailTrack(line,outer.filter(a=>a!==base),()=>false,true,null,(p:RailPart)=>{
+    place(p.id,p.kind,p.color,p.position,p.rotation,p.size);
+ },group);
+
+ type Witness={role:ExchangeRole;group:R.RigidBody[];c:R.Collider[];shell:T.Mesh[];
+   position:RailVec;facing:1|-1;stationary:boolean};
+ const travel:Record<ExchangeRole,Witness>=Object.create(null);
+ const passengerVisual=createM02PassengerPreview(locomotive);
+ group.add(passengerVisual.root);
+ function initial(role:ExchangeRole,f:Pose,facing:1|-1){
+   check(!travel[role],"duplicate stable vehicle");
+   const parts=transferVehicleProfiles[role].cells.map(x=>({a:x.centerSM*facing,length:x.lengthM,width:x.widthM,
+       height:x.topAboveRailM-x.bottomAboveRailM,bottom:x.bottomAboveRailM}));
+   if(role==="passenger"){
+     const raw=facing===1?f:reverse(f);
+     passengerVisual.pose(0,0,s=>({...raw,position:raw.position.map((p,i)=>p+raw.tangent[i]*s) as unknown as RailVec}));
+   }
+   const bodies:R.RigidBody[]=[],colls:R.Collider[]=[],shells:T.Mesh[]=[];
+   for(const [i,p] of parts.entries()){
+      const F=railFrame(f),H=F.p.clone().addScaledVector(F.f,p.a).addScaledVector(F.u,railHeadTopM+p.bottom+p.height/2);
+      const q=frame(f.tangent),b=world.createRigidBody(R.RigidBodyDesc.kinematicPositionBased().setTranslation(...H.toArray()).setRotation(q));
+      const object=place(r.vehicles[role].id+".body."+i,"vehicle",role==="mine"?0x9b764f:0x315a57,H,q,[p.length,p.height,p.width],b);
+      if(role==="passenger")object.mesh.visible=false;
+      bodies.push(b);colls.push(object.c);shells.push(object.mesh);
+   }
+   travel[role]={role,group:bodies,c:colls,shell:shells,position:f.position,facing,stationary:true};
+   return travel[role];
+ }
+ const occupied=(id:Key)=>{
+   const q=modes[id],found=new Set<R.Collider>();
+   for(const [l,o] of [[q.old,q.at],[q.branch,0]] as const)for(let s=0;s<5.01;s+=.22){
+      const f=railFrame(l.at(o+s));
+      const seen=world.intersectionWithShape(f.p.clone().addScaledVector(f.u,.70),f.q,new R.Cuboid(.23,.9,1.38),
+       undefined,undefined,undefined,undefined,c=>physical.get(c.handle)?.group==="vehicle");
+      if(seen)found.add(seen);
+   }
+   return [...found];
+ };
+ function feedback(id:Key){
+   const h=points[id].observe(),m={main:"through",west:"store"} as const;
+   return {valid:true,moving:h.moving,set:h.seated?m[h.seated]:null,blade:h.seated?m[h.seated]:null,pin:h.locked?m[h.locked]:null,
+     runningHeadProved:h.railProved,occupied:occupied(id).map(x=>physical.get(x.handle)!.id),stage:points[id].stage};
+ }
+ let tick=0;
+ function prepareFixed(h:number){
+   check(Number.isFinite(h)&&h>0&&h<=1/30,"native fixed tick");
+   const any=travel.mine?.c[0]??travel.passenger?.c[0];check(any,"vehicles are not mounted");
+   for(const id of keys){
+     const blocks=occupied(id);
+     points[id].update(h,{s:0,v:0,arm:"brake",body:blocks[0]??any});
+   }
+   tick++;
+ }
+ function fixed(h:number){prepareFixed(h);world.timestep=h;world.step();}
+ function request(id:Key,value:Side){
+   if(occupied(id).length)return false;
+   const p=feedback(id);return !p.moving&&p.set===value&&p.pin===value&&p.runningHeadProved||
+     points[id].nativeThrow(value==="store"?"west":"main");
+ }
+ const head=(f:Pose,hand:number)=>{
+    const I=railFrame(f),p=I.p.clone().addScaledVector(I.right,hand*.53).addScaledVector(I.u,.39),dir=I.u.clone().negate();
+    const filter=(c:R.Collider)=>physical.get(c.handle)?.group==="steel"&&c.isEnabled()&&!c.isSensor();
+    const ray=(x:T.Vector3)=>world.castRayAndGetNormal(new R.Ray(x,dir),.51,true,undefined,undefined,undefined,undefined,filter);
+    const report=(hit:NonNullable<ReturnType<typeof ray>>)=>({errorM:Math.abs(hit.timeOfImpact-.39+railHeadTopM),
+       normalY:I.u.dot(new V(hit.normal.x,hit.normal.y,hit.normal.z)),name:physical.get(hit.collider.handle)!.id});
+    const hit=ray(p);
+    if(hit){const r=report(hit);if(r.normalY>=.92&&r.errorM<=.024)return {...r,bridged:false};}
+    // A seam line can fall between the box ends. Require actual area contact
+    // from the centred 42mm wheel tread, plus working-face normals on both
+    // sides of the seam. Still reject absent steel or an upright end-face.
+    const l=ray(p.clone().addScaledVector(I.f,-.014)),r=ray(p.clone().addScaledVector(I.f,.014));
+    if(!l||!r)return null;
+    const L=report(l),R0=report(r);
+    if(Math.min(L.normalY,R0.normalY)<.92||Math.max(L.errorM,R0.errorM)>.024)return null;
+    const tread=world.castShape(p,I.q,dir,new R.Cuboid(.021,.005,.022),0,.51,true,undefined,undefined,undefined,undefined,filter);
+    if(!tread)return null;
+    const d=Math.abs(tread.time_of_impact+.005-.39+railHeadTopM);
+    const n=Math.abs(I.u.dot(new V(tread.normal1.x,tread.normal1.y,tread.normal1.z)));
+    if(n<.92||d>.024)return null;
+    return {errorM:Math.max(d,L.errorM,R0.errorM),normalY:Math.min(n,L.normalY,R0.normalY),name:physical.get(tread.collider.handle)!.id,bridged:true};
+ };
+ let board:{role:ExchangeRole;object:ReturnType<typeof place>;at:T.Vector3;rot:T.Quaternion;length:number}|null=null;
+ function openBoarding(role:ExchangeRole,p:Pose,facing:1|-1){
+   const car=travel[role];
+   check(!board&&car&&car.stationary&&new V(...car.position).distanceTo(new V(...p.position))<=.001&&
+      new V(...p.position).distanceTo(new V(...site.deck.rail.position))<=.002,"board only at proved stopped berth");
+   const {deck}=site,f=railFrame(p),planar=railFrame(deck.rail),side=planar.right.clone().multiplyScalar(deck.side);
+   const v=r.vehicles[role],doorWidth=role==="passenger"?.88:.62;
+   const p0=f.p.clone().addScaledVector(f.f,v.doorOffsetM*facing);
+   const edge=new V(...deck.center).addScaledVector(side,-deck.widthM/2);
+   edge.addScaledVector(planar.f,p0.clone().sub(edge).dot(planar.f));
+   const sill=p0.clone().addScaledVector(side,doorWidth).addScaledVector(f.u,railHeadTopM+v.sillAboveHeadM);
+   const delta=sill.clone().sub(edge),length=delta.length();
+   check(length>=.40&&length<=.88&&Math.abs(delta.y)<=.31,"unreachable door anchor");
+   const tangent=delta.normalize(),right=tangent.clone().cross(up).normalize(),normal=right.clone().cross(tangent);
+   const rot=new Q().setFromRotationMatrix(new T.Matrix4().makeBasis(tangent,normal,right));
+   const at=edge.clone().lerp(sill,.5).addScaledVector(normal,-.028);
+   const object=place(r.id+".boarding-plate","board-plate",0x866d56,at,rot,[length+.046,.056,.75]);
+   board={role,object,at,rot,length};
+   if(role==="passenger"){
+     const door=side.dot(f.right)*facing>0?1:-1,head=facing===1?p:reverse(p);
+     passengerVisual.pose(0,0,s=>({...head,position:head.position.map((v,i)=>v+head.tangent[i]*s) as unknown as RailVec}),door);
+   }
+   world.updateSceneQueries();
+   return {c:object.c,length,edge,sill,at,rot};
+ }
+ /** No traction while the deck is open. A world hit, not a UI request,
+  * guards retracting under a rider. Actor handles come from the seated host. */
+ function closeBoarding(actorHandles:ReadonlySet<number>){
+   if(!board)return false;
+   const p=board.at.clone().addScaledVector(up,.86);
+   const hit=world.intersectionWithShape(p,board.rot,new R.Cuboid(board.length/2+.03,.89,.43),
+     undefined,undefined,undefined,undefined,c=>actorHandles.has(c.handle)&&c.isEnabled()&&!c.isSensor());
+   if(hit)return false;
+   group.remove(board.object.mesh);physical.delete(board.object.c.handle);world.removeCollider(board.object.c,true);
+   const role=board.role;board=null;
+   if(role==="passenger")passengerVisual.root.traverse(n=>{
+      if(n.name==="coach.left-door"||n.name==="coach.right-door")n.position.x=0;
+   });
+   world.updateSceneQueries();return true;
+ }
+ return {group,ground,soil,physical,points,initial,travel,feedback,fixed,prepareFixed,request,head,passengerVisual,openBoarding,closeBoarding,
+   get openBoardingRole(){return board?.role??null},
+   get tick(){return tick},get outer(){return outer}};
+}
