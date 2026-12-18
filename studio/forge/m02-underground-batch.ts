@@ -7,22 +7,59 @@ import type {Physics} from "../../src/physics";
 
 export type Batch={schema:string;id:string;donor:string;expectedStart:RailVec;expectedTangent:RailVec;gaugeM:number;
  regions:readonly {id:string;edges:readonly RailEdge[]}[];portAuthority:false};
+type Region=Batch["regions"][number];
+const exactFrame=(a:{position:RailVec;tangent:RailVec},position:RailVec,tangent:RailVec)=>
+ [...position,...tangent].every(Number.isFinite)&&
+ new T.Vector3(...a.position).distanceTo(new T.Vector3(...position))<=1e-7&&
+ Math.abs(new T.Vector3(...tangent).length()-1)<=1e-8&&
+ new T.Vector3(...a.tangent).dot(new T.Vector3(...tangent))>=.999999;
+function compileRegions(id:string,source:readonly Region[]){
+ const lane=compileFixedRailLane("main",source.flatMap(r=>r.edges),.18,6,6,14);
+ const byId=new Map(lane.edges.map(e=>[e.id,e]));
+ const regions=source.map(r=>({id:r.id,s0:byId.get(r.edges[0].id)!.s0,s1:byId.get(r.edges[r.edges.length-1].id)!.s1}));
+ const line:RailLine={schema:"windstars.rail.gameplay.v1",id,gaugeM:1.06,maxGrade:.18,
+  routes:{main:lane,siding:lane},switchM:lane.lengthM,homeM:6};
+ return {line,regions};
+}
 export function compileUndergroundBatch(q:Batch){
  if(q.schema!=="windstars.forge.underground-batch.v1"||q.portAuthority!==false||q.gaugeM!==1.06||
    q.regions.length<2||q.regions.length>8||new Set(q.regions.map(x=>x.id)).size!==q.regions.length||
    q.regions.some(r=>r.edges.length<1||r.edges.length>24))throw Error("Invalid sealed underground batch");
- const lane=compileFixedRailLane("main",q.regions.flatMap(r=>r.edges),.18,6,6,14),start=lane.at(0);
- if(new T.Vector3(...start.position).distanceTo(new T.Vector3(...q.expectedStart))>1e-7||
-    new T.Vector3(...start.tangent).dot(new T.Vector3(...q.expectedTangent))<.999999)throw Error("Measured donor pin differs");
- const byId=new Map(lane.edges.map(e=>[e.id,e]));
- const regions=q.regions.map(r=>({id:r.id,s0:byId.get(r.edges[0].id)!.s0,s1:byId.get(r.edges[r.edges.length-1].id)!.s1}));
- const line:RailLine={schema:"windstars.rail.gameplay.v1",id:q.id,gaugeM:1.06,maxGrade:.18,
-  routes:{main:lane,siding:lane},switchM:lane.lengthM,homeM:6};
- return {line,regions};
+ const out=compileRegions(q.id,q.regions);
+ if(!exactFrame(out.line.routes.main.at(0),q.expectedStart,q.expectedTangent))throw Error("Measured donor pin differs");
+ return out;
+}
+// Compose work packages before mounting; reject mismatched ownership/frames
+// before adding any colliders. Internal boundaries are not operational ports.
+export function compileUndergroundChain(id:string,batches:readonly Batch[]){
+ if(!id||batches.length<2||batches.length>3||new Set(batches.map(b=>b.id)).size!==batches.length)
+  throw Error("Invalid isolated work package chain");
+ const before=batches.map(compileUndergroundBatch);
+ const all=batches.flatMap(b=>b.regions);
+ if(new Set(all.map(r=>r.id)).size!==all.length)throw Error("Duplicated construction region");
+ const joins:number[]=[];
+ let total=0;
+ for(let i=0;i<before.length;i++){
+  const lane=before[i].line.routes.main;
+  total+=lane.lengthM;
+  if(i===before.length-1)break;
+  const next=batches[i+1];
+  if(next.donor!==batches[i].id||!exactFrame(lane.at(lane.lengthM),next.expectedStart,next.expectedTangent))
+   throw Error("Isolated package joint ownership/frame mismatch");
+  joins.push(total);
+ }
+ return {...compileRegions(id,all),joins};
 }
 export function installUndergroundBatch(q:Batch,phys:Physics,scene:T.Scene){
- const {line,regions}=compileUndergroundBatch(q),lane=line.routes.main;
- const root=new T.Group();root.name=q.id;scene.add(root);
+ return mountCompiled(compileUndergroundBatch(q),phys,scene);
+}
+export function installUndergroundChain(id:string,batches:readonly Batch[],phys:Physics,scene:T.Scene){
+ const ready=compileUndergroundChain(id,batches);
+ return {...mountCompiled(ready,phys,scene),joins:ready.joins};
+}
+function mountCompiled({line,regions}:ReturnType<typeof compileRegions>,phys:Physics,scene:T.Scene){
+ const lane=line.routes.main;
+ const root=new T.Group();root.name=line.id;scene.add(root);
  const steel=new Set<number>(),footing=new Set<number>(),roadbed=new Set<number>(),boxes=new Map<number,T.Matrix4[]>();
  const stamp=(p:T.Vector3,r:T.Quaternion,s:RailVec,color:number)=>{
   const c=phys.world.createCollider(R.ColliderDesc.cuboid(s[0]/2,s[1]/2,s[2]/2).setRotation(r).setTranslation(p.x,p.y,p.z));
