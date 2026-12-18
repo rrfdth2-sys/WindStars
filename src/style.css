@@ -811,3 +811,64 @@ body.m02-riding #touch,body.m02-riding #skills,body.m02-riding #context {display
 #m02-rail-controls [data-m02-cruise][hidden] {display:none}
 #m02-rail-controls [data-m02-cruise]:not([hidden]) {padding:5px;border-radius:9px;background:#112435e8;max-width:min(90vw,590px)}
 #m02-rail-controls [data-m02-cruise] output {flex-basis:100%;min-height:18px}
+
+
+/* Railroad interaction: keep the gameplay buttons stable; style and hit areas
+   are independent of the driver, brakes, signal and boarding ownership. */
+:is(#m02-rail-controls,#m02-long-passenger).m02-transport-panel {
+  --rail-text:#f4ecda; --rail-trim:#bca278;
+  bottom:max(14px,calc(env(safe-area-inset-bottom) + 9px));
+  width:max-content; max-width:min(92vw,640px);
+  color:var(--rail-text); gap:6px;
+}
+:is(#m02-rail-controls,#m02-long-passenger).m02-transport-panel > output {
+  background:#141e25; color:var(--rail-text);
+  border:1px solid #74634f; border-radius:8px;
+  padding:6px 14px; font-size:13px; font-variant-numeric:tabular-nums;
+  letter-spacing:.018em; box-shadow:0 3px 13px #0008; max-width:100%;
+}
+:is(#m02-rail-controls,#m02-long-passenger).m02-transport-panel > output:empty {display:none}
+:is(#m02-rail-controls,#m02-long-passenger).m02-transport-panel > [data-m02-actions] {
+  display:flex; flex-wrap:wrap; justify-content:center; align-items:center;
+  gap:4px; padding:4px; max-width:100%;
+  background:#141e25f7; border:1px solid #74634f; border-radius:11px;
+  box-shadow:0 4px 14px #0008;
+}
+:is(#m02-rail-controls,#m02-long-passenger).m02-transport-panel button {
+  pointer-events:auto; white-space:nowrap; width:auto; height:auto;
+  min-width:46px; min-height:44px; max-width:calc(92vw - 12px);
+  border:1px solid #687076; border-radius:7px;
+  background:#293842; color:var(--rail-text); padding:5px 9px; font-weight:600;
+}
+:is(#m02-rail-controls,#m02-long-passenger).m02-transport-panel button[hidden] {display:none}
+:is(#m02-rail-controls,#m02-long-passenger).m02-transport-panel button:is([data-m02="forward"],[data-m02="back"]) {
+  background:#314b42; border-color:#668678;
+}
+:is(#m02-rail-controls,#m02-long-passenger).m02-transport-panel button:is([data-m02="board"],[data-m02="lift"]) {
+  background:#d2b481; color:#182126; border-color:#ebd5ae;
+}
+:is(#m02-rail-controls,#m02-long-passenger).m02-transport-panel button[data-m02="exit"] {
+  background:#503629; border-color:#a78061;
+}
+:is(#m02-rail-controls,#m02-long-passenger).m02-transport-panel button:focus-visible {
+  outline:2px solid var(--rail-trim); outline-offset:1px;
+}
+:is(#m02-rail-controls,#m02-long-passenger).m02-transport-panel button:active:not(:disabled) {box-shadow:inset 0 0 0 2px #ffe6ad88}
+:is(#m02-rail-controls,#m02-long-passenger).m02-transport-panel [data-m02-picker]:not([hidden]),
+:is(#m02-rail-controls,#m02-long-passenger).m02-transport-panel [data-m02-cruise]:not([hidden]) {
+  border:1px solid #74634f; max-height:min(40svh,235px); overflow:auto;
+  overscroll-behavior:contain; pointer-events:auto;
+}
+:is(#m02-rail-controls,#m02-long-passenger).m02-transport-panel [data-m02-picker]:not([hidden]) button,
+:is(#m02-rail-controls,#m02-long-passenger).m02-transport-panel [data-m02-cruise]:not([hidden]) button {touch-action:pan-y}
+body:not(.m02-riding) :is(#m02-rail-controls,#m02-long-passenger).m02-transport-panel {
+  bottom:max(88px,calc(env(safe-area-inset-bottom) + 70px));
+  max-width:50vw;
+}
+@media(max-width:450px){
+ :is(#m02-rail-controls,#m02-long-passenger).m02-transport-panel {font-size:12px}
+ :is(#m02-rail-controls,#m02-long-passenger).m02-transport-panel button {padding-inline:7px}
+ :is(#m02-rail-controls,#m02-long-passenger).m02-transport-panel > output {max-width:86vw;white-space:normal}
+}
+
+#m02-long-passenger.m02-transport-panel {position:fixed;left:50%;transform:translateX(-50%);z-index:7;display:grid;justify-items:center;pointer-events:none;text-align:center}

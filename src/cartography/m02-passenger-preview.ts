@@ -40,6 +40,12 @@ export function fitR02LocomotiveBody(source:T.Object3D){
 // an explicitly enabled isolated host, after full route and berth admission.
 export function createM02PassengerPreview(r02Locomotive?:T.Object3D){
  const {id,railHeadAboveFrameM:railY,cells,gaugeM}=candidate;
+ const roofShape=new T.Shape();
+ roofShape.moveTo(-.88,0);roofShape.lineTo(.88,0);roofShape.lineTo(.88,.058);
+ roofShape.quadraticCurveTo(.55,.166,0,.183);roofShape.quadraticCurveTo(-.55,.166,-.88,.058);roofShape.closePath();
+ const roofGeometry=new T.ExtrudeGeometry(roofShape,{depth:4.40,bevelEnabled:false,curveSegments:6});
+ roofGeometry.rotateY(Math.PI*.5);roofGeometry.translate(-2.2,railY+2.27,0);
+ const badgeColor=new T.MeshLambertMaterial({color:0xe0c185});
  const wider=import.meta.env.VITE_WS_M02_COACH_ROOM==="1";
  // Keep the original 0.36 m coupling gap and 1.06 m gauge. Move the
  // coach reference aft by half its added length; never scale wheelsets.
@@ -81,14 +87,36 @@ export function createM02PassengerPreview(r02Locomotive?:T.Object3D){
    if(wide){room.scale.set(COACH_ROOM.lengthScale,COACH_ROOM.heightScale,COACH_ROOM.widthScale);
     room.position.y=(railY+.56)*(1-COACH_ROOM.heightScale);}
    box(room,"coach.floor",[4.32,.15,1.74],[0,railY+.485,0],wood);
-   box(room,"coach.roof",[4.40,.15,1.76],[0,railY+2.345,0],lacquer);
+   const roof=new T.Mesh(roofGeometry,lacquer);roof.name="coach.roof";room.add(roof);
+   box(room,"coach.roof-vent-rail",[3.15,.041,.26],[0,railY+2.447,0],beams);
+   for(const x of [-1.32,0,1.32])box(room,"coach.roof-vent",[.29,.037,.23],[x,railY+2.478,0],lacquer);
+   for(const end of [-1,1]){
+    const endX=end*2.16;
+    for(const z of [-.27,.27])box(room,"coach.vestibule-jamb",[.076,1.56,.085],[endX,railY+1.37,z],beams);
+    box(room,"coach.vestibule-door",[.089,1.33,.42],[endX,railY+1.36,0],wood);
+    box(room,"coach.vestibule-glazing",[.015,.43,.31],[endX+end*.047,railY+1.66,0],glass);
+    box(room,"coach.end-step",[.10,.07,.66],[endX,railY+.51,0],beams);
+   }
+   for(const sign of [-1,1]){
+    const side=sign*.879;
+    box(room,"coach.eaves-band",[4.31,.098,.036],[0,railY+2.235,side],lacquer);
+    for(const x of [-1.38,1.38]){
+      box(room,"coach.belt-stripe",[1.62,.046,.036],[x,railY+1.072,side],badgeColor);
+      box(room,"coach.skirt",[1.61,.27,.037],[x,railY+.60,side],lacquer);
+      box(room,"coach.panel-inset",[1.32,.19,.027],[x,railY+.728,side+sign*.026],wood);
+    }
+    box(room,"coach.serial-plaque",[.26,.13,.025],[1.38,railY+.83,side+sign*.041],badgeColor);
+    box(room,"coach.entrance-handrail",[.043,.74,.047],[-.5,railY+1.135,side+sign*.036],brass);
+    box(room,"coach.entrance-step",[.72,.077,.105],[0,railY+.545,side+sign*.056],beams);
+   }
    for(const sign of [-1,1]){
     box(room,"coach.end",[.105,1.70,1.74],[sign*2.135,railY+1.410,0],lacquer);
     const z=sign*.847;
     for(const x of [-1.35,1.35]){
-     box(room,"coach.sill",[1.65,.50,.065],[x,railY+.81,z],wood);
+     box(room,"coach.sill",[1.65,.50,.065],[x,railY+.81,z],lacquer);
      box(room,"coach.lintel",[1.65,.16,.065],[x,railY+2.13,z],lacquer);
      box(room,"coach.window",[1.44,.97,.022],[x,railY+1.585,z],glass);
+     box(room,"coach.window-apron",[1.48,.054,.079],[x,railY+1.10,z],brass);
      for(const u of [-.72,0,.72])box(room,"coach.mullion",[.058,1.00,.063],[x+u,railY+1.59,z],brass);
     }
     box(room,"coach.door-head",[.90,.14,.063],[0,railY+2.145,z],lacquer);
@@ -141,7 +169,7 @@ export function createM02PassengerPreview(r02Locomotive?:T.Object3D){
  };
  const dispose=()=>{
   root.traverse(o=>{if(o instanceof T.Mesh&&o.name.startsWith("R02.near-hull-only.mesh."))o.geometry.dispose();});
-  [geom,disc,ball,lacquer,beams,wood,brass,quilt,glass,amber,red].forEach(x=>x.dispose());
+  [geom,disc,ball,roofGeometry,badgeColor,lacquer,beams,wood,brass,quilt,glass,amber,red].forEach(x=>x.dispose());
  };
  return {root,pose:poses,dispose};
 }

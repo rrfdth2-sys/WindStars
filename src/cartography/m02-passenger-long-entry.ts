@@ -197,10 +197,16 @@ export async function openM02WorldRail(o:Input){
  if(cold&&!wheels(start))throw Error("Cold berth lacks original rail support");
  const train=createRailCart(line,probe,{motion:stock.motion,fixedLane:"main",startM:start,endContinuous:true,reverseContinuous:true,
   localReverse:{minimum:()=>west.sM,maxMps:stock.motion.maxReverseMps}});
- const panel=document.createElement("div");panel.id="m02-long-passenger";
- Object.assign(panel.style,{position:"fixed",zIndex:"6",left:"50%",bottom:"20%",transform:"translateX(-50%)",color:"white",display:"none",gap:".3rem",touchAction:"none"});
- const btn=(id:string,text:string,action:()=>void)=>{const e=document.createElement("button");e.id="m02-p-"+id;e.textContent=text;e.style.touchAction="none";e.onclick=action;panel.append(e);return e;};
- const info=document.createElement("output");panel.append(info);document.body.append(panel);
+ const panel=document.createElement("section");panel.id="m02-long-passenger";panel.className="m02-transport-panel";
+ panel.setAttribute("aria-label","地表客车乘车控制");
+ const info=document.createElement("output"),actions=document.createElement("div");actions.dataset.m02Actions="";
+ panel.append(info,actions);panel.style.display="none";
+ const btn=(id:string,text:string,action:()=>void)=>{
+   const e=document.createElement("button");e.type="button";e.id="m02-p-"+id;
+   e.dataset.m02=id==="go"?"forward":id;
+   e.textContent=text;e.style.touchAction="none";e.onclick=action;actions.append(e);return e;
+ };
+ document.body.append(panel);
  const upAt=standingSpawnClearanceM;
  type Berth=typeof west;
  let rider:"walk"|"boarding"|"ride"|"exit"="walk",m=0,from=new V(),to=new V(),anchor:Berth|null=null,hold=0,leg=0;
@@ -306,7 +312,7 @@ export async function openM02WorldRail(o:Input){
  }
  function updateUI(){
    const p=footboard(),shown=(seated()||!!p)&&o.uiAvailable(), st=train.view();
-   panel.style.display=shown?"flex":"none";
+   panel.style.display=shown?"grid":"none";
    b.hidden=seated();go.hidden=rev.hidden=x.hidden=!seated();
    if(autoButton){
       autoButton.hidden=rider!=="ride";
