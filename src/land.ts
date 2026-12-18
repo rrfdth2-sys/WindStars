@@ -198,6 +198,16 @@ export function mountTideShaftTerrain(nodes:readonly [number,number,number,numbe
   }else registerTerrainCut([halves]);
   scopedTerrain=(x,z)=>grades.get(x+","+z)??base(x,z);
 }
+/** Civil-only native commissioning; this never releases the existing caps
+ * or acquires another route or seat. Only the pinned donor may add its halves. */
+export function mountUnifiedSaddleCivilOpenings(rows:readonly HalfCell[],verifiedSha:string){
+  if(import.meta.env.VITE_WS_M02_SADDLE_COMMISSION!=="5d8f631dd74b1c8e2cc9dc75cd6946565e6582fe6f1ba1cdfd0d74589fac64cd"||
+     verifiedSha!==import.meta.env.VITE_WS_M02_SADDLE_COMMISSION||
+     import.meta.env.VITE_WS_M02_UNIFIED!=="1"||!import.meta.env.VITE_WS_M02_SHAFT_PIN||
+     !cutCells||cutRows.length!==529||rows.length!==236)
+    throw Error("M02 Saddle civil witness requires one exact unmodified combined owner");
+  registerTerrainCut([rows],1,true);
+}
 export const localOpenTriangle=(x:number,z:number,k:number)=>!!cutCells?.has(x+","+z+","+k);
 export const localOpenIntersects=(x:number,z:number,size:number)=>
   !!cutCells&&x<cutMaxX&&x+size>cutMinX&&z<cutMaxZ&&z+size>cutMinZ&&cutRows.some(([a,b])=>a>=x&&a<x+size&&b>=z&&b<z+size);
