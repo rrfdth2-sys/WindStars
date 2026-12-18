@@ -19,7 +19,7 @@ const V=T.Vector3,Q=T.Quaternion;
 const up=new V(0,1,0), down=new V(0,-1,0);
 function check(c:unknown,msg:string):asserts c{if(!c)throw Error("M02 transfer physical: "+msg)}
 function reverse(p:Pose):Pose{return {...p,tangent:p.tangent.map(f=>-f) as unknown as RailVec,bankRad:-p.bankRad}}
-export function mountIsolatedTransfer(scene:T.Scene,world:R.World,site:Site,r:TransferSiteRecipe,works:Works,locomotive?:T.Object3D,externalTerrain=false){
+export function mountIsolatedTransfer(scene:T.Scene,world:R.World,site:Site,r:TransferSiteRecipe,works:Works,locomotive?:T.Object3D,externalTerrain=false,stationaryMineDoorTrial=false){
  const group=new T.Group();group.name=r.id+".physical-lab";scene.add(group);
  const s43Scene=new T.Scene();group.add(s43Scene);
  const mat=new Map<number,T.MeshLambertMaterial>();
@@ -143,7 +143,7 @@ export function mountIsolatedTransfer(scene:T.Scene,world:R.World,site:Site,r:Tr
  }
  function fixed(h:number){prepareFixed(h);world.timestep=h;world.step();}
  function request(id:Key,value:Side){
-   if(occupied(id).length)return false;
+   if(board?.cabin||occupied(id).length)return false;
    const p=feedback(id);return !p.moving&&p.set===value&&p.pin===value&&p.runningHeadProved||
      points[id].nativeThrow(value==="store"?"west":"main");
  }
@@ -169,7 +169,39 @@ export function mountIsolatedTransfer(scene:T.Scene,world:R.World,site:Site,r:Tr
     if(n<.92||d>.024)return null;
     return {errorM:Math.max(d,L.errorM,R0.errorM),normalY:Math.min(n,L.normalY,R0.normalY),name:physical.get(tread.collider.handle)!.id,bridged:true};
  };
- let board:{role:ExchangeRole;object:ReturnType<typeof place>;at:T.Vector3;rot:T.Quaternion;length:number}|null=null;
+ type Cabin={hull:R.Collider;closed:R.Shape;visual:T.Group;original:T.Mesh};
+ let board:{role:ExchangeRole;object:ReturnType<typeof place>;at:T.Vector3;rot:T.Quaternion;length:number;cabin?:Cabin}|null=null;
+ // Opt-in native trial. Only the stationary cart's own shape changes; the
+ // collider handle, rigid pose, full travel sweep and dispatch occupancy stay.
+ function openMineCabin(car:Witness,f:ReturnType<typeof railFrame>,side:T.Vector3):Cabin{
+   const unit=MINE_CART_PROFILE.cells[0],hull=car.c[0],closed=hull.shape;
+   const pos=hull.translation(),rot=hull.rotation(),q=new Q(rot.x,rot.y,rot.z,rot.w);
+   const sideSign=side.dot(new V(0,0,1).applyQuaternion(q))>=0?1:-1;
+   const w=unit.widthM,L=unit.lengthM,H=unit.topAboveRailM-unit.bottomAboveRailM;
+   const ground=railHeadTopM+r.vehicles.mine.sillAboveHeadM+f.p.y-pos.y;
+   const data:{center:[number,number,number];size:[number,number,number]}[]=[
+    {center:[0,(-H/2+ground)/2,0],size:[L,ground+H/2,w]},
+    {center:[0,ground+.23,-sideSign*(w/2-.035)],size:[L,.46,.07]},
+    {center:[-(L+.9)/4,ground+.23,sideSign*(w/2-.035)],size:[(L-.9)/2,.46,.07]},
+    {center:[(L+.9)/4,ground+.23,sideSign*(w/2-.035)],size:[(L-.9)/2,.46,.07]},
+    {center:[-(L/2-.045),ground+.23,0],size:[.09,.46,w]},
+    {center:[L/2-.045,ground+.23,0],size:[.09,.46,w]},
+   ];
+   check(ground+H/2>.08,"mine cabin floor geometry");
+   const vertices:number[]=[],indices:number[]=[],visual=new T.Group();
+   visual.position.set(pos.x,pos.y,pos.z);visual.quaternion.copy(q);
+   for(const {center,size} of data){
+     const g=new T.BoxGeometry(...size),a=g.getAttribute("position"),i=g.index!,base=vertices.length/3;
+     for(let j=0;j<a.count;j++)vertices.push(a.getX(j)+center[0],a.getY(j)+center[1],a.getZ(j)+center[2]);
+     for(let j=0;j<i.count;j++)indices.push(base+i.getX(j));
+     g.dispose();
+     const mesh=new T.Mesh(box,m(0x9b764f));mesh.position.set(...center);mesh.scale.set(...size);visual.add(mesh);
+   }
+   visual.name=r.id+".mine-open-cabin";
+   hull.setShape(new R.TriMesh(new Float32Array(vertices),new Uint32Array(indices)));
+   group.add(visual);car.shell[0].visible=false;
+   return {hull,closed,visual,original:car.shell[0]};
+ }
  function openBoarding(role:ExchangeRole,p:Pose,facing:1|-1){
    const car=travel[role];
    check(!board&&car&&car.stationary&&new V(...car.position).distanceTo(new V(...p.position))<=.001&&
@@ -186,7 +218,7 @@ export function mountIsolatedTransfer(scene:T.Scene,world:R.World,site:Site,r:Tr
    const rot=new Q().setFromRotationMatrix(new T.Matrix4().makeBasis(tangent,normal,right));
    const at=edge.clone().lerp(sill,.5).addScaledVector(normal,-.028);
    const object=place(r.id+".boarding-plate","board-plate",0x866d56,at,rot,[length+.046,.056,.75]);
-   board={role,object,at,rot,length};
+   board={role,object,at,rot,length,cabin:role==="mine"&&stationaryMineDoorTrial?openMineCabin(car,f,side):undefined};
    if(role==="passenger"){
      const door=side.dot(f.right)*facing>0?1:-1,head=facing===1?p:reverse(p);
      passengerVisual.pose(0,0,s=>({...head,position:head.position.map((v,i)=>v+head.tangent[i]*s) as unknown as RailVec}),door);
@@ -202,6 +234,12 @@ export function mountIsolatedTransfer(scene:T.Scene,world:R.World,site:Site,r:Tr
    const hit=world.intersectionWithShape(p,board.rot,new R.Cuboid(board.length/2+.03,.89,.43),
      undefined,undefined,undefined,undefined,c=>actorHandles.has(c.handle)&&c.isEnabled()&&!c.isSensor());
    if(hit)return false;
+   if(board.cabin){
+     const {hull,closed,visual,original}=board.cabin;
+     if(world.intersectionWithShape(hull.translation(),hull.rotation(),closed,
+        undefined,undefined,undefined,undefined,c=>actorHandles.has(c.handle)&&c.isEnabled()&&!c.isSensor()))return false;
+     hull.setShape(closed);group.remove(visual);original.visible=true;
+   }
    group.remove(board.object.mesh);physical.delete(board.object.c.handle);world.removeCollider(board.object.c,true);
    const role=board.role;board=null;
    if(role==="passenger")passengerVisual.root.traverse(n=>{
