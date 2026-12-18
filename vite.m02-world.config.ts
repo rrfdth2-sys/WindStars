@@ -203,6 +203,15 @@ if(unified&&(unified!=="1"||!shaft||!manualGLift||!labS43||returnPilot!=="lap"||
 if(shaft&&(shaft!==shaftCivilSHA||!joint||(!unified&&(!dualEnd||!ridgeWest||!ridgeLink||manualGLift||labS43||returnCold))||!regional||!v2copy||jadeBank||westChain||process.env.WS_U01_G!=="1"||
    createHash("sha256").update(readFileSync(path.join(realpathSync(verifiedPublic),shaftPath))).digest("hex")!==shaftCivilSHA))
   throw Error("M02 requires the complete G snapshot and the measured private shaft input, with no competing civil owner");
+const sealedForgeRecovery=process.env.WS_RECOVERY_SEALED_FORGE??"";
+if(!["","1"].includes(sealedForgeRecovery)||sealedForgeRecovery&&(!unified||!shaft))throw Error("Sealed Forge commissioning requires the verified unified host");
+if(sealedForgeRecovery){
+ for(const [name,stamp] of [["west-trunk","e6b205d140a00e1be0ffeb0a1b33586d1aeacea6386731e51eb11afc6cf2bbd4"],
+   ["northwest-arc","0cfb5014c8e44af7772a49d1f2a21b6c12b49c39a65bf042893fccc8f9294dda"]]){
+   const raw=readFileSync(path.resolve("studio/examples/m02/bluedepth-"+name+".candidate.json"));
+   if(createHash("sha256").update(raw).digest("hex")!==stamp)throw Error("Sealed Forge recipe lost its verified geometry pin");
+ }
+}
 export default defineConfig({
   ...main,publicDir:realpathSync(verifiedPublic),
   define:{...main.define,__WS_PRIVATE_CREEK__:"true",__WS_PRIVATE_FACADES__:"true",'import.meta.env.VITE_WS_M02_WORLD':'"1"',
@@ -233,6 +242,7 @@ export default defineConfig({
     'import.meta.env.VITE_WS_M02_MIRROR_TRUNK_SHORE':JSON.stringify(mirrorShore),
     'import.meta.env.VITE_WS_M02_DUAL_END_POCKETS':JSON.stringify(dualEnd),
     'import.meta.env.VITE_WS_M02_RIDGE_LINK':JSON.stringify(ridgeLink),
+    'import.meta.env.VITE_WS_RECOVERY_SEALED_FORGE':JSON.stringify(sealedForgeRecovery),
     'import.meta.env.VITE_WS_M02_UNIFIED':JSON.stringify(unified),
     'import.meta.env.VITE_WS_M02_UNIFIED_RIDER_SPEED':JSON.stringify(unified==="1"&&process.env.WS_M02_UNIFIED_RIDER_SPEED==="1"?"1":""),
     'import.meta.env.VITE_WS_M02_SHAFT_PIN':JSON.stringify(shaft),

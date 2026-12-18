@@ -20,7 +20,12 @@ export async function mountM02Landscape(){
 }
 export async function openM02WorldRail(host:Parameters<typeof creekwind>[0]){
   if(import.meta.env.VITE_WS_M02_JADE_MIRROR==="1"&&!import.meta.env.VITE_WS_M02_UNIFIED)return (await import("./m02-jade-mirror-entry")).openJadeMirrorWorld(host);
-  if(import.meta.env.VITE_WS_M02_UNIFIED==="1")return (await import("./m02-jade-mirror-entry")).openJadeMirrorWorld(host,true);
+  if(import.meta.env.VITE_WS_M02_UNIFIED==="1"){
+    const state=await (await import("./m02-jade-mirror-entry")).openJadeMirrorWorld(host,true);
+    if(import.meta.env.VITE_WS_RECOVERY_SEALED_FORGE==="1")
+      (await import("./m02-forge-co-install-recovery.local")).mountRecoveredSealedForge(host);
+    return state;
+  }
   const g=import.meta.env.VITE_WS_U01_G==="1";
   if(shaft&&(!g||manual||import.meta.env.VITE_WS_M02_RIDGE_LINK!=="1"))throw Error("M02 private shaft needs exact G/Saddle pair");
   if(g&&(import.meta.env.VITE_WS_U01_NORTH!=="1"||import.meta.env.VITE_WS_U01_REGIONAL!=="1"||

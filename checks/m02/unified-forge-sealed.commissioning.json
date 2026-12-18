@@ -1,0 +1,137 @@
+{
+  "scope": "Opt-in sealed physical installation; no fourth service/boarding/route grant or new mileage.",
+  "android": "NOT RUN",
+  "source": {
+    "files": 91,
+    "bytes": 26154876,
+    "sha256": "e030b6d5016b3dbc62d9addc688cb95d2f54098e849c7c3bd0ccb4f13ecbbc5d"
+  },
+  "native": {
+    "status": "PASS_SEALED_PHYSICAL_CO_INSTALLATION",
+    "scope": "The existing three-service physical host and sealed ten-region construction in one actual native world. No fourth enabled service, boarding, route transfer or Web admission.",
+    "registeredOwners": [
+      "m02.silver-foothills",
+      "m02.jade-mirror.intertie.passage",
+      "m02.ridge-tide"
+    ],
+    "oldCollidersRetained": 9758,
+    "newParts": 52211,
+    "distance": 1040.450733282509,
+    "regions": [
+      "blue-depth-east",
+      "east-ridge-underpass",
+      "range-south",
+      "range-north",
+      "north-bend-east",
+      "north-bend-west",
+      "west-trunk-south",
+      "west-trunk-north",
+      "northwest-arc-south",
+      "northwest-arc-north"
+    ],
+    "endBuffers": 2,
+    "samples": {
+      "from": 6,
+      "to": 1034.450733282509,
+      "count": 11429
+    },
+    "counts": {
+      "profile": 11429,
+      "newCollider": 0,
+      "oldCollider": 0,
+      "rail": 22858,
+      "support": 22858,
+      "water": 137148
+    },
+    "faults": [],
+    "worstOverburden": 10.884509400897347,
+    "routeGrants": 0,
+    "android": "NOT RUN"
+  },
+  "web": {
+    "status": "PASS_SEALED_FORGE_AND_EXISTING_ENTRY_CONTROLS",
+    "checks": [
+      {
+        "label": "jade real commanded entry",
+        "owner": "m02.jade-mirror.intertie.passage",
+        "before": 372.63728,
+        "after": 366.30357,
+        "spatialQueries": 3161,
+        "physicalLock": {
+          "phase": "open",
+          "goal": 1,
+          "s": 1,
+          "bolt": 1,
+          "readings": [
+            {
+              "seated": true,
+              "locked": true,
+              "ready": true,
+              "steel": true
+            },
+            {
+              "seated": true,
+              "locked": true,
+              "ready": true,
+              "steel": true
+            }
+          ],
+          "ready": true
+        },
+        "vehicleOwner": "m02.jade-mirror.intertie.passage",
+        "otherTrains": [
+          [
+            "m02.silver-foothills",
+            3.6,
+            0,
+            0
+          ],
+          [
+            "m02.ridge-tide",
+            1.8000000000000007,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "label": "tide real commanded entry",
+        "owner": "m02.ridge-tide",
+        "before": 2.55,
+        "after": 6.62666,
+        "spatialQueries": 3081,
+        "physicalLock": {
+          "selected": "west",
+          "pending": null,
+          "authorized": true,
+          "stage": "dock",
+          "real": {
+            "moving": false,
+            "locked": "west",
+            "seated": "west",
+            "occupied": false,
+            "proved": true
+          },
+          "denied": 0
+        },
+        "vehicleOwner": "m02.ridge-tide.loaded",
+        "otherTrains": [
+          [
+            "m02.silver-foothills",
+            3.6,
+            0,
+            0
+          ],
+          [
+            "m02.jade-mirror.intertie.passage",
+            372.6372808898723,
+            0,
+            0
+          ]
+        ]
+      }
+    ],
+    "syntheticOldKeysUnchanged": true,
+    "faults": []
+  }
+}
