@@ -28,3 +28,18 @@ export function sweepRailSteel(lane:Lane,start:number,end:number,gauge:number){
    return {vertices,indices,color:part.color,head:profile===railSteels.length-1,side};
  }));
 }
+
+// Build separately bounded meshes at exact compiled joints. Each window shares
+// the same final/initial ring with its neighbour. This does not grant traffic
+// authority or make the chunks safe to unload while a vehicle occupies them.
+export function sweepRailSteelWindows(lane:Lane,firstEdge:number,edgesPerWindow:number,gauge:number){
+ if(!Number.isSafeInteger(firstEdge)||firstEdge<0||firstEdge>=lane.edges.length||
+    !Number.isSafeInteger(edgesPerWindow)||edgesPerWindow<1||edgesPerWindow>lane.edges.length-firstEdge)
+   throw Error("unsupported compiled rail window partition");
+ const windows=[];
+ for(let j=firstEdge;j<lane.edges.length;j+=edgesPerWindow){
+   const start=lane.edges[j].s0,end=lane.edges[j+edgesPerWindow]?.s0??lane.lengthM;
+   windows.push({start,end,meshes:sweepRailSteel(lane,start,end,gauge)});
+ }
+ return windows;
+}
