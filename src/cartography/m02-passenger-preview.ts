@@ -1,5 +1,6 @@
 import * as T from "three";
-import {SURFACE_PASSENGER_PROFILE as candidate} from "./m02-vehicle-profile";
+import {activePassengerProfile as candidate} from "./m02-vehicle-profile";
+import {COACH_ROOM} from "./m02-coach-room";
 import {railFrame,type FrameSample} from "./rail-volume";
 
 export const R02_CANDIDATE_VEHICLE_SOURCES=Object.freeze({
@@ -39,6 +40,11 @@ export function fitR02LocomotiveBody(source:T.Object3D){
 // an explicitly enabled isolated host, after full route and berth admission.
 export function createM02PassengerPreview(r02Locomotive?:T.Object3D){
  const {id,railHeadAboveFrameM:railY,cells,gaugeM}=candidate;
+ const wider=import.meta.env.VITE_WS_M02_COACH_ROOM==="1";
+ // Keep the original 0.36 m coupling gap and 1.06 m gauge. Move the
+ // coach reference aft by half its added length; never scale wheelsets.
+ const bodyCenter=(body:(typeof cells)[number])=>body.centerSM-(wider&&body.id==="coach"?.506:0);
+ const halfLength=(body:(typeof cells)[number])=>body.lengthM/2*(wider&&body.id==="coach"?COACH_ROOM.lengthScale:1);
  const root=new T.Group(),bodyViews=new Map<string,T.Group>(),wheels:T.Group[]=[],doors=new Map<number,T.Group>();
  root.name=id;
  const geom=new T.BoxGeometry(1,1,1),disc=new T.CylinderGeometry(1,1,1,24),ball=new T.SphereGeometry(1,10,6);
@@ -70,33 +76,37 @@ export function createM02PassengerPreview(r02Locomotive?:T.Object3D){
    }
    light(unit,"loco.front-lamp",1.68,railY+1.63,0,.105,amber);
   }else {
-   box(unit,"coach.floor",[4.32,.15,1.74],[0,railY+.485,0],wood);
-   box(unit,"coach.roof",[4.40,.15,1.76],[0,railY+2.345,0],lacquer);
+   const room=import.meta.env.VITE_WS_M02_COACH_ROOM==="1"?wrap("coach.room-body",0,0,0,unit):unit;
+   const wide=room!==unit;
+   if(wide){room.scale.set(COACH_ROOM.lengthScale,COACH_ROOM.heightScale,COACH_ROOM.widthScale);
+    room.position.y=(railY+.56)*(1-COACH_ROOM.heightScale);}
+   box(room,"coach.floor",[4.32,.15,1.74],[0,railY+.485,0],wood);
+   box(room,"coach.roof",[4.40,.15,1.76],[0,railY+2.345,0],lacquer);
    for(const sign of [-1,1]){
-    box(unit,"coach.end",[.105,1.70,1.74],[sign*2.135,railY+1.410,0],lacquer);
+    box(room,"coach.end",[.105,1.70,1.74],[sign*2.135,railY+1.410,0],lacquer);
     const z=sign*.847;
     for(const x of [-1.35,1.35]){
-     box(unit,"coach.sill",[1.65,.50,.065],[x,railY+.81,z],wood);
-     box(unit,"coach.lintel",[1.65,.16,.065],[x,railY+2.13,z],lacquer);
-     box(unit,"coach.window",[1.44,.97,.022],[x,railY+1.585,z],glass);
-     for(const u of [-.72,0,.72])box(unit,"coach.mullion",[.058,1.00,.063],[x+u,railY+1.59,z],brass);
+     box(room,"coach.sill",[1.65,.50,.065],[x,railY+.81,z],wood);
+     box(room,"coach.lintel",[1.65,.16,.065],[x,railY+2.13,z],lacquer);
+     box(room,"coach.window",[1.44,.97,.022],[x,railY+1.585,z],glass);
+     for(const u of [-.72,0,.72])box(room,"coach.mullion",[.058,1.00,.063],[x+u,railY+1.59,z],brass);
     }
-    box(unit,"coach.door-head",[.90,.14,.063],[0,railY+2.145,z],lacquer);
-    const panel=wrap(sign<0?"coach.left-door":"coach.right-door",0,railY+.56,z,unit);doors.set(sign,panel);
+    box(room,"coach.door-head",[.90,.14,.063],[0,railY+2.145,z],lacquer);
+    const panel=wrap(sign<0?"coach.left-door":"coach.right-door",0,railY+.56,z,room);doors.set(sign,panel);
     box(panel,"coach.door-leaf",[.81,1.44,.047],[0,.72,0],lacquer);
     box(panel,"coach.door-trim",[.54,.07,.021],[0,1.24,-sign*.028],brass);
     const step=body.doors.find(x=>x.side===sign)!;
-    wrap("dock."+step.id,...[step.anchorM[0],step.anchorM[1]+railY,step.anchorM[2]] as [number,number,number],unit);
+    wrap("dock."+step.id,...[step.anchorM[0],step.anchorM[1]+railY,step.anchorM[2]] as [number,number,number],room);
    }
    for(const seat of body.seats){
-    const [x,y,z]=seat.anchorM;
-    box(unit,seat.id+".leg",[.34,.40,.35],[x,railY+.76,z],beams);
-    box(unit,seat.id+".bench",[.46,.10,.44],[x,railY+y-.15,z],quilt);
-    box(unit,seat.id+".back",[.08,.47,.44],[x-seat.facing*.20,railY+y+.115,z],wood);
-    const h=wrap("seat."+seat.id,x,y+railY,z,unit);h.rotation.y=seat.facing===1?0:Math.PI;
+    const [x,y,baseZ]=seat.anchorM,z=wide?Math.sign(baseZ)*.57:baseZ;
+    box(room,seat.id+".leg",[.34,.40,.35],[x,railY+.76,z],beams);
+    box(room,seat.id+".bench",[.46,.10,.44],[x,railY+y-.15,z],quilt);
+    box(room,seat.id+".back",[.08,.47,.44],[x-seat.facing*.20,railY+y+.115,z],wood);
+    const h=wrap("seat."+seat.id,x,y+railY,z,room);h.rotation.y=seat.facing===1?0:Math.PI;
    }
-   light(unit,"coach.cabin-lamp",0,railY+2.19,0,.078,amber);
-   for(const z of [-.58,.58])light(unit,"coach.tail-lamp",-2.123,railY+1.22,z,.07,red);
+   light(room,"coach.cabin-lamp",0,railY+2.19,0,.078,amber);
+   for(const z of [-.58,.58])light(room,"coach.tail-lamp",-2.123,railY+1.22,z,.07,red);
   }
   for(const [i,bogie] of body.bogies.entries()){
    const mount=new T.Group();mount.name=body.id+".bogie."+i;root.add(mount);
@@ -114,11 +124,11 @@ export function createM02PassengerPreview(r02Locomotive?:T.Object3D){
  const poses=(sM:number,travelM:number,sample:(sM:number)=>FrameSample,door:1|-1|0=0)=>{
   const ends:T.Vector3[]=[];
   for(const body of cells){
-   const f=railFrame(sample(sM+body.centerSM)),view=bodyViews.get(body.id)!;
+   const f=railFrame(sample(sM+bodyCenter(body))),view=bodyViews.get(body.id)!;
    view.position.copy(f.p);view.quaternion.copy(f.q);
-   ends.push(f.p.clone().addScaledVector(f.f,body.id==="loco"?-body.lengthM/2:body.lengthM/2).addScaledVector(f.u,railY+.39));
+   ends.push(f.p.clone().addScaledVector(f.f,body.id==="loco"?-halfLength(body):halfLength(body)).addScaledVector(f.u,railY+.39));
    for(const [i,b] of body.bogies.entries()){
-    const bf=railFrame(sample(sM+body.centerSM+b.centerM)),view=root.getObjectByName(body.id+".bogie."+i)!;
+    const bf=railFrame(sample(sM+bodyCenter(body)+b.centerM)),view=root.getObjectByName(body.id+".bogie."+i)!;
     view.position.copy(bf.p);view.quaternion.copy(bf.q);
    }
   }

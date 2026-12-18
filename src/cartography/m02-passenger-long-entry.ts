@@ -10,11 +10,14 @@ import { mountMeasuredRunningHeads } from "./m02-measured-heads";
 import { mountRailTrack, type RailPart } from "./rail-fixed-track";
 import { railFrame } from "./rail-volume";
 import { createRailCart, type RailProbe } from "./rail-cart";
-import { SURFACE_PASSENGER_PROFILE as stock } from "./m02-vehicle-profile";
+import { SURFACE_PASSENGER_PROFILE,ROOMIER_SURFACE_PASSENGER_PROFILE } from "./m02-vehicle-profile";
 import { createM02PassengerPreview } from "./m02-passenger-preview";
 import { height,reserved,path } from "../land";
 import { waters } from "./water/map";
 import {PASSENGER_COLD_BERTH,berthMetres,passengerAutomation,passengerBerthCheckpoint,validatePassengerBerthCheckpoint,type PassengerRead} from "./m02-passenger-auto-contract";
+const wider=import.meta.env.VITE_WS_M02_COACH_ROOM==="1";
+const stock=wider?ROOMIER_SURFACE_PASSENGER_PROFILE:SURFACE_PASSENGER_PROFILE;
+const coachCenter=stock.cells.find(c=>c.id==="coach")!.centerSM;
 const autoScope=import.meta.env.VITE_WS_M02_PASSENGER_AUTO_COLD==="1";
 function coldBerth(){
  if(!autoScope)return null;
@@ -56,7 +59,7 @@ export async function openM02WorldRail(o:Input){
  const check=(p:T.Vector3,q:T.Quaternion,shape:R.Shape)=>world.intersectionWithShape(p,q,shape,undefined,undefined,undefined,undefined,prior);
  const clearance={routeQueries:0,walkingQueries:0};
  for(let s=west.sM;s<=east.sM;s+=.22)for(const b of stock.cells){
-   const f=railFrame(lane.at(s+b.centerSM)),lo=b.bottomAboveRailM+.206,hi=2.60+.206;
+   const f=railFrame(lane.at(s+b.centerSM)),lo=b.bottomAboveRailM+.206,hi=stock.topSweepAboveRailM+.206;
    clearance.routeQueries++;
    const hit=check(f.p.clone().addScaledVector(f.u,(hi+lo)/2),f.q,new R.Cuboid(b.lengthM/2,(hi-lo)/2,stock.halfSweepM));
    if(hit){
@@ -77,20 +80,24 @@ export async function openM02WorldRail(o:Input){
      }
    }
  }
- const work=candidate.works.filter(w=>!w.id.startsWith("west-berth"));
- const face=railFrame(lane.at(west.sM)), spot=new V(...west.center);
- work.push({id:"west-berth",center:spot.clone().addScaledVector(up,.525).toArray(),rotation:face.q.toArray(),size:[12,.15,1.40]});
- for(const dx of [-5.5,-2.7,0,2.7,5.5]){
-   const p=spot.clone().addScaledVector(face.f,dx);
-   let lower=Infinity,upper=-Infinity;
-   for(const x of [-.34,0,.34])for(const z of [-.34,0,.34]){
-    const X=p.x+x,Z=p.z+z;
-    if(!withinWorld(X,Z)||reserved(X,Z,1)||waters.surface(X,Z,10.35)||path(X,Z)<3.4)throw Error("Protected revised west platform footing");
-    const ground=height(X,Z);lower=Math.min(lower,ground);upper=Math.max(upper,ground);
+ const rebuilt=wider?([west,east] as const):([west] as const);
+ const work=candidate.works.filter(w=>!rebuilt.some(b=>w.id.startsWith((b===west?"west":"east")+"-berth")));
+ for(const b of rebuilt){
+   const key=b===west?"west":"east",face=railFrame(lane.at(b.sM)),spot=new V(...b.center);
+   if(wider)spot.addScaledVector(face.right,.35*b.side);
+   work.push({id:key+"-berth",center:spot.clone().addScaledVector(up,.525).toArray(),rotation:face.q.toArray(),size:[12,.15,1.40]});
+   for(const dx of [-5.5,-2.7,0,2.7,5.5]){
+     const p=spot.clone().addScaledVector(face.f,dx);
+     let lower=Infinity,upper=-Infinity;
+     for(const x of [-.34,0,.34])for(const z of [-.34,0,.34]){
+      const X=p.x+x,Z=p.z+z;
+      if(!withinWorld(X,Z)||reserved(X,Z,1)||waters.surface(X,Z,10.35)||path(X,Z)<3.4)throw Error("Protected revised "+key+" platform footing");
+      const ground=height(X,Z);lower=Math.min(lower,ground);upper=Math.max(upper,ground);
+     }
+     lower-=.16;const top=p.y+.45;
+     if(upper>=top||top-lower>6.2)throw Error("Revised "+key+" platform not founded");
+     work.push({id:key+"-berth-support-"+dx,center:p.setY((top+lower)/2).toArray(),rotation:zero.toArray(),size:[.68,top-lower,.68]});
    }
-   lower-=.16;const top=p.y+.45;
-   if(upper>=top||top-lower>6.2)throw Error("Revised west platform not founded");
-   work.push({id:"west-berth-support-"+dx,center:p.setY((top+lower)/2).toArray(),rotation:zero.toArray(),size:[.68,top-lower,.68]});
  }
  for(const w of work.filter(w=>w.id==="west-berth"||w.id==="east-berth")){
    const [x,y,z]=w.size;
@@ -151,9 +158,9 @@ export async function openM02WorldRail(o:Input){
  }
  const rig=createM02PassengerPreview();group.add(rig.root);
  const hulls=stock.cells.map(b=>{
-   const y=.206+(2.60+b.bottomAboveRailM)/2,shape=new R.Cuboid(b.lengthM/2,(2.60-b.bottomAboveRailM)/2,stock.halfSweepM);
+   const y=.206+(stock.topSweepAboveRailM+b.bottomAboveRailM)/2,shape=new R.Cuboid(b.lengthM/2,(stock.topSweepAboveRailM-b.bottomAboveRailM)/2,stock.halfSweepM);
    const rb=world.createRigidBody(R.RigidBodyDesc.kinematicPositionBased());
-   const c=world.createCollider(R.ColliderDesc.cuboid(b.lengthM/2,(2.60-b.bottomAboveRailM)/2,stock.halfSweepM),rb);
+   const c=world.createCollider(R.ColliderDesc.cuboid(b.lengthM/2,(stock.topSweepAboveRailM-b.bottomAboveRailM)/2,stock.halfSweepM),rb);
    return {b,y,shape,rb,c,ax:b.bogies.flatMap(q=>q.axlesM.map(a=>b.centerSM+q.centerM+a))};
  });
  const bodyIds=new Set(hulls.map(b=>b.c.handle));
@@ -217,9 +224,9 @@ export async function openM02WorldRail(o:Input){
    }
    world.updateSceneQueries();
  }
- const seat=()=>{const q=railFrame(lane.at(train.view().s-1.98));return q.p.clone().addScaledVector(q.u,1.366).addScaledVector(q.right,.44);};
+ const seat=()=>{const q=railFrame(lane.at(train.view().s+coachCenter));return q.p.clone().addScaledVector(q.u,1.366).addScaledVector(q.right,.44);};
  const stand=(p:Berth)=>{
-   const f=railFrame(lane.at(p.sM-1.98)), pos=f.p.clone().addScaledVector(f.right,p.side*2.15).addScaledVector(up,1.0);
+   const f=railFrame(lane.at(p.sM+coachCenter)), pos=f.p.clone().addScaledVector(f.right,p.side*(wider?2.50:2.15)).addScaledVector(up,1.0);
    if(!floor.has(p===west?"west":"east"))return null;
    const result=world.castRayAndGetNormal(new R.Ray(pos,down),.9,true,undefined,undefined,undefined,undefined,solid);
    return result&&result.collider.handle===floor.get(p===west?"west":"east")&&result.normal.y>.92?pos.addScaledVector(down,result.timeOfImpact-upAt):null;
@@ -312,7 +319,7 @@ export async function openM02WorldRail(o:Input){
       blockButton.textContent=obstacle?"移除试验障碍":"设置试验障碍";
    }
    x.disabled=rider!=="ride"||!station();info.textContent="客运试验 · "+Math.abs(st.v).toFixed(2)+" m/s";
-   canvas.dataset.m02PassengerLong=JSON.stringify({s:st.s,v:st.v,reason:st.reason,rider,station:station()?.id??null,riderLeg:leg,nativeSweeps:sweeps,headChecks:headsRead,gauge:stock.gaugeM,...clearance,westDoorFoot:(stand(west)?.toArray()??null),spanM:lane.lengthM,pose:game.p.toArray(),floor:!!p,routeGrant:false,...(autoScope?{auto:auto.view(),cold,coldSaved,blocker:st.blockedBy,obstacle:!!obstacle,eastDoorFoot:(stand(east)?.toArray()??null)}: {})});
+   canvas.dataset.m02PassengerLong=JSON.stringify({s:st.s,v:st.v,reason:st.reason,rider,station:station()?.id??null,riderLeg:leg,nativeSweeps:sweeps,headChecks:headsRead,gauge:stock.gaugeM,vehicleWidthM:stock.motion.widthM,vehicleLengthM:stock.lengthM,sweptHalfM:stock.halfSweepM,...clearance,westDoorFoot:(stand(west)?.toArray()??null),spanM:lane.lengthM,pose:game.p.toArray(),floor:!!p,routeGrant:false,...(autoScope?{auto:auto.view(),cold,coldSaved,blocker:st.blockedBy,obstacle:!!obstacle,eastDoorFoot:(stand(east)?.toArray()??null)}: {})});
  }
  return {board,busy:seated,mounted:seated,tick,updateUI,keyEvent:()=>false,pauseManual,restoreHero:()=>{},draw:(a:number)=>{const t=train.view();rig.pose(t.prev+(t.s-t.prev)*a,t.travelM,lane.at,rider!=="ride"&&anchor?anchor.side as 1|-1:undefined)}};
 }
