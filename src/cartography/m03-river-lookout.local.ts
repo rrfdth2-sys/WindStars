@@ -1,5 +1,6 @@
 import * as T from "three";
 import R from "@dimforge/rapier3d-compat";
+import type {Adventure} from "../game";
 import type {Physics} from "../physics";
 import {waters} from "./water/map";
 import {planGroundLookout} from "../../studio/forge/m03-ground-lookout";
@@ -10,7 +11,7 @@ const up=new T.Vector3(0,1,0),down=new T.Vector3(0,-1,0);
 const colors={stone:0x655e55,deck:0x9d7952,post:0x68472f,rail:0x754c30};
 
 /** Closed M03 scenery candidate: no changes to rail service, water, terrain or player. */
-export function mountM03RiverLookout({phys,scene,canvas}:{phys:Physics;scene:T.Scene;canvas:HTMLCanvasElement}){
+export function mountM03RiverLookout({phys,scene,canvas,game}:{phys:Physics;scene:T.Scene;canvas:HTMLCanvasElement;game:Adventure}){
  const raw=import.meta.env.VITE_WS_M03_RIVER_LOOKOUT;
  if(!raw||import.meta.env.VITE_WS_M02_UNIFIED!=="1"||import.meta.env.VITE_WS_RECOVERY_SEALED_FORGE!=="1")
   throw Error("M03 lookout requires the private unified host");
@@ -59,6 +60,22 @@ export function mountM03RiverLookout({phys,scene,canvas}:{phys:Physics;scene:T.S
    const deck=checked[1],stand=deck.at.clone().addScaledVector(up,deck.half[1]+.012);
    if(!phys.canStand(stand)||foot(stand,.20,.10)?.collider.handle!==colliders[1].handle)
     throw Error("M03 measured timber deck is not walkable");
+   if(import.meta.env.VITE_WS_M03_RIVER_LOOKOUT_TRACE==="1"){
+    // Explicit private test build only; read actual player footing, never move it.
+    canvas.addEventListener("m03-river-lookout-observe",event=>{
+     const a=game.p,ground=foot(a,.24,.30),goal=(event as CustomEvent<number[]>).detail;
+     const ray=Array.isArray(goal)&&goal.length===3&&goal.every(Number.isFinite)?
+      new T.Vector3(goal[0]-a.x,0,goal[2]-a.z):null;
+     const n=ray?.length()??0;
+     const sweep=ray&&n>.005&&n<1.7?world.castShape(phys.body.translation(),rot,ray.normalize(),phys.capsule.shape,
+      0,n,false,undefined,undefined,undefined,undefined,solid):null;
+     canvas.dataset.m03RiverLookoutTrace=JSON.stringify({xyz:a.toArray(),
+      physicalCapsule:phys.capsule.isEnabled(),grounded:phys.grounded,time:game.time,
+      velocity:game.v.toArray(),swept:sweep?{timeOfImpact:sweep.time_of_impact,handle:sweep.collider.handle,shape:sweep.collider.shapeType()}:null,
+      onDeck:ground?.collider.handle===colliders[1].handle,
+      wet:!!waters.sample({x:a.x,y:a.y+.08,z:a.z},10.35,.04)});
+    });
+   }
    scene.add(group);
    canvas.dataset.m03RiverLookout=JSON.stringify({parts:7,supportSamples:queries,deckM2:1.94*1.44,traffic:false});
   }catch(e){
