@@ -143,6 +143,134 @@ try{
  const prior=JSON.parse(read(surveyPath)),source=JSON.parse(read(web+".receipt.json")).result;
  assert.deepEqual(prior.source,source);
  const unitY=new V(0,1,0),solid=c=>c.isEnabled()&&!c.isSensor()&&c.handle!==phys.capsule.handle;
+ if(process.env.WS_M03_RIVER_DRY_GRID_LOOKOUT_RECEIPT){
+   const priorWalk=read(process.env.WS_M03_RIVER_DRY_GRID_LOOKOUT_RECEIPT);
+   assert.equal(hash(priorWalk),"e5b269882411adf863b5e5dbb9bc2b52a56b7f78ba3d3c98eb7133443a5e5934");
+   const accepted=JSON.parse(priorWalk);
+   assert.equal(accepted.status,"PASS_NATIVE_RIVER_LOOKOUT_WALK_AND_GUARD");
+   assert.deepEqual(accepted.source,source);
+   const from=new V(...accepted.walking.tape.at(-1).xyz),to=new V(...controls);
+   const midY=(from.y+to.y)/2,step=.6,side=10;
+   const xMin=Math.min(from.x,to.x)-side,zMin=Math.min(from.z,to.z)-side;
+   const nx=Math.ceil((Math.abs(from.x-to.x)+2*side)/step),nz=Math.ceil((Math.abs(from.z-to.z)+2*side)/step);
+   const probeBody=new Rap.Capsule(.545,.30),stats={missingFloor:0,steepFloor:0,lateralEdge:0,wet:0,blocked:0,clear:0};
+   let chunk="";
+   function inspect(x,z){
+     const at=new V(x,midY,z);
+     const key=Math.floor(x/32)+","+Math.floor(z/32);
+     if(key!==chunk){phys.stream(at);phys.world.updateSceneQueries();chunk=key;}
+     const h=foot(at,1.40,1.40);
+     if(!h)return {why:"missingFloor"};
+     if(h.normal.y<.85)return {why:"steepFloor"};
+     at.y+=1.40-h.timeOfImpact;
+     const edges=[[.22,0],[-.22,0],[0,.22],[0,-.22]];
+     for(const [dx,dz] of edges){
+       const rim=at.clone().add(new V(dx,0,dz)),hit=foot(rim,.24,.24);
+       if(!hit||hit.normal.y<.85||Math.abs(hit.timeOfImpact-.24)>.12)return {why:"lateralEdge"};
+     }
+     if([.035,.16,.50].some(y=>!!waters.sample(at.clone().addScaledVector(up,y),10.35,.04)))return {why:"wet"};
+     if(phys.world.intersectionWithShape(at.clone().addScaledVector(up,.92),rot,probeBody,
+         undefined,undefined,undefined,undefined,solid))return {why:"blocked"};
+     return {why:"clear",at};
+   }
+   const grid=new Map(),key=(i,j)=>i+","+j;
+   for(let i=0;i<=nx;i++)for(let j=0;j<=nz;j++){
+     const n=inspect(xMin+i*step,zMin+j*step);
+     stats[n.why]++;
+     if(n.at)grid.set(key(i,j),{i,j,at:n.at});
+   }
+   const endA=inspect(from.x,from.z),endB=inspect(to.x,to.z);
+   assert(endA.at&&endB.at&&Math.abs(endA.at.y-from.y)<.10&&Math.abs(endB.at.y-to.y)<.10,
+     JSON.stringify({failedKnownFooting:[endA,endB],from,to,stats}));
+   let edgeChecks=0;
+   const link=(a,b)=>{
+     const dist=Math.hypot(b.x-a.x,b.z-a.z);
+     if(Math.abs(a.y-b.y)>Math.min(.20,dist*.47+.02))return false;
+     for(let k=1,n=Math.ceil(dist/.15);k<n;k++){
+       const p=a.clone().lerp(b,k/n);
+       const obs=inspect(p.x,p.z);edgeChecks++;
+       if(!obs.at||Math.abs(obs.at.y-p.y)>.10)return false;
+     }
+     return true;
+   };
+   function grow(anchor){
+     const pool=[...grid.values()].filter(n=>n.at.distanceTo(anchor)<.91&&link(anchor,n.at));
+     const seen=new Map(pool.map(n=>[key(n.i,n.j),null]));
+     for(let ii=0;ii<pool.length;ii++){
+       const n=pool[ii];
+       for(const [dx,dz] of [[1,0],[-1,0],[0,1],[0,-1]]){
+         const k=key(n.i+dx,n.j+dz),adj=grid.get(k);
+         if(!seen.has(k)&&adj&&link(n.at,adj.at)){seen.set(k,key(n.i,n.j));pool.push(adj);}
+       }
+     }
+     return seen;
+   }
+   const A=grow(endA.at),B=grow(endB.at);
+   assert(A.size>0&&B.size>0,"no grid controls reconnected to both actual known footings");
+   let nearest=null,joined=null;
+   for(const ka of A.keys()){
+     if(B.has(ka)){joined=ka;break;}
+     for(const kb of B.keys()){
+       const a=grid.get(ka).at,b=grid.get(kb).at,gap=a.distanceTo(b);
+       if(!nearest||gap<nearest.gap)nearest={a:a.toArray(),b:b.toArray(),gap};
+     }
+   }
+   const pathSide=(tree,k)=>{const rows=[];for(;k!==null;k=tree.get(k))rows.push(grid.get(k).at.toArray());return rows;};
+   const path=joined===null?[]:[endA.at.toArray(),...pathSide(A,joined).reverse(),...pathSide(B,B.get(joined)),endB.at.toArray()];
+   const walkMode=process.env.WS_M03_RIVER_DRY_GRID_WALK==="1";
+   let walk=null;
+   if(walkMode){
+     assert(path.length>=2,"cannot walk an unconnected survey");
+     const points=path.map(x=>new V(...x)),begin=points.at(-1);
+     assert(phys.canStand(begin));
+     const actor=begin.clone(),vel=new V(),handle=phys.capsule.handle;
+     const traces=[];
+     let ticks=0;
+     phys.warp(actor);
+     function leg(goals,label){
+       let metres=0,loss=0,worstLoss=0,maxFrameM=0;
+       const first=actor.toArray();
+       for(const [index,goal] of goals.entries()){
+         let n=0;
+         for(;n<160;n++){
+           const d=goal.clone().sub(actor);d.y=0;
+           if(d.length()<.05&&Math.abs(goal.y-actor.y)<.14&&phys.grounded)break;
+           d.multiplyScalar(Math.min(1.18/Math.max(d.length(),1e-9),31));
+           vel.x=d.x;vel.z=d.z;vel.y=Math.max(-4,vel.y-9.81/60);
+           const prior=actor.clone(),delta=phys.move(actor,vel,++ticks/60),frame=actor.distanceTo(prior);
+           metres+=frame;maxFrameM=Math.max(maxFrameM,frame);
+           loss=phys.grounded?0:loss+1;worstLoss=Math.max(worstLoss,loss);
+           assert(delta.length()<.10&&frame<.10&&phys.capsule.handle===handle&&phys.capsule.isEnabled());
+           assert(worstLoss<=8,"unreliable support "+JSON.stringify({label,index,n,actor:actor.toArray(),goal:goal.toArray(),worstLoss}));
+           assert(![.035,.16,.50].some(y=>!!waters.sample(actor.clone().addScaledVector(up,y),10.35,.04)),"wet footprint");
+         }
+         assert(n<160,"native capsule refused a screened waypoint "+JSON.stringify({label,index,actor:actor.toArray(),goal:goal.toArray()}));
+         traces.push({label,index,ticks,position:actor.toArray(),grounded:phys.grounded});
+         if(index%15===0) console.log(JSON.stringify({label,index,ticks,metres}));
+       }
+       return {first,last:actor.toArray(),metres,maxFrameM,worstLoss,grounded:phys.grounded};
+     }
+     try{
+       const outbound=leg([...points].reverse().slice(1),"platform-to-lookout-approach");
+       const inbound=leg(points.slice(1),"lookout-approach-to-platform");
+       assert(outbound.grounded&&inbound.grounded&&actor.distanceTo(begin)<.15);
+       walk={outbound,inbound,ticks,traces};
+     }catch(e){
+       write(out,JSON.stringify({status:"HOLD_SCREENED_CANDIDATE_WALK_FAILED",source,error:String(e),ticks,traces,path},null,2)+"\n",{flag:"wx"});
+       throw e;
+     }
+   }
+   const boundary=tree=>[...tree.keys()].some(k=>{const {i,j}=grid.get(k);return i===0||i===nx||j===0||j===nz;});
+   assert.equal(canvas.dataset.m02Unified,beforeOwner);
+   assert(stage.buffers.every(n=>phys.world.getCollider(n)?.isEnabled()));
+   assert.deepEqual([...old.data].slice(0,saved.length),saved);
+   write(out,JSON.stringify({status:walk?"PASS_NATIVE_OLD_PATH_LOOKOUT_APPROACH_ROUND_TRIP":joined===null?"SURVEY_COMPLETE_NO_SCREENED_CONNECTION":"SCREENED_CANDIDATE_NOT_WALKED",
+     scope:"Read-only, bounded native survey of existing ground between the accepted river lookout landward approach and the old Tide Ledge platform. Not a path proof or a conclusion for the wider map.",
+     source,lookoutReceiptSHA:hash(priorWalk),stepM:step,sideMarginM:side,shape:[nx+1,nz+1],stats,edgeChecks,
+     seedRegion:[A.size,B.size],outerEdgeReached:[boundary(A),boundary(B)],nearest,path,walk,
+     endpoints:[endA.at.toArray(),endB.at.toArray()],routeGrant:false,newTrackM:0,newPathM:0,playerTraversal:walk?"same native player capsule; old platform to landward approach and return":"NOT RUN",android:"NOT RUN",webTouch:"NOT RUN"
+   },null,2)+"\n",{flag:"wx"});
+ }else{
  const seed=prior.shortlist.filter(x=>x.id==="river-balcony"&&x.layer==="L-2");
  assert(seed.length);
  const candidates=[],attempts=[];
@@ -242,4 +370,5 @@ try{
    areaM2,walking:{inbound,atLookout:atLookout.toArray(),guardStop:stop.toArray(),attemptedBeyondGuardM:1.1,actualGuardApproachM:ahead,outbound,tape},
    android:"NOT RUN",webTouch:"NOT RUN",routeGrant:false,addedRailM:0};
  write(out,JSON.stringify(result,null,2)+"\n",{flag:"wx"});
+ }
 }finally{await v.close();}
