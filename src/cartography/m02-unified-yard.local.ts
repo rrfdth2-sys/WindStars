@@ -155,7 +155,8 @@ export async function prepareUnifiedYard(){
     mine:{id:site.contract.vehicles.mine,berth:mine.current().id,moving:!!mine.target(),xyz:mine.point().position},passenger:{id:site.contract.vehicles.passenger,xyz:drives.passenger.point().position},occupiedAvatar:false,routeGrant:false,
     ...(dockTrial?{dock:{open:!!plate,bodyFixed:mineFixed(),physicalPlate:!!plate?.c.isEnabled(),
       serial:rig.travel.mine.group[0].handle,blockedRetraction,edge:plate?.edge.toArray(),sill:plate?.sill.toArray(),
-      player:host.game.p.toArray(),grounded:host.phys.grounded}}:{})});
+      player:host.game.p.toArray(),grounded:host.phys.grounded,
+      cabinFooting:!host.busy()&&host.phys.grounded&&rig.mineCabinFooting(host.game.p,host.phys.capsule)}}:{})});
   }
   return {tick};
  }};

@@ -231,6 +231,25 @@ export function mountIsolatedTransfer(scene:T.Scene,world:R.World,site:Site,r:Tr
    world.updateSceneQueries();
    return {c:object.c,length,edge,sill,at,rot};
  }
+ /** An enabled physical walker standing on this stopped vehicle, not merely
+  * nearby or over the platform. This is a read-only witness, never a seat claim. */
+ function mineCabinFooting(feet:T.Vector3,actor:R.Collider){
+   const car=travel.mine,cabin=board?.role==="mine"?board.cabin:null;
+   if(!cabin||!car?.stationary||!world.getCollider(actor.handle)||!actor.isEnabled()||actor.isSensor()||
+      !world.getCollider(cabin.hull.handle)||!cabin.hull.isEnabled()||
+      cabin.body.bodyType()!==R.RigidBodyType.Fixed)return false;
+   const at=actor.translation();
+   if(Math.hypot(feet.x-at.x,feet.z-at.z)>.012||Math.abs(feet.y+.86-at.y)>.014)return false;
+   const pos=cabin.hull.translation(),q=cabin.hull.rotation();
+   const relative=feet.clone().sub(new V(pos.x,pos.y,pos.z)).applyQuaternion(new Q(q.x,q.y,q.z,q.w).invert());
+   const unit=MINE_CART_PROFILE.cells[0];
+   // The center must be inside by a capsule radius on both sides; this
+   // rejects overhanging edges and the last portion of the deployed plate.
+   if(Math.abs(relative.x)>unit.lengthM*.5-.31||Math.abs(relative.z)>unit.widthM*.5-.31)return false;
+   const hit=world.castRayAndGetNormal(new R.Ray(feet.clone().addScaledVector(up,.10),up.clone().negate()),.15,
+       true,undefined,undefined,undefined,undefined,c=>c.handle===cabin.hull.handle);
+   return !!hit&&hit.normal.y>.98&&Math.abs(hit.timeOfImpact-.10)<.036;
+ }
  /** No traction while the deck is open. A world hit, not a UI request,
   * guards retracting under a rider. Actor handles come from the seated host. */
  function closeBoarding(actorHandles:ReadonlySet<number>){
@@ -257,7 +276,7 @@ export function mountIsolatedTransfer(scene:T.Scene,world:R.World,site:Site,r:Tr
    });
    world.updateSceneQueries();return true;
  }
- return {group,ground,soil,physical,points,initial,travel,feedback,fixed,prepareFixed,request,head,passengerVisual,openBoarding,closeBoarding,
+ return {group,ground,soil,physical,points,initial,travel,feedback,fixed,prepareFixed,request,head,passengerVisual,openBoarding,closeBoarding,mineCabinFooting,
    get openBoardingRole(){return board?.role??null},
    get tick(){return tick},get outer(){return outer}};
 }
