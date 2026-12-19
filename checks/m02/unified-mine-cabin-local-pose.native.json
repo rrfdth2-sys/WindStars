@@ -1,0 +1,43 @@
+{
+  "status": "PASS_NATIVE_LOCAL_CABIN_POSE_AND_DOCK_REGRESSION",
+  "scope": "Native isolated cabin pose probe on a fixed unloaded rigid body plus normal in/out walk and empty dispatch on the original cart. No passenger on moving vehicle; no permission change, browser, Android or public transfer.",
+  "baseCommit": "ffbcabbfb05d52a270b2c04e0284dfbe3492a9c8",
+  "rawReceiptSha256": "c5670d44e18a1797a65c8e439cbf5e92cfd73c0eb5a5dd5d1ced26cf1d29569c",
+  "harnessSha256": "f86bc01d94ee7236f018cdafd0d833c24a02417d9881b1c7d2d818aa0bce2180",
+  "cabinSourceSha256": "8210165f07d3317e62d0f4a8a70ee76ca42d422004dabecaee6ee51e4fc48aa8",
+  "localPose": {
+    "name": "native local cabin rigid pose and ground-mounted plate",
+    "tick": 691,
+    "colliders": 8,
+    "checks": [
+      {
+        "maxColliderGapM": 1.4505774941189875e-05,
+        "seatGap": 6.561589470613539e-06,
+        "plateDriftM": 0,
+        "benchSupported": true,
+        "standingFloorSupported": true
+      },
+      {
+        "maxColliderGapM": 1.5596111723514782e-05,
+        "seatGap": 4.973874852796712e-06,
+        "plateDriftM": 0,
+        "benchSupported": true,
+        "standingFloorSupported": true
+      }
+    ],
+    "fixedDockingStillRequired": true,
+    "liveTrip": false
+  },
+  "realWalkIntoCabinM": 1.4565271258492565,
+  "realWalkBackToPlatformM": 1.439719376725421,
+  "retractRefusedWhileBodyOccupied": true,
+  "sameBodyAndTypeRestored": true,
+  "emptyReturnM": 16.886921427193272,
+  "notRun": [
+    "occupied plate retraction",
+    "moving player seat",
+    "loaded transfer",
+    "Chrome",
+    "Android"
+  ]
+}

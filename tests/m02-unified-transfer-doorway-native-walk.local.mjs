@@ -9,6 +9,7 @@ import {createRequire} from "node:module";
 import assert from "node:assert/strict";
 import {createServer} from "vite";
 import * as T from "three";
+const cabinPoseProbe=process.env.WS_M02_CABIN_LOCAL_POSE_PROBE==="1";
 const localDiagnostic=process.env.WS_STATIONARY_DOOR_DEBUG==="1";
 const [disk,web,out]=process.argv.slice(2).map(x=>resolve(x));assert(disk&&web&&out);
 const hash=b=>createHash("sha256").update(b).digest("hex"),docs=JSON.parse(read(disk));
@@ -200,7 +201,7 @@ try{
  console.log(JSON.stringify(survey,null,2));
  const {mountIsolatedTransfer}=await mod("cartography/m02-transfer-native-fixture");
  phys.stream(new T.Vector3(...dep.deck.center));phys.world.updateSceneQueries();
- const rig=mountIsolatedTransfer(scene,phys.world,dep,recipe,transferWorks,undefined,true,true);
+ const rig=mountIsolatedTransfer(scene,phys.world,dep,recipe,transferWorks,undefined,true,true,cabinPoseProbe);
  assert.equal(rig.soil,null,"cannot duplicate world terrain");
  const first=role=>dep.contract.berths[role].find(x=>x.zone==="platform"&&localDiagnostic&&role==="mine")??dep.contract.berths[role][0];
  const parked=[];
@@ -309,6 +310,45 @@ try{
  assert.equal(desk.snapshot(rig.tick).vehicles.mine.berth,"platform");
  assert.equal(rig.request("east","store"),false);
  assert.throws(()=>cars.mine.begin(dep.contract.berths.mine[0],()=>true),/open carriage|dispatch tried/);
+ if(cabinPoseProbe){
+   const V=T.Vector3,Q=T.Quaternion;
+   const vec=p=>new V(p.x,p.y,p.z),quat=p=>new Q(p.x,p.y,p.z,p.w);
+   const pose={p:vec(body.translation()),q:quat(body.rotation())};
+   const platePose=vec(plate.c.translation());assert.equal(plate.c.parent(),null);
+   const parts=[...rig.physical.entries()].flatMap(([k,o])=>
+     o.group==="mine-cabin-railing"||o.group==="mine-cabin-bench"?[phys.world.getCollider(k)]:[]);
+   assert.equal(parts.length,8);
+   assert(parts.every(k=>k.isEnabled()&&!k.isSensor()&&k.parent()?.handle===key));
+   const local=p=>p.clone().sub(pose.p).applyQuaternion(pose.q.clone().invert());
+   const offsets=parts.map(p=>local(vec(p.translation())));
+   const shelfBefore=rig.mineBenchReadback(phys.capsule);assert(shelfBefore?.benchSupported&&shelfBefore?.standSupported);
+   const checks=[];
+   try{
+     // Geometry-only transform on the fixed docked body while unoccupied.
+     // This is not track motion, a dispatch grant, or passenger travel.
+     for(const [offset,angle] of [[[.37,.22,-.15],.23],[[-.20,.12,.09],-.17]]){
+       const to=pose.p.clone().add(new V(...offset)),rot=new Q().setFromAxisAngle(new V(0,1,0),angle).multiply(pose.q);
+       body.setTranslation(to,true);body.setRotation(rot,true);
+       phys.world.propagateModifiedBodyPositionsToColliders();phys.world.updateSceneQueries();
+       const errors=parts.map((k,i)=>offsets[i].clone().applyQuaternion(rot).add(to).distanceTo(vec(k.translation())));
+       const bench=rig.mineBenchReadback(phys.capsule);
+       const seatGap=local(new V(...shelfBefore.surface)).applyQuaternion(rot).add(to).distanceTo(new V(...bench.surface));
+       const plateDriftM=platePose.distanceTo(vec(plate.c.translation()));
+       const maxColliderGapM=Math.max(...errors);
+       assert(maxColliderGapM<.00003&&seatGap<.00003&&plateDriftM===0);
+       assert(bench.benchSupported&&bench.standSupported);
+       assert.equal(rig.openBoardingRole,"mine");assert.equal(rig.request("east","store"),false);
+       assert.throws(()=>cars.mine.begin(dep.contract.berths.mine[0],()=>true),/dispatch tried/);
+       checks.push({maxColliderGapM,seatGap,plateDriftM,benchSupported:bench.benchSupported,standingFloorSupported:bench.standSupported});
+     }
+   }finally{
+     body.setTranslation(pose.p,true);body.setRotation(pose.q,true);
+     phys.world.propagateModifiedBodyPositionsToColliders();phys.world.updateSceneQueries();
+   }
+   const restored=rig.mineBenchReadback(phys.capsule);
+   assert(new V(...restored.surface).distanceTo(new V(...shelfBefore.surface))<.00003);
+   keep("native local cabin rigid pose and ground-mounted plate",{colliders:parts.length,checks,fixedDockingStillRequired:true,liveTrip:false});
+ }
  const axis=plate.sill.clone().sub(plate.edge).normalize();axis.y=0;axis.normalize();
  const step=plate.sill.clone().sub(plate.edge),rows=[];
  const quat={x:0,y:0,z:0,w:1},shape=new Rm.Capsule(.56,.3);
@@ -379,7 +419,7 @@ try{
    assert.equal(phys.capsule.handle,actorKey);assert.deepEqual(JSON.parse(canvas.dataset.m02Unified).owners,registry.owners);
    driveReceipt.motion=cars.mine.evidence;
  }
- driveReceipt.status=localDiagnostic?"PASS_STATIONARY_LOCAL_WALK_DIAGNOSTIC":"PASS_NATIVE_REAL_CAPSULE_FOOTPLATE_AND_EMPTY_RETURN";
+ driveReceipt.status=cabinPoseProbe&&!localDiagnostic?"PASS_NATIVE_LOCAL_CABIN_POSE_AND_DOCK_REGRESSION":localDiagnostic?"PASS_STATIONARY_LOCAL_WALK_DIAGNOSTIC":"PASS_NATIVE_REAL_CAPSULE_FOOTPLATE_AND_EMPTY_RETURN";
  driveReceipt.scope="Real native Physics.move controlled one capsule from deck onto the stationary mine floor and back. Full mode also dispatches the same empty cart back to storage after successful retraction. No rider seat, loaded movement, production Web, or Android.";
  delete driveReceipt.live;saveDrive();
  }catch(e){driveReceipt.error=String(e.stack??e);saveDrive();throw e;}

@@ -27,10 +27,10 @@ export function mountIsolatedTransfer(scene:T.Scene,world:R.World,site:Site,r:Tr
  const physical=new Map<number,{id:string;group:string}>();
  const norm=(p:RailVec)=>new V(...p).normalize();
  function frame(f:RailVec):T.Quaternion{const x=norm(f),z=x.clone().cross(up).normalize();return new Q().setFromRotationMatrix(new T.Matrix4().makeBasis(x,z.clone().cross(x),z))}
- function place(id:string,tag:string,color:number,p:T.Vector3,q:T.Quaternion,size:RailVec, movable?:R.RigidBody){
-   const mesh=new T.Mesh(box,m(color));mesh.scale.set(...size);mesh.position.copy(p);mesh.quaternion.copy(q);mesh.name=id;group.add(mesh);
+ function place(id:string,tag:string,color:number,p:T.Vector3,q:T.Quaternion,size:RailVec, movable?:R.RigidBody,localVisual?:T.Group){
+   const mesh=new T.Mesh(box,m(color));mesh.scale.set(...size);mesh.position.copy(p);mesh.quaternion.copy(q);mesh.name=id;(localVisual??group).add(mesh);
    const c=R.ColliderDesc.cuboid(size[0]/2,size[1]/2,size[2]/2);
-   if(!movable)c.setTranslation(...p.toArray()).setRotation(q);
+   if(!movable||localVisual)c.setTranslation(...p.toArray()).setRotation(q);
    const coll=world.createCollider(c,movable);
    physical.set(coll.handle,{id,group:tag});
    return {c:coll,mesh};
@@ -169,7 +169,7 @@ export function mountIsolatedTransfer(scene:T.Scene,world:R.World,site:Site,r:Tr
     if(n<.92||d>.024)return null;
     return {errorM:Math.max(d,L.errorM,R0.errorM),normalY:Math.min(n,L.normalY,R0.normalY),name:physical.get(tread.collider.handle)!.id,bridged:true};
  };
- type Cabin={bench?:{collider:R.Collider;surface:T.Vector3;stand:T.Vector3;rotation:T.Quaternion};body:R.RigidBody;hull:R.Collider;closed:R.Shape;floorVisual:T.Mesh;rails:ReturnType<typeof place>[];original:T.Mesh};
+ type Cabin={bench?:{collider:R.Collider;surface:T.Vector3;stand:T.Vector3};body:R.RigidBody;hull:R.Collider;closed:R.Shape;visual:T.Group;rails:ReturnType<typeof place>[];original:T.Mesh};
  let board:{role:ExchangeRole;object:ReturnType<typeof place>;at:T.Vector3;rot:T.Quaternion;length:number;cabin?:Cabin}|null=null;
  // Opt-in native trial. The cabin is already stopped at the interlocked dock.
  // Hold its existing body fixed for ordinary grounded walking; retain its
@@ -199,21 +199,24 @@ export function mountIsolatedTransfer(scene:T.Scene,world:R.World,site:Site,r:Tr
    check(body.bodyType()===R.RigidBodyType.KinematicPositionBased,"expected ordinary mine motion body at dock");
    body.setBodyType(R.RigidBodyType.Fixed,true);
    hull.setShape(new R.ConvexPolyhedron(new Float32Array(vertices)));
-   const wp=(p:RailVec)=>new V(...p).applyQuaternion(q).add(new V(pos.x,pos.y,pos.z));
+   const visual=new T.Group();visual.name=r.id+".mine-open-cabin.visual";
+   visual.position.set(pos.x,pos.y,pos.z);visual.quaternion.copy(q);group.add(visual);
+   const cabinPart=(id:string,tag:string,color:number,center:RailVec,size:RailVec)=>
+       place(r.id+".mine-open-cabin."+id,tag,color,new V(...center),new Q(),size,body,visual);
    const floorVisual=new T.Mesh(box,m(0x9b764f));
-   floorVisual.name=r.id+".mine-open-cabin.floor";floorVisual.position.copy(wp(floor.center));
-   floorVisual.quaternion.copy(q);floorVisual.scale.set(...floor.size);group.add(floorVisual);
-   const rails=rim.map(({center,size},i)=>place(r.id+".mine-open-cabin.rail."+i,"mine-cabin-railing",0x9b764f,wp(center),q,size));
+   floorVisual.name=r.id+".mine-open-cabin.floor";floorVisual.position.set(...floor.center);
+   floorVisual.scale.set(...floor.size);visual.add(floorVisual);
+   const rails=rim.map(({center,size},i)=>cabinPart("rail."+i,"mine-cabin-railing",0x9b764f,center,size));
    let bench:Cabin["bench"];
    if(stationaryMineBenchTrial){
-      const shelf=place(r.id+".mine-open-cabin.bench","mine-cabin-bench",0x755035,wp([-.81,ground+.394,0]),q,[.43,.092,.90]);
-      const legA=place(r.id+".mine-open-cabin.bench.left","mine-cabin-bench",0x444b50,wp([-.83,ground+.174,-.36]),q,[.14,.348,.11]);
-      const legB=place(r.id+".mine-open-cabin.bench.right","mine-cabin-bench",0x444b50,wp([-.83,ground+.174,.36]),q,[.14,.348,.11]);
+      const shelf=cabinPart("bench","mine-cabin-bench",0x755035,[-.81,ground+.394,0],[.43,.092,.90]);
+      const legA=cabinPart("bench.left","mine-cabin-bench",0x444b50,[-.83,ground+.174,-.36],[.14,.348,.11]);
+      const legB=cabinPart("bench.right","mine-cabin-bench",0x444b50,[-.83,ground+.174,.36],[.14,.348,.11]);
       rails.push(shelf,legA,legB);
-      bench={collider:shelf.c,surface:wp([-.81,ground+.440,0]),stand:wp([-.13,ground+.015,0]),rotation:q.clone()};
+      bench={collider:shelf.c,surface:new V(-.81,ground+.440,0),stand:new V(-.13,ground+.015,0)};
    }
    car.shell[0].visible=false;
-   return {body,hull,closed,floorVisual,rails,original:car.shell[0],bench};
+   return {body,hull,closed,visual,rails,original:car.shell[0],bench};
  }
  function openBoarding(role:ExchangeRole,p:Pose,facing:1|-1){
    const car=travel[role];
@@ -260,20 +263,30 @@ export function mountIsolatedTransfer(scene:T.Scene,world:R.World,site:Site,r:Tr
  }
  // Measured hard points only. A physical seat does not give the world
  // authority to attach or move the avatar.
+ function syncMineCabinVisual(){
+   const cab=board?.cabin;if(!cab)return null;
+   const pos=cab.body.translation(),q=cab.body.rotation();
+   cab.visual.position.set(pos.x,pos.y,pos.z);cab.visual.quaternion.set(q.x,q.y,q.z,q.w);
+   return cab.visual;
+ }
  function mineBenchReadback(actor:R.Collider){
-   const b=board?.cabin?.bench,hull=board?.cabin?.hull;
-   if(!b||!hull||!b.collider.isEnabled())return null;
+   const cab=board?.cabin,b=cab?.bench,hull=cab?.hull;
+   const visual=syncMineCabinVisual();
+   if(!b||!hull||!visual||!b.collider.isEnabled())return null;
+   const surface=b.surface.clone().applyQuaternion(visual.quaternion).add(visual.position);
+   const stand=b.stand.clone().applyQuaternion(visual.quaternion).add(visual.position);
+   const rotation=visual.quaternion;
    const down=new V(0,-1,0);
-   const top=world.castRayAndGetNormal(new R.Ray(b.surface.clone().addScaledVector(up,.12),down),.17,true,
+   const top=world.castRayAndGetNormal(new R.Ray(surface.clone().addScaledVector(up,.12),down),.17,true,
      undefined,undefined,undefined,undefined,c=>c.handle===b.collider.handle);
-   const floor=world.castRayAndGetNormal(new R.Ray(b.stand.clone().addScaledVector(up,.10),down),.16,true,
+   const floor=world.castRayAndGetNormal(new R.Ray(stand.clone().addScaledVector(up,.10),down),.16,true,
      undefined,undefined,undefined,undefined,c=>c.handle===hull.handle);
    const solid=(c:R.Collider)=>c.handle!==actor.handle&&c.isEnabled()&&!c.isSensor();
-   const standingClear=!world.intersectionWithShape(b.stand.clone().addScaledVector(up,.86),b.rotation,new R.Capsule(.56,.30),
+   const standingClear=!world.intersectionWithShape(stand.clone().addScaledVector(up,.86),rotation,new R.Capsule(.56,.30),
      undefined,undefined,undefined,undefined,solid);
-   const torsoClear=!world.intersectionWithShape(b.surface.clone().addScaledVector(up,.50),b.rotation,new R.Capsule(.27,.205),
+   const torsoClear=!world.intersectionWithShape(surface.clone().addScaledVector(up,.50),rotation,new R.Capsule(.27,.205),
      undefined,undefined,undefined,undefined,solid);
-   return {surface:b.surface.toArray(),stand:b.stand.toArray(),benchSupported:!!top&&top.normal.y>.98&&Math.abs(top.timeOfImpact-.12)<.006,
+   return {surface:surface.toArray(),stand:stand.toArray(),benchSupported:!!top&&top.normal.y>.98&&Math.abs(top.timeOfImpact-.12)<.006,
       standSupported:!!floor&&floor.normal.y>.98&&Math.abs(floor.timeOfImpact-.115)<.007,standingClear,torsoClear};
  }
  /** No traction while the deck is open. A world hit, not a UI request,
@@ -285,15 +298,15 @@ export function mountIsolatedTransfer(scene:T.Scene,world:R.World,site:Site,r:Tr
      undefined,undefined,undefined,undefined,c=>actorHandles.has(c.handle)&&c.isEnabled()&&!c.isSensor());
    if(hit)return false;
    if(board.cabin){
-     const {body,hull,closed,floorVisual,rails,original}=board.cabin;
+     const {body,hull,closed,visual,rails,original}=board.cabin;
      if(world.intersectionWithShape(hull.translation(),hull.rotation(),closed,
         undefined,undefined,undefined,undefined,c=>actorHandles.has(c.handle)&&c.isEnabled()&&!c.isSensor()))return false;
      hull.setShape(closed);
      const park=body.translation(),facing=body.rotation();
      body.setBodyType(R.RigidBodyType.KinematicPositionBased,true);
      body.setNextKinematicTranslation(park);body.setNextKinematicRotation(facing);
-     group.remove(floorVisual);original.visible=true;
-     for(const {mesh,c} of rails){group.remove(mesh);physical.delete(c.handle);world.removeCollider(c,true);}
+     group.remove(visual);original.visible=true;
+     for(const {c} of rails){physical.delete(c.handle);world.removeCollider(c,true);}
    }
    group.remove(board.object.mesh);physical.delete(board.object.c.handle);world.removeCollider(board.object.c,true);
    const role=board.role;board=null;
