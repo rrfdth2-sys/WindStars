@@ -63,7 +63,17 @@ export async function prepareUnifiedYard(){
   const parking=stored===null?null:readTransferParking(site.contract,JSON.parse(stored));
   const dockTrial=import.meta.env.VITE_WS_M02_UNIFIED_YARD_DOCK==="1";
   const benchTrial=dockTrial&&import.meta.env.VITE_WS_M02_UNIFIED_YARD_BENCH==="1";
-  const rig=mountIsolatedTransfer(host.scene,host.phys.world,site,recipe,works,undefined,true,dockTrial,benchTrial);
+  const closedReceiver=import.meta.env.VITE_WS_M02_YARD_SHAFT_CLOSED_RECEIVER==="1";
+  if(closedReceiver){
+   // Never apply the donor suppression as a stand-alone yard or an open shaft.
+   // This is a geometry isolation precondition, not a grant to the yard.
+   const prior=JSON.parse(host.canvas.dataset.m02TideShaft??"null");
+   if(prior?.site!==import.meta.env.VITE_WS_M02_SHAFT_PIN||prior.noPublicRouting!==true||
+      prior.id!=="m02.ridge-tide.loaded"||prior.closedPort!=="m02.ridge-link.run.end"||
+      prior.externalCap?.id!=="m02.ridge-link.saddle.limit"||!(prior.externalCap.hit>0&&prior.externalCap.hit<1))
+     throw Error("Original closed shaft receiver not mounted");
+  }
+  const rig=mountIsolatedTransfer(host.scene,host.phys.world,site,recipe,works,undefined,true,dockTrial,benchTrial,false,closedReceiver);
   function owner(role:typeof roles[number]){
    const id=site.contract.vehicles[role],saved=parking?.find(a=>a.vehicleId===id);
    const berth=saved?site.contract.berths[role].find(a=>a.id===saved.berthId):site.contract.berths[role][0];
@@ -173,6 +183,8 @@ export async function prepareUnifiedYard(){
    const q=mine.cart.view();
    host.canvas.dataset.m02UnifiedYard=JSON.stringify({status:cmd.kind,originalStation:site.deck.center,grounded:safeFloor(),v:q.v,s:q.s,
     mine:{id:site.contract.vehicles.mine,berth:mine.current().id,moving:!!mine.target(),xyz:mine.point().position},passenger:{id:site.contract.vehicles.passenger,xyz:drives.passenger.point().position},occupiedAvatar:passenger.busy(),routeGrant:false,
+    ...(closedReceiver?{receiver:{closed:true,donorMounted:!!rig.points.donor,bufferEnabled:rig.receiverBuffer?.isEnabled()===true,
+      bufferSolid:rig.receiverBuffer?.isSensor()===false,authority:false}}:{}),
     ...(dockTrial?{dock:{open:!!plate,bodyFixed:mineFixed(),physicalPlate:!!plate?.c.isEnabled(),
       serial:rig.travel.mine.group[0].handle,blockedRetraction,edge:plate?.edge.toArray(),sill:plate?.sill.toArray(),
       player:host.game.p.toArray(),grounded:host.phys.grounded,

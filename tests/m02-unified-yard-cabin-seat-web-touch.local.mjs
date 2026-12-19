@@ -5,6 +5,7 @@ import {createHash} from "node:crypto";
 import {mkdirSync,readdirSync,readFileSync as read,writeFileSync as write,statSync} from "node:fs";
 import {resolve,join,extname} from "node:path";
 const [web,out]=process.argv.slice(2).map(p=>resolve(p)),sha=b=>createHash("sha256").update(b).digest("hex"),json=p=>JSON.parse(read(p)),url="https://appassets.androidplatform.net";
+const closedReceiver=process.env.WS_M02_YARD_SHAFT_CLOSED_RECEIVER_TOUCH==="1";
 const receipt=json(web+".receipt.json");
 const inv=readdirSync(web,{recursive:true}).sort().flatMap(name=>{const p=join(web,name),s=statSync(p);return s.isFile()?[{name,bytes:s.size,sha256:sha(read(p))}]:[]});
 assert.equal(sha(JSON.stringify(inv)),receipt.result.sha256);assert(inv.some(x=>x.name.includes("m02-unified-yard")));
@@ -41,7 +42,16 @@ try{
  const page=await cx.newPage(),cdp=await cx.newCDPSession(page);
  page.on("pageerror",e=>result.faults.push(String(e)));
  const control=name=>page.locator(`#m02-unified-yard-controls [data-yard="${name}"]`);
- const state=()=>page.locator("#world").evaluate(c=>({yard:JSON.parse(c.dataset.m02UnifiedYard??"null"),sealed:JSON.parse(c.dataset.m02RecoveredForge??"null"),old:JSON.parse(c.dataset.m02DualTrains??"null"),parked:localStorage.getItem("windstars.m02-unified-yard.park.v1")!==null}));
+ const state=async()=>{
+   const q=await page.locator("#world").evaluate(c=>({yard:JSON.parse(c.dataset.m02UnifiedYard??"null"),sealed:JSON.parse(c.dataset.m02RecoveredForge??"null"),
+     shaft:JSON.parse(c.dataset.m02TideShaft??"null"),old:JSON.parse(c.dataset.m02DualTrains??"null"),parked:localStorage.getItem("windstars.m02-unified-yard.park.v1")!==null}));
+   if(closedReceiver&&q.yard){
+     assert.deepEqual(q.yard.receiver,{closed:true,donorMounted:false,bufferEnabled:true,bufferSolid:true,authority:false});
+     assert(q.shaft?.noPublicRouting===true&&q.shaft.id==="m02.ridge-tide.loaded"&&q.shaft.closedPort==="m02.ridge-link.run.end"&&
+       q.shaft.externalCap?.id==="m02.ridge-link.saddle.limit"&&q.shaft.externalCap.hit>0&&q.shaft.externalCap.hit<1&&!q.yard.routeGrant);
+   }
+   return q;
+ };
  const boot=async()=>{await page.goto(url+"/index.html",{waitUntil:"domcontentloaded"});await page.waitForFunction(()=>document.body.dataset.ready==="1"||document.querySelector("#loading")?.textContent?.includes("加载失败"),null,{timeout:240000});const status=await page.locator("body").evaluate(body=>({ready:body.dataset.ready,loading:document.querySelector("#loading")?.textContent??null}));assert.equal(status.ready,"1",JSON.stringify(status));mark("app-ready");};
  const tap=async name=>{const c=control(name),b=await c.boundingBox();assert(b&&b.height>=44&&await c.isEnabled());const x=b.x+b.width/2,y=b.y+b.height/2;assert(await c.evaluate((e,p)=>document.elementFromPoint(p.x,p.y)===e,{x,y}));await cdp.send("Input.dispatchTouchEvent",{type:"touchStart",touchPoints:[{x,y,id:1}]});await cdp.send("Input.dispatchTouchEvent",{type:"touchEnd",touchPoints:[]});};
  const save=()=>page.evaluate(({keys,slot,k})=>({legacy:Object.fromEntries(keys.map(x=>[x,localStorage.getItem(x)])),copy:localStorage.getItem(slot),park:localStorage.getItem(k)}),{keys:Object.keys(old),slot,k:"windstars.m02-unified-yard.park.v1"});
@@ -108,5 +118,5 @@ try{
  mark("returned",{...returned.yard,parkHash:sha(finished.park)});await shot("yard-returned");
  await boot();const reloaded=await wait("two identities reload parked",s=>s.yard?.grounded&&s.old?.length===3,30000);
  const post=await save();assert.equal(post.park,finished.park);assert.deepEqual(post.legacy,old);assert.deepEqual(reloaded.yard.mine.xyz,returned.yard.mine.xyz);assert(!reloaded.yard.occupiedAvatar&&!reloaded.yard.dock.open&&!reloaded.yard.dock.bodyFixed);
- mark("cold-parked",{...reloaded.yard});result.status="PASS_UNIFIED_REAL_TOUCH_DOCKED_MINER_SEAT";flush();
+ mark("cold-parked",{...reloaded.yard});result.status=closedReceiver?"PASS_UNIFIED_TOUCH_CLOSED_SHAFT_RECEIVER_AND_DOCKED_SEAT":"PASS_UNIFIED_REAL_TOUCH_DOCKED_MINER_SEAT";flush();
 }catch(e){result.error=String(e.stack??e);flush();throw e;}finally{await browser.close();}
