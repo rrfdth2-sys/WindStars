@@ -12,6 +12,7 @@ import {createServer} from "vite";
 import * as T from "three";
 const [disk,web,out,parkReceipt]=process.argv.slice(2).map(x=>resolve(x));assert(disk&&web&&out&&parkReceipt);
 const liveReceiver=process.env.WS_M02_SADDLE_LIVE_RECEIVER==="1";
+const holdReceiver=liveReceiver&&process.env.WS_M02_SADDLE_HOLD_RECEIVER==="1";
 const nodes=[];
 const hash=b=>createHash("sha256").update(b).digest("hex"),docs=JSON.parse(read(disk));
 assert.equal(hash(read(disk)),"5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4");
@@ -111,7 +112,8 @@ try{
    "windstars.u01-g-jade-mirror-copy-v2."+stores.SLOT])old.setItem(key,"retained/"+key);
  const saved=[...old.data],copy=scope.prepareV2Copy(old,url);
  assert.equal(scope.copyPrefix,"windstars.u01-g-m02-unified-copy-v2.");assert.deepEqual([...old.data],saved);
- const h=await openM02WorldRail({scene,phys,canvas,game,hero,save(){},clearFootInput(){},seatedPhysics:(p,t)=>phys.tickSeatedRail(p,t),releasePhysics:p=>phys.finishSeatedRail(p),
+ let parkPort=null;
+ const h=await openM02WorldRail({scene,phys,canvas,game,hero,...(holdReceiver?{saddleReceivingHold:p=>{assert(!parkPort);parkPort=p;}}:{}),save(){},clearFootInput(){},seatedPhysics:(p,t)=>phys.tickSeatedRail(p,t),releasePhysics:p=>phys.finishSeatedRail(p),
   uiAvailable:()=>liveReceiver,dryRail:()=>true,toast(){}});
  assert(!h.busy()&&!h.mounted()&&!h.board()&&h.liveLayer()===null);
  h.draw(1);h.updateUI();phys.world.updateSceneQueries();
@@ -305,6 +307,7 @@ try{
  if(liveReceiver){
    const body=phys.world.getCollider(cartBodies.find(b=>b.xyz.every((x,i)=>x===bodyAtHome.xyz[i])).handle);
    assert(body?.isValid());
+   if(holdReceiver)assert(parkPort&&parkPort.acquire(body,()=>true,()=>true)===null,"home position must deny hold");
    const silver=e=>e.find(q=>q[0]==="m02.silver-foothills");
    const stock=()=>JSON.parse(canvas.dataset.m02DualTrains);
    const other=e=>e.filter(q=>q[0]!=="m02.silver-foothills");
@@ -356,6 +359,7 @@ try{
      observations.push({stage,service:silver(stock()),colliderCenter:[pos.x,pos.y,pos.z],realWorldOverlapQueries:predictions.length});
    };
    verify("rider-seated-at-zero");
+   if(holdReceiver)assert.equal(parkPort.acquire(body,()=>true,()=>true),null,"seated rider must deny hold");
    controls.querySelector('[data-m02="exit"]').click();
    for(let i=0;i<120&&h.busy();i++)step();
    assert(!h.busy()&&!h.mounted()&&phys.capsule.isEnabled(),JSON.stringify({busy:h.busy(),mounted:h.mounted(),enabled:phys.capsule.isEnabled(),phase:canvas.dataset.m02RidePhase,note:controls.querySelector("output").textContent}));
@@ -366,6 +370,47 @@ try{
      sourceService:title,arrivedAt:stop.id,travelM:silver(stock())[1]-silver(nativeRoster)[1],
      minLiveM,observations,unloadedPlayerXYZ:game.p.toArray(),capsuleEnabled:phys.capsule.isEnabled(),
      routeGrant:false,physicalCapRetained:true,custodyLocked:false};
+   if(holdReceiver){
+     const closures=()=>{
+       const j=JSON.parse(canvas.dataset.m02JadeMirror);
+       return capBody.isValid()&&capBody.isEnabled()&&j.held&&!j.authorized&&!j.handed;
+     };
+     let simulatedClear=true,validationReads=0;
+     const witness=()=>{
+       validationReads++;
+       if(!simulatedClear)return false;
+       return predictions.every(({m})=>{
+         const f=railFrame(m<0?span.at(span.lengthM+m):beforeE.at(m));
+         return !phys.world.intersectionWithShape(f.p.clone().addScaledVector(f.u,1.115),f.q,occupancyShape,
+           undefined,undefined,undefined,undefined,c=>c.handle===body.handle);
+       });
+     };
+     assert.equal(parkPort.acquire(capBody,witness,closures),null);
+     assert.equal(parkPort.acquire(body,()=>false,closures),null);
+     assert.equal(parkPort.acquire(body,witness,()=>false),null);
+     assert.equal(canvas.dataset.m02DualActive,title,"positive board eligibility before parking hold");
+     let closureReading=true;
+     const held=parkPort.acquire(body,witness,()=>closureReading&&closures());
+     assert(held&&held.valid());
+     assert.equal(parkPort.acquire(body,witness,closures),null);
+     const atHold=stock(),heldBody=body.translation();
+     for(let k=0;k<30;k++){
+       phys.tickSeatedRail(game.p,k/60);h.draw(1);h.updateUI();phys.world.updateSceneQueries();
+       assert(held.valid()&&!h.board()&&!h.keyEvent({code:"ArrowUp",repeat:false},true));
+       assert.deepEqual(stock(),atHold);assert.deepEqual(body.translation(),heldBody);
+     }
+     closureReading=false;assert(!held.release());closureReading=true;
+     simulatedClear=false;assert(!held.valid()&&!h.board(),"failed witness invalidates eligibility, not the parking lock");
+     simulatedClear=true;assert(held.release()&&!held.valid()&&!held.release());
+     h.updateUI();
+     assert.equal(canvas.dataset.m02DualActive,title);
+     assert(h.board(),"normal service controls are restored only after explicit safe release");
+     assert(closures()&&capBody.isEnabled());
+     live.custody={status:"PASS_NATIVE_ORIGINAL_RECEIVER_PARKING_LOCK",validationReads,
+       heldPhysicsTicks:30,heldArclengthM:atHold.find(s=>s[0]===title)[1],heldSpeedMps:0,
+       sameCollider:true,boardingAndDriveDenied:true,releaseAfterClosedWitness:true,normalBoardingRestored:true,
+       routeGrant:false,capsOpened:false};
+   }
  }
  const stationGeometry={status:"MEASURED_PARKED_POSE_CLEAR_GEOMETRY_ONLY",parkReceiptSHA:hash(read(parkReceipt)),
    station:stop.id,reportedArclengthM:actual.stop,measuredRailXYZ:actual.stoppedXYZ,predictedQueries:predictions.length,

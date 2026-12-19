@@ -60,7 +60,11 @@ type ShaftAdapter={
  signal:number;centerM:number;reverse:{stopM:number;confirmed:()=>boolean};available:()=>boolean;request:(side:"main"|"west")=>boolean;publish:()=>void;
  bind:(q:RailProbe,c:()=>ReturnType<typeof createRailCart>,rider:()=>boolean)=>ReturnType<typeof import("./m02-shaft-host").bindShaftHost>;
 };
+type ReceivingHold = Readonly<{valid:()=>boolean;release:()=>boolean}>;
+type ReceivingHoldPort = Readonly<{acquire:(body:R.Collider, approachClear:()=>boolean,
+  closedToApproaches:()=>boolean)=>ReceivingHold|null}>;
 type Props={scene:T.Scene;phys:Physics;game:Adventure;hero:Character;spec:RailRegionSpec;
+  saddleReceivingHold?: (port:ReceivingHoldPort)=>void;
   intertieCapture?:(i:WorldRailInfrastructure,line:RailLine,parts:RailPart[],body:R.Collider)=>void;
   pointDrive?:{
    gate:(a:number,b:number)=>ReturnType<RailProbe>|null;button:(s:number)=>string;
@@ -629,8 +633,9 @@ export async function mountWorldRail(o:Props){
     const f=railFrame(vehicle.at(alpha));
     return new V(-.18,.999,0).applyQuaternion(f.q).add(f.p);
   }
+  let receivingHold:ReceivingHold|null=null;
   const available=()=>{
-    if(phase!=="walk"||o.claimBlocked?.()||!o.uiAvailable()||!phys.grounded||game.fly||game.climb||game.swim||game.air)return null;
+    if(receivingHold||phase!=="walk"||o.claimBlocked?.()||!o.uiAvailable()||!phys.grounded||game.fly||game.climb||game.swim||game.air)return null;
     const p=stationAt();
     if(!p||game.p.distanceTo(new V(...p.center))>1.36)return null;
     // Accept useful room along the platform, not a tiny pixel hunt, but a
@@ -962,6 +967,35 @@ export async function mountWorldRail(o:Props){
   // The native map pauses simulation. Keep any accepted destination but
   // never carry a manual contact across the pause/open overlay.
   const pauseManual=()=>{cancelAutomatic();intent.clear();chooseOpen=false;if(stopControl.view()?.mode!=="AUTO")driver.park();};
+  // A parked receiver is a native cart with its original controller and
+  // body. This port does not open a cap, give a route, or make a new cart.
+  if(o.saddleReceivingHold&&o.combined&&spec.id==="m02.silver-foothills"&&
+     import.meta.env.VITE_WS_M02_UNIFIED==="1"&&
+     import.meta.env.VITE_WS_M02_SADDLE_COMMISSION==="5d8f631dd74b1c8e2cc9dc75cd6946565e6582fe6f1ba1cdfd0d74589fac64cd"){
+    const site=platforms.find(p=>p.id==="m02.north-ring.pine");
+    if(!site)throw Error("Saddle receiver's approved parking berth is missing");
+    const sealed=(w:()=>boolean)=>{try{return w()===true;}catch{return false;}};
+    o.saddleReceivingHold(Object.freeze({acquire:(body,approachClear,closedToApproaches)=>{
+      if(receivingHold||body!==obstacle||!sealed(closedToApproaches))return null;
+      const parked=()=>{
+        const v=vehicle.view(),f=railFrame(vehicle.at(1)),p=body.translation();
+        const center=f.p.clone().addScaledVector(f.u,.63),q=body.rotation();
+        return !busy()&&v.v===0&&v.arm==="brake"&&Math.abs(v.s-site.sM)<=.004&&
+          !stopControl.view()&&trip==="off"&&body.isValid()&&body.isEnabled()&&!body.isSensor()&&
+          center.distanceTo(new V(p.x,p.y,p.z))<=.004&&Math.abs(f.q.dot(new Q(q.x,q.y,q.z,q.w)))>.99999;
+      };
+      if(!body.isValid()||!parked()||!sealed(approachClear))return null;
+      const ticket:ReceivingHold=Object.freeze({
+        valid:()=>receivingHold===ticket&&body.isValid()&&parked()&&sealed(approachClear),
+        release:()=>{
+          if(receivingHold!==ticket||!sealed(closedToApproaches))return false;
+          receivingHold=null;return true;
+        },
+      });
+      receivingHold=ticket;
+      return ticket;
+    }}));
+  }
   return {board,tick,draw,updateUI,keyEvent,mounted,busy,restoreHero,map,clear,pauseManual,canBoard:()=>!!available(),state:()=>vehicle.view(),
     liveLayer:()=>mounted()?shaftRuntime?.layer()??null:null};
 }
