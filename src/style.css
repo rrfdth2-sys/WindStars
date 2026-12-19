@@ -871,3 +871,48 @@ body:not(.m02-riding) #m02-rail-controls.m02-transport-panel {
  #m02-rail-controls.m02-transport-panel button {padding-inline:7px}
  #m02-rail-controls.m02-transport-panel > output {max-width:86vw;white-space:normal}
 }
+
+/* Yard controls never occupy the top-right HUD hit targets or take touch
+   input between buttons. The lower screen remains reserved for motion. */
+#m02-unified-yard-controls.m02-yard-mobile-panel {
+  position: fixed;
+  top: max(84px, calc(env(safe-area-inset-top, 0px) + 72px));
+  right: max(12px, calc(env(safe-area-inset-right, 0px) + 8px));
+  z-index: 5;
+  width: min(244px, calc(100vw - 24px));
+  display: grid;
+  grid-template-columns: repeat(3, minmax(44px, 1fr));
+  gap: 5px;
+  padding: 7px;
+  background: #182938ee;
+  color: #fff;
+  border-radius: 10px;
+  pointer-events: none;
+  font-size: 13px;
+}
+#m02-unified-yard-controls.m02-yard-mobile-panel[hidden] { display: none; }
+#m02-unified-yard-controls.m02-yard-mobile-panel > .m02-yard-heading,
+#m02-unified-yard-controls.m02-yard-mobile-panel > output { grid-column: 1 / -1; }
+#m02-unified-yard-controls.m02-yard-mobile-panel > output { line-height: 1.2; }
+#m02-unified-yard-controls.m02-yard-mobile-panel button {
+  width: auto;
+  height: auto;
+  min-height: 44px;
+  line-height: 1.15;
+  padding: 4px;
+  border-radius: 8px;
+  pointer-events: auto;
+}
+#m02-unified-yard-controls.m02-yard-mobile-panel button:disabled { opacity: .55; }
+#m02-unified-yard-controls.m02-yard-mobile-panel button:focus-visible { outline: 2px solid white; }
+@media (pointer: coarse), (max-width: 940px) {
+  #m02-unified-yard-controls.m02-yard-mobile-panel {
+    top: max(62px, calc(env(safe-area-inset-top, 0px) + 54px));
+  }
+}
+@media (orientation: landscape) and (max-height: 460px) {
+  #m02-unified-yard-controls.m02-yard-mobile-panel {
+    width: min(496px, calc(100vw - 140px));
+    grid-template-columns: repeat(7, minmax(44px, 1fr));
+  }
+}

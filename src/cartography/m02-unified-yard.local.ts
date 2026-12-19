@@ -92,15 +92,14 @@ export async function prepareUnifiedYard(){
   // runtime may own a seat. Neither a depot click nor a stored berth grants one.
   const desk=bindNativeTransferDesk(site,rig,host.phys.world,drives,{observePlayer:()=>({on:null,safePlatform:safeFloor()}),observeShaft:()=>absent});
   const ui=document.createElement("section");ui.id="m02-unified-yard-controls";
-  ui.style.cssText="position:fixed;left:12px;top:14%;z-index:5;max-width:190px;background:#182938;color:#fff;padding:8px";
-  ui.innerHTML='<div>银岭换乘站 · 测试</div><output></output><br><button data-yard="call" style="min-height:44px">召车</button> <button data-yard="park" style="min-height:44px">退储</button> <button data-yard="stop" style="min-height:44px">停止</button>';
+  ui.className="m02-yard-mobile-panel";
+  ui.innerHTML='<div class="m02-yard-heading">银岭换乘站 · 测试</div><output></output><button data-yard="call">召车</button> <button data-yard="park">退储</button> <button data-yard="stop">停止</button>';
   const recoveryTrial=closedReceiver&&import.meta.env.VITE_WS_M02_YARD_SAFE_RELOAD==="1";
   const seatTrial=benchTrial&&import.meta.env.VITE_WS_M02_UNIFIED_YARD_SEAT==="1";
   if(seatTrial){
-  Object.assign(ui.style,{left:"auto",right:"12px",top:"8px"});
-  ui.insertAdjacentHTML("beforeend",'<br><button data-yard="sit" style="min-height:44px">落座</button> <button data-yard="stand" style="min-height:44px">起身</button>');
+  ui.insertAdjacentHTML("beforeend",'<button data-yard="sit">落座</button> <button data-yard="stand">起身</button>');
   }
-  if(dockTrial)ui.insertAdjacentHTML("beforeend",'<br><button data-yard="deploy" style="min-height:44px">放下踏板</button> <button data-yard="retract" style="min-height:44px">收起踏板</button>');
+  if(dockTrial)ui.insertAdjacentHTML("beforeend",'<button data-yard="deploy">放下踏板</button> <button data-yard="retract">收起踏板</button>');
   ui.hidden=true;host.canvas.parentElement?.append(ui);
   const button=(action:string)=>ui.querySelector<HTMLButtonElement>(`[data-yard="${action}"]`)!;
   const status=ui.querySelector("output")!;

@@ -1,0 +1,151 @@
+{
+  "status": "PASS_WEB_YARD_MOBILE_SETTINGS_AND_POST_MODAL_SAFETY_CONTROLS",
+  "parent": "cec13b68f9b6309df98d6ad724bdb46ade2f20ab",
+  "layoutOnly": true,
+  "build": {
+    "files": 93,
+    "bytes": 26238219,
+    "sha256": "e31f3fa34c8f4f27e9cb16cf713ebf978befc503c70814b57e4ca8bdf3131472"
+  },
+  "typescriptStrict": true,
+  "harnessSha256": "fd45281d81bfa1150e08eca3f2d3c53792c6fb410cc7dd9a98b0f586d8ef963d",
+  "phases": {
+    "threshold": {
+      "status": "PASS",
+      "observedHarnessSha256": "fd45281d81bfa1150e08eca3f2d3c53792c6fb410cc7dd9a98b0f586d8ef963d",
+      "viewport": {
+        "width": 393,
+        "height": 852
+      },
+      "settledPoseDriftM": 0,
+      "oldLegacyKeysUnchanged": 6,
+      "trustedGearAndClose": true,
+      "safetyControl": "trusted occupied Retract refused",
+      "beforeCenterTargets": [
+        "settings",
+        "stick",
+        "call",
+        "park",
+        "stop",
+        "sit",
+        "stand",
+        "deploy",
+        "retract",
+        "run",
+        "jump"
+      ],
+      "afterCenterTargets": [
+        "settings",
+        "stick",
+        "call",
+        "park",
+        "stop",
+        "sit",
+        "stand",
+        "deploy",
+        "retract",
+        "run",
+        "jump"
+      ],
+      "rawSha256": "dfde2e7ab156e14cde7189b39bebc07dd4f640b00de3f002014fba976c35e9d6",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "standing": {
+      "status": "PASS",
+      "observedHarnessSha256": "e3e7e335fb207596219f75b6269b447e98e128dd4bdd43d187b0abab13e531e9",
+      "viewport": {
+        "width": 740,
+        "height": 360
+      },
+      "settledPoseDriftM": 0,
+      "oldLegacyKeysUnchanged": 6,
+      "trustedGearAndClose": true,
+      "safetyControl": "trusted occupied Retract refused",
+      "beforeCenterTargets": [
+        "settings",
+        "stick",
+        "call",
+        "park",
+        "stop",
+        "sit",
+        "stand",
+        "deploy",
+        "retract",
+        "run",
+        "jump"
+      ],
+      "afterCenterTargets": [
+        "settings",
+        "stick",
+        "call",
+        "park",
+        "stop",
+        "sit",
+        "stand",
+        "deploy",
+        "retract",
+        "run",
+        "jump"
+      ],
+      "rawSha256": "8b7df639cf04597cacb81cbcf4357c9e4b3d54816322bad68dc57272a9fc415e",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "seated": {
+      "status": "PASS",
+      "observedHarnessSha256": "e3e7e335fb207596219f75b6269b447e98e128dd4bdd43d187b0abab13e531e9",
+      "viewport": {
+        "width": 360,
+        "height": 780
+      },
+      "settledPoseDriftM": 0,
+      "oldLegacyKeysUnchanged": 6,
+      "trustedGearAndClose": true,
+      "safetyControl": "trusted Stand reached grounded walking",
+      "beforeCenterTargets": [
+        "settings",
+        "stick",
+        "call",
+        "park",
+        "stop",
+        "sit",
+        "stand",
+        "deploy",
+        "retract",
+        "run",
+        "jump"
+      ],
+      "afterCenterTargets": [
+        "settings",
+        "stick",
+        "call",
+        "park",
+        "stop",
+        "sit",
+        "stand",
+        "deploy",
+        "retract",
+        "run",
+        "jump"
+      ],
+      "rawSha256": "d2853e3cef5bbf691476d3f211919bb811803bfaa45eac94d82d5eb20a34a474",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "priorThresholdHold": {
+    "scope": "Raw pre-settle joystick waypoint compared against post-modal pose; do not label an accepted motion check",
+    "exitCode": 1,
+    "observedDeltaM": 0.09635932360576294,
+    "rawReceiptSha256": "a30021df0d67f1438d4d8073d78550a001922e4cb5f589d04615489c2138ccf1",
+    "r2UnstableBeforeGearTruePointerNotRun": true,
+    "r2RawReceiptSha256": "dc52a8fe8bd0117fbdd3c76c7c822a7d32428dda52e06230281bd3106b1b29b2"
+  },
+  "export": "HOLD_NO_NATIVE_EXPORT_CHANNEL",
+  "phaseReimport": "NOT_RUN",
+  "android": "NOT RUN",
+  "closedCapsHeld": true,
+  "operationalRailAddedM": 0,
+  "sourceSha256": {
+    "src/style.css": "2b54cd92509c7dad04bdbc5c7f7bde81ee8f8ce48b81ff2e15eced6fb4130dbc",
+    "src/cartography/m02-unified-yard.local.ts": "373a536d62d6fa1e12b31a7f75631764b83348af901862b77b8a779ea570cc72"
+  }
+}
