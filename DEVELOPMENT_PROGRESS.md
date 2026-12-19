@@ -636,3 +636,7 @@ or an Android benchmark. Old-map B24 geometry and storage untouched.
 - Web 0.4.0 构建 8d5590757e20127d。[实测、复现和限制](checks/c03-tail/README.md)。恢复位置为 src/animation/tail.ts、src/physics.ts 的 tailSweep、tools/rig.mjs 和 tests/c03-tail.mjs。
 - 新增四关节，保留已有骨架插槽和动作片段。五段球扫掠只调整尾部，乘坐仍由原系统控制。测试墙前最小余量背墙 4.5 cm、侧墙 1.7 cm。120 帧对照移动记录一致。构建、模型审计、C03、C06、输入和铁路交接复测通过。运动测试场与临时区域未写入游戏地图。
 - S2-X 完整回归在上批通过。本批未测安卓真机、实体手柄、私有区域或所有极窄墙角。装饰物没有碰撞体时仍可能穿插。未发布 APK、未合并其他分支。
+
+## C03 · 灵角璃月第一版对照
+- e9622d8 后的测试构建 f466c2bce03a2d21，恢复入口 tools/rig.mjs、tools/liyue、[第一版对照及日志](checks/c03-liyue/README.md)。主体造型、剑、短尾及手掌握放已在 Web 运行。C03、C06、存档和内容协议通过，未验 Android。
+- 美术验收未完成。根据补充的正侧背及局部图继续做模型本身，暂停动作细调。未签发 APK。

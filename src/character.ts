@@ -1,6 +1,6 @@
 import { TailPose } from "./animation/tail";
-import {ActionPose} from "./animation/actions";
-import { SwordMount } from "./animation/sword";
+import { ActionPose } from "./animation/actions";
+import { graspAxis, SwordMount } from "./animation/sword";
 import { WaterPose } from "./animation/water";
 import { MotionSample } from "./animation/motion";
 import { Pose, ease, sides } from "./animation/pose";
@@ -23,8 +23,9 @@ export class Character {
   last?: T.AnimationAction;
   private pose: Pose;
   private tail: TailPose;
-  private attacks=new ActionPose();
-  private mount=new SwordMount();
+  private attacks = new ActionPose();
+  private mount = new SwordMount();
+  private fingers?: T.Object3D[];
   private water = new WaterPose();
   private ground = new GroundPose();
   private sample?: MotionSample;
@@ -46,10 +47,15 @@ export class Character {
     scene.add(this.root);
     this.root.layers.set(1);
     const m = file.scene.getObjectByName("Liora") as T.SkinnedMesh;
+    if (file.scene.getObjectByName("curl1"))
+      this.fingers = [1, 2, 3].map((i) => this.pose.get("curl" + i));
     m.layers.set(1);
     m.castShadow = true;
     m.frustumCulled = false;
+    const atlas = (m.material as T.MeshStandardMaterial).map;
     const material = new T.MeshLambertMaterial({
+      map: atlas,
+      alphaTest: atlas ? 0.46 : 0,
       vertexColors: true,
       side: T.DoubleSide,
     });
@@ -61,7 +67,8 @@ export class Character {
       direction.value.subVectors(sun.position, sun.target.position).normalize();
       strength.value = clamp(sun.intensity * 0.54);
     };
-    material.customProgramCacheKey = () => "liora-g01-1";
+    material.customProgramCacheKey = () =>
+      atlas ? "liyue-silk" : "liora-g01-1";
     material.onBeforeCompile = (s) => {
       Object.assign(s.uniforms, {
         keyDirection: direction,
@@ -85,15 +92,39 @@ export class Character {
         float fresnel = pow(1. - saturate(abs(dot(normal,normalize(vViewPosition)))),3.);
         float rim = .35 + .65 * smoothstep(-.2,.4,nl);
         outgoingLight += vec3(.32,.76,1.) * fresnel * rim * (.18+.38*keyStrength);
+        #ifdef USE_MAP
+          // Atlas bands separate porcelain skin, silk and hair shading
+          // while keeping the existing skin draw and sun direction.
+          float face = 1. - smoothstep(.02, .045,abs(vMapUv.y-.32));
+          float strand = 1. - smoothstep(.02,.045,abs(vMapUv.y-.45));
+          vec3 soft = base * mix(vec3(.72,.75,.89),vec3(1.02),.56+.44*lit);
+          soft *= mix(vec3(.45,.56,.84),vec3(1.),keyStrength);
+          outgoingLight=mix(outgoingLight,soft,.75*face+.59*strand);
+          if(vMapUv.x>.15)outgoingLight=base*mix(vec3(.54,.64,.9),vec3(1.),keyStrength);
+        #endif
         #include <opaque_fragment>`,
         );
     };
     m.material = material;
-    const line = new T.MeshBasicMaterial({ color: 0x393151, side: T.BackSide });
+    const line = new T.MeshBasicMaterial({ color: 0x514662, side: T.BackSide });
     line.onBeforeCompile = (s) => {
+      if (atlas) {
+        s.vertexShader =
+          "varying float eyePatch;\n" +
+          s.vertexShader.replace(
+            "#include <uv_vertex>",
+            "#include <uv_vertex>\n eyePatch=uv.x;",
+          );
+        s.fragmentShader =
+          "varying float eyePatch;\n" +
+          s.fragmentShader.replace(
+            "void main() {",
+            "void main() { if(eyePatch>.15) discard;",
+          );
+      }
       s.vertexShader = s.vertexShader.replace(
         "#include <begin_vertex>",
-        "vec3 transformed = position + normal * .0032;",
+        "vec3 transformed = position + normal * .00165;",
       );
     };
     const outline = new T.SkinnedMesh(m.geometry, line);
@@ -132,7 +163,7 @@ export class Character {
         this.impulse =
           0;
       this.water = new WaterPose();
-      this.attacks=new ActionPose();
+      this.attacks = new ActionPose();
       this.ground = new GroundPose();
       this.tail = new TailPose(this.pose);
       this.mix.stopAllAction();
@@ -142,7 +173,13 @@ export class Character {
       this.actor.position.setScalar(0);
     }
     this.poseState = action;
-    let a = this.clips.get(action === "plungePrep" ? "air" : action === "plungeLand" ? "hard" : action)!;
+    let a = this.clips.get(
+      action === "plungePrep"
+        ? "air"
+        : action === "plungeLand"
+          ? "hard"
+          : action,
+    )!;
     if (!a) throw Error(action);
     if (action !== this.state) {
       const startWeight = this.last ? (a.isScheduled() ? a.weight : 0) : 1;
@@ -355,7 +392,7 @@ export class Character {
         0.092 * sin(t * 3 + s),
       );
     }
-    this.attacks.update(sample,action,dt,this.root,phys);
+    this.attacks.update(sample, action, dt, this.root, phys);
     this.ground.apply(
       this.pose,
       this.root,
@@ -376,7 +413,13 @@ export class Character {
       this.poseState = "step-over";
     this.attacks.apply(this.pose);
     water.apply(this.pose);
-    this.mount.apply(this.pose,sample,phys);
-    this.tail.apply(this.pose,sample,phys,t,dt,water.weight,flying);
+    if (this.fingers) {
+      // Close on contact with the handle, relax as it returns to the hip.
+      const open = 1 - T.MathUtils.smoothstep(sample.draw, 0.35, 0.89);
+      for (const joint of this.fingers)
+        joint.quaternion.setFromAxisAngle(graspAxis, -0.77 * open);
+    }
+    this.mount.apply(this.pose, sample, phys);
+    this.tail.apply(this.pose, sample, phys, t, dt, water.weight, flying);
   }
 }

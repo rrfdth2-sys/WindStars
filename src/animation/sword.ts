@@ -5,9 +5,13 @@ import type { MotionSample } from "./motion";
 
 const X = new Vector3(1, 0, 0),
   Y = new Vector3(0, 1, 0);
-const stow = new Quaternion().setFromAxisAngle(X, 1.99);
+// Turn the guard flat against the hip, clear of the resting hand.
+const stow = new Quaternion()
+  .setFromAxisAngle(X, 1.83)
+  .multiply(new Quaternion().setFromAxisAngle(Y, Math.PI / 2));
 const across = new Quaternion().setFromAxisAngle(new Vector3(0, 0, 1), -1.55);
 const grip = new Quaternion().setFromAxisAngle(X, -2.47);
+export const graspAxis = Y.clone().applyQuaternion(grip);
 const palm = new Vector3(0.002, -0.046, -0.017);
 
 // One skinned joint. The scabbard and hand are moving reference frames.

@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>灵角 · 璃月 | WindStars</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #182d49;
+      --blue: #0d5b7b;
+      --sea: #087584;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: auto;
+      max-width: 1160px;
+      padding: 24px clamp(14px, 4vw, 54px) 70px;
+      background: #faf9f5;
+      color: var(--ink);
+      font:
+        16px/1.65 system-ui,
+        sans-serif;
+    }
+    header,
+    nav,
+    aside {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    header {
+      justify-content: space-between;
+      padding-bottom: 16px;
+      border-bottom: 1px solid #cdba91;
+    }
+    strong,
+    small {
+      letter-spacing: 0.13em;
+      color: var(--blue);
+    }
+    h1,
+    h2 {
+      font-family: serif;
+      margin: 0.65em 0 0.28em;
+      line-height: 1.35;
+    }
+    h1 {
+      font-size: clamp(32px, 6vw, 52px);
+    }
+    h2 {
+      margin-top: 1.55em;
+      font-size: 24px;
+    }
+    p {
+      margin: 0.55em 0 1em;
+      color: #425873;
+    }
+    a,
+    button {
+      font: inherit;
+      color: var(--blue);
+      cursor: pointer;
+      text-underline-offset: 4px;
+    }
+    button,
+    .play {
+      padding: 0.4em 0.85em;
+      border-radius: 4px;
+      border: 1px solid #bccbd4;
+      background: transparent;
+      text-decoration: none;
+    }
+    button[aria-pressed="true"],
+    .play {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: white;
+    }
+    button:hover {
+      border-color: var(--sea);
+    }
+    img,
+    video {
+      width: 100%;
+      display: block;
+      border-radius: 5px;
+    }
+    figure {
+      margin: 0;
+      min-width: 0;
+    }
+    figcaption {
+      font-size: 0.92em;
+      margin: 0.28em 0 0.55em;
+    }
+    .row,
+    .pair,
+    .grid {
+      display: grid;
+      gap: 8px;
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .pair,
+    .grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .pair img {
+      height: min(58vw, 58vh);
+      object-fit: contain;
+      background: #e5ebf6;
+    }
+    nav {
+      margin: 1em 0;
+    }
+    small {
+      font-size: 12px;
+    }
+    video {
+      max-height: 70vh;
+      background: var(--ink);
+    }
+    @media (max-width: 580px) {
+      body {
+        font-size: 14px;
+      }
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      .row {
+        gap: 3px;
+      }
+      .pair img {
+        height: 62vw;
+      }
+      .pair {
+        gap: 4px;
+      }
+      nav {
+        gap: 5px;
+      }
+      button {
+        padding: 0.32em 0.65em;
+      }
+    }
+  </style>
+  <header>
+    <strong>✧ WindStars</strong
+    ><small>C03 &nbsp; / &nbsp; 0.4.0 · WEB</small><!--play-->
+  </header>
+  <main>
+    <h1>灵角 · 璃月</h1>
+    <p>
+      银白长发、双角与三叶尾鳍。下图使用游戏角色、骨骼和材质，在固定光源下拍摄。点图查看原尺寸。
+    </p>
+    <div class="row" id="turn"></div>
+    <!--downloads-->
+    <h2>同镜位对照</h2>
+    <nav aria-label="对照角度"></nav>
+    <div class="pair" id="pair"></div>
+    <p>
+      两版使用相同取景。全身视图保留旧版长尾，局部视图会裁掉边缘。剑身细节只绘制持剑时绑定到手掌的武器三角面。
+    </p>
+    <!--film-->
+    <h2>实景与动作</h2>
+    <p>
+      Chromium
+      模拟触屏，实际游戏场景与角色。下落攻击在实际落地时产生冲击。尚未测试
+      Android 真机。
+    </p>
+    <div class="grid" id="live"></div>
+    <h2>尾鳍与墙面</h2>
+    <p>独立测试场以五段球扫掠避开墙体。以下截图取自贴墙、行走与收步过程。</p>
+    <div class="grid" id="tail"></div>
+  </main>
+  <script>
+    function picture(path, title) {
+      const f = document.createElement("figure"),
+        a = document.createElement("a"),
+        p = document.createElement("img"),
+        cap = document.createElement("figcaption");
+      p.alt = title;
+      p.src = a.href = path + ".jpg";
+      cap.textContent = title;
+      a.append(p);
+      f.append(a, cap);
+      return f;
+    }
+    function group(id, folder, list) {
+      const parent = document.getElementById(id);
+      for (const [name, title] of Object.entries(list))
+        parent.append(picture(folder + "/" + name, title));
+    }
+    group("turn", "final", { front: "正面", side: "侧面", back: "背面" });
+    const pair = document.querySelector("#pair"),
+      nav = document.querySelector("nav");
+    for (const [key, name] of Object.entries({
+      wide: "全身",
+      face: "脸部",
+      braid: "后编发",
+      angle: "斜侧",
+      side: "侧面",
+      back: "背面",
+      sword: "蓄力",
+      blade: "单手剑",
+      edge: "剑侧",
+      reverse: "剑背",
+    })) {
+      const b = document.createElement("button");
+      b.textContent = name;
+      b.onclick = () => {
+        for (const item of nav.children)
+          item.setAttribute("aria-pressed", String(item === b));
+        pair.replaceChildren(
+          picture("prev/" + key, "改前 · e9622d8"),
+          picture("final/" + key, "新版 · 璃月"),
+        );
+      };
+      nav.append(b);
+    }
+    nav.firstElementChild.click();
+    group("live", "game", {
+      play: "游玩距离",
+      face: "面部近景",
+      front: "正面",
+      side: "侧面",
+      back: "背面",
+      run: "跑动",
+      air: "跳跃",
+      grip: "握剑细节",
+      cut1: "普攻一",
+      cut2: "普攻二",
+      cut3: "普攻三",
+      cut4: "普攻四",
+      charge: "蓄力",
+      heavy: "释放",
+      plunge: "空中下斩",
+      impact: "落地冲击",
+    });
+    group("tail", "tail", {
+      rear: "背墙",
+      side: "侧墙",
+      walk51: "步态 A",
+      walk67: "步态 B",
+      walk83: "步态 C",
+      rest: "停步",
+    });
+  </script>
+</html>

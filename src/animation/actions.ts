@@ -1,3 +1,4 @@
+import { graspAxis } from "./sword";
 import type {Physics} from "../physics";
 import {Euler,Quaternion,Vector3,MathUtils} from "three";
 import {clamp,PI} from "../land";
@@ -56,7 +57,7 @@ function interpolate(track:Key[],t:number,out:Key){
    out[i]=MathUtils.lerp(a[i],b[i],ease(u))+d*u*(1-u)*((1-u)*va-u*vb);
  }
 }
-const socketAxis=new Vector3(0,Math.cos(-2.47),Math.sin(-2.47));
+
 export class ActionPose{
  private value:Key=[...ready];
  private next:Key=[...ready];
@@ -114,7 +115,7 @@ export class ActionPose{
     .multiply(r.get("arm1").quaternion).multiply(r.get("fore1").quaternion);
   const yaw=az+this.spin;
   const local=this.direction.set(-Math.sin(yaw)*Math.cos(el),Math.sin(el),-Math.cos(yaw)*Math.cos(el)).applyQuaternion(q.invert());
-  q.setFromUnitVectors(socketAxis,local);
+  q.setFromUnitVectors(graspAxis,local);
   const angle=2*Math.acos(clamp(q.w,-1,1));
   if(angle>1.04)q.slerp(identity,1-1.04/angle);
   r.orient("hand1",w,q);
