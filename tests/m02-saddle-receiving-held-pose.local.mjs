@@ -1,7 +1,8 @@
 // Native Rapier + actual production-source terrain, shell, rail and map mount.
 // Canvas stand-in uses @napi-rs/canvas (validation-only dependency).
 // No Chrome/WebGL, i/o touch, real user saves, replay or field driving.
-// Usage: node tests/m02-unified-registration.mjs DISTRICTS_JSON UNIFIED_WEB OUTPUT_JSON
+// Usage: node tests/m02-saddle-receiving-held-pose.local.mjs DISTRICTS_JSON UNIFIED_WEB OUTPUT_JSON PRIOR_TOUCH_JSON
+// WS_M02_SADDLE_LIVE_RECEIVER=1 adds a native-only live drive/disembark probe.
 import {createHash} from "node:crypto";
 import {readFileSync as read,writeFileSync as write} from "node:fs";
 import {dirname,join,resolve} from "node:path";
@@ -10,6 +11,8 @@ import assert from "node:assert/strict";
 import {createServer} from "vite";
 import * as T from "three";
 const [disk,web,out,parkReceipt]=process.argv.slice(2).map(x=>resolve(x));assert(disk&&web&&out&&parkReceipt);
+const liveReceiver=process.env.WS_M02_SADDLE_LIVE_RECEIVER==="1";
+const nodes=[];
 const hash=b=>createHash("sha256").update(b).digest("hex"),docs=JSON.parse(read(disk));
 assert.equal(hash(read(disk)),"5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4");
 const cold=read(join(web,"v01f/return-closed.json")),civil=read(join(web,"v01f/ridge-tide-site.json"));
@@ -29,10 +32,15 @@ const oldRows=[...cuts,...site.halves],saddleRows=cf.cuts.map(({cell:[x,z],trian
 assert.equal(new Set([...oldRows,...saddleRows].map(x=>x.join(","))).size,765);
 const renderer=createRequire(import.meta.url)("@napi-rs/canvas");
 class Node{
+ constructor(){nodes.push(this);}
+ click(){this.onclick?.();}
  surface=renderer.createCanvas(512,512);
  dataset={};style={};hidden=false;classList={toggle(){},add(){},remove(){}};
  children=new Map();
- removeAttribute(){} setAttribute(){} addEventListener(){} append(){} prepend(){} before(){} after(){} replaceChildren(){}
+ removeAttribute(k){delete this[k];} setAttribute(){} addEventListener(){}
+ append(...nodes){for(const n of nodes)if(n instanceof Node)n.parentNode=this;}
+ prepend(...nodes){this.append(...nodes);}
+ before(){} after(){} replaceChildren(...nodes){this.append(...nodes);}
  querySelector(k){if(!this.children.has(k))this.children.set(k,new Node());return this.children.get(k);}
  getContext(){return this.surface.getContext("2d");}
 }
@@ -95,15 +103,16 @@ try{
  (await mod("nature")).meadow(scene);
  phys.fitNextMineShell(()=>({...patchMineRock(scene.getObjectByName("network/rock")),bound:recordMineRock}));
  excavation(scene,phys);galleries(scene,phys);
- const canvas=new Node(),game={p:new T.Vector3(0,32,0)};
+ const canvas=new Node(),game={p:new T.Vector3(0,32,0),prev:new T.Vector3(),v:new T.Vector3(),queue:[],time:0};
+ const hero={root:new T.Group(),bone:(()=>{const bones=new Map();return name=>{if(!bones.has(name))bones.set(name,new T.Object3D());return bones.get(name);};})()};
  const stores=await mod("core/save"),scope=await mod("core/u01-v2-copy"),old=new Mem();
  new stores.SaveBook(old);
  for(const key of [stores.OLD,stores.ORIGINAL,stores.RESTORE,"windstars.u01-g-ridge-tide-shaft-copy-v2."+stores.SLOT,
    "windstars.u01-g-jade-mirror-copy-v2."+stores.SLOT])old.setItem(key,"retained/"+key);
  const saved=[...old.data],copy=scope.prepareV2Copy(old,url);
  assert.equal(scope.copyPrefix,"windstars.u01-g-m02-unified-copy-v2.");assert.deepEqual([...old.data],saved);
- const h=await openM02WorldRail({scene,phys,canvas,game,hero:{},save(){},
-  uiAvailable:()=>false,dryRail:()=>true,toast(){}});
+ const h=await openM02WorldRail({scene,phys,canvas,game,hero,save(){},clearFootInput(){},seatedPhysics:(p,t)=>phys.tickSeatedRail(p,t),releasePhysics:p=>phys.finishSeatedRail(p),
+  uiAvailable:()=>liveReceiver,dryRail:()=>true,toast(){}});
  assert(!h.busy()&&!h.mounted()&&!h.board()&&h.liveLayer()===null);
  h.draw(1);h.updateUI();phys.world.updateSceneQueries();
  const registry=JSON.parse(canvas.dataset.m02Unified),mine=JSON.parse(canvas.dataset.m02TideShaft),
@@ -290,6 +299,74 @@ try{
  assert(predictions.every(x=>x.separationM>1));
  assert.deepEqual(JSON.parse(canvas.dataset.m02DualTrains),nativeRoster);
  assert.equal(phys.world.getCollider(capBody.handle)?.isEnabled(),true);
+ // Re-read the very same collider after it moves under the original service.
+ // This is distinct from the prior predicted pose and produces no authority.
+ let live=null;
+ if(liveReceiver){
+   const body=phys.world.getCollider(cartBodies.find(b=>b.xyz.every((x,i)=>x===bodyAtHome.xyz[i])).handle);
+   assert(body?.isValid());
+   const silver=e=>e.find(q=>q[0]==="m02.silver-foothills");
+   const stock=()=>JSON.parse(canvas.dataset.m02DualTrains);
+   const other=e=>e.filter(q=>q[0]!=="m02.silver-foothills");
+   const title="m02.silver-foothills",home=E.construction.stop;
+   game.p.set(...home.platform.center).y+=.015;
+   phys.warp(game.p); h.updateUI(); assert.equal(canvas.dataset.m02DualActive,title);
+   assert(h.board()&&h.busy()&&!phys.capsule.isEnabled());
+   const dt=1/60;
+   const step=()=>{assert(h.tick(dt));h.updateUI();};
+   for(let i=0;i<120&&!h.mounted();i++)step();
+   assert(h.mounted());
+   const controls=nodes.find(q=>q.id==="m02-rail-controls"&&!q.hidden);
+   assert(controls);
+   const button=controls.querySelector('[data-m02="auto"]');assert(button.onclick);button.click();
+   const settings=nodes.filter(q=>q.dataset.m02Mode==="AUTO"&&q.onclick&&q.parentNode?.parentNode===controls);assert.equal(settings.length,1);settings[0].click();
+   const dst=nodes.filter(q=>q.dataset.m02Destination===stop.id&&q.onclick&&q.parentNode?.parentNode===controls);
+   assert.equal(dst.length,1);dst[0].click();h.updateUI();
+   assert.equal(canvas.dataset.m02Target,stop.id);
+   let ticks=0;
+   for(;ticks<18000;ticks++){
+     step();
+     if(canvas.dataset.m02Station===stop.id&&Number(canvas.dataset.m02Speed)===0)break;
+     if(canvas.dataset.m02Blocker)throw Error("original service hard stop "+canvas.dataset.m02Blocker);
+   }
+   assert(ticks<18000,JSON.stringify({stock:stock(),target:canvas.dataset.m02Target}));
+   h.draw(1);h.restoreHero();phys.world.updateSceneQueries();h.updateUI();
+   assert.equal(silver(stock())[2],0);
+   assert(Math.abs(silver(stock())[1]-actual.stop)<.015);
+   const railCenter=new V(...actual.stoppedXYZ);
+   let minLiveM=Infinity;
+   const observations=[];
+   const verify=stage=>{
+     assert(body.isEnabled()&&body.isValid());
+     const pos=body.translation(),rot=body.rotation();
+     assert(new V(pos.x,pos.y,pos.z).distanceTo(railCenter.clone().addScaledVector(stationary.u,.63))<.02);
+     assert.deepEqual(other(stock()),other(nativeRoster));
+     assert(capBody.isValid()&&capBody.isEnabled());
+     const gates=JSON.parse(canvas.dataset.m02JadeMirror);
+     assert(gates.held&&!gates.authorized&&!gates.handed);
+     for(const {m} of predictions){
+       const f=railFrame(m<0?span.at(span.lengthM+m):beforeE.at(m));
+       const p=f.p.clone().addScaledVector(f.u,1.115);
+       const hit=occupancyShape.contactShape(p,f.q,stockShape,pos,rot,80);
+       assert(hit&&Number.isFinite(hit.distance)&&hit.distance>1);
+       assert(!phys.world.intersectionWithShape(p,f.q,occupancyShape,undefined,undefined,undefined,undefined,
+         c=>c.handle===body.handle));
+       minLiveM=Math.min(minLiveM,hit.distance);
+     }
+     observations.push({stage,service:silver(stock()),colliderCenter:[pos.x,pos.y,pos.z],realWorldOverlapQueries:predictions.length});
+   };
+   verify("rider-seated-at-zero");
+   controls.querySelector('[data-m02="exit"]').click();
+   for(let i=0;i<120&&h.busy();i++)step();
+   assert(!h.busy()&&!h.mounted()&&phys.capsule.isEnabled(),JSON.stringify({busy:h.busy(),mounted:h.mounted(),enabled:phys.capsule.isEnabled(),phase:canvas.dataset.m02RidePhase,note:controls.querySelector("output").textContent}));
+   h.draw(1);h.updateUI();phys.world.updateSceneQueries();
+   assert.deepEqual([...old.data].slice(0,saved.length),saved);
+   verify("same-live-body-after-physical-alighting");
+   live={status:"PASS_NATIVE_LIVE_RECEIVER_CLEAR_CAPS_RETAINED",ticks,
+     sourceService:title,arrivedAt:stop.id,travelM:silver(stock())[1]-silver(nativeRoster)[1],
+     minLiveM,observations,unloadedPlayerXYZ:game.p.toArray(),capsuleEnabled:phys.capsule.isEnabled(),
+     routeGrant:false,physicalCapRetained:true,custodyLocked:false};
+ }
  const stationGeometry={status:"MEASURED_PARKED_POSE_CLEAR_GEOMETRY_ONLY",parkReceiptSHA:hash(read(parkReceipt)),
    station:stop.id,reportedArclengthM:actual.stop,measuredRailXYZ:actual.stoppedXYZ,predictedQueries:predictions.length,
    minSeparationM:Math.min(...predictions.map(x=>x.separationM)),nativeLiveHomeStillBlocked:true,
@@ -317,6 +394,6 @@ try{
   scope:"Exact donor rails mounted only in the isolated gap of unified native C6, never changing the caps, cart owners, route grants or save scope.",
   originalBuild:JSON.parse(read(web+".receipt.json")).result,
   donorCivil:hash(civilRaw),donorSteel:hash(steelRaw),existingHalfCuts:orig.size,donorHalfCuts:mapped.length,overlaps,planarOverlap,vertexOverlapWithShaft:[...vertices].filter(v=>shaftVertices.has(v)),
-  pointTests,maxError,differences,seams,screen,steelProof,boundary,stationGeometry,installedCivilColliders:cover.colliders.size,retainedBeforeMount:oldHandles.size,registeredHalves:765,wrongPinNoWrite:true,duplicateWriteRejected:true,duplicateOwners:[A.stop.id,E.construction.stop.id],retainedPhysicalCap:A.externalPort.cap,routeGrant:false,addedOperationalTrackM:0,android:"NOT RUN"};
+  pointTests,maxError,differences,seams,screen,steelProof,boundary,stationGeometry,...(live?{live}:{}),installedCivilColliders:cover.colliders.size,retainedBeforeMount:oldHandles.size,registeredHalves:765,wrongPinNoWrite:true,duplicateWriteRejected:true,duplicateOwners:[A.stop.id,E.construction.stop.id],retainedPhysicalCap:A.externalPort.cap,routeGrant:false,addedOperationalTrackM:0,android:"NOT RUN"};
  write(out,JSON.stringify(result,null,2)+"\n",{flag:"wx"});
 }finally{await v.close();}
