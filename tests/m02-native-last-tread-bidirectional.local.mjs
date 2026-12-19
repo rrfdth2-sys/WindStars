@@ -17,7 +17,9 @@ const tetherProbe=process.env.WS_M02_CABIN_TETHER_PROBE==="1";
 const dockSealProbe=railRollProbe||tetherProbe||process.env.WS_M02_CABIN_SEAL_PROBE==="1";
 const cabinPoseProbe=process.env.WS_M02_CABIN_LOCAL_POSE_PROBE==="1";
 const localDiagnostic=true;
+const liveStepAudit=process.env.WS_M02_DRY_TREAD_MOUNTED_CLEARANCE_NATIVE==="1";
 const returnTread=process.env.WS_M02_DRY_EXIT_LAST_TREAD_NATIVE==="1";
+assert(!liveStepAudit||returnTread);
 const reportDone=Symbol("native isolated exit geometry checked");
 const coachTrial=true,seatTrial=true,rollTrial=true;
 const [disk,web,out,joinedProof]=process.argv.slice(2).map(x=>resolve(x));assert(disk&&web&&out&&joinedProof);
@@ -272,7 +274,9 @@ try{
    assert(risers.length===7&&groundedAfter&&risers[6].y-(groundedAfter.y-.013)>.32);
    report.status="PASS_NATIVE_DEFAULT_SEVEN_EXIT_TREADS_UNCHANGED";
    report.baselineGroundGapM=risers[6].y-(groundedAfter.y-.013);
-   report.shaftCapRetained=rig.receiverBuffer.isEnabled();report.assetBase=JSON.parse(read(web+".receipt.json")).result;
+   report.shaftCapRetained=rig.receiverBuffer.isEnabled();
+   assert(!scene.getObjectByName("m02.ridge-tide.exchange.pedestrian-last-ground-step.trial"));
+   report.assetBase=JSON.parse(read(web+".receipt.json")).result;
    save();console.log(report.status);throw reportDone;
  }
  // A single ground-backed candidate piece on the already surveyed outside
@@ -332,6 +336,56 @@ try{
  const treadRead=phys.world.castRayAndGetNormal(new R.Ray(top.clone().addScaledVector(up,.10),down),.16,true,
    undefined,undefined,undefined,undefined,c=>c.handle===coll.handle&&c.isEnabled()&&!c.isSensor());
  assert(treadRead&&treadRead.normal.y>.99&&Math.abs(treadRead.timeOfImpact-.10)<.004);
+ // Compare the actual mounted collider, not a separately re-created
+ // step shape. The yard receiver sweep is the same 581 pose stock model
+ // as the earlier static cross-fixture comparator. No vehicle is moved.
+ let previousMounted=null;
+ function liveClearance(stage){
+   const c=phys.world.getCollider(coll.handle),cap=rig.receiverBuffer;
+   assert(c?.isValid()&&c.isEnabled()&&!c.isSensor()&&c.parent()===null);
+   assert(cap?.isValid()&&cap.isEnabled()&&!cap.isSensor()&&cap.parent()===null);
+   assert(mine.externalCap?.id==="m02.ridge-link.saddle.limit"&&mine.noPublicRouting);
+   const mapped=rig.physical.get(cap.handle);
+   assert(mapped?.group==="receiver-closed"&&mapped.id.endsWith(".receiver-closed-crossbar"));
+   const capture=x=>({position:{...x.translation()},rotation:{...x.rotation()},enabled:x.isEnabled(),sensor:x.isSensor()});
+   const stable={step:capture(c),yardCap:capture(cap),
+      vehicles:Object.fromEntries(Object.entries(rig.travel).map(([role,w])=>[role,{stationary:w.stationary,bodies:w.c.map(capture)}]))};
+   if(previousMounted)assert.deepEqual(stable,previousMounted);
+   else previousMounted=stable;
+   const groundStep=read(process.argv[6]);
+   assert.equal(hash(groundStep),"d90e211aabbdbb399c02fff6f7c6e9f0916b00d0bfe4d83cf0697349eac32ac3");
+   const known=JSON.parse(groundStep).lastGapTread;
+   assert.deepEqual(top.toArray(),known.centre);assert.equal(bottom,known.bottomY);
+   const stock=new R.Cuboid(1.70,2.354/2,1.145),lane=dep.lanes.lead.lane,rows=[];
+   const from=dep.old.at(dep.donorToeM).position;
+   assert(new T.Vector3(...from).distanceTo(railFrame(lane.at(0)).p)<1e-8);
+   for(let i=0;i<=580;i++){
+     const s=i*.01,f=railFrame(lane.at(s)),center=f.p.clone().addScaledVector(f.u,.206+2.354/2);
+     const q=stock.contactShape(center,f.q,c.shape,c.translation(),c.rotation(),100);
+     assert(q&&Number.isFinite(q.distance));
+     const raw=[];
+     phys.world.intersectionsWithShape(center,f.q,stock,w=>{raw.push(w.handle);return true;},undefined,undefined,undefined,undefined,
+       w=>w.handle===c.handle&&w.isEnabled()&&!w.isSensor());
+     assert(!raw.length&&!stock.intersectsShape(center,f.q,c.shape,c.translation(),c.rotation()));
+     rows.push({s,railFrameXYZ:f.p.toArray(),stockBoxXYZ:center.toArray(),distanceM:q.distance});
+   }
+   const closest=rows.reduce((a,b)=>b.distanceM<a.distanceM?b:a);
+   const compare=25.310523986816406,gate=25.310523;
+   const parked=Object.entries(rig.travel).flatMap(([role,w])=>w.c.map((b,k)=>{
+     const q=b.shape.contactShape(b.translation(),b.rotation(),c.shape,c.translation(),c.rotation(),100);
+     assert(w.stationary&&b.isEnabled()&&!b.isSensor()&&q&&Number.isFinite(q.distance)&&q.distance>0);
+     return {role,k,distanceM:q.distance,actualXYZ:b.translation()};
+   }));
+   const capRead=cap.shape.contactShape(cap.translation(),cap.rotation(),c.shape,c.translation(),c.rotation(),100);
+   assert(capRead&&Number.isFinite(capRead.distance)&&capRead.distance>0);
+   (report.mountedClearance??=[]).push({stage,closest,comparisonM:compare,deltaM:closest.distanceM-compare,gate,
+      parkedBodies:parked,activeYardCapGapM:capRead.distance,realTreadHitCollider:true,oldTideExteriorCap:mine.externalCap,stable,rows});
+   save();
+   // Threshold is scoped solely to the corresponding archived receiver
+   // stock-box sweep, never the other already-stationary cars or cap.
+   assert(closest.distanceM>=gate,"installed exact step reduced archived receiver stock box clearance");
+ }
+ if(liveStepAudit)liveClearance("before-pedestrian");
  risers.push(top);
  report.lastGapTread={centre:top.toArray(),bottomY:bottom,supportSamples:depths.length,
     noFloat:true,firstRiseM:oldTop.y-y,secondRiseM:y-(groundedAfter.y-.013),noRailConflict:true,sweptRailSamples};
@@ -407,7 +461,8 @@ try{
    assert.deepEqual([...old.data].slice(0,saved.length),saved);
    assert.equal(canvas.dataset.m02Unified,beforeOwner);
    for(const [role,box] of Object.entries(rig.travel))assert.deepEqual(box.c.map(x=>x.translation()),poses[role]);
-   report.status="PASS_NATIVE_DRY_BACKED_LAST_TREAD_BIDIRECTIONAL";
+   if(liveStepAudit)liveClearance("after-pedestrian-return");
+   report.status=liveStepAudit?"PASS_NATIVE_SAME_SCENE_MOUNTED_TREAD_CLEARANCE":"PASS_NATIVE_DRY_BACKED_LAST_TREAD_BIDIRECTIONAL";
    report.scope="One independent dry ground-backed exit tread, not default world. Same native player crosses original deck/treads to unchanged dry terrain and walks back over the same local geometry. No route to another station proved or shaft/yard transfer authority.";
    report.realReturn={walkM:pedestrian-priorM,ticks:tick-beginTick,actual:actor.toArray(),from:startReturn.toArray(),originalDeckSupport:true};
    report.shaftCapRetained=true;report.originalVehiclesAndLegacyKeysUnchanged=true;
