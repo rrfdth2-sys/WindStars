@@ -169,7 +169,7 @@ export function mountIsolatedTransfer(scene:T.Scene,world:R.World,site:Site,r:Tr
     if(n<.92||d>.024)return null;
     return {errorM:Math.max(d,L.errorM,R0.errorM),normalY:Math.min(n,L.normalY,R0.normalY),name:physical.get(tread.collider.handle)!.id,bridged:true};
  };
- type Cabin={bench?:{collider:R.Collider;surface:T.Vector3;stand:T.Vector3};body:R.RigidBody;hull:R.Collider;closed:R.Shape;visual:T.Group;threshold:{center:RailVec;size:RailVec};gate?:ReturnType<typeof place>;seal?:{actor:number;revision:number};rails:ReturnType<typeof place>[];original:T.Mesh};
+ type Cabin={bench?:{collider:R.Collider;surface:T.Vector3;stand:T.Vector3};body:R.RigidBody;hull:R.Collider;closed:R.Shape;visual:T.Group;parked:T.Vector3;parkedRotation:T.Quaternion;threshold:{center:RailVec;size:RailVec};gate?:ReturnType<typeof place>;seal?:{actor:number;revision:number};rails:ReturnType<typeof place>[];original:T.Mesh};
  let board:{role:ExchangeRole;object:ReturnType<typeof place>;at:T.Vector3;rot:T.Quaternion;length:number;cabin?:Cabin}|null=null;
  // Opt-in native trial. The cabin is already stopped at the interlocked dock.
  // Hold its existing body fixed for ordinary grounded walking; retain its
@@ -217,7 +217,7 @@ export function mountIsolatedTransfer(scene:T.Scene,world:R.World,site:Site,r:Tr
    }
    car.shell[0].visible=false;
    const threshold={center:[0,ground+.23,sideSign*(w/2-.035)] as RailVec,size:[.90,.46,.07] as RailVec};
-   return {body,hull,closed,visual,threshold,rails,original:car.shell[0],bench};
+   return {body,hull,closed,visual,parked:visual.position.clone(),parkedRotation:visual.quaternion.clone(),threshold,rails,original:car.shell[0],bench};
  }
  function openBoarding(role:ExchangeRole,p:Pose,facing:1|-1){
    const car=travel[role];
@@ -332,6 +332,21 @@ export function mountIsolatedTransfer(scene:T.Scene,world:R.World,site:Site,r:Tr
    }
    world.updateSceneQueries();return true;
  }
+ function sealedMineRider(actor:R.Collider,revision:number,requireDock=false){
+   const cab=board?.role==="mine"?board.cabin:null;
+   if(!stationaryMineSealTrial||!board||!cab?.seal||!cab.gate||cab.seal.actor!==actor.handle||cab.seal.revision!==revision||
+      !actor.isValid()||actor.isEnabled()||actor.isSensor()||world.getCollider(actor.handle)!==actor||
+      !cab.gate.c.isValid()||!cab.gate.c.isEnabled()||cab.gate.c.isSensor()||cab.gate.c.parent()?.handle!==cab.body.handle||
+      !cab.hull.isValid()||!cab.hull.isEnabled()||cab.hull.isSensor()||
+      !board.object.c.isValid()||board.object.c.isEnabled())return null;
+   if(requireDock){
+     const p=cab.body.translation(),q=cab.body.rotation();
+     if(!travel.mine.stationary||cab.body.bodyType()!==R.RigidBodyType.Fixed||
+        cab.parked.distanceTo(new V(p.x,p.y,p.z))>.002||
+        cab.parkedRotation.angleTo(new Q(q.x,q.y,q.z,q.w))>.002)return null;
+   }
+   return mineBenchReadback(actor);
+ }
  /** No traction while the deck is open. A world hit, not a UI request,
   * guards retracting under a rider. Actor handles come from the seated host. */
  function closeBoarding(actorHandles:ReadonlySet<number>){
@@ -358,7 +373,7 @@ export function mountIsolatedTransfer(scene:T.Scene,world:R.World,site:Site,r:Tr
    });
    world.updateSceneQueries();return true;
  }
- return {group,ground,soil,physical,points,initial,travel,feedback,fixed,prepareFixed,request,head,passengerVisual,openBoarding,closeBoarding,mineCabinFooting,mineBenchReadback,setMineDockSeal,
+ return {group,ground,soil,physical,points,initial,travel,feedback,fixed,prepareFixed,request,head,passengerVisual,openBoarding,closeBoarding,mineCabinFooting,mineBenchReadback,setMineDockSeal,sealedMineRider,
    get openBoardingRole(){return board?.role??null},
    get tick(){return tick},get outer(){return outer}};
 }

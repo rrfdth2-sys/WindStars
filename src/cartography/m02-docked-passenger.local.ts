@@ -17,7 +17,7 @@ export function dockedPassenger(host:DockAvatarHost,read:()=>Bench|null,heading:
  const {game,phys,hero}=host;
  let phase:"walk"|"sit"|"seated"|"stand"="walk",revision=0,elapsed=0;
  let from=new V(),to=new V(),pelvis=new V();
- let theta=0;
+ let theta=0,following=false;
  const bones:[T.Object3D,T.Quaternion][]=[];
  const duration=.42;
  const ready=()=>{const b=read();return b?.benchSupported&&b.standSupported&&b.standingClear&&b.torsoClear?b:null;};
@@ -44,11 +44,30 @@ export function dockedPassenger(host:DockAvatarHost,read:()=>Bench|null,heading:
   theta=heading();elapsed=0;phase="sit";revision++;phys.capsule.setEnabled(false);return true;
  }
  function stand(){
-  if(phase!=="seated")return false;
+  if(phase!=="seated"||following)return false;
   const b=ready();if(!b)return false;
   const foot=new V(...b.stand);
   if(!torsoPath(new V(...b.surface).addScaledVector(up,.50),foot.clone().addScaledVector(up,.95)))return false;
   host.clearFootInput();from=game.p.clone();to=foot;elapsed=0;phase="stand";return true;
+ }
+ /** Seat tether only: use a fresh physical read after the owner steps the
+  * original body. Refuse motion discontinuities, do not move or release
+  * the vehicle, and let its owner brake on any false read. */
+ function followLockedBench(expectedRevision:number,readLocked:(r:number)=>Bench|null){
+  if(phase!=="seated"||phys.capsule.isEnabled()||revision!==expectedRevision)return false;
+  const q=readLocked(revision),angle=heading();
+  const next=q?.benchSupported&&q.torsoClear&&q.surface.every(Number.isFinite)
+      ?new V(...q.surface).addScaledVector(up,.052):null;
+  if(!next||!Number.isFinite(angle)||pelvis.distanceTo(next)>.07)return false;
+  following=true;theta=angle;pelvis.copy(next);game.prev.copy(game.p);
+  game.p.copy(pelvis).addScaledVector(up,-.50);
+  return true;
+ }
+ function releaseBenchFollower(expectedRevision:number,readDocked:(r:number)=>Bench|null){
+  const b=readDocked(expectedRevision);
+  if(!following||phase!=="seated"||revision!==expectedRevision||!b?.benchSupported||!b.standSupported||!b.standingClear||!b.torsoClear||
+     pelvis.distanceTo(new V(...b.surface).addScaledVector(up,.052))>.02)return false;
+  following=false;return true;
  }
  function tick(dt:number){
   if(!busy())return false;
@@ -77,5 +96,5 @@ export function dockedPassenger(host:DockAvatarHost,read:()=>Bench|null,heading:
   const p=hero.bone("pelvis").getWorldPosition(new V());
   hero.root.position.addScaledVector(pelvis.clone().sub(p),frac);
  }
- return {sit,stand,tick,draw,restoreHero,busy,view:()=>({phase,revision,capsule:phys.capsule.isEnabled()})};
+ return {sit,stand,tick,draw,restoreHero,busy,followLockedBench,releaseBenchFollower,view:()=>({phase,revision,capsule:phys.capsule.isEnabled()})};
 }
