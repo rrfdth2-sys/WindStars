@@ -631,3 +631,8 @@ or an Android benchmark. Old-map B24 geometry and storage untouched.
 ## C03 · S2-X 全组回归
 - FAST=1 WS_NAV_TIMEOUT=240000 npm run test:s2x 正常退出，11 个 PASS，[完整日志](checks/c03-touch/logs/s2x.txt)。地下河、五层往返、召回与船梯跳跃、缆车中途读档、地图切层及站点、两包共存、桥面重载、导入导出和卸载回退通过。FAST 跳过可选截图。测试开始于 P1，跨输入修订与此组并行，未包含后续尾部改动。
 - 后续从 ae240af 的主角继续修复尾部穿模与步态联动。未改 B25 与铁路模块。
+
+## C03 · 五段尾部碰撞与步态跟随
+- Web 0.4.0 构建 8d5590757e20127d。[实测、复现和限制](checks/c03-tail/README.md)。恢复位置为 src/animation/tail.ts、src/physics.ts 的 tailSweep、tools/rig.mjs 和 tests/c03-tail.mjs。
+- 新增四关节，保留已有骨架插槽和动作片段。五段球扫掠只调整尾部，乘坐仍由原系统控制。测试墙前最小余量背墙 4.5 cm、侧墙 1.7 cm。120 帧对照移动记录一致。构建、模型审计、C03、C06、输入和铁路交接复测通过。运动测试场与临时区域未写入游戏地图。
+- S2-X 完整回归在上批通过。本批未测安卓真机、实体手柄、私有区域或所有极窄墙角。装饰物没有碰撞体时仍可能穿插。未发布 APK、未合并其他分支。

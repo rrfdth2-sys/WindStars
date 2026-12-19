@@ -40,6 +40,15 @@ for (let s of [-1, 1]) {
   bone("ribbon" + s, s * 0.135, 1.016, 0.116, "pelvis");
 }
 bone("blade", 0.314, 0.823, -0.052, "hand1");
+// Preserve the original joint slots, tail and fin bind positions and all clips.
+// The five flex sections share one spine with the sweep probes in TailPose.
+bone("tailMid", 0.066, 0.694, 0.38, "tail");
+nodes.tail.removeChild(nodes.fin);
+nodes.tailMid.addChild(nodes.fin);
+nodes.fin.setTranslation(origins.fin.clone().sub(origins.tailMid).toArray());
+bone("tailBend", 0.62, 0.487, 0.72, "fin");
+bone("tailFan", 0.866, 0.661, 0.697, "tailBend");
+bone("tailTip", 0.93, 0.944, 0.675, "tailFan");
 skin.setInverseBindMatrices(
   acc(
     "MAT4",
@@ -461,29 +470,29 @@ for (let s of [-1, 1]) {
     );
   }
 }
+const spine = ["tail", "tailMid", "fin", "tailBend", "tailFan", "tailTip"];
+function tailWeight(u) {
+  // Crossfade only around the bend so long stretches keep their volume.
+  const i = max(0, min(3, Math.floor(u - 0.5)));
+  const w = T.MathUtils.smoothstep(u, i + 0.54, i + 1.46);
+  return [spine[i], spine[i+1], w];
+}
 stroke(
-  (t) => ["tail", "fin", min(1, max(0, (t - 0.39) * 5))],
+  (t) => tailWeight(t * 5),
   (t, a) => mix(0x2c83ae, 0xc7fcff, t + 0.25 * sin(7 * a)),
-  [
-    [0, 0.955, 0.14],
-    [0.066, 0.694, 0.38],
-    [0.29, 0.56, 0.62],
-    [0.62, 0.487, 0.72],
-    [0.866, 0.661, 0.697],
-    [0.93, 0.944, 0.675],
-  ],
+  spine.map(name=>origins[name].toArray()),
   0.099,
   1,
   true,
 );
 for (let i = 0; i < 5; i++)
   stroke(
-    "fin",
+    (t) => tailWeight(3.55 + 1.45*t),
     i % 2 ? gold : ice,
     [
-      [0.746, 0.542, 0.72],
-      [0.851, 0.656, 0.71],
-      [0.794 + 0.076 * i, 0.971 - 0.037 * i, 0.694],
+      [0.764, 0.55, 0.72],
+      [0.856, 0.66, 0.71],
+      [0.828 + 0.052 * i, 0.963 - 0.029 * i, 0.694],
     ],
     0.043,
     0.44,

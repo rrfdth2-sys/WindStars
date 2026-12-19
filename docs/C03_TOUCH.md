@@ -2,7 +2,7 @@
 
 从 5d4c766 的步行与铁路共存版本开独立分支 feature/c03-touch-skill-polish。P0 为 Web 0.4.0 测试构建 d87a04087cad6fae。沿用原角色骨骼、Adventure 固定步、Rapier、存档和内容包接口，不改正式包。原 C06 工作区另留，未合并开发分支。
 
-[实机渲染器采样与日志](../checks/c03-touch/README.md)
+[浏览器游戏画面与日志](../checks/c03-touch/README.md)
 
 ## 操作与测量
 
@@ -49,3 +49,7 @@ VITE_WS_M02_WORLD=1 OUT=v03-shots/rail node tests/c03-handoff.mjs
 合并在当前专项分支内的 P0 控制与 P1 主角，模型与 f9387967ece381bc 逐字节一致。攻击输入由触发它的手指、鼠标、键盘或手柄释放。触屏按住期间，其他设备释放不再打断。键盘 Z 蓄力可配合鼠标右键转镜头，左键蓄力允许小于 4 CSS px 的微动，越过阈值则切为拖镜头并取消。切相机、失焦、打开菜单或切换乘坐时统一清理。沿用 Adventure 的蓄力、受击和落地逻辑。
 
 验证命令同上。查看[带界面的截图与日志](../checks/c03-touch/README.md)、[主角对照](../checks/c03-model/README.md)和[动作实录](../checks/c03-model/take/README.md)。P0 运动对照截自 f6f8d96 阶段，P1 录像截自 a17a367 阶段；本次重新验证交接、触摸、键鼠、模拟手柄及 36 项技能测试。
+
+## 尾部跟随与碰撞 · Web 8d5590757e20127d
+
+[查看同场景对照和测试记录](../checks/c03-tail/README.md)。旧控制与主角精修合并验证版 ae240af 作为这一批的对照。保留原关节名称和插槽，新增 4 个关节。落座后由原有乘车姿态接管。尾巴仅作外观避让，不给角色施力。

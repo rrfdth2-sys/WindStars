@@ -363,6 +363,14 @@ export class Physics {
         .slerp(new T.Quaternion().copy(body.rotation()), alpha);
     }
   }
+  // Sweeping a sphere along each bone covers the whole segment, including
+  // the space between its joints. Queries never apply impulses or block travel.
+  private tailBall = new R.Ball(.12);
+  tailSweep(start: T.Vector3, delta: T.Vector3, radius: number) {
+    this.tailBall.radius = radius;
+    return this.world.castShape(start, this.fixedRotation, delta, this.tailBall,
+      .006, 1, true, R.QueryFilterFlags.EXCLUDE_SENSORS, undefined, this.capsule);
+  }
   private railCameraBall = new R.Ball(.14);
   /** Camera probe only: no new bodies, filters, or movement integration. */
   railCameraRoom(origin:T.Vector3,dir:T.Vector3,max:number){

@@ -1,3 +1,4 @@
+import { TailPose } from "./animation/tail";
 import {ActionPose} from "./animation/actions";
 import { SwordMount } from "./animation/sword";
 import { WaterPose } from "./animation/water";
@@ -21,6 +22,7 @@ export class Character {
   state = "";
   last?: T.AnimationAction;
   private pose: Pose;
+  private tail: TailPose;
   private attacks=new ActionPose();
   private mount=new SwordMount();
   private water = new WaterPose();
@@ -39,6 +41,7 @@ export class Character {
   constructor(scene: T.Scene, file: GLTF, sun: T.DirectionalLight) {
     this.actor = file.scene;
     this.pose = new Pose(this.actor);
+    this.tail = new TailPose(this.pose);
     this.root.add(this.actor);
     scene.add(this.root);
     this.root.layers.set(1);
@@ -131,6 +134,7 @@ export class Character {
       this.water = new WaterPose();
       this.attacks=new ActionPose();
       this.ground = new GroundPose();
+      this.tail = new TailPose(this.pose);
       this.mix.stopAllAction();
       this.state = "";
       this.last = undefined;
@@ -329,12 +333,6 @@ export class Character {
       0,
       0.081 * sin(t * 2 - 0.36),
     );
-    this.bone("tail").rotation.set(
-      -this.inertia * 0.36 + 0.56 * water.weight,
-      0.42 * sin(t * 2.23),
-      0.082 * cos(t * 2.1),
-    );
-    this.bone("fin").rotation.z = 0.24 * sin(t * 2.23 - 0.83);
     this.bone("hem").rotation.set(
       -this.inertia * 0.65,
       0.07 * sin(t * 4),
@@ -379,5 +377,6 @@ export class Character {
     this.attacks.apply(this.pose);
     water.apply(this.pose);
     this.mount.apply(this.pose,sample,phys);
+    this.tail.apply(this.pose,sample,phys,t,dt,water.weight,flying);
   }
 }

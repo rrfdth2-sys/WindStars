@@ -1,0 +1,229 @@
+import { Euler, MathUtils, Quaternion, Vector3 } from "three";
+import type { Pose } from "./pose";
+import type { MotionSample } from "./motion";
+import type { Physics } from "../physics";
+
+const names = ["tail", "tailMid", "fin", "tailBend", "tailFan", "tailTip"];
+const up = new Vector3(0, 1, 0);
+const { sin, cos, PI } = Math;
+const V = Vector3;
+const limit = MathUtils.clamp;
+
+// Express each link in pelvis space. Acceleration, stride and turn excite
+// damped bends. A blocked link starts its return at the resolved position.
+export class TailPose {
+  private links;
+  private origin = new V();
+  private delta = new V();
+  private axis = new V();
+  private normal = new V();
+  private target = new V();
+  private rest = new V();
+  private angles = new Euler();
+  private parent = new Quaternion();
+  private frame = new Quaternion();
+  private inverse = new Quaternion();
+  private rotation = new Quaternion();
+  private tmp = new Quaternion();
+  private legs = [-1, 1].map((s) => ({
+    a: new V(),
+    b: new V(),
+    c: new V(),
+    s,
+  }));
+  private edge = new V();
+  private away = new V();
+  private initialized = false;
+  private previous = new Quaternion();
+  private lastDirection = new V();
+  constructor(pose: Pose) {
+    // Cached pre-polish GLBs have only the two original tail joints.
+    const chain = pose.get("tail").getObjectByName("tailMid")
+      ? names
+      : ["tail", "fin", "end"];
+    this.links = chain.slice(0, -1).map((name, i) => {
+      const bind =
+        chain[i + 1] === "end"
+          ? new V(0.64, 0.384, 0.055)
+          : pose.get(chain[i + 1]).position;
+      return {
+        joint: pose.get(name),
+        length: bind.length(),
+        dir: bind.clone().normalize(),
+        current: bind.clone().normalize(),
+        velocity: new V(),
+      };
+    });
+  }
+
+  // Keep the tail outside each posed thigh and shin, even with lifted knees.
+  private avoidLeg(a: Vector3, b: Vector3, r: number) {
+    this.edge.subVectors(b, a);
+    this.away.copy(this.origin).add(this.delta).sub(a);
+    this.away.addScaledVector(
+      this.edge,
+      -limit(
+        this.away.dot(this.edge) / Math.max(0.0001, this.edge.lengthSq()),
+        0,
+        1,
+      ),
+    );
+    const len = this.away.length();
+    if (len < r)
+      this.delta.addScaledVector(this.away, (r - len) / Math.max(len, 0.001));
+  }
+  apply(
+    pose: Pose,
+    m: MotionSample,
+    phys: Physics,
+    time: number,
+    dt: number,
+    water: number,
+    flying: boolean,
+  ) {
+    if (!phys.capsule.isEnabled()) {
+      // Seated posing belongs to the existing ride host.
+      for (const link of this.links) link.joint.quaternion.identity();
+      this.initialized = false;
+      return;
+    }
+    if (!dt && this.initialized) return;
+    pose.get("pelvis").getWorldQuaternion(this.frame);
+    this.inverse.copy(this.frame).invert();
+    this.parent.copy(this.frame);
+    // Inertial drag from the actual pelvis, including combat turns.
+    this.tmp.copy(this.inverse).multiply(this.previous);
+    const lag = this.initialized
+      ? limit(
+          2 *
+            Math.atan2(
+              this.tmp.y * Math.sign(this.tmp.w),
+              Math.abs(this.tmp.w),
+            ),
+          -0.64,
+          0.64,
+        )
+      : 0;
+    this.previous.copy(this.frame);
+    this.links[0].joint.getWorldPosition(this.origin);
+    for (const leg of this.legs) {
+      pose.get("thigh" + leg.s).getWorldPosition(leg.a);
+      pose.get("calf" + leg.s).getWorldPosition(leg.b);
+      pose.get("foot" + leg.s).getWorldPosition(leg.c);
+    }
+    const gait = Math.min(1, m.speed / 2.1) * (1 - water) * (flying ? 0 : 1);
+    const fast = Math.min(1, m.speed / 8.6);
+    const turn = limit(m.turn * 0.115, -0.55, 0.55);
+    const accel = limit(m.acceleration * 0.005, -0.14, 0.14);
+    const lift = limit(m.vertical * 0.017, -0.17, 0.14);
+    const h = limit(dt, 0, 0.1);
+    for (let i = 0; i < this.links.length; i++) {
+      const { joint, length, dir, current, velocity } = this.links[i];
+      const u = i / (this.links.length - 1),
+        phase = 2 * PI * m.phase - u * 0.93;
+      const yaw =
+        sin(time * 1.52 - u * 0.8) * 0.088 * (1 - gait) +
+        gait * (0.27 + 0.19 * u) * sin(phase) +
+        water * 0.28 * sin(time * 4.7 - u * 1.9) -
+        turn * (0.52 + 0.48 * u) -
+        fast * 0.28;
+      const pitch =
+        -0.17 -
+        0.16 * fast -
+        accel +
+        lift +
+        0.36 * water +
+        gait * 0.09 * cos(phase * 2 - 0.33) +
+        0.032 * sin(time * 1.83 - u);
+      this.target
+        .copy(dir)
+        .applyEuler(
+          this.angles.set(pitch, yaw, -0.08 * gait * sin(phase), "YXZ"),
+        );
+      if (!this.initialized) {
+        current.copy(this.target);
+        velocity.setScalar(0);
+      } else {
+        current.applyAxisAngle(up, lag * (0.18 + 0.52 * u));
+        // Exact critically damped response. Lower frequency farther from root.
+        const w = 26 - 11 * u,
+          decay = Math.exp(-w * h);
+        const error = this.rest.subVectors(current, this.target);
+        const rate = this.axis.copy(velocity).addScaledVector(error, w);
+        current
+          .copy(this.target)
+          .addScaledVector(error, decay)
+          .addScaledVector(rate, h * decay)
+          .normalize();
+        velocity.addScaledVector(rate, -w * h).multiplyScalar(decay);
+      }
+      this.delta
+        .copy(current)
+        .applyQuaternion(this.frame)
+        .multiplyScalar(length);
+      for (const leg of this.legs) {
+        this.avoidLeg(leg.a, leg.b, 0.218);
+        this.avoidLeg(leg.b, leg.c, 0.19);
+      }
+      this.delta.setLength(length);
+      // Bound the fold before world contact. Preserve the original upward curl.
+      if (i > 0 && this.delta.dot(this.lastDirection) < 0.28 * length) {
+        this.delta
+          .addScaledVector(
+            this.lastDirection,
+            0.29 * length - this.delta.dot(this.lastDirection),
+          )
+          .setLength(length);
+      }
+      // Finite-radius segment sweep. Project into a wall's tangent plane
+      // and retry at corners. Keep length fixed; never move the capsule.
+      for (let pass = 0; pass < 3; pass++) {
+        const hit = phys.tailSweep(this.origin, this.delta, 0.134);
+        if (!hit) break;
+        this.normal.copy(hit.normal1);
+        const approach = this.delta.dot(this.normal);
+        if (approach >= 0) break;
+        const allowed = limit(
+          approach * hit.time_of_impact + 0.012,
+          -length,
+          length,
+        );
+        this.delta.addScaledVector(this.normal, -approach);
+        if (i < 2) {
+          // Route the base around the skirt when backing into a wall.
+          this.axis.set(1, 0, 0).applyQuaternion(this.frame);
+          this.axis.addScaledVector(this.normal, -this.axis.dot(this.normal));
+          this.delta.addScaledVector(
+            this.axis,
+            0.26 * (1 - hit.time_of_impact),
+          );
+        }
+        // A flank hitting the wall should slide back along it instead of
+        // folding the fan into a sharp vertical hook.
+        this.axis.set(0, 0, 1).applyQuaternion(this.frame);
+        this.axis.addScaledVector(this.normal, -this.axis.dot(this.normal));
+        this.delta.addScaledVector(this.axis, 0.14 * (1 - hit.time_of_impact));
+        if (this.delta.lengthSq() < 1e-7) {
+          this.delta.set(0, 1, 0);
+          if (Math.abs(this.normal.y) > 0.95) this.delta.set(1, 0, 0);
+          this.delta.addScaledVector(this.normal, -this.delta.dot(this.normal));
+        }
+        this.delta
+          .setLength(
+            Math.sqrt(Math.max(0, length * length - allowed * allowed)),
+          )
+          .addScaledVector(this.normal, allowed);
+        velocity.setScalar(0);
+      }
+      this.lastDirection.copy(this.delta).normalize();
+      this.origin.add(this.delta);
+      current.copy(this.delta).applyQuaternion(this.inverse).normalize();
+      this.rotation.setFromUnitVectors(dir, current).premultiply(this.frame);
+      joint.quaternion
+        .copy(this.tmp.copy(this.parent).invert())
+        .multiply(this.rotation);
+      this.parent.copy(this.rotation);
+    }
+    this.initialized = true;
+  }
+}

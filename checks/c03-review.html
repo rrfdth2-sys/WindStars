@@ -126,7 +126,7 @@
       <h1>角色操控与动作对照</h1>
     </div>
     <nav id="play" hidden style="display: none">
-      <a href="../play/">试玩精修版 ↗</a><a href="../">试玩原模型版 ↗</a>
+      <a href="../tail/">试玩精修版 ↗</a><a href="../">试玩原模型版 ↗</a>
     </nav>
   </header>
   <p>
@@ -213,6 +213,18 @@
         ],
       ],
     ];
+    groups.push([
+      "尾巴",
+      "c03-tail",
+      [
+        ["rear", "背墙"],
+        ["side", "侧墙"],
+        ["walk51", "迈步"],
+        ["walk67", "换脚"],
+        ["walk83", "跟随"],
+        ["rest", "收势"],
+      ],
+    ]);
     if (location.pathname === "/review/") {
       el("play").hidden = false;
       el("play").style.display = "flex";
@@ -220,6 +232,7 @@
         "录像",
         "",
         [
+          ["tail", "尾巴对照", 0],
           ["front", "正面", 0],
           ["side", "侧面", 56],
           ["back", "背面", 112],
@@ -252,7 +265,7 @@
       if (!path) {
         video.controls = true;
         video.playsInline = true;
-        video.src = "C03-motion.mp4";
+
         box.append(video);
       }
       buttons(
@@ -261,18 +274,27 @@
         (i) => {
           const [file, title, desc] = items[i];
           if (!path) {
+            const src = file === "tail" ? "tail-motion.mp4" : "C03-motion.mp4";
+            if (video.getAttribute("src") !== src) video.src = src;
             video.currentTime = desc / 15;
+            if (file === "tail") {
+              el("note").textContent =
+                "左侧为改前，右侧为改后。20 帧/秒，两侧使用相同输入、墙体和相机。";
+              return;
+            }
             el("note").textContent =
               "15 帧/秒，点选章节可跳转。角色、武器与特效逐帧渲染，固定镜位缓存场景背景。";
             return;
           }
           box.replaceChildren();
           const captions =
-            idx === 2
-              ? [title]
-              : idx === 1
-                ? ["P0 · 原模型", "P1 · 精修模型"]
-                : ["改前 · 5d4c766", "改后 · f6f8d96"];
+            idx === 3
+              ? ["改前 · 两个尾部关节", "改后 · 五段碰撞避让"]
+              : idx === 2
+                ? [title]
+                : idx === 1
+                  ? ["P0 · 原模型", "P1 · 精修模型"]
+                  : ["改前 · 5d4c766", "改后 · f6f8d96"];
           captions.forEach((caption, j) => {
             const figure = document.createElement("figure"),
               c = document.createElement("figcaption"),
@@ -291,11 +313,14 @@
           });
           el("note").textContent =
             desc ||
-            (idx === 1
-              ? "单层三角面减少 26.9%，保留 26 个关节、28 个动画片段及原挂点。点图查看原图。"
-              : "跨设备输入复核。离车恢复胶囊，原摇杆输入清空，重新推杆或按键即可移动。");
+            (idx === 3
+              ? "比较尾尖的跟随和回稳。五段球形扫掠只调整尾部姿势，角色本体碰撞体不变。"
+              : idx === 1
+                ? "单层三角面减少 26.9%，保留 26 个关节、28 个动画片段及原挂点。点图查看原图。"
+                : "跨设备输入复核。离车恢复胶囊，原摇杆输入清空，重新推杆或按键即可移动。");
         },
       );
     });
+    if (location.hash === "#tail") el("tabs").lastElementChild.click();
   </script>
 </html>
