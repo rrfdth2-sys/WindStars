@@ -570,6 +570,68 @@ try{
               "HOLD_NATIVE_LOADED_ASCENT",
              originalVehicle:mine.id,targetRiseM:mine.rise,observedRiseM:arrived?.dyM??trace.at(-1)?.dyM,moved,
              maxSeatedGap,violation,arrived,highExit,trace,riseStart,totalTicks:ticks};
+           if(process.env.WS_M02_SADDLE_PROBE_LOADED_RETURN==="1"){
+             assert.equal(live.south.loadedAscent.status,"PASS_NATIVE_LOADED_ASCENT_AND_UPPER_EXIT_WITH_SILVER_HELD");
+             const fromUpper=info(), returnStart=ticks;
+             assert(fromUpper.v===0&&fromUpper.s>mine.highPort+2.20);
+             const reverse=(label,done,limit)=>{
+               let reached=null;
+               assert(h.keyEvent({code:"ArrowDown",repeat:false},true));
+               try{
+                 for(let i=0;i<=limit;i++){
+                   const q=info();
+                   if(i%120===0||q.blocker||done(q)||i===limit){
+                     sample(q,ticks,label);
+                   }
+                   assert(h.mounted()&&q.lift.id===mine.id&&q.lift.rider&&q.v<=0&&q.s<=fromUpper.s+1e-6);
+                   assert(!q.blocker,label+" "+JSON.stringify(q));
+                   if(done(q)){reached=q;break;}
+                   if(i<limit)stepActual();
+                 }
+               }finally{h.keyEvent({code:"ArrowDown",repeat:false},false);}
+               assert(reached,label+" did not reach its physical stop in budget");
+               return reached;
+             };
+             reverse("upper fixed rail reverse and recapture",q=>close(q.s,mine.deck)&&q.v===0,950);
+             h.pauseManual();
+             let top=info();
+             for(let i=0;i<60&&!top.lift?.ready;i++){stepActual();top=info();}
+             const topProof=sample(top,ticks,"physical upper re-dock before down request");
+             assert(close(top.s,mine.deck)&&top.v===0&&top.lift.ready&&top.lift.permit&&top.lift.side==="high"&&
+               top.lift.phase==="dock"&&top.lift.deckFit&&top.lift.pins[1]&&top.lift.align[1]&&top.lift.gate[1]);
+             const downBtn=nodes.find(n=>n.dataset.m02==="lift"&&!n.hidden&&n.onclick);
+             assert(downBtn,"real loaded descent control");
+             downBtn.click();
+             const downTrace=[];
+             let reachedLow=null,downMaxGap=0;
+             for(let i=0;i<=3300;i++){
+               const q=info(),l=q.lift,gap=Math.abs(q.xyz[1]-(top.xyz[1]+l.y-top.lift.y));
+               downMaxGap=Math.max(downMaxGap,gap);
+               assert(h.mounted()&&q.v===0&&close(q.s,mine.deck)&&l.id===mine.id&&l.rider&&
+                 l.movingWithPin===0&&gap<.00004&&!q.blocker,JSON.stringify({i,q,gap}));
+               if(Math.abs(l.dy)>1e-9)assert(l.dy<0&&l.owner===mine.id&&l.custody==="deck"&&l.brake==="brake");
+               const lowDock=l.movingSteps>top.lift.movingSteps&&l.phase==="dock"&&l.side==="low"&&l.permit&&l.ready&&
+                 l.align[0]&&l.pins[0]&&l.gate[0]&&l.deckFit;
+               if(i%120===0||lowDock||i===3300){
+                 const row={tick:i,s:q.s,v:q.v,lift:l,dropM:top.xyz[1]-q.xyz[1],gap};
+                 downTrace.push(row);console.log("loaded descent",JSON.stringify(row));proofHold();
+                 if(lowDock){reachedLow=row;break;}
+               }
+               if(i<3300)stepActual();
+             }
+             assert(reachedLow&&Math.abs(reachedLow.dropM-mine.rise)<.00004);
+             const lowerTarget=mine.lowPort-2.20;
+             const gone=reverse("lower port exit",q=>q.s<=lowerTarget,900);
+             h.pauseManual();
+             for(let i=0;i<180&&info().v!==0;i++)stepActual();
+             const finish=info(),lowerStop=sample(finish,ticks,"lower fixed rail zero-speed stop");
+             assert(finish.s<=lowerTarget&&finish.v===0&&!finish.blocker&&h.mounted()&&finish.lift.rider);
+             live.south.loadedReturn={status:"PASS_NATIVE_LOADED_ASCENT_DESCENT_AND_BOTH_FIXED_EXITS_WITH_SILVER_HELD",
+               originalVehicle:mine.id,upperFixedReturnM:fromUpper.s-mine.highPort,upperDocket:topProof,
+               dropM:reachedLow.dropM,downMaxGap,downMovingSteps:reachedLow.lift.movingSteps-top.lift.movingSteps,
+               downTrace,reachedLow,lowerFirstS:gone.s,lowerStop,lowerFixedExitM:mine.lowPort-finish.s,
+               returnTicks:ticks-returnStart,silverStayedParked:true,southCapRetained:true,routeGrant:false};
+           }
          }
        }
        assert.deepEqual([...old.data].slice(0,saved.length),saved);
