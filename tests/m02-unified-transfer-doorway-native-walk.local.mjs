@@ -9,6 +9,7 @@ import {createRequire} from "node:module";
 import assert from "node:assert/strict";
 import {createServer} from "vite";
 import * as T from "three";
+const closedReceiverProbe=process.env.WS_M02_YARD_SHAFT_CLOSED_RECEIVER_PROBE==="1";
 const rollingPinLossProbe=process.env.WS_M02_CABIN_RAIL_PIN_LOSS_PROBE==="1";
 const railRollProbe=rollingPinLossProbe||process.env.WS_M02_CABIN_RAIL_ROLL_PROBE==="1";
 const tetherProbe=process.env.WS_M02_CABIN_TETHER_PROBE==="1";
@@ -205,9 +206,9 @@ try{
  console.log(JSON.stringify(survey,null,2));
  const {mountIsolatedTransfer}=await mod("cartography/m02-transfer-native-fixture");
  phys.stream(new T.Vector3(...dep.deck.center));phys.world.updateSceneQueries();
- const rig=mountIsolatedTransfer(scene,phys.world,dep,recipe,transferWorks,undefined,true,true,cabinPoseProbe||dockSealProbe,dockSealProbe);
+ const rig=mountIsolatedTransfer(scene,phys.world,dep,recipe,transferWorks,undefined,true,true,cabinPoseProbe||dockSealProbe,dockSealProbe,closedReceiverProbe);
  assert.equal(rig.soil,null,"cannot duplicate world terrain");
- if(process.env.WS_M02_YARD_SHAFT_RECEIVER_SURVEY==="1"){
+ if(closedReceiverProbe||process.env.WS_M02_YARD_SHAFT_RECEIVER_SURVEY==="1"){
    // Keep both real owner installations unchanged; ownership is distinguished
    // by collider identity, not by which overlapping face Rapier returns first.
    phys.world.updateSceneQueries();
@@ -249,16 +250,30 @@ try{
    const commonYardControl=[-1,1].every(hand=>!!rig.head(common,hand));
    assert(approach.oldTwoHeads>=44&&approach.centerOldControl===0&&commonYardControl,
      JSON.stringify({counts,throat}));
-   assert(throat.valid&&!throat.moving&&throat.pin==="through"&&throat.blade==="through");
-   assert.equal(rig.feedback("donor").pin,"through");
+   let bufferApproachTOI=null;
+   if(closedReceiverProbe){
+     assert(!throat.valid&&!throat.runningHeadProved&&!rig.points.donor&&!rig.request("donor","through")&&!rig.request("donor","store"));
+     assert(Object.values(counts).every(r=>r.oldTwoHeads===r.frames&&r.yardTwoHeads===0&&r.twoSteelOwners===0&&r.centerOldControl===0),JSON.stringify(counts));
+     assert(["west","east"].every(k=>{const q=rig.feedback(k);return q.valid&&q.runningHeadProved&&q.pin===q.blade&&q.pin!==null;}));
+     const buffer=rig.receiverBuffer;
+     assert(buffer?.isValid()&&buffer.isEnabled()&&!buffer.isSensor()&&buffer.parent()===null);
+     const start=railFrame(dep.lanes.lead.lane.at(7.38));
+     const hit=phys.world.castShape(start.p.clone().addScaledVector(start.u,1.20),start.q,start.f.clone().negate(),
+       new R.Cuboid(1.20,.91,.67),.01,1.2,true,undefined,undefined,undefined,undefined,c=>c.handle===buffer.handle);
+     assert(hit&&hit.time_of_impact>0&&hit.time_of_impact<1.2,"closed lead must physically stop a minecart");
+     bufferApproachTOI=hit.time_of_impact;
+   }else{
+     assert(throat.valid&&!throat.moving&&throat.pin==="through"&&throat.blade==="through");
+     assert.equal(rig.feedback("donor").pin,"through");
+   }
    assert(!h.mounted()&&!h.busy()&&canvas.dataset.m02Unified===beforeOwner&&mine.noPublicRouting);
    assert(stage.buffers.every(n=>phys.world.getCollider(n)?.isEnabled()));
    assert.deepEqual([...old.data].slice(0,saved.length),saved);
    write(out,JSON.stringify({
-     status:"SURVEY_VERIFIED_YARD_SHAFT_RECEIVER_WITHOUT_HANDOFF",
+     status:closedReceiverProbe?"PASS_NATIVE_CLOSED_RECEIVER_SINGLE_RUNNING_HEAD_OWNER":"SURVEY_VERIFIED_YARD_SHAFT_RECEIVER_WITHOUT_HANDOFF",
      scope:"Read-only receiver approach and donor turnout in the actual closed joint native world. Separate original and yard collider readbacks, with positive platform and original approach controls. No route or actual shaft custody added.",
      base:JSON.parse(read(web+".receipt.json")).result,vehicleIds:[mine.id,dep.contract.vehicles.mine],receiver,donorToeM:dep.donorToeM,
-     counts,throat,commonYardControl,originalOwners:registry.owners,closedOriginalCap:mine.externalCap,samples,routeGrant:false,
+     counts,throat,commonYardControl,bufferApproachTOI,originalOwners:registry.owners,closedOriginalCap:mine.externalCap,samples,routeGrant:false,
      waivedColliders:0,newOperationalRailM:0,riding:"NOT RUN",webTouch:"NOT RUN",android:"NOT RUN"
    },null,2)+"\n",{flag:"wx"});
  }else{

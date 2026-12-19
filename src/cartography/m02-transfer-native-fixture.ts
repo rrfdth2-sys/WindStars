@@ -19,7 +19,7 @@ const V=T.Vector3,Q=T.Quaternion;
 const up=new V(0,1,0), down=new V(0,-1,0);
 function check(c:unknown,msg:string):asserts c{if(!c)throw Error("M02 transfer physical: "+msg)}
 function reverse(p:Pose):Pose{return {...p,tangent:p.tangent.map(f=>-f) as unknown as RailVec,bankRad:-p.bankRad}}
-export function mountIsolatedTransfer(scene:T.Scene,world:R.World,site:Site,r:TransferSiteRecipe,works:Works,locomotive?:T.Object3D,externalTerrain=false,stationaryMineDoorTrial=false,stationaryMineBenchTrial=false,stationaryMineSealTrial=false){
+export function mountIsolatedTransfer(scene:T.Scene,world:R.World,site:Site,r:TransferSiteRecipe,works:Works,locomotive?:T.Object3D,externalTerrain=false,stationaryMineDoorTrial=false,stationaryMineBenchTrial=false,stationaryMineSealTrial=false,closedOriginalShaftReceiverTrial=false){
  const group=new T.Group();group.name=r.id+".physical-lab";scene.add(group);
  const s43Scene=new T.Scene();group.add(s43Scene);
  const mat=new Map<number,T.MeshLambertMaterial>();
@@ -55,16 +55,24 @@ export function mountIsolatedTransfer(scene:T.Scene,world:R.World,site:Site,r:Tr
    west:{old:joinView(site.lanes.common.lane,site.lanes.lead.lane,true,true),at:site.lengths.common,branch:site.lanes.store.lane},
    east:{old:joinView(site.lanes.common.lane,site.lanes.surface.lane),at:site.lengths.common,branch:site.lanes.mineStore.lane}
  };
- const keys=["donor","west","east"] as const; type Key=typeof keys[number];
- const points=Object.fromEntries(keys.map(id=>{
+ type Key=keyof typeof modes;
+ // The co-installed shaft already owns its entire straight in this trial.
+ // Until it can explicitly share one physical turnout, do not install a
+ // second set of donor points or donor-side rails at all. This is a closure,
+ // not a geometry handoff and not a travel permit.
+ check(!closedOriginalShaftReceiverTrial||externalTerrain,"shared shaft trial needs the actual original terrain");
+ const keys:Key[]=closedOriginalShaftReceiverTrial?["west","east"]:["donor","west","east"];
+ function point(id:Key){
     const q=modes[id],name=r.id+".points."+id;
-    return [id,createS43Carrier({world,scene:s43Scene,old:q.old,branch:q.branch,startM:q.at,id:name,
-      prefix:name+".",vehicleId:r.id+".local-shunting",bothArms:true,segments:71}).carriers().engage()];
- })) as Record<Key,ReturnType<ReturnType<ReturnType<typeof createS43Carrier>["carriers"]>["engage"]>>;
- const names=Object.keys(points) as Key[];
+    return createS43Carrier({world,scene:s43Scene,old:q.old,branch:q.branch,startM:q.at,id:name,
+      prefix:name+".",vehicleId:r.id+".local-shunting",bothArms:true,segments:71}).carriers().engage();
+ }
+ const points={donor:closedOriginalShaftReceiverTrial?undefined:point("donor"),west:point("west"),east:point("east")};
+ const names=keys;
  for(const id of names){
-   for(const row of points[id].rows)physical.set(row.c.handle,{id:r.id+".native."+id,group:"steel"});
-   physical.set(points[id].pin.handle,{id:r.id+".lock."+id,group:"point-pin"});
+   const p=points[id]!;
+   for(const row of p.rows)physical.set(row.c.handle,{id:r.id+".native."+id,group:"steel"});
+   physical.set(p.pin.handle,{id:r.id+".lock."+id,group:"point-pin"});
  }
  /** Mechanisms occupy the real five metre slot. Splitting uses the original
   * compiled arc length only, so no coincident invisible rail is left behind. */
@@ -78,8 +86,10 @@ export function mountIsolatedTransfer(scene:T.Scene,world:R.World,site:Site,r:Tr
    return {...l,edges:ed,lengthM:len,berthM:len,at(s){return l.at(a+s)}};
  }
  const outer=[
-   slice(site.old,r.takeoffM-10.5,r.takeoffM,"approach"),
-   slice(site.old,r.takeoffM+5,r.takeoffM+11,"old-exit"),
+   ...closedOriginalShaftReceiverTrial?[]:[
+     slice(site.old,r.takeoffM-10.5,r.takeoffM,"approach"),
+     slice(site.old,r.takeoffM+5,r.takeoffM+11,"old-exit"),
+   ],
    slice(site.lanes.lead.lane,5,site.lengths.lead-5,"transfer"),
    site.lanes.common.lane,slice(site.lanes.surface.lane,5,site.lengths.surface,"surface"),
    slice(site.lanes.store.lane,5,site.lengths.store,"pstore"),
@@ -91,6 +101,13 @@ export function mountIsolatedTransfer(scene:T.Scene,world:R.World,site:Site,r:Tr
  mountRailTrack(line,outer.filter(a=>a!==base),()=>false,true,null,(p:RailPart)=>{
     place(p.id,p.kind,p.color,p.position,p.rotation,p.size);
  },group);
+ let receiverBuffer:R.Collider|undefined;
+ if(closedOriginalShaftReceiverTrial){
+   const at=railFrame(site.lanes.lead.lane.at(5.44));
+   const loc=(x:number,y:number)=>at.p.clone().addScaledVector(at.right,x).addScaledVector(at.u,railHeadTopM+y);
+   for(const lateral of [-.53,.53])place(r.id+".receiver-closed-upright."+lateral,"receiver-closed",0x745037,loc(lateral,.34),at.q,[.22,.68,.17]);
+   receiverBuffer=place(r.id+".receiver-closed-crossbar","receiver-closed",0xb05b36,loc(0,.84),at.q,[.28,.32,1.70]).c;
+ }
 
  type Witness={role:ExchangeRole;group:R.RigidBody[];c:R.Collider[];shell:T.Mesh[];
    position:RailVec;facing:1|-1;stationary:boolean};
@@ -127,9 +144,11 @@ export function mountIsolatedTransfer(scene:T.Scene,world:R.World,site:Site,r:Tr
    return [...found];
  };
  function feedback(id:Key){
-   const h=points[id].observe(),m={main:"through",west:"store"} as const;
+   const point=points[id];
+   if(!point)return {valid:false,moving:false,set:null,blade:null,pin:null,runningHeadProved:false,occupied:[] as string[],stage:"shaft-receiver-closed"};
+   const h=point.observe(),m={main:"through",west:"store"} as const;
    return {valid:true,moving:h.moving,set:h.seated?m[h.seated]:null,blade:h.seated?m[h.seated]:null,pin:h.locked?m[h.locked]:null,
-     runningHeadProved:h.railProved,occupied:occupied(id).map(x=>physical.get(x.handle)!.id),stage:points[id].stage};
+     runningHeadProved:h.railProved,occupied:occupied(id).map(x=>physical.get(x.handle)!.id),stage:point.stage};
  }
  let tick=0;
  function prepareFixed(h:number){
@@ -137,15 +156,16 @@ export function mountIsolatedTransfer(scene:T.Scene,world:R.World,site:Site,r:Tr
    const any=travel.mine?.c[0]??travel.passenger?.c[0];check(any,"vehicles are not mounted");
    for(const id of keys){
      const blocks=occupied(id);
-     points[id].update(h,{s:0,v:0,arm:"brake",body:blocks[0]??any});
+     points[id]!.update(h,{s:0,v:0,arm:"brake",body:blocks[0]??any});
    }
    tick++;
  }
  function fixed(h:number){prepareFixed(h);world.timestep=h;world.step();}
  function request(id:Key,value:Side){
-   if(board?.cabin||occupied(id).length)return false;
+   const native=points[id];
+   if(!native||board?.cabin||occupied(id).length)return false;
    const p=feedback(id);return !p.moving&&p.set===value&&p.pin===value&&p.runningHeadProved||
-     points[id].nativeThrow(value==="store"?"west":"main");
+     native.nativeThrow(value==="store"?"west":"main");
  }
  const head=(f:Pose,hand:number)=>{
     const I=railFrame(f),p=I.p.clone().addScaledVector(I.right,hand*.53).addScaledVector(I.u,.39),dir=I.u.clone().negate();
@@ -391,7 +411,7 @@ export function mountIsolatedTransfer(scene:T.Scene,world:R.World,site:Site,r:Tr
    });
    world.updateSceneQueries();return true;
  }
- return {group,ground,soil,physical,points,initial,travel,feedback,fixed,prepareFixed,request,head,passengerVisual,openBoarding,closeBoarding,mineCabinFooting,mineBenchReadback,setMineDockSeal,sealedMineRider,setSealedMineBodyKinematic,
+ return {group,ground,soil,physical,points,receiverBuffer,initial,travel,feedback,fixed,prepareFixed,request,head,passengerVisual,openBoarding,closeBoarding,mineCabinFooting,mineBenchReadback,setMineDockSeal,sealedMineRider,setSealedMineBodyKinematic,
    get openBoardingRole(){return board?.role??null},
    get tick(){return tick},get outer(){return outer}};
 }
