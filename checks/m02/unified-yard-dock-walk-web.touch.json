@@ -1,0 +1,76 @@
+{
+  "status": "PASS_UNIFIED_REAL_TOUCH_MINE_FLOOR_WALK_EMPTY_YARD",
+  "scope": "Real touch summons same minecart, walks the player in and out via the original physical footplate, proves occupied retraction blocked and then parks empty. No seat, passenger handoff, shaft link, or Android.",
+  "source": {
+    "files": 93,
+    "bytes": 26216215,
+    "sha256": "6a18c5f999e74e62b14277b908999a15886d107d61a29b8809fd2f1a13d1d7ba"
+  },
+  "walk": [
+    {
+      "name": "avatar on real mine floor, no seat claimed",
+      "player": [
+        -64.88459777832031,
+        30.943997039794922,
+        -201.8987274169922
+      ],
+      "train": "m02.ridge-tide.exchange.car.mine"
+    },
+    {
+      "name": "physical avatar blocked retraction",
+      "player": [
+        -65.19026947021484,
+        30.94404281616211,
+        -202.01605224609375
+      ],
+      "train": null
+    },
+    {
+      "name": "same avatar safe on platform",
+      "player": [
+        -62.952728271484375,
+        31.243572845458985,
+        -201.15663146972656
+      ],
+      "train": null
+    }
+  ],
+  "returned": {
+    "mine": {
+      "id": "m02.ridge-tide.exchange.car.mine",
+      "berth": "m02.ridge-tide.exchange.mine.mine-store",
+      "moving": false,
+      "xyz": [
+        -62.79714780594309,
+        30.46589663921701,
+        -218.09337695705437
+      ]
+    },
+    "v": 0,
+    "parkHash": "fa55b26f673e67ab2d7ed5a989047183114b995aea41ef99b2af67601f7ce957"
+  },
+  "coldParked": {
+    "open": false,
+    "bodyFixed": false,
+    "physicalPlate": false
+  },
+  "screens": [
+    {
+      "name": "yard-start",
+      "sha256": "74f8ff6a995e87b48fc7755f994a672fc21e4d4e525110a9b4cb83a5de0c9732"
+    },
+    {
+      "name": "yard-arrival",
+      "sha256": "32279220fc9ddf3730170f539e0c47a0402df755a214bb340c8de89424792b95"
+    },
+    {
+      "name": "yard-dock-open",
+      "sha256": "a9e0f61eb1cc5401233b5c7372e8ece2fbf13d74bf41d4b4a93d05abe4b2e919"
+    },
+    {
+      "name": "yard-returned",
+      "sha256": "dce7fc3be2a376f3bda7de0802ac37154858cead3e08e6cc23298adfdc866f55"
+    }
+  ],
+  "android": "NOT RUN"
+}
