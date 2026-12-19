@@ -28,7 +28,7 @@ await withBrowser(
       client.send("Input.dispatchTouchEvent", { type, touchPoints });
     const start = (y = -39, x = 0) => touch("touchStart", pt(x, y)),
       release = () => touch("touchEnd");
-    await page.evaluate(async () => {
+    await page.evaluate(async (model) => {
       const { hero, scene, renderer, camera, game: g, phys } = debug;
       document.querySelector("#adaptive").checked = document.querySelector(
         "#flow",
@@ -37,11 +37,22 @@ await withBrowser(
       lane(scene, phys);
       const render = renderer.render.bind(renderer);
       renderer.render = (s, c) => {
+        if (window.skipDraw) return;
         if (s === scene && c === camera && window.view) {
           const [dx, dy, dz, focus] = window.view;
           const { x, y, z } = hero.root.position;
           c.position.set(x + dx, y + dy, z + dz);
           c.lookAt(x, y + focus, z);
+          if (window.view[4]) {
+            const h = hero
+              .bone("hand1")
+              .getWorldPosition(hero.root.position.clone());
+            c.position.copy(h);
+            c.position.x += dx;
+            c.position.y += dy;
+            c.position.z += dz;
+            c.lookAt(h);
+          }
           c.layers.enable(1);
         }
         render(s, c);
@@ -49,7 +60,13 @@ await withBrowser(
       window.now = 1e7;
       tick(window.now);
       window.stepQA = (n) => {
-        for (let i = 0; i < n; i++) debug.simulate(1 / 60);
+        // Tick the real animation mixer and effects between model captures.
+        window.skipDraw = true;
+        for (let i = 0; i < n; i++) {
+          if (model) tick((window.now += 1000 / 60));
+          else debug.simulate(1 / 60);
+        }
+        window.skipDraw = false;
         return {
           p: g.p.toArray(),
           v: g.v.toArray(),
@@ -58,7 +75,7 @@ await withBrowser(
           yaw: g.yaw,
         };
       };
-    });
+    }, model);
     const run = (n) => page.evaluate((n) => stepQA(n), n);
     const reset = (x = 0, y = 160, z = 12) =>
       page.evaluate(
@@ -169,6 +186,34 @@ await withBrowser(
       await spawn();
       await shot(name, view);
     }
+    if (model) {
+      await spawn();
+      await shot("play", [0.5, 2.18, 4.4, 1.1]);
+      data.profile = await page.evaluate(() => {
+        const { renderer, hero } = debug,
+          gl = renderer.getContext();
+        const pixels = new Uint8Array(4),
+          time = [];
+        const meshes = [];
+        hero.root.traverse((m) => {
+          if (m.isSkinnedMesh)
+            meshes.push([m.geometry.index.count / 3, m.material.type]);
+        });
+        for (let i = 0; i < 6; i++) {
+          const start = performance.now();
+          tick((window.now += 1000 / 60));
+          gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, pixels);
+          time.push(performance.now() - start);
+        }
+        return {
+          meshes,
+          time,
+          canvas: [gl.drawingBufferWidth, gl.drawingBufferHeight],
+          engine: navigator.userAgent,
+        };
+      });
+      console.log("PROFILE", data.profile);
+    }
     await spawn();
     await page.keyboard.down("w");
     await run(30);
@@ -195,6 +240,7 @@ await withBrowser(
     await page.keyboard.down("z");
     await run(38);
     await shot("charge", [0.4, 1.58, -3.8, 1.18]);
+    if (model) await shot("grip", [0.37, 0.17, -0.35, 0, true]);
     await page.keyboard.up("z");
     await run(23);
     await shot("heavy", [2.3, 1.55, -3.2, 1.12]);

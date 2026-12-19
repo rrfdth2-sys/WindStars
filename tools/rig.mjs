@@ -92,7 +92,7 @@ function loft(rows, fn, n = 36) {
   });
 }
 function bead(b, c, x, y, z, w, h, d) {
-  patch(16, 12, (t, a) => [
+  patch(w < 0.04 ? 12 : 16, w < 0.04 ? 8 : 12, (t, a) => [
     new V(
       x + w * cos(a) * sin(t * PI),
       y - h * cos(t * PI),
@@ -109,7 +109,9 @@ function stroke(b, c, points, r, flat = 1, tip = false) {
     v,
     p,
     rad;
-  patch(10, 16, (t, a) => {
+  // Keep the silhouette budget on hair locks and exposed arcs.
+  const fine = r <= 0.018;
+  patch(fine ? 7 : 9, fine ? 10 : 14, (t, a) => {
     if (a === 0) {
       p = curve.getPoint(t);
       let dir = curve.getTangent(t);
@@ -138,43 +140,51 @@ loft([
   [0.86, 0.144, 0.114, navy, hip],
   [0.949, 0.198, 0.147, navy, hip],
   [1, 0.168, 0.127, gold, hip],
-  [1.05, 0.141, 0.101, teal, [hip, body, 0.31]],
-  [1.13, 0.134, 0.1, navy, [hip, body, 0.75]],
+  [1.046, 0.16, 0.123, navy, [hip, body, 0.29]],
+  [1.055, 0.159, 0.121, gold, [hip, body, 0.32]],
+  [1.063, 0.157, 0.117, gold, [hip, body, 0.35]],
+  [1.074, 0.148, 0.112, 0x1795ac, [hip, body, 0.4]],
+  [1.13, 0.141, 0.104, navy, [hip, body, 0.75]],
   [1.21, 0.165, 0.119, teal, body],
   [1.272, 0.193, 0.143, navy, body, 0, -0.016],
   [1.328, 0.209, 0.115, milk, body],
-  [1.365, 0.202, 0.098, milk, body],
+  [1.365, 0.192, 0.098, milk, body],
   [1.398, 0.133, 0.079, milk, body],
   [1.41, 0.074, 0.067, gold, body],
   [1.455, 0.066, 0.065, navy, body],
   [1.466, 0.069, 0.067, gold, body],
   [1.55, 0.056, 0.057, skinC, head],
 ]);
+// The stitch and fabric share the contour and hem influence.
+function skirt(t, a, layer = 0, inset = 0) {
+  const k = 1 - t;
+  const w = 0.158 + k ** 1.43 * (0.251 - 0.022 * layer)
+    + 0.016 * k * sin(14 * a) + inset;
+  const y = 1.045 - k * (0.342 + 0.042 * layer + 0.065 * sin(a)
+    + 0.046 * cos(8 * a) * k);
+  return new V(w * cos(a), y, w * 0.89 * sin(a));
+}
 for (let layer = 0; layer < 3; layer++)
-  patch(96, 18, (t, a) => {
-    let k = 1 - t,
-      w = 0.158 + k ** 1.54 * (0.24 - 0.023 * layer) + 0.018 * k * sin(14 * a);
-    let y =
-      1.045 -
-      k * (0.34 + 0.046 * layer + 0.062 * sin(a) + 0.056 * cos(8 * a) * k);
+  patch(96, layer === 0 ? 18 : 10, (t, a) => {
+    const petal = 0.5 + 0.5 * cos(8 * a);
+    const silk = mix(0x164b84, 0x29b8ca, t * 3 + 0.18 * sin(14 * a));
+    const fold = mix(silk, milk, (t - 0.13 - petal * 0.17) * 4.1);
+    const color = layer === 0 ? fold : layer === 1 ? 0x227ba2 : navy;
     return [
-      new V(w * cos(a), y, w * 0.86 * sin(a)),
-      t < 0.07
-        ? gold
-        : layer === 0
-          ? mix(0x538cb9, milk, t * 1.6)
-          : layer === 1
-            ? teal
-            : navy,
-      [hip, "hem", k],
+      skirt(t, a, layer),
+      t === 0 ? (layer === 1 ? ice : gold) : color,
+      [hip, "hem", 1 - t],
     ];
   });
 loft(
   [
     [1.46, 0.019, 0.018, skinC, head, 0, -0.109],
-    [1.483, 0.072, 0.088, skinC, head, 0, -0.073],
-    [1.525, 0.132, 0.14, skinC, head, 0, -0.042],
-    [1.578, 0.181, 0.179, skinC, head, 0, -0.016],
+    [1.483, 0.081, 0.088, skinC, head, 0, -0.073],
+    [1.525, 0.143, 0.14, skinC, head, 0, -0.042],
+    [1.552, 0.166, 0.166, skinC, head, 0, -0.024],
+    [1.575, 0.18, 0.179, skinC, head, 0, -0.015],
+    [1.596, 0.19, 0.187, skinC, head, 0, -0.01],
+    [1.618, 0.195, 0.194, skinC, head, 0, -0.005],
     [1.65, 0.199, 0.201, skinC, head],
     [1.74, 0.201, 0.19, skinC, head],
     [1.814, 0.154, 0.147, skinC, head],
@@ -184,7 +194,8 @@ loft(
     if (p.z < 0)
       p.z -=
         0.018 * Math.exp(-((p.x / 0.026) ** 2 + ((p.y - 1.577) / 0.034) ** 2));
-    return [p, c, b];
+    const blush = Math.exp(-(((abs(p.x)-0.109)/0.047)**2+((p.y-1.574)/0.023)**2));
+    return [p, p.z < 0 ? mix(c, 0xfa767d, blush * 0.63) : c, b];
   },
   64,
 );
@@ -192,9 +203,9 @@ stroke(
   head,
   0xb95768,
   [
-    [-0.032, 1.538, -0.188],
-    [0, 1.533, -0.192],
-    [0.032, 1.538, -0.188],
+    [-0.028, 1.539, -0.188],
+    [0, 1.534, -0.192],
+    [0.028, 1.539, -0.188],
   ],
   0.003,
 );
@@ -209,7 +220,7 @@ for (let i = -10; i <= 10; i++) {
       t < 0.45
         ? ["head", "mane", min(1, t * 4)]
         : ["mane", "tips", min(1, (t - 0.45) * 3)],
-    (t, a) => mix(i % 3 ? milk : pearl, 0x789acc, t ** 3 + 0.083 * sin(a * 2)),
+    (t, a) => mix(i % 3 ? milk : pearl, 0x419ac4, t ** 2.55 + 0.09 * sin(a * 2)),
     [
       [0.071 * x, 1.849, 0.057 * z],
       [0.208 * x, 1.702, 0.064 + 0.138 * z],
@@ -259,37 +270,43 @@ for (let s of [-1, 1]) {
   loft([
     [0.814, 0.031, 0.026, navy, hand, s * 0.315, -0.048],
     [0.87, 0.042, 0.039, gold, [hand, fore, 0.55], s * 0.315, -0.034],
-    [0.89, 0.087, 0.077, gold, fore, s * 0.315, -0.027],
-    [0.912, 0.089, 0.08, teal, fore, s * 0.315, -0.022],
-    [1.017, 0.066, 0.063, milk, fore, s * 0.298],
+    [0.89, 0.069, 0.066, gold, fore, s * 0.315, -0.027],
+    [0.912, 0.073, 0.066, navy, fore, s * 0.315, -0.022],
+    [0.944, 0.072, 0.064, 0x207493, fore, s * 0.31, -0.014],
+    [1.017, 0.059, 0.054, milk, fore, s * 0.298],
     [1.072, 0.046, 0.045, navy, [fore, arm, 0.24], s * 0.289, 0.017],
     [1.114, 0.047, 0.047, gold, [fore, arm, 0.72], s * 0.28, 0.012],
     [1.16, 0.049, 0.051, skinC, arm, s * 0.262],
     [1.233, 0.055, 0.057, skinC, arm, s * 0.242],
     [1.246, 0.064, 0.062, gold, arm, s * 0.236],
-    [1.297, 0.086, 0.084, teal, arm, s * 0.22],
-    [1.356, 0.076, 0.073, milk, [arm, body, 0.24], s * 0.206],
+    [1.297, 0.078, 0.077, 0x18548a, arm, s * 0.22],
+    [1.322, 0.081, 0.078, 0x2694ad, arm, s * 0.212],
+    [1.33, 0.081, 0.078, gold, arm, s * 0.211],
+    [1.356, 0.073, 0.069, milk, [arm, body, 0.24], s * 0.206],
     [1.39, 0.043, 0.047, milk, [arm, body, 0.44], s * 0.19],
     [1.395, 0.005, 0.006, milk, body, s * 0.18],
   ]);
-  bead(hand, navy, s * 0.316, 0.804, -0.05, 0.034, 0.062, 0.041);
-  for (let j = 0; j < 5; j++)
-    stroke(
-      hand,
-      j === 4 ? skinC : navy,
-      [
-        [s * 0.316, 0.803, -0.077 + j * 0.014],
-        [s * (0.312 - 0.006 * j), 0.766, -0.089 + j * 0.017],
-        [
-          s * 0.287,
-          0.719 + 0.005 * abs(1 - j) + 0.019 * (j === 4),
-          -0.099 + j * 0.017,
-        ],
-      ],
-      0.011,
-      0.87,
-      true,
-    );
+  // Curl four gloved fingers around the actual SwordMount axis. The
+  // thumb crosses the index, keeping the guard clear of the wrist.
+  const palm = new V(s * 0.316, 0.804, -0.053);
+  const axis = new V(0, 1, 0).applyAxisAngle(new V(1,0,0), -2.47);
+  const across = new V(0, axis.z, -axis.y);
+  const digit = (x, y, z) => palm.clone().addScaledVector(axis, y)
+    .addScaledVector(across, z).add(new V(s*x,0,0)).toArray();
+  bead(hand, navy, s * 0.332, 0.813, -0.047, 0.029, 0.051, 0.042);
+  for(let j=0;j<4;j++){
+    const y = 0.034 - j*0.021;
+    stroke(hand, (t) => mix(0x353962, 0x16758e, t*t), [
+      digit(0.032,y,-0.01), digit(0.025,y,0.021),
+      digit(-0.003,y,0.031), digit(-0.026,y,0.016),
+      digit(-0.03,y,-0.012+j*0.003),
+    ], 0.011, 0.95);
+  }
+  stroke(hand, navy, [
+    digit(0.019,-0.026,-0.021), digit(-0.008,0.004,-0.033),
+    digit(-0.03,0.031,-0.019),digit(-0.037,0.022,0.006),
+  ],0.014);
+  bead(hand,gold,s*0.358,0.814,-0.054,0.006,0.021,0.015);
   for (let j = 0; j < 3; j++)
     stroke(
       body,
@@ -393,26 +410,32 @@ for (let s of [-1, 1]) {
   const eye = "eyes";
   bead(eye, 0xfff9f7, s * 0.088, 1.633, -0.18, 0.054, 0.048, 0.017);
   bead(eye, ink, s * 0.084, 1.632, -0.193, 0.035, 0.048, 0.012);
-  bead(eye, 0x1a9bc0, s * 0.084, 1.627, -0.201, 0.028, 0.039, 0.009);
-  bead(eye, 0x103056, s * 0.084, 1.641, -0.208, 0.019, 0.026, 0.005);
-  bead(eye, milk, s * 0.074, 1.658, -0.215, 0.009, 0.011, 0.003);
+  patch(20, 10, (t, a) => {
+    const h = -cos(PI*t), r = sin(PI*t);
+    const hue = mix(0x49eeea, 0x184579, 0.63 + h * 0.71);
+    return [new V(s*0.084+0.029*r*cos(a), 1.631+0.041*h,
+      -0.201+0.009*r*sin(a)), hue, eye];
+  });
+  bead(eye, 0x112147, s * 0.084, 1.639, -0.208, 0.016, 0.025, 0.005);
+  bead(eye, milk, s * 0.084-0.011, 1.653, -0.215, 0.01, 0.012, 0.003);
+  bead(eye, 0xcffffe, s * 0.084+0.011, 1.608, -0.212, 0.006, 0.005, 0.002);
   stroke(
     eye,
     ink,
     [
-      [s * 0.035, 1.658, -0.199],
-      [s * 0.079, 1.68, -0.201],
+      [s * 0.035, 1.662, -0.199],
+      [s * 0.079, 1.682, -0.201],
       [s * 0.118, 1.675, -0.185],
-      [s * 0.158, 1.692, -0.152],
+      [s * 0.155, 1.682, -0.152],
     ],
-    0.009,
+    0.0068,
     0.74,
   );
   stroke(
     head,
     0x59426b,
     [
-      [s * 0.041, 1.708, -0.194],
+      [s * 0.041, 1.717, -0.194],
       [s * 0.096, 1.723, -0.175],
       [s * 0.143, 1.71, -0.141],
     ],
@@ -559,25 +582,13 @@ for (let [b, y, z] of [
 }
 for (let k = 0; k < 16; k++) {
   let a = (k * PI) / 8;
-  const edge = (t, b) => {
-    let w = 0.162 + (0.254 + 0.018 * sin(14 * b)) * (1 - t) ** 1.54;
-    return [
-      w * cos(b),
-      1.043 - (1 - t) * (0.34 + 0.062 * sin(b) + 0.056 * cos(8 * b) * (1 - t)),
-      w * 0.866 * sin(b),
-    ];
-  };
+  const edge = (t, b) => skirt(t, b, 0, 0.006).toArray();
   stroke(
-    "hem",
-    teal,
-    [
-      edge(0.086, a),
-      edge(0.186, a - 0.052),
-      edge(0.32, a),
-      edge(0.186, a + 0.052),
-      edge(0.086, a),
-    ],
-    0.005,
+    (t) => [hip, "hem", 1 - (0.059 + 0.207 * (1 - abs(2*t-1)))],
+    k % 2 ? ice : gold,
+    [edge(0.059, a),edge(0.152, a-0.058),edge(0.266,a),
+      edge(0.152,a+0.058),edge(0.059,a)],
+    0.004,
   );
 }
 const geom = new T.BufferGeometry();

@@ -612,3 +612,8 @@ or an Android benchmark. Old-map B24 geometry and storage untouched.
 - 从 5d4c766 独立开发，恢复入口 [操作、复测、阻塞与对照](docs/C03_TOUCH.md)。原有主循环、存档、碰撞体和铁路逻辑不变。
 - 构建 d87a04087cad6fae。测试通过 C03、C06 36 项、存档 21 项、内容协议 20 项、穿行 5 项及触控、键鼠、模拟手柄和公开区域站台交接。松手滑行 0.293 → 0.108 m。
 - 下一步单独验证主角模型。Android 真机、实体手柄、私有区域及正式包未验。未签发 APK。
+
+## C03 · 主角精修 P1 Web
+- 基于 f6f8d96，构建 f9387967ece381bc。恢复入口 [游戏内模型与动作对照](checks/c03-model/README.md)，生成器 tools/rig.mjs，采集 tests/c03-review.mjs。
+- 单层 77,644 → 56,788 面，保留 26 关节、28 动画和一份 GLB 材质。构建、模型审计、C03、C06 和新旧各 16 张游戏画面采集通过。
+- 继续复测 S2-X 与连续动作片段，待 Android 硬件性能、极端姿势和屏幕亮度验收。保持正式版不变。
