@@ -1,0 +1,52 @@
+{
+  "status": "PASS_NATIVE_CONTACT_ATTRIBUTION_HOLD_PASSAGE",
+  "scope": "Order 3 item 1 only. Read-only attribution in the original 117 sampled poses, no runtime change, no rail motion, no authorisation.",
+  "parent": "9ad55bf13d8a67eb2a4896302c2d16b981e2a543",
+  "defaultOff": true,
+  "flag": "WS_M02_YARD_SHAFT_5M8_CONTACT_AUDIT_NATIVE=1",
+  "nativeExitCodes": {"on": 0, "off": 0},
+  "testSha256": "cb95cf308d7a6998b0cfad74de99167641c32e735775f276df693dac3fe625cc",
+  "privateRawSha256": {
+    "on": "63289345ee1a1ca41f83b76e45ec1223f5aa4e3665e9efa9c0fcbd9189026012",
+    "off": "ea92093f57d53bd00b071af2abe341e1f14097c877cc1a099569d7569cf3df6e"
+  },
+  "offByteIdenticalToParentOn": true,
+  "onExcludingNewAuditCanonicalMatchesOff": true,
+  "uniqueContactCollidersAndTransformedAabbs": 152,
+  "nativePoses": 117,
+  "nativePoseStepM": 0.05,
+  "factoryAttribution": {
+    "exactYardNativeRegistration": "rig.physical collider handle -> id/group",
+    "originalTideMeasurement": "collider factory call chain plus registered original handle set; S43 head/profile role additionally verified by physical cross section",
+    "originalIndividualAuthoredNames": "not exported here; private collision fingerprint and source/AABB retained",
+    "noEvidenceOfOriginalOrYardStockContact": true,
+    "noEvidenceOfTerrainOrNonrailNongateFixedContact": true,
+    "unattributedCollidersInObservedSets": 0
+  },
+  "contacts": [
+    {"role":"original measured fixed running head","uniqueColliders":1,"occupiedBoxPoses":37,"authoredHullHitPoses":0,"closestAuthoredHullGapM":0.140727282},
+    {"role":"original S43 running head","uniqueColliders":115,"occupiedBoxPoses":117,"authoredHullHitPoses":0,"closestAuthoredHullGapM":0.123343334},
+    {"role":"original S43 below-running-face profile","uniqueColliders":18,"occupiedBoxPoses":78,"authoredHullHitPoses":0,"closestAuthoredHullGapM":0.144508556},
+    {"role":"yard running head","uniqueColliders":15,"occupiedBoxPoses":53,"authoredHullHitPoses":0,"closestAuthoredHullGapM":0.145320982},
+    {"role":"yard physical receiver crossbar and two uprights","uniqueColliders":3,"occupiedBoxPoses":48,"authoredHullHitPoses":36,"closestAuthoredHullGapM":-0.854192913}
+  ],
+  "s43SubHeadIndependentGeometry": {
+    "matchedDistinctHeadPairs": 18,
+    "maxSameSectionPairResidualM": 0.000020636,
+    "actualProfileTopBelowMatchedRunningFaceRangeM": [0.020999811,0.021001789]
+  },
+  "sweptModelsWithoutMovement": {
+    "occupiedHalfLengthM": 1.7, "occupiedHalfWidthM": 1.145, "occupiedAboveRailHeadM": 2.354,
+    "closedBodyLengthM": 2.4, "closedBodyWidthM": 1.24, "closedBodyBottomAboveRailHeadM": 0.146,
+    "perEndOccupancyVsBodyM": 0.5,
+    "perEndDifferenceMeaning": "configured model difference, not guaranteed braking or dynamic clearance",
+    "worstOccupiedCrossbarSeparationM": -1.000545502, "worstOccupiedAtM": 4.55,
+    "worstAuthoredCrossbarSeparationM": -0.854192913, "worstAuthoredAtM": 4.95,
+    "firstAuthoredCapOverlapAtM": 4.05
+  },
+  "existingRigHeadRule": "Only rig.physical group steel, enabled non-sensor. Origin at horizontal lateral ±.53 m and local up .39 m, down stroke .51 m. Centre ray upward normal >=.92 and .024 m head error limit; fallback tests two rays ±.014 m fore/aft and same-limited real tread shape. Original host rails, cap, terrain and vehicle bodies are not in this yard-only filter.",
+  "dynamicOpposingStockAndBrake": "NOT RUN",
+  "bothCapsRetained": true,
+  "routeAuthorisationAdded": false,
+  "addedOperationalRailM": 0
+}

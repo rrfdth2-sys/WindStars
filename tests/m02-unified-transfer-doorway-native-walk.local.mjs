@@ -9,6 +9,7 @@ import {createRequire} from "node:module";
 import assert from "node:assert/strict";
 import {createServer} from "vite";
 import * as T from "three";
+const auditContacts=process.env.WS_M02_YARD_SHAFT_5M8_CONTACT_AUDIT_NATIVE==="1";
 const exact5m8=process.env.WS_M02_YARD_SHAFT_5M8_FEASIBILITY_NATIVE==="1";
 const yardBoundary=process.env.WS_M02_YARD_SHAFT_BRANCH_BOUNDARY_NATIVE==="1";
 const upperNativeWindow=process.env.WS_M02_YARD_SHAFT_CLOSED_WINDOW_NATIVE_PROBE==="1";
@@ -122,6 +123,18 @@ try{
  assert(transferGround);
  assert([...cuts,...site.halves].every(([x,z,k])=>localOpenTriangle(x,z,k)));
  assert(site.ground.every(([x,z,,y],i)=>Math.abs(y-height(x,z))<1e-8&&before[i]-y>0));
+ const R=(await v.ssrLoadModule(es)).default;
+ const sourceByHandle=new Map();
+ const directCreate=R.World.prototype.createCollider;
+ if(auditContacts){
+   assert(exact5m8,"attribution requires the exact field baseline");
+   R.World.prototype.createCollider=function(...args){
+     const out=directCreate.apply(this,args);
+     const frames=(new Error().stack??"").split("\n").slice(2).map(x=>x.trim()).filter(x=>x.includes("/src/")||x.includes("/studio/")).slice(0,7);
+     sourceByHandle.set(out.handle,frames.map(f=>f.replaceAll(process.cwd()+"/","")));
+     return out;
+   };
+ }
  await initPhysics();
  const scene=new T.Scene(),phys=new Physics();
  (await mod("sky")).atmosphere(scene);
@@ -154,7 +167,6 @@ try{
  const {installUndergroundChain}=await v.ssrLoadModule("/studio/forge/m02-underground-batch.ts");
  const {railFrame}=await mod("cartography/rail-volume"),{height:terrainY}=await mod("land"),
     {waters}=await mod("cartography/water/map"),{withinWorld}=await mod("cartography/active");
- const R=(await v.ssrLoadModule(es)).default;
  const ow=JSON.parse(read("studio/examples/m02/bluedepth-west-trunk.candidate.json")),
     nw=JSON.parse(read("studio/examples/m02/bluedepth-northwest-arc.candidate.json"));
  const lanterns=[],lampCounts={baseColliders:0};
@@ -335,6 +347,109 @@ try{
        intervalM:[0,11],samples:rows.length,fullFourWheelSupport:{original:{count:bothOld.length,extent:extent(bothOld)},yard:{count:bothYard.length,extent:extent(bothYard)},anyOwner:{count:bothAny.length,extent:extent(bothAny)}},
        capIntersections:{count:caps.length,extent:extent(caps)},rows};
    }
+   let contactAudit=null;
+   if(auditContacts){
+     // Native collider factory callsite capture is diagnostic-only. Restore
+     // identical factory before queries; do not change shape/mass/transforms.
+     R.World.prototype.createCollider=directCreate;
+     const {MINE_CART_PROFILE:p}=await mod("cartography/m02-vehicle-profile"),lane=dep.lanes.lead.lane;
+     const {railHeadTopM,railSteels}=await mod("cartography/rail-volume");
+     const rigContacts=new Map(), terrainByHandle=new Map();
+     for(const [key,list] of phys.chunks)for(const [i,c] of list.entries())terrainByHandle.set(c.handle,{key,index:i});
+     const propsByCollider=new Map();
+     for(const o of phys.props)for(let i=0;i<o.body.numColliders();i++)propsByCollider.set(o.body.collider(i).handle,{name:o.mesh.name||null,kind:o.kind});
+     const arr=v=>[v.x,v.y,v.z],V=T.Vector3;
+     function extrema(c){
+       const translation=new V(...arr(c.translation())),q=new T.Quaternion(...[...arr(c.rotation()),c.rotation().w]);
+       const out=new T.Box3(),add=v=>out.expandByPoint(v.applyQuaternion(q).add(translation));
+       const sh=c.shape,k=c.shapeType();
+       if(k===R.ShapeType.Cuboid||k===R.ShapeType.RoundCuboid){
+         const h=sh.halfExtents;
+         for(const x of [-h.x,h.x])for(const y of [-h.y,h.y])for(const z of [-h.z,h.z])add(new V(x,y,z));
+         if(k===R.ShapeType.RoundCuboid)out.expandByScalar(sh.borderRadius);
+         return {method:"transformed-eight-box-corners",aabb:[out.min.toArray(),out.max.toArray()]};
+       }
+       if(k===R.ShapeType.TriMesh||k===R.ShapeType.ConvexPolyhedron||k===R.ShapeType.Polyline||k===R.ShapeType.RoundConvexPolyhedron){
+         for(let i=0;i<sh.vertices.length;i+=3)add(new V(sh.vertices[i],sh.vertices[i+1],sh.vertices[i+2]));
+         if(k===R.ShapeType.RoundConvexPolyhedron)out.expandByScalar(sh.borderRadius);
+         return {method:"transformed-all-local-vertices",aabb:[out.min.toArray(),out.max.toArray()]};
+       }
+       if(k===R.ShapeType.HeightField){
+         for(let c0=0;c0<sh.ncols+1;c0++)for(let r=0;r<sh.nrows+1;r++){
+           const y=sh.heights[c0*(sh.nrows+1)+r]*sh.scale.y;
+           add(new V((c0/sh.ncols-.5)*sh.scale.x,y,(r/sh.nrows-.5)*sh.scale.z));
+         }
+         return {method:"transformed-heightfield-grid",aabb:[out.min.toArray(),out.max.toArray()]};
+       }
+       if(k===R.ShapeType.Ball||k===R.ShapeType.Capsule||k===R.ShapeType.Cylinder||k===R.ShapeType.RoundCylinder){
+         const h=sh.halfHeight??0, rad=sh.radius,axis=new V(0,1,0).applyQuaternion(q);
+         const extent=arr(axis).map(a=>h*Math.abs(a)+(k===R.ShapeType.Ball||k===R.ShapeType.Capsule?rad:rad*Math.sqrt(Math.max(0,1-a*a)))+(sh.borderRadius??0));
+         return {method:"analytic-rotated-shape-extents",aabb:[arr(translation).map((x,i)=>x-extent[i]),arr(translation).map((x,i)=>x+extent[i])]};
+       }
+       return {method:"unsupported-shape",aabb:null};
+     }
+     function attribute(c){
+       const fixture=rig.physical.get(c.handle), chunk=terrainByHandle.get(c.handle), prop=propsByCollider.get(c.handle);
+       const src=sourceByHandle.get(c.handle)??[], parent=c.parent(), type=R.ShapeType[c.shapeType()];
+       const loc=arr(c.translation()), rot=[...arr(c.rotation()),c.rotation().w], bounds=extrema(c);
+       let owner=oldScene.has(c.handle)?"original-world":"later-world",kind="unattributed",name=null,proof=null;
+       if(fixture){
+         owner="yard-fixture";name=fixture.id;kind=fixture.group;
+         proof="exact rig.physical map for this native collider handle";
+         if(kind==="steel"&&type==="Cuboid"){
+           const h=c.halfExtents(),model=railSteels.find(x=>Math.abs(2*h.y-x.height)<1e-6&&Math.abs(2*h.z-x.width)<1e-6);
+           kind=model===railSteels.at(-1)?"yard-running-head":model?"yard-steel-profile":"yard-other-steel";
+         }
+       }else if(chunk){
+         name="Physics.stream:"+chunk.key+":"+(chunk.index===0?"terrain":"blocker-"+chunk.index);
+         kind=chunk.index===0?"world-streamed-terrain":"world-chunk-blocker";
+         proof="exact current Physics.chunks key/array identity";
+       }else if(prop){
+         name=prop.name;kind="world-physics-prop";proof="exact Physics.props rigid-body collider list";
+       }else if(src.some(x=>x.includes("mountMeasuredRunningHeads"))){
+         kind="original-measured-running-head";
+         proof="collider factory call chain reaches mountMeasuredRunningHeads; exact individual authored ID not exported";
+       }else if(src.some(x=>x.includes("m02-s43-carrier"))&&type==="Cuboid"){
+         const h=c.halfExtents(),model=railSteels.find(x=>Math.abs(2*h.y-x.height)<1e-6&&Math.abs(2*h.z-x.width)<1e-6);
+         kind=model===railSteels.at(-1)?"original-turnout-running-head":model?"original-turnout-steel-profile":"original-turnout-other-piece";
+         proof="exact carrier factory callsite plus measured shape dimensions";
+       }
+       const body=parent?{kind:parent.isFixed()?"fixed":parent.isKinematic()?"kinematic":parent.isDynamic()?"dynamic":"unknown",userData:typeof parent.userData==="string"?parent.userData:null}:null;
+       const fingerprint=hash(JSON.stringify({owner,kind,name,src,bounds,loc,rot}));
+       return {fingerprint,owner,kind,name,proof,src,type,translation:loc,rotation:rot,...bounds,parent:body,
+         knownIndependentVehicle:fixture?.group==="vehicle"?fixture.id:null};
+     }
+     const stock=new R.Cuboid(p.halfLongM,p.topSweepAboveRailM/2,p.halfSweepM),rows=[];
+     // Match the closed stock body boxes instantiated in
+     // mountIsolatedTransfer.initial(), separately from the occupancy box.
+     const aBody=p.cells[0],bodyHeight=aBody.topAboveRailM-aBody.bottomAboveRailM,
+       body=new R.Cuboid(aBody.lengthM/2,bodyHeight/2,aBody.widthM/2);
+     assert(aBody.lengthM/2<=p.halfLongM&&aBody.widthM/2<=p.halfSweepM&&aBody.bottomAboveRailM>=0&&aBody.topAboveRailM<=p.topSweepAboveRailM);
+     for(let i=0;i<=116;i++){
+       const s=i*.05, f=railFrame(lane.at(s)), stockCenter=f.p.clone().addScaledVector(f.u,railHeadTopM+p.topSweepAboveRailM/2),keys=[], closedBodyKeys=[];
+       const closedBodyCenter=f.p.clone().addScaledVector(f.u,railHeadTopM+(aBody.bottomAboveRailM+aBody.topAboveRailM)/2);
+       assert(Math.abs(f.bankRad)<1e-12,"closed body model here assumes the exact unbanked yard frames");
+       phys.world.intersectionsWithShape(stockCenter,f.q,stock,c=>{
+         if(c.handle===phys.capsule.handle||!c.isEnabled()||c.isSensor())return true;
+         if(!rigContacts.has(c.handle))rigContacts.set(c.handle,attribute(c));
+         const d=rigContacts.get(c.handle);
+         const overlap=stock.contactShape(stockCenter,f.q,c.shape,c.translation(),c.rotation(),.003);
+         const bodyNear=body.contactShape(closedBodyCenter,f.q,c.shape,c.translation(),c.rotation(),.75);
+         keys.push({fingerprint:d.fingerprint,shapeSignedM:overlap?.distance??null,closedBodySignedM:bodyNear?.distance??null});
+         return true;
+       });
+       phys.world.intersectionsWithShape(closedBodyCenter,f.q,body,c=>{
+         if(c.handle===phys.capsule.handle||!c.isEnabled()||c.isSensor())return true;
+         assert(rigContacts.has(c.handle),"closed authored body is within occupied box");
+         closedBodyKeys.push(rigContacts.get(c.handle).fingerprint);return true;
+       });
+       rows.push({s,centerLine:f.p.toArray(),stockCenter:stockCenter.toArray(),keys,closedBodyCenter:closedBodyCenter.toArray(),closedBodyKeys});
+     }
+     const stockStats={halfLongM:p.halfLongM,bodyLengthM:p.cells[0].lengthM,halfSweepM:p.halfSweepM,heightAboveRailM:p.topSweepAboveRailM,
+       perEndModelVsOccupiedEnvelopeM:p.halfLongM-p.cells[0].lengthM/2,railHeadTopM,stationToleranceM:p.motion.stationToleranceM};
+     contactAudit={status:"READ_ONLY_CONTACT_ATTRIBUTION_NOT_RUNNING_AUTHORITY",source:"Physics.chunks, Physics.props, exact fixture handles, or captured collider factory callsite; unknown names not guessed",
+       stockStats,authoredClosedBody:{widthM:aBody.widthM,lengthM:aBody.lengthM,bottomAboveRailM:aBody.bottomAboveRailM,topAboveRailM:aBody.topAboveRailM},exactAssemblyReadOnly:true,rows,colliders:[...rigContacts.values()]};
+   }
    let exactGap=null;
    if(exact5m8){
      assert(yardBoundary&&upperNativeWindow&&closedReceiverProbe&&boundary,"exact gap requires established capped branch survey");
@@ -454,7 +569,7 @@ try{
      status:upperNativeWindow?"PASS_NATIVE_MAIN_ONLY_SHARED_UPPER_TURNOUT_WINDOW":closedReceiverProbe?"PASS_NATIVE_CLOSED_RECEIVER_SINGLE_RUNNING_HEAD_OWNER":"SURVEY_VERIFIED_YARD_SHAFT_RECEIVER_WITHOUT_HANDOFF",
      scope:"Read-only receiver approach and donor turnout in the actual closed joint native world. Separate original and yard collider readbacks, with positive platform and original approach controls. No route or actual shaft custody added.",
      base:JSON.parse(read(web+".receipt.json")).result,vehicleIds:[mine.id,dep.contract.vehicles.mine],receiver,donorToeM:dep.donorToeM,
-     counts,throat,commonYardControl,bufferApproachTOI,...(upperNativeWindow?{upperReceiverNative:mine.upperReceiverNative}:{}),originalOwners:registry.owners,closedOriginalCap:mine.externalCap,samples,...(boundary?{boundary}:{}),...(exactGap?{exactGap}:{}),routeGrant:false,
+     counts,throat,commonYardControl,bufferApproachTOI,...(upperNativeWindow?{upperReceiverNative:mine.upperReceiverNative}:{}),originalOwners:registry.owners,closedOriginalCap:mine.externalCap,samples,...(boundary?{boundary}:{}),...(exactGap?{exactGap}:{}),...(contactAudit?{contactAudit}:{}),routeGrant:false,
      waivedColliders:0,newOperationalRailM:0,riding:"NOT RUN",webTouch:"NOT RUN",android:"NOT RUN"
    },null,2)+"\n",{flag:"wx"});
  }else{
