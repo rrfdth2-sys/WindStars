@@ -1,0 +1,32 @@
+{
+  "status": "PASS_NATIVE_DOCK_SEATED_THRESHOLD_AND_PLATE",
+  "scope": "Native production-source docked proof using the real player seating host and capsule; doors and plate change state on the stopped original body. Sealing leaves physical dispatch locks engaged.",
+  "baseCommit": "1c72f965d6af7302bbbc060b60cee22a1ef6f2a2",
+  "rawReceiptSha256": "f62a8b8a424f0f9a9d3a67f7ea7ceba29102ae5dbedca785495ef5e0c3b4c58d",
+  "harnessSha256": "8b6d211608b3911b798b1c966f435573bee4c174f2b7cb16b0b9603e96d88efe",
+  "cabinSourceSha256": "d5ce6a3a9286d8517b2d63361ca0f6b94a4ba3c7fcdd8ac1de6d060a92e53f3a",
+  "sealedDock": {
+    "name": "seated plate isolated by physical threshold",
+    "tick": 691,
+    "standingDenied": true,
+    "transitionDenied": true,
+    "physicalObstructionDenied": true,
+    "wrongSeatDenied": true,
+    "sameBodyFixed": true,
+    "thresholdPhysical": true,
+    "seatHeldTicks": 32,
+    "dispatchStillDenied": true,
+    "reopened": true,
+    "sameCapsuleRestored": true
+  },
+  "originalEmptyReturnM": 16.886921427193272,
+  "newTrackM": 0,
+  "notRun": [
+    "load-bearing moving seat",
+    "departure with rider",
+    "train-to-minecart transfer",
+    "Web touch",
+    "Android",
+    "B25 update"
+  ]
+}

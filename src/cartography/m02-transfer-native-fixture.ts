@@ -19,7 +19,7 @@ const V=T.Vector3,Q=T.Quaternion;
 const up=new V(0,1,0), down=new V(0,-1,0);
 function check(c:unknown,msg:string):asserts c{if(!c)throw Error("M02 transfer physical: "+msg)}
 function reverse(p:Pose):Pose{return {...p,tangent:p.tangent.map(f=>-f) as unknown as RailVec,bankRad:-p.bankRad}}
-export function mountIsolatedTransfer(scene:T.Scene,world:R.World,site:Site,r:TransferSiteRecipe,works:Works,locomotive?:T.Object3D,externalTerrain=false,stationaryMineDoorTrial=false,stationaryMineBenchTrial=false){
+export function mountIsolatedTransfer(scene:T.Scene,world:R.World,site:Site,r:TransferSiteRecipe,works:Works,locomotive?:T.Object3D,externalTerrain=false,stationaryMineDoorTrial=false,stationaryMineBenchTrial=false,stationaryMineSealTrial=false){
  const group=new T.Group();group.name=r.id+".physical-lab";scene.add(group);
  const s43Scene=new T.Scene();group.add(s43Scene);
  const mat=new Map<number,T.MeshLambertMaterial>();
@@ -169,7 +169,7 @@ export function mountIsolatedTransfer(scene:T.Scene,world:R.World,site:Site,r:Tr
     if(n<.92||d>.024)return null;
     return {errorM:Math.max(d,L.errorM,R0.errorM),normalY:Math.min(n,L.normalY,R0.normalY),name:physical.get(tread.collider.handle)!.id,bridged:true};
  };
- type Cabin={bench?:{collider:R.Collider;surface:T.Vector3;stand:T.Vector3};body:R.RigidBody;hull:R.Collider;closed:R.Shape;visual:T.Group;rails:ReturnType<typeof place>[];original:T.Mesh};
+ type Cabin={bench?:{collider:R.Collider;surface:T.Vector3;stand:T.Vector3};body:R.RigidBody;hull:R.Collider;closed:R.Shape;visual:T.Group;threshold:{center:RailVec;size:RailVec};gate?:ReturnType<typeof place>;seal?:{actor:number;revision:number};rails:ReturnType<typeof place>[];original:T.Mesh};
  let board:{role:ExchangeRole;object:ReturnType<typeof place>;at:T.Vector3;rot:T.Quaternion;length:number;cabin?:Cabin}|null=null;
  // Opt-in native trial. The cabin is already stopped at the interlocked dock.
  // Hold its existing body fixed for ordinary grounded walking; retain its
@@ -216,7 +216,8 @@ export function mountIsolatedTransfer(scene:T.Scene,world:R.World,site:Site,r:Tr
       bench={collider:shelf.c,surface:new V(-.81,ground+.440,0),stand:new V(-.13,ground+.015,0)};
    }
    car.shell[0].visible=false;
-   return {body,hull,closed,visual,rails,original:car.shell[0],bench};
+   const threshold={center:[0,ground+.23,sideSign*(w/2-.035)] as RailVec,size:[.90,.46,.07] as RailVec};
+   return {body,hull,closed,visual,threshold,rails,original:car.shell[0],bench};
  }
  function openBoarding(role:ExchangeRole,p:Pose,facing:1|-1){
    const car=travel[role];
@@ -289,10 +290,52 @@ export function mountIsolatedTransfer(scene:T.Scene,world:R.World,site:Site,r:Tr
    return {surface:surface.toArray(),stand:stand.toArray(),benchSupported:!!top&&top.normal.y>.98&&Math.abs(top.timeOfImpact-.12)<.006,
       standSupported:!!floor&&floor.normal.y>.98&&Math.abs(floor.timeOfImpact-.115)<.007,standingClear,torsoClear};
  }
+ /** Proof-stage only. Retract the station plate without turning the cabin
+  * into a solid box around a real seated avatar. This gives no traction:
+  * board ownership, fixed body and both dispatch lockouts are unchanged. */
+ function setMineDockSeal(proof:{actor:R.Collider;revision:number;phase:string;feet:T.Vector3},seal:boolean){
+   const cab=board?.role==="mine"?board.cabin:null,car=travel.mine;
+   if(!stationaryMineSealTrial||!board||!cab||!car?.stationary||cab.body.bodyType()!==R.RigidBodyType.Fixed||
+       proof.phase!=="seated"||!Number.isSafeInteger(proof.revision)||proof.revision<=0||
+       !proof.actor.isValid()||proof.actor.isEnabled()||proof.actor.isSensor()||
+       world.getCollider(proof.actor.handle)!==proof.actor||
+       !proof.feet.toArray().every(Number.isFinite))return false;
+   const seat=mineBenchReadback(proof.actor);
+   if(!seat?.benchSupported||!seat.standSupported||!seat.torsoClear||
+      new V(...seat.surface).addScaledVector(up,-.448).distanceTo(proof.feet)>.018)return false;
+   if(seal?!!cab.seal||!board.object.c.isEnabled():!cab.seal||cab.seal.actor!==proof.actor.handle||
+       cab.seal.revision!==proof.revision||!cab.gate?.c.isValid()||!cab.gate.c.isEnabled())return false;
+   // The plate is station-owned; check its whole operating pocket for
+   // actors, moving colliders or unfamiliar solids before changing state.
+   const foreign=(c:R.Collider)=>c.isEnabled()&&!c.isSensor()&&
+     c.handle!==cab.hull.handle&&c.parent()?.handle!==cab.body.handle&&
+     (c.parent()?.bodyType()!==undefined&&c.parent()?.bodyType()!==R.RigidBodyType.Fixed||!physical.has(c.handle));
+   const p=board.at.clone().addScaledVector(up,.83);
+   const shape=new R.Cuboid(board.length/2+.03,.82,.43);
+   if(world.intersectionWithShape(p,board.rot,shape,undefined,undefined,undefined,undefined,foreign))return false;
+   if(seal){
+     const local=new V(...cab.threshold.center),rot=cab.visual.quaternion;
+     const center=local.clone().applyQuaternion(rot).add(cab.visual.position);
+     const size=cab.threshold.size;
+     const threshold=new R.Cuboid(size[0]/2,size[1]/2,size[2]/2);
+     if(threshold.intersectsShape(center,rot,new R.Capsule(.27,.205),
+         new V(...seat.surface).addScaledVector(up,.50),new Q())||
+         world.intersectionWithShape(center,rot,threshold,undefined,undefined,undefined,undefined,foreign))return false;
+     cab.gate=place(r.id+".mine-open-cabin.threshold","mine-cabin-threshold",0x9b764f,local,new Q(),size,cab.body,cab.visual);
+     cab.seal={actor:proof.actor.handle,revision:proof.revision};
+     board.object.c.setEnabled(false);board.object.mesh.visible=false;
+   }else{
+     const door=cab.gate!;
+     board.object.c.setEnabled(true);board.object.mesh.visible=true;
+     cab.visual.remove(door.mesh);physical.delete(door.c.handle);world.removeCollider(door.c,true);
+     delete cab.gate;delete cab.seal;
+   }
+   world.updateSceneQueries();return true;
+ }
  /** No traction while the deck is open. A world hit, not a UI request,
   * guards retracting under a rider. Actor handles come from the seated host. */
  function closeBoarding(actorHandles:ReadonlySet<number>){
-   if(!board)return false;
+   if(!board||board.cabin?.seal)return false;
    const p=board.at.clone().addScaledVector(up,.86);
    const hit=world.intersectionWithShape(p,board.rot,new R.Cuboid(board.length/2+.03,.89,.43),
      undefined,undefined,undefined,undefined,c=>actorHandles.has(c.handle)&&c.isEnabled()&&!c.isSensor());
@@ -315,7 +358,7 @@ export function mountIsolatedTransfer(scene:T.Scene,world:R.World,site:Site,r:Tr
    });
    world.updateSceneQueries();return true;
  }
- return {group,ground,soil,physical,points,initial,travel,feedback,fixed,prepareFixed,request,head,passengerVisual,openBoarding,closeBoarding,mineCabinFooting,mineBenchReadback,
+ return {group,ground,soil,physical,points,initial,travel,feedback,fixed,prepareFixed,request,head,passengerVisual,openBoarding,closeBoarding,mineCabinFooting,mineBenchReadback,setMineDockSeal,
    get openBoardingRole(){return board?.role??null},
    get tick(){return tick},get outer(){return outer}};
 }

@@ -9,6 +9,7 @@ import {createRequire} from "node:module";
 import assert from "node:assert/strict";
 import {createServer} from "vite";
 import * as T from "three";
+const dockSealProbe=process.env.WS_M02_CABIN_SEAL_PROBE==="1";
 const cabinPoseProbe=process.env.WS_M02_CABIN_LOCAL_POSE_PROBE==="1";
 const localDiagnostic=process.env.WS_STATIONARY_DOOR_DEBUG==="1";
 const [disk,web,out]=process.argv.slice(2).map(x=>resolve(x));assert(disk&&web&&out);
@@ -201,7 +202,7 @@ try{
  console.log(JSON.stringify(survey,null,2));
  const {mountIsolatedTransfer}=await mod("cartography/m02-transfer-native-fixture");
  phys.stream(new T.Vector3(...dep.deck.center));phys.world.updateSceneQueries();
- const rig=mountIsolatedTransfer(scene,phys.world,dep,recipe,transferWorks,undefined,true,true,cabinPoseProbe);
+ const rig=mountIsolatedTransfer(scene,phys.world,dep,recipe,transferWorks,undefined,true,true,cabinPoseProbe||dockSealProbe,dockSealProbe);
  assert.equal(rig.soil,null,"cannot duplicate world terrain");
  const first=role=>dep.contract.berths[role].find(x=>x.zone==="platform"&&localDiagnostic&&role==="mine")??dep.contract.berths[role][0];
  const parked=[];
@@ -390,6 +391,68 @@ try{
  keep("actual native capsule inbound", {inbound,actor:actor.toArray(),tape:tape.slice()});
  assert(inbound>1.40&&Math.abs(actor.y-plate.sill.y)<.10&&phys.grounded,"capsule did not walk onto mine floor");
  assert.equal(rig.closeBoarding(new Set([actorKey])),false,"the actual character capsule must block closure from inside");
+ if(dockSealProbe){
+   const {dockedPassenger}=await mod("cartography/m02-docked-passenger.local");
+   const seatedGame={p:actor,prev:actor.clone(),v:velocity,time:0};
+   const readBench=()=>rig.mineBenchReadback(phys.capsule);
+   const passenger=dockedPassenger({phys,game:seatedGame,hero:{},
+     clearFootInput(){},save(){},toast(){},
+     seatedPhysics:(p,t)=>phys.tickSeatedRail(p,t),releasePhysics:p=>phys.finishSeatedRail(p)},
+     readBench,()=>0,()=>rig.mineCabinFooting(actor,phys.capsule));
+   // Use the actual character controller to approach the measured seat.
+   // Merely entering through the door does not yet reach the sit radius.
+   const provenDoorApproach=actor.clone(),standTarget=new T.Vector3(...readBench().stand);
+   let approachTicks=0;
+   for(;approachTicks<65;approachTicks++){
+     const d=standTarget.clone().sub(actor);d.y=0;
+     if(d.length()<=.12)break;
+     d.normalize().multiplyScalar(.61);
+     velocity.x=d.x;velocity.z=d.z;velocity.y=Math.max(-4,velocity.y-9.81*dt);
+     phys.move(actor,velocity,++tick*dt);
+   }
+   assert(approachTicks<65&&phys.grounded&&rig.mineCabinFooting(actor,phys.capsule),"walking approach to measured seat failed");
+   const proof=()=>({...passenger.view(),actor:phys.capsule,feet:actor});
+   assert.equal(rig.setMineDockSeal(proof(),true),false,"standing actor cannot seal");
+   assert(passenger.sit(),"real host could not take existing bench: "+JSON.stringify({foot:actor.toArray(),b:readBench()}));
+   assert.equal(rig.setMineDockSeal(proof(),true),false,"transition is not a seat witness");
+   for(let j=0;j<36;j++){seatedGame.time+=dt;passenger.tick(dt);}
+   assert.equal(passenger.view().phase,"seated");
+   assert.equal(passenger.view().revision,1);assert(!phys.capsule.isEnabled());
+   const solid=phys.world.createCollider(Rm.ColliderDesc.capsule(.35,.20).setTranslation(plate.at.x,plate.at.y+.74,plate.at.z));
+   phys.world.updateSceneQueries();
+   assert.equal(rig.setMineDockSeal(proof(),true),false,"physical foreign capsule blocks independent plate");
+   phys.world.removeCollider(solid,true);phys.world.updateSceneQueries();
+   assert.equal(rig.setMineDockSeal({...proof(),feet:actor.clone().add(new T.Vector3(0,.1,0))},true),false);
+   const before=actor.clone();
+   assert(rig.setMineDockSeal(proof(),true),"seated proof did not release plate interlock");
+   const door=[...rig.physical.entries()].find(([k,row])=>row.group==="mine-cabin-threshold");
+   assert(door);
+   const gate=phys.world.getCollider(door[0]);
+   assert(gate.isEnabled()&&!gate.isSensor()&&gate.parent().handle===key);
+   assert(!plate.c.isEnabled()&&rig.openBoardingRole==="mine"&&body.bodyType()===Rm.RigidBodyType.Fixed);
+   assert.equal(rig.closeBoarding(new Set([actorKey])),false,"generic closure must not swallow seated actor");
+   assert.equal(rig.request("east","store"),false,"sealing must not release turnout motion");
+   assert.throws(()=>cars.mine.begin(dep.contract.berths.mine[0],()=>true),/dispatch tried/);
+   assert.equal(rig.setMineDockSeal({...proof(),revision:2},false),false,"stale or wrong seat witness must not reopen");
+   for(let j=0;j<32;j++){seatedGame.time+=dt;passenger.tick(dt);assert(actor.distanceTo(before)<1e-8);}
+   assert(rig.setMineDockSeal(proof(),false));
+   assert(plate.c.isEnabled()&&!phys.world.getCollider(gate.handle));
+   assert(passenger.stand(),"same real host did not stand after safe reopen");
+   for(let j=0;j<36;j++){seatedGame.time+=dt;passenger.tick(dt);}
+   assert(phys.capsule.isEnabled()&&phys.capsule.handle===actorKey&&passenger.view().revision===2);
+   // Return to the already proven centre line before crossing the narrow plate.
+   let alignTicks=0;
+   for(;alignTicks<90;alignTicks++){
+     const d=provenDoorApproach.clone().sub(actor);d.y=0;
+     if(d.length()<=.024)break;
+     d.normalize().multiplyScalar(.58);
+     velocity.x=d.x;velocity.z=d.z;velocity.y=Math.max(-4,velocity.y-9.81*dt);
+     phys.move(actor,velocity,++tick*dt);
+   }
+   assert(alignTicks<90&&phys.grounded,"walking alignment to the plate from seat failed");
+   keep("seated plate isolated by physical threshold",{standingDenied:true,transitionDenied:true,physicalObstructionDenied:true,
+     wrongSeatDenied:true,sameBodyFixed:true,thresholdPhysical:true,seatHeldTicks:32,dispatchStillDenied:true,reopened:true,sameCapsuleRestored:true});
+ }
  const outbound=drive(-1,inbound-.02,185);
  keep("same actual capsule returned", {outbound,actor:actor.toArray(),tape:tape.slice()});
  assert(outbound>1.35&&Math.abs(actor.y-plate.edge.y)<.10&&phys.grounded,"capsule failed to return to platform");
@@ -419,7 +482,7 @@ try{
    assert.equal(phys.capsule.handle,actorKey);assert.deepEqual(JSON.parse(canvas.dataset.m02Unified).owners,registry.owners);
    driveReceipt.motion=cars.mine.evidence;
  }
- driveReceipt.status=cabinPoseProbe&&!localDiagnostic?"PASS_NATIVE_LOCAL_CABIN_POSE_AND_DOCK_REGRESSION":localDiagnostic?"PASS_STATIONARY_LOCAL_WALK_DIAGNOSTIC":"PASS_NATIVE_REAL_CAPSULE_FOOTPLATE_AND_EMPTY_RETURN";
+ driveReceipt.status=dockSealProbe&&!localDiagnostic?"PASS_NATIVE_DOCK_SEATED_THRESHOLD_AND_PLATE":cabinPoseProbe&&!localDiagnostic?"PASS_NATIVE_LOCAL_CABIN_POSE_AND_DOCK_REGRESSION":localDiagnostic?"PASS_STATIONARY_LOCAL_WALK_DIAGNOSTIC":"PASS_NATIVE_REAL_CAPSULE_FOOTPLATE_AND_EMPTY_RETURN";
  driveReceipt.scope="Real native Physics.move controlled one capsule from deck onto the stationary mine floor and back. Full mode also dispatches the same empty cart back to storage after successful retraction. No rider seat, loaded movement, production Web, or Android.";
  delete driveReceipt.live;saveDrive();
  }catch(e){driveReceipt.error=String(e.stack??e);saveDrive();throw e;}
