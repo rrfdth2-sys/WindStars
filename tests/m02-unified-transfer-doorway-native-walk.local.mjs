@@ -9,7 +9,8 @@ import {createRequire} from "node:module";
 import assert from "node:assert/strict";
 import {createServer} from "vite";
 import * as T from "three";
-const closedReceiverProbe=process.env.WS_M02_YARD_SHAFT_CLOSED_RECEIVER_PROBE==="1";
+const upperNativeWindow=process.env.WS_M02_YARD_SHAFT_CLOSED_WINDOW_NATIVE_PROBE==="1";
+const closedReceiverProbe=upperNativeWindow||process.env.WS_M02_YARD_SHAFT_CLOSED_RECEIVER_PROBE==="1";
 const rollingPinLossProbe=process.env.WS_M02_CABIN_RAIL_PIN_LOSS_PROBE==="1";
 const railRollProbe=rollingPinLossProbe||process.env.WS_M02_CABIN_RAIL_ROLL_PROBE==="1";
 const tetherProbe=process.env.WS_M02_CABIN_TETHER_PROBE==="1";
@@ -58,6 +59,7 @@ globalThis.fetch=async u=>{
 };
 process.env.NODE_ENV="production";
 const flags={
+ ...(upperNativeWindow?{WS_M02_SHAFT_CLOSED_WINDOW_NATIVE:"1"}:{}),
  WS_M02_UNIFIED:"1",WS_M02_WORLD:"1",WS_M02_DUAL:"1",WS_M02_THROUGH:"1",WS_U01_JOINT:"1",
  WS_U01_G:"1",WS_U01_REGIONAL:"1",WS_U01_NORTH:"1",WS_U01_SIGHT:"1",WS_U01_V2_COPY:"1",
  WS_U01_G_MANUAL_LIFT:"1",WS_U01_G_S43:"1",WS_U01_RETURN_MOUTH_PILOT:"lap",WS_U01_RETURN_COLD:returnSHA,WS_M02_SHAFT_PIN:shaftSHA,
@@ -154,7 +156,11 @@ try{
     nw=JSON.parse(read("studio/examples/m02/bluedepth-northwest-arc.candidate.json"));
  const lanterns=[],lampCounts={baseColliders:0};
  phys.world.forEachCollider(()=>lampCounts.baseColliders++);
- assert.equal(lampCounts.baseColliders,9758,"presentation must preserve the prior exact world collider count");
+ if(!upperNativeWindow)assert.equal(lampCounts.baseColliders,9758,"presentation must preserve the prior exact world collider count");
+ else {
+   const check=mine.upperReceiverNative;
+   assert(check?.mainOnly&&check?.pinLive&&check?.pinLossDenied&&check?.noBranchGrant&&check.endM-check.startM===5&&check.checks===214&&check.bearers===9);
+ }
  scene.traverse(n=>{if(n.name.startsWith("mine-lanterns/"))lanterns.push(n);});
  assert(lanterns.length>0&&lanterns.every(g=>g.children.length===4&&g.children.every(m=>m.isInstancedMesh&&!m.isLight)));
  const lensCount=lanterns.flatMap(x=>x.children).filter(x=>x.name==="glass-lens").reduce((n,x)=>n+x.count,0);
@@ -219,6 +225,17 @@ try{
      const f=railFrame(dep.old.at(s)),a=f.p.clone().addScaledVector(f.right,lat).addScaledVector(f.u,.42);
      const r=phys.world.castRayAndGetNormal(new R.Ray(a,f.u.clone().negate()),.51,true,undefined,undefined,undefined,undefined,
        c=>filter(c)&&c.handle!==phys.capsule.handle&&c.isEnabled()&&!c.isSensor());
+     if((!r||Math.abs(.42-r.timeOfImpact-railHeadTopM)>.008||f.u.dot(r.normal)<.92)&&upperNativeWindow&&Math.abs(lat)>.5){
+       // Real tread, bounded to the unmodified wheel contact budget. A
+       // missing center ray on a carrier box seam is not inferred contact.
+       const touch=phys.world.castShape(a,f.q,f.u.clone().negate(),new R.Cuboid(.021,.004,.022),0,.27,true,
+         undefined,undefined,undefined,undefined,c=>filter(c)&&c.handle!==phys.capsule.handle&&c.isEnabled()&&!c.isSensor());
+       if(!touch)return null;
+       const heightM=.42-.004-touch.time_of_impact;
+       const normal=Math.abs(f.u.dot(touch.normal1));
+       return {heightM,normal,proved:Math.abs(heightM-railHeadTopM)<=.008&&normal>=.92,
+          collider:touch.collider.handle,shape:touch.collider.shapeType(),footprint:true};
+     }
      if(!r)return null;
      const heightM=.42-r.timeOfImpact,normal=f.u.dot(r.normal);
      return {heightM,normal,proved:Math.abs(heightM-railHeadTopM)<=.008&&normal>=.92,
@@ -253,7 +270,7 @@ try{
    let bufferApproachTOI=null;
    if(closedReceiverProbe){
      assert(!throat.valid&&!throat.runningHeadProved&&!rig.points.donor&&!rig.request("donor","through")&&!rig.request("donor","store"));
-     assert(Object.values(counts).every(r=>r.oldTwoHeads===r.frames&&r.yardTwoHeads===0&&r.twoSteelOwners===0&&r.centerOldControl===0),JSON.stringify(counts));
+     assert(Object.values(counts).every(r=>r.oldTwoHeads===r.frames&&r.yardTwoHeads===0&&r.twoSteelOwners===0&&r.centerOldControl===0),JSON.stringify({counts,negative:samples.filter(row=>row.wheels.some(w=>!w.old?.proved))}));
      assert(["west","east"].every(k=>{const q=rig.feedback(k);return q.valid&&q.runningHeadProved&&q.pin===q.blade&&q.pin!==null;}));
      const buffer=rig.receiverBuffer;
      assert(buffer?.isValid()&&buffer.isEnabled()&&!buffer.isSensor()&&buffer.parent()===null);
@@ -270,10 +287,10 @@ try{
    assert(stage.buffers.every(n=>phys.world.getCollider(n)?.isEnabled()));
    assert.deepEqual([...old.data].slice(0,saved.length),saved);
    write(out,JSON.stringify({
-     status:closedReceiverProbe?"PASS_NATIVE_CLOSED_RECEIVER_SINGLE_RUNNING_HEAD_OWNER":"SURVEY_VERIFIED_YARD_SHAFT_RECEIVER_WITHOUT_HANDOFF",
+     status:upperNativeWindow?"PASS_NATIVE_MAIN_ONLY_SHARED_UPPER_TURNOUT_WINDOW":closedReceiverProbe?"PASS_NATIVE_CLOSED_RECEIVER_SINGLE_RUNNING_HEAD_OWNER":"SURVEY_VERIFIED_YARD_SHAFT_RECEIVER_WITHOUT_HANDOFF",
      scope:"Read-only receiver approach and donor turnout in the actual closed joint native world. Separate original and yard collider readbacks, with positive platform and original approach controls. No route or actual shaft custody added.",
      base:JSON.parse(read(web+".receipt.json")).result,vehicleIds:[mine.id,dep.contract.vehicles.mine],receiver,donorToeM:dep.donorToeM,
-     counts,throat,commonYardControl,bufferApproachTOI,originalOwners:registry.owners,closedOriginalCap:mine.externalCap,samples,routeGrant:false,
+     counts,throat,commonYardControl,bufferApproachTOI,...(upperNativeWindow?{upperReceiverNative:mine.upperReceiverNative}:{}),originalOwners:registry.owners,closedOriginalCap:mine.externalCap,samples,routeGrant:false,
      waivedColliders:0,newOperationalRailM:0,riding:"NOT RUN",webTouch:"NOT RUN",android:"NOT RUN"
    },null,2)+"\n",{flag:"wx"});
  }else{

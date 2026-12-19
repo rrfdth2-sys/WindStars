@@ -113,7 +113,102 @@ export async function openTideShaft(host:BranchHost){
  const right=lay(portion(old,take+.007),"m02.tide-fixed-east");
  const junction=mountSideShaftTurnout({world,scene:host.scene,id:pair.map.id+".switch",vehicleId:cartId,old,branch:pair.bottom.lane,takeoffM:take});
  const low=lay(portion(pair.bottom.lane,5),"m02.shaft-low",0,true);
- const high=lay(pair.surface.lane,"m02.shaft-high",1);
+ // Native-only commissioning window. The station's donor remains absent
+ // and its branch buffer remains set; replacing the duplicate steel is not
+ // a route grant. No live or default build enables this flag.
+ const upperWindowTrial=import.meta.env.VITE_WS_M02_SHAFT_CLOSED_WINDOW_NATIVE==="1";
+ const originalHigh=pair.surface.lane;
+ let mainPoint:ReturnType<ReturnType<ReturnType<typeof import("./m02-s43-carrier").createS43Carrier>["carriers"]>["engage"]>|null=null;
+ let mainWindow:{a:number;b:number;steel:Set<number>;checks:number;bearers:number;maxErrorM:number;pinLossDenied:boolean}|null=null;
+ const mainReceiverLocked=()=>{
+   if(!mainPoint?.pin.isEnabled()||mainPoint.pin.isSensor()||!mainPoint.pin.isValid())return false;
+   const read=mainPoint.observe();
+   return !read.moving&&read.locked==="main"&&read.seated==="main"&&read.railProved;
+ };
+ let high:ReturnType<typeof lay>;
+ if(upperWindowTrial){
+   if(import.meta.env.VITE_WS_M02_UNIFIED!=="1"||host.uiAvailable?.()!==false)
+     throw Error("M02 upper commissioning requires the closed unified native world");
+   const [{buildTransferSite},{createS43Carrier},{default:recipe},{default:source}]=await Promise.all([
+     import("../../studio/forge/m02-transfer-site"),import("./m02-s43-carrier"),
+     import("../../studio/examples/m02/ridge-transfer.candidate.json"),import("../../studio/examples/m02/ridge-tide-link.candidate.json")]);
+   const donor=(source.map as unknown as RailRegionSpec).runs.find(r=>r.id===recipe.source.mineLead);
+   if(!donor)throw Error("M02 upper receiver loses its measured source");
+   const trial=buildTransferSite(recipe as Parameters<typeof buildTransferSite>[0],donor,
+     "2b89badf33f4f38dc165e7f09c6733f5a3566af595e674db9384129279876090");
+   const a=recipe.takeoffM,b=a+5;
+   if(a<20||b+5>=originalHigh.lengthM||Math.abs(originalHigh.lengthM-trial.old.lengthM)>1e-6||
+      [0,a-4,a,a+2.5,b,b+4,originalHigh.lengthM].some(s=>{
+        const t=originalHigh.at(s),v=trial.old.at(s);
+        return new V(...t.position).distanceTo(new V(...v.position))>1e-6||
+          new V(...t.tangent).dot(new V(...v.tangent))<.99999;
+      }))throw Error("M02 receiver is not the same physical shaft lead");
+   // The old lead retains the lift-facing and far fixed intervals. The
+   // original arc length and all station coordinates remain the same.
+   const left=lay(portion(originalHigh,0,a),"m02.shaft-high-before-window",1);
+   const right=lay(portion(originalHigh,b),"m02.shaft-high-after-window");
+   const fixedHeads=new Set([...left.heads,...right.heads]);
+   host.phys.stream(new V(...originalHigh.at(a).position));world.updateSceneQueries();
+   const point=createS43Carrier({world,scene:host.scene,old:originalHigh,branch:trial.lanes.lead.lane,startM:a,
+     id:"m02.shaft-upper-single-owner-points",prefix:"m02.shaft-upper-single-owner.",vehicleId:cartId,bothArms:true,segments:71}).carriers().engage();
+   const pointHeads=new Set(point.rows.filter(r=>Math.abs(r.mesh.scale.y-.032)<1e-7).map(r=>r.c.handle));
+   if(pointHeads.size!==142)throw Error("M02 invalid receiver moving head inventory");
+   world.updateSceneQueries();
+   let checks=0,maxErrorM=0,bearers=0;
+   // Centered tread spans the tiny moving seam, but cannot manufacture
+   // support in a gap. Separately read both contact owners.
+   for(let i=0;i<=106;i++){
+     const s=a-.15+i*.05,f=railFrame(originalHigh.at(s));
+     const z=s>=a&&s<=b;
+     for(const side of [-.53,.53]){
+       const p=f.p.clone().addScaledVector(f.right,side).addScaledVector(f.u,.38);
+       const hit=world.castShape(p,f.q,f.u.clone().negate(),new R.Cuboid(.021,.004,.022),0,.27,true,
+         undefined,undefined,undefined,undefined,c=>c.isEnabled()&&(pointHeads.has(c.handle)||fixedHeads.has(c.handle)));
+       checks++;
+       if(!hit||Math.abs(hit.time_of_impact-(.38-railHeadTopM-.004))>.012)
+         throw Error("M02 sealed receiver tread gap "+s);
+       maxErrorM=Math.max(maxErrorM,Math.abs(hit.time_of_impact-(.38-railHeadTopM-.004)));
+       if(Math.min(Math.abs(s-a),Math.abs(s-b))>.028&&pointHeads.has(hit.collider.handle)!==z)
+         throw Error("M02 wrong upper receiver running head owner");
+     }
+   }
+   for(let i=0;i<9;i++){
+     const s=a+.25+i*.55,f=railFrame(originalHigh.at(s));
+     const bearing=[];
+     for(const side of [-.63,0,.63]){
+       const origin=f.p.clone().addScaledVector(f.right,side).addScaledVector(f.u,.08);
+       const hit=world.castRayAndGetNormal(new R.Ray(origin,f.u.clone().negate()),.40,true,
+         undefined,undefined,undefined,undefined,c=>c.isEnabled()&&!c.isSensor()&&c.handle!==host.phys.capsule.handle&&
+           !point.rows.some(row=>row.c.handle===c.handle)&&!fixedHeads.has(c.handle)&&c.handle!==point.pin.handle);
+       if(!hit||f.u.dot(hit.normal)<.85||hit.timeOfImpact<.025||hit.timeOfImpact>.35)
+         throw Error("M02 upper receiver lacks physical bearing "+JSON.stringify({s,side,depth:hit?.timeOfImpact}));
+       bearing.push(hit.timeOfImpact);
+     }
+     // A timber spans the three verified bearing points. Deep or uneven
+     // formation is rejected, never replaced with an unsupported prop.
+     if(Math.max(...bearing)-Math.min(...bearing)>.09)
+       throw Error("M02 upper receiver uneven bearing");
+     const bottom=.08-Math.max(...bearing)-.015,top=.105,height=top-bottom;
+     solid("m02.shaft-upper-window-bearer."+i,f.p.clone().addScaledVector(f.u,(bottom+top)/2),
+       f.q,[.24,height,1.62],0x684632);
+     bearers++;
+   }
+   world.updateSceneQueries();
+   const ready=point.observe();
+   if(!ready.railProved||ready.seated!=="main"||ready.locked!=="main"||ready.moving||ready.occupied)
+     throw Error("M02 upper receiver main pin and steel were not proved");
+   mainPoint=point;
+   if(!mainReceiverLocked())throw Error("M02 upper receiver live pin lost before trial");
+   let pinLossDenied=false;
+   try{
+     point.pin.setEnabled(false);
+     pinLossDenied=!mainReceiverLocked();
+   }finally{point.pin.setEnabled(true);}
+   world.updateSceneQueries();
+   if(!pinLossDenied||!mainReceiverLocked())throw Error("M02 upper receiver cannot reject and restore physical pin proof");
+   mainWindow={a,b,steel:pointHeads,checks,bearers,maxErrorM,pinLossDenied};
+   high={lane:originalHigh,heads:new Set([...fixedHeads,...pointHeads])};
+ }else high=lay(originalHigh,"m02.shaft-high",1);
  const ridge=lay(corridor.high.line.routes.main,"m02.ridge-running");
  // Query real head ownership only after the host laid the inlet/track.
  const cap=mountOuterLimit(host.scene,world,corridor.high.line,ridgeLink.externalPort.cap);
@@ -177,7 +272,9 @@ export async function openTideShaft(host:BranchHost){
       continue;
     }
     if(s>land[0]-.1&&s<land[1]+.1)continue; // the separately proved loaded and docked deck owns these metres
-    for(const shift of land.some(m=>Math.abs(m-s)<.026)?[-.04,.04]:[0]){
+    const upperSeam=mainWindow&&[mainWindow.a,mainWindow.b].some(m=>Math.abs(ride.out+m-s)<.027);
+    if(mainWindow&&s>=ride.out+mainWindow.a-3.1&&s<=ride.out+mainWindow.b+3.1&&!mainReceiverLocked())return false;
+    for(const shift of upperSeam||land.some(m=>Math.abs(m-s)<.026)?[-.04,.04]:[0]){
       const f=railFrame(lane.at(s+shift)),origin=f.p.clone().addScaledVector(f.right,side).addScaledVector(f.u,.38);
       const hit=world.castRayAndGetNormal(new R.Ray(origin,f.u.clone().negate()),.29,true,undefined,undefined,undefined,undefined,
          q=>q.isEnabled()&&!q.isSensor()&&same.has(q.handle));headRays++;
@@ -194,9 +291,12 @@ export async function openTideShaft(host:BranchHost){
    closedPort:ridgeLink.externalPort.id,externalCap:cap.evidence,cut:site.counts,stroke:stroke.physicallySwept,
    registered:corridor.stations.map(s=>s.id),seams:corridor.fixed.map(q=>[q.link.id,q.sM]),home:corridor.lowerHomeM,
    signal:junction.join-2.45,reverseSignal:junction.far+2.55,center:g.center,rise:plan.riseM,deck:ride.seam,lowPort:ride.seam-c.deckLengthM/2,highPort:ride.out,
-   noPublicRouting:true,nonChannel:"private Web",oldTideWestInService:false};
+   noPublicRouting:true,nonChannel:"private Web",oldTideWestInService:false,
+   ...(mainWindow?{upperReceiverNative:{startM:mainWindow.a,endM:mainWindow.b,checks:mainWindow.checks,
+     maxErrorM:mainWindow.maxErrorM,bearers:mainWindow.bearers,movingHeadCount:mainWindow.steel.size,
+     mainOnly:true,pinLive:mainReceiverLocked(),pinLossDenied:mainWindow.pinLossDenied,noBranchGrant:true}}:{})};
  d[reportKey]=JSON.stringify(layout);
- const runtime=await mountWorldRail({...host,spec:t,infrastructure:reg,liftRide:{...ride,stops:reg.platforms,obstacleName:q=>owned.get(q.handle),
+ const runtime=await mountWorldRail({...host,...(upperWindowTrial?{uiAvailable:()=>false}:{}),spec:t,infrastructure:reg,liftRide:{...ride,stops:reg.platforms,obstacleName:q=>owned.get(q.handle),
    request:()=>host.dryRail?.()===true&&ride.request(),
    available:()=>host.dryRail?.()===true&&ride.available()},shaft:{
    signal:junction.join-2.45,centerM:ride.seam,

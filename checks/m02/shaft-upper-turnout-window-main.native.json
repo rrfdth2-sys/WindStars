@@ -1,0 +1,57 @@
+{
+  "status": "PASS_NATIVE_MAIN_ONLY_SHARED_UPPER_TURNOUT_WINDOW",
+  "baseCommit": "3641133d5f3aed442d3b608a3886f04c6feefe03",
+  "base": {
+    "files": 91,
+    "bytes": 26160350,
+    "sha256": "c6cb383b974737bb6cf0bfa284276e1c599ad8ba92752db846800f17a9c101af"
+  },
+  "scope": "Native-only real co-mounted shaft scene. Five metres of original fixed upper receiver rail replaced in situ with one main-locked S43 carrier under the original shaft owner. The yard donor remains unmounted and its lead protected by the existing physical cap. No new active source or route.",
+  "rawReceiptSha256": "4bcb411ec25c1f25ea214ffa259249802cfbd658781cdab6232b276ae1044863",
+  "defaultRegressionSha256": "0a53a4a7aa86652fd862b4d3e5367fddba83db7b697968d3235add71e7ccf96a",
+  "flag": "WS_M02_YARD_SHAFT_CLOSED_WINDOW_NATIVE_PROBE=1",
+  "sourceSha256": {
+    "src/cartography/m02-shaft-entry.ts": "e1f29d4ca57daa0225c0e9472bf22ab16e649bf66a6005d51b9818ad5b43b303",
+    "tests/m02-unified-transfer-doorway-native-walk.local.mjs": "72b797fa34881d306ea6fc06977ef94336964d10c73ae86c2db6c38af37d6cb1"
+  },
+  "window": {
+    "startM": 58.4,
+    "endM": 63.4,
+    "checks": 214,
+    "maxErrorM": 0.0001036357879638794,
+    "bearers": 9,
+    "movingHeadCount": 142,
+    "mainOnly": true,
+    "pinLive": true,
+    "pinLossDenied": true,
+    "noBranchGrant": true
+  },
+  "ownerSamples": {
+    "upper-shaft-receiver-approach": {
+      "frames": 52,
+      "oldTwoHeads": 52,
+      "yardTwoHeads": 0,
+      "centerOldControl": 0,
+      "twoSteelOwners": 0,
+      "maxVerticalMismatchM": 0
+    },
+    "turnout-main-window": {
+      "frames": 15,
+      "oldTwoHeads": 15,
+      "yardTwoHeads": 0,
+      "centerOldControl": 0,
+      "twoSteelOwners": 0,
+      "maxVerticalMismatchM": 0
+    }
+  },
+  "physicalYardBufferCastM": 0.48454979062080383,
+  "routeGrant": false,
+  "operationalRailAddedM": 0,
+  "notRun": [
+    "motion or passenger through this new point",
+    "branch throw",
+    "cross-owner shaft lease",
+    "Web touch",
+    "Android"
+  ]
+}
