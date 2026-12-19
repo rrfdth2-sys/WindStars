@@ -9,6 +9,7 @@ import {createRequire} from "node:module";
 import assert from "node:assert/strict";
 import {createServer} from "vite";
 import * as T from "three";
+const exact5m8=process.env.WS_M02_YARD_SHAFT_5M8_FEASIBILITY_NATIVE==="1";
 const yardBoundary=process.env.WS_M02_YARD_SHAFT_BRANCH_BOUNDARY_NATIVE==="1";
 const upperNativeWindow=process.env.WS_M02_YARD_SHAFT_CLOSED_WINDOW_NATIVE_PROBE==="1";
 assert(!yardBoundary||upperNativeWindow,"branch boundary requires the closed original upper window");
@@ -334,11 +335,126 @@ try{
        intervalM:[0,11],samples:rows.length,fullFourWheelSupport:{original:{count:bothOld.length,extent:extent(bothOld)},yard:{count:bothYard.length,extent:extent(bothYard)},anyOwner:{count:bothAny.length,extent:extent(bothAny)}},
        capIntersections:{count:caps.length,extent:extent(caps)},rows};
    }
+   let exactGap=null;
+   if(exact5m8){
+     assert(yardBoundary&&upperNativeWindow&&closedReceiverProbe&&boundary,"exact gap requires established capped branch survey");
+     const {MINE_CART_PROFILE:p}=await mod("cartography/m02-vehicle-profile"),lane=dep.lanes.lead.lane;
+     const cap=rig.receiverBuffer;
+     const span=5.8, step=.01;
+     const V=T.Vector3, noSensors=c=>c.handle!==phys.capsule.handle&&c.isEnabled()&&!c.isSensor();
+     const frame=s=>railFrame(lane.at(s)), points=[];
+     const radii=[], grades=[];
+     for(let i=0;i<=580;i++){
+       const s=i*step,f=frame(s), xyz=f.p.toArray(), slope=f.f.y/Math.hypot(f.f.x,f.f.z);
+       let radius=null,minRadius3D=null;
+       if(i>0&&i<580){
+         const a=frame(s-step),b=frame(s+step),
+            u=new V(a.f.x,0,a.f.z).normalize(),v0=new V(b.f.x,0,b.f.z).normalize(),
+            d=Math.atan2(u.clone().cross(v0).length(),u.dot(v0)),
+            d3=Math.atan2(a.f.clone().cross(b.f).length(),a.f.dot(b.f));
+         if(d>1e-10)radius=Math.hypot(b.p.x-a.p.x,b.p.z-a.p.z)/d;
+         if(d3>1e-10)minRadius3D=b.p.distanceTo(a.p)/d3;
+       }
+       if(radius!==null)radii.push({s,radius,minRadius3D});
+       grades.push({s,slope});
+       points.push({s,xyz,tangent:f.f.toArray(),cartUp:f.u.toArray(),slope,radius,minRadius3D});
+     }
+     const top=p.topSweepAboveRailM,bogie=p.cells[0].bogies.map(x=>x.centerM);
+     const car=new R.Cuboid(p.halfLongM,top/2,p.halfSweepM);
+     const castWheel=(f,side,filter)=>{
+       const o=f.p.clone().addScaledVector(f.right,side*.53).addScaledVector(f.u,.42);
+       const h=phys.world.castShape(o,f.q,f.u.clone().negate(),new R.Cuboid(.021,.004,.022),0,.27,true,
+            undefined,undefined,undefined,undefined,c=>noSensors(c)&&filter(c));
+       if(!h)return null;
+       const errorM=Math.abs(.42-.004-h.time_of_impact-railHeadTopM),normal=Math.abs(f.u.dot(h.normal1));
+       assert(Number.isFinite(errorM)&&Number.isFinite(normal),"invalid isolated tread measurement");
+       return {errorM,normal,proved:errorM<=.008&&normal>=.92};
+     };
+     const matrix=[];
+     const shaftSceneNames=[];
+     scene.traverse(n=>{if(n.name.startsWith("m02.shaft")&&n.name.match(/lift|port|deck|gate|shaft-high-before/))shaftSceneNames.push(n.name);});
+     // Existing non-operational field step fixture in branch 4191d95 is not
+     // mounted by this exact test. Report collision only for geometry baked
+     // into this admitted world, never infer step clearance or lift travel.
+     const nearStep=[];
+     for(const b of transferWorks.solids)
+       if(/step|tread|stair/i.test(b.id))nearStep.push(b.id);
+     const partHit=(c,center,q)=>car.contactShape(center,q,c.shape,c.translation(),c.rotation(),1.0)?.distance??null;
+     const staticNames=c=>rig.physical.get(c.handle)?.group??(oldScene.has(c.handle)?"original-fixed-or-stock":"other");
+     const housing=rig.physical;
+     for(let i=0;i<=116;i++){
+       const s=i*.05,f=frame(s),center=f.p.clone().addScaledVector(f.u,railHeadTopM+top/2);
+       const treads=bogie.flatMap((d,iAxle)=>[-1,1].map(side=>{
+         const ss=s+d,off=ss<0;
+         const sample=off?railFrame(dep.old.at(dep.donorToeM+ss)):frame(ss);
+         return {iAxle,side,ss,useOriginalBeforeToe:off,
+           old:castWheel(sample,side,c=>oldScene.has(c.handle)),yard:off?null:castWheel(sample,side,c=>housing.get(c.handle)?.group==="steel")};
+       }));
+       const overlaps=[];
+       phys.world.intersectionsWithShape(center,f.q,car,c=>{
+         if(noSensors(c))overlaps.push({group:staticNames(c),crossbar:c.handle===cap.handle,
+            label:housing.get(c.handle)?.id??null});
+         return true;
+       });
+       matrix.push({s,xyz:f.p.toArray(),treads,capSignedM:partHit(cap,center,f.q),overlaps});
+     }
+     const both=(row,k)=>row.treads.every(x=>!x.useOriginalBeforeToe&&x[k]?.proved===true);
+     const fourYard=matrix.filter(row=>both(row,"yard")).map(row=>row.s);
+     const fourOriginal=matrix.filter(row=>both(row,"old")).map(row=>row.s);
+     const previousRows=boundary.rows.filter(row=>row.s<=span+1e-8);
+     assert.equal(previousRows.length,matrix.length);
+     // Do not equate the earlier yard head-ray/seam-assisted proof with an
+     // individual flat 42 mm tread shape and the stricter 8 mm/normal gate.
+     const prior4Yard=previousRows.filter(row=>row.axles.every(a=>a?.yardPair)).map(row=>row.s);
+     assert.equal(prior4Yard.length,1);assert(Math.abs(prior4Yard[0]-5.8)<1e-8);
+     assert(fourYard.every(s=>s>=5.8-1e-8));assert.equal(fourOriginal.length,0);
+     assert(matrix.at(-1).overlaps.some(h=>h.crossbar));
+     const shaftData=JSON.parse(civil), spec0=JSON.parse(read("studio/examples/m02/ridge-tide-link.candidate.json"));
+     const shaft=Object.values(spec0).find(o=>o&&o.deckLengthM===5.55);
+     assert(shaft&&shaft.deckWidthM===2.5);
+     // Align the earlier native foot fixture using its exact pinned raw
+     // receipt (same private map). Only a virtual Rapier comparator is
+     // constructed here; it never becomes a live world collider.
+     const stepPath=process.argv[5];
+     assert(stepPath,"exact tower/yard geometry requires the admitted independent step receipt");
+     const stepRaw=read(stepPath);
+     assert.equal(hash(stepRaw),"d90e211aabbdbb399c02fff6f7c6e9f0916b00d0bfe4d83cf0697349eac32ac3");
+     const prior=JSON.parse(stepRaw),step0=prior.lastGapTread;
+     assert(prior.shaftCapRetained&&prior.originalVehiclesAndLegacyKeysUnchanged&&step0.noRailConflict&&step0.sweptRailSamples===905);
+     const up=new V(0,1,0),treads=prior.exitTreads;
+     assert(treads.length===7);
+     const axis=new V(...treads[6].top).sub(new V(...treads[5].top)).setY(0).normalize(),side=new V(-axis.z,0,axis.x);
+     const stepTop=new V(...step0.centre),stepH=stepTop.y-step0.bottomY,stepCenter=stepTop.clone().setY((stepTop.y+step0.bottomY)/2);
+     const stepQ=new T.Quaternion().setFromRotationMatrix(new T.Matrix4().makeBasis(axis,up,side));
+     const stepShape=new R.Cuboid(.20,stepH/2,.525);
+     const comparisons=points.map(r=>{
+       const f0=frame(r.s),carCenter=f0.p.clone().addScaledVector(f0.u,railHeadTopM+top/2);
+       const hit=car.contactShape(carCenter,f0.q,stepShape,stepCenter,stepQ,100);
+       assert(hit&&Number.isFinite(hit.distance)&&hit.distance>0&&!car.intersectsShape(carCenter,f0.q,stepShape,stepCenter,stepQ));
+       return {s:r.s,distance:hit.distance};
+     });
+     const tightStep=comparisons.reduce((a,b)=>b.distance<a.distance?b:a);
+     const minimumStepContinuousLowerBoundM=tightStep.distance-.01;
+     const {liftLimits}=await mod("cartography/rail-lift");
+     const comparePorts=[0,5.8].map(s=>{
+       const f0=frame(s),high=spec0.g.high;
+       return {s,distanceM:f0.p.distanceTo(new V(...high.position)),dyM:f0.p.y-high.position[1],
+         dot:new V(...high.tangent).dot(f0.f), verticalTangent:f0.f.y, gaugeDifferenceM:Math.abs(p.gaugeM-high.gaugeM)};
+     });
+     const originalToe=railFrame(dep.old.at(dep.donorToeM));
+     assert(originalToe.p.distanceTo(frame(0).p)<1e-7);
+     exactGap={status:"HOLD_CAP_SUPPORT_AND_NO_SHARED_CUSTODY",stationM:[0,span],points,
+        bearings:"Only independent published baseline foot casts; this trial adds no ground/rail/support.",
+        minHorizontalRadius:radii.reduce((a,b)=>b.radius<a.radius?b:a),maxAbsGrade:grades.reduce((a,b)=>Math.abs(b.slope)>Math.abs(a.slope)?b:a),
+        gradeMin:grades.reduce((a,b)=>a.slope<b.slope?a:b),gradeMax:grades.reduce((a,b)=>a.slope>b.slope?a:b),
+        matrix,fourYard,fourOriginal,prior4Yard,shaft:{center:mine.center,rise:mine.rise,lowPort:mine.lowPort,deck:mine.deck,highPort:mine.highPort,measuredStroke:mine.stroke,shaftDataKeys:Object.keys(shaftData),deckLengthM:shaft.deckLengthM,deckWidthM:shaft.deckWidthM,originalHostId:mine.id,shaftSceneNames},
+        nearStep, virtualStep:{samples:comparisons.length, closest:tightStep, lowerBoundEstimate:minimumStepContinuousLowerBoundM, center:stepCenter.toArray(), widthM:1.05,lengthM:.40,heightM:stepH, historicalFixtureMountedInSameRun:false}, comparePorts, liftLimits, step4191d95Mounted:false, loadedBrakeProof:"NOT RUN; cap cast is static, no yard rider, no motion or custody",routeGrant:false};
+   }
    write(out,JSON.stringify({
      status:upperNativeWindow?"PASS_NATIVE_MAIN_ONLY_SHARED_UPPER_TURNOUT_WINDOW":closedReceiverProbe?"PASS_NATIVE_CLOSED_RECEIVER_SINGLE_RUNNING_HEAD_OWNER":"SURVEY_VERIFIED_YARD_SHAFT_RECEIVER_WITHOUT_HANDOFF",
      scope:"Read-only receiver approach and donor turnout in the actual closed joint native world. Separate original and yard collider readbacks, with positive platform and original approach controls. No route or actual shaft custody added.",
      base:JSON.parse(read(web+".receipt.json")).result,vehicleIds:[mine.id,dep.contract.vehicles.mine],receiver,donorToeM:dep.donorToeM,
-     counts,throat,commonYardControl,bufferApproachTOI,...(upperNativeWindow?{upperReceiverNative:mine.upperReceiverNative}:{}),originalOwners:registry.owners,closedOriginalCap:mine.externalCap,samples,...(boundary?{boundary}:{}),routeGrant:false,
+     counts,throat,commonYardControl,bufferApproachTOI,...(upperNativeWindow?{upperReceiverNative:mine.upperReceiverNative}:{}),originalOwners:registry.owners,closedOriginalCap:mine.externalCap,samples,...(boundary?{boundary}:{}),...(exactGap?{exactGap}:{}),routeGrant:false,
      waivedColliders:0,newOperationalRailM:0,riding:"NOT RUN",webTouch:"NOT RUN",android:"NOT RUN"
    },null,2)+"\n",{flag:"wx"});
  }else{

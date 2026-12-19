@@ -1,0 +1,172 @@
+{
+  "status": "HOLD_NATIVE_5M8_RAIL_GAP_NO_BUILD",
+  "scope": "Exact original receiver, original live Tide host and native closed yard; read-only game physics, no track placed and no authority or cap change.",
+  "parent": "7bb6b2e0cac7312c8a332bd4f62356d944667070",
+  "separatePedestrianFixture": "4191d95a82974fb588df92186ae072b94369d931",
+  "defaultOff": true,
+  "requiredOnFlags": [
+    "WS_M02_YARD_SHAFT_CLOSED_WINDOW_NATIVE_PROBE=1",
+    "WS_M02_YARD_SHAFT_BRANCH_BOUNDARY_NATIVE=1",
+    "WS_M02_YARD_SHAFT_5M8_FEASIBILITY_NATIVE=1"
+  ],
+  "nativeExitCodes": {
+    "on": 0,
+    "off": 0
+  },
+  "knownOffByteIdentical": true,
+  "onExcludingNewExactGapObjectCanonicalMatchesOff": true,
+  "testSha256": "31d6efb181ef3cf5f27dc3d2114bc1fe81be411cbdf08e7bebac4fb6ffbe416d",
+  "privateSecureEvidenceSha256": {
+    "exactOn": "ea92093f57d53bd00b071af2abe341e1f14097c877cc1a099569d7569cf3df6e",
+    "exactOff": "936c541c67b15f673411391f80ad3cb1aa1420174033984cc4e2a320dc9501d9",
+    "priorShortBearing531": "7ede24824aed8085c630fb33171a9e05a6f10fe61bddef5fe5fc275c12550968",
+    "priorFullPier9027": "1fbe2bb1113d64cc759d016a76b9b481da04ef0f9037937704065d06ebfcfd22",
+    "independentStep": "d90e211aabbdbb399c02fff6f7c6e9f0916b00d0bfe4d83cf0697349eac32ac3"
+  },
+  "geometry": {
+    "surveyArcRangeM": [
+      0,
+      5.8
+    ],
+    "samples": 581,
+    "incrementM": 0.01,
+    "deltaY_M": -0.02088885,
+    "meanEndpointGradePercent": -0.364602598,
+    "signedGradePercentRange": [
+      -0.64838551,
+      -0.113891706
+    ],
+    "minimumPlanRadiusM": 10.699735164,
+    "minimumPlanRadiusAtM": 3.2
+  },
+  "wheelContact": {
+    "poses": 117,
+    "spacingM": 0.05,
+    "feetGaugeM": 1.06,
+    "wheelRadiusM": 0.16,
+    "axleOffsetsM": [
+      -0.78,
+      0.78
+    ],
+    "order": [
+      "rearLeft",
+      "rearRight",
+      "frontLeft",
+      "frontRight"
+    ],
+    "yardPerWheelHitCounts": [
+      1,
+      1,
+      33,
+      33
+    ],
+    "originalPerWheelHitCountsExcludingRearBeforeToe": [
+      17,
+      19,
+      1,
+      4
+    ],
+    "originalRearPreToeCounts": [
+      16,
+      16,
+      0,
+      0
+    ],
+    "fourWheelSupportedOnOriginalMainAtToeM": 0,
+    "fourWheelSupportedOnYardAtM": 5.8,
+    "interiorFourWheelSupportedPoses": 0,
+    "mixedOwnerFourWheelSupportedPoses": 0,
+    "treadErrorYardEndpointM": [
+      1.2464e-05,
+      3.717e-06,
+      1.1823e-05,
+      1.1212e-05
+    ]
+  },
+  "clearance": {
+    "crossbarObstructedPoses": 48,
+    "crossbarObstructedRangeWithinOrderM": [
+      3.45,
+      5.8
+    ],
+    "mostNegativeStaticShapeSeparationM": -1.000545502,
+    "previousStaticCapApproachCastM": 0.484549791,
+    "warning": "Signed engine contact distance of conservative game stock box and actual cap, not travel, impact or measured braking distance.",
+    "portalClearanceForYardStock": "NOT PROVED; cannot reach or acquire the registered Tide deck",
+    "lastPedestrianTread": {
+      "virtualSameCoordinateChecks": 581,
+      "minimumShapeGapM": 25.310523986816406,
+      "sampleAtM": 5.8,
+      "mountedInSameLiveScene": false,
+      "dynamicClearanceClaim": false
+    },
+    "physicalYardBrakeInGap": "NOT RUN; no traversal, no rider, no shaft ownership",
+    "surroundingClearance": {
+      "unclassifiedOriginalColliderContactPoses": 117,
+      "yardSteelContactPoses": 53,
+      "yardSteelRangeM": [
+        3.2,
+        5.8
+      ],
+      "separateOldRockFixedObstructionOpposingVehicleClearance": "NOT PROVED"
+    }
+  },
+  "foundation": {
+    "priorShortBearingRays": 531,
+    "footprintRaysAtYardEndpoint": 9,
+    "endpointBearingRayDepthRangeM": [
+      0.663941026,
+      0.79835099
+    ],
+    "endpointDepthSpreadM": 0.134409964,
+    "shortBearingMaximumDepthM": 0.35,
+    "shortBearingMaximumSpreadM": 0.09,
+    "priorFullPierRays": 9027,
+    "fullPierBestSeatAboveGroundM": 0.245574104,
+    "fullPierRequiredSeatAboveGroundM": 0.34
+  },
+  "registeredOriginalTide": {
+    "vehicleId": "m02.ridge-tide.loaded",
+    "separateYardVehicleId": "m02.ridge-tide.exchange.car.mine",
+    "deckLengthM": 5.55,
+    "deckWidthM": 2.5,
+    "gaugeM": 1.06,
+    "riseM": 58.435194823,
+    "originalStrokeCheckPositions": 52,
+    "upperFixedMainWindowM": [
+      58.4,
+      63.4
+    ],
+    "upperMainHeadChecks": 214,
+    "upperMainPinProofAndLossDenial": true,
+    "yardAuthorityRegistered": false,
+    "originalPortAdmissionTolerances": {
+      "positionGapM": 0.025,
+      "minimumTangentDot": 0.99985,
+      "maxAbsPortTangentY": 0.001,
+      "gaugeToleranceM": 0.008
+    },
+    "testedEndpointsComparedToOriginalUpperPortal": [
+      {
+        "s": 0,
+        "distanceM": 26.61357725380605,
+        "dyM": -2.033298184113871,
+        "dot": -0.8481815111647882,
+        "verticalTangent": -0.006483718811380352,
+        "gaugeDifferenceM": 0
+      },
+      {
+        "s": 5.8,
+        "distanceM": 26.105554269576107,
+        "dyM": -2.0541870343857838,
+        "dot": -0.9998686559807785,
+        "verticalTangent": -0.0011389163261860957,
+        "gaugeDifferenceM": 0
+      }
+    ]
+  },
+  "originalAndYardCapsRetained": true,
+  "addedOperationalRailM": 0,
+  "webTouch": "NOT RUN",
+  "android": "NOT RUN"
+}
