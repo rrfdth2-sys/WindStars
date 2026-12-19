@@ -1,0 +1,31 @@
+{
+  "status": "MEASURED_NATIVE_BRANCH_HOLD_NO_PHYSICAL_WHEEL_BRIDGE",
+  "parent": "e664e7e84da4c262bc0189440c36f6c2ea8db52a",
+  "privateFixture": {"files": 91, "sha256": "c6cb383b974737bb6cf0bfa284276e1c599ad8ba92752db846800f17a9c101af"},
+  "testOnly": true,
+  "defaultOff": true,
+  "flags": ["WS_M02_YARD_SHAFT_CLOSED_WINDOW_NATIVE_PROBE=1", "WS_M02_YARD_SHAFT_BRANCH_BOUNDARY_NATIVE=1"],
+  "nativeExitCodes": {"on": 0, "off": 0},
+  "offMatchesOnWithOnlySurveyObjectRemoved": true,
+  "testSha256": "549b39b844751b027dc835e8a581b084a42b21e709345aa472dbacab75311149",
+  "privateRawSha256": {
+    "on": "936c541c67b15f673411391f80ad3cb1aa1420174033984cc4e2a320dc9501d9",
+    "off": "4bcb411ec25c1f25ea214ffa259249802cfbd658781cdab6232b276ae1044863"
+  },
+  "branchSurvey": {
+    "samples": 221, "spacingM": 0.05, "arcRangeM": [0, 11],
+    "fullTreadTide": 0, "fullTreadMixedOwners": 0, "fullTreadYard": 105, "fullTreadYardRangeM": [5.8, 11],
+    "positiveCapIntersections": 80, "capIntersectionsRangeM": [3.45, 7.4],
+    "profile": {"gaugeM": 1.06, "wheelRadiusM": 0.16, "bogiesM": [-0.78, 0.78], "bodyEnvelopeHalfLongM": 1.7, "bodyEnvelopeHalfSweepM": 1.145, "bodyEnvelopeAboveHeadM": 2.354}
+  },
+  "originalTideMain": {
+    "upperWindowRangeM": [58.4, 63.4], "mainPinLocked": true,
+    "approachBothHeads": [52, 52], "sampledWindowBothHeads": [15, 15], "dualOwnerSamples": 0
+  },
+  "verdict": "No physical four-tread bridge from the existing yard branch; the live receiver crossbar still intrudes into the stock envelope. No full-body clearance, yard passenger fit on lift, exclusive yard shaft custody, or running authority is inferred. Original Tide host and both caps retained.",
+  "newOperationalRailM": 0,
+  "stockMoved": false,
+  "routeAuthorityAdded": false,
+  "webTouch": "NOT RUN",
+  "android": "NOT RUN"
+}

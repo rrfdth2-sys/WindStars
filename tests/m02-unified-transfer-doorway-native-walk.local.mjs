@@ -9,7 +9,9 @@ import {createRequire} from "node:module";
 import assert from "node:assert/strict";
 import {createServer} from "vite";
 import * as T from "three";
+const yardBoundary=process.env.WS_M02_YARD_SHAFT_BRANCH_BOUNDARY_NATIVE==="1";
 const upperNativeWindow=process.env.WS_M02_YARD_SHAFT_CLOSED_WINDOW_NATIVE_PROBE==="1";
+assert(!yardBoundary||upperNativeWindow,"branch boundary requires the closed original upper window");
 const closedReceiverProbe=upperNativeWindow||process.env.WS_M02_YARD_SHAFT_CLOSED_RECEIVER_PROBE==="1";
 const rollingPinLossProbe=process.env.WS_M02_CABIN_RAIL_PIN_LOSS_PROBE==="1";
 const railRollProbe=rollingPinLossProbe||process.env.WS_M02_CABIN_RAIL_ROLL_PROBE==="1";
@@ -286,11 +288,57 @@ try{
    assert(!h.mounted()&&!h.busy()&&canvas.dataset.m02Unified===beforeOwner&&mine.noPublicRouting);
    assert(stage.buffers.every(n=>phys.world.getCollider(n)?.isEnabled()));
    assert.deepEqual([...old.data].slice(0,saved.length),saved);
+   let boundary=null;
+   if(yardBoundary){
+     const {MINE_CART_PROFILE:p}=await mod("cartography/m02-vehicle-profile"),lane=dep.lanes.lead.lane;
+     const buffer=rig.receiverBuffer;
+     assert(buffer?.isEnabled()&&!buffer.isSensor());
+     assert.equal(p.motion.lengthM,2.40);
+     assert.equal(p.gaugeM,1.06);
+     const bogies=p.cells[0].bogies.map(b=>b.centerM);
+     const rows=[];
+     for(let i=0;i<=220;i++){
+       const s=i*.05,f=railFrame(lane.at(s)), up=f.p.clone().addScaledVector(f.u,railHeadTopM+p.topSweepAboveRailM/2);
+       const stock=new R.Cuboid(p.halfLongM,p.topSweepAboveRailM/2,p.halfSweepM);
+       const contacts=[];
+       phys.world.intersectionsWithShape(up,f.q,stock,c=>{
+         if(c.isEnabled()&&!c.isSensor()&&c.handle!==phys.capsule.handle)contacts.push({
+           owner:oldScene.has(c.handle)?"original":rig.physical.has(c.handle)?"yard":"other",
+           group:rig.physical.get(c.handle)?.group??null, cap:c.handle===buffer.handle
+         });
+         return true;
+       });
+       const axles=bogies.map(ds=>{
+         if(s+ds<0||s+ds>lane.lengthM)return null;
+         const f0=lane.at(s+ds),g=railFrame(f0);
+         const oldPair=[-.53,.53].every(lat=>{
+           const x=g.p.clone().addScaledVector(g.right,lat).addScaledVector(g.u,.42);
+           const hit=phys.world.castShape(x,g.q,g.u.clone().negate(),new R.Cuboid(.021,.004,.022),0,.27,true,
+             undefined,undefined,undefined,undefined,c=>oldScene.has(c.handle)&&c.isEnabled()&&!c.isSensor()&&c.handle!==phys.capsule.handle);
+           return hit&&Math.abs(.42-.004-hit.timeOfImpact-railHeadTopM)<=.008&&Math.abs(g.u.dot(hit.normal1))>=.92;
+         });
+         const yardPair=[-1,1].every(side=>!!rig.head(f0,side));
+         return {oldPair,yardPair};
+       });
+       rows.push({s,xyz:lane.at(s).position,axles,contacts});
+     }
+     const both=(row,k)=>row.axles.every(a=>a?.[k]===true);
+     const bothOld=rows.filter(row=>both(row,"oldPair")),bothYard=rows.filter(row=>both(row,"yardPair"));
+     const bothAny=rows.filter(row=>row.axles.every(a=>a?.oldPair||a?.yardPair));
+     const caps=rows.filter(row=>row.contacts.some(c=>c.cap));
+     assert(bothYard.length>0&&caps.length>0&&bothAny.length<rows.length);
+     assert(bothAny.every(row=>!row.axles.some(a=>a?.oldPair&&a?.yardPair)),"unexpected simultaneous old and yard tread support");
+     const extent=a=>a.length?[a[0].s,a.at(-1).s]:null;
+     boundary={scope:"Read-only pose/sweep intersections, no vehicle moved, no authority, no claim that proposed centerline is steel",
+       profile:{gaugeM:p.gaugeM,wheelRadiusM:p.motion.wheelRadiusM,bogieOffsetsM:bogies,halfLongM:p.halfLongM,halfSweepM:p.halfSweepM,topSweepAboveRailM:p.topSweepAboveRailM},
+       intervalM:[0,11],samples:rows.length,fullFourWheelSupport:{original:{count:bothOld.length,extent:extent(bothOld)},yard:{count:bothYard.length,extent:extent(bothYard)},anyOwner:{count:bothAny.length,extent:extent(bothAny)}},
+       capIntersections:{count:caps.length,extent:extent(caps)},rows};
+   }
    write(out,JSON.stringify({
      status:upperNativeWindow?"PASS_NATIVE_MAIN_ONLY_SHARED_UPPER_TURNOUT_WINDOW":closedReceiverProbe?"PASS_NATIVE_CLOSED_RECEIVER_SINGLE_RUNNING_HEAD_OWNER":"SURVEY_VERIFIED_YARD_SHAFT_RECEIVER_WITHOUT_HANDOFF",
      scope:"Read-only receiver approach and donor turnout in the actual closed joint native world. Separate original and yard collider readbacks, with positive platform and original approach controls. No route or actual shaft custody added.",
      base:JSON.parse(read(web+".receipt.json")).result,vehicleIds:[mine.id,dep.contract.vehicles.mine],receiver,donorToeM:dep.donorToeM,
-     counts,throat,commonYardControl,bufferApproachTOI,...(upperNativeWindow?{upperReceiverNative:mine.upperReceiverNative}:{}),originalOwners:registry.owners,closedOriginalCap:mine.externalCap,samples,routeGrant:false,
+     counts,throat,commonYardControl,bufferApproachTOI,...(upperNativeWindow?{upperReceiverNative:mine.upperReceiverNative}:{}),originalOwners:registry.owners,closedOriginalCap:mine.externalCap,samples,...(boundary?{boundary}:{}),routeGrant:false,
      waivedColliders:0,newOperationalRailM:0,riding:"NOT RUN",webTouch:"NOT RUN",android:"NOT RUN"
    },null,2)+"\n",{flag:"wx"});
  }else{
