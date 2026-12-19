@@ -1,0 +1,39 @@
+{
+  "status": "PASS_NATIVE_LOADED_PLATFORM_PIN_LOSS_LATCH",
+  "baseCommit": "5942919167f55c8607be7650ccf3b82a676c8524",
+  "scope": "Original native occupied minecart on the guarded common platform rail. The existing desk observes the disabled west turnout pin collider; actual closed-door seat tracking remains active.",
+  "reproductionFlag": "WS_M02_CABIN_RAIL_PIN_LOSS_PROBE=1",
+  "rawReceiptSha256": "b4a1a85cf9c65c3ec4789f2045740dd9388d7559b907e9a5046fd031d446fb2d",
+  "harnessSha256": "c804affdb69125ce5c1f21ed6d110a51778b22b7c51b985d70ac5c6e1d114892",
+  "runtimeSha256": {
+    "m02-transfer-travel.ts": "5ac84c94eccbfdb2005a68309ae97672f44c9050574aaf710c2fa60735a3d32f",
+    "m02-transfer-native-fixture.ts": "926ca98b835fdc3754679353602940621dbcd84d198e65183d79e62a752eb0bc",
+    "m02-transfer-desk.ts": "cca1d8ec4cbcdf9a27c1ac0c2d4008732030ad99aa50aeb0ee681a2f0746774a",
+    "rail-cart.ts": "b0572d25999f3eb16e23e6451c337a330b58641b71f26d2c707b397e1eb93ce8"
+  },
+  "result": {
+    "approachSteps": 25,
+    "approachM": 0.10410814045395611,
+    "speedBeforeMps": 0.41984135684886725,
+    "firstStoppedSpeedMps": 0,
+    "physicalDriftM": 0,
+    "maxSeatGapM": 0,
+    "pinLossSteps": 12,
+    "restoredPinHoldSteps": 60,
+    "restoredPinWitness": true,
+    "restartAndStandDenied": true,
+    "dispatchStillClosed": true,
+    "sameMineAndAvatar": true,
+    "originalPassengerStatic": true,
+    "trackAddedM": 0,
+    "betweenServices": false
+  },
+  "notRun": [
+    "operator recovery or evacuation",
+    "public route or shaft departure",
+    "inter-vehicle transfer",
+    "empty return after this trip",
+    "Web touch",
+    "Android"
+  ]
+}

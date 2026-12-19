@@ -9,7 +9,8 @@ import {createRequire} from "node:module";
 import assert from "node:assert/strict";
 import {createServer} from "vite";
 import * as T from "three";
-const railRollProbe=process.env.WS_M02_CABIN_RAIL_ROLL_PROBE==="1";
+const rollingPinLossProbe=process.env.WS_M02_CABIN_RAIL_PIN_LOSS_PROBE==="1";
+const railRollProbe=rollingPinLossProbe||process.env.WS_M02_CABIN_RAIL_ROLL_PROBE==="1";
 const tetherProbe=process.env.WS_M02_CABIN_TETHER_PROBE==="1";
 const dockSealProbe=railRollProbe||tetherProbe||process.env.WS_M02_CABIN_SEAL_PROBE==="1";
 const cabinPoseProbe=process.env.WS_M02_CABIN_LOCAL_POSE_PROBE==="1";
@@ -240,7 +241,7 @@ try{
  const driveReceipt={status:"HOLD",scope:"Real native same-cart mine dispatch in the unified guarded field; scripted station request, no user/player attached, no seat assignment, no shaft grant, no browser or Android.",base:JSON.parse(read(web+".receipt.json")).result,events:[],faults:[]};
  const saveDrive=()=>write(out,JSON.stringify(driveReceipt,null,2)+"\n",{mode:0o600});
  saveDrive();
- try{
+ nativeTest: try{
  const {makeNativeTransferTravel}=await mod("cartography/m02-transfer-travel");
  const {bindNativeTransferDesk}=await mod("cartography/m02-transfer-desk");
  const {checkpointTransferParking,readTransferParking}=await mod("cartography/m02-transfer-parking");
@@ -483,13 +484,70 @@ try{
    if(railRollProbe){
      const locked=n=>rig.sealedMineRider(phys.capsule,n),docked=n=>rig.sealedMineRider(phys.capsule,n,true);
      const lease=()=>["west","east"].every(k=>{
-       const q=rig.feedback(k);
+       const q=rollingPinLossProbe?desk.snapshot(rig.tick).points[k]:rig.feedback(k);
        return q.valid&&!q.moving&&q.pin===q.blade&&q.pin!==null&&q.runningHeadProved&&q.occupied.length===0;
      });
      const history=[],stats0={...cars.mine.evidence};let maxSeatGapM=0;
      assert(lease(),"two physical throats were not held");
      assert(!cars.mine.beginDockRoll(phys.capsule,1,()=>false),"refuse unleased start");
      assert(!cars.mine.beginDockRoll(phys.capsule,2,lease),"refuse wrong seat revision");
+     if(rollingPinLossProbe){
+       assert(!localDiagnostic,"rolling fault test requires the real dispatch path to the platform");
+       const startS=cars.mine.cart.view().s;
+       assert(cars.mine.beginDockRoll(phys.capsule,1,lease));
+       const advance=()=>{
+         cars.mine.step(dt);rig.fixed(dt);
+         assert(passenger.followLockedBench(1,locked),"original sealed seat must keep tracking");
+         seatedGame.time+=dt;passenger.tick(dt);
+         const bench=locked(1),gap=actor.distanceTo(new T.Vector3(...bench.surface).add(new T.Vector3(0,-.448,0)));
+         maxSeatGapM=Math.max(maxSeatGapM,gap);
+         assert(gap<.00003&&!phys.capsule.isEnabled()&&phys.capsule.handle===actorKey&&body.handle===key);
+         assert(!plate.c.isEnabled()&&gate.isEnabled()&&cars.mine.dockRollActive()&&!cars.mine.target());
+         sameCart();
+         assert.equal(cars.passenger.cart.view().v,0);
+         assert.deepEqual(cars.passenger.point().position,fixedPassenger);
+       };
+       let approachSteps=0;
+       for(;approachSteps<100&&cars.mine.cart.view().s-startS<.10;approachSteps++){
+         assert(lease());advance();
+       }
+       const moving=cars.mine.cart.view();
+       assert(moving.s-startS>=.10&&moving.s-startS<.18&&moving.v>.10&&moving.v<=.52);
+       const pin=rig.points.west.pin;
+       assert(pin.isEnabled()&&!pin.isSensor()&&lease());
+       const pose=body.translation();
+       let stopped;
+       try{
+         pin.setEnabled(false);
+         assert(!desk.snapshot(rig.tick).points.west.valid&&!lease(),"native desk must reject missing physical pin");
+         for(let i=0;i<12;i++){
+           advance();
+           stopped=cars.mine.cart.view();
+           assert(stopped.s===moving.s&&stopped.v===0&&stopped.blockedBy==="unlocked"&&stopped.arm==="brake",
+             JSON.stringify({i,moving,stopped}));
+           assert.deepEqual(body.translation(),pose);
+         }
+       }finally{pin.setEnabled(true);}
+       assert(lease(),"physical witness must really recover before latch is checked");
+       assert(!cars.mine.beginDockRoll(phys.capsule,1,lease)&&!cars.mine.beginDockRoll(phys.capsule,1,lease,true));
+       assert(!cars.mine.finishDockRoll(phys.capsule,1)&&!passenger.stand()&&!rig.request("east","store"));
+       for(let i=0;i<60;i++){
+         assert(lease());advance();
+         const q=cars.mine.cart.view();
+         assert(q.s===moving.s&&q.v===0&&q.blockedBy==="unlocked"&&q.arm==="brake");
+         assert.deepEqual(body.translation(),pose);
+       }
+       assert(!cars.mine.finishDockRoll(phys.capsule,1)&&!passenger.stand());
+       keep("moving seated minecart holds after a physical turnout pin witness is lost and restored",{
+         approachSteps,approachM:moving.s-startS,speedBeforeMps:moving.v,
+         firstStoppedSpeedMps:stopped.v,physicalDriftM:0,maxSeatGapM,
+         pinLossSteps:12,restoredPinHoldSteps:60,restoredPinWitness:true,
+         restartAndStandDenied:true,dispatchStillClosed:true,sameMineAndAvatar:true,
+         originalPassengerStatic:true,trackAddedM:0,betweenServices:false});
+       driveReceipt.status="PASS_NATIVE_LOADED_PLATFORM_PIN_LOSS_LATCH";
+       driveReceipt.scope="Controlled loss and restoration of the west pin collider on the private native common platform travel; hold in place with door closed. No reset, outbound authority, empty return, Web touch or Android.";
+       delete driveReceipt.live;saveDrive();break nativeTest;
+     }
      for(const returning of [false,true]){
        const startS=cars.mine.cart.view().s;
        assert(cars.mine.beginDockRoll(phys.capsule,1,lease,returning),"physical roll did not admit; "+JSON.stringify(cars.mine.evidence));
