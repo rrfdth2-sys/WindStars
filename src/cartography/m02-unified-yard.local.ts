@@ -62,7 +62,8 @@ export async function prepareUnifiedYard(){
   const stored=localStorage.getItem(key);
   const parking=stored===null?null:readTransferParking(site.contract,JSON.parse(stored));
   const dockTrial=import.meta.env.VITE_WS_M02_UNIFIED_YARD_DOCK==="1";
-  const rig=mountIsolatedTransfer(host.scene,host.phys.world,site,recipe,works,undefined,true,dockTrial);
+  const benchTrial=dockTrial&&import.meta.env.VITE_WS_M02_UNIFIED_YARD_BENCH==="1";
+  const rig=mountIsolatedTransfer(host.scene,host.phys.world,site,recipe,works,undefined,true,dockTrial,benchTrial);
   function owner(role:typeof roles[number]){
    const id=site.contract.vehicles[role],saved=parking?.find(a=>a.vehicleId===id);
    const berth=saved?site.contract.berths[role].find(a=>a.id===saved.berthId):site.contract.berths[role][0];
@@ -156,6 +157,7 @@ export async function prepareUnifiedYard(){
     ...(dockTrial?{dock:{open:!!plate,bodyFixed:mineFixed(),physicalPlate:!!plate?.c.isEnabled(),
       serial:rig.travel.mine.group[0].handle,blockedRetraction,edge:plate?.edge.toArray(),sill:plate?.sill.toArray(),
       player:host.game.p.toArray(),grounded:host.phys.grounded,
+      bench:benchTrial?rig.mineBenchReadback(host.phys.capsule):null,
       cabinFooting:!host.busy()&&host.phys.grounded&&rig.mineCabinFooting(host.game.p,host.phys.capsule)}}:{})});
   }
   return {tick};
