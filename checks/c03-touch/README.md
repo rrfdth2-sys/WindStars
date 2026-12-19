@@ -30,3 +30,13 @@
 ![站台](rail/station.jpg)
 ![落座](rail/seated.jpg)
 ![离车](rail/exit.jpg)
+
+## 跨输入复测 · c295007d0264fabc
+
+[按住与释放、交接记录](logs/final-handoff.txt) · [36 项技能回归](logs/final-combat.txt) · [新版构建](logs/final-build.txt) · [水下中性输入](logs/neutral-dive.txt)
+
+|蓄满提示|上车前|
+|---|---|
+|![蓄力](rail/charged-ui.jpg)|![站台](rail/station-ui.jpg)|
+|落座|离车|
+|![落座](rail/seated-ui.jpg)|![离车](rail/exit-ui.jpg)|

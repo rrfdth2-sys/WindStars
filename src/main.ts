@@ -759,10 +759,25 @@ async function boot() {
     KeyX: "dodge",
     Space: "jump",
   };
-  let stickId=-1,attackId=-1,heading=0,directed=false;
+  let stickId=-1,heading=0,directed=false;
+  // An unrelated key-up, camera drag or pad disconnect must never resolve a hold.
+  // A numeric owner is the captured attack button pointer, not a device index.
+  type AttackSource = "mouse" | "keyboard" | "pad" | number;
+  let attackOwner: AttackSource | undefined;
+  function attackEdge(source: AttackSource, edge: "down" | "up" | "attackCancel") {
+    if (edge === "down") {
+      if (game.hold >= 0) return;
+      game.press(edge);
+      attackOwner = game.hold >= 0 ? source : undefined;
+    } else if (attackOwner === source) {
+      attackOwner = undefined;
+      game.press(edge);
+    }
+  }
   const trainKey=(code:string,pressed:boolean)=>rail?.keyEvent(new KeyboardEvent(pressed?"keydown":"keyup",{code}),pressed);
   const pad=new StandardPad(code=>{
     if(code==="F"&&rail?.busy())trainKey("KeyF",true);
+    else if(code==="down"||code==="up"||code==="attackCancel")attackEdge("pad",code);
     else game.press(code);
   },(sign,p)=>trainKey(sign>0?"ArrowUp":"ArrowDown",p));
   function centerStick(){
@@ -774,7 +789,7 @@ async function boot() {
     keys.clear();
     up=down=directed=false;
     centerStick();
-    attackId=-1;
+    attackOwner=undefined;
     pointers.clear();
     pad.clear();
     game.press("attackCancel");
@@ -784,19 +799,14 @@ async function boot() {
     const b = el(code);
     b.onpointerdown = (e) => {
       if(rail?.busy()||dialog.open||lens)return;
-      if(code==="attack"){
-        if(attackId!==-1)return;
-        attackId=e.pointerId;
-      }
       b.setPointerCapture(e.pointerId);
-      game.press(code === "attack" ? "down" : code);
+      if(code==="attack")attackEdge(e.pointerId,"down");
+      else game.press(code);
     };
     if (code === "attack") {
       b.title = "轻点挥剑 · 长按至充能后松开 · 飞行、滑翔或下落时轻点";
       b.onpointerup=b.onpointercancel=b.onlostpointercapture=(e)=>{
-        if(attackId!==e.pointerId)return;
-        attackId=-1;
-        game.press(e.type==="pointerup"?"up":"attackCancel");
+        attackEdge(e.pointerId,e.type==="pointerup"?"up":"attackCancel");
       };
     }
   }
@@ -816,13 +826,13 @@ async function boot() {
       e.preventDefault();
       settings();
     } else if (!lens && e.code === "KeyM") showMap();
-    else if (!lens && e.code === "KeyZ") game.press("down");
+    else if (!lens && e.code === "KeyZ") attackEdge("keyboard","down");
     else if (!lens && commands[e.code]) game.press(commands[e.code]);
     keys.add(e.code);
   };
   onkeyup = (e) => {
     if(rail?.keyEvent(e,false)){e.preventDefault();keys.delete(e.code);return;}
-    if (e.code === "KeyZ") game.press(!lens && !dialog.open ? "up" : "attackCancel");
+    if (e.code === "KeyZ") attackEdge("keyboard",!lens && !dialog.open ? "up" : "attackCancel");
     keys.delete(e.code);
   };
   onblur = releaseControls;
@@ -836,7 +846,7 @@ async function boot() {
     canvas.setPointerCapture(e.pointerId);
     pointers.set(e.pointerId, [e.clientX, e.clientY]);
     if (!lens&&!rail?.busy() && e.pointerType === "mouse" && e.button === 0)
-      game.press("down");
+      attackEdge("mouse","down");
     moved = false;
   };
   canvas.onpointermove = (e) => {
@@ -845,7 +855,10 @@ async function boot() {
     let dx = e.clientX - a[0],
       dy = e.clientY - a[1];
     moved = true;
-    if (e.pointerType === "mouse" && game.hold >= 0) game.press("attackCancel");
+    if (e.pointerType === "mouse" && attackOwner === "mouse") {
+      if (hypot(dx,dy) < 4) return; // displacement from press until drag commits
+      attackEdge("mouse","attackCancel");
+    }
     if (pointers.size > 1) {
       let b = [...pointers.values()].find((b) => b !== a)!;
       distance = clamp(
@@ -865,9 +878,13 @@ async function boot() {
   };
   canvas.onpointerup = canvas.onpointercancel = (e) => {
     if (!rail?.busy()&&e.pointerType === "mouse" && (e.button === 0 || e.type === "pointercancel"))
-      game.press(!lens && !moved && e.type === "pointerup" ? "up" : "attackCancel");
+      attackEdge("mouse", !lens && e.type === "pointerup" ? "up" : "attackCancel");
     pointers.delete(e.pointerId);
     if (!moved && document.body.classList.contains("hidden")) hide();
+  };
+  canvas.onlostpointercapture = (e) => {
+    if(e.pointerType==="mouse")attackEdge("mouse","attackCancel");
+    pointers.delete(e.pointerId);
   };
   let stick = el("stick");
   stick.onpointerdown = (e) => {

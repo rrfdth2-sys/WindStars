@@ -83,6 +83,12 @@ await withBrowser(
           out + "/" + name + ".jpg",
           Buffer.from(url.split(",")[1], "base64"),
         );
+      // Capture the composited frame as well, including the DOM prompts and controls.
+      if (name)
+        await page.screenshot({
+          path: out + "/" + name + "-ui.jpg",
+          quality: 93,
+        });
       console.log(name, JSON.stringify(d));
       return d;
     };
@@ -135,6 +141,47 @@ await withBrowser(
       page.evaluate((args) => (pad.axes = args), [x, y, a, 0]);
     const button = (i, pressed) =>
       page.evaluate(([i, p]) => (pad.buttons[i].pressed = p), [i, pressed]);
+    await page.keyboard.down("z");
+    await run(20);
+    await page.mouse.move(400, 190);
+    await page.mouse.down({ button: "right" });
+    await page.mouse.move(420, 190);
+    await page.mouse.move(400, 190);
+    await page.mouse.up({ button: "right" });
+    await button(2, true);
+    await run(3);
+    await button(2, false);
+    assert.equal((await run(6)).state, "charge");
+    await page.keyboard.up("z");
+    assert.equal((await run(2)).state, "heavy");
+    await warp(home);
+    await touch("touchStart", attack);
+    await run(21);
+    await page.keyboard.press("z");
+    assert.equal((await run(7)).state, "charge");
+    await lift();
+    assert.equal((await run(2)).state, "heavy");
+    await warp(home);
+    await page.mouse.down();
+    await page.mouse.move(402, 191);
+    await run(30);
+    await page.mouse.up();
+    assert.equal((await run(2)).state, "heavy");
+    await warp(home);
+    await page.mouse.down();
+    await run(18);
+    await page.mouse.move(422, 191);
+    await page.mouse.up();
+    const dragged = await run(3);
+    assert(
+      dragged.hold < 0 &&
+        dragged.queue === 0 &&
+        !dragged.state.startsWith("slash"),
+    );
+    console.log(
+      "PASS hold ownership across camera drag, touch, keyboard, mouse jitter and pad release",
+    );
+    await warp(home);
     await axes(0.04, -0.06);
     assert((await run(19)).speed < 0.001);
     await axes(0, -0.42);
