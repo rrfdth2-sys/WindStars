@@ -71,6 +71,11 @@ export function makeNativeTransferTravel(site:Site,world:R.World,physical:Native
  const evidence:MotionEvidence={continuousSteps:0,headChecks:0,shapeChecks:0,maxStepM:0,maxRemapM:0,lastFault:null,totalM:0};
  const at=(s:number)=>mapped?mapped.at(s-offsetS):origin;
  const base=site.lanes.common.lane,vehicles=new Set(v.c.map(c=>c.handle));
+ const riderIndex=role==="passenger"?1:0;
+ const readSeat=(actor:R.Collider,revision:number,requireDock=false)=>role==="passenger"?
+   physical.sealedCoachRider(actor,revision,requireDock):physical.sealedMineRider(actor,revision,requireDock);
+ const switchRiderBody=(actor:R.Collider,revision:number,on:boolean)=>role==="passenger"?
+   physical.setSealedCoachBodyKinematic(actor,revision,on):physical.setSealedMineBodyKinematic(actor,revision,on);
  const line:RailLine={id:v.role+"-transfer-lab",schema:"windstars.rail.gameplay.v1",gaugeM:1.06,maxGrade:.16,homeM:0,switchM:0,
    routes:{main:{...base,at,berthM:Number.MAX_SAFE_INTEGER,lengthM:Number.MAX_SAFE_INTEGER},siding:base}};
  const bodyAt=(part:typeof layout[number],s:number)=>{
@@ -83,20 +88,20 @@ export function makeNativeTransferTravel(site:Site,world:R.World,physical:Native
      // Read the real rider support before each movement probe. Own cabin
      // colliders are excluded only for this scoped proof; its full envelope,
      // including a seated torso above the side wall, is probed separately.
-     const seat=dockRoll?physical.sealedMineRider(dockRoll.actor,dockRoll.revision):null;
+     const seat=dockRoll?readSeat(dockRoll.actor,dockRoll.revision):null;
      if(dockRoll&&!seat?.torsoClear)return "seat-lease-lost";
      const external=(c:R.Collider)=>!vehicles.has(c.handle)&&!c.isSensor()&&c.isEnabled()&&
-       (!dockRoll||c.parent()?.handle!==v.group[0].handle)&&physical.physical.get(c.handle)?.group!=="steel";
-     const body=v.group[0],bodyP=body.translation(),bodyQ=body.rotation();
+       (!dockRoll||c.parent()?.handle!==v.group[riderIndex].handle)&&physical.physical.get(c.handle)?.group!=="steel";
+     const body=v.group[riderIndex],bodyP=body.translation(),bodyQ=body.rotation();
      const riderLocal=seat?new V(...seat.surface).add(new V(0,.50,0)).sub(new V(bodyP.x,bodyP.y,bodyP.z))
        .applyQuaternion(new T.Quaternion(bodyQ.x,bodyQ.y,bodyQ.z,bodyQ.w).invert()):null;
-     for(const p of layout){
+     for(const [part,p] of layout.entries()){
        const f=bodyAt(p,s);
        const shape=new R.Cuboid(p.L/2+.017,p.H/2+.012,p.W/2+.022);
        const obstacle=world.intersectionWithShape(f.center,f.q,shape,undefined,undefined,undefined,undefined,external);
        evidence.shapeChecks++;
        if(obstacle)return physical.physical.get(obstacle.handle)?.id??"unknown-physical-blocker";
-       if(riderLocal&&world.intersectionWithShape(riderLocal.clone().applyQuaternion(f.q).add(f.center),
+       if(riderLocal&&part===riderIndex&&world.intersectionWithShape(riderLocal.clone().applyQuaternion(f.q).add(f.center),
           f.q,new R.Capsule(.30,.225),undefined,undefined,undefined,undefined,external))return "rider-envelope-blocked";
        for(const axle of p.axles)for(const side of [-1,1]){
           const wheelAt=s+(p.offset+axle)*orientation;
@@ -130,18 +135,18 @@ export function makeNativeTransferTravel(site:Site,world:R.World,physical:Native
    }
    activeTo=to;grant=authorise;cart.input("power");
  }
- // Isolated mine-only commissioning movement, never a storage move or
+ // Isolated seated commissioning movement, never a storage move or
  // a route request. Physically remains within the existing common track
  // with every part/wheel and braking lookahead kept away from both throats.
  function beginDockRoll(actor:R.Collider,revision:number,external:()=>boolean,returning=false){
-   const q=cart.view(),anchor=site.contract.berths.mine.find(x=>x.zone==="platform")!;
-   if(role!=="mine"||current.id!==anchor.id||activeTo||dockRoll||q.v!==0||q.arm!=="brake"||
-      physical.openBoardingRole!=="mine"||!external())return false;
-   const from=dockM??anchor.sM,to=returning?anchor.sM:anchor.sM+.58;
+   const q=cart.view(),anchor=site.contract.berths[role].find(x=>x.zone==="platform")!;
+   if(current.id!==anchor.id||activeTo||dockRoll||q.v!==0||q.arm!=="brake"||
+      physical.openBoardingRole!==role||!external())return false;
+   const from=dockM??anchor.sM,to=returning?anchor.sM:anchor.sM+(role==="passenger"?.42:.58);
    if(returning?dockM===null||from<=to+.02:dockM!==null)return false;
-   const padding=model.cells[0].lengthM/2+1.25;
+   const padding=(role==="passenger"?model.halfLongM:model.cells[0].lengthM/2)+1.25;
    if(Math.min(from,to)<padding||Math.max(from,to)>base.lengthM-padding)return false;
-   const seat=physical.sealedMineRider(actor,revision,!returning);
+   const seat=readSeat(actor,revision,!returning);
    if(!seat?.torsoClear)return false;
    const sign=signOf(to-from),direction=base.at(from).tangent;
    const facing=new V(...compass).dot(new V(...direction));if(Math.abs(facing)<.9995)return false;
@@ -153,10 +158,14 @@ export function makeNativeTransferTravel(site:Site,world:R.World,physical:Native
    }};
    dockRoll={target:to,actor,revision,external};dockTripped=false;
    grant=(s)=>s>=q.s-.00001&&s<=q.s+L+.00001&&external()&&!dockTripped;
-   const pose=v.c[0].translation(),expected=bodyAt(layout[0],q.s).center;
-   if(expected.distanceTo(new V(pose.x,pose.y,pose.z))>.002||probe(q.s,q.s+L,"main").blockerId||
-        (!returning&&!physical.setSealedMineBodyKinematic(actor,revision,true))||
-        (returning&&v.group[0].bodyType()!==R.RigidBodyType.KinematicPositionBased)){
+   const badRemap=layout.some((p,i)=>{
+     const pose=v.c[i].translation(),expected=bodyAt(p,q.s),rot=v.c[i].rotation();
+     return expected.center.distanceTo(new V(pose.x,pose.y,pose.z))>.002||
+       role==="passenger"&&expected.q.angleTo(new T.Quaternion(rot.x,rot.y,rot.z,rot.w))>.005;
+   });
+   if(badRemap||probe(q.s,q.s+L,"main").blockerId||
+        (!returning&&!switchRiderBody(actor,revision,true))||
+        (returning&&v.group[riderIndex].bodyType()!==R.RigidBodyType.KinematicPositionBased)){
      ({offsetS,orientation,mapped,grant}=before);dockRoll=null;return false;
    }
    dockM=from;cart.input("power");return true;
@@ -164,7 +173,7 @@ export function makeNativeTransferTravel(site:Site,world:R.World,physical:Native
  const ZERO=1e-8;
  function step(h:number){
    if(!activeTo&&!dockRoll)return true;
-   if(dockRoll&&(!dockRoll.external()||!physical.sealedMineRider(dockRoll.actor,dockRoll.revision)?.torsoClear)){dockTripped=true;cart.input("emergency");}
+   if(dockRoll&&(!dockRoll.external()||!readSeat(dockRoll.actor,dockRoll.revision)?.torsoClear)){dockTripped=true;cart.input("emergency");}
    const before=cart.view();cart.step(h);const q=cart.view();
    evidence.totalM+=Math.abs(q.s-before.s);
    for(const [i,part] of layout.entries()){
@@ -190,8 +199,8 @@ export function makeNativeTransferTravel(site:Site,world:R.World,physical:Native
    return false;
  }
  function finishDockRoll(actor:R.Collider,revision:number){
-   const anchor=site.contract.berths.mine.find(x=>x.zone==="platform")!;
-   if(dockRoll||dockM!==anchor.sM||cart.view().v!==0||!physical.setSealedMineBodyKinematic(actor,revision,false))return false;
+   const anchor=site.contract.berths[role].find(x=>x.zone==="platform")!;
+   if(dockRoll||dockM!==anchor.sM||cart.view().v!==0||!switchRiderBody(actor,revision,false))return false;
    dockM=null;return true;
  }
  return {cart,begin,step,beginDockRoll,finishDockRoll,dockRollActive:()=>!!dockRoll,stop:()=>cart.input("brake"),evidence,at,point:()=>at(cart.view().s),
