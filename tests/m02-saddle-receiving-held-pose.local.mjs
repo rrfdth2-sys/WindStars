@@ -13,6 +13,7 @@ import * as T from "three";
 const [disk,web,out,parkReceipt]=process.argv.slice(2).map(x=>resolve(x));assert(disk&&web&&out&&parkReceipt);
 const liveReceiver=process.env.WS_M02_SADDLE_LIVE_RECEIVER==="1";
 const holdReceiver=liveReceiver&&process.env.WS_M02_SADDLE_HOLD_RECEIVER==="1";
+const meet=holdReceiver&&process.env.WS_M02_SADDLE_SOUTH_APPROACH==="1";
 const nodes=[];
 const hash=b=>createHash("sha256").update(b).digest("hex"),docs=JSON.parse(read(disk));
 assert.equal(hash(read(disk)),"5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4");
@@ -401,7 +402,63 @@ try{
      }
      closureReading=false;assert(!held.release());closureReading=true;
      simulatedClear=false;assert(!held.valid()&&!h.board(),"failed witness invalidates eligibility, not the parking lock");
-     simulatedClear=true;assert(held.release()&&!held.valid()&&!held.release());
+     simulatedClear=true;
+     if(meet){
+       const tide=JSON.parse(read("studio/examples/m02/tide-ledge.route.json")).construction.stops.find(p=>p.id==="m02.tide-ledge.b");
+       assert(tide,"original Tide Hall fixture");
+       // Test-only pedestrian starting stance. The two trains never move except
+       // through their original drivers. This is not a player transfer claim.
+       game.p.set(...tide.platform.center).y+=.058;phys.warp(game.p);h.updateUI();
+       assert.equal(canvas.dataset.m02DualActive,"m02.ridge-tide");
+       assert(h.board());
+       for(let i=0;i<120&&!h.mounted();i++)step();
+       const info=()=>({
+         s:+canvas.dataset.m02RailS,v:+canvas.dataset.m02Speed,phase:canvas.dataset.m02RidePhase,
+         station:canvas.dataset.m02Station,blocker:canvas.dataset.m02Blocker,
+         lift:JSON.parse(canvas.dataset.m02LiftRide??"null"),points:JSON.parse(canvas.dataset.m02TideSwitch??"null"),
+         proof:JSON.parse(canvas.dataset.m02TideProofs??"null"),xyz:canvas.dataset.m02Cart?.split(",").map(Number)
+       });
+       let allTicks=0;
+       const proofHold=()=>{
+         assert(closures()&&held.valid());
+         assert.deepEqual(silver(stock()),silver(atHold));
+         assert.deepEqual(body.translation(),heldBody);
+       };
+       const until=(label,done,limit=26000)=>{
+         for(let j=0;j<=limit;j++){
+           const state=info();
+           if(done(state)){proofHold();console.log(label,JSON.stringify({s:state.s,v:state.v,ticks:allTicks}));return state;}
+           assert(!state.blocker,label+" "+JSON.stringify(state));
+           if(j%120===0)proofHold();
+           assert(j<limit,label+" "+JSON.stringify(state));
+           assert(h.tick(dt));h.draw(1);h.restoreHero();h.updateUI();allTicks++;
+         }
+         throw Error("unreachable");
+       };
+       const close=(a,b)=>Math.abs(a-b)<.00002;
+       const forward=(label,done,limit)=>{
+         assert(h.keyEvent({code:"ArrowUp",repeat:false},true));
+         try{return until(label,done,limit);}finally{h.keyEvent({code:"ArrowUp",repeat:false},false);}
+       };
+       const signal=forward("retained lower signal",q=>close(q.s,mine.signal)&&q.v===0);
+       for(let i=0;i<12;i++){assert(h.tick(dt));h.draw(1);h.restoreHero();h.updateUI();allTicks++;}
+       const west=nodes.find(n=>n.dataset.m02Shaft==="west"&&!n.hidden);assert(west);west.click();h.updateUI();console.log("west request",JSON.stringify(info().points));
+       assert(info().points?.pending==="west"||info().points?.selected==="west","west command did not arm on the first real brake-held frame");
+       const westLock=until("west tongue locked",q=>q.points?.authorized&&q.points.real.locked==="west"&&q.points.real.proved,720);
+         assert(westLock.points.real.seated==="west"&&westLock.points.real.locked==="west"&&
+           !westLock.points.real.occupied&&!westLock.points.real.moving);
+         assert.equal(westLock.v,0);
+         assert.deepEqual(stock().find(row=>row[0]==="m02.jade-mirror.intertie.passage"),
+           atHold.find(row=>row[0]==="m02.jade-mirror.intertie.passage"));
+         live.south={status:"PASS_NATIVE_TIDE_TURNOUT_WITH_SILVER_HELD",sameVehicle:mine.id,
+           signal:signal.s,travelM:signal.s-mine.home,westProof:westLock.points.real,allTicks,
+           speedMps:westLock.v,retainedSouthCap:true,silverStayedParked:true,routeGrant:false,
+           notRun:["same-session loaded ascent","Saddle berth approach","crossover","Android"]};
+       assert.deepEqual([...old.data].slice(0,saved.length),saved);
+       assert(held.release()&&!held.valid()&&!held.release());
+       live.custody={status:"PASS_NATIVE_ORIGINAL_RECEIVER_HELD_DURING_SOUTH_APPROACH",validationReads,sameCollider:true,routeGrant:false,capsOpened:false};
+     }else{
+     assert(held.release()&&!held.valid()&&!held.release());
      h.updateUI();
      assert.equal(canvas.dataset.m02DualActive,title);
      assert(h.board(),"normal service controls are restored only after explicit safe release");
@@ -410,6 +467,7 @@ try{
        heldPhysicsTicks:30,heldArclengthM:atHold.find(s=>s[0]===title)[1],heldSpeedMps:0,
        sameCollider:true,boardingAndDriveDenied:true,releaseAfterClosedWitness:true,normalBoardingRestored:true,
        routeGrant:false,capsOpened:false};
+     }
    }
  }
  const stationGeometry={status:"MEASURED_PARKED_POSE_CLEAR_GEOMETRY_ONLY",parkReceiptSHA:hash(read(parkReceipt)),

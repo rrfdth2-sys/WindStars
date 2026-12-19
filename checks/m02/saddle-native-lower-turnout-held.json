@@ -1,0 +1,38 @@
+{
+  "status": "PASS_NATIVE_TIDE_TURNOUT_WITH_SILVER_HELD",
+  "scope": "Co-installed native map with two original cars checked concurrently. Test starts the same pedestrian at Tide Hall; this is not a completed transfer. Only the existing lower turnout opened, not the Saddle cap or an inter-service route.",
+  "south": {
+    "status": "PASS_NATIVE_TIDE_TURNOUT_WITH_SILVER_HELD",
+    "sameVehicle": "m02.ridge-tide.loaded",
+    "signal": 2.55,
+    "travelM": 0.7499999999999991,
+    "westProof": {
+      "moving": false,
+      "locked": "west",
+      "seated": "west",
+      "occupied": false,
+      "proved": true
+    },
+    "allTicks": 213,
+    "speedMps": 0,
+    "retainedSouthCap": true,
+    "silverStayedParked": true,
+    "routeGrant": false,
+    "notRun": [
+      "same-session loaded ascent",
+      "Saddle berth approach",
+      "crossover",
+      "Android"
+    ]
+  },
+  "silver": {
+    "status": "PASS_NATIVE_ORIGINAL_RECEIVER_HELD_DURING_SOUTH_APPROACH",
+    "validationReads": 38,
+    "sameCollider": true,
+    "routeGrant": false,
+    "capsOpened": false
+  },
+  "retainedPhysicalCap": "m02.ridge-link.saddle.limit",
+  "addedOperationalTrackM": 0,
+  "android": "NOT RUN"
+}
