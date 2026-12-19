@@ -454,6 +454,29 @@ try{
            signal:signal.s,travelM:signal.s-mine.home,westProof:westLock.points.real,allTicks,
            speedMps:westLock.v,retainedSouthCap:true,silverStayedParked:true,routeGrant:false,
            notRun:["same-session loaded ascent","Saddle berth approach","crossover","Android"]};
+       if(process.env.WS_M02_SADDLE_PROBE_DEPARTURE==="1"){
+         const start=info(), samples=[];
+         assert(h.mounted()&&h.keyEvent({code:"ArrowUp",repeat:false},true));
+         try{
+           for(let j=0;j<=360;j++){
+             const q=info();
+             if(j%30===0||q.blocker||j===360||q.s>=start.s+5){
+               const sample={tick:j,s:q.s,v:q.v,phase:q.phase,blocker:q.blocker??null,lift:q.lift,points:q.points,fixed:q.proof?.fixed};
+               samples.push(sample);console.log("departure",JSON.stringify(sample));proofHold();
+             }
+             if(q.blocker||q.s>=start.s+5||j===360)break;
+             assert(h.tick(dt));h.draw(1);h.restoreHero();h.updateUI();allTicks++;
+           }
+         }finally{h.keyEvent({code:"ArrowUp",repeat:false},false);}
+         const end=info();
+         h.pauseManual();
+         let brakeTicks=0;
+         while(info().v!==0&&brakeTicks<360){assert(h.tick(dt));h.draw(1);h.restoreHero();h.updateUI();brakeTicks++;}
+         const stopped=info();proofHold();
+         console.log("departure stop",JSON.stringify({s:stopped.s,v:stopped.v,brakeTicks}));
+         live.south.departure={status:end.s>=start.s+5&&stopped.v===0?"PASS_NATIVE_FIRST_LOWER_WEST_APPROACH":"HOLD_NATIVE_FIRST_LOWER_WEST_APPROACH",
+           from:start.s,to:end.s,afterBrake:stopped.s,brakeTicks,finalSpeed:stopped.v,samples};
+       }
        assert.deepEqual([...old.data].slice(0,saved.length),saved);
        assert(held.release()&&!held.valid()&&!held.release());
        live.custody={status:"PASS_NATIVE_ORIGINAL_RECEIVER_HELD_DURING_SOUTH_APPROACH",validationReads,sameCollider:true,routeGrant:false,capsOpened:false};
