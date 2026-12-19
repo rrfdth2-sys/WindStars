@@ -26,5 +26,6 @@ if(process.env.WS_M02_UNIFIED_YARD_SEAT_OPTIN==="1")env.WS_M02_UNIFIED_YARD_SEAT
 const receiver=process.env.WS_M02_YARD_SHAFT_CLOSED_RECEIVER_OPTIN??"";
 assert(["","1"].includes(receiver),"Invalid closed shaft receiver option");
 if(receiver)env.WS_M02_YARD_SHAFT_CLOSED_RECEIVER_OPTIN=receiver;
+if(process.env.WS_M02_YARD_SAFE_RELOAD_OPTIN==="1")env.WS_M02_YARD_SAFE_RELOAD_OPTIN="1";
 const run=spawnSync(process.execPath,["tools/m02-world-preview.mjs",field,out],{env,stdio:"inherit"});
 assert.equal(run.status,0,"M02 unified private Web build failed");

@@ -35,6 +35,7 @@ export async function openM02WorldRail(host:Parameters<typeof creekwind>[0]){
     if(yard){const dispatch=yard.mount({...host,busy:state.busy,uiAvailable:host.uiAvailable??(()=>true)});
       yardSeatBusy=dispatch.busy;
       return {...state,busy:()=>dispatch.busy()||state.busy(),mounted:()=>dispatch.busy()||state.mounted(),
+        yardTransferSaveTarget:dispatch.yardTransferSaveTarget,
         board:()=>!dispatch.busy()&&state.board(),tick:(dt:number)=>dispatch.tick(dt)||state.tick(dt),
         draw:(alpha:number)=>{state.draw(alpha);dispatch.draw();},restoreHero:()=>{state.restoreHero();dispatch.restoreHero();}};
     }

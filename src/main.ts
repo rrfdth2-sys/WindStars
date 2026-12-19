@@ -205,7 +205,7 @@ async function boot() {
   hapticsToggle.disabled = !android && typeof navigator.vibrate !== "function";
   const game = new Adventure(scene, phys, zone, toast,
     actionHaptics(() => hapticsToggle.checked && !hapticsToggle.disabled));
-  let rail:Pick<Awaited<ReturnType<typeof mountWorldRail>>,"board"|"busy"|"mounted"|"tick"|"draw"|"restoreHero"|"updateUI"|"keyEvent"|"pauseManual"> & {liveLayer?:()=>Layer|null}|undefined;
+  let rail:Pick<Awaited<ReturnType<typeof mountWorldRail>>,"board"|"busy"|"mounted"|"tick"|"draw"|"restoreHero"|"updateUI"|"keyEvent"|"pauseManual"> & {liveLayer?:()=>Layer|null;yardTransferSaveTarget?:()=>InstanceType<typeof V>|null|undefined}|undefined;
   game.localUse = () => {
     if(rail?.busy())return true;
     if(rail?.board())return true;
@@ -271,7 +271,12 @@ async function boot() {
       shake: input("shake").checked,
       blur: input("blur").checked,
     });
-    if (
+    // Only the closed, isolated yard can override its own transient
+    // position. Never alter the old-save namespace or the restore guard.
+    const yardSave = copy && import.meta.env.VITE_WS_M02_YARD_SAFE_RELOAD==="1"
+      ? rail?.yardTransferSaveTarget?.() : undefined;
+    if (yardSave) book.data.position = world.locate(yardSave,yaw);
+    else if (yardSave===undefined &&
       !rail?.busy()&&
       (!game.air || phys.carriers.some((c) => c.supported(p))) &&
       (!game.swim || pool(p)) &&

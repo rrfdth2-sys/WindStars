@@ -94,6 +94,7 @@ export async function prepareUnifiedYard(){
   const ui=document.createElement("section");ui.id="m02-unified-yard-controls";
   ui.style.cssText="position:fixed;left:12px;top:14%;z-index:5;max-width:190px;background:#182938;color:#fff;padding:8px";
   ui.innerHTML='<div>银岭换乘站 · 测试</div><output></output><br><button data-yard="call" style="min-height:44px">召车</button> <button data-yard="park" style="min-height:44px">退储</button> <button data-yard="stop" style="min-height:44px">停止</button>';
+  const recoveryTrial=closedReceiver&&import.meta.env.VITE_WS_M02_YARD_SAFE_RELOAD==="1";
   const seatTrial=benchTrial&&import.meta.env.VITE_WS_M02_UNIFIED_YARD_SEAT==="1";
   if(seatTrial){
   Object.assign(ui.style,{left:"auto",right:"12px",top:"8px"});
@@ -109,6 +110,25 @@ export async function prepareUnifiedYard(){
   const canDeploy=()=>dockTrial&&readyToDock&&!plate&&!pending&&!authorized&&host.uiAvailable()&&safeFloor()&&
    drives.mine.current().zone==="platform"&&!drives.mine.target()&&drives.mine.cart.view().v===0&&
    drives.mine.cart.view().arm==="brake"&&rig.travel.mine.stationary;
+  const deckRead=(p:T.Vector3)=>host.phys.world.castRayAndGetNormal(
+    new R.Ray(p.clone().add(new T.Vector3(0,.21,0)),{x:0,y:-1,z:0}),.30,true,
+    undefined,undefined,undefined,undefined,c=>rig.physical.get(c.handle)?.group==="deck"&&c.isEnabled()&&!c.isSensor());
+  const floorWitness=(p:T.Vector3)=>{
+    const h=deckRead(p);
+    return h&&h.normal.y>=.96?{feet:p.toArray(),support:rig.physical.get(h.collider.handle)!.id,
+      gapM:h.timeOfImpact-.21,normalY:h.normal.y,dry:!waters.sample(p,0)}:null;
+  };
+  function yardTransferSaveTarget():T.Vector3|null|undefined{
+    if(!recoveryTrial||!plate)return undefined;
+    const p=host.game.p;
+    // Once the player has left the boarding area, ordinary walking saves
+    // retain their normal location even if an unused plate remains down.
+    if(!passenger.busy()&&(p.distanceTo(plate.sill)>2.5||Math.abs(p.y-plate.sill.y)>1.05))return undefined;
+    const anchor=new T.Vector3(...site.deck.center).add(new T.Vector3(0,.015,0));
+    const witness=floorWitness(anchor);
+    if(!witness||!witness.dry||witness.gapM<-.015||witness.gapM>.05||!host.phys.canStand(anchor))return null;
+    return anchor;
+  }
   const readBench=()=>benchTrial?rig.mineBenchReadback(host.phys.capsule):null;
   const canSit=()=>seatTrial&&!!plate&&!host.busy()&&host.uiAvailable()&&mineFixed()&&
     drives.mine.cart.view().v===0&&rig.mineCabinFooting(host.game.p,host.phys.capsule);
@@ -183,6 +203,7 @@ export async function prepareUnifiedYard(){
    const q=mine.cart.view();
    host.canvas.dataset.m02UnifiedYard=JSON.stringify({status:cmd.kind,originalStation:site.deck.center,grounded:safeFloor(),v:q.v,s:q.s,
     mine:{id:site.contract.vehicles.mine,berth:mine.current().id,moving:!!mine.target(),xyz:mine.point().position},passenger:{id:site.contract.vehicles.passenger,xyz:drives.passenger.point().position},occupiedAvatar:passenger.busy(),routeGrant:false,
+    ...(recoveryTrial?{recovery:{landing:host.phys.grounded&&host.phys.capsule.isEnabled()?floorWitness(host.game.p):null}}:{}),
     ...(closedReceiver?{receiver:{closed:true,donorMounted:!!rig.points.donor,bufferEnabled:rig.receiverBuffer?.isEnabled()===true,
       bufferSolid:rig.receiverBuffer?.isSensor()===false,authority:false}}:{}),
     ...(dockTrial?{dock:{open:!!plate,bodyFixed:mineFixed(),physicalPlate:!!plate?.c.isEnabled(),
@@ -191,6 +212,6 @@ export async function prepareUnifiedYard(){
       bench:readBench(),...(seatTrial?{seat:passenger.view()}:{}),
       cabinFooting:!host.busy()&&host.phys.grounded&&rig.mineCabinFooting(host.game.p,host.phys.capsule)}}:{})});
   }
-  return {tick:(dt:number)=>{tick(dt);return passenger.tick(dt);},busy:passenger.busy,draw:passenger.draw,restoreHero:passenger.restoreHero};
+  return {yardTransferSaveTarget,tick:(dt:number)=>{tick(dt);return passenger.tick(dt);},busy:passenger.busy,draw:passenger.draw,restoreHero:passenger.restoreHero};
  }};
 }
