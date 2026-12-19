@@ -1,3 +1,4 @@
+import type {Physics} from "../physics";
 import {Euler,Quaternion,Vector3,MathUtils} from "three";
 import {clamp,PI} from "../land";
 import {ease,Pose} from "./pose";
@@ -62,12 +63,21 @@ export class ActionPose{
  private rot=new Quaternion();
  private angles=new Euler();
  private direction=new Vector3();
+ private centre=new Vector3();
+ private close=0;
  weight=0; spin=0; hip=0; sink=0; shift=0; step=0; pivot=0;
- update(m:MotionSample,action:string,dt:number){
+ update(m:MotionSample,action:string,dt:number,root:import("three").Group,phys:Physics){
   const track=tracks[action],t=m.age;
+  if(!m.draw&&!this.weight){this.close=0;return;}
+  // At a wall, tuck the arm before the palm can cross the surface.
+  this.centre.copy(root.position);this.centre.y+=1.12;
+  this.direction.set(0,0,-1).applyQuaternion(root.quaternion);
+  const reach=phys.ray(this.centre,this.direction,1.15);
+  const close=ease((1.15-reach)/.48);
+  this.close=Math.max(close,MathUtils.damp(this.close,close,18,dt));
   const fade=track?1:0;
   if(track)interpolate(track,t,this.next);
-  else this.next.splice(0,ready.length,...ready);
+  else for(let i=1;i<ready.length;i++)this.next[i]=ready[i];
   const u=1-Math.exp(-dt*(fade?48:12));
   for(let i=1;i<ready.length;i++)this.value[i]=MathUtils.lerp(this.value[i],this.next[i],u);
   this.weight=ease(m.draw);
@@ -90,6 +100,14 @@ export class ActionPose{
   r.rotate("hand-1",w,.06,0,-.13);
   r.orient("arm1",w,this.rot.setFromEuler(this.angles.set(arm,reach,open,"YXZ")));
   r.rotate("fore1",w,bend);
+  if(this.close){
+    const tuck=this.close*w;
+    // Keep the wrist outside the torso and bend the elbow, preserving
+    // the sampled pelvis, legs and free arm. No capsule translation.
+    r.rotate("chest",tuck,-.04,twist*.31,0);
+    r.orient("arm1",tuck,this.rot.setFromEuler(this.angles.set(.13+arm*.13,-.5,.49,"YXZ")));
+    r.rotate("fore1",tuck,.85+.18*bend);
+  }
   // Aim the fixed grip through the wrist. The wrist cannot turn the blade
   // independently of the hand or compensate for an entire missed body turn.
   const q=this.rot.copy(r.get("pelvis").quaternion).multiply(r.get("chest").quaternion)

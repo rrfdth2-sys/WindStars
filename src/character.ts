@@ -357,7 +357,7 @@ export class Character {
         0.092 * sin(t * 3 + s),
       );
     }
-    this.attacks.update(sample,action,dt);
+    this.attacks.update(sample,action,dt,this.root,phys);
     this.ground.apply(
       this.pose,
       this.root,

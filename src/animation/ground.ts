@@ -59,7 +59,8 @@ export class GroundPose {
       ? clamp(m.impact / 13, 0.32, 1) *
         sin(PI * ease(m.age / (action === "hard" ? 0.54 : 0.34)) ** 0.62)
       : 0;
-    const brake = action === "brake" ? sin(PI * clamp(m.age / 0.32)) : 0;
+    const twist=action==="turn"?sin(PI*clamp(m.age/.19)):0;
+    const brake = action === "brake" ? sin(PI * clamp(m.age / 0.225)) : 0;
     const lean = clamp(
       0.21 * speed + 0.009 * m.acceleration + 0.26 * m.slope + 0.19 * m.lift,
       -0.26,
@@ -179,7 +180,7 @@ export class GroundPose {
         move * 0.037 -
         bounce -
         0.268 * crouch -
-        0.101 * brake -
+        0.101 * brake - .075 * twist -
         0.064 * m.lift - pose.sink,
       w,
     );
@@ -188,7 +189,7 @@ export class GroundPose {
       w,
       -lean - 0.48 * crouch - 0.19 * brake + 0.014 * sin(m.age * 3),
       0.16 * move * cos(phase) + m.turn * 0.038,
-      bank,
+      bank-.08*twist*Math.sign(m.turn),
     );
     rig.rotate(
       "head",

@@ -811,3 +811,13 @@ body.m02-riding #touch,body.m02-riding #skills,body.m02-riding #context {display
 #m02-rail-controls [data-m02-cruise][hidden] {display:none}
 #m02-rail-controls [data-m02-cruise]:not([hidden]) {padding:5px;border-radius:9px;background:#112435e8;max-width:min(90vw,590px)}
 #m02-rail-controls [data-m02-cruise] output {flex-basis:100%;min-height:18px}
+
+#charge-meter {
+  position:absolute;left:50%;bottom:23%;transform:translateX(-50%);
+  font-size:14px;letter-spacing:.1em;color:#fff6d9;background:#14273dde;
+  border-radius:6px;padding:5px 15px 8px;pointer-events:none;overflow:hidden;
+}
+#charge-meter::after {
+  content:"";position:absolute;bottom:0;left:0;width:100%;height:3px;
+  transform-origin:left;transform:scaleX(var(--charge));background:#ffda82;
+}

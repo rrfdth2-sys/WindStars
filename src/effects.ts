@@ -1,3 +1,4 @@
+import { beat } from "./animation/beats";
 import * as T from "three";
 import { group, mesh, glow, V } from "./art";
 import { PI, cos, sin, clamp } from "./land";
@@ -105,7 +106,7 @@ export class Effects {
   traceBlade(bone:T.Object3D,name:string,t:number,dt:number){
     if(!dt)return;
     const skill=name==="heavy",drop=name==="plunge";
-    const center=skill?.39:drop?.25:[0,.233,.233,.266,.433][Number(name.at(-1))];
+    const center=skill?.39:drop?.25:(beat(name)?.contact??0);
     const active=(drop ? t > .035 && t < .52 :
       (skill || name.startsWith("slash")) && Math.abs(t-center)<(skill?.21:.158));
     if(this.prior!==name||dt>.1)this.count=0;

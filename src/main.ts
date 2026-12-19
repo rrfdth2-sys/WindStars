@@ -1,3 +1,4 @@
+import { gain, followHeading, StandardPad } from "./controls";
 import { shieldBanks } from "./cartography/water/bank-roots";
 import { allowedStep, LEGACY_EDGE } from "./cartography/exterior";
 import { exteriors, trialSettings, trialStart } from "./cartography/active";
@@ -220,7 +221,7 @@ async function boot() {
     rail=await railEntry.openM02WorldRail({
       scene,phys,game,hero,canvas,save,toast,uiAvailable:()=>!dialog.open&&!lens,
       dryRail:()=>railWeatherReady&&[0,1].includes(select("weather").selectedIndex),
-      clearFootInput:()=>{keys.clear();stickX=stickY=0;up=down=false;game.queue.length=0;},
+      clearFootInput:()=>{releaseControls();game.resetFootActions();},
       seatedPhysics:(q,time)=>phys.tickSeatedRail(q,time),
       releasePhysics:q=>phys.finishSeatedRail(q)
     });
@@ -452,18 +453,13 @@ async function boot() {
   addEventListener("ws-export", (e) => toast((e as CustomEvent).detail));
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) save();
-    keys.clear();
-    up = down = false;
-    stickX = stickY = 0;
+    releaseControls();
     acc = 0;
     last = performance.now();
   });
   function showMap(mode:"navigate"|"travel"|"index" = "navigate", initial?:Layer, inspectId?:string, travelItem?:AtlasItem) {
     if(rail?.busy())rail.pauseManual();
-    game.press("attackCancel");
-    keys.clear();
-    stickX=stickY=0;
-    up=down=false;
+    releaseControls();
     el("options").hidden = true;
     el("journey").hidden = false;
     const current = world.layer(p);
@@ -690,8 +686,7 @@ async function boot() {
     if(!dialog.open) dialog.showModal();
   }
   function settings() {
-    game.press("attackCancel");
-    keys.clear();
+    releaseControls();
     el("options").hidden = false;
     el("journey").hidden = true;
     el("layerNav").hidden = el("wayControls").hidden = true;
@@ -721,6 +716,7 @@ async function boot() {
   };
   input("sun").oninput = () => (hour = +input("sun").value);
   function photo() {
+    releaseControls();
     lens = !lens;
     document.body.classList.toggle("lens", lens);
     free.copy(camera.position);
@@ -763,26 +759,51 @@ async function boot() {
     KeyX: "dodge",
     Space: "jump",
   };
+  let stickId=-1,attackId=-1,heading=0,directed=false;
+  const trainKey=(code:string,pressed:boolean)=>rail?.keyEvent(new KeyboardEvent(pressed?"keydown":"keyup",{code}),pressed);
+  const pad=new StandardPad(code=>{
+    if(code==="F"&&rail?.busy())trainKey("KeyF",true);
+    else game.press(code);
+  },(sign,p)=>trainKey(sign>0?"ArrowUp":"ArrowDown",p));
+  function centerStick(){
+    stickId=-1;
+    stickX=stickY=0;
+    el("stick").firstElementChild?.removeAttribute("style");
+  }
+  function releaseControls(){
+    keys.clear();
+    up=down=directed=false;
+    centerStick();
+    attackId=-1;
+    pointers.clear();
+    pad.clear();
+    game.press("attackCancel");
+    game.queue.length=0;
+  }
   for (let code of ["E", "Q", "R", "F", "dodge", "attack"]) {
     const b = el(code);
     b.onpointerdown = (e) => {
-      if(rail?.busy())return;
+      if(rail?.busy()||dialog.open||lens)return;
+      if(code==="attack"){
+        if(attackId!==-1)return;
+        attackId=e.pointerId;
+      }
       b.setPointerCapture(e.pointerId);
       game.press(code === "attack" ? "down" : code);
     };
     if (code === "attack") {
       b.title = "轻点挥剑 · 长按至充能后松开 · 飞行、滑翔或下落时轻点";
-      b.onpointerup = () => game.press("up");
-      b.onpointercancel = () => game.press("attackCancel");
-      b.onlostpointercapture = () => {
-        if (game.hold >= 0) game.press("attackCancel");
+      b.onpointerup=b.onpointercancel=b.onlostpointercapture=(e)=>{
+        if(attackId!==e.pointerId)return;
+        attackId=-1;
+        game.press(e.type==="pointerup"?"up":"attackCancel");
       };
     }
   }
   onkeydown = (e) => {
     start();
     if(rail?.keyEvent(e,true)){e.preventDefault();return;}
-    if (e.repeat || dialog.open) return;
+    if (e.repeat || dialog.open || (rail?.busy()&&e.code==="KeyX")) return;
     if (
       e.code === "KeyH" ||
       (document.body.classList.contains("hidden") && e.code === "Escape")
@@ -804,12 +825,7 @@ async function boot() {
     if (e.code === "KeyZ") game.press(!lens && !dialog.open ? "up" : "attackCancel");
     keys.delete(e.code);
   };
-  onblur = () => {
-    keys.clear();
-    game.press("attackCancel");
-    stickX = stickY = 0;
-    up = down = false;
-  };
+  onblur = releaseControls;
   window.addEventListener("pointerdown", start);
   canvas.oncontextmenu = (e) => e.preventDefault();
   canvas.onwheel = (e) =>
@@ -855,31 +871,33 @@ async function boot() {
   };
   let stick = el("stick");
   stick.onpointerdown = (e) => {
+    if(rail?.busy()||stickId>=0||dialog.open)return;
+    stickId=e.pointerId;
     stick.setPointerCapture(e.pointerId);
     moveStick(e);
   };
   function moveStick(e: PointerEvent) {
-    if (!stick.hasPointerCapture(e.pointerId)) return;
-    let b = stick.getBoundingClientRect(),
-      x = e.clientX - b.x - 55,
-      y = e.clientY - b.y - 55,
-      r = Math.max(39, hypot(x, y));
-    stickX = x / r;
-    stickY = -y / r;
+    if(e.pointerId!==stickId||!stick.hasPointerCapture(e.pointerId))return;
+    const rect=stick.getBoundingClientRect();
+    const x=(e.clientX-rect.left-rect.width*.5)/(rect.width*.355);
+    const y=(e.clientY-rect.top-rect.height*.5)/(rect.height*.355);
+    const k=gain(x,y,.12);
+    stickX=x*k;stickY=-y*k;
     (stick.firstChild as HTMLElement).style.transform =
       "translate(" + stickX * 39 + "px," + -stickY * 39 + "px)";
   }
   stick.onpointermove = moveStick;
-  stick.onlostpointercapture = () => {
-    stickX = stickY = 0;
-    (stick.firstChild as HTMLElement).style.transform = "";
+  stick.onpointerup=stick.onpointercancel=stick.onlostpointercapture=e=>{
+    if(e.pointerId===stickId)centerStick();
   };
   el("jump").onpointerdown = (e) => {
+    if(rail?.busy())return;
     el("jump").setPointerCapture(e.pointerId);
     up = true;
     if (!lens) game.press("jump");
   };
   el("run").onpointerdown = (e) => {
+    if(rail?.busy())return;
     el("run").setPointerCapture(e.pointerId);
     down = true;
   };
@@ -888,12 +906,15 @@ async function boot() {
   const key = (s: string) => Number(keys.has(s)),
     dir = new V();
   function simulate(dt: number) {
-    let x = key("KeyD") - key("KeyA") + stickX,
-      z = key("KeyW") - key("KeyS") + stickY;
-    dir
-      .set(x * cos(yaw) + z * sin(yaw), 0, x * sin(yaw) - z * cos(yaw))
-      .clampLength(0, 1);
-    let run = !!(down || key("ShiftLeft") || key("ShiftRight"));
+    pad.sample(!!rail?.busy(),lens);
+    yaw+=pad.look*dt*2.7;
+    pitch=clamp(pitch+pad.tilt*dt*1.86,-1.32,1.39);
+    const x=key("KeyD")-key("KeyA")+stickX+pad.x;
+    const z=key("KeyW")-key("KeyS")+stickY+pad.z;
+    heading=directed?followHeading(heading,yaw,dt):yaw;
+    directed=!!(x||z);
+    dir.set(x*cos(heading)+z*sin(heading),0,x*sin(heading)-z*cos(heading)).clampLength(0,1);
+    const run=!!(down||pad.run||key("ShiftLeft")||key("ShiftRight"));
     if (key("ControlLeft")) dir.multiplyScalar(0.56);
     if (lens) {
       if(exteriors.length){
@@ -913,7 +934,7 @@ async function boot() {
       return;
     }
     const transported=rail?.tick(dt);
-    if(!transported)game.tick(dir, run, up || !!key("Space"), yaw);
+    if(!transported)game.tick(dir, run, up || pad.up || !!key("Space"), heading);
     world.tick(p);
     school.tick(dt,p,quality);
     if (zone.opened && record(book.data.visits, gateId)) save();
@@ -1150,6 +1171,11 @@ async function boot() {
     );
     const swordButton = el("attack");
     const chargeReady = game.chargeProgress >= 1;
+    const meter=el("charge-meter");
+    const label=game.chargeProgress>.16?(chargeReady?"松开释放":"蓄力"):game.feedback;
+    if(meter.textContent!==label)meter.textContent=label;
+    meter.hidden=!label||!!rail?.busy()||lens;
+    if(label)meter.style.setProperty("--charge",String(game.chargeProgress));
     if (swordButton.classList.contains("sword-ready") !== chargeReady)
       swordButton.classList.toggle("sword-ready", chargeReady);
     game.fx.traceBlade(hero.bone("blade"),game.anim,game.motion.age,dialog.open?0:dt);

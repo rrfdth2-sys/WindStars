@@ -1,0 +1,211 @@
+import { manual, withBrowser } from "./browser.mjs";
+import { mkdirSync, writeFileSync } from "node:fs";
+import assert from "node:assert/strict";
+const out = process.env.OUT || "v03-shots/c03-review";
+mkdirSync(out, { recursive: true });
+const final = !!process.env.FINAL,
+  model = !!process.env.MODEL;
+await withBrowser(
+  async (page, ctx) => {
+    await manual(page);
+    await page.addInitScript(() => {
+      let seed = 409;
+      Math.random = () =>
+        (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296;
+    });
+    await page.goto("/", { timeout: 240000 });
+    await page.waitForFunction(() => window.tick && window.debug, null, {
+      timeout: 180000,
+    });
+    const client = await ctx.newCDPSession(page);
+    const box = await page.locator("#stick").boundingBox();
+    const pt = (dx, dy, id = 1) => ({
+      x: box.x + box.width / 2 + dx,
+      y: box.y + box.height / 2 + dy,
+      id,
+    });
+    const touch = (type, ...touchPoints) =>
+      client.send("Input.dispatchTouchEvent", { type, touchPoints });
+    const start = (y = -39, x = 0) => touch("touchStart", pt(x, y)),
+      release = () => touch("touchEnd");
+    await page.evaluate(async () => {
+      const { hero, scene, renderer, camera, game: g, phys } = debug;
+      document.querySelector("#adaptive").checked = document.querySelector(
+        "#flow",
+      ).checked = false;
+      const { lane } = await import("/tests/c03-lane.ts");
+      lane(scene, phys);
+      const render = renderer.render.bind(renderer);
+      renderer.render = (s, c) => {
+        if (s === scene && c === camera && window.view) {
+          const [dx, dy, dz, focus] = window.view;
+          const { x, y, z } = hero.root.position;
+          c.position.set(x + dx, y + dy, z + dz);
+          c.lookAt(x, y + focus, z);
+          c.layers.enable(1);
+        }
+        render(s, c);
+      };
+      window.now = 1e7;
+      tick(window.now);
+      window.stepQA = (n) => {
+        for (let i = 0; i < n; i++) debug.simulate(1 / 60);
+        return {
+          p: g.p.toArray(),
+          v: g.v.toArray(),
+          speed: Math.hypot(g.v.x, g.v.z),
+          state: g.anim,
+          yaw: g.yaw,
+        };
+      };
+    });
+    const run = (n) => page.evaluate((n) => stepQA(n), n);
+    const reset = (x = 0, y = 160, z = 12) =>
+      page.evaluate(
+        ([x, y, z]) => {
+          debug.game.warp(x, y, z, 0);
+          return stepQA(28);
+        },
+        [x, y, z],
+      );
+    const data = {};
+    const shot = async (name, v = [2.74, 1.52, -2.25, 1.05]) => {
+      const [pic, info] = await page.evaluate((view) => {
+        window.view = view;
+        tick((window.now += 1000 / 60));
+        const { renderer, hero, game } = debug;
+        return [
+          renderer.domElement.toDataURL("image/jpeg", 0.955),
+          {
+            ...stepQA(0),
+            pose: hero.poseState,
+            calls: renderer.info.render.calls,
+            triangles: renderer.info.render.triangles,
+            hold: game.hold,
+          },
+        ];
+      }, v);
+      assert(pic.length > 5000);
+      writeFileSync(
+        out + "/" + name + ".jpg",
+        Buffer.from(pic.split(",")[1], "base64"),
+      );
+      data[name] = info;
+      console.log(
+        name,
+        info.state,
+        info.speed.toFixed(3),
+        info.p.map((x) => x.toFixed(2)).join("/"),
+      );
+    };
+    const spawn = () => reset(0, 18.3, 115);
+    if (!model) {
+      await reset();
+      await start(-3);
+      data.jitter = await run(60);
+      await release();
+      await reset();
+      await start(-12);
+      await run(27);
+      await shot("micro");
+      await release();
+      await reset();
+      await start();
+      await run(5);
+      await shot("start");
+      const stop = await run(42);
+      await release();
+      await run(6);
+      await shot("stop");
+      data.coast = stop.p[2] - (await run(36)).p[2];
+      await reset();
+      await start();
+      await run(36);
+      await touch("touchMove", pt(0, 39));
+      await run(5);
+      await shot("turn");
+      await release();
+      await reset(-7, 160, 12);
+      await start(-14);
+      await run(70);
+      await shot("bridge", [1.28, 2.1, 3.55, 0.96]);
+      await release();
+      await reset(7, 160.12, 13.3);
+      await start();
+      await run(39);
+      await shot("slope");
+      await release();
+      await reset(14, 160, 12);
+      await start();
+      await run(33);
+      await shot("steps");
+      await release();
+      await reset();
+      await page.tap("#jump");
+      await run(27);
+      await shot("jump");
+      await run(60);
+      await shot("land");
+      console.log(
+        "MEASURE",
+        JSON.stringify({ jitter: data.jitter, coast: data.coast }),
+      );
+      if (final) {
+        assert(
+          data.jitter.speed < 0.001 &&
+            data.coast < 0.17 &&
+            data.micro.speed > 0.15 &&
+            data.micro.speed < 0.9 &&
+            data.turn.v[2] > 0,
+        );
+      }
+    }
+    for (const [name, view] of Object.entries({
+      front: [0.05, 1.36, -2.72, 1.03],
+      side: [2.8, 1.36, -0.03, 1.03],
+      back: [0, 1.44, 2.85, 1.03],
+      face: [0.27, 1.68, -0.94, 1.59],
+    })) {
+      await spawn();
+      await shot(name, view);
+    }
+    await spawn();
+    await page.keyboard.down("w");
+    await run(30);
+    await shot("run");
+    await page.keyboard.up("w");
+    await spawn();
+    await page.keyboard.press("Space");
+    await run(20);
+    await shot("air");
+    await run(30);
+    await page.tap("#attack");
+    await run(9);
+    await shot("plunge", [3.42, 1.21, -0.82, 0.91]);
+    await run(7);
+    await shot("impact");
+    await spawn();
+    for (let i = 1; i <= 4; i++) {
+      await page.tap("#attack");
+      await run(i === 4 ? 23 : 13);
+      await shot("cut" + i, [1.5, 1.33, -3.73, 1.25]);
+      await run([0, 11, 13, 15, 21][i]);
+    }
+    await spawn();
+    await page.keyboard.down("z");
+    await run(38);
+    await shot("charge", [0.4, 1.58, -3.8, 1.18]);
+    await page.keyboard.up("z");
+    await run(23);
+    await shot("heavy", [2.3, 1.55, -3.2, 1.12]);
+    writeFileSync(out + "/samples.json", JSON.stringify(data, null, 2));
+    if (final || model) {
+      for (let i = 1; i <= 4; i++)
+        assert.equal(data["cut" + i].state, "slash" + i);
+      assert.equal(data.heavy.state, "heavy");
+      assert.equal(data.charge.state, "charge");
+      assert.match(data.plunge.state, /plunge/);
+    }
+  },
+  { viewport: { width: 816, height: 464 }, isMobile: true, hasTouch: true },
+);

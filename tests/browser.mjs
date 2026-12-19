@@ -20,7 +20,7 @@ export async function withBrowser(run, options = {}) {
           s.middlewares.use("/__blank", (_, res) => {
             res.setHeader("Content-Type", "text/html");
             res.end(
-              '<!doctype html><meta charset="utf-8"><link rel="icon" href="data:,">',
+              '<!doctype html><meta charset="utf-8"><script type="module" src="/@vite/client"></script><link rel="icon" href="data:,">',
             );
           });
         },
