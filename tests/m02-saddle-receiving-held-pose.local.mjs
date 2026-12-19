@@ -477,6 +477,50 @@ try{
          live.south.departure={status:end.s>=start.s+5&&stopped.v===0?"PASS_NATIVE_FIRST_LOWER_WEST_APPROACH":"HOLD_NATIVE_FIRST_LOWER_WEST_APPROACH",
            from:start.s,to:end.s,afterBrake:stopped.s,brakeTicks,finalSpeed:stopped.v,samples};
        }
+       if(process.env.WS_M02_SADDLE_PROBE_LOWER_DECK==="1"){
+         assert(process.env.WS_M02_SADDLE_PROBE_DEPARTURE!=="1");
+         const start=info(),samples=[];
+         let exitWitness=null,entered=false,ticks=0,staleTicks=0,lastS=start.s;
+         const sample=(q,tick,phase)=>{
+           const r={tick,phase,s:q.s,v:q.v,blocker:q.blocker??null,lift:q.lift,points:q.points,fixed:q.proof?.fixed};
+           samples.push(r);console.log("lower deck",JSON.stringify(r));proofHold();
+           return r;
+         };
+         const stepActual=()=>{assert(h.tick(dt));h.draw(1);h.restoreHero();h.updateUI();ticks++;};
+         assert(h.mounted()&&h.keyEvent({code:"ArrowUp",repeat:false},true));
+         try{
+           for(;ticks<=3300;){
+             const q=info(),real=q.points.real;
+             if(real.occupied)entered=true;
+             if(entered&&!exitWitness&&!real.occupied&&q.s>mine.signal+7&&real.locked==="west"&&real.proved)
+               exitWitness=sample(q,ticks,"tail-cleared-locked-west");
+             if(ticks%120===0||q.blocker||close(q.s,mine.deck)&&q.v===0||ticks===3300)
+               sample(q,ticks,"drive");
+             if(q.blocker||close(q.s,mine.deck)&&q.v===0||ticks===3300)break;
+             staleTicks=q.s>lastS+1e-8?0:staleTicks+1;lastS=q.s;
+             if(staleTicks>=180){sample(q,ticks,"no-progress-for-180-ticks");break;}
+             stepActual();
+           }
+         }finally{h.keyEvent({code:"ArrowUp",repeat:false},false);}
+         h.pauseManual();
+         const commandedEnd=info();
+         const waitStart=ticks;
+         while(ticks-waitStart<180){
+           const q=info();
+           if(q.v===0&&(q.lift?.ready||!close(q.s,mine.deck)))break;
+           stepActual();
+         }
+         const final=info(),last=sample(final,ticks,"brake-and-deck-readback");
+         const crest=final.lift;
+         const fitted=close(final.s,mine.deck)&&final.v===0&&!final.blocker&&
+           crest?.id===mine.id&&crest.side==="low"&&crest.phase==="dock"&&crest.brake==="brake"&&
+           crest.ready===true&&crest.permit===true&&crest.deckFit===true&&crest.rider===true;
+         live.south.lowerDeck={status:fitted&&exitWitness?"PASS_NATIVE_TIDE_LOWER_DECK_READY_WITH_SILVER_HELD":
+            final.v===0&&exitWitness?"HOLD_NATIVE_LOWER_DECK_AFTER_WEST_EXIT":"HOLD_NATIVE_LOWER_WEST_EXIT",
+           from:start.s,to:final.s,target:mine.deck,observedTravelM:final.s-start.s,vehicle:mine.id,
+           fullTurnoutExit:exitWitness!==null,exitWitness,commandedEndS:commandedEnd.s,decelerationTicks:ticks-waitStart,
+           final:last,rawObservedTicks:ticks,alignmentReached:fitted===true,samples,liftMoved:false};
+       }
        assert.deepEqual([...old.data].slice(0,saved.length),saved);
        assert(held.release()&&!held.valid()&&!held.release());
        live.custody={status:"PASS_NATIVE_ORIGINAL_RECEIVER_HELD_DURING_SOUTH_APPROACH",validationReads,sameCollider:true,routeGrant:false,capsOpened:false};

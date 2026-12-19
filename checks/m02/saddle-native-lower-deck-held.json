@@ -1,0 +1,1497 @@
+{
+  "status": "PASS_NATIVE_TIDE_LOWER_DECK_READY_WITH_SILVER_HELD",
+  "scope": "Native production-source assembly with real Rapier rail/vehicle contacts and a Canvas/DOM test shim; isolated held route, no operational grant.",
+  "baseCommit": "8811ff0fc02211ee9870ff14d399bc398b694e70",
+  "localSourceDeltaSha256": {
+    "src/cartography/m02-dual-entry.ts": "dd43088150fe93dc18f46ec5a0cdcae050f6eb9b7612f1d1d46b9508007bc3c2",
+    "src/cartography/m02-loaded-field-preview.ts": "9e4056d279e37dda1fde4e44c101654281a22a0dd0964ec8cb135db60d2c0a8c",
+    "src/cartography/m02-world-entry.ts": "b1026cc4c981eb395076f242bd7bdd4698f4439e0f8b509f8aba1ae3aacb88f3",
+    "src/cartography/miner-lanterns.ts": "0f19e018c57ab14ad16c3e80b9f7ae2800c707c2da68c719424d5cd1f75990a7",
+    "src/cartography/rail-cart.ts": "b0572d25999f3eb16e23e6451c337a330b58641b71f26d2c707b397e1eb93ce8"
+  },
+  "rawReceiptSha256": "b0780cd6e3817c4de76e15fcb0696fc690b6ec977e488a59edd9456411a68168",
+  "harnessSha256": "96222c564f58e1dbb64428b9d08ba8151afd8e9541e42cae6ef33c7edffd79e5",
+  "sourceCommand": "WS_M02_SADDLE_LIVE_RECEIVER=1 WS_M02_SADDLE_HOLD_RECEIVER=1 WS_M02_SADDLE_SOUTH_APPROACH=1 WS_M02_SADDLE_PROBE_LOWER_DECK=1 node tests/m02-saddle-receiving-held-pose.local.mjs DISTRICTS_JSON UNIFIED_WEB OUTPUT_JSON PRIOR_TOUCH_JSON",
+  "run": {
+    "status": "PASS_NATIVE_TIDE_LOWER_DECK_READY_WITH_SILVER_HELD",
+    "from": 2.55,
+    "to": 36.08331,
+    "target": 36.083307585810985,
+    "observedTravelM": 33.53331,
+    "vehicle": "m02.ridge-tide.loaded",
+    "fullTurnoutExit": true,
+    "exitWitness": {
+      "tick": 506,
+      "phase": "tail-cleared-locked-west",
+      "s": 11.48537,
+      "v": 1.15,
+      "blocker": null,
+      "lift": {
+        "id": "m02.ridge-tide.loaded",
+        "phase": "dock",
+        "side": "low",
+        "owner": null,
+        "y": 0,
+        "v": 0,
+        "dy": 0,
+        "brake": "power",
+        "custody": "rail",
+        "ready": false,
+        "permit": true,
+        "align": [
+          true,
+          false
+        ],
+        "gate": [
+          true,
+          false
+        ],
+        "pins": [
+          true,
+          false
+        ],
+        "movingSteps": 0,
+        "movingWithPin": 0,
+        "seam": 36.083307585810985,
+        "ports": [
+          true,
+          true
+        ],
+        "joint": [
+          33.30830758581099,
+          38.858307585810984
+        ],
+        "deckFit": false,
+        "rider": true,
+        "station": 11.466204587237574,
+        "delta": 9.155273517080786e-08
+      },
+      "points": {
+        "selected": "west",
+        "pending": null,
+        "authorized": true,
+        "stage": "dock",
+        "real": {
+          "moving": false,
+          "locked": "west",
+          "seated": "west",
+          "occupied": false,
+          "proved": true
+        },
+        "denied": 0
+      },
+      "fixed": {
+        "samples": 24,
+        "witnesses": 3,
+        "forward": 0,
+        "reverse": 0,
+        "maxHeadM": 0.0003044953346252599,
+        "maxBedM": 0.00016172051429749063
+      }
+    },
+    "commandedEndS": 36.08331,
+    "decelerationTicks": 1,
+    "final": {
+      "tick": 1873,
+      "phase": "brake-and-deck-readback",
+      "s": 36.08331,
+      "v": 0,
+      "blocker": null,
+      "lift": {
+        "id": "m02.ridge-tide.loaded",
+        "phase": "dock",
+        "side": "low",
+        "owner": null,
+        "y": 0,
+        "v": 0,
+        "dy": 0,
+        "brake": "brake",
+        "custody": "rail",
+        "ready": true,
+        "permit": true,
+        "align": [
+          true,
+          false
+        ],
+        "gate": [
+          true,
+          false
+        ],
+        "pins": [
+          true,
+          false
+        ],
+        "movingSteps": 0,
+        "movingWithPin": 0,
+        "seam": 36.083307585810985,
+        "ports": [
+          true,
+          true
+        ],
+        "joint": [
+          33.30830758581099,
+          38.858307585810984
+        ],
+        "deckFit": true,
+        "rider": true,
+        "station": 36.083307585810985,
+        "delta": 0
+      },
+      "points": {
+        "selected": "west",
+        "pending": null,
+        "authorized": true,
+        "stage": "dock",
+        "real": {
+          "moving": false,
+          "locked": "west",
+          "seated": "west",
+          "occupied": false,
+          "proved": true
+        },
+        "denied": 0
+      },
+      "fixed": {
+        "samples": 24,
+        "witnesses": 3,
+        "forward": 0,
+        "reverse": 0,
+        "maxHeadM": 0.0003044953346252599,
+        "maxBedM": 0.00016172051429749063
+      }
+    },
+    "rawObservedTicks": 1873,
+    "alignmentReached": true,
+    "samples": [
+      {
+        "tick": 0,
+        "phase": "drive",
+        "s": 2.55,
+        "v": 0,
+        "blocker": null,
+        "lift": {
+          "id": "m02.ridge-tide.loaded",
+          "phase": "dock",
+          "side": "low",
+          "owner": null,
+          "y": 0,
+          "v": 0,
+          "dy": 0,
+          "brake": "brake",
+          "custody": "rail",
+          "ready": false,
+          "permit": true,
+          "align": [
+            true,
+            false
+          ],
+          "gate": [
+            true,
+            false
+          ],
+          "pins": [
+            true,
+            false
+          ],
+          "movingSteps": 0,
+          "movingWithPin": 0,
+          "seam": 36.083307585810985,
+          "ports": [
+            true,
+            true
+          ],
+          "joint": [
+            33.30830758581099,
+            38.858307585810984
+          ],
+          "deckFit": false,
+          "rider": true,
+          "station": 2.55,
+          "delta": 9.155273517080786e-08
+        },
+        "points": {
+          "selected": "west",
+          "pending": null,
+          "authorized": true,
+          "stage": "dock",
+          "real": {
+            "moving": false,
+            "locked": "west",
+            "seated": "west",
+            "occupied": false,
+            "proved": true
+          },
+          "denied": 0
+        },
+        "fixed": {
+          "samples": 24,
+          "witnesses": 3,
+          "forward": 0,
+          "reverse": 0,
+          "maxHeadM": 0.0003044953346252599,
+          "maxBedM": 0.00016172051429749063
+        }
+      },
+      {
+        "tick": 120,
+        "phase": "drive",
+        "s": 4.10166,
+        "v": 1.15,
+        "blocker": null,
+        "lift": {
+          "id": "m02.ridge-tide.loaded",
+          "phase": "dock",
+          "side": "low",
+          "owner": null,
+          "y": 0,
+          "v": 0,
+          "dy": 0,
+          "brake": "power",
+          "custody": "rail",
+          "ready": false,
+          "permit": true,
+          "align": [
+            true,
+            false
+          ],
+          "gate": [
+            true,
+            false
+          ],
+          "pins": [
+            true,
+            false
+          ],
+          "movingSteps": 0,
+          "movingWithPin": 0,
+          "seam": 36.083307585810985,
+          "ports": [
+            true,
+            true
+          ],
+          "joint": [
+            33.30830758581099,
+            38.858307585810984
+          ],
+          "deckFit": false,
+          "rider": true,
+          "station": 4.0824963650153485,
+          "delta": 9.155273517080786e-08
+        },
+        "points": {
+          "selected": "west",
+          "pending": null,
+          "authorized": true,
+          "stage": "dock",
+          "real": {
+            "moving": false,
+            "locked": "west",
+            "seated": "west",
+            "occupied": true,
+            "proved": true
+          },
+          "denied": 0
+        },
+        "fixed": {
+          "samples": 24,
+          "witnesses": 3,
+          "forward": 0,
+          "reverse": 0,
+          "maxHeadM": 0.0003044953346252599,
+          "maxBedM": 0.00016172051429749063
+        }
+      },
+      {
+        "tick": 240,
+        "phase": "drive",
+        "s": 6.39712,
+        "v": 1.15,
+        "blocker": null,
+        "lift": {
+          "id": "m02.ridge-tide.loaded",
+          "phase": "dock",
+          "side": "low",
+          "owner": null,
+          "y": 0,
+          "v": 0,
+          "dy": 0,
+          "brake": "power",
+          "custody": "rail",
+          "ready": false,
+          "permit": true,
+          "align": [
+            true,
+            false
+          ],
+          "gate": [
+            true,
+            false
+          ],
+          "pins": [
+            true,
+            false
+          ],
+          "movingSteps": 0,
+          "movingWithPin": 0,
+          "seam": 36.083307585810985,
+          "ports": [
+            true,
+            true
+          ],
+          "joint": [
+            33.30830758581099,
+            38.858307585810984
+          ],
+          "deckFit": false,
+          "rider": true,
+          "station": 6.377949698348708,
+          "delta": 9.155273517080786e-08
+        },
+        "points": {
+          "selected": "west",
+          "pending": null,
+          "authorized": true,
+          "stage": "dock",
+          "real": {
+            "moving": false,
+            "locked": "west",
+            "seated": "west",
+            "occupied": true,
+            "proved": true
+          },
+          "denied": 0
+        },
+        "fixed": {
+          "samples": 24,
+          "witnesses": 3,
+          "forward": 0,
+          "reverse": 0,
+          "maxHeadM": 0.0003044953346252599,
+          "maxBedM": 0.00016172051429749063
+        }
+      },
+      {
+        "tick": 360,
+        "phase": "drive",
+        "s": 8.69257,
+        "v": 1.15,
+        "blocker": null,
+        "lift": {
+          "id": "m02.ridge-tide.loaded",
+          "phase": "dock",
+          "side": "low",
+          "owner": null,
+          "y": 0,
+          "v": 0,
+          "dy": 0,
+          "brake": "power",
+          "custody": "rail",
+          "ready": false,
+          "permit": true,
+          "align": [
+            true,
+            false
+          ],
+          "gate": [
+            true,
+            false
+          ],
+          "pins": [
+            true,
+            false
+          ],
+          "movingSteps": 0,
+          "movingWithPin": 0,
+          "seam": 36.083307585810985,
+          "ports": [
+            true,
+            true
+          ],
+          "joint": [
+            33.30830758581099,
+            38.858307585810984
+          ],
+          "deckFit": false,
+          "rider": true,
+          "station": 8.673403031682051,
+          "delta": 9.155273517080786e-08
+        },
+        "points": {
+          "selected": "west",
+          "pending": null,
+          "authorized": true,
+          "stage": "dock",
+          "real": {
+            "moving": false,
+            "locked": "west",
+            "seated": "west",
+            "occupied": true,
+            "proved": true
+          },
+          "denied": 0
+        },
+        "fixed": {
+          "samples": 24,
+          "witnesses": 3,
+          "forward": 0,
+          "reverse": 0,
+          "maxHeadM": 0.0003044953346252599,
+          "maxBedM": 0.00016172051429749063
+        }
+      },
+      {
+        "tick": 480,
+        "phase": "drive",
+        "s": 10.98802,
+        "v": 1.15,
+        "blocker": null,
+        "lift": {
+          "id": "m02.ridge-tide.loaded",
+          "phase": "dock",
+          "side": "low",
+          "owner": null,
+          "y": 0,
+          "v": 0,
+          "dy": 0,
+          "brake": "power",
+          "custody": "rail",
+          "ready": false,
+          "permit": true,
+          "align": [
+            true,
+            false
+          ],
+          "gate": [
+            true,
+            false
+          ],
+          "pins": [
+            true,
+            false
+          ],
+          "movingSteps": 0,
+          "movingWithPin": 0,
+          "seam": 36.083307585810985,
+          "ports": [
+            true,
+            true
+          ],
+          "joint": [
+            33.30830758581099,
+            38.858307585810984
+          ],
+          "deckFit": false,
+          "rider": true,
+          "station": 10.968856365015357,
+          "delta": 9.155273517080786e-08
+        },
+        "points": {
+          "selected": "west",
+          "pending": null,
+          "authorized": true,
+          "stage": "dock",
+          "real": {
+            "moving": false,
+            "locked": "west",
+            "seated": "west",
+            "occupied": true,
+            "proved": true
+          },
+          "denied": 0
+        },
+        "fixed": {
+          "samples": 24,
+          "witnesses": 3,
+          "forward": 0,
+          "reverse": 0,
+          "maxHeadM": 0.0003044953346252599,
+          "maxBedM": 0.00016172051429749063
+        }
+      },
+      {
+        "tick": 506,
+        "phase": "tail-cleared-locked-west",
+        "s": 11.48537,
+        "v": 1.15,
+        "blocker": null,
+        "lift": {
+          "id": "m02.ridge-tide.loaded",
+          "phase": "dock",
+          "side": "low",
+          "owner": null,
+          "y": 0,
+          "v": 0,
+          "dy": 0,
+          "brake": "power",
+          "custody": "rail",
+          "ready": false,
+          "permit": true,
+          "align": [
+            true,
+            false
+          ],
+          "gate": [
+            true,
+            false
+          ],
+          "pins": [
+            true,
+            false
+          ],
+          "movingSteps": 0,
+          "movingWithPin": 0,
+          "seam": 36.083307585810985,
+          "ports": [
+            true,
+            true
+          ],
+          "joint": [
+            33.30830758581099,
+            38.858307585810984
+          ],
+          "deckFit": false,
+          "rider": true,
+          "station": 11.466204587237574,
+          "delta": 9.155273517080786e-08
+        },
+        "points": {
+          "selected": "west",
+          "pending": null,
+          "authorized": true,
+          "stage": "dock",
+          "real": {
+            "moving": false,
+            "locked": "west",
+            "seated": "west",
+            "occupied": false,
+            "proved": true
+          },
+          "denied": 0
+        },
+        "fixed": {
+          "samples": 24,
+          "witnesses": 3,
+          "forward": 0,
+          "reverse": 0,
+          "maxHeadM": 0.0003044953346252599,
+          "maxBedM": 0.00016172051429749063
+        }
+      },
+      {
+        "tick": 600,
+        "phase": "drive",
+        "s": 13.28348,
+        "v": 1.15,
+        "blocker": null,
+        "lift": {
+          "id": "m02.ridge-tide.loaded",
+          "phase": "dock",
+          "side": "low",
+          "owner": null,
+          "y": 0,
+          "v": 0,
+          "dy": 0,
+          "brake": "power",
+          "custody": "rail",
+          "ready": false,
+          "permit": true,
+          "align": [
+            true,
+            false
+          ],
+          "gate": [
+            true,
+            false
+          ],
+          "pins": [
+            true,
+            false
+          ],
+          "movingSteps": 0,
+          "movingWithPin": 0,
+          "seam": 36.083307585810985,
+          "ports": [
+            true,
+            true
+          ],
+          "joint": [
+            33.30830758581099,
+            38.858307585810984
+          ],
+          "deckFit": false,
+          "rider": true,
+          "station": 13.264309698348663,
+          "delta": 9.155273517080786e-08
+        },
+        "points": {
+          "selected": "west",
+          "pending": null,
+          "authorized": true,
+          "stage": "dock",
+          "real": {
+            "moving": false,
+            "locked": "west",
+            "seated": "west",
+            "occupied": false,
+            "proved": true
+          },
+          "denied": 0
+        },
+        "fixed": {
+          "samples": 24,
+          "witnesses": 3,
+          "forward": 0,
+          "reverse": 0,
+          "maxHeadM": 0.0003044953346252599,
+          "maxBedM": 0.00016172051429749063
+        }
+      },
+      {
+        "tick": 720,
+        "phase": "drive",
+        "s": 15.57893,
+        "v": 1.15,
+        "blocker": null,
+        "lift": {
+          "id": "m02.ridge-tide.loaded",
+          "phase": "dock",
+          "side": "low",
+          "owner": null,
+          "y": 0,
+          "v": 0,
+          "dy": 0,
+          "brake": "power",
+          "custody": "rail",
+          "ready": false,
+          "permit": true,
+          "align": [
+            true,
+            false
+          ],
+          "gate": [
+            true,
+            false
+          ],
+          "pins": [
+            true,
+            false
+          ],
+          "movingSteps": 0,
+          "movingWithPin": 0,
+          "seam": 36.083307585810985,
+          "ports": [
+            true,
+            true
+          ],
+          "joint": [
+            33.30830758581099,
+            38.858307585810984
+          ],
+          "deckFit": false,
+          "rider": true,
+          "station": 15.55976303168197,
+          "delta": 9.155273517080786e-08
+        },
+        "points": {
+          "selected": "west",
+          "pending": null,
+          "authorized": true,
+          "stage": "dock",
+          "real": {
+            "moving": false,
+            "locked": "west",
+            "seated": "west",
+            "occupied": false,
+            "proved": true
+          },
+          "denied": 0
+        },
+        "fixed": {
+          "samples": 24,
+          "witnesses": 3,
+          "forward": 0,
+          "reverse": 0,
+          "maxHeadM": 0.0003044953346252599,
+          "maxBedM": 0.00016172051429749063
+        }
+      },
+      {
+        "tick": 840,
+        "phase": "drive",
+        "s": 17.87438,
+        "v": 1.15,
+        "blocker": null,
+        "lift": {
+          "id": "m02.ridge-tide.loaded",
+          "phase": "dock",
+          "side": "low",
+          "owner": null,
+          "y": 0,
+          "v": 0,
+          "dy": 0,
+          "brake": "power",
+          "custody": "rail",
+          "ready": false,
+          "permit": true,
+          "align": [
+            true,
+            false
+          ],
+          "gate": [
+            true,
+            false
+          ],
+          "pins": [
+            true,
+            false
+          ],
+          "movingSteps": 0,
+          "movingWithPin": 0,
+          "seam": 36.083307585810985,
+          "ports": [
+            true,
+            true
+          ],
+          "joint": [
+            33.30830758581099,
+            38.858307585810984
+          ],
+          "deckFit": false,
+          "rider": true,
+          "station": 17.855216365015362,
+          "delta": 9.155273517080786e-08
+        },
+        "points": {
+          "selected": "west",
+          "pending": null,
+          "authorized": true,
+          "stage": "dock",
+          "real": {
+            "moving": false,
+            "locked": "west",
+            "seated": "west",
+            "occupied": false,
+            "proved": true
+          },
+          "denied": 0
+        },
+        "fixed": {
+          "samples": 24,
+          "witnesses": 3,
+          "forward": 0,
+          "reverse": 0,
+          "maxHeadM": 0.0003044953346252599,
+          "maxBedM": 0.00016172051429749063
+        }
+      },
+      {
+        "tick": 960,
+        "phase": "drive",
+        "s": 20.16984,
+        "v": 1.15,
+        "blocker": null,
+        "lift": {
+          "id": "m02.ridge-tide.loaded",
+          "phase": "dock",
+          "side": "low",
+          "owner": null,
+          "y": 0,
+          "v": 0,
+          "dy": 0,
+          "brake": "power",
+          "custody": "rail",
+          "ready": false,
+          "permit": true,
+          "align": [
+            true,
+            false
+          ],
+          "gate": [
+            true,
+            false
+          ],
+          "pins": [
+            true,
+            false
+          ],
+          "movingSteps": 0,
+          "movingWithPin": 0,
+          "seam": 36.083307585810985,
+          "ports": [
+            true,
+            true
+          ],
+          "joint": [
+            33.30830758581099,
+            38.858307585810984
+          ],
+          "deckFit": false,
+          "rider": true,
+          "station": 20.150669698348775,
+          "delta": 9.155273517080786e-08
+        },
+        "points": {
+          "selected": "west",
+          "pending": null,
+          "authorized": true,
+          "stage": "dock",
+          "real": {
+            "moving": false,
+            "locked": "west",
+            "seated": "west",
+            "occupied": false,
+            "proved": true
+          },
+          "denied": 0
+        },
+        "fixed": {
+          "samples": 24,
+          "witnesses": 3,
+          "forward": 0,
+          "reverse": 0,
+          "maxHeadM": 0.0003044953346252599,
+          "maxBedM": 0.00016172051429749063
+        }
+      },
+      {
+        "tick": 1080,
+        "phase": "drive",
+        "s": 22.46529,
+        "v": 1.15,
+        "blocker": null,
+        "lift": {
+          "id": "m02.ridge-tide.loaded",
+          "phase": "dock",
+          "side": "low",
+          "owner": null,
+          "y": 0,
+          "v": 0,
+          "dy": 0,
+          "brake": "power",
+          "custody": "rail",
+          "ready": false,
+          "permit": true,
+          "align": [
+            true,
+            false
+          ],
+          "gate": [
+            true,
+            false
+          ],
+          "pins": [
+            true,
+            false
+          ],
+          "movingSteps": 0,
+          "movingWithPin": 0,
+          "seam": 36.083307585810985,
+          "ports": [
+            true,
+            true
+          ],
+          "joint": [
+            33.30830758581099,
+            38.858307585810984
+          ],
+          "deckFit": false,
+          "rider": true,
+          "station": 22.446123031682188,
+          "delta": 9.155273517080786e-08
+        },
+        "points": {
+          "selected": "west",
+          "pending": null,
+          "authorized": true,
+          "stage": "dock",
+          "real": {
+            "moving": false,
+            "locked": "west",
+            "seated": "west",
+            "occupied": false,
+            "proved": true
+          },
+          "denied": 0
+        },
+        "fixed": {
+          "samples": 24,
+          "witnesses": 3,
+          "forward": 0,
+          "reverse": 0,
+          "maxHeadM": 0.0003044953346252599,
+          "maxBedM": 0.00016172051429749063
+        }
+      },
+      {
+        "tick": 1200,
+        "phase": "drive",
+        "s": 24.76074,
+        "v": 1.15,
+        "blocker": null,
+        "lift": {
+          "id": "m02.ridge-tide.loaded",
+          "phase": "dock",
+          "side": "low",
+          "owner": null,
+          "y": 0,
+          "v": 0,
+          "dy": 0,
+          "brake": "power",
+          "custody": "rail",
+          "ready": false,
+          "permit": true,
+          "align": [
+            true,
+            false
+          ],
+          "gate": [
+            true,
+            false
+          ],
+          "pins": [
+            true,
+            false
+          ],
+          "movingSteps": 0,
+          "movingWithPin": 0,
+          "seam": 36.083307585810985,
+          "ports": [
+            true,
+            true
+          ],
+          "joint": [
+            33.30830758581099,
+            38.858307585810984
+          ],
+          "deckFit": false,
+          "rider": true,
+          "station": 24.7415763650156,
+          "delta": 9.155273517080786e-08
+        },
+        "points": {
+          "selected": "west",
+          "pending": null,
+          "authorized": true,
+          "stage": "dock",
+          "real": {
+            "moving": false,
+            "locked": "west",
+            "seated": "west",
+            "occupied": false,
+            "proved": true
+          },
+          "denied": 0
+        },
+        "fixed": {
+          "samples": 24,
+          "witnesses": 3,
+          "forward": 0,
+          "reverse": 0,
+          "maxHeadM": 0.0003044953346252599,
+          "maxBedM": 0.00016172051429749063
+        }
+      },
+      {
+        "tick": 1320,
+        "phase": "drive",
+        "s": 27.0562,
+        "v": 1.15,
+        "blocker": null,
+        "lift": {
+          "id": "m02.ridge-tide.loaded",
+          "phase": "dock",
+          "side": "low",
+          "owner": null,
+          "y": 0,
+          "v": 0,
+          "dy": 0,
+          "brake": "power",
+          "custody": "rail",
+          "ready": false,
+          "permit": true,
+          "align": [
+            true,
+            false
+          ],
+          "gate": [
+            true,
+            false
+          ],
+          "pins": [
+            true,
+            false
+          ],
+          "movingSteps": 0,
+          "movingWithPin": 0,
+          "seam": 36.083307585810985,
+          "ports": [
+            true,
+            true
+          ],
+          "joint": [
+            33.30830758581099,
+            38.858307585810984
+          ],
+          "deckFit": false,
+          "rider": true,
+          "station": 27.037029698349013,
+          "delta": 9.155273517080786e-08
+        },
+        "points": {
+          "selected": "west",
+          "pending": null,
+          "authorized": true,
+          "stage": "dock",
+          "real": {
+            "moving": false,
+            "locked": "west",
+            "seated": "west",
+            "occupied": false,
+            "proved": true
+          },
+          "denied": 0
+        },
+        "fixed": {
+          "samples": 24,
+          "witnesses": 3,
+          "forward": 0,
+          "reverse": 0,
+          "maxHeadM": 0.0003044953346252599,
+          "maxBedM": 0.00016172051429749063
+        }
+      },
+      {
+        "tick": 1440,
+        "phase": "drive",
+        "s": 29.35165,
+        "v": 1.15,
+        "blocker": null,
+        "lift": {
+          "id": "m02.ridge-tide.loaded",
+          "phase": "dock",
+          "side": "low",
+          "owner": null,
+          "y": 0,
+          "v": 0,
+          "dy": 0,
+          "brake": "power",
+          "custody": "rail",
+          "ready": false,
+          "permit": true,
+          "align": [
+            true,
+            false
+          ],
+          "gate": [
+            true,
+            false
+          ],
+          "pins": [
+            true,
+            false
+          ],
+          "movingSteps": 0,
+          "movingWithPin": 0,
+          "seam": 36.083307585810985,
+          "ports": [
+            true,
+            true
+          ],
+          "joint": [
+            33.30830758581099,
+            38.858307585810984
+          ],
+          "deckFit": false,
+          "rider": true,
+          "station": 29.332483031682425,
+          "delta": 9.155273517080786e-08
+        },
+        "points": {
+          "selected": "west",
+          "pending": null,
+          "authorized": true,
+          "stage": "dock",
+          "real": {
+            "moving": false,
+            "locked": "west",
+            "seated": "west",
+            "occupied": false,
+            "proved": true
+          },
+          "denied": 0
+        },
+        "fixed": {
+          "samples": 24,
+          "witnesses": 3,
+          "forward": 0,
+          "reverse": 0,
+          "maxHeadM": 0.0003044953346252599,
+          "maxBedM": 0.00016172051429749063
+        }
+      },
+      {
+        "tick": 1560,
+        "phase": "drive",
+        "s": 31.6471,
+        "v": 1.15,
+        "blocker": null,
+        "lift": {
+          "id": "m02.ridge-tide.loaded",
+          "phase": "dock",
+          "side": "low",
+          "owner": null,
+          "y": 0,
+          "v": 0,
+          "dy": 0,
+          "brake": "power",
+          "custody": "rail",
+          "ready": false,
+          "permit": true,
+          "align": [
+            true,
+            false
+          ],
+          "gate": [
+            true,
+            false
+          ],
+          "pins": [
+            true,
+            false
+          ],
+          "movingSteps": 0,
+          "movingWithPin": 0,
+          "seam": 36.083307585810985,
+          "ports": [
+            true,
+            true
+          ],
+          "joint": [
+            33.30830758581099,
+            38.858307585810984
+          ],
+          "deckFit": false,
+          "rider": true,
+          "station": 31.627936365015838,
+          "delta": 9.155273517080786e-08
+        },
+        "points": {
+          "selected": "west",
+          "pending": null,
+          "authorized": true,
+          "stage": "dock",
+          "real": {
+            "moving": false,
+            "locked": "west",
+            "seated": "west",
+            "occupied": false,
+            "proved": true
+          },
+          "denied": 0
+        },
+        "fixed": {
+          "samples": 24,
+          "witnesses": 3,
+          "forward": 0,
+          "reverse": 0,
+          "maxHeadM": 0.0003044953346252599,
+          "maxBedM": 0.00016172051429749063
+        }
+      },
+      {
+        "tick": 1680,
+        "phase": "drive",
+        "s": 33.94256,
+        "v": 1.15,
+        "blocker": null,
+        "lift": {
+          "id": "m02.ridge-tide.loaded",
+          "phase": "dock",
+          "side": "low",
+          "owner": null,
+          "y": 0,
+          "v": 0,
+          "dy": 0,
+          "brake": "power",
+          "custody": "rail",
+          "ready": false,
+          "permit": true,
+          "align": [
+            true,
+            false
+          ],
+          "gate": [
+            true,
+            false
+          ],
+          "pins": [
+            true,
+            false
+          ],
+          "movingSteps": 0,
+          "movingWithPin": 0,
+          "seam": 36.083307585810985,
+          "ports": [
+            true,
+            true
+          ],
+          "joint": [
+            33.30830758581099,
+            38.858307585810984
+          ],
+          "deckFit": false,
+          "rider": true,
+          "station": 33.92338969834907,
+          "delta": 0
+        },
+        "points": {
+          "selected": "west",
+          "pending": null,
+          "authorized": true,
+          "stage": "dock",
+          "real": {
+            "moving": false,
+            "locked": "west",
+            "seated": "west",
+            "occupied": false,
+            "proved": true
+          },
+          "denied": 0
+        },
+        "fixed": {
+          "samples": 24,
+          "witnesses": 3,
+          "forward": 0,
+          "reverse": 0,
+          "maxHeadM": 0.0003044953346252599,
+          "maxBedM": 0.00016172051429749063
+        }
+      },
+      {
+        "tick": 1800,
+        "phase": "drive",
+        "s": 35.83619,
+        "v": 0.38431,
+        "blocker": null,
+        "lift": {
+          "id": "m02.ridge-tide.loaded",
+          "phase": "dock",
+          "side": "low",
+          "owner": null,
+          "y": 0,
+          "v": 0,
+          "dy": 0,
+          "brake": "power",
+          "custody": "rail",
+          "ready": false,
+          "permit": true,
+          "align": [
+            true,
+            false
+          ],
+          "gate": [
+            true,
+            false
+          ],
+          "pins": [
+            true,
+            false
+          ],
+          "movingSteps": 0,
+          "movingWithPin": 0,
+          "seam": 36.083307585810985,
+          "ports": [
+            true,
+            true
+          ],
+          "joint": [
+            33.30830758581099,
+            38.858307585810984
+          ],
+          "deckFit": false,
+          "rider": true,
+          "station": 35.82978679187641,
+          "delta": 0
+        },
+        "points": {
+          "selected": "west",
+          "pending": null,
+          "authorized": true,
+          "stage": "dock",
+          "real": {
+            "moving": false,
+            "locked": "west",
+            "seated": "west",
+            "occupied": false,
+            "proved": true
+          },
+          "denied": 0
+        },
+        "fixed": {
+          "samples": 24,
+          "witnesses": 3,
+          "forward": 0,
+          "reverse": 0,
+          "maxHeadM": 0.0003044953346252599,
+          "maxBedM": 0.00016172051429749063
+        }
+      },
+      {
+        "tick": 1872,
+        "phase": "drive",
+        "s": 36.08331,
+        "v": 0,
+        "blocker": null,
+        "lift": {
+          "id": "m02.ridge-tide.loaded",
+          "phase": "dock",
+          "side": "low",
+          "owner": null,
+          "y": 0,
+          "v": 0,
+          "dy": 0,
+          "brake": "power",
+          "custody": "rail",
+          "ready": false,
+          "permit": true,
+          "align": [
+            true,
+            false
+          ],
+          "gate": [
+            true,
+            false
+          ],
+          "pins": [
+            true,
+            false
+          ],
+          "movingSteps": 0,
+          "movingWithPin": 0,
+          "seam": 36.083307585810985,
+          "ports": [
+            true,
+            true
+          ],
+          "joint": [
+            33.30830758581099,
+            38.858307585810984
+          ],
+          "deckFit": true,
+          "rider": true,
+          "station": 36.0820715157929,
+          "delta": 0
+        },
+        "points": {
+          "selected": "west",
+          "pending": null,
+          "authorized": true,
+          "stage": "dock",
+          "real": {
+            "moving": false,
+            "locked": "west",
+            "seated": "west",
+            "occupied": false,
+            "proved": true
+          },
+          "denied": 0
+        },
+        "fixed": {
+          "samples": 24,
+          "witnesses": 3,
+          "forward": 0,
+          "reverse": 0,
+          "maxHeadM": 0.0003044953346252599,
+          "maxBedM": 0.00016172051429749063
+        }
+      },
+      {
+        "tick": 1873,
+        "phase": "brake-and-deck-readback",
+        "s": 36.08331,
+        "v": 0,
+        "blocker": null,
+        "lift": {
+          "id": "m02.ridge-tide.loaded",
+          "phase": "dock",
+          "side": "low",
+          "owner": null,
+          "y": 0,
+          "v": 0,
+          "dy": 0,
+          "brake": "brake",
+          "custody": "rail",
+          "ready": true,
+          "permit": true,
+          "align": [
+            true,
+            false
+          ],
+          "gate": [
+            true,
+            false
+          ],
+          "pins": [
+            true,
+            false
+          ],
+          "movingSteps": 0,
+          "movingWithPin": 0,
+          "seam": 36.083307585810985,
+          "ports": [
+            true,
+            true
+          ],
+          "joint": [
+            33.30830758581099,
+            38.858307585810984
+          ],
+          "deckFit": true,
+          "rider": true,
+          "station": 36.083307585810985,
+          "delta": 0
+        },
+        "points": {
+          "selected": "west",
+          "pending": null,
+          "authorized": true,
+          "stage": "dock",
+          "real": {
+            "moving": false,
+            "locked": "west",
+            "seated": "west",
+            "occupied": false,
+            "proved": true
+          },
+          "denied": 0
+        },
+        "fixed": {
+          "samples": 24,
+          "witnesses": 3,
+          "forward": 0,
+          "reverse": 0,
+          "maxHeadM": 0.0003044953346252599,
+          "maxBedM": 0.00016172051429749063
+        }
+      }
+    ],
+    "liftMoved": false
+  },
+  "silver": {
+    "status": "PASS_NATIVE_ORIGINAL_RECEIVER_HELD_DURING_SOUTH_APPROACH",
+    "validationReads": 57,
+    "sameCollider": true,
+    "routeGrant": false,
+    "capsOpened": false
+  },
+  "retainedSouthCap": true,
+  "routeGrant": false,
+  "addedOperationalTrackM": 0,
+  "notRun": [
+    "loaded lift ascent and descent",
+    "upper platform arrival",
+    "Saddle inter-service crossing",
+    "touchscreen",
+    "Android"
+  ]
+}
