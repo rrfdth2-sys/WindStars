@@ -205,6 +205,17 @@ if(shaft&&(shaft!==shaftCivilSHA||!joint||(!unified&&(!dualEnd||!ridgeWest||!rid
   throw Error("M02 requires the complete G snapshot and the measured private shaft input, with no competing civil owner");
 const sealedForgeRecovery=process.env.WS_RECOVERY_SEALED_FORGE??"";
 if(!["","1"].includes(sealedForgeRecovery)||sealedForgeRecovery&&(!unified||!shaft))throw Error("Sealed Forge commissioning requires the verified unified host");
+// Consume only the accepted local receipt, not any unverified map coordinates.
+const lookoutFile=process.env.WS_M03_RIVER_LOOKOUT_RECEIPT??"";
+let lookout="";
+if(lookoutFile){
+ const bytes=readFileSync(lookoutFile);
+ if(!unified||!shaft||sealedForgeRecovery!=="1"||process.env.WS_M02_UNIFIED_YARD_OPTIN||
+    createHash("sha256").update(bytes).digest("hex")!=="e5b269882411adf863b5e5dbb9bc2b52a56b7f78ba3d3c98eb7133443a5e5934")
+   throw Error("M03 lookout needs the exact accepted dry-floor site and the isolated sealed Forge host");
+ const {xyz,angle,parts}=JSON.parse(bytes.toString("utf8"));
+ lookout=JSON.stringify({xyz,angle,parts:parts.map(({size,realWorldCenter}:{size:number[];realWorldCenter:number[]})=>({size,realWorldCenter}))});
+}
 if(sealedForgeRecovery){
  for(const [name,stamp] of [["west-trunk","e6b205d140a00e1be0ffeb0a1b33586d1aeacea6386731e51eb11afc6cf2bbd4"],
    ["northwest-arc","0cfb5014c8e44af7772a49d1f2a21b6c12b49c39a65bf042893fccc8f9294dda"]]){
@@ -242,6 +253,7 @@ export default defineConfig({
     'import.meta.env.VITE_WS_M02_MIRROR_TRUNK_SHORE':JSON.stringify(mirrorShore),
     'import.meta.env.VITE_WS_M02_DUAL_END_POCKETS':JSON.stringify(dualEnd),
     'import.meta.env.VITE_WS_M02_RIDGE_LINK':JSON.stringify(ridgeLink),
+    'import.meta.env.VITE_WS_M03_RIVER_LOOKOUT':JSON.stringify(lookout),
     'import.meta.env.VITE_WS_RECOVERY_SEALED_FORGE':JSON.stringify(sealedForgeRecovery),
     'import.meta.env.VITE_WS_M02_UNIFIED':JSON.stringify(unified),
     'import.meta.env.VITE_WS_M02_UNIFIED_RIDER_SPEED':JSON.stringify(unified==="1"&&process.env.WS_M02_UNIFIED_RIDER_SPEED==="1"?"1":""),
