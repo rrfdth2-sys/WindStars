@@ -9,6 +9,7 @@ import {createRequire} from "node:module";
 import assert from "node:assert/strict";
 import {createServer} from "vite";
 import * as T from "three";
+const continuousLookout=process.env.WS_M03_RIVER_LOOKOUT_CONTINUOUS==="1";
 const [disk,web,out,surveyPath]=process.argv.slice(2).map(x=>resolve(x));assert(disk&&web&&out&&surveyPath);
 const hash=b=>createHash("sha256").update(b).digest("hex"),docs=JSON.parse(read(disk));
 assert.equal(hash(read(disk)),"5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4");
@@ -26,6 +27,7 @@ class Node{
  dataset={};style={};hidden=false;classList={toggle(){},add(){},remove(){}};
  children=new Map();
  removeAttribute(){} setAttribute(){} addEventListener(){} append(){} prepend(){} before(){} after(){} replaceChildren(){}
+ click(){if(!this.disabled)this.onclick?.({target:this});}
  querySelector(k){if(!this.children.has(k))this.children.set(k,new Node());return this.children.get(k);}
  getContext(){return this.surface.getContext("2d");}
 }
@@ -81,15 +83,16 @@ try{
  (await mod("nature")).meadow(scene);
  phys.fitNextMineShell(()=>({...patchMineRock(scene.getObjectByName("network/rock")),bound:recordMineRock}));
  excavation(scene,phys);galleries(scene,phys);
- const canvas=new Node(),game={p:new T.Vector3(0,32,0)};
+ const canvas=new Node(),game={p:new T.Vector3(0,32,0),prev:new T.Vector3(),v:new T.Vector3(),queue:[],time:0};
+ const hero={root:new T.Group(),bone:(()=>{const b=new Map();return n=>{if(!b.has(n))b.set(n,new T.Object3D());return b.get(n);};})()};
  const stores=await mod("core/save"),scope=await mod("core/u01-v2-copy"),old=new Mem();
  new stores.SaveBook(old);
  for(const key of [stores.OLD,stores.ORIGINAL,stores.RESTORE,"windstars.u01-g-ridge-tide-shaft-copy-v2."+stores.SLOT,
    "windstars.u01-g-jade-mirror-copy-v2."+stores.SLOT])old.setItem(key,"retained/"+key);
  const saved=[...old.data],copy=scope.prepareV2Copy(old,url);
  assert.equal(scope.copyPrefix,"windstars.u01-g-m02-unified-copy-v2.");assert.deepEqual([...old.data],saved);
- const h=await openM02WorldRail({scene,phys,canvas,game,hero:{},save(){},
-  uiAvailable:()=>false,dryRail:()=>true,toast(){}});
+ const h=await openM02WorldRail({scene,phys,canvas,game,hero,save(){},clearFootInput(){},seatedPhysics:(p,t)=>phys.tickSeatedRail(p,t),
+  releasePhysics:p=>phys.finishSeatedRail(p),uiAvailable:()=>continuousLookout,dryRail:()=>true,toast(){}});
  assert(!h.busy()&&!h.mounted()&&!h.board()&&h.liveLayer()===null);
  const registry=JSON.parse(canvas.dataset.m02Unified),mine=JSON.parse(canvas.dataset.m02TideShaft),
     jade=JSON.parse(canvas.dataset.m02JadeMirror),shared=JSON.parse(canvas.dataset.m02SharedBerths);
@@ -222,11 +225,69 @@ try{
    if(walkMode){
      assert(path.length>=2,"cannot walk an unconnected survey");
      const points=path.map(x=>new V(...x)),begin=points.at(-1);
+     let continuous=null,deckGoal=null,deckHandle=null;
+     if(continuousLookout){
+       // Regenerate the exact accepted lookout recipe against the currently
+       // mounted originals. Then do the entire foot journey without a warp.
+       const p=new V(...accepted.xyz),q=new T.Quaternion().setFromAxisAngle(up,accepted.angle);
+       const point=(x,z,y=0)=>new V(x,y,z).applyQuaternion(q).add(p);
+       phys.stream(p);phys.world.updateSceneQueries();
+       const verifiedSpot=foot(p,.45,.50);
+       assert(verifiedSpot&&Math.abs(verifiedSpot.timeOfImpact-.45)<.01);
+       const parts=planGroundLookout([0,p.y,0],(x,z)=>{
+         const pt=point(x,z),support=foot(pt,.36,.38);
+         if(!support||support.normal.y<.96)return null;
+         const y=pt.y+.36-support.timeOfImpact;
+         const wet=[.035,.16,.50].some(dy=>!!waters.sample(new V(pt.x,y+dy,pt.z),10.35,.04));
+         const block=phys.world.intersectionWithShape(new V(pt.x,y+1.11,pt.z),rot,new Rap.Capsule(.72,.30),undefined,undefined,undefined,undefined,solid);
+         return {y,wet,clearM:block?0:2.05};
+       });
+       assert.equal(parts.length,7);
+       const mount=new T.Group();mount.name="m03.river-lookout.native-continuous";scene.add(mount);
+       const tint={stone:0x655e55,deck:0x9d7952,post:0x68472f,rail:0x754c30};
+       for(const [i,part] of parts.entries()){
+         const pt=point(part.center[0],part.center[2],part.center[1]-p.y),shape=new R.Cuboid(...part.size.map(x=>x/2));
+         const logged=accepted.parts[i];
+         assert.deepEqual(part.size,logged.size);
+         assert(pt.distanceTo(new V(...logged.realWorldCenter))<.00001);
+         if(part.kind==="post"||part.kind==="rail")
+           assert(!phys.world.intersectionWithShape(pt,q,shape,undefined,undefined,undefined,undefined,solid));
+         const mesh=new T.Mesh(new T.BoxGeometry(...part.size),new T.MeshLambertMaterial({color:tint[part.kind]}));
+         mesh.position.copy(pt);mesh.quaternion.copy(q);mount.add(mesh);
+         const fresh=phys.world.createCollider(R.ColliderDesc.cuboid(...part.size.map(x=>x/2)).setTranslation(...pt.toArray()).setRotation(q));
+         if(part.kind==="deck"){
+           deckGoal=pt.clone().addScaledVector(up,part.size[1]*.5+.012);deckHandle=fresh.handle;
+         }
+       }
+       phys.world.updateSceneQueries();
+       assert(deckGoal&&deckHandle!==null&&phys.canStand(deckGoal));
+       points.unshift(deckGoal);
+       // Seed once at the sampled original public platform for the ordinary
+       // boarding input. No movement authority is requested or granted.
+       game.p.copy(begin).addScaledVector(up,.058);game.prev.copy(game.p);phys.warp(game.p);
+       h.updateUI();
+       assert.equal(canvas.dataset.m02DualActive,"m02.ridge-tide");assert(h.board());
+       const seatedFrame=()=>{assert(h.tick(1/60));h.draw(1);h.restoreHero();h.updateUI();};
+       for(let i=0;i<100&&!h.mounted();i++)seatedFrame();
+       assert(h.mounted()&&!phys.capsule.isEnabled());
+       const parkedStock=JSON.parse(canvas.dataset.m02DualTrains),activeRow=parkedStock.find(row=>row[0]==="m02.ridge-tide");
+       assert(activeRow&&activeRow[2]===0);
+       assert(h.keyEvent({code:"KeyF",repeat:false},true));
+       for(let i=0;i<110&&h.busy();i++)seatedFrame();
+       const dismount=JSON.parse(canvas.dataset.m02ShaftDismount??"null");
+       const realLanding=inspect(game.p.x,game.p.z).at;
+       assert(!h.busy()&&!h.mounted()&&dismount?.capsuleEnabled===true&&phys.capsule.isEnabled()&&
+         dismount.id==="m02.tide-ledge.b"&&game.p.distanceTo(begin)<1.3&&realLanding&&
+         Math.abs(game.p.y-realLanding.y-dismount.stanceM)<.02&&link(realLanding,begin),
+         JSON.stringify({dismount,game:game.p.toArray(),begin:begin.toArray()}));
+       continuous={deckTarget:deckGoal.toArray(),parts:7,dismount,parkedStock,deckSupported:false,reboarded:false};
+     }
      assert(phys.canStand(begin));
-     const actor=begin.clone(),vel=new V(),handle=phys.capsule.handle;
+     const actor=continuousLookout?game.p:begin.clone(),vel=new V(),handle=phys.capsule.handle;
      const traces=[];
      let ticks=0;
-     phys.warp(actor);
+     const walkStartedAt=game.time;
+     if(!continuousLookout)phys.warp(actor);
      function leg(goals,label){
        let metres=0,loss=0,worstLoss=0,maxFrameM=0;
        const first=actor.toArray();
@@ -237,7 +298,7 @@ try{
            if(d.length()<.05&&Math.abs(goal.y-actor.y)<.14&&phys.grounded)break;
            d.multiplyScalar(Math.min(1.18/Math.max(d.length(),1e-9),31));
            vel.x=d.x;vel.z=d.z;vel.y=Math.max(-4,vel.y-9.81/60);
-           const prior=actor.clone(),delta=phys.move(actor,vel,++ticks/60),frame=actor.distanceTo(prior);
+           const prior=actor.clone(),delta=phys.move(actor,vel,walkStartedAt+(++ticks)/60),frame=actor.distanceTo(prior);
            metres+=frame;maxFrameM=Math.max(maxFrameM,frame);
            loss=phys.grounded?0:loss+1;worstLoss=Math.max(worstLoss,loss);
            assert(delta.length()<.10&&frame<.10&&phys.capsule.handle===handle&&phys.capsule.isEnabled());
@@ -251,10 +312,25 @@ try{
        return {first,last:actor.toArray(),metres,maxFrameM,worstLoss,grounded:phys.grounded};
      }
      try{
-       const outbound=leg([...points].reverse().slice(1),"platform-to-lookout-approach");
+       const outbound=leg([...points].reverse().slice(continuousLookout?0:1),"platform-to-lookout-approach");
+       if(continuousLookout){
+         const hit=phys.world.castRayAndGetNormal(new R.Ray(actor.clone().addScaledVector(up,.35),down),.48,true,
+           undefined,undefined,undefined,undefined,c=>c.handle===deckHandle&&c.isEnabled()&&!c.isSensor());
+         assert(hit&&hit.normal.y>.98&&Math.abs(.35-hit.timeOfImpact)<.045&&phys.grounded);
+         continuous.deckSupported=true;
+       }
        const inbound=leg(points.slice(1),"lookout-approach-to-platform");
-       assert(outbound.grounded&&inbound.grounded&&actor.distanceTo(begin)<.15);
-       walk={outbound,inbound,ticks,traces};
+       if(continuousLookout){
+         game.time=walkStartedAt+ticks/60;
+         h.updateUI();
+         assert(h.board()&&h.busy()&&!phys.capsule.isEnabled());
+         for(let i=0;i<110&&!h.mounted();i++){assert(h.tick(1/60));h.draw(1);h.restoreHero();h.updateUI();}
+         assert(h.mounted()&&!phys.capsule.isEnabled()&&phys.capsule.handle===handle);
+         assert.deepEqual(JSON.parse(canvas.dataset.m02DualTrains),continuous.parkedStock);
+         continuous.reboarded=true;
+       }
+       assert(outbound.grounded&&inbound.grounded&&new V(...inbound.last).distanceTo(begin)<.15);
+       walk={outbound,inbound,ticks,traces,...(continuous?{continuous}: {})};
      }catch(e){
        write(out,JSON.stringify({status:"HOLD_SCREENED_CANDIDATE_WALK_FAILED",source,error:String(e),ticks,traces,path},null,2)+"\n",{flag:"wx"});
        throw e;
@@ -264,8 +340,8 @@ try{
    assert.equal(canvas.dataset.m02Unified,beforeOwner);
    assert(stage.buffers.every(n=>phys.world.getCollider(n)?.isEnabled()));
    assert.deepEqual([...old.data].slice(0,saved.length),saved);
-   write(out,JSON.stringify({status:walk?"PASS_NATIVE_OLD_PATH_LOOKOUT_APPROACH_ROUND_TRIP":joined===null?"SURVEY_COMPLETE_NO_SCREENED_CONNECTION":"SCREENED_CANDIDATE_NOT_WALKED",
-     scope:"Read-only, bounded native survey of existing ground between the accepted river lookout landward approach and the old Tide Ledge platform. Not a path proof or a conclusion for the wider map.",
+   write(out,JSON.stringify({status:walk?(continuousLookout?"PASS_NATIVE_TIDE_ALIGHT_WALK_ONTO_LOOKOUT_AND_REBOARD":"PASS_NATIVE_OLD_PATH_LOOKOUT_APPROACH_ROUND_TRIP"):joined===null?"SURVEY_COMPLETE_NO_SCREENED_CONNECTION":"SCREENED_CANDIDATE_NOT_WALKED",
+     scope:continuousLookout?"Same original stationary Tide minecart and same physical player: alight, walk on existing land, enter the physically mounted lookout, return and reboard. No train motion or new operating access.":"Read-only, bounded native survey of existing ground between the accepted river lookout landward approach and the old Tide Ledge platform. Not a path proof or a conclusion for the wider map.",
      source,lookoutReceiptSHA:hash(priorWalk),stepM:step,sideMarginM:side,shape:[nx+1,nz+1],stats,edgeChecks,
      seedRegion:[A.size,B.size],outerEdgeReached:[boundary(A),boundary(B)],nearest,path,walk,
      endpoints:[endA.at.toArray(),endB.at.toArray()],routeGrant:false,newTrackM:0,newPathM:0,playerTraversal:walk?"same native player capsule; old platform to landward approach and return":"NOT RUN",android:"NOT RUN",webTouch:"NOT RUN"
