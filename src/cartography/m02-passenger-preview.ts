@@ -37,7 +37,7 @@ export function fitR02LocomotiveBody(source:T.Object3D){
 // No physics step. The path controller supplies frame(sM), signed travelled
 // metres, and authoritative stop/door state. Template may be mounted only in
 // an explicitly enabled isolated host, after full route and berth admission.
-export function createM02PassengerPreview(r02Locomotive?:T.Object3D){
+export function createM02PassengerPreview(r02Locomotive?:T.Object3D,stationaryWalkTrial=false){
  const {id,railHeadAboveFrameM:railY,cells,gaugeM}=candidate;
  const root=new T.Group(),bodyViews=new Map<string,T.Group>(),wheels:T.Group[]=[],doors=new Map<number,T.Group>();
  root.name=id;
@@ -71,7 +71,7 @@ export function createM02PassengerPreview(r02Locomotive?:T.Object3D){
    light(unit,"loco.front-lamp",1.68,railY+1.63,0,.105,amber);
   }else {
    box(unit,"coach.floor",[4.32,.15,1.74],[0,railY+.485,0],wood);
-   box(unit,"coach.roof",[4.40,.15,1.76],[0,railY+2.345,0],lacquer);
+   box(unit,"coach.roof",[4.40,stationaryWalkTrial?.10:.15,1.76],[0,railY+(stationaryWalkTrial?2.37:2.345),0],lacquer);
    for(const sign of [-1,1]){
     box(unit,"coach.end",[.105,1.70,1.74],[sign*2.135,railY+1.410,0],lacquer);
     const z=sign*.847;
@@ -81,9 +81,9 @@ export function createM02PassengerPreview(r02Locomotive?:T.Object3D){
      box(unit,"coach.window",[1.44,.97,.022],[x,railY+1.585,z],glass);
      for(const u of [-.72,0,.72])box(unit,"coach.mullion",[.058,1.00,.063],[x+u,railY+1.59,z],brass);
     }
-    box(unit,"coach.door-head",[.90,.14,.063],[0,railY+2.145,z],lacquer);
+    box(unit,"coach.door-head",[.90,stationaryWalkTrial?.10:.14,.063],[0,railY+(stationaryWalkTrial?2.37:2.145),z],lacquer);
     const panel=wrap(sign<0?"coach.left-door":"coach.right-door",0,railY+.56,z,unit);doors.set(sign,panel);
-    box(panel,"coach.door-leaf",[.81,1.44,.047],[0,.72,0],lacquer);
+    box(panel,"coach.door-leaf",[.81,stationaryWalkTrial?1.76:1.44,.047],[0,stationaryWalkTrial?.88:.72,0],lacquer);
     box(panel,"coach.door-trim",[.54,.07,.021],[0,1.24,-sign*.028],brass);
     const step=body.doors.find(x=>x.side===sign)!;
     wrap("dock."+step.id,...[step.anchorM[0],step.anchorM[1]+railY,step.anchorM[2]] as [number,number,number],unit);

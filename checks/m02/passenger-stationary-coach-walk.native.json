@@ -1,0 +1,45 @@
+{
+  "status": "PASS_NATIVE_STATIONARY_COACH_IN_AND_OUT",
+  "baseCommit": "2b0bc05fbfc2e33f51be58d58dc3116d1e42ee03",
+  "rwScope": "Default-off private native station fixture, study of the unchanged passenger coach at a surveyed platform berth. The player was spawned once at the real platform; no position overrides afterwards. No rolling train arrival, seat, inter-vehicle transfer, Web or Android.",
+  "assetInventory": {
+    "files": 91,
+    "bytes": 26160350,
+    "sha256": "c6cb383b974737bb6cf0bfa284276e1c599ad8ba92752db846800f17a9c101af"
+  },
+  "sourceSha256": {
+    "src/cartography/m02-passenger-preview.ts": "affe1ad3067e8e2a32afa9e2d10c3d000576076d7fe6344815ae5d89adcd0fd1",
+    "src/cartography/m02-transfer-native-fixture.ts": "9406880cbf49703e625627c182cc7f79721d3e57897353dbecbfa563f032ab66",
+    "tests/m02-passenger-cabin-existing-boundary.local.mjs": "03321771116623d3db5c0597f7da4449441c25f3cedf73bf228688eac03a85bd"
+  },
+  "rawEvidenceSha256": {
+    "closedBefore": "d23a936b4ae844f6a2ab234c4d22c21259946387d39e9c4d0e8266298856cb32",
+    "closedDefaultRegression": "cc35239458309e63ea957c0691b7283dc545169ae0c974e8e20d07bcb9c6ff6f",
+    "stationaryWalking": "d7ef99c8eb54c353586e13947fc1c03d6977b1a6eef96e57af951c2bdee5f1f4"
+  },
+  "defaultOff": {
+    "status": "HOLD_PHYSICAL_PASSENGER_CABIN",
+    "sameAsClosedBefore": true,
+    "playerCapsuleHeightM": 1.72,
+    "apertureM": 1.5150000000000006,
+    "cabinHeadroomM": 1.7099999999999973,
+    "unchangedClosedCoachHitM": 0.21974676847457886
+  },
+  "stationaryOn": {
+    "passengerVehicle": "m02.ridge-tide.exchange.car.passenger",
+    "secondDistinctVehicle": "m02.ridge-tide.exchange.car.mine",
+    "apertureM": 1.759999999999998,
+    "cabinHeadroomM": 1.7600000000000016,
+    "plateM": 0.5200000000000014,
+    "inboundM": 1.3500643210438228,
+    "outboundM": 1.4874439685300933,
+    "recordedGroundedSamples": 18,
+    "actualCoachFloorAndPlatformWitnesses": true,
+    "closureDeniedWithActorInside": true,
+    "restoredOriginalHullAfterExit": true
+  },
+  "legacyRailOwnersAndSyntheticKeysUnchanged": true,
+  "shaftClosed": true,
+  "routeGrant": false,
+  "operationalTrackAddedM": 0
+}

@@ -19,7 +19,7 @@ const V=T.Vector3,Q=T.Quaternion;
 const up=new V(0,1,0), down=new V(0,-1,0);
 function check(c:unknown,msg:string):asserts c{if(!c)throw Error("M02 transfer physical: "+msg)}
 function reverse(p:Pose):Pose{return {...p,tangent:p.tangent.map(f=>-f) as unknown as RailVec,bankRad:-p.bankRad}}
-export function mountIsolatedTransfer(scene:T.Scene,world:R.World,site:Site,r:TransferSiteRecipe,works:Works,locomotive?:T.Object3D,externalTerrain=false,stationaryMineDoorTrial=false,stationaryMineBenchTrial=false,stationaryMineSealTrial=false,closedOriginalShaftReceiverTrial=false){
+export function mountIsolatedTransfer(scene:T.Scene,world:R.World,site:Site,r:TransferSiteRecipe,works:Works,locomotive?:T.Object3D,externalTerrain=false,stationaryMineDoorTrial=false,stationaryMineBenchTrial=false,stationaryMineSealTrial=false,closedOriginalShaftReceiverTrial=false,stationaryPassengerDoorTrial=false){
  const group=new T.Group();group.name=r.id+".physical-lab";scene.add(group);
  const s43Scene=new T.Scene();group.add(s43Scene);
  const mat=new Map<number,T.MeshLambertMaterial>();
@@ -112,7 +112,7 @@ export function mountIsolatedTransfer(scene:T.Scene,world:R.World,site:Site,r:Tr
  type Witness={role:ExchangeRole;group:R.RigidBody[];c:R.Collider[];shell:T.Mesh[];
    position:RailVec;facing:1|-1;stationary:boolean};
  const travel:Record<ExchangeRole,Witness>=Object.create(null);
- const passengerVisual=createM02PassengerPreview(locomotive);
+ const passengerVisual=createM02PassengerPreview(locomotive,stationaryPassengerDoorTrial);
  group.add(passengerVisual.root);
  function initial(role:ExchangeRole,f:Pose,facing:1|-1){
    check(!travel[role],"duplicate stable vehicle");
@@ -189,7 +189,7 @@ export function mountIsolatedTransfer(scene:T.Scene,world:R.World,site:Site,r:Tr
     if(n<.92||d>.024)return null;
     return {errorM:Math.max(d,L.errorM,R0.errorM),normalY:Math.min(n,L.normalY,R0.normalY),name:physical.get(tread.collider.handle)!.id,bridged:true};
  };
- type Cabin={bench?:{collider:R.Collider;surface:T.Vector3;stand:T.Vector3};body:R.RigidBody;hull:R.Collider;closed:R.Shape;visual:T.Group;parked:T.Vector3;parkedRotation:T.Quaternion;threshold:{center:RailVec;size:RailVec};gate?:ReturnType<typeof place>;seal?:{actor:number;revision:number};rails:ReturnType<typeof place>[];original:T.Mesh};
+ type Cabin={bench?:{collider:R.Collider;surface:T.Vector3;stand:T.Vector3};body:R.RigidBody;hull:R.Collider;closed:R.Shape;visual:T.Group;parked:T.Vector3;parkedRotation:T.Quaternion;threshold:{center:RailVec;size:RailVec};gate?:ReturnType<typeof place>;seal?:{actor:number;revision:number};rails:ReturnType<typeof place>[];original:T.Mesh;originalVisible?:boolean};
  let board:{role:ExchangeRole;object:ReturnType<typeof place>;at:T.Vector3;rot:T.Quaternion;length:number;cabin?:Cabin}|null=null;
  // Opt-in native trial. The cabin is already stopped at the interlocked dock.
  // Hold its existing body fixed for ordinary grounded walking; retain its
@@ -239,6 +239,42 @@ export function mountIsolatedTransfer(scene:T.Scene,world:R.World,site:Site,r:Tr
    const threshold={center:[0,ground+.23,sideSign*(w/2-.035)] as RailVec,size:[.90,.46,.07] as RailVec};
    return {body,hull,closed,visual,parked:visual.position.clone(),parkedRotation:visual.quaternion.clone(),threshold,rails,original:car.shell[0],bench};
  }
+
+ // The opt-in coach remains the original rigid body and berth. Open the
+ // conservative transit envelope into an interior only while immobilised.
+ // All surfaces remain inside the existing outer vehicle dimensions.
+ function openPassengerCabin(car:Witness,f:ReturnType<typeof railFrame>,side:T.Vector3):Cabin{
+   const u=SURFACE_PASSENGER_PROFILE.cells[1],hull=car.c[1],body=car.group[1],closed=hull.shape;
+   const pos=hull.translation(),rot=hull.rotation(),q=new Q(rot.x,rot.y,rot.z,rot.w);
+   const sideSign=side.dot(new V(0,0,1).applyQuaternion(q))>=0?1:-1;
+   const y=railHeadTopM+f.p.y-pos.y,H=u.topAboveRailM-u.bottomAboveRailM,L=u.lengthM,W=u.widthM;
+   const floorY=y+.56,ceiling=y+2.32,door=.93,wall=.07;
+   check(floorY+H/2>.08&&floorY+1.72<ceiling&&ceiling+.10<=H/2+.009,"coach interior must fit checked transit envelope");
+   check(body.bodyType()===R.RigidBodyType.KinematicPositionBased,"expected ordinary coach motion body at dock");
+   const boxVertices:number[]=[];
+   for(const a of [-1,1])for(const b of [-H/2,floorY])for(const c of [-1,1])boxVertices.push(a*L/2,b,c*W/2);
+   body.setBodyType(R.RigidBodyType.Fixed,true);
+   hull.setShape(new R.ConvexPolyhedron(new Float32Array(boxVertices)));
+   const visual=new T.Group();visual.name=r.id+".coach-cabin-collision";
+   visual.visible=false;
+   visual.position.set(pos.x,pos.y,pos.z);visual.quaternion.copy(q);group.add(visual);
+   const parts:Cabin["rails"]=[];
+   const add=(id:string,center:RailVec,size:RailVec)=>parts.push(place(r.id+".coach-cabin."+id,"coach-cabin",0x315a57,new V(...center),new Q(),size,body,visual));
+   const openZ=sideSign*(W/2-wall/2),closedZ=-openZ,wallY=(ceiling+floorY)/2,wallH=ceiling-floorY;
+   add("roof",[0,ceiling+.05,0],[L,.10,W]);
+   add("far-wall",[0,wallY,closedZ],[L,wallH,wall]);
+   for(const sign of [-1,1]){
+     add("near-wall."+sign,[sign*(L+door)/4,wallY,openZ],[(L-door)/2,wallH,wall]);
+     add("end."+sign,[sign*(L/2-.0525),wallY,0],[.105,wallH,W]);
+   }
+   for(const seat of u.seats){
+     const [a,b,c]=seat.anchorM;
+     add(seat.id+".bench",[a,y+b-.15,c],[.46,.10,.44]);
+     add(seat.id+".back",[a-seat.facing*.20,y+b+.115,c],[.08,.47,.44]);
+   }
+   return {body,hull,closed,visual,parked:visual.position.clone(),parkedRotation:q,
+     threshold:{center:[0,wallY,openZ],size:[door,wallH,wall]},rails:parts,original:car.shell[1],originalVisible:car.shell[1].visible};
+ }
  function openBoarding(role:ExchangeRole,p:Pose,facing:1|-1){
    const car=travel[role];
    check(!board&&car&&car.stationary&&new V(...car.position).distanceTo(new V(...p.position))<=.001&&
@@ -255,7 +291,7 @@ export function mountIsolatedTransfer(scene:T.Scene,world:R.World,site:Site,r:Tr
    const rot=new Q().setFromRotationMatrix(new T.Matrix4().makeBasis(tangent,normal,right));
    const at=edge.clone().lerp(sill,.5).addScaledVector(normal,-.028);
    const object=place(r.id+".boarding-plate","board-plate",0x866d56,at,rot,[length+.046,.056,.75]);
-   board={role,object,at,rot,length,cabin:role==="mine"&&stationaryMineDoorTrial?openMineCabin(car,f,side):undefined};
+   board={role,object,at,rot,length,cabin:role==="mine"&&stationaryMineDoorTrial?openMineCabin(car,f,side):role==="passenger"&&stationaryPassengerDoorTrial?openPassengerCabin(car,f,side):undefined};
    if(role==="passenger"){
      const door=side.dot(f.right)*facing>0?1:-1,head=facing===1?p:reverse(p);
      passengerVisual.pose(0,0,s=>({...head,position:head.position.map((v,i)=>v+head.tangent[i]*s) as unknown as RailVec}),door);
@@ -401,7 +437,7 @@ export function mountIsolatedTransfer(scene:T.Scene,world:R.World,site:Site,r:Tr
      const park=body.translation(),facing=body.rotation();
      body.setBodyType(R.RigidBodyType.KinematicPositionBased,true);
      body.setNextKinematicTranslation(park);body.setNextKinematicRotation(facing);
-     group.remove(visual);original.visible=true;
+     group.remove(visual);original.visible=board.cabin.originalVisible??true;
      for(const {c} of rails){physical.delete(c.handle);world.removeCollider(c,true);}
    }
    group.remove(board.object.mesh);physical.delete(board.object.c.handle);world.removeCollider(board.object.c,true);
