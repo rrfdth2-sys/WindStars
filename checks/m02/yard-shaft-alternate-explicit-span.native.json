@@ -1,0 +1,75 @@
+{
+  "status": "HOLD_NATIVE_ALTERNATE_EXPLICIT_SPAN_SUPPORT_AND_STOCK_CLEARANCE",
+  "parent": "7bb6b2e0cac7312c8a332bd4f62356d944667070",
+  "testOnly": true,
+  "defaultOff": true,
+  "nativeExitCodes": {
+    "on": 0,
+    "off": 0
+  },
+  "runtimeFlagsForTest": [
+    "WS_M02_YARD_SHAFT_CLOSED_WINDOW_NATIVE_PROBE=1",
+    "WS_M02_ALT_SHAFT_SPAN_NATIVE=1"
+  ],
+  "privateRawSha256": {
+    "on": "d16f8109b463ba32c42cfa68a8eba4445608ae0c34b1bc4e4605fcdd3f210ec9",
+    "off": "4bcb411ec25c1f25ea214ffa259249802cfbd658781cdab6232b276ae1044863",
+    "earlierAlternateScreen": "698f0470fed061ce6e8558b79c22b0b4d01f12fe4be6407172ae650f0a812763"
+  },
+  "sameSourceOffByteIdenticalToPublishedBaseline": true,
+  "alignment": {
+    "yard": {
+      "run": "m02.ridge-tide.exchange.lead",
+      "chainageM": 17.5
+    },
+    "tide": {
+      "run": "m02.ridge-tide.high",
+      "chainageM": 74
+    },
+    "computedCurveLengthM": 18.769265459,
+    "virtualSpanControlDepthM": 0.52,
+    "upperTideConnectionDirection": "forward; not toward the lift"
+  },
+  "fullStockStaticSurvey": {
+    "poses": 224,
+    "maxStepM": 0.1,
+    "outsideCandidateEndpointsM": 1.75,
+    "stockEnvelope": {
+      "halfLengthM": 1.7,
+      "halfWidthM": 1.145,
+      "topAboveRailM": 2.354
+    },
+    "yardRailIntersectionsAtInteriorPoses": 17,
+    "yardSeamIntersectionsOnCandidate": [
+      17,
+      17
+    ],
+    "tideSeamTerrainIntersectionsOnCandidate": [
+      13,
+      17
+    ],
+    "wetOrProtectedPoses": 0
+  },
+  "pierBearingSurvey": {
+    "footingSamples": 1377,
+    "footingLocations": 9,
+    "yardLocationsPassing": [
+      1,
+      5
+    ],
+    "tideLocationsPassing": [
+      0,
+      4
+    ],
+    "tideBestNetRiseM": -0.311962189,
+    "requiredNetRiseM": 0.34,
+    "wetOrProtectedFootingSamples": 0
+  },
+  "scope": "Existing Forge minimum cross section modeled as virtual colliders in the real native scene, with separate real formation/water and both seam stock checks. No rail, support, geometry, cap state, vehicle movement, or grant changed.",
+  "originalAndYardCapsRetained": true,
+  "addedOperationalRailM": 0,
+  "webTouch": "NOT RUN",
+  "android": "NOT RUN",
+  "testSha256": "3835824b05902ab68057234d8da9b8e217ad4017a7b5bbdb39bf772bb57d8600",
+  "earlierScreenScope": "390 heuristic single-cubic endpoint trials to select a candidate only. The prior sampled compact slice/ordinary support proxy is not full stock sweep or bearing proof and is superseded here for this alignment."
+}

@@ -216,7 +216,88 @@ try{
  phys.stream(new T.Vector3(...dep.deck.center));phys.world.updateSceneQueries();
  const rig=mountIsolatedTransfer(scene,phys.world,dep,recipe,transferWorks,undefined,true,true,cabinPoseProbe||dockSealProbe,dockSealProbe,closedReceiverProbe);
  assert.equal(rig.soil,null,"cannot duplicate world terrain");
- if(closedReceiverProbe||process.env.WS_M02_YARD_SHAFT_RECEIVER_SURVEY==="1"){
+ if(process.env.WS_M02_ALT_SHAFT_SPAN_NATIVE==="1"){
+   assert(upperNativeWindow&&rig.receiverBuffer?.isEnabled()&&!rig.receiverBuffer.isSensor());
+   const {compileFixedRailLane}=await mod("cartography/rail-line");
+   const {MINE_CART_PROFILE:p}=await mod("cartography/m02-vehicle-profile");
+   const {railHeadTopM}=await mod("cartography/rail-volume");
+   const A=dep.lanes.lead.lane.at(17.5),B=dep.old.at(74),V=T.Vector3,a=new V(...A.position),b=new V(...B.position),d=a.distanceTo(b);
+   const points=[a.toArray(),a.clone().addScaledVector(new V(...A.tangent),-.55*d).toArray(),
+     b.clone().addScaledVector(new V(...B.tangent),-.28*d).toArray(),b.toArray()];
+   const lane=compileFixedRailLane("main",[{id:"m02.alt-survey-only",points}],p.maxGrade,p.minRadiusM,0),length=lane.lengthM;
+   assert(Math.abs(length-18.769265459008576)<1e-7);
+   const left=12.512843639339051,right=length,localDesignDepth=.52;
+   assert(right-left<Math.min(42,localDesignDepth*38)&&localDesignDepth>=.42&&localDesignDepth<=1.20);
+   const depth=s=>.42+(localDesignDepth-.42)*Math.max(0,Math.min(1,(s-left)/3,(right-s)/3));
+   let streamCell="";
+   const stream=f=>{const k=[f.p.x,f.p.z].map(u=>Math.floor(u/32)).join(",");
+    if(k!==streamCell){phys.stream(f.p);phys.world.updateSceneQueries();streamCell=k;}};
+   const up=new V(0,1,0),oldSoil=c=>c.isEnabled()&&!c.isSensor()&&[R.ShapeType.TriMesh,R.ShapeType.HeightField].includes(c.shapeType())&&c.handle!==phys.capsule.handle;
+   const cast=(P,h=13.5)=>phys.world.castRayAndGetNormal(new R.Ray(P,up.clone().negate()),h,true,
+    undefined,undefined,undefined,undefined,oldSoil);
+   const waterAt=P=>[-.55,-.18,.02,.30,.90,2.30].some(y=>!!waters.sample(P.clone().addScaledVector(up,y),0));
+   const posts=[],footingPositions=[left-.30,left-.15,left,left+.15,left+.30,right-.45,right-.30,right-.15,right];
+   for(const s of footingPositions){
+     const f=railFrame(lane.at(s));stream(f);
+     const t=f.f.clone().setY(0).normalize(),row=[];
+     for(let x=-4;x<=4;x++)for(let z=-8;z<=8;z++){
+       const P=f.p.clone().addScaledVector(t,x*.1125).addScaledVector(f.right,z*.12);
+       const origin=P.clone().addScaledVector(up,.08),h=cast(origin);
+       row.push({bearing:h&&h.normal.y>=.85?origin.y-h.timeOfImpact:null,normal:h?.normal.y??null,
+          wet:waterAt(P),protected:protection(P.x,P.z)});
+     }
+     const g=row.filter(x=>x.bearing!==null).map(x=>x.bearing);
+     const low=Math.min(...g),high=Math.max(...g),top=f.p.y-depth(s)+.1,base=low-.20;
+     const footprint={s,xyz:f.p.toArray(),samples:row.length,validBearing:g.length,low,high,top,base,netRise:top-high,
+       minRequiredRise:.34,wet:row.filter(x=>x.wet).length,protected:row.filter(x=>x.protected).length,thresholdPass:g.length===row.length&&top>high+.34&&top-base<=13,solidContacts:[]};
+     if(top>base&&Number.isFinite(base)){
+       const q=f.q,center=f.p.clone().setY((base+top)/2),shape=new R.Cuboid(.45,(top-base)/2,.96);
+       phys.world.intersectionsWithShape(center,q,shape,c=>{
+         if(c.isEnabled()&&!c.isSensor()&&!oldSoil(c)&&c.handle!==phys.capsule.handle)
+           footprint.solidContacts.push(c.handle===rig.receiverBuffer.handle?"yard-cap":rig.physical.get(c.handle)?.group??(oldScene.has(c.handle)?"original-fixed-or-stock":"other"));
+         return true;
+       });
+     }
+     posts.push(footprint);
+   }
+   const stations=[],cap=rig.receiverBuffer;
+   const size=new R.Cuboid(p.halfLongM,p.topSweepAboveRailM/2,p.halfSweepM);
+   const parentLane=(s)=>s<0?dep.lanes.lead.lane.at(17.5-s):dep.old.at(74+s-length);
+   const frames=s=>s<0||s>length?parentLane(s):lane.at(s);
+   const from=-1.75,to=length+1.75,n=Math.ceil((to-from)/.10);
+   for(let i=0;i<=n;i++){
+     const s=from+i*(to-from)/n, f=railFrame(frames(s));stream(f);
+     const zone=s<1.7?"yard-seam":s>length-1.7?"tide-seam":"interior";
+     const cent=f.p.clone().addScaledVector(f.u,railHeadTopM+p.topSweepAboveRailM/2);
+     const props=[];
+     phys.world.intersectionsWithShape(cent,f.q,size,c=>{
+       if(c.isEnabled()&&!c.isSensor()&&c.handle!==phys.capsule.handle)
+         props.push(c.handle===cap.handle?"yard-cap":rig.physical.get(c.handle)?.group??(oldSoil(c)?"terrain-or-rock":oldScene.has(c.handle)?"original-fixed-or-stock":"other"));
+       return true;
+     });
+     const d0=depth(s),bed=f.p.clone().addScaledVector(up,-(.182+.004)/2);
+     const beams=[[-.68,-(d0+.166)/2,.118,(d0-.166)/2],[.68,-(d0+.166)/2,.118,(d0-.166)/2],[0,-(.182+.004)/2,1.03,(.182-.004)/2]];
+     const structure=[];
+     for(const [lat,y,hW,hY] of beams){
+       const pos=f.p.clone().addScaledVector(f.right,lat).addScaledVector(up,y);
+       phys.world.intersectionsWithShape(pos,f.q,new R.Cuboid(.055,hY,hW),c=>{
+         if(c.isEnabled()&&!c.isSensor()&&c.handle!==phys.capsule.handle)
+           structure.push(c.handle===cap.handle?"yard-cap":rig.physical.get(c.handle)?.group??(oldSoil(c)?"terrain-or-rock":oldScene.has(c.handle)?"original-fixed-or-stock":"other"));
+         return true;
+       });
+     }
+     const wash=[-1.03,0,1.03].some(x=>waterAt(f.p.clone().addScaledVector(f.right,x)));
+     const protectedFootprint=[-1.03,0,1.03].some(x=>{const P=f.p.clone().addScaledVector(f.right,x);return protection(P.x,P.z);});
+     stations.push({s,zone,xyz:f.p.toArray(),stock:[...new Set(props)],virtualBedAndGirders:[...new Set(structure)],wash,protectedFootprint});
+   }
+   const nativeCapStillClosed=cap.isEnabled()&&!cap.isSensor()&&!rig.request("donor","through")&&!rig.request("donor","store");
+   assert(nativeCapStillClosed&&mine.noPublicRouting&&mine.upperReceiverNative.mainOnly&&mine.upperReceiverNative.pinLive&&stage.buffers.every(n=>phys.world.getCollider(n)?.isEnabled()));
+   assert.deepEqual([...old.data].slice(0,saved.length),saved);
+   write(out,JSON.stringify({status:"READ_ONLY_NATIVE_ALTERNATE_SPAN_FOUNDATION_AND_SEAM_SCREEN",
+    measuredAlignment:{start:{run:dep.lanes.lead.run.id,s:17.5},end:{run:recipe.source.mineLead,s:74},length},
+    span:{left,right,depth:localDesignDepth},fieldPosts:posts,stations,nativeCapStillClosed,originalCap:mine.externalCap,
+    zeroNewOperationalM:0,authorityGranted:false,scope:"Native virtual geometry only; full-stock static 0.1m sampling includes both 1.7m seam areas and past endpoints, is not installed railway or route approval"},null,2)+"\n",{flag:"wx"});
+ }else if(closedReceiverProbe||process.env.WS_M02_YARD_SHAFT_RECEIVER_SURVEY==="1"){
    // Keep both real owner installations unchanged; ownership is distinguished
    // by collider identity, not by which overlapping face Rapier returns first.
    phys.world.updateSceneQueries();
