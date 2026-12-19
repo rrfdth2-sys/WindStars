@@ -1,6 +1,6 @@
 import R from "@dimforge/rapier3d-compat";
 import * as T from "three";
-import type {Physics} from "../physics";
+import {dockedPassenger,type DockAvatarHost} from "./m02-docked-passenger.local";
 import {path,reserved} from "../land";
 import {withinWorld} from "./active";
 import {waters} from "./water/map";
@@ -57,7 +57,7 @@ export async function prepareUnifiedYard(){
   if(delta!==165)throw Error("Unified yard shifted from its surveyed grading footprint");
   works=result;return patched;
  };
- return {bake,mount(host:{scene:T.Scene;phys:Physics;game:{p:T.Vector3};canvas:HTMLCanvasElement;toast:(text:string)=>void;busy:()=>boolean;uiAvailable:()=>boolean}){
+ return {bake,mount(host:DockAvatarHost&{scene:T.Scene;canvas:HTMLCanvasElement;busy:()=>boolean;uiAvailable:()=>boolean}){
   if(!works||mounted||!scoped())throw Error("Unsafe unified yard mount");
   const stored=localStorage.getItem(key);
   const parking=stored===null?null:readTransferParking(site.contract,JSON.parse(stored));
@@ -84,6 +84,11 @@ export async function prepareUnifiedYard(){
   const ui=document.createElement("section");ui.id="m02-unified-yard-controls";
   ui.style.cssText="position:fixed;left:12px;top:14%;z-index:5;max-width:190px;background:#182938;color:#fff;padding:8px";
   ui.innerHTML='<div>银岭换乘站 · 测试</div><output></output><br><button data-yard="call" style="min-height:44px">召车</button> <button data-yard="park" style="min-height:44px">退储</button> <button data-yard="stop" style="min-height:44px">停止</button>';
+  const seatTrial=benchTrial&&import.meta.env.VITE_WS_M02_UNIFIED_YARD_SEAT==="1";
+  if(seatTrial){
+  Object.assign(ui.style,{left:"auto",right:"12px",top:"8px"});
+  ui.insertAdjacentHTML("beforeend",'<br><button data-yard="sit" style="min-height:44px">落座</button> <button data-yard="stand" style="min-height:44px">起身</button>');
+  }
   if(dockTrial)ui.insertAdjacentHTML("beforeend",'<br><button data-yard="deploy" style="min-height:44px">放下踏板</button> <button data-yard="retract" style="min-height:44px">收起踏板</button>');
   ui.hidden=true;host.canvas.parentElement?.append(ui);
   const button=(action:string)=>ui.querySelector<HTMLButtonElement>(`[data-yard="${action}"]`)!;
@@ -94,13 +99,23 @@ export async function prepareUnifiedYard(){
   const canDeploy=()=>dockTrial&&readyToDock&&!plate&&!pending&&!authorized&&host.uiAvailable()&&safeFloor()&&
    drives.mine.current().zone==="platform"&&!drives.mine.target()&&drives.mine.cart.view().v===0&&
    drives.mine.cart.view().arm==="brake"&&rig.travel.mine.stationary;
+  const readBench=()=>benchTrial?rig.mineBenchReadback(host.phys.capsule):null;
+  const canSit=()=>seatTrial&&!!plate&&!host.busy()&&host.uiAvailable()&&mineFixed()&&
+    drives.mine.cart.view().v===0&&rig.mineCabinFooting(host.game.p,host.phys.capsule);
+  const passenger=dockedPassenger(host,readBench,()=>{
+    const t=drives.mine.point().tangent;return Math.atan2(-t[0],-t[2]);
+  },canSit);
+  if(seatTrial){
+    button("sit").onclick=()=>{if(!passenger.sit())host.toast("请走到坐板旁的平整车内地面");};
+    button("stand").onclick=()=>{if(!passenger.stand())host.toast("起身处暂时没有安全空间");};
+  }
   if(dockTrial){
    button("deploy").onclick=()=>{
     if(!canDeploy())return;
     plate=rig.openBoarding("mine",drives.mine.point(),drives.mine.current().facing);
    };
    button("retract").onclick=()=>{
-    if(!plate||host.busy()||!host.uiAvailable()||!host.phys.capsule.isEnabled())return;
+    if(!plate||passenger.busy()||host.busy()||!host.uiAvailable()||!host.phys.capsule.isEnabled())return;
     if(!rig.closeBoarding(new Set([host.phys.capsule.handle]))){
       blockedRetraction++;host.toast("踏板或车厢里有人，不能收起");return;
     }
@@ -109,7 +124,7 @@ export async function prepareUnifiedYard(){
   }
   const queue=(action:NonNullable<typeof pending>)=>{
    if(!safeFloor()||!host.uiAvailable()){host.toast("请站到换乘站台的安全位置");return;}
-   if(drives.mine.target()||pending||plate)return;
+   if(drives.mine.target()||pending||plate||passenger.busy())return;
    if(action==="mine-to-store")desk.cancel();
    pending=action;
   };
@@ -147,19 +162,23 @@ export async function prepareUnifiedYard(){
    ui.hidden=host.busy()||!host.uiAvailable()||host.game.p.distanceTo(new T.Vector3(...site.deck.center))>10;
    button("call").disabled=!safeFloor()||!!mine.target()||mine.current().zone!=="mine-store";
    button("park").disabled=!safeFloor()||!!mine.target()||mine.current().zone!=="platform"||!!plate;
+   if(seatTrial){
+    button("sit").disabled=!canSit()||passenger.busy();
+    button("stand").disabled=passenger.view().phase!=="seated";
+   }
    if(dockTrial){
     button("deploy").disabled=!canDeploy();
-    button("retract").disabled=!plate;
+    button("retract").disabled=!plate||passenger.busy();
    }
    const q=mine.cart.view();
    host.canvas.dataset.m02UnifiedYard=JSON.stringify({status:cmd.kind,originalStation:site.deck.center,grounded:safeFloor(),v:q.v,s:q.s,
-    mine:{id:site.contract.vehicles.mine,berth:mine.current().id,moving:!!mine.target(),xyz:mine.point().position},passenger:{id:site.contract.vehicles.passenger,xyz:drives.passenger.point().position},occupiedAvatar:false,routeGrant:false,
+    mine:{id:site.contract.vehicles.mine,berth:mine.current().id,moving:!!mine.target(),xyz:mine.point().position},passenger:{id:site.contract.vehicles.passenger,xyz:drives.passenger.point().position},occupiedAvatar:passenger.busy(),routeGrant:false,
     ...(dockTrial?{dock:{open:!!plate,bodyFixed:mineFixed(),physicalPlate:!!plate?.c.isEnabled(),
       serial:rig.travel.mine.group[0].handle,blockedRetraction,edge:plate?.edge.toArray(),sill:plate?.sill.toArray(),
       player:host.game.p.toArray(),grounded:host.phys.grounded,
-      bench:benchTrial?rig.mineBenchReadback(host.phys.capsule):null,
+      bench:readBench(),...(seatTrial?{seat:passenger.view()}:{}),
       cabinFooting:!host.busy()&&host.phys.grounded&&rig.mineCabinFooting(host.game.p,host.phys.capsule)}}:{})});
   }
-  return {tick};
+  return {tick:(dt:number)=>{tick(dt);return passenger.tick(dt);},busy:passenger.busy,draw:passenger.draw,restoreHero:passenger.restoreHero};
  }};
 }

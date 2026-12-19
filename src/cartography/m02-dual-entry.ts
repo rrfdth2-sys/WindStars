@@ -28,11 +28,15 @@ export async function mountM02Landscape(isolatedBake?:CandidateGroundBake){
 export async function openM02WorldRail(host:Parameters<typeof creekwind>[0]){
   if(import.meta.env.VITE_WS_M02_JADE_MIRROR==="1"&&!import.meta.env.VITE_WS_M02_UNIFIED)return (await import("./m02-jade-mirror-entry")).openJadeMirrorWorld(host);
   if(import.meta.env.VITE_WS_M02_UNIFIED==="1"){
-    const state=await (await import("./m02-jade-mirror-entry")).openJadeMirrorWorld(host,true);
+    let yardSeatBusy=()=>false;
+    const state=await (await import("./m02-jade-mirror-entry")).openJadeMirrorWorld({...host,uiAvailable:()=>!yardSeatBusy()&&(host.uiAvailable?.()??true)},true);
     if(import.meta.env.VITE_WS_RECOVERY_SEALED_FORGE==="1")
       (await import("./m02-forge-co-install-recovery.local")).mountRecoveredSealedForge(host);
     if(yard){const dispatch=yard.mount({...host,busy:state.busy,uiAvailable:host.uiAvailable??(()=>true)});
-      return {...state,tick:(dt:number)=>{dispatch.tick(dt);return state.tick(dt);}};
+      yardSeatBusy=dispatch.busy;
+      return {...state,busy:()=>dispatch.busy()||state.busy(),mounted:()=>dispatch.busy()||state.mounted(),
+        board:()=>!dispatch.busy()&&state.board(),tick:(dt:number)=>dispatch.tick(dt)||state.tick(dt),
+        draw:(alpha:number)=>{state.draw(alpha);dispatch.draw();},restoreHero:()=>{state.restoreHero();dispatch.restoreHero();}};
     }
     return state;
   }
