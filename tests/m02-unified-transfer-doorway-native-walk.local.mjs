@@ -207,6 +207,61 @@ try{
  phys.stream(new T.Vector3(...dep.deck.center));phys.world.updateSceneQueries();
  const rig=mountIsolatedTransfer(scene,phys.world,dep,recipe,transferWorks,undefined,true,true,cabinPoseProbe||dockSealProbe,dockSealProbe);
  assert.equal(rig.soil,null,"cannot duplicate world terrain");
+ if(process.env.WS_M02_YARD_SHAFT_RECEIVER_SURVEY==="1"){
+   // Keep both real owner installations unchanged; ownership is distinguished
+   // by collider identity, not by which overlapping face Rapier returns first.
+   phys.world.updateSceneQueries();
+   const {railHeadTopM}=await mod("cartography/rail-volume");
+   const receiver=dep.contract.berths.mine.find(b=>b.zone==="shaft");
+   assert(receiver&&receiver.runId===recipe.source.mineLead&&receiver.sM<dep.donorToeM);
+   const ownerRead=(s,lat,filter)=>{
+     const f=railFrame(dep.old.at(s)),a=f.p.clone().addScaledVector(f.right,lat).addScaledVector(f.u,.42);
+     const r=phys.world.castRayAndGetNormal(new R.Ray(a,f.u.clone().negate()),.51,true,undefined,undefined,undefined,undefined,
+       c=>filter(c)&&c.handle!==phys.capsule.handle&&c.isEnabled()&&!c.isSensor());
+     if(!r)return null;
+     const heightM=.42-r.timeOfImpact,normal=f.u.dot(r.normal);
+     return {heightM,normal,proved:Math.abs(heightM-railHeadTopM)<=.008&&normal>=.92,
+             collider:r.collider.handle,shape:r.collider.shapeType()};
+   };
+   const oldHead=c=>oldScene.has(c.handle),newHead=c=>rig.physical.get(c.handle)?.group==="steel";
+   const samples=[];
+   const record=(s,interval)=>{
+     const f=dep.old.at(s),wheels=[-.53,.53].map(x=>{
+       const old=ownerRead(s,x,oldHead),yard=ownerRead(s,x,newHead),center=ownerRead(s,0,oldHead);
+       return {x,old,yard,center};
+     });
+     samples.push({s,interval,xyz:f.position,wheels});
+   };
+   // Fixed receiver approach ends before the mechanism. Examine the common
+   // toe separately: pointing to the same metre does not make a route valid.
+   for(let i=0;i<52;i++)record(receiver.sM-1.50+i*.10,"upper-shaft-receiver-approach");
+   for(let i=0;i<15;i++)record(dep.donorToeM+.13+i*.30,"turnout-main-window");
+   const counts=Object.fromEntries([...new Set(samples.map(a=>a.interval))].map(k=>{
+     const rows=samples.filter(a=>a.interval===k);
+     const on=(name,r)=>r.wheels.every(x=>x[name]?.proved);
+     return [k,{frames:rows.length,oldTwoHeads:rows.filter(r=>on("old",r)).length,
+       yardTwoHeads:rows.filter(r=>on("yard",r)).length,centerOldControl:rows.filter(r=>r.wheels[0].center?.proved).length,
+       twoSteelOwners:rows.filter(r=>on("old",r)&&on("yard",r)&&r.wheels.every(w=>w.old.collider!==w.yard.collider)).length,
+       maxVerticalMismatchM:Math.max(0,...rows.flatMap(r=>r.wheels.filter(w=>w.old?.proved&&w.yard?.proved).map(w=>Math.abs(w.old.heightM-w.yard.heightM))))}];
+   }));
+   const approach=counts["upper-shaft-receiver-approach"],throat=rig.feedback("donor");
+   const common=dep.lanes.common.lane.at(dep.lengths.common/2+.097);
+   const commonYardControl=[-1,1].every(hand=>!!rig.head(common,hand));
+   assert(approach.oldTwoHeads>=44&&approach.centerOldControl===0&&commonYardControl,
+     JSON.stringify({counts,throat}));
+   assert(throat.valid&&!throat.moving&&throat.pin==="through"&&throat.blade==="through");
+   assert.equal(rig.feedback("donor").pin,"through");
+   assert(!h.mounted()&&!h.busy()&&canvas.dataset.m02Unified===beforeOwner&&mine.noPublicRouting);
+   assert(stage.buffers.every(n=>phys.world.getCollider(n)?.isEnabled()));
+   assert.deepEqual([...old.data].slice(0,saved.length),saved);
+   write(out,JSON.stringify({
+     status:"SURVEY_VERIFIED_YARD_SHAFT_RECEIVER_WITHOUT_HANDOFF",
+     scope:"Read-only receiver approach and donor turnout in the actual closed joint native world. Separate original and yard collider readbacks, with positive platform and original approach controls. No route or actual shaft custody added.",
+     base:JSON.parse(read(web+".receipt.json")).result,vehicleIds:[mine.id,dep.contract.vehicles.mine],receiver,donorToeM:dep.donorToeM,
+     counts,throat,commonYardControl,originalOwners:registry.owners,closedOriginalCap:mine.externalCap,samples,routeGrant:false,
+     waivedColliders:0,newOperationalRailM:0,riding:"NOT RUN",webTouch:"NOT RUN",android:"NOT RUN"
+   },null,2)+"\n",{flag:"wx"});
+ }else{
  const first=role=>dep.contract.berths[role].find(x=>x.zone==="platform"&&localDiagnostic&&role==="mine")??dep.contract.berths[role][0];
  const parked=[];
  for(const role of ["passenger","mine"]){
@@ -631,4 +686,5 @@ try{
  delete driveReceipt.live;saveDrive();
  }catch(e){driveReceipt.error=String(e.stack??e);saveDrive();throw e;}
 
+ }
 }finally{await v.close();}

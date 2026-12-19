@@ -1,0 +1,54 @@
+{
+  "status": "SURVEY_VERIFIED_YARD_SHAFT_RECEIVER_WITHOUT_HANDOFF",
+  "scope": "Read-only receiver approach and donor turnout in the actual closed joint native world. Separate original and yard collider readbacks, with positive platform and original approach controls. No route or actual shaft custody added.",
+  "base": {
+    "files": 91,
+    "bytes": 26160350,
+    "sha256": "c6cb383b974737bb6cf0bfa284276e1c599ad8ba92752db846800f17a9c101af"
+  },
+  "vehicleIds": [
+    "m02.ridge-tide.loaded",
+    "m02.ridge-tide.exchange.car.mine"
+  ],
+  "counts": {
+    "upper-shaft-receiver-approach": {
+      "frames": 52,
+      "oldTwoHeads": 52,
+      "yardTwoHeads": 52,
+      "centerOldControl": 0,
+      "twoSteelOwners": 52,
+      "maxVerticalMismatchM": 0.0001710653305053711
+    },
+    "turnout-main-window": {
+      "frames": 15,
+      "oldTwoHeads": 15,
+      "yardTwoHeads": 14,
+      "centerOldControl": 0,
+      "twoSteelOwners": 14,
+      "maxVerticalMismatchM": 6.614625453948975e-05
+    }
+  },
+  "throat": {
+    "valid": true,
+    "moving": false,
+    "set": "through",
+    "blade": "through",
+    "pin": "through",
+    "runningHeadProved": true,
+    "occupied": [],
+    "stage": "dock"
+  },
+  "commonYardControl": true,
+  "routeGrant": false,
+  "waivedColliders": 0,
+  "newOperationalRailM": 0,
+  "riding": "NOT RUN",
+  "webTouch": "NOT RUN",
+  "android": "NOT RUN",
+  "baseCommit": "906cc0a4ff8afd4fe485554cdfe2aef13cfcaea4",
+  "runtimeFlag": "WS_M02_YARD_SHAFT_RECEIVER_SURVEY=1",
+  "harnessSha256": "6f0e6ce675d8c5f74460489d5dc2416409c787362b4c204b5074551739f6431f",
+  "receiptSha256": "e8a2ea1d3ffa2f6b52e38904e3801aece07bd6257fe4504eea069b2f04d6b2f9",
+  "originalCapRetained": true,
+  "verdict": "Measured coincident running faces belong to different live collider owners. Keep closed until original running heads are partitioned under one turnout and the actual shaft host grants exclusive physical custody; geometry is not authority."
+}
