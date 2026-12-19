@@ -117,6 +117,8 @@ export async function openTideShaft(host:BranchHost){
  // and its branch buffer remains set; replacing the duplicate steel is not
  // a route grant. No live or default build enables this flag.
  const upperWindowTrial=import.meta.env.VITE_WS_M02_SHAFT_CLOSED_WINDOW_NATIVE==="1";
+ const upperDrivingTrial=import.meta.env.VITE_WS_M02_SHAFT_CLOSED_WINDOW_DRIVE_NATIVE==="1";
+ if(upperDrivingTrial&&!upperWindowTrial)throw Error("M02 upper drive demands the single-owner native window");
  const originalHigh=pair.surface.lane;
  let mainPoint:ReturnType<ReturnType<ReturnType<typeof import("./m02-s43-carrier").createS43Carrier>["carriers"]>["engage"]>|null=null;
  let mainWindow:{a:number;b:number;steel:Set<number>;checks:number;bearers:number;maxErrorM:number;pinLossDenied:boolean}|null=null;
@@ -127,7 +129,7 @@ export async function openTideShaft(host:BranchHost){
  };
  let high:ReturnType<typeof lay>;
  if(upperWindowTrial){
-   if(import.meta.env.VITE_WS_M02_UNIFIED!=="1"||host.uiAvailable?.()!==false)
+   if(import.meta.env.VITE_WS_M02_UNIFIED!=="1"||host.uiAvailable?.()!==upperDrivingTrial)
      throw Error("M02 upper commissioning requires the closed unified native world");
    const [{buildTransferSite},{createS43Carrier},{default:recipe},{default:source}]=await Promise.all([
      import("../../studio/forge/m02-transfer-site"),import("./m02-s43-carrier"),
@@ -260,8 +262,11 @@ export async function openTideShaft(host:BranchHost){
  };
  const same=new Set([...left.heads,...right.heads,...junction.steel,...low.heads,...high.heads,...ridge.heads]);
  const tread=new R.Cylinder(.0655,.16),axleQ=new Q().setFromAxisAngle(new V(1,0,0),Math.PI/2);
+ let upperMotionReads=0,upperMotionMaxErrorM=0;
+ const upperTread=mainWindow?new R.Cuboid(.021,.004,.022):null;
  const wheels=(to:number)=>{
    const lane=ride.line.routes.main,land=[ride.seam-c.deckLengthM/2,ride.out,corridor.fixed[0].sM];
+   if(mainWindow&&to+2.76>=ride.out+mainWindow.a&&to-2.76<=ride.out+mainWindow.b&&!mainReceiverLocked())return false;
    for(const a of bogieOffsets)for(const side of [-.53,.53]){
     const s=to+a;
     if(s<=junction.far+1){
@@ -272,9 +277,18 @@ export async function openTideShaft(host:BranchHost){
       continue;
     }
     if(s>land[0]-.1&&s<land[1]+.1)continue; // the separately proved loaded and docked deck owns these metres
-    const upperSeam=mainWindow&&[mainWindow.a,mainWindow.b].some(m=>Math.abs(ride.out+m-s)<.027);
-    if(mainWindow&&s>=ride.out+mainWindow.a-3.1&&s<=ride.out+mainWindow.b+3.1&&!mainReceiverLocked())return false;
-    for(const shift of upperSeam||land.some(m=>Math.abs(m-s)<.026)?[-.04,.04]:[0]){
+    if(mainWindow&&upperTread&&s>=ride.out+mainWindow.a-.05&&s<=ride.out+mainWindow.b+.05){
+      const f=railFrame(lane.at(s)),origin=f.p.clone().addScaledVector(f.right,side).addScaledVector(f.u,.38);
+      const read=world.castShape(origin,f.q,f.u.clone().negate(),upperTread,0,.27,true,
+        undefined,undefined,undefined,undefined,c=>c.isEnabled()&&!c.isSensor()&&high.heads.has(c.handle));
+      headRays++;upperMotionReads++;
+      if(!read)return false;
+      const error=Math.abs(read.time_of_impact-(.38-railHeadTopM-.004));
+      upperMotionMaxErrorM=Math.max(upperMotionMaxErrorM,error);
+      if(error>.012||Math.abs(f.u.dot(read.normal1))<.92)return false;
+      continue;
+    }
+    for(const shift of land.some(m=>Math.abs(m-s)<.026)?[-.04,.04]:[0]){
       const f=railFrame(lane.at(s+shift)),origin=f.p.clone().addScaledVector(f.right,side).addScaledVector(f.u,.38);
       const hit=world.castRayAndGetNormal(new R.Ray(origin,f.u.clone().negate()),.29,true,undefined,undefined,undefined,undefined,
          q=>q.isEnabled()&&!q.isSensor()&&same.has(q.handle));headRays++;
@@ -296,7 +310,7 @@ export async function openTideShaft(host:BranchHost){
      maxErrorM:mainWindow.maxErrorM,bearers:mainWindow.bearers,movingHeadCount:mainWindow.steel.size,
      mainOnly:true,pinLive:mainReceiverLocked(),pinLossDenied:mainWindow.pinLossDenied,noBranchGrant:true}}:{})};
  d[reportKey]=JSON.stringify(layout);
- const runtime=await mountWorldRail({...host,...(upperWindowTrial?{uiAvailable:()=>false}:{}),spec:t,infrastructure:reg,liftRide:{...ride,stops:reg.platforms,obstacleName:q=>owned.get(q.handle),
+ const runtime=await mountWorldRail({...host,...(upperWindowTrial&&!upperDrivingTrial?{uiAvailable:()=>false}:{}),spec:t,infrastructure:reg,liftRide:{...ride,stops:reg.platforms,obstacleName:q=>owned.get(q.handle),
    request:()=>host.dryRail?.()===true&&ride.request(),
    available:()=>host.dryRail?.()===true&&ride.available()},shaft:{
    signal:junction.join-2.45,centerM:ride.seam,
@@ -314,7 +328,7 @@ export async function openTideShaft(host:BranchHost){
      return actual;
    },publish(){
      d.m02TideSwitch=JSON.stringify(state());
-     d.m02TideProofs=JSON.stringify({ports:installed(),portRays,headRays,maxEndGap,fixed:actual.counts});
+     d.m02TideProofs=JSON.stringify({ports:installed(),portRays,headRays,maxEndGap,fixed:actual.counts,...(mainWindow?{upperWindow:{treadReads:upperMotionReads,maxErrorM:upperMotionMaxErrorM,mainLocked:mainReceiverLocked()}}:{})});
    }
  }});
  return runtime;
