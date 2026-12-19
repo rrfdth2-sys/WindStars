@@ -228,6 +228,11 @@ if(styleInput){
  if(p.length<8)throw Error("Missing verified local pedestrian trace");
  styleBenchmark=JSON.stringify({xyz,path:p});
 }
+const compareStyle=process.env.WS_M03_LOOKOUT_STYLE_COMPARE??"";
+if(!["","1"].includes(compareStyle)||compareStyle&&!styleBenchmark)
+ throw Error("V2 comparison requires the same sealed V1 style witness");
+if(compareStyle&&createHash("sha256").update(readFileSync("src/cartography/m03-lookout-style-benchmark.local.ts")).digest("hex")!=="c34d6f34bff4d7d8d19490b303629524dccec179d63e275a941c36a4828252b6")
+ throw Error("V2 comparison requires exact original V1 amber artwork");
 const trace=process.env.WS_M03_RIVER_LOOKOUT_TRACE??"";
 if(trace&&(trace!=="1"||!lookout))throw Error("M03 walk diagnostics require the verified private lookout");
 if(sealedForgeRecovery){
@@ -269,6 +274,7 @@ export default defineConfig({
     'import.meta.env.VITE_WS_M02_RIDGE_LINK':JSON.stringify(ridgeLink),
     'import.meta.env.VITE_WS_M03_RIVER_LOOKOUT_TRACE':JSON.stringify(trace),
     'import.meta.env.VITE_WS_M03_RIVER_LOOKOUT':JSON.stringify(lookout),
+    'import.meta.env.VITE_WS_M03_LOOKOUT_STYLE_COMPARE':JSON.stringify(compareStyle),
     'import.meta.env.VITE_WS_M03_LOOKOUT_STYLE_BENCHMARK':JSON.stringify(styleBenchmark),
     'import.meta.env.VITE_WS_RECOVERY_SEALED_FORGE':JSON.stringify(sealedForgeRecovery),
     'import.meta.env.VITE_WS_M02_UNIFIED':JSON.stringify(unified),

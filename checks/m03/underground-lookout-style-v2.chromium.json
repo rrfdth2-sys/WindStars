@@ -1,0 +1,241 @@
+{
+  "status": "PASS_PRIVATE_M03_UNDERGROUND_STYLE_V2_THREE_REAL_FRAME_TRIPLES",
+  "visualReview": "USER REVIEW; not approval for rollout",
+  "scope": "Actual production Chromium WebGL scene; same-frame triple render from camera-only benchmark viewpoints at the existing real lookout. No actor relocation, path test, Android or deployment. Full-frame draw and triangle counts; vertex attributes scoped to added geometry.",
+  "android": "NOT RUN",
+  "v1": {
+    "commit": "3897a0fbf5facadbc1c1b8efc12f1e4c10ce1c0f",
+    "artSHA256": "c34d6f34bff4d7d8d19490b303629524dccec179d63e275a941c36a4828252b6"
+  },
+  "exactThreeStateBuild": {
+    "files": 93,
+    "bytes": 26209339,
+    "sha256": "b62064b91e30ff60fb196bab6b0a2248a38a518bba50492644524e9ea592484a"
+  },
+  "harnessSHA256": "fe4b88d5661e94c0668da482ac9c1438afdd4bb1f121c275c73d8e38a7b4ff97",
+  "receiptSHA256": "a24b2e542f7502d10876895e9c3445aa12ed52c78ed9b38e3f8425f545c98103",
+  "allSixBaselineAndAmberScreensByteIdenticalToV1": true,
+  "v2DefaultOffMatchesPriorV1Bytes": {
+    "files": 93,
+    "bytes": 26198004,
+    "sha256": "fe541e39f8bba862b16ab9fe1fd00c7d595d6b78931aa519d70e6c7a20e1a3a1"
+  },
+  "privateProofZipSHA256": "04b5337c694257d815ecb01a1f446c76a91b06f558d895addc0dad6701be302d",
+  "shots": [
+    {
+      "name": "entry",
+      "fullFrame": {
+        "base": {
+          "triangles": 1622100,
+          "calls": 240,
+          "points": 310,
+          "realtimePointLights": 5
+        },
+        "v1-amber": {
+          "triangles": 1627228,
+          "calls": 252,
+          "points": 328,
+          "realtimePointLights": 5
+        },
+        "v2": {
+          "triangles": 1627848,
+          "calls": 253,
+          "points": 328,
+          "realtimePointLights": 5
+        }
+      },
+      "delta": {
+        "v1AddedDrawCalls": 12,
+        "v2AddedDrawCalls": 13,
+        "v2MinusV1DrawCalls": 1,
+        "v1AddedTriangles": 5128,
+        "v2AddedTriangles": 5748,
+        "v2MinusV1Triangles": 620,
+        "geometryVertexAttributes": {
+          "base": 0,
+          "v1": 6748,
+          "v2": 9944
+        },
+        "vertexScope": "Created overlay geometry attributes only, not whole frame."
+      },
+      "screens": {
+        "base": {
+          "bytes": 358073,
+          "sha256": "c9fbaef7a61171f45daf2378861344df14a5aae925388d45c7dfb350b894d567"
+        },
+        "v1-amber": {
+          "bytes": 338619,
+          "sha256": "7d4ade72f4f5c0b538a2b0f064472bba63043cb3826c29ceb319e3f53d904b06"
+        },
+        "v2": {
+          "bytes": 344272,
+          "sha256": "c75d29379daff0bd496959ae69b64e56406c433b46aabeeb7dcd1428226db025"
+        }
+      },
+      "fixedProjection": [
+        1.202754887330964,
+        0,
+        0,
+        0,
+        0,
+        1.9626105055051506,
+        0,
+        0,
+        0,
+        0,
+        -1.0011673476194445,
+        -1,
+        0,
+        0,
+        -0.1400817143333611,
+        0
+      ],
+      "fov": 54
+    },
+    {
+      "name": "deck-side",
+      "fullFrame": {
+        "base": {
+          "triangles": 1621475,
+          "calls": 181,
+          "points": 310,
+          "realtimePointLights": 5
+        },
+        "v1-amber": {
+          "triangles": 1626603,
+          "calls": 193,
+          "points": 328,
+          "realtimePointLights": 5
+        },
+        "v2": {
+          "triangles": 1627223,
+          "calls": 194,
+          "points": 328,
+          "realtimePointLights": 5
+        }
+      },
+      "delta": {
+        "v1AddedDrawCalls": 12,
+        "v2AddedDrawCalls": 13,
+        "v2MinusV1DrawCalls": 1,
+        "v1AddedTriangles": 5128,
+        "v2AddedTriangles": 5748,
+        "v2MinusV1Triangles": 620,
+        "geometryVertexAttributes": {
+          "base": 0,
+          "v1": 6748,
+          "v2": 9944
+        },
+        "vertexScope": "Created overlay geometry attributes only, not whole frame."
+      },
+      "screens": {
+        "base": {
+          "bytes": 317998,
+          "sha256": "ca08953c979cb010383cbb6e07b73255bbbace76dda840ec0c025119de7cf122"
+        },
+        "v1-amber": {
+          "bytes": 271197,
+          "sha256": "380bfc67f40992c596f57172215637661215388c250d16fdc6fc9824212132c0"
+        },
+        "v2": {
+          "bytes": 290786,
+          "sha256": "6a2d137096df5375228ed8051256494ed7c13c9e1d21b5da9355762bc41cc5bf"
+        }
+      },
+      "fixedProjection": [
+        1.202754887330964,
+        0,
+        0,
+        0,
+        0,
+        1.9626105055051506,
+        0,
+        0,
+        0,
+        0,
+        -1.0011673476194445,
+        -1,
+        0,
+        0,
+        -0.1400817143333611,
+        0
+      ],
+      "fov": 54
+    },
+    {
+      "name": "rack-medium",
+      "fullFrame": {
+        "base": {
+          "triangles": 1656128,
+          "calls": 267,
+          "points": 310,
+          "realtimePointLights": 5
+        },
+        "v1-amber": {
+          "triangles": 1661256,
+          "calls": 279,
+          "points": 328,
+          "realtimePointLights": 5
+        },
+        "v2": {
+          "triangles": 1661876,
+          "calls": 280,
+          "points": 328,
+          "realtimePointLights": 5
+        }
+      },
+      "delta": {
+        "v1AddedDrawCalls": 12,
+        "v2AddedDrawCalls": 13,
+        "v2MinusV1DrawCalls": 1,
+        "v1AddedTriangles": 5128,
+        "v2AddedTriangles": 5748,
+        "v2MinusV1Triangles": 620,
+        "geometryVertexAttributes": {
+          "base": 0,
+          "v1": 6748,
+          "v2": 9944
+        },
+        "vertexScope": "Created overlay geometry attributes only, not whole frame."
+      },
+      "screens": {
+        "base": {
+          "bytes": 321794,
+          "sha256": "479806f92686b45dce9a4b314ce3d886d388e0dbb32f11c90afa1ea9d486a219"
+        },
+        "v1-amber": {
+          "bytes": 270920,
+          "sha256": "bb622dc3b5db2f7d0c3fbb9fb023ec8c78c59624b302f99f2853bb3f991bdbee"
+        },
+        "v2": {
+          "bytes": 287863,
+          "sha256": "16996c0bdce1c88bbf6161b768333c54faefc59580342bf7fd15f8d03c5e6b2e"
+        }
+      },
+      "fixedProjection": [
+        1.202754887330964,
+        0,
+        0,
+        0,
+        0,
+        1.9626105055051506,
+        0,
+        0,
+        0,
+        0,
+        -1.0011673476194445,
+        -1,
+        0,
+        0,
+        -0.1400817143333611,
+        0
+      ],
+      "fov": 54
+    }
+  ],
+  "colliderDelta": 0,
+  "realPointLightDelta": 0,
+  "legacyValuesPreserved": 7,
+  "safeguards": "Sealed Forge cuts/caps, original parked cars and original deck remained; no origin, track, water, walk volume, real lights, imports, production map or freeze edits.",
+  "diagnostics": "Coordinates, camera transforms, source provenance and original PNG proofs retained privately. Fixed projection matrix contains no world positioning."
+}

@@ -226,8 +226,9 @@ async function boot() {
     });
   }
   const benchStyle=import.meta.env.VITE_WS_M03_LOOKOUT_STYLE_BENCHMARK;
-  const benchFrame=benchStyle
-     ? (await import("./cartography/m03-lookout-style-benchmark.local")).attachM03LookoutBenchmark(
+  const benchFrame=benchStyle&&import.meta.env.VITE_WS_M03_LOOKOUT_STYLE_COMPARE==="1"
+     ? (await import("./cartography/m03-lookout-style-compare.local")).attachM03LookoutComparison(canvas,renderer,scene,JSON.parse(benchStyle))
+     : benchStyle ? (await import("./cartography/m03-lookout-style-benchmark.local")).attachM03LookoutBenchmark(
          canvas,renderer,scene,JSON.parse(benchStyle))
      : undefined;
   const route = pilgrimage(world, book.data, p);
