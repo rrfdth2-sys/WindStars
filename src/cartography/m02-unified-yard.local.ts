@@ -61,7 +61,8 @@ export async function prepareUnifiedYard(){
   if(!works||mounted||!scoped())throw Error("Unsafe unified yard mount");
   const stored=localStorage.getItem(key);
   const parking=stored===null?null:readTransferParking(site.contract,JSON.parse(stored));
-  const rig=mountIsolatedTransfer(host.scene,host.phys.world,site,recipe,works,undefined,true);
+  const dockTrial=import.meta.env.VITE_WS_M02_UNIFIED_YARD_DOCK==="1";
+  const rig=mountIsolatedTransfer(host.scene,host.phys.world,site,recipe,works,undefined,true,dockTrial);
   function owner(role:typeof roles[number]){
    const id=site.contract.vehicles[role],saved=parking?.find(a=>a.vehicleId===id);
    const berth=saved?site.contract.berths[role].find(a=>a.id===saved.berthId):site.contract.berths[role][0];
@@ -82,13 +83,32 @@ export async function prepareUnifiedYard(){
   const ui=document.createElement("section");ui.id="m02-unified-yard-controls";
   ui.style.cssText="position:fixed;left:12px;top:14%;z-index:5;max-width:190px;background:#182938;color:#fff;padding:8px";
   ui.innerHTML='<div>银岭换乘站 · 测试</div><output></output><br><button data-yard="call" style="min-height:44px">召车</button> <button data-yard="park" style="min-height:44px">退储</button> <button data-yard="stop" style="min-height:44px">停止</button>';
+  if(dockTrial)ui.insertAdjacentHTML("beforeend",'<br><button data-yard="deploy" style="min-height:44px">放下踏板</button> <button data-yard="retract" style="min-height:44px">收起踏板</button>');
   ui.hidden=true;host.canvas.parentElement?.append(ui);
   const button=(action:string)=>ui.querySelector<HTMLButtonElement>(`[data-yard="${action}"]`)!;
   const status=ui.querySelector("output")!;
-  let pending:"mine-to-platform"|"mine-to-store"|null=null,authorized=false;
+  let pending:"mine-to-platform"|"mine-to-store"|null=null,authorized=false,readyToDock=false;
+  let plate:ReturnType<typeof rig.openBoarding>|null=null,blockedRetraction=0;
+  const mineFixed=()=>rig.travel.mine.group[0].bodyType()===R.RigidBodyType.Fixed;
+  const canDeploy=()=>dockTrial&&readyToDock&&!plate&&!pending&&!authorized&&host.uiAvailable()&&safeFloor()&&
+   drives.mine.current().zone==="platform"&&!drives.mine.target()&&drives.mine.cart.view().v===0&&
+   drives.mine.cart.view().arm==="brake"&&rig.travel.mine.stationary;
+  if(dockTrial){
+   button("deploy").onclick=()=>{
+    if(!canDeploy())return;
+    plate=rig.openBoarding("mine",drives.mine.point(),drives.mine.current().facing);
+   };
+   button("retract").onclick=()=>{
+    if(!plate||host.busy()||!host.uiAvailable()||!host.phys.capsule.isEnabled())return;
+    if(!rig.closeBoarding(new Set([host.phys.capsule.handle]))){
+      blockedRetraction++;host.toast("踏板或车厢里有人，不能收起");return;
+    }
+    plate=null;
+   };
+  }
   const queue=(action:NonNullable<typeof pending>)=>{
    if(!safeFloor()||!host.uiAvailable()){host.toast("请站到换乘站台的安全位置");return;}
-   if(drives.mine.target()||pending)return;
+   if(drives.mine.target()||pending||plate)return;
    if(action==="mine-to-store")desk.cancel();
    pending=action;
   };
@@ -109,25 +129,33 @@ export async function prepareUnifiedYard(){
   function tick(dt:number){
    rig.prepareFixed(dt);
    if(pending){
-    const desired=pending;pending=null;
+    const desired=pending;pending=null;readyToDock=false;
     if(safeFloor()&&(desired==="mine-to-platform"||desk.reset(rig.tick)))desk.startMineYard(desired);
     authorized=false;return;
    }
-   const cmd=desk.step(rig.tick),mine=drives.mine;
+   const cmd=plate?{kind:"door-open"} as const:desk.step(rig.tick),mine=drives.mine;
+   if(!plate)readyToDock=cmd.kind==="rider-confirmation";
    authorized=cmd.kind==="run"&&cmd.vehicle===site.contract.vehicles.mine&&cmd.expiresAtTick===rig.tick;
    if(cmd.kind==="request-point")rig.request(cmd.throat,cmd.side);
    if(cmd.kind==="brake-both"&&mine.target())mine.stop();
    if(authorized&&cmd.kind==="run"&&!mine.target())mine.begin(cmd.to,()=>authorized);
    if(mine.target())mine.step(dt);
    if(cmd.kind==="yard-complete"&&mine.current().zone==="mine-store")storeParking();
-   const text=cmd.kind==="rider-confirmation"?"矿车到站 · 登乘未开放":cmd.kind==="brake-both"?"联锁停车":mine.target()?"矿车运行中":"已停稳";
+   const text=plate?"踏板已放下 · 矿车锁定":cmd.kind==="rider-confirmation"?"矿车到站 · 登乘未开放":cmd.kind==="brake-both"?"联锁停车":mine.target()?"矿车运行中":"已停稳";
    if(lastVisible!==text){lastVisible=text;status.textContent=text;}
    ui.hidden=host.busy()||!host.uiAvailable()||host.game.p.distanceTo(new T.Vector3(...site.deck.center))>10;
    button("call").disabled=!safeFloor()||!!mine.target()||mine.current().zone!=="mine-store";
-   button("park").disabled=!safeFloor()||!!mine.target()||mine.current().zone!=="platform";
+   button("park").disabled=!safeFloor()||!!mine.target()||mine.current().zone!=="platform"||!!plate;
+   if(dockTrial){
+    button("deploy").disabled=!canDeploy();
+    button("retract").disabled=!plate;
+   }
    const q=mine.cart.view();
    host.canvas.dataset.m02UnifiedYard=JSON.stringify({status:cmd.kind,originalStation:site.deck.center,grounded:safeFloor(),v:q.v,s:q.s,
-    mine:{id:site.contract.vehicles.mine,berth:mine.current().id,moving:!!mine.target(),xyz:mine.point().position},passenger:{id:site.contract.vehicles.passenger,xyz:drives.passenger.point().position},occupiedAvatar:false,routeGrant:false});
+    mine:{id:site.contract.vehicles.mine,berth:mine.current().id,moving:!!mine.target(),xyz:mine.point().position},passenger:{id:site.contract.vehicles.passenger,xyz:drives.passenger.point().position},occupiedAvatar:false,routeGrant:false,
+    ...(dockTrial?{dock:{open:!!plate,bodyFixed:mineFixed(),physicalPlate:!!plate?.c.isEnabled(),
+      serial:rig.travel.mine.group[0].handle,blockedRetraction,edge:plate?.edge.toArray(),sill:plate?.sill.toArray(),
+      player:host.game.p.toArray(),grounded:host.phys.grounded}}:{})});
   }
   return {tick};
  }};
