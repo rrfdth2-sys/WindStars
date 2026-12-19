@@ -1,0 +1,40 @@
+Common base (all six): 1fec7c7b8c4a4c49906371c5093607dc7727dcfa
+Common base (d7d2a12 / ccedb4b): 88c62b2f4b21cddf38ed8e90ee753d7f9fe5eddd
+
+Exact first-parent blob IDs
+d7d2a12^
+100644 blob f908089fb7ab0934a48296a10abc175e68e57c37	src/cartography/excavation.ts
+100644 blob 81283fd9902ce4330b9e65bddb8f55acbd6d3449	src/cartography/galleries.ts
+100644 blob 39f3778cb720de5779b03a327f2dd4562284074e	src/cartography/m02-world-ride.ts
+d7d2a12
+100644 blob 10b340910856f16a2aa51109f87d47b5bf584596	src/cartography/excavation.ts
+100644 blob 2d02472608e288edbc534b7b85c0d516cdde42db	src/cartography/galleries.ts
+100644 blob c2debf6b74d8bd3b342fea9e750fd5faf346da77	src/cartography/m02-world-ride.ts
+100644 blob 22a20e7dd0ba121280023b0f50bf90d305431aea	src/cartography/miner-lanterns.ts
+ccedb4b^
+100644 blob f908089fb7ab0934a48296a10abc175e68e57c37	src/cartography/excavation.ts
+100644 blob 81283fd9902ce4330b9e65bddb8f55acbd6d3449	src/cartography/galleries.ts
+100644 blob 39f3778cb720de5779b03a327f2dd4562284074e	src/cartography/m02-world-ride.ts
+ccedb4b
+100644 blob 10b340910856f16a2aa51109f87d47b5bf584596	src/cartography/excavation.ts
+100644 blob 2d02472608e288edbc534b7b85c0d516cdde42db	src/cartography/galleries.ts
+100644 blob c2debf6b74d8bd3b342fea9e750fd5faf346da77	src/cartography/m02-world-ride.ts
+100644 blob 22a20e7dd0ba121280023b0f50bf90d305431aea	src/cartography/miner-lanterns.ts
+f5043d1a
+
+Diff of selected files d7d2a12..ccedb4b (empty means equal)
+
+Both first-parent diffs use the same exact changes (checksums over selected paths)
+d7d2a12 436ef18121e190ed6bb3237dcb79ef73a709ed97e168e58e74cf81d22b8e4be2  -
+ccedb4b 436ef18121e190ed6bb3237dcb79ef73a709ed97e168e58e74cf81d22b8e4be2  -
+
+Main tree lookup for M03 module (empty means absent)
+
+Exact 6c0115f source/build references
+6c0115f:src/cartography/m02-dual-entry.ts:25:    if(import.meta.env.VITE_WS_M03_RIVER_LOOKOUT)
+6c0115f:src/cartography/m02-dual-entry.ts:26:      (await import("./m03-river-lookout.local")).mountM03RiverLookout(host);
+6c0115f:src/cartography/m03-river-lookout.local.ts:15: const raw=import.meta.env.VITE_WS_M03_RIVER_LOOKOUT;
+6c0115f:src/cartography/m03-river-lookout.local.ts:63:   if(import.meta.env.VITE_WS_M03_RIVER_LOOKOUT_TRACE==="1"){
+6c0115f:vite.m02-world.config.ts:209:const lookoutFile=process.env.WS_M03_RIVER_LOOKOUT_RECEIPT??"";
+6c0115f:vite.m02-world.config.ts:258:    'import.meta.env.VITE_WS_M03_RIVER_LOOKOUT_TRACE':JSON.stringify(trace),
+6c0115f:vite.m02-world.config.ts:259:    'import.meta.env.VITE_WS_M03_RIVER_LOOKOUT':JSON.stringify(lookout),

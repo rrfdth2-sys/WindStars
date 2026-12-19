@@ -1,0 +1,409 @@
+UTC: 2026-12-19T16:08:50Z
+git version 2.56.1
+pinned main=f5043d1a79cc72edb401c28019b2d764f6d089e4
+
+# For each: pinned tip, git merge-base --all main tip, git rev-list --count main..tip
+
+e664e7e e664e7e84da4c262bc0189440c36f6c2ea8db52a
+f5043d1a79cc72edb401c28019b2d764f6d089e4
+390
+
+4191d95 4191d95a82974fb588df92186ae072b94369d931
+f5043d1a79cc72edb401c28019b2d764f6d089e4
+391
+
+a3b2030 a3b203059be7b21984d403910409d0a340230bde
+f5043d1a79cc72edb401c28019b2d764f6d089e4
+374
+
+c791c80 c791c8025a865dc8566690a9ce9d046d7d4d57ad
+f5043d1a79cc72edb401c28019b2d764f6d089e4
+375
+
+6c0115f 6c0115f1578e3b700776e314fab6adbf5ada1c47
+f5043d1a79cc72edb401c28019b2d764f6d089e4
+367
+
+d7d2a12 d7d2a12e4900620e1fede5c7f1d2dde3a2766305
+f5043d1a79cc72edb401c28019b2d764f6d089e4
+360
+
+ccedb4b ccedb4b9ab704fa51506cc4a9fffddc479e38ff8
+f5043d1a79cc72edb401c28019b2d764f6d089e4
+361
+
+bfe619a bfe619af5f3167d475d0f6efbc2593ecc7042d8a
+f5043d1a79cc72edb401c28019b2d764f6d089e4
+394
+
+4f11028 4f11028efd62ea5547499c83c5922fdd98404c6f
+f5043d1a79cc72edb401c28019b2d764f6d089e4
+366
+
+# git merge-base --is-ancestor A B (0 yes; 1 no); diagonal included
+A\B	e664e7e	4191d95	a3b2030	c791c80	6c0115f	d7d2a12	ccedb4b	bfe619a
+e664e7e	0	0	1	1	1	1	1	1
+4191d95	1	0	1	1	1	1	1	1
+a3b2030	1	1	0	1	1	1	1	1
+c791c80	1	1	1	0	1	1	1	1
+6c0115f	1	1	1	1	0	1	1	1
+d7d2a12	1	1	1	1	1	0	1	1
+ccedb4b	0	0	0	0	0	1	0	1
+bfe619a	1	1	1	1	1	1	1	0
+
+# git merge-base --octopus --all of the six selected tips (no artificial merge)
+1fec7c7b8c4a4c49906371c5093607dc7727dcfa
+
+# Common ancestor validation and actual git diff --stat
+
+$ git diff --stat 1fec7c7b8c4a4c49906371c5093607dc7727dcfa..e664e7e84da4c262bc0189440c36f6c2ea8db52a
+ checks/m02/coach-bounded-seated-roll.native.json   |  66 ++
+ checks/m02/coach-platform-exchange.native.json     |  53 ++
+ checks/m02/coach-ridden-east-roundtrip.native.json |  62 ++
+ checks/m02/coach-seated-physical-seal.native.json  |  42 ++
+ checks/m02/passenger-empty-arrival.native.json     |  47 ++
+ .../passenger-stationary-coach-walk.native.json    |  45 ++
+ .../ridden-coach-through-miner-board.native.json   |  87 +++
+ .../shaft-upper-turnout-loaded-main.native.json    |  47 ++
+ .../shaft-upper-turnout-window-main.native.json    |  57 ++
+ .../m02/unified-forge-sealed-lanterns.touch.json   | 146 +++++
+ checks/m02/unified-forge-sealed.commissioning.json | 137 ++++
+ checks/m02/unified-interlinks.native.json          | 249 +++++++
+ .../m02/unified-interlinks.production.touch.json   | 208 ++++++
+ .../m02/unified-interlinks.touch-harness.hold.json |  20 +
+ .../m02/unified-mine-cabin-dock-seal.native.json   |  32 +
+ .../m02/unified-mine-cabin-local-pose.native.json  |  43 ++
+ checks/m02/unified-mine-cabin-pin-loss.native.json |  39 ++
+ .../m02/unified-mine-cabin-rail-roll.native.json   |  50 ++
+ checks/m02/unified-mine-cabin-tether.native.json   |  82 +++
+ checks/m02/unified-transfer-doorway.native.json    | 495 ++++++++++++++
+ checks/m02/unified-transfer-fixed-dock.native.json |  57 ++
+ checks/m02/unified-transfer-ground.native.json     |  29 +
+ checks/m02/unified-transfer-mine-yard.native.json  |  79 +++
+ checks/m02/unified-transfer-motion.controller.json |   1 +
+ checks/m02/unified-transfer-stationary.native.json |  23 +
+ checks/m02/unified-transfer-yard-web.touch.json    | 134 ++++
+ checks/m02/unified-yard-cabin-bench-web.touch.json |  59 ++
+ .../m02/unified-yard-cabin-footing-web.touch.json  |  40 ++
+ checks/m02/unified-yard-cabin-seat-web.touch.json  |  87 +++
+ checks/m02/unified-yard-dock-walk-web.touch.json   |  76 +++
+ checks/m02/unified-yard-dock-web.touch.json        |  73 +++
+ .../m02/yard-shaft-receiver-closed-web.touch.json  |  41 ++
+ checks/m02/yard-shaft-receiver-steel.native.json   |  54 ++
+ .../m02/yard-shaft-single-owner-closed.native.json |  77 +++
+ src/cartography/excavation.ts                      |  14 +-
+ src/cartography/galleries.ts                       |  28 +-
+ src/cartography/m02-docked-passenger.local.ts      | 100 +++
+ src/cartography/m02-dual-entry.ts                  |  29 +-
+ .../m02-forge-co-install-recovery.local.ts         |  25 +
+ src/cartography/m02-intertie-switch.ts             | 171 +++++
+ src/cartography/m02-jade-mirror-entry.ts           | 251 +++++++
+ src/cartography/m02-loaded-field-preview.ts        |  28 +-
+ src/cartography/m02-passenger-preview.ts           | 138 ++++
+ src/cartography/m02-shaft-entry.ts                 | 122 +++-
+ src/cartography/m02-speed-choice.ts                |  24 +
+ src/cartography/m02-transfer-desk.ts               | 144 ++++
+ src/cartography/m02-transfer-dispatch.ts           | 231 +++++++
+ src/cartography/m02-transfer-ground.ts             |  17 +
+ src/cartography/m02-transfer-native-fixture.ts     | 494 ++++++++++++++
+ src/cartography/m02-transfer-parking.ts            |  40 ++
+ src/cartography/m02-transfer-travel.ts             | 262 ++++++++
+ src/cartography/m02-unified-contract.ts            |  45 ++
+ src/cartography/m02-unified-yard.local.ts          | 196 ++++++
+ src/cartography/m02-vehicle-profile.ts             | 113 ++++
+ src/cartography/m02-world-entry.ts                 |   8 +-
+ src/cartography/m02-world-ride.ts                  |  67 +-
+ src/cartography/miner-lanterns.ts                  |  95 +++
+ src/cartography/rail-cart.ts                       |  15 +-
+ src/cartography/rail-service-atlas.ts              |  56 ++
+ src/core/library.ts                                |   3 +-
+ src/core/u01-v2-copy.ts                            |   4 +-
+ src/land.ts                                        |  16 +-
+ src/main.ts                                        |   2 +-
+ src/style.css                                      |  60 ++
+ .../m02/bluedepth-northwest-arc.candidate.json     | 133 ++++
+ .../m02/bluedepth-west-trunk.candidate.json        | 475 ++++++++++++++
+ .../m02/jade-mirror-intertie.candidate.json        | 209 ++++++
+ studio/examples/m02/ridge-transfer.candidate.json  |  66 ++
+ studio/forge/m02-intertie-alignment.ts             |  48 ++
+ studio/forge/m02-intertie.ts                       | 185 ++++++
+ studio/forge/m02-transfer-civils.ts                | 112 ++++
+ studio/forge/m02-transfer-site.ts                  | 121 ++++
+ studio/forge/m02-underground-batch.ts              |  93 +++
+ tests/m02-coach-bounded-seated-roll.local.mjs      | 417 ++++++++++++
+ tests/m02-coach-platform-exchange.local.mjs        | 426 ++++++++++++
+ tests/m02-coach-seated-physical-seal.local.mjs     | 380 +++++++++++
+ tests/m02-coach-seated-pin-loss.local.mjs          | 394 +++++++++++
+ tests/m02-dock-kcc-floor-isolation.local.mjs       |  46 ++
+ tests/m02-empty-coach-physical-arrival.local.mjs   | 321 +++++++++
+ ...m02-passenger-cabin-existing-boundary.local.mjs | 313 +++++++++
+ tests/m02-ridden-coach-east-return.local.mjs       | 456 +++++++++++++
+ .../m02-ridden-coach-through-miner-board.local.mjs | 554 ++++++++++++++++
+ tests/m02-ridden-east-off-regression.local.mjs     | 418 ++++++++++++
+ tests/m02-saddle-receiving-held-pose.local.mjs     | 721 ++++++++++++++++++++
+ .../m02-sealed-forge-co-install-recovery.local.mjs | 161 +++++
+ tests/m02-sealed-forge-co-install-touch.local.mjs  | 146 +++++
+ tests/m02-sealed-lanterns-native.local.mjs         | 171 +++++
+ tests/m02-sealed-lanterns-touch.local.mjs          | 136 ++++
+ tests/m02-unified-registration.mjs                 | 113 ++++
+ tests/m02-unified-rider-speed.mjs                  |  28 +
+ tests/m02-unified-touch.mjs                        | 143 ++++
+ .../m02-unified-transfer-doorway-hollow.local.mjs  | 339 ++++++++++
+ ...-unified-transfer-doorway-native-walk.local.mjs | 722 +++++++++++++++++++++
+ .../m02-unified-transfer-ground-guarded.local.mjs  | 205 ++++++
+ tests/m02-unified-transfer-mine-yard-r2.local.mjs  | 326 ++++++++++
+ tests/m02-unified-transfer-motion.mjs              |  26 +
+ .../m02-unified-transfer-overlap-screen.local.mjs  | 172 +++++
+ tests/m02-unified-transfer-stationary.local.mjs    | 240 +++++++
+ ...02-unified-yard-cabin-bench-web-touch.local.mjs | 100 +++
+ ...-unified-yard-cabin-footing-web-touch.local.mjs |  98 +++
+ ...m02-unified-yard-cabin-seat-web-touch.local.mjs | 122 ++++
+ .../m02-unified-yard-dock-walk-web-touch.local.mjs |  97 +++
+ tests/m02-unified-yard-dock-web-touch.local.mjs    |  77 +++
+ tests/m02-unified-yard-web-touch.local.mjs         |  67 ++
+ tools/m02-unified-web.mjs                          |  30 +
+ tools/m02-world-preview.mjs                        |   7 +-
+ vite.m02-world.config.ts                           |  36 +-
+ 107 files changed, 15013 insertions(+), 72 deletions(-)
+
+$ git diff --stat 1fec7c7b8c4a4c49906371c5093607dc7727dcfa..a3b203059be7b21984d403910409d0a340230bde
+ checks/m02/saddle-live-receiver.native.json        |   68 +
+ checks/m02/saddle-native-boundaries.closed.json    |  128 ++
+ checks/m02/saddle-native-first-west-departure.json |  875 ++++++++++++
+ checks/m02/saddle-native-loaded-ascent-held.json   | 1475 +++++++++++++++++++
+ .../m02/saddle-native-loaded-lift-round-trip.json  |   44 +
+ checks/m02/saddle-native-lower-deck-held.json      | 1497 ++++++++++++++++++++
+ checks/m02/saddle-native-lower-turnout-held.json   |   38 +
+ checks/m02/saddle-native-receiver-hold.json        |   30 +
+ checks/m02/saddle-receiving-held-pose.native.json  |   32 +
+ checks/m02/saddle-shared-civils.native.json        |   99 ++
+ .../m02/saddle-silver-original-station.touch.json  |   49 +
+ checks/m02/saddle-unified-closed-steel.native.json |  123 ++
+ .../m02/shaft-loaded-ascend-fixed-stop.touch.json  |   42 +
+ .../m02/unified-forge-sealed-lanterns.touch.json   |  146 ++
+ checks/m02/unified-forge-sealed.commissioning.json |  137 ++
+ checks/m02/unified-interlinks.native.json          |  249 ++++
+ .../m02/unified-interlinks.production.touch.json   |  208 +++
+ .../m02/unified-interlinks.touch-harness.hold.json |   20 +
+ src/cartography/excavation.ts                      |   14 +-
+ src/cartography/galleries.ts                       |   28 +-
+ src/cartography/m02-dual-entry.ts                  |   13 +-
+ .../m02-forge-co-install-recovery.local.ts         |   25 +
+ src/cartography/m02-intertie-switch.ts             |  171 +++
+ src/cartography/m02-jade-mirror-entry.ts           |  251 ++++
+ src/cartography/m02-loaded-field-preview.ts        |   22 +-
+ src/cartography/m02-speed-choice.ts                |   24 +
+ src/cartography/m02-unified-contract.ts            |   45 +
+ src/cartography/m02-world-ride.ts                  |  103 +-
+ src/cartography/miner-lanterns.ts                  |   95 ++
+ src/cartography/rail-cart.ts                       |   12 +-
+ src/cartography/rail-service-atlas.ts              |   56 +
+ src/core/library.ts                                |    3 +-
+ src/core/u01-v2-copy.ts                            |    4 +-
+ src/land.ts                                        |   26 +-
+ src/main.ts                                        |    2 +-
+ src/style.css                                      |   60 +
+ .../m02/bluedepth-northwest-arc.candidate.json     |  133 ++
+ .../m02/bluedepth-west-trunk.candidate.json        |  475 +++++++
+ .../m02/jade-mirror-intertie.candidate.json        |  209 +++
+ studio/forge/m02-continuous-head.ts                |   27 +
+ studio/forge/m02-intertie-alignment.ts             |   48 +
+ studio/forge/m02-intertie.ts                       |  185 +++
+ studio/forge/m02-underground-batch.ts              |   93 ++
+ tests/m02-saddle-native-boundaries.local.mjs       |  290 ++++
+ tests/m02-saddle-receiving-held-pose.local.mjs     |  682 +++++++++
+ tests/m02-saddle-shared-civils.local.mjs           |  192 +++
+ tests/m02-saddle-unified-closed-steel.local.mjs    |  249 ++++
+ .../m02-sealed-forge-co-install-recovery.local.mjs |  161 +++
+ tests/m02-sealed-forge-co-install-touch.local.mjs  |  146 ++
+ tests/m02-sealed-lanterns-native.local.mjs         |  171 +++
+ tests/m02-sealed-lanterns-touch.local.mjs          |  136 ++
+ tests/m02-shaft-ascend-fixed-stop.local.mjs        |  235 +++
+ .../m02-silver-stock-clear-station-touch.local.mjs |  139 ++
+ tests/m02-unified-registration.mjs                 |  113 ++
+ tests/m02-unified-rider-speed.mjs                  |   28 +
+ tests/m02-unified-touch.mjs                        |  143 ++
+ tools/m02-unified-web.mjs                          |   23 +
+ tools/m02-world-preview.mjs                        |    7 +-
+ vite.m02-world.config.ts                           |   21 +-
+ 59 files changed, 10059 insertions(+), 61 deletions(-)
+
+$ git diff --stat 1fec7c7b8c4a4c49906371c5093607dc7727dcfa..6c0115f1578e3b700776e314fab6adbf5ada1c47
+ checks/m02/m03-river-dry-approach.native.json      |  48 +++
+ .../m02/m03-river-lookout-continuous.native.json   |  28 ++
+ .../m02/m03-river-lookout-web-outbound.touch.json  |  51 +++
+ .../m03-river-lookout-web-round-trip.touch.json    |  58 +++
+ .../m02/m03-river-lookout-web-station.touch.json   |  51 +++
+ checks/m02/m03-river-lookout.native.json           |  32 ++
+ .../m02/unified-forge-sealed-lanterns.touch.json   | 146 +++++++
+ checks/m02/unified-forge-sealed.commissioning.json | 137 ++++++
+ checks/m02/unified-interlinks.native.json          | 249 +++++++++++
+ .../m02/unified-interlinks.production.touch.json   | 208 +++++++++
+ .../m02/unified-interlinks.touch-harness.hold.json |  20 +
+ src/cartography/excavation.ts                      |  14 +-
+ src/cartography/galleries.ts                       |  28 +-
+ src/cartography/m02-dual-entry.ts                  |  15 +-
+ .../m02-forge-co-install-recovery.local.ts         |  25 ++
+ src/cartography/m02-intertie-switch.ts             | 171 ++++++++
+ src/cartography/m02-jade-mirror-entry.ts           | 251 +++++++++++
+ src/cartography/m02-loaded-field-preview.ts        |  22 +-
+ src/cartography/m02-speed-choice.ts                |  24 ++
+ src/cartography/m02-unified-contract.ts            |  45 ++
+ src/cartography/m02-world-ride.ts                  |  67 ++-
+ src/cartography/m03-river-lookout.local.ts         |  88 ++++
+ src/cartography/miner-lanterns.ts                  |  95 +++++
+ src/cartography/rail-cart.ts                       |  12 +-
+ src/cartography/rail-service-atlas.ts              |  56 +++
+ src/core/library.ts                                |   3 +-
+ src/core/u01-v2-copy.ts                            |   4 +-
+ src/land.ts                                        |  16 +-
+ src/main.ts                                        |   2 +-
+ src/style.css                                      |  60 +++
+ .../m02/bluedepth-northwest-arc.candidate.json     | 133 ++++++
+ .../m02/bluedepth-west-trunk.candidate.json        | 475 +++++++++++++++++++++
+ .../m02/jade-mirror-intertie.candidate.json        | 209 +++++++++
+ studio/forge/m02-intertie-alignment.ts             |  48 +++
+ studio/forge/m02-intertie.ts                       | 185 ++++++++
+ studio/forge/m02-underground-batch.ts              |  93 ++++
+ studio/forge/m03-ground-lookout.ts                 |  22 +
+ .../m02-sealed-forge-co-install-recovery.local.mjs | 161 +++++++
+ tests/m02-sealed-forge-co-install-touch.local.mjs  | 146 +++++++
+ tests/m02-sealed-lanterns-native.local.mjs         | 171 ++++++++
+ tests/m02-sealed-lanterns-touch.local.mjs          | 136 ++++++
+ tests/m02-unified-registration.mjs                 | 113 +++++
+ tests/m02-unified-rider-speed.mjs                  |  28 ++
+ tests/m02-unified-touch.mjs                        | 143 +++++++
+ tests/m03-native-river-lookout.local.mjs           | 450 +++++++++++++++++++
+ tests/m03-river-lookout-web-touch.local.mjs        | 126 ++++++
+ tests/m03-river-lookout-web-walk.local.mjs         | 240 +++++++++++
+ tests/m03-river-web-walk-ack-integrated.local.mjs  | 302 +++++++++++++
+ tools/m02-unified-web.mjs                          |  23 +
+ tools/m02-world-preview.mjs                        |   7 +-
+ vite.m02-world.config.ts                           |  36 +-
+ 51 files changed, 5213 insertions(+), 60 deletions(-)
+
+$ git diff --stat 1fec7c7b8c4a4c49906371c5093607dc7727dcfa..d7d2a12e4900620e1fede5c7f1d2dde3a2766305
+ checks/m02/tide-anchored-lanterns.touch.json       |  62 +++++
+ checks/m02/unified-interlinks.native.json          | 249 ++++++++++++++++++++
+ .../m02/unified-interlinks.production.touch.json   | 208 +++++++++++++++++
+ .../m02/unified-interlinks.touch-harness.hold.json |  20 ++
+ src/cartography/excavation.ts                      |  14 +-
+ src/cartography/galleries.ts                       |  28 +--
+ src/cartography/m02-dual-entry.ts                  |   8 +-
+ src/cartography/m02-intertie-switch.ts             | 171 ++++++++++++++
+ src/cartography/m02-jade-mirror-entry.ts           | 251 +++++++++++++++++++++
+ src/cartography/m02-loaded-field-preview.ts        |  22 +-
+ src/cartography/m02-speed-choice.ts                |  24 ++
+ src/cartography/m02-unified-contract.ts            |  45 ++++
+ src/cartography/m02-world-ride.ts                  |  67 +++++-
+ src/cartography/miner-lanterns.ts                  |  95 ++++++++
+ src/cartography/rail-cart.ts                       |  12 +-
+ src/cartography/rail-service-atlas.ts              |  56 +++++
+ src/core/library.ts                                |   3 +-
+ src/core/u01-v2-copy.ts                            |   4 +-
+ src/land.ts                                        |  16 +-
+ src/main.ts                                        |   2 +-
+ src/style.css                                      |  60 +++++
+ .../m02/jade-mirror-intertie.candidate.json        | 209 +++++++++++++++++
+ studio/forge/m02-intertie-alignment.ts             |  48 ++++
+ studio/forge/m02-intertie.ts                       | 185 +++++++++++++++
+ tests/m02-unified-registration.mjs                 | 113 ++++++++++
+ tests/m02-unified-rider-speed.mjs                  |  28 +++
+ tests/m02-unified-touch.mjs                        | 143 ++++++++++++
+ tools/m02-unified-web.mjs                          |  23 ++
+ tools/m02-world-preview.mjs                        |   7 +-
+ vite.m02-world.config.ts                           |  11 +-
+ 30 files changed, 2124 insertions(+), 60 deletions(-)
+
+$ git diff --stat 1fec7c7b8c4a4c49906371c5093607dc7727dcfa..ccedb4b9ab704fa51506cc4a9fffddc479e38ff8
+ .../m02/unified-forge-sealed-lanterns.touch.json   | 146 +++++++
+ checks/m02/unified-forge-sealed.commissioning.json | 137 ++++++
+ checks/m02/unified-interlinks.native.json          | 249 +++++++++++
+ .../m02/unified-interlinks.production.touch.json   | 208 +++++++++
+ .../m02/unified-interlinks.touch-harness.hold.json |  20 +
+ src/cartography/excavation.ts                      |  14 +-
+ src/cartography/galleries.ts                       |  28 +-
+ src/cartography/m02-dual-entry.ts                  |  13 +-
+ .../m02-forge-co-install-recovery.local.ts         |  25 ++
+ src/cartography/m02-intertie-switch.ts             | 171 ++++++++
+ src/cartography/m02-jade-mirror-entry.ts           | 251 +++++++++++
+ src/cartography/m02-loaded-field-preview.ts        |  22 +-
+ src/cartography/m02-speed-choice.ts                |  24 ++
+ src/cartography/m02-unified-contract.ts            |  45 ++
+ src/cartography/m02-world-ride.ts                  |  67 ++-
+ src/cartography/miner-lanterns.ts                  |  95 +++++
+ src/cartography/rail-cart.ts                       |  12 +-
+ src/cartography/rail-service-atlas.ts              |  56 +++
+ src/core/library.ts                                |   3 +-
+ src/core/u01-v2-copy.ts                            |   4 +-
+ src/land.ts                                        |  16 +-
+ src/main.ts                                        |   2 +-
+ src/style.css                                      |  60 +++
+ .../m02/bluedepth-northwest-arc.candidate.json     | 133 ++++++
+ .../m02/bluedepth-west-trunk.candidate.json        | 475 +++++++++++++++++++++
+ .../m02/jade-mirror-intertie.candidate.json        | 209 +++++++++
+ studio/forge/m02-intertie-alignment.ts             |  48 +++
+ studio/forge/m02-intertie.ts                       | 185 ++++++++
+ studio/forge/m02-underground-batch.ts              |  93 ++++
+ .../m02-sealed-forge-co-install-recovery.local.mjs | 161 +++++++
+ tests/m02-sealed-forge-co-install-touch.local.mjs  | 146 +++++++
+ tests/m02-sealed-lanterns-native.local.mjs         | 171 ++++++++
+ tests/m02-sealed-lanterns-touch.local.mjs          | 136 ++++++
+ tests/m02-unified-registration.mjs                 | 113 +++++
+ tests/m02-unified-rider-speed.mjs                  |  28 ++
+ tests/m02-unified-touch.mjs                        | 143 +++++++
+ tools/m02-unified-web.mjs                          |  23 +
+ tools/m02-world-preview.mjs                        |   7 +-
+ vite.m02-world.config.ts                           |  21 +-
+ 39 files changed, 3700 insertions(+), 60 deletions(-)
+
+$ git diff --stat 1fec7c7b8c4a4c49906371c5093607dc7727dcfa..bfe619af5f3167d475d0f6efbc2593ecc7042d8a
+ checks/m02/passenger-long-lab.access-native.json   |  67 +++++
+ checks/m02/passenger-long-lab.native.json          | 112 +++++++
+ .../m02/passenger-long-lab.production.touch.json   | 206 +++++++++++++
+ checks/m02/passenger-long-lab.web-hold.json        | 106 +++++++
+ checks/m02/passenger-presentation.touch.json       |  34 +++
+ checks/m02/passenger-surface-lab.native.json       |  71 +++++
+ docs/M02_PASSENGER_LONG_LAB.md                     |  13 +
+ docs/M02_PASSENGER_LONG_WEB.md                     |   3 +
+ docs/M02_PASSENGER_SURFACE_LAB.md                  |   5 +
+ docs/M02_PASSENGER_WEST_ACCESS.md                  |   6 +
+ docs/M02_WIDER_PASSENGER_SURFACE.md                |   5 +
+ src/cartography/m02-coach-room.ts                  |  43 +++
+ src/cartography/m02-passenger-auto-contract.ts     |  55 ++++
+ src/cartography/m02-passenger-long-entry.ts        | 331 +++++++++++++++++++++
+ src/cartography/m02-passenger-preview.ts           | 175 +++++++++++
+ src/cartography/m02-vehicle-profile.ts             | 123 ++++++++
+ src/cartography/rail-cart.ts                       |   5 +-
+ src/main.ts                                        |  11 +-
+ src/style.css                                      |  61 ++++
+ .../m02/passenger-long-lab.approaches.json         |  44 +++
+ .../examples/m02/passenger-long-lab.candidate.json |   1 +
+ .../m02/passenger-surface-lab.candidate.json       |   1 +
+ tests/m02-passenger-auto-cold-touch.mjs            | 135 +++++++++
+ tests/m02-passenger-auto-contract.test.mjs         |  32 ++
+ tests/m02-passenger-long-touch.mjs                 | 106 +++++++
+ tools/m02-passenger-alternate-survey.mjs           | 120 ++++++++
+ tools/m02-passenger-berth-probe.mjs                |  38 +++
+ tools/m02-passenger-long-native.mjs                | 255 ++++++++++++++++
+ tools/m02-passenger-surface.mjs                    | 267 +++++++++++++++++
+ tools/m02-passenger-switchback.mjs                 |  68 +++++
+ tools/m02-world-preview.mjs                        |   3 +
+ vite.m02-world.config.ts                           |   9 +
+ 32 files changed, 2507 insertions(+), 4 deletions(-)
+
+$ git diff --stat d7d2a12..ccedb4b
+ checks/m02/tide-anchored-lanterns.touch.json       |  62 ---
+ .../m02/unified-forge-sealed-lanterns.touch.json   | 146 +++++++
+ checks/m02/unified-forge-sealed.commissioning.json | 137 ++++++
+ src/cartography/m02-dual-entry.ts                  |   7 +-
+ .../m02-forge-co-install-recovery.local.ts         |  25 ++
+ .../m02/bluedepth-northwest-arc.candidate.json     | 133 ++++++
+ .../m02/bluedepth-west-trunk.candidate.json        | 475 +++++++++++++++++++++
+ studio/forge/m02-underground-batch.ts              |  93 ++++
+ .../m02-sealed-forge-co-install-recovery.local.mjs | 161 +++++++
+ tests/m02-sealed-forge-co-install-touch.local.mjs  | 146 +++++++
+ tests/m02-sealed-lanterns-native.local.mjs         | 171 ++++++++
+ tests/m02-sealed-lanterns-touch.local.mjs          | 136 ++++++
+ vite.m02-world.config.ts                           |  10 +
+ 13 files changed, 1639 insertions(+), 63 deletions(-)
