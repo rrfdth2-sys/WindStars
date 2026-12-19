@@ -20,8 +20,8 @@ type SafePrompt={kind:"rider-confirmation";token:number;action:"dismount"|"board
 type SeatRelease={kind:"rider-action-authorised";token:number;action:"dismount"|"board";vehicle:string;zone:"platform"};
 type Pending={token:number;issuedAt:number;cmd:SeatGate;committed:boolean;delivered:boolean};
 export function bindNativeTransferDesk(site:Site,native:Local,world:R.World,vehicles:Readonly<Record<ExchangeRole,Drive>>,
- options:{confirmationTicks?:number;observeShaft:()=>Snapshot["shaft"];observePlayer:()=>Snapshot["player"]}){
- const d=createTransferDispatcher(site.contract),confirmFor=options.confirmationTicks??1200;
+ options:{confirmationTicks?:number;emptyPassengerCommissioning?:boolean;observeShaft:()=>Snapshot["shaft"];observePlayer:()=>Snapshot["player"]}){
+ const d=createTransferDispatcher(site.contract,{emptyPassengerCommissioning:options.emptyPassengerCommissioning}),confirmFor=options.confirmationTicks??1200;
  let prompt:Pending|null=null,last:Snapshot|null=null,nonce=0;
  const positions:{zone:ExchangeZone;p:RailVec;t:RailVec}[]=[];
  function tile(o:{lengthM:number;at:Site["old"]["at"]},a:number,b:number,z:(m:number)=>ExchangeZone){
@@ -137,7 +137,7 @@ export function bindNativeTransferDesk(site:Site,native:Local,world:R.World,vehi
    if(prompt.cmd.kind==="dismount"?p.on!==prompt.cmd.vehicle:(p.on!==null||p.safePlatform!==true))return false;
    prompt.committed=true;return true;
  }
- return {start:(direction:TransferDirection)=>d.start(direction),startMineYard:d.startMineYard,step,confirm,snapshot,
+ return {start:(direction:TransferDirection)=>d.start(direction),startMineYard:d.startMineYard,startEmptyPassengerArrival:d.startEmptyPassengerArrival,step,confirm,snapshot,
    reset:(tick:number)=>{prompt=null;try{return d.reset(snapshot(tick),tick);}catch{return false;}},
    cancel:(takeover=false)=>{prompt=null;d.cancel(takeover);},
    state:d.state};
