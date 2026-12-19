@@ -65,6 +65,9 @@ export function makeNativeTransferTravel(site:Site,world:R.World,physical:Native
  let compass:RailVec=v.facing===1?origin.tangent:mirror(origin).tangent;
  let orientation:1|-1=1, offsetS=0, grant:((s:number)=>boolean)|null=null;
  let activeTo:BerthPose|null=null;
+ let dockM:number|null=null;
+ let dockRoll:{target:number;actor:R.Collider;revision:number;external:()=>boolean}|null=null;
+ let dockTripped=false;
  const evidence:MotionEvidence={continuousSteps:0,headChecks:0,shapeChecks:0,maxStepM:0,maxRemapM:0,lastFault:null,totalM:0};
  const at=(s:number)=>mapped?mapped.at(s-offsetS):origin;
  const base=site.lanes.common.lane,vehicles=new Set(v.c.map(c=>c.handle));
@@ -77,13 +80,24 @@ export function makeNativeTransferTravel(site:Site,world:R.World,physical:Native
  const probe:RailProbe=(a,b)=>{
    const good=(s:number)=>{
      if(!grant?.(s))return "unlocked";
+     // Read the real rider support before each movement probe. Own cabin
+     // colliders are excluded only for this scoped proof; its full envelope,
+     // including a seated torso above the side wall, is probed separately.
+     const seat=dockRoll?physical.sealedMineRider(dockRoll.actor,dockRoll.revision):null;
+     if(dockRoll&&!seat?.torsoClear)return "seat-lease-lost";
+     const external=(c:R.Collider)=>!vehicles.has(c.handle)&&!c.isSensor()&&c.isEnabled()&&
+       (!dockRoll||c.parent()?.handle!==v.group[0].handle)&&physical.physical.get(c.handle)?.group!=="steel";
+     const body=v.group[0],bodyP=body.translation(),bodyQ=body.rotation();
+     const riderLocal=seat?new V(...seat.surface).add(new V(0,.50,0)).sub(new V(bodyP.x,bodyP.y,bodyP.z))
+       .applyQuaternion(new T.Quaternion(bodyQ.x,bodyQ.y,bodyQ.z,bodyQ.w).invert()):null;
      for(const p of layout){
        const f=bodyAt(p,s);
        const shape=new R.Cuboid(p.L/2+.017,p.H/2+.012,p.W/2+.022);
-       const obstacle=world.intersectionWithShape(f.center,f.q,shape,undefined,undefined,undefined,undefined,c=>
-         !vehicles.has(c.handle)&&!c.isSensor()&&c.isEnabled()&&physical.physical.get(c.handle)?.group!=="steel");
+       const obstacle=world.intersectionWithShape(f.center,f.q,shape,undefined,undefined,undefined,undefined,external);
        evidence.shapeChecks++;
        if(obstacle)return physical.physical.get(obstacle.handle)?.id??"unknown-physical-blocker";
+       if(riderLocal&&world.intersectionWithShape(riderLocal.clone().applyQuaternion(f.q).add(f.center),
+          f.q,new R.Capsule(.30,.225),undefined,undefined,undefined,undefined,external))return "rider-envelope-blocked";
        for(const axle of p.axles)for(const side of [-1,1]){
           const wheelAt=s+(p.offset+axle)*orientation;
           const r=physical.head(at(wheelAt),side);
@@ -101,9 +115,10 @@ export function makeNativeTransferTravel(site:Site,world:R.World,physical:Native
    return {freeM:Math.abs(dist),blockerId:null};
  };
  const cart=createRailCart(line,probe,{fixedLane:"main",startM:0,motion:model.motion,speedLimitMps:role==="passenger"?2.4:2.2,
+   requestedSpeedMps:(_s,_d,max)=>dockRoll?Math.min(max,.42):max,
    scopedStop:()=>mapped?offsetS+mapped.endM:0,endContinuous:true});
  function begin(to:BerthPose,authorise:(s:number)=>boolean){
-   const q=cart.view();demand(!activeTo&&q.v===0&&q.arm==="brake"&&physical.openBoardingRole===null,"dispatch tried to change a moving cart");
+   const q=cart.view();demand(!activeTo&&!dockRoll&&dockM===null&&q.v===0&&q.arm==="brake"&&physical.openBoardingRole===null,"dispatch tried to change a moving cart");
    const chosen=itinerary(site,current,to),p=chosen.at(chosen.start);
    const c=new V(...compass).dot(new V(...p.tangent));demand(Math.abs(c)>.9995,"car orientation change at itinerary handoff");
    offsetS=q.s-chosen.start;orientation=signOf(c);mapped=chosen;
@@ -115,9 +130,41 @@ export function makeNativeTransferTravel(site:Site,world:R.World,physical:Native
    }
    activeTo=to;grant=authorise;cart.input("power");
  }
+ // Isolated mine-only commissioning movement, never a storage move or
+ // a route request. Physically remains within the existing common track
+ // with every part/wheel and braking lookahead kept away from both throats.
+ function beginDockRoll(actor:R.Collider,revision:number,external:()=>boolean,returning=false){
+   const q=cart.view(),anchor=site.contract.berths.mine.find(x=>x.zone==="platform")!;
+   if(role!=="mine"||current.id!==anchor.id||activeTo||dockRoll||q.v!==0||q.arm!=="brake"||
+      physical.openBoardingRole!=="mine"||!external())return false;
+   const from=dockM??anchor.sM,to=returning?anchor.sM:anchor.sM+.58;
+   if(returning?dockM===null||from<=to+.02:dockM!==null)return false;
+   const padding=model.cells[0].lengthM/2+1.25;
+   if(Math.min(from,to)<padding||Math.max(from,to)>base.lengthM-padding)return false;
+   const seat=physical.sealedMineRider(actor,revision,!returning);
+   if(!seat?.torsoClear)return false;
+   const sign=signOf(to-from),direction=base.at(from).tangent;
+   const facing=new V(...compass).dot(new V(...direction));if(Math.abs(facing)<.9995)return false;
+   const before={offsetS,orientation,mapped,grant};
+   const start=padding,L=Math.abs(to-from);
+   orientation=(signOf(facing)*sign) as 1|-1;offsetS=q.s-start;
+   mapped={id:"private-common-dock-roll",start,endM:start+L,lengthM:2*start+L,at:(s:number)=>{
+     const p=base.at(from+sign*(s-start));return sign===1?p:mirror(p);
+   }};
+   dockRoll={target:to,actor,revision,external};dockTripped=false;
+   grant=(s)=>s>=q.s-.00001&&s<=q.s+L+.00001&&external()&&!dockTripped;
+   const pose=v.c[0].translation(),expected=bodyAt(layout[0],q.s).center;
+   if(expected.distanceTo(new V(pose.x,pose.y,pose.z))>.002||probe(q.s,q.s+L,"main").blockerId||
+        (!returning&&!physical.setSealedMineBodyKinematic(actor,revision,true))||
+        (returning&&v.group[0].bodyType()!==R.RigidBodyType.KinematicPositionBased)){
+     ({offsetS,orientation,mapped,grant}=before);dockRoll=null;return false;
+   }
+   dockM=from;cart.input("power");return true;
+ }
  const ZERO=1e-8;
  function step(h:number){
-   if(!activeTo)return true;
+   if(!activeTo&&!dockRoll)return true;
+   if(dockRoll&&(!dockRoll.external()||!physical.sealedMineRider(dockRoll.actor,dockRoll.revision)?.torsoClear)){dockTripped=true;cart.input("emergency");}
    const before=cart.view();cart.step(h);const q=cart.view();
    evidence.totalM+=Math.abs(q.s-before.s);
    for(const [i,part] of layout.entries()){
@@ -131,11 +178,22 @@ export function makeNativeTransferTravel(site:Site,world:R.World,physical:Native
    if(role==="passenger")physical.passengerVisual.pose(0,evidence.totalM*orientation,d=>{const v=at(q.s+d*orientation);return orientation===1?v:mirror(v);});
    const cursor=at(q.s);
    v.position=cursor.position;v.stationary=q.v===0;
-   if(Math.abs(q.s-(offsetS+mapped!.endM))<.0001&&q.v===0){
+   if(dockRoll&&q.v===0){
+     if(dockTripped||q.blockedBy){cart.input("brake");return true;}
+     if(Math.abs(q.s-(offsetS+mapped!.endM))<.0001){
+       dockM=dockRoll.target;dockRoll=null;grant=null;cart.input("brake");return true;
+     }
+   }
+   if(activeTo&&Math.abs(q.s-(offsetS+mapped!.endM))<.0001&&q.v===0){
      current=activeTo;activeTo=null;grant=null;compass=orientation===1?cursor.tangent:mirror(cursor).tangent;cart.input("brake");return true;
    }
    return false;
  }
- return {cart,begin,step,stop:()=>cart.input("brake"),evidence,at,point:()=>at(cart.view().s),
+ function finishDockRoll(actor:R.Collider,revision:number){
+   const anchor=site.contract.berths.mine.find(x=>x.zone==="platform")!;
+   if(dockRoll||dockM!==anchor.sM||cart.view().v!==0||!physical.setSealedMineBodyKinematic(actor,revision,false))return false;
+   dockM=null;return true;
+ }
+ return {cart,begin,step,beginDockRoll,finishDockRoll,dockRollActive:()=>!!dockRoll,stop:()=>cart.input("brake"),evidence,at,point:()=>at(cart.view().s),
    role,current:()=>current,target:()=>activeTo,poseOrientation:()=>orientation};
 }

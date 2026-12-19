@@ -1,0 +1,50 @@
+{
+  "status": "PASS_NATIVE_SEATED_PLATFORM_RAIL_ROLL_AND_RETURN",
+  "scope": "Original native minecart, rail integrator, player seat and existing common platform track only, after both physical turnouts are held. Private commissioning roll, no service or network grant.",
+  "baseCommit": "7a780122576ca56ff1153a5dc37de399a54ec79d",
+  "rawReceiptSha256": "75664b4ab73f87674063188e65f2eb48d73bad48602ccd1e1dd7b97e70a4b448",
+  "harnessSha256": "eb1ac2fb94390f793ddcf9ea60035f61930b0f20230fb02348ddee922bfe3946",
+  "cabinSourceSha256": "926ca98b835fdc3754679353602940621dbcd84d198e65183d79e62a752eb0bc",
+  "travelSourceSha256": "5ac84c94eccbfdb2005a68309ae97672f44c9050574aaf710c2fa60735a3d32f",
+  "roll": {
+    "name": "native seated rail roll and return in original platform envelope",
+    "tick": 947,
+    "history": [
+      {
+        "returning": false,
+        "physicalRailM": 0.5800000000000018,
+        "steps": 128,
+        "v": 0
+      },
+      {
+        "returning": true,
+        "physicalRailM": 0.5800000000000018,
+        "steps": 128,
+        "v": 0
+      }
+    ],
+    "delta": {
+      "continuousSteps": 256,
+      "headChecks": 3112,
+      "shapeChecks": 778,
+      "totalM": 1.1600000000000037
+    },
+    "maxSeatGapM": 0,
+    "rejectedWrongSeat": true,
+    "rejectedMissingAuthority": true,
+    "sameMineAndAvatar": true,
+    "originalPassengerStatic": true,
+    "dispatchStillClosed": true,
+    "trackAddedM": 0,
+    "betweenServices": false
+  },
+  "originalEmptyReturnM": 16.886921427193272,
+  "notRun": [
+    "lost authority during rolling native fixture",
+    "normal departure from platform",
+    "automatic handoff",
+    "transferring between vehicles",
+    "Web touch",
+    "Android"
+  ]
+}

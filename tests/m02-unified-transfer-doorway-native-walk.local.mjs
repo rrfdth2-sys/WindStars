@@ -9,8 +9,9 @@ import {createRequire} from "node:module";
 import assert from "node:assert/strict";
 import {createServer} from "vite";
 import * as T from "three";
+const railRollProbe=process.env.WS_M02_CABIN_RAIL_ROLL_PROBE==="1";
 const tetherProbe=process.env.WS_M02_CABIN_TETHER_PROBE==="1";
-const dockSealProbe=tetherProbe||process.env.WS_M02_CABIN_SEAL_PROBE==="1";
+const dockSealProbe=railRollProbe||tetherProbe||process.env.WS_M02_CABIN_SEAL_PROBE==="1";
 const cabinPoseProbe=process.env.WS_M02_CABIN_LOCAL_POSE_PROBE==="1";
 const localDiagnostic=process.env.WS_STATIONARY_DOOR_DEBUG==="1";
 const [disk,web,out]=process.argv.slice(2).map(x=>resolve(x));assert(disk&&web&&out);
@@ -479,6 +480,47 @@ try{
        discontinuityDenied:true,lostWitnessDenied:true,wrongRevisionDenied:true,awayFromDockReleaseDenied:true,
        dispatchStillDenied:true,returnedToPhysicalDock:true,realTrackTrip:false});
    }
+   if(railRollProbe){
+     const locked=n=>rig.sealedMineRider(phys.capsule,n),docked=n=>rig.sealedMineRider(phys.capsule,n,true);
+     const lease=()=>["west","east"].every(k=>{
+       const q=rig.feedback(k);
+       return q.valid&&!q.moving&&q.pin===q.blade&&q.pin!==null&&q.runningHeadProved&&q.occupied.length===0;
+     });
+     const history=[],stats0={...cars.mine.evidence};let maxSeatGapM=0;
+     assert(lease(),"two physical throats were not held");
+     assert(!cars.mine.beginDockRoll(phys.capsule,1,()=>false),"refuse unleased start");
+     assert(!cars.mine.beginDockRoll(phys.capsule,2,lease),"refuse wrong seat revision");
+     for(const returning of [false,true]){
+       const startS=cars.mine.cart.view().s;
+       assert(cars.mine.beginDockRoll(phys.capsule,1,lease,returning),"physical roll did not admit; "+JSON.stringify(cars.mine.evidence));
+       let steps=0,previousS=startS;
+       for(;steps<600&&cars.mine.dockRollActive();steps++){
+         cars.mine.step(dt);rig.fixed(dt);
+         assert(passenger.followLockedBench(1,locked),"seat refused live native body frame");
+         seatedGame.time+=dt;passenger.tick(dt);
+         const v=cars.mine.cart.view(),b=locked(1);
+         const gap=actor.distanceTo(new T.Vector3(...b.surface).add(new T.Vector3(0,-.448,0)));
+         maxSeatGapM=Math.max(gap,maxSeatGapM);
+         assert(v.s>=previousS-1e-8&&v.s<=startS+.58001&&Math.abs(v.v)<=.52&&gap<.00003,
+           JSON.stringify({returning,steps,v,previousS,startS,gap}));
+         assert(phys.capsule.handle===actorKey&&body.handle===key&&!phys.capsule.isEnabled());
+         assert(!plate.c.isEnabled()&&lease());
+         assert.equal(cars.passenger.cart.view().v,0);
+         assert.deepEqual(cars.passenger.point().position,fixedPassenger);
+         previousS=v.s;
+         if(steps===30)assert(!cars.mine.finishDockRoll(phys.capsule,1)&&!passenger.stand());
+       }
+       const v=cars.mine.cart.view();
+       assert(steps<600&&Math.abs(v.s-startS-.58)<.00002&&v.v===0&&v.arm==="brake"&&!v.blockedBy);
+       history.push({returning,physicalRailM:v.s-startS,steps,v:v.v});
+     }
+     assert(cars.mine.finishDockRoll(phys.capsule,1)&&passenger.releaseBenchFollower(1,docked));
+     assert(actor.distanceTo(before)<.00003&&body.bodyType()===Rm.RigidBodyType.Fixed);
+     const delta=Object.fromEntries(["continuousSteps","headChecks","shapeChecks","totalM"].map(k=>[k,cars.mine.evidence[k]-stats0[k]]));
+     keep("native seated rail roll and return in original platform envelope",{history,delta,maxSeatGapM,
+       rejectedWrongSeat:true,rejectedMissingAuthority:true,sameMineAndAvatar:true,originalPassengerStatic:true,dispatchStillClosed:true,
+       trackAddedM:0,betweenServices:false});
+   }
    assert(rig.setMineDockSeal(proof(),false));
    assert(plate.c.isEnabled()&&!phys.world.getCollider(gate.handle));
    assert(passenger.stand(),"same real host did not stand after safe reopen");
@@ -526,7 +568,7 @@ try{
    assert.equal(phys.capsule.handle,actorKey);assert.deepEqual(JSON.parse(canvas.dataset.m02Unified).owners,registry.owners);
    driveReceipt.motion=cars.mine.evidence;
  }
- driveReceipt.status=tetherProbe&&!localDiagnostic?"PASS_NATIVE_SEATED_CABIN_POSE_TETHER":dockSealProbe&&!localDiagnostic?"PASS_NATIVE_DOCK_SEATED_THRESHOLD_AND_PLATE":cabinPoseProbe&&!localDiagnostic?"PASS_NATIVE_LOCAL_CABIN_POSE_AND_DOCK_REGRESSION":localDiagnostic?"PASS_STATIONARY_LOCAL_WALK_DIAGNOSTIC":"PASS_NATIVE_REAL_CAPSULE_FOOTPLATE_AND_EMPTY_RETURN";
+ driveReceipt.status=railRollProbe&&!localDiagnostic?"PASS_NATIVE_SEATED_PLATFORM_RAIL_ROLL_AND_RETURN":tetherProbe&&!localDiagnostic?"PASS_NATIVE_SEATED_CABIN_POSE_TETHER":dockSealProbe&&!localDiagnostic?"PASS_NATIVE_DOCK_SEATED_THRESHOLD_AND_PLATE":cabinPoseProbe&&!localDiagnostic?"PASS_NATIVE_LOCAL_CABIN_POSE_AND_DOCK_REGRESSION":localDiagnostic?"PASS_STATIONARY_LOCAL_WALK_DIAGNOSTIC":"PASS_NATIVE_REAL_CAPSULE_FOOTPLATE_AND_EMPTY_RETURN";
  driveReceipt.scope="Real native Physics.move controlled one capsule from deck onto the stationary mine floor and back. Full mode also dispatches the same empty cart back to storage after successful retraction. No rider seat, loaded movement, production Web, or Android.";
  delete driveReceipt.live;saveDrive();
  }catch(e){driveReceipt.error=String(e.stack??e);saveDrive();throw e;}

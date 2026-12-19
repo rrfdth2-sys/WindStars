@@ -347,6 +347,24 @@ export function mountIsolatedTransfer(scene:T.Scene,world:R.World,site:Site,r:Tr
    }
    return mineBenchReadback(actor);
  }
+ /** Private motion-fixture transition. Being sealed does not issue a
+  * dispatch grant; the independently bounded rail owner calls this only
+  * after checking its own wheel/body/rider clearance and scoped authority. */
+ function setSealedMineBodyKinematic(actor:R.Collider,revision:number,on:boolean){
+   const b=board?.cabin;
+   if(!b||!sealedMineRider(actor,revision,on))return false;
+   if(!on){
+     const p=b.body.translation(),q=b.body.rotation();
+     if(b.parked.distanceTo(new V(p.x,p.y,p.z))>.002||
+        b.parkedRotation.angleTo(new Q(q.x,q.y,q.z,q.w))>.002||!travel.mine.stationary)return false;
+   }
+   const from=on?R.RigidBodyType.Fixed:R.RigidBodyType.KinematicPositionBased;
+   if(b.body.bodyType()!==from)return false;
+   const p=b.body.translation(),q=b.body.rotation();
+   b.body.setBodyType(on?R.RigidBodyType.KinematicPositionBased:R.RigidBodyType.Fixed,true);
+   if(on){b.body.setNextKinematicTranslation(p);b.body.setNextKinematicRotation(q);}
+   return true;
+ }
  /** No traction while the deck is open. A world hit, not a UI request,
   * guards retracting under a rider. Actor handles come from the seated host. */
  function closeBoarding(actorHandles:ReadonlySet<number>){
@@ -373,7 +391,7 @@ export function mountIsolatedTransfer(scene:T.Scene,world:R.World,site:Site,r:Tr
    });
    world.updateSceneQueries();return true;
  }
- return {group,ground,soil,physical,points,initial,travel,feedback,fixed,prepareFixed,request,head,passengerVisual,openBoarding,closeBoarding,mineCabinFooting,mineBenchReadback,setMineDockSeal,sealedMineRider,
+ return {group,ground,soil,physical,points,initial,travel,feedback,fixed,prepareFixed,request,head,passengerVisual,openBoarding,closeBoarding,mineCabinFooting,mineBenchReadback,setMineDockSeal,sealedMineRider,setSealedMineBodyKinematic,
    get openBoardingRole(){return board?.role??null},
    get tick(){return tick},get outer(){return outer}};
 }
