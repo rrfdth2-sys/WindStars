@@ -627,3 +627,7 @@ or an Android benchmark. Old-map B24 geometry and storage untouched.
 - 版本 0.4.0 Web c295007d0264fabc，沿用 P1 模型。恢复入口 [控制修订](docs/C03_TOUCH.md)，src/main.ts 的 attackEdge 与 tests/c03-handoff.mjs。
 - 通过键盘蓄力加右键转镜、手柄松开、触屏蓄力加 Z 键、鼠标微动和拖动取消、铁路交接、36 项剑技复测。另验证地下河双键中性与松手定深。录像来自同模型的 a17a367。原工作区修改保留。
 - 尚未实测 Android、物理手柄与私有区域。内容包复测继续。无正式应用或签名变动。
+
+## C03 · S2-X 全组回归
+- FAST=1 WS_NAV_TIMEOUT=240000 npm run test:s2x 正常退出，11 个 PASS，[完整日志](checks/c03-touch/logs/s2x.txt)。地下河、五层往返、召回与船梯跳跃、缆车中途读档、地图切层及站点、两包共存、桥面重载、导入导出和卸载回退通过。FAST 跳过可选截图。测试开始于 P1，跨输入修订与此组并行，未包含后续尾部改动。
+- 后续从 ae240af 的主角继续修复尾部穿模与步态联动。未改 B25 与铁路模块。
