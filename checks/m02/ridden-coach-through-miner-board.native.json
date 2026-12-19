@@ -1,0 +1,87 @@
+{
+  "status": "PASS_NATIVE_RIDDEN_COACH_RETURN_AND_ACTUAL_SAME_PLAYER_MINE_SEAT",
+  "scope": "One genuine native rider travels seated to the original surface berth and returns to shared platform through locked east point, walks out, then boards and sits in the separate original minecart after each empty dispatch. No movement with rider in miner or actual shaft authority, no operational route opening, Web or Android.",
+  "baseCommit": "61af2a098a72e2606b1aa626359727600b026c74",
+  "assetBase": {
+    "files": 91,
+    "bytes": 26160350,
+    "sha256": "c6cb383b974737bb6cf0bfa284276e1c599ad8ba92752db846800f17a9c101af"
+  },
+  "sourceSha256": {
+    "tests/m02-ridden-coach-through-miner-board.local.mjs": "d3af40f9e7df58e0e7e987a744b082d6448d3f3bd1cf36f1b926a5068c321bc2",
+    "src/cartography/m02-transfer-native-fixture.ts": "bc0ca598a490467bd5bb4e409484125818efa7f121eaaaa4e7af0b5f3008c8dd",
+    "src/cartography/m02-transfer-travel.ts": "863b04a02ba9239a66b844f8298df513f065231f31349237c1ec5c068b04d140"
+  },
+  "rawSha256": "d5888ac38e5dacc28af9215f69c249e8731ba8534574cafa374eebf175dacc59",
+  "logSha256": "6c6027e050a5649390e4f8dcec239b6e296996651c01725cdc74acc1ad269c88",
+  "occupiedLegs": [
+    {
+      "returning": false,
+      "from": 0,
+      "ticks": 1111,
+      "metres": 18.739289849335467,
+      "terminalSpeedMps": 0,
+      "endpoint": "surface"
+    },
+    {
+      "returning": true,
+      "from": 18.739289849335467,
+      "ticks": 1098,
+      "metres": 18.739289849335467,
+      "terminalSpeedMps": 0,
+      "endpoint": "platform"
+    }
+  ],
+  "maxSeatGapM": 0,
+  "railContactChecks": 300300,
+  "vehicleEnvelopeChecks": 50050,
+  "actualPlayerTransfer": {
+    "sameRealActor": true,
+    "actualRiddenCoach": "m02.ridge-tide.exchange.car.passenger",
+    "distinctRealMiner": "m02.ridge-tide.exchange.car.mine",
+    "waitWalk": 2.1115703659329337,
+    "emptyCoachParkM": 22.11725551922641,
+    "emptyMineArrivalM": 16.886921427193272,
+    "plateWalk": 0.8521169494768143,
+    "mineWalk": 1.6622536622880597,
+    "seatWalk": 0.25196594193486066,
+    "seatedNativeMiner": true,
+    "noNewSpawnAfterStart": true,
+    "noRailShaftAuthority": true,
+    "atEnd": {
+      "coach": {
+        "id": "m02.ridge-tide.exchange.car.passenger",
+        "vMps": 0,
+        "brake": true,
+        "stopped": true,
+        "planted": true,
+        "body": [
+          "passenger-store"
+        ],
+        "berth": "passenger-store"
+      },
+      "mine": {
+        "id": "m02.ridge-tide.exchange.car.mine",
+        "vMps": 0,
+        "brake": true,
+        "stopped": true,
+        "planted": true,
+        "body": [
+          "platform"
+        ],
+        "berth": "platform"
+      }
+    }
+  },
+  "observedPostExitSamples": 10,
+  "shaftCapped": true,
+  "oldSyntheticSavesAndOwnersUnchanged": true,
+  "newOperationalTrackM": 0,
+  "notRun": [
+    "occupied minecart departure",
+    "yard miner shaft custody or travel",
+    "world-wide connectivity",
+    "Web touch",
+    "Android"
+  ]
+}
