@@ -1,5 +1,33 @@
 # WindStars · 项目进度总账
 
+## 最新跨会话交接 · 2026-12-18～12-19（北京时间）
+
+以下按指定提交及其回执记账。夹具、原生和 Web 触控的通过仅限各自场景；从 APK 解包的 Web 资源在浏览器里通过，不等于安卓安装、真机或真实用户存档通过。本批不合并分支或 PR，不发布 APK，B25 保持冻结。
+
+| 分支 @ 提交 | 验证层级 / 状态 | 已核实结果与边界 |
+|---|---|---|
+| `feature/m03-unified-river-lookout` @ [`6c0115f`](https://github.com/rrfdth2-sys/WindStars/commit/6c0115f1578e3b700776e314fab6adbf5ada1c47) | Web 触控 · PASS | 同一次 Chromium 移动视口会话：潮汐廊原矿车下车，步行 60.49 米到实体观景台木面，步行 60.88 米回原泊位并重新登上同一辆矿车。停车车辆及 7 项模拟存档值不变；Android 与真实用户存档未测。 |
+| `feature/m02-yard-shaft-boundary-survey` @ [`7bb6b2e`](https://github.com/rrfdth2-sys/WindStars/commit/7bb6b2e0cac7312c8a332bd4f62356d944667070) | 原生测绘 · 接轨 HOLD | 银岭车场分支约 5.80 米缺口：0–11 米每 0.05 米共 221 姿态，四轮同获车场钢轨承托仅见于 5.80–11.00 米；无跨两车主的四轮连续承托。挡车器保留，约 3.45–7.40 米区间侵入整车包络；未铺新轨、未移交车权，通车里程未增。 |
+| `feature/m02-dry-yard-last-tread` @ [`4191d95`](https://github.com/rrfdth2-sys/WindStars/commit/4191d95a82974fb588df92186ae072b94369d931) | 原生隔离夹具 · 局部双向 PASS | 原末级到干地落差约 42 厘米。夹具中增一块有真实地基承托的踏步：同一角色实走 9.04 米到原干地，6.06 米返回原站台；9 处地基读数、905 处车辆净空检查通过。仅夹具，未装入正式地图，也不证明步行贯通松岭南站。 |
+| `feature/m02-unified-transfer-ground` @ [`e664e7e`](https://github.com/rrfdth2-sys/WindStars/commit/e664e7e84da4c262bc0189440c36f6c2ea8db52a) | 原生 · 同角色换乘落座 PASS | 同一角色乘原客车往返地表（各 18.74 米），从实车下到共用站台，再登上独立原矿车并落座。没有载人矿车出站、井口接车或全图贯通证据；Web、Android NOT RUN。 |
+| `feature/m02-unified-saddle-civils` @ [`a3b2030`](https://github.com/rrfdth2-sys/WindStars/commit/a3b203059be7b21984d403910409d0a340230bde) | Web 触控 · 载人上行 PASS | 同一原潮汐矿车载乘客实升 58.44 米，驶出上层井口 5.36 米后零速停稳，原车原座及封闭挡车器保留。仅该指定提交的上行；不含下降、换乘、全图或 Android。 |
+| `feature/c03-touch-skill-polish` @ [`4f11028`](https://github.com/rrfdth2-sys/WindStars/commit/4f11028efd62ea5547499c83c5922fdd98404c6f) | Web 第一版对照、自动回归 · 技术项通过；美术待验 | 灵角璃月第一版角色、单手剑和参考视图已落库，构建及 C03、C06、存档、内容协议回归有通过记录；角色模型尚待美术验收，暂停动作细调。Android NOT RUN，未签发。 |
+| `feature/m02-android-private-preflight` @ [`c791c80`](https://github.com/rrfdth2-sys/WindStars/commit/c791c8025a865dc8566690a9ce9d046d7d4d57ad) | 仅浏览器 · PASS；Android NOT RUN | 从未签名候选 APK 解包 93 个精确 Web 资源，在隔离浏览器验证模拟存档预览/取消、导入、备份和新页面冷开；未安装 Android，未测系统文件选择器、真实用户旧档或铁路运行。 |
+| `feature/m02-unified-sealed-forge` @ [`ccedb4b`](https://github.com/rrfdth2-sys/WindStars/commit/ccedb4b9ab704fa51506cc4a9fffddc479e38ff8) | 原生实体共装 + 局部 Web 触控 · PASS | 10 区共 1,040.45 米 Forge 轨道按封闭实体共装验收，两个端挡保留、零路权。同构建通过潮汐廊局部移动端控件和有承托矿灯测试。不是千米线路已通车或全图贯通；Android NOT RUN。 |
+| `feature/m02-unified-interlinks` @ [`d7d2a12`](https://github.com/rrfdth2-sys/WindStars/commit/d7d2a12e4900620e1fede5c7f1d2dde3a2766305) | 局部 Web 触控 · PASS | 原潮汐廊到下层信号短程控制、笼式矿灯及真实墙/地支撑通过；128 盏装配，2 处无合格支承跳过。未改铁路实体或碰撞体，不证明三大互联贯通；Android NOT RUN。 |
+| `feature/m02-passenger-auto-cold` @ [`bfe619a`](https://github.com/rrfdth2-sys/WindStars/commit/bfe619af5f3167d475d0f6efbc2593ecc7042d8a) | 局部 Web 触控 · PASS | 约 2.50 米宽客厢的外观与触屏操作面板、实际短距离发车通过；轨距仍 1.06 米。160.70 米是候选线路长度，不是本次实驾里程；此提交不证明全线、自动巡航往返、冷启动或 Android。 |
+
+### 历史 S0–S2 交接积压 PR（待清理）
+
+核对时以下 PR 均为 Open、未合并。本次只列清单，不关闭、不合并、不改变任何 PR 状态：
+
+- [#1](https://github.com/rrfdth2-sys/WindStars/pull/1) · 导入可运行的 V0.2 基线、V0.3 原型与 S0 验证记录。
+- [#2](https://github.com/rrfdth2-sys/WindStars/pull/2) · S1：永久地图内容包、存档迁移与云岭驿站。
+- [#3](https://github.com/rrfdth2-sys/WindStars/pull/3) · V0.3 S2：C02 与七站循星之旅、跨版本探索存档。
+- [#4](https://github.com/rrfdth2-sys/WindStars/pull/4) · 交接总账：S2 七站路线、云端回归及恢复断点。
+- [#5](https://github.com/rrfdth2-sys/WindStars/pull/5) · S2 阶段交付：五层探索、云舟、月脉双庭与全图素材适配。
+- [#6](https://github.com/rrfdth2-sys/WindStars/pull/6) · 0.3.2 第一轮：风车花坡、湖岸光照与可上下通行的月脉矿口。
+
 ## 最新跨会话交接 · 2026-12-13（优先于下文历史）
 
 ### M02 三处独立贯通与地表/地下差异化首样 · 2026-12-17
