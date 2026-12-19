@@ -281,7 +281,16 @@ export function mountIsolatedTransfer(scene:T.Scene,world:R.World,site:Site,r:Tr
       new V(...p.position).distanceTo(new V(...site.deck.rail.position))<=.002,"board only at proved stopped berth");
    const {deck}=site,f=railFrame(p),planar=railFrame(deck.rail),side=planar.right.clone().multiplyScalar(deck.side);
    const v=r.vehicles[role],doorWidth=role==="passenger"?.88:.62;
-   const p0=f.p.clone().addScaledVector(f.f,v.doorOffsetM*facing);
+   let p0=f.p.clone().addScaledVector(f.f,v.doorOffsetM*facing);
+   if(role==="passenger"&&stationaryPassengerDoorTrial){
+     // Berth facing is expressed in the map-run axes, whereas a live
+     // arriving drive's tangent can be the reverse of those axes. Use the
+     // actual stopped coach hull longitudinal anchor, never a dwell default.
+     const movingCoach=car.c[1].translation(),delta=new V(movingCoach.x,movingCoach.y,movingCoach.z).sub(f.p);
+     check(Math.abs(delta.dot(f.right))<.018,"coach must be on the actual station centreline");
+     check(Math.abs(Math.abs(delta.dot(f.f))-Math.abs(v.doorOffsetM))<.020,"coach doorway anchor does not match its designed offset");
+     p0=f.p.clone().addScaledVector(f.f,delta.dot(f.f));
+   }
    const edge=new V(...deck.center).addScaledVector(side,-deck.widthM/2);
    edge.addScaledVector(planar.f,p0.clone().sub(edge).dot(planar.f));
    const sill=p0.clone().addScaledVector(side,doorWidth).addScaledVector(f.u,railHeadTopM+v.sillAboveHeadM);
@@ -293,8 +302,16 @@ export function mountIsolatedTransfer(scene:T.Scene,world:R.World,site:Site,r:Tr
    const object=place(r.id+".boarding-plate","board-plate",0x866d56,at,rot,[length+.046,.056,.75]);
    board={role,object,at,rot,length,cabin:role==="mine"&&stationaryMineDoorTrial?openMineCabin(car,f,side):role==="passenger"&&stationaryPassengerDoorTrial?openPassengerCabin(car,f,side):undefined};
    if(role==="passenger"){
-     const door=side.dot(f.right)*facing>0?1:-1,head=facing===1?p:reverse(p);
-     passengerVisual.pose(0,0,s=>({...head,position:head.position.map((v,i)=>v+head.tangent[i]*s) as unknown as RailVec}),door);
+     if(stationaryPassengerDoorTrial){
+       const coach=passengerVisual.root.getObjectByName("coach");
+       check(coach,"passenger coach view missing");
+       const q=coach.getWorldQuaternion(new Q());
+       const door=side.dot(new V(0,0,1).applyQuaternion(q))>0?1:-1;
+       passengerVisual.setDoor(door);
+     }else{
+       const door=side.dot(f.right)*facing>0?1:-1,head=facing===1?p:reverse(p);
+       passengerVisual.pose(0,0,s=>({...head,position:head.position.map((v,i)=>v+head.tangent[i]*s) as unknown as RailVec}),door);
+     }
    }
    world.updateSceneQueries();
    return {c:object.c,length,edge,sill,at,rot};

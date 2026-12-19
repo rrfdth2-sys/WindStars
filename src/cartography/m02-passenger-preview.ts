@@ -111,6 +111,7 @@ export function createM02PassengerPreview(r02Locomotive?:T.Object3D,stationaryWa
   }
  }
  const coupling=new T.Mesh(geom,brass);coupling.name="articulated.coupler";root.add(coupling);
+ const setDoor=(open:1|-1|0)=>{for(const [side,node] of doors)node.position.x=side===open?.78:0;root.updateMatrixWorld(true);};
  const poses=(sM:number,travelM:number,sample:(sM:number)=>FrameSample,door:1|-1|0=0)=>{
   const ends:T.Vector3[]=[];
   for(const body of cells){
@@ -123,7 +124,7 @@ export function createM02PassengerPreview(r02Locomotive?:T.Object3D,stationaryWa
    }
   }
   for(const wheel of wheels)wheel.rotation.z=-travelM/Number(wheel.userData.radiusM);
-  for(const [side,node] of doors)node.position.x=side===door ? .78 : 0;
+  setDoor(door);
   const delta=new T.Vector3().subVectors(ends[1],ends[0]);
   coupling.position.copy(ends[0]).lerp(ends[1],.5);coupling.quaternion.setFromUnitVectors(new T.Vector3(1,0,0),delta.clone().normalize());
   coupling.scale.set(delta.length()+.05,.10,.10);
@@ -133,5 +134,5 @@ export function createM02PassengerPreview(r02Locomotive?:T.Object3D,stationaryWa
   root.traverse(o=>{if(o instanceof T.Mesh&&o.name.startsWith("R02.near-hull-only.mesh."))o.geometry.dispose();});
   [geom,disc,ball,lacquer,beams,wood,brass,quilt,glass,amber,red].forEach(x=>x.dispose());
  };
- return {root,pose:poses,dispose};
+ return {root,pose:poses,setDoor,dispose};
 }

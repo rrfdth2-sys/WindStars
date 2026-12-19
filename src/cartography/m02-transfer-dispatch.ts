@@ -90,12 +90,13 @@ export type Command=
  |{kind:"complete";direction:TransferDirection}
  |{kind:"yard-complete";direction:YardDirection};
 type MineYardDirection="mine-to-platform"|"mine-to-store";
-type YardDirection=MineYardDirection|"empty-passenger-arrive";
+type YardDirection=MineYardDirection|"empty-passenger-arrive"|"empty-passenger-park";
 const mineYard={
  "mine-to-platform":[leg("mine","mine-store","east","store","platform")],
  "mine-to-store":[leg("mine","platform","east","store","mine-store")],
 } as const;
 const emptyPassengerArrival=leg("passenger","surface","east","through","platform");
+const emptyPassengerPark=leg("passenger","platform","west","store","passenger-store");
 type Intention={yard?:YardDirection;direction:TransferDirection;step:number;id:number;moving:boolean;waitSince:number};
 export function createTransferDispatcher(raw:TransferContract,{maximumIdleTicks=900,emptyPassengerCommissioning=false}={}){
  const c=checkTransferContract(raw);
@@ -147,9 +148,9 @@ export function createTransferDispatcher(raw:TransferContract,{maximumIdleTicks=
  /** No passengers may ride this private commissioning leg. The same physical
   * coach still needs its departure/arrival zones, all stock held and the live
   * point proof. Never used as a shortcut for the actual transfer itinerary. */
- function startEmptyPassengerArrival(){
+ function startEmptyPassengerArrival(park=false){
    if(!emptyPassengerCommissioning||c.scope!=="isolated-candidate"||i||hold)return false;
-   i={yard:"empty-passenger-arrive",direction:"to-mine",step:0,id:++sequence,moving:false,waitSince:-1};
+   i={yard:park?"empty-passenger-park":"empty-passenger-arrive",direction:"to-mine",step:0,id:++sequence,moving:false,waitSince:-1};
    return true;
  }
  function cancel(toManual=false){
@@ -169,7 +170,7 @@ export function createTransferDispatcher(raw:TransferContract,{maximumIdleTicks=
    if(hold)return brake(hold,h);
    if(!i)return {kind:"wait",reason:"idle"};
    if(i.waitSince<0)i.waitSince=tick;
-   const a=i.yard==="empty-passenger-arrive"?emptyPassengerArrival:i.yard?mineYard[i.yard][0]:itineraries[i.direction][i.step];
+   const a=i.yard==="empty-passenger-arrive"?emptyPassengerArrival:i.yard==="empty-passenger-park"?emptyPassengerPark:i.yard?mineYard[i.yard][0]:itineraries[i.direction][i.step];
    if(!a)throw Error("invalid dispatch stage");
    const v=h.vehicles[a.role],b=h.vehicles[other(a.role)],point=h.points[a.throat];
    const didArrive=parked(v,a.to),shaft=h.shaft;
@@ -180,7 +181,7 @@ export function createTransferDispatcher(raw:TransferContract,{maximumIdleTicks=
    // Except for a passenger safe on the platform during parking/fetch, only
    // the physically seated rider may advance. Never issue a seat reassignment.
    if(h.player.on!==null&&h.player.on!==v.id)return brake("wrong-rider",h);
-   if(i.yard==="empty-passenger-arrive"&&
+   if((i.yard==="empty-passenger-arrive"||i.yard==="empty-passenger-park")&&
       (h.player.on!==null||!h.player.safePlatform||shaft.authorisedVehicle!==null))
       return brake("empty-coach-commissioning-witness-lost",h);
    if(didArrive){
