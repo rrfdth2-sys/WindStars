@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>风与群星之境 · C03 动作对照</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    :root {
+      color-scheme: dark;
+      background: #0c1525;
+      color: #edf7ff;
+      font:
+        16px/1.6 system-ui,
+        sans-serif;
+    }
+    body {
+      max-width: 980px;
+      margin: auto;
+      padding: 3vh 4vw 8vh;
+    }
+    header,
+    nav,
+    .columns {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+    header {
+      justify-content: space-between;
+      border-bottom: 1px solid #34435b;
+      padding-bottom: 1rem;
+    }
+    small {
+      color: #92d9db;
+      letter-spacing: 0.1em;
+    }
+    h1 {
+      font-size: clamp(22px, 4vw, 36px);
+      margin: 0.2rem 0;
+    }
+    a {
+      color: #98e6ed;
+      text-decoration: none;
+    }
+    button,
+    nav a {
+      color: inherit;
+      font: inherit;
+      cursor: pointer;
+      background: #1c2d44;
+      border: 1px solid #3a4a63;
+      border-radius: 8px;
+      padding: 0.6em 1em;
+    }
+    button[aria-pressed="true"],
+    nav a:first-child {
+      background: #a2edeb;
+      color: #102237;
+    }
+    p,
+    figcaption {
+      color: #b8ccde;
+    }
+    p {
+      margin: 0.8rem 0 1rem;
+    }
+    main {
+      margin-top: 1.4rem;
+    }
+    #items {
+      display: flex;
+      gap: 0.48em;
+      overflow-x: auto;
+      padding: 0.5em 0;
+      scrollbar-width: thin;
+    }
+    #items button {
+      flex: none;
+      padding: 0.45em 0.8em;
+      font-size: 0.95em;
+    }
+    figure {
+      flex: 1 0 290px;
+      margin: 0;
+    }
+    figcaption {
+      padding: 0.35em 0;
+    }
+    img,
+    video {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 9px;
+    }
+    video {
+      max-height: 62vh;
+      background: #061327;
+    }
+    #note {
+      color: #ffe1a4;
+      min-height: 1.5em;
+    }
+    footer {
+      border-top: 1px solid #34435b;
+      padding-top: 0.9em;
+      margin-top: 1.4em;
+      font-size: 0.92em;
+    }
+    @media (max-width: 640px) {
+      figure {
+        flex-basis: 100%;
+      }
+      button,
+      nav a {
+        padding: 0.48em 0.75em;
+      }
+    }
+  </style>
+  <header>
+    <div>
+      <small>WINDSTARS　/　C03　·　WEB</small>
+      <h1>角色操控与动作对照</h1>
+    </div>
+    <nav id="play" hidden style="display: none">
+      <a href="../model/">试玩精修版 ↗</a><a href="../">试玩原模型版 ↗</a>
+    </nav>
+  </header>
+  <p>
+    摇杆轻推慢走，轻点攻击接四段。长按至「松开释放」再放手，或在跳跃下落时点按攻击。
+  </p>
+  <main>
+    <nav id="tabs" aria-label="对照分组"></nav>
+    <div id="items" aria-label="镜位与动作"></div>
+    <div id="media"></div>
+    <p id="note" aria-live="polite"></p>
+  </main>
+  <footer>
+    <small>验收环境</small>
+    <p>
+      Linux Chromium 156 · SwiftShader ·
+      模拟手机视口。操控组用同一条测试道，主角组用相同的游戏镜头和动作输入。铁路组取自公开试跑区域。Android
+      真机、实体手柄和私有线路仍待复核。
+    </p>
+    <a href="c03-touch/logs/handoff.txt">输入交接记录</a>　<a
+      href="c03-model/logs/combat.txt"
+      >剑技测试</a
+    >　<a href="c03-model/logs/model-audit.txt">骨骼审计</a>
+  </footer>
+  <script>
+    const el = (id) => document.getElementById(id);
+    const groups = [
+      [
+        "操控",
+        "c03-touch",
+        [
+          [
+            "stop",
+            "松手",
+            "滑行距离从 29.3 cm 降至 10.8 cm。截图为松手后的第 7 步。",
+          ],
+          [
+            "micro",
+            "微推",
+            "推 12 px 时从 0.855 降至 0.474 m/s。推 3 px 时由 0.215 m/s 降到静止。",
+          ],
+          ["turn", "180° 急转", "反推第 6 步的反向速度从 1.55 提至 3.40 m/s。"],
+          [
+            "start",
+            "起步",
+            "第 6 步速度从 3.08 提至 3.40 m/s，最高跑速保持 4.62 m/s。",
+          ],
+          ["bridge", "窄路", "测试道宽 82 cm，两次都用同样的小幅推杆。"],
+          ["slope", "上坡", "同坡度下速度分别为 4.617 和 4.610 m/s。"],
+          ["steps", "台阶", "沿用相同的 Rapier 碰撞体与自动跨阶。"],
+          ["jump", "起跳", "两次采样的起跳高度一致。"],
+          ["land", "落地", "落地前最后 30 cm 内可以缓存下一次跳跃。"],
+        ],
+      ],
+      [
+        "主角",
+        "c03-model",
+        [
+          ["face", "脸部"],
+          ["front", "正面"],
+          ["side", "侧面"],
+          ["back", "背面"],
+          ["play", "游玩距离"],
+          ["grip", "握剑"],
+          ["run", "跑步"],
+          ["air", "跳跃"],
+          ["cut1", "一段"],
+          ["cut2", "二段"],
+          ["cut3", "三段"],
+          ["cut4", "四段"],
+          ["charge", "蓄力"],
+          ["heavy", "释放"],
+          ["plunge", "下落"],
+          ["impact", "落击"],
+        ],
+      ],
+      [
+        "交接",
+        "c03-touch/rail",
+        [
+          ["station", "站台"],
+          ["seated", "落座"],
+          ["exit", "离车"],
+          ["charged", "蓄力提示"],
+        ],
+      ],
+    ];
+    if (location.pathname === "/review/") {
+      el("play").hidden = false;
+      el("play").style.display = "flex";
+      groups.push([
+        "录像",
+        "",
+        [
+          ["front", "正面", 0],
+          ["side", "侧面", 56],
+          ["back", "背面", 112],
+          ["charge", "蓄力", 168],
+          ["drop", "跳跃落击", 218],
+        ],
+      ]);
+    }
+    function buttons(id, rows, onSelect) {
+      const panel = el(id);
+      panel.replaceChildren();
+      rows.forEach(([label], i) => {
+        const b = document.createElement("button");
+        b.textContent = label;
+        panel.append(b);
+        b.onclick = () => {
+          for (const child of panel.children)
+            child.setAttribute("aria-pressed", String(child === b));
+          onSelect(i);
+        };
+      });
+      panel.firstElementChild.click();
+    }
+    buttons("tabs", groups, (idx) => {
+      const [, path, items] = groups[idx],
+        box = el("media");
+      box.className = "columns";
+      box.replaceChildren();
+      const video = document.createElement("video");
+      if (!path) {
+        video.controls = true;
+        video.playsInline = true;
+        video.src = "C03-motion.mp4";
+        box.append(video);
+      }
+      buttons(
+        "items",
+        items.map((row) => [row[1]]),
+        (i) => {
+          const [file, title, desc] = items[i];
+          if (!path) {
+            video.currentTime = desc / 15;
+            el("note").textContent =
+              "15 帧/秒，点选章节可跳转。角色、武器与特效逐帧渲染，固定镜位缓存场景背景。";
+            return;
+          }
+          box.replaceChildren();
+          const captions =
+            idx === 2
+              ? [title]
+              : idx === 1
+                ? ["P0 · 原模型", "P1 · 精修模型"]
+                : ["改前 · 5d4c766", "改后 · f6f8d96"];
+          captions.forEach((caption, j) => {
+            const figure = document.createElement("figure"),
+              c = document.createElement("figcaption"),
+              a = document.createElement("a"),
+              img = new Image();
+            c.textContent = caption;
+            img.alt = title + " · " + caption;
+            a.href = img.src =
+              path +
+              (idx === 2 ? "/" : j ? "/after/" : "/before/") +
+              file +
+              ".jpg";
+            a.append(img);
+            figure.append(c, a);
+            box.append(figure);
+          });
+          el("note").textContent =
+            desc ||
+            (idx === 1
+              ? "单层三角面减少 26.9%，保留 26 个关节、28 个动画片段及原挂点。点图查看原图。"
+              : "P0 输入验证。离车恢复胶囊，原摇杆输入清空，重新推杆或按键即可移动。");
+        },
+      );
+    });
+  </script>
+</html>

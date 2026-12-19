@@ -1,5 +1,7 @@
 # C03 · 主角模型对照
 
+[连续录像帧与飞行下落攻击](take/README.md) · [本地对照页](../c03-review.html)
+
 [操作与基线](../../docs/C03_TOUCH.md) · [旧模型采样](before/samples.json) · [新模型采样](after/samples.json) · [测试日志](logs)
 
 P1 Web 0.4.0 构建 f9387967ece381bc。两列运行相同 P0 操控及技能，只切换主角模型。所有截图来自游戏内 Three.js 渲染器。测试按 60 Hz 推进动画、碰撞和特效，镜头跟随角色，握柄镜头跟随 hand1。只在取样帧提交画面。

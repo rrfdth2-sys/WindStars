@@ -617,3 +617,8 @@ or an Android benchmark. Old-map B24 geometry and storage untouched.
 - 基于 f6f8d96，构建 f9387967ece381bc。恢复入口 [游戏内模型与动作对照](checks/c03-model/README.md)，生成器 tools/rig.mjs，采集 tests/c03-review.mjs。
 - 单层 77,644 → 56,788 面，保留 26 关节、28 动画和一份 GLB 材质。构建、模型审计、C03、C06 和新旧各 16 张游戏画面采集通过。
 - 继续复测 S2-X 与连续动作片段，待 Android 硬件性能、极端姿势和屏幕亮度验收。保持正式版不变。
+
+## C03 · P1 动作实录与对照
+- 使用 a17a367 实际模型录制 272 帧，三镜位四连段、蓄力和跳跃下落完整状态序列通过。飞行下落攻击触控测试通过。静态背景缓存、无声、15 帧/秒。[逐帧结果与复现](checks/c03-model/take/README.md)。
+- [对照页](checks/c03-review.html) 可本地打开，含改前改后截图。预览服务另提供 MP4 与试玩入口，390 px 模拟手机页面验证 54 次图片加载、章节跳转和播放。
+- 下一步验证多输入源同时操作。S2-X 运输及内容包完整回归仍在运行。未验安卓真机。
