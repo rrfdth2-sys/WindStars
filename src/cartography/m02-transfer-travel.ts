@@ -68,6 +68,8 @@ export function makeNativeTransferTravel(site:Site,world:R.World,physical:Native
  let dockM:number|null=null;
  let dockRoll:{target:number;actor:R.Collider;revision:number;external:()=>boolean}|null=null;
  let dockTripped=false;
+ let coachRoute:{actor:R.Collider;revision:number;external:()=>boolean;tripped:boolean;state:"moving"|"surface-held"|"platform-held"}|null=null;
+ const activeSeat=()=>dockRoll??coachRoute;
  const evidence:MotionEvidence={continuousSteps:0,headChecks:0,shapeChecks:0,maxStepM:0,maxRemapM:0,lastFault:null,totalM:0};
  const at=(s:number)=>mapped?mapped.at(s-offsetS):origin;
  const base=site.lanes.common.lane,vehicles=new Set(v.c.map(c=>c.handle));
@@ -88,10 +90,10 @@ export function makeNativeTransferTravel(site:Site,world:R.World,physical:Native
      // Read the real rider support before each movement probe. Own cabin
      // colliders are excluded only for this scoped proof; its full envelope,
      // including a seated torso above the side wall, is probed separately.
-     const seat=dockRoll?readSeat(dockRoll.actor,dockRoll.revision):null;
-     if(dockRoll&&!seat?.torsoClear)return "seat-lease-lost";
+     const token=activeSeat(),seat=token?readSeat(token.actor,token.revision):null;
+     if(token&&!seat?.torsoClear)return "seat-lease-lost";
      const external=(c:R.Collider)=>!vehicles.has(c.handle)&&!c.isSensor()&&c.isEnabled()&&
-       (!dockRoll||c.parent()?.handle!==v.group[riderIndex].handle)&&physical.physical.get(c.handle)?.group!=="steel";
+       (!token||c.parent()?.handle!==v.group[riderIndex].handle)&&physical.physical.get(c.handle)?.group!=="steel";
      const body=v.group[riderIndex],bodyP=body.translation(),bodyQ=body.rotation();
      const riderLocal=seat?new V(...seat.surface).add(new V(0,.50,0)).sub(new V(bodyP.x,bodyP.y,bodyP.z))
        .applyQuaternion(new T.Quaternion(bodyQ.x,bodyQ.y,bodyQ.z,bodyQ.w).invert()):null;
@@ -120,10 +122,10 @@ export function makeNativeTransferTravel(site:Site,world:R.World,physical:Native
    return {freeM:Math.abs(dist),blockerId:null};
  };
  const cart=createRailCart(line,probe,{fixedLane:"main",startM:0,motion:model.motion,speedLimitMps:role==="passenger"?2.4:2.2,
-   requestedSpeedMps:(_s,_d,max)=>dockRoll?Math.min(max,.42):max,
+   requestedSpeedMps:(_s,_d,max)=>dockRoll?Math.min(max,.42):coachRoute?Math.min(max,1.15):max,
    scopedStop:()=>mapped?offsetS+mapped.endM:0,endContinuous:true});
  function begin(to:BerthPose,authorise:(s:number)=>boolean){
-   const q=cart.view();demand(!activeTo&&!dockRoll&&dockM===null&&q.v===0&&q.arm==="brake"&&physical.openBoardingRole===null,"dispatch tried to change a moving cart");
+   const q=cart.view();demand(!activeTo&&!dockRoll&&!coachRoute&&dockM===null&&q.v===0&&q.arm==="brake"&&physical.openBoardingRole===null,"dispatch tried to change a moving cart");
    const chosen=itinerary(site,current,to),p=chosen.at(chosen.start);
    const c=new V(...compass).dot(new V(...p.tangent));demand(Math.abs(c)>.9995,"car orientation change at itinerary handoff");
    offsetS=q.s-chosen.start;orientation=signOf(c);mapped=chosen;
@@ -140,7 +142,7 @@ export function makeNativeTransferTravel(site:Site,world:R.World,physical:Native
  // with every part/wheel and braking lookahead kept away from both throats.
  function beginDockRoll(actor:R.Collider,revision:number,external:()=>boolean,returning=false){
    const q=cart.view(),anchor=site.contract.berths[role].find(x=>x.zone==="platform")!;
-   if(current.id!==anchor.id||activeTo||dockRoll||q.v!==0||q.arm!=="brake"||
+   if(current.id!==anchor.id||activeTo||dockRoll||coachRoute||q.v!==0||q.arm!=="brake"||
       physical.openBoardingRole!==role||!external())return false;
    const from=dockM??anchor.sM,to=returning?anchor.sM:anchor.sM+(role==="passenger"?.42:.58);
    if(returning?dockM===null||from<=to+.02:dockM!==null)return false;
@@ -170,10 +172,59 @@ export function makeNativeTransferTravel(site:Site,world:R.World,physical:Native
    }
    dockM=from;cart.input("power");return true;
  }
+ /** Scoped original-platform ↔ original-surface test movement, independent
+  * of the empty arrival/parking desk API. The caller supplies a physically
+  * bounded, fresh east-route witness; the moving owner also checks the same
+  * seat, both original car units, rail, rider envelope and live route every
+  * step. A lost witness latches until an explicit recovery is implemented. */
+ function beginSeatedCoachEastTrip(actor:R.Collider,revision:number,external:()=>boolean,returning=false){
+   if(role!=="passenger"||!physical.occupiedPassengerEastRoundTripTrial||physical.openBoardingRole!=="passenger"||
+      dockRoll||dockM!==null||activeTo||!external())return false;
+   const q=cart.view(),from=returning?"surface":"platform",to=returning?"platform":"surface";
+   if(q.v!==0||q.arm!=="brake"||current.zone!==from||
+      (returning?coachRoute?.state!=="surface-held"||coachRoute.tripped||coachRoute.actor!==actor||coachRoute.revision!==revision:!!coachRoute))return false;
+   // Reject lost live locks independently of the caller's bounded grant.
+   const originalGate=physical.receiverBuffer,point=()=>physical.feedback("east");
+   const gate=()=>{
+     const p=point();
+     return external()&&!!originalGate?.isEnabled()&&physical.points.east.pin.isEnabled()&&
+       p.valid&&!p.moving&&p.set==="through"&&p.pin==="through"&&p.blade==="through"&&p.runningHeadProved&&
+       p.occupied.every(id=>id.startsWith(site.contract.vehicles.passenger+".body."));
+   };
+   if(!gate()||!readSeat(actor,revision,!returning)?.torsoClear)return false;
+   const destination=site.contract.berths.passenger.find(b=>b.zone===to)!,
+     route=itinerary(site,current,destination),start=route.at(route.start);
+   const align=new V(...compass).dot(new V(...start.tangent));
+   if(Math.abs(align)<.9995)return false;
+   const previous={offsetS,orientation,mapped,grant,coachRoute};
+   orientation=signOf(align);offsetS=q.s-route.start;mapped=route;
+   const mismatch=layout.some((p,i)=>{
+      const f=bodyAt(p,q.s),x=v.c[i].translation(),r=v.c[i].rotation();
+      return f.center.distanceTo(new V(x.x,x.y,x.z))>.002||f.q.angleTo(new T.Quaternion(r.x,r.y,r.z,r.w))>.005;
+   });
+   coachRoute={actor,revision,external:gate,tripped:false,state:"moving"};
+   const end=offsetS+route.endM;
+   grant=(s)=>s>=q.s-.00001&&s<=end+.00001&&!!coachRoute&&!coachRoute.tripped&&coachRoute.external();
+   // Bounded live look-ahead near launch; all remaining sweeps are required
+   // by each actual physical step rather than assuming the route will stay clear.
+   if(mismatch||probe(q.s,Math.min(end,q.s+.20),"main").blockerId||
+      (!returning&&!switchRiderBody(actor,revision,true))||
+      (returning&&v.group[riderIndex].bodyType()!==R.RigidBodyType.KinematicPositionBased)){
+     ({offsetS,orientation,mapped,grant,coachRoute}=previous);return false;
+   }
+   activeTo=destination;cart.input("power");return true;
+ }
+ function finishSeatedCoachEastTrip(actor:R.Collider,revision:number){
+   if(!coachRoute||coachRoute.tripped||coachRoute.state!=="platform-held"||coachRoute.actor!==actor||
+      coachRoute.revision!==revision||activeTo||cart.view().v!==0||!switchRiderBody(actor,revision,false))return false;
+   coachRoute=null;return true;
+ }
  const ZERO=1e-8;
  function step(h:number){
    if(!activeTo&&!dockRoll)return true;
    if(dockRoll&&(!dockRoll.external()||!readSeat(dockRoll.actor,dockRoll.revision)?.torsoClear)){dockTripped=true;cart.input("emergency");}
+   if(coachRoute&&activeTo&&(coachRoute.tripped||!coachRoute.external()||
+      !readSeat(coachRoute.actor,coachRoute.revision)?.torsoClear)){coachRoute.tripped=true;cart.input("emergency");}
    const before=cart.view();cart.step(h);const q=cart.view();
    evidence.totalM+=Math.abs(q.s-before.s);
    for(const [i,part] of layout.entries()){
@@ -193,8 +244,11 @@ export function makeNativeTransferTravel(site:Site,world:R.World,physical:Native
        dockM=dockRoll.target;dockRoll=null;grant=null;cart.input("brake");return true;
      }
    }
-   if(activeTo&&Math.abs(q.s-(offsetS+mapped!.endM))<.0001&&q.v===0){
-     current=activeTo;activeTo=null;grant=null;compass=orientation===1?cursor.tangent:mirror(cursor).tangent;cart.input("brake");return true;
+   if(coachRoute&&activeTo&&q.blockedBy){coachRoute.tripped=true;if(q.v===0)cart.input("brake");}
+   if(activeTo&&(!coachRoute||!coachRoute.tripped)&&Math.abs(q.s-(offsetS+mapped!.endM))<.0001&&q.v===0){
+     current=activeTo;activeTo=null;grant=null;compass=orientation===1?cursor.tangent:mirror(cursor).tangent;
+     if(coachRoute)coachRoute.state=current.zone==="surface"?"surface-held":"platform-held";
+     cart.input("brake");return true;
    }
    return false;
  }
@@ -203,6 +257,6 @@ export function makeNativeTransferTravel(site:Site,world:R.World,physical:Native
    if(dockRoll||dockM!==anchor.sM||cart.view().v!==0||!switchRiderBody(actor,revision,false))return false;
    dockM=null;return true;
  }
- return {cart,begin,step,beginDockRoll,finishDockRoll,dockRollActive:()=>!!dockRoll,stop:()=>cart.input("brake"),evidence,at,point:()=>at(cart.view().s),
+ return {cart,begin,step,beginSeatedCoachEastTrip,finishSeatedCoachEastTrip,coachEastState:()=>coachRoute===null?null:{state:coachRoute.state,tripped:coachRoute.tripped},beginDockRoll,finishDockRoll,dockRollActive:()=>!!dockRoll,stop:()=>cart.input("brake"),evidence,at,point:()=>at(cart.view().s),
    role,current:()=>current,target:()=>activeTo,poseOrientation:()=>orientation};
 }

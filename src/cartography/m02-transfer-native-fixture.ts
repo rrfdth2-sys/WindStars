@@ -19,7 +19,8 @@ const V=T.Vector3,Q=T.Quaternion;
 const up=new V(0,1,0), down=new V(0,-1,0);
 function check(c:unknown,msg:string):asserts c{if(!c)throw Error("M02 transfer physical: "+msg)}
 function reverse(p:Pose):Pose{return {...p,tangent:p.tangent.map(f=>-f) as unknown as RailVec,bankRad:-p.bankRad}}
-export function mountIsolatedTransfer(scene:T.Scene,world:R.World,site:Site,r:TransferSiteRecipe,works:Works,locomotive?:T.Object3D,externalTerrain=false,stationaryMineDoorTrial=false,stationaryMineBenchTrial=false,stationaryMineSealTrial=false,closedOriginalShaftReceiverTrial=false,stationaryPassengerDoorTrial=false,stationaryPassengerSeatTrial=false,boundedPassengerRollTrial=false){
+export function mountIsolatedTransfer(scene:T.Scene,world:R.World,site:Site,r:TransferSiteRecipe,works:Works,locomotive?:T.Object3D,externalTerrain=false,stationaryMineDoorTrial=false,stationaryMineBenchTrial=false,stationaryMineSealTrial=false,closedOriginalShaftReceiverTrial=false,stationaryPassengerDoorTrial=false,stationaryPassengerSeatTrial=false,boundedPassengerRollTrial=false,occupiedPassengerEastRoundTripTrial=false){
+ check(!occupiedPassengerEastRoundTripTrial||boundedPassengerRollTrial,"seated east route requires existing coach sealing and movement support");
  check(!boundedPassengerRollTrial||stationaryPassengerSeatTrial,"bounded movement requires the measured coach seat and door");
  check(!stationaryPassengerSeatTrial||stationaryPassengerDoorTrial,"passenger seat test requires the measured stationary cabin");
  const group=new T.Group();group.name=r.id+".physical-lab";scene.add(group);
@@ -487,7 +488,7 @@ export function mountIsolatedTransfer(scene:T.Scene,world:R.World,site:Site,r:Tr
    });
    world.updateSceneQueries();return true;
  }
- return {group,ground,soil,physical,points,receiverBuffer,initial,travel,feedback,fixed,prepareFixed,request,head,passengerVisual,openBoarding,closeBoarding,mineCabinFooting,mineBenchReadback,setMineDockSeal,coachCabinFooting,coachBenchReadback,setCoachDockSeal,sealedMineRider,sealedCoachRider,setSealedMineBodyKinematic,setSealedCoachBodyKinematic,
+ return {group,ground,soil,physical,points,receiverBuffer,occupiedPassengerEastRoundTripTrial,initial,travel,feedback,fixed,prepareFixed,request,head,passengerVisual,openBoarding,closeBoarding,mineCabinFooting,mineBenchReadback,setMineDockSeal,coachCabinFooting,coachBenchReadback,setCoachDockSeal,sealedMineRider,sealedCoachRider,setSealedMineBodyKinematic,setSealedCoachBodyKinematic,
    get openBoardingRole(){return board?.role??null},
    get tick(){return tick},get outer(){return outer}};
 }
