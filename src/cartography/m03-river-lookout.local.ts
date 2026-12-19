@@ -71,6 +71,7 @@ export function mountM03RiverLookout({phys,scene,canvas,game}:{phys:Physics;scen
       0,n,false,undefined,undefined,undefined,undefined,solid):null;
      canvas.dataset.m03RiverLookoutTrace=JSON.stringify({xyz:a.toArray(),
       physicalCapsule:phys.capsule.isEnabled(),grounded:phys.grounded,time:game.time,
+      wall:phys.wall,climb:game.climb,ground:ground?{height:a.y+.24-ground.timeOfImpact,ny:ground.normal.y,handle:ground.collider.handle}:null,
       velocity:game.v.toArray(),swept:sweep?{timeOfImpact:sweep.time_of_impact,handle:sweep.collider.handle,shape:sweep.collider.shapeType()}:null,
       onDeck:ground?.collider.handle===colliders[1].handle,
       wet:!!waters.sample({x:a.x,y:a.y+.08,z:a.z},10.35,.04)});
