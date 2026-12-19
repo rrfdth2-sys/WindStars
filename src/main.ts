@@ -185,6 +185,8 @@ async function boot() {
   expedition(scene,phys,assets.scenery.scene);
   const school=reef(scene,phys,assets.scenery.scene);
   if(world.cavern.artsReady)await world.cavern.artsReady;
+  const m03SurfaceStyle = import.meta.env.VITE_WS_M03_SURFACE_STYLE==="1"?
+    (await import("./preview/m03-surface-style.local")).installSurfaceStyle(scene,canvas):null;
   batch(scene);
   const rockQuality=paintWorld(scene, assets.paint, assets.scenery.scene, quality);
   // Cull local lights and decorative effects independently of landmark silhouettes.
@@ -1110,6 +1112,7 @@ async function boot() {
     hero.root.rotation.y = game.yaw;
     phys.draw(acc / step);
     follow(dt);
+    m03SurfaceStyle?.frame(camera);
     const y = phys.surface(p.x, p.y, p.z);
     contact.position.set(p.x, y + 0.049, p.z);
     contact.visible = !rail?.busy()&&!game.swim && Math.abs(y - p.y) < 0.32;
@@ -1317,6 +1320,7 @@ async function boot() {
         hypot(camera.position.x, camera.position.z) < 163,
     );
     renderer.render(scene, camera);
+    m03SurfaceStyle?.capture(camera,renderer,hour,quality,[phys.world.bodies.len(),phys.world.colliders.len()]);
     if (quality >= 2)
       grade.apply(
         renderer,

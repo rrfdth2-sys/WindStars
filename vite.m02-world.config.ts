@@ -203,6 +203,8 @@ if(unified&&(unified!=="1"||!shaft||!manualGLift||!labS43||returnPilot!=="lap"||
 if(shaft&&(shaft!==shaftCivilSHA||!joint||(!unified&&(!dualEnd||!ridgeWest||!ridgeLink||manualGLift||labS43||returnCold))||!regional||!v2copy||jadeBank||westChain||process.env.WS_U01_G!=="1"||
    createHash("sha256").update(readFileSync(path.join(realpathSync(verifiedPublic),shaftPath))).digest("hex")!==shaftCivilSHA))
   throw Error("M02 requires the complete G snapshot and the measured private shaft input, with no competing civil owner");
+const surfaceStyle=process.env.WS_M03_SURFACE_STYLE??"";
+if(surfaceStyle&&(surfaceStyle!=="1"||!unified||!shaft))throw Error("Explicit isolated surface style requires the pinned private world");
 const sealedForgeRecovery=process.env.WS_RECOVERY_SEALED_FORGE??"";
 if(!["","1"].includes(sealedForgeRecovery)||sealedForgeRecovery&&(!unified||!shaft))throw Error("Sealed Forge commissioning requires the verified unified host");
 // Consume only the accepted local receipt, not any unverified map coordinates.
@@ -257,6 +259,7 @@ export default defineConfig({
     'import.meta.env.VITE_WS_M02_RIDGE_LINK':JSON.stringify(ridgeLink),
     'import.meta.env.VITE_WS_M03_RIVER_LOOKOUT_TRACE':JSON.stringify(trace),
     'import.meta.env.VITE_WS_M03_RIVER_LOOKOUT':JSON.stringify(lookout),
+    'import.meta.env.VITE_WS_M03_SURFACE_STYLE':JSON.stringify(surfaceStyle),
     'import.meta.env.VITE_WS_RECOVERY_SEALED_FORGE':JSON.stringify(sealedForgeRecovery),
     'import.meta.env.VITE_WS_M02_UNIFIED':JSON.stringify(unified),
     'import.meta.env.VITE_WS_M02_UNIFIED_RIDER_SPEED':JSON.stringify(unified==="1"&&process.env.WS_M02_UNIFIED_RIDER_SPEED==="1"?"1":""),
