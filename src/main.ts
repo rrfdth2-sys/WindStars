@@ -225,6 +225,11 @@ async function boot() {
       releasePhysics:q=>phys.finishSeatedRail(q)
     });
   }
+  const benchStyle=import.meta.env.VITE_WS_M03_LOOKOUT_STYLE_BENCHMARK;
+  const benchFrame=benchStyle
+     ? (await import("./cartography/m03-lookout-style-benchmark.local")).attachM03LookoutBenchmark(
+         canvas,renderer,scene,JSON.parse(benchStyle))
+     : undefined;
   const route = pilgrimage(world, book.data, p);
   const contact = mesh(
     scene,
@@ -1317,6 +1322,7 @@ async function boot() {
         hypot(camera.position.x, camera.position.z) < 163,
     );
     renderer.render(scene, camera);
+    benchFrame?.(hour,game.time);
     if (quality >= 2)
       grade.apply(
         renderer,

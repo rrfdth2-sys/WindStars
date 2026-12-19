@@ -216,6 +216,18 @@ if(lookoutFile){
  const {xyz,angle,parts}=JSON.parse(bytes.toString("utf8"));
  lookout=JSON.stringify({xyz,angle,parts:parts.map(({size,realWorldCenter}:{size:number[];realWorldCenter:number[]})=>({size,realWorldCenter}))});
 }
+const styleInput=process.env.WS_M03_LOOKOUT_STYLE_BENCHMARK??"";
+let styleBenchmark="";
+if(styleInput){
+ const raw=readFileSync(styleInput);
+ if(!lookout||!unified||!shaft||sealedForgeRecovery!=="1"||process.env.WS_M02_UNIFIED_YARD_OPTIN||
+    createHash("sha256").update(raw).digest("hex")!=="924ff3c0c6f58fad1324f70abe557890278b5ceaa861b4bf26b553d445046b48")
+   throw Error("Style benchmark requires the unchanged measured private walking route and sealed lookout");
+ const {xyz}=JSON.parse(lookout);
+ const p=JSON.parse(raw.toString("utf8")).walk.traces.map((q:{position:number[]})=>q.position).filter((q:number[])=>Math.hypot(q[0]-xyz[0],q[2]-xyz[2])<7.5);
+ if(p.length<8)throw Error("Missing verified local pedestrian trace");
+ styleBenchmark=JSON.stringify({xyz,path:p});
+}
 const trace=process.env.WS_M03_RIVER_LOOKOUT_TRACE??"";
 if(trace&&(trace!=="1"||!lookout))throw Error("M03 walk diagnostics require the verified private lookout");
 if(sealedForgeRecovery){
@@ -257,6 +269,7 @@ export default defineConfig({
     'import.meta.env.VITE_WS_M02_RIDGE_LINK':JSON.stringify(ridgeLink),
     'import.meta.env.VITE_WS_M03_RIVER_LOOKOUT_TRACE':JSON.stringify(trace),
     'import.meta.env.VITE_WS_M03_RIVER_LOOKOUT':JSON.stringify(lookout),
+    'import.meta.env.VITE_WS_M03_LOOKOUT_STYLE_BENCHMARK':JSON.stringify(styleBenchmark),
     'import.meta.env.VITE_WS_RECOVERY_SEALED_FORGE':JSON.stringify(sealedForgeRecovery),
     'import.meta.env.VITE_WS_M02_UNIFIED':JSON.stringify(unified),
     'import.meta.env.VITE_WS_M02_UNIFIED_RIDER_SPEED':JSON.stringify(unified==="1"&&process.env.WS_M02_UNIFIED_RIDER_SPEED==="1"?"1":""),
