@@ -520,6 +520,57 @@ try{
            from:start.s,to:final.s,target:mine.deck,observedTravelM:final.s-start.s,vehicle:mine.id,
            fullTurnoutExit:exitWitness!==null,exitWitness,commandedEndS:commandedEnd.s,decelerationTicks:ticks-waitStart,
            final:last,rawObservedTicks:ticks,alignmentReached:fitted===true,samples,liftMoved:false};
+         if(process.env.WS_M02_SADDLE_PROBE_LOADED_ASCENT==="1"){
+           assert(fitted&&exitWitness);
+           const low=info(), trace=[];
+           const liftBtn=nodes.find(n=>n.dataset.m02==="lift"&&!n.hidden&&n.onclick);
+           assert(liftBtn,"real enabled lift control at fitted lower deck");
+           const riseStart=ticks;
+           liftBtn.click();
+           let moved=0,maxSeatedGap=0,violation=null,arrived=null;
+           for(let j=0;j<=3300;j++){
+             const z=info(),l=z.lift,gap=Math.abs(z.xyz[1]-(low.xyz[1]+l.y-low.lift.y));
+             maxSeatedGap=Math.max(maxSeatedGap,gap);
+             if(l.movingSteps>0)moved=l.movingSteps;
+             if(!(z.v===0&&close(z.s,mine.deck)&&l.id===mine.id&&l.rider&&l.movingWithPin===0&&gap<.00004&&h.mounted()))
+               violation="loaded rider, original position envelope or bolt invariant";
+             if(Math.abs(l.dy)>1e-9&&(l.owner!==mine.id||l.custody!=="deck"||l.brake!=="brake"))
+               violation="moving with wrong custody";
+             const top=moved>0&&l.phase==="dock"&&l.side==="high"&&l.permit&&l.align[1]&&l.gate[1]&&l.pins[1]&&l.deckFit;
+             if(j%120===0||top||violation||j===3300){
+               const row={tick:j,phase:z.phase,s:z.s,v:z.v,dyM:z.xyz[1]-low.xyz[1],gap,lift:l,blocker:z.blocker??null};
+               trace.push(row);console.log("loaded ascent",JSON.stringify(row));proofHold();
+               if(top)arrived=row;
+             }
+             if(violation||arrived||z.blocker||j===3300)break;
+             stepActual();
+           }
+           const heightOK=arrived&&Math.abs(arrived.dyM-mine.rise)<.00004;
+           let highExit=null;
+           if(heightOK&&!violation){
+             assert(h.keyEvent({code:"ArrowUp",repeat:false},true));
+             try{
+               for(let j=0;j<=580;j++){
+                 const z=info();
+                 if(j%120===0||z.s>=mine.highPort+2.20||z.blocker||j===580)
+                   sample(z,j,"upper-port-exit");
+                 if(z.s>=mine.highPort+2.20||z.blocker||j===580){highExit={target:mine.highPort+2.20,s:z.s,blocker:z.blocker??null};break;}
+                 stepActual();
+               }
+             }finally{h.keyEvent({code:"ArrowUp",repeat:false},false);}
+             h.pauseManual();
+             for(let j=0;j<180&&info().v!==0;j++)stepActual();
+             const stopped=info();
+             sample(stopped,ticks,"upper-stop");
+             Object.assign(highExit,{stoppedS:stopped.s,v:stopped.v,stoppedBlocker:stopped.blocker??null});
+           }
+           live.south.loadedAscent={status:heightOK&&!violation?
+              highExit?.s>=highExit?.target&&!highExit.blocker&&!highExit.stoppedBlocker&&highExit.v===0?
+                "PASS_NATIVE_LOADED_ASCENT_AND_UPPER_EXIT_WITH_SILVER_HELD":"PASS_NATIVE_LOADED_ASCENT_UPPER_EXIT_HOLD":
+              "HOLD_NATIVE_LOADED_ASCENT",
+             originalVehicle:mine.id,targetRiseM:mine.rise,observedRiseM:arrived?.dyM??trace.at(-1)?.dyM,moved,
+             maxSeatedGap,violation,arrived,highExit,trace,riseStart,totalTicks:ticks};
+         }
        }
        assert.deepEqual([...old.data].slice(0,saved.length),saved);
        assert(held.release()&&!held.valid()&&!held.release());
