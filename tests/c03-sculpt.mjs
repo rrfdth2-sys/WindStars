@@ -36,7 +36,7 @@ try {
   await page.waitForSelector("#status", { state: "hidden", timeout: 120000 });
   for (const id of (
     process.env.VIEWS ||
-    "front left back portrait knee handR palmR grip fingers sword tail boot sleeve dress profile right turn rear horn braid hand palmL"
+    "front left back portrait faceTurn eyes cheek opposite knee handR palmR grip fingers sword tail boot sleeve dress profile right turn rear horn braid hand palmL"
   ).split(" ")) {
     await page.click("#" + id);
     await page.waitForFunction(

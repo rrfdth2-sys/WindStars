@@ -81,7 +81,12 @@ const views: [string, string, number, number, number, number, number][] = [
   ["rear", "后侧", 2.58, 0, 0.97, 0.11, 2.15],
   ["sword", "持剑", 0.35, 0, 0.97, -0.08, 2.15],
   ["grip", "握柄", -0.71, 0, 0, 0, 0.36],
-  ["portrait", "面部", 0.22, 0, 1.632, -0.035, 0.693],
+  ["portrait", "正脸", 0, 0, 1.697, -0.036, 0.536],
+  ["faceTurn", "斜侧脸", -0.72, 0, 1.697, -0.032, 0.536],
+  ["profile", "左侧脸", -Math.PI / 2, 0, 1.697, -0.008, 0.536],
+  ["opposite", "右侧脸", Math.PI / 2, 0, 1.697, -0.008, 0.536],
+  ["eyes", "眉眼", 0, 0, 1.647, -0.115, 0.275],
+  ["cheek", "鼻唇", -1.14, 0, 1.621, -0.067, 0.28],
   ["horn", "角饰", 1.02, 0.137, 1.703, 0.015, 0.52],
   ["braid", "后编发", Math.PI, 0, 1.55, 0.17, 0.772],
   ["sleeve", "袖口", 0.28, 0.22, 1.248, -0.025, 0.61],
@@ -92,7 +97,6 @@ const views: [string, string, number, number, number, number, number][] = [
   ["palmL", "左手掌", 3.12, -0.313, 0.978, -0.063, 0.267],
   ["palmR", "右手掌", 3.17, 0.313, 0.978, -0.063, 0.267],
   ["knee", "膝部", 0, 0, 0.676, -0.02, 0.523],
-  ["profile", "侧脸", 1.53, 0, 1.664, -0.023, 0.553],
   ["fingers", "指节", 2.52, 0, 0, 0, 0.29],
   ["boot", "靴饰", 0.81, 0, 0.244, -0.025, 0.69],
 ];
@@ -183,7 +187,7 @@ loadActor("./Liyue-Figure.glb")
     model = figure;
     new ResizeObserver(resize).observe(canvas);
     resize();
-    document.getElementById("front")!.click();
+    document.getElementById("portrait")!.click();
   })
   .catch((error) => {
     console.error(error);

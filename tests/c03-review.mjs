@@ -4,7 +4,8 @@ import assert from "node:assert/strict";
 const out = process.env.OUT || "v03-shots/c03-review";
 mkdirSync(out, { recursive: true });
 const final = !!process.env.FINAL,
-  model = !!process.env.MODEL;
+  face = !!process.env.FACE,
+  model = face || !!process.env.MODEL;
 await withBrowser(
   async (page, ctx) => {
     await manual(page);
@@ -96,6 +97,7 @@ await withBrowser(
           {
             ...stepQA(0),
             pose: hero.poseState,
+            eyeOpening: hero.bone("eyes").scale.y,
             calls: renderer.info.render.calls,
             triangles: renderer.info.render.triangles,
             hold: game.hold,
@@ -116,6 +118,33 @@ await withBrowser(
       );
     };
     const spawn = () => reset(0, 18.3, 115);
+    if (face) {
+      await spawn();
+      const front = [0, 1.68, -0.68, 1.68];
+      await shot("portrait", front);
+      await shot("turn", [-0.425, 1.68, -0.51, 1.68]);
+      await shot("side", [-0.615, 1.68, 0, 1.68]);
+      await shot("opposite", [0.615, 1.68, 0, 1.68]);
+      // Observe a real blink without setting the joint or the game clock.
+      await page.evaluate(() => {
+        for (let i = 0; i < 245; i++) {
+          stepQA(1);
+          if (debug.hero.bone("eyes").scale.y < 0.41) return;
+        }
+        throw Error("No blink in one cycle");
+      });
+      await shot("blink", front);
+      await run(7);
+      await shot("open", front);
+      assert(data.blink.eyeOpening < 0.26 && data.open.eyeOpening > 0.99);
+      writeFileSync(out + "/samples.json", JSON.stringify(data, null, 2));
+      console.log(
+        "PASS idle face views and blink",
+        data.blink.eyeOpening,
+        data.open.eyeOpening,
+      );
+      return;
+    }
     if (!model) {
       await reset();
       await start(-3);
@@ -253,5 +282,9 @@ await withBrowser(
       assert.match(data.plunge.state, /plunge/);
     }
   },
-  { viewport: { width: 816, height: 464 }, isMobile: true, hasTouch: true },
+  {
+    viewport: face ? { width: 1050, height: 900 } : { width: 816, height: 464 },
+    isMobile: true,
+    hasTouch: true,
+  },
 );

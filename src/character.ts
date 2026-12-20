@@ -128,7 +128,11 @@ export class Character {
           float stroke = sin(band)+.5*cos(1.7*band+.7);
           soft *= 1.+fine*.042*stroke;
           soft += vec3(.13,.12,.17)*fine*smoothstep(.7,.98,cos(arc*11.+.6*fiber))*max(0.,stroke)*keyStrength;
-          outgoingLight=mix(outgoingLight,soft,.86*face+.63*strand);
+          // Limit specular spill on facial planes, especially the nose at grazing angles.
+          vec3 skinTone = base * mix(vec3(.88,.83,.86),vec3(1.015),smoothstep(-.5,.35,nl));
+          skinTone *= mix(vec3(.45,.56,.84),vec3(1.),keyStrength);
+          outgoingLight=mix(outgoingLight,soft,.63*strand);
+          outgoingLight=mix(outgoingLight,skinTone,.95*face);
           if(vMapUv.x>.15)outgoingLight=base*mix(vec3(.54,.64,.9),vec3(1.),keyStrength);
         #endif
         #include <opaque_fragment>`,
@@ -148,7 +152,7 @@ export class Character {
           "varying float eyePatch;\n" +
           s.fragmentShader.replace(
             "void main() {",
-            "void main() { if(eyePatch>.15) discard;",
+            "void main() { if(eyePatch>.11) discard;",
           );
       }
       s.vertexShader = s.vertexShader.replace(

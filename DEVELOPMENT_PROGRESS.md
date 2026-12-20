@@ -646,3 +646,10 @@ or an Android benchmark. Old-map B24 geometry and storage untouched.
 - 接续 4f11028，Web 0.4.0 构建 b43d246dc8136a8d。以最后一张白底三视图定位膝、靴、腰、眼，重做脸部轮廓、后编发、服饰边线、膝盖暗部、手套和尾鳞，保持游戏原骨架挂点。恢复入口 tools/rig.mjs、tools/liyue、src/character.ts、src/animation/actions.ts 和 [实测、截图及复现](checks/c03-liyue-r2/README.md)。
 - 双手各五条指链，握剑时前臂分担轴向旋转，腕部联合限幅，肩部补偿。保留现有四段连击和物理落地判定，未新增技能。Web 构建、回读、审计、模型查看页、握剑、尾部、C03 和 C06 检查通过。游戏角色含翼剑 152,736 三角面，另有描边，需在 Android 真机评估耗时。
 - 待复核细发、金边、动态阴影和极端角度穿插。Android、实体手柄、全图及全部存档未在本批重测。未改 B25、M02/M03、应用 ID 或存档格式，未签发 APK。
+
+## C03 · 灵角璃月 R3 面部和侧面头型
+
+- 基线 95ad7f2，Web 0.4.0 构建 9b6c0171243542ae。仅精修主角头部及查看、测试工具。恢复入口 tools/rig.mjs 的 frontZ、forelock、fit，tools/liyue/eyes.svg、src/character.ts、tests/c03-face.mjs。见[同倍率侧脸对比、游戏镜头与复现步骤](checks/c03-liyue-face/README.md)。
+- 保持正面脸宽与眼距，修改后脑、眼窝与外眼角、耳廓和遮挡侧脸的发束。相对本轮中间稿，眼高附近发片的前后跨度从 313.2 降至 276.8 毫米。构建、网格审计、轮廓检查与查看页窄屏测试通过。
+- 三角面含翼剑 162,072，未测安卓真机。仍需核对极端仰角、细碎发丝及眨眼接近闭合时的亮线。没有改游戏输入、技能、地图、存档、B25 或 APK。
+- 最终 Web 场景确认正脸、双侧、斜侧以及正常待机的眨眼与睁眼，记录在同目录 game 和 logs/game.txt。

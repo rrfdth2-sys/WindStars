@@ -226,8 +226,12 @@ function fit(p, part, s = 1) {
       T.MathUtils.smoothstep(1.48 - p.y, 0, 0.39) *
       T.MathUtils.smoothstep(p.z, -0.025, 0.065);
     p.x *= 0.871 + 0.235 * loose;
-    p.z *= 0.948;
-    p.y = crown(p.y);
+    // Fit depth separately from face width. Ease the braid and back
+    // of the skull inwards, leaving the long free hair below the neck.
+    const nearScalp = T.MathUtils.smoothstep(p.y, 1.27, 1.55);
+    p.z *=
+      0.948 * (1 - 0.21 * nearScalp * T.MathUtils.smoothstep(p.z, 0, 0.145));
+    p.y = crown(p.y) - 0.011 * T.MathUtils.smoothstep(p.y, 1.64, 1.82);
   } else if (part === "leg") {
     p.y = mapBetween(p.y, legs);
   } else if (part === "arm") {
@@ -770,150 +774,241 @@ for (let j = 0; j < 12; j++) {
 
 fitRange(0, "dress");
 const headStart = P.length;
-// Frontal landmarks from the Liyue orthographic sheet. The cheek and
-// eyelid surfaces share the same smooth fit through the jaw and temples.
+// Face coordinates come from the close-up design. In the front view
+// the chin is at row 616, the two pupil centres are 56 px off centre.
+// Work in bind space before fitRange applies the character proportions.
 zone = 0.32;
+const fx = 0.00095,
+  fy = 0.0009;
+const faceY = (row) => 1.501 + (616 - row) * fy;
+// Front row, half-width in pixels, anterior depth (excluding the nose),
+// sagittal centre. More sections at the lips preserve the profile in turns.
 const face = [
-  [1.501, 0.002, 0.004, -0.096],
-  [1.507, 0.023, 0.029, -0.08],
-  [1.522, 0.05, 0.059, -0.057],
-  [1.542, 0.078, 0.082, -0.0415],
-  [1.562, 0.098, 0.103, -0.02],
-  [1.582, 0.108, 0.116, -0.011],
-  [1.6, 0.112, 0.123, -0.004],
-  [1.622, 0.116, 0.129, 0.001],
-  [1.651, 0.12, 0.132, 0.004],
-  [1.68, 0.122, 0.128, 0.007],
-  [1.715, 0.115, 0.116, 0.009],
-  [1.749, 0.092, 0.092, 0.01],
-  [1.787, 0.002, 0.004, 0.01],
-];
+  [616, 1.5, 0.109, -0.107],
+  [613, 10, 0.113, -0.095],
+  [605, 28, 0.115, -0.081],
+  [594, 51, 0.118, -0.061],
+  [584, 67, 0.122, -0.046],
+  [577, 75, 0.127, -0.034],
+  [573, 78, 0.1273, -0.03],
+  [570, 80, 0.126, -0.028],
+  [566, 83, 0.13, -0.025],
+  [560, 87, 0.1314, -0.021],
+  [551, 92, 0.1305, -0.017],
+  [540, 97, 0.129, -0.012],
+  [521, 104, 0.1275, -0.007],
+  [496, 112, 0.1265, -0.002],
+  [468, 118, 0.13, 0.001],
+  [439, 124, 0.129, 0.004],
+  [407, 128, 0.123, 0.007],
+  [377, 127, 0.115, 0.009],
+  [338, 111, 0.095, 0.01],
+  [306, 66, 0.064, 0.01],
+  [294, 2, 0.004, 0.01],
+].map(([row, w, depth, z]) => [faceY(row), w * fx, depth + z, z]);
 function section(y) {
-  const j = max(
-      1,
-      face.findIndex((row) => row[0] >= y),
-    ),
-    a = face[j - 1],
+  const j = Math.max(
+    1,
+    face.findIndex((row) => row[0] >= y),
+  );
+  const a = face[j - 1],
     b = face[j],
-    u = (y - a[0]) / (b[0] - a[0]);
+    prev = face[j - 2] || a,
+    next = face[j + 1] || b;
+  const h = b[0] - a[0],
+    u = T.MathUtils.clamp((y - a[0]) / h, 0, 1);
   return [1, 2, 3].map((i) => {
-    const before = (face[j - 2] || a)[i],
-      after = (face[j + 1] || b)[i];
+    const da = (h * (b[i] - prev[i])) / (b[0] - prev[0]);
+    const db = (h * (next[i] - a[i])) / (next[0] - a[0]);
     return (
       a[i] +
-      0.5 *
-        u *
-        (b[i] -
-          before +
+      u *
+        (da +
           u *
-            (2 * before -
-              5 * a[i] +
-              4 * b[i] -
-              after +
-              u * (-before + 3 * a[i] - 3 * b[i] + after)))
+            (3 * (b[i] - a[i]) -
+              2 * da -
+              db +
+              u * (da + db - 2 * (b[i] - a[i]))))
     );
   });
 }
+const falloff = (v, scale) => Math.exp(-((v / scale) ** 2));
 function frontZ(x, y) {
   const [w, d, z] = section(y);
-  const nose =
-    0.012 * Math.exp(-((x / 0.012) ** 2 + ((y - 1.583) / 0.014) ** 2));
-  const bridge =
-    0.004 * Math.exp(-((x / 0.014) ** 2 + ((y - 1.6) / 0.03) ** 2));
-  return z - d * Math.max(0, 1 - (x / w) ** 2) ** 0.43 - nose - bridge;
-}
-patch(80, 45, (t, a) => {
-  const y = 1.501 + 0.285 * t,
-    [w, d, z] = section(y),
-    x = w * cos(a);
-  const cheek = Math.exp(
-    -(((abs(x) - 0.071) / 0.028) ** 2 + ((y - 1.578) / 0.014) ** 2),
+  const dy = y - faceY(532);
+  const tip = 0.015 * falloff(x, 0.011) * falloff(dy, dy > 0 ? 0.012 : 0.017);
+  const bridge = 0.004 * falloff(x, 0.013) * falloff(dy - 0.009, 0.022);
+  const eyeSocket =
+    0.011 * falloff(abs(x) - 0.039, 0.028) * falloff(y - faceY(492), 0.043);
+  // Only the central philtrum and lips have relief. Carrying the lip
+  // profile all the way to the jaw would carve horizontal grooves.
+  const row = 616 - (y - 1.501) / fy;
+  const contour = T.MathUtils.lerp(
+    0.131,
+    0.115,
+    T.MathUtils.smoothstep(row, 553, 600),
   );
-  const temple = T.MathUtils.smoothstep(abs(x), 0.066, 0.118);
-  const blush = mix(0xffeadd, 0xffa09d, 0.38 * cheek);
-  const shadow = 0.33 * temple + 0.24 * T.MathUtils.smoothstep(y, 1.618, 1.665);
+  const mask =
+    T.MathUtils.smoothstep(row, 546, 559) *
+    (1 - T.MathUtils.smoothstep(row, 581, 602));
+  const lip = mask * (1 - falloff(x, 0.015)) * (d - z - contour);
+  return (
+    z -
+    d * Math.max(0, 1 - (x / w) ** 2) ** 0.475 -
+    tip -
+    bridge +
+    eyeSocket +
+    lip
+  );
+}
+// Subdivide every landmark interval, with extra samples along the nose.
+const rings = [face[0][0]];
+for (let i = 1; i < face.length; i++) {
+  const from = face[i - 1][0],
+    to = face[i][0],
+    count = Math.ceil((to - from) / 0.005);
+  for (let j = 1; j <= count; j++) rings.push(from + ((to - from) * j) / count);
+}
+patch(96, rings.length - 1, (t, a, i) => {
+  const y = rings[i],
+    [w, d, z] = section(y);
+  const phase = a - 0.135 * sin(4 * a);
+  const x = w * cos(phase),
+    px = abs(x) / fx,
+    row = 616 - (y - 1.501) / fy;
+  const cheek = falloff(px - 69, 31) * falloff(row - 538, 18);
+  const temple = T.MathUtils.smoothstep(px, 74, 119);
+  const eyeShade = falloff(px - 55, 46) * falloff(row - 472, 29);
+  const lowerLip = falloff(px, 12) * falloff(row - 574, 4);
+  const blush = mix(0xffeee6, 0xffa8a7, 0.31 * cheek + 0.27 * lowerLip);
+  const shadow =
+    0.32 * temple +
+    0.19 * eyeShade +
+    0.24 * T.MathUtils.smoothstep(y, faceY(476), faceY(409));
   return [
-    new V(x, y, sin(a) < 0 ? frontZ(x, y) : z + d * sin(a)),
-    mix(blush, 0xdd8a8b, shadow),
+    new V(x, y, sin(phase) < 0 ? frontZ(x, y) : z + d * sin(phase)),
+    mix(blush, 0xe58781, shadow),
     head,
   ];
 });
-const mouth = [
-  [-0.013, 1.548],
-  [-0.005, 1.547],
-  [0.002, 1.547],
-  [0.011, 1.5485],
-];
-lock(
-  head,
-  0x9a534f,
-  mouth.map(([x, y]) => [x, y, frontZ(x, y) - 0.0007]),
-  0.00098,
-  1,
-  [0, 0, 1],
-  (t) => sin(PI * t) ** 0.5,
+// Shallow, tapered marks on the face. Avoid round tubes and outline
+// extrusion on the nostril, lip corners and eyebrows.
+function detail(color, from, to, row, thickness, steps = 20) {
+  patch(6, steps, (t, a) => {
+    const x = fx * (from + t * (to - from)),
+      y = faceY(row(t) + cos(a) * thickness(t));
+    return [
+      new V(x, y, frontZ(x, y) - 0.00034 - 0.00009 * sin(a)),
+      typeof color === "function" ? color(t) : color,
+      head,
+      [0.118, 0.32],
+    ];
+  });
+}
+const taperLine = (t) => sin(PI * t) ** 0.6;
+detail(
+  (t) => mix(0xe8aea6, 0x633638, Math.pow(abs(t * 2 - 1), 3)),
+  -17,
+  17,
+  (t) => 569 + 1.36 * sin(PI * t),
+  (t) => taperLine(t) * (0.46 + 1.9 * Math.pow(2 * t - 1, 4)),
 );
-fillet(
-  head,
-  [
-    [-0.004, 1.542, -0.122],
-    [0.002, 1.542, -0.122],
-  ],
-  0.0007,
-  0xfff9f2,
+detail(
+  0xfffdf5,
+  -5,
+  6,
+  () => 575,
+  (t) => 0.83 * taperLine(t),
 );
-lock(
-  head,
-  0xdc9280,
-  [
-    [-0.002, 1.578, -0.14],
-    [0, 1.577, -0.14],
-    [0.002, 1.578, -0.14],
-  ],
-  0.00084,
+detail(
+  0xbc7569,
+  -0.72,
+  0.77,
+  (t) => 539 - 0.3 * t,
+  (t) => 1.65 * taperLine(t),
+  8,
+);
+detail(
+  0xffffff,
+  -3.3,
+  3.3,
+  (t) => 527 + 2 * t,
+  (t) => 4.1 * taperLine(t),
+  12,
 );
 for (const s of [-1, 1]) {
-  // Curved eyelids over the same facial plane, skinned to the blink joint.
-  const n = 24,
-    m = 16,
+  // Each eyelid conforms to the same surface as the cheek, with the
+  // original eyes joint controlling closure. Texture rows share one atlas.
+  const n = 32,
+    m = 17,
     start = P.length / 3;
   for (let i = 0; i <= m; i++)
     for (let j = 0; j <= n; j++) {
-      const x = 0.013 + (0.084 * j) / n,
-        y = 1.645 - (0.064 * i) / m - 0.004 * (j / n - 0.45);
-      P.push(s * x, y, frontZ(x, y) - 0.0015);
+      const px = 20 + (89 * j) / n,
+        x = px * fx,
+        y = faceY(450 + (77 * i) / m);
+      P.push(s * x, y, frontZ(x, y) - 0.0013);
       C.push(1, 1, 1);
       J.push(joints.indexOf("eyes"), 0, 0, 0);
       W.push(1, 0, 0, 0);
-      uv.push((106 + (532 * j) / n) / 640, i / m);
+      uv.push(px / 120, ((s > 0 ? 1 : 0) + i / m) / 2);
       if (!i || !j) continue;
       const k = start + i * (n + 1) + j;
       if (s > 0) I.push(k - n - 2, k - n - 1, k, k, k - 1, k - n - 2);
       else I.push(k - n - 2, k - 1, k, k, k - n - 1, k - n - 2);
     }
-  const f = (x, y) => [s * x, y, frontZ(x, y) - 0.0012];
+  detail(
+    0x917585,
+    s * 20,
+    s * 95,
+    (t) => 444 + 5 * t - 11 * sin(PI * t),
+    (t) => 1.8 * (1 - t ** 1.8) * Math.min(1, t * 13),
+  );
+  // The tragus sits behind the jaw hinge. Curve a raised helix around
+  // a warm recessed concha, leaving space between the bangs and pin.
+  const pinna = [
+    [0.03, 0.124, 0xc67566],
+    [0.34, 0.126, 0xe18e7e],
+    [0.56, 0.13, 0xffb3a0],
+    [0.68, 0.128, 0xe78471],
+    [0.83, 0.135, 0xffc7b6],
+    [0.98, 0.129, skinC],
+    [1, 0.12, 0xf3ae98],
+    [0.59, 0.092, skinC],
+  ];
+  patch(24, pinna.length - 1, (t, a, i) => {
+    const [r, x, col] = pinna[i];
+    const v = r * sin(a),
+      u = r * cos(a) * (1 + 0.17 * v);
+    return [
+      new V(
+        s * (x + 0.005 * v),
+        1.59 + 0.029 * v,
+        -0.007 + s * 0.015 * u + 0.006 * v,
+      ),
+      col,
+      head,
+    ];
+  });
+  const earStart = uv.length;
   lock(
     head,
-    0x796781,
-    [f(0.021, 1.648), f(0.05, 1.656), f(0.085, 1.653)],
-    0.0021,
-    0.74,
-    [0, 0, 1],
-    (t) => (1 - t) ** 0.65,
+    0xffd7bd,
+    [
+      [s * 0.129, 1.573, -0.019],
+      [s * 0.13, 1.58, -0.011],
+      [s * 0.128, 1.587, -0.012],
+      [s * 0.13, 1.597, -0.006],
+      [s * 0.13, 1.603, -0.01],
+    ],
+    0.0035,
+    0.76,
+    [s, 0, 0],
+    (t) => sin(PI * t) ** 0.6,
+    7,
+    14,
   );
-  bead(head, skinC, s * 0.118, 1.589, 0.009, 0.015, 0.03, 0.017);
-  for (let j = 0; j < 4; j++)
-    lock(
-      head,
-      0xed9093,
-      [f(0.059 + 0.006 * j, 1.573), f(0.062 + 0.006 * j, 1.579)],
-      0.00036,
-      0.65,
-      [0, 0, 1],
-      (t) => sin(PI * t) ** 0.6,
-      5,
-      4,
-    );
+  for (let i = earStart; i < uv.length; i += 2) uv[i] = 0.118;
 }
 // A soft parted fringe built in overlapping irregular clumps. Smaller
 // strands are drawn in the same sweep UV band as the large locks.
@@ -928,12 +1023,15 @@ const hair = (t, a) =>
       0.26 * Math.exp(-(((t - 0.44) / 0.075) ** 2)),
   );
 patch(64, 23, (t, a) => {
-  const q = t * (1.59 + 0.8 * sin(a));
+  // Round the crown under the parting and cover the temple above
+  // the brow. The lower boundary rises at the centre of the forehead.
+  const q = t * (1.65 + 0.49 * sin(a));
+  const temple = T.MathUtils.smoothstep(-sin(a), 0.08, 0.52);
   return [
     new V(
-      0.139 * cos(a) * sin(q),
+      (0.139 + 0.011 * temple) * cos(a) * sin(q),
       1.662 + 0.157 * cos(q),
-      0.016 + 0.145 * sin(a) * sin(q),
+      0.016 + (0.145 + 0.019 * temple) * sin(a) * sin(q),
     ),
     mix(silk, shade, 0.33 * t + 0.095 * cos(a * 18)),
     head,
@@ -971,67 +1069,126 @@ for (let j = -8; j <= 8; j++) {
     27,
   );
 }
-for (const s of [-1, 1]) {
-  // Each lock has a different root, arc, overlap and point. No mirrored
-  // sawtooth at eyebrow level. The extra tendrils separate in profile.
-  const fringe =
-    s > 0
-      ? [
-          [-0.003, 0.013, -0.008, 1.631, 0.017],
-          [0.019, 0.031, 0.021, 1.648, 0.017],
-          [0.033, 0.051, 0.032, 1.639, 0.018],
-          [0.048, 0.067, 0.079, 1.647, 0.024],
-          [0.073, 0.09, 0.1, 1.638, 0.017],
-          [0.084, 0.104, 0.107, 1.601, 0.015],
-        ]
-      : [
-          [0.009, 0.019, 0.014, 1.638, 0.018],
-          [0.017, 0.039, 0.054, 1.652, 0.016],
-          [0.028, 0.057, 0.044, 1.633, 0.015],
-          [0.052, 0.073, 0.074, 1.646, 0.02],
-          [0.063, 0.087, 0.098, 1.633, 0.016],
-          [0.084, 0.102, 0.105, 1.588, 0.014],
-        ];
-  for (const [j, [root, x, to, y, w]] of fringe.entries()) {
-    const z = -0.146 + 0.045 * (x / 0.115) ** 2;
-    const line = [
-      [s * root * 0.32, 1.812, 0.004],
-      [s * root * 0.69, 1.791, -0.056],
-      [s * x * 0.81, 1.742, -0.114 + 0.025 * (x / 0.11) ** 2],
-      [s * x, 1.691, z + 0.003],
-      [s * (x * 0.65 + to * 0.35), 1.672 + (y - 1.645) * 0.32, z - 0.001],
-      [s * to, y, z + 0.001],
+// The inner and outer borders of each forelock follow separate curves.
+// One row describes the left/right edges in the frontal study, vertical
+// landmark, and projection in profile. Keep the temple tips clear of the iris.
+function forelock(rows, depth = 0.007) {
+  const edge = (col) =>
+    new T.CatmullRomCurve3(
+      rows.map((r) => new V(-r[col] * fx, faceY(r[2]), -r[3] * 0.001)),
+      false,
+      "catmullrom",
+      0.42,
+    );
+  const left = edge(0),
+    right = edge(1);
+  let l, r;
+  patch(14, 32, (t, a) => {
+    if (!a) {
+      l = left.getPoint(t);
+      r = right.getPoint(t);
+    }
+    const p = l.clone().lerp(r, 0.5 - 0.5 * cos(a));
+    const row = 616 - (p.y - 1.501) / fy;
+    p.z +=
+      0.046 * (p.x / 0.114) ** 2 -
+      depth * sin(a) * Math.min(1, l.distanceTo(r) * 45);
+    const dazzle = falloff(
+      row - 380 + 16 * (p.x / 0.11) ** 2 + 3 * sin(7 * a),
+      9,
+    );
+    const shadow =
+      0.23 +
+      0.19 * cos(a) ** 2 +
+      0.25 * T.MathUtils.smoothstep(row, 391, 489) -
+      0.42 * dazzle;
+    return [
+      p,
+      mix(0xfffdff, 0xa5abde, shadow),
+      head,
+      [0.059 + 0.042 * cos(a), 0.441 + 0.018 * t],
     ];
-    lock(
-      head,
-      (t, a) => mix(hair(t, a), 0x7584ba, 0.12 * sin(t * 8 + 0.6 * j)),
-      line,
-      w,
-      0.45,
-      [0, 0, 1],
-      (t) => (0.22 + 0.74 * sin(t * PI * 0.77)) * (1 - t ** 8),
-      12,
-      25,
+  });
+}
+forelock([
+  [-12, 10, 273, 35],
+  [-40, 28, 318, 122],
+  [-27, 31, 381, 150],
+  [-19, 23, 451, 160],
+  [-16, 7, 476, 155],
+  [-23, -23, 489, 136],
+]);
+forelock(
+  [
+    [-8, 12, 285, 48],
+    [-5, 37, 324, 111],
+    [7, 42, 395, 151],
+    [16, 34, 451, 155],
+    [12, 25, 471, 151],
+    [-1, -1, 485, 139],
+  ],
+  0.005,
+);
+forelock(
+  [
+    [-21, 1, 289, 43],
+    [-49, -22, 367, 138],
+    [-39, -21, 432, 157],
+    [-35, -21, 459, 153],
+    [-21, -21, 484, 144],
+  ],
+  0.004,
+);
+for (const s of [-1, 1]) {
+  const tuft = (rows, depth) =>
+    forelock(
+      rows.map(([l, r, y, d]) => (s < 0 ? [-r, -l, y, d] : [l, r, y, d])),
+      depth,
     );
-    const wisp = line
-      .slice(2)
-      .map(([x, y, z], i) => [
-        x + s * (0.009 - 0.003 * i),
-        y - (0.008 * i) / 3,
-        z - 0.005,
-      ]);
-    lock(
-      head,
-      0xd5daf3,
-      wisp,
-      0.002,
-      0.5,
-      [0, 0, 1],
-      (t) => sin(PI * t) ** 0.7,
-      5,
-      10,
-    );
-  }
+  tuft(
+    [
+      [1, 21, 272, 41],
+      [14, 72, 315, 122],
+      [36, 92, 370, 150],
+      [54, 104, 411, 153],
+      [73, 110, 445, 135],
+      [91, 109, 465, 115],
+      [107, 107, 478, 99],
+    ],
+    0.007,
+  );
+  tuft(
+    [
+      [15, 39, 299, 78],
+      [27, 56, 350, 140],
+      [39, 53, 403, 157],
+      [55, 60, 443, 152],
+      [71, 71, 469, 143],
+    ],
+    0.003,
+  );
+  tuft(
+    [
+      [8, 34, 282, 48],
+      [45, 87, 324, 107],
+      [72, 115, 384, 143],
+      [104, 133, 444, 111],
+      [109, 128, 495, 95],
+      [98, 115, 521, 95],
+      [73, 73, 543, 97],
+    ],
+    0.008,
+  );
+  tuft(
+    [
+      [21, 54, 300, 72],
+      [76, 121, 381, 133],
+      [113, 135, 457, 102],
+      [116, 132, 505, 95],
+      [99, 99, 525, 94],
+    ],
+    0.004,
+  );
   for (let k = 0; k < 3; k++) {
     const a = 0.013 * k;
     lock(
@@ -1039,13 +1196,13 @@ for (const s of [-1, 1]) {
       (t, b) => mix(hair(t, b), shade, 0.12 * k),
       [
         [s * 0.052, 1.792, -0.039],
-        [s * (0.103 + a), 1.708, -0.077 + a],
-        [s * (0.115 + a), 1.593, -0.064 + 1.42 * a],
-        [s * (0.11 + a), 1.489, -0.082 + 1.5 * a],
-        [s * (0.096 + a * 1.76), 1.411, -0.127 + a * 1.8],
-        [s * (0.077 + a * 2.1), 1.352 + 0.022 * k, -0.149 + 0.036 * k],
+        [s * (0.108 + a), 1.708, -0.074 + a],
+        [s * (0.119 + 0.7 * a), 1.593, -0.043 + 0.57 * a],
+        [s * (0.114 + a), 1.489, -0.066 + 1.15 * a],
+        [s * (0.087 + a * 1.76), 1.411, -0.108 + a * 1.8],
+        [s * (0.049 + a * 2.1), 1.382 + 0.013 * k, -0.126 + 0.026 * k],
       ],
-      k === 2 ? 0.015 : 0.026,
+      k === 2 ? 0.013 : 0.023,
       0.49,
       [s * 0.49, 0, 1],
       (t) => (0.46 + 0.68 * sin(PI * t)) * (1 - t ** 4),
@@ -1053,6 +1210,25 @@ for (const s of [-1, 1]) {
       21,
     );
   }
+  // Short locks behind the lobe frame the jaw and cover the nape.
+  lock(
+    head,
+    (t, b) => mix(hair(t, b), 0x8381b1, 0.43),
+    [
+      [s * 0.131, 1.693, -0.043],
+      [s * 0.131, 1.645, -0.017],
+      [s * 0.112, 1.621, 0.024],
+      [s * 0.105, 1.579, 0.032],
+      [s * 0.081, 1.512, 0.036],
+      [s * 0.068, 1.474, 0.025],
+    ],
+    0.021,
+    0.42,
+    [s, 0, 0],
+    (t) => (0.35 + sin(PI * t)) * (1 - t ** 4),
+    12,
+    25,
+  );
   for (let j = 0; j < 5; j++) {
     const d = j * 0.015;
     lock(
@@ -1106,12 +1282,12 @@ for (const s of [-1, 1]) {
 zone = 0.22;
 for (const s of [-1, 1]) {
   const horn = [
-    [s * 0.102, 1.686, 0.024],
-    [s * 0.155, 1.733, 0.028],
-    [s * 0.196, 1.771, 0.043],
-    [s * 0.201, 1.83, 0.047],
-    [s * 0.171, 1.895, 0.041],
-    [s * 0.107, 1.942, 0.023],
+    [s * 0.102, 1.686, -0.008],
+    [s * 0.155, 1.733, 0.021],
+    [s * 0.196, 1.771, 0.073],
+    [s * 0.201, 1.83, 0.111],
+    [s * 0.171, 1.895, 0.099],
+    [s * 0.107, 1.942, 0.047],
   ];
   const curve = new T.CatmullRomCurve3(horn.map((p) => new V(...p)));
   const size = (t) => 0.054 * (1 - t) ** 0.72 * (1 + 0.26 * sin(PI * t * 1.22));
@@ -1153,10 +1329,10 @@ for (const s of [-1, 1]) {
     lock(head, trim, line, 0.0026, 0.89, [0, 0, 1], (t) => 1 - t ** 0.8, 6, 24);
   }
   const spur = [
-    [s * 0.135, 1.701, 0.027],
-    [s * 0.19, 1.71, 0.037],
-    [s * 0.247, 1.725, 0.046],
-    [s * 0.274, 1.75, 0.037],
+    [s * 0.135, 1.701, 0.004],
+    [s * 0.19, 1.71, 0.041],
+    [s * 0.247, 1.725, 0.117],
+    [s * 0.274, 1.75, 0.15],
   ];
   lock(
     head,
@@ -1172,8 +1348,8 @@ for (const s of [-1, 1]) {
     trim,
     [
       [s * 0.181, 1.732, 0.041],
-      [s * 0.235, 1.751, 0.022],
-      [s * 0.261, 1.812, 0.036],
+      [s * 0.235, 1.751, 0.084],
+      [s * 0.261, 1.812, 0.109],
     ],
     0.014,
     0.88,
@@ -1203,6 +1379,7 @@ for (const s of [-1, 1]) {
       10,
     );
   }
+  const settingStart = P.length;
   // Faceted ear ornaments: paired leaf settings and suspended crystal.
   for (let j = 0; j < 5; j++) {
     const a = (j - 2) * 0.64,
@@ -1252,6 +1429,12 @@ for (const s of [-1, 1]) {
   );
   jewel(head, s * 0.177, 1.556, -0.009, 0.008, 0.011, -1, s * 0.41);
   jewel(head, s * 0.201, 1.506, -0.004, 0.01, 0.035, -1, s * 0.29);
+  // Wrap the setting round the temple rather than presenting its
+  // edge to the profile camera. Hold the frontal pin positions.
+  for (let i = settingStart; i < P.length; i += 3) {
+    const u = s * P[i] - 0.155;
+    P[i + 2] = 0.012 + 0.51 * u + 0.6 * (P[i + 2] + 0.027);
+  }
 }
 // Double bow with knotted inlays, tapering into two brocade ties.
 for (const s of [-1, 1]) {
