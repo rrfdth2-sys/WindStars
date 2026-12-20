@@ -1,0 +1,119 @@
+{
+  "status": "PASS_PRIVATE_WEB_YARD_SAME_PLATFORM_RELOADS",
+  "parent": "e664e7e84da4c262bc0189440c36f6c2ea8db52a",
+  "flag": "WS_M02_YARD_SAFE_RELOAD_OPTIN=1; default OFF and only admitted in isolated seated closed-receiver build",
+  "scope": "Real Chromium standard page reload in four independent profiles of private construction candidate. No live-state injection after initial allowed pinned test save. Save-only projected dry same-station fallback near actual open boarding plate or in seat, not restore guard relaxation.",
+  "trigger": {
+    "plateMustBeOpen": true,
+    "standingDistanceToSillM": 2.5,
+    "standingElevationDifferenceM": 1.05,
+    "occupiedSeatIncluded": true,
+    "noProvedSafeDryAnchor": "leave existing position field unchanged",
+    "plateClosedOrPlayerOutOfScope": "normal position saving unchanged"
+  },
+  "isolatedWebTestedAndExactlyRebuilt": {
+    "files": 93,
+    "bytes": 26237172,
+    "sha256": "3bc85b00b5231e9fbebc1d5bdbc17821717ca55d01434f2b51a4842a496ac478"
+  },
+  "defaultOffBuild": {
+    "files": 93,
+    "bytes": 26236337,
+    "sha256": "8fd7a6d6037a31e84f3cb2d3651e16b82d1f7c59e91055dedcadc8a689e2f81a"
+  },
+  "sourceSha256": {
+    "src/main.ts": "6a0a9c4763eac05f6711a9f963a8ceb7c7b834c9a8750497b7c0ed7ae8e8c43e",
+    "src/cartography/m02-dual-entry.ts": "850f67460d04ad8a8b2c75e8a56722c6df32d76760af4c6769e7f579c09914b9",
+    "src/cartography/m02-unified-yard.local.ts": "aab37f76d22fdfa83143796a988637b621c78e9ef23c7cc6e81c680dd1747398",
+    "tools/m02-unified-web.mjs": "4d5c177434279086cba53fbdfc10ade5c6353c39e92d6f947453bb75ba69bcf7",
+    "vite.m02-world.config.ts": "dc1f9b9f4f929e9e963530fc9343b195d3e87d82a97641bf7f31aae3a6638fdc",
+    "tests/m02-unified-yard-safe-reload-web-touch.local.mjs": "c2675711f99079d7ef2e49f4b550876f4316776b8624401a02c525e4c42b2ee6"
+  },
+  "cases": {
+    "threshold": {
+      "status": "PASS_WEB_YARD_RELOAD_THRESHOLD",
+      "browserExit": 0,
+      "privateReceiptSha256": "898e23cbcbbcb7fd379529684eb1d425b17885153064ba9723db798733f0757e",
+      "landing": {
+        "support": "m02.ridge-tide.exchange.board",
+        "gapM": 0.012103118896484383,
+        "normalY": 1,
+        "dry": true
+      },
+      "legacyOldAndGKeysByteIdentical": 6,
+      "thresholdWitnessM": {
+        "progress": 0.18402413833004885,
+        "plateLength": 0.7800000000000002,
+        "heightErrorM": 0.03427890921672372
+      }
+    },
+    "standing": {
+      "status": "PASS_WEB_YARD_RELOAD_STANDING",
+      "browserExit": 0,
+      "privateReceiptSha256": "fa89cffd0dabf6aa8006712aae7e7584b8d3c2448166ae0d80815b8da7ed9a62",
+      "landing": {
+        "support": "m02.ridge-tide.exchange.board",
+        "gapM": 0.012103118896484383,
+        "normalY": 1,
+        "dry": true
+      },
+      "legacyOldAndGKeysByteIdentical": 6
+    },
+    "seated": {
+      "status": "PASS_WEB_YARD_RELOAD_SEATED",
+      "browserExit": 0,
+      "privateReceiptSha256": "371784cd3618176448c7dfa29a3274383527ff673defb4b74442713c1f9819e0",
+      "landing": {
+        "support": "m02.ridge-tide.exchange.board",
+        "gapM": 0.009875335693359383,
+        "normalY": 1,
+        "dry": true
+      },
+      "legacyOldAndGKeysByteIdentical": 6
+    },
+    "departed": {
+      "status": "PASS_WEB_YARD_RELOAD_DEPARTED",
+      "browserExit": 0,
+      "privateReceiptSha256": "1ebd32e9782229be78370a074946e5e82fc950ef29a9cc72504c1e38cf8d7a3b",
+      "landing": {
+        "support": "m02.ridge-tide.exchange.board",
+        "gapM": 0.012183227539062508,
+        "normalY": 1,
+        "dry": true
+      },
+      "legacyOldAndGKeysByteIdentical": 6,
+      "scope": "Actor returned to same platform; empty cart physically departed and parked in its original store; actor XZ retained by ordinary save on reload, not teleported to the center. Actor did not walk outside the platform."
+    }
+  },
+  "knownPreFixReproduction": {
+    "parentPrivateManifestSha256": "bf343a417575a14731c3e376c6a6f0ac77418c4e7d206609d417a60244832650",
+    "rawPrivateSha256": "58ded23aee91eece4df0fdb91514807720f4ed010b1db3c765d3b6279e014fd7",
+    "status": "actual seated browser reload rejected invalid saved position; not proof of corruption"
+  },
+  "retainedR1FailedTestAttempts": {
+    "seated": "actual reload reached ready with equal old keys, old test used wrong authored collider-name matcher",
+    "threshold": "released joystick delivery was too late and landed past the physical threshold; not counted"
+  },
+  "verifiedNegativeWebRegressions": [
+    "Original out-of-platform/off-berth touch refused physical plate",
+    "Original moving minecart trusted touch refused physical plate",
+    "Mixed native click and disabled touch at physical plate deployed it only once",
+    "Actual grounded cabin occupant blocked physical retraction",
+    "Actual seated revision 1 with trusted keyboard and immediate touch suppressed"
+  ],
+  "storageRegressionPasses": 21,
+  "storageRegressionExit": 0,
+  "tscExactParentExit": 0,
+  "tscCandidateExit": 0,
+  "newOperationalRailM": 0,
+  "capsRetained": true,
+  "officialMapChanged": false,
+  "mainOrDevelopChanged": false,
+  "Android": "NOT RUN",
+  "APK": false,
+  "signing": "NOT RUN",
+  "oldInvalidCopiedPositionMigration": "NOT RUN; no override weakens existing restore guard",
+  "networkDisconnectPowerFaultExplicitImport": "NOT RUN",
+  "executedBrowserHarnessSha256": "7d64093076b8e8bef756f095ee82ff4a5c228ee5fddc34c96c1d507e1642543a",
+  "harnessDeltaAfterExecution": "One removed trailing ASCII space, exact normalized comparison and Node syntax accepted; no behavior or build source changed."
+}
