@@ -1,3 +1,4 @@
+import {previewFootDelta} from "./cartography/m02-android-preview-scope";
 import { exteriors, renderedCell } from "./cartography/active";
 import { allowedStep, RENDER_EDGE } from "./cartography/exterior";
 import { propDelta } from "./water/interaction";
@@ -277,6 +278,7 @@ export class Physics {
     this.world.propagateModifiedBodyPositionsToColliders();this.world.updateSceneQueries();
     this.world.step();
   }
+  previewEdgeNotice?:()=>void;
   move(
     p: T.Vector3,
     vel: T.Vector3,
@@ -357,6 +359,7 @@ export class Physics {
         d.z += carry.z;
       }
     }
+    if(previewFootDelta(p,d,vel))this.previewEdgeNotice?.();
     this.body.setNextKinematicTranslation(
       new V().copy(this.body.translation()).add(d),
     );

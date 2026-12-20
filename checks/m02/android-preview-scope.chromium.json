@@ -1,0 +1,44 @@
+{
+  "status": "PASS_ISOLATED_DEVELOPER_WEB_SMOKE_ONLY",
+  "sourceBase": "fde824701558c054ab932d8bfecad3a937d587ed",
+  "defaultScope": "OFF",
+  "freshSyntheticOnly": true,
+  "localRawLocation": "Private proof; not included in the repository.",
+  "buildGates": {
+    "typescript": 0,
+    "conflictingYardShaftFlags": {
+      "exit": 1,
+      "outputProduced": false
+    }
+  },
+  "variants": {
+    "yard": {
+      "sha": "d93d538616594f0c46269bc18ccbb4d62899625848566d028bec271b79eea8b3",
+      "files": 93,
+      "coreTest": "Call original parked minecart; actual motion; closed receiver",
+      "trustedMapTouchDeniedTravel": true,
+      "actualBlockedWalkingFrames": 33,
+      "engineActorAndCapsuleInside": true,
+      "syntheticSeedUnchanged": true,
+      "rawReceiptSha256": "2f364f3b95ead13688c4f39d9c0273d6344d2c82122f93304efe549606c46dd8",
+      "exit": 0
+    },
+    "shaft": {
+      "sha": "dc62985ab0ce8b2552aee323ee4b197fd0a0597668ade81e0697b6c5565ecb78",
+      "files": 91,
+      "coreTest": "Board and then alight from original Tide shaft minecart",
+      "trustedMapTouchDeniedTravel": true,
+      "actualBlockedWalkingFrames": 10,
+      "engineActorAndCapsuleInside": true,
+      "syntheticSeedUnchanged": true,
+      "rawReceiptSha256": "a2e6584f556bdb6aab6b2811ca8ad28fb4d18a40730be354ab29ee2e01c292e1",
+      "exit": 0
+    }
+  },
+  "notRun": [
+    "full seated lift ride using this new overlay",
+    "Android installation and native runtime",
+    "all-on unified host",
+    "any B25 release or compatibility assessment"
+  ]
+}

@@ -1,5 +1,6 @@
 import { shieldBanks } from "./cartography/water/bank-roots";
 import { allowedStep, LEGACY_EDGE } from "./cartography/exterior";
+import {androidPreviewScope,previewContains} from "./cartography/m02-android-preview-scope";
 import { exteriors, trialSettings, trialStart } from "./cartography/active";
 import { stationById, stations } from "./cartography/stations";
 import { mineHint } from "./cartography/galleries";
@@ -209,6 +210,7 @@ async function boot() {
   game.localUse = () => {
     if(rail?.busy())return true;
     if(rail?.board())return true;
+    if(androidPreviewScope) { previewDenied(); return true; }
     const use = world.interact(game.p);
     if (!use) return false;
     use.action();
@@ -404,8 +406,20 @@ async function boot() {
   if (__WS_PRIVATE_CREEK__ || (import.meta.env.DEV && preview && trialSettings &&
       new URLSearchParams(location.search).get("creekTrial") === "1"))
     await (await import("../studio/forge/settlement-trial")).mountSettlement(scene, phys, world, true, {lod,player:p});
+  if(androidPreviewScope) {
+    let lastNotice=-100, blockedFrames=0;
+    phys.previewEdgeNotice=()=>{
+      // Read-only game trace for support. Coordinates come from the actual
+      // actor/capsule, not a synthetic refusal or a substituted player.
+      canvas.dataset.androidPreviewBoundary=JSON.stringify({scope:androidPreviewScope,frames:++blockedFrames,
+        actor:p.toArray(),capsule:phys.capsule.translation()});
+      if(game.time-lastNotice>1.25){lastNotice=game.time;toast("试玩边界 · 请沿原路返回");}
+    };
+    if(!book.data.position)throw Error("铁路试玩需要独立合成起点");
+  }
   if (book.data.position) {
     const pos = world.restore(book.data.position);
+    if(androidPreviewScope&&(!pos||!previewContains(pos)))throw Error("铁路试玩拒绝范围外起点");
     if (pos) {
       yaw = book.data.position.yaw;
       game.warp(pos.x, pos.y - (pool(pos) ? 0.058 : 0), pos.z, -yaw);
@@ -423,7 +437,9 @@ async function boot() {
     game.warp(x, phys.surface(x, y, z), z, 0);
     startNotice = "星图工坊 · 隔离试走 · " + trialSettings?.id;
   }
+  const previewDenied=()=>toast("铁路试玩 · 游戏内传送与全图探索已关闭");
   function travel(point: Point) {
+    if(androidPreviewScope){previewDenied();return;}
     if (lens) photo();
     yaw = 0;
     pitch = 0.115;
@@ -438,7 +454,11 @@ async function boot() {
           : "沿金环靠近星核"),
     );
   }
-  manage(packs, book, world, save, travel);
+  if(androidPreviewScope){
+    for(const id of ["choosePack","importSave","exportSave","checkNews"]){
+      const control=document.getElementById(id);if(control)control.hidden=true;
+    }
+  }else manage(packs, book, world, save, travel);
   input("flow").checked = book.data.clock.flow;
   select("weather").selectedIndex = Math.min(
     select("weather").options.length - 1,
@@ -464,6 +484,7 @@ async function boot() {
     last = performance.now();
   });
   function showMap(mode:"navigate"|"travel"|"index" = "navigate", initial?:Layer, inspectId?:string, travelItem?:AtlasItem) {
+    if(androidPreviewScope){previewDenied();return;}
     if(rail?.busy())rail.pauseManual();
     game.press("attackCancel");
     keys.clear();
@@ -726,6 +747,7 @@ async function boot() {
   };
   input("sun").oninput = () => (hour = +input("sun").value);
   function photo() {
+    if(androidPreviewScope){previewDenied();return;}
     lens = !lens;
     document.body.classList.toggle("lens", lens);
     free.copy(camera.position);
@@ -771,7 +793,7 @@ async function boot() {
   for (let code of ["E", "Q", "R", "F", "dodge", "attack"]) {
     const b = el(code);
     b.onpointerdown = (e) => {
-      if(rail?.busy())return;
+      if(rail?.busy()||(androidPreviewScope&&code!=="F"))return;
       b.setPointerCapture(e.pointerId);
       game.press(code === "attack" ? "down" : code);
     };
@@ -800,6 +822,7 @@ async function boot() {
       e.preventDefault();
       settings();
     } else if (!lens && e.code === "KeyM") showMap();
+    else if(androidPreviewScope&&["KeyZ","KeyQ","KeyE","KeyR","KeyX"].includes(e.code)){e.preventDefault();return;}
     else if (!lens && e.code === "KeyZ") game.press("down");
     else if (!lens && commands[e.code]) game.press(commands[e.code]);
     keys.add(e.code);
@@ -824,7 +847,7 @@ async function boot() {
   canvas.onpointerdown = (e) => {
     canvas.setPointerCapture(e.pointerId);
     pointers.set(e.pointerId, [e.clientX, e.clientY]);
-    if (!lens&&!rail?.busy() && e.pointerType === "mouse" && e.button === 0)
+    if (!androidPreviewScope && !lens&&!rail?.busy() && e.pointerType === "mouse" && e.button === 0)
       game.press("down");
     moved = false;
   };
@@ -1306,13 +1329,13 @@ async function boot() {
       underground &&
       ((Math.abs(p.x + 144) < 10.1 && p.z < -146 && p.z > -190) ||
         (Math.abs(p.x + 84) < 4.1 && p.z < -164 && p.z > -192));
-    near = world.interact(p)?.prompt || near;
+    near = androidPreviewScope ? "" : world.interact(p)?.prompt || near;
     inter.textContent = near ? (mobile ? "点按 ◇  " : "F　") + near : "";
-    if (diveHint)
+    if (!androidPreviewScope&&diveHint)
       inter.textContent = mobile
         ? "按住潜水穿过石幕 · 按住「升」上浮"
         : "按住 Shift 潜过石幕 · 按住「升」上浮";
-    inter.hidden = !near && !diveHint;
+    inter.hidden = !!androidPreviewScope || !near && !diveHint;
     el("perf").hidden = !input("meter").checked;
     sky.reflect(
       renderer,

@@ -203,6 +203,11 @@ if(unified&&(unified!=="1"||!shaft||!manualGLift||!labS43||returnPilot!=="lap"||
 if(shaft&&(shaft!==shaftCivilSHA||!joint||(!unified&&(!dualEnd||!ridgeWest||!ridgeLink||manualGLift||labS43||returnCold))||!regional||!v2copy||jadeBank||westChain||process.env.WS_U01_G!=="1"||
    createHash("sha256").update(readFileSync(path.join(realpathSync(verifiedPublic),shaftPath))).digest("hex")!==shaftCivilSHA))
   throw Error("M02 requires the complete G snapshot and the measured private shaft input, with no competing civil owner");
+const androidRailPreview=process.env.WS_ANDROID_RAIL_PREVIEW??"";
+if(!["","yard","shaft"].includes(androidRailPreview)||
+  androidRailPreview&&(!unified||!shaft||process.env.WS_RECOVERY_SEALED_FORGE!=="1"||
+   (process.env.WS_M02_UNIFIED_YARD_OPTIN==="1")!==(androidRailPreview==="yard")||
+   !!process.env.WS_M03_RIVER_LOOKOUT_RECEIPT))throw Error("Android rail preview requires its exact isolated entry");
 const sealedForgeRecovery=process.env.WS_RECOVERY_SEALED_FORGE??"";
 if(!["","1"].includes(sealedForgeRecovery)||sealedForgeRecovery&&(!unified||!shaft))throw Error("Sealed Forge commissioning requires the verified unified host");
 const unifiedYard=process.env.WS_M02_UNIFIED_YARD_OPTIN??"";
@@ -269,6 +274,7 @@ export default defineConfig({
     'import.meta.env.VITE_WS_M02_RIDGE_LINK':JSON.stringify(ridgeLink),
     'import.meta.env.VITE_WS_M03_RIVER_LOOKOUT_TRACE':JSON.stringify(trace),
     'import.meta.env.VITE_WS_M03_RIVER_LOOKOUT':JSON.stringify(lookout),
+    'import.meta.env.VITE_WS_ANDROID_RAIL_PREVIEW':JSON.stringify(androidRailPreview),
     'import.meta.env.VITE_WS_RECOVERY_SEALED_FORGE':JSON.stringify(sealedForgeRecovery),
     'import.meta.env.VITE_WS_M02_UNIFIED_YARD':JSON.stringify(unifiedYard),
     'import.meta.env.VITE_WS_M02_UNIFIED_YARD_DOCK':JSON.stringify(unifiedYardDock),

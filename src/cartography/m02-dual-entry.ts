@@ -1,3 +1,4 @@
+import {androidPreviewScope} from "./m02-android-preview-scope";
 // One host/player; two base and optional regional services. No service lends
 // another its region grants, destination state, controls or physical authority.
 import {mountM02Landscape as baseLandscape,openM02WorldRail as creekwind} from "./m02-world-through-entry";
@@ -154,7 +155,7 @@ export async function openM02WorldRail(host:Parameters<typeof creekwind>[0]){
     return busy[0];
   }
   function candidate(){
-    const here=services.filter(s=>s.canBoard());
+    const here=services.filter(s=>(!androidPreviewScope||(androidPreviewScope==="shaft"&&s.map().atlas.id==="m02.ridge-tide"))&&s.canBoard());
     return here.length===1?here[0]:undefined;
   }
   return {

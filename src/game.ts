@@ -1,3 +1,4 @@
+import {androidPreviewScope} from "./cartography/m02-android-preview-scope";
 import { exteriors } from "./cartography/active";
 import { allowedStep,LEGACY_EDGE } from "./cartography/exterior";
 import { MotionSample } from "./animation/motion";
@@ -485,9 +486,9 @@ export class Adventure {
         this.strike = 0;
         spell(8);
         if (this.health <= 0) {
-          this.warp(0, ground(0, 115), 115, 0);
+          if(!androidPreviewScope)this.warp(0, ground(0, 115), 115, 0);
           this.health = 100;
-          this.toast("星光庇护 · 返回风语草原");
+          this.toast(androidPreviewScope?"铁路试玩 · 不传送":"星光庇护 · 返回风语草原");
         }
       }
       if (!chase) d.copy(f.home).sub(q);
@@ -692,7 +693,7 @@ export class Adventure {
         if (fall < -10) this.shake = 0.14;
       }
     }
-    if ((p.y < -13 && !depthRegion(p)) || !Number.isFinite(p.y))
+    if (!androidPreviewScope&&((p.y < -13 && !depthRegion(p)) || !Number.isFinite(p.y)))
       this.warp(0, ground(0, 115), 115, 0);
     const sp = hypot(v.x, v.z);
     if (this.left <= 0 && !this.air && !this.swim) {
