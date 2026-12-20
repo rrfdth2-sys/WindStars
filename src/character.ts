@@ -1,3 +1,4 @@
+import { blinkClosure, eyelids } from "./animation/blink";
 import { TailPose } from "./animation/tail";
 import { ActionPose } from "./animation/actions";
 import { graspAxis, SwordMount } from "./animation/sword";
@@ -39,6 +40,14 @@ export class Character {
   poseState = "idle";
   spread = 0;
   private flare = 0;
+  private readonly eyelid = { value: 0 };
+  get eyeOpening() {
+    return 1 - this.eyelid.value;
+  }
+  // The inspector samples the same expression as the running game.
+  sampleBlink(time: number) {
+    this.eyelid.value = blinkClosure(time);
+  }
   private airPitch = 0;
   private airBank = 0;
   private wings = new WingRig(1); // Liora has one articulated root per wing.
@@ -88,19 +97,26 @@ export class Character {
       strength.value = clamp(sun.intensity * 0.54);
     };
     material.customProgramCacheKey = () =>
-      atlas ? "liyue-silk" : "liora-g01-1";
+      atlas ? "liyue-blink-4" : "liora-g01-1";
     material.onBeforeCompile = (s) => {
       Object.assign(s.uniforms, {
         keyDirection: direction,
         keyStrength: strength,
+        lidClosure: this.eyelid,
       });
       s.fragmentShader =
         `uniform vec3 keyDirection;
         uniform float keyStrength;
+        uniform float lidClosure;
         ` +
-        s.fragmentShader.replace(
-          "#include <opaque_fragment>",
-          `
+        s.fragmentShader
+          .replace(
+            "#include <map_fragment>",
+            "#include <map_fragment>\n" + eyelids,
+          )
+          .replace(
+            "#include <opaque_fragment>",
+            `
         float nl = dot(normal, normalize(mat3(viewMatrix) * keyDirection));
         float lit = smoothstep(-.18, .02, nl);
         float mid = smoothstep(.36, .52, nl);
@@ -117,6 +133,7 @@ export class Character {
           // while keeping the existing skin draw and sun direction.
           float face = 1. - smoothstep(.02, .045,abs(vMapUv.y-.32));
           float strand = 1. - smoothstep(.02,.045,abs(vMapUv.y-.45));
+          float fringe = 1. - smoothstep(.015,.026,abs(vMapUv.y-.51));
           vec3 soft = base * mix(vec3(.72,.75,.89),vec3(1.02),.56+.44*lit);
           soft *= mix(vec3(.45,.56,.84),vec3(1.),keyStrength);
           // Hair sweeps reserve a narrow white strip for longitudinal
@@ -131,12 +148,24 @@ export class Character {
           // Limit specular spill on facial planes, especially the nose at grazing angles.
           vec3 skinTone = base * mix(vec3(.88,.83,.86),vec3(1.015),smoothstep(-.5,.35,nl));
           skinTone *= mix(vec3(.45,.56,.84),vec3(1.),keyStrength);
-          outgoingLight=mix(outgoingLight,soft,.63*strand);
+          // The fringe uses a continuous height band across the fans.
+          // Break the glint up along the grain and filter it at distance.
+          float lockRow = (vMapUv.y-.501)*55.56;
+          float glint = lockRow-.395+.015*cos(fiber*9.)+.012*sin(fiber*21.);
+          float comb = fiber*37.+1.8*sin(lockRow*7.+fiber*4.);
+          float detail = 1.-smoothstep(.65,3.,fwidth(comb));
+          float crest = 1.-smoothstep(.014,.046,abs(glint));
+          float shine = .14*crest*(.78+detail*.22*cos(comb));
+          vec3 satin = base*mix(vec3(.79,.78,.90),vec3(1.),smoothstep(-.5,.55,nl));
+          satin += keyStrength*(shine + detail*.024*(sin(comb)+.6*sin(1.72*comb)));
+          satin *= mix(vec3(.45,.56,.84),vec3(1.),keyStrength);
+          outgoingLight=mix(outgoingLight,soft,.81*strand);
+          outgoingLight=mix(outgoingLight,satin,.96*fringe);
           outgoingLight=mix(outgoingLight,skinTone,.95*face);
           if(vMapUv.x>.15)outgoingLight=base*mix(vec3(.54,.64,.9),vec3(1.),keyStrength);
         #endif
         #include <opaque_fragment>`,
-        );
+          );
     };
     m.material = material;
     const line = new T.MeshBasicMaterial({ color: 0x514662, side: T.BackSide });
@@ -157,7 +186,9 @@ export class Character {
       }
       s.vertexShader = s.vertexShader.replace(
         "#include <begin_vertex>",
-        "vec3 transformed = position + normal * .00104;",
+        atlas
+          ? "float radius = (uv.y>.42 && uv.y<.54 && uv.x<.11) ? .00054 : .00104; vec3 transformed = position + normal * radius;"
+          : "vec3 transformed = position + normal * .00104;",
       );
     };
     const outline = new T.SkinnedMesh(m.geometry, line);
@@ -266,8 +297,7 @@ export class Character {
     }
     this.mix.update(dt);
     this.pose.sample();
-    this.bone("eyes").scale.y =
-      0.04 + 0.96 * clamp(Math.abs((t % 3.84) - 2.19) * 12);
+    this.sampleBlink(t);
     const fly = ["glide", "flight", "frost"].includes(action);
     this.spread = damp(this.spread, fly ? 1 : 0.0001, fly ? 14 : 10, dt);
     const travel =

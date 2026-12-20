@@ -653,3 +653,7 @@ or an Android benchmark. Old-map B24 geometry and storage untouched.
 - 保持正面脸宽与眼距，修改后脑、眼窝与外眼角、耳廓和遮挡侧脸的发束。相对本轮中间稿，眼高附近发片的前后跨度从 313.2 降至 276.8 毫米。构建、网格审计、轮廓检查与查看页窄屏测试通过。
 - 三角面含翼剑 162,072，未测安卓真机。仍需核对极端仰角、细碎发丝及眨眼接近闭合时的亮线。没有改游戏输入、技能、地图、存档、B25 或 APK。
 - 最终 Web 场景确认正脸、双侧、斜侧以及正常待机的眨眼与睁眼，记录在同目录 game 和 logs/game.txt。
+
+## C03 · 璃月 R4 发型、刘海和眨眼
+- 接续 53a2857，Web 构建 efff552bda75a70d。恢复入口 tools/rig.mjs、src/animation/blink.ts、src/character.ts 和 tools/liyue/viewer，见[对照视频、近景和测试日志](checks/c03-liyue-r4/README.md)。
+- 眨眼改用上下睑遮挡，眼睛关节保持原比例。23 帧对照、20 至 120 Hz 闭合和复位、网格审计、窄屏查看与构建通过。未在 Android 真机评估密集发束开销，未重跑全图或签发 APK。

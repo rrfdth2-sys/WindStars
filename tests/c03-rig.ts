@@ -8,6 +8,7 @@ import {
 } from "three";
 import { mapRotations } from "../src/animation/clips";
 import { WingRig } from "../src/animation/wings";
+import { blinkClosure } from "../src/animation/blink";
 
 test("upper mask maps rotations without changing the source or importing displacement", () => {
   const actor = new Group();
@@ -69,4 +70,27 @@ test("wing loading increases climb frequency and folds for dive", () => {
     climb.crossings > cruise.crossings && cruise.crossings > dive.crossings,
   );
   assert(dive.fold > cruise.fold && dive.max < cruise.max);
+});
+
+test("blink closes completely even at 20 Hz, opens more slowly and repeats without drift", () => {
+  for (const hz of [20, 30, 60, 120]) {
+    for (const offset of [0, 0.25, 0.5, 0.75]) {
+      let holds = 0,
+        previous = 0;
+      for (let frame = 0; frame < 24 * hz; frame++) {
+        const time = (frame + offset) / hz;
+        const current = blinkClosure(time);
+        assert(current >= 0 && current <= 1);
+        assert(Math.abs(current - blinkClosure(24 + time)) < 1e-10);
+        if (current === 1 && previous < 1) holds++;
+        previous = current;
+      }
+      assert.equal(holds, 6);
+      assert.equal(previous, 0);
+    }
+  }
+  assert.equal(blinkClosure(2.19), 1);
+  assert.equal(blinkClosure(2.4), 0);
+  // Equidistant from the two ends of the closed hold.
+  assert(blinkClosure(2.221 + 0.06) > blinkClosure(2.169 - 0.06));
 });

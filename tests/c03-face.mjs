@@ -33,7 +33,8 @@ for (let i = 0; i < pos.getCount(); i++) {
     Math.abs(x) < 0.094
   )
     skin.push(vertex);
-  else if (Math.abs(v - 0.45) < 0.021) hair.push(vertex);
+  else if (Math.abs(v - 0.45) < 0.021 || Math.abs(v - 0.51) < 0.014)
+    hair.push(vertex);
 }
 const min = (arr, field) => Math.min(...arr.map((p) => p[field]));
 const max = (arr, field) => Math.max(...arr.map((p) => p[field]));

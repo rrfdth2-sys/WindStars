@@ -5,6 +5,8 @@ import { Character } from "../../../src/character";
 const canvas = document.querySelector("canvas")!;
 const status = document.getElementById("status")!;
 const zoom = document.querySelector<HTMLInputElement>("#zoom")!;
+const blink = document.querySelector<HTMLInputElement>("#blink")!;
+const lids = document.querySelector<HTMLButtonElement>("#lids")!;
 const renderer = new T.WebGLRenderer({
   canvas,
   antialias: true,
@@ -59,6 +61,7 @@ function render() {
     .set(Math.sin(yaw + 0.65) * 6, 7, -Math.cos(yaw + 0.65) * 6)
     .add(focus);
   sun.target.position.copy(focus);
+  active?.sampleBlink(2.075 + blink.valueAsNumber / 1000);
   renderer.render(scene, camera);
   document.getElementById("ground")!.hidden =
     span < 2.12 || Math.abs(pitch) > 0.03;
@@ -129,7 +132,7 @@ for (const [i, [id, name, a, x, y, z, d]] of views.entries()) {
     download.href = armed ? "./Liyue.glb" : "./Liyue-Figure.glb";
     download.textContent = armed ? "下载持剑 GLB" : "下载纯角色 GLB";
     document
-      .querySelectorAll("button")
+      .querySelectorAll("nav button")
       .forEach((other) =>
         other.setAttribute("aria-pressed", String(other === b)),
       );
@@ -147,6 +150,15 @@ for (const [i, [id, name, a, x, y, z, d]] of views.entries()) {
   };
   document.getElementById(i < 8 ? "angles" : "details")!.append(b);
 }
+function inspectBlink() {
+  render();
+  lids.textContent = active?.eyeOpening === 0 ? "睁眼" : "闭眼";
+}
+blink.oninput = inspectBlink;
+lids.onclick = () => {
+  blink.value = active?.eyeOpening === 0 ? "0" : "120";
+  inspectBlink();
+};
 zoom.oninput = () => {
   setSpan(2.15 * Math.pow(0.22 / 2.15, Number(zoom.value) / 100));
   render();

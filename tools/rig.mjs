@@ -1022,7 +1022,8 @@ const hair = (t, a) =>
       0.31 * t -
       0.26 * Math.exp(-(((t - 0.44) / 0.075) ** 2)),
   );
-patch(64, 23, (t, a) => {
+patch(72, 24, (t, angle) => {
+  const a = -angle;
   // Round the crown under the parting and cover the temple above
   // the brow. The lower boundary rises at the centre of the forehead.
   const q = t * (1.65 + 0.49 * sin(a));
@@ -1030,10 +1031,19 @@ patch(64, 23, (t, a) => {
   return [
     new V(
       (0.139 + 0.011 * temple) * cos(a) * sin(q),
-      1.662 + 0.157 * cos(q),
+      1.662 +
+        0.157 * cos(q) -
+        0.005 * falloff(cos(a) * sin(q), 0.108) * falloff(q, 0.54),
       0.016 + (0.145 + 0.019 * temple) * sin(a) * sin(q),
     ),
-    mix(silk, shade, 0.33 * t + 0.095 * cos(a * 18)),
+    mix(
+      silk,
+      0x9da6da,
+      0.25 +
+        0.2 * t +
+        0.06 * cos(a * 18) +
+        0.2 * falloff(cos(a) * sin(q), 0.055),
+    ),
     head,
   ];
 });
@@ -1050,9 +1060,14 @@ for (let j = -8; j <= 8; j++) {
   const end = 0.957 + side * 0.055 + 0.047 * alt;
   lock(
     strandWeight,
-    (t, b) => mix(hair(t, b), 0x869dd6, 0.17 + 0.24 * t ** 2 + 0.12 * alt),
+    (t, b) =>
+      mix(
+        hair(t, b),
+        0x869dd6,
+        0.13 + 0.29 * t ** 2 + 0.11 * alt + 0.23 * falloff(t, 0.14),
+      ),
     [
-      [0.042 * x, 1.799, 0.011 + 0.048 * z],
+      [0.034 * x, 1.802, 0.011 + 0.042 * z],
       [0.136 * x, 1.706, 0.012 + 0.131 * z],
       [0.137 * x, 1.536, 0.04 + 0.121 * z],
       [0.15 * x, 1.388, 0.07 + 0.113 * z],
@@ -1072,144 +1087,313 @@ for (let j = -8; j <= 8; j++) {
 // The inner and outer borders of each forelock follow separate curves.
 // One row describes the left/right edges in the frontal study, vertical
 // landmark, and projection in profile. Keep the temple tips clear of the iris.
-function forelock(rows, depth = 0.007) {
+// Project the highlights across the part rather than giving every lock
+// an independent horizontal stripe. The coordinate row follows the sheet.
+function forelock(rows, depth = 0.007, tint = 0) {
   const edge = (col) =>
     new T.CatmullRomCurve3(
       rows.map((r) => new V(-r[col] * fx, faceY(r[2]), -r[3] * 0.001)),
       false,
       "catmullrom",
-      0.42,
+      0.46,
     );
   const left = edge(0),
     right = edge(1);
   let l, r;
-  patch(14, 32, (t, a) => {
+  patch(depth < 0.003 ? 7 : 14, depth < 0.003 ? 17 : 29, (t, a) => {
     if (!a) {
       l = left.getPoint(t);
       r = right.getPoint(t);
     }
     const p = l.clone().lerp(r, 0.5 - 0.5 * cos(a));
     const row = 616 - (p.y - 1.501) / fy;
+    const side = p.x / 0.114;
     p.z +=
-      0.046 * (p.x / 0.114) ** 2 -
-      depth * sin(a) * Math.min(1, l.distanceTo(r) * 45);
-    const dazzle = falloff(
-      row - 380 + 16 * (p.x / 0.11) ** 2 + 3 * sin(7 * a),
-      9,
-    );
+      0.046 * side ** 2 - depth * sin(a) * Math.min(1, l.distanceTo(r) * 60);
+    // Project the root back onto the crown ellipsoid. Both borders
+    // must emerge from the scalp, including at a grazing profile angle.
+    if (row < 356) {
+      const dz = p.z - 0.016,
+        dy = p.y - 1.662;
+      const temple = T.MathUtils.smoothstep(
+        -dz / Math.hypot(p.x, dz),
+        0.08,
+        0.52,
+      );
+      const rho = Math.hypot(
+        p.x / (0.139 + 0.011 * temple),
+        dy / 0.157,
+        dz / (0.145 + 0.019 * temple),
+      );
+      const place =
+        0.972 + 0.068 * T.MathUtils.smoothstep(row, 264, 319) + 0.014 * sin(a);
+      const scale = T.MathUtils.lerp(
+        place / rho,
+        1,
+        T.MathUtils.smoothstep(row, 298, 356),
+      );
+      p.set(p.x * scale, 1.662 + dy * scale, 0.016 + dz * scale);
+    }
+    // A root shadow, a soft midtone and cooler edges group the fine tips.
+    const c = cos(a);
     const shadow =
-      0.23 +
-      0.19 * cos(a) ** 2 +
-      0.25 * T.MathUtils.smoothstep(row, 391, 489) -
-      0.42 * dazzle;
+      0.27 +
+      0.19 * c * c +
+      0.17 * falloff(row - 292, 23) +
+      0.26 * T.MathUtils.smoothstep(row, 401, 487) +
+      tint;
     return [
       p,
-      mix(0xfffdff, 0xa5abde, shadow),
+      mix(0xfffeff, 0x969dd5, shadow),
       head,
-      [0.059 + 0.042 * cos(a), 0.441 + 0.018 * t],
+      [0.059 + 0.042 * c, 0.501 + (0.018 * (row + 23 * side ** 2 - 260)) / 300],
     ];
   });
 }
-forelock([
-  [-12, 10, 273, 35],
-  [-40, 28, 318, 122],
-  [-27, 31, 381, 150],
-  [-19, 23, 451, 160],
-  [-16, 7, 476, 155],
-  [-23, -23, 489, 136],
-]);
+// A tapered S curve on the centre lock and two offset, thinner tips.
 forelock(
   [
-    [-8, 12, 285, 48],
-    [-5, 37, 324, 111],
-    [7, 42, 395, 151],
-    [16, 34, 451, 155],
-    [12, 25, 471, 151],
-    [-1, -1, 485, 139],
+    [-7, 8, 284, 68],
+    [-19, 25, 328, 132],
+    [-27, 27, 384, 155],
+    [-18, 19, 440, 160],
+    [-14, 4, 475, 153],
+    [-21, -21, 489, 138],
   ],
-  0.005,
+  0.007,
 );
 forelock(
   [
-    [-21, 1, 289, 43],
-    [-49, -22, 367, 138],
-    [-39, -21, 432, 157],
-    [-35, -21, 459, 153],
-    [-21, -21, 484, 144],
+    [1, 8, 303, 99],
+    [13, 34, 352, 141],
+    [22, 39, 406, 156],
+    [17, 32, 451, 157],
+    [7, 21, 474, 151],
+    [-6, -6, 486, 138],
   ],
   0.004,
+  0.035,
+);
+forelock(
+  [
+    [-6, 1, 302, 101],
+    [-32, -17, 342, 138],
+    [-42, -25, 407, 155],
+    [-35, -25, 450, 156],
+    [-23, -23, 481, 143],
+  ],
+  0.004,
+  0.035,
+);
+forelock(
+  [
+    [-4, 0, 317, 125],
+    [-21, -13, 372, 155],
+    [-19, -12, 442, 167],
+    [-17, -12, 469, 161],
+    [-23, -23, 486, 147],
+  ],
+  0.0016,
+  -0.055,
 );
 for (const s of [-1, 1]) {
-  const tuft = (rows, depth) =>
+  const tuft = (rows, depth, tint = 0) =>
     forelock(
       rows.map(([l, r, y, d]) => (s < 0 ? [-r, -l, y, d] : [l, r, y, d])),
       depth,
+      tint,
     );
+  // Lift the roots up from the part and sweep the heavier fan towards
+  // the ear. Split the ends without cutting a V into the brow line.
   tuft(
     [
-      [1, 21, 272, 41],
-      [14, 72, 315, 122],
-      [36, 92, 370, 150],
-      [54, 104, 411, 153],
-      [73, 110, 445, 135],
-      [91, 109, 465, 115],
-      [107, 107, 478, 99],
+      [0, 4, 288, 89],
+      [9, 52, 290, 101],
+      [25, 85, 336, 137],
+      [43, 100, 393, 151],
+      [71, 111, 439, 137],
+      [91, 109, 465, 114],
+      [105, 105, 481, 98],
     ],
     0.007,
   );
   tuft(
     [
-      [15, 39, 299, 78],
-      [27, 56, 350, 140],
-      [39, 53, 403, 157],
-      [55, 60, 443, 152],
-      [71, 71, 469, 143],
+      [5, 16, 308, 106],
+      [20, 48, 347, 142],
+      [36, 59, 403, 155],
+      [48, 56, 439, 152],
+      [65, 65, 463 + (s > 0 ? 4 : -2), 141],
     ],
-    0.003,
+    0.0038,
+    0.01,
   );
   tuft(
     [
-      [8, 34, 282, 48],
-      [45, 87, 324, 107],
-      [72, 115, 384, 143],
-      [104, 133, 444, 111],
-      [109, 128, 495, 95],
-      [98, 115, 521, 95],
-      [73, 73, 543, 97],
+      [12, 19, 321, 121],
+      [35, 43, 371, 160],
+      [49, 55, 419, 158],
+      [69, 72, 448, 152],
+      [90, 90, 475, 132],
+    ],
+    0.0018,
+    -0.06,
+  );
+  tuft(
+    [
+      [8, 35, 278, 53],
+      [43, 93, 313, 114],
+      [77, 123, 384, 151],
+      [98, 136, 444, 117],
+      [109, 131, 490, 96],
+      [97, 117, 521, 96],
+      [72, 72, 544, 97],
     ],
     0.008,
   );
   tuft(
     [
-      [21, 54, 300, 72],
-      [76, 121, 381, 133],
-      [113, 135, 457, 102],
-      [116, 132, 505, 95],
-      [99, 99, 525, 94],
+      [18, 46, 285, 64],
+      [74, 114, 359, 131],
+      [112, 138, 451, 106],
+      [118, 132, 497, 95],
+      [97, 97, 536, 100],
     ],
     0.004,
+    0.045,
   );
-  for (let k = 0; k < 3; k++) {
-    const a = 0.013 * k;
+  tuft(
+    [
+      [81, 86, 369, 150],
+      [99, 104, 433, 140],
+      [110, 116, 490, 107],
+      [100, 105, 520, 106],
+      [84, 84, 534, 104],
+    ],
+    0.0015,
+    -0.09,
+  );
+  // The hairline folds into a shallow M at the part. The short outer
+  // ribbons sit just above the crown rather than converging into a pole.
+  tuft(
+    [
+      [0, 1, 267, -7],
+      [4, 45, 269, 15],
+      [31, 78, 280, 34],
+      [81, 109, 305, 72],
+      [129, 129, 362, 82],
+    ],
+    0.005,
+    0.075,
+  );
+  tuft(
+    [
+      [0, 2, 294, 94],
+      [18, 39, 284, 103],
+      [48, 70, 301, 124],
+      [77, 88, 343, 143],
+      [90, 90, 390, 154],
+    ],
+    0.003,
+    -0.045,
+  );
+  // Layer the cheek locks. Their ends carry only a fraction of the
+  // existing mane sway; roots and the short fringe stay fixed to the head.
+  const sideLock = (curve, r, flat, shadeBias, lag, steps = 21) => {
     lock(
-      head,
-      (t, b) => mix(hair(t, b), shade, 0.12 * k),
-      [
-        [s * 0.052, 1.792, -0.039],
-        [s * (0.108 + a), 1.708, -0.074 + a],
-        [s * (0.119 + 0.7 * a), 1.593, -0.043 + 0.57 * a],
-        [s * (0.114 + a), 1.489, -0.066 + 1.15 * a],
-        [s * (0.087 + a * 1.76), 1.411, -0.108 + a * 1.8],
-        [s * (0.049 + a * 2.1), 1.382 + 0.013 * k, -0.126 + 0.026 * k],
-      ],
-      k === 2 ? 0.013 : 0.023,
-      0.49,
-      [s * 0.49, 0, 1],
-      (t) => (0.46 + 0.68 * sin(PI * t)) * (1 - t ** 4),
-      12,
-      21,
+      (t) => [head, "mane", lag * T.MathUtils.smoothstep(t, 0.37, 1)],
+      (t, b) => mix(hair(t, b), 0x8791cc, shadeBias + 0.07 * cos(3 * b)),
+      curve.map(([x, y, z]) => [s * x, y, z]),
+      r,
+      flat,
+      [s * 0.51, 0, 1],
+      (t) => (0.48 + 0.67 * sin(t * 2.74)) * (1 - t ** 3.3),
+      r > 0.012 ? 12 : 7,
+      steps,
     );
-  }
+  };
+  sideLock(
+    [
+      [0.059, 1.795, -0.035],
+      [0.111, 1.708, -0.075],
+      [0.12, 1.618, -0.046],
+      [0.119, 1.533, -0.058],
+      [0.11, 1.473, -0.101],
+      [0.083, 1.434, -0.126],
+    ],
+    0.019,
+    0.51,
+    0.03,
+    0.045,
+  );
+  sideLock(
+    [
+      [0.082, 1.753, -0.022],
+      [0.126, 1.68, -0.038],
+      [0.131, 1.594, -0.034],
+      [0.136, 1.486, -0.046],
+      [0.117, 1.409, -0.105],
+      [0.078, 1.384, -0.129],
+      [0.044, 1.386, -0.124],
+    ],
+    0.022,
+    0.49,
+    0.05,
+    0.095,
+  );
+  sideLock(
+    [
+      [0.107, 1.707, -0.022],
+      [0.14, 1.612, -0.026],
+      [0.151, 1.5, -0.03],
+      [0.155, 1.427, -0.067],
+      [0.133, 1.357, -0.084],
+      [0.096, 1.299, -0.126],
+    ],
+    0.016,
+    0.53,
+    0.135,
+    0.15,
+  );
+  sideLock(
+    [
+      [0.114, 1.684, -0.059],
+      [0.116, 1.595, -0.054],
+      [0.11, 1.514, -0.076],
+      [0.094, 1.458, -0.112],
+      [0.069, 1.427, -0.115],
+    ],
+    0.003,
+    0.48,
+    0.07,
+    0.055,
+  );
+  sideLock(
+    [
+      [0.137, 1.601, -0.018],
+      [0.152, 1.501, -0.045],
+      [0.146, 1.419, -0.083],
+      [0.118, 1.364, -0.119],
+      [0.085, 1.346, -0.117],
+    ],
+    0.006,
+    0.56,
+    0.07,
+    0.11,
+  );
+  sideLock(
+    [
+      [0.142, 1.588, -0.02],
+      [0.16, 1.494, -0.029],
+      [0.168, 1.402, -0.062],
+      [0.144, 1.322, -0.089],
+      [0.142, 1.283, -0.08],
+    ],
+    0.0026,
+    0.6,
+    0.18,
+    0.18,
+  );
   // Short locks behind the lobe frame the jaw and cover the nape.
   lock(
     head,

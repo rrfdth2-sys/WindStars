@@ -97,7 +97,7 @@ await withBrowser(
           {
             ...stepQA(0),
             pose: hero.poseState,
-            eyeOpening: hero.bone("eyes").scale.y,
+            eyeOpening: hero.eyeOpening,
             calls: renderer.info.render.calls,
             triangles: renderer.info.render.triangles,
             hold: game.hold,
@@ -127,16 +127,16 @@ await withBrowser(
       await shot("opposite", [0.615, 1.68, 0, 1.68]);
       // Observe a real blink without setting the joint or the game clock.
       await page.evaluate(() => {
-        for (let i = 0; i < 245; i++) {
+        for (let i = 0; i < 340; i++) {
           stepQA(1);
-          if (debug.hero.bone("eyes").scale.y < 0.41) return;
+          if (debug.hero.eyeOpening === 0) return;
         }
-        throw Error("No blink in one cycle");
+        throw Error("No blink within 5.6 seconds");
       });
       await shot("blink", front);
-      await run(7);
+      await run(16);
       await shot("open", front);
-      assert(data.blink.eyeOpening < 0.26 && data.open.eyeOpening > 0.99);
+      assert(data.blink.eyeOpening === 0 && data.open.eyeOpening > 0.99);
       writeFileSync(out + "/samples.json", JSON.stringify(data, null, 2));
       console.log(
         "PASS idle face views and blink",

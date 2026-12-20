@@ -1,3 +1,4 @@
+import assert from "node:assert/strict";
 import { withBrowser } from "./browser.mjs";
 import { mkdirSync, writeFileSync } from "node:fs";
 const out = process.env.OUT || "v03-shots/liyue";
@@ -224,11 +225,44 @@ await withBrowser(async (page) => {
       return r.domElement.toDataURL("image/png");
     };
     window.game = game;
+    // Inspect both rendered eye regions independently in the fixed
+    // 624 x 448 close-up. A pose flag alone cannot detect iris leakage.
+    window.eyeInfo = () => ({
+      regions: [198, 360].map((left) => {
+        const gl = r.getContext(),
+          pixels = new Uint8Array(66 * 86 * 4);
+        gl.readPixels(
+          left,
+          448 - 303,
+          66,
+          86,
+          gl.RGBA,
+          gl.UNSIGNED_BYTE,
+          pixels,
+        );
+        let blue = 0,
+          ink = 0;
+        for (let n = 0; n < pixels.length; n += 4) {
+          const [red, green, blueChannel] = [
+            pixels[n],
+            pixels[n + 1],
+            pixels[n + 2],
+          ];
+          if (blueChannel > 100 && blueChannel - red > 46 && green - red > 30)
+            blue++;
+          if (red < 85 && green < 65 && blueChannel < 78) ink++;
+        }
+        return { blue, ink };
+      }),
+      time: game.time,
+      opening: hero.eyeOpening,
+      scale: hero.bone("eyes").scale.y,
+    });
   }, !!process.env.BASELINE);
   if (!process.env.BASELINE) {
     const relaxed = await page.evaluate(() => measure());
     console.log("Resting fingers by stowed handle", relaxed);
-    if (Object.values(relaxed).some(r=>r < .019))
+    if (Object.values(relaxed).some((r) => r < 0.019))
       throw Error("Relaxed hand inside stowed grip");
   }
   async function snap(name, ...args) {
@@ -237,6 +271,51 @@ await withBrowser(async (page) => {
       out + "/" + name + ".png",
       Buffer.from(data.split(",")[1], "base64"),
     );
+  }
+  if (process.env.BLINK) {
+    await page.evaluate(() => advance(77));
+    const samples = [];
+    for (let i = 0; i <= 22; i++) {
+      await snap(
+        "frame" + String(i).padStart(2, "0"),
+        0,
+        1.638,
+        0.258,
+        624,
+        448,
+      );
+      const row = await page.evaluate(() => eyeInfo());
+      samples.push(row);
+      console.log(
+        i,
+        row.time.toFixed(3),
+        row.opening.toFixed(3),
+        row.scale.toFixed(3),
+      );
+      await page.evaluate(() => advance(1));
+    }
+    writeFileSync(out + "/blink.json", JSON.stringify(samples, null, 2));
+    const shut = samples.filter((row) => row.opening === 0);
+    assert(shut.length >= 3, "missed full closure");
+    assert(
+      samples.every((row) => row.scale === 1),
+      "blink scaled the eye patch",
+    );
+    for (const row of [samples[0], samples.at(-1)]) {
+      assert.equal(row.opening, 1);
+      for (const region of row.regions)
+        assert(region.blue > 300, "iris missing");
+    }
+    for (const row of shut)
+      for (const region of row.regions) {
+        assert.equal(region.blue, 0, "iris visible through closed lid");
+        assert(region.ink > 80, "missing lash line");
+      }
+    console.log(
+      "PASS 23 game poses, fixed eye scale, no cyan leakage at closure",
+      shut[0].regions,
+    );
+    return;
   }
   const a = Math.PI;
   for (const [name, angle] of [

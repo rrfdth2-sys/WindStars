@@ -52,6 +52,39 @@ try {
     );
     console.log(id);
   }
+  await page.click("#eyes");
+  const bitmap = () =>
+    page.locator("canvas").evaluate((c) => c.toDataURL("image/png"));
+  const opened = await bitmap();
+  await page.locator("#blink").fill("47");
+  const half = await bitmap();
+  await page.click("#lids");
+  const shut = await bitmap();
+  assert.notEqual(opened, half);
+  assert.notEqual(half, shut);
+  for (const [label, data] of [
+    ["half", half],
+    ["shut", shut],
+  ]) {
+    writeFileSync(
+      out + "/" + label + ".png",
+      Buffer.from(data.split(",")[1], "base64"),
+    );
+  }
+  await page.click("#profile");
+  const profile = await bitmap();
+  writeFileSync(
+    out + "/profileShut.png",
+    Buffer.from(profile.split(",")[1], "base64"),
+  );
+  await page.click("#lids");
+  await page.click("#eyes");
+  assert.equal(
+    (await bitmap()) === opened,
+    true,
+    "lid reset differs from open pose",
+  );
+  console.log("PASS blink scrub, closure, profile and reset");
   await page.setViewportSize({ width: 390, height: 844 });
   await page.tap("#front");
   await page.screenshot({ path: out + "/mobile.png" });
