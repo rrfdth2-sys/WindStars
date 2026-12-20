@@ -277,6 +277,21 @@ await withBrowser(async (page) => {
         feet: [-1, 1].map((s) => point("foot" + s)),
       };
     };
+    window.measureCombo = () => {
+      const world = (node, y = 0) =>
+        node
+          .localToWorld(new T.Vector3(0, y, 0))
+          .sub(game.p)
+          .toArray();
+      return {
+        ...measureGait(),
+        age: game.motion.age,
+        strike: game.strike,
+        hand: world(hero.bone("hand1")),
+        blade: world(blade, 1.085),
+        wrist: hero.bone("hand1").quaternion.angleTo(new T.Quaternion()),
+      };
+    };
     window.jointCount = skeleton.bones.length;
     window.kneeSample = () =>
       [-1, 1].flatMap((s) =>
@@ -329,6 +344,41 @@ await withBrowser(async (page) => {
       out + "/" + name + ".png",
       Buffer.from(data.split(",")[1], "base64"),
     );
+  }
+  if (process.env.COMBO) {
+    await page.evaluate(() => prepareLane());
+    const rows = [];
+    const sample = process.env.COMBO === "sample";
+    for (let frame = 0; frame < 52; frame++) {
+      const ticks = await page.evaluate((frame) => {
+        return Array.from({ length: 3 }, (_, i) => {
+          if ([6, 29, 54, 81].includes(frame * 3 + i)) {
+            game.press("down");
+            game.press("up");
+          }
+          advance(1);
+          return measureCombo();
+        });
+      }, frame);
+      rows.push(...ticks);
+      if (!sample)
+        await snap(
+          "combo" + String(frame).padStart(2, "0"),
+          1.12,
+          1.365,
+          3.1,
+          640,
+          432,
+        );
+    }
+    writeFileSync(out + "/combo.json", JSON.stringify(rows));
+    const states = [...new Set(rows.map((r) => r.action))];
+    assert.deepEqual(
+      states.filter((a) => a.startsWith("slash")),
+      ["slash1", "slash2", "slash3", "slash4"],
+    );
+    console.log("PASS 156 combat ticks", states);
+    return;
   }
   if (process.env.GAIT) {
     await page.evaluate(() => prepareLane());

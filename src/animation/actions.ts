@@ -1,3 +1,4 @@
+import { SwordSteps } from "./swordSteps";
 import { graspAxis } from "./sword";
 import type {Physics} from "../physics";
 import {Euler,Quaternion,Vector3,MathUtils} from "three";
@@ -12,23 +13,49 @@ type Key=[t:number, hips:number,chest:number,lean:number,sink:number,shift:numbe
  shoulder:number,reach:number,open:number,elbow:number,free:number,az:number,el:number];
 const ready:Key=[0,-.09,-.1,-.08,.03,.01,.43,-.04,.23,.57,.13,-.49,-.41];
 const wind:Key=[0,-.32,-.45,-.08,.09,.06,.93,-.56,.48,.72,.74,-1.92,.43];
-const sweep:Key=[0,.06,.21,-.24,.107,-.04,1.36,.25,.14,.23,-.41,-.06,.08];
 const across:Key=[0,.33,.61,-.16,.074,-.065,1.21,.6,.18,.53,-.73,1.57,.09];
 const high:Key=[0,-.22,-.26,-.015,.051,.049,2.03,.16,.34,.81,.47,-.57,1.68];
-const low:Key=[0,.21,.3,-.34,.151,-.048,.91,.15,.22,.27,-.55,.58,-.56];
-const finish:Key=[0,-.18,-.26,-.11,.071,.026,.69,-.13,.29,.71,.35,-.95,-.28];
 const at=(t:number,k:Key):Key=>[t,...k.slice(1)] as Key;
+// Strike poses lead contact slightly to allow for the hand's follow-through.
+// A linked cut picks up the outgoing blade rather than revisiting ready.
+const inside:Key=[0,.44,.66,-.2,.148,.042,1.28,.6,.24,.55,-.92,1.81,.13];
+const rising:Key=[0,-.39,-.55,.07,.078,-.044,1.87,-.42,.49,.34,.87,-1.54,1.11];
+const cleave:Key=[0,.32,.42,-.49,.217,.053,.94,.13,.25,.29,-.97,.69,-.48];
 const tracks:Record<string,Key[]>={
- slash1:[ready,at(.125,wind),at(.215,sweep),at(.315,across),
- [.46,.25,.33,-.11,.057,-.03,.99,.63,.18,.72,-.24,1.18,.22]],
- slash2:[at(0,across),[.092,.24,.47,-.21,.128,-.055,.89,.76,.15,.89,-.2,1.49,-.52],
- [.205,-.11,.03,-.18,.084,.02,1.34,.19,.12,.31,.31,.12,.08],
- [.333,-.31,-.49,.024,.052,.06,1.7,-.49,.45,.36,.67,-1.53,.98],
- [.50,-.24,-.34,-.024,.066,.034,1.39,-.23,.4,.64,.43,-1.11,.71]],
- slash3:[at(0,wind),at(.14,high),[.238,.06,.12,-.28,.106,-.032,1.47,.26,.14,.18,-.29,.12,.15],at(.338,low),at(.54,finish)],
- slash4:[at(0,finish),[.108,.23,.27,-.22,.138,-.06,.89,.74,.16,1.02,-.4,1.4,-.18],
- [.26,-.23,-.33,-.18,.085,.035,1.06,-.6,.48,.54,.21,-1.59,.15],
- [.408,.04,.08,-.23,.12,-.04,1.33,.31,.16,.21,-.5,.03,.02],at(.513,across),at(.71,ready)],
+ // Open to the right, drive the right shoulder past the hip, wrap left.
+ slash1:[ready,
+ [.091,-.38,-.54,-.12,.137,-.056,.91,-.71,.64,.88,.97,-2.19,.51],
+ [.143,-.13,-.45,-.21,.129,-.025,1.18,-.49,.48,.48,.68,-1.57,.35],
+ [.195,.14,.13,-.36,.19,.052,1.48,.26,.16,.18,-.56,-.04,.1],
+ at(.304,inside),
+ [.377,.35,.5,-.16,.118,.006,1.06,.67,.22,.78,-.51,1.55,-.12],
+ at(.46,ready)],
+ // Drop the point, transfer to the left foot, cut diagonally up and out.
+ slash2:[inside,
+ [.086,.37,.58,-.35,.184,.052,.78,.78,.19,.93,-.62,1.69,-.63],
+ [.153,.03,.4,-.38,.18,.005,1.18,.53,.14,.54,-.08,.88,-.39],
+ [.202,-.14,.06,-.27,.163,-.058,1.48,.25,.13,.18,.31,.03,.07],
+ at(.321,rising),
+ [.409,-.31,-.4,.01,.09,-.022,1.94,-.22,.39,.59,.75,-1.09,1.32],
+ at(.5,ready)],
+ // Hoist through the previous diagonal, then fold over the front knee.
+ slash3:[rising,
+ [.109,-.33,-.41,.083,.075,-.058,2.23,-.08,.47,.96,.98,-.66,1.99],
+ [.17,-.09,-.28,-.07,.104,-.018,2.17,.08,.29,.59,.66,-.42,1.66],
+ [.231,.16,.15,-.42,.192,.056,1.52,.24,.12,.17,-.48,.12,.18],
+ at(.321,cleave),
+ [.415,.25,.29,-.35,.169,.015,.85,.31,.21,.57,-.61,.94,-.33],
+ at(.54,ready)],
+ // Gather, pivot on the left, then plant before the wide finishing cut.
+ slash4:[cleave,
+ [.087,.38,.51,-.29,.193,-.052,.96,.76,.18,1.04,-.49,1.61,-.23],
+ [.192,-.12,-.24,-.12,.091,-.066,1.19,-.18,.58,.9,.63,-.84,.55],
+ [.298,-.39,-.53,-.14,.088,-.048,1.31,-.66,.57,.46,.79,-1.99,.57],
+ [.354,-.1,-.39,-.27,.152,.004,1.37,-.32,.4,.28,.35,-1.27,.31],
+ [.401,.16,.17,-.44,.226,.078,1.55,.31,.18,.17,-.74,.11,.07],
+ [.508,.48,.74,-.31,.188,.054,1.27,.67,.29,.35,-1.06,1.96,-.14],
+ [.594,.36,.55,-.22,.133,-.009,.99,.62,.26,.67,-.73,1.72,-.29],
+ at(.71,ready)],
  charge:[ready,at(.22,wind),[.44,-.44,-.55,-.22,.165,.065,1.16,-.65,.5,1.0,.7,-1.52,.48],
   [.74,-.42,-.55,-.23,.178,.067,1.14,-.62,.48,.97,.7,-1.50,.49]],
  heavy:[[0,-.42,-.55,-.23,.172,.067,1.14,-.62,.48,.97,.7,-1.50,.49],
@@ -59,6 +86,7 @@ function interpolate(track:Key[],t:number,out:Key){
 }
 
 export class ActionPose{
+ readonly steps = new SwordSteps();
  private value:Key=[...ready];
  private next:Key=[...ready];
  private rot=new Quaternion();
@@ -78,19 +106,20 @@ export class ActionPose{
   const reach=phys.ray(this.centre,this.direction,1.15);
   const close=ease((1.15-reach)/.48);
   this.close=Math.max(close,MathUtils.damp(this.close,close,18,dt));
+  this.steps.update(action,t,1-this.close);
   const fade=track?1:0;
   if(track)interpolate(track,t,this.next);
   else for(let i=1;i<ready.length;i++)this.next[i]=ready[i];
   const u=1-Math.exp(-dt*(fade?48:12));
   for(let i=1;i<ready.length;i++)this.value[i]=MathUtils.lerp(this.value[i],this.next[i],u);
   this.weight=ease(m.draw);
-  const turn=action==="slash4"?ease((t-.075)/.36):0;
+  const turn=action==="slash4"?ease((t-.094)/.31):0;
   this.spin=turn*PI*2;
   this.pivot=Math.sin(PI*turn);
   this.hip=this.value[1]*this.weight;
   this.sink=this.value[4]*this.weight;
   this.shift=this.value[5]*this.weight;
-  this.step=(action==="slash2"?-1:1)*this.weight*(track&&!/^plunge|charge/.test(action)?Math.sin(PI*clamp(t/track.at(-1)![0])):.0);
+  this.step=action==="heavy"?this.weight*Math.sin(PI*clamp(t/tracks.heavy.at(-1)![0])):0;
  }
  apply(r:Pose){
   const w=this.weight;

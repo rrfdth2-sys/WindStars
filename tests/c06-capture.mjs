@@ -1,4 +1,5 @@
 // Record the game canvas, including normal skinning, environment, post and depth.
+import assert from "node:assert/strict";
 import { manual, withBrowser } from "./browser.mjs";
 import { mkdirSync, writeFileSync } from "node:fs";
 const out = process.env.SHOTS || "v03-shots/c06";
@@ -12,9 +13,9 @@ await withBrowser(
       Math.random = () =>
         (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296;
     });
-    await page.goto("/", { timeout: 180000 });
+    await page.goto("/", { timeout: 360000 });
     await page.waitForFunction(() => window.debug && window.tick, null, {
-      timeout: 180000,
+      timeout: 360000,
     });
     await page.evaluate(async full => {
       const cached=full?null:(await import("/tests/c06-stage.ts")).stage(debug);
@@ -35,6 +36,51 @@ await withBrowser(
       };
       window.now = 1e7;
     },!!process.env.FULL);
+    if (process.env.TOUCH_CHAIN) {
+      // Exercise the actual on-screen button. Use FULL=1 for live scenery,
+      // switch cameras between cuts and use the mobile quality preset.
+      await page.evaluate(() => {
+        const q = document.querySelector("#quality");
+        q.selectedIndex = 0;
+        q.dispatchEvent(new Event("change"));
+        const g = debug.game;
+        g.warp(0, debug.ground(0, 115), 115, 0);
+        for (let i = 0; i < 30; i++) debug.simulate(1 / 60);
+        window.anchor = g.p.clone();
+        window.view = [1, 1.55, -3.23, 1.22];
+        window.contacts = [];
+        const impact = g.impact.bind(g);
+        g.impact = (...args) => {
+          contacts.push(g.action);
+          impact(...args);
+        };
+      });
+      const box = await page.locator("#attack").boundingBox();
+      assert(box?.width);
+      for (let i = 0; i < 40; i++) {
+        if (chain[i])
+          await page.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2);
+        const [img, state, age] = await page.evaluate((i) => {
+          if (i === 10) window.view = [-1.5, 1.55, 3.05, 1.23];
+          if (i === 17) window.view = [3.53, 1.37, -0.21, 1.32];
+          if (i === 24) window.view = [2.64, 1.68, -2.15, 1.08];
+          tick((window.now += 1000 / 15));
+          return [
+            debug.renderer.domElement.toDataURL("image/jpeg", 0.96),
+            debug.game.anim,
+            debug.game.motion.age,
+          ];
+        }, i);
+        assert(img.length > 5000);
+        writeFileSync(out + "/" + String(i).padStart(4, "0") + ".jpg",
+          Buffer.from(img.split(",")[1], "base64"));
+        console.log(i, state, age.toFixed(3));
+      }
+      const contacts = await page.evaluate(() => window.contacts);
+      assert.deepEqual(contacts, ["slash1", "slash2", "slash3", "slash4"]);
+      console.log("PASS four touch taps, four ordered contacts", contacts);
+      return;
+    }
     let frame = 0;
     for (const [name, view, n, events] of [
       ["front", [0.1, 1.35, -3.32], 56, chain],

@@ -209,5 +209,45 @@ await withBrowser(async (page) => {
     reset(12);phys.box(12,161,21.27,4,3,.3);phys.world.updateSceneQueries();
     tap();let near=Infinity;run(32,zero,1,({tip})=>{near=Math.min(near,tip.z)});
     await check(near>=21.42&&g.p.z>21.9,"wall tuck / capsule and centreline",near);
+    // Fixed footwork fixtures away from the existing combat and wall lanes.
+    // The only change in height under the player comes from the real floor.
+    const ramp = phys.box(-14, 160.78, 8, 5, 0.4, 9);
+    ramp.setRotation({ x: Math.sin(0.1), y: 0, z: 0, w: Math.cos(0.1) });
+    phys.box(-6, 160.055, 6.67, 4, 0.11, 2);
+    phys.world.updateSceneQueries();
+    for (const [name, x, y, z] of [
+      ["ramp", -14, 161, 8],
+      ["step", -6, 160, 8],
+      ["wall", 12, 160, 22],
+    ]) {
+      reset(x, y, z);
+      const start = g.p.clone();
+      const firstContact = contacts.length;
+      let minToe = Infinity;
+      let lowPose;
+      let maxToe = -Infinity;
+      let worstBend = 0;
+      for (let i = 0; i < 150; i++) {
+        if ([0, 23, 48, 75].includes(i)) tap();
+        run(1, zero, 1, () => {
+          for (const s of [-1, 1]) {
+            const toe = pos(hero.bone("foot" + s), 0, -0.164, -0.158);
+            const clearance = toe.y - phys.surface(toe.x, g.p.y, toe.z);
+            if (clearance < minToe) {
+              minToe = clearance;
+              lowPose = [g.anim, g.motion.age, s, hero.bone("foot" + s).rotation.x];
+            }
+            maxToe = Math.max(maxToe, clearance);
+            worstBend = Math.max(worstBend, -hero.bone("calf" + s).rotation.x);
+          }
+        });
+      }
+      const drift = Math.hypot(g.p.x - start.x, g.p.z - start.z);
+      await check(
+        contacts.slice(firstContact).join() === "1,2,3,4" &&
+        !g.air && drift < 0.04 && worstBend <= 2.041 && minToe > -0.005 && maxToe < 0.35,
+        "grounded chain / " + name, { drift, worstBend, minToe, maxToe, lowPose },
+      );
+    }
   });
 });

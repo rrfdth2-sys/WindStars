@@ -6,8 +6,11 @@ import type { MotionSample } from "./motion";
 import { ease, Pose, sides } from "./pose";
 
 const up = new Vector3(0, 1, 0);
+const forwardAxis = new Vector3(0, 0, 1);
+const hinge = new Vector3(1, 0, 0);
 export class GroundPose {
   private counter = new Quaternion();
+  private alignment = new Quaternion();
   private pins = new Map<number, Vector3>();
   private support?: Physics["support"];
   private sink = 0;
@@ -78,6 +81,8 @@ export class GroundPose {
       (ordinary || /^(slash[1-4]|heavy|charge|plungeLand)$/.test(action)) &&
       grounded;
     const combat = pose.weight > 0;
+    const cutting = combat && action.startsWith("slash");
+    const steps = pose.steps;
     if (combat) rig.rotate("pelvis", 1, 0, pose.spin + pose.hip);
     const base = root.position,
       yaw = root.rotation.y + pose.spin;
@@ -286,6 +291,10 @@ export class GroundPose {
       w,
     );
     if (combat) pelvis.position.z -= pose.shift * sin(pose.spin);
+    if (cutting) {
+      pelvis.position.x -= steps.advance * sin(pose.spin);
+      pelvis.position.z -= steps.advance * cos(pose.spin);
+    }
     const forward = new Vector3(-sin(yaw), 0, -cos(yaw));
     const right = new Vector3(cos(yaw), 0, -sin(yaw));
     const floor = (p: Vector3) =>
@@ -303,7 +312,8 @@ export class GroundPose {
         drive *
         ease((u / m.contact - 0.43) / (0.61 + 0.14 * speed)) *
         (1 - ease(swing / 0.29));
-      const rollOff = push * (0.52 + 0.13 * speed);
+      const step = s > 0 ? steps.right : steps.left;
+      const rollOff = cutting ? step.roll : push * (0.52 + 0.13 * speed);
       const toeReach = 0.158;
       const rise =
         toeReach * sin(rollOff) - rig.ankleHeight * (1 - cos(rollOff));
@@ -318,7 +328,14 @@ export class GroundPose {
           rig.get("thigh" + s).position.x + s * (0.012 + 0.034 * brake),
         )
         .addScaledVector(forward, along * move);
-      if (combat) {
+      if (cutting) {
+        // Bring the support ankle to the spin axis. Sweep the free foot
+        // clear of the ground, then plant it before the strike.
+        point.addScaledVector(forward, step.reach - along * move);
+        point.addScaledVector(right, s * 0.064 * pose.weight);
+        if (steps.pivot && s < 0) point.lerp(base, steps.pivot);
+        if (s > 0) point.addScaledVector(right, steps.sweep);
+      } else if (combat) {
         point.addScaledVector(forward, s * pose.step * 0.155);
         point.addScaledVector(right, s * 0.055 * pose.weight);
       }
@@ -344,7 +361,7 @@ export class GroundPose {
         valid && Math.abs(toe - ground) < 0.14
           ? clamp(Math.atan((toe - ground) / 0.15), -0.4, 0.4)
           : 0;
-      const arc = sin(PI * swing);
+      const arc = cutting ? 0 : sin(PI * swing);
       const lift =
         arc *
         move *
@@ -353,7 +370,7 @@ export class GroundPose {
           0.1 * clamp(m.depth * 3)) *
         (1 + (gait ? 0.19 + 0.24 * run : 0.4) * cos(PI * swing)) *
         (1 - 0.41 * drive * (1 - ease(swing / 0.35)));
-      const pivotLift = 0.116 * pose.pivot * Math.max(0, s * sin(pose.spin));
+      const pivotLift = cutting ? step.lift : 0;
       const supportHeight = MathUtils.lerp(ground, base.y, arc * move);
       const sole = rig.ankleHeight / cos(slope * (1 - arc));
       point.y =
@@ -441,39 +458,74 @@ export class GroundPose {
       );
       const thigh = rig.get("thigh" + s);
       const v = point.sub(thigh.getWorldPosition(new Vector3()));
-      const z = v.dot(forward),
-        lateral = v.dot(right);
+      let z = v.dot(forward);
+      const lateral = v.dot(right);
       // Analytical sagittal IK with lateral hip correction. Bind axes include
       // the model's slight forward knee bend. Keep the knee on the front pole.
       const upper = rig.get("calf" + s).position;
       const lower = rig.get("foot" + s).position;
-      const a = upper.length(),
-        b = lower.length();
+      // A wide lunge is not sagittal. Tilt the entire hinge plane towards
+      // the ankle before flexing the knee, accounting for the rig's small
+      // lateral bind offset. Keep the locomotion solver unchanged.
+      const offset = cutting ? upper.x + lower.x : 0;
+      const a = cutting ? Math.hypot(upper.y, upper.z) : upper.length(),
+        b = cutting ? Math.hypot(lower.y, lower.z) : lower.length();
       const thighBind = Math.atan2(-upper.z, -upper.y);
       const shinBind = Math.atan2(-lower.z, -lower.y);
-      const dist = clamp(v.length(), 0.39, a + b - 0.0002);
-      const knee = Math.acos(
-        clamp((dist * dist - a * a - b * b) / (2 * a * b), -1, 1),
-      );
-      const hip = clamp(
-        Math.atan2(z, -v.y) +
-          Math.asin(clamp((b * sin(knee)) / dist, -1, 1)) -
-          thighBind,
-        -0.86,
-        1.64,
-      );
-      const bend = clamp(
-        thighBind - shinBind - knee,
-        -2.04,
-        thighBind - shinBind,
-      );
+      let cant = 0,
+        hip = 0,
+        bend = 0;
+      let bootPitch = slope - rollOff;
+      for (let pass = 0; ; pass++) {
+        const down = cutting
+          ? Math.sqrt(Math.max(0, v.y ** 2 + lateral ** 2 - offset ** 2))
+          : -v.y;
+        cant = cutting
+          ? clamp(
+              Math.atan2(lateral, -v.y) - Math.atan2(offset, down),
+              -0.38,
+              0.38,
+            )
+          : 0;
+        const dist = clamp(
+          cutting ? Math.hypot(z, down) : v.length(),
+          0.39,
+          a + b - 0.0002,
+        );
+        const knee = Math.acos(
+          clamp((dist * dist - a * a - b * b) / (2 * a * b), -1, 1),
+        );
+        hip = clamp(
+          Math.atan2(z, down) +
+            Math.asin(clamp((b * sin(knee)) / dist, -1, 1)) -
+            thighBind,
+          -0.86,
+          1.64,
+        );
+        bend = clamp(thighBind - shinBind - knee, -2.04, thighBind - shinBind);
+        // At the dorsiflexion limit, pivot the heel around the toe
+        // instead of clipping the toe through a rising slope. Only retry
+        // constrained sword poses, without extra scene queries.
+        const excess = bootPitch - hip - bend - 0.67;
+        if (!cutting || excess <= 0.0001 || pass === 2) break;
+        const pitch = bootPitch - excess;
+        const ds = sin(bootPitch) - sin(pitch);
+        const dc = cos(bootPitch) - cos(pitch);
+        v.y += 0.158 * ds - rig.ankleHeight * dc;
+        z += 0.158 * dc + rig.ankleHeight * ds;
+        bootPitch = pitch;
+      }
       rig.rotate(
         "thigh" + s,
         w,
         hip,
         0,
-        clamp(Math.atan2(lateral, -v.y), -0.22, 0.22),
+        cutting ? 0 : clamp(Math.atan2(lateral, -v.y), -0.22, 0.22),
       );
+      if (cutting)
+        thigh.quaternion.premultiply(
+          this.alignment.setFromAxisAngle(forwardAxis, cant * w),
+        );
       // IK is solved in the travel frame. Remove the visual hip rotation
       // from the leg chain so pinned feet do not orbit with the pelvis.
       if (gait)
@@ -489,10 +541,9 @@ export class GroundPose {
         "foot" + s,
         w,
         clamp(
-          slope * (1 - arc) -
-            hip -
-            bend -
-            rollOff -
+          (cutting
+            ? bootPitch - hip - bend
+            : slope * (1 - arc) - hip - bend - rollOff) -
             (gait
               ? (0.37 + 0.68 * run) * arc * (1 - swing) - 0.16 * arc * swing
               : 0.47 * arc * (1 - swing)),
@@ -500,6 +551,13 @@ export class GroundPose {
           0.67,
         ),
       );
+      if (cutting) {
+        // Cancel the inclination at the boot, in its local hinge frame.
+        const undo = this.alignment.setFromAxisAngle(hinge, -hip - bend);
+        undo.multiply(this.counter.setFromAxisAngle(forwardAxis, -cant * w));
+        undo.multiply(this.counter.setFromAxisAngle(hinge, hip + bend));
+        rig.get("foot" + s).quaternion.premultiply(undo);
+      }
     }
     if (gait) this.transition(rig, dt, false, receiving);
     else {
