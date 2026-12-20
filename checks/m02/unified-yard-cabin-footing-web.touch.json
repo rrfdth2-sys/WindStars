@@ -1,0 +1,40 @@
+{
+  "status": "PASS_UNIFIED_REAL_TOUCH_CABIN_FOOTING_WITNESS",
+  "source": {
+    "files": 93,
+    "bytes": 26217112,
+    "sha256": "7008ab178367660e5f329e7e7313f668787466b633b0bf123b90da1ed43ffccd"
+  },
+  "scope": "Real touch summons same minecart, walks the player in and out via the original physical footplate, proves occupied retraction blocked and then parks empty. No seat, passenger handoff, shaft link, or Android.",
+  "witness": [
+    {
+      "name": "stationary physical plate",
+      "player": [
+        -62.47434616088867,
+        31.242092742919922,
+        -200.97354125976562
+      ],
+      "cabinFooting": false
+    },
+    {
+      "name": "physical avatar blocked retraction",
+      "player": [
+        -65.0293960571289,
+        30.943997039794922,
+        -201.95433044433594
+      ],
+      "cabinFooting": true
+    },
+    {
+      "name": "same avatar safe on platform",
+      "player": [
+        -62.79288101196289,
+        31.24350799560547,
+        -201.09410095214844
+      ],
+      "cabinFooting": false
+    }
+  ],
+  "android": "NOT RUN",
+  "seatGranted": false
+}

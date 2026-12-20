@@ -1,0 +1,77 @@
+{
+  "status": "PASS_NATIVE_CLOSED_RECEIVER_SINGLE_RUNNING_HEAD_OWNER",
+  "baseCommit": "252a6be484bf403928b34a3712304b920bd16839",
+  "base": {
+    "files": 91,
+    "bytes": 26160350,
+    "sha256": "c6cb383b974737bb6cf0bfa284276e1c599ad8ba92752db846800f17a9c101af"
+  },
+  "sourceSha256": {
+    "src/cartography/m02-transfer-native-fixture.ts": "1f074d0db4606e39acdda73cdca13ba19b30fa75774ce25c6d568d5f84b4cf62",
+    "tests/m02-unified-transfer-doorway-native-walk.local.mjs": "e5ab5d3b10f7845c0d18d97c071a178dc69010c19b31aaa07e041be54bc83c58"
+  },
+  "receiptSha256": "0a53a4a7aa86652fd862b4d3e5367fddba83db7b697968d3235add71e7ccf96a",
+  "defaultRegressionSha256": "c740b714147ae035854f340113b11a6b74670c98e749c709f7c0e688013188e1",
+  "testFlags": [
+    "WS_M02_YARD_SHAFT_CLOSED_RECEIVER_PROBE=1",
+    "WS_M02_YARD_SHAFT_RECEIVER_SURVEY=1"
+  ],
+  "scope": "Opt-in native fixture only: do not instantiate duplicate yard donor steel or mechanism when the original shaft owns the receiver. Install a real closed-yard approach buffer; retain the original shaft and normal yard platform throat locks. No route acquisition.",
+  "observed": {
+    "upper-shaft-receiver-approach": {
+      "frames": 52,
+      "oldTwoHeads": 52,
+      "yardTwoHeads": 0,
+      "centerOldControl": 0,
+      "twoSteelOwners": 0,
+      "maxVerticalMismatchM": 0
+    },
+    "turnout-main-window": {
+      "frames": 15,
+      "oldTwoHeads": 15,
+      "yardTwoHeads": 0,
+      "centerOldControl": 0,
+      "twoSteelOwners": 0,
+      "maxVerticalMismatchM": 0
+    }
+  },
+  "defaultObserved": {
+    "upper-shaft-receiver-approach": {
+      "frames": 52,
+      "oldTwoHeads": 52,
+      "yardTwoHeads": 52,
+      "centerOldControl": 0,
+      "twoSteelOwners": 52,
+      "maxVerticalMismatchM": 0.0001710653305053711
+    },
+    "turnout-main-window": {
+      "frames": 15,
+      "oldTwoHeads": 15,
+      "yardTwoHeads": 14,
+      "centerOldControl": 0,
+      "twoSteelOwners": 14,
+      "maxVerticalMismatchM": 6.614625453948975e-05
+    }
+  },
+  "bufferCastTravelM": 0.48454979062080383,
+  "closedPortWitness": {
+    "valid": false,
+    "moving": false,
+    "set": null,
+    "blade": null,
+    "pin": null,
+    "runningHeadProved": false,
+    "occupied": [],
+    "stage": "shaft-receiver-closed"
+  },
+  "originalCapRetained": true,
+  "routeGrant": false,
+  "newOperationalRailM": 0,
+  "notRun": [
+    "connected turnout geometry",
+    "shaft lease handoff",
+    "loaded train through the receiver",
+    "Web touch",
+    "Android"
+  ]
+}

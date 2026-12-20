@@ -1,0 +1,82 @@
+{
+  "status": "PASS_NATIVE_SEATED_CABIN_POSE_TETHER",
+  "scope": "Real player seat controller and original fixed vehicle body on an unloaded-from-rail test pose jig, then real walking and empty yard regression. Pose jig is not a loaded rail trip or release of the original dispatcher.",
+  "baseCommit": "6b67695a0d890badfb27708f4f43d104873e9773",
+  "rawReceiptSha256": "4838f06b04a4472bf76475f052398f6581d3659d44aab8a4b1bd8d917f97c88b",
+  "harnessSha256": "415e508e6e0bfa4d9569f7373623d3d4a910f1c8715705437b2c2275c0f526f4",
+  "cabinSourceSha256": "8661db7c79a1759044edfb42ebcb3fa18583914a71e6b916b2589f7b5fad47ca",
+  "seatSourceSha256": "494fb1ff4a214638c6661a43ccf5845ff9fe593bd969619991106e0908f45a2e",
+  "tether": {
+    "name": "same seated avatar follows sealed cabin pose",
+    "tick": 691,
+    "nativeBodyPoseJig": true,
+    "sameAvatar": true,
+    "sameCabin": true,
+    "largestSeatErrorM": 0,
+    "largestFootStepM": 0.018267486784356954,
+    "samples": [
+      {
+        "i": 0,
+        "metres": 0,
+        "avatarDeltaM": 0
+      },
+      {
+        "i": 8,
+        "metres": 0.145,
+        "avatarDeltaM": 0.1455655868061609
+      },
+      {
+        "i": 16,
+        "metres": 0.29,
+        "avatarDeltaM": 0.2912867484908859
+      },
+      {
+        "i": 24,
+        "metres": 0.43499999999999994,
+        "avatarDeltaM": 0.437191043587739
+      },
+      {
+        "i": 32,
+        "metres": 0.58,
+        "avatarDeltaM": 0.5832505300922424
+      },
+      {
+        "i": 40,
+        "metres": 0.43499999999999994,
+        "avatarDeltaM": 0.437191043587739
+      },
+      {
+        "i": 48,
+        "metres": 0.29,
+        "avatarDeltaM": 0.2912867484908859
+      },
+      {
+        "i": 56,
+        "metres": 0.145,
+        "avatarDeltaM": 0.1455655868061609
+      },
+      {
+        "i": 64,
+        "metres": 0,
+        "avatarDeltaM": 0
+      }
+    ],
+    "discontinuityDenied": true,
+    "lostWitnessDenied": true,
+    "wrongRevisionDenied": true,
+    "awayFromDockReleaseDenied": true,
+    "dispatchStillDenied": true,
+    "returnedToPhysicalDock": true,
+    "realTrackTrip": false
+  },
+  "originalEmptyReturnM": 16.886921427193272,
+  "newTrackM": 0,
+  "notRun": [
+    "traction with occupied cabin",
+    "vehicle response to stale seat feedback",
+    "passenger transfer",
+    "Web touch",
+    "Android",
+    "release"
+  ]
+}

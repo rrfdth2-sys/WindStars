@@ -19,5 +19,12 @@ Object.assign(env,{
  WS_U01_G_MANUAL_LIFT:"1",WS_U01_G_S43:"1",WS_U01_RETURN_MOUTH_PILOT:"lap",
  WS_U01_RETURN_COLD_DATA:ring,WS_M02_SHAFT_SITE:shaft,WS_M02_SHAFT_FLORA:flora
 });
+if(process.env.WS_M02_UNIFIED_YARD_OPTIN==="1")env.WS_M02_UNIFIED_YARD_OPTIN="1";
+if(process.env.WS_M02_UNIFIED_YARD_DOCK_OPTIN==="1")env.WS_M02_UNIFIED_YARD_DOCK_OPTIN="1";
+if(process.env.WS_M02_UNIFIED_YARD_BENCH_OPTIN==="1")env.WS_M02_UNIFIED_YARD_BENCH_OPTIN="1";
+if(process.env.WS_M02_UNIFIED_YARD_SEAT_OPTIN==="1")env.WS_M02_UNIFIED_YARD_SEAT_OPTIN="1";
+const receiver=process.env.WS_M02_YARD_SHAFT_CLOSED_RECEIVER_OPTIN??"";
+assert(["","1"].includes(receiver),"Invalid closed shaft receiver option");
+if(receiver)env.WS_M02_YARD_SHAFT_CLOSED_RECEIVER_OPTIN=receiver;
 const run=spawnSync(process.execPath,["tools/m02-world-preview.mjs",field,out],{env,stdio:"inherit"});
 assert.equal(run.status,0,"M02 unified private Web build failed");

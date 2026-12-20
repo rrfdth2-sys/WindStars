@@ -205,6 +205,16 @@ if(shaft&&(shaft!==shaftCivilSHA||!joint||(!unified&&(!dualEnd||!ridgeWest||!rid
   throw Error("M02 requires the complete G snapshot and the measured private shaft input, with no competing civil owner");
 const sealedForgeRecovery=process.env.WS_RECOVERY_SEALED_FORGE??"";
 if(!["","1"].includes(sealedForgeRecovery)||sealedForgeRecovery&&(!unified||!shaft))throw Error("Sealed Forge commissioning requires the verified unified host");
+const unifiedYard=process.env.WS_M02_UNIFIED_YARD_OPTIN??"";
+if(!["","1"].includes(unifiedYard)||unifiedYard&&(!unified||!shaft||sealedForgeRecovery!=="1"))throw Error("Unified yard needs pinned sealed shared candidate");
+const unifiedYardDock=process.env.WS_M02_UNIFIED_YARD_DOCK_OPTIN??"";
+if(!["","1"].includes(unifiedYardDock)||unifiedYardDock&&unifiedYard!=="1")throw Error("Docked minecart walk requires the private unified yard");
+const unifiedYardBench=process.env.WS_M02_UNIFIED_YARD_BENCH_OPTIN??"";
+if(!["","1"].includes(unifiedYardBench)||unifiedYardBench&&unifiedYardDock!=="1")throw Error("Mine bench survey requires the measured dock");
+const unifiedYardSeat=process.env.WS_M02_UNIFIED_YARD_SEAT_OPTIN??"";
+if(!["","1"].includes(unifiedYardSeat)||unifiedYardSeat&&unifiedYardBench!=="1")throw Error("Mine seat requires the verified stationary bench");
+const closedYardShaftReceiver=process.env.WS_M02_YARD_SHAFT_CLOSED_RECEIVER_OPTIN??"";
+if(!["","1"].includes(closedYardShaftReceiver)||closedYardShaftReceiver&&unifiedYard!=="1")throw Error("Closed shaft receiver trial requires the private unified yard");
 if(sealedForgeRecovery){
  for(const [name,stamp] of [["west-trunk","e6b205d140a00e1be0ffeb0a1b33586d1aeacea6386731e51eb11afc6cf2bbd4"],
    ["northwest-arc","0cfb5014c8e44af7772a49d1f2a21b6c12b49c39a65bf042893fccc8f9294dda"]]){
@@ -243,6 +253,11 @@ export default defineConfig({
     'import.meta.env.VITE_WS_M02_DUAL_END_POCKETS':JSON.stringify(dualEnd),
     'import.meta.env.VITE_WS_M02_RIDGE_LINK':JSON.stringify(ridgeLink),
     'import.meta.env.VITE_WS_RECOVERY_SEALED_FORGE':JSON.stringify(sealedForgeRecovery),
+    'import.meta.env.VITE_WS_M02_UNIFIED_YARD':JSON.stringify(unifiedYard),
+    'import.meta.env.VITE_WS_M02_UNIFIED_YARD_DOCK':JSON.stringify(unifiedYardDock),
+    'import.meta.env.VITE_WS_M02_UNIFIED_YARD_BENCH':JSON.stringify(unifiedYardBench),
+    'import.meta.env.VITE_WS_M02_UNIFIED_YARD_SEAT':JSON.stringify(unifiedYardSeat),
+    'import.meta.env.VITE_WS_M02_YARD_SHAFT_CLOSED_RECEIVER':JSON.stringify(closedYardShaftReceiver),
     'import.meta.env.VITE_WS_M02_UNIFIED':JSON.stringify(unified),
     'import.meta.env.VITE_WS_M02_UNIFIED_RIDER_SPEED':JSON.stringify(unified==="1"&&process.env.WS_M02_UNIFIED_RIDER_SPEED==="1"?"1":""),
     'import.meta.env.VITE_WS_M02_SHAFT_PIN':JSON.stringify(shaft),

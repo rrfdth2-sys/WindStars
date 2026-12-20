@@ -1,0 +1,42 @@
+{
+  "status": "PASS_NATIVE_SEATED_COACH_PHYSICAL_SEAL_AND_REOPEN",
+  "scope": "Physical seat and sealed door on the original stationary coach. No body travel, taken route, train-to-minecart transfer, Web or Android.",
+  "baseCommit": "0332be4e18711215fad3bcc3bb3764461696d306",
+  "assetInventory": {
+    "files": 91,
+    "bytes": 26160350,
+    "sha256": "c6cb383b974737bb6cf0bfa284276e1c599ad8ba92752db846800f17a9c101af"
+  },
+  "sourceSha256": {
+    "src/cartography/m02-transfer-native-fixture.ts": "ff3565d7197eddf1a9fdd69f8e11bb5a0d9fa37ad0c98f4d4b3cae5047bf27e0",
+    "tests/m02-coach-seated-physical-seal.local.mjs": "db1f0a28c9d0107dd236332ef445aea88ae4f371671635024f02380f2d7c9897"
+  },
+  "rawEvidenceSha256": {
+    "seatTrial": "cf37a58af54ab882c23223b584cb757ef6cf001638e2b7fa4c89edf212b38882",
+    "defaultOff": "2dce02bfc733f393c7047db458adbe36d6aab5f1f5c8b8a779491b2b33dcf6e4"
+  },
+  "actualCoach": "m02.ridge-tide.exchange.car.passenger",
+  "seatProof": {
+    "walkInsideToSeatM": 0.6929437817482644,
+    "walkBackToDoorLineM": 0.6933620741472458,
+    "holdTicks": 36,
+    "sameCapsuleAndCar": true,
+    "physicallyClosedDoor": true,
+    "separatePlateRetracted": true,
+    "sameRevisionReopen": true,
+    "deniedStanding": true,
+    "deniedTransition": true,
+    "deniedBlocker": true,
+    "deniedWrongAnchor": true,
+    "deniedStaleRevision": true,
+    "deniedAllRoutingAndRetraction": true,
+    "heldActualCarrierFixed": true,
+    "movedCoachM": 0
+  },
+  "closedSeatTrialByDefault": true,
+  "defaultStationaryWalkingRetained": true,
+  "allOtherStockHeld": true,
+  "oldSyntheticKeysAndRailOwnersPreserved": true,
+  "shaftReceiverRemainsCapped": true,
+  "authorityGranted": false
+}

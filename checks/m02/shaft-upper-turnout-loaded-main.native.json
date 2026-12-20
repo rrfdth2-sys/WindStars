@@ -1,0 +1,47 @@
+{
+  "status": "PASS_NATIVE_LOADED_MAIN_UPPER_TURNOUT_BIDIRECTIONAL",
+  "baseReceiverCommit": "8fd1ed29690432901c8d62fb0d997cbcb88a3141",
+  "baseLoadedFixtureCommit": "20e8660e24975b0704d8b9db23ff48cee0298466",
+  "base": {
+    "files": 91,
+    "bytes": 26160350,
+    "sha256": "c6cb383b974737bb6cf0bfa284276e1c599ad8ba92752db846800f17a9c101af"
+  },
+  "scope": "Same Tide minecart and seated player climbed the existing loaded shaft, used the original manual controls to cross the newly fitted five-metre main-locked receiver in both directions, and stopped on both sides. Native only; the yard spur remained closed and no inter-service authority was granted.",
+  "rawReceiptSha256": "c5f68fc4eec3e2eb05509312c5cc29cf73348947a589b602a1ea2ff8648ac429",
+  "sourceSha256": {
+    "src/cartography/m02-shaft-entry.ts": "01027f5170db192b95af8599a050492ec477ae8ef92814e298554d0769c978f3",
+    "tests/m02-saddle-receiving-held-pose.local.mjs": "a59ebe5ce006796e77fa4ee38c30227a31c70d5207033322a7553f40de9ac949"
+  },
+  "windowM": 5,
+  "originalVehicle": "m02.ridge-tide.loaded",
+  "shaftRiseM": 58.4352,
+  "overMainWindow": [
+    {
+      "startS": 41.4175,
+      "stopS": 105.22145,
+      "treadReads": 2136,
+      "maxErrorM": 8.292317390443116e-05,
+      "speedMps": 0
+    },
+    {
+      "startS": 105.22145,
+      "stopS": 94.31768,
+      "treadReads": 2110,
+      "maxErrorM": 9.417355060578614e-05,
+      "speedMps": 0
+    }
+  ],
+  "branchOpened": false,
+  "retainedSouthCap": true,
+  "silverStayedParked": true,
+  "newOperationalRailM": 0,
+  "routeGrant": false,
+  "notRun": [
+    "yard branch travel",
+    "inter-vehicle transfer",
+    "return descent in this candidate",
+    "real Web touch",
+    "Android"
+  ]
+}

@@ -7,14 +7,16 @@ import type {RailRegionSpec} from "./rail-region";
 import type {RailVec} from "./rail-line";
 
 import {mountLocalGroundCandidate} from "../land";
-import {applyBenchHeight,type Bench} from "../../studio/forge/m02-earthwork";
+import {applyBenchHeight,type Bench,type GroundProbe} from "../../studio/forge/m02-earthwork";
 
-export function mountM02Landscape(extra:readonly Bench[]=[]){
+export type CandidateGroundBake=(base:GroundProbe)=>GroundProbe;
+export function mountM02Landscape(extra:readonly Bench[]=[],isolatedBake?:CandidateGroundBake){
   const benches=construction.benches as unknown as readonly Bench[];
   if(benches.length!==1||benches.some(b=>!b.center.every(Number.isFinite)||
     !(b.maxCutM>0&&b.maxCutM<=.16)||b.stopId!=="m02.east-meadow"||b.center[0]+b.halfLengthM+b.bevelM>=248))
     throw Error("M02 has no authorized local platform footprint");
-  mountLocalGroundCandidate(base=>applyBenchHeight(base,[...benches,...extra]));
+  if(isolatedBake&&import.meta.env.VITE_WS_M02_UNIFIED!=="1")throw Error("Additional candidate ground requires the unified host");
+  mountLocalGroundCandidate(base=>{const retained=applyBenchHeight(base,[...benches,...extra]);return isolatedBake?isolatedBake(retained):retained;});
 }
 
 type Host=Omit<Parameters<typeof mountWorldRail>[0],"spec"|"infrastructure">;

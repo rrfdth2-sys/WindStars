@@ -1,0 +1,47 @@
+{
+  "status": "PASS_NATIVE_EMPTY_PASSENGER_SURFACE_TO_PLATFORM",
+  "baseCommit": "8fb07d8099b1698a481870d8871fb1a31f3d45f2",
+  "scope": "Native-only empty coach arrival guarded by live rail and an actual person safely on its platform. No rider, inter-vehicle transfer, Web or Android.",
+  "assetInventory": {
+    "files": 91,
+    "bytes": 26160350,
+    "sha256": "c6cb383b974737bb6cf0bfa284276e1c599ad8ba92752db846800f17a9c101af"
+  },
+  "sourceSha256": {
+    "src/cartography/m02-transfer-desk.ts": "6cc97d7616f7242fbcbf115908b66eec8d77345a5a0084dc063b1c04c1b3279e",
+    "src/cartography/m02-transfer-dispatch.ts": "4f9f12f46ce98482f5bf892df0308ec9b0e40108647bfffbafda419959bb32f3",
+    "tests/m02-empty-coach-physical-arrival.local.mjs": "5b7af0f63cf9c571e1c184849bab3cb4c7cab648e6880c5e3f6c3faee6fb61e2"
+  },
+  "rawEvidenceSha256": "7d28588f52a0b68f32d7f042356e5f1a72b4540fec396d40135ac71be991e1a2",
+  "defaultOffRefused": true,
+  "physicalRefusals": [
+    {
+      "name": "actual player capsule unavailable",
+      "reason": "empty-coach-commissioning-witness-lost",
+      "noAuthority": true
+    },
+    {
+      "name": "east collider pin unavailable",
+      "reason": "moving-or-occupied-unproved-point",
+      "noAuthority": true
+    },
+    {
+      "name": "unregistered physical corridor obstruction",
+      "reason": "route-blocked-or-storage-full",
+      "noAuthority": true
+    }
+  ],
+  "arrivingConsist": "m02.ridge-tide.exchange.car.passenger",
+  "independentStoredMinecart": "m02.ridge-tide.exchange.car.mine",
+  "coachSurfaceToStationMetres": 18.73928984933547,
+  "movingSteps": 680,
+  "railContactChecks": 148848,
+  "vehicleEnvelopeChecks": 24808,
+  "maxRailFrameRemapMetres": 4.627024390380107e-06,
+  "terminalSpeedMps": 0,
+  "originalOldKeysAndRailOwnersUnchanged": true,
+  "realPlayerRemainedOnPlatform": true,
+  "shaftReceiverStillCapped": true,
+  "shaftCustodyGranted": false,
+  "operatingMileageAddedM": 0
+}

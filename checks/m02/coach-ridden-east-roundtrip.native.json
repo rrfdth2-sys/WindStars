@@ -1,0 +1,62 @@
+{
+  "status": "PASS_NATIVE_RIDDEN_COACH_PLATFORM_SURFACE_PLATFORM",
+  "scope": "Same physically seated player and original coach/locomotive depart the verified platform, stop at the actual surface berth through locked east points, return and reopen only at the platform. No original mine arrival, operational route opening, Web or Android.",
+  "baseCommit": "12dc7106447f3931b4499a794b1ca7a0b4426175",
+  "assetInventory": {
+    "files": 91,
+    "bytes": 26160350,
+    "sha256": "c6cb383b974737bb6cf0bfa284276e1c599ad8ba92752db846800f17a9c101af"
+  },
+  "sourceSha256": {
+    "src/cartography/m02-transfer-native-fixture.ts": "bc0ca598a490467bd5bb4e409484125818efa7f121eaaaa4e7af0b5f3008c8dd",
+    "src/cartography/m02-transfer-travel.ts": "863b04a02ba9239a66b844f8298df513f065231f31349237c1ec5c068b04d140",
+    "tests/m02-ridden-coach-east-return.local.mjs": "3164dcc06a9169cb276777a079f9be0e2a2baa323a37658e42f0bf9973c1beec",
+    "tests/m02-ridden-east-off-regression.local.mjs": "284696ca7d0bbc55e28cf3abf22b0e4b97e594c9444bc67a46b3e37f8a2c5019"
+  },
+  "rawEvidenceSha256": {
+    "riderRoundTrip": "a4f0a0160aac4299b88279e17c0ad6d1f9e74a603a20970859cbea60768b6e00",
+    "defaultOff": "741889f6b285e618c7340012813ff75721c09ade51d0a5fac9feb3feb0b8aa28",
+    "physicalRoundTripLogs": "2f3bbae43cd0f8ccb4e4174d16aa6f64e87d4c63c6dcf2b593ba2a5c163863a8"
+  },
+  "actualCoach": "m02.ridge-tide.exchange.car.passenger",
+  "otherMinecartStayedInStore": "m02.ridge-tide.exchange.car.mine",
+  "occupiedLegs": [
+    {
+      "returning": false,
+      "from": 0,
+      "ticks": 1111,
+      "metres": 18.739289849335467,
+      "terminalSpeedMps": 0,
+      "endpoint": "surface"
+    },
+    {
+      "returning": true,
+      "from": 18.739289849335467,
+      "ticks": 1098,
+      "metres": 18.739289849335467,
+      "terminalSpeedMps": 0,
+      "endpoint": "platform"
+    }
+  ],
+  "physicalRailHeadChecks": 300300,
+  "nativeCarEnvelopeChecks": 50050,
+  "surfaceLockedDwellTicks": 18,
+  "maxSeatGapM": 0,
+  "physicalEastPinAndOccupiedSteelProvedBothWays": true,
+  "oldSaveKeysAndRailOwnersUnchanged": true,
+  "originalCoachAndActorPreserved": true,
+  "samePlateRemainedStowedUntilReturn": true,
+  "shaftStillPhysicallyCapped": true,
+  "ordinaryDispatchAuthorityGranted": false,
+  "emptyCommissioningRefused": true,
+  "longRouteDefaultOffRefused": true,
+  "existingShortSeatRollUnchanged": true,
+  "newOperationalTrackM": 0,
+  "notRun": [
+    "coached journey followed by miner boarding in this same run",
+    "loaded miner movement or shaft lift here",
+    "unified all-map railway",
+    "real Web touch",
+    "Android"
+  ]
+}

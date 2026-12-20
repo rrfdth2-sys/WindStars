@@ -3,7 +3,7 @@
 import * as T from "three";
 import R from "@dimforge/rapier3d-compat";
 import raw from "../../studio/examples/m02/meadow-jade-lift.geometry.json";
-import {mountM02Landscape as baseLandscape} from "./m02-world-entry";
+import {mountM02Landscape as baseLandscape,type CandidateGroundBake} from "./m02-world-entry";
 import {mountM02LoadedLiftDevice} from "./m02-loaded-lift-device";
 import {compileFixedRailLane,type RailEdge,type RailLine,type RailVec} from "./rail-line";
 import {railFrame} from "./rail-volume";
@@ -31,7 +31,7 @@ const vec=(p:readonly number[])=>new T.Vector3(p[0],p[1],p[2]);
 const returnCold=import.meta.env.VITE_WS_U01_RETURN_COLD,pilot=!!import.meta.env.VITE_WS_U01_RETURN_MOUTH_PILOT,
   both=import.meta.env.VITE_WS_U01_RETURN_MOUTH_PILOT==="both",lapMode=import.meta.env.VITE_WS_U01_RETURN_MOUTH_PILOT==="lap";
 let closedAsset:Awaited<ReturnType<typeof import("./m02-return-unified-closed").prepareUnifiedReturn>>|null=null;
-export async function mountM02Landscape(){
+export async function mountM02Landscape(isolatedBake?:CandidateGroundBake){
  if(import.meta.env.VITE_WS_U01_G_MANUAL_LIFT!=="1"||raw.stage!=="RAPIER_STATIC_SITE_GEOMETRY"||
    raw.benches.length!==1||raw.benches[0].stopId!=="m02.meadow-jade.upper-cut"||raw.benches[0].maxCutM>.8)
    throw Error("M02 loaded field preflight requires sealed isolated geography");
@@ -50,7 +50,7 @@ export async function mountM02Landscape(){
      mountSampleStoneRelocation(portal.cut.sceneryMove[0]);
    }
  }
- baseLandscape(raw.benches as unknown as readonly Bench[]);
+ baseLandscape(raw.benches as unknown as readonly Bench[],isolatedBake);
 }
 type Host=Omit<Parameters<typeof mountWorldRail>[0],"spec"|"infrastructure">;
 export async function openManualLiftWorldRail(host:Host,intertie?:(input:import("./m02-jade-mirror-entry").WestPin)=>Promise<Awaited<ReturnType<typeof mountWorldRail>>>){

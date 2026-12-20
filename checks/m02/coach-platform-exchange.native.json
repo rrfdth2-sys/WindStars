@@ -1,0 +1,53 @@
+{
+  "status": "PASS_NATIVE_SAME_PLAYER_STATIONARY_COACH_EXIT_AND_MINE_SEAT",
+  "baseCommit": "faea32608eeaf974674ebae6ca8c8f256d1caf69",
+  "scope": "One real native player entered and exited the same original coach once it parked, waited on the shared physical platform during empty return and miner arrival, boarded and sat in the original different minecart. No riding the coach or outbound mine service, Web or Android.",
+  "assetInventory": {
+    "files": 91,
+    "bytes": 26160350,
+    "sha256": "c6cb383b974737bb6cf0bfa284276e1c599ad8ba92752db846800f17a9c101af"
+  },
+  "sourceSha256": {
+    "src/cartography/m02-passenger-preview.ts": "05d513b67e75c41fcc2fb76ccdd8490c66d02ac8a932e4fcac6d2661f16dc522",
+    "src/cartography/m02-transfer-dispatch.ts": "8ba6992f103d6e7d70b695f18932ea3cbca574ddf801a42c6f907093019a657d",
+    "src/cartography/m02-transfer-native-fixture.ts": "34d09cc9e0187faf36a7c0aa626ba3f01ed3ef03cfb8d6895dae900811c05f4b",
+    "tests/m02-coach-platform-exchange.local.mjs": "1c5443e4a2896dc71e5e172dfec5934151746f872ee676f574638da4d8a38910"
+  },
+  "rawEvidenceSha256": {
+    "samePlayerRun": "f1846b3c681462bbb318fc27682cf0ad791f7e8f4168cab9f1329ff854fa81a3",
+    "defaultOffRegression": "cc35239458309e63ea957c0691b7283dc545169ae0c974e8e20d07bcb9c6ff6f"
+  },
+  "samePlayerOneInitialSpawn": true,
+  "actualCoach": "m02.ridge-tide.exchange.car.passenger",
+  "actualDifferentMinecart": "m02.ridge-tide.exchange.car.mine",
+  "measuresM": {
+    "emptyCoachArrival": 18.73928984933547,
+    "walkPlatformBefore": 2.1365720287346917,
+    "walkIntoArrivedCoach": 1.331741607785351,
+    "walkOutFromArrivedCoach": 1.3080270824385418,
+    "walkToSafeWaiting": 2.1489538886706185,
+    "emptyCoachPark": 22.11725551922641,
+    "emptyMinerArrive": 16.886921427193272,
+    "walkToMinePlate": 0.8639286752661294,
+    "walkIntoMine": 1.6500035373181738,
+    "walkToMineSeat": 0.25201878103601194
+  },
+  "arrivedCoachDoorAnchorDeviationM": 1.0047518372857667e-14,
+  "arrivedCoachVisualShiftM": 0,
+  "recordedWalkingPositionCount": 28,
+  "arrivedCoachSupportedFloor": true,
+  "actualPlayerReturnedToDeck": true,
+  "guardedMinerSeatConfirmation": true,
+  "defaultOffClosedCoachGeometryIdentical": true,
+  "defaultOffEmptyDispatchRefused": true,
+  "originalShaftCapAndOldSaveKeysPreserved": true,
+  "shaftCustodyGranted": false,
+  "newOperationalTrackM": 0,
+  "notRun": [
+    "ride on arriving passenger coach",
+    "ride from station in miner",
+    "unified all-map rail and transfer",
+    "real Web touch",
+    "Android"
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "status": "PASS_NATIVE_SAME_SEATED_COACH_PLATFORM_ROLL_OUT_AND_BACK",
+  "scope": "Same actor and original occupied coach/locomotive, bounded physical rail out and back inside the original platform, while shaft and operations remain closed. No traveller service departure, mine arrival, Web or Android.",
+  "baseCommit": "7218fefedbc22acaf2e9ec7719c21ae22c5de8c7",
+  "assetInventory": {
+    "files": 91,
+    "bytes": 26160350,
+    "sha256": "c6cb383b974737bb6cf0bfa284276e1c599ad8ba92752db846800f17a9c101af"
+  },
+  "sourceSha256": {
+    "src/cartography/m02-transfer-native-fixture.ts": "0c68c4faa3a437dac377f09c106e81877f655feafc8cc728914c3e0b46ddaf43",
+    "src/cartography/m02-transfer-travel.ts": "4e9fc0be1e985871d0f1bd524adf3fe5313267f3771eb2c044757bcadab3f682",
+    "tests/m02-coach-bounded-seated-roll.local.mjs": "ee6aa94dd9ea5bcd3be30e89086f8c812a9aa631c8afc627c361ed3b1a8c3b13",
+    "tests/m02-coach-seated-pin-loss.local.mjs": "2db291013d3f69beb1c692650c8c608d01e82e14d1fad64b3ba77cb7fa206a60"
+  },
+  "rawEvidenceSha256": {
+    "positive": "d6b1376671659ae46ac4bdfa51844f2d4d1e361fc6ea3da9255149dd1197b84b",
+    "defaultOff": "94fb22ce5511014ec7a99a531c54c22c614f1ff2af9d38913888922b41a824f2",
+    "physicalPinLoss": "799c30a269d8f91a4b8ce1d5005f3fbdece77625d4eacba47bfed548314c1a8f"
+  },
+  "actualCoach": "m02.ridge-tide.exchange.car.passenger",
+  "boundedMovement": {
+    "legs": [
+      {
+        "returning": false,
+        "metres": 0.41999999999999993,
+        "ticks": 125,
+        "terminalSpeedMps": 0
+      },
+      {
+        "returning": true,
+        "metres": 0.41999999999999993,
+        "ticks": 112,
+        "terminalSpeedMps": 0
+      }
+    ],
+    "maxSeatGap": 0,
+    "actualOriginalUnitAndRider": true,
+    "defaultDispatchFormerlyLocked": true,
+    "railChecks": 7800,
+    "vehicleChecks": 1300
+  },
+  "defaultOffStationarySealUnchanged": true,
+  "physicalPinLoss": {
+    "status": "PASS_NATIVE_SEATED_COACH_PIN_LOSS_LATCH",
+    "precedingRailM": 0.2044536177018051,
+    "precedingSpeedMps": 0.3383002498544127,
+    "firstFaultTickV": 0,
+    "firstFaultDriftM": 0,
+    "pinRestoreWaitTicks": 60,
+    "retainedSeatGapM": 0,
+    "noRestart": true,
+    "standAndReleaseDenied": true,
+    "separateMineHeld": true,
+    "shaftCapped": true
+  },
+  "noEmptyCommissioningAuthorityUsed": true,
+  "noShaftCustody": true,
+  "newOperationalTrackM": 0,
+  "notRun": [
+    "loaded commercial approach or turnout crossing",
+    "safe manual recovery after pin failure",
+    "actual Web touch",
+    "Android"
+  ]
+}

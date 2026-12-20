@@ -1,0 +1,73 @@
+{
+  "status": "PASS_UNIFIED_REAL_TOUCH_PHYSICAL_DOCK_EMPTY_YARD",
+  "scope": "Real touch deploy/retract of the same minecart physical footplate and return while empty. No footplate crossing, seat, shaft link, or Android.",
+  "source": {
+    "files": 93,
+    "bytes": 26216215,
+    "sha256": "6a18c5f999e74e62b14277b908999a15886d107d61a29b8809fd2f1a13d1d7ba"
+  },
+  "dock": [
+    {
+      "name": "stationary physical plate",
+      "open": true,
+      "bodyFixed": true,
+      "physicalPlate": true,
+      "edge": [
+        -63.68786783343631,
+        31.23189663921701,
+        -201.439770348497
+      ],
+      "sill": [
+        -64.41598073866693,
+        30.931896639217012,
+        -201.7195052180371
+      ]
+    },
+    {
+      "name": "empty closing safely restored vehicle type",
+      "open": false,
+      "bodyFixed": false,
+      "physicalPlate": false,
+      "edge": null,
+      "sill": null
+    }
+  ],
+  "returned": {
+    "mine": {
+      "id": "m02.ridge-tide.exchange.car.mine",
+      "berth": "m02.ridge-tide.exchange.mine.mine-store",
+      "moving": false,
+      "xyz": [
+        -62.79714780594309,
+        30.46589663921701,
+        -218.09337695705437
+      ]
+    },
+    "v": 0,
+    "parkHash": "fa55b26f673e67ab2d7ed5a989047183114b995aea41ef99b2af67601f7ce957"
+  },
+  "coldParked": {
+    "open": false,
+    "bodyFixed": false,
+    "physicalPlate": false
+  },
+  "screens": [
+    {
+      "name": "yard-start",
+      "sha256": "caf1e84656061a151c9058eaf80a9df715a8bf8e466babb6fac5f9c00f3cb670"
+    },
+    {
+      "name": "yard-arrival",
+      "sha256": "59bc5085bd49bfd4a229c40678d8d00f1ce49efbc3337d4ed81320c449f55a0e"
+    },
+    {
+      "name": "yard-dock-open",
+      "sha256": "dd4e726249ee61da00ebf4fc581bd5b426a278875dbfb4f92307739224903119"
+    },
+    {
+      "name": "yard-returned",
+      "sha256": "d6f06e18fdc49377e1443db3634065ce4c20bdfb20895c9b4811c014a1ab1ea8"
+    }
+  ],
+  "android": "NOT RUN"
+}

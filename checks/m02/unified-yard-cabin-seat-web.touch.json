@@ -1,0 +1,87 @@
+{
+  "status": "PASS_UNIFIED_REAL_TOUCH_DOCKED_MINER_SEAT",
+  "source": {
+    "files": 93,
+    "bytes": 26221956,
+    "sha256": "5e156a885ac08a61c0938740348aaa3fa5cf60cd27b15f8bdac20ca6dd74ca1a"
+  },
+  "scope": "Real touch summons same minecart, walks the player in and out via the original physical footplate, proves occupied retraction blocked and then parks empty. One real avatar seats and stands while the cart is stopped. No loaded movement, passenger handoff, shaft link, or Android.",
+  "seat": [
+    {
+      "name": "same player occupied real stationary seat",
+      "vehicle": "m02.ridge-tide.exchange.car.mine",
+      "position": [
+        -64.99473715051691,
+        30.46589663921701,
+        -201.9418585758767
+      ],
+      "speed": 0,
+      "phase": {
+        "phase": "seated",
+        "revision": 1,
+        "capsule": false
+      },
+      "actor": [
+        -65.28522952481515,
+        30.923896639217013,
+        -201.18574665936197
+      ],
+      "routeGrant": false
+    },
+    {
+      "name": "same avatar released safely to original cabin floor",
+      "vehicle": "m02.ridge-tide.exchange.car.mine",
+      "position": [
+        -64.99473715051691,
+        30.46589663921701,
+        -201.9418585758767
+      ],
+      "speed": 0,
+      "phase": {
+        "phase": "walk",
+        "revision": 2,
+        "capsule": true
+      },
+      "actor": [
+        -65.0413589477539,
+        30.943993225097657,
+        -201.8205108642578
+      ],
+      "routeGrant": false
+    }
+  ],
+  "coldParked": {
+    "open": false,
+    "bodyFixed": false,
+    "physicalPlate": false,
+    "seat": {
+      "phase": "walk",
+      "revision": 0,
+      "capsule": true
+    }
+  },
+  "screens": [
+    {
+      "name": "yard-start",
+      "sha256": "666d8781a3373ff9d4a0665438b4ce4a273b4853799c96d5cfa00aa8e8133bdd"
+    },
+    {
+      "name": "yard-arrival",
+      "sha256": "6a6cbc533fef257b8282c1dd409adca2f5068f7eb432b6fa00b4aa294ddad1fc"
+    },
+    {
+      "name": "yard-dock-open",
+      "sha256": "6121a51bd66e6afe93ebdacd5a2296e1bb76001773be91f71d1444f4a9d8a42c"
+    },
+    {
+      "name": "yard-seated",
+      "sha256": "42fb788f34d2d537888a5853bee41046552b3e4808c3272d95774bb790947549"
+    },
+    {
+      "name": "yard-returned",
+      "sha256": "18a71ebe6c00de2e7abea678bb965d09979181a43a09664f3a72b5cf968129ea"
+    }
+  ],
+  "loadedMovement": false,
+  "android": "NOT RUN"
+}

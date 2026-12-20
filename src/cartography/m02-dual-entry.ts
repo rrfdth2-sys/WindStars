@@ -3,13 +3,20 @@
 import {mountM02Landscape as baseLandscape,openM02WorldRail as creekwind} from "./m02-world-through-entry";
 import {openM02WorldRail as jade} from "./m02-jade-south-entry";
 import {bindM02Maps} from "./m02-atlas-mount";
+import type {CandidateGroundBake} from "./m02-world-entry";
 const manual=import.meta.env.VITE_WS_U01_G_MANUAL_LIFT==="1";
 const shaft=!!import.meta.env.VITE_WS_M02_SHAFT_PIN;
+let yard:Awaited<ReturnType<typeof import("./m02-unified-yard.local").prepareUnifiedYard>>|null=null;
 
-export async function mountM02Landscape(){
+export async function mountM02Landscape(isolatedBake?:CandidateGroundBake){
+ if(isolatedBake&&import.meta.env.VITE_WS_M02_UNIFIED!=="1")throw Error("Cannot install extra ground outside the unified candidate");
  if(import.meta.env.VITE_WS_M02_UNIFIED==="1"){
    if(!manual||!shaft)throw Error("M02 unified sources missing");
-   await (await import("./m02-loaded-field-preview")).mountM02Landscape();
+   if(import.meta.env.VITE_WS_M02_UNIFIED_YARD==="1"){
+     if(isolatedBake)throw Error("Unified yard already owns the optional grade stage");
+     yard=await (await import("./m02-unified-yard.local")).prepareUnifiedYard();
+   }
+   await (await import("./m02-loaded-field-preview")).mountM02Landscape(yard?.bake??isolatedBake);
    await (await import("./m02-shaft-landscape")).prepareWebShaft();
  }else if(manual)await (await import("./m02-loaded-field-preview")).mountM02Landscape();
  else{
@@ -21,9 +28,16 @@ export async function mountM02Landscape(){
 export async function openM02WorldRail(host:Parameters<typeof creekwind>[0]){
   if(import.meta.env.VITE_WS_M02_JADE_MIRROR==="1"&&!import.meta.env.VITE_WS_M02_UNIFIED)return (await import("./m02-jade-mirror-entry")).openJadeMirrorWorld(host);
   if(import.meta.env.VITE_WS_M02_UNIFIED==="1"){
-    const state=await (await import("./m02-jade-mirror-entry")).openJadeMirrorWorld(host,true);
+    let yardSeatBusy=()=>false;
+    const state=await (await import("./m02-jade-mirror-entry")).openJadeMirrorWorld({...host,uiAvailable:()=>!yardSeatBusy()&&(host.uiAvailable?.()??true)},true);
     if(import.meta.env.VITE_WS_RECOVERY_SEALED_FORGE==="1")
       (await import("./m02-forge-co-install-recovery.local")).mountRecoveredSealedForge(host);
+    if(yard){const dispatch=yard.mount({...host,busy:state.busy,uiAvailable:host.uiAvailable??(()=>true)});
+      yardSeatBusy=dispatch.busy;
+      return {...state,busy:()=>dispatch.busy()||state.busy(),mounted:()=>dispatch.busy()||state.mounted(),
+        board:()=>!dispatch.busy()&&state.board(),tick:(dt:number)=>dispatch.tick(dt)||state.tick(dt),
+        draw:(alpha:number)=>{state.draw(alpha);dispatch.draw();},restoreHero:()=>{state.restoreHero();dispatch.restoreHero();}};
+    }
     return state;
   }
   const g=import.meta.env.VITE_WS_U01_G==="1";

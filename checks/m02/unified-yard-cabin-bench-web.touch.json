@@ -1,0 +1,59 @@
+{
+  "status": "PASS_UNIFIED_REAL_TOUCH_STATIC_BENCH_CLEARANCE",
+  "source": {
+    "files": 93,
+    "bytes": 26218611,
+    "sha256": "cdc3daa7c7cea78dd66e5d8b3051e3089f61699cc3d8b04eeba838630be75d04"
+  },
+  "scope": "Real touch summons same minecart, walks the player in and out via the original physical footplate, proves occupied retraction blocked and then parks empty. No seat, passenger handoff, shaft link, or Android.",
+  "bench": {
+    "name": "physical bench and safe standing dimensions",
+    "surface": [
+      -65.28522952481515,
+      31.371896639217013,
+      -201.18574665936197
+    ],
+    "stand": [
+      -65.04135818063199,
+      30.946896639217012,
+      -201.82051184569622
+    ],
+    "benchSupported": true,
+    "standSupported": true,
+    "standingClear": true,
+    "torsoClear": true
+  },
+  "walk": [
+    {
+      "name": "avatar on real mine floor, no seat claimed",
+      "player": [
+        -64.72371673583984,
+        30.943970336914063,
+        -201.8369598388672
+      ]
+    },
+    {
+      "name": "physical avatar blocked retraction",
+      "player": [
+        -65.0293960571289,
+        30.943997039794922,
+        -201.95433044433594
+      ]
+    },
+    {
+      "name": "same avatar safe on platform",
+      "player": [
+        -62.79288101196289,
+        31.24350799560547,
+        -201.09410095214844
+      ]
+    }
+  ],
+  "coldParked": {
+    "open": false,
+    "bodyFixed": false,
+    "physicalPlate": false
+  },
+  "android": "NOT RUN",
+  "seatGranted": false
+}

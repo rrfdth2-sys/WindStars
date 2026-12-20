@@ -1,0 +1,79 @@
+{
+  "status": "PASS_NATIVE_SAME_MINE_EMPTY_YARD",
+  "scope": "Real native same-cart mine dispatch in the unified guarded field; scripted station request, no user/player attached, no seat assignment, no shaft grant, no browser or Android.",
+  "base": {
+    "files": 91,
+    "bytes": 26160350,
+    "sha256": "c6cb383b974737bb6cf0bfa284276e1c599ad8ba92752db846800f17a9c101af"
+  },
+  "motion": {
+    "continuousSteps": 1264,
+    "headChecks": 85396,
+    "shapeChecks": 21349,
+    "maxStepM": 0.036674436930581665,
+    "maxRemapM": 0.000007109196099674438,
+    "lastFault": null,
+    "totalM": 33.773842854386544
+  },
+  "events": [
+    {
+      "name": "mine-to-platform",
+      "tick": 691,
+      "terminal": "rider-confirmation",
+      "zone": "platform",
+      "metres": 16.886921427193272,
+      "totalSec": 11.516666666666818,
+      "feedback": {
+        "valid": true,
+        "moving": false,
+        "set": "store",
+        "blade": "store",
+        "pin": "store",
+        "runningHeadProved": true,
+        "occupied": [],
+        "stage": "dock"
+      }
+    },
+    {
+      "name": "unoccupied arrival preserved confirmation gate",
+      "tick": 691,
+      "boardDenied": true
+    },
+    {
+      "name": "occupied storage latched until explicit reset",
+      "tick": 696,
+      "refused": true
+    },
+    {
+      "name": "mine-to-store",
+      "tick": 1327,
+      "terminal": "yard-complete",
+      "zone": "mine-store",
+      "metres": 16.886921427193272,
+      "totalSec": 10.516666666666769,
+      "feedback": {
+        "valid": true,
+        "moving": false,
+        "set": "store",
+        "blade": "store",
+        "pin": "store",
+        "runningHeadProved": true,
+        "occupied": [],
+        "stage": "dock"
+      }
+    },
+    {
+      "name": "independent parking serialization",
+      "tick": 1327,
+      "samePhysicalMine": true,
+      "originalOwnersUnchanged": true
+    }
+  ],
+  "notRun": [
+    "user touch in this build",
+    "rider access and transfer",
+    "new field save cold boot",
+    "lift linkage",
+    "Android"
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "status": "PASS_UNIFIED_TOUCH_CLOSED_SHAFT_RECEIVER_AND_DOCKED_SEAT",
+  "baseCommit": "f3554869b51685becffd96b44989c6d90992b792",
+  "scope": "Exact private production Web build, Chromium with real touch input. Original shaft kept physically closed, suppressed redundant donor steel, one actual minecart summons and returns empty; same real player sits and stands at zero speed.",
+  "build": {
+    "files": 93,
+    "bytes": 26229674,
+    "sha256": "149f34971a104125d4fb6ea58653dc5ed17060448feb320e170020a179f15768"
+  },
+  "receiptSha256": "b5dcfdaef8177d410889bbf4e04ab831a00ccaba3c8fd3cf8be4d8511aca04f2",
+  "sourceSha256": {
+    "src/cartography/m02-unified-yard.local.ts": "188384408ae9faf0baa517442d37348644ba0506cf3fcb1b0798c09e33c05408",
+    "src/cartography/m02-transfer-native-fixture.ts": "1f074d0db4606e39acdda73cdca13ba19b30fa75774ce25c6d568d5f84b4cf62",
+    "vite.m02-world.config.ts": "0f1cfe38a5887578d85040c6fdf64d98a8211159210badf2ba0b98312a2846b3",
+    "tools/m02-unified-web.mjs": "67554d93035f096ad4e1c92a3e4d13a1b7d8698e7679a1022a4661baf744b7c6",
+    "tests/m02-unified-yard-cabin-seat-web-touch.local.mjs": "270729c96aa1b058a3e6bcbef0f8833f4e099cbd4f03b963e6bff7009a978f12"
+  },
+  "closedReceiver": {
+    "closed": true,
+    "donorMounted": false,
+    "bufferEnabled": true,
+    "bufferSolid": true,
+    "authority": false
+  },
+  "checks": {
+    "samecar": true,
+    "originalVehicleRosterUnchanged": true,
+    "blockedRetractionWithPlayer": true,
+    "seatedTransition": true,
+    "stoodTransition": true,
+    "coldParking": true,
+    "legacyKeysHeld": 6
+  },
+  "notRun": [
+    "occupied rolling in this build",
+    "shaft custody transfer",
+    "inter-vehicle transfer",
+    "public rail route",
+    "Android"
+  ]
+}

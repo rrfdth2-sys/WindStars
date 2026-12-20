@@ -14,11 +14,12 @@ export type RailStop="RUN"|"BERTH"|"BRAKE"|"EMERGENCY"|"OBSTACLE"|"QUERY_FAULT"|
 const clamp=(x:number,lo:number,hi:number)=>Math.max(lo,Math.min(hi,x));
 const approach=(x:number,y:number,max:number)=>x+clamp(y-x,-max,max);
 export function createRailCart(line:RailLine,query:RailProbe,{explicitChoice=false,fixedLane=null,startM=line.homeM,
-  speedLimitMps=railCartPreset.maxForwardMps,scopedStop,localReverse,endContinuous=false,reverseContinuous=false,requestedSpeedMps}:{
+  motion=railCartPreset,speedLimitMps=motion.maxForwardMps,scopedStop,localReverse,endContinuous=false,reverseContinuous=false,requestedSpeedMps}:{
   explicitChoice?:boolean;fixedLane?:RailBranch|null;startM?:number;speedLimitMps?:number;scopedStop?:()=>number|null;
+  motion?:{[K in keyof typeof railCartPreset]: K extends "id" ? string : number};
   endContinuous?:boolean;reverseContinuous?:boolean;requestedSpeedMps?:(s:number,direction:1|-1,authorityMps:number)=>number;localReverse?:{minimum:(s:number)=>number|null;maxMps:number};
 }={}) {
-  const cfg=railCartPreset;
+  const cfg=motion;
   let branch:RailBranch=fixedLane??"main", arm:RailOrder="brake", direction:1|-1=1;
   if(fixedLane&&(!Number.isFinite(startM)||startM<0||startM>line.routes[fixedLane].berthM))throw Error("rail: invalid fixed lane start");
   let s=startM,prev=s,v=0,travelM=0,tick=0,brake=1,reason:RailStop="BRAKE",blockedBy:string|null=null;
