@@ -268,6 +268,9 @@ await withBrowser(async (page) => {
         hip: xyz("pelvis"),
         chest: xyz("chest"),
         tip: point("tailTip"),
+        chain: ["tail", "tailMid", "fin", "tailBend", "tailFan", "tailTip"].map(
+          point,
+        ),
         root: point("tail"),
         arms: [-1, 1].map((s) => xyz("arm" + s)),
         legs: kneeSample(),
@@ -329,17 +332,32 @@ await withBrowser(async (page) => {
   }
   if (process.env.GAIT) {
     await page.evaluate(() => prepareLane());
-    const rows = [];
+    const rows = [],
+      ticks = [];
     for (let frame = 0; frame < 84; frame++) {
       const sample = await page.evaluate((frame) => {
         if (frame === 48) game.press("jump");
-        advance(3, frame < 26 ? 0.56 : frame < 72 ? 1 : 0);
-        return measureGait();
+        return Array.from({ length: 3 }, () => {
+          advance(1, frame < 26 ? 0.56 : frame < 72 ? 1 : 0);
+          return measureGait();
+        });
       }, frame);
-      rows.push(sample);
+      ticks.push(...sample);
+      const pose = sample[2];
+      rows.push(pose);
       // Leave vertical travel visible on takeoff while keeping the landing in frame.
-      const height = 1.08 - Math.min(0.28, (sample.p[1] - 160) * 0.29);
-      if (process.env.GAIT === "side") {
+      const height = 1.08 - Math.min(0.28, (pose.p[1] - 160) * 0.29);
+      if (["rear", "follow"].includes(process.env.GAIT) && frame < 44)
+        await snap(
+          "gait" + String(frame).padStart(2, "0"),
+          Math.PI,
+          1.04,
+          2.36,
+          512,
+          512,
+        );
+      else if (process.env.GAIT === "rear") continue;
+      else if (process.env.GAIT === "side") {
         if (
           [12, 32, 34, 35, 36, 37, 38, 39, 40, 50, 60, 70, 77].includes(frame)
         )
@@ -357,6 +375,7 @@ await withBrowser(async (page) => {
           512,
         );
     }
+    writeFileSync(out + "/ticks.json", JSON.stringify(ticks));
     writeFileSync(out + "/gait.json", JSON.stringify(rows));
     const states = new Set(rows.map((r) => r.action));
     for (const name of ["walk", "run", "jump", "air", "fall", "land", "idle"])

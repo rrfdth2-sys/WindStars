@@ -684,3 +684,8 @@ or an Android benchmark. Old-map B24 geometry and storage untouched.
 - 接续 4b92fb1，Web 0.4.0 预览构建 1ae0739c5ac53b45。src/animation/ground.ts 调整髋部前送、肩胯反向转动、足尖蹬伸、空中收腿与着地缓冲。motion.ts 记录起跳侧，tail.ts 联动尾摆。没有修改技能或物理控制。
 - [对照截图、实景、测试数据与复现](checks/c03-liyue-r10/README.md)。跑步骨盆和胸椎合计平均前倾由 6.1° 增至 28.6°，84 帧物理轨迹一致。32 项运动检查、27 项 Node 用例、尾部避碰、坡道实景通过。
 - 尚未验证 Android 真机、全部坡度与动作组合。未签发 APK。技能另行安排。
+
+## C03 · 璃月 R11 起跳和落地屈膝、尾部侧摆
+- 接续 1f7f268，Web 0.4.0 预览构建 af146439e1d02269。src/animation/ground.ts 加深起跳屈膝与落地缓冲，先平滑骨盆高度再定位双脚。src/animation/tail.ts 让尾节逐段左右跟随步相和跳跃速度。
+- [实景、同帧对照、日志和复现](checks/c03-liyue-r11/README.md)。252 步物理轨迹一致，普通落地骨盆行程从 14.9 增至 26.0 厘米。步行尾尖左右跨过身体中线。32 项运动、27 项 Node、地图跑跳及尾部避碰通过。
+- 仍按键即起跳，压身发生在离地初段。平地落地最低靴尖标记约低于地面 1.8 毫米。未测 Android 真机与全地图，未签发 APK，未改技能。

@@ -6,6 +6,7 @@ import type { Physics } from "../physics";
 
 const names = ["tail", "tailMid", "fin", "tailBend", "tailFan", "tailTip"];
 const up = new Vector3(0, 1, 0);
+const behind = new Vector3(0, 0, 1);
 const { sin, cos, PI } = Math;
 const V = Vector3;
 const limit = MathUtils.clamp;
@@ -35,6 +36,7 @@ export class TailPose {
   private edge = new V();
   private away = new V();
   private initialized = false;
+  private trailing = 0;
   private previous = new Quaternion();
   private lastDirection = new V();
   constructor(pose: Pose) {
@@ -87,6 +89,7 @@ export class TailPose {
       // Seated posing belongs to the existing ride host.
       for (const link of this.links) link.joint.quaternion.identity();
       this.initialized = false;
+      this.trailing = 0;
       return;
     }
     if (!dt && this.initialized) return;
@@ -117,9 +120,16 @@ export class TailPose {
     const gait = Math.min(1, m.speed / 2.1) * land;
     const inFlight = land * ground.airborne;
     const step = land * ground.stride;
-    // At a walking cadence the counter-rotating hip cancels part of the
-    // tail arc. Give that motion back to the loose distal links.
-    const stroll = step * (1 - MathUtils.smoothstep(m.speed, 1.7, 3.7));
+    // The sculpt curls to one side in repose. Stream the middle links
+    // behind the pelvis in motion, then let the idle curl return gradually.
+    this.trailing = MathUtils.damp(
+      this.trailing,
+      Math.max(step, inFlight),
+      7.5,
+      dt,
+    );
+    const stream = this.trailing * land;
+    const stroll = 1 - MathUtils.smoothstep(m.speed, 1.7, 3.7);
     const ascent = limit(m.vertical / 6.82, -1, 1);
     // The stride clock pauses off the ground. Let the root trail the
     // launch, then sweep the fan upward in descent and yield on impact.
@@ -132,14 +142,20 @@ export class TailPose {
     const h = limit(dt, 0, 0.1);
     for (let i = 0; i < this.links.length; i++) {
       const { joint, length, dir, current, velocity } = this.links[i];
-      const u = i / (this.links.length - 1),
-        phase = 2 * PI * m.phase - u * 0.93;
-      const beat = phase - step * (PI * m.contact + 0.36 * u);
-      const swing = (gait * (1 - inFlight) + step * 0.065) * sin(beat);
+      const u = i / (this.links.length - 1);
+      // One wave per full stride. The distal links lag both in phase and
+      // in their response to drag. Continue the arc through the jump even
+      // though the distance clock is stationary until the next contact.
+      const beat = 2 * PI * m.phase - PI * m.contact - u * (1.13 + 0.36 * u);
+      const flightBeat = beat + PI * (1 - ascent);
+      const sweep =
+        (1 - inFlight) * step * sin(beat) + inFlight * sin(flightBeat);
+      const idle = land * (1 - stream) * sin(time * 2.05 - 1.75 * u);
       const yaw =
-        sin(time * 1.52 - u * 0.8) * 0.088 * (1 - gait) +
-        (0.27 + 0.19 * u + stroll * (0.12 + 0.19 * u)) * swing +
-        inFlight * m.jumpLead * (0.11 + 0.19 * u) * ascent +
+        (0.085 + 0.2 * u) * idle +
+        (0.47 + 0.53 * u + 0.015 * stroll) * sweep -
+        stream * (0.29 + 0.45 * u) +
+        inFlight * m.jumpLead * 0.13 * ascent +
         water * 0.28 * sin(time * 4.7 - u * 1.9) -
         turn * (0.52 + 0.48 * u) -
         fast * 0.28;
@@ -159,10 +175,16 @@ export class TailPose {
           this.angles.set(
             pitch,
             yaw,
-            -0.08 * swing - 0.11 * inFlight * u * m.jumpLead,
+            (0.16 - 0.62 * u * u) * sweep -
+              0.24 * u * u * idle -
+              0.11 * inFlight * u * m.jumpLead,
             "YXZ",
           ),
         );
+      // The upright fan barely moves under yaw alone. Bend it sideways
+      // in pelvis space after yaw, before inertia and the collision sweep.
+      if (i === this.links.length - 1 && this.links.length > 2)
+        this.target.applyAxisAngle(behind, 0.36 * stream - 0.55 * sweep);
       if (!this.initialized) {
         current.copy(this.target);
         velocity.setScalar(0);

@@ -45,11 +45,18 @@ export class GroundPose {
       this.previousHeight = rig.get("pelvis").position.y;
     }
     for (const [name, q] of this.lastPose) {
-      if (carry) rig.orient(name, carry, q);
+      // Once a foot touches, blending its solved angles back toward the
+      // airborne pose can push the boot through the floor.
+      if (carry && (!landing || /^(chest|head|arm|fore)/.test(name)))
+        rig.orient(name, carry, q);
       q.copy(rig.get(name).quaternion);
     }
     const p = rig.get("pelvis").position;
-    p.y = this.previousHeight = MathUtils.lerp(p.y, this.previousHeight, carry);
+    p.y = this.previousHeight = MathUtils.lerp(
+      p.y,
+      this.previousHeight,
+      air ? carry : 0,
+    );
     this.inAir = air;
   }
 
@@ -99,9 +106,15 @@ export class GroundPose {
     const phase = m.phase * PI * 2,
       move = this.travel;
     const hit = action === "hard" || action === "land";
+    // Absorb the impact early, then unload more slowly. Use the existing
+    // collision-confirmed landing timer, including hard falls on a deck.
+    const hard = action === "hard";
+    const peak = hard ? 0.155 : 0.105;
+    const force = 0.4 + 0.6 * ease((m.impact - 2.8) / 7.2);
     const crouch = hit
-      ? clamp(m.impact / 13, 0.32, 1) *
-        sin(PI * ease(m.age / (action === "hard" ? 0.54 : 0.34)) ** 0.62)
+      ? force *
+        (0.16 + 0.84 * ease(m.age / peak)) *
+        (1 - ease((m.age - peak) / ((hard ? 0.54 : 0.34) - peak)))
       : 0;
     const twist = action === "turn" ? sin(PI * clamp(m.age / 0.19)) : 0;
     const brake = action === "brake" ? sin(PI * clamp(m.age / 0.225)) : 0;
@@ -120,6 +133,9 @@ export class GroundPose {
       // No synthetic hang or root motion. Follow measured launch velocity,
       // then reach for the surface only on the way down.
       const launch = action === "jump" ? 1 - ease(m.age / 0.19) : 0;
+      // The controller already applied its impulse. Uncoil the pushing
+      // leg first and fold the swinging leg beneath the body afterwards.
+      const load = action === "jump" ? 1 - ease(m.age / 0.107) : 0;
       const ascent = ease((m.vertical + 1.5) / 7);
       const fall = ease(-m.vertical / 5.5);
       const height = fall ? base.y - phys.surface(base.x, base.y, base.z) : 1;
@@ -129,7 +145,7 @@ export class GroundPose {
       const tuck = (1 - launch) * (1 - reach);
       const drive = ease(m.speed / 3);
       const lead = m.jumpLead * (0.34 + 0.66 * drive);
-      pelvis.position.y = 0.935 - 0.052 * launch - 0.033 * reach;
+      pelvis.position.y = 0.935 - 0.036 * launch - 0.198 * load - 0.072 * reach;
       rig.rotate(
         "pelvis",
         1,
@@ -140,14 +156,18 @@ export class GroundPose {
       rig.rotate(
         "chest",
         1,
-        -0.09 - 0.21 * launch - 0.12 * drive * ascent,
+        -0.09 -
+          0.18 * launch -
+          0.12 * drive * ascent -
+          0.32 * load -
+          0.24 * reach,
         (-0.23 + 0.09 * float) * lead * tuck,
         0.074 * lead * tuck,
       );
       rig.rotate(
         "head",
         1,
-        0.08 + 0.1 * launch - 0.13 * fall,
+        0.08 + 0.1 * launch + 0.2 * load + 0.14 * reach - 0.13 * fall,
         0.08 * lead * tuck,
       );
       for (const s of sides) {
@@ -158,23 +178,28 @@ export class GroundPose {
         rig.rotate(
           "thigh" + s,
           1,
-          (0.18 + 0.29 * side) * launch +
+          (0.12 + 0.29 * side) * launch +
+            0.61 * load +
             lift * tuck +
-            (0.28 + 0.27 * side) * reach,
+            (0.44 + 0.2 * side) * reach,
           0,
           s * (0.054 + 0.055 * fall),
         );
         rig.rotate(
           "calf" + s,
           1,
-          -0.43 * launch - fold * tuck - (0.38 - 0.09 * side) * reach,
+          -0.28 * launch -
+            1.14 * load -
+            fold * tuck -
+            (0.67 - 0.09 * side) * reach,
         );
         rig.rotate(
           "foot" + s,
           1,
-          -0.52 * launch +
-            (-0.26 + 0.17 * side - 0.14 * apex) * tuck -
-            0.08 * reach,
+          -0.48 * launch +
+            0.78 * load +
+            (-0.26 + 0.17 * side - 0.14 * apex) * tuck +
+            0.19 * reach,
         );
         rig.rotate(
           "arm" + s,
@@ -243,7 +268,10 @@ export class GroundPose {
     );
     if (gait) {
       rig.rotate("pelvis", w, -pitch, hipTwist, roll);
-      pelvis.position.z -= w * drive * (0.044 + 0.036 * speed);
+      // Sit back over the heels as the chest folds forward. The planted
+      // ankle would otherwise need more dorsiflexion than the boot allows.
+      pelvis.position.z +=
+        w * (0.119 * crouch - drive * (0.044 + 0.036 * speed));
     }
     const bounce =
       move *
@@ -344,17 +372,31 @@ export class GroundPose {
         this.sink -
         (move * 0.037 - drive * 0.012) -
         bounce -
-        0.268 * crouch -
+        0.342 * crouch -
         0.101 * brake -
         0.075 * twist -
         0.064 * m.lift -
         pose.sink,
       w,
     );
+    // Smooth the pelvis before solving the legs, keeping the sole target
+    // fixed on the actual terrain throughout compression.
+    const receiving = this.inAir || (hit && m.age < 0.105);
+    if (gait && receiving && this.lastPose.size)
+      pelvis.position.y = MathUtils.damp(
+        this.previousHeight,
+        pelvis.position.y,
+        35,
+        dt,
+      );
     rig.rotate(
       "chest",
       w,
-      -torso + pitch - 0.48 * crouch - 0.19 * brake + 0.014 * sin(m.age * 3),
+      -(hit ? Math.max(0, torso) : torso) +
+        pitch -
+        0.72 * crouch -
+        0.19 * brake +
+        0.014 * sin(m.age * 3),
       (gait
         ? -hipTwist + (0.085 + 0.106 * speed) * swingDrive
         : 0.16 * move * cos(phase)) +
@@ -364,7 +406,7 @@ export class GroundPose {
     rig.rotate(
       "head",
       w,
-      torso * (0.52 + 0.23 * drive) + 0.19 * crouch,
+      torso * (0.52 + 0.23 * drive) + 0.39 * crouch,
       clamp(0.085 * m.turn, -0.38, 0.38) -
         (gait ? 0.073 * swingDrive : 0.08 * move * cos(phase)),
       -bank * 0.54,
@@ -378,13 +420,13 @@ export class GroundPose {
       rig.rotate(
         "arm" + s,
         w,
-        arm - 0.46 * brake - 0.68 * crouch,
+        arm - 0.46 * brake - 0.48 * crouch,
         0.06 * s,
         // Leave room for the hip socket beside the relaxed right hand.
         s *
           ((s === 1 ? 0.227 : 0.15) +
             0.26 * brake +
-            0.15 * crouch +
+            0.33 * crouch +
             0.23 * m.lift),
       );
       rig.rotate(
@@ -459,8 +501,7 @@ export class GroundPose {
         ),
       );
     }
-    if (gait)
-      this.transition(rig, dt, false, this.inAir || (hit && m.age < 0.105));
+    if (gait) this.transition(rig, dt, false, receiving);
     else {
       this.lastPose.clear();
       this.inAir = false;
