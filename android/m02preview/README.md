@@ -1,0 +1,10 @@
+# Independent Android M02 Preview host
+
+This host is deliberately separate from the existing Android source and publishing workflow. It is for `art.windstars.realm.m02preview`, version `0.4.0-m02preview.1` (code 1), minimum Android API 28, target API 35. It has no Android permissions.
+
+- The launcher menu starts one of two non-exported activities. Each uses its own process and its own WebView data-directory suffix, set before any WebView work.
+- Only the original exact appassets origin and selected-mode immutable assets are served, from the APK. The seed page initializes only a blank isolated profile with synthetic data, then opens the unmodified guard's `/index.html`. No official game saved data or other user's profile is read. The package has neither file import/export bridge nor network access.
+- Asset paths per mode are listed in `assets/preview/{yard,shaft}-inventory.json`. Each inventory file maps original names to identical bytes in `assets/objects/<SHA-256>`. The signed APK readback checked every file in both profiles. Both entries derive from the same source baseline but are separate Web binaries, with M03 closed and no end-to-end connection.
+- The Java sources compile with ECJ Java 8 against Android SDK 35; D8 runs with minimum API 28. The restored Java sources were recompiled and reproduce `classes.dex` byte-for-byte from the privately delivered signed APK. AAPT2 links the manifest with Android SDK 35 and likewise reproduces the binary manifest byte-for-byte.
+- For fresh preview packaging, keep this separate package ID, use only the corresponding two approved constrained Web inventories and synthetic starts, align the unsigned APK and sign with a newly generated preview-only key. Never use or access a release key. Keep credentials and app assets out of Git.
+- Evidence is recorded in `checks/m02/android-isolated-preview-assembly.json`. Signature/manifest/alignment/byte checks and Chromium input checks are not Android device, emulator, install, or old-save tests. No official build or connector was published.

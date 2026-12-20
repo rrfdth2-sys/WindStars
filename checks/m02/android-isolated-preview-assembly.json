@@ -1,0 +1,82 @@
+{
+  "status": "PASS_PRIVATE_ANDROID_PREVIEW_ASSEMBLY_NOT_RUNTIME",
+  "sourceBase": "fde824701558c054ab932d8bfecad3a937d587ed",
+  "package": "art.windstars.realm.m02preview",
+  "versionName": "0.4.0-m02preview.1",
+  "versionCode": 1,
+  "minSdk": 28,
+  "targetSdk": 35,
+  "apkBytes": 15820326,
+  "apkSHA256": "aa4b0a1575a9db35a2bb214ce79378b96ac038ec41369d2750a06de8b96a35b3",
+  "previewTestCertificateSHA256": "a956b0b0c73fdfbffbd4f69355de7b7a8cf702d798be53da70886216bd791482",
+  "freshPreviewKeyOnly": true,
+  "signature": {
+    "v3DeclaredMinSdk": true,
+    "v2SeparateVerification": true,
+    "aligned": true
+  },
+  "returnedAPKSourceReproduction": {
+    "classesDexByteIdentical": true,
+    "dexSHA256": "842fbfd7ea9e55887a65a5b7b2b55199d3ba28d4a239a32127f145670f618d44",
+    "compiledManifestByteIdentical": true,
+    "manifestSHA256": "b14e6b4f5f5ad5e8008a69e61a54bbf62f14775bc2fa38dbff245be7e4fa6023"
+  },
+  "staticPolicies": {
+    "status": "PASS_COMPILED_PREVIEW_MANIFEST_CONTRACT",
+    "package": "art.windstars.realm.m02preview",
+    "min": 28,
+    "target": 35,
+    "versionName": "0.4.0-m02preview.1",
+    "permissionCount": 0,
+    "menuOnlyExported": true,
+    "privateYardProcess": ":yard_preview",
+    "privateShaftProcess": ":shaft_preview",
+    "appBackup": false,
+    "appDebuggable": false
+  },
+  "embeddedVariants": {
+    "yard": {
+      "files": 93,
+      "bytes": 26206274,
+      "sha256": "d93d538616594f0c46269bc18ccbb4d62899625848566d028bec271b79eea8b3"
+    },
+    "shaft": {
+      "files": 91,
+      "bytes": 26129586,
+      "sha256": "dc62985ab0ce8b2552aee323ee4b197fd0a0597668ade81e0697b6c5565ecb78"
+    }
+  },
+  "uniqueBlobs": 106,
+  "exactInputChromiumSmokes": [
+    {
+      "file": "yard-final-smoke-r2.json",
+      "sha256": "2f364f3b95ead13688c4f39d9c0273d6344d2c82122f93304efe549606c46dd8",
+      "status": "PASS_LIMITED_PRIVATE_CHROMIUM_ENTRY_SMOKE",
+      "mode": "yard",
+      "pin": {
+        "files": 93,
+        "bytes": 26206274,
+        "sha256": "d93d538616594f0c46269bc18ccbb4d62899625848566d028bec271b79eea8b3"
+      }
+    },
+    {
+      "file": "shaft-final-smoke-r2.json",
+      "sha256": "a2e6584f556bdb6aab6b2811ca8ad28fb4d18a40730be354ab29ee2e01c292e1",
+      "status": "PASS_LIMITED_PRIVATE_CHROMIUM_ENTRY_SMOKE",
+      "mode": "shaft",
+      "pin": {
+        "files": 91,
+        "bytes": 26129586,
+        "sha256": "dc62985ab0ce8b2552aee323ee4b197fd0a0597668ade81e0697b6c5565ecb78"
+      }
+    }
+  ],
+  "androidInstall": "NOT RUN",
+  "androidRuntime": "NOT RUN",
+  "emulator": "UNAVAILABLE",
+  "realUserSave": "NOT RUN; no formal save reads/import/export",
+  "notSameBuildEndToEnd": true,
+  "m03": false,
+  "addedOperationalRailM": 0,
+  "verificationArchiveSHA256": "408a10f5c344551beae6474ec394aaa01b88992d73d8a6bf1f0fa60b149b10be"
+}
