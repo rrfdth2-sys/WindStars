@@ -640,3 +640,9 @@ or an Android benchmark. Old-map B24 geometry and storage untouched.
 ## C03 · 灵角璃月第一版对照
 - e9622d8 后的测试构建 f466c2bce03a2d21，恢复入口 tools/rig.mjs、tools/liyue、[第一版对照及日志](checks/c03-liyue/README.md)。主体造型、剑、短尾及手掌握放已在 Web 运行。C03、C06、存档和内容协议通过，未验 Android。
 - 美术验收未完成。根据补充的正侧背及局部图继续做模型本身，暂停动作细调。未签发 APK。
+
+## C03 · 灵角璃月第二版模型与手部
+
+- 接续 4f11028，Web 0.4.0 构建 b43d246dc8136a8d。以最后一张白底三视图定位膝、靴、腰、眼，重做脸部轮廓、后编发、服饰边线、膝盖暗部、手套和尾鳞，保持游戏原骨架挂点。恢复入口 tools/rig.mjs、tools/liyue、src/character.ts、src/animation/actions.ts 和 [实测、截图及复现](checks/c03-liyue-r2/README.md)。
+- 双手各五条指链，握剑时前臂分担轴向旋转，腕部联合限幅，肩部补偿。保留现有四段连击和物理落地判定，未新增技能。Web 构建、回读、审计、模型查看页、握剑、尾部、C03 和 C06 检查通过。游戏角色含翼剑 152,736 三角面，另有描边，需在 Android 真机评估耗时。
+- 待复核细发、金边、动态阴影和极端角度穿插。Android、实体手柄、全图及全部存档未在本批重测。未改 B25、M02/M03、应用 ID 或存档格式，未签发 APK。

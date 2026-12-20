@@ -1,0 +1,191 @@
+// Read-only asset inspection. No clock, mixer tick, input controller or animation loop.
+import * as T from "three";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { Character } from "../../../src/character";
+const canvas = document.querySelector("canvas")!;
+const status = document.getElementById("status")!;
+const zoom = document.querySelector<HTMLInputElement>("#zoom")!;
+const renderer = new T.WebGLRenderer({
+  canvas,
+  antialias: true,
+  alpha: true,
+  preserveDrawingBuffer: true,
+});
+const scene = new T.Scene(),
+  camera = new T.OrthographicCamera(-1, 1, 1, -1, 0.01, 30);
+camera.layers.enable(1);
+const sun = new T.DirectionalLight(0xfff2e3, 2.12);
+scene.add(sun, sun.target, new T.HemisphereLight(0xfffaff, 0xabb7e2, 1.95));
+const focus = new T.Vector3();
+const loader = new GLTFLoader();
+let model: Character | undefined;
+let equipped: Promise<Character> | undefined;
+let active: Character | undefined;
+let selection = 0;
+const download = document.querySelector<HTMLAnchorElement>("a[download]")!;
+function loadActor(file: string) {
+  return loader.loadAsync(file).then((asset) => {
+    const actor = new Character(scene, asset, sun);
+    actor.root.visible = false;
+    return actor;
+  });
+}
+let yaw = 0,
+  pitch = 0,
+  span = 2.15;
+function render() {
+  const w = canvas.clientWidth,
+    h = canvas.clientHeight;
+  if (!w || !h) return;
+  const ratio = w / h,
+    half = span * 0.5 * Math.max(1, 0.64 / ratio);
+  Object.assign(camera, {
+    left: -half * ratio,
+    right: half * ratio,
+    top: half,
+    bottom: -half,
+  });
+  camera.position
+    .set(
+      Math.sin(yaw) * Math.cos(pitch),
+      Math.sin(pitch),
+      -Math.cos(yaw) * Math.cos(pitch),
+    )
+    .multiplyScalar(8)
+    .add(focus);
+  camera.lookAt(focus);
+  camera.updateProjectionMatrix();
+  sun.position
+    .set(Math.sin(yaw + 0.65) * 6, 7, -Math.cos(yaw + 0.65) * 6)
+    .add(focus);
+  sun.target.position.copy(focus);
+  renderer.render(scene, camera);
+  document.getElementById("ground")!.hidden =
+    span < 2.12 || Math.abs(pitch) > 0.03;
+}
+function resize() {
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setSize(canvas.clientWidth, canvas.clientHeight, false);
+  render();
+}
+function setSpan(value: number) {
+  span = T.MathUtils.clamp(value, 0.22, 2.15);
+  zoom.value = String((100 * Math.log(2.15 / span)) / Math.log(2.15 / 0.22));
+}
+const views: [string, string, number, number, number, number, number][] = [
+  ["front", "正面", 0, 0, 0.97, 0, 2.15],
+  ["turn", "斜侧", 0.62, 0, 0.97, 0.08, 2.15],
+  ["left", "左侧", -Math.PI / 2, 0, 0.97, 0.23, 2.15],
+  ["right", "右侧", Math.PI / 2, 0, 0.97, 0.23, 2.15],
+  ["back", "背面", Math.PI, 0, 0.97, 0, 2.15],
+  ["rear", "后侧", 2.58, 0, 0.97, 0.11, 2.15],
+  ["sword", "持剑", 0.35, 0, 0.97, -0.08, 2.15],
+  ["grip", "握柄", -0.71, 0, 0, 0, 0.36],
+  ["portrait", "面部", 0.22, 0, 1.632, -0.035, 0.693],
+  ["horn", "角饰", 1.02, 0.137, 1.703, 0.015, 0.52],
+  ["braid", "后编发", Math.PI, 0, 1.55, 0.17, 0.772],
+  ["sleeve", "袖口", 0.28, 0.22, 1.248, -0.025, 0.61],
+  ["dress", "裙摆", 0.14, 0, 1.14, 0, 0.94],
+  ["tail", "尾鳍", 3.44, 0.32, 0.517, 0.563, 0.82],
+  ["hand", "左手背", -0.46, -0.313, 0.978, -0.063, 0.267],
+  ["handR", "右手背", 0.46, 0.313, 0.978, -0.063, 0.267],
+  ["palmL", "左手掌", 3.12, -0.313, 0.978, -0.063, 0.267],
+  ["palmR", "右手掌", 3.17, 0.313, 0.978, -0.063, 0.267],
+  ["knee", "膝部", 0, 0, 0.676, -0.02, 0.523],
+  ["profile", "侧脸", 1.53, 0, 1.664, -0.023, 0.553],
+  ["fingers", "指节", 2.52, 0, 0, 0, 0.29],
+  ["boot", "靴饰", 0.81, 0, 0.244, -0.025, 0.69],
+];
+for (const [i, [id, name, a, x, y, z, d]] of views.entries()) {
+  const b = document.createElement("button");
+  b.textContent = name;
+  b.id = id;
+  b.onclick = async () => {
+    if (!model) return;
+    const current = ++selection;
+    const armed = ["sword", "grip", "fingers"].includes(id);
+    let target = model;
+    if (armed) {
+      status.hidden = false;
+      status.textContent = "正在载入持剑模型…";
+      try {
+        target = await (equipped ??= loadActor("./Liyue.glb"));
+      } catch {
+        equipped = undefined;
+        if (current === selection)
+          status.textContent = "加载失败，请再次点按持剑视角。";
+        return;
+      }
+    }
+    if (current !== selection) return;
+    status.hidden = true;
+    if (active) active.root.visible = false;
+    active = target;
+    active.root.visible = true;
+    download.href = armed ? "./Liyue.glb" : "./Liyue-Figure.glb";
+    download.textContent = armed ? "下载持剑 GLB" : "下载纯角色 GLB";
+    document
+      .querySelectorAll("button")
+      .forEach((other) =>
+        other.setAttribute("aria-pressed", String(other === b)),
+      );
+    document.getElementById("caption")!.textContent = name;
+    yaw = a;
+    pitch = 0;
+    focus.set(x, y, z);
+    if (id === "grip" || id === "fingers") {
+      active.bone("blade").getWorldPosition(focus);
+      pitch = -0.21;
+    }
+    setSpan(d);
+    render();
+    canvas.dataset.view = id;
+  };
+  document.getElementById(i < 8 ? "angles" : "details")!.append(b);
+}
+zoom.oninput = () => {
+  setSpan(2.15 * Math.pow(0.22 / 2.15, Number(zoom.value) / 100));
+  render();
+};
+canvas.onwheel = (e) => {
+  e.preventDefault();
+  setSpan(span * Math.exp(e.deltaY * 0.001));
+  render();
+};
+const touches = new Map<number, T.Vector2>();
+function distance() {
+  const [a, b] = touches.values();
+  return a && b ? a.distanceTo(b) : 0;
+}
+canvas.onpointerdown = (e) => {
+  canvas.setPointerCapture(e.pointerId);
+  touches.set(e.pointerId, new T.Vector2(e.clientX, e.clientY));
+};
+canvas.onpointermove = (e) => {
+  const p = touches.get(e.pointerId);
+  if (!p) return;
+  const before = distance();
+  const dx = e.clientX - p.x,
+    dy = e.clientY - p.y;
+  p.set(e.clientX, e.clientY);
+  if (touches.size > 1) setSpan((span * before) / Math.max(1, distance()));
+  else {
+    yaw += dx * 0.011;
+    pitch = T.MathUtils.clamp(pitch + dy * 0.007, -0.58, 0.62);
+  }
+  render();
+};
+canvas.onlostpointercapture = (e) => {
+  touches.delete(e.pointerId);
+};
+loadActor("./Liyue-Figure.glb")
+  .then((figure) => {
+    model = figure;
+    new ResizeObserver(resize).observe(canvas);
+    resize();
+    document.getElementById("front")!.click();
+  })
+  .catch((error) => {
+    console.error(error);
+    status.textContent = "模型载入失败，请检查 GLB 文件后刷新。";
+  });

@@ -205,7 +205,8 @@ export class GroundPose {
         w,
         arm - 0.46 * brake - 0.68 * crouch,
         0.06 * s,
-        s * (0.15 + 0.26 * brake + 0.15 * crouch + 0.23 * m.lift),
+        // Leave room for the hip socket beside the relaxed right hand.
+        s * ((s === 1 ? 0.227 : 0.15) + 0.26 * brake + 0.15 * crouch + 0.23 * m.lift),
       );
       rig.rotate(
         "fore" + s,

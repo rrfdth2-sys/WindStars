@@ -50,7 +50,13 @@ await withBrowser(async (page) => {
     const { geometry: g, skeleton } = mesh;
     const blade = hero.bone("blade");
     const finger = () =>
-      hero.bone("curl3").quaternion.angleTo(new T.Quaternion());
+      hero
+        .bone("middle2_R")
+        .quaternion.angleTo(
+          new T.Quaternion().fromArray(
+            hero.bone("middle2_R").userData.gripRotation,
+          ),
+        );
     if (!baseline) {
       if (
         !mesh.material.map ||
@@ -58,11 +64,78 @@ await withBrowser(async (page) => {
       )
         throw Error("Missing eye atlas");
       if (finger() < 0.7) throw Error("Hand did not relax after holstering");
-      if (skeleton.bones.length !== 33 || file.animations.length !== 28)
+      if (skeleton.bones.length !== 62 || file.animations.length !== 28)
         throw Error("Unexpected rig");
     }
     // The blade is part of the live mesh. Limit drawing to its triangles
     // for the three weapon details, after the complete character views.
+    window.checkHand = () => {
+      const hand = hero.bone("hand1"),
+        palm = hero.bone("palm1"),
+        q = new T.Quaternion();
+      const incoming = hand.position.clone().normalize();
+      let maxBend = 0,
+        maxPalm = 0,
+        held = 0;
+      const segments = skeleton.bones.filter((b) =>
+        /^(index|middle|ring|little|thumb)[23]_R$/.test(b.name),
+      );
+      if (segments.length !== 10) throw Error("Missing finger chains");
+      const lengths = segments.map((b) => b.position.length());
+      const states = new Set();
+      for (let i = 0; i < 166; i++) {
+        if ([0, 23, 48, 75].includes(i)) {
+          game.press("down");
+          game.press("up");
+        }
+        advance(1);
+        for (const [j, b] of segments.entries()) {
+          if (
+            Math.abs(b.position.length() - lengths[j]) > 1e-6 ||
+            b.quaternion.angleTo(q) > 1.72
+          )
+            throw Error("Folded or stretched phalanx: " + b.name);
+        }
+        if (game.motion.draw < 0.99) continue;
+        held++;
+        states.add(game.anim);
+        maxBend = Math.max(maxBend, hand.quaternion.angleTo(q));
+        const out = palm.position.clone().applyQuaternion(hand.quaternion);
+        maxPalm = Math.max(maxPalm, incoming.angleTo(out));
+        if (finger() > 0.001) throw Error("Released a finger before the blade");
+      }
+      if (
+        !held ||
+        !["slash1", "slash2", "slash3", "slash4"].every((name) =>
+          states.has(name),
+        ) ||
+        maxBend > 0.75 ||
+        maxPalm > 0.91
+      )
+        throw Error(
+          "Missing strike or excessive wrist angle: " +
+            JSON.stringify({ held, maxBend, maxPalm }),
+        );
+      return { held, maxBend, maxPalm, states: [...states] };
+    };
+    window.measure = () => {
+      scene.updateMatrixWorld(true);
+      const point = new T.Vector3(),
+        inv = blade.matrixWorld.clone().invert().multiply(mesh.matrixWorld);
+      const mins = {};
+      const attr = g.attributes;
+      for (let i = 0; i < attr.position.count; i++) {
+        const name = skeleton.bones[attr.skinIndex.getX(i)].name;
+        const match = /^(index|middle|ring|little|thumb)\d_R$/.exec(name);
+        if (!match) continue;
+        mesh
+          .applyBoneTransform(i, point.fromBufferAttribute(attr.position, i))
+          .applyMatrix4(inv);
+        const key = match[1];
+        mins[key] = Math.min(mins[key] ?? 1, Math.hypot(point.x, point.z));
+      }
+      return mins;
+    };
     window.weaponView = () => {
       if (
         !baseline &&
@@ -118,7 +191,21 @@ await withBrowser(async (page) => {
         -Math.cos(angle + 0.65) * 6,
       );
       sun.target.position.copy(game.p);
-      if (weapon) {
+      if (weapon === "grip") {
+        const center = blade.getWorldPosition(new T.Vector3()),
+          q = hero.bone("hand1").getWorldQuaternion(new T.Quaternion());
+        cam.up.set(0, 1, 0).applyQuaternion(q);
+        cam.position
+          .set(0.154 * Math.sin(angle), -0.028, -0.154 * Math.cos(angle))
+          .applyQuaternion(q)
+          .add(center);
+        cam.lookAt(center);
+        sun.position
+          .set(6 * Math.sin(angle + 0.65), 5, -6 * Math.cos(angle + 0.65))
+          .applyQuaternion(q)
+          .add(center);
+        sun.target.position.copy(center);
+      } else if (weapon) {
         const center = blade.localToWorld(new T.Vector3(0, 0.46, 0)),
           q = blade.getWorldQuaternion(new T.Quaternion());
         cam.up.set(0, -1, 0).applyQuaternion(q);
@@ -138,6 +225,12 @@ await withBrowser(async (page) => {
     };
     window.game = game;
   }, !!process.env.BASELINE);
+  if (!process.env.BASELINE) {
+    const relaxed = await page.evaluate(() => measure());
+    console.log("Resting fingers by stowed handle", relaxed);
+    if (Object.values(relaxed).some(r=>r < .019))
+      throw Error("Relaxed hand inside stowed grip");
+  }
   async function snap(name, ...args) {
     const data = await page.evaluate((args) => draw(...args), args);
     writeFileSync(
@@ -161,6 +254,19 @@ await withBrowser(async (page) => {
     advance(38);
   });
   await snap("sword", -0.45, 1.15, 2.6, 1160, 980);
+  if (!process.env.BASELINE) {
+    const mins = await page.evaluate(() => measure());
+    console.log("Nearest skinned finger radii from blade axis", mins);
+    if (
+      Object.keys(mins).length !== 5 ||
+      Object.values(mins).some((r) => r < 0.0164 || r > 0.022)
+    )
+      throw Error("Grip surface check failed");
+    await snap("wrist", -0.86, 0, 0.45, 820, 820, "grip");
+    await snap("thumb", -1.47, 0, 0.212, 820, 820, "grip");
+    await snap("curl", 1.88, 0, 0.212, 820, 820, "grip");
+    await snap("fingers", -2.82, 0, 0.212, 820, 820, "grip");
+  }
   await page.evaluate(() => weaponView());
   for (const [name, angle] of [
     ["blade", 0],
@@ -169,10 +275,12 @@ await withBrowser(async (page) => {
   ])
     await snap(name, angle, 0, 1.36, 374, 1152, true);
   await page.evaluate(() => restoreHand());
+  if (!process.env.BASELINE)
+    console.log("Wrist radians", await page.evaluate(() => checkHand()));
   console.log(
-    "PASS eleven views with Character.update and current game skin",
+    "PASS model views with Character.update and current game skin",
     process.env.BASELINE
       ? "baseline"
-      : "eye atlas, 33 joints, open / close / cancel grip",
+      : "eye atlas, 62 joints, open / close / cancel grip",
   );
 });

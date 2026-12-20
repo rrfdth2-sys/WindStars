@@ -53,10 +53,19 @@ for (const s of [-1, 1]) {
       );
   }
 }
+const jointRest = new Map();
+for (const node of root.listSkins()[0].listJoints()) {
+  const { gripRotation, gripOffset } = node.getExtras();
+  if (!gripRotation) continue;
+  jointRest.set(node.getName(), [...node.getTranslation()]);
+  node.setRotation(gripRotation);
+  if (gripOffset) node.setTranslation(gripOffset);
+}
+assert.equal(jointRest.size, 16);
 const plain = new NodeIO();
 await plain.write(out + "/Liyue.glb", doc);
 const decoded = (await plain.read(out + "/Liyue.glb")).getRoot();
-assert.equal(decoded.listSkins()[0].listJoints().length, 33);
+assert.equal(decoded.listSkins()[0].listJoints().length, 62);
 assert.equal(decoded.listAnimations().length, 28);
 assert.equal(decoded.listTextures().length, 1);
 
@@ -131,6 +140,72 @@ const mesh = (await plain.read(out + "/Sword.glb"))
   .listPrimitives()[0];
 assert.equal(mesh.getIndices().getCount(), faces.length);
 console.log(
-  "PASS plain GLB round-trip, 33 joints, 28 clips, embedded painted eyes, weapon triangles",
+  "PASS plain GLB round-trip, 62 joints, 28 clips, embedded painted eyes, weapon triangles",
   faces.length / 3,
+);
+
+// A neutral, unequipped sculpt for comparing silhouettes. Work on a
+// separate document after exporting the gameplay rig. The weapon is
+// authored last, followed immediately by the hip carrier.
+const figure = await plain.read(out + "/Liyue.glb");
+const fig = figure.getRoot();
+const part = fig.listMeshes()[0].listPrimitives()[0];
+const slots = fig.listSkins()[0].listJoints();
+const lookup = Object.fromEntries(slots.map((j) => [j.getName(), j]));
+const verts = part.getIndices().getArray(),
+  joints = part.getAttribute("JOINTS_0").getArray();
+const selected = new Map(),
+  triangles = [];
+const nameAt = (k) => slots[joints[k * 4]].getName();
+const end = verts.findIndex((i) => nameAt(i) === "blade");
+assert(end > 0 && end % 3 === 0);
+for (let i = 0; i < end; i += 3) {
+  if (nameAt(verts[i]).startsWith("wing")) continue;
+  for (const k of verts.subarray(i, i + 3)) {
+    assert(!nameAt(k).startsWith("wing"));
+    if (!selected.has(k)) selected.set(k, selected.size);
+    triangles.push(selected.get(k));
+  }
+}
+for (const attr of part.listAttributes()) {
+  const size = attr.getElementSize(),
+    src = attr.getArray(),
+    data = new src.constructor(selected.size * size);
+  for (const [k, index] of selected)
+    data.set(src.subarray(k * size, (k + 1) * size), index * size);
+  attr.setArray(data);
+}
+part.getIndices().setArray(new Uint32Array(triangles));
+for (const clip of fig.listAnimations()) clip.dispose();
+for (const sign of [-1, 1]) {
+  lookup["arm" + sign].setRotation(rotation(0, 0, sign * 0.073));
+  lookup["fore" + sign].setRotation(rotation(0.04, 0, sign * 0.02));
+  lookup["hand" + sign].setRotation(
+    new Quaternion()
+      .setFromEuler(new Euler(0, sign * 1.04, sign * 0.32, "ZXY"))
+      .toArray(),
+  );
+}
+for (const [name, translation] of jointRest) {
+  lookup[name].setTranslation(translation).setRotation([0, 0, 0, 1]);
+}
+for (const acc of fig.listAccessors()) {
+  if (acc.listParents().every((parent) => parent === fig)) acc.dispose();
+}
+await plain.write(out + "/Liyue-Figure.glb", figure);
+const check = (await plain.read(out + "/Liyue-Figure.glb")).getRoot();
+assert.equal(check.listAnimations().length, 0);
+const skin = check.listMeshes()[0].listPrimitives()[0];
+assert(
+  skin
+    .getIndices()
+    .getArray()
+    .every((i) => i < selected.size),
+);
+console.log(
+  "PASS neutral inspection copy",
+  selected.size,
+  "vertices",
+  triangles.length / 3,
+  "triangles",
 );

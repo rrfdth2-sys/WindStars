@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="zh-CN">
+  <link rel="icon" href="data:," />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#eef4fc" />
+  <title>灵角 · 璃月 | WindStars</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      color: #162f4c;
+      background: #f9f9f6;
+      font:
+        15px/1.5 system-ui,
+        sans-serif;
+      display: grid;
+      grid-template-columns: 1fr 288px;
+      height: 100vh;
+      height: 100dvh;
+    }
+    #stage {
+      position: relative;
+      overflow: hidden;
+      min-height: 0;
+      background: radial-gradient(
+        ellipse at 50% 43%,
+        #fff 0%,
+        #edf3fb 56%,
+        #d5dfef 100%
+      );
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      cursor: grab;
+      position: relative;
+    }
+    canvas:active {
+      cursor: grabbing;
+    }
+    header,
+    footer {
+      position: absolute;
+      pointer-events: none;
+      left: 5%;
+      right: 5%;
+      display: flex;
+      justify-content: space-between;
+      color: #2e4a66;
+    }
+    header {
+      top: 4%;
+      letter-spacing: 0.06em;
+      font-family: Georgia, serif;
+      font-size: 19px;
+    }
+    footer {
+      bottom: 3%;
+      font-size: 13px;
+    }
+    #ground {
+      position: absolute;
+      left: 50%;
+      bottom: 4.2%;
+      width: 40%;
+      height: 3.6%;
+      background: radial-gradient(ellipse, #5e70a748, transparent 68%);
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+    aside {
+      padding: clamp(18px, 5vh, 65px) 24px;
+      overflow: auto;
+      border-left: 1px solid #b493586b;
+    }
+    h1 {
+      font: 600 29px/1.4 serif;
+      letter-spacing: 0.08em;
+      margin: 0;
+    }
+    small {
+      color: #097380;
+      letter-spacing: 0.15em;
+      font:
+        italic 15px Georgia,
+        serif;
+    }
+    h2 {
+      font-size: 13px;
+      color: #466078;
+      font-weight: 500;
+      margin: 24px 0 8px;
+    }
+    nav {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+    }
+    button,
+    a {
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+      padding: 8px;
+      background: transparent;
+      border: 1px solid #cbd5dd;
+      border-radius: 5px;
+    }
+    button:hover,
+    button:focus-visible {
+      border-color: #107090;
+    }
+    [aria-pressed="true"] {
+      background: #115773;
+      color: white;
+      border-color: #115773;
+    }
+    input {
+      width: 100%;
+      accent-color: #115773;
+    }
+    a {
+      display: block;
+      text-align: center;
+      margin-top: 16px;
+      text-decoration: none;
+      border-color: #b18f59;
+    }
+    #status {
+      position: absolute;
+      top: 45%;
+      width: 100%;
+      text-align: center;
+    }
+    @media (max-width: 700px) and (orientation: portrait) {
+      body {
+        grid-template-columns: 1fr;
+        grid-template-rows: minmax(0, 1fr) auto;
+      }
+      aside {
+        border: 0;
+        border-top: 1px solid #b493586b;
+        padding: 12px 14px 16px;
+      }
+      h1 {
+        font-size: 19px;
+        display: inline;
+      }
+      small {
+        margin-left: 10px;
+        font-size: 12px;
+      }
+      h2 {
+        display: none;
+      }
+      nav {
+        grid-template-columns: repeat(4, 1fr);
+        margin: 7px 0;
+        gap: 4px;
+      }
+      button,
+      a {
+        font-size: 13px;
+        padding: 6px 0;
+      }
+      a {
+        margin-top: 0;
+        display: inline-block;
+        width: 40%;
+        vertical-align: middle;
+      }
+      input {
+        width: 54%;
+        margin-right: 4%;
+        vertical-align: middle;
+      }
+      header {
+        font-size: 14px;
+        top: 2%;
+      }
+      footer {
+        font-size: 11px;
+        bottom: 1%;
+      }
+    }
+    @media (max-height: 590px) and (orientation: landscape) {
+      body {
+        grid-template-columns: 1fr 224px;
+      }
+      aside {
+        padding: 9px 12px;
+      }
+      h1 {
+        font-size: 19px;
+      }
+      small {
+        display: none;
+      }
+      h2 {
+        margin: 5px 0;
+        font-size: 11px;
+      }
+      button,
+      a {
+        font-size: 12px;
+        padding: 4px;
+      }
+      nav {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 4px;
+      }
+      a {
+        margin: 4px 0;
+      }
+      header {
+        font-size: 14px;
+      }
+      footer {
+        font-size: 11px;
+      }
+    }
+  </style>
+  <main id="stage">
+    <div id="ground"></div>
+    <canvas aria-label="拖动旋转璃月模型，双指或滚轮缩放"></canvas>
+    <header><b>✧ WindStars</b><span id="caption"></span></header>
+    <footer><span>拖动旋转 · 双指缩放</span><span>模型审阅 02</span></footer>
+    <div id="status">正在载入璃月模型…</div>
+  </main>
+  <aside>
+    <h1>灵角 · 璃月</h1>
+    <small>Lingjiao · Liyue</small>
+    <h2>全身视角</h2>
+    <nav id="angles"></nav>
+    <h2>局部细节</h2>
+    <nav id="details"></nav>
+    <h2>缩放</h2>
+    <input
+      aria-label="模型缩放"
+      id="zoom"
+      type="range"
+      min="0"
+      max="100"
+      value="0"
+    />
+    <a href="./Liyue-Figure.glb" download>下载纯角色 GLB</a>
+  </aside>
+  <script type="module" src="./main.ts"></script>
+</html>

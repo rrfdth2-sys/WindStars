@@ -26,6 +26,13 @@ export class Character {
   private attacks = new ActionPose();
   private mount = new SwordMount();
   private fingers?: T.Object3D[];
+  private grip: {
+    joint: T.Object3D;
+    rest: T.Vector3;
+    closed: T.Vector3;
+    rotation: T.Quaternion;
+  }[] = [];
+  private neutral = new T.Quaternion();
   private water = new WaterPose();
   private ground = new GroundPose();
   private sample?: MotionSample;
@@ -47,6 +54,19 @@ export class Character {
     scene.add(this.root);
     this.root.layers.set(1);
     const m = file.scene.getObjectByName("Liora") as T.SkinnedMesh;
+    this.bone("hand1").traverse((joint) => {
+      const { gripRotation, gripOffset } = joint.userData;
+      if (!gripRotation) return;
+      this.grip.push({
+        joint,
+        rest: joint.position.clone(),
+        closed: gripOffset
+          ? new V().fromArray(gripOffset)
+          : joint.position.clone(),
+        rotation: new T.Quaternion().fromArray(gripRotation).normalize(),
+      });
+    });
+    // Compatibility with the first inspection build's shared glove.
     if (file.scene.getObjectByName("curl1"))
       this.fingers = [1, 2, 3].map((i) => this.pose.get("curl" + i));
     m.layers.set(1);
@@ -99,7 +119,16 @@ export class Character {
           float strand = 1. - smoothstep(.02,.045,abs(vMapUv.y-.45));
           vec3 soft = base * mix(vec3(.72,.75,.89),vec3(1.02),.56+.44*lit);
           soft *= mix(vec3(.45,.56,.84),vec3(1.),keyStrength);
-          outgoingLight=mix(outgoingLight,soft,.75*face+.59*strand);
+          // Hair sweeps reserve a narrow white strip for longitudinal
+          // strands. Fade subpixel detail before it can shimmer at distance.
+          float fiber = (vMapUv.x-.059)*24.;
+          float arc = (vMapUv.y-.441)*55.56;
+          float band = fiber*41.+3.*sin(arc*8.+fiber*4.);
+          float fine = (1.-smoothstep(.65,3.,fwidth(band)))*strand;
+          float stroke = sin(band)+.5*cos(1.7*band+.7);
+          soft *= 1.+fine*.042*stroke;
+          soft += vec3(.13,.12,.17)*fine*smoothstep(.7,.98,cos(arc*11.+.6*fiber))*max(0.,stroke)*keyStrength;
+          outgoingLight=mix(outgoingLight,soft,.86*face+.63*strand);
           if(vMapUv.x>.15)outgoingLight=base*mix(vec3(.54,.64,.9),vec3(1.),keyStrength);
         #endif
         #include <opaque_fragment>`,
@@ -124,7 +153,7 @@ export class Character {
       }
       s.vertexShader = s.vertexShader.replace(
         "#include <begin_vertex>",
-        "vec3 transformed = position + normal * .00165;",
+        "vec3 transformed = position + normal * .00104;",
       );
     };
     const outline = new T.SkinnedMesh(m.geometry, line);
@@ -413,6 +442,17 @@ export class Character {
       this.poseState = "step-over";
     this.attacks.apply(this.pose);
     water.apply(this.pose);
+    // Artist-authored local rotations keep all finger segment lengths fixed.
+    // The thumb opposes the index last. The blade socket stays on the wrist.
+    for (const { joint, rest, closed, rotation } of this.grip) {
+      const amount = T.MathUtils.smoothstep(
+        sample.draw,
+        joint.name.startsWith("thumb") ? 0.56 : 0.37,
+        0.93,
+      );
+      joint.quaternion.slerpQuaternions(this.neutral, rotation, amount);
+      joint.position.lerpVectors(rest, closed, amount);
+    }
     if (this.fingers) {
       // Close on contact with the handle, relax as it returns to the hip.
       const open = 1 - T.MathUtils.smoothstep(sample.draw, 0.35, 0.89);

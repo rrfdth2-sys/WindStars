@@ -1,0 +1,70 @@
+import { chromium } from "playwright";
+import { preview } from "vite";
+import { mkdirSync, writeFileSync } from "node:fs";
+import { resolve } from "node:path";
+import assert from "node:assert/strict";
+const root = resolve(process.argv[2] || "v03-shots/liyue"),
+  out = root + "/shots";
+mkdirSync(out, { recursive: true });
+const server = await preview({
+  configFile: false,
+  build: { outDir: root + "/viewer" },
+  preview: { host: "127.0.0.1", port: 0 },
+});
+const browser = await chromium.launch({
+  executablePath: process.env.CHROMIUM || "/usr/bin/chromium",
+  args: [
+    "--no-sandbox",
+    "--use-angle=swiftshader",
+    "--enable-unsafe-swiftshader",
+  ],
+});
+try {
+  const page = await browser.newPage({
+    viewport: { width: 1248, height: 1080 },
+    hasTouch: true,
+  });
+  const errors = [];
+  page.on("pageerror", (e) => {
+    console.error(e.message);
+    errors.push(e.message);
+  });
+  page.on("console", (msg) => {
+    if (msg.type() === "error") console.error(msg.text().slice(-500));
+  });
+  await page.goto(server.resolvedUrls.local[0]);
+  await page.waitForSelector("#status", { state: "hidden", timeout: 120000 });
+  for (const id of (
+    process.env.VIEWS ||
+    "front left back portrait knee handR palmR grip fingers sword tail boot sleeve dress profile right turn rear horn braid hand palmL"
+  ).split(" ")) {
+    await page.click("#" + id);
+    await page.waitForFunction(
+      (id) => document.querySelector("canvas").dataset.view === id,
+      id,
+    );
+    const pixels = await page
+      .locator("canvas")
+      .evaluate((c) => c.toDataURL("image/png"));
+    writeFileSync(
+      out + "/" + id + ".png",
+      Buffer.from(pixels.split(",")[1], "base64"),
+    );
+    console.log(id);
+  }
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.tap("#front");
+  await page.screenshot({ path: out + "/mobile.png" });
+  await page.tap("#hand");
+  const turn = await page.locator("canvas").evaluate((c) => {
+    const first = c.toDataURL();
+    c.dispatchEvent(new WheelEvent("wheel", { deltaY: 180 }));
+    return first !== c.toDataURL();
+  });
+  assert(turn);
+  assert.deepEqual(errors, []);
+  console.log("PASS narrow viewport, image changed on zoom, no page errors");
+} finally {
+  await browser.close();
+  server.httpServer.close();
+}

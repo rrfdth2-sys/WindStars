@@ -28,8 +28,8 @@ bone("eyes", 0, 1.614, -0.131, "head");
 bone("mane", 0, 1.65, 0.12, "head");
 bone("tips", 0, 1.26, 0.24, "mane");
 bone("hem", 0, 1.01, 0, "pelvis");
-bone("tail", 0, 0.955, 0.155, "pelvis");
-bone("fin", 0.105, 0.538, 0.442, "tail");
+bone("tail", 0, 0.957, 0.083, "pelvis");
+bone("fin", 0.104, 0.556, 0.338, "tail");
 for (let s of [-1, 1]) {
   bone("thigh" + s, s * 0.101, 0.935, 0, "pelvis");
   bone("calf" + s, s * 0.103, 0.505, -0.032, "thigh" + s);
@@ -43,25 +43,234 @@ for (let s of [-1, 1]) {
 bone("blade", 0.314, 0.823, -0.052, "hand1");
 // Keep joint indices and clips. The fin pivots follow the shorter Liyue silhouette.
 // The five flex sections share one spine with the sweep probes in TailPose.
-bone("tailMid", 0.036, 0.712, 0.301, "tail");
+bone("tailMid", 0.028, 0.726, 0.198, "tail");
 nodes.tail.removeChild(nodes.fin);
 nodes.tailMid.addChild(nodes.fin);
 nodes.fin.setTranslation(origins.fin.clone().sub(origins.tailMid).toArray());
-bone("tailBend", 0.235, 0.438, 0.53, "fin");
-bone("tailFan", 0.397, 0.452, 0.565, "tailBend");
-bone("tailTip", 0.49, 0.607, 0.581, "tailFan");
-
-// Four fingers close together around the hilt. Share three flexible
-// creases across the glove so the original palm and blade stay untouched.
-const graspAxis = new V(0, Math.cos(-2.47), Math.sin(-2.47));
-const across = new V(0, graspAxis.z, -graspAxis.y);
-function knuckle(name, x, z, parent) {
-  const center = new V(0.316 + x, 0.804, -0.053).addScaledVector(across, z);
-  bone(name, ...center.toArray(), parent);
+bone("tailBend", 0.252, 0.482, 0.486, "fin");
+bone("tailFan", 0.427, 0.529, 0.584, "tailBend");
+bone("tailTip", 0.494, 0.743, 0.565, "tailFan");
+// Model the relaxed pose in wrist space. Store the socket-fit pose in
+// joint extras so model inspection, export and gameplay share one grip.
+const hands = new Map();
+const gripPitch = -2.47 + PI / 2;
+const hilt = new V(0.316, 0.804, -0.053);
+const mx = new V(1, 0, 0);
+const roll = new T.Quaternion().setFromAxisAngle(mx, gripPitch);
+const clasp = (x, along, across) =>
+  new V(x * 1.062, -across * 1.062, -along).applyQuaternion(roll).add(hilt);
+for (const s of [-1, 1]) {
+  const hand = "hand" + s,
+    palm = "palm" + s,
+    knuckles = new V(s * 0.32, 0.78, -0.05);
+  bone(palm, ...knuckles.toArray(), hand);
+  const palmTarget = clasp(0.028, 0, 0.005);
+  if (s === 1)
+    nodes[palm].setExtras({
+      gripRotation: roll.toArray(),
+      gripOffset: palmTarget.clone().sub(origins[hand]).toArray(),
+    });
+  const digits = [];
+  function phalanges(label, base, rest, closed, parent, thumb = false) {
+    const names = [],
+      path = [base];
+    let frame = thumb ? new T.Quaternion() : roll;
+    for (let j = 0; j < 3; j++) {
+      const key = label + (j + 1) + "_" + (s === 1 ? "R" : "L");
+      const origin = path[j],
+        goal = closed[j + 1].clone().sub(closed[j]);
+      const edge = rest[j].clone().setLength(goal.length());
+      const target = new T.Quaternion().setFromUnitVectors(
+        edge.clone().normalize(),
+        goal.normalize(),
+      );
+      if (!thumb) {
+        // Remove axial twist. The finger bends within its own sagittal
+        // plane after the palm has turned toward the hilt.
+        const local = goal.clone().applyQuaternion(roll.clone().invert());
+        target
+          .copy(roll)
+          .multiply(
+            new T.Quaternion().setFromUnitVectors(
+              edge.clone().normalize(),
+              local,
+            ),
+          );
+      }
+      bone(key, ...origin.toArray(), parent);
+      if (s === 1) {
+        const gripRotation = frame.clone().invert().multiply(target).toArray();
+        const extra = { gripRotation };
+        if (thumb && j === 0)
+          extra.gripOffset = closed[0].clone().sub(origins[hand]).toArray();
+        nodes[key].setExtras(extra);
+      }
+      names.push(key);
+      path.push(origin.clone().add(edge));
+      parent = key;
+      frame = target;
+    }
+    digits.push({ names, path, thumb });
+  }
+  // A shallow knuckle arc and independent MCP/PIP/DIP axes. The little
+  // finger is shorter, begins higher and curls a little more at rest.
+  for (let i = 0; i < 4; i++) {
+    const name = ["index", "middle", "ring", "little"][i],
+      along = [0.027, 0.0085, -0.0095, -0.0265][i];
+    const rise = [0.0015, 0, 0.002, 0.007][i];
+    const base = knuckles.clone().add(new V(0, rise, -along));
+    const rest = [0.035 + i * 0.039, 0.151 + i * 0.059, 0.22 + i * 0.074].map(
+      (flex, j) =>
+        new V(
+          -s * sin(flex),
+          -cos(flex),
+          [-0.116, -0.023, 0.044, 0.149][i] * (1 - 0.2 * j),
+        ),
+    );
+    const closed = [
+      clasp(0.028, along, 0.005 - rise),
+      clasp(
+        [0.007, 0.004, 0.005, 0.012][i],
+        along,
+        [0.029, 0.03, 0.029, 0.026][i],
+      ),
+      clasp(
+        [-0.014, -0.018, -0.017, -0.007][i],
+        along,
+        [0.024, 0.022, 0.021, 0.027][i],
+      ),
+      clasp(
+        [-0.026, -0.028, -0.027, -0.021][i],
+        along,
+        [0.009, 0.004, 0.006, 0.016][i],
+      ),
+    ];
+    phalanges(name, base, rest, closed, palm);
+  }
+  // Thumb saddle, metacarpophalangeal joint and interphalangeal joint.
+  // It opposes the index on the side of the grip, never inside the palm.
+  phalanges(
+    "thumb",
+    new V(s * 0.309, 0.827, -0.061),
+    [
+      new V(-s * 0.34, -0.71, -0.66),
+      new V(-s * 0.21, -0.83, -0.52),
+      new V(-s * 0.07, -0.95, -0.29),
+    ],
+    [
+      clasp(0.017, 0.019, -0.024),
+      clasp(-0.009, 0.033, -0.03),
+      clasp(-0.031, 0.031, -0.016),
+      clasp(-0.035, 0.029, 0.005),
+    ],
+    hand,
+    true,
+  );
+  hands.set(s, { palm, digits });
 }
-knuckle("curl1", 0.024, 0.02, "hand1");
-knuckle("curl2", -0.004, 0.031, "curl1");
-knuckle("curl3", -0.026, 0.016, "curl2");
+// The supplied front elevation is 802 px from sole (813) to horn (11).
+// Fit the original construction coordinates to those landmarks BEFORE
+// writing inverse bind matrices. The capsule and animation clock are unchanged.
+const level = (pixel) => ((813 - pixel) * 1.942) / 802;
+function mapBetween(y, keys) {
+  const i = keys.findIndex((row) => row[0] >= y);
+  if (i <= 0) {
+    const [start, end] = keys[i < 0 ? keys.length - 1 : 0];
+    return y - start + end;
+  }
+  const [a, x] = keys[i - 1],
+    [b, z] = keys[i];
+  return x + ((y - a) / (b - a)) * (z - x);
+}
+const legs = [
+  [0, 0],
+  [0.104, 0.104],
+  [0.169, level(717)],
+  [0.389, level(630)],
+  [0.463, level(594)],
+  [0.505, level(540)],
+  [0.72, level(464)],
+  [0.8, level(430)],
+  [0.935, 1.043],
+];
+const sleeves = [
+  [0.85, 1.053],
+  [0.905, level(367)],
+  [1.089, level(310)],
+  [1.299, level(237)],
+  [1.403, level(199)],
+];
+function tailorArm(p, s) {
+  const y = p.y;
+  const shift = mapBetween(y, [
+    [0.85, 0.065],
+    [1.089, 0.109],
+    [1.299, 0.07],
+    [1.403, 0.039],
+  ]);
+  const center = mapBetween(y, [
+    [0.85, 0.314],
+    [1.089, 0.27],
+    [1.299, 0.183],
+    [1.403, 0.131],
+  ]);
+  const taper = T.MathUtils.smoothstep(y, 0.85, 0.96);
+  p.x = s * (center - shift) + (p.x - s * center) * (1 - 0.17 * taper);
+  p.z *= 1 - 0.13 * taper;
+  p.y = mapBetween(y, sleeves);
+}
+const crown = (y) => y + 0.078 * (1.942 - y);
+function fit(p, part, s = 1) {
+  if (part === "head") {
+    const loose =
+      T.MathUtils.smoothstep(1.48 - p.y, 0, 0.39) *
+      T.MathUtils.smoothstep(p.z, -0.025, 0.065);
+    p.x *= 0.871 + 0.235 * loose;
+    p.z *= 0.948;
+    p.y = crown(p.y);
+  } else if (part === "leg") {
+    p.y = mapBetween(p.y, legs);
+  } else if (part === "arm") {
+    tailorArm(p, s);
+  } else if (part === "hand") {
+    p.x -= s * 0.065;
+    p.y += 0.203;
+  } else if (part === "dress") {
+    const skirt = T.MathUtils.smoothstep(1.22 - p.y, 0.04, 0.36);
+    p.x *= 0.831 + 0.09 * skirt;
+    p.z *= 0.89 + 0.035 * skirt;
+    p.y = mapBetween(p.y, [
+      [0.78, 0.841],
+      [1.164, level(305)],
+      [1.34, level(232)],
+      [1.41, level(202)],
+      [1.459, level(187)],
+      [1.53, 1.566],
+    ]);
+  } else if (part === "train") {
+    p.y += 0.085;
+    p.x *= 0.94;
+  }
+}
+for (const [name, p] of Object.entries(origins)) {
+  const s = Math.sign(p.x) || 1;
+  if (/^(arm|fore)/.test(name)) fit(p, "arm", s);
+  else if (/^(hand|palm|index|middle|ring|little|thumb|blade)/.test(name))
+    fit(p, "hand", s);
+  else if (/^(calf|thigh|foot)/.test(name)) fit(p, "leg", s);
+  else if (/^(head|eyes|mane|tips)/.test(name)) fit(p, "head", s);
+  else if (/^ribbon/.test(name)) fit(p, "train", s);
+  else if (name === "hem") fit(p, "dress");
+}
+for (const [name, p] of Object.entries(origins)) {
+  const parent = nodes[name].getParentNode();
+  nodes[name].setTranslation(
+    p
+      .clone()
+      .sub(parent ? origins[parent.getName()] : new V())
+      .toArray(),
+  );
+}
 skin.setInverseBindMatrices(
   acc(
     "MAT4",
@@ -89,13 +298,13 @@ function patch(n, m, evalPoint) {
   let offset = P.length / 3;
   for (let i = 0; i <= m; i++)
     for (let j = 0; j < n; j++) {
-      let [v, color, bone] = evalPoint(i / m, (j * PI * 2) / n, i);
+      let [v, color, bone, tex] = evalPoint(i / m, (j * PI * 2) / n, i);
       let [a, b = a, w = 0] = typeof bone === "string" ? [bone] : bone;
       if (!nodes[a] || !nodes[b]) throw Error(a + "/" + b);
       J.push(joints.indexOf(a), joints.indexOf(b), 0, 0);
       W.push(1 - w, w, 0, 0);
       P.push(...v.toArray());
-      uv.push(0.05, zone);
+      uv.push(...(tex || [0.05, zone]));
       C.push(
         ...(color instanceof T.Color ? color : new T.Color(color)).toArray(),
       );
@@ -155,6 +364,14 @@ function stroke(b, c, points, r, flat = 1, tip = false) {
   });
 }
 const mix = (a, b, t) => new T.Color(a).lerp(new T.Color(b), max(0, min(1, t)));
+function fitRange(start, part, s = 1) {
+  const p = new V();
+  for (let i = start; i < P.length; i += 3) {
+    p.fromArray(P, i);
+    fit(p, part, s);
+    p.toArray(P, i);
+  }
+}
 const body = "chest",
   hip = "pelvis",
   head = "head";
@@ -203,6 +420,7 @@ function lock(
         .addScaledVector(v, rad * flat * sin(a)),
       typeof c === "function" ? c(t, a) : c,
       weight(b, t),
+      zone === 0.45 ? [0.059 + 0.042 * cos(a), 0.441 + 0.018 * t] : null,
     ];
   });
 }
@@ -260,10 +478,10 @@ function band(b, x, y, z, w, h, d, c) {
 // piping crisp across the spine and the waist's two-joint blend.
 const waist = [hip, body, 0.65];
 loft([
-  [0.86, 0.133, 0.108, navy, hip],
-  [0.965, 0.131, 0.099, deep, hip],
-  [1.012, 0.117, 0.092, deep, hip],
-  [1.095, 0.116, 0.091, navy, [hip, body, 0.49]],
+  [0.86, 0.128, 0.104, navy, hip],
+  [0.965, 0.119, 0.09, deep, hip],
+  [1.012, 0.097, 0.08, deep, hip],
+  [1.095, 0.095, 0.077, navy, [hip, body, 0.49]],
   [1.16, 0.113, 0.09, deep, waist],
   [1.203, 0.121, 0.094, deep, [hip, body, 0.88]],
   [1.248, 0.139, 0.112, deep, body, 0, -0.007],
@@ -281,8 +499,8 @@ loft([
 ]);
 band(body, 0, 1.459, 0, 0.055, 0.019, 0.055, deep);
 for (const y of [1.44, 1.477]) band(body, 0, y, 0, 0.056, 0.003, 0.056, gold);
-band(waist, 0, 1.115, 0, 0.122, 0.018, 0.1, boot);
-for (const y of [1.096, 1.134]) band(waist, 0, y, 0, 0.123, 0.004, 0.101, gold);
+band(waist, 0, 1.115, 0, 0.124, 0.018, 0.103, boot);
+for (const y of [1.096, 1.134]) band(waist, 0, y, 0, 0.125, 0.004, 0.104, gold);
 for (const s of [-1, 1]) {
   fillet(
     body,
@@ -354,143 +572,316 @@ for (const s of [-1, 1]) {
     0.003,
   );
 }
-jewel(body, 0, 1.347, -0.13, 0.045, 0.064);
-jewel(waist, 0, 1.106, -0.108, 0.039, 0.054);
+jewel(body, 0, 1.347, -0.13, 0.039, 0.068);
+jewel(waist, 0, 1.106, -0.108, 0.034, 0.05);
 jewel(waist, 0, 1.106, 0.108, 0.034, 0.048, 1);
 jewel(waist, 0, 1.184, -0.104, 0.013, 0.025);
-// Three scalloped panels share fold peaks and the hem joint.
+
+// Cutouts and colored stones along the high waist and collar.
+jewel(body, 0, 1.458, -0.059, 0.011, 0.021);
+for (const s of [-1, 1]) {
+  for (let j = 0; j < 4; j++) {
+    const a = ((j + 0.65) * PI) / 8;
+    const x = s * 0.125 * sin(a),
+      z = -0.105 * cos(a);
+    jewel(waist, x, 1.108, z, 0.012, 0.021);
+    fillet(
+      waist,
+      [
+        [x, 1.089, z],
+        [x * 0.87, 1.083, z],
+        [x * 0.76, 1.094, z],
+      ],
+      0.0017,
+    );
+  }
+  fillet(
+    body,
+    [
+      [0, 1.393, -0.104],
+      [s * 0.047, 1.406, -0.086],
+      [s * 0.059, 1.427, -0.054],
+    ],
+    0.0026,
+    lightGold,
+  );
+  fillet(
+    body,
+    [
+      [s * 0.035, 1.351, -0.14],
+      [s * 0.069, 1.37, -0.126],
+      [s * 0.085, 1.383, -0.101],
+    ],
+    0.0029,
+  );
+  fillet(
+    body,
+    [
+      [s * 0.028, 1.338, -0.145],
+      [s * 0.062, 1.351, -0.127],
+      [s * 0.085, 1.378, -0.101],
+    ],
+    0.0021,
+  );
+  for (let j = 0; j < 2; j++) {
+    const x = 0.036 + j * 0.033;
+    fillet(
+      body,
+      [
+        [s * x, 1.166, -0.092],
+        [s * (x + 0.017), 1.218, -0.095],
+        [s * (x + 0.021), 1.261, -0.115],
+      ],
+      0.0017,
+      0x5eb4c5,
+    );
+  }
+}
+// Keep the original joints and fit the bodice to the high waistline.
+for (let k = 0; k < P.length; k += 3) {
+  const y = P[k + 1];
+  P[k] *= 0.887;
+  P[k + 2] *= 0.895;
+  P[k + 1] +=
+    0.059 *
+    T.MathUtils.smoothstep(y, 0.89, 1.085) *
+    (1 - T.MathUtils.smoothstep(y, 1.12, 1.39));
+}
+// Fold ridges coincide across three fabric layers. The trim and inlays
+// are evaluated on the same surface so they follow the fold into a turn.
 function skirt(t, a, l = 0, extra = 0) {
   const k = 1 - t,
     corner = (abs(Math.asin(sin(5 * a))) * 2) / PI;
   const radius =
-    0.118 +
-    k ** 1.04 * (0.163 - 0.006 * l) -
-    0.012 * k * cos(10 * a) +
-    0.006 * k * cos(20 * a) +
+    0.111 +
+    k ** 1.14 * (0.171 - 0.011 * l) -
+    0.014 * k * cos(10 * a) +
+    0.005 * k * cos(20 * a) +
+    0.004 * k * sin(a * 30) +
     extra;
   return new V(
     radius * cos(a),
-    1.105 - k * (0.284 + 0.016 * l + 0.022 * sin(a) + k * (0.052 * corner)),
-    radius * 0.93 * sin(a),
+    1.164 - k * (0.306 + 0.017 * l + 0.008 * sin(a) + k * (0.064 * corner)),
+    radius * 0.89 * sin(a),
   );
 }
 for (let l = 0; l < 3; l++) {
   const rows =
     l === 0
       ? [
-          0, 0.016, 0.035, 0.051, 0.068, 0.097, 0.16, 0.22, 0.29, 0.37, 0.48,
-          0.6, 0.8, 1,
+          0, 0.01, 0.019, 0.036, 0.044, 0.051, 0.077, 0.097, 0.15, 0.19, 0.25,
+          0.32, 0.41, 0.52, 0.66, 0.77, 0.86, 0.97, 1,
         ]
-      : [0, 0.045, 0.061, 0.12, 0.35, 0.66, 1];
-  patch(160, rows.length - 1, (u, a, i) => {
+      : [0, 0.012, 0.028, 0.061, 0.12, 0.23, 0.34];
+  patch(l === 0 ? 200 : 120, rows.length - 1, (u, a, i) => {
     const t = rows[i],
       k = 1 - t;
     let c =
       l === 2
-        ? milk
+        ? new T.Color(0x163757)
         : l === 1
-          ? 0x124d72
+          ? new T.Color(0x0c6186)
           : mix(
-              mix(0x095784, 0x46bae3, t * 3.2),
+              mix(0x044166, 0x279cb6, t * 4.1),
               silk,
-              T.MathUtils.smoothstep(t, 0.2, 0.59),
+              T.MathUtils.smoothstep(t, 0.145 + 0.033 * cos(10 * a), 0.58),
             );
-    c = mix(c, 0x6584af, (0.5 + 0.5 * cos(10 * a)) * 0.18);
-    if (t === 0 || i === 1) c = l === 2 ? 0x13577e : gold;
-    if (l === 0 && i === 3) c = lightGold;
+    const fold = 0.5 + 0.5 * cos(10 * a);
+    c.multiplyScalar(
+      0.81 + 0.19 * (1 - fold) + 0.071 * cos(20 * a) + 0.03 * cos(40 * a),
+    );
+    if (i === 0 || i === 1) c = l === 2 ? trim : gold;
+    if (l === 0 && i === 4) c = lightGold;
     if (l === 1 && i === 2) c = 0x133457;
+    if (l === 2 && i === 2) c = 0x167a98;
     return [skirt(t, a, l), c, [hip, "hem", k]];
   });
 }
 for (let j = 0; j < 10; j++) {
   const a = ((j + 0.5) * PI) / 5;
-  const edge = (t, r) => skirt(t, a + r, 0, 0.005).toArray();
-  const embroidery = (t) => [
-    hip,
-    "hem",
-    1 - (0.125 + 0.345 * (1 - abs(2 * t - 1))),
-  ];
-  fillet(
-    embroidery,
+  function thread(knots, r, c = gold) {
+    const points = knots.map(([t, u]) => skirt(t, a + u, 0, 0.003).toArray());
+    const weights = new T.CatmullRomCurve3(
+      knots.map(([t, u]) => new V(t, u, 0)),
+    );
+    const bone = (t) => [hip, "hem", 1 - weights.getPoint(t).x];
+    lock(bone, c, points, r, 1, [cos(a), 0, sin(a)], () => 1, 5, 12);
+  }
+  for (const sign of [-1, 1]) {
+    for (const [u, k, h, r] of [
+      [0.081, 0.063, 0.27, 0.0028],
+      [0.043, 0.137, 0.243, 0.0014],
+    ]) {
+      thread(
+        [
+          [k, 0],
+          [0.18, sign * u],
+          [h, 0],
+        ],
+        r,
+        lightGold,
+      );
+    }
+    thread(
+      [
+        [0.059, 0],
+        [0.083, sign * 0.068],
+        [0.096, sign * 0.168],
+        [0.131, sign * 0.248],
+        [0.22, sign * 0.31],
+      ],
+      0.0023,
+    );
+    thread(
+      [
+        [0.133, sign * 0.242],
+        [0.239, sign * 0.164],
+        [0.324, sign * 0.21],
+        [0.395, sign * 0.25],
+      ],
+      0.0015,
+      0xffdf8a,
+    );
+  }
+  thread(
     [
-      edge(0.125, 0),
-      edge(0.23, -0.083),
-      edge(0.47, 0),
-      edge(0.23, 0.083),
-      edge(0.125, 0),
+      [0.137, 0],
+      [0.166, 0],
+      [0.197, 0],
     ],
-    0.0034,
-    lightGold,
+    0.0042,
+    ice,
   );
-  fillet([hip, "hem", 0.72], [edge(0.237, 0), edge(0.307, 0)], 0.0035, ice);
 }
-// Liyue's face. A shallow, gently flattened facial plane keeps the eye
-// painting flush with the cheek and the silhouette intact in profile.
+// Beaded arc drapes from buckle to buckle.
+for (let j = 0; j < 12; j++) {
+  const a = (j * PI) / 6;
+  const pts = Array.from({ length: 7 }, (_, i) =>
+    skirt(
+      0.965 - 0.054 * sin((i * PI) / 6),
+      a + (i * PI) / 36,
+      0,
+      0.002,
+    ).toArray(),
+  );
+  fillet([hip, "hem", 0.07], pts, 0.0019, trim);
+  bead([hip, "hem", 0.085], gold, ...pts[3], 0.004, 0.006, 0.004);
+}
+
+fitRange(0, "dress");
+const headStart = P.length;
+// Frontal landmarks from the Liyue orthographic sheet. The cheek and
+// eyelid surfaces share the same smooth fit through the jaw and temples.
 zone = 0.32;
 const face = [
-  [1.498, 0.008, 0.009, skinC, head, 0, -0.089],
-  [1.508, 0.042, 0.051, skinC, head, 0, -0.059],
-  [1.532, 0.082, 0.082, skinC, head, 0, -0.038],
-  [1.552, 0.106, 0.102, skinC, head, 0, -0.026],
-  [1.568, 0.115, 0.117, skinC, head, 0, -0.014],
-  [1.582, 0.12, 0.122, skinC, head, 0, -0.011],
-  [1.598, 0.124, 0.13, skinC, head, 0, -0.005],
-  [1.62, 0.128, 0.134, skinC, head, 0, -0.002],
-  [1.65, 0.131, 0.136, skinC, head],
-  [1.677, 0.132, 0.132, skinC, head],
-  [1.72, 0.126, 0.118, skinC, head],
-  [1.763, 0.094, 0.095, skinC, head],
-  [1.792, 0.002, 0.002, skinC, head],
+  [1.501, 0.002, 0.004, -0.096],
+  [1.507, 0.023, 0.029, -0.08],
+  [1.522, 0.05, 0.059, -0.057],
+  [1.542, 0.078, 0.082, -0.0415],
+  [1.562, 0.098, 0.103, -0.02],
+  [1.582, 0.108, 0.116, -0.011],
+  [1.6, 0.112, 0.123, -0.004],
+  [1.622, 0.116, 0.129, 0.001],
+  [1.651, 0.12, 0.132, 0.004],
+  [1.68, 0.122, 0.128, 0.007],
+  [1.715, 0.115, 0.116, 0.009],
+  [1.749, 0.092, 0.092, 0.01],
+  [1.787, 0.002, 0.004, 0.01],
 ];
-function frontZ(x, y) {
-  const j = Math.max(
+function section(y) {
+  const j = max(
       1,
       face.findIndex((row) => row[0] >= y),
     ),
     a = face[j - 1],
     b = face[j],
     u = (y - a[0]) / (b[0] - a[0]);
-  const v = (k) => (a[k] ?? 0) * (1 - u) + (b[k] ?? 0) * u;
-  return (
-    v(6) -
-    v(2) * Math.max(0, 1 - (x / v(1)) ** 2) ** 0.38 -
-    0.013 * Math.exp(-((x / 0.014) ** 2 + ((y - 1.583) / 0.019) ** 2))
-  );
-}
-loft(
-  face,
-  (p, a, t, c, b) => {
-    if (sin(a) < 0) p.z = frontZ(p.x, p.y);
-    const cheek = Math.exp(
-      -(((abs(p.x) - 0.077) / 0.031) ** 2 + ((p.y - 1.572) / 0.016) ** 2),
+  return [1, 2, 3].map((i) => {
+    const before = (face[j - 2] || a)[i],
+      after = (face[j + 1] || b)[i];
+    return (
+      a[i] +
+      0.5 *
+        u *
+        (b[i] -
+          before +
+          u *
+            (2 * before -
+              5 * a[i] +
+              4 * b[i] -
+              after +
+              u * (-before + 3 * a[i] - 3 * b[i] + after)))
     );
-    return [p, mix(c, 0xff919c, 0.62 * cheek), b];
-  },
-  72,
+  });
+}
+function frontZ(x, y) {
+  const [w, d, z] = section(y);
+  const nose =
+    0.012 * Math.exp(-((x / 0.012) ** 2 + ((y - 1.583) / 0.014) ** 2));
+  const bridge =
+    0.004 * Math.exp(-((x / 0.014) ** 2 + ((y - 1.6) / 0.03) ** 2));
+  return z - d * Math.max(0, 1 - (x / w) ** 2) ** 0.43 - nose - bridge;
+}
+patch(80, 45, (t, a) => {
+  const y = 1.501 + 0.285 * t,
+    [w, d, z] = section(y),
+    x = w * cos(a);
+  const cheek = Math.exp(
+    -(((abs(x) - 0.071) / 0.028) ** 2 + ((y - 1.578) / 0.014) ** 2),
+  );
+  const temple = T.MathUtils.smoothstep(abs(x), 0.066, 0.118);
+  const blush = mix(0xffeadd, 0xffa09d, 0.38 * cheek);
+  const shadow = 0.33 * temple + 0.24 * T.MathUtils.smoothstep(y, 1.618, 1.665);
+  return [
+    new V(x, y, sin(a) < 0 ? frontZ(x, y) : z + d * sin(a)),
+    mix(blush, 0xdd8a8b, shadow),
+    head,
+  ];
+});
+const mouth = [
+  [-0.013, 1.548],
+  [-0.005, 1.547],
+  [0.002, 1.547],
+  [0.011, 1.5485],
+];
+lock(
+  head,
+  0x9a534f,
+  mouth.map(([x, y]) => [x, y, frontZ(x, y) - 0.0007]),
+  0.00098,
+  1,
+  [0, 0, 1],
+  (t) => sin(PI * t) ** 0.5,
 );
 fillet(
   head,
   [
-    [-0.014, 1.551, -0.1285],
-    [-0.006, 1.548, -0.13],
-    [0.003, 1.548, -0.13],
-    [0.015, 1.55, -0.1285],
+    [-0.004, 1.542, -0.122],
+    [0.002, 1.542, -0.122],
   ],
-  0.0011,
-  0xb16568,
+  0.0007,
+  0xfff9f2,
 );
-
+lock(
+  head,
+  0xdc9280,
+  [
+    [-0.002, 1.578, -0.14],
+    [0, 1.577, -0.14],
+    [0.002, 1.578, -0.14],
+  ],
+  0.00084,
+);
 for (const s of [-1, 1]) {
-  // Two curved grids on the existing blink joint. The first strip of
-  // the atlas stays white for the vertex-painted fabric and skin.
-  const n = 20,
-    m = 12,
+  // Curved eyelids over the same facial plane, skinned to the blink joint.
+  const n = 24,
+    m = 16,
     start = P.length / 3;
   for (let i = 0; i <= m; i++)
     for (let j = 0; j <= n; j++) {
-      const x = 0.009 + (0.097 * j) / n,
-        y = 1.654 - (0.086 * i) / m;
-      P.push(s * x, y, frontZ(x, y) - 0.0022);
+      const x = 0.013 + (0.084 * j) / n,
+        y = 1.645 - (0.064 * i) / m - 0.004 * (j / n - 0.45);
+      P.push(s * x, y, frontZ(x, y) - 0.0015);
       C.push(1, 1, 1);
       J.push(joints.indexOf("eyes"), 0, 0, 0);
       W.push(1, 0, 0, 0);
@@ -500,310 +891,443 @@ for (const s of [-1, 1]) {
       if (s > 0) I.push(k - n - 2, k - n - 1, k, k, k - 1, k - n - 2);
       else I.push(k - n - 2, k - 1, k, k, k - n - 1, k - n - 2);
     }
-  const f = (x, y) => [s * x, y, frontZ(x, y) - 0.0017];
+  const f = (x, y) => [s * x, y, frontZ(x, y) - 0.0012];
   lock(
     head,
-    0x796987,
-    [f(0.027, 1.657), f(0.06, 1.665), f(0.095, 1.661)],
-    0.0028,
-    0.63,
+    0x796781,
+    [f(0.021, 1.648), f(0.05, 1.656), f(0.085, 1.653)],
+    0.0021,
+    0.74,
     [0, 0, 1],
-    (t) => (1 - t) ** 0.45,
+    (t) => (1 - t) ** 0.65,
   );
-  bead(head, skinC, s * 0.122, 1.591, 0, 0.021, 0.036, 0.019);
-  for (let v = 0; v < 3; v++)
-    fillet(
+  bead(head, skinC, s * 0.118, 1.589, 0.009, 0.015, 0.03, 0.017);
+  for (let j = 0; j < 4; j++)
+    lock(
       head,
-      [f(0.065 + 0.008 * v, 1.567), f(0.069 + 0.008 * v, 1.572)],
-      0.00075,
-      0xf7adab,
+      0xed9093,
+      [f(0.059 + 0.006 * j, 1.573), f(0.062 + 0.006 * j, 1.579)],
+      0.00036,
+      0.65,
+      [0, 0, 1],
+      (t) => sin(PI * t) ** 0.6,
+      5,
+      4,
     );
 }
-// Fitted crown and individually tapered, cool-shadowed silver locks.
+// A soft parted fringe built in overlapping irregular clumps. Smaller
+// strands are drawn in the same sweep UV band as the large locks.
 zone = 0.45;
-const glint = (t, a) =>
-  0.2 * Math.exp(-(((t - 0.38) / 0.07) ** 2)) + 0.055 * cos(4 * a);
 const hair = (t, a) =>
-  mix(0xffffff, 0xb0bde0, 0.21 + 0.31 * t + 0.24 * cos(a * 2) - glint(t, a));
-patch(64, 20, (t, a) => {
-  const q = t * (1.56 + 0.74 * sin(a));
+  mix(
+    0xfffdff,
+    0x929ed2,
+    0.16 +
+      0.28 * cos(a) ** 2 +
+      0.31 * t -
+      0.26 * Math.exp(-(((t - 0.44) / 0.075) ** 2)),
+  );
+patch(64, 23, (t, a) => {
+  const q = t * (1.59 + 0.8 * sin(a));
   return [
     new V(
-      0.147 * cos(a) * sin(q),
-      1.655 + 0.163 * cos(q),
-      0.017 + 0.148 * sin(a) * sin(q),
+      0.139 * cos(a) * sin(q),
+      1.662 + 0.157 * cos(q),
+      0.016 + 0.145 * sin(a) * sin(q),
     ),
-    mix(silk, shade, 0.25 * t + 0.09 * cos(a * 18)),
+    mix(silk, shade, 0.33 * t + 0.095 * cos(a * 18)),
     head,
   ];
 });
-for (let j = -9; j <= 9; j++) {
-  const a = j * 0.161,
+const strandWeight = (t) =>
+  t < 0.42
+    ? [head, "mane", T.MathUtils.smoothstep(t, 0.12, 0.4)]
+    : ["mane", "tips", T.MathUtils.smoothstep(t, 0.42, 1)];
+for (let j = -8; j <= 8; j++) {
+  const a = j * 0.178,
     x = sin(a),
     z = cos(a),
     alt = sin(j * 2.65),
     side = abs(x);
-  const end = 0.892 + side * 0.09 + 0.047 * alt;
-  const part = (t) =>
-    t < 0.45
-      ? [head, "mane", T.MathUtils.smoothstep(t, 0.1, 0.37)]
-      : ["mane", "tips", T.MathUtils.smoothstep(t, 0.45, 0.95)];
+  const end = 0.957 + side * 0.055 + 0.047 * alt;
   lock(
-    part,
-    (t, b) => mix(hair(t, b), 0x8ebce9, t ** 3 * 0.5),
+    strandWeight,
+    (t, b) => mix(hair(t, b), 0x869dd6, 0.17 + 0.24 * t ** 2 + 0.12 * alt),
     [
-      [0.057 * x, 1.798, 0.018 + 0.058 * z],
-      [0.145 * x, 1.702, 0.02 + 0.126 * z],
-      [0.146 * x, 1.535, 0.064 + 0.109 * z],
-      [0.155 * x, 1.37, 0.08 + 0.102 * z],
-      [0.205 * x + 0.014 * alt, 1.176, 0.117 + 0.13 * z],
-      [0.26 * x + 0.024 * alt, 1.003, 0.17 + 0.11 * z],
-      [0.245 * x + 0.047 * cos(j * 3), end, 0.249 + 0.08 * z + 0.037 * alt],
+      [0.042 * x, 1.799, 0.011 + 0.048 * z],
+      [0.136 * x, 1.706, 0.012 + 0.131 * z],
+      [0.137 * x, 1.536, 0.04 + 0.121 * z],
+      [0.15 * x, 1.388, 0.07 + 0.113 * z],
+      [0.205 * x + 0.01 * alt, 1.247, 0.091 + 0.137 * z],
+      [0.269 * x + 0.026 * alt, 1.142, 0.171 + 0.135 * z],
+      [0.291 * x + 0.027 * alt, 1.057 + 0.029 * alt, 0.225 + 0.116 * z],
+      [0.221 * x + 0.037 * cos(j * 3), end, 0.236 + 0.085 * z + 0.053 * alt],
     ],
-    0.042,
-    0.62,
-    [x * 0.6, 0, z + 0.35],
-    (t) => (0.42 + 0.81 * sin(t * 2.73)) * (1 - t ** 7),
+    0.038,
+    0.61,
+    [x * 0.64, 0, z + 0.35],
+    (t) => (0.45 + 0.76 * sin(t * 2.57)) * (1 - t ** 6),
     10,
-    22,
+    27,
   );
 }
 for (const s of [-1, 1]) {
-  // See-through fringe with a soft part, two distinct cheek locks.
-  for (let j = 0; j < 6; j++) {
-    const x = [0.008, 0.031, 0.052, 0.079, 0.098, 0.119][j],
-      tip =
-        [1.636, 1.658, 1.651, 1.661, 1.646, 1.574][j] + 0.004 * s * sin(j * 2);
-    const z = -0.149 + 0.052 * (x / 0.12) ** 2;
+  // Each lock has a different root, arc, overlap and point. No mirrored
+  // sawtooth at eyebrow level. The extra tendrils separate in profile.
+  const fringe =
+    s > 0
+      ? [
+          [-0.003, 0.013, -0.008, 1.631, 0.017],
+          [0.019, 0.031, 0.021, 1.648, 0.017],
+          [0.033, 0.051, 0.032, 1.639, 0.018],
+          [0.048, 0.067, 0.079, 1.647, 0.024],
+          [0.073, 0.09, 0.1, 1.638, 0.017],
+          [0.084, 0.104, 0.107, 1.601, 0.015],
+        ]
+      : [
+          [0.009, 0.019, 0.014, 1.638, 0.018],
+          [0.017, 0.039, 0.054, 1.652, 0.016],
+          [0.028, 0.057, 0.044, 1.633, 0.015],
+          [0.052, 0.073, 0.074, 1.646, 0.02],
+          [0.063, 0.087, 0.098, 1.633, 0.016],
+          [0.084, 0.102, 0.105, 1.588, 0.014],
+        ];
+  for (const [j, [root, x, to, y, w]] of fringe.entries()) {
+    const z = -0.146 + 0.045 * (x / 0.115) ** 2;
+    const line = [
+      [s * root * 0.32, 1.812, 0.004],
+      [s * root * 0.69, 1.791, -0.056],
+      [s * x * 0.81, 1.742, -0.114 + 0.025 * (x / 0.11) ** 2],
+      [s * x, 1.691, z + 0.003],
+      [s * (x * 0.65 + to * 0.35), 1.672 + (y - 1.645) * 0.32, z - 0.001],
+      [s * to, y, z + 0.001],
+    ];
     lock(
       head,
-      hair,
-      [
-        [s * x * 0.28, 1.806, 0.012],
-        [s * x * 0.57, 1.789, -0.065],
-        [s * x * 0.85, 1.748, -0.115 + 0.022 * (x / 0.12) ** 2],
-        [s * x, 1.694, z + 0.006],
-        [
-          s * (x + (j < 3 ? -0.008 : 0.009)) - 0.006 * cos(j * 3),
-          tip,
-          z - 0.006,
-        ],
-      ],
-      j === 5 ? 0.029 : 0.023,
-      0.46,
+      (t, a) => mix(hair(t, a), 0x7584ba, 0.12 * sin(t * 8 + 0.6 * j)),
+      line,
+      w,
+      0.45,
       [0, 0, 1],
-      (t) => (0.53 + 0.61 * sin(t * PI)) * (1 - t ** 7),
+      (t) => (0.22 + 0.74 * sin(t * PI * 0.77)) * (1 - t ** 8),
+      12,
+      25,
     );
-  }
-  for (const k of [0, 1]) {
+    const wisp = line
+      .slice(2)
+      .map(([x, y, z], i) => [
+        x + s * (0.009 - 0.003 * i),
+        y - (0.008 * i) / 3,
+        z - 0.005,
+      ]);
     lock(
       head,
-      hair,
-      [
-        [s * 0.074, 1.784, -0.046],
-        [s * (0.119 + k * 0.018), 1.705, -0.068],
-        [s * (0.127 + k * 0.012), 1.599, -0.072 + k * 0.027],
-        [s * (0.122 + 0.005 * k), 1.485, -0.094 + k * 0.031],
-        [s * (0.099 + 0.04 * k), 1.381, -0.123 + k * 0.026],
-        [s * (0.095 + k * 0.039), 1.291 + 0.042 * k, -0.155],
-      ],
-      0.037,
-      0.52,
-      [s * 0.44, 0, 1],
-      (t) => (0.62 + 0.55 * sin(PI * t)) * (1 - t ** 4),
+      0xd5daf3,
+      wisp,
+      0.002,
+      0.5,
+      [0, 0, 1],
+      (t) => sin(PI * t) ** 0.7,
+      5,
+      10,
     );
   }
-  // Flyaways staggered over the side silhouette and cheek.
-  for (let j = 0; j < 3; j++) {
-    const d = j * 0.018;
+  for (let k = 0; k < 3; k++) {
+    const a = 0.013 * k;
     lock(
-      (t) =>
-        t < 0.4
-          ? [head, "mane", T.MathUtils.smoothstep(t, 0.1, 0.4)]
-          : ["mane", "tips", T.MathUtils.smoothstep(t, 0.53, 0.98)],
-      hair,
+      head,
+      (t, b) => mix(hair(t, b), shade, 0.12 * k),
       [
-        [s * 0.132, 1.645, 0.036],
-        [s * (0.152 + d), 1.432, 0.085],
-        [s * (0.24 + d), 1.236, 0.12 + d],
-        [s * (0.337 + d), 1.093 + 0.017 * j, 0.194],
-        [s * (0.274 + d), 0.907 + 0.056 * j, 0.256 + d],
+        [s * 0.052, 1.792, -0.039],
+        [s * (0.103 + a), 1.708, -0.077 + a],
+        [s * (0.115 + a), 1.593, -0.064 + 1.42 * a],
+        [s * (0.11 + a), 1.489, -0.082 + 1.5 * a],
+        [s * (0.096 + a * 1.76), 1.411, -0.127 + a * 1.8],
+        [s * (0.077 + a * 2.1), 1.352 + 0.022 * k, -0.149 + 0.036 * k],
       ],
-      j === 1 ? 0.014 : 0.007,
-      0.51,
-      [s * 0.48, 0, 1],
-      (t) => sin(PI * t) ** 0.7,
-      7,
+      k === 2 ? 0.015 : 0.026,
+      0.49,
+      [s * 0.49, 0, 1],
+      (t) => (0.46 + 0.68 * sin(PI * t)) * (1 - t ** 4),
+      12,
       21,
     );
   }
-  lock(
-    head,
-    hair,
-    [
-      [s * 0.106, 1.702, -0.079],
-      [s * 0.114, 1.548, -0.108],
-      [s * 0.084, 1.415, -0.136],
-      [s * 0.063, 1.364, -0.147],
-    ],
-    0.006,
-    0.69,
-  );
-  // Braid crossing behind each ear, with two alternating over-under strands.
-  for (const q of [0, PI]) {
+  for (let j = 0; j < 5; j++) {
+    const d = j * 0.015;
+    lock(
+      strandWeight,
+      hair,
+      [
+        [s * 0.126, 1.644, 0.04],
+        [s * (0.146 + d * 0.47), 1.422, 0.082 + d],
+        [s * (0.231 + d), 1.264, 0.148 + d],
+        [s * (0.299 + d * 0.88), 1.159 + 0.012 * j, 0.221 + d],
+        [s * (0.311 + d * 0.67), 1.069 + 0.016 * j, 0.274 + d],
+        [s * (0.259 + d * 0.62), 0.991 + 0.012 * j, 0.27 + d],
+      ],
+      j === 1 || j === 3 ? 0.012 : 0.004,
+      0.52,
+      [s * 0.48, 0, 1],
+      (t) => sin(PI * t) ** 0.62,
+      7,
+      19,
+    );
+  }
+  // Three interlocking strands tuck under the bow. Their alternating depth
+  // produces a V braid in back view instead of a string of beads.
+  for (let k = 0; k < 3; k++) {
     const pts = [];
-    for (let i = 0; i <= 28; i++) {
-      const t = i / 28,
+    for (let i = 0; i <= 40; i++) {
+      const t = i / 40,
         a = t * PI * 0.5,
-        f = t * PI * 7 + q;
+        f = t * PI * 3.9 + (k * 2 * PI) / 3;
+      const r = 0.011 * sin(f * 2);
       pts.push([
-        s * (0.162 + 0.01 * cos(f)) * cos(a),
-        1.68 - 0.162 * t + 0.013 * sin(f),
-        0.032 + 0.166 * sin(a) + 0.01 * cos(f),
+        s * (0.149 + r) * cos(a),
+        1.684 - 0.168 * t + 0.021 * sin(f),
+        0.019 + (0.178 + r) * sin(a),
       ]);
     }
     lock(
       head,
-      (t, a) => mix(silk, 0x9daed7, 0.43 + 0.28 * cos(2 * a)),
+      (t, a) => mix(silk, 0x8191cb, 0.21 + 0.35 * cos(a) ** 2),
       pts,
-      0.019,
-      0.88,
+      0.014,
+      0.92,
       [0, 0, 1],
-      (t) => 0.91 + 0.1 * cos(t * PI * 14),
-      9,
-      42,
+      (t) => 1 - 0.14 * t,
+      10,
+      56,
     );
   }
-  // Horns taper into a gold tip. The smaller spur follows the outer curve.
+}
+// Paired ivory crescents with fluted enamel, gold bases and branches.
+zone = 0.22;
+for (const s of [-1, 1]) {
   const horn = [
-    [s * 0.109, 1.704, 0.026],
-    [s * 0.17, 1.746, 0.034],
-    [s * 0.199, 1.821, 0.036],
-    [s * 0.169, 1.893, 0.026],
-    [s * 0.115, 1.936, 0.014],
+    [s * 0.102, 1.686, 0.024],
+    [s * 0.155, 1.733, 0.028],
+    [s * 0.196, 1.771, 0.043],
+    [s * 0.201, 1.83, 0.047],
+    [s * 0.171, 1.895, 0.041],
+    [s * 0.107, 1.942, 0.023],
   ];
-  const enamel = (t, a) =>
-    t > 0.93
-      ? gold
-      : mix(silk, 0xa3abd1, 0.24 + 0.21 * cos(a * 2) + 0.1 * cos(t * PI * 15));
-  lock(
-    head,
-    enamel,
-    horn,
-    0.054,
-    0.9,
-    [0, 0, 1],
-    (t) => 1.03 * (1 - t) ** 0.78,
-    18,
-    34,
-  );
-  lock(
-    head,
-    (t, a) => mix(trim, lightGold, 0.45 + 0.39 * cos(a)),
-    [
-      [s * 0.138, 1.721, 0.014],
-      [s * 0.197, 1.73, 0.029],
-      [s * 0.237, 1.75, 0.032],
-      [s * 0.255, 1.784, 0.023],
-    ],
-    0.026,
-    0.72,
-    [0, 0, 1],
-    (t) => 1 - t ** 1.3,
-  );
-  for (let j = 0; j < 3; j++)
-    fillet(
+  const curve = new T.CatmullRomCurve3(horn.map((p) => new V(...p)));
+  const size = (t) => 0.054 * (1 - t) ** 0.72 * (1 + 0.26 * sin(PI * t * 1.22));
+  function shell(t, a) {
+    const p = curve.getPoint(t),
+      n = curve
+        .getTangent(t)
+        .cross(new V(0, 0, s))
+        .normalize();
+    const r =
+      size(t) *
+      (1 + 0.031 * cos(8 * a + 6 * t) + 0.022 * cos(54 * t + 2 * cos(a)));
+    p.addScaledVector(n, r * cos(a));
+    p.z += 0.92 * r * sin(a);
+    return p;
+  }
+  patch(30, 38, (t, a) => {
+    const shadow =
+      0.29 +
+      0.14 * cos(3 * a + t) +
+      0.13 * cos(a * 2 + 5 * t) +
+      0.07 * cos(54 * t + 2 * cos(a));
+    const ivory = mix(0xfffdfd, 0x9797c0, shadow);
+    return [
+      shell(t, a),
+      t > 0.912 || t < 0.091
+        ? mix(trim, lightGold, 0.35 + 0.3 * sin(5 * a))
+        : ivory,
       head,
-      [
-        [s * (0.095 + 0.018 * j), 1.705 + 0.011 * j, -0.023],
-        [s * (0.148 + 0.014 * j), 1.711 + 0.019 * j, -0.021],
-        [s * (0.186 + 0.008 * j), 1.763 + 0.02 * j, -0.008],
-      ],
-      0.0029,
-      trim,
-    );
-  fillet(
-    head,
-    [
-      [s * 0.21, 1.826, 0.015],
-      [s * 0.175, 1.88, 0.008],
-      [s * 0.116, 1.934, 0.012],
-    ],
-    0.002,
-    gold,
-  );
-  // Gold leaf settings with turquoise inlays and pendant.
-  for (let i = 0; i < 4; i++) {
-    const angle = (i - 1.65) * 0.71;
-    const leaf = [
-      [s * 0.14, 1.614, -0.047],
-      [s * (0.152 + 0.035 * cos(angle)), 1.615 + 0.036 * sin(angle), -0.003],
-      [s * (0.156 + 0.087 * cos(angle)), 1.616 + 0.096 * sin(angle), 0.011],
     ];
+  });
+  for (const flank of [-1, 1]) {
+    const line = [];
+    for (let i = 0; i <= 18; i++) {
+      const u = i / 18,
+        p = shell(0.048 + 0.91 * u, flank * (1.62 + 0.67 * sin(u * PI * 1.76)));
+      line.push(p.toArray());
+    }
+    lock(head, trim, line, 0.0026, 0.89, [0, 0, 1], (t) => 1 - t ** 0.8, 6, 24);
+  }
+  const spur = [
+    [s * 0.135, 1.701, 0.027],
+    [s * 0.19, 1.71, 0.037],
+    [s * 0.247, 1.725, 0.046],
+    [s * 0.274, 1.75, 0.037],
+  ];
+  lock(
+    head,
+    (t, a) => mix(0xac6e32, lightGold, 0.57 + 0.37 * cos(a * 2)),
+    spur,
+    0.025,
+    0.86,
+    [0, 0, 1],
+    (t) => (1 + 0.19 * sin(t * 7)) * (1 - t ** 1.45),
+  );
+  lock(
+    head,
+    trim,
+    [
+      [s * 0.181, 1.732, 0.041],
+      [s * 0.235, 1.751, 0.022],
+      [s * 0.261, 1.812, 0.036],
+    ],
+    0.014,
+    0.88,
+    [0, 0, 1],
+    (t) => 1 - t ** 1.25,
+  );
+  // Delicate inlaid leaves wrap the root, with gold at the inner seam.
+  for (let j = 0; j < 3; j++) {
+    const pts = Array.from({ length: 9 }, (_, i) => {
+      const t = i / 8;
+      const point = shell(
+        0.018 + j * 0.035 + t * (0.25 - 0.052 * j),
+        -2.41 + 0.23 * j - 0.29 * sin(t * PI),
+      );
+      point.z -= 0.0016;
+      return point.toArray();
+    });
     lock(
       head,
-      (t, a) => (abs(cos(a)) > 0.81 ? gold : mix(deep, sky, t)),
-      leaf,
-      0.022,
-      0.32,
+      (t, a) => (abs(cos(a)) > 0.64 ? trim : lightGold),
+      pts,
+      0.004,
+      0.52,
       [0, 0, 1],
-      (t) => sin(PI * t) ** 0.73,
-      12,
+      (t) => sin(t * PI) ** 0.7,
+      7,
       10,
     );
   }
-  jewel(head, s * 0.171, 1.618, -0.048, 0.021, 0.035, -1, s * 0.1);
+  // Faceted ear ornaments: paired leaf settings and suspended crystal.
+  for (let j = 0; j < 5; j++) {
+    const a = (j - 2) * 0.64,
+      dx = cos(a),
+      dy = sin(a);
+    const r = [0.106, 0.093, 0.075, 0.097, 0.079][j];
+    const pts = [
+      [s * 0.138, 1.615, -0.019],
+      [s * (0.148 + dx * 0.035), 1.618 + 0.038 * dy, 0.005],
+      [s * (0.143 + r * dx), 1.619 + r * dy, 0.063 + 0.018 * sin(j * 3)],
+    ];
+    lock(
+      head,
+      (t, a) =>
+        abs(cos(a)) > 0.84
+          ? gold
+          : mix(0x064067, 0x1bb6c8, 0.25 + 0.23 * cos(a * 3) + 0.44 * t),
+      pts,
+      0.017,
+      0.42,
+      [0.55 * s, 0, -1],
+      (t) => sin(PI * t) ** 0.78,
+      14,
+      12,
+    );
+    fillet(
+      head,
+      pts.map(([x, y, z], i) => [
+        x + 0.003 * s,
+        y,
+        z - (i === 1 ? 0.009 : 0.002),
+      ]),
+      0.0014,
+      lightGold,
+    );
+  }
+  jewel(head, s * 0.155, 1.617, -0.027, 0.018, 0.032, -1, s * 0.16);
+  jewel(head, s * 0.177, 1.646, -0.008, 0.016, 0.041, -1, -s * 0.27);
   fillet(
     head,
     [
-      [s * 0.171, 1.605, -0.045],
-      [s * 0.187, 1.543, -0.054],
+      [s * 0.156, 1.605, -0.03],
+      [s * 0.172, 1.562, -0.006],
+      [s * 0.19, 1.526, -0.004],
     ],
     0.002,
   );
-  jewel(head, s * 0.187, 1.518, -0.055, 0.012, 0.032, -1, s * 0.08);
+  jewel(head, s * 0.177, 1.556, -0.009, 0.008, 0.011, -1, s * 0.41);
+  jewel(head, s * 0.201, 1.506, -0.004, 0.01, 0.035, -1, s * 0.29);
 }
-// Back bow, broad loops and a pair of long, gold-edged ties.
+// Double bow with knotted inlays, tapering into two brocade ties.
 for (const s of [-1, 1]) {
   for (let j = 0; j < 2; j++) {
     lock(
       head,
       (t, a) =>
-        abs(cos(a)) > 0.91
+        abs(cos(a)) > 0.89
           ? gold
-          : mix(deep, 0x2a9aba, 0.34 + 0.28 * cos(a * 3)),
+          : mix(0x073653, 0x1b91a2, 0.44 + 0.39 * cos(a * 3)),
       [
-        [0, 1.51, 0.186],
-        [s * 0.053, 1.519 - 0.031 * j, 0.204],
-        [s * 0.101, 1.53 - 0.053 * j, 0.183],
+        [0, 1.501, 0.202],
+        [s * 0.049, 1.509 - 0.033 * j, 0.219],
+        [s * 0.091, 1.525 - 0.057 * j, 0.192],
       ],
-      0.026,
-      0.57,
+      0.027,
+      0.52,
       [0, 0, 1],
-      (t) => 0.32 + 0.87 * sin(PI * t * 0.63),
-      12,
-      9,
+      (t) => 0.32 + 0.78 * sin(PI * t * 0.68),
+      14,
+      10,
+    );
+    fillet(
+      head,
+      [
+        [0, 1.507, 0.222],
+        [s * 0.057, 1.509 - 0.036 * j, 0.233],
+        [s * 0.087, 1.518 - 0.057 * j, 0.206],
+      ],
+      0.0017,
     );
   }
+  const b = (t) => ["mane", "tips", T.MathUtils.smoothstep(t, 0.28, 1)];
+  const line = [
+    [0, 1.506, 0.219],
+    [s * 0.036, 1.408, 0.232],
+    [s * 0.048, 1.297, 0.258],
+    [s * 0.079, 1.186, 0.311],
+    [s * 0.119, 1.067, 0.366],
+  ];
   lock(
-    (t) => ["mane", "tips", T.MathUtils.smoothstep(t, 0.28, 1)],
-    (t, a) => (abs(cos(a)) > 0.89 ? gold : mix(0x145476, 0x48bcd0, t)),
-    [
-      [0, 1.506, 0.201],
-      [s * 0.041, 1.41, 0.224],
-      [s * 0.057, 1.277, 0.245],
-      [s * 0.072, 1.135, 0.292],
-      [s * 0.116, 1.016, 0.344],
-    ],
-    0.03,
-    0.23,
+    b,
+    (t, a) => (abs(cos(a)) > 0.89 ? gold : mix(0x093750, 0x38b3cb, t)),
+    line,
+    0.032,
+    0.26,
     [0, 0, 1],
-    (t) => (t < 0.87 ? 0.87 + 0.14 * t : (1 - t) * 7.6),
+    (t) => (t < 0.82 ? 0.81 + 0.19 * t : (1 - t) * 5.45),
     16,
     18,
   );
+  for (const sign of [-1, 1]) {
+    fillet(
+      b,
+      line.map(([x, y, z], i) => [
+        x + sign * 0.013 * sin((i * PI) / 4),
+        y,
+        z + 0.009,
+      ]),
+      0.0019,
+      lightGold,
+    );
+    fillet(
+      ["mane", "tips", 0.75],
+      [
+        [s * 0.065, 1.235, 0.3],
+        [s * (0.079 + 0.017 * sign), 1.186, 0.324],
+        [s * 0.095, 1.137, 0.347],
+      ],
+      0.0022,
+    );
+  }
 }
-jewel(head, 0, 1.506, 0.231, 0.026, 0.042, 1);
+jewel(head, 0, 1.505, 0.236, 0.022, 0.042, 1);
+
+fitRange(headStart, "head");
 zone = 0.22;
 for (const s of [-1, 1]) {
   const arm = "arm" + s,
@@ -812,7 +1336,8 @@ for (const s of [-1, 1]) {
     shoe = "foot" + s,
     leg = "thigh" + s,
     knee = "calf" + s,
-    X = 0.101 * s;
+    X = 0.066 * s;
+  const legStart = P.length;
   // Boots with separate heel and toe, diamond collar and ankle clasp.
   loft(
     [
@@ -823,74 +1348,159 @@ for (const s of [-1, 1]) {
     undefined,
     18,
   );
+  const bootRows = [
+    [0.004, 0.046, 0.062, ink, shoe, X, -0.103],
+    [0.018, 0.055, 0.076, boot, shoe, X, -0.102],
+    [0.036, 0.056, 0.078, boot, shoe, X, -0.098],
+    [0.052, 0.055, 0.081, boot, shoe, X, -0.089],
+    [0.072, 0.05, 0.096, boot, shoe, X, -0.044],
+    [0.094, 0.046, 0.071, boot, shoe, X, -0.012],
+    [0.129, 0.042, 0.048, boot, shoe, X],
+    [0.157, 0.042, 0.047, boot, [shoe, knee, 0.31], X],
+    [0.17, 0.045, 0.049, boot, [shoe, knee, 0.58], X],
+    [0.196, 0.047, 0.052, boot, knee, X],
+    [0.272, 0.055, 0.058, boot, knee, X, 0.002],
+    [0.331, 0.062, 0.066, boot, knee, X, 0.005],
+    [0.378, 0.063, 0.066, boot, knee, X, -0.003],
+    [0.423, 0.059, 0.062, boot, knee, X, -0.017],
+    [0.451, 0.06, 0.063, boot, knee, X, -0.021],
+    [0.452, 0.055, 0.056, skinC, knee, X, -0.022],
+    [0.471, 0.054, 0.055, skinC, knee, X, -0.023],
+    [0.482, 0.051, 0.052, skinC, [knee, leg, 0.16], X, -0.026],
+    [0.487, 0.05, 0.051, skinC, [knee, leg, 0.25], X, -0.028],
+    [0.491, 0.049, 0.05, skinC, [knee, leg, 0.31], X, -0.03],
+    [0.495, 0.048, 0.0505, skinC, [knee, leg, 0.38], X, -0.032],
+    [0.499, 0.048, 0.051, skinC, [knee, leg, 0.43], X, -0.034],
+    [0.505, 0.048, 0.053, skinC, [knee, leg, 0.5], X, -0.035],
+    [0.511, 0.049, 0.0535, skinC, [knee, leg, 0.55], X, -0.035],
+    [0.518, 0.05, 0.054, skinC, [knee, leg, 0.6], X, -0.035],
+    [0.528, 0.051, 0.0545, skinC, [knee, leg, 0.69], X, -0.033],
+    [0.543, 0.052, 0.055, skinC, [knee, leg, 0.78], X, -0.031],
+    [0.574, 0.055, 0.06, skinC, leg, X, -0.024],
+    [0.621, 0.059, 0.065, skinC, leg, X, -0.017],
+    [0.641, 0.06, 0.066, skinC, leg, X, -0.014],
+    [0.677, 0.062, 0.067, skinC, leg, X, -0.012],
+    [0.681, 0.0624, 0.0673, skinC, leg, X, -0.012],
+    [0.685, 0.0628, 0.068, skinC, leg, X, -0.011],
+    [0.699, 0.064, 0.07, skinC, leg, X, -0.009],
+    [0.714, 0.066, 0.073, skinC, leg, X, -0.006],
+    [0.75, 0.068, 0.077, skinC, leg, X, -0.003],
+    [0.8, 0.076, 0.083, skinC, leg, X],
+    [0.827, 0.074, 0.079, boot, leg, X],
+    [0.89, 0.063, 0.073, navy, [leg, hip, 0.47], X * 0.94],
+    [0.963, 0.056, 0.071, navy, hip, X * 0.73],
+  ];
   loft(
-    [
-      [0.004, 0.046, 0.062, ink, shoe, X, -0.103],
-      [0.018, 0.055, 0.076, boot, shoe, X, -0.102],
-      [0.036, 0.056, 0.078, boot, shoe, X, -0.098],
-      [0.052, 0.055, 0.081, boot, shoe, X, -0.089],
-      [0.072, 0.05, 0.096, boot, shoe, X, -0.044],
-      [0.094, 0.046, 0.071, boot, shoe, X, -0.012],
-      [0.129, 0.042, 0.048, boot, shoe, X],
-      [0.157, 0.042, 0.047, boot, [shoe, knee, 0.31], X],
-      [0.17, 0.045, 0.049, boot, [shoe, knee, 0.58], X],
-      [0.196, 0.047, 0.052, boot, knee, X],
-      [0.272, 0.053, 0.058, boot, knee, X, 0.002],
-      [0.378, 0.063, 0.066, boot, knee, X, -0.003],
-      [0.423, 0.059, 0.062, boot, knee, X, -0.017],
-      [0.451, 0.06, 0.063, boot, knee, X, -0.021],
-      [0.452, 0.057, 0.057, skinC, knee, X, -0.022],
-      [0.481, 0.052, 0.054, skinC, [knee, leg, 0.25], X, -0.03],
-      [0.524, 0.051, 0.057, skinC, [knee, leg, 0.68], X, -0.032],
-      [0.561, 0.055, 0.059, skinC, leg, X, -0.023],
-      [0.621, 0.062, 0.067, skinC, leg, X, -0.013],
-      [0.718, 0.072, 0.078, skinC, leg, X, -0.004],
-      [0.8, 0.076, 0.083, skinC, leg, X],
-      [0.827, 0.074, 0.079, boot, leg, X],
-      [0.89, 0.063, 0.073, navy, [leg, hip, 0.47], X * 0.94],
-      [0.963, 0.056, 0.071, navy, hip, X * 0.73],
-    ],
-    undefined,
-    28,
+    bootRows,
+    (p, a, t, c, b) => {
+      if (c !== skinC) {
+        const sheen = Math.exp(-(((cos(a) - s * 0.29) / 0.21) ** 2));
+        return [
+          p,
+          c === boot ? mix(boot, 0x657ba2, 0.045 + 0.22 * sheen) : c,
+          b,
+        ];
+      }
+      const y = p.y;
+      // Soft patella, two tapered recesses beside the kneecap, and
+      // warm occlusion just under the pointed hem in the reference.
+      const front = max(0, -sin(a)),
+        side = abs(cos(a));
+      const h = mapBetween(y, legs) - level(540);
+      const cavity = (side - 0.49 - 0.94 * h) / 0.094;
+      const recess = Math.exp(-(cavity * cavity + (h / 0.018) ** 2)) * front;
+      const warmth =
+        0.075 * Math.exp(-((h / 0.032) ** 2)) +
+        0.046 * side ** 3 +
+        0.37 * recess;
+      // Carry the hem silhouette on a closely spaced ring, never over
+      // the long quad to the patella. Keep the patella highlight intact.
+      if (y >= 0.677 && y <= 0.685)
+        p.y +=
+          0.017 * ((abs(Math.asin(sin(2 * a + 0.38 * s))) * 2) / PI - 0.56);
+      const under = T.MathUtils.smoothstep(y, 0.677, 0.685);
+      p.z += 0.00024 * recess;
+      const color = mix(0xffefe7, 0xe4847a, warmth * (1 - 0.37 * front ** 14));
+      return [p, mix(color, 0xbf7583, under * 0.59), b, [0.05, 0.32]];
+    },
+    44,
   );
   band(knee, X, 0.426, -0.019, 0.067, 0.037, 0.069, deep);
   for (const y of [0.389, 0.463])
     band(knee, X, y, -0.019, 0.068, 0.004, 0.07, gold);
   band([shoe, knee, 0.69], X, 0.169, 0, 0.05, 0.015, 0.053, gold);
   jewel([shoe, knee, 0.7], X, 0.169, -0.053, 0.012, 0.014);
-  jewel(knee, X, 0.426, -0.091, 0.021, 0.041);
+  jewel(knee, X, 0.424, -0.093, 0.025, 0.046);
+  // Match the gold piping to the cross-section of the toe box. Both
+  // ends follow the leather down into the welt, even in side view.
+  const toe = (theta, y) => {
+    const i = bootRows.findIndex((row) => row[0] >= y),
+      a = bootRows[i - 1],
+      b = bootRows[i];
+    const lerp = (k) =>
+      T.MathUtils.lerp(a[k], b[k], (y - a[0]) / (b[0] - a[0]));
+    return [
+      X + (lerp(1) + 0.001) * sin(theta),
+      y,
+      lerp(6) - (lerp(2) + 0.001) * cos(theta),
+    ];
+  };
   for (const side of [-1, 1]) {
+    const rim = Array.from({ length: 10 }, (_, j) =>
+      toe(side * j * 0.159, 0.071 - 0.04 * (j / 9) ** 0.88),
+    );
+    fillet(shoe, rim, 0.0036, trim);
     fillet(
-      knee,
-      [
-        [X + side * 0.011, 0.427, -0.089],
-        [X + side * 0.037, 0.396, -0.079],
-        [X + side * 0.066, 0.391, -0.033],
-      ],
-      0.0036,
+      shoe,
+      Array.from({ length: 10 }, (_, j) => toe(side * j * 0.217, 0.013)),
+      0.0017,
+      0x5d5473,
     );
     fillet(
       shoe,
       [
-        [X, 0.074, -0.144],
-        [X + side * 0.043, 0.047, -0.14],
-        [X + side * 0.053, 0.03, -0.109],
+        [X + side * 0.055, 0.031, -0.113],
+        [X + side * 0.055, 0.026, -0.106],
+        [X + side * 0.054, 0.019, -0.103],
       ],
-      0.004,
+      0.0037,
+      gold,
     );
+    const braid = (y, dir) =>
+      Array.from({ length: 10 }, (_, i) => {
+        const a = 0.23 + i * 0.166;
+        return [
+          X + side * 0.069 * sin(a),
+          y + 0.024 * dir * (1 - Math.exp(-5 * (a - 0.23))),
+          -0.019 - 0.07 * cos(a),
+        ];
+      });
+    fillet(knee, braid(0.423, -1), 0.0037);
+    fillet(knee, braid(0.437, 1), 0.0029, lightGold);
   }
-  jewel(shoe, X, 0.065, -0.148, 0.012, 0.015);
+  jewel(shoe, X, 0.068, -0.149, 0.008, 0.011);
+  for (let k = legStart; k < P.length; k += 3) {
+    const y = P[k + 1],
+      u = T.MathUtils.smoothstep(y, 0.518, 0.752);
+    P[k] =
+      X +
+      (P[k] - X) * (0.88 + 0.035 * u) +
+      s * (0.008 * u + 0.008 * Math.exp(-(((y - 0.418) / 0.083) ** 2)));
+    P[k + 2] *= 0.914;
+  }
+  fitRange(legStart, "leg", s);
+  const sleeveStart = P.length;
   // Upper-arm bands, exposed shoulder, articulated balloon sleeve, two cuffs.
   loft(
     [
-      [0.818, 0.027, 0.028, glove, hand, s * 0.315, -0.046],
-      [0.865, 0.033, 0.032, glove, [hand, fore, 0.6], s * 0.314, -0.033],
-      [0.89, 0.044, 0.042, glove, fore, s * 0.314, -0.03],
+      [0.854, 0.022, 0.025, glove, hand, s * 0.314, -0.035],
+      [0.865, 0.032, 0.032, glove, [hand, fore, 0.6], s * 0.314, -0.033],
+      [0.89, 0.038, 0.038, glove, fore, s * 0.314, -0.03],
       [0.917, 0.045, 0.043, silk, fore, s * 0.31, -0.025],
       [0.948, 0.076, 0.071, 0xa0c5de, fore, s * 0.308, -0.016],
       [0.987, 0.084, 0.076, silk, fore, s * 0.306, -0.009],
       [1.045, 0.064, 0.061, silk, fore, s * 0.297, 0.007],
-      [1.081, 0.053, 0.053, shade, [fore, arm, 0.36], s * 0.287, 0.016],
+      [1.081, 0.047, 0.05, shade, [fore, arm, 0.36], s * 0.287, 0.016],
       [1.113, 0.06, 0.056, silk, [fore, arm, 0.71], s * 0.279, 0.014],
       [1.142, 0.071, 0.065, silk, arm, s * 0.272, 0.01],
       [1.183, 0.057, 0.058, silk, arm, s * 0.26, 0.008],
@@ -901,7 +1511,7 @@ for (const s of [-1, 1]) {
       [1.355, 0.052, 0.054, skinC, [arm, body, 0.11], s * 0.189],
       [1.384, 0.041, 0.049, skinC, [arm, body, 0.29], s * 0.177],
       [1.4, 0.022, 0.027, skinC, [arm, body, 0.61], s * 0.162],
-      [1.403, 0.004, 0.009, skinC, body, s * 0.15],
+      [1.403, 0.008, 0.009, skinC, body, s * 0.15],
     ],
     (p, a, t, c, b) => {
       if (c === silk) {
@@ -917,9 +1527,9 @@ for (const s of [-1, 1]) {
   for (const [b, y, x, z, r, size] of [
     [arm, 1.299, 0.216, 0.001, 0.054, 0.02],
     [[fore, arm, 0.45], 1.089, 0.285, 0.016, 0.064, 0.016],
-    [fore, 0.905, 0.312, -0.028, 0.05, 0.016],
+    [fore, 0.901, 0.312, -0.028, 0.05, 0.025],
   ]) {
-    band(b, s * x, y, z, r, size, r, deep);
+    band(b, s * x, y, z, r, size, r, b === fore ? trim : deep);
     for (const t of [-1, 1])
       band(b, s * x, y + size * t, z, r + 0.001, 0.004, r + 0.001, gold);
     jewel(b, s * x, y, z - r, 0.013, 0.02);
@@ -937,72 +1547,184 @@ for (const s of [-1, 1]) {
       0.36,
     );
   }
-  // Hand and hilt share the palm centre. Knuckles blend to visible fingertips.
-  const palm = new V(s * 0.316, 0.804, -0.053),
-    axis = graspAxis;
-  const digit = (x, y, z) =>
-    palm
-      .clone()
-      .addScaledVector(axis, y)
-      .addScaledVector(across, z)
-      .add(new V(s * x, 0, 0))
-      .toArray();
-  bead(hand, glove, s * 0.329, 0.815, -0.048, 0.026, 0.044, 0.037);
-  for (let j = 0; j < 4; j++) {
-    const y = 0.031 - j * 0.02;
-    const pts =
-      s === 1
-        ? [
-            digit(0.032, y, -0.01),
-            digit(0.024, y, 0.02),
-            digit(-0.004, y, 0.031),
-            digit(-0.026, y, 0.016),
-            digit(-0.029, y, -0.011 + j * 0.003),
-          ]
-        : [
-            [s * 0.329, 0.803, -0.077 + j * 0.018],
-            [s * 0.33, 0.782, -0.081 + j * 0.019],
-            [s * 0.333, 0.753, -0.088 + j * 0.021],
-            [s * 0.336, 0.725 + abs(j - 1) * 0.008, -0.092 + j * 0.023],
-          ];
-    const finger =
-      s === 1
-        ? (t) => {
-            const i = Math.min(2, Math.floor(Math.max(0, 4 * t - 0.5)));
-            return [
-              i ? "curl" + i : hand,
-              "curl" + (i + 1),
-              T.MathUtils.smoothstep(4 * t, i + 0.7, i + 1.3),
-            ];
-          }
-        : hand;
-    lock(
-      finger,
-      (t) => (t < 0.54 ? glove : skinC),
-      pts,
-      0.009,
-      0.88,
-      [0, 0, 1],
-      (t) => Math.min(1, Math.sqrt(1 - t) * 2.8),
-      8,
-      12,
+  // Gold gussets, raised drop ornaments and pearl seams.
+  for (let j = 0; j < 7; j++) {
+    const a = (j * 2 * PI) / 7;
+    const at = (x, y, z, r) => [s * x + r * cos(a), y, z + r * sin(a)];
+    fillet(
+      arm,
+      [
+        at(0.224, 1.27, 0.002, 0.052),
+        at(0.248, 1.208, 0.007, 0.056),
+        at(0.277, 1.143, 0.011, 0.072),
+        at(0.284, 1.107, 0.016, 0.06),
+      ],
+      0.0016,
+      0xf4d9a2,
+    );
+    fillet(
+      fore,
+      [
+        at(0.287, 1.074, 0.016, 0.056),
+        at(0.296, 1.019, 0.005, 0.076),
+        at(0.306, 0.988, -0.009, 0.088),
+        at(0.309, 0.946, -0.016, 0.077),
+        at(0.312, 0.918, -0.025, 0.049),
+      ],
+      0.0017,
+      0xe7c18d,
     );
   }
-  lock(
-    hand,
-    (t) => (t < 0.64 ? glove : skinC),
+  jewel(arm, s * 0.23, 1.28, -0.052, 0.014, 0.025);
+  fillet(
+    arm,
     [
-      digit(0.019, -0.026, -0.021),
-      digit(-0.008, 0.004, -0.033),
-      digit(-0.024, 0.031, -0.019),
-      digit(-0.033, 0.023, 0.006),
+      [s * 0.218, 1.284, -0.058],
+      [s * 0.243, 1.251, -0.044],
+      [s * 0.252, 1.22, -0.049],
     ],
-    0.012,
-    1,
-    [0, 0, 1],
-    (t) => Math.min(1, Math.sqrt(1 - t) * 2),
+    0.002,
   );
-  jewel(hand, s * 0.33, 0.822, -0.081, 0.01, 0.02);
+  jewel(fore, s * 0.318, 0.901, -0.081, 0.014, 0.019);
+  for (const side of [-1, 1]) {
+    fillet(
+      fore,
+      [
+        [s * 0.314, 0.925, -0.079],
+        [s * (0.308 + side * 0.032), 0.949, -0.084],
+        [s * (0.306 + side * 0.053), 0.966, -0.071],
+      ],
+      0.003,
+      deep,
+    );
+  }
+  for (let k = sleeveStart; k < P.length; k += 3) {
+    const t = T.MathUtils.smoothstep(P[k + 1], 0.872, 1.399);
+    const x = 0.318 - 0.132 * t;
+    P[k] = s * (x - 0.032 * t) + (0.85 + 0.1 * (1 - t)) * (P[k] - s * x);
+    P[k + 2] *= 0.896;
+  }
+  fitRange(sleeveStart, "arm", s);
+  const handStart = P.length;
+  // Thin wrist, broad metacarpals and an arched row of finger roots.
+  // Blend into the palm gradually to keep the cuff and glove continuous.
+  const { palm, digits } = hands.get(s);
+  const palmSkin = (t) => [hand, palm, T.MathUtils.smoothstep(t, 0.09, 0.86)];
+  const palmRows = [
+    [0.775, 0.008, 0.029, 0.32, -0.051],
+    [0.781, 0.012, 0.035, 0.32, -0.05],
+    [0.791, 0.014, 0.036, 0.319, -0.049],
+    [0.807, 0.016, 0.0345, 0.317, -0.046],
+    [0.819, 0.017, 0.031, 0.316, -0.042],
+    [0.832, 0.018, 0.027, 0.315, -0.04],
+    [0.847, 0.019, 0.024, 0.314, -0.036],
+    [0.865, 0.024, 0.026, 0.314, -0.033],
+    [0.88, 0.028, 0.029, 0.314, -0.032],
+  ];
+  loft(
+    palmRows.map(([y, w, d, x, z]) => [
+      y,
+      w,
+      d,
+      glove,
+      palmSkin((0.85 - y) / 0.07),
+      s * x,
+      z,
+    ]),
+    (p, a, t, c, b) => {
+      const u = sin(a),
+        round = T.MathUtils.smoothstep(0.803 - p.y, 0.003, 0.027);
+      p.y += round * (0.0045 * u + 0.004 * u * u);
+      return [p, mix(0x112037, 0x283955, 0.49 + 0.37 * cos(a * 2)), b];
+    },
+    28,
+  );
+  for (const [i, { names, path, thumb }] of digits.entries()) {
+    const parent = thumb ? hand : palm;
+    if (thumb) {
+      bead(
+        [hand, names[0], 0.65],
+        glove,
+        s * 0.309,
+        0.822,
+        -0.06,
+        0.012,
+        0.017,
+        0.014,
+      );
+    }
+    const curve = new T.CatmullRomCurve3(path, false, "catmullrom", 0.22);
+    const width = [0.00835, 0.00865, 0.00815, 0.0072, 0.0102][i];
+    // Cross-sections are perpendicular to the shaft. Closely-spaced
+    // rings on either side of both knuckles retain volume under flexion.
+    const rows = [
+      0, 0.13, 0.28, 0.42, 0.51, 0.56, 0.581, 0.601, 0.66, 0.82, 0.925, 1, 1.08,
+      1.22, 1.45, 1.78, 1.93, 2, 2.08, 2.18, 2.36, 2.61, 2.75, 2.87, 2.95, 3,
+    ];
+    function digitSkin(u) {
+      if (u < 0.34)
+        return [parent, names[0], T.MathUtils.smoothstep(u, -0.11, 0.33)];
+      const k = u < 1.5 ? 0 : 1;
+      return [
+        names[k],
+        names[k + 1],
+        T.MathUtils.smoothstep(u, k + 0.79, k + 1.21),
+      ];
+    }
+    const ring = (u, a, extra = 0) => {
+      const tangent = curve.getTangent(u / 3),
+        side = tangent.clone().cross(mx).normalize(),
+        normal = side.clone().cross(tangent);
+      const bulb =
+        1 +
+        0.055 * Math.exp(-(((u - 1) / 0.16) ** 2)) +
+        0.047 * Math.exp(-(((u - 2) / 0.13) ** 2));
+      const cuff = thumb ? 1.26 : 0.59;
+      const gloveEase = T.MathUtils.smoothstep(u, cuff - 0.05, cuff + 0.05);
+      const tip = Math.sqrt(max(0, 1 - (max(0, u - 2.66) / 0.34) ** 2));
+      const r =
+        width * bulb * (1 - (0.17 * u) / 3 + 0.097 * (1 - gloveEase)) * tip +
+        extra;
+      return curve
+        .getPoint(u / 3)
+        .addScaledVector(side, r * cos(a))
+        .addScaledVector(normal, 0.96 * r * sin(a));
+    };
+    patch(10, rows.length - 1, (t, a, j) => {
+      const u = rows[j],
+        edge = thumb ? 1.26 : 0.59;
+      let c = u < edge ? glove : mix(0xffe8d8, 0xf79e94, 0.26 * max(0, u - 2));
+      if (abs(u - edge) < 0.026) c = 0x415777;
+      return [ring(u, a), c, digitSkin(u)];
+    });
+    // Low relief, almond-shaped nails on the dorsal side of each tip.
+    patch(10, 3, (t, a) => {
+      const u = 2.555 + 0.237 * cos(a) * (1 - t);
+      return [
+        ring(u, (s * PI) / 2 + 0.51 * sin(a) * (1 - t), 0.00027 + 0.00016 * t),
+        mix(0xffb9af, 0xffe0d8, 0.5 + 0.5 * t),
+        names[2],
+      ];
+    });
+  }
+  // A small four-point inlay sewn onto the back of each glove.
+  for (const sign of [-1, 1]) {
+    const design = [
+      [0.806, -0.064],
+      [0.805, -0.051],
+      [0.819, -0.044],
+      [0.804, -0.042],
+      [0.801, -0.03],
+    ];
+    fillet(
+      palmSkin(0.68),
+      design.map(([y, z]) => [s * 0.335, 0.805 + sign * (y - 0.805), z]),
+      0.00094,
+      trim,
+    );
+  }
+  fitRange(handStart, "hand", s);
+  const trainStart = P.length;
   // Tapered split streamers behind the skirt.
   for (let k = 0; k < 2; k++)
     lock(
@@ -1014,7 +1736,7 @@ for (const s of [-1, 1]) {
         [s * 0.17, 0.939, 0.154],
         [s * 0.202, 0.793, 0.211],
         [s * (0.246 - 0.053 * k), 0.652, 0.26],
-        [s * (0.29 - 0.115 * k), 0.496 + 0.072 * k, 0.306],
+        [s * (0.286 - 0.115 * k), 0.496 + 0.072 * k, 0.306],
       ],
       k ? 0.029 : 0.051,
       0.17,
@@ -1023,6 +1745,7 @@ for (const s of [-1, 1]) {
       14,
       18,
     );
+  fitRange(trainStart, "train", s);
   for (let j = 0; j < 16; j++) {
     let a = j / 15;
     stroke(
@@ -1050,14 +1773,14 @@ function tailWeight(u) {
 }
 const path = spine.map((name) => origins[name].toArray());
 const arc = new T.CatmullRomCurve3(spine.map((name) => origins[name]));
-const radius = (t) => 0.066 * (1 - 0.62 * t);
+const radius = (t) => 0.062 * (1 - 0.78 * t);
 lock(
   (t) => tailWeight(t * 5),
   (t, a) =>
     mix(
-      0x539ecd,
-      0xc3f7ff,
-      0.26 + 0.39 * t + 0.18 * cos(a) + 0.083 * sin(6 * a),
+      0x479ccc,
+      0xd2faff,
+      0.23 + 0.46 * t + 0.2 * cos(a) + 0.052 * sin(6 * a),
     ),
   path,
   1,
@@ -1067,6 +1790,47 @@ lock(
   18,
   40,
 );
+// Staggered, overlapping nacre scales. Each tapered plate inherits
+// the same blend as the axial point beneath it.
+function scalePoint(t, a, height) {
+  const d = arc.getTangent(t),
+    u = d
+      .clone()
+      .cross(new V(0, 0, 1))
+      .normalize();
+  const v = u.clone().cross(d);
+  return arc
+    .getPoint(t)
+    .addScaledVector(u, radius(t) * height * cos(a))
+    .addScaledVector(v, radius(t) * height * sin(a));
+}
+for (let row = 0; row < 20; row++) {
+  const trail = 0.141 + row * 0.035;
+  for (let i = 0; i < 8; i++) {
+    const mid = ((i + 0.5 * (row % 2)) * PI) / 4;
+    const hue = 0.5 + 0.5 * sin(47.21 * row + 5.16 * i);
+    patch(8, 3, (u, a) => {
+      const r = 1 - u,
+        t = trail + 0.024 * r * cos(a);
+      const p = scalePoint(
+        t,
+        mid + 0.411 * r * sin(a) * (1 - 0.33 * cos(a)),
+        0.996 + 0.068 * u + 0.048 * cos(a) * r,
+      );
+      const c = mix(
+        0x489aca,
+        0xe0ffff,
+        0.16 +
+          0.36 * trail +
+          0.18 * cos(mid) +
+          0.17 * hue +
+          0.17 * cos(a) * r +
+          0.15 * u,
+      );
+      return [p, mix(c, 0xbadcf8, 0.22), tailWeight(t * 5)];
+    });
+  }
+}
 // Small overlapping scales follow the same local curve as the collision chain.
 for (let i = 0; i < 14; i++) {
   const u = 0.26 + 0.038 * i;
@@ -1096,27 +1860,31 @@ for (let i = 0; i < 14; i++) {
 }
 // Three upward leaf fins, all within the swept tip volume.
 for (const [x, y, z, w] of [
-  [0.348, 0.617, 0.53, 0.023],
-  [0.582, 0.657, 0.59, 0.026],
-  [0.46, 0.731, 0.611, 0.03],
+  [0.398, 0.78, 0.633, 0.024],
+  [0.595, 0.77, 0.528, 0.026],
+  [0.466, 0.855, 0.574, 0.027],
 ]) {
   const vein = (t, a) =>
-    mix(0x429dcf, 0xdbffff, 0.22 + 0.5 * t + 0.19 * cos(4 * a) + 0.12 * cos(a));
+    mix(
+      0x2c85c9,
+      0xe5ffff,
+      0.24 + 0.48 * t + 0.16 * cos(4 * a) + 0.12 * cos(a) + 0.08 * cos(8 * a),
+    );
   lock(
     (t) => tailWeight(4.12 + 0.88 * t),
     vein,
     [
-      [0.424, 0.475, 0.566],
-      [0.442 + (x - 0.45) * 0.44, 0.538, 0.569],
-      [0.455 + (x - 0.45) * 0.69, y - 0.061, z - 0.008],
+      [0.438, 0.552, 0.584],
+      [0.476 + (x - 0.48) * 0.25, 0.641, 0.577 + (z - 0.57) * 0.43],
+      [0.491 + (x - 0.48) * 0.56, y - 0.072, z + 0.011],
       [x, y, z],
     ],
     w,
-    0.39,
-    [0, 0, 1],
+    0.54,
+    [0.39, 0, 1],
     (t) => (0.12 + 0.94 * sin(PI * t) ** 1.13) * (1 - t ** 10),
-    14,
-    16,
+    18,
+    20,
   );
 }
 // Liyue's single-hand crystal sword. The hilt, guard and cutting edge
@@ -1151,8 +1919,8 @@ for (let j = 0; j < 5; j++) {
   const y = -0.08 + j * 0.037;
   profile(
     [
-      [y, 0.0166, 0.0166, trim],
-      [y + 0.004, 0.017, 0.017, lightGold],
+      [y, 0.0161, 0.0161, trim],
+      [y + 0.004, 0.0164, 0.0164, lightGold],
     ],
     "blade",
     grip,

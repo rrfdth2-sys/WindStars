@@ -65,6 +65,8 @@ export class ActionPose{
  private angles=new Euler();
  private direction=new Vector3();
  private centre=new Vector3();
+ private roll=new Quaternion();
+ private axis=new Vector3();
  private close=0;
  weight=0; spin=0; hip=0; sink=0; shift=0; step=0; pivot=0;
  update(m:MotionSample,action:string,dt:number,root:import("three").Group,phys:Physics){
@@ -119,6 +121,27 @@ export class ActionPose{
   const angle=2*Math.acos(clamp(q.w,-1,1));
   if(angle>1.04)q.slerp(identity,1-1.04/angle);
   r.orient("hand1",w,q);
+  // Pronation belongs to the forearm. Decompose about the actual
+  // forearm-to-wrist axis, keeping the wrist centre and grip together.
+  const hand=r.get("hand1"),fore=r.get("fore1");
+  const axis=this.axis.copy(hand.position).normalize();
+  const rotation=hand.quaternion;
+  const projection=rotation.x*axis.x+rotation.y*axis.y+rotation.z*axis.z;
+  this.roll.set(axis.x*projection,axis.y*projection,axis.z*projection,rotation.w).normalize();
+  fore.quaternion.multiply(this.roll);
+  rotation.premultiply(this.roll.invert());
+  // Permit more flexion than lateral deviation. Use one ellipse so a
+  // diagonal bend cannot hit the maximum in both directions at once.
+  const requested=this.rot.copy(rotation);
+  const e=this.angles.setFromQuaternion(rotation,"XZY");
+  const limit=Math.max(1,Math.hypot(e.x/(e.x<0?.28:.46),e.z/(e.z<0?.7:.47)));
+  rotation.setFromEuler(e.set(e.x/limit,clamp(e.y,-.16,.16),e.z/limit,"XZY"));
+  // Transfer the residual swing into shoulder space. Limit the extra
+  // reach at a wall and fade it with draw, including on interrupted poses.
+  const residual=requested.multiply(this.roll.copy(rotation).invert())
+    .premultiply(fore.quaternion).multiply(this.roll.copy(fore.quaternion).invert());
+  const amount=Math.min(.82,.36/Math.max(.001,residual.angleTo(identity)));
+  r.get("arm1").quaternion.multiply(this.roll.slerpQuaternions(identity,residual,amount*w*(1-this.close)));
  }
 }
 const identity=new Quaternion();
