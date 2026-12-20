@@ -70,10 +70,17 @@ export function installSurfaceStyle(scene:T.Scene,canvas:HTMLCanvasElement){
   throw Error("Surface style: exact existing Jade residence anchor absent");
  const target=existing;
  const overlay=new T.Group();overlay.name="preview/m03/jade-home-2/style"; target.add(overlay);
+ const r3Only=new T.Group(),r4Only=new T.Group();
+ r3Only.name="preview/m03/surface-r3";r4Only.name="preview/m03/surface-r4";overlay.add(r3Only,r4Only);
+ const realEaveBounds=target.children.filter((m):m is T.Mesh=>m instanceof T.Mesh&&
+  m.geometry.getAttribute("position")?.count===490).map(m=>{
+   m.updateMatrix();m.geometry.computeBoundingBox();return m.geometry.boundingBox!.clone().applyMatrix4(m.matrix);
+ });
+ if(realEaveBounds.length!==4)throw Error("Expected four original Jade eaves for banner audit");
  const palette={
   tile:painter(0x2a5365,0),tileRib:painter(0x326172,2),wall:painter(0xf1d7b7,.78),wood:painter(0x603a2b,2),
   edge:painter(0xc38144,2),stone:painter(0x968779,1.1),red:painter(0x9b422f,2),
-  pot:painter(0x466b64,2),lamp:new T.MeshBasicMaterial({color:0xffbb58})
+  pot:painter(0x466b64,2),ridge:painter(0x294c61,2),rib:painter(0x35596a,2),panel:painter(0xe7caa7,.78),lamp:new T.MeshBasicMaterial({color:0xffbb58})
  };
  const originalSurface=new T.Group(),paintedSurface=new T.Group();
  originalSurface.name="preview/m03/original-face-batch";
@@ -117,12 +124,24 @@ export function installSurfaceStyle(scene:T.Scene,canvas:HTMLCanvasElement){
  const oldPlaque=originalPlaque;
  const visiblePlaque=oldPlaque.clone();
  visiblePlaque.position.set(0,2.70,6.68);visiblePlaque.scale.y=.80;
- overlay.add(visiblePlaque);
- const bins=new Map<T.Material,T.BufferGeometry[]>();
+ r3Only.add(visiblePlaque);
+ const r4Plaque=visiblePlaque.clone(),paper=document.createElement("canvas");
+ paper.width=512;paper.height=104;
+ const ink=paper.getContext("2d");
+ if(!ink)throw Error("R4 local plaque painter unavailable");
+ ink.fillStyle="#273c48";ink.fillRect(0,0,512,104);
+ ink.strokeStyle="#d2a769";ink.lineWidth=4;ink.strokeRect(7,7,498,90);
+ ink.fillStyle="#ffe2a6";ink.font="bold 66px serif";ink.textAlign="center";ink.fillText("栖灯驿",256,76,469);
+ const plaqueMap=new T.CanvasTexture(paper);plaqueMap.colorSpace=T.SRGBColorSpace;
+ r4Plaque.material=new T.MeshBasicMaterial({map:plaqueMap});
+ r4Only.add(r4Plaque);
+ let targetBatch=overlay;
+ const bins=new Map<T.Group,Map<T.Material,T.BufferGeometry[]>>();
  function add(g:T.BufferGeometry,key:keyof typeof palette,x:number,y:number,z:number,rot=0){
   if(rot)g.rotateY(rot);
   g.translate(x,y,z);
-  const mat=palette[key];const rows=bins.get(mat)??[];rows.push(g);bins.set(mat,rows);
+  const mat=palette[key];const parentBins=bins.get(targetBatch)??new Map<T.Material,T.BufferGeometry[]>();
+  const rows=parentBins.get(mat)??[];rows.push(g);parentBins.set(mat,rows);bins.set(targetBatch,parentBins);
  }
  const box=(key:keyof typeof palette,x:number,y:number,z:number,w:number,h:number,d:number)=>
   add(new T.BoxGeometry(w,h,d),key,x,y,z);
@@ -171,19 +190,82 @@ export function installSurfaceStyle(scene:T.Scene,canvas:HTMLCanvasElement){
  box("wood",-3.25,1.24,6.76,.69,.53,.10);
  box("wall",-3.25,1.24,6.822,.58,.41,.021);
  for(let j=0;j<3;j++)box("red",-3.25+(j===2?-.065:0),1.34-j*.096,6.84,.39-(j===2?.14:0),.023,.013);
+ const shapeCloth=(cp:number[][])=>{
+  const cloth=new T.BufferGeometry();
+  cloth.setAttribute("position",new T.Float32BufferAttribute(cp.flat(),3));
+  cloth.setAttribute("uv",new T.Float32BufferAttribute(cp.flatMap(v=>[v[0]+.5,1+v[1]/1.4]),2));
+  cloth.setIndex([0,1,2,0,2,6,6,2,4,6,4,5,2,3,4]);cloth.computeVertexNormals();
+  return cloth;
+ };
+ targetBatch=r3Only;
  box("wood",3.73,3.35,6.31,1.28,.067,.078);
- const cloth=new T.BufferGeometry(),cp=[[-.47,0,0],[.47,0,0],[.44,-.92,.07],[.43,-1.28,0],[0,-1.07,.10],[-.44,-1.23,.04],[-.45,-.93,.07]];
- cloth.setAttribute("position",new T.Float32BufferAttribute(cp.flat(),3));cloth.setAttribute("uv",new T.Float32BufferAttribute(cp.flatMap(v=>[v[0]+.5,1+v[1]/1.4]),2));
- cloth.setIndex([0,1,2,0,2,6,6,2,4,6,4,5,2,3,4]);cloth.computeVertexNormals();
- add(cloth,"red",3.75,3.32,6.32);
+ const oldCloth=shapeCloth([[-.47,0,0],[.47,0,0],[.44,-.92,.07],[.43,-1.28,0],[0,-1.07,.10],[-.44,-1.23,.04],[-.45,-.93,.07]]);
+ add(oldCloth,"red",3.75,3.32,6.32);
  box("edge",3.75,3.106,6.369,.70,.048,.014);box("edge",3.75,2.67,6.416,.59,.041,.014);
- for(const [mat,rows] of bins){ const g=mergeGeometries(rows);if(!g)throw Error("Surface preview geometry batch"); overlay.add(new T.Mesh(g,mat));for(const row of rows)row.dispose();}
+ targetBatch=r4Only;
+ // A short supported pennant, hung from the outboard front-right post
+ // entirely in front of the real eaves. This is not an animated prop.
+ box("wood",5.55,2.61,6.75,.09,.085,1.12);
+ box("wood",5.55,2.55,7.29,.70,.045,.065);
+ box("edge",5.28,2.52,7.29,.032,.082,.042);
+ box("edge",5.82,2.52,7.29,.032,.082,.042);
+ const newCloth=shapeCloth([[-.29,0,0],[.29,0,0],[.274,-.55,.046],[.26,-.82,.013],[0,-.69,.077],[-.26,-.79,.033],[-.28,-.54,.06]]);
+ const flagPos=new T.Vector3(5.55,2.49,7.29);
+ add(newCloth,"red",flagPos.x,flagPos.y,flagPos.z);
+ box("edge",5.55,2.36,7.329,.425,.027,.017);
+ box("edge",5.55,2.125,7.355,.352,.022,.016);
+ newCloth.computeBoundingBox();
+ const swing=newCloth.boundingBox!.clone().expandByVector(new T.Vector3(.06,.05,.14));
+ const flagIntervals={staticFabricBox:{min:newCloth.boundingBox!.min.toArray(),max:newCloth.boundingBox!.max.toArray()},
+  hypotheticalSwingBox:{min:swing.min.toArray(),max:swing.max.toArray()},
+  eaveCount:realEaveBounds.length,actualClear:realEaveBounds.every(w=>!w.intersectsBox(swing)),
+  frontClearM:swing.min.z-Math.max(...realEaveBounds.map(w=>w.max.z))};
+ if(!flagIntervals.actualClear||flagIntervals.frontClearM<.19)throw Error("R4 pennant overlaps the original eave envelope");
+
+ // Layered, blue ceramic closure in front of the unchanged visible ceiling
+ // lip, and a rolled tiled crest. Existing ceiling/roof hull remains untouched.
+ function roofRibbon(zys:number[][],half:number,color:keyof typeof palette,corner=.105){
+  const vv:number[]=[],uv:number[]=[],ii:number[]=[];
+  for(let q=0;q<=28;q++)for(let r=0;r<zys.length;r++){
+   const [z,y]=zys[r],a=q/14-1;
+   vv.push(a*half,y+corner*Math.abs(a)**7,z);uv.push(q/28,r/(zys.length-1));
+   if(q<28&&r<zys.length-1){const k=q*zys.length+r;ii.push(k,k+1,k+zys.length,k+1,k+1+zys.length,k+zys.length);}
+  }
+  const g=new T.BufferGeometry();g.setAttribute("position",new T.Float32BufferAttribute(vv,3));
+  g.setAttribute("uv",new T.Float32BufferAttribute(uv,2));g.setIndex(ii);g.computeVertexNormals();
+  add(g,color,0,0,0);
+ }
+ for(const h of [-1,1]){
+  roofRibbon([[3.46,7.40],[3.71,7.424],[4.08,7.45],[4.62,7.417],[5.08,7.373],[5.46,7.316]].map(([z,y])=>[z*h,y]),6.28,"tile",.047);
+  roofRibbon([[5.23,7.346],[5.38,7.346],[5.48,7.316],[5.49,7.288]].map(([z,y])=>[z*h,y]),6.29,"ridge",.047);
+  for(const z of [3.69,4.16,4.70,5.19]){
+   const y=(z===3.69?7.431:z===4.16?7.455:z===4.70?7.427:7.372);
+   path("rib",[[-6.23,y+.037,z*h],[-3.31,y+.01,z*h],[0,y,z*h],[3.31,y+.01,z*h],[6.23,y+.037,z*h]],.034);
+  }
+ }
+ roofRibbon([[-.36,8.55],[-.29,8.61],[-.19,8.72],[0,8.865],[.19,8.72],[.29,8.61],[.36,8.55]],7.05,"ridge",.185);
+ roofRibbon([[-.19,8.76],[-.11,8.847],[0,8.896],[.11,8.847],[.19,8.76]],7.13,"rib",.201);
+ path("rib",[[-7.1,9.1,0],[-6.55,8.985,0],[-4,8.902,0],[0,8.896,0],[4,8.902,0],[6.55,8.985,0],[7.1,9.1,0]],.048);
+ for(const side of [-1,1])for(const floor of [0,3.6]){
+  // Small opaque infill fragments e.g. privacy panels, not entire side
+  // windows. Old frames, remaining panes, and all real window colliders stay.
+  box("panel",side*6.212,1.79+floor,-2.63,.022,1.54,.93);
+  box("wood",side*6.227,1.79+floor,-3.11,.026,1.54,.05);
+  box("wood",side*6.227,1.79+floor,-2.15,.026,1.54,.05);
+ }
+ for(const [group,materialBins] of bins)for(const [mat,rows] of materialBins){
+  const g=mergeGeometries(rows);if(!g)throw Error("Surface preview geometry batch");
+  group.add(new T.Mesh(g,mat));for(const row of rows)row.dispose();
+ }
  overlay.visible=false;
- let on=false;
+ let on=false,revision="off";
+ r3Only.visible=true;r4Only.visible=false;
  function frame(cam:T.PerspectiveCamera){
-  const enable=canvas.dataset.m03SurfaceStyle==="on";
-  if(enable!==on){
-   on=enable;overlay.visible=on;
+  const request=canvas.dataset.m03SurfaceStyle;
+  const desired=request==="r4"?"R4":request==="on"?"R3":"off";
+  if(desired!==revision){
+   revision=desired;on=desired!=="off";overlay.visible=on;
+   r3Only.visible=desired==="R3";r4Only.visible=desired==="R4";
    originalSurface.visible=!on;paintedSurface.visible=on;oldPlaque.visible=!on;
   }
   const id=canvas.dataset.m03SurfaceView; if(id===undefined)return;
@@ -194,7 +276,7 @@ export function installSurfaceStyle(scene:T.Scene,canvas:HTMLCanvasElement){
   if(canvas.dataset.m03SurfaceView===undefined)return;
   const {calls,triangles}=renderer.info.render;
   const lights=(root:T.Object3D)=>{let n=0;root.traverse(o=>{if(o instanceof T.PointLight)n++;});return n;};
-  canvas.dataset.m03SurfaceReadback=JSON.stringify({on,id:canvas.dataset.m03SurfaceView,origin:target.position.toArray(),
+  canvas.dataset.m03SurfaceReadback=JSON.stringify({on,revision,plaque:revision==="R4"?"栖灯驿":revision==="R3"?"村庄 2":null,flagIntervals:revision==="R4"?flagIntervals:null,id:canvas.dataset.m03SurfaceView,origin:target.position.toArray(),
    camera:{position:cam.position.toArray(),projection:cam.projectionMatrix.toArray(),quaternion:cam.quaternion.toArray(),fov:cam.fov},
    clock:hour,quality,physics,canvas:[canvas.width,canvas.height],wholeRender:{calls,triangles,pointLights:lights(scene)},
    residence:geometryStats(target),overlay:geometryStats(overlay),overlayAllLights:lights(overlay),materialsChanged:on?materialsChanged:0});
