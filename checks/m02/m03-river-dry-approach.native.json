@@ -1,0 +1,48 @@
+{
+  "status": "PASS_NATIVE_OLD_PATH_LOOKOUT_APPROACH_ROUND_TRIP",
+  "baseCommit": "c8fed64925602d3fdafbea5936edae0c63f993b5",
+  "source": {
+    "files": 91,
+    "bytes": 26160350,
+    "sha256": "c6cb383b974737bb6cf0bfa284276e1c599ad8ba92752db846800f17a9c101af"
+  },
+  "rawReceiptSha256": "d7b370a3cff5f4cb01756385e09ee811ded394f5f6132e8aee92cfef9c150d9b",
+  "harnessSha256": "e63ef3075a292214b57852a07797ce7716a341d3c7d310e86163c769fa5d9be4",
+  "lookoutReceiptSha256": "e5b269882411adf863b5e5dbb9bc2b52a56b7f78ba3d3c98eb7133443a5e5934",
+  "scope": "Bounded grid and actual native capsule round-trip on existing old ground between Tide Ledge platform and the landward approach to the previously tested river lookout. Did not enter the lookout during this run, change the map, or grant rail access.",
+  "grid": {
+    "stepM": 0.6,
+    "sideMarginM": 10,
+    "shape": [
+      52,
+      103
+    ],
+    "counts": {
+      "missingFloor": 2348,
+      "steepFloor": 28,
+      "lateralEdge": 332,
+      "wet": 26,
+      "blocked": 135,
+      "clear": 2487
+    },
+    "edgeChecks": 14841
+  },
+  "walk": {
+    "outboundM": 59.76646170095697,
+    "returnM": 59.71163650142427,
+    "playerTicks": 6080,
+    "dryFootprints": true,
+    "maxFrameM": 0.023510450045557102,
+    "worstConsecutiveAirborneFrames": 5,
+    "returnPositionErrorM": 0.05117683327139588
+  },
+  "routeGrant": false,
+  "newTrackM": 0,
+  "newPathM": 0,
+  "notRun": [
+    "walking onto the lookout as part of this same trip",
+    "rail boarding or alighting",
+    "Web touch",
+    "Android"
+  ]
+}

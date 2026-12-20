@@ -1,0 +1,51 @@
+{
+  "schema": "windstars.m03.outbound-touch/1",
+  "status": "PASS_M03_TIDE_TOUCH_OUTBOUND_AND_GROUNDED_ON_REAL_LOOKOUT_DECK",
+  "overallHarnessStatus": "HOLD",
+  "overallExit": 1,
+  "base": "9e49c280910d91115d00d8db27ad972642ce9204",
+  "rawSHA256": "15afd0c01687a2681f7fb50b05fafac8b4c6466df9b0ed1f34f6ea2e883d954a",
+  "webBuild": {
+    "files": 92,
+    "bytes": 26165053,
+    "sha256": "b98989996df624a386c24c4da9875ba52f41f0c95b8ad151f9c5b9308e1e724f"
+  },
+  "sourcesSHA256": {
+    "src/cartography/m03-river-lookout.local.ts": "61240b907c8897bc66ef9b8a5c0c7680b8e595f663bfcaa27c9da93ef2659658",
+    "vite.m02-world.config.ts": "1bdb787c8709bcdfb9786879a370df6ee11646d8e17c40158550fc6e89532bee",
+    "tests/m03-river-lookout-web-walk.local.mjs": "e645145ac69f9c1a2a4804ec7dcbd4ad77f958dc9b82d37e3e3f3b7f2c1ccb1b"
+  },
+  "startingStation": "m02.tide-ledge.b",
+  "stationaryOriginalMinecart": "m02.ridge-tide",
+  "actualBoardThenAlight": true,
+  "allThreeParkedCarMarksUnchangedAtAlight": true,
+  "forgeCapsRetainedAtBoot": 2,
+  "afterFullWalkSyntheticSaveComparison": "NOT RUN",
+  "defaultOffReadOnlyObservability": true,
+  "outbound": {
+    "completedCollinearLegs": 9,
+    "sampledPhysicalPositions": 118,
+    "walkedDistanceM": 60.44176470207991,
+    "screenshotPrivateSHA256": "213bbb68ba53f2f0f4a2aa47293cc7e90be5adcc1a6ab3884dd1fc81bc1998a5",
+    "physicalCapsule": true,
+    "dry": true,
+    "standingOnMeasuredDeckCollider": true,
+    "maxObservedStandSpeedMPS": 4.357023898583272e-06
+  },
+  "return": {
+    "status": "HOLD",
+    "collinearLegIndexZeroBased": 5,
+    "heightErrorM": 0.5126406555175791,
+    "configuredHeightErrorCeilingM": 0.35,
+    "sideDeviationM": 0.0955450439453216,
+    "grounded": false,
+    "verticalVelocityMPS": -1.1344999999999998,
+    "sweptHorizontalHit": false,
+    "rootCause": "UNCONFIRMED_SINGLE_OBSERVED_RUN",
+    "returnedToBerth": false,
+    "reboarded": false
+  },
+  "newTrackM": 0,
+  "newOperatingRights": false,
+  "Android": "NOT RUN"
+}

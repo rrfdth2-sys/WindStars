@@ -1,0 +1,58 @@
+{
+  "schema": "windstars.m03.complete-touch-out-and-back/1",
+  "status": "PASS_M03_LOOKOUT_WALK_ON_DECK_RETURN_AND_REBOARD_TOUCH",
+  "overallExit": 0,
+  "base": "47a9b8c5831a94b8a4d339e3054a1f4709278688",
+  "rawSHA256": "78b3ee5f94ef2061b32dc5924e4903ef68eafe4f2fab1df2cc041d07277b493f",
+  "exactSourcesSHA256": {
+    "src/cartography/m03-river-lookout.local.ts": "d60d0ee3b1a6c4feb5459164e01e7c59165acc0fc54c5b0404caab06b657f29f",
+    "vite.m02-world.config.ts": "1bdb787c8709bcdfb9786879a370df6ee11646d8e17c40158550fc6e89532bee",
+    "tests/m03-river-web-walk-ack-integrated.local.mjs": "4a66dbfd890181606978e6616fe223d2a44ab4a227af2e81574f2d09923df0f4"
+  },
+  "exactInstrumentedWeb": {
+    "files": 92,
+    "bytes": 26165164,
+    "sha256": "de671d5cf3fd740182d13ba4723b4632664807003384dd89edbf81c7a9baaac5"
+  },
+  "scope": "One genuine mobile-viewport Chromium touch session on the private opt-in candidate: at original Tide berth, board the original stationary cart, alight, take the measured dry path to occupy the real deck, return on foot to original berth, and reboard same stationary cart. No person/camera warp after accepted ordinary start. No Android or actual user save test.",
+  "station": "m02.tide-ledge.b",
+  "cart": "m02.ridge-tide",
+  "actualTouch": [
+    "board-revision-1",
+    "safe-alight",
+    "reboard-revision-3"
+  ],
+  "outbound": {
+    "actualCollinearLegCount": 9,
+    "sampledPhysicalPositions": 112,
+    "walkedM": 60.49050869850766
+  },
+  "actualDeck": {
+    "physicalCapsule": true,
+    "grounded": true,
+    "collisionFootingProved": true,
+    "dry": true
+  },
+  "return": {
+    "actualCollinearLegCount": 9,
+    "sampledPhysicalPositions": 115,
+    "walkedM": 60.88245366458978
+  },
+  "verifiedTrustedHeldTickAcks": 15,
+  "diagnosedReturnLeg": {
+    "realGroundedReadbacks": 12,
+    "climbCount": 0,
+    "horizontalSweptHits": 0
+  },
+  "alternateGameControlsInjected": false,
+  "originalParkedVehicleMarksPreserved": 3,
+  "syntheticLegacySaveKeysUnchanged": 7,
+  "forgeCapsMaintained": 2,
+  "newPhysicalRailM": 0,
+  "newOperatingRights": false,
+  "screenshotPrivateSHA256": {
+    "lookout-deck-physical": "5d6eab0e6eefb2d226ec69a637b0849c118151f0f9e2cd588a067c59c6f19e96",
+    "tide-berth-after-return": "d864a8c750b79ac46f1f5fcd25edf721742b0496dba8d0e8356d61ec944a0532"
+  },
+  "android": "NOT RUN"
+}

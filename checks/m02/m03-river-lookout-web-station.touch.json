@@ -1,0 +1,51 @@
+{
+  "schema": "windstars.m03.river-lookout-touch/1",
+  "status": "PASS_M03_LOOKOUT_MOUNT_AND_TIDE_STATION_TOUCH",
+  "parent": "ee0bdc283457462bf29da585ba4888183cfe89d9",
+  "scope": "M03 lookout boot-mounted with real footprint guards; original Tide stationary touch board, alight and reboard only. No assessed browser walking path or Android.",
+  "rawSHA256": "48dc9ee158fbda5f9786734f7f9dd3ff4f83703b230031cd070d8b7d72e47da6",
+  "sourcesSHA256": {
+    "src/cartography/m02-dual-entry.ts": "75100fbb3382de7bbd10aaa99e33814ad73100d49257bcc49ef4bd2951f89d83",
+    "src/cartography/m03-river-lookout.local.ts": "0899c47ecfe04b1eb776777c1c2fa73e6f07e3a8d50827eaf7e98c166eb374ad",
+    "vite.m02-world.config.ts": "25fd41a10a19f4958834bce1d84bd13fb45af442742353cb8dc86a786e160b6e",
+    "tests/m03-river-lookout-web-touch.local.mjs": "af0943110d62eae6bad951ab69d372b9022190b9f4902af5dd88f561e5100307"
+  },
+  "verifiedWeb": {
+    "files": 92,
+    "bytes": 26164374,
+    "sha256": "01703d722821bc4a2e71970c75f6e2d20c79093417ef5025559c88ab3beaac1d"
+  },
+  "optInDisabledWeb": {
+    "files": 91,
+    "bytes": 26160350,
+    "sha256": "c6cb383b974737bb6cf0bfa284276e1c599ad8ba92752db846800f17a9c101af"
+  },
+  "wrongLookoutReceipt": "REJECTED_NO_RESULT",
+  "lookout": {
+    "parts": 7,
+    "supportSamples": 81,
+    "deckM2": 2.7935999999999996,
+    "traffic": false
+  },
+  "stationaryOriginalVehicleTouch": {
+    "board": true,
+    "alight": true,
+    "reboard": true,
+    "vehicle": "m02.ridge-tide",
+    "station": "m02.tide-ledge.b",
+    "allThreeOriginalCartArclengthsUnchanged": true,
+    "syntheticSaveSlotsUnchanged": 7
+  },
+  "closedForge": {
+    "regions": 10,
+    "endBuffers": 2,
+    "traffic": false
+  },
+  "newTrackM": 0,
+  "newOperatingAccess": false,
+  "walkingOnDeckInBrowser": "NOT RUN",
+  "android": "NOT RUN",
+  "screenshotsPrivateSHA256": {
+    "tide-berth-after-alight": "a87a71e6f864f04ae20eaa1714ad9a119c7fb408a23dda96f0db6395d4ede12a"
+  }
+}
