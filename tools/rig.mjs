@@ -503,8 +503,6 @@ loft([
 ]);
 band(body, 0, 1.459, 0, 0.055, 0.019, 0.055, deep);
 for (const y of [1.44, 1.477]) band(body, 0, y, 0, 0.056, 0.003, 0.056, gold);
-band(waist, 0, 1.115, 0, 0.124, 0.018, 0.103, boot);
-for (const y of [1.096, 1.134]) band(waist, 0, y, 0, 0.125, 0.004, 0.104, gold);
 for (const s of [-1, 1]) {
   fillet(
     body,
@@ -566,39 +564,11 @@ for (const s of [-1, 1]) {
       lightGold,
     );
   }
-  fillet(
-    waist,
-    [
-      [0, 1.134, -0.102],
-      [s * 0.044, 1.22, -0.106],
-      [s * 0.012, 1.19, -0.115],
-    ],
-    0.003,
-  );
 }
 jewel(body, 0, 1.347, -0.13, 0.039, 0.068);
-jewel(waist, 0, 1.106, -0.108, 0.034, 0.05);
-jewel(waist, 0, 1.106, 0.108, 0.034, 0.048, 1);
-jewel(waist, 0, 1.184, -0.104, 0.013, 0.025);
-
 // Cutouts and colored stones along the high waist and collar.
 jewel(body, 0, 1.458, -0.059, 0.011, 0.021);
 for (const s of [-1, 1]) {
-  for (let j = 0; j < 4; j++) {
-    const a = ((j + 0.65) * PI) / 8;
-    const x = s * 0.125 * sin(a),
-      z = -0.105 * cos(a);
-    jewel(waist, x, 1.108, z, 0.012, 0.021);
-    fillet(
-      waist,
-      [
-        [x, 1.089, z],
-        [x * 0.87, 1.083, z],
-        [x * 0.76, 1.094, z],
-      ],
-      0.0017,
-    );
-  }
   fillet(
     body,
     [
@@ -651,21 +621,100 @@ for (let k = 0; k < P.length; k += 3) {
     T.MathUtils.smoothstep(y, 0.89, 1.085) *
     (1 - T.MathUtils.smoothstep(y, 1.12, 1.39));
 }
-// Fold ridges coincide across three fabric layers. The trim and inlays
-// are evaluated on the same surface so they follow the fold into a turn.
+// Bevelled gold frames use local tangent and normal, including the
+// clasps on the sides of the belt and ankles.
+function setting(b, x, y, z, w, h, yaw = 0) {
+  const tiers = [
+    [0.48, -0.36, 0x77502c],
+    [0.87, -0.22, 0xa8713c],
+    [1, 0, 0x815338],
+    [1, 0.09, 0xc88841],
+    [0.93, 0.17, 0xffe196],
+    [0.78, 0.22, 0xffcf73],
+    [0.71, 0.18, 0x79462c],
+    [0.675, 0.2, 0x06496b],
+    [0.54, 0.34, 0x03b5d5],
+    [0.32, 0.46, 0x49edfb],
+    [0, 0.48, 0xbbffff],
+  ];
+  patch(8, tiers.length - 1, (t, a, i) => {
+    const [radius, d, c] = tiers[i],
+      f = radius / (abs(cos(a)) + abs(sin(a)));
+    const u = w * f * cos(a),
+      v = h * f * sin(a),
+      depth = w * d;
+    const flash = cos(a + PI * 0.75);
+    let color = mix(c, lightGold, 0.29 * max(0, flash));
+    if (i >= 7)
+      color = mix(c, sin(a) > 0 ? 0x003264 : 0xacffff, 0.76 * abs(sin(a)));
+    if (i === 8 && flash > 0.99) color = 0xffffff;
+    return [
+      new V(
+        x + u * cos(yaw) + depth * sin(yaw),
+        y + v,
+        z + u * sin(yaw) - depth * cos(yaw),
+      ),
+      color,
+      b,
+    ];
+  });
+}
+// The waistband is fitted after the corset. Use the skirt root for both
+// the stones and the metal so torso twist does not split the clasp.
+const sash = [
+  [1.139, 0.123, 0x663b2a],
+  [1.142, 0.124, trim],
+  [1.146, 0.124, lightGold],
+  [1.147, 0.123, 0x103456],
+  [1.162, 0.119, teal],
+  [1.163, 0.121, 0x80522a],
+  [1.166, 0.121, gold],
+  [1.177, 0.12, 0xffd584],
+  [1.18, 0.119, 0x976029],
+];
+patch(64, sash.length - 1, (t, a, i) => {
+  const [y, r, c] = sash[i];
+  return [
+    new V(r * cos(a), y, 0.9 * r * sin(a)),
+    mix(c, 0xfff7cf, i === 6 || i === 7 ? 0.55 * max(0, cos(a * 7)) ** 6 : 0),
+    hip,
+  ];
+});
+for (const s of [-1, 1]) {
+  for (const [a, w, h] of [
+    [0.46, 0.019, 0.018],
+    [0.78, 0.014, 0.015],
+    [1.11, 0.011, 0.016],
+    [1.49, 0.016, 0.023],
+    [1.83, 0.012, 0.018],
+    [2.35, 0.016, 0.018],
+    [2.72, 0.019, 0.018],
+  ]) {
+    setting(hip, s * 0.123 * sin(a), 1.15, -0.111 * cos(a), w, h, s * a);
+  }
+}
+setting(hip, 0, 1.143, -0.11, 0.037, 0.05);
+setting(hip, 0, 1.143, 0.11, 0.034, 0.047, PI);
+
+// Align the two chevrons with the fold peaks. The gathered lining has
+// its own shorter wave and a narrower radius, visible between points.
 function skirt(t, a, l = 0, extra = 0) {
   const k = 1 - t,
-    corner = (abs(Math.asin(sin(5 * a))) * 2) / PI;
+    corner = (2 * abs(Math.asin(sin(5 * a)))) / PI;
+  const lace = l === 2;
   const radius =
-    0.111 +
-    k ** 1.14 * (0.171 - 0.011 * l) -
-    0.014 * k * cos(10 * a) +
-    0.005 * k * cos(20 * a) +
-    0.004 * k * sin(a * 30) +
+    0.11 +
+    k ** 1.14 * (0.17 - 0.013 * l) -
+    0.011 * k * cos(10 * a) +
+    0.003 * k * cos(20 * a) +
+    (lace ? 0.0075 : 0.002) * k * sin(a * 30) +
     extra;
+  const drop = lace
+    ? 0.371 + 0.013 * corner + 0.007 * sin(30 * a)
+    : 0.307 + 0.018 * l + k * 0.065 * corner;
   return new V(
     radius * cos(a),
-    1.164 - k * (0.306 + 0.017 * l + 0.008 * sin(a) + k * (0.064 * corner)),
+    1.164 - k * (drop + 0.008 * sin(a)),
     radius * 0.89 * sin(a),
   );
 }
@@ -673,105 +722,129 @@ for (let l = 0; l < 3; l++) {
   const rows =
     l === 0
       ? [
-          0, 0.01, 0.019, 0.036, 0.044, 0.051, 0.077, 0.097, 0.15, 0.19, 0.25,
-          0.32, 0.41, 0.52, 0.66, 0.77, 0.86, 0.97, 1,
+          0, 0.004, 0.023, 0.027, 0.033, 0.067, 0.077, 0.084, 0.089, 0.107,
+          0.15, 0.21, 0.27, 0.33, 0.42, 0.51, 0.6, 0.72, 0.85, 0.95, 1,
         ]
-      : [0, 0.012, 0.028, 0.061, 0.12, 0.23, 0.34];
-  patch(l === 0 ? 200 : 120, rows.length - 1, (u, a, i) => {
+      : l === 1
+        ? [0, 0.014, 0.022, 0.032, 0.09, 0.16, 0.32]
+        : [0, 0.013, 0.03, 0.062, 0.14, 0.26];
+  patch(l === 0 ? 200 : l === 1 ? 100 : 180, rows.length - 1, (u, a, i) => {
     const t = rows[i],
       k = 1 - t;
-    let c =
-      l === 2
-        ? new T.Color(0x163757)
-        : l === 1
-          ? new T.Color(0x0c6186)
-          : mix(
-              mix(0x044166, 0x279cb6, t * 4.1),
-              silk,
-              T.MathUtils.smoothstep(t, 0.145 + 0.033 * cos(10 * a), 0.58),
-            );
-    const fold = 0.5 + 0.5 * cos(10 * a);
-    c.multiplyScalar(
-      0.81 + 0.19 * (1 - fold) + 0.071 * cos(20 * a) + 0.03 * cos(40 * a),
+    const shadeFold = (1 + cos(a * 10)) * 0.5;
+    let c = mix(
+      mix(0x16799f, 0x6ae5f6, 1 - t * 4.5),
+      silk,
+      T.MathUtils.smoothstep(t, 0.105 + 0.025 * cos(a * 10), 0.53),
     );
-    if (i === 0 || i === 1) c = l === 2 ? trim : gold;
-    if (l === 0 && i === 4) c = lightGold;
-    if (l === 1 && i === 2) c = 0x133457;
-    if (l === 2 && i === 2) c = 0x167a98;
+    if (l === 1) c = new T.Color(0x10365e);
+    if (l === 2) c = mix(0x9197bd, silk, 0.72 - 0.41 * sin(30 * a) - t * 1.55);
+    c.multiplyScalar(
+      1 - 0.09 * shadeFold - 0.16 * shadeFold ** 7 + 0.03 * cos(20 * a),
+    );
+    if (l < 2 && i <= 3) c = [0x8f5e36, 0xffda83, lightGold, 0x9c693c][i];
+    if (!l && i >= 6 && i <= 8) c = [0xaa783f, lightGold, gold][i - 6];
     return [skirt(t, a, l), c, [hip, "hem", k]];
   });
 }
-for (let j = 0; j < 10; j++) {
-  const a = ((j + 0.5) * PI) / 5;
-  function thread(knots, r, c = gold) {
-    const points = knots.map(([t, u]) => skirt(t, a + u, 0, 0.003).toArray());
-    const weights = new T.CatmullRomCurve3(
-      knots.map(([t, u]) => new V(t, u, 0)),
-    );
-    const bone = (t) => [hip, "hem", 1 - weights.getPoint(t).x];
-    lock(bone, c, points, r, 1, [cos(a), 0, sin(a)], () => 1, 5, 12);
-  }
+// A single open lozenge grows out of each peak of the gold braid.
+for (let j = 0; j < 20; j++) {
+  const a = (j * PI) / 10;
+  const odd = j % 2 === 1;
   for (const sign of [-1, 1]) {
-    for (const [u, k, h, r] of [
-      [0.081, 0.063, 0.27, 0.0028],
-      [0.043, 0.137, 0.243, 0.0014],
-    ]) {
-      thread(
-        [
-          [k, 0],
-          [0.18, sign * u],
-          [h, 0],
-        ],
-        r,
-        lightGold,
+    const knots = odd
+      ? [
+          [0.084, 0],
+          [0.134, 0.043],
+          [0.181, 0.084],
+          [0.238, 0.043],
+          [0.296, 0],
+        ]
+      : [
+          [0.084, 0],
+          [0.189, 0.05],
+          [0.23, 0.085],
+          [0.249, 0.046],
+          [0.26, 0],
+        ];
+    const points = knots.map(([t, u]) =>
+      skirt(t, a + sign * u, 0, 0.0026).toArray(),
+    );
+    const bone = (t) => [
+      hip,
+      "hem",
+      1 -
+        mapBetween(
+          t,
+          knots.map(([v], i) => [i / 4, v]),
+        ),
+    ];
+    lock(
+      bone,
+      (t) => mix(gold, lightGold, t),
+      points,
+      0.00235,
+      0.64,
+      [cos(a), 0, sin(a)],
+      () => 1,
+      5,
+      8,
+    );
+  }
+}
+// Overlapping blue waist tabs sit on the side folds rather than on
+// the arm rig. Their edges and gilded insets follow the same hem weight.
+for (const s of [-1, 1]) {
+  const a = s > 0 ? -0.22 : PI + 0.22;
+  for (const short of [false, true]) {
+    const point = (t, u, d = 0) => {
+      const v = 0.93 - (short ? 0.36 : 0.58) * t + 0.072 * abs(u) * t * t;
+      const theta = a + s * u * (0.14 + 0.042 * sin(PI * t)) - s * 0.045 * t;
+      const p = skirt(v, theta, 0, (short ? 0.019 : 0.01) + 0.011 * t + d);
+      return [p, [hip, "hem", 1 - v]];
+    };
+    const rows = [
+      0, 0.04, 0.12, 0.26, 0.42, 0.55, 0.66, 0.75, 0.84, 0.91, 0.93, 0.97, 1,
+    ];
+    patch(16, rows.length - 1, (f, theta, i) => {
+      const t = rows[i],
+        u = cos(theta);
+      const [p, b] = point(t, u, 0.002 * sin(theta));
+      const c =
+        i === 12 || abs(u) > 0.995
+          ? 0xa36d35
+          : i >= 10 || abs(u) > 0.91
+            ? lightGold
+            : mix(0x103054, 0x146087, t);
+      return [p, c, b];
+    });
+    for (const dir of [-1, 1]) {
+      const design = short
+        ? [
+            [0.04, 0],
+            [0.22, 0.29],
+            [0.48, 0],
+            [0.65, 0.61],
+          ]
+        : [
+            [0.69, 0],
+            [0.78, 0.24],
+            [0.89, 0],
+          ];
+      lock(
+        (t) => point(T.MathUtils.lerp(design[0][0], design.at(-1)[0], t), 0)[1],
+        gold,
+        design.map(([v, w]) => point(v, w * dir, 0.003)[0].toArray()),
+        0.0019,
+        0.8,
+        [s, 0, -0.15],
+        () => 1,
+        5,
+        9,
       );
     }
-    thread(
-      [
-        [0.059, 0],
-        [0.083, sign * 0.068],
-        [0.096, sign * 0.168],
-        [0.131, sign * 0.248],
-        [0.22, sign * 0.31],
-      ],
-      0.0023,
-    );
-    thread(
-      [
-        [0.133, sign * 0.242],
-        [0.239, sign * 0.164],
-        [0.324, sign * 0.21],
-        [0.395, sign * 0.25],
-      ],
-      0.0015,
-      0xffdf8a,
-    );
   }
-  thread(
-    [
-      [0.137, 0],
-      [0.166, 0],
-      [0.197, 0],
-    ],
-    0.0042,
-    ice,
-  );
 }
-// Beaded arc drapes from buckle to buckle.
-for (let j = 0; j < 12; j++) {
-  const a = (j * PI) / 6;
-  const pts = Array.from({ length: 7 }, (_, i) =>
-    skirt(
-      0.965 - 0.054 * sin((i * PI) / 6),
-      a + (i * PI) / 36,
-      0,
-      0.002,
-    ).toArray(),
-  );
-  fillet([hip, "hem", 0.07], pts, 0.0019, trim);
-  bead([hip, "hem", 0.085], gold, ...pts[3], 0.004, 0.006, 0.004);
-}
-
 fitRange(0, "dress");
 const headStart = P.length;
 // Face coordinates come from the close-up design. In the front view
@@ -1714,32 +1787,42 @@ for (const s of [-1, 1]) {
   // Boots with separate heel and toe, diamond collar and ankle clasp.
   loft(
     [
-      [0.002, 0.027, 0.027, boot, shoe, X, 0.03],
+      [0.001, 0.028, 0.027, ink, shoe, X, 0.034],
+      [0.006, 0.028, 0.027, ink, shoe, X, 0.034],
+      [0.007, 0.028, 0.028, boot, shoe, X, 0.034],
       [0.024, 0.029, 0.03, boot, shoe, X, 0.03],
-      [0.089, 0.038, 0.04, boot, shoe, X, 0.03],
+      [0.066, 0.034, 0.034, boot, shoe, X, 0.027],
+      [0.088, 0.04, 0.041, boot, shoe, X, 0.019],
     ],
     undefined,
     18,
   );
   const bootRows = [
-    [0.004, 0.046, 0.062, ink, shoe, X, -0.103],
-    [0.018, 0.055, 0.076, boot, shoe, X, -0.102],
-    [0.036, 0.056, 0.078, boot, shoe, X, -0.098],
-    [0.052, 0.055, 0.081, boot, shoe, X, -0.089],
-    [0.072, 0.05, 0.096, boot, shoe, X, -0.044],
-    [0.094, 0.046, 0.071, boot, shoe, X, -0.012],
+    [0.001, 0.05, 0.071, ink, shoe, X, -0.104],
+    [0.005, 0.056, 0.078, 0x303653, shoe, X, -0.104],
+    [0.017, 0.056, 0.078, 0x333955, shoe, X, -0.104],
+    [0.019, 0.056, 0.078, 0x191c35, shoe, X, -0.104],
+    [0.022, 0.055, 0.077, boot, shoe, X, -0.104],
+    [0.034, 0.056, 0.078, boot, shoe, X, -0.102],
+    [0.047, 0.055, 0.079, boot, shoe, X, -0.099],
+    [0.053, 0.054, 0.081, boot, shoe, X, -0.094],
+    [0.059, 0.053, 0.089, boot, shoe, X, -0.079],
+    [0.068, 0.051, 0.101, boot, shoe, X, -0.049],
+    [0.079, 0.049, 0.094, boot, shoe, X, -0.034],
+    [0.092, 0.047, 0.078, boot, shoe, X, -0.016],
+    [0.105, 0.045, 0.064, boot, shoe, X, -0.006],
     [0.129, 0.042, 0.048, boot, shoe, X],
-    [0.157, 0.042, 0.047, boot, [shoe, knee, 0.31], X],
+    [0.157, 0.044, 0.047, boot, [shoe, knee, 0.31], X],
     [0.17, 0.045, 0.049, boot, [shoe, knee, 0.58], X],
     [0.196, 0.047, 0.052, boot, knee, X],
-    [0.272, 0.055, 0.058, boot, knee, X, 0.002],
-    [0.331, 0.062, 0.066, boot, knee, X, 0.005],
-    [0.378, 0.063, 0.066, boot, knee, X, -0.003],
+    [0.272, 0.052, 0.055, boot, knee, X, 0.002],
+    [0.331, 0.058, 0.063, boot, knee, X, 0.005],
+    [0.378, 0.061, 0.06, boot, knee, X, -0.003],
     [0.423, 0.059, 0.062, boot, knee, X, -0.017],
-    [0.451, 0.06, 0.063, boot, knee, X, -0.021],
-    [0.452, 0.055, 0.056, skinC, knee, X, -0.022],
-    [0.471, 0.054, 0.055, skinC, knee, X, -0.023],
-    [0.482, 0.051, 0.052, skinC, [knee, leg, 0.16], X, -0.026],
+    [0.442, 0.055, 0.056, boot, knee, X, -0.021],
+    [0.443, 0.055, 0.056, skinC, knee, X, -0.022],
+    [0.471, 0.057, 0.06, skinC, knee, X, -0.023],
+    [0.482, 0.053, 0.056, skinC, [knee, leg, 0.16], X, -0.026],
     [0.487, 0.05, 0.051, skinC, [knee, leg, 0.25], X, -0.028],
     [0.491, 0.049, 0.05, skinC, [knee, leg, 0.31], X, -0.03],
     [0.495, 0.048, 0.0505, skinC, [knee, leg, 0.38], X, -0.032],
@@ -1770,7 +1853,13 @@ for (const s of [-1, 1]) {
         const sheen = Math.exp(-(((cos(a) - s * 0.29) / 0.21) ** 2));
         return [
           p,
-          c === boot ? mix(boot, 0x657ba2, 0.045 + 0.22 * sheen) : c,
+          c === boot
+            ? mix(
+                boot,
+                0x657ba2,
+                0.026 + 0.1 * sheen + 0.075 * max(0, -sin(a)) ** 4,
+              )
+            : c,
           b,
         ];
       }
@@ -1780,30 +1869,84 @@ for (const s of [-1, 1]) {
       const front = max(0, -sin(a)),
         side = abs(cos(a));
       const h = mapBetween(y, legs) - level(540);
-      const cavity = (side - 0.49 - 0.94 * h) / 0.094;
-      const recess = Math.exp(-(cavity * cavity + (h / 0.018) ** 2)) * front;
+      const cavity = (side - 0.51 - 3.25 * h) / 0.116;
+      const recess = Math.exp(-(cavity * cavity + (h / 0.027) ** 2)) * front;
       const warmth =
-        0.075 * Math.exp(-((h / 0.032) ** 2)) +
+        0.043 * Math.exp(-((h / 0.041) ** 2)) +
         0.046 * side ** 3 +
-        0.37 * recess;
+        0.42 * recess +
+        0.22 *
+          max(0, sin(a)) *
+          Math.exp(-(((side - 0.43) / 0.105) ** 2 + (h / 0.026) ** 2));
       // Carry the hem silhouette on a closely spaced ring, never over
       // the long quad to the patella. Keep the patella highlight intact.
       if (y >= 0.677 && y <= 0.685)
         p.y +=
-          0.017 * ((abs(Math.asin(sin(2 * a + 0.38 * s))) * 2) / PI - 0.56);
+          0.037 * ((abs(Math.asin(sin(1.75 * a + 0.46 * s))) * 2) / PI - 0.54);
       const under = T.MathUtils.smoothstep(y, 0.677, 0.685);
       p.z += 0.00024 * recess;
-      const color = mix(0xffefe7, 0xe4847a, warmth * (1 - 0.37 * front ** 14));
-      return [p, mix(color, 0xbf7583, under * 0.59), b, [0.05, 0.32]];
+      const color = mix(0xffeae3, 0xd67168, warmth * (1 - 0.37 * front ** 14));
+      return [p, mix(color, 0xbf7583, under * 0.51), b, [0.05, 0.32]];
     },
     44,
   );
-  band(knee, X, 0.426, -0.019, 0.067, 0.037, 0.069, deep);
-  for (const y of [0.389, 0.463])
-    band(knee, X, y, -0.019, 0.068, 0.004, 0.07, gold);
-  band([shoe, knee, 0.69], X, 0.169, 0, 0.05, 0.015, 0.053, gold);
-  jewel([shoe, knee, 0.7], X, 0.169, -0.053, 0.012, 0.014);
-  jewel(knee, X, 0.424, -0.093, 0.025, 0.046);
+  // A scalloped cuff, with matching blue leather and turned gold edges,
+  // follows the centre of the shin. Avoid straight bands across the clasp.
+  const cuff = [
+    [0.389, 0.065, 0x794626],
+    [0.391, 0.067, gold],
+    [0.398, 0.067, lightGold],
+    [0.4, 0.066, 0x82522e],
+    [0.402, 0.065, 0x10365e],
+    [0.426, 0.066, 0x125281],
+    [0.451, 0.067, 0x1e6f96],
+    [0.453, 0.068, 0x81502f],
+    [0.455, 0.069, gold],
+    [0.462, 0.069, lightGold],
+    [0.464, 0.068, 0x9f6a36],
+    [0.464, 0.056, trim],
+  ];
+  patch(48, cuff.length - 1, (t, a, i) => {
+    const [y, r, c] = cuff[i],
+      front = max(0, -sin(a));
+    const gather = front ** 13;
+    const d =
+      y +
+      0.004 * sin(a) +
+      (0.427 - y) * 0.52 * gather -
+      0.004 * abs(cos(a)) ** 3;
+    const shine = max(0, cos(a + 1.04)) ** 22;
+    return [
+      new V(X + r * cos(a), d, -0.015 + (r + 0.0055) * sin(a)),
+      mix(c, i > 3 && i < 7 ? 0x5a9fc5 : 0xffefb6, shine * 0.45),
+      knee,
+    ];
+  });
+  setting(knee, X, 0.42, -0.085, 0.029, 0.045);
+  for (const dir of [-1, 1])
+    setting(knee, X + dir * 0.025, 0.42, -0.082, 0.006, 0.007, 0.31 * dir);
+  // Faceted metal collar. The side stones are larger than the centre studs.
+  const ankle = [shoe, knee, 0.56];
+  loft(
+    [
+      [0.152, 0.048, 0.053, 0x835234, ankle, X],
+      [0.154, 0.05, 0.055, gold, ankle, X],
+      [0.157, 0.05, 0.055, lightGold, ankle, X],
+      [0.18, 0.05, 0.055, 0xe4a058, ankle, X],
+      [0.183, 0.05, 0.055, lightGold, ankle, X],
+      [0.185, 0.048, 0.053, 0x976439, ankle, X],
+    ],
+    (p, a, t, c, b) => [
+      p,
+      mix(c, 0xffedb7, 0.86 * max(0, cos(3 * a - 1.15)) ** 3),
+      b,
+    ],
+    24,
+  );
+  for (const d of [-1, 1]) {
+    setting(ankle, X, 0.169, d * 0.055, 0.006, 0.006, d === 1 ? PI : 0);
+    setting(ankle, X + d * 0.048, 0.169, 0, 0.019, 0.021, d * PI * 0.5);
+  }
   // Match the gold piping to the cross-section of the toe box. Both
   // ends follow the leather down into the welt, even in side view.
   const toe = (theta, y) => {
@@ -1820,9 +1963,9 @@ for (const s of [-1, 1]) {
   };
   for (const side of [-1, 1]) {
     const rim = Array.from({ length: 10 }, (_, j) =>
-      toe(side * j * 0.159, 0.071 - 0.04 * (j / 9) ** 0.88),
+      toe(side * j * 0.159, 0.066 - 0.04 * (j / 9) ** 0.88),
     );
-    fillet(shoe, rim, 0.0036, trim);
+    fillet(shoe, rim, 0.0033, gold);
     fillet(
       shoe,
       Array.from({ length: 10 }, (_, j) => toe(side * j * 0.217, 0.013)),
@@ -1832,33 +1975,57 @@ for (const s of [-1, 1]) {
     fillet(
       shoe,
       [
-        [X + side * 0.055, 0.031, -0.113],
-        [X + side * 0.055, 0.026, -0.106],
-        [X + side * 0.054, 0.019, -0.103],
+        [X + side * 0.055, 0.04, -0.124],
+        [X + side * 0.055, 0.033, -0.119],
+        [X + side * 0.054, 0.021, -0.115],
       ],
       0.0037,
       gold,
     );
-    const braid = (y, dir) =>
-      Array.from({ length: 10 }, (_, i) => {
-        const a = 0.23 + i * 0.166;
-        return [
-          X + side * 0.069 * sin(a),
-          y + 0.024 * dir * (1 - Math.exp(-5 * (a - 0.23))),
-          -0.019 - 0.07 * cos(a),
-        ];
-      });
-    fillet(knee, braid(0.423, -1), 0.0037);
-    fillet(knee, braid(0.437, 1), 0.0029, lightGold);
+    fillet(
+      shoe,
+      [
+        toe(side * 0.43, 0.057),
+        toe(side * 0.61, 0.06),
+        toe(side * 0.88, 0.042),
+      ],
+      0.0025,
+      lightGold,
+    );
   }
-  jewel(shoe, X, 0.068, -0.149, 0.008, 0.011);
+  // Leaf-shaped toe guards turn into the side of the welt.
+  for (const dir of [-1, 1]) {
+    const edge = [
+      [0.73, 0.048],
+      [1.01, 0.05],
+      [1.24, 0.057],
+      [1.18, 0.042],
+      [1.4, 0.023],
+    ];
+    fillet(
+      shoe,
+      edge.map(([theta, y]) => toe(theta * dir, y)),
+      0.004,
+      gold,
+    );
+    fillet(
+      shoe,
+      [
+        [0.95, 0.045],
+        [1.09, 0.032],
+        [1.17, 0.021],
+      ].map(([theta, y]) => toe(theta * dir, y)),
+      0.0031,
+      lightGold,
+    );
+  }
   for (let k = legStart; k < P.length; k += 3) {
     const y = P[k + 1],
       u = T.MathUtils.smoothstep(y, 0.518, 0.752);
     P[k] =
       X +
-      (P[k] - X) * (0.88 + 0.035 * u) +
-      s * (0.008 * u + 0.008 * Math.exp(-(((y - 0.418) / 0.083) ** 2)));
+      (P[k] - X) * (0.96 + 0.065 * u) +
+      s * (0.006 * u + 0.005 * Math.exp(-(((y - 0.418) / 0.083) ** 2)));
     P[k + 2] *= 0.914;
   }
   fitRange(legStart, "leg", s);
@@ -2098,26 +2265,55 @@ for (const s of [-1, 1]) {
   }
   fitRange(handStart, "hand", s);
   const trainStart = P.length;
-  // Tapered split streamers behind the skirt.
-  for (let k = 0; k < 2; k++)
-    lock(
-      "ribbon" + s,
-      (t, a) =>
-        abs(cos(a)) > 0.9 ? gold : mix(k ? deep : navy, k ? sky : azure, t),
-      [
-        [s * 0.113, 1.083, 0.058],
-        [s * 0.17, 0.939, 0.154],
-        [s * 0.202, 0.793, 0.211],
-        [s * (0.246 - 0.053 * k), 0.652, 0.26],
-        [s * (0.286 - 0.115 * k), 0.496 + 0.072 * k, 0.306],
-      ],
-      k ? 0.029 : 0.051,
-      0.17,
-      [0, 0, 1],
-      (t) => (0.57 + 0.5 * sin(PI * t)) * (1 - t ** 6),
-      14,
-      18,
-    );
+  // Split brocade tails. Interpolate the piping and lozenges in the
+  // same surface frame as the ribbon, so they turn with its joint.
+  for (let k = 0; k < 2; k++) {
+    const b = "ribbon" + s;
+    const spine = new T.CatmullRomCurve3([
+      new V(s * 0.113, 1.083, 0.058),
+      new V(s * 0.16, 0.939, 0.125),
+      new V(s * 0.194, 0.79, 0.176),
+      new V(s * (0.224 - 0.03 * k), 0.65, 0.208),
+      new V(s * (0.253 - 0.085 * k), 0.496 + 0.072 * k, 0.224),
+    ]);
+    const at = (t, u, h) => {
+      const p = spine.getPoint(t);
+      const w =
+        (k ? 0.026 : 0.049) * (0.58 + 0.48 * sin(PI * t)) * (1 - t ** 6);
+      return p.add(new V(s * u * w, 0, u * w * 0.67 + h));
+    };
+    patch(20, 22, (t, a) => {
+      const u = cos(a);
+      let c = mix(
+        0x0d2a4d,
+        k ? 0x78c9dc : 0x1aabbc,
+        T.MathUtils.smoothstep(t, 0.28, 0.95),
+      );
+      if (abs(u) > 0.94) c = abs(u) > 0.99 ? trim : lightGold;
+      return [at(t, u, sin(a) * 0.006 * (1 - t ** 6)), c, b];
+    });
+    if (!k)
+      for (const d of [-1, 1])
+        for (const face of [-1, 1]) {
+          lock(
+            b,
+            gold,
+            [
+              [0.58, 0],
+              [0.68, d * 0.32],
+              [0.805, 0],
+              [0.87, d * 0.42],
+              [0.95, d * 0.76],
+            ].map(([v, w]) => at(v, w, face * 0.007 * (1 - v ** 6)).toArray()),
+            0.00195,
+            0.7,
+            [0, 0, 1],
+            () => 1,
+            5,
+            12,
+          );
+        }
+  }
   fitRange(trainStart, "train", s);
   for (let j = 0; j < 16; j++) {
     let a = j / 15;

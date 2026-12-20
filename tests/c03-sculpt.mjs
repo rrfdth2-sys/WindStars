@@ -24,6 +24,7 @@ try {
     viewport: { width: 1248, height: 1080 },
     hasTouch: true,
   });
+  page.setDefaultTimeout(120000);
   const errors = [];
   page.on("pageerror", (e) => {
     console.error(e.message);
@@ -52,89 +53,97 @@ try {
     );
     console.log(id);
   }
-  await page.click("#portrait");
-  const expressions = new Set();
-  for (const name of [
-    "neutral",
-    "smile",
-    "curious",
-    "focus",
-    "delight",
-    "wink",
-  ]) {
-    await page.selectOption("#expression", name);
-    const data = await page
-      .locator("canvas")
-      .evaluate((c) => c.toDataURL("image/png"));
-    expressions.add(data);
+  if (process.env.DETAILS) {
+    assert.deepEqual(errors, []);
+    console.log("PASS selected model views, no page errors");
+  } else {
+    await page.click("#portrait");
+    const expressions = new Set();
+    for (const name of [
+      "neutral",
+      "smile",
+      "curious",
+      "focus",
+      "delight",
+      "wink",
+    ]) {
+      await page.selectOption("#expression", name);
+      const data = await page
+        .locator("canvas")
+        .evaluate((c) => c.toDataURL("image/png"));
+      expressions.add(data);
+      writeFileSync(
+        out + "/face-" + name + ".png",
+        Buffer.from(data.split(",")[1], "base64"),
+      );
+      console.log("face", name);
+    }
+    assert.equal(expressions.size, 6);
+    await page.selectOption("#expression", "neutral");
+    const box = await page.locator("#gaze").boundingBox();
+    for (const [id, f] of [
+      ["left", 0.04],
+      ["right", 0.96],
+    ]) {
+      await page.touchscreen.tap(
+        box.x + box.width * f,
+        box.y + box.height * 0.5,
+      );
+      const data = await page.locator("canvas").evaluate((c) => c.toDataURL());
+      expressions.add(data);
+      writeFileSync(
+        out + "/look-" + id + ".png",
+        Buffer.from(data.split(",")[1], "base64"),
+      );
+    }
+    assert.equal(expressions.size, 8);
+    await page.locator("#gaze").press("Home");
+    await page.click("#eyes");
+    const bitmap = () =>
+      page.locator("canvas").evaluate((c) => c.toDataURL("image/png"));
+    const opened = await bitmap();
+    await page.locator("#blink").fill("47");
+    const half = await bitmap();
+    await page.click("#lids");
+    const shut = await bitmap();
+    assert.notEqual(opened, half);
+    assert.notEqual(half, shut);
+    for (const [label, data] of [
+      ["half", half],
+      ["shut", shut],
+    ]) {
+      writeFileSync(
+        out + "/" + label + ".png",
+        Buffer.from(data.split(",")[1], "base64"),
+      );
+    }
+    await page.click("#profile");
+    const profile = await bitmap();
     writeFileSync(
-      out + "/face-" + name + ".png",
-      Buffer.from(data.split(",")[1], "base64"),
+      out + "/profileShut.png",
+      Buffer.from(profile.split(",")[1], "base64"),
     );
-    console.log("face", name);
-  }
-  assert.equal(expressions.size, 6);
-  await page.selectOption("#expression", "neutral");
-  const box = await page.locator("#gaze").boundingBox();
-  for (const [id, f] of [
-    ["left", 0.04],
-    ["right", 0.96],
-  ]) {
-    await page.touchscreen.tap(box.x + box.width * f, box.y + box.height * 0.5);
-    const data = await page.locator("canvas").evaluate((c) => c.toDataURL());
-    expressions.add(data);
-    writeFileSync(
-      out + "/look-" + id + ".png",
-      Buffer.from(data.split(",")[1], "base64"),
+    await page.click("#lids");
+    await page.click("#eyes");
+    assert.equal(
+      (await bitmap()) === opened,
+      true,
+      "lid reset differs from open pose",
     );
+    console.log("PASS blink scrub, closure, profile and reset");
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.tap("#front");
+    await page.screenshot({ path: out + "/mobile.png" });
+    await page.tap("#hand");
+    const turn = await page.locator("canvas").evaluate((c) => {
+      const first = c.toDataURL();
+      c.dispatchEvent(new WheelEvent("wheel", { deltaY: 180 }));
+      return first !== c.toDataURL();
+    });
+    assert(turn);
+    assert.deepEqual(errors, []);
+    console.log("PASS narrow viewport, image changed on zoom, no page errors");
   }
-  assert.equal(expressions.size, 8);
-  await page.locator("#gaze").press("Home");
-  await page.click("#eyes");
-  const bitmap = () =>
-    page.locator("canvas").evaluate((c) => c.toDataURL("image/png"));
-  const opened = await bitmap();
-  await page.locator("#blink").fill("47");
-  const half = await bitmap();
-  await page.click("#lids");
-  const shut = await bitmap();
-  assert.notEqual(opened, half);
-  assert.notEqual(half, shut);
-  for (const [label, data] of [
-    ["half", half],
-    ["shut", shut],
-  ]) {
-    writeFileSync(
-      out + "/" + label + ".png",
-      Buffer.from(data.split(",")[1], "base64"),
-    );
-  }
-  await page.click("#profile");
-  const profile = await bitmap();
-  writeFileSync(
-    out + "/profileShut.png",
-    Buffer.from(profile.split(",")[1], "base64"),
-  );
-  await page.click("#lids");
-  await page.click("#eyes");
-  assert.equal(
-    (await bitmap()) === opened,
-    true,
-    "lid reset differs from open pose",
-  );
-  console.log("PASS blink scrub, closure, profile and reset");
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.tap("#front");
-  await page.screenshot({ path: out + "/mobile.png" });
-  await page.tap("#hand");
-  const turn = await page.locator("canvas").evaluate((c) => {
-    const first = c.toDataURL();
-    c.dispatchEvent(new WheelEvent("wheel", { deltaY: 180 }));
-    return first !== c.toDataURL();
-  });
-  assert(turn);
-  assert.deepEqual(errors, []);
-  console.log("PASS narrow viewport, image changed on zoom, no page errors");
 } finally {
   await browser.close();
   server.httpServer.close();

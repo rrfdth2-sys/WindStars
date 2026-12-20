@@ -661,3 +661,7 @@ or an Android benchmark. Old-map B24 geometry and storage untouched.
 ## C03 · 璃月 R5 表情与眼神
 - 接续 2026e40，Web dfdfc086f44f5d4e。恢复入口 src/animation/expression.ts、blink.ts、tools/liyue/eyes.svg 和查看页。待机、转向、腾空、蓄力接入既有角色时钟。六种表情和触控视线见[模型与游戏记录](checks/c03-liyue-r5/README.md)。
 - 26 项 Node 用例、眼睛与模型审计、23 帧闭合、390 像素查看页和游戏近景通过。未在 Android 真机检查，不改 B25、存档、地图或 APK。
+
+## C03 · 璃月 R6 腰腿细化
+- 接续 c66b539，保留同一骨骼。重做金边腰带和镶座、叠片、裙摆内衬、垂带、膝侧明暗、靴口和脚踝扣。查看页增加腰腿三视角。[腰部改前](checks/c03-liyue-r6/waist-before.jpg) · [改后](checks/c03-liyue-r6/waist-b.jpg) · [腿部改前](checks/c03-liyue-r6/legs-before.jpg) · [改后](checks/c03-liyue-r6/legs-b.jpg)。
+- tools/rig.mjs 生成 166,310 三角面，62 关节，28 片段。模型审计、tests/c03-tailoring.mjs、脸部轮廓和查看页 WebGL 截图已通过，见 checks/c03-liyue-r6。裙下投影边缘有细线，下一轮随头身比和颈部一起修正并检查运动中的实际游戏。未签发 APK。
