@@ -1,0 +1,45 @@
+{
+  "status": "HOLD_NO_RETIRED_COLLIDERS",
+  "base": "96916d964c12ce3c93cb5bbd9ffd0d712334a6eb",
+  "turnoutAABBPaddingM": 0.002,
+  "nominalTurnoutYawRadians": 0.049,
+  "scopes": {
+    "shaft": {
+      "instrumentedBaseManifest": "26b3ca947b50cb0f3853e25de6380fbb2adcc74d91298726d0aa16a0c214da98",
+      "privateReadoutSha256": "0488e0828b5d4a10be6bea4f971589e57c7b86bae1a13ea381b4327e77b3bce0",
+      "arms": 4,
+      "triMeshes": 12,
+      "vertices": 576,
+      "maxNominalVertexArcM": 0.19104981914700153,
+      "nearestPaddedAABBSeparationM": 15.34244256283828,
+      "forgeCount": 52211,
+      "forgeAABBIntersections": 0,
+      "originalEnabledSolidForgeCaps": 2,
+      "liftNativeStrokes": 52,
+      "liftNativeHits": 0
+    },
+    "yard": {
+      "instrumentedBaseManifest": "b47075621272c617f5a79985470afeab8a127119d91d5cbcf945437677e893e4",
+      "privateReadoutSha256": "3953fc913a622eedc6f52d64606f9f2973f0229aefa6571d4b6252db33b28aee",
+      "arms": 4,
+      "triMeshes": 12,
+      "vertices": 576,
+      "maxNominalVertexArcM": 0.19104981914700153,
+      "nearestPaddedAABBSeparationM": 15.34244256283828,
+      "forgeCount": 52211,
+      "forgeAABBIntersections": 0,
+      "originalEnabledSolidForgeCaps": 2,
+      "liftNativeStrokes": 52,
+      "liftNativeHits": 0
+    }
+  },
+  "certifiedRemovable": 0,
+  "authorityChanged": false,
+  "runtimeChanged": false,
+  "apk": false,
+  "limitations": [
+    "Geometric turnout tongue sweep only; no commanded turnout travel",
+    "Lift original low-dock native stroke casts after Forge co-install, not ridden traversal",
+    "Restore, unrelated queries and dynamic actor global bounds NOT PROVEN"
+  ]
+}
