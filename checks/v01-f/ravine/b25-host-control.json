@@ -1,0 +1,182 @@
+{
+  "schema": "windstars.v01-f.private-blackbox.1",
+  "lane": "footcontrol",
+  "browser": "158.0.8127.0",
+  "status": "PASS scoped WebGL only",
+  "platform": "Chromium / SwiftShader mobile touch emulation, native RAF, not Android",
+  "viewport": {
+    "width": 844,
+    "height": 390
+  },
+  "entry": "https://appassets.androidplatform.net/index.html",
+  "payload": {
+    "files": 71,
+    "bytes": 19785138,
+    "sha256": "ad6dddd474e6c7fcc9b96c6bbfa19121eceb178d22dc265bb9a702d8ceab71e4"
+  },
+  "fixture": "Isolated synthetic save v2, never session storage; no gameplay hooks",
+  "admission": "HOLD",
+  "signing": "NOT RUN",
+  "android": "NOT RUN",
+  "runs": [
+    {
+      "key": "edge",
+      "position": {
+        "region": "windstars.base.site.jade",
+        "layer": "L0",
+        "yaw": 2.06,
+        "xyz": [
+          88.13999999999999,
+          12.095,
+          -26.953656614851788
+        ]
+      },
+      "files": 63,
+      "privateFiles": 38,
+      "bytes": 19766442,
+      "errors": [],
+      "images": {
+        "edge-cold.png": "79059dfc3d0a1fef3f0cb87512a9ad46678139044acc53b6e374a0d937a7b9b9"
+      },
+      "samples": [
+        {
+          "label": "ready",
+          "place": "碧峡栈道",
+          "layer": "L0  ·  16 m",
+          "context": "",
+          "perf": "0.5 FPS  2095.7 ms\n128 次绘制  418857 三角面\n25 刚体  926 碰撞体\n100% 分辨率  116.2 MB JS",
+          "canvas": [
+            725,
+            335
+          ],
+          "memory": 122124794,
+          "t": 45718
+        }
+      ],
+      "boot": {
+        "ready": true,
+        "time": 44600,
+        "active": "https://appassets.androidplatform.net/index.html",
+        "noDebug": true,
+        "trialFree": true,
+        "webgl": true
+      },
+      "simulatedOldMetadataReads": 1,
+      "restored": {
+        "region": "windstars.base.site.jade",
+        "layer": "L0",
+        "xyz": [
+          88.13999938964844,
+          12.095097579956056,
+          -26.953657080857298
+        ],
+        "yaw": 2.06
+      },
+      "fixture": [
+        195.13999938964844,
+        16.195097579956055,
+        8.020005226135261
+      ],
+      "guide": {
+        "hidden": false,
+        "target": "windstars.base.network.fern-mouth"
+      },
+      "expectedReproduction": "A selected cave target showing an irrelevant HUD warning on the surface, before repair",
+      "preexistingDelta": [
+        -6.103515488575795e-7,
+        0.00009757995605497172,
+        -4.660055079597214e-7
+      ],
+      "final": {
+        "region": "windstars.base.site.jade",
+        "layer": "L0",
+        "xyz": [
+          88.13999938964844,
+          12.095097579956056,
+          -26.953657080857298
+        ],
+        "yaw": 2.06
+      }
+    },
+    {
+      "key": "east",
+      "position": {
+        "region": "windstars.base.network.creekwind",
+        "layer": "L0",
+        "yaw": -1.03,
+        "xyz": [
+          251,
+          56.781,
+          45
+        ]
+      },
+      "files": 63,
+      "privateFiles": 38,
+      "bytes": 19766442,
+      "errors": [],
+      "images": {
+        "east-cold.png": "a2af49aae391b69c94251cd4731b6d9f9cc4cb62a6d2dccb15ee4c413211f79c"
+      },
+      "samples": [
+        {
+          "label": "ready",
+          "place": "溪风村",
+          "layer": "L0  ·  57 m",
+          "context": "",
+          "perf": "0.4 FPS  2541.5 ms\n1566 次绘制  1607529 三角面\n25 刚体  914 碰撞体\n100% 分辨率  166.1 MB JS",
+          "canvas": [
+            725,
+            335
+          ],
+          "memory": 180686730,
+          "t": 40292
+        }
+      ],
+      "boot": {
+        "ready": true,
+        "time": 39350,
+        "active": "https://appassets.androidplatform.net/index.html",
+        "noDebug": true,
+        "trialFree": true,
+        "webgl": true
+      },
+      "simulatedOldMetadataReads": 1,
+      "restored": {
+        "region": "windstars.base.network.creekwind",
+        "layer": "L0",
+        "xyz": [
+          250.99578857421875,
+          56.86200012207031,
+          45
+        ],
+        "yaw": -1.03
+      },
+      "fixture": [
+        250.99578857421875,
+        56.86200012207031,
+        45
+      ],
+      "guide": {
+        "hidden": false,
+        "target": "windstars.base.network.fern-mouth"
+      },
+      "expectedReproduction": "A selected cave target showing an irrelevant HUD warning on the surface, before repair",
+      "preexistingDelta": [
+        -0.00421142578125,
+        0.08100012207031426,
+        0
+      ],
+      "final": {
+        "region": "windstars.base.network.creekwind",
+        "layer": "L0",
+        "xyz": [
+          250.9908447265625,
+          56.86787094116211,
+          45
+        ],
+        "yaw": -1.03
+      }
+    }
+  ],
+  "scope": "Pre-repair control (not an approval); same synthetic inputs, not fixed camera altitude."
+}

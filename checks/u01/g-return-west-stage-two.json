@@ -1,0 +1,689 @@
+{
+  "schema": "windstars.m02.return-west-stage-two.v1",
+  "previous": "3ec611291c20af8c99e372c7f7e85f738de44aa6",
+  "approvedCivilFixture": "5ba5db50babdb6eb07a239fb85acf5ce673e2cb5",
+  "production": {
+    "scope": "ISOLATED WEB ONLY",
+    "source": {
+      "world": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+      "earlierWeb": "7018579ea37abc4e4d3e8cd30276fe41e3ceaf8f12e7c5b17925ddaa158d92d7",
+      "route": "01af9ed62078c029e11bfd8a07ad72c369e1d1c43675b3fe5d9fff90faa91c0f",
+      "surveyedWorks": "608833946ec505734f42bc4bec630bf36076318c0095e8411c67459154be0c6f",
+      "returnSample": {
+        "closed": true,
+        "terrainCut": true,
+        "geometry": "4b0e43ec6f89c0cf0a7637ae661b09fb0becfd253231770b3aca33bf2a5341da",
+        "westApproach": "3eae08026808b9051e1f5ad8a617ed39e56a3f3ac4c806d2cc7f747117fd05dd",
+        "valleyApproach": "5facea3abb9ea64946a540da6fd9d4b7fe66306dc7f3f2965092069c7c8c50d7",
+        "dock": "0da31ab3fee30e9dc6e9232af177740daa60bb893ca51553286bbb788a25ed42"
+      }
+    },
+    "result": {
+      "files": 77,
+      "bytes": 20814710,
+      "sha256": "1c9322637b30f0ef0fc7005f269a62e4cf3f955b2d64b2483181f34aac4a378d"
+    },
+    "android": "NOT RUN",
+    "signing": "NOT RUN"
+  },
+  "verified": {
+    "schema": "windstars.m02.world-touch.v1",
+    "result": "PASS WEST INTERNAL JOIN; EXTERNAL ENDS CLOSED",
+    "android": "NOT RUN",
+    "saveIsolation": "original v2 untouched",
+    "source": {
+      "terrain": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+      "route": "4b0e43ec6f89c0cf0a7637ae661b09fb0becfd253231770b3aca33bf2a5341da",
+      "dock": "0da31ab3fee30e9dc6e9232af177740daa60bb893ca51553286bbb788a25ed42",
+      "web": "44f7ae0a317eacb694dd4f48b542895a2b263ec5bdbdba9ebd6297ad7e428d27",
+      "files": 77,
+      "bytes": 20814710
+    },
+    "events": [
+      {
+        "name": "ordinary-synthetic-v2-load",
+        "q": {
+          "exitRefused": null,
+          "sample": {
+            "id": "m02.jade-s43.return.bridge-portal.01",
+            "cut": true,
+            "triangles": 61,
+            "meshes": 84,
+            "cap": 42.12235979597099,
+            "westCap": 1.72,
+            "joinM": 21.522777438723175,
+            "valleyJoinM": 14.766850043592093,
+            "expectedHeads": 26,
+            "mechanicalExternalPorts": "CLOSED",
+            "closed": true,
+            "stone495": {
+              "visual": [
+                208.56972741512095,
+                7.56729934893204,
+                161.90874960302423
+              ],
+              "streamed": {
+                "x": 208.56973266601562,
+                "y": 9.975739479064941,
+                "z": 161.90875244140625
+              }
+            }
+          },
+          "read": {
+            "railChecks": 0,
+            "maxHeadError": 0
+          },
+          "hit": null,
+          "join": null,
+          "joins": null,
+          "camera": null,
+          "s": 23.52278,
+          "v": 0,
+          "p": [
+            189.4485,
+            15.75491,
+            149.79742
+          ],
+          "cart": [
+            190.65645,
+            15.24282,
+            152.09471
+          ],
+          "phase": "walk",
+          "board": true,
+          "station": "m02.return.sample.west-dock",
+          "ground": true,
+          "collider": true,
+          "queries": 0,
+          "revision": 0,
+          "actualFixedMotion": [
+            0,
+            0
+          ],
+          "blocker": null,
+          "label": "试车乘降台 · 矿车已停稳"
+        },
+        "region": "windstars.base.network.jade-valley"
+      },
+      {
+        "name": "same-native-cart-boarded",
+        "exitRefused": null,
+        "sample": {
+          "id": "m02.jade-s43.return.bridge-portal.01",
+          "cut": true,
+          "triangles": 61,
+          "meshes": 84,
+          "cap": 42.12235979597099,
+          "westCap": 1.72,
+          "joinM": 21.522777438723175,
+          "valleyJoinM": 14.766850043592093,
+          "expectedHeads": 26,
+          "mechanicalExternalPorts": "CLOSED",
+          "closed": true,
+          "stone495": {
+            "visual": [
+              208.56972741512095,
+              7.56729934893204,
+              161.90874960302423
+            ],
+            "streamed": {
+              "x": 208.56973266601562,
+              "y": 9.975739479064941,
+              "z": 161.90875244140625
+            }
+          }
+        },
+        "read": {
+          "railChecks": 4,
+          "maxHeadError": 2.434253692507049e-7
+        },
+        "hit": null,
+        "join": null,
+        "joins": null,
+        "camera": {
+          "eye": [
+            190.4357334516685,
+            16.82340025542964,
+            152.1153999889061
+          ],
+          "position": [
+            190.4357334516685,
+            17.116004310833482,
+            154.64855668890735
+          ],
+          "view": [
+            0,
+            -0.11474668839366385,
+            -0.993394784314216
+          ],
+          "range": 2.55,
+          "room": 2.65,
+          "clearAtEye": true
+        },
+        "s": 23.52278,
+        "v": 0,
+        "p": [
+          190.43573,
+          16.2334,
+          152.1154
+        ],
+        "cart": [
+          190.65645,
+          15.24282,
+          152.09471
+        ],
+        "phase": "ride",
+        "board": false,
+        "station": "m02.return.sample.west-dock",
+        "ground": true,
+        "collider": false,
+        "queries": 5,
+        "revision": 1,
+        "actualFixedMotion": [
+          0,
+          0
+        ],
+        "blocker": null,
+        "label": "0.00 m/s · 前进"
+      },
+      {
+        "name": "west-approach-real-seam-to-physical-closure",
+        "q": {
+          "exitRefused": null,
+          "sample": {
+            "id": "m02.jade-s43.return.bridge-portal.01",
+            "cut": true,
+            "triangles": 61,
+            "meshes": 84,
+            "cap": 42.12235979597099,
+            "westCap": 1.72,
+            "joinM": 21.522777438723175,
+            "valleyJoinM": 14.766850043592093,
+            "expectedHeads": 26,
+            "mechanicalExternalPorts": "CLOSED",
+            "closed": true,
+            "stone495": {
+              "visual": [
+                208.56972741512095,
+                7.56729934893204,
+                161.90874960302423
+              ],
+              "streamed": {
+                "x": 208.56973266601562,
+                "y": 9.975739479064941,
+                "z": 161.90875244140625
+              }
+            }
+          },
+          "read": {
+            "railChecks": 9872,
+            "maxHeadError": 0.00008951628208159201
+          },
+          "hit": {
+            "name": "sample.physical-west-buffer",
+            "at": [
+              167.37301635742188,
+              15.115050315856934,
+              152.26341247558594
+            ],
+            "type": 1
+          },
+          "join": {
+            "proved": true,
+            "checks": 16,
+            "missing": 0,
+            "errorM": 0.00004655623435972922,
+            "filledFlange": 0,
+            "reason": "OK"
+          },
+          "joins": {
+            "west-to-portal": {
+              "railM": 21.522777438723175,
+              "forward": 0,
+              "reverse": 409,
+              "native": {
+                "proved": true,
+                "checks": 16,
+                "missing": 0,
+                "errorM": 0.000001062989234912326,
+                "filledFlange": 0,
+                "reason": "OK"
+              }
+            },
+            "valley-to-west": {
+              "railM": 14.766850043592093,
+              "forward": 0,
+              "reverse": 459,
+              "native": {
+                "proved": true,
+                "checks": 16,
+                "missing": 0,
+                "errorM": 0.00004655623435972922,
+                "filledFlange": 0,
+                "reason": "OK"
+              }
+            }
+          },
+          "camera": {
+            "eye": [
+              169.12744807912424,
+              15.927829135776172,
+              152.35824043670962
+            ],
+            "position": [
+              169.12744807912424,
+              16.220433191180014,
+              154.89139713671088
+            ],
+            "view": [
+              0,
+              -0.11474668839366385,
+              -0.993394784314216
+            ],
+            "range": 2.55,
+            "room": 2.65,
+            "clearAtEye": true
+          },
+          "s": 2.13478,
+          "v": 0,
+          "p": [
+            169.12745,
+            15.33783,
+            152.35824
+          ],
+          "cart": [
+            169.34881,
+            14.34724,
+            152.37021
+          ],
+          "phase": "ride",
+          "board": false,
+          "station": "",
+          "ground": true,
+          "collider": false,
+          "queries": 10206,
+          "revision": 1,
+          "actualFixedMotion": [
+            1219,
+            0.01916667
+          ],
+          "blocker": "m02.sample.physical-west-buffer",
+          "label": "0.00 m/s · 路线上有实体障碍 · 已制动"
+        },
+        "samples": 535
+      },
+      {
+        "name": "west-closure-refuses-exit",
+        "exitRefused": "closed",
+        "sample": {
+          "id": "m02.jade-s43.return.bridge-portal.01",
+          "cut": true,
+          "triangles": 61,
+          "meshes": 84,
+          "cap": 42.12235979597099,
+          "westCap": 1.72,
+          "joinM": 21.522777438723175,
+          "valleyJoinM": 14.766850043592093,
+          "expectedHeads": 26,
+          "mechanicalExternalPorts": "CLOSED",
+          "closed": true,
+          "stone495": {
+            "visual": [
+              208.56972741512095,
+              7.56729934893204,
+              161.90874960302423
+            ],
+            "streamed": {
+              "x": 208.56973266601562,
+              "y": 9.975739479064941,
+              "z": 161.90875244140625
+            }
+          }
+        },
+        "read": {
+          "railChecks": 10016,
+          "maxHeadError": 0.00008951628208159201
+        },
+        "hit": {
+          "name": "sample.physical-west-buffer",
+          "at": [
+            167.37301635742188,
+            15.115050315856934,
+            152.26341247558594
+          ],
+          "type": 1
+        },
+        "join": {
+          "proved": true,
+          "checks": 16,
+          "missing": 0,
+          "errorM": 0.00004655623435972922,
+          "filledFlange": 0,
+          "reason": "OK"
+        },
+        "joins": {
+          "west-to-portal": {
+            "railM": 21.522777438723175,
+            "forward": 0,
+            "reverse": 409,
+            "native": {
+              "proved": true,
+              "checks": 16,
+              "missing": 0,
+              "errorM": 0.000001062989234912326,
+              "filledFlange": 0,
+              "reason": "OK"
+            }
+          },
+          "valley-to-west": {
+            "railM": 14.766850043592093,
+            "forward": 0,
+            "reverse": 459,
+            "native": {
+              "proved": true,
+              "checks": 16,
+              "missing": 0,
+              "errorM": 0.00004655623435972922,
+              "filledFlange": 0,
+              "reason": "OK"
+            }
+          }
+        },
+        "camera": {
+          "eye": [
+            169.12744807912424,
+            15.927829135776172,
+            152.35824043670962
+          ],
+          "position": [
+            169.12744807912424,
+            16.220433191180014,
+            154.89139713671088
+          ],
+          "view": [
+            0,
+            -0.11474668839366385,
+            -0.993394784314216
+          ],
+          "range": 2.55,
+          "room": 2.65,
+          "clearAtEye": true
+        },
+        "s": 2.13478,
+        "v": 0,
+        "p": [
+          169.12745,
+          15.33783,
+          152.35824
+        ],
+        "cart": [
+          169.34881,
+          14.34724,
+          152.37021
+        ],
+        "phase": "ride",
+        "board": false,
+        "station": "",
+        "ground": true,
+        "collider": false,
+        "queries": 10242,
+        "revision": 1,
+        "actualFixedMotion": [
+          1219,
+          0.01916667
+        ],
+        "blocker": "m02.sample.physical-west-buffer",
+        "label": "0.00 m/s · 路线上有实体障碍 · 已制动"
+      },
+      {
+        "name": "same-train-manual-return-to-dry-test-pad",
+        "q": {
+          "exitRefused": "closed",
+          "sample": {
+            "id": "m02.jade-s43.return.bridge-portal.01",
+            "cut": true,
+            "triangles": 61,
+            "meshes": 84,
+            "cap": 42.12235979597099,
+            "westCap": 1.72,
+            "joinM": 21.522777438723175,
+            "valleyJoinM": 14.766850043592093,
+            "expectedHeads": 26,
+            "mechanicalExternalPorts": "CLOSED",
+            "closed": true,
+            "stone495": {
+              "visual": [
+                208.56972741512095,
+                7.56729934893204,
+                161.90874960302423
+              ],
+              "streamed": {
+                "x": 208.56973266601562,
+                "y": 9.975739479064941,
+                "z": 161.90875244140625
+              }
+            }
+          },
+          "read": {
+            "railChecks": 20152,
+            "maxHeadError": 0.00008962059020994895
+          },
+          "hit": {
+            "name": "sample.physical-west-buffer",
+            "at": [
+              167.37301635742188,
+              15.115050315856934,
+              152.26341247558594
+            ],
+            "type": 1
+          },
+          "join": {
+            "proved": true,
+            "checks": 16,
+            "missing": 0,
+            "errorM": 0.000001062989234912326,
+            "filledFlange": 0,
+            "reason": "OK"
+          },
+          "joins": {
+            "west-to-portal": {
+              "railM": 21.522777438723175,
+              "forward": 493,
+              "reverse": 409,
+              "native": {
+                "proved": true,
+                "checks": 16,
+                "missing": 0,
+                "errorM": 0.000001062989234912326,
+                "filledFlange": 0,
+                "reason": "OK"
+              }
+            },
+            "valley-to-west": {
+              "railM": 14.766850043592093,
+              "forward": 460,
+              "reverse": 459,
+              "native": {
+                "proved": true,
+                "checks": 16,
+                "missing": 0,
+                "errorM": 0.00004655623435972922,
+                "filledFlange": 0,
+                "reason": "OK"
+              }
+            }
+          },
+          "camera": {
+            "eye": [
+              190.4357334516685,
+              16.82340025542964,
+              152.1153999889061
+            ],
+            "position": [
+              190.4357334516685,
+              17.116004310833482,
+              154.64855668890735
+            ],
+            "view": [
+              0,
+              -0.11474668839366385,
+              -0.993394784314216
+            ],
+            "range": 2.55,
+            "room": 2.65,
+            "clearAtEye": true
+          },
+          "s": 23.52278,
+          "v": 0,
+          "p": [
+            190.43573,
+            16.2334,
+            152.1154
+          ],
+          "cart": [
+            190.65645,
+            15.24282,
+            152.09471
+          ],
+          "phase": "ride",
+          "board": false,
+          "station": "m02.return.sample.west-dock",
+          "ground": true,
+          "collider": false,
+          "queries": 20394,
+          "revision": 1,
+          "actualFixedMotion": [
+            2456,
+            0.01916667
+          ],
+          "blocker": null,
+          "label": "0.00 m/s · 试车乘降台 · 已到站"
+        },
+        "samples": 542
+      },
+      {
+        "name": "only-dry-dock-safe-dismount",
+        "exitRefused": "closed",
+        "sample": {
+          "id": "m02.jade-s43.return.bridge-portal.01",
+          "cut": true,
+          "triangles": 61,
+          "meshes": 84,
+          "cap": 42.12235979597099,
+          "westCap": 1.72,
+          "joinM": 21.522777438723175,
+          "valleyJoinM": 14.766850043592093,
+          "expectedHeads": 26,
+          "mechanicalExternalPorts": "CLOSED",
+          "closed": true,
+          "stone495": {
+            "visual": [
+              208.56972741512095,
+              7.56729934893204,
+              161.90874960302423
+            ],
+            "streamed": {
+              "x": 208.56973266601562,
+              "y": 9.975739479064941,
+              "z": 161.90875244140625
+            }
+          }
+        },
+        "read": {
+          "railChecks": 20296,
+          "maxHeadError": 0.00008962059020994895
+        },
+        "hit": {
+          "name": "sample.physical-west-buffer",
+          "at": [
+            167.37301635742188,
+            15.115050315856934,
+            152.26341247558594
+          ],
+          "type": 1
+        },
+        "join": {
+          "proved": true,
+          "checks": 16,
+          "missing": 0,
+          "errorM": 0.000001062989234912326,
+          "filledFlange": 0,
+          "reason": "OK"
+        },
+        "joins": {
+          "west-to-portal": {
+            "railM": 21.522777438723175,
+            "forward": 493,
+            "reverse": 409,
+            "native": {
+              "proved": true,
+              "checks": 16,
+              "missing": 0,
+              "errorM": 0.000001062989234912326,
+              "filledFlange": 0,
+              "reason": "OK"
+            }
+          },
+          "valley-to-west": {
+            "railM": 14.766850043592093,
+            "forward": 460,
+            "reverse": 459,
+            "native": {
+              "proved": true,
+              "checks": 16,
+              "missing": 0,
+              "errorM": 0.00004655623435972922,
+              "filledFlange": 0,
+              "reason": "OK"
+            }
+          }
+        },
+        "camera": null,
+        "s": 23.52278,
+        "v": 0,
+        "p": [
+          190.4679,
+          15.75481,
+          150.08353
+        ],
+        "cart": [
+          190.65645,
+          15.24282,
+          152.09471
+        ],
+        "phase": "walk",
+        "board": true,
+        "station": "m02.return.sample.west-dock",
+        "ground": true,
+        "collider": true,
+        "queries": 20574,
+        "revision": 2,
+        "actualFixedMotion": [
+          2456,
+          0.01916667
+        ],
+        "blocker": null,
+        "label": "试车乘降台 · 矿车已停稳"
+      }
+    ],
+    "snapshots": {},
+    "faults": [],
+    "stage": "production closed bridge-to-bore touch"
+  },
+  "isolatedPhysicalLengthM": 43.84235979597099,
+  "newBridgeLengthM": 14.766850043592093,
+  "externalOpenPorts": 0,
+  "newTrafficStations": 0,
+  "operatingMileageAddedM": 0,
+  "closedLoops": 0,
+  "scope": "Production Web native manual travel through two internal seams. No traffic graph edge or public station. Prior portal and old-ground negatives kept from their exact builds; no terrain beyond the new physical buffer was commissioned.",
+  "hold": [
+    "s131.75 original stone",
+    "s134.75 terrain section",
+    "old-road walk-in",
+    "engineering runoff",
+    "board/driver continuity from production endpoints",
+    "automatic lap",
+    "Android"
+  ]
+}

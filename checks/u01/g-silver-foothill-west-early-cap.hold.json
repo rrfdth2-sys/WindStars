@@ -1,0 +1,136 @@
+{
+  "schema": "windstars.m02.silver-west.production.v1",
+  "scope": "SECOND_RUN_HARNESS_ABORT_ON_TRUE_CAP_READ",
+  "source": "ede800a7057dad83c6828f2f397dfd8670278266",
+  "web": {
+    "files": 84,
+    "bytes": 21276914,
+    "sha256": "a19cf8e6f13a81d07c3f4a2ec160fbb9883f1ffaadae6afe56805143159f4884"
+  },
+  "last": {
+    "active": "m02.silver-foothills",
+    "owners": [
+      [
+        "m02.creekwind-south",
+        3.6,
+        0,
+        0
+      ],
+      [
+        "m02.jade-west-return",
+        34.70903610252798,
+        0,
+        0
+      ],
+      [
+        "m02.silver-ridge",
+        3.6,
+        0,
+        0
+      ],
+      [
+        "m02.tide-ledge",
+        1.8,
+        0,
+        0
+      ],
+      [
+        "m02.silver-foothills",
+        3.8158869619273905,
+        -1.1386170188707292,
+        0
+      ]
+    ],
+    "phase": "ride",
+    "station": "",
+    "board": false,
+    "p": [
+      -50.53952,
+      7.8401,
+      -60.23905
+    ],
+    "cart": [
+      -50.5081,
+      6.82569,
+      -60.25868
+    ],
+    "s": 3.81589,
+    "v": -1.13862,
+    "target": null,
+    "blocker": "m02.silver-west.true-end-buffer",
+    "seam": [
+      12,
+      9.75e-05
+    ],
+    "steps": [
+      813,
+      0.01916667
+    ],
+    "trunkObstacle": null,
+    "silver": {
+      "admitted": true,
+      "oldTerminalRetained": false,
+      "native": [
+        {
+          "proved": true,
+          "checks": 16,
+          "missing": 0,
+          "errorM": 0.00018793845176695578,
+          "filledFlange": 0,
+          "reason": "OK"
+        }
+      ],
+      "windows": [
+        {
+          "forward": 0,
+          "reverse": 441
+        }
+      ],
+      "internalSeams": [
+        15.1177828459541
+      ],
+      "shift": 15.1177828459541,
+      "cap": 1.75,
+      "nativeStop": [
+        -53.72072144234641,
+        7.2805,
+        -58.251211036501964
+      ],
+      "bearings": 16,
+      "wheels": 4988,
+      "innerPhysical": true,
+      "farPhysical": true,
+      "nativeObstruction": "m02.silver-west.true-end-buffer",
+      "contact": {
+        "name": "m02.trunk.silver.foothill-west.01.closed-southwest",
+        "at": [
+          0,
+          0,
+          0
+        ],
+        "type": 6,
+        "scope": "native-car-shell",
+        "lookahead": [
+          3.834863912241903,
+          1.8476416900196808
+        ]
+      },
+      "externalPort": "CLOSED"
+    },
+    "pocket": null,
+    "trunkLive": null,
+    "queries": 7312,
+    "ground": true,
+    "body": false
+  },
+  "reason": "Observed correct fixed physical obstacle before the eventual stop-state window. Harness aborted a moving sample. No claim of completion. Identical game bytes for next run; expect only the exact identified cap in its bounded view phase. No physics or world change.",
+  "sameGameCandidateNext": true,
+  "trace": {
+    "samples": 596,
+    "sha256": "8623fccd873a545f885a878f57b58aa374ee4ea7c4dbef718a6bcec453d5fb06",
+    "otherCartsHeld": 4
+  },
+  "resultSHA256": "f7c72554fa2f483eddab1fc77326d87a53003670d87f0bcd3dd71fd28119aeb8",
+  "android": "NOT RUN",
+  "publicReleased": false
+}

@@ -1,0 +1,171 @@
+{
+  "stage": "V01-A Forge 2 / exterior 1, static only",
+  "units": "XZ and height in m. Areas are geometric world masks, not measured walkable area.",
+  "old": {
+    "bounds": [
+      -248,
+      -248,
+      248,
+      248
+    ],
+    "areaM2": 246016,
+    "renderedApron": 260
+  },
+  "first": "c747aec5fa5d5047bc411b9e68bf86057fa88ca18647a5afe61301dd869cefa8",
+  "newSeedOnly": "55af473ff218d52339d6a793c1f3648f15e3ccd00192bae092455bc7f4a1be37",
+  "second": "3d8994c4101498ca32721787735c78df110e41d74574ce89a83986dfd727a34b",
+  "cases": [
+    {
+      "id": "creekwind",
+      "ringPosts": 19,
+      "storage": [
+        248,
+        -20,
+        380,
+        152
+      ],
+      "areaM2": 18097,
+      "worldAreaM2": 264113,
+      "beyondRenderedApronM2": 16258.882352941175,
+      "reclaimedApronM2": 1838.1176470588252,
+      "polygonBoxRatio": 0.797084214235377,
+      "inside": 18198,
+      "masked": 4811,
+      "gutterSamplesNotPlayable": 809,
+      "missingHeights": 0,
+      "spuriousMovement": 0,
+      "protectedEdges": 18,
+      "gridMaxSeamQuantization": 0.0004997975753440187,
+      "gridMaxFirstRowQuantization": 0.0004954795542850832
+    },
+    {
+      "id": "creekwind",
+      "ringPosts": 19,
+      "storage": [
+        248,
+        -20,
+        380,
+        152
+      ],
+      "areaM2": 17941.5,
+      "worldAreaM2": 263957.5,
+      "beyondRenderedApronM2": 16103.382352941175,
+      "reclaimedApronM2": 1838.1176470588252,
+      "polygonBoxRatio": 0.790235200845666,
+      "inside": 18030,
+      "masked": 4979,
+      "gutterSamplesNotPlayable": 816,
+      "missingHeights": 0,
+      "spuriousMovement": 0,
+      "protectedEdges": 18,
+      "gridMaxSeamQuantization": 0.0004997975753440187,
+      "gridMaxFirstRowQuantization": 0.0004954795542850832
+    }
+  ],
+  "negative": [
+    [
+      "next schema",
+      "外扩轮廓或接缝错误"
+    ],
+    [
+      "unrecognised field",
+      "外扩合同字段错误"
+    ],
+    [
+      "detached seam",
+      "外扩轮廓或接缝错误"
+    ],
+    [
+      "intrude old world",
+      "必须沿旧边界向外，禁止内填或只开放旧绘制余量"
+    ],
+    [
+      "apron-only fake expansion",
+      "必须沿旧边界向外，禁止内填或只开放旧绘制余量"
+    ],
+    [
+      "self intersection",
+      "外扩掩膜自交"
+    ],
+    [
+      "rectangle",
+      "外扩不能是退化或矩形区域"
+    ],
+    [
+      "out-of-mask spawn",
+      "新区对象只能位于地表掩膜内"
+    ],
+    [
+      "invalid layer",
+      "新区对象只能位于地表掩膜内"
+    ],
+    [
+      "padded bounds",
+      "存储边界必须紧贴有效地形掩膜"
+    ],
+    [
+      "duplicate identity",
+      "对象 ID 重复或覆盖基线：creekwind"
+    ],
+    [
+      "overlap",
+      "区域交叠"
+    ],
+    [
+      "missing mask",
+      "数值越界：248，需要 -240…240"
+    ],
+    [
+      "flat terrain",
+      "地形配方越界"
+    ],
+    [
+      "overextended grid",
+      "数值越界：480，需要 -440…440"
+    ],
+    [
+      "upstream reversal",
+      "水道逆坡或重复节点"
+    ],
+    [
+      "disconnected mouth",
+      "新水道末端河床与旧水口不闭合"
+    ],
+    [
+      "dry section",
+      "水道底坡、岸高或断面参数不一致"
+    ],
+    [
+      "collapsed channel",
+      "水道逆坡或重复节点"
+    ],
+    [
+      "wrong section arc length",
+      "水道底坡、岸高或断面参数不一致"
+    ],
+    [
+      "self-connecting channel",
+      "水道标识错误"
+    ],
+    [
+      "section array mismatch",
+      "断面数量与控制点不符"
+    ]
+  ],
+  "cache": {
+    "first": [
+      "jade-valley",
+      "creekwind"
+    ],
+    "same": [],
+    "change": [
+      "creekwind"
+    ]
+  },
+  "reflection": {
+    "direction": "west, dry, compiler and mask only",
+    "id": "windward-test",
+    "sha": "9f39b02167e4befd2b04b120af846b9821247509198265f183a7505d926837e5",
+    "game": "NOT RUN"
+  }
+}

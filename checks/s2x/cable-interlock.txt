@@ -1,0 +1,34 @@
+Build 10 candidate · same Rapier step, actual keyboard and touch logic in Chromium
+[Whole cabin clearance / Rapier shape queries, fixed geometry]
+{
+  "report": [],
+  "total": 0,
+  "runs": [
+    1423,
+    1423
+  ],
+  "end": [
+    59,
+    7.7,
+    80
+  ]
+}
+[Doors and physically driven motion from a natural walking spawn]
+PASS door panel is solid; threshold reopens before motion; able to step back onto the real lower pier {"doors":"reopening","opening":0.5999999999999994,"distance":0,"velocity":0,"motor":"idle","side":1,"station":0,"destination":0,"on":true,"held":false,"position":[59,7.7,80],"actor":[58.93704605102539,7.714000358581543,81.13009643554688],"prompt":"门口有阻挡 · 重新开门","door":1.400679999999999,"wheel":0,"drive":0}
+PASS uphill closed stationary departure, locked motion, deceleration and open-on-stop {"first":[59,7.7,80],"approach":[145,78.3,-134],"phases":["closing:idle","locked:idle","locked:accelerating","locked:cruise","locked:braking","opening:idle","open:idle"],"min":0.0009840476834383116,"max":13.19154554340571,"last":0.006887276744009796,"wheel":616.1051384475662,"rotor":347.5464883550373,"distance":271.0862609169291,"actor":[144.93702697753906,78.31400360107422,-134.0285186767578],"saved":[145,78.38200243902206,-137.55]}
+PASS reverse closed stationary departure, locked motion, deceleration and open-on-stop {"first":[145,78.3,-134],"approach":[59,7.7,80],"phases":["closing:idle","locked:idle","locked:accelerating","locked:cruise","locked:braking","opening:idle","open:idle"],"min":0.0009840476832323475,"max":13.19154554340571,"last":0.006887276743525701,"wheel":9.945785411424993e-12,"rotor":5.610443052598714e-12,"distance":4.376145581026997e-12,"actor":[58.937259674072266,7.714000358581543,80.04159545898438],"saved":[59,7.781999577999114,83.55]}
+PASS directional gear and roller travel returns to original angular phase; player walked back off the car
+[Relevant regression]
+PASS unpowered ground > mountain > sky > two gardens > two sailing legs > original Zenith
+PASS complete two-way trip, no flight / warp {"layer":"L0","name":"","xyz":[48.138,4.234,92.035],"anim":"idle","aboard":-1,"swimming":false,"ground":true,"frames":10229,"swimFrames":0,"minY":3.37,"layers":["L0","L+1","L+2","L+1","L0"]}
+recall ridge-cable 0→1 L+1 [ 145, 78.39394439697266, -137.5500030517578 ]
+recall ridge-cable 1→0 L0 [ 59, 7.793944969177246, 83.55000305175781 ]
+PASS interrupted cable / map close / page reload onto mountain pier [ 145, 78.39394439697266, -137.5500030517578 ]
+PASS layer tabs, station destinations, altitude, discovered-station travel [ 59, 7.793944969177246, 83.55000305175781 ]
+PASS old gate > crystal > full mine loop > second exit, no warp / flight
+PASS non-diving approach all the way to old sanctuary
+PASS new river: curtain rejects surface, two-way dive, reverse ascent {"layer":"L0","name":"","xyz":[-144.068,8.981,-34.159],"anim":"idle","aboard":-1,"swimming":false,"ground":true,"frames":15124,"swimFrames":979,"minY":-31.99,"layers":["L0","L-1","L0","L-1","L-2","L-1","L0"]}
+PASS mine lift walking approach / return / jump / safe berth {"layer":"L-1","name":"辉晶东西矿轨","xyz":[-86.039,-9.688,-90.928],"anim":"idle","aboard":-1,"swimming":false,"ground":true,"frames":17763,"swimFrames":979,"minY":-31.99,"layers":["L0","L-1","L0","L-1","L-2","L-1","L0","L-1","L0","L-1"]}
+PASS unpowered ground > mountain > sky > two gardens > two sailing legs > original Zenith
+PASS complete two-way trip, no flight / warp {"layer":"L0","name":"","xyz":[48.141,4.235,92.035],"anim":"idle","aboard":-1,"swimming":false,"ground":true,"frames":32875,"swimFrames":979,"minY":-31.99,"layers":["L0","L-1","L0","L-1","L-2","L-1","L0","L-1","L0","L-1","L0","L+1","L+2","L+1","L0"]}
+PASS continuous five-layer circuit, back to spawn in the same game, no flight / warp / reload {"layer":"L0","name":"","xyz":[-0.037,18.275,114.906],"anim":"idle","aboard":-1,"swimming":false,"ground":true,"frames":33827,"swimFrames":979,"minY":-31.99,"layers":["L0","L-1","L0","L-1","L-2","L-1","L0","L-1","L0","L-1","L0","L+1","L+2","L+1","L0"]}

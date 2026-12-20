@@ -1,0 +1,79 @@
+Chromium 158 + SwiftShader
+node tests/transit-cases.mjs (isolated station fixtures)
+recall ore-lift 0→1 L0 [ -86, 9.293944969177247, -87.55000305175781 ]
+recall ore-lift 1→0 L-1 [ -86, -9.606054649353027, -87.55000305175781 ]
+recall ridge-cable 0→1 L+1 [ 145, 78.39394439697266, -137.5500030517578 ]
+recall ridge-cable 1→0 L0 [ 51, 3.5139447593688966, 85.55000305175781 ]
+recall azure-lift 0→1 L+2 [ 145, 112.09394134521484, -142.4499969482422 ]
+recall azure-lift 1→0 L+1 [ 145, 78.39394439697266, -142.4499969482422 ]
+recall constellation 0→1→2 L+2 [ 171, 112.09394134521484, -199.5500030517578 ]
+recall constellation 2→1 L+2 [ 207, 122.09404052734375, -170.5500030517578 ]
+recall constellation 1→0 L+2 [ 196, 112.09404052734375, -143.4499969482422 ]
+recall constellation 0→1→2 L+2 [ 171, 112.09394134521484, -199.5500030517578 ]
+recall constellation 2→1→0 L+2 [ 196, 112.09394134521484, -143.4499969482422 ]
+PASS interrupted cable / map close / page reload onto mountain pier [ 145, 78.39394439697266, -137.5500030517578 ]
+PASS layer tabs, station destinations, altitude, discovered-station travel [ 51, 3.5139447593688966, 85.55000305175781 ]
+
+FAST=1 node tests/sky-network.mjs (spawn, no flight or warps, after berth correction)
+src/cartography/traffic.ts 191ms
+spawn L0 [0,18.338,115]  idle t 0
+walk L0 [31.016,4.302,94.97]  idle t 539
+walk L0 [48.894,4.236,90.91]  idle t 823
+walk L0 [51.017,3.514,85.551] 古镇索道 idle t 933
+walk L0 [51.018,3.434,81.964] 听云缆车 idle t 1007
+ridge-cable 0 -> 1 908 remaining frames berth [ 51, 3.501999816417694, 85.55 ] arrival [ 145, 78.3, -134 ]
+walk L+1 [145.093,78.394,-137.586] 听云索道 idle t 2144
+walk L+1 [145.093,78.311,-140.038] 听云索道 idle t 2203
+walk L+1 [145.093,78.394,-142.428] 栈道升降台 idle t 2262
+walk L+1 [145.093,78.314,-146.035] 凌霄升降台 idle t 2336
+azure-lift 0 -> 1 430 remaining frames berth [ 145, 78.38200243902206, -142.45 ] arrival [ 145, 112, -146 ]
+walk L+2 [145.093,112.094,-142.491] 流芳花园 idle t 2916
+walk L+2 [145.093,112.011,-131.974] 流芳花园 idle t 3080
+walk L+2 [170.845,110.908,-131.972]  idle t 3442
+walk L+2 [196.001,112.012,-131.972] 观澜天台 idle t 3798
+walk L+2 [195.998,112.094,-143.367] 观澜天台 idle t 3974
+walk L+2 [195.998,112.014,-146.973] 环星云舟 idle t 4048
+constellation 0 -> 1 93 remaining frames berth [ 207, 122.08199480962753, -170.55 ] arrival [ 207, 122, -167 ]
+walk L+2 [207.004,122.094,-170.519] 浮光观星岛 idle t 4367
+walk L+2 [207.003,122.012,-179.898] 浮光观星岛 idle t 4516
+walk L+2 [207.003,122.014,-167.115] 环星云舟 idle t 4710
+constellation 1 -> 2 169 remaining frames berth [ 207, 122.08199480962753, -170.55 ] arrival [ 171, 112, -196 ]
+walk L+2 [171.003,112.094,-199.428] 天衡港 idle t 5026
+walk L+2 [171.003,112.011,-207.885] 天衡台 idle t 5163
+walk L+2 [166.957,112.012,-207.886] 天衡台 idle t 5243
+PASS unpowered ground > mountain > sky > two gardens > two sailing legs > original Zenith
+walk L+2 [171.021,112.012,-207.886] 天衡台 idle t 5323
+walk L+2 [171.021,112.014,-196.025] 环星云舟 idle t 5505
+constellation 2 -> 1 169 remaining frames berth [ 171, 112.08199480962753, -199.55 ] arrival [ 207, 122, -167 ]
+constellation 1 -> 0 169 remaining frames berth [ 207, 122.08199480962753, -170.55 ] arrival [ 196, 112, -147 ]
+walk L+2 [196.021,112.011,-131.949] 观澜天台 idle t 6219
+walk L+2 [145.016,112.011,-131.947] 流芳花园 idle t 6911
+walk L+2 [145.015,112.014,-145.884] 凌霄升降台 idle t 7120
+azure-lift 1 -> 0 430 remaining frames berth [ 145, 112.08199480962753, -142.45 ] arrival [ 145, 78.3, -146 ]
+walk L+1 [145.014,78.312,-140.031] 听云索道 idle t 7730
+walk L+1 [145.014,78.314,-133.968] 听云缆车 idle t 7837
+ridge-cable 1 -> 0 984 remaining frames berth [ 145, 78.38200243902206, -137.55 ] arrival [ 51, 3.4200000000000084, 82 ]
+walk L0 [51.015,3.514,85.577] 古镇索道 idle t 8971
+walk L0 [48.895,4.24,90.923]  idle t 9084
+PASS complete two-way trip, no flight / warp {"layer":"L0","name":"","xyz":[48.895,4.24,90.923],"anim":"idle","aboard":-1,"swimming":false,"ground":true,"frames":9084,"swimFrames":0,"minY":3.22,"layers":["L0","L+1","L+2","L+1","L0"]}
+
+node tests/strata.mjs (M2; unchanged old save and rollback paths)
+PASS inherited seven-site schema 2 + gate + stars
+PASS all landmark floors clear and all wrong-layer records rejected
+ L0 windstars.base.site.meadow 61.00086975097656 8.987039222717286 119.99942016601562
+ L0 windstars.base.site.meadow 61 6.452205791473388 116
+reload L0 听风楼 · 二层 59.075599670410156 10.111964836120606 102.61459350585938
+ L0 windstars.base.site.silver -144 10.814734115600587 -90
+星泉密殿 L-2 windstars.base.abyss -144 -25.987901077270507 -198
+辉晶洞窟 L-1 windstars.base.selenite -144 -9.687899932861328 -90
+PASS install from file while underground, persisted progress [ 'windstars.moon-spire.east.entry', 'windstars.moon-spire.sky.entry' ]
+atlas L+2 windstars.moon-spire.sky.entry -144 109.01210083007813 -90
+reload L+2 银霄台 -144 109.01210083007813 -90
+atlas L0 windstars.base.strata.pine -144 10.814741744995118 -90
+atlas L-1 windstars.base.strata.crystal -144 -9.687899932861328 -90
+atlas L-2 windstars.base.strata.vault -144 -25.987901077270507 -198
+reload L-2 星泉密殿 -144 -25.987901077270507 -198
+PASS uninstall, hidden vault reload, preserved pack visits and permanent progress
+潜星水道 L-2 windstars.base.abyss -144 -27.68251739501953 -161
+reload L-2 潜星水道 -144 -27.63519416809082 -161
+PASS deep lake buoyancy after reloading underwater

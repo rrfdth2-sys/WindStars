@@ -1,0 +1,21 @@
+{
+  "schema": "windstars.m02.g.s43.scoped-route.v1",
+  "status": "PASS scoped interface; production install and touching remain HOLD",
+  "nativeLoadedReference": "9909323c22ac7bd0ff53f380573d540b984518d3",
+  "adapter": "src/cartography/m02-s43-scoped-route.ts",
+  "run": "node tests/m02-s43-scoped-route.mjs",
+  "verified": [
+    "Native command rejected while moving, unbraked, occupied, out of approach band, or different observed owner",
+    "Requested route does not become the selected sample path before blade and independent bolt report the same physically seated route and support is reported valid",
+    "Invalid/contradictory observation fails closed; loss of pin while occupied freezes the query without changing the sampled path",
+    "Actual vehicle position and sensed occupancy, rather than prospective lookahead, govern ownership; wider 1.7m envelope is also held",
+    "The isolated west sample stops at its declared physical test-end, uses the existing driver speed cap, and forbids alighting beyond the common approach"
+  ],
+  "proofLimits": "This is a pure bounded controller test driven by readback fixtures. It does not certify an installed Web owner. The physically loaded Rapier tests are pinned separately and are not repeated here.",
+  "installBlocker": "Stock G WorldRail host is fixed-lane and uses one captured physical sampler and fixed meshes; the standalone native carrier has no production mesh/collider installer or observed field-side pin API there. A production candidate needs one explicit reversible mounting selector; one opaque carrier install replacing exactly the affected stock steel (no duplicate rail); and the existing sole vehicle host to use routeAt for body/wheel/seat poses, safeProbe for real swept movement, and limit/exit guards for the test pocket. The test ends stop movement rather than register a station or save slot.",
+  "rollback": "This commit adds only an unimported scoped adapter and its regression/evidence. Default G does not see it; reverting these files cannot modify a map, save, production entry, transport registry, or resource ownership.",
+  "newRegistryEdges": [],
+  "android": "NOT RUN",
+  "productionBrowser": "NOT RUN",
+  "signing": "NOT RUN"
+}

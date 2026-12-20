@@ -1,0 +1,351 @@
+{
+  "schema": "windstars.forge.rail-extension.v1",
+  "stage": "PRIVATE_GEOMETRY_ONLY",
+  "terrain": {
+    "source": "6965ad94cb706f301705201e1b56b5284c541cb5",
+    "districtsSha256": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+    "initialClip": "L0"
+  },
+  "railHost": {
+    "source": "5ba4fdffc9c5510cefe564d538ff3281af0eb0a2",
+    "compilerSha256": "05d0301bf6f1ea6cabf6b0d8cf5db773172a7897fc60892552c9ea7a9a219e38",
+    "datumToRailHeadM": 0.206,
+    "loadedSweep": {
+      "lengthM": 3.4,
+      "widthM": 2.05,
+      "heightM": 2.29,
+      "centerHeightM": 1.23,
+      "marginM": 0.022
+    },
+    "speedMps": 3.1,
+    "reverseMps": 1.25
+  },
+  "baseline": {
+    "productionWeb": "4c0353758b948edb98e2626a6760630800d4077d",
+    "geometry": "7b111e89b06a43b1abf7245f3c68919547d8ef1f",
+    "routeSha256": "01af9ed62078c029e11bfd8a07ad72c369e1d1c43675b3fe5d9fff90faa91c0f",
+    "earthworkSha256": "608833946ec505734f42bc4bec630bf36076318c0095e8411c67459154be0c6f",
+    "cropPacketSha256": "05f3667fc89c521396fcf5c731682adc222ecb340199fa4df7a42a099123bf58"
+  },
+  "map": {
+    "schema": "windstars.rail.region.v1",
+    "id": "m02.village-south",
+    "revision": 2,
+    "world": "windstars",
+    "units": "m",
+    "north": "-Z",
+    "runs": [
+      {
+        "id": "m02.creekwind-sw.village-south",
+        "layer": "L0",
+        "direction": "both",
+        "gaugeM": 1.06,
+        "maxGrade": 0.16,
+        "minRadiusM": 6,
+        "edges": [
+          {
+            "id": "m02.creekwind-sw.village-south.1",
+            "points": [
+              [
+                305,
+                20.42,
+                121.15
+              ],
+              [
+                307.0078389760551,
+                20.42,
+                119.71582930281778
+              ],
+              [
+                309.6749747558511,
+                20.057540364642858,
+                119.60875369523062
+              ],
+              [
+                311.7913199493077,
+                19.78865310103046,
+                120.87735369702604
+              ]
+            ]
+          },
+          {
+            "id": "m02.creekwind-sw.village-south.2",
+            "points": [
+              [
+                311.7913199493077,
+                19.78865310103046,
+                120.87735369702604
+              ],
+              [
+                313.2637198523156,
+                19.60158079255874,
+                121.75995381603055
+              ],
+              [
+                314.7361197553235,
+                19.38,
+                122.64255393503507
+              ],
+              [
+                316.2085196583314,
+                19.38,
+                123.52515405403958
+              ]
+            ]
+          },
+          {
+            "id": "m02.creekwind-sw.village-south.3",
+            "points": [
+              [
+                316.2085196583314,
+                19.38,
+                123.52515405403958
+              ],
+              [
+                318.10977390202123,
+                19.38,
+                124.66482216887064
+              ],
+              [
+                320.011028145711,
+                19.38,
+                125.80449028370171
+              ],
+              [
+                321.91228238940084,
+                19.38,
+                126.94415839853278
+              ]
+            ]
+          }
+        ]
+      }
+    ],
+    "stops": [
+      {
+        "id": "m02.village-south",
+        "title": "南田站",
+        "sM": 15.444898487532521,
+        "runId": "m02.creekwind-sw.village-south"
+      }
+    ],
+    "lines": [
+      {
+        "id": "m02.village-south.service",
+        "title": "溪风村南田支线",
+        "runs": [
+          "m02.creekwind-sw.village-south"
+        ]
+      }
+    ],
+    "devices": [],
+    "ports": [
+      {
+        "id": "m02.creekwind-sw.village-south.west",
+        "runId": "m02.creekwind-sw.village-south",
+        "end": "start"
+      },
+      {
+        "id": "m02.creekwind-sw.village-south.east",
+        "runId": "m02.creekwind-sw.village-south",
+        "end": "end"
+      }
+    ],
+    "links": [
+      {
+        "id": "m02.link.creekwind-southfield",
+        "from": {
+          "regionId": "m02.creekwind-south",
+          "portId": "m02.east-meadow.creekwind-sw.east",
+          "revision": 2,
+          "fingerprint": "0dfc9715ae9c57d51cc5738f9bf8efb9506064af7cb2cfd2e96a60863bfca546"
+        },
+        "to": {
+          "regionId": "m02.village-south",
+          "portId": "m02.creekwind-sw.village-south.west",
+          "revision": 2,
+          "fingerprint": "1ecd600f52bd0f945b49a389956d0fea54726114edadee35ea5b1322d4c856e7"
+        }
+      }
+    ],
+    "resources": []
+  },
+  "interface": {
+    "authority": "NOT_GRANTED",
+    "startsAtExistingStop": "m02.creekwind-sw",
+    "previousEndpoint": [
+      305,
+      20.42,
+      121.15
+    ],
+    "previousTangent": [
+      0.8137334712067336,
+      0,
+      -0.5812381937190985
+    ],
+    "beyondNewEastPort": "CLOSED",
+    "priorRunUnchanged": true
+  },
+  "construction": {
+    "stop": {
+      "id": "m02.village-south",
+      "title": "南田站",
+      "sM": 15.444898487532521,
+      "runId": "m02.creekwind-sw.village-south",
+      "region": "windstars.base.network.creekwind",
+      "railXYZ": [
+        318.8245311364911,
+        19.38,
+        125.09326882858157
+      ],
+      "platform": {
+        "side": -1,
+        "centerOffsetM": 2.02,
+        "widthM": 1.26,
+        "lengthM": 5.9,
+        "datumOffsetM": 0.5,
+        "center": [
+          319.86308583963034,
+          19.88,
+          123.36069729222665
+        ],
+        "tangent": [
+          0.8577086813638269,
+          0,
+          0.5141359916531084
+        ]
+      }
+    },
+    "approach": {
+      "stopId": "m02.village-south",
+      "nose": "west",
+      "waypoints": [
+        [
+          314.6,
+          122.05
+        ],
+        [
+          315.5,
+          107.7
+        ]
+      ],
+      "leadM": 1.8,
+      "landingFeatherM": 6.2,
+      "anchorId": "m02.village-south.cw-ring-footpath"
+    },
+    "landingToRoad": {
+      "way": "cw-ring",
+      "point": [
+        318.295,
+        18.182,
+        106.593,
+        "L0"
+      ]
+    },
+    "formation": {
+      "normalHalfWidthM": 1.28,
+      "insideShoulderNarrowM": 0.24,
+      "insideShoulderLeadM": 0.48,
+      "insideShoulderTaperOutM": 1.5,
+      "insideShoulderEndM": 8,
+      "joinBlendM": 0.32,
+      "oldPortHalfWidthM": 1.38,
+      "maxRiseM": 1.55,
+      "sharedPortInnerShoulderM": 1.23,
+      "innerJoinBlendM": 0.22
+    },
+    "maximumPedestrianRiseM": 2.2,
+    "walkingMaxGrade": 0.22
+  },
+  "alternatives": [
+    {
+      "id": "m02.survey.inner-north-direct",
+      "edges": [
+        {
+          "id": "m02.survey.inner-north-direct.1",
+          "points": [
+            [
+              305,
+              20.42,
+              121.15
+            ],
+            [
+              305.8159722142228,
+              20.42,
+              120.56716270412655
+            ],
+            [
+              306.5043552580775,
+              20.388553868097418,
+              119.80667271662371
+            ],
+            [
+              307.00329522312444,
+              20.356759373574697,
+              118.93686303679496
+            ]
+          ]
+        },
+        {
+          "id": "m02.survey.inner-north-direct.2",
+          "points": [
+            [
+              307.00329522312444,
+              20.356759373574697,
+              118.93686303679496
+            ],
+            [
+              307.6252590329891,
+              20.317125296668845,
+              117.85258400480244
+            ],
+            [
+              308.2472228428538,
+              20.27,
+              116.76830497280991
+            ],
+            [
+              308.86918665271844,
+              20.27,
+              115.68402594081739
+            ]
+          ]
+        },
+        {
+          "id": "m02.survey.inner-north-direct.3",
+          "points": [
+            [
+              308.86918665271844,
+              20.27,
+              115.68402594081739
+            ],
+            [
+              309.9721358088784,
+              20.27,
+              113.76123779075066
+            ],
+            [
+              311.0750849650384,
+              20.27,
+              111.83844964068392
+            ],
+            [
+              312.1780341211984,
+              20.27,
+              109.91566149061718
+            ]
+          ]
+        }
+      ],
+      "status": "HOLD_REJECT_WORLDSITE",
+      "observation": "north follows the old exit tangent and physically crosses the crop reserve; do not construct"
+    },
+    {
+      "id": "m02.survey.outer-bend-clearance",
+      "state": "HOLD_REJECT_RESERVE_SWEEP",
+      "note": "rounded 7m trial failed original 20cm loaded reserve margin (only 0.079219935m) and was not used",
+      "measuredMarginM": 0.07921993507263636
+    }
+  ],
+  "license": "WindStars internal geometry only; no new external assets"
+}

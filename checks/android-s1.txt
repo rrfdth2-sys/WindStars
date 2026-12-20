@@ -1,0 +1,56 @@
+
+> wind-and-stars@0.3.0 prebuild
+> npm run assets
+
+
+> wind-and-stars@0.3.0 assets
+> node tools/assets.mjs
+
+40520 26 28
+120612 22266
+
+> wind-and-stars@0.3.0 build
+> tsc --noEmit && vite build --base=./
+
+vite v6.4.6 building for production...
+transforming...
+✓ 40 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                          8.38 kB │ gzip:   3.07 kB
+dist/assets/index-eBvouDIR.css           8.48 kB │ gzip:   2.87 kB
+dist/assets/index-BGh0P2ge.js          103.97 kB │ gzip:  46.60 kB
+dist/assets/three-DhU-hODy.js          698.21 kB │ gzip: 187.59 kB
+dist/assets/rapier-wasm-DtoftTa9.js  2,403.95 kB │ gzip: 890.08 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 5.09s
+
+> wind-and-stars@0.3.0 postbuild
+> node tools/offline.mjs
+
+Offline shell e88ca3bb4950b95a 17 files
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): true
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+../WindStars-0.2-Android.apk
+Signer #1 certificate SHA-256 digest: 36c3ec34b38cf914c2e72d6e225f891f07bd79417240436cfcc165fd0b356b51
+package: name='art.windstars.realm' versionCode='2' versionName='0.2' platformBuildVersionName='15' platformBuildVersionCode='35' compileSdkVersion='35' compileSdkVersionCodename='15'
+minSdkVersion:'26'
+targetSdkVersion:'35'
+application-label:'风与群星之境'
+WindStars-review.apk
+Signer #1 certificate SHA-256 digest: 36c3ec34b38cf914c2e72d6e225f891f07bd79417240436cfcc165fd0b356b51
+package: name='art.windstars.realm' versionCode='3' versionName='0.3' platformBuildVersionName='15' platformBuildVersionCode='35' compileSdkVersion='35' compileSdkVersionCodename='15'
+minSdkVersion:'26'
+targetSdkVersion:'35'
+application-label:'风与群星之境'
+PASS compiled APK assets match dist

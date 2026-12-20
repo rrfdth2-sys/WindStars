@@ -1,0 +1,54 @@
+{
+  "schema": "windstars.m02.world-touch.v1",
+  "result": "HOLD",
+  "android": "NOT RUN",
+  "saveIsolation": "NOT RUN",
+  "source": {
+    "terrain": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+    "route": "01af9ed62078c029e11bfd8a07ad72c369e1d1c43675b3fe5d9fff90faa91c0f",
+    "earthwork": "608833946ec505734f42bc4bec630bf36076318c0095e8411c67459154be0c6f",
+    "web": "ccbd82c8269f33f96a88174ef34453b0c275a036e1b465971cff9c8ff0362f06",
+    "files": 77,
+    "bytes": 20750541
+  },
+  "events": [],
+  "snapshots": {
+    "HOLD": "0590eb03330cfd9f8580bc95db9f71a7f6070dda255911d2b18f98636b23da79"
+  },
+  "faults": [
+    "Error: M02 template changed the old bridge route\n    at de (https://appassets.androidplatform.net/assets/m02-template-entry-CBdtMvZ7.js:1:76264)\n    at async Module.Ye (https://appassets.androidplatform.net/assets/m02-template-entry-CBdtMvZ7.js:1:76724)\n    at async Ai (https://appassets.androidplatform.net/assets/index-iSNeW5iR.js:794:5130)"
+  ],
+  "stage": "hillside",
+  "negative": false,
+  "template": {
+    "portLinks": 0,
+    "access": [
+      [
+        "m02.reuse.hillside-v1.near",
+        "DOCK_ONLY"
+      ],
+      [
+        "m02.reuse.hillside-v1.far",
+        "DOCK_ONLY"
+      ]
+    ],
+    "protected": {
+      "bridge": "ef3c8ff8286657e58e60d43ac683ae3ddc1e54e6017b4012f26231c90a2e86dc",
+      "stableTimberPolyline": "1e94381189e91065788ff553d27f04c1a9474a1edd22cc0bfa4bbc43f6f1c73a",
+      "hours": 3.14,
+      "grid": [
+        332,
+        357,
+        56,
+        84,
+        0.5
+      ],
+      "wetSamples": 991,
+      "totalSamples": 2907,
+      "waterAndBedSha256": "aa5df09b279cf3ddbc2ba6e923cec243419e53461c900e565dc4cf44df153f1a"
+    }
+  },
+  "error": "AssertionError [ERR_ASSERTION]: 加载失败 · Error: M02 template changed the old bridge route\n\nundefined !== '1'\n\n    at boot (tests/m02-world-ride.mjs:126:9)\n    at async tests/m02-world-ride.mjs:134:2",
+  "walkTail": [],
+  "cause": "Setup HOLD: initial strict representation-level protected geometry hash differed across runtime numeric serialization; no movement was run."
+}

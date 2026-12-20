@@ -1,0 +1,53 @@
+Exact S6-B source tree 0091033bb41c1ce1081f5ee4fac9e7037f14d8df.
+PASS restore west-foothold windstars.base.selenite 0.0114 m
+PASS restore old-junction windstars.base.selenite 0.0121 m
+PASS restore old-prism windstars.base.network.prism-atrium 0.0121 m
+PASS restore dry-descent windstars.base.network.dry-descent 0.0121 m
+PASS restore gallery-overlook windstars.base.network.river-balcony 0.0121 m
+PASS restore old-sanctuary windstars.base.abyss 0.0111 m
+PASS isolated tab reload 0.0009 m; guarded original untouched
+PASS windstars-underground-review frames 3723 wall ms 26936 sha256 b4e220f71a96198847bc65f1c12e15695af24d393f420ec1dbd66537fce0ae76
+PASS restore house windstars.base.network.jade-home-1 0.0114 m
+PASS restore bridge windstars.base.network.jade-valley 0.0120 m
+PASS restore chamber windstars.base.network.jade-chamber 0.0121 m
+PASS restore surface-berth windstars.base.network.jade-valley 0.0120 m
+PASS restore return windstars.base.network.jade-valley 0.0121 m
+PASS isolated tab reload 0.0000 m; guarded original untouched
+PASS jade-valley frames 9165 wall ms 41249 sha256 b4e220f71a96198847bc65f1c12e15695af24d393f420ec1dbd66537fce0ae76
+PASS E09 approved → compiled S4 model qtn:nature:Rock_Medium_1 5d1ab1fa03218f4a908728ed0eabe6486344a7e4f510b0d3d6f837fd1d011bd8
+PASS E09 approved → compiled S4 model qtn:nature:Rock_Medium_3 9a575b911372cf91693aa3a56aea8137ec2251c2b99fb34a31272ee64503047f
+PASS staged game, all district gates, production only {
+  core: '0.4.0',
+  abi: '0.3.5',
+  engine: '360612d82e01648515cd5500d2fa69d93487b8847736a17d35f2feb7aad12c41',
+  inputs: 'b4e220f71a96198847bc65f1c12e15695af24d393f420ec1dbd66537fce0ae76',
+  files: 24,
+  tree: '34ee77a6c8494b0451d1c8016bf938acf70c24c8f81bbf2c1852f74344795e42',
+  districts: [ 'jade-valley', 'windstars-underground-review' ]
+}
+PASS E09 approved → compiled S4 model qtn:nature:Rock_Medium_1 5d1ab1fa03218f4a908728ed0eabe6486344a7e4f510b0d3d6f837fd1d011bd8
+PASS E09 approved → compiled S4 model qtn:nature:Rock_Medium_3 9a575b911372cf91693aa3a56aea8137ec2251c2b99fb34a31272ee64503047f
+PASS staged game, all district gates, production only {
+  core: '0.4.0',
+  abi: '0.3.5',
+  engine: '360612d82e01648515cd5500d2fa69d93487b8847736a17d35f2feb7aad12c41',
+  inputs: 'b4e220f71a96198847bc65f1c12e15695af24d393f420ec1dbd66537fce0ae76',
+  files: 24,
+  tree: '34ee77a6c8494b0451d1c8016bf938acf70c24c8f81bbf2c1852f74344795e42',
+  districts: [ 'jade-valley', 'windstars-underground-review' ]
+}
+package: name='art.windstars.realm.official' versionCode='13' versionName='0.4.0' platformBuildVersionName='15' platformBuildVersionCode='35' compileSdkVersion='35' compileSdkVersionCodename='15'
+R01 S6-B official update input. UNSIGNED, not installable; use owner-local stable signing.
+70fdda29ad858b15fa4cf1bfb3be784ded0e03159ae03b82a1db6276673d6b99
+PASS original app ID and launcher, versionCode13 > 12, no new permissions, 16 KiB alignment, deliberately unsigned.
+PASS all 24 production payload bytes and unchanged B12 native DEX/icon; 28 allowed ZIP entries, no saved game or signing secrets.
+UNSIGNED SHA256 70fdda29ad858b15fa4cf1bfb3be784ded0e03159ae03b82a1db6276673d6b99 bytes 13450001
+PAYLOAD SHA256 34ee77a6c8494b0451d1c8016bf938acf70c24c8f81bbf2c1852f74344795e42
+Requires owner signing and real Android retention test.
+art.windstars.realm.official / 13 / unsigned SHA-256 70fdda29ad858b15fa4cf1bfb3be784ded0e03159ae03b82a1db6276673d6b99
+请在所有者 Windows 上双击签发脚本。
+只在所有者 Windows 的交互终端续签。
+PASS check on sealed bytes; no credential operation allowed on cloud Linux; no installable APK generated.
+art.windstars.realm.official / 13 / unsigned SHA-256 70fdda29ad858b15fa4cf1bfb3be784ded0e03159ae03b82a1db6276673d6b99
+Final autodetect zip SHA-256: 14827fed7430defde802b900dc49dff13f98d105da512ce52ab2faa4b940f5db
+Physical-device installation and signing are NOT TESTED here.

@@ -1,0 +1,139 @@
+==> node tools/forge.mjs generate studio/examples/jade-valley.json .studio-build/rc040
+{
+  "ok": true,
+  "base": "e25ce66b3a546532e54fad7392cbd8d88dba11a124fd8fa08de4a2306d11a463",
+  "project": "41e454425f60c418d23cd0ce1b5d87c192de80aa9b349890ecc3625eb08596e4",
+  "districts": "f66bbf1ceefa49b7f9b2aaac699fcee6c9c8ec2bd388cd4a7c9377cbe1603173",
+  "summary": [
+    {
+      "id": "jade-valley",
+      "title": "栖灯谷",
+      "editedMeters": 14183,
+      "ways": 5,
+      "structures": 4,
+      "features": 85,
+      "models": 77,
+      "distinct": 6,
+      "triangles": 257308
+    }
+  ],
+  "findings": [
+    {
+      "code": "RAPIER_REQUIRED",
+      "item": "jade-valley",
+      "msg": "地表按同一米格生成，仍须在游戏检查碰撞、交界与旧存档",
+      "at": [
+        110,
+        8.055,
+        196,
+        "L0"
+      ],
+      "level": "warning"
+    },
+    {
+      "code": "RIDE_REQUIRED",
+      "item": "jade-lift",
+      "msg": "未模拟动态载具包络，须试乘、召回及重载",
+      "at": [
+        198,
+        -6,
+        169,
+        "L-1"
+      ],
+      "level": "warning"
+    },
+    {
+      "code": "ART_REVIEW",
+      "item": "jade-valley",
+      "msg": "建筑外包围不能证明屋檐、楼梯和门扇全部安全，请实际试走",
+      "at": [
+        110,
+        8.055,
+        196,
+        "L0"
+      ],
+      "level": "warning"
+    }
+  ],
+  "kind": "core-review",
+  "playtest": "NOT RUN"
+}
+
+
+real	0m1.416s
+user	0m0.927s
+sys	0m0.456s
+==> node tools/forge.mjs trial studio/examples/jade-valley.json studio/examples/jade-tour.json .studio-build/rc040
+spawn L0 [110,8.113,196] 栖灯谷 idle t 0
+walk L0 [112.984,8.012,182.803] 村庄 1 · 一层 land t 286
+walk L0 [112.985,8.152,176.053] 村庄 1 · 一层 idle t 513
+PASS restore house windstars.base.network.jade-home-1 0.0120 m
+walk L0 [113.013,8.012,183.853] 栖灯谷 idle t 644
+walk L0 [112.965,8.067,195.957] 栖灯谷 idle t 847
+walk L0 [138.031,8.067,195.958] 栖灯谷 idle t 1200
+walk L0 [152.852,8.351,195.958] 栖灯谷 idle t 1421
+PASS restore bridge windstars.base.network.jade-valley 0.0121 m
+walk L0 [174.013,8.067,195.958] 栖灯谷 idle t 1723
+walk L-1 [174.014,7.248,190.031] 听水坡口 idle t 1827
+walk L-1 [174.014,-5.933,157.077] 听水坡口 idle t 2282
+walk L-1 [185.011,-5.988,157.038] 璇灯大洞厅 idle t 2452
+PASS restore chamber windstars.base.network.jade-chamber 0.0120 m
+walk L-1 [196.009,-5.988,157.038] 璇灯大洞厅 idle t 2622
+walk L-1 [196.01,-5.988,146.965] 回声曲廊 idle t 2780
+walk L-1 [187.966,-5.988,142.064] 回声曲廊 idle t 2938
+walk L-1 [178.091,-5.988,145.031] 回声曲廊 idle t 3123
+walk L-1 [176.947,-5.988,156.94] 听水坡口 idle t 3311
+walk L-1 [197.877,-5.988,156.94] 古道横廊 idle t 3610
+walk L-1 [198.041,-5.906,165.501] 栖灯矿梯 1 站 idle t 3750
+walk L-1 [198.041,-5.986,168.877] 栖灯矿梯 idle t 3821
+PASS ride jade-lift station 1 remaining physical steps 167 safe berth true
+walk L0 [198.041,8.214,165.563] 栖灯矿梯 2 站 idle t 4137
+PASS restore surface-berth windstars.base.network.jade-valley 0.0121 m
+walk L0 [198.041,8.134,168.937] 栖灯矿梯 idle t 4208
+PASS ride jade-lift station 0 remaining physical steps 167 safe berth true
+walk L-1 [198.041,-5.988,157.077] 古道横廊 idle t 4635
+walk L-1 [173.986,-5.957,157.018] 听水坡口 idle t 4976
+walk L0 [173.987,8.067,195.994] 栖灯谷 idle t 5590
+walk L0 [197.845,8.067,195.996] 栖灯谷 idle t 5928
+walk L0 [205.029,8.067,187.055] 栖灯谷 idle t 6110
+walk L0 [205.028,8.067,169.133] 栖灯谷 idle t 6370
+walk L0 [199.093,8.067,162.947] 栖灯矿梯 2 站 idle t 6510
+walk L0 [197.955,8.214,165.524] 栖灯矿梯 2 站 idle t 6578
+PASS recall jade-lift station 1 remaining physical steps 167 safe berth true
+walk L0 [197.955,8.134,168.9] 栖灯矿梯 idle t 6894
+PASS ride jade-lift station 0 remaining physical steps 167 safe berth true
+walk L-1 [197.955,-5.988,157.041] 古道横廊 idle t 7321
+walk L-1 [174.041,-5.972,156.979] 听水坡口 idle t 7659
+walk L0 [174.041,8.067,195.946] 栖灯谷 idle t 8273
+walk L0 [153.139,8.351,195.947] 栖灯谷 idle t 8572
+walk L0 [109.974,8.067,195.947] 栖灯谷 idle t 9162
+PASS restore return windstars.base.network.jade-valley 0.0121 m
+PASS registered models, markers & carriers {"misses":[],"marks":[],"lines":[],"zone":"windstars.base.network.jade-valley","lights":7}
+FINISH {"layer":"L0","name":"栖灯谷","xyz":[109.974,8.067,195.947],"anim":"idle","aboard":-1,"swimming":false,"ground":true,"frames":9162,"swimFrames":0,"minY":-5.99,"layers":["L0","L-1","L0","L-1","L0","L-1","L0"]}
+PROBE {"samples":64,"aligned":64,"obstructed":[{"x":122,"z":200,"target":8,"hit":8.62},{"x":150,"z":200,"target":-2.892,"hit":-2.2947750204503534},{"x":164,"z":214,"target":8,"hit":8.62}],"mismatched":[],"untested":36,"maxError":9.536743181826068e-7,"legacy":{"old":"windstars.base.site.meadow","next":"windstars.base.network.jade-valley","at":[110,8.055000419616698,196]}}
+PASS isolated tab reload 0.0000 m; guarded original untouched
+PASS jade-valley frames 9162 wall ms 84373 sha256 f66bbf1ceefa49b7f9b2aaac699fcee6c9c8ec2bd388cd4a7c9377cbe1603173
+
+real	1m26.300s
+user	0m3.657s
+sys	0m1.325s
+==> node tests/forge-export.mjs .studio-build/rc040
+PASS real matched trial; reject 14 invalid tickets, altered output, stale report, whole project as data pack, 5 unsafe/out-of-range pack inputs; base remains []
+
+real	0m3.831s
+user	0m2.453s
+sys	0m0.401s
+==> node tools/forge.mjs export studio/examples/jade-valley.json .studio-build/rc040
+PASS verified-core-input base e25ce66b3a546532e54fad7392cbd8d88dba11a124fd8fa08de4a2306d11a463 districts f66bbf1ceefa49b7f9b2aaac699fcee6c9c8ec2bd388cd4a7c9377cbe1603173
+DELIVERY .studio-build/rc040/review-f66bbf1ceefa-aNq8Kq
+
+real	0m1.579s
+user	0m1.043s
+sys	0m0.270s
+==> node tools/forge.mjs build studio/examples/jade-valley.json .studio-build/rc040
+Offline shell f02e21953fd2d33f 20 files
+发行文件嵌入开发库: assets/index-C0b0pQvf.js
+
+real	0m5.981s
+user	0m5.270s
+sys	0m0.831s

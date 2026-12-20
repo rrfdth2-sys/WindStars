@@ -1,0 +1,157 @@
+{
+  "schema": "windstars.m02.return.pine-490-transplant.v1",
+  "authorization": "CANDIDATE ONLY; not in loaded scene, both old physical stops preserve until review, no route/regional authorization, no proof of animation or weather",
+  "source": {
+    "plotSHA": "668bf91d20cbac07bb8be8f83ac0a1e66d007adf24ed2c02a142b152d8b793fe",
+    "field": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+    "pine": "d9a93d69e02f5e4486f609c398f7a63462aa12e8495cd06d00dd0f514d1d8de3",
+    "bore": "f6eac3322525cb91828cd0abdabd5f82b02e2113177e1d1d63d555808a649b02",
+    "identity": "fixed seeded scenery world.plots.plants[490]",
+    "onlyProductionUse": "src/world/scenery.ts, generic seeded tree mesh and matching streamed native cylinder; no source landmark/spec/nav/save reference"
+  },
+  "protectedAllowlist": "Only move this ordinary fixed scenery tree. Nothing else is omitted or moved. The input raw asset and stock map are not mutated.",
+  "sameAsset": {
+    "assetSHA": "b5de759d07ade14caf8d92b6ad65337afbaf355716fd659b2b14836ff75a6ed7",
+    "lodPrimitives": [
+      {
+        "material": "Bark_NormalTree",
+        "triangles": 4345
+      },
+      {
+        "material": "Leaves_NormalTree",
+        "triangles": 1920
+      }
+    ],
+    "model": "CommonTree_1",
+    "rawScale": 1.37307,
+    "renderScale": 1.7026068,
+    "yawRad": 3.88036,
+    "pink": 0,
+    "colliderRadiusM": 0.46684380000000003,
+    "colliderHalfHeightM": 3.432675,
+    "visualRootYOffset": -0.1,
+    "legacyRecord": [
+      124.89785,
+      216.80826,
+      1.37307,
+      3.88036,
+      0
+    ]
+  },
+  "nativeArchivedOriginal": {
+    "center": [
+      124.89785,
+      11.655252949999998,
+      216.80826
+    ],
+    "negative": {
+      "sweeps": 192,
+      "hits": 64,
+      "stockHits": 64,
+      "ownerCounts": {
+        "plots.plants[490]": 64
+      }
+    },
+    "restoredExactlyAfterTest": true
+  },
+  "selected": {
+    "x": 122.49785,
+    "z": 216.40825999999998,
+    "shift": 2.4331050121192876,
+    "root": [
+      122.49785,
+      8.115945839999995,
+      216.40825999999998
+    ],
+    "groundRadialSlope": 0.2815029821428565,
+    "rootContactSamples": [
+      [
+        121.93785,
+        8,
+        215.84825999999998
+      ],
+      [
+        121.93785,
+        8.116132289999996,
+        216.40825999999998
+      ],
+      [
+        121.93785,
+        8.275172289999997,
+        216.96826
+      ],
+      [
+        122.49785,
+        8,
+        215.84825999999998
+      ],
+      [
+        122.49785,
+        8.115945839999995,
+        216.40825999999998
+      ],
+      [
+        122.49785,
+        8.273587509999995,
+        216.96826
+      ],
+      [
+        123.05785,
+        8,
+        215.84825999999998
+      ],
+      [
+        123.05785,
+        8.114721059999995,
+        216.40825999999998
+      ],
+      [
+        123.05785,
+        8.272002729999997,
+        216.96826
+      ]
+    ],
+    "routePlanClearM": 3.3543486009942676,
+    "collider": [
+      122.49785,
+      11.548620839999995,
+      216.40825999999998
+    ],
+    "native": {
+      "sweeps": 192,
+      "hits": 0,
+      "stockHits": 0,
+      "ownerCounts": {}
+    },
+    "visualArtSweep": {
+      "sweeps": 192,
+      "hits": 0,
+      "parts": {},
+      "marginM": 0.07
+    }
+  },
+  "countWithinSixM": {
+    "before": 4,
+    "after": 4
+  },
+  "reservePolicy": {
+    "maxShiftM": 4,
+    "slopeGate": 0.43,
+    "routeCanopyConservativeM": 2.35
+  },
+  "statistics": {
+    "probes": 1256,
+    "feetTested": 335,
+    "nativeChecked": 3,
+    "denied": {
+      "protection": 162,
+      "slope": 285,
+      "trees": 42,
+      "railAndCrown": 5,
+      "cut": 0,
+      "native": 0,
+      "artEnvelope": 0
+    }
+  },
+  "knownLimitations": "same host stock trunk and ordinary scenery shell; actual production art canopy/walk/water/scenery re-instantiation and save NOT RUN"
+}

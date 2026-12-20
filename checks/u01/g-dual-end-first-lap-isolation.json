@@ -1,0 +1,35 @@
+{
+  "schema": "windstars.m02.isolated-candidate-config-regression.v1",
+  "result": "PASS_BUILD_SCOPE_AND_BYTE_INVENTORIES",
+  "noBrowserRepetition": true,
+  "inputs": {
+    "firstLap": "d014c5035ef558d9456072ce30e628afa5b3569a",
+    "firstLapWeb": "fffd0ab56e2537c85e36e5aaa2c673da961e363743e39810ffea898207b0ed59",
+    "dualEnds": "92b6a57178298da1a705ea682453a9606362933d",
+    "dualEndsWeb": "1ab922715b6dc2e8d3130e6947fafb61d15f972733ed646962106aa889a0adbf"
+  },
+  "positive": [
+    "default enables neither pocket",
+    "east-only enables exactly its two construction flags",
+    "west-only enables only its one construction flag",
+    "joint needs explicit fourth opt-in and all three build flags",
+    "original automatic lap enables no pockets"
+  ],
+  "negative": [
+    "implicit both rejected",
+    "incomplete combined rejected",
+    "joint with original automatic lap rejected"
+  ],
+  "producedPayloadChecks": [
+    "enumerated exact prior SHA inventories, no shifted source mutation",
+    "only original lap includes actual normalized return-closed.json",
+    "only combined has both pocket runtime chunks"
+  ],
+  "isolatedSaveScopes": {
+    "originalLap": "read-only-v2-to-u01-g-return-first-lap",
+    "eastOnly": "read-only-v2-to-u01-g-mirror-trunk-shore",
+    "westOnly": "read-only-v2-to-u01-g-silver-west",
+    "combined": "read-only-v2-to-u01-g-dual-end"
+  },
+  "rollback": "Omit independent engineering flags to restore verified original mount and save scope. Do not migrate or change legacy saves. B25 untouched."
+}

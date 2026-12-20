@@ -1,0 +1,670 @@
+{
+  "result": "HOLD measured structural continuity or swept overlap",
+  "physics": "same Rapier runtime, detached structure (old landscapes, cuts, rain and actual driver are not part of this preflight)",
+  "sha": [
+    [
+      "return-west-valley",
+      "5facea3abb9ea64946a540da6fd9d4b7fe66306dc7f3f2965092069c7c8c50d7",
+      true
+    ],
+    [
+      "middle-jade-rock-span",
+      "eb53da9035a92ea20357b8306f8127861d825401b514560c0adb9e018a0d8a93"
+    ],
+    [
+      "jade-fold-approach",
+      "3d6bcd6d1a586b0c0892aa45b0259549151b4500e6b7c15e535a0e0c0eec0723"
+    ],
+    [
+      "jade-fold-bend",
+      "c895efb3ba51def42318c00c0075527e114dc427a64844cbb873948174283792"
+    ],
+    [
+      "jade-fold-hollow",
+      "5d2ac9750353252394c6491db01612e0c9365bcd70340aada1b689078edb9443"
+    ],
+    [
+      "jade-final-west-closure",
+      "456293af3d12746b853a1378138a65ad88675e7023f0e8acdf53ef32b805c8fd"
+    ],
+    [
+      "jade-protected-short-bore",
+      "82a1fbc7ffe12dbac6ab65f58ede948b8db5f6bef88d7b7cbc6ebd97f1e24c3e",
+      true
+    ],
+    [
+      "jade-bank-pine-gap",
+      "d9a93d69e02f5e4486f609c398f7a63462aa12e8495cd06d00dd0f514d1d8de3",
+      true
+    ]
+  ],
+  "outerPorts": "SEALED; original pine-area stop stays",
+  "routeConnections": [],
+  "android": "NOT RUN",
+  "runs": [
+    {
+      "id": "return-west-valley",
+      "lengthM": 14.766850043592088,
+      "colliders": 59,
+      "heads": 22
+    },
+    {
+      "id": "middle-jade-rock-span",
+      "lengthM": 16.62858718933685,
+      "colliders": 288,
+      "heads": 112
+    },
+    {
+      "id": "jade-fold-approach",
+      "lengthM": 34.02292333769016,
+      "colliders": 426,
+      "heads": 164
+    },
+    {
+      "id": "jade-fold-bend",
+      "lengthM": 27.15327957797268,
+      "colliders": 361,
+      "heads": 130
+    },
+    {
+      "id": "jade-fold-hollow",
+      "lengthM": 21.075433391735597,
+      "colliders": 283,
+      "heads": 102
+    },
+    {
+      "id": "jade-final-west-closure",
+      "lengthM": 54.50844803507245,
+      "colliders": 748,
+      "heads": 254
+    },
+    {
+      "id": "jade-protected-short-bore",
+      "lengthM": 10.311784032067342,
+      "colliders": 150,
+      "heads": 50
+    },
+    {
+      "id": "jade-bank-pine-gap",
+      "lengthM": 4.985696699990523,
+      "colliders": 46,
+      "heads": 28
+    }
+  ],
+  "nativeMeshCount": 2361,
+  "lengthM": 183.4530023074577,
+  "seams": [
+    {
+      "from": "return-west-valley",
+      "to": "middle-jade-rock-span",
+      "gapM": 0,
+      "dot": 0.9999999999999998,
+      "forwards": {
+        "proved": true,
+        "checks": 16,
+        "missing": 0,
+        "errorM": 0.0013329436779022097,
+        "filledFlange": 0,
+        "reason": "OK"
+      }
+    },
+    {
+      "from": "middle-jade-rock-span",
+      "to": "jade-fold-approach",
+      "gapM": 0,
+      "dot": 1.0000000000000002,
+      "forwards": {
+        "proved": true,
+        "checks": 16,
+        "missing": 0,
+        "errorM": 0.00031092262268067605,
+        "filledFlange": 0,
+        "reason": "OK"
+      }
+    },
+    {
+      "from": "jade-fold-approach",
+      "to": "jade-fold-bend",
+      "gapM": 0,
+      "dot": 1,
+      "forwards": {
+        "proved": true,
+        "checks": 16,
+        "missing": 0,
+        "errorM": 0.0003988394737243772,
+        "filledFlange": 0,
+        "reason": "OK"
+      }
+    },
+    {
+      "from": "jade-fold-bend",
+      "to": "jade-fold-hollow",
+      "gapM": 0,
+      "dot": 0.9999999999999998,
+      "forwards": {
+        "proved": true,
+        "checks": 16,
+        "missing": 0,
+        "errorM": 0.0005325922966003538,
+        "filledFlange": 0,
+        "reason": "OK"
+      }
+    },
+    {
+      "from": "jade-fold-hollow",
+      "to": "jade-final-west-closure",
+      "gapM": 0,
+      "dot": 1.0000000000000002,
+      "forwards": {
+        "proved": true,
+        "checks": 16,
+        "missing": 0,
+        "errorM": 0.00022267305850981467,
+        "filledFlange": 0,
+        "reason": "OK"
+      }
+    },
+    {
+      "from": "jade-final-west-closure",
+      "to": "jade-protected-short-bore",
+      "gapM": 1.4210854715202004e-14,
+      "dot": 1,
+      "forwards": {
+        "proved": true,
+        "checks": 16,
+        "missing": 0,
+        "errorM": 0.00015770888328553445,
+        "filledFlange": 0,
+        "reason": "OK"
+      }
+    },
+    {
+      "from": "jade-protected-short-bore",
+      "to": "jade-bank-pine-gap",
+      "gapM": 0,
+      "dot": 1,
+      "forwards": {
+        "proved": true,
+        "checks": 16,
+        "missing": 0,
+        "errorM": 0.00017022097110747092,
+        "filledFlange": 0,
+        "reason": "OK"
+      }
+    }
+  ],
+  "sweptFrames": 1668,
+  "hitsByDirection": {
+    "1": 50,
+    "-1": 11
+  },
+  "hitsByPart": {
+    "westValleyRockJoin": {
+      "1": 11,
+      "-1": 11
+    },
+    "shortBore": {
+      "1": 39,
+      "-1": 0
+    }
+  },
+  "hits": [
+    {
+      "id": "m02.mid-jade.rock-span.head.4.0.53",
+      "n": 1
+    },
+    {
+      "id": "m02.mid-jade.rock-span.head.5.-0.53",
+      "n": 6
+    },
+    {
+      "id": "m02.mid-jade.rock-span.head.6.-0.53",
+      "n": 2
+    },
+    {
+      "id": "m02.mid-jade.rock-span.head.7.-0.53",
+      "n": 2
+    },
+    {
+      "id": "m02.return.second-west.head.0.0.53",
+      "n": 5
+    },
+    {
+      "id": "m02.return.second-west.head.0.-0.53",
+      "n": 1
+    },
+    {
+      "id": "m02.mid-jade.rock-span.head.0.0.53",
+      "n": 5
+    },
+    {
+      "id": "m02.jade.short-bore.wall-l.20",
+      "n": 1
+    },
+    {
+      "id": "m02.jade.short-bore.wall-l.19",
+      "n": 2
+    },
+    {
+      "id": "m02.jade.short-bore.wall-l.18",
+      "n": 2
+    },
+    {
+      "id": "m02.jade.short-bore.wall-l.17",
+      "n": 2
+    },
+    {
+      "id": "m02.jade.short-bore.wall-l.16",
+      "n": 2
+    },
+    {
+      "id": "m02.jade.short-bore.wall-l.15",
+      "n": 2
+    },
+    {
+      "id": "m02.jade.short-bore.wall-l.14",
+      "n": 1
+    },
+    {
+      "id": "m02.jade.short-bore.wall-l.13",
+      "n": 2
+    },
+    {
+      "id": "m02.jade.short-bore.wall-l.12",
+      "n": 2
+    },
+    {
+      "id": "m02.jade.short-bore.wall-l.11",
+      "n": 2
+    },
+    {
+      "id": "m02.jade.short-bore.wall-l.10",
+      "n": 2
+    },
+    {
+      "id": "m02.jade.short-bore.wall-l.9",
+      "n": 2
+    },
+    {
+      "id": "m02.jade.short-bore.wall-l.8",
+      "n": 2
+    },
+    {
+      "id": "m02.jade.short-bore.wall-l.7",
+      "n": 1
+    },
+    {
+      "id": "m02.jade.short-bore.wall-l.6",
+      "n": 2
+    },
+    {
+      "id": "m02.jade.short-bore.wall-l.5",
+      "n": 2
+    },
+    {
+      "id": "m02.jade.short-bore.wall-l.4",
+      "n": 2
+    },
+    {
+      "id": "m02.jade.short-bore.wall-l.3",
+      "n": 2
+    },
+    {
+      "id": "m02.jade.short-bore.wall-l.2",
+      "n": 2
+    },
+    {
+      "id": "m02.jade.short-bore.wall-l.1",
+      "n": 2
+    },
+    {
+      "id": "m02.jade.short-bore.wall-l.0",
+      "n": 2
+    }
+  ],
+  "first": [
+    {
+      "id": "m02.mid-jade.rock-span.head.4.0.53",
+      "atM": 14.297895863291068,
+      "toM": 14.517863491957083,
+      "dir": 1,
+      "toI": 0.6389877200126648,
+      "xyz": [
+        167.68686400253247,
+        14.277478740294992,
+        152.28037102716405
+      ]
+    },
+    {
+      "id": "m02.mid-jade.rock-span.head.5.-0.53",
+      "atM": 14.517863491957083,
+      "toM": 14.737831120623099,
+      "dir": 1,
+      "toI": 0,
+      "xyz": [
+        167.46740973573725,
+        14.26826644298098,
+        152.26850863436425
+      ]
+    },
+    {
+      "id": "m02.mid-jade.rock-span.head.6.-0.53",
+      "atM": 15.177766377955134,
+      "toM": 15.39773400662115,
+      "dir": 1,
+      "toI": 0,
+      "xyz": [
+        166.80878435346523,
+        14.251415276400545,
+        152.23290726234927
+      ]
+    },
+    {
+      "id": "m02.mid-jade.rock-span.head.7.-0.53",
+      "atM": 15.39773400662115,
+      "toM": 15.617701635287165,
+      "dir": 1,
+      "toI": 0,
+      "xyz": [
+        166.5892116579376,
+        14.256849311982485,
+        152.22103846799632
+      ]
+    },
+    {
+      "id": "m02.return.second-west.head.0.0.53",
+      "atM": 15.617701635287165,
+      "toM": 15.837669263953181,
+      "dir": 1,
+      "toI": 0,
+      "xyz": [
+        166.3698777446553,
+        14.268453863910338,
+        152.20918258079178
+      ]
+    },
+    {
+      "id": "m02.return.second-west.head.0.-0.53",
+      "atM": 16.0576368926192,
+      "toM": 16.277604521285216,
+      "dir": 1,
+      "toI": 0,
+      "xyz": [
+        165.93260471521478,
+        14.310010353129677,
+        152.1855462008218
+      ]
+    },
+    {
+      "id": "m02.mid-jade.rock-span.head.0.0.53",
+      "atM": 16.277604521285213,
+      "toM": 16.49757214995123,
+      "dir": 1,
+      "toI": 0,
+      "xyz": [
+        165.71499251817087,
+        14.339832186681988,
+        152.17378337935983
+      ]
+    },
+    {
+      "id": "m02.jade.short-bore.wall-l.20",
+      "atM": 168.27523592950254,
+      "toM": 168.49520355816855,
+      "dir": 1,
+      "toI": 0.6847352981567383,
+      "xyz": [
+        119.20289741450627,
+        11.348654105368544,
+        224.0458671075993
+      ]
+    },
+    {
+      "id": "m02.jade.short-bore.wall-l.19",
+      "atM": 168.49520355816858,
+      "toM": 168.7151711868346,
+      "dir": 1,
+      "toI": 0.6883940100669861,
+      "xyz": [
+        119.42116882913399,
+        11.324027374816247,
+        224.03437172488856
+      ]
+    },
+    {
+      "id": "m02.jade.short-bore.wall-l.18",
+      "atM": 168.9351388155006,
+      "toM": 169.15510644416662,
+      "dir": 1,
+      "toI": 0.6459667086601257,
+      "xyz": [
+        119.85604638014011,
+        11.274374471864562,
+        223.99084022710468
+      ]
+    },
+    {
+      "id": "m02.jade.short-bore.wall-l.17",
+      "atM": 169.37507407283263,
+      "toM": 169.59504170149864,
+      "dir": 1,
+      "toI": 0.6128862500190735,
+      "xyz": [
+        120.28724700477261,
+        11.22421013470466,
+        223.91991596361584
+      ]
+    },
+    {
+      "id": "m02.jade.short-bore.wall-l.16",
+      "atM": 169.81500933016468,
+      "toM": 170.0349769588307,
+      "dir": 1,
+      "toI": 0.5962489247322083,
+      "xyz": [
+        120.71301814851921,
+        11.173556509987648,
+        223.82176141849354
+      ]
+    },
+    {
+      "id": "m02.jade.short-bore.wall-l.15",
+      "atM": 170.2549445874967,
+      "toM": 170.47491221616272,
+      "dir": 1,
+      "toI": 0.5841110944747925,
+      "xyz": [
+        121.13162440351913,
+        11.122431087133714,
+        223.69671981663004
+      ]
+    },
+    {
+      "id": "m02.jade.short-bore.wall-l.14",
+      "atM": 170.69487984482873,
+      "toM": 170.91484747349475,
+      "dir": 1,
+      "toI": 0.5792841911315918,
+      "xyz": [
+        121.54136744461992,
+        11.070846041631134,
+        223.54529776002488
+      ]
+    },
+    {
+      "id": "m02.jade.short-bore.wall-l.13",
+      "atM": 170.91484747349475,
+      "toM": 171.13481510216076,
+      "dir": 1,
+      "toI": 0.6364307999610901,
+      "xyz": [
+        121.74239828365458,
+        11.044883450059709,
+        223.4598922123288
+      ]
+    },
+    {
+      "id": "m02.jade.short-bore.wall-l.12",
+      "atM": 171.3547827308268,
+      "toM": 171.5747503594928,
+      "dir": 1,
+      "toI": 0.6207584738731384,
+      "xyz": [
+        122.13577689957967,
+        10.99261974212099,
+        223.27015813809587
+      ]
+    },
+    {
+      "id": "m02.jade.short-bore.wall-l.11",
+      "atM": 171.79471798815882,
+      "toM": 172.01468561682483,
+      "dir": 1,
+      "toI": 0.6035284996032715,
+      "xyz": [
+        122.51629313402961,
+        10.93990258445405,
+        223.05589276262194
+      ]
+    },
+    {
+      "id": "m02.jade.short-bore.wall-l.10",
+      "atM": 172.23465324549085,
+      "toM": 172.45462087415686,
+      "dir": 1,
+      "toI": 0.5846555233001709,
+      "xyz": [
+        122.88245071269975,
+        10.886727302258048,
+        222.81802487505044
+      ]
+    },
+    {
+      "id": "m02.jade.short-bore.wall-l.9",
+      "atM": 172.67458850282287,
+      "toM": 172.89455613148888,
+      "dir": 1,
+      "toI": 0.5607483386993408,
+      "xyz": [
+        123.23282443060883,
+        10.833085052235107,
+        222.55756303212837
+      ]
+    },
+    {
+      "id": "m02.jade.short-bore.wall-l.8",
+      "atM": 173.11452376015492,
+      "toM": 173.33449138882094,
+      "dir": 1,
+      "toI": 0.5442211627960205,
+      "xyz": [
+        123.56605302570584,
+        10.778964709171584,
+        222.27558672654655
+      ]
+    },
+    {
+      "id": "m02.jade.short-bore.wall-l.7",
+      "atM": 173.55445901748698,
+      "toM": 173.774426646153,
+      "dir": 1,
+      "toI": 0.5208635926246643,
+      "xyz": [
+        123.88083309723719,
+        10.724354941541804,
+        221.9732428562091
+      ]
+    },
+    {
+      "id": "m02.jade.short-bore.wall-l.6",
+      "atM": 173.774426646153,
+      "toM": 173.994394274819,
+      "dir": 1,
+      "toI": 0.5824233889579773,
+      "xyz": [
+        124.03091483528553,
+        10.69686303275306,
+        221.81480757456055
+      ]
+    },
+    {
+      "id": "m02.jade.short-bore.wall-l.5",
+      "atM": 174.214361903485,
+      "toM": 174.43432953215103,
+      "dir": 1,
+      "toI": 0.5421263575553894,
+      "xyz": [
+        124.31571282428477,
+        10.641499656837329,
+        221.4841940385358
+      ]
+    },
+    {
+      "id": "m02.jade.short-bore.wall-l.4",
+      "atM": 174.65429716081704,
+      "toM": 174.87426478948305,
+      "dir": 1,
+      "toI": 0.5089288949966431,
+      "xyz": [
+        124.5790726649153,
+        10.58562518641193,
+        221.13634426658163
+      ]
+    },
+    {
+      "id": "m02.jade.short-bore.wall-l.3",
+      "atM": 175.09423241814906,
+      "toM": 175.31420004681507,
+      "dir": 1,
+      "toI": 0.47002604603767395,
+      "xyz": [
+        124.81991373536225,
+        10.529237877546151,
+        220.77261727111082
+      ]
+    },
+    {
+      "id": "m02.jade.short-bore.wall-l.2",
+      "atM": 175.53416767548111,
+      "toM": 175.75413530414713,
+      "dir": 1,
+      "toI": 0.44065773487091064,
+      "xyz": [
+        125.0372287696639,
+        10.472343257096554,
+        220.3944418771685
+      ]
+    },
+    {
+      "id": "m02.jade.short-bore.wall-l.1",
+      "atM": 175.9741029328131,
+      "toM": 176.19407056147912,
+      "dir": 1,
+      "toI": 0.41675055027008057,
+      "xyz": [
+        125.23010217900129,
+        10.414954256529311,
+        220.0033098281392
+      ]
+    },
+    {
+      "id": "m02.jade.short-bore.wall-l.0",
+      "atM": 176.41403819014516,
+      "toM": 176.63400581881118,
+      "dir": 1,
+      "toI": 0.40345311164855957,
+      "xyz": [
+        125.39772435413829,
+        10.357092517629725,
+        219.60077535425026
+      ]
+    }
+  ],
+  "withheldRailNegative": {
+    "proved": false,
+    "checks": 0,
+    "missing": 0,
+    "errorM": 0,
+    "reason": "STALE_OR_FOREIGN_STEEL"
+  }
+}

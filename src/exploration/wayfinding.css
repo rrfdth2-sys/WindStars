@@ -1,0 +1,324 @@
+#map:focus-visible,
+.way-dialog button:focus-visible {
+  outline: 3px solid #ffdf9e;
+  outline-offset: 2px;
+}
+#map .map-caption {
+  position: absolute;
+  bottom: -10px;
+  color: #fff3d3;
+  background: #172d42;
+  padding: 2px 9px;
+  border: 1px solid #e4c994;
+  border-radius: 12px;
+  font: 600 12px/1.35 sans-serif;
+  white-space: nowrap;
+  pointer-events: none;
+}
+#radar {
+  width: 96%;
+  height: 96%;
+}
+#way-hud {
+  position: absolute;
+  top: 178px;
+  left: max(16px, env(safe-area-inset-left));
+  width: min(315px, 62vw);
+  padding: 8px 11px 9px;
+  border: 1px solid #b4c6d34f;
+  border-left: 3px solid var(--way-accent, #ffcf83);
+  border-radius: 8px;
+  background: #152638e8;
+  font:
+    12px/1.36 system-ui,
+    sans-serif;
+  color: #dbe6ee;
+  pointer-events: none;
+  z-index: 1;
+}
+#way-hud[hidden] {
+  display: none;
+}
+#way-hud > :first-child {
+  color: var(--way-accent, #ffcf83);
+  font-weight: 600;
+}
+#way-hud strong {
+  display: block;
+  color: #fff7e9;
+  font-size: 14px;
+  margin: 3px 0;
+}
+#way-hud > :last-child {
+  color: #c3cfdb;
+  font-size: 11px;
+}
+#way-hud[data-state="arrived"] {
+  border-left-color: #a3e8af;
+}
+#wayControls:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 7px;
+}
+#wayControls button,
+.way-dialog #layerNav button {
+  min-height: 44px;
+  font:
+    600 13px/1.2 system-ui,
+    sans-serif;
+  padding: 0 10px;
+  touch-action: manipulation;
+}
+#wayControls button[aria-pressed="true"] {
+  background: #f4d39d;
+  color: #263447;
+  border-color: #ffecc2;
+}
+#wayControls button:disabled {
+  opacity: 0.45;
+}
+dialog.way-dialog {
+  width: min(96vw, 850px);
+  max-height: calc(100dvh - 12px);
+}
+.way-dialog #close {
+  min-width: 44px;
+  min-height: 44px;
+}
+.way-dialog #title {
+  padding-right: 52px;
+}
+#wayTop {
+  grid-column: 1/-1;
+  margin: 0;
+  color: #efd8b0;
+  font:
+    13px/1.45 system-ui,
+    sans-serif;
+}
+#wayDetails {
+  min-height: 3.8em;
+  margin: 0;
+  grid-column: 1/-1;
+  font:
+    13px/1.38 system-ui,
+    sans-serif;
+  color: #dbe6ed;
+}
+#wayDetails strong {
+  font-size: 14px;
+  color: #ffe2a5;
+}
+#wayList {
+  display: grid;
+  gap: 5px;
+  align-content: start;
+  min-width: 0;
+  padding: 2px;
+  max-height: min(43dvh, 370px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+}
+#wayList h3 {
+  margin: 2px 0 3px;
+  font:
+    600 12px system-ui,
+    sans-serif;
+  color: #d0d8df;
+}
+#wayList button {
+  display: grid;
+  grid-template-columns: 29px 1fr;
+  gap: 8px;
+  text-align: left;
+  min-height: 48px;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  margin: 0;
+  padding: 6px 8px;
+  font:
+    600 14px/1.28 system-ui,
+    sans-serif;
+  background: #1b3043;
+  border-color: #95aec25a;
+  border-radius: 9px;
+}
+#wayList button[aria-pressed="true"] {
+  outline: 2px solid #eac082;
+  outline-offset: -2px;
+  background: #304458;
+}
+#wayList button:hover {
+  background: #2d4559;
+}
+#wayList .way-code {
+  display: grid;
+  place-items: center;
+  min-height: 25px;
+  text-align: center;
+  background: #101f31;
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  font-size: 14px;
+}
+#wayList small {
+  display: block;
+  font:
+    11px/1.3 system-ui,
+    sans-serif;
+  letter-spacing: 0;
+  color: #d1dde4;
+  margin-top: 2px;
+}
+#wayList details {
+  color: #cfd9df;
+}
+#wayList summary {
+  padding: 8px 6px;
+  min-height: 44px;
+  align-content: center;
+  cursor: pointer;
+  font:
+    12px system-ui,
+    sans-serif;
+}
+#wayList details button {
+  margin: 4px 0;
+}
+#wayLegend {
+  grid-column: 1/-1;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  font:
+    11px system-ui,
+    sans-serif;
+  margin: 0;
+}
+#wayLegend span {
+  white-space: nowrap;
+}
+#atlas[data-navigation] {
+  width: min(100%, 52dvh);
+  justify-self: center;
+  margin: 0 auto;
+}
+@media (pointer: coarse), (max-width: 940px) {
+  #way-hud {
+    top: 120px;
+    left: 14px;
+    width: min(260px, 55vw);
+  }
+}
+@media (max-width: 600px) {
+  #way-hud {
+    top: 158px;
+    width: min(250px, 66vw);
+  }
+  #atlas[data-navigation] {
+    width: min(100%, 43dvh);
+  }
+  #wayList {
+    max-height: none;
+    overflow: visible;
+    margin: 8px 0;
+  }
+  #wayTop,
+  #wayDetails {
+    margin: 7px 0;
+  }
+  #wayLegend {
+    margin-top: 8px;
+  }
+  dialog.way-dialog {
+    padding: 15px 12px;
+  }
+}
+@media (orientation: landscape) and (max-height: 465px) {
+  dialog.way-dialog {
+    padding: 8px 16px;
+  }
+  .way-dialog #title {
+    margin: 0 0 4px;
+  }
+  .way-dialog #layerNav:not([hidden]) {
+    margin-bottom: 6px;
+  }
+  .way-dialog #journey[data-navigation]:not([hidden]) {
+    display: grid;
+    grid-template-columns: minmax(130px, 0.8fr) 1.2fr;
+    align-items: start;
+    gap: 4px 14px;
+  }
+  .way-dialog #atlas[data-navigation] {
+    grid-row: auto;
+    width: min(100%, 51dvh);
+  }
+  #wayDetails {
+    min-height: auto;
+    grid-column: 1/-1;
+  }
+  #wayTop {
+    font-size: 12px;
+  }
+}
+@media (min-width: 730px) {
+  .way-dialog #journey[data-navigation] #atlas {
+    grid-row: 2;
+    grid-column: 1;
+  }
+  .way-dialog #wayList {
+    grid-row: 2;
+    grid-column: 2;
+  }
+  .way-dialog #journey #wayDetails,
+  .way-dialog #journey #wayLegend {
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 480px) {
+  #map {
+    width: 104px;
+    height: 104px;
+  }
+  .left .region {
+    top: 111px;
+  }
+  #way-hud {
+    top: 148px;
+  }
+}
+#wayFooter {
+  grid-column: 1/-1;
+  display: flex;
+  justify-content: flex-end;
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  background: linear-gradient(0deg, #182e49 72%, #182e49ea);
+}
+#journey #wayReturn {
+  width: auto;
+  min-height: 44px;
+  margin: 2px 0 1px;
+  padding: 6px 14px;
+  font:
+    600 13px system-ui,
+    sans-serif;
+  touch-action: manipulation;
+}
+@media (min-width: 730px) {
+  #wayFooter {
+    position: static;
+    background: none;
+  }
+}
+@media (max-width: 480px) {
+  #way-hud {
+    top: 168px;
+  }
+}

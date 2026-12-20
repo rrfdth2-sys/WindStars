@@ -1,0 +1,47 @@
+{
+  "worldId": "windstars",
+  "protocolVersion": 1,
+  "packId": "windstars.cloud-harbor",
+  "version": "0.3.2",
+  "name": "云渡星台",
+  "releaseNotes": "新增暮云台，晨曦星核的进度保留。",
+  "requiresCore": ">=0.3.0 <0.4.0",
+  "requires": [
+    {
+      "packId": "windstars.base",
+      "versionRange": "^0.3.0"
+    }
+  ],
+  "conflicts": [],
+  "overrides": [],
+  "saveMigration": {
+    "mode": "additive",
+    "id": "windstars.cloud-harbor.v1"
+  },
+  "regions": [
+    {
+      "id": "windstars.cloud-harbor.dawn",
+      "entryId": "windstars.cloud-harbor.dawn.entry",
+      "layer": "L+2",
+      "data": "regions/dawn.json"
+    },
+    {
+      "id": "windstars.cloud-harbor.dusk",
+      "entryId": "windstars.cloud-harbor.dusk.entry",
+      "layer": "L+2",
+      "data": "regions/dusk.json"
+    }
+  ],
+  "files": [
+    {
+      "path": "regions/dawn.json",
+      "bytes": 171,
+      "sha256": "a720ca58934a7e35b9b6ae5376ca78536571e6cf3b817cf0936b87a21d6defa8"
+    },
+    {
+      "path": "regions/dusk.json",
+      "bytes": 172,
+      "sha256": "7d93b030cbc75f55659c68ff9efd991fe067ae3c3075a40d996d031e9eb3213b"
+    }
+  ]
+}

@@ -1,0 +1,154 @@
+{
+  "schema": "windstars.u01.world-joint/1",
+  "runtime": "e6de9817638563d9a987aa0d70485cc9894b51e9",
+  "tree": "73378a4e3efebdcb5418e2389383bc7a35cd1d22",
+  "entry": "offline production index.html, no DEV overrides, dual services and separate U01 storage. No signature or Android build.",
+  "rollback": "Reopen the prior independent build. No migration or installation performed. To drop incremental art, revert B before A on the joint branch, rerun scope and affected render gates.",
+  "ancestry": [
+    [
+      "Creekwind production water / same-bank alignment",
+      "f4ba643d6a8d4dd2b92147e27fca481008488299"
+    ],
+    [
+      "Field: three existing exterior cottages, court, touch atlas, S4 contact",
+      "36badbb09e8de6ab6222442a4f39cdf202f404ab"
+    ],
+    [
+      "Field + 13 dry shoulders",
+      "6965ad94cb706f301705201e1b56b5284c541cb5"
+    ],
+    [
+      "Two-service production control",
+      "7a10d4b1704a085a4f12cbe733dbd2eb080f2232"
+    ]
+  ],
+  "increments": [
+    {
+      "batch": "A",
+      "commit": "4521c901e496ad24afb22b200f51a3a06fa78d3a",
+      "from": "5c23a0c275edd690ad60e1797949914a6cc9e8e6",
+      "historicalProof": "6b7f462d3ae219b80f43902dfea62cd22fecee80",
+      "check": "rock.json"
+    },
+    {
+      "batch": "B",
+      "commit": "480c8fee36845c767ec104595b67c0a0646fb086",
+      "from": "23c7965edce595eba26f7b9545bfcb887c425ac7",
+      "historicalProof": "46cca7daf4695d20056458b9da4c80bfd810d7ca",
+      "check": "roots.json"
+    }
+  ],
+  "exactMatches": [
+    {
+      "ref": "d36caa63f2dabc56f87c0a53431d7b53f608d5cc",
+      "unchangedGitBlobs": {
+        "src/cartography/tidal-finish.ts": "750bd71a78029eaed9849ecc9f3ab57bc906127b",
+        "src/exploration/wayfinding.css": "d6f86f11455cb235c28173ff007b496ecb9402e0"
+      }
+    },
+    {
+      "ref": "588a04de8e4e3eb036875d8d7c317fb4d983b8e7",
+      "unchangedGitBlobs": {
+        "src/water/contact-profile.ts": "89d03dd464f29e11dbbc48d062177ed1c973b8ea",
+        "src/water/interaction.ts": "dec0d04cd98384ec382f370a8c4e87e0c786e843",
+        "studio/forge/water-review.ts": "91af6197666025cc5e67a711f7c5c088bc5a99f8"
+      }
+    },
+    {
+      "ref": "a3756ecab6f923fe74ebdaa2980819c021601ce6",
+      "unchangedGitBlobs": {
+        "src/cartography/atlas-catalog.ts": "2ffea51dcf9ce8fd1344ef94c671c33616e4939d",
+        "src/cartography/atlas-directory.ts": "4c0de15cb43f5c8cb380fc6e98e066fddf3e4891",
+        "src/cartography/atlas-host.ts": "7e095c2e18dda1d2ff8054fb8df35358d3f64511",
+        "src/cartography/atlas-ink.ts": "d2a780c40002e9392189c194df0b997fd8916384",
+        "src/cartography/ground-trace.ts": "d816eeee46f16589d6a84f9b46f77763f4d6a277",
+        "src/exploration/chart.css": "d4eb4b84dd54d7911d74f6e5a5bcdf30d77466b6",
+        "src/exploration/wayfinding-menu.ts": "eb4529748700ce0098c2bc9ba2029b2cb78a629c",
+        "studio/forge/compile.ts": "a4661f87cdf6d5322c5a0519e1f26e1671a50a5e"
+      }
+    },
+    {
+      "ref": "c98da85168ed543c4e700b64fe7124478e97cb35",
+      "unchangedGitBlobs": {
+        "studio/forge/rural-court.json": "81ae60a5335ad2865d41eb2a795f47cf5a8362b3",
+        "studio/forge/rural-court.ts": "726ea4e24edf7e43f3711bc99c1d70959455a5bd",
+        "studio/forge/rustic-fronts.ts": "5b515679e1f8fc1e36a6f8583be42ce346b79590"
+      }
+    },
+    {
+      "ref": "f4ba643d6a8d4dd2b92147e27fca481008488299",
+      "unchangedGitBlobs": {
+        "src/cartography/water/map.ts": "485d24dde5558a5345368f982f9c2b07a51a5fdb"
+      }
+    }
+  ],
+  "preservation": {
+    "base": "6965ad94cb706f301705201e1b56b5284c541cb5",
+    "unchangedFiles": [
+      "src/game.ts",
+      "src/core/installed-build.ts",
+      "src/cartography/excavation.ts",
+      "src/world/caverns.ts",
+      "src/cartography/dry-nooks.ts",
+      "src/exploration/wayfinding.ts",
+      "src/resources/e10b-approved.json"
+    ],
+    "C06": [
+      "a560ffce1c000a76abc3cde1420c6fc8b9aa87a7",
+      "751c45c1d0cbb4a54691bd21b7b76933bdc519f6",
+      "b95bdfeecf25a33f6e7f892c2fee703016973587"
+    ],
+    "S6B": [
+      "eebd6057ed675b646b7347c18531a22406030ff5",
+      "d36caa63f2dabc56f87c0a53431d7b53f608d5cc",
+      "8748a2dddb4e2909d05f68ed8250b77d7e5e4d33"
+    ],
+    "scope": "Later versions in 6965ad9 retained, NOT identical to all historic commits. Keep newer rail input and map host, not historical main.ts or map.ts."
+  },
+  "independentCandidates": [
+    {
+      "scope": "W14 / W12–13 R2",
+      "commits": [
+        "dab33510dabc86a428c83e8cf3f28be8ceff74a6",
+        "4a2c9f512975587e32d1212ccca1da149722edc9"
+      ],
+      "why": "Isolated lake/short ravine look only. No separate W14 release license verified. R2 flora candidate not admitted. Existing S4 contact/field preserved."
+    },
+    {
+      "scope": "F06 / F07",
+      "commits": [
+        "54ab64cf6381081157f432ff4714d8941df0900b",
+        "3fb4e2d886461f02ca77559f4eba2f298baa86ec"
+      ],
+      "why": "Near-only region scheduler not adopted. Retain native stop miss and no measured phone improvement."
+    },
+    {
+      "scope": "F08",
+      "commits": [
+        "c023b4f972190b95c0d0b71bb47fa9cd5c90d9ea",
+        "df118f79f5494dcba2b6d022409180a5efc84602"
+      ],
+      "why": "Image leases tested in separate two-dwelling near-loader, not this 5-house fixture. No automatic promotion."
+    },
+    {
+      "scope": "Other HOLD",
+      "why": "41 existing private files (38+3), operational irrigation, live mill drive, loaded lifts, unverified regional rails, B25 signature and device gates. No six-element or snow expansion."
+    }
+  ],
+  "evidence": {
+    "scope": "scope.json",
+    "web": "web.receipt.json",
+    "creekwind": "creekwind.json",
+    "jadeFirstAttempt": "jade-r1.json",
+    "jadeFirstFailure": "Reaching pedestrian target [165.3022,202.38] missed 25s real deadline; last point [164.61879,8.23341,202.3692] grounded, original player collider active. Not proof of obstruction or pass.",
+    "browser": "Chromium / SwiftShader. No device extrapolation.",
+    "status": "PASS scoped A/B U01 production Web only. Separate restored positions; not a single playthrough or two complete station journeys. Mobile and release gates remain HOLD.",
+    "observer": "b88cbdda79b3aacbd6d5e24b5e4b2d23e29b483d",
+    "jadeRetry": "jade-r2.json",
+    "jadeRetestScope": "Original Web. Initial touch deadline missed, second run reached real movement and atlas with synthetic v2 slots unchanged. Final stationary screenshot unavailable; chart image recorded.",
+    "player": "joint-player.json"
+  },
+  "android": "NOT RUN",
+  "signing": "NOT RUN",
+  "admission": "HOLD"
+}

@@ -1,0 +1,319 @@
+{
+  "schema": "windstars.m02.silver-west.production.v1",
+  "status": "PASS_DRY_ISOLATED_PRODUCTION_WEB",
+  "source": "ede800a7057dad83c6828f2f397dfd8670278266",
+  "harness": "06b459aaa735fcb14fcf7b2cd236e26a3b17ca86",
+  "geometry": "50164718c9b13acd39614ad399772931c0b3cfb1aeedf643fff02146172bc952",
+  "forge": "706ea3f24600925ce863d066e18f283eb39107e0",
+  "browser": "158.0.8127.0",
+  "web": {
+    "files": 84,
+    "bytes": 21276914,
+    "sha256": "a19cf8e6f13a81d07c3f4a2ec160fbb9883f1ffaadae6afe56805143159f4884"
+  },
+  "field": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+  "sameVehicle": "m02.north-ring.cart",
+  "physicalInstalledM": 15.1177828459541,
+  "capId": "m02.trunk.silver.foothill-west.01.closed-southwest",
+  "closedPocketExitDenied": true,
+  "stages": {
+    "board": {
+      "s": 18.71778,
+      "v": 0,
+      "station": "m02.silver-foothills.foot",
+      "p": [
+        -39.14504,
+        5.99268,
+        -69.74152
+      ],
+      "cart": [
+        -37.94703,
+        5.4805,
+        -68.10771
+      ],
+      "phase": "walk",
+      "ground": true,
+      "body": true,
+      "blocker": null,
+      "silver": {
+        "admitted": true,
+        "oldTerminalRetained": false,
+        "native": [
+          {
+            "proved": true,
+            "checks": 16,
+            "missing": 0,
+            "errorM": 0.00018793845176695578,
+            "filledFlange": 0,
+            "reason": "OK"
+          }
+        ],
+        "windows": [
+          {
+            "forward": 0,
+            "reverse": 0
+          }
+        ],
+        "internalSeams": [
+          15.1177828459541
+        ],
+        "shift": 15.1177828459541,
+        "cap": 1.75,
+        "nativeStop": [
+          -53.72072144234641,
+          7.2805,
+          -58.251211036501964
+        ],
+        "bearings": 16,
+        "wheels": 0,
+        "innerPhysical": true,
+        "farPhysical": true,
+        "contact": null,
+        "externalPort": "CLOSED"
+      }
+    },
+    "endStop": {
+      "s": 2.06967,
+      "v": 0,
+      "station": "",
+      "p": [
+        -52.02295,
+        8.07142,
+        -59.3121
+      ],
+      "cart": [
+        -51.97581,
+        7.05786,
+        -59.34155
+      ],
+      "phase": "ride",
+      "ground": true,
+      "body": false,
+      "blocker": "m02.silver-west.true-end-buffer",
+      "silver": {
+        "admitted": true,
+        "oldTerminalRetained": false,
+        "native": [
+          {
+            "proved": true,
+            "checks": 16,
+            "missing": 0,
+            "errorM": 0.00018793845176695578,
+            "filledFlange": 0,
+            "reason": "OK"
+          }
+        ],
+        "windows": [
+          {
+            "forward": 0,
+            "reverse": 441
+          }
+        ],
+        "internalSeams": [
+          15.1177828459541
+        ],
+        "shift": 15.1177828459541,
+        "cap": 1.75,
+        "nativeStop": [
+          -53.72072144234641,
+          7.2805,
+          -58.251211036501964
+        ],
+        "bearings": 16,
+        "wheels": 6388,
+        "innerPhysical": true,
+        "farPhysical": true,
+        "nativeObstruction": "m02.silver-west.true-end-buffer",
+        "contact": {
+          "name": "m02.trunk.silver.foothill-west.01.closed-southwest",
+          "at": [
+            0,
+            0,
+            0
+          ],
+          "type": 6,
+          "scope": "native-car-shell",
+          "lookahead": [
+            2.0696683059203407,
+            1.75
+          ]
+        },
+        "externalPort": "CLOSED"
+      }
+    },
+    "returnStop": {
+      "s": 18.71778,
+      "v": 0,
+      "station": "m02.silver-foothills.foot",
+      "p": [
+        -38.09968,
+        6.4795,
+        -68.01232
+      ],
+      "cart": [
+        -37.94703,
+        5.4805,
+        -68.10771
+      ],
+      "phase": "ride",
+      "ground": true,
+      "body": false,
+      "blocker": null,
+      "silver": {
+        "admitted": true,
+        "oldTerminalRetained": false,
+        "native": [
+          {
+            "proved": true,
+            "checks": 16,
+            "missing": 0,
+            "errorM": 0.00018793845176695578,
+            "filledFlange": 0,
+            "reason": "OK"
+          }
+        ],
+        "windows": [
+          {
+            "forward": 460,
+            "reverse": 441
+          }
+        ],
+        "internalSeams": [
+          15.1177828459541
+        ],
+        "shift": 15.1177828459541,
+        "cap": 1.75,
+        "nativeStop": [
+          -53.72072144234641,
+          7.2805,
+          -58.251211036501964
+        ],
+        "bearings": 16,
+        "wheels": 12126,
+        "innerPhysical": true,
+        "farPhysical": true,
+        "nativeObstruction": "m02.silver-west.true-end-buffer",
+        "contact": {
+          "name": "m02.trunk.silver.foothill-west.01.closed-southwest",
+          "at": [
+            0,
+            0,
+            0
+          ],
+          "type": 6,
+          "scope": "native-car-shell",
+          "lookahead": [
+            2.0696683059203407,
+            1.75
+          ]
+        },
+        "externalPort": "CLOSED"
+      }
+    },
+    "landed": {
+      "s": 18.71778,
+      "v": 0,
+      "station": "m02.silver-foothills.foot",
+      "p": [
+        -39.01746,
+        5.9926,
+        -69.82077
+      ],
+      "cart": [
+        -37.94703,
+        5.4805,
+        -68.10771
+      ],
+      "phase": "walk",
+      "ground": true,
+      "body": true,
+      "blocker": null,
+      "silver": {
+        "admitted": true,
+        "oldTerminalRetained": false,
+        "native": [
+          {
+            "proved": true,
+            "checks": 16,
+            "missing": 0,
+            "errorM": 0.00018793845176695578,
+            "filledFlange": 0,
+            "reason": "OK"
+          }
+        ],
+        "windows": [
+          {
+            "forward": 460,
+            "reverse": 441
+          }
+        ],
+        "internalSeams": [
+          15.1177828459541
+        ],
+        "shift": 15.1177828459541,
+        "cap": 1.75,
+        "nativeStop": [
+          -53.72072144234641,
+          7.2805,
+          -58.251211036501964
+        ],
+        "bearings": 16,
+        "wheels": 12126,
+        "innerPhysical": true,
+        "farPhysical": true,
+        "nativeObstruction": "m02.silver-west.true-end-buffer",
+        "contact": {
+          "name": "m02.trunk.silver.foothill-west.01.closed-southwest",
+          "at": [
+            0,
+            0,
+            0
+          ],
+          "type": 6,
+          "scope": "native-car-shell",
+          "lookahead": [
+            2.0696683059203407,
+            1.75
+          ]
+        },
+        "externalPort": "CLOSED"
+      }
+    }
+  },
+  "publishedOldServiceMUnchanged": 323.766319423751,
+  "otherCartsHeld": 4,
+  "oldSlots": {
+    "unchanged": 6,
+    "privateWrites": 8,
+    "copyStars": 2,
+    "versionRequests": 0
+  },
+  "protectionPins": {
+    "west": "8b1d6f210044e50b3dde0d760ab8f803b54a84dc8e8ab0c0c712d799d07d1645",
+    "oldJade": "86fd3ed444e27c5d9d36268a3f5f31801be7600c9569ed321f056aeb6d4a1e6f",
+    "shore": "222af4fc92f76118035f803101399f753f8027de23ed5b6ad792698829648d30",
+    "north": "92c9043d61ef9141adb4564663e950c76df0d808a924a0c698ba2b64161b4e44",
+    "foot": "7ceaf3d76d6ee5c38d43e3368118c01aaafb33904fef0b52d1196a3ca034b7bd",
+    "closed": "m02.jade-west-return.future-west"
+  },
+  "negativeReceipts": [
+    "checks/u01/g-silver-foothill-west-first-frame.hold.json",
+    "checks/u01/g-silver-foothill-west-early-cap.hold.json"
+  ],
+  "oldWitnessPlan": "11 template floor seams still query actual old world poses; false probe at local12.76125161726825 corrected to cumulative27.87903446322235 only in west build",
+  "rawResultSHA256": "9840720eec4137dac3548d29d70915591b5f4403887445875a4972cda27c3906",
+  "trace": {
+    "samples": 1280,
+    "sha256": "0de5d699592398dd990ad38f366fa1b46562ceec7de22271d3906435dab2430b",
+    "otherCartsHeld": 4
+  },
+  "screenshots": {
+    "exit": "923f100e3e67368f15a1cd1e8114d3ccb0ded7d36620fc218c01fa9bd03304b2"
+  },
+  "newStations": 0,
+  "eastCandidateMounted": false,
+  "publicReleased": false,
+  "android": "NOT RUN",
+  "signing": "NOT RUN",
+  "weather": "NOT RUN"
+}

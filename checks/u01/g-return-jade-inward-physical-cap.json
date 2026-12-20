@@ -1,0 +1,45 @@
+{
+  "state": "Actual inward closure positive, combined reverse+lift+other mouth pending",
+  "geometry": {
+    "next": "f6bfd3818f3ea17cdb99d99add4af143acc83b577d5aa2bbc4c17303423c93ee",
+    "inner": "a7154a9c5c9b8e0075c942a1aebbf56350ce9782d5d38b03fcf6865e3292f6af",
+    "terrain": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+    "route": "01af9ed62078c029e11bfd8a07ad72c369e1d1c43675b3fe5d9fff90faa91c0f",
+    "earthwork": "608833946ec505734f42bc4bec630bf36076318c0095e8411c67459154be0c6f",
+    "web": "6529ee53fed347f28427a70223dc0ef17da8801fb25e46be013ee668570b339f",
+    "files": 87,
+    "bytes": 25611438
+  },
+  "buildManifest": "4d8d9aa5b8eefb766661cdf7bd7d2756d6b7e327751c8c3d23518ca7d613bd2f",
+  "physicalJade": {
+    "mouthM": 5.2,
+    "stationaryCartM": 2.44888,
+    "velocityMps": 0,
+    "wheelPathCrossings": {
+      "in": 91,
+      "out": 0
+    },
+    "markerXYZ": [
+      133.24982,
+      8.65215,
+      203.64382
+    ],
+    "collider": {
+      "name": "m02.return.jade-mouth.new-closed-stop",
+      "at": [
+        131.1071014404297,
+        9.375303268432617,
+        204.21917724609375
+      ],
+      "type": 1
+    },
+    "controller": "m02.jade-west-return",
+    "revision": 1,
+    "liftID": "m02.meadow-jade.loaded.cart",
+    "oldCap": false,
+    "newCap": true
+  },
+  "test": "Old reverse harness prematurely rejected the exact new cap before the positive opposite touch ran. Fixed only to recognize that identified cap, live bounds and zero speed. Exact production bytes unchanged. No other obstacle qualifies.",
+  "nativeAndroid": "NOT RUN",
+  "public": false
+}

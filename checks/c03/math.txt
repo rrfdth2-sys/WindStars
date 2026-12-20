@@ -1,0 +1,27 @@
+✔ 滑翔稳态：空速和滑翔比接近配置 (40.156195ms)
+✔ 俯冲加速，拉起不会凭空增加能量 (3.280001ms)
+✔ 持续抬头会失速下沉，且数值稳定 (48.128294ms)
+✔ 右转向 +X，坡度受限 (1.116876ms)
+✔ 上升气流使滑翔爬升 (3.09144ms)
+✔ 飞行：达到巡航速度，松手后平滑减速 (13.708182ms)
+✔ 帧率无关：30Hz 与 120Hz 结果接近 (13.103209ms)
+✔ 浮力：高处入水后稳定漂浮在设定浸没深度 (17.311488ms)
+✔ 游泳：稳态速度、下潜、上浮不飞出水面 (44.310461ms)
+✔ 水流带动角色 (10.511814ms)
+✔ 碰撞反馈清除撞墙速度；触地退出滑翔 (3.671922ms)
+✔ 离地过近或在地面时不接管 (1.779609ms)
+✔ 异常输入不产生 NaN (11.990847ms)
+✔ 风场：区域外无影响，边缘平滑 (2.279442ms)
+✔ ground cannot fly without an explicit launch (3.549292ms)
+✔ nonfinite wind/current and invalid config (5.327963ms)
+✔ reset clears motion and animation; no commit crash (2.388181ms)
+✔ invalid water current stays finite (0.930301ms)
+✔ host explicit mode does not replace energy and ability authority (4.473393ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 252.024581

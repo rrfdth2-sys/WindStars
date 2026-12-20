@@ -1,0 +1,53 @@
+{
+  "scope": "TARGETED EXACT NATIVE AXLE PROOF; INDEPENDENT ENGINEERING ONLY",
+  "source": {
+    "commit": "ce53dc714832a6cf16cb70e15ac555f81955bb71",
+    "path": "studio/examples/m02/jade-s43-return-north-ridge-head-weld.candidate.json",
+    "sha256": "97497b3e65de73a3797a95454e6a8037ae0c842bdd87454da9b9ae785a50e0dd"
+  },
+  "negative": "2b60a767b3903bbf2bbdd972880cd8656b51c67e:checks/u01/g-north-first-assembly-occupied-touch-hold.json",
+  "weld": "Two original-owner continuous real steel heads replace only Region ridge-prefix's 24 source shards. All rail centerlines, axes, read margins, terrain and drivetrain stay fixed.",
+  "sharedNativeReference": {
+    "origin": [
+      238,
+      17,
+      147
+    ],
+    "owners": [
+      "m02.mid-ridge-east.head.20.-0.53",
+      "m02.mid-ridge-east.head.20.0.53",
+      "m02.north.return.ridge-prefix.head.welded.left",
+      "m02.north.return.ridge-prefix.head.welded.right"
+    ],
+    "notOneMergedCrossBoundaryCollider": true,
+    "rendererStillUsesSameExactWorldVertices": true
+  },
+  "after": {
+    "original": {
+      "delta": 0,
+      "axle": -0.78,
+      "side": -0.53,
+      "railM": 19.588853283804443,
+      "edge": "m02.north.return.ridge-prefix.e2",
+      "origin": [
+        242.72442822881445,
+        18.01490174822941,
+        146.14175437780492
+      ],
+      "head": "m02.north.return.ridge-prefix.head.welded.left",
+      "gap": 0.17400062084197998,
+      "normalY": 0.993690013885498,
+      "accepted": true
+    },
+    "passedComparedIdenticalAxleRays": 52,
+    "fiveNativeSectionsAfterClosureState": true,
+    "bothRealExteriorCapsRetained": true,
+    "rawNativeLogSHA256": "d2fb34f13504ded3c01751698a786f7ddba796dc248b0843458606511eb1b09d"
+  },
+  "dryBrowser": "Separate occupied exact production replay in progress",
+  "publicLinks": 0,
+  "unapprovedNorthOrEastExtensions": false,
+  "rain": "NOT RUN",
+  "android": "NOT RUN",
+  "signing": "NOT RUN"
+}

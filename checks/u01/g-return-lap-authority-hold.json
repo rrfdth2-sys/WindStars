@@ -1,0 +1,63 @@
+{
+  "result": "HOLD actual 331m world return; isolated readiness gate compiles and denies without authoritative releases",
+  "actual": {
+    "status": "HOLD",
+    "reasons": [
+      "NATIVE_BOUNDARY_UNVERIFIED:m02.lift.meadow-jade.upper-east>m02.return.s43.cw-ring.1.start",
+      "TRAVERSE_UNVERIFIED:m02.transfer.meadow-jade.lift@1",
+      "NATIVE_BOUNDARY_UNVERIFIED:m02.return.s43.cw-ring.north>m02.return.jade-bank-pine-gap.new-post",
+      "TRAVERSE_UNVERIFIED:m02.return.s43.cw-ring.1@1",
+      "NATIVE_BOUNDARY_UNVERIFIED:m02.jade.return.bank-pine-gap.second.start>m02.lift.meadow-jade.lower-west",
+      "TRAVERSE_UNVERIFIED:m02.jade.return.bank-pine-gap.second@-1",
+      "DID_NOT_RETURN_TO_SAME_PHYSICAL_POINT"
+    ],
+    "edges": [
+      "m02.transfer.meadow-jade.lift@1",
+      "m02.return.s43.cw-ring.1@1",
+      "m02.jade.return.bank-pine-gap.second@-1"
+    ],
+    "metres": null,
+    "installed": false,
+    "meaning": "known disjoint probe legs only; no measured loop length or runnable route"
+  },
+  "verifiedSource": {
+    "shaft": {
+      "twoWayShaftAndJade": "13dd7e8c691882fd68c61612c457d6f26f8643f9",
+      "eastMeadowBothDirections": "7ca2da8e5bd5dc52435fa546b4ab13fc3ac79115",
+      "automatic": "NOT RUN",
+      "pinTimingMechanismCommit": "99f900d5fa2cd50c52c8c1b441a4b904dd865d1c"
+    },
+    "shaftM": 19.73,
+    "eastRoof": "0d2a0c89605ca82eef5eae5731db8e0c829ef71b39b9fd2684ef2db49a1e436c",
+    "westNative": "3035201be1bf9165555b3bfb96171958d940ab9c30c1ecf93677bf828e75fc2a"
+  },
+  "actualNaturalMissing": [
+    "no middle transfer between eastern rooftop gap and sealed western structure",
+    "west ends physically blocked or not commissioned",
+    "manual shaft proof is not automatic shaft authorization"
+  ],
+  "syntheticPositive": "one nonzero loop can be reconciled only through all unique oriented physical legs and return to exact start at rest; no actuation path",
+  "negativeCases": [
+    "empty",
+    "roundtrip",
+    "aliased reverse physical edge",
+    "wrong shaft direction",
+    "wrapped pose not same",
+    "manual-only shaft",
+    "no positive mechanical lock",
+    "handoff replaced cart",
+    "unbuilt terminal",
+    "stale release",
+    "wrong port direction",
+    "linked but missing physical lock",
+    "flat disguised lift",
+    "length zero",
+    "physical lock/stale tick/occupied/wrong direction/wrong custody/clearance/receiver fault",
+    "zero odometer",
+    "nonzero speed at final berth",
+    "manual takeover revokes unfinished lap"
+  ],
+  "actualWorldMotion": "not run (this test is an isolated policy verifier)",
+  "installed": false,
+  "android": "NOT RUN"
+}

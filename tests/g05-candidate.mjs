@@ -1,0 +1,30 @@
+import assert from "node:assert/strict";
+import {readFileSync,writeFileSync,realpathSync} from "node:fs";
+import {resolve,dirname} from "node:path";
+import {digest} from "../tools/forge.mjs";
+import {loadForge} from "../tools/forge-loader.mjs";
+const [base,out,mode="G05"]=process.argv.slice(2);
+assert(base&&out&&["G05","BASE"].includes(mode)&&realpathSync(dirname(out))===resolve(".studio-build/g05-scout"),
+ "Prepare a fresh isolated project inside .studio-build/g05-scout only.");
+const read=p=>JSON.parse(readFileSync(p,"utf8")), project=read(base);
+const rules=read("studio/examples/g05-dry-mine-pilot.json"), source=read("docs/g05-source/g05-vignettes.json");
+assert.equal(rules.kind,"g05-dry-mine-pilot-v1");
+assert(source.vignettes.some(x=>x.id===rules.mount.source&&x.layer==="L-1"&&x.items.some(y=>y.model===rules.mount.lamp.asset)));
+assert(source.vignettes.some(x=>x.id===rules.shelf.source&&x.layer==="L-1"));
+const {compiler,assertReady}=await loadForge();
+const {applyContinuous}=await loadForge("/studio/forge/continuous.ts");
+const baseRows=assertReady(compiler()(project));
+assert.equal(digest(baseRows),"5bba64c11105768021d73ea41cd9be0918132f0d0547467e36cbbf82cfd7c995");
+const continued=applyContinuous(project,read("studio/examples/s6b-continuous-lookout.json")).project;
+const historic=assertReady(compiler()(continued)), dst=structuredClone(continued);
+const a=dst.areas.find(x=>x.id===rules.region);
+assert(a?.caveStudy?.tidalFinish?.balcony);
+const west=a.caveStudy.production.find(x=>x.id===rules.mount.westSubarea);
+assert(west.caveStudy.westDress&&!west.caveStudy.extraWestLamps);
+if(mode==="G05"){west.caveStudy.extraWestLamps=[rules.mount.lamp];a.dryNooks.push(rules.shelf.nook);}
+const compiled=assertReady(compiler()(dst)), clean=structuredClone(compiled), diff=clean.find(x=>x.id===rules.region);
+delete diff.caveStudy.extraWestLamps;
+diff.caveStudy.dryNooks=diff.caveStudy.dryNooks.filter(x=>x.id!==rules.shelf.nook.id);
+assert.deepEqual(clean,historic,"G05 cannot replace earlier Forge data/transport");
+writeFileSync(out,JSON.stringify(dst)+"\n",{flag:"wx"});
+console.log(JSON.stringify({mode,base:digest(baseRows),continuous:digest(historic),districts:digest(compiled),recipes:mode==="G05"?[rules.mount.source,rules.shelf.source]:[]}));

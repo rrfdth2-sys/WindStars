@@ -1,0 +1,57 @@
+{
+  "result": "Read-only measured single lap fits; movement still NOT RUN and no authority",
+  "metres": 694.6870880156678,
+  "verticalM": 19.73,
+  "parkXYZ": [
+    141.03,
+    8.62,
+    203.62
+  ],
+  "returnXYZ": [
+    141.03,
+    8.62,
+    203.62
+  ],
+  "fits": [
+    {
+      "before": "existing-loaded-outbound",
+      "after": "existing-actual-s43-west",
+      "atM": 198.47770168634594,
+      "gapM": 0,
+      "tangentDot": 0.9999999999999999,
+      "rollDot": 0.9999999999999998
+    },
+    {
+      "before": "existing-actual-s43-west",
+      "after": "surveyed-physical-return",
+      "atM": 207.47770168634594,
+      "gapM": 0,
+      "tangentDot": 1,
+      "rollDot": 0.9999999999999997
+    },
+    {
+      "before": "surveyed-physical-return",
+      "after": "existing-stock-west-approach",
+      "atM": 689.6570880156678,
+      "gapM": 0,
+      "tangentDot": 1,
+      "rollDot": 1
+    },
+    {
+      "before": "existing-stock-west-approach",
+      "after": "existing-loaded-outbound",
+      "atM": 694.6870880156678,
+      "gapM": 0,
+      "tangentDot": 1,
+      "rollDot": 1
+    }
+  ],
+  "oldLiftStopM": 74.38288552822172,
+  "routeGrant": false,
+  "physicalLapRun": "NOT RUN",
+  "negative": [
+    "Wrong return direction refuses the splice",
+    "An origin beyond actual original lift is refused",
+    "Out-of-range arclength does not wrap or teleport"
+  ]
+}

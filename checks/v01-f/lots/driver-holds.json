@@ -1,0 +1,45 @@
+{
+  "schema": "windstars.v01f04.partial.v1",
+  "status": "HOLD (historical partial runs; no pass inferred)",
+  "before": "B06 + G6b in F03. Retained diagnostics only. Current full B07 receipt separate.",
+  "diag": [
+    {
+      "stage": 1,
+      "steps": null,
+      "failure": "page.evaluate: TypeError: Cannot read properties of undefined (reading 'points')",
+      "why": "Probe needed span?.profile, not a top-level Way profile."
+    },
+    {
+      "stage": 2,
+      "steps": 935,
+      "failure": "#chartIn: expected draw false after touch: [[26103,\"pointerdown\",\"chartAll\",3],[26103,\"pointerup\",\"chartAll\",3],[26103,\"lostpointercapture\",\"chartAll\",3],[26103,\"click\",\"chartAll\",3],[30412,\"pointerdown\",\"atlas\",4],[30492,\"pointerup\",\"atlas\",4],[30492,\"lostpointercapture\",\"atlas\",4],[30625,\"pointerdown\",\"chartIn\",5],[30625,\"pointerup\",\"chartIn\",5],[30625,\"lostpointercapture\",\"chartIn\",5]]",
+      "triangles": [
+        [
+          "cw-loft",
+          1504
+        ],
+        [
+          "cw-home",
+          1264
+        ]
+      ],
+      "why": "Chromium suppressed #chartIn click 133 ms after a drag. Input was not retried or synthesized. Test normal-speed taps with settled gestures separately. Immediate swipe-tap HOLD."
+    },
+    {
+      "stage": 3,
+      "steps": 5033,
+      "failure": "page.evaluate: Error: approach blocked 305.4250052299349,115.83181711839116 from 304.7495422363281,19.637501373291016,115.9619369506836",
+      "triangles": [
+        [
+          "cw-loft",
+          1504
+        ],
+        [
+          "cw-home",
+          1264
+        ]
+      ],
+      "why": "The 380 precision-tick budget expired with 0.688 m left on the approach. Use normal pilot for the lane, then the same precision walker for gate alignment."
+    }
+  ]
+}

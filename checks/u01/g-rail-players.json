@@ -1,0 +1,271 @@
+{
+  "schema": "windstars.u01.g.player-evidence/1",
+  "source": "32e734c5bfbf3a75086c3f2d985c1fb952df0e1c",
+  "recipe": "checks/u01/g-rail-production.json",
+  "recipeSHA": "b9cc9a60721574ee2d9311cca18984104da3a0438efea6ec319a6fb6e67ffa78",
+  "geometryAndAssets": "checks/u01/scope-g.json",
+  "scopeSHA": "f24e1ea588fe54c3a910b9a81642c842506e5e3b64420314f377d74d93cd4fd8",
+  "controls": "tests/u01-g-dual-touch.mjs",
+  "script": "96a2bf3d5d197d3bfc7a2c55057564f2c900428e6d694fcecccd66f569a45873",
+  "reproduction": "Set WS_M02_DUAL=1 WS_M02_THROUGH=1 WS_U01_JOINT=1 WS_U01_REGIONAL=1 WS_U01_NORTH=1 WS_U01_SIGHT=1 WS_U01_V2_COPY=1 WS_U01_G=1. node tools/m02-world-preview.mjs <field-habitat-v1> <new-web> studio/examples/creekwind-dry-verges.json ; CHROMIUM=<executable> node tests/u01-g-dual-touch.mjs <new-web> <out> jade foothill",
+  "scope": "Same pinned production Web, sequential separate synthetic cold starts. Not a transfer between the two services. No lift, through inter-service transfer or loop claimed.",
+  "web": {
+    "files": 82,
+    "bytes": 21092954,
+    "sha256": "7bca4d008c0df747db74e904cfb8912fde6782d773d4ffa38c54a15b35857598"
+  },
+  "browser": "158.0.8127.0",
+  "renderer": "Chromium SwiftShader; not Android performance",
+  "viewport": {
+    "width": 844,
+    "height": 390
+  },
+  "pixelRatio": 0.6,
+  "gates": {
+    "tests": "tests/u01-rail-gates.mjs",
+    "casesRejected": 38,
+    "rollbackInput": true
+  },
+  "world": {
+    "lengthM": 323.76631942375104,
+    "extraM": 72.19238205623557,
+    "stations": 14,
+    "runs": 9,
+    "vehicles": [
+      "m02.creekwind-south.cart",
+      "m02.jade-south.cart",
+      "m02.silver-ridge.cart",
+      "m02.tide-ledge.cart",
+      "m02.north-ring.cart"
+    ],
+    "measuredSeams": [
+      [
+        "m02.link.creekwind-southfield",
+        0,
+        1
+      ],
+      [
+        "m02.jade-west-return.jade-pin",
+        0,
+        1
+      ],
+      [
+        "m02.north-ring.join",
+        0,
+        1
+      ],
+      [
+        "m02.silver-foothills.join",
+        2.220446049250313e-15,
+        1
+      ]
+    ],
+    "layers": {
+      "L0": {
+        "stops": 12,
+        "spans": 32,
+        "vehicles": 4,
+        "lengthM": 309.76631942375104
+      },
+      "L-2": {
+        "stops": 2,
+        "spans": 1,
+        "vehicles": 1,
+        "lengthM": 14
+      }
+    },
+    "closed": [
+      "m02.east-meadow.creekwind-sw.west",
+      "m02.creekwind-sw.village-south.east",
+      "m02.jade-south.level.east",
+      "m02.silver-ridge.run.start",
+      "m02.silver-ridge.run.end",
+      "m02.tide-ledge.run.start",
+      "m02.tide-ledge.run.end",
+      "m02.mirror-lake.east",
+      "m02.silver-foothills.west",
+      "m02.jade-west-return.future-west"
+    ],
+    "loops": 0,
+    "interlineTransfer": false,
+    "lift": false
+  },
+  "field": {
+    "jadeBefore": "86fd3ed444e27c5d9d36268a3f5f31801be7600c9569ed321f056aeb6d4a1e6f",
+    "jadeWest": "8b1d6f210044e50b3dde0d760ab8f803b54a84dc8e8ab0c0c712d799d07d1645",
+    "shore": "222af4fc92f76118035f803101399f753f8027de23ed5b6ad792698829648d30",
+    "north": "92c9043d61ef9141adb4564663e950c76df0d808a924a0c698ba2b64161b4e44",
+    "silverFoot": "7ceaf3d76d6ee5c38d43e3368118c01aaafb33904fef0b52d1196a3ca034b7bd"
+  },
+  "cases": {
+    "jade": {
+      "status": "PASS Web joint berth-to-berth, grounded exit, original unchanged",
+      "contextSHA": "5f0198c75311ad5f1ae91c5376d0a1c6f1a899dcbb0454eaa0119d4ca563cf2f",
+      "observer": {
+        "samples": 1013,
+        "sha256": "1145817134f992186fdc0fc7e221f14d5cedabaf33aa02d486a5d6e19d7598df",
+        "otherCartsHeld": 4
+      },
+      "fixtureSHA": "43e093bd175c85abaef98962d594fc74ae12c269913387b8f01ce7e6183dafa1",
+      "bootErrorM": 0.0029000000000003467,
+      "oldSlots": {
+        "unchanged": 4,
+        "privateWrites": 5,
+        "copyStars": 2,
+        "versionRequests": 0
+      },
+      "from": "m02.jade-south.west",
+      "to": "m02.jade-west-return.bank",
+      "offered": [
+        "m02.jade-west-return.bank",
+        "m02.jade-south.west",
+        "m02.jade-south.east"
+      ],
+      "expectedSeamM": 31.109036102527988,
+      "before": {
+        "s": 31.20585,
+        "v": -1.25,
+        "cart": [
+          167.09681,
+          8.12,
+          204.4
+        ],
+        "selected": 2
+      },
+      "after": {
+        "s": 31.08108,
+        "v": -1.25,
+        "cart": [
+          166.97204,
+          8.12001,
+          204.39994
+        ],
+        "selected": 1
+      },
+      "fromM": 34.70904,
+      "arrivalM": 5.05125,
+      "actualTravelM": 29.657790000000002,
+      "parkErrorM": 0.021249999999998437,
+      "peakSpeedMps": 1.25,
+      "measuredAtPark": {
+        "queries": 14526,
+        "seamSamples": 2568,
+        "maxSeamErrorM": 0.0001001,
+        "steps": 1537,
+        "maxFixedStepM": 0.02083333
+      },
+      "foot": [
+        141.03,
+        9.13153,
+        201.60001
+      ],
+      "otherServiceOwners": [
+        "m02.creekwind-south",
+        "m02.silver-ridge",
+        "m02.tide-ledge",
+        "m02.silver-foothills"
+      ],
+      "map": "NOT RUN this ride",
+      "screenshots": {
+        "crossed": "60410d4332978ae1f203a96b6db6d482728182c08683cfcaca40c11676a674b6",
+        "exit": "33d4dbc67ff14073f11ff96c3d03761ad1e48443af05abe16ecfb8dfdcfa3595"
+      },
+      "errors": []
+    },
+    "foothill": {
+      "status": "PASS Web joint berth-to-berth, grounded exit, original unchanged",
+      "contextSHA": "5f0198c75311ad5f1ae91c5376d0a1c6f1a899dcbb0454eaa0119d4ca563cf2f",
+      "observer": {
+        "samples": 592,
+        "sha256": "eae85fb64a57b0a76606cec6f24b245e42e5c73728762d5c3d1feef5d084b96b",
+        "otherCartsHeld": 4
+      },
+      "fixtureSHA": "49ab4c9214e35ef02b6d0c01d6b09b67b2c0dfee57977d975848d13805356282",
+      "bootErrorM": 0.021720618715849342,
+      "oldSlots": {
+        "unchanged": 4,
+        "privateWrites": 9,
+        "copyStars": 2,
+        "versionRequests": 0
+      },
+      "from": "m02.silver-foothills.foot",
+      "to": "m02.north-ring.pine",
+      "offered": [
+        "m02.silver-foothills.foot",
+        "m02.north-ring.pine",
+        "m02.mirror-lake.north-bank",
+        "m02.mirror-lake.east-bank"
+      ],
+      "expectedSeamM": 41.083345953707585,
+      "before": {
+        "s": 40.84717,
+        "v": 3.0051,
+        "cart": [
+          -2.33617,
+          2.04079,
+          -75.46004
+        ],
+        "selected": 2
+      },
+      "after": {
+        "s": 41.13953,
+        "v": 2.88751,
+        "cart": [
+          -2.04382,
+          2.04,
+          -75.46
+        ],
+        "selected": 1
+      },
+      "fromM": 3.6,
+      "arrivalM": 44.68335,
+      "actualTravelM": 41.083349999999996,
+      "parkErrorM": 0.000004046292410464503,
+      "peakSpeedMps": 3.1,
+      "measuredAtPark": {
+        "queries": 21933,
+        "seamSamples": 6576,
+        "maxSeamErrorM": 0.0003127,
+        "steps": 1017,
+        "maxFixedStepM": 0.05166667
+      },
+      "foot": [
+        1.5,
+        2.55213,
+        -77.48
+      ],
+      "otherServiceOwners": [
+        "m02.creekwind-south",
+        "m02.jade-west-return",
+        "m02.silver-ridge",
+        "m02.tide-ledge"
+      ],
+      "map": {
+        "count": "12/32/4",
+        "owner": [
+          "m02.silver-foothills"
+        ],
+        "heldS": 3.83208
+      },
+      "screenshots": {
+        "map": "b6cc4932e7ace804c96c4bc77fc11b00785eabf1bbfc57b17cf2632e234c7efb",
+        "crossed": "6e1f3104a56524798aab93bb446eaf2076a70b946797fba47b7f31bb267b469a",
+        "exit": "b6361629a232bd24e4e59f07b4ed3b61ae3bc453bf29b3746613d0ff139bce83"
+      },
+      "errors": []
+    }
+  },
+  "admission": "HOLD",
+  "android": "NOT RUN",
+  "apk": "NOT RUN",
+  "signing": "NOT RUN",
+  "notClaimed": [
+    "No real save used",
+    "No same-device update or power/heat test",
+    "No concurrent all-line motion, physical closed loop or inter-service transfer",
+    "No G reverse return run or five-service end-to-end regression; donors remain separate proofs",
+    "No B25, F or V2P change",
+    "No new asset licence or distribution clearance"
+  ],
+  "status": "PASS scoped Web joint candidate: each new seam crossed with passenger, station stop, grounded exit; L0 route map on second ride"
+}

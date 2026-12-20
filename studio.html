@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>WindStars · 星图工坊</title>
+  </head>
+  <body>
+    <header>
+      <strong>✧　星图工坊</strong><small>WINDSTARS　/　WORLD EDITOR</small
+      ><i></i> <a href="studio.html?v2=1" style="color:#95ddd0;text-decoration:none;font-weight:600;margin-right:8px">区域制作 V2 ↗</a><button id="undo">撤销</button><button id="import">导入</button
+      ><input id="file" type="file" hidden accept=".json" /><button id="save">
+        保存草稿</button
+      ><button id="export">校验并导出</button
+      ><button id="test" class="main">▶　游戏试走</button>
+    </header>
+    <div id="workspace">
+      <aside>
+        <h3>图层与对象</h3>
+        <div id="layers"></div>
+        <h3>放置工具</h3>
+        <div id="tools"></div>
+        <h3>场景目录 <span id="count"></span></h3>
+        <section id="list"></section>
+      </aside>
+      <main>
+        <canvas id="view"></canvas>
+        <nav>
+          <button id="plan">俯视</button><button id="angle">斜视</button
+          ><button id="fit">全图</button><button id="focus">定位选中</button>
+        </nav>
+        <div id="compass">N<br />↑</div>
+        <footer id="pos"></footer>
+      </main>
+      <aside>
+        <h3>属性检查器</h3>
+        <div id="form"></div>
+        <h3>节点坐标 · 米</h3>
+        <div id="nodes"></div>
+        <div class="pair">
+          <button id="append">续绘节点</button
+          ><button id="finish">结束绘制</button>
+        </div>
+        <button id="ground">贴地表</button><button id="delete">移除对象</button>
+        <p>
+          选工具后单击画布放置。折线连续点击，通道自动沿主轴对齐。右键拖移，左键旋转，滚轮缩放。双击对象名定位。Esc
+          退出绘制。
+        </p>
+        <button id="reset">加载工程原图</button>
+      </aside>
+    </div>
+    <div id="bar">
+      <span id="status" role="status">正在装入预制库…</span><i></i
+      ><small>1 单位 = 1 米　·　Y 向上　·　北向 −Z</small>
+    </div>
+    <script type="module" src="/studio/studio.ts"></script>
+  </body>
+</html>

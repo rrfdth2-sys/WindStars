@@ -1,0 +1,102 @@
+==> FILM_CHECK=1 node tests/s4-film.mjs
+0 04-dive [ 19.778, -6.818, 44.463 ]
+10 04-dive [ 19.989, -7.934, 41.577 ] 沉钟星仪
+20 04-dive [ 19.946, -7.889, 38.077 ] 沉钟星仪
+30 04-dive [ 19.875, -8.132, 34.545 ] 镜潮洞口
+40 04-dive [ 20.44, -8.155, 31.209 ] 镜潮洞口
+50 04-dive [ 20.456, -8.685, 27.659 ] 浮灯岩廊
+60 04-dive [ 21.18, -8.588, 24.389 ] 浮灯岩廊
+70 04-dive [ 22.515, -8.668, 21.346 ] 浮灯岩廊
+80 04-dive [ 23.816, -8.638, 18.285 ]
+90 04-dive [ 24.933, -8.611, 15.169 ]
+100 04-dive [ 24.956, -7.561, 12.077 ] 仰星之隙
+110 04-dive [ 24.89, -4.008, 9.517 ] 仰星之隙
+120 04-dive [ 24.859, -0.889, 7.17 ]
+122 05-echo [ -67.77, -29.398, -178.007 ] 蓝萤庭
+132 05-echo [ -65.876, -29.46, -178.415 ] 蓝萤庭
+142 05-echo [ -64.576, -29.362, -178.7 ] 蓝萤庭
+143 05-echo [ -64.538, -29.313, -178.711 ] 蓝萤庭
+PASS motion rehearsal only 144 frames; continuous dive 122
+
+real	0m43.210s
+user	0m1.995s
+sys	0m0.644s
+==> OUT=../out/film node tests/s4-film.mjs
+0 01-fall [ 28, -0.612, 14.001 ]
+10 01-fall [ 28, -0.612, 14.001 ]
+20 01-fall [ 28, -0.612, 14.001 ]
+28 01-fall [ 28, -0.612, 14.001 ]
+29 02-rill [ 33.5, 36.192, -2.7 ]
+39 02-rill [ 33.5, 36.192, -2.7 ]
+49 02-rill [ 33.5, 36.192, -2.7 ]
+51 02-rill [ 33.5, 36.192, -2.7 ]
+52 03-spray [ 35, -0.788, 10.35 ]
+62 03-spray [ 35, -0.788, 10.35 ]
+72 03-spray [ 35, -0.788, 10.35 ]
+78 03-spray [ 35, -0.788, 10.35 ]
+79 04-dive [ 19.777, -6.818, 44.463 ]
+89 04-dive [ 19.984, -7.934, 41.576 ] 沉钟星仪
+99 04-dive [ 19.936, -7.889, 38.072 ] 沉钟星仪
+109 04-dive [ 19.862, -8.132, 34.537 ] 镜潮洞口
+119 04-dive [ 20.427, -8.155, 31.198 ] 镜潮洞口
+129 04-dive [ 20.447, -8.685, 27.649 ] 浮灯岩廊
+139 04-dive [ 21.177, -8.588, 24.384 ] 浮灯岩廊
+149 04-dive [ 22.519, -8.668, 21.343 ] 浮灯岩廊
+159 04-dive [ 23.827, -8.638, 18.281 ]
+169 04-dive [ 24.948, -8.611, 15.161 ]
+179 04-dive [ 24.973, -7.561, 12.069 ] 仰星之隙
+189 04-dive [ 24.904, -4.008, 9.514 ] 仰星之隙
+199 04-dive [ 24.862, -0.888, 7.166 ]
+201 05-echo [ -67.77, -29.398, -178.007 ] 蓝萤庭
+211 05-echo [ -65.876, -29.46, -178.415 ] 蓝萤庭
+221 05-echo [ -64.577, -29.362, -178.699 ] 蓝萤庭
+222 05-echo [ -64.539, -29.313, -178.711 ] 蓝萤庭
+PASS recorded 223 frames; continuous dive 122
+
+real	12m24.163s
+user	0m14.338s
+sys	0m3.686s
+==> OUT=../out/cable-clip CLIP=1 node tests/cable-views.mjs
+53 actual renderer frames at 6fps; two continuous shots separated by a cut.
+
+real	1m40.479s
+user	0m3.457s
+sys	0m0.848s
+==> ONLY=01-overlook,03-impact,06-river,07-lake,11-mouth OUT=../out/v040-views node tests/s4-views.mjs
+01-overlook 1515953 [ 28.0006160736084, -0.6326847678422928, 14.070500373840332 ]
+03-impact 1429330 [ 35.010406494140625, -0.6232463723421097, 10.359512329101562 ]
+06-river 1157501 [ -84, -31.309031829833984, -176.00021362304688 ] 琉璃暗河
+07-lake 825735 [ 16.999706268310547, -5.889030799865723, 25.000097274780273 ]
+11-mouth 987938 [ 20.399951934814453, -7.889030799865723, 33.00007629394531 ] 镜潮洞口
+
+real	0m47.855s
+user	0m2.421s
+sys	0m0.609s
+==> OUT=../out/v040-views node tests/s4-vector.mjs
+PASS flow sampler plot, two 120 x 120 panels
+
+real	0m2.759s
+user	0m2.616s
+sys	0m0.489s
+COMPLETE
+Water segments [('01-fall', 29), ('02-rill', 23), ('03-spray', 27), ('04-dive', 122), ('05-echo', 22)] 10 Hz 960x540; actual vehicle 53 at 6 Hz 580x326, enlarged to 960x540. Source hash list: 71e01fed3f4c5ec9dd909ec936311271a2bff771b22b90207b10f8eab8c239d8
+Recorded 276 game frames; no interpolated frames or added audio. Not device FPS.
+{'codec_name': 'h264', 'width': 960, 'height': 540, 'pix_fmt': 'yuv420p', 'duration': '31.000000', 'nb_read_frames': '276', 'side_data_list': [{}]}
+Timestamp max absolute error in seconds 3.3333333249174757e-07
+PASS whole MP4 decoded, count, format, timing, and shot order validated.
+WindStars-0.4.0-Gameplay.mp4 11251173 b4135f08791919014d3d07aede5582c2a046c4229e235469b0288f07547830e0
+01-overlook same native camera delta 0.0 m
+17cf63df95fc755ff70f4bc9d2a4b4d638a425132fe2495438525e60aab571cd out/b10-views/01-overlook.png
+2ce93705bd97b69054f31bc2fa510f382c8781571debdddaf6a527f0a76d50ca out/v040-views/01-overlook.png
+03-impact same native camera delta 0.0 m
+9113a2149734ac24afa2ab9ec04e4b086fcda85e19e286079f13362a0d7aadb3 out/b10-views/03-impact.png
+c4e63cc0f1b9ccbfb584d2195a9bfb589485763340b9e05cc94c2ef618c897fb out/v040-views/03-impact.png
+06-river same native camera delta 0.0 m
+aef215e2071d295e2b350fd84c6132038e13b06313f268544a7b0c34019d52f3 out/b10-views/06-river.png
+41780c6f8e1df696d5237987630e70613b72ffd11bf9a21106a70a448c121891 out/v040-views/06-river.png
+07-lake different camera Y; NOT a direct comparison delta 4.28 m
+560de24f101cb28aa044d996e74295f663c54d1e9282e89833cfeaf7e7161db4 out/b10-views/07-lake.png
+1f8bc343ea0b77f66a83324952071bba7a8f8a45c879e874b7d0b72532620179 out/v040-views/07-lake.png
+11-mouth different camera Y; NOT a direct comparison delta 7.5 m
+da55dd1be08d14e991b25f060c8758f46a58d7f89781e02cfe12770f4ca8c076 out/b10-views/11-mouth.png
+4c2556d062e80a35d6f07af49c194bb9ddeff33959046c0f7b025f380c8f66f3 out/v040-views/11-mouth.png

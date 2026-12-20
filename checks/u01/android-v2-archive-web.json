@@ -1,0 +1,271 @@
+{
+  "schema": "windstars.u01.v2-unsigned-web-recall/1",
+  "source": "8d49623c3648872863b0e6350b89a5dfd39005b3",
+  "priorUnpacked": "60177500471cf1df84d5ad9ddc59a3092f0e9ab7",
+  "packageChecks": "496d6f23ad744dcac16f1510097e732073d75bc475e438cf7ba7dacccc6d8ec1",
+  "preflight": "ffc10326904f08d59263259270037981cb3e0adf70584a429337a1e66ee7a1fb",
+  "negative": [
+    "superseded Web payload without scoped guide refused",
+    "missing frozen journey refused"
+  ],
+  "launch": {
+    "exact": "https://appassets.androidplatform.net/index.html",
+    "required": "normal launcher entry without debug or query flags",
+    "native": "Existing Game.java Android WebView with DOM storage on; game.loadUrl(ROOT+\"index.html\"); Java serves APK assets and PackageManager version metadata.",
+    "measured": "Chromium persistent context, one synthetic same-origin profile across seven separate processes. Every game request served from the corresponding pinned archive; a separate inert same-origin observer recorded writes. Metadata JSON came from aapt2 badging, not Android runtime.",
+    "before": "B25 production v2 is persisted in localStorage. Frozen F uses a prefixed sessionStorage slot and did not inherit B25 progress.",
+    "after": "Trial initially copies a supported v2 after mount and position verification. Private localStorage v2, mirror and guide are subsequent write targets. Invalid inputs are rejected without changing old data.",
+    "otherOrigins": "The copy path refuses other origins, query strings and fragment variations. file: and other package sandboxes are not migration tests.",
+    "notTested": [
+      "Java execution on device",
+      "installation or signing",
+      "Android WebView origin and storage retention after same-signer upgrade",
+      "real user or external-pack data",
+      "hardware performance, temperature and haptics"
+    ]
+  },
+  "postPackageWeb": {
+    "schema": "windstars.u01.v2-profile/1",
+    "scope": "Production Web, one ephemeral Chromium profile across full browser relaunches, synthetic local v2, no device, no upgrade claim",
+    "source": "b7701193ee425569c411cf497b73712c12e47cb0db1bbf2c0e7dacfa34347f79",
+    "packages": [
+      "e391b257e5479dda5035544612cfefb075524c5004a12295d79c6c08656a169c",
+      "42094b6a7768b0695432d5052282929f95cf4730d9731c6f4e93116970ccd9ea",
+      "27d3556589ae265228fb586fe81ade130aca8d2b9ae099fc56875a3d41978e23"
+    ],
+    "web": {
+      "b25": {
+        "files": 71,
+        "bytes": 19785138,
+        "sha256": "ad6dddd474e6c7fcc9b96c6bbfa19121eceb178d22dc265bb9a702d8ceab71e4"
+      },
+      "F": {
+        "files": 81,
+        "bytes": 21004307,
+        "sha256": "e100ddf918718ae1a11a2b06ad61d23a953f39cbe2b0480f9bcd6ef553729a05"
+      },
+      "trial": {
+        "files": 81,
+        "bytes": 21006470,
+        "sha256": "ab21b3e239b307698f0bc13ffef4b751e52201c11b44e804def453a4f1e53dff"
+      }
+    },
+    "frozenRollbackExact": true,
+    "unchangedStock": 68,
+    "settings": {
+      "entry": "https://appassets.androidplatform.net/index.html",
+      "metadata": "aapt2 versionName and versionCode via simulated bridge response; not OS",
+      "viewport": [
+        844,
+        390
+      ],
+      "scale": 1
+    },
+    "legacyRoot": [
+      "windstars.save.2",
+      "wind-stars-v1",
+      "windstars.backup.pre2",
+      "windstars.backup.import",
+      "windstars.wayfinding.1"
+    ],
+    "trialPrefix": "windstars.u01-copy-v2.",
+    "steps": [
+      {
+        "name": "old-package",
+        "version": 25,
+        "requested": 63,
+        "status": "PASS",
+        "trains": 0,
+        "settingsVersion": "版本 0.4.0 · B25",
+        "restoreErrorM": 0.0004969093692271737,
+        "metadataReads": 1,
+        "writes": [
+          "windstars.save.2",
+          "windstars.save.2",
+          "windstars.save.2"
+        ],
+        "oldSlotHashes": {
+          "windstars.save.2": "b2274f211cf6cf41abce3a4c3666673e74d426cec82005429aaab2d01e4a0acb",
+          "wind-stars-v1": "022d71aa10ebd9f9fcb19afe1a22bf3ac3e2fac8539f762182a8ea7981040c72",
+          "windstars.backup.pre2": "8b0c9bab92b5772126a4a05b7ed4ff251c0e7b7ed20aaed38168e5b993ec3ba4",
+          "windstars.backup.import": "1bcf04e852c3716439e645f9afc42db50c675948765fa19f57216cd74e060cec",
+          "windstars.wayfinding.1": "f83be30066d08af066437408a351c1b1823d84380813d6d14a9a2fefec2ea185"
+        }
+      },
+      {
+        "name": "frozen-F-session-control",
+        "version": 26,
+        "requested": 73,
+        "status": "PASS",
+        "trains": 5,
+        "settingsVersion": "版本 0.4.0 · B26",
+        "stars": 0,
+        "oldStars": 2,
+        "restoreErrorM": 240.6220293244559,
+        "regression": "B25 old slot intact but progress not loaded by frozen F",
+        "metadataReads": 1,
+        "writes": [],
+        "oldSlotHashes": {
+          "windstars.save.2": "b2274f211cf6cf41abce3a4c3666673e74d426cec82005429aaab2d01e4a0acb",
+          "wind-stars-v1": "022d71aa10ebd9f9fcb19afe1a22bf3ac3e2fac8539f762182a8ea7981040c72",
+          "windstars.backup.pre2": "8b0c9bab92b5772126a4a05b7ed4ff251c0e7b7ed20aaed38168e5b993ec3ba4",
+          "windstars.backup.import": "1bcf04e852c3716439e645f9afc42db50c675948765fa19f57216cd74e060cec",
+          "windstars.wayfinding.1": "f83be30066d08af066437408a351c1b1823d84380813d6d14a9a2fefec2ea185"
+        }
+      },
+      {
+        "name": "first-copy",
+        "version": 26,
+        "requested": 73,
+        "status": "PASS",
+        "trains": 5,
+        "firstRunNotice": {
+          "text": "已从旧进度创建体验副本，后续只保存到副本",
+          "box": {
+            "x": 211,
+            "y": 74.09375,
+            "width": 422,
+            "height": 68
+          },
+          "screen": "b5c5f79c6ed52a8b207bc78ec5488a8f9bbe13403f60fdf0eea61f02c2035ec8"
+        },
+        "restoreErrorM": 0.03786930131912314,
+        "stars": 2,
+        "settingsVersion": "版本 0.4.0 · B26",
+        "settingsScreen": "7deacfa33736c3ec0bfe4c2f9323c71a2966498140f742ab6522029cd346effc",
+        "guide": "changed privately",
+        "walkedM": 2.070383156491399,
+        "metadataReads": 1,
+        "writes": [
+          "windstars.u01-copy-v2.windstars.save.2",
+          "windstars.u01-copy-v2.windstars.save.2",
+          "windstars.u01-copy-v2.wind-stars-v1",
+          "windstars.u01-copy-v2.windstars.save.2",
+          "windstars.u01-copy-v2.windstars.save.2",
+          "windstars.u01-copy-v2.wayfinding.1",
+          "windstars.u01-copy-v2.windstars.save.2"
+        ],
+        "exactInitialCopy": true,
+        "finalCopy": "34b0397d58d8d70f8eec658a11284add557e39e4bf097a6e11f5c05b73242c5c",
+        "oldSlotHashes": {
+          "windstars.save.2": "b2274f211cf6cf41abce3a4c3666673e74d426cec82005429aaab2d01e4a0acb",
+          "wind-stars-v1": "022d71aa10ebd9f9fcb19afe1a22bf3ac3e2fac8539f762182a8ea7981040c72",
+          "windstars.backup.pre2": "8b0c9bab92b5772126a4a05b7ed4ff251c0e7b7ed20aaed38168e5b993ec3ba4",
+          "windstars.backup.import": "1bcf04e852c3716439e645f9afc42db50c675948765fa19f57216cd74e060cec",
+          "windstars.wayfinding.1": "f83be30066d08af066437408a351c1b1823d84380813d6d14a9a2fefec2ea185"
+        }
+      },
+      {
+        "name": "private-restart",
+        "version": 26,
+        "requested": 73,
+        "status": "PASS",
+        "trains": 5,
+        "guide": "restored privately",
+        "settingsVersion": "版本 0.4.0 · B26",
+        "restoreErrorM": 0.00048493190252901314,
+        "distanceFromOldM": 2.076650991525127,
+        "stars": 2,
+        "metadataReads": 1,
+        "writes": [
+          "windstars.u01-copy-v2.windstars.save.2",
+          "windstars.u01-copy-v2.windstars.save.2",
+          "windstars.u01-copy-v2.windstars.save.2",
+          "windstars.u01-copy-v2.windstars.save.2"
+        ],
+        "finalCopy": "71103c0e2450d9cbf4dfe3d09a8a118486c7088e02e7dce270cd63806a4c6ce5",
+        "oldSlotHashes": {
+          "windstars.save.2": "b2274f211cf6cf41abce3a4c3666673e74d426cec82005429aaab2d01e4a0acb",
+          "wind-stars-v1": "022d71aa10ebd9f9fcb19afe1a22bf3ac3e2fac8539f762182a8ea7981040c72",
+          "windstars.backup.pre2": "8b0c9bab92b5772126a4a05b7ed4ff251c0e7b7ed20aaed38168e5b993ec3ba4",
+          "windstars.backup.import": "1bcf04e852c3716439e645f9afc42db50c675948765fa19f57216cd74e060cec",
+          "windstars.wayfinding.1": "f83be30066d08af066437408a351c1b1823d84380813d6d14a9a2fefec2ea185"
+        }
+      },
+      {
+        "name": "broken-private-no-fallback",
+        "version": 26,
+        "requested": 5,
+        "status": "PASS",
+        "denied": "加载失败 · Error: 存档保护 · v2 格式或内容无效，未改写原进度",
+        "metadataReads": 0,
+        "writes": [],
+        "oldSlotHashes": {
+          "windstars.save.2": "b2274f211cf6cf41abce3a4c3666673e74d426cec82005429aaab2d01e4a0acb",
+          "wind-stars-v1": "022d71aa10ebd9f9fcb19afe1a22bf3ac3e2fac8539f762182a8ea7981040c72",
+          "windstars.backup.pre2": "8b0c9bab92b5772126a4a05b7ed4ff251c0e7b7ed20aaed38168e5b993ec3ba4",
+          "windstars.backup.import": "1bcf04e852c3716439e645f9afc42db50c675948765fa19f57216cd74e060cec",
+          "windstars.wayfinding.1": "f83be30066d08af066437408a351c1b1823d84380813d6d14a9a2fefec2ea185"
+        }
+      },
+      {
+        "name": "broken-original-no-new-slot",
+        "version": 26,
+        "requested": 5,
+        "status": "PASS",
+        "denied": "加载失败 · Error: 存档保护 · v2 格式或内容无效，未改写原进度",
+        "metadataReads": 0,
+        "writes": [],
+        "oldSlotHashes": {
+          "windstars.save.2": "cbdf3b1f91ae32fe1ea292ac6cccf19222f97929f531523f0d15d885052c00c4",
+          "wind-stars-v1": "022d71aa10ebd9f9fcb19afe1a22bf3ac3e2fac8539f762182a8ea7981040c72",
+          "windstars.backup.pre2": "8b0c9bab92b5772126a4a05b7ed4ff251c0e7b7ed20aaed38168e5b993ec3ba4",
+          "windstars.backup.import": "1bcf04e852c3716439e645f9afc42db50c675948765fa19f57216cd74e060cec",
+          "windstars.wayfinding.1": "f83be30066d08af066437408a351c1b1823d84380813d6d14a9a2fefec2ea185"
+        }
+      },
+      {
+        "name": "unrestorable-original-no-reset",
+        "version": 26,
+        "requested": 73,
+        "status": "PASS",
+        "denied": "加载失败 · Error: 存档保护 · 无法还原原位置，未改写进度",
+        "metadataReads": 0,
+        "writes": [],
+        "oldSlotHashes": {
+          "windstars.save.2": "74368b84959ce2ce8a35e9dbbc366dfb703cd5d0b160bfead24685c97ab7086c",
+          "wind-stars-v1": "022d71aa10ebd9f9fcb19afe1a22bf3ac3e2fac8539f762182a8ea7981040c72",
+          "windstars.backup.pre2": "8b0c9bab92b5772126a4a05b7ed4ff251c0e7b7ed20aaed38168e5b993ec3ba4",
+          "windstars.backup.import": "1bcf04e852c3716439e645f9afc42db50c675948765fa19f57216cd74e060cec",
+          "windstars.wayfinding.1": "f83be30066d08af066437408a351c1b1823d84380813d6d14a9a2fefec2ea185"
+        }
+      }
+    ],
+    "release": "HOLD",
+    "signing": "NOT RUN",
+    "android": "NOT RUN",
+    "status": "PASS unsigned archive scoped Web copy and restart; Android NOT RUN",
+    "postPackage": {
+      "receiptSha256": "af6593eadebfce133d6624b0bd312212374d35e04dd0fdb895b6405c72a8d488",
+      "archive": {
+        "bytes": 14480260,
+        "sha256": "27d3556589ae265228fb586fe81ade130aca8d2b9ae099fc56875a3d41978e23",
+        "assetParity": 81,
+        "alignment16KiB": true,
+        "signature": "ABSENT, negative verification confirmed",
+        "networkPermissions": 0
+      },
+      "unchangedNative": {
+        "AndroidManifest.xml": "741bdcab5b7d34aeaa7f5125efb22f870c29b78911dd834d5bd58eb94614df01",
+        "res/drawable/star.xml": "d20901b1bd10f1f35408b24d603b3a554f69c3c158aaf84da41cdb351cf90bb7",
+        "resources.arsc": "6d6b761fbe9c9214566a0a851eb9b5294e1f289cca7367ab198436ec951708be",
+        "classes.dex": "1883a69adaf9983eb363ab833662c64d560ea9490999cfac116d405973668a1b"
+      },
+      "unchangedFiles": 72,
+      "changedFiles": 9,
+      "modifiedAfterExactJSLinkNormalization": [
+        "assets/index.js"
+      ],
+      "scope": "Unsigned, Web pages served from three hash-pinned archives. Descriptor JSON mirrors real aapt2 badging. Java, Android WebView, installation and upgrade NOT RUN."
+    },
+    "browser": "158.0.8127.0"
+  },
+  "productionUserSlots": "NOT READ. Synthetic fixture only.",
+  "currentFullVillageReplay": "NOT RUN on changed entry. The 512m continuous path is F evidence only.",
+  "status": "PASS local offline unsigned archive contents and scoped Web replay only.",
+  "release": "HOLD",
+  "activationOnDevice": "NOT RUN",
+  "overlay": "NOT RUN",
+  "hardware": "NOT RUN",
+  "signing": "NOT RUN"
+}

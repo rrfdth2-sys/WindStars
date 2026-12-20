@@ -1,0 +1,43 @@
+spawn L-1 [-106,-9.642,-118.4] 沉星阶道 idle t 0
+walk L-1 [-106,-9.688,-118.4] 沉星阶道 idle t 70
+PASS restore slope-top windstars.base.network.dry-descent 0.0121 m
+walk L-1 [-106,-11.408,-123.866] 沉星阶道 idle t 168
+walk L-1 [-106,-16.707,-135.569] 沉星阶道 idle t 347
+PASS restore slope-middle windstars.base.network.dry-descent 0.0425 m
+walk L-2 [-106,-19.496,-141.729] 沉星阶道 idle t 454
+walk L-2 [-106,-25.988,-157.327] 沉星阶道 idle t 684
+walk L-2 [-106,-25.988,-169.943] 沉星阶道 idle t 875
+PASS restore dry-gallery windstars.base.network.dry-descent 0.0121 m
+walk L-2 [-105.999,-25.988,-186.022] 沉星阶道 idle t 1111
+walk L-2 [-105.999,-25.988,-199.792] 沉星阶道 idle t 1317
+PASS restore origin-junction windstars.base.network.dry-descent 0.0121 m
+walk L-2 [-98.948,-25.988,-199.793] 潮汐祭场 idle t 1436
+walk L-2 [-91.645,-25.988,-199.793] 潮汐祭场 idle t 1558
+PASS restore tide windstars.base.network.tide-hall 0.0121 m
+walk L-2 [-100.101,-25.988,-199.793] 潮汐祭场 idle t 1695
+walk L-2 [-106.229,-25.988,-199.793] 沉星阶道 idle t 1802
+walk L-2 [-112.07,-25.988,-199.793] 潮汐祭场 idle t 1906
+PASS restore vault-ent windstars.base.network.tide-hall 0.0120 m
+walk L-2 [-121.826,-25.988,-199.956] 密殿东廊 idle t 2061
+walk L-2 [-130.726,-25.988,-199.956] 密殿东廊 idle t 2204
+PASS restore vault-west windstars.base.network.vault-link 0.0121 m
+walk L-2 [-121.809,-25.988,-199.956] 密殿东廊 idle t 2347
+walk L-2 [-112.264,-25.988,-199.793] 潮汐祭场 idle t 2499
+walk L-2 [-106.117,-25.988,-199.793] 沉星阶道 idle t 2606
+walk L-2 [-105.953,-25.988,-181.472] 沉星阶道 idle t 2872
+walk L-2 [-105.953,-25.988,-170.012] 沉星阶道 idle t 3048
+walk L-2 [-105.953,-25.812,-155.678] 沉星阶道 idle t 3263
+walk L-2 [-105.953,-19.543,-141.833] 沉星阶道 idle t 3511
+walk L-1 [-105.953,-16.853,-135.893] 沉星阶道 idle t 3633
+walk L-1 [-105.953,-11.516,-124.106] 沉星阶道 idle t 3848
+walk L-1 [-105.953,-9.688,-118.409] 沉星阶道 idle t 3961
+PASS restore back-original windstars.base.network.dry-descent 0.0120 m
+PASS registered models, markers & carriers {"misses":[],"marks":[],"lines":[],"zone":"windstars.base.network.dry-descent","lights":7}
+FINISH {"layer":"L-1","name":"沉星阶道","xyz":[-105.953,-9.688,-118.409],"anim":"idle","aboard":-1,"swimming":false,"ground":true,"frames":3961,"swimFrames":0,"minY":-25.99,"layers":["L-1","L-2","L-1"]}
+PROBE {"samples":0,"aligned":0,"obstructed":[],"mismatched":[],"untested":45,"maxError":0,"legacy":{"old":"windstars.base.network.dry-descent","next":"windstars.base.network.dry-descent","at":[-106,-9.699999885559082,-118.4]}}
+PASS isolated tab reload 0.0001 m; guarded original untouched
+PASS underground-dry-survey frames 3961 wall ms 33898 sha256 d469095a7e824fe8625119445efdf0a904f57505077706d16cc1970537f8cbfa
+
+real	0m35.204s
+user	0m3.016s
+sys	0m1.096s

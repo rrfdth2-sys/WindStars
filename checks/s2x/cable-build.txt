@@ -1,0 +1,36 @@
+WindStars S2-X · Cable Build 10 / 0.3.5
+Generated from the checked source. Three package identities stay separate:
+- original art.windstars.realm (release key not used)
+- Build 9 preview art.windstars.realm.s2x (temporary signer not retained)
+- Build 10 cable preview art.windstars.realm.s2x.cablefix
+No device installs, signers generated only for the distinct Build 10 preview.
+Protocol, storage and WebGL gameplay verified by Chromium; no phone FPS claim.
+Offline shell c48200137b082625 20 files
+Verifies
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): true
+package: name='art.windstars.realm.s2x.cablefix' versionCode='10' versionName='0.3.5' platformBuildVersionName='15' platformBuildVersionCode='35' compileSdkVersion='35' compileSdkVersionCodename='15'
+application-label:'风与群星 索道修正版'
+PASS ZIP+DEX+all 21 application assets identical to Web
+cf740978ec7a9e559e9df8782a3ceeff26ab03cd3eb4ce2862a09fb45520cfc7  WindStars-S2X-0.3.5-B10-Cable-preview.apk
+a72af62018061b3d25c1f9a0249aa1f39103e699af32bbc28eebeece2c0384c2  WindStars-S2X-0.3.5-B10-Cable-Web.zip
+Unchanged optional pack:
+960f2ef56f922aa9aab29cd9d755a160e04378628a5473d4c29f6f1c29ba7114  windstars.aurora-garden-0.3.4.wind.json
+
+[Production Web offline after service worker activation]
+PASS offline first launch reads immutable slot
+PASS offline restart after commit
+PASS release base and SW activated
+PASS release shell offline reload
+PASS install and restart offline windstars.aurora-garden
+PASS installed namespace offline persistence
+PASS offline return to permanent map
+
+[Renderer captures / output checksums]
+9 unretouched actual game images, 4 driven-state HUD captures and 5 photo-mode fixtures.
+8.83 s H.264 decoded successfully: 53 sampled WebGL frames at 6 fps, one cut.
+Capture frame rate is not an Android performance result.
+cf740978ec7a9e559e9df8782a3ceeff26ab03cd3eb4ce2862a09fb45520cfc7  WindStars-S2X-0.3.5-B10-Cable-preview.apk
+a72af62018061b3d25c1f9a0249aa1f39103e699af32bbc28eebeece2c0384c2  WindStars-S2X-0.3.5-B10-Cable-Web.zip
+36689f16d482c0ac43bfe26a41dc473c0c5ce2456f69a5f35fe66d147617ddfb  WindStars-S2X-0.3.5-B10-Cable-evidence.zip
+9f84b5f97c0744ae2132c42e1dcd4eeac5ab95b05b8b4dc938f965d669dc27d2  WindStars-S2X-0.3.5-B10-Cable-demo.mp4

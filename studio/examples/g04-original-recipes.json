@@ -1,0 +1,287 @@
+[
+  {
+    "template": "forest_trail",
+    "prefix": "g04-forest",
+    "center": [
+      -48,
+      17.5,
+      86
+    ],
+    "layer": "L0",
+    "scale": 1.15,
+    "density": 1.1,
+    "seed": 4101,
+    "terrainRelief": {
+      "amplitude": 1.8,
+      "maxSlope": 0.65
+    },
+    "roadClearance": {
+      "width": 4.2,
+      "margin": 0.6
+    },
+    "assetMix": {
+      "canopy": [
+        "CommonTree_1",
+        "CommonTree_5",
+        "Pine_2",
+        "Pine_5"
+      ],
+      "shrub": [
+        "Bush_Common_Flowers",
+        "Fern_1"
+      ],
+      "ground": [
+        "Flower_3_Group",
+        "Rock_Medium_1"
+      ]
+    },
+    "distribution": "hierarchical"
+  },
+  {
+    "template": "mountain_canyon",
+    "prefix": "g04-canyon",
+    "center": [
+      64,
+      24,
+      -52
+    ],
+    "layer": "L0",
+    "scale": 1.2,
+    "density": 1,
+    "seed": 4202,
+    "terrainRelief": {
+      "amplitude": 4.5,
+      "maxSlope": 0.85
+    },
+    "roadClearance": {
+      "width": 5,
+      "margin": 0.8
+    },
+    "assetMix": {
+      "boulders": [
+        "Rock_Medium_1",
+        "Rock_Medium_3"
+      ],
+      "pines": [
+        "Pine_2",
+        "Pine_5",
+        "TwistedTree_1"
+      ],
+      "ground": [
+        "RockPath_Round_Wide",
+        "Fern_1"
+      ]
+    },
+    "distribution": "ridge_cluster"
+  },
+  {
+    "template": "natural_cave",
+    "prefix": "g04-cave",
+    "center": [
+      24,
+      -12,
+      96
+    ],
+    "layer": "L-1",
+    "scale": 1,
+    "density": 1.15,
+    "seed": 4303,
+    "terrainRelief": {
+      "amplitude": 1.2,
+      "maxSlope": 0.6
+    },
+    "roadClearance": {
+      "width": 4.4,
+      "margin": 0.6
+    },
+    "assetMix": {
+      "rocks": [
+        "kaykit:resource-bits:Stone_Chunks_Small",
+        "qtn:nature:Pebble_Round_1",
+        "qtn:nature:Pebble_Square_2"
+      ],
+      "accents": [
+        "qtn:nature:Mushroom_Common",
+        "kaykit:resource-bits:Copper_Nugget_Large"
+      ]
+    },
+    "distribution": "pocket_cluster"
+  },
+  {
+    "template": "mine_corridor",
+    "prefix": "g04-mine",
+    "center": [
+      -26,
+      -12,
+      -72
+    ],
+    "layer": "L-1",
+    "scale": 1.1,
+    "density": 1,
+    "seed": 4404,
+    "terrainRelief": {
+      "amplitude": 0.5,
+      "maxSlope": 0.45
+    },
+    "roadClearance": {
+      "width": 4.6,
+      "margin": 0.65
+    },
+    "assetMix": {
+      "structures": [
+        "kaykit:dungeon:pillar",
+        "kaykit:dungeon:wall_scaffold"
+      ],
+      "props": [
+        "kaykit:resource-bits:Wood_Planks_Stack_Small",
+        "kaykit:resource-bits:Parts_Cog",
+        "kaykit:resource-bits:Copper_Nugget_Large",
+        "kaykit:dungeon:bottle_B_brown"
+      ]
+    },
+    "distribution": "ribbed_corridor"
+  },
+  {
+    "template": "ancient_ruins",
+    "prefix": "g04-ruins",
+    "center": [
+      82,
+      18,
+      74
+    ],
+    "layer": "L0",
+    "scale": 1.15,
+    "density": 1.05,
+    "seed": 4505,
+    "terrainRelief": {
+      "amplitude": 1.6,
+      "maxSlope": 0.6
+    },
+    "roadClearance": {
+      "width": 4,
+      "margin": 0.6
+    },
+    "assetMix": {
+      "pillars": [
+        "Rock_Medium_3",
+        "Rock_Medium_1"
+      ],
+      "overgrowth": [
+        "TwistedTree_1",
+        "Fern_1",
+        "Bush_Common_Flowers"
+      ],
+      "ground": [
+        "RockPath_Round_Wide",
+        "Flower_3_Group"
+      ]
+    },
+    "distribution": "courtyard_ring"
+  },
+  {
+    "template": "riverbank_lakeside",
+    "prefix": "g04-river",
+    "center": [
+      -86,
+      16.5,
+      -34
+    ],
+    "layer": "L0",
+    "scale": 1.2,
+    "density": 1.1,
+    "seed": 4606,
+    "terrainRelief": {
+      "amplitude": 1.1,
+      "maxSlope": 0.55
+    },
+    "roadClearance": {
+      "width": 4.2,
+      "margin": 0.6
+    },
+    "assetMix": {
+      "trees": [
+        "CommonTree_1",
+        "CommonTree_5",
+        "TwistedTree_1"
+      ],
+      "riparian": [
+        "Bush_Common_Flowers",
+        "Fern_1",
+        "Flower_3_Group"
+      ],
+      "stones": [
+        "Rock_Medium_1",
+        "RockPath_Round_Wide"
+      ]
+    },
+    "distribution": "shoreline_belt"
+  },
+  {
+    "template": "village_courtyard",
+    "prefix": "g04-village",
+    "center": [
+      38,
+      17.5,
+      -108
+    ],
+    "layer": "L0",
+    "scale": 1.05,
+    "density": 1.1,
+    "seed": 4707,
+    "terrainRelief": {
+      "amplitude": 0.6,
+      "maxSlope": 0.45
+    },
+    "roadClearance": {
+      "width": 4.8,
+      "margin": 0.7
+    },
+    "assetMix": {
+      "props": [
+        "Prop_WoodenFence_Single",
+        "Prop_Crate",
+        "Prop_Wagon"
+      ],
+      "greenery": [
+        "CommonTree_1",
+        "Bush_Common_Flowers",
+        "Flower_3_Group",
+        "Prop_Vine1"
+      ]
+    },
+    "distribution": "courtyard_zoned"
+  },
+  {
+    "template": "sky_island",
+    "prefix": "g04-sky",
+    "center": [
+      -92,
+      112,
+      92
+    ],
+    "layer": "L+2",
+    "scale": 1.1,
+    "density": 1,
+    "seed": 4808,
+    "terrainRelief": {
+      "amplitude": 0.8,
+      "maxSlope": 0.5
+    },
+    "roadClearance": {
+      "width": 3.5,
+      "margin": 0.5
+    },
+    "assetMix": {
+      "trees": [
+        "TwistedTree_1",
+        "Pine_5"
+      ],
+      "flora": [
+        "Bush_Common_Flowers",
+        "Flower_3_Group",
+        "Rock_Medium_1"
+      ]
+    },
+    "distribution": "radial_deck"
+  }
+]

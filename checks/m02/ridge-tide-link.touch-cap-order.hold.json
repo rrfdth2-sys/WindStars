@@ -1,0 +1,20 @@
+{
+  "schema": "windstars.m02.shaft-touch.v1",
+  "source": {
+    "files": 94,
+    "bytes": 21809282,
+    "sha256": "ac77f32e4c0219518d1f638b2511d8994699f03c5b3feaf1630acd7548f59b5a"
+  },
+  "site": "4677cfc2ae3910c69fa8c5bbf40c958051edca38982b0aa26a8a67cb614abd40",
+  "harness": "4bc37cb5f606683e20756433c02fe9a39aac2055a8f7775ba72d258874f8b379",
+  "status": "HOLD",
+  "android": "NOT RUN",
+  "scope": "Only the new shaft handover and conservative return at the original stations. No other Ridge/Saddle rail replay.",
+  "events": [],
+  "screens": {},
+  "faults": [
+    "Error: M02 closed port has no running head at m02.ridge-link.saddle.limit\n    at s1 (https://appassets.androidplatform.net/assets/m02-spread-install-nehzPRAQ.js:1:121866)\n    at Object.Ut [as openTideShaft] (https://appassets.androidplatform.net/assets/m02-shaft-entry-Q9dUpugH.js:1:32620)\n    at async Module.Q1 [as openM02WorldRail] (https://appassets.androidplatform.net/assets/m02-dual-entry-CXstojyQ.js:2:162131)\n    at async Pr (https://appassets.androidplatform.net/assets/index-KvVFIOA1.js:871:7256)"
+  ],
+  "error": "AssertionError [ERR_ASSERTION]: 加载失败 · Error: M02 closed port has no running head at m02.ridge-link.saddle.limit\n\nundefined !== '1'\n\n    at boot (file:///tmp/ws-m02-mine-interchange/tests/m02-shaft-touch.mjs:162:9)\n    at async file:///tmp/ws-m02-mine-interchange/tests/m02-shaft-touch.mjs:165:2",
+  "analysis": "The real Saddle terminal cap probe ran before the same host mounted the measured steel. Actual running-head ownership rejected the unordered mount, before copied save activation. Order changed, not the cap or clearance gate."
+}

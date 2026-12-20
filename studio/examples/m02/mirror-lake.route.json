@@ -1,0 +1,234 @@
+{
+  "schema": "windstars.forge.rail-earthwork.v1",
+  "scope": "ISOLATED_REGIONAL_CANDIDATE",
+  "surveySource": "7a10d4b1704a085a4f12cbe733dbd2eb080f2232",
+  "alignmentSha256": "6b6534851c91163780ef3ec14cb66e7dccbcc020861992cd86fd3701ca73742e",
+  "map": {
+    "schema": "windstars.rail.region.v1",
+    "id": "m02.mirror-lake",
+    "revision": 1,
+    "world": "windstars",
+    "units": "m",
+    "north": "-Z",
+    "runs": [
+      {
+        "id": "m02.mirror-lake.shore",
+        "layer": "L0",
+        "direction": "both",
+        "gaugeM": 1.06,
+        "maxGrade": 0.16,
+        "minRadiusM": 6,
+        "edges": [
+          {
+            "id": "m02.mirror-lake.shore.1",
+            "points": [
+              [
+                35.75841011489059,
+                3.228772823873081,
+                -63.12357081573
+              ],
+              [
+                37.590592179723764,
+                3.228772823873081,
+                -61.67873403403177
+              ],
+              [
+                39.42277424455694,
+                3.228772823873081,
+                -60.23389725233355
+              ],
+              [
+                41.25495630939012,
+                3.228772823873081,
+                -58.78906047063532
+              ]
+            ]
+          },
+          {
+            "id": "m02.mirror-lake.shore.2",
+            "points": [
+              [
+                41.25495630939012,
+                3.228772823873081,
+                -58.78906047063532
+              ],
+              [
+                48.83374379142631,
+                3.228772823873081,
+                -52.81251964268164
+              ],
+              [
+                56.41253127346249,
+                1.5675579225375273,
+                -46.83597881472796
+              ],
+              [
+                63.991318755498675,
+                1.5675579225375273,
+                -40.859437986774275
+              ]
+            ]
+          },
+          {
+            "id": "m02.mirror-lake.shore.3",
+            "points": [
+              [
+                63.991318755498675,
+                1.5675579225375273,
+                -40.859437986774275
+              ],
+              [
+                65.82350082033184,
+                1.5675579225375273,
+                -39.414601205076046
+              ],
+              [
+                67.65568288516502,
+                1.5675579225375273,
+                -37.969764423377825
+              ],
+              [
+                69.4878649499982,
+                1.5675579225375273,
+                -36.5249276416796
+              ]
+            ]
+          }
+        ]
+      }
+    ],
+    "stops": [
+      {
+        "id": "m02.mirror-lake.north-bank",
+        "title": "镜月北岸站",
+        "runId": "m02.mirror-lake.shore",
+        "sM": 3.6
+      },
+      {
+        "id": "m02.mirror-lake.east-bank",
+        "title": "浮岛湾站",
+        "runId": "m02.mirror-lake.shore",
+        "sM": 39.41247370796141
+      }
+    ],
+    "lines": [
+      {
+        "id": "m02.mirror-lake.service",
+        "title": "镜月湖观景线",
+        "runs": [
+          "m02.mirror-lake.shore"
+        ]
+      }
+    ],
+    "devices": [],
+    "ports": [
+      {
+        "id": "m02.mirror-lake.north",
+        "runId": "m02.mirror-lake.shore",
+        "end": "start"
+      },
+      {
+        "id": "m02.mirror-lake.east",
+        "runId": "m02.mirror-lake.shore",
+        "end": "end"
+      }
+    ],
+    "links": [],
+    "resources": []
+  },
+  "construction": {
+    "protectedRegion": "windstars.base.site.mirror",
+    "noGroundEdits": true,
+    "bothUnlinkedPortsClosed": true,
+    "stops": [
+      {
+        "id": "m02.mirror-lake.north-bank",
+        "title": "镜月北岸站",
+        "sM": 3.6,
+        "platform": {
+          "side": -1,
+          "centerOffsetM": 2.02,
+          "widthM": 1.26,
+          "lengthM": 5.9,
+          "datumOffsetM": 0.5,
+          "center": [
+            39.83602114307482,
+            3.728772823873081,
+            -62.48054025437974
+          ],
+          "tangent": [
+            0.7852208849285033,
+            0,
+            0.6192157635849542
+          ]
+        }
+      },
+      {
+        "id": "m02.mirror-lake.east-bank",
+        "title": "浮岛湾站",
+        "sM": 39.41247370796141,
+        "platform": {
+          "side": -1,
+          "centerOffsetM": 2.02,
+          "widthM": 1.26,
+          "lengthM": 5.9,
+          "datumOffsetM": 0.5,
+          "center": [
+            67.91188560669721,
+            2.067557922537527,
+            -40.34025057814101
+          ],
+          "tangent": [
+            0.7852208849285033,
+            0,
+            0.6192157635849542
+          ]
+        }
+      }
+    ],
+    "paths": [
+      {
+        "stopId": "m02.mirror-lake.north-bank",
+        "nose": "west",
+        "waypoints": [
+          [
+            32.546553927988526,
+            -68.22892659299339
+          ],
+          [
+            30.06002112571493,
+            -70.18977651101241
+          ]
+        ],
+        "leadM": 2,
+        "landingFeatherM": 2,
+        "anchorId": "moon.lake.ring.footpath"
+      },
+      {
+        "stopId": "m02.mirror-lake.east-bank",
+        "nose": "east",
+        "waypoints": [
+          [
+            75.20135282178347,
+            -34.591864239527354
+          ],
+          [
+            77.68788562405707,
+            -32.63101432150834
+          ]
+        ],
+        "leadM": 2,
+        "landingFeatherM": 2,
+        "anchorId": "moon.lake.east-bank"
+      }
+    ],
+    "naturalRoadEnds": [
+      [
+        32.90700949612773,
+        4.1008086614534935,
+        -80.81498408917976,
+        "L0"
+      ]
+    ]
+  }
+}

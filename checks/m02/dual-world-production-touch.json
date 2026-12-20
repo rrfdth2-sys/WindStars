@@ -1,0 +1,335 @@
+{
+  "schema": "windstars.m02.world-dual-host.L2.v1",
+  "result": "PASS two scoped native-production Web touch contexts; not a continuous ride between the independent services",
+  "build": {
+    "scope": "ISOLATED WEB ONLY",
+    "source": {
+      "world": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+      "earlierWeb": "7018579ea37abc4e4d3e8cd30276fe41e3ceaf8f12e7c5b17925ddaa158d92d7",
+      "route": "38688031419c1266e03eb84ab7a70798e562a23efe082bebdae180f27cfdde1e",
+      "surveyedWorks": "71a327b36555d3aeaa1c454c524d175e66b63a0b9398a961216e738c8d71f1b2",
+      "isolatedThrough": true,
+      "dual": true,
+      "jadeRoute": "237d6e3c65f05d909bd05c1368dfd6e29682e9cdbc2180e6f21c576946f86f9a",
+      "jadeWorks": "43150d9fe463c9d71f8a05d5b0ef62fc655a1ddd002aa56d54c7ecd50b81b4d3",
+      "originalRoute": "01af9ed62078c029e11bfd8a07ad72c369e1d1c43675b3fe5d9fff90faa91c0f",
+      "originalWorks": "608833946ec505734f42bc4bec630bf36076318c0095e8411c67459154be0c6f"
+    },
+    "result": {
+      "files": 77,
+      "bytes": 20841159,
+      "sha256": "723648a28903c94410a15db8407e0b274967083a78010213d8d3575bcf7283ca"
+    },
+    "android": "NOT RUN",
+    "signing": "NOT RUN"
+  },
+  "retained": {
+    "atlasL1": "4a8f4e584735818ee41fabcf7cb37202d984eee5",
+    "creekwindL2": "034229b66511dd5561a1ae56fd1bd564121d026b",
+    "jadeL2": "e40242dd9f1918c031c282b5b0f74db9c8473ff6"
+  },
+  "implementationTree": "daca97799e0a028f7bb0f79181d723dd340a941d",
+  "contexts": [
+    {
+      "schema": "windstars.m02.world-touch.v1",
+      "result": "PASS joint production touch creekwind",
+      "android": "NOT RUN",
+      "saveIsolation": "PASS original v2 slots unchanged; current same native region and L0",
+      "source": {
+        "terrain": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+        "route": "38688031419c1266e03eb84ab7a70798e562a23efe082bebdae180f27cfdde1e",
+        "earthwork": "71a327b36555d3aeaa1c454c524d175e66b63a0b9398a961216e738c8d71f1b2",
+        "web": "5a9f5b9d981d32f4fa4cdd4af8af6134dcd8da527d5272eda7d3073ed1e5c468",
+        "files": 77,
+        "bytes": 20841159,
+        "firstLineRoute": "01af9ed62078c029e11bfd8a07ad72c369e1d1c43675b3fe5d9fff90faa91c0f",
+        "firstLineWorks": "608833946ec505734f42bc4bec630bf36076318c0095e8411c67459154be0c6f",
+        "jadeRoute": "237d6e3c65f05d909bd05c1368dfd6e29682e9cdbc2180e6f21c576946f86f9a",
+        "jadeWorks": "43150d9fe463c9d71f8a05d5b0ef62fc655a1ddd002aa56d54c7ecd50b81b4d3"
+      },
+      "events": [
+        {
+          "name": "two independent idle services from actual old-world entrance",
+          "x": 240.85101,
+          "s": 3.6,
+          "v": 0,
+          "p": [
+            242.49991,
+            24.88673,
+            141.19972
+          ],
+          "cart": [
+            240.85101,
+            23.74,
+            137.78442
+          ],
+          "sceneOwners": [
+            [
+              "m02.creekwind-south",
+              3.6,
+              0,
+              0
+            ],
+            [
+              "m02.jade-south",
+              3.6,
+              0,
+              0
+            ]
+          ],
+          "active": "",
+          "phase": "walk",
+          "cruise": "off",
+          "board": false,
+          "station": "m02.east-meadow",
+          "ground": true,
+          "collider": true,
+          "target": null,
+          "queries": 0,
+          "revision": 0,
+          "actualFixedMotion": [
+            0,
+            0
+          ],
+          "seam": [
+            6,
+            0.0001097
+          ],
+          "blocker": null,
+          "protectedWater": "86fd3ed444e27c5d9d36268a3f5f31801be7600c9569ed321f056aeb6d4a1e6f",
+          "buildWaterBridge": null,
+          "label": ""
+        },
+        {
+          "name": "one physical local ride with inactive service unchanged",
+          "x": 241.96939,
+          "s": 4.80148,
+          "v": 1.62495,
+          "p": [
+            241.80184,
+            24.739,
+            137.41113
+          ],
+          "cart": [
+            241.96939,
+            23.74,
+            137.34535
+          ],
+          "sceneOwners": [
+            [
+              "m02.creekwind-south",
+              4.801484180845278,
+              1.6249479073858748,
+              1
+            ],
+            [
+              "m02.jade-south",
+              3.6,
+              0,
+              0
+            ]
+          ],
+          "active": "m02.creekwind-south",
+          "phase": "ride",
+          "cruise": "run",
+          "board": false,
+          "station": "",
+          "ground": true,
+          "collider": false,
+          "target": "m02.creekwind-sw",
+          "queries": 1455,
+          "revision": 1,
+          "actualFixedMotion": [
+            90,
+            0.02708247
+          ],
+          "seam": [
+            6,
+            0.0001097
+          ],
+          "blocker": null,
+          "protectedWater": "86fd3ed444e27c5d9d36268a3f5f31801be7600c9569ed321f056aeb6d4a1e6f",
+          "buildWaterBridge": null,
+          "label": "1.62 m/s · 自动前往 溪风村西南站"
+        },
+        {
+          "name": "both services drawn on existing Atlas; gold path belongs only to occupied service",
+          "actual": "5/11/2",
+          "owners": [
+            "m02.creekwind-south"
+          ],
+          "other": [
+            "m02.jade-south",
+            3.6,
+            0,
+            0
+          ]
+        }
+      ],
+      "snapshots": {
+        "dual-creekwind-active": "e7a84a472252f8c48a86e17655c7da75bc4e010065b577c6e2fe21e383b2311c",
+        "dual-creekwind-atlas": "7f651b1c4b940b6890e57321a9dac576cbba9a03978552580dc37eb7d8b6bd7b"
+      },
+      "faults": [],
+      "stage": "dual-creekwind",
+      "negative": false,
+      "walkTouchSamples": 32,
+      "motionSamples": 32
+    },
+    {
+      "schema": "windstars.m02.world-touch.v1",
+      "result": "PASS joint production touch jade",
+      "android": "NOT RUN",
+      "saveIsolation": "PASS original v2 slots unchanged; current same native region and L0",
+      "source": {
+        "terrain": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+        "route": "38688031419c1266e03eb84ab7a70798e562a23efe082bebdae180f27cfdde1e",
+        "earthwork": "71a327b36555d3aeaa1c454c524d175e66b63a0b9398a961216e738c8d71f1b2",
+        "web": "5a9f5b9d981d32f4fa4cdd4af8af6134dcd8da527d5272eda7d3073ed1e5c468",
+        "files": 77,
+        "bytes": 20841159,
+        "firstLineRoute": "01af9ed62078c029e11bfd8a07ad72c369e1d1c43675b3fe5d9fff90faa91c0f",
+        "firstLineWorks": "608833946ec505734f42bc4bec630bf36076318c0095e8411c67459154be0c6f",
+        "jadeRoute": "237d6e3c65f05d909bd05c1368dfd6e29682e9cdbc2180e6f21c576946f86f9a",
+        "jadeWorks": "43150d9fe463c9d71f8a05d5b0ef62fc655a1ddd002aa56d54c7ecd50b81b4d3"
+      },
+      "events": [
+        {
+          "name": "two independent idle services from actual old-world entrance",
+          "x": 240.85101,
+          "s": 3.6,
+          "v": 0,
+          "p": [
+            165.38,
+            8.0671,
+            196
+          ],
+          "cart": [
+            240.85101,
+            23.74,
+            137.78442
+          ],
+          "sceneOwners": [
+            [
+              "m02.creekwind-south",
+              3.6,
+              0,
+              0
+            ],
+            [
+              "m02.jade-south",
+              3.6,
+              0,
+              0
+            ]
+          ],
+          "active": "",
+          "phase": "walk",
+          "cruise": "off",
+          "board": false,
+          "station": "m02.east-meadow",
+          "ground": true,
+          "collider": true,
+          "target": null,
+          "queries": 0,
+          "revision": 0,
+          "actualFixedMotion": [
+            0,
+            0
+          ],
+          "seam": [
+            6,
+            0.0001097
+          ],
+          "blocker": null,
+          "protectedWater": "86fd3ed444e27c5d9d36268a3f5f31801be7600c9569ed321f056aeb6d4a1e6f",
+          "buildWaterBridge": null,
+          "label": ""
+        },
+        {
+          "name": "one physical local ride with inactive service unchanged",
+          "x": 171.74762,
+          "s": 4.74762,
+          "v": 1.58912,
+          "p": [
+            171.56762,
+            9.119,
+            204.4
+          ],
+          "cart": [
+            171.74762,
+            8.12,
+            204.4
+          ],
+          "sceneOwners": [
+            [
+              "m02.creekwind-south",
+              3.6,
+              0,
+              0
+            ],
+            [
+              "m02.jade-south",
+              4.747617665294124,
+              1.589116632308799,
+              1
+            ]
+          ],
+          "active": "m02.jade-south",
+          "phase": "ride",
+          "cruise": "off",
+          "board": false,
+          "station": "",
+          "ground": true,
+          "collider": false,
+          "target": "m02.jade-south.east",
+          "queries": 821,
+          "revision": 1,
+          "actualFixedMotion": [
+            88,
+            0.02648528
+          ],
+          "seam": [
+            6,
+            0.0001097
+          ],
+          "blocker": null,
+          "protectedWater": "86fd3ed444e27c5d9d36268a3f5f31801be7600c9569ed321f056aeb6d4a1e6f",
+          "buildWaterBridge": null,
+          "label": "1.59 m/s · 自动前往 玉谷南东站"
+        },
+        {
+          "name": "both services drawn on existing Atlas; gold path belongs only to occupied service",
+          "actual": "5/11/2",
+          "owners": [
+            "m02.jade-south"
+          ],
+          "other": [
+            "m02.creekwind-south",
+            3.6,
+            0,
+            0
+          ]
+        }
+      ],
+      "snapshots": {
+        "dual-jade-atlas": "058aa370a201a1d2d3a530858732ad8ecb0476aef2e600d27519551d371df5f7",
+        "dual-jade-stopped": "ccbbd2dabb1f1d35a01efd85e6056fb051e4b03c64c6b4f25eca3d6d7c6f2f07"
+      },
+      "faults": [],
+      "stage": "dual-jade",
+      "negative": false,
+      "walkTouchSamples": 37,
+      "motionSamples": 72
+    }
+  ],
+  "guard": "One physical host, one rider claim, separate route indices and Atlas projections. No station teleport or cross-service route and no new terrain change; final fixtures are byte exact.",
+  "scope": "Two existing-type v2 entrance saves on one exact artifact, two real short rides and live native chart interactions, not a verified pedestrian transfer between locales.",
+  "harnessNotes": [
+    "Wait for real toolkit drawer visibility before acting",
+    "Local chart crop is view-dependent; physically selecting Global is needed before counting all 5 stops, 11 spans and 2 vehicles",
+    "Software moving-scene capture initially timed out in Jade while vehicle had correctly moved; replayed only Jade under unchanged artifact, prioritizing live route, chart, braking and original save comparison"
+  ],
+  "android": "NOT RUN",
+  "signing": "NOT RUN"
+}

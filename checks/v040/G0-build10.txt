@@ -1,0 +1,274 @@
+==> npm run build
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> wind-and-stars@0.3.5 prebuild
+> npm run assets
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> wind-and-stars@0.3.5 assets
+> node tools/assets.mjs
+
+40520 26 28
+120612 22266
+
+> wind-and-stars@0.3.5 build
+> tsc --noEmit && vite build --base=./
+
+vite v6.4.6 building for production...
+transforming...
+✓ 78 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                          8.55 kB │ gzip:   3.17 kB
+dist/assets/index-BBOZYam9.css          10.33 kB │ gzip:   3.35 kB
+dist/assets/index-DS4jvos8.js          260.56 kB │ gzip: 118.21 kB
+dist/assets/three-BVk2bQcm.js          697.79 kB │ gzip: 187.49 kB
+dist/assets/rapier-wasm-DtoftTa9.js  2,403.95 kB │ gzip: 890.08 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 2.79s
+
+> wind-and-stars@0.3.5 postbuild
+> node tools/offline.mjs
+
+Offline shell c48200137b082625 20 files
+
+real	0m7.860s
+user	0m9.756s
+sys	0m2.165s
+==> npm run test:storage
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> wind-and-stars@0.3.5 test:storage
+> node tests/journal.mjs && node tests/saves.mjs
+
+PASS inspection cannot modify enabled packs
+PASS concurrent install rejected by generation
+PASS offline first launch reads immutable slot
+PASS offline restart after commit
+PASS unconfirmed phase journaled
+PASS interrupted launch rolls back
+PASS failed scene rolls back
+PASS corruption on disk rejects trial
+PASS two packages coexist and update
+PASS old package remained available across clean
+PASS only unreferenced object removed
+PASS uninstall leaves other namespace intact
+PASS old bytes backed up before v2 migration
+PASS stable v1 numbering and deduplication
+PASS repeat launch is idempotent
+PASS stale tab cannot overwrite active progress
+PASS export import roundtrip
+PASS tampered backup rejected
+PASS explicit import preserves previous save
+PASS export prior snapshot
+PASS invalid save protected from overwrite
+
+real	0m2.335s
+user	0m1.828s
+sys	0m0.481s
+==> npm run test:protocol
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> wind-and-stars@0.3.5 test:protocol
+> node tests/protocol.mjs
+
+PASS two independent namespaces and semantic version ranges
+PASS reject incorrect SHA
+PASS reject wrong size
+PASS reject traversal
+PASS reject absolute path
+PASS reject unknown executable
+PASS reject undeclared file
+PASS reject foreign world
+PASS reject protocol
+PASS reject core range
+PASS reject bad region
+PASS reject override
+PASS reject unsafe migration
+PASS reject inline extension
+PASS reject duplicate region
+PASS reject symlink
+PASS reject unknown body
+PASS reject URL
+PASS dependency ordering and missing dependency
+PASS cycle, conflict, duplicate plot, wrong dependency and file cap
+
+real	0m0.336s
+user	0m0.297s
+sys	0m0.063s
+==> node tests/grand-tour.mjs
+spawn L0 [0,18.338,115]  idle t 0
+walk L0 [-29.056,8.616,80.978]  idle t 650
+walk L0 [-80.982,3.446,28.908]  idle t 1639
+walk L0 [-110.91,3.144,-0.863]  idle t 2220
+walk L0 [-143.97,8.312,-20.045]  idle t 2804
+walk L0 [-143.941,8.7,-35.881]  idle t 3160
+walk L-1 [-143.941,-9.688,-90.992] 辉晶洞窟 idle t 3903
+walk L-1 [-126.019,-9.688,-90.992] 辉晶东西矿轨 idle t 4163
+walk L-1 [-112.961,-9.688,-90.992] 折光大矿厅 idle t 4360
+walk L-1 [-92.106,-9.688,-90.992] 辉晶东西矿轨 idle t 4659
+walk L-1 [-92.105,-9.688,-112.846] 巡矿环线 idle t 4970
+walk L-1 [-106.038,-9.688,-113.011] 巡矿环线 idle t 5179
+walk L-1 [-121.887,-9.688,-113.011] 巡矿环线 idle t 5412
+walk L-1 [-121.888,-9.688,-90.944] 折光大矿厅 idle t 5726
+walk L-1 [-112.97,-9.688,-90.943] 折光大矿厅 idle t 5869
+walk L0 [-112.969,2.612,-49.994]  idle t 6498
+PASS old gate > crystal > full mine loop > second exit, no warp / flight
+walk L-1 [-112.969,-9.688,-90.945] 折光大矿厅 idle t 7058
+walk L-1 [-121.887,-9.688,-90.946] 折光大矿厅 idle t 7201
+walk L-1 [-121.888,-9.688,-113.031] 巡矿环线 idle t 7515
+walk L-1 [-106.039,-9.688,-113.032] 巡矿环线 idle t 7748
+walk L-2 [-106.038,-25.988,-160.045] 沉星阶道 idle t 8386
+walk L-2 [-106.038,-25.988,-199.917] 沉星阶道 idle t 8931
+walk L-2 [-144.041,-25.989,-199.919] 星泉密殿 idle t 9452
+PASS non-diving approach all the way to old sanctuary
+walk L-2 [-106.025,-25.988,-199.919] 沉星阶道 idle t 9973
+walk L-2 [-106.024,-25.988,-160.048] 沉星阶道 idle t 10518
+walk L-2 [-83.957,-25.988,-160.047] 琉璃暗河 idle t 10832
+walk L-2 [-83.957,-25.988,-197.034] 潮汐祭场 idle t 11717
+walk L-2 [-83.957,-25.988,-160.091] 琉璃暗河 idle t 12313
+walk L-2 [-106.024,-25.988,-160.09] 沉星阶道 idle t 12627
+walk L-1 [-106.025,-9.688,-113.056] 巡矿环线 idle t 13370
+walk L-1 [-121.874,-9.688,-113.056] 巡矿环线 idle t 13603
+walk L-1 [-122.038,-9.688,-91.037] 折光大矿厅 idle t 13917
+walk L-1 [-143.891,-9.688,-91.037] 辉晶洞窟 idle t 14228
+walk L0 [-144.068,8.981,-34.159]  idle t 15124
+PASS new river: curtain rejects surface, two-way dive, reverse ascent {"layer":"L0","name":"","xyz":[-144.068,8.981,-34.159],"anim":"idle","aboard":-1,"swimming":false,"ground":true,"frames":15124,"swimFrames":979,"minY":-31.99,"layers":["L0","L-1","L0","L-1","L-2","L-1","L0"]}
+walk L-1 [-144.067,-9.688,-90.887] 辉晶洞窟 idle t 15888
+walk L-1 [-86.027,-9.688,-90.888] 辉晶东西矿轨 idle t 16670
+walk L-1 [-86.026,-9.606,-87.573] 矿脉下站 idle t 16741
+walk L-1 [-86.026,-9.686,-83.966] 青铜矿梯 idle t 16815
+ore-lift 0 -> 1 132 remaining frames berth [ -86, 9.281999577999114, -87.55000000000001 ] arrival [ -86, 9.2, -84 ]
+walk L0 [-86.044,9.294,-87.586] 银松林站 idle t 17176
+walk L0 [-86.039,9.288,-90.926]  idle t 17247
+walk L0 [-86.039,9.214,-84.15] 青铜矿梯 idle t 17363
+ore-lift 1 -> 0 208 remaining frames berth [ -86, 9.281999577999114, -87.55000000000001 ] arrival [ -86, -9.7, -84 ]
+walk L-1 [-86.039,-9.688,-90.928] 辉晶东西矿轨 idle t 17763
+PASS mine lift walking approach / return / jump / safe berth {"layer":"L-1","name":"辉晶东西矿轨","xyz":[-86.039,-9.688,-90.928],"anim":"idle","aboard":-1,"swimming":false,"ground":true,"frames":17763,"swimFrames":979,"minY":-31.99,"layers":["L0","L-1","L0","L-1","L-2","L-1","L0","L-1","L0","L-1"]}
+walk L-1 [-143.851,-9.689,-90.93] 辉晶洞窟 idle t 18542
+walk L0 [-143.973,8.979,-33.948]  idle t 19441
+walk L0 [-143.974,8.312,-19.965]  idle t 19650
+walk L0 [-111.106,3.108,-0.97]  idle t 20210
+walk L0 [-81.09,3.461,28.888]  idle t 20797
+walk L0 [-28.831,8.447,80.874]  idle t 21855
+walk L0 [0.064,18.266,114.857]  idle t 22637
+walk L0 [31.041,4.332,95.08]  idle t 23173
+walk L0 [48.165,4.226,91.941]  land t 23478
+walk L0 [57.854,8.722,92.025]  idle t 23669
+walk L0 [58.953,7.794,83.5] 古镇索道 idle t 23815
+walk L0 [58.953,7.714,80.124] 听云缆车 idle t 23886
+ridge-cable 0 -> 1 1233 remaining frames berth [ 59, 7.781999577999114, 83.55 ] arrival [ 145, 78.3, -134 ]
+walk L+1 [145.098,78.394,-137.585] 听云索道 idle t 25385
+walk L+1 [145.098,78.311,-140.037] 听云索道 idle t 25444
+walk L+1 [145.098,78.394,-142.427] 栈道升降台 idle t 25503
+walk L+1 [145.098,78.314,-146.033] 凌霄升降台 idle t 25577
+azure-lift 0 -> 1 430 remaining frames berth [ 145, 78.38200243902206, -142.45 ] arrival [ 145, 112, -146 ]
+walk L+2 [145.098,112.094,-142.488] 流芳花园 idle t 26157
+walk L+2 [145.098,112.012,-131.975] 流芳花园 idle t 26321
+walk L+2 [170.875,110.903,-131.974]  idle t 26683
+walk L+2 [195.961,112.011,-131.974] 观澜天台 idle t 27039
+walk L+2 [195.96,112.094,-143.368] 观澜天台 idle t 27215
+walk L+2 [195.96,112.014,-146.975] 环星云舟 idle t 27289
+constellation 0 -> 1 93 remaining frames berth [ 207, 122.08199480962753, -170.55 ] arrival [ 207, 122, -167 ]
+walk L+2 [206.966,122.094,-170.521] 浮光观星岛 idle t 27608
+walk L+2 [206.965,122.012,-179.902] 浮光观星岛 idle t 27757
+walk L+2 [206.965,122.014,-167.118] 环星云舟 idle t 27951
+constellation 1 -> 2 169 remaining frames berth [ 207, 122.08199480962753, -170.55 ] arrival [ 171, 112, -196 ]
+walk L+2 [170.965,112.094,-199.431] 天衡港 idle t 28267
+walk L+2 [170.964,112.012,-207.889] 天衡台 idle t 28404
+walk L+2 [167.129,112.012,-207.889] 天衡台 idle t 28481
+PASS unpowered ground > mountain > sky > two gardens > two sailing legs > original Zenith
+walk L+2 [170.965,112.012,-207.889] 天衡台 idle t 28558
+walk L+2 [170.966,112.014,-196.026] 环星云舟 idle t 28740
+constellation 2 -> 1 169 remaining frames berth [ 171, 112.08199480962753, -199.55 ] arrival [ 207, 122, -167 ]
+constellation 1 -> 0 169 remaining frames berth [ 207, 122.08199480962753, -170.55 ] arrival [ 196, 112, -147 ]
+walk L+2 [195.965,112.012,-131.95] 观澜天台 idle t 29454
+walk L+2 [144.954,112.012,-131.948] 流芳花园 idle t 30146
+walk L+2 [144.953,112.014,-145.886] 凌霄升降台 idle t 30355
+azure-lift 1 -> 0 430 remaining frames berth [ 145, 112.08199480962753, -142.45 ] arrival [ 145, 78.3, -146 ]
+walk L+1 [144.953,78.312,-140.031] 听云索道 idle t 30965
+walk L+1 [144.953,78.314,-133.964] 听云缆车 idle t 31072
+ridge-cable 1 -> 0 1346 remaining frames berth [ 145, 78.38200243902206, -137.55 ] arrival [ 59, 7.7, 80 ]
+walk L0 [58.954,7.794,83.579] 古镇索道 idle t 32568
+walk L0 [57.993,8.768,92.04]  idle t 32720
+walk L0 [48.141,4.235,92.035]  idle t 32875
+PASS complete two-way trip, no flight / warp {"layer":"L0","name":"","xyz":[48.141,4.235,92.035],"anim":"idle","aboard":-1,"swimming":false,"ground":true,"frames":32875,"swimFrames":979,"minY":-31.99,"layers":["L0","L-1","L0","L-1","L-2","L-1","L0","L-1","L0","L-1","L0","L+1","L+2","L+1","L0"]}
+walk L0 [31.137,4.289,94.953]  idle t 33189
+walk L0 [-0.037,18.275,114.906]  idle t 33827
+PASS continuous five-layer circuit, back to spawn in the same game, no flight / warp / reload {"layer":"L0","name":"","xyz":[-0.037,18.275,114.906],"anim":"idle","aboard":-1,"swimming":false,"ground":true,"frames":33827,"swimFrames":979,"minY":-31.99,"layers":["L0","L-1","L0","L-1","L-2","L-1","L0","L-1","L0","L-1","L0","L+1","L+2","L+1","L0"]}
+
+real	0m24.254s
+user	0m2.036s
+sys	0m0.576s
+==> npm run test:cable
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> wind-and-stars@0.3.5 test:cable
+> node tests/cable-clearance.mjs && node tests/cable-interlock.mjs
+
+{
+  "report": [],
+  "total": 0,
+  "runs": [
+    1423,
+    1423
+  ],
+  "end": [
+    59,
+    7.7,
+    80
+  ]
+}
+spawn L0 [0,18.298,115]  idle t 0
+walk L0 [30.928,4.335,95.058]  idle t 536
+walk L0 [48.255,4.752,91.972]  fall t 850
+walk L0 [57.829,8.712,92.061]  idle t 1041
+walk L0 [58.925,7.794,83.55] 古镇索道 idle t 1187
+walk L0 [58.925,7.714,79.963] 听云缆车 idle t 1261
+walk L0 [58.925,7.714,80.184] 听云缆车 land t 1378
+walk L0 [58.925,7.794,83.502] 古镇索道 idle t 1451
+PASS door panel is solid; threshold reopens before motion; able to step back onto the real lower pier {"doors":"reopening","opening":0.5999999999999994,"distance":0,"velocity":0,"motor":"idle","side":1,"station":0,"destination":0,"on":true,"held":false,"position":[59,7.7,80],"actor":[58.92527389526367,7.714000358581543,81.13155364990234],"prompt":"门口有阻挡 · 重新开门","door":1.400679999999999,"wheel":0,"drive":0}
+walk L0 [58.925,7.714,80.128] 听云缆车 idle t 1522
+PASS uphill closed stationary departure, locked motion, deceleration and open-on-stop {"first":[59,7.7,80],"approach":[145,78.3,-134],"phases":["closing:idle","locked:idle","locked:accelerating","locked:cruise","locked:braking","opening:idle","open:idle"],"min":0.0009840476834383116,"max":13.19154554340571,"last":0.006887276744009796,"wheel":616.1051384475662,"rotor":347.5464883550373,"distance":271.0862609169291,"actor":[144.92529296875,78.31400360107422,-133.8723907470703],"saved":[145,78.38200243902206,-137.55]}
+walk L+1 [144.925,78.394,-137.416] 听云索道 idle t 3018
+walk L+1 [144.926,78.312,-139.868] 听云索道 idle t 3077
+walk L+1 [144.926,78.314,-134.013] 听云缆车 idle t 3181
+PASS reverse closed stationary departure, locked motion, deceleration and open-on-stop {"first":[145,78.3,-134],"approach":[59,7.7,80],"phases":["closing:idle","locked:idle","locked:accelerating","locked:cruise","locked:braking","opening:idle","open:idle"],"min":0.0009840476832323475,"max":13.19154554340571,"last":0.006887276743525701,"wheel":9.945785411424993e-12,"rotor":5.610443052598714e-12,"distance":4.376145581026997e-12,"actor":[58.92599868774414,7.714000358581543,79.98734283447266],"saved":[59,7.781999577999114,83.55]}
+walk L0 [58.926,7.794,83.531] 古镇索道 idle t 4677
+PASS directional gear and roller travel returns to original angular phase; player walked back off the car
+
+real	0m21.306s
+user	0m3.051s
+sys	0m0.878s
+==> node tests/transit-cases.mjs
+recall ore-lift 0→1 L0 [ -86, 9.293944969177247, -87.55000305175781 ]
+recall ore-lift 1→0 L-1 [ -86, -9.606054649353027, -87.55000305175781 ]
+recall ridge-cable 0→1 L+1 [ 145, 78.39394439697266, -137.5500030517578 ]
+recall ridge-cable 1→0 L0 [ 59, 7.793944969177246, 83.55000305175781 ]
+recall azure-lift 0→1 L+2 [ 145, 112.09394134521484, -142.4499969482422 ]
+recall azure-lift 1→0 L+1 [ 145, 78.39394439697266, -142.4499969482422 ]
+recall constellation 0→1→2 L+2 [ 171, 112.09394134521484, -199.5500030517578 ]
+recall constellation 2→1 L+2 [ 207, 122.09404052734375, -170.5500030517578 ]
+recall constellation 1→0 L+2 [ 196, 112.09404052734375, -143.4499969482422 ]
+recall constellation 0→1→2 L+2 [ 171, 112.09394134521484, -199.5500030517578 ]
+recall constellation 2→1→0 L+2 [ 196, 112.09394134521484, -143.4499969482422 ]
+PASS interrupted cable / map close / page reload onto mountain pier [ 145, 78.39394439697266, -137.5500030517578 ]
+PASS layer tabs, station destinations, altitude, discovered-station travel [ 59, 7.793944969177246, 83.55000305175781 ]
+
+real	0m18.245s
+user	0m2.424s
+sys	0m0.797s
+==> node tests/aurora.mjs
+PASS old and new packs together, west bridge physical crossing and reload [ 119.99458312988281, 110.8931509399414, -131.99594116210938 ] [ 119.99458312988281, 110.89318145751953, -131.99594116210938 ]
+PASS browser save file export/import 847 bytes
+PASS uninstall on temporary bridge -> permanent garden, prior pack and earned progress preserved [ 137, 112.01210083007813, -132 ]
+
+real	0m44.071s
+user	0m3.128s
+sys	0m1.039s
+COMPLETE

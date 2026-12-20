@@ -1,0 +1,101 @@
+{
+  "scope": "ISOLATED NORTH BORE ENGINEERING DRY WEB ONLY",
+  "fixedPanels": "PASS actual production original right-wall sector s5.30–5.99 in both directions",
+  "wholeInspectionSample": "HOLD actual native forward predictive contact at the real inspection bay floor",
+  "structuralSource": {
+    "commit": "a0781f79121031f27365ead15479f476df96c1f9",
+    "scope": "isolated closed engineering sample",
+    "sceneryDerivative": "b5de759d07ade14caf8d92b6ad65337afbaf355716fd659b2b14836ff75a6ed7",
+    "bore": "67bce9df85788f83d8b9683dc9ccfe59c17e25ef262c529c6c387c96fcd55795",
+    "inspection": "b047b513f3d077bcfe599e070b984d323dd9af43545631cd6f8f467b4e2e4fe7",
+    "wallRelief": "0e8bac45b75eca3d2decdfae2b43e5f86ceaf7e69ab4888fa8b8a81f5b2147ae",
+    "routeGrant": false
+  },
+  "unchangedGeometry": {
+    "oldRoadRayCount": 13,
+    "oldRoadMaxDifferenceM": 0,
+    "baseAndInspectionPinsMatchPrior": true,
+    "changedMeshIDs": [
+      "m02.north.cw-main.underpass.right.4",
+      "m02.north.cw-main.underpass.right.5",
+      "m02.north.cw-main.underpass.right.6",
+      "m02.north.cw-main.underpass.right.7"
+    ],
+    "closedNativeStops": [
+      {
+        "id": "m02.north.cw-main.underpass.sealed.0",
+        "clearM": 0.5495914220809937
+      },
+      {
+        "id": "m02.north.cw-main.underpass.sealed.1",
+        "clearM": 0.6576608419418335
+      }
+    ],
+    "routeLinks": 0,
+    "publicStation": false
+  },
+  "production": {
+    "files": 77,
+    "bytes": 21049575,
+    "sha256": "f6bc4071fe05d09d2c240e4da59185236edeac9fa62149672bc915a494c03e41",
+    "manifestSHA256": "55a08dabb23455decb3d658d240e127e0d4746209e87d4ce20699017a5b21e7b",
+    "browserInventorySHA256": "7fec2dfe7b9bd880796256c7c442c72bc6c4ef8080e1dbc8a50f887580cc3175",
+    "rawTraceSHA256": "065faa8f01d10dca5db2a7ff4087c74aa09ada76d34d2a186ee62f5606fff0d3"
+  },
+  "priorEvidence": "c43f464267f4e74366bbbbff10bbc0473339b155:checks/u01/g-north-bore-occupied-touch-clearance-hold.json",
+  "journey": {
+    "walkedFromOldGround": [
+      253.74092,
+      24.76309,
+      127.36729
+    ],
+    "actualNorthRailM": 18.44916,
+    "actualSouthRailM": 2.39163,
+    "returnedToBerthRailM": 16.55,
+    "actualWheelHeads": {
+      "railChecks": 16880,
+      "maxHeadError": 0.0018366525173187376
+    },
+    "validDismount": [
+      254.17734,
+      20.09575,
+      126.85178
+    ],
+    "readout": {
+      "forward": 1986,
+      "reverse": 1726,
+      "bayForward": 626,
+      "bayReverse": 420,
+      "passageForward": 177,
+      "passageReverse": 176,
+      "expectedStops": 458,
+      "unexpected": 50,
+      "unprovedSteel": 0,
+      "events": [
+        [
+          "m02.north.cw-main.inspection.bottom-bay",
+          {
+            "count": 50,
+            "a": 13.335698370572466,
+            "b": 15.322920592794688,
+            "kind": "shape-cast"
+          }
+        ]
+      ]
+    },
+    "sampleSpeedRecoveredReverseMps": -1.15,
+    "oldReverseWarningMps": [
+      -0.16965,
+      -0.19495
+    ]
+  },
+  "explanation": "The four walls no longer triggered physical clearance protection, but the actual forward trial logged 50 predictive shape casts to the untouched lower platform. The headroom scanner includes a 22 mm protection allowance; this is not evidence of hull interpenetration. Permits stay closed; no test filter or geometry change to the bay.",
+  "limitations": {
+    "outsideMovementAuthority": false,
+    "dry": true,
+    "android": "NOT RUN",
+    "signing": "NOT RUN",
+    "defaultGChanged": false,
+    "b25Changed": false
+  }
+}

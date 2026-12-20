@@ -1,0 +1,193 @@
+{
+  "result": "PASS isolated production cold start ON and clean restoration OFF: one original tree renderer and streamed native cylinder move together, no duplicate",
+  "source": "0425681f2604d0ab80f721f551bf8891db3e5be9ffb96c09406677d2088fdda2",
+  "moved": {
+    "build": {
+      "files": 91,
+      "bytes": 22867132,
+      "sha256": "c81880add284372a205a43c30c73dddbad966fbbc88de4db7f4c70ba4092ce37"
+    },
+    "placement": {
+      "center": [
+        122.49784851074219,
+        11.54862117767334,
+        216.40826416015625
+      ],
+      "chunk": "3,6",
+      "moved": true,
+      "duplicatesAtOtherSite": 0,
+      "render": {
+        "instance": "plots.plants[490]",
+        "model": "CommonTree_1",
+        "before": [
+          124.89785,
+          216.80826
+        ],
+        "matrixRoot": [
+          122.49785,
+          8.015945839999995,
+          216.40825999999998
+        ],
+        "proxy": [
+          122.49785,
+          216.40825999999998,
+          0.46684380000000003,
+          8.115945839999995,
+          14.981295839999994
+        ],
+        "duplicatesAtOldRoot": 0,
+        "parts": [
+          {
+            "model": "CommonTree_1",
+            "matrixRoot": [
+              122.49784851074219,
+              8.015945434570312,
+              216.40826416015625
+            ],
+            "material": "Bark_NormalTree"
+          },
+          {
+            "model": "CommonTree_1",
+            "matrixRoot": [
+              122.49784851074219,
+              8.015945434570312,
+              216.40826416015625
+            ],
+            "material": "Leaves_NormalTree"
+          },
+          {
+            "model": "CommonTree_5",
+            "matrixRoot": [
+              122.49784851074219,
+              8.015945434570312,
+              216.40826416015625
+            ],
+            "material": "Bark_NormalTree"
+          },
+          {
+            "model": "CommonTree_5",
+            "matrixRoot": [
+              122.49784851074219,
+              8.015945434570312,
+              216.40826416015625
+            ],
+            "material": "Leaves_NormalTree"
+          }
+        ]
+      }
+    },
+    "buffer": [
+      125.84867858886719,
+      10.504799842834473,
+      215.8357696533203
+    ],
+    "closed": true,
+    "temporaryRollback": {
+      "replacementHandles": 42,
+      "originalTemporaryColliders": 0,
+      "renderGroups": 0,
+      "riderDistance": 0,
+      "originalStopRetained": true,
+      "changedTerrain": 0
+    },
+    "terrainUnchanged": true,
+    "riderUnchanged": true,
+    "faults": []
+  },
+  "restored": {
+    "build": {
+      "files": 91,
+      "bytes": 22866800,
+      "sha256": "c0a487fde42444201dd7c590c12080061b25a806977b1c4754b30f7452e386fe"
+    },
+    "placement": {
+      "center": [
+        124.8978500366211,
+        11.655253410339355,
+        216.80825805664062
+      ],
+      "chunk": "3,6",
+      "moved": false,
+      "duplicatesAtOtherSite": 0,
+      "render": {
+        "instance": "plots.plants[490]",
+        "model": "CommonTree_1",
+        "before": [
+          124.89785,
+          216.80826
+        ],
+        "matrixRoot": [
+          124.89785,
+          8.122577949999998,
+          216.80826
+        ],
+        "proxy": [
+          124.89785,
+          216.80826,
+          0.46684380000000003,
+          8.222577949999998,
+          15.087927949999997
+        ],
+        "duplicatesAtOldRoot": 1,
+        "parts": [
+          {
+            "model": "CommonTree_1",
+            "matrixRoot": [
+              124.8978500366211,
+              8.122577667236328,
+              216.80825805664062
+            ],
+            "material": "Bark_NormalTree"
+          },
+          {
+            "model": "CommonTree_1",
+            "matrixRoot": [
+              124.8978500366211,
+              8.122577667236328,
+              216.80825805664062
+            ],
+            "material": "Leaves_NormalTree"
+          },
+          {
+            "model": "CommonTree_5",
+            "matrixRoot": [
+              124.8978500366211,
+              8.122577667236328,
+              216.80825805664062
+            ],
+            "material": "Bark_NormalTree"
+          },
+          {
+            "model": "CommonTree_5",
+            "matrixRoot": [
+              124.8978500366211,
+              8.122577667236328,
+              216.80825805664062
+            ],
+            "material": "Leaves_NormalTree"
+          }
+        ]
+      }
+    },
+    "buffer": [
+      125.84867858886719,
+      10.504799842834473,
+      215.8357696533203
+    ],
+    "closed": true,
+    "temporaryRollback": {
+      "replacementHandles": 42,
+      "originalTemporaryColliders": 0,
+      "renderGroups": 0,
+      "riderDistance": 0,
+      "originalStopRetained": true,
+      "changedTerrain": 0
+    },
+    "terrainUnchanged": true,
+    "riderUnchanged": true,
+    "faults": []
+  },
+  "baseSaveAndCandidateCopies": "Legacy, ordinary G and prior Jade trial copy unchanged; only newly scoped temporary test copies allowed",
+  "rail": "HOLD; same original physical stopper, no cuts applied, drainage NOT RUN, no traffic ownership or map registration",
+  "android": "NOT RUN"
+}

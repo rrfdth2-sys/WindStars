@@ -1,0 +1,106 @@
+{
+  "schema": "windstars.v01-f.private-blackbox.1",
+  "lane": "footcontrol",
+  "browser": "158.0.8127.0",
+  "status": "HOLD",
+  "platform": "Chromium / SwiftShader mobile touch emulation, native RAF, not Android",
+  "viewport": {
+    "width": 844,
+    "height": 390
+  },
+  "entry": "https://appassets.androidplatform.net/index.html",
+  "payload": {
+    "files": 71,
+    "bytes": 19785138,
+    "sha256": "ad6dddd474e6c7fcc9b96c6bbfa19121eceb178d22dc265bb9a702d8ceab71e4"
+  },
+  "fixture": "Isolated synthetic save v2, never session storage; no gameplay hooks",
+  "admission": "HOLD",
+  "signing": "NOT RUN",
+  "android": "NOT RUN",
+  "runs": [
+    {
+      "key": "edge",
+      "position": {
+        "region": "windstars.base.site.jade",
+        "layer": "L0",
+        "yaw": 2.06,
+        "xyz": [
+          88.13999999999999,
+          12.095,
+          -26.953656614851788
+        ]
+      },
+      "files": 63,
+      "privateFiles": 38,
+      "bytes": 19766442,
+      "errors": [
+        "outside payload: __windstars_installed_build.json",
+        "Failed to load resource: net::ERR_FAILED"
+      ],
+      "images": {
+        "edge-cold.png": "371f8fdbfe69228f50944eb325f3b44b64423aeb7be9ee046a40802a75d50e13"
+      },
+      "samples": [
+        {
+          "label": "ready",
+          "place": "碧峡栈道",
+          "layer": "L0  ·  16 m",
+          "context": "",
+          "perf": "0.5 FPS  1918.5 ms\n128 次绘制  418893 三角面\n25 刚体  926 碰撞体\n100% 分辨率  160.0 MB JS",
+          "canvas": [
+            725,
+            335
+          ],
+          "memory": 170671277,
+          "t": 29900
+        }
+      ],
+      "boot": {
+        "ready": true,
+        "time": 28858,
+        "active": "https://appassets.androidplatform.net/index.html",
+        "noDebug": true,
+        "trialFree": true,
+        "webgl": true
+      },
+      "restored": {
+        "region": "windstars.base.site.jade",
+        "layer": "L0",
+        "xyz": [
+          88.13999938964844,
+          12.095097579956056,
+          -26.953657080857298
+        ],
+        "yaw": 2.06
+      },
+      "fixture": [
+        195.13999938964844,
+        16.195097579956055,
+        8.020005226135261
+      ],
+      "guide": {
+        "hidden": false,
+        "target": "windstars.base.network.fern-mouth"
+      },
+      "expectedReproduction": "A selected cave target showing an irrelevant HUD warning on the surface, before repair",
+      "preexistingDelta": [
+        -6.103515488575795e-7,
+        0.00009757995605497172,
+        -4.660055079597214e-7
+      ],
+      "final": {
+        "region": "windstars.base.site.jade",
+        "layer": "L0",
+        "xyz": [
+          88.13999938964844,
+          12.095097579956056,
+          -26.953657080857298
+        ],
+        "yaw": 2.06
+      }
+    }
+  ],
+  "scope": "Pre-repair control (not an approval); same synthetic inputs, not fixed camera altitude.",
+  "failed": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ [\n+   'outside payload: __windstars_installed_build.json',\n+   'Failed to load resource: net::ERR_FAILED'\n+ ]\n- []\n"
+}

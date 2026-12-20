@@ -1,0 +1,107 @@
+{
+  "schema": "windstars.m02.shaft.production-preflight/1",
+  "scope": "Private exact U01 G field, optional Tide Hall to Silver Ridge loaded shaft. No release authority.",
+  "build": {
+    "scope": "ISOLATED WEB ONLY",
+    "source": {
+      "world": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+      "earlierWeb": "7018579ea37abc4e4d3e8cd30276fe41e3ceaf8f12e7c5b17925ddaa158d92d7",
+      "surfaceFlora": "6dfcb5e33583a30bc7e730e3010c4a9a2188f3e94e620caf76ce272f26685b5c",
+      "shaft": {
+        "pin": "65c9e853250de0c6d9576bd2ef25b9f28831aa96f273356912c8b3767465ef35",
+        "site": "v01f/ridge-tide-site.json",
+        "saveScope": "read-only-original-v2-to-g-ridge-tide-shaft",
+        "inherited": "bcab7a146afbee81fac451bb05b68c3915671e5adcfa86df2ad4a50f310447d3",
+        "harness": "61fc9570f8fea9b68c1969ac38a564ac678ba00673c06d7d9a20c144e622ee2e",
+        "android": "NOT RUN",
+        "test": "NOT RUN",
+        "publicRoute": false
+      },
+      "regional": [
+        {
+          "name": "silver-ridge",
+          "route": "4575829d42b1f5e907e7481d341862c3d6d603ab59cb23cff1e381ff77c0d8bd",
+          "works": "6f4f2e822186d2f44fc1de758a146deac5218f05c7d29280ccdf6d619ab469f8"
+        },
+        {
+          "name": "tide-ledge",
+          "route": "53a7fa6607fdf330342622121c2a575f4d151f1fd4c7330f3473d2365d24e03a",
+          "works": "6e5efc8b96ac8943ec52e14968069367bb878d0ecfd60e190cab05b3f8d0413f"
+        },
+        {
+          "name": "mirror-lake",
+          "route": "04539160a7ba680648ff5739af9801cdfe24e62e8e6c7c9f17ac0439ced94819",
+          "works": "7998abd951289231f86cd5310e8d29a09c944b45cfa069e0f65e66529d965e3c"
+        },
+        {
+          "name": "north-ring",
+          "route": "5e08e8a45c119bc504e4bc6337ba77643cb8bb231f7d53931d77a137e4874095",
+          "works": "1fe7875e4e06bc079d462e249deab4c7f5930d7054482410c1b1270bb2f2c42b",
+          "alignment": "e0faaec08b8e53439fb3c2e575391f8aef0e030e57b03bb22d889423c609d706"
+        },
+        {
+          "name": "silver-foothills",
+          "route": "047e651407c8af895b4e5455e420009c4fd4ec476e25c18e95bf0c8e588fccc7",
+          "works": "b23da4199b00a1949c24685118af967e798a46451520481de229307a335fa4c5",
+          "alignment": "b3d1f880e92d988d70fad0681dd83f70c8a9d4d3c3e07ff6506ec3e2ffc1254c",
+          "closed": "m02.silver-foothills.west"
+        },
+        {
+          "name": "jade-west-return",
+          "geometry": "2245bee6f908f51fa99b16ec0e435e4ae42f91894bdec0753332222953e984e1",
+          "closed": "m02.jade-west-return.future-west"
+        }
+      ],
+      "ridgeLink": "d56f747bc5aaaae62b720e12dc212d2d62d108e5c8c6fba9d820e338d67a0584",
+      "ridgeWest": "7a7890c0215b305e7341af301377f332f3f8955702f3e585cfb0a2bef82b92d1",
+      "saveScope": "read-only-v2-to-u01-g-ridge-tide-shaft",
+      "sceneryDerivative": "b5de759d07ade14caf8d92b6ad65337afbaf355716fd659b2b14836ff75a6ed7",
+      "riderSight": "seat-geometry-v1",
+      "route": "38688031419c1266e03eb84ab7a70798e562a23efe082bebdae180f27cfdde1e",
+      "surveyedWorks": "71a327b36555d3aeaa1c454c524d175e66b63a0b9398a961216e738c8d71f1b2",
+      "isolatedThrough": true,
+      "dual": true,
+      "jadeRoute": "237d6e3c65f05d909bd05c1368dfd6e29682e9cdbc2180e6f21c576946f86f9a",
+      "jadeWorks": "43150d9fe463c9d71f8a05d5b0ef62fc655a1ddd002aa56d54c7ecd50b81b4d3",
+      "originalRoute": "01af9ed62078c029e11bfd8a07ad72c369e1d1c43675b3fe5d9fff90faa91c0f",
+      "originalWorks": "608833946ec505734f42bc4bec630bf36076318c0095e8411c67459154be0c6f"
+    },
+    "result": {
+      "files": 94,
+      "bytes": 21809435,
+      "sha256": "2653e3dbbec1b0b9b6e4a24ec6c93cc6f686f7e08494e1e921abdf4db45919d0"
+    },
+    "android": "NOT RUN",
+    "signing": "NOT RUN"
+  },
+  "deterministicReread": true,
+  "negative": {
+    "test": "superseded Forge site digest",
+    "reason": "wrong Forge site cache",
+    "beforeOutput": true
+  },
+  "compiler": "PASS strict TypeScript --noEmit",
+  "checks": {
+    "browser": "NOT RUN: exclusive Chromium reservation",
+    "touch": "NOT RUN",
+    "legacyReopen": "NOT RUN",
+    "automatic": "NOT RUN",
+    "apk": "NOT RUN"
+  },
+  "runtimeLimits": {
+    "workingBerths": [
+      "m02.tide-ledge.b",
+      "m02.silver-ridge.a",
+      "m02.silver-ridge.b",
+      "m02.ridge-west.bench",
+      "m02.ridge-link.saddle"
+    ],
+    "originalWesternGalleryBerth": "mapped and physically retained; not a destination in this through-branch trial",
+    "geometry": "same five regional IDs and three fixed joints; separate real stroke and throw",
+    "rollback": "Use the unmodified predecessor candidate, with independent data/save namespace. No B25 writes."
+  },
+  "reopen": {
+    "build": "node tools/m02-shaft-web-build.mjs FIELD_ROOT FLORA_INSTANCES NEW_OUTPUT [PINNED_SHAFT_SITE_JSON]",
+    "touch": "WS_M02_SHAFT_CHROME_RELEASED=1 node tests/m02-shaft-touch.mjs EXACT_WEB_DIR NEW_EVIDENCE_DIR (only after the reserved browser slot is released)"
+  }
+}

@@ -1,0 +1,13 @@
+import assert from "node:assert/strict";
+import {readFileSync as read,writeFileSync as write} from "node:fs";
+import {createHash} from "node:crypto";
+const sha=b=>createHash("sha256").update(b).digest("hex");
+const [o,f,out]=process.argv.slice(2), original=read(o), forge=read(f);
+assert.equal(sha(original),"ce333baa5fb565369404baa2b4c8e422e024e1c2f29bb7b5abdf04a68b5e820f");
+assert.equal(sha(forge),"a7b98b4cf5be5c669e669e410c620f9c66cfe47f2616acf56c937dd97230c82a");
+const data=JSON.parse(original), weld=JSON.parse(forge), row=data.sections.find(q=>q.id==="jade-bank-pine-gap");
+assert.equal(weld.source,sha(original));assert.equal(weld.fused.length,2);assert.equal(weld.terrainChanged,false);
+const remove=new Set([10,11].flatMap(i=>[-.53,.53].map(s=>"m02.return.jade-bank-pine-gap.steel."+i+"."+s)));
+let removed=0;row.partGroups=row.partGroups.map(g=>g.filter(m=>{if(!remove.has(m.id))return true;removed++;return false;}));
+assert.equal(removed,4);row.partGroups[0].push(...weld.fused);data.pineWeldSHA=sha(forge);
+const bytes=JSON.stringify(data);write(out,bytes,{flag:"wx"});console.log(sha(bytes));

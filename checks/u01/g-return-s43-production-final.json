@@ -1,0 +1,212 @@
+{
+  "schema": "windstars.m02.g.s43.production-closed-end.v1",
+  "baseSource": "428c0bb2890382dc81dc2966a262786a1176c12b",
+  "initialWeb": "7a67330be249b655b8fbc0b5a765b0673d499c64",
+  "nativeFourWay": "9909323c22ac7bd0ff53f380573d540b984518d3",
+  "status": "PASS actual G production touch from real Meadow to s43 closed trial; no navigation or release",
+  "build": {
+    "files": 84,
+    "bytes": 21201093,
+    "sha256": "9688213ca1ee9cd7c1f18b3debbfe57b8dc914c8e46c57741cb7bc64ec3defa1"
+  },
+  "browserManifestSha256": "6808fb6e49fa2e8c319360d927eb09981fa1ff7fbf99689f64624bbbca463f60",
+  "rawReceiptSha256": "91536af2bfecb5e49716bdae57fb3cea04770575daed20ada930faa8af238925",
+  "eventCount": 15,
+  "pageErrors": [],
+  "saveIsolation": "PASS independent copy; original and normal G unchanged",
+  "conditions": {
+    "engine": "exact production Chromium WebGL with actual Rapier world and normal UI touch",
+    "entry": {
+      "railM": 164.1077,
+      "speedMps": 0,
+      "cart": [
+        240.85101,
+        23.74,
+        137.78442
+      ],
+      "phase": "walk",
+      "station": "m02.east-meadow",
+      "blocker": null,
+      "actualFrameStats": [
+        0,
+        0
+      ],
+      "device": null
+    },
+    "stoppedBeforePermit": {
+      "railM": 201.69435,
+      "speedMps": 0,
+      "cart": [
+        277.91064,
+        23.59579,
+        135.47834
+      ],
+      "phase": "ride",
+      "station": "",
+      "blocker": "s43.stop-select",
+      "actualFrameStats": [
+        2063,
+        0.01916667
+      ],
+      "device": {
+        "s": 201.69434615842184,
+        "v": 0,
+        "joinM": 203.5077016863459,
+        "testEndM": 211.68770168634592,
+        "stage": "dock",
+        "read": {
+          "tick": 2086,
+          "vehicleId": "m02.meadow-jade.loaded.cart",
+          "cartM": 201.69434615842184,
+          "speedMps": 0,
+          "brakeHeld": true,
+          "occupied": false,
+          "seated": "main",
+          "locked": "main",
+          "moving": false,
+          "railProved": true
+        },
+        "armed": false,
+        "selector": {
+          "selected": "main",
+          "pending": null,
+          "owned": false,
+          "authorized": true,
+          "closedTestOnly": true,
+          "canPublishNavigation": false,
+          "canPersist": false
+        },
+        "steel": 192,
+        "closed": true
+      }
+    },
+    "positiveIndependentBolt": {
+      "railM": 201.69435,
+      "speedMps": 0,
+      "cart": [
+        277.91064,
+        23.59579,
+        135.47834
+      ],
+      "phase": "ride",
+      "station": "",
+      "blocker": null,
+      "actualFrameStats": [
+        2063,
+        0.01916667
+      ],
+      "device": {
+        "s": 201.69434615842184,
+        "v": 0,
+        "joinM": 203.5077016863459,
+        "testEndM": 211.68770168634592,
+        "stage": "dock",
+        "read": {
+          "tick": 2175,
+          "vehicleId": "m02.meadow-jade.loaded.cart",
+          "cartM": 201.69434615842184,
+          "speedMps": 0,
+          "brakeHeld": true,
+          "occupied": false,
+          "seated": "west",
+          "locked": "west",
+          "moving": false,
+          "railProved": true
+        },
+        "armed": true,
+        "selector": {
+          "selected": "west",
+          "pending": null,
+          "owned": false,
+          "authorized": true,
+          "closedTestOnly": true,
+          "canPublishNavigation": false,
+          "canPersist": false
+        },
+        "steel": 192,
+        "closed": true
+      }
+    },
+    "closedEndAfterExitTap": {
+      "railM": 211.52836,
+      "speedMps": 0,
+      "cart": [
+        287.43451,
+        22.38175,
+        133.48776
+      ],
+      "phase": "ride",
+      "station": "",
+      "blocker": "s43.physical-end-buffer",
+      "actualFrameStats": [
+        2669,
+        0.01916667
+      ],
+      "device": {
+        "s": 211.52835503420926,
+        "v": 0,
+        "joinM": 203.5077016863459,
+        "testEndM": 211.68770168634592,
+        "stage": "dock",
+        "read": {
+          "tick": 2835,
+          "vehicleId": "m02.meadow-jade.loaded.cart",
+          "cartM": 211.52835503420926,
+          "speedMps": 0,
+          "brakeHeld": true,
+          "occupied": false,
+          "seated": "west",
+          "locked": "west",
+          "moving": false,
+          "railProved": true
+        },
+        "armed": true,
+        "selector": {
+          "selected": "west",
+          "pending": null,
+          "owned": false,
+          "authorized": true,
+          "closedTestOnly": true,
+          "canPublishNavigation": false,
+          "canPersist": false
+        },
+        "steel": 192,
+        "closed": true
+      }
+    },
+    "exitDenied": "closed-test",
+    "physicalBufferIdentity": "s43.physical-end-buffer",
+    "distanceAlongIsolatedBranchM": 8.020658313654081,
+    "endpointMarginM": 0.15934168634592538
+  },
+  "visual": {
+    "sameSessionScreenshot": "NOT CAPTURED: optional capture hook added after the successful browser process loaded its test module; no repeat was done for screenshots"
+  },
+  "registeredNewStation": false,
+  "registeredNewConnection": false,
+  "claimedRouteLengthIncreaseM": 0,
+  "stockGChanged": false,
+  "otherServicesPreserved": [
+    [
+      "m02.silver-ridge",
+      3.6,
+      0,
+      0
+    ],
+    [
+      "m02.tide-ledge",
+      1.8,
+      0,
+      0
+    ],
+    [
+      "m02.silver-foothills",
+      3.6,
+      0,
+      0
+    ]
+  ],
+  "outerEndClosed": true,
+  "android": "NOT RUN",
+  "signing": "NOT RUN"
+}

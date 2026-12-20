@@ -1,0 +1,37 @@
+S2-X Build 9 / WebGL, real physics and browser persistence, not a device run
+
+[Build 8: original protocol import and version range]
+Baseline Build 8, original protocol 0.3.3 PASS [
+  'windstars.moon-spire',
+  'windstars.cloudridge-inn',
+  'windstars.cloud-harbor',
+  'windstars.aurora-garden'
+]
+PASS manifest range 0.3.1
+PASS manifest range 0.3.2
+PASS manifest range 0.3.3
+PASS manifest range 0.3.4
+
+[Build 9: west garden + existing pack]
+PASS old and new packs together, west bridge physical crossing and reload [ 119.99458312988281, 110.8931509399414, -131.99594116210938 ] [ 119.99456787109375, 110.89318145751953, -131.99594116210938 ]
+PASS browser save file export/import 846 bytes
+PASS uninstall on temporary bridge -> permanent garden, prior pack and earned progress preserved [ 137, 112.01210083007813, -132 ]
+
+[Build 9: vite preview production / service worker]
+PASS release base and SW activated
+PASS release shell offline reload
+PASS install and restart offline windstars.aurora-garden
+PASS installed namespace offline persistence
+PASS offline return to permanent map
+
+[Independent Android APK identities]
+Verifies
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): true
+Signer #1 certificate SHA-256 digest: 1879f3fc3eac2ff09a4ebebeb1d96eecc464b05d0ed5003c0ba7d74ff17cde94
+package: name='art.windstars.realm.s2x' versionCode='9' versionName='0.3.4' platformBuildVersionName='15' platformBuildVersionCode='35' compileSdkVersion='35' compileSdkVersionCodename='15'
+package: name='art.windstars.realm' versionCode='9' versionName='0.3.4' platformBuildVersionName='15' platformBuildVersionCode='35' compileSdkVersion='35' compileSdkVersionCodename='15'
+WindStars-S2X-0.3.4-B9-preview.apk CRC,dex, 21 built assets byte-for-byte PASS
+WindStars-0.3.4-B9-aligned-unsigned.apk CRC,dex, 21 built assets byte-for-byte PASS
+56f4cb3c8b64a909d3d618f90631d32c124406a2aacb614aa4ee5bc77314a1cc  WindStars-S2X-0.3.4-B9-preview.apk
+b10f86c27867d55b0e2b1313397e976242d8bc940ba8cc791fa10502aa5a1c85  WindStars-0.3.4-B9-aligned-unsigned.apk

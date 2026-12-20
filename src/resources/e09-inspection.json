@@ -1,0 +1,282 @@
+{
+  "auxiliary": {
+    "bgm": {
+      "cache": "verified",
+      "files": 5,
+      "sha256": "9a5e49eb6ab1f59a990b391f08688a78d8cce5b2c4ed39053f379c541e0ab4e4",
+      "types": {
+        ".json": 1,
+        ".ogg": 3,
+        ".txt": 1
+      }
+    },
+    "bundle": {
+      "cache": "verified",
+      "files": 53,
+      "sha256": "af0f875356ebc1eacd8f0a37c9d17db9793e7e4880249b8ae5a257adeaacf0f8",
+      "types": {
+        ".hlsl": 3,
+        ".html": 1,
+        ".json": 10,
+        ".md": 12,
+        ".mjs": 5,
+        ".png": 5,
+        ".ts": 16,
+        ".txt": 1
+      }
+    }
+  },
+  "candidateFolders": {
+    "c02-traversal": 17,
+    "f02-exploration": 18,
+    "f03-audio": 14
+  },
+  "handoffTree": "ed8876648fc6816d94af533eec9a878810f2e426",
+  "issues": [
+    "sfx:forest: file not present in scanned cache",
+    "sfx:rain: file not present in scanned cache",
+    "sfx:steps-grass-stone: file not present in scanned cache",
+    "sfx:steps-wood: file not present in scanned cache"
+  ],
+  "items": [
+    {
+      "bytes": 1956106,
+      "durationDeclared": 183.68,
+      "id": "audio:BGM-01",
+      "kind": "audio",
+      "license": "仅项目候选，非开放授权",
+      "sha256": "92332c5f1ed9a7bfcbf86a917c94b6de9c9eb8f301ad5bf307d9e00f3afdd816",
+      "source": "项目候选曲包",
+      "status": "candidate",
+      "title": "BGM-01"
+    },
+    {
+      "bytes": 1964211,
+      "durationDeclared": 182.8,
+      "id": "audio:BGM-02",
+      "kind": "audio",
+      "license": "仅项目候选，非开放授权",
+      "sha256": "07250dd74b81f497479bccb6cc611316f60587a4d6a3d636bb3cc639821dc56d",
+      "source": "项目候选曲包",
+      "status": "candidate",
+      "title": "BGM-02"
+    },
+    {
+      "bytes": 1887136,
+      "durationDeclared": 187.56,
+      "id": "audio:BGM-03",
+      "kind": "audio",
+      "license": "仅项目候选，非开放授权",
+      "sha256": "095ec7f5265886d2878dd7bdd2d69c70ab56ce7242d611d4c59792f34fb7ec63",
+      "source": "项目候选曲包",
+      "status": "candidate",
+      "title": "BGM-03"
+    },
+    {
+      "id": "sfx:forest",
+      "kind": "audio",
+      "license": "来源声明 CC0-1.0，待复核",
+      "source": "https://opengameart.org/content/forest-ambience",
+      "status": "missing",
+      "title": "Forest_Ambience.mp3"
+    },
+    {
+      "id": "sfx:rain",
+      "kind": "audio",
+      "license": "来源声明 CC0-1.0，待复核",
+      "source": "https://opengameart.org/content/amb-rain-loop-2",
+      "status": "missing",
+      "title": "amb_rain2.ogg"
+    },
+    {
+      "id": "sfx:steps-grass-stone",
+      "kind": "audio",
+      "license": "来源声明 CC0-1.0，待复核",
+      "source": "https://opengameart.org/content/fantozzis-footsteps-grasssand-stone",
+      "status": "missing",
+      "title": "Fantozzi-footsteps.7z"
+    },
+    {
+      "id": "sfx:steps-wood",
+      "kind": "audio",
+      "license": "来源声明 CC0-1.0，待复核",
+      "source": "https://opengameart.org/content/steps-in-wood-floor",
+      "status": "missing",
+      "title": "steps in wood floor.wav"
+    },
+    {
+      "animations": [
+        "idle",
+        "walk",
+        "run",
+        "sprint",
+        "start",
+        "brake",
+        "turn",
+        "jump",
+        "air",
+        "fall",
+        "land",
+        "hard",
+        "climb",
+        "swim",
+        "glide",
+        "flight",
+        "slash1",
+        "slash2",
+        "slash3",
+        "slash4",
+        "charge",
+        "heavy",
+        "plunge",
+        "wind",
+        "frost",
+        "hit",
+        "dodge",
+        "recover"
+      ],
+      "bytes": 791088,
+      "dependencies": [],
+      "id": "core:liora.glb",
+      "kind": "model",
+      "license": "WindStars 项目自制",
+      "materials": [
+        "Silk"
+      ],
+      "sha256": "011cd2150c6d8ee2843f8cfba73e831daa7ac9e0a0d12daedeb0abcccbd598e4",
+      "source": "public/liora.glb",
+      "status": "reference",
+      "title": "liora.glb"
+    },
+    {
+      "animations": [],
+      "bytes": 373992,
+      "dependencies": [],
+      "id": "core:pavilion.glb",
+      "kind": "model",
+      "license": "WindStars 项目自制",
+      "materials": [
+        "0"
+      ],
+      "sha256": "e0b00a21b62f9e806d8bcc8e1f578975e45d451cbbfc3a37c27c86122a28c15c",
+      "source": "public/pavilion.glb",
+      "status": "reference",
+      "title": "pavilion.glb"
+    },
+    {
+      "animations": [],
+      "bytes": 399940,
+      "dependencies": [],
+      "id": "core:pavilion-far.glb",
+      "kind": "model",
+      "license": "WindStars 项目自制",
+      "materials": [
+        "0"
+      ],
+      "sha256": "8c96697b11121e0f7316ceb34cb9e5d54644a890ec645f1fb9fda80253f58e1a",
+      "source": "public/pavilion-far.glb",
+      "status": "reference",
+      "title": "pavilion-far.glb"
+    },
+    {
+      "animations": [],
+      "bytes": 12466784,
+      "dependencies": [],
+      "id": "core:scenery.glb",
+      "kind": "model",
+      "license": "Quaternius CC0-1.0",
+      "materials": [
+        "Bark_NormalTree",
+        "Leaves_NormalTree",
+        "Bark_NormalTree",
+        "Leaves_NormalTree",
+        "Bark_NormalTree",
+        "Leaves_Pine",
+        "Bark_NormalTree",
+        "Leaves_Pine",
+        "Bark_TwistedTree",
+        "Leaves_TwistedTree",
+        "Leaves_NormalTree",
+        "Flowers",
+        "Leaves",
+        "Flowers",
+        "Leaves",
+        "PathRocks",
+        "Rocks",
+        "Rocks",
+        "MI_WoodTrim_Wear",
+        "MI_WoodTrim",
+        "MI_Vine",
+        "MI_WoodTrim"
+      ],
+      "sha256": "1ae7b576bf0bad72e76cbbf9d21495ce4d9c44ecb9ace35147c08908e61c63ed",
+      "source": "public/scenery.glb",
+      "status": "reference",
+      "title": "scenery.glb"
+    },
+    {
+      "bytes": 207216,
+      "id": "core:strokes.ktx2",
+      "kind": "texture",
+      "license": "WindStars 项目自制",
+      "pixels": [
+        1024,
+        1024
+      ],
+      "sha256": "bcc6fce825a5b4b7814cb22116f44521a05b8550e4bff4d68eb7f79126e30f25",
+      "source": "public/strokes.ktx2",
+      "status": "reference",
+      "title": "strokes.ktx2"
+    }
+  ],
+  "releaseFiles": [
+    {
+      "bytes": 384,
+      "digest": "sha256:2b13c9cc93d6281fb5423c533f402ec9bda916c4e848088373856e1f0e21d399",
+      "name": "PROVENANCE.json",
+      "tag": "asset-quaternius-nature-standard-298f6732b872",
+      "url": "https://github.com/rrfdth2-sys/WindStars/releases/download/asset-quaternius-nature-standard-298f6732b872/PROVENANCE.json"
+    },
+    {
+      "bytes": 104088529,
+      "digest": "sha256:298f6732b872e4cf7b30e6e7abf9641c7f6dc6b326df37ac089533ed7e3d58c9",
+      "name": "Stylized-Nature-MegaKit-Standard.zip",
+      "tag": "asset-quaternius-nature-standard-298f6732b872",
+      "url": "https://github.com/rrfdth2-sys/WindStars/releases/download/asset-quaternius-nature-standard-298f6732b872/Stylized-Nature-MegaKit-Standard.zip"
+    },
+    {
+      "bytes": 43347603,
+      "digest": "sha256:e471872c817bb65187d7a7e6e4e6bdd5eb14b0d964e5e2e8504de04ec00613ec",
+      "name": "WindStars_Quaternius_Nature_CC0_glTF.zip",
+      "tag": "asset-quaternius-nature-gltf-e471872c817b",
+      "url": "https://github.com/rrfdth2-sys/WindStars/releases/download/asset-quaternius-nature-gltf-e471872c817b/WindStars_Quaternius_Nature_CC0_glTF.zip"
+    },
+    {
+      "bytes": 1271,
+      "digest": "sha256:4d88ce1a0ddf66181f1587c6d07dbb9dc9474a4db2030367bb1c76d5c5ee1c21",
+      "name": "PROVENANCE.json",
+      "tag": "asset-quaternius-medieval-village-gltf-e60dea67c10f",
+      "url": "https://github.com/rrfdth2-sys/WindStars/releases/download/asset-quaternius-medieval-village-gltf-e60dea67c10f/PROVENANCE.json"
+    },
+    {
+      "bytes": 55889551,
+      "digest": "sha256:1ba882b4db12cad92d6f56fa8e56378b89b02a3f69631ffefe5370b21dde1f60",
+      "name": "WindStars_Quaternius_Medieval_Village_CC0_glTF.zip",
+      "tag": "asset-quaternius-medieval-village-gltf-e60dea67c10f",
+      "url": "https://github.com/rrfdth2-sys/WindStars/releases/download/asset-quaternius-medieval-village-gltf-e60dea67c10f/WindStars_Quaternius_Medieval_Village_CC0_glTF.zip"
+    }
+  ],
+  "releaseTags": 3,
+  "sources": {
+    "nature": {
+      "cache": "verified",
+      "handoff": true,
+      "release": true
+    },
+    "village": {
+      "cache": "verified",
+      "handoff": true,
+      "release": true
+    }
+  }
+}

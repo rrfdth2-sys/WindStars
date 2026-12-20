@@ -1,0 +1,344 @@
+{
+  "result": "PASS construction-only west alignment cold loads and cold-unloads into exact stock on the same production host; operational HOLD",
+  "pinnedBuild": "603f92fd8e038d429553f6a44ce3fdfc2c6cdc57",
+  "builtPhysicalTraceM": 227.84089478306743,
+  "on": {
+    "build": {
+      "files": 92,
+      "bytes": 22940981,
+      "sha256": "0ae77831a8ac065ee17ff33c384799d953ff1c119b22b578bb5a63d1ec25b836"
+    },
+    "native": {
+      "mode": "cut",
+      "partsMounted": 2336,
+      "actualRenderRemoved": 134,
+      "actualNativeRemoved": 134,
+      "originalExpected": 134,
+      "oldAdjacentRetained": 6,
+      "patchMeshCount": 124,
+      "matchingTriangles": 390,
+      "baselineNativeRays": 0,
+      "exactOldStone": {
+        "render": [
+          208.56972741512095,
+          7.56729934893204,
+          161.90874960302423
+        ],
+        "native": [
+          208.56973266601562,
+          9.975739479064941,
+          161.90875244140625
+        ]
+      },
+      "oldBumper": {
+        "x": 125.84867858886719,
+        "y": 10.504799842834473,
+        "z": 215.8357696533203
+      },
+      "pine": {
+        "instance": "plots.plants[490]",
+        "model": "CommonTree_1",
+        "before": [
+          124.89785,
+          216.80826
+        ],
+        "matrixRoot": [
+          122.49785,
+          8.015945839999995,
+          216.40825999999998
+        ],
+        "proxy": [
+          122.49785,
+          216.40825999999998,
+          0.46684380000000003,
+          8.115945839999995,
+          14.981295839999994
+        ],
+        "duplicatesAtOldRoot": 0,
+        "parts": [
+          {
+            "model": "CommonTree_1",
+            "matrixRoot": [
+              122.49784851074219,
+              8.015945434570312,
+              216.40826416015625
+            ],
+            "material": "Bark_NormalTree"
+          },
+          {
+            "model": "CommonTree_1",
+            "matrixRoot": [
+              122.49784851074219,
+              8.015945434570312,
+              216.40826416015625
+            ],
+            "material": "Leaves_NormalTree"
+          },
+          {
+            "model": "CommonTree_5",
+            "matrixRoot": [
+              122.49784851074219,
+              8.015945434570312,
+              216.40826416015625
+            ],
+            "material": "Bark_NormalTree"
+          },
+          {
+            "model": "CommonTree_5",
+            "matrixRoot": [
+              122.49784851074219,
+              8.015945434570312,
+              216.40826416015625
+            ],
+            "material": "Leaves_NormalTree"
+          }
+        ]
+      },
+      "maxResidualM": 7.283063041541027e-14,
+      "restoredOrdinaryPose": true,
+      "trafficAuthorized": false,
+      "rain": "NOT RUN",
+      "stops": 3,
+      "stopReads": [
+        {
+          "id": "jade",
+          "xyz": [
+            125.84867858886719,
+            10.504799842834473,
+            215.8357696533203
+          ],
+          "physical": true
+        },
+        {
+          "id": "west",
+          "xyz": [
+            167.37301635742188,
+            15.115050315856934,
+            152.26341247558594
+          ],
+          "physical": true
+        },
+        {
+          "id": "east",
+          "xyz": [
+            210.64512634277344,
+            16.935100555419922,
+            150.22076416015625
+          ],
+          "physical": true
+        }
+      ]
+    },
+    "faults": []
+  },
+  "stockBefore": {
+    "build": {
+      "files": 92,
+      "bytes": 22937122,
+      "sha256": "4732461c7d318c136589a423b44bec1a8259e6f3f2c4d388e05f9d632938a513"
+    },
+    "native": {
+      "mode": "baseline",
+      "partsMounted": 0,
+      "actualRenderRemoved": 0,
+      "actualNativeRemoved": 0,
+      "originalExpected": 134,
+      "oldAdjacentRetained": 6,
+      "patchMeshCount": 0,
+      "matchingTriangles": 0,
+      "baselineNativeRays": 134,
+      "exactOldStone": {
+        "render": [
+          207.10655,
+          13.708170389999989,
+          154.55286
+        ],
+        "native": [
+          207.10655212402344,
+          16.116609573364258,
+          154.5528564453125
+        ]
+      },
+      "oldBumper": {
+        "x": 125.84867858886719,
+        "y": 10.504799842834473,
+        "z": 215.8357696533203
+      },
+      "pine": {
+        "instance": "plots.plants[490]",
+        "model": "CommonTree_1",
+        "before": [
+          124.89785,
+          216.80826
+        ],
+        "matrixRoot": [
+          124.89785,
+          8.122577949999998,
+          216.80826
+        ],
+        "proxy": [
+          124.89785,
+          216.80826,
+          0.46684380000000003,
+          8.222577949999998,
+          15.087927949999997
+        ],
+        "duplicatesAtOldRoot": 1,
+        "parts": [
+          {
+            "model": "CommonTree_1",
+            "matrixRoot": [
+              124.8978500366211,
+              8.122577667236328,
+              216.80825805664062
+            ],
+            "material": "Bark_NormalTree"
+          },
+          {
+            "model": "CommonTree_1",
+            "matrixRoot": [
+              124.8978500366211,
+              8.122577667236328,
+              216.80825805664062
+            ],
+            "material": "Leaves_NormalTree"
+          },
+          {
+            "model": "CommonTree_5",
+            "matrixRoot": [
+              124.8978500366211,
+              8.122577667236328,
+              216.80825805664062
+            ],
+            "material": "Bark_NormalTree"
+          },
+          {
+            "model": "CommonTree_5",
+            "matrixRoot": [
+              124.8978500366211,
+              8.122577667236328,
+              216.80825805664062
+            ],
+            "material": "Leaves_NormalTree"
+          }
+        ]
+      },
+      "maxResidualM": 7.283063041541027e-14,
+      "restoredOrdinaryPose": true,
+      "trafficAuthorized": false,
+      "rain": "NOT RUN",
+      "stops": 1
+    },
+    "faults": []
+  },
+  "stockAfter": {
+    "build": {
+      "files": 92,
+      "bytes": 22937122,
+      "sha256": "4732461c7d318c136589a423b44bec1a8259e6f3f2c4d388e05f9d632938a513"
+    },
+    "native": {
+      "mode": "baseline",
+      "partsMounted": 0,
+      "actualRenderRemoved": 0,
+      "actualNativeRemoved": 0,
+      "originalExpected": 134,
+      "oldAdjacentRetained": 6,
+      "patchMeshCount": 0,
+      "matchingTriangles": 0,
+      "baselineNativeRays": 134,
+      "exactOldStone": {
+        "render": [
+          207.10655,
+          13.708170389999989,
+          154.55286
+        ],
+        "native": [
+          207.10655212402344,
+          16.116609573364258,
+          154.5528564453125
+        ]
+      },
+      "oldBumper": {
+        "x": 125.84867858886719,
+        "y": 10.504799842834473,
+        "z": 215.8357696533203
+      },
+      "pine": {
+        "instance": "plots.plants[490]",
+        "model": "CommonTree_1",
+        "before": [
+          124.89785,
+          216.80826
+        ],
+        "matrixRoot": [
+          124.89785,
+          8.122577949999998,
+          216.80826
+        ],
+        "proxy": [
+          124.89785,
+          216.80826,
+          0.46684380000000003,
+          8.222577949999998,
+          15.087927949999997
+        ],
+        "duplicatesAtOldRoot": 1,
+        "parts": [
+          {
+            "model": "CommonTree_1",
+            "matrixRoot": [
+              124.8978500366211,
+              8.122577667236328,
+              216.80825805664062
+            ],
+            "material": "Bark_NormalTree"
+          },
+          {
+            "model": "CommonTree_1",
+            "matrixRoot": [
+              124.8978500366211,
+              8.122577667236328,
+              216.80825805664062
+            ],
+            "material": "Leaves_NormalTree"
+          },
+          {
+            "model": "CommonTree_5",
+            "matrixRoot": [
+              124.8978500366211,
+              8.122577667236328,
+              216.80825805664062
+            ],
+            "material": "Bark_NormalTree"
+          },
+          {
+            "model": "CommonTree_5",
+            "matrixRoot": [
+              124.8978500366211,
+              8.122577667236328,
+              216.80825805664062
+            ],
+            "material": "Leaves_NormalTree"
+          }
+        ]
+      },
+      "maxResidualM": 7.283063041541027e-14,
+      "restoredOrdinaryPose": true,
+      "trafficAuthorized": false,
+      "rain": "NOT RUN",
+      "stops": 1
+    },
+    "faults": []
+  },
+  "negative": {
+    "build": {
+      "files": 92,
+      "bytes": 22940433,
+      "sha256": "3a91651859874ab42b8c0b07ba75d0001f6f2505872b923da5ae5b085824ce1d"
+    },
+    "source": "AssertionError [ERR_ASSERTION]: 加载失败 · Error: West cold construction: replacement topology mismatch\n\nundefined !== '1'\n\n    at file:///workspace/scratch/c753729e0362/u01-g-return-heavy-sample/tests/u01-g-jade-bank-next-touch.mjs:95:9"
+  },
+  "explanation": "Raw buffer vertex identity was inappropriate after FIX_INTERNAL_EDGES weld. Actual transformed, oriented 390 triangles matched individually. No relaxation of physical parameters or removal of the unopened endpoints. All exact three touched source manifests (legacy & Rev2) retained.",
+  "release": "HOLD: cold closed proof only, no station/service, rain/S4 outfall NOT RUN, original G / B25 never rewritten, Android NOT RUN"
+}

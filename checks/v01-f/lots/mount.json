@@ -1,0 +1,221 @@
+{
+  "districts": "47f1c86bd5605bd794e6134624a39ff098246f1a4c58fb667ef2e914a176e75b",
+  "files": 38,
+  "errors": [],
+  "n": 2,
+  "doors": [
+    [
+      "cw-loft/door_0_front",
+      [
+        323.3437314041666,
+        18.145,
+        106.31389713104433
+      ],
+      1.0100000119209294
+    ],
+    [
+      "cw-home/door_0_front",
+      [
+        303.6637273033946,
+        19.266000000000002,
+        93.45412540899618
+      ],
+      1.0000000119209291
+    ]
+  ],
+  "stream": [
+    {
+      "center": "0,3",
+      "fieldY": 19.202,
+      "surfaceY": 18.522000000000002,
+      "chunks": 9
+    },
+    {
+      "center": "9,3",
+      "fieldY": 19.202,
+      "surfaceY": 19.201999160766604,
+      "chunks": 9
+    },
+    {
+      "center": "0,3",
+      "fieldY": 19.202,
+      "surfaceY": 18.522000000000002,
+      "chunks": 9
+    }
+  ],
+  "colliders": 76,
+  "info": {
+    "survey": {
+      "creekwind/cw-crop-fence-l": {
+        "supports": 2,
+        "n": 8,
+        "min": 0.07835890821612779,
+        "max": 0.09164250407815899
+      },
+      "creekwind/cw-crop-fence-r": {
+        "supports": 2,
+        "n": 8,
+        "min": 0.0734943626607425,
+        "max": 0.0965052504071977
+      },
+      "creekwind/cw-crop-gate": {
+        "supports": 2,
+        "n": 8,
+        "min": 0.07812881185337162,
+        "max": 0.09187255852304688
+      },
+      "creekwind/cw-crop-plot-north": {
+        "supports": 1,
+        "n": 140,
+        "min": 0.02635641573791503,
+        "max": 0.14364527247428072
+      },
+      "creekwind/cw-crop-plot-south": {
+        "supports": 1,
+        "n": 140,
+        "min": 0.027605553435389396,
+        "max": 0.14239410372860917
+      },
+      "creekwind/cw-crop-trough": {
+        "supports": 4,
+        "n": 16,
+        "min": 0.05649695991987258,
+        "max": 0.1135061934229391
+      }
+    },
+    "roots": [
+      {
+        "id": "creekwind/cw-crop-plant-north-0",
+        "count": 7,
+        "under_m": 0.0010214400244876742,
+        "miss_m": 1.1801719665416321e-7
+      },
+      {
+        "id": "creekwind/cw-crop-plant-north-1",
+        "count": 8,
+        "under_m": 0,
+        "miss_m": 1.1801719665416321e-7
+      },
+      {
+        "id": "creekwind/cw-crop-plant-north-2",
+        "count": 7,
+        "under_m": 0.0022617599461227655,
+        "miss_m": 1.1801719665416321e-7
+      },
+      {
+        "id": "creekwind/cw-crop-plant-north-3",
+        "count": 7,
+        "under_m": 0.003648000070825219,
+        "miss_m": 1.1801719665416321e-7
+      },
+      {
+        "id": "creekwind/cw-crop-plant-south-0",
+        "count": 7,
+        "under_m": 0,
+        "miss_m": 1.1801719665416321e-7
+      },
+      {
+        "id": "creekwind/cw-crop-plant-south-1",
+        "count": 7,
+        "under_m": 0,
+        "miss_m": 1.1801719665416321e-7
+      },
+      {
+        "id": "creekwind/cw-crop-plant-south-2",
+        "count": 40,
+        "under_m": 0,
+        "miss_m": 1.1801719665416321e-7
+      },
+      {
+        "id": "creekwind/cw-crop-plant-south-3",
+        "count": 40,
+        "under_m": 0,
+        "miss_m": 1.1801719665416321e-7
+      }
+    ],
+    "channels": [
+      {
+        "schema": "forge-rural-section/1",
+        "id": "creekwind/cw-crop-trough/reach",
+        "section": {
+          "bottomWidth_m": 0.33,
+          "sideSlope": 0,
+          "bankfullDepth_m": 0.16000199998750014
+        },
+        "inlet": {
+          "id": "creekwind/cw-crop-trough/hydrology_inlet",
+          "invert_m": [
+            311.0342459939285,
+            19.26486294882596,
+            112.30309692917695
+          ],
+          "sensor_m": [
+            311.0343,
+            19.324862,
+            112.303392
+          ]
+        },
+        "outlet": {
+          "id": "creekwind/cw-crop-trough/hydrology_outlet",
+          "invert_m": [
+            311.32761443229265,
+            19.25666305132404,
+            113.91662341518601
+          ],
+          "sensor_m": [
+            311.327668,
+            19.316662,
+            113.916919
+          ]
+        },
+        "length_m": 1.6399795003843745,
+        "drop_m": 0.008199897501921072,
+        "grade": 0.004999999999999512,
+        "status": "SHADOW_ONLY",
+        "supports": 4
+      }
+    ],
+    "counters": {
+      "nearTriangles": 600,
+      "farTriangles": 276,
+      "contactless": 3
+    },
+    "staticError": 0.000015228383101984867,
+    "atlas": {
+      "decoded": 21,
+      "bound": 5
+    },
+    "buffers": 28,
+    "cropBoxes": 5,
+    "structures": 6,
+    "mount_ms": 138.90000000037253
+  },
+  "gate": 0,
+  "traces": 4,
+  "before": [
+    893,
+    2434
+  ],
+  "negative": [
+    "unreviewed terrain or duplicate host",
+    "re-screen altered terrain"
+  ],
+  "afterReject": [
+    893,
+    2434
+  ],
+  "afterRelease": [
+    775,
+    2418
+  ],
+  "tracesLeft": 0,
+  "remainingHomes": 0,
+  "mounted": false,
+  "afterRetry": [
+    775,
+    2418
+  ],
+  "protected": true,
+  "status": "PASS DEV assembly, duplicate/ground rejection and teardown only",
+  "admission": "HOLD"
+}

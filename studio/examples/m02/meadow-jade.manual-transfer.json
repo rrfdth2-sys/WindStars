@@ -1,0 +1,59 @@
+{
+  "schema": "windstars.rail.manual-mechanical-transfer.v1",
+  "id": "m02.transfer.meadow-jade.lift",
+  "deviceId": "m02.lift.meadow-jade.engineering",
+  "scope": "isolated-M02-U01",
+  "world": "windstars",
+  "policy": "explicit-manual",
+  "registration": "disabled-by-default",
+  "geometryFingerprint": "855bdc1f1ab92851ec12696c6cce466111e628f85b4bc2c8eb363c727dc0881d",
+  "gaugeM": 1.06,
+  "strokeM": 19.73,
+  "chartMarker": {
+    "layer": "L0",
+    "xz": [
+      215.3,
+      204.4
+    ]
+  },
+  "low": {
+    "stationId": "m02.jade-south.east",
+    "regionId": "m02.jade-south",
+    "runId": "m02.jade-south.level",
+    "approachEdgeId": "m02.jade-south.lift-approach",
+    "portId": "m02.lift.meadow-jade.lower-west",
+    "railDatum": [
+      212.525,
+      8.42,
+      204.4
+    ],
+    "inwardTangent": [
+      1,
+      0,
+      0
+    ]
+  },
+  "high": {
+    "stationId": "m02.east-meadow",
+    "regionId": "m02.creekwind-south",
+    "runId": "m02.east-meadow.creekwind-sw",
+    "approachEdgeId": "m02.meadow-jade.upper.31",
+    "portId": "m02.lift.meadow-jade.upper-east",
+    "railDatum": [
+      218.075,
+      28.15,
+      204.4
+    ],
+    "inwardTangent": [
+      -1,
+      0,
+      0
+    ]
+  },
+  "evidence": {
+    "twoWayShaftAndJade": "13dd7e8c691882fd68c61612c457d6f26f8643f9",
+    "eastMeadowBothDirections": "7ca2da8e5bd5dc52435fa546b4ab13fc3ac79115",
+    "automatic": "NOT RUN",
+    "pinTimingMechanismCommit": "99f900d5fa2cd50c52c8c1b441a4b904dd865d1c"
+  }
+}

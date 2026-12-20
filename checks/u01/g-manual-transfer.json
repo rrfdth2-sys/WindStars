@@ -1,0 +1,177 @@
+{
+  "schema": "windstars.u01.g.manual-transfer.v1",
+  "source": "4610afeb76369ff5bdf7bcbd992552ba8e728c8a",
+  "baseG": "e41db14098f6f21e0dfe8e408247e2d182e8855d",
+  "priorFTransfer": "953d4601a4c445d8e16dc8d6c7828a7e26b2a3f9",
+  "result": "PASS focused production shaft both ways and actual pin/lock/no-motion ordering",
+  "errors": [],
+  "builder": {
+    "files": 84,
+    "bytes": 21191292,
+    "sha256": "2abc3222f867d61b6735d05d843f9683264d6351dadfe5dd64fcc848b355d7cd"
+  },
+  "rawBrowserSha256": "f6d90df5f674ec7c3bed458de98cb6efc30d91e2dec608a1b70f75c590a9025c",
+  "browserManifestSha256": "28b47108fde475c4b25e2adcc19b582dd5c5b43088b6900ed69c0bc9f439804f",
+  "events": 68,
+  "field": {
+    "name": "exact production shaft, fixed port probes",
+    "status": "ISOLATED_TOUCH_TRIAL",
+    "physicalSweep": 52,
+    "hits": [],
+    "physicalPorts": [
+      true,
+      true
+    ],
+    "activeRailEdges": 0,
+    "cartId": "m02.meadow-jade.loaded.cart",
+    "commissionedHigh": "full-existing-three-stations",
+    "nativeLowHomeM": 59.00903610252798,
+    "outerPorts": "closed"
+  },
+  "initialOwners": [
+    [
+      "m02.jade-west-return",
+      59.00903610252798,
+      0,
+      0
+    ],
+    [
+      "m02.silver-ridge",
+      3.6,
+      0,
+      0
+    ],
+    [
+      "m02.tide-ledge",
+      1.8,
+      0,
+      0
+    ],
+    [
+      "m02.silver-foothills",
+      3.6,
+      0,
+      0
+    ]
+  ],
+  "motion": [
+    {
+      "name": "same vehicle, complete physical loaded high",
+      "sM": 79.41289,
+      "station": "",
+      "vMps": 0,
+      "vehicle": "m02.meadow-jade.loaded.cart",
+      "travelM": 19.73,
+      "pins": [
+        false,
+        true
+      ],
+      "seam": [
+        12,
+        0.0001097
+      ],
+      "movingTicks": 1084,
+      "movingWithPin": 0
+    },
+    {
+      "name": "same cart physically exits high side",
+      "sM": 84.53761,
+      "station": "",
+      "vMps": 3.09311,
+      "vehicle": "m02.meadow-jade.loaded.cart",
+      "travelM": 19.73,
+      "pins": [
+        false,
+        true
+      ],
+      "seam": [
+        12,
+        0.0001097
+      ],
+      "movingTicks": 1084,
+      "movingWithPin": 0
+    },
+    {
+      "name": "same vehicle, complete physical loaded low",
+      "sM": 79.41289,
+      "station": "",
+      "vMps": 0,
+      "vehicle": "m02.meadow-jade.loaded.cart",
+      "travelM": 0,
+      "pins": [
+        true,
+        false
+      ],
+      "seam": [
+        12,
+        0.0001097
+      ],
+      "movingTicks": 2168,
+      "movingWithPin": 0
+    },
+    {
+      "name": "same cart physically exits low side",
+      "sM": 74.53692,
+      "station": "",
+      "vMps": -1.25,
+      "vehicle": "m02.meadow-jade.loaded.cart",
+      "travelM": 0,
+      "pins": [
+        true,
+        false
+      ],
+      "seam": [
+        12,
+        0.0001097
+      ],
+      "movingTicks": 2168,
+      "movingWithPin": 0
+    },
+    {
+      "name": "same train drives Jade West span into the original terminal",
+      "sM": 5.03,
+      "station": "m02.jade-west-return.bank",
+      "vMps": 0,
+      "vehicle": "m02.meadow-jade.loaded.cart",
+      "travelM": 0,
+      "pins": [
+        true,
+        false
+      ],
+      "seam": [
+        2736,
+        0.0001097
+      ],
+      "movingTicks": 2168,
+      "movingWithPin": 0
+    }
+  ],
+  "westBankFoot": [
+    141.03,
+    9.13163,
+    201.60001
+  ],
+  "availableLow": [
+    "m02.jade-south.east",
+    "m02.jade-south.west",
+    "m02.jade-west-return.bank"
+  ],
+  "movementSafety": {
+    "movingTicks": 2168,
+    "earlyPins": 0
+  },
+  "usage": {
+    "candidateOnly": true,
+    "launch": "G ordinary build environment + WS_U01_G_MANUAL_LIFT=1",
+    "scenery": "studio/examples/creekwind-dry-verges.json",
+    "stockGModified": false,
+    "footpathsRebuilt": false,
+    "globalLiftRouting": false,
+    "outerTrackPortsClosed": true,
+    "storeScope": "windstars.u01-g-manual-lift-copy-v2.",
+    "standalone": "new output path; never replace a stock G artifact"
+  },
+  "save": "PASS original save untouched, separate manual-transfer session",
+  "android": "NOT RUN",
+  "signing": "NOT RUN"
+}

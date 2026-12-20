@@ -1,0 +1,38 @@
+{
+  "schema": "windstars.g05.project_recipe.1",
+  "projectId": "g05-ex-village-courtyard",
+  "title": "村庄庭院与路口地标引导示例",
+  "layer": "L0",
+  "zoneRuleRef": "zone-village-courtyard",
+  "baseTemplateConfig": {
+    "template": "village_courtyard",
+    "prefix": "g05-village",
+    "center": [38, 17.5, -104],
+    "layer": "L0",
+    "scale": 1.1,
+    "density": 1.05,
+    "seed": 5303,
+    "roadClearance": { "width": 4.8, "margin": 0.7 }
+  },
+  "navigationWays": [
+    {
+      "id": "g05-village-road",
+      "kind": "way",
+      "width": 4.8,
+      "points": [
+        [24, 17.5, -104, "L0"],
+        [38, 17.5, -104, "L0"],
+        [52, 17.5, -104, "L0"]
+      ]
+    }
+  ],
+  "atmosphere": [
+    { "kind": "fog", "density": 0.004, "tint": 12887172 }
+  ],
+  "vignettePlacements": [
+    { "id": "v-wagon-01", "vignetteId": "vig-village-wagon-stop", "at": [28, 17.5, -98.0, "L0"], "yaw": 15 },
+    { "id": "v-court-01", "vignetteId": "vig-village-courtyard", "at": [39, 17.5, -111.5, "L0"], "yaw": 180 },
+    { "id": "v-border-01", "vignetteId": "vig-village-garden-border", "at": [46, 17.5, -98.5, "L0"], "yaw": 0 },
+    { "id": "v-glade-01", "vignetteId": "vig-forest-flower-glade", "at": [51, 17.5, -110.2, "L0"], "yaw": 75 }
+  ]
+}
