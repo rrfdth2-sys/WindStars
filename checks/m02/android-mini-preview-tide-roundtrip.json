@@ -1,0 +1,39 @@
+{
+  "status": "HOLD_STRICT_LEGACY_ASSERTION_NOT_MET",
+  "observedPhysicalRoundTrip": "PASS_BERTH_TO_LIFT_UP_TO_UPPER_RAIL_LIFT_DOWN_TO_ORIGINAL_BERTH",
+  "candidate": {
+    "files": 91,
+    "bytes": 26128725,
+    "sha256": "e5bd12e8b2afb1fa7b12a4b9452f07fb8f89a52d5e245d751b5b7ea30729fafb"
+  },
+  "rawReceiptSha256": "6cae18fe3680a32e591625bd68bc22732cc85d9858450cade7c78baeceade78a",
+  "originalCart": "m02.ridge-tide.loaded",
+  "originalStartAndReturnMetres": 1.8,
+  "returnedParkedSpeedMps": 0,
+  "upStrokeM": 58.43519482333088,
+  "downStrokeM": 58.43519482333088,
+  "upperFixedRailActualMetres": 41.65201,
+  "bothActualPortProofs": [
+    true,
+    true
+  ],
+  "lowPinAfterReturn": [
+    true,
+    false
+  ],
+  "cumulativeMovingSteps": 6038,
+  "movingWithPin": 0,
+  "oldKeysVerifiedAtBoot": 6,
+  "headRays": 35560,
+  "shapeQueries": 41612,
+  "strictGate": {
+    "fixedRegionalReverseWitnesses": 0,
+    "firstFixedRegionalJoinM": 127.50034580084423,
+    "maxCompactItineraryVerifiedM": 41.65201,
+    "explanation": "Counter counts fixed regional seam approach; compact itinerary ends and reverses well before s127.5003458. Do not weaken the inherited assertion; its full regional route remains untested."
+  },
+  "postReturnAlightAndReload": "NOT RUN in the long session (assertion stopped driver); separate exact docked alight smoke PASS",
+  "android": "NOT RUN",
+  "runtimeChanged": false,
+  "apkChanged": false
+}
