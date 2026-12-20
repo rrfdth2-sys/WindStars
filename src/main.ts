@@ -1061,6 +1061,10 @@ async function boot() {
     canWrite = packs.writable;
     save();
     el("loading")?.remove();
+    if (import.meta.env.VITE_WS_M03_JADE_INTERIOR_SURVEY==="1") {
+      const {jadeCollisionSurvey}=await import("./cartography/m03-jade-collision-survey.local");
+      jadeCollisionSurvey(canvas,phys,()=>p,()=>!!game.swim);
+    }
     document.body.dataset.ready = "1";
     if (startNotice) toast(startNotice);
     if (import.meta.env.PROD && !android && "serviceWorker" in navigator) {
