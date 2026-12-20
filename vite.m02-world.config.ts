@@ -227,9 +227,12 @@ if(sealedForgeRecovery){
 }
 const jadeSurvey=process.env.WS_M03_JADE_INTERIOR_SURVEY??"";
 if(jadeSurvey&&(jadeSurvey!=="1"||!unified||!shaft||sealedForgeRecovery!=="1"||process.env.WS_M02_UNIFIED_YARD_OPTIN||lookout))throw Error("Jade survey requires isolated sealed original terrain");
+const silverTrailhead=process.env.WS_M03_SILVER_TRAILHEAD??"";
+if(silverTrailhead&&(silverTrailhead!=="1"||!unified||!shaft||sealedForgeRecovery!=="1"||
+   process.env.WS_M02_UNIFIED_YARD_OPTIN||lookout||jadeSurvey))throw Error("Silver trailhead needs the isolated unmodified source");
 export default defineConfig({
   ...main,publicDir:realpathSync(verifiedPublic),
-  define:{...main.define,'import.meta.env.VITE_WS_M03_JADE_INTERIOR_SURVEY':JSON.stringify(jadeSurvey),__WS_PRIVATE_CREEK__:"true",__WS_PRIVATE_FACADES__:"true",'import.meta.env.VITE_WS_M02_WORLD':'"1"',
+  define:{...main.define,'import.meta.env.VITE_WS_M03_SILVER_TRAILHEAD':JSON.stringify(silverTrailhead),'import.meta.env.VITE_WS_M03_JADE_INTERIOR_SURVEY':JSON.stringify(jadeSurvey),__WS_PRIVATE_CREEK__:"true",__WS_PRIVATE_FACADES__:"true",'import.meta.env.VITE_WS_M02_WORLD':'"1"',
     'import.meta.env.VITE_WS_M02_RETURN_SAMPLE':JSON.stringify(returning),
     'import.meta.env.VITE_WS_M02_NORTH_BORE':JSON.stringify(northBore),
     'import.meta.env.VITE_WS_M02_NORTH_WALL_RELIEF':JSON.stringify(wallRelief),
