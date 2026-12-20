@@ -519,6 +519,6 @@ export class Character {
     }
     this.fitKnees();
     this.mount.apply(this.pose, sample, phys);
-    this.tail.apply(this.pose, sample, phys, t, dt, water.weight, flying);
+    this.tail.apply(this.pose, sample, phys, t, dt, water.weight, flying, this.ground);
   }
 }

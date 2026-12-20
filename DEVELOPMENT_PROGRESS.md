@@ -679,3 +679,8 @@ or an Android benchmark. Old-map B24 geometry and storage untouched.
 - 接续 47c84a4，Web ae5986ce93b08eb9。tools/rig.mjs 保留原关节和三角面数，追加两处屈膝蒙皮辅助关节。src/animation/knee.mjs 供导出、游戏和查看页共用。?view=flexion 可查看深屈膝。
 - [实景、测量与测试记录](checks/c03-liyue-r9/README.md)。屈膝 1.976 弧度，膝轴后方 90 毫米处轮廓间隙从 59.6 降至 22.1 毫米。29 项运动、26 项 Node、握剑和 GLB 导出测试通过，未测 Android 真机，未签发 APK。
 - 下一步集中在地面走跑、起跳与落地的身体协调和尾部跟随，保留技能。
+
+## C03 · 璃月 R10 走跑跳与尾部联动
+- 接续 4b92fb1，Web 0.4.0 预览构建 1ae0739c5ac53b45。src/animation/ground.ts 调整髋部前送、肩胯反向转动、足尖蹬伸、空中收腿与着地缓冲。motion.ts 记录起跳侧，tail.ts 联动尾摆。没有修改技能或物理控制。
+- [对照截图、实景、测试数据与复现](checks/c03-liyue-r10/README.md)。跑步骨盆和胸椎合计平均前倾由 6.1° 增至 28.6°，84 帧物理轨迹一致。32 项运动检查、27 项 Node 用例、尾部避碰、坡道实景通过。
+- 尚未验证 Android 真机、全部坡度与动作组合。未签发 APK。技能另行安排。

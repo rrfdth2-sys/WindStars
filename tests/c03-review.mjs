@@ -6,7 +6,8 @@ mkdirSync(out, { recursive: true });
 const final = !!process.env.FINAL,
   face = !!process.env.FACE,
   tailor = !!process.env.TAILOR,
-  model = tailor || face || !!process.env.MODEL;
+  gait = !!process.env.GAIT,
+  model = gait || tailor || face || !!process.env.MODEL;
 await withBrowser(
   async (page, ctx) => {
     await manual(page);
@@ -140,6 +141,42 @@ await withBrowser(
       );
     };
     const spawn = () => reset(0, 18.3, 115);
+    if (gait) {
+      await spawn();
+      await page.keyboard.down("w");
+      await run(32);
+      await shot("stride", [-1.68, 0.82, -0.69, 0.75]);
+      await shot("side", [-2.86, 1.08, -0.24, 0.99], true);
+      await shot("back", [-1.02, 1.32, 2.97, 0.96], true);
+      assert.deepEqual(data.stride.legs, data.back.legs);
+      await page.keyboard.down("Shift");
+      await run(25);
+      await shot("sprint", [-2.86, 1.1, -0.28, 0.99]);
+      await page.keyboard.up("Shift");
+      await page.keyboard.press("Space");
+      await run(24);
+      await shot("jump", [-2.9, 1.14, -0.5, 1.04]);
+      await page.keyboard.up("w");
+      const grounded = await page.evaluate(() => {
+        for (let frame = 1; frame <= 175; frame++) {
+          stepQA(1);
+          if (debug.phys.grounded && !debug.game.air) return true;
+        }
+        return false;
+      });
+      assert(grounded);
+      await run(4);
+      await shot("land", [-2.8, 1.21, -0.6, 0.9]);
+      writeFileSync(out + "/samples.json", JSON.stringify(data, null, 2));
+      assert.equal(data.stride.state, "run");
+      assert.equal(data.sprint.state, "sprint");
+      assert(["jump", "air", "fall"].includes(data.jump.state));
+      assert(["land", "hard"].includes(data.land.state));
+      console.log(
+        "PASS slope run, sprint, jump and collision-confirmed landing",
+      );
+      return;
+    }
     if (tailor) {
       await spawn();
       await shot("neck", [-0.69, 1.39, -0.09, 1.54]);

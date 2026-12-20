@@ -1,4 +1,5 @@
 import { Euler, MathUtils, Quaternion, Vector3 } from "three";
+import type { GroundPose } from "./ground";
 import type { Pose } from "./pose";
 import type { MotionSample } from "./motion";
 import type { Physics } from "../physics";
@@ -80,6 +81,7 @@ export class TailPose {
     dt: number,
     water: number,
     flying: boolean,
+    ground: GroundPose,
   ) {
     if (!phys.capsule.isEnabled()) {
       // Seated posing belongs to the existing ride host.
@@ -111,7 +113,18 @@ export class TailPose {
       pose.get("calf" + leg.s).getWorldPosition(leg.b);
       pose.get("foot" + leg.s).getWorldPosition(leg.c);
     }
-    const gait = Math.min(1, m.speed / 2.1) * (1 - water) * (flying ? 0 : 1);
+    const land = (1 - water) * (flying ? 0 : 1);
+    const gait = Math.min(1, m.speed / 2.1) * land;
+    const inFlight = land * ground.airborne;
+    const step = land * ground.stride;
+    // At a walking cadence the counter-rotating hip cancels part of the
+    // tail arc. Give that motion back to the loose distal links.
+    const stroll = step * (1 - MathUtils.smoothstep(m.speed, 1.7, 3.7));
+    const ascent = limit(m.vertical / 6.82, -1, 1);
+    // The stride clock pauses off the ground. Let the root trail the
+    // launch, then sweep the fan upward in descent and yield on impact.
+    const airborneCurl = inFlight * (0.22 * ascent - 0.073);
+    const impact = ground.compression * land;
     const fast = Math.min(1, m.speed / 8.6);
     const turn = limit(m.turn * 0.115, -0.55, 0.55);
     const accel = limit(m.acceleration * 0.005, -0.14, 0.14);
@@ -121,9 +134,12 @@ export class TailPose {
       const { joint, length, dir, current, velocity } = this.links[i];
       const u = i / (this.links.length - 1),
         phase = 2 * PI * m.phase - u * 0.93;
+      const beat = phase - step * (PI * m.contact + 0.36 * u);
+      const swing = (gait * (1 - inFlight) + step * 0.065) * sin(beat);
       const yaw =
         sin(time * 1.52 - u * 0.8) * 0.088 * (1 - gait) +
-        gait * (0.27 + 0.19 * u) * sin(phase) +
+        (0.27 + 0.19 * u + stroll * (0.12 + 0.19 * u)) * swing +
+        inFlight * m.jumpLead * (0.11 + 0.19 * u) * ascent +
         water * 0.28 * sin(time * 4.7 - u * 1.9) -
         turn * (0.52 + 0.48 * u) -
         fast * 0.28;
@@ -133,12 +149,19 @@ export class TailPose {
         accel +
         lift +
         0.36 * water +
-        gait * 0.09 * cos(phase * 2 - 0.33) +
+        gait * (1 - inFlight) * 0.09 * cos(beat * 2 - 0.33) +
+        (0.56 + 0.44 * u) * airborneCurl +
+        impact * (0.16 - 0.34 * u) +
         0.032 * sin(time * 1.83 - u);
       this.target
         .copy(dir)
         .applyEuler(
-          this.angles.set(pitch, yaw, -0.08 * gait * sin(phase), "YXZ"),
+          this.angles.set(
+            pitch,
+            yaw,
+            -0.08 * swing - 0.11 * inFlight * u * m.jumpLead,
+            "YXZ",
+          ),
         );
       if (!this.initialized) {
         current.copy(this.target);

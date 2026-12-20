@@ -1,19 +1,57 @@
-import type {ActionPose} from "./actions";
+import type { ActionPose } from "./actions";
 import { MathUtils, Vector3, Quaternion } from "three";
 import type { Physics } from "../physics";
 import { sin, cos, clamp, PI } from "../land";
 import type { MotionSample } from "./motion";
 import { ease, Pose, sides } from "./pose";
 
-const up=new Vector3(0,1,0);
+const up = new Vector3(0, 1, 0);
 export class GroundPose {
-  private counter=new Quaternion();
+  private counter = new Quaternion();
   private pins = new Map<number, Vector3>();
   private support?: Physics["support"];
   private sink = 0;
   private travel = 0;
   private weight = 0;
   private offset = new Vector3();
+  // TailPose consumes these after the same pose update. No separate clock.
+  stride = 0;
+  airborne = 0;
+  compression = 0;
+  private lastPose = new Map<string, Quaternion>();
+  private previousHeight = 0;
+  private inAir = false;
+
+  // Carry the actual outgoing step across the takeoff and touchdown
+  // boundaries. The mixer alone only knows its authored, fixed lead leg.
+  private transition(rig: Pose, dt: number, air: boolean, landing: boolean) {
+    const carry = air ? Math.exp(-dt * 23) : landing ? Math.exp(-dt * 35) : 0;
+    if (!this.lastPose.size) {
+      for (const part of [
+        "pelvis",
+        "chest",
+        "head",
+        "arm",
+        "fore",
+        "thigh",
+        "calf",
+        "foot",
+      ]) {
+        for (const name of ["pelvis", "chest", "head"].includes(part)
+          ? [part]
+          : [part + "1", part + "-1"])
+          this.lastPose.set(name, rig.get(name).quaternion.clone());
+      }
+      this.previousHeight = rig.get("pelvis").position.y;
+    }
+    for (const [name, q] of this.lastPose) {
+      if (carry) rig.orient(name, carry, q);
+      q.copy(rig.get(name).quaternion);
+    }
+    const p = rig.get("pelvis").position;
+    p.y = this.previousHeight = MathUtils.lerp(p.y, this.previousHeight, carry);
+    this.inAir = air;
+  }
 
   apply(
     rig: Pose,
@@ -29,11 +67,13 @@ export class GroundPose {
     const ordinary = /^(idle|walk|run|sprint|start|turn|brake|land|hard)$/.test(
       action,
     );
-    const active = (ordinary || /^(slash[1-4]|heavy|charge|plungeLand)$/.test(action)) && grounded;
-    const combat=pose.weight>0;
-    if(combat)rig.rotate("pelvis",1,0,pose.spin+pose.hip);
+    const active =
+      (ordinary || /^(slash[1-4]|heavy|charge|plungeLand)$/.test(action)) &&
+      grounded;
+    const combat = pose.weight > 0;
+    if (combat) rig.rotate("pelvis", 1, 0, pose.spin + pose.hip);
     const base = root.position,
-      yaw = root.rotation.y+pose.spin;
+      yaw = root.rotation.y + pose.spin;
     const deck = phys.support;
     if (deck !== this.support || !active) this.pins.clear();
     this.support = deck;
@@ -42,6 +82,10 @@ export class GroundPose {
     if (deck)
       this.offset.copy(deck.pos).addScaledVector(phys.supportDelta, alpha - 1);
     else this.offset.setScalar(0);
+    if (this.inAir && active) {
+      this.weight = 1;
+      this.travel = ease(m.speed / 1.2);
+    }
     this.weight = MathUtils.damp(this.weight, +active, 22, dt);
     this.travel = MathUtils.damp(
       this.travel,
@@ -59,7 +103,7 @@ export class GroundPose {
       ? clamp(m.impact / 13, 0.32, 1) *
         sin(PI * ease(m.age / (action === "hard" ? 0.54 : 0.34)) ** 0.62)
       : 0;
-    const twist=action==="turn"?sin(PI*clamp(m.age/.19)):0;
+    const twist = action === "turn" ? sin(PI * clamp(m.age / 0.19)) : 0;
     const brake = action === "brake" ? sin(PI * clamp(m.age / 0.225)) : 0;
     const lean = clamp(
       0.21 * speed + 0.009 * m.acceleration + 0.26 * m.slope + 0.19 * m.lift,
@@ -67,26 +111,90 @@ export class GroundPose {
       0.49,
     );
     const bank = clamp(m.turn * 0.054 * speed, -0.24, 0.24);
-    const jump = action === "jump";
-    if (jump) {
-      // The existing input impulse stays immediate. Compress the rig during
-      // the first few frames, extend through the toe, then tuck the lead knee.
-      const load = 1 - ease(m.age / 0.105),
-        tuck = ease((m.age - 0.085) / 0.19);
-      pelvis.position.y -= load * 0.115;
-      rig.rotate("chest", 1, -0.12 - load * 0.3);
+    const air = !grounded && /^(jump|air|fall)$/.test(action) && !m.crest;
+    const gait = ordinary && !combat && grounded;
+    this.stride = gait ? move : 0;
+    this.airborne = MathUtils.damp(this.airborne, +air, air ? 16 : 12, dt);
+    this.compression = crouch;
+    if (air) {
+      // No synthetic hang or root motion. Follow measured launch velocity,
+      // then reach for the surface only on the way down.
+      const launch = action === "jump" ? 1 - ease(m.age / 0.19) : 0;
+      const ascent = ease((m.vertical + 1.5) / 7);
+      const fall = ease(-m.vertical / 5.5);
+      const height = fall ? base.y - phys.surface(base.x, base.y, base.z) : 1;
+      const reach = fall * (1 - ease((height - 0.04) / 0.62));
+      const float = ease((4.5 - m.vertical) / 8.8);
+      const apex = 4 * float * (1 - float);
+      const tuck = (1 - launch) * (1 - reach);
+      const drive = ease(m.speed / 3);
+      const lead = m.jumpLead * (0.34 + 0.66 * drive);
+      pelvis.position.y = 0.935 - 0.052 * launch - 0.033 * reach;
+      rig.rotate(
+        "pelvis",
+        1,
+        0,
+        (0.115 - 0.054 * float) * lead * tuck,
+        -0.046 * lead * tuck,
+      );
+      rig.rotate(
+        "chest",
+        1,
+        -0.09 - 0.21 * launch - 0.12 * drive * ascent,
+        (-0.23 + 0.09 * float) * lead * tuck,
+        0.074 * lead * tuck,
+      );
+      rig.rotate(
+        "head",
+        1,
+        0.08 + 0.1 * launch - 0.13 * fall,
+        0.08 * lead * tuck,
+      );
       for (const s of sides) {
-        rig.rotate("thigh" + s, 1, load * 0.56 + tuck * (0.26 + s * 0.55));
-        rig.rotate("calf" + s, 1, -load * 1.04 - tuck * (0.78 + s * 0.23));
+        const side = s * lead;
+        const lift = 0.41 + 0.61 * side + 0.11 * apex - 0.26 * side * float;
+        const fold =
+          1.01 + 0.22 * side + 0.16 * ascent + 0.16 * apex - 0.19 * float;
+        rig.rotate(
+          "thigh" + s,
+          1,
+          (0.18 + 0.29 * side) * launch +
+            lift * tuck +
+            (0.28 + 0.27 * side) * reach,
+          0,
+          s * (0.054 + 0.055 * fall),
+        );
+        rig.rotate(
+          "calf" + s,
+          1,
+          -0.43 * launch - fold * tuck - (0.38 - 0.09 * side) * reach,
+        );
+        rig.rotate(
+          "foot" + s,
+          1,
+          -0.52 * launch +
+            (-0.26 + 0.17 * side - 0.14 * apex) * tuck -
+            0.08 * reach,
+        );
         rig.rotate(
           "arm" + s,
           1,
-          -0.67 * load + s * (1 - load) * 0.92,
+          -0.39 * launch -
+            side * (0.88 - 0.45 * fall - 0.16 * float) -
+            0.18 * reach,
           0,
-          s * 0.23,
+          s * (0.24 + 0.4 * fall + (0.14 + 0.22 * apex) * tuck),
         );
-        rig.rotate("foot" + s, 1, -0.51 * (1 - tuck));
+        rig.rotate(
+          "fore" + s,
+          1,
+          0.37 + (0.45 - 0.22 * side) * ascent + 0.14 * reach,
+        );
       }
+      this.transition(rig, dt, true, false);
+    } else if (!active) {
+      this.inAir = false;
+      this.lastPose.clear();
     }
     if (action === "climb") {
       const rhythm = sin(m.climbPhase * 2 * PI);
@@ -113,14 +221,43 @@ export class GroundPose {
       }
     }
     if (!active) return;
+    // At mid-stance a walk vaults over a straighter leg, while a run
+    // compresses on support and rises between contacts.
+    const run = ease((m.speed - 1.8) / 2.4);
+    const support = phase - PI * m.contact;
+    const weightShift = move * cos(support);
+    const swingDrive = move * sin(support - 0.14);
+    const hipTwist = gait ? -(0.077 + speed * 0.068) * swingDrive : 0;
+    const roll = gait ? (-0.055 + run * 0.027) * weightShift : 0;
+    // Lean through the whole trunk. The pelvis travels over the planted
+    // foot and the upper spine flexes further as pace rises. Do not sink
+    // the hips into a prolonged squat to lower the shoulders.
+    const drive = gait
+      ? run * move * (1 - 0.82 * brake) * (1 - 0.7 * crouch)
+      : 0;
+    const pitch = drive * (0.177 + 0.134 * speed);
+    const torso = clamp(
+      lean + drive * (0.36 + 0.066 * speed + 0.026 * cos(2 * support)),
+      -0.26,
+      0.72,
+    );
+    if (gait) {
+      rig.rotate("pelvis", w, -pitch, hipTwist, roll);
+      pelvis.position.z -= w * drive * (0.044 + 0.036 * speed);
+    }
     const bounce =
-      move * (0.02 + 0.036 * speed) * cos(2 * (phase - PI * m.contact));
+      move *
+      (gait
+        ? MathUtils.lerp(-0.033, 0.035 + 0.009 * speed, run)
+        : 0.02 + 0.036 * speed) *
+      cos(2 * (support + 0.28 * drive));
     pelvis.position.x = MathUtils.lerp(
       pelvis.position.x,
-      0.037 * move * cos(phase - PI * m.contact)+pose.shift*cos(pose.spin),
+      (gait ? 0.032 - 0.012 * run : 0.037) * weightShift +
+        pose.shift * cos(pose.spin),
       w,
     );
-    if(combat) pelvis.position.z-=pose.shift*sin(pose.spin);
+    if (combat) pelvis.position.z -= pose.shift * sin(pose.spin);
     const forward = new Vector3(-sin(yaw), 0, -cos(yaw));
     const right = new Vector3(cos(yaw), 0, -sin(yaw));
     const floor = (p: Vector3) =>
@@ -131,18 +268,33 @@ export class GroundPose {
       const planted = u < m.contact || move < 0.09;
       const swing = clamp((u - m.contact) / (1 - m.contact));
       const reach = m.span * m.contact * 0.5;
-      const along = planted
-        ? reach - m.span * u
-        : reach * (2 * ease(swing) - 1);
+      let along = planted ? reach - m.span * u : reach * (2 * ease(swing) - 1);
+      // Pivot about the toe before release. In early flight the trailing
+      // leg finishes its push behind the pelvis before the heel recovers.
+      const push =
+        drive *
+        ease((u / m.contact - 0.43) / (0.61 + 0.14 * speed)) *
+        (1 - ease(swing / 0.29));
+      const rollOff = push * (0.52 + 0.13 * speed);
+      const toeReach = 0.158;
+      const rise =
+        toeReach * sin(rollOff) - rig.ankleHeight * (1 - cos(rollOff));
+      const rollForward =
+        toeReach * (1 - cos(rollOff)) + rig.ankleHeight * sin(rollOff);
+      const followThrough = sin(PI * clamp(swing / 0.39));
+      along -= drive * (0.038 + 0.122 * followThrough);
       const point = base
         .clone()
-        .addScaledVector(right, rig.get("thigh" + s).position.x + s * (0.012 + 0.034 * brake))
+        .addScaledVector(
+          right,
+          rig.get("thigh" + s).position.x + s * (0.012 + 0.034 * brake),
+        )
         .addScaledVector(forward, along * move);
-      if(combat){
-        point.addScaledVector(forward,s*pose.step*.155);
-        point.addScaledVector(right,s*.055*pose.weight);
+      if (combat) {
+        point.addScaledVector(forward, s * pose.step * 0.155);
+        point.addScaledVector(right, s * 0.055 * pose.weight);
       }
-      if (!planted||combat) this.pins.delete(s);
+      if (!planted || combat) this.pins.delete(s);
       else {
         let pin = this.pins.get(s);
         const local = point.clone().sub(this.offset);
@@ -152,6 +304,8 @@ export class GroundPose {
         }
         point.copy(pin).add(this.offset);
       }
+      // Pin the toe in deck space. During roll the ankle itself moves.
+      point.addScaledVector(forward, rollForward);
       const h = floor(point);
       // A ray past the edge of a bridge must not pull the pelvis off it.
       const valid = Math.abs(h - base.y) < 0.4;
@@ -166,54 +320,82 @@ export class GroundPose {
       const lift =
         arc *
         move *
-        (0.115 + speed * 0.26 + 0.19 * m.lift + 0.1 * clamp(m.depth * 3)) *
-        (1 + 0.4 * cos(PI * swing));
-      const pivotLift=.116*pose.pivot*Math.max(0,s*sin(pose.spin));
+        ((gait ? 0.064 + 0.105 * run + 0.112 * speed : 0.115 + speed * 0.26) +
+          0.19 * m.lift +
+          0.1 * clamp(m.depth * 3)) *
+        (1 + (gait ? 0.19 + 0.24 * run : 0.4) * cos(PI * swing)) *
+        (1 - 0.41 * drive * (1 - ease(swing / 0.35)));
+      const pivotLift = 0.116 * pose.pivot * Math.max(0, s * sin(pose.spin));
       const supportHeight = MathUtils.lerp(ground, base.y, arc * move);
       const sole = rig.ankleHeight / cos(slope * (1 - arc));
-      point.y = supportHeight + sole + lift + pivotLift + .047*Math.max(0,s*pose.step);
-      return { s, point, slope, arc, swing };
+      point.y =
+        supportHeight +
+        sole +
+        rise +
+        lift +
+        pivotLift +
+        0.047 * Math.max(0, s * pose.step);
+      return { s, point, slope, arc, swing, rollOff };
     });
     this.sink = MathUtils.damp(this.sink, clamp(lowest, -0.16, 0), 18, dt);
     pelvis.position.y = MathUtils.lerp(
       pelvis.position.y,
       0.925 +
         this.sink -
-        move * 0.037 -
+        (move * 0.037 - drive * 0.012) -
         bounce -
         0.268 * crouch -
-        0.101 * brake - .075 * twist -
-        0.064 * m.lift - pose.sink,
+        0.101 * brake -
+        0.075 * twist -
+        0.064 * m.lift -
+        pose.sink,
       w,
     );
     rig.rotate(
       "chest",
       w,
-      -lean - 0.48 * crouch - 0.19 * brake + 0.014 * sin(m.age * 3),
-      0.16 * move * cos(phase) + m.turn * 0.038,
-      bank-.08*twist*Math.sign(m.turn),
+      -torso + pitch - 0.48 * crouch - 0.19 * brake + 0.014 * sin(m.age * 3),
+      (gait
+        ? -hipTwist + (0.085 + 0.106 * speed) * swingDrive
+        : 0.16 * move * cos(phase)) +
+        m.turn * 0.038,
+      bank - 0.08 * twist * Math.sign(m.turn) - 1.32 * roll,
     );
     rig.rotate(
       "head",
       w,
-      lean * 0.52 + 0.19 * crouch,
-      clamp(0.085 * m.turn, -0.38, 0.38) - 0.08 * move * cos(phase),
+      torso * (0.52 + 0.23 * drive) + 0.19 * crouch,
+      clamp(0.085 * m.turn, -0.38, 0.38) -
+        (gait ? 0.073 * swingDrive : 0.08 * move * cos(phase)),
       -bank * 0.54,
     );
-    for (const { s, point, slope, arc, swing } of feet) {
-      const arm = -s * move * (0.32 + 0.63 * speed) * cos(phase - 0.21);
+    for (const { s, point, slope, arc, swing, rollOff } of feet) {
+      const counterSwing = s * swingDrive;
+      const arm = gait
+        ? (0.29 + speed * 0.56 + 0.126 * run) * counterSwing + drive * 0.166
+        : -s * move * (0.32 + 0.63 * speed) * cos(phase - 0.21);
+      const follow = s * move * sin(support - 0.53);
       rig.rotate(
         "arm" + s,
         w,
         arm - 0.46 * brake - 0.68 * crouch,
         0.06 * s,
         // Leave room for the hip socket beside the relaxed right hand.
-        s * ((s === 1 ? 0.227 : 0.15) + 0.26 * brake + 0.15 * crouch + 0.23 * m.lift),
+        s *
+          ((s === 1 ? 0.227 : 0.15) +
+            0.26 * brake +
+            0.15 * crouch +
+            0.23 * m.lift),
       );
       rig.rotate(
         "fore" + s,
         w,
-        0.12 + speed * 0.97 + 0.14 * move * sin(phase) * s + 0.29 * brake,
+        gait
+          ? 0.12 +
+              move * (0.14 + 0.81 * run + 0.19 * speed) +
+              (0.107 + 0.18 * run) * follow +
+              0.23 * brake
+          : 0.12 + speed * 0.97 + 0.14 * move * sin(phase) * s + 0.29 * brake,
       );
       const thigh = rig.get("thigh" + s);
       const v = point.sub(thigh.getWorldPosition(new Vector3()));
@@ -223,7 +405,8 @@ export class GroundPose {
       // the model's slight forward knee bend. Keep the knee on the front pole.
       const upper = rig.get("calf" + s).position;
       const lower = rig.get("foot" + s).position;
-      const a = upper.length(), b = lower.length();
+      const a = upper.length(),
+        b = lower.length();
       const thighBind = Math.atan2(-upper.z, -upper.y);
       const shinBind = Math.atan2(-lower.z, -lower.y);
       const dist = clamp(v.length(), 0.39, a + b - 0.0002);
@@ -231,11 +414,17 @@ export class GroundPose {
         clamp((dist * dist - a * a - b * b) / (2 * a * b), -1, 1),
       );
       const hip = clamp(
-        Math.atan2(z, -v.y) + Math.asin(clamp((b * sin(knee)) / dist, -1, 1)) - thighBind,
+        Math.atan2(z, -v.y) +
+          Math.asin(clamp((b * sin(knee)) / dist, -1, 1)) -
+          thighBind,
         -0.86,
         1.64,
       );
-      const bend = clamp(thighBind - shinBind - knee, -2.04, thighBind - shinBind);
+      const bend = clamp(
+        thighBind - shinBind - knee,
+        -2.04,
+        thighBind - shinBind,
+      );
       rig.rotate(
         "thigh" + s,
         w,
@@ -243,13 +432,38 @@ export class GroundPose {
         0,
         clamp(Math.atan2(lateral, -v.y), -0.22, 0.22),
       );
-      if(combat) thigh.quaternion.premultiply(this.counter.setFromAxisAngle(up,-pose.hip));
+      // IK is solved in the travel frame. Remove the visual hip rotation
+      // from the leg chain so pinned feet do not orbit with the pelvis.
+      if (gait)
+        thigh.quaternion.premultiply(
+          this.counter.copy(pelvis.quaternion).invert(),
+        );
+      if (combat)
+        thigh.quaternion.premultiply(
+          this.counter.setFromAxisAngle(up, -pose.hip),
+        );
       rig.rotate("calf" + s, w, bend);
       rig.rotate(
         "foot" + s,
         w,
-        clamp(slope * (1 - arc) - hip - bend - 0.47 * arc * (1 - swing), -0.73, 0.67),
+        clamp(
+          slope * (1 - arc) -
+            hip -
+            bend -
+            rollOff -
+            (gait
+              ? (0.37 + 0.68 * run) * arc * (1 - swing) - 0.16 * arc * swing
+              : 0.47 * arc * (1 - swing)),
+          -0.73,
+          0.67,
+        ),
       );
+    }
+    if (gait)
+      this.transition(rig, dt, false, this.inAir || (hit && m.age < 0.105));
+    else {
+      this.lastPose.clear();
+      this.inAir = false;
     }
   }
 }

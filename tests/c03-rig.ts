@@ -5,7 +5,9 @@ import {
   Group,
   QuaternionKeyframeTrack,
   VectorKeyframeTrack,
+  Vector3,
 } from "three";
+import { MotionSample } from "../src/animation/motion";
 import { mapRotations } from "../src/animation/clips";
 import { WingRig } from "../src/animation/wings";
 import { blinkClosure } from "../src/animation/blink";
@@ -157,5 +159,31 @@ test("idle glances precede mouth movement and yield to attacks across frame rate
     e.reset();
     step(0.1);
     assert.deepEqual(e.gaze.toArray(), [0, 0, 0, 0]);
+  }
+});
+
+test("both lead legs continue from takeoff into contact without cycling in air", () => {
+  for (const [phase, lead] of [
+    [0.12, -1],
+    [0.68, 1],
+  ]) {
+    const sample = new MotionSample();
+    sample.phase = phase;
+    const delta = new Vector3(0, 0, -4.62 / 60);
+    for (const [action, vy] of [
+      ["jump", 6],
+      ["air", 1],
+      ["fall", -4],
+    ] as const) {
+      sample.observe(1 / 60, delta, 0, action, false, vy, vy);
+      assert.equal(sample.jumpLead, lead);
+      assert.equal(sample.phase, phase);
+    }
+    sample.observe(1 / 60, delta, 0, "land", true, 0, -6);
+    const u = (sample.phase + (lead < 0 ? 0.5 : 0)) % 1;
+    assert(u < sample.contact);
+    const touch = sample.phase;
+    sample.observe(1 / 60, delta, 0, "land", true, 0, 0);
+    assert(sample.phase > touch, "landing reset the stride a second time");
   }
 });

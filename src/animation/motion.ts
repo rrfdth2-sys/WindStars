@@ -1,5 +1,5 @@
 import { MathUtils, Vector3 } from "three";
-import { clamp } from "../land";
+const { clamp } = MathUtils;
 
 // Observations only. The host owns time, displacement and every collision.
 export class MotionSample {
@@ -12,6 +12,8 @@ export class MotionSample {
   contact = 0.52;
   vertical = 0;
   impact = 0;
+  jumpLead = 1;
+  private launched = false;
   lift = 0;
   climbPhase = 0;
   crest = 0;
@@ -54,15 +56,32 @@ export class MotionSample {
     this.speed = speed;
     this.vertical = vy;
     this.age = this.lastAction === action ? this.age + dt : 0;
-    if (!this.age && (action === "land" || action === "hard"))
+    // The passing leg continues its swing through takeoff. Keep its side
+    // throughout flight, even when one render skips the jump clip.
+    if (action === "jump" && this.lastAction !== "jump") {
+      this.launched = true;
+      this.jumpLead = Math.sin(2 * Math.PI * this.phase) > 0 ? -1 : 1;
+    }
+    if (!this.age && (action === "land" || action === "hard")) {
       this.impact = Math.max(0, -fall);
+      // Resume the visual distance clock on a contact, not mid-flight.
+      if (this.launched && speed > 0.5)
+        this.phase = this.jumpLead > 0 ? 0 : 0.5;
+    }
+    if (grounded || !/^(jump|fall|air)$/.test(action)) this.launched = false;
     this.lastAction = action;
-    const wield = /^(slash[1-4]|heavy|charge|plunge(?:Prep|Land)?)$/.test(action);
+    const wield = /^(slash[1-4]|heavy|charge|plunge(?:Prep|Land)?)$/.test(
+      action,
+    );
     const free = /^(idle|start|brake|land|hard|walk|run|sprint|turn)$/.test(
       action,
     );
     this.readyTime = wield ? 0.46 : free ? Math.max(0, this.readyTime - dt) : 0;
-    this.draw = clamp(this.draw + (this.readyTime > 0 ? dt / 0.1 : -dt / 0.32));
+    this.draw = clamp(
+      this.draw + (this.readyTime > 0 ? dt / 0.1 : -dt / 0.32),
+      0,
+      1,
+    );
     const grade =
       grounded && distance > 0.005 ? clamp(delta.y / distance, -0.72, 0.72) : 0;
     this.slope = MathUtils.damp(this.slope, grade, 9, dt);

@@ -68,6 +68,9 @@ await withBrowser(async (page) => {
       reset();
       run(36, speed, fast);
       let last,
+        lastToe,
+        toeSlips = [],
+        toeHeights = [],
         slips = [],
         wraps = 0,
         phase = g.motion.phase;
@@ -78,9 +81,25 @@ await withBrowser(async (page) => {
         if (g.motion.phase < phase) wraps++;
         if (last && contact)
           slips.push(Math.hypot(foot.x - last.x, foot.z - last.z));
+        // The ankle advances around the toe in late stance. Retain the
+        // ankle budget and check the actual contact landmark independently.
+        const toe = hero.bone("foot1").localToWorld(vec(0, -0.164, -0.158));
+        if (contact) {
+          toeHeights.push(Math.abs(toe.y - 160));
+          if (lastToe)
+            toeSlips.push(Math.hypot(toe.x - lastToe.x, toe.z - lastToe.z));
+        }
+        lastToe = contact ? toe : null;
         last = contact ? foot : null;
         phase = g.motion.phase;
       }
+      const toeSlip = toeSlips.reduce((a, b) => a + b, 0) / toeSlips.length;
+      const toeHeight =
+        toeHeights.reduce((a, b) => a + b, 0) / toeHeights.length;
+      check(toeSlip < 0.009 && toeHeight < 0.018, "toe contact " + g.anim, {
+        toeSlip,
+        toeHeight,
+      });
       const mean = slips.reduce((a, b) => a + b, 0) / slips.length;
       check(
         wraps >= 1 && slips.length > 10 && mean < 0.026,

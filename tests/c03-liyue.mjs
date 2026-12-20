@@ -192,6 +192,7 @@ await withBrowser(async (page) => {
       cam.position
         .copy(focus)
         .add(v.set(9 * Math.sin(angle), 0, -9 * Math.cos(angle)));
+      if (lane) cam.position.y += 1.24;
       cam.lookAt(focus);
       sun.position.set(
         Math.sin(angle + 0.65) * 6,
@@ -232,6 +233,47 @@ await withBrowser(async (page) => {
       return r.domElement.toDataURL("image/png");
     };
     window.game = game;
+    let lane = false;
+    window.prepareLane = () => {
+      lane = true;
+      const floor = new T.Mesh(
+        new T.PlaneGeometry(20, 80),
+        new T.MeshBasicMaterial({ color: 0xcad9eb }),
+      );
+      floor.rotation.x = -Math.PI / 2;
+      floor.position.y = 159.997;
+      const lines = new T.GridHelper(54, 54, 0x98b4ce, 0xb7c9df);
+      lines.position.y = 160;
+      scene.add(lines, floor);
+    };
+    window.measureGait = () => {
+      const point = (name) =>
+        hero.bone(name).getWorldPosition(new T.Vector3()).sub(game.p).toArray();
+      const xyz = (name) => hero.bone(name).rotation.toArray().slice(0, 3);
+      return {
+        action: game.anim,
+        p: game.p.toArray(),
+        phase: game.motion.phase,
+        vy: game.v.y,
+        pelvis: point("pelvis"),
+        shoulders: [-1, 1].map((s) => point("arm" + s)),
+        knees: [-1, 1].map((s) => point("calf" + s)),
+        toes: [-1, 1].map((s) =>
+          hero
+            .bone("foot" + s)
+            .localToWorld(new T.Vector3(0, -0.164, -0.158))
+            .sub(game.p)
+            .toArray(),
+        ),
+        hip: xyz("pelvis"),
+        chest: xyz("chest"),
+        tip: point("tailTip"),
+        root: point("tail"),
+        arms: [-1, 1].map((s) => xyz("arm" + s)),
+        legs: kneeSample(),
+        feet: [-1, 1].map((s) => point("foot" + s)),
+      };
+    };
     window.jointCount = skeleton.bones.length;
     window.kneeSample = () =>
       [-1, 1].flatMap((s) =>
@@ -284,6 +326,43 @@ await withBrowser(async (page) => {
       out + "/" + name + ".png",
       Buffer.from(data.split(",")[1], "base64"),
     );
+  }
+  if (process.env.GAIT) {
+    await page.evaluate(() => prepareLane());
+    const rows = [];
+    for (let frame = 0; frame < 84; frame++) {
+      const sample = await page.evaluate((frame) => {
+        if (frame === 48) game.press("jump");
+        advance(3, frame < 26 ? 0.56 : frame < 72 ? 1 : 0);
+        return measureGait();
+      }, frame);
+      rows.push(sample);
+      // Leave vertical travel visible on takeoff while keeping the landing in frame.
+      const height = 1.08 - Math.min(0.28, (sample.p[1] - 160) * 0.29);
+      if (process.env.GAIT === "side") {
+        if (
+          [12, 32, 34, 35, 36, 37, 38, 39, 40, 50, 60, 70, 77].includes(frame)
+        )
+          await snap("side" + frame, -1.5, height, 2.55, 528, 508);
+      } else if (
+        process.env.GAIT !== "sample" &&
+        (process.env.GAIT !== "apex" || (frame >= 48 && frame < 75))
+      )
+        await snap(
+          "gait" + String(frame).padStart(2, "0"),
+          -1.06,
+          height,
+          2.6,
+          512,
+          512,
+        );
+    }
+    writeFileSync(out + "/gait.json", JSON.stringify(rows));
+    const states = new Set(rows.map((r) => r.action));
+    for (const name of ["walk", "run", "jump", "air", "fall", "land", "idle"])
+      assert(states.has(name), name);
+    console.log("PASS 84 locomotion samples", [...states]);
+    return;
   }
   if (process.env.KNEES) {
     // One renderer and the normal 60 Hz Character.update. Compare identical
