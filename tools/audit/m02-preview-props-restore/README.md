@@ -1,0 +1,14 @@
+# M02:: dynamic props and preview restore reachability witness
+
+Read-only follow-up to the hardware sweep on `audit/m02-preview-forge-hardware-sweep`. Run `node restore-props/trace.mjs shaft` and `node restore-props/trace.mjs yard` from the original disposable preview-audit workspace (it needs the exact two receipted instrumented Web assets and private synthesis files). Run `python3 restore-props/classify.py restore-props/MODE.json swing-proof/MODE-post-install.json` to screen the measured awake/sleeping center envelope against original Forge cuboid AABBs. No raw XYZ should be committed.
+
+The hook leases and preserves the original Rapier world.step call, calling it with unchanged arguments and the same bound receiver. It reads real center and linear velocity afterward; no engine step skipping, caps, touch controls, old synthetic save key, geometry or traffic changes. This particular trace has 18 initialized dynamic props and limits itself to a finite run. It measures native steps, not browser/phone timing; per-step diagnostic work itself imposes overhead. It covers neither inter-tick CCD path nor every possible future impulse/position.
+
+## Remaining proof before any optional collision residency
+
+1. Current mobile movement clamps the **result** using previewFootDelta after KCC computes the requested motion, including contacts/wall/ground/support inputs. A denied movement's requested sweep still needs all involved collision shapes.
+2. Startup restores against the already-mounted combined source. World.restore may call Physics.surface (1.3m ray) and canStand (unfiltered standing capsule), or select a validated adjacent site root, before the main Preview acceptance check. A bounded **final accepted** location does not bound every tested candidate.
+3. The Yard same-stop fallback reads a deck-owner-filtered ray, then tests global canStand at the explicit dry anchor. The original cap and independent vehicle custody do not change.
+4. Ordinary prop preparation sleeps distant stock at 27m, but this is not an invariant on world coordinates: direct world.step sites omit that prepass, and game/float/wind inputs can move matter. Fish reef/flock and other live unfiltered queries remain separate consumers.
+
+A mechanical proof would require a closed, version-pinned registry of every original dynamic/query execution lane and ranges including pre-clamp motions, raw restore candidates and CCD. The candidate exclusion set could *only* contain complete physical shape AABBs disjoint from all conservative admitted prisms; both known original caps are irrevocably in the retained set. Unknown range, original state, event or query must select the original full-world mode before that call (no loss-after-query replay). Scope, coverage, and tie/collision parity must be proven on the actual relevant hosts before packaging. This witness does not establish that condition; zero globally certified removable.

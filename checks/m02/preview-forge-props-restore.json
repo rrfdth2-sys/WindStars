@@ -1,0 +1,70 @@
+{
+  "status": "HOLD_NO_RETIRED_COLLIDERS",
+  "parent": "7fd8d5b65335f9da42c574dc49b4a63913529ab6",
+  "scopes": {
+    "shaft": {
+      "status": "PASS_BOUNDED_READ_ONLY_ACTUAL_ROUTE",
+      "observedPhases": [
+        "boot",
+        "actual-shaft-board",
+        "actual-shaft-alight"
+      ],
+      "props": 18,
+      "physicsSteps": 252,
+      "awakeStepCount": 0,
+      "lastObservedStep": "actual-shaft-alight",
+      "maxCenterStepM": 0,
+      "maxSpeedMps": 0,
+      "sampledActorPadM": 0.7987433714816835,
+      "nearestSampledPropEnvelopeSeparationM": 79.71533989497887,
+      "forgeShapesIntersectingSampledBounds": 0,
+      "forgeWithinLegacyXZ": 52211,
+      "forgeBelowLowerNominalFinalRestoreRay": 1368,
+      "caps": 2,
+      "certifiedGloballyRemovable": 0,
+      "instrumentedBaseManifest": "26b3ca947b50cb0f3853e25de6380fbb2adcc74d91298726d0aa16a0c214da98",
+      "privateTraceSha256": "3bc9e24b4c5524887631733e811b61ddfa57fabf15e9b441cf68eb463c5fc28c"
+    },
+    "yard": {
+      "status": "PASS_BOUNDED_READ_ONLY_ACTUAL_ROUTE",
+      "observedPhases": [
+        "boot",
+        "actual-yard-summon-moving",
+        "actual-yard-arrival",
+        "actual-yard-board-walking",
+        "actual-yard-seat",
+        "actual-yard-seated-reload-dry"
+      ],
+      "props": 18,
+      "physicsSteps": 1284,
+      "awakeStepCount": 0,
+      "lastObservedStep": "actual-yard-seat",
+      "maxCenterStepM": 0,
+      "maxSpeedMps": 0,
+      "sampledActorPadM": 0.7987433714816835,
+      "nearestSampledPropEnvelopeSeparationM": 79.71533989497887,
+      "forgeShapesIntersectingSampledBounds": 0,
+      "forgeWithinLegacyXZ": 52211,
+      "forgeBelowLowerNominalFinalRestoreRay": 1368,
+      "caps": 2,
+      "certifiedGloballyRemovable": 0,
+      "instrumentedBaseManifest": "b47075621272c617f5a79985470afeab8a127119d91d5cbcf945437677e893e4",
+      "privateTraceSha256": "afbc2ab33379897d0f1c8a3acd3338b3402b804ffd2013f05ca88733bdddba59",
+      "originalSyntheticKeyByteEqual": true,
+      "sameDrySupport": "m02.ridge-tide.exchange.board",
+      "postReloadPropTicksObserved": 0,
+      "noRiderNoOpenRampAfterReload": true,
+      "actualOriginalYardArrivalM": 16.886921427193272
+    }
+  },
+  "certifiedRemovable": 0,
+  "runtimeChanged": false,
+  "apk": false,
+  "limitations": [
+    "No dynamic prop awake in these runs",
+    "KCC query happens before scope foot clamp",
+    "Raw restore shape/ray checks can predate accepted preview location bounds",
+    "Below nominal restore ray is not globally unreachable",
+    "No Android runtime test, no performance timings"
+  ]
+}
