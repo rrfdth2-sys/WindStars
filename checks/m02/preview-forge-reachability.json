@@ -1,0 +1,89 @@
+{
+  "base": "64226e329fe0d8c7d459e341b67708d447bc1549",
+  "status": "HOLD_ZERO_COLLIDERS_CERTIFIED_OMITTABLE",
+  "runtimeChanges": false,
+  "verifiedRemovableColliders": 0,
+  "sourceCallSites": 109,
+  "movementSourceCalls": 24,
+  "entries": {
+    "yard": {
+      "ownerIds": [
+        "m02.silver-foothills",
+        "m02.jade-mirror.intertie.passage",
+        "m02.ridge-tide"
+      ],
+      "instrumentedAssetInventory": {
+        "files": 93,
+        "bytes": 26208557,
+        "sha256": "b47075621272c617f5a79985470afeab8a127119d91d5cbcf945437677e893e4"
+      },
+      "rawReceiptSHA256": "4011f9294de107b63380858480241adaa53eba02f811d5153181ac965e61b19c",
+      "registeredScreenRoutes": 15,
+      "powerDynamicCount": 18,
+      "kinematicCount": 1396,
+      "knownCurrentShapeCounts": {
+        "2/shape2": 1,
+        "0/shape1": 6,
+        "0/shape10": 6,
+        "0/shape0": 6,
+        "2/shape1": 1398,
+        "2/shape6": 12
+      },
+      "unknownCurrentEnabledTriMesh": 12,
+      "forgeNativeBoxes": 52211,
+      "enabledOriginalEndCaps": 2,
+      "screenCountsIncludingTwoEndCaps": {
+        "avatarAndCamera16mScreen": 2,
+        "registeredCenterlineSamples16mScreen": 562,
+        "knownCurrentAttachedBodiesOnly": 2,
+        "unionScreen": 562
+      },
+      "realAction": "Yard called original cart and witnessed movement"
+    },
+    "shaft": {
+      "ownerIds": [
+        "m02.silver-foothills",
+        "m02.jade-mirror.intertie.passage",
+        "m02.ridge-tide"
+      ],
+      "instrumentedAssetInventory": {
+        "files": 91,
+        "bytes": 26131704,
+        "sha256": "26b3ca947b50cb0f3853e25de6380fbb2adcc74d91298726d0aa16a0c214da98"
+      },
+      "rawReceiptSHA256": "8298f4abd5bc9e42bb0c88fd37cf2dc86078947aa7697eee3f728e097d83fe15",
+      "registeredScreenRoutes": 10,
+      "powerDynamicCount": 18,
+      "kinematicCount": 539,
+      "knownCurrentShapeCounts": {
+        "2/shape2": 1,
+        "0/shape1": 6,
+        "0/shape10": 6,
+        "0/shape0": 6,
+        "2/shape1": 541,
+        "2/shape6": 12
+      },
+      "unknownCurrentEnabledTriMesh": 12,
+      "forgeNativeBoxes": 52211,
+      "enabledOriginalEndCaps": 2,
+      "screenCountsIncludingTwoEndCaps": {
+        "avatarAndCamera16mScreen": 2,
+        "registeredCenterlineSamples16mScreen": 562,
+        "knownCurrentAttachedBodiesOnly": 2,
+        "unionScreen": 562
+      },
+      "realAction": "Original parked Tide cart boarded"
+    }
+  },
+  "notes": [
+    "Native oriented-cuboid \u2192 axis-aligned world bounds. All 52,211 Forge colliders and original caps are retained.",
+    "For contact families explicitly enclosed by an AABB we count potential overlap, not re-test every runtime cast. A negative geometric screen is not a residency release.",
+    "Rail survey position sample spacing at most 0.5m; sample bounds, even expanded, are screen only, not every carrier and body trajectory.",
+    "Current attached dynamic shape bounds cover only the captured pose and supported shape parameters, not path, future shape mutations, wake/ingress, or future movement. Unknown entries fail closed."
+  ],
+  "notRun": [
+    "complete controller/camera/sweep/lifetime enclosure",
+    "Android runtime",
+    "any collider-residency build or benchmark"
+  ]
+}

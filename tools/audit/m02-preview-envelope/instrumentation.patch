@@ -1,0 +1,122 @@
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -28,6 +28,7 @@
+ import { undergrowth } from "./eco";
+ import { batch } from "./batch";
+ import * as T from "three";
++import {auditPhysics} from "./cartography/m02-preview-envelope-audit.local";
+ import {
+   beginLandmarks,
+   terrain,
+@@ -145,6 +146,7 @@
+   const [assets] = await Promise.all([manager.load(renderer), initPhysics()]);
+   await loadingPacks;
+   const phys = new Physics();
++  auditPhysics(phys,canvas,()=>p);
+   const sky = atmosphere(scene);
+   sky.quality(quality);
+   const grade = new Grade();
+--- a/src/cartography/m02-jade-mirror-entry.ts
++++ b/src/cartography/m02-jade-mirror-entry.ts
+@@ -188,6 +188,7 @@
+  publish();return {...runtime,map:()=>({...runtime.map(),atlas:shared.atlas})};
+ }
+ 
++import {auditRegisteredService} from "./m02-preview-envelope-audit.local";
+ export async function openJadeMirrorWorld(host:Host,unified=false){
+  if((unified?import.meta.env.VITE_WS_M02_UNIFIED!=="1"||!import.meta.env.VITE_WS_M02_SHAFT_PIN:import.meta.env.VITE_WS_M02_JADE_MIRROR!=="1")||import.meta.env.VITE_WS_U01_G!=="1"||
+    import.meta.env.VITE_WS_U01_G_MANUAL_LIFT!=="1"||import.meta.env.VITE_WS_U01_RETURN_MOUTH_PILOT!=="lap"||
+@@ -219,6 +220,7 @@
+    const {openTideShaft}=await import("./m02-shaft-entry");
+    const mine:Train=await openTideShaft({...host,combined:true,claimBlocked:()=>services.some(s=>s!==mine&&s.busy())});
+    services.push(mine);
++   for(const service of services){const m=service.map();auditRegisteredService(m.index,m.dynamic);}
+    data.m02Unified=JSON.stringify((await import("./m02-unified-contract")).validateUnifiedRail(services.map(s=>s.map())));
+  }else{
+  const {openM02WorldRail:ridge}=await import("./m02-silver-ridge-entry"),{openM02WorldRail:tide}=await import("./m02-tide-ledge-entry");
+--- a/src/cartography/m02-unified-yard.local.ts
++++ b/src/cartography/m02-unified-yard.local.ts
+@@ -18,6 +18,7 @@
+ import type {CandidateGroundBake} from "./m02-world-entry";
+ const key="windstars.m02-unified-yard.park.v1";
+ const topology="2b89badf33f4f38dc165e7f09c6733f5a3566af595e674db9384129279876090";
++import {auditYard} from "./m02-preview-envelope-audit.local";
+ const recipe=recipeFile as TransferSiteRecipe;
+ const roles=["passenger","mine"] as const;
+ const scoped=()=>import.meta.env.VITE_WS_M02_UNIFIED_YARD==="1"&&import.meta.env.VITE_WS_M02_UNIFIED==="1"&&
+@@ -45,6 +46,7 @@
+  const donor=(pair.map as unknown as RailRegionSpec).runs.find(q=>q.id===recipe.source.mineLead);
+  if(!donor)throw Error("Missing measured upper lead");
+  const site=buildTransferSite(recipe,donor,topology);
++ auditYard(site);
+  let works:ReturnType<typeof forgeTransferCivils>|null=null,mounted=false;
+  const bake:CandidateGroundBake=retained=>{
+   if(works)throw Error("Unified yard civil patch already prepared");
+--- a/src/cartography/m02-forge-co-install-recovery.local.ts
++++ b/src/cartography/m02-forge-co-install-recovery.local.ts
+@@ -1,3 +1,4 @@
++import {auditForge} from "./m02-preview-envelope-audit.local";
+ import type * as T from "three";
+ import type {Physics} from "../physics";
+ import west from "../../studio/examples/m02/bluedepth-west-trunk.candidate.json";
+@@ -15,11 +16,13 @@
+  const {scene,phys,canvas}=host;
+  const roster=canvas.dataset.m02Unified;
+  if(!roster||JSON.parse(roster).owners.length!==3)throw Error("The three verified original rail services must already exist");
++ const before=new Set<number>();phys.world.forEachCollider(c=>before.add(c.handle));
+  const s=installUndergroundChain("m02.forge.recovered.closed-survey", [west as unknown as Batch,northwest as unknown as Batch],phys,scene);
+  if(Math.abs(s.line.routes.main.lengthM-1040.450733282509)>1e-7||s.regions.length!==10||
+    !s.buffers.every(h=>{const c=phys.world.getCollider(h);return c.isValid()&&c.isEnabled()&&!c.isSensor();})||
+    canvas.dataset.m02Unified!==roster)
+    throw Error("Sealed Forge is not in the pinned geometry state");
++ const added:number[]=[];phys.world.forEachCollider(c=>{if(!before.has(c.handle))added.push(c.handle)});auditForge(added,s.buffers);
+  canvas.dataset.m02RecoveredForge=JSON.stringify({metres:s.line.routes.main.lengthM,regions:s.regions.length,parts:s.partCount,
+    endBuffers:s.buffers.length,routable:false,owners:3,scope:"PHYSICAL INSTALLATION ONLY"});
+ }
+--- /dev/null
++++ b/src/cartography/m02-preview-envelope-audit.local.ts
+@@ -0,0 +1,44 @@
++// Read-only temporary fixture. Do not include in a playable or signed build.
++import * as T from "three";
++import type {Physics} from "../physics";
++import type {RegionalRailIndex} from "./rail-region";
++import type {RailAtlasLive} from "./rail-atlas";
++type XYZ=readonly number[];
++const V=(p:{x:number;y:number;z:number})=>[p.x,p.y,p.z];
++const Q=(p:{x:number;y:number;z:number;w:number})=>[p.x,p.y,p.z,p.w];
++const ext=(p:XYZ[])=>[0,1,2].map(i=>[Math.min(...p.map(x=>x[i])),Math.max(...p.map(x=>x[i]))]);
++const audit:{registries:unknown[]; yard?:unknown; lift?:unknown; read?:()=>unknown}={registries:[]};
++const lanes=(id:string,lengthM:number,at:(s:number)=>{position:XYZ})=>{
++ const n=Math.ceil(lengthM/.5), samples=Array.from({length:n+1},(_,i)=>at(i*lengthM/n).position);
++ return {id,lengthM,samples:n+1,atStart:samples[0],atEnd:samples.at(-1),sampledXYZ:ext(samples)};
++};
++export function auditRegisteredService(index:RegionalRailIndex,live:RailAtlasLive){
++ audit.registries.push({owner:live.id,vehicles:live.vehicles,regions:index.regions.map(r=>({id:r.id,
++  runs:r.runs.map(x=>({...lanes(x.id,x.lengthM,s=>x.at(s)),layer:x.layer})),ports:r.ports,stops:r.stopAnchors,devices:r.devices})),links:index.links});
++}
++export function auditYard(value:{lanes:Record<string,{run:{id:string};lane:{lengthM:number;at:(s:number)=>{position:XYZ}}}>;deck:unknown;contract:unknown}){
++ audit.yard={lanes:Object.values(value.lanes).map(x=>lanes(x.run.id,x.lane.lengthM,s=>x.lane.at(s))),deck:value.deck,contract:value.contract};
++}
++let forge:number[]=[],caps:number[]=[];
++export function auditForge(h:number[],c:number[]){forge=h;caps=c;}
++export function auditPhysics(phys:Physics,canvas:HTMLCanvasElement,actor:()=>T.Vector3){
++ const w=phys.world, origins=new Map<number,string>();
++ const create=w.createRigidBody.bind(w);
++ w.createRigidBody=(...a)=>{
++   const b=create(...a);origins.set(b.handle,(new Error().stack??"").split("\n").slice(2,6).join("\n"));return b;
++ };
++ const flat=(s:unknown)=>{
++  const x=s as Record<string,unknown>;
++  return Object.fromEntries(Object.entries(x).flatMap<[string,unknown]>(([k,v])=>typeof v==="number"?[[k,v]]:v&&typeof v==="object"&&"x" in v?[ [k,v] ]:[]));
++ };
++ audit.read=()=>{
++  const bodies:unknown[]=[];
++  w.forEachRigidBody(b=>{
++   const rows=Array.from({length:b.numColliders()},(_,i)=>{const c=b.collider(i);return {id:c.handle,p:V(c.translation()),q:Q(c.rotation()),shape:c.shapeType(),shapeParams:flat(c.shape),enabled:c.isEnabled(),sensor:c.isSensor()};});
++   bodies.push({id:b.handle,source:origins.get(b.handle)??"Physics constructor",kind:b.bodyType(),sleeping:b.isSleeping(),p:V(b.translation()),next:V(b.nextTranslation()),q:Q(b.rotation()),v:V(b.linvel()),w:V(b.angvel()),shapes:rows});
++  });
++  const f=forge.map(id=>{const c=w.getCollider(id);return [id,...V(c.translation()),...Q(c.rotation()),...V(c.halfExtents()),c.isEnabled(),c.isSensor(),caps.includes(id)];});
++  return {actor:actor().toArray(),registries:audit.registries,yard:audit.yard,bodies,forge:f,dataset:Object.fromEntries(Object.entries(canvas.dataset).filter(([k])=>/m02|Rail/.test(k)))};
++ };
++ Object.defineProperty(window,"__previewEnvelopeAudit",{value:audit.read,configurable:true});
++}
