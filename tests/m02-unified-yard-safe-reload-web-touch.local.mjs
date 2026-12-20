@@ -14,7 +14,7 @@ const anchor=json("recovery/unified-transfer-overlap-screen.json").deck;
 mkdirSync(out,{mode:0o700});
 const result={status:"HOLD",source:receipt.result,scope:"Private isolated game candidate. Trusted browser touch and keyboard inputs challenge stopped/moving/off-dock ramp gating, duplicate actions, and walking/seated refresh. No injected live state, transmission/power fault, shaft link, or Android.",events:[],faults:[]};
 const flush=()=>write(join(out,"receipt.json"),JSON.stringify(result,null,2)+"\n",{mode:0o600});const mark=(name,data={})=>{result.events.push({name,...data});flush();};flush();
-const district=resolve("../ws-m02-recovery-inputs/field-habitat-v1/districts.json");
+const district=resolve(process.env.WS_M02_PINNED_DISTRICTS??"../ws-m02-recovery-inputs/field-habitat-v1/districts.json");
 assert.equal(sha(read(district)),receipt.source.world);
 globalThis.location=new URL(url+"/index.html");
 process.env.NODE_ENV="production";
