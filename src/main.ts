@@ -1076,6 +1076,8 @@ async function boot() {
     );
     camera.updateProjectionMatrix();
   }
+  const tideDiagnostic=import.meta.env.VITE_WS_ANDROID_RAIL_DIAGNOSTIC_HUD==="1"&&androidPreviewScope==="shaft" ?
+    (await import("./cartography/m02-tide-perf-hud")).tidePerformanceHUD(canvas) : null;
   let acc = 0,
     elapsed = 0,
     samples = 0,
@@ -1122,14 +1124,20 @@ async function boot() {
     last = now;
     renderer.info.reset();
     t += dt;
+    const diagnosticFrame=tideDiagnostic?.begin(now)??false;
+    if(tideDiagnostic)phys.seatedStepObserver=diagnosticFrame?tideDiagnostic.rapier:undefined;
+    const diagnosticSimStart=diagnosticFrame?performance.now():0;
+    let diagnosticSteps=0;
     if (!dialog.open) {
       if (input("flow").checked) hour = (hour + dt / 60) % 24;
       acc += dt;
       while (acc >= step) {
         simulate(step);
+        if(diagnosticFrame)diagnosticSteps++;
         acc -= step;
       }
     }
+    const diagnosticSimMs=diagnosticFrame?performance.now()-diagnosticSimStart:0;
     let region = area(p.x, p.z, p.y),
       weather = select("weather").selectedIndex;
     const velocity = game.v,
@@ -1344,7 +1352,9 @@ async function boot() {
         camera.position.y > 0 &&
         hypot(camera.position.x, camera.position.z) < 163,
     );
+    const diagnosticRenderStart=diagnosticFrame?performance.now():0;
     renderer.render(scene, camera);
+    if(diagnosticFrame)tideDiagnostic?.finish(diagnosticSimMs,performance.now()-diagnosticRenderStart,diagnosticSteps);
     if (quality >= 2)
       grade.apply(
         renderer,

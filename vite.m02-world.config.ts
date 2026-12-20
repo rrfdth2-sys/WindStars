@@ -208,6 +208,9 @@ if(!["","yard","shaft"].includes(androidRailPreview)||
   androidRailPreview&&(!unified||!shaft||process.env.WS_RECOVERY_SEALED_FORGE!=="1"||
    (process.env.WS_M02_UNIFIED_YARD_OPTIN==="1")!==(androidRailPreview==="yard")||
    !!process.env.WS_M03_RIVER_LOOKOUT_RECEIPT))throw Error("Android rail preview requires its exact isolated entry");
+const tideDiagnosticHUD=process.env.WS_ANDROID_RAIL_DIAGNOSTIC_HUD??"";
+if(!["","1"].includes(tideDiagnosticHUD)||tideDiagnosticHUD&&androidRailPreview!=="shaft")
+ throw Error("Tide diagnostic HUD requires the isolated shaft preview");
 const sealedForgeRecovery=process.env.WS_RECOVERY_SEALED_FORGE??"";
 if(!["","1"].includes(sealedForgeRecovery)||sealedForgeRecovery&&(!unified||!shaft))throw Error("Sealed Forge commissioning requires the verified unified host");
 const unifiedYard=process.env.WS_M02_UNIFIED_YARD_OPTIN??"";
@@ -274,6 +277,7 @@ export default defineConfig({
     'import.meta.env.VITE_WS_M02_RIDGE_LINK':JSON.stringify(ridgeLink),
     'import.meta.env.VITE_WS_M03_RIVER_LOOKOUT_TRACE':JSON.stringify(trace),
     'import.meta.env.VITE_WS_M03_RIVER_LOOKOUT':JSON.stringify(lookout),
+    'import.meta.env.VITE_WS_ANDROID_RAIL_DIAGNOSTIC_HUD':JSON.stringify(tideDiagnosticHUD),
     'import.meta.env.VITE_WS_ANDROID_RAIL_PREVIEW':JSON.stringify(androidRailPreview),
     'import.meta.env.VITE_WS_RECOVERY_SEALED_FORGE':JSON.stringify(sealedForgeRecovery),
     'import.meta.env.VITE_WS_M02_UNIFIED_YARD':JSON.stringify(unifiedYard),

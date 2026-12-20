@@ -262,12 +262,18 @@ export class Physics {
   }
   // The caller already owns the attached seat path. Advance the same world
   // at the normal fixed cadence, with no player walking integrator underneath.
+  seatedStepObserver?: (ms:number)=>void;
   tickSeatedRail(p:T.Vector3,time:number) {
     this.beforeStepping(p,time);
     this.relative.setScalar(0);this.supportDelta.setScalar(0);this.support=undefined;
     for(const c of this.carriers)c.advance(p,false);
     this.body.setNextKinematicTranslation(new V(p.x,p.y+.86,p.z));
-    this.world.step();
+    const observer=this.seatedStepObserver;
+    if(observer){
+      const at=performance.now();
+      this.world.step();
+      observer(performance.now()-at);
+    } else this.world.step();
   }
   finishSeatedRail(p:T.Vector3) {
     this.stream(p);
