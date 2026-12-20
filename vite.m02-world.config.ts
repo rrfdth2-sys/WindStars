@@ -208,6 +208,9 @@ if(!["","yard","shaft"].includes(androidRailPreview)||
   androidRailPreview&&(!unified||!shaft||process.env.WS_RECOVERY_SEALED_FORGE!=="1"||
    (process.env.WS_M02_UNIFIED_YARD_OPTIN==="1")!==(androidRailPreview==="yard")||
    !!process.env.WS_M03_RIVER_LOOKOUT_RECEIPT))throw Error("Android rail preview requires its exact isolated entry");
+const androidRailMini=process.env.WS_ANDROID_RAIL_PREVIEW_MINI??"";
+if(!["","1"].includes(androidRailMini)||androidRailMini&&!androidRailPreview)
+  throw Error("Mini cap-only assembly requires the explicit isolated Android Preview");
 const sealedForgeRecovery=process.env.WS_RECOVERY_SEALED_FORGE??"";
 if(!["","1"].includes(sealedForgeRecovery)||sealedForgeRecovery&&(!unified||!shaft))throw Error("Sealed Forge commissioning requires the verified unified host");
 const unifiedYard=process.env.WS_M02_UNIFIED_YARD_OPTIN??"";
@@ -309,7 +312,26 @@ export default defineConfig({
   plugins:[{
     name:"witness-pinned-m02-field",
     enforce:"pre",
+    transform(code,id){
+      if(!androidRailMini)return null;
+      if(id.endsWith(path.sep+"cartography"+path.sep+"m02-world-ride.ts")){
+        const datum="point.y=start.y-floor.timeOfImpact+(shaft?standingSpawnClearanceM:.015);";
+        if(code.split(datum).length!==2)throw Error("Mini Preview safe dismount datum changed");
+        return 'import {previewContains as miniPreviewContains} from "./m02-android-preview-scope";\n'+
+          code.replace(datum,datum+" if(!miniPreviewContains(point))return null;");
+      }
+      if(!id.endsWith(path.sep+"cartography"+path.sep+"m02-jade-mirror-entry.ts"))return null;
+      const gate="const candidate=()=>{const q=services.filter(s=>s.canBoard());";
+      const ui="(chosen??service).updateUI(true,!chosen);";
+      if(code.split(gate).length!==2||code.split(ui).length!==2)throw Error("Mini Preview owner selection changed");
+      const eligible=androidRailPreview==="shaft"?"s.map().atlas.id===\"m02.ridge-tide\"":"false";
+      return code.replace(gate,"const candidate=()=>{const q=services.filter(s=>("+eligible+")&&s.canBoard());")
+        .replace(ui,"if(chosen)chosen.updateUI(true,false);");
+    },
     resolveId(name,importer){
+      if(androidRailMini&&name==="./m02-forge-co-install-recovery.local"&&
+         importer?.endsWith(path.sep+"cartography"+path.sep+"m02-dual-entry.ts"))
+        return path.resolve("src/cartography/m02-android-preview-sealed-caps.local.ts");
       if(!importer?.endsWith(path.sep+"cartography"+path.sep+"active.ts"))return null;
       if(name==="./surface-flora-compiled.json")return sealedNativeFlora;
       return name==="./districts.json"?f:null;
