@@ -1,0 +1,87 @@
+✔ 滑翔稳态：空速和滑翔比接近配置 (65.357998ms)
+✔ 俯冲加速，拉起不会凭空增加能量 (5.397937ms)
+✔ 持续抬头会失速下沉，且数值稳定 (12.863534ms)
+✔ 右转向 +X，坡度受限 (3.499454ms)
+✔ 上升气流使滑翔爬升 (9.781481ms)
+✔ 飞行：达到巡航速度，松手后平滑减速 (16.714095ms)
+✔ 帧率无关：30Hz 与 120Hz 结果接近 (11.837288ms)
+✔ 浮力：高处入水后稳定漂浮在设定浸没深度 (19.339009ms)
+✔ 游泳：稳态速度、下潜、上浮不飞出水面 (26.799889ms)
+✔ 水流带动角色 (9.778125ms)
+✔ 碰撞反馈清除撞墙速度；触地退出滑翔 (1.83822ms)
+✔ 离地过近或在地面时不接管 (0.86244ms)
+✔ 异常输入不产生 NaN (9.171307ms)
+✔ 风场：区域外无影响，边缘平滑 (0.944909ms)
+✔ ground cannot fly without an explicit launch (2.350935ms)
+✔ nonfinite wind/current and invalid config (1.880032ms)
+✔ reset clears motion and animation; no commit crash (7.689217ms)
+✔ invalid water current stays finite (2.822331ms)
+✔ host explicit mode does not replace energy and ability authority (1.726322ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 235.032749
+{
+  hz: 10,
+  p: { x: 0, y: -0.6482749425741925, z: -15.928835557232288 },
+  minY: -3.2990350974158837,
+  maxY: -0.5975505785808775
+}
+{
+  hz: 30,
+  p: { x: 0, y: -0.6482749425741926, z: -15.928835557232292 },
+  minY: -3.304557207918191,
+  maxY: -0.5974186577375745
+}
+{
+  hz: 60,
+  p: { x: 0, y: -0.6482749425741925, z: -15.928835557232302 },
+  minY: -3.305193088291475,
+  maxY: -0.5974019258191536
+}
+{
+  hz: 120,
+  p: { x: 0, y: -0.6482749425741926, z: -15.928835557232311 },
+  minY: -3.305193088291476,
+  maxY: -0.5973894570306639
+}
+✔ two thrust maxima per stroke, drag on release (2.566761ms)
+✔ dive, trim, ascent and coast at 10, 30, 60 and 120 Hz (39.545483ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 55.697833
+{
+  climb: {
+    crossings: 10,
+    max: 0.7476853512611857,
+    fold: 1.7779483640796007e-13
+  },
+  cruise: {
+    crossings: 7,
+    max: 0.6403321352685098,
+    fold: 1.7779483640796007e-13
+  },
+  dive: { crossings: 5, max: 0.15941177684979332, fold: 0.4370000000001369 }
+}
+✔ upper mask maps rotations without changing the source or importing displacement (3.961226ms)
+✔ wing loading increases climb frequency and folds for dive (14.629362ms)
+✔ blink closes completely even at 20 Hz, opens more slowly and repeats without drift (26.644743ms)
+✔ portrait previews reset all channels and clamp look targets (0.576469ms)
+✔ idle glances precede mouth movement and yield to attacks across frame rates (7.468043ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 66.478125

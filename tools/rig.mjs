@@ -30,10 +30,15 @@ bone("tips", 0, 1.26, 0.24, "mane");
 bone("hem", 0, 1.01, 0, "pelvis");
 bone("tail", 0, 0.957, 0.083, "pelvis");
 bone("fin", 0.104, 0.556, 0.338, "tail");
+// Share the calf contour centre with the joint bind positions.
+const legAxis = (y) =>
+  0.066 +
+  0.006 * T.MathUtils.smoothstep(y, 0.518, 0.752) +
+  0.005 * Math.exp(-(((y - 0.418) / 0.083) ** 2));
 for (let s of [-1, 1]) {
-  bone("thigh" + s, s * 0.101, 0.935, 0, "pelvis");
-  bone("calf" + s, s * 0.103, 0.505, -0.032, "thigh" + s);
-  bone("foot" + s, s * 0.1, 0.102, 0, "calf" + s);
+  bone("thigh" + s, s * 0.072, 0.935, 0, "pelvis");
+  bone("calf" + s, s * legAxis(0.505), 0.505, -0.018, "thigh" + s);
+  bone("foot" + s, s * 0.066, 0.135, 0, "calf" + s);
   bone("arm" + s, s * 0.191, 1.356, 0, "chest");
   bone("fore" + s, s * 0.286, 1.089, 0.015, "arm" + s);
   bone("hand" + s, s * 0.314, 0.85, -0.036, "fore" + s);
@@ -851,6 +856,24 @@ for (const s of [-1, 1]) {
   }
 }
 fitRange(0, "dress");
+// Share only the forward folds with the lifting thigh. Apply this after
+// fitting so piping, tabs and all three layers sample the same envelope.
+// Waist remains on the pelvis and the back keeps its free hem motion.
+for (let i = 0; i < P.length / 3; i++) {
+  const k = i * 4;
+  if (J[k + 1] !== joints.indexOf("hem") || J[k] !== joints.indexOf(hip))
+    continue;
+  const x = P[3 * i],
+    front = -P[3 * i + 2];
+  const follow = 0.77 * W[k + 1] * T.MathUtils.smoothstep(front, 0.02, 0.125);
+  if (follow <= 0) continue;
+  const right = T.MathUtils.smoothstep(x, -0.09, 0.09);
+  J[k + 2] = joints.indexOf("thigh-1");
+  J[k + 3] = joints.indexOf("thigh1");
+  W[k + 1] -= follow;
+  W[k + 2] = follow * (1 - right);
+  W[k + 3] = follow * right;
+}
 const headStart = P.length;
 // Face coordinates come from the close-up design. In the front view
 // the chin is at row 616, the two pupil centres are 56 px off centre.
@@ -1882,9 +1905,12 @@ for (const s of [-1, 1]) {
     [0.079, 0.049, 0.094, boot, shoe, X, -0.034],
     [0.092, 0.047, 0.078, boot, shoe, X, -0.016],
     [0.105, 0.045, 0.064, boot, shoe, X, -0.006],
+    [0.117, 0.043, 0.054, boot, shoe, X, -0.002],
     [0.129, 0.042, 0.048, boot, shoe, X],
-    [0.157, 0.044, 0.047, boot, [shoe, knee, 0.31], X],
-    [0.17, 0.045, 0.049, boot, [shoe, knee, 0.58], X],
+    [0.136, 0.042, 0.047, boot, shoe, X],
+    [0.146, 0.043, 0.047, boot, shoe, X],
+    [0.157, 0.044, 0.047, boot, knee, X],
+    [0.17, 0.045, 0.049, boot, knee, X],
     [0.196, 0.047, 0.052, boot, knee, X],
     [0.272, 0.052, 0.055, boot, knee, X, 0.002],
     [0.331, 0.058, 0.063, boot, knee, X, 0.005],
@@ -1893,16 +1919,19 @@ for (const s of [-1, 1]) {
     [0.442, 0.055, 0.056, boot, knee, X, -0.021],
     [0.443, 0.055, 0.056, skinC, knee, X, -0.022],
     [0.471, 0.057, 0.06, skinC, knee, X, -0.023],
-    [0.482, 0.053, 0.056, skinC, [knee, leg, 0.16], X, -0.026],
-    [0.487, 0.05, 0.051, skinC, [knee, leg, 0.25], X, -0.028],
-    [0.491, 0.049, 0.05, skinC, [knee, leg, 0.31], X, -0.03],
-    [0.495, 0.048, 0.0505, skinC, [knee, leg, 0.38], X, -0.032],
-    [0.499, 0.048, 0.051, skinC, [knee, leg, 0.43], X, -0.034],
-    [0.505, 0.048, 0.053, skinC, [knee, leg, 0.5], X, -0.035],
-    [0.511, 0.049, 0.0535, skinC, [knee, leg, 0.55], X, -0.035],
-    [0.518, 0.05, 0.054, skinC, [knee, leg, 0.6], X, -0.035],
-    [0.528, 0.051, 0.0545, skinC, [knee, leg, 0.69], X, -0.033],
-    [0.543, 0.052, 0.055, skinC, [knee, leg, 0.78], X, -0.031],
+    [0.475, 0.056, 0.059, skinC, knee, X, -0.024],
+    [0.479, 0.0545, 0.0575, skinC, knee, X, -0.025],
+    [0.482, 0.053, 0.056, skinC, leg, X, -0.026],
+    [0.487, 0.05, 0.051, skinC, leg, X, -0.028],
+    [0.491, 0.049, 0.05, skinC, leg, X, -0.03],
+    [0.495, 0.048, 0.0505, skinC, leg, X, -0.032],
+    [0.499, 0.048, 0.051, skinC, leg, X, -0.034],
+    [0.505, 0.048, 0.053, skinC, leg, X, -0.035],
+    [0.511, 0.049, 0.0535, skinC, leg, X, -0.035],
+    [0.518, 0.05, 0.054, skinC, leg, X, -0.035],
+    [0.528, 0.051, 0.0545, skinC, leg, X, -0.033],
+    [0.543, 0.052, 0.055, skinC, leg, X, -0.031],
+    [0.559, 0.0535, 0.0575, skinC, leg, X, -0.028],
     [0.574, 0.055, 0.06, skinC, leg, X, -0.024],
     [0.621, 0.059, 0.065, skinC, leg, X, -0.017],
     [0.641, 0.06, 0.066, skinC, leg, X, -0.014],
@@ -1920,7 +1949,12 @@ for (const s of [-1, 1]) {
   loft(
     bootRows,
     (p, a, t, c, b) => {
+      // Compute weights in fitted metres, not in the compressed row
+      // coordinates of the drawing. Keep the clasp rigid on the shin.
+      const height = mapBetween(p.y, legs);
       if (c !== skinC) {
+        if (p.y >= 0.105 && p.y < 0.17)
+          b = [shoe, knee, T.MathUtils.smoothstep(height, 0.105, 0.213)];
         const sheen = Math.exp(-(((cos(a) - s * 0.29) / 0.21) ** 2));
         return [
           p,
@@ -1939,7 +1973,14 @@ for (const s of [-1, 1]) {
       // warm occlusion just under the pointed hem in the reference.
       const front = max(0, -sin(a)),
         side = abs(cos(a));
-      const h = mapBetween(y, legs) - level(540);
+      const h = height - origins[knee].y;
+      // Give the back of the knee a longer transition than the kneecap.
+      // The inside of a flexed leg compresses most at the centre.
+      // Scale the blend width by the distance from the hinge. Otherwise
+      // the back of the widening thigh overtakes the previous ring.
+      const radius = max(0.078, 0.042 + 1.94 * (p.z * 0.914 - origins[knee].z));
+      const along = T.MathUtils.clamp(h / radius, -1, 1);
+      b = [knee, leg, 0.5 + 0.5 * along];
       const cavity = (side - 0.51 - 3.25 * h) / 0.116;
       const recess = Math.exp(-(cavity * cavity + (h / 0.027) ** 2)) * front;
       const warmth =
@@ -1997,7 +2038,7 @@ for (const s of [-1, 1]) {
   for (const dir of [-1, 1])
     setting(knee, X + dir * 0.025, 0.42, -0.082, 0.006, 0.007, 0.31 * dir);
   // Faceted metal collar. The side stones are larger than the centre studs.
-  const ankle = [shoe, knee, 0.56];
+  const ankle = knee;
   loft(
     [
       [0.152, 0.048, 0.053, 0x835234, ankle, X],
@@ -2093,10 +2134,7 @@ for (const s of [-1, 1]) {
   for (let k = legStart; k < P.length; k += 3) {
     const y = P[k + 1],
       u = T.MathUtils.smoothstep(y, 0.518, 0.752);
-    P[k] =
-      X +
-      (P[k] - X) * (0.96 + 0.065 * u) +
-      s * (0.006 * u + 0.005 * Math.exp(-(((y - 0.418) / 0.083) ** 2)));
+    P[k] = s * legAxis(y) + (P[k] - X) * (0.96 + 0.065 * u);
     P[k + 2] *= 0.914;
   }
   fitRange(legStart, "leg", s);

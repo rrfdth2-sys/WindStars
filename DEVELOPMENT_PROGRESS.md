@@ -669,3 +669,8 @@ or an Android benchmark. Old-map B24 geometry and storage untouched.
 ## C03 · 璃月 R7 头身轮廓与颈部
 - 接续 2746a2e，Web e444f231ec05db2d。tools/rig.mjs 将下颌和领口接成同一网格，发顶至下巴占全身约 1/7.19。修复裙下阴影顶点越过相邻环。查看页增加三个头颈机位。
 - [头颈对照、拓扑验证、关节转动测试和实机位截图](checks/c03-liyue-r7/README.md)。Web 模拟通过，第一次定时采样过早，改等接地后验证通过。侧跑时膝踝弯折仍需修复，入口为 tools/rig.mjs 和 src/animation/ground.ts。未签发 APK。
+
+## C03 · 璃月 R8 膝踝与侧跑修复
+- 接续 5a74cfd，Web 0.4.0 离线构建 7fa3ee1e60ffc482。在 tools/rig.mjs 对齐髋膝踝、重分配膝窝和靴面蒙皮，前裙片随抬腿。src/animation/pose.ts 和 ground.ts 按绑定尺寸计算脚底定位。查看页 ?view=strideLeft 可旋转同一跑姿。
+- [关节测量、同帧对照与实测日志](checks/c03-liyue-r8/README.md)。每腿 44 条纵向线、6 个弯曲角度，取样反序由 163 次降为 0。运动回归 29 项和 Node 26 项、构建、模型审计、几何、竖屏触控查看、实景侧跑高抬腿及接地复测通过。
+- 深屈膝时膝窝仍收缩，下一步量化厚度并修正。尚未验证 Android 真机、全部极限姿势和全地图，未签发 APK。

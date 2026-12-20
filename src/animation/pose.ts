@@ -9,11 +9,15 @@ export class Pose {
   private target = new Quaternion();
   private angles = new Euler();
   private base = new Vector3();
+  readonly ankleHeight: number;
   constructor(actor: Object3D) {
     actor.traverse((n) => {
       if (n.name) this.bones.set(n.name, n);
     });
     this.base.copy(this.get("pelvis").position);
+    // Bind pose, before the mixer adds pelvis bounce or IK.
+    this.ankleHeight = this.base.y + this.get("thigh1").position.y
+      + this.get("calf1").position.y + this.get("foot1").position.y;
   }
   get(name: string) {
     const joint = this.bones.get(name);

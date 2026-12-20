@@ -88,25 +88,44 @@ await withBrowser(
         [x, y, z],
       );
     const data = {};
-    const shot = async (name, v = [2.74, 1.52, -2.25, 1.05]) => {
-      const [pic, info] = await page.evaluate((view) => {
-        window.view = view;
-        tick((window.now += 1000 / 60));
-        const { renderer, hero, game } = debug;
-        return [
-          renderer.domElement.toDataURL("image/jpeg", 0.955),
-          {
-            ...stepQA(0),
-            pose: hero.poseState,
-            eyeOpening: hero.eyeOpening,
-            mood: hero.expression.mood.toArray(),
-            gaze: hero.expression.gaze.toArray(),
-            calls: renderer.info.render.calls,
-            triangles: renderer.info.render.triangles,
-            hold: game.hold,
-          },
-        ];
-      }, v);
+    const shot = async (
+      name,
+      v = [2.74, 1.52, -2.25, 1.05],
+      repeat = false,
+    ) => {
+      const [pic, info] = await page.evaluate(
+        ({ view, repeat }) => {
+          window.view = view;
+          if (repeat) debug.renderer.render(debug.scene, debug.camera);
+          else tick((window.now += 1000 / 60));
+          const { renderer, hero, game } = debug;
+          return [
+            renderer.domElement.toDataURL("image/jpeg", 0.955),
+            {
+              ...stepQA(0),
+              pose: hero.poseState,
+              eyeOpening: hero.eyeOpening,
+              mood: hero.expression.mood.toArray(),
+              gaze: hero.expression.gaze.toArray(),
+              calls: renderer.info.render.calls,
+              triangles: renderer.info.render.triangles,
+              hold: game.hold,
+              legs: [-1, 1].map((side) =>
+                ["thigh", "calf", "foot"].map((part) => {
+                  const bone = hero.bone(part + side);
+                  return {
+                    p: bone
+                      .getWorldPosition(hero.root.position.clone())
+                      .toArray(),
+                    angle: bone.rotation.x,
+                  };
+                }),
+              ),
+            },
+          ];
+        },
+        { view: v, repeat },
+      );
       assert(pic.length > 5000);
       writeFileSync(
         out + "/" + name + ".jpg",
@@ -132,6 +151,36 @@ await withBrowser(
       await page.keyboard.down("w");
       await run(32);
       await shot("stride", [-1.68, 0.82, -0.69, 0.75]);
+      await shot("reverse", [1.58, 0.62, -0.34, 0.64], true);
+      await shot("knees", [-0.12, 0.55, -1.57, 0.61], true);
+      assert.deepEqual(data.stride.legs, data.reverse.legs);
+      // Save a local-space pose for inspecting this exact stride in the viewer.
+      const joints = await page.evaluate(() => {
+        const bones = debug.hero.root.getObjectByName("Liora").skeleton.bones;
+        return Object.fromEntries(
+          bones
+            .filter((b) =>
+              /^(pelvis|chest|head|arm|fore|hand|thigh|calf|foot|tail|hem|mane|tips|ribbon|fin)/.test(
+                b.name,
+              ),
+            )
+            .map((b) => [
+              b.name,
+              [...b.position.toArray(), ...b.quaternion.toArray()].map(
+                (n) => +n.toFixed(7),
+              ),
+            ]),
+        );
+      });
+      writeFileSync(
+        out + "/stride.json",
+        JSON.stringify(joints, null, 2) + "\n",
+      );
+      assert.deepEqual(data.stride.legs, data.knees.legs);
+      await run(6);
+      await shot("pass", [-1.7, 0.67, -0.5, 0.69]);
+      await run(8);
+      await shot("push", [-1.7, 0.67, -0.5, 0.69]);
       await page.keyboard.up("w");
       await spawn();
       await page.keyboard.press("Space");

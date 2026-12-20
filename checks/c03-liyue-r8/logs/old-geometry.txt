@@ -1,0 +1,59 @@
+{
+  s: -1,
+  width: 0.09216000139713287,
+  shin: 0.10944000165909529,
+  thigh: 0.1268440722487867,
+  base: 0.0010000000474974513,
+  heelWidth: 0.05376000329852104,
+  toeWidth: 0.10751999914646149,
+  minG: 0.581236720085144,
+  centerG: 0.8049699068069458
+}
+{
+  s: 1,
+  width: 0.09216000139713287,
+  shin: 0.10944000165909529,
+  thigh: 0.1268440722487867,
+  base: 0.0010000000474974513,
+  heelWidth: 0.05376000329852104,
+  toeWidth: 0.10751999914646149,
+  minG: 0.581236720085144,
+  centerG: 0.8049699068069458
+}
+hem 0.48270413279533386 buckle 0.02770145982503891
+PASS lower-body landmarks, bilateral knee contrast, sole contact and buckle relief
+{
+  s: -1,
+  hip: [ -0.10100000351667404, 1.0429999828338623, 0 ],
+  knee: [ -0.10300000011920929, 0.6610548496246338, -0.03200000151991844 ],
+  ankle: [ -0.10000000149011612, 0.10199999809265137, 0 ],
+  kneeOffset: 0.03533349186182022,
+  ankleOffset: 0.03400000277906656,
+  flipped: 163,
+  minSpacing: -0.01568075934924563
+}
+{
+  s: 1,
+  hip: [ 0.10100000351667404, 1.0429999828338623, 0 ],
+  knee: [ 0.10300000011920929, 0.6610548496246338, -0.03200000151991844 ],
+  ankle: [ 0.10000000149011612, 0.10199999809265137, 0 ],
+  kneeOffset: 0.03533349186182022,
+  ankleOffset: 0.03400000277906656,
+  flipped: 163,
+  minSpacing: -0.01568075934924563
+}
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: inner or outer knee strip folded during flexion
+    at file:///workspace/C03-work/tests/c03-tailoring.mjs:156:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.22.3

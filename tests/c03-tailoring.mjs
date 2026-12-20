@@ -85,3 +85,120 @@ assert(span(hem, "x") > 0.42 && span(buckle, "z") > 0.01);
 console.log(
   "PASS lower-body landmarks, bilateral knee contrast, sole contact and buckle relief",
 );
+// Project each longitudinal strip on the knee-angle bisector. At deep
+// flexion, a reversed ring order indicates a folded strip at the knee.
+const bind = root.listSkins()[0].getInverseBindMatrices();
+const weights = mesh.getAttribute("WEIGHTS_0");
+function pivot(name) {
+  const m = bind.getElement(names.indexOf(name), []);
+  return [-m[12], -m[13], -m[14]];
+}
+const checks = [];
+for (const s of [-1, 1]) {
+  const hip = pivot("thigh" + s),
+    knee = pivot("calf" + s),
+    ankle = pivot("foot" + s);
+  const rows = new Map(),
+    shoe = [];
+  for (let i = 0; i < pos.getCount(); i++) {
+    const [x, y, z] = pos.getElement(i, []);
+    const joints = ids.getElement(i, []).map((n) => names[n]);
+    if (!["calf" + s, "thigh" + s, "foot" + s].includes(joints[0])) continue;
+    if (y < 0.09) shoe.push(x);
+    if (
+      y < 0.54 ||
+      y > 0.78 ||
+      Math.abs(uv.getElement(i, [])[1] - 0.32) > 0.002
+    )
+      continue;
+    const influence = weights
+      .getElement(i, [])
+      .reduce((a, w, j) => a + (joints[j] === "calf" + s ? w : 0), 0);
+    if (!rows.has(y)) rows.set(y, []);
+    rows.get(y).push({ x, y, z, influence });
+  }
+  const sections = [...rows.values()].sort((a, b) => a[0].y - b[0].y);
+  assert(sections.length >= 12);
+  const middle = sections.find((row) => Math.abs(row[0].y - knee[1]) < 0.002);
+  const mid = (arr) => (Math.max(...arr) + Math.min(...arr)) / 2;
+  const kneeOffset = Math.abs(knee[0] - mid(middle.map((p) => p.x)));
+  const ankleOffset = Math.abs(ankle[0] - mid(shoe));
+  let flipped = 0,
+    minSpacing = Infinity;
+  for (const angle of [0, 0.6, 1.2, 1.57, 1.83, 2.04]) {
+    for (let j = 0; j < 44; j++) {
+      let last = -Infinity;
+      for (const section of sections) {
+        assert.equal(section.length, 44);
+        const p = section[j];
+        const along =
+          Math.cos(angle * 0.5) * (p.y - knee[1]) +
+          Math.sin(angle * 0.5) * (2 * p.influence - 1) * (p.z - knee[2]);
+        minSpacing = Math.min(minSpacing, along - last);
+        if (along <= last) flipped++;
+        last = along;
+      }
+    }
+  }
+  console.log({
+    s,
+    hip,
+    knee,
+    ankle,
+    kneeOffset,
+    ankleOffset,
+    flipped,
+    minSpacing,
+  });
+  checks.push({ kneeOffset, ankleOffset, flipped, ankle });
+}
+for (const c of checks) {
+  assert(c.flipped === 0, "inner or outer knee strip folded during flexion");
+  assert(c.kneeOffset < 0.003 && c.ankleOffset < 0.003, "lateral pivot offset");
+  assert(c.ankle[1] > 0.14 && c.ankle[1] < 0.2, "ankle outside bend zone");
+}
+console.log("PASS bilateral joint alignment and knee section order");
+
+// A raised thigh used to intersect the front of the dress on the sixth
+// tick after the sampled stride. Transform the skirt vertices along the
+// centre of each thigh into its local frame at the recorded flexion.
+const hemPivot = pivot("hem");
+for (const s of [-1, 1]) {
+  const anchor = pivot("thigh" + s);
+  const angle = 1.03;
+  const rotate = (p, q, a) => [
+    q[1] + Math.cos(a) * (p.y - q[1]) - Math.sin(a) * (p.z - q[2]),
+    q[2] + Math.sin(a) * (p.y - q[1]) + Math.cos(a) * (p.z - q[2]),
+  ];
+  let count = 0,
+    maxDepth = -Infinity;
+  for (let i = 0; i < pos.getCount(); i++) {
+    const [x, y, z] = pos.getElement(i, []);
+    if (Math.abs(x - anchor[0]) > 0.019 || z > -0.09 || y < 0.79 || y > 1.05)
+      continue;
+    const chain = ids.getElement(i, []).map((n) => names[n]);
+    if (chain[0] !== "pelvis" || chain[1] !== "hem") continue;
+    const w = weights.getElement(i, []);
+    const p = { y, z };
+    const turns = chain.map((j) =>
+      j === "hem"
+        ? rotate(p, hemPivot, -0.15)
+        : j === "thigh" + s
+          ? rotate(p, anchor, angle)
+          : j === "thigh" + -s
+            ? rotate(p, pivot(j), 0.52)
+            : [y, z],
+    );
+    const blend = (k) => turns.reduce((a, q, j) => a + w[j] * q[k], 0);
+    const local = rotate({ y: blend(0), z: blend(1) }, anchor, -angle);
+    if (local[0] < anchor[1] - 0.04) {
+      maxDepth = Math.max(maxDepth, local[1]);
+      count++;
+    }
+  }
+  console.log("front fold at thigh centre", { s, count, maxDepth });
+  assert(
+    count > 10 && maxDepth < -0.075,
+    "thigh protrudes through the front fold",
+  );
+}

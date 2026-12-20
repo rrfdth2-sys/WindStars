@@ -136,7 +136,7 @@ export class GroundPose {
         : reach * (2 * ease(swing) - 1);
       const point = base
         .clone()
-        .addScaledVector(right, s * (0.103 + 0.034 * brake))
+        .addScaledVector(right, rig.get("thigh" + s).position.x + s * (0.012 + 0.034 * brake))
         .addScaledVector(forward, along * move);
       if(combat){
         point.addScaledVector(forward,s*pose.step*.155);
@@ -160,7 +160,7 @@ export class GroundPose {
       const toe = floor(point.clone().addScaledVector(forward, 0.15));
       const slope =
         valid && Math.abs(toe - ground) < 0.14
-          ? Math.atan((toe - ground) / 0.15)
+          ? clamp(Math.atan((toe - ground) / 0.15), -0.4, 0.4)
           : 0;
       const arc = sin(PI * swing);
       const lift =
@@ -169,7 +169,9 @@ export class GroundPose {
         (0.115 + speed * 0.26 + 0.19 * m.lift + 0.1 * clamp(m.depth * 3)) *
         (1 + 0.4 * cos(PI * swing));
       const pivotLift=.116*pose.pivot*Math.max(0,s*sin(pose.spin));
-      point.y = ground + 0.105 + lift + pivotLift + .047*Math.max(0,s*pose.step);
+      const supportHeight = MathUtils.lerp(ground, base.y, arc * move);
+      const sole = rig.ankleHeight / cos(slope * (1 - arc));
+      point.y = supportHeight + sole + lift + pivotLift + .047*Math.max(0,s*pose.step);
       return { s, point, slope, arc, swing };
     });
     this.sink = MathUtils.damp(this.sink, clamp(lowest, -0.16, 0), 18, dt);
@@ -219,18 +221,21 @@ export class GroundPose {
         lateral = v.dot(right);
       // Analytical sagittal IK with lateral hip correction. Bind axes include
       // the model's slight forward knee bend. Keep the knee on the front pole.
-      const a = rig.get("calf" + s).position.length(),
-        b = rig.get("foot" + s).position.length();
+      const upper = rig.get("calf" + s).position;
+      const lower = rig.get("foot" + s).position;
+      const a = upper.length(), b = lower.length();
+      const thighBind = Math.atan2(-upper.z, -upper.y);
+      const shinBind = Math.atan2(-lower.z, -lower.y);
       const dist = clamp(v.length(), 0.39, a + b - 0.0002);
       const knee = Math.acos(
         clamp((dist * dist - a * a - b * b) / (2 * a * b), -1, 1),
       );
       const hip = clamp(
-        Math.atan2(z, -v.y) + Math.asin((b * sin(knee)) / dist) - 0.074,
+        Math.atan2(z, -v.y) + Math.asin(clamp((b * sin(knee)) / dist, -1, 1)) - thighBind,
         -0.86,
         1.64,
       );
-      const bend = clamp(0.153 - knee, -2.25, 0.13);
+      const bend = clamp(thighBind - shinBind - knee, -2.04, thighBind - shinBind);
       rig.rotate(
         "thigh" + s,
         w,
@@ -243,7 +248,7 @@ export class GroundPose {
       rig.rotate(
         "foot" + s,
         w,
-        clamp(slope - hip - bend - 0.55 * arc * (1 - swing), -0.83, 0.79),
+        clamp(slope * (1 - arc) - hip - bend - 0.47 * arc * (1 - swing), -0.73, 0.67),
       );
     }
   }

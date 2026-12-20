@@ -1,5 +1,6 @@
 // Read-only asset inspection. No clock, mixer tick, input controller or animation loop.
 import * as T from "three";
+import stride from "./stride.json";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { portraits, type Portrait } from "../../../src/animation/expression";
 import { Character } from "../../../src/character";
@@ -74,6 +75,22 @@ const loader = new GLTFLoader();
 let model: Character | undefined;
 let equipped: Promise<Character> | undefined;
 let active: Character | undefined;
+// Captured from TAILOR=1 in tests/c03-review.mjs. Only apply rotations
+// and pelvis travel. All other translations come from the loaded rig.
+const rest = new Map<string, number[]>();
+function setStride(figure: Character, enabled: boolean) {
+  for (const [name, sample] of Object.entries(stride)) {
+    const bone = figure.bone(name);
+    if (!rest.has(name))
+      rest.set(name, [
+        ...bone.position.toArray(),
+        ...bone.quaternion.toArray(),
+      ]);
+    const pose = enabled ? sample : rest.get(name)!;
+    if (name === "pelvis") bone.position.fromArray(pose);
+    bone.quaternion.fromArray(pose, 3);
+  }
+}
 let selection = 0;
 const download = document.querySelector<HTMLAnchorElement>("a[download]")!;
 function loadActor(file: string) {
@@ -139,6 +156,10 @@ const views: [string, string, number, number, number, number, number][] = [
   ["rear", "后侧", 2.58, 0, 0.97, 0.11, 2.15],
   ["sword", "持剑", 0.35, 0, 0.97, -0.08, 2.15],
   ["grip", "握柄", -0.71, 0, 0, 0, 0.36],
+  ["stride", "跑姿", -1.18, 0, 0.94, 0.055, 2.15],
+  ["strideLeft", "屈膝侧面", -1.18, 0, 0.51, 0.02, 1.23],
+  ["strideRight", "另一侧", 1.36, 0, 0.51, 0.02, 1.23],
+  ["strideFront", "跑姿正面", 0, 0, 0.51, 0.02, 1.17],
   ["portrait", "正脸", 0, 0, 1.697, -0.036, 0.536],
   ["faceTurn", "斜侧脸", -0.72, 0, 1.697, -0.032, 0.536],
   ["profile", "左侧脸", -Math.PI / 2, 0, 1.697, -0.008, 0.536],
@@ -192,6 +213,7 @@ for (const [i, [id, name, a, x, y, z, d]] of views.entries()) {
     status.hidden = true;
     if (active) active.root.visible = false;
     active = target;
+    if (!armed) setStride(target, id.startsWith("stride"));
     active.root.visible = true;
     download.href = armed ? "./Liyue.glb" : "./Liyue-Figure.glb";
     download.textContent = armed ? "下载持剑 GLB" : "下载纯角色 GLB";
@@ -263,7 +285,9 @@ loadActor("./Liyue-Figure.glb")
     model = figure;
     new ResizeObserver(resize).observe(canvas);
     resize();
-    document.getElementById("portrait")!.click();
+    const choice = new URLSearchParams(location.search).get("view");
+    const initial = views.find(([id]) => id === choice)?.[0] ?? "portrait";
+    document.getElementById(initial)!.click();
   })
   .catch((error) => {
     console.error(error);

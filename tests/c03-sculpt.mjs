@@ -33,8 +33,18 @@ try {
   page.on("console", (msg) => {
     if (msg.type() === "error") console.error(msg.text().slice(-500));
   });
-  await page.goto(server.resolvedUrls.local[0]);
+  const destination = new URL(server.resolvedUrls.local[0]);
+  if (process.env.STRIDE) destination.searchParams.set("view", "strideLeft");
+  await page.goto(destination.href);
   await page.waitForSelector("#status", { state: "hidden", timeout: 120000 });
+  const capture = () =>
+    page.locator("canvas").evaluate((c) => c.toDataURL("image/png"));
+  const firstStride = process.env.STRIDE ? await capture() : null;
+  if (firstStride)
+    assert.equal(
+      await page.locator("canvas").getAttribute("data-view"),
+      "strideLeft",
+    );
   for (const id of (
     process.env.VIEWS ||
     "front left back portrait faceTurn eyes cheek opposite knee handR palmR grip fingers sword tail boot sleeve dress profile right turn rear horn braid hand palmL"
@@ -52,6 +62,22 @@ try {
       Buffer.from(pixels.split(",")[1], "base64"),
     );
     console.log(id);
+  }
+  if (firstStride) {
+    await page.tap("#legs");
+    const rest = await capture();
+    assert.notEqual(rest, firstStride);
+    await page.tap("#strideLeft");
+    assert(
+      (await capture()) === firstStride,
+      "stride inspection changed on restore",
+    );
+    await page.tap("#legs");
+    assert((await capture()) === rest, "leg pose leaked into standing view");
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.tap("#strideLeft");
+    await page.screenshot({ path: out + "/mobile-stride.png" });
+    console.log("PASS stride deep link, touch restore and narrow viewport");
   }
   if (process.env.DETAILS) {
     assert.deepEqual(errors, []);
