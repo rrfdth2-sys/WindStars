@@ -1,0 +1,182 @@
+{
+  "status": "PASS_MATCHED_CHROMIUM_CAMERA_BENCHMARK_BOTH_MODES",
+  "source": "0441cc13c13b139c5ef4a07ab260746696963778",
+  "perf": {
+    "shaft": {
+      "base": {
+        "stats": {
+          "still": {
+            "n": 14,
+            "p50": 899.8999999999942,
+            "p95": 983.3000000000029,
+            "draw50": 125,
+            "tri50": 915773,
+            "long": 15,
+            "longMs": 13600
+          },
+          "turn": {
+            "n": 36,
+            "p50": 933.3000000000029,
+            "p95": 1083.4000000000087,
+            "draw50": 125,
+            "tri50": 915773,
+            "long": 38,
+            "longMs": 35535
+          },
+          "stick": {
+            "n": 15,
+            "p50": 683.2999999999884,
+            "p95": 933.1999999999825,
+            "draw50": 113,
+            "tri50": 907997,
+            "long": 15,
+            "longMs": 10071
+          }
+        },
+        "canvas": {
+          "width": 356,
+          "height": 197
+        },
+        "rawSha256": "d8b7330a28ccee7f33c3d0ac9899d3603dbbb841f6061656f5bb31b765fca888",
+        "order": 0,
+        "chromium": "158.0.8127.0",
+        "stationaryPoseVerified": true
+      },
+      "mini": {
+        "stats": {
+          "still": {
+            "n": 15,
+            "p50": 366.7999999999993,
+            "p95": 466.6000000000022,
+            "draw50": 111,
+            "tri50": 289265,
+            "long": 16,
+            "longMs": 6467
+          },
+          "turn": {
+            "n": 37,
+            "p50": 350,
+            "p95": 450,
+            "draw50": 111,
+            "tri50": 289265,
+            "long": 39,
+            "longMs": 13962
+          },
+          "stick": {
+            "n": 16,
+            "p50": 150,
+            "p95": 183.3000000000029,
+            "draw50": 99,
+            "tri50": 281489,
+            "long": 17,
+            "longMs": 2515
+          }
+        },
+        "canvas": {
+          "width": 356,
+          "height": 197
+        },
+        "rawSha256": "88ea3cc34b30826d4dd343439f50ff90b4c0925d394c016468a47e021d6c7c57",
+        "order": 1,
+        "chromium": "158.0.8127.0",
+        "stationaryPoseVerified": true
+      }
+    },
+    "yard": {
+      "mini": {
+        "stats": {
+          "still": {
+            "n": 14,
+            "p50": 233.29999999999927,
+            "p95": 383.2999999999993,
+            "draw50": 1827,
+            "tri50": 519193,
+            "long": 16,
+            "longMs": 3887
+          },
+          "turn": {
+            "n": 27,
+            "p50": 316.59999999999854,
+            "p95": 433.3999999999978,
+            "draw50": 1816,
+            "tri50": 501073,
+            "long": 29,
+            "longMs": 7506
+          },
+          "stick": {
+            "n": 12,
+            "p50": 316.6999999999971,
+            "p95": 566.8000000000029,
+            "draw50": 1736,
+            "tri50": 345253,
+            "long": 14,
+            "longMs": 3249
+          }
+        },
+        "canvas": {
+          "width": 356,
+          "height": 197
+        },
+        "rawSha256": "e92525f1847df24d304eda19ecc5d2fb53a7628d46cdf1374d8d3a56dadcdd22",
+        "order": 0,
+        "chromium": "158.0.8127.0",
+        "stationaryPoseVerified": true
+      },
+      "base": {
+        "stats": {
+          "still": {
+            "n": 13,
+            "p50": 800,
+            "p95": 899.8999999999942,
+            "draw50": 1841,
+            "tri50": 1145701,
+            "long": 14,
+            "longMs": 11167
+          },
+          "turn": {
+            "n": 38,
+            "p50": 766.6000000000058,
+            "p95": 883.3000000000029,
+            "draw50": 1830,
+            "tri50": 1129067,
+            "long": 40,
+            "longMs": 30653
+          },
+          "stick": {
+            "n": 16,
+            "p50": 683.2000000000116,
+            "p95": 850,
+            "draw50": 1798,
+            "tri50": 1019497,
+            "long": 18,
+            "longMs": 12529
+          }
+        },
+        "canvas": {
+          "width": 356,
+          "height": 197
+        },
+        "rawSha256": "f38e0cc4e4180f45db1d149a8e3df9337ec126ae37940f80bd63ff5f04e1dff6",
+        "order": 1,
+        "chromium": "158.0.8127.0",
+        "stationaryPoseVerified": true
+      }
+    }
+  },
+  "actualTideAscent": {
+    "loadedOriginalCart": "m02.ridge-tide.loaded",
+    "riseM": 58.43519482333088,
+    "actualHighDockPinProved": true,
+    "recordedMovingReads": 79,
+    "movingWithPin": 0,
+    "midairInputsRefused": true,
+    "actualOriginalFixedRailUpperS": 41.65201,
+    "fullReturnTrial": "still executing; no PASS implied"
+  },
+  "limitations": [
+    "Independent new browser contexts, same process within each pair, actual trusted right swipe on same stationary physical starting pose, no simulation limits changed",
+    "Other original Tide lift browser concurrently active; matched observations not performance guarantees",
+    "Chromium SwiftShader, desktop cloud not Android or hardware FPS",
+    "No Android/APK produced by this evidence commit"
+  ]
+}
