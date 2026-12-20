@@ -1,0 +1,44 @@
+{
+  "status": "PASS_NATIVE_LOADED_ASCENT_DESCENT_AND_BOTH_FIXED_EXITS_WITH_SILVER_HELD",
+  "baseCommit": "5e80c3fd2a0a2a87133b4b4165c62f856a8104df",
+  "base": {
+    "files": 91,
+    "bytes": 26160350,
+    "sha256": "c6cb383b974737bb6cf0bfa284276e1c599ad8ba92752db846800f17a9c101af"
+  },
+  "scope": "Same original Tide minecart and seated player physically cross both fixed ports and use the same guarded lift in both directions within one native closed-world fixture. South Saddle cap and other original services remain closed or held.",
+  "rawReceiptSha256": "843b63a76a5ef51e69920306858a1b3428f985b593db97d7e601a71361f85546",
+  "harnessSha256": "1638d375cedfa1e78f4ed5cef283ab4485f39582ad478d4580439e72ac997869",
+  "flags": "WS_M02_SADDLE_LIVE_RECEIVER=1 WS_M02_SADDLE_HOLD_RECEIVER=1 WS_M02_SADDLE_SOUTH_APPROACH=1 WS_M02_SADDLE_PROBE_LOWER_DECK=1 WS_M02_SADDLE_PROBE_LOADED_ASCENT=1 WS_M02_SADDLE_PROBE_LOADED_RETURN=1",
+  "originalVehicle": "m02.ridge-tide.loaded",
+  "upM": 58.4352,
+  "downM": 58.4352,
+  "liftMovingSteps": [
+    3019,
+    3019
+  ],
+  "maxVerticalDifferenceM": 1.0370037362150697e-05,
+  "upperFixedExitM": 2.559192414189013,
+  "upperFixedReturnM": 2.559192414189013,
+  "lowerFixedExitM": 2.559187585810985,
+  "lowerExitStopped": true,
+  "retainedSouthCap": true,
+  "silverStayedParked": true,
+  "addedOperationalRailM": 0,
+  "routeGrant": false,
+  "originalCopySaveKeysHeld": true,
+  "notRun": [
+    "return through the lower turnout to the original station",
+    "through service at South Saddle",
+    "passenger train to minecart transfer",
+    "touchscreen",
+    "Android"
+  ],
+  "localSourceDeltaSha256": {
+    "src/cartography/m02-dual-entry.ts": "dd43088150fe93dc18f46ec5a0cdcae050f6eb9b7612f1d1d46b9508007bc3c2",
+    "src/cartography/m02-loaded-field-preview.ts": "9e4056d279e37dda1fde4e44c101654281a22a0dd0964ec8cb135db60d2c0a8c",
+    "src/cartography/m02-world-entry.ts": "b1026cc4c981eb395076f242bd7bdd4698f4439e0f8b509f8aba1ae3aacb88f3",
+    "src/cartography/miner-lanterns.ts": "0f19e018c57ab14ad16c3e80b9f7ae2800c707c2da68c719424d5cd1f75990a7",
+    "src/cartography/rail-cart.ts": "b0572d25999f3eb16e23e6451c337a330b58641b71f26d2c707b397e1eb93ce8"
+  }
+}

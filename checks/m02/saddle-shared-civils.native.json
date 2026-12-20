@@ -1,0 +1,99 @@
+{
+  "status": "NATIVE_STATIC_CIVILS_ONLY",
+  "scope": "Source-pinned donor coordinates versus the intact unified closed host. 109 actual native civil meshes installed with shared preserved terrain. No added rails, no caps lifted, no new service or through run.",
+  "originalBuild": {
+    "files": 91,
+    "bytes": 26160350,
+    "sha256": "c6cb383b974737bb6cf0bfa284276e1c599ad8ba92752db846800f17a9c101af"
+  },
+  "donorCivil": "5d8f631dd74b1c8e2cc9dc75cd6946565e6582fe6f1ba1cdfd0d74589fac64cd",
+  "donorSteel": "f781bd0e331e15ca9faf8806964efd060ecb4f593f0562261e80115bc368a92f",
+  "existingHalfCuts": 529,
+  "donorHalfCuts": 236,
+  "overlaps": [],
+  "planarOverlap": [],
+  "vertexOverlapWithShaft": [],
+  "pointTests": 1437,
+  "maxError": 0,
+  "differences": [],
+  "seams": [
+    {
+      "from": "ridge-shared",
+      "to": "unmounted-core",
+      "gapM": 0,
+      "dot": 1,
+      "at": [
+        -129.05,
+        19.68,
+        -149.4
+      ]
+    },
+    {
+      "from": "unmounted-core",
+      "to": "unmounted-early-arc",
+      "gapM": 1.7763568394002505E-15,
+      "dot": 0.9999999999999999,
+      "at": [
+        -97.05664851596103,
+        11.780500000000005,
+        -46.70386385912479
+      ]
+    },
+    {
+      "from": "unmounted-early-arc",
+      "to": "unmounted-west-trunk",
+      "gapM": 0,
+      "dot": 1.0000000000000002,
+      "at": [
+        -53.72072144234641,
+        7.2805,
+        -58.251211036501964
+      ]
+    },
+    {
+      "from": "unmounted-west-trunk",
+      "to": "silver-shared",
+      "gapM": 0,
+      "dot": 1,
+      "at": [
+        -41,
+        5.4805,
+        -66.2
+      ]
+    }
+  ],
+  "screen": [
+    {
+      "id": "unmounted-core",
+      "lengthM": 124.99805949175386,
+      "occupied": 0,
+      "water": 0
+    },
+    {
+      "id": "unmounted-early-arc",
+      "lengthM": 50.20208959397781,
+      "occupied": 0,
+      "water": 0
+    },
+    {
+      "id": "unmounted-west-trunk",
+      "lengthM": 15.11778284595409,
+      "occupied": 0,
+      "water": 0
+    }
+  ],
+  "installedCivilColliders": 109,
+  "retainedBeforeMount": 9758,
+  "registeredHalves": 765,
+  "wrongPinNoWrite": true,
+  "duplicateWriteRejected": true,
+  "duplicateOwners": [
+    "m02.ridge-link.saddle",
+    "m02.silver-foothills.foot"
+  ],
+  "retainedPhysicalCap": "m02.ridge-link.saddle.limit",
+  "routeGrant": false,
+  "addedTrackM": 0,
+  "android": "NOT RUN",
+  "reproduce": "Use the private field and original sealed Web build, and a sibling c524746 donor checkout. Generate pinned.geometry.json with its m02-saddle-silver-civil.mjs per donor reproduce notes. Diagnostic only; normal Web build has no switch for this native-test define."
+}
