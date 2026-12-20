@@ -2,6 +2,13 @@
 
 ## 最新跨会话交接 · 2026-12-18～12-19（北京时间）
 
+### 2026-12-20 · M02 桌面 Web 隔离双入口预览及状态口径
+
+- **交付体不是统一贯通版。** 精确集成源码 `fde824701558c054ab932d8bfecad3a937d587ed`；`notSameBuildEndToEnd: true`。车场入口 `yard` 采用 93 文件 `c48ca6294289aadf1d4eb239e46a80a90f0edbb3774b8f41283bdb98427a6ae9`，银岭车场／踏板／座位／安全刷新开、井与车场直连关闭；原潮汐井入口 `shaft` 采用 91 文件 `1e3dc16bd2566b588946484c040e0797e3e027b6db59ac3275540435ed43af4e`，封闭原井开、车场关闭。两个入口的 M03 河岸观景台与美术样板均 OFF；保留两套原构建文件，不改开关互斥守卫。
+- **私有桌面包已实际解压验证。** 单包 19,198,353 字节，SHA-256 `4ccfbcae93ef139ca562c87b61323f0df9a694bb65cd0f8674992df671b8ff28`，包内 `README.txt`，桌面 Node.js 20+ 与 Chrome／Edge，解压后用 `node preview.mjs yard` 或 `node preview.mjs shaft`；独立浏览器上下文，合成档，不接触用户存档。交付包的两个入口在 Linux Chromium 用用户同一启动器实测，真实召车开始行驶、实际登车并显示前进按钮，两进程退出 0；这是启动冒烟，不代表在 Windows、macOS、Android 或同一趟实测贯通。普通桌面启动保留沙盒，试玩上下文拒绝外部 HTTP(S) 请求。此物非 APK、非 B25 更新、非公开站点。
+- **同树逐项证据保留。** 门 1A 真实全关逐字节 PASS（799 碰撞体、切口表 0）。第 9 号门 2 已通过项：原生换乘／42cm 踏步、车场 Web 四相刷新、另构建原矿车载人升井 58.435m；**M03 往返 HOLD，Web 的 null 保存→还原仍 NOT RUN，联合验收不放行**。门 1B 全开仍不可对照。地下 V2 `95a46cc` 与地表 R4「栖灯驿」`4cfd6b5` 定为美术标尺；本次预览不将美术样板挂入正式地图。
+- **触屏设置小修单列。** [`feature/m02-yard-mobile-settings-fix@aacac22`](https://github.com/rrfdth2-sys/WindStars/commit/aacac22a62e83b603dde8dec15bf1711f16b949a) 在 d28 原经验证布局后只加第 7 号令回执。实际重建与该令 93 文件清单 `e31f3fa…` 逐字节等同；三相齿轮、四相刷新、五项联锁经过同 Web 构建实测。未合进上述双入口。Android 真机冒烟、原生档案桥与 `bfe619a` 宽车厢本轮隔离／NOT RUN。主干、PR、B25、原 G、归档挡架和签发未动，不出 APK、新轨 0m。
+
 ### 2026-12-20 · 第 9 号令：同树门 2 回归与首包放行结果
 
 - **基线与美术定案。** 集成树 [`fde8247`](https://github.com/rrfdth2-sys/WindStars/commit/fde824701558c054ab932d8bfecad3a937d587ed) 不动。门 1A 仍 PASS：`ccedb4b` 和集成 tip 全关实际 Chromium 各 799 个碰撞体，排序字节 SHA-256 `4b2401c72808e35033b8a31f2a718f1b96b99dee2c2ee53d62de694d4c73e194`，地形切口表均 0。地下矿洞风格定案用潮汐廊 V2 [`95a46cc`](https://github.com/rrfdth2-sys/WindStars/commit/95a46cc371b6d382a8535df8b5624e55a4a09f06)，推广时用户要求 minPathClearance 安全边距 ≥0.8–1.0m，新视觉层零实时点光。地表标尺定案用栖灯驿 R4 [`4cfd6b5`](https://github.com/rrfdth2-sys/WindStars/commit/4cfd6b508d817cddd16d029c3b2b446082b1d26c)；本次只记录标尺，不执行全图推广。
