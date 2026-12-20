@@ -1,0 +1,100 @@
+{
+  "status": "PASS_ORDINARY_REFRESH_AND_SAFE_WALK_OUT__HOLD_EXACT_PRE_REFRESH_STABLE_SAVE",
+  "base": "2e6db489366298abb46849e83e05ad347f84e177",
+  "exactWeb": {
+    "files": 91,
+    "bytes": 26160350,
+    "sha256": "c6cb383b974737bb6cf0bfa284276e1c599ad8ba92752db846800f17a9c101af"
+  },
+  "normalRefresh": {
+    "exit": 0,
+    "exactRawSHA256": "86ff8aad5f9287d62c31deeeef05e2e96936d149989ada9b117ac5c36eaadf56",
+    "exactHarnessSHA256": "26fcccabccee3c956df81fdfc9d8b45bd6a9643f8192692ae8f07aa6d12e22f3",
+    "before": {
+      "reached": [
+        174.00027,
+        0.93105,
+        174.23752
+      ],
+      "beforeReload": [
+        174.00031,
+        0.77152,
+        173.83871
+      ],
+      "position": {
+        "region": "windstars.base.network.jade-portal",
+        "layer": "L-1",
+        "xyz": [
+          -0.0029754638671875,
+          9.346906318664551,
+          23.277008056640625
+        ],
+        "yaw": 0
+      },
+      "candidateSha": "a3f5a098c4ef5326277a3b3a99d9c14e442dfedbcbe42573d33cb975daaf5438"
+    },
+    "observation": {
+      "savedBefore": {
+        "region": "windstars.base.network.jade-portal",
+        "layer": "L-1",
+        "xyz": [
+          -0.0029754638671875,
+          9.346906318664551,
+          23.277008056640625
+        ],
+        "yaw": 0
+      },
+      "savedAfter": {
+        "region": "windstars.base.network.jade-portal",
+        "layer": "L-1",
+        "xyz": [
+          0.00030517578125,
+          6.793485801696777,
+          16.838714599609375
+        ],
+        "yaw": 0
+      },
+      "actual": [
+        174.00031,
+        0.77092,
+        173.83691
+      ],
+      "errorM": 0.0018973665961037678,
+      "beforeSHA": "a3f5a098c4ef5326277a3b3a99d9c14e442dfedbcbe42573d33cb975daaf5438",
+      "afterSHA": "3302cf3bcd8ab357d0ae1199167607ca1269d86496fa982cb4719e62865f2a87"
+    },
+    "safeExit": {
+      "label": "physically returned to original safe trail",
+      "xyz": [
+        175.96896,
+        8.067,
+        195.9774
+      ],
+      "distanceM": 26.451818385797573
+    },
+    "syntheticProtectedKeysUnchanged": 7
+  },
+  "privateBoundaryRuns": [
+    {
+      "id": "r2",
+      "exit": 1,
+      "rawSHA256": "c95c7cd97c0a3d5d6317eb0282e27d42dbc0a6d554d90959e8d0f6ddc9d00914",
+      "outcome": "Touch reached covered pose; latest candidate position did not meet strict alignment gate within 210 s, so no refresh attempted."
+    },
+    {
+      "id": "r3",
+      "exit": 1,
+      "rawSHA256": "de47e77dbced518efe2dd472d2079b8246b2100df54b547bff77b7dbb7b3e1b8",
+      "outcome": "Known normal covered seed, real touch advanced 2.537 m; ordinary tab switch in headless browser did not report the original tab hidden within 18 s. No visibility injection or refresh."
+    }
+  ],
+  "provenance": "Pre-refresh candidate read in R1 had lagged along the descent. Actual normal reload recovered the in-cave live position and candidate slot then showed that location. Whether a browser-lifecycle save occurred is not independently established. Not claimed as confirmed stable exact-position auto-save before refresh.",
+  "notRun": [
+    "cold-start after full browser process close",
+    "real user save",
+    "Android",
+    "forced save callback"
+  ],
+  "mapChanged": false,
+  "apk": false
+}
