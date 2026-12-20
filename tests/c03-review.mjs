@@ -98,6 +98,8 @@ await withBrowser(
             ...stepQA(0),
             pose: hero.poseState,
             eyeOpening: hero.eyeOpening,
+            mood: hero.expression.mood.toArray(),
+            gaze: hero.expression.gaze.toArray(),
             calls: renderer.info.render.calls,
             triangles: renderer.info.render.triangles,
             hold: game.hold,
@@ -125,6 +127,8 @@ await withBrowser(
       await shot("turn", [-0.425, 1.68, -0.51, 1.68]);
       await shot("side", [-0.615, 1.68, 0, 1.68]);
       await shot("opposite", [0.615, 1.68, 0, 1.68]);
+      await run(57);
+      await shot("glance", front);
       // Observe a real blink without setting the joint or the game clock.
       await page.evaluate(() => {
         for (let i = 0; i < 340; i++) {
@@ -137,6 +141,24 @@ await withBrowser(
       await run(16);
       await shot("open", front);
       assert(data.blink.eyeOpening === 0 && data.open.eyeOpening > 0.99);
+      await run(33);
+      await shot("smile", front);
+      await page.keyboard.down("z");
+      await run(36);
+      await shot("focus", [0.15, 1.66, -0.98, 1.61]);
+      await page.keyboard.up("z");
+      console.log(
+        "Face states",
+        data.glance.gaze,
+        data.smile.mood,
+        data.focus.state,
+        data.focus.mood,
+      );
+      assert(
+        data.glance.gaze[0] > 0.5 &&
+          data.smile.mood[0] > 0.4 &&
+          data.focus.mood[2] > 0.65,
+      );
       writeFileSync(out + "/samples.json", JSON.stringify(data, null, 2));
       console.log(
         "PASS idle face views and blink",

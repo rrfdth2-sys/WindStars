@@ -1,3 +1,4 @@
+import { Expression, expressionPaint } from "./animation/expression";
 import { blinkClosure, eyelids } from "./animation/blink";
 import { TailPose } from "./animation/tail";
 import { ActionPose } from "./animation/actions";
@@ -40,6 +41,7 @@ export class Character {
   poseState = "idle";
   spread = 0;
   private flare = 0;
+  readonly expression = new Expression();
   private readonly eyelid = { value: 0 };
   get eyeOpening() {
     return 1 - this.eyelid.value;
@@ -97,22 +99,26 @@ export class Character {
       strength.value = clamp(sun.intensity * 0.54);
     };
     material.customProgramCacheKey = () =>
-      atlas ? "liyue-blink-4" : "liora-g01-1";
+      atlas ? "liyue-face-5" : "liora-g01-1";
     material.onBeforeCompile = (s) => {
       Object.assign(s.uniforms, {
         keyDirection: direction,
         keyStrength: strength,
+        mood: { value: this.expression.mood },
+        gaze: { value: this.expression.gaze },
         lidClosure: this.eyelid,
       });
       s.fragmentShader =
         `uniform vec3 keyDirection;
         uniform float keyStrength;
+        uniform vec4 mood;
+        uniform vec4 gaze;
         uniform float lidClosure;
         ` +
         s.fragmentShader
           .replace(
             "#include <map_fragment>",
-            "#include <map_fragment>\n" + eyelids,
+            "#include <map_fragment>\n" + eyelids + expressionPaint,
           )
           .replace(
             "#include <opaque_fragment>",
@@ -218,6 +224,7 @@ export class Character {
     this.pose.restore();
     if (this.sample !== sample) {
       this.sample = sample;
+      this.expression.reset();
       this.wings = new WingRig(1);
       this.flare =
         this.spread =
@@ -298,6 +305,13 @@ export class Character {
     this.mix.update(dt);
     this.pose.sample();
     this.sampleBlink(t);
+    this.expression.update(
+      dt,
+      action,
+      sample.turn,
+      sample.speed,
+      sample.vertical,
+    );
     const fly = ["glide", "flight", "frost"].includes(action);
     this.spread = damp(this.spread, fly ? 1 : 0.0001, fly ? 14 : 10, dt);
     const travel =

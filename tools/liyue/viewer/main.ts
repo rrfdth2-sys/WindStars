@@ -1,12 +1,63 @@
 // Read-only asset inspection. No clock, mixer tick, input controller or animation loop.
 import * as T from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { portraits, type Portrait } from "../../../src/animation/expression";
 import { Character } from "../../../src/character";
 const canvas = document.querySelector("canvas")!;
 const status = document.getElementById("status")!;
 const zoom = document.querySelector<HTMLInputElement>("#zoom")!;
 const blink = document.querySelector<HTMLInputElement>("#blink")!;
 const lids = document.querySelector<HTMLButtonElement>("#lids")!;
+const expression = document.querySelector<HTMLSelectElement>("#expression")!;
+const gaze = document.querySelector<HTMLDivElement>("#gaze")!;
+let gazeX = 0,
+  gazeY = 0;
+function inspectExpression() {
+  const preset = portraits[expression.value as Portrait];
+  gazeX = preset[4];
+  gazeY = preset[5];
+  blink.value = "0";
+  inspectBlink();
+}
+expression.onchange = inspectExpression;
+function aim(event: PointerEvent) {
+  const box = gaze.getBoundingClientRect();
+  gazeX = T.MathUtils.clamp(
+    (2 * (event.clientX - box.left)) / box.width - 1,
+    -1,
+    1,
+  );
+  gazeY = T.MathUtils.clamp(
+    1 - (2 * (event.clientY - box.top)) / box.height,
+    -1,
+    1,
+  );
+  render();
+}
+gaze.onpointerdown = (e) => {
+  gaze.setPointerCapture(e.pointerId);
+  aim(e);
+};
+gaze.onpointermove = (e) => {
+  if (gaze.hasPointerCapture(e.pointerId)) aim(e);
+};
+gaze.onkeydown = (e) => {
+  if (e.key.startsWith("Arrow") || e.key === "Home") {
+    e.preventDefault();
+    gazeX = T.MathUtils.clamp(
+      gazeX + (e.key === "ArrowRight" ? 0.2 : e.key === "ArrowLeft" ? -0.2 : 0),
+      -1,
+      1,
+    );
+    gazeY = T.MathUtils.clamp(
+      gazeY + (e.key === "ArrowUp" ? 0.2 : e.key === "ArrowDown" ? -0.2 : 0),
+      -1,
+      1,
+    );
+    if (e.key === "Home") gazeX = gazeY = 0;
+    render();
+  }
+};
 const renderer = new T.WebGLRenderer({
   canvas,
   antialias: true,
@@ -61,6 +112,10 @@ function render() {
     .set(Math.sin(yaw + 0.65) * 6, 7, -Math.cos(yaw + 0.65) * 6)
     .add(focus);
   sun.target.position.copy(focus);
+  active?.expression.preview(expression.value as Portrait);
+  active?.expression.look(gazeX, gazeY);
+  gaze.style.setProperty("--x", 50 + gazeX * 42 + "%");
+  gaze.style.setProperty("--y", 50 - gazeY * 38 + "%");
   active?.sampleBlink(2.075 + blink.valueAsNumber / 1000);
   renderer.render(scene, camera);
   document.getElementById("ground")!.hidden =

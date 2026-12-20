@@ -889,6 +889,11 @@ patch(96, rings.length - 1, (t, a, i) => {
     new V(x, y, sin(phase) < 0 ? frontZ(x, y) : z + d * sin(phase)),
     mix(blush, 0xe58781, shadow),
     head,
+    // Encode sheet coordinates inside the opaque white atlas margin.
+    // Only the anterior surface carries the runtime face paint.
+    sin(phase) < 0
+      ? [0.063 - (x / fx) * 0.00036, 0.324 + (row - 520) * 0.000074]
+      : [0.05, 0.34],
   ];
 });
 // Shallow, tapered marks on the face. Avoid round tubes and outline
@@ -901,7 +906,8 @@ function detail(color, from, to, row, thickness, steps = 20) {
       new V(x, y, frontZ(x, y) - 0.00034 - 0.00009 * sin(a)),
       typeof color === "function" ? color(t) : color,
       head,
-      [0.118, 0.32],
+      // Neutral brows and lips remain visible in ordinary GLB readers.
+      [y < faceY(555) || y > faceY(452) ? 0.125 : 0.118, 0.32],
     ];
   });
 }
@@ -951,7 +957,7 @@ for (const s of [-1, 1]) {
       C.push(1, 1, 1);
       J.push(joints.indexOf("eyes"), 0, 0, 0);
       W.push(1, 0, 0, 0);
-      uv.push(px / 120, ((s > 0 ? 1 : 0) + i / m) / 2);
+      uv.push(px / 120, ((s > 0 ? 1 : 0) + i / m) / 3);
       if (!i || !j) continue;
       const k = start + i * (n + 1) + j;
       if (s > 0) I.push(k - n - 2, k - n - 1, k, k, k - 1, k - n - 2);

@@ -52,6 +52,44 @@ try {
     );
     console.log(id);
   }
+  await page.click("#portrait");
+  const expressions = new Set();
+  for (const name of [
+    "neutral",
+    "smile",
+    "curious",
+    "focus",
+    "delight",
+    "wink",
+  ]) {
+    await page.selectOption("#expression", name);
+    const data = await page
+      .locator("canvas")
+      .evaluate((c) => c.toDataURL("image/png"));
+    expressions.add(data);
+    writeFileSync(
+      out + "/face-" + name + ".png",
+      Buffer.from(data.split(",")[1], "base64"),
+    );
+    console.log("face", name);
+  }
+  assert.equal(expressions.size, 6);
+  await page.selectOption("#expression", "neutral");
+  const box = await page.locator("#gaze").boundingBox();
+  for (const [id, f] of [
+    ["left", 0.04],
+    ["right", 0.96],
+  ]) {
+    await page.touchscreen.tap(box.x + box.width * f, box.y + box.height * 0.5);
+    const data = await page.locator("canvas").evaluate((c) => c.toDataURL());
+    expressions.add(data);
+    writeFileSync(
+      out + "/look-" + id + ".png",
+      Buffer.from(data.split(",")[1], "base64"),
+    );
+  }
+  assert.equal(expressions.size, 8);
+  await page.locator("#gaze").press("Home");
   await page.click("#eyes");
   const bitmap = () =>
     page.locator("canvas").evaluate((c) => c.toDataURL("image/png"));

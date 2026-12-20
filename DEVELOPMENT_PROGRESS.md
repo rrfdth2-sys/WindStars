@@ -657,3 +657,7 @@ or an Android benchmark. Old-map B24 geometry and storage untouched.
 ## C03 · 璃月 R4 发型、刘海和眨眼
 - 接续 53a2857，Web 构建 efff552bda75a70d。恢复入口 tools/rig.mjs、src/animation/blink.ts、src/character.ts 和 tools/liyue/viewer，见[对照视频、近景和测试日志](checks/c03-liyue-r4/README.md)。
 - 眨眼改用上下睑遮挡，眼睛关节保持原比例。23 帧对照、20 至 120 Hz 闭合和复位、网格审计、窄屏查看与构建通过。未在 Android 真机评估密集发束开销，未重跑全图或签发 APK。
+
+## C03 · 璃月 R5 表情与眼神
+- 接续 2026e40，Web dfdfc086f44f5d4e。恢复入口 src/animation/expression.ts、blink.ts、tools/liyue/eyes.svg 和查看页。待机、转向、腾空、蓄力接入既有角色时钟。六种表情和触控视线见[模型与游戏记录](checks/c03-liyue-r5/README.md)。
+- 26 项 Node 用例、眼睛与模型审计、23 帧闭合、390 像素查看页和游戏近景通过。未在 Android 真机检查，不改 B25、存档、地图或 APK。

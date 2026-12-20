@@ -24,24 +24,40 @@ export function blinkClosure(time: number) {
 // then let the underlying curved face show through above and below it.
 export const eyelids = /* glsl */ `
 #ifdef USE_MAP
-if (vMapUv.x > .15 && lidClosure > 0.) {
+if (vMapUv.x > .15) {
   float x = vMapUv.x * 120.;
-  float row = floor(vMapUv.y * 2.);
-  float y = 450. + 154.*vMapUv.y - 77.*row;
-  float b = lidClosure;
+  float row = floor(vMapUv.y * 3.);
+  float y = 450. + 231.*vMapUv.y - 77.*row;
+  float side = 1.-2.*row;
+  float wink = gaze.w*row;
+  float cheerful = max(gaze.z,wink);
+  float b = max(lidClosure, max(cheerful,mood.z*.29));
   float u = clamp((x-27.)/63., 0., 1.);
   float arch = 4.*u*(1.-u);
   float top = 492. - 2.*u - 18.*arch;
   float bottom = 493. - 3.*u + 26.*sqrt(arch);
   float seam = 496. - 2.*u + 10.5*arch;
+  seam=mix(seam,500.-12.*arch,cheerful);
   float upper = mix(top, seam, b);
-  float lower = mix(bottom, seam, b*b);
+  float lower = mix(bottom, seam, b*b)-4.*mood.x*arch*(1.-b);
   // The outer corner follows the lid, but its flick stays above the seam.
+  // Repaint only the eye opening. The third atlas strip contains the
+  // free iris with its catchlights and no lash or surrounding skin.
+  if (y>top && x>29. && x<88. && y<bottom) {
+    vec2 pupil = vec2((x-56.)*side-7.6*gaze.x, y-493.+4.5*gaze.y);
+    pupil *= 1.+.075*mood.y+.045*mood.z;
+    vec2 irisUv = (vec2(56.,197.)+pupil)/vec2(120.,231.);
+    vec4 iris=texture2D(map,irisUv);
+    vec3 sclera=mix(vec3(.56,.5,.61), vec3(1.,.975,.965),smoothstep(0.,13.,y-top));
+    float mask = smoothstep(0.,1.5,y-top)*smoothstep(0.,2.,bottom-y);
+    diffuseColor.rgb=mix(diffuseColor.rgb,mix(sclera,iris.rgb,iris.a),mask);
+  }
+  if (b > 0. || mood.x>.001) {
   float wing = max(x-90.,0.);
   float dy = y - upper + wing*b*.25;
   float thickness = mix(1.,.49,b);
   float source = top + dy/thickness;
-  vec2 lashUv = vec2(vMapUv.x,(clamp(source,451.,526.)-450.+77.*row)/154.);
+  vec2 lashUv = vec2(vMapUv.x,(clamp(source,451.,526.)-450.+77.*row)/231.);
   vec4 lash = texture2D(map,lashUv);
   float taper = smoothstep(26.,40.,x) * (1.-smoothstep(88.,104.,x));
   float contact = taper*(1.6+1.35*u);
@@ -60,6 +76,7 @@ if (vMapUv.x > .15 && lidClosure > 0.) {
   } else {
     if (y > lower || b >= 1. || x < 28.) discard;
     diffuseColor.rgb *= 1.-.22*b*(1.-smoothstep(0.,5.,dy));
+  }
   }
 }
 #endif

@@ -27,11 +27,7 @@ for (let i = 0; i < pos.getCount(); i++) {
     [u, v] = uv.getElement(i, []);
   const vertex = { x, y, z, u, v };
   if (joint === "eyes") lids[Number(x > 0)].push(vertex);
-  else if (
-    Math.abs(v - 0.32) < 0.001 &&
-    Math.abs(u - 0.05) < 0.001 &&
-    Math.abs(x) < 0.094
-  )
+  else if (v > 0.3 && v < 0.334 && u < 0.11 && Math.abs(x) < 0.094)
     skin.push(vertex);
   else if (Math.abs(v - 0.45) < 0.021 || Math.abs(v - 0.51) < 0.014)
     hair.push(vertex);
@@ -64,7 +60,7 @@ for (const [side, vertices] of lids.entries()) {
   assert(
     vertices.length > 300 &&
       vertices.every(
-        (p) => p.v >= 0.5 * side - 0.0001 && p.v <= 0.5 * (side + 1) + 0.0001,
+        (p) => p.v >= side / 3 - 0.0001 && p.v <= (side + 1) / 3 + 0.0001,
       ),
   );
   const center = vertices.filter(

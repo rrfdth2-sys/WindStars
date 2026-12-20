@@ -9,6 +9,11 @@ import {
 import { mapRotations } from "../src/animation/clips";
 import { WingRig } from "../src/animation/wings";
 import { blinkClosure } from "../src/animation/blink";
+import {
+  Expression,
+  portraits,
+  type Portrait,
+} from "../src/animation/expression";
 
 test("upper mask maps rotations without changing the source or importing displacement", () => {
   const actor = new Group();
@@ -93,4 +98,64 @@ test("blink closes completely even at 20 Hz, opens more slowly and repeats witho
   assert.equal(blinkClosure(2.4), 0);
   // Equidistant from the two ends of the closed hold.
   assert(blinkClosure(2.221 + 0.06) > blinkClosure(2.169 - 0.06));
+});
+
+test("portrait previews reset all channels and clamp look targets", () => {
+  const e = new Expression();
+  for (const key of Object.keys(portraits) as Portrait[]) {
+    e.preview(key);
+    assert.deepEqual(
+      [...e.mood.toArray(), ...e.gaze.toArray()],
+      portraits[key],
+    );
+  }
+  e.look(-2, 1.5);
+  assert.deepEqual(e.gaze.toArray(), [-1, 1, 0, 1]);
+  e.reset();
+  assert.deepEqual(
+    [...e.mood.toArray(), ...e.gaze.toArray()],
+    portraits.neutral,
+  );
+});
+
+test("idle glances precede mouth movement and yield to attacks across frame rates", () => {
+  for (const hz of [20, 30, 60, 120]) {
+    const e = new Expression();
+    const step = (
+      time: number,
+      action = "idle",
+      turn = 0,
+      speed = 0,
+      vy = 0,
+    ) => {
+      for (let i = 0; i < Math.round(time * hz); i++)
+        e.update(1 / hz, action, turn, speed, vy);
+    };
+    step(1.2);
+    assert(e.gaze.x > 0.62 && e.mood.y === 0);
+    step(0.4);
+    assert(e.gaze.y > 0.3 && e.mood.y > 0.3 && e.mood.x === 0);
+    step(1.4);
+    assert(e.mood.x > 0.6 && e.mood.w > 0.32 && e.gaze.x < 0.01);
+    step(0.3, "charge");
+    assert(e.mood.z > 0.84 && e.mood.x < 0.02);
+    step(0.9);
+    assert(e.mood.z < 0.01 && e.gaze.x < 0.01);
+    step(0.5, "turn", -5, 2);
+    assert(e.gaze.x < -0.8);
+    step(0.5, "run", 5, 2);
+    assert(e.gaze.x > 0.8);
+    step(0.4, "jump", 0, 0, 5);
+    assert(e.gaze.y > 0.44);
+    step(0.4, "air", 0, 0, -6);
+    assert(e.gaze.y < -0.5);
+    step(0.6, "glide");
+    assert(e.mood.x > 0.7);
+    step(1, "idle", 0, 0.5);
+    assert(e.mood.x < 0.01);
+    step(1.5);
+    e.reset();
+    step(0.1);
+    assert.deepEqual(e.gaze.toArray(), [0, 0, 0, 0]);
+  }
 });

@@ -131,6 +131,11 @@
       text-decoration: none;
       border-color: #b18f59;
     }
+    .expression { display:grid; grid-template-columns:auto 1fr auto 1.2fr; align-items:center; gap:6px; margin-top:10px; font-size:13px; color:#35617a; }
+    select, #gaze { color:#115773; background:#f4f8fa; border:1px solid #b0c6d5; border-radius:6px; font:inherit; width:100%; height:44px; min-width:0; }
+    #gaze { position:relative; touch-action:none;cursor:crosshair; background:linear-gradient(#cbd9e6,#cbd9e6) center / 1px 100% no-repeat,linear-gradient(#cbd9e6,#cbd9e6) center / 100% 1px no-repeat,#ecf5fa; }
+    #gaze::after{content:"";display:block;position:absolute;left:var(--x,50%);top:var(--y,50%);transform:translate(-50%,-50%);background:#137898;border-radius:50%;width:10px;height:10px;box-shadow:0 0 0 2px #fff;}
+    @media (max-height:810px) and (orientation:portrait){aside{max-height:48vh;}}
     .blink-control {
       display: grid;
       grid-template-columns: 1fr auto;
@@ -240,12 +245,25 @@
     <div id="ground"></div>
     <canvas aria-label="拖动旋转璃月模型，双指或滚轮缩放"></canvas>
     <header><b>✧ WindStars</b><span id="caption"></span></header>
-    <footer><span>拖动旋转 · 双指缩放</span><span>发型与眨眼 04</span></footer>
+    <footer><span>拖动旋转 · 双指缩放</span><span>表情与视线 05</span></footer>
     <div id="status">正在载入璃月模型…</div>
   </main>
   <aside>
     <h1>灵角 · 璃月</h1>
     <small>Lingjiao · Liyue</small>
+    <div class="expression">
+      <label for="expression">表情</label>
+      <select id="expression">
+        <option value="neutral">自然</option>
+        <option value="smile">浅笑</option>
+        <option value="curious">好奇</option>
+        <option value="focus">专注</option>
+        <option value="delight">开心</option>
+        <option value="wink">眨单眼</option>
+      </select>
+      <span>视线</span>
+      <div id="gaze" tabindex="0" role="group" aria-label="拖动或使用方向键调整视线，Home 回正" title="拖动或使用方向键调整视线，Home 回正"></div>
+    </div>
     <div class="blink-control">
       <label for="blink">拖动查看眨眼过程</label>
       <input id="blink" type="range" min="0" max="320" step="1" value="0" />

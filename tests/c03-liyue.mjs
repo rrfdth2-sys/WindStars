@@ -272,6 +272,16 @@ await withBrowser(async (page) => {
       Buffer.from(data.split(",")[1], "base64"),
     );
   }
+  if (process.env.EXPRESSIONS) {
+    // Sample the unmodified idle timeline at 20 fps on the normal 60 Hz tick.
+    for (let i = 0; i < 80; i++) {
+      await snap("idle" + String(i).padStart(2, "0"), 0, 1.65, 0.362, 640, 512);
+      await page.evaluate(() => advance(3));
+      if (i % 10 === 0) console.log("idle", i);
+    }
+    console.log("PASS 80 frames of idle gaze, blink, smile and release");
+    return;
+  }
   if (process.env.BLINK) {
     await page.evaluate(() => advance(77));
     const samples = [];
