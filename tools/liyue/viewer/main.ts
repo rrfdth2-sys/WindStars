@@ -144,6 +144,9 @@ const views: [string, string, number, number, number, number, number][] = [
   ["profile", "左侧脸", -Math.PI / 2, 0, 1.697, -0.008, 0.536],
   ["opposite", "右侧脸", Math.PI / 2, 0, 1.697, -0.008, 0.536],
   ["eyes", "眉眼", 0, 0, 1.647, -0.115, 0.275],
+  ["under", "仰视", 0, 0, 1.53, 0, 0.72],
+  ["neckLeft", "左颈", -1.62, 0, 1.51, 0, 0.82],
+  ["neckRight", "右颈", 1.62, 0, 1.51, 0, 0.82],
   ["cheek", "鼻唇", -1.14, 0, 1.621, -0.067, 0.28],
   ["horn", "角饰", 1.02, 0.137, 1.703, 0.015, 0.52],
   ["braid", "后编发", Math.PI, 0, 1.55, 0.17, 0.772],
@@ -199,7 +202,7 @@ for (const [i, [id, name, a, x, y, z, d]] of views.entries()) {
       );
     document.getElementById("caption")!.textContent = name;
     yaw = a;
-    pitch = 0;
+    pitch = id === "under" ? -0.56 : id.startsWith("neck") ? -0.28 : 0;
     focus.set(x, y, z);
     if (id === "grip" || id === "fingers") {
       active.bone("blade").getWorldPosition(focus);

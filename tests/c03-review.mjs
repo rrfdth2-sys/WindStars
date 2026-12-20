@@ -5,7 +5,8 @@ const out = process.env.OUT || "v03-shots/c03-review";
 mkdirSync(out, { recursive: true });
 const final = !!process.env.FINAL,
   face = !!process.env.FACE,
-  model = face || !!process.env.MODEL;
+  tailor = !!process.env.TAILOR,
+  model = tailor || face || !!process.env.MODEL;
 await withBrowser(
   async (page, ctx) => {
     await manual(page);
@@ -120,6 +121,41 @@ await withBrowser(
       );
     };
     const spawn = () => reset(0, 18.3, 115);
+    if (tailor) {
+      await spawn();
+      await shot("neck", [-0.69, 1.39, -0.09, 1.54]);
+      await shot("chin", [0, 1.246, -0.54, 1.566]);
+      await shot("body", [0, 1.06, -2.65, 1.0]);
+      await shot("waist", [0, 1.08, -1.01, 1.04]);
+      await shot("legs", [0.12, 0.54, -1.36, 0.53]);
+      await shot("rear", [-0.5, 0.85, 1.96, 0.78]);
+      await page.keyboard.down("w");
+      await run(32);
+      await shot("stride", [-1.68, 0.82, -0.69, 0.75]);
+      await page.keyboard.up("w");
+      await spawn();
+      await page.keyboard.press("Space");
+      await run(19);
+      await shot("jump", [1.52, 0.75, -1.07, 0.76]);
+      // Jump time depends on the traversal state and actual floor.
+      // Wait for collision instead of naming a fixed airborne tick "ground".
+      data.contact = await page.evaluate(() => {
+        for (let frame = 1; frame <= 180; frame++) {
+          const observed = stepQA(1);
+          if (debug.phys.grounded && !debug.game.air)
+            return { frame, ...observed };
+        }
+        throw Error("Jump did not reach the floor in 3 seconds");
+      });
+      await shot("ground", [0.57, 0.64, -1.92, 0.69]);
+      writeFileSync(out + "/samples.json", JSON.stringify(data, null, 2));
+      assert(data.stride.speed > 1 && data.jump.p[1] > data.waist.p[1] + 0.1);
+      assert(Math.abs(data.ground.p[1] - data.waist.p[1]) < 0.06);
+      console.log(
+        "PASS waist, boots, rear view, stride, jump and return to floor",
+      );
+      return;
+    }
     if (face) {
       await spawn();
       const front = [0, 1.68, -0.68, 1.68];
@@ -305,7 +341,11 @@ await withBrowser(
     }
   },
   {
-    viewport: face ? { width: 1050, height: 900 } : { width: 816, height: 464 },
+    viewport: tailor
+      ? { width: 756, height: 784 }
+      : face
+        ? { width: 1050, height: 900 }
+        : { width: 816, height: 464 },
     isMobile: true,
     hasTouch: true,
   },

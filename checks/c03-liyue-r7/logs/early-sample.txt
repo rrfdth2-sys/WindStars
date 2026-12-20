@@ -1,0 +1,31 @@
+neck idle 0.000 -0.00/18.30/115.00
+chin idle 0.000 -0.00/18.30/115.00
+body idle 0.000 -0.00/18.30/115.00
+waist idle 0.000 -0.00/18.30/115.00
+legs idle 0.000 -0.00/18.30/115.00
+rear idle 0.000 -0.00/18.30/115.00
+stride run 4.614 -0.00/17.60/112.77
+jump air 0.000 -0.00/20.00/115.00
+ground fall 0.000 -0.00/19.24/115.00
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert(Math.abs(data.ground.p[1] - data.waist.p[1]) < 0.06)
+
+    at withBrowser.viewport.tailor.width (file:///workspace/C03-work/tests/c03-review.mjs:144:7)
+    at runNextTicks (node:internal/process/task_queues:65:5)
+    at process.processImmediate (node:internal/timers:541:9)
+    at async withBrowser (file:///workspace/C03-work/tests/browser.mjs:67:18)
+    at async file:///workspace/C03-work/tests/c03-review.mjs:10:1 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.22.3

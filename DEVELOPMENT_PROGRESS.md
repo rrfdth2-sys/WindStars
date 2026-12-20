@@ -665,3 +665,7 @@ or an Android benchmark. Old-map B24 geometry and storage untouched.
 ## C03 · 璃月 R6 腰腿细化
 - 接续 c66b539，保留同一骨骼。重做金边腰带和镶座、叠片、裙摆内衬、垂带、膝侧明暗、靴口和脚踝扣。查看页增加腰腿三视角。[腰部改前](checks/c03-liyue-r6/waist-before.jpg) · [改后](checks/c03-liyue-r6/waist-b.jpg) · [腿部改前](checks/c03-liyue-r6/legs-before.jpg) · [改后](checks/c03-liyue-r6/legs-b.jpg)。
 - tools/rig.mjs 生成 166,310 三角面，62 关节，28 片段。模型审计、tests/c03-tailoring.mjs、脸部轮廓和查看页 WebGL 截图已通过，见 checks/c03-liyue-r6。裙下投影边缘有细线，下一轮随头身比和颈部一起修正并检查运动中的实际游戏。未签发 APK。
+
+## C03 · 璃月 R7 头身轮廓与颈部
+- 接续 2746a2e，Web e444f231ec05db2d。tools/rig.mjs 将下颌和领口接成同一网格，发顶至下巴占全身约 1/7.19。修复裙下阴影顶点越过相邻环。查看页增加三个头颈机位。
+- [头颈对照、拓扑验证、关节转动测试和实机位截图](checks/c03-liyue-r7/README.md)。Web 模拟通过，第一次定时采样过早，改等接地后验证通过。侧跑时膝踝弯折仍需修复，入口为 tools/rig.mjs 和 src/animation/ground.ts。未签发 APK。

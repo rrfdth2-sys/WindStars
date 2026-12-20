@@ -232,6 +232,12 @@ function fit(p, part, s = 1) {
     p.z *=
       0.948 * (1 - 0.21 * nearScalp * T.MathUtils.smoothstep(p.z, 0, 0.145));
     p.y = crown(p.y) - 0.011 * T.MathUtils.smoothstep(p.y, 1.64, 1.82);
+    // All facial landmarks, horns and hair roots scale around the upper
+    // neck together. Fade the adjustment out along the long loose hair.
+    const scale = 1 - 0.11 * T.MathUtils.smoothstep(p.y, 1.17, 1.49);
+    p.x *= scale;
+    p.z *= scale;
+    p.y = 1.615 + (p.y - 1.615) * scale;
   } else if (part === "leg") {
     p.y = mapBetween(p.y, legs);
   } else if (part === "arm") {
@@ -498,9 +504,8 @@ loft([
   [1.409, 0.135, 0.08, skinC, body],
   [1.426, 0.067, 0.061, skinC, body],
   [1.44, 0.053, 0.053, skinC, body],
-  [1.475, 0.048, 0.048, skinC, [body, head, 0.35]],
-  [1.53, 0.049, 0.051, skinC, head],
 ]);
+const collarBase = P.length / 3 - 36;
 band(body, 0, 1.459, 0, 0.055, 0.019, 0.055, deep);
 for (const y of [1.44, 1.477]) band(body, 0, y, 0, 0.056, 0.003, 0.056, gold);
 for (const s of [-1, 1]) {
@@ -934,18 +939,71 @@ function frontZ(x, y) {
     lip
   );
 }
-// Subdivide every landmark interval, with extra samples along the nose.
-const rings = [face[0][0]];
-for (let i = 1; i < face.length; i++) {
+// The face, underside of the jaw and throat share rings. At the front,
+// the surface doubles back under the chin. At the sides it rises smoothly
+// towards the ears. Only the throat blends the chest and head joints.
+const jawY = faceY(577);
+const rings = [jawY];
+for (let i = face.findIndex((r) => r[0] === jawY) + 1; i < face.length; i++) {
   const from = face[i - 1][0],
     to = face[i][0],
     count = Math.ceil((to - from) / 0.005);
   for (let j = 1; j <= count; j++) rings.push(from + ((to - from) * j) / count);
 }
-patch(96, rings.length - 1, (t, a, i) => {
-  const y = rings[i],
-    [w, d, z] = section(y);
+const throatSteps = 16;
+const neckBase = P.length / 3;
+patch(96, throatSteps + rings.length - 1, (t, a, i) => {
   const phase = a - 0.135 * sin(4 * a);
+  const y = rings[max(0, i - throatSteps)],
+    [w, d, z] = section(y);
+  if (i < throatSteps) {
+    const u = cos(phase),
+      v = sin(phase),
+      f = max(0, -v),
+      back = max(0, v);
+    // Retain the shallow V of the front design without a cusp at x=0.
+    const taper = f * (Math.sqrt(u * u + 0.0016) - 0.04) * (1 - abs(u));
+    const curve = new T.CatmullRomCurve3([
+      new V(0.048 * u, 1.456, 0.043 * v),
+      new V(0.046 * u, 1.477, 0.042 * v + 0.002),
+      new V(0.045 * u, 1.491, 0.043 * v + 0.003),
+      new V(0.046 * u, 1.503, 0.046 * v + 0.002),
+      new V(0.049 * u, 1.514 - 0.005 * f, 0.052 * v - 0.007),
+      new V(
+        0.055 * u,
+        1.521 - 0.015 * f + 0.012 * taper,
+        0.057 * v - 0.017 - 0.009 * f,
+      ),
+      new V(
+        0.062 * u,
+        1.526 - 0.0255 * f ** 2 + 0.005 * back + 0.024 * taper,
+        -0.017 - 0.09 * f ** 1.6 + 0.069 * back,
+      ),
+      new V(
+        0.067 * u,
+        1.531 - 0.017 * f ** 2 + 0.002 * back + 0.014 * taper,
+        -0.025 - 0.091 * f ** 1.3 + 0.078 * back,
+      ),
+      new V(w * u, y, v < 0 ? frontZ(w * u, y) : z + d * v),
+    ]);
+    const p = curve.getPoint(i / throatSteps);
+    const light = T.MathUtils.smoothstep(i, 9, 15);
+    const color = mix(
+      0xffeee6,
+      0xe58781,
+      (1 - light) * (0.2 + 0.075 * f) +
+        0.15 * light * T.MathUtils.smoothstep(abs(u), 0.88, 1),
+    );
+    const weight = T.MathUtils.smoothstep(i, 1, 11);
+    const coord =
+      i < 12 || v >= 0
+        ? [0.05, 0.34]
+        : [
+            0.063 - (p.x / fx) * 0.00036,
+            0.324 + (96 - (p.y - 1.501) / fy) * 0.000074,
+          ];
+    return [p, color, [body, head, weight], coord];
+  }
   const x = w * cos(phase),
     px = abs(x) / fx,
     row = 616 - (y - 1.501) / fy;
@@ -969,6 +1027,19 @@ patch(96, rings.length - 1, (t, a, i) => {
       : [0.05, 0.34],
   ];
 });
+// Zip the 36-sample neckline to the finer 96-sample throat without
+// duplicating the seam vertices. Shared indices also share normals.
+for (let j = 0, k = 0; j < 36 || k < 96;) {
+  const lower = collarBase + (j % 36),
+    upper = neckBase + (k % 96);
+  if ((j + 1) * 96 <= (k + 1) * 36) {
+    j++;
+    I.push(lower, upper, collarBase + (j % 36));
+  } else {
+    k++;
+    I.push(lower, upper, neckBase + (k % 96));
+  }
+}
 // Shallow, tapered marks on the face. Avoid round tubes and outline
 // extrusion on the nostril, lip corners and eyebrows.
 function detail(color, from, to, row, thickness, steps = 20) {
@@ -1882,7 +1953,7 @@ for (const s of [-1, 1]) {
       // the long quad to the patella. Keep the patella highlight intact.
       if (y >= 0.677 && y <= 0.685)
         p.y +=
-          0.037 * ((abs(Math.asin(sin(1.75 * a + 0.46 * s))) * 2) / PI - 0.54);
+          0.025 * ((abs(Math.asin(sin(2 * a + 0.46 * s))) * 2) / PI - 0.54);
       const under = T.MathUtils.smoothstep(y, 0.677, 0.685);
       p.z += 0.00024 * recess;
       const color = mix(0xffeae3, 0xd67168, warmth * (1 - 0.37 * front ** 14));
