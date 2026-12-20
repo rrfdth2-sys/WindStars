@@ -1,0 +1,52 @@
+{
+  "status": "PASS_PHYSICAL_MIRROR_NORTH_TRAVEL_LOOKOUT_AND_REBOARD__HOLD_CANDIDATE_STAR_COUNT",
+  "base": "0036d167785e955fea8e4dad754053c4b76114ff",
+  "exactStockWeb": {
+    "files": 91,
+    "bytes": 26160350,
+    "sha256": "c6cb383b974737bb6cf0bfa284276e1c599ad8ba92752db846800f17a9c101af"
+  },
+  "rawSHA256": "efe2b22cd3694664e94d5fa845e80f81c21cb933327ce3e583419dbfa161ae09",
+  "stderrAndProcessLogSHA256": "0df03608b7c07e7c54e2794645702597c27038f8a9a0bf55d8a4561e6a596225",
+  "harnessSHA256": "9ea4f5fa4d06c9130445cf11984e9b98ff013d9ea37a4ea99a2290d69b73154e",
+  "actualRailTravel": {
+    "label": "original same service physically parked at lake",
+    "cart": "m02.silver-foothills",
+    "s": 86.36388,
+    "v": 0,
+    "station": "m02.mirror-lake.north-bank",
+    "travelM": 82.76388
+  },
+  "actualAlightXYZ": [
+    39.83602,
+    3.74097,
+    -62.48054
+  ],
+  "realDryLookoutXYZ": [
+    32.80008,
+    4.02175,
+    -80.39001
+  ],
+  "photos": {
+    "mirror-lake-north-overlook": "b88a637e328acc1368ec456758df9633e5167b739d320074b7172451ef421263"
+  },
+  "realGroundedControlPoints": 16,
+  "walkedOutboundM": 23.19358034057254,
+  "walkedReturnM": 24.078714590839443,
+  "reboardProof": "The exact executed harness reached saves(after) at line 162:3, only after finding ride revision 3 on the same vehicle and strictly matching parked vehicle array and north-bank berth.",
+  "oldSyntheticKeysProof": "The same invocation throws at line 92:11 on star count after line 91 has already strictly compared all seven old storage values byte for byte and found a candidate value.",
+  "harnessExit": 1,
+  "candidateStarsPredicate": {
+    "expected": 2,
+    "actual": 3,
+    "why": "Not captured; cannot assert a pickup."
+  },
+  "addedTrackM": 0,
+  "mapChanged": false,
+  "notRun": [
+    "actual shoreline waterline contact",
+    "continuous corridor capsule sweep",
+    "Android",
+    "full harness star-count pass"
+  ]
+}
