@@ -1,0 +1,135 @@
+{
+  "status": "PASS_PRIVATE_ORDER7_LAYOUT_PLUS_SAME_BUILD_RELOADS",
+  "sameBuild": {
+    "files": 93,
+    "bytes": 26238219,
+    "sha256": "e31f3fa34c8f4f27e9cb16cf713ebf978befc503c70814b57e4ca8bdf3131472"
+  },
+  "exactLayoutReuse": "d28a20f72a89bdf512d4087a426133f16d635844",
+  "baseline": "5d143860c6f33340f9ab96c7189e4588de9b647f",
+  "checks": {
+    "gear-threshold": {
+      "status": "PASS_WEB_YARD_MOBILE_SETTINGS_TAP_THRESHOLD",
+      "privateReceiptSHA256": "6f48aa740db1358c315350113149910025ef2883e91b7f41d1b5af25a4629fe0",
+      "viewport": {
+        "width": 393,
+        "height": 852
+      },
+      "modalDriftM": 0,
+      "postCloseDriftM": 0,
+      "oldKeysUnchanged": 6,
+      "physicalPhase": "threshold",
+      "export": "HOLD_NO_NATIVE_EXPORT_CHANNEL",
+      "phaseReimport": "NOT_RUN",
+      "settingsContactM": 0.48316346276721234,
+      "closeContactM": 0.48316346276721234,
+      "plateSpanM": 0.7800000000000002
+    },
+    "gear-standing": {
+      "status": "PASS_WEB_YARD_MOBILE_SETTINGS_TAP_STANDING",
+      "privateReceiptSHA256": "1aeed970548d87eb577329fc7cb26a42f4b8669a057f32f8bf87a74874ddb8d0",
+      "viewport": {
+        "width": 740,
+        "height": 360
+      },
+      "modalDriftM": 0,
+      "postCloseDriftM": 0,
+      "oldKeysUnchanged": 6,
+      "physicalPhase": "standing",
+      "export": "HOLD_NO_NATIVE_EXPORT_CHANNEL",
+      "phaseReimport": "NOT_RUN"
+    },
+    "gear-seated": {
+      "status": "PASS_WEB_YARD_MOBILE_SETTINGS_TAP_SEATED",
+      "privateReceiptSHA256": "b800e652355961ca0d8615955963b00b754146bfc4439d40b3b49778c1a39c20",
+      "viewport": {
+        "width": 360,
+        "height": 780
+      },
+      "modalDriftM": 0,
+      "postCloseDriftM": 0,
+      "oldKeysUnchanged": 6,
+      "physicalPhase": "seated",
+      "export": "HOLD_NO_NATIVE_EXPORT_CHANNEL",
+      "phaseReimport": "NOT_RUN"
+    },
+    "reload-threshold": {
+      "status": "PASS_WEB_YARD_RELOAD_THRESHOLD",
+      "privateReceiptSHA256": "6fd6ac4b13eb7a004e7331c740978b8826b8c2314cb1a4d89da2f365d45337f4",
+      "oldKeysUnchanged": 6,
+      "dryFloorGapM": 0.010195770263671883,
+      "receiverStillClosed": true,
+      "coveredNegativeInputs": {
+        "offBerth": "physical off-berth: ramp refuses real pointer",
+        "whileMoving": "moving deploy refuses real pointer",
+        "duplicateDeploy": "duplicate deploy cannot produce second plate"
+      }
+    },
+    "reload-standing": {
+      "status": "PASS_WEB_YARD_RELOAD_STANDING",
+      "privateReceiptSHA256": "1856c8625d394df17caa3ebc3210909f79cb852491c4319a58e13772441bd6a8",
+      "oldKeysUnchanged": 6,
+      "dryFloorGapM": 0.010195770263671883,
+      "receiverStillClosed": true,
+      "coveredNegativeInputs": {
+        "offBerth": "physical off-berth: ramp refuses real pointer",
+        "whileMoving": "moving deploy refuses real pointer",
+        "duplicateDeploy": "duplicate deploy cannot produce second plate",
+        "occupiedRetraction": "physical actor blocks fold, original cabin safe floor still present"
+      }
+    },
+    "reload-seated": {
+      "status": "PASS_WEB_YARD_RELOAD_SEATED",
+      "privateReceiptSHA256": "5995e43796834fd36ab09edfce96413824ec33fbad48f5e879d3c9e709b28c4d",
+      "oldKeysUnchanged": 6,
+      "dryFloorGapM": 0.010195770263671883,
+      "receiverStillClosed": true,
+      "coveredNegativeInputs": {
+        "offBerth": "physical off-berth: ramp refuses real pointer",
+        "whileMoving": "moving deploy refuses real pointer",
+        "duplicateDeploy": "duplicate deploy cannot produce second plate",
+        "occupiedRetraction": "physical actor blocks fold, original cabin safe floor still present",
+        "duplicateSeat": "mixed trusted touch and keyboard seated only one revision"
+      }
+    },
+    "reload-departed": {
+      "status": "PASS_WEB_YARD_RELOAD_DEPARTED",
+      "privateReceiptSHA256": "58cf1da2d8863ac85bb1f8cac4a043cbb85dd9a0a1111a8bc9dd50a6b9043971",
+      "oldKeysUnchanged": 6,
+      "dryFloorGapM": 0.012099304199218758,
+      "receiverStillClosed": true,
+      "phaseDetail": "Vehicle really left and parked; refresh was after parking, not while moving.",
+      "parkRecordPreserved": true,
+      "realDepartureSpeedMps": 0.6801908106559833,
+      "coveredNegativeInputs": {
+        "offBerth": "physical off-berth: ramp refuses real pointer",
+        "whileMoving": "moving deploy refuses real pointer",
+        "duplicateDeploy": "duplicate deploy cannot produce second plate",
+        "occupiedRetraction": "physical actor blocks fold, original cabin safe floor still present"
+      }
+    }
+  },
+  "explicitSave": {
+    "export": "HOLD_NO_NATIVE_EXPORT_CHANNEL",
+    "reimport": "NOT_RUN",
+    "android": "NOT_RUN",
+    "note": "Browser reload checks automatic safe recovery only. APK/native bridge not modified, mocked or packaged."
+  },
+  "privateBundleSHA256": "ffeb449b2d79b389b0e6b6c6738fc6587eb8136f2432d3633b0d000a153226a3",
+  "closeout": {
+    "scope": "Evidence-only fast-forward of the existing isolated mobile settings fix. No runtime or test files moved and no integration merge.",
+    "sourceCommit": "eb26d8cf941565e5fb14cb92b71b5b5289682320",
+    "mobileFixParent": "d28a20f72a89bdf512d4087a426133f16d635844",
+    "runtimeBlobs": {
+      "src/cartography/m02-unified-yard.local.ts": "55e726bd31333866ac25cf273c57bc90c2745e69",
+      "src/style.css": "c4d944567ac5d08ccef32b90284c9e8d399b0786"
+    },
+    "verification": "Independent exact-parent sealed opt-in rebuild completed; full output file comparison against the exercised Order 7 artifact was byte-identical (93 files). Both original reported manifests match. All seven archived real Chromium receipt hashes and process exit codes verified.",
+    "coverage": "3 trusted mobile Settings touch phases, 4 automatic browser reload phases, and 5 distinct interlock negatives. Departure means the vehicle left and parked while the player remained on the platform; not refresh during vehicle motion or while the player walks away.",
+    "notRun": [
+      "Android real-device, native file bridge, explicit save phase reimport or signing",
+      "bfe619a wide passenger stock regression",
+      "Integration candidate or all-on map"
+    ]
+  }
+}
