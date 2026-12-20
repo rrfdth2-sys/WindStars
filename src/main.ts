@@ -1061,6 +1061,30 @@ async function boot() {
     canWrite = packs.writable;
     save();
     el("loading")?.remove();
+    if (import.meta.env.VITE_WS_M03_JADE_MARKER==="1") {
+      const {placeJadeMarker}=await import("./cartography/m03-jade-marker.local");
+      phys.stream(new T.Vector3(178.85,8,192.5));
+      placeJadeMarker(scene,phys,canvas);
+      canvas.addEventListener("m03-jade-fixed-view",()=>{
+        const fixed=camera.clone();
+        fixed.position.set(174.4,10.25,197.95);
+        fixed.lookAt(177.5,8.72,193.55);
+        fixed.updateMatrixWorld();
+        const shot=(show:boolean)=>{
+          canvas.dispatchEvent(new CustomEvent("m03-jade-marker-compare",{detail:show}));
+          renderer.info.reset();
+          renderer.render(scene,fixed);
+          return {png:(canvas as HTMLCanvasElement).toDataURL("image/png"),draws:renderer.info.render.calls,triangles:renderer.info.render.triangles};
+        };
+        const before=shot(false),after=shot(true);
+        let collisions=0,lights=0;
+        phys.world.forEachCollider(()=>collisions++);scene.traverse(o=>{if(o instanceof T.PointLight)lights++;});
+        canvas.dispatchEvent(new CustomEvent("m03-jade-fixed-view-result",{detail:{before,after,collisions,lights,
+          xyz:fixed.position.toArray(),direction:fixed.getWorldDirection(new T.Vector3()).toArray(),fov:fixed.fov,aspect:fixed.aspect}}));
+      });
+
+      phys.stream(p);
+    }
     document.body.dataset.ready = "1";
     if (startNotice) toast(startNotice);
     if (import.meta.env.PROD && !android && "serviceWorker" in navigator) {

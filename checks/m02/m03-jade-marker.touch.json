@@ -1,0 +1,130 @@
+{
+  "status": "PASS_PRIVATE_JADE_MARKER_PHYSICAL_PRECHECK_FIXED_RENDER_AND_SAME_CART_LOOP",
+  "parent": "c08343d852692c2d0ed70287dfdff5324ad707ef",
+  "defaultOff": {
+    "files": 91,
+    "bytes": 26160350,
+    "sha256": "c6cb383b974737bb6cf0bfa284276e1c599ad8ba92752db846800f17a9c101af"
+  },
+  "exactOptIn": {
+    "files": 92,
+    "bytes": 26163387,
+    "sha256": "cee0432540d51cd13e1e1703cbd2a0b5f0b2912d0ab066b1824805b61a9797c2"
+  },
+  "rawSHA256": {
+    "visual": "caf27da1e5887964da37fef29fb13b84e0d15d3dcfa049de94953b42a52689b8",
+    "loop": "a463d5ac66c642d14abef3f52385d4a4645a93cc550cfc7d43ffc076a5cb567f"
+  },
+  "terrain": {
+    "label": "actual physical support and volume",
+    "site": "jade-entrance",
+    "xyz": [
+      178.85,
+      8,
+      192.5
+    ],
+    "envelope": [
+      0.7,
+      1.39,
+      0.45
+    ],
+    "hits": [
+      {
+        "y": 8.00000015258789,
+        "normalY": 1
+      },
+      {
+        "y": 8.00000015258789,
+        "normalY": 1
+      },
+      {
+        "y": 8.00000015258789,
+        "normalY": 1
+      },
+      {
+        "y": 8.00000015258789,
+        "normalY": 1
+      },
+      {
+        "y": 8.00000015258789,
+        "normalY": 1
+      },
+      {
+        "y": 8.00000015258789,
+        "normalY": 1
+      },
+      {
+        "y": 8.00000015258789,
+        "normalY": 1
+      },
+      {
+        "y": 8.00000015258789,
+        "normalY": 1
+      },
+      {
+        "y": 8.00000015258789,
+        "normalY": 1
+      }
+    ],
+    "roadClearanceM": 1.5250000000000057,
+    "obstructed": false,
+    "mountClear": true
+  },
+  "fixedFrame": {
+    "label": "identical fixed render projection",
+    "before": {
+      "draws": 5387,
+      "triangles": 1428630
+    },
+    "after": {
+      "draws": 5397,
+      "triangles": 1428740
+    },
+    "collisions": 62809,
+    "lights": 10,
+    "xyz": [
+      174.4,
+      10.25,
+      197.95
+    ],
+    "direction": [
+      0.554005298402878,
+      -0.27342842146980795,
+      -0.7863301009589212
+    ],
+    "fov": 53.060725734337424,
+    "aspect": 1.8478260869565217
+  },
+  "screenshots": {
+    "jade-marker-before": "31050fec735f88dadef2ce02a360f7b43bdf40006a8bcb9f8a562d0d90fc2467",
+    "jade-marker-after": "cd3679af08e1bc29859af2a6b463c833a9779c7a82af214ec13492abcddc151d"
+  },
+  "changedPixelBounds": [
+    194,
+    76,
+    217,
+    112
+  ],
+  "pathClearance": {
+    "authoredMountainTrailEdgeM": 1.525,
+    "localTestPolylineXSeparatingAxisM": 2.5,
+    "conservativePolylineWithRadiusAndTrackingMarginM": 1.72,
+    "scope": "Static route envelope; not continuous full-world swept clearance."
+  },
+  "loop": {
+    "label": "same original train reboarded",
+    "outbound": 44.72315732704891,
+    "returnM": 48.59902102655715,
+    "cart": "m02.jade-mirror.intertie.passage"
+  },
+  "addedCollisionObjects": 0,
+  "addedPointLights": 0,
+  "addedRailM": 0,
+  "legacySyntheticKeysPreserved": 7,
+  "notRun": [
+    "continuous full-world swept clearance",
+    "cave interior",
+    "Android"
+  ],
+  "noRelease": true
+}
