@@ -1,3 +1,5 @@
+import { Object3D, Vector3 } from "three";
+import { fitKnee } from "../src/animation/knee.mjs";
 import { NodeIO } from "@gltf-transform/core";
 import { EXTMeshoptCompression } from "@gltf-transform/extensions";
 import { MeshoptDecoder } from "meshoptimizer";
@@ -111,11 +113,15 @@ for (const s of [-1, 1]) {
       Math.abs(uv.getElement(i, [])[1] - 0.32) > 0.002
     )
       continue;
-    const influence = weights
-      .getElement(i, [])
-      .reduce((a, w, j) => a + (joints[j] === "calf" + s ? w : 0), 0);
+    const w = weights.getElement(i, []);
+    const influence = (name) =>
+      w.reduce((a, v, j) => a + (joints[j] === name + s ? v : 0), 0);
+    assert(w.every((v) => v >= 0));
+    const calf = influence("calf"),
+      helper = influence("flex");
+    assert(Math.abs(calf + helper + influence("thigh") - 1) < 1e-5);
     if (!rows.has(y)) rows.set(y, []);
-    rows.get(y).push({ x, y, z, influence });
+    rows.get(y).push({ x, y, z, calf, helper });
   }
   const sections = [...rows.values()].sort((a, b) => a[0].y - b[0].y);
   assert(sections.length >= 12);
@@ -125,21 +131,59 @@ for (const s of [-1, 1]) {
   const ankleOffset = Math.abs(ankle[0] - mid(shoe));
   let flipped = 0,
     minSpacing = Infinity;
-  for (const angle of [0, 0.6, 1.2, 1.57, 1.83, 2.04]) {
+  const flex = new Object3D(),
+    origin = new Vector3(),
+    axis = new Vector3(1, 0, 0);
+  const profiles = [];
+  for (const angle of [0, 0.6, 1.14, 1.2, 1.57, 1.83, 1.976, 2.04]) {
+    fitKnee(flex, origin, -angle);
+    flex.updateMatrix();
+    // Skin the actual exported positions in thigh space, then turn into
+    // the bisector frame. Measure the back contour at each height.
+    const skin = (p) => {
+      const v = new Vector3(0, p.y - knee[1], p.z - knee[2]);
+      const shin = v.clone().applyAxisAngle(axis, -angle);
+      const helper = v.clone().applyMatrix4(flex.matrix);
+      return v
+        .multiplyScalar(1 - p.calf - p.helper)
+        .addScaledVector(shin, p.calf)
+        .addScaledVector(helper, p.helper)
+        .applyAxisAngle(axis, angle / 2);
+    };
+    const contour = sections.map((row) => row.map(skin));
     for (let j = 0; j < 44; j++) {
       let last = -Infinity;
-      for (const section of sections) {
+      for (const section of contour) {
         assert.equal(section.length, 44);
-        const p = section[j];
-        const along =
-          Math.cos(angle * 0.5) * (p.y - knee[1]) +
-          Math.sin(angle * 0.5) * (2 * p.influence - 1) * (p.z - knee[2]);
+        const along = section[j].y;
         minSpacing = Math.min(minSpacing, along - last);
         if (along <= last) flipped++;
         last = along;
       }
     }
+    const ring = contour[sections.indexOf(middle)];
+    const mm = (metres) => Math.round(metres * 10000) / 10;
+    const rear = contour.map((row) =>
+      row.reduce((a, b) => (a.z > b.z ? a : b)),
+    );
+    // Separation of the two branches on a line 90 mm behind the pivot.
+    // Interpolate the intersections of the sagittal outline, in metres.
+    const cut = 0.09,
+      hits = [];
+    for (let i = 1; i < rear.length; i++) {
+      const a = rear[i - 1],
+        b = rear[i];
+      if (a.z < cut !== b.z < cut)
+        hits.push(a.y + ((b.y - a.y) * (cut - a.z)) / (b.z - a.z));
+    }
+    profiles.push({
+      angle,
+      depthMM: mm(span(ring, "z")),
+      backMM: mm(Math.max(...ring.map((p) => p.z))),
+      gapMM: hits.length === 2 ? mm(Math.abs(hits[1] - hits[0])) : null,
+    });
   }
+  console.table(profiles);
   console.log({
     s,
     hip,
@@ -150,14 +194,28 @@ for (const s of [-1, 1]) {
     flipped,
     minSpacing,
   });
-  checks.push({ kneeOffset, ankleOffset, flipped, ankle });
+  checks.push({ kneeOffset, ankleOffset, flipped, ankle, profiles });
 }
 for (const c of checks) {
+  const stand = c.profiles[0].depthMM;
+  for (const profile of c.profiles) {
+    assert(
+      profile.depthMM >= 0.95 * stand && profile.depthMM <= 1.5 * stand,
+      "knee depth lost or overinflated",
+    );
+    if (profile.angle >= 1.97)
+      assert(
+        profile.gapMM !== null && profile.gapMM > 0 && profile.gapMM < 30,
+        "deep knee crease too open or intersecting",
+      );
+  }
   assert(c.flipped === 0, "inner or outer knee strip folded during flexion");
   assert(c.kneeOffset < 0.003 && c.ankleOffset < 0.003, "lateral pivot offset");
   assert(c.ankle[1] > 0.14 && c.ankle[1] < 0.2, "ankle outside bend zone");
 }
-console.log("PASS bilateral joint alignment and knee section order");
+console.log(
+  "PASS bilateral joint alignment, knee section order, depth and crease",
+);
 
 // A raised thigh used to intersect the front of the dress on the sixth
 // tick after the sampled stride. Transform the skirt vertices along the
@@ -202,3 +260,49 @@ for (const s of [-1, 1]) {
     "thigh protrudes through the front fold",
   );
 }
+
+// A GLB player without Character.update relies on the baked helper keys.
+// Compare the decoded clips with the same local transforms used after IK.
+const nodes = root.listSkins()[0].listJoints();
+const helper = new Object3D();
+let keyCount = 0;
+const peakError = [0, 0, 0];
+for (const s of [-1, 1]) {
+  const flex = nodes[names.indexOf("flex" + s)];
+  const calf = nodes[names.indexOf("calf" + s)];
+  assert.equal(flex.getParentNode(), calf.getParentNode());
+  assert.deepEqual(flex.getTranslation(), calf.getTranslation());
+  const centre = new Vector3().fromArray(calf.getTranslation());
+  for (const clip of root.listAnimations()) {
+    const channel = (target, path) =>
+      clip
+        .listChannels()
+        .find((c) => c.getTargetNode() === target && c.getTargetPath() === path)
+        .getSampler();
+    const shin = channel(calf, "rotation");
+    const tracks = ["rotation", "translation", "scale"].map((path) =>
+      channel(flex, path),
+    );
+    for (const track of tracks)
+      assert.deepEqual(track.getInput().getArray(), shin.getInput().getArray());
+    for (let i = 0; i < shin.getOutput().getCount(); i++) {
+      const [x, , , w] = shin.getOutput().getElement(i, []);
+      // Meshopt may encode either q or -q. Recover the shortest signed bend.
+      fitKnee(helper, centre, 2 * Math.atan2(w < 0 ? -x : x, Math.abs(w)));
+      const expected = [helper.quaternion, helper.position, helper.scale];
+      tracks.forEach((track, k) => {
+        const actual = track.getOutput().getElement(i, []);
+        for (const [j, v] of expected[k].toArray().entries())
+          peakError[k] = Math.max(peakError[k], Math.abs(v - actual[j]));
+      });
+      keyCount++;
+    }
+  }
+}
+assert(keyCount > 0);
+// EXT_meshopt_compression quantizes animation data. Bound the decoded
+// translation error below half a millimetre and check rotation and scale
+// independently. No such quantization is used for the live IK correction.
+console.log("peak component error [quaternion, metres, scale]", peakError);
+assert(peakError[0] < 0.0005 && peakError[1] < 0.0005 && peakError[2] < 0.0015);
+console.log("PASS exported knee transforms", keyCount);

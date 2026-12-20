@@ -65,7 +65,7 @@ assert.equal(jointRest.size, 16);
 const plain = new NodeIO();
 await plain.write(out + "/Liyue.glb", doc);
 const decoded = (await plain.read(out + "/Liyue.glb")).getRoot();
-assert.equal(decoded.listSkins()[0].listJoints().length, 62);
+assert.equal(decoded.listSkins()[0].listJoints().length, 64);
 assert.equal(decoded.listAnimations().length, 28);
 assert.equal(decoded.listTextures().length, 1);
 
@@ -140,7 +140,7 @@ const mesh = (await plain.read(out + "/Sword.glb"))
   .listPrimitives()[0];
 assert.equal(mesh.getIndices().getCount(), faces.length);
 console.log(
-  "PASS plain GLB round-trip, 62 joints, 28 clips, embedded painted eyes, weapon triangles",
+  "PASS plain GLB round-trip, 62 joints + 2 knee helpers, 28 clips, embedded painted eyes, weapon triangles",
   faces.length / 3,
 );
 

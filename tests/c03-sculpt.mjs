@@ -64,6 +64,9 @@ try {
     console.log(id);
   }
   if (firstStride) {
+    await page.tap("#flexion");
+    const deep = await capture();
+    assert.notEqual(deep, firstStride);
     await page.tap("#legs");
     const rest = await capture();
     assert.notEqual(rest, firstStride);
@@ -77,6 +80,8 @@ try {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.tap("#strideLeft");
     await page.screenshot({ path: out + "/mobile-stride.png" });
+    await page.tap("#flexion");
+    await page.screenshot({ path: out + "/mobile-flexion.png" });
     console.log("PASS stride deep link, touch restore and narrow viewport");
   }
   if (process.env.DETAILS) {

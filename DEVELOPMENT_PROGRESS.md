@@ -674,3 +674,8 @@ or an Android benchmark. Old-map B24 geometry and storage untouched.
 - 接续 5a74cfd，Web 0.4.0 离线构建 7fa3ee1e60ffc482。在 tools/rig.mjs 对齐髋膝踝、重分配膝窝和靴面蒙皮，前裙片随抬腿。src/animation/pose.ts 和 ground.ts 按绑定尺寸计算脚底定位。查看页 ?view=strideLeft 可旋转同一跑姿。
 - [关节测量、同帧对照与实测日志](checks/c03-liyue-r8/README.md)。每腿 44 条纵向线、6 个弯曲角度，取样反序由 163 次降为 0。运动回归 29 项和 Node 26 项、构建、模型审计、几何、竖屏触控查看、实景侧跑高抬腿及接地复测通过。
 - 深屈膝时膝窝仍收缩，下一步量化厚度并修正。尚未验证 Android 真机、全部极限姿势和全地图，未签发 APK。
+
+## C03 · 璃月 R9 膝窝体积
+- 接续 47c84a4，Web ae5986ce93b08eb9。tools/rig.mjs 保留原关节和三角面数，追加两处屈膝蒙皮辅助关节。src/animation/knee.mjs 供导出、游戏和查看页共用。?view=flexion 可查看深屈膝。
+- [实景、测量与测试记录](checks/c03-liyue-r9/README.md)。屈膝 1.976 弧度，膝轴后方 90 毫米处轮廓间隙从 59.6 降至 22.1 毫米。29 项运动、26 项 Node、握剑和 GLB 导出测试通过，未测 Android 真机，未签发 APK。
+- 下一步集中在地面走跑、起跳与落地的身体协调和尾部跟随，保留技能。

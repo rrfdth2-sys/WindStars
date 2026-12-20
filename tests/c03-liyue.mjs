@@ -4,6 +4,13 @@ import { mkdirSync, writeFileSync } from "node:fs";
 const out = process.env.OUT || "v03-shots/liyue";
 mkdirSync(out, { recursive: true });
 await withBrowser(async (page) => {
+  if (process.env.KNEES && process.env.BASELINE && process.env.R8_GLB)
+    await page.route("**/liora.glb", (route) =>
+      route.fulfill({
+        path: process.env.R8_GLB,
+        contentType: "model/gltf-binary",
+      }),
+    );
   await page.goto("/__blank");
   await page.evaluate(async (baseline) => {
     const T = await import("/node_modules/three/build/three.module.js");
@@ -65,7 +72,7 @@ await withBrowser(async (page) => {
       )
         throw Error("Missing eye atlas");
       if (finger() < 0.7) throw Error("Hand did not relax after holstering");
-      if (skeleton.bones.length !== 62 || file.animations.length !== 28)
+      if (skeleton.bones.length !== 64 || file.animations.length !== 28)
         throw Error("Unexpected rig");
     }
     // The blade is part of the live mesh. Limit drawing to its triangles
@@ -225,6 +232,12 @@ await withBrowser(async (page) => {
       return r.domElement.toDataURL("image/png");
     };
     window.game = game;
+    window.jointCount = skeleton.bones.length;
+    window.kneeSample = () =>
+      [-1, 1].flatMap((s) =>
+        ["thigh", "calf", "foot"].map((name) => hero.bone(name + s).rotation.x),
+      );
+
     // Inspect both rendered eye regions independently in the fixed
     // 624 x 448 close-up. A pose flag alone cannot detect iris leakage.
     window.eyeInfo = () => ({
@@ -271,6 +284,35 @@ await withBrowser(async (page) => {
       out + "/" + name + ".png",
       Buffer.from(data.split(",")[1], "base64"),
     );
+  }
+  if (process.env.KNEES) {
+    // One renderer and the normal 60 Hz Character.update. Compare identical
+    // mid-run frames on the flat lane, independent of vegetation or camera bob.
+    const count = await page.evaluate(() => {
+      advance(28, 1);
+      return window.jointCount;
+    });
+    assert.equal(count, process.env.BASELINE ? 62 : 64);
+    const poses = [];
+    for (let i = 0; i < 36; i++) {
+      poses.push(
+        await page.evaluate(() => {
+          advance(2, 1);
+          return window.kneeSample();
+        }),
+      );
+      await snap(
+        "run" + String(i).padStart(2, "0"),
+        -1.44,
+        0.575,
+        1.24,
+        552,
+        540,
+      );
+    }
+    writeFileSync(out + "/poses.json", JSON.stringify(poses));
+    console.log("PASS 36 running poses", count, "joints");
+    return;
   }
   if (process.env.EXPRESSIONS) {
     // Sample the unmodified idle timeline at 20 fps on the normal 60 Hz tick.
@@ -370,6 +412,6 @@ await withBrowser(async (page) => {
     "PASS model views with Character.update and current game skin",
     process.env.BASELINE
       ? "baseline"
-      : "eye atlas, 62 joints, open / close / cancel grip",
+      : "eye atlas, 62 joints + 2 knee helpers, open / close / cancel grip",
   );
 });

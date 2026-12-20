@@ -6,6 +6,7 @@ import { graspAxis, SwordMount } from "./animation/sword";
 import { WaterPose } from "./animation/water";
 import { MotionSample } from "./animation/motion";
 import { Pose, ease, sides } from "./animation/pose";
+import { fitKnee } from "./animation/knee.mjs";
 import { GroundPose } from "./animation/ground";
 import * as T from "three";
 import type { GLTF } from "three/addons/loaders/GLTFLoader.js";
@@ -25,6 +26,11 @@ export class Character {
   last?: T.AnimationAction;
   private pose: Pose;
   private tail: TailPose;
+  private kneePairs: [T.Object3D, T.Object3D][] = [];
+  fitKnees() {
+    for (const [helper, calf] of this.kneePairs)
+      fitKnee(helper, calf.position, calf.rotation.x);
+  }
   private attacks = new ActionPose();
   private mount = new SwordMount();
   private fingers?: T.Object3D[];
@@ -60,6 +66,10 @@ export class Character {
   constructor(scene: T.Scene, file: GLTF, sun: T.DirectionalLight) {
     this.actor = file.scene;
     this.pose = new Pose(this.actor);
+    for (const s of sides) {
+      const helper = this.actor.getObjectByName("flex" + s);
+      if (helper) this.kneePairs.push([helper, this.bone("calf" + s)]);
+    }
     this.tail = new TailPose(this.pose);
     this.root.add(this.actor);
     scene.add(this.root);
@@ -507,6 +517,7 @@ export class Character {
       for (const joint of this.fingers)
         joint.quaternion.setFromAxisAngle(graspAxis, -0.77 * open);
     }
+    this.fitKnees();
     this.mount.apply(this.pose, sample, phys);
     this.tail.apply(this.pose, sample, phys, t, dt, water.weight, flying);
   }

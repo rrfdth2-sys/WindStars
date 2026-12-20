@@ -1,5 +1,6 @@
 // Original skinned character. Coordinates are in metres, facing -Z.
 import { readFileSync } from "node:fs";
+import { fitKnee } from "../src/animation/knee.mjs";
 import { asset } from "./model.mjs";
 import * as T from "three";
 const { PI, sin, cos, abs, max, min } = Math,
@@ -173,6 +174,10 @@ for (const s of [-1, 1]) {
   );
   hands.set(s, { palm, digits });
 }
+// Append two skinning helpers. Existing joint indices, the IK chain and
+// the ankle transforms remain intact.
+for (const s of [-1, 1])
+  bone("flex" + s, ...origins["calf" + s].toArray(), "thigh" + s);
 // The supplied front elevation is 802 px from sole (813) to horn (11).
 // Fit the original construction coordinates to those landmarks BEFORE
 // writing inverse bind matrices. The capsule and animation clock are unchanged.
@@ -272,7 +277,7 @@ for (const [name, p] of Object.entries(origins)) {
   if (/^(arm|fore)/.test(name)) fit(p, "arm", s);
   else if (/^(hand|palm|index|middle|ring|little|thumb|blade)/.test(name))
     fit(p, "hand", s);
-  else if (/^(calf|thigh|foot)/.test(name)) fit(p, "leg", s);
+  else if (/^(calf|thigh|foot|flex)/.test(name)) fit(p, "leg", s);
   else if (/^(head|eyes|mane|tips)/.test(name)) fit(p, "head", s);
   else if (/^ribbon/.test(name)) fit(p, "train", s);
   else if (name === "hem") fit(p, "dress");
@@ -1946,6 +1951,7 @@ for (const s of [-1, 1]) {
     [0.89, 0.063, 0.073, navy, [leg, hip, 0.47], X * 0.94],
     [0.963, 0.056, 0.071, navy, hip, X * 0.73],
   ];
+  const bootStart = J.length;
   loft(
     bootRows,
     (p, a, t, c, b) => {
@@ -2002,6 +2008,20 @@ for (const s of [-1, 1]) {
     },
     44,
   );
+  // Replace equal parts of each side of the blend. The smooth envelope
+  // goes to zero before the boot and does not affect the stationary leg.
+  const calfIndex = joints.indexOf(knee);
+  const flexIndex = joints.indexOf("flex" + s);
+  for (let k = bootStart; k < J.length; k += 4) {
+    if (J[k] !== calfIndex || J[k + 1] !== joints.indexOf(leg)) continue;
+    const amount = 0.64 * (4 * W[k] * W[k + 1]) ** 1.3;
+    if (!amount) continue;
+    J[k + 2] = flexIndex;
+    W[k] -= amount / 2;
+    W[k + 1] -= amount / 2;
+    W[k + 2] = amount;
+    if (min(W[k], W[k + 1]) < 0) throw Error("Negative knee influence");
+  }
   // A scalloped cuff, with matching blue leather and turned gold edges,
   // follows the centre of the shin. Avoid straight bands across the clasp.
   const cuff = [
@@ -2917,6 +2937,26 @@ for (let [action, dur] of Object.entries(cycles)) {
     track(n, "rotation", "VEC4", (t) =>
       new T.Quaternion().setFromEuler(new T.Euler(...pose(t).rot[n])).toArray(),
     );
+  for (const s of [-1, 1]) {
+    const name = "flex" + s;
+    const pivot = new V().fromArray(nodes[name].getTranslation());
+    const helper = new T.Object3D();
+    const keys = samples.map(({ rot }) => {
+      fitKnee(helper, pivot, rot["calf" + s][0]);
+      return {
+        rotation: helper.quaternion.toArray(),
+        scale: helper.scale.toArray(),
+        translation: helper.position.toArray(),
+      };
+    });
+    for (const path of ["rotation", "scale", "translation"])
+      track(
+        name,
+        path,
+        path === "rotation" ? "VEC4" : "VEC3",
+        (t) => keys[Math.round(t * (keys.length - 1))][path],
+      );
+  }
   track("pelvis", "translation", "VEC3", (t) => [
     speed * 0.032 * sin(2 * PI * t),
     0.94 + pose(t).y,

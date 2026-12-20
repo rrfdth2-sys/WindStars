@@ -155,30 +155,37 @@ await withBrowser(
       await shot("knees", [-0.12, 0.55, -1.57, 0.61], true);
       assert.deepEqual(data.stride.legs, data.reverse.legs);
       // Save a local-space pose for inspecting this exact stride in the viewer.
-      const joints = await page.evaluate(() => {
-        const bones = debug.hero.root.getObjectByName("Liora").skeleton.bones;
-        return Object.fromEntries(
-          bones
-            .filter((b) =>
-              /^(pelvis|chest|head|arm|fore|hand|thigh|calf|foot|tail|hem|mane|tips|ribbon|fin)/.test(
+      const samplePose = () =>
+        page.evaluate(() => {
+          const bones = debug.hero.root.getObjectByName("Liora").skeleton.bones;
+          return Object.fromEntries(
+            bones
+              .filter((b) =>
+                /^(pelvis|chest|head|arm|fore|hand|thigh|calf|foot|tail|hem|mane|tips|ribbon|fin)/.test(
+                  b.name,
+                ),
+              )
+              .map((b) => [
                 b.name,
-              ),
-            )
-            .map((b) => [
-              b.name,
-              [...b.position.toArray(), ...b.quaternion.toArray()].map(
-                (n) => +n.toFixed(7),
-              ),
-            ]),
-        );
-      });
+                [...b.position.toArray(), ...b.quaternion.toArray()].map(
+                  (n) => +n.toFixed(7),
+                ),
+              ]),
+          );
+        });
       writeFileSync(
         out + "/stride.json",
-        JSON.stringify(joints, null, 2) + "\n",
+        JSON.stringify(await samplePose(), null, 2) + "\n",
       );
       assert.deepEqual(data.stride.legs, data.knees.legs);
       await run(6);
       await shot("pass", [-1.7, 0.67, -0.5, 0.69]);
+      writeFileSync(
+        out + "/flexion.json",
+        JSON.stringify(await samplePose(), null, 2) + "\n",
+      );
+      await shot("flexion", [-1.1, 0.74, 0, 0.74], true);
+      assert.deepEqual(data.pass.legs, data.flexion.legs);
       await run(8);
       await shot("push", [-1.7, 0.67, -0.5, 0.69]);
       await page.keyboard.up("w");
