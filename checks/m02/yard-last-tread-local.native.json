@@ -1,0 +1,48 @@
+{
+  "status": "PASS_NATIVE_DRY_BACKED_LAST_TREAD_BIDIRECTIONAL",
+  "scope": "One independent dry ground-backed exit tread, not default world. Same native player crosses original deck/treads to unchanged dry terrain and walks back over the same local geometry. No route to another station proved or shaft/yard transfer authority. Native-only fixture. Not installed in the map or an in-game build. No terrain cut, vehicle, rail or shaft mutation.",
+  "baseCommit": "e664e7e84da4c262bc0189440c36f6c2ea8db52a",
+  "assetBase": {
+    "files": 91,
+    "bytes": 26160350,
+    "sha256": "c6cb383b974737bb6cf0bfa284276e1c599ad8ba92752db846800f17a9c101af"
+  },
+  "testSha256": "4933d518bcd7e6ab22b50a4fed32f5e9e129cd99002295c0a3aa6e6121769fcf",
+  "pinJoinedPrivateFinalProofSha256": "d5888ac38e5dacc28af9215f69c249e8731ba8534574cafa374eebf175dacc59",
+  "rawSha256": {
+    "localPositive": "d90e211aabbdbb399c02fff6f7c6e9f0916b00d0bfe4d83cf0697349eac32ac3",
+    "localDefaultOff": "1b744a76b93774eb4ce6dbd27fa555151cff019589023bfb727edb141118ad18",
+    "independentOnwardGraphHold": "9f88b85c4e2a2367ed16a5a44d79b4042aaecd8bbb736bea7b84663868134270"
+  },
+  "originalStairCount": 7,
+  "newFieldFixtureTreads": 1,
+  "localPiecePlanM": [
+    0.4,
+    1.05
+  ],
+  "footingContacts": 9,
+  "fullRollingStockEnvelopeChecks": 905,
+  "firstRiseM": 0.1914513111114502,
+  "secondRiseM": 0.22393512760507406,
+  "walkToUnmodifiedDryGround": {
+    "walkM": 9.044378034487975,
+    "ticks": 550
+  },
+  "walkBackToOriginalDeck": {
+    "walkM": 6.058777689708748,
+    "ticks": 442,
+    "originalDeckSupport": true
+  },
+  "sameCapsuleNoRelocationAfterInitialSpawn": true,
+  "defaultOffAddsNothing": true,
+  "oldGroundAndYardRetained": true,
+  "oldShaftCapRetained": true,
+  "newRailM": 0,
+  "independentUnconnectedCorridor": {
+    "status": "HOLD_NO_CONNECTED_GRAPH",
+    "dryGraphUsedNodes": 5697,
+    "reachableAfterLocalExit": 910,
+    "fromReachableNodeToTargetLowerBoundChordM": 27.24562564893545,
+    "qualified": "Unconnected sampled bounded native graph, not a walking distance or global impossibility; no farther walk or station boarding."
+  }
+}
