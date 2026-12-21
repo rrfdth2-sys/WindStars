@@ -118,7 +118,7 @@ await withBrowser(async (page) => {
     reset();
     const strikes=[];
     const observed=g.impact.bind(g);
-    g.impact=(...args)=>{ if(/^(heavy|plungeLand|slash1)$/.test(g.action)) strikes.push(g.action); observed(...args); };
+    g.impact=(...args)=>{ if(/^(heavy|plunge|plungeLand|slash1)$/.test(g.action)) strikes.push(g.action); observed(...args); };
     g.press("down"); run(32);
     await check(g.anim==="charge" && g.chargeProgress===1 && strikes.length===0, "hold draws and telegraphs without resolving");
     g.press("up"); run(55);
@@ -145,8 +145,8 @@ await withBrowser(async (page) => {
     await check(!g.fly&&!g.glide&&g.action==="plunge"&&g.v.y<=-15.5&&g.hold<0&&!g.queue.length,
       "flight press immediately exits flight and starts the shared sword plunge");
     g.press("up");run(95);
-    await check(strikes.filter(x=>x==="plungeLand").length===2&&!g.air,
-      "airborne wings use the same single landing resolution as a jumping plunge");
+    await check(strikes.join()==="plungeLand,plunge"&&!g.air,
+      "high blade strikes before landing, one hit per drop");
     // Compare the actual arm, blade, feet and head in world coordinates.
     for(const [mode,meters,skip] of [
       ["flight",6,1],["glide",11,1],["glide",13,1],["flight",28,1],
@@ -161,18 +161,30 @@ await withBrowser(async (page) => {
       if((mode==="glide"&&!g.glide)||(mode==="flight"&&!g.fly))throw Error("missing wing state");
       const count=strikes.length,high=meters>=12;
       tap();
-      let inverted=0,turns=0,lead=5,low=5,contact=false;
+      let inverted=0,turns=0,lead=5,low=5,contact=false,plantFrames=0,depth=0;
       for(let j=0;j<300;j+=skip){
         run(skip,zero,skip,({tip,base,state})=>{
           const d=g.motion.spiral;
           if(g.anim==="plungeLand"){
             contact=true;
-            if(g.air||!phys.grounded||d.active)throw Error("false contact");
+            if(g.air||!phys.grounded||d.invert || d.planted!==high)throw Error("false contact");
           }
           if(g.anim!=="plunge")return;
           if(Math.abs(g.yaw-.74)>1e-5 || d.active!==high || d.turns<turns)throw Error("dive state");
           turns=d.turns;
           const head=pos(hero.bone("head"));
+          if(d.planted){
+            plantFrames++;
+            if(!g.air||strikes.length!==count+1||Math.hypot(tip.x-d.point.x,tip.z-d.point.z)>.003 ||
+              tip.y>110.003||base.y-tip.y<1.08||head.y<110.76)throw Error("grip drift or late hit");
+            depth=Math.max(depth,110-tip.y);
+            for(const side of [1,-1]){
+              const toe=pos(hero.bone("foot"+side),0,-.164,-.158);
+              if(toe.y<109.985)throw Error("plant toe "+toe.y);
+            }
+            return;
+          }
+          if(strikes.length!==count)throw Error("hit before blade contact");
           low=Math.min(low,head.y-110,tip.y-110);
           if(d.invert>.999){
             inverted++;
@@ -184,14 +196,26 @@ await withBrowser(async (page) => {
         if(j===12){tap();g.press("jump");}
         if(contact)break;
       }
-      await check(contact && strikes.length===count+1 && strikes.at(-1)==="plungeLand" &&
-        low>-.014 && (high ? inverted>0 && turns>.86 && lead>1.21 : !turns && !inverted),
-        "descent "+mode+" "+meters+"m / "+60/skip+"Hz",{inverted,turns,lead:inverted?lead:null,low});
+      await check(contact && strikes.length===count+1 && strikes.at(-1)===(high?"plunge":"plungeLand") &&
+        low>-.014 && (high ? plantFrames*skip>=9 && depth>.085 && inverted>0 && turns>.86 && lead>1.21 : !turns && !inverted),
+        "descent "+mode+" "+meters+"m / "+60/skip+"Hz",{inverted,turns,lead:inverted?lead:null,low,plantFrames,depth});
     }
     g.warp(80,139,22,0);run(2);g.press("jump");run(4);tap();run(22);
     const spinning=g.motion.spiral.invert===1;
     g.warp(80,110,22,0);run(24);
     await check(spinning&&!g.motion.spiral.active&&!g.motion.spiral.turns&&hero.actor.rotation.y===0,"reset during inversion");
+    // A raised ramp offers a solid blade site. At the rim the tip hangs
+    // outside the support, so the original capsule impact must take over.
+    for (const [label,x,plant] of [["slope",61,true],["lip",86.85,false]]){
+      if(plant){
+        const ramp=phys.box(61,109.5,22,8,1,8);
+        ramp.setRotation({x:Math.sin(.085),y:0,z:0,w:Math.cos(.085)});
+      }
+      g.warp(x,132,22,0);run(2);g.press("jump");run(4);
+      const count=strikes.length;tap();let planted=false;
+      run(150,zero,1,()=>{planted ||= g.motion.spiral.planted});
+      await check(planted===plant&&strikes.length===count+1&&!g.air&&g.anim==="idle","spiral / "+label,{planted});
+    }
     reset();g.climb=true;tap();
     await check(g.queue.length===0&&g.hold<0,"wall climb gate rejects a sword tap");
     g.fly=g.air=true;tap();

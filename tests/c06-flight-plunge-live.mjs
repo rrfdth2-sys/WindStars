@@ -91,13 +91,15 @@ await withBrowser(async(page,ctx)=>{
    },limit);
    const impact=land.at(-1);
    assert(impact.a==="plungeLand"&&impact.ground&&!impact.air,"existing recovery only on contact");
-   assert.deepEqual(impact.hits,["plungeLand"]);
+   const first=land.find(r=>r.hits.length);
+   assert(first?.air&&!first.ground&&first.i<impact.i,"sword impact precedes footfall");
+   assert.deepEqual(impact.hits,["plunge"]);
    const recovery=capture?await draw("powered-landing-recovery"):null;
    if(recovery)assert.equal(recovery.a,"plungeLand");
    await physics(50);
    const settled=await snapshot();
-   assert.deepEqual(settled.hits,["plungeLand"]);
-   return {before,pressed,blade,impact,recovery,settled,dropSeconds:land.length/60};
+   assert.deepEqual(settled.hits,["plunge"]);
+   return {before,pressed,blade,first,impact,recovery,settled,dropSeconds:land.length/60};
  };
  const powered=await run("powered",15,155,true);
  const glide=await run("glide",13,155);
@@ -139,5 +141,5 @@ await withBrowser(async(page,ctx)=>{
  });
  assert.deepEqual(save,{version:2,backupIntact:true,noFlightActionSaved:true});
  writeFileSync(join(out,"observations.json"),JSON.stringify({dt:1/60,powered,glide,high,lowBefore,lowAfter,draftBefore,draftAfter,lakeBefore,lakeAfter,save,android:"NOT RUN"},null,2)+"\n");
- console.log("PASS native game touchscreen flight/glide, immediate sword-down, high flight timers, single solid landing and close-ground guard");
+ console.log("PASS native game touchscreen flight/glide, immediate sword-down, high flight timers, single solid blade impact and close-ground guard");
 },{viewport:{width:880,height:495},isMobile:true,hasTouch:true});

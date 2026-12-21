@@ -1,11 +1,12 @@
-// The R15 and R16 captures use the same GLB, input frames and lane.
+// The R16 and R17 captures use the same GLB, input frames and lane.
 import { withBrowser } from "./browser.mjs";
 import { mkdirSync, writeFileSync } from "node:fs";
 const dir = process.env.OUT || "v03-shots/spiral";
+const cuts = !!process.env.CUTS;
 mkdirSync(dir, { recursive: true });
 await withBrowser(async (page) => {
   await page.goto("/__blank");
-  await page.evaluate(async () => {
+  await page.evaluate(async (cuts) => {
     const T = await import("/node_modules/three/build/three.module.js");
     const { Resources } = await import("/src/assets.ts");
     const { Adventure } = await import("/src/game.ts");
@@ -16,7 +17,7 @@ await withBrowser(async (page) => {
       antialias: true,
       preserveDrawingBuffer: true,
     });
-    renderer.setSize(540, 576);
+    renderer.setSize(540, cuts ? 432 : 576);
     const scene = new T.Scene(),
       sun = new T.DirectionalLight(0xfff2df, 2);
     scene.background = new T.Color(0x83b6cf);
@@ -67,19 +68,37 @@ await withBrowser(async (page) => {
     scene.add(
       new T.LineSegments(geo, new T.LineBasicMaterial({ color: 0xa5cce0 })),
     );
-    game.warp(0, 193, 0, 0);
+    game.warp(0, cuts ? 160 : 193, 0, 0);
+    if (cuts) {
+      floor.material.color.setHex(0x436078);
+      camera.left = -2.6;
+      camera.right = 2.6;
+      camera.top = 2.08;
+      camera.bottom = -2.08;
+      camera.updateProjectionMatrix();
+    }
     const zero = new T.Vector3();
     const pos = (b, h = 0) => hero.bone(b).localToWorld(new T.Vector3(0, h, 0));
+    const resolve = game.impact.bind(game);
+    let hits = 0;
+    game.impact = (...params) => {
+      hits++;
+      resolve(...params);
+    };
     window.shot = (i, draw) => {
       const rows = [];
-      for (let n = i; n < i + 2; n++) {
-        if (n === 2) game.press("jump");
-        if (n === 36) {
+      for (let n = i; n < i + (cuts ? 3 : 2); n++) {
+        if (cuts && [6, 34, 62, 90].includes(n)) {
+          game.press("down");
+          game.press("up");
+        }
+        if (!cuts && n === 2) game.press("jump");
+        if (!cuts && n === 36) {
           if (!game.glide) throw Error("missing glide");
           game.press("down");
           game.press("up");
         }
-        game.tick(n < 36 ? v.set(0, 0, -1) : zero, false, false, 0);
+        game.tick(!cuts && n < 36 ? v.set(0, 0, -1) : zero, false, false, 0);
         hero.root.position.copy(game.p);
         hero.root.rotation.y = game.yaw;
         hero.update(
@@ -117,26 +136,49 @@ await withBrowser(async (page) => {
           height("foot1"),
           tip.z - game.p.z,
           tip.x - game.p.x,
+          game.motion.spiral.planted,
+          hits,
+          game.air,
+          ...[-1, 1].map(
+            (s) =>
+              hero
+                .bone("foot" + s)
+                .localToWorld(new T.Vector3(0, -0.164, -0.158)).y - 160,
+          ),
+          tip.x,
+          tip.z,
+          hero.bone("hand1").quaternion.angleTo(new T.Quaternion()),
+          hero.actor.position.y,
+          hero.actor.position.z,
         ]);
       }
       if (!draw) return { rows };
       const p = game.p;
       camera.position.set(p.x + 9, p.y + 1.33, p.z - 3.75);
       camera.lookAt(p.x, p.y + 0.55, p.z);
+      if (cuts) {
+        camera.position.set(p.x + 6.3, p.y + 5.8, p.z - 8.2);
+        camera.lookAt(p.x, p.y + 1.19, p.z - 0.36);
+      }
       renderer.render(scene, camera);
       return { rows, data: renderer.domElement.toDataURL() };
     };
-  });
+  }, cuts);
   const rows = [];
-  for (let n = 0; n < 170; n += 2) {
+  for (let n = 0; n < (cuts ? 135 : 190); n += cuts ? 3 : 2) {
     const result = await page.evaluate(
       ([i, draw]) => shot(i, draw),
-      [n, !process.env.SAMPLE],
+      [
+        n,
+        !process.env.SAMPLE &&
+          n >= Number(process.env.FIRST || 0) &&
+          n <= Number(process.env.LAST || 190),
+      ],
     );
     rows.push(...result.rows);
     if (result.data)
       writeFileSync(
-        dir + "/drop" + String(n / 2).padStart(3, "0") + ".png",
+        dir + "/drop" + String(n / (cuts ? 3 : 2)).padStart(3, "0") + ".png",
         Buffer.from(result.data.split(",")[1], "base64"),
       );
   }

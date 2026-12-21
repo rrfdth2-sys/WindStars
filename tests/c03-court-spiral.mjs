@@ -42,6 +42,8 @@ await withBrowser(async (page) => {
       const clip = tip.clone().project(camera);
       return {
         anim: g.anim,
+        planted: g.motion.spiral.planted,
+        trace: g.fx.swing.visible,
         fly: g.fly,
         air: g.air,
         ground: phys.grounded,
@@ -97,7 +99,11 @@ await withBrowser(async (page) => {
       render = r.render;
     try {
       r.render = () => {};
-      while (debug.game.air && steps < 100) {
+      while (
+        debug.game.air &&
+        !debug.game.motion.spiral.planted &&
+        steps < 100
+      ) {
         tick((now += 1000 / 60));
         steps++;
       }
@@ -107,15 +113,41 @@ await withBrowser(async (page) => {
     return steps;
   });
   assert(left < 100);
-  await go(4);
+  const plant = await shot("plant");
+  assert(
+    plant.planted &&
+      plant.air &&
+      !plant.ground &&
+      plant.tip + plant.height < 0.01 &&
+      plant.boot > 1.1,
+  );
+  assert.match(plant.hits, /命中 1/);
+  await go(7);
+  const vault = await shot("vault");
+  assert(vault.air && vault.planted && vault.tip + vault.height < -0.07);
+  await go(11);
   const land = await shot("land");
   assert(
     !land.air && land.ground && land.anim === "plungeLand" && !land.inversion,
   );
-  await go(48);
+  await go(11);
+  await shot("pull");
+  await go(37);
   const end = await shot("recover");
   assert(end.anim === "idle" && end.ground && !end.turns);
   assert.match(end.hits, /命中 1/);
+  await tap("home");
+  await go(20);
+  for (const [i, contact] of [15, 15, 17, 27].entries()) {
+    await tap("attack");
+    await go(contact);
+    const hit = await shot("swing" + (i + 1));
+    assert.equal(hit.anim, "slash" + (i + 1));
+    assert(hit.trace);
+    await go(28 - contact);
+  }
+  assert.match(await page.locator("#en").textContent(), /命中 4/);
+  console.log("PASS four live sword ribbons");
   console.log(
     "PASS powered takeoff, held ascent, touch spiral, in-frame sword, single landing, standing recovery",
   );

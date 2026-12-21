@@ -1,3 +1,4 @@
+import {edgeLight,swordRipple} from "./animation/swordLight";
 import { beat,airBeat } from "./animation/beats";
 import * as T from "three";
 import { group, mesh, glow, V } from "./art";
@@ -14,6 +15,7 @@ export class Effects {
     v: new V(),
     life: 0,
     color: 0,
+    spark: false,
   }));
   cursor = 0;
   wave = new T.Mesh(
@@ -23,17 +25,20 @@ export class Effects {
   rune = new T.Group();
   light = new T.PointLight(0x73fdff, 0, 18);
   private trace = new Float32Array(49*6);
-  private fading = new Float32Array(10);
+  private fading = new Float32Array(12);
+  private history = new Float32Array(12*6);
+  private flash=false;
+  ripple=swordRipple();
+  private sparkUp=new V(0,1,0);
+  private sparkAxis=new V();
+  private mote=new T.Object3D();
   private origin=new V();
   private top=new V();
   private count=0;
   private prior="";
   swing = new T.Mesh(
     new T.BufferGeometry(),
-    new T.MeshBasicMaterial({
-      vertexColors:true,side:T.DoubleSide,transparent:true,
-      blending:T.AdditiveBlending, depthWrite:false,opacity:.51
-    }),
+    edgeLight(),
   );
   age = 3;
   size = 0;
@@ -43,12 +48,12 @@ export class Effects {
     for(let i=0;i<96;i+=2)indices.push(i,i+1,i+2,i+1,i+3,i+2);
     geo.setIndex(indices);
     geo.setAttribute("position",new T.BufferAttribute(this.trace,3).setUsage(T.DynamicDrawUsage));
-    geo.setAttribute("color",new T.BufferAttribute(new Float32Array(this.trace.length),3).setUsage(T.DynamicDrawUsage));
+    geo.setAttribute("stroke",new T.BufferAttribute(new Float32Array(this.trace.length),3).setUsage(T.DynamicDrawUsage));
     this.swing.visible=false;
     this.swing.layers.set(1);
     this.swing.frustumCulled=false;
     this.pool.frustumCulled = false;
-    scene.add(this.pool, this.wave, this.light, this.rune, this.swing);
+    scene.add(this.pool, this.wave, this.light, this.rune, this.swing,this.ripple);
     this.wave.rotation.x = -PI / 2;
     const mat = new T.MeshBasicMaterial({ color: 0x91faff });
     for (let r of [1, 3.6, 3.89])
@@ -77,21 +82,39 @@ export class Effects {
       ray.rotation.y = -a + 0.54;
     }
   }
-  emit(at: T.Vector3, color: number, n: number, power: number) {
+  emit(at: T.Vector3, color: number, n: number, power: number, spark=false) {
     for (let j = 0; j < n; j++) {
       let i = this.cursor++ % this.data.length,
         d = this.data[i],
         a = j * 2.4;
       d.p.copy(at);
+      d.spark=spark;
       d.v
         .set(sin(a), Math.random() * 0.94, cos(a))
         .multiplyScalar(power * (0.32 + Math.random() * 0.74));
-      d.life = 0.48 + Math.random() * 0.61;
+      d.life = spark ? .125+Math.random()*.205 : .48+Math.random()*.61;
+      if(spark) d.v.y+=.52;
       this.pool.setColorAt(i, new T.Color(color));
     }
     if (this.pool.instanceColor) this.pool.instanceColor.needsUpdate = true;
   }
+  bladeImpact(p:T.Vector3,normal?:T.Vector3){
+    this.flash=true;
+    this.age=0;
+    this.size=3.2;
+    this.wave.position.copy(p);
+    this.ripple.position.copy(p);
+    this.ripple.position.y+=.042;
+    this.ripple.quaternion.setFromUnitVectors(this.sparkAxis.set(0,0,1),normal??this.sparkUp);
+    this.ripple.scale.setScalar(this.size);
+    this.light.position.copy(p);
+    this.light.position.y+=.42;
+    this.light.color.set(0x7bf3ff);
+    this.emit(this.ripple.position,0x4ddffa,22,6.2,true);
+    this.emit(this.ripple.position,0xffcf68,12,4.6,true);
+  }
   pulse(p: T.Vector3, size: number, c: number) {
+    this.flash=false;
     this.wave.position.copy(p);
     this.wave.position.y += 0.32;
     this.wave.material.color.set(c);
@@ -107,13 +130,14 @@ export class Effects {
   // follows the real hand around the fall axis, even if the camera orbits.
   private spiralTrace(bone:T.Object3D, root:T.Vector3, weight:number){
     this.count=0;
+    this.swing.material.uniforms.spiral.value=1;
     this.prior="spiral";
     const fade=T.MathUtils.smoothstep(weight,.46,.94);
     this.swing.visible=fade>0;
     if(!fade)return;
     bone.localToWorld(this.top.set(0,1.045,0));
     const offset=Math.atan2(this.top.x-root.x,this.top.z-root.z);
-    const geo=this.swing.geometry,c=geo.attributes.color;
+    const geo=this.swing.geometry,c=geo.attributes.stroke;
     for(let i=0;i<=48;i++){
       const u=Math.abs(i-24)/24, k=i*2;
       const angle=offset-5.8*u+(i<24?PI:0);
@@ -130,15 +154,15 @@ export class Effects {
       this.trace[p+3]=x+sin(angle)*width*.46;
       this.trace[p+4]=y+width;
       this.trace[p+5]=z+cos(angle)*width*.46;
-      c.setXYZ(k,.28*glow,glow,1.3*glow);
-      c.setXYZ(k+1,0,0,0);
+      c.setXYZ(k,0,u,glow);
+      c.setXYZ(k+1,1,u,glow);
     }
     c.needsUpdate=geo.attributes.position.needsUpdate=true;
     geo.setDrawRange(0,48*6);
   }
-  traceBlade(bone:T.Object3D,name:string,t:number,dt:number,spiral?:{active:boolean,invert:number},root?:T.Vector3){
+  traceBlade(bone:T.Object3D,name:string,t:number,dt:number,spiral?:{active:boolean,invert:number,planted?:boolean},root?:T.Vector3){
     if(!dt)return;
-    if (spiral?.active && root) return this.spiralTrace(bone,root,spiral.invert);
+    if (spiral?.active && root) return this.spiralTrace(bone,root,spiral.planted?0:spiral.invert);
     const aerial = airBeat(name);
     const skill=name==="heavy" || !!aerial;
     const center=aerial?.contact ?? (skill?.39:(beat(name)?.contact??0));
@@ -149,54 +173,79 @@ export class Effects {
     this.prior=name;
     for(let i=0;i<this.count;i++)this.fading[i]+=dt;
     while(this.count&&this.fading[this.count-1]>.15)this.count--;
+    const history=this.history;
     if(active){
-      bone.localToWorld(this.origin.set(0,.45,0));
-      bone.localToWorld(this.top.set(0,1.035,0));
-      this.count=Math.min(10,this.count+1);
-      this.fading.copyWithin(1,0,9);
+      bone.localToWorld(this.origin.set(0,.31,0));
+      bone.localToWorld(this.top.set(0,1.078,0));
+      this.count=Math.min(12,this.count+1);
+      this.fading.copyWithin(1,0,11);
       this.fading[0]=0;
-      this.trace.copyWithin(6,0,54);
-      this.origin.toArray(this.trace,0);
-      this.top.toArray(this.trace,3);
+      history.copyWithin(6,0,66);
+      this.origin.toArray(history,0);
+      this.top.toArray(history,3);
     }
     this.swing.visible=this.count>1;
     if(!this.swing.visible)return;
-    const geo=this.swing.geometry,c=geo.attributes.color;
-    for(let i=0;i<this.count;i++){
-      const a=(1-this.fading[i]/.15)*(skill?1.28:.76);
-      c.setXYZ(i*2,0,0,0);
-      const gold = skill && name!=="riser" && name!=="returnCut";
-      c.setXYZ(i*2+1,gold?a:.24*a,.82*a,gold?.31*a:a);
+    const geo=this.swing.geometry,c=geo.attributes.stroke;
+    this.swing.material.uniforms.spiral.value=0;
+    this.swing.material.uniforms.gold.value=name==="heavy"||name==="slash4"||name==="wheelCut"?.83:
+      name==="slash2"||name==="chase"?.27:0;
+    // Four sections per pair smooth a fast tip across sparse samples.
+    // The inside edge closes up toward the tail and the outside follows
+    // the actual blade length (including the wall clearance correction).
+    const last=this.count-1, sections=last*4;
+    for(let i=0;i<=sections;i++){
+      const j=Math.min(last-1,i>>2),u=i*.25-j;
+      const age=T.MathUtils.lerp(this.fading[j],this.fading[j+1],u)/.15;
+      const a=Math.max(0,j-1)*6,b=j*6,e=b+6,f=Math.min(last,j+2)*6;
+      const p=i*6;
+      for(let k=0;k<6;k++){
+        const from=history[b+k],to=history[e+k];
+        const m0=.5*(to-history[a+k]),m1=.5*(history[f+k]-from);
+        this.trace[p+k]=from+u*(m0+u*(3*(to-from)-2*m0-m1+u*(2*(from-to)+m0+m1)));
+      }
+      const taper=.68*age*age;
+      for(let k=0;k<3;k++)this.trace[p+k]+=taper*(this.trace[p+k+3]-this.trace[p+k]);
+      const alpha=(1-age*age)*(skill?1.1:.96);
+      c.setXYZ(i*2,0,age,alpha);
+      c.setXYZ(i*2+1,1,age,alpha);
     }
     c.needsUpdate=geo.attributes.position.needsUpdate=true;
-    geo.setDrawRange(0,(this.count-1)*6);
+    geo.setDrawRange(0,sections*6);
   }
   draw(dt: number, p: T.Vector3, cast: boolean) {
     this.age += dt;
     let u = this.age / 0.66;
-    this.wave.visible = u < 1;
+    this.wave.visible = !this.flash && u < 1;
+    this.ripple.visible = this.flash && u < 1;
+    this.ripple.material.uniforms.phase.value=clamp(u);
     this.wave.scale.setScalar(0.02 + this.size * Math.min(1, u));
     this.wave.material.opacity = 1 - clamp(u);
     this.rune.visible = cast;
     this.rune.position.copy(p);
     this.rune.position.y += 0.075;
     this.rune.rotation.y += dt * 2;
-    this.light.intensity = cast ? 19 : 42 * (1 - clamp(u));
+    this.light.intensity = cast ? 19 : this.flash ? 8*(1-clamp(u*3)) : 42 * (1 - clamp(u));
     gust.value.set(
       this.wave.position.x,
       this.wave.position.z,
       this.wave.scale.x,
       1 - clamp(u),
     );
-    let m = new T.Object3D();
+    const m = this.mote;
     this.data.forEach((d, i) => {
       if (d.life > 0) {
         d.life -= dt;
         d.p.addScaledVector(d.v, dt);
         d.v.y -= dt * 10;
         m.position.copy(d.p);
-        m.scale.set(0.038, 0.159, 0.038).multiplyScalar(clamp(d.life * 4));
-        m.rotation.z = i + d.life * 5;
+        if(d.spark){
+          m.scale.set(.012,.024+d.v.length()*.014,.012).multiplyScalar(clamp(d.life*10));
+          m.quaternion.setFromUnitVectors(this.sparkUp,this.sparkAxis.copy(d.v).normalize());
+        }else{
+          m.scale.set(.038,.159,.038).multiplyScalar(clamp(d.life*4));
+          m.rotation.set(0,0,i+d.life*5);
+        }
       } else m.scale.setScalar(0);
       m.updateMatrix();
       this.pool.setMatrixAt(i, m.matrix);

@@ -34,6 +34,8 @@ export class Character {
   }
   private attacks = new ActionPose();
   private mount = new SwordMount();
+  private pin = new V();
+  private gripPoint = new V();
   private fingers?: T.Object3D[];
   private grip: {
     joint: T.Object3D;
@@ -447,12 +449,12 @@ export class Character {
     if (dive.active) {
       const w = dive.invert;
       this.actor.rotation.set(
-        T.MathUtils.lerp(sample.age < .235 ? this.airPitch : 0, -Math.PI, w),
+        T.MathUtils.lerp(!dive.planted && sample.age < .235 ? this.airPitch : 0, -Math.PI, w),
         dive.turns * 2 * Math.PI,
         this.airBank * (1 - w),
         "YXZ",
       );
-      this.poseState = w > .99 ? "swordSpiral" : "swordFlip";
+      this.poseState = dive.planted ? "swordPlant" : w > .99 ? "swordSpiral" : "swordFlip";
     }
     const pivot = new V(0, 0.94, 0).applyQuaternion(this.actor.quaternion);
     this.actor.position
@@ -533,6 +535,17 @@ export class Character {
     }
     this.fitKnees();
     this.mount.apply(this.pose, sample, phys);
+    if(dive.planted){
+      // Keep the contact fixed in world space while the body folds over the
+      // grip. Only the visual pose pivots. The host still moves the capsule.
+      this.bone("blade").localToWorld(this.gripPoint.set(0,landed?0:1.085,0));
+      this.root.worldToLocal(this.gripPoint);
+      this.root.worldToLocal(this.pin.copy(dive.point));
+      this.pin.y-=dive.depth;
+      this.pin.sub(this.gripPoint);
+      if(landed)this.pin.y=0;
+      this.actor.position.addScaledVector(this.pin,1-dive.release);
+    }
     this.tail.apply(this.pose, sample, phys, t, dt, water.weight, flying, this.ground);
   }
 }

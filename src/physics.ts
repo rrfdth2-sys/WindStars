@@ -391,6 +391,16 @@ export class Physics {
       )?.timeOfImpact ?? length
     );
   }
+  // A sword can plant on a supporting face, never on a wall, moving
+  // carrier or loose prop. Use the same broad phase as the capsule.
+  swordFloor(from:T.Vector3, max:number, normal:T.Vector3) {
+    const hit=this.world.castRayAndGetNormal(
+      new R.Ray(from,new V(0,-1,0)),max,true,undefined,undefined,this.capsule);
+    const body=hit?.collider.parent();
+    if(hit)normal.copy(hit.normal);
+    return hit && hit.normal.y>.77 && (!body || body.isFixed())
+      ? from.y-hit.timeOfImpact : undefined;
+  }
   surface(x: number, y: number, z: number) {
     return y + 0.62 - this.ray(new V(x, y + 0.62, z), new V(0, -1, 0), 1.3);
   }

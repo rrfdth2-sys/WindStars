@@ -181,7 +181,7 @@ export class Adventure {
   private wingPlunge = false;
   play(name: string, duration: number) {
     if (name !== "plunge" && name !== "plungeLand") this.wingPlunge = false;
-    if(name!=="plunge" && this.motion.spiral.active)this.motion.spiral.reset();
+    if(name!=="plunge" && !(name==="plungeLand" && this.motion.spiral.planted))this.motion.spiral.reset();
     this.action = name;
     this.left = duration;
   }
@@ -209,6 +209,16 @@ export class Adventure {
     const floor=this.phys.ray(this.p,down,32);
     const water=waters.sample(this.p,this.time,32);
     return water && water.depth>=.82 ? Math.max(0,Math.min(floor,this.p.y-water.surfaceY)) : floor;
+  }
+  private plantSite(gap:number){
+    if(gap>10)return false;
+    const point=this.motion.spiral.point;
+    point.set(.36,0,.17).applyAxisAngle(down,-this.yaw).add(this.p);
+    const y=this.phys.swordFloor(point,gap+.26,this.motion.spiral.normal);
+    if(y===undefined || Math.abs(this.p.y-gap-y)>.17)return false;
+    point.y=y;
+    const water=waters.sample(point,this.time,.15);
+    return !water || water.surfaceY<=y+.015;
   }
   private startSpiral() {
     if(!this.motion.spiral.begin(this.plungeGap(),Math.max(15.5,-this.v.y)))return false;
@@ -506,9 +516,11 @@ export class Adventure {
     this.liftGlide = false;
   }
   impact(r: number, damage: number, power: number, color: number, arc = false, sword = false) {
+    const planted=this.motion.spiral.planted && this.action==="plunge";
+    const centerPoint=planted ? this.motion.spiral.point : this.p;
     let hit = false;
     for (let f of this.foes) {
-      let d = f.root.position.clone().sub(this.p);
+      let d = f.root.position.clone().sub(centerPoint);
       d.y = 0;
       if (
         f.hp <= 0 ||
@@ -517,9 +529,9 @@ export class Adventure {
       )
         continue;
       if (sword) {
-        const center = this.p.y + (airBeat(this.action) && this.action!=="riser" ? .78 : 0);
+        const center = centerPoint.y + (airBeat(this.action) && this.action!=="riser" ? .78 : 0);
         if (Math.abs(f.root.position.y - center) > 2.2) continue;
-        const origin = this.p.clone().add(new V(0, .85, 0));
+        const origin = centerPoint.clone().add(new V(0, .85, 0));
         const ray = f.root.position.clone().sub(origin);
         const range = ray.length();
         if (range > .16 && this.phys.ray(origin, ray.divideScalar(range), range) < range - .13) continue;
@@ -535,12 +547,12 @@ export class Adventure {
         if(this.action==="riser")f.vertical=launchSpeed;
         if(this.action==="wheelCut")f.vertical=-10;
       }
-      if(f.practice && this.action==="plungeLand"){
+      if(f.practice && (planted || this.action==="plungeLand")){
         f.vertical=-12;
         f.carry=.48;
       }
       f.delay = 0.7;
-      this.fx.emit(f.root.position, 0xffd25a, 28, 5);
+      this.fx.emit(f.root.position, 0xffd25a, sword?13:28, 5, sword);
       if (f.hp <= 0) {
         f.root.visible = false;
         f.delay = 26;
@@ -548,10 +560,11 @@ export class Adventure {
         this.energy = 1;
       }
     }
-    this.phys.impulse(this.p, r, power);
-    if (!arc) this.fx.pulse(this.p, r, color);
+    this.phys.impulse(centerPoint, r, power);
+    if (!arc && sword) this.fx.bladeImpact(centerPoint,planted?this.motion.spiral.normal:undefined);
+    else if (!arc) this.fx.pulse(centerPoint, r, color);
     if (hit && sword) {
-      this.hint(this.action==="riser"?"挑起 · 接追斩":airBeat(this.action)?["","追斩一式","追斩二式","回旋 · 下劈"][this.airIndex]:this.action==="heavy"?"蓄力命中":this.action==="plungeLand"?"落击命中":("命中 · "+this.combo));
+      this.hint(planted?"坠剑 · 贯地":this.action==="riser"?"挑起 · 接追斩":airBeat(this.action)?["","追斩一式","追斩二式","回旋 · 下劈"][this.airIndex]:this.action==="heavy"?"蓄力命中":this.action==="plungeLand"?"落击命中":("命中 · "+this.combo));
     }
     if (hit || !arc) this.shake = sword ? .055 : .14;
     if (hit) spell(8);
@@ -857,6 +870,19 @@ export class Adventure {
         v[axis] = -Math.sign(p[axis]) * 2;
         if (command) command.displacement[axis] = v[axis] * h;
       }
+    const dive=this.motion.spiral;
+    let contact=false;
+    if(dive.planted && dive.release===0) v.x=v.z=0;
+    if(dive.active && !dive.planted && dive.brace>.94 && v.y<0 && this.plantSite(this.plungeGap())){
+      // Sweep the final sword reach, including the last fast partial step.
+      // Rapier must accept the displacement before the impact can resolve.
+      const travel=p.y-dive.point.y-.99;
+      if(travel>=-.02 && travel<=-v.y*h){
+        v.y=-Math.max(0,travel)/h;
+        v.x=v.z=0;
+        contact=true;
+      }
+    }
     let fall = v.y,
       was = this.air;
     const previousStroke=this.traversalAnim?.strokePhase??0;
@@ -868,6 +894,15 @@ export class Adventure {
       if (this.traversal.mode === "ground") this.glide = false;
     } else this.traversal.observe(v, this.phys.grounded);
     this.air = !this.phys.grounded && !water;
+    if(contact && this.air && !this.swordBlocked() && Math.abs(p.y-dive.point.y-.99)<.022) {
+      dive.catchBlade();
+      v.y=-3.08;
+      this.haptic("land");
+      this.impact(5,45,48,0xffeda6,false,true);
+      spell(4);
+    }else if(dive.planted && this.air && dive.age>.32){
+      this.cancelSword();
+    }
     if (!this.air && !this.fly) {
       this.focus = 0.09;
       this.glide = false;
@@ -882,9 +917,12 @@ export class Adventure {
         if (!water && (!landingWet || p.y >= landingWet.surfaceY + .12) &&
             !this.swordBlocked() && this.action === "plunge" && fall < -3) {
           this.play("plungeLand", .62);
-          this.haptic("land");
-          this.impact(5, 45, 48, 0xffeda6, false, true);
-          spell(4);
+          if(dive.planted)this.fx.emit(p,0xbbeaff,12,2.1,true);
+          else {
+            this.haptic("land");
+            this.impact(5, 45, 48, 0xffeda6, false, true);
+            spell(4);
+          }
         } else this.cancelSword();
       } else if (was && fall < -3 && !water) {
         this.play(fall < -10 ? "hard" : "land", fall < -10 ? 0.54 : 0.34);
@@ -976,9 +1014,11 @@ export class Adventure {
     }
     this.motion.observe(h,this.phys.relative,this.yaw,this.anim,this.phys.grounded && !this.swim && !this.fly,v.y,fall);
     if(this.motion.spiral.active){
-      if(this.anim==="plunge" && this.air)
-        this.motion.spiral.sample(this.motion.age,h,this.plungeGap(),-v.y);
-      else this.motion.spiral.reset();
+      if(dive.planted) dive.settle(contact?0:h,this.air,this.motion.age);
+      else if(this.anim==="plunge" && this.air){
+        const gap=this.plungeGap();
+        dive.sample(this.motion.age,h,gap,-v.y,this.plantSite(gap));
+      } else dive.reset();
     }
     walker.value.copy(p);
   }

@@ -73,7 +73,7 @@ export class SwordMount {
     }
     // Limit only the rendered reach near scenery. No change to player movement.
     bone.scale.setScalar(1);
-    if (w > 0) {
+    if (w > 0 && !m.spiral.planted) {
       bone.getWorldPosition(this.origin);
       this.axis.copy(Y).applyQuaternion(bone.getWorldQuaternion(this.q));
       const max = phys.ray(this.origin, this.axis, 1.105);

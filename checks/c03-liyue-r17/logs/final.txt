@@ -1,0 +1,86 @@
+PASS stowed hip transform "hand1"
+PASS draw / palm binding [0.002,-0.046,-0.017]
+PASS return to hip ""
+PASS four beats / 24 taps / four resolves {"track":["slash1","slash2","slash3","slash4"],"contacts":[1,2,3,4]}
+PASS forward arcs, per-stage min Z [-1.827933802712863,-1.7377453610235918,-1.8594252858143214,-1.8823010934243847]
+PASS balance / shoulder / pivot / stance / bounded wrist {"shift":0.07721591534676381,"turn":0.7251447795142989,"pivot":3,"steps":0.8122201127762061,"twist":0.3761350578898467}
+PASS early inputs expire ""
+PASS 10 Hz sampling ""
+PASS hold draws and telegraphs without resolving ""
+PASS intentional ground release resolves exactly once ["heavy"]
+PASS cancelled hold never releases a strike ""
+PASS rising attack does not force descent ""
+PASS descending tap, visible sword below grip, real capsule floor and one recovery strike {"phases":["plungePrep","plunge","plungeLand"],"strikes":["plungeLand"],"tipBelow":-0.7087844459703376,"speed":21.653999999999996}
+PASS powered flight fixture is active before input ""
+PASS flight press immediately exits flight and starts the shared sword plunge ""
+PASS high blade strikes before landing, one hit per drop ""
+PASS descent flight 6m / 60Hz {"inverted":0,"turns":0,"lead":null,"low":0.23146438720023355,"plantFrames":0,"depth":0}
+PASS descent glide 11m / 60Hz {"inverted":0,"turns":0,"lead":null,"low":0.2549579615075288,"plantFrames":0,"depth":0}
+PASS descent glide 13m / 60Hz {"inverted":24,"turns":1,"lead":1.355508827582625,"low":0.1477155452103318,"plantFrames":14,"depth":0.10299938964844557}
+PASS descent flight 28m / 60Hz {"inverted":62,"turns":3,"lead":1.355508827582625,"low":0.31854531815955056,"plantFrames":14,"depth":0.10299938964844557}
+PASS descent glide 32m / 15Hz {"inverted":17,"turns":3,"lead":1.3566451542428126,"low":1.4852098948196755,"plantFrames":4,"depth":0.10299938964844557}
+PASS descent fall 35m / 10Hz {"inverted":12,"turns":4,"lead":1.36700102098915,"low":2.5363927243624005,"plantFrames":3,"depth":0.10299938964844557}
+PASS descent glide 96m / 60Hz {"inverted":189,"turns":10,"lead":1.355508827582625,"low":0.46032998612830056,"plantFrames":14,"depth":0.10299938964844557}
+PASS reset during inversion ""
+PASS spiral / slope {"planted":true}
+PASS spiral / lip {"planted":false}
+PASS wall climb gate rejects a sword tap ""
+PASS climbing conflict prevents wing plunge ""
+PASS swim gate rejects a sword tap ""
+PASS swimming conflict prevents wing plunge ""
+PASS carrier occupancy rejects sword without touching support ""
+PASS occupied carrier prevents wing plunge ""
+PASS supporting carrier prevents wing plunge ""
+PASS solid wall suppresses sword contact across rooms ""
+PASS different vertical floor is not hit ""
+PASS warp clears action ""
+PASS 25 ticks still a tap ""
+PASS 26 ticks a single charged release ""
+PASS early dodge cannot skip contact ""
+PASS late dodge cancels recovery ""
+PASS damage interrupts the charge ""
+PASS interruption recovers without queued hit ""
+PASS air hold cannot leak into grounded slash ""
+PASS repeated air taps, one real landing ["plungeLand"]
+PASS jump buffered on actual landing 5.839
+PASS wall tuck / capsule and centreline 21.432793764270528
+PASS grounded chain / ramp {"drift":0.00300216735393901,"worstBend":1.9559893452113077,"minToe":-0.0009194061906896422,"maxToe":0.22789712493226943,"lowPose":["slash4",0.3833333333333333,-1,0.6738262371070678]}
+PASS grounded chain / step {"drift":6.743495761743046e-7,"worstBend":1.784374698172366,"minToe":0.0010038453233960354,"maxToe":0.22145085669825448,"lowPose":["idle",0,-1,0.3241065793762064]}
+PASS grounded chain / wall {"drift":0,"worstBend":1.8291001484935752,"minToe":0.001003845322856023,"maxToe":0.2214508566990503,"lowPose":["idle",0,-1,0.3241065780916419]}
+PASS sword recovery / stop at one {"states":["slash1"],"wrist":0.38026314261734867}
+PASS sword recovery / stop at two {"states":["slash1","slash2"],"wrist":0.3674642850893458}
+PASS sword recovery / stop at three {"states":["slash1","slash2","slash3"],"wrist":0.38026314261734867}
+PASS sword recovery / queued links {"states":["slash1","slash2","slash3","slash4"],"wrist":0.38026314261734867}
+PASS sword recovery / late links {"states":["slash1","slash2","slash3","slash4"],"wrist":0.37491432256512996}
+PASS sword recovery / 15 Hz {"states":["slash1","slash2","slash3","slash4"],"wrist":0.3744068506991673}
+PASS sword recovery / 10 Hz {"states":["slash1","slash2","slash3","slash4"],"wrist":0.37439742918007424}
+PASS orbit / cut 1 {"yaw":0.65,"hp":981}
+PASS orbit / cut 2 {"yaw":0.65,"hp":957}
+PASS orbit / cut 3 {"yaw":0.65,"hp":928}
+PASS orbit / cut 4 {"yaw":0.65,"hp":894}
+PASS orbit / charged cut ""
+PASS orbit / plunge ""
+PASS explicit stick redirects attack ""
+PASS grounded Q does not spend cooldown ""
+PASS E to Q / delay 6 {"hp":912,"height":3.127503051757799,"enemy":3.115399999999994,"wrist":0.4462469759515593}
+PASS E to Q / delay 18 {"hp":912,"height":3.127503051757799,"enemy":3.115399999999994,"wrist":0.4462469759515593}
+PASS E to Q / delay 36 {"hp":912,"height":3.127503051757799,"enemy":3.115399999999994,"wrist":0.4462887153502927}
+PASS E to Q / delay 64 {"hp":912,"height":3.0909582519531114,"enemy":3.091616666666681,"wrist":0.4462930946109731}
+PASS jump to Q ""
+PASS interrupted launch has no delayed hit ""
+PASS orbit / wing plunge ""
+PASS reset mid-combo ""
+PASS five hits / rhythm {"reach":7.537069802649076,"peak":3.127503051757799,"tipLow":0.011505964472149799,"soleLow":0.001031696733946319,"hipLow":0.6042532917214567,"wrist":0.7189187787535503,"hp":759,"phases":["riser","chase","returnCut","wheelCut","plungePrep","plunge","plungeLand","idle"]}
+PASS immediate relaunch / rhythm ""
+PASS five hits / repeat launcher {"reach":7.537088814288308,"peak":3.127503051757799,"tipLow":0.011551390409408668,"soleLow":0.0010316892983723847,"hipLow":0.6042478322094429,"wrist":0.7189184748473932,"hp":759,"phases":["riser","chase","returnCut","wheelCut","plungePrep","plunge","plungeLand","idle"]}
+PASS immediate relaunch / repeat launcher ""
+PASS five hits / early {"reach":7.511365003858361,"peak":3.127503051757799,"tipLow":0.01156169796090012,"soleLow":0.0010316816081399338,"hipLow":0.604242297426539,"wrist":0.7189138045341051,"hp":759,"phases":["riser","chase","returnCut","wheelCut","plungePrep","plunge","plungeLand","idle"]}
+PASS immediate relaunch / early ""
+PASS five hits / 15 Hz {"reach":7.537069802649076,"peak":3.127503051757799,"tipLow":0.011922476388377845,"soleLow":0.0010268140545690585,"hipLow":0.600869928593574,"wrist":0.6354568644773533,"hp":759,"phases":["riser","chase","returnCut","wheelCut","plungePrep","plunge","plungeLand","idle"]}
+PASS immediate relaunch / 15 Hz ""
+PASS five hits / 10 Hz {"reach":7.511375997442294,"peak":3.127503051757799,"tipLow":0.037003078577981796,"soleLow":0.00104952533339997,"hipLow":0.6259466300133483,"wrist":0.49394484915032233,"hp":759,"phases":["riser","chase","returnCut","wheelCut","plungePrep","plunge","plungeLand","idle"]}
+PASS immediate relaunch / 10 Hz ""
+PASS manual finish from first chase "plunge"
+PASS clean early recovery ""
+PASS reset in pursuit ""
+PASS wall blocks launch hit and chase ""

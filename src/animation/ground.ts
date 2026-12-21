@@ -83,6 +83,10 @@ export class GroundPose {
     const combat = pose.weight > 0;
     const cutting = combat && (action.startsWith("slash") || action==="plungeLand");
     const steps = pose.steps;
+    if (m.spiral.planted && grounded) {
+      // Set the pelvis behind the planted point before the leg solve.
+      steps.advance=MathUtils.lerp(-.16+.07*m.spiral.pull,steps.advance,m.spiral.release);
+    }
     if (combat) rig.rotate("pelvis", 1, 0, pose.spin + pose.hip);
     const base = root.position,
       yaw = root.rotation.y + pose.spin;
