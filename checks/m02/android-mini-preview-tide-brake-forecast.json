@@ -1,0 +1,183 @@
+{
+  "scope": "Read-only timing observations; runtime mechanics, caps and assets unchanged. Not Android/GPU. Nested columns must not be added.",
+  "source": "8ae43c35dff1f7892139c4096bf613ee5a48edcb",
+  "assets": {
+    "files": 91,
+    "digest": "e5bd12e8b2afb1fa7b12a4b9452f07fb8f89a52d5e245d751b5b7ea30729fafb",
+    "seed": "2d47b7df58a8da21c3d312e69b5e324da50148d45b75805af7bc514b16da84de"
+  },
+  "browser": "Chromium 158.0.8127.0 SwiftShader; 850x470 mobile viewport, DPR .42; real trusted touch",
+  "statUnits": "pairs p50/p95; fields ending Ms in milliseconds; ms is rAF spacing",
+  "summ": {
+    "still": {
+      "n": 15,
+      "ms": [
+        283.3,
+        333.3
+      ],
+      "steps": [
+        6,
+        6
+      ],
+      "forecastN": [
+        6,
+        6
+      ],
+      "forecastMs": [
+        37.2,
+        43.5
+      ],
+      "travelN": [
+        0,
+        0
+      ],
+      "travelMs": [
+        0,
+        0
+      ],
+      "castN": [
+        18,
+        18
+      ],
+      "castMs": [
+        0.1,
+        0.3
+      ],
+      "overlapN": [
+        18,
+        18
+      ],
+      "overlapMs": [
+        0.1,
+        0.2
+      ],
+      "railMs": [
+        238.5,
+        258.7
+      ],
+      "simMs": [
+        239.3,
+        259.3
+      ]
+    },
+    "turn": {
+      "n": 32,
+      "ms": [
+        333.3,
+        416.7
+      ],
+      "steps": [
+        6,
+        6
+      ],
+      "forecastN": [
+        6,
+        6
+      ],
+      "forecastMs": [
+        41.1,
+        56
+      ],
+      "travelN": [
+        0,
+        0
+      ],
+      "travelMs": [
+        0,
+        0
+      ],
+      "castN": [
+        18,
+        18
+      ],
+      "castMs": [
+        0.1,
+        0.5
+      ],
+      "overlapN": [
+        18,
+        18
+      ],
+      "overlapMs": [
+        0.1,
+        0.3
+      ],
+      "railMs": [
+        260.4,
+        333.1
+      ],
+      "simMs": [
+        261.3,
+        335.4
+      ]
+    },
+    "depart": {
+      "n": 16,
+      "ms": [
+        383.3,
+        600
+      ],
+      "steps": [
+        6,
+        6
+      ],
+      "forecastN": [
+        6,
+        6
+      ],
+      "forecastMs": [
+        47.9,
+        103.7
+      ],
+      "travelN": [
+        0,
+        6
+      ],
+      "travelMs": [
+        0,
+        104.2
+      ],
+      "castN": [
+        18,
+        24
+      ],
+      "castMs": [
+        0.2,
+        0.4
+      ],
+      "overlapN": [
+        18,
+        24
+      ],
+      "overlapMs": [
+        0.1,
+        0.3
+      ],
+      "railMs": [
+        318.2,
+        582.6
+      ],
+      "simMs": [
+        319.1,
+        583.7
+      ]
+    }
+  },
+  "pose": {
+    "startRail": {
+      "s": 1.8,
+      "v": 0
+    },
+    "afterLookRail": {
+      "s": 1.8,
+      "v": 0
+    },
+    "depart": {
+      "s": 2.25383,
+      "v": 0.33523
+    }
+  },
+  "sha": "53a2dbe1a8eb90259bd88a8d217b522e7410251914961dd019359fcc9dfdc437",
+  "sourceInterpretation": "Minimum parked lookahead remains 1.25m when route distance permits. Wrapped castN/overlapN count only the single lower common body-query sites, not every shape cast or specific forecast-only attribution. Depart frames are mixed, including time on either side of input. Existing synthetic key unchanged; no broader route validation or optimized build.",
+  "decision": "HOLD: no behavioral or performance change. Distinguish probe dispatch/stream plus shaft proofs from lower physical body calls next."
+}
