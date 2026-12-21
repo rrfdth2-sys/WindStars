@@ -2,78 +2,124 @@ import { Quaternion, Vector3 } from "three";
 import type { Physics } from "../physics";
 import { ease, type Pose } from "./pose";
 import type { MotionSample } from "./motion";
+import type { PowerGrip } from "./powerGrip";
 
 const X = new Vector3(1, 0, 0),
   Y = new Vector3(0, 1, 0);
-// Turn the guard flat against the hip, clear of the resting hand.
+const socket = new Vector3(0.296, -0.002, -0.135);
 const stow = new Quaternion()
   .setFromAxisAngle(X, 1.83)
   .multiply(new Quaternion().setFromAxisAngle(Y, Math.PI / 2));
-const across = new Quaternion()
-  .setFromAxisAngle(Y, -0.45)
-  .multiply(new Quaternion().setFromAxisAngle(new Vector3(0, 0, 1), -1.55))
-  .multiply(new Quaternion().setFromAxisAngle(Y, 1.45));
 const grip = new Quaternion().setFromAxisAngle(X, -2.47);
 export const graspAxis = Y.clone().applyQuaternion(grip);
 const palm = new Vector3(0.002, -0.046, -0.017);
+const travel = 1.085 - 0.24 + 0.042;
+const chain = ["chest", "arm1", "fore1", "hand1"];
 
-// One skinned joint. The scabbard and hand are moving reference frames.
-// Recompute the local transform from the final sampled bones, even when paused.
 export class SwordMount {
   private a = new Quaternion();
   private b = new Quaternion();
   private q = new Quaternion();
   private guide = new Quaternion();
-  private aim = new Vector3();
   private v = new Vector3();
   private axis = new Vector3();
   private origin = new Vector3();
-  apply(rig: Pose, m: MotionSample, phys: Physics) {
+  private before = [
+    new Quaternion(),
+    new Quaternion(),
+    new Quaternion(),
+    new Quaternion(),
+  ];
+  apply(rig: Pose, m: MotionSample, phys: Physics, power: PowerGrip) {
     const bone = rig.get("blade"),
       hand = rig.get("hand1"),
       hip = rig.get("pelvis");
-    const w = ease(m.draw);
+    const carrier = rig.find("scabbard");
+    const w = m.draw;
+    bone.scale.setScalar(1);
+    carrier?.position.copy(socket);
+    carrier?.quaternion.identity();
+    if (!w) {
+      const turn = hand
+        .getWorldQuaternion(this.b)
+        .invert()
+        .multiply(hip.getWorldQuaternion(this.a));
+      bone.position.copy(
+        hand.worldToLocal(hip.localToWorld(this.v.copy(socket))),
+      );
+      bone.quaternion.copy(turn).multiply(stow);
+      return;
+    }
     if (w === 1) {
       bone.position.copy(palm);
       bone.quaternion.copy(grip);
+      power.finish(rig);
     } else {
-      const a = hip.getWorldQuaternion(this.a);
-      const inv = hand.getWorldQuaternion(this.b).invert();
-      hip.localToWorld(this.v.set(0.296, -0.002, -0.135));
-      hand.worldToLocal(this.v);
-      bone.position.copy(this.v).lerp(palm, w);
-      const turn = inv.multiply(a);
-      if (!w) {
-        bone.quaternion.copy(turn).multiply(stow);
-        bone.scale.setScalar(1);
-        return;
-      }
-      // Interpolate roll along a spherical quadratic through the hip guide.
-      this.guide.copy(turn).multiply(across);
-      bone.quaternion.copy(turn).multiply(stow);
-      // Blend the blade axis separately from its roll, so the guard's
-      // half turn cannot dip the tip toward the ground during the draw.
-      // Keep the guide dominant until the fingers have almost closed.
-      const aim = this.aim
+      // One reversible path, including a second press during the return.
+      // Catch the handle, slide straight until clear, THEN swing outboard.
+      const catchGrip = ease(w / 0.23),
+        slide = ease((w - 0.24) / 0.4);
+      const free = ease((w - 0.64) / 0.36);
+      if (free)
+        for (let i = 0; i < 4; i++)
+          this.before[i].copy(rig.get(chain[i]).quaternion);
+      rig.rotate(
+        "chest",
+        catchGrip,
+        -0.115 - 0.295 * slide,
+        0.04 + 0.15 * slide,
+        -0.05,
+      );
+      rig.rotate(
+        "arm1",
+        catchGrip,
+        -0.025 + 1.61 * slide,
+        -0.051 * slide,
+        0.13 + 0.055 * slide,
+      );
+      rig.rotate("fore1", catchGrip, 0.25 - 0.12 * slide);
+      rig.rotate("hand1", catchGrip, -0.23 + 0.17 * slide);
+      const tilt = this.q.setFromAxisAngle(X, 0.35 * slide);
+      const axis = this.axis
         .copy(Y)
-        .applyQuaternion(bone.quaternion)
-        .multiplyScalar((1 - w) ** 2)
-        .addScaledVector(
-          this.axis.copy(Y).applyQuaternion(this.guide),
-          4 * w * (1 - w),
-        )
-        .addScaledVector(graspAxis, w * w * w);
-      this.q.copy(this.guide).slerp(grip, w);
-      bone.quaternion.slerp(this.guide, w).slerp(this.q, w);
-      this.axis.copy(Y).applyQuaternion(bone.quaternion);
-      if (aim.lengthSq() > 1e-8)
-        bone.quaternion.premultiply(
-          this.q.setFromUnitVectors(this.axis, aim.normalize()),
+        .applyQuaternion(stow)
+        .applyQuaternion(tilt);
+      const pos = hip.worldToLocal(hand.localToWorld(this.v.copy(palm)));
+      pos.lerp(socket, 1 - catchGrip);
+      if (carrier) {
+        // Backdraw on the belt, in the pelvis frame. Freeze at the clear
+        // point until the tip has swung past the mouth.
+        const home = ease((w - 0.7) / 0.3);
+        carrier.position
+          .copy(pos)
+          .addScaledVector(axis, travel * slide)
+          .lerp(socket, home);
+        carrier.quaternion.copy(tilt).slerp(this.a.identity(), home);
+      }
+      if (free)
+        for (let i = 0; i < 4; i++) rig.orient(chain[i], free, this.before[i]);
+      const turn = hand
+        .getWorldQuaternion(this.b)
+        .invert()
+        .multiply(hip.getWorldQuaternion(this.a));
+      if (catchGrip === 1) bone.position.copy(palm);
+      else bone.position.copy(hand.worldToLocal(hip.localToWorld(pos)));
+      bone.quaternion.copy(turn).multiply(tilt).multiply(stow);
+      if (w < 0.8)
+        power.draw(
+          rig,
+          bone.quaternion,
+          catchGrip * (1 - ease((w - 0.64) / 0.16)),
         );
+      if (free) {
+        // Outside of the right arm, away from face and skirt.
+        this.guide.setFromAxisAngle(Y, 1.38).multiply(stow).premultiply(turn);
+        this.q.copy(this.guide).slerp(grip, free);
+        bone.quaternion.slerp(this.guide, free).slerp(this.q, free);
+        power.finish(rig);
+      } else return;
     }
-    // Limit only the rendered reach near scenery. No change to player movement.
-    bone.scale.setScalar(1);
-    if (w > 0 && !m.spiral.planted) {
+    if (!m.spiral.planted) {
       bone.getWorldPosition(this.origin);
       this.axis.copy(Y).applyQuaternion(bone.getWorldQuaternion(this.q));
       const max = phys.ray(this.origin, this.axis, 1.105);

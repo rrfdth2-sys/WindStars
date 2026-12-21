@@ -1,3 +1,4 @@
+import { PowerGrip } from "./animation/powerGrip";
 import { spiralPose } from "./animation/spiral";
 import { Expression, expressionPaint } from "./animation/expression";
 import { blinkClosure, eyelids } from "./animation/blink";
@@ -33,11 +34,13 @@ export class Character {
       fitKnee(helper, calf.position, calf.rotation.x);
   }
   private attacks = new ActionPose();
+  private powerGrip = new PowerGrip();
   private mount = new SwordMount();
   private pin = new V();
   private gripPoint = new V();
   private fingers?: T.Object3D[];
   private grip: {
+    left:boolean;
     joint: T.Object3D;
     rest: T.Vector3;
     closed: T.Vector3;
@@ -78,10 +81,11 @@ export class Character {
     scene.add(this.root);
     this.root.layers.set(1);
     const m = file.scene.getObjectByName("Liora") as T.SkinnedMesh;
-    this.bone("hand1").traverse((joint) => {
+    for(const s of sides)this.bone("hand"+s).traverse((joint) => {
       const { gripRotation, gripOffset } = joint.userData;
       if (!gripRotation) return;
       this.grip.push({
+        left:s<0,
         joint,
         rest: joint.position.clone(),
         closed: gripOffset
@@ -248,6 +252,7 @@ export class Character {
           0;
       this.water = new WaterPose();
       this.attacks = new ActionPose();
+      this.powerGrip = new PowerGrip();
       this.ground = new GroundPose();
       this.tail = new TailPose(this.pose);
       this.mix.stopAllAction();
@@ -516,13 +521,14 @@ export class Character {
     this.attacks.apply(this.pose);
     spiralPose(this.pose, dive);
     water.apply(this.pose);
+    this.powerGrip.apply(this.pose,action,sample,this.attacks.clearance);
     // Artist-authored local rotations keep all finger segment lengths fixed.
     // The thumb opposes the index last. The blade socket stays on the wrist.
-    for (const { joint, rest, closed, rotation } of this.grip) {
-      const amount = T.MathUtils.smoothstep(
+    for (const { joint, rest, closed, rotation, left } of this.grip) {
+      const amount = left?this.powerGrip.weight:T.MathUtils.smoothstep(
         sample.draw,
-        joint.name.startsWith("thumb") ? 0.56 : 0.37,
-        0.93,
+        joint.name.startsWith("thumb") ? 0.16 : 0.1,
+        0.25,
       );
       joint.quaternion.slerpQuaternions(this.neutral, rotation, amount);
       joint.position.lerpVectors(rest, closed, amount);
@@ -534,7 +540,7 @@ export class Character {
         joint.quaternion.setFromAxisAngle(graspAxis, -0.77 * open);
     }
     this.fitKnees();
-    this.mount.apply(this.pose, sample, phys);
+    this.mount.apply(this.pose, sample, phys,this.powerGrip);
     if(dive.planted){
       // Keep the contact fixed in world space while the body folds over the
       // grip. Only the visual pose pivots. The host still moves the capsule.

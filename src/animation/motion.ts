@@ -24,6 +24,8 @@ export class MotionSample {
   depth = 0;
   age = 0;
   draw = 0;
+  power = 0;
+  chargeTime = 0;
   private readyTime = 0;
   private aerialGuard = false;
   private lastAction = "";
@@ -88,7 +90,7 @@ export class MotionSample {
     );
     this.readyTime = wield ? 0.46 : free ? Math.max(0, this.readyTime - dt) : 0;
     this.draw = clamp(
-      this.draw + (this.readyTime > 0 ? dt / 0.1 : -dt / 0.32),
+      this.draw + (this.readyTime > 0 ? dt / (action==="charge"?.238:action==="slash1"?.145:.1) : -dt / .54),
       0,
       1,
     );

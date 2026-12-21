@@ -1204,13 +1204,15 @@ async function boot() {
     const swordButton = el("attack");
     const chargeReady = game.chargeProgress >= 1;
     const meter=el("charge-meter");
-    const label=game.chargeProgress>.16?(chargeReady?"松开释放":"蓄力"):game.feedback;
+    const stage=game.chargeStage;
+    const label=game.chargeProgress>.16?(stage===3?"星潮回天 · 松开释放":chargeReady?"松开释放":"蓄力"):game.feedback;
+    if(meter.dataset.stage!==String(stage))meter.dataset.stage=String(stage);
     if(meter.textContent!==label)meter.textContent=label;
     meter.hidden=!label||!!rail?.busy()||lens;
-    if(label)meter.style.setProperty("--charge",String(game.chargeProgress));
+    if(label)meter.style.setProperty("--charge",String(game.chargeFill));
     if (swordButton.classList.contains("sword-ready") !== chargeReady)
       swordButton.classList.toggle("sword-ready", chargeReady);
-    game.fx.traceBlade(hero.bone("blade"),game.anim,game.motion.age,paused?0:dt,game.motion.spiral,hero.root.position);
+    game.fx.traceBlade(hero.bone("blade"),game.anim,game.motion.age,paused?0:dt,game.motion.spiral,hero.root.position,game.motion.power);
     rail?.draw(acc/step);
     rail?.updateUI();
     game.fx.draw(paused ? 0 : dt, p, game.anim === "frost");

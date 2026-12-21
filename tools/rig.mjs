@@ -60,19 +60,19 @@ bone("tailTip", 0.494, 0.743, 0.565, "tailFan");
 // joint extras so model inspection, export and gameplay share one grip.
 const hands = new Map();
 const gripPitch = -2.47 + PI / 2;
-const hilt = new V(0.316, 0.804, -0.053);
+
 const mx = new V(1, 0, 0);
 const roll = new T.Quaternion().setFromAxisAngle(mx, gripPitch);
-const clasp = (x, along, across) =>
-  new V(x * 1.062, -across * 1.062, -along).applyQuaternion(roll).add(hilt);
 for (const s of [-1, 1]) {
+  const hilt = new V(s * 0.316, 0.804, -0.053);
+  const clasp = (x, along, across) =>
+    new V(s * x * 1.062, -across * 1.062, -along).applyQuaternion(roll).add(hilt);
   const hand = "hand" + s,
     palm = "palm" + s,
     knuckles = new V(s * 0.32, 0.78, -0.05);
   bone(palm, ...knuckles.toArray(), hand);
   const palmTarget = clasp(0.028, 0, 0.005);
-  if (s === 1)
-    nodes[palm].setExtras({
+  nodes[palm].setExtras({
       gripRotation: roll.toArray(),
       gripOffset: palmTarget.clone().sub(origins[hand]).toArray(),
     });
@@ -104,7 +104,7 @@ for (const s of [-1, 1]) {
           );
       }
       bone(key, ...origin.toArray(), parent);
-      if (s === 1) {
+      {
         const gripRotation = frame.clone().invert().multiply(target).toArray();
         const extra = { gripRotation };
         if (thumb && j === 0)
@@ -178,6 +178,8 @@ for (const s of [-1, 1]) {
 // the ankle transforms remain intact.
 for (const s of [-1, 1])
   bone("flex" + s, ...origins["calf" + s].toArray(), "thigh" + s);
+// Append after the existing joints. Slide the carrier on its own belt socket.
+bone("scabbard", 0.296, 0.938, -0.135, "pelvis");
 // The supplied front elevation is 802 px from sole (813) to horn (11).
 // Fit the original construction coordinates to those landmarks BEFORE
 // writing inverse bind matrices. The capsule and animation clock are unchanged.
@@ -2598,10 +2600,10 @@ function profile(rows, parent, transform, n = 12) {
 }
 profile(
   [
-    [-0.164, 0.001, 0.001, gold],
-    [-0.13, 0.036, 0.023, lightGold],
-    [-0.098, 0.021, 0.019, gold],
-    [-0.09, 0.016, 0.016, navy],
+    [-0.203, 0.001, 0.001, gold],
+    [-0.169, 0.036, 0.023, lightGold],
+    [-0.137, 0.021, 0.019, gold],
+    [-0.129, 0.016, 0.016, navy],
     [0.091, 0.016, 0.016, navy],
     [0.099, 0.025, 0.02, gold],
     [0.123, 0.027, 0.022, deep],
@@ -2613,8 +2615,8 @@ profile(
   "blade",
   grip,
 );
-for (let j = 0; j < 5; j++) {
-  const y = -0.08 + j * 0.037;
+for (let j = 0; j < 6; j++) {
+  const y = -0.119 + j * 0.037;
   profile(
     [
       [y, 0.0161, 0.0161, trim],
@@ -2717,9 +2719,8 @@ for (const s of [-1, 1]) {
     );
   }
   jewel("blade", ...bladePoint([0, 0.153, s * 0.027]), 0.047, 0.07, s);
-  jewel("blade", ...bladePoint([0, -0.128, s * 0.018]), 0.029, 0.036, s);
+  jewel("blade", ...bladePoint([0, -0.167, s * 0.018]), 0.029, 0.036, s);
 }
-// A narrow, open-sided carrier follows the original hip reference frame.
 const sheath = (v) =>
   v
     .applyAxisAngle(new V(0, 1, 0), Math.PI / 2)
@@ -2727,6 +2728,8 @@ const sheath = (v) =>
     .add(new V(0.296, 0.938, -0.135));
 profile(
   [
+    [0.264, 0.039, 0.021, navy],
+    [0.24, 0.039, 0.021, lightGold],
     [0.24, 0.046, 0.027, gold],
     [0.252, 0.048, 0.029, gold],
     [0.27, 0.046, 0.026, teal],
@@ -2737,9 +2740,20 @@ profile(
     [1.038, 0.02, 0.016, navy],
     [1.098, 0.001, 0.001, gold],
   ],
-  "pelvis",
+  "scabbard",
   sheath,
 );
+// A pair of piped leather hangers. The upper ends stay sewn to the
+// belt while the lower eyelets follow the sliding mouth of the sheath.
+for (const s of [-1,1]){
+  const belt=new V(.127,1.028,s*.049);
+  const eye=sheath(new V(0,.295+s*.039,-.024));
+  bead("scabbard",gold,...eye.toArray(),.013,.018,.018);
+  patch(12,1,(t,a)=>[
+    belt.clone().lerp(eye,t).add(new V(.003*cos(a),.003*cos(a),.012*sin(a))),
+    abs(sin(a))>.94?gold:navy,t?"scabbard":"pelvis"
+  ]);
+}
 if (!P.every(Number.isFinite) || !uv.every(Number.isFinite))
   throw Error("Nonfinite Liyue vertex");
 const geom = new T.BufferGeometry();

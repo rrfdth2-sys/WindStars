@@ -1,4 +1,4 @@
-import {beat,beats,aerialCuts,airBeat,pursuits,launchSpeed} from "./animation/beats";
+import {charges,beat,beats,aerialCuts,airBeat,pursuits,launchSpeed} from "./animation/beats";
 import { exteriors } from "./cartography/active";
 import { allowedStep,LEGACY_EDGE } from "./cartography/exterior";
 import { MotionSample } from "./animation/motion";
@@ -19,7 +19,7 @@ import type { HapticCue } from "./core/files";
 import { Traversal, defaultConfig, type Mode, type AnimationParams } from "./traversal";
 import { traversalInput } from "./traversal/host";
 const down=new V(0,-1,0);
-const chargeAt = 0.42;
+const chargeAt = charges[0].at;
 const swordAction = /^(?:slash[1-4]|riser|chase|returnCut|wheelCut|heavy|plunge(?:Prep|Land)?)$/;
 const slashRequest = (code: string) => code === "slash" || code === "heavy";
 type Valley = ReturnType<typeof valley>;
@@ -60,7 +60,7 @@ export class Adventure {
   action = "idle";
   left = 0;
   anim = "idle";
-  queue: { code: string; until: number }[] = [];
+  queue: { code: string; until: number; level?:number }[] = [];
   strike = 0;
   combo = 0;
   chain = 0;
@@ -79,6 +79,18 @@ export class Adventure {
     this.motion=new MotionSample(this.yaw);
   }
   private chargeGround = false;
+  get chargeStage() {
+    if (!this.chargeGround) return 0;
+    const t=this.hold+1e-8;
+    return t>=charges[2].at?3:t>=charges[1].at?2:t>=chargeAt?1:0;
+  }
+  get chargeFill() {
+    const stage=this.chargeStage;
+    if(stage===3)return 1;
+    if(!stage)return this.chargeProgress/3;
+    const start=charges[stage-1].at;
+    return (stage+(this.hold-start)/(charges[stage].at-start))/3;
+  }
   get chargeProgress() { return this.chargeGround && this.hold >= 0 ? clamp(this.hold / chargeAt) : 0; }
   shake = 0;
   burst = 0;
@@ -277,10 +289,11 @@ export class Adventure {
       }
       return;
     }
+    const level=this.chargeStage;
     if (code === "up") {
       if (this.hold < 0) return;
       if(this.chargeGround===this.air){this.cancelSwordInput();return;}
-      code = this.chargeProgress >= 1 ? "heavy" : "slash";
+      code = level ? "heavy" : "slash";
       this.hold = -1;
       this.chargeGround = false;
     }
@@ -289,7 +302,7 @@ export class Adventure {
       const b=beat(this.action);
       // Coalesce repeated early taps without retaining a stale press.
       if(b && this.left>b.duration-b.link+b.buffer)return;
-      if(this.queue.length<5)this.queue.push({code,until:this.time+(b?.buffer??.24)});
+      if(this.queue.length<5)this.queue.push({code,level,until:this.time+(b?.buffer??.24)});
       return;
     }
     if(code==="dodge"&&this.energy>.16){
@@ -396,7 +409,7 @@ export class Adventure {
       this.play("plunge",2.25);
     }else this.play("plungePrep",windup);
   }
-  handle(code: string, dir?:T.Vector3) {
+  handle(code: string, dir?:T.Vector3, level=1) {
     const p = this.p;
     if (this.courtSkills && (code === "E" || code === "Q")) return this.courtCut(code,dir);
     if(code==="slash" && this.courtSkills && this.air && (this.airIndex || this.action==="riser") &&
@@ -497,15 +510,17 @@ export class Adventure {
         return true;
       }
       const heavy=code==="heavy";
+      const cut=charges[(level||1)-1];
+      this.motion.power=heavy?level||1:0;
       this.combo = heavy ? 0 : this.chain > 0 ? (this.combo % 4) + 1 : 1;
       this.chain = heavy ? 0 : 1.02;
       this.play(
         heavy ? "heavy" : "slash" + this.combo,
-        heavy ? 0.79 : beats[this.combo-1].duration,
+        heavy ? cut.duration : beats[this.combo-1].duration,
       );
-      this.strike = heavy ? 0.39 : beats[this.combo-1].contact;
+      this.strike = heavy ? cut.contact : beats[this.combo-1].contact;
       this.faceSword(dir);
-      if(heavy)this.hint("银辉蓄力斩");
+      if(heavy)this.hint(cut.title);
     }
     return true;
   }
@@ -561,10 +576,10 @@ export class Adventure {
       }
     }
     this.phys.impulse(centerPoint, r, power);
-    if (!arc && sword) this.fx.bladeImpact(centerPoint,planted?this.motion.spiral.normal:undefined);
+    if (!arc && sword) this.fx.bladeImpact(centerPoint,planted?this.motion.spiral.normal:undefined,this.action==="heavy"?r:undefined);
     else if (!arc) this.fx.pulse(centerPoint, r, color);
     if (hit && sword) {
-      this.hint(planted?"坠剑 · 贯地":this.action==="riser"?"挑起 · 接追斩":airBeat(this.action)?["","追斩一式","追斩二式","回旋 · 下劈"][this.airIndex]:this.action==="heavy"?"蓄力命中":this.action==="plungeLand"?"落击命中":("命中 · "+this.combo));
+      this.hint(planted?"坠剑 · 贯地":this.action==="riser"?"挑起 · 接追斩":airBeat(this.action)?["","追斩一式","追斩二式","回旋 · 下劈"][this.airIndex]:this.action==="heavy"?charges[this.motion.power-1].title+" · 命中":this.action==="plungeLand"?"落击命中":("命中 · "+this.combo));
     }
     if (hit || !arc) this.shake = sword ? .055 : .14;
     if (hit) spell(8);
@@ -595,9 +610,10 @@ export class Adventure {
         this.toast("霜桥凝结 · 13 秒");
       }
     } else if (this.action === "heavy") {
-      spell(this.action==="heavy"?4:this.combo-1);
+      const level=this.motion.power||1,cut=charges[level-1];
+      spell(level===3?8:4);
       this.haptic("slash");
-      this.impact(5.1, 57, 62, 0xffe49a, true, true);
+      this.impact(cut.radius,cut.damage,cut.impulse,0xffe49a,level!==3,true);
     }
     else if (this.action.startsWith("slash")) {
       spell(this.action==="heavy"?4:this.combo-1);
@@ -704,7 +720,7 @@ export class Adventure {
     this.left -= h;
     this.burst -= h;
     this.shake = Math.max(0, this.shake - h);
-    const chargedBefore = this.chargeProgress >= 1;
+    const chargedBefore = this.chargeStage;
     if (this.hold >= 0) {
       this.hold = Math.min(2, this.hold + h);
       if (this.air===this.chargeGround) this.cancelSwordInput();
@@ -713,7 +729,10 @@ export class Adventure {
     if ((this.hold >= 0 || swordAction.test(this.action) && this.left > 0) &&
         (this.swordBlocked() || /^plunge/.test(this.action) && contactWater &&
           p.y <= contactWater.surfaceY + .12)) this.cancelSword();
-    if (!chargedBefore && this.chargeProgress >= 1) this.haptic("ready");
+    if (this.chargeStage>chargedBefore) {
+      this.haptic("ready");
+      spell(this.chargeStage);
+    }
     if(this.action==="wheelCut" && this.canLinkAir && this.air && !this.swordBlocked() && this.minimumPlungeClearance()){
       this.dropCut();
     }
@@ -733,7 +752,7 @@ export class Adventure {
       else this.aim(yaw);
     }
     const request = this.queue[0];
-    if (request && (request.until < this.time || (this.swim && up && run && request.code === "jump") || this.handle(request.code,dir)) && this.queue[0] === request)
+    if (request && (request.until < this.time || (this.swim && up && run && request.code === "jump") || this.handle(request.code,dir,request.level)) && this.queue[0] === request)
       this.queue.shift();
     if (this.strike > 0 && (this.strike -= h) <= 0) this.resolve();
     const aerial = this.left>0 ? airBeat(this.action) : undefined;
@@ -1012,6 +1031,7 @@ export class Adventure {
       this.fx.emit(at, 0xb5f5ff, 5, 1.15);
       splash(.22);
     }
+    this.motion.chargeTime=this.chargeGround?Math.max(0,this.hold):0;
     this.motion.observe(h,this.phys.relative,this.yaw,this.anim,this.phys.grounded && !this.swim && !this.fly,v.y,fall);
     if(this.motion.spiral.active){
       if(dive.planted) dive.settle(contact?0:h,this.air,this.motion.age);

@@ -719,3 +719,7 @@ or an Android benchmark. Old-map B24 geometry and storage untouched.
 ## C03 璃月 R17 · 剑先触地与剑光
 - 接续 b4ad283，Web 0.4.0 演武场体验构建 f08bdbfb7216659c。高空先用实体支撑面与胶囊位移验证剑尖接触，单次判定后人物绕握柄翻身，落脚、屈膝压剑、拔剑。新增渐细剑光和贴地冲击波。低空及无可用插剑面的台边保留原有落击。
 - [实景对比、测量、代码入口和复验命令](checks/c03-liyue-r17/README.md)。平地剑尖早于双脚 14 个物理步，86 项回归与 Web 触屏演武场、普通探索飞行回归通过。未测 Android 真机、手柄和完整交通地图，未签发 APK。恢复入口为 src/animation/spiral.ts、src/game.ts 的 plantSite 与 src/animation/swordLight.ts。
+
+## C03 璃月 R18 · 双手蓄力与出入鞘
+- 接续 46ca933，演武场 Web 0.4.0 构建 5181df61fcce4885。剑尖离鞘后再转腕，普攻第三、四段由左手接握。地面长按 0.42、1.00、1.65 秒进段，满蓄松开释放星潮回天。
+- [同帧对照、握剑近景、测试记录与恢复命令](checks/c03-liyue-r18/README.md)。100 项剑术检查通过。Web 触屏模拟验证三段提示、一次命中和归鞘。待测 Android 手感与墙边极端姿势，未签发 APK。

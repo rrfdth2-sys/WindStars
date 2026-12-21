@@ -19,6 +19,7 @@ export class Pose {
     this.ankleHeight = this.base.y + this.get("thigh1").position.y
       + this.get("calf1").position.y + this.get("foot1").position.y;
   }
+  find(name:string){ return this.bones.get(name); }
   get(name: string) {
     const joint = this.bones.get(name);
     if (!joint) throw Error("Missing Liora joint " + name);

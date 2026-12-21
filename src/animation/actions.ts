@@ -1,3 +1,4 @@
+import {charges} from "./beats";
 import { SwordSteps } from "./swordSteps";
 import { graspAxis } from "./sword";
 import type {Physics} from "../physics";
@@ -88,12 +89,23 @@ const tracks:Record<string,Key[]>={
  [.248,.06,.13,-.34,.014,-.01,1.41,.13,.26,.16,-.82,.08,-.06],
  [.337,.43,.62,-.14,.02,-.04,1.72,.66,.28,.31,-.91,1.93,.74],
  at(.54,high)],
- charge:[ready,at(.22,wind),[.44,-.44,-.55,-.22,.165,.065,1.16,-.65,.5,1.0,.7,-1.52,.48],
-  [.74,-.42,-.55,-.23,.178,.067,1.14,-.62,.48,.97,.7,-1.50,.49]],
+ charge:[ready,at(.29,wind),
+  [.42,-.19,-.22,-.14,.087,.027,1.16,-.65,.5,1,.7,-1.52,.48],
+  [.68,-.29,-.34,-.22,.149,.053,1.16,-.65,.5,1,.7,-1.52,.48],
+  [1,-.49,-.53,-.23,.177,.071,1.16,-.65,.5,1,.7,-1.52,.48],
+  [1.27,-.36,-.45,-.09,.12,.047,1.16,-.65,.5,1,.7,-1.52,.48],
+  [1.65,-.38,-.31,.053,.218,.063,1.16,-.65,.5,1,.7,-1.52,.48]],
  heavy:[[0,-.42,-.55,-.23,.172,.067,1.14,-.62,.48,.97,.7,-1.50,.49],
   at(.12,high), [.29,-.31,-.39,-.18,.147,.055,1.51,-.47,.36,.52,.5,-1.74,.37],
   [.39,.14,.38,-.32,.183,-.059,1.52,.35,.15,.2,-.54,.21,.12],
   at(.53,across),at(.79,ready)],
+ heavy2:[wind,at(.13,high),[.32,.08,.05,-.36,.147,-.026,1.43,.17,.19,.31,-.8,.2,-.06],
+  at(.46,cleave),at(.62,across),at(.88,ready)],
+ heavy3:[high,[.14,-.49,-.58,-.14,.216,.063,1.83,-.49,.29,.54,.63,-1.2,.35],
+  [.31,-.24,-.49,-.27,.15,.024,1.57,-.44,.28,.51,.6,-1.11,.43],
+  [.48,.05,.06,-.16,.077,-.018,1.53,.04,.16,.21,-.45,.05,.15],
+  [.63,.42,.48,-.34,.214,-.057,1.31,.59,.13,.36,-.85,1.6,.18],
+  at(.82,inside),at(1.12,ready)],
  // Wind over the crown, release from the hip through the shoulder and
  // extend down the blade. Contact is driven by Adventure, not these keys.
  plungePrep:[ready,
@@ -196,6 +208,7 @@ export class ActionPose{
  private roll=new Quaternion();
  private axis=new Vector3();
  private close=0;
+ get clearance(){return this.close;}
  weight=0; spin=0; hip=0; sink=0; shift=0; step=0; pivot=0;
  update(m:MotionSample,action:string,dt:number,root:import("three").Group,phys:Physics){
   const t=m.age;
@@ -207,17 +220,21 @@ export class ActionPose{
   const close=ease((1.15-reach)/.48);
   this.close=Math.max(close,MathUtils.damp(this.close,close,18,dt));
   this.steps.update(action,t,1-this.close,dt);
-  const sampled=this.sample(action,t,dt);
-  const u=1-Math.exp(-dt*(sampled?48:12));
+  const heavy=action==="heavy",hold=action==="charge";
+  const level=m.power||1;
+  const sampled=this.sample(heavy&&level>1?"heavy"+level:action,hold?m.chargeTime:t,dt);
+  const u=1-Math.exp(-dt*(heavy&&t<.125?12:sampled?48:12));
   for(let i=1;i<ready.length;i++)this.value[i]=MathUtils.lerp(this.value[i],this.next[i],u);
   this.weight=ease(m.draw);
-  const turn=action==="slash4"?ease((t-.052)/.332):action==="wheelCut"?ease((t-.013)/.248):0;
+  const turn=heavy&&level===3?ease((t-.063)/.443):action==="slash4"?ease((t-.052)/.332):action==="wheelCut"?ease((t-.013)/.248):0;
   this.spin=turn*PI*2;
   this.pivot=Math.sin(PI*turn);
   this.hip=this.value[1]*this.weight;
   this.sink=this.value[4]*this.weight;
   this.shift=this.value[5]*this.weight;
-  this.step=action==="riser"?this.weight*ease(t/.132):action==="heavy"?this.weight*Math.sin(PI*clamp(t/tracks.heavy.at(-1)![0])):0;
+  this.step=action==="riser"?this.weight*ease(t/.132):
+    hold?this.weight*(.48+.75*ease((m.chargeTime-.31)/1.3)):
+    heavy?this.weight*(.42+.27*level+.48*ease(t/.34))*(1-ease((t/charges[level-1].duration-.6)/.4)):0;
  }
  apply(r:Pose){
   const w=this.weight;

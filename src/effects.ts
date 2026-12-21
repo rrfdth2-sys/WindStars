@@ -1,5 +1,5 @@
 import {edgeLight,swordRipple} from "./animation/swordLight";
-import { beat,airBeat } from "./animation/beats";
+import { charges,beat,airBeat } from "./animation/beats";
 import * as T from "three";
 import { group, mesh, glow, V } from "./art";
 import { PI, cos, sin, clamp } from "./land";
@@ -36,6 +36,36 @@ export class Effects {
   private top=new V();
   private count=0;
   private prior="";
+  // Three strands of faceted light climb the actual blade. One draw call
+  // only while charging, no particle allocations or extra point lights.
+  private gathering = new T.InstancedMesh(
+    new T.OctahedronGeometry(1),
+    new T.MeshBasicMaterial({transparent:true,depthWrite:false}), 36);
+  private chargeLight(bone:T.Object3D,name:string,t:number,power:number){
+    const holding=name==="charge",release=name==="heavy"&&t<.22;
+    const light=this.gathering;
+    light.visible=(holding&&t>.215)||release;
+    if(!light.visible)return;
+    const phase=holding?t+.12:charges[(power||1)-1].at+t;
+    const count=phase>=charges[2].at?36:phase>=charges[1].at?24:12;
+    light.material.opacity=holding?clamp((t-.215)*10):1-t/.22;
+    bone.updateWorldMatrix(true,false);
+    light.matrix.copy(bone.matrixWorld);
+    light.matrixWorldNeedsUpdate=true;
+    light.count=count;
+    const m=this.mote;
+    for(let i=0;i<count;i++){
+      const u=(t*1.6+i/12)%1;
+      const a=2*PI*(u*.86+t*.43+Math.floor(i/12)/3);
+      const r=(.042+.09*(1-u))*(release?1+5*t:1);
+      m.position.set(r*cos(a),.22+.84*u,r*sin(a));
+      m.rotation.set(.45*cos(a),0,.45*sin(a));
+      m.scale.set(.015,.048,.015).multiplyScalar(.28+.8*sin(u*PI));
+      m.updateMatrix();
+      light.setMatrixAt(i,m.matrix);
+    }
+    light.instanceMatrix.needsUpdate=true;
+  }
   swing = new T.Mesh(
     new T.BufferGeometry(),
     edgeLight(),
@@ -53,7 +83,11 @@ export class Effects {
     this.swing.layers.set(1);
     this.swing.frustumCulled=false;
     this.pool.frustumCulled = false;
-    scene.add(this.pool, this.wave, this.light, this.rune, this.swing,this.ripple);
+    const light=this.gathering;
+    light.frustumCulled=light.matrixAutoUpdate=light.visible=false;
+    light.layers.set(1);
+    for(let i=0;i<36;i++)light.setColorAt(i,new T.Color([0x8bffff,0xffc360,0xfff6c5][Math.floor(i/12)]));
+    scene.add(light,this.pool, this.wave, this.light, this.rune, this.swing,this.ripple);
     this.wave.rotation.x = -PI / 2;
     const mat = new T.MeshBasicMaterial({ color: 0x91faff });
     for (let r of [1, 3.6, 3.89])
@@ -98,10 +132,10 @@ export class Effects {
     }
     if (this.pool.instanceColor) this.pool.instanceColor.needsUpdate = true;
   }
-  bladeImpact(p:T.Vector3,normal?:T.Vector3){
+  bladeImpact(p:T.Vector3,normal?:T.Vector3,radius=3.2){
     this.flash=true;
     this.age=0;
-    this.size=3.2;
+    this.size=radius;
     this.wave.position.copy(p);
     this.ripple.position.copy(p);
     this.ripple.position.y+=.042;
@@ -160,12 +194,13 @@ export class Effects {
     c.needsUpdate=geo.attributes.position.needsUpdate=true;
     geo.setDrawRange(0,48*6);
   }
-  traceBlade(bone:T.Object3D,name:string,t:number,dt:number,spiral?:{active:boolean,invert:number,planted?:boolean},root?:T.Vector3){
+  traceBlade(bone:T.Object3D,name:string,t:number,dt:number,spiral?:{active:boolean,invert:number,planted?:boolean},root?:T.Vector3,power=1){
     if(!dt)return;
+    this.chargeLight(bone,name,t,power);
     if (spiral?.active && root) return this.spiralTrace(bone,root,spiral.planted?0:spiral.invert);
     const aerial = airBeat(name);
     const skill=name==="heavy" || !!aerial;
-    const center=aerial?.contact ?? (skill?.39:(beat(name)?.contact??0));
+    const center=aerial?.contact ?? (skill?charges[(power||1)-1].contact:(beat(name)?.contact??0));
     const active=name==="plungePrep" ? t>.085 : name==="plunge" ? t<.34 :
       (skill || name.startsWith("slash")) && Math.abs(t-center)<(skill?.165:.158);
     const continuous=name==="plunge" && this.prior==="plungePrep";

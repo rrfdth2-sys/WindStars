@@ -91,6 +91,7 @@ await withBrowser(async (page) => {
       if(g.action.startsWith("slash"))contacts.push(g.combo);
       impact(...args);
     };
+    const powerCuts=new Set();
     let shift=0,turn=0,pivot=0,steps=0,twist=0;
     for(let t=0;t<168;t++){
       if([0,23,48,75].includes(t))for(let j=0;j<6;j++)tap();
@@ -99,6 +100,12 @@ await withBrowser(async (page) => {
        if(!g.anim.startsWith("slash"))return;
        if(track.at(-1)!==g.anim)track.push(g.anim);
        if(g.motion.draw===1){
+        if((g.anim==="slash3"&&g.motion.age>.13&&g.motion.age<.34)||
+            (g.anim==="slash4"&&g.motion.age>.17&&g.motion.age<.515)){
+          const drift=pos(hero.bone("hand-1"),-.002,-.046,-.017).distanceTo(pos(b,0,-.088));
+          if(!(drift<.004))throw Error(g.anim+" support hand drift "+drift);
+          powerCuts.add(g.anim);
+        }
         shift=Math.max(shift,Math.abs(hero.bone("pelvis").position.x));
         turn=Math.max(turn,Math.abs(hero.bone("chest").rotation.y));
         steps=Math.max(steps,Math.abs(pos(hero.bone("foot1")).z-pos(hero.bone("foot-1")).z));
@@ -109,6 +116,7 @@ await withBrowser(async (page) => {
        }
       });
     }
+    await check(powerCuts.size===2,"support hand on overhead cut and finisher");
     await check(track.join()==="slash1,slash2,slash3,slash4"&&contacts.join()==="1,2,3,4","four beats / 24 taps / four resolves",{track,contacts});
     await check(front.length===4&&front.every(z=>z<-1.05),"forward arcs, per-stage min Z",front);
     await check(shift>.035&&turn>.3&&pivot>1&&steps>.16&&twist<1.08,"balance / shoulder / pivot / stance / bounded wrist",{shift,turn,pivot,steps,twist});
@@ -118,11 +126,45 @@ await withBrowser(async (page) => {
     reset();
     const strikes=[];
     const observed=g.impact.bind(g);
-    g.impact=(...args)=>{ if(/^(heavy|plunge|plungeLand|slash1)$/.test(g.action)) strikes.push(g.action); observed(...args); };
+    const recordStrike=g.impact=(...args)=>{ if(/^(heavy|plunge|plungeLand|slash1)$/.test(g.action)) strikes.push(g.action); observed(...args); };
     g.press("down"); run(32);
     await check(g.anim==="charge" && g.chargeProgress===1 && strikes.length===0, "hold draws and telegraphs without resolving");
     g.press("up"); run(55);
     await check(strikes.join()==="heavy", "intentional ground release resolves exactly once", strikes);
+    // Each row traverses the actual hand skeleton, hit callback and sheath.
+    for(const [ticks,level,damage] of [[26,1,57],[59,1,57],[60,2,82],[98,2,82],[99,3,126],[185,3,126]]){
+      reset();
+      const hits=[];
+      let radial=0,drift=0,enter=0,exit=0,peak=0;
+      const sheath=hero.bone("scabbard"),left=hero.bone("hand-1");
+      const point=(p)=>sheath.worldToLocal(p.clone()).applyAxisAngle(new V(1,0,0),-1.83);
+      g.impact=(...args)=>{ hits.push(args);observed(...args); };
+      const measure=({base,tip})=>{
+        const w=g.motion.draw;
+        if(w>0&&w<=.64){
+          const a=point(base),z=point(tip);
+          if(z.y>.24&&z.y<1.08){
+            if(g.anim==="charge")exit++;else enter++;
+          }
+          radial=Math.max(radial,Math.hypot(a.x,a.z),Math.hypot(z.x,z.z));
+        }
+        if(g.anim==="charge"&&g.chargeStage||g.anim==="heavy"&&g.motion.age<=[0,.52,.48,.78][level]){
+          drift=Math.max(drift,pos(left,-.002,-.046,-.017).distanceTo(pos(b,0,-.088)));
+          peak=Math.max(peak,...[left,h].map(j=>2*Math.acos(Math.min(1,Math.abs(j.quaternion.w)))));
+        }
+      };
+      g.press("down");
+      run(ticks,zero,1,measure);
+      await check(!hits.length&&g.chargeStage===level,"held without auto-release "+ticks);
+      g.press("up");g.press("up");
+      run(145,zero,1,measure);
+      const ok=hits.length===1&&hits[0][1]===damage&&hits[0][4]===(level!==3);
+      await check(ok&&!g.motion.draw&&enter>3&&exit>2&&radial<1e-5&&drift<.004&&peak<.85,
+        "two hands / clear tip / single hit "+ticks,{level,hits,enter,exit,radial,drift,peak});
+    }
+    g.impact=recordStrike;
+    strikes.length=0;reset();g.press("down");run(118);g.press("attackCancel");g.press("up");run(90);
+    await check(!g.motion.draw&&!strikes.length&&!g.queue.length,"full charge cancel and recovery");
     strikes.length=0; reset();g.press("down");run(33);g.press("attackCancel");g.press("up");run(64);
     await check(strikes.length===0&&!g.queue.length&&g.hold<0,"cancelled hold never releases a strike");
     g.press("jump");run(11);tap();run(7);

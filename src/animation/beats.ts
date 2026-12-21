@@ -1,5 +1,11 @@
 // Seconds on Adventure's fixed clock. Contact, dodge and link are distinct.
 // Only the last input window can carry a tap into the next beat.
+// Level is latched on release, including when a buffered release has to wait.
+export const charges = [
+  { at: .42, duration: .79, contact: .39, damage: 57, radius: 5.1, impulse: 62, title: "银辉斩" },
+  { at: 1, duration: .88, contact: .34, damage: 82, radius: 5.7, impulse: 75, title: "破浪斩" },
+  { at: 1.65, duration: 1.12, contact: .48, damage: 126, radius: 6.6, impulse: 96, title: "星潮回天" },
+] as const;
 export const beats = [
   { duration: 0.46, contact: 0.217, dodge: 0.283, link: 0.333, buffer: 0.225 },
   { duration: 0.5, contact: 0.217, dodge: 0.3, link: 0.367, buffer: 0.233 },
