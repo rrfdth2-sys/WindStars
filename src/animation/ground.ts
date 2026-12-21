@@ -78,7 +78,7 @@ export class GroundPose {
       action,
     );
     const active =
-      (ordinary || /^(slash[1-4]|heavy|charge|plungeLand)$/.test(action)) &&
+      (ordinary || /^(slash[1-4]|riser|heavy|charge|plungeLand)$/.test(action)) &&
       grounded;
     const combat = pose.weight > 0;
     const cutting = combat && action.startsWith("slash");
@@ -129,7 +129,8 @@ export class GroundPose {
       0.49,
     );
     const bank = clamp(m.turn * 0.054 * speed, -0.24, 0.24);
-    const air = !grounded && /^(jump|air|fall)$/.test(action) && !m.crest;
+    const aerialCut = action==="riser" || action==="chase";
+    const air = !grounded && (aerialCut || /^(jump|air|fall)$/.test(action)) && !m.crest;
     const gait = ordinary && !combat && grounded;
     this.stride = gait ? move : 0;
     this.airborne = MathUtils.damp(this.airborne, +air, air ? 16 : 12, dt);
@@ -220,6 +221,20 @@ export class GroundPose {
           1,
           0.37 + (0.45 - 0.22 * side) * ascent + 0.14 * reach,
         );
+      }
+      if (aerialCut) {
+        // Push off the rear foot, tuck the leading knee. Scissor through
+        // the diagonal chase, then reach for the actual floor on descent.
+        const rising = action==="riser";
+        const drive = rising ? ease((m.age-.18)/.16) : 1-2*ease((m.age-.065)/.23);
+        const weight = (1-reach) * (rising ? 1 : 1-ease((m.age-.35)/.17));
+        rig.rotate("pelvis", pose.weight, 0, pose.hip);
+        for(const s of sides){
+          const lead=s*drive;
+          rig.rotate("thigh"+s,weight,.48+.73*lead,0,s*.14);
+          rig.rotate("calf"+s,weight,-1.02-.43*lead);
+          rig.rotate("foot"+s,weight,-.4+.28*lead);
+        }
       }
       this.transition(rig, dt, true, false);
     } else if (!active) {

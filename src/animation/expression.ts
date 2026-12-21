@@ -41,7 +41,7 @@ export class Expression {
     this.rest = idle ? (this.rest + dt) % 12 : 0;
     const r = this.rest;
     const alert =
-      /^(charge|slash[1-4]|heavy|plunge|plungeLand|plungePrep|dodge|hit)$/.test(
+      /^(charge|slash[1-4]|riser|chase|heavy|plunge|plungeLand|plungePrep|dodge|hit)$/.test(
         action,
       );
     const air = action === "jump" || action === "air";

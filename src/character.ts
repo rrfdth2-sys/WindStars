@@ -255,7 +255,7 @@ export class Character {
     }
     this.poseState = action;
     let a = this.clips.get(
-      action === "plungePrep"
+      action === "riser" || action === "chase" ? "air" : action === "plungePrep"
         ? "air"
         : action === "plungeLand"
           ? "hard"

@@ -1,4 +1,4 @@
-import {beat,beats} from "./animation/beats";
+import {beat,beats,aerialCuts} from "./animation/beats";
 import { exteriors } from "./cartography/active";
 import { allowedStep,LEGACY_EDGE } from "./cartography/exterior";
 import { MotionSample } from "./animation/motion";
@@ -20,7 +20,7 @@ import { Traversal, defaultConfig, type Mode, type AnimationParams } from "./tra
 import { traversalInput } from "./traversal/host";
 const down=new V(0,-1,0);
 const chargeAt = 0.42;
-const swordAction = /^(?:slash[1-4]|heavy|plunge(?:Prep|Land)?)$/;
+const swordAction = /^(?:slash[1-4]|riser|chase|heavy|plunge(?:Prep|Land)?)$/;
 const slashRequest = (code: string) => code === "slash" || code === "heavy";
 type Valley = ReturnType<typeof valley>;
 type Foe = {
@@ -31,9 +31,11 @@ type Foe = {
   delay: number;
   metal: boolean;
   practice?: boolean;
+  vertical?: number;
 };
 export class Adventure {
   motion = new MotionSample();
+  courtSkills = false;
   p = new V();
   // Host owns abilities, energy, controls and the single Rapier world.
   traversal = new Traversal({...defaultConfig,characterHeight:1.72,flight:{...defaultConfig.flight,speed:17,boostSpeed:17,verticalSpeed:11,diveSpeed:17,accelTau:0.24,maxAccel:46},swim:{...defaultConfig.swim,diveAccel:24,floatSubmersion:0.37,enterAt:0.23,exitAt:0.15,speed:3.54,boostSpeed:3.54}});
@@ -156,6 +158,7 @@ export class Adventure {
     this.p.set(x, y + 0.058, z);
     this.prev.copy(this.p);
     this.yaw = yaw;
+    this.aim(-yaw);
     this.phys.warp(this.p);
     this.traversal.reset(); this.traversalAnim = undefined; this.liftGlide = false;
     this.v.setScalar(0);
@@ -200,7 +203,7 @@ export class Adventure {
   private startWingPlunge() {
     const water = pool(this.p, this.time);
     if (this.swordUnsafe(true) || water && this.p.y <= water.surfaceY + .12 ||
-        this.left > .115 && /slash|frost|dodge|heavy|plunge|hit|wind/.test(this.action) ||
+        this.left > .115 && /slash|riser|chase|frost|dodge|heavy|plunge|hit|wind/.test(this.action) ||
         !this.minimumPlungeClearance()) return;
     this.cancelSword();
     if (this.fly) this.endFlight();
@@ -212,7 +215,7 @@ export class Adventure {
     this.v.x *= .25;
     this.v.z *= .25;
     this.v.y = Math.min(this.v.y, -15.5);
-    this.yaw = Math.atan2(-this.look.x, -this.look.z);
+    this.faceSword();
     // The ordinary jump plunge keeps its existing short wind-up and timer.
     // Flight can start much higher; keep the pose until the real landing, with a bounded timeout.
     this.wingPlunge = true;
@@ -266,6 +269,8 @@ export class Adventure {
       if(!this.queue.some(r=>r.code==="dodge"))this.queue.unshift({code,until:this.time+.11});
       return;
     }
+    if (this.courtSkills && (code==="E" || code==="Q") &&
+        (this.cd[code]>0 || this.queue.some(r=>r.code===code))) return;
     if (this.queue.length < 5)
       this.queue.push({ code, until: this.time + 0.34 });
   }
@@ -304,8 +309,42 @@ export class Adventure {
     const col = this.swim && pool(this.p, this.time);
     return !!col && (!!depthRegion(this.p) || col.surfaceY - this.p.y > 1.02);
   }
-  handle(code: string) {
+  // Orbit belongs to the camera. Only a deliberate movement vector can
+  // redirect a cut, and the hit cone must agree with the body at commit.
+  private faceSword(dir?: T.Vector3) {
+    if (dir && dir.lengthSq() > .03) this.yaw = Math.atan2(-dir.x, -dir.z);
+    this.aim(-this.yaw);
+  }
+  get canChase() {
+    return this.courtSkills && this.air && !this.glide && !this.swordBlocked()
+      && this.cd.Q <= 0 && (this.left <= 0 || this.action === "jump" ||
+        (this.action === "riser" && this.left <= aerialCuts.riser.duration - .28))
+      && this.minimumPlungeClearance();
+  }
+  private courtCut(code:"E"|"Q", dir?:T.Vector3) {
+    if(this.cd[code]>0 || this.swordBlocked() || this.glide) return true;
+    const chase = code==="Q";
+    if(chase && !this.canChase){
+      // Keep one short early follow-up while the ascending blade clears.
+      if(this.left>0 && this.action==="riser") return false;
+      if(!this.air)this.hint("先上挑或跳起");
+      return true;
+    }
+    if(!chase && this.air){this.hint("落地后上挑");return true;}
+    if(!chase && this.left>.115 && (swordAction.test(this.action)||/^(hit|dodge)$/.test(this.action)))return false;
+    const name=chase?"chase":"riser", spec=aerialCuts[name];
+    this.cancelSwordInput();
+    this.chain=this.combo=this.burst=0;
+    this.faceSword(dir);
+    this.play(name,spec.duration);
+    this.strike=spec.contact;
+    this.cd[code]=spec.cooldown;
+    this.hint(chase?"凌空追斩":"踏风上挑");
+    return true;
+  }
+  handle(code: string, dir?:T.Vector3) {
     const p = this.p;
+    if (this.courtSkills && (code === "E" || code === "Q")) return this.courtCut(code,dir);
     if (code === "F") {
       this.interact();
       return true;
@@ -334,7 +373,7 @@ export class Adventure {
     const b=beat(this.action);
     if(b&&this.left>0&&(code==="dodge"||slashRequest(code))){
       if(this.left>b.duration-(code==="dodge"?b.dodge:b.link))return false;
-    }else if(this.left>.115&&/slash|frost|dodge|heavy|plunge|hit|wind/.test(this.action))return false;
+    }else if(this.left>.115&&/slash|riser|chase|frost|dodge|heavy|plunge|hit|wind/.test(this.action))return false;
     if (code === "E" && this.cd.E <= 0) {
       this.cancelSword();
       this.cd.E = 5;
@@ -395,7 +434,7 @@ export class Adventure {
         if (code === "heavy" || this.v.y > -.75 || this.glide ||
             !this.minimumPlungeClearance()) return true;
         this.combo = this.chain = this.strike = 0;
-        this.yaw = Math.atan2(-this.look.x, -this.look.z);
+        this.faceSword(dir);
         this.play("plungePrep", .12);
         return true;
       }
@@ -407,7 +446,7 @@ export class Adventure {
         heavy ? 0.79 : beats[this.combo-1].duration,
       );
       this.strike = heavy ? 0.39 : beats[this.combo-1].contact;
-      this.yaw = Math.atan2(-this.look.x, -this.look.z);
+      this.faceSword(dir);
       if(heavy)this.hint("银辉蓄力斩");
     }
     return true;
@@ -430,7 +469,8 @@ export class Adventure {
       )
         continue;
       if (sword) {
-        if (Math.abs(f.root.position.y - this.p.y) > 2.2) continue;
+        const center = this.p.y + (this.action==="chase" ? .78 : 0);
+        if (Math.abs(f.root.position.y - center) > 2.2) continue;
         const origin = this.p.clone().add(new V(0, .85, 0));
         const ray = f.root.position.clone().sub(origin);
         const range = ray.length();
@@ -439,6 +479,8 @@ export class Adventure {
       f.hp -= damage;
       hit = true;
       f.push.copy(d.normalize().multiplyScalar(power * 0.184));
+      if(f.practice && this.action==="riser")f.vertical=aerialCuts.riser.speed;
+      if(f.practice && this.action==="chase")f.vertical=-7;
       f.delay = 0.7;
       this.fx.emit(f.root.position, 0xffd25a, 28, 5);
       if (f.hp <= 0) {
@@ -451,12 +493,25 @@ export class Adventure {
     this.phys.impulse(this.p, r, power);
     if (!arc) this.fx.pulse(this.p, r, color);
     if (hit && sword) {
-      this.hint(this.action==="heavy"?"蓄力命中":this.action==="plungeLand"?"落击命中":("命中 · "+this.combo));
+      this.hint(this.action==="riser"?"挑起 · 接追斩":this.action==="chase"?"追斩命中":this.action==="heavy"?"蓄力命中":this.action==="plungeLand"?"落击命中":("命中 · "+this.combo));
     }
     if (hit || !arc) this.shake = sword ? .055 : .14;
     if (hit) spell(8);
   }
   resolve() {
+    if (this.action==="riser" || this.action==="chase") {
+      const rising=this.action==="riser";
+      if(rising === this.air) return;
+      if(rising) {
+        this.v.y=aerialCuts.riser.speed;
+        this.air=true;
+        this.focus=0;
+      } else this.v.y=Math.min(this.v.y,-4.3);
+      this.haptic("slash");
+      spell(rising?2:4);
+      this.impact(rising?3.15:3.45,rising?34:54,rising?16:40,rising?0x70f8ff:0xffe6a6,true,true);
+      return;
+    }
     if (this.action === "frost") {
       this.impact(11, 86, 114, 0x78ddff);
       if (height(this.p.x, this.p.z) < 0.48 && this.p.y < 5) {
@@ -490,7 +545,13 @@ export class Adventure {
     for (let f of this.foes) {
       if (f.practice) {
         // Keep the original hit test, particles and damage. Only disable AI.
+        const y=f.root.position.y;
         f.root.position.lerp(f.home, .18);
+        if (f.vertical || y>f.home.y) {
+          f.vertical=(f.vertical??0)-9.81*step;
+          f.root.position.y=Math.max(f.home.y,y+f.vertical*step);
+          if(f.root.position.y===f.home.y)f.vertical=0;
+        }
         f.root.position.addScaledVector(f.push, step);
         f.push.multiplyScalar(.76);
         f.root.rotation.y += step;
@@ -583,14 +644,15 @@ export class Adventure {
       this.ice.visible = false;
     }
     if (this.left <= 0 && this.action === "hit") this.play("recover", 0.38);
-    if(this.left<=.115||!swordAction.test(this.action)){
+    if(this.left<=0 || !swordAction.test(this.action)){
       if (dir.lengthSq() > 0.03) this.look.copy(dir).normalize();
       else this.aim(yaw);
     }
     const request = this.queue[0];
-    if (request && (request.until < this.time || (this.swim && up && run && request.code === "jump") || this.handle(request.code)) && this.queue[0] === request)
+    if (request && (request.until < this.time || (this.swim && up && run && request.code === "jump") || this.handle(request.code,dir)) && this.queue[0] === request)
       this.queue.shift();
     if (this.strike > 0 && (this.strike -= h) <= 0) this.resolve();
+    const aerial = this.left>0 && (this.action==="riser" || this.action==="chase");
     let frost = this.left > 0 && this.action === "frost";
     const waterRegion = pool(p, this.time);
     const water = !!waterRegion && p.y < waterRegion.surfaceY+(this.swim ? -0.28 : -0.39) && !(this.v.y > 4 && this.action === "jump");
@@ -603,7 +665,7 @@ export class Adventure {
     this.swim = water && !this.fly;
     this.climb =
       !(this.left > 0 && /^plunge/.test(this.action)) &&
-      this.phys.wall &&
+      !aerial && this.phys.wall &&
       dir.lengthSq() > 0.21 &&
       !this.fly && !this.swim && !this.glide &&
       this.energy > 0.03 &&
@@ -692,6 +754,16 @@ export class Adventure {
     }
     if (this.fly || this.glide)
       v.x += windX(this.time, p.z) * h;
+    if (aerial) {
+      // A finite velocity pulse in the locked strike direction. Gravity and
+      // the existing capsule solve both the ascent and the approaching cut.
+      const chasing=this.action==="chase";
+      const spec=chasing?aerialCuts.chase:aerialCuts.riser;
+      const u=clamp((spec.duration-this.left-(chasing?0:.13))/(chasing?.285:.24));
+      const speed=(chasing?spec.speed:2.6)*sin(PI*u);
+      v.x=this.look.x*speed;
+      v.z=this.look.z*speed;
+    }
     if (frost) {
       v.y = this.left > 1.26 ? 3 : 0;
       this.fx.emit(p, 0x7dfcff, 2, 4);
@@ -732,6 +804,7 @@ export class Adventure {
       this.glide = false;
       this.liftGlide = false;
       const landingWet = pool(p, this.time);
+      if (was && aerial) this.cancelSword();
       if (was && fall <= 0 && /^plunge(?:Prep)?$/.test(this.action) && this.left > 0) {
         if (!water && (!landingWet || p.y >= landingWet.surfaceY + .12) &&
             !this.swordBlocked() && this.action === "plunge" && fall < -3) {

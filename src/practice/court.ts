@@ -154,11 +154,58 @@ export function buildCourt(scene: T.Scene, phys: Physics) {
     mesh(deck, new T.BoxGeometry(27.75, 0.012, 0.12), gold, 0, 2.4, z);
 }
 
+// Fade the near-side target only when it crosses the camera-to-body
+// sightline. Shared environment materials must remain opaque.
+function targetSight(root: T.Group) {
+  const materials = new Map<T.Material, T.Material>();
+  root.traverse((node) => {
+    if (!(node instanceof T.Mesh || node instanceof T.Sprite)) return;
+    const src = node.material;
+    if (!materials.has(src)) {
+      const own = src.clone();
+      own.transparent = true;
+      materials.set(src, own);
+    }
+    node.material = materials.get(src)!;
+  });
+  const line = new T.Line3(),
+    closest = new T.Vector3();
+  return (eye: T.Vector3, body: T.Vector3) => {
+    let gap = Infinity;
+    line.start.copy(eye);
+    for (const height of [0.34, 1, 1.63]) {
+      line.end.copy(body);
+      line.end.y += height;
+      if (line.closestPointToPointParameter(root.position, false) >= 1)
+        continue;
+      line.closestPointToPoint(root.position, true, closest);
+      gap = Math.min(gap, root.position.distanceTo(closest));
+    }
+    const alpha = T.MathUtils.smoothstep(gap, 0.75, 1.52);
+    root.visible = alpha > 0.025;
+    for (const [src, own] of materials) own.opacity = alpha * src.opacity;
+  };
+}
+
 export function practice(
   game: Adventure,
   resetCamera: () => void,
   release: () => void,
 ) {
+  game.courtSkills = true;
+  const rise = document.getElementById("E")!,
+    chase = document.getElementById("Q")!;
+  for (const [button, title, icon] of [
+    [rise, "上挑", "M4 20Q16 20 19 4M12 9L19 3L22 12M5 16Q10 16 13 11"],
+    [chase, "追斩", "M4 3L18 14L21 20L15 17ZM5 12L10 17M3 16L7 20M15 4L20 8"],
+  ] as const) {
+    button.title = title;
+    button.setAttribute("aria-label", title);
+    button.querySelector("svg")!.innerHTML = '<path d="' + icon + '"/>';
+    const label = document.createElement("span");
+    label.textContent = title;
+    button.append(label);
+  }
   document.body.classList.add("practice");
   document.title = "云上演武场 · WindStars";
   const right = document.querySelector(".right")!;
@@ -174,10 +221,12 @@ export function practice(
   const info = document.createElement("dialog");
   info.id = "instructions";
   info.innerHTML = `<button aria-label="关闭">×</button><h2>云上演武场</h2>
-  <p>左侧台阶，右侧斜坡。沿窄桥跑上高台，向场心跃下试落击。蓝金靶不会还手。</p>
+  <p>转镜头不改变攻击朝向，推摇杆或按方向键可以转身。左侧台阶，右侧斜坡。沿窄桥跑上高台，向场心跃下试落击。蓝金靶不会还手。</p>
   <dl><dt>移动</dt><dd>左摇杆或 WASD，按住奔跑或 Shift 加速</dd>
   <dt>镜头</dt><dd>拖动画面旋转，双指或滚轮缩放</dd>
   <dt>挥剑</dt><dd>轻点剑钮、鼠标左键或 Z，跟随出剑连按四次</dd>
+  <dt>上挑</dt><dd>在地面点上挑或 E，带起面前的靶子</dd>
+  <dt>追斩</dt><dd>腾空后点亮起的追斩或 Q，向前斜劈。普通跳跃也能接追斩</dd>
   <dt>蓄力</dt><dd>长按攻击，亮起金环后松开</dd>
   <dt>落击</dt><dd>点「跃」或空格，开始下落后轻点攻击</dd>
   <dt>闪避</dt><dd>双箭头或 X</dd>
@@ -201,9 +250,10 @@ export function practice(
     f.home.set(X + x, Y + 1, Z + z);
     f.practice = true;
   });
+  const sights = game.foes.map((f) => targetSight(f.root));
   let hits = 0;
   const update = () => {
-    label.textContent = "命中 " + hits + "　·　长按剑钮蓄力";
+    label.textContent = "命中 " + hits + "　·　上挑 → 追斩";
   };
   function reset() {
     resetCamera();
@@ -211,12 +261,14 @@ export function practice(
     game.health = 100;
     game.cd.E = game.cd.Q = game.cd.R = game.shake = game.inv = 0;
     game.foes.forEach((f) => {
+      f.vertical = 0;
       f.hp = 1000;
       f.root.visible = true;
       f.root.position.copy(f.home);
       f.push.setScalar(0);
       f.delay = 0;
     });
+    chase.classList.remove("available");
     hits = 0;
     update();
     home.blur();
@@ -226,7 +278,13 @@ export function practice(
   return {
     info,
     reset,
+    sight(eye: T.Vector3, body: T.Vector3) {
+      for (const test of sights) test(eye, body);
+    },
     tick() {
+      const ready = game.canChase;
+      if (chase.classList.contains("available") !== ready)
+        chase.classList.toggle("available", ready);
       const p = game.p;
       if (p.y < Y - 5 || Math.hypot(p.x - X, p.z - Z) > 42) {
         reset();

@@ -8,3 +8,10 @@ export const beats = [
 ] as const;
 export const beat = (action: string) =>
   action.startsWith("slash") ? beats[Number(action.at(-1)) - 1] : undefined;
+
+// Times in seconds on Adventure's existing simulation clock. Speed is
+// vertical takeoff for the rising cut and peak forward speed for the chase.
+export const aerialCuts = {
+  riser: { duration: 0.56, contact: 0.2, cooldown: 3, speed: 7.9 },
+  chase: { duration: 0.52, contact: 0.217, cooldown: 2, speed: 6.6 },
+} as const;

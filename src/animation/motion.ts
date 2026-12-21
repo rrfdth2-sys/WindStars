@@ -23,6 +23,7 @@ export class MotionSample {
   age = 0;
   draw = 0;
   private readyTime = 0;
+  private aerialGuard = false;
   private lastAction = "";
   private heading = 0;
   constructor(yaw = 0) {
@@ -70,9 +71,16 @@ export class MotionSample {
     }
     if (grounded || !/^(jump|fall|air)$/.test(action)) this.launched = false;
     this.lastAction = action;
-    const wield = /^(slash[1-4]|heavy|charge|plunge(?:Prep|Land)?)$/.test(
-      action,
-    );
+    // Keep the sword in hand between a rising cut and a delayed follow-up.
+    this.aerialGuard =
+      action === "riser" ||
+      action === "chase" ||
+      (this.aerialGuard && (action === "air" || action === "fall"));
+    const wield =
+      this.aerialGuard ||
+      /^(slash[1-4]|riser|chase|heavy|charge|plunge(?:Prep|Land)?)$/.test(
+        action,
+      );
     const free = /^(idle|start|brake|land|hard|walk|run|sprint|turn)$/.test(
       action,
     );

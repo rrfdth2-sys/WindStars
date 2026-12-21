@@ -1161,6 +1161,7 @@ async function boot() {
     hero.root.rotation.y = game.yaw;
     phys.draw(acc / step);
     follow(dt);
+    arena?.sight(camera.position,hero.root.position);
     const y = phys.surface(p.x, p.y, p.z);
     contact.position.set(p.x, y + 0.049, p.z);
     contact.visible = !rail?.busy()&&!game.swim && Math.abs(y - p.y) < 0.32;

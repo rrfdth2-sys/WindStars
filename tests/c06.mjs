@@ -25,9 +25,9 @@ await withBrowser(async (page) => {
       if (!ok) throw Error(k + " " + JSON.stringify(data));
       await pass(k, JSON.stringify(data));
     };
-    const run = (n, dir = zero, skip = 1, observe = () => {}) => {
+    const run = (n, dir = zero, skip = 1, observe = () => {}, camera = 0) => {
       for (let i = 0; i < n; i++) {
-        g.tick(dir, false, false, 0);
+        g.tick(dir, false, false, camera);
         if ((i + 1) % skip) continue;
         const p = g.p.clone();
         hero.root.position.copy(p);
@@ -279,5 +279,65 @@ await withBrowser(async (page) => {
         "sword recovery / " + label, { states: [...states], wrist },
       );
     }
+
+    // A complete camera orbit cannot redirect a stationary sword user.
+    const orbit = n => {
+      for (let i=0;i<n;i++) run(1,zero,1,undefined,Math.PI+i*.131);
+    };
+    const face = .65;
+    const place = (x=-20) => {
+      g.warp(x,160,22,face);
+      g.cd.E=g.cd.Q=0;
+      foe.practice=true;
+      foe.hp=1000;
+      foe.home.set(x-2*Math.sin(face),161,22-2*Math.cos(face));
+      foe.root.position.copy(foe.home);
+      foe.push.setScalar(0);
+      foe.vertical=0;
+      orbit(12);
+    };
+    place();
+    for (let i=0;i<4;i++){
+      tap(); orbit(28);
+      await check(Math.abs(g.yaw-face)<1e-5 && foe.hp===1000-[19,43,72,106][i],
+        "orbit / cut "+(i+1),{yaw:g.yaw,hp:foe.hp});
+    }
+    place();g.press("down");orbit(34);g.press("up");orbit(36);
+    await check(g.yaw===face&&foe.hp===943,"orbit / charged cut");
+    place();g.press("jump");orbit(49);tap();orbit(48);
+    await check(g.yaw===face&&foe.hp===955,"orbit / plunge");
+    place();tap();run(1,new V(1,0,0),1,undefined,Math.PI);
+    await check(Math.abs(g.yaw+Math.PI/2)<.001,"explicit stick redirects attack");
+    g.courtSkills=true;
+    place();g.press("Q");orbit(35);
+    await check(!g.air&&foe.hp===1000&&g.cd.Q===0,"grounded Q does not spend cooldown");
+    for(const delay of [6,18,36,64]){
+      place();g.press("E");orbit(delay);
+      if (delay>=18 && g.motion.draw!==1) throw Error("stowed between cuts");
+      for(let i=0;i<10;i++)g.press("Q");
+      let height=0,enemy=0,wrist=0;
+      for(let i=0;i<152;i++){
+        orbit(1);
+        height=Math.max(height,g.p.y-160);
+        enemy=Math.max(enemy,foe.root.position.y-161);
+        wrist=Math.max(wrist,2*Math.acos(Math.min(1,Math.abs(h.quaternion.w))));
+      }
+      await check(g.yaw===face && foe.hp===912 && !g.air && !g.queue.length &&
+        Math.abs(g.p.y-160)<.05 && enemy>.8 && height<3.5 && wrist<.86,
+        "E to Q / delay "+delay, {hp:foe.hp,height,enemy,wrist});
+    }
+    place();g.press("jump");orbit(15);g.press("Q");orbit(110);
+    await check(!g.air&&foe.hp===946,"jump to Q");
+    place();g.press("E");orbit(5);g.press("jump");orbit(96);
+    await check(!g.air&&foe.hp===1000&&!g.strike,"interrupted launch has no delayed hit");
+    place();g.press("R");orbit(22);
+    const flightYaw=g.yaw;
+    tap();orbit(32);
+    await check(!g.fly&&g.yaw===flightYaw&&!g.air,"orbit / wing plunge");
+    place();g.press("E");orbit(24);g.warp(-20,160,22,face);orbit(14);
+    await check(!g.air&&!g.strike&&!g.motion.draw&&g.anim==="idle","reset mid-combo");
+    place();phys.box(-20,163,21.14,6,7,.16);phys.world.updateSceneQueries();
+    g.press("E");orbit(22);g.press("Q");orbit(95);
+    await check(!g.air&&foe.hp===1000&&g.p.z>21.5,"wall blocks launch hit and chase");
   });
 });

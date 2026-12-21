@@ -1,4 +1,4 @@
-import { beat } from "./animation/beats";
+import { beat,aerialCuts } from "./animation/beats";
 import * as T from "three";
 import { group, mesh, glow, V } from "./art";
 import { PI, cos, sin, clamp } from "./land";
@@ -105,8 +105,9 @@ export class Effects {
   // One reusable ribbon. Samples are endpoints from the completed skin pose.
   traceBlade(bone:T.Object3D,name:string,t:number,dt:number){
     if(!dt)return;
-    const skill=name==="heavy",drop=name==="plunge";
-    const center=skill?.39:drop?.25:(beat(name)?.contact??0);
+    const aerial = name==="riser" || name==="chase";
+    const skill=name==="heavy" || aerial,drop=name==="plunge";
+    const center=aerial?aerialCuts[name].contact:skill?.39:drop?.25:(beat(name)?.contact??0);
     const active=(drop ? t > .035 && t < .52 :
       (skill || name.startsWith("slash")) && Math.abs(t-center)<(skill?.21:.158));
     if(this.prior!==name||dt>.1)this.count=0;
@@ -129,7 +130,8 @@ export class Effects {
     for(let i=0;i<this.count;i++){
       const a=(1-this.fading[i]/.15)*(skill?1.28:.76);
       c.setXYZ(i*2,0,0,0);
-      c.setXYZ(i*2+1,skill?a:.24*a,.82*a,skill?.31*a:a);
+      const gold = skill && name!=="riser";
+      c.setXYZ(i*2+1,gold?a:.24*a,.82*a,gold?.31*a:a);
     }
     c.needsUpdate=geo.attributes.position.needsUpdate=true;
     geo.setDrawRange(0,(this.count-1)*6);
