@@ -1,0 +1,122 @@
+// Exercise the release bundle on the exact offline WebView origin. A Vite
+// localhost test cannot cover the Android-only module initialization path.
+import { chromium } from "playwright";
+import { execFileSync } from "node:child_process";
+import assert from "node:assert/strict";
+import { mkdirSync } from "node:fs";
+const [apk, dir] = process.argv.slice(2);
+assert(apk && dir, "node tests/c03-apk-boot.mjs file.apk output-dir");
+mkdirSync(dir, { recursive: true });
+const root = "https://appassets.androidplatform.net/";
+const files = new Map(
+  execFileSync("unzip", ["-Z1", apk], { encoding: "utf8" })
+    .split("\n")
+    .filter((s) => s.startsWith("assets/") && !s.endsWith("/"))
+    .map((s) => [
+      s.slice(7),
+      execFileSync("unzip", ["-p", apk, s], { maxBuffer: 32 << 20 }),
+    ]),
+);
+const mime = {
+  html: "text/html",
+  css: "text/css",
+  js: "application/javascript",
+  glb: "model/gltf-binary",
+  wasm: "application/wasm",
+  ktx2: "image/ktx2",
+  json: "application/json",
+};
+const browser = await chromium.launch({
+  executablePath: process.env.CHROMIUM || "/usr/bin/chromium",
+  args: [
+    "--no-sandbox",
+    "--use-angle=swiftshader",
+    "--enable-unsafe-swiftshader",
+  ],
+});
+try {
+  const page = await browser.newPage({
+    isMobile: true,
+    hasTouch: true,
+    viewport: { width: 844, height: 390 },
+    serviceWorkers: "block",
+  });
+  const errors = [],
+    misses = [];
+  page.on("pageerror", (e) => {
+    errors.push(e.message);
+    console.log("PAGE ERROR", e.message.slice(0, 180));
+  });
+  page.on("console", (msg) => {
+    if (msg.type() === "error") console.log("ERROR", msg.text().slice(0, 160));
+  });
+  await page.route("**/*", (route) => {
+    const url = route.request().url();
+    const name = url.slice(root.length);
+    if (!url.startsWith(root)) {
+      misses.push(url);
+      return route.abort();
+    }
+    if (name === "__windstars_installed_build.json")
+      return route.fulfill({
+        json: { versionName: "0.4.0-R19", versionCode: 19 },
+      });
+    if (!files.has(name)) {
+      misses.push(name);
+      return route.fulfill({ status: 404, body: "Missing" });
+    }
+    console.log("GET", name);
+    return route.fulfill({
+      contentType: mime[name.split(".").at(-1)] || "application/octet-stream",
+      body: files.get(name),
+    });
+  });
+  await page.goto(root + "index.html", {
+    waitUntil: "domcontentloaded",
+    timeout: 120000,
+  });
+  if (process.env.BASELINE) {
+    await page.waitForTimeout(1800);
+    const loading = await page
+      .locator("#loading")
+      .textContent({ timeout: 6000 });
+    console.log("R18 splash", loading);
+    assert(errors.some((s) => s.includes("正式矿道数据缺失")));
+    assert(loading.includes("正在唤醒星海"));
+    await page.screenshot({ path: dir + "/before.png" });
+    console.log("PASS reproduced R18 failure before boot");
+  } else {
+    await page.waitForFunction(
+      () =>
+        document.body.dataset.ready === "1" ||
+        document.querySelector("#loading")?.textContent.includes("加载失败"),
+      null,
+      { timeout: 180000 },
+    );
+    assert.equal(await page.locator("#loading").count(), 0);
+    assert.equal(await page.locator("#name").textContent(), "云上演武场");
+    await page.screenshot({ path: dir + "/play.png", timeout: 90000 });
+    console.log(
+      "PASS first rendered frame",
+      await page.locator("#en").innerText(),
+    );
+    await page.locator("#attack").tap({ timeout: 60000 });
+    await page.waitForFunction(
+      () => document.querySelector("#en")?.textContent.includes("命中 1"),
+      null,
+      { timeout: 90000 },
+    );
+    console.log("PASS touch attack hit");
+    await page.locator("#home").tap({ timeout: 60000 });
+    await page.waitForFunction(
+      () => document.querySelector("#en")?.textContent.includes("命中 0"),
+      null,
+      { timeout: 60000 },
+    );
+    console.log("PASS home reset");
+    assert.deepEqual(errors, []);
+    assert.deepEqual(misses, []);
+  }
+} finally {
+  await browser.close();
+}

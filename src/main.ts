@@ -95,7 +95,8 @@ async function fail(err: unknown) {
   if (msg) msg.textContent = "加载失败 · " + String(err);
 }
 async function boot() {
-  if (training) el("loading").querySelector("small")!.textContent = "云上演武场　·　正在准备角色";
+  const progress = training ? el("loading").querySelector("small") : null;
+  if(progress) progress.textContent = "云上演武场　·　正在准备角色";
   const practiceModule = training ? await import("./practice/court") : undefined;
   let railWeatherReady=false;
   const copy = jointCandidate && import.meta.env.VITE_WS_U01_V2_COPY==="1"
@@ -144,9 +145,11 @@ async function boot() {
     resizing = true;
   };
   resize();
+  if(progress) progress.textContent = "加载角色与物理引擎";
   const manager = new Resources();
   const [assets] = await Promise.all([manager.load(renderer), initPhysics()]);
   await loadingPacks;
+  if(progress) progress.textContent = "搭建演武场";
   const phys = new Physics();
   const sky = atmosphere(scene);
   sky.quality(quality);
@@ -1104,6 +1107,7 @@ async function boot() {
     ms = 0;
   let last = performance.now(),
     frame = 0;
+  if(progress) progress.textContent = "正在绘制第一帧";
   let starting = true;
   async function finish() {
     await packs.confirm();

@@ -38,7 +38,12 @@ if (__WS_PRIVATE_CREEK__ && (!androidEntry || snapshot ||
     inputs.filter(d => d.exterior).length !== 1 ||
     !inputs.some(d => d.id === "creekwind" && d.exterior?.tributary)))
   throw Error("溪风村候选入口或地图不匹配，保留现有存档");
-const androidCave = androidEntry ? "windstars-underground-review" : undefined;
+// The standalone C03 practice APK shares the WebView origin, but its
+// empty district list deliberately contains no campaign mine. Never infer
+// practice mode from a URL, a save slot or an incomplete campaign alone.
+const courtOnly = import.meta.env?.VITE_C03_COURT === "1" &&
+  !__WS_PRIVATE_CREEK__ && import.meta.env?.VITE_WS_M02_WORLD !== "1" && inputs.length === 0;
+const androidCave = androidEntry && !courtOnly ? "windstars-underground-review" : undefined;
 if (androidCave && !inputs.some(d => d.id === androidCave && d.caveStudy))
   throw Error("正式矿道数据缺失；停止加载，不改动存档");
 // In a regular Web session the compiled review is still opt-in and isolated.

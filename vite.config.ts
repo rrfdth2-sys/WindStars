@@ -9,6 +9,16 @@ export default defineConfig({
   base: "./",
   define: { __WS_PRIVATE_CREEK__: "false", __WS_PRIVATE_FACADES__: "false" },
   plugins:[{
+    name:"windstars-court-startup",
+    apply:"build",
+    transformIndexHtml(html,ctx){
+      if(ctx.server || process.env.VITE_C03_COURT!=="1")return html;
+      // Classic inline script runs before deferred imports. A module-load
+      // failure would otherwise leave the startup screen visible forever.
+      return {html:html.replace("正在唤醒星海　·　五境潮汐","云上演武场　·　正在启动"),
+        tags:[{tag:"script",injectTo:"head-prepend",children:readFileSync(new URL("./src/practice/boot.js",import.meta.url),"utf8")}]};
+    }
+  },{
     name:"windstars-exact-e10b-development-cache",
     apply:"serve",
     configureServer(server){

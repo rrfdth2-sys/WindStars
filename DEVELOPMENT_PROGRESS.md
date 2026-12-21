@@ -723,3 +723,7 @@ or an Android benchmark. Old-map B24 geometry and storage untouched.
 ## C03 璃月 R18 · 双手蓄力与出入鞘
 - 接续 46ca933，演武场 Web 0.4.0 构建 5181df61fcce4885。剑尖离鞘后再转腕，普攻第三、四段由左手接握。地面长按 0.42、1.00、1.65 秒进段，满蓄松开释放星潮回天。
 - [同帧对照、握剑近景、测试记录与恢复命令](checks/c03-liyue-r18/README.md)。100 项剑术检查通过。Web 触屏模拟验证三段提示、一次命中和归鞘。待测 Android 手感与墙边极端姿势，未签发 APK。
+
+## C03 璃月 R19 · 安卓演武场开屏修复
+- 接续 36a6f14，独立测试包 art.windstars.court.r19，资源 5576a8acd3b26dd0。修复练习场加载正式矿道导致的开屏中断，保留正式数据校验。
+- [旧包复现、修复包实景和测试记录](checks/c03-liyue-r19/README.md)。APK 文件离线地址模拟通过进场、攻击命中、归位。未验证 Android 真机，未动正式包和存档。
