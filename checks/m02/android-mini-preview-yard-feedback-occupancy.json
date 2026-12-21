@@ -1,0 +1,168 @@
+{
+  "status": "HOLD_NO_MATERIAL_PROVED_SAFE_SKIPPABLE_QUERY",
+  "assetManifest": "a1d0455aa2a8147d5a10e61906d45291abbb2a88d0c443396f29b7169d2f8233",
+  "runs": {
+    "timing": {
+      "rawSha256": "5b8dcde7e007d745f6a29b770efdb84c49d55f075c60017b33e550c030b39b93",
+      "phases": {
+        "still": {
+          "n": 11,
+          "timings": {
+            "ms": {
+              "p50": 233.29999999999927,
+              "p95": 266.7000000000007
+            },
+            "yardHardwareMs": {
+              "p50": 54.29999999701977,
+              "p95": 67.80000001192093
+            },
+            "pointObserveMs": {
+              "p50": 33.8999999910593,
+              "p95": 44.19999998807907
+            },
+            "pointOccupiedMs": {
+              "p50": 20.799999997019768,
+              "p95": 26.099999979138374
+            }
+          },
+          "shapeReads": 12144,
+          "repeatedInputs": 264
+        },
+        "turn": {
+          "n": 32,
+          "timings": {
+            "ms": {
+              "p50": 249.90000000000146,
+              "p95": 300.09999999999854
+            },
+            "yardHardwareMs": {
+              "p50": 60.8999999910593,
+              "p95": 75.79999996721745
+            },
+            "pointObserveMs": {
+              "p50": 37.55000000447035,
+              "p95": 46.400000005960464
+            },
+            "pointOccupiedMs": {
+              "p50": 22.700000025331974,
+              "p95": 29.5
+            }
+          },
+          "shapeReads": 35328,
+          "repeatedInputs": 768
+        },
+        "stick": {
+          "n": 17,
+          "timings": {
+            "ms": {
+              "p50": 233.3000000000029,
+              "p95": 250.09999999999854
+            },
+            "yardHardwareMs": {
+              "p50": 58.79999999701977,
+              "p95": 66.19999998807907
+            },
+            "pointObserveMs": {
+              "p50": 35.599999994039536,
+              "p95": 43.59999996423721
+            },
+            "pointOccupiedMs": {
+              "p50": 22.600000023841858,
+              "p95": 28.799999982118607
+            }
+          },
+          "shapeReads": 18768,
+          "repeatedInputs": 408
+        }
+      }
+    },
+    "bitExactRepeatWitness": {
+      "rawSha256": "3c8eab7f168ce5de1f2ef65938e43a1af4530e21ea6d34705157e3f361bc2398",
+      "phases": {
+        "still": {
+          "n": 11,
+          "timings": {
+            "ms": {
+              "p50": 249.90000000000146,
+              "p95": 400
+            },
+            "yardHardwareMs": {
+              "p50": 61.099999994039536,
+              "p95": 94.79999999701977
+            },
+            "pointObserveMs": {
+              "p50": 36.00000002980232,
+              "p95": 48.6000000089407
+            },
+            "pointOccupiedMs": {
+              "p50": 23.999999970197678,
+              "p95": 45.19999998807907
+            }
+          },
+          "shapeReads": 12144,
+          "repeatedInputs": 132,
+          "firstHitMismatches": 0,
+          "positiveRepeatedHits": 0
+        },
+        "turn": {
+          "n": 33,
+          "timings": {
+            "ms": {
+              "p50": 233.29999999999927,
+              "p95": 299.90000000000146
+            },
+            "yardHardwareMs": {
+              "p50": 57.70000001788139,
+              "p95": 74.40000000596046
+            },
+            "pointObserveMs": {
+              "p50": 35.200000032782555,
+              "p95": 45.00000001490116
+            },
+            "pointOccupiedMs": {
+              "p50": 22.10000003874302,
+              "p95": 27.099999994039536
+            }
+          },
+          "shapeReads": 36432,
+          "repeatedInputs": 396,
+          "firstHitMismatches": 0,
+          "positiveRepeatedHits": 0
+        },
+        "stick": {
+          "n": 17,
+          "timings": {
+            "ms": {
+              "p50": 216.59999999999854,
+              "p95": 249.90000000000146
+            },
+            "yardHardwareMs": {
+              "p50": 56.70000000298023,
+              "p95": 64.90000000596046
+            },
+            "pointObserveMs": {
+              "p50": 35,
+              "p95": 38.99999997019768
+            },
+            "pointOccupiedMs": {
+              "p50": 22.099999979138374,
+              "p95": 25.700000032782555
+            }
+          },
+          "shapeReads": 18768,
+          "repeatedInputs": 204,
+          "firstHitMismatches": 0,
+          "positiveRepeatedHits": 0
+        }
+      }
+    }
+  },
+  "interpretation": [
+    "Point observe includes matched pin/contact geometry, running-head casts and an inner selected-body occupancy check; this timed block is not just rails.",
+    "Desk feedback and prepare use a moving actuator boundary between reads; counts include both, no cross-call result reuse.",
+    "Identical complete F32 centre/quaternion data compared per single throat scan; dimensions and filter identical, all original calls still executed. Loose JS string source count collapsed signed zero; bit-exact criterion supersedes it.",
+    "No repeated input hit a collider in these scenarios, so exact repeat parity for found bodies, fault or motion states is unproven.",
+    "Other live callers consume observe().occupied, and eliminating it from feedback could alter fail-closed exceptions; not attempted.",
+    "No Android/FPS claim, runtime edits, optimization, or APK."
+  ]
+}
