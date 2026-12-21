@@ -225,10 +225,10 @@ export function practice(
   <dl><dt>移动</dt><dd>左摇杆或 WASD，按住奔跑或 Shift 加速</dd>
   <dt>镜头</dt><dd>拖动画面旋转，双指或滚轮缩放</dd>
   <dt>挥剑</dt><dd>轻点剑钮、鼠标左键或 Z，跟随出剑连按四次</dd>
-  <dt>上挑</dt><dd>在地面点上挑或 E，带起面前的靶子</dd>
-  <dt>追斩</dt><dd>腾空后点亮起的追斩或 Q，向前斜劈。普通跳跃也能接追斩</dd>
+  <dt>上挑</dt><dd>地面点上挑或 E，冲近挑起目标。回到地面即可再次起手</dd>
+  <dt>追斩</dt><dd>腾空后连点三次追斩或 Q，依次斜切、反挑、回旋，最后自动下劈。空中继续点上挑也能连斩</dd>
   <dt>蓄力</dt><dd>长按攻击，亮起金环后松开</dd>
-  <dt>落击</dt><dd>点「跃」或空格，开始下落后轻点攻击</dd>
+  <dt>落击</dt><dd>连斩中点剑可提前下劈。普通跳跃请等开始下落后点剑</dd>
   <dt>闪避</dt><dd>双箭头或 X</dd>
   <dt>飞行</dt><dd>点翅膀或 R 起飞、收翼。按住「升」上升，按住「俯冲」下降</dd>
   <dt>归位</dt><dd>回到场心并恢复技能，也可按 T</dd></dl>`;
@@ -250,10 +250,17 @@ export function practice(
     f.home.set(X + x, Y + 1, Z + z);
     f.practice = true;
   });
+  const stages = document.createElement("div");
+  stages.id = "chain-steps";
+  stages.setAttribute("aria-hidden", "true");
+  stages.innerHTML = "<i></i><i></i><i></i>";
+  chase.append(stages);
+  const next = chase.querySelector("span")!;
+  const names = ["追斩", "反挑", "回旋", "下劈"];
   const sights = game.foes.map((f) => targetSight(f.root));
   let hits = 0;
   const update = () => {
-    label.textContent = "命中 " + hits + "　·　上挑 → 追斩";
+    label.textContent = "命中 " + hits + "　·　上挑 → 追斩 ×3";
   };
   function reset() {
     resetCamera();
@@ -261,7 +268,7 @@ export function practice(
     game.health = 100;
     game.cd.E = game.cd.Q = game.cd.R = game.shake = game.inv = 0;
     game.foes.forEach((f) => {
-      f.vertical = 0;
+      f.carry = f.vertical = 0;
       f.hp = 1000;
       f.root.visible = true;
       f.root.position.copy(f.home);
@@ -283,6 +290,13 @@ export function practice(
     },
     tick() {
       const ready = game.canChase;
+      if (stages.dataset.used !== String(game.airIndex)) {
+        stages.dataset.used = String(game.airIndex);
+        next.textContent = names[game.airIndex];
+        Array.from(stages.children).forEach((pip, i) =>
+          pip.classList.toggle("used", i < game.airIndex),
+        );
+      }
       if (chase.classList.contains("available") !== ready)
         chase.classList.toggle("available", ready);
       const p = game.p;

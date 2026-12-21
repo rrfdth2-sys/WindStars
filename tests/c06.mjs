@@ -293,7 +293,7 @@ await withBrowser(async (page) => {
       foe.home.set(x-2*Math.sin(face),161,22-2*Math.cos(face));
       foe.root.position.copy(foe.home);
       foe.push.setScalar(0);
-      foe.vertical=0;
+      foe.carry=foe.vertical=0;
       orbit(12);
     };
     place();
@@ -336,6 +336,50 @@ await withBrowser(async (page) => {
     await check(!g.fly&&g.yaw===flightYaw&&!g.air,"orbit / wing plunge");
     place();g.press("E");orbit(24);g.warp(-20,160,22,face);orbit(14);
     await check(!g.air&&!g.strike&&!g.motion.draw&&g.anim==="idle","reset mid-combo");
+    for(const [label,taps,button,skip] of [
+      ["rhythm",[22,41,60],"Q",1],
+      ["repeat launcher",[19,37,55],"E",1],
+      ["early",[5,24,41],"Q",1],
+      ["15 Hz",[20,40,60],"Q",4],
+      ["10 Hz",[18,36,54],"Q",6],
+    ]){
+      place();
+      const initial=g.p.clone(), phases=new Set();
+      let tipLow=100,soleLow=100,hipLow=10,reach=0,peak=0,wrist=0;
+      g.press("E");
+      for(let i=0;i<156;i+=skip){
+        if(taps.includes(i))g.press(button);
+        run(skip,zero,skip,({tip})=>{
+          phases.add(g.anim);
+          if(g.anim==="plungeLand"){
+            if(g.air)throw Error("strike without landing");
+            tipLow=Math.min(tipLow,tip.y-160);
+            hipLow=Math.min(hipLow,hero.bone("pelvis").position.y);
+            for(const side of [-1,1]){
+              const toe=pos(hero.bone("foot"+side),0,-.164,-.158);
+              soleLow=Math.min(soleLow,toe.y-160);
+            }
+          }
+          peak=Math.max(peak,g.p.y-160);
+          if(g.motion.draw===1)wrist=Math.max(wrist,2*Math.acos(Math.min(1,Math.abs(h.quaternion.w))));
+        },Math.PI);
+      }
+      reach=g.p.distanceTo(initial);
+      const expected=["riser","chase","returnCut","wheelCut","plungePrep","plunge","plungeLand"];
+      await check(foe.hp===759&&reach>6.8&&reach<8&&peak<3.4&&g.yaw===face&&g.airIndex===0&&
+        !g.air&&!g.cd.Q&&!g.cd.E&&wrist<.86&&hipLow<.68&&tipLow>-.015&&soleLow>-.014&&
+        expected.every(a=>phases.has(a)), "five hits / "+label,
+        {reach,peak,tipLow,soleLow,hipLow,wrist,hp:foe.hp,phases:[...phases]});
+      g.press("E");orbit(22);
+      await check(g.air&&g.action==="riser","immediate relaunch / "+label);
+    }
+    place();g.press("E");orbit(22);g.press("Q");orbit(18);tap();orbit(16);
+    await check(/^plunge/.test(g.action),"manual finish from first chase",g.action);
+    orbit(68);
+    await check(!g.air&&!g.airIndex&&!g.queue.length,"clean early recovery");
+    place();g.press("E");orbit(22);g.press("Q");orbit(20);
+    g.warp(-20,160,22,face);orbit(10);
+    await check(!g.airIndex&&!g.air&&!g.motion.draw,"reset in pursuit");
     place();phys.box(-20,163,21.14,6,7,.16);phys.world.updateSceneQueries();
     g.press("E");orbit(22);g.press("Q");orbit(95);
     await check(!g.air&&foe.hp===1000&&g.p.z>21.5,"wall blocks launch hit and chase");

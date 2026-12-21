@@ -110,4 +110,32 @@ await withBrowser(async (page) => {
   await shot("finish");
   assert.match((await state()).hits, /命中 2/);
   console.log("PASS second approach");
+  if (!process.env.CHAIN) return;
+  await tap("home");
+  await go(18);
+  await drag(210);
+  await go(2);
+  for (const [button, frames, phase] of [
+    ["E", 22, "launch"],
+    ["Q", 19, "first"],
+    ["Q", 19, "second"],
+    ["Q", 17, "spin"],
+    [null, 10, "overhead"],
+    [null, 14, "slam"],
+  ]) {
+    if (button) await tap(button);
+    await go(frames);
+    await shot(phase);
+    console.log(phase, JSON.stringify(await state()));
+  }
+  await go(48);
+  const end = await state();
+  const [z, air, index] = await page.evaluate(() => [
+    debug.game.p.z,
+    debug.game.air,
+    debug.game.airIndex,
+  ]);
+  assert.match(end.hits, /命中 5/);
+  assert(z < 103.3 && !air && !index && Math.abs(end.actor) < 0.001);
+  console.log("PASS touch chain", JSON.stringify({ end, z, air, index }));
 });

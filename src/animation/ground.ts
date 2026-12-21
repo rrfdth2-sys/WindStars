@@ -81,7 +81,7 @@ export class GroundPose {
       (ordinary || /^(slash[1-4]|riser|heavy|charge|plungeLand)$/.test(action)) &&
       grounded;
     const combat = pose.weight > 0;
-    const cutting = combat && action.startsWith("slash");
+    const cutting = combat && (action.startsWith("slash") || action==="plungeLand");
     const steps = pose.steps;
     if (combat) rig.rotate("pelvis", 1, 0, pose.spin + pose.hip);
     const base = root.position,
@@ -129,7 +129,8 @@ export class GroundPose {
       0.49,
     );
     const bank = clamp(m.turn * 0.054 * speed, -0.24, 0.24);
-    const aerialCut = action==="riser" || action==="chase";
+    const dropping = action==="plungePrep" || action==="plunge";
+    const aerialCut = action==="riser" || action==="chase" || action==="returnCut" || action==="wheelCut" || dropping;
     const air = !grounded && (aerialCut || /^(jump|air|fall)$/.test(action)) && !m.crest;
     const gait = ordinary && !combat && grounded;
     this.stride = gait ? move : 0;
@@ -226,12 +227,23 @@ export class GroundPose {
         // Push off the rear foot, tuck the leading knee. Scissor through
         // the diagonal chase, then reach for the actual floor on descent.
         const rising = action==="riser";
-        const drive = rising ? ease((m.age-.18)/.16) : 1-2*ease((m.age-.065)/.23);
-        const weight = (1-reach) * (rising ? 1 : 1-ease((m.age-.35)/.17));
-        rig.rotate("pelvis", pose.weight, 0, pose.hip);
+        const wheel=action==="wheelCut";
+        const drive = rising ? ease((m.age-.18)/.16) :
+          (action==="returnCut"?-1:1)*(1-2*ease((m.age-.04)/.2));
+        const weight = (1-reach) * (rising ? 1 : 1-ease((m.age-.32)/.14));
+        // Rotate about the root, then tuck and split the legs in the
+        // falling arc. The lower leg reaches ahead of the landing impact.
+        rig.rotate("pelvis", pose.weight, 0, pose.hip+pose.spin,wheel?.27*pose.pivot:0);
         for(const s of sides){
+          if(dropping){
+            const fold=action==="plungePrep"?ease(m.age/.092)*(1-ease((m.age-.123)/.075)):0;
+            rig.rotate("thigh"+s,1,.38+.67*fold+s*(.51+.13*fold),0,s*.17);
+            rig.rotate("calf"+s,1,-.82-.74*fold-s*.22);
+            rig.rotate("foot"+s,1,-.27+.29*s-.18*fold);
+            continue;
+          }
           const lead=s*drive;
-          rig.rotate("thigh"+s,weight,.48+.73*lead,0,s*.14);
+          rig.rotate("thigh"+s,weight,.48+.73*lead+(wheel?.34*pose.pivot:0),0,s*(wheel?.26:.14));
           rig.rotate("calf"+s,weight,-1.02-.43*lead);
           rig.rotate("foot"+s,weight,-.4+.28*lead);
         }

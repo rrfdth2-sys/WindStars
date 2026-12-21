@@ -9,9 +9,48 @@ export const beats = [
 export const beat = (action: string) =>
   action.startsWith("slash") ? beats[Number(action.at(-1)) - 1] : undefined;
 
-// Times in seconds on Adventure's existing simulation clock. Speed is
-// vertical takeoff for the rising cut and peak forward speed for the chase.
+// Time in seconds. The forward pulse is velocity, never a root transform.
 export const aerialCuts = {
-  riser: { duration: 0.56, contact: 0.2, cooldown: 3, speed: 7.9 },
-  chase: { duration: 0.52, contact: 0.217, cooldown: 2, speed: 6.6 },
+  riser: {
+    duration: 0.53,
+    contact: 0.2,
+    link: 0.3,
+    delay: 0.054,
+    pulse: 0.258,
+    peak: 10.6,
+    title: "踏风上挑",
+  },
+  chase: {
+    duration: 0.46,
+    contact: 0.18,
+    link: 0.266,
+    delay: 0,
+    pulse: 0.255,
+    peak: 11.5,
+    title: "一式 · 斜切",
+  },
+  returnCut: {
+    duration: 0.47,
+    contact: 0.167,
+    link: 0.266,
+    delay: 0,
+    pulse: 0.263,
+    peak: 10.8,
+    title: "二式 · 反挑",
+  },
+  wheelCut: {
+    duration: 0.54,
+    contact: 0.267,
+    link: 0.35,
+    delay: 0.012,
+    pulse: 0.318,
+    peak: 10.5,
+    title: "三式 · 回旋",
+  },
 } as const;
+export const launchSpeed = 7.9;
+export const pursuits = ["chase", "returnCut", "wheelCut"] as const;
+export const airBeat = (action: string) =>
+  Object.hasOwn(aerialCuts, action)
+    ? aerialCuts[action as keyof typeof aerialCuts]
+    : undefined;

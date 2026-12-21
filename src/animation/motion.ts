@@ -74,11 +74,11 @@ export class MotionSample {
     // Keep the sword in hand between a rising cut and a delayed follow-up.
     this.aerialGuard =
       action === "riser" ||
-      action === "chase" ||
+      action === "chase" || action==="returnCut" || action==="wheelCut" ||
       (this.aerialGuard && (action === "air" || action === "fall"));
     const wield =
       this.aerialGuard ||
-      /^(slash[1-4]|riser|chase|heavy|charge|plunge(?:Prep|Land)?)$/.test(
+      /^(slash[1-4]|riser|chase|returnCut|wheelCut|heavy|charge|plunge(?:Prep|Land)?)$/.test(
         action,
       );
     const free = /^(idle|start|brake|land|hard|walk|run|sprint|turn)$/.test(

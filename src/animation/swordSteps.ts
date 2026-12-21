@@ -43,6 +43,20 @@ export class SwordSteps {
         f.entry = f.speed;
       }
     }
+    if (action==="plungeLand") {
+      // Split stance catches the falling weight. Rear toe braces while the
+      // front knee loads, then draw the rear foot under the torso first.
+      const recover=ease((t-.22)/.4);
+      this.sweep=this.pivot=this.velocity=0;
+      this.advance=(.115+.079*ease(t/.09))*(1-recover)*clearance;
+      this.right.reach=.385*(1-recover)*(.4+.6*clearance);
+      this.left.reach=-.37*(1-ease((t-.18)/.34));
+      this.left.roll=.405*(1-recover);
+      this.right.roll=this.left.speed=this.right.speed=0;
+      this.left.lift=.083*Math.sin(Math.PI*ease((t-.18)/.34));
+      this.right.lift=.062*Math.sin(Math.PI*recover);
+      return;
+    }
     if (!timing) {
       this.sweep = this.pivot = this.advance = this.velocity = 0;
       for (const f of [this.left, this.right])

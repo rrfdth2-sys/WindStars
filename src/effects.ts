@@ -1,4 +1,4 @@
-import { beat,aerialCuts } from "./animation/beats";
+import { beat,airBeat } from "./animation/beats";
 import * as T from "three";
 import { group, mesh, glow, V } from "./art";
 import { PI, cos, sin, clamp } from "./land";
@@ -105,12 +105,13 @@ export class Effects {
   // One reusable ribbon. Samples are endpoints from the completed skin pose.
   traceBlade(bone:T.Object3D,name:string,t:number,dt:number){
     if(!dt)return;
-    const aerial = name==="riser" || name==="chase";
-    const skill=name==="heavy" || aerial,drop=name==="plunge";
-    const center=aerial?aerialCuts[name].contact:skill?.39:drop?.25:(beat(name)?.contact??0);
-    const active=(drop ? t > .035 && t < .52 :
-      (skill || name.startsWith("slash")) && Math.abs(t-center)<(skill?.21:.158));
-    if(this.prior!==name||dt>.1)this.count=0;
+    const aerial = airBeat(name);
+    const skill=name==="heavy" || !!aerial;
+    const center=aerial?.contact ?? (skill?.39:(beat(name)?.contact??0));
+    const active=name==="plungePrep" ? t>.085 : name==="plunge" ? t<.34 :
+      (skill || name.startsWith("slash")) && Math.abs(t-center)<(skill?.165:.158);
+    const continuous=name==="plunge" && this.prior==="plungePrep";
+    if(this.prior!==name && !continuous || dt>.1)this.count=0;
     this.prior=name;
     for(let i=0;i<this.count;i++)this.fading[i]+=dt;
     while(this.count&&this.fading[this.count-1]>.15)this.count--;
@@ -130,7 +131,7 @@ export class Effects {
     for(let i=0;i<this.count;i++){
       const a=(1-this.fading[i]/.15)*(skill?1.28:.76);
       c.setXYZ(i*2,0,0,0);
-      const gold = skill && name!=="riser";
+      const gold = skill && name!=="riser" && name!=="returnCut";
       c.setXYZ(i*2+1,gold?a:.24*a,.82*a,gold?.31*a:a);
     }
     c.needsUpdate=geo.attributes.position.needsUpdate=true;
