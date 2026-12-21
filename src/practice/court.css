@@ -1,0 +1,97 @@
+.practice #radarMount,
+.practice .right .pill,
+.practice #F,
+.practice #route,
+.practice #content,
+.practice #installed-build {
+  display: none !important;
+}
+.practice .region {
+  position: static;
+  white-space: nowrap;
+}
+.practice #en {
+  font: 14px/1.3 sans-serif;
+  letter-spacing: 1px;
+}
+.practice .left {
+  pointer-events: none;
+}
+.practice .right {
+  gap: 8px;
+}
+.practice .right button {
+  transform: none;
+  height: 44px;
+  min-width: 44px;
+}
+.practice #how,
+.practice #home {
+  padding: 0 15px;
+  width: auto;
+  white-space: nowrap;
+}
+.practice #home {
+  border-color: #fce1ac;
+  color: #ffe9b6;
+}
+.practice #instructions {
+  max-width: min(92vw, 510px);
+  padding: 22px 26px;
+  line-height: 1.55;
+}
+.practice #instructions button {
+  float: right;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  margin: 0;
+}
+.practice #instructions h2 {
+  margin: 5px 0;
+  color: #ffdf9f;
+}
+.practice #instructions dl {
+  display: grid;
+  grid-template-columns: 3em 1fr;
+  gap: 9px 5px;
+  margin-bottom: 4px;
+}
+.practice #instructions dt {
+  color: #ffe2aa;
+}
+.practice #instructions dd {
+  margin: 0;
+}
+@media (max-width: 600px) {
+  .practice .right {
+    transform: none;
+    gap: 5px;
+    right: 10px;
+  }
+  .practice .right button {
+    font-size: 13px;
+    min-width: 38px;
+    height: 38px;
+    width: 38px;
+  }
+  .practice #how,
+  .practice #home {
+    padding: 0 10px;
+  }
+  .practice #photo {
+    display: none;
+  }
+  .practice #name {
+    font-size: 23px;
+    letter-spacing: 3px;
+  }
+  .practice #en {
+    font-size: 14px;
+    letter-spacing: 0;
+  }
+  .practice #vitals {
+    bottom: 8px;
+    width: 105px;
+  }
+}

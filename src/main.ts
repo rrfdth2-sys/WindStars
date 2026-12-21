@@ -68,6 +68,7 @@ import type {AtlasItem} from "./cartography/atlas-host";
 import { surface } from "./sound/valley";
 import { start, sound, chime } from "./audio";
 const packs = new UpdateManager();
+const training = import.meta.env.VITE_C03_COURT === "1";
 const m02Candidate=import.meta.env.VITE_WS_M02_WORLD==="1";
 const m02Dual=m02Candidate&&import.meta.env.VITE_WS_M02_DUAL==="1";
 const jointCandidate=m02Dual&&import.meta.env.VITE_WS_U01_JOINT==="1";
@@ -94,12 +95,14 @@ async function fail(err: unknown) {
   if (msg) msg.textContent = "加载失败 · " + String(err);
 }
 async function boot() {
+  if (training) el("loading").querySelector("small")!.textContent = "云上演武场　·　正在准备角色";
+  const practiceModule = training ? await import("./practice/court") : undefined;
   let railWeatherReady=false;
   const copy = jointCandidate && import.meta.env.VITE_WS_U01_V2_COPY==="1"
     ? prepareV2Copy(localStorage,location.href) : null;
-  const book = copy?.book ?? new SaveBook(jointCandidate?localRailCandidateStorage(sessionStorage,"windstars.u01."):m02Dual?localRailCandidateStorage(sessionStorage,"windstars.m02-dual."):m02Through?localRailCandidateStorage(sessionStorage):preview||m02Candidate?sessionStorage:localStorage),
+  const book = copy?.book ?? new SaveBook(training ? localRailCandidateStorage(sessionStorage,"windstars.c03-court.") : jointCandidate?localRailCandidateStorage(sessionStorage,"windstars.u01."):m02Dual?localRailCandidateStorage(sessionStorage,"windstars.m02-dual."):m02Through?localRailCandidateStorage(sessionStorage):preview||m02Candidate?sessionStorage:localStorage),
     prefs = book.data.prefs;
-  const loadingPacks = packs.start(jointCandidate&&import.meta.env.VITE_WS_M02_RIDGE_LINK==="1"?"u01-g-ridge-link-test":jointCandidate&&import.meta.env.VITE_WS_M02_RIDGE_WEST==="1"?"u01-g-ridge-west-test":jointCandidate&&import.meta.env.VITE_WS_M02_DUAL_END_POCKETS==="1"?"u01-g-dual-end-test":jointCandidate&&import.meta.env.VITE_WS_M02_SILVER_WEST_POCKET==="1"?"u01-g-silver-west-test":jointCandidate&&import.meta.env.VITE_WS_M02_MIRROR_TRUNK_POCKET==="1"?"u01-g-mirror-trunk-test":jointCandidate&&import.meta.env.VITE_WS_U01_RETURN_MOUTH_PILOT==="lap"?"u01-g-return-first-lap-test":jointCandidate&&import.meta.env.VITE_WS_U01_RETURN_MOUTH_PILOT?"u01-g-return-mouth-test":jointCandidate&&import.meta.env.VITE_WS_U01_RETURN_COLD?"u01-g-return-cold-test":jointCandidate&&import.meta.env.VITE_WS_U01_JADE_BANK_NEXT==="1"?"u01-g-jade-bank-next-test":jointCandidate&&import.meta.env.VITE_WS_U01_S43_NEXT==="1"?"u01-g-s43-next-test":jointCandidate&&import.meta.env.VITE_WS_U01_G_S43==="1"?"u01-g-s43-test":jointCandidate&&import.meta.env.VITE_WS_U01_G_MANUAL_LIFT==="1"?"u01-g-manual-lift":jointCandidate&&import.meta.env.VITE_WS_U01_G==="1"?"u01-g-candidate":jointCandidate?"u01-candidate":m02Dual?"m02-dual-candidate":m02Through?"m02-through-candidate":m02Candidate?"m02-candidate":preview);
+  const loadingPacks = training ? undefined : packs.start(jointCandidate&&import.meta.env.VITE_WS_M02_RIDGE_LINK==="1"?"u01-g-ridge-link-test":jointCandidate&&import.meta.env.VITE_WS_M02_RIDGE_WEST==="1"?"u01-g-ridge-west-test":jointCandidate&&import.meta.env.VITE_WS_M02_DUAL_END_POCKETS==="1"?"u01-g-dual-end-test":jointCandidate&&import.meta.env.VITE_WS_M02_SILVER_WEST_POCKET==="1"?"u01-g-silver-west-test":jointCandidate&&import.meta.env.VITE_WS_M02_MIRROR_TRUNK_POCKET==="1"?"u01-g-mirror-trunk-test":jointCandidate&&import.meta.env.VITE_WS_U01_RETURN_MOUTH_PILOT==="lap"?"u01-g-return-first-lap-test":jointCandidate&&import.meta.env.VITE_WS_U01_RETURN_MOUTH_PILOT?"u01-g-return-mouth-test":jointCandidate&&import.meta.env.VITE_WS_U01_RETURN_COLD?"u01-g-return-cold-test":jointCandidate&&import.meta.env.VITE_WS_U01_JADE_BANK_NEXT==="1"?"u01-g-jade-bank-next-test":jointCandidate&&import.meta.env.VITE_WS_U01_S43_NEXT==="1"?"u01-g-s43-next-test":jointCandidate&&import.meta.env.VITE_WS_U01_G_S43==="1"?"u01-g-s43-test":jointCandidate&&import.meta.env.VITE_WS_U01_G_MANUAL_LIFT==="1"?"u01-g-manual-lift":jointCandidate&&import.meta.env.VITE_WS_U01_G==="1"?"u01-g-candidate":jointCandidate?"u01-candidate":m02Dual?"m02-dual-candidate":m02Through?"m02-through-candidate":m02Candidate?"m02-candidate":preview);
   const railEntry=m02Candidate?(import.meta.env.VITE_WS_M02_NORTH_BORE==="1"?await import("./cartography/m02-north-bore-entry"):import.meta.env.VITE_WS_M02_RETURN_SAMPLE==="1"?await import("./cartography/m02-return-sample-entry"):m02Dual?await import("./cartography/m02-dual-entry"):m02Through?await import("./cartography/m02-world-through-entry"):import.meta.env.VITE_WS_M02_TEMPLATE
     ?await import("./cartography/m02-template-entry"):await import("./cartography/m02-world-entry")):undefined;
   await railEntry?.mountM02Landscape();
@@ -186,6 +189,7 @@ async function boot() {
   expedition(scene,phys,assets.scenery.scene);
   const school=reef(scene,phys,assets.scenery.scene);
   if(world.cavern.artsReady)await world.cavern.artsReady;
+  practiceModule?.buildCourt(scene,phys);
   batch(scene);
   const rockQuality=paintWorld(scene, assets.paint, assets.scenery.scene, quality);
   // Cull local lights and decorative effects independently of landmark silhouettes.
@@ -391,9 +395,9 @@ async function boot() {
     clearTimeout(timer);
     timer = window.setTimeout(() => (el("toast").style.opacity = "0"), 2900);
   }
-  let startNotice =
+  let startNotice = training ? "" :
     sessionStorage.getItem("windstars.rollback") || packs.note || book.notice;
-  sessionStorage.removeItem("windstars.rollback");
+  if (!training) sessionStorage.removeItem("windstars.rollback");
   // A typed compile switch, never an app URL. Bind before the native restore.
   if (__WS_PRIVATE_FACADES__)
     (await import("../studio/forge/rustic-fronts")).registerCottageYardKit(scene,assets.scenery.scene);
@@ -434,7 +438,7 @@ async function boot() {
           : "沿金环靠近星核"),
     );
   }
-  manage(packs, book, world, save, travel);
+  if (!training) manage(packs, book, world, save, travel);
   input("flow").checked = book.data.clock.flow;
   select("weather").selectedIndex = Math.min(
     select("weather").options.length - 1,
@@ -813,7 +817,7 @@ async function boot() {
   onkeydown = (e) => {
     start();
     if(rail?.keyEvent(e,true)){e.preventDefault();return;}
-    if (e.repeat || dialog.open || (rail?.busy()&&e.code==="KeyX")) return;
+    if (e.repeat || dialog.open || arena?.info.open || (rail?.busy()&&e.code==="KeyX")) return;
     if (
       e.code === "KeyH" ||
       (document.body.classList.contains("hidden") && e.code === "Escape")
@@ -821,11 +825,12 @@ async function boot() {
       hide();
       return;
     }
+    if (arena && !lens && e.code === "KeyT") { arena.reset(); return; }
     if (e.code === "KeyP" || (lens && e.code === "Escape")) photo();
     else if (e.code === "Escape") {
       e.preventDefault();
       settings();
-    } else if (!lens && e.code === "KeyM") showMap();
+    } else if (!training && !lens && e.code === "KeyM") showMap();
     else if (!lens && e.code === "KeyZ") attackEdge("keyboard","down");
     else if (!lens && commands[e.code]) game.press(commands[e.code]);
     keys.add(e.code);
@@ -922,6 +927,14 @@ async function boot() {
   el("run").onlostpointercapture = () => (down = false);
   const key = (s: string) => Number(keys.has(s)),
     dir = new V();
+  let shoulder = 0, swimDrop = 0;
+  const arena=practiceModule?.practice(game,()=>{
+    releaseControls();
+    yaw=heading=shoulder=swimDrop=0;
+    pitch=.16;
+    distance=4.35;
+    game.aim(0);
+  },releaseControls);
   function simulate(dt: number) {
     pad.sample(!!rail?.busy(),lens);
     yaw+=pad.look*dt*2.7;
@@ -952,6 +965,7 @@ async function boot() {
     }
     const transported=rail?.tick(dt);
     if(!transported)game.tick(dir, run, up || pad.up || !!key("Space"), heading);
+    if (arena) { arena.tick(); return; }
     world.tick(p);
     school.tick(dt,p,quality);
     if (zone.opened && record(book.data.visits, gateId)) save();
@@ -995,7 +1009,6 @@ async function boot() {
       }
     });
   }
-  let shoulder = 0, swimDrop = 0;
   function follow(dt: number) {
     camera.rotation.set(-pitch, -yaw, 0, "YXZ");
     if (lens) {
@@ -1131,7 +1144,8 @@ async function boot() {
     last = now;
     renderer.info.reset();
     t += dt;
-    if (!dialog.open) {
+    const paused = dialog.open || !!arena?.info.open;
+    if (!paused) {
       if (input("flow").checked) hour = (hour + dt / 60) % 24;
       acc += dt;
       while (acc >= step) {
@@ -1177,7 +1191,7 @@ async function boot() {
     lod(camera, quality, underground);
     rail?.restoreHero();
     hero.update(
-      dialog.open ? 0 : dt,
+      paused ? 0 : dt,
       t,
       game.anim,
       hypot(velocity.x, velocity.z),
@@ -1195,10 +1209,10 @@ async function boot() {
     if(label)meter.style.setProperty("--charge",String(game.chargeProgress));
     if (swordButton.classList.contains("sword-ready") !== chargeReady)
       swordButton.classList.toggle("sword-ready", chargeReady);
-    game.fx.traceBlade(hero.bone("blade"),game.anim,game.motion.age,dialog.open?0:dt);
+    game.fx.traceBlade(hero.bone("blade"),game.anim,game.motion.age,paused?0:dt);
     rail?.draw(acc/step);
     rail?.updateUI();
-    game.fx.draw(dialog.open ? 0 : dt, p, game.anim === "frost");
+    game.fx.draw(paused ? 0 : dt, p, game.anim === "frost");
     zone.tick(t, dt);
     court(t);
     landmarks.animate(t, game.mill > 0 ? dt : 0);
@@ -1264,7 +1278,7 @@ async function boot() {
           game.swim ||
           game.climb ||
           lens ||
-          dialog.open,
+          paused,
         surface: waters.sample(p,t,.025) ? "shallow-water" : surface(region, indoor, Math.max(0,p.y)),
         weather: {
           rain: weather === 2 && !underground ? 1 : 0,
@@ -1274,7 +1288,7 @@ async function boot() {
       +input("volume").value,
     );
     frame++;
-    {
+    if (!arena) {
       const inCourt = p.y >= 96 && Math.abs(p.x - 130) < 13 && p.z < -200;
       el("name").textContent =
         world.label(p) || (inCourt ? "天弦星庭" : sites[region][0]);
@@ -1310,6 +1324,7 @@ async function boot() {
       if(target&&!wet)routeHud.textContent=target;
       radar(p.x, p.z, yaw, points, open, route, layer, world,wayfinding.plan);
     }
+    else el("read").textContent = hour.toFixed(1);
     el("bar").style.width = game.energy * 100 + "%";
     el("hp").style.width = game.health + "%";
     el("wings").style.width = game.wing * 100 + "%";

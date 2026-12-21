@@ -30,6 +30,7 @@ type Foe = {
   hp: number;
   delay: number;
   metal: boolean;
+  practice?: boolean;
 };
 export class Adventure {
   motion = new MotionSample();
@@ -487,6 +488,14 @@ export class Adventure {
   }
   enemies() {
     for (let f of this.foes) {
+      if (f.practice) {
+        // Keep the original hit test, particles and damage. Only disable AI.
+        f.root.position.lerp(f.home, .18);
+        f.root.position.addScaledVector(f.push, step);
+        f.push.multiplyScalar(.76);
+        f.root.rotation.y += step;
+        continue;
+      }
       f.delay -= step;
       if (f.hp <= 0) {
         if (f.delay <= 0) {

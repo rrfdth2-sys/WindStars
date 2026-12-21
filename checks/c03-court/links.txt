@@ -1,0 +1,46 @@
+PASS stowed hip transform "hand1"
+PASS draw / palm binding [0.002,-0.046,-0.017]
+PASS return to hip ""
+PASS four beats / 24 taps / four resolves {"track":["slash1","slash2","slash3","slash4"],"contacts":[1,2,3,4]}
+PASS forward arcs, per-stage min Z [-1.827933802712863,-1.7377453610235918,-1.8594252858143214,-1.8823010934243847]
+PASS balance / shoulder / pivot / stance / bounded wrist {"shift":0.07721591534676381,"turn":0.7251447795142989,"pivot":3,"steps":0.8122201127762061,"twist":0.3761350578898467}
+PASS early inputs expire ""
+PASS 10 Hz sampling ""
+PASS hold draws and telegraphs without resolving ""
+PASS intentional ground release resolves exactly once ["heavy"]
+PASS cancelled hold never releases a strike ""
+PASS rising attack does not force descent ""
+PASS descending tap, visible sword below grip, real capsule floor and one recovery strike {"phases":["plungePrep","plunge","plungeLand"],"strikes":["plungeLand"],"tipBelow":-0.5383604462104188,"speed":16.6445}
+PASS powered flight fixture is active before input ""
+PASS flight press immediately exits flight and starts the shared sword plunge ""
+PASS airborne wings use the same single landing resolution as a jumping plunge ""
+PASS wall climb gate rejects a sword tap ""
+PASS climbing conflict prevents wing plunge ""
+PASS swim gate rejects a sword tap ""
+PASS swimming conflict prevents wing plunge ""
+PASS carrier occupancy rejects sword without touching support ""
+PASS occupied carrier prevents wing plunge ""
+PASS supporting carrier prevents wing plunge ""
+PASS solid wall suppresses sword contact across rooms ""
+PASS different vertical floor is not hit ""
+PASS warp clears action ""
+PASS 25 ticks still a tap ""
+PASS 26 ticks a single charged release ""
+PASS early dodge cannot skip contact ""
+PASS late dodge cancels recovery ""
+PASS damage interrupts the charge ""
+PASS interruption recovers without queued hit ""
+PASS air hold cannot leak into grounded slash ""
+PASS repeated air taps, one real landing ["plungeLand"]
+PASS jump buffered on actual landing 5.839
+PASS wall tuck / capsule and centreline 21.432793764270528
+PASS grounded chain / ramp {"drift":0.00300216735393901,"worstBend":1.9559893452113077,"minToe":-0.0009194061906896422,"maxToe":0.22789712493226943,"lowPose":["slash4",0.3833333333333333,-1,0.6738262371070678]}
+PASS grounded chain / step {"drift":6.743495761743046e-7,"worstBend":1.784374698172366,"minToe":0.0010038453233960354,"maxToe":0.22145085669825448,"lowPose":["idle",0,-1,0.3241065793762064]}
+PASS grounded chain / wall {"drift":0,"worstBend":1.8291001484935752,"minToe":0.001003845322856023,"maxToe":0.2214508566990503,"lowPose":["idle",0,-1,0.3241065780916419]}
+PASS sword recovery / stop at one {"states":["slash1"],"wrist":0.38026314261734867}
+PASS sword recovery / stop at two {"states":["slash1","slash2"],"wrist":0.3674642850893458}
+PASS sword recovery / stop at three {"states":["slash1","slash2","slash3"],"wrist":0.38026314261734867}
+PASS sword recovery / queued links {"states":["slash1","slash2","slash3","slash4"],"wrist":0.38026314261734867}
+PASS sword recovery / late links {"states":["slash1","slash2","slash3","slash4"],"wrist":0.37491432256512996}
+PASS sword recovery / 15 Hz {"states":["slash1","slash2","slash3","slash4"],"wrist":0.3744068506991673}
+PASS sword recovery / 10 Hz {"states":["slash1","slash2","slash3","slash4"],"wrist":0.37439742918007424}

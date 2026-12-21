@@ -1,0 +1,245 @@
+import * as T from "three";
+import { mesh, cyl } from "../art";
+import type { Adventure } from "../game";
+import type { Physics } from "../physics";
+import "./court.css";
+
+// Local coordinates on a separate, elevated training floor. The world below
+// is scenery only. All walkable surfaces use the ordinary Rapier world.
+const X = 35,
+  Y = 78,
+  Z = 110,
+  radius = 24;
+const jade = 0x286074,
+  gold = 0xedb86c,
+  marble = 0xc4d3dc,
+  slate = 0x7196aa;
+const marks = [
+  [-1.31, -2.14],
+  [-8, -6],
+  [8, -6],
+];
+export function buildCourt(scene: T.Scene, phys: Physics) {
+  const deck = new T.Group();
+  deck.position.set(X, Y, Z);
+  scene.add(deck);
+  const box = (
+    x: number,
+    y: number,
+    z: number,
+    w: number,
+    h: number,
+    d: number,
+    c: number,
+    a = 0,
+  ) => {
+    const m = mesh(deck, new T.BoxGeometry(w, h, d), c, x, y, z);
+    m.rotation.x = a;
+    const body = phys.box(X + x, Y + y, Z + z, w, h, d);
+    if (a) body.setRotation(m.quaternion);
+  };
+  cyl(deck, jade, 0, -0.64, 0, radius, 23, 1.16, 128);
+  cyl(deck, marble, 0, -0.05, 0, radius, radius, 0.1, 128);
+  phys.disc(X, Y - 0.6, Z, radius, 0.6);
+  const ring = (r: number, w: number, c: number, x = 0, z = 0, y = 0.009) => {
+    const m = mesh(deck, new T.RingGeometry(r - w, r, 128), c, x, y, z);
+    m.rotation.x = -Math.PI / 2;
+    m.castShadow = false;
+  };
+  for (const r of [3.6, 6, 11.8, 16, 21, 23.8]) {
+    ring(r, 0.088, jade);
+    ring(r - 0.13, 0.036, gold);
+  }
+  for (let i = 0; i < 32; i++) {
+    const a = (i * Math.PI) / 16,
+      x = Math.sin(a),
+      z = Math.cos(a);
+    const inlay = mesh(
+      deck,
+      new T.BoxGeometry(0.028, 0.008, 17.35),
+      slate,
+      12.3 * x,
+      0.003,
+      12.3 * z,
+    );
+    inlay.rotation.y = a;
+    const gem = mesh(
+      deck,
+      new T.OctahedronGeometry(1),
+      i % 4 ? gold : jade,
+      5.35 * x,
+      0.012,
+      5.35 * z,
+    );
+    gem.rotation.y = a;
+    gem.scale.set(i % 4 ? 0.1 : 0.34, 0.012, i % 4 ? 0.28 : 1.28);
+    if (i % 2) continue;
+    const px = x * 23.35,
+      pz = z * 23.35;
+    const h = i % 4 ? 1.12 : 2.65;
+    cyl(deck, jade, px, h / 2, pz, 0.21, 0.35, h, 8);
+    cyl(deck, gold, px, h, pz, 0.34, 0.32, 0.13, 8);
+    cyl(deck, gold, px, 0.15, pz, 0.4, 0.5, 0.3, 8);
+    mesh(
+      deck,
+      new T.OctahedronGeometry(0.32),
+      0x51e8e6,
+      px,
+      h + 0.47,
+      pz,
+    ).scale.y = 1.5;
+    phys.box(X + px, Y + (h + 0.86) / 2, Z + pz, 0.57, h + 0.86, 0.57);
+  }
+  for (const [x, z] of marks) {
+    ring(1.05, 0.18, jade, x, z, 0.019);
+    ring(0.81, 0.05, gold, x, z, 0.019);
+  }
+  // Both approaches end at the same 2.4 m landing. The narrow bridge
+  // leaves room for a long run on the rest of the disc.
+  for (let i = 1; i <= 12; i++) {
+    box(-13, 0.1 * i, 4.4 - 0.6 * i, 4, 0.2 * i, 0.6, i % 2 ? slate : marble);
+  }
+  box(-13, 1.2, -4.8, 4, 2.4, 3.4, jade);
+  box(13, 1.2, -4.8, 4, 2.4, 3.4, jade);
+  const a = Math.atan2(2.4, 7.2);
+  box(
+    13,
+    1.2 - 0.14 * Math.cos(a),
+    0.5 - 0.14 * Math.sin(a),
+    4,
+    0.28,
+    Math.hypot(7.2, 2.4),
+    slate,
+    a,
+  );
+  for (const s of [-1, 1]) {
+    box(s * 13, 1.2, -10, 1.35, 2.4, 7, slate);
+  }
+  box(0, 1.2, -15.5, 28, 2.4, 4, jade);
+  // Gilt inlays on the vertical face make the edge readable on approach.
+  for (const y of [0.18, 2.22]) {
+    mesh(deck, new T.BoxGeometry(28, 0.12, 0.035), gold, 0, y, -13.49);
+    mesh(
+      deck,
+      new T.BoxGeometry(28, 0.04, 0.035),
+      marble,
+      0,
+      1.2 + (y - 1.2) * 0.84,
+      -13.49,
+    );
+  }
+  for (let x = -12; x <= 12; x += 3) {
+    for (const s of [-1, 1]) {
+      const edge = mesh(
+        deck,
+        new T.BoxGeometry(1.65, 0.055, 0.04),
+        gold,
+        x + s * 0.75,
+        1.2,
+        -13.48,
+      );
+      edge.rotation.z = s * 0.42;
+    }
+    const jewel = mesh(
+      deck,
+      new T.OctahedronGeometry(1),
+      0x7bdfe7,
+      x,
+      1.2,
+      -13.45,
+    );
+    jewel.scale.set(0.32, 0.62, 0.055);
+  }
+  for (const z of [-17.3, -13.7])
+    mesh(deck, new T.BoxGeometry(27.75, 0.012, 0.12), gold, 0, 2.4, z);
+}
+
+export function practice(
+  game: Adventure,
+  resetCamera: () => void,
+  release: () => void,
+) {
+  document.body.classList.add("practice");
+  document.title = "云上演武场 · WindStars";
+  const right = document.querySelector(".right")!;
+  const home = document.createElement("button");
+  home.id = "home";
+  home.textContent = "↺ 归位";
+  home.title = "回到中央并恢复技能  T";
+  right.prepend(home);
+  const help = document.createElement("button");
+  help.id = "how";
+  help.textContent = "操作";
+  right.prepend(help);
+  const info = document.createElement("dialog");
+  info.id = "instructions";
+  info.innerHTML = `<button aria-label="关闭">×</button><h2>云上演武场</h2>
+  <p>左侧台阶，右侧斜坡。沿窄桥跑上高台，向场心跃下试落击。蓝金靶不会还手。</p>
+  <dl><dt>移动</dt><dd>左摇杆或 WASD，按住奔跑或 Shift 加速</dd>
+  <dt>镜头</dt><dd>拖动画面旋转，双指或滚轮缩放</dd>
+  <dt>挥剑</dt><dd>轻点剑钮、鼠标左键或 Z，跟随出剑连按四次</dd>
+  <dt>蓄力</dt><dd>长按攻击，亮起金环后松开</dd>
+  <dt>落击</dt><dd>点「跃」或空格，开始下落后轻点攻击</dd>
+  <dt>闪避</dt><dd>双箭头或 X</dd>
+  <dt>飞行</dt><dd>点翅膀或 R 起飞、收翼。按住「升」上升，按住「俯冲」下降</dd>
+  <dt>归位</dt><dd>回到场心并恢复技能，也可按 T</dd></dl>`;
+  document.body.append(info);
+  info.querySelector("button")!.onclick = () => info.close();
+  help.onclick = () => {
+    release();
+    info.showModal();
+  };
+  const name = document.getElementById("name")!,
+    label = document.getElementById("en")!;
+  name.textContent = "云上演武场";
+  document.querySelector(".guide.end")!.textContent =
+    "Z 挥剑　X 闪避　R 飞行　T 归位";
+  for (const extra of game.foes.splice(marks.length))
+    extra.root.removeFromParent();
+  game.foes.forEach((f, i) => {
+    const [x, z] = marks[i];
+    f.home.set(X + x, Y + 1, Z + z);
+    f.practice = true;
+  });
+  let hits = 0;
+  const update = () => {
+    label.textContent = "命中 " + hits + "　·　长按剑钮蓄力";
+  };
+  function reset() {
+    resetCamera();
+    game.warp(X, Y, Z, 0);
+    game.health = 100;
+    game.cd.E = game.cd.Q = game.cd.R = game.shake = game.inv = 0;
+    game.foes.forEach((f) => {
+      f.hp = 1000;
+      f.root.visible = true;
+      f.root.position.copy(f.home);
+      f.push.setScalar(0);
+      f.delay = 0;
+    });
+    hits = 0;
+    update();
+    home.blur();
+  }
+  home.onclick = reset;
+  reset();
+  return {
+    info,
+    reset,
+    tick() {
+      const p = game.p;
+      if (p.y < Y - 5 || Math.hypot(p.x - X, p.z - Z) > 42) {
+        reset();
+        game.toast("已回到场心");
+        return;
+      }
+      for (const f of game.foes) {
+        if (f.hp < 1000) {
+          hits++;
+          f.hp = 1000;
+          update();
+        }
+      }
+    },
+  };
+}

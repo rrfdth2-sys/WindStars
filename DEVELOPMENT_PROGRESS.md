@@ -699,3 +699,7 @@ or an Android benchmark. Old-map B24 geometry and storage untouched.
 - 接续 388114b，Web 0.4.0 独立体验构建 45b832f30d9323ac。src/animation/actions.ts、swordSteps.ts 和 sword.ts 延续换脚与转身时的骨盆、双脚和持剑动作，调整拔剑轨迹和收势。保留 R12 的大弓步、输入和判定时间。
 - [同帧对照、地图触屏、测试和复现](checks/c03-liyue-r13/README.md)。156 步状态、判定计时和物理位置一致，三次换段时双脚的相邻步位移变化量均方根下降约 30%–53%。Web 模拟四次轻点对应四次顺序判定。46 项剑术与地形检查、27 项 Node 用例通过。
 - 斜坡最低靴尖标记低于地面约 0.92 毫米。地图录像缓存各机位背景。未测 Android 真机和全地图，未签发 APK。
+
+## C03 璃月 · 云上演武场
+- 接续 2cc91c0，Web 0.4.0 独立体验构建 7b5b6cf95ad4dda3。用 VITE_C03_COURT=1 npm run build 启用。沿用原角色、控制器、物理与主循环。新增圆台、三只可反复命中的练习靶、台阶、坡道、窄桥和归位功能。
+- [运行画面、日志与恢复位置](checks/c03-court/README.md)。Web 触屏模拟四次命中、跳跃落击、摇杆、飞行、回场与存档隔离通过，键盘蓄力及两侧登台通过。普通游戏 46 项剑术和地形测试通过。未测 Android 真机及实体手柄，未签发 APK。
