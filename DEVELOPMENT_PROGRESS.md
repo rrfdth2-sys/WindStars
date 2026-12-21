@@ -711,3 +711,7 @@ or an Android benchmark. Old-map B24 geometry and storage untouched.
 ## C03 璃月 R15 · 前冲追斩与全身下劈
 - 接续 4933368，Web 0.4.0 演武场体验构建 67d76183eb3e61d2。上挑后三段追击，依次斜切、反挑、回旋，自动下劈或提前点剑结束。取消两键的固定冷却，沿用原物理、落地和碰撞。普通探索保留风场与冰桥。
 - [实景、同帧对照、测试与复现](checks/c03-liyue-r15/README.md)。固定输入平地单靶由两击 1.59 米变为五击 7.54 米。76 项剑术回归、Web 触屏模拟和演武场存档隔离通过。未测 Android 真机及全部地图交通，未签发 APK。恢复时从 src/animation/beats.ts 和 src/game.ts 的 courtCut、dropCut 接续。
+
+## C03 璃月 R16 · 旋身坠剑
+- 接续 8100839，演武场 Web 0.4.0 体验构建 54d13b3037884816。低空沿用下劈，净空至少 12 米且估计剩余时间至少 0.6 秒时，收翼翻转、举剑倒置旋坠，临地转正并接原落地缓冲。角色和镜头朝向独立。沿用原控制器、剑柄、接地判定及存档。
+- [实景、同帧对照、测试和恢复入口](checks/c03-liyue-r16/README.md)。84 项剑术与碰撞检查通过，Web 触屏演武场与普通探索飞行回归通过。未测 Android 真机、手柄和完整地图交通，未签发 APK。从 src/animation/spiral.ts、src/game.ts 的 startSpiral 和 src/character.ts 接续。

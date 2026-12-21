@@ -181,6 +181,7 @@ export class Adventure {
   private wingPlunge = false;
   play(name: string, duration: number) {
     if (name !== "plunge" && name !== "plungeLand") this.wingPlunge = false;
+    if(name!=="plunge" && this.motion.spiral.active)this.motion.spiral.reset();
     this.action = name;
     this.left = duration;
   }
@@ -204,6 +205,19 @@ export class Adventure {
     const {x,y,z} = this.p;
     return this.phys.ray(new V(x,y+.25,z),new V(0,-1,0),.84) >= .83;
   }
+  private plungeGap() {
+    const floor=this.phys.ray(this.p,down,32);
+    const water=waters.sample(this.p,this.time,32);
+    return water && water.depth>=.82 ? Math.max(0,Math.min(floor,this.p.y-water.surfaceY)) : floor;
+  }
+  private startSpiral() {
+    if(!this.motion.spiral.begin(this.plungeGap(),Math.max(15.5,-this.v.y)))return false;
+    this.wingPlunge=true;
+    this.v.y=Math.min(this.v.y,-15.5);
+    this.play("plunge",6.5);
+    this.hint("旋身坠剑");
+    return true;
+  }
   private startWingPlunge() {
     const water = pool(this.p, this.time);
     if (this.swordUnsafe(true) || water && this.p.y <= water.surfaceY + .12 ||
@@ -220,6 +234,7 @@ export class Adventure {
     this.v.z *= .25;
     this.v.y = Math.min(this.v.y, -15.5);
     this.faceSword();
+    if(this.startSpiral())return;
     // The ordinary jump plunge keeps its existing short wind-up and timer.
     // Flight can start much higher; keep the pose until the real landing, with a bounded timeout.
     this.wingPlunge = true;
@@ -361,6 +376,7 @@ export class Adventure {
     this.cancelSwordInput();
     this.queue=this.queue.filter(r=>r.code!=="Q");
     this.faceSword(dir);
+    if(this.startSpiral())return;
     this.v.y=Math.min(this.v.y,0);
     // Shorten the wind-up only if a fast fall is about to touch down.
     const gap=this.phys.ray(this.p,down,7);
@@ -959,6 +975,11 @@ export class Adventure {
       splash(.22);
     }
     this.motion.observe(h,this.phys.relative,this.yaw,this.anim,this.phys.grounded && !this.swim && !this.fly,v.y,fall);
+    if(this.motion.spiral.active){
+      if(this.anim==="plunge" && this.air)
+        this.motion.spiral.sample(this.motion.age,h,this.plungeGap(),-v.y);
+      else this.motion.spiral.reset();
+    }
     walker.value.copy(p);
   }
 }

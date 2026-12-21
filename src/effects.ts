@@ -22,7 +22,7 @@ export class Effects {
   );
   rune = new T.Group();
   light = new T.PointLight(0x73fdff, 0, 18);
-  private trace = new Float32Array(10*6);
+  private trace = new Float32Array(49*6);
   private fading = new Float32Array(10);
   private origin=new V();
   private top=new V();
@@ -40,10 +40,10 @@ export class Effects {
 
   constructor(scene: T.Scene) {
     const geo=this.swing.geometry,indices:number[]=[];
-    for(let i=0;i<18;i+=2)indices.push(i,i+1,i+2,i+1,i+3,i+2);
+    for(let i=0;i<96;i+=2)indices.push(i,i+1,i+2,i+1,i+3,i+2);
     geo.setIndex(indices);
     geo.setAttribute("position",new T.BufferAttribute(this.trace,3).setUsage(T.DynamicDrawUsage));
-    geo.setAttribute("color",new T.BufferAttribute(new Float32Array(60),3).setUsage(T.DynamicDrawUsage));
+    geo.setAttribute("color",new T.BufferAttribute(new Float32Array(this.trace.length),3).setUsage(T.DynamicDrawUsage));
     this.swing.visible=false;
     this.swing.layers.set(1);
     this.swing.frustumCulled=false;
@@ -103,8 +103,42 @@ export class Effects {
     this.light.color.set(c);
   }
   // One reusable ribbon. Samples are endpoints from the completed skin pose.
-  traceBlade(bone:T.Object3D,name:string,t:number,dt:number){
+  // Fold the same strip at the tip for two tapered lines. The helix
+  // follows the real hand around the fall axis, even if the camera orbits.
+  private spiralTrace(bone:T.Object3D, root:T.Vector3, weight:number){
+    this.count=0;
+    this.prior="spiral";
+    const fade=T.MathUtils.smoothstep(weight,.46,.94);
+    this.swing.visible=fade>0;
+    if(!fade)return;
+    bone.localToWorld(this.top.set(0,1.045,0));
+    const offset=Math.atan2(this.top.x-root.x,this.top.z-root.z);
+    const geo=this.swing.geometry,c=geo.attributes.color;
+    for(let i=0;i<=48;i++){
+      const u=Math.abs(i-24)/24, k=i*2;
+      const angle=offset-5.8*u+(i<24?PI:0);
+      const radius=.72*Math.sqrt(u);
+      const x=this.top.x+(root.x-this.top.x)*u+sin(angle)*radius;
+      const z=this.top.z+(root.z-this.top.z)*u+cos(angle)*radius;
+      const y=this.top.y+u*3.16;
+      const width=Math.sin(PI*u)*.14;
+      const glow=fade*(1-u)*(i<24?.9:1.62);
+      const p=k*3;
+      this.trace[p]=x;
+      this.trace[p+1]=y;
+      this.trace[p+2]=z;
+      this.trace[p+3]=x+sin(angle)*width*.46;
+      this.trace[p+4]=y+width;
+      this.trace[p+5]=z+cos(angle)*width*.46;
+      c.setXYZ(k,.28*glow,glow,1.3*glow);
+      c.setXYZ(k+1,0,0,0);
+    }
+    c.needsUpdate=geo.attributes.position.needsUpdate=true;
+    geo.setDrawRange(0,48*6);
+  }
+  traceBlade(bone:T.Object3D,name:string,t:number,dt:number,spiral?:{active:boolean,invert:number},root?:T.Vector3){
     if(!dt)return;
+    if (spiral?.active && root) return this.spiralTrace(bone,root,spiral.invert);
     const aerial = airBeat(name);
     const skill=name==="heavy" || !!aerial;
     const center=aerial?.contact ?? (skill?.39:(beat(name)?.contact??0));

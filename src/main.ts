@@ -1034,7 +1034,7 @@ async function boot() {
     if(canvas.dataset.m02ReturnCamera)delete canvas.dataset.m02ReturnCamera;
     const target = hero.root.position.clone();
     swimDrop = T.MathUtils.damp(swimDrop, game.swim ? 0.56 : 0, 9, dt);
-    target.y += 1.46-swimDrop;
+    target.y += 1.46-swimDrop-.91*game.motion.spiral.invert;
     const back = camera.getWorldDirection(new V()).negate();
     const boom = (world.inside(p) ? Math.min(2.82, distance) : distance) + 0.22;
     const probe = (origin: T.Vector3) =>
@@ -1210,7 +1210,7 @@ async function boot() {
     if(label)meter.style.setProperty("--charge",String(game.chargeProgress));
     if (swordButton.classList.contains("sword-ready") !== chargeReady)
       swordButton.classList.toggle("sword-ready", chargeReady);
-    game.fx.traceBlade(hero.bone("blade"),game.anim,game.motion.age,paused?0:dt);
+    game.fx.traceBlade(hero.bone("blade"),game.anim,game.motion.age,paused?0:dt,game.motion.spiral,hero.root.position);
     rail?.draw(acc/step);
     rail?.updateUI();
     game.fx.draw(paused ? 0 : dt, p, game.anim === "frost");

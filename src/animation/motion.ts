@@ -1,8 +1,10 @@
+import { Spiral } from "./spiral";
 import { MathUtils, Vector3 } from "three";
 const { clamp } = MathUtils;
 
 // Observations only. The host owns time, displacement and every collision.
 export class MotionSample {
+  readonly spiral = new Spiral();
   speed = 0;
   acceleration = 0;
   turn = 0;

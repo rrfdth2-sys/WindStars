@@ -185,6 +185,10 @@ export class TailPose {
       // in pelvis space after yaw, before inertia and the collision sweep.
       if (i === this.links.length - 1 && this.links.length > 2)
         this.target.applyAxisAngle(behind, 0.36 * stream - 0.55 * sweep);
+      // Narrow the sweep along the legs in the inverted spin. Retain
+      // per-link inertia and both leg and world contact constraints.
+      if (m.spiral.invert)
+        this.target.lerp(this.rest.set(.23-.42*u,-.88,.48-.28*u),m.spiral.invert).normalize();
       if (!this.initialized) {
         current.copy(this.target);
         velocity.setScalar(0);

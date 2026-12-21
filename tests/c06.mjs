@@ -147,6 +147,51 @@ await withBrowser(async (page) => {
     g.press("up");run(95);
     await check(strikes.filter(x=>x==="plungeLand").length===2&&!g.air,
       "airborne wings use the same single landing resolution as a jumping plunge");
+    // Compare the actual arm, blade, feet and head in world coordinates.
+    for(const [mode,meters,skip] of [
+      ["flight",6,1],["glide",11,1],["glide",13,1],["flight",28,1],
+      ["glide",32,4],["fall",35,6],["glide",96,1],
+    ]){
+      g.warp(80,110+meters,22,.74);
+      g.cd.R=0;
+      run(2);
+      if(mode==="flight")g.press("R");
+      if(mode==="glide")g.press("jump");
+      run(7);
+      if((mode==="glide"&&!g.glide)||(mode==="flight"&&!g.fly))throw Error("missing wing state");
+      const count=strikes.length,high=meters>=12;
+      tap();
+      let inverted=0,turns=0,lead=5,low=5,contact=false;
+      for(let j=0;j<300;j+=skip){
+        run(skip,zero,skip,({tip,base,state})=>{
+          const d=g.motion.spiral;
+          if(g.anim==="plungeLand"){
+            contact=true;
+            if(g.air||!phys.grounded||d.active)throw Error("false contact");
+          }
+          if(g.anim!=="plunge")return;
+          if(Math.abs(g.yaw-.74)>1e-5 || d.active!==high || d.turns<turns)throw Error("dive state");
+          turns=d.turns;
+          const head=pos(hero.bone("head"));
+          low=Math.min(low,head.y-110,tip.y-110);
+          if(d.invert>.999){
+            inverted++;
+            lead=Math.min(lead,head.y-tip.y);
+            if(state!=="swordSpiral" || tip.y>base.y-1 || Math.min(...[-1,1].map(s=>pos(hero.bone("foot"+s)).y))<head.y+.94)
+              throw Error("sword not leading");
+          }
+        },2.35);
+        if(j===12){tap();g.press("jump");}
+        if(contact)break;
+      }
+      await check(contact && strikes.length===count+1 && strikes.at(-1)==="plungeLand" &&
+        low>-.014 && (high ? inverted>0 && turns>.86 && lead>1.21 : !turns && !inverted),
+        "descent "+mode+" "+meters+"m / "+60/skip+"Hz",{inverted,turns,lead:inverted?lead:null,low});
+    }
+    g.warp(80,139,22,0);run(2);g.press("jump");run(4);tap();run(22);
+    const spinning=g.motion.spiral.invert===1;
+    g.warp(80,110,22,0);run(24);
+    await check(spinning&&!g.motion.spiral.active&&!g.motion.spiral.turns&&hero.actor.rotation.y===0,"reset during inversion");
     reset();g.climb=true;tap();
     await check(g.queue.length===0&&g.hold<0,"wall climb gate rejects a sword tap");
     g.fly=g.air=true;tap();

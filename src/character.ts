@@ -1,3 +1,4 @@
+import { spiralPose } from "./animation/spiral";
 import { Expression, expressionPaint } from "./animation/expression";
 import { blinkClosure, eyelids } from "./animation/blink";
 import { TailPose } from "./animation/tail";
@@ -371,7 +372,8 @@ export class Character {
       -1.64,
       0.16,
     );
-    this.airPitch = damp(
+    // Carry the glide angle into the forward roll instead of bobbing upright.
+    if (!sample.spiral.active || sample.age >= .235) this.airPitch = damp(
       this.airPitch,
       flying ? inclination * (1 - 0.88 * this.flare) : 0,
       10,
@@ -441,6 +443,17 @@ export class Character {
       water.roll,
       water.weight,
     );
+    const dive = sample.spiral;
+    if (dive.active) {
+      const w = dive.invert;
+      this.actor.rotation.set(
+        T.MathUtils.lerp(sample.age < .235 ? this.airPitch : 0, -Math.PI, w),
+        dive.turns * 2 * Math.PI,
+        this.airBank * (1 - w),
+        "YXZ",
+      );
+      this.poseState = w > .99 ? "swordSpiral" : "swordFlip";
+    }
     const pivot = new V(0, 0.94, 0).applyQuaternion(this.actor.quaternion);
     this.actor.position
       .set(0, T.MathUtils.lerp(0.94, water.height, water.weight), 0)
@@ -499,6 +512,7 @@ export class Character {
     )
       this.poseState = "step-over";
     this.attacks.apply(this.pose);
+    spiralPose(this.pose, dive);
     water.apply(this.pose);
     // Artist-authored local rotations keep all finger segment lengths fixed.
     // The thumb opposes the index last. The blade socket stays on the wrist.
