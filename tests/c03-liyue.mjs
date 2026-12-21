@@ -349,17 +349,21 @@ await withBrowser(async (page) => {
     await page.evaluate(() => prepareLane());
     const rows = [];
     const sample = process.env.COMBO === "sample";
-    for (let frame = 0; frame < 52; frame++) {
-      const ticks = await page.evaluate((frame) => {
-        return Array.from({ length: 3 }, (_, i) => {
-          if ([6, 29, 54, 81].includes(frame * 3 + i)) {
-            game.press("down");
-            game.press("up");
-          }
-          advance(1);
-          return measureCombo();
-        });
-      }, frame);
+    const interval = process.env.COMBO === "smooth" ? 2 : 3;
+    for (let frame = 0; frame < 156 / interval; frame++) {
+      const ticks = await page.evaluate(
+        ({ frame, interval }) => {
+          return Array.from({ length: interval }, (_, i) => {
+            if ([6, 29, 54, 81].includes(frame * interval + i)) {
+              game.press("down");
+              game.press("up");
+            }
+            advance(1);
+            return measureCombo();
+          });
+        },
+        { frame, interval },
+      );
       rows.push(...ticks);
       if (!sample)
         await snap(

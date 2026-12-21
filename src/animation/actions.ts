@@ -28,34 +28,34 @@ const tracks:Record<string,Key[]>={
  [.143,-.13,-.45,-.21,.129,-.025,1.18,-.49,.48,.48,.68,-1.57,.35],
  [.195,.14,.13,-.36,.19,.052,1.48,.26,.16,.18,-.56,-.04,.1],
  at(.304,inside),
- [.377,.35,.5,-.16,.118,.006,1.06,.67,.22,.78,-.51,1.55,-.12],
- at(.46,ready)],
+ [.399,.4,.56,-.18,.129,.013,1.04,.7,.21,.74,-.58,1.72,-.19],
+ at(.602,ready)],
  // Drop the point, transfer to the left foot, cut diagonally up and out.
  slash2:[inside,
  [.086,.37,.58,-.35,.184,.052,.78,.78,.19,.93,-.62,1.69,-.63],
  [.153,.03,.4,-.38,.18,.005,1.18,.53,.14,.54,-.08,.88,-.39],
  [.202,-.14,.06,-.27,.163,-.058,1.48,.25,.13,.18,.31,.03,.07],
  at(.321,rising),
- [.409,-.31,-.4,.01,.09,-.022,1.94,-.22,.39,.59,.75,-1.09,1.32],
- at(.5,ready)],
+ [.432,-.34,-.46,.049,.085,-.033,2.04,-.19,.41,.63,.78,-1.14,1.54],
+ at(.65,ready)],
  // Hoist through the previous diagonal, then fold over the front knee.
  slash3:[rising,
  [.109,-.33,-.41,.083,.075,-.058,2.23,-.08,.47,.96,.98,-.66,1.99],
  [.17,-.09,-.28,-.07,.104,-.018,2.17,.08,.29,.59,.66,-.42,1.66],
  [.231,.16,.15,-.42,.192,.056,1.52,.24,.12,.17,-.48,.12,.18],
  at(.321,cleave),
- [.415,.25,.29,-.35,.169,.015,.85,.31,.21,.57,-.61,.94,-.33],
- at(.54,ready)],
+ [.447,.28,.35,-.36,.17,.017,.91,.44,.21,.61,-.63,1.14,-.31],
+ at(.675,ready)],
  // Gather, pivot on the left, then plant before the wide finishing cut.
  slash4:[cleave,
- [.087,.38,.51,-.29,.193,-.052,.96,.76,.18,1.04,-.49,1.61,-.23],
- [.192,-.12,-.24,-.12,.091,-.066,1.19,-.18,.58,.9,.63,-.84,.55],
- [.298,-.39,-.53,-.14,.088,-.048,1.31,-.66,.57,.46,.79,-1.99,.57],
- [.354,-.1,-.39,-.27,.152,.004,1.37,-.32,.4,.28,.35,-1.27,.31],
+ [.102,.36,.49,-.29,.18,-.046,1.01,.68,.21,.91,-.44,1.37,-.14],
+ [.193,-.04,-.11,-.12,.091,-.066,1.19,-.08,.53,.83,.63,-.51,.48],
+ [.278,-.31,-.45,-.14,.088,-.048,1.31,-.58,.55,.46,.79,-1.71,.51],
+ [.34,-.09,-.25,-.25,.143,.004,1.37,-.24,.36,.28,.35,-.95,.31],
  [.401,.16,.17,-.44,.226,.078,1.55,.31,.18,.17,-.74,.11,.07],
  [.508,.48,.74,-.31,.188,.054,1.27,.67,.29,.35,-1.06,1.96,-.14],
  [.594,.36,.55,-.22,.133,-.009,.99,.62,.26,.67,-.73,1.72,-.29],
- at(.71,ready)],
+ at(.858,ready)],
  charge:[ready,at(.22,wind),[.44,-.44,-.55,-.22,.165,.065,1.16,-.65,.5,1.0,.7,-1.52,.48],
   [.74,-.42,-.55,-.23,.178,.067,1.14,-.62,.48,.97,.7,-1.50,.49]],
  heavy:[[0,-.42,-.55,-.23,.172,.067,1.14,-.62,.48,.97,.7,-1.50,.49],
@@ -73,20 +73,80 @@ const tracks:Record<string,Key[]>={
   [.29,-.06,-.02,-.23,.129,.01,.7,.05,.26,.47,-.40,-.48,-.44],at(.56,ready)],
 
 };
-function interpolate(track:Key[],t:number,out:Key){
+function interpolate(track:Key[],t:number,out:Key,settle=false){
  let j=1;
  while(j<track.length-1&&t>track[j][0])j++;
  const a=track[j-1],b=track[j],before=track[j-2]||a,after=track[j+1]||b;
  const d=b[0]-a[0],u=clamp((t-a[0])/d);
  for(let i=1;i<out.length;i++){
    const va=(b[i]-before[i])/(b[0]-before[0]);
-   const vb=(after[i]-a[i])/(after[0]-a[0]);
+   // The last guard pose comes to rest without a hard stop.
+   const vb=after===b && settle?0:(after[i]-a[i])/(after[0]-a[0]);
    out[i]=MathUtils.lerp(a[i],b[i],ease(u))+d*u*(1-u)*((1-u)*va-u*vb);
  }
 }
 
 export class ActionPose{
  readonly steps = new SwordSteps();
+ // Join the outgoing curve in the same coordinates as the authored keys.
+ // Carry a bounded tangent for the first few frames, then give the incoming
+ // wind-up its full weight before contact. No extra attack timer or queue.
+ private outgoing:Key=[...ready];
+ private tangent:Key=[...ready];
+ private previousTarget:Key=[...ready];
+ private lastCut="";
+ private cutAge=0;
+ private lastDt=0;
+ private overlap=0;
+ private sample(action:string,t:number,dt:number){
+  let track=tracks[action];
+  const cut=action.startsWith("slash") && !!track;
+  if(cut){
+    if(action!==this.lastCut){
+      this.overlap=0;
+      if(this.lastCut && this.lastDt>0){
+        this.overlap=Math.min(.112,track[1][0]);
+        for(let i=1;i<ready.length;i++){
+          this.outgoing[i]=this.next[i];
+          const speed=(this.next[i]-this.previousTarget[i])/this.lastDt;
+          const bound=i===4||i===5?1.4:10;
+          this.tangent[i]=clamp(speed,-bound,bound);
+        }
+      }
+    }
+    this.lastCut=action;
+    this.cutAge=t;
+  }else if(this.lastCut && /^(idle|start|walk|run|sprint|brake|turn)$/.test(action)){
+    // A free recovery can outlive the input lock. Discard it immediately
+    // for dodge, hit, jump, charge and other authored actions.
+    track=tracks[this.lastCut];
+    this.overlap=0;
+    this.cutAge+=dt;
+    t=this.cutAge;
+    if(t>=track[track.length-1][0])this.lastCut="";
+  }else{
+    this.lastCut="";
+    this.overlap=0;
+  }
+  if(dt>0){
+    for(let i=1;i<ready.length;i++)this.previousTarget[i]=this.next[i];
+    this.lastDt=dt;
+  }
+  if(!track){
+    for(let i=1;i<ready.length;i++)this.next[i]=ready[i];
+    return false;
+  }
+  interpolate(track,t,this.next,cut || !tracks[action]);
+  if(this.overlap && t<this.overlap){
+    const elapsed=Math.min(this.overlap,t+Math.min(dt,1/30));
+    const u=elapsed/this.overlap;
+    for(let i=1;i<ready.length;i++){
+      const projected=this.outgoing[i]+this.tangent[i]*elapsed*(1-.5*u);
+      this.next[i]=MathUtils.lerp(projected,this.next[i],ease(u));
+    }
+  }
+  return true;
+ }
  private value:Key=[...ready];
  private next:Key=[...ready];
  private rot=new Quaternion();
@@ -98,7 +158,7 @@ export class ActionPose{
  private close=0;
  weight=0; spin=0; hip=0; sink=0; shift=0; step=0; pivot=0;
  update(m:MotionSample,action:string,dt:number,root:import("three").Group,phys:Physics){
-  const track=tracks[action],t=m.age;
+  const t=m.age;
   if(!m.draw&&!this.weight){this.close=0;return;}
   // At a wall, tuck the arm before the palm can cross the surface.
   this.centre.copy(root.position);this.centre.y+=1.12;
@@ -106,14 +166,12 @@ export class ActionPose{
   const reach=phys.ray(this.centre,this.direction,1.15);
   const close=ease((1.15-reach)/.48);
   this.close=Math.max(close,MathUtils.damp(this.close,close,18,dt));
-  this.steps.update(action,t,1-this.close);
-  const fade=track?1:0;
-  if(track)interpolate(track,t,this.next);
-  else for(let i=1;i<ready.length;i++)this.next[i]=ready[i];
-  const u=1-Math.exp(-dt*(fade?48:12));
+  this.steps.update(action,t,1-this.close,dt);
+  const sampled=this.sample(action,t,dt);
+  const u=1-Math.exp(-dt*(sampled?48:12));
   for(let i=1;i<ready.length;i++)this.value[i]=MathUtils.lerp(this.value[i],this.next[i],u);
   this.weight=ease(m.draw);
-  const turn=action==="slash4"?ease((t-.094)/.31):0;
+  const turn=action==="slash4"?ease((t-.052)/.332):0;
   this.spin=turn*PI*2;
   this.pivot=Math.sin(PI*turn);
   this.hip=this.value[1]*this.weight;

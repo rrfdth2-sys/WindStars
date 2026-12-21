@@ -249,5 +249,35 @@ await withBrowser(async (page) => {
         "grounded chain / " + name, { drift, worstBend, minToe, maxToe, lowPose },
       );
     }
+    // Sample the same simulation at different rendering cadences. Stopping
+    // on any beat must allow the hand to release and the blade to stow.
+    for (const [label, inputs, skip] of [
+      ["stop at one", [0], 1],
+      ["stop at two", [0, 22], 2],
+      ["stop at three", [0, 22, 46], 1],
+      ["queued links", [0, 16, 38, 62], 1],
+      ["late links", [0, 32, 68, 106], 2],
+      ["15 Hz", [0, 20, 44, 72], 4],
+      ["10 Hz", [0, 24, 48, 78], 6],
+    ]) {
+      reset(-20);
+      const start = contacts.length;
+      const states = new Set();
+      let wrist = 0;
+      for (let t = 0; t < 222; t += skip) {
+        if (inputs.includes(t)) tap();
+        run(skip, zero, skip, () => {
+          if (!g.anim.startsWith("slash")) return;
+          states.add(g.anim);
+          wrist = Math.max(wrist, 2 * Math.acos(Math.min(1, Math.abs(h.quaternion.w))));
+        });
+      }
+      await check(
+        contacts.slice(start).join() === inputs.map((_, i) => i + 1).join() &&
+          states.size === inputs.length && wrist < 0.85 &&
+          !g.motion.draw && !g.queue.length && hip().distanceTo(pos(b)) < 1e-5,
+        "sword recovery / " + label, { states: [...states], wrist },
+      );
+    }
   });
 });
