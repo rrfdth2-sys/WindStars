@@ -1,5 +1,5 @@
 import { MathUtils } from "three";
-import { beat } from "./beats";
+import { beat,driveBeat } from "./beats";
 import { ease } from "./pose";
 
 function foot() {
@@ -42,6 +42,27 @@ export class SwordSteps {
         f.angle = f.roll;
         f.entry = f.speed;
       }
+    }
+    const attack=driveBeat(action);
+    if(attack){
+      const counter=action==="thrust";
+      const lead=counter?this.left:this.right, rear=counter?this.right:this.left;
+      const coil=ease((t+dt)/(counter?.082:.128));
+      const stride=ease((t-attack.delay)/attack.pulse);
+      const land=ease((t-attack.contact+.096)/.095);
+      const recovery=ease((t-attack.contact-.055)/(attack.duration-attack.contact-.055));
+      const lift=Math.sin(Math.PI*stride);
+      const width=.28+.72*clearance;
+      this.sweep=this.pivot=this.velocity=0;
+      this.advance=(MathUtils.lerp(this.origin,-.081,coil)*(1-stride)+.19*stride)*(1-recovery)*clearance;
+      lead.reach=(MathUtils.lerp(lead.from,-.082,coil)*(1-stride)+.494*stride)*width*(1-recovery);
+      rear.reach=MathUtils.lerp(rear.from,-.411,coil)*width*(1-recovery);
+      lead.roll=lead.angle*(1-coil);
+      lead.lift=lead.height*(1-coil)+.173*lift+.05*Math.sin(Math.PI*recovery);
+      rear.roll=(rear.angle*(1-coil)+coil*(.32+.38*lift+.13*land))*(1-recovery);
+      rear.lift=rear.height*(1-coil)+.069*lift+.078*Math.sin(Math.PI*recovery);
+      lead.speed=rear.speed=0;
+      return;
     }
     if (action==="plungeLand") {
       // Split stance catches the falling weight. Rear toe braces while the

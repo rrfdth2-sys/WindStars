@@ -15,9 +15,9 @@ const jade = 0x286074,
   marble = 0xc4d3dc,
   slate = 0x7196aa;
 const marks = [
-  [-1.31, -2.14],
+  [0, -2.6],
   [-8, -6],
-  [8, -6],
+  [5.2, -4.48], // In lock range, outside the opening combo’s 5 m landing wave.
 ];
 export function buildCourt(scene: T.Scene, phys: Physics) {
   const deck = new T.Group();
@@ -187,6 +187,33 @@ function targetSight(root: T.Group) {
   };
 }
 
+// Camera-facing hollow sight in world space. Depth testing is intentional:
+// the marker should not reveal a target on the far side of a wall.
+function lockSight(){
+  const canvas=document.createElement("canvas");
+  canvas.width=canvas.height=128;
+  const pen=canvas.getContext("2d")!;
+  pen.translate(64,64);
+  pen.lineJoin="round";
+  for(let i=0;i<4;i++){
+    pen.beginPath();
+    pen.moveTo(-20,-32);pen.lineTo(0,-53);pen.lineTo(20,-32);
+    pen.lineWidth=11;pen.strokeStyle="#0b385b";pen.stroke();
+    pen.lineWidth=6;pen.strokeStyle="#ffe59a";pen.stroke();
+    pen.rotate(Math.PI/2);
+  }
+  pen.rotate(Math.PI/4);
+  pen.fillStyle="#fff4bc";pen.fillRect(-9,-9,18,18);
+  pen.lineWidth=3;pen.strokeStyle="#174563";pen.strokeRect(-9,-9,18,18);
+  const map=new T.CanvasTexture(canvas);
+  map.colorSpace=T.SRGBColorSpace;
+  const mark=new T.Sprite(new T.SpriteMaterial({map,depthWrite:false,toneMapped:false}));
+  mark.scale.setScalar(.66);
+  mark.visible=false;
+  mark.name="court-lock";
+  return mark;
+}
+
 export function practice(
   game: Adventure,
   resetCamera: () => void,
@@ -225,6 +252,8 @@ export function practice(
   <dl><dt>移动</dt><dd>左摇杆或 WASD，按住奔跑或 Shift 加速</dd>
   <dt>镜头</dt><dd>拖动画面旋转，双指或滚轮缩放</dd>
   <dt>挥剑</dt><dd>轻点剑钮、鼠标左键或 Z，跟随出剑连按四次</dd>
+  <dt>突进</dt><dd>地面点突进或 Q，蹬地冲向前方。再点一次接直刺，也可以接普攻或上挑</dd>
+  <dt>锁定</dt><dd>前方 7 米内可见靶会出现菱形标记。推摇杆切换目标，朝空处推可自由突进。镜头可独立旋转</dd>
   <dt>上挑</dt><dd>地面点上挑或 E，冲近挑起目标。回到地面即可再次起手</dd>
   <dt>追斩</dt><dd>腾空后连点三次追斩或 Q，依次斜切、反挑、回旋，最后自动下劈。空中继续点上挑也能连斩</dd>
   <dt>蓄力</dt><dd>按住攻击不松手，双手蓄力。壹段银辉斩，贰段破浪斩，叁段松开释放星潮回天</dd>
@@ -256,12 +285,18 @@ export function practice(
   stages.setAttribute("aria-hidden", "true");
   stages.innerHTML = "<i></i><i></i><i></i>";
   chase.append(stages);
+  const lock=lockSight();
+  game.foes[0].root.parent!.add(lock);
   const next = chase.querySelector("span")!;
+  const icon=chase.querySelector("path")!;
+  const airIcon=icon.getAttribute("d")!;
+  const driveIcon="M2 6L8 12L2 18M8 6L14 12L8 18M14 6L21 12L14 18";
+  const stabIcon="M2 12H22L15 8V16L22 12M4 7L9 12L4 17";
   const names = ["追斩", "反挑", "回旋", "下劈"];
   const sights = game.foes.map((f) => targetSight(f.root));
   let hits = 0;
   const update = () => {
-    label.textContent = "命中 " + hits + "　·　上挑 → 追斩 ×3";
+    label.textContent = "命中 " + hits + "　·　" + (game.airButton ? "上挑 → 追斩 ×3" : "突进 → 直刺");
   };
   function reset() {
     resetCamera();
@@ -276,6 +311,7 @@ export function practice(
       f.push.setScalar(0);
       f.delay = 0;
     });
+    lock.visible=false;
     chase.classList.remove("available");
     hits = 0;
     update();
@@ -288,12 +324,27 @@ export function practice(
     reset,
     sight(eye: T.Vector3, body: T.Vector3) {
       for (const test of sights) test(eye, body);
+      const target=game.assist.target;
+      lock.visible=!!target?.visible;
+      if(lock.visible&&target){
+        lock.position.copy(target.position);
+        lock.position.y+=1.04+.035*Math.sin(game.time*4);
+      }
     },
     tick() {
-      const ready = game.canChase;
+      const aerial=game.airButton;
+      const ready = aerial?game.canChase:game.canThrust;
+      const title=aerial?names[game.airIndex]:ready?"直刺":"突进";
+      if(chase.title!==title){
+        update();
+        next.textContent=chase.title=title;
+        chase.setAttribute("aria-label",title);
+        icon.setAttribute("d",aerial?airIcon:ready?stabIcon:driveIcon);
+        stages.style.display=aerial?"flex":"none";
+      }
       if (stages.dataset.used !== String(game.airIndex)) {
         stages.dataset.used = String(game.airIndex);
-        next.textContent = names[game.airIndex];
+
         Array.from(stages.children).forEach((pip, i) =>
           pip.classList.toggle("used", i < game.airIndex),
         );

@@ -1,4 +1,4 @@
-// Same lane, fixed input clock and camera for R17 and R18.
+// Capture the real dash and follow-up in the existing sword and charge lane.
 import { withBrowser } from "./browser.mjs";
 import { mkdirSync, writeFileSync } from "node:fs";
 const dir = process.env.OUT || "v03-shots/charge";
@@ -7,7 +7,7 @@ mkdirSync(dir, { recursive: true });
 await withBrowser(async (page) => {
   await page.goto("/__blank");
   await page.evaluate(
-    async ([angle, zoom, combo]) => {
+    async ([angle, zoom, combo, drive]) => {
       const T = await import("/node_modules/three/build/three.module.js");
       const { Resources } = await import("/src/assets.ts");
       const { Adventure } = await import("/src/game.ts");
@@ -59,6 +59,14 @@ await withBrowser(async (page) => {
       phys.box(0, 159.5, 0, 50, 1, 50);
       game.courtSkills = true;
       game.warp(0, 160, 0, 0);
+      if (drive) {
+        const target = game.foes[0];
+        target.practice = true;
+        target.hp = 1000;
+        target.home.set(0, 161, -6.65);
+        target.root.position.copy(target.home);
+        for (const other of game.foes.slice(1)) other.root.visible = false;
+      }
       floor.material.color.setHex(0x435c71);
       camera.top = 1.52;
       camera.bottom = -1.52;
@@ -78,7 +86,9 @@ await withBrowser(async (page) => {
       window.shot = (i, draw) => {
         const rows = [];
         for (let n = i; n < i + 2; n++) {
-          if (combo) {
+          if (drive) {
+            if (n === 6 || n === 26) game.press("Q");
+          } else if (combo) {
             if ([6, 34, 62, 90].includes(n)) {
               game.press("down");
               game.press("up");
@@ -134,6 +144,14 @@ await withBrowser(async (page) => {
             level: game.chargeStage,
             power: game.motion.power,
             hits,
+            ...(drive
+              ? {
+                  z: game.p.z,
+                  hp: game.foes[0].hp,
+                  locked: !!game.assist.target,
+                  age: game.motion.age,
+                }
+              : {}),
             grip: offHand.distanceTo(pos("blade", -0.088)),
             under: b.y - 0.24,
             radial: Math.max(Math.hypot(a.x, a.z), Math.hypot(b.x, b.z)),
@@ -147,7 +165,7 @@ await withBrowser(async (page) => {
           });
         }
         if (!draw) return { rows };
-        const p = game.p;
+        const p = drive ? game.p.clone().setZ(game.p.z * 0.8 - 0.96) : game.p;
         camera.position.set(
           p.x + 10 * Math.sin(angle),
           p.y + 3.4,
@@ -158,10 +176,15 @@ await withBrowser(async (page) => {
         return { rows, data: renderer.domElement.toDataURL() };
       };
     },
-    [angle, Number(process.env.ZOOM || 1), !!process.env.COMBO],
+    [
+      angle,
+      Number(process.env.ZOOM || 1),
+      !!process.env.COMBO,
+      !!process.env.DRIVE,
+    ],
   );
   const rows = [];
-  for (let n = 0; n < 264; n += 2) {
+  for (let n = 0; n < (process.env.DRIVE ? 84 : 264); n += 2) {
     const result = await page.evaluate(
       ([i, draw]) => shot(i, draw),
       [
@@ -181,6 +204,27 @@ await withBrowser(async (page) => {
       );
   }
   writeFileSync(dir + "/sword.json", JSON.stringify(rows));
+  if (process.env.DRIVE) {
+    const hits = rows.filter((r, i) => i && r.hits !== rows[i - 1].hits);
+    if (
+      hits.length !== 2 ||
+      hits[0].hp !== 968 ||
+      hits[1].hp !== 922 ||
+      hits.some(
+        (r) =>
+          !r.locked ||
+          r.draw < 0.99 ||
+          r.grip > 0.004 ||
+          r.wrist > 0.86 ||
+          r.tip[2] - r.hilt[2] > -1,
+      )
+    )
+      throw Error("bad drive contact " + JSON.stringify(hits));
+    console.log(
+      "PASS straight blade and both hands at each contact",
+      hits.map((r) => [r.n, r.hp, r.grip, r.wrist]),
+    );
+  }
   console.log(
     rows
       .filter(

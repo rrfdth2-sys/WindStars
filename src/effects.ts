@@ -1,5 +1,5 @@
 import {edgeLight,swordRipple} from "./animation/swordLight";
-import { charges,beat,airBeat } from "./animation/beats";
+import { driveBeat,charges,beat,airBeat } from "./animation/beats";
 import * as T from "three";
 import { group, mesh, glow, V } from "./art";
 import { PI, cos, sin, clamp } from "./land";
@@ -198,10 +198,10 @@ export class Effects {
     if(!dt)return;
     this.chargeLight(bone,name,t,power);
     if (spiral?.active && root) return this.spiralTrace(bone,root,spiral.planted?0:spiral.invert);
-    const aerial = airBeat(name);
+    const aerial = airBeat(name),drive=driveBeat(name);
     const skill=name==="heavy" || !!aerial;
     const center=aerial?.contact ?? (skill?charges[(power||1)-1].contact:(beat(name)?.contact??0));
-    const active=name==="plungePrep" ? t>.085 : name==="plunge" ? t<.34 :
+    const active=drive?t>drive.delay+.046&&t<drive.contact+.052:name==="plungePrep" ? t>.085 : name==="plunge" ? t<.34 :
       (skill || name.startsWith("slash")) && Math.abs(t-center)<(skill?.165:.158);
     const continuous=name==="plunge" && this.prior==="plungePrep";
     if(this.prior!==name && !continuous || dt>.1)this.count=0;
@@ -210,8 +210,16 @@ export class Effects {
     while(this.count&&this.fading[this.count-1]>.15)this.count--;
     const history=this.history;
     if(active){
-      bone.localToWorld(this.origin.set(0,.31,0));
-      bone.localToWorld(this.top.set(0,1.078,0));
+      if(drive){
+        // Span across the advancing tip. A root-to-tip strip collapses
+        // when the sword is moving parallel to its edge.
+        const width=.115*Math.sin(Math.PI*clamp((t-drive.delay)/(drive.pulse+.068)));
+        bone.localToWorld(this.origin.set(width,.89,-width*.61));
+        bone.localToWorld(this.top.set(-width,1.078,width*.61));
+      }else{
+        bone.localToWorld(this.origin.set(0,.31,0));
+        bone.localToWorld(this.top.set(0,1.078,0));
+      }
       this.count=Math.min(12,this.count+1);
       this.fading.copyWithin(1,0,11);
       this.fading[0]=0;
@@ -223,7 +231,7 @@ export class Effects {
     if(!this.swing.visible)return;
     const geo=this.swing.geometry,c=geo.attributes.stroke;
     this.swing.material.uniforms.spiral.value=0;
-    this.swing.material.uniforms.gold.value=name==="heavy"||name==="slash4"||name==="wheelCut"?.83:
+    this.swing.material.uniforms.gold.value=name==="thrust"||name==="heavy"||name==="slash4"||name==="wheelCut"?.83:
       name==="slash2"||name==="chase"?.27:0;
     // Four sections per pair smooth a fast tip across sparse samples.
     // The inside edge closes up toward the tail and the outside follows

@@ -82,7 +82,7 @@ export class MotionSample {
       (this.aerialGuard && (action === "air" || action === "fall"));
     const wield =
       this.aerialGuard ||
-      /^(slash[1-4]|riser|chase|returnCut|wheelCut|heavy|charge|plunge(?:Prep|Land)?)$/.test(
+      /^(slash[1-4]|lunge|thrust|riser|chase|returnCut|wheelCut|heavy|charge|plunge(?:Prep|Land)?)$/.test(
         action,
       );
     const free = /^(idle|start|brake|land|hard|walk|run|sprint|turn)$/.test(
@@ -90,7 +90,7 @@ export class MotionSample {
     );
     this.readyTime = wield ? 0.46 : free ? Math.max(0, this.readyTime - dt) : 0;
     this.draw = clamp(
-      this.draw + (this.readyTime > 0 ? dt / (action==="charge"?.238:action==="slash1"?.145:.1) : -dt / .54),
+      this.draw + (this.readyTime > 0 ? dt / (action==="charge"?.238:action==="slash1"||action==="lunge"?.145:.1) : -dt / .54),
       0,
       1,
     );

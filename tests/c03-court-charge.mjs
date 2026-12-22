@@ -42,6 +42,9 @@ await withBrowser(async (page) => {
       const clip = tip.clone().project(camera);
       return {
         anim: g.anim,
+        lock: g.foes.findIndex((f) => f.root === g.assist.target),
+        button: document.querySelector("#Q").title,
+        pos: g.p.toArray(),
         level: g.chargeStage,
         power: g.motion.power,
         label: document.querySelector("#charge-meter").dataset.stage,
@@ -66,6 +69,32 @@ await withBrowser(async (page) => {
     console.log(name, JSON.stringify(info));
     return info;
   };
+  await tap("home");
+  await go(16);
+  const start = await shot("lock");
+  assert.equal(start.lock, 0);
+  assert.equal(start.button, "突进");
+  await tap("Q");
+  await go(22);
+  const dash = await shot("dash");
+  assert.equal(dash.button, "直刺");
+  assert.match(dash.hits, /命中 1/);
+  assert.equal(dash.anim, "lunge");
+  await tap("Q");
+  await go(20);
+  const stab = await shot("thrust");
+  assert.equal(stab.anim, "thrust");
+  assert.match(stab.hits, /命中 2/);
+  await tap("E");
+  await go(28);
+  const rise = await shot("rise");
+  assert(rise.air && rise.button === "追斩");
+  assert.match(rise.hits, /命中 3/);
+  await tap("Q");
+  await go(13);
+  assert.equal(await page.evaluate(() => debug.game.action), "chase");
+  assert.match(await page.locator("#en").innerText(), /命中 4/);
+  console.log("PASS touch lock, Q Q E Q");
   await tap("home");
   await go(16);
   const b = await page.locator("#attack").boundingBox();

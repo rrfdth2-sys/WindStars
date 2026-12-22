@@ -60,3 +60,12 @@ export const airBeat = (action: string) =>
   Object.hasOwn(aerialCuts, action)
     ? aerialCuts[action as keyof typeof aerialCuts]
     : undefined;
+
+// Ground Q uses seconds and metres. Contact follows the propulsion pulse.
+// The second input is buffered only until the first step can transfer weight.
+export const drives = {
+  lunge: {duration:.67,delay:.112,pulse:.237,contact:.36,link:.431,reach:5.45,stop:1.32,damage:32,title:"踏风突进"},
+  thrust:{duration:.57,delay:.053,pulse:.145,contact:.217,link:.337,reach:1.85,stop:1.06,damage:46,title:"贯星直刺"},
+} as const;
+export const driveBeat = (action:string) =>
+  action==="lunge"||action==="thrust"?drives[action]:undefined;

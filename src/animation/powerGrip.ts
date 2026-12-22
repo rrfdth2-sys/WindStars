@@ -1,7 +1,7 @@
 import { Matrix4, Quaternion, Vector3, MathUtils } from "three";
 import { ease, type Pose } from "./pose";
 import type { MotionSample } from "./motion";
-import { charges } from "./beats";
+import { charges, driveBeat } from "./beats";
 
 const X = new Vector3(1, 0, 0);
 const pitch = -2.47 + Math.PI / 2;
@@ -37,6 +37,18 @@ const strikes: Frame[][] = [
     [0.62, -0.067, -0.108, -0.282, 0.71, 0.17],
     [0.79, -0.079, -0.171, -0.23, 0.82, 0.36],
   ],
+];
+// Shaft angles here are actor-relative. The body rotates around the
+// straight thrust line rather than swinging the blade with the torso.
+const lunge: Frame[] = [
+  [0,.088,-.187,-.25,-.45,.15],[.16,.104,-.19,-.16,.08,.04],
+  [.251,.072,-.126,-.225,.04,.05],[.345,.042,-.031,-.358,0,.058],
+  [.411,.035,-.045,-.342,0,.055],[.504,.059,-.124,-.239,-.09,.2],
+];
+const stab: Frame[] = [
+  [0,.037,-.049,-.323,0,.06],[.08,-.068,-.082,-.171,-.12,-.038],
+  [.205,-.035,-.022,-.36,0,.042],[.272,-.04,-.046,-.343,0,.045],
+  [.375,.029,-.159,-.211,-.15,.24],
 ];
 const cleave: Frame[] = [
   [0, 0.075, -0.048, -0.26, -0.45, 1.21],
@@ -77,6 +89,7 @@ export class PowerGrip {
   private pivot = new Vector3();
   private corrections = [new Quaternion(), new Quaternion()];
   private last = "";
+  private linked = false;
   private from = new Vector3();
   private dir = new Vector3();
   private solve(r: Pose, s: number) {
@@ -142,14 +155,20 @@ export class PowerGrip {
       fourth = action === "slash4";
     const tier = (m.power || 1) - 1;
     const t = holding ? m.chargeTime : m.age;
-    const path = holding
+    const drive=driveBeat(action);
+    const path = drive?(action==="lunge"?lunge:stab):holding
       ? gather
       : third
         ? cleave
         : fourth
           ? sweep
           : strikes[tier];
-    const join = heavy
+    // Keep both hands closed on the hilt when the follow-up is buffered.
+    if (action !== this.last)
+      this.linked = action === "thrust" && this.last === "lunge" && this.weight > .96;
+    const join = drive
+      ? action === "lunge" ? ease(t/.157) : this.linked ? 1 : ease(t/.08)
+      : heavy
       ? 1
       : third
         ? ease(t / 0.105)
@@ -162,7 +181,7 @@ export class PowerGrip {
       ? 0
       : ease(
           (t - path[path.length - 1][0]) /
-            (third
+            (drive?drive.duration-path[path.length-1][0]-.012:third
               ? 0.156
               : fourth
                 ? 0.17
@@ -193,6 +212,10 @@ export class PowerGrip {
       Math.sin(el),
       -Math.cos(az) * Math.cos(el),
     );
+    if(drive){
+      const chest=this.tmp.copy(r.get("pelvis").quaternion).multiply(r.get("chest").quaternion);
+      this.shaft.applyQuaternion(chest.invert());
+    }
     if (heavy && this.dir.lengthSq()) {
       const stay = 1 - ease(t / 0.135);
       this.target.lerp(this.from, stay);

@@ -78,10 +78,10 @@ export class GroundPose {
       action,
     );
     const active =
-      (ordinary || /^(slash[1-4]|riser|heavy|charge|plungeLand)$/.test(action)) &&
+      (ordinary || /^(slash[1-4]|lunge|thrust|riser|heavy|charge|plungeLand)$/.test(action)) &&
       grounded;
     const combat = pose.weight > 0;
-    const cutting = combat && (action.startsWith("slash") || action==="plungeLand");
+    const cutting = combat && (action.startsWith("slash") || action==="lunge" || action==="thrust" || action==="plungeLand");
     const steps = pose.steps;
     if (m.spiral.planted && grounded) {
       // Set the pelvis behind the planted point before the leg solve.

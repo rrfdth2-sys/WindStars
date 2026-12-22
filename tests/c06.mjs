@@ -421,7 +421,7 @@ await withBrowser(async (page) => {
     await check(Math.abs(g.yaw+Math.PI/2)<.001,"explicit stick redirects attack");
     g.courtSkills=true;
     place();g.press("Q");orbit(35);
-    await check(!g.air&&foe.hp===1000&&g.cd.Q===0,"grounded Q does not spend cooldown");
+    await check(!g.air&&foe.hp===968&&g.cd.Q===0&&g.canThrust,"grounded Q lunges without spending aerial cooldown");
     for(const delay of [6,18,36,64]){
       place();g.press("E");orbit(delay);
       if (delay>=18 && g.motion.draw!==1) throw Error("stowed between cuts");

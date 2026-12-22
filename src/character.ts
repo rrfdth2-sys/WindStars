@@ -263,6 +263,7 @@ export class Character {
     }
     this.poseState = action;
     let a = this.clips.get(
+      action === "lunge" || action === "thrust" ? "heavy" :
       action === "riser" || action === "chase" || action === "returnCut" || action === "wheelCut" ? "air" : action === "plungePrep"
         ? "air"
         : action === "plungeLand"
@@ -285,6 +286,8 @@ export class Character {
           "start",
           "frost",
           "heavy",
+          "lunge",
+          "thrust",
           "plunge",
           "plungePrep",
           "plungeLand",
