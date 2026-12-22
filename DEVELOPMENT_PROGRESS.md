@@ -730,4 +730,5 @@ or an Android benchmark. Old-map B24 geometry and storage untouched.
 
 ## C03 璃月 R20 · 突进直刺与前向锁定
 - 接续 615c3e7。演武场地面 Q 踏风突进，再按接贯星直刺，空中 Q 保留追斩。7 米内按角色朝向选靶，推摇杆指定方向，镜头独立。移动经原胶囊与 Rapier 检查。
-- [16 项突进检查和 100 项剑术回归](checks/c03-liyue-r20/logs/combat.txt)通过。触屏模拟验证连续四击、三段蓄力与收剑。首轮五连测试落地波同时波及右靶，计数为六。右靶已移出落点范围，保留原验收条件，待复测并归档最终安装包。
+- [16 项突进检查和 100 项剑术回归](checks/c03-liyue-r20/logs/combat.txt)通过。触屏模拟验证连续四击、三段蓄力与收剑。首轮五连测试落地波同时波及右靶，计数为六。右靶已移出落点范围，保留原验收条件，复测为五次。
+- 代码 144b57e，资源 89dc4cf3d030afa1。[独立体验包与视频](https://github.com/rrfdth2-sys/WindStars/releases/tag/c03-court-r20)已回下载核验。[截图、安装包测试记录和恢复入口](checks/c03-liyue-r20/README.md)。Web 触屏模拟通过，未测安卓真机。
