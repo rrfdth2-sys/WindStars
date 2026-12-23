@@ -1,0 +1,115 @@
+
+> wind-and-stars@0.4.0 test:s2x
+> node tests/veins.mjs && MINE=1 node tests/sky-network.mjs && node tests/sky-network.mjs && node tests/transit-cases.mjs && node tests/aurora.mjs
+
+spawn L0 [0,18.34,115]  idle t 0
+walk L0 [-28.908,8.659,81.162]  idle t 668
+walk L0 [-80.793,3.447,29.084]  idle t 1669
+walk L0 [-110.851,3.144,-0.753]  idle t 2250
+walk L0 [-143.784,8.312,-19.962]  idle t 2831
+walk L0 [-143.946,8.713,-35.834]  idle t 3187
+walk L-1 [-143.945,-9.688,-90.837] 辉晶洞窟 idle t 3927
+walk L-1 [-126.212,-9.688,-91.028] 辉晶东西矿轨 idle t 4184
+walk L-1 [-113.245,-9.688,-91.028] 折光大矿厅 idle t 4378
+walk L-1 [-92.193,-9.688,-91.028] 辉晶东西矿轨 idle t 4677
+walk L-1 [-92.003,-9.688,-112.85] 巡矿环线 idle t 4991
+walk L-1 [-105.814,-9.688,-113.042] 巡矿环线 idle t 5197
+walk L-1 [-121.783,-9.688,-113.042] 巡矿环线 idle t 5430
+walk L-1 [-121.975,-9.688,-91.22] 折光大矿厅 idle t 5744
+walk L-1 [-113.246,-9.688,-91.028] 折光大矿厅 idle t 5884
+walk L0 [-113.055,2.612,-50.27]  idle t 6510
+PASS old gate > crystal > full mine loop > second exit, no warp / flight
+walk L-1 [-113.055,-9.688,-90.726] 折光大矿厅 idle t 7061
+walk L-1 [-121.784,-9.688,-90.918] 折光大矿厅 idle t 7201
+walk L-1 [-121.975,-9.688,-112.814] 巡矿环线 idle t 7512
+walk L-1 [-106.159,-9.688,-113.006] 巡矿环线 idle t 7748
+walk L-2 [-105.968,-25.988,-159.849] 沉星阶道 idle t 8383
+walk L-2 [-105.968,-25.988,-199.84] 沉星阶道 idle t 8928
+walk L-2 [-143.796,-25.988,-200.032] 星泉密殿 idle t 9446
+PASS non-diving approach all the way to old sanctuary
+walk L-2 [-106.192,-25.988,-200.03] 沉星阶道 idle t 9964
+walk L-2 [-106.001,-25.988,-160.192] 沉星阶道 idle t 10512
+walk L-2 [-84.179,-25.988,-160.001] 琉璃暗河 idle t 10826
+walk L-2 [-83.99,-25.988,-196.736] 潮汐祭场 idle t 11711
+walk L-2 [-83.99,-25.988,-160.188] 琉璃暗河 idle t 12316
+walk L-2 [-105.812,-25.988,-159.995] 沉星阶道 idle t 12630
+walk L-1 [-106.008,-9.688,-113.151] 巡矿环线 idle t 13370
+walk L-1 [-121.824,-9.688,-112.959] 巡矿环线 idle t 13606
+walk L-1 [-122.015,-9.688,-91.137] 折光大矿厅 idle t 13920
+walk L-1 [-143.834,-9.689,-90.946] 辉晶洞窟 idle t 14234
+walk L0 [-143.984,8.966,-34.283]  idle t 15127
+PASS new river: curtain rejects surface, two-way dive, reverse ascent {"layer":"L0","name":"","xyz":[-143.984,8.966,-34.283],"anim":"idle","aboard":-1,"swimming":false,"ground":true,"frames":15127,"swimFrames":1051,"minY":-31.99,"layers":["L0","L-1","L0","L-1","L-2","L-1","L0"]}
+spawn L0 [0,18.34,115]  idle t 0
+walk L0 [-28.908,8.659,81.162]  idle t 668
+walk L0 [-80.793,3.447,29.084]  idle t 1669
+walk L0 [-110.851,3.144,-0.753]  idle t 2250
+walk L0 [-143.784,8.312,-19.962]  idle t 2831
+walk L-1 [-143.947,-9.688,-90.728] 辉晶洞窟 idle t 3901
+walk L-1 [-86.251,-9.688,-90.92] 辉晶东西矿轨 idle t 4677
+walk L-1 [-86.06,-9.606,-87.796] 矿脉下站 idle t 4745
+walk L-1 [-86.06,-9.686,-84.144] 青铜矿梯 idle t 4822
+ore-lift 0 -> 1 126 remaining frames berth [ -86, 9.281999577999114, -87.55000000000001 ] arrival [ -86, 9.2, -84 ]
+walk L0 [-85.958,9.294,-87.357] 银松林站 idle t 5174
+walk L0 [-85.95,9.271,-90.828]  idle t 5245
+walk L0 [-85.95,9.214,-84.17] 青铜矿梯 idle t 5358
+ore-lift 1 -> 0 208 remaining frames berth [ -86, 9.281999577999114, -87.55000000000001 ] arrival [ -86, -9.7, -84 ]
+walk L-1 [-85.95,-9.688,-90.835] 辉晶东西矿轨 idle t 5755
+PASS mine lift walking approach / return / jump / safe berth {"layer":"L-1","name":"辉晶东西矿轨","xyz":[-85.95,-9.688,-90.835],"anim":"idle","aboard":-1,"swimming":false,"ground":true,"frames":5755,"swimFrames":0,"minY":-9.69,"layers":["L0","L-1","L0","L-1"]}
+spawn L0 [0,18.34,115]  idle t 0
+walk L0 [30.801,4.34,95.042]  idle t 533
+walk L0 [48.148,4.23,91.992]  land t 889
+walk L0 [57.738,8.679,92.069]  idle t 1077
+walk L0 [59,7.794,83.798] 古镇索道 idle t 1220
+walk L0 [59,7.714,80.146] 听云缆车 idle t 1297
+ridge-cable 0 -> 1 1227 remaining frames berth [ 59, 7.781999577999114, 83.55 ] arrival [ 145, 78.3, -134 ]
+walk L+1 [145.102,78.394,-137.371] 听云索道 idle t 2787
+walk L+1 [145.102,78.312,-139.868] 听云索道 idle t 2849
+walk L+1 [145.102,78.394,-142.305] 栈道升降台 idle t 2911
+walk L+1 [145.102,78.314,-145.801] 凌霄升降台 idle t 2982
+azure-lift 0 -> 1 424 remaining frames berth [ 145, 78.38200243902206, -142.45 ] arrival [ 145, 112, -146 ]
+walk L+2 [145.102,112.094,-142.598] 流芳花园 idle t 3550
+walk L+2 [145.102,112.012,-132.177] 流芳花园 idle t 3711
+walk L+2 [170.845,110.902,-131.986]  idle t 4073
+walk L+2 [195.819,112.012,-131.986] 观澜天台 idle t 4426
+walk L+2 [196.011,112.094,-143.19] 观澜天台 idle t 4599
+walk L+2 [196.011,112.014,-146.842] 环星云舟 idle t 4676
+constellation 0 -> 1 87 remaining frames berth [ 207, 122.08199480962753, -170.55 ] arrival [ 207, 122, -167 ]
+walk L+2 [207.02,122.094,-170.276] 浮光观星岛 idle t 4986
+walk L+2 [207.02,122.012,-179.777] 浮光观星岛 idle t 5135
+walk L+2 [207.018,122.014,-167.182] 环星云舟 idle t 5329
+constellation 1 -> 2 169 remaining frames berth [ 207, 122.08199480962753, -170.55 ] arrival [ 171, 112, -196 ]
+walk L+2 [171.018,112.094,-199.385] 天衡港 idle t 5642
+walk L+2 [171.019,112.012,-207.73] 天衡台 idle t 5776
+walk L+2 [167.216,112.012,-207.921] 天衡台 idle t 5856
+PASS unpowered ground > mountain > sky > two gardens > two sailing legs > original Zenith
+walk L+2 [170.866,112.012,-207.921] 天衡台 idle t 5933
+walk L+2 [171.056,112.014,-196.254] 环星云舟 idle t 6112
+constellation 2 -> 1 169 remaining frames berth [ 171, 112.08199480962753, -199.55 ] arrival [ 207, 122, -167 ]
+constellation 1 -> 0 169 remaining frames berth [ 207, 122.08199480962753, -170.55 ] arrival [ 196, 112, -147 ]
+walk L+2 [196.057,112.012,-132.269] 观澜天台 idle t 6823
+walk L+2 [145.132,112.012,-132.077] 流芳花园 idle t 7518
+walk L+2 [144.94,112.014,-145.821] 凌霄升降台 idle t 7724
+azure-lift 1 -> 0 430 remaining frames berth [ 145, 112.08199480962753, -142.45 ] arrival [ 145, 78.3, -146 ]
+walk L+1 [144.94,78.312,-140.151] 听云索道 idle t 8334
+walk L+1 [144.94,78.314,-134.173] 听云缆车 idle t 8438
+ridge-cable 1 -> 0 1346 remaining frames berth [ 145, 78.38200243902206, -137.55 ] arrival [ 59, 7.7, 80 ]
+walk L0 [58.94,7.794,83.419] 古镇索道 idle t 9937
+walk L0 [57.879,8.738,91.859]  idle t 10089
+walk L0 [48.223,4.258,92.048]  idle t 10241
+PASS complete two-way trip, no flight / warp {"layer":"L0","name":"","xyz":[48.223,4.258,92.048],"anim":"idle","aboard":-1,"swimming":false,"ground":true,"frames":10241,"swimFrames":0,"minY":3.38,"layers":["L0","L+1","L+2","L+1","L0"]}
+recall ore-lift 0→1 L0 [ -86, 9.293944969177247, -87.55000305175781 ]
+recall ore-lift 1→0 L-1 [ -86, -9.606054649353027, -87.55000305175781 ]
+recall ridge-cable 0→1 L+1 [ 145, 78.39394439697266, -137.5500030517578 ]
+recall ridge-cable 1→0 L0 [ 59, 7.793944969177246, 83.55000305175781 ]
+recall azure-lift 0→1 L+2 [ 145, 112.09394134521484, -142.4499969482422 ]
+recall azure-lift 1→0 L+1 [ 145, 78.39394439697266, -142.4499969482422 ]
+recall constellation 0→1→2 L+2 [ 171, 112.09394134521484, -199.5500030517578 ]
+recall constellation 2→1 L+2 [ 207, 122.09404052734375, -170.5500030517578 ]
+recall constellation 1→0 L+2 [ 196, 112.09404052734375, -143.4499969482422 ]
+recall constellation 0→1→2 L+2 [ 171, 112.09394134521484, -199.5500030517578 ]
+recall constellation 2→1→0 L+2 [ 196, 112.09394134521484, -143.4499969482422 ]
+PASS interrupted cable / map close / page reload onto mountain pier [ 145, 78.39404357910156, -137.5500030517578 ]
+PASS layer tabs, station destinations, altitude, discovered-station travel [ 59, 7.793944969177246, 83.55000305175781 ]
+PASS old and new packs together, west bridge physical crossing and reload [ 120.17418670654297, 110.89318145751953, -131.80194091796875 ] [ 120.17418670654297, 110.89318145751953, -131.80194091796875 ]
+PASS browser save file export/import 845 bytes
+PASS uninstall on temporary bridge -> permanent garden, prior pack and earned progress preserved [ 137, 112.01210083007813, -132 ]

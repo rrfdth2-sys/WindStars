@@ -784,3 +784,7 @@ or an Android benchmark. Old-map B24 geometry and storage untouched.
 ### R22.1 起跳抓墙与蹬离录像
 - 接续 98f8d26。使用 Chromium 模拟触屏事件操作演武场，助跑起跳、空中抓墙、右斜移和转镜头、蹬墙、下落、重落地和重新站立通过。WALL_JUMP=1 可复测，加 FILM=1 可录制。连续 144 帧保留游戏内的触屏操作界面。[下载与动作记录](checks/c03-liyue-r22/README.md)
 - 恢复入口为当前开发分支、tests/c03-court-climb.mjs、checks/c03-liyue-r22/README.md。没有合并其他开发分支，没有替换正式安装包。尚未使用实体手柄或 Android 真机进行性能和手感测试。
+
+### R22.1 五层连续探索与交付位置
+- 接续 9f869b3。固定补丁运行时代码重新执行 WS_NAV_TIMEOUT=240000 npm run test:s2x，完整通过 [11 条记录](checks/c03-liyue-r22/logs/s2x-patch.txt)。涵盖地下河、矿井、五层步行和交通往返、缆车中断、旧内容包与桥上存档恢复、文件导入导出和卸载回退。仅为软件绘制提高自动测试导航时限，保留原用例和断言。
+- 恢复时先读 [R22.1 操作和复现说明](checks/c03-liyue-r22/README.md)。游戏代码 9136ff6，独立 APK 与 Web 包 5ea5be9，含最新视频的制品提交 1aad0d4。测试分支 feature/c03-touch-skill-polish，无合并，无正式签名改动。下一步为 Android 真机和实体手柄验证。
