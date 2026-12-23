@@ -35,7 +35,7 @@ export class StandardPad {
     this.run = this.up = false;
     this.blocked = true;
   }
-  sample(riding: boolean, lens: boolean) {
+  sample(riding: boolean, lens: boolean, court = false) {
     let pads: (Gamepad | null)[] | undefined;
     // Some embedded WebViews deny gamepad permission to the document.
     try {
@@ -82,6 +82,12 @@ export class StandardPad {
     if (!lens) {
       if (rise & 8) this.command("F");
       if (!riding) {
+        // Only the practice build uses the extra shoulder bindings.
+        if (court) {
+          if (rise & (1 << 4)) this.command("E"); // LB
+          if (rise & (1 << 7)) this.command("Q"); // RT
+          if (rise & (1 << 6)) this.command("R"); // LT
+        }
         if (rise & 1) this.command("jump");
         if (rise & 2) this.command("dodge");
         if (rise & 4) this.command("down");

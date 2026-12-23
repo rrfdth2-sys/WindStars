@@ -148,6 +148,19 @@ await withBrowser(async (page) => {
       "QQEQ",
       () => 0,
     );
+    place();
+    for (const key of "EQQQ") {
+      g.press(key);
+      run(19);
+    }
+    for (let i = 0; i < 80 && g.action !== "plungeLand"; i++) run(1);
+    const landed = g.action === "plungeLand" && phys.grounded;
+    g.press("Q");
+    run(25);
+    const early = g.action;
+    g.press("Q");
+    run(9);
+    const recovery = [landed, early, g.action, g.queue.length];
     const invalid = [];
     for (const fault of [
       "knockout",
@@ -189,6 +202,7 @@ await withBrowser(async (page) => {
       heldOrbit,
       broken,
       invalid,
+      recovery,
     };
   });
   for (const [k, v] of Object.entries(result)) {
@@ -241,6 +255,10 @@ await withBrowser(async (page) => {
   }
   console.log(
     "PASS retained target, 176 degree camera orbit with stick held, intentional stick override",
+  );
+  assert.deepEqual(result.recovery, [true, "plungeLand", "lunge", 0]);
+  console.log(
+    "PASS ignore early Q on landing, accept a fresh late recovery press",
   );
   for (const [fault, tracked, retained, extra] of result.invalid) {
     assert.equal(tracked, !["miss", "jump"].includes(fault), fault);

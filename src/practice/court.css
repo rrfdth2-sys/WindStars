@@ -146,3 +146,74 @@
   background: #294863;
   border-color: #d5edfa;
 }
+
+/* Link timing lives on the existing skill key, away from the thumb pad. */
+.practice #skills #Q.follow-up {
+  outline: none;
+}
+.practice #Q.follow-up::before {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border-radius: 50%;
+  background: conic-gradient(#ffdf85 var(--link, 1turn), #0b33484d 0);
+  -webkit-mask: radial-gradient(closest-side, transparent 88%, #000 90%);
+  mask: radial-gradient(closest-side, transparent 88%, #000 90%);
+  pointer-events: none;
+}
+.practice #skills :is(#E, #Q).queued::after {
+  content: "";
+  position: absolute;
+  right: -4px;
+  top: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #8ff8ff;
+  clip-path: polygon(6% 48%, 19% 34%, 40% 56%, 81% 11%, 96% 24%, 41% 86%);
+  pointer-events: none;
+}
+.practice #court-combo {
+  --tint: #b2f9ff;
+  position: absolute;
+  margin-top: 12px;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 2px 34px 5px 12px;
+  color: var(--tint);
+  letter-spacing: 2px;
+  font-size: 17px;
+  font-weight: bold;
+  text-shadow: 0 1px 3px #0a253e;
+  background: linear-gradient(
+    104deg,
+    #10315300 6%,
+    #103153be 6.5%,
+    #15426198 64%,
+    transparent
+  );
+}
+.practice #court-combo[hidden] {
+  display: none;
+}
+.practice #court-combo.gold {
+  --tint: #ffe4a0;
+}
+.practice #court-combo em {
+  color: white;
+  font:
+    bold italic 44px/1 Georgia,
+    serif;
+  transform-origin: 50% 80%;
+}
+.practice #court-combo i {
+  position: absolute;
+  width: 78%;
+  height: 3px;
+  left: 0;
+  bottom: 0;
+  background: var(--tint);
+  transform-origin: left;
+  transform: scaleX(var(--time, 1));
+}

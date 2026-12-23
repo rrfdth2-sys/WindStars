@@ -939,7 +939,7 @@ async function boot() {
     game.aim(0);
   },releaseControls);
   function simulate(dt: number) {
-    pad.sample(!!rail?.busy(),lens);
+    pad.sample(!!rail?.busy(),lens,!!arena);
     yaw+=pad.look*dt*2.7;
     pitch=clamp(pitch+pad.tilt*dt*1.86,-1.32,1.39);
     const x=key("KeyD")-key("KeyA")+stickX+pad.x;

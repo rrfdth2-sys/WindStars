@@ -65,6 +65,22 @@ export class Physics {
     const body = this.world.createCollider(desc.setTranslation(x, 0, 0));
     if ((import.meta.env.DEV || __WS_PRIVATE_CREEK__) && guard) (this.barriers ??= new WeakSet()).add(body);
   }
+  // Opt-in static support for the wide, flat training disc only.
+  levelDisc?: R.Collider;
+  private levelDelta=new V();
+  private onDisc(p: T.Vector3, d: R.Vector, plate: R.Collider) {
+    const c=plate.translation();
+    const gap=p.y-c.y-plate.halfHeight();
+    if(Math.abs(gap-this.controller.offset())>.004)return false;
+    const r=plate.radius()-this.capsule.radius();
+    if(hypot(p.x-c.x,p.z-c.z)>r || hypot(p.x+d.x-c.x,p.z+d.z-c.z)>r)return false;
+    // A long grazing sweep can produce a spurious normal on a very large
+    // cylinder. Keep only the solver's horizontal travel if the entire
+    // level path is clear for the same capsule. Test every collider.
+    this.levelDelta.set(d.x,0,d.z);
+    return !this.world.castShape(this.body.translation(),this.fixedRotation,
+      this.levelDelta,this.capsule.shape,0,1,true,undefined,undefined,this.capsule);
+  }
   disc(x: number, y: number, z: number, r: number, h: number) {
     return this.world.createCollider(C.cylinder(h, r).setTranslation(x, y, z));
   }
@@ -297,15 +313,21 @@ export class Physics {
       riding || held ? (c) => c.handle !== ferry!.collider.handle : undefined,
     );
     let d = k.computedMovement();
+    let support=this.grounded && vel.y<=0 && !traversalDelta && !ferry ? this.levelDisc : undefined;
     this.wall = false;
     for (let i = 0; i < k.numComputedCollisions(); i++) {
       let hit = k.computedCollision(i);
+      if(support && hit?.collider?.handle!==support.handle)support=undefined;
       // A low stair riser is a walking contact, not a climbable wall.
       if (hit && Math.abs(hit.normal1.y) < 0.56 && hit.witness1.y > p.y + 0.32 &&
           !((import.meta.env.DEV || __WS_PRIVATE_CREEK__) && hit.collider && this.barriers?.has(hit.collider)))
         this.wall = true;
     }
     this.grounded = k.computedGrounded() && vel.y <= 0;
+    if(support && (!this.grounded || Math.abs(d.y)>.0005) && this.onDisc(p,d,support)){
+      d.y=0;
+      this.grounded=true;
+    }
     if (riding) {
       d.y = Math.max(ferry!.floor() + 0.014 - p.y, d.y);
       this.grounded = true;

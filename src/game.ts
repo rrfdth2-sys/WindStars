@@ -22,6 +22,7 @@ import { traversalInput } from "./traversal/host";
 const down=new V(0,-1,0);
 const chargeAt = charges[0].at;
 const inputLifetime = .34;
+const thrustWindow = .94;
 const swordAction = /^(?:slash[1-4]|lunge|thrust|riser|chase|returnCut|wheelCut|heavy|plunge(?:Prep|Land)?)$/;
 const slashRequest = (code: string) => code === "slash" || code === "heavy";
 type Valley = ReturnType<typeof valley>;
@@ -42,6 +43,7 @@ export class Adventure {
   readonly assist=new SwordAssist();
   private followUntil=0;
   get canThrust(){return this.followUntil>this.time&&!this.air;}
+  get thrustRemaining(){return this.canThrust?clamp((this.followUntil-this.time)/thrustWindow):0;}
   get airButton(){return this.air || this.action==="riser"&&this.left>0;}
   // A single airborne sequence. Releasing the buttons never generates cuts.
   airIndex = 0;
@@ -340,8 +342,12 @@ export class Adventure {
       if(code==="Q" && this.airIndex>=pursuits.length)return;
       if(this.queue.some(r=>r.code===code) && !(code==="Q" && this.canBufferPursuit()))return;
       if(code==="Q" && !this.airButton && !this.queue.some(r=>r.code==="E" || r.code==="jump")){
+        // A fresh tap late in the landing recovery can launch the next step.
+        // Inputs from the airborne finisher cannot survive touchdown.
+        const recovering=this.action==="plungeLand" && this.left<.24;
         if(this.swordBlocked() || this.queue.some(r=>r.code==="drive") ||
-           this.action==="thrust" && this.left>.14 || /^plunge/.test(this.action)&&this.left>0)return;
+           this.action==="thrust" && this.left>.14 ||
+           /^plunge/.test(this.action) && this.left>0 && !recovering)return;
         if(this.queue.length<5)this.queue.push({code:"drive",until:this.time+.44});
         return;
       }
@@ -407,7 +413,7 @@ export class Adventure {
     this.cancelSwordInput();
     this.combo=this.chain=this.burst=0;
     this.play(name,spec.duration);
-    this.followUntil=name==="lunge"?this.time+.94:0;
+    this.followUntil=name==="lunge"?this.time+thrustWindow:0;
     this.faceSword(dir,true);
     this.strike=spec.contact;
     this.hint(spec.title);

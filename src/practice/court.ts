@@ -40,7 +40,7 @@ export function buildCourt(scene: T.Scene, phys: Physics) {
   };
   cyl(deck, jade, 0, -0.64, 0, radius, 23, 1.16, 128);
   cyl(deck, marble, 0, -0.05, 0, radius, radius, 0.1, 128);
-  phys.disc(X, Y - 0.6, Z, radius, 0.6);
+  phys.levelDisc = phys.disc(X, Y - 0.6, Z, radius, 0.6);
   const ring = (r: number, w: number, c: number, x = 0, z = 0, y = 0.009) => {
     const m = mesh(deck, new T.RingGeometry(r - w, r, 128), c, x, y, z);
     m.rotation.x = -Math.PI / 2;
@@ -189,28 +189,39 @@ function targetSight(root: T.Group) {
 
 // Camera-facing hollow sight in world space. Depth testing is intentional:
 // the marker should not reveal a target on the far side of a wall.
-function lockSight(){
-  const canvas=document.createElement("canvas");
-  canvas.width=canvas.height=128;
-  const pen=canvas.getContext("2d")!;
-  pen.translate(64,64);
-  pen.lineJoin="round";
-  for(let i=0;i<4;i++){
+function lockSight() {
+  const canvas = document.createElement("canvas");
+  canvas.width = canvas.height = 128;
+  const pen = canvas.getContext("2d")!;
+  pen.translate(64, 64);
+  pen.lineJoin = "round";
+  for (let i = 0; i < 4; i++) {
     pen.beginPath();
-    pen.moveTo(-20,-32);pen.lineTo(0,-53);pen.lineTo(20,-32);
-    pen.lineWidth=11;pen.strokeStyle="#0b385b";pen.stroke();
-    pen.lineWidth=6;pen.strokeStyle="#ffe59a";pen.stroke();
-    pen.rotate(Math.PI/2);
+    pen.moveTo(-20, -32);
+    pen.lineTo(0, -53);
+    pen.lineTo(20, -32);
+    pen.lineWidth = 11;
+    pen.strokeStyle = "#0b385b";
+    pen.stroke();
+    pen.lineWidth = 6;
+    pen.strokeStyle = "#ffe59a";
+    pen.stroke();
+    pen.rotate(Math.PI / 2);
   }
-  pen.rotate(Math.PI/4);
-  pen.fillStyle="#fff4bc";pen.fillRect(-9,-9,18,18);
-  pen.lineWidth=3;pen.strokeStyle="#174563";pen.strokeRect(-9,-9,18,18);
-  const map=new T.CanvasTexture(canvas);
-  map.colorSpace=T.SRGBColorSpace;
-  const mark=new T.Sprite(new T.SpriteMaterial({map,depthWrite:false,toneMapped:false}));
-  mark.scale.setScalar(.66);
-  mark.visible=false;
-  mark.name="court-lock";
+  pen.rotate(Math.PI / 4);
+  pen.fillStyle = "#fff4bc";
+  pen.fillRect(-9, -9, 18, 18);
+  pen.lineWidth = 3;
+  pen.strokeStyle = "#174563";
+  pen.strokeRect(-9, -9, 18, 18);
+  const map = new T.CanvasTexture(canvas);
+  map.colorSpace = T.SRGBColorSpace;
+  const mark = new T.Sprite(
+    new T.SpriteMaterial({ map, depthWrite: false, toneMapped: false }),
+  );
+  mark.scale.setScalar(0.66);
+  mark.visible = false;
+  mark.name = "court-lock";
   return mark;
 }
 
@@ -252,15 +263,18 @@ export function practice(
   <dl><dt>移动</dt><dd>左摇杆或 WASD，按住奔跑或 Shift 加速</dd>
   <dt>镜头</dt><dd>拖动画面旋转，双指或滚轮缩放</dd>
   <dt>挥剑</dt><dd>轻点剑钮、鼠标左键或 Z，跟随出剑连按四次</dd>
-  <dt>突进</dt><dd>地面点突进或 Q，蹬地冲向前方。再点一次接直刺，也可以接普攻或上挑</dd>
+  <dt>突进</dt><dd>地面点突进或 Q，蹬地冲向前方。金圈退尽前再点一次接直刺，也可以接普攻或上挑</dd>
   <dt>锁定</dt><dd>前方 7 米内可见靶会出现菱形标记。推摇杆切换目标，朝空处推可自由突进。镜头可独立旋转</dd>
+  <dt>连招</dt><dd>突进 → 直刺 → 上挑 → 连点三次追斩。落地起身时再点突进，可重新起手</dd>
   <dt>上挑</dt><dd>地面点上挑或 E，冲近挑起目标。回到地面即可再次起手</dd>
-  <dt>追斩</dt><dd>腾空后连点三次追斩或 Q，依次斜切、反挑、回旋，最后自动下劈。空中继续点上挑也能连斩</dd>
+  <dt>追斩</dt><dd>腾空后连点三次追斩或 Q，依次斜切、反挑、回旋，最后自动下劈。太接近地面时，最后一击改为直接下劈。持续推杆转镜头可以保持锁定，改变推杆方向可转向</dd>
   <dt>蓄力</dt><dd>按住攻击不松手，双手蓄力。壹段银辉斩，贰段破浪斩，叁段松开释放星潮回天</dd>
   <dt>落击</dt><dd>连斩中点剑可提前下劈。普通跳跃请等开始下落后点剑</dd>
   <dt>旋坠</dt><dd>展翼升高约两秒，飞行或滑翔中轻点剑。脚下空间足够时倒身旋转突刺，低空沿用下劈</dd>
   <dt>闪避</dt><dd>双箭头或 X</dd>
   <dt>飞行</dt><dd>点翅膀或 R 起飞、收翼。按住「升」上升，按住「俯冲」下降</dd>
+  <dt>连击</dt><dd>左上角显示连续命中的招数，同一招打中多个靶只算一招。青色勾表示已接收下一次输入</dd>
+  <dt>手柄</dt><dd>标准手柄用 RT 突进、直刺和追斩，LB 上挑，LT 展翼。X 挥剑，B 闪避，A 跳跃，RB 奔跑</dd>
   <dt>归位</dt><dd>回到场心并恢复技能，也可按 T</dd></dl>`;
   document.body.append(info);
   info.querySelector("button")!.onclick = () => info.close();
@@ -280,23 +294,39 @@ export function practice(
     f.home.set(X + x, Y + 1, Z + z);
     f.practice = true;
   });
+  const combo = document.createElement("div");
+  combo.id = "court-combo";
+  combo.innerHTML = "<em></em><span>连击</span><i></i>";
+  combo.hidden = true;
+  label.after(combo);
+  const count = combo.querySelector("em")!;
+  // All durations use Adventure time so a paused menu cannot eat the window.
+  const comboWindow = 1.12;
+  let streak = 0,
+    lastHit = -Infinity,
+    lastLockHit = -Infinity;
   const stages = document.createElement("div");
   stages.id = "chain-steps";
   stages.setAttribute("aria-hidden", "true");
   stages.innerHTML = "<i></i><i></i><i></i>";
   chase.append(stages);
-  const lock=lockSight();
+  const lock = lockSight();
   game.foes[0].root.parent!.add(lock);
   const next = chase.querySelector("span")!;
-  const icon=chase.querySelector("path")!;
-  const airIcon=icon.getAttribute("d")!;
-  const driveIcon="M2 6L8 12L2 18M8 6L14 12L8 18M14 6L21 12L14 18";
-  const stabIcon="M2 12H22L15 8V16L22 12M4 7L9 12L4 17";
+  const icon = chase.querySelector("path")!;
+  const airIcon = icon.getAttribute("d")!;
+  const driveIcon = "M2 6L8 12L2 18M8 6L14 12L8 18M14 6L21 12L14 18";
+  const stabIcon = "M2 12H22L15 8V16L22 12M4 7L9 12L4 17";
   const names = ["追斩", "反挑", "回旋", "下劈"];
+  const dropIcon = "M6 5L12 11L18 5M6 12L12 18L18 12M4 21H20";
   const sights = game.foes.map((f) => targetSight(f.root));
   let hits = 0;
   const update = () => {
-    label.textContent = "命中 " + hits + "　·　" + (game.airButton ? "上挑 → 追斩 ×3" : "突进 → 直刺");
+    label.textContent =
+      "命中 " +
+      hits +
+      "　·　" +
+      (game.airButton ? "上挑 → 追斩 ×3" : "突进 → 直刺");
   };
   function reset() {
     resetCamera();
@@ -311,9 +341,13 @@ export function practice(
       f.push.setScalar(0);
       f.delay = 0;
     });
-    lock.visible=false;
-    chase.classList.remove("available");
-    hits = 0;
+    lock.visible = false;
+    chase.classList.remove("available", "queued", "follow-up");
+    rise.classList.remove("queued");
+    hits = streak = 0;
+    lastHit = lastLockHit = -Infinity;
+    combo.hidden = true;
+    count.textContent = "";
     update();
     home.blur();
   }
@@ -324,23 +358,61 @@ export function practice(
     reset,
     sight(eye: T.Vector3, body: T.Vector3) {
       for (const test of sights) test(eye, body);
-      const target=game.assist.target;
-      lock.visible=!!target?.visible;
-      if(lock.visible&&target){
+      const target = game.assist.target;
+      lock.visible = !!target?.visible;
+      if (lock.visible && target) {
         lock.position.copy(target.position);
-        lock.position.y+=1.04+.035*Math.sin(game.time*4);
+        const pulse = Math.max(0, 1 - (game.time - lastLockHit) / 0.19);
+        lock.position.y += 1.24 + 0.035 * Math.sin(game.time * 4);
+        lock.scale.setScalar(0.66 + 0.18 * pulse * pulse);
       }
+      if (!combo.hidden) {
+        const age = game.time - lastHit;
+        combo.hidden = age >= comboWindow;
+        combo.style.setProperty(
+          "--time",
+          String(Math.max(0, 1 - age / comboWindow)),
+        );
+        count.style.transform =
+          "scale(" + (1 + 0.22 * Math.max(0, 1 - age / 0.15) ** 2) + ")";
+      }
+      if (game.canThrust)
+        chase.style.setProperty("--link", game.thrustRemaining + "turn");
     },
     tick() {
-      const aerial=game.airButton;
-      const ready = aerial?game.canChase:game.canThrust;
-      const title=aerial?names[game.airIndex]:ready?"直刺":"突进";
-      if(chase.title!==title){
+      const aerial = game.airButton;
+      const ready = aerial ? game.canChase : game.canThrust;
+      const title = aerial
+        ? game.lowFinish
+          ? "下劈"
+          : names[game.airIndex]
+        : ready
+          ? "直刺"
+          : "突进";
+      const buffered = game.queue.some(
+        (r) => r.code === (aerial ? "Q" : "drive"),
+      );
+      if (chase.classList.contains("queued") !== buffered)
+        chase.classList.toggle("queued", buffered);
+      const lifting = game.queue.some((r) => r.code === "E");
+      if (rise.classList.contains("queued") !== lifting)
+        rise.classList.toggle("queued", lifting);
+      if (chase.title !== title) {
         update();
-        next.textContent=chase.title=title;
-        chase.setAttribute("aria-label",title);
-        icon.setAttribute("d",aerial?airIcon:ready?stabIcon:driveIcon);
-        stages.style.display=aerial?"flex":"none";
+        next.textContent = chase.title = title;
+        chase.setAttribute("aria-label", title);
+        chase.classList.toggle("follow-up", title === "直刺");
+        icon.setAttribute(
+          "d",
+          title === "下劈"
+            ? dropIcon
+            : aerial
+              ? airIcon
+              : ready
+                ? stabIcon
+                : driveIcon,
+        );
+        stages.style.display = aerial ? "flex" : "none";
       }
       if (stages.dataset.used !== String(game.airIndex)) {
         stages.dataset.used = String(game.airIndex);
@@ -357,12 +429,23 @@ export function practice(
         game.toast("已回到场心");
         return;
       }
+      const priorHits = hits;
       for (const f of game.foes) {
         if (f.hp < 1000) {
+          if (game.assist.target === f.root) lastLockHit = game.time;
           hits++;
           f.hp = 1000;
-          update();
         }
+      }
+      // One damage instant can affect several targets. Count this as one
+      // linked attack but retain the original per-target cumulative total.
+      if (hits !== priorHits) {
+        streak = game.time - lastHit < comboWindow ? streak + 1 : 1;
+        lastHit = game.time;
+        count.textContent = String(streak);
+        combo.hidden = streak < 2;
+        combo.classList.toggle("gold", streak >= 5);
+        update();
       }
     },
   };
