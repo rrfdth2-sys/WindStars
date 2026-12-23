@@ -1,22 +1,22 @@
-✔ 滑翔稳态：空速和滑翔比接近配置 (194.282364ms)
-✔ 俯冲加速，拉起不会凭空增加能量 (4.16861ms)
-✔ 持续抬头会失速下沉，且数值稳定 (13.568476ms)
-✔ 右转向 +X，坡度受限 (2.741786ms)
-✔ 上升气流使滑翔爬升 (4.874971ms)
-✔ 飞行：达到巡航速度，松手后平滑减速 (49.477506ms)
-✔ 帧率无关：30Hz 与 120Hz 结果接近 (14.445488ms)
-✔ 浮力：高处入水后稳定漂浮在设定浸没深度 (20.294199ms)
-✔ 游泳：稳态速度、下潜、上浮不飞出水面 (17.090155ms)
-✔ 水流带动角色 (48.439698ms)
-✔ 碰撞反馈清除撞墙速度；触地退出滑翔 (2.099343ms)
-✔ 离地过近或在地面时不接管 (3.405141ms)
-✔ 异常输入不产生 NaN (1.380753ms)
-✔ 风场：区域外无影响，边缘平滑 (7.730001ms)
-✔ ground cannot fly without an explicit launch (4.810373ms)
-✔ nonfinite wind/current and invalid config (5.515491ms)
-✔ reset clears motion and animation; no commit crash (7.588233ms)
-✔ invalid water current stays finite (6.238417ms)
-✔ host explicit mode does not replace energy and ability authority (1.576302ms)
+✔ 滑翔稳态：空速和滑翔比接近配置 (181.361512ms)
+✔ 俯冲加速，拉起不会凭空增加能量 (3.951161ms)
+✔ 持续抬头会失速下沉，且数值稳定 (25.292223ms)
+✔ 右转向 +X，坡度受限 (2.280315ms)
+✔ 上升气流使滑翔爬升 (3.768736ms)
+✔ 飞行：达到巡航速度，松手后平滑减速 (50.995474ms)
+✔ 帧率无关：30Hz 与 120Hz 结果接近 (46.491812ms)
+✔ 浮力：高处入水后稳定漂浮在设定浸没深度 (63.857382ms)
+✔ 游泳：稳态速度、下潜、上浮不飞出水面 (26.659884ms)
+✔ 水流带动角色 (9.519637ms)
+✔ 碰撞反馈清除撞墙速度；触地退出滑翔 (10.726807ms)
+✔ 离地过近或在地面时不接管 (0.686675ms)
+✔ 异常输入不产生 NaN (42.166287ms)
+✔ 风场：区域外无影响，边缘平滑 (3.654894ms)
+✔ ground cannot fly without an explicit launch (4.094687ms)
+✔ nonfinite wind/current and invalid config (1.508212ms)
+✔ reset clears motion and animation; no commit crash (10.047173ms)
+✔ invalid water current stays finite (7.295287ms)
+✔ host explicit mode does not replace energy and ability authority (7.433565ms)
 ℹ tests 19
 ℹ suites 0
 ℹ pass 19
@@ -24,7 +24,7 @@
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 441.773842
+ℹ duration_ms 604.326422
 {
   hz: 10,
   p: { x: 0, y: -0.6482749425741925, z: -15.928835557232288 },
@@ -49,8 +49,8 @@
   minY: -3.305193088291476,
   maxY: -0.5973894570306639
 }
-✔ two thrust maxima per stroke, drag on release (3.257976ms)
-✔ dive, trim, ascent and coast at 10, 30, 60 and 120 Hz (172.672153ms)
+✔ two thrust maxima per stroke, drag on release (3.45967ms)
+✔ dive, trim, ascent and coast at 10, 30, 60 and 120 Hz (508.060002ms)
 ℹ tests 2
 ℹ suites 0
 ℹ pass 2
@@ -58,40 +58,68 @@
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 194.243065
-file:///workspace/C03-work/[eval1]:11071
-if (__WS_PRIVATE_CREEK__ && (!androidEntry || snapshot || inputs.filter((d) => d.exterior).length !== 1 || !inputs.some((d) => d.id === "creekwind" && d.exterior?.tributary)))
-^
-
-ReferenceError: __WS_PRIVATE_CREEK__ is not defined
-    at file:///workspace/C03-work/[eval1]:11071:1
-    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
-    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
-    at async node:internal/modules/esm/loader:223:26
-    at async ModuleLoader.executeModuleJob (node:internal/modules/esm/loader:220:20)
-    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
-
-Node.js v24.22.3
-node:internal/errors:986
-  const err = new Error(message);
-              ^
-
-Error: Command failed: /opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node --input-type=module
-    at genericNodeError (node:internal/errors:986:15)
-    at wrappedFn (node:internal/errors:540:14)
-    at checkExecSyncError (node:child_process:943:11)
-    at execFileSync (node:child_process:979:15)
-    at file:///workspace/C03-work/tests/c03-math.mjs:13:3
-    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
-  status: 1,
-  signal: null,
-  output: [ null, null, null ],
-  pid: 31746,
-  stdout: null,
-  stderr: null
+ℹ duration_ms 602.033458
+{
+  climb: {
+    crossings: 10,
+    max: 0.7476853512611857,
+    fold: 1.7779483640796007e-13
+  },
+  cruise: {
+    crossings: 7,
+    max: 0.6403321352685098,
+    fold: 1.7779483640796007e-13
+  },
+  dive: { crossings: 5, max: 0.15941177684979332, fold: 0.4370000000001369 }
 }
-
-Node.js v24.22.3
+✔ upper mask maps rotations without changing the source or importing displacement (22.306475ms)
+✔ wing loading increases climb frequency and folds for dive (22.548727ms)
+✔ blink closes completely even at 20 Hz, opens more slowly and repeats without drift (50.131607ms)
+✔ portrait previews reset all channels and clamp look targets (2.078209ms)
+✔ idle glances precede mouth movement and yield to attacks across frame rates (14.57492ms)
+✔ both lead legs continue from takeoff into contact without cycling in air (3.606084ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 201.748288
+[
+  {
+    "h": 0.27,
+    "maxY": 0.28556884765623636,
+    "rise": 0.12139892578125,
+    "peak": 0.9985334138511239,
+    "wall": false,
+    "z": -2.8449935913085938,
+    "states": [
+      "air",
+      "idle",
+      "start",
+      "run",
+      "step-over"
+    ]
+  },
+  {
+    "h": 0.79,
+    "maxY": 0.9026647949218614,
+    "rise": 0.0561981201171875,
+    "peak": 0,
+    "wall": true,
+    "z": -1.72181236743927,
+    "states": [
+      "air",
+      "idle",
+      "start",
+      "run",
+      "climb",
+      "mantle"
+    ]
+  }
+]
+PASS autostep and climb crest through Rapier
 
 > wind-and-stars@0.4.0 test:c06
 > node tests/c06.mjs

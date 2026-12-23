@@ -190,9 +190,95 @@ await withBrowser(async (page) => {
     console.log("PASS sword blocked, drop on stick release, keyboard kick");
     await tap("climb-trial");
     await go(10);
-    await hold();
-    await go(99);
+    await touch("touchStart", stick, await point("run", 2));
+    await go(111);
+    const quick = await sample();
+    assert(quick.climb && quick.at[1] > up.at[1] + 0.8);
+    const dx = (await page.locator("#stick").boundingBox()).width * 0.21;
+    await touch(
+      "touchMove",
+      { ...stick, x: stick.x + dx },
+      await point("run", 2),
+    );
+    await go(27);
+    const side = await sample();
+    assert(
+      side.climb && side.at[0] > quick.at[0] + 0.13 && side.at[1] > quick.at[1],
+    );
+    await touch(
+      "touchStart",
+      { ...stick, x: stick.x + dx },
+      await point("run", 2),
+      await point("jump", 3),
+    );
+    await go(3);
     await release();
+    const pushOff = await sample();
+    assert(!pushOff.climb && pushOff.vel[1] > 5 && pushOff.at[2] > side.at[2]);
+    console.log(
+      "PASS touch acceleration, traverse and push-off",
+      quick.at,
+      side.at,
+      pushOff.at,
+    );
+    await tap("climb-trial");
+    // Exercise the host's standard gamepad adapter, including the
+    // neutral sample required after resetting the trial.
+    await page.evaluate(() => {
+      window.pad = {
+        mapping: "standard",
+        index: 0,
+        connected: true,
+        buttons: Array.from({ length: 16 }, () => ({ pressed: false })),
+        axes: [0, 0, 0, 0],
+      };
+      Object.defineProperty(navigator, "getGamepads", {
+        value: () => [window.pad],
+      });
+    });
+    await go(12);
+    await page.evaluate(() => {
+      pad.axes[1] = -1;
+      pad.buttons[5].pressed = true;
+    });
+    await go(81);
+    await page.evaluate(() => {
+      pad.axes[2] = 0.9;
+    });
+    await go(42);
+    const turning = await sample();
+    assert(turning.climb && Math.abs(turning.at[0] - 41) < 0.04);
+    assert(Math.abs(turning.camera[0] - 41) > 2.3);
+    await page.evaluate(() => {
+      pad.axes[2] = 0;
+    });
+    await go(64);
+    await page.evaluate(() => {
+      pad.buttons[5].pressed = false;
+      pad.axes[1] = 0;
+    });
+    await go(31);
+    const padTop = await sample();
+    assert(padTop.ground && Math.abs(padTop.at[1] - 83) < 0.03);
+    assert.match(padTop.label, /登顶/);
+    console.log(
+      "PASS standard gamepad sprint, camera independence and summit",
+      padTop.at,
+    );
+    await tap("climb-trial");
+    await go(12);
+    await page.evaluate(() => {
+      pad.axes[1] = -1;
+    });
+    await go(94);
+    assert((await sample()).climb);
+    await page.evaluate(() => {
+      pad.connected = false;
+    });
+    await go(24);
+    const disconnect = await sample();
+    assert(!disconnect.climb && !disconnect.grip && disconnect.vel[1] < 0);
+    console.log("PASS disconnect releases the hold");
   }
   await tap("home");
   await go(12);

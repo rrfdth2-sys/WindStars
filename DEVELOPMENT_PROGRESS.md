@@ -759,3 +759,7 @@ or an Android benchmark. Old-map B24 geometry and storage untouched.
 
 ### R22 离线进场与演示
 - [下载与操作](checks/c03-liyue-r22/README.md)。原速 5.2 秒 156 帧双指 WebGL 攀爬已上传 [d3c1e9d](https://github.com/rrfdth2-sys/WindStars/tree/d3c1e9d2947907e25a140c8ce27c049bfcbe213f)。实际 APK 资源在 Chromium 模拟 WebView 离线域名通过首帧、攻击、归位、突进、触屏攀爬、翻越登顶与返回。未连接 Android 真机。恢复位置为 tests/c03-apk-boot.mjs 与 tests/c03-court-climb.mjs。
+
+### R22 多指操作与回归记录更正
+- 接续 009c1cf。新增实际 Chromium 触摸事件的速攀、横移和蹬墙，以及模拟标准手柄转镜头、登顶与断开。全部通过，详见[输入日志](checks/c03-liyue-r22/logs/touch-final.txt)。未连接手机或实体手柄。
+- 更正 295c990 的回归记录。独立 Node 打包漏了两个公开版场景开关和环境常量，导致骨骼用例启动失败，原组合命令还跳过了跨阶测试。修复 tests/c03-math.mjs 的编译上下文后，原断言保持不变。已逐命令复跑运动数学、水域、骨骼、跨阶、剑技、锁定、训练盘、飞行、内容包和旧存档，[完整输出](checks/c03-liyue-r22/logs/regression.txt)。高墙体力耗尽和额外接触点复核另记。
