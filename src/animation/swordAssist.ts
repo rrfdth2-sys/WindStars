@@ -4,15 +4,18 @@ import type { Group } from "three";
 import { clamp } from "../land";
 import { drives } from "./beats";
 
-type Candidate = { root: Group; hp: number };
+type Candidate = { root: Group; hp: number; carry?: number };
 type Drive = (typeof drives)[keyof typeof drives];
 const down = new Vector3(0, -1, 0);
 export const lockRange = 7;
 
-// Targeting is in the actor frame. Never read camera yaw or move the capsule.
+// Targeting is in the actor frame. Never rotate the camera or move the capsule.
 // All checks use the live collision world, including the final damage ray.
 export class SwordAssist {
   target?: Group;
+  private lifted?: Candidate;
+  private bearing?: number;
+  private heldBearing?: number;
   private eye = new Vector3();
   private ray = new Vector3();
   private checkAt = 0;
@@ -21,8 +24,27 @@ export class SwordAssist {
   private distance = 0;
   riseScale = 1;
   reset() {
+    this.lifted = undefined;
+    this.heldBearing = undefined;
     this.target = undefined;
     this.checkAt = this.turnLeft = this.distance = 0;
+  }
+  // Undo the input transform only to compare thumb directions. If the thumb
+  // stays put while orbiting, a linked cut keeps its aim. A fresh deflection
+  // or a new direction immediately gives the stick control again.
+  observeInput(stick: Vector3, heading: number, linking: boolean) {
+    this.bearing =
+      stick.lengthSq() > 0.03
+        ? Math.atan2(stick.x, -stick.z) - heading
+        : undefined;
+    if (
+      !linking ||
+      this.bearing === undefined ||
+      (this.heldBearing !== undefined &&
+        Math.cos(this.bearing - this.heldBearing) <
+          Math.cos((12 * Math.PI) / 180))
+    )
+      this.heldBearing = undefined;
   }
   scan(
     phys: Physics,
@@ -35,7 +57,8 @@ export class SwordAssist {
   ) {
     if (!commit && time < this.checkAt) return;
     this.checkAt = time + 0.075;
-    const manual = stick && stick.lengthSq() > 0.03;
+    const manual =
+      this.heldBearing === undefined && stick && stick.lengthSq() > 0.03;
     const facing = manual ? Math.atan2(-stick.x, -stick.z) : yaw;
     const minDot = Math.cos(((manual ? 26 : 52) * Math.PI) / 180);
     const x = -Math.sin(facing),
@@ -62,7 +85,61 @@ export class SwordAssist {
       cost = score;
       best = root;
     }
+    this.lifted = undefined;
     this.target = best;
+    this.heldBearing = best && commit ? this.bearing : undefined;
+  }
+  // A launch only keeps the opponent that was actually struck. Neither a
+  // regular jump nor a whiff may acquire an unrelated target in mid-air.
+  confirmLaunch(foe: Candidate) {
+    if (foe.root === this.target && foe.hp > 0) this.lifted = foe;
+  }
+  follow(
+    phys: Physics,
+    p: Vector3,
+    yaw: number,
+    time: number,
+    input?: Vector3,
+  ) {
+    const foe = this.lifted;
+    if (!foe || !foe.carry || foe.hp <= 0) {
+      if (this.target) this.reset();
+      return;
+    }
+    // Only break on a deliberate new strike direction. Re-check sight on
+    // every input, and at the slower ground reticle rate between strikes.
+    if (!input && time < this.checkAt) return;
+    this.checkAt = time + 0.075;
+    this.eye.copy(p).y += 1;
+    const d = this.ray.subVectors(foe.root.position, this.eye);
+    const range = Math.hypot(d.x, d.z);
+    const length = d.length();
+    const manual =
+      this.heldBearing === undefined && input && input.lengthSq() > 0.03;
+    const dot = manual
+      ? (input.x * d.x + input.z * d.z) / input.length()
+      : -Math.sin(yaw) * d.x - Math.cos(yaw) * d.z;
+    if (
+      range < 0.08 ||
+      range > lockRange ||
+      Math.abs(d.y) > 1.5 ||
+      dot < range * Math.cos(((manual ? 32 : 52) * Math.PI) / 180) ||
+      phys.ray(this.eye, d.normalize(), length) < length - 0.04
+    ) {
+      this.reset();
+      return;
+    }
+    if (input) this.heldBearing = this.bearing;
+    const angle = Math.atan2(-d.x, -d.z) - yaw;
+    const delta = Math.atan2(Math.sin(angle), Math.cos(angle));
+    return Math.abs(delta) < 0.002 ? yaw : yaw + delta;
+  }
+  pursuitSpeed(p: Vector3, look: Vector3, speed: number) {
+    if (!this.lifted) return speed;
+    const gap = this.ray.subVectors(this.lifted.root.position, p).dot(look);
+    // Ease off over the final half metre, leaving space for the sword.
+    // No additional acceleration, vertical impulse or displacement.
+    return Math.min(speed, Math.max(0, gap - 0.58) * 18);
   }
   commit(p: Vector3, yaw: number, drive?: Drive) {
     const target = this.target?.position;

@@ -21,6 +21,7 @@ import { Traversal, defaultConfig, type Mode, type AnimationParams } from "./tra
 import { traversalInput } from "./traversal/host";
 const down=new V(0,-1,0);
 const chargeAt = charges[0].at;
+const inputLifetime = .34;
 const swordAction = /^(?:slash[1-4]|lunge|thrust|riser|chase|returnCut|wheelCut|heavy|plunge(?:Prep|Land)?)$/;
 const slashRequest = (code: string) => code === "slash" || code === "heavy";
 type Valley = ReturnType<typeof valley>;
@@ -282,6 +283,16 @@ export class Adventure {
       this.play("idle", 0);
     }
   }
+  private canBufferPursuit() {
+    const prior=airBeat(this.action);
+    // Two separate finger presses can straddle a link by one or two ticks.
+    // Keep the second only if the pending one is about to start, and never
+    // turn several taps in a single frame into an automatic full chain.
+    return this.air && prior && this.airIndex+1<pursuits.length &&
+      this.queue.length===1 && this.queue[0].code==="Q" &&
+      this.queue[0].until-this.time < inputLifetime-.12 &&
+      this.left <= prior.duration-prior.link+.045;
+  }
   press(code: string) {
     if (code === "attackCancel") {
       this.cancelSwordInput();
@@ -326,7 +337,8 @@ export class Adventure {
     if(this.courtSkills && (code==="E" || code==="Q")){
       // A second press on either button means "continue", not a second launch.
       if(this.air || this.action==="riser" && this.left>0)code="Q";
-      if(this.queue.some(r=>r.code===code) || code==="Q" && this.airIndex>=pursuits.length)return;
+      if(code==="Q" && this.airIndex>=pursuits.length)return;
+      if(this.queue.some(r=>r.code===code) && !(code==="Q" && this.canBufferPursuit()))return;
       if(code==="Q" && !this.airButton && !this.queue.some(r=>r.code==="E" || r.code==="jump")){
         if(this.swordBlocked() || this.queue.some(r=>r.code==="drive") ||
            this.action==="thrust" && this.left>.14 || /^plunge/.test(this.action)&&this.left>0)return;
@@ -335,7 +347,7 @@ export class Adventure {
       }
     }
     if (this.queue.length < 5)
-      this.queue.push({ code, until: this.time + 0.34 });
+      this.queue.push({ code, until: this.time + inputLifetime });
   }
   localUse?: () => boolean;
   interact() {
@@ -375,12 +387,15 @@ export class Adventure {
   // The camera never redirects a strike. Commit on the input edge, then
   // finish the short alignment during anticipation, before propulsion.
   private faceSword(dir?: T.Vector3, ground=false) {
-    if (dir && dir.lengthSq() > .03) this.yaw = Math.atan2(-dir.x, -dir.z);
+    const guided=ground && this.courtSkills;
+    if(guided)this.assist.scan(this.phys,this.p,this.yaw,this.foes,this.time,dir,true);
+    const pursuit=this.courtSkills && this.air && airBeat(this.action) && dir
+      ? this.assist.follow(this.phys,this.p,this.yaw,this.time,dir) : undefined;
+    if(pursuit!==undefined)this.yaw=pursuit;
+    else if(dir && dir.lengthSq()>.03 && !(guided && this.assist.target))
+      this.yaw=Math.atan2(-dir.x,-dir.z);
     this.aim(-this.yaw);
-    if(ground&&this.courtSkills){
-      this.assist.scan(this.phys,this.p,this.yaw,this.foes,this.time,dir,true);
-      this.assist.commit(this.p,this.yaw,driveBeat(this.action));
-    }
+    if(guided)this.assist.commit(this.p,this.yaw,driveBeat(this.action));
   }
   private drive(dir?:T.Vector3){
     if(this.air||this.swordBlocked()||this.glide||this.action==="hit"&&this.left>0)return true;
@@ -406,6 +421,14 @@ export class Adventure {
     return this.courtSkills && this.air && !this.glide && !this.swordBlocked()
       && this.airIndex<pursuits.length && this.canLinkAir && this.minimumPlungeClearance();
   }
+  get lowFinish() {
+    if(!this.courtSkills || !this.air || this.airIndex!==pursuits.length-1 || this.v.y>=0)return false;
+    // A late third press must still fit the complete spin and a short
+    // recovery before touch-down. Use the ordinary low chop if it won't.
+    const t=aerialCuts.wheelCut.contact+2*step;
+    const fall=-this.v.y*t+.5*9.81*t*(t+step)+.04;
+    return this.phys.ray(this.p,down,fall)<fall;
+  }
   private courtCut(code:"E"|"Q", dir?:T.Vector3) {
     if(this.swordBlocked() || this.glide)return true;
     if(/^plunge/.test(this.action) && this.left>0){
@@ -418,6 +441,10 @@ export class Adventure {
       return !(this.left>0 && airBeat(this.action) || this.air && this.v.y>0);
     }
     if(code==="E" && this.air)return true;
+    if(code==="Q" && this.lowFinish){
+      this.dropCut(dir);
+      return true;
+    }
     const prior=driveBeat(this.action);
     if(code==="E" && (prior?this.left>prior.duration-prior.link:
         this.left>.115 && (swordAction.test(this.action)||/^(hit|dodge)$/.test(this.action))))return false;
@@ -604,7 +631,10 @@ export class Adventure {
         // Drive the practice target ahead of the next step, along the
         // strike direction. The target never drags the player with it.
         f.push.copy(this.look).multiplyScalar(this.action==="wheelCut"?7:12.8);
-        if(this.action==="riser")f.vertical=launchSpeed;
+        if(this.action==="riser"){
+          f.vertical=launchSpeed;
+          this.assist.confirmLaunch(f);
+        }
         if(this.action==="wheelCut")f.vertical=-10;
       }
       if(f.practice && (planted || this.action==="plungeLand")){
@@ -787,8 +817,11 @@ export class Adventure {
       this.haptic("ready");
       spell(this.chargeStage);
     }
-    if(this.action==="wheelCut" && this.canLinkAir && this.air && !this.swordBlocked() && this.minimumPlungeClearance()){
-      this.dropCut();
+    if(this.action==="wheelCut" && this.strike<=0 && this.air && !this.swordBlocked()){
+      // Once the blade has passed through contact, spend the last metre
+      // descending instead of waiting for the rest of the spin to expire.
+      const closing=this.v.y < -2 && this.phys.ray(p,down,1.2)<1.2;
+      if(closing || this.canLinkAir && this.minimumPlungeClearance())this.dropCut();
     }
     if (this.left <= 0 && this.action === "plungePrep") {
       this.v.y = Math.min(this.v.y, -21);
@@ -806,9 +839,13 @@ export class Adventure {
       else this.aim(yaw);
     }
     if(this.courtSkills){
-      if(this.air||this.swordBlocked()||this.glide||this.action==="hit"&&this.left>0){
+      this.assist.observeInput(dir,yaw,this.left>0 && swordAction.test(this.action));
+      if(this.swordBlocked()||this.glide||this.action==="hit"&&this.left>0||/^plunge/.test(this.action)&&this.left>0){
         this.assist.reset();
         this.followUntil=0;
+      }else if(this.air){
+        this.followUntil=0;
+        this.assist.follow(this.phys,p,this.yaw,this.time);
       }else if(this.left<=0||!swordAction.test(this.action)){
         this.assist.scan(this.phys,p,this.yaw,this.foes,this.time,dir);
       }
@@ -934,7 +971,8 @@ export class Adventure {
       // the existing capsule solve both the ascent and the approaching cut.
       const u=clamp((aerial.duration-this.left-aerial.delay)/aerial.pulse);
       const approach=this.action==="riser"?this.assist.riseScale:1;
-      const speed=aerial.peak*approach*sin(PI*u);
+      const impulse=aerial.peak*approach*sin(PI*u);
+      const speed=this.action==="riser"?impulse:this.assist.pursuitSpeed(p,this.look,impulse);
       v.x=this.look.x*speed;
       v.z=this.look.z*speed;
     }
@@ -1013,6 +1051,7 @@ export class Adventure {
       this.liftGlide = false;
       const landingWet = pool(p, this.time);
       if(was && this.courtSkills){
+        this.assist.reset();
         this.airIndex=0;
         this.queue=this.queue.filter(r=>r.code!=="Q");
       }
