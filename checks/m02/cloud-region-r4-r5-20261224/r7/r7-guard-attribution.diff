@@ -1,0 +1,62 @@
+--- review/source-c03-region-r6-turnout/src/cartography/m02-forge-cold-cohort.local.ts	2026-12-24 01:52:06.449978463 +0900
++++ review/source-c03-region-r7-attribution/src/cartography/m02-forge-cold-cohort.local.ts	2026-12-24 07:52:03.850964662 +0900
+@@ -45,6 +45,12 @@
+  const get=w.getCollider.bind(w),update=w.updateSceneQueries.bind(w);
+  let cold=false,armed=false,hotReason="not-armed",checks=0,queries=0;
+  let guard:unknown=null;
++ // Private diagnostic only. Timings are inclusive JS wrapper wall time;
++ // performance.now overhead is not subtracted. Do not change guard branches.
++ const profile=import.meta.env.VITE_WS_PRIVATE_FORGE_GUARD_PROFILE==="1";
++ const cost={bodyMs:0,bodyCalls:0,bodyVisits:0,queryMs:0,queryCalls:0,controllerMs:0,controllerCalls:0};
++ const timedBody=()=>{if(!profile)return possibleBody();const t=performance.now();try{return possibleBody();}finally{cost.bodyMs+=performance.now()-t;cost.bodyCalls++;}};
++
+  const publish=()=>{canvas.dataset.m02ForgeCold=JSON.stringify({armed,cold,activeForge:cold?data.buffers.size:data.handles.length,retained:data.handles.length,hotReason,checks,queries,guard,scope:"SEALED NON-SERVICE COHORT; ONE-WAY WAKE"});};
+  function hot(reason:string){if(!cold)return;for(const h of sleeping){const c=get(h);if(!c?.isValid())throw Error("Cold Forge lost original collider");c.setEnabled(true);}update();cold=false;hotReason=reason;publish();}
+  const intersects=(b:Bounds|null)=>!b||(overlaps(union,b)&&data.cells.some(c=>overlaps(c,b)));
+@@ -78,7 +84,7 @@
+  });
+  function possibleBody():boolean {
+   let possible=false;
+-  w.forEachRigidBody(b=>{if(possible||b.isFixed())return;
++  w.forEachRigidBody(b=>{if(profile)cost.bodyVisits++;if(possible||b.isFixed())return;
+     const cache=rigidRadius.get(b.handle),p=vec(b.translation()),n=vec(b.nextTranslation()),vel=vec(b.linvel());
+     if(!cache||cache.colliders!==b.numColliders()||!finite(vel)||!finite(p)||!finite(n)){guard={reason:"unknown-body",handle:b.handle,type:b.bodyType(),p,n,vel,cache};possible=true;return;}
+     // Conservative sphere: translation now, next kinematic pose, and current
+@@ -90,7 +96,7 @@
+     if(mayReach(p,n,reach)){const gap=cellGap(p,n);guard={reason:"body-sphere-bound",handle:b.handle,type:b.bodyType(),p,n,vel,radius:cache.radius,span,gap,reach};possible=true;}
+   });return possible;
+  }
+- if(unsafe||possibleBody()){hotReason=unsafe?"unknown-moving-shape":"near-moving-body";publish();return;}
++ if(unsafe||timedBody()){hotReason=unsafe?"unknown-moving-shape":"near-moving-body";publish();return;}
+  // All explicit spatial queries use conservative swept shape bounds. UNKNOWN
+  // and unbounded native queries are deliberately handled hot before call.
+  function queryBounds(name:string,a:any[]):Bounds|null{
+@@ -109,12 +115,12 @@
+  const ww=w as any;
+  for(const name of ["castRay","castRayAndGetNormal","intersectionsWithRay","castShape","intersectionWithShape","intersectionsWithShape","intersectionsWithPoint","collidersWithAabbIntersectingAabb","projectPoint","projectPointAndGetFeature","contactPair","contactPairsWith","intersectionPair","intersectionPairsWith","forEachCollider","takeSnapshot"]){
+    const original=ww[name];if(typeof original!=="function")continue;
+-   ww[name]=function(...a:any[]){if(cold){queries++;if(intersects(queryBounds(name,a)))hot("query:"+name);}return original.apply(this,a);};
++   ww[name]=function(...a:any[]){if(cold){queries++;const t=profile?performance.now():0;try{if(intersects(queryBounds(name,a)))hot("query:"+name);}finally{if(profile){cost.queryMs+=performance.now()-t;cost.queryCalls++;}}}return original.apply(this,a);};
+  }
+  // Captured original handle lookup for own use; external reads of a sleeping
+  // Forge collider require exactly original enabled semantics.
+  const rawGet=ww.getCollider;ww.getCollider=function(h:number){if(cold&&handles.has(h)&&!data.buffers.has(h))hot("forge-handle-read");return rawGet.call(this,h);};
+- const rawStep=ww.step;ww.step=function(...a:any[]){if(cold){checks++;if(possibleBody())hot("body-near-before-step");else if(checks%60===0)publish();}return rawStep.apply(this,a);};
++ const rawStep=ww.step;ww.step=function(...a:any[]){if(cold){checks++;if(timedBody())hot("body-near-before-step");else if(checks%60===0)publish();}return rawStep.apply(this,a);};
+  const createBody=ww.createRigidBody;ww.createRigidBody=function(...a:any[]){if(cold)hot("new-rigid-body");return createBody.apply(this,a);};
+  // The proved stopped cabin can temporarily attach box-shaped rails/bench
+  // to its existing kinematic body after it becomes fixed. Keep the cache
+@@ -173,11 +179,11 @@
+    return removeCollider.call(this,c,...a);
+  };
+  const ctrl=phys.controller as any,rawCompute=ctrl.computeColliderMovement;
+- ctrl.computeColliderMovement=function(c:any,d:Vector,...a:any[]){if(cold){const p=vec(c?.translation?.()),delta=vec(d),r=shapeRadius(c?.shape);if(r===null||!finite(delta)||intersects(swept(p,p.map((n,i)=>n+delta[i]) as V,r+8)))hot("character-near-before-controller");}return rawCompute.call(this,c,d,...a);};
++ ctrl.computeColliderMovement=function(c:any,d:Vector,...a:any[]){if(cold){const t=profile?performance.now():0;try{const p=vec(c?.translation?.()),delta=vec(d),r=shapeRadius(c?.shape);if(r===null||!finite(delta)||intersects(swept(p,p.map((n,i)=>n+delta[i]) as V,r+8)))hot("character-near-before-controller");}finally{if(profile){cost.controllerMs+=performance.now()-t;cost.controllerCalls++;}}}return rawCompute.call(this,c,d,...a);};
+  // The only mutating operation; retain all handles and both physical caps.
+  // Arm after game initialization and before entering animation loop.
+  try {for(const h of sleeping)get(h).setEnabled(false);update();cold=true;armed=true;installed.add(w);hotReason="cold-no-near-interaction";publish();
+- Object.defineProperty(canvas,"forgeColdReadOnly",{configurable:false,value:()=>({armed,cold,checks,queries,activeForge:data.handles.reduce((n,h)=>n+(get(h).isEnabled()?1:0),0),retained:data.handles.length,buffersEnabled:[...data.buffers].every(h=>get(h).isEnabled()),addedFar,removedFar,hotReason})});
++ Object.defineProperty(canvas,"forgeColdReadOnly",{configurable:false,value:()=>({armed,cold,checks,queries,activeForge:data.handles.reduce((n,h)=>n+(get(h).isEnabled()?1:0),0),retained:data.handles.length,buffersEnabled:[...data.buffers].every(h=>get(h).isEnabled()),addedFar,removedFar,hotReason,...(profile?{profile:{...cost}}:{})})});
+  }
+  catch(e){for(const h of sleeping)get(h).setEnabled(true);update();cold=false;hotReason="arm-rollback";publish();throw e;}
+ }

@@ -1,0 +1,464 @@
+{
+  "status": "PASS_ATTRIBUTION_SCOPE_ONLY",
+  "scope": "Actual composite full-world R7 guard attribution, fixed low quality, adaptive disabled, synthetic initial world position, no census requested, real CDP touch camera, not Android",
+  "manifest": "c4654646e50a929686b1ddccea22a58993d67c451809f4836affd038ec678a51",
+  "boot": {
+    "ready": "1",
+    "ui": true
+  },
+  "coldBoot": {
+    "armed": true,
+    "cold": true,
+    "activeForge": 2,
+    "retained": 52211,
+    "hotReason": "cold-no-near-interaction",
+    "checks": 0,
+    "queries": 0,
+    "guard": null,
+    "scope": "SEALED NON-SERVICE COHORT; ONE-WAY WAKE"
+  },
+  "aggregate": {
+    "all": {
+      "n": 31,
+      "raf": {
+        "p50": 883.3000000000029,
+        "p95": 1733.2999999999884
+      },
+      "frame": {
+        "p50": 305.5,
+        "p95": 375.3999999985099
+      },
+      "sim": {
+        "p50": 266,
+        "p95": 321
+      },
+      "rapier": {
+        "p50": 167.69999999552965,
+        "p95": 204.89999999850988
+      },
+      "draw": {
+        "p50": 2384,
+        "p95": 2450
+      },
+      "tri": {
+        "p50": 2743425,
+        "p95": 2798499
+      }
+    },
+    "camera": {
+      "n": 9,
+      "raf": {
+        "p50": 983.3999999999942,
+        "p95": 2249.9000000000015
+      },
+      "frame": {
+        "p50": 305.30000000447035,
+        "p95": 378.8999999985099
+      },
+      "sim": {
+        "p50": 258.80000000447035,
+        "p95": 328.6000000014901
+      },
+      "rapier": {
+        "p50": 161.40000000596046,
+        "p95": 217.39999999850988
+      },
+      "draw": {
+        "p50": 2297,
+        "p95": 2450
+      },
+      "tri": {
+        "p50": 2718677,
+        "p95": 2789743
+      }
+    }
+  },
+  "legacy": {
+    "windstars.save.2": true,
+    "wind-stars-v1": true,
+    "windstars.backup.pre2": true,
+    "windstars.backup.import": true,
+    "windstars.u01-g-copy-v2.windstars.save.2": true,
+    "windstars.u01-g-ridge-link-copy-v2.windstars.save.2": true
+  },
+  "rawSha256": "96b280388a3cc536987f890252083f7c1c3bd661e0ff1cf4629ed76f01b3e337",
+  "errors": 0,
+  "requests": 0,
+  "repeats": [
+    {
+      "guardBefore": {
+        "armed": true,
+        "cold": true,
+        "checks": 84,
+        "queries": 44076,
+        "activeForge": 2,
+        "retained": 52211,
+        "buffersEnabled": true,
+        "addedFar": 0,
+        "removedFar": 0,
+        "hotReason": "cold-no-near-interaction",
+        "profile": {
+          "bodyMs": 274.89999997615814,
+          "bodyCalls": 85,
+          "bodyVisits": 120190,
+          "queryMs": 69.99999986588955,
+          "queryCalls": 44076,
+          "controllerMs": 1.0000000074505806,
+          "controllerCalls": 84
+        }
+      },
+      "guardAfter": {
+        "armed": true,
+        "cold": true,
+        "checks": 240,
+        "queries": 125794,
+        "activeForge": 2,
+        "retained": 52211,
+        "buffersEnabled": true,
+        "addedFar": 0,
+        "removedFar": 0,
+        "hotReason": "cold-no-near-interaction",
+        "profile": {
+          "bodyMs": 768.6999999731779,
+          "bodyCalls": 241,
+          "bodyVisits": 340774,
+          "queryMs": 206.8999999910593,
+          "queryCalls": 125794,
+          "controllerMs": 5.999999992549419,
+          "controllerCalls": 240
+        }
+      },
+      "guardDelta": {
+        "bodyMs": 493.79999999701977,
+        "bodyCalls": 156,
+        "bodyVisits": 220584,
+        "queryMs": 136.90000012516975,
+        "queryCalls": 81718,
+        "controllerMs": 4.999999985098839,
+        "controllerCalls": 156
+      },
+      "stats": {
+        "n": 12,
+        "elapsedMs": 10887.89999999851,
+        "fps": 1.2183235867446396,
+        "raf": {
+          "p50": 799.9000000000015,
+          "p95": 2249.9000000000015
+        },
+        "sim": {
+          "p50": 271.1000000014901,
+          "p95": 320.30000000447035
+        },
+        "rapier": {
+          "p50": 171.99999999254942,
+          "p95": 204.89999999850988
+        },
+        "solver": {
+          "p50": 121.20000001043081,
+          "p95": 149.40000000596046
+        },
+        "queryStep": {
+          "p50": 50.599999986588955,
+          "p95": 61.8999999910593
+        },
+        "queryOther": {
+          "p50": 0,
+          "p95": 0
+        },
+        "solverCalls": {
+          "p50": 6,
+          "p95": 6
+        },
+        "queryStepCalls": {
+          "p50": 6,
+          "p95": 6
+        },
+        "queryOtherCalls": {
+          "p50": 0,
+          "p95": 0
+        },
+        "render": {
+          "p50": 29.700000002980232,
+          "p95": 42.69999999552965
+        },
+        "frame": {
+          "p50": 306.29999999701977,
+          "p95": 378.8999999985099
+        },
+        "draw": {
+          "p50": 2437,
+          "p95": 2450
+        },
+        "tri": {
+          "p50": 2777615,
+          "p95": 2798571
+        },
+        "colliders": {
+          "p50": 66225,
+          "p95": 66225
+        },
+        "cameraFrames": 4,
+        "cameraRaf": {
+          "p50": 833.4000000000015,
+          "p95": 2249.9000000000015
+        }
+      },
+      "resolution": [
+        265,
+        146
+      ],
+      "renderScale": 0.3499999940395355,
+      "trustedMoves": 8
+    },
+    {
+      "guardBefore": {
+        "armed": true,
+        "cold": true,
+        "checks": 240,
+        "queries": 125794,
+        "activeForge": 2,
+        "retained": 52211,
+        "buffersEnabled": true,
+        "addedFar": 0,
+        "removedFar": 0,
+        "hotReason": "cold-no-near-interaction",
+        "profile": {
+          "bodyMs": 768.6999999731779,
+          "bodyCalls": 241,
+          "bodyVisits": 340774,
+          "queryMs": 206.8999999910593,
+          "queryCalls": 125794,
+          "controllerMs": 5.999999992549419,
+          "controllerCalls": 240
+        }
+      },
+      "guardAfter": {
+        "armed": true,
+        "cold": true,
+        "checks": 390,
+        "queries": 204369,
+        "activeForge": 2,
+        "retained": 52211,
+        "buffersEnabled": true,
+        "addedFar": 0,
+        "removedFar": 0,
+        "hotReason": "cold-no-near-interaction",
+        "profile": {
+          "bodyMs": 1244.3000000044703,
+          "bodyCalls": 391,
+          "bodyVisits": 552874,
+          "queryMs": 295.89999989420176,
+          "queryCalls": 204369,
+          "controllerMs": 9.199999988079071,
+          "controllerCalls": 390
+        }
+      },
+      "guardDelta": {
+        "bodyMs": 475.60000003129244,
+        "bodyCalls": 150,
+        "bodyVisits": 212100,
+        "queryMs": 88.99999990314245,
+        "queryCalls": 78575,
+        "controllerMs": 3.1999999955296516,
+        "controllerCalls": 150
+      },
+      "stats": {
+        "n": 9,
+        "elapsedMs": 10159,
+        "fps": 1.0404985143993437,
+        "raf": {
+          "p50": 999.8999999999942,
+          "p95": 1733.2999999999884
+        },
+        "sim": {
+          "p50": 282.79999999701977,
+          "p95": 328.6000000014901
+        },
+        "rapier": {
+          "p50": 180.70000000298023,
+          "p95": 217.39999999850988
+        },
+        "solver": {
+          "p50": 128.29999999701977,
+          "p95": 168.79999999701977
+        },
+        "queryStep": {
+          "p50": 49.899999998509884,
+          "p95": 57.5
+        },
+        "queryOther": {
+          "p50": 0,
+          "p95": 0
+        },
+        "solverCalls": {
+          "p50": 6,
+          "p95": 6
+        },
+        "queryStepCalls": {
+          "p50": 6,
+          "p95": 6
+        },
+        "queryOtherCalls": {
+          "p50": 0,
+          "p95": 0
+        },
+        "render": {
+          "p50": 28.5,
+          "p95": 32.5
+        },
+        "frame": {
+          "p50": 318.20000000298023,
+          "p95": 362.90000000596046
+        },
+        "draw": {
+          "p50": 2297,
+          "p95": 2394
+        },
+        "tri": {
+          "p50": 2718785,
+          "p95": 2744301
+        },
+        "colliders": {
+          "p50": 66225,
+          "p95": 66225
+        },
+        "cameraFrames": 2,
+        "cameraRaf": {
+          "p50": 1083.199999999997,
+          "p95": 1733.2999999999884
+        }
+      },
+      "resolution": [
+        265,
+        146
+      ],
+      "renderScale": 0.3499999940395355,
+      "trustedMoves": 7
+    },
+    {
+      "guardBefore": {
+        "armed": true,
+        "cold": true,
+        "checks": 390,
+        "queries": 204369,
+        "activeForge": 2,
+        "retained": 52211,
+        "buffersEnabled": true,
+        "addedFar": 0,
+        "removedFar": 0,
+        "hotReason": "cold-no-near-interaction",
+        "profile": {
+          "bodyMs": 1244.3000000044703,
+          "bodyCalls": 391,
+          "bodyVisits": 552874,
+          "queryMs": 295.89999989420176,
+          "queryCalls": 204369,
+          "controllerMs": 9.199999988079071,
+          "controllerCalls": 390
+        }
+      },
+      "guardAfter": {
+        "armed": true,
+        "cold": true,
+        "checks": 534,
+        "queries": 279801,
+        "activeForge": 2,
+        "retained": 52211,
+        "buffersEnabled": true,
+        "addedFar": 0,
+        "removedFar": 0,
+        "hotReason": "cold-no-near-interaction",
+        "profile": {
+          "bodyMs": 1694.2000000029802,
+          "bodyCalls": 535,
+          "bodyVisits": 756490,
+          "queryMs": 372.49999982118607,
+          "queryCalls": 279801,
+          "controllerMs": 10.599999979138374,
+          "controllerCalls": 534
+        }
+      },
+      "guardDelta": {
+        "bodyMs": 449.8999999985099,
+        "bodyCalls": 144,
+        "bodyVisits": 203616,
+        "queryMs": 76.59999992698431,
+        "queryCalls": 75432,
+        "controllerMs": 1.3999999910593033,
+        "controllerCalls": 144
+      },
+      "stats": {
+        "n": 10,
+        "elapsedMs": 10099.10000000149,
+        "fps": 1.0772379618657761,
+        "raf": {
+          "p50": 916.5,
+          "p95": 1100
+        },
+        "sim": {
+          "p50": 225.30000000447035,
+          "p95": 261.6000000014901
+        },
+        "rapier": {
+          "p50": 123.5,
+          "p95": 146.80000000447035
+        },
+        "solver": {
+          "p50": 73.19999999552965,
+          "p95": 84.89999999850988
+        },
+        "queryStep": {
+          "p50": 50.099999994039536,
+          "p95": 73.09999999403954
+        },
+        "queryOther": {
+          "p50": 0,
+          "p95": 0
+        },
+        "solverCalls": {
+          "p50": 6,
+          "p95": 6
+        },
+        "queryStepCalls": {
+          "p50": 6,
+          "p95": 6
+        },
+        "queryOtherCalls": {
+          "p50": 0,
+          "p95": 0
+        },
+        "render": {
+          "p50": 28.600000001490116,
+          "p95": 33.79999999701977
+        },
+        "frame": {
+          "p50": 255.39999999850988,
+          "p95": 307.70000000298023
+        },
+        "draw": {
+          "p50": 2021,
+          "p95": 2065
+        },
+        "tri": {
+          "p50": 2587563,
+          "p95": 2600239
+        },
+        "colliders": {
+          "p50": 66225,
+          "p95": 66225
+        },
+        "cameraFrames": 3,
+        "cameraRaf": {
+          "p50": 966.6999999999971,
+          "p95": 983.3999999999942
+        }
+      },
+      "resolution": [
+        265,
+        146
+      ],
+      "renderScale": 0.3499999940395355,
+      "trustedMoves": 7
+    }
+  ]
+}
