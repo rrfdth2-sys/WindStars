@@ -1,0 +1,356 @@
+diff --git a/src/cartography/m02-transfer-travel.ts b/src/cartography/m02-transfer-travel.ts
+index a6439f82edafe9c2c8697258d68991c76994f250..a0bc94d16a9bfcdcbf3f501ae5bd20e12c207a78 100644
+--- a/src/cartography/m02-transfer-travel.ts
++++ b/src/cartography/m02-transfer-travel.ts
+@@ -224,6 +224,7 @@ export function makeNativeTransferTravel(site:Site,world:R.World,physical:Native
+    coachRoute=null;return true;
+  }
+  const ZERO=1e-8;
++ let mineWheelTravelM=0;
+  function step(h:number){
+    if(!activeTo&&!dockRoll)return true;
+    if(dockRoll&&(!dockRoll.external()||!readSeat(dockRoll.actor,dockRoll.revision)?.torsoClear)){dockTripped=true;cart.input("emergency");}
+@@ -241,8 +242,10 @@ export function makeNativeTransferTravel(site:Site,world:R.World,physical:Native
+    if(Math.abs(q.s-before.s)>ZERO)evidence.continuousSteps++;
+    if(role==="passenger")physical.passengerVisual.pose(0,evidence.totalM*orientation,d=>{const v=at(q.s+d*orientation);return orientation===1?v:mirror(v);});
+    if(import.meta.env.VITE_WS_PRIVATE_YARD_PRESENTATION==="1"&&role==="mine"&&physical.mineVisual){
++     // A new itinerary can reverse direction. Only this step changes wheel phase.
++     mineWheelTravelM+=(q.s-before.s)*orientation;
+      physical.mineVisual.bodyPose(v.shell[0].position,v.shell[0].quaternion);
+-     physical.mineVisual.wheels(d=>{const f=at(q.s+d*orientation);return orientation===1?f:mirror(f);},evidence.totalM*orientation);
++     physical.mineVisual.wheels(d=>{const f=at(q.s+d*orientation);return orientation===1?f:mirror(f);},mineWheelTravelM);
+    }
+    const cursor=at(q.s);
+    v.position=cursor.position;v.stationary=q.v===0;
+diff --git a/tests/m02-r20-summon-native.local.mjs b/tests/m02-r20-summon-native.local.mjs
+new file mode 100644
+index 0000000000000000000000000000000000000000..2d1e06c0e30c961746c2b94ecc2c43923ebc6b8f
+--- /dev/null
++++ b/tests/m02-r20-summon-native.local.mjs
+@@ -0,0 +1,286 @@
++// Windows R20 Web candidate, Node 24. No browser or GPU. No private saves.
++import assert from "node:assert/strict";
++import {createHash} from "node:crypto";
++import {readdirSync, readFileSync as read, writeFileSync as write} from "node:fs";
++import {registerHooks} from "node:module";
++import {join, resolve} from "node:path";
++import {verify,sha} from "./m02-r20-summon-build.local.mjs";
++import {pathToFileURL} from "node:url";
++import * as T from "three";
++const [root,output]=process.argv.slice(2);
++assert(root&&output,"Usage: node tests/m02-r20-summon-native.local.mjs WEB NEW_RECEIPT");
++const web=resolve(root);
++process.env.GOMAXPROCS="1";
++const files=readdirSync(join(web,"assets"));
++const file=prefix=>{
++ const list=files.filter(f=>f.startsWith(prefix)&&f.endsWith(".js"));
++ assert.equal(list.length,1,prefix);return pathToFileURL(join(web,"assets",list[0])).href;
++};
++const main=file("index-");
++const js=prefix=>import(file(prefix));
++const local=(f)=>JSON.parse(read(f));
++const {receipt}=verify(web),on=receipt.source.yardPresentation.enabled;
++// Test process only. Import the exact emitted JS modules. Suppress only the
++// top-level WebGL application launch in memory (no browser, pixels or saves).
++let omitted=0;
++const hook=registerHooks({load(url,context,next){
++ const r=next(url,context);if(url!==main)return r;
++ const code=Buffer.from(r.source).toString("utf8");
++ const pattern=/\b[\w$]+\(\)\.catch\([\w$]+\);(?=export\{)/g;
++ assert.equal(code.match(pattern)?.length,1);
++ omitted++;return {...r,source:code.replace(pattern,"")};
++}});
++const disk= new Map();
++const memory=(disk)=>({get length(){return disk.size},getItem:k=>disk.get(k)??null,setItem:(k,v)=>disk.set(k,String(v)),key:n=>[...disk.keys()][n]??null});
++class Node extends EventTarget{
++ constructor(name){super();this.name=name;}
++ dataset={};style={};classList={add:k=>this.classes.add(k)};classes=new Set();children=[];
++ relList={supports:k=>k==="modulepreload"};
++ get firstElementChild(){return this.children[0]}
++ append(...nodes){for(const n of nodes){n.remove();this.children.push(n);n.parentElement=this;}}
++ appendChild(n){this.append(n)}
++ remove(){if(this.parentElement)this.parentElement.children=this.parentElement.children.filter(x=>x!==this);}
++ removeAttribute(k){if(k==="style")this.style={};}
++ set innerHTML(s){this.insertAdjacentHTML("beforeend",s);}
++ insertAdjacentHTML(where,s){
++  assert.equal(where,"beforeend");
++  for(const [,tag,action] of s.matchAll(/<(div|output|br|button)\b(?: data-yard="([^"]+)")?[^>]*>/g)){
++   const n=new Node(tag);if(action)n.dataset.yard=action;this.append(n);
++  }
++ }
++ querySelectorAll(tag){return this.children.flatMap(n=>[...(n.name===tag?[n]:[]),...n.querySelectorAll(tag)]);}
++ querySelector(q){const name=q.match(/^\[data-yard="(.+)"\]$/)?.[1];
++  return name?this.querySelectorAll("button").find(b=>b.dataset.yard===name):this.querySelectorAll(q)[0]??null;}
++ getContext(kind){assert.equal(kind,"2d");return {createRadialGradient:()=>({addColorStop(){}}),fillRect(){}}}
++}
++const links=files.map(f=>({href:pathToFileURL(join(web,"assets",f)).href,rel:"stylesheet"}));
++const elements=new Map();
++globalThis.document=Object.assign(new Node("document"),{createElement:k=>new Node(k),body:new Node("body"),head:new Node("head"),
++ getElementById(k){if(!elements.has(k))elements.set(k,new Node(k));return elements.get(k);},
++ getElementsByTagName:k=>k==="link"?links:[]});
++globalThis.Path2D=class{moveTo(){}lineTo(){}closePath(){}};
++globalThis.localStorage=memory(disk);globalThis.sessionStorage=memory(new Map());
++globalThis.window=new EventTarget();
++globalThis.location=new URL("https://appassets.androidplatform.net/index.html");
++document.baseURI=location.href;
++globalThis.fetch=async key=>{
++ assert(["./v01f/return-closed.json","./v01f/ridge-tide-site.json"].includes(key),String(key));
++ return new Response(read(join(web,key)));
++};
++
++const R=Object.values(await js("rapier-wasm-")).find(x=>x.World&&x.init);
++await R.init();
++const {prepareUnifiedYard}=await js("m02-unified-yard.");
++const field=Object.values(await js("m02-loaded-field-preview-")).find(x=>x.mountM02Landscape);
++const yard=await prepareUnifiedYard();
++await field.mountM02Landscape(yard.bake);
++assert.equal(omitted,1);hook.deregister();
++// Supply an independently measured end-stop witness, using the retained last
++// rails and actual mountOuterLimit, not a claimed full-shaft integration.
++async function capFixture(){
++ const {createServer}=await import("vite");
++ const v=await createServer({configFile:false,ssr:{noExternal:["@dimforge/rapier3d-compat"]},cacheDir:resolve("evidence/.yard-cache"),logLevel:"error",
++  server:{middlewareMode:true,watch:null,hmr:false},optimizeDeps:{noDiscovery:true,include:[]},
++  plugins:[{name:"share-compiled-rapier",enforce:"pre",
++   resolveId:id=>id==="@dimforge/rapier3d-compat"?"\0same-rapier":null,
++   load:id=>id==="\0same-rapier"?"export default globalThis.r20Rapier":null}]});
++ globalThis.r20Rapier=R;
++ const scene=new T.Scene(),world=new R.World({x:0,y:-9.81,z:0});
++ try{
++  const mod=n=>v.ssrLoadModule("/src/cartography/"+n+".ts"),example=n=>local("studio/examples/m02/"+n+".json");
++  const {compileM02ThroughService}=await mod("m02-through-service"),{mountRailTrack}=await mod("rail-fixed-track");
++  const {mountOuterLimit}=await mod("m02-spread-install");
++  const link=example("ridge-link.candidate"),d=link.externalPort;
++  assert.equal(d.authorized,false);
++  const {line}=await compileM02ThroughService([example("silver-ridge.route").map,example("ridge-west.candidate").map,link.map]);
++  const endpoint=new T.Vector3(...d.position);
++  mountRailTrack(line,[],()=>false,true,null,p=>{
++   if(p.kind!=="steel"||p.position.distanceTo(endpoint)>3)return;
++   world.createCollider(R.ColliderDesc.cuboid(...p.size.map(k=>k/2)).setTranslation(...p.position.toArray()).setRotation(p.rotation));
++  },scene);
++  world.updateSceneQueries();
++  const {evidence}=mountOuterLimit(scene,world,line,d.cap);
++  return {site:receipt.source.shaft.pin,id:example("ridge-tide-link.candidate").map.id+".loaded",closedPort:d.id,
++    externalCap:evidence,noPublicRouting:receipt.source.shaft.publicRoute===false};
++ }finally{world.free();delete globalThis.r20Rapier;await v.close();}
++}
++const cap=await capFixture();
++
++const canvas=new Node("world"),scene=new T.Scene(),world=new R.World({x:0,y:-9.81,z:0});
++world.timestep=1/60;
++document.body.append(canvas);
++const p=new T.Vector3(),body=world.createRigidBody(R.RigidBodyDesc.kinematicPositionBased());
++const capsule=world.createCollider(R.ColliderDesc.capsule(.56,.30),body);
++const toasts=[];
++const host={scene,canvas,phys:{world,grounded:true,capsule},game:{p},hero:{},busy:()=>false,uiAvailable:()=>true,toast:m=>toasts.push(m)};
++assert.throws(()=>yard.mount(host),/Original closed shaft receiver not mounted/);
++canvas.dataset.m02TideShaft=JSON.stringify(cap);
++const yardHost=yard.mount(host);
++const panel=document.body.children.find(n=>n.id==="m02-unified-yard-controls");
++const buttons=Object.fromEntries(panel.querySelectorAll("button").map(b=>[b.dataset.yard,b]));
++assert.deepEqual(Object.keys(buttons).sort(),["call","deploy","park","retract","sit","stand","stop"]);
++assert.equal(panel.classes.has("yard-mobile-presentation"),on);
++const readState=()=>JSON.parse(canvas.dataset.m02UnifiedYard);
++const step=()=>{yardHost.tick(1/60);world.step();return readState();};
++const initial=step();
++assert(panel.hidden&&buttons.call.disabled);
++p.fromArray(initial.originalStation);p.y+=.015;
++body.setTranslation({x:p.x,y:p.y+.86,z:p.z},true);
++body.setNextKinematicTranslation(body.translation());world.updateSceneQueries();
++const base=step();
++assert(!panel.hidden&&!buttons.call.disabled&&buttons.deploy.disabled&&base.grounded);
++const call=name=>{assert(!panel.hidden&&!buttons[name].disabled,name+" disabled");buttons[name].onclick();};
++const shell=scene.getObjectByName(base.mine.id+".body.0");
++const visual=scene.getObjectByName("yard.mine.original-stock.visual");
++const hull=visual?.getObjectByName("yard.mine.body");
++const rigid=world.getRigidBody(base.dock.serial),collider=rigid.collider(0);
++assert.equal(!!hull,on);
++assert.equal(shell.visible,!on);
++
++const evidence={status:"HOLD",on,build:receipt.result,stepSeconds:1/60,
++ scope:"Compiled R20 yard, real land bake, scene graph, original onclick callbacks and Rapier. In-memory DOM, isolated capsule, synthetic host and storage. Actual end-stop probe in a separate fixture.",
++ excluded:"WebGL/Edge, Android, full world + shaft integration, player walking, seat animation, frame timing, signing NOT RUN",
++ cap,station:base.originalStation,vehicle:base.mine.id,passenger:base.passenger,stages:{},frames:0,
++ physical:{maxSpeedMps:0,maxStepM:0,modelMaxPositionErrorM:0,modelMaxAngleErrorRad:0},
++ visual:on?{checks:0,maxHeadErrorM:0,minHeadNormalY:1,axles:[]}:null};
++const M=evidence.physical,V=evidence.visual,trace=createHash("sha256");
++const axleNodes=[],asVec=v=>new T.Vector3(v.x,v.y,v.z);
++if(on){
++ const wood=hull.getObjectByName("yard.mine.planked-body").geometry;
++ wood.computeBoundingBox();
++ V.bodySizeM=wood.boundingBox.getSize(new T.Vector3()).toArray();
++ for(const [i,size] of [2.40,.574,1.24].entries())assert(Math.abs(V.bodySizeM[i]-size)<1e-6);
++ for(const i of [0,1]){
++  const axle=visual.getObjectByName("yard.mine.axle."+i);
++  const tire=axle.getObjectByName("yard.mine.two-steel-wheels."+i);
++  assert(tire.isMesh&&tire.visible&&axle.visible&&axle.parent.visible);
++  const g=tire.geometry.getAttribute("position"),points=[[],[]];
++  for(let j=0;j<g.count;j++){
++   const r=Math.hypot(g.getX(j),g.getY(j)),z=g.getZ(j);
++   if(r>.15)points[Number(z>0)].push({r,z});
++  }
++  const centers=points.map(w=>{
++   assert(w.length);const zs=w.map(x=>x.z);return (Math.min(...zs)+Math.max(...zs))/2;
++  });
++  const gauge=centers[1]-centers[0],radius=Math.max(...points.flat().map(x=>x.r));
++  assert(Math.abs(gauge-1.06)<1e-6&&Math.abs(radius-.16)<1e-6);
++  V.axles.push({centers,gauge,radius});
++  axleNodes.push({axle,centers,radius});
++ }
++}
++let previous=asVec(rigid.translation()),prevSpin=0,prevS=base.s;
++const tread=new R.Cuboid(.021,.005,.022);
++function sample(q){
++ const c=asVec(collider.translation()),rot=collider.rotation();
++ assert.equal(q.mine.id,base.mine.id);assert.equal(q.dock.serial,base.dock.serial);
++ assert(collider.isValid()&&collider.isEnabled()&&!collider.isSensor()&&rigid.collider(0).handle===collider.handle);
++ assert.deepEqual(q.passenger,base.passenger);
++ assert.deepEqual(q.receiver,{closed:true,donorMounted:false,bufferEnabled:true,bufferSolid:true,authority:false});
++ assert(!q.occupiedAvatar&&!q.routeGrant);
++ const jump=c.distanceTo(previous);previous=c;
++ M.maxStepM=Math.max(M.maxStepM,jump);M.maxSpeedMps=Math.max(M.maxSpeedMps,Math.abs(q.v));
++ assert(jump<.07&&Math.abs(q.v)<=2.2+1e-6);
++ evidence.frames++;
++ trace.update(JSON.stringify([q,c.toArray(),rot,rigid.bodyType(),world.colliders.len(),world.bodies.len(),
++  Object.values(buttons).map(b=>!!b.disabled)])+"\n");
++ if(!on){assert.equal(shell.visible,!q.dock.open);return;}
++ assert(visual.visible&&hull.visible&&hull.parent===visual&&visual.parent&&shell.visible===false);
++ const angle=new T.Quaternion(rot.x,rot.y,rot.z,rot.w).normalize().angleTo(hull.quaternion);
++ M.modelMaxPositionErrorM=Math.max(M.modelMaxPositionErrorM,c.distanceTo(hull.position));
++ M.modelMaxAngleErrorRad=Math.max(M.modelMaxAngleErrorRad,angle);
++ assert(M.modelMaxPositionErrorM<.002&&angle<.002);
++ const spin=axleNodes[0].axle.rotation.z;
++ const spinDelta=Math.abs(spin-prevSpin),roll=Math.abs(q.s-prevS)/.16;
++ V.maxSpinDeltaRad=Math.max(V.maxSpinDeltaRad??0,spinDelta);
++ V.maxSpinErrorRad=Math.max(V.maxSpinErrorRad??0,Math.abs(spinDelta-roll));
++ if(Math.abs(q.s-prevS)>.00001)assert(Math.abs(spin-prevSpin)>.00001);
++ prevSpin=spin;prevS=q.s;
++ for(const {axle,centers,radius} of axleNodes){
++  assert(Math.abs(axle.rotation.z-spin)<1e-8);
++  for(const z of centers){
++   const at=axle.localToWorld(new T.Vector3(0,0,z));
++   at.y-=.06;
++   const hit=world.castShape(at,axle.parent.quaternion,{x:0,y:-1,z:0},tread,0,.135,true,
++     undefined,undefined,undefined,undefined,c=>c.handle!==collider.handle&&c.isEnabled()&&!c.isSensor());
++   assert(hit,"missing steel under a modeled wheel at frame "+evidence.frames);
++   const err=Math.abs(hit.time_of_impact+.005+.06-radius);
++   V.checks++;V.maxHeadErrorM=Math.max(V.maxHeadErrorM,err);
++   V.minHeadNormalY=Math.min(V.minHeadNormalY,Math.abs(hit.normal1.y));
++   assert(err<=.024&&Math.abs(hit.normal1.y)>=.92,JSON.stringify([evidence.frames,err,hit.normal1]));
++  }
++ }
++}
++function record(name,q){
++ const pose=on?JSON.parse(canvas.dataset.m02YardPresentation):null;
++ const snapshot={frame:evidence.frames,s:q.s,v:q.v,status:q.status,xyz:q.mine.xyz,
++  rigidPosition:asVec(rigid.translation()).toArray(),berth:q.mine.berth,dockOpen:q.dock.open,
++  colliders:world.colliders.len(),bodies:world.bodies.len(),physicsSHA256:sha(world.takeSnapshot())};
++ if(on){
++  let meshes=0,triangles=0,lights=0;
++  visual.traverseVisible(n=>{
++   if(n.isMesh){meshes++;triangles+=(n.geometry.index?.count??n.geometry.attributes.position.count)/3;}
++   if(n.isLight)lights++;
++  });
++  const left=hull.getObjectByName("yard.mine.gate.left").visible,right=hull.getObjectByName("yard.mine.gate.right").visible;
++  assert.equal(Number(left)+Number(right),q.dock.open?1:2);
++  assert.equal(meshes,q.dock.open?4:5);assert.equal(lights,0);
++  if(!q.mine.moving){
++   assert.equal(pose.draws,meshes);assert.equal(pose.triangles,triangles);
++   assert.equal(pose.collisionShellVisible,false);assert.equal(pose.door!==0,q.dock.open);
++   assert.equal(pose.wheels,4);assert.equal(pose.gaugeM,1.06);
++  }
++  snapshot.model={meshes,triangles,lights,left,right,shellVisible:shell.visible,spinRad:axleNodes[0].axle.rotation.z};
++ }
++ evidence.stages[name]=snapshot;
++}
++function advance(name,until){
++ call(name);
++ for(let i=0;i<1100;i++){
++  const q=step();sample(q);if(until(q))return q;
++ }
++ throw Error(name+" timeout "+JSON.stringify(readState()));
++}
++sample(base);record("store",base);
++const arrived=advance("call",q=>q.status==="rider-confirmation"&&q.v===0&&!q.mine.moving);
++assert(arrived.s>16&&!buttons.deploy.disabled);record("arrival",arrived);
++const opened=advance("deploy",q=>q.dock.open&&q.dock.bodyFixed&&q.dock.physicalPlate);
++assert(opened.v===0&&buttons.park.disabled&&buttons.call.disabled);
++const {edge,sill,bench}=opened.dock;
++assert(bench.benchSupported&&bench.standSupported&&bench.standingClear&&bench.torsoClear);
++evidence.dock={edge,sill,lengthM:Math.hypot(...edge.map((x,i)=>x-sill[i])),bench};
++if(on){
++ const direction=new T.Vector3(...edge).sub(new T.Vector3(...sill));
++ const side=Math.sign(direction.dot(new T.Vector3(0,0,1).applyQuaternion(hull.quaternion)));
++ assert(side!==0&&side===JSON.parse(canvas.dataset.m02YardPresentation).door);
++}
++record("opened",opened);
++const placeCapsule=feet=>{
++ p.copy(feet);body.setTranslation({x:p.x,y:p.y+.86,z:p.z},true);
++ body.setNextKinematicTranslation(body.translation());world.updateSceneQueries();
++};
++// Negative fixture only. No input claim or teleport of either vehicle.
++const platform=p.clone();
++placeCapsule(new T.Vector3(...edge).lerp(new T.Vector3(...sill),.5).add(new T.Vector3(0,.015,0)));
++sample(step());call("retract");const blocked=step();sample(blocked);
++assert(blocked.dock.open&&blocked.dock.blockedRetraction===1&&blocked.dock.bodyFixed);
++evidence.dock.blockedRetraction=blocked.dock.blockedRetraction;
++placeCapsule(platform);sample(step());
++const shut=advance("retract",q=>!q.dock.open&&!q.dock.bodyFixed);
++assert.equal(shut.v,0);assert.deepEqual(shut.mine,arrived.mine);record("closed",shut);
++const parked=advance("park",q=>q.status==="yard-complete"&&q.mine.berth===base.mine.berth&&!q.mine.moving&&q.v===0);
++assert.deepEqual(parked.mine.xyz,base.mine.xyz);record("returned",parked);
++const key="windstars.m02-unified-yard.park.v1";
++assert.deepEqual([...disk.keys()],[key]);evidence.parkingSHA256=sha(disk.get(key));
++const moving=advance("call",q=>q.mine.moving&&q.v>.25);
++record("secondCall",moving);
++const stopped=advance("stop",q=>q.v===0&&q.status!=="run");
++assert(!stopped.dock.open&&!stopped.routeGrant&&stopped.s>=moving.s&&stopped.s-moving.s<.10);
++record("braked",stopped);
++evidence.traceSHA256=trace.digest("hex");evidence.toasts=toasts;
++world.free();
++const smooth=!on||(V.maxSpinDeltaRad<=2.2/60/.16+1e-7&&V.maxSpinErrorRad<1e-7&&
++ Math.abs(evidence.stages.returned.model.spinRad)<1e-7);
++evidence.status=smooth?"PASS_R20_YARD_NATIVE":"FAIL_VISUAL_WHEEL_REVERSAL";
++write(output,JSON.stringify(evidence,null,2)+"\n",{flag:"wx"});
++console.log(evidence.status,evidence.frames,evidence.traceSHA256,JSON.stringify(V));
++assert(smooth,"wheel phase diverged from this step's travel");
+diff --git a/tests/m02-r20-summon-parity.local.mjs b/tests/m02-r20-summon-parity.local.mjs
+new file mode 100644
+index 0000000000000000000000000000000000000000..1fdbd0800fe716d646d11a7053b7ec5742ee8ab1
+--- /dev/null
++++ b/tests/m02-r20-summon-parity.local.mjs
+@@ -0,0 +1,34 @@
++// Compare the same compiled module sequence with presentation off, on and fixed.
++import assert from "node:assert/strict";
++import {readFileSync as read} from "node:fs";
++import {join} from "node:path";
++const dir=process.argv[2];
++assert(dir,"Usage: node tests/m02-r20-summon-parity.local.mjs RECEIPT_DIR");
++const json=id=>JSON.parse(read(join(dir,id+".json")));
++const off=json("02-native-off"),before=json("02-native-before"),fixed=json("02-native-fixed");
++const first=json("01-build-ab"),last=json("02-build-ab");
++assert.deepEqual(first.disabled.build,last.disabled.build);
++assert.deepEqual(last.disabled.build,off.build);
++assert.deepEqual(first.enabled.build,before.build);assert.deepEqual(last.enabled.build,fixed.build);
++assert.equal(before.status,"FAIL_VISUAL_WHEEL_REVERSAL");
++assert.equal(before.on,true);assert.equal(fixed.on,true);assert.equal(off.on,false);
++for(const q of [off,fixed])assert.equal(q.status,"PASS_R20_YARD_NATIVE");
++const stages=Object.keys(fixed.stages);
++assert.deepEqual(stages,["store","arrival","opened","closed","returned","secondCall","braked"]);
++for(const q of [before,fixed]){
++ assert(q.frames>1200&&q.visual.checks===q.frames*4);
++ assert.equal(q.frames,off.frames);assert.equal(q.traceSHA256,off.traceSHA256);
++ assert.equal(q.parkingSHA256,off.parkingSHA256);assert.deepEqual(q.cap,off.cap);
++ assert.deepEqual(q.dock,off.dock);assert.deepEqual(q.station,off.station);
++ for(const stage of stages){
++  const {model,...native}=q.stages[stage];
++  assert.deepEqual(native,off.stages[stage],stage+" changed physical state");
++  assert.equal(model.shellVisible,false);
++ }
++}
++assert(before.visual.maxSpinErrorRad>100&&fixed.visual.maxSpinErrorRad<1e-7);
++assert(Math.abs(fixed.stages.returned.model.spinRad)<1e-7);
++console.log(JSON.stringify({status:"PASS_R20_YARD_NATIVE_PARITY",framesPerRun:fixed.frames,
++ matchedRapierSnapshots:stages,identicalTraceSHA256:fixed.traceSHA256,parkingSHA256:fixed.parkingSHA256,
++ maxWheelPhaseErrorRad:{before:before.visual.maxSpinErrorRad,after:fixed.visual.maxSpinErrorRad},
++ scope:"Three sequential native runs. Full desktop/mobile rendering, touch, frame timing and Android NOT RUN."},null,2));
