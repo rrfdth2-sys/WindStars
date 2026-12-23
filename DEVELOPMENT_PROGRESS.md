@@ -772,3 +772,7 @@ or an Android benchmark. Old-map B24 geometry and storage untouched.
 ### R22.1 包与对比视频
 - 基于 9136ff6，独立测试包名 art.windstars.court.r22p1。保留旧 R22 文件，在 [5ea5be9](https://github.com/rrfdth2-sys/WindStars/tree/5ea5be90e1340d98d54fc739f1a460028854abc6) 追加补丁、Web ZIP 和 14.53 秒原速、侧面对比与慢放录像。[操作、校验值与重建说明](checks/c03-liyue-r22/README.md)。全部 6 个已发布文件和清单已回下载逐字节比对。未变更正式安装包或签名。
 - 说明中的演示使用 R22 录制，R22.1 的长墙疲劳案例取自 Rapier。APK 文件完整性、v2/v3 签名、23 份离线资源通过。包内运行复查、蒙皮及 S2-X 另记。尚未验证 Android 真机。
+
+### R22.1 离线登顶与 168 组碰撞复验
+- 接续 5880bb6，在 tests/c03-climb-contact.mjs 将高墙增加至 48 组。普通与快速各四种高度、六种墙面朝向，24 次翻越和 24 次耗尽落地后重新起攀，全部通过。连同原 120 组共 168 组。[日志](checks/c03-liyue-r22/logs/matrix-long.txt)
+- 9136ff6 运行时代码的 16 组动作采样复测通过，[六帧侧视](checks/c03-liyue-r22/steps.jpg)。从 R22.1 的 APK 读取真实资源，Chromium 模拟离线 WebView 的开屏、攻击、突进、归位、攀爬、翻越与返回通过。[包内操作画面](checks/c03-liyue-r22/offline.jpg)。触屏战斗、旧有移动及平台测试亦通过。完整 S2-X 和补丁多指复验另记，未验证真机。

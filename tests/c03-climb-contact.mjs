@@ -40,11 +40,12 @@ await withBrowser(async (page) => {
     function step(n, dir = inward, fast = false) {
       while (n-- > 0) g.tick(dir, fast, false, 0);
     }
+    const angles = [0, 0.52, -1.39, Math.PI * 0.5, Math.PI, -2.2];
     const matrix = [];
     for (const height of [
       0.49, 0.62, 0.79, 0.99, 1.04, 1.63, 2.4, 3.52, 5, 6.22,
     ]) {
-      for (const angle of [0, 0.52, -1.39, Math.PI * 0.5, Math.PI, -2.2]) {
+      for (const angle of angles) {
         for (const fast of [false, true]) {
           set(height, angle);
           let started = 0,
@@ -202,14 +203,8 @@ await withBrowser(async (page) => {
     const spent = { climb: g.climb, vy: g.v.y };
     // Use the full stamina bar on an uninterrupted high face. In the old
     // loop regeneration caught the climber again after ~26 falling ticks.
-    const endurance = [];
-    for (const [height, fast] of [
-      [20, false],
-      [20, true],
-      [24, false],
-      [24, true],
-    ]) {
-      set(height, 0, 3.35);
+    function highWall(height, fast, angle) {
+      set(height, angle, 3.35);
       let peak = 0,
         detach = -1,
         grounded = -1,
@@ -234,9 +229,10 @@ await withBrowser(async (page) => {
       step(20);
       const restart = g.climb;
       g.toast = toast;
-      endurance.push({
+      return {
         height,
         fast,
+        angle,
         peak,
         detach,
         grounded,
@@ -245,7 +241,15 @@ await withBrowser(async (page) => {
         landedAt,
         stable,
         restart,
-      });
+      };
+    }
+    const endurance = [];
+    for (const fast of [false, true]) {
+      // Two reachable tops, then two that require more stamina than
+      // this approach leaves. Cover the same six normals as the short lane.
+      for (const height of fast ? [19, 20, 21, 24] : [11.5, 13.5, 20, 24])
+        for (const angle of angles)
+          endurance.push(highWall(height, fast, angle));
     }
     set();
     step(98);
@@ -358,21 +362,29 @@ await withBrowser(async (page) => {
     ),
   );
   for (const r of bad.slice(0, 18)) console.log("exception", JSON.stringify(r));
-  for (const [k, v] of Object.entries(cases)) console.log(k, JSON.stringify(v));
+  for (const [k, v] of Object.entries(cases)) {
+    if (k === "endurance") {
+      for (const r of v) console.log(k, JSON.stringify(r));
+    } else console.log(k, JSON.stringify(v));
+  }
   if (process.env.REFERENCE) return;
   assert.equal(bad.length, 0);
+  assert.equal(cases.endurance.length, 48);
   for (const r of cases.endurance) {
     assert(r.stable && r.regrabs === 0 && r.detach > 0);
-    if (r.fast && r.height === 20) {
-      // The final foothold is already on the rounded lip when the
-      // reserve is reached. Finish the vault without a false warning.
-      assert(Math.abs(r.landedAt - 20) < 0.03 && r.warnings === 0);
+    if (r.height <= (r.fast ? 20 : 13.5)) {
+      // On the 20 m sprint line the last foothold is on the rounded
+      // lip when the reserve is reached. Finish without a false warning.
+      assert(Math.abs(r.landedAt - r.height) < 0.03 && r.warnings === 0);
       continue;
     }
     assert(r.peak > (r.fast ? 19 : 12) && r.peak < r.height);
     assert(r.grounded > r.detach && r.grounded - r.detach < 130);
     assert(Math.abs(r.landedAt) < 0.03 && r.warnings === 1 && r.restart);
   }
+  console.log(
+    "PASS 48 high walls, 24 summits and 24 clean releases with restart",
+  );
   for (const seq of cases.cues) {
     assert.equal(seq.filter(([cue]) => cue === "grip").length, 8);
     assert.equal(seq.filter(([cue]) => cue === "boot").length, 1);

@@ -1,0 +1,210 @@
+
+> wind-and-stars@0.4.0 test:c03
+> node tests/c03-math.mjs && node tests/c03-obstacles.mjs && node tests/c03.mjs
+
+✔ 滑翔稳态：空速和滑翔比接近配置 (180.593427ms)
+✔ 俯冲加速，拉起不会凭空增加能量 (6.39439ms)
+✔ 持续抬头会失速下沉，且数值稳定 (29.004769ms)
+✔ 右转向 +X，坡度受限 (3.974786ms)
+✔ 上升气流使滑翔爬升 (15.853475ms)
+✔ 飞行：达到巡航速度，松手后平滑减速 (51.190659ms)
+✔ 帧率无关：30Hz 与 120Hz 结果接近 (82.55965ms)
+✔ 浮力：高处入水后稳定漂浮在设定浸没深度 (112.492592ms)
+✔ 游泳：稳态速度、下潜、上浮不飞出水面 (45.537717ms)
+✔ 水流带动角色 (49.486495ms)
+✔ 碰撞反馈清除撞墙速度；触地退出滑翔 (41.806457ms)
+✔ 离地过近或在地面时不接管 (0.67068ms)
+✔ 异常输入不产生 NaN (20.078368ms)
+✔ 风场：区域外无影响，边缘平滑 (13.902807ms)
+✔ ground cannot fly without an explicit launch (0.859945ms)
+✔ nonfinite wind/current and invalid config (3.064104ms)
+✔ reset clears motion and animation; no commit crash (10.947577ms)
+✔ invalid water current stays finite (1.128189ms)
+✔ host explicit mode does not replace energy and ability authority (7.369147ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 800.501354
+{
+  hz: 10,
+  p: { x: 0, y: -0.6482749425741925, z: -15.928835557232288 },
+  minY: -3.2990350974158837,
+  maxY: -0.5975505785808775
+}
+{
+  hz: 30,
+  p: { x: 0, y: -0.6482749425741926, z: -15.928835557232292 },
+  minY: -3.304557207918191,
+  maxY: -0.5974186577375745
+}
+{
+  hz: 60,
+  p: { x: 0, y: -0.6482749425741925, z: -15.928835557232302 },
+  minY: -3.305193088291475,
+  maxY: -0.5974019258191536
+}
+{
+  hz: 120,
+  p: { x: 0, y: -0.6482749425741926, z: -15.928835557232311 },
+  minY: -3.305193088291476,
+  maxY: -0.5973894570306639
+}
+✔ two thrust maxima per stroke, drag on release (3.766182ms)
+✔ dive, trim, ascent and coast at 10, 30, 60 and 120 Hz (143.388825ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 194.061724
+{
+  climb: {
+    crossings: 10,
+    max: 0.7476853512611857,
+    fold: 1.7779483640796007e-13
+  },
+  cruise: {
+    crossings: 7,
+    max: 0.6403321352685098,
+    fold: 1.7779483640796007e-13
+  },
+  dive: { crossings: 5, max: 0.15941177684979332, fold: 0.4370000000001369 }
+}
+✔ upper mask maps rotations without changing the source or importing displacement (17.519323ms)
+✔ wing loading increases climb frequency and folds for dive (94.986685ms)
+✔ blink closes completely even at 20 Hz, opens more slowly and repeats without drift (83.776552ms)
+✔ portrait previews reset all channels and clamp look targets (0.765513ms)
+✔ idle glances precede mouth movement and yield to attacks across frame rates (11.090411ms)
+✔ both lead legs continue from takeoff into contact without cycling in air (1.462913ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 224.435174
+[
+  {
+    "h": 0.27,
+    "maxY": 0.28556884765623636,
+    "rise": 0.12139892578125,
+    "peak": 0.9985334138511239,
+    "wall": false,
+    "z": -2.8449935913085938,
+    "states": [
+      "air",
+      "idle",
+      "start",
+      "run",
+      "step-over"
+    ]
+  },
+  {
+    "h": 0.79,
+    "maxY": 0.9026647949218614,
+    "rise": 0.0561981201171875,
+    "peak": 0,
+    "wall": true,
+    "z": -1.72181236743927,
+    "states": [
+      "air",
+      "idle",
+      "start",
+      "run",
+      "climb",
+      "mantle"
+    ]
+  }
+]
+PASS autostep and climb crest through Rapier
+PASS toe contact walk {"toeSlip":0.0005046886833231123,"toeHeight":0.001437397813412186}
+PASS foot stance walk {"speed":1.5680000558699572,"cycles":2,"samples":54,"meanSlipPerTick":0.00008609387686999245}
+PASS toe contact run {"toeSlip":0.00031337824881543923,"toeHeight":0.001506334113488587}
+PASS foot stance run {"speed":4.6199999750692395,"cycles":4,"samples":32,"meanSlipPerTick":0.012688388538385244}
+PASS toe contact sprint {"toeSlip":0.000327447211868064,"toeHeight":0.001351256415172486}
+PASS foot stance sprint {"speed":8.61996978526771,"cycles":4,"samples":16,"meanSlipPerTick":0.023419152535861708}
+PASS stop ["brake","idle"]
+PASS bank in turn -4.1282559969915695
+PASS jump ["jump","air","fall","land","idle"]
+PASS hard landing 13.243500000000028
+PASS 10 Hz pose sampling ""
+PASS tread to float ["tread","float"]
+PASS surface crawl {"atSpeed":3.4192892814354177,"hip":-0.15774180613936986,"head":0.08126868013322217}
+PASS stroke coast 2.714036740707816
+PASS pitch into dive ["crawl","dive-entry","descend"]
+PASS level underwater ["descend","submerged"]
+PASS turn in deep water ["submerged","under-turn"]
+PASS swim up and resurface ["under-turn","submerged","ascend","resurface","tread"]
+PASS neutral buoyancy ["descend","hover"]
+PASS exit lake ["tread","crawl","shore","wade","run"]
+PASS launch and powered climb ["takeoff","pull-up"]
+PASS C02 powered dive [-14.756358536535693,-1.3743553222119385]
+PASS pull up ["dive","flight","pull-up"]
+PASS air brake ""
+PASS glide ""
+PASS fold and land ["air","fall","hard","idle"]
+PASS deck foot ore-lift {"drift":7.745800630073074e-10,"distance":6.942090910868904}
+PASS deck jump ore-lift ""
+PASS deck foot ridge-cable {"drift":8.530868645063904e-8,"distance":12.613853018965864}
+PASS deck jump ridge-cable ""
+PASS deck foot constellation {"drift":0.0000011984994090874656,"distance":9.4876846695841}
+PASS deck jump constellation ""
+PASS spawn
+命中 4　·　突进 → 直刺
+PASS touch chain
+PASS touch jump and plunge
+PASS charge
+PASS stick 106.07649993896484
+PASS wings and reset
+ascent 22 80.41184295654297 105.84930419921875
+ascent 48 80.4119955444336 105.65682983398438
+PASS auto-return and save isolation
+start {"actor":0,"angle":[35,80.16513502885009,114.29443868268397],"anim":"idle","lock":0,"position":[35,78.01210083007813,110],"steps":0,"hit":"命中 0　·　突进 → 直刺","follow":"突进","queue":[],"ring":false}
+first {"actor":0,"angle":[33.82026895242957,80.16486811906005,112.85216379927205],"anim":"lunge","lock":0,"position":[35,78.01193298339844,108.72294616699219],"steps":0,"hit":"命中 1　·　突进 → 直刺","follow":"直刺","queue":["drive"],"queued":"Q","ring":true}
+second {"actor":0,"angle":[32.59761103630654,80.16513502885009,111.95065688448472],"anim":"thrust","lock":0,"position":[35,78.01210083007813,108.39105987548828],"steps":0,"hit":"命中 2　·　突进 → 直刺","follow":"突进","queue":["E"],"queued":"E","ring":false,"combo":"2连击"}
+rise {"actor":0,"angle":[31.42563049096573,80.54407171708499,109.98513052605578],"anim":"riser","lock":0,"position":[35,78.51151336669922,107.5389404296875],"steps":0,"hit":"命中 3　·　上挑 → 追斩 ×3","follow":"追斩","queue":["Q"],"queued":"Q","ring":false,"combo":"3连击"}
+chase {"actor":0,"angle":[30.960533608534508,81.98678638841021,107.81113835528815],"anim":"chase","lock":0,"position":[35,79.916123046875,106.23609161376953],"steps":1,"hit":"命中 4　·　上挑 → 追斩 ×3","follow":"反挑","queue":["Q"],"queued":"Q","ring":false,"combo":"4连击"}
+return {"actor":0,"angle":[30.82360362978347,83.02055895768414,105.55669787641511],"anim":"returnCut","lock":0,"position":[35,80.90368713378906,104.43415069580078],"steps":2,"hit":"命中 5　·　上挑 → 追斩 ×3","follow":"回旋","queue":["Q"],"queued":"Q","ring":false,"combo":"5连击"}
+wheel {"actor":0,"angle":[30.82360362978347,83.21021311722826,103.6228423008548],"anim":"wheelCut","lock":0,"position":[35,81.03633178710938,102.55528259277344],"steps":3,"hit":"命中 6　·　上挑 → 追斩 ×3","follow":"下劈","queue":[],"ring":false,"combo":"6连击"}
+slam {"actor":0,"angle":[30.898869822410646,80.16502865677978,103.4910733830105],"anim":"plungeLand","lock":-1,"position":[35.08047103881836,78.01208557128906,102.49176788330078],"steps":0,"hit":"命中 7　·　突进 → 直刺","follow":"突进","queue":[],"ring":false,"combo":"7连击"}
+end {"actor":0,"angle":[30.90962886782058,80.16513502885009,103.4924816715847],"anim":"idle","lock":-1,"position":[35.08602523803711,78.01210083007813,102.49252319335938],"steps":0,"hit":"命中 7　·　突进 → 直刺","follow":"突进","queue":[],"ring":false}
+reset {"actor":0,"angle":[35,80.16513502885009,114.29443868268397],"anim":"idle","lock":0,"position":[35,78.01210083007813,110],"steps":0,"hit":"命中 0　·　突进 → 直刺","follow":"突进","queue":[],"ring":false}
+PASS held-stick touch link, queued indicators, streak expiry and reset
+PASS orbit drag mid-attack without target change
+PASS seven hits via keyboard
+PASS seven hits via pad
+PASS held trigger sends one press and LT starts flight
+PASS one heavy strike on two targets counts as one attack
+flight {"anim":"flight","planted":false,"trace":false,"fly":true,"air":true,"ground":false,"height":26.738609924316407,"velocity":9.744140475253015,"yaw":0,"inversion":0,"turns":0,"head":1.4780927321169344,"boot":0.15871827414336792,"tip":0.4799092502670419,"clip":[0.05552337707369604,-0.43126633232536593,0.9618111426604101],"hits":"命中 0　·　上挑 → 追斩 ×3"}
+flip {"anim":"plunge","planted":false,"trace":true,"fly":false,"air":true,"ground":false,"height":24.290985717773438,"velocity":-16.9715,"yaw":0,"inversion":0.6004521227545029,"turns":0.026184861519339336,"head":0.7625070640246605,"boot":0.7977829437868991,"tip":-0.5127615816377613,"clip":[-0.003081534820418034,-0.4285950380156748,0.9755026359604756],"hits":"命中 0　·　上挑 → 追斩 ×3"}
+dive {"anim":"plunge","planted":false,"trace":true,"fly":false,"air":true,"ground":false,"height":20.365852966308594,"velocity":-19.096999999999987,"yaw":0,"inversion":1,"turns":0.5063462795106339,"head":0.4484644515109153,"boot":1.7718728514542619,"tip":-0.9558487088378627,"clip":[-0.04045238432066144,-0.6362086682922985,0.970975069162835],"hits":"命中 0　·　上挑 → 追斩 ×3"}
+spin {"anim":"plunge","planted":false,"trace":true,"fly":false,"air":true,"ground":false,"height":15.6237646484375,"velocity":-21.385999999999974,"yaw":0,"inversion":1,"turns":1.1174630211773,"head":0.45810014181510894,"boot":1.7815085417584555,"tip":-0.946213018533669,"clip":[0.058503886424531644,-0.686059403952736,0.9696218890455199],"hits":"命中 0　·　上挑 → 追斩 ×3"}
+plant {"anim":"plunge","planted":true,"trace":false,"fly":false,"air":true,"ground":false,"height":0.9900061035156256,"velocity":-3.08,"yaw":0,"inversion":1,"turns":3,"head":0.365746930619423,"boot":1.6891553305627696,"tip":-0.9900037050247192,"clip":[0.07494892525859569,-0.7487569045161133,0.9686533391770452],"hits":"命中 1　·　上挑 → 追斩 ×3"}
+vault {"anim":"plunge","planted":true,"trace":false,"fly":false,"air":true,"ground":false,"height":0.5543676757812506,"velocity":-4.2245,"yaw":0,"inversion":0.5205262722109604,"turns":3,"head":0.6495910673969973,"boot":0.6011292164432547,"tip":-0.6573652772903387,"clip":[0.07502895961999898,-0.7521351960023694,0.9686625723297978],"hits":"命中 1　·　上挑 → 追斩 ×3"}
+land {"anim":"plungeLand","planted":true,"trace":false,"fly":false,"air":false,"ground":true,"height":0.012100830078125568,"velocity":0,"yaw":0,"inversion":0,"turns":3,"head":1.1077503418561605,"boot":0.1531647072723814,"tip":-0.26999832660774814,"clip":[0.07484599513361889,-0.7806202108535063,0.9687393796827605],"hits":"命中 1　·　突进 → 直刺"}
+pull {"anim":"plungeLand","planted":true,"trace":false,"fly":false,"air":false,"ground":true,"height":0.012100830078125568,"velocity":0,"yaw":0,"inversion":0,"turns":3,"head":1.2268219445420812,"boot":0.1562871262536163,"tip":0.022422491459664684,"clip":[0.0756364762420436,-0.65760478211935,0.9684076709790443],"hits":"命中 1　·　突进 → 直刺"}
+recover {"anim":"idle","planted":false,"trace":false,"fly":false,"air":false,"ground":true,"height":0.012100830078125568,"velocity":0,"yaw":0,"inversion":0,"turns":0,"head":1.4720606680600952,"boot":0.15266260677458376,"tip":0.6949390907471127,"clip":[0.14408871571831328,-0.21344679781463968,0.9747609229537689],"hits":"命中 1　·　突进 → 直刺"}
+swing1 {"anim":"slash1","planted":false,"trace":true,"fly":false,"air":false,"ground":true,"height":0.012100830078125568,"velocity":0,"yaw":0,"inversion":0,"turns":0,"head":1.298859262096343,"boot":0.15316482648215413,"tip":1.211895433789124,"clip":[-0.07469281400968326,0.00866818025738668,0.9771007817905033],"hits":"命中 1　·　突进 → 直刺"}
+swing2 {"anim":"slash2","planted":false,"trace":true,"fly":false,"air":false,"ground":true,"height":0.012100830078125568,"velocity":0,"yaw":0,"inversion":0,"turns":0,"head":1.3458158461533003,"boot":0.2024476565672586,"tip":1.4966069844703327,"clip":[0.08756041801633765,0.09891025136551677,0.9765583637936247],"hits":"命中 2　·　突进 → 直刺"}
+swing3 {"anim":"slash3","planted":false,"trace":true,"fly":false,"air":false,"ground":true,"height":0.012100830078125568,"velocity":0,"yaw":0,"inversion":0,"turns":0,"head":1.2621375702235724,"boot":0.15316357478096165,"tip":0.5969551740477073,"clip":[-0.10519806088763356,-0.21304373913609626,0.9763844779058709],"hits":"命中 3　·　突进 → 直刺"}
+swing4 {"anim":"slash4","planted":false,"trace":true,"fly":false,"air":false,"ground":true,"height":0.012100830078125568,"velocity":0,"yaw":0,"inversion":0,"turns":0,"head":1.2461043824011853,"boot":0.1531647072723814,"tip":0.8050517950945846,"clip":[-0.09664185101324883,-0.13710626430101067,0.9765935360091602],"hits":"命中 4　·　突进 → 直刺"}
+PASS four live sword ribbons
+PASS powered takeoff, held ascent, touch spiral, in-frame sword, single landing, standing recovery
+lock {"anim":"idle","lock":0,"button":"突进","pos":[35,78.01210083007813,110],"level":0,"power":0,"label":"0","wave":false,"draw":0,"trace":false,"fly":false,"air":false,"ground":true,"height":0.012100830078125568,"velocity":0,"yaw":0,"inversion":0,"turns":0,"head":1.5033208844599386,"boot":0.15310828844458513,"tip":0.644519141759659,"clip":[0.07633892284665701,-0.530578313759637,0.9610147105535631],"hits":"命中 0　·　突进 → 直刺"}
+dash {"anim":"lunge","lock":0,"button":"直刺","pos":[35,78.01183380126953,108.72294616699219],"level":0,"power":0,"label":"0","wave":false,"draw":1,"trace":true,"fly":false,"air":false,"ground":true,"height":0.011833801269531818,"velocity":0,"yaw":0,"inversion":0,"turns":0,"head":1.2277776430798752,"boot":0.15343918576944304,"tip":1.0347127339885702,"clip":[0.0024491286264496717,-0.0479316025150279,0.9772470159082078],"hits":"命中 1　·　突进 → 直刺"}
+thrust {"anim":"thrust","lock":0,"button":"突进","pos":[35,78.01210083007813,108.39105987548828],"level":0,"power":0,"label":"0","wave":false,"draw":1,"trace":true,"fly":false,"air":false,"ground":true,"height":0.012100830078125568,"velocity":0,"yaw":0,"inversion":0,"turns":0,"head":1.2268481003172553,"boot":0.20543552039916335,"tip":1.0010325859865645,"clip":[0.01459077821821795,-0.05955827248303187,0.9772231811018751],"hits":"命中 2　·　突进 → 直刺"}
+rise {"anim":"riser","lock":0,"button":"追斩","pos":[35,79.28057922363281,107.44147491455078],"level":0,"power":0,"label":"0","wave":false,"draw":1,"trace":true,"fly":false,"air":true,"ground":false,"height":1.280579223632813,"velocity":6.101500000000001,"yaw":0,"inversion":0,"turns":0,"head":1.4995535644032998,"boot":0.4094734555548172,"tip":2.827324002940202,"clip":[0.01830468538867472,0.6358423322965283,0.9688545509991314],"hits":"命中 3　·　上挑 → 追斩 ×3"}
+PASS touch lock, Q Q E Q
+hold-1 {"anim":"charge","lock":0,"button":"突进","pos":[35,78.01210083007813,110],"level":1,"power":0,"label":"1","wave":false,"draw":1,"trace":false,"fly":false,"air":false,"ground":true,"height":0.012100830078125568,"velocity":0,"yaw":0,"inversion":0,"turns":0,"head":1.387812082002796,"boot":0.17799414159152604,"tip":1.468311822136215,"clip":[0.1409487124026561,0.06445025555196653,0.9740570877122772],"hits":"命中 0　·　突进 → 直刺"}
+hold-2 {"anim":"charge","lock":0,"button":"突进","pos":[35,78.01210083007813,110],"level":2,"power":0,"label":"2","wave":false,"draw":1,"trace":false,"fly":false,"air":false,"ground":true,"height":0.012100830078125568,"velocity":0,"yaw":0,"inversion":0,"turns":0,"head":1.3403117679897605,"boot":0.19950884378913258,"tip":2.1178742969720616,"clip":[0.18319945511823066,0.30775238189698173,0.9689341874164018],"hits":"命中 0　·　突进 → 直刺"}
+hold-3 {"anim":"charge","lock":0,"button":"突进","pos":[35,78.01210083007813,110],"level":3,"power":0,"label":"3","wave":false,"draw":1,"trace":false,"fly":false,"air":false,"ground":true,"height":0.012100830078125568,"velocity":0,"yaw":0,"inversion":0,"turns":0,"head":1.2851996905080512,"boot":0.21090759574602203,"tip":2.3961444882012586,"clip":[-0.03759453147756621,0.4461285316179061,0.9654358391226031],"hits":"命中 0　·　突进 → 直刺"}
+burst {"anim":"heavy","lock":0,"button":"突进","pos":[35,78.01210083007813,110],"level":0,"power":3,"label":"0","wave":true,"draw":1,"trace":true,"fly":false,"air":false,"ground":true,"height":0.012100830078125568,"velocity":0,"yaw":0,"inversion":0,"turns":0,"head":1.4157552458931235,"boot":0.23138765567327368,"tip":1.2449822889405766,"clip":[-0.021980194501389463,0.006408769350740229,0.9760659330648025],"hits":"命中 1　·　突进 → 直刺"}
+return {"anim":"idle","lock":0,"button":"突进","pos":[35,78.01210083007813,110],"level":0,"power":3,"label":"0","wave":false,"draw":0,"trace":false,"fly":false,"air":false,"ground":true,"height":0.012100830078125568,"velocity":0,"yaw":0,"inversion":0,"turns":0,"head":1.503680417459563,"boot":0.15310836529177152,"tip":0.6449026645731237,"clip":[0.07667688535644879,-0.5327149986455418,0.9610140422359236],"hits":"命中 1　·　突进 → 直刺"}
+PASS touch hold 1/2/3, finisher, sheathe
