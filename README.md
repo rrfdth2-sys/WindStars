@@ -9,3 +9,5 @@
 
 ### 版本与范围
 源代码 [acdf36e](https://github.com/rrfdth2-sys/WindStars/commit/acdf36e6b03c18a57d1b5ec84eea5ae15431499b)，离线资源 `8f7b9a47ab4b1d26`。[侧面对照](https://github.com/rrfdth2-sys/WindStars/blob/acdf36e6b03c18a57d1b5ec84eea5ae15431499b/checks/c03-liyue-r22/comparison.jpg)上排 R21，下排 R22。测试墙 120 组碰撞、16 组角色动作采样通过。安装包签名和 23 个文件已核对。尚未在 Android 真机验证安装、性能和手感。
+
+**WindStars-Wall-R22.mp4** 保留演武场的原画面和触屏界面。844 × 390，156 个连续 WebGL 画面，按 60 Hz 模拟每两步取一帧，原速 5.2 秒，无音轨。录屏帧率与物理步长不能当作实机帧率。
