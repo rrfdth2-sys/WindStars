@@ -1,13 +1,18 @@
-**安卓体验请下载 WindStars-Court-R22.apk**。独立应用「云上演武场 R22」，包名 `art.windstars.court.r22`，临时测试签名，可与 R21 和正式版共存。最低 Android 8，需要支持 WebGL 2 的系统 WebView。
+# WindStars · 云上演武场 R22.1
 
-### 试试凌云壁
-1. 点右上角「攀爬」进入五米墙前。推住摇杆朝墙跑，靠墙后会伸手抓住墙，继续前推可爬上平台。也可以先起跳再抓墙。
-2. 斜推可侧移，另一指可拖动镜头。按住「速攀」加快，松开摇杆会下落，按「蹬」可跳离。上沿会先扣住、撑起身体，再把靴子踩上平台。
-3. 再点「攀爬」重试，点「归位」回场心。键盘用 C 进入，W 前推，Shift 加速，空格蹬墙，T 返回。
+安卓请下载 **WindStars-Court-R22.1.apk**。独立测试包 `art.windstars.court.r22p1` 使用临时测试签名，可与 R21、R22 和正式版共存。安装后请打开「云上演武场 R22.1」。最低 Android 8，需要支持 WebGL 2 的系统 WebView。旧的 R22 文件仅供对照。
 
-场心保留突进、直刺、上挑、三次追斩和落击。Web 包需要解压后通过本地静态 HTTP 服务打开。
+## 试试凌云壁
 
-### 版本与范围
-源代码 [acdf36e](https://github.com/rrfdth2-sys/WindStars/commit/acdf36e6b03c18a57d1b5ec84eea5ae15431499b)，离线资源 `8f7b9a47ab4b1d26`。[侧面对照](https://github.com/rrfdth2-sys/WindStars/blob/acdf36e6b03c18a57d1b5ec84eea5ae15431499b/checks/c03-liyue-r22/comparison.jpg)上排 R21，下排 R22。测试墙 120 组碰撞、16 组角色动作采样通过。安装包签名和 23 个文件已核对。尚未在 Android 真机验证安装、性能和手感。
+1. 轻点右上角「攀爬」，朝墙推住摇杆。可以直接跑近抓墙，也可以起跳后再抓墙。持续前推，角色会交替抓握、蹬腿，在边沿撑起身体翻上五米平台。
+2. 斜推沿墙移动，另一指拖动镜头观察侧面。按住「速攀」加快，松杆下落，点「蹬」跳离。
+3. 再点「攀爬」重试，点「归位」返回场心。场心可练习近距锁定、突进、直刺、上挑、三次追斩与落击。
 
-**WindStars-Wall-R22.mp4** 保留演武场的原画面和触屏界面。844 × 390，156 个连续 WebGL 画面，按 60 Hz 模拟每两步取一帧，原速 5.2 秒，无音轨。录屏帧率与物理步长不能当作实机帧率。
+键盘用 C 进入，W 前推，Shift 加速，空格蹬墙，T 归位。标准手柄进入后左摇杆移动，右摇杆转镜头，RB 加速，A 蹬离。Web 包请解压后通过本地静态 HTTP 服务打开。
+
+## 下载内容与验证范围
+
+- **WindStars-Climb-R22.mp4** 先看双指操作，再对比两版角色的同输入侧视动作，最后半速看扣沿和抬腿。14.53 秒，960 × 504。
+- **WindStars-Wall-R22.mp4** 只保留演武场界面和原速操作。5.2 秒，844 × 390。两段均用实际角色在 WebGL 下录制，按模拟时间播放，无音轨。视频录自 R22。
+- R22.1 沿用这组动作，在同一碰撞体上复核高墙抓点，修复体力耗尽后持续推杆反复吸墙的问题。20 米和 24 米为物理回归场景，演武场中的凌云壁为 5 米。
+- [代码](https://github.com/rrfdth2-sys/WindStars/commit/9136ff6fdd429ef7e0ef77cc7e73d1c96046f798) · [120 组墙面与额外长墙测试](https://github.com/rrfdth2-sys/WindStars/blob/9136ff6fdd429ef7e0ef77cc7e73d1c96046f798/checks/c03-liyue-r22/logs/matrix-patch.txt) · [截图与操作](https://github.com/rrfdth2-sys/WindStars/tree/feature/c03-touch-skill-polish/checks/c03-liyue-r22)。资源版本 `0eb8bc95c33816fc`。APK 签名和离线资源一致性已检查。Web 触屏和手柄使用模拟输入。未在 Android 真机验证安装、手感、发热和帧率。
