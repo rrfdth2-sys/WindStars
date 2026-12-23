@@ -57,3 +57,9 @@
 | 网格支承与故障反例 | `5e84dd0eddfdbc2f8e51a4e1270e58acd200bedf` |
 
 [审查以上四阶段的精确代码和回执差异](https://github.com/rrfdth2-sys/WindStars/compare/8ae43c35dff1f7892139c4096bf613ee5a48edcb...5e84dd0eddfdbc2f8e51a4e1270e58acd200bedf)。公开版和 Windows 恢复快照的入口文件基线不同，不能相互覆盖。
+
+## 默认关闭与补丁复核
+
+Windows 恢复环境的三份 Web 资源清单完全一致，每份 93 个文件、27,947,490 B，均无灯石模块。原始组使用全部 258 个未经改动的 src 文件，另两组分别使用候选未设置开关和显式设为 0。每组均采用同一隔离缓存配置及相同固定输入。对完整路径、文件字节数和逐文件 SHA256 排序后得到清单 SHA256 `f146199a123bcebc96c1a642236b96a88650a426bd3c0f9b95de4e2a50d16103`。构建参数和三份记录见 `default.windows.json`。
+
+本机精确补丁 `m03-creekwind-fork.patch` 覆盖 10 个源码、测试及忽略规则文件，大小 64,527 B，SHA256 `bfe65900391da85fea3fcf89672256d2a2b845537ee64524e2e8c1424824f856`。从 3 份锁定原件在新目录正向回放，10 个文件的哈希全部一致，反向检查通过。逐文件改前、改后 SHA256 见 `patch-replay.json`。两套源码的三角面支承原始回执字节相同，远端保留一份 `support.windows.json` 供逐连接审查。

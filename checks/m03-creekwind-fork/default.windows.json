@@ -1,0 +1,52 @@
+{
+  "status": "PASS_SAME_WEB_INVENTORY",
+  "scope": "Recovery Windows production Web builds only. No browser or device. Original arm uses all 258 unmodified recovery src files. Both arms use the same guarded validation cache path and settings. No M03 art flag in either build, compared against prior explicit 0.",
+  "command": "node tools/m02-unified-web.mjs <field> <return> <shaft> <flora> <new-dir>",
+  "base": {
+    "src/main.ts": "950f78f1ba228b864ea1bf771da105dfcb32258e2cdfafb29d666d1c447d7220",
+    "src/cartography/miner-lanterns.ts": "0f19e018c57ab14ad16c3e80b9f7ae2800c707c2da68c719424d5cd1f75990a7",
+    "tools/m02-world-preview.mjs": "e6d318f72de1ee4539ab92f9eb8964bdfb2d017d3d76f8ab74a10f44b31f36c7"
+  },
+  "sourceCount": 258,
+  "settings": {
+    "WS_M03_CREEKWIND_CHECK": "1",
+    "WS_RECOVERY_SEALED_FORGE": "1",
+    "WS_M02_UNIFIED_YARD_OPTIN": "1",
+    "WS_M02_UNIFIED_YARD_DOCK_OPTIN": "1",
+    "WS_M02_UNIFIED_YARD_BENCH_OPTIN": "1",
+    "WS_M02_UNIFIED_YARD_SEAT_OPTIN": "1",
+    "WS_M02_YARD_SHAFT_CLOSED_RECEIVER_OPTIN": "1",
+    "WS_M02_YARD_SAFE_RELOAD_OPTIN": "1",
+    "VITE_WS_PRIVATE_FULL_PERF": "1",
+    "VITE_WS_PRIVATE_C03_OBSERVER": "1"
+  },
+  "privateModel": "Local pinned recovery input, excluded",
+  "candidate": "56a6edd877cb97544924a8a3519913d322aac87f05487e806228976b5e54c25b",
+  "cacheOnlyTool": "a7eaa8481c613c6032a6d16d0e200a9b1f07bdc30794cce1b3273b073b50c1e9",
+  "original": {
+    "files": 93,
+    "bytes": 27947490,
+    "sha256": "f146199a123bcebc96c1a642236b96a88650a426bd3c0f9b95de4e2a50d16103",
+    "privateAssetFingerprint": "b62ee3f108c5102b90c64432c03fae595069f0ef633c3bd15b926f6653a5df31",
+    "forkChunks": 0,
+    "forkBytes": 0
+  },
+  "unset": {
+    "files": 93,
+    "bytes": 27947490,
+    "sha256": "f146199a123bcebc96c1a642236b96a88650a426bd3c0f9b95de4e2a50d16103",
+    "privateAssetFingerprint": "b62ee3f108c5102b90c64432c03fae595069f0ef633c3bd15b926f6653a5df31",
+    "forkChunks": 0,
+    "forkBytes": 0
+  },
+  "explicitOff": {
+    "files": 93,
+    "bytes": 27947490,
+    "sha256": "f146199a123bcebc96c1a642236b96a88650a426bd3c0f9b95de4e2a50d16103",
+    "privateAssetFingerprint": "b62ee3f108c5102b90c64432c03fae595069f0ef633c3bd15b926f6653a5df31",
+    "forkChunks": 0,
+    "forkBytes": 0
+  },
+  "sameInventory": true,
+  "browser": "NOT RUN"
+}

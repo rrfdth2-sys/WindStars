@@ -1,0 +1,64 @@
+{
+  "status": "PASS_FORWARD_AND_REVERSE_CHECK",
+  "scope": "Exact source, tests and private-output ignore rule against recovered Windows source. Temporary replay populated from three SHA256-pinned originals. No edits to source, inputs, profile, shared dependencies or previews.",
+  "files": [
+    {
+      "path": "src/main.ts",
+      "originalSHA256": "950f78f1ba228b864ea1bf771da105dfcb32258e2cdfafb29d666d1c447d7220",
+      "newSHA256": "56a6edd877cb97544924a8a3519913d322aac87f05487e806228976b5e54c25b"
+    },
+    {
+      "path": "src/cartography/miner-lanterns.ts",
+      "originalSHA256": "0f19e018c57ab14ad16c3e80b9f7ae2800c707c2da68c719424d5cd1f75990a7",
+      "newSHA256": "c13cf8c54013281c539cfec35e74c8d95d831e51817dc47f31212f69d09f4664"
+    },
+    {
+      "path": "src/cartography/m03-creekwind-fork.local.ts",
+      "originalSHA256": null,
+      "newSHA256": "a5e1a6e0ad53df0ab033b435ea9269277df81107b01a1864deeecac079b22ade"
+    },
+    {
+      "path": "tests/m03-creekwind-host.local.mjs",
+      "originalSHA256": null,
+      "newSHA256": "349fbb1cc463f90ddf57d790214ed9bb9dd4199662922e86349418ae1d1e6c95"
+    },
+    {
+      "path": "tests/m03-creekwind-fork-native.local.mjs",
+      "originalSHA256": null,
+      "newSHA256": "5343c460f79b70a1d955001585a0dba97b9c8bf321539c5a5c873be08a89bd35"
+    },
+    {
+      "path": "tools/m02-world-preview.mjs",
+      "originalSHA256": "e6d318f72de1ee4539ab92f9eb8964bdfb2d017d3d76f8ab74a10f44b31f36c7",
+      "newSHA256": "a7eaa8481c613c6032a6d16d0e200a9b1f07bdc30794cce1b3273b073b50c1e9"
+    },
+    {
+      "path": "tests/m03-creekwind-fork-web.local.mjs",
+      "originalSHA256": null,
+      "newSHA256": "c2a910b19208d9cb2942736d1d03cb62dacb90ef455c4639332a82d32c0538ba"
+    },
+    {
+      "path": "tests/m03-creekwind-web-build.local.mjs",
+      "originalSHA256": null,
+      "newSHA256": "0e468f3933bfa1135ec89c6f1547eb15118ac90383cf80cd70e05786dbf58c4b"
+    },
+    {
+      "path": "tests/m03-creekwind-support.local.mjs",
+      "originalSHA256": null,
+      "newSHA256": "e4b185716a26aed08bab7b2b717e02d46a1e5ce4b9ba7c1c625d1064a3f5dcaa"
+    },
+    {
+      "path": "checks/m03-creekwind-fork/.gitignore",
+      "originalSHA256": null,
+      "newSHA256": "c0844c7670c89257f8f01e2f81a011a8cf7cfd6582860b465b05682b895bb0a3"
+    }
+  ],
+  "patch": "m03-creekwind-fork.patch",
+  "patchSHA256": "bfe65900391da85fea3fcf89672256d2a2b845537ee64524e2e8c1424824f856",
+  "bytes": 64527,
+  "baseHashesSHA256": "e5250b9c553781fbe891fd63fdeb96d5fadcefd036e927ddcc5a416f96c9c5d7",
+  "forwardCheck": true,
+  "appliedInFreshScratch": true,
+  "allReplayedHashesEqual": true,
+  "reverseCheck": true
+}
