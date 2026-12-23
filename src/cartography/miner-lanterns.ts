@@ -13,6 +13,8 @@ const parts=[
  {g:box,p:[0,.204,0],s:[.070,.06,.070],lens:false},
  ...[[-1,-1],[-1,1],[1,-1],[1,1]].map(([x,z])=>({g:box,p:[x*.086,.001,z*.086],s:[.028,.27,.028],lens:false})),
 ] as const;
+// The optional Creekwind hood reuses the cage and lens without modifying these geometries.
+export { parts as minerLanternParts };
 
 /** Decoration only: shared geometry without point lights or new collision. */
 export type LanternContact={distance:number;normal:T.Vector3};
