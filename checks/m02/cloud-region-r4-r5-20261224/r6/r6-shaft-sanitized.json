@@ -1,0 +1,361 @@
+{
+  "schema": "windstars.m02.shaft-touch.v1",
+  "source": {
+    "files": 95,
+    "bytes": 27961208,
+    "sha256": "6769b3b1d71748719da49288ca8425d68f62fde4c8f58fd5ccd849d2bd25e29f"
+  },
+  "site": "4677cfc2ae3910c69fa8c5bbf40c958051edca38982b0aa26a8a67cb614abd40",
+  "harness": "bfdd4e5e4f762f8cdf68f3845596a919add44d7c56dcdf56a3014ac9d77b3e2f",
+  "status": "PASS_COMPOSITE_R6_TOUCH_SAME_TIDE_LOADED_ASCENT_AND_HIGH_FIXED_EXIT",
+  "android": "NOT RUN",
+  "scope": "Exact composite R6 regression, no new native co-installation receipt; ordinary touch boarding, lower turnout and live loaded ascent, proof of fixed high rail exit. No new route grant, reverse descent, cross-network transfer or Android.",
+  "events": [
+    {
+      "label": "legacy slots preserved at cold boot",
+      "storedPosition": {
+        "region": "windstars.base.network.tide-hall",
+        "layer": "L-2",
+        "xyz": [
+          15.97999999998693,
+          0.4719998307228117,
+          0.7599999999999909
+        ],
+        "yaw": 0
+      },
+      "legacySyntheticKeysCount": 6,
+      "legacyBytesMatch": true
+    },
+    {
+      "label": "physical signal hold before requesting turnout",
+      "s": 2.55,
+      "v": 0,
+      "lift": {
+        "id": "m02.ridge-tide.loaded",
+        "phase": "dock",
+        "side": "low",
+        "owner": null,
+        "y": 0,
+        "v": 0,
+        "dy": 0,
+        "brake": "power",
+        "custody": "rail",
+        "ready": false,
+        "permit": true,
+        "align": [
+          true,
+          false
+        ],
+        "gate": [
+          true,
+          false
+        ],
+        "pins": [
+          true,
+          false
+        ],
+        "movingSteps": 0,
+        "movingWithPin": 0,
+        "seam": 36.083307585810985,
+        "ports": [
+          true,
+          true
+        ],
+        "joint": [
+          33.30830758581099,
+          38.858307585810984
+        ],
+        "deckFit": false,
+        "rider": true,
+        "station": 2.5494354780992157,
+        "delta": 9.155273517080786e-8
+      },
+      "cart": [
+        -90.77,
+        -25.936,
+        -196.22
+      ],
+      "revision": 1,
+      "shapeQueries": 645,
+      "proof": {
+        "ports": [
+          true,
+          true
+        ],
+        "portRays": 1180,
+        "headRays": 1480,
+        "maxEndGap": 0.01450562165463935,
+        "fixed": {
+          "samples": 24,
+          "witnesses": 3,
+          "forward": 0,
+          "reverse": 0,
+          "maxHeadM": 0.0003044953346252599,
+          "maxBedM": 0.00016172051429749063
+        }
+      }
+    },
+    {
+      "label": "same cart reaches lower carrier",
+      "s": 36.08331,
+      "v": 0,
+      "lift": {
+        "id": "m02.ridge-tide.loaded",
+        "phase": "dock",
+        "side": "low",
+        "owner": null,
+        "y": 0,
+        "v": 0,
+        "dy": 0,
+        "brake": "power",
+        "custody": "rail",
+        "ready": false,
+        "permit": true,
+        "align": [
+          true,
+          false
+        ],
+        "gate": [
+          true,
+          false
+        ],
+        "pins": [
+          true,
+          false
+        ],
+        "movingSteps": 0,
+        "movingWithPin": 0,
+        "seam": 36.083307585810985,
+        "ports": [
+          true,
+          true
+        ],
+        "joint": [
+          33.30830758581099,
+          38.858307585810984
+        ],
+        "deckFit": true,
+        "rider": true,
+        "station": 36.083307585810985,
+        "delta": 0
+      },
+      "cart": [
+        -95.8717,
+        -25.936,
+        -169.0162
+      ],
+      "revision": 1,
+      "shapeQueries": 16824,
+      "proof": {
+        "ports": [
+          true,
+          true
+        ],
+        "portRays": 14240,
+        "headRays": 14506,
+        "maxEndGap": 0.01450562165463935,
+        "fixed": {
+          "samples": 24,
+          "witnesses": 3,
+          "forward": 0,
+          "reverse": 0,
+          "maxHeadM": 0.0003044953346252599,
+          "maxBedM": 0.00016172051429749063
+        }
+      }
+    },
+    {
+      "label": "carried high",
+      "sameIdentity": "m02.ridge-tide.loaded",
+      "y": 32.4992,
+      "s": 36.08331,
+      "movingReads": 78,
+      "maxGap": 2.3314683517128287e-15,
+      "midairInputsRefused": true,
+      "mechanics": {
+        "id": "m02.ridge-tide.loaded",
+        "phase": "dock",
+        "side": "high",
+        "owner": "m02.ridge-tide.loaded",
+        "y": 58.43519482333088,
+        "v": 0,
+        "dy": 0,
+        "brake": "brake",
+        "custody": "rail",
+        "ready": true,
+        "permit": true,
+        "align": [
+          false,
+          true
+        ],
+        "gate": [
+          false,
+          true
+        ],
+        "pins": [
+          false,
+          true
+        ],
+        "movingSteps": 3019,
+        "movingWithPin": 0,
+        "seam": 36.083307585810985,
+        "ports": [
+          true,
+          true
+        ],
+        "joint": [
+          33.30830758581099,
+          38.858307585810984
+        ],
+        "deckFit": true,
+        "rider": true,
+        "station": 36.083307585810985,
+        "delta": 0
+      }
+    },
+    {
+      "label": "roll out of locked high carrier",
+      "s": 42.22588,
+      "v": 1.15,
+      "lift": {
+        "id": "m02.ridge-tide.loaded",
+        "phase": "dock",
+        "side": "high",
+        "owner": null,
+        "y": 58.43519482333088,
+        "v": 0,
+        "dy": 0,
+        "brake": "power",
+        "custody": "rail",
+        "ready": false,
+        "permit": true,
+        "align": [
+          false,
+          true
+        ],
+        "gate": [
+          false,
+          true
+        ],
+        "pins": [
+          false,
+          true
+        ],
+        "movingSteps": 3019,
+        "movingWithPin": 0,
+        "seam": 36.083307585810985,
+        "ports": [
+          true,
+          true
+        ],
+        "joint": [
+          33.30830758581099,
+          38.858307585810984
+        ],
+        "deckFit": false,
+        "rider": true,
+        "station": 42.20671061749268,
+        "delta": 0.0000011910734158959713
+      },
+      "cart": [
+        -94.80505,
+        32.49919,
+        -162.96695
+      ],
+      "revision": 1,
+      "shapeQueries": 20210,
+      "proof": {
+        "ports": [
+          true,
+          true
+        ],
+        "portRays": 34032,
+        "headRays": 16258,
+        "maxEndGap": 0.01450562165463935,
+        "fixed": {
+          "samples": 24,
+          "witnesses": 3,
+          "forward": 0,
+          "reverse": 0,
+          "maxHeadM": 0.0003044953346252599,
+          "maxBedM": 0.00016172051429749063
+        }
+      }
+    },
+    {
+      "label": "moving on same high fixed rail",
+      "first": {
+        "s": 40.27474,
+        "headRays": 15442
+      },
+      "last": {
+        "s": 42.22588,
+        "headRays": 16258
+      },
+      "realFrames": 12,
+      "nextSeamM": 127.50034580084423
+    },
+    {
+      "label": "high fixed rail stopped and off-station exit refused",
+      "s": 44.10148,
+      "v": 0,
+      "brake": "brake",
+      "rideRevision": 1,
+      "vehicle": "m02.ridge-tide.loaded",
+      "retainedRider": true
+    },
+    {
+      "label": "loaded ascent and fixed high rail exit, legacy keys untouched",
+      "storedPosition": {
+        "region": "windstars.base.network.tide-hall",
+        "layer": "L-2",
+        "xyz": [
+          15.980003356933594,
+          0.42609848022460994,
+          0.7599945068359375
+        ],
+        "yaw": 0
+      },
+      "legacySyntheticKeysCount": 6,
+      "legacyBytesMatch": true
+    }
+  ],
+  "screens": {
+    "old-track-locked": "0dd9b6a52d2ddccfcc39d89ef8021d6b2dd38b44583dcc4ff3bf5fcbff190b06",
+    "lower-deck": "c4dbeb49595f21ef776b47809dd8daa6d4e944685bc86a06400690bc51df8f73",
+    "upper-fixed-rail-stopped": "4af88de88e00f0b772290c00ce8359839d6a16f44595173166a794f42a1545f1"
+  },
+  "faults": [],
+  "coldSamples": 180,
+  "coldLast": {
+    "armed": true,
+    "cold": true,
+    "checks": 6468,
+    "queries": 5732095,
+    "activeForge": 2,
+    "retained": 52211,
+    "buffersEnabled": true,
+    "addedFar": 0,
+    "removedFar": 0,
+    "hotReason": "cold-no-near-interaction"
+  },
+  "summary": {
+    "vehicle": "m02.ridge-tide.loaded",
+    "riseM": 58.43519482333088,
+    "movingTicks": 3019,
+    "movingWithPin": 0,
+    "upperRailBeyondPortM": 5.243172414189019,
+    "upperFixedHeadReads": 816,
+    "upperFixedMotionFrames": 12,
+    "upperFixedStopped": true,
+    "rideRevision": 1,
+    "otherOwners": [
+      "m02.silver-foothills",
+      "m02.jade-mirror.intertie.passage"
+    ],
+    "retainedSaddle": true,
+    "forgeCaps": 2
+  },
+  "rawSHA": "74a668b6b7149e0a74e8274bce954a407a7eafd48c3e5d739968f8ff44295abe",
+  "firstAttempt": "HOLD before game boot: missing executable from /usr/bin/chromium wrapper; no game result; R2 uses previously working binary."
+}
