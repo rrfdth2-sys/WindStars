@@ -1,0 +1,44 @@
+{
+  "stage": "03-points",
+  "patchBase": "independent 797-file local candidate before P0 plus prior patches in order",
+  "parents": [
+    "01-baseline",
+    "02-surface"
+  ],
+  "source": {
+    "src/cartography/m02-s43-carrier.ts": {
+      "before": "183684ca49b299aec73e720aa11889d411d0e3b7dd24956155134a85ffdad55b",
+      "after": "dd2a53c2f24d0866387124f9883e814fa2a34316c691e3315630d35789a825f0"
+    },
+    "src/world/parked-steel.ts": {
+      "before": null,
+      "after": "ed700d566a924c83e4f93f85dd5817be014ea13a5dd02cacef62682c13cf0b43"
+    },
+    "tests/p0-audit-plugin.mjs": {
+      "before": "7767663b939c4058b35862547291e7c80ba90c19d8826f359f6e94b2ff554acc",
+      "after": "1913d8da624e73abfe374838641a2a910f7465900653b70ca7cbd6a5bff716b4"
+    },
+    "tests/p0-audit.mjs": {
+      "before": "469076963a2c9f8b0f0c342065b638914183b900fe76a732d898663ec0a2bfbc",
+      "after": "711e042a39f68d9a313ccac04e56690b63cbc21c769e3044fa30991be80fa7f7"
+    },
+    "tests/p0-build.mjs": {
+      "before": "55c27258d957ce91896275afe680c63535373054393248e38d057aba16e057ab",
+      "after": "44f87d08ac1dd4b15641d6946603716a4d8e483c82e84ebcc0a326980dbe8195"
+    },
+    "tests/p0-points.mjs": {
+      "before": null,
+      "after": "a29fae6bc0047888e0dcdde0646c9aead5f79fa181e9653e45fdac0d63592663"
+    },
+    "tests/p0-replay.mjs": {
+      "before": null,
+      "after": "20ff214e3640a0fb2851783f9f7c6a73ca8d2cb1e64af8c577fbdc26dcf6d363"
+    },
+    "tests/p0-web.mjs": {
+      "before": "723279508f89a7b2dcfffe7693a1f7e6f7e83b2d0c0fb49f95625cddfa4d77cd",
+      "after": "9643dc0e709c7c9147e8b1be4ca050004ea13f62b86cab8ae0b9629e1a1d5e67"
+    }
+  },
+  "patchSHA256": "b90777717d5f63e76f20a1a80266260421fa1e5bdfd82f5cffc872344e90bc46",
+  "replay": "git apply --check, apply to hash-pinned before files, compare each after SHA-256, reverse --check: PASS"
+}

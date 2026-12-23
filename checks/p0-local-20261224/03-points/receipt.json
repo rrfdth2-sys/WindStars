@@ -1,0 +1,2714 @@
+{
+  "schema": "windstars.p0-render.v1",
+  "utc": "2026-12-23T19:23:22.772Z",
+  "end": "2026-12-23T19:33:35.386Z",
+  "browser": "159.0.4402.78",
+  "scope": "Isolated Windows Edge, local assets only, synthetic v2, WebGL2. Android NOT RUN.",
+  "script": "9643dc0e709c7c9147e8b1be4ca050004ea13f62b86cab8ae0b9629e1a1d5e67",
+  "fixture": "8b472a4a76be73421f0cd8b044f6a1a70a8773cafd4d7ca1b5ea96f810a25987",
+  "metadata": [
+    {
+      "tag": "points-a",
+      "utc": "2026-12-23T19:23:22.772Z",
+      "end": null,
+      "sha256": "a9e6948899c07dd2517c612074d69d28d95902d3dcb8fe65ec59023323ac176e",
+      "statusAtLastWrite": "RUNNING",
+      "completed": [
+        "points-a/meadow/1"
+      ],
+      "excluded": [
+        {
+          "entry": "points-a/meadow/0",
+          "status": "HOLD",
+          "bootMs": 81263
+        }
+      ]
+    },
+    {
+      "tag": "points-b",
+      "utc": "2026-12-23T19:29:52.371Z",
+      "end": "2026-12-23T19:33:35.386Z",
+      "sha256": "cd387aa698b98e949cff9a6fb5bbe60583b5c033d602cdaaa64c2a1b151e5604",
+      "statusAtLastWrite": "PASS",
+      "completed": [
+        "points-a/meadow/0",
+        "points-a/yard/0",
+        "points-a/tide/0"
+      ],
+      "excluded": []
+    }
+  ],
+  "builds": [
+    {
+      "tag": "original",
+      "mode": "default",
+      "audit": "clean",
+      "build": {
+        "files": 93,
+        "bytes": 27946980,
+        "sha256": "d1670469728319ffb041276bfa50ee6f9534cb08e542d677d85d38560ec21a75"
+      }
+    },
+    {
+      "tag": "points-off",
+      "mode": "off",
+      "audit": "clean",
+      "build": {
+        "files": 93,
+        "bytes": 27946980,
+        "sha256": "d1670469728319ffb041276bfa50ee6f9534cb08e542d677d85d38560ec21a75"
+      }
+    },
+    {
+      "tag": "points-default",
+      "mode": "default",
+      "audit": "clean",
+      "build": {
+        "files": 93,
+        "bytes": 27946980,
+        "sha256": "d1670469728319ffb041276bfa50ee6f9534cb08e542d677d85d38560ec21a75"
+      }
+    },
+    {
+      "tag": "survey-off",
+      "mode": "off",
+      "audit": "audit",
+      "build": {
+        "files": 93,
+        "bytes": 27951112,
+        "sha256": "9733758e462857bb05681cb23d3d240a4b1977778ef49848e07b1d40fd2424ea"
+      }
+    },
+    {
+      "tag": "points-a",
+      "mode": "combined",
+      "audit": "audit",
+      "build": {
+        "files": 93,
+        "bytes": 27959814,
+        "sha256": "c32fdf3d4fc45a7386eedadc32fac5d52af3e7aebe488cfd44c91a694d4b4491"
+      }
+    },
+    {
+      "tag": "points-clean",
+      "mode": "combined",
+      "audit": "clean",
+      "build": {
+        "files": 93,
+        "bytes": 27951085,
+        "sha256": "64ce77f85d4b01e94480e2bb3f4e027d17e3614ee00f91e7dd328b40939b168d"
+      }
+    }
+  ],
+  "comparison": "PASS",
+  "results": [
+    {
+      "entry": "points-a/meadow/1",
+      "actorDelta": 0,
+      "cameraDelta": 0,
+      "quaternionDelta": 0,
+      "raysChanged": 0,
+      "legacy": 8
+    },
+    {
+      "entry": "points-a/meadow/0",
+      "actorDelta": 0,
+      "cameraDelta": 0,
+      "quaternionDelta": 0,
+      "raysChanged": 0,
+      "legacy": 8
+    },
+    {
+      "entry": "points-a/yard/0",
+      "actorDelta": 0,
+      "cameraDelta": 0,
+      "quaternionDelta": 0,
+      "raysChanged": 0,
+      "legacy": 8
+    },
+    {
+      "entry": "points-a/tide/0",
+      "actorDelta": 0,
+      "cameraDelta": 0,
+      "quaternionDelta": 0,
+      "raysChanged": 0,
+      "legacy": 8
+    }
+  ],
+  "samples": [
+    {
+      "before": {
+        "entry": "survey-off/meadow/1",
+        "seedPosition": null,
+        "prefs": {
+          "quality": 1,
+          "adaptive": false,
+          "volume": 0,
+          "fps": 0,
+          "shake": false,
+          "blur": false,
+          "flash": false
+        },
+        "clock": {
+          "hour": 10.35,
+          "elapsed": 0,
+          "seed": 73491,
+          "mode": 0,
+          "wet": 0,
+          "snow": 0,
+          "flow": false
+        },
+        "bootMs": 63181,
+        "boot": {
+          "ready": "1",
+          "gpu": "ANGLE (AMD, AMD Radeon RX 7700S (0x00007480) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "res": [
+            760,
+            420
+          ],
+          "sealed": {
+            "metres": 1040.450733282509,
+            "regions": 10,
+            "parts": 52211,
+            "endBuffers": 2,
+            "routable": false,
+            "owners": 3,
+            "scope": "PHYSICAL INSTALLATION ONLY"
+          },
+          "owners": [
+            "m02.silver-foothills",
+            "m02.jade-mirror.intertie.passage",
+            "m02.ridge-tide"
+          ],
+          "shaft": {
+            "id": "m02.ridge-tide.loaded",
+            "noPublicRouting": true,
+            "port": "m02.ridge-link.run.end",
+            "cap": {
+              "id": "m02.ridge-link.saddle.limit",
+              "contact": [
+                0.20599928319454192,
+                0.2059992980957031
+              ],
+              "hit": 0.5514186024665833
+            }
+          },
+          "yard": {
+            "receiver": {
+              "closed": true,
+              "donorMounted": false,
+              "bufferEnabled": true,
+              "bufferSolid": true,
+              "authority": false
+            },
+            "grant": false,
+            "deck": [
+              -62.4743463247186,
+              31.23189663921701,
+              -200.97354556593015
+            ],
+            "player": [
+              0,
+              18.298239364624024,
+              115
+            ],
+            "grounded": false
+          },
+          "station": "m02.jade-west-return.bank",
+          "board": "false",
+          "jade": false,
+          "player": "true",
+          "feet": "true"
+        },
+        "errors": [],
+        "faults": [],
+        "oldAtBoot": [
+          "0d0159744600e91a0bf51d7d153078abedd9a5621aee44a8f91f2fff356888af",
+          "89a53a9680b7b3cf8ee4a2ab1289b0bc869811b4422b4910e933152b702b7787",
+          "d1aa51b65c959c4ed24259295c7260834208811a624fb6ba9433e2590cedcbc8",
+          "6907ef57bccfd3c3c6c65651169be640d078ade1b6701d4ac43179ac28cf8a3d",
+          "fd5073901f8003a108e1c51f0d296a1f0eeab2fcda1012af6a9734b239b6f494",
+          "3ce3c1f828404c01a651a028b0623b459f2c2929b5f18285b1978bb934028c96",
+          "4ec505b6c713b78d4ba5f5e7418b9154703663633c3df755c15db1f2a8f940b8",
+          "e2cf680dbc97904addeb4bc779c0d4286609e2c364f480183c0fd7b3bb90eed3"
+        ],
+        "oldAfter": [
+          "0d0159744600e91a0bf51d7d153078abedd9a5621aee44a8f91f2fff356888af",
+          "89a53a9680b7b3cf8ee4a2ab1289b0bc869811b4422b4910e933152b702b7787",
+          "d1aa51b65c959c4ed24259295c7260834208811a624fb6ba9433e2590cedcbc8",
+          "6907ef57bccfd3c3c6c65651169be640d078ade1b6701d4ac43179ac28cf8a3d",
+          "fd5073901f8003a108e1c51f0d296a1f0eeab2fcda1012af6a9734b239b6f494",
+          "3ce3c1f828404c01a651a028b0623b459f2c2929b5f18285b1978bb934028c96",
+          "4ec505b6c713b78d4ba5f5e7418b9154703663633c3df755c15db1f2a8f940b8",
+          "e2cf680dbc97904addeb4bc779c0d4286609e2c364f480183c0fd7b3bb90eed3"
+        ],
+        "copyPosition": {
+          "region": "windstars.base.site.meadow",
+          "layer": "L0",
+          "xyz": [
+            0,
+            0.05799999999999983,
+            0
+          ],
+          "yaw": 0
+        },
+        "image": {
+          "name": "survey-b-3.png",
+          "bytes": 628948,
+          "sha256": "562579206d16ec150fedc66e862e873e33a539ca3e6c29ff64ec8d631e06a5e1"
+        },
+        "inputs": [],
+        "frame": {
+          "draw": 11382,
+          "tri": 6292974,
+          "quality": 1,
+          "position": [
+            -0.00008380952931474894,
+            18.29824317932129,
+            114.99956512451172
+          ],
+          "camera": [
+            -0.00007939890201669189,
+            20.47531652169868,
+            121.20830541465916
+          ],
+          "quaternion": [
+            -0.05746832034166356,
+            0,
+            0,
+            0.9983473304201839
+          ],
+          "viewport": [
+            760,
+            420
+          ],
+          "counts": {
+            "reflection": {
+              "calls": 5522,
+              "tri": 2563925
+            },
+            "shadow": {
+              "calls": 163,
+              "tri": 519081
+            },
+            "main": {
+              "calls": 5697,
+              "tri": 3209968
+            }
+          },
+          "groups": {
+            "main/mesh": {
+              "calls": 5212,
+              "tri": 667860
+            },
+            "reflection/mesh": {
+              "calls": 5084,
+              "tri": 669152
+            },
+            "main/other-instance": {
+              "calls": 157,
+              "tri": 720026
+            },
+            "reflection/other-instance": {
+              "calls": 155,
+              "tri": 612510
+            },
+            "main/sprite": {
+              "calls": 117,
+              "tri": 234
+            },
+            "shadow/mesh": {
+              "calls": 112,
+              "tri": 55636
+            },
+            "reflection/sprite": {
+              "calls": 110,
+              "tri": 220
+            },
+            "main/scenery": {
+              "calls": 101,
+              "tri": 641329
+            },
+            "reflection/scenery": {
+              "calls": 81,
+              "tri": 496067
+            },
+            "reflection/terrain": {
+              "calls": 60,
+              "tri": 92640
+            },
+            "main/terrain": {
+              "calls": 60,
+              "tri": 92640
+            },
+            "shadow/scenery": {
+              "calls": 49,
+              "tri": 280221
+            },
+            "reflection/sealed": {
+              "calls": 15,
+              "tri": 626532
+            },
+            "main/sealed": {
+              "calls": 15,
+              "tri": 626532
+            },
+            "reflection/lod": {
+              "calls": 12,
+              "tri": 66804
+            },
+            "main/lod": {
+              "calls": 12,
+              "tri": 66804
+            },
+            "main/meadow": {
+              "calls": 11,
+              "tri": 46295
+            },
+            "reflection/other": {
+              "calls": 5,
+              "tri": 0
+            },
+            "main/undergrowth": {
+              "calls": 5,
+              "tri": 9844
+            },
+            "main/other": {
+              "calls": 5,
+              "tri": 0
+            },
+            "main/actor": {
+              "calls": 2,
+              "tri": 338404
+            },
+            "shadow/other-instance": {
+              "calls": 1,
+              "tri": 14022
+            },
+            "shadow/actor": {
+              "calls": 1,
+              "tri": 169202
+            }
+          },
+          "lab": {
+            "reflection/m02.ridge-tide.exchange.physical-lab / MeshLambertMaterial / BoxGeometry": {
+              "calls": 3460,
+              "tri": 41520
+            },
+            "main/m02.ridge-tide.exchange.physical-lab / MeshLambertMaterial / BoxGeometry": {
+              "calls": 3460,
+              "tri": 41520
+            },
+            "reflection/m02.ridge-tide / MeshLambertMaterial / BoxGeometry": {
+              "calls": 399,
+              "tri": 121404
+            },
+            "main/m02.ridge-tide / MeshLambertMaterial / BoxGeometry": {
+              "calls": 399,
+              "tri": 121404
+            },
+            "reflection/m02.ridge-tide.switch / MeshLambertMaterial / BoxGeometry": {
+              "calls": 331,
+              "tri": 3972
+            },
+            "main/m02.ridge-tide.switch / MeshLambertMaterial / BoxGeometry": {
+              "calls": 331,
+              "tri": 3972
+            }
+          },
+          "cc0Cells": 1277,
+          "cc0Visible": 332,
+          "cc0Instances": 5500,
+          "checks": {
+            "total": 66225,
+            "i": 66225,
+            "enabled": 66220,
+            "sensors": 0,
+            "staticCount": 64796,
+            "bodies": 1414,
+            "buffers": [
+              {
+                "handle": 3.968132438845e-312,
+                "position": [
+                  -32.56130599975586,
+                  -24.41546058654785,
+                  -175.32733154296875
+                ],
+                "half": [
+                  0.1599999964237213,
+                  1.600000023841858,
+                  2.049999952316284
+                ],
+                "active": true
+              },
+              {
+                "handle": 3.96813243885e-312,
+                "position": [
+                  -92.94154357910156,
+                  -28.701692581176758,
+                  117.0313491821289
+                ],
+                "half": [
+                  0.1599999964237213,
+                  1.600000023841858,
+                  2.049999952316284
+                ],
+                "active": true
+              }
+            ],
+            "capsule": true,
+            "chunks": [
+              "-1,2",
+              "-1,3",
+              "-1,4",
+              "-2,2",
+              "-2,3",
+              "-2,4",
+              "0,2",
+              "0,3",
+              "0,4"
+            ],
+            "blockers": 1045,
+            "handles": "89273f8e535a49ae8381ec1adf2bbe78acb202204c9c89d765c52b98a02d28e6",
+            "statics": "722eebe1904ca9472a51bae71d1a8b5dfb8d43c482e91bf9e14ed50674eb526b",
+            "blockerHash": "c25c588064a2b713cc016caea31b0999a12076163740a809a599e9e5795d4993",
+            "probeHash": "ec1b57941405de4ffe306275e8335c6c17449881ad35a41d51725f8b29b61c11"
+          }
+        }
+      },
+      "after": {
+        "entry": "points-a/meadow/1",
+        "seedPosition": null,
+        "prefs": {
+          "quality": 1,
+          "adaptive": false,
+          "volume": 0,
+          "fps": 0,
+          "shake": false,
+          "blur": false,
+          "flash": false
+        },
+        "clock": {
+          "hour": 10.35,
+          "elapsed": 0,
+          "seed": 73491,
+          "mode": 0,
+          "wet": 0,
+          "snow": 0,
+          "flow": false
+        },
+        "bootMs": 81389,
+        "boot": {
+          "ready": "1",
+          "gpu": "ANGLE (AMD, AMD Radeon RX 7700S (0x00007480) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "res": [
+            760,
+            420
+          ],
+          "sealed": {
+            "metres": 1040.450733282509,
+            "regions": 10,
+            "parts": 52211,
+            "endBuffers": 2,
+            "routable": false,
+            "owners": 3,
+            "scope": "PHYSICAL INSTALLATION ONLY"
+          },
+          "owners": [
+            "m02.silver-foothills",
+            "m02.jade-mirror.intertie.passage",
+            "m02.ridge-tide"
+          ],
+          "shaft": {
+            "id": "m02.ridge-tide.loaded",
+            "noPublicRouting": true,
+            "port": "m02.ridge-link.run.end",
+            "cap": {
+              "id": "m02.ridge-link.saddle.limit",
+              "contact": [
+                0.20599928319454192,
+                0.2059992980957031
+              ],
+              "hit": 0.5514186024665833
+            }
+          },
+          "yard": {
+            "receiver": {
+              "closed": true,
+              "donorMounted": false,
+              "bufferEnabled": true,
+              "bufferSolid": true,
+              "authority": false
+            },
+            "grant": false,
+            "deck": [
+              -62.4743463247186,
+              31.23189663921701,
+              -200.97354556593015
+            ],
+            "player": [
+              0,
+              18.298239364624024,
+              115
+            ],
+            "grounded": false
+          },
+          "station": "m02.jade-west-return.bank",
+          "board": "false",
+          "jade": false,
+          "player": "true",
+          "feet": "true"
+        },
+        "errors": [],
+        "faults": [],
+        "oldAtBoot": [
+          "0d0159744600e91a0bf51d7d153078abedd9a5621aee44a8f91f2fff356888af",
+          "89a53a9680b7b3cf8ee4a2ab1289b0bc869811b4422b4910e933152b702b7787",
+          "d1aa51b65c959c4ed24259295c7260834208811a624fb6ba9433e2590cedcbc8",
+          "6907ef57bccfd3c3c6c65651169be640d078ade1b6701d4ac43179ac28cf8a3d",
+          "fd5073901f8003a108e1c51f0d296a1f0eeab2fcda1012af6a9734b239b6f494",
+          "3ce3c1f828404c01a651a028b0623b459f2c2929b5f18285b1978bb934028c96",
+          "4ec505b6c713b78d4ba5f5e7418b9154703663633c3df755c15db1f2a8f940b8",
+          "e2cf680dbc97904addeb4bc779c0d4286609e2c364f480183c0fd7b3bb90eed3"
+        ],
+        "oldAfter": [
+          "0d0159744600e91a0bf51d7d153078abedd9a5621aee44a8f91f2fff356888af",
+          "89a53a9680b7b3cf8ee4a2ab1289b0bc869811b4422b4910e933152b702b7787",
+          "d1aa51b65c959c4ed24259295c7260834208811a624fb6ba9433e2590cedcbc8",
+          "6907ef57bccfd3c3c6c65651169be640d078ade1b6701d4ac43179ac28cf8a3d",
+          "fd5073901f8003a108e1c51f0d296a1f0eeab2fcda1012af6a9734b239b6f494",
+          "3ce3c1f828404c01a651a028b0623b459f2c2929b5f18285b1978bb934028c96",
+          "4ec505b6c713b78d4ba5f5e7418b9154703663633c3df755c15db1f2a8f940b8",
+          "e2cf680dbc97904addeb4bc779c0d4286609e2c364f480183c0fd7b3bb90eed3"
+        ],
+        "copyPosition": {
+          "region": "windstars.base.site.meadow",
+          "layer": "L0",
+          "xyz": [
+            0,
+            0.05799999999999983,
+            0
+          ],
+          "yaw": 0
+        },
+        "image": {
+          "name": "points-a-1.png",
+          "bytes": 628948,
+          "sha256": "562579206d16ec150fedc66e862e873e33a539ca3e6c29ff64ec8d631e06a5e1"
+        },
+        "inputs": [],
+        "frame": {
+          "draw": 8940,
+          "tri": 5677016,
+          "quality": 1,
+          "position": [
+            -0.00008380952931474894,
+            18.29824317932129,
+            114.99956512451172
+          ],
+          "camera": [
+            -0.00007939890201669189,
+            20.47531652169868,
+            121.20830541465916
+          ],
+          "quaternion": [
+            -0.05746832034166356,
+            0,
+            0,
+            0.9983473304201839
+          ],
+          "viewport": [
+            760,
+            420
+          ],
+          "counts": {
+            "reflection": {
+              "calls": 4280,
+              "tri": 2188277
+            },
+            "shadow": {
+              "calls": 163,
+              "tri": 519081
+            },
+            "main": {
+              "calls": 4497,
+              "tri": 2969658
+            }
+          },
+          "groups": {
+            "main/mesh": {
+              "calls": 4030,
+              "tri": 653676
+            },
+            "reflection/mesh": {
+              "calls": 3902,
+              "tri": 654968
+            },
+            "main/other-instance": {
+              "calls": 166,
+              "tri": 734210
+            },
+            "reflection/other-instance": {
+              "calls": 164,
+              "tri": 626694
+            },
+            "main/sprite": {
+              "calls": 117,
+              "tri": 234
+            },
+            "shadow/mesh": {
+              "calls": 112,
+              "tri": 55636
+            },
+            "reflection/sprite": {
+              "calls": 110,
+              "tri": 220
+            },
+            "main/scenery": {
+              "calls": 74,
+              "tri": 538923
+            },
+            "reflection/terrain": {
+              "calls": 60,
+              "tri": 92640
+            },
+            "main/terrain": {
+              "calls": 60,
+              "tri": 92640
+            },
+            "shadow/scenery": {
+              "calls": 49,
+              "tri": 280221
+            },
+            "reflection/sealed": {
+              "calls": 15,
+              "tri": 470628
+            },
+            "main/sealed": {
+              "calls": 15,
+              "tri": 488628
+            },
+            "reflection/lod": {
+              "calls": 12,
+              "tri": 66804
+            },
+            "reflection/scenery": {
+              "calls": 12,
+              "tri": 276323
+            },
+            "main/lod": {
+              "calls": 12,
+              "tri": 66804
+            },
+            "main/meadow": {
+              "calls": 11,
+              "tri": 46295
+            },
+            "reflection/other": {
+              "calls": 5,
+              "tri": 0
+            },
+            "main/undergrowth": {
+              "calls": 5,
+              "tri": 9844
+            },
+            "main/other": {
+              "calls": 5,
+              "tri": 0
+            },
+            "main/actor": {
+              "calls": 2,
+              "tri": 338404
+            },
+            "shadow/other-instance": {
+              "calls": 1,
+              "tri": 14022
+            },
+            "shadow/actor": {
+              "calls": 1,
+              "tri": 169202
+            }
+          },
+          "lab": {
+            "reflection/m02.ridge-tide.exchange.physical-lab / MeshLambertMaterial / BoxGeometry": {
+              "calls": 2614,
+              "tri": 41520
+            },
+            "main/m02.ridge-tide.exchange.physical-lab / MeshLambertMaterial / BoxGeometry": {
+              "calls": 2614,
+              "tri": 41520
+            },
+            "reflection/m02.ridge-tide / MeshLambertMaterial / BoxGeometry": {
+              "calls": 399,
+              "tri": 121404
+            },
+            "main/m02.ridge-tide / MeshLambertMaterial / BoxGeometry": {
+              "calls": 399,
+              "tri": 121404
+            }
+          },
+          "cc0Cells": 1277,
+          "cc0Visible": 332,
+          "cc0Instances": 5500,
+          "visibility": [
+            {
+              "pass": "reflection",
+              "base": 387,
+              "needed": 214,
+              "submitted": 214,
+              "missing": 0,
+              "unexpected": 0,
+              "expectedForge": 39219,
+              "actualForge": 39219,
+              "badForgeWords": 0,
+              "ok": true
+            },
+            {
+              "pass": "shadow",
+              "base": 266,
+              "needed": 129,
+              "submitted": 266,
+              "missing": 0,
+              "unexpected": 0,
+              "expectedForge": 0,
+              "actualForge": 0,
+              "badForgeWords": 0,
+              "ok": true
+            },
+            {
+              "pass": "main",
+              "base": 494,
+              "needed": 335,
+              "submitted": 430,
+              "missing": 0,
+              "unexpected": 0,
+              "expectedForge": 40719,
+              "actualForge": 40719,
+              "badForgeWords": 0,
+              "ok": true
+            }
+          ],
+          "points": {
+            "t": 0.4,
+            "quality": 1,
+            "aligned": [
+              {
+                "id": "m02.ridge-tide.switch",
+                "rows": 330,
+                "packed": true,
+                "batches": 3,
+                "checked": 330
+              },
+              {
+                "id": "m02.ridge-tide.exchange.points.west",
+                "rows": 426,
+                "packed": true,
+                "batches": 3,
+                "checked": 426
+              },
+              {
+                "id": "m02.ridge-tide.exchange.points.east",
+                "rows": 426,
+                "packed": true,
+                "batches": 3,
+                "checked": 426
+              }
+            ],
+            "originalForge": 52211,
+            "repeated": {
+              "calls": 8940,
+              "tri": 5677016
+            },
+            "unpooled": {
+              "calls": 11382,
+              "tri": 6292974
+            },
+            "actualVsRepeat": {
+              "pixels": 319200,
+              "different": 0,
+              "over8": 0,
+              "max": 0,
+              "mae": 0
+            },
+            "actualVsUnpooled": {
+              "pixels": 319200,
+              "different": 1,
+              "over8": 0,
+              "max": 6,
+              "mae": 0.000009398496240601503
+            },
+            "repeatVsUnpooled": {
+              "pixels": 319200,
+              "different": 1,
+              "over8": 0,
+              "max": 6,
+              "mae": 0.000009398496240601503
+            }
+          },
+          "checks": {
+            "total": 66225,
+            "i": 66225,
+            "enabled": 66220,
+            "sensors": 0,
+            "staticCount": 64796,
+            "bodies": 1414,
+            "buffers": [
+              {
+                "handle": 3.968132438845e-312,
+                "position": [
+                  -32.56130599975586,
+                  -24.41546058654785,
+                  -175.32733154296875
+                ],
+                "half": [
+                  0.1599999964237213,
+                  1.600000023841858,
+                  2.049999952316284
+                ],
+                "active": true
+              },
+              {
+                "handle": 3.96813243885e-312,
+                "position": [
+                  -92.94154357910156,
+                  -28.701692581176758,
+                  117.0313491821289
+                ],
+                "half": [
+                  0.1599999964237213,
+                  1.600000023841858,
+                  2.049999952316284
+                ],
+                "active": true
+              }
+            ],
+            "capsule": true,
+            "chunks": [
+              "-1,2",
+              "-1,3",
+              "-1,4",
+              "-2,2",
+              "-2,3",
+              "-2,4",
+              "0,2",
+              "0,3",
+              "0,4"
+            ],
+            "blockers": 1045,
+            "handles": "89273f8e535a49ae8381ec1adf2bbe78acb202204c9c89d765c52b98a02d28e6",
+            "statics": "722eebe1904ca9472a51bae71d1a8b5dfb8d43c482e91bf9e14ed50674eb526b",
+            "blockerHash": "c25c588064a2b713cc016caea31b0999a12076163740a809a599e9e5795d4993",
+            "probeHash": "ec1b57941405de4ffe306275e8335c6c17449881ad35a41d51725f8b29b61c11"
+          }
+        }
+      },
+      "samePNG": true,
+      "sameChecks": true
+    },
+    {
+      "before": {
+        "entry": "survey-off/meadow/0",
+        "seedPosition": null,
+        "prefs": {
+          "quality": 0,
+          "adaptive": false,
+          "volume": 0,
+          "fps": 0,
+          "shake": false,
+          "blur": false,
+          "flash": false
+        },
+        "clock": {
+          "hour": 10.35,
+          "elapsed": 0,
+          "seed": 73491,
+          "mode": 0,
+          "wet": 0,
+          "snow": 0,
+          "flow": false
+        },
+        "bootMs": 106098,
+        "boot": {
+          "ready": "1",
+          "gpu": "ANGLE (AMD, AMD Radeon RX 7700S (0x00007480) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "res": [
+            653,
+            361
+          ],
+          "sealed": {
+            "metres": 1040.450733282509,
+            "regions": 10,
+            "parts": 52211,
+            "endBuffers": 2,
+            "routable": false,
+            "owners": 3,
+            "scope": "PHYSICAL INSTALLATION ONLY"
+          },
+          "owners": [
+            "m02.silver-foothills",
+            "m02.jade-mirror.intertie.passage",
+            "m02.ridge-tide"
+          ],
+          "shaft": {
+            "id": "m02.ridge-tide.loaded",
+            "noPublicRouting": true,
+            "port": "m02.ridge-link.run.end",
+            "cap": {
+              "id": "m02.ridge-link.saddle.limit",
+              "contact": [
+                0.20599928319454192,
+                0.2059992980957031
+              ],
+              "hit": 0.5514186024665833
+            }
+          },
+          "yard": {
+            "receiver": {
+              "closed": true,
+              "donorMounted": false,
+              "bufferEnabled": true,
+              "bufferSolid": true,
+              "authority": false
+            },
+            "grant": false
+          },
+          "station": "m02.jade-west-return.bank",
+          "board": "false",
+          "jade": false,
+          "player": "true",
+          "feet": "true"
+        },
+        "errors": [],
+        "faults": [],
+        "oldAtBoot": [
+          "37aa00d2f74d90aa7a1d81a20e83a9d2e52a389a06d9324577b3edc74ad2bbfd",
+          "89a53a9680b7b3cf8ee4a2ab1289b0bc869811b4422b4910e933152b702b7787",
+          "d1aa51b65c959c4ed24259295c7260834208811a624fb6ba9433e2590cedcbc8",
+          "953b565e1c0ad46cfcf7ade294dea47e02df1459fc3bd8654e0f129cdf0ab799",
+          "f748698561388c6e4f4f0a564a899be883bbbb8a3b766ecba16a0d40106d1651",
+          "3bee476e5edbb970b20ede0bda32400bcdf3d3a561a7e9dc28ca913f9acb6b34",
+          "f75dc6afbd4c05e73cd71bce9611b38b15238a106268c283bd33098280014bce",
+          "e0017c99bcd647b0dc017b1a097d60528d05b0eab675762a2cdec586f74474aa"
+        ],
+        "oldAfter": [
+          "37aa00d2f74d90aa7a1d81a20e83a9d2e52a389a06d9324577b3edc74ad2bbfd",
+          "89a53a9680b7b3cf8ee4a2ab1289b0bc869811b4422b4910e933152b702b7787",
+          "d1aa51b65c959c4ed24259295c7260834208811a624fb6ba9433e2590cedcbc8",
+          "953b565e1c0ad46cfcf7ade294dea47e02df1459fc3bd8654e0f129cdf0ab799",
+          "f748698561388c6e4f4f0a564a899be883bbbb8a3b766ecba16a0d40106d1651",
+          "3bee476e5edbb970b20ede0bda32400bcdf3d3a561a7e9dc28ca913f9acb6b34",
+          "f75dc6afbd4c05e73cd71bce9611b38b15238a106268c283bd33098280014bce",
+          "e0017c99bcd647b0dc017b1a097d60528d05b0eab675762a2cdec586f74474aa"
+        ],
+        "copyPosition": {
+          "region": "windstars.base.site.meadow",
+          "layer": "L0",
+          "xyz": [
+            0,
+            0.05799999999999983,
+            0
+          ],
+          "yaw": 0
+        },
+        "image": {
+          "name": "survey-a-1.png",
+          "bytes": 459928,
+          "sha256": "f6c132dd8388b1c08a4c39f09a5d7037725732d7010f4f89f9b2eeb43574f076"
+        },
+        "inputs": [],
+        "frame": {
+          "draw": 5541,
+          "tri": 2953613,
+          "quality": 0,
+          "position": [
+            -0.00008380952931474894,
+            18.29824317932129,
+            114.99956512451172
+          ],
+          "camera": [
+            -0.00007939890201669189,
+            20.47531652169868,
+            121.20830541465916
+          ],
+          "quaternion": [
+            -0.05746832034166356,
+            0,
+            0,
+            0.9983473304201839
+          ],
+          "viewport": [
+            653,
+            361
+          ],
+          "counts": {
+            "main": {
+              "calls": 5541,
+              "tri": 2953613
+            }
+          },
+          "groups": {
+            "main/mesh": {
+              "calls": 5179,
+              "tri": 652244
+            },
+            "main/other-instance": {
+              "calls": 157,
+              "tri": 719774
+            },
+            "main/scenery": {
+              "calls": 67,
+              "tri": 450294
+            },
+            "main/terrain": {
+              "calls": 60,
+              "tri": 73368
+            },
+            "main/sprite": {
+              "calls": 34,
+              "tri": 68
+            },
+            "main/sealed": {
+              "calls": 15,
+              "tri": 626532
+            },
+            "main/lod": {
+              "calls": 12,
+              "tri": 66804
+            },
+            "main/undergrowth": {
+              "calls": 5,
+              "tri": 9844
+            },
+            "main/meadow": {
+              "calls": 5,
+              "tri": 16281
+            },
+            "main/other": {
+              "calls": 5,
+              "tri": 0
+            },
+            "main/actor": {
+              "calls": 2,
+              "tri": 338404
+            }
+          },
+          "lab": {
+            "main/m02.ridge-tide.exchange.physical-lab / MeshLambertMaterial / BoxGeometry": {
+              "calls": 3460,
+              "tri": 41520
+            },
+            "main/m02.ridge-tide / MeshLambertMaterial / BoxGeometry": {
+              "calls": 399,
+              "tri": 121404
+            },
+            "main/m02.ridge-tide.switch / MeshLambertMaterial / BoxGeometry": {
+              "calls": 331,
+              "tri": 3972
+            }
+          },
+          "cc0Cells": 1277,
+          "cc0Visible": 197,
+          "cc0Instances": 5500,
+          "checks": {
+            "total": 66225,
+            "i": 66225,
+            "enabled": 66220,
+            "sensors": 0,
+            "staticCount": 64796,
+            "bodies": 1414,
+            "buffers": [
+              {
+                "handle": 3.968132438845e-312,
+                "position": [
+                  -32.56130599975586,
+                  -24.41546058654785,
+                  -175.32733154296875
+                ],
+                "half": [
+                  0.1599999964237213,
+                  1.600000023841858,
+                  2.049999952316284
+                ],
+                "active": true
+              },
+              {
+                "handle": 3.96813243885e-312,
+                "position": [
+                  -92.94154357910156,
+                  -28.701692581176758,
+                  117.0313491821289
+                ],
+                "half": [
+                  0.1599999964237213,
+                  1.600000023841858,
+                  2.049999952316284
+                ],
+                "active": true
+              }
+            ],
+            "capsule": true,
+            "chunks": [
+              "-1,2",
+              "-1,3",
+              "-1,4",
+              "-2,2",
+              "-2,3",
+              "-2,4",
+              "0,2",
+              "0,3",
+              "0,4"
+            ],
+            "blockers": 1045,
+            "handles": "89273f8e535a49ae8381ec1adf2bbe78acb202204c9c89d765c52b98a02d28e6",
+            "statics": "722eebe1904ca9472a51bae71d1a8b5dfb8d43c482e91bf9e14ed50674eb526b",
+            "blockerHash": "c25c588064a2b713cc016caea31b0999a12076163740a809a599e9e5795d4993",
+            "probeHash": "ec1b57941405de4ffe306275e8335c6c17449881ad35a41d51725f8b29b61c11"
+          }
+        }
+      },
+      "after": {
+        "entry": "points-a/meadow/0",
+        "seedPosition": null,
+        "prefs": {
+          "quality": 0,
+          "adaptive": false,
+          "volume": 0,
+          "fps": 0,
+          "shake": false,
+          "blur": false,
+          "flash": false
+        },
+        "clock": {
+          "hour": 10.35,
+          "elapsed": 0,
+          "seed": 73491,
+          "mode": 0,
+          "wet": 0,
+          "snow": 0,
+          "flow": false
+        },
+        "bootMs": 68192,
+        "boot": {
+          "ready": "1",
+          "gpu": "ANGLE (AMD, AMD Radeon RX 7700S (0x00007480) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "res": [
+            653,
+            361
+          ],
+          "sealed": {
+            "metres": 1040.450733282509,
+            "regions": 10,
+            "parts": 52211,
+            "endBuffers": 2,
+            "routable": false,
+            "owners": 3,
+            "scope": "PHYSICAL INSTALLATION ONLY"
+          },
+          "owners": [
+            "m02.silver-foothills",
+            "m02.jade-mirror.intertie.passage",
+            "m02.ridge-tide"
+          ],
+          "shaft": {
+            "id": "m02.ridge-tide.loaded",
+            "noPublicRouting": true,
+            "port": "m02.ridge-link.run.end",
+            "cap": {
+              "id": "m02.ridge-link.saddle.limit",
+              "contact": [
+                0.20599928319454192,
+                0.2059992980957031
+              ],
+              "hit": 0.5514186024665833
+            }
+          },
+          "yard": {
+            "receiver": {
+              "closed": true,
+              "donorMounted": false,
+              "bufferEnabled": true,
+              "bufferSolid": true,
+              "authority": false
+            },
+            "grant": false,
+            "deck": [
+              -62.4743463247186,
+              31.23189663921701,
+              -200.97354556593015
+            ],
+            "player": [
+              0,
+              18.298239364624024,
+              115
+            ],
+            "grounded": false
+          },
+          "station": "m02.jade-west-return.bank",
+          "board": "false",
+          "jade": false,
+          "player": "true",
+          "feet": "true"
+        },
+        "errors": [],
+        "faults": [],
+        "oldAtBoot": [
+          "37aa00d2f74d90aa7a1d81a20e83a9d2e52a389a06d9324577b3edc74ad2bbfd",
+          "89a53a9680b7b3cf8ee4a2ab1289b0bc869811b4422b4910e933152b702b7787",
+          "d1aa51b65c959c4ed24259295c7260834208811a624fb6ba9433e2590cedcbc8",
+          "953b565e1c0ad46cfcf7ade294dea47e02df1459fc3bd8654e0f129cdf0ab799",
+          "f748698561388c6e4f4f0a564a899be883bbbb8a3b766ecba16a0d40106d1651",
+          "3bee476e5edbb970b20ede0bda32400bcdf3d3a561a7e9dc28ca913f9acb6b34",
+          "f75dc6afbd4c05e73cd71bce9611b38b15238a106268c283bd33098280014bce",
+          "e0017c99bcd647b0dc017b1a097d60528d05b0eab675762a2cdec586f74474aa"
+        ],
+        "oldAfter": [
+          "37aa00d2f74d90aa7a1d81a20e83a9d2e52a389a06d9324577b3edc74ad2bbfd",
+          "89a53a9680b7b3cf8ee4a2ab1289b0bc869811b4422b4910e933152b702b7787",
+          "d1aa51b65c959c4ed24259295c7260834208811a624fb6ba9433e2590cedcbc8",
+          "953b565e1c0ad46cfcf7ade294dea47e02df1459fc3bd8654e0f129cdf0ab799",
+          "f748698561388c6e4f4f0a564a899be883bbbb8a3b766ecba16a0d40106d1651",
+          "3bee476e5edbb970b20ede0bda32400bcdf3d3a561a7e9dc28ca913f9acb6b34",
+          "f75dc6afbd4c05e73cd71bce9611b38b15238a106268c283bd33098280014bce",
+          "e0017c99bcd647b0dc017b1a097d60528d05b0eab675762a2cdec586f74474aa"
+        ],
+        "copyPosition": {
+          "region": "windstars.base.site.meadow",
+          "layer": "L0",
+          "xyz": [
+            0,
+            0.05799999999999983,
+            0
+          ],
+          "yaw": 0
+        },
+        "image": {
+          "name": "points-b-1.png",
+          "bytes": 459429,
+          "sha256": "6b078d4e883d2acb2161fec746e5aca0005e39a0a5616022d0bdd9bd54b2319e"
+        },
+        "inputs": [],
+        "frame": {
+          "draw": 4317,
+          "tri": 2660553,
+          "quality": 0,
+          "position": [
+            -0.00008380952931474894,
+            18.29824317932129,
+            114.99956512451172
+          ],
+          "camera": [
+            -0.00007939890201669189,
+            20.47531652169868,
+            121.20830541465916
+          ],
+          "quaternion": [
+            -0.05746832034166356,
+            0,
+            0,
+            0.9983473304201839
+          ],
+          "viewport": [
+            653,
+            361
+          ],
+          "counts": {
+            "main": {
+              "calls": 4317,
+              "tri": 2660553
+            }
+          },
+          "groups": {
+            "main/mesh": {
+              "calls": 3997,
+              "tri": 638060
+            },
+            "main/other-instance": {
+              "calls": 166,
+              "tri": 733958
+            },
+            "main/terrain": {
+              "calls": 60,
+              "tri": 73368
+            },
+            "main/sprite": {
+              "calls": 34,
+              "tri": 68
+            },
+            "main/scenery": {
+              "calls": 16,
+              "tri": 295138
+            },
+            "main/sealed": {
+              "calls": 15,
+              "tri": 488628
+            },
+            "main/lod": {
+              "calls": 12,
+              "tri": 66804
+            },
+            "main/undergrowth": {
+              "calls": 5,
+              "tri": 9844
+            },
+            "main/meadow": {
+              "calls": 5,
+              "tri": 16281
+            },
+            "main/other": {
+              "calls": 5,
+              "tri": 0
+            },
+            "main/actor": {
+              "calls": 2,
+              "tri": 338404
+            }
+          },
+          "lab": {
+            "main/m02.ridge-tide.exchange.physical-lab / MeshLambertMaterial / BoxGeometry": {
+              "calls": 2614,
+              "tri": 41520
+            },
+            "main/m02.ridge-tide / MeshLambertMaterial / BoxGeometry": {
+              "calls": 399,
+              "tri": 121404
+            },
+            "main/m02.ridge-tide.switch / MeshLambertMaterial / BoxGeometry": {
+              "calls": 4,
+              "tri": 3972
+            }
+          },
+          "cc0Cells": 1277,
+          "cc0Visible": 197,
+          "cc0Instances": 5500,
+          "visibility": [
+            {
+              "pass": "main",
+              "base": 347,
+              "needed": 222,
+              "submitted": 222,
+              "missing": 0,
+              "unexpected": 0,
+              "expectedForge": 40719,
+              "actualForge": 40719,
+              "badForgeWords": 0,
+              "ok": true
+            }
+          ],
+          "points": {
+            "t": 0.4,
+            "quality": 0,
+            "aligned": [
+              {
+                "id": "m02.ridge-tide.switch",
+                "rows": 330,
+                "packed": true,
+                "batches": 3,
+                "checked": 330
+              },
+              {
+                "id": "m02.ridge-tide.exchange.points.west",
+                "rows": 426,
+                "packed": true,
+                "batches": 3,
+                "checked": 426
+              },
+              {
+                "id": "m02.ridge-tide.exchange.points.east",
+                "rows": 426,
+                "packed": true,
+                "batches": 3,
+                "checked": 426
+              }
+            ],
+            "originalForge": 52211,
+            "repeated": {
+              "calls": 4317,
+              "tri": 2660553
+            },
+            "unpooled": {
+              "calls": 5541,
+              "tri": 2953613
+            },
+            "actualVsRepeat": {
+              "pixels": 235733,
+              "different": 0,
+              "over8": 0,
+              "max": 0,
+              "mae": 0
+            },
+            "actualVsUnpooled": {
+              "pixels": 235733,
+              "different": 0,
+              "over8": 0,
+              "max": 0,
+              "mae": 0
+            },
+            "repeatVsUnpooled": {
+              "pixels": 235733,
+              "different": 0,
+              "over8": 0,
+              "max": 0,
+              "mae": 0
+            }
+          },
+          "checks": {
+            "total": 66225,
+            "i": 66225,
+            "enabled": 66220,
+            "sensors": 0,
+            "staticCount": 64796,
+            "bodies": 1414,
+            "buffers": [
+              {
+                "handle": 3.968132438845e-312,
+                "position": [
+                  -32.56130599975586,
+                  -24.41546058654785,
+                  -175.32733154296875
+                ],
+                "half": [
+                  0.1599999964237213,
+                  1.600000023841858,
+                  2.049999952316284
+                ],
+                "active": true
+              },
+              {
+                "handle": 3.96813243885e-312,
+                "position": [
+                  -92.94154357910156,
+                  -28.701692581176758,
+                  117.0313491821289
+                ],
+                "half": [
+                  0.1599999964237213,
+                  1.600000023841858,
+                  2.049999952316284
+                ],
+                "active": true
+              }
+            ],
+            "capsule": true,
+            "chunks": [
+              "-1,2",
+              "-1,3",
+              "-1,4",
+              "-2,2",
+              "-2,3",
+              "-2,4",
+              "0,2",
+              "0,3",
+              "0,4"
+            ],
+            "blockers": 1045,
+            "handles": "89273f8e535a49ae8381ec1adf2bbe78acb202204c9c89d765c52b98a02d28e6",
+            "statics": "722eebe1904ca9472a51bae71d1a8b5dfb8d43c482e91bf9e14ed50674eb526b",
+            "blockerHash": "c25c588064a2b713cc016caea31b0999a12076163740a809a599e9e5795d4993",
+            "probeHash": "ec1b57941405de4ffe306275e8335c6c17449881ad35a41d51725f8b29b61c11"
+          }
+        }
+      },
+      "samePNG": false,
+      "sameChecks": true
+    },
+    {
+      "before": {
+        "entry": "survey-off/yard/0",
+        "seedPosition": {
+          "region": "windstars.base.site.meadow",
+          "layer": "L+1",
+          "xyz": [
+            -62.4743463247186,
+            12.967214064154863,
+            -315.9735455659302
+          ],
+          "yaw": 0
+        },
+        "prefs": {
+          "quality": 0,
+          "adaptive": false,
+          "volume": 0,
+          "fps": 0,
+          "shake": false,
+          "blur": false,
+          "flash": false
+        },
+        "clock": {
+          "hour": 10.35,
+          "elapsed": 0,
+          "seed": 73491,
+          "mode": 0,
+          "wet": 0,
+          "snow": 0,
+          "flow": false
+        },
+        "bootMs": 94950,
+        "boot": {
+          "ready": "1",
+          "gpu": "ANGLE (AMD, AMD Radeon RX 7700S (0x00007480) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "res": [
+            653,
+            361
+          ],
+          "sealed": {
+            "metres": 1040.450733282509,
+            "regions": 10,
+            "parts": 52211,
+            "endBuffers": 2,
+            "routable": false,
+            "owners": 3,
+            "scope": "PHYSICAL INSTALLATION ONLY"
+          },
+          "owners": [
+            "m02.silver-foothills",
+            "m02.jade-mirror.intertie.passage",
+            "m02.ridge-tide"
+          ],
+          "shaft": {
+            "id": "m02.ridge-tide.loaded",
+            "noPublicRouting": true,
+            "port": "m02.ridge-link.run.end",
+            "cap": {
+              "id": "m02.ridge-link.saddle.limit",
+              "contact": [
+                0.20599928319454192,
+                0.2059992980957031
+              ],
+              "hit": 0.5514186024665833
+            }
+          },
+          "yard": {
+            "receiver": {
+              "closed": true,
+              "donorMounted": false,
+              "bufferEnabled": true,
+              "bufferSolid": true,
+              "authority": false
+            },
+            "grant": false,
+            "deck": [
+              -62.4743463247186,
+              31.23189663921701,
+              -200.97354556593015
+            ],
+            "player": [
+              -62.47434616088867,
+              31.244000091552735,
+              -200.97354125976562
+            ],
+            "grounded": true
+          },
+          "station": "m02.jade-west-return.bank",
+          "board": "false",
+          "jade": false,
+          "player": "true",
+          "feet": "true"
+        },
+        "errors": [],
+        "faults": [],
+        "oldAtBoot": [
+          "c64ae69d60628d943c991247f6f513e050419756c9abcebb6309933e3f856ed0",
+          "89a53a9680b7b3cf8ee4a2ab1289b0bc869811b4422b4910e933152b702b7787",
+          "d1aa51b65c959c4ed24259295c7260834208811a624fb6ba9433e2590cedcbc8",
+          "e155c1755db2f404645ad87b36333be21b881a41881f5c93074c16b82745bee8",
+          "4d62d23cf0d5c951fb454365a6213bac3982822fb0b8ebe252b0f7b8daf364eb",
+          "1fc9ba6ee0ef38ec82be9d6ccb9873e6bdff6757ea226e32c5473e035a10cbaa",
+          "e6cc4744f6cf096b3a87f3385b8248ca04ff16754a2bd75fad9b279c402c0f40",
+          "76ae274bacc40961b6e4b7fcd5ceff778ef130417045dd9f4b3a36015bf252b3"
+        ],
+        "oldAfter": [
+          "c64ae69d60628d943c991247f6f513e050419756c9abcebb6309933e3f856ed0",
+          "89a53a9680b7b3cf8ee4a2ab1289b0bc869811b4422b4910e933152b702b7787",
+          "d1aa51b65c959c4ed24259295c7260834208811a624fb6ba9433e2590cedcbc8",
+          "e155c1755db2f404645ad87b36333be21b881a41881f5c93074c16b82745bee8",
+          "4d62d23cf0d5c951fb454365a6213bac3982822fb0b8ebe252b0f7b8daf364eb",
+          "1fc9ba6ee0ef38ec82be9d6ccb9873e6bdff6757ea226e32c5473e035a10cbaa",
+          "e6cc4744f6cf096b3a87f3385b8248ca04ff16754a2bd75fad9b279c402c0f40",
+          "76ae274bacc40961b6e4b7fcd5ceff778ef130417045dd9f4b3a36015bf252b3"
+        ],
+        "copyPosition": {
+          "region": "windstars.base.site.meadow",
+          "layer": "L+1",
+          "xyz": [
+            -62.4743463247186,
+            13.010213835273028,
+            -315.9735455659302
+          ],
+          "yaw": 0
+        },
+        "image": {
+          "name": "survey-b-1.png",
+          "bytes": 350964,
+          "sha256": "29ffcaa10f0b11eb259d723347cd2096db9e2b5a21eaef499d63ce97f37b734d"
+        },
+        "inputs": [],
+        "frame": {
+          "draw": 1844,
+          "tri": 1332967,
+          "quality": 0,
+          "position": [
+            -62.47434616088867,
+            31.24023880004883,
+            -200.97354125976562
+          ],
+          "camera": [
+            -62.47434616088867,
+            33.41730642038032,
+            -194.7648238578018
+          ],
+          "quaternion": [
+            -0.057468320341663694,
+            0,
+            0,
+            0.9983473304201839
+          ],
+          "viewport": [
+            653,
+            361
+          ],
+          "counts": {
+            "main": {
+              "calls": 1844,
+              "tri": 1332967
+            }
+          },
+          "groups": {
+            "main/mesh": {
+              "calls": 1760,
+              "tri": 79768
+            },
+            "main/scenery": {
+              "calls": 26,
+              "tri": 120138
+            },
+            "main/sealed": {
+              "calls": 14,
+              "tri": 626508
+            },
+            "main/other-instance": {
+              "calls": 12,
+              "tri": 122814
+            },
+            "main/sprite": {
+              "calls": 10,
+              "tri": 20
+            },
+            "main/terrain": {
+              "calls": 6,
+              "tri": 17910
+            },
+            "main/undergrowth": {
+              "calls": 5,
+              "tri": 8952
+            },
+            "main/meadow": {
+              "calls": 5,
+              "tri": 18453
+            },
+            "main/other": {
+              "calls": 4,
+              "tri": 0
+            },
+            "main/actor": {
+              "calls": 2,
+              "tri": 338404
+            }
+          },
+          "lab": {
+            "main/m02.ridge-tide.exchange.physical-lab / MeshLambertMaterial / BoxGeometry": {
+              "calls": 1732,
+              "tri": 20784
+            },
+            "main/m02.ridge-tide / MeshLambertMaterial / BoxGeometry": {
+              "calls": 11,
+              "tri": 76440
+            }
+          },
+          "cc0Cells": 1277,
+          "cc0Visible": 161,
+          "cc0Instances": 5500,
+          "checks": {
+            "total": 66220,
+            "i": 66220,
+            "enabled": 66215,
+            "sensors": 0,
+            "staticCount": 64791,
+            "bodies": 1414,
+            "buffers": [
+              {
+                "handle": 3.968132438845e-312,
+                "position": [
+                  -32.56130599975586,
+                  -24.41546058654785,
+                  -175.32733154296875
+                ],
+                "half": [
+                  0.1599999964237213,
+                  1.600000023841858,
+                  2.049999952316284
+                ],
+                "active": true
+              },
+              {
+                "handle": 3.96813243885e-312,
+                "position": [
+                  -92.94154357910156,
+                  -28.701692581176758,
+                  117.0313491821289
+                ],
+                "half": [
+                  0.1599999964237213,
+                  1.600000023841858,
+                  2.049999952316284
+                ],
+                "active": true
+              }
+            ],
+            "capsule": true,
+            "chunks": [
+              "-1,-6",
+              "-1,-7",
+              "-1,-8",
+              "-2,-6",
+              "-2,-7",
+              "-2,-8",
+              "-3,-6",
+              "-3,-7",
+              "-3,-8"
+            ],
+            "blockers": 1045,
+            "handles": "01d2b3e0980842f1e40d363806c38e34d66f3e9d913d81765a2209cf8fcc0d09",
+            "statics": "fe20c20a33b6118c5b921fb53d7987fec8379682d851a9f1f5dd70789022e0b1",
+            "blockerHash": "c25c588064a2b713cc016caea31b0999a12076163740a809a599e9e5795d4993",
+            "probeHash": "c443762d8f08033ed1c7495b30d254c44dff9e911fd3d691e7f12fd7a1c36222"
+          }
+        }
+      },
+      "after": {
+        "entry": "points-a/yard/0",
+        "seedPosition": {
+          "region": "windstars.base.site.meadow",
+          "layer": "L+1",
+          "xyz": [
+            -62.4743463247186,
+            12.967214064154863,
+            -315.9735455659302
+          ],
+          "yaw": 0
+        },
+        "prefs": {
+          "quality": 0,
+          "adaptive": false,
+          "volume": 0,
+          "fps": 0,
+          "shake": false,
+          "blur": false,
+          "flash": false
+        },
+        "clock": {
+          "hour": 10.35,
+          "elapsed": 0,
+          "seed": 73491,
+          "mode": 0,
+          "wet": 0,
+          "snow": 0,
+          "flow": false
+        },
+        "bootMs": 64459,
+        "boot": {
+          "ready": "1",
+          "gpu": "ANGLE (AMD, AMD Radeon RX 7700S (0x00007480) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "res": [
+            653,
+            361
+          ],
+          "sealed": {
+            "metres": 1040.450733282509,
+            "regions": 10,
+            "parts": 52211,
+            "endBuffers": 2,
+            "routable": false,
+            "owners": 3,
+            "scope": "PHYSICAL INSTALLATION ONLY"
+          },
+          "owners": [
+            "m02.silver-foothills",
+            "m02.jade-mirror.intertie.passage",
+            "m02.ridge-tide"
+          ],
+          "shaft": {
+            "id": "m02.ridge-tide.loaded",
+            "noPublicRouting": true,
+            "port": "m02.ridge-link.run.end",
+            "cap": {
+              "id": "m02.ridge-link.saddle.limit",
+              "contact": [
+                0.20599928319454192,
+                0.2059992980957031
+              ],
+              "hit": 0.5514186024665833
+            }
+          },
+          "yard": {
+            "receiver": {
+              "closed": true,
+              "donorMounted": false,
+              "bufferEnabled": true,
+              "bufferSolid": true,
+              "authority": false
+            },
+            "grant": false,
+            "deck": [
+              -62.4743463247186,
+              31.23189663921701,
+              -200.97354556593015
+            ],
+            "player": [
+              -62.47434616088867,
+              31.244000091552735,
+              -200.97354125976562
+            ],
+            "grounded": true
+          },
+          "station": "m02.jade-west-return.bank",
+          "board": "false",
+          "jade": false,
+          "player": "true",
+          "feet": "true"
+        },
+        "errors": [],
+        "faults": [],
+        "oldAtBoot": [
+          "c64ae69d60628d943c991247f6f513e050419756c9abcebb6309933e3f856ed0",
+          "89a53a9680b7b3cf8ee4a2ab1289b0bc869811b4422b4910e933152b702b7787",
+          "d1aa51b65c959c4ed24259295c7260834208811a624fb6ba9433e2590cedcbc8",
+          "e155c1755db2f404645ad87b36333be21b881a41881f5c93074c16b82745bee8",
+          "4d62d23cf0d5c951fb454365a6213bac3982822fb0b8ebe252b0f7b8daf364eb",
+          "1fc9ba6ee0ef38ec82be9d6ccb9873e6bdff6757ea226e32c5473e035a10cbaa",
+          "e6cc4744f6cf096b3a87f3385b8248ca04ff16754a2bd75fad9b279c402c0f40",
+          "76ae274bacc40961b6e4b7fcd5ceff778ef130417045dd9f4b3a36015bf252b3"
+        ],
+        "oldAfter": [
+          "c64ae69d60628d943c991247f6f513e050419756c9abcebb6309933e3f856ed0",
+          "89a53a9680b7b3cf8ee4a2ab1289b0bc869811b4422b4910e933152b702b7787",
+          "d1aa51b65c959c4ed24259295c7260834208811a624fb6ba9433e2590cedcbc8",
+          "e155c1755db2f404645ad87b36333be21b881a41881f5c93074c16b82745bee8",
+          "4d62d23cf0d5c951fb454365a6213bac3982822fb0b8ebe252b0f7b8daf364eb",
+          "1fc9ba6ee0ef38ec82be9d6ccb9873e6bdff6757ea226e32c5473e035a10cbaa",
+          "e6cc4744f6cf096b3a87f3385b8248ca04ff16754a2bd75fad9b279c402c0f40",
+          "76ae274bacc40961b6e4b7fcd5ceff778ef130417045dd9f4b3a36015bf252b3"
+        ],
+        "copyPosition": {
+          "region": "windstars.base.site.meadow",
+          "layer": "L+1",
+          "xyz": [
+            -62.4743463247186,
+            13.010213835273028,
+            -315.9735455659302
+          ],
+          "yaw": 0
+        },
+        "image": {
+          "name": "points-b-2.png",
+          "bytes": 350964,
+          "sha256": "29ffcaa10f0b11eb259d723347cd2096db9e2b5a21eaef499d63ce97f37b734d"
+        },
+        "inputs": [],
+        "frame": {
+          "draw": 1392,
+          "tri": 633462,
+          "quality": 0,
+          "position": [
+            -62.47434616088867,
+            31.24023880004883,
+            -200.97354125976562
+          ],
+          "camera": [
+            -62.47434616088867,
+            33.41730642038032,
+            -194.7648238578018
+          ],
+          "quaternion": [
+            -0.057468320341663694,
+            0,
+            0,
+            0.9983473304201839
+          ],
+          "viewport": [
+            653,
+            361
+          ],
+          "counts": {
+            "main": {
+              "calls": 1392,
+              "tri": 633462
+            }
+          },
+          "groups": {
+            "main/mesh": {
+              "calls": 1334,
+              "tri": 74656
+            },
+            "main/other-instance": {
+              "calls": 15,
+              "tri": 127926
+            },
+            "main/scenery": {
+              "calls": 11,
+              "tri": 47141
+            },
+            "main/sprite": {
+              "calls": 10,
+              "tri": 20
+            },
+            "main/terrain": {
+              "calls": 6,
+              "tri": 17910
+            },
+            "main/undergrowth": {
+              "calls": 5,
+              "tri": 8952
+            },
+            "main/meadow": {
+              "calls": 5,
+              "tri": 18453
+            },
+            "main/other": {
+              "calls": 4,
+              "tri": 0
+            },
+            "main/actor": {
+              "calls": 2,
+              "tri": 338404
+            }
+          },
+          "lab": {
+            "main/m02.ridge-tide.exchange.physical-lab / MeshLambertMaterial / BoxGeometry": {
+              "calls": 1309,
+              "tri": 20784
+            },
+            "main/m02.ridge-tide / MeshLambertMaterial / BoxGeometry": {
+              "calls": 11,
+              "tri": 76440
+            }
+          },
+          "cc0Cells": 1277,
+          "cc0Visible": 161,
+          "cc0Instances": 5500,
+          "visibility": [
+            {
+              "pass": "main",
+              "base": 103,
+              "needed": 36,
+              "submitted": 37,
+              "missing": 0,
+              "unexpected": 0,
+              "expectedForge": 0,
+              "actualForge": 0,
+              "badForgeWords": 0,
+              "ok": true
+            }
+          ],
+          "points": {
+            "t": 0.4,
+            "quality": 0,
+            "aligned": [
+              {
+                "id": "m02.ridge-tide.switch",
+                "rows": 330,
+                "packed": true,
+                "batches": 3,
+                "checked": 330
+              },
+              {
+                "id": "m02.ridge-tide.exchange.points.west",
+                "rows": 426,
+                "packed": true,
+                "batches": 3,
+                "checked": 426
+              },
+              {
+                "id": "m02.ridge-tide.exchange.points.east",
+                "rows": 426,
+                "packed": true,
+                "batches": 3,
+                "checked": 426
+              }
+            ],
+            "originalForge": 52211,
+            "repeated": {
+              "calls": 1392,
+              "tri": 633462
+            },
+            "unpooled": {
+              "calls": 1844,
+              "tri": 1332967
+            },
+            "actualVsRepeat": {
+              "pixels": 235733,
+              "different": 0,
+              "over8": 0,
+              "max": 0,
+              "mae": 0
+            },
+            "actualVsUnpooled": {
+              "pixels": 235733,
+              "different": 0,
+              "over8": 0,
+              "max": 0,
+              "mae": 0
+            },
+            "repeatVsUnpooled": {
+              "pixels": 235733,
+              "different": 0,
+              "over8": 0,
+              "max": 0,
+              "mae": 0
+            }
+          },
+          "checks": {
+            "total": 66220,
+            "i": 66220,
+            "enabled": 66215,
+            "sensors": 0,
+            "staticCount": 64791,
+            "bodies": 1414,
+            "buffers": [
+              {
+                "handle": 3.968132438845e-312,
+                "position": [
+                  -32.56130599975586,
+                  -24.41546058654785,
+                  -175.32733154296875
+                ],
+                "half": [
+                  0.1599999964237213,
+                  1.600000023841858,
+                  2.049999952316284
+                ],
+                "active": true
+              },
+              {
+                "handle": 3.96813243885e-312,
+                "position": [
+                  -92.94154357910156,
+                  -28.701692581176758,
+                  117.0313491821289
+                ],
+                "half": [
+                  0.1599999964237213,
+                  1.600000023841858,
+                  2.049999952316284
+                ],
+                "active": true
+              }
+            ],
+            "capsule": true,
+            "chunks": [
+              "-1,-6",
+              "-1,-7",
+              "-1,-8",
+              "-2,-6",
+              "-2,-7",
+              "-2,-8",
+              "-3,-6",
+              "-3,-7",
+              "-3,-8"
+            ],
+            "blockers": 1045,
+            "handles": "01d2b3e0980842f1e40d363806c38e34d66f3e9d913d81765a2209cf8fcc0d09",
+            "statics": "fe20c20a33b6118c5b921fb53d7987fec8379682d851a9f1f5dd70789022e0b1",
+            "blockerHash": "c25c588064a2b713cc016caea31b0999a12076163740a809a599e9e5795d4993",
+            "probeHash": "c443762d8f08033ed1c7495b30d254c44dff9e911fd3d691e7f12fd7a1c36222"
+          }
+        }
+      },
+      "samePNG": true,
+      "sameChecks": true
+    },
+    {
+      "before": {
+        "entry": "survey-off/tide/0",
+        "seedPosition": {
+          "region": "windstars.base.network.tide-hall",
+          "layer": "L-2",
+          "xyz": [
+            15.97999999998693,
+            0.4290000000000015,
+            0.7599999999999909
+          ],
+          "yaw": 0
+        },
+        "prefs": {
+          "quality": 0,
+          "adaptive": false,
+          "volume": 0,
+          "fps": 0,
+          "shake": false,
+          "blur": false,
+          "flash": false
+        },
+        "clock": {
+          "hour": 10.35,
+          "elapsed": 0,
+          "seed": 73491,
+          "mode": 0,
+          "wet": 0,
+          "snow": 0,
+          "flow": false
+        },
+        "bootMs": 64896,
+        "boot": {
+          "ready": "1",
+          "gpu": "ANGLE (AMD, AMD Radeon RX 7700S (0x00007480) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "res": [
+            653,
+            361
+          ],
+          "sealed": {
+            "metres": 1040.450733282509,
+            "regions": 10,
+            "parts": 52211,
+            "endBuffers": 2,
+            "routable": false,
+            "owners": 3,
+            "scope": "PHYSICAL INSTALLATION ONLY"
+          },
+          "owners": [
+            "m02.silver-foothills",
+            "m02.jade-mirror.intertie.passage",
+            "m02.ridge-tide"
+          ],
+          "shaft": {
+            "id": "m02.ridge-tide.loaded",
+            "noPublicRouting": true,
+            "port": "m02.ridge-link.run.end",
+            "cap": {
+              "id": "m02.ridge-link.saddle.limit",
+              "contact": [
+                0.20599928319454192,
+                0.2059992980957031
+              ],
+              "hit": 0.5514186024665833
+            }
+          },
+          "yard": {
+            "receiver": {
+              "closed": true,
+              "donorMounted": false,
+              "bufferEnabled": true,
+              "bufferSolid": true,
+              "authority": false
+            },
+            "grant": false,
+            "deck": [
+              -62.4743463247186,
+              31.23189663921701,
+              -200.97354556593015
+            ],
+            "player": [
+              -90.0199966430664,
+              -25.574000701904296,
+              -198.24000549316406
+            ],
+            "grounded": false
+          },
+          "station": "m02.tide-ledge.b",
+          "board": "true",
+          "jade": false,
+          "player": "true",
+          "feet": "true"
+        },
+        "errors": [],
+        "faults": [],
+        "oldAtBoot": [
+          "2d47b7df58a8da21c3d312e69b5e324da50148d45b75805af7bc514b16da84de",
+          "89a53a9680b7b3cf8ee4a2ab1289b0bc869811b4422b4910e933152b702b7787",
+          "d1aa51b65c959c4ed24259295c7260834208811a624fb6ba9433e2590cedcbc8",
+          "4684a1104f99cc22c3b8d87650e96270752eed1a6337dd8d7810788ce0fb5320",
+          "d7190408ea134620865fdcfe4091f60f6f67810fde30904d267bcdd47af49199",
+          "18981c91ae265ac9f5d5c1b29c16c9585f3511e1a53512458882daf3fb3d62bb",
+          "744b60b46e643092989bce7a685dcbe11eb1112b8d0878a9a13dbfbbb09e1d2a",
+          "612c66adfe2e2fe1d85f12b9c835f8c1742d988f263081321d961bd0668282e7"
+        ],
+        "oldAfter": [
+          "2d47b7df58a8da21c3d312e69b5e324da50148d45b75805af7bc514b16da84de",
+          "89a53a9680b7b3cf8ee4a2ab1289b0bc869811b4422b4910e933152b702b7787",
+          "d1aa51b65c959c4ed24259295c7260834208811a624fb6ba9433e2590cedcbc8",
+          "4684a1104f99cc22c3b8d87650e96270752eed1a6337dd8d7810788ce0fb5320",
+          "d7190408ea134620865fdcfe4091f60f6f67810fde30904d267bcdd47af49199",
+          "18981c91ae265ac9f5d5c1b29c16c9585f3511e1a53512458882daf3fb3d62bb",
+          "744b60b46e643092989bce7a685dcbe11eb1112b8d0878a9a13dbfbbb09e1d2a",
+          "612c66adfe2e2fe1d85f12b9c835f8c1742d988f263081321d961bd0668282e7"
+        ],
+        "copyPosition": {
+          "region": "windstars.base.network.tide-hall",
+          "layer": "L-2",
+          "xyz": [
+            15.97999999998693,
+            0.4719998307228117,
+            0.7599999999999909
+          ],
+          "yaw": 0
+        },
+        "image": {
+          "name": "survey-b-2.png",
+          "bytes": 317842,
+          "sha256": "07a27e1ec69e1badbb819fb09080dd7f2d19305a07a38d8c8d52d0253d41e680"
+        },
+        "inputs": [],
+        "frame": {
+          "draw": 111,
+          "tri": 1099381,
+          "quality": 0,
+          "position": [
+            -90.0199966430664,
+            -25.57390151977539,
+            -198.24000549316406
+          ],
+          "camera": [
+            -90.0199966430664,
+            -23.790315858505256,
+            -195.43863220139798
+          ],
+          "quaternion": [
+            -0.05746832034166405,
+            0,
+            0,
+            0.9983473304201839
+          ],
+          "viewport": [
+            653,
+            361
+          ],
+          "counts": {
+            "main": {
+              "calls": 111,
+              "tri": 1099381
+            }
+          },
+          "groups": {
+            "main/other-instance": {
+              "calls": 37,
+              "tri": 87123
+            },
+            "main/mesh": {
+              "calls": 34,
+              "tri": 40722
+            },
+            "main/sprite": {
+              "calls": 18,
+              "tri": 36
+            },
+            "main/sealed": {
+              "calls": 14,
+              "tri": 626508
+            },
+            "main/terrain": {
+              "calls": 3,
+              "tri": 6588
+            },
+            "main/other": {
+              "calls": 3,
+              "tri": 0
+            },
+            "main/actor": {
+              "calls": 2,
+              "tri": 338404
+            }
+          },
+          "lab": {
+            "main/m02.ridge-tide / MeshLambertMaterial / BoxGeometry": {
+              "calls": 18,
+              "tri": 78120
+            }
+          },
+          "cc0Cells": 1277,
+          "cc0Visible": 142,
+          "cc0Instances": 5500,
+          "checks": {
+            "total": 66229,
+            "i": 66229,
+            "enabled": 66224,
+            "sensors": 0,
+            "staticCount": 64800,
+            "bodies": 1414,
+            "buffers": [
+              {
+                "handle": 3.968132438845e-312,
+                "position": [
+                  -32.56130599975586,
+                  -24.41546058654785,
+                  -175.32733154296875
+                ],
+                "half": [
+                  0.1599999964237213,
+                  1.600000023841858,
+                  2.049999952316284
+                ],
+                "active": true
+              },
+              {
+                "handle": 3.96813243885e-312,
+                "position": [
+                  -92.94154357910156,
+                  -28.701692581176758,
+                  117.0313491821289
+                ],
+                "half": [
+                  0.1599999964237213,
+                  1.600000023841858,
+                  2.049999952316284
+                ],
+                "active": true
+              }
+            ],
+            "capsule": true,
+            "chunks": [
+              "-2,-6",
+              "-2,-7",
+              "-2,-8",
+              "-3,-6",
+              "-3,-7",
+              "-3,-8",
+              "-4,-6",
+              "-4,-7",
+              "-4,-8"
+            ],
+            "blockers": 1045,
+            "handles": "623ac6ffa9e5d1166949bb3ecc5fb87cd6f75f9d50c44f53fc19ecd093ead2a4",
+            "statics": "4f6eb64eb30bf648e1b80bf38d8dacf738546f748e26b363d7aee73abe962190",
+            "blockerHash": "c25c588064a2b713cc016caea31b0999a12076163740a809a599e9e5795d4993",
+            "probeHash": "4d9433965240bbaea309dc88bddfcd96618394d3c0295726f46b142198137010"
+          }
+        }
+      },
+      "after": {
+        "entry": "points-a/tide/0",
+        "seedPosition": {
+          "region": "windstars.base.network.tide-hall",
+          "layer": "L-2",
+          "xyz": [
+            15.97999999998693,
+            0.4290000000000015,
+            0.7599999999999909
+          ],
+          "yaw": 0
+        },
+        "prefs": {
+          "quality": 0,
+          "adaptive": false,
+          "volume": 0,
+          "fps": 0,
+          "shake": false,
+          "blur": false,
+          "flash": false
+        },
+        "clock": {
+          "hour": 10.35,
+          "elapsed": 0,
+          "seed": 73491,
+          "mode": 0,
+          "wet": 0,
+          "snow": 0,
+          "flow": false
+        },
+        "bootMs": 69908,
+        "boot": {
+          "ready": "1",
+          "gpu": "ANGLE (AMD, AMD Radeon RX 7700S (0x00007480) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "res": [
+            653,
+            361
+          ],
+          "sealed": {
+            "metres": 1040.450733282509,
+            "regions": 10,
+            "parts": 52211,
+            "endBuffers": 2,
+            "routable": false,
+            "owners": 3,
+            "scope": "PHYSICAL INSTALLATION ONLY"
+          },
+          "owners": [
+            "m02.silver-foothills",
+            "m02.jade-mirror.intertie.passage",
+            "m02.ridge-tide"
+          ],
+          "shaft": {
+            "id": "m02.ridge-tide.loaded",
+            "noPublicRouting": true,
+            "port": "m02.ridge-link.run.end",
+            "cap": {
+              "id": "m02.ridge-link.saddle.limit",
+              "contact": [
+                0.20599928319454192,
+                0.2059992980957031
+              ],
+              "hit": 0.5514186024665833
+            }
+          },
+          "yard": {
+            "receiver": {
+              "closed": true,
+              "donorMounted": false,
+              "bufferEnabled": true,
+              "bufferSolid": true,
+              "authority": false
+            },
+            "grant": false,
+            "deck": [
+              -62.4743463247186,
+              31.23189663921701,
+              -200.97354556593015
+            ],
+            "player": [
+              -90.0199966430664,
+              -25.574000701904296,
+              -198.24000549316406
+            ],
+            "grounded": false
+          },
+          "station": "m02.tide-ledge.b",
+          "board": "true",
+          "jade": false,
+          "player": "true",
+          "feet": "true"
+        },
+        "errors": [],
+        "faults": [],
+        "oldAtBoot": [
+          "2d47b7df58a8da21c3d312e69b5e324da50148d45b75805af7bc514b16da84de",
+          "89a53a9680b7b3cf8ee4a2ab1289b0bc869811b4422b4910e933152b702b7787",
+          "d1aa51b65c959c4ed24259295c7260834208811a624fb6ba9433e2590cedcbc8",
+          "4684a1104f99cc22c3b8d87650e96270752eed1a6337dd8d7810788ce0fb5320",
+          "d7190408ea134620865fdcfe4091f60f6f67810fde30904d267bcdd47af49199",
+          "18981c91ae265ac9f5d5c1b29c16c9585f3511e1a53512458882daf3fb3d62bb",
+          "744b60b46e643092989bce7a685dcbe11eb1112b8d0878a9a13dbfbbb09e1d2a",
+          "612c66adfe2e2fe1d85f12b9c835f8c1742d988f263081321d961bd0668282e7"
+        ],
+        "oldAfter": [
+          "2d47b7df58a8da21c3d312e69b5e324da50148d45b75805af7bc514b16da84de",
+          "89a53a9680b7b3cf8ee4a2ab1289b0bc869811b4422b4910e933152b702b7787",
+          "d1aa51b65c959c4ed24259295c7260834208811a624fb6ba9433e2590cedcbc8",
+          "4684a1104f99cc22c3b8d87650e96270752eed1a6337dd8d7810788ce0fb5320",
+          "d7190408ea134620865fdcfe4091f60f6f67810fde30904d267bcdd47af49199",
+          "18981c91ae265ac9f5d5c1b29c16c9585f3511e1a53512458882daf3fb3d62bb",
+          "744b60b46e643092989bce7a685dcbe11eb1112b8d0878a9a13dbfbbb09e1d2a",
+          "612c66adfe2e2fe1d85f12b9c835f8c1742d988f263081321d961bd0668282e7"
+        ],
+        "copyPosition": {
+          "region": "windstars.base.network.tide-hall",
+          "layer": "L-2",
+          "xyz": [
+            15.97999999998693,
+            0.4719998307228117,
+            0.7599999999999909
+          ],
+          "yaw": 0
+        },
+        "image": {
+          "name": "points-b-3.png",
+          "bytes": 317842,
+          "sha256": "07a27e1ec69e1badbb819fb09080dd7f2d19305a07a38d8c8d52d0253d41e680"
+        },
+        "inputs": [],
+        "frame": {
+          "draw": 97,
+          "tri": 472873,
+          "quality": 0,
+          "position": [
+            -90.0199966430664,
+            -25.57390151977539,
+            -198.24000549316406
+          ],
+          "camera": [
+            -90.0199966430664,
+            -23.790315858505256,
+            -195.43863220139798
+          ],
+          "quaternion": [
+            -0.05746832034166405,
+            0,
+            0,
+            0.9983473304201839
+          ],
+          "viewport": [
+            653,
+            361
+          ],
+          "counts": {
+            "main": {
+              "calls": 97,
+              "tri": 472873
+            }
+          },
+          "groups": {
+            "main/other-instance": {
+              "calls": 37,
+              "tri": 87123
+            },
+            "main/mesh": {
+              "calls": 34,
+              "tri": 40722
+            },
+            "main/sprite": {
+              "calls": 18,
+              "tri": 36
+            },
+            "main/terrain": {
+              "calls": 3,
+              "tri": 6588
+            },
+            "main/other": {
+              "calls": 3,
+              "tri": 0
+            },
+            "main/actor": {
+              "calls": 2,
+              "tri": 338404
+            }
+          },
+          "lab": {
+            "main/m02.ridge-tide / MeshLambertMaterial / BoxGeometry": {
+              "calls": 18,
+              "tri": 78120
+            }
+          },
+          "cc0Cells": 1277,
+          "cc0Visible": 142,
+          "cc0Instances": 5500,
+          "visibility": [
+            {
+              "pass": "main",
+              "base": 0,
+              "needed": 0,
+              "submitted": 0,
+              "missing": 0,
+              "unexpected": 0,
+              "expectedForge": 0,
+              "actualForge": 0,
+              "badForgeWords": 0,
+              "ok": true
+            }
+          ],
+          "points": {
+            "t": 0.4,
+            "quality": 0,
+            "aligned": [
+              {
+                "id": "m02.ridge-tide.switch",
+                "rows": 330,
+                "packed": true,
+                "batches": 3,
+                "checked": 330
+              },
+              {
+                "id": "m02.ridge-tide.exchange.points.west",
+                "rows": 426,
+                "packed": true,
+                "batches": 3,
+                "checked": 426
+              },
+              {
+                "id": "m02.ridge-tide.exchange.points.east",
+                "rows": 426,
+                "packed": true,
+                "batches": 3,
+                "checked": 426
+              }
+            ],
+            "originalForge": 52211,
+            "repeated": {
+              "calls": 97,
+              "tri": 472873
+            },
+            "unpooled": {
+              "calls": 111,
+              "tri": 1099381
+            },
+            "actualVsRepeat": {
+              "pixels": 235733,
+              "different": 0,
+              "over8": 0,
+              "max": 0,
+              "mae": 0
+            },
+            "actualVsUnpooled": {
+              "pixels": 235733,
+              "different": 0,
+              "over8": 0,
+              "max": 0,
+              "mae": 0
+            },
+            "repeatVsUnpooled": {
+              "pixels": 235733,
+              "different": 0,
+              "over8": 0,
+              "max": 0,
+              "mae": 0
+            }
+          },
+          "checks": {
+            "total": 66229,
+            "i": 66229,
+            "enabled": 66224,
+            "sensors": 0,
+            "staticCount": 64800,
+            "bodies": 1414,
+            "buffers": [
+              {
+                "handle": 3.968132438845e-312,
+                "position": [
+                  -32.56130599975586,
+                  -24.41546058654785,
+                  -175.32733154296875
+                ],
+                "half": [
+                  0.1599999964237213,
+                  1.600000023841858,
+                  2.049999952316284
+                ],
+                "active": true
+              },
+              {
+                "handle": 3.96813243885e-312,
+                "position": [
+                  -92.94154357910156,
+                  -28.701692581176758,
+                  117.0313491821289
+                ],
+                "half": [
+                  0.1599999964237213,
+                  1.600000023841858,
+                  2.049999952316284
+                ],
+                "active": true
+              }
+            ],
+            "capsule": true,
+            "chunks": [
+              "-2,-6",
+              "-2,-7",
+              "-2,-8",
+              "-3,-6",
+              "-3,-7",
+              "-3,-8",
+              "-4,-6",
+              "-4,-7",
+              "-4,-8"
+            ],
+            "blockers": 1045,
+            "handles": "623ac6ffa9e5d1166949bb3ecc5fb87cd6f75f9d50c44f53fc19ecd093ead2a4",
+            "statics": "4f6eb64eb30bf648e1b80bf38d8dacf738546f748e26b363d7aee73abe962190",
+            "blockerHash": "c25c588064a2b713cc016caea31b0999a12076163740a809a599e9e5795d4993",
+            "probeHash": "4d9433965240bbaea309dc88bddfcd96618394d3c0295726f46b142198137010"
+          }
+        }
+      },
+      "samePNG": true,
+      "sameChecks": true
+    }
+  ],
+  "redactions": "Only diagnostic fields, numeric results, synthetic hashes and poses. Raw rays deduplicated by digest in probes.json. No profiles or image files."
+}

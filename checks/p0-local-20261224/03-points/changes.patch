@@ -1,0 +1,413 @@
+diff --git a/src/cartography/m02-s43-carrier.ts b/src/cartography/m02-s43-carrier.ts
+index a8a5a0eaa49b7ccb3330bdc4f51d86bba40e1831..1f86d874167ce151237804de18fd80fad80f49d1 100644
+--- a/src/cartography/m02-s43-carrier.ts
++++ b/src/cartography/m02-s43-carrier.ts
+@@ -1,6 +1,7 @@
+ /** Shared native S43 mechanism. No clock, cart integration, route grants,
+  * scene switches or substitute rails. Install with exact measured donor lanes. */
+ import * as T from "three";
++import { parkedSteel } from "../world/parked-steel";
+ import R from "@dimforge/rapier3d-compat";
+ import type {RailLine} from "./rail-line";
+ import {railFrame,railSteels} from "./rail-volume";
+@@ -52,6 +53,13 @@ export function createS43Carrier(o:{world:R.World;scene:T.Scene;old:Lane;branch:
+   function engage(){
+    if(live)throw Error("Duplicate S43 carrier pin");
+    live=true;
++ // Only the three surveyed two-arm mounts sleep visually at dock. Leave
++ // other S43 hosts on their original render path, including private previews.
++ const renderDock=import.meta.env.VITE_WS_PRIVATE_P0_POINTS==="1"&&
++   import.meta.env.VITE_WS_M02_UNIFIED==="1"&&!import.meta.env.VITE_WS_ANDROID_RAIL_PREVIEW&&
++   o.bothArms&&((n===55&&o.id==="m02.ridge-tide.switch")||
++   (n===71&&(o.id==="m02.ridge-tide.exchange.points.west"||o.id==="m02.ridge-tide.exchange.points.east")))
++   ?parkedSteel(sleeve,rows):undefined;
+  const pinAt=(t:number)=>at(0,windowM-.03,.14,0).lerp(at(1,windowM-.03,.14,0),t);
+  const pin=world.createRigidBody(R.RigidBodyDesc.kinematicPositionBased().setTranslation(...pinAt(0).toArray()));
+  const pinMesh=put({p:pinAt(0),q:new Q(),span:.028},.044,.028,0xdc985c,pin,.028,"real-locking-pin");
+@@ -139,6 +147,7 @@ export function createS43Carrier(o:{world:R.World;scene:T.Scene;old:Lane;branch:
+    pin.setNextKinematicTranslation(pinAt(t).addScaledVector(up,stage==="unlock"||stage==="move"?.09:0));
+    pinMesh.mesh.position.copy(pinMesh.c.translation());
+    if(stage==="lock"&&new V().copy(pinMesh.c.translation()).distanceTo(pinAt(t))<.002)stage="dock";
++   renderDock?.(stage==="dock");
+  }
+  const nativeThrow=(side:S43Side)=>{if(stage!=="dock"||!q||occup(q.body))return false;goal=side==="west"?1:0;stage="unlock";return true;};
+  return {observe,nativeThrow,update,rows,pin:pinMesh.c,get stage(){return stage},get goal(){return goal}};
+diff --git a/src/world/parked-steel.ts b/src/world/parked-steel.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..6a606ad0abfacedf16d18f52473fba2f680b231e
+--- /dev/null
++++ b/src/world/parked-steel.ts
+@@ -0,0 +1,55 @@
++import * as T from "three";
++
++/**
++ * A docked S43 turnout has hundreds of independent kinematic steel segments.
++ * Only draw the frozen endpoint as instances. Row meshes remain the source
++ * of truth throughout a throw. The physical pin is never included here.
++ */
++export function parkedSteel(parent: T.Group, rows: readonly {mesh: T.Mesh}[]) {
++  const live = new T.Group(), dock = new T.Group();
++  const byMaterial = new Map<T.Material, T.Mesh[]>();
++  for (const {mesh} of rows) {
++    // Current rows are opaque, identical unit boxes, directly under sleeve.
++    // If the mechanism changes, keep its normal renderer instead of guessing.
++    if (mesh.parent !== parent || !mesh.visible || mesh.geometry !== rows[0].mesh.geometry ||
++        mesh.castShadow || mesh.receiveShadow || mesh.layers.mask !== 1 ||
++        !(mesh.material instanceof T.MeshLambertMaterial) || mesh.material.transparent ||
++        mesh.renderOrder !== 0 || mesh.material.opacity !== 1) return;
++    const group = byMaterial.get(mesh.material) ?? [];
++    group.push(mesh);
++    byMaterial.set(mesh.material, group);
++  }
++  if (!byMaterial.size || byMaterial.size === rows.length) return;
++  live.name = "p0/points/live";
++  dock.name = "p0/points/docked";
++  const groups = [...byMaterial].map(([material, meshes]) => {
++    const batch = new T.InstancedMesh(meshes[0].geometry, material, meshes.length);
++    batch.name = "p0/points/" + parent.name;
++    dock.add(batch);
++    live.add(...meshes);
++    return { meshes, batch };
++  });
++  parent.add(live, dock);
++  dock.visible = false;
++
++  function display(docked: boolean) {
++    if (docked === dock.visible) return;
++    if (docked) {
++      // On return to dock copy the live, measured visuals (never a desired
++      // target pose). Rebuild just once, including the new culling bounds.
++      for (const {meshes,batch} of groups) {
++        for (let i = 0; i < meshes.length; i++) {
++          const mesh = meshes[i];
++          mesh.updateMatrix();
++          batch.setMatrixAt(i, mesh.matrix);
++        }
++        batch.instanceMatrix.needsUpdate = true;
++        batch.computeBoundingSphere();
++      }
++    }
++    live.visible = !docked;
++    dock.visible = docked;
++  }
++  display(true);
++  return display;
++}
+diff --git a/tests/p0-audit-plugin.mjs b/tests/p0-audit-plugin.mjs
+index bb8e5095783e65b300a28dacc396274f58e0e41c..bc9c925c2f28622eaef9a95528dadec8fa638db8 100644
+--- a/tests/p0-audit-plugin.mjs
++++ b/tests/p0-audit-plugin.mjs
+@@ -15,10 +15,18 @@ export function p0Audit(){
+         const at="canvas.dataset.m02RecoveredForge=";
+         return inject(source,at,"canvas.__p0Buffers=[...s.buffers];"+at);
+       }
++      if(f.endsWith("/studio/forge/m02-underground-batch.ts")){
++        const at="   for(const [key,matrices] of tiles){";
++        return inject(source,at,`   const fallback=new T.InstancedMesh(g,material,items.length);
++   items.forEach((m,i)=>fallback.setMatrixAt(i,m));
++   fallback.computeBoundingSphere();fallback.name="p0/reference-forge";
++   fallback.visible=false;root.add(fallback);
++`+at);
++      }
+       if(!f.endsWith("/src/main.ts"))return;
+       main=true;
+       const at="    sky.reflect(", end="    if (starting) {";
+-      const code=inject(source,at,`    const finishP0=canvas.dataset.p0Request?beginP0({canvas,scene,renderer,camera,quality,phys,p,blockers,lod}):null;
++      const code=inject(source,at,`    const finishP0=canvas.dataset.p0Request?beginP0({canvas,scene,renderer,camera,quality,phys,p,blockers,lod,sky,t}):null;
+ `+at);
+       return 'import {beginP0} from "../tests/p0-audit.mjs";\n'+inject(code,end,"    finishP0?.();\n"+end);
+     },
+diff --git a/tests/p0-audit.mjs b/tests/p0-audit.mjs
+index 10cf3bdfd1476b06b0ca5e4e1c9a7055e90c3648..0bd48448d7a083eab3294e22e48ebed3b1664e3d 100644
+--- a/tests/p0-audit.mjs
++++ b/tests/p0-audit.mjs
+@@ -3,6 +3,7 @@
+ import R from "@dimforge/rapier3d-compat";
+ import * as T from "three";
+ import {recordVisibility} from "./p0-visibility.mjs";
++import {replay} from "./p0-replay.mjs";
+ const digest=async bytes=>[...new Uint8Array(await crypto.subtle.digest("SHA-256",bytes))].map(x=>x.toString(16).padStart(2,"0")).join("");
+ const jsonHash=o=>digest(new TextEncoder().encode(JSON.stringify(o)));
+ const point=v=>[v.x,v.y,v.z];
+@@ -98,6 +99,7 @@ export function beginP0(host){
+       viewport:[canvas.width,canvas.height],draw:info.calls-initial[0],tri:info.triangles-initial[1],
+       counts,groups:sorted(groups),cc0:sorted(cc0),cc0Cells,cc0Visible,cc0Instances,materials:sorted(materials),
+       subjects:sorted(subjects),rootKinds:sorted(rootKinds),rider:{...lod.riderSight?.view}};
++    data.points=replay(host);
+     safety(host).then(checks=>canvas.__p0Snapshot={...data,checks},
+       e=>canvas.__p0Snapshot={...data,error:String(e.stack??e)});
+   };
+diff --git a/tests/p0-build.mjs b/tests/p0-build.mjs
+index 58baeb0eabc02f14a25049265fc6b72e13be4161..9d5151433ca58d074c2bdac5ee6528e704722ce5 100644
+--- a/tests/p0-build.mjs
++++ b/tests/p0-build.mjs
+@@ -7,7 +7,7 @@ import { resolve, join } from "node:path";
+ import { createHash } from "node:crypto";
+ const [tag, mode = "off", audit = "clean"] = process.argv.slice(2);
+ assert(/^[a-z][a-z0-9-]{0,30}$/.test(tag) && tag);
+-assert(["off", "on", "default", "surface", "tiles"].includes(mode) && ["audit", "clean"].includes(audit));
++assert(["off", "on", "default", "surface", "tiles", "points", "combined"].includes(mode) && ["audit", "clean"].includes(audit));
+ const checks = resolve("checks/p0"), root = resolve("../../inputs");
+ assert(fs.existsSync(join(checks, "original.sha256.json")));
+ const scratch = join(checks, "work"), out = join(scratch, tag);
+@@ -26,8 +26,9 @@ Object.assign(env, {
+   VITE_WS_PRIVATE_FULL_PERF:"1",
+ });
+ if(mode !== "default") {
+-  env.VITE_WS_PRIVATE_P0_SURFACE = ["on", "surface"].includes(mode) ? "1" : "0";
+-  env.VITE_WS_PRIVATE_FORGE_VISUAL_TILES = ["on", "tiles"].includes(mode) ? "1" : "0";
++  env.VITE_WS_PRIVATE_P0_SURFACE = ["on", "surface", "combined"].includes(mode) ? "1" : "0";
++  env.VITE_WS_PRIVATE_FORGE_VISUAL_TILES = ["on", "tiles", "combined"].includes(mode) ? "1" : "0";
++  env.VITE_WS_PRIVATE_P0_POINTS = ["points","combined"].includes(mode) ? "1" : "0";
+ }
+ const start = Date.now();
+ const args = ["tools/m02-unified-web.mjs", ...["field-habitat-v1","return.json","shaft.json","flora.json"].map(f=>join(root,f)), out];
+@@ -38,7 +39,7 @@ if(run.status !== 0) console.error(run.stdout.slice(-790),run.stderr.slice(-2400
+ assert.equal(run.status,0);
+ const receipt = JSON.parse(fs.readFileSync(out+".receipt.json"));
+ const sha=f=>createHash("sha256").update(fs.readFileSync(f)).digest("hex");
+-const files=["tools/m02-world-preview.mjs","tools/m02-unified-web.mjs","tests/p0-build.mjs","src/world/scenery.ts","src/eco.ts","src/nature.ts","src/scatter-trial.ts","src/land.ts","src/physics.ts","src/main.ts","studio/forge/m02-underground-batch.ts","src/world/surface-cells.ts","src/world/scatter-ahead.ts","tests/p0-audit-plugin.mjs","tests/p0-audit.mjs","tests/p0-visibility.mjs"];
++const files=["tools/m02-world-preview.mjs","tools/m02-unified-web.mjs","tests/p0-build.mjs","src/world/scenery.ts","src/eco.ts","src/nature.ts","src/scatter-trial.ts","src/land.ts","src/physics.ts","src/main.ts","studio/forge/m02-underground-batch.ts","src/world/surface-cells.ts","src/world/scatter-ahead.ts","src/world/parked-steel.ts","src/cartography/m02-s43-carrier.ts","tests/p0-audit-plugin.mjs","tests/p0-audit.mjs","tests/p0-visibility.mjs","tests/p0-replay.mjs"];
+ const record={tag,mode,audit,utc:new Date(),elapsedMs:Date.now()-start,node:process.version,
+   files:Object.fromEntries(files.filter(f=>fs.existsSync(f)).map(f=>[f,sha(f)])),receipt};
+ fs.writeFileSync(join(checks,tag+".build.json"),JSON.stringify(record,null,2)+"\n",{flag:"wx"});
+diff --git a/tests/p0-points.mjs b/tests/p0-points.mjs
+new file mode 100644
+index 0000000000000000000000000000000000000000..a2f5b563f81dd48ddf0a6bb888bd78d0c92a78e1
+--- /dev/null
++++ b/tests/p0-points.mjs
+@@ -0,0 +1,129 @@
++// Isolated physical S43 subassemblies. The full host is exercised separately
++// with actual legacy saves generated by p0-fixture.mjs in fresh contexts.
++import assert from "node:assert/strict";
++import {createHash} from "node:crypto";
++import {readFileSync,realpathSync} from "node:fs";
++import {resolve} from "node:path";
++import * as T from "three";
++import {createServer} from "vite";
++const recipe=n=>JSON.parse(readFileSync("studio/examples/m02/"+n+".json"));
++const join=(a,b,reverse)=>({lengthM:a.lengthM+b.lengthM,at(s){
++  const bSide=s>=a.lengthM,lane=bSide?b:a,t=bSide?s-a.lengthM:s;
++  const p=lane.at(reverse?lane.lengthM-t:t);
++  return reverse?{...p,tangent:p.tangent.map(n=>-n),bankRad:-p.bankRad}:p;
++}});
++async function run(enabled){
++  const es=realpathSync("node_modules/@dimforge/rapier3d-compat/rapier.es.js").replaceAll("\\","/");
++  const v=await createServer({configFile:false,mode:"production",logLevel:"error",
++    cacheDir:resolve("checks/p0/work/points-ssr"),
++    resolve:{alias:{"@dimforge/rapier3d-compat":es}},
++    server:{middlewareMode:true,hmr:false,watch:null},optimizeDeps:{noDiscovery:true,include:[]},
++    define:{"import.meta.env.VITE_WS_M02_UNIFIED":'"1"',
++      "import.meta.env.VITE_WS_ANDROID_RAIL_PREVIEW":'""',
++      "import.meta.env.VITE_WS_PRIVATE_P0_POINTS":enabled?'"1"':'"0"'}});
++  try{
++    const R=(await v.ssrLoadModule(es)).default;
++    await R.init();
++    const mod=n=>v.ssrLoadModule("/src/cartography/"+n+".ts");
++    const {createS43Carrier}=await mod("m02-s43-carrier");
++    const {buildTransferSite}=await v.ssrLoadModule("/studio/forge/m02-transfer-site.ts");
++    const {buildShaftLeads}=await v.ssrLoadModule("/studio/forge/m02-shaft-leads.ts");
++    const r=recipe("ridge-transfer.candidate");
++    const donor=recipe("ridge-tide-link.candidate").map.runs.find(q=>q.id===r.source.mineLead);
++    const site=buildTransferSite(r,donor,"2b89badf33f4f38dc165e7f09c6733f5a3566af595e674db9384129279876090");
++    const pair=buildShaftLeads(recipe("tide-ledge.route").map.runs[0],recipe("silver-ridge.route").map.runs[0],recipe("ridge-tide-link.recipe"));
++    const stock={...pair.lowerSource,at(s){
++      const p=pair.lowerSource.at(pair.lowerSource.lengthM-s);
++      return {...p,tangent:p.tangent.map(n=>-n),bankRad:-p.bankRad};
++    }};
++    const modes=["west","east"].map(side=>({
++      id:r.id+".points."+side,vehicleId:r.id+".local-shunting",segments:71,startM:site.lengths.common,
++      old:join(site.lanes.common.lane,site.lanes[side==="west"?"lead":"surface"].lane,side==="west"),
++      branch:site.lanes[side==="west"?"store":"mineStore"].lane
++    }));
++    modes.push({id:pair.map.id+".switch",vehicleId:pair.map.id+".loaded",segments:55,
++      startM:stock.lengthM-pair.takeoffM,old:stock,branch:pair.bottom.lane});
++    const results=[];
++    for(const options of modes){
++      const world=new R.World({x:0,y:-9.81,z:0}),scene=new T.Scene();
++      const carrier=createS43Carrier({...options,world,scene,prefix:options.id+".",bothArms:true}).carriers().engage();
++      const sleeve=scene.getObjectByName(options.id),batch=sleeve.getObjectByName("p0/points/docked");
++      assert.equal(!!batch,enabled);
++      const actor=world.createRigidBody(R.RigidBodyDesc.kinematicPositionBased().setTranslation(0,90,0));
++      const body=world.createCollider(R.ColliderDesc.cuboid(.15,.2,.18),actor);
++      const driver={s:0,v:0,arm:"brake",body};
++      world.timestep=1/60;
++      const hash=createHash("sha256"),phases={},events=[];
++      const m=new T.Matrix4();
++      let steps=0,verified=0;
++      function fixed(){
++        carrier.update(1/60,driver);world.step();steps++;
++        const state=carrier.observe(),stage=carrier.stage;
++        phases[stage]=(phases[stage]??0)+1;
++        hash.update(JSON.stringify([state,stage,carrier.pin.translation(),carrier.pin.handle,carrier.pin.isEnabled()]));
++        assert(carrier.pin.isValid()&&carrier.pin.isEnabled()&&!carrier.pin.isSensor());
++        const snap=new Float64Array(carrier.rows.length*25);
++        let k=0;
++        for(const {mesh,c} of carrier.rows){
++          assert(c.isValid()&&c.isEnabled()&&!c.isSensor());
++          const a=c.translation(),b=c.rotation();
++          mesh.updateMatrix();
++          snap.set([c.handle,a.x,a.y,a.z,b.x,b.y,b.z,b.w,+c.isEnabled(),...mesh.matrix.elements],k);k+=25;
++        }
++        hash.update(snap);
++        if(enabled) {
++          assert.equal(batch.visible,stage==="dock");
++          assert.equal(sleeve.getObjectByName("p0/points/live").visible,stage!=="dock");
++          if(stage==="dock"){
++            for(const inst of batch.children){
++              const same=carrier.rows.filter(q=>q.mesh.material===inst.material);
++              assert.equal(inst.count,same.length);
++              for(let i=0;i<inst.count;i++){
++                inst.getMatrixAt(i,m);
++                assert.deepEqual(m.elements,same[i].mesh.matrix.elements.map(Math.fround));
++                assert(inst.boundingSphere.containsPoint(new T.Vector3().setFromMatrixPosition(m)));
++                verified++;
++              }
++            }
++          }
++        }
++        return state;
++      }
++      const initial=fixed();
++      assert(initial.locked==="main"&&initial.railProved&&!initial.occupied);
++      const versions=batch?.children.map(m=>m.instanceMatrix.version);
++      for(let i=0;i<10;i++)fixed();
++      if(enabled)assert.deepEqual(batch.children.map(m=>m.instanceMatrix.version),versions);
++      const center=options.old.at(options.startM+2.5).position;
++      actor.setNextKinematicTranslation(new T.Vector3(...center).add(new T.Vector3(0,.68,0)));
++      assert.equal(fixed().occupied,true);
++      assert(!carrier.nativeThrow("west"),"occupied throw must refuse");
++      actor.setNextKinematicTranslation(new T.Vector3(0,90,0));
++      assert(!fixed().occupied);
++      for(const target of ["west","main"]){
++        assert(carrier.nativeThrow(target));
++        const from=steps;
++        do{
++          fixed();
++          if(carrier.stage!=="dock")assert(!carrier.nativeThrow(target==="west"?"main":"west"),"unexpected repeat");
++          assert(steps-from<90);
++        }while(carrier.stage!=="dock");
++        const end=carrier.observe();
++        assert(end.railProved&&end.locked===target&&end.seated===target&&!end.moving);
++        events.push({target,step:steps,state:end});
++        fixed();
++      }
++      const visible=[];
++      sleeve.traverseVisible(m=>{if(m.isMesh)visible.push(m);});
++      assert.equal(visible.length,enabled?4:carrier.rows.length+1);
++      const physics={id:options.id,steps,phases,rows:carrier.rows.length,bodies:world.bodies.len(),colliders:world.colliders.len(),
++        blockedWhileOccupied:true,events,perStepDigest:hash.digest("hex")};
++      results.push({physics,render:{enabled,drawObjects:visible.length,verified}});
++      world.free();
++    }
++    return results;
++  }finally{await v.close();}
++}
++const off=await run(false),on=await run(true);
++assert.deepEqual(on.map(r=>r.physics),off.map(r=>r.physics));
++console.log(JSON.stringify({status:"PASS",scope:"Native S43 mechanisms and surveyed lanes. One synthetic blocker. No driving authority, no full game fallback or FPS claim.",off,on},null,2));
+diff --git a/tests/p0-replay.mjs b/tests/p0-replay.mjs
+new file mode 100644
+index 0000000000000000000000000000000000000000..462bf63e70ece350170727306f3b5ba444b4e4e6
+--- /dev/null
++++ b/tests/p0-replay.mjs
+@@ -0,0 +1,83 @@
++import * as T from "three";
++
++function compare(a,b){
++  let different=0,over8=0,sum=0,max=0;
++  for(let i=0;i<a.length;i+=4){
++    let d=0;
++    for(let j=i;j<i+3;j++){
++      const u=Math.abs(a[j]-b[j]);sum+=u;d=Math.max(d,u);
++    }
++    if(d>0)different++;
++    if(d>8)over8++;
++    max=Math.max(max,d);
++  }
++  return {pixels:a.length/4,different,over8,max,mae:sum/(a.length*.75)};
++}
++
++// Test build only. Read the completed real frame. Repeat it, then repeat it
++// with the retained unpooled cells, original one-batch-per-color Forge data
++// and live turnout meshes. No render time from this test is used for timing.
++// No animation tick, physics, action, camera or save mutation between passes.
++export function replay({scene,camera,renderer:r,quality,sky,canvas,t}){
++  if(quality>1)return {status:"NOT RUN: postprocessing"};
++  const gl=r.getContext(),w=canvas.width,h=canvas.height;
++  const read=()=>{
++    const pixels=new Uint8Array(w*h*4);
++    gl.readPixels(0,0,w,h,gl.RGBA,gl.UNSIGNED_BYTE,pixels);
++    if(!pixels.some(x=>x!==0))throw Error("Empty WebGL capture");
++    return pixels;
++  };
++  const main=read();
++  function render(){
++    const old={calls:r.info.render.calls,tri:r.info.render.triangles};
++    sky.reflect(r,camera,quality>0&&camera.position.y>0&&Math.hypot(camera.position.x,camera.position.z)<163);
++    r.render(scene,camera);
++    return {pixels:read(),count:{calls:r.info.render.calls-old.calls,tri:r.info.render.triangles-old.tri}};
++  }
++  const repeat=render(),restore=new Map(),state=new Map();
++  function include(obj,visible){restore.set(obj,obj.visible);state.set(obj,visible);}
++  const aligned=[];
++  scene.traverse(o=>{
++    if(o.name.startsWith("cc0/")&&o.parent!==scene)include(o.parent,true);
++    if(o.name.startsWith("p0/cc0/")||o.name.startsWith("p0/m02.forge.visual."))include(o,false);
++    if(o.name==="p0/points/live")include(o,true);
++    if(o.name==="p0/points/docked"){
++      const live=o.parent.getObjectByName("p0/points/live");
++      const detail={id:o.parent.name,rows:live.children.length,packed:o.visible,batches:o.children.length,checked:0};
++      if(o.visible)for(const batch of o.children){
++        const source=live.children.filter(m=>m.material===batch.material);
++        if(batch.count!==source.length)throw Error("turnout instance count mismatch");
++        for(let i=0;i<batch.count;i++){
++          const m=new T.Matrix4();
++          batch.getMatrixAt(i,m);
++          if(!m.elements.every((v,k)=>Object.is(v,Math.fround(source[i].matrix.elements[k]))))
++            throw Error("turnout instance pose mismatch");
++          detail.checked++;
++        }
++      }
++      aligned.push(detail);include(o,false);
++    }
++  });
++  const forge=scene.getObjectByName("m02.forge.recovered.closed-survey");
++  const fallback=forge.children.filter(m=>m.name==="p0/reference-forge");
++  if(fallback.length){
++    forge.traverse(m=>{if(m.name.startsWith("m02.forge.visual."))include(m,false);});
++    fallback.forEach(o=>include(o,true));
++  }
++  const prior=scene.onBeforeRender;
++  let original;
++  try{
++    scene.onBeforeRender=function(...args){
++      prior.apply(this,args);
++      for(const [o,v] of state)o.visible=v;
++    };
++    original=render();
++  }finally{
++    scene.onBeforeRender=prior;
++    for(const [o,v] of restore)o.visible=v;
++  }
++  return {t,quality,aligned,originalForge:fallback.reduce((s,m)=>s+m.count,0),
++    repeated:repeat.count,unpooled:original.count,
++    actualVsRepeat:compare(main,repeat.pixels),actualVsUnpooled:compare(main,original.pixels),
++    repeatVsUnpooled:compare(repeat.pixels,original.pixels)};
++}
+diff --git a/tests/p0-web.mjs b/tests/p0-web.mjs
+index 8bf7082dfc133d6ce6aed446259cc1e8cd47f246..cd79b93410434cf1c74809d80c47053a779d84d0 100644
+--- a/tests/p0-web.mjs
++++ b/tests/p0-web.mjs
+@@ -113,6 +113,11 @@ try{
+           const a=row.frame;flush();assert(!a.error,a.error);
+           assert.equal(a.draw,Object.values(a.counts).reduce((acc,r)=>acc+r.calls,0));
+           assert.equal(a.tri,Object.values(a.counts).reduce((acc,r)=>acc+r.tri,0));
++          if(a.points?.aligned?.length){
++            assert.equal(a.points.aligned.length,3);
++            assert.equal(a.points.aligned.reduce((n,v)=>n+v.checked,0),1182);
++            assert.equal(a.points.repeated.calls,a.draw);assert.equal(a.points.repeated.tri,a.tri);
++          }
+           if(a.visibility)assert(a.visibility.every(v=>v.ok),JSON.stringify(a.visibility));
+           assert.equal(a.quality,q);assert.equal(a.checks.total,a.checks.i);
+           assert(a.checks.buffers.length===2&&a.checks.buffers.every(c=>c.active)&&a.checks.capsule);
