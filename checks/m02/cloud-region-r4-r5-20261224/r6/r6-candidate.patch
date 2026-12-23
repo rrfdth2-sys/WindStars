@@ -1,0 +1,62 @@
+--- a/src/cartography/m02-s43-carrier.ts
++++ b/src/cartography/m02-s43-carrier.ts
+@@ -37,6 +37,14 @@
+    const c=world.createCollider(d,body);
+    names.set(c.handle,o.prefix+label);return {mesh,c};
+  }
++ // Private visual-only instance groups scoped to the three measured mechanisms.
++ // Every original native body and local visual transform is retained. No
++ // physics criteria, routes, or kinematic updates are changed.
++ const instanceEnabled=import.meta.env.VITE_WS_PRIVATE_TURNOUT_INSTANCES==="1"&&o.bothArms&&(
++   o.id==="m02.ridge-tide.switch"&&o.vehicleId==="m02.ridge-tide.loaded"||
++   o.segments===71&&o.vehicleId==="m02.ridge-tide.exchange.local-shunting"&&
++   (o.id==="m02.ridge-tide.exchange.points.west"||o.id==="m02.ridge-tide.exchange.points.east")
++ );
+  let seated=false,live=false;
+  function carriers(){
+   if(seated)throw Error("Duplicate S43 assembly");
+@@ -49,6 +57,36 @@
+    const assembly=put(z,p.height,p.width,p.color,body,Math.min(z.span,active(1).span),"carrier."+hand+"."+p.y+"."+j);
+    rows.push({body,active,...assembly});
+  }
++ // Batch only the row meshes, never the independently moving lock pin.
++ const visualBatches:{batch:T.InstancedMesh;members:typeof rows}[]=[];
++ if(instanceEnabled){
++   const bins=new Map<T.Material,typeof rows>();
++   let valid=true;
++   for(const row of rows){const m=row.mesh;
++     if(m.parent!==sleeve||m.geometry!==box||m.children.length||Array.isArray(m.material)||
++       !(m.material instanceof T.MeshLambertMaterial)||m.material.transparent||!m.visible||!m.frustumCulled||
++       m.castShadow||m.receiveShadow||m.layers.mask!==1||m.renderOrder!==0||
++       !m.position.toArray().every(Number.isFinite)||!m.quaternion.toArray().every(Number.isFinite)||
++       !m.scale.toArray().every(v=>Number.isFinite(v)&&v>0)){valid=false;break;}
++     const bin=bins.get(m.material)??[];bin.push(row);bins.set(m.material,bin);
++   }
++   if(valid){for(const [material,members] of bins){
++     const batch=new T.InstancedMesh(box,material,members.length);batch.name=o.id+".visual-rows."+visualBatches.length;
++     batch.instanceMatrix.setUsage(T.DynamicDrawUsage);
++     for(let i=0;i<members.length;i++){members[i].mesh.updateMatrix();batch.setMatrixAt(i,members[i].mesh.matrix);}
++     batch.instanceMatrix.needsUpdate=true;batch.computeBoundingBox();batch.computeBoundingSphere();
++     if(!batch.boundingSphere||!Number.isFinite(batch.boundingSphere.radius)){batch.dispose();valid=false;break;}
++     visualBatches.push({batch,members});
++   }}
++   if(valid){for(const {batch,members} of visualBatches){sleeve.add(batch);for(const row of members)row.mesh.removeFromParent();}}
++   else {for(const {batch} of visualBatches)batch.dispose();visualBatches.length=0;}
++ }
++ function updateVisualBatches(){
++   for(const {batch,members} of visualBatches){
++     for(let i=0;i<members.length;i++){members[i].mesh.updateMatrix();batch.setMatrixAt(i,members[i].mesh.matrix);}
++     batch.instanceMatrix.needsUpdate=true;batch.computeBoundingBox();batch.computeBoundingSphere();
++   }
++ }
+   function engage(){
+    if(live)throw Error("Duplicate S43 carrier pin");
+    live=true;
+@@ -136,6 +174,7 @@
+      row.body.setNextKinematicTranslation(z.p);row.body.setNextKinematicRotation(z.q);
+      row.mesh.position.copy(row.c.translation());row.mesh.quaternion.copy(row.c.rotation());
+    }
++   updateVisualBatches();
+    pin.setNextKinematicTranslation(pinAt(t).addScaledVector(up,stage==="unlock"||stage==="move"?.09:0));
+    pinMesh.mesh.position.copy(pinMesh.c.translation());
+    if(stage==="lock"&&new V().copy(pinMesh.c.translation()).distanceTo(pinAt(t))<.002)stage="dock";
