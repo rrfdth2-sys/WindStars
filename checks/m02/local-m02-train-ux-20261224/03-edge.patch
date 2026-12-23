@@ -1,0 +1,188 @@
+diff --git a/tests/m02-r20-summon-edge.local.mjs b/tests/m02-r20-summon-edge.local.mjs
+new file mode 100644
+index 0000000000000000000000000000000000000000..a025091c20eb2b657ba87974d945f3c2f721855e
+--- /dev/null
++++ b/tests/m02-r20-summon-edge.local.mjs
+@@ -0,0 +1,182 @@
++// No browser unless --edge is supplied. Reserve the desktop GPU for the P0
++// owner until its run is clear. Use a fresh ephemeral Edge profile only.
++import assert from "node:assert/strict";
++import {existsSync,readFileSync as read,writeFileSync as write,mkdtempSync,lstatSync} from "node:fs";
++import {extname,resolve,join} from "node:path";
++import {createServer} from "vite";
++import {verify,sha} from "./m02-r20-summon-build.local.mjs";
++const [webArg,nativeArg,kind,...rest]=process.argv.slice(2);
++assert(webArg&&nativeArg&&!rest.length&&(!kind||kind==="--edge"),
++ "Usage: node tests/m02-r20-summon-edge.local.mjs WEB MATCHING_NATIVE_RECEIPT [--edge]");
++process.env.NODE_ENV="production";process.env.GOMAXPROCS="1";
++const root=resolve(webArg),native=JSON.parse(read(nativeArg)),{receipt,inv,probe}=verify(root);
++assert(probe.enabled&&native.status==="PASS_R20_YARD_NATIVE"&&native.on);
++assert.deepEqual(receipt.result,native.build);
++const app=new URL("https://appassets.androidplatform.net/index.html"),assets=new Set(inv.map(f=>f.name));
++const executablePath=process.env.CHROMIUM_BIN??join(process.env["ProgramFiles(x86)"]??"","Microsoft","Edge","Application","msedge.exe");
++const field=read(resolve(process.env.WS_R20_FIELD??"../../inputs/field-habitat-v1/districts.json"));
++assert.equal(sha(field),receipt.source.world);
++const [x,y,z]=native.station;
++globalThis.location=app;
++const v=await createServer({configFile:false,cacheDir:resolve("evidence/.yard-cache"),mode:"production",logLevel:"error",
++ server:{middlewareMode:true,watch:null,hmr:false},optimizeDeps:{noDiscovery:true,include:[]},
++ define:{__WS_PRIVATE_CREEK__:"true",__WS_PRIVATE_FACADES__:"true","import.meta.env.VITE_WS_M02_UNIFIED":JSON.stringify("1")},
++ plugins:[{name:"verified-station-fixture",enforce:"pre",
++  resolveId:(id,from)=>id==="./districts.json"&&from?.endsWith("/cartography/active.ts")?"\0r20-field":null,
++  load:id=>id==="\0r20-field"?"export default "+field.toString("utf8"):null}]});
++let seed,key,copyKey;
++try{
++ const {SLOT,SITE_IDS,migrate}=await v.ssrLoadModule("/src/core/save.ts");
++ const {ground,area}=await v.ssrLoadModule("/src/land.ts");
++ const {copyPrefix,prepareV2Copy}=await v.ssrLoadModule("/src/core/u01-v2-copy.ts");
++ assert.equal(copyPrefix,"windstars.u01-g-m02-unified-copy-v2.");
++ key=SLOT;copyKey=copyPrefix+key;
++ const data=migrate({open:[0,1],found:[5,20]});
++ assert.equal(area(x,z,y),0);
++ Object.assign(data.clock,{hour:10.35,flow:false,mode:0});
++ Object.assign(data.prefs,{quality:0,adaptive:false,volume:0,blur:false,shake:false});
++ data.position={region:SITE_IDS[0],layer:"L+1",xyz:[x,y+.015-ground(0,115),z-115],yaw:0};
++ seed=JSON.stringify(data);
++ const mem=new Map([[key,seed]]);
++ const store={get length(){return mem.size},getItem:k=>mem.get(k)??null,key:i=>[...mem.keys()][i]??null,setItem:(k,t)=>mem.set(k,t)};
++ const draft=prepareV2Copy(store,app.href);
++ assert.equal(draft.book.writable,true);
++ assert.deepEqual(draft.book.data.position,data.position);
++ assert(!mem.has(copyKey));assert.equal(mem.get(key),seed);
++}finally{await v.close();}
++const preflight={status:"PASS_R20_EDGE_PREFLIGHT_ONLY",origin:app.href,entry:probe.entry,sha256:probe.build.sha256,
++ nativeTrace:native.traceSHA256,edgeAvailable:existsSync(executablePath),fixture:"Synthetic v2 at measured platform, parsed in memory",
++ fieldSHA256:sha(field),browser:"NOT RUN",android:"NOT RUN",performance:"NOT RUN"};
++if(!kind){console.log(JSON.stringify(preflight,null,2));process.exit(0);}
++assert(existsSync(executablePath),"Local Edge missing");
++delete globalThis.location;
++const base=resolve("evidence");
++assert(lstatSync(base).isDirectory()&&!lstatSync(base).isSymbolicLink());
++const out=mkdtempSync(join(base,"edge-r20-"));
++process.env.TEMP=out;process.env.TMP=out;process.env.TMPDIR=out;
++const {chromium}=await import("playwright");
++const mime={".html":"text/html; charset=utf-8",".js":"text/javascript; charset=utf-8",".css":"text/css; charset=utf-8",
++ ".json":"application/json",".wasm":"application/wasm",".png":"image/png",".jpg":"image/jpeg",".webp":"image/webp",
++ ".gltf":"model/gltf+json",".glb":"model/gltf-binary",".ktx2":"image/ktx2",".mp3":"audio/mpeg",".ogg":"audio/ogg"};
++const log={status:"HOLD",scope:"Isolated Windows Edge Web, synthetic station save. No API driving the vehicle, no performance or Android claims.",
++ build:probe.build,events:[],errors:[]};
++const flush=()=>write(join(out,"receipt.json"),JSON.stringify(log,null,2)+"\n");
++const record=(stage,data)=>{log.events.push({stage,...data});flush();};
++let browser;
++try{
++ flush();
++ browser=await chromium.launch({executablePath,headless:true,downloadsPath:out,timeout:90000});
++ const cx=await browser.newContext({viewport:{width:1000,height:650},deviceScaleFactor:1,hasTouch:true,serviceWorkers:"block"});
++ await cx.route("**/*",async route=>{
++  const u=new URL(route.request().url());
++  if(u.origin!==app.origin)return route.abort();
++  const name=decodeURIComponent(u.pathname).slice(1);
++  if(!assets.has(name)){
++   if(!["sw.js","favicon.ico","__windstars_installed_build.json"].includes(name))log.errors.push("missing asset "+name);
++   return route.fulfill({status:404});
++  }
++  return route.fulfill({body:read(join(root,name)),contentType:mime[extname(name)]??"application/octet-stream"});
++ });
++ await cx.addInitScript(({href,key,seed})=>{
++  if(location.href===href&&localStorage.getItem(key)===null)localStorage.setItem(key,seed);
++ },{href:app.href,key,seed});
++ const page=await cx.newPage();
++ page.setDefaultTimeout(60000);
++ page.on("pageerror",e=>log.errors.push(String(e)));
++ await page.goto(app.href,{waitUntil:"domcontentloaded",timeout:90000});
++ await page.waitForFunction(()=>document.body.dataset.ready==="1"||document.querySelector("#loading")?.textContent.includes("加载失败"),
++  null,{timeout:240000,polling:500});
++ assert.equal(await page.locator("body").getAttribute("data-ready"),"1","Full world failed to load");
++ const readState=()=>page.locator("#world").evaluate(canvas=>{
++  const unpack=k=>JSON.parse(canvas.dataset[k]??"null");
++  return {q:unpack("m02UnifiedYard"),model:unpack("m02YardPresentation"),forge:unpack("m02RecoveredForge"),
++   shaft:unpack("m02TideShaft"),park:localStorage.getItem("windstars.m02-unified-yard.park.v1")!==null};
++ });
++ const button=name=>page.locator('#m02-unified-yard-controls [data-yard="'+name+'"]');
++ const wait=async(note,ok)=>{
++  const start=Date.now();
++  while(Date.now()-start<240000){
++   assert.deepEqual(log.errors,[]);
++   const state=await readState(),q=state.q;
++   if(q){
++    assert.equal(q.mine.id,native.vehicle);assert.deepEqual(q.passenger,native.passenger);
++    assert(!q.routeGrant&&!q.occupiedAvatar);
++    assert.deepEqual(q.receiver,{closed:true,donorMounted:false,bufferEnabled:true,bufferSolid:true,authority:false});
++    assert(state.shaft?.noPublicRouting&&state.shaft.closedPort===native.cap.closedPort&&state.shaft.externalCap?.id===native.cap.externalCap.id);
++    assert(state.shaft.externalCap.hit>0&&state.shaft.externalCap.hit<1);
++    assert(state.forge?.owners===3&&state.forge.endBuffers===2&&!state.forge.routable&&Math.abs(state.forge.metres-1040.450733282509)<1e-7);
++    if(ok(q,state))return state;
++   }
++   await page.waitForTimeout(200);
++  }
++  throw Error("Timed out at "+note);
++ };
++ const layout=async name=>{
++  const report=await page.locator("#m02-unified-yard-controls").evaluate(panel=>{
++   const box=panel.getBoundingClientRect(),center=r=>document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);
++   const buttons=[...panel.querySelectorAll("button")].map(b=>{
++    const r=b.getBoundingClientRect();
++    return {action:b.dataset.yard,w:r.width,h:r.height,hit:b.contains(center(r)),enabled:!b.disabled};
++   });
++   const hud=["settings","stick","jump","F","run","attack","dodge","E","Q","R"].flatMap(id=>{
++    const el=document.getElementById(id);if(!el)return [];
++    const r=el.getBoundingClientRect();if(!r.width||!r.height||getComputedStyle(el).visibility==="hidden")return [];
++    return [{id,covered:panel.contains(center(r)),self:el.contains(center(r))}];
++   });
++   return {viewport:[innerWidth,innerHeight],panel:box.toJSON(),buttons,hud};
++  });
++  record(name,report);
++  assert.equal(report.buttons.length,7);
++  assert(report.buttons.every(b=>b.hit&&b.w>=44&&b.h>=44));
++  assert(report.hud.every(h=>!h.covered));
++  for(const id of ["settings","stick","jump"])assert(report.hud.find(h=>h.id===id)?.self,id);
++ };
++ const tap=async name=>{
++  const b=button(name);assert(await b.isVisible()&&await b.isEnabled());
++  assert(await b.evaluate(el=>{const r=el.getBoundingClientRect();return el.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));}));
++  await b.tap();
++ };
++ const shot=async(name,state)=>{
++  const {q,model:m}=state;
++  if(!q.mine.moving){
++   assert(m&&m.collisionShellVisible===false&&m.wheels===4&&m.gaugeM===1.06&&m.draws===(q.dock.open?4:5));
++   assert.equal(m.door!==0,q.dock.open);
++   assert(Math.hypot(...m.body.map((x,i)=>x-[m.collisionCenter.x,m.collisionCenter.y,m.collisionCenter.z][i]))<.002);
++  }
++  const image=await page.screenshot({path:join(out,name+".png"),timeout:60000});
++  record(name,{id:q.mine.id,s:q.s,v:q.v,berth:q.mine.berth,doorOpen:q.dock.open,
++   stationaryModel:q.mine.moving?null:{draws:m.draws,triangles:m.triangles,door:m.door},sha256:sha(image)});
++ };
++ const first=await wait("original platform",(q,s)=>q.grounded&&s.model&&q.v===0&&!s.park);
++ const same=q=>q.dock.serial===first.q.dock.serial;
++ await layout("desktop");await shot("01-store",first);
++ await tap("call");
++ const approach=await wait("approach",q=>same(q)&&q.mine.moving&&q.v>0&&q.s>10);
++ await shot("02-approach",approach);
++ const arrived=await wait("arrival",q=>same(q)&&q.status==="rider-confirmation"&&!q.mine.moving&&q.v===0);
++ assert(Math.abs(arrived.q.s-native.stages.arrival.s)<1e-5);
++ await shot("03-arrival",arrived);
++ for(const [width,height] of [[393,852],[850,470]]){
++  await page.setViewportSize({width,height});await page.waitForTimeout(1000);
++  await layout(width+"x"+height);
++ }
++ await tap("deploy");
++ const open=await wait("ramp",q=>same(q)&&q.dock.open&&q.dock.bodyFixed&&q.dock.physicalPlate&&q.v===0);
++ assert(open.q.dock.bench?.benchSupported&&open.q.dock.bench?.standSupported);
++ assert(await button("park").isDisabled()&&await button("call").isDisabled());
++ await shot("04-open",open);
++ await tap("retract");
++ await wait("closed",q=>same(q)&&!q.dock.open&&!q.dock.bodyFixed&&!q.dock.physicalPlate);
++ await tap("park");
++ const parked=await wait("returned",(q,s)=>same(q)&&q.mine.berth===first.q.mine.berth&&!q.mine.moving&&q.v===0&&s.park);
++ assert.deepEqual(parked.q.mine.xyz,first.q.mine.xyz);
++ await shot("05-returned",parked);
++ await tap("call");await wait("second summon",q=>same(q)&&q.mine.moving&&q.v>.25);
++ await tap("stop");const stopped=await wait("braked",q=>same(q)&&q.v===0&&q.status==="brake-both");
++ assert(!stopped.q.dock.open);
++ await shot("06-braked",stopped);
++ assert(await page.evaluate(({key,seed,copyKey})=>localStorage.getItem(key)===seed&&!!localStorage.getItem(copyKey),{key,seed,copyKey}));
++ assert.deepEqual(log.errors,[]);
++ log.status="PASS_R20_EDGE_YARD_TOUCH";flush();
++}catch(e){log.error=String(e);flush();throw e;}
++finally{await browser?.close();console.log(log.status,out);}

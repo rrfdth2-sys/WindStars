@@ -1,0 +1,29 @@
+{
+  "status": "PASS_FORWARD_AND_ROLLBACK",
+  "baseTrackedFiles": 799,
+  "existingFilesChanged": [
+    "src/cartography/m02-transfer-travel.ts",
+    "tools/m02-world-preview.mjs"
+  ],
+  "newTests": [
+    "tests/m02-r20-summon-build.local.mjs",
+    "tests/m02-r20-summon-native.local.mjs",
+    "tests/m02-r20-summon-parity.local.mjs",
+    "tests/m02-r20-summon-edge.local.mjs"
+  ],
+  "sharedPinsUnchanged": 12,
+  "previousYardBundleHashesUnchanged": 3,
+  "combinedPatchSHA256": "bc124ad03e53d05a1c6574a0ae166dd169128a6c7feefcf1958551a4fe92929a",
+  "stages": [
+    "c1736efbfa9f8f2ee20a4ddd21b6961d66174c08052d381f2cba261b9305143f",
+    "209ec3aa110f307c0f575cb39665ec96d4f68147a83a0fbc60b15155529efbd8",
+    "fdb9d8d137bbf7cc0855181c01f10e4b98145b012377ee3dc18ef7101a405ecc"
+  ],
+  "results": {
+    "combinedApply": true,
+    "combinedRollback": true,
+    "orderedStages": true,
+    "orderedRollback": true
+  },
+  "scope": "Independent replay scratch. The remote rail tree does not contain the local R20 display modules. Apply patches to the matching isolated R20 snapshot only."
+}
