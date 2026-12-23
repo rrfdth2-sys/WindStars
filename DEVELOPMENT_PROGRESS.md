@@ -780,3 +780,7 @@ or an Android benchmark. Old-map B24 geometry and storage untouched.
 ### R22.1 输入与兼容性回归
 - 固定 3604840 复测，运行时代码与 9136ff6 相同。[多指、键盘及模拟手柄](checks/c03-liyue-r22/logs/touch-patch.txt)通过。包括压住前进绕视、速攀、侧移、蹬离、松手、手柄断开与存档隔离。
 - [角色、战斗、飞行、水域、交通平台与存档](checks/c03-liyue-r22/logs/reg-patch.txt)逐条执行并通过。使用 tests/c03-court-climb.mjs 和 checks/c03-liyue-r22/README.md 复现。安卓真机与实体手柄未验。
+
+### R22.1 起跳抓墙与蹬离录像
+- 接续 98f8d26。使用 Chromium 模拟触屏事件操作演武场，助跑起跳、空中抓墙、右斜移和转镜头、蹬墙、下落、重落地和重新站立通过。WALL_JUMP=1 可复测，加 FILM=1 可录制。连续 144 帧保留游戏内的触屏操作界面。[下载与动作记录](checks/c03-liyue-r22/README.md)
+- 恢复入口为当前开发分支、tests/c03-court-climb.mjs、checks/c03-liyue-r22/README.md。没有合并其他开发分支，没有替换正式安装包。尚未使用实体手柄或 Android 真机进行性能和手感测试。

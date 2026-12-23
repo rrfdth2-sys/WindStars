@@ -100,6 +100,71 @@ await withBrowser(async (page) => {
   film = !!process.env.FILM;
   await go(12);
   await hold();
+  // A second uncut take uses only touch controls. It starts with a
+  // running jump, shifts the joystick diagonally while orbiting, and
+  // jumps clear of the wall all the way through the landing recovery.
+  if (process.env.WALL_JUMP) {
+    await go(22);
+    await touch("touchStart", stick, await point("jump", 2));
+    await go(4);
+    const takeoff = await shot("takeoff");
+    assert(takeoff.anim === "jump" && !takeoff.ground && takeoff.vel[1] > 4);
+    await release();
+    await hold();
+    await go(48);
+    const caught = await shot("catch");
+    assert(caught.climb && caught.at[1] > start.at[1] + 2);
+    const dx = (await page.locator("#stick").boundingBox()).width * 0.29;
+    const view = { id: 3, x: 238, y: 138 };
+    await touch("touchStart", stick, view);
+    for (let i = 1; i <= 24; i++) {
+      const a = 0.5 - 0.5 * Math.cos((Math.PI * i) / 24);
+      await touch(
+        "touchMove",
+        { ...stick, x: stick.x + dx * Math.min(i / 5, 1) },
+        { ...view, x: view.x + 227 * a, y: view.y + 15 * a },
+      );
+      await go(2);
+    }
+    const side = await shot("across");
+    assert(
+      side.climb &&
+        side.at[0] > caught.at[0] + 0.26 &&
+        side.at[1] > caught.at[1] + 0.6 &&
+        Math.abs(side.camera[0] - side.at[0]) > 2,
+    );
+    await touch(
+      "touchStart",
+      { ...stick, x: stick.x + dx },
+      { ...view, x: view.x + 227, y: view.y + 15 },
+      await point("jump", 4),
+    );
+    await go(2);
+    await release();
+    await go(8);
+    const kick = await shot("kick");
+    assert(
+      !kick.climb &&
+        kick.anim === "jump" &&
+        kick.vel[1] > 4 &&
+        kick.at[2] > side.at[2] + 0.14,
+    );
+    await go(60);
+    const fall = await shot("fall");
+    assert(!fall.climb && !fall.ground && fall.vel[1] < -3);
+    await go(46);
+    const land = await shot("land");
+    assert(land.ground && /^(hard|land)$/.test(land.anim));
+    await go(38);
+    const rest = await shot("rest");
+    assert(rest.ground && !rest.grip && !rest.climb && rest.anim === "idle");
+    assert(Math.abs(rest.at[1] - start.at[1]) < 0.03);
+    console.log(
+      "PASS running jump, catch, traverse, kick, fall, land, idle",
+      frame,
+    );
+    return;
+  }
   const orbit = !!process.env.ORBIT;
   const camera = (n) => {
     const ease = (t) =>

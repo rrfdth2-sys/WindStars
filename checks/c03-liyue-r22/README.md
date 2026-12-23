@@ -1,6 +1,6 @@
 # 云上演武场 R22.1 · 凌云壁
 
-[安卓独立体验包](https://raw.githubusercontent.com/rrfdth2-sys/WindStars/5ea5be90e1340d98d54fc739f1a460028854abc6/WindStars-Court-R22.1.apk) · [新旧动作对比与慢放](https://raw.githubusercontent.com/rrfdth2-sys/WindStars/5ea5be90e1340d98d54fc739f1a460028854abc6/WindStars-Climb-R22.mp4) · [原速操作录像](https://raw.githubusercontent.com/rrfdth2-sys/WindStars/5ea5be90e1340d98d54fc739f1a460028854abc6/WindStars-Wall-R22.mp4) · [Web 压缩包](https://raw.githubusercontent.com/rrfdth2-sys/WindStars/5ea5be90e1340d98d54fc739f1a460028854abc6/WindStars-Court-R22.1.zip) · [文件校验](SHA256SUMS.txt)
+[安卓独立体验包](https://raw.githubusercontent.com/rrfdth2-sys/WindStars/5ea5be90e1340d98d54fc739f1a460028854abc6/WindStars-Court-R22.1.apk) · [起跳抓墙与蹬离](https://raw.githubusercontent.com/rrfdth2-sys/WindStars/1aad0d4bcb10fc6173e425b904c063b7fe1bfb90/WindStars-Wall-Jump-R22.1.mp4) · [新旧动作对比与慢放](https://raw.githubusercontent.com/rrfdth2-sys/WindStars/5ea5be90e1340d98d54fc739f1a460028854abc6/WindStars-Climb-R22.mp4) · [原速操作录像](https://raw.githubusercontent.com/rrfdth2-sys/WindStars/5ea5be90e1340d98d54fc739f1a460028854abc6/WindStars-Wall-R22.mp4) · [Web 压缩包](https://raw.githubusercontent.com/rrfdth2-sys/WindStars/5ea5be90e1340d98d54fc739f1a460028854abc6/WindStars-Court-R22.1.zip) · [文件校验](SHA256SUMS.txt)
 
 推荐安装「云上演武场 R22.1」。临时测试签名，包名 `art.windstars.court.r22p1`，可与旧体验版和正式版共存。最低 Android 8，系统 WebView 需要支持 WebGL 2。Web 包解压后通过本地静态 HTTP 服务打开。
 
@@ -13,6 +13,14 @@
 [原速录像记录](logs/film.txt)来自运动中的游戏画面。左手推杆同时右手转镜头，真实 WebGL 绘制 156 个不同的连续画面，按模拟时间播放 5.2 秒。视频无音轨。[回下载核对](logs/wall-downloads.txt)。
 
 [对比视频](https://raw.githubusercontent.com/rrfdth2-sys/WindStars/5ea5be90e1340d98d54fc739f1a460028854abc6/WindStars-Climb-R22.mp4)全长 14.53 秒。先看 5.2 秒的真实演武场操作，接着看 R21 和 R22 的侧面对比，最后 0.5 倍速看翻越。侧面镜头用相同物理输入和时间，旧版会先到台顶。[采集记录](logs/sides.txt) · [编码信息](logs/encode.txt)。两段录像录自 R22。补丁的高墙测试数据分列如下。
+
+## R22.1 实际操作录像
+
+[起跳抓墙与蹬墙落地](https://raw.githubusercontent.com/rrfdth2-sys/WindStars/1aad0d4bcb10fc6173e425b904c063b7fe1bfb90/WindStars-Wall-Jump-R22.1.mp4)从助跑开始，保留推杆、跳跃键、斜移和镜头操作。抓墙时保持摇杆朝前。左拇指逐渐偏向右上，右手转动镜头。按「蹬」后松开摇杆，即可观察落地缓冲和起身。录像为 844 × 390 的真实演武场画面，按固定物理时间每两步输出一帧，共 144 帧，30 帧/秒、4.8 秒，无剪切，无音轨。录制环境为 Chromium 移动触屏模拟。播放帧率不代表设备性能。
+
+![起跳、抓墙、横移、蹬离、下落与缓冲](jump.jpg)
+
+[输入复验](logs/jump-probe.txt) · [录像中的实际状态](logs/jump-film.txt) · [视频解码检查](logs/jump-encode.txt) · [下载复核](logs/jump-downloads.txt)
 
 ## R22.1 的高墙修正
 
@@ -94,6 +102,9 @@ npm run test:c03-climb
 bash checks/c03-liyue-r22/check-poses.sh
 ORBIT=1 OUT=v03-shots/r22/inputs node tests/c03-court-climb.mjs
 FILM=1 ORBIT=1 OUT=v03-shots/r22/movie node tests/c03-court-climb.mjs
+WALL_JUMP=1 OUT=v03-shots/r22/jump-input node tests/c03-court-climb.mjs
+WALL_JUMP=1 FILM=1 OUT=v03-shots/r22/jump node tests/c03-court-climb.mjs
+bash checks/c03-liyue-r22/encode-jump.sh v03-shots/r22/jump
 VITE_C03_COURT=1 npm run build
 # 设置 ANDROID_HOME（API 35 和 Build Tools 35.0.0）与 ECJ_JAR 后运行
 bash checks/c03-liyue-r22/package.sh 22.1
