@@ -1,0 +1,97 @@
+diff --git a/tools/m02-world-preview.mjs b/tools/m02-world-preview.mjs
+index fed64ad2a4d224266844ed7ae3a1f6f54d29ba43..12063798fa9482466f8d9f1540b61ec20aff9367 100644
+--- a/tools/m02-world-preview.mjs
++++ b/tools/m02-world-preview.mjs
+@@ -110,8 +110,24 @@ try{
+  // Its compiler ignores a mere build mode for import.meta.env.PROD.
+  // Keep the genuine production native entry, not a development preview.
+  process.env.NODE_ENV="production";
+- await build({configFile:resolve("vite.m02-world.config.ts"),mode:"production",build:{outDir,emptyOutDir:false}});
++ // Only the pinned R20 Web host has this complete, closed yard. Keep the
++ // existing optional presentation for other trials and allow an explicit A/B.
++ const r20Yard=unified&&!!c03Bytes&&!process.env.WS_ANDROID_RAIL_PREVIEW&&[
++   "WS_RECOVERY_SEALED_FORGE","WS_M02_UNIFIED_YARD_OPTIN","WS_M02_UNIFIED_YARD_DOCK_OPTIN",
++   "WS_M02_UNIFIED_YARD_BENCH_OPTIN","WS_M02_UNIFIED_YARD_SEAT_OPTIN",
++   "WS_M02_YARD_SHAFT_CLOSED_RECEIVER_OPTIN","WS_M02_YARD_SAFE_RELOAD_OPTIN"
++ ].every(key=>process.env[key]==="1");
++ const yardMode=process.env.VITE_WS_PRIVATE_YARD_PRESENTATION??"1";
++ if(r20Yard)assert(["","0","1"].includes(yardMode),"Unexpected R20 yard presentation flag");
++ await build({configFile:resolve("vite.m02-world.config.ts"),mode:"production",build:{outDir,emptyOutDir:false},
++   // The in-memory loader avoids creating .vite-temp in shared node_modules.
++   ...(r20Yard?{configLoader:"runner",define:{"import.meta.env.VITE_WS_PRIVATE_YARD_PRESENTATION":enc(yardMode)}}:{})});
+  const result=inventory(outDir);
++ if(r20Yard){
++   const chunks=result.filter(f=>f.name.endsWith(".js")).map(f=>read(join(outDir,f.name),"utf8"));
++   for(const marker of ["yard.mine.planked-body","yard-mobile-presentation","m02YardPresentation"])
++     assert.equal(chunks.some(js=>js.includes(marker)),yardMode==="1","R20 yard bundle mismatch: "+marker);
++ }
+  assert.deepEqual(result.filter(retained),approved,"an authored asset was changed by rail build");
+  const returning=process.env.WS_M02_RETURN_SAMPLE==="1";
+  const mode=process.env.WS_M02_TEMPLATE??"",through=process.env.WS_M02_THROUGH==="1";
+@@ -130,6 +146,7 @@ try{
+  }
+  const gManual=process.env.WS_U01_G_MANUAL_LIFT==="1";
+  const receipt={scope:"ISOLATED WEB ONLY",source:{world:expectedField,earlierWeb:expectedWeb,
++   ...(r20Yard?{yardPresentation:{enabled:yardMode==="1",bundleChecked:true}}:{}),
+    ...(c03Bytes?{c03Model:{sha256:c03ModelSHA,source:"R20 Integrated Full World",commit:"6514f043d7d1e4bf97ab13f4f128903595fb80de"}}:{}),
+    ...(process.env.WS_M02_MINI_FRAME_METER_OPTIN==="1"?{miniFrameMeter:{scope:process.env.WS_ANDROID_RAIL_PREVIEW,stepCadence:"unchanged",measure:"JS wall timings; no GPU/internal Rapier profiler"}}:{}),
+    ...(coldInput?{closedReturn:{sha256:process.env.WS_U01_RETURN_COLD,authorized:false,weather:"NOT RUN",mouthPilot:process.env.WS_U01_RETURN_MOUTH_PILOT??null}}:{}),
+diff --git a/tests/m02-r20-summon-build.local.mjs b/tests/m02-r20-summon-build.local.mjs
+new file mode 100644
+index 0000000000000000000000000000000000000000..bb268b879a60f6c82bffa96e44ee73bc0221feb3
+--- /dev/null
++++ b/tests/m02-r20-summon-build.local.mjs
+@@ -0,0 +1,53 @@
++// Run from a local R20 source root after building the default and the explicit
++// VITE_WS_PRIVATE_YARD_PRESENTATION=0 control. No browser, network or writes.
++import assert from "node:assert/strict";
++import {createHash} from "node:crypto";
++import {readFileSync as read,readdirSync,lstatSync} from "node:fs";
++import {join,resolve} from "node:path";
++import {pathToFileURL} from "node:url";
++
++export const sha=bytes=>createHash("sha256").update(bytes).digest("hex");
++export function inventory(root){
++ return readdirSync(root,{recursive:true}).map(n=>n.replaceAll("\\","/")).sort().flatMap(name=>{
++  const p=join(root,name),f=lstatSync(p);assert(!f.isSymbolicLink());
++  return f.isFile()?[{name,bytes:f.size,sha256:sha(read(p))}]:[];
++ });
++}
++export function verify(root){
++ const receipt=JSON.parse(read(root+".receipt.json")),inv=inventory(root);
++ assert.equal(sha(JSON.stringify(inv)),receipt.result.sha256);
++ assert.equal(inv.length,receipt.result.files);
++ assert.equal(inv.reduce((total,f)=>total+f.bytes,0),receipt.result.bytes);
++ assert(receipt.source.c03Model&&receipt.source.closedReturn.authorized===false&&receipt.source.shaft.publicRoute===false);
++ assert.equal(sha(read(join(root,receipt.source.shaft.site))),receipt.source.shaft.pin);
++ assert.equal(sha(read(join(root,"v01f/return-closed.json"))),receipt.source.closedReturn.sha256);
++ const on=receipt.source.yardPresentation?.enabled;assert.equal(typeof on,"boolean");
++ assert(receipt.source.yardPresentation.bundleChecked);
++ const one=prefix=>{
++  const chunks=inv.filter(f=>f.name.startsWith("assets/"+prefix)&&f.name.endsWith(".js"));
++  assert.equal(chunks.length,1,prefix);return chunks[0];
++ };
++ const main=one("index-"),dual=one("m02-dual-entry-"),yard=one("m02-unified-yard.");
++ const code=f=>read(join(root,f.name),"utf8");
++ assert(read(join(root,"index.html"),"utf8").includes(main.name));
++ assert(code(main).includes(dual.name.slice(7))&&code(dual).includes(yard.name.slice(7)));
++ const body=code(yard),markers={};
++ for(const k of ["m02UnifiedYard","physicalPlate","benchSupported","yard.mine.planked-body",
++  "yard.mine.two-steel-wheels.","yard.mine.gate.left","yard.mine.gate.right","yard-mobile-presentation","m02YardPresentation"]){
++  markers[k]=body.includes(k);
++  assert.equal(markers[k],on||["m02UnifiedYard","physicalPlate","benchSupported"].includes(k),k);
++ }
++ return {receipt,inv,probe:{build:receipt.result,enabled:on,entry:[main.name,dual.name,yard.name],yard,markers}};
++}
++if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.url){
++ const [a,b]=process.argv.slice(2);assert(a&&b,"Usage: node tests/m02-r20-summon-build.local.mjs ON_WEB OFF_WEB");
++ const active=verify(a),control=verify(b);
++ assert(active.probe.enabled&&!control.probe.enabled);
++ assert.equal(control.receipt.result.sha256,"d1670469728319ffb041276bfa50ee6f9534cb08e542d677d85d38560ec21a75");
++ const retained=inv=>inv.filter(f=>f.name!=="index.html"&&!f.name.startsWith("assets/"));
++ assert.deepEqual(retained(active.inv),retained(control.inv));
++ console.log(JSON.stringify({status:"PASS_R20_BUNDLE_AB",node:process.version,platform:process.platform,
++  enabled:active.probe,disabled:control.probe,byteDelta:active.receipt.result.bytes-control.receipt.result.bytes,
++  retainedFiles:retained(active.inv).length,retainedInventorySHA256:sha(JSON.stringify(retained(active.inv))),
++  scope:"Compiled Web entry and retained resources only. Native interaction, WebGL, Edge, Android, performance and signing NOT RUN in this check."},null,2));
++}
