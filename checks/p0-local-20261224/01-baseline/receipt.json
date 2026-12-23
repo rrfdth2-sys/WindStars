@@ -1,0 +1,2642 @@
+{
+  "schema": "windstars.p0-local-baseline.v1",
+  "scope": "Single Windows headless Edge frame on the recovered local full-world snapshot, synthetic v2 only. Not a frame-time result.",
+  "base": {
+    "repository": "rrfdth2-sys/WindStars",
+    "reviewBase": "31d87dfcc4014d6d55dc5a656aa0bf6a6e5298dd",
+    "tree": "9533b78a0defb074c229f9cf3890a46effddcadd",
+    "candidateFiles": 797,
+    "localMatch": 797,
+    "compared": [
+      {
+        "ref": "audit/m02-mini-remaining-perf",
+        "sha": "31d87dfcc4014d6d55dc5a656aa0bf6a6e5298dd",
+        "same": 748,
+        "different": 20,
+        "missing": 29
+      },
+      {
+        "ref": "artifacts/c03-court-r20",
+        "sha": "5cb2fb35fe126d6a44573c311432afbe5d1cd5c7",
+        "same": 0,
+        "different": 1,
+        "missing": 796
+      },
+      {
+        "ref": "feature/m02-android-perf-host",
+        "sha": "412d175dcf0527ccd202d8c15e352e48873aba9b",
+        "same": 741,
+        "different": 21,
+        "missing": 35
+      },
+      {
+        "ref": "feature/m02-order7-yard-gear-regression",
+        "sha": "eb26d8cf941565e5fb14cb92b71b5b5289682320",
+        "same": 725,
+        "different": 24,
+        "missing": 48
+      },
+      {
+        "ref": "feature/m02-android-mini-host",
+        "sha": "eff6e36bd1142b416d8a4f99b4baf59e783e7b19",
+        "same": 741,
+        "different": 21,
+        "missing": 35
+      },
+      {
+        "ref": "feature/m02-yard-safe-reload",
+        "sha": "5d143860c6f33340f9ab96c7189e4588de9b647f",
+        "same": 726,
+        "different": 23,
+        "missing": 48
+      },
+      {
+        "ref": "feature/m02-unified-sealed-forge",
+        "sha": "ccedb4b9ab704fa51506cc4a9fffddc479e38ff8",
+        "same": 687,
+        "different": 24,
+        "missing": 86
+      },
+      {
+        "ref": "integration/m02-walk-transfer-20261220",
+        "sha": "fde824701558c054ab932d8bfecad3a937d587ed",
+        "same": 741,
+        "different": 21,
+        "missing": 35
+      },
+      {
+        "ref": "audit/m02-preview-forge-collider-lifecycle",
+        "sha": "1d22e2cba07497e29588e74f0bafdc75c1d7cc0e",
+        "same": 744,
+        "different": 20,
+        "missing": 33
+      }
+    ],
+    "entry": {
+      "before": "fed64ad2a4d224266844ed7ae3a1f6f54d29ba43",
+      "remote": "7f3719b0b11f2db08564062e0261a16db5e8cc00"
+    }
+  },
+  "builds": [
+    {
+      "tag": "original",
+      "mode": "default",
+      "audit": "clean",
+      "node": "v24.14.0",
+      "result": {
+        "files": 93,
+        "bytes": 27946980,
+        "sha256": "d1670469728319ffb041276bfa50ee6f9534cb08e542d677d85d38560ec21a75"
+      },
+      "scope": "read-only-v2-to-u01-g-m02-unified",
+      "world": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+      "closedReturn": "33c3546382de0fc80de75d4b37e500555c8a88d14a4898dff21b6969fe6b0868",
+      "shaft": "4677cfc2ae3910c69fa8c5bbf40c958051edca38982b0aa26a8a67cb614abd40",
+      "surfaceFlora": "6dfcb5e33583a30bc7e730e3010c4a9a2188f3e94e620caf76ce272f26685b5c"
+    },
+    {
+      "tag": "survey-off",
+      "mode": "off",
+      "audit": "audit",
+      "node": "v24.14.0",
+      "result": {
+        "files": 93,
+        "bytes": 27951112,
+        "sha256": "9733758e462857bb05681cb23d3d240a4b1977778ef49848e07b1d40fd2424ea"
+      },
+      "scope": "read-only-v2-to-u01-g-m02-unified",
+      "world": "5f8dda3f718691496ee73b17378a9d4e8ba35e2ba39e227682b01fe52da21fd4",
+      "closedReturn": "33c3546382de0fc80de75d4b37e500555c8a88d14a4898dff21b6969fe6b0868",
+      "shaft": "4677cfc2ae3910c69fa8c5bbf40c958051edca38982b0aa26a8a67cb614abd40",
+      "surfaceFlora": "6dfcb5e33583a30bc7e730e3010c4a9a2188f3e94e620caf76ce272f26685b5c"
+    }
+  ],
+  "otherAttempts": [
+    {
+      "entry": "survey-off/yard/0",
+      "status": "HOLD",
+      "reason": "加载失败 · Error: 存档保护 · 无法还原原位置，未改写进度",
+      "eventualReady": null
+    },
+    {
+      "entry": "survey-off/tide/0",
+      "status": "HOLD",
+      "reason": "page.waitForFunction: Timeout 88000ms exceeded.",
+      "eventualReady": "1"
+    }
+  ],
+  "redactions": "Excluded temporary profile, screenshots, filesystem paths and failure stack traces. Synthetic fixture and raw static probes preserved.",
+  "sample": {
+    "tag": "survey-a",
+    "utc": "2026-12-23T18:55:55.333Z",
+    "browser": "159.0.4402.78",
+    "script": "d7ab593876d19e37bbf72f5490ebe804d580d407caf47509279e08f4c267b2d6",
+    "fixture": "7e49f1f2860dbc7cf6ef484e6f0c7d10d031c220ed3ddaf8b5f2aff23fd2b3e5",
+    "entry": "survey-off/meadow/0",
+    "source": {
+      "files": 93,
+      "bytes": 27951112,
+      "sha256": "9733758e462857bb05681cb23d3d240a4b1977778ef49848e07b1d40fd2424ea"
+    },
+    "seed": {
+      "worldId": "windstars",
+      "saveSchemaVersion": 2,
+      "unlocked": [
+        "windstars.base.site.meadow",
+        "windstars.base.site.mirror"
+      ],
+      "stars": [
+        "windstars.base.star.006",
+        "windstars.base.star.021"
+      ],
+      "quests": [],
+      "visits": [
+        "windstars.test.unmodified"
+      ],
+      "items": [],
+      "enabled": [],
+      "position": null,
+      "clock": {
+        "hour": 10.35,
+        "elapsed": 0,
+        "seed": 73491,
+        "mode": 0,
+        "wet": 0,
+        "snow": 0,
+        "flow": false
+      },
+      "prefs": {
+        "quality": 0,
+        "adaptive": false,
+        "volume": 0,
+        "fps": 0,
+        "shake": false,
+        "blur": false,
+        "flash": false
+      }
+    },
+    "freeGiB": 4.468391418457031,
+    "errors": [],
+    "faults": [],
+    "warnings": [
+      "using deprecated parameters for the initialization function; pass a single object instead"
+    ],
+    "status": "PASS",
+    "boot": {
+      "ready": "1",
+      "gpu": "ANGLE (AMD, AMD Radeon RX 7700S (0x00007480) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "res": [
+        653,
+        361
+      ],
+      "sealed": {
+        "metres": 1040.450733282509,
+        "regions": 10,
+        "parts": 52211,
+        "endBuffers": 2,
+        "routable": false,
+        "owners": 3,
+        "scope": "PHYSICAL INSTALLATION ONLY"
+      },
+      "owners": [
+        "m02.silver-foothills",
+        "m02.jade-mirror.intertie.passage",
+        "m02.ridge-tide"
+      ],
+      "shaft": {
+        "id": "m02.ridge-tide.loaded",
+        "noPublicRouting": true,
+        "port": "m02.ridge-link.run.end",
+        "cap": {
+          "id": "m02.ridge-link.saddle.limit",
+          "contact": [
+            0.20599928319454192,
+            0.2059992980957031
+          ],
+          "hit": 0.5514186024665833
+        }
+      },
+      "yard": {
+        "receiver": {
+          "closed": true,
+          "donorMounted": false,
+          "bufferEnabled": true,
+          "bufferSolid": true,
+          "authority": false
+        },
+        "grant": false
+      },
+      "station": "m02.jade-west-return.bank",
+      "board": "false",
+      "jade": false,
+      "player": "true",
+      "feet": "true"
+    },
+    "bootMs": 106098,
+    "oldAtBoot": {
+      "unchanged": [
+        "windstars.save.2",
+        "wind-stars-v1",
+        "windstars.backup.pre2",
+        "windstars.backup.import",
+        "windstars.u01-g-copy-v2.windstars.save.2",
+        "windstars.u01-g-ridge-link-copy-v2.windstars.save.2",
+        "windstars.u01-g-ridge-tide-shaft-copy-v2.windstars.save.2",
+        "windstars.u01-g-jade-mirror-copy-v2.windstars.save.2"
+      ],
+      "hashes": [
+        "37aa00d2f74d90aa7a1d81a20e83a9d2e52a389a06d9324577b3edc74ad2bbfd",
+        "89a53a9680b7b3cf8ee4a2ab1289b0bc869811b4422b4910e933152b702b7787",
+        "d1aa51b65c959c4ed24259295c7260834208811a624fb6ba9433e2590cedcbc8",
+        "953b565e1c0ad46cfcf7ade294dea47e02df1459fc3bd8654e0f129cdf0ab799",
+        "f748698561388c6e4f4f0a564a899be883bbbb8a3b766ecba16a0d40106d1651",
+        "3bee476e5edbb970b20ede0bda32400bcdf3d3a561a7e9dc28ca913f9acb6b34",
+        "f75dc6afbd4c05e73cd71bce9611b38b15238a106268c283bd33098280014bce",
+        "e0017c99bcd647b0dc017b1a097d60528d05b0eab675762a2cdec586f74474aa"
+      ],
+      "copyHash": "e9c89a99c409d2f5e36d4d48b16d6271a1315e6919ff6693af4e27cf2514e7c5",
+      "slot": "windstars.u01-g-m02-unified-copy-v2.windstars.save.2",
+      "position": {
+        "region": "windstars.base.site.meadow",
+        "layer": "L0",
+        "xyz": [
+          0,
+          0.05799999999999983,
+          0
+        ],
+        "yaw": 0
+      },
+      "quality": 0
+    },
+    "frame": {
+      "code": "capture",
+      "quality": 0,
+      "position": [
+        -0.00008380952931474894,
+        18.29824317932129,
+        114.99956512451172
+      ],
+      "camera": [
+        -0.00007939890201669189,
+        20.47531652169868,
+        121.20830541465916
+      ],
+      "quaternion": [
+        -0.05746832034166356,
+        0,
+        0,
+        0.9983473304201839
+      ],
+      "viewport": [
+        653,
+        361
+      ],
+      "draw": 5541,
+      "tri": 2953613,
+      "counts": {
+        "main": {
+          "calls": 5541,
+          "tri": 2953613
+        }
+      },
+      "groups": {
+        "main/mesh": {
+          "calls": 5179,
+          "tri": 652244
+        },
+        "main/other-instance": {
+          "calls": 157,
+          "tri": 719774
+        },
+        "main/scenery": {
+          "calls": 67,
+          "tri": 450294
+        },
+        "main/terrain": {
+          "calls": 60,
+          "tri": 73368
+        },
+        "main/sprite": {
+          "calls": 34,
+          "tri": 68
+        },
+        "main/sealed": {
+          "calls": 15,
+          "tri": 626532
+        },
+        "main/lod": {
+          "calls": 12,
+          "tri": 66804
+        },
+        "main/undergrowth": {
+          "calls": 5,
+          "tri": 9844
+        },
+        "main/meadow": {
+          "calls": 5,
+          "tri": 16281
+        },
+        "main/other": {
+          "calls": 5,
+          "tri": 0
+        },
+        "main/actor": {
+          "calls": 2,
+          "tri": 338404
+        }
+      },
+      "cc0": {
+        "main/CommonTree_5/Bark_NormalTree": {
+          "calls": 8,
+          "tri": 105392
+        },
+        "main/CommonTree_5/Leaves_NormalTree": {
+          "calls": 8,
+          "tri": 72800
+        },
+        "main/Rock_Medium_1/Rocks": {
+          "calls": 6,
+          "tri": 7866
+        },
+        "main/Rock_Medium_3/Rocks": {
+          "calls": 6,
+          "tri": 6786
+        },
+        "main/Bush_Common_Flowers/Leaves_NormalTree": {
+          "calls": 4,
+          "tri": 19800
+        },
+        "main/Bush_Common_Flowers/Flowers": {
+          "calls": 4,
+          "tri": 10296
+        },
+        "main/Flower_3_Group/Leaves": {
+          "calls": 4,
+          "tri": 20590
+        },
+        "main/Flower_3_Group/Flowers": {
+          "calls": 4,
+          "tri": 1305
+        },
+        "main/Fern_1/Leaves": {
+          "calls": 4,
+          "tri": 9216
+        },
+        "main/CommonTree_1/Bark_NormalTree": {
+          "calls": 4,
+          "tri": 73865
+        },
+        "main/CommonTree_1/Leaves_NormalTree": {
+          "calls": 4,
+          "tri": 32640
+        },
+        "main/Pine_2/Bark_NormalTree": {
+          "calls": 3,
+          "tri": 11512
+        },
+        "main/Pine_2/Leaves_Pine": {
+          "calls": 3,
+          "tri": 3080
+        },
+        "main/RockPath_Round_Wide/PathRocks": {
+          "calls": 3,
+          "tri": 73500
+        },
+        "main/Pine_5/Bark_NormalTree": {
+          "calls": 1,
+          "tri": 488
+        },
+        "main/Pine_5/Leaves_Pine": {
+          "calls": 1,
+          "tri": 1158
+        }
+      },
+      "cc0Cells": 1277,
+      "cc0Visible": 197,
+      "cc0Instances": 5500,
+      "materials": {
+        "main/MeshLambertMaterial": {
+          "calls": 4514,
+          "tri": 1767355
+        },
+        "main/MeshStandardMaterial": {
+          "calls": 516,
+          "tri": 174562
+        },
+        "main/MeshBasicMaterial": {
+          "calls": 300,
+          "tri": 213346
+        },
+        "main/valley-floor": {
+          "calls": 60,
+          "tri": 73368
+        },
+        "main/SpriteMaterial": {
+          "calls": 37,
+          "tri": 74
+        },
+        "main/ShaderMaterial": {
+          "calls": 25,
+          "tri": 52718
+        },
+        "main/Rocks": {
+          "calls": 20,
+          "tri": 200034
+        },
+        "main/Leaves_NormalTree": {
+          "calls": 17,
+          "tri": 126140
+        },
+        "main/Bark_NormalTree": {
+          "calls": 16,
+          "tri": 191257
+        },
+        "main/Flowers": {
+          "calls": 9,
+          "tri": 12069
+        },
+        "main/Leaves": {
+          "calls": 8,
+          "tri": 29806
+        },
+        "main/Leaves_Pine": {
+          "calls": 4,
+          "tri": 4238
+        },
+        "main/MI_WoodTrim": {
+          "calls": 4,
+          "tri": 920
+        },
+        "main/PointsMaterial": {
+          "calls": 4,
+          "tri": 0
+        },
+        "main/PathRocks": {
+          "calls": 3,
+          "tri": 73500
+        },
+        "main/calcite-schist": {
+          "calls": 3,
+          "tri": 34226
+        },
+        "main/LineBasicMaterial": {
+          "calls": 1,
+          "tri": 0
+        }
+      },
+      "subjects": {
+        "main/m02.ridge-tide.exchange.physical-lab / MeshLambertMaterial / BoxGeometry": {
+          "calls": 3460,
+          "tri": 41520
+        },
+        "main/m02.ridge-tide / MeshLambertMaterial / BoxGeometry": {
+          "calls": 399,
+          "tri": 121404
+        },
+        "main/m02.ridge-tide.switch / MeshLambertMaterial / BoxGeometry": {
+          "calls": 331,
+          "tri": 3972
+        },
+        "main/Group / MeshStandardMaterial / BoxGeometry": {
+          "calls": 183,
+          "tri": 2196
+        },
+        "main/Group / MeshBasicMaterial / OctahedronGeometry": {
+          "calls": 111,
+          "tri": 960
+        },
+        "main/Group / MeshStandardMaterial / SphereGeometry": {
+          "calls": 90,
+          "tri": 10016
+        },
+        "main/cable-terminal-听云索道 / MeshStandardMaterial / BoxGeometry": {
+          "calls": 80,
+          "tri": 960
+        },
+        "main/Group / MeshStandardMaterial / CylinderGeometry": {
+          "calls": 73,
+          "tri": 3088
+        },
+        "main/m02.workshop.surveyed-earthwork / MeshLambertMaterial / BufferGeometry": {
+          "calls": 62,
+          "tri": 20734
+        },
+        "main/LOD / valley-floor / BufferGeometry": {
+          "calls": 56,
+          "tri": 51736
+        },
+        "main/Group / MeshStandardMaterial / OctahedronGeometry": {
+          "calls": 46,
+          "tri": 368
+        },
+        "main/Group / MeshBasicMaterial / CylinderGeometry": {
+          "calls": 38,
+          "tri": 1216
+        },
+        "main/Mesh / MeshLambertMaterial / BufferGeometry": {
+          "calls": 35,
+          "tri": 292818
+        },
+        "main/Group / MeshBasicMaterial / TorusGeometry": {
+          "calls": 30,
+          "tri": 14976
+        },
+        "main/m02.silver-foothills / MeshLambertMaterial / BoxGeometry": {
+          "calls": 29,
+          "tri": 50496
+        },
+        "main/Mesh / MeshBasicMaterial / OctahedronGeometry": {
+          "calls": 23,
+          "tri": 4280
+        },
+        "main/m02.return-heavy-sample / MeshLambertMaterial / BufferGeometry": {
+          "calls": 22,
+          "tri": 59896
+        },
+        "main/m02.tide-ledge / MeshLambertMaterial / BoxGeometry": {
+          "calls": 22,
+          "tri": 264
+        },
+        "main/Sprite / SpriteMaterial / BufferGeometry": {
+          "calls": 21,
+          "tri": 42
+        },
+        "main/Group / MeshStandardMaterial / DodecahedronGeometry": {
+          "calls": 18,
+          "tri": 648
+        },
+        "main/m02.forge.recovered.closed-survey / MeshLambertMaterial / BoxGeometry": {
+          "calls": 15,
+          "tri": 626532
+        },
+        "main/m02.ridge-tide.exchange.physical-lab / MeshLambertMaterial / CylinderGeometry": {
+          "calls": 14,
+          "tri": 1344
+        },
+        "main/Mesh / MeshBasicMaterial / TorusGeometry": {
+          "calls": 13,
+          "tri": 4816
+        },
+        "main/Group / SpriteMaterial / BufferGeometry": {
+          "calls": 13,
+          "tri": 26
+        },
+        "main/Mesh / ShaderMaterial / BufferGeometry": {
+          "calls": 10,
+          "tri": 26125
+        },
+        "main/Mesh / MeshBasicMaterial / CylinderGeometry": {
+          "calls": 10,
+          "tri": 320
+        },
+        "main/LOD / MeshStandardMaterial / BufferGeometry": {
+          "calls": 9,
+          "tri": 66798
+        },
+        "main/Group / MeshLambertMaterial / PlaneGeometry": {
+          "calls": 8,
+          "tri": 3072
+        },
+        "main/wildflowers / MeshLambertMaterial / BufferGeometry": {
+          "calls": 8,
+          "tri": 314328
+        },
+        "main/Mesh / MeshBasicMaterial / ConeGeometry": {
+          "calls": 8,
+          "tri": 112
+        },
+        "main/Group / MeshStandardMaterial / TorusGeometry": {
+          "calls": 7,
+          "tri": 6816
+        },
+        "main/m02.jade-mirror.intertie.north / MeshLambertMaterial / BufferGeometry": {
+          "calls": 6,
+          "tri": 552
+        },
+        "main/m02.ridge-tide / MeshLambertMaterial / CylinderGeometry": {
+          "calls": 6,
+          "tri": 304
+        },
+        "main/Group / Rocks / BufferGeometry": {
+          "calls": 5,
+          "tri": 164502
+        },
+        "main/m02.tide-ledge / MeshBasicMaterial / PlaneGeometry": {
+          "calls": 5,
+          "tri": 10
+        },
+        "main/mine-lanterns/-4/-2/-7 / MeshLambertMaterial / CylinderGeometry": {
+          "calls": 4,
+          "tri": 512
+        },
+        "main/mine-lanterns/-3/-2/-7 / MeshLambertMaterial / CylinderGeometry": {
+          "calls": 4,
+          "tri": 896
+        },
+        "main/mine-lanterns/-4/-1/-7 / MeshLambertMaterial / CylinderGeometry": {
+          "calls": 4,
+          "tri": 960
+        },
+        "main/mine-lanterns/-5/-1/-8 / MeshLambertMaterial / CylinderGeometry": {
+          "calls": 4,
+          "tri": 320
+        },
+        "main/mine-lanterns/-3/-1/-8 / MeshLambertMaterial / CylinderGeometry": {
+          "calls": 4,
+          "tri": 192
+        },
+        "main/mine-lanterns/-4/-1/-8 / MeshLambertMaterial / CylinderGeometry": {
+          "calls": 4,
+          "tri": 1280
+        },
+        "main/Group / MI_WoodTrim / BufferGeometry": {
+          "calls": 4,
+          "tri": 920
+        },
+        "main/LOD / valley-floor / PlaneGeometry": {
+          "calls": 4,
+          "tri": 21632
+        },
+        "main/cable-terminal-听云索道 / MeshStandardMaterial / CylinderGeometry": {
+          "calls": 4,
+          "tri": 192
+        },
+        "main/cable-terminal-听云索道 / MeshStandardMaterial / TorusGeometry": {
+          "calls": 4,
+          "tri": 3072
+        },
+        "main/Group / ShaderMaterial / BufferGeometry": {
+          "calls": 4,
+          "tri": 3946
+        },
+        "main/m02.silver-foothills / MeshBasicMaterial / PlaneGeometry": {
+          "calls": 4,
+          "tri": 8
+        },
+        "main/m02.silver-foothills / MeshLambertMaterial / CylinderGeometry": {
+          "calls": 4,
+          "tri": 256
+        },
+        "main/m02.jade-mirror.intertie.north / MeshLambertMaterial / BoxGeometry": {
+          "calls": 4,
+          "tri": 48
+        },
+        "main/m02.tide-ledge / MeshLambertMaterial / CylinderGeometry": {
+          "calls": 4,
+          "tri": 256
+        },
+        "main/m02.ridge-tide.exchange.physical-lab / MeshBasicMaterial / SphereGeometry": {
+          "calls": 4,
+          "tri": 400
+        },
+        "main/iris / MeshBasicMaterial / TorusGeometry": {
+          "calls": 3,
+          "tri": 2400
+        },
+        "main/lookout / MeshBasicMaterial / TorusGeometry": {
+          "calls": 3,
+          "tri": 2400
+        },
+        "main/spire / MeshBasicMaterial / TorusGeometry": {
+          "calls": 3,
+          "tri": 2400
+        },
+        "main/windstars.base.zenith / MeshBasicMaterial / TorusGeometry": {
+          "calls": 3,
+          "tri": 2400
+        },
+        "main/m02.silver-foothills / MeshBasicMaterial / SphereGeometry": {
+          "calls": 3,
+          "tri": 280
+        },
+        "main/m02.tide-ledge / MeshBasicMaterial / SphereGeometry": {
+          "calls": 3,
+          "tri": 280
+        },
+        "main/s4/star-fall / ShaderMaterial / BufferGeometry": {
+          "calls": 3,
+          "tri": 617
+        },
+        "main/LOD / SpriteMaterial / BufferGeometry": {
+          "calls": 3,
+          "tri": 6
+        },
+        "main/mine-lanterns/-5/0/-2 / MeshLambertMaterial / CylinderGeometry": {
+          "calls": 2,
+          "tri": 192
+        },
+        "main/mine-lanterns/-4/0/-2 / MeshLambertMaterial / CylinderGeometry": {
+          "calls": 2,
+          "tri": 192
+        },
+        "main/mine-lanterns/-5/-1/-3 / MeshLambertMaterial / CylinderGeometry": {
+          "calls": 2,
+          "tri": 64
+        },
+        "main/mine-lanterns/-4/-1/-3 / MeshLambertMaterial / CylinderGeometry": {
+          "calls": 2,
+          "tri": 128
+        },
+        "main/mine-lanterns/-3/-1/-4 / MeshLambertMaterial / CylinderGeometry": {
+          "calls": 2,
+          "tri": 64
+        }
+      },
+      "rootKinds": {
+        "main/m02.ridge": {
+          "calls": 4219,
+          "tri": 169540
+        },
+        "main/unnamed": {
+          "calls": 811,
+          "tri": 783524
+        },
+        "main/mine.lanterns": {
+          "calls": 96,
+          "tri": 20700
+        },
+        "main/cable.terminal": {
+          "calls": 91,
+          "tri": 4562
+        },
+        "main/m02.workshop": {
+          "calls": 62,
+          "tri": 20734
+        },
+        "main/m02.silver": {
+          "calls": 40,
+          "tri": 51040
+        },
+        "main/m02.tide": {
+          "calls": 34,
+          "tri": 810
+        },
+        "main/cc0.CommonTree": {
+          "calls": 24,
+          "tri": 284697
+        },
+        "main/m02.return": {
+          "calls": 22,
+          "tri": 59896
+        },
+        "main/m02.forge": {
+          "calls": 15,
+          "tri": 626532
+        },
+        "main/m02.jade": {
+          "calls": 13,
+          "tri": 626
+        },
+        "main/cc0.Rock": {
+          "calls": 12,
+          "tri": 14652
+        },
+        "main/Pavilion": {
+          "calls": 9,
+          "tri": 66798
+        },
+        "main/cc0.Bush": {
+          "calls": 8,
+          "tri": 30096
+        },
+        "main/cc0.Flower": {
+          "calls": 8,
+          "tri": 21895
+        },
+        "main/cc0.Pine": {
+          "calls": 8,
+          "tri": 16238
+        },
+        "main/wildflowers": {
+          "calls": 8,
+          "tri": 314328
+        },
+        "main/spire": {
+          "calls": 5,
+          "tri": 42612
+        },
+        "main/windstars.base": {
+          "calls": 5,
+          "tri": 42612
+        },
+        "main/s4.star": {
+          "calls": 5,
+          "tri": 6433
+        },
+        "main/cc0.Fern": {
+          "calls": 4,
+          "tri": 9216
+        },
+        "main/Prop.Crate": {
+          "calls": 4,
+          "tri": 920
+        },
+        "main/Rock.Medium": {
+          "calls": 4,
+          "tri": 1368
+        },
+        "main/iris": {
+          "calls": 4,
+          "tri": 2408
+        },
+        "main/lookout": {
+          "calls": 4,
+          "tri": 2408
+        },
+        "main/cc0.RockPath": {
+          "calls": 3,
+          "tri": 73500
+        },
+        "main/s4.crystal": {
+          "calls": 3,
+          "tri": 174
+        },
+        "main/s4.stone": {
+          "calls": 2,
+          "tri": 15066
+        },
+        "main/Bush.Common": {
+          "calls": 2,
+          "tri": 1368
+        },
+        "main/forge.horizon:0": {
+          "calls": 1,
+          "tri": 15360
+        },
+        "main/network.rock": {
+          "calls": 1,
+          "tri": 16806
+        },
+        "main/network.prism": {
+          "calls": 1,
+          "tri": 384
+        },
+        "main/network.geology": {
+          "calls": 1,
+          "tri": 32046
+        },
+        "main/network.west": {
+          "calls": 1,
+          "tri": 1796
+        },
+        "main/forge.skyline": {
+          "calls": 1,
+          "tri": 26496
+        },
+        "main/s4.lantern": {
+          "calls": 1,
+          "tri": 1968
+        },
+        "main/s4.cavern": {
+          "calls": 1,
+          "tri": 464
+        },
+        "main/Liora": {
+          "calls": 1,
+          "tri": 169202
+        },
+        "main/m02.formation": {
+          "calls": 1,
+          "tri": 8
+        },
+        "main/ambient.petals": {
+          "calls": 1,
+          "tri": 864
+        },
+        "main/s4.lake": {
+          "calls": 1,
+          "tri": 3050
+        },
+        "main/s4.echo": {
+          "calls": 1,
+          "tri": 416
+        },
+        "main/network.seep": {
+          "calls": 1,
+          "tri": 0
+        },
+        "main/network.droplets": {
+          "calls": 1,
+          "tri": 0
+        },
+        "main/ambient.motes": {
+          "calls": 1,
+          "tri": 0
+        }
+      },
+      "rider": {
+        "hits": 0,
+        "candidates": 0,
+        "baseM": 0,
+        "rangeM": 0,
+        "material": "",
+        "blocked": false
+      },
+      "checks": {
+        "total": 66225,
+        "i": 66225,
+        "enabled": 66220,
+        "sensors": 0,
+        "staticCount": 64796,
+        "bodies": 1414,
+        "buffers": [
+          {
+            "handle": 3.968132438845e-312,
+            "position": [
+              -32.56130599975586,
+              -24.41546058654785,
+              -175.32733154296875
+            ],
+            "half": [
+              0.1599999964237213,
+              1.600000023841858,
+              2.049999952316284
+            ],
+            "active": true
+          },
+          {
+            "handle": 3.96813243885e-312,
+            "position": [
+              -92.94154357910156,
+              -28.701692581176758,
+              117.0313491821289
+            ],
+            "half": [
+              0.1599999964237213,
+              1.600000023841858,
+              2.049999952316284
+            ],
+            "active": true
+          }
+        ],
+        "capsule": true,
+        "chunks": [
+          "-1,2",
+          "-1,3",
+          "-1,4",
+          "-2,2",
+          "-2,3",
+          "-2,4",
+          "0,2",
+          "0,3",
+          "0,4"
+        ],
+        "blockers": 1045,
+        "handles": "89273f8e535a49ae8381ec1adf2bbe78acb202204c9c89d765c52b98a02d28e6",
+        "statics": "722eebe1904ca9472a51bae71d1a8b5dfb8d43c482e91bf9e14ed50674eb526b",
+        "blockerHash": "c25c588064a2b713cc016caea31b0999a12076163740a809a599e9e5795d4993",
+        "probes": [
+          {
+            "group": "behind",
+            "origin": [
+              -0.00008380952931474894,
+              20.29824317932129,
+              119.99956512451172
+            ],
+            "dir": [
+              0,
+              -1,
+              0
+            ],
+            "range": 15,
+            "hit": [
+              6.40842761573e-312,
+              1.4481289386749268,
+              -0.06498442590236664,
+              0.996972918510437,
+              -0.04268655553460121
+            ]
+          },
+          {
+            "group": "side",
+            "origin": [
+              -0.00008380952931474894,
+              20.29824317932129,
+              119.99956512451172
+            ],
+            "dir": [
+              1,
+              0,
+              0
+            ],
+            "range": 10,
+            "hit": null
+          },
+          {
+            "group": "side",
+            "origin": [
+              -0.00008380952931474894,
+              20.29824317932129,
+              119.99956512451172
+            ],
+            "dir": [
+              -1,
+              0,
+              0
+            ],
+            "range": 10,
+            "hit": null
+          },
+          {
+            "group": "behind",
+            "origin": [
+              -0.00008380952931474894,
+              20.29824317932129,
+              116.99956512451172
+            ],
+            "dir": [
+              0,
+              -1,
+              0
+            ],
+            "range": 15,
+            "hit": [
+              6.40842761573e-312,
+              1.6703171730041504,
+              -0.10505426675081253,
+              0.9838467836380005,
+              -0.14494572579860687
+            ]
+          },
+          {
+            "group": "side",
+            "origin": [
+              -0.00008380952931474894,
+              20.29824317932129,
+              116.99956512451172
+            ],
+            "dir": [
+              1,
+              0,
+              0
+            ],
+            "range": 10,
+            "hit": null
+          },
+          {
+            "group": "side",
+            "origin": [
+              -0.00008380952931474894,
+              20.29824317932129,
+              116.99956512451172
+            ],
+            "dir": [
+              -1,
+              0,
+              0
+            ],
+            "range": 10,
+            "hit": null
+          },
+          {
+            "group": "feet",
+            "origin": [
+              -0.00008380952931474894,
+              20.29824317932129,
+              114.99956512451172
+            ],
+            "dir": [
+              0,
+              -1,
+              0
+            ],
+            "range": 15,
+            "hit": [
+              6.40842761573e-312,
+              2.0186843872070312,
+              -0.08101391047239304,
+              0.9625322222709656,
+              -0.25878262519836426
+            ]
+          },
+          {
+            "group": "side",
+            "origin": [
+              -0.00008380952931474894,
+              20.29824317932129,
+              114.99956512451172
+            ],
+            "dir": [
+              1,
+              0,
+              0
+            ],
+            "range": 10,
+            "hit": null
+          },
+          {
+            "group": "side",
+            "origin": [
+              -0.00008380952931474894,
+              20.29824317932129,
+              114.99956512451172
+            ],
+            "dir": [
+              -1,
+              0,
+              0
+            ],
+            "range": 10,
+            "hit": null
+          },
+          {
+            "group": "feet",
+            "origin": [
+              -0.00008380952931474894,
+              20.29824317932129,
+              113.99956512451172
+            ],
+            "dir": [
+              0,
+              -1,
+              0
+            ],
+            "range": 15,
+            "hit": [
+              6.40842761573e-312,
+              2.2875728607177734,
+              -0.05472169443964958,
+              0.9427552819252014,
+              -0.3289649188518524
+            ]
+          },
+          {
+            "group": "side",
+            "origin": [
+              -0.00008380952931474894,
+              20.29824317932129,
+              113.99956512451172
+            ],
+            "dir": [
+              1,
+              0,
+              0
+            ],
+            "range": 10,
+            "hit": null
+          },
+          {
+            "group": "side",
+            "origin": [
+              -0.00008380952931474894,
+              20.29824317932129,
+              113.99956512451172
+            ],
+            "dir": [
+              -1,
+              0,
+              0
+            ],
+            "range": 10,
+            "hit": null
+          },
+          {
+            "group": "feet",
+            "origin": [
+              -0.00008380952931474894,
+              20.29824317932129,
+              109.99956512451172
+            ],
+            "dir": [
+              0,
+              -1,
+              0
+            ],
+            "range": 15,
+            "hit": [
+              6.40842761573e-312,
+              4.1856865882873535,
+              0.08467138558626175,
+              0.8363734483718872,
+              -0.5415813326835632
+            ]
+          },
+          {
+            "group": "side",
+            "origin": [
+              -0.00008380952931474894,
+              20.29824317932129,
+              109.99956512451172
+            ],
+            "dir": [
+              1,
+              0,
+              0
+            ],
+            "range": 10,
+            "hit": null
+          },
+          {
+            "group": "side",
+            "origin": [
+              -0.00008380952931474894,
+              20.29824317932129,
+              109.99956512451172
+            ],
+            "dir": [
+              -1,
+              0,
+              0
+            ],
+            "range": 10,
+            "hit": null
+          },
+          {
+            "group": "ahead",
+            "origin": [
+              -0.00008380952931474894,
+              20.29824317932129,
+              104.99956512451172
+            ],
+            "dir": [
+              0,
+              -1,
+              0
+            ],
+            "range": 15,
+            "hit": [
+              6.40842761573e-312,
+              7.495359897613525,
+              0.1987818032503128,
+              0.8421186208724976,
+              -0.5013201832771301
+            ]
+          },
+          {
+            "group": "side",
+            "origin": [
+              -0.00008380952931474894,
+              20.29824317932129,
+              104.99956512451172
+            ],
+            "dir": [
+              1,
+              0,
+              0
+            ],
+            "range": 10,
+            "hit": null
+          },
+          {
+            "group": "side",
+            "origin": [
+              -0.00008380952931474894,
+              20.29824317932129,
+              104.99956512451172
+            ],
+            "dir": [
+              -1,
+              0,
+              0
+            ],
+            "range": 10,
+            "hit": null
+          },
+          {
+            "group": "ahead",
+            "origin": [
+              -0.00008380952931474894,
+              20.29824317932129,
+              94.99956512451172
+            ],
+            "dir": [
+              0,
+              -1,
+              0
+            ],
+            "range": 15,
+            "hit": [
+              6.40842761575e-312,
+              11.941431045532227,
+              0.25089818239212036,
+              0.9414750933647156,
+              -0.2251107096672058
+            ]
+          },
+          {
+            "group": "side",
+            "origin": [
+              -0.00008380952931474894,
+              20.29824317932129,
+              94.99956512451172
+            ],
+            "dir": [
+              1,
+              0,
+              0
+            ],
+            "range": 10,
+            "hit": null
+          },
+          {
+            "group": "side",
+            "origin": [
+              -0.00008380952931474894,
+              20.29824317932129,
+              94.99956512451172
+            ],
+            "dir": [
+              -1,
+              0,
+              0
+            ],
+            "range": 10,
+            "hit": null
+          },
+          {
+            "group": "ahead",
+            "origin": [
+              -0.00008380952931474894,
+              20.29824317932129,
+              82.99956512451172
+            ],
+            "dir": [
+              0,
+              -1,
+              0
+            ],
+            "range": 15,
+            "hit": null
+          },
+          {
+            "group": "side",
+            "origin": [
+              -0.00008380952931474894,
+              20.29824317932129,
+              82.99956512451172
+            ],
+            "dir": [
+              1,
+              0,
+              0
+            ],
+            "range": 10,
+            "hit": null
+          },
+          {
+            "group": "side",
+            "origin": [
+              -0.00008380952931474894,
+              20.29824317932129,
+              82.99956512451172
+            ],
+            "dir": [
+              -1,
+              0,
+              0
+            ],
+            "range": 10,
+            "hit": null
+          },
+          {
+            "group": "ahead",
+            "origin": [
+              -0.00008380952931474894,
+              20.29824317932129,
+              66.99956512451172
+            ],
+            "dir": [
+              0,
+              -1,
+              0
+            ],
+            "range": 15,
+            "hit": null
+          },
+          {
+            "group": "side",
+            "origin": [
+              -0.00008380952931474894,
+              20.29824317932129,
+              66.99956512451172
+            ],
+            "dir": [
+              1,
+              0,
+              0
+            ],
+            "range": 10,
+            "hit": null
+          },
+          {
+            "group": "side",
+            "origin": [
+              -0.00008380952931474894,
+              20.29824317932129,
+              66.99956512451172
+            ],
+            "dir": [
+              -1,
+              0,
+              0
+            ],
+            "range": 10,
+            "hit": null
+          },
+          {
+            "group": "yard",
+            "origin": [
+              -62.474346,
+              35.101871,
+              -200.97354
+            ],
+            "dir": [
+              0,
+              -1,
+              0
+            ],
+            "range": 6,
+            "hit": [
+              3.96813243988e-312,
+              3.869974136352539,
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "group": "yard",
+            "origin": [
+              -62.474346,
+              29.101871000000003,
+              -200.97354
+            ],
+            "dir": [
+              0,
+              1,
+              0
+            ],
+            "range": 6,
+            "hit": [
+              3.96813243988e-312,
+              1.880025863647461,
+              0,
+              -1,
+              0
+            ]
+          },
+          {
+            "group": "yard",
+            "origin": [
+              -65.474346,
+              32.101871,
+              -200.97354
+            ],
+            "dir": [
+              1,
+              0,
+              0
+            ],
+            "range": 6,
+            "hit": null
+          },
+          {
+            "group": "yard",
+            "origin": [
+              -59.474346,
+              32.101871,
+              -200.97354
+            ],
+            "dir": [
+              -1,
+              0,
+              0
+            ],
+            "range": 6,
+            "hit": null
+          },
+          {
+            "group": "yard",
+            "origin": [
+              -62.474346,
+              32.101871,
+              -197.97354
+            ],
+            "dir": [
+              0,
+              0,
+              -1
+            ],
+            "range": 6,
+            "hit": null
+          },
+          {
+            "group": "yard",
+            "origin": [
+              -62.474346,
+              32.101871,
+              -203.97354
+            ],
+            "dir": [
+              0,
+              0,
+              1
+            ],
+            "range": 6,
+            "hit": null
+          },
+          {
+            "group": "jade",
+            "origin": [
+              141.03,
+              12.12,
+              201.6
+            ],
+            "dir": [
+              0,
+              -1,
+              0
+            ],
+            "range": 6,
+            "hit": [
+              3.16177376926e-312,
+              2.999999761581421,
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "group": "jade",
+            "origin": [
+              141.03,
+              6.119999999999999,
+              201.6
+            ],
+            "dir": [
+              0,
+              1,
+              0
+            ],
+            "range": 6,
+            "hit": [
+              3.16177376926e-312,
+              2.8500001430511475,
+              0,
+              -1,
+              0
+            ]
+          },
+          {
+            "group": "jade",
+            "origin": [
+              138.03,
+              9.12,
+              201.6
+            ],
+            "dir": [
+              1,
+              0,
+              0
+            ],
+            "range": 6,
+            "hit": [
+              3.16177376926e-312,
+              1.4600000381469727,
+              -1,
+              0,
+              0
+            ]
+          },
+          {
+            "group": "jade",
+            "origin": [
+              144.03,
+              9.12,
+              201.6
+            ],
+            "dir": [
+              -1,
+              0,
+              0
+            ],
+            "range": 6,
+            "hit": [
+              3.161773769284e-312,
+              1.000002384185791,
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "group": "jade",
+            "origin": [
+              141.03,
+              9.12,
+              204.6
+            ],
+            "dir": [
+              0,
+              0,
+              -1
+            ],
+            "range": 6,
+            "hit": [
+              3.161773776354e-312,
+              0.3300110101699829,
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "group": "jade",
+            "origin": [
+              141.03,
+              9.12,
+              198.6
+            ],
+            "dir": [
+              0,
+              0,
+              1
+            ],
+            "range": 6,
+            "hit": [
+              3.16177376926e-312,
+              2.369999885559082,
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "group": "tide",
+            "origin": [
+              -90.02,
+              -22.586,
+              -198.24
+            ],
+            "dir": [
+              0,
+              -1,
+              0
+            ],
+            "range": 6,
+            "hit": [
+              3.16177377643e-312,
+              3,
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "group": "tide",
+            "origin": [
+              -90.02,
+              -28.586,
+              -198.24
+            ],
+            "dir": [
+              0,
+              1,
+              0
+            ],
+            "range": 6,
+            "hit": [
+              1.443e-321,
+              2.586000442504883,
+              0,
+              -1,
+              0
+            ]
+          },
+          {
+            "group": "tide",
+            "origin": [
+              -93.02,
+              -25.586,
+              -198.24
+            ],
+            "dir": [
+              1,
+              0,
+              0
+            ],
+            "range": 6,
+            "hit": [
+              3.16177377644e-312,
+              1.279998779296875,
+              -0.12736725807189941,
+              0.9918556213378906,
+              0
+            ]
+          },
+          {
+            "group": "tide",
+            "origin": [
+              -87.02,
+              -25.586,
+              -198.24
+            ],
+            "dir": [
+              -1,
+              0,
+              0
+            ],
+            "range": 6,
+            "hit": [
+              3.161773776433e-312,
+              1.2800062894821167,
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "group": "tide",
+            "origin": [
+              -90.02,
+              -25.586,
+              -195.24
+            ],
+            "dir": [
+              0,
+              0,
+              -1
+            ],
+            "range": 6,
+            "hit": [
+              3.96813216923e-312,
+              0.3299957513809204,
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "group": "tide",
+            "origin": [
+              -90.02,
+              -25.586,
+              -201.24
+            ],
+            "dir": [
+              0,
+              0,
+              1
+            ],
+            "range": 6,
+            "hit": [
+              3.161773776433e-312,
+              2.3700103759765625,
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "group": "shaft",
+            "origin": [
+              -97.7,
+              -22.976,
+              -193.36
+            ],
+            "dir": [
+              0,
+              -1,
+              0
+            ],
+            "range": 6,
+            "hit": [
+              3.16177377638e-312,
+              3,
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "group": "shaft",
+            "origin": [
+              -97.7,
+              -28.976,
+              -193.36
+            ],
+            "dir": [
+              0,
+              1,
+              0
+            ],
+            "range": 6,
+            "hit": [
+              1.443e-321,
+              2.9759998321533203,
+              0,
+              -1,
+              0
+            ]
+          },
+          {
+            "group": "shaft",
+            "origin": [
+              -100.7,
+              -25.976,
+              -193.36
+            ],
+            "dir": [
+              1,
+              0,
+              0
+            ],
+            "range": 6,
+            "hit": [
+              3.161773776384e-312,
+              0.6446897387504578,
+              -0.8922189474105835,
+              0,
+              -0.4516032040119171
+            ]
+          },
+          {
+            "group": "shaft",
+            "origin": [
+              -94.7,
+              -25.976,
+              -193.36
+            ],
+            "dir": [
+              -1,
+              0,
+              0
+            ],
+            "range": 6,
+            "hit": [
+              3.161773776384e-312,
+              2.0163447856903076,
+              0.725132167339325,
+              0,
+              0.6886097192764282
+            ]
+          },
+          {
+            "group": "shaft",
+            "origin": [
+              -97.7,
+              -25.976,
+              -190.36
+            ],
+            "dir": [
+              0,
+              0,
+              -1
+            ],
+            "range": 6,
+            "hit": [
+              3.161773776384e-312,
+              1.5188159942626953,
+              0.920514702796936,
+              0,
+              0.39070796966552734
+            ]
+          },
+          {
+            "group": "shaft",
+            "origin": [
+              -97.7,
+              -25.976,
+              -196.36
+            ],
+            "dir": [
+              0,
+              0,
+              1
+            ],
+            "range": 6,
+            "hit": [
+              3.161773776403e-312,
+              1.5200042724609375,
+              0,
+              0,
+              -1
+            ]
+          },
+          {
+            "group": "sealed-6",
+            "origin": [
+              -27.177,
+              -22.741,
+              -177.974
+            ],
+            "dir": [
+              0,
+              -1,
+              0
+            ],
+            "range": 6,
+            "hit": [
+              3.96813218156e-312,
+              3.004899501800537,
+              0.014835660345852375,
+              0.9998100996017456,
+              0.0126348240301013
+            ]
+          },
+          {
+            "group": "sealed-6",
+            "origin": [
+              -27.177,
+              -28.741,
+              -177.974
+            ],
+            "dir": [
+              0,
+              1,
+              0
+            ],
+            "range": 6,
+            "hit": [
+              3.96813235104e-312,
+              1.304790735244751,
+              -0.014881912618875504,
+              -0.999808669090271,
+              -0.012696766294538975
+            ]
+          },
+          {
+            "group": "sealed-6",
+            "origin": [
+              -30.177,
+              -25.741,
+              -177.974
+            ],
+            "dir": [
+              1,
+              0,
+              0
+            ],
+            "range": 6,
+            "hit": [
+              3.96813218136e-312,
+              0.9688491225242615,
+              -0.44782429933547974,
+              0.009097513742744923,
+              -0.8940752744674683
+            ]
+          },
+          {
+            "group": "sealed-6",
+            "origin": [
+              -24.177,
+              -25.741,
+              -177.974
+            ],
+            "dir": [
+              -1,
+              0,
+              0
+            ],
+            "range": 6,
+            "hit": [
+              3.96813218566e-312,
+              1.1156147718429565,
+              0.45878738164901733,
+              -0.0271610077470541,
+              0.8881308436393738
+            ]
+          },
+          {
+            "group": "sealed-6",
+            "origin": [
+              -27.177,
+              -25.741,
+              -174.974
+            ],
+            "dir": [
+              0,
+              0,
+              -1
+            ],
+            "range": 6,
+            "hit": [
+              3.96813235094e-312,
+              0.035608742386102676,
+              0.44911882281303406,
+              -0.011088043451309204,
+              0.8934032320976257
+            ]
+          },
+          {
+            "group": "sealed-6",
+            "origin": [
+              -27.177,
+              -25.741,
+              -180.974
+            ],
+            "dir": [
+              0,
+              0,
+              1
+            ],
+            "range": 6,
+            "hit": [
+              3.968132351173e-312,
+              0.026884187012910843,
+              -0.45839065313339233,
+              0.026242032647132874,
+              -0.8883633017539978
+            ]
+          },
+          {
+            "group": "sealed-900",
+            "origin": [
+              -205.814,
+              -25.038,
+              36.719
+            ],
+            "dir": [
+              0,
+              -1,
+              0
+            ],
+            "range": 6,
+            "hit": [
+              3.968132326825e-312,
+              3.005337715148926,
+              -0.08975344896316528,
+              0.9958606362342834,
+              -0.014348816126585007
+            ]
+          },
+          {
+            "group": "sealed-900",
+            "origin": [
+              -205.814,
+              -31.038,
+              36.719
+            ],
+            "dir": [
+              0,
+              1,
+              0
+            ],
+            "range": 6,
+            "hit": [
+              3.9681324269e-312,
+              1.2977656126022339,
+              0.08903801441192627,
+              -0.9959153532981873,
+              0.014995977282524109
+            ]
+          },
+          {
+            "group": "sealed-900",
+            "origin": [
+              -208.814,
+              -28.038,
+              36.719
+            ],
+            "dir": [
+              1,
+              0,
+              0
+            ],
+            "range": 6,
+            "hit": [
+              3.9681324268e-312,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "group": "sealed-900",
+            "origin": [
+              -202.814,
+              -28.038,
+              36.719
+            ],
+            "dir": [
+              -1,
+              0,
+              0
+            ],
+            "range": 6,
+            "hit": [
+              3.96813242706e-312,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "group": "sealed-900",
+            "origin": [
+              -205.814,
+              -28.038,
+              39.719
+            ],
+            "dir": [
+              0,
+              0,
+              -1
+            ],
+            "range": 6,
+            "hit": [
+              3.968132326983e-312,
+              1.3769447803497314,
+              -0.8172976970672607,
+              -0.07845676690340042,
+              0.5708492994308472
+            ]
+          },
+          {
+            "group": "sealed-900",
+            "origin": [
+              -205.814,
+              -28.038,
+              33.719
+            ],
+            "dir": [
+              0,
+              0,
+              1
+            ],
+            "range": 6,
+            "hit": [
+              3.96813233416e-312,
+              1.4456093311309814,
+              0.8352646827697754,
+              0.05583774298429489,
+              -0.5470054745674133
+            ]
+          },
+          {
+            "group": "sealed-1034",
+            "origin": [
+              -98.714,
+              -26.65,
+              114.028
+            ],
+            "dir": [
+              0,
+              -1,
+              0
+            ],
+            "range": 6,
+            "hit": [
+              3.968132350155e-312,
+              2.893479824066162,
+              0.04652853682637215,
+              0.998308539390564,
+              0.03485950827598572
+            ]
+          },
+          {
+            "group": "sealed-1034",
+            "origin": [
+              -98.714,
+              -32.65,
+              114.028
+            ],
+            "dir": [
+              0,
+              1,
+              0
+            ],
+            "range": 6,
+            "hit": [
+              3.96813243828e-312,
+              1.3024641275405884,
+              -0.04649985209107399,
+              -0.9983043670654297,
+              -0.03501564636826515
+            ]
+          },
+          {
+            "group": "sealed-1034",
+            "origin": [
+              -101.714,
+              -29.65,
+              114.028
+            ],
+            "dir": [
+              1,
+              0,
+              0
+            ],
+            "range": 6,
+            "hit": [
+              3.968132345264e-312,
+              0.9651297926902771,
+              -0.44768190383911133,
+              -0.016615770757198334,
+              0.8940384984016418
+            ]
+          },
+          {
+            "group": "sealed-1034",
+            "origin": [
+              -95.714,
+              -29.65,
+              114.028
+            ],
+            "dir": [
+              -1,
+              0,
+              0
+            ],
+            "range": 6,
+            "hit": [
+              3.968132350224e-312,
+              1.425406575202942,
+              0.8890537023544312,
+              -0.0561956949532032,
+              0.4543408453464508
+            ]
+          },
+          {
+            "group": "sealed-1034",
+            "origin": [
+              -98.714,
+              -29.65,
+              117.028
+            ],
+            "dir": [
+              0,
+              0,
+              -1
+            ],
+            "range": 6,
+            "hit": [
+              3.96813243842e-312,
+              0.03221585601568222,
+              -0.45568591356277466,
+              -0.006349143572151661,
+              0.8901180028915405
+            ]
+          },
+          {
+            "group": "sealed-1034",
+            "origin": [
+              -98.714,
+              -29.65,
+              111.028
+            ],
+            "dir": [
+              0,
+              0,
+              1
+            ],
+            "range": 6,
+            "hit": [
+              3.96813243818e-312,
+              0.03724619373679161,
+              0.44820669293403625,
+              0.01499233115464449,
+              -0.8938041925430298
+            ]
+          },
+          {
+            "group": "buffer-0",
+            "origin": [
+              -32.56130599975586,
+              -21.41546058654785,
+              -175.32733154296875
+            ],
+            "dir": [
+              0,
+              -1,
+              0
+            ],
+            "range": 6,
+            "hit": [
+              3.96813235056e-312,
+              0.42997410893440247,
+              0.00028382244636304677,
+              0.9999999403953552,
+              -0.00011637060379143804
+            ]
+          },
+          {
+            "group": "buffer-0",
+            "origin": [
+              -32.56130599975586,
+              -27.41546058654785,
+              -175.32733154296875
+            ],
+            "dir": [
+              0,
+              1,
+              0
+            ],
+            "range": 6,
+            "hit": [
+              3.968132350535e-312,
+              0.005025446880608797,
+              -0.00028382244636304677,
+              -0.9999999403953552,
+              0.00011637060379143804
+            ]
+          },
+          {
+            "group": "buffer-0",
+            "origin": [
+              -35.56130599975586,
+              -24.41546058654785,
+              -175.32733154296875
+            ],
+            "dir": [
+              1,
+              0,
+              0
+            ],
+            "range": 6,
+            "hit": [
+              3.968132438845e-312,
+              2.8231706619262695,
+              -0.9048270583152771,
+              0,
+              0.4257792830467224
+            ]
+          },
+          {
+            "group": "buffer-0",
+            "origin": [
+              -29.56130599975586,
+              -24.41546058654785,
+              -175.32733154296875
+            ],
+            "dir": [
+              -1,
+              0,
+              0
+            ],
+            "range": 6,
+            "hit": [
+              3.968132438845e-312,
+              2.8231706619262695,
+              0.9048270583152771,
+              0,
+              -0.4257792830467224
+            ]
+          },
+          {
+            "group": "buffer-0",
+            "origin": [
+              -32.56130599975586,
+              -24.41546058654785,
+              -172.32733154296875
+            ],
+            "dir": [
+              0,
+              0,
+              -1
+            ],
+            "range": 6,
+            "hit": [
+              3.968132438845e-312,
+              2.624218702316284,
+              -0.9048270583152771,
+              0,
+              0.4257792830467224
+            ]
+          },
+          {
+            "group": "buffer-0",
+            "origin": [
+              -32.56130599975586,
+              -24.41546058654785,
+              -178.32733154296875
+            ],
+            "dir": [
+              0,
+              0,
+              1
+            ],
+            "range": 6,
+            "hit": [
+              3.96813235064e-312,
+              0.07232074439525604,
+              -0.4327563941478729,
+              0.0007768984651193023,
+              -0.9015105962753296
+            ]
+          },
+          {
+            "group": "buffer-1",
+            "origin": [
+              -92.94154357910156,
+              -25.701692581176758,
+              117.0313491821289
+            ],
+            "dir": [
+              0,
+              -1,
+              0
+            ],
+            "range": 6,
+            "hit": [
+              3.96813243884e-312,
+              0.4266398251056671,
+              0.045151736587285995,
+              0.9986875057220459,
+              0.02417735382914543
+            ]
+          },
+          {
+            "group": "buffer-1",
+            "origin": [
+              -92.94154357910156,
+              -31.701692581176758,
+              117.0313491821289
+            ],
+            "dir": [
+              0,
+              1,
+              0
+            ],
+            "range": 6,
+            "hit": [
+              3.96813243885e-312,
+              1.3979132175445557,
+              -0.044965825974941254,
+              -0.9986975193023682,
+              -0.02411210909485817
+            ]
+          },
+          {
+            "group": "buffer-1",
+            "origin": [
+              -95.94154357910156,
+              -28.701692581176758,
+              117.0313491821289
+            ],
+            "dir": [
+              1,
+              0,
+              0
+            ],
+            "range": 6,
+            "hit": [
+              3.96813243885e-312,
+              2.8182108402252197,
+              -0.8801421523094177,
+              0.0510227307677269,
+              -0.47196027636528015
+            ]
+          },
+          {
+            "group": "buffer-1",
+            "origin": [
+              -89.94154357910156,
+              -28.701692581176758,
+              117.0313491821289
+            ],
+            "dir": [
+              -1,
+              0,
+              0
+            ],
+            "range": 6,
+            "hit": [
+              3.96813243885e-312,
+              2.8182108402252197,
+              0.8801421523094177,
+              -0.0510227307677269,
+              0.47196027636528015
+            ]
+          },
+          {
+            "group": "buffer-1",
+            "origin": [
+              -92.94154357910156,
+              -28.701692581176758,
+              120.0313491821289
+            ],
+            "dir": [
+              0,
+              0,
+              -1
+            ],
+            "range": 6,
+            "hit": [
+              3.96813243885e-312,
+              2.6609883308410645,
+              0.8801421523094177,
+              -0.0510227307677269,
+              0.47196027636528015
+            ]
+          },
+          {
+            "group": "buffer-1",
+            "origin": [
+              -92.94154357910156,
+              -28.701692581176758,
+              114.0313491821289
+            ],
+            "dir": [
+              0,
+              0,
+              1
+            ],
+            "range": 6,
+            "hit": [
+              3.96813243874e-312,
+              0.003498649224638939,
+              0.46810391545295715,
+              0.0003748089075088501,
+              -0.883673369884491
+            ]
+          }
+        ],
+        "probeHash": "ec1b57941405de4ffe306275e8335c6c17449881ad35a41d51725f8b29b61c11"
+      }
+    },
+    "after": {
+      "ready": "1",
+      "gpu": "ANGLE (AMD, AMD Radeon RX 7700S (0x00007480) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "res": [
+        653,
+        361
+      ],
+      "sealed": {
+        "metres": 1040.450733282509,
+        "regions": 10,
+        "parts": 52211,
+        "endBuffers": 2,
+        "routable": false,
+        "owners": 3,
+        "scope": "PHYSICAL INSTALLATION ONLY"
+      },
+      "owners": [
+        "m02.silver-foothills",
+        "m02.jade-mirror.intertie.passage",
+        "m02.ridge-tide"
+      ],
+      "shaft": {
+        "id": "m02.ridge-tide.loaded",
+        "noPublicRouting": true,
+        "port": "m02.ridge-link.run.end",
+        "cap": {
+          "id": "m02.ridge-link.saddle.limit",
+          "contact": [
+            0.20599928319454192,
+            0.2059992980957031
+          ],
+          "hit": 0.5514186024665833
+        }
+      },
+      "yard": {
+        "receiver": {
+          "closed": true,
+          "donorMounted": false,
+          "bufferEnabled": true,
+          "bufferSolid": true,
+          "authority": false
+        },
+        "grant": false
+      },
+      "station": "m02.jade-west-return.bank",
+      "board": "false",
+      "jade": false,
+      "player": "true",
+      "feet": "true"
+    },
+    "oldAfter": {
+      "unchanged": [
+        "windstars.save.2",
+        "wind-stars-v1",
+        "windstars.backup.pre2",
+        "windstars.backup.import",
+        "windstars.u01-g-copy-v2.windstars.save.2",
+        "windstars.u01-g-ridge-link-copy-v2.windstars.save.2",
+        "windstars.u01-g-ridge-tide-shaft-copy-v2.windstars.save.2",
+        "windstars.u01-g-jade-mirror-copy-v2.windstars.save.2"
+      ],
+      "hashes": [
+        "37aa00d2f74d90aa7a1d81a20e83a9d2e52a389a06d9324577b3edc74ad2bbfd",
+        "89a53a9680b7b3cf8ee4a2ab1289b0bc869811b4422b4910e933152b702b7787",
+        "d1aa51b65c959c4ed24259295c7260834208811a624fb6ba9433e2590cedcbc8",
+        "953b565e1c0ad46cfcf7ade294dea47e02df1459fc3bd8654e0f129cdf0ab799",
+        "f748698561388c6e4f4f0a564a899be883bbbb8a3b766ecba16a0d40106d1651",
+        "3bee476e5edbb970b20ede0bda32400bcdf3d3a561a7e9dc28ca913f9acb6b34",
+        "f75dc6afbd4c05e73cd71bce9611b38b15238a106268c283bd33098280014bce",
+        "e0017c99bcd647b0dc017b1a097d60528d05b0eab675762a2cdec586f74474aa"
+      ],
+      "copyHash": "e9c89a99c409d2f5e36d4d48b16d6271a1315e6919ff6693af4e27cf2514e7c5",
+      "slot": "windstars.u01-g-m02-unified-copy-v2.windstars.save.2",
+      "position": {
+        "region": "windstars.base.site.meadow",
+        "layer": "L0",
+        "xyz": [
+          0,
+          0.05799999999999983,
+          0
+        ],
+        "yaw": 0
+      },
+      "quality": 0
+    },
+    "inputs": [],
+    "image": {
+      "name": "survey-a-1.png",
+      "bytes": 459928,
+      "sha256": "f6c132dd8388b1c08a4c39f09a5d7037725732d7010f4f89f9b2eeb43574f076"
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "stage": "01-baseline",
+  "patchBase": "independent 797-file local candidate before P0",
+  "source": {
+    "tests/p0-audit-plugin.mjs": {
+      "before": null,
+      "after": "7767663b939c4058b35862547291e7c80ba90c19d8826f359f6e94b2ff554acc"
+    },
+    "tests/p0-audit.mjs": {
+      "before": null,
+      "after": "3feebdb96b2c3b40371d11500e9ce2f24b26e043f6e9bcb4f8c336bc0ea1b464"
+    },
+    "tests/p0-build.mjs": {
+      "before": null,
+      "after": "c519de3127d8f7b94ab70478c85f0e5d8619ccc71db1ec72109f3bdb1ecd4d0f"
+    },
+    "tests/p0-fixture.mjs": {
+      "before": null,
+      "after": "8b472a4a76be73421f0cd8b044f6a1a70a8773cafd4d7ca1b5ea96f810a25987"
+    },
+    "tests/p0-web.mjs": {
+      "before": null,
+      "after": "c6fb11be5a41cbfc4710960c716ba7b01df9742ee78f7573d9882e143f396cb2"
+    },
+    "tools/m02-world-preview.mjs": {
+      "before": "e6d318f72de1ee4539ab92f9eb8964bdfb2d017d3d76f8ab74a10f44b31f36c7",
+      "after": "9471c860736d85de72de0f0aeda132b288b818a4195492def4a7481d252819db"
+    }
+  },
+  "patchSHA256": "8a2dada7db24f68ef61866e44ae1e2a90f8b9c747456e790fc750e0b01f039eb",
+  "replay": "git apply --check, apply to hash-pinned before files, compare each after SHA-256, reverse --check: PASS"
+}

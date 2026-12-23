@@ -1,0 +1,433 @@
+diff --git a/tests/p0-audit-plugin.mjs b/tests/p0-audit-plugin.mjs
+new file mode 100644
+index 0000000000000000000000000000000000000000..bb8e5095783e65b300a28dacc396274f58e0e41c
+--- /dev/null
++++ b/tests/p0-audit-plugin.mjs
+@@ -0,0 +1,27 @@
++// Test-only Vite hooks. No probe, data getters or method overrides in clean builds.
++import assert from "node:assert/strict";
++export function p0Audit(){
++  let main=false, rail=false;
++  function inject(source,needle,body){
++    assert.equal(source.split(needle).length,2,needle);
++    return source.replace(needle,()=>body);
++  }
++  return {
++    name:"p0-read-only-census",enforce:"pre",
++    transform(source,id){
++      const f=id.replaceAll("\\","/");
++      if(f.endsWith("/src/cartography/m02-forge-co-install-recovery.local.ts")){
++        rail=true;
++        const at="canvas.dataset.m02RecoveredForge=";
++        return inject(source,at,"canvas.__p0Buffers=[...s.buffers];"+at);
++      }
++      if(!f.endsWith("/src/main.ts"))return;
++      main=true;
++      const at="    sky.reflect(", end="    if (starting) {";
++      const code=inject(source,at,`    const finishP0=canvas.dataset.p0Request?beginP0({canvas,scene,renderer,camera,quality,phys,p,blockers,lod}):null;
++`+at);
++      return 'import {beginP0} from "../tests/p0-audit.mjs";\n'+inject(code,end,"    finishP0?.();\n"+end);
++    },
++    buildEnd(error){if(!error)assert(main&&rail,"missing runtime ownership hooks");}
++  };
++}
+diff --git a/tests/p0-audit.mjs b/tests/p0-audit.mjs
+new file mode 100644
+index 0000000000000000000000000000000000000000..20e39c880dd77c1b3e61ed0ffc95f41790bae72a
+--- /dev/null
++++ b/tests/p0-audit.mjs
+@@ -0,0 +1,102 @@
++// Observe ONE requested frame of the actual production renderer. All physics
++// and game state are read-only. The clean timing build never imports this file.
++import R from "@dimforge/rapier3d-compat";
++import * as T from "three";
++const digest=async bytes=>[...new Uint8Array(await crypto.subtle.digest("SHA-256",bytes))].map(x=>x.toString(16).padStart(2,"0")).join("");
++const jsonHash=o=>digest(new TextEncoder().encode(JSON.stringify(o)));
++const point=v=>[v.x,v.y,v.z];
++async function safety({canvas,phys,p,blockers,camera}){
++  const world=phys.world;
++  const total=world.colliders.len(), statics=new Float64Array(total*15),handles=new Float64Array(total*4);
++  let i=0,n=0,enabled=0,sensors=0;
++  world.forEachCollider(c=>{
++    const active=+c.isEnabled(), sensor=+c.isSensor(), kind=c.shapeType();
++    handles.set([c.handle,kind,active,sensor],4*i++);
++    enabled+=active;sensors+=sensor;
++    if(c.parent()!==null)return;
++    const t=c.translation(),q=c.rotation();
++    const e=kind===R.ShapeType.Cuboid?point(c.halfExtents()):[0,0,0];
++    statics.set([c.handle,kind,active,sensor,t.x,t.y,t.z,q.x,q.y,q.z,q.w,...e,c.collisionGroups()],15*n++);
++  });
++  const buffers=canvas.__p0Buffers.map(h=>{
++    const c=world.getCollider(h);
++    return {handle:h,position:point(c.translation()),half:point(c.halfExtents()),active:c.isValid()&&c.isEnabled()&&!c.isSensor()};
++  });
++  const probes=[];
++  const cast=(group,origin,dir,range)=>{
++    const hit=world.castRayAndGetNormal(new R.Ray(new T.Vector3(...origin),new T.Vector3(...dir)),range,true,undefined,undefined,phys.capsule);
++    probes.push({group,origin,dir,range,hit:hit?[hit.collider.handle,hit.timeOfImpact,...point(hit.normal)]:null});
++  };
++  const facing=camera.getWorldDirection(new T.Vector3());facing.y=0;facing.normalize();
++  for(const d of [-5,-2,0,1,5,10,20,32,48]){
++    const origin=point(p.clone().addScaledVector(facing,d));origin[1]+=2;
++    cast(d<0?"behind":d>5?"ahead":"feet",origin,[0,-1,0],15);
++    for(const side of [-1,1])cast("side",origin,[side*facing.z,0,-side*facing.x],10);
++  }
++  for(const [group,center] of [
++    ["yard",[-62.474346,32.101871,-200.97354]],["jade",[141.03,9.12,201.6]],
++    ["tide",[-90.02,-25.586,-198.24]],["shaft",[-97.7,-25.976,-193.36]],
++    ["sealed-6",[-27.177,-25.741,-177.974]],["sealed-900",[-205.814,-28.038,36.719]],
++    ["sealed-1034",[-98.714,-29.65,114.028]],...buffers.map((v,j)=>["buffer-"+j,v.position])
++  ]){
++    for(const [x,y,z] of [[0,-1,0],[0,1,0],[1,0,0],[-1,0,0],[0,0,-1],[0,0,1]]){
++      const dir=[x,y,z];
++      cast(group,center.map((v,i)=>v-dir[i]*3),dir,6);
++    }
++  }
++  return {total,i,enabled,sensors,staticCount:n,bodies:world.bodies.len(),buffers,
++    capsule:phys.capsule.isEnabled(),chunks:[...phys.chunks.keys()].sort(),blockers:blockers.length,
++    handles:await digest(handles),statics:await digest(statics.subarray(0,15*n)),blockerHash:await jsonHash(blockers),
++    probes,probeHash:await jsonHash(probes)};
++}
++export function beginP0(host){
++  const {renderer:r,scene,camera,canvas,quality,p,lod}=host;
++  const code=canvas.dataset.p0Request;
++  delete canvas.dataset.p0Request;
++  const counts={},groups={},materials={},subjects={},cc0={},rootKinds={};
++  const info=r.info.render;
++  const initial=[info.calls,info.triangles];
++  const draw=r.renderBufferDirect;
++  const add=(bucket,key,calls,tri)=>{
++    const item=bucket[key]??=( {calls:0,tri:0} );item.calls+=calls;item.tri+=tri;
++  };
++  let cc0Cells=0,cc0Visible=0,cc0Instances=0;
++  scene.traverse(o=>{
++    if(o.name.startsWith("cc0/")&&o.isInstancedMesh){
++      cc0Cells++; cc0Visible+=+o.visible; cc0Instances+=o.count;
++    }
++  });
++  r.renderBufferDirect=function(cam,s,g,m,obj,group){
++    const a=info.calls,b=info.triangles;
++    const output=draw.apply(this,arguments);
++    const calls=info.calls-a,tri=info.triangles-b;
++    if(!calls)return output;
++    const names=[];
++    let root=obj;
++    for(let o=obj;o&&o!==scene;o=o.parent){root=o;if(o.name)names.push(o.name);}
++    const pass=cam===camera?"main":cam.isOrthographicCamera?(s===null?"shadow":"post"):"reflection";
++    const path=names.reverse().join(" / ");
++    const material=Array.isArray(obj.material)?m:obj.material;
++    const mat=material?.name||material?.type||m.type;
++    const cluster=obj.name.startsWith("cc0/")||obj.name.startsWith("p0/cc0/");
++    const kind=cluster?"scenery":path.includes("m02.forge.recovered.")?"sealed":
++      g.hasAttribute("sway")?"meadow":g.hasAttribute("softness")?"undergrowth":
++      mat==="valley-floor"?"terrain":root.isLOD?"lod":obj.isInstancedMesh?"other-instance":
++      obj.isSprite?"sprite":obj.isSkinnedMesh?"actor":obj.isMesh?"mesh":"other";
++    add(counts,pass,calls,tri);add(groups,pass+"/"+kind,calls,tri);add(materials,pass+"/"+mat,calls,tri);
++    add(subjects,pass+"/"+(root.name||root.type)+" / "+mat+" / "+g.type,calls,tri);
++    add(rootKinds,pass+"/"+(names[0]||"unnamed").split(/[.\/_-]/).slice(0,2).join("."),calls,tri);
++    if(cluster)add(cc0,pass+"/"+obj.name.replace(/^p0\//,"").split("/")[1]+"/"+mat,calls,tri);
++    return output;
++  };
++  const sorted=(o,max=64)=>Object.fromEntries(Object.entries(o).sort((a,b)=>b[1].calls-a[1].calls).slice(0,max));
++  return ()=>{
++    r.renderBufferDirect=draw;
++    const data={code,quality,position:p.toArray(),camera:camera.position.toArray(),quaternion:camera.quaternion.toArray(),
++      viewport:[canvas.width,canvas.height],draw:info.calls-initial[0],tri:info.triangles-initial[1],
++      counts,groups:sorted(groups),cc0:sorted(cc0),cc0Cells,cc0Visible,cc0Instances,materials:sorted(materials),
++      subjects:sorted(subjects),rootKinds:sorted(rootKinds),rider:{...lod.riderSight?.view}};
++    safety(host).then(checks=>canvas.__p0Snapshot={...data,checks},
++      e=>canvas.__p0Snapshot={...data,error:String(e.stack??e)});
++  };
++}
+diff --git a/tests/p0-build.mjs b/tests/p0-build.mjs
+new file mode 100644
+index 0000000000000000000000000000000000000000..e72bd2e6ffd6f5403fc9b9db0dd495351a44f46f
+--- /dev/null
++++ b/tests/p0-build.mjs
+@@ -0,0 +1,42 @@
++// Windows-only isolated candidate builder. Use the pinned official private entry.
++import assert from "node:assert/strict";
++import fs from "node:fs";
++import os from "node:os";
++import { spawnSync } from "node:child_process";
++import { resolve, join } from "node:path";
++import { createHash } from "node:crypto";
++const [tag, mode = "off", audit = "clean"] = process.argv.slice(2);
++assert(/^[a-z][a-z0-9-]{0,30}$/.test(tag) && tag);
++assert(["off", "on", "default"].includes(mode) && ["audit", "clean"].includes(audit));
++const checks = resolve("checks/p0"), root = resolve("../../inputs");
++assert(fs.existsSync(join(checks, "original.sha256.json")));
++const scratch = join(checks, "work"), out = join(scratch, tag);
++fs.mkdirSync(scratch,{recursive:true});
++assert(!fs.existsSync(out) && !fs.existsSync(out+".receipt.json"));
++assert(os.freemem() > 1.6 * 2**30, "Pause until at least 1.6 GiB is available");
++const env = Object.fromEntries(Object.entries(process.env).filter(([k]) =>
++  !/^(VITE_|WS_)/i.test(k)));
++Object.assign(env, {
++  TMP:scratch, TEMP:scratch, GOMAXPROCS:"2", UV_THREADPOOL_SIZE:"2",
++  WS_P0_LOCAL:"1", WS_P0_AUDIT:audit === "audit" ? "1":"0",
++  WS_PRIVATE_C03_MODEL:join(root,"liora.glb"), WS_RECOVERY_SEALED_FORGE:"1",
++  WS_M02_UNIFIED_YARD_OPTIN:"1", WS_M02_UNIFIED_YARD_DOCK_OPTIN:"1",
++  WS_M02_UNIFIED_YARD_BENCH_OPTIN:"1", WS_M02_UNIFIED_YARD_SEAT_OPTIN:"1",
++  WS_M02_YARD_SHAFT_CLOSED_RECEIVER_OPTIN:"1", WS_M02_YARD_SAFE_RELOAD_OPTIN:"1",
++  VITE_WS_PRIVATE_FULL_PERF:"1",
++});
++if(mode !== "default") env.VITE_WS_PRIVATE_P0_SURFACE = mode === "on" ? "1":"0";
++const start = Date.now();
++const args = ["tools/m02-unified-web.mjs", ...["field-habitat-v1","return.json","shaft.json","flora.json"].map(f=>join(root,f)), out];
++const run = spawnSync(process.execPath,args,{env,encoding:"utf8",windowsHide:true,maxBuffer:8*1024*1024});
++fs.writeFileSync(join(checks, tag+".build.log"),String(run.stdout)+"\n"+String(run.stderr),{flag:"wx"});
++if(run.error) throw run.error;
++if(run.status !== 0) console.error(run.stdout.slice(-790),run.stderr.slice(-2400));
++assert.equal(run.status,0);
++const receipt = JSON.parse(fs.readFileSync(out+".receipt.json"));
++const sha=f=>createHash("sha256").update(fs.readFileSync(f)).digest("hex");
++const files=["tools/m02-world-preview.mjs","tools/m02-unified-web.mjs","tests/p0-build.mjs","src/world/scenery.ts","src/eco.ts","src/nature.ts","src/scatter-trial.ts","src/land.ts","src/physics.ts","src/main.ts","studio/forge/m02-underground-batch.ts","src/world/surface-cells.ts","src/world/scatter-ahead.ts","tests/p0-audit-plugin.mjs","tests/p0-audit.mjs"];
++const record={tag,mode,audit,utc:new Date(),elapsedMs:Date.now()-start,node:process.version,
++  files:Object.fromEntries(files.filter(f=>fs.existsSync(f)).map(f=>[f,sha(f)])),receipt};
++fs.writeFileSync(join(checks,tag+".build.json"),JSON.stringify(record,null,2)+"\n",{flag:"wx"});
++console.log(tag,mode,audit,record.elapsedMs,receipt.result);
+diff --git a/tests/p0-fixture.mjs b/tests/p0-fixture.mjs
+new file mode 100644
+index 0000000000000000000000000000000000000000..511b3048bf9cc17935e283487075d092af205885
+--- /dev/null
++++ b/tests/p0-fixture.mjs
+@@ -0,0 +1,55 @@
++import assert from "node:assert/strict";
++import {readFileSync as read} from "node:fs";
++import {resolve} from "node:path";
++import {createServer} from "vite";
++
++export const url="https://appassets.androidplatform.net";
++export async function fixtures(work){
++  const district=resolve("../../inputs/field-habitat-v1/districts.json").replaceAll("\\","/");
++  const prev=process.env.NODE_ENV;
++  process.env.NODE_ENV="production";
++  globalThis.location=new URL(url+"/index.html");
++  const v=await createServer({mode:"production",configFile:false,cacheDir:resolve(work,"ssr-cache"),
++    logLevel:"error",define:{__WS_PRIVATE_CREEK__:"true",__WS_PRIVATE_FACADES__:"true"},
++    plugins:[{name:"pinned",enforce:"pre",resolveId(id,src){
++      return id==="./districts.json"&&src?.endsWith("/cartography/active.ts")?district:null;
++    }}],server:{middlewareMode:true,watch:null,hmr:false},optimizeDeps:{noDiscovery:true,include:[]}});
++  try{
++    const {SLOT,OLD,ORIGINAL,RESTORE,SITE_IDS,migrate}=await v.ssrLoadModule("/src/core/save.ts");
++    const {ground}=await v.ssrLoadModule("/src/land.ts");
++    const g=ground(0,115);
++    const positions={meadow:null};
++    // Derive the synthetic v2 landing from surveyed deck geometry. A settled
++    // capsule's runtime Y can be below the restore clearance threshold.
++    const {buildTransferSite}=await v.ssrLoadModule("/studio/forge/m02-transfer-site.ts");
++    const recipe=JSON.parse(read("studio/examples/m02/ridge-transfer.candidate.json"));
++    const {map}=JSON.parse(read("studio/examples/m02/ridge-tide-link.candidate.json"));
++    const donor=map.runs.find(r=>r.id===recipe.source.mineLead);
++    const station=buildTransferSite(recipe,donor,"2b89badf33f4f38dc165e7f09c6733f5a3566af595e674db9384129279876090");
++    const [x,y,z]=station.deck.center;
++    positions.yard={region:SITE_IDS[0],layer:"L+1",xyz:[x,y+.015-g,z-115],yaw:0};
++    for(const [name,file,region,base,layer] of [
++      ["jade","jade-west-return.geometry","jade-valley",[0,0,0],"L0"],
++      ["tide","tide-ledge.route","tide-hall",[-106,-26,-199],"L-2"]
++    ]){
++      const site=JSON.parse(read("studio/examples/m02/"+file+".json")).construction.stops.at(-1);
++      positions[name]={region:"windstars.base.network."+region,layer,
++        xyz:site.platform.center.map((v,i)=>v-base[i]+(i===1?.015:0)),yaw:0};
++    }
++    return function(name,q){
++      assert(Object.hasOwn(positions,name));
++      const seed=migrate({open:[0,1],found:[5,20]});
++      Object.assign(seed.clock,{hour:10.35,flow:false,mode:0});
++      Object.assign(seed.prefs,{quality:q,adaptive:false,volume:0,blur:false,shake:false});
++      seed.position=positions[name];seed.visits=["windstars.test.unmodified"];
++      const old={[SLOT]:JSON.stringify(seed),[OLD]:JSON.stringify({open:[0,1],found:[5,20]}),
++        [ORIGINAL]:JSON.stringify({open:[0],found:[5]}),[RESTORE]:JSON.stringify({...seed,visits:[]})};
++      for(const scope of ["g","g-ridge-link","g-ridge-tide-shaft","g-jade-mirror"])
++        old["windstars.u01-"+scope+"-copy-v2."+SLOT]=JSON.stringify({...seed,visits:["windstars.test."+scope]});
++      return {seed,old,slot:"windstars.u01-g-m02-unified-copy-v2."+SLOT};
++    };
++  }finally{
++    await v.close();delete globalThis.location;
++    if(prev===undefined)delete process.env.NODE_ENV;else process.env.NODE_ENV=prev;
++  }
++}
+diff --git a/tests/p0-web.mjs b/tests/p0-web.mjs
+new file mode 100644
+index 0000000000000000000000000000000000000000..4b97021db112c3de699de5d51e4a39663e8ddd94
+--- /dev/null
++++ b/tests/p0-web.mjs
+@@ -0,0 +1,158 @@
++// One temporary headless browser. Fresh isolated origin per case. All URL
++// requests are intercepted locally, including the required appassets URL.
++import assert from "node:assert/strict";
++import fs from "node:fs";
++import os from "node:os";
++import {createHash} from "node:crypto";
++import {resolve,join,extname,sep} from "node:path";
++import {fixtures,url} from "./p0-fixture.mjs";
++
++const [tag,mode,...cases]=process.argv.slice(2);
++const checks=resolve("checks/p0"),work=join(checks,"work");
++assert(fs.existsSync(join(checks,"original.sha256.json")));
++assert(tag && /^[a-z][a-z\d-]{0,42}$/.test(tag) && ["audit","timing","motion","smoke"].includes(mode));
++assert(cases.length>=1 && cases.length<=6 && cases.every(x=>/^[a-z][a-z0-9-]{0,30}\/(meadow|jade|yard|tide)\/[0-3]$/.test(x)));
++const sha=data=>createHash("sha256").update(data).digest("hex"),read=fs.readFileSync;
++const output=join(checks,tag+".web.json");
++const report={tag,mode,utc:new Date(),scope:"Isolated Windows Edge, local assets only, synthetic v2, WebGL2. Android NOT RUN.",
++  script:sha(read(new URL(import.meta.url))),fixture:sha(read(new URL("./p0-fixture.mjs",import.meta.url))),
++  status:"RUNNING",cases:[]};
++const flush=()=>fs.writeFileSync(output,JSON.stringify(report,null,2)+"\n");
++const mime={".html":"text/html; charset=utf-8",".js":"text/javascript",".css":"text/css",".json":"application/json",".wasm":"application/wasm",".glb":"model/gltf-binary",".gltf":"model/gltf+json",".png":"image/png",".jpg":"image/jpeg",".mp3":"audio/mpeg",".ogg":"audio/ogg",".wav":"audio/wav",".ktx2":"image/ktx2",".svg":"image/svg+xml"};
++const checkpoint=()=>{const gib=os.freemem()/2**30;assert(gib>1.75,"memory headroom low: "+gib);return gib;};
++checkpoint();
++assert(!fs.existsSync(output));
++const lock=join(work,"p0-browser.lock");
++fs.writeFileSync(lock,String(process.pid),{flag:"wx"});
++process.env.TMP=process.env.TEMP=work;
++let browser,seed;
++const timer=setTimeout(()=>{report.timeout=true;flush();browser?.close().catch(()=>{});},(cases.length*(mode==="smoke"?600:360)+50)*1000);
++try{
++  flush();
++  seed=await fixtures(work);
++  const {chromium}=await import("playwright");
++  browser=await chromium.launch({executablePath:"C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",headless:true,timeout:45000,
++    args:["--disable-background-networking","--disable-sync","--mute-audio","--no-first-run","--disable-extensions"]});
++  report.browser=browser.version();
++  for(const entry of cases){
++    const [build,site,quality]=entry.split("/"),q=+quality;
++    const meta=JSON.parse(read(join(checks,build+".build.json")));
++    const web=join(work,build), {old,slot,seed:source}=seed(site,q);
++    const files=fs.readdirSync(web,{recursive:true}).map(x=>x.replaceAll("\\","/")).sort().flatMap(name=>{
++      const f=join(web,name),s=fs.lstatSync(f);assert(!s.isSymbolicLink());
++      return s.isFile()?[{name,bytes:s.size,sha256:sha(read(f))}]:[];
++    });
++    assert.equal(sha(JSON.stringify(files)),meta.receipt.result.sha256);
++    assert.equal(meta.audit,mode==="audit"?"audit":"clean");
++    const row={entry,source:meta.receipt.result,seed:source,freeGiB:checkpoint(),errors:[],faults:[],warnings:[],status:"HOLD"};
++    report.cases.push(row);flush();
++    const ctx=await browser.newContext({viewport:{width:760,height:420},deviceScaleFactor:1,hasTouch:true,isMobile:true,serviceWorkers:"block"});
++    try{
++      await ctx.addInitScript(({old,url})=>{
++        if(location.origin!==url)return;
++        if(!sessionStorage.getItem("p0-seeded")){
++          for(const [key,value] of Object.entries(old))localStorage.setItem(key,value);
++          sessionStorage.setItem("p0-seeded","yes");
++        }
++        window.p0Events=[];
++        for(const k of ["pointerdown","pointerup","keydown","keyup","click"])
++          document.addEventListener(k,e=>window.p0Events.push([e.type,e.target.id,e.isTrusted,e.code]),true);
++      },{old,url});
++      const allowed=new Set(files.map(x=>"/"+x.name));
++      await ctx.route("**/*",async route=>{
++        const u=new URL(route.request().url()),name=decodeURIComponent(u.pathname);
++        if(u.origin!==url){row.faults.push("non-local URL blocked");return route.abort();}
++        if(!allowed.has(name)){
++          if(!["/favicon.ico","/sw.js","/__windstars_installed_build.json"].includes(name))row.faults.push(name);
++          return route.fulfill({status:404});
++        }
++        const f=resolve(web,"."+name);assert(f.startsWith(web+sep));
++        await route.fulfill({body:read(f),contentType:mime[extname(f)]??"application/octet-stream"});
++      });
++      const page=await ctx.newPage(),start=Date.now();
++      page.on("pageerror",e=>{row.errors.push(String(e.stack??e).slice(0,850));flush();});
++      page.on("console",m=>{
++        if(m.type()==="error"&&!m.text().includes("Failed to load resource"))row.errors.push(m.text().slice(0,600));
++        else if(m.type()==="warning"&&row.warnings.length<8)row.warnings.push(m.text().slice(0,340));
++      });
++      const state=()=>page.evaluate(()=>{
++        const c=document.querySelector("#world"),d=c.dataset,gl=c.getContext("webgl2"),ext=gl.getExtension("WEBGL_debug_renderer_info");
++        const j=k=>JSON.parse(d[k]??"null"),yard=j("m02UnifiedYard"),shaft=j("m02TideShaft");
++        return {ready:document.body.dataset.ready,loading:document.querySelector("#loading")?.textContent,
++          gpu:gl.getParameter(ext?ext.UNMASKED_RENDERER_WEBGL:gl.RENDERER),res:[c.width,c.height],
++          sealed:j("m02RecoveredForge"),owners:j("m02Unified")?.owners,
++          shaft:{id:shaft?.id,noPublicRouting:shaft?.noPublicRouting,port:shaft?.closedPort,cap:shaft?.externalCap},
++          yard:{receiver:yard?.receiver,grant:yard?.routeGrant,deck:yard?.originalStation,player:yard?.dock?.player,grounded:yard?.grounded},station:d.m02Station,
++          board:d.m02CanBoard,jade:j("m02JadeMirror")?.authorized,player:d.m02AvatarCollider,feet:d.m02Feet};
++      });
++      async function verifySave(){
++        const stored=await page.evaluate(({keys,slot})=>({old:keys.map(k=>localStorage.getItem(k)),copy:localStorage.getItem(slot)}),
++          {keys:Object.keys(old),slot});
++        assert.deepEqual(stored.old,Object.values(old));assert(stored.copy);
++        const copy=JSON.parse(stored.copy);
++        for(const k of ["worldId","saveSchemaVersion","stars","unlocked","enabled"])assert.deepEqual(copy[k],source[k],k);
++        return {unchanged:Object.keys(old),hashes:stored.old.map(sha),copyHash:sha(stored.copy),slot,position:copy.position,quality:copy.prefs.quality};
++      }
++      async function ready(){
++        await page.waitForFunction(()=>document.body.dataset.ready==="1"||document.querySelector("#loading")?.textContent?.includes("加载失败"),null,{timeout:295000});
++        const v=await state();row.boot=v;flush();assert.equal(v.ready,"1",JSON.stringify(v));
++        assert.equal(v.owners?.length,3);assert(v.sealed.parts===52211 && v.sealed.regions===10 && v.sealed.endBuffers===2 && !v.sealed.routable);
++        assert(v.shaft.id==="m02.ridge-tide.loaded"&&v.shaft.noPublicRouting===true&&v.shaft.port==="m02.ridge-link.run.end");
++        assert(v.shaft.cap.id==="m02.ridge-link.saddle.limit"&&v.shaft.cap.hit>0&&v.shaft.cap.hit<1);
++        assert.deepEqual(v.yard.receiver,{closed:true,donorMounted:false,bufferEnabled:true,bufferSolid:true,authority:false});
++        assert(!v.yard.grant&&!v.jade);
++      }
++      try{
++        await page.goto(url+"/index.html",{waitUntil:"domcontentloaded",timeout:45000});
++        await ready();row.bootMs=Date.now()-start;flush();console.log(entry,"ready",row.bootMs);
++        row.oldAtBoot=await verifySave();assert.equal(row.oldAtBoot.quality,q);
++        if(mode==="audit"){
++          await page.evaluate(()=>document.querySelector("#world").dataset.p0Request="capture");
++          await page.waitForFunction(()=>document.querySelector("#world").__p0Snapshot?.code==="capture",null,{timeout:60000});
++          row.frame=await page.evaluate(()=>document.querySelector("#world").__p0Snapshot);
++          const a=row.frame;flush();assert(!a.error,a.error);
++          assert.equal(a.draw,Object.values(a.counts).reduce((acc,r)=>acc+r.calls,0));
++          assert.equal(a.tri,Object.values(a.counts).reduce((acc,r)=>acc+r.tri,0));
++          assert.equal(a.quality,q);assert.equal(a.checks.total,a.checks.i);
++          assert(a.checks.buffers.length===2&&a.checks.buffers.every(c=>c.active)&&a.checks.capsule);
++        }
++        if(mode==="timing"||mode==="motion"){
++          await page.waitForTimeout(1300);
++          const button=page.locator("#ws-full-perf-run");
++          await button.tap({timeout:18000});
++          if(mode==="motion"){
++            await page.keyboard.down("KeyW");
++            try{await page.waitForTimeout(3300);}finally{await page.keyboard.up("KeyW");}
++          }
++          await page.waitForFunction(()=>!!document.querySelector("#ws-full-perf-raw").value,null,{timeout:35000});
++          row.perf=await page.evaluate(()=>JSON.parse(document.querySelector("#ws-full-perf-raw").value));flush();
++          assert.equal(row.perf.status,"complete");assert(row.perf.frames.length>0);
++          assert(row.perf.frames.every(f=>f.fixed===f.steps&&f.steps===f.solverCalls&&f.solverCalls===f.queryStepCalls&&f.draw>0));
++        }
++        if(mode==="smoke"){
++          await page.reload({waitUntil:"domcontentloaded",timeout:45000});
++          await ready();row.reloaded=await verifySave();
++        }
++        row.after=await state();row.oldAfter=await verifySave();
++        row.inputs=await page.evaluate(()=>window.p0Events);
++        if(row.perf)assert(row.inputs.some(([type,id,trusted])=>id==="ws-full-perf-run"&&trusted&&type==="click"));
++        if(mode!=="timing"){
++          const png=Buffer.from(await page.evaluate(()=>document.querySelector("#world").toDataURL().split(",")[1]),"base64");
++          assert(png.length>1800);row.image={name:tag+"-"+report.cases.length+".png",bytes:png.length,sha256:sha(png)};
++          fs.writeFileSync(join(checks,row.image.name),png,{flag:"wx"});
++        }
++        assert.deepEqual(row.errors,[]);assert.deepEqual(row.faults,[]);
++        row.status="PASS";flush();
++        console.log(entry,row.status,row.bootMs,"ms",row.frame?.draw??row.perf?.stats.draw.p50,row.frame?.tri??row.perf?.stats.tri.p50,row.perf?.stats.fps);
++      }catch(e){
++        row.problem=String(e.stack??e).slice(0,1300);
++        row.last=await state().catch(()=>null);flush();console.error(entry,row.problem,row.errors);
++      }
++    }finally{await ctx.close();}
++  }
++  report.status=report.cases.every(r=>r.status==="PASS")&&!report.timeout?"PASS":"HOLD";
++}catch(e){report.status="HOLD";report.problem=String(e.stack??e);console.error(e);}
++finally{
++  clearTimeout(timer);await browser?.close();fs.unlinkSync(lock);report.end=new Date();flush();
++  if(report.status!=="PASS")process.exitCode=1;
++}
+diff --git a/tools/m02-world-preview.mjs b/tools/m02-world-preview.mjs
+index fed64ad2a4d224266844ed7ae3a1f6f54d29ba43..c7cfb8bb8697183e4414723099de60f1eb7479b6 100644
+--- a/tools/m02-world-preview.mjs
++++ b/tools/m02-world-preview.mjs
+@@ -110,7 +110,13 @@ try{
+  // Its compiler ignores a mere build mode for import.meta.env.PROD.
+  // Keep the genuine production native entry, not a development preview.
+  process.env.NODE_ENV="production";
+- await build({configFile:resolve("vite.m02-world.config.ts"),mode:"production",build:{outDir,emptyOutDir:false}});
++ // P0's node_modules is a junction. Avoid Vite's normal config bundle
++ // in shared node_modules/.vite-temp. Only the local audit build adds probes.
++ const local=process.env.WS_P0_LOCAL==="1";
++ const isolated=local?{configLoader:"runner",cacheDir:join(dirname(outDir),"vite-cache")}:{};
++ if(local&&process.env.WS_P0_AUDIT==="1")
++   isolated.plugins=[(await import("../tests/p0-audit-plugin.mjs")).p0Audit()];
++ await build({...isolated,configFile:resolve("vite.m02-world.config.ts"),mode:"production",build:{outDir,emptyOutDir:false}});
+  const result=inventory(outDir);
+  assert.deepEqual(result.filter(retained),approved,"an authored asset was changed by rail build");
+  const returning=process.env.WS_M02_RETURN_SAMPLE==="1";
