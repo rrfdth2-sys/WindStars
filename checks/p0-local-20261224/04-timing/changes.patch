@@ -1,0 +1,86 @@
+diff --git a/tests/p0-timing.mjs b/tests/p0-timing.mjs
+new file mode 100644
+index 0000000000000000000000000000000000000000..dbe1075251022736be413c955d8c63fd360d2547
+--- /dev/null
++++ b/tests/p0-timing.mjs
+@@ -0,0 +1,80 @@
++// Cross-check the game's own ten-second meter. Do not mix counters from
++// instrumented replays with the raw wall-clock measurements below.
++import fs from "node:fs";
++import {createHash} from "node:crypto";
++import assert from "node:assert/strict";
++
++const tags=process.argv.slice(2);
++assert(tags.length && tags.every(t=>/^[a-z][a-z0-9-]{0,42}$/.test(t)));
++const read=p=>fs.readFileSync("checks/p0/"+p);
++const sha=b=>createHash("sha256").update(b).digest("hex");
++const files=[],samples=[];
++const pct=(frames,name,p)=>frames.map(f=>f[name]).sort((a,b)=>a-b)[Math.ceil(p*frames.length)-1];
++let browser,mode,script,fixture;
++for(const tag of tags){
++  const input=read(tag+".web.json"),log=JSON.parse(input);
++  assert(["timing","motion"].includes(log.mode));
++  if(browser){
++    assert.equal(log.browser,browser);assert.equal(log.mode,mode);
++    assert.equal(log.script,script);assert.equal(log.fixture,fixture);
++  }
++  ({browser,mode,script,fixture}=log);
++  const metadata={tag,sha256:sha(input),statusAtLastWrite:log.status,utc:log.utc,end:log.end??null,omitted:[]};
++  files.push(metadata);
++  for(const c of log.cases){
++    const {entry,source,seed,bootMs,boot,after,oldAtBoot,oldAfter,perf,inputs,status,errors,faults}=c;
++    if(status!=="PASS"){
++      metadata.omitted.push({entry,status,bootMs:bootMs??null,completedMeter:!!perf?.frames});
++      continue;
++    }
++    const [name,site,q]=entry.split("/"),build=JSON.parse(read(name+".build.json"));
++    assert.equal(build.audit,"clean");assert.deepEqual(source,build.receipt.result);
++    assert.deepEqual(errors,[]);assert.deepEqual(faults,[]);
++    assert.deepEqual(oldAtBoot.hashes,oldAfter.hashes);
++    assert.equal(oldAfter.hashes.length,8);
++    assert.equal(seed.prefs.adaptive,false);assert.equal(seed.prefs.quality,+q);
++    for(const b of [boot,after]){
++      assert.equal(b.owners.length,3);
++      assert(b.ready==="1"&&b.sealed.parts===52211&&b.sealed.endBuffers===2&&!b.sealed.routable);
++      assert(!b.jade&&!b.yard.grant&&b.shaft.noPublicRouting&&b.shaft.cap.hit>0&&b.shaft.cap.hit<1);
++      assert.deepEqual(b.yard.receiver,{closed:true,donorMounted:false,bufferEnabled:true,bufferSolid:true,authority:false});
++      assert.deepEqual(b.res,perf.resolution);
++    }
++    assert(inputs.some(([type,id,trusted])=>type==="click"&&id==="ws-full-perf-run"&&trusted));
++    if(mode==="motion")for(const action of ["keydown","keyup"])
++      assert(inputs.some(([type,,trusted,code])=>type===action&&trusted&&code==="KeyW"));
++    assert.equal(perf.schema,"windstars.full-world-perf.v1");
++    assert.equal(perf.status,"complete");assert.equal(perf.captureMs,10000);
++    const {frames,stats:s}=perf;
++    assert(frames.length===s.n&&s.n>0&&s.elapsedMs>=perf.captureMs);
++    const steps=frames.reduce((n,f)=>n+f.steps,0);
++    for(const f of frames){
++      assert(f.fixed===f.steps&&f.steps===f.solverCalls&&f.steps===f.queryStepCalls&&f.draw>0&&f.tri>0&&f.colliders>0);
++      assert(f.raf>0&&f.sim>=f.rapier-.01&&f.rapier>=f.solver+f.queryStep-.01);
++    }
++    for(const k of ["raf","frame","sim","rapier","solver","queryStep","queryOther","solverCalls","queryStepCalls","queryOtherCalls","render","draw","tri","colliders"]){
++      assert.equal(s[k].p50,pct(frames,k,.50),k);assert.equal(s[k].p95,pct(frames,k,.95),k);
++    }
++    const sum=k=>frames.reduce((n,f)=>n+f[k],0);
++    assert.equal(s.fps,1000*s.n/sum("raf"));
++    const metrics={steps,rapierShareOfFrame:sum("rapier")/sum("frame"),sparse:s.n<20};
++    samples.push({tag,entry,source,site,q,seedPosition:seed.position,prefs:seed.prefs,clock:seed.clock,bootMs,
++      freeGiB:c.freeGiB,boot,after,oldAtBoot:oldAtBoot.hashes,oldAfter:oldAfter.hashes,copyPosition:oldAfter.position,
++      errors,faults,inputs,metrics,perf});
++  }
++}
++const pairs=[];
++for(const x of samples.filter(c=>c.entry.startsWith("original/"))){
++  const y=samples.find(c=>!c.entry.startsWith("original/")&&c.site===x.site&&c.q===x.q);
++  assert(y,"missing paired candidate for "+x.site);
++  for(const k of ["seedPosition","prefs","clock","oldAtBoot","oldAfter"])assert.deepEqual(y[k],x[k]);
++  for(const k of ["gpu","res","owners","sealed","shaft"])assert.deepEqual(y.boot[k],x.boot[k]);
++  for(const k of ["resolution","dpr","renderScale"])assert.deepEqual(y.perf[k],x.perf[k]);
++  assert.deepEqual(y.perf.stats.colliders,x.perf.stats.colliders);
++  pairs.push([x.entry,y.entry]);
++}
++assert(pairs.length>0 && pairs.length*2===samples.length&&new Set(pairs.flat()).size===samples.length);
++console.log(JSON.stringify({schema:"windstars.p0-timing.v1",browser,mode,script,fixture,files,pairs,
++  verification:"PASS",smoothness:"HOLD",
++  scope:"One sequential Windows Edge session per input log, local assets only, synthetic legacy seeds. One short capture per entry. Sparse sequences and order effects limit comparisons. Wall time only. No GPU timer, thermal or Android claim.",
++  samples},null,2));
