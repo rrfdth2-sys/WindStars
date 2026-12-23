@@ -1,0 +1,520 @@
+diff --git a/src/main.ts b/src/main.ts
+index e1e15179a9016dbb730370c6e4c3e2e075810e95..50c0ef4dd588b983534e064be58fd0c1554156e0 100644
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -15,6 +15,7 @@ import { AmbientDrift } from "./world/ambient-drift";
+ import { pool, waters } from "./cartography/water/map";
+ import { depthRegion } from "./world/strata";
+ import { scenery } from "./world/scenery";
++import { installSurfaceCells } from "./world/surface-cells";
+ import { starCourt } from "./world/starCourt";
+ import { CaveGuide } from "./exploration/wayfinding";
+ import { showWayLayer } from "./exploration/wayfinding-menu";
+@@ -243,6 +244,9 @@ async function boot() {
+       releasePhysics:q=>phys.finishSeatedRail(q)
+     });
+   }
++  if (import.meta.env.VITE_WS_PRIVATE_P0_SURFACE === "1" &&
++      import.meta.env.VITE_WS_M02_UNIFIED === "1" && !import.meta.env.VITE_WS_ANDROID_RAIL_PREVIEW)
++    installSurfaceCells(scene);
+   const route = pilgrimage(world, book.data, p);
+   const contact = mesh(
+     scene,
+diff --git a/src/world/surface-cells.ts b/src/world/surface-cells.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..1225d51bc6fcd0ab402b606e5a5d8d38d8de0969
+--- /dev/null
++++ b/src/world/surface-cells.ts
+@@ -0,0 +1,147 @@
++import * as T from "three";
++
++// Render-only views of immutable, identity-rooted batches. Source objects stay
++// addressable for RiderSight and keep the host's own distance/LOD visibility.
++type Chunk = {
++  sphere: T.Sphere;
++  matrices: Float32Array;
++  colors?: Float32Array;
++  count: number;
++};
++type Source = { mesh: T.InstancedMesh; parts: Chunk[] };
++
++function split(mesh: T.InstancedMesh, individual: boolean): Source {
++  const matrices = mesh.instanceMatrix.array as Float32Array;
++  const colors = mesh.instanceColor?.array as Float32Array | undefined;
++  if (!individual || mesh.count === 1) {
++    // Reuse the c03 48 m Forge partition. One test/copy per tile, never per
++    // individual rail part. For a singleton the stock Three test is exact.
++    return { mesh, parts: [{ sphere: mesh.boundingSphere!, matrices, colors, count: mesh.count }] };
++  }
++  const matrix = new T.Matrix4(), parts: Chunk[] = [];
++  const bound = mesh.geometry.boundingSphere!.clone();
++  // scenery.ts moves foliage in model space by
++  // .018 * max(position.y, 0) * sin(...) * vec3(1, 0, .31).
++  // A sphere padded before applying each uniform survey scale covers every
++  // wind phase. The original cell frustum test still runs first.
++  bound.radius += .019 * Math.max(0, bound.center.y + bound.radius);
++  for (let i = 0; i < mesh.count; i++) {
++    mesh.getMatrixAt(i, matrix);
++    const sphere = bound.clone().applyMatrix4(matrix);
++    sphere.radius += .002;
++    parts.push({
++      sphere, count: 1,
++      matrices: matrices.subarray(16 * i, 16 * (i + 1)),
++      colors: colors?.subarray(3 * i, 3 * (i + 1)),
++    });
++  }
++  return { mesh, parts };
++}
++
++function pool(parent: T.Object3D, members: T.InstancedMesh[], individual: boolean) {
++  const first = members[0];
++  const capacity = members.reduce((n, m) => n + m.count, 0);
++  const packed = new T.InstancedMesh(first.geometry, first.material, capacity);
++  const originals = new T.Group();
++  const cells = members.map(m => split(m, individual));
++  const previous: Chunk[] = [];
++  packed.name = "p0/" + first.name;
++  packed.instanceMatrix.setUsage(T.DynamicDrawUsage);
++  if (first.instanceColor) {
++    packed.instanceColor = new T.InstancedBufferAttribute(new Float32Array(3 * capacity), 3)
++      .setUsage(T.DynamicDrawUsage);
++  }
++  packed.receiveShadow = first.receiveShadow;
++  packed.layers.mask = first.layers.mask;
++  packed.frustumCulled = false; // exact per-pass tests below
++  packed.visible = false;
++  packed.count = 0;
++  originals.add(...members);
++  parent.add(originals, packed);
++
++  // Never clip a shadow caster using a viewer's frustum. For passes with an
++  // active shadow update, render those original cells through Three unchanged.
++  return (frustum: T.Frustum | null, shadows: boolean) => {
++    if (!frustum || (first.castShadow && shadows)) {
++      originals.visible = true;
++      packed.visible = false;
++      return;
++    }
++    originals.visible = false;
++    let count = 0, k = 0, changed = false;
++    for (const { mesh, parts } of cells) {
++      if (!mesh.visible || !frustum.intersectsSphere(mesh.boundingSphere!)) continue;
++      for (const part of parts) {
++        if (parts.length > 1 && !frustum.intersectsSphere(part.sphere)) continue;
++        if (previous[k] !== part) {
++          // For tiles the lengths can differ, so the suffix also moves.
++          // Single-instance slots are independent.
++          previous[k] = part;
++          changed = true;
++        } else if (!changed || individual) {
++          k++;
++          count += part.count;
++          continue;
++        }
++        packed.instanceMatrix.array.set(part.matrices, count * 16);
++        if (part.colors) packed.instanceColor!.array.set(part.colors, count * 3);
++        count += part.count;
++        k++;
++      }
++    }
++    previous.length = k;
++    if (changed) {
++      packed.instanceMatrix.needsUpdate = true;
++      if (packed.instanceColor) packed.instanceColor.needsUpdate = true;
++    }
++    packed.visible = count !== 0;
++    packed.count = count;
++  };
++}
++
++function collect(parent: T.Object3D, individual: boolean) {
++  const groups = new Map<string, T.InstancedMesh[]>();
++  const identity = new T.Matrix4();
++  for (const o of parent.children) {
++    if (!(o instanceof T.InstancedMesh) || !o.name.startsWith(individual ? "cc0/" : "m02.forge.visual.")) continue;
++    const m = o.material;
++    if (!o.count || !o.boundingSphere || !o.geometry.boundingSphere || !o.frustumCulled ||
++        o.morphTexture || o.renderOrder || Array.isArray(m) || m.transparent || m.opacity !== 1 ||
++        !(m instanceof T.MeshStandardMaterial || m instanceof T.MeshLambertMaterial) ||
++        !(o.instanceMatrix.array instanceof Float32Array) ||
++        (o.instanceColor && !(o.instanceColor.array instanceof Float32Array))) continue;
++    o.updateMatrix();
++    if (!o.matrix.equals(identity)) continue;
++    const key = [o.geometry.uuid, m.uuid, !!o.instanceColor, o.castShadow, o.receiveShadow, o.layers.mask].join("/");
++    const group = groups.get(key) ?? [];
++    group.push(o);
++    groups.set(key, group);
++  }
++  return [...groups.values()].filter(g => g.length > 1 || (individual && g[0].count > 1))
++    .map(g => pool(parent, g, individual));
++}
++
++export function installSurfaceCells(scene: T.Scene) {
++  // Install once after paintWorld (atlas stamping) and the sealed rail mount.
++  const forge = scene.children.find(o => o.name === "m02.forge.recovered.closed-survey");
++  const surface = collect(scene, true), tiles = forge ? collect(forge, false) : [];
++  if (surface.length + tiles.length === 0) return;
++  const projection = new T.Matrix4(), frustum = new T.Frustum(), identity = new T.Matrix4();
++  const prior = scene.onBeforeRender;
++  scene.onBeforeRender = function (...args) {
++    prior.apply(this, args);
++    const [renderer, , camera] = args;
++    // This callback runs after world/camera matrices update and before Three
++    // builds the render list. A reflected camera gets its own selection.
++    const view = camera instanceof T.ArrayCamera || !scene.matrixWorld.equals(identity) ? null :
++      frustum.setFromProjectionMatrix(projection.multiplyMatrices(camera.projectionMatrix,
++        camera.matrixWorldInverse), camera.coordinateSystem, camera.reversedDepth);
++    const { enabled, autoUpdate, needsUpdate } = renderer.shadowMap;
++    const shadows = enabled && (autoUpdate || needsUpdate);
++    for (const select of surface) select(view, shadows);
++    if (forge) {
++      const worldView = forge.matrixWorld.equals(identity) ? view : null;
++      for (const select of tiles) select(worldView, shadows);
++    }
++  };
++}
+diff --git a/studio/forge/m02-underground-batch.ts b/studio/forge/m02-underground-batch.ts
+index 3054d3b339e45aafe9e7800e183486706101d338..4e0d3260683761050f6d67136500e7e9aa1fa8f1 100644
+--- a/studio/forge/m02-underground-batch.ts
++++ b/studio/forge/m02-underground-batch.ts
+@@ -85,8 +85,26 @@ function mountCompiled({line,regions}:ReturnType<typeof compileRegions>,phys:Phy
+  const buffers=[0,lane.lengthM].map(s=>at(s,0,1.3,[.32,3.20,4.1],0x43494e));
+  const g=new T.BoxGeometry(1,1,1);
+  for(const [c,items] of boxes){
+-  const inst=new T.InstancedMesh(g,new T.MeshLambertMaterial({color:c}),items.length);
+-  items.forEach((m,i)=>inst.setMatrixAt(i,m));inst.computeBoundingSphere();root.add(inst);
++  if(import.meta.env.VITE_WS_PRIVATE_FORGE_VISUAL_TILES==="1"){
++   // Visual grouping only. Preserve original Float32 instance matrices,
++   // material/color, winding and shader. Three computes a conservative
++   // bounding sphere per tile and performs ordinary frustum culling.
++   // Never partition, disable or unload any physical collider.
++   const tiles=new Map<string,T.Matrix4[]>();
++   for(const m of items){
++    const e=m.elements,k=[e[12],e[13],e[14]].map(n=>Math.floor(n/48)).join(",");
++    const tile=tiles.get(k)??[];tile.push(m);tiles.set(k,tile);
++   }
++   const material=new T.MeshLambertMaterial({color:c});
++   for(const [key,matrices] of tiles){
++    const inst=new T.InstancedMesh(g,material,matrices.length);
++    matrices.forEach((m,i)=>inst.setMatrixAt(i,m));inst.computeBoundingSphere();
++    inst.name="m02.forge.visual."+c.toString(16)+"."+key;root.add(inst);
++   }
++  }else{
++   const inst=new T.InstancedMesh(g,new T.MeshLambertMaterial({color:c}),items.length);
++   items.forEach((m,i)=>inst.setMatrixAt(i,m));inst.computeBoundingSphere();root.add(inst);
++  }
+  }
+  phys.world.updateSceneQueries();
+  return {line,regions,steel,footing,roadbed,buffers,partCount:[...boxes.values()].reduce((n,r)=>n+r.length,0)};
+diff --git a/tests/p0-audit.mjs b/tests/p0-audit.mjs
+index 20e39c880dd77c1b3e61ed0ffc95f41790bae72a..10cf3bdfd1476b06b0ca5e4e1c9a7055e90c3648 100644
+--- a/tests/p0-audit.mjs
++++ b/tests/p0-audit.mjs
+@@ -2,6 +2,7 @@
+ // and game state are read-only. The clean timing build never imports this file.
+ import R from "@dimforge/rapier3d-compat";
+ import * as T from "three";
++import {recordVisibility} from "./p0-visibility.mjs";
+ const digest=async bytes=>[...new Uint8Array(await crypto.subtle.digest("SHA-256",bytes))].map(x=>x.toString(16).padStart(2,"0")).join("");
+ const jsonHash=o=>digest(new TextEncoder().encode(JSON.stringify(o)));
+ const point=v=>[v.x,v.y,v.z];
+@@ -56,7 +57,7 @@ export function beginP0(host){
+   const counts={},groups={},materials={},subjects={},cc0={},rootKinds={};
+   const info=r.info.render;
+   const initial=[info.calls,info.triangles];
+-  const draw=r.renderBufferDirect;
++  const draw=r.renderBufferDirect, visibility=recordVisibility(scene);
+   const add=(bucket,key,calls,tri)=>{
+     const item=bucket[key]??=( {calls:0,tri:0} );item.calls+=calls;item.tri+=tri;
+   };
+@@ -76,6 +77,7 @@ export function beginP0(host){
+     for(let o=obj;o&&o!==scene;o=o.parent){root=o;if(o.name)names.push(o.name);}
+     const pass=cam===camera?"main":cam.isOrthographicCamera?(s===null?"shadow":"post"):"reflection";
+     const path=names.reverse().join(" / ");
++    visibility.draw(pass,cam,obj);
+     const material=Array.isArray(obj.material)?m:obj.material;
+     const mat=material?.name||material?.type||m.type;
+     const cluster=obj.name.startsWith("cc0/")||obj.name.startsWith("p0/cc0/");
+@@ -92,7 +94,7 @@ export function beginP0(host){
+   const sorted=(o,max=64)=>Object.fromEntries(Object.entries(o).sort((a,b)=>b[1].calls-a[1].calls).slice(0,max));
+   return ()=>{
+     r.renderBufferDirect=draw;
+-    const data={code,quality,position:p.toArray(),camera:camera.position.toArray(),quaternion:camera.quaternion.toArray(),
++    const data={code,quality,visibility:visibility.finish(),position:p.toArray(),camera:camera.position.toArray(),quaternion:camera.quaternion.toArray(),
+       viewport:[canvas.width,canvas.height],draw:info.calls-initial[0],tri:info.triangles-initial[1],
+       counts,groups:sorted(groups),cc0:sorted(cc0),cc0Cells,cc0Visible,cc0Instances,materials:sorted(materials),
+       subjects:sorted(subjects),rootKinds:sorted(rootKinds),rider:{...lod.riderSight?.view}};
+diff --git a/tests/p0-build.mjs b/tests/p0-build.mjs
+index e72bd2e6ffd6f5403fc9b9db0dd495351a44f46f..58baeb0eabc02f14a25049265fc6b72e13be4161 100644
+--- a/tests/p0-build.mjs
++++ b/tests/p0-build.mjs
+@@ -7,7 +7,7 @@ import { resolve, join } from "node:path";
+ import { createHash } from "node:crypto";
+ const [tag, mode = "off", audit = "clean"] = process.argv.slice(2);
+ assert(/^[a-z][a-z0-9-]{0,30}$/.test(tag) && tag);
+-assert(["off", "on", "default"].includes(mode) && ["audit", "clean"].includes(audit));
++assert(["off", "on", "default", "surface", "tiles"].includes(mode) && ["audit", "clean"].includes(audit));
+ const checks = resolve("checks/p0"), root = resolve("../../inputs");
+ assert(fs.existsSync(join(checks, "original.sha256.json")));
+ const scratch = join(checks, "work"), out = join(scratch, tag);
+@@ -25,7 +25,10 @@ Object.assign(env, {
+   WS_M02_YARD_SHAFT_CLOSED_RECEIVER_OPTIN:"1", WS_M02_YARD_SAFE_RELOAD_OPTIN:"1",
+   VITE_WS_PRIVATE_FULL_PERF:"1",
+ });
+-if(mode !== "default") env.VITE_WS_PRIVATE_P0_SURFACE = mode === "on" ? "1":"0";
++if(mode !== "default") {
++  env.VITE_WS_PRIVATE_P0_SURFACE = ["on", "surface"].includes(mode) ? "1" : "0";
++  env.VITE_WS_PRIVATE_FORGE_VISUAL_TILES = ["on", "tiles"].includes(mode) ? "1" : "0";
++}
+ const start = Date.now();
+ const args = ["tools/m02-unified-web.mjs", ...["field-habitat-v1","return.json","shaft.json","flora.json"].map(f=>join(root,f)), out];
+ const run = spawnSync(process.execPath,args,{env,encoding:"utf8",windowsHide:true,maxBuffer:8*1024*1024});
+@@ -35,7 +38,7 @@ if(run.status !== 0) console.error(run.stdout.slice(-790),run.stderr.slice(-2400
+ assert.equal(run.status,0);
+ const receipt = JSON.parse(fs.readFileSync(out+".receipt.json"));
+ const sha=f=>createHash("sha256").update(fs.readFileSync(f)).digest("hex");
+-const files=["tools/m02-world-preview.mjs","tools/m02-unified-web.mjs","tests/p0-build.mjs","src/world/scenery.ts","src/eco.ts","src/nature.ts","src/scatter-trial.ts","src/land.ts","src/physics.ts","src/main.ts","studio/forge/m02-underground-batch.ts","src/world/surface-cells.ts","src/world/scatter-ahead.ts","tests/p0-audit-plugin.mjs","tests/p0-audit.mjs"];
++const files=["tools/m02-world-preview.mjs","tools/m02-unified-web.mjs","tests/p0-build.mjs","src/world/scenery.ts","src/eco.ts","src/nature.ts","src/scatter-trial.ts","src/land.ts","src/physics.ts","src/main.ts","studio/forge/m02-underground-batch.ts","src/world/surface-cells.ts","src/world/scatter-ahead.ts","tests/p0-audit-plugin.mjs","tests/p0-audit.mjs","tests/p0-visibility.mjs"];
+ const record={tag,mode,audit,utc:new Date(),elapsedMs:Date.now()-start,node:process.version,
+   files:Object.fromEntries(files.filter(f=>fs.existsSync(f)).map(f=>[f,sha(f)])),receipt};
+ fs.writeFileSync(join(checks,tag+".build.json"),JSON.stringify(record,null,2)+"\n",{flag:"wx"});
+diff --git a/tests/p0-compare.mjs b/tests/p0-compare.mjs
+new file mode 100644
+index 0000000000000000000000000000000000000000..12e31710e72be2c7dbb0716e9d45616c4066c246
+--- /dev/null
++++ b/tests/p0-compare.mjs
+@@ -0,0 +1,44 @@
++import fs from "node:fs";
++import assert from "node:assert/strict";
++const read=tag=>JSON.parse(fs.readFileSync("checks/p0/"+tag+".web.json"));
++const [tag,...others]=process.argv.slice(2);
++const base=[...read("survey-a").cases,...read("survey-b").cases].filter(r=>r.status==="PASS");
++const entries=[tag,...others].flatMap(t=>read(t).cases);
++const distance=(a,b)=>Math.hypot(...a.map((v,i)=>v-b[i]));
++const subset=o=>Object.fromEntries(Object.entries(o).filter(([k])=>k.endsWith("scenery")||k.endsWith("sealed")));
++const results=[];
++for(const row of entries) {
++  const ref=base.find(b=>b.entry.split("/").slice(1).join("/")===row.entry.split("/").slice(1).join("/"));
++  assert(ref);assert.equal(row.status,"PASS",row.problem);
++  const a=ref.frame,b=row.frame;
++  const p={ref:ref.entry,on:row.entry,actorDelta:distance(a.position,b.position),
++    camDelta:distance(a.camera,b.camera),quatDelta:distance(a.quaternion,b.quaternion),
++    draws:[a.draw,b.draw],triangles:[a.tri,b.tri],before:subset(a.groups),after:subset(b.groups),
++    checks:{},rays:[],coverage:b.visibility};
++  assert.deepEqual(row.seed,ref.seed);
++  assert.deepEqual(a.viewport,b.viewport);
++  for(const name of ["total","enabled","sensors","staticCount","bodies","buffers","capsule","chunks","blockers","handles","statics","blockerHash"]){
++    assert.deepEqual(b.checks[name],a.checks[name],name);
++    p.checks[name]=b.checks[name];
++  }
++  assert.deepEqual(row.boot.sealed,ref.boot.sealed);
++  assert.deepEqual(row.boot.owners,ref.boot.owners);assert.deepEqual(row.boot.shaft,ref.boot.shaft);
++  assert.deepEqual(row.boot.yard.receiver,ref.boot.yard.receiver);
++  assert.deepEqual(row.oldAfter.hashes,ref.oldAfter.hashes);
++  assert.deepEqual(row.oldAfter.unchanged,ref.oldAfter.unchanged);
++  assert.equal(a.checks.probes.length,b.checks.probes.length);
++  for(let i=0;i<b.checks.probes.length;i++){
++    const x=a.checks.probes[i],y=b.checks.probes[i];
++    assert.equal(x.group,y.group);
++    if(JSON.stringify(x)!==JSON.stringify(y))p.rays.push({i,origin:distance(x.origin,y.origin),
++      dir:distance(x.dir,y.dir),sameTarget:x.hit?.[0]===y.hit?.[0],
++      hitDelta:x.hit&&y.hit?distance(x.hit,y.hit):x.hit===y.hit?0:Infinity});
++  }
++  p.raySHA=[a.checks.probeHash,b.checks.probeHash];
++  p.unchangedLegacy=row.oldAfter.unchanged.length;
++  assert(p.actorDelta<.025&&p.camDelta<.025&&p.quatDelta<.001,JSON.stringify(p));
++  assert(p.rays.every(x=>x.sameTarget&&x.origin<.025&&x.dir<.001&&x.hitDelta<.025),JSON.stringify(p.rays));
++  assert(b.visibility?.every(v=>v.ok));
++  results.push(p);
++}
++console.log(JSON.stringify({scope:"same synthetic v2, viewport and quality in the real full world; single frame submissions only",status:"PASS",results},null,2));
+diff --git a/tests/p0-surface.mjs b/tests/p0-surface.mjs
+new file mode 100644
+index 0000000000000000000000000000000000000000..79488305ed29c815d7e01821a44d44f3c63f4cd2
+--- /dev/null
++++ b/tests/p0-surface.mjs
+@@ -0,0 +1,94 @@
++// Node 24. Real plot coordinates and C03 sealed-matrix layout, synthetic
++// primitives/cameras. Production, actual camera and Rapier checks are separate.
++import assert from "node:assert/strict";
++import fs from "node:fs";
++import {createHash} from "node:crypto";
++import * as T from "three";
++import {installSurfaceCells} from "../src/world/surface-cells.ts";
++import {checkFrame} from "./p0-visibility.mjs";
++const plots=JSON.parse(fs.readFileSync("src/world/plots.json"));
++const scene=new T.Scene(), forge=new T.Group();
++forge.name="m02.forge.recovered.closed-survey";scene.add(forge);
++const geo=new T.BoxGeometry(1,3,1).translate(0,1.5,0);
++const solid=new T.MeshStandardMaterial(), rock=new T.MeshLambertMaterial();
++const alpha=new T.MeshStandardMaterial({transparent:true,opacity:.75});
++const zero=new T.Vector3(),rotation=new T.Quaternion(),scale=new T.Vector3(),matrix=new T.Matrix4();
++const source=[],tiles=[];
++function batch(parent,name,mat,rows,tinted=false,cast=false){
++  const m=new T.InstancedMesh(geo,mat,rows.length);
++  m.name=name;m.receiveShadow=true;m.castShadow=cast;
++  rows.forEach(([x,y,z,s],i)=>{
++    m.setMatrixAt(i,matrix.compose(zero.set(x,y,z),rotation.setFromAxisAngle(new T.Vector3(0,1,0),i*.7),scale.setScalar(s)));
++    if(tinted)m.setColorAt(i,new T.Color().setRGB((i%3)/3,s*.3,(i%5)/5));
++  });
++  m.computeBoundingSphere();parent.add(m);return m;
++}
++const region=new Map();
++for(const [x,z,s] of plots.plants){
++  const k=[Math.floor(x/48),Math.floor(z/48)].join(",");
++  if(!region.has(k))region.set(k,[]);
++  region.get(k).push([x,Math.cos(z*.02)*5,z,s]);
++}
++for(const [k,rows] of region){
++  source.push(batch(scene,"cc0/test/near/"+k,solid,rows,true,true));
++  source.push(batch(scene,"cc0/test/far/"+k,solid,rows,false,false));
++}
++for(let i=-6;i<=6;i++)for(let j=-1;j<2;j++){
++  tiles.push(batch(forge,"m02.forge.visual.aa."+i+","+j,rock,
++    Array.from({length:3+((i+6)*13+5*j+6)%41},(_,k)=>[i*48+k*.47,-18,j*48+Math.sin(k),1])));
++}
++const excluded=batch(scene,"cc0/glass",alpha,[[0,0,0,2],[1,2,3,4]]);
++const moved=batch(scene,"cc0/nonidentity",solid,[[5,1,1,1],[7,0,0,1]]);
++moved.position.z=7;
++const hash=()=>{const d=createHash("sha256");for(const m of [...source,...tiles]){
++  d.update(m.instanceMatrix.array);if(m.instanceColor)d.update(m.instanceColor.array);
++}return d.digest("hex");};
++const before=hash(),calls=[];
++scene.onBeforeRender=(_r,_s,c)=>calls.push(c.uuid);
++installSurfaceCells(scene);
++assert.equal(excluded.parent,scene);assert.equal(moved.parent,scene);
++const camera=new T.PerspectiveCamera(56,760/420,.07,950);
++const mirror=new T.PerspectiveCamera();
++const fake={shadowMap:{enabled:false,autoUpdate:true,needsUpdate:false}};
++let samples=0,original=0,submitted=0,tilesTested=0,stationary=0;
++const versions=()=>{const a=[];scene.traverse(m=>{if(m.name.startsWith("p0/"))
++  a.push([m.count,m.instanceMatrix.version,m.instanceColor?.version]);});return a;};
++function render(cam,pass){
++  scene.updateMatrixWorld();cam.updateMatrixWorld();
++  const mask=source.map(m=>m.visible);
++  scene.onBeforeRender(fake,scene,cam);
++  assert.deepEqual(source.map(m=>m.visible),mask,"RiderSight masks changed");
++  const f=new T.Frustum().setFromProjectionMatrix(new T.Matrix4().multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse));
++  const draws=[];
++  scene.traverseVisible(m=>{
++    if(!m.isInstancedMesh||(m.frustumCulled&&!f.intersectsObject(m)))return;
++    draws.push({mesh:m,count:m.count,matrices:m.instanceMatrix.array,colors:m.instanceColor?.array});
++  });
++  const result=checkFrame(scene,cam,pass,draws);
++  assert(result.ok,JSON.stringify(result));
++  original+=result.base;submitted+=result.submitted;tilesTested+=result.actualForge;samples++;
++}
++for(let j=0;j<35;j++){
++  const a=(j%4)*Math.PI/2+j*.137;
++  camera.position.set(Math.sin(a)*175,10+(j%3)*23,Math.cos(a)*157);
++  camera.lookAt(0,-5,0);camera.zoom=[.7,1,1.75][j%3];camera.updateProjectionMatrix();
++  for(let i=0;i<source.length;i+=2){
++    const m=source[i],n=source[i+1],d=m.boundingSphere.center.distanceTo(camera.position);
++    m.visible=d<[54,78,106,135][j%4];n.visible=!m.visible&&d<[158,214,292,395][j%4];
++  }
++  fake.shadowMap.enabled=j%4!==0;
++  if(fake.shadowMap.enabled){
++    mirror.copy(camera);mirror.position.y*=-1;mirror.rotation.x*=-1;mirror.rotation.z*=-1;
++    fake.shadowMap.autoUpdate=false;render(mirror,"reflection");fake.shadowMap.autoUpdate=true;
++  }
++  render(camera,"main");
++  const v=versions();render(camera,"main");assert.deepEqual(versions(),v);stationary++;
++}
++assert(tilesTested>0&&submitted>0&&submitted<original);assert.equal(calls.length,samples);
++assert.equal(hash(),before);
++forge.position.x=9;scene.updateMatrixWorld();scene.onBeforeRender(fake,scene,camera);
++assert(tiles.every(m=>m.parent.visible),"nonidentity parent fallback missing");
++console.log(JSON.stringify({scope:"Node synthetic geometry, original survey roots; zero WebGL or FPS claim",
++  status:"PASS",samples,plots:plots.plants.length,sourceBatches:source.length,forgeTiles:tiles.length,
++  testedTileInstances:tilesTested,original,submitted,missing:0,unexpected:0,stationaryUploadChecks:stationary,
++  originalArraySHA256:before,unchanged:true},null,2));
+diff --git a/tests/p0-visibility.mjs b/tests/p0-visibility.mjs
+new file mode 100644
+index 0000000000000000000000000000000000000000..04f9cf6d58df08f64411ca9d0c7820de2dcf113e
+--- /dev/null
++++ b/tests/p0-visibility.mjs
+@@ -0,0 +1,72 @@
++// Independent audit of actual draw inputs. Source meshes remain in the scene
++// for RiderSight. Compare exact Float32 words, including instance colors.
++// A conservative larger wind bound may keep additional off-screen instances.
++import * as T from "three";
++
++const family = name => name.startsWith("cc0/") || name.startsWith("p0/cc0/") ? "surface" :
++  name.startsWith("m02.forge.visual.") || name.startsWith("p0/m02.forge.visual.") ? "tiles" : null;
++const words = (a,start,length) => new Uint32Array(a.buffer, a.byteOffset+4*start,length).join(",");
++const key = (mesh,i,matrices,colors) => mesh.geometry.uuid+"/"+mesh.material.uuid+"/"+
++  words(matrices,i*16,16)+"/"+(colors?words(colors,i*3,3):"");
++function increment(map,k){map.set(k,(map.get(k)??0)+1);}
++
++export function checkFrame(scene,cam,pass,draws) {
++  const frustum=new T.Frustum().setFromProjectionMatrix(
++    new T.Matrix4().multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse),
++    cam.coordinateSystem,cam.reversedDepth);
++  const sources=new Map(),required=new Map(),seen=new Map(),tiles=new Map();
++  const sphere=new T.Sphere(),matrix=new T.Matrix4();
++  let base=0,needed=0,submitted=0,missing=0,unexpected=0;
++  let expectedForge=0,actualForge=0,badForgeWords=0;
++  scene.traverse(o=>{
++    if(!o.isInstancedMesh||!o.visible||o.name.startsWith("p0/")||!family(o.name)||
++       (pass==="shadow"&&!o.castShadow)||!o.material.visible||!o.layers.test(cam.layers)||
++       !frustum.intersectsObject(o))return;
++    if(family(o.name)==="tiles"){
++      const list=tiles.get(o.material)??[];
++      list.push(o.instanceMatrix.array);
++      tiles.set(o.material,list);expectedForge+=o.count;
++      return;
++    }
++    base+=o.count;
++    for(let i=0;i<o.count;i++){
++      const k=key(o,i,o.instanceMatrix.array,o.instanceColor?.array);
++      increment(sources,k);
++      o.getMatrixAt(i,matrix);
++      sphere.copy(o.geometry.boundingSphere).applyMatrix4(matrix).applyMatrix4(o.matrixWorld);
++      if(frustum.intersectsSphere(sphere)){increment(required,k);needed++;}
++    }
++  });
++  for(const {mesh,count,matrices,colors} of draws){
++    if(family(mesh.name)==="tiles"){
++      const list=tiles.get(mesh.material)??[];
++      let offset=0;
++      for(const block of list)for(let i=0;i<block.length;i++){
++        if(!Object.is(block[i],matrices[offset++]))badForgeWords++;
++      }
++      if(offset!==16*count)badForgeWords+=Math.abs(16*count-offset);
++      tiles.delete(mesh.material);actualForge+=count;
++    }else{
++      submitted+=count;
++      for(let i=0;i<count;i++)increment(seen,key(mesh,i,matrices,colors));
++    }
++  }
++  for(const [k,n] of required)missing+=Math.max(0,n-(seen.get(k)??0));
++  for(const [k,n] of seen)unexpected+=Math.max(0,n-(sources.get(k)??0));
++  const ok=missing===0&&unexpected===0&&badForgeWords===0&&expectedForge===actualForge&&tiles.size===0;
++  return {pass,base,needed,submitted,missing,unexpected,expectedForge,actualForge,badForgeWords,ok};
++}
++export function recordVisibility(scene){
++  const passes=new Map();
++  return {
++    draw(pass,cam,mesh){
++      if(pass==="post")return;
++      if(!passes.has(pass))passes.set(pass,{cam:cam.clone(),draws:[]});
++      if(!mesh.isInstancedMesh||!family(mesh.name))return;
++      const count=mesh.count;
++      passes.get(pass).draws.push({mesh,count,matrices:mesh.instanceMatrix.array.slice(0,16*count),
++        colors:mesh.instanceColor?.array.slice(0,3*count)});
++    },
++    finish(){return [...passes].map(([pass,{cam,draws}])=>checkFrame(scene,cam,pass,draws));}
++  };
++}
+diff --git a/tests/p0-web.mjs b/tests/p0-web.mjs
+index 4b97021db112c3de699de5d51e4a39663e8ddd94..8bf7082dfc133d6ce6aed446259cc1e8cd47f246 100644
+--- a/tests/p0-web.mjs
++++ b/tests/p0-web.mjs
+@@ -113,6 +113,7 @@ try{
+           const a=row.frame;flush();assert(!a.error,a.error);
+           assert.equal(a.draw,Object.values(a.counts).reduce((acc,r)=>acc+r.calls,0));
+           assert.equal(a.tri,Object.values(a.counts).reduce((acc,r)=>acc+r.tri,0));
++          if(a.visibility)assert(a.visibility.every(v=>v.ok),JSON.stringify(a.visibility));
+           assert.equal(a.quality,q);assert.equal(a.checks.total,a.checks.i);
+           assert(a.checks.buffers.length===2&&a.checks.buffers.every(c=>c.active)&&a.checks.capsule);
+         }

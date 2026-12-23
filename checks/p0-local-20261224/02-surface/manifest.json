@@ -1,0 +1,47 @@
+{
+  "stage": "02-surface",
+  "patchBase": "independent 797-file local candidate before P0 plus prior patches in order",
+  "parents": [
+    "01-baseline"
+  ],
+  "source": {
+    "src/main.ts": {
+      "before": "950f78f1ba228b864ea1bf771da105dfcb32258e2cdfafb29d666d1c447d7220",
+      "after": "a033507a7b25fba5e683101243faba2a821fd468af48f79aba5f29f24e7a5dc3"
+    },
+    "src/world/surface-cells.ts": {
+      "before": null,
+      "after": "af4ba64f5b86f475b6a49f0a30e3f4121b4ad6ed526db526d8afa417fcef95cc"
+    },
+    "studio/forge/m02-underground-batch.ts": {
+      "before": "6864c39813fd1b9295ce1601e11d286a920ec8d66859586f46d6fff6ebc6359a",
+      "after": "446fb042ba4997ddf094b13759fd56f10e0233fe913c90bde3ff49bee1f4f72b"
+    },
+    "tests/p0-audit.mjs": {
+      "before": "3feebdb96b2c3b40371d11500e9ce2f24b26e043f6e9bcb4f8c336bc0ea1b464",
+      "after": "469076963a2c9f8b0f0c342065b638914183b900fe76a732d898663ec0a2bfbc"
+    },
+    "tests/p0-build.mjs": {
+      "before": "c519de3127d8f7b94ab70478c85f0e5d8619ccc71db1ec72109f3bdb1ecd4d0f",
+      "after": "55c27258d957ce91896275afe680c63535373054393248e38d057aba16e057ab"
+    },
+    "tests/p0-compare.mjs": {
+      "before": null,
+      "after": "b0d1f89d72af1431ac3c192f82edc0acb7db2dfd0988d02543c19ad1c280e792"
+    },
+    "tests/p0-surface.mjs": {
+      "before": null,
+      "after": "5c87bc4e7c8a4f34e71e109276488632ae82bf1ee6fa86ce60e144c03e82cf59"
+    },
+    "tests/p0-visibility.mjs": {
+      "before": null,
+      "after": "a2e86119c834a011d415b7bce1322812765114a38a3fe794006a52f361511450"
+    },
+    "tests/p0-web.mjs": {
+      "before": "c6fb11be5a41cbfc4710960c716ba7b01df9742ee78f7573d9882e143f396cb2",
+      "after": "723279508f89a7b2dcfffe7693a1f7e6f7e83b2d0c0fb49f95625cddfa4d77cd"
+    }
+  },
+  "patchSHA256": "5856e5a3404fb9b92c77c709284e886b2db5ce5abe3ec827a4fa3a62496024c3",
+  "replay": "git apply --check, apply to hash-pinned before files, compare each after SHA-256, reverse --check: PASS"
+}
