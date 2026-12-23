@@ -768,3 +768,7 @@ or an Android benchmark. Old-map B24 geometry and storage untouched.
 - 接续 b962b52。普通攀爬在 20 米墙上用尽体力，持续推杆会在下落 26 步后再次吸墙。见[修复前](checks/c03-liyue-r22/logs/endurance-before.txt)。现有 Adventure 内增加脱手标记，保留侧向控制和重力，接地并松开向墙输入后允许再次抓墙。切至水面、飞行、移动载具或重置时清掉标记。
 - 速攀到距墙顶约 0.62 米处，胶囊接触点曾降到 0.32 米起攀门槛之下，提前丢失抓点。现在只有攀爬中的同一碰撞体可通过额外短射线复核。最后 3% 体力只供已达实测台沿 0.30 米内的收尾动作使用。起攀、台阶和所有胶囊碰撞条件保持原值。
 - [修复后](checks/c03-liyue-r22/logs/matrix-patch.txt)普通与快速攀爬均通过 120 组既有测试。满体力从 3.35 米处接近 20 米墙，普通攀爬脱手 100 步后落地，速攀翻上台面。24 米墙两档分别 99 步与 119 步落地，耗尽均只提醒一次，无重复抓墙，落地松手后可再次起攀。[TypeScript 和离线构建](checks/c03-liyue-r22/logs/build-patch.txt)通过，资源 0eb8bc95c33816fc。恢复从 tests/c03-climb-contact.mjs 和 src/physics.ts 开始。安装包复测与真机状态另记。
+
+### R22.1 包与对比视频
+- 基于 9136ff6，独立测试包名 art.windstars.court.r22p1。保留旧 R22 文件，在 [5ea5be9](https://github.com/rrfdth2-sys/WindStars/tree/5ea5be90e1340d98d54fc739f1a460028854abc6) 追加补丁、Web ZIP 和 14.53 秒原速、侧面对比与慢放录像。[操作、校验值与重建说明](checks/c03-liyue-r22/README.md)。全部 6 个已发布文件和清单已回下载逐字节比对。未变更正式安装包或签名。
+- 说明中的演示使用 R22 录制，R22.1 的长墙疲劳案例取自 Rapier。APK 文件完整性、v2/v3 签名、23 份离线资源通过。包内运行复查、蒙皮及 S2-X 另记。尚未验证 Android 真机。

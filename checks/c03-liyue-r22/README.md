@@ -1,6 +1,8 @@
-# 云上演武场 R22 · 凌云壁
+# 云上演武场 R22.1 · 凌云壁
 
-[独立安卓体验包](https://raw.githubusercontent.com/rrfdth2-sys/WindStars/b9aa066daa2e44bd40c11fcb909cf54bea9c58d5/WindStars-Court-R22.apk) · [原速操作录像](https://raw.githubusercontent.com/rrfdth2-sys/WindStars/d3c1e9d2947907e25a140c8ce27c049bfcbe213f/WindStars-Wall-R22.mp4) · [Web 压缩包](https://raw.githubusercontent.com/rrfdth2-sys/WindStars/b9aa066daa2e44bd40c11fcb909cf54bea9c58d5/WindStars-Court-R22.zip)
+[安卓独立体验包](https://raw.githubusercontent.com/rrfdth2-sys/WindStars/5ea5be90e1340d98d54fc739f1a460028854abc6/WindStars-Court-R22.1.apk) · [新旧动作对比与慢放](https://raw.githubusercontent.com/rrfdth2-sys/WindStars/5ea5be90e1340d98d54fc739f1a460028854abc6/WindStars-Climb-R22.mp4) · [原速操作录像](https://raw.githubusercontent.com/rrfdth2-sys/WindStars/5ea5be90e1340d98d54fc739f1a460028854abc6/WindStars-Wall-R22.mp4) · [Web 压缩包](https://raw.githubusercontent.com/rrfdth2-sys/WindStars/5ea5be90e1340d98d54fc739f1a460028854abc6/WindStars-Court-R22.1.zip) · [文件校验](SHA256SUMS.txt)
+
+推荐安装「云上演武场 R22.1」。临时测试签名，包名 `art.windstars.court.r22p1`，可与旧体验版和正式版共存。最低 Android 8，系统 WebView 需要支持 WebGL 2。Web 包解压后通过本地静态 HTTP 服务打开。
 
 打开演武场，点右上角「攀爬」，朝墙推住摇杆。可以跑到墙边，也可以助跑起跳抓墙。持续前推翻上五米平台，斜推沿墙侧移。另一指拖动镜头可观察侧面。松开摇杆下落，点「蹬」跳开，按住「速攀」加速。再次点「攀爬」重试，点「归位」回到靶场。
 
@@ -9,6 +11,23 @@
 ![演武场实际触屏界面，从助跑和交替抓墙到翻越、站稳。](ascent.jpg)
 
 [原速录像记录](logs/film.txt)来自运动中的游戏画面。左手推杆同时右手转镜头，真实 WebGL 绘制 156 个不同的连续画面，按模拟时间播放 5.2 秒。视频无音轨。[回下载核对](logs/wall-downloads.txt)。
+
+[对比视频](https://raw.githubusercontent.com/rrfdth2-sys/WindStars/5ea5be90e1340d98d54fc739f1a460028854abc6/WindStars-Climb-R22.mp4)全长 14.53 秒。先看 5.2 秒的真实演武场操作，接着看 R21 和 R22 的侧面对比，最后 0.5 倍速看翻越。侧面镜头用相同物理输入和时间，旧版会先到台顶。[采集记录](logs/sides.txt) · [编码信息](logs/encode.txt)。两段录像录自 R22。补丁的高墙测试数据分列如下。
+
+## R22.1 的高墙修正
+
+[9136ff6](https://github.com/rrfdth2-sys/WindStars/commit/9136ff6fdd429ef7e0ef77cc7e73d1c96046f798) 修复了两种脱手问题。胶囊竖侧接触点滑到脚底上方约 0.30 米时，已经抓住的墙面会在 0.34 米处复查同一碰撞体、距离和朝向。新起攀门槛仍为 0.32 米。仅当已经进入实测台沿最后 0.30 米时，允许消耗最后 3% 体力完成翻越。
+
+体力耗尽后保留下落、侧移和松手反馈，落地并松开朝墙的方向再试。保持原方向不会一恢复体力就自动吸回墙。重置、切入水中、飞行、滑翔或踏上移动载具时会清理脱手标记。没有额外存档字段。
+
+| 物理场景，满体力从距墙 3.35 米处出发 | 普通攀爬 | 速攀 |
+| --- | --- | --- |
+| 20 米墙 | 最高 13.83 米，脱手 100 步后落地 | 通过台沿，落在 20 米平台 |
+| 24 米墙 | 最高 13.82 米，脱手 99 步后落地 | 最高 19.73 米，脱手 119 步后落地 |
+
+[原问题记录](logs/endurance-before.txt)和[修复后 120 组加 4 组高墙测试](logs/matrix-patch.txt)。物理每秒 60 步，高墙仅用于回归。实际演武场的凌云壁为 5 米。
+
+[补丁构建](logs/build-patch.txt) · [APK 校验](logs/package-patch.txt) · [从 GitHub 下载复核](logs/patch-downloads.txt)。版本 0.4.0-R22.1，版本号 23，资源 `0eb8bc95c33816fc`。已核对独立包名、启动项、v2/v3 签名和压缩包内全部 23 个资源。未使用正式签名或更改正式应用。
 
 ## 同一角色的动作对照
 
@@ -31,7 +50,7 @@
 - `MotionSample.observeWall` 按实际爬升累计换手进度。每 0.94 米一个左右周期，交替抓握，脚在对侧承重。平均目标速度随输入改变，速攀增加 0.68 米/秒。受阻时按解算后的位移更新，不播放原地循环。换手轻响和台沿落脚复用脚步声通道。
 - `ClimbPose` 在墙面坐标中求解肩、肘、腕与髋、膝、踝。腕部转角上限 1.46 弧度，膝盖沿原单轴弯曲。接近台沿时先抬腕扣住，胸腹前移，主腿抬起越过边线，站稳后交还地面接触解算。剑和鞘绕同一个腰侧挂点转出，尾巴沿原有分节链滞后摆动。
 
-## 验证边界
+## R22 原版验证边界
 
 - [碰撞矩阵](logs/matrix-final.txt)覆盖 10 种高度、6 种朝向、2 档速度，共 120 组，全部抵达台面。另验顶棚、疲劳、脱手、蹬离、狭窄侧缘、归鞘、门禁、重置和风车斜坡的 5 条圆柱擦碰路线。正常与快速登顶各有 8 次抓握和 1 次落脚提示，顶棚停滞期没有额外触发。
 - [16 组蒙皮采样](logs/rig-final.txt)包含 0.49、0.79、1.42、2.4 和 5 米墙、快慢攀、斜爬、起跳早晚、蹬墙和两种松手高度。物理固定 60 Hz，另按 10、15、30 Hz 取渲染样本。支撑段纵向漂移按相邻样本比较，521 对腕部与 530 对踝部样本的最大值均低于 0.022 毫米。该数据仅衡量固定墙上稳定支撑段的竖向变化。
@@ -41,7 +60,7 @@
 - [构建](logs/build.txt)与[安装包检查](logs/package.txt)。版本 0.4.0-R22，独立包 `art.windstars.court.r22`，离线资源 `8f7b9a47ab4b1d26`。使用临时测试签名，可与旧版共存。最低 Android 8，系统 WebView 需支持 WebGL 2。未在 Android 真机测试安装、帧率、发热和手感。
 - [APK 和 Web 压缩包回下载](logs/apk-downloads.txt)按照发布分支的固定提交分别作逐字节比对和 SHA-256 校验。
 
-### 安装包离线启动
+### R22 安装包离线启动
 
 ![从 APK 读取的初始演武场、凌云壁入口和已登顶状态。](package.jpg)
 
@@ -58,6 +77,20 @@ bash checks/c03-liyue-r22/check-poses.sh
 FILM=1 ORBIT=1 OUT=v03-shots/r22/movie node tests/c03-court-climb.mjs
 VITE_C03_COURT=1 npm run build
 # 设置 ANDROID_HOME（API 35 和 Build Tools 35.0.0）与 ECJ_JAR 后运行
-bash checks/c03-liyue-r22/package.sh
-node tests/c03-apk-boot.mjs /path/to/WindStars-Court-R22.apk v03-shots/r22/packaged
+bash checks/c03-liyue-r22/package.sh 22.1
+node tests/c03-apk-boot.mjs /path/to/WindStars-Court-R22.1.apk v03-shots/r22/packaged
+~~~
+
+### 对比片复现
+
+在两个单独的工作目录分别检出 R21 的 ec19992 和 R22 的 acdf36e，安装依赖并执行 `npm run assets`。两边都使用 R22 的 `tests/c03-climb.mjs`，R21 仅复制这一测试脚本，保持运行时代码不变。以下 `OUT` 指向共享的绝对路径。先在 R22 运行上方 FILM 命令生成 movie 目录，再录两边的侧面。
+
+~~~sh
+export ANGLE=1.435 PITCH=.8 FRAMES=all WIDTH=444 LIMIT=310
+# 从 R21 根目录运行
+REFERENCE=1 OUT=/path/to/r22/oldside node tests/c03-climb.mjs
+# 从 R22 根目录运行
+OUT=/path/to/r22/newside node tests/c03-climb.mjs
+# 最后在当前分支根目录运行，依赖 ffmpeg、ffprobe 与 Noto Sans CJK
+bash checks/c03-liyue-r22/encode.sh /path/to/r22
 ~~~

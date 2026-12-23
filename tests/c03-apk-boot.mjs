@@ -6,7 +6,7 @@ import assert from "node:assert/strict";
 import { mkdirSync } from "node:fs";
 const [apk, dir] = process.argv.slice(2);
 assert(apk && dir, "node tests/c03-apk-boot.mjs file.apk output-dir");
-const revision = Number(apk.match(/-R(\d+)\.apk$/i)?.[1] || 19);
+const revision = Number(apk.match(/-R(\d+(?:\.\d+)?)\.apk$/i)?.[1] || 19);
 mkdirSync(dir, { recursive: true });
 const root = "https://appassets.androidplatform.net/";
 const files = new Map(
@@ -60,7 +60,10 @@ try {
     }
     if (name === "__windstars_installed_build.json")
       return route.fulfill({
-        json: { versionName: "0.4.0-R" + revision, versionCode: revision },
+        json: {
+          versionName: "0.4.0-R" + revision,
+          versionCode: revision === 22.1 ? 23 : revision,
+        },
       });
     if (!files.has(name)) {
       misses.push(name);
