@@ -756,3 +756,6 @@ or an Android benchmark. Old-map B24 geometry and storage untouched.
 ### R22 独立测试包与测量结果
 - 源码 acdf36e，资源 8f7b9a47ab4b1d26，独立包 art.windstars.court.r22。APK 与 Web 包已推 [b9aa066](https://github.com/rrfdth2-sys/WindStars/tree/b9aa066daa2e44bd40c11fcb909cf54bea9c58d5)，回下载与构建结果一致。正式版、签名与存档均未替换。
 - [动作、控制、碰撞与复测入口](checks/c03-liyue-r22/README.md)。16 组蒙皮采样、既有跨阶、战斗、训练盘、飞行游泳与存档测试通过。APK 的离线首帧、点按命中、归位、突进已通过 Chromium 模拟。待补包内登顶、手柄、录像与 Android 真机。S2-X 原路线、交通已通，最后的内容包桥上重载超过并发软件绘制下的 60 秒导航时限，须单独重跑。
+
+### R22 离线进场与演示
+- [下载与操作](checks/c03-liyue-r22/README.md)。原速 5.2 秒 156 帧双指 WebGL 攀爬已上传 [d3c1e9d](https://github.com/rrfdth2-sys/WindStars/tree/d3c1e9d2947907e25a140c8ce27c049bfcbe213f)。实际 APK 资源在 Chromium 模拟 WebView 离线域名通过首帧、攻击、归位、突进、触屏攀爬、翻越登顶与返回。未连接 Android 真机。恢复位置为 tests/c03-apk-boot.mjs 与 tests/c03-court-climb.mjs。

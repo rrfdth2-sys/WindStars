@@ -1,10 +1,14 @@
 # 云上演武场 R22 · 凌云壁
 
-[独立安卓体验包](https://raw.githubusercontent.com/rrfdth2-sys/WindStars/b9aa066daa2e44bd40c11fcb909cf54bea9c58d5/WindStars-Court-R22.apk) · [Web 压缩包](https://raw.githubusercontent.com/rrfdth2-sys/WindStars/b9aa066daa2e44bd40c11fcb909cf54bea9c58d5/WindStars-Court-R22.zip)
+[独立安卓体验包](https://raw.githubusercontent.com/rrfdth2-sys/WindStars/b9aa066daa2e44bd40c11fcb909cf54bea9c58d5/WindStars-Court-R22.apk) · [原速操作录像](https://raw.githubusercontent.com/rrfdth2-sys/WindStars/d3c1e9d2947907e25a140c8ce27c049bfcbe213f/WindStars-Wall-R22.mp4) · [Web 压缩包](https://raw.githubusercontent.com/rrfdth2-sys/WindStars/b9aa066daa2e44bd40c11fcb909cf54bea9c58d5/WindStars-Court-R22.zip)
 
 打开演武场，点右上角「攀爬」，朝墙推住摇杆。可以跑到墙边，也可以助跑起跳抓墙。持续前推翻上五米平台，斜推沿墙侧移。另一指拖动镜头可观察侧面。松开摇杆下落，点「蹬」跳开，按住「速攀」加速。再次点「攀爬」重试，点「归位」回到靶场。
 
 键盘用 C 进入，W 前推，Shift 加速，空格蹬墙，T 返回。标准手柄进场后用左摇杆移动，右摇杆转镜头，RB 加速，A 蹬墙。
+
+![演武场实际触屏界面，从助跑和交替抓墙到翻越、站稳。](ascent.jpg)
+
+[原速录像记录](logs/film.txt)来自运动中的游戏画面。左手推杆同时右手转镜头，真实 WebGL 绘制 156 个不同的连续画面，按模拟时间播放 5.2 秒。视频无音轨。[回下载核对](logs/wall-downloads.txt)。
 
 ## 同一角色的动作对照
 
@@ -35,6 +39,12 @@
 - [构建](logs/build.txt)与[安装包检查](logs/package.txt)。版本 0.4.0-R22，独立包 `art.windstars.court.r22`，离线资源 `8f7b9a47ab4b1d26`。使用临时测试签名，可与旧版共存。最低 Android 8，系统 WebView 需支持 WebGL 2。未在 Android 真机测试安装、帧率、发热和手感。
 - [APK 和 Web 压缩包回下载](logs/apk-downloads.txt)按照发布分支的固定提交分别作逐字节比对和 SHA-256 校验。
 
+### 安装包离线启动
+
+![从 APK 读取的初始演武场、凌云壁入口和已登顶状态。](package.jpg)
+
+[离线检查](logs/apk-boot.txt)从实际 APK 逐文件解出资源，以 Chromium 模拟 Android WebView 资源域名，拒绝外部请求。首帧移除加载界面、触屏攻击命中、归位、突进命中、进入凌云壁、持续推杆翻越登顶和返回场心均通过。此项没有运行 Android 原生层。
+
 ## 复现
 
 在仓库根目录运行。环境为 Node 24、Chromium 156、Playwright、SwiftShader。触屏为 844 × 390 的移动浏览器模拟，手柄为标准接口模拟。
@@ -43,6 +53,7 @@
 npm run assets
 npm run test:c03-climb
 bash checks/c03-liyue-r22/check-poses.sh
+FILM=1 ORBIT=1 OUT=v03-shots/r22/movie node tests/c03-court-climb.mjs
 VITE_C03_COURT=1 npm run build
 # 设置 ANDROID_HOME（API 35 和 Build Tools 35.0.0）与 ECJ_JAR 后运行
 bash checks/c03-liyue-r22/package.sh
