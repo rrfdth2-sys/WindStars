@@ -740,3 +740,6 @@ or an Android benchmark. Old-map B24 geometry and storage untouched.
 ### R21 · 演武场输入与接地
 - 突进后 0.94 秒内可接直刺，金环表示剩余窗口，勾号表示已收到输入。以实际命中的招数显示连击，同一招扫中多个靶不叠加。落地收势末段可预输入下一次突进。独立演武场手柄用 LB 上挑、RT 突进或追斩、LT 飞行。
 - 演武场训练盘保留原胶囊。仅在上一步已经落地、唯一接触仍为平盘、整个胶囊水平扫掠无阻时消除平面求解的竖向误差，不改墙面、台阶和坡道。[旧盘](checks/c03-liyue-r21/logs/deck-before.txt) 最差下沉 20.8 厘米，[新盘](checks/c03-liyue-r21/logs/link-final.txt) 144 组 9360 步，离盘、跳跃、墙、台阶及斜坡通过。完整 [S2-X](checks/c03-liyue-r21/logs/s2x.txt) 回归通过。下一步复查双指与模拟手柄、加入攀爬实测。未验 Android 真机。
+
+### R21 验收与恢复
+- [按键、触屏、演示与测试记录](checks/c03-liyue-r21/README.md)。f10840a 的双指持杆转镜头、键盘、模拟手柄均完成七击，独立测试包离线首帧、攻击、归位与突进通过。未在 Android 真机安装。R22 接续攀爬。
