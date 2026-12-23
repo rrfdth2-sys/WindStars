@@ -2,6 +2,7 @@ import * as T from "three";
 import { mesh, cyl } from "../art";
 import type { Adventure } from "../game";
 import type { Physics } from "../physics";
+import { ascentInlay } from "./ascent";
 import "./court.css";
 
 // Local coordinates on a separate, elevated training floor. The world below
@@ -10,6 +11,9 @@ const X = 35,
   Y = 78,
   Z = 110,
   radius = 24;
+const climbX = 6,
+  climbZ = -13.2,
+  climbHeight = 5;
 const jade = 0x286074,
   gold = 0xedb86c,
   marble = 0xc4d3dc,
@@ -152,6 +156,23 @@ export function buildCourt(scene: T.Scene, phys: Physics) {
   }
   for (const z of [-17.3, -13.7])
     mesh(deck, new T.BoxGeometry(27.75, 0.012, 0.12), gold, 0, 2.4, z);
+  // Leave both approaches and the centre of the low wall available.
+  box(climbX, climbHeight / 2, climbZ - 2.5, 5, climbHeight, 5, jade);
+  ascentInlay(deck, climbX, climbZ);
+  ring(1.66, 0.07, gold, climbX, climbZ - 2.5, climbHeight + 0.01);
+  ring(1.52, 0.026, marble, climbX, climbZ - 2.5, climbHeight + 0.01);
+  ring(0.73, 0.052, jade, climbX, climbZ + 3.35, 0.022);
+  for (const s of [-1, 1]) {
+    const arrow = mesh(
+      deck,
+      new T.BoxGeometry(0.06, 0.013, 0.64),
+      gold,
+      climbX + s * 0.147,
+      0.017,
+      climbZ + 2.06,
+    );
+    arrow.rotation.y = s * 0.5;
+  }
 }
 
 // Fade the near-side target only when it crosses the camera-to-body
@@ -227,7 +248,7 @@ function lockSight() {
 
 export function practice(
   game: Adventure,
-  resetCamera: () => void,
+  resetCamera: (cliff: boolean) => void,
   release: () => void,
 ) {
   game.courtSkills = true;
@@ -256,11 +277,17 @@ export function practice(
   help.id = "how";
   help.textContent = "操作";
   right.prepend(help);
+  const climb = document.createElement("button");
+  climb.id = "climb-trial";
+  climb.textContent = "攀爬";
+  climb.title = "到五米攀爬墙下  C";
+  right.prepend(climb);
   const info = document.createElement("dialog");
   info.id = "instructions";
   info.innerHTML = `<button aria-label="关闭">×</button><h2>云上演武场</h2>
   <p>转镜头不改变攻击朝向，推摇杆或按方向键可以转身。左侧台阶，右侧斜坡。沿窄桥跑上高台，向场心跃下试落击。蓝金靶不会还手。</p>
   <dl><dt>移动</dt><dd>左摇杆或 WASD，按住奔跑或 Shift 加速</dd>
+  <dt>攀爬</dt><dd>点「攀爬」或按 C 到练习墙前。朝墙推住摇杆即可上攀，斜推移向侧面，继续前推翻上墙顶。松手下落，点跳跃蹬墙。按「归位」返回场心</dd>
   <dt>镜头</dt><dd>拖动画面旋转，双指或滚轮缩放</dd>
   <dt>挥剑</dt><dd>轻点剑钮、鼠标左键或 Z，跟随出剑连按四次</dd>
   <dt>突进</dt><dd>地面点突进或 Q，蹬地冲向前方。金圈退尽前再点一次接直刺，也可以接普攻或上挑</dd>
@@ -284,6 +311,7 @@ export function practice(
   };
   const name = document.getElementById("name")!,
     label = document.getElementById("en")!;
+  const skills = document.getElementById("skills")!;
   name.textContent = "云上演武场";
   document.querySelector(".guide.end")!.textContent =
     "Z 挥剑　X 闪避　R 飞行　T 归位";
@@ -320,17 +348,45 @@ export function practice(
   const names = ["追斩", "反挑", "回旋", "下劈"];
   const dropIcon = "M6 5L12 11L18 5M6 12L12 18L18 12M4 21H20";
   const sights = game.foes.map((f) => targetSight(f.root));
-  let hits = 0;
+  let braced = false, hits = 0,
+    trial = false;
   const update = () => {
+    if (trial) {
+      const p = game.p;
+      const summit =
+        Math.abs(p.x - X - climbX) < 2.57 &&
+        p.z < Z + climbZ &&
+        p.z > Z + climbZ - 5 &&
+        Math.abs(p.y - Y - climbHeight) < 0.1 &&
+        !game.air;
+      const msg = summit
+        ? "已登顶　·　5 米"
+        : game.climb
+          ? game.motion.crest > 0.1
+            ? "翻上平台"
+            : "正在攀爬　·　跳跃蹬墙"
+          : "朝墙推住摇杆　·　松手下落";
+      if (label.textContent !== msg) label.textContent = msg;
+      return;
+    }
+    if(game.climb){
+      label.textContent="向上攀爬　·　跳跃蹬墙";
+      return;
+    }
     label.textContent =
       "命中 " +
       hits +
       "　·　" +
       (game.airButton ? "上挑 → 追斩 ×3" : "突进 → 直刺");
   };
-  function reset() {
-    resetCamera();
-    game.warp(X, Y, Z, 0);
+  function restart(wall: boolean) {
+    trial = wall;
+    braced=false;
+    skills.classList.remove("on-wall");
+    resetCamera(wall);
+    game.warp(X + (wall ? climbX : 0), Y, Z + (wall ? climbZ + 3.35 : 0), 0);
+    name.textContent = wall ? "凌云壁" : "云上演武场";
+    climb.setAttribute("aria-pressed", String(wall));
     game.health = 100;
     game.cd.E = game.cd.Q = game.cd.R = game.shake = game.inv = 0;
     game.foes.forEach((f) => {
@@ -350,12 +406,18 @@ export function practice(
     count.textContent = "";
     update();
     home.blur();
+    climb.blur();
   }
+  const reset = () => restart(false);
+  const approach = () => restart(true);
   home.onclick = reset;
+  climb.onclick = approach;
   reset();
   return {
     info,
     reset,
+    approach,
+    get trial(){return trial;},
     sight(eye: T.Vector3, body: T.Vector3) {
       for (const test of sights) test(eye, body);
       const target = game.assist.target;
@@ -380,7 +442,28 @@ export function practice(
         chase.style.setProperty("--link", game.thrustRemaining + "turn");
     },
     tick() {
-      const aerial = game.airButton;
+      if(game.climb!==braced){
+        braced=game.climb;
+        skills.classList.toggle("on-wall",braced);
+        update();
+      }
+      if (trial) {
+        const p = game.p;
+        if (
+          Math.abs(p.x - X - climbX) > 3 ||
+          p.z > Z + climbZ + 4.5 ||
+          p.z < Z + climbZ - 5.4 ||
+          game.fly ||
+          game.glide ||
+          game.motion.draw > 0
+        ) {
+          trial = false;
+          climb.setAttribute("aria-pressed", "false");
+          name.textContent = "云上演武场";
+        }
+        update();
+      }
+      const aerial = game.airButton && !braced;
       const ready = aerial ? game.canChase : game.canThrust;
       const title = aerial
         ? game.lowFinish

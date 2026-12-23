@@ -1,0 +1,51 @@
+matrix 120 reached 120 exceptions 0
+heights [[0.49,"normal",11,63,0.598],[0.49,"sprint",11,48,0.597],[0.62,"normal",13,64,0.72],[0.62,"sprint",14,52,0.744],[0.79,"normal",17,69,0.902],[0.79,"sprint",17,54,0.901],[0.99,"normal",21,73,1.103],[0.99,"sprint",21,58,1.101],[1.04,"normal",35,83,1.091],[1.04,"sprint",31,61,1.094],[1.63,"normal",61,108,1.694],[1.63,"sprint",49,80,1.698],[2.4,"normal",94,141,2.46],[2.4,"sprint",71,101,2.455],[3.52,"normal",142,189,3.582],[3.52,"sprint",103,133,3.574],[5,"normal",205,252,5.063],[5,"sprint",147,178,5.069],[6.22,"normal",258,305,6.284],[6.22,"sprint",182,212,6.272]]
+lateral {"rise":0.7888336181640625,"x":0.3673636582789186,"z":0.31202706694602966,"held":true,"yaw":-0.011549658370142126,"phase":0.1608573757904641}
+drop {"dy":-0.179840087890625,"grip":0,"climb":false,"action":"fall","crest":0,"ground":true}
+sideways {"active":false,"dy":-2.4525,"crest":0}
+kick {"state":"jump","vy":5.3485000000000005,"z":0.5753382444381714,"grip":0}
+reset {"wall":false,"active":false,"v":-0.1635,"grip":0}
+door {"dy":0.012100830078111358,"wall":false,"active":false,"z":0.31192657351493835}
+ceiling {"high":1.5080419921874864,"y":161.5080419921875,"phase":0.5923242904620489,"drift":-0.00006103515625,"march":0.00007199664941404116,"crest":0,"dropped":true}
+spent {"climb":false,"vy":-2.289}
+block {"climb":true,"hold":-1,"q":0,"draw":0,"action":"climb"}
+stow {"armed":true,"stowed":true,"conflict":false}
+pastEdge {"x":1.847653865814209,"climb":false,"y":1.8830725097656114,"crest":0}
+PASS wall matrix, diagonal movement, release, ceiling, door, interruption, kick, handoff and side exit
+[
+  {
+    "h": 0.27,
+    "maxY": 0.28556884765623636,
+    "rise": 0.12139892578125,
+    "peak": 0.9985334138511239,
+    "wall": false,
+    "z": -2.8449935913085938,
+    "states": [
+      "air",
+      "idle",
+      "start",
+      "run",
+      "step-over"
+    ]
+  },
+  {
+    "h": 0.79,
+    "maxY": 0.9024206542968614,
+    "rise": 0.0568389892578125,
+    "peak": 0,
+    "wall": true,
+    "z": -1.7186734676361084,
+    "states": [
+      "air",
+      "idle",
+      "start",
+      "run",
+      "climb",
+      "mantle"
+    ]
+  }
+]
+PASS autostep and climb crest through Rapier
+deck {"result":[{"length":2.6,"frames":4680,"low":0.011459960937500568,"high":0.012665405273438068,"unsteady":0,"miss":0,"worst":[45,21,0.011459960937500568]},{"length":6.5,"frames":4680,"low":0.011353149414063068,"high":0.012711181640625568,"unsteady":0,"miss":0,"worst":[240,32,0.011353149414063068]}],"climbs":[80.41184295654297,80.4119955444336],"wall":97.17058563232422,"apex":80.15496887207031,"landing":78.01210083007813,"edge":23.65387813489003,"stood":true,"fell":true}
+PASS stairs, ramp, wall, jump, landing and walk off edge
+PASS 144 two-hit runs on the real court with continuous foot support

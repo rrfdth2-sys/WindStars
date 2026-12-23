@@ -502,6 +502,10 @@ export class Adventure {
       if(this.air&&!this.glide&&!this.climb&&this.v.y< -2&&this.phys.ray(this.p,down,.32)<.3)return false;
       this.cancelSword();
       if (this.swim || this.climb || !this.air || this.focus > 0) {
+        if (this.climb) {
+          // Push off the contacted face. Air steering can aim back at it.
+          this.v.copy(this.motion.wallNormal).multiplyScalar(2.8);
+        }
         this.v.y = 6.82;
         this.air = true;
         this.swim = false;
@@ -876,13 +880,36 @@ export class Adventure {
       splash(force);
     }
     this.swim = water && !this.fly;
-    this.climb =
-      !(this.left > 0 && /^plunge/.test(this.action)) &&
-      !aerial && !drive && this.phys.wall &&
-      dir.lengthSq() > 0.21 &&
-      !this.fly && !this.swim && !this.glide &&
-      this.energy > 0.03 &&
-      v.y < 2;
+    const climbing = this.climb;
+    const surface = this.motion;
+    const normal = this.phys.wall ? this.phys.wallNormal : surface.wallNormal;
+    const into = -dir.dot(normal);
+    // The lower hemisphere rolls over a lip before the capsule's feet clear
+    // it. Keep the last handhold only across that measured, short arc.
+    const rolling = climbing && !this.phys.wall && surface.ledge - p.y < .46 &&
+      p.y < surface.ledge && v.y > 0 &&
+      p.dot(normal) - surface.wallPoint.dot(normal) < .33 &&
+      Math.abs((this.phys.wallTop(p,normal) ?? Infinity) - surface.ledge) < .08;
+    const seeking = (this.phys.wall || rolling) && !this.phys.support &&
+      into > (climbing ? .26 : .42) &&
+      !this.fly && !this.swim && !this.glide && !this.lift &&
+      !drive && !aerial && this.burst <= 0 && this.hold < 0 &&
+      !(this.left > 0 && !/^(start|turn|brake|land)$/.test(this.action)) &&
+      this.energy > (climbing ? .03 : .09) && (climbing || v.y < 2);
+    surface.stowing = seeking;
+    this.climb = seeking && !surface.draw;
+    if (this.climb) {
+      if (this.left > 0) this.left = 0;
+      if (this.phys.wall) {
+        surface.wallNormal.copy(normal);
+        surface.wallPoint.copy(this.phys.wallPoint);
+        surface.ledge = this.phys.wallTop(p) ?? Infinity;
+        if (!climbing) surface.vault = surface.ledge - p.y < 1 && !this.air;
+      }
+    } else if (climbing && !this.fly && !this.swim && !this.glide &&
+               this.left <= 0 && surface.ledge - p.y > .12) {
+      v.y = Math.min(0, v.y);
+    }
     const lift =
       (!water && p.y > .1 && hypot(p.x - 28, p.z - 6) < 5.9 && p.y < 63) ||
       (this.mill > 0 && hypot(p.x + 18, p.z - 85) < 4.5 && p.y < 56);
@@ -990,7 +1017,21 @@ export class Adventure {
     } else if (travelLift) {
       this.glide = true;
       v.y = 13;
-    } else if (this.climb) v.y = 3.28;
+    } else if (this.climb) {
+      const gap = surface.ledge - p.y;
+      const side = dir.x * normal.z - dir.z * normal.x;
+      // A shallow diagonal lets the climber move across a face. Input
+      // parallel to it breaks contact. Rapier still resolves every step.
+      const across = Math.abs(side) > .13 ? side * .84 : 0;
+      const press = surface.vault ? 3.88 : gap < .42 ? 2.03 : 1.23;
+      v.x = normal.z * across - normal.x * press;
+      v.z = -normal.x * across - normal.z * press;
+      const pulse = 1 - .21 * cos(4*PI*(climbing ? surface.climbPhase : 0));
+      const pace = (.75 + .68 * into + (sprint ? .68 : 0)) * pulse;
+      const push = T.MathUtils.smoothstep(1.09-gap,0,.71);
+      v.y = surface.vault ? (gap < .23 ? 1.48 : 3.04) :
+        T.MathUtils.lerp(pace, gap < .23 ? 1.08 : 2.26, push);
+    }
     else v.y = Math.max(this.glide ? -1.87 : -32, v.y - h * 9.81);
     }
     // A fast lateral sweep can skim the contact offset even on a flat
@@ -1027,7 +1068,7 @@ export class Adventure {
     let fall = v.y,
       was = this.air;
     const previousStroke=this.traversalAnim?.strokePhase??0;
-    const moved = this.phys.move(p, v, this.time, command?.displacement);
+    const moved = this.phys.move(p, v, this.time, command?.displacement,this.climb);
     if (command) {
       this.traversalAnim = this.traversal.commit(moved, this.phys.grounded);
       v.copy(this.traversal.getVelocity());
@@ -1091,7 +1132,7 @@ export class Adventure {
       stride > 0.07 &&
       (!swordAction.test(this.action) || this.left <= 0)
     ) {
-      let a = Math.atan2(-v.x, -v.z) - this.yaw;
+      let a = (this.climb ? Math.atan2(normal.x,normal.z) : Math.atan2(-v.x, -v.z)) - this.yaw;
       this.yaw += Math.atan2(sin(a), cos(a)) * (foot&&this.action==="turn"&&this.left>0?.34:.21);
     }
     this.anim =
@@ -1162,6 +1203,7 @@ export class Adventure {
       splash(.22);
     }
     this.motion.chargeTime=this.chargeGround?Math.max(0,this.hold):0;
+    this.motion.observeWall(h,p,this.anim,this.phys.relative);
     this.motion.observe(h,this.phys.relative,this.yaw,this.anim,this.phys.grounded && !this.swim && !this.fly,v.y,fall);
     if(this.motion.spiral.active){
       if(dive.planted) dive.settle(contact?0:h,this.air,this.motion.age);

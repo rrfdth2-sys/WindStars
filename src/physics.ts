@@ -33,6 +33,17 @@ export class Physics {
   center = "";
   grounded = true;
   wall = false;
+  readonly wallNormal = new V();
+  readonly wallPoint = new V();
+  private lipRay = new V();
+  private lipNormal = new V();
+  // Sample a walkable top just behind the contact. A ray starting inside
+  // the cliff has no upward normal and must not become an imaginary ledge.
+  wallTop(p: T.Vector3, normal = this.wallNormal) {
+    this.lipRay.copy(p).addScaledVector(normal, -.46);
+    this.lipRay.y += 1.98;
+    return this.swordFloor(this.lipRay, 2, this.lipNormal);
+  }
   // The B door, G gate and F railing use the same DEV wall classification.
   declare readonly nonClimbableDoors: WeakSet<R.Collider>;
   constructor() {
@@ -195,6 +206,8 @@ export class Physics {
     return free;
   }
   warp(p: T.Vector3) {
+    this.wall = false;
+    this.support = undefined;
     this.stream(p);
     this.body.setTranslation(new V(p.x, p.y + 0.89, p.z), true);
     this.world.step();
@@ -265,6 +278,7 @@ export class Physics {
   // The caller already owns the attached seat path. Advance the same world
   // at the normal fixed cadence, with no player walking integrator underneath.
   tickSeatedRail(p:T.Vector3,time:number) {
+    this.wall=false;
     this.beforeStepping(p,time);
     this.relative.setScalar(0);this.supportDelta.setScalar(0);this.support=undefined;
     for(const c of this.carriers)c.advance(p,false);
@@ -272,6 +286,7 @@ export class Physics {
     this.world.step();
   }
   finishSeatedRail(p:T.Vector3) {
+    this.wall=false;
     this.stream(p);
     this.body.setTranslation(new V(p.x,p.y+.86,p.z),false);
     this.body.setNextKinematicTranslation(new V(p.x,p.y+.86,p.z));
@@ -285,11 +300,12 @@ export class Physics {
     vel: T.Vector3,
     time: number,
     traversalDelta?: { x: number; y: number; z: number },
+    climbing = false,
   ) {
     this.beforeStepping(p,time);
     const k = this.controller;
     // In flight/glide/swim do not let stair stepping or snap pull the capsule down.
-    if (traversalDelta) {
+    if (traversalDelta || climbing) {
       k.disableSnapToGround();
       k.disableAutostep();
     } else {
@@ -315,13 +331,25 @@ export class Physics {
     let d = k.computedMovement();
     let support=this.grounded && vel.y<=0 && !traversalDelta && !ferry ? this.levelDisc : undefined;
     this.wall = false;
+    let strongest = -Infinity;
     for (let i = 0; i < k.numComputedCollisions(); i++) {
       let hit = k.computedCollision(i);
       if(support && hit?.collider?.handle!==support.handle)support=undefined;
       // A low stair riser is a walking contact, not a climbable wall.
       if (hit && Math.abs(hit.normal1.y) < 0.56 && hit.witness1.y > p.y + 0.32 &&
-          !((import.meta.env.DEV || __WS_PRIVATE_CREEK__) && hit.collider && this.barriers?.has(hit.collider)))
-        this.wall = true;
+          !((import.meta.env.DEV || __WS_PRIVATE_CREEK__) && hit.collider && this.barriers?.has(hit.collider))) {
+        const body = hit.collider?.parent();
+        if (body && !body.isFixed()) continue;
+        // Use the blocking face, not a glancing corner or a moving carriage.
+        const n = hit.normal1;
+        const into = -vel.x*n.x - vel.z*n.z;
+        if (into > strongest) {
+          this.wall = true;
+          this.wallNormal.set(n.x,0,n.z).normalize();
+          this.wallPoint.copy(hit.witness1);
+          strongest = into;
+        }
+      }
     }
     this.grounded = k.computedGrounded() && vel.y <= 0;
     if(support && (!this.grounded || Math.abs(d.y)>.0005) && this.onDisc(p,d,support)){

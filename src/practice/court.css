@@ -26,10 +26,16 @@
   min-width: 44px;
 }
 .practice #how,
+.practice #climb-trial,
 .practice #home {
   padding: 0 15px;
   width: auto;
   white-space: nowrap;
+}
+.practice #climb-trial[aria-pressed="true"] {
+  background: #18546d;
+  color: #cffffb;
+  border-color: #95f6ed;
 }
 .practice #home {
   border-color: #fce1ac;
@@ -76,6 +82,7 @@
     width: 38px;
   }
   .practice #how,
+  .practice #climb-trial,
   .practice #home {
     padding: 0 10px;
   }
@@ -115,6 +122,12 @@
   outline-offset: 2px;
   background: #165776;
   box-shadow: 0 0 15px #fff1a8;
+}
+.practice #skills.on-wall :is(#Q,#E,#attack) {
+  opacity: .32;
+}
+.practice #skills.on-wall :is(#Q,#E) span {
+  visibility: hidden;
 }
 .practice #charge-meter {
   bottom: auto;

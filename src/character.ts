@@ -1,3 +1,4 @@
+import { ClimbPose } from "./animation/climb";
 import { PowerGrip } from "./animation/powerGrip";
 import { spiralPose } from "./animation/spiral";
 import { Expression, expressionPaint } from "./animation/expression";
@@ -49,6 +50,7 @@ export class Character {
   private neutral = new T.Quaternion();
   private water = new WaterPose();
   private ground = new GroundPose();
+  private wall = new ClimbPose();
   private sample?: MotionSample;
   poseState = "idle";
   spread = 0;
@@ -254,6 +256,7 @@ export class Character {
       this.attacks = new ActionPose();
       this.powerGrip = new PowerGrip();
       this.ground = new GroundPose();
+      this.wall = new ClimbPose();
       this.tail = new TailPose(this.pose);
       this.mix.stopAllAction();
       this.state = "";
@@ -313,6 +316,10 @@ export class Character {
         continue;
       }
       clip.setEffectiveWeight(weight);
+      if (name === "climb") {
+        clip.timeScale = 0;
+        clip.time = sample.climbPhase * clip.getClip().duration;
+      }
       if (/^(walk|run|sprint)$/.test(name)) {
         clip.timeScale = 0;
         clip.time = sample.phase * clip.getClip().duration;
@@ -514,7 +521,8 @@ export class Character {
       alpha,
       this.attacks,
     );
-    if (sample.crest > 0.05) this.poseState = "mantle";
+    if (sample.crest > 0.05 && (action !== "climb" || sample.age >= .067))
+      this.poseState = "mantle";
     if (
       sample.lift > 0.05 &&
       landed &&
@@ -542,6 +550,7 @@ export class Character {
       for (const joint of this.fingers)
         joint.quaternion.setFromAxisAngle(graspAxis, -0.77 * open);
     }
+    this.wall.apply(this.pose,this.root,sample,action === "climb");
     this.fitKnees();
     this.mount.apply(this.pose, sample, phys,this.powerGrip);
     if(dive.planted){

@@ -1,6 +1,7 @@
 import { Spiral } from "./spiral";
 import { MathUtils, Vector3 } from "three";
 const { clamp } = MathUtils;
+export const climbSpan = .94; // metres of actual ascent per left/right pair
 
 // Observations only. The host owns time, displacement and every collision.
 export class MotionSample {
@@ -18,9 +19,51 @@ export class MotionSample {
   private launched = false;
   lift = 0;
   climbPhase = 0;
+  climbRise = 0;
+  climbWeight = 0;
+  climbSide = 0;
+  readonly wallNormal = new Vector3(0,0,1);
+  readonly wallPoint = new Vector3();
+  ledge = Infinity;
+  wallY = 0;
+  vault = false;
+  stowing = false;
   crest = 0;
   private stepTime = 0;
-  private climbRelease = 0;
+  private releasing = false;
+  private releaseWeight = 0;
+  private releaseTime = 0;
+  // Called after collision resolution. A change of clip, dropped render
+  // frame or a ceiling cannot advance the hands by itself.
+  observeWall(dt: number, p: Vector3, action: string, delta: Vector3) {
+    if (action === "climb") {
+      if (this.lastAction !== "climb") {
+        this.climbRise = this.climbSide = this.crest = 0;
+        this.releasing = false;
+      }
+      this.climbRise += delta.y;
+      this.climbPhase = MathUtils.euclideanModulo(this.climbRise / climbSpan, 1);
+      this.climbSide += this.wallNormal.z * delta.x - this.wallNormal.x * delta.z;
+      this.wallY = p.y;
+      this.climbWeight = Math.min(1, this.climbWeight + dt / .115);
+      this.crest = MathUtils.smoothstep(p.y - this.ledge, -1.22, -.1);
+      return;
+    }
+    if (!this.climbWeight) return;
+    if (!this.releasing) {
+      this.releasing = true;
+      this.releaseTime = 0;
+      this.releaseWeight = this.climbWeight;
+      // Only carry the vault through to touchdown if the capsule reached
+      // the lip. Letting go half-way, a sideways exit or jump is a release.
+      this.crest = this.ledge - p.y < .12 && delta.dot(this.wallNormal) < -.001 ? 1 : 0;
+    }
+    this.releaseTime += dt;
+    const free = /^(air|fall|walk|run|sprint|idle|start|turn|brake|land|hard)$/.test(action);
+    this.climbWeight = free ? this.releaseWeight *
+      (1-MathUtils.smoothstep(this.releaseTime,0,this.crest ? .31 : .14)) : 0;
+    if (!this.climbWeight) this.crest = 0;
+  }
   depth = 0;
   age = 0;
   draw = 0;
@@ -88,9 +131,9 @@ export class MotionSample {
     const free = /^(idle|start|brake|land|hard|walk|run|sprint|turn)$/.test(
       action,
     );
-    this.readyTime = wield ? 0.46 : free ? Math.max(0, this.readyTime - dt) : 0;
+    this.readyTime = wield ? 0.46 : free && !this.stowing ? Math.max(0, this.readyTime - dt) : 0;
     this.draw = clamp(
-      this.draw + (this.readyTime > 0 ? dt / (action==="charge"?.238:action==="slash1"||action==="lunge"?.145:.1) : -dt / .54),
+      this.draw + (this.readyTime > 0 ? dt / (action==="charge"?.238:action==="slash1"||action==="lunge"?.145:.1) : -dt / (this.stowing ? .31 : .54)),
       0,
       1,
     );
@@ -105,15 +148,6 @@ export class MotionSample {
       delta.y > Math.max(0.085, distance * 0.85);
     this.stepTime = riser ? 0.29 : Math.max(0, this.stepTime - dt);
     this.lift = Math.sin((Math.PI * this.stepTime) / 0.29);
-    if (action === "climb") {
-      this.climbPhase = (this.climbPhase + Math.abs(delta.y) / 1.55) % 1;
-      this.climbRelease = 0.34;
-    } else this.climbRelease = Math.max(0, this.climbRelease - dt);
-    // Only roll over a lip after collision resolution permits forward travel.
-    this.crest =
-      !grounded && (action === "air" || action === "fall") && this.speed > 0.5
-        ? Math.sin((Math.PI * this.climbRelease) / 0.34)
-        : 0;
     if (!grounded) return;
     // Limit the distance a planted leg must reach. Fast gaits have an
     // unsupported flight interval instead of stretching the planted leg.

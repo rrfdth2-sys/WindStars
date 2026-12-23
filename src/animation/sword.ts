@@ -44,6 +44,12 @@ export class SwordMount {
         .getWorldQuaternion(this.b)
         .invert()
         .multiply(hip.getWorldQuaternion(this.a));
+      // Swing the belt hanger out past the raised knee and the moving fan.
+      // Blade and sheath share one pivot throughout the transfer.
+      if(carrier && m.climbWeight) {
+        carrier.rotation.set(.25*m.climbWeight,.23*m.climbWeight,0,"YXZ");
+        turn.multiply(carrier.quaternion);
+      }
       bone.position.copy(
         hand.worldToLocal(hip.localToWorld(this.v.copy(socket))),
       );

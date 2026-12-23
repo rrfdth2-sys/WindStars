@@ -829,6 +829,7 @@ async function boot() {
       return;
     }
     if (arena && !lens && e.code === "KeyT") { arena.reset(); return; }
+    if (arena && !lens && e.code === "KeyC") { arena.approach(); return; }
     if (e.code === "KeyP" || (lens && e.code === "Escape")) photo();
     else if (e.code === "Escape") {
       e.preventDefault();
@@ -930,12 +931,13 @@ async function boot() {
   el("run").onlostpointercapture = () => (down = false);
   const key = (s: string) => Number(keys.has(s)),
     dir = new V();
-  let shoulder = 0, swimDrop = 0;
-  const arena=practiceModule?.practice(game,()=>{
+  let shoulder = 0, swimDrop = 0, wallDrop=0;
+  const arena=practiceModule?.practice(game,(cliff)=>{
     releaseControls();
     yaw=heading=shoulder=swimDrop=0;
-    pitch=.16;
-    distance=4.35;
+    wallDrop=cliff ? .4 : 0;
+    pitch = cliff ? .045 : .16;
+    distance = cliff ? 3.18 : 4.35;
     game.aim(0);
   },releaseControls);
   function simulate(dt: number) {
@@ -944,7 +946,10 @@ async function boot() {
     pitch=clamp(pitch+pad.tilt*dt*1.86,-1.32,1.39);
     const x=key("KeyD")-key("KeyA")+stickX+pad.x;
     const z=key("KeyW")-key("KeyS")+stickY+pad.z;
-    heading=directed?followHeading(heading,yaw,dt):yaw;
+    // A held push stays relative to the contacted face while the other
+    // thumb orbits the camera. Release to take a fresh camera heading.
+    if(!directed) heading=yaw;
+    else if(!game.climb&&!game.motion.crest) heading=followHeading(heading,yaw,dt);
     directed=!!(x||z);
     dir.set(x*cos(heading)+z*sin(heading),0,x*sin(heading)-z*cos(heading)).clampLength(0,1);
     const run=!!(down||pad.run||key("ShiftLeft")||key("ShiftRight"));
@@ -1037,7 +1042,8 @@ async function boot() {
     if(canvas.dataset.m02ReturnCamera)delete canvas.dataset.m02ReturnCamera;
     const target = hero.root.position.clone();
     swimDrop = T.MathUtils.damp(swimDrop, game.swim ? 0.56 : 0, 9, dt);
-    target.y += 1.46-swimDrop-.91*game.motion.spiral.invert;
+    wallDrop=T.MathUtils.damp(wallDrop,arena?.trial || game.climb ? .4 : 0,9,dt);
+    target.y += 1.46-swimDrop-wallDrop-.91*game.motion.spiral.invert;
     const back = camera.getWorldDirection(new V()).negate();
     const boom = (world.inside(p) ? Math.min(2.82, distance) : distance) + 0.22;
     const probe = (origin: T.Vector3) =>
@@ -1349,9 +1355,9 @@ async function boot() {
           ? "下降"
           : game.fly
             ? "俯冲"
-            : "奔跑";
+            : game.climb ? "速攀" : "奔跑";
     el("jump").textContent =
-      lens || game.fly || game.ascendInWater ? "升" : "跃";
+      lens || game.fly || game.ascendInWater ? "升" : game.climb ? "蹬" : "跃";
     const inter = el("context");
     let near =
       game.valley.gate.position.distanceTo(p) < 8 && !game.valley.opened

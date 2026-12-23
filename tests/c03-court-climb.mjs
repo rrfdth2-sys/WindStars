@@ -1,0 +1,212 @@
+// Physical multi-touch events on the production training-scene UI. Use FILM=1
+// for an uninterrupted 30 fps capture at a fixed 60 Hz simulation cadence.
+import { manual, withBrowser } from "./browser.mjs";
+import assert from "node:assert/strict";
+import { mkdirSync } from "node:fs";
+const dir = process.env.OUT || "v03-shots/ascent";
+mkdirSync(dir, { recursive: true });
+process.env.VITE_C03_COURT = "1";
+await withBrowser(async (page) => {
+  await manual(page);
+  await page.addInitScript(() =>
+    localStorage.setItem("windstars.save.2", "untouched"),
+  );
+  await page.goto("/", { timeout: 300000 });
+  await page.waitForFunction(() => window.debug && window.tick, null, {
+    timeout: 300000,
+  });
+  await page.evaluate(() => {
+    window.now = performance.now();
+    tick(now);
+  });
+  await page.waitForFunction(() => document.body.dataset.ready === "1");
+  const cdp = await page.context().newCDPSession(page);
+  const tap = (id) => page.locator("#" + id).tap();
+  const point = async (id, k) => {
+    const b = await page.locator("#" + id).boundingBox();
+    return { x: b.x + b.width / 2, y: b.y + b.height / 2, id: k };
+  };
+  const touch = (type, ...touchPoints) =>
+    cdp.send("Input.dispatchTouchEvent", { type, touchPoints });
+  const release = () => touch("touchEnd");
+  const stick = await point("stick", 1);
+  stick.y -= (await page.locator("#stick").boundingBox()).width * 0.36;
+  const hold = () => touch("touchStart", stick);
+  const sample = () =>
+    page.evaluate(() => {
+      const { game: g, phys, hero, camera } = debug;
+      return {
+        anim: g.anim,
+        pose: hero.poseState,
+        climb: g.climb,
+        ground: phys.grounded,
+        edge: g.motion.ledge,
+        at: g.p.toArray(),
+        vel: g.v.toArray(),
+        energy: g.energy,
+        camera: camera.position.toArray(),
+        label: document.querySelector("#en").textContent,
+        cue: document.querySelector("#jump").textContent,
+        prompt: getComputedStyle(document.querySelector("#chain-steps"))
+          .display,
+        body: camera.layers.isEnabled(1),
+        draw: g.motion.draw,
+        grip: g.motion.climbWeight,
+        q: g.queue.length,
+        holding: g.hold,
+      };
+    });
+  let frame = 0,
+    film = false;
+  const go = async (n) => {
+    if (!film)
+      return page.evaluate((n) => {
+        const r = debug.renderer,
+          f = r.render;
+        try {
+          r.render = () => {};
+          while (n-- > 0) tick((now += 1000 / 60));
+        } finally {
+          r.render = f;
+        }
+      }, n);
+    for (let i = 0; i < n;) {
+      const k = Math.min(2, n - i);
+      i += k;
+      await page.evaluate((k) => tick((now += (k * 1000) / 60)), k);
+      await page.screenshot({
+        type: "jpeg",
+        quality: 96,
+        path: dir + "/wall" + String(++frame).padStart(3, "0") + ".jpg",
+        timeout: 90000,
+      });
+    }
+  };
+  const shot = async (name) => {
+    if (!film) await page.evaluate(() => tick((now += 0.01)));
+    const data = await sample();
+    console.log(name, JSON.stringify(data));
+    await page.screenshot({ path: dir + "/" + name + ".png", timeout: 90000 });
+    assert(data.body);
+    return data;
+  };
+  await tap("climb-trial");
+  await go(18);
+  const start = await shot("start");
+  assert(
+    Math.abs(start.at[0] - 41) < 0.01 && Math.abs(start.at[2] - 100.15) < 0.02,
+  );
+  assert.match(start.label, /朝墙/);
+  film = !!process.env.FILM;
+  await go(12);
+  await hold();
+  const orbit = !!process.env.ORBIT;
+  const camera = (n) => {
+    const ease = (t) =>
+      0.5 - 0.5 * Math.cos(Math.PI * Math.max(0, Math.min(1, t)));
+    return {
+      id: 3,
+      x: 238 + 270 * ease((n - 52) / 100) - 144 * ease((n - 216) / 54),
+      y: 138 + 25 * ease((n - 160) / 86),
+    };
+  };
+  if (orbit) await touch("touchStart", stick, camera(0));
+  let last = 0;
+  for (const [n, name] of [
+    [52, "contact"],
+    [86, "reach"],
+    [106, "other"],
+    [142, "pull"],
+    [190, "upper"],
+    [218, "brace"],
+    [234, "lip"],
+    [244, "step"],
+    [270, "top"],
+  ]) {
+    if (orbit && last >= 52) {
+      while (last < n) {
+        last += 2;
+        await touch("touchMove", stick, camera(last));
+        await go(2);
+      }
+    } else await go(n - last);
+    last = n;
+    const item = await shot(name);
+    if (n >= 52 && n <= 218) {
+      assert(item.climb);
+      assert.equal(item.cue, "蹬");
+      assert.equal(item.prompt, "none");
+      assert(Math.abs(item.at[0] - 41) < 0.04);
+    }
+    if (orbit && n === 190) assert(Math.abs(item.at[0] - item.camera[0]) > 2.8);
+    if (n === 218 || n === 234) assert.equal(item.pose, "mantle");
+  }
+  await release();
+  await go(30);
+  const end = await shot("stand");
+  assert(end.ground && Math.abs(end.at[1] - 83) < 0.03 && end.at[2] < 96.7);
+  assert.equal(end.climb, false);
+  assert.equal(end.grip, 0);
+  assert.match(end.label, /登顶/);
+  console.log("PASS touch ascent and supported summit", frame);
+  film = false;
+  if (!process.env.FILM) {
+    await tap("climb-trial");
+    await go(13);
+    await hold();
+    await go(112);
+    const up = await sample();
+    assert(up.climb);
+    await touch("touchStart", stick, await point("attack", 2));
+    await go(4);
+    const denied = await sample();
+    assert(
+      denied.climb &&
+        denied.draw === 0 &&
+        denied.holding === -1 &&
+        denied.q === 0,
+    );
+    await release();
+    await go(17);
+    const fall = await shot("fall");
+    assert(!fall.climb && fall.at[1] < up.at[1] && fall.pose !== "mantle");
+    await go(64);
+    assert((await sample()).ground);
+    await page.keyboard.press("KeyC");
+    await go(12);
+    await page.keyboard.down("KeyW");
+    await go(110);
+    assert((await sample()).climb);
+    await page.keyboard.up("KeyW");
+    await page.keyboard.press("Space");
+    await go(11);
+    const kick = await shot("kick");
+    assert(
+      !kick.climb &&
+        kick.anim === "jump" &&
+        kick.vel[1] > 4 &&
+        kick.at[2] > 97.27,
+    );
+    console.log("PASS sword blocked, drop on stick release, keyboard kick");
+    await tap("climb-trial");
+    await go(10);
+    await hold();
+    await go(99);
+    await release();
+  }
+  await tap("home");
+  await go(12);
+  const reset = await sample();
+  assert(
+    reset.ground &&
+      !reset.climb &&
+      Math.abs(reset.at[0] - 35) < 0.01 &&
+      reset.grip === 0,
+  );
+  assert.match(reset.label, /命中 0/);
+  assert.equal(
+    await page.evaluate(() => localStorage.getItem("windstars.save.2")),
+    "untouched",
+  );
+  console.log("PASS reset, clear contacts, save isolation");
+});

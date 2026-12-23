@@ -119,12 +119,13 @@ export class TailPose {
     const land = (1 - water) * (flying ? 0 : 1);
     const gait = Math.min(1, m.speed / 2.1) * land;
     const inFlight = land * ground.airborne;
+    const wall = land * m.climbWeight;
     const step = land * ground.stride;
     // The sculpt curls to one side in repose. Stream the middle links
     // behind the pelvis in motion, then let the idle curl return gradually.
     this.trailing = MathUtils.damp(
       this.trailing,
-      Math.max(step, inFlight),
+      Math.max(step, inFlight, wall*.81),
       7.5,
       dt,
     );
@@ -149,7 +150,8 @@ export class TailPose {
       const beat = 2 * PI * m.phase - PI * m.contact - u * (1.13 + 0.36 * u);
       const flightBeat = beat + PI * (1 - ascent);
       const sweep =
-        (1 - inFlight) * step * sin(beat) + inFlight * sin(flightBeat);
+        (1 - inFlight) * step * sin(beat) + inFlight * sin(flightBeat)
+        - wall * (.36-.19*m.crest) * sin(2*PI*m.climbPhase-1.45*u);
       const idle = land * (1 - stream) * sin(time * 2.05 - 1.75 * u);
       const yaw =
         (0.085 + 0.2 * u) * idle +
@@ -164,7 +166,7 @@ export class TailPose {
         0.16 * fast -
         accel +
         lift +
-        0.36 * water +
+        0.36 * water + wall * (.16-.24*m.crest) +
         gait * (1 - inFlight) * 0.09 * cos(beat * 2 - 0.33) +
         (0.56 + 0.44 * u) * airborneCurl +
         impact * (0.16 - 0.34 * u) +

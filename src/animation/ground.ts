@@ -257,30 +257,6 @@ export class GroundPose {
       this.inAir = false;
       this.lastPose.clear();
     }
-    if (action === "climb") {
-      const rhythm = sin(m.climbPhase * 2 * PI);
-      rig.rotate("chest", 0.85, -0.16, 0.16 * rhythm);
-      for (const s of sides) {
-        const high = (1 + s * rhythm) * 0.5;
-        rig.rotate("arm" + s, 1, 2.59 - 0.97 * high, 0, s * 0.35);
-        rig.rotate("fore" + s, 1, 0.28 + high * 0.98);
-        rig.rotate("thigh" + s, 1, 0.17 + 1.03 * high);
-        rig.rotate("calf" + s, 1, -0.28 - 1.23 * high);
-      }
-    }
-    if (m.crest > 0) {
-      const lead = cos(m.climbPhase * 2 * PI) > 0 ? 1 : -1;
-      rig.rotate("chest", m.crest, -0.48, 0.17 * lead);
-      rig.rotate("head", m.crest, 0.24);
-      for (const s of sides) {
-        const over = s === lead;
-        rig.rotate("arm" + s, m.crest, over ? -0.43 : 0.84, 0, s * 0.41);
-        rig.rotate("fore" + s, m.crest, over ? 0.46 : 0.24);
-        rig.rotate("thigh" + s, m.crest, over ? 1.36 : -0.22, 0, s * 0.22);
-        rig.rotate("calf" + s, m.crest, over ? -1.72 : -0.87);
-        rig.rotate("foot" + s, m.crest, over ? 0.23 : -0.42);
-      }
-    }
     if (!active) return;
     // At mid-stance a walk vaults over a straighter leg, while a run
     // compresses on support and rises between contacts.
