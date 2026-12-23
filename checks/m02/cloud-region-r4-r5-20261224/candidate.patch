@@ -1,0 +1,434 @@
+--- a/src/cartography/m02-forge-co-install-recovery.local.ts
++++ b/src/cartography/m02-forge-co-install-recovery.local.ts
+@@ -1,3 +1,4 @@
++import {registerColdForge} from "./m02-forge-cold-cohort.local";
+ import type * as T from "three";
+ import type {Physics} from "../physics";
+ import west from "../../studio/examples/m02/bluedepth-west-trunk.candidate.json";
+@@ -15,11 +16,17 @@
+  const {scene,phys,canvas}=host;
+  const roster=canvas.dataset.m02Unified;
+  if(!roster||JSON.parse(roster).owners.length!==3)throw Error("The three verified original rail services must already exist");
++ const before=import.meta.env.VITE_WS_PRIVATE_FORGE_COLD_COHORT==="1"?new Set<number>():undefined;
++ if(before)phys.world.forEachCollider(c=>before.add(c.handle));
+  const s=installUndergroundChain("m02.forge.recovered.closed-survey", [west as unknown as Batch,northwest as unknown as Batch],phys,scene);
+  if(Math.abs(s.line.routes.main.lengthM-1040.450733282509)>1e-7||s.regions.length!==10||
+    !s.buffers.every(h=>{const c=phys.world.getCollider(h);return c.isValid()&&c.isEnabled()&&!c.isSensor();})||
+    canvas.dataset.m02Unified!==roster)
+    throw Error("Sealed Forge is not in the pinned geometry state");
++ if(before){const handles:number[]=[];phys.world.forEachCollider(c=>{if(!before.has(c.handle))handles.push(c.handle)});
++   // Synchronous registration via static imported helper; compile-time flag OFF eliminates it.
++   registerColdForge(phys.world,handles,s.buffers);
++ }
+  canvas.dataset.m02RecoveredForge=JSON.stringify({metres:s.line.routes.main.lengthM,regions:s.regions.length,parts:s.partCount,
+    endBuffers:s.buffers.length,routable:false,owners:3,scope:"PHYSICAL INSTALLATION ONLY"});
+ }
+--- /dev/null
++++ b/src/cartography/m02-forge-cold-cohort.local.ts
+@@ -0,0 +1,183 @@
++// Experimental, closed non-service Forge cohort only. Never change geometry,
++// disable a buffer, or leave a partially active cohort near an interaction.
++// One-way wake: once an interaction is possible, restore ALL 52,211 original
++// handles and remain hot until process restart. Unknown geometry/operation
++// fails open. No formal map/route grant or save logic changes.
++import R from "@dimforge/rapier3d-compat";
++import type {Physics} from "../physics";
++type V=[number,number,number];
++type Bounds={min:V;max:V};
++type Vector={x:number;y:number;z:number};
++type ForgeData={handles:number[];buffers:Set<number>;cells:Bounds[]};
++const pending=new WeakMap<R.World,ForgeData>();
++const installed=new WeakSet<R.World>();
++const vec=(x:Vector|undefined|null):V=>[x?.x??NaN,x?.y??NaN,x?.z??NaN];
++const finite=(x:V)=>x.every(Number.isFinite);
++const dist=(p:V,q:V)=>Math.hypot(...p.map((n,i)=>n-q[i]));
++const swept=(a:V,b:V,r:number):Bounds|null=>finite(a)&&finite(b)&&Number.isFinite(r)&&r>=0?{min:a.map((n,i)=>Math.min(n,b[i])-r) as V,max:a.map((n,i)=>Math.max(n,b[i])+r) as V}:null;
++const overlaps=(a:Bounds,b:Bounds)=>a.min.every((n,i)=>n<=b.max[i]&&a.max[i]>=b.min[i]);
++function shapeRadius(s:any):number|null {
++ if(!s)return null;
++ const h=s.halfExtents;
++ if(h&&finite(vec(h)))return Math.hypot(...vec(h))+(Number.isFinite(s.borderRadius)?Math.max(0,s.borderRadius):0);
++ if(Number.isFinite(s.radius)&&s.radius>=0)return s.radius+(Number.isFinite(s.halfHeight)?Math.max(0,s.halfHeight):0)+(Number.isFinite(s.borderRadius)?Math.max(0,s.borderRadius):0);
++ const vs=s.vertices;
++ if(vs?.length&&vs.length%3===0){let m=0;for(let i=0;i<vs.length;i+=3){const n=Math.hypot(vs[i],vs[i+1],vs[i+2]);if(!Number.isFinite(n))return null;m=Math.max(m,n);}return m+(Number.isFinite(s.borderRadius)?Math.max(0,s.borderRadius):0);}
++ return null;
++}
++export function registerColdForge(w:R.World, handles:number[],buffers:number[]){
++ if(handles.length!==52211||new Set(handles).size!==handles.length||buffers.length!==2||!buffers.every(h=>handles.includes(h)))throw Error("Forge cohort ownership count changed");
++ const cells=new Map<string,Bounds>();
++ for(const h of handles){const c=w.getCollider(h);
++  if(!c?.isValid()||!c.isEnabled()||c.parent()||c.isSensor()||c.shapeType()!==R.ShapeType.Cuboid)throw Error("Non-static or invalid Forge cohort");
++  const p=vec(c.translation()),he=vec(c.halfExtents()),r=Math.hypot(...he);const b=swept(p,p,r);if(!b)throw Error("Forge bound invalid");
++  const k=p.map(v=>Math.floor(v/32)).join(",");const old=cells.get(k);
++  if(old){for(let j=0;j<3;j++){old.min[j]=Math.min(old.min[j],b.min[j]);old.max[j]=Math.max(old.max[j],b.max[j]);}}else cells.set(k,b);
++ }
++ if(pending.has(w))throw Error("Duplicate Forge cohort");
++ pending.set(w,{handles,buffers:new Set(buffers),cells:[...cells.values()]});
++}
++export function armColdForge(phys:Physics,canvas:HTMLCanvasElement){
++ const w=phys.world,data=pending.get(w);if(!data||installed.has(w))return;
++ const handles=new Set(data.handles),sleeping=data.handles.filter(h=>!data.buffers.has(h));
++ const union:Bounds={min:[Infinity,Infinity,Infinity],max:[-Infinity,-Infinity,-Infinity]};
++ for(const c of data.cells)for(let i=0;i<3;i++){union.min[i]=Math.min(union.min[i],c.min[i]);union.max[i]=Math.max(union.max[i],c.max[i]);}
++ const get=w.getCollider.bind(w),update=w.updateSceneQueries.bind(w);
++ let cold=false,armed=false,hotReason="not-armed",checks=0,queries=0;
++ let guard:unknown=null;
++ const publish=()=>{canvas.dataset.m02ForgeCold=JSON.stringify({armed,cold,activeForge:cold?data.buffers.size:data.handles.length,retained:data.handles.length,hotReason,checks,queries,guard,scope:"SEALED NON-SERVICE COHORT; ONE-WAY WAKE"});};
++ function hot(reason:string){if(!cold)return;for(const h of sleeping){const c=get(h);if(!c?.isValid())throw Error("Cold Forge lost original collider");c.setEnabled(true);}update();cold=false;hotReason=reason;publish();}
++ const intersects=(b:Bounds|null)=>!b||(overlaps(union,b)&&data.cells.some(c=>overlaps(c,b)));
++ // The unexpanded swept path AABB contains the whole segment. Its Euclidean
++ // separation from a cell AABB is a lower bound for actual segment distance.
++ // Comparing the lower bound with the full unchanged sphere radius and 8m
++ // guard eliminates only impossible diagonal contacts, never real contacts.
++ function cellGap(a:V,b:V):number{
++  const path=swept(a,b,0);if(!path)return 0;
++  let min=Infinity;
++  for(const cell of data!.cells){let d=0;for(let i=0;i<3;i++){const k=Math.max(cell.min[i]-path.max[i],path.min[i]-cell.max[i],0);d+=k*k;}min=Math.min(min,Math.sqrt(d));if(min===0)break;}
++  return min;
++ }
++ function mayReach(a:V,b:V,r:number):boolean {
++  const path=swept(a,b,0);if(!path||!Number.isFinite(r)||r<0)return true;
++  // Lower bound: point-to-cell distance becomes AABB-to-AABB distance;
++  // the union encloses all cells. Keep original 8m margin and add tiny
++  // conservative FP allowance to the squared reach, never shrink it.
++  const rr=r*r+1e-9;
++  const dsq=(cell:Bounds)=>{let d=0;for(let i=0;i<3;i++){const k=Math.max(cell.min[i]-path.max[i],path.min[i]-cell.max[i],0);d+=k*k;}return d;};
++  return dsq(union)<=rr&&data!.cells.some(cell=>dsq(cell)<=rr);
++ }
++ const rigidRadius=new Map<number,{radius:number;colliders:number}>();
++ // Every movable body's local collider bounding sphere retained. Static or
++ // unparented bodies have no dynamic trajectory. New or unknown shape
++ // changes are intercepted below and wake the original whole cohort.
++ let unsafe=false;
++ w.forEachRigidBody(b=>{if(b.isFixed())return;let radius=0;const p=vec(b.translation());if(!finite(p)){unsafe=true;return;}
++   for(let i=0;i<b.numColliders();i++){const c=b.collider(i),r=shapeRadius(c.shape),q=vec(c.translation());if(r===null||!finite(q)){unsafe=true;return;}radius=Math.max(radius,dist(p,q)+r);}
++   rigidRadius.set(b.handle,{radius,colliders:b.numColliders()});
++ });
++ function possibleBody():boolean {
++  let possible=false;
++  w.forEachRigidBody(b=>{if(possible||b.isFixed())return;
++    const cache=rigidRadius.get(b.handle),p=vec(b.translation()),n=vec(b.nextTranslation()),vel=vec(b.linvel());
++    if(!cache||cache.colliders!==b.numColliders()||!finite(vel)||!finite(p)||!finite(n)){guard={reason:"unknown-body",handle:b.handle,type:b.bodyType(),p,n,vel,cache};possible=true;return;}
++    // Conservative sphere: translation now, next kinematic pose, and current
++    // velocity sweep. Includes 8 metres for 1/60s integration/constraint
++    // corrections; unknown/discontinuous moves wake before the next query.
++    const dt=w.timestep,span=Math.hypot(...vel)*dt;
++    if(!Number.isFinite(dt)||dt<0||dt>.1||!Number.isFinite(span)){guard={reason:"unknown-timestep",dt,span};possible=true;return;}
++    const reach=cache.radius+span+8;
++    if(mayReach(p,n,reach)){const gap=cellGap(p,n);guard={reason:"body-sphere-bound",handle:b.handle,type:b.bodyType(),p,n,vel,radius:cache.radius,span,gap,reach};possible=true;}
++  });return possible;
++ }
++ if(unsafe||possibleBody()){hotReason=unsafe?"unknown-moving-shape":"near-moving-body";publish();return;}
++ // All explicit spatial queries use conservative swept shape bounds. UNKNOWN
++ // and unbounded native queries are deliberately handled hot before call.
++ function queryBounds(name:string,a:any[]):Bounds|null{
++   if(name==="castRay"||name==="castRayAndGetNormal"||name==="intersectionsWithRay"){
++     const p=vec(a[0]?.origin),d=vec(a[0]?.dir),t=a[1];return Number.isFinite(t)&&t>=0&&finite(d)?swept(p,p.map((n,i)=>n+d[i]*t) as V,0):null;
++   }
++   if(name==="castShape"){
++     const p=vec(a[0]),d=vec(a[2]),r=shapeRadius(a[3]),t=a[5],margin=a[4];
++     return r!==null&&finite(d)&&Number.isFinite(t)&&t>=0&&Number.isFinite(margin)&&margin>=0?swept(p,p.map((n,i)=>n+d[i]*t) as V,r+margin):null;
++   }
++   if(name==="intersectionWithShape"||name==="intersectionsWithShape"){const p=vec(a[0]),r=shapeRadius(a[2]);return r!==null?swept(p,p,r):null;}
++   if(name==="intersectionsWithPoint"){const p=vec(a[0]);return swept(p,p,0);}
++   if(name==="collidersWithAabbIntersectingAabb"){const p=vec(a[0]),h=vec(a[1]);return finite(h)?swept(p,p,Math.hypot(...h)):null;}
++   return null;
++ }
++ const ww=w as any;
++ for(const name of ["castRay","castRayAndGetNormal","intersectionsWithRay","castShape","intersectionWithShape","intersectionsWithShape","intersectionsWithPoint","collidersWithAabbIntersectingAabb","projectPoint","projectPointAndGetFeature","contactPair","contactPairsWith","intersectionPair","intersectionPairsWith","forEachCollider","takeSnapshot"]){
++   const original=ww[name];if(typeof original!=="function")continue;
++   ww[name]=function(...a:any[]){if(cold){queries++;if(intersects(queryBounds(name,a)))hot("query:"+name);}return original.apply(this,a);};
++ }
++ // Captured original handle lookup for own use; external reads of a sleeping
++ // Forge collider require exactly original enabled semantics.
++ const rawGet=ww.getCollider;ww.getCollider=function(h:number){if(cold&&handles.has(h)&&!data.buffers.has(h))hot("forge-handle-read");return rawGet.call(this,h);};
++ const rawStep=ww.step;ww.step=function(...a:any[]){if(cold){checks++;if(possibleBody())hot("body-near-before-step");else if(checks%60===0)publish();}return rawStep.apply(this,a);};
++ const createBody=ww.createRigidBody;ww.createRigidBody=function(...a:any[]){if(cold)hot("new-rigid-body");return createBody.apply(this,a);};
++ // The proved stopped cabin can temporarily attach box-shaped rails/bench
++ // to its existing kinematic body after it becomes fixed. Keep the cache
++ // conservative (never shrink the radius), and admit only a known body and
++ // exact cuboid descriptor far from the sealed Forge. Everything else wakes
++ // the full cohort before performing the original operation.
++ const admittedAttached=new Map<number,number>();
++ let addedFar=0,removedFar=0;
++ function farBodyRadius(b:R.RigidBody,radius:number):boolean{
++   const p=vec(b.translation()),n=vec(b.nextTranslation()),v=vec(b.linvel()),dt=w.timestep;
++   return finite(p)&&finite(n)&&finite(v)&&Number.isFinite(dt)&&dt>=0&&dt<=.1&&
++     Number.isFinite(radius)&&radius>=0&&!mayReach(p,n,radius+Math.hypot(...v)*dt+8);
++ }
++ const createCollider=ww.createCollider;ww.createCollider=function(...a:any[]){
++   const desc=a[0] as R.ColliderDesc,parent=a[1] as R.RigidBody|undefined;
++   if(!cold||!parent)return createCollider.apply(this,a);
++   const entry=rigidRadius.get(parent.handle),local=vec(desc?.translation);
++   const h=desc?.shape instanceof R.Cuboid?vec(desc.shape.halfExtents):null;
++   // Only original registered, currently fixed bodies and non-sensor boxes.
++   // All inputs, including local offset, participate in the full sphere.
++   const extent=h&&finite(h)&&h.every(x=>x>=0)&&finite(local)?Math.hypot(...h)+Math.hypot(...local):NaN;
++   const radius=entry?Math.max(entry.radius,extent):NaN;
++   if(!entry||!parent.isValid()||!parent.isFixed()||entry.colliders!==parent.numColliders()||desc.isSensor||!farBodyRadius(parent,radius)){
++     hot("new-attached-collider");return createCollider.apply(this,a);
++   }
++   // Existing shape changes at the stopped berth can only enlarge our
++   // conservative cache. Verify all extant shape bounds and parent offsets.
++   // Unknown shape wakes before the new native insertion.
++   let full=radius;const p=vec(parent.translation());
++   for(let i=0;i<parent.numColliders();i++){
++     const c=parent.collider(i),q=vec(c.translation()),r=shapeRadius(c.shape);
++     if(r===null||!finite(q)){hot("attached-existing-shape-unknown");return createCollider.apply(this,a);}
++     full=Math.max(full,dist(p,q)+r);
++   }
++   if(!farBodyRadius(parent,full)){hot("attached-existing-shape-near");return createCollider.apply(this,a);}
++   const before=parent.numColliders(),c=createCollider.apply(this,a) as R.Collider;
++   if(!c?.isValid()||c.parent()?.handle!==parent.handle||parent.numColliders()!==before+1){
++     hot("attached-insertion-unknown");return c;
++   }
++   rigidRadius.set(parent.handle,{radius:full,colliders:parent.numColliders()});
++   admittedAttached.set(c.handle,parent.handle);addedFar++;return c;
++ };
++ const removeCollider=ww.removeCollider;ww.removeCollider=function(c:R.Collider,...a:any[]){
++   if(!cold)return removeCollider.call(this,c,...a);
++   const b=c?.parent?.(),parent=b?.handle,entry=parent===undefined?undefined:rigidRadius.get(parent);
++   if(handles.has(c?.handle)||b){
++     // Only remove the exact temporary collider accepted above; never
++     // shrink the original radius; original and unknown parts still wake.
++     if(!b||parent===undefined||admittedAttached.get(c.handle)!==parent||!entry||entry.colliders!==b.numColliders()||!farBodyRadius(b,entry.radius)){
++       hot("removed-attached-or-forge-collider");return removeCollider.call(this,c,...a);
++     }
++     const before=b.numColliders(),result=removeCollider.call(this,c,...a);
++     if(b.numColliders()!==before-1){hot("attached-removal-unknown");return result;}
++     rigidRadius.set(parent,{radius:entry.radius,colliders:b.numColliders()});admittedAttached.delete(c.handle);removedFar++;return result;
++   }
++   return removeCollider.call(this,c,...a);
++ };
++ const ctrl=phys.controller as any,rawCompute=ctrl.computeColliderMovement;
++ ctrl.computeColliderMovement=function(c:any,d:Vector,...a:any[]){if(cold){const p=vec(c?.translation?.()),delta=vec(d),r=shapeRadius(c?.shape);if(r===null||!finite(delta)||intersects(swept(p,p.map((n,i)=>n+delta[i]) as V,r+8)))hot("character-near-before-controller");}return rawCompute.call(this,c,d,...a);};
++ // The only mutating operation; retain all handles and both physical caps.
++ // Arm after game initialization and before entering animation loop.
++ try {for(const h of sleeping)get(h).setEnabled(false);update();cold=true;armed=true;installed.add(w);hotReason="cold-no-near-interaction";publish();
++ Object.defineProperty(canvas,"forgeColdReadOnly",{configurable:false,value:()=>({armed,cold,checks,queries,activeForge:data.handles.reduce((n,h)=>n+(get(h).isEnabled()?1:0),0),retained:data.handles.length,buffersEnabled:[...data.buffers].every(h=>get(h).isEnabled()),addedFar,removedFar,hotReason})});
++ }
++ catch(e){for(const h of sleeping)get(h).setEnabled(true);update();cold=false;hotReason="arm-rollback";publish();throw e;}
++}
+--- /dev/null
++++ b/src/cartography/m02-full-world-perf.local.ts
+@@ -0,0 +1,46 @@
++// Private, opt-in, full-map performance capture. No quality or simulation
++// control; no changes to saves, rail logic, or native bridge. Wall times are
++// not GPU utilization, and sparse captures must not be called a frame-rate pass.
++import type {World} from "@dimforge/rapier3d-compat";
++import type {WebGLRenderer} from "three";
++type Sample={raf:number;frame:number;sim:number;rapier:number;solver:number;queryStep:number;queryOther:number;solverCalls:number;queryStepCalls:number;queryOtherCalls:number;render:number;fixed:number;steps:number;draw:number;tri:number;colliders:number;programs:number;cameraMoves:number;cameraHeld:boolean};
++const p=(rows:readonly number[],f:number)=>{const a=[...rows].sort((x,y)=>x-y);return a.length?a[Math.ceil(a.length*f)-1]:null;};
++export function createFullWorldPerf(world:World,renderer:WebGLRenderer){
++ const panel=document.createElement("div"),run=document.createElement("button"),summary=document.createElement("pre"),raw=document.createElement("textarea"),copy=document.createElement("button");
++ panel.id="ws-full-perf";panel.style.cssText="position:fixed;top:min(18vh,7rem);left:50%;transform:translateX(-50%);z-index:19;max-width:86vw;pointer-events:none;text-align:center;color:white;font:clamp(10px,1.6vw,14px)/1.25 monospace";
++ run.type="button";run.id="ws-full-perf-run";run.textContent="性能记录 10秒";run.style.cssText="pointer-events:auto;min-height:28px;margin:0;border:1px solid #7990a8;border-radius:7px;color:#fff;background:#102638e8;padding:4px 10px";
++ summary.id="ws-full-perf-summary";summary.style.cssText="pointer-events:none;white-space:pre-wrap;background:#102638e8;border-radius:7px;padding:6px;margin:4px auto;max-width:80vw";summary.hidden=true;
++ raw.id="ws-full-perf-raw";raw.readOnly=true;raw.hidden=true;raw.style.cssText="pointer-events:auto;display:block;width:min(78vw,420px);height:70px;font:11px monospace;margin:3px auto;color:#fff;background:#102638";raw.style.display="none";
++ copy.type="button";copy.id="ws-full-perf-copy";copy.hidden=true;copy.textContent="复制诊断JSON";copy.style.cssText=run.style.cssText;
++ panel.append(run,summary,raw,copy);document.body.append(panel);
++ let active=false,start=0,lastRaf=0,frameStart=0,simStart=0,renderStart=0,sequence=0,priorSequence=0,lastPublish=0,sample:Sample|null=null,frames:Sample[]=[];
++ const canvas=renderer.domElement,held=new Set<number>();
++ canvas.addEventListener("pointerdown",e=>{if(e.isTrusted)held.add(e.pointerId);},{passive:true});
++ canvas.addEventListener("pointermove",e=>{if(e.isTrusted&&held.has(e.pointerId))sequence++;},{passive:true});
++ for(const name of ["pointerup","pointercancel","lostpointercapture"] as const)document.addEventListener(name,e=>{held.delete((e as PointerEvent).pointerId);},{passive:true});
++ const finish=(status:string)=>{
++   active=false;sample=null;const q=(key:keyof Sample)=>{const n=frames.map(x=>Number(x[key]));return {p50:p(n,.5),p95:p(n,.95)};};
++   const camera=frames.filter(f=>f.cameraHeld&&f.cameraMoves>0),stats={n:frames.length,elapsedMs:performance.now()-start,fps:frames.length?1000*frames.length/frames.reduce((s,x)=>s+x.raf,0):null,raf:q("raf"),sim:q("sim"),rapier:q("rapier"),solver:q("solver"),queryStep:q("queryStep"),queryOther:q("queryOther"),solverCalls:q("solverCalls"),queryStepCalls:q("queryStepCalls"),queryOtherCalls:q("queryOtherCalls"),render:q("render"),frame:q("frame"),draw:q("draw"),tri:q("tri"),colliders:q("colliders"),cameraFrames:camera.length,cameraRaf:{p50:p(camera.map(x=>x.raf),.5),p95:p(camera.map(x=>x.raf),.95)}};
++   const report={schema:"windstars.full-world-perf.v1",status,scope:"full-map Web/Android WebView; wall time only",captureMs:10000,resolution:[canvas.width,canvas.height],dpr:devicePixelRatio,renderScale:renderer.getPixelRatio(),stats,frames};
++   raw.value=JSON.stringify(report);raw.style.display="none";raw.hidden=true;copy.hidden=false;
++   const f=(x:number|null)=>x===null?"—":x.toFixed(1);summary.hidden=false;summary.textContent=`${status==="complete"?"记录完成":"记录中断"} · ${stats.n}帧 · ${f(stats.fps)} FPS\n帧间隔 ${f(stats.raf.p50)}/${f(stats.raf.p95)}ms\n转视角 ${stats.cameraFrames}帧 · ${f(stats.cameraRaf.p50)}/${f(stats.cameraRaf.p95)}ms\n模拟/Rapier ${f(stats.sim.p50)}/${f(stats.rapier.p50)}ms\n步进/查询刷新 ${f(stats.solver.p50)}/${f(stats.queryStep.p50)}ms · 绘制 ${f(stats.draw.p50)}\n${stats.n<20?"样本偏少，仅用于诊断":""}`;
++   run.textContent="再测 10秒";
++ };
++ run.addEventListener("click",()=>{if(active){finish("cancelled");return;}active=true;frames=[];sample=null;start=performance.now();lastRaf=0;priorSequence=sequence;lastPublish=0;copy.hidden=true;raw.hidden=true;raw.style.display="none";run.textContent="停止记录";summary.hidden=false;summary.textContent="保持当前区域，转视角或行走 10秒";});
++ copy.addEventListener("click",async()=>{try{if(!navigator.clipboard?.writeText)throw Error();await navigator.clipboard.writeText(raw.value);copy.textContent="已复制";}catch{raw.hidden=false;raw.style.display="block";raw.focus();raw.select();copy.textContent="已选中，长按复制";}});
++ const oldStep=world.step,pipe=world.physicsPipeline,queries=world.queryPipeline,oldSolver=pipe.step,oldQuery=queries.update;
++ let stepDepth=0;
++ // Rapier v0.17.3 World.step calls PhysicsPipeline.step then
++ // QueryPipeline.update. Time both without omitting or rebuilding either.
++ pipe.step=function(this:typeof pipe,...args:Parameters<typeof pipe.step>){const s=sample;if(!s)return oldSolver.apply(this,args);const t=performance.now();try{return oldSolver.apply(this,args);}finally{s.solver+=performance.now()-t;s.solverCalls++;}};
++ queries.update=function(this:typeof queries,...args:Parameters<typeof queries.update>){const s=sample;if(!s)return oldQuery.apply(this,args);const t=performance.now(),inside=stepDepth>0;try{return oldQuery.apply(this,args);}finally{if(inside){s.queryStep+=performance.now()-t;s.queryStepCalls++;}else{s.queryOther+=performance.now()-t;s.queryOtherCalls++;}}};
++ world.step=function(this:World,...args:Parameters<World["step"]>){const s=sample;if(!s)return oldStep.apply(this,args);const t=performance.now();stepDepth++;try{return oldStep.apply(this,args);}finally{stepDepth--;s.rapier+=performance.now()-t;s.steps++;}};
++ const reset=()=>{if(active)finish("interrupted");lastRaf=0;sample=null;held.clear();};
++ document.addEventListener("visibilitychange",()=>{if(document.hidden)reset();});
++ return {
++  reset,
++  begin(now:number){if(!active)return;if(document.hidden){reset();return;}const raf=lastRaf?now-lastRaf:0;lastRaf=now;if(!Number.isFinite(raf)||raf<=0)return;frameStart=performance.now();sample={raf,frame:0,sim:0,rapier:0,solver:0,queryStep:0,queryOther:0,solverCalls:0,queryStepCalls:0,queryOtherCalls:0,render:0,fixed:0,steps:0,draw:0,tri:0,colliders:0,programs:0,cameraMoves:sequence-priorSequence,cameraHeld:held.size>0};priorSequence=sequence;},
++  simBegin(){if(sample)simStart=performance.now();},fixed(){if(sample)sample.fixed++;},simEnd(){if(sample)sample.sim=performance.now()-simStart;},renderBegin(){if(sample)renderStart=performance.now();},
++  end(now:number){const s=sample;sample=null;if(!active||!s)return;s.render=performance.now()-renderStart;s.frame=performance.now()-frameStart;s.draw=renderer.info.render.calls;s.tri=renderer.info.render.triangles;s.colliders=world.colliders.len();s.programs=renderer.info.programs?.length??0;frames.push(s);if(performance.now()-start>=10000||frames.length>=1200){finish("complete");return;}if(now-lastPublish>=1000){lastPublish=now;summary.textContent="记录中 · "+frames.length+"帧 · "+Math.max(0,Math.ceil((10000-(performance.now()-start))/1000))+"秒";}}
++ };
++}
+--- /dev/null
++++ b/src/cartography/m02-render-owner-audit.local.ts
+@@ -0,0 +1,28 @@
++// Read-only instrumentation for one explicitly requested rendered frame.
++// Do not use in timing capture or public runtime.
++import type * as T from "three";
++export function installRenderOwnerAudit(r:T.WebGLRenderer,scene:T.Scene,camera:T.Camera,canvas:HTMLCanvasElement){
++ let requested=false,active=false;const rows=new Map<string,{objects:Set<string>;draws:number;triangles:number;examples:string[]}>();let pairs=new Map<string,{n:number;owner:string}>();
++ const rawRender=r.render,rawDraw=r.renderBufferDirect;
++ (r as any).renderBufferDirect=function(cam:T.Camera,sc:T.Scene,geo:T.BufferGeometry,mat:T.Material,obj:T.Object3D,group:unknown){
++   if(!active)return (rawDraw as any).call(this,cam,sc,geo,mat,obj,group);
++   const before=r.info.render.calls,tri=r.info.render.triangles;
++   try{return (rawDraw as any).call(this,cam,sc,geo,mat,obj,group);}
++   finally{
++      const chain:string[]=[];let n:T.Object3D|null=obj;
++      while(n&&n!==scene){chain.unshift(n.name||n.type);n=n.parent;}
++      const owner=chain.slice(0,3).join("/")||obj.type;
++      let row=rows.get(owner);if(!row){row={objects:new Set(),draws:0,triangles:0,examples:[]};rows.set(owner,row);}
++      row.objects.add(obj.uuid);row.draws+=r.info.render.calls-before;row.triangles+=r.info.render.triangles-tri;
++      if(row.examples.length<3&&!row.examples.includes(chain.join("/")))row.examples.push(chain.join("/"));
++      if(obj.type==="Mesh"&&geo&&mat){const key=owner+"/"+geo.uuid+"/"+mat.uuid;let pair=pairs.get(key);if(!pair){pair={n:0,owner};pairs.set(key,pair);}pair.n++;}
++   }
++ };
++ (r as any).render=function(s:T.Scene,c:T.Camera){
++   if(!requested||active||s!==scene||c!==camera)return rawRender.call(this,s,c);
++   requested=false;active=true;rows.clear();pairs.clear();const before=r.info.render.calls,tri=r.info.render.triangles;
++   try{return rawRender.call(this,s,c);}
++   finally{active=false;const report={scope:"ACTUAL MAIN CAMERA FRAME DRAW CENSUS, INSTRUMENTED NOT TIMING",draws:r.info.render.calls-before,triangles:r.info.render.triangles-tri,owners:[...rows].map(([name,v])=>({name,uniqueObjects:v.objects.size,draws:v.draws,triangles:v.triangles,examples:v.examples})).sort((a,b)=>b.draws-a.draws),repeatedExactPairs:[...pairs.values()].filter(x=>x.n>1).sort((a,b)=>b.n-a.n).slice(0,100)};canvas.dataset.wsRenderOwnerAudit=JSON.stringify(report);}
++ };
++ Object.defineProperty(canvas,"requestRenderOwnerAudit",{configurable:false,value:()=>{requested=true;}});
++}
+--- a/src/cartography/m02-transfer-native-fixture.ts
++++ b/src/cartography/m02-transfer-native-fixture.ts
+@@ -102,9 +102,46 @@
+  const base=site.lanes.common.lane;
+  const line:RailLine={schema:"windstars.rail.gameplay.v1",id:r.id,gaugeM:1.06,maxGrade:.16,
+     switchM:0,homeM:0,routes:{main:base,siding:base}};
++ // These meshes have no later visual or kinematic owner: the fixed
++ // track callback only registers its native collider and opaque box mesh.
++ // Keep native placement byte-for-byte; spatial instance batches are a
++ // private visual-only experiment with a strict original-mesh fallback.
++ const staticTrack=import.meta.env.VITE_WS_PRIVATE_YARD_TRACK_REGIONS==="1"&&externalTerrain&&closedOriginalShaftReceiverTrial?[] as T.Mesh[]:null;
+  mountRailTrack(line,outer.filter(a=>a!==base),()=>false,true,null,(p:RailPart)=>{
+-    place(p.id,p.kind,p.color,p.position,p.rotation,p.size);
++    const placed=place(p.id,p.kind,p.color,p.position,p.rotation,p.size);
++    staticTrack?.push(placed.mesh);
+  },group);
++ if(staticTrack){
++   const bins=new Map<string,T.Mesh[]>();
++   let valid=true;
++   for(const m of staticTrack){
++     const mat=m.material;
++     if(m.parent!==group||m.children.length||m.geometry!==box||Array.isArray(mat)||!(mat instanceof T.MeshLambertMaterial)||
++       mat.transparent||mat.wireframe||!m.visible||!m.frustumCulled||m.castShadow||m.receiveShadow||
++       m.layers.mask!==1||m.renderOrder!==0||!m.position.toArray().every(Number.isFinite)||
++       !m.quaternion.toArray().every(Number.isFinite)||!m.scale.toArray().every(x=>Number.isFinite(x)&&x>0)){
++       valid=false;break;
++     }
++     const cell=m.position.toArray().map(x=>Math.floor(x/16)).join(",");
++     const key=mat.uuid+"/"+cell;const row=bins.get(key)??[];row.push(m);bins.set(key,row);
++   }
++   if(valid){
++     const staged:{batch:T.InstancedMesh;original:T.Mesh[]}[]=[];
++     for(const [key,row] of bins){
++       if(row.length<4)continue;
++       const batch=new T.InstancedMesh(box,row[0].material,row.length);
++       batch.name=r.id+".fixed-track.region."+key.split("/")[1]+"/"+staged.length;
++       for(let i=0;i<row.length;i++){row[i].updateMatrix();batch.setMatrixAt(i,row[i].matrix);}
++       batch.instanceMatrix.needsUpdate=true;batch.computeBoundingBox();batch.computeBoundingSphere();
++       if(!batch.boundingSphere||!Number.isFinite(batch.boundingSphere.radius)){valid=false;break;}
++       staged.push({batch,original:row});
++     }
++     if(valid){
++       for(const {batch,original} of staged){group.add(batch);for(const m of original)m.removeFromParent();}
++       group.userData.fixedTrackRegions={original:staticTrack.length,batches:staged.length,batched:staged.reduce((n,x)=>n+x.original.length,0),cellM:16};
++     }else for(const {batch} of staged)batch.dispose();
++   }
++ }
+  let receiverBuffer:R.Collider|undefined;
+  if(closedOriginalShaftReceiverTrial){
+    const at=railFrame(site.lanes.lead.lane.at(5.44));
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -4,6 +4,7 @@
+ import {androidPreviewScope,previewContains} from "./cartography/m02-android-preview-scope";
+ import {registerPrivateShaftQueryWitness} from "./cartography/m02-query-refresh-optin.local";
+ import {createMiniFrameMeter} from "./cartography/m02-mini-frame-meter.local";
++import {createFullWorldPerf} from "./cartography/m02-full-world-perf.local";
+ import { exteriors, trialSettings, trialStart } from "./cartography/active";
+ import { stationById, stations } from "./cartography/stations";
+ import { mineHint } from "./cartography/galleries";
+@@ -148,13 +149,14 @@
+   const [assets] = await Promise.all([manager.load(renderer), initPhysics()]);
+   await loadingPacks;
+   const phys = new Physics();
+-  const frameMeter=import.meta.env.VITE_WS_M02_MINI_FRAME_METER==="1"?createMiniFrameMeter(phys.world,renderer,androidPreviewScope!):null;
++  const frameMeter=import.meta.env.VITE_WS_PRIVATE_FULL_PERF==="1"?createFullWorldPerf(phys.world,renderer):import.meta.env.VITE_WS_M02_MINI_FRAME_METER==="1"?createMiniFrameMeter(phys.world,renderer,androidPreviewScope!):null;
+   if(import.meta.env.VITE_WS_PRIVATE_SHAFT_QUERY_WITNESS==="1"&&androidPreviewScope==="shaft"&&import.meta.env.VITE_WS_M02_SHAFT_PIN)
+     registerPrivateShaftQueryWitness(phys.world,frameMeter?phys.world.step:null,canvas);
+   const sky = atmosphere(scene);
+   sky.quality(quality);
+   const grade = new Grade();
+   renderer.info.autoReset = false;
++  if(import.meta.env.VITE_WS_PRIVATE_RENDER_OWNER_AUDIT==="1") (await import("./cartography/m02-render-owner-audit.local")).installRenderOwnerAudit(renderer,scene,camera,canvas);
+   const terrainQuality = terrain(scene);
+   terrainQuality(quality);
+   beginLandmarks();
+@@ -1156,6 +1158,7 @@
+     canWrite = packs.writable;
+     save();
+     el("loading")?.remove();
++    if(import.meta.env.VITE_WS_PRIVATE_FORGE_COLD_COHORT==="1") (await import("./cartography/m02-forge-cold-cohort.local")).armColdForge(phys,canvas);
+     document.body.dataset.ready = "1";
+     if (startNotice) toast(startNotice);
+     if (import.meta.env.PROD && !android && "serviceWorker" in navigator) {
+@@ -1177,7 +1180,7 @@
+     // Rotation still gets a real frame; no elapsed-time catch-up on return.
+     if (!starting && !resizing && dialog.open && dialog.classList.contains("atlas-dialog")) {
+       last=now;
+-      if(import.meta.env.VITE_WS_M02_MINI_FRAME_METER==="1")frameMeter!.reset();
++      if(import.meta.env.VITE_WS_M02_MINI_FRAME_METER==="1"||import.meta.env.VITE_WS_PRIVATE_FULL_PERF==="1")frameMeter!.reset();
+       requestAnimationFrame(animate);
+       return;
+     }
+@@ -1188,7 +1191,7 @@
+     let dt = clamp((now - last) / 1000, 0, 0.1);
+     ms = now - last;
+     last = now;
+-    if(import.meta.env.VITE_WS_M02_MINI_FRAME_METER==="1"){frameMeter!.begin(now);frameMeter!.simBegin();}
++    if(import.meta.env.VITE_WS_M02_MINI_FRAME_METER==="1"||import.meta.env.VITE_WS_PRIVATE_FULL_PERF==="1"){frameMeter!.begin(now);frameMeter!.simBegin();}
+     renderer.info.reset();
+     t += dt;
+     const paused = dialog.open;
+@@ -1196,12 +1199,12 @@
+       if (input("flow").checked) hour = (hour + dt / 60) % 24;
+       acc += dt;
+       while (acc >= step) {
+-        if(import.meta.env.VITE_WS_M02_MINI_FRAME_METER==="1")frameMeter!.fixed();
++        if(import.meta.env.VITE_WS_M02_MINI_FRAME_METER==="1"||import.meta.env.VITE_WS_PRIVATE_FULL_PERF==="1")frameMeter!.fixed();
+         simulate(step);
+         acc -= step;
+       }
+     }
+-    if(import.meta.env.VITE_WS_M02_MINI_FRAME_METER==="1")frameMeter!.simEnd();
++    if(import.meta.env.VITE_WS_M02_MINI_FRAME_METER==="1"||import.meta.env.VITE_WS_PRIVATE_FULL_PERF==="1")frameMeter!.simEnd();
+     let region = area(p.x, p.z, p.y),
+       weather = select("weather").selectedIndex;
+     const velocity = game.v,
+@@ -1417,7 +1420,7 @@
+         : "按住 Shift 潜过石幕 · 按住「升」上浮";
+     inter.hidden = !!androidPreviewScope || !near && !diveHint;
+     el("perf").hidden = !input("meter").checked;
+-    if(import.meta.env.VITE_WS_M02_MINI_FRAME_METER==="1")frameMeter!.renderBegin();
++    if(import.meta.env.VITE_WS_M02_MINI_FRAME_METER==="1"||import.meta.env.VITE_WS_PRIVATE_FULL_PERF==="1")frameMeter!.renderBegin();
+     sky.reflect(
+       renderer,
+       camera,
+@@ -1431,7 +1434,7 @@
+         renderer,
+         input("blur").checked && (game.fly || game.burst > 0) ? 0.021 : 0,
+       );
+-    if(import.meta.env.VITE_WS_M02_MINI_FRAME_METER==="1")frameMeter!.end(now);
++    if(import.meta.env.VITE_WS_M02_MINI_FRAME_METER==="1"||import.meta.env.VITE_WS_PRIVATE_FULL_PERF==="1")frameMeter!.end(now);
+     if (starting) {
+       starting = false;
+       void finish().catch(fail);
+@@ -1468,6 +1471,7 @@
+     }
+     requestAnimationFrame(animate);
+   }
++  if(import.meta.env.VITE_WS_PRIVATE_FORGE_COLD_COHORT==="1") (await import("./cartography/m02-forge-cold-cohort.local")).armColdForge(phys,canvas);
+   requestAnimationFrame(animate);
+   if (import.meta.env.DEV)
+     Object.assign(window, {
