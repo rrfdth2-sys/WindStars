@@ -1,0 +1,73 @@
+--- review/source-c03-region-r7-attribution/src/cartography/m02-transfer-native-fixture.ts	2026-12-24 02:41:01.648823570 +0900
++++ review/source-c03-region-r8-yard-occupancy/src/cartography/m02-transfer-native-fixture.ts	2026-12-24 08:22:19.207250091 +0900
+@@ -178,13 +178,57 @@
+    travel[role]={role,group:bodies,c:colls,shell:shells,position:f.position,facing,stationary:true};
+    return travel[role];
+  }
++ // Scoped, opt-in broad rejection for the original closed-receiver yard.
++ // Each broad box encloses every original fine OBB vertex of its arm,
++ // plus 50mm (conservative float32 tolerance at |coordinate| < 2048m).
++ // A positive or invalid envelope still uses the original ordered fine
++ // native queries. Never cache a hit or infer occupancy from service state.
++ const occupMode=import.meta.env.VITE_WS_PRIVATE_YARD_OCCUPANCY_BROAD;
++ const occupScoped=closedOriginalShaftReceiverTrial&&externalTerrain&&r.id==="m02.ridge-tide.exchange"&&(occupMode==="1"||occupMode==="audit");
++ const occupStats={calls:0,broadTests:0,broadRejects:0,fineTests:0,shadowRejects:0,shadowPositive:0};
++ const occupFilter=(c:R.Collider)=>physical.get(c.handle)?.group==="vehicle";
++ type ArmBound={p:T.Vector3;shape:R.Cuboid;rot:T.Quaternion};
++ const armBounds=new Map<Key,(ArmBound|null)[]>();
++ if(occupScoped)for(const id of keys){
++   const q=modes[id],bounds:(ArmBound|null)[]=[];
++   for(const [l,o] of [[q.old,q.at],[q.branch,0]] as const){
++     const lo=new V(Infinity,Infinity,Infinity),hi=new V(-Infinity,-Infinity,-Infinity);
++     let ok=true;
++     for(let s=0;s<5.01;s+=.22){
++       const f=railFrame(l.at(o+s)),p=f.p.clone().addScaledVector(f.u,.70);
++       if(!p.toArray().every(v=>Number.isFinite(v)&&Math.abs(v)<2048)||!Number.isFinite(f.q.lengthSq())||Math.abs(f.q.lengthSq()-1)>1e-8){ok=false;break;}
++       for(const x of [-.23,.23])for(const y of [-.9,.9])for(const z of [-1.38,1.38]){
++         const v=new V(x,y,z).applyQuaternion(f.q).add(p);lo.min(v);hi.max(v);
++       }
++     }
++     const p=lo.clone().lerp(hi,.5),h=hi.clone().sub(lo).multiplyScalar(.5).addScalar(.05);
++     bounds.push(ok&&h.toArray().every(v=>Number.isFinite(v)&&v>0)?{p,shape:new R.Cuboid(h.x,h.y,h.z),rot:new Q()}:null);
++   }
++   armBounds.set(id,bounds);
++ }
+  const occupied=(id:Key)=>{
+-   const q=modes[id],found=new Set<R.Collider>();
+-   for(const [l,o] of [[q.old,q.at],[q.branch,0]] as const)for(let s=0;s<5.01;s+=.22){
+-      const f=railFrame(l.at(o+s));
+-      const seen=world.intersectionWithShape(f.p.clone().addScaledVector(f.u,.70),f.q,new R.Cuboid(.23,.9,1.38),
+-       undefined,undefined,undefined,undefined,c=>physical.get(c.handle)?.group==="vehicle");
+-      if(seen)found.add(seen);
++   const q=modes[id],found=new Set<R.Collider>();let arm=0;
++   if(occupScoped)occupStats.calls++;
++   for(const [l,o] of [[q.old,q.at],[q.branch,0]] as const){
++     const bound=armBounds.get(id)?.[arm++];
++     let rejected=false;
++     if(bound){
++       occupStats.broadTests++;
++       rejected=!world.intersectionWithShape(bound.p,bound.rot,bound.shape,undefined,undefined,undefined,undefined,occupFilter);
++       if(rejected){occupStats.broadRejects++;if(occupMode==="1")continue;}
++     }
++     let any=false;
++     for(let s=0;s<5.01;s+=.22){
++       const f=railFrame(l.at(o+s));
++       const seen=world.intersectionWithShape(f.p.clone().addScaledVector(f.u,.70),f.q,new R.Cuboid(.23,.9,1.38),
++         undefined,undefined,undefined,undefined,occupFilter);
++       if(occupScoped)occupStats.fineTests++;
++       if(seen){any=true;found.add(seen);}
++     }
++     if(occupMode==="audit"&&bound){
++       if(rejected){check(!any,"broad negative disagrees with original native occupancy");occupStats.shadowRejects++;}
++       else if(any)occupStats.shadowPositive++;
++     }
+    }
+    return [...found];
+  };
+@@ -537,5 +581,5 @@
+  }
+  return {group,ground,soil,physical,points,receiverBuffer,occupiedPassengerEastRoundTripTrial,initial,travel,feedback,fixed,prepareFixed,request,head,passengerVisual,...(import.meta.env.VITE_WS_PRIVATE_YARD_PRESENTATION==="1"?{mineVisual}:{}),openBoarding,closeBoarding,mineCabinFooting,mineBenchReadback,setMineDockSeal,coachCabinFooting,coachBenchReadback,setCoachDockSeal,sealedMineRider,sealedCoachRider,setSealedMineBodyKinematic,setSealedCoachBodyKinematic,
+    get openBoardingRole(){return board?.role??null},
+-   get tick(){return tick},get outer(){return outer}};
++   get tick(){return tick},get outer(){return outer},...(occupScoped?{occupancyBroadReadOnly:()=>({...occupStats})}:{})};
+ }
