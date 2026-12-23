@@ -65,6 +65,7 @@ export class Adventure {
   glide = false;
   swim = false;
   climb = false;
+  private spentGrip = false;
   action = "idle";
   left = 0;
   anim = "idle";
@@ -82,6 +83,7 @@ export class Adventure {
   }
   resetFootActions(){
     this.cancelSword();
+    this.spentGrip = false;
     this.left=this.strike=this.burst=0;
     this.feedback="";
     this.motion=new MotionSample(this.yaw);
@@ -197,6 +199,7 @@ export class Adventure {
     this.wingPlunge = false;
     this.queue = [];
     this.air = this.glide = this.fly = this.climb = this.swim = false;
+    this.spentGrip = false;
     this.energy = 1;
     this.wing = 1;
   }
@@ -884,18 +887,31 @@ export class Adventure {
     const surface = this.motion;
     const normal = this.phys.wall ? this.phys.wallNormal : surface.wallNormal;
     const into = -dir.dot(normal);
+    // Spend the last three percent only to complete a measured step onto
+    // the rim. A low-energy final plant is still resolved by the capsule.
+    const reserve = !climbing ? .09 : surface.ledge - p.y <= .3 ? 0 : .03;
+    // Exhaustion ends this attempt. Regenerating a little energy in free
+    // fall must not repeatedly catch the player on the same held input.
+    if (climbing && this.energy <= reserve && surface.ledge - p.y > .12 &&
+        this.left <= 0 && !this.swim && !this.fly && !this.glide) {
+      this.spentGrip = true;
+      this.toast("攀爬体力耗尽 · 落地后松开方向再试");
+    }
+    if (this.spentGrip && (this.swim || this.fly || this.glide || this.phys.support ||
+        (this.phys.grounded && dir.dot(surface.wallNormal) > -.2)))
+      this.spentGrip = false;
     // The lower hemisphere rolls over a lip before the capsule's feet clear
     // it. Keep the last handhold only across that measured, short arc.
     const rolling = climbing && !this.phys.wall && surface.ledge - p.y < .46 &&
       p.y < surface.ledge && v.y > 0 &&
       p.dot(normal) - surface.wallPoint.dot(normal) < .33 &&
       Math.abs((this.phys.wallTop(p,normal) ?? Infinity) - surface.ledge) < .08;
-    const seeking = (this.phys.wall || rolling) && !this.phys.support &&
+    const seeking = (this.phys.wall || rolling) && !this.phys.support && !this.spentGrip &&
       into > (climbing ? .26 : .42) &&
       !this.fly && !this.swim && !this.glide && !this.lift &&
       !drive && !aerial && this.burst <= 0 && this.hold < 0 &&
       !(this.left > 0 && !/^(start|turn|brake|land)$/.test(this.action)) &&
-      this.energy > (climbing ? .03 : .09) && (climbing || v.y < 2);
+      this.energy > reserve && (climbing || v.y < 2);
     surface.stowing = seeking;
     this.climb = seeking && !surface.draw;
     if (this.climb) {
@@ -914,7 +930,7 @@ export class Adventure {
     } else if (climbing && !this.fly && !this.swim && !this.glide &&
                this.left <= 0 && surface.ledge - p.y > .12) {
       v.y = Math.min(0, v.y);
-      if (dir.lengthSq() < .01) {
+      if (dir.lengthSq() < .01 || this.spentGrip) {
         // Unweight the hands before the drop. The same capsule clips the
         // short push-off in a narrow space, with no vertical boost.
         v.x = surface.wallNormal.x * .88;
@@ -1001,6 +1017,12 @@ export class Adventure {
         );
       v.x += (dir.x * speed - v.x) * u;
       v.z += (dir.z * speed - v.z) * u;
+      if (this.spentGrip && this.air) {
+        // Keep the outward release and sideways control. Only remove
+        // fresh acceleration back into the face that just lost its hold.
+        const inward = Math.min(0, dir.dot(surface.wallNormal));
+        v.addScaledVector(surface.wallNormal, -inward * speed * u);
+      }
       if (foot && this.phys.wall && into > 0 && into <= .42 && stride > .55 &&
           !(this.left > 0 && swordAction.test(this.action))) {
         // On a curved wall above sloping ground the two contact normals

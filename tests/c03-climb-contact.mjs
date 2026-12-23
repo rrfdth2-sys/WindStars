@@ -200,6 +200,53 @@ await withBrowser(async (page) => {
     g.energy = 0.031;
     step(15);
     const spent = { climb: g.climb, vy: g.v.y };
+    // Use the full stamina bar on an uninterrupted high face. In the old
+    // loop regeneration caught the climber again after ~26 falling ticks.
+    const endurance = [];
+    for (const [height, fast] of [
+      [20, false],
+      [20, true],
+      [24, false],
+      [24, true],
+    ]) {
+      set(height, 0, 3.35);
+      let peak = 0,
+        detach = -1,
+        grounded = -1,
+        regrabs = 0;
+      let warnings = 0;
+      const toast = g.toast;
+      g.toast = (message) => {
+        if (message.includes("体力耗尽")) warnings++;
+      };
+      for (let i = 0; i < 1020; i++) {
+        const held = g.climb;
+        step(1, inward, fast);
+        peak = Math.max(peak, g.p.y - floor);
+        if (held && !g.climb && detach < 0) detach = i;
+        if (detach >= 0 && g.climb && !held) regrabs++;
+        if (detach >= 0 && phys.grounded && grounded < 0) grounded = i;
+        if (grounded >= 0 && i - grounded >= 45) break;
+      }
+      const landedAt = g.p.y - floor;
+      const stable = phys.grounded && !g.climb;
+      step(54, zero);
+      step(20);
+      const restart = g.climb;
+      g.toast = toast;
+      endurance.push({
+        height,
+        fast,
+        peak,
+        detach,
+        grounded,
+        regrabs,
+        warnings,
+        landedAt,
+        stable,
+        restart,
+      });
+    }
     set();
     step(98);
     for (const code of ["down", "up", "Q", "E"]) g.press(code);
@@ -260,6 +307,7 @@ await withBrowser(async (page) => {
     }
     phys.world.free();
     return {
+      endurance,
       cues,
       glance,
       matrix,
@@ -313,6 +361,18 @@ await withBrowser(async (page) => {
   for (const [k, v] of Object.entries(cases)) console.log(k, JSON.stringify(v));
   if (process.env.REFERENCE) return;
   assert.equal(bad.length, 0);
+  for (const r of cases.endurance) {
+    assert(r.stable && r.regrabs === 0 && r.detach > 0);
+    if (r.fast && r.height === 20) {
+      // The final foothold is already on the rounded lip when the
+      // reserve is reached. Finish the vault without a false warning.
+      assert(Math.abs(r.landedAt - 20) < 0.03 && r.warnings === 0);
+      continue;
+    }
+    assert(r.peak > (r.fast ? 19 : 12) && r.peak < r.height);
+    assert(r.grounded > r.detach && r.grounded - r.detach < 130);
+    assert(Math.abs(r.landedAt) < 0.03 && r.warnings === 1 && r.restart);
+  }
   for (const seq of cases.cues) {
     assert.equal(seq.filter(([cue]) => cue === "grip").length, 8);
     assert.equal(seq.filter(([cue]) => cue === "boot").length, 1);

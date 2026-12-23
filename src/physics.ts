@@ -60,6 +60,18 @@ export class Physics {
     this.lipRay.y += 1.98;
     return this.swordFloor(this.lipRay, 2, this.lipNormal);
   }
+  // A contact on the vertical side of the capsule can slide down to
+  // its lower tangent (0.30 m), even on a tall, continuous face. Only
+  // retain an existing hold if this exact collider still extends above
+  // the step threshold, within reach and with a matching face normal.
+  private continuesAboveStep(p: T.Vector3, collider: R.Collider, normal: R.Vector) {
+    this.lipRay.copy(p);
+    this.lipRay.y += .34;
+    this.lipNormal.set(-normal.x, 0, -normal.z).normalize();
+    const reach = this.capsule.radius() + this.controller.offset() + .015;
+    const hit = collider.castRayAndGetNormal(new R.Ray(this.lipRay, this.lipNormal), reach, true);
+    return !!hit && hit.timeOfImpact > 0 && this.lipNormal.dot(hit.normal) < -.94;
+  }
   // The B door, G gate and F railing use the same DEV wall classification.
   declare readonly nonClimbableDoors: WeakSet<R.Collider>;
   constructor() {
@@ -352,7 +364,9 @@ export class Physics {
       let hit = k.computedCollision(i);
       if(support && hit?.collider?.handle!==support.handle)support=undefined;
       // A low stair riser is a walking contact, not a climbable wall.
-      if (hit && Math.abs(hit.normal1.y) < 0.56 && hit.witness1.y > p.y + 0.32 &&
+      if (hit && Math.abs(hit.normal1.y) < 0.56 &&
+          (hit.witness1.y > p.y + .32 ||
+           (climbing && hit.collider && this.continuesAboveStep(p, hit.collider, hit.normal1))) &&
           !((import.meta.env.DEV || __WS_PRIVATE_CREEK__) && hit.collider && this.barriers?.has(hit.collider))) {
         const body = hit.collider?.parent();
         if (body && !body.isFixed()) continue;
