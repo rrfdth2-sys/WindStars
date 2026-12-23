@@ -752,3 +752,7 @@ or an Android benchmark. Old-map B24 geometry and storage untouched.
 - 接续 6da56e7。跑近墙时先缩步伸手，跳近墙时交叉提膝，蹬开时保留短暂的松手过渡。翻越先抬腕、提靴再过边沿。抓握和踩台沿的轻响复用原脚步音轨，按真实爬升触发。复测入口为 npm run test:c03-climb。
 - [上排 R21、下排 R22](checks/c03-liyue-r22/comparison.jpg)。同一五米测试墙，以胶囊高度配准。按主权重分组逐顶点检查，普通跑近时手部和靴部最深穿入量由 [30.0 和 21.6 厘米](checks/c03-liyue-r22/logs/baseline.txt) 降至 [未检出](checks/c03-liyue-r22/logs/straight.txt)。仅代表该组合，不外推到所有障碍。
 - 首跑地下河在风车斜坡擦碰圆柱时卡住。沿接触切线修正速度方向，仍由同一个胶囊求解。原往返路线已通过。另验 [120 组攀爬、5 组斜擦、顶棚静音和试炼入口](checks/c03-liyue-r22/logs/matrix-final.txt)。恢复位置为 src/animation/climb.ts、src/game.ts、src/physics.ts。多帧率复核、完整回归、录像和独立包另记，未验安卓真机。
+
+### R22 独立测试包与测量结果
+- 源码 acdf36e，资源 8f7b9a47ab4b1d26，独立包 art.windstars.court.r22。APK 与 Web 包已推 [b9aa066](https://github.com/rrfdth2-sys/WindStars/tree/b9aa066daa2e44bd40c11fcb909cf54bea9c58d5)，回下载与构建结果一致。正式版、签名与存档均未替换。
+- [动作、控制、碰撞与复测入口](checks/c03-liyue-r22/README.md)。16 组蒙皮采样、既有跨阶、战斗、训练盘、飞行游泳与存档测试通过。APK 的离线首帧、点按命中、归位、突进已通过 Chromium 模拟。待补包内登顶、手柄、录像与 Android 真机。S2-X 原路线、交通已通，最后的内容包桥上重载超过并发软件绘制下的 60 秒导航时限，须单独重跑。
