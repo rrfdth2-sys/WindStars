@@ -1,0 +1,68 @@
+{
+  "status": "PASS_ISOLATED_PUBLIC_SOURCE_REPLAY",
+  "commit": "97bc2d24f1ce4222a7335f5d73da82327e047330",
+  "tree": "cb0d0ea634fb71d62d997f3c577d0af72705e069",
+  "scope": "Windows, isolated Git blob subset. All src, selected studio and support files. No full checkout. Rerun from 97bc2d2 with these inputs. No browser, train service, live saves or device.",
+  "verifiedGitBlobs": 390,
+  "sourceFiles": 240,
+  "studioFiles": 138,
+  "manifestRule": "Sorted relative POSIX paths. SHA256 over UTF8 lines formed as Git blob SHA1, two spaces, path, LF. All src/ and studio/forge/, all nested folders under studio/examples/, plus files listed below.",
+  "additionalFiles": [
+    "checks/v01-f/e/layout.json",
+    "checks/v01-f/lots/garden-layout.json",
+    "index.html",
+    "package-lock.json",
+    "package.json",
+    "studio/asset-panel.ts",
+    "studio/e09-preview.ts",
+    "studio/examples/creekwind-layout.json",
+    "studio/examples/g04-host-recipes.json",
+    "studio/examples/jade-valley.json",
+    "studio/examples/s6-echo-recipe.json",
+    "studio/examples/s6b-A-recipe.json",
+    "studio/examples/s6b-B-recipe.json",
+    "studio/examples/s6b-C-recipe.json",
+    "studio/examples/s6b-D-recipe.json",
+    "studio/examples/s6b-continuous-lookout.json",
+    "studio/examples/s6b-echo-recipe.json",
+    "studio/examples/s6b-underground-review-recipe.json",
+    "studio/examples/s6b-west-recipe.json",
+    "studio/examples/s6b-west-rim-recipe.json",
+    "tests/m03-creekwind-fork-native.local.mjs",
+    "tests/m03-creekwind-host.local.mjs",
+    "tools/m02-shaft-pin.mjs",
+    "tools/m02-unified-web.mjs",
+    "tools/m02-world-preview.mjs",
+    "tsconfig.json",
+    "vite.m02-world.config.ts"
+  ],
+  "manifestSHA256": "e78a53004274426a726fde8d63966382f89fb732f8158bfd7ce446c9d5291b96",
+  "versions": {
+    "node": "v24.14.0",
+    "typescript": "5.9.3",
+    "three": "180",
+    "rapier": "0.17.3"
+  },
+  "typecheck": {
+    "command": "node <dependencies>/typescript/bin/tsc --noEmit --incremental false",
+    "exit": 0
+  },
+  "native": {
+    "command": "node tests/m03-creekwind-fork-native.local.mjs <fixed-inputs> <new-receipt.json>",
+    "exit": 0,
+    "receipt": "native.public.json",
+    "receiptSHA256": "cfa514f9765b32154e782400d1ace9a3d63f7bce3cfe8725036b043621f881eb",
+    "ticksPerArm": 2858,
+    "metersPerArm": 72.29835053325125,
+    "airTicksPerArm": [
+      118,
+      119,
+      2724
+    ],
+    "maxAirHeightM": 0.015115786790847352,
+    "trajectorySHA256": "db7d7e7bb88b4ae415b2848b337fccf64fa060acf462b279ee11170f7e0b5722",
+    "warning": "Rapier initialization uses deprecated parameters."
+  },
+  "browser": "NOT RUN",
+  "android": "NOT RUN"
+}
