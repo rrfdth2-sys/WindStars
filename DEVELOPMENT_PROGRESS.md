@@ -747,3 +747,8 @@ or an Android benchmark. Old-map B24 geometry and storage untouched.
 ## C03 璃月 R22 · 凌云壁和角色攀爬
 - 接续 ec19992。独立演武场点「攀爬」或按 C，推向墙上攀、斜推侧移、按住速攀、松手脱离、点跳跃蹬墙。只在角色真实接触固定墙面时上攀，台沿用既有 Rapier 场景复核。原版 5 米墙中途反复切回腾空，[106 个接触步只播 12 步攀爬](checks/c03-liyue-r22/logs/before.txt)。现在连续上攀，按实际高度交替伸手、蹬腿、撑台、送脚、接回地面。保留原骨骼、动作混合、控制器、交通和存档。
 - [120 组高度、方向、速度测试](checks/c03-liyue-r22/logs/matrix2.txt)全部抵达台面，另验顶棚、门禁、侧边脱手、疲劳、归鞘、重置及原台阶、矮墙、训练盘。[844×390 Chromium 触屏模拟](checks/c03-liyue-r22/logs/touch2.txt)持杆转镜头、上墙、登顶、拒绝挥剑、松手下落、键盘蹬墙及归位通过。下一步复查接触前几帧的手脚穿墙和不同帧率。Android 真机与正式版未验。
+
+### R22 抓墙、翻越与斜向通行
+- 接续 6da56e7。跑近墙时先缩步伸手，跳近墙时交叉提膝，蹬开时保留短暂的松手过渡。翻越先抬腕、提靴再过边沿。抓握和踩台沿的轻响复用原脚步音轨，按真实爬升触发。复测入口为 npm run test:c03-climb。
+- [上排 R21、下排 R22](checks/c03-liyue-r22/comparison.jpg)。同一五米测试墙，以胶囊高度配准。按主权重分组逐顶点检查，普通跑近时手部和靴部最深穿入量由 [30.0 和 21.6 厘米](checks/c03-liyue-r22/logs/baseline.txt) 降至 [未检出](checks/c03-liyue-r22/logs/straight.txt)。仅代表该组合，不外推到所有障碍。
+- 首跑地下河在风车斜坡擦碰圆柱时卡住。沿接触切线修正速度方向，仍由同一个胶囊求解。原往返路线已通过。另验 [120 组攀爬、5 组斜擦、顶棚静音和试炼入口](checks/c03-liyue-r22/logs/matrix-final.txt)。恢复位置为 src/animation/climb.ts、src/game.ts、src/physics.ts。多帧率复核、完整回归、录像和独立包另记，未验安卓真机。

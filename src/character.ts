@@ -550,7 +550,7 @@ export class Character {
       for (const joint of this.fingers)
         joint.quaternion.setFromAxisAngle(graspAxis, -0.77 * open);
     }
-    this.wall.apply(this.pose,this.root,sample,action === "climb");
+    this.wall.apply(this.pose, this.root, sample, action, phys, landed);
     this.fitKnees();
     this.mount.apply(this.pose, sample, phys,this.powerGrip);
     if(dive.planted){

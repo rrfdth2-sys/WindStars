@@ -50,7 +50,7 @@ export function ascentInlay(deck: Group, x: number, z: number) {
       line(gold, 3, 0, y, 35, y);
     }
     for (let i = 0; i < 4; i++) {
-      const y = 325 - i * climbSpan * 100 + side * climbSpan * 50;
+      const y = 325 - i * climbSpan * 100 + (1 - side) * climbSpan * 50;
       line("#183952", 7, 184, y + 11, 216, y + 11, 225, y + 2, 242, y + 2);
       line(gold, 3, 184, y + 9, 216, y + 9, 225, y, 242, y);
       line(pale, 2, 197, y + 3, 206, y - 6, 212, y, 231, y - 19);

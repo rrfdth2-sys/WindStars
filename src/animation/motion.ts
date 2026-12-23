@@ -35,18 +35,28 @@ export class MotionSample {
   private releaseTime = 0;
   // Called after collision resolution. A change of clip, dropped render
   // frame or a ceiling cannot advance the hands by itself.
-  observeWall(dt: number, p: Vector3, action: string, delta: Vector3) {
+  observeWall(dt: number, p: Vector3, action: string, delta: Vector3): "grip" | "boot" | undefined {
     if (action === "climb") {
       if (this.lastAction !== "climb") {
         this.climbRise = this.climbSide = this.crest = 0;
         this.releasing = false;
       }
+      const oldRise = this.climbRise;
       this.climbRise += delta.y;
       this.climbPhase = MathUtils.euclideanModulo(this.climbRise / climbSpan, 1);
       this.climbSide += this.wallNormal.z * delta.x - this.wallNormal.x * delta.z;
       this.wallY = p.y;
       this.climbWeight = Math.min(1, this.climbWeight + dt / .115);
       this.crest = MathUtils.smoothstep(p.y - this.ledge, -1.22, -.1);
+      // Contacts are driven by accepted ascent, not elapsed clip time.
+      // A ceiling, sideways slide or dropped render cannot repeat them.
+      const gap = this.ledge - p.y;
+      if (delta.y > .001) {
+        if (gap <= .2 && gap + delta.y > .2) return "boot";
+        if ((this.lastAction !== "climb" && gap > .85) || (gap > 1.63 &&
+          Math.floor(this.climbRise*2/climbSpan) > Math.floor(oldRise*2/climbSpan)))
+          return "grip";
+      }
       return;
     }
     if (!this.climbWeight) return;
@@ -59,7 +69,9 @@ export class MotionSample {
       this.crest = this.ledge - p.y < .12 && delta.dot(this.wallNormal) < -.001 ? 1 : 0;
     }
     this.releaseTime += dt;
-    const free = /^(air|fall|walk|run|sprint|idle|start|turn|brake|land|hard)$/.test(action);
+    // A kick is still leaving the last foothold. Keep its short release
+    // blend so that the grounded jump's preload cannot fold into the wall.
+    const free = /^(jump|air|fall|walk|run|sprint|idle|start|turn|brake|land|hard)$/.test(action);
     this.climbWeight = free ? this.releaseWeight *
       (1-MathUtils.smoothstep(this.releaseTime,0,this.crest ? .31 : .14)) : 0;
     if (!this.climbWeight) this.crest = 0;

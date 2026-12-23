@@ -8,6 +8,7 @@ import {
 } from "three";
 import { climbSpan, type MotionSample } from "./motion";
 import { ease, sides, type Pose } from "./pose";
+import type { Physics } from "../physics";
 const { lerp, clamp, euclideanModulo: mod } = MathUtils;
 const { sin, cos, PI } = Math;
 const X = new V(1, 0, 0);
@@ -40,13 +41,21 @@ export class ClimbPose {
   private lastRise = 0;
   private soles = [new V(), new V()];
   private shoes = [new Quaternion(), new Quaternion()];
+  private ahead = new V();
+  private approach = 0;
+  private catching = 0;
 
   // A planted hand/boot descends in capsule space at exactly the observed
   // ascent. On release lift it clear, reach past the hold, then load it.
   private stride(id: number, t: number, side: number) {
-    if (t < this.prev[id] || t >= plant) this.anchors[id] = side;
+    if (t < this.prev[id]) this.anchors[id] = side;
     this.prev[id] = t;
-    return clamp(this.anchors[id] - side, -0.095, 0.095);
+    // Keep lateral purchase as the fingers peel off, then move the limb
+    // across during recovery. Resetting at release causes a visible snap.
+    return (
+      clamp(this.anchors[id] - side, -0.095, 0.095) *
+      (1 - ease((t - plant) / 0.225))
+    );
   }
   private basis(axis: V, pole: V, q: Quaternion) {
     const x = this.axis.copy(axis).normalize();
@@ -135,18 +144,56 @@ export class ClimbPose {
     this.q.copy(this.arm).multiply(this.fore).invert().multiply(this.grip);
     r.orient(ankle.name, w, this.q);
   }
-  apply(r: Pose, root: Group, m: MotionSample, climbing: boolean) {
-    if (!m.climbWeight) return;
-    const w = ease(m.climbWeight);
-    const n = m.wallNormal;
+  apply(
+    r: Pose,
+    root: Group,
+    m: MotionSample,
+    action: string,
+    phys: Physics,
+    grounded: boolean,
+  ) {
+    const climbing = action === "climb";
+    const preparing = !m.climbWeight;
+    let n = m.wallNormal;
+    let dist = root.position.dot(n) - m.wallPoint.dot(n);
+    if (preparing) {
+      this.approach = 0;
+      const aerial = !grounded && /^(jump|air|fall)$/.test(action);
+      if (
+        m.draw ||
+        phys.support ||
+        (!aerial && !(grounded && /^(start|walk|run|sprint)$/.test(action)))
+      )
+        return;
+      const yaw = root.rotation.y;
+      const gap = phys.approachWall(
+        root.position,
+        this.dir.set(-sin(yaw), 0, -cos(yaw)),
+        this.ahead,
+      );
+      if (
+        gap === undefined ||
+        (aerial && !phys.wall && phys.relative.dot(this.ahead) >= -0.0003)
+      )
+        return;
+      this.approach = ease((1.04 - gap) / 0.593);
+      if (!this.approach) return;
+      this.catching = aerial ? (action === "jump" ? ease(m.age / 0.14) : 1) : 0;
+      dist = gap;
+      n = this.ahead;
+    }
+    const contact = climbing ? 1 - ease(m.climbWeight) : preparing ? 1 : 0;
+    const loadIn = this.approach * contact;
+    const w = loadIn + ease(m.climbWeight);
     this.wall.setFromAxisAngle(UP, Math.atan2(n.x, n.z) - root.rotation.y);
-    const dist = root.position.dot(n) - m.wallPoint.dot(n);
-    const rise = m.climbRise + (climbing ? root.position.y - m.wallY : 0);
+    const rise = preparing
+      ? 0
+      : m.climbRise + (climbing ? root.position.y - m.wallY : 0);
     if (rise < this.lastRise - 0.001) this.prev.fill(1);
     this.lastRise = rise;
     const phase = rise / climbSpan;
     const beat = TAU * phase;
-    const gap = Math.min(3, m.ledge - root.position.y);
+    const gap = preparing ? 3 : Math.min(3, m.ledge - root.position.y);
     const fold = ease((1.39 - gap) / 0.91);
     const over = ease((0.77 - gap) / 0.74);
     const transfer = ease((0.83 - gap) / 0.43);
@@ -174,7 +221,7 @@ export class ClimbPose {
       .set(
         0.039 * sway + 0.049 * lead * over,
         0.864 - 0.014 * load - 0.235 * fold - 0.05 * over + 0.17 * transfer,
-        0.159 + 0.012 * load - 0.198 * over,
+        0.159 + 0.012 * load - 0.198 * over - 0.046 * loadIn,
       )
       .applyQuaternion(this.wall);
     center.position.lerp(this.pelvis, w);
@@ -211,21 +258,31 @@ export class ClimbPose {
       const push = ease((t - plant) / (1 - plant));
       const lift = sin(PI * push);
       const pin = this.stride(id, t, m.climbSide);
-      const liftHand = ease(((first ? 1.9 : 1.72) - gap) / 0.32);
-      const sweep = ease(((first ? 0.71 : 0.63) - gap) / 0.48);
+      const liftHand = ease(((first ? 1.93 : 1.78) - gap) / 0.34);
+      const sweep = ease(((first ? 0.755 : 0.705) - gap) / 0.48);
       const handY = 1.68 + climbSpan * (push - t);
-      const reachY = lerp(
-        handY,
-        Math.min(1.675, gap + 0.024 + 0.08 * sin(PI * liftHand)),
-        liftHand,
-      );
-      // The fingers clear the rim before the palm turns down onto it.
-      const hook = liftHand * ease((reachY + 0.02 - gap) / 0.044);
+      // The wrist is offset from the contact patch. Wait until the arm
+      // can reach above the rim before rotating the glove onto the deck.
+      const hook = ease(((first ? 1.62 : 1.48) - gap) / 0.192);
+      const clearance = 0.034 + 0.054 * sin(PI * hook) + 0.044 * (1 - hook);
+      const reachY = lerp(handY, Math.min(1.654, gap + clearance), liftHand);
+      // Release the downhill hand a little earlier during a traverse.
+      // Otherwise a fully flexed wrist folds the fingertips into the face.
+      const stretch = ease(Math.abs(pin) / 0.09);
+      const peel =
+        (0.014 + 0.03 * stretch) *
+        ease((t - 0.515 + 0.06 * stretch) / 0.062) *
+        (1 - ease((t - 0.58) / 0.087));
       this.contact.set(
         s * (0.196 + 0.079 * lift * (1 - liftHand)) + pin,
         reachY,
         -dist +
-          lerp(0.055 + 0.11 * lift + 0.04 * sin(PI * liftHand), -0.029, hook),
+          lerp(
+            0.055 + 0.11 * lift * (1 - liftHand) + peel + 0.025 * liftHand,
+            0.023,
+            hook,
+          ) +
+          0.032 * sin(PI * hook),
       );
       if (sweep) {
         this.contact.lerp(
@@ -236,7 +293,23 @@ export class ClimbPose {
           ),
           sweep,
         );
+        this.contact.y += 0.046 * ease((0.77 - gap) / 0.18) * (1 - sweep);
       }
+      if (loadIn)
+        this.contact.lerp(
+          this.dir.set(
+            s * 0.226,
+            1.32 + s * 0.113 + 0.176 * this.catching,
+            -Math.min(0.266, dist - 0.094 + 0.029 * this.catching),
+          ),
+          loadIn,
+        );
+      // A chest-high rim may be reachable on the very first frame. Keep
+      // the glove upright until both the wrist and fingertips clear it.
+      const handHook = hook * (1 - ease(loadIn * 2));
+      if (loadIn && hook) this.contact.y += 0.09 * hook * sin(PI * loadIn);
+      if (!preparing && !climbing && !landing)
+        this.contact.z += 0.155 * sin(PI * w);
       this.contact.applyQuaternion(this.wall);
       this.palm
         .setFromRotationMatrix(
@@ -249,11 +322,12 @@ export class ClimbPose {
         .premultiply(
           this.q.setFromAxisAngle(
             X,
-            lerp(-0.179 - 0.38 * lift, -PI / 2, hook) - 0.95 * sweep,
+            lerp(-0.179 - 0.38 * lift, -PI / 2, handHook) -
+              0.95 * ease((sweep - 0.22) / 0.7),
           ),
         )
         .premultiply(this.wall);
-      this.reach(r, s, w, hook);
+      this.reach(r, s, w, handHook);
       // Fingers relax in flight and curl over the edge as the other hand
       // takes the load. The grip layer resets them before the next sample.
       const curl = 0.23 * lift * (1 - hook) + 0.24 * hook * (1 - sweep);
@@ -268,7 +342,7 @@ export class ClimbPose {
       const ankleX =
         s * (0.131 + 0.069 * arc) + this.stride(id + 2, u, m.climbSide);
       const ankleY = 0.71 + climbSpan * (recover - u);
-      const ankleZ = -dist + 0.198 + 0.13 * arc;
+      const ankleZ = -dist + 0.185 + 0.14 * arc;
       this.contact.set(ankleX, ankleY, ankleZ);
       const step = ease((1.28 - gap) / 0.51);
       if (first && step) {
@@ -296,11 +370,27 @@ export class ClimbPose {
           reach,
         );
       }
+      if (loadIn) {
+        // Catch a jump with the opposite knee raised and the trailing
+        // foot clear. On foot, settle the front boot before the first pull.
+        const flying = this.catching;
+        this.contact.lerp(
+          this.dir.set(
+            s * (0.113 + 0.036 * flying),
+            0.175 + flying * (s === 1 ? 0.093 : 0.415),
+            s === 1 ? lerp(-0.082, 0.163, flying) : lerp(0.135, -0.097, flying),
+          ),
+          loadIn,
+        );
+        // Carry the toe up before crossing the edge of a low obstacle,
+        // including a vault shorter than the initial pose blend.
+        if (first && gap < 0.48) this.contact.y += 0.104 * sin(PI * loadIn);
+      }
       this.contact.applyQuaternion(this.wall);
       this.grip
         .setFromEuler(
           this.euler.set(
-            0.118 -
+            0.118 * (1 - loadIn) -
               0.38 * arc * (1 - reach) -
               0.118 * over -
               (first ? 0 : 0.58) * over,
@@ -315,9 +405,15 @@ export class ClimbPose {
         // the two bent leg poses cannot blend through the deck.
         this.contact.lerp(this.soles[id], 1 - w);
         this.grip.slerp(this.shoes[id], 1 - w);
-        const top = gap + 0.166;
-        if (this.contact.y < top + 0.065)
-          this.contact.y = Math.max(this.contact.y, top);
+        const forward = this.local.set(0, 0, 1).applyQuaternion(this.grip).y;
+        const up = this.local.set(0, 1, 0).applyQuaternion(this.grip).y;
+        const side = this.local.set(1, 0, 0).applyQuaternion(this.grip).y;
+        const top =
+          gap +
+          0.166 * up +
+          Math.max(0.182 * forward, -0.064 * forward) +
+          0.052 * Math.abs(side);
+        this.contact.y = Math.max(this.contact.y, top + 0.002);
       }
       this.brace(
         r,

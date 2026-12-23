@@ -9,7 +9,21 @@ const frames = process.env.FRAMES;
 await withBrowser(async (page) => {
   await page.goto("/__blank");
   await page.evaluate(
-    async ({ height, angle, width, pitch, draw }) => {
+    async ({
+      height,
+      angle,
+      width,
+      pitch,
+      draw,
+      every,
+      skin,
+      fast,
+      release,
+      alpha,
+      kick,
+      jump,
+      lateral,
+    }) => {
       const T = await import("/node_modules/three/build/three.module.js");
       const { Resources } = await import("/src/assets.ts");
       const { Adventure } = await import("/src/game.ts");
@@ -26,6 +40,37 @@ await withBrowser(async (page) => {
           sun,
         );
       game.courtSkills = true;
+      const mesh = hero.actor.getObjectByName("Liora");
+      const groups = new Map();
+      const vertex = new T.Vector3();
+      if (skin) {
+        const { skinIndex, skinWeight } = mesh.geometry.attributes;
+        for (let i = 0; i < skinIndex.count; i++) {
+          let j = 0;
+          for (let c = 1; c < 4; c++)
+            if (skinWeight.getComponent(i, c) > skinWeight.getComponent(i, j))
+              j = c;
+          const name = mesh.skeleton.bones[skinIndex.getComponent(i, j)].name;
+          const group = /^(hand|palm|thumb|index|middle|ring|little)/.test(name)
+            ? "hands"
+            : /^foot/.test(name)
+              ? "boots"
+              : /^(thigh|calf|flex)/.test(name)
+                ? "legs"
+                : /^(fore|arm)/.test(name)
+                  ? "arms"
+                  : /^(head|chest)/.test(name)
+                    ? "body"
+                    : /^(tail|fin)/.test(name)
+                      ? "tail"
+                      : /^(blade|scabbard)/.test(name)
+                        ? "blade"
+                        : "";
+          if (!group) continue;
+          if (!groups.has(group)) groups.set(group, []);
+          groups.get(group).push(i);
+        }
+      }
       const floor = 160,
         edge = 0;
       const camera = new T.OrthographicCamera(
@@ -83,12 +128,21 @@ await withBrowser(async (page) => {
           if (n === 0) v.setScalar(0);
           if (n === 12) v.set(0, 0, -1);
           if (game.p.z < -1.45) v.setScalar(0);
-          game.tick(v, false, false, 0);
-          hero.root.position.copy(game.p);
+          if (lateral && n === 74) v.set(0.6, 0, -0.8);
+          if (lateral && n === 165) v.set(0, 0, -1);
+          if (jump && n === jump) game.press("jump");
+          if (kick && n === kick) {
+            game.press("jump");
+            v.setScalar(0);
+          }
+          if (release && n === release) v.setScalar(0);
+          game.tick(v, fast, false, 0);
+          if (n % every !== 0) continue;
+          hero.root.position.lerpVectors(game.prev, game.p, alpha);
           hero.root.rotation.y = game.yaw;
           const motion = game.motion;
           hero.update(
-            1 / 60,
+            every / 60,
             game.time,
             game.anim,
             motion.speed,
@@ -96,7 +150,7 @@ await withBrowser(async (page) => {
             !game.air,
             game.traversalAnim,
             motion,
-            1,
+            alpha,
           );
           const p = (bone, x = 0, y = 0, z = 0) => {
             const a = hero.bone(bone).localToWorld(new T.Vector3(x, y, z));
@@ -117,6 +171,25 @@ await withBrowser(async (page) => {
             bend: hero.bone("hand" + s).quaternion.angleTo(new T.Quaternion()),
           }));
           const hit = phys.controller.computedCollision(0);
+          const gaps = {};
+          if (
+            skin &&
+            game.p.z < 1.25 &&
+            (game.p.z > -0.14 || motion.climbWeight > 0)
+          ) {
+            hero.root.updateMatrixWorld(true);
+            for (const [name, list] of groups) {
+              let low = Infinity;
+              for (const i of list) {
+                mesh
+                  .getVertexPosition(i, vertex)
+                  .applyMatrix4(mesh.matrixWorld);
+                const d = Math.max(vertex.z, vertex.y - floor - height);
+                low = Math.min(low, d);
+              }
+              gaps[name] = +low.toFixed(5);
+            }
+          }
           rows.push({
             n,
             y: game.p.y - floor,
@@ -125,6 +198,7 @@ await withBrowser(async (page) => {
             state: hero.poseState,
             anim: game.anim,
             phase: motion.climbPhase,
+            load: motion.climbWeight,
             crest: motion.crest,
             wall: phys.wall,
             energy: game.energy,
@@ -132,6 +206,15 @@ await withBrowser(async (page) => {
             head: p("head"),
             pelvis: p("pelvis"),
             limbs,
+            gaps,
+            tail: p("tailTip"),
+            shaft: p("blade", 0, 1.085),
+            scabbard: p(
+              "scabbard",
+              0,
+              1.085 * Math.cos(1.83),
+              1.085 * Math.sin(1.83),
+            ),
             hit: hit && [
               hit.normal1.z,
               hit.normal1.y,
@@ -145,11 +228,11 @@ await withBrowser(async (page) => {
           const y = game.p.y + 0.87,
             z = game.p.z - 0.11;
           camera.position.set(
-            12 * Math.sin(angle),
+            game.p.x + 12 * Math.sin(angle),
             y + pitch,
             z + 12 * Math.cos(angle),
           );
-          camera.lookAt(0, y, z);
+          camera.lookAt(game.p.x, y, z);
           renderer.render(scene, camera);
           frame = renderer.domElement
             .toDataURL("image/jpeg", 0.97)
@@ -164,6 +247,14 @@ await withBrowser(async (page) => {
       width: Number(process.env.WIDTH || 536),
       pitch: Number(process.env.PITCH || 0.35),
       draw: !!frames,
+      every: Number(process.env.EVERY || 1),
+      alpha: Number(process.env.ALPHA || 1),
+      skin: !!process.env.SKIN,
+      fast: !!process.env.FAST,
+      release: Number(process.env.RELEASE || 0),
+      kick: Number(process.env.KICK || 0),
+      jump: Number(process.env.JUMP || 0),
+      lateral: !!process.env.LATERAL,
     },
   );
   const rows = [];
@@ -213,8 +304,109 @@ await withBrowser(async (page) => {
     "feet",
     grip[14]?.limbs.map((l) => l.toe),
   );
+  if (process.env.SKIN) {
+    const tested = rows.filter((r) => r.gaps.hands != null);
+    for (const name of Object.keys(tested[0].gaps)) {
+      const worst = tested.reduce((a, b) =>
+        a.gaps[name] < b.gaps[name] ? a : b,
+      );
+      console.log(
+        "surface",
+        name,
+        worst.gaps[name],
+        "tick",
+        worst.n,
+        "state",
+        worst.state,
+      );
+      if (!process.env.REFERENCE)
+        assert(
+          worst.gaps[name] >= -0.006,
+          name + " inside wall on frame " + worst.n,
+        );
+    }
+  }
   if (process.env.REFERENCE) return;
-  assert.equal(states.filter((r) => r.state === "climb").length, 1);
-  assert(states.some((r) => r.state === "mantle"));
-  assert(rows.at(-1).z < -1.4);
+  const height = Number(process.env.H || 5);
+  // Count planted contacts only after the catch blend has finished. A
+  // running jump reaches its first handhold well above the ground.
+  const steady = grip.filter((r) => r.load === 1 && r.y < height - 1.96);
+  const dist = (a, b) => Math.hypot(...a.map((v, i) => v - b[i]));
+  const range = (a) => Math.max(...a) - Math.min(...a);
+  assert.equal(
+    rows.filter((r, i) => r.anim === "climb" && rows[i - 1]?.anim !== "climb")
+      .length,
+    1,
+  );
+  const shift = Math.max(...grip.map((r) => dist(r.shaft, r.scabbard)));
+  assert(shift < 0.0001, "blade separated from scabbard " + shift);
+  if (steady.length > 12) {
+    const joints = steady.flatMap((r) => r.limbs);
+    for (const [a, b] of [
+      ["arm", "elbow"],
+      ["elbow", "wrist"],
+      ["hip", "knee"],
+      ["knee", "ankle"],
+    ]) {
+      assert(
+        range(joints.map((l) => dist(l[a], l[b]))) < 0.0001,
+        "stretched " + a,
+      );
+    }
+    const flex = joints.map((l) => l.flex);
+    assert(Math.min(...flex) > -2.5 && Math.max(...flex) < -0.1);
+    assert(Math.max(...joints.map((l) => l.bend)) <= 1.461);
+    const swing = range(steady.map((r) => r.tail[0]));
+    assert(swing > 0.09);
+    // Each plant should stay at the same *world* height while the
+    // capsule climbs. Do not count the handover at either end.
+    for (const key of ["wrist", "ankle"]) {
+      const drift = [];
+      for (const side of [0, 1]) {
+        const phase = (r) =>
+          (r.phase + side * 0.5 + (key === "ankle" ? 0.553 : 0)) % 1;
+        let samples = 0;
+        for (let i = 1; i < steady.length; i++) {
+          const a = steady[i - 1],
+            b = steady[i];
+          if (phase(a) >= 0.08 && phase(b) > phase(a) && phase(b) < 0.48) {
+            samples++;
+            drift.push(Math.abs(a.limbs[side][key][1] - b.limbs[side][key][1]));
+          }
+        }
+        assert(samples > 0, "missing plant " + key + " " + side);
+      }
+      console.log(
+        "vertical drift",
+        key,
+        drift.length,
+        "pairs, max metres",
+        Math.max(...drift),
+      );
+      assert(Math.max(...drift) < 0.001);
+    }
+    console.log(
+      "hinge",
+      Math.min(...flex),
+      Math.max(...flex),
+      "tail span",
+      swing,
+      "sheath error",
+      shift,
+    );
+  }
+  if (process.env.RELEASE || process.env.KICK) {
+    assert(!states.some((r) => r.state === "mantle"));
+    assert(
+      states.some((r) => r.state === "fall") &&
+        rows.at(-1).y < 0.03 &&
+        rows.at(-1).z > 0.35,
+    );
+    if (process.env.KICK)
+      assert(states.some((r) => r.anim === "jump" && r.vy > 5));
+  } else {
+    assert(states.some((r) => r.state === "mantle"));
+    assert(rows.at(-1).z < -1.4 && Math.abs(rows.at(-1).y - height) < 0.03);
+  }
+  console.log("PASS contact, grip, hinge, stowed blade and exit");
 });

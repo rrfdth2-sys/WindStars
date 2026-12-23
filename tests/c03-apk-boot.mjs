@@ -124,6 +124,48 @@ try {
       );
       console.log("PASS packaged touch lunge hit");
     }
+    if (revision >= 22) {
+      const cue = (text) =>
+        page.waitForFunction(
+          (expected) =>
+            document.querySelector("#en")?.textContent.includes(expected),
+          text,
+          { timeout: 180000 },
+        );
+      await page.locator("#climb-trial").tap({ timeout: 60000 });
+      await cue("朝墙");
+      assert.equal(await page.locator("#name").textContent(), "凌云壁");
+      await page.screenshot({ path: dir + "/wall.png", timeout: 90000 });
+      const session = await page.context().newCDPSession(page);
+      const stick = await page.locator("#stick").boundingBox();
+      await session.send("Input.dispatchTouchEvent", {
+        type: "touchStart",
+        touchPoints: [
+          {
+            id: 1,
+            x: stick.x + stick.width / 2,
+            y: stick.y + stick.height * 0.14,
+          },
+        ],
+      });
+      try {
+        await cue("正在攀爬");
+        assert.equal(await page.locator("#jump").textContent(), "蹬");
+        await cue("翻上平台");
+        await cue("已登顶");
+      } finally {
+        await session.send("Input.dispatchTouchEvent", {
+          type: "touchEnd",
+          touchPoints: [],
+        });
+      }
+      await page.screenshot({ path: dir + "/summit.png", timeout: 90000 });
+      await page.locator("#home").tap({ timeout: 60000 });
+      await cue("命中 0");
+      console.log(
+        "PASS packaged touch approach, climb, mantle, summit, return",
+      );
+    }
     assert.deepEqual(errors, []);
     assert.deepEqual(misses, []);
   }

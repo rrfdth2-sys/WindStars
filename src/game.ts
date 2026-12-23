@@ -13,7 +13,7 @@ import { step, Physics } from "./physics";
 import { group, mesh, glow, V } from "./art";
 import { ground, height, PI, cos, sin, clamp, hypot } from "./land";
 import { Effects } from "./effects";
-import { splash, spell } from "./audio";
+import { splash, spell, wallContact } from "./audio";
 import { valley } from "./valley";
 import { walker } from "./nature";
 import type { HapticCue } from "./core/files";
@@ -901,7 +901,12 @@ export class Adventure {
     if (this.climb) {
       if (this.left > 0) this.left = 0;
       if (this.phys.wall) {
-        surface.wallNormal.copy(normal);
+        // Rapier's contact normal can flicker a few degrees on a flat
+        // face during a traverse. Filter only the pose, not the collision
+        // or the direction of movement. Real corners switch immediately.
+        if (climbing && surface.wallNormal.dot(normal) > .98)
+          surface.wallNormal.lerp(normal, .2).normalize();
+        else surface.wallNormal.copy(normal);
         surface.wallPoint.copy(this.phys.wallPoint);
         surface.ledge = this.phys.wallTop(p) ?? Infinity;
         if (!climbing) surface.vault = surface.ledge - p.y < 1 && !this.air;
@@ -909,6 +914,12 @@ export class Adventure {
     } else if (climbing && !this.fly && !this.swim && !this.glide &&
                this.left <= 0 && surface.ledge - p.y > .12) {
       v.y = Math.min(0, v.y);
+      if (dir.lengthSq() < .01) {
+        // Unweight the hands before the drop. The same capsule clips the
+        // short push-off in a narrow space, with no vertical boost.
+        v.x = surface.wallNormal.x * .88;
+        v.z = surface.wallNormal.z * .88;
+      }
     }
     const lift =
       (!water && p.y > .1 && hypot(p.x - 28, p.z - 6) < 5.9 && p.y < 63) ||
@@ -990,6 +1001,20 @@ export class Adventure {
         );
       v.x += (dir.x * speed - v.x) * u;
       v.z += (dir.z * speed - v.z) * u;
+      if (foot && this.phys.wall && into > 0 && into <= .42 && stride > .55 &&
+          !(this.left > 0 && swordAction.test(this.action))) {
+        // On a curved wall above sloping ground the two contact normals
+        // can pin a perfectly tangential sweep at the contact offset.
+        // Steer the next grounded step slightly outward, still through
+        // the capsule solver, without increasing horizontal speed.
+        const speedXZ = Math.hypot(v.x, v.z);
+        const stalled = this.phys.relative.lengthSq() < (.72 * old * h) ** 2;
+        const outward = (stalled ? .19 : .025) * speedXZ;
+        v.addScaledVector(normal, Math.max(0, outward - v.dot(normal)));
+        const limit = speedXZ / (Math.hypot(v.x, v.z) || 1);
+        v.x *= limit;
+        v.z *= limit;
+      }
       if(foot&&!stride&&Math.hypot(v.x,v.z)<.04)v.x=v.z=0;
     }
     if (this.fly || this.glide)
@@ -1203,7 +1228,8 @@ export class Adventure {
       splash(.22);
     }
     this.motion.chargeTime=this.chargeGround?Math.max(0,this.hold):0;
-    this.motion.observeWall(h,p,this.anim,this.phys.relative);
+    const contactSound = this.motion.observeWall(h, p, this.anim, this.phys.relative);
+    if (contactSound) wallContact(contactSound);
     this.motion.observe(h,this.phys.relative,this.yaw,this.anim,this.phys.grounded && !this.swim && !this.fly,v.y,fall);
     if(this.motion.spiral.active){
       if(dive.planted) dive.settle(contact?0:h,this.air,this.motion.age);

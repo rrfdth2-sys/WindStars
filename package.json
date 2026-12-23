@@ -28,6 +28,7 @@
     "test:s2x": "node tests/veins.mjs && MINE=1 node tests/sky-network.mjs && node tests/sky-network.mjs && node tests/transit-cases.mjs && node tests/aurora.mjs",
     "test:c06": "node tests/c06.mjs",
     "test:c03": "node tests/c03-math.mjs && node tests/c03-obstacles.mjs && node tests/c03.mjs",
+    "test:c03-climb": "node tests/c03-climb-contact.mjs && SKIN=1 node tests/c03-climb.mjs && ORBIT=1 node tests/c03-court-climb.mjs",
     "test:traversal": "node tests/traversal.mjs"
   },
   "keywords": [],

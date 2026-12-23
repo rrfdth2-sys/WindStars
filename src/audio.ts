@@ -76,6 +76,21 @@ export function splash(strength:number){
   gain.exponentialRampToValueAtTime(.046+.16*strength,t+.034);
   gain.exponentialRampToValueAtTime(.0001,t+.21+.22*strength);
 }
+function contact(frequency: number, gain: number, duration: number) {
+  if (!ctx) return;
+  const t = ctx.currentTime;
+  footFilter.frequency.setTargetAtTime(frequency, t, 0.008);
+  const envelope = streams[3].gain;
+  envelope.cancelScheduledValues(t);
+  envelope.setValueAtTime(0.0001, t);
+  envelope.exponentialRampToValueAtTime(gain, t + 0.009);
+  envelope.exponentialRampToValueAtTime(0.0001, t + duration);
+}
+// A short scuff and a lower boot plant use the existing footstep voice.
+export function wallContact(kind: "grip" | "boot") {
+  if (kind === "boot") contact(720, 0.21, 0.13);
+  else contact(1630, 0.095, 0.085);
+}
 export function sound(frame: AudioFrame, volume: number) {
   if (!ctx) return;
   const t = ctx.currentTime;
@@ -101,15 +116,7 @@ export function sound(frame: AudioFrame, volume: number) {
     note(1140,.24,.016*k,.89,.079);
   }
   const step = cadence.update(frame);
-  if (step) {
-    const [frequency, gain, duration] = steps[step];
-    footFilter.frequency.setTargetAtTime(frequency, t, 0.008);
-    const envelope = streams[3].gain;
-    envelope.cancelScheduledValues(t);
-    envelope.setValueAtTime(0.0001, t);
-    envelope.exponentialRampToValueAtTime(gain, t + 0.009);
-    envelope.exponentialRampToValueAtTime(0.0001, t + duration);
-  }
+  if (step) contact(...steps[step]);
   if (t > bell && village > 0.02) {
     bell = t + 6 + Math.random() * 4;
     note(784, 1.6, 0.13 * village);

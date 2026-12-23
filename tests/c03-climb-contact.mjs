@@ -99,6 +99,23 @@ await withBrowser(async (page) => {
         }
       }
     }
+    function listen() {
+      const observe = g.motion.observeWall.bind(g.motion);
+      const contacts = [];
+      g.motion.observeWall = (...args) => {
+        const cue = observe(...args);
+        if (cue) contacts.push([cue, +(g.p.y - floor).toFixed(3)]);
+        return cue;
+      };
+      return contacts;
+    }
+    const cues = [];
+    for (const fast of [false, true]) {
+      set();
+      const events = listen();
+      step(fast ? 177 : 246, inward, fast);
+      cues.push(events);
+    }
     set();
     step(115);
     const start = g.p.clone(),
@@ -162,13 +179,16 @@ await withBrowser(async (page) => {
     };
     set();
     const roof = phys.box(0, floor + 3.38, 0.85, 4, 0.28, 2);
+    const blockedAudio = listen();
     step(168);
     const ceiling = {
       high: g.p.y - floor,
       y: g.p.y,
       phase: g.motion.climbPhase,
     };
+    blockedAudio.length = 0;
     step(32);
+    ceiling.extraContacts = blockedAudio.length;
     ceiling.drift = g.p.y - ceiling.y;
     ceiling.march = Math.abs(ceiling.phase - g.motion.climbPhase);
     ceiling.crest = g.motion.crest;
@@ -214,8 +234,34 @@ await withBrowser(async (page) => {
       y: g.p.y - floor,
       crest: g.motion.crest,
     };
+    // Reproduce the walk past the mill on the original sloping approach
+    // to the underground river. A glance must neither grab nor pin a runner.
+    const { height } = await import("/src/land.ts");
+    const base = height(-24, 85) - 1;
+    const radius = 3.2 * 1.24;
+    phys.disc(-24, base + (14 * 1.24 - 3) / 2, 85, radius, (14 * 1.24 + 3) / 2);
+    const glance = [];
+    const nw = new V(-Math.SQRT1_2, 0, -Math.SQRT1_2);
+    for (const offset of [-0.12, -0.04, 0, 0.04, 0.12]) {
+      const x = -23.17 + offset,
+        z = 91.64;
+      g.warp(x, height(x, z), z, Math.PI / 4);
+      step(12, zero);
+      let min = Infinity,
+        starts = 0,
+        contacts = 0;
+      for (let i = 0; i < 126; i++) {
+        step(1, nw);
+        min = Math.min(min, Math.hypot(g.p.x + 24, g.p.z - 85) - radius);
+        if (g.climb) starts++;
+        if (phys.wall) contacts++;
+      }
+      glance.push({ offset, min, starts, contacts, x: g.p.x, z: g.p.z });
+    }
     phys.world.free();
     return {
+      cues,
+      glance,
       matrix,
       lateral,
       drop,
@@ -267,6 +313,14 @@ await withBrowser(async (page) => {
   for (const [k, v] of Object.entries(cases)) console.log(k, JSON.stringify(v));
   if (process.env.REFERENCE) return;
   assert.equal(bad.length, 0);
+  for (const seq of cases.cues) {
+    assert.equal(seq.filter(([cue]) => cue === "grip").length, 8);
+    assert.equal(seq.filter(([cue]) => cue === "boot").length, 1);
+    assert(seq.at(-1)[1] >= 4.8);
+  }
+  assert(cases.glance.some((r) => r.contacts > 0));
+  for (const r of cases.glance)
+    assert(!r.starts && r.min > 0.295 && r.x < -28.5 && r.z < 86);
   const {
     lateral,
     drop,
@@ -306,6 +360,7 @@ await withBrowser(async (page) => {
       Math.abs(ceiling.drift) < 0.01 &&
       ceiling.march < 0.012 &&
       ceiling.crest === 0 &&
+      ceiling.extraContacts === 0 &&
       ceiling.dropped,
   );
   assert(!spent.climb && spent.vy < 0);

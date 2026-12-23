@@ -37,6 +37,22 @@ export class Physics {
   readonly wallPoint = new V();
   private lipRay = new V();
   private lipNormal = new V();
+  // A cosmetic pre-contact probe. It may shorten a running stride, never
+  // grant a climb or replace the capsule's authoritative wall contact.
+  approachWall(p: T.Vector3, forward: T.Vector3, normal: T.Vector3) {
+    this.lipRay.copy(p);
+    this.lipRay.y += .433;
+    const hit = this.world.castRayAndGetNormal(
+      new R.Ray(this.lipRay, forward),
+      1.08, true, R.QueryFilterFlags.EXCLUDE_SENSORS, undefined, this.capsule,
+    );
+    if (!hit || Math.abs(hit.normal.y) > .36 || this.barriers?.has(hit.collider)) return;
+    const body = hit.collider.parent();
+    if (body && !body.isFixed()) return;
+    normal.set(hit.normal.x, 0, hit.normal.z).normalize();
+    const approach = -normal.dot(forward);
+    if (approach > .68) return hit.timeOfImpact * approach;
+  }
   // Sample a walkable top just behind the contact. A ray starting inside
   // the cliff has no upward normal and must not become an imaginary ledge.
   wallTop(p: T.Vector3, normal = this.wallNormal) {
