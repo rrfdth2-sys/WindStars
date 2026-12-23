@@ -776,3 +776,7 @@ or an Android benchmark. Old-map B24 geometry and storage untouched.
 ### R22.1 离线登顶与 168 组碰撞复验
 - 接续 5880bb6，在 tests/c03-climb-contact.mjs 将高墙增加至 48 组。普通与快速各四种高度、六种墙面朝向，24 次翻越和 24 次耗尽落地后重新起攀，全部通过。连同原 120 组共 168 组。[日志](checks/c03-liyue-r22/logs/matrix-long.txt)
 - 9136ff6 运行时代码的 16 组动作采样复测通过，[六帧侧视](checks/c03-liyue-r22/steps.jpg)。从 R22.1 的 APK 读取真实资源，Chromium 模拟离线 WebView 的开屏、攻击、突进、归位、攀爬、翻越与返回通过。[包内操作画面](checks/c03-liyue-r22/offline.jpg)。触屏战斗、旧有移动及平台测试亦通过。完整 S2-X 和补丁多指复验另记，未验证真机。
+
+### R22.1 输入与兼容性回归
+- 固定 3604840 复测，运行时代码与 9136ff6 相同。[多指、键盘及模拟手柄](checks/c03-liyue-r22/logs/touch-patch.txt)通过。包括压住前进绕视、速攀、侧移、蹬离、松手、手柄断开与存档隔离。
+- [角色、战斗、飞行、水域、交通平台与存档](checks/c03-liyue-r22/logs/reg-patch.txt)逐条执行并通过。使用 tests/c03-court-climb.mjs 和 checks/c03-liyue-r22/README.md 复现。安卓真机与实体手柄未验。

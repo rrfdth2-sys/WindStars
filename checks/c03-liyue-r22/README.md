@@ -43,6 +43,10 @@
 
 [并行开发期间的角色回归](logs/court-release.txt)涵盖步行、转向与急停、跑跳、游泳、潜水、飞行、平台、触屏场地、普攻四段、键盘与手柄七连、三段蓄力、旋转下落及收剑。这轮测试在高墙补丁开发期间分批启动。高墙碰撞、实际蒙皮和 APK 离线流程另使用 9136ff6 的运行时代码复测。
 
+[补丁触控日志](logs/touch-patch.txt)记录五米墙双指转镜头、向墙加速、斜移、按键蹬墙、松杆下落和归位。还检查了爬墙中不响应挥剑、模拟手柄转镜头和断开后清除输入。未连接实体手柄。
+
+[固定版本回归](logs/reg-patch.txt)在 3604840 上运行，运行时代码与 9136ff6 一致。C03、C06、剑技位移、锁定连段、训练盘 144 组组合、飞行水域以及内容包和旧存档测试均通过。
+
 ## 同一角色的动作对照
 
 ![上排 R21，下排 R22。从左到右分别是接触、抓墙、换手、翻越。](comparison.jpg)
@@ -88,11 +92,27 @@
 npm run assets
 npm run test:c03-climb
 bash checks/c03-liyue-r22/check-poses.sh
+ORBIT=1 OUT=v03-shots/r22/inputs node tests/c03-court-climb.mjs
 FILM=1 ORBIT=1 OUT=v03-shots/r22/movie node tests/c03-court-climb.mjs
 VITE_C03_COURT=1 npm run build
 # 设置 ANDROID_HOME（API 35 和 Build Tools 35.0.0）与 ECJ_JAR 后运行
 bash checks/c03-liyue-r22/package.sh 22.1
 node tests/c03-apk-boot.mjs /path/to/WindStars-Court-R22.1.apk v03-shots/r22/packaged
+~~~
+
+### 其他回归
+
+~~~sh
+set -e
+export WS_NAV_TIMEOUT=240000
+npm run test:c03
+npm run test:c06
+node tests/c03-drive.mjs
+node tests/c03-lock-chain.mjs
+node tests/c03-court-floor.mjs
+npm run test:traversal
+npm run test:storage
+npm run test:s2x
 ~~~
 
 ### 对比片复现
