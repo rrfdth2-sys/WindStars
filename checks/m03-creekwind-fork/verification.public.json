@@ -1,0 +1,219 @@
+{
+  "status": "PASS_BUILD_AND_NATIVE_PLAN_ONLY",
+  "host": "public",
+  "publicParent": "9b6cd37ddfd0e2af0fee3a472dbd31522cf9ff10",
+  "entry": "https://appassets.androidplatform.net/index.html",
+  "scope": "Offline entry build, verified inventory, native projected joystick plan. No browser, WebView2, screenshots, train service or device tests.",
+  "node": "v24.14.0",
+  "vite": "6.4.6",
+  "sourceSHA256": {
+    "src/main.ts": "9c9e828e6844d46c20bb94c3132632831904e137f43c5a6f70f869e0fa14d202",
+    "src/cartography/m03-creekwind-fork.local.ts": "a5e1a6e0ad53df0ab033b435ea9269277df81107b01a1864deeecac079b22ade",
+    "src/cartography/miner-lanterns.ts": "c13cf8c54013281c539cfec35e74c8d95d831e51817dc47f31212f69d09f4664",
+    "tools/m02-unified-web.mjs": "4d5c177434279086cba53fbdfc10ade5c6353c39e92d6f947453bb75ba69bcf7",
+    "tools/m02-world-preview.mjs": "61a76d039ee0a67dcb37d67c1a2e82e5a360d5b51655b4c5d5559ac36acd8ae8",
+    "vite.m02-world.config.ts": "d19a888decf09f56c49f659cd8689f54cc406625f87e7b063c274c29f40016b7",
+    "tests/m03-creekwind-web-build.local.mjs": "0e468f3933bfa1135ec89c6f1547eb15118ac90383cf80cd70e05786dbf58c4b",
+    "tests/m03-creekwind-fork-web.local.mjs": "c2a910b19208d9cb2942736d1d03cb62dacb90ef455c4639332a82d32c0538ba",
+    "tests/m03-creekwind-host.local.mjs": "349fbb1cc463f90ddf57d790214ed9bb9dd4199662922e86349418ae1d1e6c95"
+  },
+  "pair": {
+    "status": "PASS_ISOLATED_WEB_BUILD_PAIR",
+    "scope": "Production Vite build and asset inventory only",
+    "c03": false,
+    "observer": false,
+    "off": {
+      "files": 93,
+      "bytes": 25808250,
+      "sha256": "42924b48d93bddc481bd5efdd7b27d208d34213ceccfd402c7eebd0715899038",
+      "privateAssetFingerprint": "83b1bc51e0b46849f1649edcdae491759e1fbd586dbe92fe2a94b433e8b93190",
+      "forkChunks": 0,
+      "forkBytes": 0
+    },
+    "on": {
+      "files": 94,
+      "bytes": 25814178,
+      "sha256": "76213b2029af6ca4b45826e34770dd51c031f0247900a6b7ff2c12c4fe4002e1",
+      "privateAssetFingerprint": "83b1bc51e0b46849f1649edcdae491759e1fbd586dbe92fe2a94b433e8b93190",
+      "forkChunks": 1,
+      "forkBytes": 5653
+    },
+    "deltaBytes": 5928,
+    "browser": "NOT RUN",
+    "device": "NOT RUN"
+  },
+  "pairReceiptSHA256": "ce295d69ce661a18c75f7c5a19138f541c87afe982a363d9870ee8b2067964c1",
+  "buildReceiptsSHA256": {
+    "off": "fd1ddbced2a51cddc9eeb2362434535a5940504176ce0635ec1059305547a817",
+    "on": "bf8096c635cfebaebd6c0981e53767adaa33c83c453d712d84269470052ab926"
+  },
+  "plans": {
+    "day": {
+      "status": "PASS_NATIVE_INPUT_PLAN",
+      "walkPlan": {
+        "scope": "Native Adventure and unobstructed camera projections only, no browser events or occlusion test",
+        "start": [
+          293.44,
+          20.941,
+          115.584
+        ],
+        "yaw": -0.67,
+        "hour": 10.35,
+        "waypoints": [
+          [
+            296,
+            20.624,
+            113
+          ],
+          [
+            297.077,
+            20.531,
+            108.759
+          ],
+          [
+            296,
+            20.624,
+            113
+          ],
+          [
+            293.44,
+            20.941,
+            115.584
+          ]
+        ],
+        "views": {
+          "approach": {
+            "boom": 6.25,
+            "distanceM": 9.978095805772691,
+            "nominalLensNdc": [
+              0.3673936233513126,
+              -0.02720561088265177,
+              0.9895527658743176
+            ]
+          },
+          "fork": {
+            "boom": 6.25,
+            "distanceM": 9.172544275169747,
+            "nominalLensNdc": [
+              -0.1358608234892095,
+              0.030333833699938664,
+              0.9890037007367996
+            ]
+          },
+          "close": {
+            "boom": 3.818,
+            "distanceM": 6.76596234388447,
+            "nominalLensNdc": [
+              -0.18607213303326023,
+              0.0415445821294584,
+              0.9849027395188569
+            ]
+          },
+          "cliff": {
+            "boom": 6.25,
+            "distanceM": 7.866424906524268,
+            "nominalLensNdc": [
+              -0.9048499500806839,
+              -0.02395488989601087,
+              0.984385689134153
+            ]
+          }
+        },
+        "stick": "linear",
+        "movingTicks": 355,
+        "movingM": 15.321530839170316,
+        "end": [
+          293.53887939453125,
+          20.92976058959961,
+          115.51242065429688
+        ]
+      },
+      "browser": "NOT RUN"
+    },
+    "dusk": {
+      "status": "PASS_NATIVE_INPUT_PLAN",
+      "walkPlan": {
+        "scope": "Native Adventure and unobstructed camera projections only, no browser events or occlusion test",
+        "start": [
+          293.44,
+          20.941,
+          115.584
+        ],
+        "yaw": -0.67,
+        "hour": 19.25,
+        "waypoints": [
+          [
+            296,
+            20.624,
+            113
+          ],
+          [
+            297.077,
+            20.531,
+            108.759
+          ],
+          [
+            296,
+            20.624,
+            113
+          ],
+          [
+            293.44,
+            20.941,
+            115.584
+          ]
+        ],
+        "views": {
+          "approach": {
+            "boom": 6.25,
+            "distanceM": 9.978095805772691,
+            "nominalLensNdc": [
+              0.3673936233513126,
+              -0.02720561088265177,
+              0.9895527658743176
+            ]
+          },
+          "fork": {
+            "boom": 6.25,
+            "distanceM": 9.172544275169747,
+            "nominalLensNdc": [
+              -0.1358608234892095,
+              0.030333833699938664,
+              0.9890037007367996
+            ]
+          },
+          "close": {
+            "boom": 3.818,
+            "distanceM": 6.76596234388447,
+            "nominalLensNdc": [
+              -0.18607213303326023,
+              0.0415445821294584,
+              0.9849027395188569
+            ]
+          },
+          "cliff": {
+            "boom": 6.25,
+            "distanceM": 7.866424906524268,
+            "nominalLensNdc": [
+              -0.9048499500806839,
+              -0.02395488989601087,
+              0.984385689134153
+            ]
+          }
+        },
+        "stick": "linear",
+        "movingTicks": 355,
+        "movingM": 15.321530839170316,
+        "end": [
+          293.53887939453125,
+          20.92976058959961,
+          115.51242065429688
+        ]
+      },
+      "browser": "NOT RUN"
+    }
+  },
+  "browser": "NOT RUN",
+  "device": "NOT RUN",
+  "signing": "NOT RUN"
+}

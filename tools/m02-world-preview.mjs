@@ -9,7 +9,9 @@ import {railRecipe} from "./u01-rail-mount.mjs";
 import {shaftCivilSHA,shaftFloraSHA,shaftPath} from "./m02-shaft-pin.mjs";
 const sha=b=>createHash("sha256").update(b).digest("hex"),json=p=>JSON.parse(read(p));
 const enc=v=>JSON.stringify(v);
-const inventory=root=>readdirSync(root,{recursive:true}).sort().flatMap(name=>{
+const inventory=root=>readdirSync(root,{recursive:true})
+ .map(name=>process.env.WS_M03_CREEKWIND_CHECK==="1"?name.replaceAll("\\","/"):name)
+ .sort().flatMap(name=>{
   const f=join(root,name),s=lstatSync(f);
   assert(!s.isSymbolicLink(),"candidate cannot borrow unverifiable symlinks");
   return s.isFile()?[{name,bytes:s.size,sha256:sha(read(f))}]:[];
@@ -105,7 +107,10 @@ try{
  // Its compiler ignores a mere build mode for import.meta.env.PROD.
  // Keep the genuine production native entry, not a development preview.
  process.env.NODE_ENV="production";
- await build({configFile:resolve("vite.m02-world.config.ts"),mode:"production",build:{outDir,emptyOutDir:false}});
+ // Keep M03 validation caches outside the recovery host's shared dependency junction.
+ const isolated=process.env.WS_M03_CREEKWIND_CHECK==="1"
+   ? {configLoader:"runner",cacheDir:join(dirname(outDir),"vite-cache")} : {};
+ await build({...isolated,configFile:resolve("vite.m02-world.config.ts"),mode:"production",build:{outDir,emptyOutDir:false}});
  const result=inventory(outDir);
  assert.deepEqual(result.filter(retained),approved,"an authored asset was changed by rail build");
  const returning=process.env.WS_M02_RETURN_SAMPLE==="1";
