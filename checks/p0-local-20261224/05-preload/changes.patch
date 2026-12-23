@@ -1,0 +1,721 @@
+diff --git a/src/eco.ts b/src/eco.ts
+index f10bdd86981b1e3638c865bc918866681340cf9c..5eb509f6b1a9ad3696ee7705cf5f28c4c3ef0ec2 100644
+--- a/src/eco.ts
++++ b/src/eco.ts
+@@ -1,4 +1,5 @@
+ import {trialScatter} from "./scatter-trial";
++import {scatterAhead, scatterAheadEnabled} from "./world/scatter-ahead";
+ import { reserved } from "./land";
+ import * as T from "three";
+ import { height, path, cos, sin, hypot, PI } from "./land";
+@@ -21,6 +22,7 @@ export function undergrowth(scene: T.Scene) {
+       "varying vec3 colorV;void main(){gl_FragColor=vec4(colorV,1.);}",
+   });
+   const trial=(import.meta.env.DEV || __WS_PRIVATE_CREEK__)?trialScatter(scene,"undergrowth",16,tiles,tile):undefined;
++  const ahead = scatterAheadEnabled ? scatterAhead(scene, 16, tiles, tile) : undefined;
+   function tile(i: number, j: number) {
+     let seed = (i * 65713 + j * 3499) ^ 5419;
+     const pick = () =>
+@@ -153,10 +155,14 @@ export function undergrowth(scene: T.Scene) {
+       g.setAttribute(k, new T.Float32BufferAttribute(v, n));
+     g.setIndex(indices);
+     let m = new T.Mesh(g, shader);
+-    scene.add(m);
++    if (!scatterAheadEnabled || !ahead!.preparing) scene.add(m);
+     return m;
+   }
+   return (x: number, z: number, quality: number) => {
++    if (scatterAheadEnabled && ahead!.steady(x, z, quality)) {
++      ahead!.predict(x, z, quality > 1 ? 2 : 1);
++      return;
++    }
+     let set = new Set<string>(),
+       r = quality > 1 ? 2 : 1;
+     for (let a = -r; a <= r; a++)
+@@ -165,13 +171,15 @@ export function undergrowth(scene: T.Scene) {
+           j = Math.floor(z / 16) + b,
+           k = i + "," + j;
+         set.add(k);
+-        if (!tiles.has(k)) tiles.set(k, tile(i, j));
++        if (!tiles.has(k)) tiles.set(k, scatterAheadEnabled ? ahead!.take(i, j) : tile(i, j));
+       }
+     for (const [k, m] of tiles)
+       if (!set.has(k)) {
+-        m.geometry.dispose();
++        if (scatterAheadEnabled) ahead!.retire(k, m);
++        else m.geometry.dispose();
+         scene.remove(m);
+         tiles.delete(k);
+       }
++    if (scatterAheadEnabled) ahead!.predict(x, z, r);
+   };
+ }
+diff --git a/src/nature.ts b/src/nature.ts
+index 6d03381a42c3f659244c6fa3a56f28b88fe800e9..2bcda0795fd1324b04dd0908b3a554c8485372d2 100644
+--- a/src/nature.ts
++++ b/src/nature.ts
+@@ -1,4 +1,5 @@
+ import {trialScatter} from "./scatter-trial";
++import {scatterAhead, scatterAheadEnabled} from "./world/scatter-ahead";
+ export {reserveMeadow,type MeadowMask} from "./scatter-trial";
+ import { reserved, riverPass } from "./land";
+ import * as T from "three";
+@@ -27,6 +28,7 @@ varying vec3 v;uniform float day;void main(){gl_FragColor=vec4(v*mix(vec3(.21,.2
+   });
+   const tiles = new Map<string, T.Mesh>();
+   const trial=(import.meta.env.DEV || __WS_PRIVATE_CREEK__)?trialScatter(scene,"meadow",10,tiles,tile):undefined;
++  const ahead = scatterAheadEnabled ? scatterAhead(scene, 10, tiles, tile) : undefined;
+   function tile(a: number, b: number) {
+     let seed = (a * 51421 + b * 7331) ^ 431;
+     const rand = () =>
+@@ -115,7 +117,7 @@ varying vec3 v;uniform float day;void main(){gl_FragColor=vec4(v*mix(vec3(.21,.2
+     ] as const)
+       g.setAttribute(key, new T.Float32BufferAttribute(arr, n));
+     let mesh = new T.Mesh(g, material);
+-    scene.add(mesh);
++    if (!scatterAheadEnabled || !ahead!.preparing) scene.add(mesh);
+     return mesh;
+   }
+   const crag = riverPass && wallGrass(scene, material, {
+@@ -123,6 +125,10 @@ varying vec3 v;uniform float day;void main(){gl_FragColor=vec4(v*mix(vec3(.21,.2
+   });
+   return (x: number, z: number, q: number, y=0, zoom=1) => {
+     crag?.(x,z,q,y,zoom);
++    if (scatterAheadEnabled && ahead!.steady(x, z, q)) {
++      ahead!.predict(x, z, Math.min(4, q + 1));
++      return;
++    }
+     let radius = Math.min(4, q + 1),
+       keys = new Set<string>();
+     for (let i = -radius; i <= radius; i++)
+@@ -131,7 +137,7 @@ varying vec3 v;uniform float day;void main(){gl_FragColor=vec4(v*mix(vec3(.21,.2
+           b = Math.floor(z / 10) + j,
+           key = a + "," + b;
+         keys.add(key);
+-        if (!tiles.has(key)) tiles.set(key, tile(a, b));
++        if (!tiles.has(key)) tiles.set(key, scatterAheadEnabled ? ahead!.take(a, b) : tile(a, b));
+         let g = tiles.get(key)!.geometry;
+         g.setDrawRange(
+           0,
+@@ -146,8 +152,10 @@ varying vec3 v;uniform float day;void main(){gl_FragColor=vec4(v*mix(vec3(.21,.2
+     for (let [k, m] of tiles)
+       if (!keys.has(k)) {
+         scene.remove(m);
+-        m.geometry.dispose();
++        if (scatterAheadEnabled) ahead!.retire(k, m);
++        else m.geometry.dispose();
+         tiles.delete(k);
+       }
++    if (scatterAheadEnabled) ahead!.predict(x, z, radius);
+   };
+ }
+diff --git a/src/scatter-trial.ts b/src/scatter-trial.ts
+index 6820a2d61b3bba1d01de3309725ae6c177b50ff1..40cdd49ee7c0e97fff51b51b2486c91dd881ff58 100644
+--- a/src/scatter-trial.ts
++++ b/src/scatter-trial.ts
+@@ -4,6 +4,7 @@
+ // their authentic random sequence. Keep both the old camera quality prefix
+ // and every surviving float, including old-world vegetation, byte-identical.
+ import type * as T from "three";
++import {scatterAheadEnabled, scatterBarrier} from "./world/scatter-ahead";
+ 
+ export interface MeadowMask {
+   bounds:[number,number,number,number];
+@@ -49,6 +50,10 @@ export function trialScatter(scene:T.Scene,layer:Layer,span:number,tiles:Map<str
+   }
+   sets.set(layer,mask=>{
+     function refresh(){
++      if (scatterAheadEnabled) scatterBarrier(scene, span, (a, b) => {
++        for (const item of masks) if (overlaps(item, a, b)) return false;
++        return true;
++      });
+       // Regenerate at most intersecting resident tiles. Build replacements
+       // synchronously before disposal so a bad predicate cannot lose old data.
+       const next=new Map<string,T.Mesh>();
+diff --git a/src/world/scatter-ahead.ts b/src/world/scatter-ahead.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..95ae54c93dae5c5671bcdab3560834c527b02a72
+--- /dev/null
++++ b/src/world/scatter-ahead.ts
+@@ -0,0 +1,180 @@
++import type * as T from "three";
++
++// Immutable seeded scatter only. The active tile maps, masks, camera radius,
++// quality prefixes, physics and recovery remain owned by the original world.
++export const scatterAheadEnabled = import.meta.env.VITE_WS_PRIVATE_P0_PRELOAD === "1" &&
++  import.meta.env.VITE_WS_M02_UNIFIED === "1" && !import.meta.env.VITE_WS_ANDROID_RAIL_PREVIEW;
++
++type Job = { eta: number; need: number; run(): void };
++type Layer = {
++  next?: Job;
++  allowed?: (i: number, j: number) => boolean;
++  clear(): void;
++};
++type Queue = { pending: boolean; layers: Map<number, Layer> };
++let queues: WeakMap<T.Scene, Queue> | undefined;
++
++function schedule(queue: Queue) {
++  if (queue.pending || typeof requestIdleCallback !== "function") return;
++  queue.pending = true;
++  // No timeout. Do not force work into a busy frame. Both scatter streams
++  // share one idle request, and it can prepare just one detached tile.
++  requestIdleCallback(deadline => {
++    queue.pending = false;
++    if (deadline.didTimeout || (typeof document !== "undefined" && document.hidden)) return;
++    let best: Job | undefined;
++    for (const layer of queue.layers.values()) {
++      const job = layer.next;
++      layer.next = undefined;
++      if (!job || job.need > deadline.timeRemaining()) continue;
++      if (!best || job.eta < best.eta || (job.eta === best.eta && job.need > best.need)) best = job;
++    }
++    best?.run();
++  });
++}
++
++export function scatterBarrier(scene: T.Scene, span: number, allowed: NonNullable<Layer["allowed"]>) {
++  const layer = queues?.get(scene)?.layers.get(span);
++  if (!layer) return;
++  // A mask can affect non-resident cells too. Never cache or speculatively
++  // sample tiles touching a user predicate. Re-check after add and release.
++  layer.clear();
++  layer.allowed = allowed;
++}
++
++function size(g: T.BufferGeometry) {
++  let bytes = g.index?.array.byteLength ?? 0;
++  for (const a of Object.values(g.attributes)) bytes += a.array.byteLength;
++  return bytes;
++}
++
++export function scatterAhead(scene: T.Scene, span: 10 | 16, active: Map<string, T.Mesh>,
++    tile: (i: number, j: number) => T.Mesh) {
++  queues ??= new WeakMap();
++  const queue: Queue = queues.get(scene) ?? {pending: false, layers: new Map()};
++  queues.set(scene, queue);
++  queue.layers.get(span)?.clear();
++
++  const maxTiles = span === 10 ? 8 : 6, maxBytes = (span === 10 ? 4 : 1) * 1024 * 1024;
++  const cache = new Map<string, {mesh: T.Mesh; bytes: number}>();
++  let bytes = 0, preparing = false, missed = false, failed = false;
++  let lastX = NaN, lastZ = NaN, lastR = -1;
++  let anchorX = NaN, anchorZ = NaN, quality = NaN, edge = "";
++  const prepared = new Set<string>();
++  function steady(x: number, z: number, q: number) {
++    const i = Math.floor(x / span), j = Math.floor(z / span);
++    if (anchorX === i && anchorZ === j && quality === q) return true;
++    anchorX = i;
++    anchorZ = j;
++    quality = q;
++    prepared.clear();
++    return false;
++  }
++  const minimum = span === 10 ? 7 : 3;
++  let need = minimum;
++  const layer: Layer = { clear() {
++    layer.next = undefined;
++    for (const entry of cache.values()) entry.mesh.geometry.dispose();
++    cache.clear();
++    quality = NaN;
++    prepared.clear();
++    bytes = 0;
++  }};
++  queue.layers.set(span, layer);
++  function retain(key: string, mesh: T.Mesh) {
++    const n = size(mesh.geometry);
++    if (n > maxBytes || cache.has(key)) {
++      mesh.geometry.dispose();
++      return;
++    }
++    while (cache.size >= maxTiles || bytes + n > maxBytes) {
++      const [k, old] = cache.entries().next().value!;
++      cache.delete(k);
++      bytes -= old.bytes;
++      old.mesh.geometry.dispose();
++    }
++    cache.set(key, {mesh, bytes: n});
++    bytes += n;
++  }
++
++  function build(i: number, j: number) {
++    const start = performance.now();
++    const mesh = tile(i, j);
++    // A conservative estimate, not a hard deadline. Required demand never
++    // waits on an idle task, even when telemetry suggests little headroom.
++    need = Math.max(minimum, need * .85, (performance.now() - start) * 1.3 + 1);
++    return mesh;
++  }
++  function take(i: number, j: number) {
++    const key = i + "," + j, entry = cache.get(key);
++    if (!entry) {
++      missed = true;
++      return build(i, j);
++    }
++    cache.delete(key);
++    bytes -= entry.bytes;
++    scene.add(entry.mesh);
++    return entry.mesh;
++  }
++  function retire(key: string, mesh: T.Mesh) {
++    if (layer.allowed) {
++      const [a, b] = key.split(",").map(Number);
++      if (!layer.allowed(a, b)) {
++        mesh.geometry.dispose();
++        return;
++      }
++    }
++    retain(key, mesh);
++  }
++  function predict(x: number, z: number, r: number) {
++    layer.next = undefined;
++    const dx = x - lastX, dz = z - lastZ, skip = missed || r !== lastR;
++    lastX = x;
++    lastZ = z;
++    lastR = r;
++    missed = false;
++    if (skip || failed || typeof requestIdleCallback !== "function") return;
++    const speed = Math.hypot(dx, dz);
++    if (!(speed > .01 && speed < span * .5)) return;
++
++    const ix = Math.floor(x / span), iz = Math.floor(z / span);
++    const tx = dx ? ((ix + (dx > 0 ? 1 : 0)) * span - x) / dx : Infinity;
++    const tz = dz ? ((iz + (dz > 0 ? 1 : 0)) * span - z) / dz : Infinity;
++    const eta = Math.min(tx, tz);
++    if (eta * speed > span * .5) return;
++    // Nearest edge first, then the two adjacent cells, up to one strip.
++    const alongX = tx <= tz;
++    // Do not repeatedly evict and rebuild a long high-quality strip when
++    // only a subset fits. Bound speculative work for this direction.
++    const nextEdge = alongX ? (dx > 0 ? "east" : "west") : (dz > 0 ? "south" : "north");
++    if (nextEdge !== edge) {
++      prepared.clear();
++      edge = nextEdge;
++    }
++    if (prepared.size >= maxTiles) return;
++    for (let k = 0; k <= 2 * r; k++) {
++      const offset = k & 1 ? (k + 1) / 2 : -k / 2;
++      const i = ix + (alongX ? Math.sign(dx) * (r + 1) : offset);
++      const j = iz + (alongX ? offset : Math.sign(dz) * (r + 1));
++      const key = i + "," + j;
++      if (prepared.has(key) || cache.has(key) || active.has(key) || layer.allowed?.(i, j) === false) continue;
++      layer.next = {eta, need, run() {
++        if (active.has(key) || cache.has(key) || layer.allowed?.(i, j) === false) return;
++        prepared.add(key);
++        preparing = true;
++        try {
++          retain(key, build(i, j));
++        } catch {
++          // A speculative failure disables only this optional preloader.
++          // Demand still calls the original generator and propagates errors.
++          failed = true;
++        } finally {
++          preparing = false;
++        }
++      }};
++      schedule(queue);
++      break;
++    }
++  }
++  return {take, retire, predict, steady, get preparing() { return preparing; }};
++}
+diff --git a/tests/p0-audit-plugin.mjs b/tests/p0-audit-plugin.mjs
+index bc9c925c2f28622eaef9a95528dadec8fa638db8..9313ef97381e029c59e98ca11a147e19ba14f302 100644
+--- a/tests/p0-audit-plugin.mjs
++++ b/tests/p0-audit-plugin.mjs
+@@ -15,6 +15,25 @@ export function p0Audit(){
+         const at="canvas.dataset.m02RecoveredForge=";
+         return inject(source,at,"canvas.__p0Buffers=[...s.buffers];"+at);
+       }
++      if(f.endsWith("/src/world/scatter-ahead.ts")){
++        const setup="  function steady(";
++        let code=inject(source,setup,`  const visits={demand:0, idle:0, reused:0, activated:0, stable:0, retired:0, maxBytes:0, errors:0};
++  const staged=new WeakSet();
++  const inspect=(scene.__p0Scatter??={});
++  inspect[span]=()=>({...visits,x:lastX,z:lastZ,r:lastR,keys:[...active.keys()].sort(),
++    valid:[...active.values()].every(m=>m.parent===scene&&m.visible),
++    detached:[...cache].every(([k,v])=>!active.has(k)&&!v.mesh.parent),
++    bytes,capacity:maxBytes,retained:cache.size,limit:maxTiles});
++`+setup);
++        code=inject(code,"quality === q) return true;","quality === q) { visits.stable++; return true; }");
++        code=inject(code,"    bytes += n;","    bytes += n; visits.maxBytes=Math.max(visits.maxBytes,bytes);");
++        code=inject(code,"    const mesh = tile(i, j);",`    const mesh = tile(i, j);
++    if(preparing){visits.idle++;staged.add(mesh);}else visits.demand++;`);
++        code=inject(code,"    scene.add(entry.mesh);",`    if(staged.delete(entry.mesh))visits.activated++;else visits.reused++;
++    scene.add(entry.mesh);`);
++        code=inject(code,"    retain(key, mesh);","    visits.retired++; retain(key, mesh);");
++        return inject(code,"          failed = true;","          visits.errors++; failed = true;");
++      }
+       if(f.endsWith("/studio/forge/m02-underground-batch.ts")){
+         const at="   for(const [key,matrices] of tiles){";
+         return inject(source,at,`   const fallback=new T.InstancedMesh(g,material,items.length);
+diff --git a/tests/p0-audit.mjs b/tests/p0-audit.mjs
+index 0bd48448d7a083eab3294e22e48ebed3b1664e3d..7af5e7c526c1b1e915897f7849069cc2f1f52979 100644
+--- a/tests/p0-audit.mjs
++++ b/tests/p0-audit.mjs
+@@ -99,6 +99,10 @@ export function beginP0(host){
+       viewport:[canvas.width,canvas.height],draw:info.calls-initial[0],tri:info.triangles-initial[1],
+       counts,groups:sorted(groups),cc0:sorted(cc0),cc0Cells,cc0Visible,cc0Instances,materials:sorted(materials),
+       subjects:sorted(subjects),rootKinds:sorted(rootKinds),rider:{...lod.riderSight?.view}};
++    if(scene.__p0Scatter){
++      canvas.__p0Cells=()=>Object.fromEntries(Object.entries(scene.__p0Scatter).map(([k,read])=>[k,read()]));
++      data.scatter=canvas.__p0Cells();
++    }
+     data.points=replay(host);
+     safety(host).then(checks=>canvas.__p0Snapshot={...data,checks},
+       e=>canvas.__p0Snapshot={...data,error:String(e.stack??e)});
+diff --git a/tests/p0-build.mjs b/tests/p0-build.mjs
+index 9d5151433ca58d074c2bdac5ee6528e704722ce5..bac45b129e3aafc78af715681accb2facc6c9a09 100644
+--- a/tests/p0-build.mjs
++++ b/tests/p0-build.mjs
+@@ -7,7 +7,7 @@ import { resolve, join } from "node:path";
+ import { createHash } from "node:crypto";
+ const [tag, mode = "off", audit = "clean"] = process.argv.slice(2);
+ assert(/^[a-z][a-z0-9-]{0,30}$/.test(tag) && tag);
+-assert(["off", "on", "default", "surface", "tiles", "points", "combined"].includes(mode) && ["audit", "clean"].includes(audit));
++assert(["off", "on", "default", "surface", "tiles", "points", "combined", "preload", "stream"].includes(mode) && ["audit", "clean"].includes(audit));
+ const checks = resolve("checks/p0"), root = resolve("../../inputs");
+ assert(fs.existsSync(join(checks, "original.sha256.json")));
+ const scratch = join(checks, "work"), out = join(scratch, tag);
+@@ -26,9 +26,10 @@ Object.assign(env, {
+   VITE_WS_PRIVATE_FULL_PERF:"1",
+ });
+ if(mode !== "default") {
+-  env.VITE_WS_PRIVATE_P0_SURFACE = ["on", "surface", "combined"].includes(mode) ? "1" : "0";
+-  env.VITE_WS_PRIVATE_FORGE_VISUAL_TILES = ["on", "tiles", "combined"].includes(mode) ? "1" : "0";
+-  env.VITE_WS_PRIVATE_P0_POINTS = ["points","combined"].includes(mode) ? "1" : "0";
++  env.VITE_WS_PRIVATE_P0_PRELOAD = ["preload", "stream"].includes(mode) ? "1" : "0";
++  env.VITE_WS_PRIVATE_P0_SURFACE = ["on", "surface", "combined", "stream"].includes(mode) ? "1" : "0";
++  env.VITE_WS_PRIVATE_FORGE_VISUAL_TILES = ["on", "tiles", "combined", "stream"].includes(mode) ? "1" : "0";
++  env.VITE_WS_PRIVATE_P0_POINTS = ["points","combined", "stream"].includes(mode) ? "1" : "0";
+ }
+ const start = Date.now();
+ const args = ["tools/m02-unified-web.mjs", ...["field-habitat-v1","return.json","shaft.json","flora.json"].map(f=>join(root,f)), out];
+diff --git a/tests/p0-preload.mjs b/tests/p0-preload.mjs
+new file mode 100644
+index 0000000000000000000000000000000000000000..993fc150b7a46673cc7ee78ccf65d44f271ab356
+--- /dev/null
++++ b/tests/p0-preload.mjs
+@@ -0,0 +1,166 @@
++// Actual seeded generators and masks, fixed desktop test path, simulated idle
++// allowance. These timings concern generator work only, never whole-game FPS.
++import {createServer} from "vite";
++import * as T from "three";
++import assert from "node:assert/strict";
++import {createHash} from "node:crypto";
++import {resolve} from "node:path";
++import {readFileSync} from "node:fs";
++const sha=b=>createHash("sha256").update(b).digest("hex");
++const digest=v=>sha(JSON.stringify(v));
++const route=[];
++const step=(part,x,z=115,q=0,budget=50,action="")=>route.push({part,x,z,q,budget,action});
++step("stationary",.25);
++step("stationary",.25);
++for(let i=1;i<=20;i++)step("east",.25+i*.5,115,0,i===10?0:50);
++for(let i=0;i<8;i++)step("reverse",i%2?10.12:9.88);
++for(let i=1;i<=15;i++)step("east",10.12+i*.4);
++step("mask",16.12,115,0,50,"reserve");
++step("mask",19.9);
++step("mask",20.1);
++step("mask",19.9);
++step("mask",19.9,115,0,50,"release");
++step("jump",-58.4,96.3);
++for(let i=1;i<=9;i++)step("diagonal",-58.4+i*.98,96.3-i*.72,0,i%2?50:0);
++for(const q of [1,2,3,3,2,1,0])step("quality",-49.58,89.82,q);
++for(let i=0;i<6;i++)step("negative",i%2?.02:-.02,-16+(i%2?.02:-.02),0,0);
++step("jump",0,115);
++const district=resolve("../../inputs/field-habitat-v1/districts.json").replaceAll("\\","/");
++const oldEnv=process.env.NODE_ENV;
++process.env.NODE_ENV="production";
++globalThis.location=new URL("https://appassets.androidplatform.net/index.html");
++const twin=(s,a,b)=>{assert.equal(s.split(a).length,2,a);return s.replace(a,()=>b);};
++
++async function run(enabled){
++  const scene=new T.Scene(),layers=new Map(),caches=new Map(),pending=[],dead=new WeakSet(),known=new WeakMap();
++  const trace=[],provenance=new WeakMap(),seen=new WeakSet();
++  let mask,inside=false,started=0,rec,peak=0,sync=0,warmed=0,hits=0,reused=0,evictions=0,resident=0;
++  let masks=0,warmMs=0,syncMs=0,peakFrame=0,peakCache=0;
++  const maxPerLayer={};
++  globalThis.requestIdleCallback=cb=>{pending.push(cb);assert(pending.length===1);return pending.length;};
++  globalThis.__p0Native={
++    map(span,active){layers.set(span,active);},
++    store(span,inspect){caches.set(span,inspect);},
++    start(){started=performance.now();},
++    mesh(span,i,j,m){
++      const dt=performance.now()-started;
++      assert(!inside||!m.parent,"prefetch must never attach");
++      if(inside){warmed++;warmMs+=dt;rec.warm++;}
++      else{sync++;syncMs+=dt;rec.sync++;}
++      provenance.set(m,{span,key:i+","+j,warm:inside});
++      m.geometry.addEventListener("dispose",()=>{assert(!dead.has(m.geometry));dead.add(m.geometry);evictions++;});
++      return m;
++    },
++  };
++  const v=await createServer({configFile:false,mode:"production",logLevel:"error",
++    cacheDir:resolve("checks/p0/work/preload-ssr"),server:{middlewareMode:true,watch:null,hmr:false},
++    optimizeDeps:{noDiscovery:true,include:[]},define:{
++      __WS_PRIVATE_CREEK__:"true",__WS_PRIVATE_FACADES__:"true",
++      "import.meta.env.VITE_WS_M02_UNIFIED":'"1"',"import.meta.env.VITE_WS_ANDROID_RAIL_PREVIEW":'""',
++      "import.meta.env.VITE_WS_PRIVATE_P0_PRELOAD":enabled?'"1"':'"0"'},
++    plugins:[{name:"p0-scatter-inspect",enforce:"pre",resolveId(id,src){
++      return id==="./districts.json"&&src?.endsWith("/cartography/active.ts")?district:null;
++    },transform(s,id){
++      const f=id.replaceAll("\\","/");
++      if(f.endsWith("/src/world/scatter-ahead.ts")){
++        const mark="  return {take, retire, predict, steady,";
++        return twin(s,mark,"  globalThis.__p0Native.store(span,()=>({cache,bytes,maxTiles,maxBytes}));\n"+mark);
++      }
++      const garden=f.endsWith("/src/nature.ts");
++      if(!garden&&!f.endsWith("/src/eco.ts"))return;
++      const span=garden?10:16,params=garden?"a, b":"i, j",m=garden?"mesh":"m";
++      const mark="  const ahead = scatterAheadEnabled",begin="  function tile("+params.split(", ").join(": number, ")+": number) {";
++      s=twin(s,mark,"  globalThis.__p0Native.map("+span+",tiles);\n"+mark);
++      s=twin(s,begin,begin+"\n    globalThis.__p0Native.start();");
++      return twin(s,"    return "+m+";","    return globalThis.__p0Native.mesh("+span+","+params+","+m+");");
++    }}]});
++  try{
++    const {meadow,reserveMeadow}=await v.ssrLoadModule("/src/nature.ts");
++    const {undergrowth}=await v.ssrLoadModule("/src/eco.ts");
++    const eco=undergrowth(scene),grass=meadow(scene);
++    assert.equal(layers.size,2);assert.equal(caches.size,enabled?2:0);
++    function geometry(g){
++      if(!known.has(g)){
++        const h=createHash("sha256");
++        for(const [name,a] of [...Object.entries(g.attributes),["index",g.index]])if(a){
++          h.update(JSON.stringify([name,a.itemSize,a.normalized,a.array.constructor.name,a.count]));
++          h.update(new Uint8Array(a.array.buffer,a.array.byteOffset,a.array.byteLength));
++        }
++        known.set(g,h.digest("hex"));
++      }
++      return known.get(g);
++    }
++    let previous=new Set();
++    for(const action of route){
++      const {part,x,z,q,budget}=action;
++      rec={sync:0,warm:0,activated:0,reused:0,bytes:0};
++      const t0=performance.now();
++      if(action.action==="reserve"){
++        mask=reserveMeadow(scene,{bounds:[7,101,46,140],contains:(a,b)=>a>8&&a<42&&b>102&&b<139});
++      }
++      if(action.action==="release"){mask.release();mask=undefined;}
++      eco(x,z,q);grass(x,z,q,18,1);
++      rec.syncMs=performance.now()-t0;
++      const active=new Set(),snap=[];
++      for(const [span,tiles] of layers){
++        const radius=span===10?Math.min(4,q+1):(q>1?2:1);
++        assert.equal(tiles.size,(radius*2+1)**2);
++        for(let i=-radius;i<=radius;i++)for(let j=-radius;j<=radius;j++){
++          const k=(Math.floor(x/span)+i)+","+(Math.floor(z/span)+j),m=tiles.get(k);
++          assert(m&&m.parent===scene&&m.visible&&!dead.has(m.geometry));
++          const p=provenance.get(m);
++          assert(p&&p.span===span&&p.key===k);
++          if(!previous.has(m)){
++            if(seen.has(m)){reused++;rec.reused++;}
++            else if(p.warm){hits++;rec.activated++;}
++          }
++          seen.add(m);active.add(m);
++          const g=m.geometry;
++          snap.push([span,k,geometry(g),g.drawRange.start,g.drawRange.count]);
++        }
++      }
++      previous=active;
++      const cuts=mask?.inspect()??[];
++      if(cuts.some(d=>d.removed>0))masks++;
++      const census=scene.children.filter(o=>provenance.has(o));
++      assert(census.length===active.size&&census.every(o=>active.has(o)),"stray scene tile");
++      rec.cellSHA=digest([snap,cuts]);rec.n=active.size;
++      inside=true;
++      try{pending.shift()?.({didTimeout:false,timeRemaining:()=>budget});}finally{inside=false;}
++      assert(rec.warm<=1 && (budget||!rec.warm));assert(!pending.length);
++      for(const [span,inspect] of caches){
++        const {cache,bytes,maxTiles,maxBytes}=inspect();
++        assert(cache.size<=maxTiles&&bytes>=0&&bytes<=maxBytes);
++        let sum=0;
++        for(const [k,{mesh,bytes:n}] of cache){
++          assert(!mesh.parent&&!dead.has(mesh.geometry)&&!layers.get(span).has(k));
++          assert.equal(provenance.get(mesh).key,k);
++          sum+=n;
++        }
++        assert.equal(sum,bytes);
++        maxPerLayer[span]=Math.max(maxPerLayer[span]??0,bytes);
++        rec.bytes+=bytes;
++      }
++      peakCache=Math.max(peakCache,rec.bytes);
++      peakFrame=Math.max(peakFrame,rec.syncMs);
++      peak=Math.max(peak,rec.sync);resident+=rec.n;
++      trace.push(rec);
++    }
++    assert(masks>0);
++    const start=performance.now();
++    for(let i=0;i<256;i++){eco(0,115,0);grass(0,115,0,18,1);}
++    const repeat256Ms=performance.now()-start;
++    return {summary:{enabled,sync,warmed,hits,reused,evictions,resident,masks,peakCache,maxPerLayer,
++      warmMs,syncMs,peakFrame,peak,repeat256Ms},trace};
++  }finally{await v.close();delete globalThis.__p0Native;delete globalThis.requestIdleCallback;}
++}
++try{
++  const off=await run(false),on=await run(true);
++  assert.deepEqual(on.trace.map(x=>[x.n,x.cellSHA]),off.trace.map(x=>[x.n,x.cellSHA]));
++  assert.equal(off.summary.warmed,0);assert.equal(off.summary.reused,0);
++  assert(on.summary.hits>0&&on.summary.reused>0);
++  assert(on.summary.sync<off.summary.sync);
++  for(const [i,s] of route.entries())if(s.part==="reverse")assert.equal(on.trace[i].sync,0);
++  console.log(JSON.stringify({status:"PASS",scope:"Native Vite SSR generators with real pinned terrain, deterministic path and simulated idle allowance. Wall times are indicative. No browser timing or physics claim.",
++    districtSHA256:sha(readFileSync(district)),route,off,on},null,2));
++}finally{delete globalThis.location;if(oldEnv===undefined)delete process.env.NODE_ENV;else process.env.NODE_ENV=oldEnv;}
+diff --git a/tests/p0-travel.mjs b/tests/p0-travel.mjs
+new file mode 100644
+index 0000000000000000000000000000000000000000..9e33f4d5bbb01ffc10b01506313f82c952771f92
+--- /dev/null
++++ b/tests/p0-travel.mjs
+@@ -0,0 +1,76 @@
++// Redact a real two-way camera crossing. The audit frame before input is
++// paired against the original launch. The moving frames are not a timer.
++import fs from "node:fs";
++import assert from "node:assert/strict";
++import {execFileSync} from "node:child_process";
++import {createHash} from "node:crypto";
++const [tag]=process.argv.slice(2);
++assert(/^[a-z][a-z0-9-]+$/.test(tag)&&tag);
++const read=p=>fs.readFileSync("checks/p0/"+p),json=p=>JSON.parse(read(p));
++const sha=b=>createHash("sha256").update(b).digest("hex");
++const r=json(tag+".web.json");
++assert.equal(r.mode,"travel");assert.equal(r.status,"PASS");assert.equal(r.cases.length,1);
++const entry=r.cases[0];
++assert.equal(entry.status,"PASS");
++assert.deepEqual(entry.errors,[]);assert.deepEqual(entry.faults,[]);
++const {source,boot,bootMs,after,seed,inputs,travel,frame,back,image,oldAtBoot,oldAfter}=entry;
++const comparison=JSON.parse(execFileSync(process.execPath,["tests/p0-compare.mjs",tag],{encoding:"utf8",windowsHide:true}));
++assert.equal(comparison.status,"PASS");const ref=comparison.results[0];
++assert.equal(ref.rays.length,0);assert.equal(ref.unchangedLegacy,8);
++const base=json("survey-a.web.json").cases.find(c=>c.entry===ref.ref);
++assert(base&&base.status==="PASS");
++assert.deepEqual(frame.checks,base.frame.checks);
++assert.equal(frame.points.actualVsUnpooled.different,0);
++assert.equal(frame.points.actualVsRepeat.different,0);
++assert.deepEqual(oldAtBoot.hashes,oldAfter.hashes);
++for(const s of [boot,after]){
++  assert.equal(s.owners.length,3);
++  assert(s.ready==="1"&&s.sealed.parts===52211&&s.sealed.endBuffers===2&&!s.sealed.routable);
++  assert(!s.jade&&!s.yard.grant&&s.shaft.noPublicRouting&&s.shaft.cap.hit>0&&s.shaft.cap.hit<1);
++  assert.deepEqual(s.yard.receiver,{closed:true,donorMounted:false,bufferEnabled:true,bufferSolid:true,authority:false});
++}
++for(const code of ["KeyD","KeyA"])for(const kind of ["keydown","keyup"])
++  assert(inputs.some(([type,,trusted,key])=>type===kind&&trusted&&key===code));
++for(const point of [frame.scatter,travel.start,travel.east,travel.west,back.scatter]){
++  assert.deepEqual(Object.keys(point),["10","16"]);
++  for(const [s,stream] of Object.entries(point)){
++    const {x,z,r,keys,maxBytes,capacity,retained,limit,errors,valid,detached}=stream;
++    assert(valid&&detached&&maxBytes<=capacity&&retained<=limit&&errors===0);
++    const expected=[];
++    for(let i=-r;i<=r;i++)for(let j=-r;j<=r;j++)
++      expected.push((Math.floor(x/+s)+i)+","+(Math.floor(z/+s)+j));
++    assert.deepEqual(keys,expected.sort());
++  }
++}
++for(const s of ["10","16"]){
++  assert(travel.start[s].x<0&&travel.east[s].x>.4&&travel.west[s].x<-.4);
++  assert(back.scatter[s].reused>travel.start[s].reused);
++}
++assert.equal(back.checks.buffers.length,2);
++assert(back.checks.capsule&&back.checks.buffers.every(b=>b.active));
++assert.deepEqual(back.checks.buffers,frame.checks.buffers);
++assert.equal(back.checks.probes.length,81);
++assert(back.visibility.every(v=>v.ok));
++const fixed=c=>c.probes.filter(v=>!["feet","ahead","behind","side"].includes(v.group));
++const fixedStart=fixed(frame.checks),fixedEnd=fixed(back.checks);
++assert.equal(fixedStart.length,54);assert.equal(fixedEnd.length,54);
++const changedFixed=fixedStart.flatMap((x,i)=>JSON.stringify(x)===JSON.stringify(fixedEnd[i])?[]:[i]);
++const builds=["original","preload-default","preload-off","preload-clean",entry.entry.split("/")[0]].map(k=>{
++  const b=json(k+".build.json");
++  return {tag:k,mode:b.mode,audit:b.audit,hash:b.receipt.result};
++});
++assert.deepEqual(builds[0].hash,builds[1].hash);assert.deepEqual(builds[0].hash,builds[2].hash);
++assert.deepEqual(builds.at(-1).hash,source);
++function sample(f){
++  const {position,camera,quaternion,quality,viewport,draw,tri,counts,groups,points,scatter,visibility,checks}=f;
++  return {position,camera,quaternion,quality,viewport,draw,tri,counts,groups,points,scatter,visibility,checks};
++}
++console.log(JSON.stringify({schema:"windstars.p0-travel.v1",verification:"PASS",
++  scope:"Single full map synthetic v2. The first camera is aligned to survey-a. On return 27 relative actor rays move by design. Compare only 54 fixed rays between the two poses. No FPS or mobile claim.",
++  browser:r.browser,utc:r.utc,end:r.end,script:r.script,fixture:r.fixture,logSHA256:sha(read(tag+".web.json")),
++  builds,entry:entry.entry,seedPosition:seed.position,prefs:seed.prefs,clock:seed.clock,boot,bootMs,after,
++  oldAtBoot:oldAtBoot.hashes,oldAfter:oldAfter.hashes,copyPosition:oldAfter.position,
++  inputs,image,errors:entry.errors,faults:entry.faults,
++  reference:{entry:ref.ref,draw:ref.draws,triangles:ref.triangles,actorDelta:ref.actorDelta,cameraDelta:ref.camDelta,
++    quaternionDelta:ref.quatDelta,rays:ref.rays,raySHA:ref.raySHA,checks:"identical"},
++  changedFixed,first:sample(frame),travel,returned:sample(back)},null,2));
+diff --git a/tests/p0-web.mjs b/tests/p0-web.mjs
+index cd79b93410434cf1c74809d80c47053a779d84d0..7ee1805e33baa9af69a04f72253878d53860c1ed 100644
+--- a/tests/p0-web.mjs
++++ b/tests/p0-web.mjs
+@@ -10,7 +10,7 @@ import {fixtures,url} from "./p0-fixture.mjs";
+ const [tag,mode,...cases]=process.argv.slice(2);
+ const checks=resolve("checks/p0"),work=join(checks,"work");
+ assert(fs.existsSync(join(checks,"original.sha256.json")));
+-assert(tag && /^[a-z][a-z\d-]{0,42}$/.test(tag) && ["audit","timing","motion","smoke"].includes(mode));
++assert(tag && /^[a-z][a-z\d-]{0,42}$/.test(tag) && ["audit","timing","motion","smoke","travel"].includes(mode));
+ assert(cases.length>=1 && cases.length<=6 && cases.every(x=>/^[a-z][a-z0-9-]{0,30}\/(meadow|jade|yard|tide)\/[0-3]$/.test(x)));
+ const sha=data=>createHash("sha256").update(data).digest("hex"),read=fs.readFileSync;
+ const output=join(checks,tag+".web.json");
+@@ -43,7 +43,7 @@ try{
+       return s.isFile()?[{name,bytes:s.size,sha256:sha(read(f))}]:[];
+     });
+     assert.equal(sha(JSON.stringify(files)),meta.receipt.result.sha256);
+-    assert.equal(meta.audit,mode==="audit"?"audit":"clean");
++    assert.equal(meta.audit,(mode==="audit"||mode==="travel")?"audit":"clean");
+     const row={entry,source:meta.receipt.result,seed:source,freeGiB:checkpoint(),errors:[],faults:[],warnings:[],status:"HOLD"};
+     report.cases.push(row);flush();
+     const ctx=await browser.newContext({viewport:{width:760,height:420},deviceScaleFactor:1,hasTouch:true,isMobile:true,serviceWorkers:"block"});
+@@ -106,7 +106,7 @@ try{
+         await page.goto(url+"/index.html",{waitUntil:"domcontentloaded",timeout:45000});
+         await ready();row.bootMs=Date.now()-start;flush();console.log(entry,"ready",row.bootMs);
+         row.oldAtBoot=await verifySave();assert.equal(row.oldAtBoot.quality,q);
+-        if(mode==="audit"){
++        if(mode==="audit"||mode==="travel"){
+           await page.evaluate(()=>document.querySelector("#world").dataset.p0Request="capture");
+           await page.waitForFunction(()=>document.querySelector("#world").__p0Snapshot?.code==="capture",null,{timeout:60000});
+           row.frame=await page.evaluate(()=>document.querySelector("#world").__p0Snapshot);
+@@ -122,6 +122,34 @@ try{
+           assert.equal(a.quality,q);assert.equal(a.checks.total,a.checks.i);
+           assert(a.checks.buffers.length===2&&a.checks.buffers.every(c=>c.active)&&a.checks.capsule);
+         }
++        if(mode==="travel"){
++          const read=()=>page.evaluate(()=>document.querySelector("#world").__p0Cells());
++          const cross=async(code,sign)=>{
++            await page.keyboard.down(code);
++            try{
++              await page.waitForFunction(sign=>document.querySelector("#world").__p0Cells()[10].x*sign>.4,sign,{timeout:40000});
++            }finally{await page.keyboard.up(code);}
++            return read();
++          };
++          row.travel={start:await read()};
++          row.travel.east=await cross("KeyD",1);flush();
++          row.travel.west=await cross("KeyA",-1);flush();
++          await page.evaluate(()=>document.querySelector("#world").dataset.p0Request="back");
++          await page.waitForFunction(()=>document.querySelector("#world").__p0Snapshot?.code==="back",null,{timeout:65000});
++          const back=row.back=await page.evaluate(()=>document.querySelector("#world").__p0Snapshot);
++          flush();assert(!back.error,back.error);
++          assert(back.position[0]<0 && back.checks.capsule && back.checks.probes.length===81);
++          assert.deepEqual(back.checks.buffers,row.frame.checks.buffers);
++          assert(back.visibility?.every(v=>v.ok));
++          for(const entry of [row.frame.scatter,...Object.values(row.travel),back.scatter]){
++            assert.equal(Object.keys(entry).length,2);
++            for(const t of Object.values(entry)){
++              assert(t.valid&&t.detached&&t.keys.length===(t.r*2+1)**2);
++              assert(t.maxBytes<=t.capacity&&t.retained<=t.limit&&t.errors===0);
++            }
++          }
++          for(const t of Object.values(back.scatter))assert(t.reused>0);
++        }
+         if(mode==="timing"||mode==="motion"){
+           await page.waitForTimeout(1300);
+           const button=page.locator("#ws-full-perf-run");
+@@ -141,6 +169,8 @@ try{
+         }
+         row.after=await state();row.oldAfter=await verifySave();
+         row.inputs=await page.evaluate(()=>window.p0Events);
++        if(mode==="travel")for(const code of ["KeyD","KeyA"])for(const action of ["keydown","keyup"])
++          assert(row.inputs.some(([type,,trust,key])=>type===action&&trust&&key===code));
+         if(row.perf)assert(row.inputs.some(([type,id,trusted])=>id==="ws-full-perf-run"&&trusted&&type==="click"));
+         if(mode!=="timing"){
+           const png=Buffer.from(await page.evaluate(()=>document.querySelector("#world").toDataURL().split(",")[1]),"base64");
