@@ -1,0 +1,55 @@
+{
+  "scope": "Read-only comparison of published M02 stage manifests. This does not assert an E21 build or runtime test.",
+  "repository": "rrfdth2-sys/WindStars",
+  "commit": "3257976338e12587c9eaee20b5abc39606ad9490",
+  "prefix": "checks/m02/local-m02-train-ux-20261224/",
+  "items": {
+    "23-source.json": "8bfc4221379be122554886cc0f0cd57326e0833b",
+    "24-input.patch": "67eb43be6027c1e051330b40a2259e6e491ed1ed",
+    "27-map.json": "6eac7ee0e0d25ddbc65a44463245db93991c5ba3",
+    "29-order.patch": "6d8670b380847d65eeb0ce0d60d47b7d892590ea",
+    "29-order.json": "8af412e721d314f8b8d5905b4182384feff903cf",
+    "33-stage.json": "7e282b8f8e13814e8bc9610d7b21a716a70947a6",
+    "36-stage.json": "0b940056979017dc7c6a529087c2b8685ee1e48c",
+    "39-stage.json": "919373728a4877efb3db0913524d9e55f46403d7",
+    "42-stage.json": "e1f5709ce01e0b5322613cbae2177ae7840d2e09",
+    "42-e21.json": "0034a6e942ac3a1ab0ced1ef8c396244cb749f0a"
+  },
+  "inputSHA256": "c69ebda4c67602a85c933f792e90744099a2127ff247f9588dddf0e3315ef562",
+  "originalP0": "7ee4e106d897eaca7d7da8b48dea2b1641c50a6f",
+  "carrier": {
+    "file": "src/cartography/m02-s43-carrier.ts",
+    "from": "03-points/manifest.json",
+    "manifest": {
+      "blob": "06deb3a3f3eecd822f4c5dab13a5bf1132a6fcac",
+      "sha256": "eadffa260c7e2524cc540d1fdbdeb50ad4e6cbb34cf577444574f490f33e045b"
+    },
+    "expected": "dd2a53c2f24d0866387124f9883e814fa2a34316c691e3315630d35789a825f0"
+  },
+  "sealed": {
+    "file": "src/world/sealed-cells.ts",
+    "from": "39-stage.json",
+    "before": "4dd49371450ac800df6c6eb4d578f03131f987fba22a37f7dd9f3af8f49ed691",
+    "blob": "1280426fcdab116280d54be1d79c475588fadef1"
+  },
+  "newFile": "src/world/dock-sweep.ts",
+  "preflightRequired": true,
+  "requiredFlags": {
+    "VITE_WS_PRIVATE_P0_SURFACE": "1",
+    "VITE_WS_PRIVATE_P0_POINTS": "1",
+    "VITE_WS_PRIVATE_P0_PRELOAD": "1",
+    "VITE_WS_PRIVATE_P0_STREAM_SYNC": "1",
+    "VITE_WS_PRIVATE_P0_SEALED_CELLS": "1",
+    "VITE_WS_PRIVATE_P0_GROUND_PAGES": "1",
+    "VITE_WS_PRIVATE_P0_RESTORE_CELLS": "1",
+    "VITE_WS_PRIVATE_P0_GROUND_COVER": "1",
+    "VITE_WS_PRIVATE_P0_YARD_SAMPLES": "1",
+    "VITE_WS_PRIVATE_P0_FINE_SEALED": "1",
+    "VITE_WS_PRIVATE_P0_LOCAL_INDEX": "1",
+    "VITE_WS_PRIVATE_P0_CLEAR_MEMO": "1",
+    "VITE_WS_PRIVATE_P0_SOLVER_REGIONS": "1",
+    "VITE_WS_PRIVATE_P0_LOCAL_RAYS": "1"
+  },
+  "change": "VITE_WS_PRIVATE_P0_DOCK_SWEEP=1",
+  "runtimePatch": "9a2babbec5c34cb66a9714ff4a0d72d8b8e0f6f0b53f1ae9e5827105ae707308"
+}

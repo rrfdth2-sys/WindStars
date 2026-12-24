@@ -1,0 +1,98 @@
+diff --git a/src/world/dock-sweep.ts b/src/world/dock-sweep.ts
+index a690411de424a983a72c164df88c73206181574e..9d7cc6983c9765ec2acbc4210072f8670d164fea 100644
+--- a/src/world/dock-sweep.ts
++++ b/src/world/dock-sweep.ts
+@@ -10,12 +10,12 @@ export function markSteel(rows:readonly {body:R.RigidBody}[]) {
+ }
+ 
+ type Band={radius:number;count:number};
+-type Entry={body:R.RigidBody;bound:Band;radius:number;x:number;y:number;z:number};
++type Entry={body:R.RigidBody;bound:Band;radius:number;reach:number;x:number;y:number;z:number};
+ 
+ // Call only after the full initial sweep. Both sets of areas wake
+-// monotonically. A zero-speed centre and unchanged radius retain the
+-// exact same sealed-cell halo at any valid dt. Still visit the region
+-// guard so invalid / previously rejected spans retain their fallback.
++// monotonically. Rapier can report a nonzero velocity even when the
++// current and target positions match exactly. Compare the live reach
++// on every step. Still visit the region guard for the full 3 s sweep.
+ export function dockSweep(w:R.World,canvas:HTMLCanvasElement,radii:ReadonlyMap<number,Band>){
+   if(!steel || R.version()!=="0.17.3")return;
+   const raw:Record<string,any>=w.bodies.raw;
+@@ -24,17 +24,19 @@ export function dockSweep(w:R.World,canvas:HTMLCanvasElement,radii:ReadonlyMap<n
+     "rbSetBodyType","rbSetEnabled","rbSleep","remove"];
+   if(!Object.isExtensible(raw)||names.some(n=>typeof raw[n]!=="function"||Object.hasOwn(raw,n)))return;
+   const parked=new Map<number,Entry>();
++  const dt=w.timestep;
+   w.forEachRigidBody(body=>{
+     if(!steel!.has(body)||body.bodyType()!==R.RigidBodyType.KinematicPositionBased||
+         !body.isEnabled()||body.numColliders()!==1)return;
+     const bound=radii.get(body.handle);
+     if(!bound||bound.count!==1||!Number.isFinite(bound.radius))return;
+     const {x,y,z}=body.translation(),n=body.nextTranslation(),v=body.linvel();
+-    if(!Number.isFinite(x+y+z)||x!==n.x||y!==n.y||z!==n.z||v.x!==0||v.y!==0||v.z!==0)return;
+-    parked.set(body.handle,{body,bound,radius:bound.radius,x,y,z});
++    const reach=bound.radius+12+Math.hypot(v.x,v.y,v.z)*(dt+.5);
++    if(!Number.isFinite(x+y+z+reach)||x!==n.x||y!==n.y||z!==n.z)return;
++    parked.set(body.handle,{body,bound,radius:bound.radius,reach,x,y,z});
+   });
+   if(!parked.size)return;
+-  const stats={initial:parked.size,reused:0,revoked:0};
++  const stats={initial:parked.size,reused:0,revoked:0,expanded:0,confirmed:0};
+   // Invalidate before the first possible pose command, even for a
+   // cached body reference or a raw setter. No re-enrolment this session.
+   for(const name of names){
+@@ -45,12 +47,27 @@ export function dockSweep(w:R.World,canvas:HTMLCanvasElement,radii:ReadonlyMap<n
+     };
+   }
+   Object.defineProperty(canvas,"__p0DockSweepRead",{value:()=>({...stats,remaining:parked.size})});
+-  return (b:R.RigidBody,bound:Band,dt:number,regions:SolverRegions)=>{
++  const reuse=(b:R.RigidBody,bound:Band,dt:number,regions:SolverRegions)=>{
+     const row=parked.get(b.handle);
+     if(!row||row.body!==b||row.bound!==bound||row.radius!==bound.radius||w.bodies.raw!==raw)return false;
+     const {x,y,z}=row;
+-    regions?.sweep(bound,x,y,z,x,y,z,0,dt);
++    const v=b.linvel(),speed=Math.hypot(v.x,v.y,v.z);
++    if(!(bound.radius+12+speed*(dt+.5)<=row.reach)){stats.expanded++;return false;}
++    regions?.sweep(bound,x,y,z,x,y,z,speed,dt);
+     stats.reused++;
+     return true;
+   };
++  type Point={x:number;y:number;z:number};
++  // Only the existing full path may certify a larger reach. Its completed
++  // distance test (or disjoint union) covers this exact original point.
++  // Never learn on a cache miss alone, before a scan, or after a command.
++  function confirmed(b:R.RigidBody,bound:Band,p:Point,n:Point,r:number){
++    const row=parked.get(b.handle);
++    if(!row||row.body!==b||row.bound!==bound||bound.radius!==row.radius||w.bodies.raw!==raw||
++      !(r>row.reach)||!Number.isFinite(r)||p.x!==row.x||p.y!==row.y||p.z!==row.z||
++      n.x!==row.x||n.y!==row.y||n.z!==row.z)return;
++    row.reach=r;
++    stats.confirmed++;
++  }
++  return Object.assign(reuse,{confirmed});
+ }
+diff --git a/src/world/sealed-cells.ts b/src/world/sealed-cells.ts
+index ceb985c50a6df783da1f9a9268debc5d700d22ac..8df794356381f1955dc4e8cb84f99293e2fc707f 100644
+--- a/src/world/sealed-cells.ts
++++ b/src/world/sealed-cells.ts
+@@ -192,7 +192,10 @@ export function armSealedCells(phys: Physics, canvas: HTMLCanvasElement) {
+       regions?.sweep(bound,x,y,z,X,Y,Z,speed,dt);
+       state.scans++;
+       if (x-r>union.max[0] || X+r<union.min[0] || y-r>union.max[1] || Y+r<union.min[1] ||
+-          z-r>union.max[2] || Z+r<union.min[2]) return;
++          z-r>union.max[2] || Z+r<union.min[2]) {
++        if(import.meta.env.VITE_WS_PRIVATE_P0_DOCK_SWEEP==="1")reuse?.confirmed(b,bound,p,n,r);
++        return;
++      }
+       const rr=r*r+1e-7;
+       for (const cell of cells) {
+         if (cell.live) continue;
+@@ -205,6 +208,7 @@ export function armSealedCells(phys: Physics, canvas: HTMLCanvasElement) {
+           activate(cell,"swept-body");
+         }
+       }
++      if(import.meta.env.VITE_WS_PRIVATE_P0_DOCK_SWEEP==="1")reuse?.confirmed(b,bound,p,n,r);
+     });
+     flush();
+     regions?.end();

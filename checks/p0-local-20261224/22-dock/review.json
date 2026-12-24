@@ -1,0 +1,976 @@
+{
+  "scope": "Independent P0 Q1, cloud SwiftShader. Cost is beforeStep only. No desktop FPS.",
+  "pairing": {
+    "baseline": "first run a21",
+    "candidate": "second run b22",
+    "baseFiles": 93,
+    "byteMatch": "844368ff53e9b6a38cff28cceb5804663548209a1eddd19d178fb617b023efd0",
+    "firstCandidate": "f30fd672caebae9283982b5f4a655f943abfef437b0a624a267a681bb86fdf93",
+    "candidateInventory": "55406d4bf35128225ddc780157bece948723892489c80cdb1f74cb46b1dde91d",
+    "firstLogSHA256": "48401d5b08a019242709dd803f22c84032ea4c53804797811492a89132343d15",
+    "secondLogSHA256": "f147619f895ad0c55965bade6049b93365a942a3866c2cd9c05a6f5454db07f7"
+  },
+  "firstCandidate": {
+    "inventory": {
+      "files": 93,
+      "bytes": 27993145,
+      "sha256": "f30fd672caebae9283982b5f4a655f943abfef437b0a624a267a681bb86fdf93"
+    },
+    "tag": "initial B",
+    "sweeps": 297830,
+    "dock": {
+      "initial": 1182,
+      "reused": 110816,
+      "revoked": 0,
+      "expanded": 229600,
+      "remaining": 1182
+    },
+    "costMS": {
+      "n": 288,
+      "mean": 5.734722222563708,
+      "p50": 3.5999999940395355,
+      "p95": 15.099999994039536,
+      "sum": 1651.6000000983477
+    },
+    "probeAndStepMatch": true
+  },
+  "native": "PASS",
+  "acceptance": "HOLD",
+  "desktopFPS": "NOT RUN",
+  "coreE21": "NOT RUN",
+  "Android": "NOT RUN",
+  "browser": "158.0.8127.0",
+  "exact": {
+    "admission": "PASS",
+    "sweeps": "PASS",
+    "steps": "PASS",
+    "probes": "PASS",
+    "terrain": "PASS",
+    "inventory": "PASS",
+    "state": "PASS",
+    "sameFrame": "PASS",
+    "assets": "PASS"
+  },
+  "oldProbes": {
+    "input": "PASS",
+    "ownerAndHitIdentical": 81,
+    "idNormalAndToiIdentical": 81
+  },
+  "step24": [
+    {
+      "steps": 24,
+      "w": 1280,
+      "h": 720,
+      "nonempty": true,
+      "error": 0,
+      "rgba": "0b99b57f4c073cd54d484b57759ee8c646b2db2d6fa5c27f907af6b2beb06035"
+    },
+    {
+      "steps": 24,
+      "w": 1280,
+      "h": 720,
+      "nonempty": true,
+      "error": 0,
+      "rgba": "0b99b57f4c073cd54d484b57759ee8c646b2db2d6fa5c27f907af6b2beb06035"
+    }
+  ],
+  "observations": [
+    {
+      "tag": "a21",
+      "total": 66225,
+      "groups": {
+        "behind": {
+          "n": 2,
+          "hits": 2
+        },
+        "side": {
+          "n": 18,
+          "hits": 0
+        },
+        "feet": {
+          "n": 3,
+          "hits": 3
+        },
+        "ahead": {
+          "n": 4,
+          "hits": 2
+        },
+        "yard": {
+          "n": 6,
+          "hits": 2
+        },
+        "jade": {
+          "n": 6,
+          "hits": 6
+        },
+        "tide": {
+          "n": 6,
+          "hits": 6
+        },
+        "shaft": {
+          "n": 6,
+          "hits": 6
+        },
+        "sealed-6": {
+          "n": 6,
+          "hits": 6
+        },
+        "sealed-900": {
+          "n": 6,
+          "hits": 6
+        },
+        "sealed-1034": {
+          "n": 6,
+          "hits": 6
+        },
+        "buffer-0": {
+          "n": 6,
+          "hits": 6
+        },
+        "buffer-1": {
+          "n": 6,
+          "hits": 6
+        }
+      },
+      "motion": {
+        "range": [
+          -1.143475890159607,
+          3.0306990146636963
+        ],
+        "streams": [
+          {
+            "step": 7,
+            "from": "0,3",
+            "to": "-1,3",
+            "before": 42,
+            "after": 48,
+            "oldChunks": 9,
+            "newChunks": 9,
+            "kept": 6,
+            "retainedExact": true,
+            "changed": [
+              "1,2",
+              "1,3",
+              "1,4"
+            ],
+            "added": [
+              "-2,2",
+              "-2,3",
+              "-2,4"
+            ],
+            "ground": true,
+            "contacts": [
+              [
+                "0000012e000028e2",
+                "0,3"
+              ]
+            ]
+          },
+          {
+            "step": 38,
+            "from": "-1,3",
+            "to": "0,3",
+            "before": 48,
+            "after": 42,
+            "oldChunks": 9,
+            "newChunks": 9,
+            "kept": 6,
+            "retainedExact": true,
+            "changed": [
+              "-2,2",
+              "-2,3",
+              "-2,4"
+            ],
+            "added": [
+              "1,2",
+              "1,3",
+              "1,4"
+            ],
+            "ground": true,
+            "contacts": [
+              [
+                "0000012e000028e2",
+                "0,3"
+              ]
+            ]
+          },
+          {
+            "step": 141,
+            "from": "0,3",
+            "to": "-1,3",
+            "before": 42,
+            "after": 48,
+            "oldChunks": 9,
+            "newChunks": 9,
+            "kept": 6,
+            "retainedExact": true,
+            "changed": [
+              "1,2",
+              "1,3",
+              "1,4"
+            ],
+            "added": [
+              "-2,2",
+              "-2,3",
+              "-2,4"
+            ],
+            "ground": true,
+            "contacts": []
+          }
+        ],
+        "window": [
+          [
+            162,
+            false,
+            false,
+            false,
+            false,
+            false,
+            [
+              -0.8810922503471375,
+              18.712994232177735,
+              114.93840026855469
+            ]
+          ],
+          [
+            186,
+            true,
+            true,
+            false,
+            false,
+            false,
+            [
+              -1.143475890159607,
+              19.209581985473633,
+              114.9384994506836
+            ]
+          ],
+          [
+            222,
+            true,
+            true,
+            false,
+            false,
+            false,
+            [
+              -1.1429094076156616,
+              19.209515228271485,
+              114.9384994506836
+            ]
+          ],
+          [
+            282,
+            true,
+            true,
+            false,
+            false,
+            false,
+            [
+              -1.1419470310211182,
+              19.209332122802735,
+              114.9384994506836
+            ]
+          ],
+          [
+            288,
+            true,
+            true,
+            false,
+            false,
+            false,
+            [
+              -1.1418513059616089,
+              19.20931495666504,
+              114.9384994506836
+            ]
+          ]
+        ],
+        "groundChanges": [
+          [
+            1,
+            false
+          ],
+          [
+            4,
+            true
+          ],
+          [
+            152,
+            false
+          ],
+          [
+            182,
+            true
+          ]
+        ],
+        "before": {
+          "n": 151,
+          "p3": [
+            -0.8129182457923889,
+            18.21826614379883,
+            114.9386215209961
+          ],
+          "v3": [
+            -4.619932470000935,
+            -0.1635,
+            0
+          ],
+          "climb": false,
+          "wall": false,
+          "previousGround": true,
+          "center": "-1,3",
+          "computedGround": true,
+          "ground": true,
+          "hitWall": true,
+          "displacement3": [
+            -0.06803138554096222,
+            -0.005732902325689793,
+            0
+          ],
+          "after3": [
+            -0.8809496164321899,
+            18.212532653808594,
+            114.9386215209961
+          ],
+          "contacts": [
+            [
+              "0000000000000063",
+              1,
+              -0.000046194410970201716,
+              0,
+              -1.1931465864181519,
+              18.791284561157227,
+              114.93856048583984
+            ]
+          ]
+        },
+        "firstLoss": {
+          "n": 152,
+          "p3": [
+            -0.8809496164321899,
+            18.212532653808594,
+            114.9386215209961
+          ],
+          "v3": [
+            -4.181069186952108,
+            3.28,
+            0
+          ],
+          "climb": true,
+          "wall": true,
+          "previousGround": true,
+          "center": "-1,3",
+          "computedGround": false,
+          "ground": false,
+          "hitWall": true,
+          "displacement3": [
+            -0.00009693374886410311,
+            0.054666668176651,
+            0
+          ],
+          "after3": [
+            -0.8810465335845947,
+            18.267199172973633,
+            114.9386215209961
+          ],
+          "contacts": [
+            [
+              "0000000000000063",
+              1,
+              0,
+              0,
+              -1.1931483745574951,
+              18.788814544677734,
+              114.94036865234375
+            ]
+          ]
+        },
+        "walls": [
+          {
+            "id": "0000000000000063",
+            "source": {
+              "owner": "src/physics.ts:94",
+              "kind": "Cuboid",
+              "chunk": null,
+              "p": [
+                -2.8269217014312744,
+                18.367597579956055,
+                114.59095764160156
+              ],
+              "enabled": true,
+              "sensor": false,
+              "body": null
+            },
+            "normalY": -0.000046194410970201716,
+            "relativeWitnessY": 0.5730184173583979
+          }
+        ],
+        "regained": {
+          "n": 182,
+          "p3": [
+            -1.1242212057113647,
+            19.22967399597168,
+            114.9384994506836
+          ],
+          "v3": [
+            -0.5728643630416748,
+            -0.15349999999999983,
+            0
+          ],
+          "climb": false,
+          "wall": false,
+          "previousGround": false,
+          "center": "-1,3",
+          "computedGround": true,
+          "ground": true,
+          "hitWall": false,
+          "displacement3": [
+            -0.009547739289700985,
+            -0.02171189710497856,
+            0
+          ],
+          "after3": [
+            -1.133768916130066,
+            19.207962646484376,
+            114.9384994506836
+          ],
+          "contacts": []
+        },
+        "climbSteps": [
+          152,
+          161
+        ],
+        "controllerOnly": [
+          167,
+          168,
+          169,
+          170,
+          171,
+          172,
+          173,
+          174,
+          175,
+          176,
+          177,
+          178,
+          179,
+          180,
+          181
+        ],
+        "allUpward": true,
+        "groundedUntilLoss": true,
+        "afterReturnSteps": 11,
+        "ordinaryClimb": true,
+        "lateGround": "PASS"
+      },
+      "dock": null,
+      "costMS": {
+        "all": {
+          "n": 288,
+          "mean": 10.113888889137241,
+          "p50": 6.799999997019768,
+          "p95": 25.099999994039536,
+          "sum": 2912.8000000715256
+        },
+        "preInput": {
+          "n": 36,
+          "mean": 7.747222221973869,
+          "p50": 6,
+          "p95": 18.100000008940697,
+          "sum": 278.8999999910593
+        },
+        "out": {
+          "n": 42,
+          "mean": 10.792857142431396,
+          "p50": 7,
+          "p95": 22.799999997019768,
+          "sum": 453.2999999821186
+        },
+        "reverse": {
+          "n": 66,
+          "mean": 10.362121212211521,
+          "p50": 7.200000002980232,
+          "p95": 26.100000008940697,
+          "sum": 683.9000000059605
+        },
+        "afterRelease": {
+          "n": 126,
+          "mean": 9.56269841321877,
+          "p50": 6.4000000059604645,
+          "p95": 22.900000005960464,
+          "sum": 1204.900000065565
+        }
+      },
+      "sealedScans": 408646,
+      "solverScans": 408646,
+      "fullIndexes": 34,
+      "steps": 288,
+      "restored": 288,
+      "gates": {
+        "proof": "PASS",
+        "closed": "PASS",
+        "synthetic": "PASS",
+        "steps": "PASS",
+        "noRide": "PASS",
+        "timeline": "PASS",
+        "settle": "PASS",
+        "crosses": "PASS",
+        "supportFormula": "PASS",
+        "probes": "PASS"
+      }
+    },
+    {
+      "tag": "b22",
+      "total": 66225,
+      "groups": {
+        "behind": {
+          "n": 2,
+          "hits": 2
+        },
+        "side": {
+          "n": 18,
+          "hits": 0
+        },
+        "feet": {
+          "n": 3,
+          "hits": 3
+        },
+        "ahead": {
+          "n": 4,
+          "hits": 2
+        },
+        "yard": {
+          "n": 6,
+          "hits": 2
+        },
+        "jade": {
+          "n": 6,
+          "hits": 6
+        },
+        "tide": {
+          "n": 6,
+          "hits": 6
+        },
+        "shaft": {
+          "n": 6,
+          "hits": 6
+        },
+        "sealed-6": {
+          "n": 6,
+          "hits": 6
+        },
+        "sealed-900": {
+          "n": 6,
+          "hits": 6
+        },
+        "sealed-1034": {
+          "n": 6,
+          "hits": 6
+        },
+        "buffer-0": {
+          "n": 6,
+          "hits": 6
+        },
+        "buffer-1": {
+          "n": 6,
+          "hits": 6
+        }
+      },
+      "motion": {
+        "range": [
+          -1.143475890159607,
+          3.0306990146636963
+        ],
+        "streams": [
+          {
+            "step": 7,
+            "from": "0,3",
+            "to": "-1,3",
+            "before": 42,
+            "after": 48,
+            "oldChunks": 9,
+            "newChunks": 9,
+            "kept": 6,
+            "retainedExact": true,
+            "changed": [
+              "1,2",
+              "1,3",
+              "1,4"
+            ],
+            "added": [
+              "-2,2",
+              "-2,3",
+              "-2,4"
+            ],
+            "ground": true,
+            "contacts": [
+              [
+                "0000012e000028e2",
+                "0,3"
+              ]
+            ]
+          },
+          {
+            "step": 38,
+            "from": "-1,3",
+            "to": "0,3",
+            "before": 48,
+            "after": 42,
+            "oldChunks": 9,
+            "newChunks": 9,
+            "kept": 6,
+            "retainedExact": true,
+            "changed": [
+              "-2,2",
+              "-2,3",
+              "-2,4"
+            ],
+            "added": [
+              "1,2",
+              "1,3",
+              "1,4"
+            ],
+            "ground": true,
+            "contacts": [
+              [
+                "0000012e000028e2",
+                "0,3"
+              ]
+            ]
+          },
+          {
+            "step": 141,
+            "from": "0,3",
+            "to": "-1,3",
+            "before": 42,
+            "after": 48,
+            "oldChunks": 9,
+            "newChunks": 9,
+            "kept": 6,
+            "retainedExact": true,
+            "changed": [
+              "1,2",
+              "1,3",
+              "1,4"
+            ],
+            "added": [
+              "-2,2",
+              "-2,3",
+              "-2,4"
+            ],
+            "ground": true,
+            "contacts": []
+          }
+        ],
+        "window": [
+          [
+            162,
+            false,
+            false,
+            false,
+            false,
+            false,
+            [
+              -0.8810922503471375,
+              18.712994232177735,
+              114.93840026855469
+            ]
+          ],
+          [
+            186,
+            true,
+            true,
+            false,
+            false,
+            false,
+            [
+              -1.143475890159607,
+              19.209581985473633,
+              114.9384994506836
+            ]
+          ],
+          [
+            222,
+            true,
+            true,
+            false,
+            false,
+            false,
+            [
+              -1.1429094076156616,
+              19.209515228271485,
+              114.9384994506836
+            ]
+          ],
+          [
+            282,
+            true,
+            true,
+            false,
+            false,
+            false,
+            [
+              -1.1419470310211182,
+              19.209332122802735,
+              114.9384994506836
+            ]
+          ],
+          [
+            288,
+            true,
+            true,
+            false,
+            false,
+            false,
+            [
+              -1.1418513059616089,
+              19.20931495666504,
+              114.9384994506836
+            ]
+          ]
+        ],
+        "groundChanges": [
+          [
+            1,
+            false
+          ],
+          [
+            4,
+            true
+          ],
+          [
+            152,
+            false
+          ],
+          [
+            182,
+            true
+          ]
+        ],
+        "before": {
+          "n": 151,
+          "p3": [
+            -0.8129182457923889,
+            18.21826614379883,
+            114.9386215209961
+          ],
+          "v3": [
+            -4.619932470000935,
+            -0.1635,
+            0
+          ],
+          "climb": false,
+          "wall": false,
+          "previousGround": true,
+          "center": "-1,3",
+          "computedGround": true,
+          "ground": true,
+          "hitWall": true,
+          "displacement3": [
+            -0.06803138554096222,
+            -0.005732902325689793,
+            0
+          ],
+          "after3": [
+            -0.8809496164321899,
+            18.212532653808594,
+            114.9386215209961
+          ],
+          "contacts": [
+            [
+              "0000000000000063",
+              1,
+              -0.000046194410970201716,
+              0,
+              -1.1931465864181519,
+              18.791284561157227,
+              114.93856048583984
+            ]
+          ]
+        },
+        "firstLoss": {
+          "n": 152,
+          "p3": [
+            -0.8809496164321899,
+            18.212532653808594,
+            114.9386215209961
+          ],
+          "v3": [
+            -4.181069186952108,
+            3.28,
+            0
+          ],
+          "climb": true,
+          "wall": true,
+          "previousGround": true,
+          "center": "-1,3",
+          "computedGround": false,
+          "ground": false,
+          "hitWall": true,
+          "displacement3": [
+            -0.00009693374886410311,
+            0.054666668176651,
+            0
+          ],
+          "after3": [
+            -0.8810465335845947,
+            18.267199172973633,
+            114.9386215209961
+          ],
+          "contacts": [
+            [
+              "0000000000000063",
+              1,
+              0,
+              0,
+              -1.1931483745574951,
+              18.788814544677734,
+              114.94036865234375
+            ]
+          ]
+        },
+        "walls": [
+          {
+            "id": "0000000000000063",
+            "source": {
+              "owner": "src/physics.ts:94",
+              "kind": "Cuboid",
+              "chunk": null,
+              "p": [
+                -2.8269217014312744,
+                18.367597579956055,
+                114.59095764160156
+              ],
+              "enabled": true,
+              "sensor": false,
+              "body": null
+            },
+            "normalY": -0.000046194410970201716,
+            "relativeWitnessY": 0.5730184173583979
+          }
+        ],
+        "regained": {
+          "n": 182,
+          "p3": [
+            -1.1242212057113647,
+            19.22967399597168,
+            114.9384994506836
+          ],
+          "v3": [
+            -0.5728643630416748,
+            -0.15349999999999983,
+            0
+          ],
+          "climb": false,
+          "wall": false,
+          "previousGround": false,
+          "center": "-1,3",
+          "computedGround": true,
+          "ground": true,
+          "hitWall": false,
+          "displacement3": [
+            -0.009547739289700985,
+            -0.02171189710497856,
+            0
+          ],
+          "after3": [
+            -1.133768916130066,
+            19.207962646484376,
+            114.9384994506836
+          ],
+          "contacts": []
+        },
+        "climbSteps": [
+          152,
+          161
+        ],
+        "controllerOnly": [
+          167,
+          168,
+          169,
+          170,
+          171,
+          172,
+          173,
+          174,
+          175,
+          176,
+          177,
+          178,
+          179,
+          180,
+          181
+        ],
+        "allUpward": true,
+        "groundedUntilLoss": true,
+        "afterReturnSteps": 11,
+        "ordinaryClimb": true,
+        "lateGround": "PASS"
+      },
+      "dock": {
+        "initial": 1182,
+        "reused": 339616,
+        "revoked": 0,
+        "expanded": 800,
+        "confirmed": 800,
+        "remaining": 1182
+      },
+      "costMS": {
+        "all": {
+          "n": 288,
+          "mean": 3.9152777773431606,
+          "p50": 2.3999999910593033,
+          "p95": 11.300000011920929,
+          "sum": 1127.5999998748302
+        },
+        "preInput": {
+          "n": 36,
+          "mean": 5.008333333664471,
+          "p50": 2.9000000059604645,
+          "p95": 16.799999997019768,
+          "sum": 180.30000001192093
+        },
+        "out": {
+          "n": 42,
+          "mean": 3.5404761901923587,
+          "p50": 2.2999999970197678,
+          "p95": 11.299999997019768,
+          "sum": 148.69999998807907
+        },
+        "reverse": {
+          "n": 66,
+          "mean": 4.171212119812315,
+          "p50": 2.3999999910593033,
+          "p95": 12.099999994039536,
+          "sum": 275.2999999076128
+        },
+        "afterRelease": {
+          "n": 126,
+          "mean": 3.559523809405546,
+          "p50": 2.2999999970197678,
+          "p95": 7.800000011920929,
+          "sum": 448.49999998509884
+        }
+      },
+      "sealedScans": 69030,
+      "solverScans": 408646,
+      "fullIndexes": 34,
+      "steps": 288,
+      "restored": 288,
+      "gates": {
+        "proof": "PASS",
+        "closed": "PASS",
+        "synthetic": "PASS",
+        "steps": "PASS",
+        "noRide": "PASS",
+        "timeline": "PASS",
+        "settle": "PASS",
+        "crosses": "PASS",
+        "supportFormula": "PASS",
+        "probes": "PASS"
+      }
+    }
+  ],
+  "reducedScans": 339616,
+  "scanPct": 83.10762860764574
+}

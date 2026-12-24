@@ -1,0 +1,24 @@
+{
+  "attempt": 1,
+  "status": "HOLD",
+  "tag": "a21",
+  "timeout": "TimeoutError: page.waitForFunction: Timeout 300000ms exceeded.",
+  "lastObservedStep": 228,
+  "ready": "1",
+  "resolution": [
+    1280,
+    720
+  ],
+  "lost": false,
+  "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "beforeKeys": 8,
+  "errors": 0,
+  "faults": 0,
+  "inventory": {
+    "files": 93,
+    "bytes": 27991585,
+    "sha256": "844368ff53e9b6a38cff28cceb5804663548209a1eddd19d178fb617b023efd0"
+  },
+  "driverSHA256": "00c7db49cf1ec4fb955ba652fdfa3193c3b9482358648c8aeedca37ae7f6cf21",
+  "change": "Raise waitForFunction timeout to 780000 ms and capture partial probes on timeout. Same two builds, route and 288-step gate."
+}

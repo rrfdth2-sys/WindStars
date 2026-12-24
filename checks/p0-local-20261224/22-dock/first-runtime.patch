@@ -1,0 +1,125 @@
+diff --git a/src/cartography/m02-s43-carrier.ts b/src/cartography/m02-s43-carrier.ts
+index 1f86d874167ce151237804de18fd80fad80f49d1..d824767cd2121529415b68ad3aee8b4a9d4b2ce3 100644
+--- a/src/cartography/m02-s43-carrier.ts
++++ b/src/cartography/m02-s43-carrier.ts
+@@ -1,6 +1,7 @@
+ /** Shared native S43 mechanism. No clock, cart integration, route grants,
+  * scene switches or substitute rails. Install with exact measured donor lanes. */
+ import * as T from "three";
++import { markSteel } from "../world/dock-sweep";
+ import { parkedSteel } from "../world/parked-steel";
+ import R from "@dimforge/rapier3d-compat";
+ import type {RailLine} from "./rail-line";
+@@ -81,6 +82,9 @@ export function createS43Carrier(o:{world:R.World;scene:T.Scene;old:Lane;branch:
+    o.segments===71&&o.vehicleId==="m02.ridge-tide.exchange.local-shunting"&&
+    (o.id==="m02.ridge-tide.exchange.points.west"||o.id==="m02.ridge-tide.exchange.points.east")
+  );
++ if(import.meta.env.VITE_WS_PRIVATE_P0_DOCK_SWEEP==="1" &&
++    import.meta.env.VITE_WS_M02_UNIFIED==="1"&&!import.meta.env.VITE_WS_ANDROID_RAIL_PREVIEW&&broadEnabled)
++   markSteel(rows);
+  const broad=(()=>{
+    if(!broadEnabled)return null;
+    const list:{p:T.Vector3;shape:R.Cuboid;rot:T.Quaternion}[]=[];
+diff --git a/src/world/dock-sweep.ts b/src/world/dock-sweep.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..d7635582d69176ebf0876779bc3f75a6fe8f3de7
+--- /dev/null
++++ b/src/world/dock-sweep.ts
+@@ -0,0 +1,60 @@
++// Private unified preview, Rapier 0.17.3. Only the tagged S43 steel
++// has position-based control and no writes while docked. The pins,
++// independent vehicles, props, controllers and all other bodies stay live.
++import R from "@dimforge/rapier3d-compat";
++import type {SolverRegions} from "./solver-regions";
++let steel:WeakSet<R.RigidBody>|undefined;
++export function markSteel(rows:readonly {body:R.RigidBody}[]) {
++  steel??=new WeakSet();
++  for(const row of rows)steel.add(row.body);
++}
++
++type Band={radius:number;count:number};
++type Entry={body:R.RigidBody;bound:Band;radius:number;reach:number;x:number;y:number;z:number};
++
++// Call only after the full initial sweep. Both sets of areas wake
++// monotonically. Rapier can report a nonzero velocity even when the
++// current and target positions match exactly. Compare the live reach
++// on every step. Still visit the region guard for the full 3 s sweep.
++export function dockSweep(w:R.World,canvas:HTMLCanvasElement,radii:ReadonlyMap<number,Band>){
++  if(!steel || R.version()!=="0.17.3")return;
++  const raw:Record<string,any>=w.bodies.raw;
++  const names=["rbSetNextKinematicTranslation","rbSetNextKinematicRotation",
++    "rbSetTranslation","rbSetRotation","rbSetLinvel","rbSetAngvel",
++    "rbSetBodyType","rbSetEnabled","rbSleep","remove"];
++  if(!Object.isExtensible(raw)||names.some(n=>typeof raw[n]!=="function"||Object.hasOwn(raw,n)))return;
++  const parked=new Map<number,Entry>();
++  const dt=w.timestep;
++  w.forEachRigidBody(body=>{
++    if(!steel!.has(body)||body.bodyType()!==R.RigidBodyType.KinematicPositionBased||
++        !body.isEnabled()||body.numColliders()!==1)return;
++    const bound=radii.get(body.handle);
++    if(!bound||bound.count!==1||!Number.isFinite(bound.radius))return;
++    const {x,y,z}=body.translation(),n=body.nextTranslation(),v=body.linvel();
++    const reach=bound.radius+12+Math.hypot(v.x,v.y,v.z)*(dt+.5);
++    if(!Number.isFinite(x+y+z+reach)||x!==n.x||y!==n.y||z!==n.z)return;
++    parked.set(body.handle,{body,bound,radius:bound.radius,reach,x,y,z});
++  });
++  if(!parked.size)return;
++  const stats={initial:parked.size,reused:0,revoked:0,expanded:0};
++  // Invalidate before the first possible pose command, even for a
++  // cached body reference or a raw setter. No re-enrolment this session.
++  for(const name of names){
++    const original=raw[name];
++    raw[name]=function(...args:any[]){
++      if(parked.delete(args[0]))stats.revoked++;
++      return original.apply(this,args);
++    };
++  }
++  Object.defineProperty(canvas,"__p0DockSweepRead",{value:()=>({...stats,remaining:parked.size})});
++  return (b:R.RigidBody,bound:Band,dt:number,regions:SolverRegions)=>{
++    const row=parked.get(b.handle);
++    if(!row||row.body!==b||row.bound!==bound||row.radius!==bound.radius||w.bodies.raw!==raw)return false;
++    const {x,y,z}=row;
++    const v=b.linvel(),speed=Math.hypot(v.x,v.y,v.z);
++    if(!(bound.radius+12+speed*(dt+.5)<=row.reach)){stats.expanded++;return false;}
++    regions?.sweep(bound,x,y,z,x,y,z,speed,dt);
++    stats.reused++;
++    return true;
++  };
++}
+diff --git a/src/world/sealed-cells.ts b/src/world/sealed-cells.ts
+index 1280426fcdab116280d54be1d79c475588fadef1..ceb985c50a6df783da1f9a9268debc5d700d22ac 100644
+--- a/src/world/sealed-cells.ts
++++ b/src/world/sealed-cells.ts
+@@ -4,6 +4,7 @@
+ // Use a physical grid independently of rendering, with irreversible wakes.
+ // Unbounded reads, unsupported changes and invalid motion restore everything.
+ import R from "@dimforge/rapier3d-compat";
++import {dockSweep} from "./dock-sweep";
+ import {createSolverRegions} from "./solver-regions";
+ import {installLocalIndex} from "./local-index";
+ import type {Physics} from "../physics";
+@@ -171,6 +172,7 @@ export function armSealedCells(phys: Physics, canvas: HTMLCanvasElement) {
+   // extra half-second of lookahead and a 12 m buffer in every direction.
+   // Camera, LOD and visibility never participate. No resident cell sleeps
+   // again, so reversals and repeated queries cannot invalidate prior hits.
++  let reuse:ReturnType<typeof dockSweep>;
+   function beforeStep() {
+     if (armed && state.active===total) return;
+     regions?.begin();
+@@ -180,6 +182,7 @@ export function armSealedCells(phys: Physics, canvas: HTMLCanvasElement) {
+       if (b.isFixed() || state.fallback) return;
+       const bound = radii.get(b.handle);
+       if (!bound || bound.count !== b.numColliders()) { all("unknown-body"); return; }
++      if(import.meta.env.VITE_WS_PRIVATE_P0_DOCK_SWEEP==="1" && reuse?.(b,bound,dt,regions))return;
+       const p=b.translation(), n=b.nextTranslation(), v=b.linvel();
+       const speed = Math.hypot(v.x,v.y,v.z);
+       const r = bound.radius + 12 + speed*(dt+.5);
+@@ -209,6 +212,8 @@ export function armSealedCells(phys: Physics, canvas: HTMLCanvasElement) {
+   beforeStep();
+   if (state.fallback || cells.every(c=>c.live)) return;
+ 
++  if(import.meta.env.VITE_WS_PRIVATE_P0_DOCK_SWEEP==="1")reuse=dockSweep(w,canvas,radii);
++
+   type AnyHost = Record<string,any>;
+   function wrap(obj: AnyHost, name:string, check:(args:any[])=>void, observeFull=false) {
+     const prior=obj[name];

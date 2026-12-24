@@ -1,0 +1,593 @@
+diff --git a/src/cartography/m02-s43-carrier.ts b/src/cartography/m02-s43-carrier.ts
+index 1f86d874167ce151237804de18fd80fad80f49d1..d824767cd2121529415b68ad3aee8b4a9d4b2ce3 100644
+--- a/src/cartography/m02-s43-carrier.ts
++++ b/src/cartography/m02-s43-carrier.ts
+@@ -1,6 +1,7 @@
+ /** Shared native S43 mechanism. No clock, cart integration, route grants,
+  * scene switches or substitute rails. Install with exact measured donor lanes. */
+ import * as T from "three";
++import { markSteel } from "../world/dock-sweep";
+ import { parkedSteel } from "../world/parked-steel";
+ import R from "@dimforge/rapier3d-compat";
+ import type {RailLine} from "./rail-line";
+@@ -81,6 +82,9 @@ export function createS43Carrier(o:{world:R.World;scene:T.Scene;old:Lane;branch:
+    o.segments===71&&o.vehicleId==="m02.ridge-tide.exchange.local-shunting"&&
+    (o.id==="m02.ridge-tide.exchange.points.west"||o.id==="m02.ridge-tide.exchange.points.east")
+  );
++ if(import.meta.env.VITE_WS_PRIVATE_P0_DOCK_SWEEP==="1" &&
++    import.meta.env.VITE_WS_M02_UNIFIED==="1"&&!import.meta.env.VITE_WS_ANDROID_RAIL_PREVIEW&&broadEnabled)
++   markSteel(rows);
+  const broad=(()=>{
+    if(!broadEnabled)return null;
+    const list:{p:T.Vector3;shape:R.Cuboid;rot:T.Quaternion}[]=[];
+diff --git a/src/world/dock-sweep.ts b/src/world/dock-sweep.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..9d7cc6983c9765ec2acbc4210072f8670d164fea
+--- /dev/null
++++ b/src/world/dock-sweep.ts
+@@ -0,0 +1,73 @@
++// Private unified preview, Rapier 0.17.3. Only the tagged S43 steel
++// has position-based control and no writes while docked. The pins,
++// independent vehicles, props, controllers and all other bodies stay live.
++import R from "@dimforge/rapier3d-compat";
++import type {SolverRegions} from "./solver-regions";
++let steel:WeakSet<R.RigidBody>|undefined;
++export function markSteel(rows:readonly {body:R.RigidBody}[]) {
++  steel??=new WeakSet();
++  for(const row of rows)steel.add(row.body);
++}
++
++type Band={radius:number;count:number};
++type Entry={body:R.RigidBody;bound:Band;radius:number;reach:number;x:number;y:number;z:number};
++
++// Call only after the full initial sweep. Both sets of areas wake
++// monotonically. Rapier can report a nonzero velocity even when the
++// current and target positions match exactly. Compare the live reach
++// on every step. Still visit the region guard for the full 3 s sweep.
++export function dockSweep(w:R.World,canvas:HTMLCanvasElement,radii:ReadonlyMap<number,Band>){
++  if(!steel || R.version()!=="0.17.3")return;
++  const raw:Record<string,any>=w.bodies.raw;
++  const names=["rbSetNextKinematicTranslation","rbSetNextKinematicRotation",
++    "rbSetTranslation","rbSetRotation","rbSetLinvel","rbSetAngvel",
++    "rbSetBodyType","rbSetEnabled","rbSleep","remove"];
++  if(!Object.isExtensible(raw)||names.some(n=>typeof raw[n]!=="function"||Object.hasOwn(raw,n)))return;
++  const parked=new Map<number,Entry>();
++  const dt=w.timestep;
++  w.forEachRigidBody(body=>{
++    if(!steel!.has(body)||body.bodyType()!==R.RigidBodyType.KinematicPositionBased||
++        !body.isEnabled()||body.numColliders()!==1)return;
++    const bound=radii.get(body.handle);
++    if(!bound||bound.count!==1||!Number.isFinite(bound.radius))return;
++    const {x,y,z}=body.translation(),n=body.nextTranslation(),v=body.linvel();
++    const reach=bound.radius+12+Math.hypot(v.x,v.y,v.z)*(dt+.5);
++    if(!Number.isFinite(x+y+z+reach)||x!==n.x||y!==n.y||z!==n.z)return;
++    parked.set(body.handle,{body,bound,radius:bound.radius,reach,x,y,z});
++  });
++  if(!parked.size)return;
++  const stats={initial:parked.size,reused:0,revoked:0,expanded:0,confirmed:0};
++  // Invalidate before the first possible pose command, even for a
++  // cached body reference or a raw setter. No re-enrolment this session.
++  for(const name of names){
++    const original=raw[name];
++    raw[name]=function(...args:any[]){
++      if(parked.delete(args[0]))stats.revoked++;
++      return original.apply(this,args);
++    };
++  }
++  Object.defineProperty(canvas,"__p0DockSweepRead",{value:()=>({...stats,remaining:parked.size})});
++  const reuse=(b:R.RigidBody,bound:Band,dt:number,regions:SolverRegions)=>{
++    const row=parked.get(b.handle);
++    if(!row||row.body!==b||row.bound!==bound||row.radius!==bound.radius||w.bodies.raw!==raw)return false;
++    const {x,y,z}=row;
++    const v=b.linvel(),speed=Math.hypot(v.x,v.y,v.z);
++    if(!(bound.radius+12+speed*(dt+.5)<=row.reach)){stats.expanded++;return false;}
++    regions?.sweep(bound,x,y,z,x,y,z,speed,dt);
++    stats.reused++;
++    return true;
++  };
++  type Point={x:number;y:number;z:number};
++  // Only the existing full path may certify a larger reach. Its completed
++  // distance test (or disjoint union) covers this exact original point.
++  // Never learn on a cache miss alone, before a scan, or after a command.
++  function confirmed(b:R.RigidBody,bound:Band,p:Point,n:Point,r:number){
++    const row=parked.get(b.handle);
++    if(!row||row.body!==b||row.bound!==bound||bound.radius!==row.radius||w.bodies.raw!==raw||
++      !(r>row.reach)||!Number.isFinite(r)||p.x!==row.x||p.y!==row.y||p.z!==row.z||
++      n.x!==row.x||n.y!==row.y||n.z!==row.z)return;
++    row.reach=r;
++    stats.confirmed++;
++  }
++  return Object.assign(reuse,{confirmed});
++}
+diff --git a/src/world/sealed-cells.ts b/src/world/sealed-cells.ts
+index 1280426fcdab116280d54be1d79c475588fadef1..8df794356381f1955dc4e8cb84f99293e2fc707f 100644
+--- a/src/world/sealed-cells.ts
++++ b/src/world/sealed-cells.ts
+@@ -4,6 +4,7 @@
+ // Use a physical grid independently of rendering, with irreversible wakes.
+ // Unbounded reads, unsupported changes and invalid motion restore everything.
+ import R from "@dimforge/rapier3d-compat";
++import {dockSweep} from "./dock-sweep";
+ import {createSolverRegions} from "./solver-regions";
+ import {installLocalIndex} from "./local-index";
+ import type {Physics} from "../physics";
+@@ -171,6 +172,7 @@ export function armSealedCells(phys: Physics, canvas: HTMLCanvasElement) {
+   // extra half-second of lookahead and a 12 m buffer in every direction.
+   // Camera, LOD and visibility never participate. No resident cell sleeps
+   // again, so reversals and repeated queries cannot invalidate prior hits.
++  let reuse:ReturnType<typeof dockSweep>;
+   function beforeStep() {
+     if (armed && state.active===total) return;
+     regions?.begin();
+@@ -180,6 +182,7 @@ export function armSealedCells(phys: Physics, canvas: HTMLCanvasElement) {
+       if (b.isFixed() || state.fallback) return;
+       const bound = radii.get(b.handle);
+       if (!bound || bound.count !== b.numColliders()) { all("unknown-body"); return; }
++      if(import.meta.env.VITE_WS_PRIVATE_P0_DOCK_SWEEP==="1" && reuse?.(b,bound,dt,regions))return;
+       const p=b.translation(), n=b.nextTranslation(), v=b.linvel();
+       const speed = Math.hypot(v.x,v.y,v.z);
+       const r = bound.radius + 12 + speed*(dt+.5);
+@@ -189,7 +192,10 @@ export function armSealedCells(phys: Physics, canvas: HTMLCanvasElement) {
+       regions?.sweep(bound,x,y,z,X,Y,Z,speed,dt);
+       state.scans++;
+       if (x-r>union.max[0] || X+r<union.min[0] || y-r>union.max[1] || Y+r<union.min[1] ||
+-          z-r>union.max[2] || Z+r<union.min[2]) return;
++          z-r>union.max[2] || Z+r<union.min[2]) {
++        if(import.meta.env.VITE_WS_PRIVATE_P0_DOCK_SWEEP==="1")reuse?.confirmed(b,bound,p,n,r);
++        return;
++      }
+       const rr=r*r+1e-7;
+       for (const cell of cells) {
+         if (cell.live) continue;
+@@ -202,6 +208,7 @@ export function armSealedCells(phys: Physics, canvas: HTMLCanvasElement) {
+           activate(cell,"swept-body");
+         }
+       }
++      if(import.meta.env.VITE_WS_PRIVATE_P0_DOCK_SWEEP==="1")reuse?.confirmed(b,bound,p,n,r);
+     });
+     flush();
+     regions?.end();
+@@ -209,6 +216,8 @@ export function armSealedCells(phys: Physics, canvas: HTMLCanvasElement) {
+   beforeStep();
+   if (state.fallback || cells.every(c=>c.live)) return;
+ 
++  if(import.meta.env.VITE_WS_PRIVATE_P0_DOCK_SWEEP==="1")reuse=dockSweep(w,canvas,radii);
++
+   type AnyHost = Record<string,any>;
+   function wrap(obj: AnyHost, name:string, check:(args:any[])=>void, observeFull=false) {
+     const prior=obj[name];
+diff --git a/tests/p0-dock-audit.mjs b/tests/p0-dock-audit.mjs
+new file mode 100644
+index 0000000000000000000000000000000000000000..a0657c45ca1669e6be9404cc34fa92e99c9381d8
+--- /dev/null
++++ b/tests/p0-dock-audit.mjs
+@@ -0,0 +1,106 @@
++// Diagnostic builds only. Inspect actual contacts and support in the private source mirror.
++import assert from "node:assert/strict";
++import fs from "node:fs";
++import {createHash} from "node:crypto";
++import {relative,resolve} from "node:path";
++
++function init(){
++  const owners=new WeakMap();
++  globalThis.__p21Owners=owners;
++  globalThis.__p21Create=(w,tag,...args)=>{
++    const c=w.createCollider(...args);owners.set(c,tag);return c;
++  };
++
++}
++
++function hook(phys,w,canvas,R,rays){
++  const vec=p=>[p.x,p.y,p.z],id=h=>new BigUint64Array(new Float64Array([h]).buffer)[0].toString(16).padStart(16,"0");
++  const owner=c=>c===phys.capsule?"Physics.capsule":globalThis.__p21Owners.get(c)??"unattributed";
++  const hit=h=>h?{id:id(h.collider.handle),owner:owner(h.collider),toi:h.timeOfImpact,normal:h.normal?vec(h.normal):null}:null;
++  const step=()=>canvas.__p0SealedRead().steps;
++  const data={probes:[],steps:[],streams:[],types:{},sweeps:[],events:[]};
++  const roster=()=>Object.fromEntries([...phys.chunks].map(([k,list])=>[k,list.map(c=>id(c.handle))]));
++  let active=true,row=null,prior=phys.center;
++  data.initialRoster=roster();
++  globalThis.__p21={
++    start(){active=true;prior=phys.center;data.initialRoster=roster()},
++    stop(){active=false;row=null;return data},
++    probes(){
++      if(data.probes.length)return;
++      for(const {group,origin,dir,range} of rays){
++        const pt=([x,y,z])=>({x,y,z});
++        const h=w.castRayAndGetNormal(new R.Ray(pt(origin),pt(dir)),range,true,undefined,undefined,phys.capsule);
++        data.probes.push({group,origin,dir,range,hit:hit(h)});
++      }
++      data.probeStep=step();
++    },
++    begin(p,v,climb,wall,grounded){
++      if(!active||data.steps.length>=600)return;
++      row={n:step()+1,p:vec(p),v:vec(v),climb,wall,previous:grounded,contacts:[]};
++    },
++    contact(c,n,p){
++      if(!row||!c)return;
++      const h=id(c.handle);
++      if(!data.types[h]){
++        const chunk=[...phys.chunks].find(([k,list])=>list.includes(c))?.[0]??null;
++        data.types[h]={owner:owner(c),kind:R.ShapeType[c.shapeType()],chunk,p:vec(c.translation()),
++          enabled:c.isEnabled(),sensor:c.isSensor(),body:c.parent()?.bodyType()??null};
++      }
++      row.contacts.push([h,...vec(n),...vec(p)]);
++    },
++    finish(k,d,p,held,riding){
++      if(!row)return;
++      if(phys.center!==prior){
++        data.streams.push({step:row.n,prior,current:phys.center,roster:roster()});prior=phys.center;
++      }
++      Object.assign(row,{center:phys.center,computed:k.computedGrounded(),ground:phys.grounded,hitWall:phys.wall,
++        held:!!held,riding:!!riding,d:vec(d),after:vec(p)});
++      const n=row.n;
++      data.steps.push(row);row=null;
++      // Test-only, fixed-step-aligned synthetic input through the ordinary
++      // keyboard handler. Never write a pose, skip a step or call the solver.
++      if(n===24)this.probes();
++      const key=n===36?["keydown","KeyD"]:n===78?["keyup","KeyD"]:n===96?["keydown","KeyA"]:n===162?["keyup","KeyA"]:null;
++      if(key){window.dispatchEvent(new KeyboardEvent(key[0],{code:key[1],bubbles:true}));data.events.push([n,...key]);}
++      if(n===288){
++        data.end={sealed:canvas.__p0SealedRead(),solver:canvas.__p0SolverRead(),local:canvas.__p0LocalRead(),
++          dock:canvas.__p0DockSweepRead?.()??null,count:w.colliders.len()};
++        active=false;globalThis.__p22Done=true;
++      }
++    },
++    cost(start){if(active)data.sweeps.push(performance.now()-start)}
++  };
++}
++
++export function p0Audit(){
++  const seed=fs.readFileSync(resolve("checks/p0/21-queries/trace.json"));
++  assert.equal(createHash("sha256").update(seed).digest("hex"),"797a22e43f5c0309f4345757c7cea50fce915951497ec0b44a9c33ff66a1d65d");
++  const probes=JSON.parse(seed).probes.map(({group,origin,dir,range})=>({group,origin,dir,range}));
++  assert.equal(probes.length,81);
++  const edit=(s,a,b)=>{assert.equal(s.split(a).length,2,a);return s.replace(a,()=>b)};
++  return {name:"private-22",enforce:"pre",transform(s,id){
++    const file=relative(process.cwd(),id).replaceAll("\\","/");
++    if(!/^(src|studio)\/.*\.ts$/.test(file))return;
++    const tag=i=>JSON.stringify(file+":"+s.slice(0,i).split("\n").length);
++    s=s.replace(/\b((?:[\w$]+\.)*world)\.createCollider\(/g,
++      (_,w,i)=>"globalThis.__p21Create("+w+","+tag(i)+",");
++    if(file==="src/physics.ts"){
++      s="("+init.toString()+")();\n"+s;
++      const a="let hit = k.computedCollision(i);";
++      s=edit(s,a,a+"\n      if(hit)globalThis.__p21?.contact(hit.collider,hit.normal1,hit.witness1);");
++      const b="    if (vel.y > 0 && d.y < vel.y * step * 0.25) vel.y = 0;";
++      s=edit(s,b,"    globalThis.__p21?.finish(k,d,p,held,riding);\n"+b);
++    }
++    if(file==="src/game.ts"){
++      const a="    const moved = this.phys.move(p, v, this.time, command?.displacement);";
++      s=edit(s,a,"    globalThis.__p21?.begin(p,v,this.climb,this.phys.wall,this.phys.grounded);\n"+a);
++    }
++    if(file==="src/world/sealed-cells.ts"){
++      const a="state.steps++; beforeStep();";
++      s=edit(s,a,"const t22=performance.now();"+a+"globalThis.__p21?.cost(t22);");
++      const b='Object.defineProperty(canvas,"__p0SealedRead"';
++      s=edit(s,b,"("+hook.toString()+")(phys,w,canvas,R,"+JSON.stringify(probes)+");\n    "+b);
++    }
++    return s;
++  }};
++}
+diff --git a/tests/p0-dock-boundary.mjs b/tests/p0-dock-boundary.mjs
+new file mode 100644
+index 0000000000000000000000000000000000000000..449242d66f7824325bad3491a31c43a4ddd447eb
+--- /dev/null
++++ b/tests/p0-dock-boundary.mjs
+@@ -0,0 +1,71 @@
++// Small real Rapier counterexamples. Only speed/radius containment is cached.
++// The test spies on the region call arguments, never on the solver response.
++import * as T from "three";
++import assert from "node:assert/strict";
++import {createServer} from "vite";
++import {realpathSync,writeFileSync} from "node:fs";
++import {resolve} from "node:path";
++const es=realpathSync("node_modules/@dimforge/rapier3d-compat/rapier.es.js").replaceAll("\\","/");
++const server=await createServer({configFile:false,mode:"production",logLevel:"error",cacheDir:resolve("checks/p0/work/sweep-ssr"),
++  resolve:{alias:{"@dimforge/rapier3d-compat":es}},optimizeDeps:{noDiscovery:true,include:[]},server:{middlewareMode:true,hmr:false,watch:null}});
++try{
++  const R=(await server.ssrLoadModule(es)).default;
++  await R.init();assert.equal(R.version(),"0.17.3");
++  const {markSteel,dockSweep}=await server.ssrLoadModule("/src/world/dock-sweep.ts");
++  const w=new R.World({x:0,y:-9.81,z:0}),canvas={};
++  const pose={x:-67.38311004638672,y:30.586894989013672,z:-194.24740600585938};
++  const q={x:.000009161350135400426,y:-.8242070078849792,z:-.000006294496415648609,w:.5662885904312134};
++  const bodies=Array.from({length:9},()=>{
++    const b=w.createRigidBody(R.RigidBodyDesc.kinematicPositionBased().setTranslation(pose.x,pose.y,pose.z).setRotation(q));
++    w.createCollider(R.ColliderDesc.cuboid(.13,.08,.07),b);return b;
++  });
++  w.step();
++  markSteel(bodies.slice(0,8).map(body=>({body})));
++  const [change,rot,set,type,lin,enable,radius,queued,other]=bodies;
++  queued.setNextKinematicTranslation({...pose,x:pose.x+1});
++  const bands=new Map(bodies.map(b=>[b.handle,{radius:.3,count:1}]));
++  const live=dockSweep(w,canvas,bands);
++  const before=canvas.__p0DockSweepRead();
++  assert.equal(before.initial,7);
++  const calls=[],hit=(b,dt=w.timestep)=>live(b,bands.get(b.handle),dt,{sweep:(band,...args)=>calls.push(args)});
++  const speed=new T.Vector3().copy(change.linvel()).length();
++  assert(speed>0);
++  assert(hit(change));assert.equal(calls.length,1);
++  const p=change.translation();assert.deepEqual(calls[0].slice(0,6),[p.x,p.y,p.z,p.x,p.y,p.z]);
++  assert.equal(calls[0][6],Math.hypot(...Object.values(change.linvel())));
++  assert.equal(calls[0][7],w.timestep);
++  assert.equal(hit(change,1/20),false,"new reach must run the full sweep");
++  assert.equal(hit(queued),false);assert.equal(hit(other),false);
++  bands.get(radius.handle).radius+=.001;assert.equal(hit(radius),false);
++  change.setNextKinematicTranslation({...pose,x:pose.x+100});assert.equal(hit(change),false);
++  rot.setNextKinematicRotation({x:0,y:0,z:0,w:1});assert.equal(hit(rot),false);
++  set.setTranslation(pose,true);assert.equal(hit(set),false);
++  type.setBodyType(R.RigidBodyType.Dynamic,true);assert.equal(hit(type),false);
++  lin.setLinvel({x:12,y:0,z:0},true);assert.equal(hit(lin),false);
++  enable.setEnabled(false);assert.equal(hit(enable),false);
++  const after=canvas.__p0DockSweepRead();
++  assert.equal(after.revoked,6);assert.equal(after.reused,1);assert.equal(after.expanded,1);assert.equal(calls.length,1);
++  // Keep previous negative cases intact. Only the radius case is still
++  // eligible. Restore that isolated test's original radius before retry.
++  const band=bands.get(radius.handle),z=radius.translation(),n=radius.nextTranslation();
++  band.radius=.3;
++  const larger=.05,s=Math.hypot(...Object.values(radius.linvel())),r=band.radius+12+s*(larger+.5);
++  assert.equal(hit(radius,larger),false);
++  assert.equal(hit(radius,larger),false,"miss alone cannot certify");
++  live.confirmed(radius,band,z,{...n,x:n.x+.000001},r);
++  live.confirmed(radius,band,{...z,y:z.y+.000001},n,r);
++  live.confirmed(radius,band,z,n,Infinity);
++  live.confirmed(change,bands.get(change.handle),p,p,r);
++  assert.equal(hit(radius,larger),false,"wrong point, target, infinite or revoked");
++  assert.equal(canvas.__p0DockSweepRead().confirmed,0);
++  live.confirmed(radius,band,z,n,r);
++  assert.equal(hit(radius,larger),true,"only after confirmed full coverage");
++  assert.equal(hit(radius,.06),false,"strictly larger must check again");
++  radius.setNextKinematicTranslation({...z,x:z.x+2});assert.equal(hit(radius,larger),false);
++  const confirmed=canvas.__p0DockSweepRead();
++  assert.equal(confirmed.confirmed,1);assert.equal(confirmed.revoked,7);
++  assert.equal(confirmed.expanded,5);assert.equal(confirmed.reused,2);assert.equal(calls.length,2);
++  const out={confirmed,status:"PASS",version:R.version(),before,after,calls,speed,
++    fallbacks:["expanded horizon","next position differs","unregistered","larger radius","next pose","next rotation","immediate pose","change type","set velocity","disabled"]};
++  w.free();console.log(out);writeFileSync("checks/p0/22-boundary.json",JSON.stringify(out,null,2)+"\n",{flag:"wx"});
++}finally{await server.close()}
+diff --git a/tests/p0-dock-cloud.mjs b/tests/p0-dock-cloud.mjs
+new file mode 100644
+index 0000000000000000000000000000000000000000..4c57cfd20c2170ac43e6f369e570d1678480be9d
+--- /dev/null
++++ b/tests/p0-dock-cloud.mjs
+@@ -0,0 +1,42 @@
++// Run in the isolated cloud host, from the reconstructed P0 app root.
++import fs from "node:fs";
++import assert from "node:assert/strict";
++import {resolve,join} from "node:path";
++import {spawnSync} from "node:child_process";
++import {createHash} from "node:crypto";
++const sha=b=>createHash("sha256").update(b).digest("hex");
++const read=fs.readFileSync,s=read("tests/p0-build.mjs","utf8");
++assert.equal(sha(s),"77bffe13ec797d28d364db27c36d06d9119a64ff749c7adac6f5fc11e9944c03");
++const lab=resolve("../dock-confirm-audit");
++assert(!fs.existsSync(lab));
++fs.mkdirSync(lab,{mode:0o700});
++for(const p of ["src","tools","studio","tests","index.html","package.json","tsconfig.json","vite.config.ts","vite.m02-world.config.ts","checks/m02","checks/v01-f"]){
++  if(fs.existsSync(p))fs.cpSync(p,join(lab,p),{recursive:true});
++}
++const data="checks/p0/21-queries/trace.json";
++assert.equal(sha(read(data)),"797a22e43f5c0309f4345757c7cea50fce915951497ec0b44a9c33ff66a1d65d");
++fs.mkdirSync(join(lab,"checks/p0/21-queries"),{recursive:true});
++fs.copyFileSync(data,join(lab,data));
++fs.copyFileSync("tests/p0-dock-audit.mjs",join(lab,"tests/p0-audit-plugin.mjs"));
++const reports=[];
++for(const [tag,enabled] of [["a21",false],["b22",true]]){
++  const input=s.replace("original.sha256.json","21-queries/trace.json").replace("const start = Date.now();",
++    'env.VITE_WS_PRIVATE_P0_LOCAL_RAYS="1";delete env.WS_P0_SIM;'+
++    (enabled?'env.VITE_WS_PRIVATE_P0_DOCK_SWEEP="1";':'')+
++    "const start = Date.now();");
++  const proc=spawnSync(process.execPath,["--input-type=module","-",tag,"memo","audit"],{input,cwd:lab,encoding:"utf8",windowsHide:true,maxBuffer:8e6});
++  if(proc.status)throw Error(proc.stderr.slice(-2300));
++  const build=JSON.parse(read(join(lab,"checks/p0",tag+".build.json")));
++  const web=join(lab,"checks/p0/work",tag);
++  const files=fs.readdirSync(web,{recursive:true}).sort().filter(f=>fs.statSync(join(web,f)).isFile());
++  const bytes=files.map(f=>[f,read(join(web,f))]);
++  const js=bytes.filter(([f])=>f.endsWith(".js")).map(([,b])=>b.toString()).join("\n");
++  assert(js.includes("__p0LocalRead")&&js.includes("__p0SolverRead")&&js.includes("__p22Done"));
++  assert.equal(js.includes('"__p0DockSweepRead"'),enabled);
++  const sealed=bytes.filter(([f])=>!f.endsWith(".js")&&f!=="index.html").map(([f,b])=>[f,sha(b)]);
++  reports.push({tag,enabled,builder:sha(input),inventory:build.receipt.result,retained:sealed.length,
++    assets:sha(JSON.stringify(sealed)),hooks:sha(read("tests/p0-dock-audit.mjs")),dock:sha(read("src/world/dock-sweep.ts"))});
++  console.log(tag,build.receipt.result, "non-code",sealed.length);
++}
++assert.equal(reports[0].assets,reports[1].assets);
++fs.writeFileSync("checks/p0/22-build.json",JSON.stringify(reports,null,2)+"\n",{flag:"wx"});
+diff --git a/tests/p0-dock-native.mjs b/tests/p0-dock-native.mjs
+new file mode 100644
+index 0000000000000000000000000000000000000000..21bd6d282772d69682752794525c98bbdbbf52b4
+--- /dev/null
++++ b/tests/p0-dock-native.mjs
+@@ -0,0 +1,82 @@
++// Replay the real two-point yard with the sealed chain. Only the new
++// dock sweep flag varies. The original 26 occupancy checks remain in place.
++import assert from "node:assert/strict";
++import fs from "node:fs";
++import {createHash} from "node:crypto";
++import {spawnSync} from "node:child_process";
++const sha=b=>createHash("sha256").update(b).digest("hex");
++const file="tests/p0-memo-native.mjs";
++let src=fs.readFileSync(file,"utf8");
++assert.equal(sha(src),"e5c9d385ad631dddab5513a245eb721d5a2c6c8bf1bf0c227c032b6159a9a20b");
++const edit=(a,b)=>{assert.equal(src.split(a).length,2,a);src=src.replace(a,()=>b)};
++edit('import {p0Audit} from "./p0-audit-plugin.mjs";','');
++edit('const base16=process.argv[2]==="base16";','const base16=true;');
++edit('process.env.WS_P0_LOCAL16="1";','');
++edit("async function run(enabled){","async function run(dock){\n  const enabled=true;");
++edit("const names=new Set(),load=p0Audit().load;","const names=new Set(),load=()=>null;");
++edit("work/memo-ssr","work/dock-ssr");
++edit('"import.meta.env.VITE_WS_PRIVATE_P0_SOLVER_REGIONS":\'"0"\',',
++  '"import.meta.env.VITE_WS_PRIVATE_P0_SOLVER_REGIONS":\'"1"\',"import.meta.env.VITE_WS_PRIVATE_P0_LOCAL_RAYS":\'"1"\',"import.meta.env.VITE_WS_PRIVATE_P0_DOCK_SWEEP":dock?\'"1"\':\'"0"\',');
++edit('      assert.deepEqual([...names].sort(),["local-index.ts","sealed-cells.ts"]);','      assert.equal(!!canvas.__p0DockSweepRead,dock);');
++edit("assert.equal(canvas.__p0SolverRead,undefined);","assert(canvas.__p0SolverRead);");
++const turns=()=>{
++  const west=rig.points.west,east=rig.points.east;
++  const log=[],total=west.rows.length+east.rows.length;
++  const snap=()=>canvas.__p0DockSweepRead?.()??null;
++  const initial=snap();
++  if(dock){
++    assert.equal(initial.initial,total);
++    assert.equal(initial.reused,6*total);
++  }
++  const first=w.bodies.len();
++  const timeline=createHash("sha256"),phases=[];
++  const digest=()=>{
++    const rows=west.rows.map(({c})=>[c.handle,c.isEnabled(),c.translation(),c.rotation()]);
++    timeline.update(JSON.stringify([rows,west.pin.translation(),west.observe(),canvas.__p0SealedRead().active]));
++  };
++  for(const side of ["store","through"]){
++    assert(rig.request("west",side));
++    let n=0;
++    do{
++      rig.prepareFixed(1/60);
++      if(n===0&&dock)assert.equal(snap().revoked,west.rows.length,"invalidate before solver");
++      w.step();n++;
++      assert.equal(w.bodies.len(),first);
++      assert.deepEqual(canvas.__p0SealedRead().buffers,[true,true]);
++      assert(!canvas.__p0SealedRead().fallback);
++      assert(west.pin.isEnabled()&&east.pin.isEnabled()&&pin.isEnabled());
++      assert(n<=90);
++      if(phases.at(-1)!==west.stage)phases.push(west.stage);
++      digest();
++    }while(west.stage!=="dock");
++    const seen=rig.feedback("west");
++    assert(seen.valid&&seen.set===side&&seen.pin===side&&seen.runningHeadProved);
++    log.push({side,n,seen});
++  }
++  // A direct raw write through an existing body reference must revoke
++  // reuse before the very next sweep, even when its coordinates are equal.
++  const row=east.rows[0],pos=row.body.translation();
++  w.bodies.raw.rbSetNextKinematicTranslation(row.body.handle,pos.x,pos.y,pos.z);
++  const raw=snap();
++  if(dock)assert.equal(raw.revoked,west.rows.length+1);
++  w.step();digest();
++  assert.equal(canvas.__p0SolverRead().restored,canvas.__p0SolverRead().steps);
++  return {total,initial,raw,phases,log,sha256:timeline.digest("hex"),
++    steps:canvas.__p0SolverRead().steps,scans:canvas.__p0SealedRead().scans,after:snap()};
++};
++edit("    mine.stationary=false;", "    const motion=("+turns.toString()+")();\n    mine.stationary=false;");
++edit('base:16,loaded:[...names].sort(),solver:false','base:21,solver:true');
++edit("const result={enabled,version:", "const result={enabled,dock,motion,version:");
++edit("assert(b.calls<a.calls);","assert.equal(b.calls,a.calls);\nassert.deepEqual(b.motion.log,a.motion.log);\nassert.deepEqual(b.motion.phases,a.motion.phases);\nassert.equal(b.motion.sha256,a.motion.sha256);\nassert.equal(b.motion.steps,a.motion.steps);\nassert.equal(a.motion.scans-b.motion.scans,b.motion.after.reused);");
++edit('Production stage 16 index and sealed source only.','Stage 21 with dock sweep OFF and ON.');
++const p=spawnSync(process.execPath,["--input-type=module","-"],{input:src,encoding:"utf8",windowsHide:true,maxBuffer:5000000});
++if(p.status)throw Error(p.stderr.slice(-1250));
++const result=JSON.parse(p.stdout);
++assert.equal(result.status,"PASS");
++assert.equal(result.b.blockedRequests,4);
++assert.equal(result.b.events.length,26);
++const out={input:sha(src),status:"PASS",scope:result.scope,
++  sides:[result.a,result.b].map(x=>({dock:x.dock,calls:x.calls,version:x.version,stock:x.stock,bodies:x.bodies,colliders:x.colliders,
++    motion:x.motion,blockedRequests:x.blockedRequests,events:x.events.length,eventsSHA256:sha(JSON.stringify(x.events)),buffers:x.link.after.buffers}))};
++fs.writeFileSync("checks/p0/22-native.json",JSON.stringify(out,null,2)+"\n",{flag:"wx"});
++console.log(out.sides.map(x=>[x.events,x.motion.initial,x.motion.after,x.motion.scans,x.motion.phases]));
+diff --git a/tests/p0-dock-web.mjs b/tests/p0-dock-web.mjs
+new file mode 100644
+index 0000000000000000000000000000000000000000..8a0335e5f387115a5e6d4d2626742c5c8d9162d0
+--- /dev/null
++++ b/tests/p0-dock-web.mjs
+@@ -0,0 +1,104 @@
++// One isolated cloud Chromium, fresh context per side. Original game loop,
++// synthetic key transitions, no timer manipulation and no FPS claims.
++import fs from "node:fs";
++import {join,resolve,extname,sep} from "node:path";
++import {createHash} from "node:crypto";
++import assert from "node:assert/strict";
++import {chromium} from "playwright";
++import {fixtures,url} from "./p0-fixture.mjs";
++const read=fs.readFileSync,sha=b=>createHash("sha256").update(b).digest("hex");
++assert.equal(sha(read("tests/p0-fixture.mjs")),"89b8cd55a68f65e4f1f000e2fe1ce86fd37d060ee2ac8f94909493ef0eaffc25");
++const lab=resolve("../dock-confirm-audit/checks/p0/work");
++const work=fs.mkdtempSync(resolve("checks/p0/work/cloud22-"));
++const file=join(work,"private.json");
++const seed=await fixtures(work);
++const mime={".html":"text/html; charset=utf-8",".js":"text/javascript",".css":"text/css",".json":"application/json",".wasm":"application/wasm",".glb":"model/gltf-binary",".gltf":"model/gltf+json",".png":"image/png",".jpg":"image/jpeg",".mp3":"audio/mpeg",".ogg":"audio/ogg",".wav":"audio/wav",".ktx2":"image/ktx2",".svg":"image/svg+xml"};
++const report={status:"HOLD",scope:"Cloud Chromium, independent P0 map, synthetic inputs, software renderer. No desktop FPS.",samples:[]};
++const save=()=>fs.writeFileSync(file,JSON.stringify(report));
++console.log("private",work.split(sep).at(-1));
++process.env.TMP=process.env.TEMP=process.env.TMPDIR=work;
++const executablePath=process.env.P0_CHROMIUM??resolve("../../../../windstars-s6b/.studio-build/tmp/chromium");
++const browser=await chromium.launch({executablePath,headless:true,timeout:45000,args:[
++  "--disable-background-networking","--disable-sync","--mute-audio","--no-first-run","--disable-extensions",
++  "--use-gl=angle","--use-angle=swiftshader","--enable-unsafe-swiftshader","--disable-dev-shm-usage"]});
++try{
++  report.browser=browser.version();
++  for(const tag of process.argv[2]==="--candidate-only"?["b22"]:["a21","b22"]){
++    const web=join(lab,tag),{old,slot,seed:source}=seed("meadow",1);
++    const meta=JSON.parse(read(join(lab,"..",tag+".build.json")));
++    const files=fs.readdirSync(web,{recursive:true}).sort().flatMap(name=>{
++      const f=join(web,name),st=fs.lstatSync(f);assert(!st.isSymbolicLink());
++      return st.isFile()?[{name,bytes:st.size,sha256:sha(read(f))}]:[];
++    });
++    assert.equal(sha(JSON.stringify(files)),meta.receipt.result.sha256);
++    const row={tag,errors:[],faults:[],seed:sha(JSON.stringify(old)),inventory:meta.receipt.result};
++    report.samples.push(row);save();
++    const allowed=new Set(files.map(f=>"/"+f.name));
++    const ctx=await browser.newContext({viewport:{width:1280,height:720},deviceScaleFactor:1,hasTouch:true,serviceWorkers:"block"});
++    try{
++      await ctx.addInitScript(({old,url})=>{
++        if(location.origin!==url)return;
++        for(const [key,value] of Object.entries(old))localStorage.setItem(key,value);
++        function capture(){
++          const c=document.querySelector("#world"),steps=c?.__p0SealedRead?.()?.steps;
++          if(!steps||steps<24||document.body.dataset.ready!=="1"){requestAnimationFrame(capture);return}
++          const gl=c.getContext("webgl2"),w=gl.drawingBufferWidth,h=gl.drawingBufferHeight;
++          const data=new Uint8Array(w*h*4);gl.readPixels(0,0,w,h,gl.RGBA,gl.UNSIGNED_BYTE,data);
++          const error=gl.getError(),nonempty=data.some((x,i)=>i%4!==3&&x>20);
++          crypto.subtle.digest("SHA-256",data).then(b=>globalThis.__p22Image={steps,w,h,nonempty,error,
++            rgba:Array.from(new Uint8Array(b),n=>n.toString(16).padStart(2,"0")).join("")});
++        }
++        requestAnimationFrame(capture);
++      },{old,url});
++      await ctx.route("**/*",async route=>{
++        const u=new URL(route.request().url()),name=decodeURIComponent(u.pathname);
++        if(u.origin!==url){row.faults.push("non-local");return route.abort()}
++        if(!allowed.has(name)){
++          if(!["/favicon.ico","/sw.js","/__windstars_installed_build.json"].includes(name))row.faults.push(name);
++          return route.fulfill({status:404});
++        }
++        const f=resolve(web,"."+name);assert(f.startsWith(web+sep));
++        await route.fulfill({body:read(f),contentType:mime[extname(f)]??"application/octet-stream"});
++      });
++      const page=await ctx.newPage();
++      page.on("pageerror",e=>{row.errors.push(String(e.message).slice(0,320));save()});
++      const readSave=async()=>{
++        const v=await page.evaluate(({keys,slot})=>({old:keys.map(k=>localStorage.getItem(k)),copy:localStorage.getItem(slot)}),{keys:Object.keys(old),slot});
++        assert.deepEqual(v.old,Object.values(old));assert(v.copy);
++        const copy=JSON.parse(v.copy);
++        for(const k of ["worldId","saveSchemaVersion","stars","unlocked","enabled"])assert.deepEqual(copy[k],source[k],k);
++        assert.equal(copy.prefs.quality,1);assert.equal(copy.prefs.adaptive,false);
++        return v.old.map(sha);
++      };
++      const state=()=>page.evaluate(()=>{
++        const c=document.querySelector("#world"),d=c.dataset,gl=c.getContext("webgl2"),ext=gl.getExtension("WEBGL_debug_renderer_info");
++        const j=k=>JSON.parse(d[k]??"null"),yard=j("m02UnifiedYard"),shaft=j("m02TideShaft");
++        return {ready:document.body.dataset.ready,loading:document.querySelector("#loading")?.textContent,
++          gpu:gl.getParameter(ext?ext.UNMASKED_RENDERER_WEBGL:gl.RENDERER),res:[c.width,c.height],lost:gl.isContextLost(),
++          sealed:j("m02RecoveredForge"),owners:j("m02Unified")?.owners?.length,steps:c.__p0SealedRead?.()?.steps,
++          shader:!!window.__p21,shaft:{id:shaft?.id,closed:shaft?.noPublicRouting,port:shaft?.closedPort,cap:shaft?.externalCap},
++          yard:{receiver:yard?.receiver,grant:yard?.routeGrant,mine:yard?.mine?.xyz,occupied:yard?.occupiedAvatar},jade:!!j("m02JadeMirror")?.authorized};
++      });
++      try{
++        await page.goto(url+"/index.html",{waitUntil:"domcontentloaded",timeout:60000});
++        await page.waitForFunction(()=>document.body.dataset.ready==="1"||document.querySelector("#loading")?.textContent?.includes("加载失败"),null,{timeout:180000,polling:500});
++        row.boot=await state();save();console.log(tag,"ready",row.boot.ready,row.boot.steps,row.boot.gpu,row.boot.res);
++        assert.equal(row.boot.ready,"1");assert(row.boot.shader&&!row.boot.lost);
++        row.before=await readSave();save();
++        await page.waitForFunction(()=>window.__p22Done&&window.__p22Image,null,{timeout:780000,polling:600});
++        row.audit=await page.evaluate(()=>window.__p21.stop());
++        row.image=await page.evaluate(()=>window.__p22Image);
++        row.after=await readSave();row.end=await state();save();
++        assert.deepEqual(row.before,row.after);assert.equal(row.after.length,8);
++        assert.equal(row.errors.length+row.faults.length,0);
++        console.log(tag,row.image,row.audit.steps.length,row.audit.end.dock,row.audit.streams.map(r=>r.step));
++      }catch(e){
++        row.reason=String(e).slice(0,290);
++        row.state=await state().catch(()=>null);save();
++        row.partial=await page.evaluate(()=>({audit:window.__p21?.stop(),image:window.__p22Image})).catch(()=>null);
++        save();console.error(row.errors,row.faults,row.state);throw e;
++      }
++    }finally{await ctx.close()}
++  }
++  report.status="COLLECTED";save();
++}finally{await browser.close();save()}

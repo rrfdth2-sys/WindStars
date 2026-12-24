@@ -1,0 +1,66 @@
+{
+  "stage": "22-dock",
+  "parent": "ebb89623372c240650f5bf95187ceb2efb0f532d",
+  "patchBase": "Original 797-file P0 independent candidate + exact changes.patch sequence through stage 21",
+  "source": {
+    "src/cartography/m02-s43-carrier.ts": {
+      "before": "dd2a53c2f24d0866387124f9883e814fa2a34316c691e3315630d35789a825f0",
+      "after": "89a27fef0fc9c52f7287ecc640044635826ca8e7988f2bf4a5d95c04d8d64b93"
+    },
+    "src/world/sealed-cells.ts": {
+      "before": "4dd49371450ac800df6c6eb4d578f03131f987fba22a37f7dd9f3af8f49ed691",
+      "after": "dc76face664df988fa082561a61c63d398023e1fd0fbe29d17524bedd69dbada"
+    },
+    "src/world/dock-sweep.ts": {
+      "before": null,
+      "after": "9db62d4e9e076111b911015c7280545610516a13db4f1f12c80030ce541d3530"
+    },
+    "tests/p0-dock-audit.mjs": {
+      "before": null,
+      "after": "864cccd3332d1db687c85025a4646f3e64cad1431ce64e99da638082f13159a8"
+    },
+    "tests/p0-dock-cloud.mjs": {
+      "before": null,
+      "after": "f677af273f3655145085f02e030a2b045ca856770542c3474b3f77110b2fec5c"
+    },
+    "tests/p0-dock-web.mjs": {
+      "before": null,
+      "after": "81cee8c1eaacfc04ace582eeb49f84171da4c17f98978ee8f65d2b04fd186f23"
+    },
+    "tests/p0-dock-native.mjs": {
+      "before": null,
+      "after": "d4704266e19727d6713e4004c3a1bf33f76a21095662605e104438dfb81770e8"
+    },
+    "tests/p0-dock-boundary.mjs": {
+      "before": null,
+      "after": "a37af622e351aae5892f10a54ea5d94106c21c0d6372d8f3ae4f85a2bf0252fa"
+    }
+  },
+  "patches": {
+    "runtime.patch": {
+      "files": 3,
+      "sha256": "9a2babbec5c34cb66a9714ff4a0d72d8b8e0f6f0b53f1ae9e5827105ae707308",
+      "roundTrip": "PASS",
+      "bytes": 8238
+    },
+    "changes.patch": {
+      "files": 8,
+      "sha256": "bcddf833512f38400efca3efbfe356906baeef3cf034f2a99af0e183c924baf5",
+      "roundTrip": "PASS",
+      "bytes": 35009
+    },
+    "windows-uncommitted.patch": {
+      "files": 2,
+      "sha256": "6802b1618e916ca0730580312820d130de435e393da8631275f210e68fe19635",
+      "roundTrip": "PASS",
+      "bytes": 5258
+    }
+  },
+  "windowsHead": {
+    "src/cartography/m02-s43-carrier.ts": "89a27fef0fc9c52f7287ecc640044635826ca8e7988f2bf4a5d95c04d8d64b93",
+    "src/world/sealed-cells.ts": "c5d5298832e5dc7d655b88a9492ee6e34545d81c894243ef9b22a4f9dceb8ed0",
+    "src/world/dock-sweep.ts": "db4c60af335ba751201c1f9d3021afeb2bc8a20cda8085a72f1b12d4294b6117",
+    "tests/p0-dock-native.mjs": "d4704266e19727d6713e4004c3a1bf33f76a21095662605e104438dfb81770e8"
+  },
+  "patchSHA256": "bcddf833512f38400efca3efbfe356906baeef3cf034f2a99af0e183c924baf5"
+}
