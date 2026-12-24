@@ -1,0 +1,54 @@
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -1280,7 +1280,12 @@
+     if(label)meter.style.setProperty("--charge",String(game.chargeFill));
+     if (swordButton.classList.contains("sword-ready") !== chargeReady)
+       swordButton.classList.toggle("sword-ready", chargeReady);
+-    game.fx.traceBlade(hero.bone("blade"),game.anim,game.motion.age,paused?0:dt,game.motion.spiral,hero.root.position,game.motion.power);
++    // Between fixed steps a valid release keeps its latched tier. A
++    // cancellation has no queued heavy and must extinguish immediately.
++    const glowTier = game.anim === "charge" && game.hold < 0
++      ? game.queue.find(q => q.code === "heavy")?.level ?? null
++      : stage;
++    game.fx.traceBlade(hero.bone("blade"),game.anim,game.motion.age,paused?0:dt,game.motion.spiral,hero.root.position,game.motion.power,glowTier);
+     rail?.draw(acc/step);
+     rail?.updateUI();
+     game.fx.draw(paused ? 0 : dt, p, game.anim === "frost");
+--- a/src/effects.ts
++++ b/src/effects.ts
+@@ -41,13 +41,16 @@
+   private gathering = new T.InstancedMesh(
+     new T.OctahedronGeometry(1),
+     new T.MeshBasicMaterial({transparent:true,depthWrite:false}), 36);
+-  private chargeLight(bone:T.Object3D,name:string,t:number,power:number){
+-    const holding=name==="charge",release=name==="heavy"&&t<.22;
++  private chargeLight(bone:T.Object3D,name:string,t:number,power:number,tier?:number|null){
++    const holding=name==="charge" && tier!==null,release=name==="heavy"&&t<.22;
+     const light=this.gathering;
+     light.visible=(holding&&t>.215)||release;
+     if(!light.visible)return;
+     const phase=holding?t+.12:charges[(power||1)-1].at+t;
+-    const count=phase>=charges[2].at?36:phase>=charges[1].at?24:12;
++    // The HUD and combat controller own charge tiers. Preserve the
++    // animation-time fallback for standalone previews without a controller.
++    const count = holding && tier != null ? 12 * clamp(tier, 1, 3)
++      : phase>=charges[2].at?36:phase>=charges[1].at?24:12;
+     light.material.opacity=holding?clamp((t-.215)*10):1-t/.22;
+     bone.updateWorldMatrix(true,false);
+     light.matrix.copy(bone.matrixWorld);
+@@ -194,9 +197,12 @@
+     c.needsUpdate=geo.attributes.position.needsUpdate=true;
+     geo.setDrawRange(0,48*6);
+   }
+-  traceBlade(bone:T.Object3D,name:string,t:number,dt:number,spiral?:{active:boolean,invert:number,planted?:boolean},root?:T.Vector3,power=1){
+-    if(!dt)return;
+-    this.chargeLight(bone,name,t,power);
++  traceBlade(bone:T.Object3D,name:string,t:number,dt:number,spiral?:{active:boolean,invert:number,planted?:boolean},root?:T.Vector3,power=1,tier?:number|null){
++    if(!dt){
++      if(name==="charge" && tier===null)this.gathering.visible=false;
++      return;
++    }
++    this.chargeLight(bone,name,t,power,tier);
+     if (spiral?.active && root) return this.spiralTrace(bone,root,spiral.planted?0:spiral.invert);
+     const aerial = airBeat(name),drive=driveBeat(name);
+     const skill=name==="heavy" || !!aerial;

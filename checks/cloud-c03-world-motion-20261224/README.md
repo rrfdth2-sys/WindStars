@@ -263,3 +263,22 @@ node tests/c03-world-motion/run.mjs "$NO_POSE" "$R8_WEB" pose > no-pose.json
 node tests/c03-world-motion/run.mjs "$FIVE_PATCH_SOURCE" "$R8_WEB" pose > final-pose.json
 node tests/c03-world-motion/compare-pose.mjs no-pose.json final-pose.json
 ```
+
+## 蓄力档位、取消与渲染时钟
+
+用 [entry-loader](../../tests/c03-world-motion/entry-loader.mjs) 直接取 main.ts 的帧时钟、插值、跟随、角色更新及技能反馈代码。固定步长 60 Hz，按 10/20/30/60/120 Hz 和包含 145 ms 停顿的混合间隔采样。事件在指定物理步之前注入。模拟控件与绘图统计，读取真实骨骼、剑轨、发光实例数组和界面状态。未绘制 WebGL，未测真实屏幕触摸延迟。
+
+[原观测 33/48](entry-measure.json)中，连续采样记录到 18 帧发光数量晚于控制器。物理第 60 步已进入二档，剑身仍是 12 个光点。第 99 步已进入三档，剑身还是 24 个光点。取消后尚未跨过下个物理步以及暂停时都会留光。
+
+[第六份差分](charge-feedback.patch)使光点数量与控制器档位同步，取消时灭光，正常松开则沿用已入队的释放档位。不传档位的独立预览保留原行为。未改变伤害、窗口或时长。[修复后 48/48](entry-glow.json)，三档松手均只结算一次。36 组连续序列共 8,179 步、6,199 帧，覆盖四连、蓄力、取消后重按、空连、跳落和移动。[逐项对照](entry-feedback-comparison.json)确认路径、命中调用顺序、姿态状态、剑轨几何摘要、角色插值锚点检查及各项计数一致。命中调用和目标实际失血分开测量。重新从原版按顺序应用六份差分，类型检查通过，本套回执逐字节一致。
+
+```sh
+node tests/c03-world-motion/run.mjs "$FIVE_PATCH_SOURCE" "$R8_WEB" entry > entry-measure.json
+# 上一条预期返回 1，保留 HOLD 结果。
+PATCH="$PWD/checks/cloud-c03-world-motion-20261224/charge-feedback.patch"
+git -C "$FIVE_PATCH_SOURCE" apply --check "$PATCH"
+git -C "$FIVE_PATCH_SOURCE" apply "$PATCH"
+git -C "$FIVE_PATCH_SOURCE" apply -R --check "$PATCH"
+node tests/c03-world-motion/run.mjs "$FIVE_PATCH_SOURCE" "$R8_WEB" entry > entry-glow.json
+node tests/c03-world-motion/compare-entry.mjs feedback entry-measure.json entry-glow.json
+```

@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 const root = resolve(process.argv[2] || '.');
 if (!process.argv[3]) throw Error('usage: node run.mjs <R8-source> <R8-web>');
 const web = resolve(process.argv[3]);
-const suites = { core: 'cases.ts', contact: 'contact.ts', gait: 'gait.ts', pose: 'pose.ts', legacy: 'legacy.ts', spiral: 'spiral.ts', camera: 'camera.ts', sole: 'sole.ts', transfer: 'transfer.ts', transitions: 'transitions.ts' };
+const suites = { core: 'cases.ts', contact: 'contact.ts', gait: 'gait.ts', pose: 'pose.ts', legacy: 'legacy.ts', spiral: 'spiral.ts', camera: 'camera.ts', sole: 'sole.ts', transfer: 'transfer.ts', transitions: 'transitions.ts', entry: 'entry.ts' };
 const suite = process.argv[4] ?? 'core';
 assert(Object.hasOwn(suites, suite), 'unknown native suite');
 const req = createRequire(join(root, 'package.json'));
@@ -54,9 +54,13 @@ const gate = segment(
   'function keyEvent(e:KeyboardEvent,down:boolean)',
   '  const lap=o.lap;',
 );
-const host = here('host.ts');
+let host = here('host.ts');
+if (suite === 'entry') {
+  const { install } = await import('./entry-loader.mjs');
+  host = install({ host, main, segment });
+}
 const projection = 'new T.PerspectiveCamera(53, 16 / 9, 0.1, 500)';
-const initial = suite === 'camera' ? segment(main, 'new T.PerspectiveCamera(', ',\n    scene = new T.Scene();') : projection;
+const initial = ['camera','entry'].includes(suite) ? segment(main, 'new T.PerspectiveCamera(', ',\n    scene = new T.Scene();') : projection;
 if (suite === 'camera') assert.equal(initial, 'new T.PerspectiveCamera(56, 1, 0.07, 950)');
 const assembly = host.replace(projection, () => initial)
   .replace('/* INPUT */', () => input + '\n }')
@@ -127,7 +131,7 @@ const audit = {
   physics: hash(read('src/physics.ts')),
   suite,
   ...(originals && { originals }),
-  tests: hash((originals ? here('legacy-loader.mjs') : '') + here('run.mjs') + here('host.ts') + cases),
+  tests: hash((suite === 'entry' ? here('entry-loader.mjs') : '') + (originals ? here('legacy-loader.mjs') : '') + here('run.mjs') + here('host.ts') + cases),
   node: process.versions.node,
   versions: Object.fromEntries(
     ['three', '@dimforge/rapier3d-compat', 'esbuild', 'typescript'].map((p) => [

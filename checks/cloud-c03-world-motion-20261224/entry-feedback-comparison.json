@@ -1,0 +1,61 @@
+{
+  "mode": "feedback",
+  "scope": "Native entry bodies. No GPU or frame-time measurement.",
+  "before": "3d48364aac53acc9de10e72d7ca4970070f405c9b625d1ca482818b4ae5efbeb",
+  "after": "4306f6d9d244d178134b0c2224f480d0958e1c228127d59c8d84a2b850bb1ab1",
+  "tests": "5308b85a7b02980b131a12fb501337e23bc8f8fcd624db1c0061b8a3b91df3b8",
+  "pass": [
+    33,
+    48
+  ],
+  "fixed": [
+    "charge / 10 Hz entry",
+    "cancel / 10 Hz entry",
+    "charge / 20 Hz entry",
+    "cancel / 20 Hz entry",
+    "charge / 30 Hz entry",
+    "cancel / 30 Hz entry",
+    "charge / 60 Hz entry",
+    "cancel / 60 Hz entry",
+    "charge / 120 Hz entry",
+    "cancel / 120 Hz entry",
+    "charge / mixed Hz entry",
+    "charge tier / physics tick 60",
+    "charge tier / physics tick 99",
+    "cancel between two fixed steps",
+    "paused after control release / no stale light"
+  ],
+  "notes": [
+    {
+      "tick": 60,
+      "level": 2,
+      "from": 12,
+      "to": 24
+    },
+    {
+      "tick": 99,
+      "level": 3,
+      "from": 24,
+      "to": 36
+    }
+  ],
+  "sampledMismatch": 18,
+  "series": 36,
+  "ticks": 8179,
+  "frames": 6199,
+  "samePaths": true,
+  "sameImpacts": true,
+  "sameRibbonDigests": true,
+  "traceBlade": [
+    {
+      "calls": 6199,
+      "matrixProducts": 19768,
+      "worldRefresh": 22239
+    },
+    {
+      "calls": 6199,
+      "matrixProducts": 19768,
+      "worldRefresh": 22239
+    }
+  ]
+}
