@@ -1,0 +1,440 @@
+{
+  "scope": "L1 native R8 source, real Rapier, R20 rig, synthetic input and fixtures. No rendered WebGL, Android or player saves.",
+  "webManifest": "72eaf861ab7037f0e7b4f7d47fc77b2d1f3f3343cebc7b6fa0c3bdb29be5e98d",
+  "shaftPin": "4677cfc2ae3910c69fa8c5bbf40c958051edca38982b0aa26a8a67cb614abd40",
+  "webFiles": 95,
+  "model": "c2b450c4da6da32c73ddd0527d7e95f69133e4d8b05be9b4452778aa74aa4588",
+  "sourceFiles": 78,
+  "sourceTree": "f351ca1fc45bc5d5847c3dfe169b19b163687aa1437c20503ca1a2fe80dfdf21",
+  "entry": "ea0beeaba834f8728b53b6c8fc8f7a18ab0e19db3b3fea3fa37f0c9d94c957bf",
+  "game": "267b2bd71a34f7f7576035d3720c9df0237e23e25bf8b466c2cca8cc19373e91",
+  "physics": "e01b862a1ed54a67ec2bceabf92f138a50aa686a14ae970ff0e0add41790f00a",
+  "suite": "camera",
+  "tests": "d56a1ff8178998c6e4a8db22a766c88d19294a27385f57697bf358ff75337586",
+  "node": "24.24.0",
+  "versions": {
+    "three": "0.180.0",
+    "@dimforge/rapier3d-compat": "0.17.3",
+    "esbuild": "0.25.12",
+    "typescript": "5.9.3"
+  },
+  "cases": [
+    {
+      "name": "open / touch left and right",
+      "ok": true,
+      "result": {
+        "right": 0.18,
+        "left": -0.18,
+        "layer1": true
+      }
+    },
+    {
+      "name": "open / mouse left and right",
+      "ok": true,
+      "result": {
+        "right": 0.18,
+        "left": -0.18,
+        "layer1": true
+      }
+    },
+    {
+      "name": "auto-close / touch left and right",
+      "ok": true,
+      "result": {
+        "right": 0.18,
+        "left": -0.18,
+        "layer1": false
+      }
+    },
+    {
+      "name": "auto-close / mouse left and right",
+      "ok": true,
+      "result": {
+        "right": 0.18,
+        "left": -0.18,
+        "layer1": false
+      }
+    },
+    {
+      "name": "shoulder / touch left and right",
+      "ok": true,
+      "result": {
+        "right": 0.18,
+        "left": -0.18,
+        "layer1": true
+      }
+    },
+    {
+      "name": "shoulder / mouse left and right",
+      "ok": true,
+      "result": {
+        "right": 0.18,
+        "left": -0.18,
+        "layer1": true
+      }
+    },
+    {
+      "name": "bench / touch left and right",
+      "ok": true,
+      "result": {
+        "right": 0.18,
+        "left": -0.18,
+        "layer1": true
+      }
+    },
+    {
+      "name": "bench / mouse left and right",
+      "ok": true,
+      "result": {
+        "right": 0.18,
+        "left": -0.18,
+        "layer1": true
+      }
+    },
+    {
+      "name": "shaft / touch left and right",
+      "ok": true,
+      "result": {
+        "right": 0.18,
+        "left": -0.18,
+        "layer1": true
+      }
+    },
+    {
+      "name": "shaft / mouse left and right",
+      "ok": true,
+      "result": {
+        "right": 0.18,
+        "left": -0.18,
+        "layer1": true
+      }
+    },
+    {
+      "name": "shaft-close / touch left and right",
+      "ok": true,
+      "result": {
+        "right": 0.18,
+        "left": -0.18,
+        "layer1": false
+      }
+    },
+    {
+      "name": "shaft-close / mouse left and right",
+      "ok": true,
+      "result": {
+        "right": 0.18,
+        "left": -0.18,
+        "layer1": false
+      }
+    },
+    {
+      "name": "photo / touch left and right",
+      "ok": true,
+      "result": {
+        "right": 0.18,
+        "left": -0.18,
+        "layer1": true
+      }
+    },
+    {
+      "name": "photo / mouse left and right",
+      "ok": true,
+      "result": {
+        "right": 0.18,
+        "left": -0.18,
+        "layer1": true
+      }
+    },
+    {
+      "name": "open / gamepad right stick",
+      "ok": true,
+      "result": {
+        "right": 0.18,
+        "left": -0.18,
+        "disconnected": -0.18
+      }
+    },
+    {
+      "name": "auto-close / gamepad right stick",
+      "ok": true,
+      "result": {
+        "right": 0.18,
+        "left": -0.18,
+        "disconnected": -0.18
+      }
+    },
+    {
+      "name": "shoulder / gamepad right stick",
+      "ok": true,
+      "result": {
+        "right": 0.18,
+        "left": -0.18,
+        "disconnected": -0.18
+      }
+    },
+    {
+      "name": "bench / gamepad right stick",
+      "ok": true,
+      "result": {
+        "right": 0.18,
+        "left": -0.18,
+        "disconnected": -0.18
+      }
+    },
+    {
+      "name": "shaft / gamepad right stick",
+      "ok": true,
+      "result": {
+        "right": 0.18,
+        "left": -0.18,
+        "disconnected": -0.18
+      }
+    },
+    {
+      "name": "shaft-close / gamepad right stick",
+      "ok": true,
+      "result": {
+        "right": 0.18,
+        "left": -0.18,
+        "disconnected": -0.18
+      }
+    },
+    {
+      "name": "photo / gamepad right stick",
+      "ok": true,
+      "result": {
+        "right": 0.18,
+        "left": -0.18,
+        "disconnected": -0.18
+      }
+    },
+    {
+      "name": "single drag survives auto-close and returns",
+      "ok": true,
+      "result": [
+        [
+          0.075,
+          true
+        ],
+        [
+          0.15,
+          false
+        ],
+        [
+          0.225,
+          true
+        ],
+        [
+          0.025,
+          false
+        ],
+        [
+          -0.075,
+          true
+        ]
+      ]
+    },
+    {
+      "name": "shaft to surface and dismount preserve look",
+      "ok": true,
+      "result": [
+        0.325,
+        0.325,
+        0.325,
+        0.175
+      ]
+    },
+    {
+      "name": "wrap at both poles and clamp pitch",
+      "ok": true,
+      "result": [
+        [
+          3.13,
+          1.39
+        ],
+        [
+          -3.128185,
+          1.39
+        ],
+        [
+          -3.125,
+          -1.32
+        ],
+        [
+          3.128185,
+          -1.32
+        ],
+        [
+          0,
+          1.08
+        ]
+      ]
+    },
+    {
+      "name": "pinch isolates zoom then surviving finger resumes look",
+      "ok": true,
+      "result": {
+        "min": 2.2,
+        "max": 13,
+        "resumed": -0.08
+      }
+    },
+    {
+      "name": "stale drag ignored / pointercancel",
+      "ok": true
+    },
+    {
+      "name": "stale drag ignored / lostpointercapture",
+      "ok": true
+    },
+    {
+      "name": "stale drag ignored / blur",
+      "ok": true
+    },
+    {
+      "name": "while moving / -1 across the yaw wrap",
+      "ok": true,
+      "result": {
+        "x": 0.07947,
+        "z": 2.151937,
+        "heading": 3.091593
+      }
+    },
+    {
+      "name": "while moving / 1 across the yaw wrap",
+      "ok": true,
+      "result": {
+        "x": -0.079601,
+        "z": 2.149684,
+        "heading": -3.091593
+      }
+    },
+    {
+      "name": "direct turn / first fresh step",
+      "ok": true,
+      "result": {
+        "camera": 1.570796,
+        "x": 1.601057,
+        "z": 0.015955,
+        "yaw": -1.566463,
+        "heading": 1.570796,
+        "speed": 4.592329,
+        "dir": [
+          4.592756,
+          0
+        ]
+      }
+    },
+    {
+      "name": "photo exit / first fresh step matches direct turn",
+      "ok": true,
+      "result": {
+        "camera": 1.570796,
+        "x": 1.601057,
+        "z": 0.015955,
+        "yaw": -1.566463,
+        "heading": 1.570796,
+        "speed": 4.592329,
+        "dir": [
+          4.592756,
+          0
+        ]
+      }
+    },
+    {
+      "name": "direct turn / cross-axis displacement under 2 mm over 25 steps",
+      "ok": false,
+      "result": {
+        "camera": 1.570796,
+        "x": 1.601057,
+        "z": 0.015955,
+        "yaw": -1.566463,
+        "heading": 1.570796,
+        "speed": 4.592329,
+        "dir": [
+          4.592756,
+          0
+        ]
+      },
+      "failure": "lateral movement on the synthetic lane"
+    },
+    {
+      "name": "zoom / equal elapsed time / ground",
+      "ok": false,
+      "result": {
+        "10": 55.222455,
+        "20": 54.646435,
+        "30": 54.219709,
+        "40": 53.903583,
+        "60": 53.495897,
+        "90": 53.201617,
+        "120": 53.081971
+      },
+      "failure": "equal 200 ms produced unequal fields of view"
+    },
+    {
+      "name": "zoom / equal elapsed time / flight",
+      "ok": false,
+      "result": {
+        "10": 59.110181,
+        "20": 61.41426,
+        "30": 63.121164,
+        "40": 64.385669,
+        "60": 66.016413,
+        "90": 67.193534,
+        "120": 67.672115
+      },
+      "failure": "equal 200 ms produced unequal fields of view"
+    },
+    {
+      "name": "zoom / equal elapsed time / dodge",
+      "ok": false,
+      "result": {
+        "10": 58.073454,
+        "20": 59.609507,
+        "30": 60.747443,
+        "40": 61.590446,
+        "60": 62.677609,
+        "90": 63.462356,
+        "120": 63.78141
+      },
+      "failure": "equal 200 ms produced unequal fields of view"
+    },
+    {
+      "name": "zoom / equal elapsed time / shaft",
+      "ok": true,
+      "result": {
+        "10": 53.903583,
+        "20": 53.903583,
+        "30": 53.903583,
+        "40": 53.903583,
+        "60": 53.903583,
+        "90": 53.903583,
+        "120": 53.903583
+      }
+    },
+    {
+      "name": "zoom / no time elapsed",
+      "ok": false,
+      "result": {
+        "before": 56,
+        "after": 55.582124
+      },
+      "failure": "{\"got\":55.58212392927517,\"expected\":56}"
+    }
+  ],
+  "state": "HOLD",
+  "rig": {
+    "bones": 65,
+    "clips": 28,
+    "atlasRendered": false
+  },
+  "viewScope": {
+    "rendered": false,
+    "manualToggle": false,
+    "realCamera": true,
+    "syntheticLayer": true
+  },
+  "pass": 33,
+  "total": 38
+}

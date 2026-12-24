@@ -1,0 +1,11 @@
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -1157,7 +1157,7 @@
+       camera.fov,
+       game.fly ? 68 : game.burst > 0 ? 64 : 53,
+       6,
+-      0.025,
++      dt, // Match the elapsed-time damping used by the rest of follow().
+     );
+     camera.updateProjectionMatrix();
+   }

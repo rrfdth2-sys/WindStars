@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 const root = resolve(process.argv[2] || '.');
 if (!process.argv[3]) throw Error('usage: node run.mjs <R8-source> <R8-web>');
 const web = resolve(process.argv[3]);
-const suites = { core: 'cases.ts', contact: 'contact.ts', gait: 'gait.ts', pose: 'pose.ts', legacy: 'legacy.ts', spiral: 'spiral.ts' };
+const suites = { core: 'cases.ts', contact: 'contact.ts', gait: 'gait.ts', pose: 'pose.ts', legacy: 'legacy.ts', spiral: 'spiral.ts', camera: 'camera.ts' };
 const suite = process.argv[4] ?? 'core';
 assert(Object.hasOwn(suites, suite), 'unknown native suite');
 const req = createRequire(join(root, 'package.json'));
@@ -30,6 +30,8 @@ const model = files.find((x) => x.name === 'liora.glb');
 assert.equal(manifest, '72eaf861ab7037f0e7b4f7d47fc77b2d1f3f3343cebc7b6fa0c3bdb29be5e98d', 'R8 web drift');
 assert.equal(files.length, 95);
 assert.equal(model?.sha256, 'c2b450c4da6da32c73ddd0527d7e95f69133e4d8b05be9b4452778aa74aa4588', 'R20 asset drift');
+const shaftPin = suite === 'camera' ? files.find((x) => x.name === 'v01f/ridge-tide-site.json')?.sha256 : undefined;
+if (suite === 'camera') assert.equal(shaftPin, '4677cfc2ae3910c69fa8c5bbf40c958051edca38982b0aa26a8a67cb614abd40');
 const main = read('src/main.ts');
 const combined = read('src/cartography/m02-dual-entry.ts');
 const trains = read('src/cartography/m02-jade-mirror-entry.ts');
@@ -52,7 +54,11 @@ const gate = segment(
   'function keyEvent(e:KeyboardEvent,down:boolean)',
   '  const lap=o.lap;',
 );
-const assembly = here('host.ts')
+const host = here('host.ts');
+const projection = 'new T.PerspectiveCamera(53, 16 / 9, 0.1, 500)';
+const initial = suite === 'camera' ? segment(main, 'new T.PerspectiveCamera(', ',\n    scene = new T.Scene();') : projection;
+if (suite === 'camera') assert.equal(initial, 'new T.PerspectiveCamera(56, 1, 0.07, 950)');
+const assembly = host.replace(projection, () => initial)
   .replace('/* INPUT */', () => input + '\n }')
   .replace('/* PHOTO */', () => photo)
   .replace('/* CAMERA */', () => camera)
@@ -83,6 +89,7 @@ const bundle = buildSync({
     'import.meta.env': JSON.stringify({
       DEV: false,
       PROD: false,
+      VITE_WS_M02_SHAFT_PIN: shaftPin,
       VITE_WS_M02_UNIFIED: '1',
       VITE_WS_M02_UNIFIED_YARD: '1',
     }),
@@ -110,6 +117,7 @@ const audit = {
   scope:
     'L1 native R8 source, real Rapier, R20 rig, synthetic input and fixtures. No rendered WebGL, Android or player saves.',
   webManifest: manifest,
+  ...(shaftPin && { shaftPin }),
   webFiles: files.length,
   model: model.sha256,
   sourceFiles: linked.length,

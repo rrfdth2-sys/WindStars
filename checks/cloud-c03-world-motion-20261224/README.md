@@ -172,3 +172,31 @@ node tests/c03-world-motion/run.mjs "$R8_SOURCE" "$R8_WEB" legacy > legacy.json
 ```sh
 node tests/c03-world-motion/run.mjs "$R8_SOURCE" "$R8_WEB" spiral > spiral.json
 ```
+
+## 视角方向和变焦时序
+
+[原始相机](camera-before.json)取前三份补丁的独立副本。[第四份补丁](camera-elapsed.patch)只把普通跟随相机的硬编码帧时长改为入口收到的实际 dt，沿用原有阻尼系数和 53°、64°、68° 三个目标。地下镜头已按 dt 处理，保持原样。[修复后](camera-after.json)从 33/38 到 **37/38，HOLD**。
+
+|同一动作固定 200 ms|原 10 Hz|原 120 Hz|修复后 10、20、30、40、60、90、120 Hz|
+|---|---:|---:|---:|
+|地面|55.222455°|53.081971°|53.903583°|
+|飞行|59.110181°|67.672115°|64.385669°|
+|闪避|58.073454°|63.781410°|61.590446°|
+|地下乘坐|53.903583°|53.903583°|53.903583°|
+
+从入口的 56° 初始投影开始，零时间更新保持原值。三种操作方式均读回真实 Three 相机方向向量，触摸左右各 36 px 对应 ±0.18 rad。在开阔、贴墙自动隐藏、绕肩、座位、模拟地下层和拍照视角下保持方向。含旋转跨越 ±π、夹角限制、双指缩放、丢失捕获与重新握持、手柄断连。此 R8 入口没有找到独立手动第一、第三人称选择，不能用自动隐藏代替其验收。地下层和移动中服务状态由夹具提供，障碍来自 Rapier，未启动真实列车或浏览器。
+
+退出拍照后重新推杆与直接转身的角度、速度和位移一致。90° 转向后沿 X 前行 25 步，X 位移 1.601057 m，Z 位移 0.015955 m，终态 Z 速度为零。两种入口均不满足附加的 2 mm 横移诊断，保留 HOLD，未触碰物理。旧有支撑、场站关板、C06 计数问题也保留。
+
+独立副本四份差分顺序应用和逐份反向检查通过。类型检查、原项目 23 项、42 项操控和 25 项伤害通过。两组操控与伤害记录和前三份差分时逐项一致。[私有编译](camera-web.json)共 95 文件、原 70 个静态文件和模型一致，23 个 JS 模块入口可达。采样频率是测试输入，无硬件帧率数据。
+
+```sh
+node tests/c03-world-motion/run.mjs "$R8_SOURCE" "$R8_WEB" camera > before.json
+PATCH="$PWD/checks/cloud-c03-world-motion-20261224/camera-elapsed.patch"
+git -C "$R8_SOURCE" apply --check "$PATCH"
+git -C "$R8_SOURCE" apply "$PATCH"
+git -C "$R8_SOURCE" apply -R --check "$PATCH"
+node tests/c03-world-motion/run.mjs "$R8_SOURCE" "$R8_WEB" camera > after.json
+```
+
+两次相机测试均因明确列出的 HOLD 返回 1，须核对各项。
