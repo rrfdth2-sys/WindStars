@@ -1,0 +1,98 @@
+{
+  "node": "v24.14.0",
+  "tests": [
+    {
+      "cmd": [
+        "node",
+        "tests/m02-r20-cabin-build.local.mjs",
+        "evidence/web-vista",
+        "evidence/web-vista-default",
+        "evidence/web-recall"
+      ],
+      "exit": 0,
+      "stdout": {
+        "status": "PASS",
+        "entry": [
+          "assets/index-Bqua_YrO.js",
+          "assets/m02-dual-entry-45lQ6uOp.js",
+          "assets/m02-unified-yard.local-C5LxSwfP.js"
+        ],
+        "active": {
+          "files": 93,
+          "bytes": 27966202,
+          "sha256": "b2a9803863a748a62c1e5738e7c0444ad47a04ddd5d619fe878404aa833ef66f"
+        },
+        "control": {
+          "files": 93,
+          "bytes": 27961517,
+          "sha256": "ef94d514f7f3c7faa9bb19a8ba61fbd4177604900f4859b514c5567db77a1198"
+        },
+        "exactMatchToPrevious": 93,
+        "stableNonCodeFiles": 70,
+        "stableSHA256": "c8b24f3521aad626af52d4902cd5f117d5c85a39b5f70795574ef5d476474482",
+        "controls": {
+          "enabled": true,
+          "bundleChecked": true
+        },
+        "scope": "Static Web entry and complete inventories, no renderer",
+        "edge": "NOT RUN",
+        "touch": "NOT RUN",
+        "android": "NOT RUN",
+        "performance": "NOT RUN"
+      }
+    },
+    {
+      "cmd": [
+        "node",
+        "tests/m02-r20-speed-entry.local.mjs",
+        "evidence/web-vista",
+        "--cabin-still"
+      ],
+      "exit": 0,
+      "stdout": {
+        "status": "PASS",
+        "mode": "--cabin-still",
+        "build": {
+          "files": 93,
+          "bytes": 27966202,
+          "sha256": "b2a9803863a748a62c1e5738e7c0444ad47a04ddd5d619fe878404aa833ef66f"
+        },
+        "entry": [
+          "assets/index-Bqua_YrO.js",
+          "assets/m02-dual-entry-45lQ6uOp.js",
+          "assets/m02-unified-yard.local-C5LxSwfP.js"
+        ],
+        "vista": {
+          "samples": 30,
+          "denied": [
+            "coach.window hidden",
+            "rear-left.bench hidden",
+            "seat.rear-left hidden",
+            "opposite side only",
+            "mullion",
+            "opaque glass",
+            "panel closed",
+            "input unavailable",
+            "another owner"
+          ],
+          "autoReturns": 3,
+          "explicitReturns": 1,
+          "minRangeM": 5.179555910803381,
+          "maxRangeM": 21.558410791518646,
+          "clearRangeM": 10.919266568418648,
+          "obstructedRangeM": 8.09323410729521,
+          "minAimDot": 0.9999999999999997,
+          "travelSamples": 0,
+          "travelM": 0,
+          "minYawDot": 0.9999999999999998
+        },
+        "bufferUnchanged": true,
+        "mineUnchanged": true,
+        "publicRoute": false,
+        "browser": "NOT RUN",
+        "android": "NOT RUN"
+      },
+      "stderr": "using deprecated parameters for the initialization function; pass a single object instead"
+    }
+  ]
+}
