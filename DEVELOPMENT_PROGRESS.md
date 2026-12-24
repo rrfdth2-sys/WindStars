@@ -567,3 +567,7 @@ or an Android benchmark. Old-map B24 geometry and storage untouched.
 ### M04-C · cw-home 首版（2026-12-24）
 - 继 da30fa96，既有 Forge 门庭通过显式私有开关挂载可回收木作与瓦件。首栋近 11 / 7454、中 10 / 2596、远 8 / 1248，按子网格 / 三角形计，新增碰撞和点灯均零。两进程 8444 步与前后两份物理快照一致。原阁楼继续 HOLD。
 - 复核和回退见 [M04-C](docs/M04-C.md)，原生 [开启](checks/m04-c/home-on.json) 与 [关闭](checks/m04-c/home-off.json)。浏览器、真机和签发 NOT RUN。
+
+### M04-C · cw-home Blender 回读（2026-12-24）
+- 继 16ed3560，单线程 Blender 5.3.1 重开独立工程，原材质贴图 5 / 5、门轴及 3 份实际 GLB 通过回读。48,768 个有序角点最大位置误差 2.15e−7 m。工程与 GLB 留在本机，隔离候选仍为 HOLD。
+- [步骤与边界](docs/M04-C.md) 和 [脱敏回执](checks/m04-c/home-blender.json)。浏览器、真机和签发 NOT RUN。

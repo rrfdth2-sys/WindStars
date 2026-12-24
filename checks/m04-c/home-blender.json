@@ -1,0 +1,383 @@
+{
+  "schema": "windstars.m04-c.round-trip/1",
+  "world": "windstars",
+  "layer": "L0",
+  "lane": "M04-C",
+  "status": "PASS_BLENDER_REOPEN_GLTF",
+  "admission": "HOLD",
+  "source": {
+    "plot": "cw-home",
+    "asset": "ws_v01b_cottage_single_s101",
+    "source": "rustic-probe",
+    "mark": "brook",
+    "tileRows": 19,
+    "pitchDeg": 32
+  },
+  "sourceSHA": "326fadc1ca681ca5471c28abb9c6efd22b3ca7bb5e99fba1017dd12b62ad7f64",
+  "recipeSHA": "fdb69a021b00c0674a8e4e55760f1a0d210f2ceb06a581c4b4b5a984d5a85164",
+  "build": "51069d23aa5a617901b2d63caefbdad1e01fa04e4f5f7af909b11fd010c37866",
+  "archiveRootId": 25761,
+  "frame": "Y up, Z front, metres; column-major",
+  "matrix": [
+    0.19080899537654483,
+    0,
+    0.981627183447664,
+    0,
+    0,
+    1,
+    0,
+    0,
+    -0.981627183447664,
+    0,
+    0.19080899537654483,
+    0,
+    306,
+    18.916,
+    93,
+    1
+  ],
+  "door": {
+    "name": "door_0_front",
+    "matrix": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      -0.455,
+      0.37,
+      2.38,
+      1
+    ],
+    "hinge": [
+      -0.455,
+      0.37,
+      2.38
+    ],
+    "angle": 90
+  },
+  "renderTile": "creekwind/cw-home",
+  "contact": "Visual only. Native Forge retains both source glass and all collision ownership.",
+  "native": {
+    "far": {
+      "draws": 8,
+      "triangles": 1248,
+      "vertices": 2514,
+      "materials": 8,
+      "textureBindings": 5,
+      "instances": 0,
+      "instancedDraws": 0,
+      "pointLights": 0,
+      "bufferBytes": 87936,
+      "materialNames": [
+        "mat_glass_window",
+        "mat_plaster_wall",
+        "mat_roof_clay_tile",
+        "mat_stone_masonry",
+        "mat_wood_dark",
+        "mat_wood_timber",
+        "MeshStandardMaterial",
+        "MeshStandardMaterial"
+      ],
+      "localAABB": [
+        [
+          -3.393275,
+          -0.569561,
+          -2.92
+        ],
+        [
+          3.393275,
+          5.424608,
+          3.127275
+        ]
+      ],
+      "worldAABB": [
+        [
+          302.486181,
+          18.346439,
+          89.111907
+        ],
+        [
+          309.513819,
+          24.340608,
+          96.888093
+        ]
+      ]
+    },
+    "mid": {
+      "draws": 10,
+      "triangles": 2596,
+      "vertices": 4976,
+      "materials": 9,
+      "textureBindings": 5,
+      "instances": 10,
+      "instancedDraws": 1,
+      "pointLights": 0,
+      "bufferBytes": 162610,
+      "materialNames": [
+        "mat_glass_window",
+        "mat_plaster_wall",
+        "mat_roof_clay_tile",
+        "mat_stone_masonry",
+        "mat_wood_dark",
+        "mat_wood_timber",
+        "MeshStandardMaterial",
+        "MeshStandardMaterial",
+        "M04C_CedarSlate"
+      ],
+      "localAABB": [
+        [
+          -3.444942,
+          -0.569561,
+          -3.071527
+        ],
+        [
+          3.444942,
+          5.486108,
+          3.127275
+        ]
+      ],
+      "worldAABB": [
+        [
+          302.410413,
+          18.346439,
+          89.051172
+        ],
+        [
+          309.589587,
+          24.402108,
+          96.948828
+        ]
+      ]
+    },
+    "near": {
+      "draws": 11,
+      "triangles": 7454,
+      "vertices": 12774,
+      "materials": 9,
+      "textureBindings": 5,
+      "instances": 19,
+      "instancedDraws": 1,
+      "pointLights": 0,
+      "bufferBytes": 397588,
+      "materialNames": [
+        "mat_glass_window",
+        "mat_plaster_wall",
+        "mat_roof_clay_tile",
+        "mat_stone_masonry",
+        "mat_wood_dark",
+        "mat_wood_timber",
+        "MeshStandardMaterial",
+        "M04C_CedarSlate",
+        "MeshStandardMaterial"
+      ],
+      "localAABB": [
+        [
+          -3.444942,
+          -0.569561,
+          -3.071527
+        ],
+        [
+          3.444942,
+          5.486108,
+          3.127275
+        ]
+      ],
+      "worldAABB": [
+        [
+          302.39095,
+          18.346439,
+          89.051172
+        ],
+        [
+          309.60905,
+          24.402108,
+          96.948828
+        ]
+      ]
+    }
+  },
+  "tag": "home-v2",
+  "revision": "r1",
+  "project": {
+    "blender": "5.3.1",
+    "meshGroups": {
+      "Base": {
+        "meshObjects": 8,
+        "dataBlocks": 8,
+        "linkedCopies": 0,
+        "triangles": 1248
+      },
+      "Near": {
+        "meshObjects": 44,
+        "dataBlocks": 32,
+        "linkedCopies": 12,
+        "triangles": 6206
+      },
+      "Mid": {
+        "meshObjects": 28,
+        "dataBlocks": 25,
+        "linkedCopies": 3,
+        "triangles": 1348
+      }
+    },
+    "id": "cw-home",
+    "version": [
+      5,
+      3,
+      31
+    ],
+    "reopened": true,
+    "maxWorldError": 1.9371509552001953e-7,
+    "hingeBasisError": 0,
+    "hingeLocalError": 0.000013440847396850586,
+    "packedPNGs": 5,
+    "materialCount": 9,
+    "lights": 0,
+    "physics": 0,
+    "models": {
+      "cw-home.blend": {
+        "sha256": "e0b869f1e9cb173d036135e8ebf0d1a3dde9d0475a9fdf44e5115278b23f4830",
+        "bytes": 304493
+      },
+      "cw-home-mid.glb": {
+        "sha256": "80d043c33829c7212a6b960a14b73d82453e78a89193aa77e4432f623dda10e5",
+        "bytes": 313920
+      },
+      "cw-home-near.glb": {
+        "sha256": "826e7987f941bf01f177a9e0d59eb8ea54d9b7fe6a988bb7cbe1cb9550355e36",
+        "bytes": 638244
+      },
+      "cw-home-trim.glb": {
+        "sha256": "9eebe821c253dc9364e71a0f7476e0da275d83e8e913f9aa64a06553d7ae51d2",
+        "bytes": 446168
+      }
+    }
+  },
+  "glb": {
+    "near": {
+      "triangles": 7454,
+      "meshObjects": 52,
+      "materials": 9,
+      "matchedPNGs": 5,
+      "orderedCornersChecked": 22362,
+      "colorCorners": 18618,
+      "uvCorners": 3744,
+      "localAABB": [
+        [
+          -3.444942,
+          -0.569561,
+          -3.071527
+        ],
+        [
+          3.444942,
+          5.486108,
+          3.127275
+        ]
+      ],
+      "worldAABB": [
+        [
+          302.39095,
+          18.346439,
+          89.051172
+        ],
+        [
+          309.60905,
+          24.402108,
+          96.948828
+        ]
+      ],
+      "maxXYZ": 2.1469017222089935e-7,
+      "maxNormal": 0.00011773275271676911,
+      "maxUV": 2.9802322387695312e-8,
+      "maxPigment": 2.9685450542160652e-8,
+      "maxPBR": 2.8610229518832853e-8
+    },
+    "mid": {
+      "triangles": 2596,
+      "meshObjects": 36,
+      "materials": 9,
+      "matchedPNGs": 5,
+      "orderedCornersChecked": 7788,
+      "colorCorners": 4044,
+      "uvCorners": 3744,
+      "localAABB": [
+        [
+          -3.444942,
+          -0.569561,
+          -3.071527
+        ],
+        [
+          3.444942,
+          5.486108,
+          3.127275
+        ]
+      ],
+      "worldAABB": [
+        [
+          302.410413,
+          18.346439,
+          89.051172
+        ],
+        [
+          309.589587,
+          24.402108,
+          96.948828
+        ]
+      ],
+      "maxXYZ": 2.1469017222089935e-7,
+      "maxNormal": 0.00011773275271676911,
+      "maxUV": 2.9802322387695312e-8,
+      "maxPigment": 2.921796316002201e-8,
+      "maxPBR": 2.8610229518832853e-8
+    },
+    "trim": {
+      "triangles": 6206,
+      "meshObjects": 44,
+      "materials": 1,
+      "matchedPNGs": 0,
+      "orderedCornersChecked": 18618,
+      "colorCorners": 18618,
+      "uvCorners": 0,
+      "localAABB": [
+        [
+          -3.444942,
+          0.0385,
+          -3.071527
+        ],
+        [
+          3.444942,
+          5.486108,
+          3.071527
+        ]
+      ],
+      "worldAABB": [
+        [
+          302.39095,
+          18.9545,
+          89.051172
+        ],
+        [
+          309.60905,
+          24.402108,
+          96.948828
+        ]
+      ],
+      "maxXYZ": 2.1469017222089935e-7,
+      "maxNormal": 0.00007230653121311012,
+      "maxUV": 0,
+      "maxPigment": 2.9685450542160652e-8,
+      "maxPBR": 1.1920928910669204e-8
+    }
+  },
+  "browser": "NOT RUN",
+  "android": "NOT RUN",
+  "note": "GLB objects are editable pieces. Native Forge keeps draw batching; no renderer counts here."
+}
